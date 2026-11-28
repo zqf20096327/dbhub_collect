@@ -114,3 +114,8 @@ python tools/sync_from_main.py               # 连同 interpret 进度 state 一
 ```
 
 注意：该工具**不会**（也不允许）同步采集层——主项目里的采集层是过时副本。
+
+## 许可
+
+本仓库代码以 [MIT](LICENSE) 许可发布；`data/` 下的采集快照与 README 存档
+来自 GitHub 公开仓库，权利归原项目作者，仅作观测与研究引用。
