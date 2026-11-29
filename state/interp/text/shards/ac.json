@@ -3437,5 +3437,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4b455b5f6f45": {
+  "identity": {
+   "one_liner": "本地优先的 Android 个人记账应用，账本数据存储于设备本地",
+   "review": "Veri Fin 是一款仅面向 Android 平台的个人记账应用，采用 Flutter 与 SQLite 实现，数据保存在用户设备上，不要求账号注册，也不接入广告与行为遥测。它提供支出/收入/转账记录、多账本、多币种、预算与看板分析，支持 AES-GCM 加密备份、WebDAV 同步与 CSV 导出；AI 功能需用户自行配置 OpenAI 兼容端点，仅生成草稿。适合希望在本地管理个人财务数据的 Android 用户。",
+   "highlights": [
+    "支持支出、收入、转账记录，含多级分类、多标签、图片附件、退款与周期记账",
+    "账本本地保存，提供加密备份（AES-GCM + PBKDF2）、WebDAV、账单导入与 CSV 导出",
+    "可选接入用户自有的 OpenAI 兼容端点，由 AI 生成记账草稿，不静默写入"
+   ],
+   "use_cases": [
+    "在 Android 设备上离线记录个人日常收支与资产余额",
+    "通过多账本与多币种管理不同用途或不同货币的财务数据",
+    "需要将账本数据加密备份到 WebDAV 或导出为 CSV 自行留存"
+   ]
+  },
+  "sha": "4b455b5f6f45",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dfcf5c355c7": {
+  "identity": {
+   "one_liner": "面向小商店的 Web 版销售点（POS）应用，基于 Laravel 与 React/Inertia 构建",
+   "review": "CornerTill 是一个面向小型零售店铺的多语言 POS Web 应用，覆盖库存管理、结账、账单与销售仪表盘。采用 Laravel 后端、Inertia + React（TypeScript）前端，支持阿拉伯语与英语，阿拉伯语使用完整 RTL 布局。仓库提供 Docker 部署文件、健康检查路由、多语言切换及功能开关，Beta 版有账户、商品和月账单数量限制。",
+   "highlights": [
+    "包含库存、结账、账单与仪表盘页面，支持条码（标签主题含 barcode）",
+    "基于浏览器语言自动检测阿拉伯语/英语，阿拉伯语使用完整 RTL 布局，语言偏好存于 localStorage 与 cookie",
+    "提供 Dockerfile 部署方案，含 /api/health 健康检查、数据库等待逻辑、队列与调度器角色分离（CONTAINER_ROLE）"
+   ],
+   "use_cases": [
+    "小型零售店铺进行库存记录、结账开单与销售数据查看",
+    "需要阿拉伯语/英语双语及 RTL 界面的 POS 环境",
+    "通过 Docker（如 Coolify）自托管部署并接入 MySQL 的场景"
+   ]
+  },
+  "sha": "2dfcf5c355c7",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ccf4e8b9a98": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 MCP 持久化 AI 记忆服务器，混合检索与时间知识图谱",
+   "review": "Mnemo 是一个 MCP 服务器，为 AI 编码工具提供本地持久化记忆存储：数据存于单个 SQLite 文件（WAL 模式），检索采用 FTS5 全文与 sqlite-vec 向量搜索经 RRF 融合，并支持带 valid_from/valid_to 双时态列的知识图谱。面向 Claude Code、Cursor、Gemini CLI 等支持 MCP 的客户端，通过 PyPI 包 n24q02m-mnemo 安装，运行 stdio 或 Streamable HTTP 传输；2026-09 版本移除了云部署与内嵌同步功能。",
+   "highlights": [
+    "混合检索：FTS5 + sqlite-vec 向量搜索经 RRF（k=60）融合，支持时间衰减与重要性加权，可选 rerank provider 单元或本地 Qwen3 交叉编码器重排",
+    "结构化记忆操作：capture 支持 6 种 context_type 与基于嵌入的去重，含 0.0-1.0 重要性评分、软归档与恢复策略，以及 STM 到 LTM 的 LLM 摘要整合",
+    "时间知识图谱：每条记忆含 valid_from/valid_to/superseded_by 双时态列，提供 entity_search/entity_graph/history/as_of 动作，并带 memory_audit 状态哈希审计表"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor、Gemini CLI 等 MCP 客户端接入长期记忆，保存对话、事实、偏好、决策等上下文",
+    "需要本地单文件存储的自托管部署场景，跨机器迁移通过服务器外的 rclone 备份完成",
+    "需要带 as_of 时间旅行查询与审计记录的记忆历史追踪场景"
+   ]
+  },
+  "sha": "0ccf4e8b9a98",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c2358f2a575": {
+  "identity": {
+   "one_liner": "为 Google Antigravity 提供的 Tauri 2 桌面控制台与 11 通道 WebGL2 IDE 增强微内核",
+   "review": "这是一个独立开源社区项目（GPL-3.0，与 Google 无隶属关系），为 Google Antigravity IDE 提供独立的 Tauri 2 桌面控制台和运行在 IDE 内的 11 通道增强模块。功能包括基于 node:sqlite 的用量账本、5h/周度双周期配额统计、四阶段原子账号切换与 WebGL2 光学界面。所有通道运行在 CDP Isolated World 中，按配置开关加载。安装需 Node.js ≥26 或直接下载 macOS/Windows 安装包。",
+   "highlights": [
+    "提供独立 Tauri 2 桌面控制台与 IDE 内 11 通道按需加载微内核，各通道有体积上限并在非启用状态下不加载",
+    "基于 node:sqlite（WAL 模式）实现本地与 SSH 远程用量统计、双周期配额融合，账号切换在 SQLite 事务内原子提交并支持故障回滚",
+    "所有前端通道运行于独立 Isolated World，本地 IPC 使用 0600 权限套接字与 Token 校验，日志自动脱敏凭据"
+   ],
+   "use_cases": [
+    "多账号使用 Antigravity 并需要本地或 SSH 远程环境的用量记录与配额查看",
+    "需要在 IDE 内获得 HUD、代码折叠、行内 Diff、思考转译等界面增强功能",
+    "需要对界面视觉通道分级开关（完整光效/专注编码/静默省电）以控制加载内容"
+   ]
+  },
+  "sha": "8c2358f2a575",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

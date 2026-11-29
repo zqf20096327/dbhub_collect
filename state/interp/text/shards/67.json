@@ -3097,5 +3097,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "06e5cbffbb38": {
+  "identity": {
+   "one_liner": "Rust 编写的 MCP 搜索数据库，融合 KV、文档模型与全文检索",
+   "review": "CameoDB 是用 Rust 编写的单一二进制搜索数据库，将 redb 键值存储、文档模型与 tantivy 全文检索整合在同一写入路径上，并通过 MCP 接口供 Agent 查询。支持多语言分析器（Snowball 词干化等）、字段投影、ghost fields、HTTPS/TLS，采用无主节点的一致性哈希与 Kademlia DHT 分布式拓扑；文档写入返回即可按 ID 读取，提交后可搜索。",
+   "highlights": [
+    "通过 MCP 面向 Agent 提供搜索，支持全键值作用域与按索引的工具校验",
+    "整合 redb KV 存储（ACID）与 tantivy 倒排索引，写入返回即可按 ID 读取，提交后可全文检索",
+    "支持多语言分词器（Snowball 词干化、克罗地亚语词典归一化）及 ghost fields 一文多分析器检索"
+   ],
+   "use_cases": [
+    "为 AI Agent 提供带全文检索的键值/文档存储后端",
+    "多语言文本数据的统一存储与检索",
+    "通过 MCP 服务器接入 LLM 上下文（字段投影控制返回内容）"
+   ]
+  },
+  "sha": "06e5cbffbb38",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9217b398f9ca": {
+  "identity": {
+   "one_liner": "面向生产数据库事故响应与修复的治理型 AI SRE 代理系统",
+   "review": "aiHelpDesk 是一个数据库事故诊断与修复的 AI 代理系统，面向在生产环境运维数据库（VM/裸机、Docker/Podman、K8s）的 SRE/DBA 团队。它通过工具注册表、策略引擎、爆炸半径守卫等治理模块约束代理的写操作与破坏性操作，要求人工审批并记录审计日志；将解决过的事故沉淀为可审查激活的 playbook，并在进入实际轮换前做多维度稳定性认证。注意它不处理数据库迁移、schema 优化或一般 SQL 问答。部署支持 Docker Compose、宿主机脚本及 Helm/K8s，提供 Linux x86-64/ARM 与 macOS 二进制。",
+   "highlights": [
+    "故障注入测试：支持 32 种已知故障模式（SQL-only、SSH、K8s），可在无集群访问的 staging 环境验证代理诊断与修复恢复",
+    "舰队操作：支持金丝雀阶段、审批门、schema 漂移检测、完整审计轨迹，以及自然语言生成舰队计划",
+    "AI 治理：包含防篡改审计、爆炸半径强制、非工作时间守卫、实时策略评估等八个子系统；基于 Google ADK 与 A2A 协议，Database/Kubernetes/Sysadmin/Incident/Orchestrator 等专家代理可独立替换或扩展"
+   ],
+   "use_cases": [
+    "生产数据库事故的诊断与治理式修复，写操作和破坏性操作需人工审批的场景",
+    "通过故障注入在 staging 环境验证代理行为后，将事故沉淀为可认证的 playbook 用于重复故障处理",
+    "多数据库环境的变更协调，需要审批门、金丝雀发布与回滚机制的舰队运维"
+   ]
+  },
+  "sha": "9217b398f9ca",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cdbcf6f1de1b": {
+  "identity": {
+   "one_liner": "Skein 是一个图结构共享任务追踪器，以 MCP 服务器形式供 AI 代理与人类协作使用。",
+   "review": "Skein 用于在人、代理及代理的代理之间共享任务、会话、决策与知识，任务以依赖图组织，代理通过 MCP 端点原子化认领任务。后端为 Go，含 .NET BFF 与 React 前端，可 Docker Compose 或 Kubernetes 自托管，也可使用官方云服务。升级时需注意不可回滚的数据库迁移与需要停机发布的会话格式变更。",
+   "highlights": [
+    "通过 MCP 服务器接口为 Claude Code、Codex、Cursor 等 MCP 客户端提供任务管理",
+    "任务依赖图驱动工作分配，任务认领为原子操作；支持语义搜索与重复任务检测",
+    "支持 Docker Compose、Kubernetes 自托管及云托管，登录方式含本地密码、Keycloak SSO 或混合模式"
+   ],
+   "use_cases": [
+    "团队中人与多个 AI 编码代理跨项目、跨机器协作并共享任务历史",
+    "代理之间委托子任务，并按依赖图自动认领就绪任务",
+    "将任务、决策与研究记录沉淀为跨会话的共享知识库"
+   ]
+  },
+  "sha": "cdbcf6f1de1b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59c12a90caa0": {
+  "identity": {
+   "one_liner": "PostgreSQL 18 中文??教程，57节点449题，配套Docker练习数据库",
+   "review": "一本基于 PostgreSQL 18 的 SQL 教程（俄语文本，CC BY-NC-SA 4.0，代码 MIT），含 57 个节点、449 道带解析的习题和贯穿全书的教学数据库 Meridian（15 张表、16710 行），通过 docker compose 在 55438 端口启动 postgres:18 容器运行。面向从零基础读者到分析师、后端开发、DBA、安全工程师等七类角色，提供按角色的学习路线；第 7–9 部分需具备阅读 Python 和运行 bash 脚本的能力。",
+   "highlights": [
+    "包含 9 部分共 57 个节点、449 道带解析任务、173 个自检问题，全文示例在真实 PostgreSQL 18 服务器上执行并打印服务器返回结果",
+    "通过 docker compose 一键启动教学环境：容器 meridian-pg、端口 55438、数据库 meridian 及可复位的模板库 meridian_tpl",
+    "提供七种角色的学习路线（产品分析师、BI 工程师、数据工程师、QA、后端开发、DBA、安全工程师），并给出各路线节点数与学时估算"
+   ],
+   "use_cases": [
+    "零基础自学 SQL 与 PostgreSQL（无需预先掌握 SQL）",
+    "按目标角色规划学习路径，如数据工程 ETL、数据库管理、信息安全方向",
+    "需要可复现练习环境的 SQL 教学场景：教学数据库可通过 docker compose down -v 重置"
+   ]
+  },
+  "sha": "59c12a90caa0",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e85a6cd7a73": {
+  "identity": {
+   "one_liner": "openGauss oGRAC 的可复用 agent skill 与公共工具集仓库",
+   "review": "该仓库收录 oGRAC 场景定制的公共工具与 agent skill，含两节点部署、冷备恢复、TPC-C 数据准备、故障长稳、PR 检视等 skill，以及 BenchmarkSQL 分支源码与整机安装文档。skill 以目录形式复制到 .claude/skills/、~/.codex/skills/ 等 agent skills 目录使用，入口为 SKILL.md。仓库不含二进制依赖与固件包，需按 BUILD.md 本地构建。面向参与 oGRAC 测试、运维与开发的人员。",
+   "highlights": [
+    "提供 7 个 agent skill，覆盖集群部署、冷备恢复、TPC-C 数据准备、进程故障长稳、文档与 PR 检视等任务",
+    "支持将 skill 目录复制到 .claude/skills/、.opencode/skills/、.agents/skills/ 或 ~/.codex/skills/ 使用",
+    "ci/check_repo.sh 提供 9 项本地自检（语法、密钥、skill 规范、断链等），并集成于 GitCode Actions 流水线"
+   ],
+   "use_cases": [
+    "在支持 skills 目录的 agent 中加载 oGRAC 部署、备份恢复或故障长稳流水线 skill",
+    "为 BenchmarkSQL 5.0 的 oGRAC 分支进行本地源码构建与 TPC-C 数据准备",
+    "提交 skill 或脚本前运行仓库门禁自检与流水线校验"
+   ]
+  },
+  "sha": "1e85a6cd7a73",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

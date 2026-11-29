@@ -3167,5 +3167,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4a958e68521b": {
+  "identity": {
+   "one_liner": "PostgreSQL schema-as-code 管理工具，通过对比 SQL 文件与在线数据库生成迁移",
+   "review": "pgmold 是用 Rust 编写的命令行工具，采用声明式方式管理 PostgreSQL 模式：用户以 SQL DDL 文件定义目标状态，工具读取在线数据库实际状态，计算差异并生成迁移 SQL。适用于需要以代码方式管理数据库模式的开发与运维场景。可通过 cargo install 安装，亦提供 Terraform provider 和 GitHub Action。需注意重命名操作会被识别为删除加新增，可能造成数据丢失。",
+   "highlights": [
+    "以原生 SQL DDL 文件定义模式，通过内省读取在线数据库并生成仅含差异的迁移计划",
+    "默认拦截破坏性操作（如 DROP TABLE/COLUMN），需显式 --allow-destructive 标志；迁移在单一事务中执行",
+    "提供 drift 检测、--json 机器可读输出、对象名称/类型过滤，兼容 PostgreSQL 13-17，并附带 GitHub Action 与 Terraform provider"
+   ],
+   "use_cases": [
+    "以 schema-as-code 流程管理 PostgreSQL 数据库模式，编辑 SQL 文件后用 plan 预览、apply 应用变更",
+    "在 CI/CD 中检测线上数据库与 SQL 文件之间的模式漂移（drift），支持 PR 评论迁移计划与自动标签",
+    "用 dump 命令为存量数据库建立基线，或用 migrate 命令生成编号迁移文件以接入现有迁移系统"
+   ]
+  },
+  "sha": "4a958e68521b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

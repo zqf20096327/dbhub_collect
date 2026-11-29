@@ -3698,5 +3698,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c533a633aaa8": {
+  "identity": {
+   "one_liner": "基于 Roslyn 将 .NET 解决方案索引到 SQLite 的代码语义地图，供 AI 代理查询",
+   "review": "Lurp 是一个 .NET 全局工具，通过 Roslyn 将 C# 解决方案编译为 SQLite 快照，存储符号、类型化关系、源码跨度及证据等级，供 AI 代理通过 CLI 或 MCP 检索上下文胶囊、语义 diff、影响可达性与死代码候选。需 .NET 10 运行时，仅支持 Windows/Linux，macOS 未测试；索引前需 restore 解决方案，不执行源生成器。",
+   "highlights": [
+    "提供 context、impact、diff、search、grep、dead-candidates 等 16 个命令，每次查询返回带证据等级（compiler_proved 到 runtime_unknown）的事实",
+    "一次索引生成快照绑定语义图，查询时读取持久化数据，无需重新加载 Roslyn；上下文胶囊按 token 预算裁剪并注明被省略的层级",
+    "通过框架适配器建模 DI、路由和 EF Core 关系，输出普通类型化事实；支持快照 pin、用户注释及 3 快照保留策略"
+   ],
+   "use_cases": [
+    "为 AI 代理提供 C# 代码库的符号检索、调用者/被调用者查找与 token 有界上下文",
+    "分析两个索引快照间的语义变化，追踪符号的上游依赖及受影响范围",
+    "排查未使用的 using 指令等编译器诊断，或生成不含公共 API 与测试代码的死代码候选列表"
+   ]
+  },
+  "sha": "c533a633aaa8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

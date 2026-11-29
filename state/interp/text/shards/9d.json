@@ -3467,5 +3467,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c5922e1641ca": {
+  "identity": {
+   "one_liner": "本地运行的 AI API 网关，统一聚合多种服务商与订阅，供多代理调用",
+   "review": "Token Proxy 是一个基于 magpie 分支的本地 AI API 网关，监听 127.0.0.1:9208，支持 OpenAI Chat/Responses、Anthropic Messages 和 Gemini 协议并在其间转换。用户可聚合 API 密钥、订阅账号与本地模型，通过路由组实现账号与供应商间的故障转移，并可一键接入 Claude Code、Codex 等代理。提供可选的隐私脱敏功能（默认关闭），用 SQLite 记录 token 用量；预发布包未做 Apple 签名公证。",
+   "highlights": [
+    "网关监听 127.0.0.1:9208，支持 OpenAI Chat、OpenAI Responses、Anthropic Messages、Gemini 四种协议及相互转换，含流式、工具调用与推理",
+    "支持预设服务商（Anthropic、OpenAI、Google Gemini、DeepSeek、Kimi 等）及任意 OpenAI 或 Anthropic 兼容 URL，可添加多账号并在配额用尽时切换到下一账号",
+    "提供可选的本机隐私脱敏：规则加本地模型识别密钥、邮箱等值，请求发出前替换为占位符、回复中还原，值仅保存在内存"
+   ],
+   "use_cases": [
+    "同时使用多个 AI 编码代理（Claude Code、Codex、Gemini CLI 等）并希望共享已付费的多个计划或密钥",
+    "需要 token 用量记录与基于优先级的负载均衡/故障转移的本地 API 聚合",
+    "希望提示词中的密钥、邮箱等敏感值在离开本机前被脱敏的开发场景"
+   ]
+  },
+  "sha": "c5922e1641ca",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38f9f003fb36": {
+  "identity": {
+   "one_liner": "开源可自托管的生命周期邮件引擎，AI 编写流程与草稿，人工审批后发送",
+   "review": "Claros 是面向 SaaS 的生命周期邮件引擎，支持 Docker+Postgres 或 Cloudflare Workers+D1 两种运行方式。用户用自然语言描述流程，LLM 在编译阶段生成确定性执行计划；AI 起草的邮件默认进入审批队列，不批准不发送。邮件经由用户自己的 Resend/SMTP/Cloudflare 通道发出，需自备 OpenAI 兼容端点的 API key，MIT 协议。",
+   "highlights": [
+    "流程以自然语言描述并在编译期转为确定性计划，LLM 不参与发送时机、目标选择和发送路径",
+    "提供审批队列与 MCP server，可从 MCP 客户端查看、编辑、批准或拒绝待发草稿",
+    "包含 7 状态生命周期状态机、4x4 保留网格、Segment 兼容事件接入及 RFC 8058 单击退订等合规机制"
+   ],
+   "use_cases": [
+    "SaaS 团队自托管搭建欢迎、试用到期、支付失败等生命周期邮件流程",
+    "需要 AI 起草邮件但保留人工审批与自有发送通道的场景",
+    "一个实例承载多个产品、各产品独立管理联系人、模板、主题与路由的团队"
+   ]
+  },
+  "sha": "38f9f003fb36",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04a36dfcf581": {
+  "identity": {
+   "one_liner": "本地优先的 D&D 5e 战役管理器，数据存于单个 SQLite 文件",
+   "review": "Sanctum 面向地下城主（DM）的 D&D 5e 战役管理工具，采用 local-first 架构：角色、NPC、战斗、地图、时间线等数据保存在本机单个 SQLite 数据库中，无账号和云端。基于 Next.js/React 构建，支持自托管。功能涵盖战斗先攻追踪、战术地图、SRD 怪物导入、玩家视图等；需注意其规则文本为英文，生成器输出亦为英文，许可为 AGPL-3.0。",
+   "highlights": [
+    "提供完整 5e 角色卡、战斗先攻追踪器、带战争迷雾的战术网格地图，及 140+ SRD 怪物一键导入",
+    "数据存储于本机单个 SQLite 数据库，无账号、无云依赖，生成器离线运行",
+    "支持玩家视图通过本地网络共享（二维码接入），隐藏内容不发送到玩家设备"
+   ],
+   "use_cases": [
+    "DM 在桌面端准备并主持线下或线上团，用第二屏幕/手机展示玩家视图",
+    "管理长期战役的 NPC 关系、任务、阵营、时间线与世界地图集",
+    "导入 Markdown/Obsidian 笔记库中已有的 NPC、怪物、法术等素材"
+   ]
+  },
+  "sha": "04a36dfcf581",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3dad0f9d2961": {
+  "identity": {
+   "one_liner": "Rust+GPUI 编写的原生跨平台数据库客户端，驱动插件化，结果经 Arrow 传输",
+   "review": "tablex 是用 Rust 与 GPUI 编写的桌面数据库客户端，面向需要在本地连接多种数据库的用户。它支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、DuckDB、MongoDB、Redis、ClickHouse，每种数据库由运行时下载加载的驱动插件提供；查询结果以 Apache Arrow 格式传入虚拟化网格。macOS 为主要开发平台，Linux 与 Windows 为预览版且不自动更新；macOS 安装包尚未公证，Windows 未代码签名。采用 AGPL-3.0 许可。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、DuckDB、MongoDB、Redis、ClickHouse，数据库驱动为运行时下载、校验并加载的插件",
+    "提供数据网格就地编辑、暂存变更、SQL/MongoDB 编辑器补全、查询历史、SSH 隧道连接、表和数据库图表等功能",
+    "内置 AI 助手（Anthropic/OpenAI/兼容服务/Ollama）读取模式并可执行查询，更改数据的语句需先确认；附带独立的 tablex-mcp MCP 服务器（stdio 或 Streamable HTTP）"
+   ],
+   "use_cases": [
+    "需要通过单一桌面应用连接并管理多种数据库的用户",
+    "需要用网格编辑数据、导出 CSV/JSON/Parquet，或将这些文件作为表打开查看",
+    "需要通过 MCP 协议把已保存的数据库连接提供给外部 AI 工具或代理使用"
+   ]
+  },
+  "sha": "3dad0f9d2961",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edeb72cf21c1": {
+  "identity": {
+   "one_liner": "用 Rust 与 GPUI 复刻 Navicat 界面的数据库图形客户端，支持四大数据库",
+   "review": "Naviduck 是一款 macOS 优先的数据库 GUI 客户端，基于 gpui-kit 构建界面，不依赖 Electron。它复刻 Navicat Premium 17 的界面与交互，支持 MySQL/MariaDB、PostgreSQL、SQLite 和达梦 DM8 的连接、对象浏览、表编辑与查询。适合偏好原生 macOS 应用、需要多库管理（含国产数据库）的开发者使用。需注意 DM8 表迁移不可回滚，达梦驱动上游已失效、部分行为由补丁修复中。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite、达梦 DM8 的连接、对象浏览、表查看器、查询编辑器与表设计器",
+    "提供 SSH 隧道连接、密码钥匙串存储、语法高亮、代码补全、差异迁移与多结果集查询等能力",
+    "工作区按依赖方向拆分 crate，核心层不依赖 GPUI，由 CI 脚本检查依赖方向"
+   ],
+   "use_cases": [
+    "需要在 macOS 上通过图形界面管理 MySQL、PostgreSQL、SQLite 或达梦数据库的开发者",
+    "需要进行表结构设计、差异迁移与查询调试的数据库运维场景",
+    "需通过 SSH 隧道连接远程数据库并管理用户权限与服务器监控的团队"
+   ]
+  },
+  "sha": "edeb72cf21c1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3530,5 +3530,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2eaefa40b25d": {
+  "identity": {
+   "one_liner": "基于 PHP/Symfony 与 PostgreSQL 的私有多板块 booru 风格图片站",
+   "review": "Mendako 是一个受 danbooru 启发的自托管图片站，支持多个 board，使用 Docker Compose 部署，通过环境变量配置数据库连接、HTTPS、上传大小、缩略图格式（jpeg/png/webp/avif）及每页帖子数等参数。项目以 MIT 协议开源，提供六种语言的翻译。",
+   "highlights": [
+    "支持多个 board，提供 /metrics 端点（可通过环境变量开启）",
+    "缩略图格式可配置为 jpeg、png 或 webp，默认保留原图格式",
+    "通过 docker compose 单容器部署，支持配置运行用户/组 ID（PUID/PGID）与 PHP 内存、时区等参数"
+   ],
+   "use_cases": [
+    "自托管供私人使用的图片收藏板",
+    "需要同时运行多个 board 的图片归档场景",
+    "需要本地化界面（含英、法、日、葡、西等翻译）的图片站搭建"
+   ]
+  },
+  "sha": "2eaefa40b25d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "daef5bd64a78": {
+  "identity": {
+   "one_liner": "Go 编写的 CLI 与库，抓取成人工作室站点的场景元数据与价格并增量更新",
+   "review": "FSS 用于抓取 2045 个成人工作室与短片商店站点的场景目录（标题、日期、表演者、标签、时长、价格），重跑时只抓取新增内容。支持价格跨店铺比较、按创作者分组店铺，可将元数据写入 Stash 或为 Kodi/Jellyfin 生成 .nfo 文件，数据默认存为 JSON，也可用 SQLite 并导出 CSV。提供 brew/AUR/Docker/源码安装方式及静态二进制。",
+   "highlights": [
+    "支持 2045 个站点，涵盖大型网络、短片商店（Clips4Sale、ManyVids、IWantClips 等）与独立站点",
+    "首次运行抓取完整目录，后续运行仅抓取新增场景，--refresh 可重新抓取并标记已移除场景",
+    "数据可存为 JSON 或 SQLite，支持 CSV 导出，并可通过 stash import/identify 命令对接 Stash 或生成 NFO 文件"
+   ],
+   "use_cases": [
+    "跟踪某个创作者在多个销售店铺中的场景目录与价格变化",
+    "将本地视频文件与抓取的元数据匹配，为 Kodi/Jellyfin 生成 .nfo 或导入 Stash",
+    "以 Go 库形式嵌入程序，或通过 JSON 输出格式供脚本和 LLM 代理调用"
+   ]
+  },
+  "sha": "daef5bd64a78",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8e6c4dea579": {
+  "identity": {
+   "one_liner": "本地运行的 Go CLI，在日志、.env 和 SQL 转储中隐藏密钥与 PII",
+   "review": "Cuddio 是一个单二进制 Go 命令行工具，用于在文本、日志、.env 文件及 MySQL/PostgreSQL/SQLite 转储中把 API 密钥、邮箱、电话、卡号、IP 等替换为一致性占位符（如 <EMAIL_1>）。它本地运行、不联网，支持 --map 保存映射并用 restore 还原 AI 回答中的真实值，支持 --clip 清理剪贴板、--check/--report 用于 CI。README 注明脱敏是尽力而为，需人工复查输出。",
+   "highlights": [
+    "以流式有限内存处理 mysqldump/pg_dump/sqlite3 .dump 转储，读取 CREATE TABLE 与 INSERT 列并在敏感列整体隐藏值，输出保持合法 SQL",
+    "--mode fake 生成一致的仿真值以适配 char/varchar 列宽，使转储可导入开发库；同一原始值始终映射到同一占位符",
+    "--map 映射以 0600 权限存于缓存目录且默认一小时后过期，cuddio restore 可将其还原到 AI 回答中"
+   ],
+   "use_cases": [
+    "向 AI 工具分享日志、堆栈跟踪或 .env 配置前清理其中的密钥与个人信息",
+    "将含敏感数据的数据库转储脱敏后导入开发环境",
+    "在 CI 中用 --check/--report 检测文本或转储中是否含待隐藏值"
+   ]
+  },
+  "sha": "c8e6c4dea579",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

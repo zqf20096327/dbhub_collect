@@ -3654,5 +3654,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6f34487f52fa": {
+  "identity": {
+   "one_liner": "基于 Node 22 本地 SQLite 的 AI 编码代理控制平面，提供跨会话记忆与文件安全机制",
+   "review": "krusch-stack 是一个本地零云端运行的 MCP 控制平面，面向 Claude Code、Cursor、Windsurf、Antigravity、Codex 等 AI 编码代理。它基于 Node 22 原生 node:sqlite 存储，提供跨会话持久记忆、Turn-0 工作区 grounding、旋转循环防护和两阶段提交（2PC）文件写入机制。通过 --profile 参数可按需暴露 5 到 39 个工具，无需 API 密钥或 Docker 即可运行，各子系统也可作为独立 MIT 仓库单独使用。",
+   "highlights": [
+    "支持通过 npx krusch-stack init 安装并提供 memory-only（5 工具）、coding-agent（19 工具）、core（27 工具）、full（39 工具）四种 profile 配置",
+    "持久记忆使用 SHA-256 校验代码锚点跨度，返回 VALID、HEALED_LINE_SHIFT 或 STALE_DRIFT 状态，并通过 krusch_context_revise 跟踪取代链路",
+    "2PC 文件写入在 SQLite 中暂存 unified diff，通过写前日志和 POSIX 原子重命名提交，并在启动时执行 SIGKILL 回滚"
+   ],
+   "use_cases": [
+    "为无状态会话中的编码代理提供跨会话的决策与不变量记忆",
+    "代理批量修改多文件前需要先暂存、审计并在崩溃后可恢复的场景",
+    "阻止代理重复读取同一文件等旋转循环行为，并注入 CSV/JSON/SQLite 的 schema 陷阱信息"
+   ]
+  },
+  "sha": "6f34487f52fa",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

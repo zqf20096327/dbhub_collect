@@ -46571,5 +46571,3545 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "fb9fc5bd7568+2": {
+  "fn": "forgekeep/nebula-mesh",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "CI",
+     "Release",
+     "Go Reference",
+     "Go Report Card",
+     "License: MIT",
+     "Go Version"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "> Self-hosted control plane for Slack's Nebula mesh VPN — issue certificates, manage hosts (including iOS / Android via QR), distribute config, rotate CAs, and roll out changes from one place."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    29,
+    13,
+    25,
+    [
+     " UI :",
+     "hosts ·",
+     "host detail ·",
+     "host create (advanced) ·",
+     "networks ·",
+     "profile ",
+     " Auth :",
+     "login ·",
+     "register ·",
+     "2FA setup ·",
+     "2FA enabled + recovery codes ·",
+     "login → TOTP prompt"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    40,
+    25,
+    36
+   ],
+   [
+    "replace",
+    40,
+    45,
+    36,
+    37,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    49,
+    37,
+    41
+   ],
+   [
+    "replace",
+    49,
+    50,
+    41,
+    42,
+    [
+     "For **remote access**, terminate TLS — set `tls_cert`+`tls_key`, or front with nginx/caddy/traefik and keep the loopback bind. Serving plaintext on a routable address is refused unless you explicitly set `allow_insecure_http: true` (or pass `--insecure-http`) — see Security."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    42,
+    43
+   ],
+   [
+    "replace",
+    51,
+    52,
+    43,
+    44,
+    [
+     "For RPM / macOS / FreeBSD / Windows / Docker / source — and the host-side agent — see Install below. For host enrolment and CLI walk-through, see Quickstart."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    44,
+    45
+   ],
+   [
+    "replace",
+    53,
+    54,
+    45,
+    46,
+    [
+     "**Jump to:** Why · Features · Architecture · Install · Quickstart · Operators & auth · Deployment · Endpoints · Status · Production readiness · Security"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    46,
+    47
+   ],
+   [
+    "delete",
+    55,
+    56,
+    47,
+    47
+   ],
+   [
+    "equal",
+    56,
+    60,
+    47,
+    51
+   ],
+   [
+    "replace",
+    60,
+    61,
+    51,
+    52,
+    [
+     "||Hand-rolled scripts|DefinedNetworking (managed)|**nebula-mesh**|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    52,
+    53
+   ],
+   [
+    "replace",
+    62,
+    68,
+    53,
+    59,
+    [
+     "|Self-hosted|✅|❌|✅|",
+     "|Web UI + REST API|❌|✅|✅|",
+     "|Cert rotation & revocation|manual|✅|✅|",
+     "|Single static binary|✅|n/a|✅|",
+     "|Cost|your time|per-host|free (MIT)|",
+     "|Lock-in|none|vendor|none|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    59,
+    60
+   ],
+   [
+    "replace",
+    69,
+    73,
+    60,
+    61,
+    [
+     " Features — what nebula-mesh actually does "
+    ]
+   ],
+   [
+    "equal",
+    73,
+    75,
+    61,
+    63
+   ],
+   [
+    "replace",
+    75,
+    77,
+    63,
+    65,
+    [
+     "- **PKI lifecycle** — per-operator CAs encrypted at rest in SQLite under a process-wide AES-256-GCM master key (envelope encryption per ADR 0002); per-host certs signed via `slackhq/nebula/cert`; blocklist-backed revocation. New operators get a default CA auto-provisioned on first sign-in.",
+     "- **CA rotation** — when a CA approaches expiry (≤20% lifetime left), a warning badge appears in the UI; operators rotate manually with one click or opt into background auto-rotation. Existing host certificates remain valid until natural expiry. Details in ADR 0008."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    82,
+    65,
+    70
+   ],
+   [
+    "replace",
+    82,
+    83,
+    70,
+    71,
+    [
+     "- **Per-host advanced overrides** — `listen_host`, `mtu`, `tun_device`, `punchy`, `punchy_respond`, `unsafe_routes` opt-in per host without touching the network default. A lighthouse can add `extra_endpoints`, such as its LAN address for peers behind the same NAT. `nebula_version` names the Nebula release of a host without an agent, such as a mobile client; agents report their host's release and OS themselves, and the host list shows it. Nebula 1.12 tuning (`routines`, offloads, thread pinning, the local API control socket) renders only for hosts whose release and OS support it; see docs/agent.md."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    71,
+    72
+   ],
+   [
+    "replace",
+    84,
+    85,
+    72,
+    73,
+    [
+     "- **Gateways to non-Nebula networks** — `unsafe_networks` on a host signs the prefixes it may route for into its certificate, the provider half of another host's `unsafe_routes`. Nebula authorizes routing on the certificate, so without it the gateway silently refuses to route and peers drop the traffic before any firewall rule runs. Editing it is a certificate-bound change, so the gateway re-enrolls on its next poll and the new certificate carries the prefix. See docs/agent.md."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    90,
+    73,
+    78
+   ],
+   [
+    "delete",
+    90,
+    93,
+    78,
+    78
+   ],
+   [
+    "equal",
+    93,
+    101,
+    78,
+    86
+   ],
+   [
+    "replace",
+    101,
+    108,
+    86,
+    87,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    113,
+    87,
+    92
+   ],
+   [
+    "replace",
+    113,
+    117,
+    92,
+    93,
+    [
+     " Install — Linux packages, prebuilt binaries, Docker, from source "
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    93,
+    96
+   ],
+   [
+    "replace",
+    120,
+    121,
+    96,
+    97,
+    [
+     "|Binary|Where it runs|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    97,
+    98
+   ],
+   [
+    "replace",
+    122,
+    124,
+    98,
+    100,
+    [
+     "|`nebula-mgmt`|one server (the control plane)|",
+     "|`nebula-agent`|every Nebula host, next to `nebula`|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    100,
+    101
+   ],
+   [
+    "replace",
+    125,
+    126,
+    101,
+    102,
+    [
+     "Download the package or archive for your OS and architecture from the latest release. Each release ships a `checksums.txt` (SHA-256)."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    102,
+    103
+   ],
+   [
+    "replace",
+    127,
+    128,
+    103,
+    104,
+    [
+     "> ⚠️ **Install the latest release.** Versions older than the newest tag may be missing published security fixes — see the security advisories. Do not pin to an old version unless you have verified it carries every advisory fix you need."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    149,
+    104,
+    125
+   ],
+   [
+    "replace",
+    149,
+    150,
+    125,
+    126,
+    [
+     "Download the archive for your OS and architecture from the latest release, then extract it:"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    158,
+    126,
+    134
+   ],
+   [
+    "replace",
+    158,
+    159,
+    134,
+    135,
+    [
+     "||linux/amd64|linux/arm64|linux/armv7|darwin/amd64|darwin/arm64|freebsd/amd64|freebsd/arm64|windows/amd64|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    135,
+    136
+   ],
+   [
+    "replace",
+    160,
+    162,
+    136,
+    138,
+    [
+     "|`nebula-mgmt`|✅|✅|–|✅|✅|–|–|–|",
+     "|`nebula-agent`|✅|✅|✅|✅|✅|✅|✅|✅|"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    165,
+    138,
+    141
+   ],
+   [
+    "replace",
+    165,
+    166,
+    141,
+    142,
+    [
+     "`deploy/windows` provisions a Windows host in one run: it downloads and checksum-verifies both Nebula and `nebula-agent`, installs them under `%ProgramFiles%` with SYSTEM/Administrators-only ACLs, asks for the server URL and enrollment token, and registers `nebula` and `NebulaMeshAgent` as services."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    181,
+    142,
+    157
+   ],
+   [
+    "replace",
+    181,
+    191,
+    157,
+    158,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    195,
+    158,
+    162
+   ],
+   [
+    "replace",
+    195,
+    196,
+    162,
+    163,
+    [
+     "Images: `ghcr.io/forgekeep/nebula-mgmt`, `ghcr.io/forgekeep/nebula-agent`. Tags: `:latest` and `:X.Y.Z` (semver, no `v` prefix). See Packages."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    209,
+    163,
+    176
+   ],
+   [
+    "replace",
+    209,
+    210,
+    176,
+    177,
+    [
+     "Lifecycle references: `docs/server.md` (server), `docs/agent.md` (agent)."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    177,
+    178
+   ],
+   [
+    "replace",
+    211,
+    217,
+    178,
+    179,
+    [
+     " Quickstart — run the server, enroll a host, manage from the CLI "
+    ]
+   ],
+   [
+    "equal",
+    217,
+    224,
+    179,
+    186
+   ],
+   [
+    "replace",
+    224,
+    232,
+    186,
+    187,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    242,
+    187,
+    197
+   ],
+   [
+    "replace",
+    242,
+    243,
+    197,
+    198,
+    [
+     "**iOS / Android** — create the host with type **Mobile bundle**; the Web UI then renders a QR-code bundle (cert + key + CA + config) that the official Nebula mobile app scans to enrol in one step. No agent runs on the device; rotation requires re-issuing a new bundle. See `docs/agent.md` for the bundle format."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    198,
+    199
+   ],
+   [
+    "replace",
+    244,
+    245,
+    199,
+    200,
+    [
+     "> Full nebula-agent operations guide: `docs/agent.md` — installation, configuration, enrollment + systemd hand-off, signed-poll headers, force-rotate / re-enroll endpoints, troubleshooting, upgrade, and security notes."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    252,
+    200,
+    207
+   ],
+   [
+    "replace",
+    252,
+    260,
+    207,
+    208,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    262,
+    208,
+    210
+   ],
+   [
+    "replace",
+    262,
+    268,
+    210,
+    211,
+    [
+     " Operators, auth, and tenancy — accounts, TOTP, OIDC, self-registration, per-operator CAs "
+    ]
+   ],
+   [
+    "equal",
+    268,
+    277,
+    211,
+    220
+   ],
+   [
+    "replace",
+    277,
+    290,
+    220,
+    221,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    308,
+    221,
+    239
+   ],
+   [
+    "replace",
+    308,
+    313,
+    239,
+    240,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    319,
+    240,
+    246
+   ],
+   [
+    "replace",
+    319,
+    320,
+    246,
+    247,
+    [
+     "For immediate automatic revocation, configure your identity or access management system to send an OIDC offboarding event when it confirms that the subject has lost access to nebula-mesh."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    337,
+    247,
+    264
+   ],
+   [
+    "replace",
+    337,
+    345,
+    264,
+    265,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    347,
+    265,
+    267
+   ],
+   [
+    "replace",
+    347,
+    348,
+    267,
+    268,
+    [
+     "Non-admin operators see and manage only the CAs they own; admins see all. Hosts enrolled under a tenant CA receive **that** CA's certificate, not the default one. Audit log entries (`ca.created`, `ca.deleted`, plus existing `host.*` events with the host's `ca_id`) record both the actor and the affected CA. See ADR 0002 for the encryption-at-rest design."
+    ]
+   ],
+   [
+    "equal",
+    348,
+    349,
+    268,
+    269
+   ],
+   [
+    "replace",
+    349,
+    350,
+    269,
+    270,
+    [
+     "**CA rotation**: when a CA approaches its expiry (≤20% lifetime remaining), the UI shows a warning badge on the CA pages. Operators can click **Rotate** to create a successor CA; existing host certificates remain valid until their natural expiry. CLI: `nebula-mgmt ca rotate <id>`. Optional opt-in auto-rotation: set `ca_auto_rotate.enabled: true` in `server.yml` to enable automatic rotation (disabled by default). See ADR 0008 for the hybrid model and trust bundle distribution."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    354,
+    270,
+    274
+   ],
+   [
+    "replace",
+    354,
+    355,
+    274,
+    275,
+    [
+     "Import an existing mesh."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    356,
+    275,
+    276
+   ],
+   [
+    "replace",
+    356,
+    362,
+    276,
+    277,
+    [
+     " Deployment — Docker / systemd / TLS, and how to back up the DB + master key "
+    ]
+   ],
+   [
+    "equal",
+    362,
+    364,
+    277,
+    279
+   ],
+   [
+    "replace",
+    364,
+    366,
+    279,
+    281,
+    [
+     "- **systemd** — unit files in `deploy/systemd/`.",
+     "- **TLS** — set `tls_cert` + `tls_key` for in-process TLS, or front with nginx/caddy/traefik. Working snippets for all three live in `deploy/reverse-proxy/` and ship inside the `.deb`/`.rpm` at `/usr/share/doc/nebula-mgmt/reverse-proxy/`. Each is opinionated, preserves `X-Forwarded-For`, and disables buffering on `/ui/events` so the SSE feed reaches the browser in real time."
+    ]
+   ],
+   [
+    "equal",
+    366,
+    370,
+    281,
+    285
+   ],
+   [
+    "replace",
+    370,
+    371,
+    285,
+    286,
+    [
+     "Per ADR 0002 (which removed ADR 0001), CA private keys live encrypted inside SQLite using envelope encryption. The master key (`NEBULA_MGMT_MASTER_KEY`, 32 random bytes, base64-encoded) is supplied at startup and **never written to disk or the DB**. Backups collapse to a single file:"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    378,
+    286,
+    293
+   ],
+   [
+    "replace",
+    378,
+    379,
+    293,
+    294,
+    [
+     "The server administrator can decrypt every CA on the box (the master key is in process memory while the server runs). We accept this for the single-binary deployment story — see ADR 0003 for the alternatives (operator-derived KEK, zero-knowledge, external signer) and why we did not adopt them today."
+    ]
+   ],
+   [
+    "equal",
+    379,
+    380,
+    294,
+    295
+   ],
+   [
+    "delete",
+    380,
+    383,
+    295,
+    295
+   ],
+   [
+    "equal",
+    383,
+    387,
+    295,
+    299
+   ],
+   [
+    "replace",
+    387,
+    388,
+    299,
+    300,
+    [
+     "|Prefix|Path|Auth|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    389,
+    300,
+    301
+   ],
+   [
+    "replace",
+    389,
+    400,
+    301,
+    312,
+    [
+     "|UI|`/`|(redirect)|302 to `/ui/` so first-time visitors land on the dashboard.|",
+     "|UI|`/ui/`|session cookie|web UI (rate-limited, see below).|",
+     "|UI|`/static/*`, `/favicon.ico`|none|UI assets.|",
+     "|API|`/api/v1/enroll`|enrollment token + signing public key|agent first-contact.|",
+     "|API|`/api/v1/agent/updates`|signed PoP headers (ADR 0004)|agent poll.|",
+     "|API|`/api/v1/...`|`Bearer <api_key>`|admin REST API.|",
+     "|Ops|`/healthz`|none|liveness.|",
+     "|Ops|`/readyz`|none|readiness (DB reachable).|",
+     "|Ops|`/metrics`|none|Prometheus exposition (see `internal/api/metrics.go`). Disable via `metrics.prometheus: false`.|",
+     "|Ops|`/debug/vars`, `/debug/pprof/*`|none|Go `expvar` / pprof.|",
+     "|Ops|`/health`|none|legacy alias for `/healthz`.|"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    401,
+    312,
+    313
+   ],
+   [
+    "replace",
+    401,
+    402,
+    313,
+    314,
+    [
+     "Full route list in `internal/api/server.go` and `internal/web/web.go`."
+    ]
+   ],
+   [
+    "equal",
+    402,
+    407,
+    314,
+    319
+   ],
+   [
+    "replace",
+    407,
+    408,
+    319,
+    320,
+    [
+     "|Group|Default (req/s / burst)|Endpoints|"
+    ]
+   ],
+   [
+    "equal",
+    408,
+    409,
+    320,
+    321
+   ],
+   [
+    "replace",
+    409,
+    413,
+    321,
+    325,
+    [
+     "|`auth`|5 / 10|`POST /ui/login`, `POST /ui/login/totp`, `POST /ui/register`|",
+     "|`ui`|30 / 60|every other `/ui/...` page + the admin REST API under `/api/v1/...`|",
+     "|`enroll`|2 / 5|`POST /api/v1/enroll`|",
+     "|`agent_poll`|60 / 120|`GET /api/v1/agent/updates`|"
+    ]
+   ],
+   [
+    "equal",
+    413,
+    418,
+    325,
+    330
+   ],
+   [
+    "replace",
+    418,
+    419,
+    330,
+    331,
+    [
+     "`crypto/tls.ClientAuth` is a listener-level setting, so per-route client-cert verification lives in the reverse proxy rather than in `nebula-mgmt` itself. Each snippet in `deploy/reverse-proxy/` ships a commented-out block that gates `/ui/` (and `/`) behind a client cert while leaving `/api/` and the ops endpoints reachable without one — agents and Prometheus do not present operator certificates."
+    ]
+   ],
+   [
+    "equal",
+    419,
+    420,
+    331,
+    332
+   ],
+   [
+    "delete",
+    420,
+    421,
+    332,
+    332
+   ],
+   [
+    "equal",
+    421,
+    423,
+    332,
+    334
+   ],
+   [
+    "replace",
+    423,
+    424,
+    334,
+    335,
+    [
+     "**Beta.** Core flows (init, enroll, poll, rotate, revoke, audit, multi-CA) are covered by unit + integration tests with `-race`. nebula-mesh may remain on the `0.x` release line; production readiness is based on explicit compatibility, security, recovery, and validation gates rather than a `v1.0.0` tag. Minor `0.x` releases may still contain documented breaking changes. See Production readiness for the release policy, current baseline, and remaining work. Please open issues for anything rough."
+    ]
+   ],
+   [
+    "equal",
+    424,
+    425,
+    335,
+    336
+   ],
+   [
+    "delete",
+    425,
+    426,
+    336,
+    336
+   ],
+   [
+    "equal",
+    426,
+    430,
+    336,
+    340
+   ],
+   [
+    "replace",
+    430,
+    432,
+    340,
+    342,
+    [
+     "- **API keys.** Per-operator, stored only as keyed HMAC-SHA-256 verifiers derived from the master key (ADR 0010) — a database-only leak does not yield a usable credential. Disable an operator and every key revokes in the same transaction.",
+     "- **CA key material.** Stored encrypted at rest in SQLite under a process-wide AES-256-GCM master key (`NEBULA_MGMT_MASTER_KEY`), supplied at startup and never persisted. See ADR 0002 for the threat-model discussion and ADR 0003 for the operator-derived-KEK / zero-knowledge alternatives we evaluated and deferred."
+    ]
+   ],
+   [
+    "equal",
+    432,
+    433,
+    342,
+    343
+   ],
+   [
+    "replace",
+    433,
+    434,
+    343,
+    344,
+    [
+     "- **Disclosure.** Report vulnerabilities privately — see SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    434,
+    436,
+    344,
+    346
+   ],
+   [
+    "replace",
+    436,
+    439,
+    346,
+    347,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    439,
+    440,
+    347,
+    348
+   ],
+   [
+    "replace",
+    440,
+    443,
+    348,
+    349,
+    [
+     "MIT — see LICENSE."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    445,
+    349,
+    351
+   ],
+   [
+    "replace",
+    445,
+    446,
+    351,
+    352,
+    [
+     "Built on top of `slackhq/nebula`. nebula-mesh is an independent project and is not affiliated with or endorsed by Slack."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "6d60e08851a1+2": {
+  "fn": "jose-compu/logosdb",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "LogosDB MCP server"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "LogosDB v1.8.0 release banner"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    10,
+    6,
+    10,
+    [
+     "CI",
+     "Python",
+     "PyPI",
+     "Python versions"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    15,
+    10,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "Authors: Jose (@jose-compu)"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     "**Contributing**: See CONTRIBUTING.md for build instructions, style guide, and PR workflow."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    21,
+    18,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "|Package|Version|Install|"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    27,
+    23,
+    27,
+    [
+     "|logosdb (Python / PyPI)|1.8.0|`pip install logosdb==1.8.0`|",
+     "|logosdb (Node.js)|1.8.0|`npm install logosdb@1.8.0`|",
+     "|logosdb-mcp-server|1.4.7|`npm install logosdb-mcp-server@1.4.7`|",
+     "|n8n-nodes-logosdb|1.0.3|`npm install n8n-nodes-logosdb@1.0.3`|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    27,
+    32
+   ],
+   [
+    "replace",
+    32,
+    52,
+    32,
+    52,
+    [
+     " * Vectors and metadata are stored as flat binary files, memory-mapped for zero-copy reads.",
+     " * Approximate nearest-neighbor search via HNSW (hnswlib), O(log n) query time.",
+     " * Each vector row carries optional text and ISO 8601 timestamp metadata (JSONL sidecar).",
+     " * The basic operations are `Put(embedding, text, timestamp)`, `Get(id)`, and `Search(query, top_k)`.",
+     " * **Timestamp range filtering**: search within a time window (e.g., \"last 24 hours\").",
+     " * **Multiple distance metrics**: inner product, cosine similarity (auto-normalized), or L2 Euclidean.",
+     " * Bulk vector access for direct tensor construction (e.g. loading into GPU memory).",
+     " * Thread-safe API on a single open handle: an internal mutex serializes operations that touch the index and metadata (including search).",
+     " * Crash recovery: HNSW index is automatically backfilled from the append-only vector store on open.",
+     " * **Auto-growing HNSW capacity** (1.8.0): `max_elements` is the starting slot count; the index doubles on demand; optional `max_capacity`; Python GIL release on search; Node `Float32Array` and async search. See #186, #165, #140, #137, #141.",
+     " * **Search filters and batch** (1.7.0): `search_filtered` / `search_batch` / `get_many` with allow/deny id sets, `min_score`, and timestamp cuts; see #134, #136, #144.",
+     " * Default embedder for examples is **MiniLM** (`sentence-transformers/all-MiniLM-L6-v2` in Python; `Xenova/all-MiniLM-L6-v2` in the MCP server unless `TRANSFORMERS_MODEL` is set). **BreadBowl** is an optional Python layout only (not a `logosdb` dependency; not on Node); weights load when you call `BreadBowl.from_pretrained`.",
+     " * **BreadBowl-Embed v1.3 slots** (optional example): 16 routing rows per passage (256-d, `DIST_IP`) plus `model.score()` rerank over stored value vectors. See docs/breadbowl-embed.md.",
+     " * **`SearchHit.score` ranges** (1.5.1): documented per distance metric — cosine in [-1, 1], inner product as the raw dot product, L2 as `1 / (1 + distance)` in (0, 1] (comments only; no scoring change).",
+     " * **`liveIds()` / `rawVectors()` / `exportNdjson()`** (1.5.0): list active row ids, read decoded float32 vectors in bulk, or stream live rows to NDJSON (Node; C/Python expose the same C API).",
+     " * **`dtype` storage option** (1.4.0): store vectors as float32 (default), float16 (~half size), or int8 (~quarter size) on Node and Python; search still dequantizes to float32.",
+     " * **`sync()` / `stats()` / `compact()`** (1.3.0): explicit durability flush, operation counters, and tombstone-free copy into a new directory (Python, Node.js, C++).",
+     " * Scales to millions of vectors.",
+     " * **Framework integrations**: LangChain and LlamaIndex VectorStore adapters.",
+     " * **MCP server**: first-class Claude Code integration via `logosdb-mcp-server`."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    59,
+    52,
+    59
+   ],
+   [
+    "replace",
+    59,
+    60,
+    59,
+    60,
+    [
+     "Full BEIR SciFact test split on this VM (5183 passages, 300 queries). Metrics are macro-averaged over test queries with at least one relevant passage. Copied from `benchmarks/breadbowl/results/scifact.json`. See docs/breadbowl-embed.md."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    60,
+    61
+   ],
+   [
+    "replace",
+    61,
+    62,
+    61,
+    62,
+    [
+     "|Arm|nDCG@10|recall@100|storage B/passage|load RSS B/passage|median search (s)|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    62,
+    63
+   ],
+   [
+    "replace",
+    63,
+    67,
+    63,
+    67,
+    [
+     "|LogosDB routing (HNSW mean)|0.7333720611924206|0.9733333333333334|53,431|18,624|0.03066527800001495|",
+     "|LogosDB routing + value rerank|0.7444157064422888|0.9733333333333334|86,211|51,393|0.0332181550002133|",
+     "|Exact routing rescore (top 100)|0.7415911594628716|—|86,211|51,393|—|",
+     "|MiniLM-L6-v2 single vector|0.6450816521455776|0.925|4,817|11,255|0.0005794329999844194|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    76,
+    67,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "**Planning a deployment?** See docs/sizing.md for disk/RAM estimates based on N×dim, or run `python -m logosdb.sizing --rows 1_000_000 --dim 768`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    81,
+    77,
+    81
+   ],
+   [
+    "replace",
+    81,
+    86,
+    81,
+    86,
+    [
+     " - C API with opaque handles and `errptr` convention (RocksDB/LevelDB style)",
+     " - C++ convenience wrapper (`logosdb::DB`) with RAII and exceptions",
+     " - `logosdb::Options` for HNSW tuning and distance metric selection",
+     " - `logosdb::SearchHit` result struct",
+     " - `logosdb_search_ts_range()` for timestamp-filtered search"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    89,
+    86,
+    89
+   ],
+   [
+    "replace",
+    89,
+    94,
+    89,
+    94,
+    [
+     " * This is not a general-purpose vector database. It is purpose-built for embedding-based memory retrieval in LLM inference (funes.cpp).",
+     " * Only a single process (possibly multi-threaded) can access a particular database at a time.",
+     " * There is no client-server support built into the library. An application that needs such support will have to wrap their own server around the library.",
+     " * For inner-product distance (`LOGOSDB_DIST_IP`, the default), vectors must be L2-normalized before insertion. Use `LOGOSDB_DIST_COSINE` for automatic normalization.",
+     " * Embedding generation is external — the caller provides pre-computed float vectors."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    96,
+    94,
+    96
+   ],
+   [
+    "replace",
+    96,
+    107,
+    96,
+    97,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    109,
+    97,
+    99
+   ],
+   [
+    "replace",
+    109,
+    110,
+    99,
+    100,
+    [
+     "Past releases are summarized in the CHANGELOG and the closed milestones."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    100,
+    101
+   ],
+   [
+    "replace",
+    111,
+    112,
+    101,
+    102,
+    [
+     "### **SHIPPED** 0.9.0 — minor — throughput and scale"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    102,
+    103
+   ],
+   [
+    "replace",
+    113,
+    115,
+    103,
+    105,
+    [
+     " * #87 — Streaming NDJSON import/export (`logosdb_export_ndjson` / `logosdb_import_ndjson` in C / C++ / Python) with `chunk_size`, byte-offset `--checkpoint`, and `--resume`. Parquet output is a follow-up.",
+     " * #80 — Batch ingest v2: `logosdb_put_batch` is now chunked and WAL-aware (`LOGOSDB_BATCH_CHUNK_SIZE`, default 1024). Durability matches per-row `logosdb_put`; speed-up vs single put is workload-dependent (≈1.4× at dim=64 on the bench; HNSW per-row cost dominates at larger dims)."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    105,
+    106
+   ],
+   [
+    "replace",
+    116,
+    117,
+    106,
+    107,
+    [
+     "### **SHIPPED** 0.10.0 — minor — search and metadata"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    107,
+    108
+   ],
+   [
+    "replace",
+    118,
+    120,
+    108,
+    110,
+    [
+     " * #85 — Hybrid retrieval mode: ANN score + lexical score fusion",
+     " * #84 — Filter API v2: structured metadata predicates beyond timestamp range"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    110,
+    111
+   ],
+   [
+    "replace",
+    121,
+    122,
+    111,
+    112,
+    [
+     "### **SHIPPED** 0.11.0 — minor — multi-tenancy and tooling"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    123,
+    112,
+    113
+   ],
+   [
+    "replace",
+    123,
+    125,
+    113,
+    115,
+    [
+     " * #86 — Multi-tenant namespaces: quota and isolation within one DB root",
+     " * #89 — Recall benchmarking utility for HNSW tuning"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    115,
+    116
+   ],
+   [
+    "replace",
+    126,
+    127,
+    116,
+    117,
+    [
+     "### **SHIPPED** 0.12.0 — minor — integrations"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    117,
+    118
+   ],
+   [
+    "replace",
+    128,
+    129,
+    118,
+    119,
+    [
+     " * #78 — Feature: Codex plugin marketplace integration for LogosDB"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    119,
+    120
+   ],
+   [
+    "replace",
+    130,
+    131,
+    120,
+    121,
+    [
+     "### **SHIPPED** 1.0.0 — first stable release"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    121,
+    122
+   ],
+   [
+    "replace",
+    132,
+    133,
+    122,
+    123,
+    [
+     " * Smart chunking, UTF-8/NFC policy, path-hardening, and expanded security tests (#98, #108–#112). See CHANGELOG `1.0.0`."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    123,
+    124
+   ],
+   [
+    "replace",
+    134,
+    135,
+    124,
+    125,
+    [
+     "### **SHIPPED** 1.0.1 — patch — release hygiene"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    125,
+    126
+   ],
+   [
+    "replace",
+    136,
+    137,
+    126,
+    127,
+    [
+     " * #116 — Sync `CHANGELOG`, version macros, package metadata, and post-1.0 docs."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    127,
+    128
+   ],
+   [
+    "replace",
+    138,
+    139,
+    128,
+    129,
+    [
+     "### **SHIPPED** 1.8.0 — minor — auto-growing HNSW capacity"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    129,
+    130
+   ],
+   [
+    "replace",
+    140,
+    141,
+    130,
+    131,
+    [
+     " * #186 — Initial HNSW capacity doubles via `resizeIndex` under the DB mutex; optional `max_capacity`. #165, #140, #137 — Python GIL release; Node `Float32Array` and Promise search/batch helpers. #141 — `search_ts_range_ex` / `skip_empty_ts`. Ships with `logosdb-mcp-server` **1.4.7** (MCP search tools, smart chunking, Codex plugin)."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    131,
+    132
+   ],
+   [
+    "replace",
+    142,
+    143,
+    132,
+    133,
+    [
+     "### **SHIPPED** 1.7.0 — minor — search filters and batch"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    133,
+    134
+   ],
+   [
+    "replace",
+    144,
+    145,
+    134,
+    135,
+    [
+     " * #134, #136, #144 — `logosdb_search_filtered`, `logosdb_search_batch`, `logosdb_get_many` on the C core plus Python and Node. Ships with `logosdb-mcp-server` **1.4.6**."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    135,
+    136
+   ],
+   [
+    "replace",
+    146,
+    147,
+    136,
+    137,
+    [
+     "Episodic memory pattern (#136): store visit counts in a sidecar keyed by row id, one database directory per discrete action, use `min_score` to decide update vs `put`, and replay with `search_batch`."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    137,
+    138
+   ],
+   [
+    "replace",
+    148,
+    149,
+    138,
+    139,
+    [
+     "### **SHIPPED** 1.6.0 — minor — BreadBowl-Embed slots"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    139,
+    140
+   ],
+   [
+    "replace",
+    150,
+    151,
+    140,
+    141,
+    [
+     " * Examples, helper, CPU SciFact benchmark script, and docs/breadbowl-embed.md. Optional Python layout; no change to default MiniLM path. Ships with `logosdb-mcp-server` **1.4.5**."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    141,
+    142
+   ],
+   [
+    "replace",
+    152,
+    153,
+    142,
+    143,
+    [
+     "### **SHIPPED** 1.5.1 — patch — search score ranges"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    143,
+    144
+   ],
+   [
+    "replace",
+    154,
+    155,
+    144,
+    145,
+    [
+     " * #142 — Document `SearchHit.score` range per distance metric (comments only). Ships with `logosdb-mcp-server` **1.4.4**."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    145,
+    146
+   ],
+   [
+    "replace",
+    156,
+    157,
+    146,
+    147,
+    [
+     "### **SHIPPED** 1.5.0 — minor — live ids and bulk export"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    147,
+    148
+   ],
+   [
+    "replace",
+    158,
+    159,
+    148,
+    149,
+    [
+     " * #135 — `logosdb_live_ids`, Python `live_ids()`, Node `liveIds()`, `rawVectors()`, `exportNdjson()`. Ships with `logosdb-mcp-server` **1.4.4**."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    149,
+    150
+   ],
+   [
+    "replace",
+    160,
+    161,
+    150,
+    151,
+    [
+     "### **SHIPPED** 1.4.0 — minor — storage dtype"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    151,
+    152
+   ],
+   [
+    "replace",
+    162,
+    163,
+    152,
+    153,
+    [
+     " * #139 — `dtype` option on Node and Python `DB` constructors (`DTYPE_FLOAT32` / `DTYPE_FLOAT16` / `DTYPE_INT8`). Reopening with the wrong dtype fails. Ships with `logosdb-mcp-server` **1.4.3**."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    153,
+    154
+   ],
+   [
+    "replace",
+    164,
+    165,
+    154,
+    155,
+    [
+     "### **SHIPPED** 1.3.0 — minor — durability and compaction"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    155,
+    156
+   ],
+   [
+    "replace",
+    166,
+    167,
+    156,
+    157,
+    [
+     " * #138 — `sync()`, `stats()`, and `compact(src, dst)` on Python and Node.js bindings (C API unchanged). Ships with `logosdb-mcp-server` **1.4.2**."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    170,
+    157,
+    160
+   ],
+   [
+    "replace",
+    170,
+    172,
+    160,
+    162,
+    [
+     " * #10 — Windows support: abstract POSIX file I/O behind a portable layer",
+     " * #111 — Finish Python integration-adapter security audit (partially addressed in 1.0.0 for `vibe.py`)"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    177,
+    162,
+    167
+   ],
+   [
+    "replace",
+    177,
+    180,
+    167,
+    170,
+    [
+     " * Breaking changes to `include/logosdb/logosdb.h` or on-disk layout require a future major version, with migration notes.",
+     " * Tier-1 platforms for 1.x are **Linux and macOS**; Windows remains tracked in #10.",
+     " * Backup/restore and doctor tooling shipped in earlier 0.x releases; further hardening continues on the 1.x line."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    190,
+    170,
+    180
+   ],
+   [
+    "replace",
+    190,
+    191,
+    180,
+    181,
+    [
+     "This project supports CMake out of the box."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    201,
+    181,
+    191
+   ],
+   [
+    "replace",
+    201,
+    202,
+    191,
+    192,
+    [
+     "|Target|Description|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    203,
+    192,
+    193
+   ],
+   [
+    "replace",
+    203,
+    207,
+    193,
+    197,
+    [
+     "|`logosdb`|Static library (`liblogosdb.a`)|",
+     "|`logosdb-cli`|Command-line tool for put, search, info|",
+     "|`logosdb-bench`|Benchmark: HNSW vs brute-force, with ChromaDB comparison|",
+     "|`logosdb-test`|Unit tests|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    214,
+    197,
+    204
+   ],
+   [
+    "replace",
+    214,
+    234,
+    204,
+    205,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    242,
+    205,
+    213
+   ],
+   [
+    "replace",
+    242,
+    264,
+    213,
+    214,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    272,
+    214,
+    222
+   ],
+   [
+    "replace",
+    272,
+    291,
+    222,
+    223,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    299,
+    223,
+    231
+   ],
+   [
+    "replace",
+    299,
+    315,
+    231,
+    232,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    323,
+    232,
+    240
+   ],
+   [
+    "replace",
+    323,
+    334,
+    240,
+    241,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    342,
+    241,
+    249
+   ],
+   [
+    "replace",
+    342,
+    352,
+    249,
+    250,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    356,
+    250,
+    254
+   ],
+   [
+    "replace",
+    356,
+    357,
+    254,
+    255,
+    [
+     "LogosDB ships Python bindings built with pybind11 and scikit-build-core."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    376,
+    255,
+    274
+   ],
+   [
+    "replace",
+    376,
+    401,
+    274,
+    275,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    401,
+    409,
+    275,
+    283
+   ],
+   [
+    "replace",
+    409,
+    419,
+    283,
+    284,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    427,
+    284,
+    292
+   ],
+   [
+    "replace",
+    427,
+    438,
+    292,
+    293,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    438,
+    446,
+    293,
+    301
+   ],
+   [
+    "replace",
+    446,
+    453,
+    301,
+    302,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    461,
+    302,
+    310
+   ],
+   [
+    "replace",
+    461,
+    469,
+    310,
+    311,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    469,
+    477,
+    311,
+    319
+   ],
+   [
+    "replace",
+    477,
+    482,
+    319,
+    320,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    482,
+    492,
+    320,
+    330
+   ],
+   [
+    "replace",
+    492,
+    493,
+    330,
+    331,
+    [
+     "|Dataset|Dim|Disk|Typical Query RAM|"
+    ]
+   ],
+   [
+    "equal",
+    493,
+    494,
+    331,
+    332
+   ],
+   [
+    "replace",
+    494,
+    497,
+    332,
+    335,
+    [
+     "|100K|384|153 MB|<20 MB|",
+     "|1M|384|1.5 GB|<100 MB|",
+     "|10M|384|15 GB|<200 MB|"
+    ]
+   ],
+   [
+    "equal",
+    497,
+    506,
+    335,
+    344
+   ],
+   [
+    "replace",
+    506,
+    523,
+    344,
+    345,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    523,
+    525,
+    345,
+    347
+   ],
+   [
+    "replace",
+    525,
+    526,
+    347,
+    348,
+    [
+     "See docs/rag-on-prem.md for complete guide including:"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    530,
+    348,
+    352
+   ],
+   [
+    "replace",
+    530,
+    531,
+    352,
+    353,
+    [
+     "See docs/sizing.md for detailed disk/RAM formulas and the `python -m logosdb.sizing` calculator."
+    ]
+   ],
+   [
+    "equal",
+    531,
+    549,
+    353,
+    371
+   ],
+   [
+    "replace",
+    549,
+    573,
+    371,
+    372,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    573,
+    589,
+    372,
+    388
+   ],
+   [
+    "replace",
+    589,
+    596,
+    388,
+    389,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    596,
+    600,
+    389,
+    393
+   ],
+   [
+    "replace",
+    600,
+    601,
+    393,
+    394,
+    [
+     "The `logosdb` package provides native bindings (N-API). The binding stores vectors you supply; it does not embed text. For a bundled embedding backend in an MCP agent, use `logosdb-mcp-server` below."
+    ]
+   ],
+   [
+    "equal",
+    601,
+    615,
+    394,
+    408
+   ],
+   [
+    "replace",
+    615,
+    616,
+    408,
+    409,
+    [
+     "Full API notes: nodejs/README.md."
+    ]
+   ],
+   [
+    "equal",
+    616,
+    625,
+    409,
+    418
+   ],
+   [
+    "replace",
+    625,
+    631,
+    418,
+    419,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    631,
+    635,
+    419,
+    423
+   ],
+   [
+    "replace",
+    635,
+    637,
+    423,
+    425,
+    [
+     "`logosdb-mcp-server` is a Model Context Protocol server that",
+     "exposes LogosDB to **Claude Code** (and any other MCP client) over stdio. It lets Claude index"
+    ]
+   ],
+   [
+    "equal",
+    637,
+    646,
+    425,
+    434
+   ],
+   [
+    "replace",
+    646,
+    647,
+    434,
+    435,
+    [
+     "- **Claude Code** installed and signed in (overview)."
+    ]
+   ],
+   [
+    "equal",
+    647,
+    657,
+    435,
+    445
+   ],
+   [
+    "replace",
+    657,
+    658,
+    445,
+    446,
+    [
+     "That installs the `mcp` workspace and runs **`prepare`**, which compiles TypeScript to `mcp/dist/index.js`. After you change MCP sources, run `npm run mcp:build` at the root or `npm run build` inside `mcp/`."
+    ]
+   ],
+   [
+    "equal",
+    658,
+    659,
+    446,
+    447
+   ],
+   [
+    "replace",
+    659,
+    660,
+    447,
+    448,
+    [
+     "**Option B — Any other project (published `logosdb-mcp-server`).** In your app’s root:"
+    ]
+   ],
+   [
+    "equal",
+    660,
+    671,
+    448,
+    459
+   ],
+   [
+    "replace",
+    671,
+    672,
+    459,
+    460,
+    [
+     "**If you use Option A (this clone):** the repo already contains `.claude/mcp.json`:"
+    ]
+   ],
+   [
+    "equal",
+    672,
+    677,
+    460,
+    465
+   ],
+   [
+    "replace",
+    677,
+    686,
+    465,
+    466,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    686,
+    688,
+    466,
+    468
+   ],
+   [
+    "replace",
+    688,
+    689,
+    468,
+    469,
+    [
+     "Open **this folder** as the Claude Code project so `./mcp/dist/index.js` resolves. If the client’s cwd is **not** the repo root, set `\"args\"` to an **absolute** path to `mcp/dist/index.js` (see Installing locally — Option C)."
+    ]
+   ],
+   [
+    "equal",
+    689,
+    696,
+    469,
+    476
+   ],
+   [
+    "replace",
+    696,
+    705,
+    476,
+    477,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    705,
+    707,
+    477,
+    479
+   ],
+   [
+    "replace",
+    707,
+    708,
+    479,
+    480,
+    [
+     "Default embeddings are **local Transformers.js** (no API keys); first run may download model weights. Optional **Ollama / OpenAI / Voyage** env vars are documented in `mcp/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    708,
+    711,
+    480,
+    483
+   ],
+   [
+    "replace",
+    711,
+    712,
+    483,
+    484,
+    [
+     "The server only indexes files that resolve under **`process.cwd()`** or **`LOGOSDB_INDEX_ROOT`** (if set). Symlinks that escape those roots are rejected. Keep indexing paths inside the project you opened, or set `LOGOSDB_INDEX_ROOT` to an absolute allowed root (details in `mcp/README.md` — Path confinement)."
+    ]
+   ],
+   [
+    "equal",
+    712,
+    725,
+    484,
+    497
+   ],
+   [
+    "replace",
+    725,
+    726,
+    497,
+    498,
+    [
+     "Use **one embedding backend consistently** per namespace on disk (do not change model dimension on existing data). See Environment variables and `mcp/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    726,
+    729,
+    498,
+    501
+   ],
+   [
+    "replace",
+    729,
+    730,
+    501,
+    502,
+    [
+     "Copy the **`CLAUDE.md`** template block from Agent instructions (`CLAUDE.md` and similar) into your project so the agent indexes and searches without being reminded every session."
+    ]
+   ],
+   [
+    "equal",
+    730,
+    733,
+    502,
+    505
+   ],
+   [
+    "replace",
+    733,
+    734,
+    505,
+    506,
+    [
+     "|Symptom|What to try|"
+    ]
+   ],
+   [
+    "equal",
+    734,
+    735,
+    506,
+    507
+   ],
+   [
+    "replace",
+    735,
+    739,
+    507,
+    511,
+    [
+     "|MCP fails to start / “Cannot find module”|From the same cwd Claude uses, run `node ./mcp/dist/index.js` (Option A) or `npx -y logosdb-mcp-server` (Option C) in a terminal; fix missing `npm install` or broken path.|",
+     "|Relative `./mcp/dist/index.js` not found|Use an **absolute** `args` path to `index.js`, or open the correct folder as the project root.|",
+     "|`logosdb_index_file` rejects a path|Path is outside cwd / `LOGOSDB_INDEX_ROOT`; use a path inside the project or set `LOGOSDB_INDEX_ROOT`.|",
+     "|Search looks wrong after changing model|New embeddings must use a **fresh** `LOGOSDB_PATH` or new namespace; dimensions must match.|"
+    ]
+   ],
+   [
+    "equal",
+    739,
+    740,
+    511,
+    512
+   ],
+   [
+    "replace",
+    740,
+    741,
+    512,
+    513,
+    [
+     "**Google Antigravity:** same stdio MCP pattern (`node` + local script, or `npx` + package). Step-by-step: `mcp/README.md` — Google Antigravity."
+    ]
+   ],
+   [
+    "equal",
+    741,
+    742,
+    513,
+    514
+   ],
+   [
+    "replace",
+    742,
+    743,
+    514,
+    515,
+    [
+     "**Codex:** the repo marketplace is `.agents/plugins/marketplace.json` and the plugin is `plugins/codex-semantic-memory`. Indexing uses `chunking: \"auto\"` (function and class boundaries, Markdown headings, paragraph and sentence splits, file path and line range on each row). The plugin launches `logosdb-mcp-server` 1.4.7 (those chunkers, plus id allow/deny filters, `min_score`, `search_batch`, and `get_many`). That patch is in this tree and is not on npm until it is published; install instructions are in the plugin README."
+    ]
+   ],
+   [
+    "equal",
+    743,
+    746,
+    515,
+    518
+   ],
+   [
+    "replace",
+    746,
+    747,
+    518,
+    519,
+    [
+     "This repo ships **project slash commands** under .claude/commands/ (in addition to `.claude/mcp.json` for the MCP server):"
+    ]
+   ],
+   [
+    "equal",
+    747,
+    748,
+    519,
+    520
+   ],
+   [
+    "replace",
+    748,
+    749,
+    520,
+    521,
+    [
+     "|Command|Role|"
+    ]
+   ],
+   [
+    "equal",
+    749,
+    750,
+    521,
+    522
+   ],
+   [
+    "replace",
+    750,
+    753,
+    522,
+    525,
+    [
+     "|`/index`|Index a **file or directory** via `logosdb_index_file` with **`incremental: true`** (new/changed files only; `commands/index.md`)|",
+     "|`/search`|Semantic search; optional ISO `ts_from` / `ts_to` on the MCP tool (`commands/search.md`)|",
+     "|`/forget`|Delete by row `id` **or** by natural-language `query` (`commands/forget.md`)|"
+    ]
+   ],
+   [
+    "equal",
+    753,
+    762,
+    525,
+    534
+   ],
+   [
+    "replace",
+    762,
+    774,
+    534,
+    535,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    774,
+    778,
+    535,
+    539
+   ],
+   [
+    "replace",
+    778,
+    779,
+    539,
+    540,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    779,
+    780,
+    540,
+    541
+   ],
+   [
+    "replace",
+    780,
+    788,
+    541,
+    549,
+    [
+     "|`LOGOSDB_PATH`|`./.logosdb`|Root directory for all namespace databases|",
+     "|`EMBEDDING_PROVIDER`|*(local)*|Omit for Transformers.js on-device; or `ollama`, `openai`, `voyage`|",
+     "|`TRANSFORMERS_MODEL`|`Xenova/all-MiniLM-L6-v2`|Local embedding model (bundled MCP path)|",
+     "|`OLLAMA_*`|—|See `mcp/README.md` when using Ollama|",
+     "|`OPENAI_API_KEY`|—|Required when `EMBEDDING_PROVIDER=openai`|",
+     "|`VOYAGE_API_KEY`|—|Required when `EMBEDDING_PROVIDER=voyage`|",
+     "|`LOGOSDB_CHUNK_SIZE`|`800`|Target characters per chunk for `\"legacy\"` and `\"section\"` chunking modes|",
+     "|`LOGOSDB_CHUNK_MODE`|`auto`|Chunking strategy: `auto` (per-extension), `line` (code), `section` (markdown/rst), `legacy` (original paragraph/char). See `mcp/README.md` — Chunking strategies.|"
+    ]
+   ],
+   [
+    "equal",
+    788,
+    801,
+    549,
+    562
+   ],
+   [
+    "replace",
+    801,
+    802,
+    562,
+    563,
+    [
+     "|Tool|Description|"
+    ]
+   ],
+   [
+    "equal",
+    802,
+    803,
+    563,
+    564
+   ],
+   [
+    "replace",
+    803,
+    809,
+    564,
+    570,
+    [
+     "|`logosdb_index`|Embed and store a text snippet in a namespace|",
+     "|`logosdb_index_file`|Chunk, embed, and store a file or tree; optional **`incremental: true`** (skip unchanged, replace changed, prune deleted under a directory). When the path lives inside a Git working tree the walker honours `.gitignore` (root + nested + `.git/info/exclude` + global excludes) by default; disable with `respect_gitignore: false` or `LOGOSDB_RESPECT_GITIGNORE=0`.|",
+     "|`logosdb_search`|Semantic search; optional `ts_from` / `ts_to` (ISO 8601) for timestamp-window filter|",
+     "|`logosdb_list`|List all namespaces|",
+     "|`logosdb_info`|Stats for a namespace (count, dimension, path)|",
+     "|`logosdb_delete`|Delete by row `id`, or by natural-language `query` (`search_top_k`, `match_rank`)|"
+    ]
+   ],
+   [
+    "equal",
+    809,
+    865,
+    570,
+    626
+   ],
+   [
+    "replace",
+    865,
+    866,
+    626,
+    627,
+    [
+     "This repository’s checked-in `.claude/mcp.json` uses a **relative** path `./mcp/dist/index.js` after **`npm install` from the repo root** (workspace `prepare`). For **other** clients or if the process cwd is not the repo root, use an **absolute** path to `mcp/dist/index.js`:"
+    ]
+   ],
+   [
+    "equal",
+    866,
+    888,
+    627,
+    649
+   ],
+   [
+    "replace",
+    888,
+    892,
+    649,
+    653,
+    [
+     " LogosDB: version 1.8.0",
+     " CPU: Apple M-series (ARM64)",
+     " Dim: 2048",
+     " HNSW M: 16, ef_construction: 200, ef_search: 50"
+    ]
+   ],
+   [
+    "equal",
+    892,
+    895,
+    653,
+    656
+   ],
+   [
+    "replace",
+    895,
+    898,
+    656,
+    659,
+    [
+     " put (1K vectors): ~50 µs/op (~20,000 inserts/sec)",
+     " put (10K vectors): ~80 µs/op (~12,500 inserts/sec)",
+     " put (100K vectors): ~120 µs/op (~8,300 inserts/sec)"
+    ]
+   ],
+   [
+    "equal",
+    898,
+    903,
+    659,
+    664
+   ],
+   [
+    "replace",
+    903,
+    906,
+    664,
+    667,
+    [
+     " HNSW top-5 (1K): ~0.1 ms/query",
+     " HNSW top-5 (10K): ~0.3 ms/query",
+     " HNSW top-5 (100K): ~1.2 ms/query"
+    ]
+   ],
+   [
+    "equal",
+    906,
+    907,
+    667,
+    668
+   ],
+   [
+    "replace",
+    907,
+    910,
+    668,
+    671,
+    [
+     " Brute-force top-5 (1K): ~0.3 ms/query",
+     " Brute-force top-5 (10K): ~2.5 ms/query",
+     " Brute-force top-5 (100K): ~25 ms/query"
+    ]
+   ],
+   [
+    "equal",
+    910,
+    915,
+    671,
+    676
+   ],
+   [
+    "replace",
+    915,
+    916,
+    676,
+    677,
+    [
+     "VectorDB Bench is the standard open-source harness for comparing vector databases at realistic scale (load, optimize, serial/concurrent search, recall). LogosDB is integrated as a first-class backend:"
+    ]
+   ],
+   [
+    "equal",
+    916,
+    917,
+    677,
+    678
+   ],
+   [
+    "replace",
+    917,
+    918,
+    678,
+    679,
+    [
+     "|Location|Role|"
+    ]
+   ],
+   [
+    "equal",
+    918,
+    919,
+    679,
+    680
+   ],
+   [
+    "replace",
+    919,
+    923,
+    680,
+    684,
+    [
+     "|`vectordb_bench/backend/clients/logosdb/`|Client: `config.py`, `logosdb.py`, `cli.py`|",
+     "|`vectordb_bench/backend/clients/__init__.py`|`DB.LogosDB` enum + `init_cls` / `config_cls` / `case_config_cls` mappings|",
+     "|`vectordb_bench/cli/vectordbbench.py`|CLI subcommand `logosdb`|",
+     "|`pyproject.toml`|Optional extra `logosdb` (installs the Python bindings used by the client)|"
+    ]
+   ],
+   [
+    "equal",
+    923,
+    928,
+    684,
+    689
+   ],
+   [
+    "replace",
+    928,
+    929,
+    689,
+    690,
+    [
+     "|Metric|Value|"
+    ]
+   ],
+   [
+    "equal",
+    929,
+    930,
+    690,
+    691
+   ],
+   [
+    "replace",
+    930,
+    937,
+    691,
+    698,
+    [
+     "|Load duration|340.4 s|",
+     "|Insert duration|339.6 s|",
+     "|Optimize duration|0.8 s|",
+     "|Serial latency p99|4.6 ms|",
+     "|Serial latency p95|4.0 ms|",
+     "|Recall@100|**0.9347**|",
+     "|NDCG|**0.9464**|"
+    ]
+   ],
+   [
+    "equal",
+    937,
+    955,
+    698,
+    716
+   ],
+   [
+    "replace",
+    955,
+    956,
+    716,
+    717,
+    [
+     "Standard qdrant/vector-db-benchmark harness, **1.18M × 25** vectors, **cosine** distance (angular). Serial search."
+    ]
+   ],
+   [
+    "equal",
+    956,
+    957,
+    717,
+    718
+   ],
+   [
+    "replace",
+    957,
+    958,
+    718,
+    719,
+    [
+     "|Metric|Value|"
+    ]
+   ],
+   [
+    "equal",
+    958,
+    959,
+    719,
+    720
+   ],
+   [
+    "replace",
+    959,
+    964,
+    720,
+    725,
+    [
+     "|Upload time|345 s|",
+     "|Mean precision@10|0.939|",
+     "|RPS|9,401|",
+     "|Mean latency|0.092 ms|",
+     "|p99 latency|0.146 ms|"
+    ]
+   ],
+   [
+    "equal",
+    964,
+    965,
+    725,
+    726
+   ],
+   [
+    "replace",
+    965,
+    966,
+    726,
+    727,
+    [
+     "Source: qdrant/vector-db-benchmark."
+    ]
+   ],
+   [
+    "equal",
+    966,
+    973,
+    727,
+    734
+   ],
+   [
+    "replace",
+    973,
+    974,
+    734,
+    735,
+    [
+     "|Metric|ChromaDB|LogosDB|"
+    ]
+   ],
+   [
+    "equal",
+    974,
+    975,
+    735,
+    736
+   ],
+   [
+    "replace",
+    975,
+    985,
+    736,
+    746,
+    [
+     "|Language|Python + C (hnswlib)|Pure C/C++|",
+     "|Search algorithm|HNSW|HNSW (same hnswlib)|",
+     "|Storage|SQLite + Parquet|Binary mmap + JSONL|",
+     "|Startup overhead|Python runtime + deps|Zero (linked library)|",
+     "|Embedding generation|Built-in (Sentence Transformers)|External (caller provides vectors)|",
+     "|Target use case|General-purpose vector store|Embedded LLM inference memory|",
+     "|Search latency (100K, dim=2048)|~5-10 ms|~1-3 ms|",
+     "|Memory footprint (100K, dim=2048)|~1.5 GB (Python + SQLite)|~800 MB (mmap)|",
+     "|Cold start|~2-5 s (Python imports)|<10 ms|",
+     "|Dependencies|Python, NumPy, SQLite, hnswlib|hnswlib (header-only, vendored)|"
+    ]
+   ],
+   [
+    "equal",
+    985,
+    990,
+    746,
+    751
+   ],
+   [
+    "replace",
+    990,
+    1014,
+    751,
+    775,
+    [
+     " include/logosdb/logosdb.h Public C/C++ API (start here)",
+     " src/logosdb.cpp Core engine: wires storage + index + metadata",
+     " src/storage.h / storage.cpp Fixed-stride binary vector file with mmap",
+     " src/metadata.h / metadata.cpp Append-only JSONL text + timestamp store",
+     " src/hnsw_index.h / .cpp Thin wrapper around hnswlib",
+     " tools/logosdb-cli.cpp Command-line interface",
+     " tools/logosdb-bench.cpp Benchmark tool",
+     " tests/test_doctest.cpp C++ unit tests (doctest, incl. CLI integration)",
+     " tests/test_stress.cpp Stress/property tests (opt-in via --test-suite=stress)",
+     " tests/python/test_smoke.py Python smoke tests (pytest)",
+     " python/src/bindings.cpp pybind11 Python bindings",
+     " python/logosdb/ Python package (logosdb._core + stubs)",
+     " examples/python/ Python usage examples",
+     " pyproject.toml Python build/config (scikit-build-core)",
+     " third_party/hnswlib/ Vendored hnswlib (header-only)",
+     " package.json / package-lock.json Private npm workspace (MCP + `nodejs` logosdb); `npm install` at repo root only",
+     " nodejs/ npm `logosdb` native bindings (publish from this directory)",
+     " n8n/ n8n community node (`n8n-nodes-logosdb`)",
+     " assets/banners/ LinkedIn release banners (e.g. `linkedin-v1.4.0.png`)",
+     " mcp/ MCP server (logosdb-mcp-server npm package)",
+     " .claude/mcp.json Claude Code MCP config (local `node ./mcp/dist/index.js`)",
+     " .claude/commands/ Slash command prompts (/index, /search, /forget)",
+     " CHANGELOG Release history",
+     " LICENSE MIT license text"
+    ]
+   ],
+   [
+    "equal",
+    1014,
+    1016,
+    775,
+    777
+   ],
+   [
+    "replace",
+    1016,
+    1027,
+    777,
+    778,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "211487f07a90+2": {
+  "fn": "opengauss-mirror/openGauss-MemoryWorkload",
+  "clean_ver": "2",
+  "raw_lines": 38,
+  "ops": [
+   [
+    "equal",
+    0,
+    38,
+    0,
+    38
+   ],
+   [
+    "replace",
+    38,
+    75,
+    38,
+    39,
+    [
+     "…（37 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    79,
+    39,
+    43
+   ],
+   [
+    "replace",
+    79,
+    92,
+    43,
+    56,
+    [
+     "|组件|职责|",
+     "|---|---|",
+     "|`cli.py`|对外命令入口，支持 skill 列举、校验、计划生成、run、smoke、score、analyze。|",
+     "|`loader.py` / `manifests.py`|发现并加载目录型 Skill，解析 manifest，校验 Skill 元数据。|",
+     "|`planner.py`|根据 benchmark、agent、memory backend、hardware profile 生成执行计划。|",
+     "|`integration.py`|串联 Skill 能力，解析 benchmark entrypoint，执行外部 runner 或 smoke。|",
+     "|`workflow.py` / `workflow_operators.py`|执行平台原生 case/step workflow，分发 Agent、Shell、HTTP、Memory 和 Poll Operator。|",
+     "|`workflow_inputs.py`|校验 Step 顺序和引用，并在运行时解析 `$ref`、`$template` 输入。|",
+     "|`resource_monitor.py`|采集 CPU、进程级内存、IO 等资源数据，并写入 `artifacts/monitor/`。|",
+     "|`storage.py`|建立标准 run 目录，写入 `run.json`、`records/`、`logs/`、`reports/`。|",
+     "|`result_analysis.py`|对 run 结果做二次分析，生成 `analysis.json`、`analysis.md`、`run_report.html`。|",
+     "|`external_report_import.py`|将外部 benchmark runner 的结果导入平台统一结果结构。|",
+     "|`adapters/` 和 `*_bridge.py`|承接具体外部系统的桥接逻辑，例如 LoCoMo/locomo_test 结果、耗时和诊断导入。|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    111,
+    56,
+    75
+   ],
+   [
+    "replace",
+    111,
+    112,
+    75,
+    76,
+    [
+     "- `skills/instrumentation/`：供 meta agent 阅读的指导型 Skill，例如 memory-system-auto-instrumentation 及其可复制的 meta-agent prompt。这类 Skill 不由 Integration Skill loader 加载，也不需要 `manifest.yaml`。"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    245,
+    76,
+    209
+   ],
+   [
+    "replace",
+    245,
+    253,
+    209,
+    210,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    311,
+    210,
+    268
+   ],
+   [
+    "replace",
+    311,
+    338,
+    268,
+    269,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    338,
+    363,
+    269,
+    294
+   ],
+   [
+    "replace",
+    363,
+    367,
+    294,
+    295,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    367,
+    461,
+    295,
+    389
+   ],
+   [
+    "replace",
+    461,
+    465,
+    389,
+    390,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    465,
+    481,
+    390,
+    406
+   ],
+   [
+    "replace",
+    481,
+    503,
+    406,
+    407,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    558,
+    407,
+    462
+   ],
+   [
+    "replace",
+    558,
+    559,
+    462,
+    463,
+    [
+     "新增 `--workload-config workloads.yaml`：配置每个用户的 JSONL、固定目标实例和速率，支持 backend_direct 与 OpenClaw（`--agent openclaw`）、external/managed 实例，输出每用户/实例 JSON、CSV 与 HTML。详见 多用户回放配置、隔离探针与报告说明。旧 `--data-path` 路径保持不变，两者互斥。"
+    ]
+   ],
+   [
+    "equal",
+    559,
+    568,
+    463,
+    472
+   ],
+   [
+    "replace",
+    568,
+    573,
+    472,
+    473,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    573,
+    586,
+    473,
+    486
+   ],
+   [
+    "replace",
+    586,
+    594,
+    486,
+    487,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    594,
+    605,
+    487,
+    498
+   ],
+   [
+    "replace",
+    605,
+    607,
+    498,
+    500,
+    [
+     " `records/case-progress/` 在每题执行及评分结束后原子保存进度，异常中断后可用于排查，",
+     " 尚不提供自动续跑。"
+    ]
+   ],
+   [
+    "equal",
+    607,
+    608,
+    500,
+    501
+   ],
+   [
+    "replace",
+    608,
+    610,
+    501,
+    503,
+    [
+     " 回答和 Judge 共用模型接口时，两队列会竞争同一额度，建议先用 `2` 或 `4`，按限流情况调整。",
+     " 比较耗时应使用运行起止时间；并发任务耗时之和不是总墙钟时间。"
+    ]
+   ],
+   [
+    "equal",
+    610,
+    614,
+    503,
+    507
+   ],
+   [
+    "replace",
+    614,
+    615,
+    507,
+    508,
+    [
+     "准备方法、归档检查与运行限制见 适配说明。"
+    ]
+   ],
+   [
+    "equal",
+    615,
+    620,
+    508,
+    513
+   ],
+   [
+    "replace",
+    620,
+    621,
+    513,
+    514,
+    [
+     "服务配置、接口差异及标准运行命令见 Mem0 适配说明。"
+    ]
+   ],
+   [
+    "equal",
+    621,
+    622,
+    514,
+    515
+   ],
+   [
+    "replace",
+    622,
+    623,
+    515,
+    516,
+    [
+     "该路径通过 TypeScript SDK 直连存储；专用环境、原生日志验证及空结果限制见 OpenClaw + Mem0。"
+    ]
+   ],
+   [
+    "equal",
+    623,
+    626,
+    516,
+    519
+   ],
+   [
+    "replace",
+    626,
+    627,
+    519,
+    520,
+    [
+     "使用 `memory-bench deploy --config deployment.yaml` 部署 YAML 中的 Agent、记忆系统和可选数据库/Mock，再执行 `memory-bench run --deployment <name>` 跑现有平台原生 workflow。`deploy` 可用 `--agent-config`、`--memory-config` 为指定实例覆盖配置文件字段；`deploy status --deployment <name>` 检查漂移，`undeploy --deployment <name>` 清理部署资源。YAML 格式、共享实例和准备阶段开关见 部署配置说明。"
+    ]
+   ],
+   [
+    "equal",
+    627,
+    667,
+    520,
+    560
+   ],
+   [
+    "replace",
+    667,
+    668,
+    560,
+    561,
+    [
+     "支持 Hindsight `backend_direct`：原生异步 retain、后台任务就绪检查、recall，以及既有准确率和 Token 报告。配置与命令见 Hindsight 接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    668,
+    669,
+    561,
+    562
+   ],
+   [
+    "replace",
+    669,
+    670,
+    562,
+    563,
+    [
+     "Hindsight 官方 OpenClaw 插件的 `agent_plugin` 模式及独立运行要求见 插件接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    670,
+    671,
+    563,
+    564
+   ],
+   [
+    "replace",
+    671,
+    672,
+    564,
+    565,
+    [
+     "JiuwenMemory `backend_direct` 使用原生同步抽取和召回，配置与命令见 JiuwenMemory 接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    672,
+    673,
+    565,
+    566
+   ],
+   [
+    "replace",
+    673,
+    674,
+    566,
+    567,
+    [
+     "OpenClaw + JiuwenMemory 通过统一 `cli run --memory-integration agent_plugin` 使用 v0.2.1 官方 MCP 和 Agent 主动检索，见 MCP 接入说明。"
+    ]
+   ],
+   [
+    "equal",
+    674,
+    677,
+    567,
+    570
+   ],
+   [
+    "replace",
+    677,
+    678,
+    570,
+    571,
+    [
+     "原生测试可使用 `--sample-concurrency 2`，默认 1。六种 OpenClaw 插件组合均可在 LoCoMo 或 LongMemEval 的部署 YAML 中设置 `execution.sample_concurrency`。各系统的存储和身份隔离方式见跨样本并发。"
+    ]
+   ],
+   [
+    "equal",
+    678,
+    679,
+    571,
+    572
+   ],
+   [
+    "replace",
+    679,
+    680,
+    572,
+    573,
+    [
+     "配置、隔离要求及 Token/性能统计边界见 跨样本并发说明。"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

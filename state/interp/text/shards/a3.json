@@ -3134,5 +3134,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1b379d5943af": {
+  "identity": {
+   "one_liner": "本地优先的 AI 会话归档系统，统一采集、检索与审计多工具对话历史",
+   "review": "Polylogue 是一个运行在本地的 AI 会话归档与检索工具，面向使用 Claude Code、Codex、Gemini CLI 等编码代理及 ChatGPT 等网页聊天工具的开发者。它通过读取各工具自身的数据文件、钩子和导出文件采集会话，保留原始字节，解析为统一的会话及谱系模型，支持全文检索、阅读、标注，并经 CLI 与 MCP 供人和代理共同使用。独立模式使用 SQLite 和自有字节存储。",
+   "highlights": [
+    "从各工具写入位置直接读取数据，守护进程无需配置即可开始采集，支持 `polylogue import` 导入下载的数据导出",
+    "保留原始字节并解析为统一的会话与谱系模型，支持带限定符的查询语法（如 repo:、since:）、标注和 --explain 解释",
+    "代理作为一等用户，通过三个 MCP 工具使用与 CLI 相同的命令语法；提供 Nix、NixOS/Home Manager 模块与 Cargo 构建方式"
+   ],
+   "use_cases": [
+    "将 Claude Code、Codex、ChatGPT 等多个 AI 工具的会话历史集中为本地可搜索档案",
+    "让 AI 代理通过 MCP 读取归档并在会话开始时提取摘要（brief）",
+    "对历史会话进行检索、阅读和标注（如以 decision 类型记录备注），用于审计与回溯"
+   ]
+  },
+  "sha": "1b379d5943af",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17ed14145a7e": {
+  "identity": {
+   "one_liner": "为任意 DBI 后端实现日志记录的 R 包",
+   "review": "dblog 是一个 R 包，用于为任意 DBI 后端记录日志，README 提到 Perl 的 DBI::Log 实现了类似机制。它通过包装驱动的方式工作：用 dblog() 包装现有驱动后，所有 DBI 方法调用默认输出到控制台。日志内容为可运行的 R 代码，可在新会话中重放。包处于 experimental 生命周期阶段，已发布于 CRAN。",
+   "highlights": [
+    "通过包装任意 DBI 驱动，将所有 DBI 方法调用记录为可运行的 R 代码日志",
+    "支持将日志重定向到文件，或使用收集型 logger 在事后输出调用与结果",
+    "按需为每个数据库后端生成 DBI 类的子类，以保证方法分派路由正确"
+   ],
+   "use_cases": [
+    "排查和审计访问数据库的代码",
+    "调试 DBItest 测试（README 所述初始用途）",
+    "记录 dplyr/dbplyr 等高层操作背后不明显的底层 DBI 调用"
+   ]
+  },
+  "sha": "17ed14145a7e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

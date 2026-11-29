@@ -3898,5 +3898,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "885d64c8e9b1": {
+  "identity": {
+   "one_liner": "一组用于检测 PostgreSQL 模式问题的原生 SQL 查询集合",
+   "review": "该项目提供一组原始 SQL 查询，用于检查 PostgreSQL 数据库模式中的常见问题，如冗余索引、缺失主键等，共包含 50 项检查。查询可直接在 psql 会话、脚本或监控面板中执行，不依赖外部库。仅保证 PostgreSQL 15–19 维护版本兼容，开发时用 SQLFluff 通过 Docker 对 SQL 做 lint。",
+   "highlights": [
+    "提供 50 项模式检查，涵盖无效/重复/未使用索引、缺失主键、表膨胀、命名规范等问题",
+    "以原生 SQL 查询形式提供，可在 psql、脚本或监控面板中直接运行，无需外部库或框架",
+    "支持 PostgreSQL 15 至 19，项目 SQL 使用 SQLFluff 进行 lint"
+   ],
+   "use_cases": [
+    "在 psql 会话或运维脚本中直接运行 SQL 检查数据库模式问题",
+    "将查询集成到监控面板中对 PostgreSQL 模式做持续检查",
+    "为数据库模式审查提供命名规范、索引和外键方面的检查项"
+   ]
+  },
+  "sha": "885d64c8e9b1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "422c8293dd2d": {
+  "identity": {
+   "one_liner": "基于 NestJS 微服务与 Kafka 事件驱动的外卖平台后端",
+   "review": "Delivery Plus 是一个外卖平台后端，由 API 网关统一入口后的 12 个 NestJS 微服务组成，通过 REST 和 Kafka 事件通信，使用 PostgreSQL 16、Redis、S3 兼容存储，面向客户、司机、餐厅三类应用客户端。事件经事务性 outbox 发布，消费端去重并支持死信队列。支付为模拟实现，前端应用位于独立仓库。",
+   "highlights": [
+    "提供 12 个微服务，经 API 网关访问，JWT 角色区分客户、司机、餐厅所有者权限",
+    "订单与配送事件通过事务性 outbox 写入 Kafka，消费端按组去重、重试三次后进入死信主题并可回放",
+    "购物车与实时追踪基于 Redis，追踪通过 SSE 提供并带轮询回退；支付为模拟实现，生产环境拒绝运行"
+   ],
+   "use_cases": [
+    "搭建外卖配送业务的后端，支撑下单、出餐、派单、配送追踪全流程",
+    "作为事件驱动微服务架构（outbox、Kafka、死信队列）的参考实现",
+    "以 Docker Compose 本地运行完整技术栈，配合三个配套客户端应用联调"
+   ]
+  },
+  "sha": "422c8293dd2d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55f20d278139": {
+  "identity": {
+   "one_liner": "自托管健康数据栈：手机健康与屏幕时间数据写入自有 Postgres 并以 Grafana 展示",
+   "review": "该仓库是 Life Dashboard 应用的后端：接收 Android（Health Connect 与分应用屏幕时间）和 iPhone（Apple Health）推送的 HMAC 签名 JSON，校验后写入 Postgres 的单一 records 表，通过 SQL 视图供六个 Grafana 仪表盘读取，另含可选 MCP 服务器与只读 JSON API。数据留在本地，无云端账户。通过 Docker Compose 或 Helm 图部署，支持 amd64/arm64 镜像。",
+   "highlights": [
+    "接收器校验 HMAC 签名，幂等写入：重复载荷只应用一次，迟到数据不覆盖较新记录，手机端删除会同步删除",
+    "34 种 Android 记录类型与 28 种 iPhone 记录类型存于同一 records 表，dash 视图按时区转换为天、夜、小时和应用维度",
+    "提供六个 Grafana 仪表盘、只读 JSON API 和含只读工具的 MCP 服务器，API 与 MCP 在设置 token 前保持关闭；支持 Docker Compose 与 CloudNativePG 的 Helm 图部署"
+   ],
+   "use_cases": [
+    "在自有 Postgres 中集中查询家庭成员多台 Android/iPhone 的健康与屏幕时间数据",
+    "通过 MCP 服务器让本地或云端模型以只读方式回答个人健康历史相关问题",
+    "在 homelab（含 Raspberry Pi，64 位系统）或 Kubernetes 集群中与 Home Assistant 并行运行的自托管数据管道"
+   ]
+  },
+  "sha": "55f20d278139",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85abd998fac0": {
+  "identity": {
+   "one_liner": "实时团队聊天加内置问题跟踪器，消息可转为议题并保留讨论串。",
+   "review": "Baithak 是一个面向小型团队的实时聊天与问题跟踪应用，工作区含频道、私信、线程、文件上传与全文搜索，消息可一键转为议题并在线程中继续讨论，GitHub webhook 事件可投递到仓库对应频道。技术栈为 Django Channels、MySQL、Redis、React 与 TypeScript，通过 Docker Compose 一键本地运行，MIT 协议，当前为 v0.6.0 预发布版本。",
+   "highlights": [
+    "支持工作区、公开/私有频道、线程、私信、文件上传（ClamAV 病毒扫描、AES-256-GCM 静态加密）与受限权限的全文搜索",
+    "支持从任意消息创建议题，按项目提供带标签、负责人、优先级与看板的跟踪，并接入 GitHub webhook 及通用入站 webhook",
+    "基于 WebSocket 的实时消息，提供提及、表情回应、输入与在线状态、跨设备未读计数及站内与邮件通知"
+   ],
+   "use_cases": [
+    "小型团队在同一应用中同时进行频道沟通与议题跟踪",
+    "将 GitHub 的拉取请求与议题事件投递到指定频道集中查看",
+    "本地通过 Docker Compose 部署自托管团队协作环境"
+   ]
+  },
+  "sha": "85abd998fac0",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33e9de4cd477": {
+  "identity": {
+   "one_liner": "JetBrains Database 风格的数据源插件，含数据库工具窗与 Agent 数据库工具集",
+   "review": "这是 DeepSeek Harness（DSH）的数据库插件，在右侧边栏提供仿 JetBrains Database 的工具窗：数据源树、SQL 查询控制台、数据表浏览、Redis 键空间与结构缓存。预设支持 MySQL、PostgreSQL、SQLite、Oracle、达梦、OceanBase、Redis 等数据源，也可配置任意自定义 JDBC 驱动。面向在 DSH 环境中使用 JetBrains 风格数据库工具窗并让 Agent 查询/操作数据库的用户；结构缓存写入本机插件数据目录，可离线浏览。",
+   "highlights": [
+    "预设 MySQL、MariaDB、PostgreSQL、SQLite、SQL Server、Oracle、Redis、达梦 DM、OceanBase 数据源，并支持自定义 JDBC 驱动（可从 Maven Central / 阿里云镜像下载）",
+    "提供数据源树、SQL 查询控制台、数据表分页浏览、列筛选、CSV/JSON/SQL/Markdown 导出、执行计划与 SQL 格式化功能",
+    "Redis 连接按逻辑库浏览键空间，支持 SCAN 分页、类型筛选与命令执行；结构缓存落盘后可离线展开树结构"
+   ],
+   "use_cases": [
+    "在 DSH 侧边栏集中浏览与查询多种关系型数据库及 Redis",
+    "通过 SQL 控制台执行多语句脚本、查看执行计划并导出查询结果",
+    "在数据库离线或断网时基于本机结构缓存离线浏览 Schema 与表结构"
+   ]
+  },
+  "sha": "33e9de4cd477",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

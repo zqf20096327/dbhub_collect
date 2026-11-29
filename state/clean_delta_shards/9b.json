@@ -28685,5 +28685,2037 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "adbbb2d91121+2": {
+  "fn": "ashfromsky/acquiremock",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "AcquireMock"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " Self-hosted acquiring &amp; payment gateway simulator for realistic fintech testing. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    15,
+    4,
+    9,
+    [
+     " CI Status",
+     " Python 3.12",
+     " FastAPI",
+     " React 19",
+     " PostgreSQL 15"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    9,
+    10
+   ],
+   [
+    "replace",
+    16,
+    19,
+    10,
+    11,
+    [
+     "Section 01: About AcquireMock"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    29,
+    11,
+    21
+   ],
+   [
+    "replace",
+    29,
+    30,
+    21,
+    22,
+    [
+     "Section 02: Features"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    22,
+    23
+   ],
+   [
+    "replace",
+    31,
+    32,
+    23,
+    30,
+    [
+     "|Capability|Summary|",
+     "|---|---|",
+     "|Capability 01: Payment Simulation|**Payment Simulation.** Hosted checkout (`/checkout/{payment_id}`), `EN`/`UK`/`DE`/`RU` localization, Light/Dark themes, `bcrypt` saved cards, and `Strict`/`Lax` CSRF protection.|",
+     "|Capability 02: Transaction Lifecycle|**Transaction Lifecycle.** Atomic SQLModel state transitions (`pending`, `waiting_for_otp`, `paid`, `failed`, `expired`), 15-minute auto-expiry, and protected live search at `/app/payments`.|",
+     "|Capability 03: Scenario Testing|**Scenario Testing.** Deterministic approval (`4444 4444 4444 4444`), `402 INSUFFICIENT_FUNDS` (`5555 5555 5555 5555`), `410 PAYMENT_EXPIRED`, `Idempotency-Key` conflict protection, and `/app/testing` playground.|",
+     "|Capability 04: Webhook Delivery|**Webhook Delivery.** Compact recursively sorted JSON signed with `HMAC-SHA256` (`X-Signature`), `webhook_logs` audit trail (`auto`/`manual`), 5-attempt exponential retry (`10s/20s/40s/80s`), and `/app/webhooks` console.|",
+     "|Capability 05: Developer Integration|**Developer Integration.** SQLite or PostgreSQL via async SQLModel + Alembic, non-root Docker images, pinned SSRF protection (`ALLOW_LOCAL_WEBHOOKS=false`), and SlowAPI rate limits.|"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    30,
+    31
+   ],
+   [
+    "replace",
+    33,
+    44,
+    31,
+    32,
+    [
+     "Section 03: Architecture"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    49,
+    32,
+    37
+   ],
+   [
+    "replace",
+    49,
+    62,
+    37,
+    38,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    64,
+    38,
+    40
+   ],
+   [
+    "replace",
+    64,
+    67,
+    40,
+    41,
+    [
+     "Section 04: Quick Start"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    98,
+    41,
+    72
+   ],
+   [
+    "replace",
+    98,
+    104,
+    72,
+    73,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    113,
+    73,
+    82
+   ],
+   [
+    "replace",
+    113,
+    116,
+    82,
+    83,
+    [
+     "Section 05: Documentation"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    119,
+    83,
+    86
+   ],
+   [
+    "replace",
+    119,
+    123,
+    86,
+    90,
+    [
+     "- Getting Started Guide — Docker Compose, local setup, secrets, migrations, and test cards",
+     "- API Reference — Invoice, checkout (`/api/pay/{payment_id}`), admin auth (`/api/admin/*`), and console (`/api/console/*`) endpoints + rate limits",
+     "- Webhook Guide — Payload schema, `10s / 20s / 40s / 80s` retry backoff, SSRF protections, and recursive `X-Signature` verification in Python, Node.js, PHP, and Ruby",
+     "- Integration Examples: FastAPI | Express | Laravel"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    126,
+    90,
+    93
+   ],
+   [
+    "replace",
+    126,
+    139,
+    93,
+    106,
+    [
+     "|Variable|Default|Description|",
+     "|---|---|---|",
+     "|`WEBHOOK_SECRET`|**Required**|Strong secret (>= 32 chars) for HMAC-SHA256 `X-Signature` signing|",
+     "|`SESSION_SECRET`|**Required**|Distinct strong secret (>= 32 chars) for signed admin & customer cookies|",
+     "|`ADMIN_USERNAME`|**Required**|Administrator login username for `/app/login` & `/api/console/*`|",
+     "|`ADMIN_PASSWORD_HASH`|**Required**|Bcrypt password hash (`$2b$12$...`) for administrator login|",
+     "|`DATABASE_URL`|`sqlite+aiosqlite:///./acquiremock.db`|Async database DSN (`sqlite+aiosqlite` or `postgresql+asyncpg`)|",
+     "|`ALLOW_LOCAL_WEBHOOKS`|`false`|Keep `false` in production; enable only for localhost webhook dev testing|",
+     "|`ENABLE_EMBEDDED_WORKER`|`false`|Run dedicated worker (`python -m app.worker`) in production|",
+     "|`CURRENCY_CODE` / `CURRENCY_SYMBOL`|`USD` / `$`|Currency display & decimal precision (0, 2, or 3 decimals)|",
+     "|`PAYMENT_TTL_MINUTES`|`15`|Invoice expiration timeout in minutes|",
+     "|`WEBHOOK_MAX_ATTEMPTS`|`5`|Maximum webhook delivery attempts (1 initial + 4 retries)|",
+     "|`WEBHOOK_TIMEOUT_SECONDS`|`10`|Per-request outgoing webhook HTTP timeout|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    146,
+    106,
+    113
+   ],
+   [
+    "replace",
+    146,
+    154,
+    113,
+    114,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    156,
+    114,
+    116
+   ],
+   [
+    "replace",
+    156,
+    157,
+    116,
+    117,
+    [
+     "Section 06: Community & Contributing"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    117,
+    118
+   ],
+   [
+    "replace",
+    158,
+    159,
+    118,
+    119,
+    [
+     "Contributions are welcome! Please read CONTRIBUTING.md before opening a pull request."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    119,
+    120
+   ],
+   [
+    "replace",
+    160,
+    164,
+    120,
+    122,
+    [
+     "- GitHub Issues",
+     "- GitHub Discussions"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "b062b711195c+2": {
+  "fn": "nwoolls/mailboat",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "delete",
+    0,
+    4,
+    0,
+    0
+   ],
+   [
+    "equal",
+    4,
+    10,
+    0,
+    6
+   ],
+   [
+    "replace",
+    10,
+    11,
+    6,
+    7,
+    [
+     "▶ Watch the 28-second trailer"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    18,
+    8,
+    14,
+    [
+     "CI",
+     "OpenSSF Scorecard",
+     "OpenSSF Best Practices",
+     "License: GPL-3.0",
+     "Platforms: macOS and Windows",
+     "Built with Tauri, Rust and React"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    14,
+    15
+   ],
+   [
+    "replace",
+    19,
+    20,
+    15,
+    16,
+    [
+     "Website · Get started · Features · Privacy · Build from source · Roadmap · Architecture"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    16,
+    17
+   ],
+   [
+    "replace",
+    21,
+    27,
+    17,
+    18,
+    [
+     " Mailboat showing a unified inbox of two Gmail accounts, with a conversation open"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    18,
+    21
+   ],
+   [
+    "replace",
+    30,
+    31,
+    21,
+    22,
+    [
+     "> releases page, and it"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    41,
+    22,
+    32
+   ],
+   [
+    "replace",
+    41,
+    43,
+    32,
+    34,
+    [
+     " by side, each with its own color. Threads never merge across accounts, and",
+     " every action uses the account the mail belongs to."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    34,
+    35
+   ],
+   [
+    "replace",
+    44,
+    45,
+    35,
+    36,
+    [
+     " `r`…), and a command palette on ⌘K for everything else."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    36,
+    37
+   ],
+   [
+    "replace",
+    46,
+    47,
+    37,
+    38,
+    [
+     " own search (`from:`, `has:attachment`…) merged in as it arrives."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    38,
+    39
+   ],
+   [
+    "replace",
+    48,
+    50,
+    39,
+    41,
+    [
+     " with no scripts. Known tracking pixels, and known tracking codes in",
+     " links, are removed, and dark mode recolors email instead of inverting it."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    41,
+    42
+   ],
+   [
+    "replace",
+    51,
+    52,
+    42,
+    43,
+    [
+     " on the row; invitations get Yes, Maybe and No right in the email, answered through Google Calendar."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    43,
+    44
+   ],
+   [
+    "replace",
+    53,
+    54,
+    44,
+    45,
+    [
+     " edited in the app."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    56,
+    45,
+    47
+   ],
+   [
+    "replace",
+    56,
+    58,
+    47,
+    49,
+    [
+     " you're writing, with fields you fill in each time: a date in the format you",
+     " choose, a list of changes, a first name. Kept on your computer."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    49,
+    50
+   ],
+   [
+    "replace",
+    59,
+    61,
+    50,
+    52,
+    [
+     " translation, through Apple Intelligence on your Mac or your own Claude or",
+     " ChatGPT subscription. No API keys, and nothing is sent without you seeing it."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    52,
+    53
+   ],
+   [
+    "replace",
+    62,
+    63,
+    53,
+    54,
+    [
+     " your mail, and save drafts, over MCP. Off by default; AI apps can only read mail and save drafts, never send."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    54,
+    55
+   ],
+   [
+    "replace",
+    64,
+    66,
+    55,
+    57,
+    [
+     " a pond, bubble wrap to pop, or a sky that follows the time of day) or one of eleven",
+     " screensavers, drawn in pixel art or ASCII art."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    57,
+    60
+   ],
+   [
+    "replace",
+    69,
+    119,
+    60,
+    61,
+    [
+     " The rule editor over the list of Gmail rules"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    61,
+    62
+   ],
+   [
+    "replace",
+    120,
+    121,
+    62,
+    85,
+    [
+     " Gmail rules , edited in the app. Google runs them, even when Mailboat is closed. ",
+     "",
+     " The writing assistant drafting a reply from a reply idea",
+     "",
+     " Write with AI : reply ideas and drafts from Apple Intelligence, on your Mac. ",
+     "",
+     " Settings for AI apps, with one-click buttons to connect Claude Code and Claude Desktop",
+     "",
+     " AI apps : let Claude search your mail and save drafts while Mailboat is open, in one click. Off by default; it can never send. ",
+     "",
+     " Jellyfish drawn in ASCII characters drifting over an empty view",
+     "",
+     " Inbox Zero has toys: a glow, a pond, bubble wrap, a sky, and eleven screensavers, in pixel art or ASCII art. ",
+     "",
+     " A sign-in code email, with the code as a pill on its row and in a panel with a Copy button",
+     "",
+     " Sign-in codes become a pill on the row: click it to copy. ",
+     "",
+     " Settings, Privacy: each thing that leaves the computer, what is sent and when, with a button to the setting that decides it",
+     "",
+     " Privacy : everything that leaves your computer, on one page, with the setting behind each. ",
+     "",
+     "More pictures of more features, in docs/FEATURES.md."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    125,
+    85,
+    89
+   ],
+   [
+    "replace",
+    125,
+    126,
+    89,
+    90,
+    [
+     " no Mailboat account, no tracking and no analytics."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    90,
+    91
+   ],
+   [
+    "replace",
+    127,
+    133,
+    91,
+    97,
+    [
+     " starts and about once a day (Settings → About turns this off). A look fetches",
+     " one file from getmailboat.app, which passes it on to GitHub, so both see your",
+     " IP address; the version you run and your kind of computer aren't sent. When",
+     " you install an update, GitHub also learns your kind of computer. Nothing is",
+     " installed without your click, and an update must carry the project's",
+     " signature, made for the version it announces, or it is refused."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    97,
+    98
+   ],
+   [
+    "replace",
+    134,
+    135,
+    98,
+    99,
+    [
+     " Credential Manager. Never in a file, never in the database."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    99,
+    100
+   ],
+   [
+    "replace",
+    136,
+    140,
+    100,
+    104,
+    [
+     " Mailboat keeps are encrypted, with a key kept in the keychain. An",
+     " attachment you open in another app gets an unencrypted copy, deleted when",
+     " Mailboat quits or starts again once no other app has it open. What you save",
+     " to Downloads isn't encrypted."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    104,
+    105
+   ],
+   [
+    "replace",
+    141,
+    148,
+    105,
+    112,
+    [
+     " runs on your Mac. Claude and ChatGPT are used through their own command-line",
+     " tools, signed in as you. Claude runs with no tools at all; ChatGPT's tool",
+     " can't promise that, so it is fenced in (every setting turned off, a sandbox,",
+     " and a check that stops it if anything unreviewed stays on; see",
+     " docs/ARCHITECTURE.md). Prompts and answers are never",
+     " logged. Summaries you ask for are kept in your local cache so they aren't",
+     " generated twice."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    112,
+    113
+   ],
+   [
+    "replace",
+    149,
+    153,
+    113,
+    117,
+    [
+     " limit this to people you've written to, or block them), never in Spam, and",
+     " new mail's images are fetched as it arrives, so opening an email normally",
+     " makes no request (an image that couldn't be fetched, or was evicted from the",
+     " cache, loads when you open the mail, as the setting allows)."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    117,
+    118
+   ],
+   [
+    "replace",
+    154,
+    156,
+    118,
+    120,
+    [
+     " of review by AI code-review agents (findings and fixes are in the",
+     " roadmap). There has been no third-party security audit."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    159,
+    120,
+    123
+   ],
+   [
+    "replace",
+    159,
+    160,
+    123,
+    124,
+    [
+     "||Mailboat|Gmail on the web|Mimestream|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    124,
+    125
+   ],
+   [
+    "replace",
+    161,
+    173,
+    125,
+    137,
+    [
+     "|Price|Free, open source (GPL-3.0)|Free|Paid subscription|",
+     "|Platforms|macOS, Windows|Any browser|macOS (iOS and iPadOS in beta)|",
+     "|Several accounts in one inbox|Yes, unified|Switch between accounts|Yes|",
+     "|Local cache and search|Yes|Only with Chrome's optional offline mode|Yes|",
+     "|AI summaries of conversations|Yes: Apple Intelligence on your Mac, or your own Claude or ChatGPT|Google's Gemini features, where offered|Not documented|",
+     "|Write, rewrite and reply with AI|Yes: drafts, rewrites, reply ideas and translation, shown in the editor before anything is sent|Google's Gemini features, where offered|In the compose window, through Apple's Writing Tools (and ChatGPT through Apple, on macOS 15.2+)|",
+     "|Sign-in codes surfaced on the row|Yes, with a Copy button|No|Not documented|",
+     "|Meeting invitations answered in the email|Yes|Yes|Yes|",
+     "|Lets AI apps (Claude, others) use your mail|Yes, over MCP, off by default|No|Not documented|",
+     "|Source code|Public|Closed|Closed|",
+     "|Setup|Your own Google credentials, once|None|Sign in with Google|",
+     "|Maturity|Early development|Mature|Mature|"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    181,
+    137,
+    145
+   ],
+   [
+    "replace",
+    181,
+    187,
+    145,
+    151,
+    [
+     " releases page: the",
+     " `.dmg` for a Mac with Apple silicon, or the `x64-setup.exe` (most PCs) or",
+     " `arm64-setup.exe` (Windows on Arm) for Windows. macOS asks once whether you",
+     " want to open an app from the internet, as it does for any app that isn't from",
+     " the App Store. Rather build it yourself? See",
+     " Build from source."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    151,
+    152
+   ],
+   [
+    "replace",
+    188,
+    191,
+    152,
+    155,
+    [
+     " one card per step, each with a button that opens the right Google page, then",
+     " you drop the downloaded file on the window. The short version, and the full",
+     " guide, are in docs/GOOGLE-SETUP.md."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    155,
+    156
+   ],
+   [
+    "replace",
+    192,
+    196,
+    156,
+    160,
+    [
+     " verified: press **Continue**, it's your own private project. The first sync",
+     " takes a while, because Gmail limits how fast an account can be read; the",
+     " inbox fills in first.",
+     "4. **Optional:** turn on AI in Settings → AI (docs/AI.md)."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    160,
+    161
+   ],
+   [
+    "replace",
+    197,
+    198,
+    161,
+    162,
+    [
+     "Want to look around first? Demo mode opens the"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    202,
+    162,
+    166
+   ],
+   [
+    "replace",
+    202,
+    203,
+    166,
+    167,
+    [
+     "|Keys|Action|"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    167,
+    168
+   ],
+   [
+    "replace",
+    204,
+    217,
+    168,
+    181,
+    [
+     "|`j` / `k`|Next / previous conversation|",
+     "|`↩` or `o`|Preview the selected conversation|",
+     "|`/`|Search|",
+     "|⌘K|Command palette|",
+     "|`g` then `i` / `u` / `s` / `t` / `d` / `a` / `e`|Go to Inbox / Unread / Starred / Sent / Drafts / All Mail / Archive|",
+     "|`e`|Archive|",
+     "|`#`|Move to Trash|",
+     "|`u` · `s` · `l`|Read/unread · star · labels|",
+     "|`x` and ⇧ ↓|Pick one or a range|",
+     "|`z` or ⌘Z|Undo|",
+     "|`c` · `r` · `a` · `f`|New message · reply · reply all · forward|",
+     "|⌘↩|Send|",
+     "|`?`|Every shortcut|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    181,
+    182
+   ],
+   [
+    "replace",
+    218,
+    219,
+    182,
+    183,
+    [
+     "On Windows, Ctrl takes the place of ⌘ ."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    230,
+    183,
+    194
+   ],
+   [
+    "replace",
+    230,
+    234,
+    194,
+    195,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    236,
+    195,
+    197
+   ],
+   [
+    "replace",
+    236,
+    238,
+    197,
+    199,
+    [
+     "Tauri v2, Rust, SQLite with FTS5, React, TypeScript and",
+     "Tailwind, with Bun for tooling. The details, and a dated"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    199,
+    200
+   ],
+   [
+    "replace",
+    239,
+    240,
+    200,
+    201,
+    [
+     "docs/ARCHITECTURE.md."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    244,
+    201,
+    205
+   ],
+   [
+    "replace",
+    244,
+    246,
+    205,
+    207,
+    [
+     "Apple Intelligence helper), Rust (stable) and",
+     "Bun."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    254,
+    207,
+    215
+   ],
+   [
+    "replace",
+    254,
+    255,
+    215,
+    216,
+    [
+     "docs/DEVELOPMENT.md."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    263,
+    216,
+    224
+   ],
+   [
+    "replace",
+    263,
+    264,
+    224,
+    225,
+    [
+     "(docs/RELEASE.md); the open-source one stays."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    274,
+    225,
+    235
+   ],
+   [
+    "replace",
+    274,
+    276,
+    235,
+    237,
+    [
+     "Your mail stays yours and",
+     "SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    284,
+    237,
+    245
+   ],
+   [
+    "replace",
+    284,
+    285,
+    245,
+    246,
+    [
+     "What may come next is in the roadmap."
+    ]
+   ],
+   [
+    "equal",
+    285,
+    289,
+    246,
+    250
+   ],
+   [
+    "replace",
+    289,
+    292,
+    250,
+    253,
+    [
+     "Discussions. Code from outside isn't accepted;",
+     "CONTRIBUTING.md explains why. Security problems:",
+     "SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    294,
+    253,
+    255
+   ],
+   [
+    "replace",
+    294,
+    295,
+    255,
+    256,
+    [
+     "GNU GPL v3. Commit hashes"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    297,
+    256,
+    258
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "02a1de5dadc4+2": {
+  "fn": "infinitydb-ai/infinitydb",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "InfinityDB Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Remember Everything. Forget Nothing That Matters. "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " InfinityDB is a high-performance, open-source agent memory engine. ",
+     " Symbolic short-term memory + layered long-term memory. No API key and no network call at write or read time; the default path installs no runtime dependencies. Runs locally on SQLite or Postgres."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    21,
+    7,
+    15,
+    [
+     " GitHub Stars",
+     " License",
+     " PyPI",
+     " NPM",
+     " Smithery Skill",
+     " Hugging Face Demo",
+     " Python",
+     " Node"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    15,
+    16
+   ],
+   [
+    "replace",
+    22,
+    29,
+    16,
+    19,
+    [
+     " Agents remember. Humans innovate. ",
+     " MCP server included · LangChain, CrewAI and LlamaIndex adapters in <code>examples/</code> ",
+     " github.com/infinitydb-ai/infinitydb"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    62,
+    19,
+    52
+   ],
+   [
+    "replace",
+    62,
+    63,
+    52,
+    53,
+    [
+     "Any other host needs one `mcpServers` entry: docs/MCP_SERVER.md"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    68,
+    53,
+    58
+   ],
+   [
+    "delete",
+    68,
+    70,
+    58,
+    58
+   ],
+   [
+    "equal",
+    70,
+    80,
+    58,
+    68
+   ],
+   [
+    "replace",
+    80,
+    83,
+    68,
+    69,
+    [
+     " Terminal session: python -m infinitydb.demo prints ingest timings, then answers "
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    69,
+    70
+   ],
+   [
+    "replace",
+    84,
+    85,
+    70,
+    71,
+    [
+     " Animated SVG, generated from an actual run by <code>scripts/make_demo_svg.py</code> — no GIF host, no screenshot drift. A test fails if it stops matching the demo. "
+    ]
+   ],
+   [
+    "equal",
+    85,
+    97,
+    71,
+    83
+   ],
+   [
+    "replace",
+    97,
+    98,
+    83,
+    84,
+    [
+     "docs/MIGRATE.md."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    105,
+    84,
+    91
+   ],
+   [
+    "replace",
+    105,
+    107,
+    91,
+    93,
+    [
+     "Or copy `.mcp.json` into a project and open it. 13 tools, 7 lines of config,",
+     "zero dependencies. See docs/MCP_SERVER.md for scopes and hosts."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    111,
+    93,
+    97
+   ],
+   [
+    "delete",
+    111,
+    113,
+    97,
+    97
+   ],
+   [
+    "equal",
+    113,
+    142,
+    97,
+    126
+   ],
+   [
+    "replace",
+    142,
+    145,
+    126,
+    127,
+    [
+     "measured cost: docs/AUDIT.md."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    150,
+    127,
+    132
+   ],
+   [
+    "replace",
+    150,
+    158,
+    132,
+    138,
+    [
+     "* **Token-Aware Memory:** Stores raw multi-turn conversations and tool transcripts outside the model context. Actual token savings depend on the caller tokenizer and prompt construction.",
+     "* **Deterministic Fact Extraction:** L1 Atomic Facts are extracted with local rules and no LLM call. Extraction quality is limited to the implemented patterns; latency depends on workload and hardware.",
+     "* **Temporal Fact History:** `add(..., ts=)` records when something happened. A newer single-valued fact (location, role, employer, identity, budget) automatically supersedes the older one, and `recall(..., as_of=ts)` returns what was current at that time. Multi-valued facts (preferences, relations) are never superseded automatically, and the engine does not infer contradictions between free-text facts; use `supersede_fact()` for those.",
+     "* **Cryptographic Proof Chain:** Every fact contains an immutable SHA-256 hash linking to its exact source slice in the raw log.",
+     "* **Tenant-Scoped Guardrails (L4 Policies):** Combines global baseline policies with tenant-specific SOPs; a tenant's private policies are excluded from other tenants' recall.",
+     "* **Indexed Hybrid Retrieval:** SQLite FTS5 (porter-stemmed) narrows keyword candidates; strong terms from the best few hits are fed back into the query (light pseudo-relevance feedback), which recovers paraphrases such as \"job\" for \"work\"; importance weighting and Ebbinghaus time-decay rank the retrieved facts. A local cross-encoder can be plugged in through `recall(..., rerank=fn)` (`infinitydb-ai[onnx]`): measured at a matched token budget it beats Mem0's zero-LLM recall (75.60% at 412 tokens vs 74.40% at 419, or 76.80% at 406 for the uncapped pass) for 135–616 ms of extra search latency. Latency depends on dataset, hardware, and workload."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    165,
+    138,
+    145
+   ],
+   [
+    "replace",
+    165,
+    166,
+    145,
+    146,
+    [
+     "|Check|v1.0.0|v1.1.0|"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    146,
+    147
+   ],
+   [
+    "replace",
+    167,
+    171,
+    147,
+    151,
+    [
+     "|Update tracking: current answer ranked first (300 users, 1-4 moves each, 3,000 distractor facts)|27%|100%|",
+     "|Update tracking: outdated fact in top 3|75%|0%|",
+     "|`benchmarks/reproducible.py` recall p50 / p95|9.1 / 12.4 ms|1.2 / 1.9 ms|",
+     "|Recall p50, 30,000 facts, query with a rare term|1,667 ms|0.4 ms|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    176,
+    151,
+    156
+   ],
+   [
+    "replace",
+    176,
+    177,
+    156,
+    157,
+    [
+     "Every number below has a script behind it. Every clause of the project brief — including the ones that are **not** built yet, such as the Rust core, the ONNX models and the background consolidation workers — is tracked in docs/SPEC_CONFORMANCE.md, which is the page to read before believing any performance sentence on this one."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    157,
+    158
+   ],
+   [
+    "replace",
+    178,
+    179,
+    158,
+    159,
+    [
+     "A reproducible head-to-head harness now runs **actual memory systems** on the public LoCoMo dataset, with pinned versions and per-question raw outputs: see benchmarks/arena. It replaces the earlier architecture emulators, which must not be read as product comparisons."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    159,
+    162
+   ],
+   [
+    "replace",
+    182,
+    185,
+    162,
+    165,
+    [
+     "|System|evidence recall@10|answer in context|context tokens|ingest|search p50|",
+     "|---|---|---|---|---|---|",
+     "|**InfinityDB**|**0.8480**|**0.5935**|1426|**7.5 s**|**13.1 ms**|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    191,
+    165,
+    171
+   ],
+   [
+    "replace",
+    191,
+    192,
+    171,
+    172,
+    [
+     "Phase 2k-2l."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    172,
+    173
+   ],
+   [
+    "replace",
+    193,
+    199,
+    173,
+    179,
+    [
+     "|**InfinityDB**, `dense=` (local MiniLM fusion)|0.787|0.549|**652**|8.0 s|29.0 ms|",
+     "|**InfinityDB**, `budget_tokens=320`|0.696|0.479|325|8.4 s|10.8 ms|",
+     "|mem0 2.2.1 OSS (`infer=False`)|0.678|0.386|**321**|544.3 s|152.1 ms|",
+     "|TencentDB Agent Memory 1.0.3, keyword/FTS mode (no LLM)|0.525|—|—|—|—|",
+     "|Free BM25 + dense hybrid, RRF-fused|0.676|0.389|**314**|582.2 s|151.9 ms|",
+     "|InfinityDB, atom-only ablation|0.498|0.355|329|7.9 s|5.1 ms|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    215,
+    179,
+    195
+   ],
+   [
+    "replace",
+    215,
+    216,
+    195,
+    196,
+    [
+     "**The affordable version of that win:** `recall(rerank_top_k=8)` with `local_reranker(quantize=True)` cross-encodes eight candidates in INT8 instead of thirty in fp32, and returns **75.60% at 411.8 tokens for 135.5 ms p50 search** — 1.20 points ahead of Mem0 on 2% fewer tokens, 4.5× cheaper than the full pass and statistically indistinguishable from it (10 questions fixed vs 17 broken on the same 584, p = 0.25). Dense fusion adds almost nothing on top of either (77.15%) and is documented as not worth it. Details, the token curve, the negative results and both latency rows: benchmarks/README.md."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    230,
+    196,
+    210
+   ],
+   [
+    "replace",
+    230,
+    236,
+    210,
+    216,
+    [
+     " its own database, which is not how an agent runs. Pooling all ten conversations",
+     " into one store with unscoped recall drops evidence recall@10 from 0.8480 to",
+     " **0.733**; the same store recalled with `session_id=<conversation>` returns",
+     " **0.8480** — identical to ten separate databases, at 40 ms p50 across a 10×",
+     " larger corpus. Scoping computes corpus statistics inside the scope; without",
+     " that, it recovers only 68% of the loss."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    216,
+    217
+   ],
+   [
+    "replace",
+    237,
+    244,
+    217,
+    224,
+    [
+     " Session-level **R@5 = 0.933** over a stratified 180-question sample",
+     " (30 per question type, answer hit if any returned memory comes from an",
+     " annotated answer session, ~54 sessions / ~550 turns per question, no reader",
+     " LLM). MemPalace reports 96.6% R@5 for the full 500; this is a 180-question",
+     " subsample, so treat it as close, not as a win. The weak type is",
+     " `single-session-preference` (0.667): preference questions want the L3 profile,",
+     " which recall does not yet merge in."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    224,
+    225
+   ],
+   [
+    "replace",
+    245,
+    246,
+    225,
+    226,
+    [
+     "The repository's own reproducible harness remains the regression tool for latency and correctness. See the benchmark integrity audit and benchmark reproduction notes."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    226,
+    227
+   ],
+   [
+    "replace",
+    247,
+    248,
+    227,
+    228,
+    [
+     "How the other memory engines are built — mem0, Graphiti (Zep), Letta, Memobase, Cognee — is documented from their shipped source in the competitive teardown, together with what we adopted from them and the changes that were measured and rejected."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    257,
+    228,
+    237
+   ],
+   [
+    "replace",
+    257,
+    261,
+    237,
+    238,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    264,
+    238,
+    241
+   ],
+   [
+    "delete",
+    264,
+    266,
+    241,
+    241
+   ],
+   [
+    "equal",
+    266,
+    277,
+    241,
+    252
+   ],
+   [
+    "replace",
+    277,
+    278,
+    252,
+    253,
+    [
+     "is not, and the known gaps ranked — is in docs/DILIGENCE.md."
+    ]
+   ],
+   [
+    "equal",
+    278,
+    289,
+    253,
+    264
+   ],
+   [
+    "replace",
+    289,
+    290,
+    264,
+    265,
+    [
+     "docs/OBJECTIONS.md."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    311,
+    265,
+    286
+   ],
+   [
+    "delete",
+    311,
+    313,
+    286,
+    286
+   ],
+   [
+    "equal",
+    313,
+    320,
+    286,
+    293
+   ],
+   [
+    "replace",
+    320,
+    328,
+    293,
+    294,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    328,
+    335,
+    294,
+    301
+   ],
+   [
+    "replace",
+    335,
+    370,
+    301,
+    302,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    377,
+    302,
+    309
+   ],
+   [
+    "replace",
+    377,
+    389,
+    309,
+    310,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    390,
+    310,
+    311
+   ],
+   [
+    "delete",
+    390,
+    392,
+    311,
+    311
+   ],
+   [
+    "equal",
+    392,
+    407,
+    311,
+    326
+   ],
+   [
+    "delete",
+    407,
+    409,
+    326,
+    326
+   ],
+   [
+    "equal",
+    409,
+    417,
+    326,
+    334
+   ],
+   [
+    "delete",
+    417,
+    419,
+    334,
+    334
+   ],
+   [
+    "equal",
+    419,
+    460,
+    334,
+    375
+   ],
+   [
+    "replace",
+    460,
+    461,
+    375,
+    376,
+    [
+     "backend-parity-results.json):"
+    ]
+   ],
+   [
+    "equal",
+    461,
+    470,
+    376,
+    385
+   ],
+   [
+    "replace",
+    470,
+    473,
+    385,
+    386,
+    [
+     "See docs/STORAGE.md."
+    ]
+   ],
+   [
+    "equal",
+    473,
+    486,
+    386,
+    399
+   ],
+   [
+    "replace",
+    486,
+    491,
+    399,
+    400,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    491,
+    503,
+    400,
+    412
+   ],
+   [
+    "delete",
+    503,
+    505,
+    412,
+    412
+   ],
+   [
+    "equal",
+    505,
+    524,
+    412,
+    431
+   ],
+   [
+    "delete",
+    524,
+    526,
+    431,
+    431
+   ],
+   [
+    "equal",
+    526,
+    534,
+    431,
+    439
+   ],
+   [
+    "replace",
+    534,
+    537,
+    439,
+    440,
+    [
+     "The legacy `benchmarks/benchmark.py` and `benchmarks/run_benchmark.py` commands now route to the same single-engine harness. They no longer produce synthetic competitor rankings. See benchmark methodology."
+    ]
+   ],
+   [
+    "equal",
+    537,
+    540,
+    440,
+    443
+   ],
+   [
+    "replace",
+    540,
+    541,
+    443,
+    444,
+    [
+     "Example adapters for leading agent frameworks live in `examples/` in this repository. They are **not** packaged in the PyPI wheel: `pip install infinitydb-ai` gives you the engine and the MCP server, so clone the repo if you want these adapters. No cloud required. The exception is the LangGraph store below, which ships in the wheel behind an optional extra."
+    ]
+   ],
+   [
+    "equal",
+    541,
+    556,
+    444,
+    459
+   ],
+   [
+    "replace",
+    556,
+    560,
+    459,
+    460,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    560,
+    634,
+    460,
+    534
+   ],
+   [
+    "replace",
+    634,
+    637,
+    534,
+    535,
+    [
+     "**Registry:** NPM `infinitydb` | PyPI `infinitydb-ai` | Smithery `diwakarsrd28/infinitydb` | Hugging Face"
+    ]
+   ],
+   [
+    "equal",
+    637,
+    639,
+    535,
+    537
+   ],
+   [
+    "replace",
+    639,
+    650,
+    537,
+    538,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    650,
+    652,
+    538,
+    540
+   ],
+   [
+    "replace",
+    652,
+    655,
+    540,
+    541,
+    [
+     "InfinityDB implements and references the Open Agent Memory Specification (STANDARD.md), defining the standard L0 to L6 neurosymbolic interface for AI agents under the Apache 2.0 license."
+    ]
+   ],
+   [
+    "equal",
+    655,
+    675,
+    541,
+    561
+   ],
+   [
+    "delete",
+    675,
+    677,
+    561,
+    561
+   ],
+   [
+    "equal",
+    677,
+    678,
+    561,
+    562
+   ],
+   [
+    "replace",
+    678,
+    681,
+    562,
+    563,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    681,
+    686,
+    563,
+    568
+   ],
+   [
+    "replace",
+    686,
+    700,
+    568,
+    569,
+    [
+     "Apache License 2.0. See LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

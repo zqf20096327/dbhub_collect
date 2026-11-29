@@ -29348,5 +29348,1056 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "7d6cb76e1c2b+2": {
+  "fn": "progrium/minipg",
+  "clean_ver": "2",
+  "raw_lines": 13,
+  "ops": [
+   [
+    "equal",
+    0,
+    13,
+    0,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "minipg embeds Docker Hub's `postgres:18-alpine` image and runs it with hyper9 (h9), used as a Zig library. h9's Linux personality runs Alpine's own Postgres binaries directly on the host's hypervisor, with h9's Plan 9 kernel answering their system calls. There's no Linux kernel to boot, no VM image, and no Docker."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "> **Early.** h9 is a research prototype and its Linux personality is young. See Known limits before trusting it with data you can't recreate."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     "The **manual** is the full guide: concepts, everyday tasks, backup and restore, Postgres versions, CI, performance, durability, troubleshooting, and a reference for every command, variable, and file."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    40,
+    18,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    41,
+    42
+   ],
+   [
+    "replace",
+    42,
+    61,
+    42,
+    61,
+    [
+     "|`minipg <pgdb> [sql]`, `shell <pgdb\\|url> [sql]`|psql on the `.pgdb` (or any `postgres://` URL), or run the statements given|",
+     "|`init <pgdb> [--port N] [--user U]`|Create a `.pgdb` and initialize its cluster (about 4s); refuses if the path exists|",
+     "|`serve <pgdb> [-p PORT] [--listen ADDR] [--log FILE] [--trust] [-- postgres args]`|Run the server in the foreground; Ctrl-C stops it|",
+     "|`stop <pgdb>`|Stop its server cleanly|",
+     "|`status <pgdb>`|Running or not, port, clients, uptime; exits 3 when stopped|",
+     "|`url <pgdb>`|A `postgres://` URL with the password|",
+     "|`logs <pgdb> [-f]`|The server's recent log (a 4 MB window), or the last server's log file|",
+     "|`exec <pgdb> -- TOOL [args]`|Run a Postgres tool (pg_dump, pg_restore, psql, ...) against the server, with `PG*` set|",
+     "|`env <pgdb>`|`DATABASE_URL` and `PG*` as shell exports: `eval \"$(minipg env app.pgdb)\"`; on Windows, PowerShell assignments: `minipg env app.pgdb \\|Invoke-Expression`|",
+     "|`run <pgdb> [--stop] -- CMD [args]`|Run a host command with `DATABASE_URL` and `PG*` set; the server stays up until it exits, and its exit code is minipg's. `--stop` stops the server it started when the command exits, and passes SIGINT/SIGTERM on to it|",
+     "|`dump <pgdb> [pg_dump args]`|`pg_dump` to stdout (plain SQL unless args say otherwise)|",
+     "|`restore <pgdb> [FILE]`|Restore a plain SQL or custom-format dump from FILE or stdin; stops at the first error|",
+     "|`dbs <pgdb>`|List databases, the default marked `*`|",
+     "|`create <pgdb> NAME`, `drop <pgdb> NAME`|Create or drop a database; the default can't be dropped|",
+     "|`default <pgdb> [NAME]`|Show or set the default database (what `url`, `shell`, and the rest use)|",
+     "|`passwd <pgdb>`|Give the superuser a new generated password (or `POSTGRES_PASSWORD`) and save it|",
+     "|`versions`|Postgres versions embedded and downloaded|",
+     "|`fetch MAJOR`|Download a Postgres major's root (`postgres:MAJOR-alpine`)|",
+     "|`prune`|Remove downloaded roots; they come back on demand|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    78,
+    61,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "|What|Linux|macOS|Windows|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    79,
+    80
+   ],
+   [
+    "replace",
+    80,
+    83,
+    80,
+    83,
+    [
+     "|Runtime (run.json, control socket)|`$XDG_RUNTIME_DIR/minipg/<key>/`|`$TMPDIR/minipg-$UID/<key>/`|`%LOCALAPPDATA%\\minipg\\run\\<key>\\`|",
+     "|Logs|`~/.local/state/minipg/logs/<key>.log`|`~/Library/Logs/minipg/<key>.log`|`%LOCALAPPDATA%\\minipg\\logs\\<key>.log`|",
+     "|Unpacked roots|`~/.cache/minipg/roots/<digest>/`|`~/Library/Caches/minipg/roots/<digest>/`|`%LOCALAPPDATA%\\minipg\\roots\\<digest>\\`|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    88,
+    83,
+    88
+   ],
+   [
+    "replace",
+    88,
+    89,
+    88,
+    89,
+    [
+     "|Platform|h9 backend|Needs|Tested|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    89,
+    90
+   ],
+   [
+    "replace",
+    90,
+    94,
+    90,
+    94,
+    [
+     "|Linux x86_64|KVM, or h9's native backend without it|Linux 5.11 or later|Yes, native backend|",
+     "|Linux arm64|KVM|read/write `/dev/kvm`|Builds; not run|",
+     "|macOS (Apple Silicon)|Hypervisor.framework|the hypervisor entitlement (the build signs ad hoc)|Not run|",
+     "|Windows x86_64|Windows Hypervisor Platform (WHP)|Windows 10 1803 or later, with the Windows Hypervisor Platform feature on|Yes, on WHP|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    112,
+    94,
+    112
+   ],
+   [
+    "replace",
+    112,
+    113,
+    112,
+    113,
+    [
+     "- src/server.zig is the server process. It holds the `.pgdb`'s lock, picks the port, writes `run.json`, serves the control socket, and runs Postgres in an h9 machine whose Linux root is the unpacked image and whose writable cwd is the `.pgdb` (`/mnt/term/cwd` in the guest). The image's `docker-entrypoint.sh` initializes the cluster on first start. A monitor thread logs in to see when Postgres is ready, then counts clients in `pg_stat_activity` for `status` and the idle timeout."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    113,
+    114
+   ],
+   [
+    "replace",
+    114,
+    116,
+    114,
+    116,
+    [
+     "- src/control.zig is the control protocol: one versioned request line over a unix socket, AF_UNIX on Windows too (`status`, `stop`, `logs [follow]`, `clients`).",
+     "- src/client.zig finds a running server or starts one; src/vm.zig builds the server and tool machines; src/pgwire.zig is the small Postgres client (SCRAM-SHA-256, simple queries) the server uses on the host."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    119,
+    116,
+    119
+   ],
+   [
+    "replace",
+    119,
+    120,
+    119,
+    120,
+    [
+     "Requires Zig 0.17.1, and for the root `curl`, `jq`, `tar`, and `xz`. hyper9 is a git submodule, since it can't be fetched as a Zig package yet:"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    125,
+    120,
+    125
+   ],
+   [
+    "replace",
+    125,
+    129,
+    125,
+    126,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    141,
+    126,
+    138
+   ],
+   [
+    "replace",
+    141,
+    142,
+    138,
+    139,
+    [
+     "scripts/root.sh pulls the image from Docker Hub's registry, drops what a server doesn't need (LLVM for JIT, headers, docs), and records the image's digest, version, and ENV beside the tarball. JIT is therefore unavailable, and minipg sets `jit=off`. macOS builds have to be made on a Mac (for the SDK's Hypervisor framework). Windows builds cross-compile from anywhere; on Windows itself, run root.sh from Git Bash or MSYS2."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    162,
+    139,
+    159
+   ],
+   [
+    "delete",
+    162,
+    163,
+    159,
+    159
+   ],
+   [
+    "equal",
+    163,
+    164,
+    159,
+    160
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "d8c915d40e6b+2": {
+  "fn": "avisheksingha/ai-support-system",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    8,
+    [
+     "GitHub release",
+     "GitHub Repo stars",
+     "CI/CD",
+     "CodeQL",
+     "Dependabot Updates",
+     "Deploy to AWS EC2"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    8,
+    9
+   ],
+   [
+    "replace",
+    10,
+    19,
+    9,
+    17,
+    [
+     "Java 21",
+     "Spring Boot 4",
+     "Spring Cloud",
+     "Kafka",
+     "Spring AI",
+     "PostgreSQL",
+     "Docker",
+     "React"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    17,
+    18
+   ],
+   [
+    "replace",
+    20,
+    23,
+    18,
+    20,
+    [
+     "Architecture",
+     "GitHub Copilot"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    20,
+    22
+   ],
+   [
+    "replace",
+    25,
+    45,
+    22,
+    23,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    90,
+    23,
+    68
+   ],
+   [
+    "replace",
+    90,
+    103,
+    68,
+    81,
+    [
+     "|Capability|Description|",
+     "|----------------------|----------------------------------------------------------------------------|",
+     "|Ticket Management|Role-aware ticket lifecycle, assignment, priority, and messaging|",
+     "|AI Sentiment Analysis|Google GenAI-powered sentiment classification|",
+     "|Intelligent Routing|Rule-based routing using AI insights|",
+     "|Workflow Orchestration|Event-driven AI workflow runtime that composes analysis, routing, and RAG|",
+     "|Knowledge Base|Article management, embedding synchronization, and contextual retrieval|",
+     "|Support Dashboard|Role-specific customer, agent, and administrator workspaces|",
+     "|Event Processing|Kafka-based asynchronous workflows|",
+     "|Observability|Correlation ID tracing, workflow timelines, operations, and governance views|",
+     "|Reliability|Outbox Pattern and Resilience4j|",
+     "|Deployment|Docker Compose infrastructure|",
+     "|CI/CD|Automated GitHub Actions pipeline|"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    108,
+    81,
+    86
+   ],
+   [
+    "replace",
+    108,
+    111,
+    86,
+    89,
+    [
+     "> For a comprehensive mapping of the system flow, module interactions, and diagrams, please refer to the **System Overview** document.",
+     "> For a detailed explanation of design decisions, technology stack rationale, and scalability considerations, see the **Architecture** document.",
+     "> For test execution commands (including controller/service test pack), see **Testing Guide**."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    116,
+    89,
+    94
+   ],
+   [
+    "replace",
+    116,
+    117,
+    94,
+    95,
+    [
+     "AI Support System Architecture"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    95,
+    98
+   ],
+   [
+    "replace",
+    120,
+    121,
+    98,
+    99,
+    [
+     "Platform Walkthrough"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    126,
+    99,
+    104
+   ],
+   [
+    "replace",
+    126,
+    127,
+    104,
+    105,
+    [
+     "> Detailed screenshots of all workspaces (Customer, Agent, Admin) and infrastructure are available in docs/screenshots."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    105,
+    108
+   ],
+   [
+    "replace",
+    130,
+    145,
+    108,
+    123,
+    [
+     "|Category|Technology|",
+     "|:----------------|:-----------------------------------------------|",
+     "|Language|**Java 21**|",
+     "|Framework|**Spring Boot** 4.2.0|",
+     "|Cloud|**Spring Cloud** 2026.0.0|",
+     "|AI|**Spring AI** 2.1.0 + **Google GenAI**|",
+     "|Frontend|**React 19.3** + **Vite 8.3** + **TypeScript 7**|",
+     "|CSS|**Tailwind CSS** 4.3 + **PostCSS** 8.5|",
+     "|Messaging|**Apache Kafka**|",
+     "|Database|**PostgreSQL** + **pgvector**|",
+     "|Security|**JWT** + **Spring Security**|",
+     "|Build|**Maven** (Java) / **npm** (Frontend)|",
+     "|Containers|**Docker Compose**|",
+     "|CI/CD|**GitHub Actions**|",
+     "|API Documentation|**SpringDoc OpenAPI** 3.2.1|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    148,
+    123,
+    126
+   ],
+   [
+    "replace",
+    148,
+    158,
+    126,
+    136,
+    [
+     "- **discovery-service**: Eureka Service Discovery Server.",
+     "- **api-gateway**: Centralized entry point and request routing.",
+     "- **auth-service**: Authentication, authorization, and JWT management.",
+     "- **ticket-service**: Core ticket management and lifecycle operations.",
+     "- **ai-orchestration-service**: Central workflow runtime that coordinates AI executions by composing domain capabilities.",
+     "- **ai-analysis-service**: Domain capability service for AI-powered analysis (sentiment and urgency).",
+     "- **routing-service**: Domain capability service for deterministic ticket routing decisions.",
+     "- **rag-service**: Domain capability service providing vector embedding and contextual knowledge retrieval.",
+     "- **ai-support-dashboard**: React dashboard for customer, agent, and administrator workflows.",
+     "- **common-library**: Shared models, DTOs, events, and utilities."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    136,
+    137
+   ],
+   [
+    "replace",
+    159,
+    161,
+    137,
+    139,
+    [
+     "- **aisupport-parent**: Central Maven POM for uniform dependency management.",
+     "- **infra**: Docker Compose setup for infrastructure (PostgreSQL, Kafka, pgvector, Redpanda Console)."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    234,
+    139,
+    212
+   ],
+   [
+    "delete",
+    234,
+    236,
+    212,
+    212
+   ],
+   [
+    "equal",
+    236,
+    256,
+    212,
+    232
+   ],
+   [
+    "delete",
+    256,
+    258,
+    232,
+    232
+   ],
+   [
+    "equal",
+    258,
+    265,
+    232,
+    239
+   ],
+   [
+    "delete",
+    265,
+    267,
+    239,
+    239
+   ],
+   [
+    "equal",
+    267,
+    278,
+    239,
+    250
+   ],
+   [
+    "delete",
+    278,
+    280,
+    250,
+    250
+   ],
+   [
+    "equal",
+    280,
+    315,
+    250,
+    285
+   ],
+   [
+    "replace",
+    315,
+    316,
+    285,
+    286,
+    [
+     "Open the URL printed by Vite (normally `http://localhost:5173`). See the dashboard README for environment variables, roles, and available workspaces."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    321,
+    286,
+    291
+   ],
+   [
+    "replace",
+    321,
+    333,
+    291,
+    303,
+    [
+     "|Service|Port|Swagger / UI|",
+     "|-----------------|---:|------------------------------------------|",
+     "|Auth|8081|`/swagger-ui/index.html`|",
+     "|Ticket|8082|`/swagger-ui/index.html`|",
+     "|AI Analysis|8083|`/swagger-ui/index.html`|",
+     "|Routing|8084|`/swagger-ui/index.html`|",
+     "|RAG|8085|`/swagger-ui/index.html`|",
+     "|AI Orchestration|8086|`/swagger-ui/index.html`|",
+     "|Gateway|8080|`/swagger-ui/index.html` (aggregated docs)|",
+     "|Eureka|8761|`/` (dashboard)|",
+     "|Redpanda|9090|`/overview` (Kafka UI)|",
+     "|Support Dashboard|5173|Vite development server|"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    340,
+    303,
+    310
+   ],
+   [
+    "replace",
+    340,
+    346,
+    310,
+    316,
+    [
+     "|Component|Responsibility|",
+     "|----------------|---------------------------------------------------------------------------------|",
+     "|Frontend|Stores tokens securely and refreshes access tokens when required|",
+     "|API Gateway|Validates JWTs, removes spoofed identity headers, propagates trusted user context|",
+     "|Auth Service|Handles registration, login, logout, token refresh, and user management|",
+     "|Backend Services|Trust the gateway and focus exclusively on business logic|"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    349,
+    316,
+    319
+   ],
+   [
+    "replace",
+    349,
+    353,
+    319,
+    323,
+    [
+     "|Token|Lifetime|Purpose|",
+     "|-------------|---------:|--------------------------------------------------------------|",
+     "|Access Token|15 minutes|Authenticate API requests|",
+     "|Refresh Token|7 days|Obtain new access and refresh tokens without re-authentication|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    356,
+    323,
+    326
+   ],
+   [
+    "replace",
+    356,
+    364,
+    326,
+    334,
+    [
+     "|Endpoint|Authentication|Authorization|",
+     "|---------------|----------------------|------------------|",
+     "|Register|Public|—|",
+     "|Login|Public|—|",
+     "|Refresh|Public (Refresh Token)|—|",
+     "|Logout|Required|Authenticated User|",
+     "|`/me`|Required|Authenticated User|",
+     "|User Management|Required|`ADMIN`|"
+    ]
+   ],
+   [
+    "equal",
+    364,
+    371,
+    334,
+    341
+   ],
+   [
+    "replace",
+    371,
+    391,
+    341,
+    342,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    412,
+    342,
+    363
+   ],
+   [
+    "replace",
+    412,
+    416,
+    363,
+    364,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    460,
+    364,
+    408
+   ],
+   [
+    "replace",
+    460,
+    473,
+    408,
+    409,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    483,
+    409,
+    419
+   ],
+   [
+    "replace",
+    483,
+    501,
+    419,
+    420,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    501,
+    510,
+    420,
+    429
+   ],
+   [
+    "replace",
+    510,
+    511,
+    429,
+    430,
+    [
+     "> **Note:** The backend package structure is structurally frozen for V1. Please see 12. Package and Naming Convention for detailed guidelines."
+    ]
+   ],
+   [
+    "equal",
+    511,
+    513,
+    430,
+    432
+   ],
+   [
+    "replace",
+    513,
+    516,
+    432,
+    433,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    516,
+    518,
+    433,
+    435
+   ],
+   [
+    "replace",
+    518,
+    519,
+    435,
+    436,
+    [
+     "Please see SECURITY.md for vulnerability reporting and security response policy."
+    ]
+   ],
+   [
+    "equal",
+    519,
+    522,
+    436,
+    439
+   ],
+   [
+    "replace",
+    522,
+    524,
+    439,
+    441,
+    [
+     "- Contribution guide: CONTRIBUTING.md",
+     "- Security policy: SECURITY.md"
+    ]
+   ],
+   [
+    "equal",
+    524,
+    528,
+    441,
+    445
+   ],
+   [
+    "replace",
+    528,
+    530,
+    445,
+    446,
+    [
+     "MIT License — see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "bae4ad5551bd+2": {
+  "fn": "amuro93/companion-bot",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "tests"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "English →"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    52,
+    5,
+    52
+   ],
+   [
+    "replace",
+    52,
+    64,
+    52,
+    53,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    68,
+    53,
+    57
+   ],
+   [
+    "replace",
+    68,
+    69,
+    57,
+    58,
+    [
+     "|模組|職責|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    58,
+    59
+   ],
+   [
+    "replace",
+    70,
+    77,
+    59,
+    66,
+    [
+     "|`bootstrap_test_bot.py`|啟動入口、前置檢查、依賴接線|",
+     "|`bot_config.py`|設定 schema、嚴格驗證、端點允許清單|",
+     "|`companion_chat.py`|單輪對話流程與 context 組裝|",
+     "|`persona_l0.py`|人設與 L0 分層記憶載入|",
+     "|`memory_core.py`|事實儲存與交易邊界|",
+     "|`model_router.py`|多後端切換與選擇持久化|",
+     "|`telegram_test_adapter.py`|Telegram handler 與互動|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    86,
+    66,
+    75
+   ],
+   [
+    "replace",
+    86,
+    97,
+    75,
+    76,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    109,
+    76,
+    88
+   ],
+   [
+    "replace",
+    109,
+    119,
+    88,
+    89,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    140,
+    89,
+    110
+   ],
+   [
+    "replace",
+    140,
+    141,
+    110,
+    111,
+    [
+     "|端點|行為|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    111,
+    112
+   ],
+   [
+    "replace",
+    142,
+    145,
+    112,
+    115,
+    [
+     "|一般端點|預設 `chat_template_kwargs: {\"enable_thinking\": false}`|",
+     "|支援 budget 的端點|帶 `reasoning_budget_tokens`（預設 128）|",
+     "|環境變數 `THINK_MODE=off`|明確關閉思考|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    170,
+    115,
+    140
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

@@ -3859,5 +3859,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "486102b4e25a": {
+  "identity": {
+   "one_liner": "基于 Electron 的跨平台桌面客户端，统一接入 Meshtastic、MeshCore、MeshCom、Reticulum 四种 RF mesh 协议栈。",
+   "review": "Mesh-Client 是一款运行于 macOS、Linux 和 Windows 的 Electron 桌面应用，通过顶部协议切换器（MT/MC/CM/RN）在同一界面管理四种 mesh 协议，未聚焦的会话在后台保持连接。数据以本地 SQLite 存储，消息与节点历史跨重启保留，保留期限可配置；诊断日志另存于轮转本地文件。项目由志愿者维护，README 明确说明不含加密货币代码。",
+   "highlights": [
+    "支持 Meshtastic（BLE、USB 串口、HTTP、TCP 4403、MQTT protobuf）、MeshCore（BLE、USB 串口、TCP、MQTT JSON v1）、MeshCom（EXTUDP :1799、KISS/TCP :8001、USB 串口、BLE）与 Reticulum（AGPL Rust sidecar：TCP、I2P、RNode USB/BLE/Wi-Fi）",
+    "提供路由诊断能力，包括跳数异常、隐藏终端、噪声信道分析、实时数据包嗅探（类型/SNR/RSSI/跳数）与节点通信图",
+    "MQTT 支持多代理配置文件、TLS（含自签证书选项）、AES-128/256-CTR 频道 PSK 解密、RF/MQTT 跨传输去重与指数退避重连"
+   ],
+   "use_cases": [
+    "需要在桌面端同时连接多种 LoRa mesh 协议硬件并保留本地消息与节点历史的用户",
+    "进行 mesh 网络路由诊断、数据包统计与 RF 信号分析的场景",
+    "业余无线电/应急通信（EMCOMM）场景中需要 MECP 报文编写与 TAK 集成的团队"
+   ]
+  },
+  "sha": "486102b4e25a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca3db50c2c19": {
+  "identity": {
+   "one_liner": "本地 Oracle Cloud 基础设施模拟器，Docker 一键启动于 4599 端口",
+   "review": "floci-oci 是一个开源（MIT）的本地 OCI 模拟器，用于开发、测试和 CI 场景。通过 docker compose 在 4599 端口提供 OCI 格式的 API 服务，官方 OCI SDK、CLI 及 Terraform 的 oracle/oci provider 无需修改即可指向该端点。它不验证请求签名中的 API key；基于 Quarkus 构建，支持 GraalVM 原生镜像；源码构建需 JDK 25。服务涵盖 IAM、对象存储、队列、Vault/KMS、OKE、多种数据库等，部分服务通过 sidecar 容器提供真实运行时。",
+   "highlights": [
+    "支持官方 oci-java-sdk、Python SDK、OCI CLI 和 oracle/oci Terraform provider，通过兼容性套件持续验证",
+    "实现 OCI 线协议细节：opc-request-id、opc-next-page 分页、etag/if-match 条件请求、OCID 与 work requests 异步操作",
+    "提供内存、持久化、混合、预写日志四种持久化配置；Vault 实现真实 AES-GCM/RSA/ECDSA 加密"
+   ],
+   "use_cases": [
+    "在本地或 CI 流水线中测试 OCI SDK、CLI 集成，无需真实云租户与凭据",
+    "验证 Terraform/OpenTofu 基础设施代码的 OCI provider 配置",
+    "测试涉及对象存储、队列、流式、函数、OKE 等服务的应用逻辑"
+   ]
+  },
+  "sha": "ca3db50c2c19",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

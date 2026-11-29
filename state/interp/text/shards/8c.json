@@ -3206,5 +3206,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4aa92bc5c830": {
+  "identity": {
+   "one_liner": "基于 Deno 的 MIT 协议 SaaS 脚手架，内置认证、多租户与计费",
+   "review": "Seed 是一个基于 Web 标准、运行于 Deno/Node/Bun 的 SaaS 起步模板，采用 Hono 处理器、Postgres 与 Docker Compose 部署。它预置账户注册（含二次验证、passkey、OAuth）、以组为边界的多租户、按成员的 Stripe 计费、离线 SPA、管理后台与公开网站。命令行通过 init 生成密钥与 env 文件，dev 启动完整本地栈。README 明确其不适用于 serverless 部署场景。",
+   "highlights": [
+    "支持 Deno、Node、Bun 三种运行时，服务器代码不改即可切换，通过 env 文件一行配置",
+    "认证包含邮箱密码、passkey、Google/GitHub 登录、访客账户、二次验证与会话管理，API 令牌仅存哈希",
+    "每个用户注册时在单事务内获得账户、会话与首个组，组为唯一租户边界，含 viewer 到 owner 的角色体系"
+   ],
+   "use_cases": [
+    "开发多用户 Web 产品，希望首个功能前预先解决认证、租户与运维基础设施",
+    "需要按成员计费的订阅制 SaaS（Stripe，含免费额度、14 天试用与宽限期）",
+    "需要离线可用 PWA 或多语言（九种语言含 RTL 阿拉伯语）的 Web 应用"
+   ]
+  },
+  "sha": "4aa92bc5c830",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1786dc29bae3": {
+  "identity": {
+   "one_liner": "Phalcon 生态的数据库迁移工具，可自动检测数据库变更并生成迁移。",
+   "review": "phalcon/migrations 是 Phalcon 框架生态下的数据库迁移命令行工具，用于生成和执行迁移。其核心机制是自动检测数据库结构变化并生成迁移文件，无需手写迁移代码；生成的迁移可在其他环境执行以复现相同数据库结构。要求 PHP >= 8.2 及对应数据库的 PDO 扩展，Linux 下需 ext-posix，通过 Composer 以开发依赖安装，配置支持 php 数组、.ini、.json 及（装扩展后的）.yaml 格式。",
+   "highlights": [
+    "自动检测数据库结构变更并生成迁移文件，无需手写迁移代码",
+    "提供 generate、run、list 等 CLI 命令，配置文件支持数组/.ini/.json/.yaml 多种格式",
+    "要求 PHP >= 8.2，支持 pdo_mysql、pdo_pgsql、pdo_sqlite 驱动"
+   ],
+   "use_cases": [
+    "为已有数据库表结构生成迁移文件",
+    "在多个环境间执行迁移以创建相同的数据库结构",
+    "查看并列出项目中已存在的迁移"
+   ]
+  },
+  "sha": "1786dc29bae3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c505739d5788": {
+  "identity": {
+   "one_liner": "本地优先、防篡改的 AI 决策留痕工具，经 dt why 随时回溯每条决策依据",
+   "review": "DecisionTrace 是一个 Python 命令行工具（0.1.0 alpha），在 AI 代理执行决策的当下记录上下文、策略校验、例外、备选方案、人工审批与结果等字段，写入本地 SQLite 的只追加哈希链存储。通过适配 Claude Code、MCP 客户端、Anthropic/OpenAI SDK（dt.wrap）及 OpenTelemetry span 摄取接入；不作为网关或策略执行器，不存储模型推理内容。适用于代理决策审计与合规回溯场景。",
+   "highlights": [
+    "每次决策按 DT = ⟨C, P, E, X, H, T, O⟩ 七字段记录，含策略通过/失败、备选方案、人工审批路径与事后结果",
+    "只追加存储，每条记录携带前一条哈希，dt verify 可重算链路校验完整性",
+    "支持 Claude Code、MCP 客户端、Anthropic/OpenAI SDK 封装和 OpenTelemetry GenAI span 摄取等多种接入方式"
+   ],
+   "use_cases": [
+    "需要回溯 AI 代理为何做出某个决策（dt why <id>）的审计场景",
+    "团队查阅历史相似决策（dt similar）作为参考",
+    "接入 Claude Code 或 MCP 工作流后按需查看当日决策记录（dt log）"
+   ]
+  },
+  "sha": "c505739d5788",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

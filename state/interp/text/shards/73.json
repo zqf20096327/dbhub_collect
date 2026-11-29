@@ -3577,5 +3577,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e084ddbfb03c": {
+  "identity": {
+   "one_liner": "自托管的开源社交媒体图形设计编辑器，基于 Fabric.js 与模板字段机制",
+   "review": "OpenDesign 是一个可自托管的图形设计编辑器，用于制作 LinkedIn 帖子、引言卡等社交媒体图形，技术栈为 Preact + Fabric.js + Hono + SQLite。除常规画布编辑外，它提供模板字段 API：为文本/图片对象命名字段后，可通过 REST 接口或 AI 助手填入数据生成变体。README 明确说明其无服务端光栅化器，批量导出需在浏览器端完成，适合少量变体而非大规模生成。",
+   "highlights": [
+    "提供模板字段与文本内 {{变量}} 机制，可通过 REST API（/fields、/fill）按数据填充文本与图片",
+    "支持内置 LinkedIn/Instagram 尺寸模板、自定义字体导入（TTF/OTF/WOFF/WOFF2，≤10MB）、品牌套件的 JSON 导入导出",
+    "支持多页轮播 PDF 与 2x PNG 导出，提供 ?agent=true 的 AI 助手优化界面模式"
+   ],
+   "use_cases": [
+    "制作 LinkedIn 帖子图、轮播 PDF 等社交媒体图形",
+    "将设计编辑器自托管并嵌入 SaaS 产品",
+    "让 AI 助手通过 API 或浏览器自动化填充模板字段生成图形变体"
+   ]
+  },
+  "sha": "e084ddbfb03c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f09f18061dda": {
+  "identity": {
+   "one_liner": "PostgreSQL 离线数据恢复工具，直接解析数据文件并扫描 WAL 找回删除/更新前的行",
+   "review": "PDU 是面向 PostgreSQL 的开源数据恢复工具，支持 14–18 版本。它提供两种恢复方式：实例无法启动时直接解析 heap/TOAST 数据文件导出 CSV/DDL；误删或误更新时扫描可用 WAL 文件，按事务 ID 或时间范围还原被删除行或更新前值。工具仅读操作，编译依赖 LZ4 库，不支持枚举、复合、范围等自定义类型。适用于 DBA 在无可用备份时的应急数据找回。",
+   "highlights": [
+    "直接解析 PostgreSQL heap/TOAST 数据文件，绕过数据库引擎离线导出表为 CSV，支持 LZ4 解压缩",
+    "扫描 WAL 文件提取 DELETE 记录和 UPDATE 前值，支持按事务 ID 或时间范围过滤恢复",
+    "通过 pdu.ini 配置 PGDATA 与 WAL 归档目录，提供交互式命令行，支持 utf8/gbk 输出编码及 csv/sql 导出格式"
+   ],
+   "use_cases": [
+    "PostgreSQL 实例因系统目录或文件损坏无法启动时，离线导出表数据",
+    "生产环境误执行 DELETE/UPDATE 后，从可用 WAL 归档中找回被删行或更新前值",
+    "特定数据文件丢失或损坏时，从剩余文件中重建可用数据"
+   ]
+  },
+  "sha": "f09f18061dda",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "991b2459398c": {
+  "identity": {
+   "one_liner": "Ruby gem，将 MySQL/PostgreSQL/SQLite 唯一索引冲突异常转为 ActiveRecord 校验错误。",
+   "review": "这是一个面向使用 ActiveRecord 的 Ruby 项目的 gem，用于捕获插入记录时数据库层面抛出的唯一性冲突错误。它在 validates_uniqueness_of 基础上补充处理竞态条件场景：常规 SELECT 校验通过后仍可能触发数据库重复错误，该 gem 会将错误加入模型而非抛出异常。也提供无校验模式的宏，按索引名或列匹配 violated index。使用时注意 after_validation 等回调已被执行，且 `!` 方法会抛出 RecordNotSaved。",
+   "highlights": [
+    "支持在唯一性校验上加 rescue_from_duplicate 选项，竞态时将重复错误加入模型而不抛异常",
+    "提供 rescue_from_duplicate 宏，无需前置校验即可在持久化失败时添加错误",
+    "支持通过 index_name 按名称匹配索引，兼容分区表、部分索引、表达式索引等场景"
+   ],
+   "use_cases": [
+    "并发写入下唯一性校验存在竞态条件、需要依赖数据库唯一索引兜底的 Rails 应用",
+    "不希望执行前置 SELECT 校验、直接插入并由唯一索引保证唯一性的模型",
+    "使用 PostgreSQL 分区表或表达式唯一索引、默认列匹配无法识别冲突索引的项目"
+   ]
+  },
+  "sha": "991b2459398c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ee4a2f62ef4": {
+  "identity": {
+   "one_liner": "基于 Next.js 16 的多租户 SaaS 起步模板，服务端持有会话与数据。",
+   "review": "Dimah Starter 是一个面向多租户 SaaS 的 Next.js 16 模板，内置登录、组织管理、RBAC、管理后台、文件上传和英/波斯语（RTL）支持。数据层采用服务端优先：读取经带标签的 'use cache' 缓存函数，写入走 Server Action 调用 Better Auth 或 oRPC。需 Node.js 22.12+、pnpm 12 与 PostgreSQL；未含计费、CMS 和分析功能。",
+   "highlights": [
+    "认证支持邮箱密码、Google、passkey、双因素、邮箱验证与限流；组织支持邀请、创建切换和 owner/admin/member 角色",
+    "读取通过按用户或组织打标的 'use cache' 函数缓存并逐请求校验权限，会话不缓存；上传经签名票据直传对象存储",
+    "Turborepo 单仓结构（apps/ 依赖 packages/ 单向引用），CI 运行格式、lint、类型检查、单元与端到端测试，schema 变更缺迁移时失败"
+   ],
+   "use_cases": [
+    "搭建含组织、角色和管理后台的多租户 SaaS 应用",
+    "需要英语和波斯语（RTL）双语界面的产品",
+    "以服务端优先架构为起点、后续自行接入计费/分析的项目模板"
+   ]
+  },
+  "sha": "3ee4a2f62ef4",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab2f62c68358": {
+  "identity": {
+   "one_liner": "轻量级平面文件 CMS，PHP/SQLite 后台配合纯静态 HTML 输出",
+   "review": "Clodd CMS 是一个扁平文件 CMS，用 Markdown 撰写文章和页面，发布时生成静态 HTML，由 Nginx 直接服务，公开访问路径不经过 PHP。面向个人博客/IndieWeb 用户，支持 Micropub、webmention、POSSE 同步到 Mastodon/Bluesky 等。要求 PHP 8.1+（需 pdo_sqlite、gd 等扩展）、Nginx 1.18+ 与 Composer 2.x，提供 Docker 快速启动和 VPS 部署指南；仅支持单一管理员账户。",
+   "highlights": [
+    "Markdown 编辑发布，生成纯静态 HTML，公开页面服务时无需 PHP",
+    "支持 Micropub 端点、WordPress XML-RPC（MarsEdit）、webmention 收发及 WXR 导入导出",
+    "内置分类/标签系统、草稿预览、定时发布、媒体库及多种 feed（Atom/RSS/JSON Feed）"
+   ],
+   "use_cases": [
+    "个人博客或 IndieWeb 站点的搭建与发布",
+    "从 WordPress 或 Micro.blog 通过 WXR 文件迁移内容",
+    "通过 Micropub 客户端（iA Writer、Quill、Drafts）远程发文"
+   ]
+  },
+  "sha": "ab2f62c68358",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

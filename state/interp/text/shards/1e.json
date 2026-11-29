@@ -3480,5 +3480,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c1873241bc02": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的 CDC 数据流复制 ETL 工具，支持多种流式模式。",
+   "review": "PeerDB 是一个用于在数据存储之间流式复制数据的 ETL/ELT 工具，采用 Postgres-first 定位。它支持日志（CDC）、游标和 XMIN 三种流式模式（后两者已弃用，推荐 CDC），源端支持 Postgres、MySQL、MongoDB、CockroachDB、BigQuery，当前积极维护的目标端为 ClickHouse、ClickHouse Cloud 和 Postgres，其余目标连接器（Snowflake、Kafka 等）已弃用但仍可用。部署上通过 Docker Compose 运行，内部使用 MinIO 暂存数据，并依赖 Temporal 编排任务；同时提供 Postgres 兼容的 SQL 接口操作 ETL。",
+   "highlights": [
+    "支持 CDC（日志）、游标和 XMIN 三种流式模式，其中 CDC 为推荐且积极维护的模式",
+    "源端连接器支持 Postgres、MySQL、MongoDB、CockroachDB、BigQuery，目标端当前维护 ClickHouse、ClickHouse Cloud 和 Postgres",
+    "提供 Postgres 兼容的 SQL 接口，可配合 psql、pgAdmin、Flyway、Airflow 等工具管理 ETL"
+   ],
+   "use_cases": [
+    "需要持续将 Postgres 数据通过 CDC 同步到 ClickHouse 或另一个 Postgres 实例的场景",
+    "以 Postgres 为数据核心、需要把数据移动到数仓等目标的团队",
+    "开发者本地端到端测试：通过 Tilt 编排的 Docker Compose 环境运行 CI 同款测试"
+   ]
+  },
+  "sha": "c1873241bc02",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c98fa716e72": {
+  "identity": {
+   "one_liner": "自托管备份管理 Web 应用，按 From→To 端点调度路径、Docker 卷与数据库转储备份。",
+   "review": "LazyBackup 是一个自托管的 Web 应用，用于在本机、SSH 服务器、S3 兼容存储、Bro Space 节点或 Git 远端之间执行备份任务，覆盖文件路径、Docker 卷、数据库逻辑转储、Git 裸镜像乃至应用实例自身。它通过 Web 界面配置 cron 调度、保留策略与恢复，运行依赖 Bun 1.4+、rsync、SSH 密钥认证；官方镜像不含 Docker CLI 与 pg_dump/mysqldump，本地卷打包和数据库转储需 SSH 源或自定义镜像。",
+   "highlights": [
+    "支持端点类型包括本机、SSH 服务器、S3 兼容存储（MinIO、R2、B2、AWS 等）、Bro Space 节点和 Git 远端，可执行 server→server 直连或经中继的传输",
+    "提供 5 字段 cron 调度、时间戳版本快照与按数量/按时间的保留策略、运行历史日志、失败 Webhook 与成功 ping 通知",
+    "内置 Age 加密 vault、WebAuthn passkey 登录、MCP/API 令牌，以及从 History 对路径、卷、数据库和 Git 镜像的一键恢复"
+   ],
+   "use_cases": [
+    "homelab 中对 Docker 卷与 Postgres/MySQL/SQLite 数据库做定时转储并上传到 S3 或 SSH 目的地",
+    "通过 SSH 密钥在多台 VPS 之间做 server→server 文件同步与镜像备份，包括对端不可互通时的中继传输",
+    "对 Git 仓库做 --mirror 克隆打包归档，或为 LazyBackup 实例自身（SQLite+vault+SSH 密钥行）调度自备份"
+   ]
+  },
+  "sha": "2c98fa716e72",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

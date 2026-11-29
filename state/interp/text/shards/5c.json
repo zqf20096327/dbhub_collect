@@ -3051,5 +3051,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ffc4cb7bd6a1": {
+  "identity": {
+   "one_liner": "Rust 嵌入式 SQL 数据库，支持类型化 ORM 与可插拔 KV 存储",
+   "review": "KiteSQL 是用 Rust 编写的嵌入式关系数据库，无外部服务依赖，可在应用内直接执行 SQL，也提供带迁移的类型化 ORM 和 builder 风格查询。支持 SQL 2016 大部分语法、事务，数据存储于 RocksDB、LMDB、内存或 SlateDB（S3 上异步 API）。提供 Shell、WebAssembly 和 Python 绑定，采用 Apache 2.0 许可证，适合在 Rust 应用中嵌入使用。",
+   "highlights": [
+    "支持 SQL 2016 大部分语法，元数据与数据全部存储于 KV 存储（RocksDB、LMDB、内存或 SlateDB on S3）",
+    "LMDB 上实现零拷贝读取，字符串以 Cow::Borrowed 从 mmap 文件直接进入结构体；SlateDB/S3 后端提供异步 API",
+    "提供带 schema 迁移的类型化 ORM、事务（Rust Transaction 与 SQL BEGIN/COMMIT/ROLLBACK），并附带 WebAssembly 与 Python 绑定"
+   ],
+   "use_cases": [
+    "在 Rust 应用内嵌入 SQL 存储而无需运行独立数据库服务",
+    "基于 S3 或兼容存储（MinIO、R2）构建异步对象存储后端的数据访问",
+    "在 WebAssembly 或 Python 环境中运行嵌入式 SQL 查询，或用于测试的内存数据库场景"
+   ]
+  },
+  "sha": "ffc4cb7bd6a1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "425485cea844": {
+  "identity": {
+   "one_liner": "本地运行的 LLM 知识库，将文档整理为可阅读、可对话的维基",
+   "review": "该项目是一个本地优先的个人维基应用：LLM 将用户文档整理为互相链接的 Markdown 页面，并支持对其聊天提问。基于 FastAPI、HTMX、SQLite/FTS5 构建，可接入任意 OpenAI 兼容端点（含 Ollama 等本地模型），无需云端。聊天提供检索前置、证据核查、无核查三种模式，答案附引用、句子核查与审计页。限制包括：摄取单遍执行、仅生成 Markdown 页面、检索按关键词而非向量。",
+   "highlights": [
+    "支持摄入本地文档生成互相链接的 Markdown 维基页面，并将对话保存为新页面（需人工审核，agent 无写入工具）",
+    "聊天提供三种应答模式（Pre-retrieval / Agent with evidence check / No verification），答案附引用页与句子核查，并提供审计页与 token 统计",
+    "基于 pydantic-graph 将输入输出防护检查实现为声明式工作流，History 页可连同搜索索引回滚到任一变更点，无需调用模型"
+   ],
+   "use_cases": [
+    "在本地机器上阅读并与个人文档知识库对话，数据与模型调用均可不出本机",
+    "在开发 RAG 系统前，用自己的文档样本快速试验不同模型、观察防护栏拒绝、引用丢失与 token 开销",
+    "观察 RAG 周边组件：输入/输出防护、计算工具、答案审计、LLM-as-judge 评测包生成"
+   ]
+  },
+  "sha": "425485cea844",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37cc9d6d9764": {
+  "identity": {
+   "one_liner": "部署在自有 Cloudflare 账户上的 Airtable 式数据库，每个 base 对应一个 SQLite Durable Object",
+   "review": "Rowflare 是一个开源的类 Airtable 协作数据库，前端为 React 应用，后端运行于 Cloudflare Workers：每个 base 存放在独立的 Durable Object 中，以私有 SQLite 存储，行数据以 JSON 文档保存，链接存于索引对表，lookup、rollup 与公式物化后增量更新。支持一键部署到 Cloudflare、命令行部署或以 Docker 在任意服务器运行，首个注册账户为实例所有者，其余成员经邀请加入。采用 AGPL-3.0 许可，不支持超过 125,000 行的 base，也不包含界面搭建与内置 AI 聊天功能。",
+   "highlights": [
+    "提供 grid、kanban、calendar、timeline、gallery、form 六种视图，21 种字段类型，及含 81 个函数的 Airtable 式公式语言",
+    "REST API 按 Airtable Web API 建模，并在 /mcp 提供 MCP 服务器，支持个人访问令牌鉴权",
+    "支持从 CSV 及通过个人访问令牌从 Airtable 导入表、字段、记录、链接、lookup、rollup、公式与附件；另含自动化、仪表盘与 AI 字段"
+   ],
+   "use_cases": [
+    "在自有 Cloudflare 账户（Workers 免费或付费计划）上自托管团队数据表，按 base 隔离存储",
+    "无 Cloudflare 账户时通过 Docker（workerd 运行时，D1/R2 数据存于本地 /data）在任意服务器运行",
+    "通过 REST API 或 MCP 供 Claude、Cursor 等 AI 客户端读写表格数据"
+   ]
+  },
+  "sha": "37cc9d6d9764",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

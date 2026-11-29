@@ -3323,5 +3323,91 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e856e28b2bc9": {
+  "identity": {
+   "one_liner": "LLM 多 agent 自主渗透测试系统，Go 单体后端内嵌 Next.js，SQLite 存储",
+   "review": "ARTEX 是一套 LLM 多 agent 驱动的自主渗透测试系统，采用 Go 单体后端（内嵌 Next.js 前端）与 SQLite 存储。本仓库为原项目（v0.3.15）的自维护修改版，改用内嵌 SQLite 免装 PostgreSQL，移除了资产拦截等功能。系统采用双图架构（探索图+资产图），agent 能力由 norma SDK 提供，支持 MITM 代理录制、审批门、人机协作对话。使用前需配置 LLM API Key。",
+   "highlights": [
+    "Go 单体后端通过 go:embed 内嵌 Next.js 前端，编译为单二进制，SQLite 随程序内嵌，无需安装数据库服务",
+    "核心采用双图架构：全局共享资产图（域名/子域/IP/服务/端点节点）与探索图通过锚点相连，配 worker 间过程级信息交换与 planner 多轮共享 todolist",
+    "提供页面一键更新（SHA256 校验+冒烟测试+失败自动回滚）、漏洞手动复测 Agent、ScopeSentry 资产同步、MCP 工具接入等机制"
+   ],
+   "use_cases": [
+    "对授权目标开展基于 LLM agent 的自主渗透测试任务编排与执行",
+    "从 ScopeSentry 同步资产后归并入资产图供 agent 探索",
+    "通过 MITM 代理录制流量、审批工具调用并查看漏洞证据链路"
+   ]
+  },
+  "sha": "e856e28b2bc9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f27f4a3a49d3": {
+  "identity": {
+   "one_liner": "基于 LangGraph 状态机实现 CRAG 纠正式检索问答，含混合检索、重排与评测基线。",
+   "review": "DeepRAG 是一个基于 LangGraph 1.x 的检索增强生成问答系统工程实现，核心为 CRAG 状态机（检索→证据评估→生成→校验），证据不足时改写查询重检索，答案不达标时带反馈重生成。面向企业知识库问答与 RAG 架构学习/二次开发场景。技术栈为 FastAPI + Qdrant + MySQL/OSS/Redis，支持混合召回（BGE-M3 dense + BM25 加权 RRF）、BGE-Reranker-v2-M3 精排、多租户 JWT 鉴权与 SSE 流式输出。运行依赖 Docker 起 MySQL/Redis/Qdrant，评测数字来自自建 golden v3 数据集而非公开学术基准。",
+   "highlights": [
+    "实现 CRAG 自纠状态机：检索→证据评估→生成→校验，支持纠错式查询改写重检索与携带 verifier 反馈的重生成，并含 rerank 分数阈值（0.30）短路拒答路径",
+    "提供混合检索与重排：BGE-M3 dense + Qdrant 原生 BM25 sparse 经服务端加权 RRF 融合，再经 BGE-Reranker-v2-M3 Cross-Encoder 精排，权重可配置且附消融实验记录",
+    "内置评测基建：golden v3 消融基线（62问×48文档+10不可答负样本）、独立异模型 judge 三维评分、诚实降级率统计、分块断点续跑评测执行器，trial 记录入档 docs/trials/"
+   ],
+   "use_cases": [
+    "企业知识库问答：文档上传（PyMuPDF 解析+父子分块）、多轮对话持久化、KB 归属与租户隔离"
+   ]
+  },
+  "sha": "f27f4a3a49d3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "216a89a913b6": {
+  "identity": {
+   "one_liner": "基于 Spring JdbcTemplate 的轻量级 Java ORM 框架",
+   "review": "tiny-jdbc 是基于 Spring JDBC 构建的 ORM 框架，通过引入 tiny-jdbc-boot-starter 依赖即可在 SpringBoot 项目中使用。它同时提供原生 SQL 操作与实体类映射两种方式，DAO 继承 BaseDao 获得 CRUD、分页和条件构造接口，实体类通过 @Table/@Id/@Column 注解完成表映射。除 Spring JDBC 外无第三方依赖，兼容 SpringBoot2 和 SpringBoot3。",
+   "highlights": [
+    "提供 BaseDao 通用 CRUD 接口，支持原生 SQL、实体映射、QueryCriteria/Lambda 条件构造器与 SQL 构建器",
+    "支持多种主键生成策略（自增、UUID、雪花ID、NanoId、ULID、SEQUENCE、自定义）及 JDBC_BATCH/MULTI_VALUE 两种批量插入模式",
+    "分页插件覆盖 MySQL、Oracle、PostgreSQL、SQL Server、达梦、人大金仓等多种数据库，兼容 SpringBoot2 与 SpringBoot3"
+   ],
+   "use_cases": [
+    "SpringBoot 项目中的数据库访问层开发，需要同时使用原生 SQL 和实体映射",
+    "需要按主键或条件构造器进行 CRUD、分页查询的 Java 应用",
+    "使用多数据源路由并需要按数据库类型匹配分页方言的场景"
+   ]
+  },
+  "sha": "216a89a913b6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec1fa33e28b8": {
+  "identity": {
+   "one_liner": "面向 Orca 的数据库客户端与 SQL 工作台插件，内置 12 种数据库引擎",
+   "review": "Datanoa 是运行在 Orca 中的数据库客户端与 SQL Studio 插件，面向需要在 Orca 内连接、查询和编辑数据库的用户。它内置 SQLite、PostgreSQL、MySQL、MongoDB 等 12 种引擎，另提供 7 个本地 BYOD 驱动槽位；包含 SQL 控制台、数据网格、ER 图、可视化 EXPLAIN 树和 Table Designer。AI 助手默认关闭，需通过 Orca Directory 或 CLI 安装。",
+   "highlights": [
+    "内置 12 种数据库引擎（SQLite、PostgreSQL、MySQL、MariaDB、CockroachDB、ClickHouse、Redis、LibSQL/Turso、Cloudflare D1、MSSQL、Oracle、MongoDB），并提供 7 个本地 BYOD 驱动槽位",
+    "提供 SQL 控制台（CodeMirror 6，最多 20 个持久化标签页、模式感知补全、Vim 键位可选）、虚拟滚动数据网格、交互式 ER 图和可视化 EXPLAIN 树",
+    "AI SQL 助手默认关闭（aiEnabled: false），支持 OpenAI/Anthropic 兼容端点、Ollama 等 7 种预设，API 密钥存于 OS keyring"
+   ],
+   "use_cases": [
+    "在 Orca 编辑器内直接连接和查询多种数据库",
+    "通过 ER 图、EXPLAIN 树和数据网格浏览与编辑表数据",
+    "通过 SSH 隧道和 TLS/mTLS 连接远程数据库，或从 .env/Docker Compose 自动发现本地连接"
+   ]
+  },
+  "sha": "ec1fa33e28b8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

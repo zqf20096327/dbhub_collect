@@ -3647,5 +3647,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f07b8d68cb6d": {
+  "identity": {
+   "one_liner": "为 AI 应用提供持久化记忆层的 Python 框架，支持多类型记忆与语义检索。",
+   "review": "MemoRizz 是一个 Python 框架，为 AI 智能体提供持久化记忆，包含情景、语义、程序、短期和共享五类记忆，底层可使用本地文件系统、MongoDB、Oracle 或 Notion 作为存储。面向需要跨会话保留信息的智能体开发者。需 Python 3.10+，许可为 PolyForm Noncommercial 1.0.0，限制非商业使用。",
+   "highlights": [
+    "提供情景、语义、程序、短期与共享五类记忆，可按智能体、用户和会话隔离存储",
+    "支持将文件与文件夹转为知识库，提供语义与混合检索及去重、摘要压缩等上下文管理",
+    "提供 SDK、CLI、本地 Web UI 接口，并可作为 MCP 服务器运行"
+   ],
+   "use_cases": [
+    "为需要跨会话保留对话历史与知识的智能体应用提供记忆存储",
+    "将本地文件构建为可语义检索的知识库供智能体调用",
+    "作为 Codex 与 Claude Code 的插件共享项目记忆（`memorizz plugin install`）"
+   ]
+  },
+  "sha": "f07b8d68cb6d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b72b361bce22": {
+  "identity": {
+   "one_liner": "基于 Flutter 的跨平台媒体收藏管理应用，聚合十五个目录检索与进度跟踪",
+   "review": "Tonkatsu Box 是一款开源媒体收藏管理工具，用于整理游戏、电影、剧集、动漫、漫画、书籍等收藏。它将 IGDB、TMDB、AniList 等十五个目录聚合到一个搜索入口，支持逐集进度跟踪、评分、统计、Tier 列表，并可从 Steam、Trakt.tv、MyAnimeList 等导入既有数据。数据仅存本地，无需账户。README 标注其处于活跃开发期，更新可能涉及数据库迁移，需先备份。",
+   "highlights": [
+    "聚合 IGDB、TMDB、AniList 等十五个目录检索，支持各目录独立过滤与空查询浏览",
+    "支持逐集/逐章进度跟踪、1-10 评分、标签管理、Tier 列表与 N×M 心情网格并可导出 PNG",
+    "可从 Steam、Simkl、Trakt.tv、MyAnimeList 等导入数据；数据本地存储，支持局域网设备间同步与备份，无需账户"
+   ],
+   "use_cases": [
+    "个人整理游戏、影视、动漫、书籍等多类型收藏并跟踪观看/阅读进度",
+    "从 Steam、Trakt.tv、MyAnimeList 等既有服务迁移收藏数据",
+    "在本地局域网内多设备间转移收藏数据库，或导出 .xcollx 文件分享收藏"
+   ]
+  },
+  "sha": "b72b361bce22",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb631a37084c": {
+  "identity": {
+   "one_liner": "纯 Ruby 实现的 Rails structure.sql 生成 gem，不依赖数据库客户端二进制",
+   "review": "这是一个 Rails gem，通过 ActiveRecord 连接读取数据库目录并生成确定性的 structure.sql，支持 PostgreSQL、MySQL/MariaDB 和 SQLite。安装后运行 rails db:schema:dump_better 即可输出；可选多文件输出、schema 版本存储及挂载式 Web UI。限制包括仅读取 public schema、不支持 PostgreSQL 聚合与规则等对象。适用于需要稳定 schema 转储的 Rails 团队。",
+   "highlights": [
+    "通过 ActiveRecord 连接读取数据库目录并生成 SQL 转储，不依赖 pg_dump/mysqldump/sqlite3 客户端二进制，输出带固定头部、对象排序的确定性内容",
+    "支持单文件或按对象类型拆分的多文件目录输出（含 _manifest.json，文件按 max_lines_per_file 填充，单个对象不跨文件拆分）",
+    "提供 schema 版本存储（db:schema:store/restore/cleanup 等任务）和可挂载的 Rails engine Web UI，非开发/测试环境默认返回 403，需显式配置鉴权"
+   ],
+   "use_cases": [
+    "Rails 团队希望生成不含客户端与服务器版本差异噪声的 structure.sql，避免每次工具升级产生无关 diff",
+    "CI 或开发者机器上没有数据库客户端二进制，需要纯 Ruby 方式导出 schema",
+    "需要在无生产数据库访问权限的情况下查看线上 schema，或将 schema 拆分为多个约 500 行的文件管理"
+   ]
+  },
+  "sha": "cb631a37084c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cb4c51c8b91": {
+  "identity": {
+   "one_liner": "基于CrewAI的四智能体研究流水线，自动检索、写作并生成带图表与引用追踪的技术博客",
+   "review": "该项目用CrewAI编排Researcher→Analyst→Writer→Reviewer四个Agent，接收主题后执行联网搜索、抓取、写作、审校，输出含Mermaid图表与内联引用的长文。后端为FastAPI加独立worker进程，前端为Next.js静态导出，状态存于TiDB Cloud Serverless并可在无凭据时回退本地SQLite。引用校验仅确认链接被访问过，不验证内容是否支撑论点，事实性内容仍需人工核查。运行需Python 3.11–3.13、Node.js ≥20.9及OpenRouter或Gemini的API密钥。",
+   "highlights": [
+    "提供跨Gemini与7个免费OpenRouter模型的自动故障转移，在HTTP 429、超时或服务商不可用时切换",
+    "内置SSRF防护、提示注入校验、PII脱敏及CitationGuard访问来源核查等安全机制",
+    "支持TiDB Cloud Serverless持久化与本地SQLite自动回退，SSE事件流可通过Last-Event-ID断点续传"
+   ],
+   "use_cases": [
+    "需要长篇技术博客草稿并附带架构图与引用来源的内容创作",
+    "配置多LLM供应商密钥、希望在某服务商限流或故障时继续运行的使用场景",
+    "本地或云端部署的FastAPI加Next.js全栈应用开发参考"
+   ]
+  },
+  "sha": "1cb4c51c8b91",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

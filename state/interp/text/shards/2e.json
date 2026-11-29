@@ -3545,5 +3545,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0870753526a": {
+  "identity": {
+   "one_liner": "终端数据库客户端，SQL 编辑器与 visidata 数据表及管道语言一体化运行。",
+   "review": "DbCls 是一个运行于终端的数据库客户端，将 SQL 编辑器、visidata 结果表和管道语言整合在一起。支持 MySQL、PostgreSQL、ClickHouse、SQLite，Cassandra/ScyllaDB 通过插件接入，面向需要在终端内编写查询、处理多步数据任务的数据库使用者。无连接参数时以内置内存 SQLite 启动。",
+   "highlights": [
+    "提供带语法高亮和基于模式自动补全的 SQL 编辑器，查询结果以 visidata 表打开，支持过滤、排序、透视、图表与跨表操作",
+    "支持在 .sql 文件中用 | 链接管道步骤，包含 SQL、Python、正则过滤、循环、变量及运行中提示（choose/select/input/ask）",
+    "通过 OpenAI 兼容端点提供可选 LLM 对话，模型经只读工具读取模式；插件 API 支持注册自定义引擎、命令与语法高亮器"
+   ],
+   "use_cases": [
+    "在终端中编写并运行 SQL 查询，对结果表进行交互式排序、过滤、透视和图表查看",
+    "将多步数据任务（如从查询收集 id 并对多个分片执行）以管道形式保存在 .sql 文件中并重复运行",
+    "通过 JSON 配置文件管理多个数据库连接，每个连接以独立标签页打开"
+   ]
+  },
+  "sha": "b0870753526a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "018c3559a739": {
+  "identity": {
+   "one_liner": "基于 MCP 的 AI 编码工具本地持久化项目记忆服务器",
+   "review": "Locus 是一个 MCP 服务器，为 AI 编码工具提供本地 SQLite 记忆库，存储项目结构、架构决策与 Codex 会话记录，供智能体跨会话查询。本地运行，无需云账户或嵌入服务；提供 metadata/redacted/full 三档捕获模式。主要通过 npx 一条命令为 Codex 安装，也支持 Claude Code 等 MCP 客户端。",
+   "highlights": [
+    "暴露 17 个 MCP 工具，覆盖记忆召回、全文检索、时间线、项目状态汇总、诊断审计与删除确认",
+    "数据以 SQLite 存储于本地（如 $CODEX_HOME/memory/），写入不依赖云服务、嵌入提供方或 LLM 调用",
+    "提供 metadata、redacted、full 三种捕获模式，并支持 hooks 实现会话启动简报与后台捕获"
+   ],
+   "use_cases": [
+    "Codex CLI 用户希望跨会话保留项目结构、决策与对话上下文",
+    "在 Claude Code、Cursor、Zed 等 MCP 客户端中接入本地记忆查询",
+    "需要按日期范围检索过往工作记录（memory_calendar/memory_recall）或对存储做隐私审计"
+   ]
+  },
+  "sha": "018c3559a739",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "73e56c97bf4a": {
+  "identity": {
+   "one_liner": "自托管笔记与任务应用，单 Go 二进制加 SQLite 文件运行。",
+   "review": "MindSift 是一个自托管的笔记、任务和共享清单应用，提供实时协作的大纲编辑、看板与日历、快速收集与分拣收件箱。部署为单个 Docker 容器，数据存于一个 SQLite 文件，定位介于笔记与任务管理之间。用户需自备服务器，不提供 PostgreSQL/MySQL 等数据库选项，不支持 SAML/LDAP。",
+   "highlights": [
+    "支持多人实时协作编辑同一笔记，含大纲缩进、折叠、Wiki 链接、模板、画布绘图与隐藏值（加密存储）",
+    "任务支持列表/看板/日历视图、子任务、周期任务、iCalendar 订阅，并提供邮件、推送、Discord、webhook 提醒",
+    "内置 MCP 服务器与 REST API，Claude、ChatGPT 等代理可读取和管理任务、清单与笔记；登录支持 OpenID Connect 提供商"
+   ],
+   "use_cases": [
+    "个人或小团队的自托管笔记与任务管理",
+    "购物、打包等多人实时共享清单",
+    "将 AI 代理接入个人笔记与任务系统（MCP/OAuth/REST API）"
+   ]
+  },
+  "sha": "73e56c97bf4a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53abc659ca3c": {
+  "identity": {
+   "one_liner": "自托管的 PWA 卡路里追踪日记，拍照后由视觉模型识别菜品并估算克数与宏量营养素。",
+   "review": "OpenCalorieTracker 是一个以单 Docker 容器部署的自托管 PWA，用户拍摄餐盘照片后由所选视觉模型列出菜品、克数与蛋白质/脂肪/碳水；无 AI 时可手动录入，日记、体重、食谱支持离线使用并在联网后同步。数据存于自建服务器，无遥测；README 注明照片估算结果常在 20–30% 误差内，适合想在自家服务器上记录饮食的个人和家庭邀请成员。",
+   "highlights": [
+    "支持 Gemini、OpenAI、Anthropic、OpenRouter、Ollama 本地模型及任意 OpenAI 兼容端点，管理员也可用 ChatGPT Plus/Pro 订阅登录",
+    "离线优先：日记、编辑、体重、食谱与自建食物库离线可用，恢复网络后同步；照片识别与条码查询需联网",
+    "照片在手机端压缩并剥离位置/EXIF 信息，无遥测与分析数据；通过一个 Docker 容器运行于家庭服务器、NAS、树莓派或 VPS"
+   ],
+   "use_cases": [
+    "自建服务器上记录个人或家庭成员（经邀请链接各自独立日记）的每日饮食与体重",
+    "不愿依赖第三方云账户、希望日记数据留在自己服务器上的用户",
+    "无 AI 时手动录入食物，或用本地模型零成本识别照片餐食"
+   ]
+  },
+  "sha": "53abc659ca3c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

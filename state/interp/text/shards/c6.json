@@ -4030,5 +4030,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f85f73bc2277": {
+  "identity": {
+   "one_liner": "基于 PipeWire 的 Linux 音频音板，通过守护进程路由本地音效与虚拟麦克风",
+   "review": "FiwNode PipeWire Soundboard 是一个面向 Linux 桌面的音频音板工具，用 Qt 6/QML 提供图形界面并提供 CLI，共享同一守护进程与状态。它创建 Mic/Chat/Monitor 三总线及虚拟麦克风节点，供语音应用选择。库用 SQLite/FTS5 索引已有目录，不复制或修改源文件，经 FFmpeg 按需解码。注意：README 的 Requirements 一节写的是 Windows 10/11 与 PowerShell 5.1，与正文 Linux/PipeWire 定位不一致，安装前需自行核实。",
+   "highlights": [
+    "在运行的 PipeWire 会话中创建捕获、播放和虚拟麦克风节点，提供 Mic、Chat、Monitor 三条独立总线，各带增益与静音控制",
+    "支持 WAV、MP3、FLAC、Vorbis、Opus、AAC/M4A、MP4 等本机 FFmpeg 可解码的格式，触发时按需解码",
+    "提供 GUI 与 CLI 两类客户端，经 mode-0600 本地 Unix socket 与守护进程通信，配置/状态/缓存遵循 XDG 目录约定"
+   ],
+   "use_cases": [
+    "直播或语音通话中通过 FiwNode Chat 虚拟麦克风播放音效，同时经 Monitor 总线本地监听且不回传进通话",
+    "用 `fiwnode add` 将已有音频文件夹建为可全文搜索的索引库，不复制、不移动源文件",
+    "通过 CLI 命令（play、queue add、volume、mute 等）编写脚本或绑定快捷键驱动播放流程"
+   ]
+  },
+  "sha": "f85f73bc2277",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc5fd0417439": {
+  "identity": {
+   "one_liner": "Oracle AI Database 的 Python 向量检索 SDK，支持向量搜索、RAG 与内嵌 embeddings",
+   "review": "oracle-vecdb 是面向 Oracle AI Database 的 Python SDK，用于在数据库中构建向量搜索、语义搜索、RAG 和 AI 代理应用。它允许向量数据与业务数据同库存放，并可将向量相似度与关系型、空间过滤条件结合查询。默认自动创建向量索引，也支持自行调整 HNSW 参数和 embedding 配置。要求 Python 3.10+、Oracle AI Database 23.26.3+ 及 ORDS 26.2.2+。",
+   "highlights": [
+    "支持集成 embeddings，也可接入自有向量（BYOV）",
+    "语义搜索可与结构化元数据过滤及空间查询组合",
+    "默认自动创建向量索引，支持 HNSW 调优与批量向量加载"
+   ],
+   "use_cases": [
+    "在已有 Oracle 数据上构建 RAG 文档问答与 AI 代理",
+    "结合地理空间与元数据约束的语义检索应用",
+    "通过自然语言对代码库进行语义检索"
+   ]
+  },
+  "sha": "fc5fd0417439",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c7e26bcc6da": {
+  "identity": {
+   "one_liner": "为 Google Antigravity 提供 Rust 加速的实时 Token 遥测与配额追踪面板。",
+   "review": "该项目是面向 Google Antigravity Desktop/IDE/CLI 的用量监控插件，在输入框旁显示 Token 速度、缓存命中与上下文占用，悬停可查看五小时和每周配额。v0.12 起引入可选的 Rust N-API 原生引擎 pulse-accel 加速 SQLite 回填与账本查询，并可通过环境变量回退到纯 TypeScript 运行时。支持多账户隔离、多模型 SVG 环形图与 MCP Apps 集成，为独立 fork，MIT 协议。",
+   "highlights": [
+    "显示加权会话 TPS、末次请求 TPS、模型/工具耗时、TTFT、缓存命中率，以及五小时和每周配额的倒计时与用量细节",
+    "提供可选 Rust N-API 原生引擎 pulse-accel，用于加速 UI、SQLite 会话回填、账本查询、transcript 扫描与 SVG 渲染，支持 PULSE_DISABLE_NATIVE_ACCEL=1 回退纯 TypeScript",
+    "支持多账户聚合与按模型/用户分组统计、Swarm/子代理层级状态树、24 小时趋势图，并通过 stdio MCP 服务器提供只读查询工具 query_usage_stats 与 get_quota_and_session"
+   ],
+   "use_cases": [
+    "在使用 Antigravity 的 Agent 工作流时监控 Token 消耗速度、缓存命中与上下文占比，无需切换窗口查看配额",
+    "需要区分 Gemini 与 Claude/GPT 配额组并跟踪五小时/每周重置窗口的账户用量管理",
+    "多账户或多模型混用场景下按模型、按用户、按子代理聚合统计历史用量"
+   ]
+  },
+  "sha": "0c7e26bcc6da",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

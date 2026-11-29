@@ -3704,5 +3704,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ee061ca45db6": {
+  "identity": {
+   "one_liner": "Go 编写的原生数据库 GUI，单二进制免 Electron，支持多 SQL 引擎与 Redis/MongoDB。",
+   "review": "DGopher 是一个用 Go 编写、通过 MyGo 绘制的开源数据库客户端，运行于 Linux、macOS 和 Windows。它支持 PostgreSQL、MySQL、SQL Server、Oracle、ClickHouse、SQLite、DuckDB 等数据库，并包含 Redis 和 MongoDB 客户端。项目尚未达到 1.0，README 列有已知限制；macOS 与 Windows 的构建包尚未签名。",
+   "highlights": [
+    "单个 Go 二进制文件，包含全部驱动与 DuckDB，无 Electron、webview 或 JVM；实测 Linux 上约 46 MB 下载、启动约 0.2 秒显示窗口",
+    "提供生产连接标记、写入前确认、破坏性语句需输入连接名、事务手动提交，以及防篡改审计日志等安全机制",
+    "支持网格编辑生成 SQL 复核、查询计划树/火焰图展示、CSV/JSON/Parquet/Excel 文件导入导出，以及通过本地命令行调用 Claude Code/Codex/pi 的 AI 辅助"
+   ],
+   "use_cases": [
+    "需要在单一应用中连接多种 SQL 数据库、Redis 和 MongoDB 并执行查询、编辑与导入导出的开发与运维工作",
+    "生产库操作需写入确认、审计记录与只读连接强制的团队场景",
+    "将连接配置、查询文件、仪表盘和数据模型存放在 Git 仓库中进行协作的项目"
+   ]
+  },
+  "sha": "ee061ca45db6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d45cec66439b": {
+  "identity": {
+   "one_liner": "自托管的 Node.js/Laravel 嵌入式日志与遥测面板，基于路径集成与零运行时依赖",
+   "review": "TracerNest-Logger 是一个 npm 包（Apache 2.0），为 Express/Fastify/原生 HTTP 应用及 Laravel 13 提供嵌入式可观测性面板：拦截 stdout/stderr 与 HTTP 请求响应，采集健康指标，通过挂载在应用路径下的 `/tracernest` 页面实时展示（SSE 推送），无需独立监控端口。数据以加密 SQLite（node:sqlite）或 MySQL 存储，日志经环形缓冲（默认 5000 条）暂存。支持三级 RBAC 与 SMTP/Teams 告警，提供 `npx tracernest-reset-admin` 密码恢复工具。",
+   "highlights": [
+    "拦截 stdout/stderr 日志并解析 Winston、Pino、Bunyan 的 JSON 结构化输出，经 SSE 实时推送至内置面板",
+    "捕获 Express/Fastify/原生 HTTP 的请求与响应负载（默认上限 512 KB），记录耗时并脱敏敏感查询参数",
+    "提供双层健康端点、内存与运行时指标，支持加密 SQLite/MySQL 存储、三级 RBAC 与 SMTP/Teams 告警集成"
+   ],
+   "use_cases": [
+    "需要在不开放额外端口的环境（容器、Kubernetes、受限 VPC）中接入日志与请求监控面板的场景",
+    "复现生产环境偶发错误时，需要查看请求参数、响应负载、执行时长与同期应用日志",
+    "Kubernetes 存活探针与负载均衡健康检查、堆内存/运行时状态诊断"
+   ]
+  },
+  "sha": "d45cec66439b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -34023,5 +34023,2810 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "8f0d9d350586+2": {
+  "fn": "milen-denev/rasterizeddb",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "delete",
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    "equal",
+    1,
+    4,
+    0,
+    3
+   ],
+   [
+    "replace",
+    4,
+    5,
+    3,
+    4,
+    [
+     "rdb_studio connected to a RasterizedDB server"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    4,
+    5
+   ],
+   [
+    "replace",
+    6,
+    7,
+    5,
+    6,
+    [
+     "*rdb_studio, the desktop console, watching a"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    18,
+    6,
+    17
+   ],
+   [
+    "replace",
+    18,
+    19,
+    17,
+    18,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    18,
+    19
+   ],
+   [
+    "replace",
+    20,
+    34,
+    19,
+    33,
+    [
+     "|**PostgreSQL wire protocol**|Simple and extended query protocols, bound parameters, SCRAM-SHA-256, TLS. Drivers and ORMs work as-is — see SQL surface|",
+     "|**Type system**|40 PostgreSQL types, including intervals, MAC and bit strings, the seven geometric types and the six ranges — each with its real wire OID|",
+     "|**Transactions**|MVCC snapshots, `READ COMMITTED` / `REPEATABLE READ`, savepoints, first-updater-wins conflicts|",
+     "|**Durability**|Write-ahead log with checkpoints, and a `synchronous_commit` knob with the trade stated exactly|",
+     "|**Filter index**|Bit-sliced fingerprints, 512 rows per SIMD register, plus zone maps for ranges. Adaptive and runtime-tunable|",
+     "|**Space reclamation**|Background vacuum publishing a free list the write path allocates from; `VACUUM` and `VACUUM FULL`|",
+     "|**JSON**|Documents stored as binary values, with path indexing|",
+     "|**Replication**|Multi-primary, statement-shipping, HLC-ordered, over TLS 1.3|",
+     "|**Backup**|Snapshot and point-in-time recovery to any S3-compatible store|",
+     "|**Branches**|A database copied live (or from a past point), then reset, promoted, diffed and three-way merged back|",
+     "|**Storage pools**|One database across several directories, with a placement policy and mirrored backups|",
+     "|**Key/value storage**|A database kept in an object store instead of files, per table, alongside file and in-memory tables|",
+     "|**PostgreSQL import**|One-shot migration of a live PostgreSQL database|",
+     "|**rdb_studio**|A desktop console that also speaks to PostgreSQL|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    33,
+    34
+   ],
+   [
+    "replace",
+    35,
+    36,
+    34,
+    35,
+    [
+     "Design notes for each subsystem live in docs/ — they cover the"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    41,
+    35,
+    40
+   ],
+   [
+    "replace",
+    41,
+    42,
+    40,
+    41,
+    [
+     "Download the archive for your platform from the releases (tags `v*`):"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    41,
+    42
+   ],
+   [
+    "replace",
+    43,
+    44,
+    42,
+    43,
+    [
+     "|Platform|Archive|CPU|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    43,
+    44
+   ],
+   [
+    "replace",
+    45,
+    51,
+    44,
+    50,
+    [
+     "|Linux x86-64|`rasterizeddb-server-<version>-linux-x86_64.tar.gz`|x86-64-v3 (AVX2: Intel Haswell / AMD Excavator or later)|",
+     "|Linux ARM64|`rasterizeddb-server-<version>-linux-arm64.tar.gz`|any ARMv8-A (Graviton, Ampere, Raspberry Pi 4/5, ...)|",
+     "|Windows x86-64|`rasterizeddb-server-<version>-windows-x86_64.zip`|x86-64-v3 (AVX2)|",
+     "|Windows ARM64|`rasterizeddb-server-<version>-windows-arm64.zip`|any ARMv8-A (Snapdragon X, ...)|",
+     "|Linux x86-64, static (musl)|`rasterizeddb-server-<version>-linux-x86_64-musl.tar.gz`|x86-64-v3 (AVX2)|",
+     "|Linux ARM64, static (musl)|`rasterizeddb-server-<version>-linux-arm64-musl.tar.gz`|any ARMv8-A|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    50,
+    53
+   ],
+   [
+    "replace",
+    54,
+    55,
+    53,
+    54,
+    [
+     "**Docker** (linux/amd64 and linux/arm64; Ubuntu 24.04 by default, also `-ubuntu26.04` and `-alpine` tags; docs/docker.md):"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    62,
+    54,
+    61
+   ],
+   [
+    "replace",
+    62,
+    63,
+    61,
+    62,
+    [
+     "The `rustfs` tag runs RustFS in the same container, with the server's backups and S3-backed tables already pointed at it (docs/docker.md)."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    95,
+    62,
+    94
+   ],
+   [
+    "replace",
+    95,
+    96,
+    94,
+    95,
+    [
+     "|Feature|Default|What it adds|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    95,
+    96
+   ],
+   [
+    "replace",
+    97,
+    111,
+    96,
+    110,
+    [
+     "|`s3_backup`|on|Backup, restore and PITR to an object store, and the `BACKUP`/`RESTORE` statements. Implies `storage_pools`|",
+     "|`pg_import`|on|The PostgreSQL frontend client and `IMPORT DATABASE FROM POSTGRES`|",
+     "|`storage_pools`|on|Multi-directory placement, mirroring, and the `STORAGE` statements|",
+     "|`kv_storage`|on|A table kept in a key/value store rather than in files, and the `kv:` placement spec. Implies `storage_pools`|",
+     "|`kv_storage_s3`|on|The S3 backing store for `kv_storage`. Implies `kv_storage` and `s3_backup`|",
+     "|`kv_cache`|on|A Redis-compatible key/value store: `KV …` statements, and the Redis protocol on `--kv-port`|",
+     "|`mysql_wire`|on|The MySQL / MariaDB client protocol on `--mysql-port` / `--mysql-socket`|",
+     "|`mssql_wire`|on|The SQL Server (TDS) client protocol on `--mssql-port` / `--mssql-socket`|",
+     "|`query_stats`|on|`SHOW QUERIES`, `SHOW QUERY STATS` and `pg_stat_statements`|",
+     "|`db_branching`|on|`CREATE BRANCH`, `RESET`/`PROMOTE`/`DROP BRANCH`, `SHOW BRANCH DIFF`, `MERGE BRANCH`, `AS OF`. Implies `s3_backup`|",
+     "|`replication_compression`|on|Zstd on replication links; a node without it still interoperates, uncompressed|",
+     "|`memory_pool_reuse`|on|Thread-local free lists in the buffer pool|",
+     "|`enable_long_row`|off|Rows above the standard width cap|",
+     "|`enable_data_verification`|off|Extra checksums on the read path|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    139,
+    110,
+    138
+   ],
+   [
+    "replace",
+    139,
+    142,
+    138,
+    141,
+    [
+     " location directory holds (`postgres` by default); others are created with",
+     " `CREATE DATABASE` and live in subdirectories of it. A name that does not exist",
+     " is refused rather than silently served the default."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    141,
+    142
+   ],
+   [
+    "replace",
+    143,
+    145,
+    142,
+    144,
+    [
+     " `require`, which refuses a cleartext connection instead of downgrading it. With",
+     " no certificate given, a self-signed one is generated at start-up."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    144,
+    145
+   ],
+   [
+    "replace",
+    146,
+    148,
+    145,
+    147,
+    [
+     " time a database's role catalogue is empty; after that, use `CREATE USER`.",
+     " Roles are per database."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    147,
+    148
+   ],
+   [
+    "replace",
+    149,
+    150,
+    148,
+    149,
+    [
+     " host."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    176,
+    149,
+    175
+   ],
+   [
+    "replace",
+    176,
+    180,
+    175,
+    176,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    186,
+    176,
+    182
+   ],
+   [
+    "replace",
+    186,
+    187,
+    182,
+    183,
+    [
+     "|Flag|Default||"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    183,
+    184
+   ],
+   [
+    "replace",
+    188,
+    198,
+    184,
+    194,
+    [
+     "|`--mysql-port`, `--mssql-port`|off|TCP port to serve on|",
+     "|`--mysql-addr`, `--mssql-addr`|`127.0.0.1`|Address to listen on|",
+     "|`--mysql-socket`, `--mssql-socket`|off|Unix socket (`--socket-mode`, `--socket-group` apply)|",
+     "|`--mysql-auth`, `--mssql-auth`|`password`|`password` or `trust`|",
+     "|`--mysql-socket-auth`, `--mssql-socket-auth`|the TCP method|Authentication on the socket|",
+     "|`--mysql-tls`, `--mssql-tls`|`prefer`|`disable`, `prefer` or `require`|",
+     "|`--mssql-collation`|`ci`|Text columns made over the SQL Server protocol: `ci` case-insensitive (SQL Server's default), `bin` by their bytes|",
+     "|`--mssql-guid-order`|`sqlserver`|`uniqueidentifier` columns made over the SQL Server protocol: `sqlserver` orders them as SQL Server (last six bytes first; a hidden key column each), `binary` by their bytes|",
+     "|`--mssql-unique-index-error`|`2601`|Error number for a duplicate in a unique index over the SQL Server protocol: `2601` (SQL Server's) or `2627` (what PRIMARY KEY/UNIQUE constraints report)|",
+     "|`--mysql-cert`/`--mysql-key`, `--mssql-cert`/`--mssql-key`|`--pg-cert`/`--pg-key`, else self-signed|TLS certificate|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    222,
+    194,
+    218
+   ],
+   [
+    "replace",
+    222,
+    223,
+    218,
+    219,
+    [
+     "docs/mysql-and-sql-server.md for what each"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    230,
+    219,
+    226
+   ],
+   [
+    "replace",
+    230,
+    231,
+    226,
+    227,
+    [
+     "See `docs/mysql-and-sql-server.md` for what is"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    238,
+    227,
+    234
+   ],
+   [
+    "replace",
+    238,
+    239,
+    234,
+    235,
+    [
+     " case-insensitive resolution, arithmetic, `SELECT DISTINCT`."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    235,
+    236
+   ],
+   [
+    "replace",
+    240,
+    243,
+    236,
+    239,
+    [
+     " with parentheses, `IN`, `NOT IN`, `BETWEEN`, `LIKE` and `ILIKE` with the full",
+     " pattern language, and `SIMILAR TO` with alternation, grouping, quantifiers",
+     " and bracket expressions."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    239,
+    240
+   ],
+   [
+    "replace",
+    244,
+    247,
+    240,
+    243,
+    [
+     " and geometry; `<<`, `<<=`, `>>` and `>>=` over networks; `@@` for text search.",
+     " An operator with no meaning for its operands is an **error**, not `false` —",
+     " answering `false` would drop every row and look like an empty table."
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    243,
+    244
+   ],
+   [
+    "replace",
+    248,
+    252,
+    244,
+    248,
+    [
+     " **composite keys** (`ON a.x = b.x AND a.y = b.y`), which every junction table",
+     " needs. Executed as a hash join over materialised rows, each relation scanned",
+     " once with its own share of the `WHERE` pushed down, so filter pruning still",
+     " applies per relation."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    253,
+    248,
+    249
+   ],
+   [
+    "replace",
+    253,
+    255,
+    249,
+    251,
+    [
+     " `HAVING`, over a single table or a join. `SUM` and `AVG` over an exact type",
+     " stay exact, so a money column keeps its cents."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    251,
+    252
+   ],
+   [
+    "replace",
+    256,
+    262,
+    252,
+    258,
+    [
+     " `PERCENT_RANK`, `CUME_DIST`), the value calls (`LAG`, `LEAD`, `FIRST_VALUE`,",
+     " `LAST_VALUE`, `NTH_VALUE`) and the aggregates over a window, with `ROWS` and",
+     " `RANGE` frames. Not an aggregate: every row survives and gains a column",
+     " computed from the rows around it. The default frame follows PostgreSQL's, so",
+     " `SUM(x) OVER (ORDER BY t)` is a running total and `SUM(x) OVER ()` is the",
+     " partition total."
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    258,
+    259
+   ],
+   [
+    "replace",
+    263,
+    268,
+    259,
+    264,
+    [
+     " `phraseto_tsquery`, `websearch_to_tsquery`, `ts_rank` and `@@`, with",
+     " PostgreSQL's `english` stop-word list and Snowball stemmer, so a query for",
+     " `runs` finds a document that said `running`. `CREATE INDEX … USING gin",
+     " (to_tsvector('english', title || ' ' || body))` indexes it: a match over",
+     " any of those columns in that configuration is answered from the index."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    264,
+    265
+   ],
+   [
+    "replace",
+    269,
+    271,
+    265,
+    267,
+    [
+     " pre-12 semantics: an optimisation fence, evaluated once however many times it",
+     " is referenced."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    267,
+    268
+   ],
+   [
+    "replace",
+    272,
+    273,
+    268,
+    269,
+    [
+     " as a literal list so filter pruning still applies."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    269,
+    270
+   ],
+   [
+    "replace",
+    274,
+    276,
+    270,
+    272,
+    [
+     " direction, including expressions and keys that are not selected; `LIMIT`,",
+     " `OFFSET`, and the `FETCH FIRST … ROWS ONLY` spellings."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    272,
+    273
+   ],
+   [
+    "replace",
+    277,
+    279,
+    273,
+    275,
+    [
+     " `DELETE`, `DELETE … USING`, `ON CONFLICT DO UPDATE`, and `RETURNING` on all of",
+     " them — where a returned item may be an expression, not only a column."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    275,
+    276
+   ],
+   [
+    "replace",
+    280,
+    282,
+    276,
+    278,
+    [
+     " `MOD`, `array_length`, `array_ndims`, and `::` casts — over a column as well",
+     " as a literal — in projections, predicates and `RETURNING`."
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    278,
+    279
+   ],
+   [
+    "replace",
+    283,
+    285,
+    279,
+    281,
+    [
+     " `timestamp ± interval` moves the **calendar**: 31 January plus a month is",
+     " 28 February, not 3 March."
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    281,
+    282
+   ],
+   [
+    "replace",
+    286,
+    291,
+    282,
+    287,
+    [
+     " `DEFAULT CURRENT_TIMESTAMP` means the time of the insert, and likewise",
+     " `clock_timestamp()`, `CURRENT_DATE` and `CURRENT_TIME`), primary keys,",
+     " single- and multi-column `UNIQUE`, foreign keys, and `CHECK` — all",
+     " **enforced** rather than merely accepted. A `CHECK` that evaluates to NULL",
+     " passes, which is PostgreSQL's rule and the opposite of a `WHERE` clause."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    287,
+    288
+   ],
+   [
+    "replace",
+    292,
+    294,
+    288,
+    290,
+    [
+     " row as it will be stored, so it sees the values defaults filled in. A",
+     " client-supplied value for one is refused, as PostgreSQL refuses it."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    290,
+    291
+   ],
+   [
+    "replace",
+    295,
+    304,
+    291,
+    300,
+    [
+     " what PostgreSQL expands them to: an integer column, `NOT NULL`, defaulting to",
+     " the next value of a sequence made with the table. As in PostgreSQL, a value",
+     " written explicitly into the column does not advance the sequence, so a later",
+     " default can repeat it. After a restart a plain table's sequence resumes above",
+     " the largest value stored, while a hash-partitioned table's resumes from a",
+     " durable reservation: exactly after a clean shutdown, and up to 1,024 values",
+     " further after a crash (a gap, as PostgreSQL's sequences leave). Only the",
+     " table whose `SERIAL` made the sequence reserves it: a second table that shares",
+     " it through a hand-written `DEFAULT nextval('…')` does not."
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    300,
+    301
+   ],
+   [
+    "replace",
+    305,
+    306,
+    301,
+    302,
+    [
+     " `ADD`/`DROP`/`RENAME COLUMN` and `ALTER … TYPE … USING`."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    302,
+    303
+   ],
+   [
+    "replace",
+    307,
+    308,
+    303,
+    304,
+    [
+     " statement names one, so tools that introspect `pg_catalog` work."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    304,
+    305
+   ],
+   [
+    "replace",
+    309,
+    311,
+    305,
+    307,
+    [
+     " built from the engine's own statement log, plus a `rows_scanned` column",
+     " PostgreSQL has no counterpart for."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    317,
+    307,
+    313
+   ],
+   [
+    "replace",
+    317,
+    319,
+    313,
+    315,
+    [
+     " column bytes and literals and has nowhere to evaluate an expression per row —",
+     " which is why `to_tsvector(…)` works in a select list but not in a predicate."
+    ]
+   ],
+   [
+    "equal",
+    319,
+    324,
+    315,
+    320
+   ],
+   [
+    "replace",
+    324,
+    325,
+    320,
+    321,
+    [
+     "See docs/postgres-compatibility.md for the"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    350,
+    321,
+    346
+   ],
+   [
+    "replace",
+    350,
+    351,
+    346,
+    347,
+    [
+     "See docs/mvcc.md."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    392,
+    347,
+    388
+   ],
+   [
+    "replace",
+    392,
+    393,
+    388,
+    389,
+    [
+     "docs/indexes.md."
+    ]
+   ],
+   [
+    "equal",
+    393,
+    421,
+    389,
+    417
+   ],
+   [
+    "replace",
+    421,
+    422,
+    417,
+    418,
+    [
+     "See docs/bit-bloom-filter-design.md for the"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    462,
+    418,
+    458
+   ],
+   [
+    "replace",
+    462,
+    463,
+    458,
+    459,
+    [
+     "See docs/space-reclamation.md."
+    ]
+   ],
+   [
+    "equal",
+    463,
+    483,
+    459,
+    479
+   ],
+   [
+    "replace",
+    483,
+    484,
+    479,
+    480,
+    [
+     "`rasterizeddb_client` crate, which does not compile the"
+    ]
+   ],
+   [
+    "equal",
+    484,
+    495,
+    480,
+    491
+   ],
+   [
+    "replace",
+    495,
+    502,
+    491,
+    492,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    502,
+    539,
+    492,
+    529
+   ],
+   [
+    "replace",
+    539,
+    542,
+    529,
+    532,
+    [
+     " there is no legacy peer to accommodate and no reason to keep TLS 1.2's",
+     " negotiable ciphers and downgrade dances. 0-RTT early data is off, because a",
+     " replayed request here is a repeated write."
+    ]
+   ],
+   [
+    "equal",
+    542,
+    543,
+    532,
+    533
+   ],
+   [
+    "replace",
+    543,
+    545,
+    533,
+    535,
+    [
+     " for drivers that speak nothing else; `--rdb-auth` takes `scram-sha-256`",
+     " (default) or `trust` and refuses the other two."
+    ]
+   ],
+   [
+    "equal",
+    545,
+    546,
+    535,
+    536
+   ],
+   [
+    "replace",
+    546,
+    550,
+    536,
+    540,
+    [
+     " the exchange safe even though the client does not verify the server's",
+     " self-signed certificate by default: an attacker who intercepts the connection",
+     " cannot relay the exchange onto their own connection to the real server,",
+     " because the proof is bound to the connection it was made on."
+    ]
+   ],
+   [
+    "equal",
+    550,
+    551,
+    540,
+    541
+   ],
+   [
+    "replace",
+    551,
+    552,
+    541,
+    542,
+    [
+     " through without a challenge."
+    ]
+   ],
+   [
+    "equal",
+    552,
+    553,
+    542,
+    543
+   ],
+   [
+    "replace",
+    553,
+    554,
+    543,
+    544,
+    [
+     " to the log in full — their text contains a password."
+    ]
+   ],
+   [
+    "equal",
+    554,
+    567,
+    544,
+    557
+   ],
+   [
+    "replace",
+    567,
+    568,
+    557,
+    558,
+    [
+     "|Listener|Socket|Turn TCP off|How callers on the socket log in|"
+    ]
+   ],
+   [
+    "equal",
+    568,
+    569,
+    558,
+    559
+   ],
+   [
+    "replace",
+    569,
+    572,
+    559,
+    562,
+    [
+     "|Native (`rasterizeddb_client`)|`--rdb-socket PATH`|`--rdb-tcp off`|`--rdb-socket-auth` (defaults to `--rdb-auth`)|",
+     "|Redis protocol|`--kv-socket PATH`|leave out `--kv-port`|`--kv-auth`|",
+     "|PostgreSQL|`--pg-socket-dir DIR`|`--pg-tcp off`|`--pg-socket-auth` (defaults to `--pg-auth`)|"
+    ]
+   ],
+   [
+    "equal",
+    572,
+    585,
+    562,
+    575
+   ],
+   [
+    "replace",
+    585,
+    587,
+    575,
+    577,
+    [
+     " its name is the operating-system user connecting, which the kernel reports.",
+     " The role must exist and be allowed to log in."
+    ]
+   ],
+   [
+    "equal",
+    587,
+    588,
+    577,
+    578
+   ],
+   [
+    "replace",
+    588,
+    594,
+    578,
+    584,
+    [
+     " its owner and group (`660` yes, `666` no), as it is allowed on TCP only on",
+     " loopback. A trust connection runs as the role it names, with that role's",
+     " privileges (the native client's `Client::connect_as_role(addr, options, \"role\")`, checked to exist",
+     " and be allowed to log in). One that names none is never an administrator: in",
+     " a database with roles it reaches the tables it made itself and what PUBLIC is",
+     " granted, nothing else."
+    ]
+   ],
+   [
+    "equal",
+    594,
+    595,
+    584,
+    585
+   ],
+   [
+    "replace",
+    595,
+    597,
+    585,
+    587,
+    [
+     " start-up. One another server is listening on, or a path that is not a socket,",
+     " is refused rather than taken. The file is removed at shutdown."
+    ]
+   ],
+   [
+    "equal",
+    597,
+    607,
+    587,
+    597
+   ],
+   [
+    "replace",
+    607,
+    608,
+    597,
+    598,
+    [
+     "A pgAdmin-style console for RasterizedDB, written in iced."
+    ]
+   ],
+   [
+    "equal",
+    608,
+    620,
+    598,
+    610
+   ],
+   [
+    "replace",
+    620,
+    621,
+    610,
+    611,
+    [
+     "server can actually change. See rdb_studio/README.md."
+    ]
+   ],
+   [
+    "equal",
+    621,
+    630,
+    611,
+    620
+   ],
+   [
+    "replace",
+    630,
+    645,
+    620,
+    621,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    645,
+    647,
+    621,
+    623
+   ],
+   [
+    "replace",
+    647,
+    648,
+    623,
+    624,
+    [
+     "See docs/introspection.md for what each figure means"
+    ]
+   ],
+   [
+    "equal",
+    648,
+    660,
+    624,
+    636
+   ],
+   [
+    "replace",
+    660,
+    664,
+    636,
+    637,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    664,
+    686,
+    637,
+    659
+   ],
+   [
+    "replace",
+    686,
+    694,
+    659,
+    660,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    694,
+    700,
+    660,
+    666
+   ],
+   [
+    "replace",
+    700,
+    701,
+    666,
+    667,
+    [
+     "See docs/replication.md for the wire format, the"
+    ]
+   ],
+   [
+    "equal",
+    701,
+    730,
+    667,
+    696
+   ],
+   [
+    "replace",
+    730,
+    735,
+    696,
+    701,
+    [
+     "|policy|what it does|",
+     "|---|---|",
+     "|`primary` (default)|always the first enabled primary|",
+     "|`round-robin`|the enabled primary holding the fewest tables|",
+     "|`free-space`|the enabled primary with the most available bytes, weighted|"
+    ]
+   ],
+   [
+    "equal",
+    735,
+    747,
+    701,
+    713
+   ],
+   [
+    "replace",
+    747,
+    762,
+    713,
+    714,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    762,
+    771,
+    714,
+    723
+   ],
+   [
+    "replace",
+    771,
+    779,
+    723,
+    724,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    779,
+    784,
+    724,
+    729
+   ],
+   [
+    "replace",
+    784,
+    785,
+    729,
+    730,
+    [
+     "move says which. See docs/kv-storage.md."
+    ]
+   ],
+   [
+    "equal",
+    785,
+    797,
+    730,
+    742
+   ],
+   [
+    "replace",
+    797,
+    798,
+    742,
+    743,
+    [
+     "The STORAGE tab in rdb_studio is the same"
+    ]
+   ],
+   [
+    "equal",
+    798,
+    805,
+    743,
+    750
+   ],
+   [
+    "replace",
+    805,
+    806,
+    750,
+    751,
+    [
+     "See docs/storage-pools.md for the on-disk format, what"
+    ]
+   ],
+   [
+    "equal",
+    806,
+    831,
+    751,
+    776
+   ],
+   [
+    "replace",
+    831,
+    832,
+    776,
+    777,
+    [
+     "See docs/kv-storage.md for the object layout, the"
+    ]
+   ],
+   [
+    "equal",
+    832,
+    852,
+    777,
+    797
+   ],
+   [
+    "replace",
+    852,
+    853,
+    797,
+    798,
+    [
+     "`--kv-persist` snapshot it. See docs/kv-cache.md for the"
+    ]
+   ],
+   [
+    "equal",
+    853,
+    892,
+    798,
+    837
+   ],
+   [
+    "replace",
+    892,
+    893,
+    837,
+    838,
+    [
+     "it. See docs/s3-backup.md for the design, the full flag"
+    ]
+   ],
+   [
+    "equal",
+    893,
+    904,
+    838,
+    849
+   ],
+   [
+    "replace",
+    904,
+    909,
+    849,
+    850,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    909,
+    921,
+    850,
+    862
+   ],
+   [
+    "replace",
+    921,
+    922,
+    862,
+    863,
+    [
+     "for all of it. See docs/branching.md."
+    ]
+   ],
+   [
+    "equal",
+    922,
+    934,
+    863,
+    875
+   ],
+   [
+    "replace",
+    934,
+    939,
+    875,
+    876,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    939,
+    981,
+    876,
+    918
+   ],
+   [
+    "replace",
+    981,
+    982,
+    918,
+    919,
+    [
+     "See docs/postgres-import.md for the type mapping, the"
+    ]
+   ],
+   [
+    "equal",
+    982,
+    986,
+    919,
+    923
+   ],
+   [
+    "replace",
+    986,
+    987,
+    923,
+    924,
+    [
+     "The native-protocol client SDK is `rasterizeddb_client` on crates.io: typed queries, transactions, an ORM, migrations and the key/value API. Any PostgreSQL, MySQL or SQL Server driver works against the matching listener too."
+    ]
+   ],
+   [
+    "equal",
+    987,
+    991,
+    924,
+    928
+   ],
+   [
+    "replace",
+    991,
+    992,
+    928,
+    929,
+    [
+     "To make adoption easier, Rasterized DB aims for compatibility with the PostgreSQL SQL dialect, the most widely used and supported SQL standard in production environments. Not every PostgreSQL feature is implemented (docs/postgres-compatibility.md says which), but familiar syntax and tools work without learning a proprietary query language."
+    ]
+   ],
+   [
+    "equal",
+    992,
+    994,
+    929,
+    931
+   ],
+   [
+    "replace",
+    994,
+    995,
+    931,
+    932,
+    [
+     "Most work is avoided rather than done faster. The filter index rules out whole runs of rows before they are read, B-tree and hash indexes answer point and range lookups, and an opt-in query cache (`--enable-cache`, `--cache-size`) remembers where a repeated query's rows are, so it does not scan again. For data that should not touch the disk at all, the Redis-compatible key/value store runs in the same process and answers both Redis clients and SQL."
+    ]
+   ],
+   [
+    "equal",
+    995,
+    1002,
+    932,
+    939
+   ],
+   [
+    "replace",
+    1002,
+    1003,
+    939,
+    940,
+    [
+     "- Sharding across nodes. A design exists in docs/sharding.md; nothing of it is built."
+    ]
+   ],
+   [
+    "equal",
+    1003,
+    1008,
+    940,
+    945
+   ],
+   [
+    "replace",
+    1008,
+    1009,
+    945,
+    946,
+    [
+     "`rasterizeddb_client` is the Rust SDK for the native protocol, with an ORM and migrations built in. There is no dedicated client for other languages: they connect with any PostgreSQL, MySQL or SQL Server driver."
+    ]
+   ],
+   [
+    "equal",
+    1009,
+    1010,
+    946,
+    947
+   ],
+   [
+    "replace",
+    1010,
+    1011,
+    947,
+    948,
+    [
+     "`RasterizedDb.Data` and `RasterizedDb.EntityFrameworkCore` are the .NET driver and Entity Framework Core provider for it. What either client puts on the wire is in docs/native-protocol.md."
+    ]
+   ],
+   [
+    "equal",
+    1011,
+    1013,
+    948,
+    950
+   ],
+   [
+    "replace",
+    1013,
+    1014,
+    950,
+    951,
+    [
+     "Rasterized DB is at version 1.x. What is stable is the server: its command-line flags, its wire protocols and the SQL it answers, along with the `rasterizeddb_client` and `rasterizeddb_embedded` crates, which follow semver. The Rust API of `rasterizeddb_core` is the server's internals and may change in any release."
+    ]
+   ],
+   [
+    "equal",
+    1014,
+    1017,
+    951,
+    954
+   ],
+   [
+    "replace",
+    1017,
+    1018,
+    954,
+    955,
+    [
+     "`rasterizeddb_embedded` runs the whole engine in-process and hands you a `rasterizeddb_client::Client` for it:"
+    ]
+   ],
+   [
+    "equal",
+    1018,
+    1028,
+    955,
+    965
+   ],
+   [
+    "replace",
+    1028,
+    1029,
+    965,
+    966,
+    [
+     "How releases are cut (crates and executables): docs/releasing.md."
+    ]
+   ],
+   [
+    "equal",
+    1029,
+    1031,
+    966,
+    968
+   ],
+   [
+    "replace",
+    1031,
+    1034,
+    968,
+    969,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1034,
+    1036,
+    969,
+    971
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "affddd298b46+2": {
+  "fn": "jejellyroll-fr/fpdb-3",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    10,
+    [
+     "Release",
+     "CI",
+     "Coverage",
+     "License: AGPL-3.0",
+     "Python 3.11+",
+     "Platforms",
+     "Downloads",
+     "Discord"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    16,
+    10,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "3.11.1 release. It fixes iPoker"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    20,
+    18,
+    20,
+    [
+     "failed iPoker hands: see its release notes. The",
+     "3.11.0 release notes cover the new rooms (PokerStars skins,"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    28,
+    20,
+    28
+   ],
+   [
+    "replace",
+    28,
+    31,
+    28,
+    31,
+    [
+     "- **Hand-History Import & Analysis** from 28 poker rooms. See PARSER_SUPPORT.md for which converters are covered by golden snapshots and which are kept only for historical archives.",
+     "- **Live capture** for rooms that write no hand-history files: SwC Poker (HTTP and native desktop), iPoker. The captures that reach into a client are off until you turn them on (docs/live-capture.md).",
+     "- **Real-Time HUD** overlay with draggable multiblock stats, positional panels, and a per-profile hero toggle. It shows players' history, never a recommended action, and never acts in the client: see what fpdb does while you play and check your room's rules first."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     " duplicate-HUD interlocks, and platform contracts for macOS and Windows."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    55,
+    33,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     "The Study Explorer landing page"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    60,
+    56,
+    60
+   ],
+   [
+    "replace",
+    60,
+    61,
+    60,
+    61,
+    [
+     "Reading differences responsibly."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    61,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     "Biggest Differences vs Field"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    68,
+    63,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "A single-raised-pot study overview"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    76,
+    69,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "A board texture heatmap"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    83,
+    77,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "The source hands pane"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    89,
+    84,
+    89
+   ],
+   [
+    "replace",
+    89,
+    90,
+    89,
+    90,
+    [
+     "→ Study Explorer quick start — the whole"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    98,
+    90,
+    98
+   ],
+   [
+    "replace",
+    98,
+    99,
+    98,
+    99,
+    [
+     "The Research Browser answering a grouped question"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    108,
+    99,
+    108
+   ],
+   [
+    "replace",
+    108,
+    109,
+    108,
+    109,
+    [
+     " defence versus a button open, squeeze opportunities, open and 3-bet sizing."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    109,
+    110
+   ],
+   [
+    "replace",
+    110,
+    111,
+    110,
+    111,
+    [
+     " c-bets, turn probes, barrels, river overbets, check-raises."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    111,
+    112
+   ],
+   [
+    "replace",
+    112,
+    113,
+    112,
+    113,
+    [
+     " first bet in a limped pot."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    115,
+    113,
+    115
+   ],
+   [
+    "replace",
+    115,
+    116,
+    115,
+    116,
+    [
+     " **postflop hand-strength composition** (air / pair / set / draw) behind a bet."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    116,
+    117
+   ],
+   [
+    "replace",
+    117,
+    118,
+    117,
+    118,
+    [
+     " beside."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    118,
+    119
+   ],
+   [
+    "replace",
+    119,
+    120,
+    119,
+    120,
+    [
+     " result, per decision and by pot type."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    120,
+    121
+   ],
+   [
+    "replace",
+    121,
+    122,
+    121,
+    122,
+    [
+     "The 13x13 range grid"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    134,
+    122,
+    134
+   ],
+   [
+    "replace",
+    134,
+    135,
+    134,
+    135,
+    [
+     " single-raised pot, 3-bet pot, 4-bet pot, one click deep."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    135,
+    136
+   ],
+   [
+    "replace",
+    136,
+    139,
+    136,
+    139,
+    [
+     " facing a c-bet, 3-bet pots, short stacks, sizing thresholds. Its rules are",
+     " scoped to the Dynamic profile, so other profiles keep their current layout.",
+     " Panel titles and compact stat headings are editable in the `.fpdbhud` package."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    139,
+    140
+   ],
+   [
+    "replace",
+    140,
+    141,
+    140,
+    141,
+    [
+     "A compact dynamic HUD panel for a single-raised pot"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    145,
+    141,
+    145
+   ],
+   [
+    "replace",
+    145,
+    146,
+    145,
+    146,
+    [
+     "the Advanced HUD guide"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    148,
+    146,
+    148
+   ],
+   [
+    "replace",
+    148,
+    149,
+    148,
+    149,
+    [
+     "The dynamic panel rule editor and its preview"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    155,
+    149,
+    155
+   ],
+   [
+    "replace",
+    155,
+    172,
+    155,
+    172,
+    [
+     "|Guide|For|",
+     "|---|---|",
+     "|What fpdb does while you play|what runs at the table, what only runs afterwards, and what rooms say about it|",
+     "|Moving from PokerTracker 4 or Holdem Manager 3|bring your hand history over: where the files are, the import wizard, what comes next|",
+     "|Study Explorer quick start|spot → compare → visualize → hands, in five minutes|",
+     "|Reading differences responsibly|what a Hero-vs-Field gap is, and is not|",
+     "|Reading the visualizations|sizing, matrices, heatmaps, range grid, strength, EV|",
+     "|Research for Omaha|the PLO study pack and what four cards change|",
+     "|Research for tournaments|the MTT pack, stack-depth bands, what fpdb cannot know|",
+     "|Research Browser in five minutes|the power-user path: building a query by hand|",
+     "|Analytics concepts|opportunity, sample, SPR, pot type, realized vs EV|",
+     "|Advanced HUD guide|the reference packages and popups|",
+     "|Dynamic HUD guide|panels, thresholds, what is truly live|",
+     "|What the HUD does in each room|static, positional and dynamic HUD, room by room|",
+     "|Reference HUD design system|what each colour means, samples, panel titles|",
+     "|Screenshots|what each picture shows and how to regenerate it|",
+     "|research-browser.md, query-engine.md, dynamic-panels.md, stat-definitions.md, icm.md|implementation reference|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    184,
+    172,
+    184
+   ],
+   [
+    "replace",
+    184,
+    186,
+    184,
+    186,
+    [
+     "release. They bundle their own Python",
+     "runtime — no install step. On macOS, read docs/macos-gatekeeper.md first:"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    191,
+    186,
+    191
+   ],
+   [
+    "replace",
+    191,
+    192,
+    191,
+    192,
+    [
+     "sets it up in one step: see docs/macos-install.md."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    203,
+    192,
+    203
+   ],
+   [
+    "replace",
+    203,
+    204,
+    203,
+    204,
+    [
+     " from a background thread, so startup never waits on it."
+    ]
+   ],
+   [
+    "equal",
+    204,
+    208,
+    204,
+    208
+   ],
+   [
+    "replace",
+    208,
+    209,
+    208,
+    209,
+    [
+     " *File ▸ Preferences*. Pre-releases are only announced with `update_prereleases=\"True\"`."
+    ]
+   ],
+   [
+    "equal",
+    209,
+    219,
+    209,
+    219
+   ],
+   [
+    "replace",
+    219,
+    222,
+    219,
+    222,
+    [
+     "1. Open your language's `.po` file in Poedit (or any gettext editor) and",
+     " fill in the empty entries. An entry marked *fuzzy* is a guess from a similar string: check it,",
+     " then clear the mark — fpdb does not show fuzzy translations."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    222,
+    223
+   ],
+   [
+    "replace",
+    223,
+    224,
+    223,
+    224,
+    [
+     " completion (it needs GNU gettext: `brew install gettext` or `apt install gettext`)."
+    ]
+   ],
+   [
+    "equal",
+    224,
+    231,
+    224,
+    231
+   ],
+   [
+    "replace",
+    231,
+    242,
+    231,
+    242,
+    [
+     "- poker-eval — the C hand evaluator behind fpdb's",
+     " equity calculations, used through its `pypoker-eval` binding (see",
+     " Native equity engine).",
+     "- PreflopAdvisor — reads PLO and PLO8 Monker",
+     " preflop simulations. fpdb sends a replayed hand to it for a solver review.",
+     "- fpdb-3-packs — the gallery of HUD packages and",
+     " stat packs that *Tools ▸ Get packs* installs from. Share yours there.",
+     "- PokerKit — defines the PHH hand-history format fpdb",
+     " imports, and is the reference fpdb follows for PHH betting rules.",
+     "- FPDB on SourceForge — the original Free Poker Database,",
+     " which fpdb-3 continues."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    247,
+    242,
+    247
+   ],
+   [
+    "replace",
+    247,
+    248,
+    247,
+    248,
+    [
+     "`contributors.txt`, including project administration,"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    255,
+    248,
+    255
+   ],
+   [
+    "replace",
+    255,
+    256,
+    255,
+    256,
+    [
+     "(`thecrawler1`): the replayer's"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    272,
+    256,
+    272
+   ],
+   [
+    "replace",
+    272,
+    276,
+    272,
+    273,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    285,
+    273,
+    282
+   ],
+   [
+    "replace",
+    285,
+    286,
+    282,
+    283,
+    [
+     " identity is required for reliable Screen Recording and Accessibility grants."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    283,
+    284
+   ],
+   [
+    "replace",
+    287,
+    288,
+    284,
+    285,
+    [
+     " directory distribution."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    285,
+    286
+   ],
+   [
+    "replace",
+    289,
+    293,
+    286,
+    290,
+    [
+     " bundle was dropped with the move to CPython 3.11 (#457): that Windows archive",
+     " cannot be embedded. HUD timing does not depend on the packager anyway -- how",
+     " fast a Fast-Fold HUD fills in is decided by whether the client's chairs can be",
+     " read from the table window (see `fpdb_3_legacy/winamax_ax_seats.py`)."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    298,
+    290,
+    295
+   ],
+   [
+    "replace",
+    298,
+    299,
+    295,
+    296,
+    [
+     " 3.11.10, the newest PyOxidizer 0.24 can link (see `pyoxidizer.bzl`)."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    311,
+    296,
+    308
+   ],
+   [
+    "replace",
+    311,
+    315,
+    308,
+    309,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    319,
+    309,
+    313
+   ],
+   [
+    "replace",
+    319,
+    321,
+    313,
+    315,
+    [
+     "engine and a Finder launcher. See docs/macos-install.md. The script comes",
+     "from thegreatgabbsy's fork."
+    ]
+   ],
+   [
+    "equal",
+    321,
+    331,
+    315,
+    325
+   ],
+   [
+    "replace",
+    331,
+    332,
+    325,
+    326,
+    [
+     "pypoker-eval C extension. It is a **required**"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    333,
+    326,
+    327
+   ],
+   [
+    "replace",
+    333,
+    334,
+    327,
+    328,
+    [
+     "why a C compiler and CMake are needed. See docs/EQUITY_ENGINE.md."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    341,
+    328,
+    335
+   ],
+   [
+    "replace",
+    341,
+    346,
+    335,
+    336,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    360,
+    336,
+    350
+   ],
+   [
+    "replace",
+    360,
+    361,
+    350,
+    351,
+    [
+     "Full explanation in docs/macos-gatekeeper.md."
+    ]
+   ],
+   [
+    "equal",
+    361,
+    404,
+    351,
+    394
+   ],
+   [
+    "replace",
+    404,
+    415,
+    394,
+    395,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    415,
+    419,
+    395,
+    399
+   ],
+   [
+    "replace",
+    419,
+    420,
+    399,
+    400,
+    [
+     "AGPL v3 — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "d62e94246664+2": {
+  "fn": "gauchitodev/ClaudIA",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Bender entrando por una puerta, con el texto «ClaudIA llegando al grupo»"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Bot de WhatsApp con personalidad propia, desarrollado a medida para un grupo de amigos de Uruguay. Es mi primer proyecto de programación (@gauchitodev), en el cual me ayudaron @carlosplanchon y @nicolasgutierrezdev. Tomé como punto de partida SawBot-MD, de @martinezanthony (quien también ayudó)."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "A su vez, SawBot-MD está basado en GataBot-MD."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "La lista completa de comandos, con lo que hace cada uno, está en docs/comandos.md: se genera desde el menú del bot, así que es la misma que muestra `.menu`. En resumen:"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    26,
+    13,
+    26
+   ],
+   [
+    "replace",
+    26,
+    28,
+    26,
+    28,
+    [
+     "- **Juegos**: trivia (y trivias relámpago que salen solas), acertijos, banderas, ordenar palabras, ahorcado, ta-te-ti, 4 en línea (aporte de @gabriel10lg200) y la batalla de aura (`.aura @persona`: el grupo vota cinco minutos y el que gana suma aura del mes, que no son UruCoins). Los de ingenio dan premio en UruCoins, con tope por día.",
+     "- **Casino** con UruCoins: ruleta europea, tragamonedas, blackjack, mines, póker Texas Hold'em entre los del grupo (las cartas se piden por privado con `.cartas`), carrera de caballos, duelos y peleas por turnos, lotería semanal y mercados de apuestas sobre eventos reales. Sigue partidos del Uruguayo, la Libertadores, la Sudamericana y la selección (`.partidos`): abre sola los mercados de los de Peñarol y Nacional, un admin abre el de cualquier otro (`.evento partido N`), y los resuelve sola cuando terminan, a los 90 minutos o según quién pasa. `.apuestas` muestra las disponibles; `.apuestas 7` trae una tarjeta, y se apuesta respondiéndola con `.apostar Nacional 20`. Los avisos de apertura y recordatorio también se pueden responder: cada apuesta tiene su propia tarjeta, con «Resultado a los 90 minutos» o «Quién clasifica». Sin responder, `.apostar 7 Nacional 20` usa el número de la apuesta; `.jugar`, `.mercados` y `.mercado` siguen funcionando. Las cuotas cambian hasta el cierre y el cobro incluye lo apostado. Unas tres horas antes de que cierren las apuestas de cualquier mercado, lo vuelve a mostrar en el grupo con el pozo y lo que paga cada opción. Topes por jugada, y si el bot se apaga o se reinicia devuelve lo que estaba en juego (salvo que Android lo mate de golpe). La idea inicial fue de @libeelula."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    47,
+    28,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "- **Útiles**: clima, traductor, RAE, stickers (y los del grupo: los junta, los mira una vez y los manda con criterio, con `.stickerazar` o contestando), códigos QR (`.qr`) y morse (`.morse`), calculadora con porcentajes (`.calc`), recordatorios, versículos de la Biblia (`.versiculo Levítico 18:22`), `.ping` para saber si está prendida, y la batería del teléfono con `.bat`, con aviso al owner por privado cuando se queda sin carga (aporte de @Daniel-Nalerio; necesita Termux:API)."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    63,
+    48,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "- **A qué proveedor**: todo va primero a Gemini y, si falla, a los respaldos que tengan key (Groq, OpenRouter, NVIDIA, Cerebras), salvo los audios, las fotos, la búsqueda de «¿Es verdad?», la iniciativa, el diario, el repaso de lo que sabe de cada uno y `.ia`, que son solo de Gemini (si contesta un respaldo, contesta sin haber escuchado el audio ni visto la foto, y lo sabe). Cada proveedor tiene sus condiciones. En el plan gratis de Gemini, Google usa lo que se le manda para mejorar sus productos, y en el pago no (precios de la API). En OpenRouter, la configuración de privacidad de la cuenta permite no mandar nada a proveedores que entrenan con los datos, con un ajuste para los modelos gratis y otro para los pagos; si un modelo se queda sin proveedor, el respaldo sigue con el siguiente."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    71,
+    64,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     "Node.js 22 o más nuevo · Baileys · better-sqlite3 · Gemini, con respaldo en Groq, OpenRouter, NVIDIA y Cerebras · yt-dlp · ffmpeg"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    83,
+    72,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "- Una **API key de Gemini** (gratis en Google AI Studio). Sin ella el bot anda, pero no charla. Con la gratis anda todo menos la búsqueda de «¿Es verdad?», y Google usa lo que se le manda para mejorar sus productos (ver Privacidad)."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    176,
+    84,
+    176
+   ],
+   [
+    "replace",
+    176,
+    177,
+    176,
+    177,
+    [
+     " y darle permiso de ejecución con `chmod +x ~/.termux/boot/arrancar`."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    194,
+    177,
+    194
+   ],
+   [
+    "replace",
+    194,
+    195,
+    194,
+    195,
+    [
+     "El Baileys publicado (7.0.0-rc14) le abre una sesión nueva al teléfono de cada persona cada vez que vuelve a pedirle a WhatsApp sus dispositivos, que al enviar es cada cinco minutos. Las sesiones se apilan y se dañan: a esa gente los mensajes del bot le pueden quedar en «Esperando el mensaje», y el bot puede dejar de leer lo que mandan (`Bad MAC` en el log). Está reportado en Baileys (#2901), con un arreglo propuesto y todavía sin publicar."
+    ]
+   ],
+   [
+    "equal",
+    195,
+    204,
+    195,
+    204
+   ],
+   [
+    "replace",
+    204,
+    205,
+    204,
+    205,
+    [
+     "`npm run comandos` vuelve a generar docs/comandos.md desde el menú del bot (`lib/menu.js` y `lib/menu-ventas.js`). Si se toca una línea del menú y no se regenera la guía, un test lo avisa."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    229,
+    205,
+    229
+   ],
+   [
+    "replace",
+    229,
+    234,
+    229,
+    232,
+    [
+     " Bender como Solaire de Dark Souls, con los brazos en alto al sol",
+     " Bender leyendo un papel frente a una multitud",
+     " Bender como la estampa del Sagrado Corazón"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    232,
+    233
+   ],
+   [
+    "replace",
+    235,
+    236,
+    233,
+    234,
+    [
+     " Imágenes por @TheShrekMaster. "
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    234,
+    237
+   ],
+   [
+    "replace",
+    239,
+    242,
+    237,
+    238,
+    [
+     " Retrato de una mujer de pelo corto hecha de código verde brillante, estilo Matrix, dentro de un círculo sobre un fondo de caracteres que caen"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    238,
+    241
+   ],
+   [
+    "replace",
+    245,
+    247,
+    241,
+    243,
+    [
+     "- ClaudIA-CS1.6, de @NicolasBentancur: plugin de Counter-Strike 1.6 (AMX Mod X) basado conceptualmente en este proyecto. Lleva a Claudia al chat del juego, con IA, economía en URU Coins, casino y ajedrez en la ventana MOTD.",
+     "- ClaudIA-Minecraft, de @gauchitodev: plugin de Paper más un servicio en Node que importa la personalidad, la IA, la trivia, el clima y la RAE de este repo. Lleva a Claudia al chat de un server de Minecraft Java, con música de YouTube que suena para todos sin mods, UruCoins propias y un lobby para elegir mapas."
+    ]
+   ],
+   [
+    "equal",
+    247,
+    252,
+    243,
+    248
+   ],
+   [
+    "replace",
+    252,
+    253,
+    248,
+    249,
+    [
+     "Las imágenes de `assets/` en las que aparece Bender, de *Futurama*, incluido el banner, las hizo @TheShrekMaster. No están cubiertas por la licencia MIT del código: los derechos de las imágenes son de su autor y los del personaje, de sus respectivos propietarios."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

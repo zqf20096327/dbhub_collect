@@ -3191,5 +3191,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "df3d3affb955": {
+  "identity": {
+   "one_liner": "基于 SQLite 的本地优先 AI 代理共享记忆系统，通过 MCP/CLI 记录与检索事件。",
+   "review": "Max Chronicle 用 SQLite 存储带署名的事件和当前断言，供多个 AI 代理通过 MCP 或 CLI 记录观察、决策、检查点并检索记忆，使新代理可在无历史对话的情况下接续任务。断言保留作者、证据和类型标注，不视为已验证事实。初始化需独立工作区，`chronicle connect` 可修改代理配置并支持回滚；角色仅作防误护栏而非安全边界。仅支持 macOS 和 Linux，本地向量检索为可选功能。",
+   "highlights": [
+    "提供六个 MCP 工具：startup_bundle、query_memory、get_memory、record_event、recent_events、state_at，支持按词语与语义检索",
+    "记录保留作者、证据与类型（observed/decision/assumption），写入前对疑似机密进行遮蔽",
+    "提供 Web 视图与 Atlas 三维可视化、HTTP 简报接口及 CLI（query-memory、timeline --as-of、record、doctor），read 角色限制为五个只读工具"
+   ],
+   "use_cases": [
+    "多代理协作中跨会话交接任务：新代理通过 startup_bundle 获取检查点与当前事实续做任务",
+    "需要追溯决策依据的场景：用 state_at 查询某时刻已知信息、用 Web 视图查看事实的历次取值",
+    "在无外部付费 API 或 Ollama 环境下以本地 SQLite 维护项目长期记忆"
+   ]
+  },
+  "sha": "df3d3affb955",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ccc128b2c6ea": {
+  "identity": {
+   "one_liner": "只读导出 macOS Things 3 数据库为 JSON 或 Markdown 的 Go CLI 工具",
+   "review": "thingsexporter 是一个 Go 编写的命令行工具，用于将 macOS 应用 Things 3 的本地数据库（main.sqlite）导出为 JSON 或 Markdown。它以只读模式打开数据库，编译为无 CGO 的单一静态二进制，无需 Python 依赖。macOS 下自动发现数据库路径，其他平台可用 --db 指定。当前支持 databaseVersion = 26，遇到其他版本会打印警告但继续导出。",
+   "highlights": [
+    "以严格只读模式（mode=ro）读取 main.sqlite，可在 Things 3 运行时执行，所有处理均在本地完成",
+    "支持 JSON 与 Markdown 两种输出格式，Markdown 输出为 Inbox/Areas/Project 层级结构并含 GFM 复选框、#tag 标签与截止日期",
+    "提供 --include 子集选择、inspect/version/completion 子命令，可通过 Homebrew、go install 或源码构建安装"
+   ],
+   "use_cases": [
+    "需要将 Things 3 任务数据导出为 JSON 供本地脚本或其他工具读取",
+    "将任务清单转为 Markdown 文件用于归档或备份",
+    "在不依赖 Python 的环境中（单一静态二进制）读取 Things 3 数据库内容"
+   ]
+  },
+  "sha": "ccc128b2c6ea",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a8040cfab8b": {
+  "identity": {
+   "one_liner": "基于 system 表和查询日志分析 ClickHouse 存储/模式改进，并在样本上先行验证",
+   "review": "Granulee 是一款自托管的 ClickHouse 分析工具，运行方式为读取服务器 system 表与查询日志，提出分区、排序键、编解码器、数据类型和跳数索引的修改建议，并在临时数据库中用相同数据行构建基线表与候选表进行试运行（trial），以实际查询回放对比大小、插入与查询耗时，确认后才生成 ALTER TABLE 语句。面向 ClickHouse 运维者，MIT 协议，仅支持 MergeTree 族表和 HTTP/HTTPS 端点。推荐中的节省是估算值，实际数值由 trial 测量给出。",
+   "highlights": [
+    "从 system 表扫描表的大小、压缩、parts、编解码器、类型、键、跳数索引和投影，不读取表数据",
+    "用 EXPLAIN QUERY TREE 和 EXPLAIN indexes = 1 分析日志查询，识别排序键与索引的过滤效果，支持 EXPLAIN WHATIF 时预估候选索引",
+    "在临时数据库中运行 trial：基线表与候选表填入相同数据行，回放实际查询，计时差异需超出服务器自身运行噪声才计为更好或更差"
+   ],
+   "use_cases": [
+    "评估 ClickHouse 表的存储与模式改动（编解码器、类型、排序键、跳数索引）在应用到生产前的实际效果",
+    "分析查询日志中成本最高的查询，拆分为子句并对比改写前后的运行结果",
+    "查看表的 SELECT/INSERT 流量、读取与过滤的列以及高频查询形态"
+   ]
+  },
+  "sha": "8a8040cfab8b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

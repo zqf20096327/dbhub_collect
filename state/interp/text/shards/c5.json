@@ -3622,5 +3622,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c4daa54bcf93": {
+  "identity": {
+   "one_liner": "自托管备份自动化工具，以 Docker 容器运行，定时备份数据库与文件",
+   "review": "DBackup 是一个自托管的数据库与文件备份自动化工具，通过单个 Docker 容器部署，无需在被备份服务器上安装代理，可直连数据库或经 SSH 执行备份。它支持 MySQL、PostgreSQL、MongoDB 等 10 种数据库及目录增量备份，备份产物为标准 dump 或 TAR 归档并用 AES-256-GCM 加密，可发送到 S3、SFTP、WebDAV 等多种存储，并提供 Web 界面执行恢复。采用 GPL v3.0 许可证，提供镜像为 AMD64 与 ARM64 架构。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、MongoDB、Redis、SQLite、SQL Server 等 10 种数据库，可直连或经 SSH 连接",
+    "数据库备份为标准 dump、文件备份为普通 TAR 归档，使用 AES-256-GCM 加密，附 Recovery Kit 可脱离本工具用 Node.js 脚本解密恢复",
+    "支持增量备份与日/周/月/年保留策略，目标存储涵盖 S3 及兼容存储、云盘、SFTP、FTP、WebDAV、SMB、rsync 等 13 种"
+   ],
+   "use_cases": [
+    "定时自动备份数据库及其关联文件目录，并将加密备份上传到 S3、SFTP 等自选存储",
+    "管理服务提供商（MSP）用多租户模式为多个客户隔离管理各自的连接、任务、备份与审计日志",
+    "通过 OIDC SSO、细粒度权限组、REST API 与九种通知渠道，供团队运维多个服务器上的备份任务"
+   ]
+  },
+  "sha": "c4daa54bcf93",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83b17ad59db6": {
+  "identity": {
+   "one_liner": "基于达梦数据库的存储后端，为 go-storage-lock 提供分布式锁所需的 CAS 与时间源能力。",
+   "review": "该项目是 go-storage-lock 框架的达梦数据库适配器，包名为 dameng_storage。它实现三个能力：线性一致条件写（CAS）、跨节点可协调的时间源和状态变更通知。README 明确指出分布式锁的正确性依赖前两项能力，Watch 仅用于优化等待；能力标志只是接口自述。用户通过 DSN 或主机/端口/凭据两种构造函数创建连接管理器，再经统一的构造 Storage → NewStorageLock → Lock 流程获取锁。采用 MIT 许可证。",
+   "highlights": [
+    "提供 CapabilityCAS：单 key 线性一致条件写，作为建锁前提",
+    "提供 CapabilityReliableTime：可信、跨节点可协调的时间源",
+    "提供 CapabilityWatch：状态变更通知，用于优化等待而非互斥前提"
+   ],
+   "use_cases": [
+    "在已有达梦数据库的环境中为 go-storage-lock 提供存储后端",
+    "需要通过 DSN 或 host/port/凭据两种方式构造连接管理器的 Go 应用",
+    "需要参考 go-storage-lock-example 中统一流程的各后端完整示例时使用"
+   ]
+  },
+  "sha": "83b17ad59db6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

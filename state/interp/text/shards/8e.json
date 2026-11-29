@@ -2897,5 +2897,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b04659908d01": {
+  "identity": {
+   "one_liner": "TRION协议：基于区块行为特征的链上一致性验证与门控系统",
+   "review": "TRION Protocol 提供一套行为验证基础设施：Rust 编写的 L0 引擎从每个区块提取八项行为特征并计算一致性得分，TypeScript relayer 将状态打包为 256 位信号，经多签验证后发布到部署在 Arbitrum Sepolia 的 TRIONOracleV3 合约；集成合约通过继承 TRIONGuardV3 并使用 onlyWhenCoherent 修饰符实现 fail-closed 门控。适用于需在 EVM 合约中接入行为信号校验的开发者。",
+   "highlights": [
+    "零外部依赖的 Rust L0 引擎按区块提取八项行为特征，维护指数移动平均与滑动窗口双基线，以默认 15% 阈值进行异常检测",
+    "256 位信号打包格式配合 quorum ECDSA（EIP-191）签名发布至 TRIONOracleV3 合约，txId 绑定合约、调用者、calldata 与链 ID",
+    "TRIONGuardV3 抽象基类提供 onlyWhenCoherent 修饰符，支持按函数部分接入，并通过时间戳与区块距离双重新鲜度校验拒绝过期信号"
+   ],
+   "use_cases": [
+    "为 EVM 合约的提款、借款等敏感函数添加基于区块行为一致性的执行门控",
+    "在 Arbitrum 等 EVM 兼容链上部署行为信号预言机与验证层",
+    "通过 TypeScript SDK 在链下编码/解码 256 位信号格式，与链上验证保持一致编码"
+   ]
+  },
+  "sha": "b04659908d01",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58752c28c0be": {
+  "identity": {
+   "one_liner": "开源桌面数字取证工作台，免解压直接检视归档、备份与磁盘镜像",
+   "review": "Crush 是一个面向取证检查人员的桌面 GUI 工具，用于打开并检视 ZIP/TAR/7z 归档、iOS/Android 备份、原始与 EWF 磁盘镜像、UFDR 提取物及单个文件，提供 SQLite、Realm、Plist、ABX、Protobuf、十六进制等多种查看器，支持在完整分析流程之外对单个数据源做定点检查。需注意其不含 carving、日志分析、RAID 支持等完整磁盘取证功能；加密数据库密钥由用户自行提供。提供 Homebrew、winget、Scoop、AppImage 安装方式，也可从源码运行。",
+   "highlights": [
+    "免预先解压直接浏览归档、移动备份与磁盘镜像（基于 ewfprobe/qnxprobe，无需挂载或管理员权限）",
+    "提供多类查看器：SQLite（含 WAL/SQLCipher）、ESE、LevelDB、Realm、MMKV、Plist/ABX/SEGB/Protobuf、十六进制、媒体、PDF 等",
+    "内置完整性模式（打开即哈希、导出附带清单）与取证测试套件，每个发布版本附审计结果"
+   ],
+   "use_cases": [
+    "检查人员需查看特定归档、备份或镜像内文件而非跑完整处理流程",
+    "检视移动设备备份中的应用数据库（SQLite、Realm、MMKV）与结构化数据（ABX、SEGB、Protobuf）",
+    "需要验证证据未被动篡改的取证场景（源不可变性、无副作用文件、SHA-256 固定输出验证）"
+   ]
+  },
+  "sha": "58752c28c0be",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba78c7d564c5": {
+  "identity": {
+   "one_liner": "单二进制 C++20 自托管 BaaS，提供 REST API、认证与实时推送",
+   "review": "MantisBase 是用 C++20 编写的自托管后端即服务，单个二进制文件包含自动生成的 REST CRUD、JWT 认证、SSE 实时更新、文件上传和位于 /mb 的 Web 管理面板。支持 SQLite（默认）与 PostgreSQL，可作为 C++ 库嵌入、经 Python 绑定调用，并支持 JavaScript 扩展。默认端口 7070，生产环境需设置 MB_JWT_SECRET。适用于嵌入式设备、桌面应用或独立服务器部署。",
+   "highlights": [
+    "创建实体（表）后即时生成对应 REST CRUD 端点，含 JWT 登录/刷新/登出与基于表达式的访问控制规则",
+    "支持 SSE 实时数据变更流（SQLite 与 PostgreSQL），以及与记录关联的 multipart 文件上传与服务",
+    "支持二进制直接运行、Docker、源码编译、CMake 子模块嵌入 C++、pip 安装 Python 绑定及 JavaScript 扩展脚本"
+   ],
+   "use_cases": [
+    "需要为嵌入式设备、桌面应用或独立服务器快速搭建自带认证与实时能力后端的场景",
+    "希望将后端作为库嵌入 C++ 或 Python 应用中运行的场景",
+    "通过 Web 管理面板管理 schema、记录、用户与文件的自托管后台管理场景"
+   ]
+  },
+  "sha": "ba78c7d564c5",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c82d6084f34a": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 AI 代理持久记忆 MCP 服务器，含知识图谱与混合检索",
+   "review": "BrainLayer 为 MCP 兼容的 AI 代理提供跨会话持久记忆，数据存储在单个本地 SQLite 文件中。检索采用向量（sqlite-vec）加 FTS5 全文索引、经 Reciprocal Rank Fusion 合并的混合搜索，另含实体知识图谱与会话召回。核心工具集默认只暴露 5 个，需调用 expand_palette 展开 16 个；macOS 上 MCP 接入需通过 Homebrew 安装的 BrainBar 守护进程（owns /tmp/brainbar.sock）。适合希望在本地管理代理记忆与团队共享经验的开发者。",
+   "highlights": [
+    "提供 16 个 MCP 工具，每个工具定义携带 ToolAnnotations 标注读写/破坏性类型；brain_store 以 STORED/DUPLICATE/MERGED/DEFERRED 等显式结果词回报写入状态",
+    "搜索为向量相似度与 FTS5 的混合实现，使用 Reciprocal Rank Fusion 合并，配备 MMR 去重；嵌入模型为 bge-large-en-v1.5（1024 维，CPU/MPS）",
+    "内存索引、搜索与知识图谱在本机运行；brain_digest 可将长文本提炼为可检索块并抽取实体入图，支持 supersede/archive 的记忆生命周期操作"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor、Zed、VS Code 等 MCP 客户端跨会话保留决策、调试结论与偏好记录",
+    "通过 brain_search、brain_recall 查询过往工作上下文，或用 brain_digest 将会议记录、文档转化为可搜索记忆",
+    "多代理场景下共享组织记忆，并通过 brain_subscribe 按标签订阅实时通知"
+   ]
+  },
+  "sha": "c82d6084f34a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

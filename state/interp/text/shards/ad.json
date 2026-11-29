@@ -3350,5 +3350,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cd3f4fc794c5": {
+  "identity": {
+   "one_liner": "基于 Bun 的后端框架，集成 ORM、认证、任务队列、实时通信与可观测性",
+   "review": "Yatta 是一个运行在 Bun 上的后端框架，应用代码为 TypeScript 且无需构建步骤。它由相互独立的两层组成：通用计算调度器 core_runtime（按 CPU 核数划分 cpu-pool 与 io-pool 两个工作池）和可单独采用的多个功能引擎，涵盖 API 路由、SQLite ORM、认证、后台任务、缓存、对象存储、邮件、SSE/WebSocket 实时与可观测性。内置于 `bun install`/`bun run dev` 即可启动，适合使用 Bun 且希望自托管的后端开发者。注意 WebDAV 端点本身不带认证，OAuth/OIDC 状态默认存于内存。",
+   "highlights": [
+    "提供模块化功能引擎（api/db/auth/jobs/cache/storage/mail/realtime/observe/otel），各自带错误类与内存及持久化存储",
+    "文件式 HTTP 路由遵循 Next.js 约定，单一路由器，中间件可在处理器前拦截或短路请求，静态路由优先于动态路由",
+    "内置六种协议端点：gRPC-Web、WebDAV、DoH、WebFinger、OAuth 2.0（含 PKCE）与 OpenID Connect，默认即可响应"
+   ],
+   "use_cases": [
+    "在 Bun 上开发类型安全的后端 API 服务（路由、参数校验、Zod/Valibot/ArkType 集成）",
+    "需要后台任务队列、cron 调度（Vixie 语义、时区感知）与事件总线的应用",
+    "需要会话/2FA/WebAuthn/API 密钥认证、事务邮件与 SSE/WebSocket 实时推送的自托管后端"
+   ]
+  },
+  "sha": "cd3f4fc794c5",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d8908d9c854": {
+  "identity": {
+   "one_liner": "自托管 AI 代理服务器：每人/每团队可雇佣带邮箱与审批的代理，Rails + SQLite 实现",
+   "review": "Ajent 是一个面向家庭或小团队的自托管 AI 代理应用，由 Rails 应用加 SQLite 和运行在 Pi Durable 上的 Node sidecar 组成。每个代理拥有独立线程、名称、邮箱、指令、模型与例程，可连接 Gmail、Linear 和 MCP 服务器，经邮件、Campfire 或 Concourse 网络被访问，高风险操作默认需审批。需自备服务器（Docker + Kamal 部署）、OpenID Connect 登录提供方与模型账号；项目处于 1.0 之前状态，追踪 Rails 8.2.0.alpha 且依赖实验性的 Pi Durable，各版本间可能变化。",
+   "highlights": [
+    "每个代理包含独立线程、邮箱、指令、模型、连接器与例程，可配备 Sprite 虚拟机或 SSH 机器作为其计算机",
+    "支持 Gmail/Linear/MCP 服务器连接器、CalDAV 日历、Telegram、voip.ms 短信、iMessage 及 Campfire/Outline/Forgejo/Twenty/Passbolt 办公服务",
+    "登录仅通过 OpenID Connect 提供（需 discovery、RS256、PKCE S256），应用不存密码；高风险操作默认先询问用户"
+   ],
+   "use_cases": [
+    "在自己服务器上为家庭或小团队部署多个 AI 代理，数据留在本地",
+    "让代理通过自有邮箱收发邮件、按计划例程唤醒执行任务",
+    "通过 Concourse 网络让不同厂商的代理互相通信协作"
+   ]
+  },
+  "sha": "4d8908d9c854",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

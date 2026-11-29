@@ -32102,5 +32102,327 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "c04c1c2b6bcb+2": {
+  "fn": "alitrack/duckdb_fdw",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "License: MIT",
+     "Postgres",
+     "DuckDB"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "delete",
+    8,
+    10,
+    8,
+    8
+   ],
+   [
+    "equal",
+    10,
+    12,
+    8,
+    10
+   ],
+   [
+    "replace",
+    12,
+    25,
+    10,
+    23,
+    [
+     "|Capability|Status|Validation Evidence|Prerequisites|",
+     "|:---|:---|:---|:---|",
+     "|Native DuckDB C API integration|Implemented|`duckdb_fdw.c`, `connection.c`|DuckDB shared library|",
+     "|Chunk-based scan iteration|Implemented|`duckdbBeginForeignScan`, `duckdbIterateForeignScan`|PostgreSQL 13+|",
+     "|Prepared parameter binding (`?`)|Implemented|`duckdb_execute_query` bind path|Pushdown query with params|",
+     "|Appender insert path|Implemented|`duckdbBeginForeignModify`, `duckdbExecForeignInsert`|Writable foreign table|",
+     "|Batch insert hooks (PG14+)|Implemented|`ExecForeignBatchInsert`, `GetForeignModifyBatchSize`|PostgreSQL 14+|",
+     "|Secret helper (`duckdb_create_s3_secret`)|Implemented|SQL function + `duckdb_fdw.c`|S3 credentials|",
+     "|MotherDuck integration|Implemented|`motherduck_token` option + auto-extension loading|MotherDuck account|",
+     "|Quack client-server protocol|Implemented|via `extensions 'quack'` + `duckdb_execute`|DuckDB with Quack extension|",
+     "|Runtime coexistence guard for `pg_duckdb`|Implemented (Linux-first)|`runtime_guard.c`, `scripts/verify_pg_duckdb_coexistence.sh`|Same-backend peer detection|",
+     "|Iceberg/S3 examples|Partial|`examples/07-13`|Network, optional credentials|",
+     "|Full Arrow C Data scan path|Planned|no `duckdb_query_arrow` call in active scan path; tracked as future work|future release|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    74,
+    23,
+    72
+   ],
+   [
+    "replace",
+    74,
+    85,
+    72,
+    73,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    95,
+    73,
+    83
+   ],
+   [
+    "replace",
+    95,
+    102,
+    83,
+    84,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    179,
+    84,
+    161
+   ],
+   [
+    "replace",
+    179,
+    185,
+    161,
+    162,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    223,
+    162,
+    200
+   ],
+   [
+    "replace",
+    223,
+    230,
+    200,
+    201,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    251,
+    201,
+    222
+   ],
+   [
+    "replace",
+    251,
+    260,
+    222,
+    223,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    272,
+    223,
+    235
+   ],
+   [
+    "replace",
+    272,
+    283,
+    235,
+    236,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    291,
+    236,
+    244
+   ],
+   [
+    "replace",
+    291,
+    295,
+    244,
+    245,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    299,
+    245,
+    249
+   ],
+   [
+    "replace",
+    299,
+    300,
+    249,
+    250,
+    [
+     "> Requires: DuckDB >= 1.5.2 with `quack` extension available. See Quack documentation."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    321,
+    250,
+    271
+   ],
+   [
+    "replace",
+    321,
+    340,
+    271,
+    272,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    340,
+    352,
+    272,
+    284
+   ],
+   [
+    "replace",
+    352,
+    356,
+    284,
+    285,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    390,
+    285,
+    319
+   ],
+   [
+    "replace",
+    390,
+    399,
+    319,
+    328,
+    [
+     "|Feature|v1.x (Legacy)|v2.0+ (Native)|",
+     "|:---|:---|:---|",
+     "|**Kernel Interface**|SQLite Compatibility|**Native DuckDB C API**|",
+     "|**Data Transfer**|Row-by-row|**Chunk-based result scan via DuckDB C API**|",
+     "|**Type Mapping**|Limited (Text-heavy)|**Full (Decimal/HugeInt/etc)**|",
+     "|**Cloud Security**|Plaintext Keys|**Integrated Secret Manager + USER MAPPING**|",
+     "|**Performance**|Basic|**Filter & Limit Pushdown**|",
+     "|**MotherDuck**|❌|✅ Auto-extension + token management|",
+     "|**Quack**|❌|✅ via `extensions 'quack'` (zero code changes)|"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    402,
+    328,
+    331
+   ],
+   [
+    "replace",
+    402,
+    403,
+    331,
+    332,
+    [
+     "||duckdb_fdw|pg_duckdb|"
+    ]
+   ],
+   [
+    "equal",
+    403,
+    404,
+    332,
+    333
+   ],
+   [
+    "replace",
+    404,
+    411,
+    333,
+    340,
+    [
+     "|**Direction**|PG → DuckDB data lake|DuckDB engine → PG tables|",
+     "|**What it does**|Lets PG query DuckDB's world (Parquet, Iceberg, S3, MotherDuck, Quack)|Embeds DuckDB engine inside PG to accelerate PG-native queries|",
+     "|**Deployment**|`CREATE EXTENSION` — no restart needed|`shared_preload_libraries` — requires PG restart|",
+     "|**Data lake access**|FOREIGN TABLE + IMPORT FOREIGN SCHEMA|`read_parquet()` DuckDB functions|",
+     "|**Learning curve**|Standard PG SQL|DuckDB-specific syntax for data lake functions|",
+     "|**Codebase**|~6,500 lines C|~81,000 lines C++|",
+     "|**Can they coexist?**|Not in the same backend (both link `libduckdb.so`)|—|"
+    ]
+   ],
+   [
+    "equal",
+    411,
+    452,
+    340,
+    381
+   ],
+   [
+    "replace",
+    452,
+    453,
+    381,
+    382,
+    [
+     "MIT License"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

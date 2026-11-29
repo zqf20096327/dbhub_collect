@@ -3331,5 +3331,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8a78978bed64": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源上下文服务，把对话与文档转为可检索、可追溯的记忆",
+   "review": "PowerContext 是 OceanBase 开源的上下文管理服务，供 Claude Code、Codex、OpenCode 等编码代理及团队应用使用。它将 Sources（对话、文档、工单）在后台处理为 memories、profiles、skills、handoffs 等 Artifacts，并按需召回。通过 Scopes 隔离数据与访问，每个 Scope 可自定义记忆规则；每条记忆可追溯到来源证据。需 Python 3.11+ 与 uv 安装，数据存于 SQLite、OceanBase 或 seekDB。",
+   "highlights": [
+    "通过 hooks、MCP、SDK 或可选网关接入 Agent，将 Sources 后台处理为记忆、主题、画像、经验、技能、交接单等 Artifacts 并召回",
+    "每条记忆可追溯至来源证据和具体版本；Scopes 隔离数据与访问，记忆提取等提示词可按 Scope 定制且变更保留版本",
+    "提供 24 任务 SWE-bench Pro 基准数据：含记忆生成的总 token 从 26.41M 降至 17.81M（减少 32.57%），主模型请求从 708 降至 539"
+   ],
+   "use_cases": [
+    "编码代理跨会话续接工作：上一会话留下已验证进度与下一步，下一会话或 Codex、Claude Code、OpenCode 共享同一 Scope 的决策与进度继续",
+    "个人助手长对话压缩前保存要点，次日新对话仍可读取；办公流程经验审核后作为技能在后续复用",
+    "团队与业务应用：公司文档转为可检索知识库、按用户 ID 累积画像并在 LangChain/LangGraph 中召回、工单捕获为可检索知识"
+   ]
+  },
+  "sha": "8a78978bed64",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e797045e1d7": {
+  "identity": {
+   "one_liner": "Python CLI 工具，将 Garmin Connect 健康数据下载为本地文件并载入 SQLite 数据库。",
+   "review": "该工具以单条 `garmin extract` 命令下载睡眠、心率、HRV、压力、活动 FIT/TCX 文件等 Garmin Connect 数据，存为本地文件并载入 SQLite 数据库。改编自 OpenETL 的 Garmin 管道，不依赖 Airflow 或 PostgreSQL。适用于自行管理健康数据的个人用户；认证遇 Cloudflare 拦截时提供浏览器工单手动登录的备用方式。",
+   "highlights": [
+    "单命令下载睡眠、HRV、心率、血氧、VO2 max、活动文件（FIT/TCX）等数据并存入 SQLite",
+    "支持多 Garmin 账户共用同一数据库，凭据分目录存储并自动发现",
+    "提供 ingest/process/storage/quarantine 四目录生命周期、断点续传与按日期/数据类型的失败隔离"
+   ],
+   "use_cases": [
+    "将个人健康与运动数据导出为本地 SQLite 以便 SQL 分析",
+    "多账户（如家庭成员）健康数据汇总到单一数据库",
+    "保留原始文件作为离线备份，或为 AI 代理提供结构化数据源"
+   ]
+  },
+  "sha": "4e797045e1d7",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97e9691d5299": {
+  "identity": {
+   "one_liner": "基于 sqlite-net 的 .NET ORM 扩展库，以特性注解处理实体间关系",
+   "review": "该项目是 TwinCoders SQLiteNetExtensions 向 .NET 11 的迁移版本，已发布至 NuGet。它在 sqlite-net 之上提供一对一、一对多、多对一、多对多、反向及文本 Blob 关系支持，通过反射在运行时读写对象，使用 GetWithChildren/UpdateWithChildren 等扩展方法，不建表不改 schema。包仅依赖 sqlite-net-base，需使用者自行添加 SQLitePCLRaw provider。适用于使用 sqlite-net 且需处理实体关系的 .NET/Mono 应用开发者。",
+   "highlights": [
+    "通过 OneToMany、ManyToOne、ForeignKey 等特性声明实体关系，运行时用反射自动填充和更新关联对象及外键",
+    "不创建表或列、不修改 sqlite-net 方法行为，开发者保留对数据库 schema 的控制；支持级联操作与手动管理外键混合使用",
+    "NuGet 包同时包含同步与异步扩展，自 3.2.0 起不捆绑 SQLitePCLRaw provider，由使用者显式选择"
+   ],
+   "use_cases": [
+    "在 .NET/MAUI 移动或桌面应用中用 sqlite-net 存储具有一对多、多对多等关系的实体",
+    "需要保留自定义数据库 schema、只声明外键并让库自动读写关联对象的场景",
+    "需要将旧版 SQLiteNetExtensions 项目迁移到 .NET 8/9/10/11 并规避 GHSA-2m69-gcr7-jvq 相关脆弱依赖的场景"
+   ]
+  },
+  "sha": "97e9691d5299",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

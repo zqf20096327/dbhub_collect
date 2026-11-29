@@ -3370,5 +3370,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9c791392aa05": {
+  "identity": {
+   "one_liner": "Rust 单容器自托管 WhatsApp 网关，内置 Web 控制台与本地 MCP 服务器。",
+   "review": "这是一个用 Rust 编写的自托管 WhatsApp Web 网关，将单个容器（约 55 MB 镜像）打包 Web 控制台、MCP 服务器、SQLite(WAL) 存储与 whisper.cpp 语音转写，面向需要将应用或本地 AI 代理接入 WhatsApp 的开发者。消息收发通过 WebSocket 会话完成，Webhook 采用 HMAC-SHA256 签名并带重试队列。项目为非官方实现，与 Meta/WhatsApp 无关联；预构建镜像目前仅提供 linux/amd64 架构。",
+   "highlights": [
+    "单容器内置 SQLite(WAL) 存储，无需 PostgreSQL、Redis、Chromium 或 FFmpeg",
+    "提供 STDIO 与 Streamable HTTP 两种模式的本地 MCP 服务器，暴露会话、消息、联系人等工具，破坏性操作默认禁用并记录审计日志",
+    "提供版本化 /v1 REST API、OpenAPI 文档、HMAC-SHA256 签名 Webhook（含指数退避重试），以及基于 whisper.cpp 的离线 OGG/Opus 语音转写"
+   ],
+   "use_cases": [
+    "通过 REST API 或签名 Webhook 将 WhatsApp 消息接入 n8n、Make 等工作流工具或自定义后端",
+    "通过 MCP（STDIO 或 HTTP）让 Claude Desktop、Cursor、VS Code 等本地 AI 代理读取会话、检索消息并发送消息",
+    "在单台主机上自托管部署，使用 Docker Compose 加固配置（read_only、非 root UID）运行"
+   ]
+  },
+  "sha": "9c791392aa05",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

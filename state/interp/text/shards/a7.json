@@ -3294,5 +3294,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e5a721bbe165": {
+  "identity": {
+   "one_liner": "将 SQL 数据模型转换为单个自包含 HTML 交互式 ER 图浏览页的 CLI 工具",
+   "review": "mcdview 读取 DDL 文件或运行中数据库的 schema，生成一个可直接从 file:// 打开的单文件 HTML 页面，提供表概览、关系隔离、字段详情和搜索。默认仅依赖 Python 标准库，非 PostgreSQL 方言和部分模型格式需安装可选外部工具。输出界面默认为法语，可通过 --lang 切换为英语。",
+   "highlights": [
+    "支持 PostgreSQL 及约 15 种 SQL 方言（经 sqlglot），以及 .dbm、.dbml、Prisma、.mwb、schema.rb、Mermaid、Drizzle 等模型格式",
+    "提供 --diff 版本对比（增/删/改着色、重命名检测、JSON 摘要）、--to-mermaid、--to-dico、--to-preview、--lint/--diagnose 等输出模式",
+    "生成零依赖的单 HTML 文件，支持离线打开、搜索、拖拽重排、schema 分组、#schema.table 永久链接与 SVG 导出"
+   ],
+   "use_cases": [
+    "为数据库 schema 生成可离线查看、可分享链接的交互式 ER 图文档",
+    "迁移前用 --diff 对比新旧模型，审查表、列、外键的变化",
+    "在 CI 中以 --lint/--diagnose 输出 JSON 结果检查 schema（缺失主键、外键未建索引等）"
+   ]
+  },
+  "sha": "e5a721bbe165",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8e49c48eec2": {
+  "identity": {
+   "one_liner": "自托管服务器，将多机 tmux 中的编码代理会话汇总到手机列表",
+   "review": "muster 是一个自托管服务器，把分布在多台机器 tmux 里的编码代理会话（Claude Code、Codex、opencode 等）汇总为手机上的一个列表。服务器以 Go 单二进制加 Postgres 在 Docker Compose 中运行，各机器通过 muster-mirror 镜像 tmux 窗口，手机以 PWA 经 Tailscale 访问。仅支持 Linux（macOS 实验性），只识别 tmux 内的会话。",
+   "highlights": [
+    "muster-mirror 将每台机器的 tmux 窗口镜像为会话，手机消息会输入到原会话",
+    "支持消息队列，代理空闲 30 秒后发送，并可推送问题表单到手机",
+    "提供插件与 Officers 机制，可接入邮箱、聊天等收件箱并由代理起草回复，发送前需批准"
+   ],
+   "use_cases": [
+    "同时运行多个编码代理、需要在手机上查看和操控各机器会话的用户",
+    "代理会话需要人工确认时，通过手机推送回复并让会话继续",
+    "搭建插件加 Officer 组合，让代理处理常规消息并把需人工处理的转发给用户"
+   ]
+  },
+  "sha": "c8e49c48eec2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "952231411576": {
+  "identity": {
+   "one_liner": "Auditstream 数据库审计引擎的 TypeScript SDK，通过 SQL 注释传播操作者身份",
+   "review": "为 Auditstream 数据库审计追踪引擎提供 TypeScript 适配器与查询工具。应用代码不直接写审计行，而是通过 AsyncLocalStorage 传递当前操作者并附加到 SQL 语句，由数据库捕获触发器记录执行者，支持 onBehalfOf 委托代理。面向 Prisma、Drizzle 及 Node.js Web 框架使用者。仅支持 PostgreSQL，Prisma 仅支持 7.x，为 ESM-only 的 pre-1.0 版本。",
+   "highlights": [
+    "提供三个 ESM-only 零运行时依赖包：@auditstream/node、@auditstream/prisma、@auditstream/drizzle",
+    "通过 AsyncLocalStorage 作用域将操作者附加到 SQL 语句，支持 pg、postgres.js、Neon HTTP 驱动包装器及 onBehalfOf 委托代理",
+    "提供 audit.log() 应用事件、audit.history() 查询、keyset 分页的 audit.query()，以及 Prisma set_config 回退方案"
+   ],
+   "use_cases": [
+    "在 Prisma 7 或 Drizzle 应用中为数据库审计行记录用户、服务及 AI 代理操作者身份",
+    "配合 PgBouncer 等连接池，通过 set_config 回退传播审计上下文",
+    "为 Express、Hono、Next.js 请求处理和 Server Actions 构建审计追踪与活动流查询"
+   ]
+  },
+  "sha": "952231411576",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

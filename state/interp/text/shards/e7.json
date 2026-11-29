@@ -3617,5 +3617,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b062b711195c": {
+  "identity": {
+   "one_liner": "基于 Gmail API 的多账户聚合客户端，本地缓存搜索，支持 macOS 与 Windows。",
+   "review": "Mailboat 是面向 Gmail 用户的桌面客户端，将多个账户的邮件聚合到一个收件箱中。它直接调用 Gmail API 并在本地保留加密缓存（SQLite FTS5 全文搜索），凭据存于系统钥匙串，无自有服务器。用户需自行创建 Google 凭据，项目处于早期开发阶段，版本 0.3.1，采用 GPL-3.0 许可，基于 Tauri v2、Rust 和 React 构建。",
+   "highlights": [
+    "统一收件箱聚合多个 Gmail 账户，线程不跨账户合并，每个操作使用邮件所属账户",
+    "键盘优先操作，沿用 Gmail 快捷键（j/k、e、# 等），⌘K 打开命令面板",
+    "Rust 侧清理邮件内容并在无脚本的沙箱视图中展示，移除已知的追踪像素和链接追踪码"
+   ],
+   "use_cases": [
+    "同时管理个人、工作、学校等多个 Gmail 账户的用户",
+    "偏好键盘快捷键操作的桌面邮件使用者",
+    "需要在本地全文检索多账户邮件、且希望数据不出本机的场景"
+   ]
+  },
+  "sha": "b062b711195c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e88e9870830": {
+  "identity": {
+   "one_liner": "读取服务器访问日志的自托管网站分析工具，无需 Cookie 与脚本",
+   "review": "Skald 是一个自托管的网站分析工具，数据来源是 Web 服务器自身的访问日志而非浏览器端 JavaScript，因此能统计 AI 助手、爬虫、扫描器等脚本工具看不到的请求。所有请求被归入五个组别（人、AI 助手、搜索引擎、机器人、自有流量），并由独立审计程序二次计数，不一致时当天数据 withheld。基于 Python 3.11+ 与 SQLite，零依赖，提供 Docker 镜像，许可为 Elastic License 2.0。适用于已有服务器访问日志、想覆盖无 JavaScript 流量的运营者；它不做流量阻断，也不能读取请求体内容。",
+   "highlights": [
+    "以服务器访问日志为唯一数据源，支持 Vercel/Netlify 日志、Cloudflare Worker、CloudFront、Fastly 等多种日志接入方式",
+    "爬虫身份通过其所有者发布的地址或 DNS 验证，伪造身份单独归类；每个数字由独立审计程序二次复核",
+    "内置安全分析：扫描器探测、攻击尝试、假浏览器识别、封锁清单生成与邮件/Slack 告警"
+   ],
+   "use_cases": [
+    "统计 AI 助手与爬虫对站点的抓取频率、目的（训练/回答/点击引荐）及服务器成本",
+    "无 Cookie、无第三方脚本的访客分析，含线索、转化与按来源的收入归因",
+    "基于访问日志排查针对 .env、登录接口等的扫描与攻击行为并生成封锁清单"
+   ]
+  },
+  "sha": "6e88e9870830",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a7336a50c36": {
+  "identity": {
+   "one_liner": "本地优先的终端 AI 代理，通过真实 shell 执行并持久化多线程任务。",
+   "review": "Shellboy 是一个运行在终端的本地优先 AI 代理工具，给模型提供真实 shell 执行环境，并以 SQLite 在本地保存对话、请求、命令执行与失败记录。它支持后台长时任务、子 Thread 委托与基于 ask/reply 机制的任务追踪，可在重启后恢复会话。适用于需要在本地管理长时间运行代理任务的用户。注意其无命令沙箱或逐条审批，模型命令以用户 OS 权限运行。",
+   "highlights": [
+    "以本地 SQLite 存储，单个可执行文件提供 TUI 与 CLI，对话、请求、失败记录可在重启后恢复并检索",
+    "支持 ask/reply 责任追踪：模型可向用户或其他 Thread 发起请求，未答复请求保持可见且可跟进或转交",
+    "支持后台 shell、计划命令、子 Thread 任务委托，以及 Responses / Chat Completions / Anthropic Messages 三种对话 API 方言"
+   ],
+   "use_cases": [
+    "运行长时间命令（如测试、服务）并在中断或重启后找回保存的诊断与输出",
+    "将调查任务委托给子 Thread，追踪由谁答复、哪些回复尚未完成",
+    "在本地终端环境中检索历史对话、追踪命令到输出、分叉或压缩会话"
+   ]
+  },
+  "sha": "1a7336a50c36",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

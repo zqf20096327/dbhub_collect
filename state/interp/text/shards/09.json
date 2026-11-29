@@ -3559,5 +3559,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2ad9240f25af": {
+  "identity": {
+   "one_liner": "包含30万余条金融标的的CSV数据库，提供按类别筛选与检索",
+   "review": "FinanceDatabase 是一个覆盖股票、ETF、基金、指数、货币、加密货币和货币市场共 305,184 个标的的数据库，数据以 CSV 文件存储，通过 Python 包（pip install financedatabase）访问，无需 API 密钥。它不提供实时行情或基本面数据，定位于帮助使用者按国家、行业、板块等维度浏览和查找金融产品，数据每周从交易所和市场来源更新，并提供 MCP Server 形式。",
+   "highlights": [
+    "覆盖 7 类资产共 305,184 个标的，其中股票 123,008 条、指数 82,411 条、基金 57,761 条、ETF 32,270 条",
+    "每类资产支持 select（按类别筛选）、search（全文检索）、show_options（查看列取值）三种操作",
+    "支持仅保留主上市（only_primary_listing）、默认排除退市标的，查询可用 pandas 或 Polars 返回结果"
+   ],
+   "use_cases": [
+    "按国家、行业、板块等维度浏览某类金融产品（如筛选美国保险公司、阿姆斯特丹半导体公司）",
+    "查找难以通过公开渠道快速定位的标的，获取其代码、交易所、ISIN 等基础信息",
+    "将筛选出的标的代码接入其他工具（如 Finance Toolkit）用于进一步分析"
+   ]
+  },
+  "sha": "2ad9240f25af",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "559cab3a57a2": {
+  "identity": {
+   "one_liner": "pRESTd 是为 PostgreSQL/MySQL 数据库即时生成 REST 与 MCP API 的 Go 服务",
+   "review": "pRESTd 用 Go 编写，连接已有或新建的 PostgreSQL 9.5+（默认）或 MySQL 8.0.19+（v2.5 起原生支持）数据库，按 /{database}/{schema}/{table} 路径直接提供 CRUD 接口，并支持自定义 SQL 路由、JWT 认证、ACL 与只读 MCP 端点，无需手写后端。可通过 Docker、Homebrew 或 Go 安装，配置支持 TOML、环境变量或 JSON 注入，并可同时服务多个数据库。适合需要快速暴露数据库为 API 的开发者。",
+   "highlights": [
+    "对现有数据库直接暴露 REST CRUD 接口，路径形如 GET /{database}/{schema}/{table}",
+    "支持多数据库服务：注册表模式（[[databases]] 或环境变量）与无注册表模式（pg.allowed_databases）",
+    "查询脚本支持模板插值（带安全筛查）与参数绑定（{{sqlVal}}/{{sqlList}}/{{ident}}），PostgreSQL 走带外传参，MySQL 支持 prepare 模式"
+   ],
+   "use_cases": [
+    "为已有 PostgreSQL 或 MySQL 数据库快速生成 CRUD REST API，无需编写后端代码",
+    "为 AI 客户端（如 Cursor、Claude）提供只读 MCP 数据库端点",
+    "多租户/多库场景：通过别名注册表同时服务多台主机上的多个数据库"
+   ]
+  },
+  "sha": "559cab3a57a2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e165d6f4ce38": {
+  "identity": {
+   "one_liner": "Capacitor 社区插件，为原生与 Electron 平台提供 SQLite 数据库访问",
+   "review": "该插件为 Capacitor 应用在 Android、iOS、Electron 和 Web 四个平台提供 SQLite 数据库的增删查改、事务、JSON 导入导出等 API。原生端通过 SQLCipher 支持数据库加密，Electron 端使用 better-sqlite3-multiple-ciphers，Web 端基于 jeep-sqlite/sql.js 将数据存储在 IndexedDB。README 列明了各平台支持的方法矩阵，并注明 Web 端不支持加密数据库打开及只读连接。插件依赖 SQLCipher，使用者可能需按美国加密出口法规提交年度自分类报告。",
+   "highlights": [
+    "支持 Android、iOS、Electron、Web 四平台，提供连接管理、execute/run/query、事务（beginTransaction/commit/rollback）及 JSON 导入导出等 API，README 附有各平台方法支持矩阵",
+    "原生端基于 SQLCipher 实现数据库加密，提供 setEncryptionSecret、changeEncryptionSecret 等密钥管理方法；iOS 代码使用 ZIPFoundation 解压资源文件",
+    "提供数据库版本升级（addUpgradeStatement）、Cordova 数据库迁移、从 assets 复制数据库、biometric 认证配置等文档与示例应用（Ionic/Angular、React、Vue、SvelteKit 等）"
+   ],
+   "use_cases": [
+    "使用 Capacitor 构建的跨平台移动/桌面应用需要在设备本地存储和查询结构化数据",
+    "需要对本地 SQLite 数据库进行加密存储的原生或 Electron 应用",
+    "Web 平台下需要基于 IndexedDB 的 SQLite 实现，并配合 jeep-sqlite 进行开发调试"
+   ]
+  },
+  "sha": "e165d6f4ce38",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d37fd474cf09": {
+  "identity": {
+   "one_liner": "基于 pingap 与 Pingora 的分布式集中管控型 Web 应用防火墙。",
+   "review": "PingWAF 是一个用 Rust 编写的开源 WAF，构建于 pingap（底层为 Cloudflare Pingora 框架）之上。它提供控制面与数据面两种部署形态：控制台统一定义站点与规则，边缘 agent 通过 gRPC 双向流同步规则并回传日志、指标。检测管线包含请求归一化、libinjection 与签名匹配、表达式规则和异常评分四个阶段。README 说明其独立项目，与 Cloudflare 或 pingap 维护者无隶属关系。",
+   "highlights": [
+    "提供 all-in-one 单进程与 server+agent 分布式两种部署形态，规则经 gRPC 双向流下发，无需重载进程",
+    "检测引擎含 libinjection 启发式、Aho-Corasick 签名匹配、Cloudflare 风格表达式规则与四档异常评分（Pass/Monitor/Block/Challenge）",
+    "支持 ACME/Let's Encrypt 自动证书（HTTP-01/DNS-01）、mTLS 客户端证书签发与吊销、多维限流、地理位置与 ASN 访问控制、边缘缓存与隧道回源"
+   ],
+   "use_cases": [
+    "需要在自有基础设施上自建反向代理型 WAF 的运维团队，通过单控制台管理多个边缘节点",
+    "需要自动 TLS 证书签发、CC 防护（JS 挑战/工作量证明）和 Bot 识别的站点接入场景",
+    "需要集中管理 IP 黑白名单、限流策略并按站点逐项启用防护的多站点部署"
+   ]
+  },
+  "sha": "d37fd474cf09",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db6e96958da2": {
+  "identity": {
+   "one_liner": "基于数据库的 Django django.tasks 任务队列后端，借鉴 Solid Queue",
+   "review": "dj_queue 是 Django 的 django.tasks 框架的一个数据库任务队列后端，任务状态、运行进程元数据、并发信号量、周期调度和结果均存于 Django 管理的 SQL 表，无需 Redis 等外部组件。要求 Python 3.12+ 与 Django 6.0/6.1，支持 PostgreSQL、MySQL、MariaDB 和 SQLite，提供 @task 装饰器、调度、并发限制、Django admin 视图和遥测。轮询是各数据库的正确性路径，SKIP LOCKED 与 LISTEN/NOTIFY 为可选优化。",
+   "highlights": [
+    "支持即时、延迟、周期任务与并发限制（priority -100 到 100、run_after、信号量），同步与异步入队/取结果 API 均实现",
+    "队列状态与结果持久化在 Django 管理的 SQL 表中，支持 PostgreSQL（含 LISTEN/NOTIFY）、MySQL、MariaDB、SQLite",
+    "提供 supervisor/worker/dispatcher/scheduler 运行时组件、Django admin 视图、健康检查与 Prometheus/JSON 遥测，支持 enqueue_all 单事务批量入队与 enqueue_on_commit 提交后入队"
+   ],
+   "use_cases": [
+    "已用 Django + 关系数据库、不希望为后台任务引入 Redis/RabbitMQ 等额外中间件的项目",
+    "需要延迟执行、周期调度或并发上限控制的任务处理场景",
+    "需要多数据库部署布局（独立队列库、多后端别名共享或隔离存储）的 Django 应用"
+   ]
+  },
+  "sha": "db6e96958da2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a166984cedb7": {
+  "identity": {
+   "one_liner": ".NET 检索库：BM25、排名融合与重排以可组合管道实现，核心零依赖",
+   "review": "LexiSharp 是面向 .NET 的全文搜索与检索库，提供内存倒排索引、四种排序策略、排名融合、重排与 IR 指标，核心仅依赖 BCL；PostgreSQL、ASP.NET Core、ONNX、MessagePack 等以独立可选包提供。BM25 评分器对照公开 BEIR 数值校验，每个阶段生成 SearchTrace。要求 net10.0，版本 1.0.0。",
+   "highlights": [
+    "核心包无 NuGet 依赖，PostgreSQL、ONNX、MessagePack、ASP.NET Core 为独立可选包",
+    "BM25 评分器对照 NFCorpus、SciFact、ArguAna 三个 BEIR 语料的公开数值，由 CI 工作流定期复核",
+    "每个检索阶段写入含阶段前后分数的 SearchTrace，Explain 可分解评分器的逐词贡献"
+   ],
+   "use_cases": [
+    "在 .NET 应用内构建内存倒排索引与 BM25/混合检索管道",
+    "使用 PostgreSQL（tsvector、pgvector、pg_trgm 等）作为可选检索后端",
+    "通过 dotnet tool 命令行搜索目录、构建索引存储或对配置做基准测试"
+   ]
+  },
+  "sha": "a166984cedb7",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ce87ef8eda9": {
+  "identity": {
+   "one_liner": "用 Rust 重写的文档管理系统，兼容 paperless-ngx 数据与 API",
+   "review": "PaperRust 是 paperless-ngx 3.4.2 的 Rust 重实现，扫描、OCR 识别并归档文档，复用相同的 PostgreSQL 数据库、文件和 REST API，以单一进程运行，无需 Python/Redis/Celery/Tika/Gotenberg。当前为 0.1.1 早期版本，README 建议先用数据副本试用。适合已使用或考虑 paperless-ngx 的个人与小团队，支持一条命令迁移且保留回退路径。",
+   "highlights": [
+    "与 paperless-ngx 使用相同数据库、文件和 REST API，兼容 PAPERLESS_* 配置变量与现有客户端应用",
+    "单一程序实现 web 服务器、worker、调度器和消费目录，队列与缓存存于 PostgreSQL",
+    "支持消费文件夹、上传、邮箱、扫描仪（AirScan/eSCL）、REST API 等多种文档来源，格式含 PDF、HEIC、多页 TIFF、Office 文件和电子邮件"
+   ],
+   "use_cases": [
+    "在 Raspberry Pi 等 arm64 低功耗设备或 NAS 上运行文档归档",
+    "从 paperless-ngx 平滑切换，保留原数据、用户密码、权限与工作流",
+    "需要勒索软件防护（只读守护、加密版本化备份）的文档存储场景"
+   ]
+  },
+  "sha": "2ce87ef8eda9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3362,5 +3362,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7b8ec90f6d0c": {
+  "identity": {
+   "one_liner": "带本地 SQLite 缓存与只读同步守护进程的 Telegram CLI，提供完整 MTProto API 访问。",
+   "review": "telegram-sync-cli 是一个运行于 Bun 的 TypeScript 命令行工具，将 Telegram 消息同步到本地 SQLite 缓存，供离线搜索、SQL 查询和消息收发使用。面向终端用户与编码代理：默认 JSON 输出、固定退出码、结构化错误（含 retryable 与建议命令），并提供 read-only 与聊天白名单环境变量作为限制手段。需要用户自备 Telegram API 凭据；大群和频道历史需通过 tg chats sync 显式请求同步。",
+   "highlights": [
+    "支持只读守护进程做实时同步与历史回填，缓存采用 cache-first（stale-while-revalidate）策略，--fresh 可绕过缓存",
+    "提供 FTS5 全文搜索、tg sql 只读 SQL 查询，以及语音/视频笔记通过本地 whisper 转写后可被搜索",
+    "通过 tg api <method> 调用任意 MTProto 方法，支持多账号（每账号独立缓存）与 socks4/socks5/http/https/MTProxy 代理"
+   ],
+   "use_cases": [
+    "通过脚本或编码代理以 JSON 输出与固定退出码读取、搜索、发送 Telegram 消息",
+    "对本地缓存的聊天记录执行离线全文搜索和只读 SQL 分析",
+    "下载消息附件、转写语音笔记并将口语内容纳入搜索范围"
+   ]
+  },
+  "sha": "7b8ec90f6d0c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d7ef5c57c05": {
+  "identity": {
+   "one_liner": "本地运行的多 Agent 协作工作区，以插件系统扩展工具与事件集成",
+   "review": "Loop Now 是一个在本地运行的多 Agent 协作平台，用于按项目组织多个 Agent，由 Manager 通过任务工作流协调开发者、审查者等角色。每个 Agent 拥有独立工作目录与会话，提供收件箱消息、运行时间线等机制。面向希望在一台本地机器上搭建 Agent 团队的个人用户；其控制台无登录功能，仅面向回环访问。执行引擎为 Pi，数据库基于 PostgreSQL，早期版本针对 macOS Apple Silicon 环境验证。",
+   "highlights": [
+    "插件系统包含 agent 侧（Pi 扩展、Skills、MCP 服务器、CLI）和平台侧（事件订阅、持久化状态、密钥、配置表单）两部分，清单文件为权限的唯一依据",
+    "任务工作流支持任务节点、条件分支、有界审查循环与重试，工作流和配置在任务启动后保持固定",
+    "提供四种运行方式：macOS 桌面应用、服务器发布包、Docker Compose 和源码安装，随附 webhook、playwright、hello 三个官方插件"
+   ],
+   "use_cases": [
+    "在本地搭建由 Manager、Developer、Reviewer 等角色组成的 Agent 团队并协调实现与审查任务",
+    "通过插件接入 CLI、MCP 工具或向外部服务推送收件箱事件",
+    "需要查看每个回复的模型用量、工具命令、耗时与失败记录的运行追踪场景"
+   ]
+  },
+  "sha": "4d7ef5c57c05",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ec89775f2cf": {
+  "identity": {
+   "one_liner": "基于 Oxigraph 的 Rust RDF 三元组存储，内置空间、路网与 SHACL 推理能力",
+   "review": "TripleTrail 是面向铁路、道路、公用设施等空间网络的 RDF 三元组存储，使用 Rust 编写，基于 Oxigraph crates 并带自研存储引擎与查询规划器。它响应 SPARQL 1.1/1.2，支持 GeoSPARQL 1.1、PostGIS ST_* 与 pgRouting pgr_* 函数，兼容 Apache Jena Fuseki 的 URL、管理 API 与 Graph Store Protocol，并提供 SHACL 校验、RDFS/OWL 2 RL 推理、OGC API Features 与矢量瓦片输出。可通过发布二进制、Docker 镜像或从源码（Rust 1.95+）构建安装，另有 Python 包与 npm 客户端；首次发布前需从源码构建，服务器默认无认证。",
+   "highlights": [
+    "提供 GeoSPARQL 1.1、PostGIS ST_* 函数与 R-tree 空间索引，pgRouting pgr_* 路由函数可用于任意数据模型",
+    "实现 Apache Jena Fuseki 的同 URL、管理 API 与 Graph Store Protocol，含访问控制、备份与 Web UI",
+    "支持 SHACL Core/SPARQL-AF 校验、RDFS 与 OWL 2 RL 推理，可查询 CSV/JSON/Excel/Shapefile 等文件并读写 GeoParquet"
+   ],
+   "use_cases": [
+    "需要同时进行 SPARQL 查询与空间分析、路径规划的空间网络数据管理",
+    "以 SPARQL Anything/Facade-X 或 RML 映射将异构文件转换为 RDF 的 ETL 流程",
+    "需要 OGC API Features、矢量瓦片发布与 SHACL 校验推理的知识图谱服务部署"
+   ]
+  },
+  "sha": "3ec89775f2cf",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

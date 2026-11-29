@@ -3792,5 +3792,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b2b863e009bf": {
+  "identity": {
+   "one_liner": "开源数据摄取引擎，将数据库、Kafka、S3 复制到 Apache Iceberg 或 Parquet。",
+   "review": "OLake Go 是用 Go 编写的数据复制引擎，支持从 PostgreSQL、MySQL、MongoDB、Oracle、DB2、MSSQL、Kafka 和 S3 抽取数据，写入 Apache Iceberg（支持 Glue、Hive、JDBC、REST 等目录）或 Parquet 文件。提供 Web UI（Docker Compose 部署）与 CLI 两种使用方式，CLI 包含 spec、check、discover、sync 等命令。支持全量、增量与 CDC 复制模式，Oracle 的 CDC 尚在开发中，DB2 不支持 CDC；Iceberg 表维护功能位于独立的 olake-fusion 仓库。",
+   "highlights": [
+    "支持全量、增量与 CDC 三种同步模式，PostgreSQL 使用 pgoutput、MySQL 基于 Binlog、MongoDB 基于 Oplog 实现 CDC",
+    "Iceberg 写入支持 Glue、Hive、JDBC、REST 目录（含 Nessie、Polaris、Unity、Lakekeeper、S3 Tables），并可按目标查询引擎自动选择删除文件格式（Equality/Positional Deletes、Deletion Vectors）",
+    "提供基于 Docker Compose 的 Web UI，以及 spec/check/discover/sync/clear-destination 五个 CLI 命令，可部署于 Kubernetes（Helm）、独立 Docker 或 Airflow 环境"
+   ],
+   "use_cases": [
+    "将 OLTP 数据库数据复制到 Iceberg 数据湖表，供 Athena、Trino、Spark 等查询引擎读取",
+    "从 Kafka 或 S3（含 MinIO 等兼容存储）进行有界增量同步到数据湖",
+    "基于 CDC 增量数据构建数据管道，支持 BI 与机器学习共用同一份数据"
+   ]
+  },
+  "sha": "b2b863e009bf",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f064ace31e93": {
+  "identity": {
+   "one_liner": "Windows 本地音效库管理器，WPF 单文件程序，支持拼音搜索与拖拽交付 DAW。",
+   "review": "音匣（SoundVault）是一款面向 Windows 的本地音效素材管理器，用于给硬盘上分散的音效文件建索引。它只读文件头扫描、后台生成波形，数据存于 store.json 与 index.db，不联网、不改原文件。安装包置于 Releases，构建需 .NET 10 SDK。已知限制：仅支持 Windows，单文件未签名，英文界面未完全覆盖。",
+   "highlights": [
+    "支持中文、拼音首字母、标签、同义词搜索及过滤语法（#标签、star、dur、sr 等）",
+    "提供悬停试听、波形选段播放、A-B 循环，可播放 48k/96k/32bit/多声道文件",
+    "提供全局快捷浮窗（Ctrl+Alt+S）、批量导出命名模板、重复检查与元数据编辑"
+   ],
+   "use_cases": [
+    "为大量本地音效/sfx 素材建立可搜索、可打标签的索引库",
+    "在 DAW 工作流中通过热键浮窗搜索并拖入音效文件",
+    "批量整理素材：重命名、导出、查重、编辑元数据"
+   ]
+  },
+  "sha": "f064ace31e93",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c87239b61ea5": {
+  "identity": {
+   "one_liner": "Node.js 多方言 SQL 框架：查询构建、连接池、ORM 与迁移一体",
+   "review": "SQB 是面向 Node.js 的 TypeScript 数据库框架，以方言无关的查询模型为核心，将查询构建器、连接池、装饰器 ORM 和迁移工具组织为可分层引入的 monorepo 包。查询以 JS/TS 对象编写，由适配器序列化为 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、SQLite 等方言 SQL。需 Node.js 22+，BSD 3-Clause 许可。",
+   "highlights": [
+    "以方言无关查询模型将 Select/Insert/Update/Delete 对象序列化为各数据库方言 SQL，无需驱动或网络连接",
+    "@sqb/connect 提供 @Entity/@Column/@Link 装饰器 ORM、Repository、连接池、事务与流式游标",
+    "monorepo 分层包结构：builder、connect、migrator、nestjs 模块及七个数据库适配器，适配器经统一一致性测试套件验证"
+   ],
+   "use_cases": [
+    "需在多种数据库间切换或同时支持多方言的应用",
+    "只需查询构建器生成 SQL 文本、不需连接数据库的场景",
+    "需要装饰器实体、Repository 与版本化迁移的 TypeScript 项目"
+   ]
+  },
+  "sha": "c87239b61ea5",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af89516707e4": {
+  "identity": {
+   "one_liner": "基于 PHP、MySQL 与 JavaScript 的餐厅网站应用，含点餐与订座管理",
+   "review": "该项目是一个名为 The Gallery Café 的餐厅 Web 应用，使用 PHP、MySQL、HTML、CSS 和 JavaScript 构建，通过 Composer 安装 PHPMailer 实现邮件功能。系统包含顾客、员工、管理员三种角色，分别提供点餐、订座、菜单管理、订单处理和用户管理等功能。README 未提供数据库结构说明和完整的部署文档，本地运行需自行配置 SSL 证书。",
+   "highlights": [
+    "提供三类用户角色的划分（顾客、员工、管理员），各角色具有不同的页面访问权限",
+    "实现购物车管理、在线下单、餐桌预订及菜单的分类浏览与搜索功能",
+    "包含 CSRF 令牌、HTTPS 强制跳转、会话定期再生（每 30 分钟）及基于 IP 和 User-Agent 的会话校验机制"
+   ],
+   "use_cases": [
+    "作为 PHP 全栈开发的实践项目，学习用户认证、会话管理和表单安全的实现方式",
+    "为需要在线菜单展示、点餐和餐桌预订功能的餐厅提供网站参考实现",
+    "用于研究 PHPMailer 邮件验证（如 OTP 密码重置）在 Web 应用中的集成方法"
+   ]
+  },
+  "sha": "af89516707e4",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48dda3dca6ff": {
+  "identity": {
+   "one_liner": "Rust 编写的嵌入式向量数据库库，支持零拷贝序列化与 ANN 索引",
+   "review": "VectorLite 是一个以 Rust 编写的向量索引库，定位类似 SQLite 的嵌入式使用方式。提供 ANN 索引构建与向量检索，支持零拷贝读写磁盘、WASM 目标编译，依赖项少。尚未支持并发的插入/删除/搜索，也还未支持作为 Parquet 数据集的外部索引。已发布于 crates.io 并附带文档。",
+   "highlights": [
+    "支持向量零拷贝序列化/反序列化（磁盘读写）",
+    "支持编译到 wasm32 目标，需配置 getrandom 的 wasm_js 后端",
+    "提供 ANN 索引构建，可指定树数量与叶节点大小"
+   ],
+   "use_cases": [
+    "需要嵌入到 Rust 应用中的向量检索组件",
+    "通过 WASM 在浏览器等环境中运行向量搜索",
+    "通过 cargo bench 运行内置基准测试评估索引构建"
+   ]
+  },
+  "sha": "48dda3dca6ff",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8999bf13d7d": {
+  "identity": {
+   "one_liner": "面向 Lean 4 的标准库补充库，移植其他生态概念并保持 stdlib 优先",
+   "review": "linen 是一个 Lean 4 标准库的扩展集合，将 Haskell 等生态中的概念移植为惯用 Lean 代码，并剔除标准库已有的等价物。包含可扩展效果系统、能力索引的资源管理、类型化 optics、网络协议栈、PostgreSQL/SQLite/DuckDB 数据库客户端等。全库无 partial/sorry，每个模块配有以 #guard 测试的 LinenTest 对应模块。适用对象是需要在 Lean 中进行数据库访问、HTTP 服务构建和效果式程序编写的开发者。",
+   "highlights": [
+    "包含 810 个模块、512 个编译期定理与 11701 条 #guard 指令，所有模块均有对应的 LinenTest 测试，通过 lake test 运行",
+    "Control.Monad.Effect 提供从 freer-simple 移植的可扩展效果系统，FileSystem/HTTP/PostgreSQL 效果以 Capability 值索引，在类型层面约束效果的参数",
+    "提供 TLS 1.2/1.3、HTTP/1.1 客户端、通过全部 146 项 h2spec 一致性用例的 HTTP/2 服务器，以及 SQLite3、PostgreSQL、DuckDB 的 FFI 绑定与分层客户端"
+   ],
+   "use_cases": [
+    "在 Lean 4 中编写带可扩展效果与能力约束的系统程序，如带读写权限范围的文件与 HTTP 操作",
+    "使用类型化客户端访问 PostgreSQL、SQLite、DuckDB 数据库，或通过 libpq/direct-sqlite 风格 FFI 绑定",
+    "构建 HTTP/1.1、HTTP/2 网络服务，配合 WAI 风格应用接口与 TLS/ALPN 部署"
+   ]
+  },
+  "sha": "d8999bf13d7d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

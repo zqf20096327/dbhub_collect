@@ -3169,5 +3169,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6c8eee15c18a": {
+  "identity": {
+   "one_liner": "Rust 流处理引擎，通过 YAML 配置输入/处理器/输出管道并集成 AI 推理能力",
+   "review": "ArkFlow 是一个基于 Rust 与 Tokio 异步运行时实现的流处理引擎，通过 YAML 文件定义数据流管道。输入支持 Kafka、MQTT、SQL 数据库、文件等，处理器内置 SQL、Python UDF、VRL，以及 LLM、Embedding、向量检索等 AI 组件。提供 Docker 镜像与源码构建两种运行方式，采用 Apache 2.0 许可证。部分旧组件如滑动窗口已废弃。",
+   "highlights": [
+    "输入支持 Kafka、MQTT、HTTP、文件、SQL、NATS、Pulsar、Redis、Modbus 等多种数据源，输出覆盖 Kafka、Iceberg、InfluxDB、MongoDB、Qdrant、Milvus 等",
+    "内置 LLM、Embedding、Qdrant/Milvus/pgvector 向量检索处理器，通过 OpenAI 兼容 API 调用；支持 JSON、Protobuf、Debezium CDC、Schema Registry 编解码",
+    "提供会话窗口与滚动窗口缓冲、每流 WAL 持久化（at-least-once）、可选 exactly-once 投递，并支持可选 Hub 控制面管理多个计算节点"
+   ],
+   "use_cases": [
+    "连接消息队列与数据库之间的实时数据转换与富化（如维度表 lookup、CDC 解码）",
+    "对流数据逐行调用 LLM/Embedding API，并写入 Qdrant、Milvus、pgvector 等向量库",
+    "IoT 场景下通过 MQTT/Modbus 采集数据，经窗口聚合后写入时序数据库"
+   ]
+  },
+  "sha": "6c8eee15c18a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e39fa420fd9": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的 AI 长期记忆库，含人工审核与审计日志机制。",
+   "review": "memory-eternal 是一个为 AI Agent 提供长期记忆的开源工具，知识卡片存于本地 SQLite，写入需经人工审核，状态变更记录于不可篡改审计日志。它通过标准 stdio MCP 接口（memory_recall 等 5 个工具）接入 Claude Code、Cursor 等多种宿主，语义召回默认内置、也可选 Ollama 或在线 API。云端服务端为独立私有项目，不在本仓库。",
+   "highlights": [
+    "默认先审后入：Agent 写入只进待审队列，Agent 不能批准自己的卡，状态变更由 SQLite 层强制追加审计日志",
+    "同一份 SQLite 库通过 MCP stdio 接口挂载到 Claude Code、Codex、Cursor 等 15 类宿主，提供 Web 面板与终端 TUI",
+    "内置零依赖语义召回（FTS5 + BM25，召回零模型调用），可选本地 Ollama bge-m3 或 OpenAI 兼容在线 API"
+   ],
+   "use_cases": [
+    "多会话项目中让 AI Agent 复用此前的决策与踩坑记录，减少重复解释上下文",
+    "需要人工把控记忆入库质量、保留可追溯审计记录的 Agent 工作流",
+    "本地优先、不愿依赖云端 API 的个人知识卡管理，或自建实例实现多设备同步"
+   ]
+  },
+  "sha": "8e39fa420fd9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41120ab9c6d3": {
+  "identity": {
+   "one_liner": "Go 编写的实验性单机关系型数据库，提供 MySQL 协议兼容。",
+   "review": "XMySQL Server 是用 Go 实现的单机关系型数据库，面向数据库系统研究与工程实践。它实现 MySQL 线协议与会话管理、SQL 解析与执行，以及受 InnoDB 启发的页面、索引、事务和恢复组件。README 明确声明其并非 MySQL 即插即用替代品，项目处于开发中、未做生产就绪评审，不可用于生产负载。",
+   "highlights": [
+    "提供 MySQL 兼容客户端协议，可用 MySQL 兼容客户端连接（默认绑定 127.0.0.1:3309）",
+    "实现 SQL 解析、计划生成与执行，以及受 InnoDB 启发的存储、索引、事务与恢复组件",
+    "包含兼容性测试与运维验证工具，支持通过 Maven 运行 JDBC 连接测试（需 Java 17+）"
+   ],
+   "use_cases": [
+    "数据库系统研究与学习存储引擎、协议及事务实现",
+    "配合 MySQL 兼容客户端或 JDBC 驱动做本地协议与功能验证",
+    "以 Go 语言实践数据库服务端开发与贡献"
+   ]
+  },
+  "sha": "41120ab9c6d3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15cf1905d3ff": {
+  "identity": {
+   "one_liner": "为单个 Git 仓库提供数据库支撑的智能体团队底座，可克隆安装",
+   "review": "Subfloor 安装进已有 Git 项目后，用数据库为十个预设 shell（Planner/Developer/Reviewer/Admin/Cartographer 等）提供持久身份、记忆与交接记录，再通过五个 harness 适配器（Claude Code、Codex、OpenCode、Mistral Vibe、Kimi Code）驱动执行。包含 Sprints 协调、受守卫 worktree 合并、浏览器对话与 Review GUI。仅支持 Linux（或 Linux VM），Python 3.14.x，MIT 协议。",
+   "highlights": [
+    "预置十个持久化 shell（含记忆与决策跨会话留存），提供六种配置变体",
+    "提供五个 harness 适配器，各 shell 共享同一上下文；外部 Claude/Codex 等原生命令不受影响",
+    "开发者分支在独立 worktree 中工作，非 Sprint 状态下合并需操作者点名 PR 的显式指令"
+   ],
+   "use_cases": [
+    "在单个仓库内运行多智能体编码团队并保留跨会话记忆",
+    "通过 Sprints 让 Planner 划分工作通道并由授权审查走完合并流程",
+    "需要本地浏览器 GUI 查看进行中的工作与持久记录的终端开发流程"
+   ]
+  },
+  "sha": "15cf1905d3ff",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c31e5d25f406": {
+  "identity": {
+   "one_liner": "基于终末地世界观的 AI 角色聊天项目，FastAPI 后端统一服务网页与客户端。",
+   "review": "一套《明日方舟：终末地》同人 AI 角色聊天系统，含后端、网页前端、管理后台和跨平台客户端。支持 35 名干员加管理员单聊、群聊调度、世界书检索、SSE 流式输出与图片消息。仓库不含任何真实凭据，部署需自备 MySQL、LLM 密钥及 APK 签名 keystore。",
+   "highlights": [
+    "提供单聊、多角色群聊、世界书检索、干员记忆与 AI 推荐回复功能",
+    "客户端支持自定义 API 模式，可直连任意 OpenAI 兼容端点",
+    "一套共享网页层同时产出 Electron Windows 壳和 Capacitor Android 壳"
+   ],
+   "use_cases": [
+    "部署《明日方舟：终末地》世界观的 AI 角色聊天站点",
+    "接入自有的 OpenAI 兼容模型端点运行角色对话",
+    "基于 MIT 代码二次开发同人角色聊天应用"
+   ]
+  },
+  "sha": "c31e5d25f406",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65fdb4e202f1": {
+  "identity": {
+   "one_liner": "SplitEase：本地餐厅账单分摊应用，React+FastAPI+SQLite 打包为 Windows 免安装 EXE。",
+   "review": "SplitEase 用于拆分餐厅账单：录入小票条目、指定每道菜的用餐人、添加小费和服务费，实时计算每人应付金额，账单可存为带照片和笔记的 Memory Book。面向单机使用的 Windows 用户，EXE 内置 Python 运行时和前端，无需另装依赖。限制包括：OCR 默认为 mock 模式、汇率仅作参考、不做支付与跨设备同步、构建未签名。数据存于 %LOCALAPPDATA% 下的 SQLite 文件。",
+   "highlights": [
+    "支持按条目分摊、比例或固定小费/服务费、精确到分或 0.05 澳元取整",
+    "账单数据以 SQLite 本地保存，无需注册账户，界面通过系统浏览器访问",
+    "服务仅监听 127.0.0.1 并自动选择端口，EXE 打包 Python 运行时与前端静态资源"
+   ],
+   "use_cases": [
+    "聚餐后按每道菜的实际用餐人拆分账单并计算小费",
+    "保存账单记录并附照片，作为用餐回忆浏览",
+    "需要免安装、离线运行的单机费用记录场景"
+   ]
+  },
+  "sha": "65fdb4e202f1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

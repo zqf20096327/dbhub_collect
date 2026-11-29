@@ -3600,5 +3600,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3d01471979da": {
+  "identity": {
+   "one_liner": "基于 OCI Python SDK 的甲骨文 Always Free ARM 实例自动循环抢注 Docker 脚本",
+   "review": "该脚本以 Docker 容器方式运行，自动循环调用 OCI API 申请 VM.Standard.A1.Flex 免费实例。使用前需准备 .env、OCI config、API 私钥 p.pem 和 main.tf，脚本解析后者获取分区、镜像、SSH 公钥等字段。仅支持 API 密钥登录方式，密码登录需自行改代码。通知方面 Telegram 只推送启动、成功、失败及每 100 次尝试等关键节点。",
+   "highlights": [
+    "自动解析 main.tf 配置，支持两种 Terraform 赋值语法并自动生成 hostname_label",
+    "内置退避重试与网络容错，支持 Telegram 反代地址与关键节点通知",
+    "通过 docker compose 部署，提供环境变量自定义配置目录、密钥文件及 main.tf 路径"
+   ],
+   "use_cases": [
+    "持有 Oracle Cloud 账号、希望自动循环申请 Always Free ARM 实例的用户",
+    "需要通过 Telegram 接收抢注启动/成功/失败等关键状态通知的场景",
+    "已有 main.tf 配置文件、以密钥方式认证 OCI 的部署环境"
+   ]
+  },
+  "sha": "3d01471979da",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

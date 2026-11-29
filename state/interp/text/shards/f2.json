@@ -3898,5 +3898,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ae1b9682a5fe": {
+  "identity": {
+   "one_liner": "Go 编写的多租户数据库迁移服务，一次编写迁移即可应用到所有租户模式",
+   "review": "migrator 是一个面向多租户 SaaS 的数据库迁移工具，以 Go 单二进制、30MB Docker 镜像运行，通过 GraphQL API 提供迁移执行、版本查询和租户创建。支持 PostgreSQL、MySQL、MS SQL Server 和 MongoDB，迁移来源可为本地磁盘、AWS S3 或 Azure Blob。迁移按目录分为单模式迁移、租户迁移、单模式脚本、租户脚本四类，并记录每次运行的命名版本用于审计。当前仅支持正向迁移，无撤销/回滚操作。",
+   "highlights": [
+    "租户迁移自动应用到所有租户模式，createTenant API 在一次调用中创建模式、注册租户并应用全部迁移",
+    "每次 createVersion/createTenant 生成命名版本记录，包含 SHA-256 校验和验证与数据库级并发锁",
+    "提供 GraphQL API、Prometheus 指标、健康检查和可自定义模板的 Webhook 通知"
+   ],
+   "use_cases": [
+    "采用 schema-per-tenant 或 database-per-tenant 架构的 SaaS 产品的迁移管理",
+    "需要按 (file, schema) 跟踪进度以自动补齐滞后租户迁移的多租户环境",
+    "已有迁移记录的存量系统通过 Sync 操作在不重复执行的前提下接入管理"
+   ]
+  },
+  "sha": "ae1b9682a5fe",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd48a56391e2": {
+  "identity": {
+   "one_liner": "自托管家庭物品清单应用，含 REST API 与内置 MCP 服务器",
+   "review": "Ferret 是一个在自有服务器上运行的家庭物品清单系统，用于记录房间、箱子、物品的照片、收据、说明书、保修、维护计划、库存与借出情况。通过 Docker 单容器部署并使用 SQLite 存储，支持多成员家庭角色与 PWA 离线使用；内置 REST API 和 MCP 服务器（56 个工具）供 Claude 等 MCP 客户端查询和添加条目。上传文件按 household 使用密钥加密存储，密钥文件需自行保存。",
+   "highlights": [
+    "支持 Docker 单容器部署（ghcr.io 与 Docker Hub，x86-64 与 ARM64），数据存于 SQLite，上传文件按 household 密钥静态加密，含夜间备份与恢复检查",
+    "内置 REST API 与 MCP 服务器（/mcp，56 个工具），API 密钥可设为只读和过期，删除项保留 30 天，AI 建议需人工确认",
+    "提供条码/QR 扫描、拍照添加物品、打印箱子标签、维护提醒、库存与购物清单、借出记录、保险报告等功能，PWA 可离线使用"
+   ],
+   "use_cases": [
+    "家庭或多人住户（homelab）在自有服务器上统一管理物品位置、保修、维护和库存",
+    "通过 Claude 等 MCP 客户端以自然语言查询物品位置、添加物品、更新库存或查询到期维护",
+    "生成包含物品及价值的保险报告，配合条码扫描和 QR 标签整理箱子与储物架"
+   ]
+  },
+  "sha": "cd48a56391e2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

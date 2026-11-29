@@ -38187,5 +38187,4467 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "0050a4b16e1f+2": {
+  "fn": "mikemajesty/nestjs-microservice-boilerplate-api",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    2,
+    [
+     "🚀 NestJS Microservice Boilerplate API ",
+     " Enterprise-grade, production-ready NestJS boilerplate with modern architecture patterns "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    5,
+    2,
+    4
+   ],
+   [
+    "replace",
+    5,
+    8,
+    4,
+    7,
+    [
+     "TypeScript",
+     "NestJS",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    7,
+    8
+   ],
+   [
+    "replace",
+    9,
+    11,
+    8,
+    9,
+    [
+     " Code Coverage "
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    21,
+    10,
+    13,
+    [
+     "|Statements|Branches|Functions|Lines|",
+     "|----------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------|------------------------------------------------------------------------------|",
+     "|Statements|Branches|Functions|Lines|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    38,
+    13,
+    30
+   ],
+   [
+    "replace",
+    38,
+    39,
+    30,
+    31,
+    [
+     "Infrastructure as Code README."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    31,
+    33
+   ],
+   [
+    "replace",
+    41,
+    62,
+    33,
+    34,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    70,
+    34,
+    42
+   ],
+   [
+    "replace",
+    70,
+    73,
+    42,
+    43,
+    [
+     "Architecture Diagram"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    86,
+    43,
+    56
+   ],
+   [
+    "replace",
+    86,
+    97,
+    56,
+    67,
+    [
+     "|Decision|Classical pattern says|This project does|Why|",
+     "|--------------------------|-----------------------------------------------------------|--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|",
+     "|Where \"Adapter\" lives|On the implementation class|On the contract (interface)|The class has no identity without the contract|",
+     "|Validation location|Controller / Validator layer|Use Case (via `@ValidateSchema`)|Validation is business logic; must be unit-testable|",
+     "|Service layer|Domain Service + Application Service|Unified in `UseCase`|The split adds boilerplate without benefit here|",
+     "|Value Objects|Separate classes in `value-objects/`, even without behavior|Live in `entity/{domain}-{subdomain}.ts`, extend `BaseValueObject`, **only when the value has behavior**|The Zod schema already covers validation; the base class and the `ValueObject` suffix mark the role|",
+     "|Aggregates|Separate `aggregates/` folder|The root entity **is** the aggregate|One less folder; the root entity encapsulates the cluster|",
+     "|Repository contract|Interface|Abstract class|NestJS DI needs runtime tokens|",
+     "|Interface naming|Port / Adapter|`I*Adapter` / `I*Repository` / `I{Domain}{Operation}`|Each suffix declares architectural role|",
+     "|`middlewares/` folder|Split by concern|Unified|No better name found; all wrap HTTP lifecycle|",
+     "|External libraries in Core|Never|Zod allowed (conscious exception)|Solves validation + types + mocks in one dependency|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    67,
+    70
+   ],
+   [
+    "replace",
+    100,
+    101,
+    70,
+    71,
+    [
+     "Every decision above follows the Pragmatic Principle, described in the next section. If a decision cannot be justified by it, it does not belong in this project."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    107,
+    71,
+    77
+   ],
+   [
+    "replace",
+    107,
+    108,
+    77,
+    78,
+    [
+     "- The **conditions for revisiting** a decision are in When Exceptions Become the Rule."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    110,
+    78,
+    80
+   ],
+   [
+    "delete",
+    110,
+    112,
+    80,
+    80
+   ],
+   [
+    "equal",
+    112,
+    127,
+    80,
+    95
+   ],
+   [
+    "replace",
+    127,
+    135,
+    95,
+    103,
+    [
+     "|Decision|Common case (optimized)|Rare case (explicit exception)|",
+     "|--------------------------|----------------------------------------------------|------------------------------------------------------------------|",
+     "|Validation|Business rules inside Use Case via `@ValidateSchema`|Transport format (query, sort, pagination) validated in Controller|",
+     "|Entities|Single root entity per domain|Sub-entities and Value Objects in `{domain}-{subdomain}.ts`|",
+     "|Value Objects|Field validated by the Zod schema + `InferSchema`|`BaseValueObject` when the value has behavior of its own|",
+     "|`any`|Never used|`eslint-disable` with justification comment|",
+     "|External libraries in Core|Avoided|Zod is a conscious exception (see below)|",
+     "|Domain Services|Logic in Entity or Use Case|— (not needed in this architecture)|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    142,
+    103,
+    110
+   ],
+   [
+    "replace",
+    142,
+    150,
+    110,
+    118,
+    [
+     "|Signal|Suggested threshold|Action|",
+     "|---------------------------------------------------|-------------------|----------------------------------------------------|",
+     "|Use Cases validating transport in Controller|> 20% of Use Cases|Revisit whether validation should leave the Use Case|",
+     "|Sub-entities with their own repository|> 10% of domains|Introduce a Unit of Work pattern|",
+     "|`any` with `eslint-disable`|> 5 occurrences|Revisit typing or create a wrapper|",
+     "|`I*Adapter` interfaces with a single implementation|> 6 months|Evaluate whether the contract is premature|",
+     "|External libraries in Core|> 1 (currently Zod)|Require an ADR for each addition|",
+     "|Same helper function around a schema field|> 2 Use Cases|Move the behavior into a Value Object|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    152,
+    118,
+    120
+   ],
+   [
+    "delete",
+    152,
+    154,
+    120,
+    120
+   ],
+   [
+    "equal",
+    154,
+    175,
+    120,
+    141
+   ],
+   [
+    "replace",
+    175,
+    176,
+    141,
+    142,
+    [
+     "Onion Architecture was proposed by Jeffrey Palermo in 2008. The Domain Model sits at the center, surrounded by the **Application Core**, and infrastructure lives on the outer edge. All coupling points toward the center."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    185,
+    142,
+    151
+   ],
+   [
+    "replace",
+    185,
+    186,
+    151,
+    152,
+    [
+     "- **No Domain Services and Application Services layers inside the core.** Palermo's core has both around the Domain Model. We unify them in the `UseCase` (see Service Layer Comparison), for the same reason we do it for DDD: the boundary between them is blurry and does not change the code."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    228,
+    152,
+    194
+   ],
+   [
+    "replace",
+    228,
+    245,
+    194,
+    195,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    269,
+    195,
+    219
+   ],
+   [
+    "replace",
+    269,
+    279,
+    219,
+    220,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    287,
+    220,
+    228
+   ],
+   [
+    "replace",
+    287,
+    297,
+    228,
+    229,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    307,
+    229,
+    239
+   ],
+   [
+    "replace",
+    307,
+    314,
+    239,
+    246,
+    [
+     "|Aspect|Classical Hexagonal|This Project|",
+     "|------------------------------|---------------------------------------------|------------------------------------------------------|",
+     "|Where the name \"Adapter\" lives|On the concrete class|On the contract (interface)|",
+     "|What \"Adapter\" describes|The class that adapts|The point of adaptation|",
+     "|Implementation naming|`PostgresUserRepository`, `RedisCacheService`|`HttpService`, `RedisService` (technology-descriptive)|",
+     "|Signal to new developers|\"This class is an adapter\"|\"This interface is a plug point\"|",
+     "|Consistency with DDD|Port/Adapter split|Adapter = infra plug; Repository = domain contract|"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    315,
+    246,
+    247
+   ],
+   [
+    "replace",
+    315,
+    318,
+    247,
+    248,
+    [
+     "**Important:** This rescope applies **only to infrastructure contracts** (`I*Adapter`). Domain contracts (`I*Repository`) and application contracts (`I*Usecase`) follow their own naming semantics. See Interface Naming Taxonomy for the full rule."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    342,
+    248,
+    272
+   ],
+   [
+    "replace",
+    342,
+    346,
+    272,
+    273,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    367,
+    273,
+    294
+   ],
+   [
+    "replace",
+    367,
+    370,
+    294,
+    295,
+    [
+     "**The rule that makes this falsifiable:** see Interface Naming Taxonomy. If a contract does not fit one of the three categories, it does not get a suffix from this taxonomy."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    379,
+    295,
+    304
+   ],
+   [
+    "replace",
+    379,
+    385,
+    304,
+    305,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    395,
+    305,
+    315
+   ],
+   [
+    "replace",
+    395,
+    411,
+    315,
+    316,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    411,
+    421,
+    316,
+    326
+   ],
+   [
+    "delete",
+    421,
+    423,
+    326,
+    326
+   ],
+   [
+    "equal",
+    423,
+    452,
+    326,
+    355
+   ],
+   [
+    "delete",
+    452,
+    454,
+    355,
+    355
+   ],
+   [
+    "equal",
+    454,
+    482,
+    355,
+    383
+   ],
+   [
+    "replace",
+    482,
+    489,
+    383,
+    384,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    489,
+    499,
+    384,
+    394
+   ],
+   [
+    "replace",
+    499,
+    511,
+    394,
+    395,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    511,
+    524,
+    395,
+    408
+   ],
+   [
+    "replace",
+    524,
+    525,
+    408,
+    409,
+    [
+     "> 📖 **Full implementation and behavior:** Validate Schema Guide"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    530,
+    409,
+    414
+   ],
+   [
+    "replace",
+    530,
+    531,
+    414,
+    415,
+    [
+     " When you test a Use Case, you should test the complete behavior — including validation. It is **unacceptable** to assume the input is valid in a unit test. If validation lives in the Controller, you are forced to write end-to-end tests just to cover validation scenarios — which is slower, more fragile, and tests the wrong layer."
+    ]
+   ],
+   [
+    "equal",
+    531,
+    536,
+    415,
+    420
+   ],
+   [
+    "replace",
+    536,
+    540,
+    420,
+    421,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    540,
+    544,
+    421,
+    425
+   ],
+   [
+    "replace",
+    544,
+    545,
+    425,
+    426,
+    [
+     " A Use Case is a complete unit of business logic. If `CatCreateUsecase` requires a valid breed, that validation **is part of the use case** — not something external to it."
+    ]
+   ],
+   [
+    "equal",
+    545,
+    548,
+    426,
+    429
+   ],
+   [
+    "replace",
+    548,
+    549,
+    429,
+    430,
+    [
+     " Looking at a Use Case, you immediately see what inputs it expects and how they're validated. No need to hunt through multiple layers."
+    ]
+   ],
+   [
+    "equal",
+    549,
+    552,
+    430,
+    433
+   ],
+   [
+    "replace",
+    552,
+    553,
+    433,
+    434,
+    [
+     " If multiple controllers call the same Use Case, validations are automatically applied. No risk of one controller forgetting to validate."
+    ]
+   ],
+   [
+    "equal",
+    553,
+    558,
+    434,
+    439
+   ],
+   [
+    "replace",
+    558,
+    562,
+    439,
+    443,
+    [
+     "|Validation type|Layer|Mechanism|Why|",
+     "|--------------------------------------------------------------|----------|---------------------------|-----------------------------------------|",
+     "|**Business rule** (email format, age > 0, breed enum)|Use Case|`@ValidateSchema` decorator|Part of the domain; must be unit-testable|",
+     "|**Transport format** (query params, sort, pagination, headers)|Controller|Zod `parse` inline|HTTP contract; not business logic|"
+    ]
+   ],
+   [
+    "equal",
+    562,
+    569,
+    443,
+    450
+   ],
+   [
+    "replace",
+    569,
+    580,
+    450,
+    451,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    580,
+    586,
+    451,
+    457
+   ],
+   [
+    "replace",
+    586,
+    591,
+    457,
+    462,
+    [
+     "|Approach|Validation Location|Pros|Cons|",
+     "|---------------------|-------------------------------|------------------------------------|------------------------------------------|",
+     "|**Traditional Clean**|Controller/Validator layer|Thin use cases|Validation can be bypassed, harder to test|",
+     "|**DDD**|Domain entities (Value Objects)|Rich domain model|Complex, verbose|",
+     "|**Our Approach**|Inside Use Case (via decorator)|Complete testability, self-contained|See trade-offs below|"
+    ]
+   ],
+   [
+    "equal",
+    591,
+    602,
+    462,
+    473
+   ],
+   [
+    "replace",
+    602,
+    611,
+    473,
+    474,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    611,
+    614,
+    474,
+    477
+   ],
+   [
+    "delete",
+    614,
+    616,
+    477,
+    477
+   ],
+   [
+    "equal",
+    616,
+    623,
+    477,
+    484
+   ],
+   [
+    "replace",
+    623,
+    628,
+    484,
+    489,
+    [
+     "|Category|Naming Pattern|Example|What it represents|",
+     "|------------------------------|----------------------------------------------|------------------------------------------------|-----------------------------------------------------------------------|",
+     "|**Infrastructure (pluggable)**|`I{Concept}Adapter`|`IHttpAdapter`, `ICacheAdapter`, `IQueueAdapter`|A point of adaptation — multiple technology implementations can plug in|",
+     "|**Domain persistence**|`I{Domain}Repository`|`IUserRepository`, `ICatRepository`|A DDD Repository — the domain's contract for data access|",
+     "|**Application operation**|`I{Domain}{Operation}` (implements `IUsecase`)|`ICatCreate`, `IUserUpdate`, `IOrderCancel`|A use case contract — a single business operation|"
+    ]
+   ],
+   [
+    "equal",
+    628,
+    637,
+    489,
+    498
+   ],
+   [
+    "replace",
+    637,
+    650,
+    498,
+    499,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    650,
+    675,
+    499,
+    524
+   ],
+   [
+    "replace",
+    675,
+    681,
+    524,
+    525,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    681,
+    687,
+    525,
+    531
+   ],
+   [
+    "replace",
+    687,
+    696,
+    531,
+    540,
+    [
+     "|Contract|Suffix|Why|",
+     "|-----------------|------------|---------------------------------------------|",
+     "|`IHttpAdapter`|`Adapter`|Infra pluggable (HTTP client)|",
+     "|`ICacheAdapter`|`Adapter`|Infra pluggable (cache backend)|",
+     "|`IUserRepository`|`Repository`|Domain persistence contract|",
+     "|`ICatRepository`|`Repository`|Domain persistence contract|",
+     "|`ICatCreate`|(none)|Application operation (implements `IUsecase`)|",
+     "|`IUserUpdate`|(none)|Application operation (implements `IUsecase`)|",
+     "|`IUsecase`|(none)|Generic application operation contract|"
+    ]
+   ],
+   [
+    "equal",
+    696,
+    698,
+    540,
+    542
+   ],
+   [
+    "delete",
+    698,
+    700,
+    542,
+    542
+   ],
+   [
+    "equal",
+    700,
+    709,
+    542,
+    551
+   ],
+   [
+    "replace",
+    709,
+    714,
+    551,
+    556,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|---------------------------|---------------------------------------------------------|",
+     "|Entity with only properties|Entity with properties **and** behavior|",
+     "|Business logic in Use Cases|Business logic **in the Entity** when it relates to state|",
+     "|Calculations outside entity|Calculations as entity methods|"
+    ]
+   ],
+   [
+    "equal",
+    714,
+    717,
+    556,
+    559
+   ],
+   [
+    "replace",
+    717,
+    720,
+    559,
+    560,
+    [
+     "📖 **See detailed examples:** Entity Guide — includes Rich Entity vs Anemic Entity comparison"
+    ]
+   ],
+   [
+    "equal",
+    720,
+    725,
+    560,
+    565
+   ],
+   [
+    "replace",
+    725,
+    730,
+    565,
+    570,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|--------------------------------------------|---------------------------------------------|",
+     "|Value Object that only validates a field|Zod schema in the entity + `InferSchema`|",
+     "|Value Object to reuse a validation|Reuse the schema (`EntitySchema.shape.field`)|",
+     "|Helper functions around a field in use cases|Value Object with that behavior as methods|"
+    ]
+   ],
+   [
+    "equal",
+    730,
+    733,
+    570,
+    573
+   ],
+   [
+    "replace",
+    733,
+    736,
+    573,
+    574,
+    [
+     "📖 **See the full criterion:** Value Object Guide"
+    ]
+   ],
+   [
+    "equal",
+    736,
+    741,
+    574,
+    579
+   ],
+   [
+    "replace",
+    741,
+    746,
+    579,
+    584,
+    [
+     "|Class|Base class|Class suffix|Calls `ensureID()`?|Has `id`?|",
+     "|----------------------------------------|----------------------------------|-------------|---------------------|---------|",
+     "|Root entity (`{domain}.ts`)|`BaseEntity` ✅ **Mandatory**|`Entity`|✅ **Mandatory**|✅ Yes|",
+     "|Sub-entity (`{domain}-{subdomain}.ts`)|`BaseEntity` ⚠️ Optional|`Entity`|✅ Yes|✅ Yes|",
+     "|Value Object (`{domain}-{subdomain}.ts`)|`BaseValueObject` ✅ **Mandatory**|`ValueObject`|❌ No (not available)|❌ No|"
+    ]
+   ],
+   [
+    "equal",
+    746,
+    751,
+    584,
+    589
+   ],
+   [
+    "replace",
+    751,
+    823,
+    589,
+    590,
+    [
+     "…（72 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    823,
+    864,
+    590,
+    631
+   ],
+   [
+    "replace",
+    864,
+    867,
+    631,
+    632,
+    [
+     "📖 **See detailed examples:** Entity Guide — includes full entity implementation and `BaseEntity` utilities"
+    ]
+   ],
+   [
+    "equal",
+    867,
+    880,
+    632,
+    645
+   ],
+   [
+    "replace",
+    880,
+    887,
+    645,
+    652,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|----------------------------------------------------------|------------------------------------------------------------|",
+     "|`import { Controller } from '@nestjs/common'`|No framework imports|",
+     "|`import { UserRepository } from 'modules/user/repository'`|`import { IUserRepository } from 'core/user/repository'`|",
+     "|`import { HttpService } from 'infra/http'`|`import { IHttpAdapter } from 'infra/http'` (interface only)|",
+     "|Direct database calls (TypeORM, Mongoose)|Repository interface methods|",
+     "|`new RedisService()`|Receive `ICacheAdapter` via constructor|"
+    ]
+   ],
+   [
+    "equal",
+    887,
+    894,
+    652,
+    659
+   ],
+   [
+    "replace",
+    894,
+    904,
+    659,
+    660,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    904,
+    913,
+    660,
+    669
+   ],
+   [
+    "delete",
+    913,
+    915,
+    669,
+    669
+   ],
+   [
+    "equal",
+    915,
+    919,
+    669,
+    673
+   ],
+   [
+    "replace",
+    919,
+    923,
+    673,
+    677,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|------------------------------------|--------------------------------------------------------|",
+     "|`class MyUseCase { }`|`class MyUseCase implements IUsecase { }`|",
+     "|`export class CreateUserUseCase { }`|`export class CreateUserUseCase implements IUsecase { }`|"
+    ]
+   ],
+   [
+    "equal",
+    923,
+    928,
+    677,
+    682
+   ],
+   [
+    "replace",
+    928,
+    944,
+    682,
+    683,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    944,
+    953,
+    683,
+    692
+   ],
+   [
+    "replace",
+    953,
+    956,
+    692,
+    693,
+    [
+     "📖 **See detailed patterns:** Use Case Guide — includes architecture diagrams and testing patterns"
+    ]
+   ],
+   [
+    "equal",
+    956,
+    961,
+    693,
+    698
+   ],
+   [
+    "replace",
+    961,
+    965,
+    698,
+    702,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|----------------------------------------------|---------------------------------------|",
+     "|Declaring `create()`, `findById()`, `update()`|Already inherited from `IRepository<T>`|",
+     "|Duplicating generic query methods|Only add **domain-specific** queries|"
+    ]
+   ],
+   [
+    "equal",
+    965,
+    970,
+    702,
+    707
+   ],
+   [
+    "replace",
+    970,
+    978,
+    707,
+    708,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    978,
+    980,
+    708,
+    710
+   ],
+   [
+    "replace",
+    980,
+    983,
+    710,
+    711,
+    [
+     "📖 **See full method list:** Repository Guide — includes `IRepository<T>` generic methods and examples"
+    ]
+   ],
+   [
+    "equal",
+    983,
+    991,
+    711,
+    719
+   ],
+   [
+    "replace",
+    991,
+    997,
+    719,
+    725,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|--------------------------|--------------------------|",
+     "|Calculations in controller|Move to Use Case or Entity|",
+     "|Conditional business rules|Move to Use Case|",
+     "|Data manipulation|Move to Use Case|",
+     "|Multiple repository calls|Move to Use Case|"
+    ]
+   ],
+   [
+    "equal",
+    997,
+    1006,
+    725,
+    734
+   ],
+   [
+    "replace",
+    1006,
+    1030,
+    734,
+    735,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1030,
+    1032,
+    735,
+    737
+   ],
+   [
+    "replace",
+    1032,
+    1035,
+    737,
+    738,
+    [
+     "📖 **See detailed patterns:** Controller Guide and Adapter Guide — includes examples and best practices"
+    ]
+   ],
+   [
+    "equal",
+    1035,
+    1040,
+    738,
+    743
+   ],
+   [
+    "replace",
+    1040,
+    1047,
+    743,
+    750,
+    [
+     "|❌ Avoid in Core|✅ Prefer|",
+     "|--------------------------------------|----------------------------------------|",
+     "|`import axios from 'axios'`|Use `IHttpAdapter` interface|",
+     "|`import { Repository } from 'typeorm'`|Use `IRepository<T>` interface|",
+     "|`import moment from 'moment'`|Use `utils/date` or native Date|",
+     "|`import _ from 'lodash'`|Use `utils/collection` or native methods|",
+     "|`import Redis from 'ioredis'`|Use `ICacheAdapter` interface|"
+    ]
+   ],
+   [
+    "equal",
+    1047,
+    1060,
+    750,
+    763
+   ],
+   [
+    "replace",
+    1060,
+    1079,
+    763,
+    764,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1079,
+    1093,
+    764,
+    778
+   ],
+   [
+    "replace",
+    1093,
+    1118,
+    778,
+    779,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1118,
+    1140,
+    779,
+    801
+   ],
+   [
+    "replace",
+    1140,
+    1143,
+    801,
+    804,
+    [
+     "|Library|Where|Why it is allowed|",
+     "|-------|------------------------|---------------------------------------------------------------------------------------------------------------------|",
+     "|**Zod**|`core/` (schemas, types)|Generates validation, types (`z.infer`), and mocks from a single schema. Mature, widely adopted, actively maintained.|"
+    ]
+   ],
+   [
+    "equal",
+    1143,
+    1151,
+    804,
+    812
+   ],
+   [
+    "delete",
+    1151,
+    1153,
+    812,
+    812
+   ],
+   [
+    "equal",
+    1153,
+    1164,
+    812,
+    823
+   ],
+   [
+    "replace",
+    1164,
+    1176,
+    823,
+    824,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1176,
+    1186,
+    824,
+    834
+   ],
+   [
+    "replace",
+    1186,
+    1199,
+    834,
+    835,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1199,
+    1201,
+    835,
+    837
+   ],
+   [
+    "replace",
+    1201,
+    1202,
+    837,
+    838,
+    [
+     "📖 **See detailed patterns:** Entity Guide — includes schema composition examples"
+    ]
+   ],
+   [
+    "equal",
+    1202,
+    1207,
+    838,
+    843
+   ],
+   [
+    "replace",
+    1207,
+    1214,
+    843,
+    850,
+    [
+     "|❌ Avoid|✅ Use|",
+     "|------------------|------------------|",
+     "|`CreateUserDTO`|`UserCreateInput`|",
+     "|`UserResponseDTO`|`UserCreateOutput`|",
+     "|`UserViewModel`|`UserOutput`|",
+     "|`GetUserRequest`|`UserGetInput`|",
+     "|`UserListResponse`|`UserListOutput`|"
+    ]
+   ],
+   [
+    "equal",
+    1214,
+    1221,
+    850,
+    857
+   ],
+   [
+    "replace",
+    1221,
+    1227,
+    857,
+    858,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1227,
+    1228,
+    858,
+    859
+   ],
+   [
+    "delete",
+    1228,
+    1230,
+    859,
+    859
+   ],
+   [
+    "equal",
+    1230,
+    1235,
+    859,
+    864
+   ],
+   [
+    "replace",
+    1235,
+    1240,
+    864,
+    869,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|-----------------------------------|-------------------------------------------|",
+     "|`function process(data: any)`|`function process(data: UserEntity)`|",
+     "|`const result: any = await fetch()`|`const result: ApiResponse = await fetch()`|",
+     "|`items.map((item: any) => ...)`|`items.map((item: OrderItem) => ...)`|"
+    ]
+   ],
+   [
+    "equal",
+    1240,
+    1252,
+    869,
+    881
+   ],
+   [
+    "replace",
+    1252,
+    1263,
+    881,
+    882,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1263,
+    1273,
+    882,
+    892
+   ],
+   [
+    "replace",
+    1273,
+    1284,
+    892,
+    893,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1284,
+    1293,
+    893,
+    902
+   ],
+   [
+    "delete",
+    1293,
+    1295,
+    902,
+    902
+   ],
+   [
+    "equal",
+    1295,
+    1299,
+    902,
+    906
+   ],
+   [
+    "replace",
+    1299,
+    1304,
+    906,
+    911,
+    [
+     "|❌ Avoid|✅ Prefer|",
+     "|-----------------------|-----------------------------------------------|",
+     "|`async getUser()`|`async getUser(): Promise<UserEntity>`|",
+     "|`const sum = (a, b) =>`|`const sum = (a: number, b: number): number =>`|",
+     "|`execute(input)`|`execute(input: CreateInput): Promise<void>`|"
+    ]
+   ],
+   [
+    "equal",
+    1304,
+    1309,
+    911,
+    916
+   ],
+   [
+    "replace",
+    1309,
+    1329,
+    916,
+    917,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1329,
+    1340,
+    917,
+    928
+   ],
+   [
+    "replace",
+    1340,
+    1349,
+    928,
+    935,
+    [
+     "|Scenario|Return Type|",
+     "|---------------------------------|-----------------------------------|",
+     "|Async operation that returns data|`Promise<EntityType>`|",
+     "|Async operation with no return|`Promise<void>`|",
+     "|Sync function returning value|`string`, `number`, `boolean`, etc.|",
+     "|Function returning nothing|`void`|",
+     "|Function that may return null|`Promise<Entity \\|null>`|"
+    ]
+   ],
+   [
+    "equal",
+    1349,
+    1356,
+    935,
+    942
+   ],
+   [
+    "replace",
+    1356,
+    1361,
+    942,
+    947,
+    [
+     "|Type|File pattern|Class pattern|Base class|Calls `ensureID()`?|Has `id`?|",
+     "|--------------------------------|-------------------------|--------------------------------|-----------------|-------------------|---------|",
+     "|**Root Entity** (Aggregate Root)|`{domain}.ts`|`{Domain}Entity`|`BaseEntity`|Yes|Yes|",
+     "|**Sub-entity**|`{domain}-{subdomain}.ts`|`{Domain}{Subdomain}Entity`|`BaseEntity`|Yes|Yes|",
+     "|**Value Object**|`{domain}-{subdomain}.ts`|`{Domain}{Subdomain}ValueObject`|`BaseValueObject`|No|No|"
+    ]
+   ],
+   [
+    "equal",
+    1361,
+    1408,
+    947,
+    994
+   ],
+   [
+    "replace",
+    1408,
+    1412,
+    994,
+    995,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1412,
+    1425,
+    995,
+    1008
+   ],
+   [
+    "replace",
+    1425,
+    1428,
+    1008,
+    1011,
+    [
+     " - Where to put the file → `entity/`",
+     " - How to name it → `{domain}.ts` for the Root Entity and `{domain}-{subdomain}.ts` for Sub-entities and Value Objects.",
+     " - How identity works → Root Entities and Sub-entities extend `BaseEntity`, have an `id`, and call `ensureID()`. Value Objects extend `BaseValueObject` and have no `id`."
+    ]
+   ],
+   [
+    "equal",
+    1428,
+    1434,
+    1011,
+    1017
+   ],
+   [
+    "delete",
+    1434,
+    1436,
+    1017,
+    1017
+   ],
+   [
+    "equal",
+    1436,
+    1447,
+    1017,
+    1028
+   ],
+   [
+    "replace",
+    1447,
+    1455,
+    1028,
+    1036,
+    [
+     "|Layer|Can Access|Cannot Access|",
+     "|-----------------------|-------------------------------|----------------------------------------|",
+     "|**Core (Entities)**|Nothing|Everything else|",
+     "|**Core (Use Cases)**|Entities, Repository Interfaces|Modules, Infra, Libs|",
+     "|**Core (Repositories)**|Entities|Everything else (it's just an interface)|",
+     "|**Modules**|Core (all), Infra, Libs|—|",
+     "|**Infra**|Core Interfaces|Core Use Cases, Modules|",
+     "|**Libs**|Nothing from src/|—|"
+    ]
+   ],
+   [
+    "equal",
+    1455,
+    1462,
+    1036,
+    1043
+   ],
+   [
+    "replace",
+    1462,
+    1476,
+    1043,
+    1044,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1476,
+    1486,
+    1044,
+    1054
+   ],
+   [
+    "replace",
+    1486,
+    1499,
+    1054,
+    1055,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1499,
+    1502,
+    1055,
+    1058
+   ],
+   [
+    "delete",
+    1502,
+    1504,
+    1058,
+    1058
+   ],
+   [
+    "equal",
+    1504,
+    1511,
+    1058,
+    1065
+   ],
+   [
+    "replace",
+    1511,
+    1545,
+    1065,
+    1066,
+    [
+     "…（34 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1545,
+    1549,
+    1066,
+    1070
+   ],
+   [
+    "replace",
+    1549,
+    1558,
+    1070,
+    1077,
+    [
+     "|Folder|Responsibility|Can Import From|",
+     "|----------|--------------------------------------------------------------|--------------------------|",
+     "|`core/`|Pure business logic, entities, use cases, repository contracts|Only itself|",
+     "|`modules/`|NestJS controllers, dependency injection, route handling|`core/`, `infra/`, `libs/`|",
+     "|`infra/`|External services, databases, cache, HTTP clients|`core/` (interfaces only)|",
+     "|`libs/`|Reusable libraries, framework-agnostic utilities|Nothing from `src/`|",
+     "|`utils/`|Helper functions, decorators, entity utilities, validators|Anything|"
+    ]
+   ],
+   [
+    "equal",
+    1558,
+    1573,
+    1077,
+    1092
+   ],
+   [
+    "replace",
+    1573,
+    1578,
+    1092,
+    1093,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1578,
+    1604,
+    1093,
+    1119
+   ],
+   [
+    "replace",
+    1604,
+    1609,
+    1119,
+    1120,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1609,
+    1615,
+    1120,
+    1126
+   ],
+   [
+    "delete",
+    1615,
+    1617,
+    1126,
+    1126
+   ],
+   [
+    "equal",
+    1617,
+    1621,
+    1126,
+    1130
+   ],
+   [
+    "replace",
+    1621,
+    1622,
+    1130,
+    1131,
+    [
+     "User Flow Diagram"
+    ]
+   ],
+   [
+    "equal",
+    1622,
+    1632,
+    1131,
+    1141
+   ],
+   [
+    "delete",
+    1632,
+    1634,
+    1141,
+    1141
+   ],
+   [
+    "equal",
+    1634,
+    1638,
+    1141,
+    1145
+   ],
+   [
+    "replace",
+    1638,
+    1639,
+    1145,
+    1146,
+    [
+     "### 📂 Core"
+    ]
+   ],
+   [
+    "equal",
+    1639,
+    1642,
+    1146,
+    1149
+   ],
+   [
+    "replace",
+    1642,
+    1648,
+    1149,
+    1155,
+    [
+     "|Guide|Description|",
+     "|---------------------------------------|-----------------------------------|",
+     "|Entity|Domain entities with Zod validation|",
+     "|Use Case|Business rules and operations|",
+     "|Repository|Repository interface patterns|",
+     "|Test|Testing use cases|"
+    ]
+   ],
+   [
+    "equal",
+    1648,
+    1649,
+    1155,
+    1156
+   ],
+   [
+    "replace",
+    1649,
+    1650,
+    1156,
+    1157,
+    [
+     "### 📂 Modules"
+    ]
+   ],
+   [
+    "equal",
+    1650,
+    1653,
+    1157,
+    1160
+   ],
+   [
+    "replace",
+    1653,
+    1661,
+    1160,
+    1168,
+    [
+     "|Guide|Description|",
+     "|------------------------------------------|--------------------------|",
+     "|Module|NestJS module structure|",
+     "|Controller|HTTP endpoints|",
+     "|Adapter|Use case adapters|",
+     "|Repository|Repository implementations|",
+     "|Test|Module testing|",
+     "|Health|Probes, metrics, dashboard|"
+    ]
+   ],
+   [
+    "equal",
+    1661,
+    1662,
+    1168,
+    1169
+   ],
+   [
+    "replace",
+    1662,
+    1663,
+    1169,
+    1170,
+    [
+     "### 📂 Infrastructure"
+    ]
+   ],
+   [
+    "equal",
+    1663,
+    1666,
+    1170,
+    1173
+   ],
+   [
+    "replace",
+    1666,
+    1675,
+    1173,
+    1182,
+    [
+     "|Guide|Description|",
+     "|----------------------------------------|--------------------------------|",
+     "|Database|PostgreSQL and MongoDB setup|",
+     "|Cache|Redis and in-memory caching|",
+     "|HTTP|HTTP client with circuit breaker|",
+     "|Logger|Pino logging configuration|",
+     "|Secrets|Environment variables|",
+     "|Repository|Base repository patterns|",
+     "|Email|Email sending with templates|"
+    ]
+   ],
+   [
+    "equal",
+    1675,
+    1676,
+    1182,
+    1183
+   ],
+   [
+    "replace",
+    1676,
+    1677,
+    1183,
+    1184,
+    [
+     "### 📂 Libraries"
+    ]
+   ],
+   [
+    "equal",
+    1677,
+    1680,
+    1184,
+    1187
+   ],
+   [
+    "replace",
+    1680,
+    1685,
+    1187,
+    1192,
+    [
+     "|Guide|Description|",
+     "|-----------------------------|--------------------|",
+     "|Token|JWT management|",
+     "|Event|Event emitter system|",
+     "|i18n|Internationalization|"
+    ]
+   ],
+   [
+    "equal",
+    1685,
+    1686,
+    1192,
+    1193
+   ],
+   [
+    "replace",
+    1686,
+    1687,
+    1193,
+    1194,
+    [
+     "### 📂 Decorators"
+    ]
+   ],
+   [
+    "equal",
+    1687,
+    1690,
+    1194,
+    1197
+   ],
+   [
+    "replace",
+    1690,
+    1703,
+    1197,
+    1210,
+    [
+     "|Guide|Description|",
+     "|---------------------------------------------------------------------------|----------------------------------------------------|",
+     "|Decorator index|Source-to-guide inventory for all current decorators|",
+     "|Permission|Route permission metadata|",
+     "|Public|Public authentication metadata|",
+     "|Request Timeout|Per-route HTTP timeout|",
+     "|Validate Schema|Zod input validation|",
+     "|With Error Context|Error context enrichment|",
+     "|Normalize Mongo Filter|Mongo filter normalization|",
+     "|Transform Mongoose Search|Mongoose search conversion|",
+     "|Normalize TypeORM Filter|TypeORM soft-delete filter|",
+     "|Transform TypeORM Search|TypeORM search conversion|",
+     "|Transform Sort|Repository sort validation|"
+    ]
+   ],
+   [
+    "equal",
+    1703,
+    1704,
+    1210,
+    1211
+   ],
+   [
+    "replace",
+    1704,
+    1705,
+    1211,
+    1212,
+    [
+     "### 📂 Middlewares"
+    ]
+   ],
+   [
+    "equal",
+    1705,
+    1708,
+    1212,
+    1215
+   ],
+   [
+    "replace",
+    1708,
+    1715,
+    1215,
+    1222,
+    [
+     "|Guide|Description|",
+     "|-------------------------------------------------------------------|------------------------|",
+     "|Authentication|JWT authentication|",
+     "|Authorization|Role-based access|",
+     "|HTTP Logger|Request/response logging|",
+     "|Tracing|Distributed tracing|",
+     "|Exception Handler|Error handling|"
+    ]
+   ],
+   [
+    "equal",
+    1715,
+    1716,
+    1222,
+    1223
+   ],
+   [
+    "replace",
+    1716,
+    1717,
+    1223,
+    1224,
+    [
+     "### 📂 Tests"
+    ]
+   ],
+   [
+    "equal",
+    1717,
+    1720,
+    1224,
+    1227
+   ],
+   [
+    "replace",
+    1720,
+    1725,
+    1227,
+    1232,
+    [
+     "|Guide|Description|",
+     "|----------------------------------------|--------------------|",
+     "|Mock|Mock data generation|",
+     "|Containers|Testcontainers setup|",
+     "|Util|Test utilities|"
+    ]
+   ],
+   [
+    "equal",
+    1725,
+    1726,
+    1232,
+    1233
+   ],
+   [
+    "replace",
+    1726,
+    1727,
+    1233,
+    1234,
+    [
+     "### 📂 Setup"
+    ]
+   ],
+   [
+    "equal",
+    1727,
+    1730,
+    1234,
+    1237
+   ],
+   [
+    "replace",
+    1730,
+    1736,
+    1237,
+    1243,
+    [
+     "|Guide|Description|",
+     "|------------------------------------------|---------------------|",
+     "|Environment|Environment variables|",
+     "|Docker|Docker configuration|",
+     "|Husky|Git hooks|",
+     "|Package|NPM scripts|"
+    ]
+   ],
+   [
+    "equal",
+    1736,
+    1737,
+    1243,
+    1244
+   ],
+   [
+    "replace",
+    1737,
+    1738,
+    1244,
+    1245,
+    [
+     "### 📂 Deploy"
+    ]
+   ],
+   [
+    "equal",
+    1738,
+    1741,
+    1245,
+    1248
+   ],
+   [
+    "replace",
+    1741,
+    1745,
+    1248,
+    1252,
+    [
+     "|Guide|Description|",
+     "|---------------------------------|-------------------------|",
+     "|Readme|Complete deployment guide|",
+     "|Action|GitHub Actions workflows|"
+    ]
+   ],
+   [
+    "equal",
+    1745,
+    1746,
+    1252,
+    1253
+   ],
+   [
+    "replace",
+    1746,
+    1747,
+    1253,
+    1254,
+    [
+     "### 📂 Utils"
+    ]
+   ],
+   [
+    "equal",
+    1747,
+    1750,
+    1254,
+    1257
+   ],
+   [
+    "replace",
+    1750,
+    1763,
+    1257,
+    1268,
+    [
+     "|Guide|Description|",
+     "|--------------------------------------------|-------------------------|",
+     "|Pagination|Pagination utilities|",
+     "|Exception|Exception handling|",
+     "|Crypto|Encryption utilities|",
+     "|Date|Date manipulation|",
+     "|Validator|Validation helpers|",
+     "|Collection|Array utilities|",
+     "|Search|Search utilities|",
+     "|Entity|BaseEntity utilities|",
+     "|Value Object|BaseValueObject utilities|"
+    ]
+   ],
+   [
+    "equal",
+    1763,
+    1799,
+    1268,
+    1304
+   ],
+   [
+    "delete",
+    1799,
+    1801,
+    1304,
+    1304
+   ],
+   [
+    "equal",
+    1801,
+    1803,
+    1304,
+    1306
+   ],
+   [
+    "replace",
+    1803,
+    1814,
+    1306,
+    1315,
+    [
+     "|Category|Technologies|",
+     "|-----------------|------------------------------------------------------|",
+     "|**Framework**|NestJS 11.x, TypeScript 5.9.3|",
+     "|**Databases**|PostgreSQL (TypeORM), MongoDB (Mongoose), Redis|",
+     "|**Observability**|OpenTelemetry, Zipkin, Pino, Prometheus, Grafana, Loki|",
+     "|**Testing**|Jest, Supertest, Testcontainers|",
+     "|**Code Quality**|ESLint, Prettier, Husky, Commitlint|",
+     "|**DevOps**|Docker, Docker Compose, GitHub Actions|",
+     "|**Documentation**|Swagger, TypeSpec|"
+    ]
+   ],
+   [
+    "equal",
+    1814,
+    1816,
+    1315,
+    1317
+   ],
+   [
+    "replace",
+    1816,
+    1827,
+    1317,
+    1318,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1827,
+    1828,
+    1318,
+    1319
+   ],
+   [
+    "replace",
+    1828,
+    1833,
+    1319,
+    1320,
+    [
+     "This project is licensed under the MIT License - see the LICENSE file for details."
+    ]
+   ],
+   [
+    "equal",
+    1833,
+    1834,
+    1320,
+    1321
+   ],
+   [
+    "replace",
+    1834,
+    1845,
+    1321,
+    1322,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "1bb55f7de5fe+2": {
+  "fn": "BhaanuG/Zyndex-MS",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    3,
+    0,
+    1
+   ],
+   [
+    "replace",
+    3,
+    4,
+    1,
+    2,
+    [
+     " Zyndex Logo"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    10,
+    2,
+    8
+   ],
+   [
+    "replace",
+    10,
+    15,
+    8,
+    11,
+    [
+     " Architected, Engineered & Authored Solely by Bhaanu G (Bhaanu Gali) ",
+     " <code>Platform Maintainer & Principal Systems Architect</code> ",
+     " Bhaanugali@gmail.com &bull; 2400030952@kluniversity.in &bull; GitHub Repository"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    11,
+    12
+   ],
+   [
+    "replace",
+    16,
+    17,
+    12,
+    22,
+    [
+     " Architecture",
+     " Java 21 LTS",
+     " Spring Boot 3.4.3",
+     " Spring Cloud 2024.0.1",
+     " React 18",
+     " Vite 6",
+     " Tailwind CSS 4",
+     " MySQL 8.4",
+     " Docker & Compose",
+     " Nginx"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    22,
+    23
+   ],
+   [
+    "replace",
+    18,
+    30,
+    23,
+    28,
+    [
+     " License",
+     " Security",
+     " Accessibility",
+     " Build Status",
+     " Deployment"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    28,
+    29
+   ],
+   [
+    "replace",
+    31,
+    51,
+    29,
+    35,
+    [
+     " System Topology &bull;",
+     " Architectural Highlights &bull;",
+     " Service Ports &bull;",
+     " REST API Documentation &bull;",
+     " Cluster Quickstart &bull;",
+     " Quantitative Metrics "
+    ]
+   ],
+   [
+    "equal",
+    51,
+    70,
+    35,
+    54
+   ],
+   [
+    "delete",
+    70,
+    72,
+    54,
+    54
+   ],
+   [
+    "equal",
+    72,
+    74,
+    54,
+    56
+   ],
+   [
+    "replace",
+    74,
+    86,
+    56,
+    66,
+    [
+     "|Architecture Dimension|Technical Implementation|Operational SLA / Characteristic|",
+     "|:---|:---|:---|",
+     "|**System Model**|Poly-Service Distributed Microservices|Zero shared memory; independent process isolation|",
+     "|**Edge Gateway**|Spring Cloud Gateway on Netty (Reactive Non-Blocking I/O)|Sub-50ms reverse-proxy routing; global CORS & rate limiting|",
+     "|**Service Registry**|Netflix Eureka Service Discovery|Real-time 30s heartbeat leasing & client-side load balancing|",
+     "|**Perimeter Security**|`X-Gateway-Secret` Internal Header Validation|Downstream services block direct external access|",
+     "|**Identity & Hashing**|Spring Security 6 + BCrypt (Adaptive Salt Factor 10)|Brute-force resistant credential storage|",
+     "|**Persistence Layer**|MySQL 8.4 LTS with InnoDB Engine|ACID transaction boundaries with relational referential integrity|",
+     "|**Frontend Framework**|React 18.3.1 SPA via Vite 6 + Tailwind CSS 3.4|Dynamic code-split bundle; client-side routing fallback|",
+     "|**Sole Authority**|**Bhaanu G (Bhaanu Gali)**|All system designs, IP, and platform rights reserved|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    89,
+    66,
+    69
+   ],
+   [
+    "replace",
+    89,
+    92,
+    69,
+    70,
+    [
+     "Architecture diagram of bhaanug/zyndex-ms"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    97,
+    70,
+    75
+   ],
+   [
+    "replace",
+    97,
+    103,
+    75,
+    76,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    76,
+    77
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "dda63edc6896+2": {
+  "fn": "openeverest/provider-tidb",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    12,
+    7,
+    12,
+    [
+     "Status",
+     "CI",
+     "Release",
+     "Go Reference",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    16,
+    13,
+    16,
+    [
+     "Run **TiDB** — a distributed, MySQL-compatible SQL database —",
+     "on Kubernetes through OpenEverest, backed by",
+     "**TiDB Operator v2**."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    27,
+    16,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "|Component|Role|Operator resource|"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    34,
+    29,
+    34,
+    [
+     "|`pd`|Placement Driver — metadata, timestamps (TSO), scheduling|`PDGroup`|",
+     "|`tikv`|Distributed key-value storage engine|`TiKVGroup`|",
+     "|`tidb`|Stateless SQL layer (MySQL protocol)|`TiDBGroup`|",
+     "|`tiflash` *(optional)*|Columnar replicas for analytical queries (HTAP)|`TiFlashGroup`|",
+     "|`tiproxy` *(optional)*|Connection proxy in front of TiDB: balances sessions and keeps them open while TiDB changes|`TiProxyGroup`|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    38,
+    34,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "> See Install OpenEverest."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    44,
+    39,
+    44
+   ],
+   [
+    "replace",
+    44,
+    48,
+    44,
+    45,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    57,
+    45,
+    54
+   ],
+   [
+    "replace",
+    57,
+    58,
+    54,
+    55,
+    [
+     "|provider-tidb|OpenEverest|TiDB Operator|Kubernetes|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    55,
+    56
+   ],
+   [
+    "replace",
+    59,
+    62,
+    56,
+    59,
+    [
+     "|`0.3.x`|`2.0.0-alpha.1`|`v2.0.1`|`1.32` – `1.36`|",
+     "|`0.2.x`|`2.0.0-dev.4` and earlier previews|`v2.0.1`|`1.30` – `1.36`|",
+     "|`0.1.x`|`2.0.0-dev.4` and earlier previews|`v2.0.1`|`1.30` – `1.36`|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    68,
+    59,
+    65
+   ],
+   [
+    "replace",
+    68,
+    69,
+    65,
+    66,
+    [
+     "|Feature|Requires|Tested with|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    66,
+    67
+   ],
+   [
+    "replace",
+    70,
+    73,
+    67,
+    70,
+    [
+     "|Monitoring|A monitoring extension, e.g. monitoring-victoriametrics or monitoring-prometheus|monitoring-victoriametrics|",
+     "|Certificates from cert-manager|cert-manager|`v1.20.2`|",
+     "|Backups and restores|S3-compatible object storage, as an `s3` `BackupStorage`|AWS S3 API, SeaweedFS, Linode Object Storage|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    70,
+    71
+   ],
+   [
+    "replace",
+    74,
+    75,
+    71,
+    72,
+    [
+     "The bundled operator manages TiDB engine versions independently (see Versions)."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    79,
+    72,
+    76
+   ],
+   [
+    "replace",
+    79,
+    80,
+    76,
+    77,
+    [
+     "is covered under Installation."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    77,
+    78
+   ],
+   [
+    "replace",
+    81,
+    82,
+    78,
+    79,
+    [
+     "|Capability|Status|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    79,
+    80
+   ],
+   [
+    "replace",
+    83,
+    94,
+    80,
+    91,
+    [
+     "|Provisioning|✅|PD + TiKV + TiDB, optionally TiFlash and TiProxy|",
+     "|Horizontal scaling|✅|Per-component `replicas`; TiKV can't be scaled in below PD's `max-replicas` (see below)|",
+     "|Vertical scaling (CPU / memory)|✅|Per-component `resources`|",
+     "|Custom configuration|✅|Inline TOML `config` per component|",
+     "|Scheduling policy|✅|Per-component `schedulingPolicy` (node selector, affinity, tolerations, topology spread, scheduler)|",
+     "|Version upgrades|✅|Change the version bundle; the operator rolls PD → TiFlash → TiKV → TiDB. TiProxy has its own version line. Downgrades are rejected|",
+     "|Monitoring|✅|Metrics of PD, TiKV, TiDB, TiFlash and TiProxy sent to the `MonitoringDestination`s in `spec.monitoring.destinations` (see Monitoring)|",
+     "|TLS|✅|mTLS between components and TLS for MySQL clients (preferred or required), with certificates from cert-manager, your own CA or the provider (see Security)|",
+     "|Root password|✅|Generated, or your own from the Secret in `spec.userSecretRef`, applied when the cluster is created (see Your own root password)|",
+     "|Connection proxy|✅|Optional TiProxy: session balancing and connections that survive TiDB restarts and scaling (see TiProxy)|",
+     "|External access|✅|`service.serviceType` `LoadBalancer` or `NodePort` on `tidb` or `tiproxy` (see External access)|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    97,
+    91,
+    94
+   ],
+   [
+    "replace",
+    97,
+    98,
+    94,
+    95,
+    [
+     "|Capability|Status|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    95,
+    96
+   ],
+   [
+    "replace",
+    99,
+    106,
+    96,
+    103,
+    [
+     "|Persistent storage|✅|Per-component size and storage class|",
+     "|Storage expansion|✅|Grow `storage.size`; shrinking is rejected. Needs an expandable StorageClass (see below)|",
+     "|Backups (on demand)|✅|Full snapshot to S3-compatible storage (BR)|",
+     "|Backups (scheduled)|✅|Cron schedules per storage with count or time retention (see below)|",
+     "|Point-in-time recovery|✅|Continuous log backup to one storage; restore a point of it into a new Instance (see Point-in-time recovery)|",
+     "|Restore|✅|Into an existing Instance, or seed a new one via `spec.dataSource`|",
+     "|Backup deletion|✅|Deleting a `Backup` removes its data from the storage, or keeps it with `deletionPolicy: Retain` (see below)|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    103,
+    104
+   ],
+   [
+    "replace",
+    107,
+    108,
+    104,
+    105,
+    [
+     "See ROADMAP.md for the planned work."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    115,
+    105,
+    112
+   ],
+   [
+    "replace",
+    115,
+    116,
+    112,
+    113,
+    [
+     "> Validation)."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    169,
+    113,
+    166
+   ],
+   [
+    "replace",
+    169,
+    170,
+    166,
+    167,
+    [
+     "> (openeverest/openeverest#3373)."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    185,
+    167,
+    182
+   ],
+   [
+    "replace",
+    185,
+    186,
+    182,
+    183,
+    [
+     " with `--set operator.enabled=false` to run against an externally managed operator."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    183,
+    184
+   ],
+   [
+    "replace",
+    187,
+    191,
+    184,
+    188,
+    [
+     " inside the Helm release — so a `Job` applies the pinned CRD manifest from the operator's GitHub",
+     " release before the operator and provider start. This requires cluster egress to that URL; point",
+     " `--set crds.url=...` at a mirror for air-gapped clusters, or `--set crds.install=false` to manage",
+     " the CRDs yourself."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    188,
+    189
+   ],
+   [
+    "replace",
+    192,
+    196,
+    189,
+    193,
+    [
+     " by `kubectl`, GitOps or the API, with every error and its field path; see",
+     " Validation. The chart generates the webhook's serving certificate and keeps it",
+     " across upgrades; set `admission.certManager.enabled=true` to have cert-manager issue it, or",
+     " supply one through `admission.certs`."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    211,
+    193,
+    208
+   ],
+   [
+    "replace",
+    211,
+    214,
+    208,
+    211,
+    [
+     " `certManager`) to `spec.parameters.tls` (`mode`, `issuer`, `additionalNames`). Instances that",
+     " still carry the old fields fail validation, and the provider leaves their TiDB resources alone,",
+     " until you move them; see Migrating."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    211,
+    212
+   ],
+   [
+    "replace",
+    215,
+    216,
+    212,
+    213,
+    [
+     " provider. Existing Instances keep their source."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    223,
+    213,
+    220
+   ],
+   [
+    "replace",
+    223,
+    229,
+    220,
+    226,
+    [
+     " chart's `podMonitor.labels` and `vmPodScrape.labels` are gone, and the provider no longer",
+     " creates `PodMonitor`s or `VMPodScrape`s. List a `MonitoringDestination` in",
+     " `spec.monitoring.destinations` instead (see Monitoring). The scrape objects an",
+     " Instance already has (`<instance>-metrics`, `<instance>-vm-metrics`) are left in place until",
+     " the Instance is deleted; delete them by hand once a destination scrapes the Instance, or the",
+     " Instance is scraped twice."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    226,
+    227
+   ],
+   [
+    "replace",
+    230,
+    231,
+    227,
+    228,
+    [
+     " bindings and to namespaces, and drops its `PodMonitor` and `VMPodScrape` permissions."
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    228,
+    229
+   ],
+   [
+    "replace",
+    232,
+    236,
+    229,
+    233,
+    [
+     " `location`, `parameters`, `authentication`, `tls`; see Backup storages).",
+     " New backups and the point-in-time recovery log move to a path per Instance. A backup taken",
+     " before the upgrade keeps the folder its BR backup wrote to, and restores read it from there;",
+     " the log backup starts a new stream, so take a full backup after the upgrade."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    233,
+    234
+   ],
+   [
+    "replace",
+    237,
+    239,
+    234,
+    236,
+    [
+     " storage class it writes to. The provider claims it, so the chart grants it `patch` on",
+     " `backupclasses/status` and read access to `backupstorageclasses`."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    243,
+    236,
+    240
+   ],
+   [
+    "replace",
+    243,
+    245,
+    240,
+    242,
+    [
+     " their TiDB resources, and they stay plaintext. TLS (Security) can only be chosen",
+     " when an Instance is created; new Instances get it by default in the UI."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    246,
+    242,
+    243
+   ],
+   [
+    "replace",
+    246,
+    248,
+    243,
+    245,
+    [
+     " account BR jobs run as) and cert-manager `Issuer`s and `Certificate`s.",
+     " `helm upgrade --reuse-values` works."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    245,
+    246
+   ],
+   [
+    "replace",
+    249,
+    252,
+    246,
+    249,
+    [
+     " (#63). A `Backup` or `Restore` still",
+     " `Running` from before the upgrade keeps waiting for a job that cannot start; delete it and",
+     " create it again."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    284,
+    249,
+    281
+   ],
+   [
+    "replace",
+    284,
+    305,
+    281,
+    282,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    308,
+    282,
+    285
+   ],
+   [
+    "replace",
+    308,
+    309,
+    285,
+    286,
+    [
+     "TiDB 2, default version bundle). More examples live in examples/."
+    ]
+   ],
+   [
+    "equal",
+    309,
+    317,
+    286,
+    294
+   ],
+   [
+    "replace",
+    317,
+    318,
+    294,
+    295,
+    [
+     "The connection secret holds the MySQL `host`, `port` (4000, or 6000 through TiProxy),"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    319,
+    295,
+    296
+   ],
+   [
+    "replace",
+    319,
+    320,
+    296,
+    297,
+    [
+     "(`mysql://root:<password>@<host>:<port>/?tls=false`, with `tls=true` under TLS)."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    336,
+    297,
+    313
+   ],
+   [
+    "replace",
+    336,
+    346,
+    313,
+    314,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    353,
+    314,
+    321
+   ],
+   [
+    "replace",
+    353,
+    355,
+    321,
+    323,
+    [
+     " reads your Secret again: editing or deleting it later changes nothing. Change the password with",
+     " `ALTER USER` and update `<instance>-tidb-root` instead."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    356,
+    323,
+    324
+   ],
+   [
+    "replace",
+    356,
+    357,
+    324,
+    325,
+    [
+     " cluster it was backed up from (see below)."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    325,
+    326
+   ],
+   [
+    "replace",
+    358,
+    359,
+    326,
+    327,
+    [
+     " exists and holds a valid password the provider waits, reporting it in the `Ready` condition."
+    ]
+   ],
+   [
+    "equal",
+    359,
+    375,
+    327,
+    343
+   ],
+   [
+    "replace",
+    375,
+    376,
+    343,
+    344,
+    [
+     "`service` on the component clients connect to: `tiproxy` while TiProxy runs, `tidb`"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    382,
+    344,
+    350
+   ],
+   [
+    "replace",
+    382,
+    388,
+    350,
+    351,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    398,
+    351,
+    361
+   ],
+   [
+    "replace",
+    398,
+    399,
+    361,
+    362,
+    [
+     " assigned; until then it stays in-cluster."
+    ]
+   ],
+   [
+    "equal",
+    399,
+    400,
+    362,
+    363
+   ],
+   [
+    "replace",
+    400,
+    401,
+    363,
+    364,
+    [
+     " to use with any node's address."
+    ]
+   ],
+   [
+    "equal",
+    401,
+    406,
+    364,
+    369
+   ],
+   [
+    "replace",
+    406,
+    407,
+    369,
+    370,
+    [
+     "With TLS, the certificates name only the in-cluster Services, so clients that verify"
+    ]
+   ],
+   [
+    "equal",
+    407,
+    421,
+    370,
+    384
+   ],
+   [
+    "replace",
+    421,
+    438,
+    384,
+    385,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    438,
+    441,
+    385,
+    388
+   ],
+   [
+    "replace",
+    441,
+    445,
+    388,
+    392,
+    [
+     " `<prefix>/backups/<namespace>/<instance>/<uid>/<storage>`: a folder per full backup, named after",
+     " the `Backup`, and `_log` for the point-in-time recovery log. Every",
+     " `Backup` records the path in `status.path`, so a restore finds it after the source Instance is",
+     " gone."
+    ]
+   ],
+   [
+    "equal",
+    445,
+    446,
+    392,
+    393
+   ],
+   [
+    "replace",
+    446,
+    447,
+    393,
+    394,
+    [
+     " `amazonaws.com` endpoint; anything else is an S3-compatible store, whose region BR doesn't check."
+    ]
+   ],
+   [
+    "equal",
+    447,
+    448,
+    394,
+    395
+   ],
+   [
+    "replace",
+    448,
+    450,
+    395,
+    397,
+    [
+     " through its S3 client), and `spec.tls` (a BR job trusts the system CA store only, and can't skip",
+     " verification). Serve the store with a publicly trusted certificate, or over `http://`."
+    ]
+   ],
+   [
+    "equal",
+    450,
+    459,
+    397,
+    406
+   ],
+   [
+    "replace",
+    459,
+    463,
+    406,
+    407,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    467,
+    407,
+    411
+   ],
+   [
+    "replace",
+    467,
+    468,
+    411,
+    412,
+    [
+     "log to `_log` under the Instance's path in the storage (see Backup storages). A point-in-time restore starts from a full"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    472,
+    412,
+    416
+   ],
+   [
+    "replace",
+    472,
+    473,
+    416,
+    417,
+    [
+     "|`state` / `reason`|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    473,
+    474,
+    417,
+    418
+   ],
+   [
+    "replace",
+    474,
+    479,
+    418,
+    423,
+    [
+     "|`Available` / `WindowAvailable`|Every point from `earliestRestorableTime` (the oldest full backup the log covers) to `latestRestorableTime` (the log backup's checkpoint) is restorable|",
+     "|`Available` / `LogBackupLagging`|As above, but the checkpoint is over 15 minutes old: the log backup is stuck. Check the TiKV logs and `br log status`|",
+     "|`Unavailable` / `LogBackupStarting`|The log backup is waiting for the cluster, starting, or moving to another storage|",
+     "|`Unavailable` / `NoBaseBackup`|No full backup to that storage since the log backup started yet|",
+     "|`Unavailable` / `LogBackupFailed`|The log backup failed to start; the message carries BR's reason|"
+    ]
+   ],
+   [
+    "equal",
+    479,
+    487,
+    423,
+    431
+   ],
+   [
+    "replace",
+    487,
+    498,
+    431,
+    432,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    498,
+    528,
+    432,
+    462
+   ],
+   [
+    "replace",
+    528,
+    529,
+    462,
+    463,
+    [
+     " message lists what is waited for, e.g. `tikv (2/3 ready: <operator reason>)`."
+    ]
+   ],
+   [
+    "equal",
+    529,
+    530,
+    463,
+    464
+   ],
+   [
+    "replace",
+    530,
+    534,
+    464,
+    468,
+    [
+     " otherwise TiDB) has a ready pod, PD has a quorum of its members and at most one TiKV node that",
+     " holds data is down, so it stays `True` through a rolling restart and while new nodes join. With more TiKV nodes down it is `Unknown`: whether every Region",
+     " keeps a majority of its replicas depends on where PD placed them. The connection Secret is",
+     " published as soon as the Instance is available."
+    ]
+   ],
+   [
+    "equal",
+    534,
+    535,
+    468,
+    469
+   ],
+   [
+    "replace",
+    535,
+    537,
+    469,
+    471,
+    [
+     " `ImagePullBackOff`, `ErrImageNeverPull`, `InvalidImageName` or `CreateContainerConfigError`,",
+     " named by that reason."
+    ]
+   ],
+   [
+    "equal",
+    537,
+    538,
+    471,
+    472
+   ],
+   [
+    "replace",
+    538,
+    539,
+    472,
+    473,
+    [
+     " while a group rolls out a new version."
+    ]
+   ],
+   [
+    "equal",
+    539,
+    546,
+    473,
+    480
+   ],
+   [
+    "replace",
+    546,
+    547,
+    480,
+    481,
+    [
+     "|Preset|PD|TiKV|TiDB|TiFlash|TiProxy|Use it for|"
+    ]
+   ],
+   [
+    "equal",
+    547,
+    548,
+    481,
+    482
+   ],
+   [
+    "replace",
+    548,
+    551,
+    482,
+    485,
+    [
+     "|`tidb-dev`|1|1|1|—|—|A laptop or CI: the smallest cluster that runs (about 6 GiB)|",
+     "|`tidb-standard`|3|3|2|—|2|A highly available transactional database|",
+     "|`tidb-analytics`|3|3|2|2|2|Transactions plus analytics on the same data|"
+    ]
+   ],
+   [
+    "equal",
+    551,
+    557,
+    485,
+    491
+   ],
+   [
+    "replace",
+    557,
+    558,
+    491,
+    492,
+    [
+     "`presets:` in values.yaml; set `enabled: false` to hide one."
+    ]
+   ],
+   [
+    "equal",
+    558,
+    561,
+    492,
+    495
+   ],
+   [
+    "replace",
+    561,
+    562,
+    495,
+    496,
+    [
+     "TiProxy is a MySQL-protocol proxy in"
+    ]
+   ],
+   [
+    "equal",
+    562,
+    565,
+    496,
+    499
+   ],
+   [
+    "replace",
+    565,
+    566,
+    499,
+    500,
+    [
+     " migrates existing sessions to the new TiDB nodes, not just new connections;"
+    ]
+   ],
+   [
+    "equal",
+    566,
+    567,
+    500,
+    501
+   ],
+   [
+    "replace",
+    567,
+    568,
+    501,
+    502,
+    [
+     " changes) or removed by a scale-in, by migrating each session to another TiDB node first."
+    ]
+   ],
+   [
+    "equal",
+    568,
+    577,
+    502,
+    511
+   ],
+   [
+    "replace",
+    577,
+    581,
+    511,
+    512,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    581,
+    595,
+    512,
+    526
+   ],
+   [
+    "replace",
+    595,
+    596,
+    526,
+    527,
+    [
+     "definition/versions.yaml. It is not ordered against the TiDB"
+    ]
+   ],
+   [
+    "equal",
+    596,
+    598,
+    527,
+    529
+   ],
+   [
+    "replace",
+    598,
+    599,
+    529,
+    530,
+    [
+     "(TiProxy configuration)."
+    ]
+   ],
+   [
+    "equal",
+    599,
+    600,
+    530,
+    531
+   ],
+   [
+    "replace",
+    600,
+    601,
+    531,
+    532,
+    [
+     "With TLS on, TiProxy serves MySQL clients over TLS with a certificate for"
+    ]
+   ],
+   [
+    "equal",
+    601,
+    613,
+    532,
+    544
+   ],
+   [
+    "replace",
+    613,
+    614,
+    544,
+    545,
+    [
+     " `SessionTokenSigning`) from the start, and nothing restarts;"
+    ]
+   ],
+   [
+    "equal",
+    614,
+    615,
+    545,
+    546
+   ],
+   [
+    "replace",
+    615,
+    620,
+    546,
+    551,
+    [
+     " updates the operator's resources in place without restarting any pod. Once every TiDB node",
+     " carries it, the provider turns on `SessionTokenSigning`, and the operator **replaces the TiDB",
+     " pods one at a time** (a new pod starts before an old one stops). TiProxy balances connections",
+     " from the start, but sessions on the TiDB pods that predate the signing certificate cannot be",
+     " migrated, so this one roll closes them. Expect the Instance not to be `Ready`, while it stays `Available`, until it is done."
+    ]
+   ],
+   [
+    "equal",
+    620,
+    627,
+    551,
+    558
+   ],
+   [
+    "replace",
+    627,
+    628,
+    558,
+    559,
+    [
+     "`graceful-wait-before-shutdown`"
+    ]
+   ],
+   [
+    "equal",
+    628,
+    654,
+    559,
+    585
+   ],
+   [
+    "replace",
+    654,
+    655,
+    585,
+    586,
+    [
+     "definition/monitoring.yaml: PD, TiKV, TiDB, TiFlash and TiProxy"
+    ]
+   ],
+   [
+    "equal",
+    655,
+    659,
+    586,
+    590
+   ],
+   [
+    "replace",
+    659,
+    660,
+    590,
+    591,
+    [
+     "|Component|Kind|Port|Path|"
+    ]
+   ],
+   [
+    "equal",
+    660,
+    661,
+    591,
+    592
+   ],
+   [
+    "replace",
+    661,
+    666,
+    592,
+    597,
+    [
+     "|PD|`tidb.pd`|`client`|`/metrics`|",
+     "|TiKV|`tikv`|`status`|`/metrics`|",
+     "|TiDB|`tidb`|`status`|`/metrics`|",
+     "|TiFlash|`tidb.tiflash`|`metrics`, `proxy-metrics`|`/metrics`|",
+     "|TiProxy|`tidb.tiproxy`|`api`|`/api/metrics`|"
+    ]
+   ],
+   [
+    "equal",
+    666,
+    668,
+    597,
+    599
+   ],
+   [
+    "replace",
+    668,
+    671,
+    599,
+    602,
+    [
+     "monitoring-victoriametrics or",
+     "monitoring-prometheus) creates the scrape",
+     "resources from these endpoints. With mTLS every metrics port requires a client"
+    ]
+   ],
+   [
+    "equal",
+    671,
+    687,
+    602,
+    618
+   ],
+   [
+    "replace",
+    687,
+    693,
+    618,
+    619,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    693,
+    695,
+    619,
+    621
+   ],
+   [
+    "replace",
+    695,
+    696,
+    621,
+    622,
+    [
+     "|Mode|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    696,
+    697,
+    622,
+    623
+   ],
+   [
+    "replace",
+    697,
+    700,
+    623,
+    626,
+    [
+     "|`disabled`|Plaintext everywhere|",
+     "|`preferTLS`|PD, TiKV, TiDB, TiFlash and TiProxy authenticate each other with mTLS; MySQL clients can connect over TLS|",
+     "|`requireTLS`|As `preferTLS`, and TiDB refuses plaintext clients (`require_secure_transport`), also through TiProxy|"
+    ]
+   ],
+   [
+    "equal",
+    700,
+    702,
+    626,
+    628
+   ],
+   [
+    "replace",
+    702,
+    705,
+    628,
+    631,
+    [
+     " running cluster between plaintext and TLS. `preferTLS` and `requireTLS` can be swapped anytime;",
+     " the provider sets TiDB's `require_secure_transport` global variable over SQL once TiDB serves TLS",
+     " (TiDB 8.5 ignores the config-file setting), without a restart."
+    ]
+   ],
+   [
+    "equal",
+    705,
+    707,
+    631,
+    633
+   ],
+   [
+    "replace",
+    707,
+    712,
+    633,
+    638,
+    [
+     " added to TiDB's and TiProxy's MySQL certificates, for clients that reach TiDB through your own",
+     " DNS or a LoadBalancer. Changing them on a running Instance reissues those certificates and",
+     " restarts TiDB, so it waits in `status.pendingMaintenance` until you approve its token",
+     " (`spec.maintenance.approved: tls-names-<hash>`, or `autoApproveUpTo: RollingRestart`);",
+     " TiProxy picks up its new certificate without a restart."
+    ]
+   ],
+   [
+    "equal",
+    712,
+    713,
+    638,
+    639
+   ],
+   [
+    "replace",
+    713,
+    714,
+    639,
+    640,
+    [
+     " Secret per component, so one user Secret can't serve them all. Use an `issuer` instead."
+    ]
+   ],
+   [
+    "equal",
+    714,
+    718,
+    640,
+    644
+   ],
+   [
+    "replace",
+    718,
+    720,
+    644,
+    646,
+    [
+     " into the Secrets (`ca.crt`), as CA and Vault issuers do; ACME issuers cannot be used.",
+     " An external issuer is referenced with `group` (for example `awspca.cert-manager.io`)."
+    ]
+   ],
+   [
+    "equal",
+    720,
+    721,
+    646,
+    647
+   ],
+   [
+    "replace",
+    721,
+    723,
+    647,
+    649,
+    [
+     " Instance (a self-signed `Issuer`, a CA `Certificate` `<instance>-tls-ca` and a CA `Issuer`) and",
+     " has cert-manager issue the rest."
+    ]
+   ],
+   [
+    "equal",
+    723,
+    724,
+    649,
+    650
+   ],
+   [
+    "replace",
+    724,
+    725,
+    650,
+    651,
+    [
+     " itself."
+    ]
+   ],
+   [
+    "equal",
+    725,
+    730,
+    651,
+    656
+   ],
+   [
+    "replace",
+    730,
+    731,
+    656,
+    657,
+    [
+     "certificate). While TiProxy is enabled there are also `<instance>-tiproxy-cluster-secret`,"
+    ]
+   ],
+   [
+    "equal",
+    731,
+    743,
+    657,
+    669
+   ],
+   [
+    "replace",
+    743,
+    744,
+    669,
+    670,
+    [
+     "With mTLS, monitoring scrapes over https with the cluster client certificate."
+    ]
+   ],
+   [
+    "equal",
+    744,
+    761,
+    670,
+    687
+   ],
+   [
+    "replace",
+    761,
+    784,
+    687,
+    688,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    784,
+    795,
+    688,
+    699
+   ],
+   [
+    "replace",
+    795,
+    796,
+    699,
+    700,
+    [
+     "|Old settings|New|"
+    ]
+   ],
+   [
+    "equal",
+    796,
+    797,
+    700,
+    701
+   ],
+   [
+    "replace",
+    797,
+    803,
+    701,
+    707,
+    [
+     "|`cluster: true, client: true`|`mode: preferTLS`|",
+     "|`cluster: true, client: false`|`mode: preferTLS` (TiDB restarts to serve MySQL TLS)|",
+     "|`cluster: false, client: true`|`mode: disabled` (TiDB restarts without MySQL TLS)|",
+     "|`cluster: false, client: false`, or no `tls`|`mode: disabled`, or leave it out|",
+     "|`certManager.issuerRef: {name, kind}`|`issuer: {name, kind}`|",
+     "|`certManager.enabled: true` without `issuerRef`|nothing: cert-manager is used while it is installed|"
+    ]
+   ],
+   [
+    "equal",
+    803,
+    817,
+    707,
+    721
+   ],
+   [
+    "replace",
+    817,
+    818,
+    721,
+    722,
+    [
+     "|Topology|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    818,
+    819,
+    722,
+    723
+   ],
+   [
+    "replace",
+    819,
+    820,
+    723,
+    724,
+    [
+     "|`cluster`|✅|Standard distributed TiDB: PD + TiKV + TiDB, optionally TiFlash and TiProxy|"
+    ]
+   ],
+   [
+    "equal",
+    820,
+    823,
+    724,
+    727
+   ],
+   [
+    "replace",
+    823,
+    824,
+    727,
+    728,
+    [
+     "|Version bundle|Default|Components|"
+    ]
+   ],
+   [
+    "equal",
+    824,
+    825,
+    728,
+    729
+   ],
+   [
+    "replace",
+    825,
+    829,
+    729,
+    733,
+    [
+     "|`8.5.8`|✅|PD / TiKV / TiDB / TiFlash `v8.5.8`, TiProxy `v1.3.3`|",
+     "|`7.5.8`||PD / TiKV / TiDB / TiFlash `v7.5.8`, TiProxy `v1.3.3`|",
+     "|`8.5.2` *(deprecated)*||PD / TiKV / TiDB / TiFlash `v8.5.2`, TiProxy `v1.3.3`|",
+     "|`7.5.5` *(deprecated)*||PD / TiKV / TiDB / TiFlash `v7.5.5`, TiProxy `v1.3.3`|"
+    ]
+   ],
+   [
+    "equal",
+    829,
+    830,
+    733,
+    734
+   ],
+   [
+    "replace",
+    830,
+    831,
+    734,
+    735,
+    [
+     "Source of truth: definition/versions.yaml. Each bundle pins the TiDB"
+    ]
+   ],
+   [
+    "equal",
+    831,
+    841,
+    735,
+    745
+   ],
+   [
+    "replace",
+    841,
+    843,
+    745,
+    747,
+    [
+     "- **Chart values:** charts/provider-tidb/values.yaml — provider",
+     " deployment settings and the bundled `operator` subchart values."
+    ]
+   ],
+   [
+    "equal",
+    843,
+    844,
+    747,
+    748
+   ],
+   [
+    "replace",
+    844,
+    847,
+    748,
+    751,
+    [
+     " defined under definition/ and published on the `Provider` resource",
+     " (`kubectl get provider tidb -o yaml`). The provider rejects an Instance that does not match",
+     " them (see Validation), and the UI checks the form against them as you type."
+    ]
+   ],
+   [
+    "equal",
+    847,
+    859,
+    751,
+    763
+   ],
+   [
+    "replace",
+    859,
+    864,
+    763,
+    768,
+    [
+     " provider's rules about the Instance itself: the name length, the required components, an odd",
+     " PD count, valid component versions in TiDB's upgrade order and the TLS settings (mode,",
+     " issuer, DNS-only `additionalNames`; switching TLS on or off, or changing the issuer, of an",
+     " existing Instance) and where `spec.userSecretRef` may be set (only on a new Instance, not with",
+     " `spec.dataSource`)."
+    ]
+   ],
+   [
+    "equal",
+    864,
+    865,
+    768,
+    769
+   ],
+   [
+    "replace",
+    865,
+    872,
+    769,
+    776,
+    [
+     " downgrade, a TiKV scale-in below PD's `max-replicas`, a TiKV memory limit below the minimum, a",
+     " smaller volume, turning TLS on or off, a new issuer), cert-manager's CRDs when",
+     " `tls.issuer` asks for them, and the root password Secret of `spec.userSecretRef` until the",
+     " cluster has taken its password. These never block a write: at admission they are",
+     " warnings, which `kubectl` prints, and the provider then holds the change back, reporting it in",
+     " the `Instance`'s `Ready` condition with reason `InvalidReference` until it is reverted or the",
+     " CRD is installed."
+    ]
+   ],
+   [
+    "equal",
+    872,
+    873,
+    776,
+    777
+   ],
+   [
+    "replace",
+    873,
+    874,
+    777,
+    778,
+    [
+     " same errors and warnings without changing anything."
+    ]
+   ],
+   [
+    "equal",
+    874,
+    895,
+    778,
+    799
+   ],
+   [
+    "replace",
+    895,
+    897,
+    799,
+    801,
+    [
+     "Requires Go (see go.mod), Docker, Helm, kubectl, and a Kubernetes cluster you can",
+     "reach. dev/README.md covers the environment end to end: the recommended"
+    ]
+   ],
+   [
+    "equal",
+    897,
+    913,
+    801,
+    817
+   ],
+   [
+    "replace",
+    913,
+    914,
+    817,
+    818,
+    [
+     "PROVIDER_DEVELOPMENT.md."
+    ]
+   ],
+   [
+    "equal",
+    914,
+    917,
+    818,
+    821
+   ],
+   [
+    "replace",
+    917,
+    918,
+    821,
+    822,
+    [
+     "|Path|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    918,
+    919,
+    822,
+    823
+   ],
+   [
+    "replace",
+    919,
+    930,
+    823,
+    834,
+    [
+     "|`cmd/provider/`|Entry point|",
+     "|`internal/provider/`|`ProviderInterface` implementation (Sync/Validate/Status/Cleanup), RBAC markers|",
+     "|`internal/common/`|Component name constants|",
+     "|`definition/`|Provider identity, component types, versions, topologies|",
+     "|`charts/provider-tidb/`|Helm chart — bundles the operator subchart and TiDB `crds/`; `generated/` is produced by `make generate`|",
+     "|`config/rbac/role.yaml`|Generated `ClusterRole` — do not edit|",
+     "|`test/integration/`|Chainsaw suites (see its `README.md`)|",
+     "|`test/vars.sh`|Pinned operator and engine versions used by tests|",
+     "|`examples/`|Example `Instance` resources|",
+     "|`dev/`|Tilt dev environment, `.env` configuration, k3d cluster config|",
+     "|`.github/workflows/`|CI: lint, build, unit and integration tests, release|"
+    ]
+   ],
+   [
+    "equal",
+    930,
+    934,
+    834,
+    838
+   ],
+   [
+    "replace",
+    934,
+    935,
+    838,
+    839,
+    [
+     " which asserts every UI-schema field is reconciled by `Sync`)."
+    ]
+   ],
+   [
+    "equal",
+    935,
+    936,
+    839,
+    840
+   ],
+   [
+    "replace",
+    936,
+    940,
+    840,
+    844,
+    [
+     " the full lifecycle: create an `Instance`, assert the provider produces the `Cluster` and",
+     " component groups, simulate operator readiness, assert the `Instance` reports `Ready`, and delete.",
+     " The operator itself is disabled for these tests (readiness is simulated). See",
+     " test/integration/README.md."
+    ]
+   ],
+   [
+    "equal",
+    940,
+    941,
+    844,
+    845
+   ],
+   [
+    "replace",
+    941,
+    942,
+    845,
+    846,
+    [
+     " verification, Helm lint, and each integration suite on every pull request."
+    ]
+   ],
+   [
+    "equal",
+    942,
+    949,
+    846,
+    853
+   ],
+   [
+    "replace",
+    949,
+    950,
+    853,
+    854,
+    [
+     "|Symptom|Where to look|"
+    ]
+   ],
+   [
+    "equal",
+    950,
+    951,
+    854,
+    855
+   ],
+   [
+    "replace",
+    951,
+    964,
+    855,
+    868,
+    [
+     "|`Instance` stuck `Pending`, or `Ready` stays `False`|`kubectl describe instances.core.openeverest.io <name>`: the `Ready` condition's message names the components waited for; then the provider logs|",
+     "|No `Provider` resource in the cluster|Is the chart installed? Check the provider deployment logs|",
+     "|`Instance` ignored entirely|`spec.providerRef.name` must be `tidb`|",
+     "|Provider logs `no matches for kind \"TiKVGroup\"`|TiDB CRDs missing. The chart's pre-install hook installs them; check the `<release>-crd-installer` Job (and its egress to `crds.url`), or apply them manually: `kubectl apply --server-side -f <crds.url>`|",
+     "|Operator pod `CrashLoopBackOff` at startup|The TiDB CRDs must exist before the operator starts (see the row above)|",
+     "|Groups created but no pods|Inspect the group/instance status (`kubectl get tidbgroup,tikvgroup,pdgroup`) — the failure is upstream in the operator|",
+     "|Storage size raised but PVCs unchanged|The StorageClass must allow volume expansion; check `kubectl get pvc` and the operator logs|",
+     "|An edit is applied with a `Warning:` and nothing changes|The provider holds the change back; the `Instance`'s `Ready` condition (reason `InvalidReference`) says why. Typical causes: shrinking storage, a downgrade, scaling TiKV below PD's `max-replicas`, changing TLS after creation, or cert-manager's CRDs not being installed. Revert the change, or install the CRD; see Validation|",
+     "|`Backup` stays `Deleting`|The clean job failed to remove its data (the provider logs say why) and TiDB Operator doesn't retry it. Remove the backup's folder from the storage by hand, then `kubectl patch backups.br.pingcap.com <name> --type=json -p '[{\"op\":\"remove\",\"path\":\"/metadata/finalizers\"}]'`|",
+     "|`Backup` or `Restore` stays `Running`|`kubectl get jobs` in the Instance's namespace and the BR job's pod logs; the BR `Backup`/`Restore` (`backups.br.pingcap.com`) conditions carry the reason|",
+     "|TiProxy runs but does not migrate sessions|`kubectl get cluster.core.pingcap.com <instance> -o jsonpath='{.spec.featureGates}'` must list `SessionTokenSigning`. On an existing Instance the provider adds it only once every TiDB instance lists `FeatureModification` (`kubectl get tidb -o jsonpath='{.items[*].spec.features}'`); see TiProxy|",
+     "|TiKV pods restart with `OOMKilled`, or writes fail with `tikv disk full` early|The TiKV memory limit or volume is too small; see TiKV memory and disk|",
+     "|Clients cannot log in after a restore|The restored data carries the backed-up cluster's root password; see Usage. The Restore's message says when that password is unknown|"
+    ]
+   ],
+   [
+    "equal",
+    964,
+    967,
+    868,
+    871
+   ],
+   [
+    "replace",
+    967,
+    969,
+    871,
+    873,
+    [
+     "- **No certificate rotation** (#66).",
+     " Certificates are issued for ten years and not renewed (see Security)."
+    ]
+   ],
+   [
+    "equal",
+    969,
+    971,
+    873,
+    875
+   ],
+   [
+    "replace",
+    971,
+    976,
+    875,
+    876,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    976,
+    979,
+    876,
+    879
+   ],
+   [
+    "replace",
+    979,
+    980,
+    879,
+    880,
+    [
+     "OpenEverest security policy."
+    ]
+   ],
+   [
+    "equal",
+    980,
+    983,
+    880,
+    883
+   ],
+   [
+    "replace",
+    983,
+    985,
+    883,
+    884,
+    [
+     "Apache License 2.0 — see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

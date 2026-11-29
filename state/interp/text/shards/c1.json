@@ -3324,5 +3324,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0e09b45049e6": {
+  "identity": {
+   "one_liner": "自托管的 Claude Code 任务运行器，以证明校验与评审门控自动合并 PR",
+   "review": "Hivemill 是一个用 Go 编写的自托管运行器，为每个任务启动一个 Claude Code 会话实现代码，通过 Stop-hook 重跑验收证明，再由只读的 judge 会话核对 diff 与验收标准后机械合并。面向希望在本地或服务器上以任务规格驱动自动化开发的团队。需要 Go 1.27 构建、已登录的 Claude Code 与 gh、herdr-core；仅支持 Linux/macOS，托管 Postgres 与拉取式 worker 尚未实现。",
+   "highlights": [
+    "验收标准须命名证明（test:/cmd:/flow:/manual:），规格门与 Stop-hook 门会重跑全部 test: 与 cmd: 证明",
+    "三类 AI 角色：长期运行的 Planner、每任务一个的 Task session、只读的 fresh Judge，输出 MERGE/REJECT/HOLD",
+    "提供每任务及每日/每周预算、Claude 计划用量上限控制，以及 daemon 守护、会话恢复与 SQLite/Litestream 备份"
+   ],
+   "use_cases": [
+    "以书面验收标准驱动多个 GitHub 仓库的自动化代码变更与 PR 合并",
+    "需要无人值守运行且支持重启恢复、备份与成本上限的自托管环境",
+    "通过 owner 问题队列和晨间摘要让维护者按需介入决策的场景"
+   ]
+  },
+  "sha": "0e09b45049e6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "329aaf1e9666": {
+  "identity": {
+   "one_liner": "自托管开源 CRM，Go + React，覆盖销售与客服流程",
+   "review": "GopherCRM 是一个自托管 CRM，面向需要集中管理线索、商机、工单的小型销售与客服团队，MIT 许可、无按席位收费。技术栈为 Go 后端与 React 前端，支持 SQLite、MySQL 或 MariaDB，可通过 Docker Compose 部署为单二进制加静态页面，或以 systemd 方式部署。包含五阶段商机管道、报价生成、嵌入网页的线索收集表单（含垃圾信息防护与可选双重确认）、基于事件或日程的自动跟进规则，以及角色权限、OpenID Connect 单点登录、SCIM、审计日志等管理功能，删除联系人时按 GDPR 第 17 条清除个人数据。",
+   "highlights": [
+    "提供线索、商机（五阶段管道）、报价、工单、任务与公司关联管理",
+    "支持通过脚本嵌入网页的线索收集表单，含垃圾信息防护与可选双重确认",
+    "提供事件/日程驱动的自动跟进规则（支持试运行）、四种系统角色加自定义角色、OpenID Connect 单点登录、SCIM、API 密钥、签名 Webhook 与审计日志"
+   ],
+   "use_cases": [
+    "小型销售与客服团队在自己控制的服务器上集中管理线索、商机与工单",
+    "通过可嵌入表单从网站收集线索并自动触发后续跟进",
+    "需要单点登录、SCIM 配置与审计日志等账号治理能力的自托管部署"
+   ]
+  },
+  "sha": "329aaf1e9666",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2de131fe6d7": {
+  "identity": {
+   "one_liner": "单二进制 Rust 后端框架，内置数据库、任务队列、认证与确定性故障模拟测试",
+   "review": "charpente 是一个 Rust 后端框架，将 HTTP 服务、数据库、任务队列、cron、实时与认证编译进单个二进制，数据落盘于单目录。路由在单事务中完成写入、任务入队与事件提交，禁止时钟、随机与裸 IO。配套模拟器以种子驱动崩溃、丢回复等故障注入，可复现失败。项目为技术预览版，适用于愿意用 Rust 编写应用、采用类型化查询而非 SQL 的开发者。",
+   "highlights": [
+    "服务器、数据库、任务队列、实时推送与认证编译为单个二进制，数据存于一个目录",
+    "路由以单事务提交写入、入队任务与事件，表/路由/任务为 Rust 类型，不一致改动导致编译错误",
+    "charpente test --sim 以固定种子注入崩溃、丢回复等故障，每次运行可复现，并支持变异测试（test --mutants）"
+   ],
+   "use_cases": [
+    "为处理支付等需幂等保障的业务编写后端，并在注入故障的模拟中验证属性",
+    "需要单机部署、单有序日志、通过跟随者做读扩展与故障转移的应用",
+    "供人或编码代理编写 Rust 应用后，用模拟器与变异测试检查改动"
+   ]
+  },
+  "sha": "e2de131fe6d7",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83fdaeb3474c": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Supabase、集成 Midtrans Snap 支付的开源 SaaS 启动模板",
+   "review": "该项目是一个 SaaS 应用启动模板，组合 Next.js 15、React 19、Supabase、PostgreSQL 与 Midtrans Snap，包含注册登录、套餐示例、结账、支付通知 webhook 签名校验和 PostgreSQL RPC 交付流程。支付状态通过服务端验证而非浏览器重定向确定。作者标注当前仅完成 Sandbox 环境的单笔端到端验证，生产环境未验证，仅支持 30 天一次性支付，不含订阅扣款、退款等功能。适合学习 Midtrans 支付集成的开发者。",
+   "highlights": [
+    "使用 Supabase Auth 实现注册、登录与会话管理，数据库层包含 RLS 与 RPC 交付函数",
+    "Webhook 端点接收支付通知并校验签名，访问权限在服务端验证后更新",
+    "采用 MIT 许可证，提供本地运行、Sandbox 测试与生产前检查清单文档"
+   ],
+   "use_cases": [
+    "学习 Next.js 与 Supabase 集成 Midtrans Snap 支付的完整流程",
+    "作为面向印尼市场、需要 Midtrans 支付渠道的 SaaS 项目起点",
+    "参考 webhook 签名校验与支付后权限交付的实现方式"
+   ]
+  },
+  "sha": "83fdaeb3474c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

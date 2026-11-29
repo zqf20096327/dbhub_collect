@@ -4009,5 +4009,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9a902d6b83c3": {
+  "identity": {
+   "one_liner": "Scala 编译期语言集成查询库，将引号 DSL 编译为 SQL/CQL",
+   "review": "Quill 为 Scala 提供引号 DSL（QDSL），在编译期把 quote 块解析为 AST 并生成 SQL 或 CQL 查询字符串，支持用 case class 映射数据库模式，还可配置编译期对数据库验证查询。查询在编译期生成，运行时开销接近直接使用数据库驱动。Scala 3 由 ProtoQuill 以 quill-<module>_3 构件提供，并支持与 Doobie 集成。",
+   "highlights": [
+    "通过 case class 免样板代码地映射数据库模式",
+    "编译期解析 quote 块生成目标语言查询字符串，并可将查询作为编译消息输出",
+    "可配置编译期对数据库校验查询有效性，且不改变数据库状态"
+   ],
+   "use_cases": [
+    "在 Scala 中以类型安全方式编写并执行 SQL 数据库查询（JDBC，如 MySQL/Postgres）",
+    "通过 CQL 特化访问 Cassandra 数据库",
+    "结合 Spark/SparkSQL 主题标签所列的目标场景使用查询生成"
+   ]
+  },
+  "sha": "9a902d6b83c3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ca99d410e9f": {
+  "identity": {
+   "one_liner": "SQLite/PostgreSQL 桌面客户端，AI 写入需在应用内审批，可撤销",
+   "review": "面向使用 Claude Code、Cursor 等 MCP agent 操作数据库的用户。核心机制：agent 的每条写语句先显示受影响行数与具体行，等待用户点击 Approve 后才执行；审计日志记录每条语句的执行者与审批者，所有变更可撤销。技术栈为 Tauri + Rust + React，仅支持 SQLite 与 PostgreSQL 两种方言。",
+   "highlights": [
+    "内置 MCP 服务器（--mcp 启动，无需 Node），agent 的写入操作在应用内等待审批，且 agent 不接触 Postgres 密码",
+    "审计日志记录每条已执行语句及其写入者与审批者，变更可从日志一键撤销",
+    "提供 Text to SQL、SSH 隧道、生产环境只读标签、schema 图、pgvector 语义搜索，支持 OpenAI/Anthropic/Gemini/Ollama 等本地或云端模型"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor 等 MCP agent 安全操作本地 SQLite 或 PostgreSQL 数据库",
+    "标注为生产环境的连接以只读模式打开，防止意外写入",
+    "将 CSV、Excel、JSON 文件当作数据库打开并进行数据导入和表格编辑"
+   ]
+  },
+  "sha": "9ca99d410e9f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

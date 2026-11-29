@@ -3231,5 +3231,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "57ef4775366f": {
+  "identity": {
+   "one_liner": "iyi 语言的通用数据库接口，移植自 crystal-db，需搭配具体数据库驱动",
+   "review": "iyi-db 是 iyi 语言（0.22.0+）的通用数据库接口层，移植自 crystal-db 0.15.0，不含 Crystal 代码和标准库，访问具体数据库需安装对应驱动。它保留 URI 打开、连接池、事务、对象映射等 API 形态，并按 iyi 语言规则调整：错误以值返回而非异常、类型封闭、任务结构化并发，块捕获须为 Share 值。驱动作者可基于 db/core 子类实现并运行 db/spec 共享测试。",
+   "highlights": [
+    "提供连接池（URI 查询串配置池大小、超时、重试）、嵌套事务与预编译语句缓存",
+    "支持按元组/具名元组类型读取行，及 db_serializable 派生的对象映射",
+    "Database 为 Share 类型，可供每个 worker 上的并行任务共用；错误以 DBError 等值返回"
+   ],
+   "use_cases": [
+    "在 iyi 项目中通过 URI 连接 SQLite、PostgreSQL 等数据库执行查询",
+    "为特定数据库编写驱动并使用共享 specs 测试",
+    "Web 服务等多 worker 场景下共享单个 Database 连接池"
+   ]
+  },
+  "sha": "57ef4775366f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

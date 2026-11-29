@@ -3556,5 +3556,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bfdae2aa0f7c": {
+  "identity": {
+   "one_liner": "基于 sqlglot 语法树的 LLM 生成 SQL 防火墙，校验并改写为受限只读查询",
+   "review": "sqlguardllm 是一个嵌入应用进程的 SQL 校验与改写库，用于处理 LLM 应用（text-to-SQL、数据 agent、MCP 工具）生成的 SQL。它用 sqlglot 将语句解析为语法树并在树上判定：仅允许单条只读查询、表/列白名单、按用户注入行级过滤、行数限制，不可解析时拒绝（fails closed）。提供 Python/Node.js/.NET 三种 SDK 及可选共享策略服务器。当前为 alpha 版，API 可能变动，违规码稳定。",
+   "highlights": [
+    "基于 sqlglot 在语法树上判定读性、白名单与行级过滤，支持 32 种方言，输出为改写后重新生成的 SQL",
+    "支持可选复杂度限制（join 数、子查询嵌套、笛卡尔积）与列脱敏（null/redact/hash/partial）、aggregate_only 等策略项",
+    "提供 Python、Node.js、.NET 包及可选的 serve 服务器，集成配方覆盖 LangChain、LlamaIndex、Vanna、MCP 等"
+   ],
+   "use_cases": [
+    "LLM 应用在执行模型生成 SQL 前的校验与改写层",
+    "多个服务共享同一策略时，通过 sqlguardllm serve 集中管理策略",
+    "text-to-SQL / 数据 agent 场景中按用户实施行级过滤与行数限制"
+   ]
+  },
+  "sha": "bfdae2aa0f7c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

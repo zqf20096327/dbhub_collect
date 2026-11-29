@@ -3337,5 +3337,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c745dd1fd650": {
+  "identity": {
+   "one_liner": "自托管家庭藏书编目系统，支持条码/拍照识别录入与多媒介管理",
+   "review": "Shelf 是一个自托管的家庭媒体编目应用，用于管理书籍、音乐、影视、视频游戏和桌游收藏。用户可通过手机摄像头或 USB/蓝牙条码扫描器录入物品，也可拍摄整面书架照片由视觉模型批量识别。技术栈为 FastAPI + SQLite + HTMX，打包为单个 Docker 容器，运行 docker compose up -d 后经设置向导创建管理员即可使用。数据存储于本地 data 目录，元数据经级联查询 Open Library、TMDb、IGDB、BoardGameGeek 等来源获取，UI 提供多语言翻译。支持多用户，管理员管理目录，查看者可浏览并记录阅读进度。",
+   "highlights": [
+    "提供 8 种扫描模式（添加、愿望清单、借出、归还、移动、盘点、查询、快速评分）及摄像头/USB 条码扫描",
+    "支持拍摄书架照片通过视觉模型批量导入，兼容 Anthropic API、OpenAI 兼容接口或本地 Ollama 模型",
+    "级联查询多个元数据来源：Open Library、Hardcover、Google Books，并按 ISBN 前缀路由至 DNB、BnF、SBN 等国家书目"
+   ],
+   "use_cases": [
+    "用手机摄像头或条码扫描器为家庭藏书快速录入元数据与封面",
+    "家庭成员多人共用一个目录，分别记录阅读进度与借还情况",
+    "对实体书架进行盘点审计，生成含缺失与外借项的报告"
+   ]
+  },
+  "sha": "c745dd1fd650",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c01f26e90664": {
+  "identity": {
+   "one_liner": "本地知识库应用：将杂乱文档编译为可审计的 Markdown Wiki 与知识图谱",
+   "review": "ZHIXU 是一款 Electron 桌面应用，读取 PDF、DOCX、XLSX、PPTX 与 Markdown 文件，经两阶段编译生成结构化 Markdown Wiki，数据存储为本地 Markdown + SQLite + Git。提供草稿审核、删除回收站、行级 Diff 与回滚流程，并内置 stdio MCP 服务器供 Claude Code、Cursor 等客户端检索引用。支持 Ollama 等本地模型接入。",
+   "highlights": [
+    "读取 PDF/DOCX/XLSX/PPTX/Markdown/图片，以 SHA-256 哈希追踪原始文件且不修改原文件",
+    "检索融合双语 BM25、SQLite 持久向量、TF-IDF 互索引与精确技术词加权四路信号（RRF）",
+    "内置 MCP 服务器，暴露 zhixu_search、zhixu_ask、zhixu_propose_draft 等工具，草稿写入仅进入人工审核队列"
+   ],
+   "use_cases": [
+    "将服务器清单表格、SOP 文档、事故复盘等工程运维资料编译为可检索的本地知识库",
+    "在 Claude Code 或 Cursor 中通过 MCP 协议检索本地已审核知识库并引用来源",
+    "内网或离线部署场景，通过 Ollama、vLLM 等接入本地大模型"
+   ]
+  },
+  "sha": "c01f26e90664",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

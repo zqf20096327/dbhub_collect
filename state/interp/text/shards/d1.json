@@ -2941,5 +2941,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b05665b53482": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 AI 生成的每日学习计划 Web 应用",
+   "review": "Zoonk 是一个 Web 应用：用户用自己的话描述学习目标，系统据此生成到指定日期为止的每日学习计划，包含课程、练习和复习。技术栈为 Next.js、Prisma、PostgreSQL，AI 生成经由 Vercel AI SDK / AI Gateway 完成，登录采用 better-auth。README 主要面向本地开发与贡献者，提供完整的安装、LAN 测试、worktree 流程；AI 生成功能需配置 AI Gateway 密钥。",
+   "highlights": [
+    "根据用户以自然语言输入的目标生成含课程、练习、复习的每日学习计划",
+    "本地开发无需环境变量，未配置的服务默认关闭，登录验证码投递到本地邮箱",
+    "支持 Portless 多应用开发、LAN HTTPS 真机测试，并为 Codex/T3 Code/Claude Code 提供 worktree 自动初始化"
+   ],
+   "use_cases": [
+    "为特定学习目标制定带练习和复习的每日学习安排",
+    "开发者克隆仓库后本地运行和参与贡献",
+    "在手机等局域网设备上通过 HTTPS 测试应用"
+   ]
+  },
+  "sha": "b05665b53482",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0824a77dd1c4": {
+  "identity": {
+   "one_liner": "基于本地 SQLite+FTS5 的记忆库 CLI，含提示钩子与 MCP 服务器",
+   "review": "simple-memory（sm）是一个 Rust 编写的单二进制工具，用于在本地 SQLite 文件（~/.simple-memory/memory.db，WAL 模式）中存储和检索编码代理的事实与决策记录，不依赖外部数据库或嵌入服务。它通过 npm 分发，提供 CLI、Claude Code/agy 提示钩子和 MCP 服务器三种接入方式；记录需带 evidence 标签，且 put 要求强制 tag。中文等无空格文本按整词匹配。",
+   "highlights": [
+    "单二进制 CLI，数据存储于本地单个 SQLite 文件（WAL 模式），无后台守护进程或嵌入服务",
+    "支持 FTS5 双通道搜索（重音折叠+精确匹配）、排除词、--since/--until 相对时间过滤，并提供 MCP 服务器（JSON-RPC 2.0 over stdio）暴露八个工具",
+    "提示钩子最多注入 4 行上下文，可用 claude -p 提取关键词或回退到本地关键词搜索，后台每 10 分钟最多一次自动追赶（备份轮换、导入任务日志）"
+   ],
+   "use_cases": [
+    "为 Claude Code 或 Antigravity CLI 编码代理注入仓库相关的决策/事实上下文",
+    "通过任意 MCP 客户端按需查询和写入本地记忆记录",
+    "在 git 仓库内以带证据标签（--tag、--evidence、--refs）的方式记录架构决策与验证事实，并支持 supersede/retire 生命周期管理"
+   ]
+  },
+  "sha": "0824a77dd1c4",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

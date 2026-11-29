@@ -3672,5 +3672,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "176f5e1ca4ed": {
+  "identity": {
+   "one_liner": "基于 Rust/Axum 的无状态 URL 短链接服务，PostgreSQL 单存储加进程内缓存",
+   "review": "这是一个用 Axum 0.8、PostgreSQL 与 moka 缓存实现的无状态 URL 短链接服务，面向需要短链跳转、应用 Deep Link、社交预览与点击回传的开发者。短键格式为「前缀2位 + base62(id) + 后缀2位」，在 I/O 前做零分配解析；缓存采用进程内 TinyLFU L1（存在 60 秒/缺失 15 秒、32 MiB 上限），不依赖 Redis。运行需要 Rust 1.88+ 与 Docker，通过 docker compose 启动 PostgreSQL 后 cargo run 即可，迁移随启动自动执行。",
+   "highlights": [
+    "支持 iOS/Android Deep Link、平台回退、Open Graph/Twitter Card 预览生成及每次访问异步 POST 点击 webhook（含 DNS 防护与并发限制）",
+    "仅依赖 PostgreSQL 单存储，配合进程内 moka TinyLFU 缓存与 singleflight 合并；短键在访问缓存/数据库前用栈缓冲解析，非法格式直接返回 404",
+    "内置 Fetch Metadata CSRF 防御、http(s) 白名单、SHA-256 固定 CSP、基于 CF-Connecting-IP 的 GCRA 限流，SQLx 迁移随启动自动执行"
+   ],
+   "use_cases": [
+    "需要将短链重定向到移动应用 Deep Link 并在未安装时回退到应用商店或网页地址的场景",
+    "需要为分享链接生成社交平台 Open Graph 预览并通过 webhook 接收每次点击事件（short_key、user_agent）的场景",
+    "希望以单实例 PostgreSQL 加多副本部署运行短链服务、避免引入 Redis 的自托管部署"
+   ]
+  },
+  "sha": "176f5e1ca4ed",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc6ee7fac02c": {
+  "identity": {
+   "one_liner": "自托管家庭数字保险库，浏览器端 AES-256-GCM 加密管理证件与文件",
+   "review": "Family Vault 是一个自托管的家庭文档管理系统，用于集中管理证件、保单、商业文件等。后端 FastAPI + PostgreSQL，前端 Next.js，文件存于 MinIO；数据在浏览器端完成 AES-256-GCM 加密，服务器仅存密文。部署需 Docker 与约 2GB 内存，支持外接 PostgreSQL 与 S3 存储；注册时生成一次性的 24 词恢复密钥，需离线保存。",
+   "highlights": [
+    "客户端零知识加密：AES-256-GCM + RSA-OAEP 密钥封装，服务器只存密文",
+    "支持证件、四类保险、商业文件的分类管理与到期提醒（可邮件通知）",
+    "多成员组织与基于角色的权限，成员加入时通过 RSA 公钥重封装组织密钥"
+   ],
+   "use_cases": [
+    "家庭集中管理护照、驾照、出生证明等证件及其扫描件",
+    "跟踪家庭与商业保险的保额、有效期并设置到期提醒",
+    "NAS 或 VPS 上自托管部署，要求服务器无法查看明文数据的场景"
+   ]
+  },
+  "sha": "fc6ee7fac02c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

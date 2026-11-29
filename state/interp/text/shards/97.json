@@ -3107,5 +3107,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ce2b07e2c403": {
+  "identity": {
+   "one_liner": "Quill 的 Scala 3 版本，基于 inline 宏在编译期生成语言集成查询。",
+   "review": "ProtoQuill 是 Scala 3 实现的 Quill 编译期语言集成查询库，开发者用内联引号表达式编写查询，库在编译期生成 SQL/JDBC 语句，也支持动态查询。提供 ZIO 与同步 JDBC 上下文、Cassandra（V4 驱动）上下文，支持连接 Postgres 等数据库。注意并非所有 Scala2-Quill 的 Context 与功能均已支持，编译期查询需使用 inline def。",
+   "highlights": [
+    "支持编译期与动态两种查询模式，含 join、map/flatMap/filter、insert/update/delete 及批量操作，批量操作支持运行时执行",
+    "提供 ZIO 与同步 JDBC 上下文、Cassandra 上下文（使用 V4 驱动），支持 SQL OnConflict 子句、prepare 与 translate",
+    "支持 Scala 3 given 语法的 Meta DSL、自定义解析器、lazyLift 延迟提升以及 filterByKeys 按键值对过滤查询"
+   ],
+   "use_cases": [
+    "在 Scala 3 项目中以语言集成查询方式访问 JDBC 数据库（如 Postgres）",
+    "基于 Cassandra 的数据访问场景",
+    "HTTP 接口中根据解码后的 URL 参数键值对动态过滤查询结果"
+   ]
+  },
+  "sha": "ce2b07e2c403",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06b9661fe9a7": {
+  "identity": {
+   "one_liner": "基于纯 SQL 文件的 MySQL 数据库迁移命令行工具",
+   "review": "migy 是一个用 Go 编写的独立 MySQL 迁移工具，通过 up/down 纯 SQL 文件管理模式变更，用 _migrations 表记录应用状态。其 check 命令在临时数据库中执行 up 和 down 脚本并对比快照以验证可回滚性；snapshot 可生成指定版本的全量 SQL 文件。支持 go install 安装，配置仅通过命令行标志完成。",
+   "highlights": [
+    "check 命令在临时数据库中依次应用 up 与 down 迁移并对比 schema 与数据，验证可回滚性",
+    "snapshot 可生成包含指定版本完整 schema 与数据的单个 .all.sql 文件",
+    "check、snapshot、list 等命令无需连接实时数据库即可运行，配置全部通过命令行标志完成"
+   ],
+   "use_cases": [
+    "希望以纯 SQL 文件管理 MySQL 模式迁移、不引入 ORM 或 DSL 的团队与个人",
+    "在 CI/CD 脚本中通过 migy list 输出文件列表并交由 mysql 客户端执行迁移",
+    "基于快照文件快速初始化新数据库或审查迁移的累积效果"
+   ]
+  },
+  "sha": "06b9661fe9a7",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4491e40a2a9f": {
+  "identity": {
+   "one_liner": "自托管的汽车保养记录与 DIY 维修追踪应用，单 Docker 容器运行",
+   "review": "torq 是一个面向自己动手保养和修理车辆的用户的开源记录工具，使用 Go 与 React 构建，以单个约 29 MB 的 distroless Docker 容器运行，数据存于容器内 SQLite。它提供保养记录、维修看板、按里程/时间的提醒、离线车辆目录与 REST API，支持多用户角色权限、双因素登录与 Webhook 通知。",
+   "highlights": [
+    "提供保养记录与维修项目看板，条目可记录品牌、规格、零件号、费用、OBD2 故障码、扭矩规格与照片",
+    "内置离线车辆目录，支持通过德国 HSN/TSN 或品牌→车型→底盘代码检索技术参数，数据源自 KBA、vehicle-makes-models 与 RDW（ODbL 1.0 许可）",
+    "支持按距离或时间的提醒、工时计量、双因素认证与 Passkey、REST API（含 openapi.yaml 契约）及 Discord/ntfy/Gotify/Home Assistant Webhook 通知"
+   ],
+   "use_cases": [
+    "为自有汽车或摩托车记录机油更换、滤芯、刹车等保养历史与费用",
+    "在自托管环境管理拖拉机、发电机等设备的运行小时与周期性提醒",
+    "通过只读共享链接向修理厂或买家展示车辆的保养历史"
+   ]
+  },
+  "sha": "4491e40a2a9f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90f9703e6023": {
+  "identity": {
+   "one_liner": "基于 Steam 市场公开数据、给出可解释 0–100 评分的 CS2 饰品网站",
+   "review": "Lodout 是一个展示 Steam 社区市场公开数据的网站，为数百个 CS2 饰品生成每日多次刷新、各因子及分值均可见的 0–100 评分，并提供手续费后回本价格、历史恢复频率等计算，覆盖约 33,000 件物品的全市场搜索。数据由独立 worker 定期采集，页面访问不触发 Steam 请求。技术栈为 Python/Flask/SQLite，需 Python 3.12+，支持 Docker 部署。",
+   "highlights": [
+    "可解释的 0–100 评分，每个因子及其分值在物品页展示，每日刷新数次",
+    "全市场爬取约 33,000 件物品，每日约一次，为无评分物品补充近期价格",
+    "1,500+ 离线测试、视觉回归比对，以及服务器上每日无前视偏差的回测"
+   ],
+   "use_cases": [
+    "查询 CS2 饰品价格、历史与评分因子明细",
+    "登录 Steam OpenID 后将公开库存作为组合管理并导出 CSV",
+    "在本地或 Docker 环境运行站点与数据采集 worker 进行学习研究"
+   ]
+  },
+  "sha": "90f9703e6023",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3087,5 +3087,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b6026c12a122": {
+  "identity": {
+   "one_liner": "基于 Ansible 角色自动化安装 Oracle 单实例、Oracle Restart 及 RAC 数据库环境",
+   "review": "ansible-oracle 是一组 Ansible 角色，用于在干净的 RHEL 系 Linux 机器上自动完成 Oracle 数据库环境安装，覆盖单实例、带 ASM 的 Oracle Restart 以及集群版 Grid Infrastructure/RAC/RAC One Node。README 注明 RAC 相关任务未经测试可能无法运行。前置要求 ansible-core 2.16–2.19、Oracle Linux >= 8，支持 Oracle Database/Restart 19c 与 26ai。",
+   "highlights": [
+    "支持自动安装单实例数据库（含/不含 Oracle Restart）、带 ASM 的 Oracle Restart 以及 RAC/RAC One Node",
+    "提供入门指南、Vagrant on Windows、Data Guard、Oracle Restart 等文档，并包含 APEX/ORDS、AutoUpgrade、RMAN 备份等进阶主题",
+    "声明前置条件：ansible-core 2.16–2.19、RHEL 系 Linux >= 8、Oracle Database 19c/26ai"
+   ],
+   "use_cases": [
+    "从干净的 Linux 机器批量部署配置完成的 Oracle 单实例数据库环境",
+    "搭建带 ASM 的 Oracle Restart（单机 Grid Infrastructure）环境",
+    "实验或文档化 RAC/RAC One Node 安装流程（项目注明该部分未测试）"
+   ]
+  },
+  "sha": "b6026c12a122",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7f59fb09ba2": {
+  "identity": {
+   "one_liner": "本地虚拟机管理 CLI，用 Ansible 兼容 YAML 清单在 macOS/Linux 上启动固定 IP 的 QEMU 虚拟机",
+   "review": "Barn 是一个 Go 编写的命令行工具（Apache 2.0 协议），读取 Ansible 兼容的 YAML 清单，在 macOS 和 Linux 上通过 QEMU（HVF/KVM，跨架构用 TCG）创建带固定 IP、SSH 访问和测试数据盘的本地虚拟机，也可在 Apple Silicon 上借助 Virtualization 框架创建 macOS 虚拟机。面向开发测试场景，同一份清单可直接供 Pigsty 部署 PostgreSQL 等服务使用，但安装 Pigsty 服务本身是独立步骤。",
+   "highlights": [
+    "支持 Ansible 兼容 YAML 清单定义节点，虚拟机具备固定 IP、SSH 访问和测试数据盘，可与 Pigsty 共用同一份清单",
+    "提供 barn resize/recreate/destroy/purge 等生命周期命令，支持热插拔 CPU/内存调整与节点级选择器操作",
+    "在 Apple Silicon 上通过 barn mac 子命令创建 macOS 27 虚拟机，包含桌面、SSH、共享文件夹和剪贴板共享（每 Mac 同时运行上限两个）"
+   ],
+   "use_cases": [
+    "在 macOS 或 Linux 本机搭建多节点 Linux 开发测试实验环境",
+    "以同一份清单启动虚拟机后，用 Pigsty 部署 PostgreSQL 等服务",
+    "在 Apple Silicon 上通过 QEMU TCG 运行 amd64 客户机进行兼容性测试"
+   ]
+  },
+  "sha": "d7f59fb09ba2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "774c1ec817b3": {
+  "identity": {
+   "one_liner": "自托管邮件客户端，单容器加单个SQLite文件聚合多个IMAP邮箱。",
+   "review": "nexmail 以一个容器和单个 SQLite 文件的形式运行，聚合多个 IMAP 邮箱，提供会话视图、全文搜索、规则、联系人、任务、多用户及 OpenID Connect 登录。前端为 React，后端为 FastAPI。标签以 IMAP 关键字存储于服务器。README 提示当前版本 0.35.1 仍处早期，建议先在非重要邮箱上试用。",
+   "highlights": [
+    "聚合多个 IMAP 邮箱并提供合并收件箱视图，基于服务器 SPECIAL-USE 标志识别垃圾箱和归档文件夹",
+    "全文搜索覆盖本地缓存内容，并可按需调用服务端 IMAP SEARCH，界面标明搜索覆盖范围",
+    "标签以 IMAP 关键字存于服务器，会话折叠、定时发送、撤回发送、Snooze 等通过服务器文件夹实现，对其他客户端可见"
+   ],
+   "use_cases": [
+    "家庭实验室（homelab）环境中自托管邮件，替代网页邮箱方案",
+    "需要在一个界面同时查看多个 IMAP 邮箱的用户",
+    "多用户部署，配合 OpenID Connect 登录的自建邮件前端"
+   ]
+  },
+  "sha": "774c1ec817b3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca77cb9c7056": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL 数据库审计追踪引擎，通过触发器与应用侧适配器记录变更。",
+   "review": "Auditstream 是面向 PostgreSQL 的开源审计追踪引擎：应用不直接写审计行，适配器在查询上附加 actor（SQL 注释或 set_config），生成的触发器将变更写入 auditstream.changes 表，CLI 可导出历史。支持 PostgreSQL 15–19，提供 TypeScript SDK；目前为 v0.1 预发布版本，MySQL 尚未支持，且触发器被禁用或会话以 replica 角色运行时会绕过捕获。",
+   "highlights": [
+    "为指定表生成触发器，将 INSERT/UPDATE/DELETE 变更写入 auditstream.changes 历史表，并支持排除指定列（如 password_hash）",
+    "提供 pooler-safe actor 附加方式：SQL 注释（兼容 SQLcommenter）或 set_config，CLI 含 init 与 verify 命令，verify 可检测触发器漂移",
+    "通过 GitHub Releases、Homebrew、npm、GHCR 分发 CLI，发布产物附带 SLSA 构建证明；MIT 许可，CI 强制禁用 unsafe Rust"
+   ],
+   "use_cases": [
+    "需要为 PostgreSQL 表记录变更历史（含操作者标识）以用于合规或审计场景的团队",
+    "使用 PgBouncer/RDS Proxy 等连接池的应用，希望审计 actor 信息在池化连接下仍可正确关联",
+    "需要追踪人类用户与委托 AI 代理写入来源（actor_source）的应用，可使用 Prisma、Drizzle 或任意语言的普通 SQL 驱动"
+   ]
+  },
+  "sha": "ca77cb9c7056",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

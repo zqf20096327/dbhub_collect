@@ -3590,5 +3590,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5975d69162dd": {
+  "identity": {
+   "one_liner": "LeetCode 题解集合仓库，按题号区间组织 Java 等多语言解答",
+   "review": "该仓库收录 LeetCode 算法题（按题号 1–4999 分五个区间组织）、数据库、Shell 及 JavaScript 题目的解答，并包含按 LeetCode 75 模式整理的数据结构与算法总结。面向刷题与面试准备者，每日更新。使用时需安装 IntelliJ 并以 Gradle 项目导入克隆的仓库；若出现 Java 版本识别错误，README 提示改用本地 Gradle 发行版路径。",
+   "highlights": [
+    "按题号区间（1–999 至 4000–4999）分目录组织算法题解",
+    "包含数据库、Shell、JavaScript 全部题目的解答，另附 LeetCode 75 模式的数据结构与算法总结",
+    "以 Gradle 项目形式提供，支持在 IntelliJ 中导入运行"
+   ],
+   "use_cases": [
+    "准备编程面试时查阅特定 LeetCode 题目的 Java 解答",
+    "练习 SQL（MySQL）、Bash Shell 类 LeetCode 题目",
+    "按 LeetCode 75 模式分类复习数据结构与算法知识点"
+   ]
+  },
+  "sha": "5975d69162dd",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "097567641bd9": {
+  "identity": {
+   "one_liner": "介于编码代理与 Git 之间的 Go 静态二进制，用 AST 门禁拦截代理提交中的捷径代码",
+   "review": "Nomos 是一个 Apache 2.0 的静态 Go 二进制，安装后置于编码代理（Claude Code、Cursor 等）与 Git 之间，在 feat/* 分支提交时运行 42 个多语言 AST 门禁，拦截跳过的测试、空实现、超长函数和泄漏的密钥，并以 0 LLM token 运行。开发者通过 nomos xray 做只读扫描、nomos init 初始化基线与钩子，日常 Git 工作流保持不变。",
+   "highlights": [
+    "支持 Go、TypeScript/Svelte、Python、Rust、Ruby、C/C++、Java、Kotlin、C# 等 11 种语言的 AST 检查，单文件验证约 24ms，不消耗 LLM token",
+    "提供 nomos xray 只读扫描生成 AI Hangover Score（0-100 分级 A-F）、nomos init 基线棘轮模式、以及验证后才写入 mneme.db 的经验记忆",
+    "包含预工具安全拦截（阻止读取 ~/.ssh、~/.aws 等路径及云元数据 SSRF）、可选 --ci 生成 SARIF 工作流和 --worktrees 隔离工作树模式"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Cursor、Gemini CLI 等编码代理的团队，希望在提交层面自动约束跳过测试、弱化断言等行为",
+    "存量（brownfield）代码库接入代理协作时，通过棘轮基线避免既有遗留文件触发失败",
+    "需要限制代理访问敏感文件路径，或在 CI 中通过 SARIF 与 PR 门禁扩展验证的场景"
+   ]
+  },
+  "sha": "097567641bd9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76a0bd2ee29a": {
+  "identity": {
+   "one_liner": "自托管团队 AI 聊天：单个 Go 二进制加 Postgres 提供知识检索、MCP 工具与护栏",
+   "review": "Kera 是一个面向团队或公司的自托管 AI 聊天服务，用户在自有服务器上与本地（Ollama）或 OpenAI 兼容模型对话、检索公司知识、运行工具与定时任务。架构为单个 Go 二进制加带 pgvector 的 Postgres，不含 Redis 或独立向量库；部分功能（重排序、代码解释器、桌面任务）需另行启动对应服务。快速部署通过 Docker Compose 的 init.sh 完成，许可证为 Apache-2.0。",
+   "highlights": [
+    "支持 Ollama 及任意 OpenAI 兼容端点（含 Responses API），内置混合检索（向量加全文）与文档抽取/OCR",
+    "每次模型调用经过统一护栏：个人信息脱敏或拦截、提示注入与黑名单检查、审计日志",
+    "任务在重启或崩溃后从检查点恢复，仅需 Postgres，无需 Redis 或工作流服务器"
+   ],
+   "use_cases": [
+    "团队需要在自有服务器上部署带登录、分组与访问控制的内部 AI 聊天入口",
+    "企业需要将 PDF/DOCX 等文档建为知识库并支持定时同步与引用来源的问答",
+    "需要按用户记录模型花费、留存操作审计并对接 MCP/OpenAPI 工具服务的场景"
+   ]
+  },
+  "sha": "76a0bd2ee29a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

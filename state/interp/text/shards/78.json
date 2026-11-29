@@ -2930,5 +2930,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "90d760fdb674": {
+  "identity": {
+   "one_liner": "基于 Rust+Tauri 的本地优先笔记桌面应用，含块编辑器与全文搜索",
+   "review": "Thought Desk 是一个面向学生的本地优先开源笔记应用，使用 Rust、Tauri 和 Svelte 构建，数据存储在本机单个文件中，可离线使用。它提供页面嵌套、块编辑器、LaTeX 公式、日历、数据库视图与间隔重复闪卡，并支持邀请他人在单个页面上共同编辑。桌面版支持 Windows、macOS 与 Linux。",
+   "highlights": [
+    "块编辑器支持 / 命令与 Markdown 快捷方式，数学公式以 LaTeX 输入；数据库提供表格、看板、画廊、日历、时间线、表单等多种视图，并含公式、关联与自动化",
+    "数据以单文件形式保存在本地并可离线使用，无需注册账号；可随时导出全部页面为 Markdown（可作为 Obsidian vault 打开）、数据库为 CSV",
+    "支持邀请朋友在单个页面上实时共同编辑，共享范围限于该页面；提供 Ctrl K 全局搜索、标签页/分屏、提醒与可自定义快捷键"
+   ],
+   "use_cases": [
+    "学生管理课程页面、作业截止日期与课程表（可从 Canvas、Google Calendar 或 Outlook 导入）",
+    "在笔记中直接编写闪卡并用间隔重复方式复习",
+    "将阅读清单、任务等信息组织为数据库并在多种视图间切换，或导出 Markdown/CSV 迁移到其他工具"
+   ]
+  },
+  "sha": "90d760fdb674",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cec8cb4535c8": {
+  "identity": {
+   "one_liner": "将多个 S3 兼容后端聚合为单一 S3 端点的存储编排层",
+   "review": "s3-orchestrator 是用 Go 编写的存储编排服务，在多个 S3 兼容后端（OCI、B2、MinIO、R2 等）前提供统一 S3 端点。它通过自建元数据库跟踪对象分布，实现按后端字节/请求/流量配额、N 副本复制、读故障转移、zstd 压缩与信封加密。面向 homelab、自托管 MinIO 用户及需要多云冗余的小团队；多实例部署需 PostgreSQL。",
+   "highlights": [
+    "支持可配置副本数的跨后端复制、读故障转移、完整性校验（scrubber）与后端 cordon/drain/rebalance 运维操作",
+    "提供每后端字节、月度请求、ingress/egress 配额，写满自动溢转到下一后端",
+    "支持 AES-256-GCM 信封加密（密钥可内联、文件或 Vault Transit）与分块 zstd 压缩，对客户端透明"
+   ],
+   "use_cases": [
+    "叠加多个云厂商免费额度组成更大的虚拟存储空间",
+    "为本地 MinIO 实例添加自动云端备份副本",
+    "在不修改应用代码的情况下迁移或更换 S3 存储提供商"
+   ]
+  },
+  "sha": "cec8cb4535c8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a99bc020ea8": {
+  "identity": {
+   "one_liner": "为编码代理构建本地 SQLite 代码图，基于 WASM Tree-sitter 索引符号与调用边。",
+   "review": "Plexer 是一个面向编码代理的本地代码索引 CLI：用内置 WASM Tree-sitter 解析 36 种语言及单文件组件，将符号、调用边与精确行区间写入 `<repo>/plexer/` 下的 SQLite（`node:sqlite` WAL）存储，通过 BM25F 与 PageRank 排序查询。提供 ask/skeleton/read/callers/blast 等命令，可向 Claude Code、Codex、Cursor 等 12 类宿主写入指令、钩子或 MCP 配置；需 Node.js >= 22.13，卸载用 `plexer uninstall --yes`。",
+   "highlights": [
+    "用 WASM Tree-sitter 解析 36 种语言与 SFC，以 dirty-cone 方式重建变更模块及其受影响导入方",
+    "提供 ask、skeleton、read、callers、grep、map、blast、health、viz 等命令，支持 `--json` 与 BM25F/PageRank 排序",
+    "`plexer mcp` 以 stdio JSON-RPC 2.0 暴露 9 个 `plexer_*` 工具，支持多仓库联邦查询"
+   ],
+   "use_cases": [
+    "让编码代理按符号与行区间检索定义、调用者与影响范围，减少整文件读取",
+    "跨 Claude Code、Gemini CLI、Cursor 等宿主统一接入代码索引与生命周期钩子",
+    "对仓库运行静态健康扫描并管理 `plexer/.health/` 分诊队列，或用 Canvas 视图浏览代码图"
+   ]
+  },
+  "sha": "7a99bc020ea8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

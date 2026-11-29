@@ -3306,5 +3306,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "449cf0000501": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Workers 的多租户 SaaS 起始套件，含 Hono API、React UI 与 zod 共享契约。",
+   "review": "Rocketflare 是一个以复制方式使用的多租户 SaaS 起始代码库，面向需要构建内部工具或 B2B 产品的团队。单仓库内包含租户、登录、角色权限、后台任务、实时、文件存储、AI 层与 CLI，运行于 Cloudflare Worker 之上并连接 Postgres。使用方式为克隆后断开历史、由 Claude Code 技能驱动重命名与部署，并通过 /rf-upgrade 将后续版本改动移植进副本，不向原仓库合并。",
+   "highlights": [
+    "一个 Worker 同时导出 fetch、queue、scheduled，并包含 Durable Object 与 Workflow；API 使用 Hono 4、zod 契约与 CASL abilities",
+    "支持多租户/单租户同一 schema 切换（TENANCY_MODE），每个租户表附带 RLS 策略，默认按谓词过滤，可设 TENANT_SCOPE_MODE=enforce 启用",
+    "登录支持 magic link、OAuth（Google/Microsoft）、任意 OIDC issuer 与租户 API key；数据库为 Postgres 17 + pgvector，本地 Docker、部署走 Neon serverless driver 或 Hyperdrive"
+   ],
+   "use_cases": [
+    "需要租户隔离、角色权限与后台任务的 B2B SaaS 产品起点",
+    "企业内部工具，将每个业务流程作为一个领域加入同一应用",
+    "作为 MCP 之上的受管工具服务器，与既有 agent 平台配合使用"
+   ]
+  },
+  "sha": "449cf0000501",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "698006503708": {
+  "identity": {
+   "one_liner": "基于 React+FastAPI 的模块化交易工作台，内置沙箱 Pine Script 运行时。",
+   "review": "EdgeLab 是一个模块化交易工作台，提供多窗格交互图表、历史回放回测、交易日志与自定义指标执行，面向做市场分析、策略回测和交易复盘的用户。前端用 React+Vite 与 lightweight-charts，后端为 FastAPI，Pine Script v5/v6 在隔离沙箱中运行。默认以 Docker Compose + SQLite 启动，可选 PostgreSQL/TimescaleDB/Redis/PgBouncer 性能栈；许可证为 AGPL-3.0-only。",
+   "highlights": [
+    "内置沙箱引擎，可运行 Pine Script v5/v6 指标与策略",
+    "支持历史 K 线回放与多时间周期回测，市场数据通过 datasets/ 目录下的 CSV 自动索引入目录",
+    "默认 SQLite + Docker Compose 零配置启动，可选 PostgreSQL/TimescaleDB/Redis/PgBouncer 数据栈"
+   ],
+   "use_cases": [
+    "加载历史 CSV 数据做 K 线图表分析与多周期回放",
+    "在沙箱中编写并执行 Pine Script 指标与策略",
+    "记录交易日志并按标签分类查看绩效指标"
+   ]
+  },
+  "sha": "698006503708",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

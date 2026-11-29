@@ -3313,5 +3313,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f00ab05baaaa": {
+  "identity": {
+   "one_liner": "基于变更数据捕获将 PostgreSQL/MySQL/MariaDB 实时同步到 Elasticsearch/OpenSearch 的工具",
+   "review": "PGSync 是一个开源 CDC 工具，读取 PostgreSQL、MySQL 或 MariaDB 的变更，写入 Elasticsearch 或 OpenSearch。用户以 JSON 定义表到文档的映射，工具自动生成 JOIN 查询并反规范化嵌套关系文档；同步基于逻辑复制/WAL 或触发器，支持检查点恢复、按提交顺序写入，并提供 --monitor 终端面板查看事件与吞吐。运行依赖 Python 3.10+ 和 Redis（WAL 模式可选），支持 Docker/pip 安装及 django-pgsync 集成。",
+   "highlights": [
+    "通过逻辑复制（PostgreSQL WAL）或二进制日志（MySQL/MariaDB binlog）实时捕获变更，可从检查点恢复",
+    "以 JSON 配置定义文档结构，自动生成 JOIN 查询并将多表关系反规范化为嵌套文档，关联表变更自动更新文档",
+    "内置 replace/rename/concat 字段变换（可组合、可用于嵌套子文档），并提供 --monitor 终端面板显示事件、吞吐、slot lag 与错误"
+   ],
+   "use_cases": [
+    "以关系数据库为数据源、需要将数据写入 Elasticsearch/OpenSearch 供搜索使用的场景",
+    "需要将多表关联数据组织为嵌套/反规范化搜索文档的场景",
+    "使用 Django 的项目可通过 django-pgsync 集成；已有 Docker Compose 编排（含 Kibana/OpenSearch profile）可快速搭建环境"
+   ]
+  },
+  "sha": "f00ab05baaaa",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5cefb5ef5c68": {
+  "identity": {
+   "one_liner": "面向 CPU 与 GPU 的字符串处理库性能基准测试套件，用 Rust 与 Python 运行。",
+   "review": "StringWars 是为 StringZilla C/C++/CUDA 库（含 Rust 与 Python 绑定）搭建的基准对比仓库，覆盖 memchr、rapidfuzz、aho_corasick、polars 等多个 Rust 生态库，测试子串搜索、多模式匹配、哈希、编辑距离、排序、加密等操作的吞吐量。支持 Intel/Arm SIMD 与 NVIDIA GPU，通过环境变量控制数据集与分词方式。结果覆盖特定硬件平台，需自行复现验证。",
+   "highlights": [
+    "覆盖子串搜索、多模式匹配、哈希、编辑距离、UTF-8 处理、排序、随机生成、加密等基准类别",
+    "支持 Intel AVX-512、Arm SVE/SVE2 SIMD 指令集与 NVIDIA CUDA GPU",
+    "基准通过环境变量（STRINGWARS_DATASET、STRINGWARS_TOKENS、STRINGWARS_FILTER 等）控制数据集、分词与硬件选择"
+   ],
+   "use_cases": [
+    "评估字符串处理库在特定 CPU/GPU 硬件上的吞吐量表现",
+    "复现或扩展 SIMD 加速字符串操作的基准测试",
+    "为 StringZilla 库的功能（搜索、哈希、编辑距离等）提供对照测试环境"
+   ]
+  },
+  "sha": "5cefb5ef5c68",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b0f3689afab": {
+  "identity": {
+   "one_liner": "面向 SQL 数据库的隐私优先 MCP 服务器，在服务端对敏感数据脱敏后返回给 AI 客户端。",
+   "review": "dbmcp 是一个 MCP 服务器，连接 MySQL、MariaDB、PostgreSQL 和 SQLite，默认只读，在服务端对查询结果中的邮箱、电话、银行卡号、身份证号、API 密钥等模式匹配值进行替换脱敏，AI 客户端只见占位 token。支持 48 种内置数据类型检测、列级规则、SSH 隧道与 stdio/HTTP 传输。适合通过 Claude Desktop、Cursor 等 MCP 客户端访问生产或含敏感数据数据库的开发者。",
+   "highlights": [
+    "默认开启脱敏：用带键 token 替换敏感值以保持相同值可计数、分组和连接；内置 48 种数据类型检测（含校验和验证），可选本地模型识别姓名、地名、公司名，检测均在服务端完成",
+    "提供 objects、read、write、explain 四个 MCP 工具；默认只读，无法证明安全的语句在执行前被拒绝，数据库错误中会回显规则值的被扣留，结果被标记为不可信数据",
+    "支持 stdio 与 HTTP 传输、SSH 隧道（内嵌客户端）、分层配置（环境变量、env 文件、YAML 配置文件）"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor、Claude Code 等支持 MCP 的客户端中查询 MySQL、MariaDB、PostgreSQL 或 SQLite 数据库",
+    "需要限制 AI 客户端接触敏感字段（如薪资、个人信息列）的数据库分析场景",
+    "通过 SSH 堡垒机或 HTTP 传输远程访问数据库，需配置认证 token 与 Origin 白名单"
+   ]
+  },
+  "sha": "7b0f3689afab",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d9736348c30": {
+  "identity": {
+   "one_liner": "孟加拉国行政区划数据集，以零依赖类型化 npm 包及多种数据库转储格式提供",
+   "review": "该包收录孟加拉国 8 个专区、64 个县、500 个乌帕齐拉和 26 个都市警区数据，提供查询、校验、反向查找、搜索与双语自动补全 API，支持 CommonJS、ESM 和 TypeScript。同份数据还以 MySQL、PostgreSQL、SQLite、MongoDB 转储及 JSON 形式发布，供非 JavaScript 项目使用；地理编码来源于 UN OCHA 发布的 BBS 数据（CC BY-IGO）。",
+   "highlights": [
+    "包含 8 个专区、64 个县、500 个乌帕齐拉、26 个都市警区和 12 个市政团体，数据随包内置、函数同步执行、零依赖",
+    "支持县/专区名称别名与大小写不敏感匹配，suggest 函数提供英语和孟加拉语搜索及容错排序",
+    "同一数据提供 MySQL、PostgreSQL、SQLite、MongoDB 转储文件及可通过 jsDelivr CDN 直接获取的 JSON"
+   ],
+   "use_cases": [
+    "构建孟加拉国地址表单和专区→县→乌帕齐拉级联下拉框",
+    "校验用户输入的行政区名称或查询地点所属县/专区",
+    "非 JavaScript 项目（PHP、Python、Go 等）导入 SQL/MongoDB 转储使用行政区划数据"
+   ]
+  },
+  "sha": "8d9736348c30",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8f5d212d107": {
+  "identity": {
+   "one_liner": "dubdigger.com 背后的策展 SQLite 数据集，收录 dub techno 等艺人厂牌关系。",
+   "review": "该项目是 dubdigger.com 网站底层的独立数据库，基于 Discogs 数据构建，覆盖 dub techno、deep、ambient 及实验性艺人和厂牌。核心机制是按核心风格圈定种子，经 channel_a（合作艺人）和 channel_b（核心厂牌）两条规则吸纳发行物，并为每个名字给出五级相关度评级，含 lineage 传统与人工覆盖。数据不包含曲目单、封面等 Discogs 已有内容，仅存 Discogs id 以便回连。适合想自建查询、分析场景关系的研究者与乐迷。许可为 CC BY-NC 4.0，禁止商用；schema 可能随月度 dump 变更。",
+   "highlights": [
+    "单个 SQLite 文件（约 200 MB，压缩 70 MB）包含 306,532 位艺人、109,524 个厂牌、1,055,834 张发行物及约 397 万条合作关系",
+    "每条记录带相关度评级（五级）及其依据字段：measured、lineage、override_reason、seed_ratio",
+    "另在 Hugging Face 提供 Parquet 文件可在线浏览，所有 id 均为 Discogs id 可回连原始数据"
+   ],
+   "use_cases": [
+    "用 SQL 探查艺人合作网络（如查询某艺人合作最多的对象及共同发行数）",
+    "分析厂牌阵容与场景核心的关联度（如按 seed_ratio 与发行年份区间统计）",
+    "研究 cultural lineage 对评级的影响（如 lineage 字段如何把 roots dub 等传统的艺人提级）"
+   ]
+  },
+  "sha": "e8f5d212d107",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

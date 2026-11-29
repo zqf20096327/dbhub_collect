@@ -3484,5 +3484,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "58953c6e28f6": {
+  "identity": {
+   "one_liner": "终端中的 AI 数据分析代理，本地执行自然语言生成的 SQL 查询。",
+   "review": "Qwery 是运行在终端 TUI 中的 AI 数据分析工具，用户用自然语言提问，系统生成 SQL 并在本地查询引擎（DuckDB）执行。包含 DataAgent（分析）与 CodingAgent（构建脚本）两个代理，通过扩展支持 PostgreSQL、MySQL、ClickHouse、CSV、Parquet、S3 等数据源，模型可自选（Ollama、OpenAI 兼容端点等）。行级数据不发送给 LLM，仅传递 schema 与聚合结果；敏感列只允许 COUNT。项目处于活跃开发阶段，README 明确尚未适合生产使用。",
+   "highlights": [
+    "通过 modelVisibility 配置限制模型可见数据：strict 模式仅返回聚合行，grouped 模式返回 GROUP BY 结果，并可设 maxGroups/minGroupSize 上限",
+    "内置个人数据检测器标记敏感列（邮箱、电话、IP 等），敏感列只可计数，不可分组、过滤或返回",
+    "支持 headless 模式（qwery -p ... --json）用于脚本与 CI，退出码区分用法错误与数据源/代理失败"
+   ],
+   "use_cases": [
+    "在终端用自然语言查询多个已配置数据源并本地执行",
+    "通过 Ollama 本地模型在无云端 API 的情况下进行数据分析",
+    "在脚本或 CI 中以 headless 模式运行单轮查询并解析 JSON 输出"
+   ]
+  },
+  "sha": "58953c6e28f6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

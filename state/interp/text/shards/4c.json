@@ -3709,5 +3709,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3a2af1b06e63": {
+  "identity": {
+   "one_liner": "本地插件，将编码代理的工具输出存入本地 SQLite 并按需检索，减少上下文占用",
+   "review": "Context Mode 是一个运行在本地的插件，支持 Claude Code、Codex、Gemini CLI、Copilot CLI 等 11 个编码代理。它通过 hooks 将工具执行放入本地沙箱，完整输出存入项目目录下的 SQLite 索引（~/.context-mode），代理通过 ctx_execute、ctx_index、ctx_search 等 9 个 MCP 工具按需查询结果。README 称其在 10KB 以上输出的测试样本中，进入上下文的字节数中位数减少 99.4%。该插件采用源码可得许可证（ELv2），安装后可离线运行；同名的 Gateway 为独立托管服务，需另行订阅。",
+   "highlights": [
+    "在本地沙箱中运行工具并生成 SQLite FTS5 索引，代理通过 9 个 MCP 工具检索所需片段",
+    "支持 11 个编码代理，通过各自插件市场、扩展或 npm 安装，安装后可离线工作",
+    "代码模式（Code Mode）允许代理编写脚本处理数据，仅脚本打印内容进入上下文"
+   ],
+   "use_cases": [
+    "需要代理抓取网页或处理大量文件输出，又不希望原始输出占满上下文窗口的场景",
+    "长会话调试中需要在压缩（compaction）后恢复历史信息",
+    "需求数据留在本机、不使用遥测的本地化工作环境"
+   ]
+  },
+  "sha": "3a2af1b06e63",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85ef15cfdc13": {
+  "identity": {
+   "one_liner": "自托管单用户基础设施开销记账面板，通过托管商 API 自动同步余额与账单。",
+   "review": "Infra Billing Panel 是一个自托管、单用户的个人基础设施开销记账面板，用于记录 VPS、独立服务器、域名、CDN、对象存储等服务的费用。面板通过 API 连接约 30 家托管商（如 Hetzner、Vultr、AWS、Cloudflare），自动同步账户余额、资源列表和扣费日期，并按日保存余额快照。无 API 的服务商需手动记录。技术栈为 NestJS + PostgreSQL + React，通过 Docker 部署，要求部署方配备带 TLS 的反向代理。",
+   "highlights": [
+    "自动同步约 30 家带 API 的托管商的余额、资源列表与扣费日期，并保存按日的余额快照；无 API 的服务商提供手动记录方式",
+    "支持多币种记账与换算到基础币种，汇率可使用俄罗斯央行数据或手动设置；提供月/年支出分析、未来扣费预测及 Telegram 通知（支持 SOCKS5 代理）",
+    "提供登录方式（密码 / WebAuthn passkey / Telegram OpenID Connect，三者为可选项而非二要素）、AES-256-GCM 加密的服务商令牌存储、Bearer 令牌的 REST API，以及位于 /api/mcp 的 MCP 服务器"
+   ],
+   "use_cases": [
+    "个人使用者将分散在多家托管商的服务器、域名、CDN 等资源费用集中到一处记账，查看月度/年度支出与未来扣费",
+    "需要定时同步账户余额、接收低余额和即将扣费的 Telegram 提醒的场景",
+    "需要通过 REST API 或 MCP 客户端以编程方式读取（或写入）服务、付款与同步数据的自托管环境"
+   ]
+  },
+  "sha": "85ef15cfdc13",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b34f18d814d8": {
+  "identity": {
+   "one_liner": "自托管 DuckDB 服务端，提供 REST API 与 Web 管理界面",
+   "review": "WebDuck 是自托管的 DuckDB-as-a-Service 服务端，面向希望向客户提供开箱即用 DuckDB 管理界面的网站托管商。基于 FastAPI 实现，分 JWT 保护的管理 API 与项目密钥保护的数据库 API，附 NiceGUI Web UI；数据以 DuckDB 文件按项目目录存储，采用单写多读的文件锁并发模型。无内置 TLS，需反代终止 HTTPS；Linux x86_64 需 AVX2 指令集。支持 pip 与 Docker 安装。",
+   "highlights": [
+    "REST API 分两层：/admin/* 用 JWT 鉴权管理项目与数据库，/db/* 用项目密钥执行 SQL 及 CSV/Parquet/JSON 导入导出",
+    "Web UI 提供 SQL 编辑器（多语句执行、查询历史）、树形数据浏览与单元格编辑、软删除回收站、仪表盘流量监控",
+    "按数据库粒度支持只读写保护与 bcrypt 密码哈希，并发访问通过每文件读写锁实现（并行读、独占写）"
+   ],
+   "use_cases": [
+    "托管商为客户 bundled 提供 DuckDB 数据库管理与分析界面",
+    "通过 REST API 对 CSV/Parquet/JSON 数据执行 SQL 查询与导入导出",
+    "用 Docker 自托管并经 Nginx/Caddy/Traefik 反向代理提供 HTTPS 访问"
+   ]
+  },
+  "sha": "b34f18d814d8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67bc0a2a6bd1": {
+  "identity": {
+   "one_liner": "自托管个人网站与作品集构建器，按受众分视图展示内容",
+   "review": "Facet 是一个 MIT 许可的自托管个人网站与作品集应用，用于在同一站点集中管理个人档案、工作经历、项目、文章与演讲，并可为不同受众（招聘者、会议组织者、客户）提供不同视图。技术栈为 Go + PocketBase + SQLite 后端，SvelteKit 前端，Caddy 反代，打包为单容器，支持 Docker 与 Unraid 部署。README 提示支付、课程、Newsletter 等较新功能存在限制，需先阅读路线图。",
+   "highlights": [
+    "内容存于本机 SQLite 数据库与 uploads 目录，可脱离云账号运行",
+    "支持公开、可过期分享链接、密码保护与私密四种可见级别，并包含 GitHub 导入、简历导入与可选接入自有 AI 供应商",
+    "提供 RSS、iCal、sitemap、JSON/YAML 导出及带签名 webhook 的 REST API，内置双因素登录与每日备份"
+   ],
+   "use_cases": [
+    "在 Docker 或 Unraid 上自托管个人主页，向不同受众分享简历、项目案例与演讲列表",
+    "需要按链接分发可过期或密码保护的页面（如客户提案、简历 PDF）的场景",
+    "个人内容集中管理并需要数据导出与 API 集成的用户"
+   ]
+  },
+  "sha": "67bc0a2a6bd1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66dd7adfd60c": {
+  "identity": {
+   "one_liner": "Rust + Axum 编写的可自托管 CRM 后端，API 兼容 Twenty，元数据驱动、多租户。",
+   "review": "Squid-CRM 是一个由 Rust API 服务器（Axum + PostgreSQL，提供 GraphQL 与 REST 数据接口）和第一方 Next.js 前端组成的自托管 CRM，面向需要自部署客户关系管理系统的团队。实现覆盖认证、多租户（每 workspace 一个 schema）、RBAC、自定义对象、搜索、文件与 webhook，API 与 Twenty 兼容；项目处于 alpha 阶段，OAuth、2FA、工作流引擎等仍在路线图中，许可证为 AGPL-3.0。",
+   "highlights": [
+    "后端编译为单个静态二进制，唯一必需的外部服务为 PostgreSQL；提供 /graphql、/rest 数据接口及 /openapi.json 发现端点",
+    "元数据驱动的对象模型：标准与自定义对象/字段在运行时存储和编辑，自定义对象会创建物理表和标量/关系列",
+    "安全机制包含 Argon2id 密码、短时效 HS256 JWT、哈希存储的轮换 refresh token 与 API key、Origin 检查及逐请求租户成员校验"
+   ],
+   "use_cases": [
+    "需要自托管且 PostgreSQL 依赖的 CRM 后端，通过 GraphQL/REST 供自有应用集成",
+    "依赖 Twenty API 的应用，需要一个兼容该 API 的可自部署服务端",
+    "需要运行时自定义对象、角色权限（RBAC）与 webhook 事件投递的内部客户数据管理系统"
+   ]
+  },
+  "sha": "66dd7adfd60c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9c687afb4a1": {
+  "identity": {
+   "one_liner": "面向 GBase 8s 数据库的纯 Go database/sql 驱动",
+   "review": "这是南大通用（GBase）官方发布的 GBase 8s Go 驱动镜像仓库，实现 Go 标准库 database/sql 接口，支持连接池、预处理语句、事务、Context、TLS/SSL 及 GBase 8s 数据类型映射。提供 DSN、Config、Connector 三种配置方式，含超时、sqlmode、区域设置等参数。要求 Go 1.19+、GBase 8s V10+，采用 GRSL 受限源码许可，商业部署与分发须遵守 LICENSE 条款。",
+   "highlights": [
+    "纯 Go 实现，无需 CGO，兼容 database/sql 标准接口",
+    "支持 DSN、Config 结构体和 Connector 三种连接配置方式及 TLS/SSL 连接",
+    "提供 sqlmode 兼容模式、DB_LOCALE/CLIENT_LOCALE 区域设置和 wireTrace 协议调试跟踪等参数"
+   ],
+   "use_cases": [
+    "Go 应用程序连接和操作 GBase 8s 数据库",
+    "需要在 Go 项目中管理事务、预处理语句与连接池的场景",
+    "使用 sqlmode 兼容模式或中文区域设置访问 GBase 8s 的应用"
+   ]
+  },
+  "sha": "e9c687afb4a1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

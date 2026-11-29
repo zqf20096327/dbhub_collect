@@ -4018,5 +4018,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ea6be8fa2798": {
+  "identity": {
+   "one_liner": "自托管考勤与排班应用，面向德国小微企业，内置劳动法合规检查。",
+   "review": "Soll 是一个自托管的开源工时记录与排班系统，按 Docker 单容器运行，数据存储于 SQLite，无需额外数据库服务。它围绕德国劳动法（ArbZG、MiLoG 等）提供工时打卡、排班、项目工时、按 GoBD 的不可篡改月度结算与 DATEV 工资导出等功能，面向德国小微企业。模块可按需开关，支持网页、PWA（含离线队列）和 Android 平板终端打卡。README 提示其非法律咨询，正式使用前需自行核对配置。",
+   "highlights": [
+    "支持网页、离线 PWA 和共享 Android 平板终端（PIN/QR/NFC）三种打卡方式",
+    "每次写入操作挂接审计哈希链，月度结算后生成含校验值的工时单 PDF，并输出 GoBD 流程文档",
+    "提供 REST API（含 OpenAPI 文档）与只读 MCP 服务器；界面支持德、英、土、波、乌、阿（RTL）六种语言"
+   ],
+   "use_cases": [
+    "需要按德国劳动法条款（§3/§4/§5 ArbZG、青少年与孕妇保护等）记录并核查员工工时的小型机构",
+    "需要从 Clockodo、Kimai、Personio、Excel/CSV 等来源迁移历史工时与班次数据的团队",
+    "需向 DATEV（LODAS、Lohn und Gehalt）导出工资数据并保留项目工时、预算与交接记录的记账流程"
+   ]
+  },
+  "sha": "ea6be8fa2798",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "076d85410ef9": {
+  "identity": {
+   "one_liner": "本地文档服务器：SQLite FTS5 索引 + MCP 工具向 AI 代理离线供给文档片段",
+   "review": "VirtuDoc 是一个面向 AI 编码代理的本地文档服务器：将 Markdown/RST/HTML 等本地文档按标题切块，索引进 SQLite FTS5 并通过 MCP 工具（find-library、get-library-docs）按 BM25 排序、在 token 预算内返回带标题路径的片段。适用于维护私有/内部文档并使用 MCP 客户端的开发者。全程离线、无 API 密钥；依赖 Python 3.11+，运行时仅依赖 markdown-it-py 与 mcp SDK，提供 Docker 安装方式。",
+   "highlights": [
+    "支持 Markdown (.md/.mdx)、reStructuredText (.rst)、纯文本 (.txt) 与 HTML 格式索引，按内容哈希增量更新，版本以独立 library id 区分",
+    "通过 MCP stdio 或 127.0.0.1 上的 streamable HTTP 提供 find-library 与 get-library-docs 工具，返回带标题路径、coverage、missing_identifiers 与过期项目笔记标记的结构化结果",
+    "使用 .virtudocignore（.gitignore 兼容语法）排除目录，查询按精确 AND → 词干 AND → OR 级联匹配，支持中英/俄语词形变化"
+   ],
+   "use_cases": [
+    "为编码代理提供私有仓库、内部规格或 vendored 文档树的离线检索上下文",
+    "需要在没有 API 密钥和请求限制的环境下向 MCP 客户端（Claude Code、Cursor、OpenCode）提供文档片段",
+    "按项目锁文件解析依赖版本，让代理检索项目实际使用的文档版本"
+   ]
+  },
+  "sha": "076d85410ef9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d3cfb275278": {
+  "identity": {
+   "one_liner": "共享账单分摊 Web 应用，实时计算群组余额并生成精确金额的收款二维码",
+   "review": "Hati（菲律宾语\"分摊\"）是一个面向合租室友、项目小组等共同开销人群的记账应用：成员记录各自支出，系统计算精确到最小货币单位的欠款与最少结清次数，并通过 WebSocket 轮询实现余额实时更新。它只记账不经手资金；技术上采用 React 19 + Express 5 + TiDB 部署于 Vercel，金额以整数最小单位存储避免舍入误差。",
+   "highlights": [
+    "支持均分、按精确金额、按百分比三种分摊方式，金额以货币最小单位整数存储",
+    "群组余额与动态列表通过 WebSocket 实时更新，无需刷新",
+    "比索群组内可保存最多 5 个 InstaPay 收款二维码，付款时自动填入精确金额；支持 Google/GitHub 登录"
+   ],
+   "use_cases": [
+    "室友、项目组或朋友圈分摊共同开销并跟踪相互欠款",
+    "生成含精确金额的收款二维码，方便债务人通过 GCash、Maya 或银行完成转账并登记凭证",
+    "需要按月导出 CSV 消费报表、按类别查看支出分布的场景"
+   ]
+  },
+  "sha": "5d3cfb275278",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

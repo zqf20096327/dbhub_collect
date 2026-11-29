@@ -3255,5 +3255,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1ab98f95b421": {
+  "identity": {
+   "one_liner": "纯 C# 编写的 .NET 内嵌数据库，含 LSM 存储、列式索引与 HNSW 向量检索。",
+   "review": "DataVo 是面向 .NET 8/9/10 应用的进程内嵌入式数据库，由 DataVo.Core 等多个 NuGet 包组成，通过 dotnet add package 安装后即可创建 Context 使用。它提供内嵌 SQL、LSM 持久化（WAL 加 fsync）与 InMemory 两种模式、Z-set 增量视图，以及通过 Roslyn 源生成器在编译期生成 LINQ 的 DataVo.Generators 包。它不是客户端/服务器数据库，单进程持有数据库目录，无复制功能，SQL 方言为自有实现，EF Core 桥为预览状态。",
+   "highlights": [
+    "提供 InMemory 与 LSM 两种存储模式，LSM 模式可配置严格 fsync 以支持掉电持久化",
+    "支持 VECTOR(n) 列上的 HNSW 与 SIMD 加速 FLAT 向量索引，含余弦与欧氏距离",
+    "通过 Roslyn interceptors 在构建期编译 LINQ 查询，核心包可 Native AOT 发布"
+   ],
+   "use_cases": [
+    "需要进程内持久化存储且不想部署外部数据库服务的 .NET 应用",
+    "需要在同一事务边界内混合 SQL 过滤与向量相似度检索的检索/RAG 场景",
+    "依赖多表联接且希望增量维护视图结果的游戏排行榜等高频写入场景"
+   ]
+  },
+  "sha": "1ab98f95b421",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c03ea3579681": {
+  "identity": {
+   "one_liner": "本地优先的开源日程规划应用，覆盖 Windows 与 Android，数据存于 SQLite。",
+   "review": "Todorbit 是 MIT 许可的开源规划工具，运行于 Windows 和 Android（Android 8.0+），用于管理任务、日程、习惯、目标与专注计时。任务的计划日、截止期限与工时记录分开存储，日常使用离线且无需账户。数据以 Drift/SQLite 存于设备本地，提供自动与手动备份；可选 Google Drive 备份和 Standard/Private Encrypted 同步，但仅限已配置的 Experimental 构建，且 Standard Sync 不含客户端加密。",
+   "highlights": [
+    "支持任务状态与优先级、分类、嵌套项目、子任务、依赖、循环计划与模板，并提供档案和回收站恢复",
+    "提供日/周/月日历（Windows 支持拖拽、缩放与撤销）、Stopwatch/Countdown/Pomodoro 计时器、习惯打卡与目标里程碑",
+    "数据存储于设备端 SQLite，提供离线本地备份；可选云备份与客户端加密同步"
+   ],
+   "use_cases": [
+    "需要离线、本地存储的个人任务与日程管理",
+    "跨 Windows 与 Android 记录习惯、目标和专注计时",
+    "对数据控制有要求、需要本地备份或加密同步选项的用户"
+   ]
+  },
+  "sha": "c03ea3579681",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

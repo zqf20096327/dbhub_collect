@@ -3131,5 +3131,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8f0d9d350586": {
+  "identity": {
+   "one_liner": "Rust 编写的 schemafull 数据库，通过 PostgreSQL wire 协议对外提供服务",
+   "review": "RasterizedDB 是用 Rust 从零实现的 schemafull 存储引擎，实现 PostgreSQL wire 协议（简单与扩展查询、SCRAM-SHA-256、TLS），psql、驱动与 ORM 可直接连接。事务采用 MVCC 与写前日志，行扫描使用位切片 SIMD 过滤索引而非 B-tree。可执行文件或 Docker 部署，x86-64 版需 AVX2 支持。SQL 层的具体支持范围需查阅 docs/postgres-compatibility.md。",
+   "highlights": [
+    "实现 PostgreSQL 线协议（简单与扩展查询）、SCRAM-SHA-256 认证与 TLS，另有 MySQL/TDS 协议监听选项",
+    "支持 MVCC 事务（READ COMMITTED / REPEATABLE READ、savepoint）、写前日志与 VACUUM 空间回收",
+    "提供多主复制、S3 备份与时点恢复、数据库分支（创建/重置/合并）、JSON 路径索引及按 Cargo feature 裁剪的构建方式"
+   ],
+   "use_cases": [
+    "希望用 psql 或现有 PostgreSQL 驱动/ORM 连接、但替换底层存储引擎的场景",
+    "需要 S3 兼容对象存储备份、时点恢复或多主复制的部署",
+    "需要从 PostgreSQL 一次性迁移在线数据库（IMPORT DATABASE FROM POSTGRES）"
+   ]
+  },
+  "sha": "8f0d9d350586",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adbbb2d91121": {
+  "identity": {
+   "one_liner": "自托管支付网关模拟器，模拟完整收单流程供电商集成测试",
+   "review": "AcquireMock 是一个开源自托管支付模拟器，基于 FastAPI、SQLModel 与 React 构建，用于在不连接真实支付处理方的情况下测试结账流程，包含发票创建、OTP 验证、幂等键、失败场景与 HMAC-SHA256 签名 Webhook 投递。金额以最小货币单位存储，支持 SQLite/PostgreSQL，通过 Docker Compose 或本地运行部署。",
+   "highlights": [
+    "支持托管结账页、3DS/OTP 验证、幂等键冲突保护、指定测试卡号的确定性成功/失败场景",
+    "Webhook 使用 HMAC-SHA256 签名（X-Signature），含 5 次指数退避重试、webhook_logs 审计与 SSRF 防护",
+    "通过 Docker Compose 一键启动，依赖 Postgres、Alembic 迁移与独立 worker 进程，需要配置密钥和管理员 bcrypt 哈希"
+   ],
+   "use_cases": [
+    "电商/金融科技团队在本地或 CI 中测试支付集成与结账流程",
+    "开发联调 Webhook 接收端与签名校验逻辑",
+    "演示或测试支付失败、过期、幂等等边界场景"
+   ]
+  },
+  "sha": "adbbb2d91121",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c6b2f9b1d93": {
+  "identity": {
+   "one_liner": "基于 Rust 的跨平台 GPU 绘制 GUI 框架，含组件库、DataGrid 与报表套件",
+   "review": "RavenRS 是一个用 Rust 编写的 GUI 工具包，在 Windows、macOS、Linux 和浏览器 canvas 上共用同一渲染器与组件，不使用 webview。包含 100+ 组件、支持十万行以上数据网格、报表引擎与设计器、ravenrs-app 结构体生成应用、本地 AI 和内嵌训练影片等模块。面向构建业务应用的开发者，通过 cargo add ravenrs 安装，要求 Rust 1.88+，采用 MIT 或 Apache-2.0 许可。",
+   "highlights": [
+    "提供 100+ 组件、三套主题与 DataGrid（README 标注 100,000+ 行每帧 2ms，含分组、汇总、编辑与 Excel/PDF 导出）",
+    "ravenrs-app 可从 Rust 结构体生成包含导航、列表、表单、安全与审计的应用，数据层基于 SQLite",
+    "提供 banded 报表引擎、终端用户设计器、查看器、PDF/XLSX 导出，以及支持 cron 计划邮件的报表服务器"
+   ],
+   "use_cases": [
+    "用单一 Rust 代码库开发跨桌面与浏览器的业务应用",
+    "需要大数据量网格、筛选、分组与报表导出的数据密集型界面",
+    "构建需要本地 SQLite 存储、权限控制与审计追踪的管理类应用"
+   ]
+  },
+  "sha": "1c6b2f9b1d93",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

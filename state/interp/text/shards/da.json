@@ -3635,5 +3635,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e68b1767af05": {
+  "identity": {
+   "one_liner": "本地优先的编程代理会话归档工具，索引多代理日志并提供搜索与分析。",
+   "review": "Decant 读取 Claude Code、Codex、Gemini CLI、Cursor CLI 等多种编程代理在本机写入的会话日志，连同导入的 ATIF 轨迹，汇入一个 SQLite 归档，支持全文搜索、token 与成本统计、会话导出及本地 Web UI 与 CLI 访问。运行时不做出站网络调用；归档为未加密 SQLite 文件（权限 0600），包含会话中出现的源代码、路径及粘贴的凭据，使用者需自行遵循组织的留存策略。面向使用多个编程代理、想集中查看会话记录的开发者。",
+   "highlights": [
+    "支持从 Claude Code、Codex、Gemini CLI、OpenCode、Cursor CLI、GitHub Copilot CLI 等多个代理的默认日志位置读取会话，并支持 ATIF 轨迹导入导出",
+    "提供跨提示词、响应、工具名与工具输入的全文搜索，以及按代理、模型、项目、仓库、结果和日期维度的 token、估算成本与耗时统计",
+    "运行时不发出出站网络调用，归档以 owner-only（0600）权限写入本地 SQLite 数据库；提供带 OpenAPI 3.1 契约的本地 HTTP API"
+   ],
+   "use_cases": [
+    "集中检索和浏览多个编程代理产生的历史会话记录",
+    "按项目、模型或日期统计代理的 token 消耗与估算成本",
+    "将单条会话或分析视图导出为 Markdown、JSON、ATIF 或 HTML 报告用于分享"
+   ]
+  },
+  "sha": "e68b1767af05",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9dee08dd7665": {
+  "identity": {
+   "one_liner": "面向 GitHub 贡献者的 AI 入门助手：分析仓库并生成个性化上手路径",
+   "review": "ContribIQ 是一个面向开源贡献者的 Web 工具，输入任意公开 GitHub 仓库即可生成分析：项目健康度评分、架构图、个性化入门路径，以及基于 pgvector 检索的代码问答。后端为 FastAPI + PostgreSQL/pgvector + Valkey/TaskIQ 异步队列，前端为 React 18，LLM 默认 Claude Haiku，可经 LiteLLM 环境变量切换到 Ollama 等其他供应商。issues 表尚未填充，部分功能仍在开发中。",
+   "highlights": [
+    "分析任意公开仓库，生成入门路径、Mermaid 架构图与项目健康度评分，并按用户技能画像为 open issue 打分排序",
+    "通过 pgvector 检索仓库源码回答自然语言问题；LLM 调用经 LiteLLM 路由，AI_MODEL 可切换为 Ollama、OpenAI 等",
+    "后端 pytest 测试全部外部依赖 mock，前端使用 Vitest + React Testing Library"
+   ],
+   "use_cases": [
+    "为想参与某个开源项目的新贡献者生成上手路径与匹配的 issue 列表",
+    "在浏览器中针对陌生代码库提问，获取带源码依据的架构组件说明",
+    "本地运行需 Python 3.12+、Node.js 20+、PostgreSQL 16（含 pgvector）、Valkey 8+ 及 Anthropic API key"
+   ]
+  },
+  "sha": "9dee08dd7665",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

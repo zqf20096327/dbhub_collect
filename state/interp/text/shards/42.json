@@ -3059,5 +3059,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92551e048013": {
+  "identity": {
+   "one_liner": "Shell 脚本，通过包管理器在 Linux 服务器上一键安装 Apache + MariaDB + PHP",
+   "review": "LAMP 是一组 Bash 安装脚本，用于在 Enterprise Linux 8/9/10、Debian 12/13 和 Ubuntu 22.04/24.04 上自动安装 Apache 2.4、MariaDB（10.11/11.4/11.8）和 PHP 7.4–8.5，基于 dnf/apt-get 以包方式部署，最低要求 512 MiB 内存、5 GiB 磁盘和 root 权限，支持 x86_64 与 aarch64。安装后提供 lamp 命令管理服务启停、虚拟主机和数据库。",
+   "highlights": [
+    "通过包管理器（dnf/apt-get）安装 Apache 2.4、MariaDB 与多个版本的 PHP，支持交互式选择组件",
+    "提供 lamp 命令：启动/停止/重启/查看全部服务，以及增删 Apache 虚拟主机和 MariaDB 数据库、用户",
+    "支持 Enterprise Linux、Debian、Ubuntu 共 9 类系统版本及 x86_64/aarch64 架构"
+   ],
+   "use_cases": [
+    "在小内存 VPS 上快速部署 Apache + MariaDB + PHP 运行环境",
+    "需要多版本 PHP 共存或切换 PHP 大版本的服务器环境",
+    "需要用命令统一管理虚拟主机和数据库创建的服务器运维场景"
+   ]
+  },
+  "sha": "92551e048013",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb0958b20ddb": {
+  "identity": {
+   "one_liner": "面向汽修团队的预约与工单调度管理应用，前后端分离 + Aspire 编排",
+   "review": "ARSM 是一个为汽修团队（机修师与管理员）设计的预约与运营管理应用，支持预约录入、月历/日视图、认领工单、报价生成与发送等流程。后端基于 .NET 10 / ASP.NET Core / EF Core，前端为 React 19 + TypeScript + Vite，数据层使用 PostgreSQL 与 S3 兼容对象存储，通过 .NET Aspire 本地编排。本地运行需 .NET 10 SDK、Node.js、Python 与 Docker，并手动配置 JWT、数据库等密钥。仓库许可证为自定义版权声明与学术使用政策，非 MIT。",
+   "highlights": [
+    "提供预约管理（月历/日视图、认领/指派流程）、SSE 实时更新、客户与车辆维修历史、含 VAT 的配件与工时目录",
+    "支持按车辆的报价流程（Draft→Sent→Accepted/Rejected），可生成 PDF 并邮件发送，提供按年月的公司业绩统计",
+    "包含机修师/管理员角色、Identity 认证（JWT cookies）、CSRF、速率限制、账户锁定，配套 validate.py 门禁与 Playwright/HTTP/SQL/xUnit 测试套件"
+   ],
+   "use_cases": [
+    "汽修店组织每日维修排程、认领预约并跟踪工单进度",
+    "为车辆生成配件+工时报价单，导出 PDF 并通过邮件发给客户",
+    "以管理员身份查看按年月汇总的公司经营数据"
+   ]
+  },
+  "sha": "bb0958b20ddb",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0b2ff36ca47": {
+  "identity": {
+   "one_liner": "基于 Rust/axum + SeaORM 的企业后台管理平台，以 Protobuf 契约驱动 API 代码生成",
+   "review": "RushWind Admin 是运行在 Rust（axum + SeaORM + PostgreSQL/Redis）上的企业级后台管理平台，提供 Vue3 Vben、Vue3 Element Plus、React19 三套前端。核心机制是构建期从 Protobuf 契约生成路由与服务接口，仓库不含手写路由。内置多租户 RBAC、TOTP MFA、六类审计日志（默认留存 180 天）等安全措施，参照等保 2.0 技术要求设计，面向企业私有化部署场景；README 标明 NL2SQL 等部分模块仍处于开发中。",
+   "highlights": [
+    "构建期从 Protobuf 契约确定性生成 291 条路由、错误状态表与服务接口，并生成三套前端的 TypeScript 客户端",
+    "支持多租户、多角色、多部门 RBAC，菜单/按钮/数据/字段级权限控制，权限存库热更新",
+    "内置 JWT RS256 鉴权、TOTP MFA、登录失败限流、六类审计日志与 180 天留存归档、pg_dump 定时备份"
+   ],
+   "use_cases": [
+    "需要私有化部署企业后台并准备等保 2.0 技术措施测评的场景",
+    "需要多租户 SaaS 管理后台，含租户套餐、配额与数据隔离的场景",
+    "团队按前端技术栈（Vue Vben/Element Plus/React）选择不同管理界面，共用同一后端契约的场景"
+   ]
+  },
+  "sha": "e0b2ff36ca47",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c30edf4a5288": {
+  "identity": {
+   "one_liner": "自托管语音备忘录应用，用 whisper.cpp 在本地服务器转录并整理录音",
+   "review": "Pocket Voice 是一个自托管语音备忘录服务：手机浏览器录音，音频留在服务器上由 whisper.cpp 转录，AI 整理出标题、摘要、任务、日程和支出，并可发送到 Notes、Tasks、Calendar 等配套应用。支持导入 Apple 语音备忘录和常见音频格式，提供会议双声道说话人区分、自定义词典和 JSON/ZIP 导出。以单个 Go 二进制加 SQLite 文件运行，提供 Docker 镜像，需 HTTPS 环境才能使用麦克风。",
+   "highlights": [
+    "支持 whisper.cpp 本地转录，可选 Parakeet（约 25 种欧洲语言）或 Whisper（约 99 种语言）模型，音频不上传服务器之外",
+    "提供会议转录，基于 pyannote + WeSpeaker 在服务器端分离说话人并支持声音命名",
+    "可导入 Apple 语音备忘录、WhatsApp 语音及 m4a/mp3/wav/ogg/opus/webm/flac 等音频，支持 JSON/ZIP 导出与全库备份"
+   ],
+   "use_cases": [
+    "在自有服务器上录制、转录并归档日常语音备忘录，提取任务与日程",
+    "记录会议并获得按说话人区分的逐字稿、摘要与行动项",
+    "为其他应用（如 Mac 上的听写工具）提供本地语音转文字 API，替代云端转录"
+   ]
+  },
+  "sha": "c30edf4a5288",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

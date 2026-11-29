@@ -3735,5 +3735,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9314b083e817": {
+  "identity": {
+   "one_liner": "面向 24/7 常驻 Agent 的控制平面，跨会话保存目标与可验证状态",
+   "review": "LoopX 是一个 harness 中立的持久状态层，为 Codex、Claude Code、DeepSeek Harness 等运行时中的长时任务保存目标、决策、租约与证据，支持心跳定时器、渐进式上下文投递和人审门控。安装需 Python 3.11+ 与 Node.js 22.22.3+，通过 pip 安装并以自然语言下达目标。README 明确其不是自主生产控制器，发布与生产写入等权限保留给人类；云端多租户治理位于独立的 loopx-cloud 仓库。",
+   "highlights": [
+    "以本地 SQLite 存储持久工作状态，可在重启与上下文压缩后恢复会话，空闲时零 token 消耗",
+    "提供 Guarded Heartbeat、daily-triage 等定时预设，并包含事件收件箱、权限门控（owner/safety/publication/private-data）与外发视图等子系统",
+    "TypeScript 核心实现，支持 Codex、Claude Code、DeepSeek Harness 等多种运行时，以及 GitHub 与 Lark 集成"
+   ],
+   "use_cases": [
+    "跨多个会话运行数天级别的工程、研究或基准实验目标，需保留范围、证据与评审状态",
+    "由多个对等 Agent 组成的团队协作，需要租约、所有权与任务交接机制",
+    "需要心跳/监控类循环任务，且发布、私有数据等敏感操作须经人类审批门控"
+   ]
+  },
+  "sha": "9314b083e817",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d214085e79b9": {
+  "identity": {
+   "one_liner": "用纯 HTTP 访问的分布式键值/文档数据库，单二进制 Go 实现",
+   "review": "OceanBase 是一个通过 HTTP 提供键值读写与文档存储的分布式数据库，面向需要在应用代码（Next.js 路由、edge function、Go 服务等）中按 key 存取数据的场景。采用一致性哈希、多副本与 quorum 写入机制；单静态二进制运行，依赖纯 Go 标准库。键最长 4KB，值最大 16MB。",
+   "highlights": [
+    "通过 HTTP/1.1 提供 GET/PUT/DELETE、批量（/v1/batch，单次至多 10000 ops）、原子多键事务（/v1/txn）与前缀扫描（/v1/scan）端点",
+    "支持基于 ETag 的条件读写（If-Match/If-None-Match）、CAS、hash tag 同节点事务、TTL、每副本排序索引扫描",
+    "内置 WAL 组提交、快照与崩溃恢复、N 副本 quorum 写入、hinted handoff、read repair、反熵重平衡；提供 TLS、Bearer 认证、CORS、Prometheus 指标、导出导入备份"
+   ],
+   "use_cases": [
+    "应用服务端代码以任意 HTTP 客户端（fetch 等）按 key 读写会话、缓存、feature flag、用户文档、计数器",
+    "需要多副本与单节点失效后继续服务的键值数据部署",
+    "数据量超过内存，使用 -values disk 模式将值存储于磁盘"
+   ]
+  },
+  "sha": "d214085e79b9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

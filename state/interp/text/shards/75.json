@@ -3437,5 +3437,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8a16388cf9bf": {
+  "identity": {
+   "one_liner": "本地优先的开源 AI 会议记事本，无机器人入会、本地 SQLite 存储、BYOK",
+   "review": "anarlog 是一款开源会议记事本，通过捕获设备音频（而非派机器人加入会议）并在本机转录生成会议笔记。它面向不愿将对话交给第三方云服务的用户。数据存于本地 SQLite 与本地文件，支持导出 Markdown；转录与摘要/聊天的模型可分别独立配置，包括本地模型或自有 API key。社区应用为 MIT 许可，企业组件为商业许可；目前支持 macOS、Windows 与 Linux 桌面端，移动端为 beta。",
+   "highlights": [
+    "无机器人入会：在设备本地捕获音频，转录可由设备内置模型（如 Apple Speech）或用户选择的供应商完成",
+    "会话、笔记与转录存于本地 SQLite，录音与附件为本地文件，支持导出 Markdown",
+    "BYOK：支持自有 API key、OpenAI 兼容本地服务器（Ollama、LM Studio、Unsloth 等）或可选托管 AI；转录与智能模型可分开配置"
+   ],
+   "use_cases": [
+    "需要在会议中生成 AI 笔记但不希望机器人出现在参会者列表的场景",
+    "需要笔记数据保留在本地 SQLite、可审计源码并通过安全审查的团队或个人",
+    "希望用自有模型或本地服务器（如 Ollama）生成会议摘要与聊天，且需 CLI/MCP 集成的工作流"
+   ]
+  },
+  "sha": "8a16388cf9bf",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cc19f1e7417": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 Rust 实现的 DynamoDB 本地模拟器",
+   "review": "Dynoxide 用 Rust 实现兼容 DynamoDB 的本地模拟器，以 SQLite 作存储层，提供 HTTP 服务、MCP 服务、Rust/iOS 嵌入库和 WebAssembly 浏览器构建等运行形态。通过 Parity Suite 公开测试矩阵对真实 AWS 做一致性验证。定位为本地开发、测试和 CI，明确不支持生产环境，不模拟备份、全局表等云端操作。",
+   "highlights": [
+    "以单一静态二进制分发，同时支持 HTTP 服务器、MCP 服务器、Rust 嵌入库、WebAssembly 浏览器构建等运行形态",
+    "实现 DynamoDB API，涵盖表、项、查询扫描、批量、事务、PartiQL、Streams、TTL、GSI/LSI 及表达式语法",
+    "由公开的 Parity Suite 测试矩阵针对真实 AWS 进行持续一致性验证"
+   ],
+   "use_cases": [
+    "在本地开发或集成测试中替代 DynamoDB 端点，供任意 AWS SDK 指向运行测试",
+    "CI 流水线中以 npm、pip、Docker 或 GitHub Action 方式启动本地 DynamoDB 服务",
+    "Rust 项目内嵌内存数据库运行隔离测试，或在浏览器/iOS 平台嵌入使用"
+   ]
+  },
+  "sha": "1cc19f1e7417",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8ddd19ebec5": {
+  "identity": {
+   "one_liner": "基于参考分类库的 R 包，用于标准化不同来源的物种学名",
+   "review": "taxastand 是一个 R 包，用于将不同数据来源的物种名标准化：将名称解析为属、种加词、作者等组成部分，与用户选择的参考分类库进行匹配（容忍拼写差异），并把异名解析为接受名。参考库需符合 Darwin Core 标准，可通过 ts_load_ref() 加载 World Flora Online、ITIS、Catalogue of Life、GBIF 等，也可使用自定义文件。适合需要在本地以可重复方式整合多来源生物学数据的用户。注意 nanparquet 或 duckdb 需另行安装以读取 Parquet 参考文件。",
+   "highlights": [
+    "将学名解析为属、种加词、种下等级、作者等部分，并支持容忍拼写差异的模糊匹配，匹配结果以 match_type 标注（如 exact、punct、fuzzy）",
+    "基于单一分类标准（符合 Darwin Core 的接受名与异名数据库）进行异名解析，参考库可由用户自行选择、提供文件或 URL，并支持子集筛选（ts_subset_ref）",
+    "ts_load_ref() 可下载并格式化 World Flora Online、PPG、ITIS、Catalogue of Life、GBIF backbone 等参考数据库，支持通过 cache_dir 设置缓存目录"
+   ],
+   "use_cases": [
+    "合并来自不同来源、使用了异名或拼写不一致的生物数据集，以解析后的接受名作为关联键",
+    "需要固定并版本化参考分类库、在本地可重复地批量解析大量物种名的分析流程",
+    "仅需对某个类群（如某一科）进行名称标准化，用 ts_subset_ref() 从大型参考库中筛取子集"
+   ]
+  },
+  "sha": "e8ddd19ebec5",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

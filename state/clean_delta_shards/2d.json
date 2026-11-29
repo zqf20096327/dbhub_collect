@@ -31234,5 +31234,616 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "254d3f0a1392+2": {
+  "fn": "0bmario/askman",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "CI",
+     "crates.io",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    9,
+    [
+     " askman demo"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    50,
+    9,
+    48
+   ],
+   [
+    "replace",
+    50,
+    52,
+    48,
+    50,
+    [
+     "- `askman` uses semantic search to match your query to real command examples from tldr-pages.",
+     "- Your query is embedded locally with an int8-quantized AllMiniLM-L6-v2, then matched against a SQLite database through sqlite-vec."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    65,
+    50,
+    63
+   ],
+   [
+    "replace",
+    65,
+    68,
+    63,
+    64,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    75,
+    64,
+    71
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "cb631a37084c+2": {
+  "fn": "sebyx07/better_structure_sql",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    9,
+    [
+     "CI",
+     "Gem Version",
+     "Gem Downloads",
+     "License",
+     "Ruby",
+     "Maintained by developerz.ai",
+     "Docs"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    16,
+    9,
+    16
+   ],
+   [
+    "replace",
+    16,
+    57,
+    16,
+    17,
+    [
+     "…（41 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    61,
+    17,
+    21
+   ],
+   [
+    "replace",
+    61,
+    62,
+    21,
+    22,
+    [
+     "|Problem with the stock dump|What this gem does|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    22,
+    23
+   ],
+   [
+    "replace",
+    63,
+    67,
+    23,
+    27,
+    [
+     "|Tool and server versions leak into the file, so every upgrade is a diff|No version comments, a fixed header, sorted objects|",
+     "|Needs the database client binary on every developer machine and in CI|Pure Ruby over the ActiveRecord connection|",
+     "|One file with tens of thousands of lines|Optional multi-file output: numbered directories, ~500-line files|",
+     "|No record of what the schema looked like at a deploy|Optional schema versions stored in the database, browsable in a mounted engine|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    84,
+    27,
+    44
+   ],
+   [
+    "replace",
+    84,
+    85,
+    44,
+    45,
+    [
+     "`rails generate better_structure_sql:install --skip-migration` skips the schema versions table. To make `rails db:schema:dump` and `rails db:schema:load` use this gem, set `replace_default_dump` and `replace_default_load` in the initializer (see Configuration). On MySQL and MariaDB a dump loads only through this gem (`replace_default_load` or `db:schema:load_better`): Rails' own load pipes the file through the `mysql` client, which needs `DELIMITER` directives the dump does not contain."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    45,
+    48
+   ],
+   [
+    "replace",
+    88,
+    89,
+    48,
+    49,
+    [
+     "What the code dumps today. A dash means the adapter returns nothing for that object type. Every column is round-trip tested in CI (dump, load into an empty database, dump again, compare); the servers and drivers are the `integration-*` jobs in `.github/workflows/ci.yml`."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    49,
+    50
+   ],
+   [
+    "replace",
+    90,
+    91,
+    50,
+    51,
+    [
+     "|Object|PostgreSQL|MySQL, MariaDB|SQLite|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    51,
+    52
+   ],
+   [
+    "replace",
+    92,
+    108,
+    52,
+    68,
+    [
+     "|Tables, columns, defaults, primary keys|yes, plus `UNLOGGED`, storage parameters (`WITH (fillfactor=70)`) and inheritance (`INHERITS`, parents first)|yes: server column types verbatim (`int unsigned`, `datetime(6)`, `tinyint(1)`), `AUTO_INCREMENT`, `ON UPDATE`, `ENGINE` / `COLLATE` table options|the original `CREATE TABLE` statement, verbatim (`AUTOINCREMENT`, `WITHOUT ROWID`, `STRICT`, collations, composite primary keys)|",
+     "|Identity and generated columns|yes|generated columns|generated columns|",
+     "|Check and unique constraints|yes, plus exclusion constraints and `NOT VALID`|checks (where the server has them), `NOT ENFORCED` kept; unique as indexes|as written in the table: named and unnamed checks, table-level `UNIQUE`|",
+     "|Partitioned tables|`PARTITION BY` and `PARTITION OF ... FOR VALUES`|-|-|",
+     "|Indexes|full definition (method, partial, expression, unique)|full definition (unique, `FULLTEXT`, `SPATIAL`, prefix lengths, `DESC`, functional key parts, `INVISIBLE`)|original `CREATE INDEX` statement, partial and expression included|",
+     "|Foreign keys|`ALTER TABLE ... ADD CONSTRAINT`: composite, `MATCH FULL`, `DEFERRABLE`, `NOT VALID`|`ALTER TABLE ... ADD CONSTRAINT`, composite included|inline in `CREATE TABLE`, composite included|",
+     "|Views|yes, ordered by dependency|yes, from `SHOW CREATE VIEW` (no database name), ordered by dependency|original `CREATE VIEW` statement|",
+     "|Materialized views|yes, with their indexes|-|-|",
+     "|Functions|functions and procedures|stored procedures and functions|-|",
+     "|Triggers|yes|yes, firing order kept|yes|",
+     "|Extensions|yes|-|in their place, the PRAGMAs `application_id`, `auto_vacuum`, `user_version` when non-zero|",
+     "|Enum, composite and range types|`CREATE TYPE`|inline `enum(...)` / `set(...)` column types|-|",
+     "|Domains|`CREATE DOMAIN` with default, `NOT NULL` and checks|-|-|",
+     "|Sequences|`CREATE SEQUENCE`, `OWNED BY` for serial columns|-|-|",
+     "|Comments|tables, columns, indexes, views, functions, procedures|tables (column comments are written as SQL comments)|-|",
+     "|`schema_migrations` rows|yes|yes|yes|"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    116,
+    68,
+    76
+   ],
+   [
+    "replace",
+    116,
+    117,
+    76,
+    77,
+    [
+     "More detail per adapter: docs/features/multi-database.md."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    77,
+    80
+   ],
+   [
+    "replace",
+    120,
+    121,
+    80,
+    81,
+    [
+     "`config/initializers/better_structure_sql.rb`. Every option, with the default from `lib/better_structure_sql/configuration.rb`:"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    126,
+    81,
+    86
+   ],
+   [
+    "replace",
+    126,
+    153,
+    86,
+    87,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    159,
+    87,
+    93
+   ],
+   [
+    "replace",
+    159,
+    160,
+    93,
+    94,
+    [
+     "Full reference, validation rules and options that exist but have no effect yet: docs/configuration.md."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    173,
+    94,
+    107
+   ],
+   [
+    "replace",
+    173,
+    185,
+    107,
+    108,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    189,
+    108,
+    112
+   ],
+   [
+    "replace",
+    189,
+    190,
+    112,
+    113,
+    [
+     "Details: docs/features/multi-file-output.md."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    218,
+    113,
+    141
+   ],
+   [
+    "replace",
+    218,
+    222,
+    141,
+    142,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    232,
+    142,
+    152
+   ],
+   [
+    "replace",
+    232,
+    233,
+    152,
+    153,
+    [
+     "Details: docs/schema_versions.md, docs/features/web-ui.md."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    236,
+    153,
+    156
+   ],
+   [
+    "replace",
+    236,
+    237,
+    156,
+    157,
+    [
+     "|Task|Does|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    157,
+    158
+   ],
+   [
+    "replace",
+    238,
+    245,
+    158,
+    165,
+    [
+     "|`db:schema:dump_better`|Dump to `output_path`|",
+     "|`db:schema:load_better`|Load the file or directory at `output_path` (on MySQL, the way to load a dump unless `replace_default_load` is set)|",
+     "|`db:schema:store`|Store the dumped schema as a version (skips unchanged content)|",
+     "|`db:schema:versions`|List stored versions|",
+     "|`db:schema:cleanup`|Delete versions beyond `schema_versions_limit`|",
+     "|`db:schema:restore[ID]`|Replace the database schema with a stored version: purges the database first, needs `CONFIRM=1` (`VERSION_ID=5` also works)|",
+     "|`db:schema:dump`, `db:schema:load`|Use this gem when `replace_default_dump` / `replace_default_load` are set|"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    165,
+    168
+   ],
+   [
+    "replace",
+    248,
+    249,
+    168,
+    169,
+    [
+     "|Topic|Where|"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    169,
+    170
+   ],
+   [
+    "replace",
+    250,
+    262,
+    170,
+    182,
+    [
+     "|Docs site with tutorials|<https://sebyx07.github.io/better_structure_sql/>|",
+     "|Install|docs/installation.md|",
+     "|Configuration reference|docs/configuration.md|",
+     "|Tasks and Ruby API|docs/usage.md|",
+     "|Schema versions|docs/schema_versions.md|",
+     "|Multi-file output|docs/features/multi-file-output.md|",
+     "|Adapters|docs/features/multi-database.md|",
+     "|Web UI|docs/features/web-ui.md|",
+     "|Moving from `schema.rb`|docs/migration-guides/from-schema-rb-to-structure-sql.md|",
+     "|Internals|docs/architecture.md|",
+     "|One-file reference for coding agents|llms.txt|",
+     "|Changes|CHANGELOG.md|"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    265,
+    182,
+    185
+   ],
+   [
+    "replace",
+    265,
+    266,
+    185,
+    186,
+    [
+     "**This project is maintained by developerz.ai.** Its maintainer agent triages issues, reviews every pull request, merges a pull request once its author marks it ready and CI is green, and runs a monthly improvement pass. The policy it follows is committed in `.dz/maintainer/maintainer.yml`. Breaking changes and major releases stay with the owner."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    186,
+    187
+   ],
+   [
+    "replace",
+    267,
+    268,
+    187,
+    188,
+    [
+     "- **Using the gem in your app?** Point your agent at `llms.txt`. Paste this into your app's `CLAUDE.md` / `AGENTS.md`:"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    273,
+    188,
+    193
+   ],
+   [
+    "replace",
+    273,
+    274,
+    193,
+    194,
+    [
+     "- **Working on this repo?** `CLAUDE.md` holds the commands, the code map and the rules; CONTRIBUTING.md covers pull requests."
+    ]
+   ],
+   [
+    "equal",
+    274,
+    283,
+    194,
+    203
+   ],
+   [
+    "replace",
+    283,
+    284,
+    203,
+    204,
+    [
+     "Tests need a reachable PostgreSQL. See CONTRIBUTING.md and docs/testing.md."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    285,
+    204,
+    205
+   ],
+   [
+    "replace",
+    285,
+    286,
+    205,
+    206,
+    [
+     "Releases are cut by merging a version bump: see RELEASE.md."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    289,
+    206,
+    209
+   ],
+   [
+    "replace",
+    289,
+    290,
+    209,
+    210,
+    [
+     "Report vulnerabilities privately: SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    292,
+    210,
+    212
+   ],
+   [
+    "replace",
+    292,
+    295,
+    212,
+    213,
+    [
+     "MIT. See LICENSE."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    213,
+    214
+   ],
+   [
+    "replace",
+    296,
+    298,
+    214,
+    215,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

@@ -3721,5 +3721,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c417ec60cb00": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理技能管理平台，Rust 编写，SQLite+Git 双持久化",
+   "review": "ms 是一个本地优先的技能管理 CLI，将运维知识存储为结构化可检索条目。数据同时写入 SQLite（查询）与 Git（审计历史），搜索采用 BM25 与本地 FNV-1a 哈希嵌入经 RRF 融合，建议排序由 Thompson 采样 bandit 依据反馈调整。技能来源包括手写 SKILL.md、CASS 会话挖掘与 bundle 导入。面向使用 AI 编码代理的开发者。需注意其要求固定 nightly-2026-08-31 工具链。",
+   "highlights": [
+    "提供 SQLite+Git 双持久化，任一层损坏时另一层仍可使用",
+    "通过 MCP 服务器（stdio/HTTP）向 Claude、Codex 等代理暴露 search/load/evidence/list/show/doctor 六个工具",
+    "内置 ACIP 提示注入隔离、DCG 命令分级审批、路径策略与密钥扫描等安全层"
+   ],
+   "use_cases": [
+    "团队通过 Git remote 或 bundle 在多台机器间同步共享技能库",
+    "从 CASS 历史会话中挖掘并提取带证据链接的技能条目",
+    "为支持 MCP 的 AI 编码代理提供本地技能检索与上下文加载"
+   ]
+  },
+  "sha": "c417ec60cb00",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac6b7746d6ec": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的 FreePBX 17 + Asterisk 21 VoIP PBX 容器化部署方案",
+   "review": "该项目以 Docker Compose 封装 FreePBX 17、Asterisk 21、PHP 8.2 与独立 MariaDB 10.11，提供带数据持久化的 SIP 语音 PBX 系统。README 明确标注为 MVP 形态，不支持 DAHDI 通道；RTP 端口范围需通过宿主机 iptables 手动暴露而非由 Docker 管理，run.sh 脚本负责镜像构建、启动与 iptables 配置。适合需要容器化运行 FreePBX 的使用者。",
+   "highlights": [
+    "提供 FreePBX 17.0.21、Asterisk 21.10.2、PHP 8.2.31、MariaDB 10.11.14 的多容器组合，支持数据持久化",
+    "预配置 Fail2ban、Postfix 邮件通知与 Asterisk/FreePBX 的 logrotate，可通过 run.sh --rtp 参数自定义 RTP 端口范围",
+    "从源码构建时按固定日期的 Debian Snapshot 仓库下载安全更新包并校验 SHA-256，发布的镜像附有可验证的 GitHub 签名 attestation"
+   ],
+   "use_cases": [
+    "需要在容器中运行带 Web 管理界面的 FreePBX/Asterisk SIP 电话系统",
+    "需要独立数据库与持久化存储的 PBX 部署环境",
+    "需要通过 Let's Encrypt DNS challenge 配置 HTTPS 的 PBX 站点"
+   ]
+  },
+  "sha": "ac6b7746d6ec",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

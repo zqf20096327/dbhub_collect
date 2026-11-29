@@ -2703,5 +2703,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "53804a1fda75": {
+  "identity": {
+   "one_liner": "按调用者权限做 Text-to-SQL 模式筛选，仅向 LLM 暴露可读表",
+   "review": "schemagate 是一个 Python 库，用于在 Text-to-SQL 流程中对数据库模式做身份感知的表筛选：先按调用者的授权过滤，只把允许读取的表放入提示词，从而减少 token 消耗。通过 pip 安装，依赖 SQLAlchemy，无需 API 密钥，支持 Postgres、Oracle、MySQL、SQL Server、SQLite，并可接入 LangChain、LlamaIndex、MCP 等 SQL agent。README 标注有美国专利申请（patent pending）。",
+   "highlights": [
+    "先按调用者权限过滤表，未授权表不进入提示词",
+    "选择器离线运行（BM25 加哈希嵌入器），不调用模型，无需 API 密钥",
+    "支持 Postgres、Oracle、MySQL、SQL Server、SQLite，可集成 LangChain、LlamaIndex、MCP"
+   ],
+   "use_cases": [
+    "为多用户 SQL agent 按角色控制哪些表进入 LLM 提示词",
+    "大型数据库上缩减 Text-to-SQL 提示词的 token 数量",
+    "在提供 row-level security 的系统中避免权限外的表被模型引用"
+   ]
+  },
+  "sha": "53804a1fda75",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f03f92eb86a": {
+  "identity": {
+   "one_liner": "为 httpx/httpx2 提供零依赖响应缓存与确定性离线回放的包装库",
+   "review": "httpx-cache 是 Python 库，通过 wrap() 一行包装现有 httpx/httpx2 客户端（含 SDK 子类），提供响应缓存与回放，面向 API 客户端、爬虫、AI Agent 与测试场景。提供 force、replay、rfc9111 三种策略，默认使用 WAL 模式 SQLite 存储，运行时仅依赖标准库。要求 Python 3.10+（httpx2>=2.15 需 3.11+）。",
+   "highlights": [
+    "运行时零第三方依赖，仅用标准库（sqlite3/json/zlib/threading/asyncio），可选 Redis extra",
+    "wrap() 支持 httpx.Client、AsyncClient、httpx2 客户端及 OpenAI/Anthropic 等 SDK 子类，同进程自动识别两种客户端",
+    "提供 force（忽略 no-store、可缓存 POST body）、replay（离线回放、CacheMissError 报错）、rfc9111（Cache-Control/Vary/ETag 304 再验证）三种策略"
+   ],
+   "use_cases": [
+    "缓存 LLM/第三方 API 响应，含 POST body 哈希缓存以降低重复调用",
+    "测试与 eval 场景的录制/回放，CI 中对未录制请求以 CacheMissError 快速失败",
+    "需遵循 HTTP 缓存语义（Cache-Control、ETag 再验证）的 API 客户端"
+   ]
+  },
+  "sha": "3f03f92eb86a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09a7d2178367": {
+  "identity": {
+   "one_liner": "基于 Preact + Hono + SQLite 的自托管开源 issue 跟踪工具",
+   "review": "OpenTodo 是一个 issue 跟踪器框架，用于构建项目管理、bug 跟踪和任务管理类 SaaS 应用。提供 issue 的状态流转、优先级、项目分组、彩色标签与评论功能，数据存储于本地 SQLite，首次运行自动建表。前端为 Preact，后端为 Hono，支持通过 ?agent 参数切换为面向浏览器自动化工具的界面模式。技术栈要求 Node.js 20+ 和 pnpm。",
+   "highlights": [
+    "支持状态工作流（backlog/todo/in progress/done/cancelled）、五级优先级、彩色多标签与评论",
+    "提供 REST API，覆盖 issue、项目、标签的增删改查，支持分页与实时防抖搜索",
+    "双模式 UI：人类界面（点击编辑、内联表单）与 AI 代理界面（?agent 参数，固定按钮、大点击目标、aria-label）"
+   ],
+   "use_cases": [
+    "自托管管理团队任务与项目进度",
+    "作为 SaaS 产品内嵌的项目管理模块二次开发",
+    "供 MCP 兼容 AI 聊天工具通过浏览器自动化操作任务面板"
+   ]
+  },
+  "sha": "09a7d2178367",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

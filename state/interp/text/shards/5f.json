@@ -3477,5 +3477,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "931fc3241e86": {
+  "identity": {
+   "one_liner": "基于 NestJS 与 Keycloak 的开发者项目、机密与 API 密钥管理后端 API",
+   "review": "该项目是一个用 NestJS + Fastify 构建的后端 API，配合 PostgreSQL 和 Prisma ORM 存储，用于管理开发者项目、资源、机密和 API 密钥。认证授权依赖 Keycloak，包含 JWT 验证、角色访问控制、审计日志与按项目/资源的细粒度权限共享。适合需要将认证外包给 Keycloak 的 Node.js 后端团队参考，运行前需配置数据库与 Keycloak 环境变量。",
+   "highlights": [
+    "集成 Keycloak 认证，提供 JWT 校验、基于角色的访问控制、用户注册登录与令牌刷新",
+    "提供项目与资源的 CRUD、软删除、分页筛选搜索，以及读/写/管理员三级权限共享",
+    "记录项目与资源关键操作的审计日志并存入专用表，提供管理员查看接口；文档经 Swagger 在 /api/docs 暴露"
+   ],
+   "use_cases": [
+    "需要通过 Keycloak 统一管理用户认证与授权的 Node.js 后端服务",
+    "团队内部对项目、机密与 API 密钥进行集中存储、归档与权限分发的管理平台",
+    "需要审计追踪（创建/更新/删除日志）与资源共享权限管理的 API 项目参考实现"
+   ]
+  },
+  "sha": "931fc3241e86",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "306714e36171": {
+  "identity": {
+   "one_liner": "macOS 桌面宠物应用，通过 CLI/快捷指令管理笔记与一次性提醒",
+   "review": "Rallo 是一款运行于 Apple Silicon Mac（macOS 14+）的开源桌面应用，以红熊猫形象展示笔记与提醒，通过 rallo 命令行、Shortcuts/Siri、右键服务菜单录入内容。提醒由 macOS 通知中心投递，最多 32 条激活；数据以 SQLite 存储于本地，无账号与遥测。代码采用 MIT 许可证发布，签名但未经 Apple 公证。",
+   "highlights": [
+    "提供 rallo CLI，每条命令支持 --json 输出，可用于脚本与编码代理集成",
+    "支持 Claude Code、Codex、Grok、Gemini CLI 等代理通过 hooks 请求关注，宠物抬手示意",
+    "笔记支持文字与截图（⌃⌥⌘S 截屏入笔记），内置文件夹、#标签、Markdown 纯文本格式"
+   ],
+   "use_cases": [
+    "开发者在终端快速保存待办笔记、截图与定时提醒（如 5pm、tomorrow 9am）",
+    "编码代理请求权限或 ClickUp 队友发消息时获得桌面可视提示",
+    "需要免账号、本地存储的轻量笔记/提醒工作流"
+   ]
+  },
+  "sha": "306714e36171",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9da758cac76d": {
+  "identity": {
+   "one_liner": "自托管的 Facebook/Instagram 社媒自动化与 CRM 系统，支持发布、自动回复和消息序列",
+   "review": "PostStack 是一个可自托管的社媒管理工具，覆盖 Facebook、Instagram、YouTube、Telegram 和 Gmail，提供发布排期、私信/评论自动回复、drip 消息序列和联系人 CRM。运行管理自己的账号无需通过 Meta App Review，操作他人账号则需要。技术栈为 Hono、htmx 和 PostgreSQL，通过 docker compose 启动，许可证为 Elastic 2.0。适合需要掌控数据的独立创业者、代理商和开发者。",
+   "highlights": [
+    "支持关键词、评论、story 提及、表情回应等多种触发方式的自动回复规则，并可通过 OpenAI 兼容端点改写或起草回复",
+    "提供联系人管理（全文搜索、标签过滤）、会话历史和 REST API（Bearer 密钥鉴权，附 Scalar 文档）",
+    "OAuth 令牌采用 AES-256-GCM 加密存储，含 webhook 签名验证、登录端点限速等安全机制"
+   ],
+   "use_cases": [
+    "在自托管环境中统一管理多个社媒账号的发布排期与私信/评论回复",
+    "构建基于关键词触发和定时消息序列的自动化沟通流程",
+    "为需要数据自主可控的团队替代托管式社媒自动化服务"
+   ]
+  },
+  "sha": "9da758cac76d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6be125c207f3": {
+  "identity": {
+   "one_liner": "AI 智能体与人的共享工作区，用任务租约和异地评审协调协作",
+   "review": "Maidan 是一个供 AI 智能体与人类协作的共享工作区，提供频道/线程对话、单人持有的任务租约、非作者评审等机制，结果可投递到 GitHub、Slack 和 Linear。它是用 Rust 编写的单二进制程序，运行于 SQLite 或 Postgres 上，可通过 MCP、REST、WebSocket 或 A2A 接口访问。它不运行或规划智能体的工作，仅提供协调场所，支持托管使用或通过 Docker Compose 自托管。",
+   "highlights": [
+    "任务采用租约持有机制，持有者崩溃或失联后任务自动回队；智能体声明将触碰的路径或分支，队列不分配重叠任务",
+    "服务器强制执行评审规则：结果只能由非作者的其他成员批准，可选配决策模型对每次交接回答十个类型化问题并给出建议",
+    "每次变更记录于仅追加、哈希链式的事件日志，可回放验证；支持 MCP、REST、WebSocket 与 A2A 接口及签名 webhook"
+   ],
+   "use_cases": [
+    "多个编码智能体（如 Claude Code、Codex、Cursor）在同一仓库上分工协作，避免任务冲突和重复工作",
+    "团队需要人工介入环节（human-in-the-loop）地监督智能体评审与任务关闭流程",
+    "将智能体完成的工作自动投递到 GitHub、Slack、Linear，并通过 webhook 接入 Jira 等其他工具"
+   ]
+  },
+  "sha": "6be125c207f3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3664,5 +3664,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7302c64f5491": {
+  "identity": {
+   "one_liner": "Go 语言编写的 MetaTube SDK 与 API 服务器，提供元数据抓取接口",
+   "review": "该项目以 Go 实现元数据抓取 SDK 与 RESTful API 服务器，面向需要在本地部署元数据服务的用户。基于 colly 抓取、gin 提供 HTTP 服务、gorm 管理数据库（SQLite/PostgreSQL），内置 pigo 实现人脸检测，支持文本翻译。要求 Go 1.27+，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "提供 RESTful API，包含 30+ 数据提供源",
+    "支持 SQLite 与 PostgreSQL 数据库，可运行于 Linux/Darwin/Windows/BSD",
+    "提供图像处理能力：自动裁剪、徽章、人脸检测与图像哈希"
+   ],
+   "use_cases": [
+    "为媒体服务器（如 Emby、Jellyfin）提供元数据查询 API 服务",
+    "需要人脸检测、图像裁剪等处理能力的元数据抓取流程",
+    "基于 SQLite 或 PostgreSQL 自建元数据服务"
+   ]
+  },
+  "sha": "7302c64f5491",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f42cae03c68": {
+  "identity": {
+   "one_liner": "腾讯云命令行工具，用于在终端调用云 API 3.0 管理腾讯云资源",
+   "review": "TCCLI 是腾讯云官方命令行工具，集成了所有支持云 API 3.0 的产品，可通过命令行完成云服务器、CBS 盘、VPC 网络等资源的配置与管理，适合需要在终端或脚本中管理腾讯云资源的运维与开发人员。它依赖 Python 2.7 及以上环境，通过 pip 安装并经 tccli configure 配置密钥后使用，支持多账户 profile、JMESPath 结果过滤、状态轮询和 JSON 参数文件输入。",
+   "highlights": [
+    "集成所有支持云 API 3.0 的腾讯云产品，支持命令行下创建与管理云服务器、CBS、VPC 等资源",
+    "支持多账户 profile、多种凭证方式（实例角色/角色/TKE OIDC/临时密钥/永久密钥）、HTTPS 代理配置",
+    "支持 JMESPath 返回结果过滤、--waiter 结果轮询、--generate-cli-skeleton 与 --cli-input-json 文件化参数"
+   ],
+   "use_cases": [
+    "在终端或自动化脚本中批量管理腾讯云云服务器、存储、网络等资源",
+    "在 Linux 环境通过命令补全与返回值退出码集成到运维流程",
+    "通过 --waiter 轮询与 JMESPath 过滤实现资源状态查询与结果提取"
+   ]
+  },
+  "sha": "2f42cae03c68",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d66f2c3021d": {
+  "identity": {
+   "one_liner": "ClickHouse 数据库管理与诊断工具集，含管理与监控组件",
+   "review": "ch-tools 是 Yandex 开源的 ClickHouse 管理与诊断工具集，包含 chadmin、ch-monitoring 和 keeper-monitoring 三个 Python 组件，用于管理和监控 ClickHouse 服务器及 ClickHouse Keeper / ZooKeeper。工具需与 ClickHouse 服务器运行在同一主机，通过匿名文件（权限 0600）传递 TCP/TLS 凭据，支持最低 ClickHouse 24.8 版本，可通过 make build 构建后用 pip 或 uv 安装。",
+   "highlights": [
+    "提供 chadmin 管理工具、ch-monitoring 监控工具及 keeper-monitoring（ClickHouse Keeper / ZooKeeper 监控）三个组件",
+    "通过 0600 权限匿名文件向 clickhouse-client 传递 TCP/TLS 凭据，客户端退出后清理描述符和目录",
+    "通过 make build 生成 Python wheel 包，支持 pip install 或 uv tool install 安装"
+   ],
+   "use_cases": [
+    "在 ClickHouse 服务器本机执行管理操作（chadmin）",
+    "对 ClickHouse 服务器进行监控诊断（ch-monitoring）",
+    "监控 ClickHouse Keeper / ZooKeeper 集群状态（keeper-monitoring）"
+   ]
+  },
+  "sha": "8d66f2c3021d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19df6fce32e6": {
+  "identity": {
+   "one_liner": "面向 homelab 的自托管 EDR/XDR，内置 SIEM 与 ClickHouse 事件存储",
+   "review": "HomeXDR 是一个自托管的 EDR/XDR 平台，内建 SIEM，目标用户是家庭实验室（homelab）。它通过 ETW/事件日志（Windows）、eBPF（Linux）和 Endpoint Security/eslogger（macOS）采集端点遥测，不依赖内核驱动；检测基于 Sigma 规则并映射到 ECS 风格 schema；后端用 docker compose 一键启动服务器与 ClickHouse（或单容器 SQLite lite 模式）。README 标注项目处于 beta（v0.1.0 起），明确不适用于生产环境。",
+   "highlights": [
+    "支持 Windows（ETW/事件日志）、Linux（eBPF，含 netlink/procfs 回退）与 macOS（Endpoint Security/eslogger）端点遥测采集，无需内核驱动",
+    "内置 Sigma 检测规则并可从控制台导入 SigmaHQ 等规则仓库；提供管道式查询语言（stats/timechart/top/eval 等）跨主机搜索、进程树与时间线",
+    "提供响应动作（隔离主机、终止进程树、隔离/取回文件、全网狩猎）、IOC 情报查询（VirusTotal/AbuseIPDB/abuse.ch 等）与网络侧关联（OPNsense filterlog、Suricata EVE、NetFlow/IPFIX、DHCP/DNS）"
+   ],
+   "use_cases": [
+    "为家庭实验室中的多台 Windows/Linux/macOS 主机统一采集端点遥测并做 Sigma 规则检测",
+    "通过防火墙/Suricata/NetFlow/DHCP/DNS 日志对无代理网络设备做设备清单与行为检测（信标、DNS 隧道、上传激增、扫描等）",
+    "粘贴 IP/域名/URL/哈希结合多情报源评分，结合进程树与故事线对告警做调查与响应（隔离、杀进程、取证文件）"
+   ]
+  },
+  "sha": "19df6fce32e6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "967c4632ff0b": {
+  "identity": {
+   "one_liner": "本地优先的 OpenTelemetry 链路调试工具，单二进制 + SQLite 存储，以失败为入口",
+   "review": "Geko 是一个本地运行的 OpenTelemetry 链路调试面板，用 Go 编写为单一二进制，接收 OTLP/HTTP（可选 gRPC）数据并存储于 SQLite。首屏列出记录了异常、HTTP 5xx 或错误状态的请求，并支持通过 MCP 将失败证据交给编码代理，供开发者在本地排查跨服务请求失败。数据落库前经属性白名单过滤与敏感信息脱敏，仪表盘默认监听回环地址。",
+   "highlights": [
+    "单进程接收 OTLP/HTTP 与可选 OTLP/gRPC，链路存入 SQLite，带保留期与容量上限",
+    "通过 `geko mcp setup` 注册到 Claude Code、Cursor 或 VS Code，一次 `investigate_group` 调用向代理提供堆栈、可对比的成功请求及引入版本",
+    "存储前按属性白名单过滤头、Cookie、请求体与完整 URL，并对邮箱、卡号、IBAN、土耳其身份证号脱敏；`strict` 模式仅保留异常类型与消息哈希"
+   ],
+   "use_cases": [
+    "开发者在本地检查应用产生的 OpenTelemetry 链路，定位异常与失败请求",
+    "通过 MCP 让编码代理读取失败证据并参与排查，或在 PR 中由 GitHub Action 评论测试运行的失败链路",
+    "以 Docker 加令牌方式在团队开发/预发环境共享运行，并利用版本回归对比排查某次发布引入的失败率上升"
+   ]
+  },
+  "sha": "967c4632ff0b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d48a4b93975": {
+  "identity": {
+   "one_liner": "Rust 编写的 Windows 托盘应用与 CLI，采集 OPNsense Suricata IPS 告警并标记疑似入侵访问。",
+   "review": "IPS Watch 运行于 Windows（含便携版与 CLI），通过 REST API 轮询或远程 syslog 采集 OPNsense 上 Suricata 的 IPS 告警，存入 SQLite 并与防火墙日志关联，生成入侵类 findings；同时提供防火墙健康检查、端口暴露审计、新设备发现、CrowdSec 集成与 DNS（Technitium/Unbound）监测。配置和数据库位于 %APPDATA%\\ipswatch\\，API 密钥经 Windows DPAPI 加密。",
+   "highlights": [
+    "支持 REST API 轮询与 Suricata EVE JSON 实时 syslog 两种采集方式，事件存储于 SQLite 并与防火墙日志关联",
+    "除 IPS findings 外还执行防火墙健康检查、暴露审计、ARP 新设备发现、配置变更追踪及 CrowdSec 状态读取",
+    "API 密钥、SMTP 密码、DNS token 与 webhook URL 使用 Windows DPAPI 加密，防火墙与 DNS 连接默认要求 HTTPS"
+   ],
+   "use_cases": [
+    "使用 OPNsense 防火墙的 Windows 用户希望集中查看并响应 Suricata IPS 告警（确认、误报标记、通过防火墙别名封禁 IP）",
+    "需要监控防火墙网关、服务、内存/磁盘、端口暴露及内网新接入设备的环境",
+    "配合 Technitium 或 OPNsense Unbound 检查 DNS 解析器状态、查询异常与 blocklist 更新"
+   ]
+  },
+  "sha": "1d48a4b93975",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

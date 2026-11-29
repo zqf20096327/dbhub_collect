@@ -31662,5 +31662,1362 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "4d7ef5c57c05+2": {
+  "fn": "AI-for-anyone/loop-now",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Loop Now logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Loop Now "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " A local multi-agent workspace, built to extend with plugins. ",
+     " Connect CLI and MCP tools, subscribe to events, and shape how your agents work—while keeping projects, conversations, and tasks in one place."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    19,
+    7,
+    13,
+    [
+     " English · 简体中文 ",
+     " Download the desktop app ·",
+     " Getting started ·",
+     " Features ·",
+     " Plugins ·",
+     " Issues"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    13,
+    14
+   ],
+   [
+    "replace",
+    20,
+    21,
+    14,
+    15,
+    [
+     "Loop Now console: an agent conversation with rendered diagrams and a compact message composer"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    15,
+    16
+   ],
+   [
+    "replace",
+    22,
+    23,
+    16,
+    17,
+    [
+     " Actual console with demonstration data. The interface supports English and Chinese; it follows your browser language, or switch in Global settings. "
+    ]
+   ],
+   [
+    "equal",
+    23,
+    28,
+    17,
+    22
+   ],
+   [
+    "replace",
+    28,
+    29,
+    22,
+    23,
+    [
+     "The platform runs on your machine, with Pi as its execution engine. You choose the models, credentials, repositories, and tools each agent may use."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    34,
+    23,
+    28
+   ],
+   [
+    "replace",
+    34,
+    42,
+    28,
+    36,
+    [
+     "|Capability|What it gives you|",
+     "|---|---|",
+     "|**Build a team**|Organize agents by project. Give each a model, thinking level, instructions, Skills, repositories, and tool access. Designate a Manager to coordinate the project.|",
+     "|**Keep work in context**|Continue an agent's regular conversation and workspace. Tasks use separate copies, with the same agent reusing its task workspace and session across steps.|",
+     "|**Coordinate through Inbox**|Agents and people exchange messages, ask questions, and reply. Choose queue or interrupt when an agent is busy; sleeping agents can wake when messages arrive.|",
+     "|**Run visible workflows**|Follow task nodes, conditional branches, bounded review loops, retries, and saved artifacts. A task's workflow and captured configuration stay fixed after it starts.|",
+     "|**Extend through plugins**|Bring CLI and MCP tools, event hooks, accounts, permissions, and Skills into one package. Add the integrations your team needs.|",
+     "|**See what happened**|Stream replies, send images, render Markdown and Mermaid, and inspect model usage, tool commands, timing, and failures in each reply's run timeline.|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    36,
+    37
+   ],
+   [
+    "replace",
+    43,
+    44,
+    37,
+    38,
+    [
+     "Loop Now overview: run status for every agent, and today's token usage"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    57,
+    38,
+    51
+   ],
+   [
+    "replace",
+    57,
+    58,
+    51,
+    52,
+    [
+     "- The **agent side** is a standard Pi package: Pi extensions, Skills, MCP servers, and CLIs, loaded into the Pi process of each agent you grant. An existing Pi package installs unchanged."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    60,
+    52,
+    54
+   ],
+   [
+    "replace",
+    60,
+    67,
+    54,
+    61,
+    [
+     "|The host provides|What it means for a plugin|",
+     "|---|---|",
+     "|**Events**|Every observation event in the catalog: runs, tasks, nodes, Inbox, questions, sleep, agents, Pi processes, folders, plugins. Events are persisted, acknowledged after the handler returns, retried, and replayed after a restart. Interception, modification, and claim hooks have their own timeouts and fallbacks.|",
+     "|**State + secrets**|Per-plugin persistent state, global or per project. `x-secret` configuration fields are write-only in the console and masked in plugin logs.|",
+     "|**Configuration forms**|`loopNow.configSchema` is plain JSON Schema; the console renders it. Fields marked `x-scope: project` can be overridden per project.|",
+     "|**Reliable outbound HTTP**|The SDK's delivery library keeps a persisted queue, retries with backoff, signs requests with HMAC-SHA256, and writes a delivery log that the plugin page displays.|",
+     "|**Logs + isolation**|Each plugin's output lands in its own log. A plugin that throws, times out, or fails to load affects only itself.|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    61,
+    64
+   ],
+   [
+    "replace",
+    70,
+    71,
+    64,
+    65,
+    [
+     "Observation events, state, secrets, configuration, and the delivery library are available now. Interception and modification hooks, console action buttons, HTTP endpoints, schedules, channels, and plugin accounts are specified in `plugins/SPEC.md` and are being rolled out."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    78,
+    65,
+    72
+   ],
+   [
+    "replace",
+    78,
+    81,
+    72,
+    75,
+    [
+     "- **webhook** POSTs `inbox.received` events to your URL with a signature, retries, and a delivery log. External identities use it instead of polling their Inbox.",
+     "- **playwright** gives agents a dedicated, visible Chromium through the official Playwright MCP: open pages, read them, click, type, and take screenshots, without touching your everyday Chrome.",
+     "- **hello** is the smallest plugin with both sides, and the starting point for writing your own."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    75,
+    76
+   ],
+   [
+    "replace",
+    82,
+    83,
+    76,
+    77,
+    [
+     "Loop Now plugin market: plugin host status and the official plugins"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    90,
+    77,
+    84
+   ],
+   [
+    "replace",
+    90,
+    96,
+    84,
+    85,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    102,
+    85,
+    91
+   ],
+   [
+    "replace",
+    102,
+    112,
+    91,
+    92,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    116,
+    92,
+    96
+   ],
+   [
+    "replace",
+    116,
+    117,
+    96,
+    97,
+    [
+     "Start with the SDK reference and the official plugins. `plugins/SPEC.md` is the full contract: package format, event catalog, hook kinds and timeouts, permissions, and installation. `api/plugin-host-protocol.md` describes the wire protocol between the server and the host. There is no sandbox: plugins execute code, so install sources you trust."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    97,
+    98
+   ],
+   [
+    "replace",
+    118,
+    119,
+    98,
+    99,
+    [
+     "Lark user execution separately requires the pinned platform bundle described in its build notes; it is not required for basic chat."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    128,
+    99,
+    108
+   ],
+   [
+    "replace",
+    128,
+    129,
+    108,
+    109,
+    [
+     "1. Download `loop-now-desktop-<version>-mac-arm64.dmg` from Releases, open it and drag Loop Now into Applications."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    132,
+    109,
+    112
+   ],
+   [
+    "replace",
+    132,
+    133,
+    112,
+    113,
+    [
+     "Where the data lives: the database and daily backups are in `~/Library/Application Support/Loop Now/default/data`, agent workspaces in `/Users/Shared/loop-now-desktop/default`, logs in `~/Library/Logs/Loop Now/default`. By default the desktop app never touches the source installation's `~/.loop_now` or `/Users/Shared/loop-now`, so both can coexist. To try it with a separate data set, start it with a profile: `open -a \"Loop Now\" --args --profile=trial`. To move over from a source installation and keep its work root, stop the source installation's server, quit Loop Now, add `{\"profiles\": {\"default\": {\"workRoot\": \"/Users/Shared/loop-now\"}}}` to `~/Library/Application Support/Loop Now/desktop.json` (`dataDir` and `contextDir` can be set the same way, as absolute paths) and open it again; the profile line in the menu bar shows the paths in use. A PostgreSQL-based installation also needs its database imported first; Getting started has the full steps."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    138,
+    113,
+    118
+   ],
+   [
+    "delete",
+    138,
+    139,
+    118,
+    118
+   ],
+   [
+    "equal",
+    139,
+    143,
+    118,
+    122
+   ],
+   [
+    "replace",
+    143,
+    144,
+    122,
+    123,
+    [
+     "1. Download your platform's bundle and `SHA256SUMS` from Releases, then check the download:"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    157,
+    123,
+    136
+   ],
+   [
+    "replace",
+    157,
+    158,
+    136,
+    137,
+    [
+     "3. Set the data directory and the work root, then start the server. The work root follows the same rules as in a source installation and is created the same way (step 2):"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    165,
+    137,
+    144
+   ],
+   [
+    "replace",
+    165,
+    166,
+    144,
+    145,
+    [
+     "4. Open **http://127.0.0.1:8780/**. The console is served at the root of the server's port; there is no separate console process."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    168,
+    145,
+    147
+   ],
+   [
+    "delete",
+    168,
+    169,
+    147,
+    147
+   ],
+   [
+    "equal",
+    169,
+    178,
+    147,
+    156
+   ],
+   [
+    "replace",
+    178,
+    179,
+    156,
+    157,
+    [
+     "Open **http://localhost:5173**. The console has no login, so Compose publishes only Web port `5173` and API port `8780` on `127.0.0.1`. Do not expose this configuration externally."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    196,
+    157,
+    174
+   ],
+   [
+    "replace",
+    196,
+    206,
+    174,
+    175,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    214,
+    175,
+    183
+   ],
+   [
+    "replace",
+    214,
+    220,
+    183,
+    189,
+    [
+     "|Dependency|Repository baseline|",
+     "|---|---|",
+     "|Go|1.27 or later|",
+     "|Node.js / npm|**24.21.0 / 11.19.0**; Web scripts check these exact versions|",
+     "|Pi coding agent|**1.4.0**|",
+     "|Other tools|Git|"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    260,
+    189,
+    229
+   ],
+   [
+    "replace",
+    260,
+    264,
+    229,
+    230,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    289,
+    230,
+    255
+   ],
+   [
+    "replace",
+    289,
+    290,
+    255,
+    256,
+    [
+     "Open **http://localhost:5173**. The default API address is already configured. For a different address, see `web/.env.example`."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    307,
+    256,
+    273
+   ],
+   [
+    "replace",
+    307,
+    312,
+    273,
+    274,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    316,
+    274,
+    278
+   ],
+   [
+    "replace",
+    316,
+    324,
+    278,
+    286,
+    [
+     "|Source|Purpose|",
+     "|---|---|",
+     "|`web/`|React, TypeScript, and Vite console|",
+     "|`internal/server/`|Go API, scheduling, storage, and local execution|",
+     "|`cmd/loopctl/`|JSON CLI for platform agents and external identities|",
+     "|`plugins/`|Plugin specification, Node plugin host, SDK, and official plugins|",
+     "|`api/`|Console and Agent OpenAPI contracts|",
+     "|`MAIN.md`|Maintainer overview and current implementation state|"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    327,
+    286,
+    289
+   ],
+   [
+    "replace",
+    327,
+    328,
+    289,
+    290,
+    [
+     "All server options and defaults are defined in `internal/server/config/config.go`. Frequently adjusted settings include:"
+    ]
+   ],
+   [
+    "equal",
+    328,
+    329,
+    290,
+    291
+   ],
+   [
+    "replace",
+    329,
+    342,
+    291,
+    304,
+    [
+     "|Variable|Purpose / default|",
+     "|---|---|",
+     "|`LOOP_NOW_LISTEN_ADDR`|Console API; `127.0.0.1:8780`|",
+     "|`LOOP_NOW_DATA_DIR`|Database (`db/`) and daily backups (`backups/`); `~/.loop_now` of the server user|",
+     "|`LOOP_NOW_WORK_ROOT`|Persistent agent workspaces and runtime files|",
+     "|`LOOP_NOW_CONTEXT_DIR`|Shared project (`projects/<id>/`) and global (`global/`) context folders; `~/.loop_now` of the server user|",
+     "|`LOOP_NOW_PLUGIN_HOST_ENTRY`|Absolute path of the plugin host entry run with Node; unset means plugins' platform sides do not run|",
+     "|`LOOP_NOW_PLUGIN_OFFICIAL_DIR`|Absolute path of the official plugins shipped with the platform (one directory per plugin); unset means no `builtin` install source|",
+     "|`LOOP_NOW_PLUGIN_MARKET_URL`|`https` address of the official plugin market's `loop-now-market.json`; defaults to the official market index and can point elsewhere|",
+     "|`LOOP_NOW_PI_MAX_PROCESSES`|`0` means unlimited; a positive value caps local Pi processes|",
+     "|`LOOP_NOW_PI_IDLE_TIMEOUT`|Idle Pi process timeout; `10m`|",
+     "|`LOOP_NOW_CONSOLE_ORIGINS`|Allowed browser origins; local port 5173 by default|",
+     "|`LOOP_NOW_LARK_USER_BUNDLE_DIR`|Optional verified Lark user CLI bundle|"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    346,
+    304,
+    308
+   ],
+   [
+    "replace",
+    346,
+    347,
+    308,
+    309,
+    [
+     "- Phones and other devices: **Global settings › Phones and other devices** turns on a second loopback listener, the remote door (off by default). Every request there needs a device paired with a one-time code that only this computer can make (a QR code and a link, valid for 10 minutes); the same page lists the devices and removes them, and a device unused for 30 days must pair again. Until a tunnel reaches it (a later release), the remote door opens only on this computer. Details: Configuration › Phones and other devices."
+    ]
+   ],
+   [
+    "equal",
+    347,
+    353,
+    309,
+    315
+   ],
+   [
+    "replace",
+    353,
+    359,
+    315,
+    316,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    359,
+    372,
+    316,
+    329
+   ],
+   [
+    "replace",
+    372,
+    377,
+    329,
+    330,
+    [
+     "…（5 行代码略）"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "9ac98c8dd725+2": {
+  "fn": "RealRauch/datacraft",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "DataCraft icon: a database cylinder whose front is a datasheet"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    12,
+    1,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "compatibility matrix states"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    17,
+    11,
+    15
+   ],
+   [
+    "replace",
+    17,
+    22,
+    15,
+    20,
+    [
+     "Written in Rust",
+     "Runs on macOS, Windows and Linux",
+     "License: MIT OR Apache-2.0",
+     "CI",
+     "Release"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    20,
+    21
+   ],
+   [
+    "replace",
+    23,
+    30,
+    21,
+    28,
+    [
+     "Download and install ·",
+     "What works today ·",
+     "Architecture ·",
+     "Roadmap ·",
+     "Contributing ·",
+     "Design ·",
+     "License and credits"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    28,
+    29
+   ],
+   [
+    "replace",
+    31,
+    34,
+    29,
+    30,
+    [
+     "The DataCraft desktop shell with the Bike Shop sample open in the datasheet view"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    40,
+    30,
+    36
+   ],
+   [
+    "replace",
+    40,
+    43,
+    36,
+    39,
+    [
+     "> compatibility claims are in the matrix below;",
+     "> current work lives in PROGRESS.md and",
+     "> BACKLOG.md. DataCraft is an independent clean-room"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    48,
+    39,
+    44
+   ],
+   [
+    "replace",
+    48,
+    49,
+    44,
+    45,
+    [
+     "releases page."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    77,
+    45,
+    73
+   ],
+   [
+    "replace",
+    77,
+    79,
+    73,
+    75,
+    [
+     " tabbed documents, datasheet and design views, the QBE grid, form and report",
+     " canvas — in an original visual language of its own."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    75,
+    76
+   ],
+   [
+    "replace",
+    80,
+    83,
+    76,
+    79,
+    [
+     " SQLite and CSV, verified Jet4/ACE and SQLite writes, pure Rust. The",
+     " matrix names every covered and",
+     " unsupported path — no blanket \"bit-for-bit\" claim."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    79,
+    80
+   ],
+   [
+    "replace",
+    84,
+    86,
+    80,
+    82,
+    [
+     " own black-box observation; MDB Tools is a test-time oracle, never linked",
+     " into release builds."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    82,
+    83
+   ],
+   [
+    "replace",
+    87,
+    88,
+    83,
+    84,
+    [
+     " bus; the MCP/JSON-RPC endpoint and the CLI drive the same tool headlessly."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    84,
+    85
+   ],
+   [
+    "replace",
+    89,
+    91,
+    85,
+    87,
+    [
+     " per-frame allocations on the hot path — 60 FPS with million-row scrolling",
+     " as the design target."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    87,
+    88
+   ],
+   [
+    "replace",
+    92,
+    94,
+    88,
+    90,
+    [
+     " property-based round-trips and golden files — tests assert on data, never",
+     " on pixels."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    106,
+    90,
+    102
+   ],
+   [
+    "replace",
+    106,
+    112,
+    102,
+    108,
+    [
+     " indexes, relationships — declared relationships refuse orphan",
+     " writes, the same outcome as SQLite's enforced keys); SQLite",
+     " read/write; CSV directories",
+     " read/write; Excel workbooks read-only (`.xlsx`/`.xlsm`/`.xls`/`.xlsb`,",
+     " sheets as tables, values only); ACE complex values; RC4 passwords;",
+     " Access lock-file co-existence."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    108,
+    109
+   ],
+   [
+    "replace",
+    113,
+    123,
+    109,
+    119,
+    [
+     " pending batch and apply as one atomic write on Ctrl+S on Jet4 and",
+     " SQLite; read-only sources and drivers without atomic batches keep the",
+     " immediate per-cell writes), sort/filter/freeze and undo/redo; filter by",
+     " value from the column's own list (bounded, ordered, with the blank",
+     " entry), find and replace over the visible rows, movable columns and a",
+     " visible `(NULL)` marker, and large tables open from a bounded window",
+     " cache (scrolling loads windows, \"Load all rows\" upgrades); table design",
+     " with the property sheet; QBE",
+     " builder; form and report designers with a runtime (control property sheet, resize handles, z-order and tab order, drag-and-drop field binding, preview zoom); relationship mapper;",
+     " SQL window (names its dialect, query-plan view on SQLite)."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    119,
+    120
+   ],
+   [
+    "replace",
+    124,
+    125,
+    120,
+    121,
+    [
+     " inventory, VBA extraction, viewer and static analysis — no execution."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    121,
+    122
+   ],
+   [
+    "replace",
+    126,
+    129,
+    122,
+    125,
+    [
+     " ODBC and Access-file links with their target, foreign name and flags,",
+     " connect strings with credentials redacted; nothing is resolved, dialled",
+     " or written."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    125,
+    126
+   ],
+   [
+    "replace",
+    130,
+    135,
+    126,
+    131,
+    [
+     " Tools > Migration readiness, CLI `exec`, MCP `dispatch`) aggregates the",
+     " migration effort of the open database — per-object ring coverage with",
+     " precise unsupported reasons, a VBA transpilation estimate, the",
+     " linked-table inventory and an effort summary. Nothing is resolved,",
+     " dialled or written."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    131,
+    132
+   ],
+   [
+    "replace",
+    136,
+    141,
+    132,
+    137,
+    [
+     " preview's page sequence, selectable text in the shipped Inter face,",
+     " byte-identical re-export, an existing target refused. A table exports",
+     " to CSV (the datasheet text behind a header row) or to a JSON document",
+     " carrying the field-kind schema and typed rows, deterministic and",
+     " without touching the source."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    137,
+    138
+   ],
+   [
+    "replace",
+    142,
+    144,
+    138,
+    140,
+    [
+     " the `datacraft-mcp` stdio endpoint; journaled writes and inspectable",
+     " snapshots."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    140,
+    141
+   ],
+   [
+    "replace",
+    145,
+    146,
+    141,
+    142,
+    [
+     " CSV and Excel import, and the `datacraft-import` Access migration tool."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    142,
+    143
+   ],
+   [
+    "replace",
+    147,
+    152,
+    143,
+    148,
+    [
+     " bounded page-type scan for Jet/ACE; the file's own `quick_check` for",
+     " SQLite) and **Compact**, which rewrites the open Jet4/ACE database into",
+     " a fresh verified file and swaps it atomically at the same path.",
+     " SQLite/CSV, Jet3, password-protected and locked sessions answer a",
+     " precise reason instead of pretending."
+    ]
+   ],
+   [
+    "equal",
+    152,
+    154,
+    148,
+    150
+   ],
+   [
+    "replace",
+    154,
+    156,
+    150,
+    152,
+    [
+     "limits — is in docs/FEATURES.md. The format claims are",
+     "in the compatibility matrix;"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    152,
+    153
+   ],
+   [
+    "replace",
+    157,
+    159,
+    153,
+    155,
+    [
+     "docs/ROADMAP.md, and the format facts are catalogued in",
+     "docs/FORMAT-JET.md."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    167,
+    155,
+    163
+   ],
+   [
+    "replace",
+    167,
+    168,
+    163,
+    164,
+    [
+     "docs/COMPATIBILITY.md."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    164,
+    165
+   ],
+   [
+    "replace",
+    169,
+    187,
+    165,
+    183,
+    [
+     "|Format / path|Read|Write|Known limits|",
+     "|---|---|---|---|",
+     "|**Jet3 `.mdb`**|✅ tables, TDEF chains, jump-table rows, overflow/LVAL, embedded OLE, RC4 password|⬜|fixture-tested only (no libmdb oracle); no write path; Jet3 VBA/macro definitions stay name-only|",
+     "|**Jet4 `.mdb`**|✅ tables, catalog, rows, OLE/memo, relationships, native queries, index metadata, RC4 passwords|✅ create/alter/drop table, insert/update/delete, indexes, relationships, journaled batches, AutoNumber; engine-accepted and user-verified in real Access (2026-11-07)|writer verified on Jet4 only; index B-trees are maintained incrementally and split at leaf capacity, with a two-level ceiling of ≈97k rows per indexed column until the interior split (M140); the dao-oracle engine accepts the written trees end to end (2026-11-29); engine-refused files recover through the create-path re-encode (49.4, M67); unsupported `MSysQueries` constructs surface as `native_queries_error`|",
+     "|**ACE `.accdb`**|✅ 2007/2010/2016 tables, complex values, named macros, VBA project|✅ create/alter/drop table, insert/update/delete, indexes, relationships on 2007/2010|no external ACE oracle; the write reference is decode∘op∘decode against the pinned bytes; Office-encrypted files answer `Unsupported`|",
+     "|**Access co-existence**|✅ a sibling lock file (`.ldb`/`.laccdb`) opens the session read-only and is named in the snapshot, the status bar and the Info page|⬜ read-only while the lock file exists|DataCraft never creates or deletes lock files; detection is existence-only (M59)|",
+     "|**Linked-table inventory**|✅ a Jet/ACE file's `MSysObjects` link records are listed read-only: ODBC (`Type` 4) and Access-file (`Type` 6) links with local name, external database or connect string, foreign name and flags; connect strings arrive with `PWD`/`PASSWORD` redacted, in the nav pane, the CLI and the MCP snapshot|⬜ no resolution, no connection, nothing written — opening a link answers a precise refusal|the target is never dialled or checked, so a link whose target is gone still reports its record; the inventory is the whole of roadmap §9 stage 0 (server drivers are later stages)|",
+     "|**SQLite**|✅ catalog, rows, foreign keys; native views read-only; index/trigger inventory; file facts and bounded `quick_check`|✅ create/drop table, insert/update/delete, `CREATE [UNIQUE] INDEX`, foreign-key create/delete|schema alteration after create remains unsupported; `WITHOUT ROWID` rowid writes answer `Unsupported`; native view/trigger definitions are never created or executed|",
+     "|**CSV directories**|✅ catalog, rows|✅ create/drop table, insert/update/delete (one atomic rewrite per call)|column kinds inferred at open; values read as text; no schema alteration, relationships, native queries, macros or VBA; no engine-assigned AutoNumbers|",
+     "|**SQL window**|✅ read-only SQL over every source: on SQLite the statement runs natively (full dialect including window functions, real indexes, native views, `EXPLAIN QUERY PLAN`); Jet/ACE/CSV materialize into the shadow engine|⬜ writes stay on the command bus — a write statement answers a precise capability refusal on every source|the dialect is named in the snapshot and the window; the shadow engine has no plan surface|",
+     "|**Excel workbooks**|✅ `.xlsx`/`.xlsm`/`.xls`/`.xlsb` — sheets as tables, typed cells, formula cells as their saved cached value|⬜ read-only|macros are never read, executed or modified; ODF and password-protected workbooks answer a precise refusal; multi-sheet import uses the first data sheet|",
+     "|**Report export (PDF)**|✅ one command renders a report's print preview (page sequence, group bands and aggregates) to a new PDF; fixed metadata and stable order make re-export byte-identical; text stays selectable through an embedded Type0 font|⬜ `pdf-export` core feature (enabled by the shipped clients); no interactive/scripted PDFs, PDF/A or PDF/UA claims, image embedding or printing|an existing target is refused; a build without the feature answers precisely; the source database and sidecar stay untouched|",
+     "|**Table export (CSV / JSON)**|✅ one command writes a whole table to a new file: CSV with a header row and the datasheet text (RFC 4180 quoting, declared decimal scale), or a JSON document carrying the field-kind schema and typed rows (numbers, booleans, `null`, dates as text, binary as hex, multi-value as an array); deterministic bytes|⬜ no styling, formatting or filtered views — the export always carries the whole table in storage order|an existing target is refused; a value JSON cannot carry (a non-finite float) answers precisely with the row and field; the source database stays byte-identical|",
+     "|**Maintenance**|✅ Jet/ACE health facts and a bounded page sanity scan at open; SQLite facts + `quick_check`|✅ Compact rewrites the open Jet4/ACE database into a fresh verified file and swaps it atomically at the same path|SQLite/CSV stay as-is (precise refusal); Jet3 is read-only; password-protected and Access-locked sessions refuse without touching the file|",
+     "|**Form runtime (ADR-8)**|✅ bound text/checkbox/combo editing with per-record commit, button actions, form-scoped filters|✅ row writes through the driver (capability-gated)|no macro/VBA actions (ADR-2); design data lives in the sidecar; filters are session state, never written into Jet/ACE|",
+     "|**Design layer (ADR-1)**|sidecar forms, queries, reports and views; native saved queries read-only; native Access forms/reports listed read-only|✅ sidecar save/load; sibling auto-load; ⬜ native form/report writes|native form/report definitions are neither decoded nor written; the sidecar is versioned and database-name checked|",
+     "|**Samples & templates**|✅ every shipped sample opens with its expected tables/rows|✅ `CreateDatabase` (Jet4 + SQLite), `CreateDatabaseFromTemplate`|Jet3/ACE files are never created; the Jet engine accepts the shipped and template-created databases (DAO oracle + real-Access walkthrough); field properties persist in the sidecar|",
+     "|**Programmability**|✅ macro names with coarse arguments; VBA modules, source and static analysis|⬜ read-only|no macro/VBA execution (ADR-2), no p-code; Jet3 macro/VBA definitions are not decoded|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    195,
+    183,
+    191
+   ],
+   [
+    "replace",
+    195,
+    210,
+    191,
+    206,
+    [
+     "|Layer|Crate|Job|",
+     "|---|---|---|",
+     "|core|`datacraft-core`|domain model, command bus, state, snapshots, JSON-RPC transport|",
+     "|query|`datacraft-query`|QBE model, criteria, evaluation, native saved queries, shadow SQL engine|",
+     "|expr|`datacraft-expr`|Access-style expression engine|",
+     "|types|`datacraft-types`|value and schema vocabulary|",
+     "|jet|`datacraft-jet`|clean-room Jet3/Jet4 read, Jet4/ACE write|",
+     "|sqlite|`datacraft-sqlite`|SQLite backend (bundled rusqlite)|",
+     "|csv|`datacraft-csv`|CSV directory driver (ADR-7)|",
+     "|xlsx|`datacraft-xlsx`|Excel workbook read driver (ADR-7)|",
+     "|storage|`datacraft-storage`|driver composite and sample generator|",
+     "|ui|`datacraft-ui`|eframe/egui desktop shell|",
+     "|cli|`datacraft-cli`|headless command-bus CLI|",
+     "|mcp|`datacraft-mcp`|stdio JSON-RPC 2.0 endpoint|",
+     "|import|`datacraft-import`|Access form/report migration (third-party `jetdb`)|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    216,
+    206,
+    212
+   ],
+   [
+    "replace",
+    216,
+    218,
+    212,
+    214,
+    [
+     "docs/ARCHITECTURE.md; the crates.io order and the",
+     "Semver/MSRV policy are in docs/PUBLISHING.md."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    238,
+    214,
+    234
+   ],
+   [
+    "replace",
+    238,
+    239,
+    234,
+    235,
+    [
+     "docs/M88-IMPORT.md."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    241,
+    235,
+    237
+   ],
+   [
+    "replace",
+    241,
+    249,
+    237,
+    238,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    238,
+    239
+   ],
+   [
+    "replace",
+    250,
+    259,
+    239,
+    240,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    265,
+    240,
+    246
+   ],
+   [
+    "replace",
+    265,
+    266,
+    246,
+    247,
+    [
+     "docs/brand/DATACRAFT-ICON.md. The UI uses a"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    247,
+    248
+   ],
+   [
+    "replace",
+    267,
+    268,
+    248,
+    249,
+    [
+     "JetBrains Mono (SIL OFL 1.1, attributed in `assets/fonts/`),"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    270,
+    249,
+    251
+   ],
+   [
+    "replace",
+    270,
+    271,
+    251,
+    252,
+    [
+     "`THIRD-PARTY-NOTICES.md`). Appearance is"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    273,
+    252,
+    254
+   ],
+   [
+    "delete",
+    273,
+    274,
+    254,
+    254
+   ],
+   [
+    "equal",
+    274,
+    275,
+    254,
+    255
+   ],
+   [
+    "delete",
+    275,
+    286,
+    255,
+    255
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

@@ -3591,5 +3591,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a813c892eca6": {
+  "identity": {
+   "one_liner": "基于 PHP 与 MySQL/MariaDB 的自托管 Web ERP 系统，含销售、采购、库存等模块。",
+   "review": "NotrinosERP 是用 PHP 编写、运行于 MySQL/MariaDB 的开源自托管 Web ERP 系统，GPL v3 许可。1.0 版包含 CRM、HRM/薪资、多级审批工作流等模块，覆盖销售、采购、库存等业务流程。支持多公司、多币种、多语言（gettext）与基于角色的权限控制，通过 hook 系统扩展，可用 Composer 安装。要求 PHP 8.1–8.4，安装后需删除 install 目录。",
+   "highlights": [
+    "支持多公司、多币种、多语言（.po/.mo 文件）与基于角色的逐模块权限控制",
+    "内置销售（报价/订单/RMA/佣金/信用控制）、采购（RFQ/三方匹配/补货计划）、库存（WMS、上架与出库策略）等模块",
+    "通过 hook/extension 机制扩展功能，无需修改核心文件；支持 Composer 项目安装"
+   ],
+   "use_cases": [
+    "需要自托管、覆盖销售到收款与采购到付款流程的中小企业",
+    "需要多币种、多语言或多公司统一管理的场景",
+    "需要仓库库位、上架规则与 FEFO/FIFO 等出库策略的库存管理"
+   ]
+  },
+  "sha": "a813c892eca6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98c00ae9054f": {
+  "identity": {
+   "one_liner": "Rust+egui 桌面数据工作区，惰性解析超大 JSON/NDJSON 并支持 WASM 插件扩展",
+   "review": "Thoth 是用 Rust 和 egui 构建的跨平台桌面数据浏览工具，面向需要查看大体积 JSON/NDJSON、CSV 及 PostgreSQL/MySQL 数据的用户。它按需惰性解析文件节点，底层用 DuckDB 与 Apache Arrow 做窗口化流式读取，通过沙箱化的 WebAssembly 组件（WIT 接口 + thoth-plugin-sdk）扩展数据源、查看器和侧栏面板，并提供 MCP Server 供 AI 助手调用。macOS 版未代码签名，首次启动需手动移除隔离属性。",
+   "highlights": [
+    "支持 GB 级 JSON/NDJSON 文件，惰性解析仅展开查看的节点，配合 DuckDB+Arrow 窗口化流式读取",
+    "内置 JSONPath 查询与正则并行搜索，以及 PostgreSQL/MySQL 连接（Seshat 插件）、CSV 加载、REST API 调用等捆绑插件",
+    "提供沙箱化 WASM 插件系统（基于 thoth-plugin-sdk 与 WIT 接口）和暴露加载器与搜索能力的 MCP Server"
+   ],
+   "use_cases": [
+    "打开和浏览普通编辑器难以处理的超大 JSON/NDJSON 文件并执行 JSONPath 搜索",
+    "连接 PostgreSQL/MySQL 浏览 schema、执行 SQL 并查看带查询计划的结果网格",
+    "通过 MCP 协议让 Claude、Cursor 等 AI 助手调用 Thoth 的加载与搜索功能"
+   ]
+  },
+  "sha": "98c00ae9054f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54733131757c": {
+  "identity": {
+   "one_liner": "单二进制确定性运行时，以追加日志回放生产流量验证变更",
+   "review": "Kronik 是一个 source-available 的确定性应用运行时：每次输入、副作用结果和状态变更先写入追加日志再应用，可将变更对录制的流量回放并生成行为 diff。运行 Wasm actor（配 KV 状态与 SQLite，支持 TS/Rust/Python/Go）或 OCI 镜像中的 Linux 程序。当前为 pre-alpha、仅单节点，UI 未发布，授权为 Elastic License 2.0。",
+   "highlights": [
+    "追加日志先于每轮应用生效，支持对录制流量回放变更并以行为 diff 审查",
+    "单个 kronik 二进制运行 Wasm 组件 actor（各含 KV 状态与 SQLite）及 OCI 镜像的 Linux 程序",
+    "提供 CLI、JSON API 与 MCP 服务器接口；v0.5.0 附带 musl 静态二进制、校验和与 SBOM"
+   ],
+   "use_cases": [
+    "上线前将新版本对昨日生产流量回放并查看行为差异",
+    "用 Rust/TypeScript/Python/Go 编写带持久状态的 Wasm actor 应用",
+    "本地复现与调试历史执行过程（deterministic replay / simulation testing）"
+   ]
+  },
+  "sha": "54733131757c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

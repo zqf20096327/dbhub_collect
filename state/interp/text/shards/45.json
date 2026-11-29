@@ -3587,5 +3587,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "20791efbb7af": {
+  "identity": {
+   "one_liner": "以 DuckDB 扩展形式在 Apple Silicon Metal 与 NVIDIA CUDA 上执行 SQL",
+   "review": "gpudb 是一个 DuckDB Community Extension，为 Apple Silicon（Metal）和 x86-64 Linux（CUDA）平台提供 GPU 执行路径。v0.7 起通过 gpudb shell 或 gpudb.connect() 使普通 SQL 无需改写即可在测量更快的语句上走 GPU，其余仍由 DuckDB 执行；也可从任意 DuckDB 客户端显式调用 gpu_* 函数。安装支持 pip wheel 或 community registry。限制包括百万行门槛、部分语句类型（窗口函数、显式事务等）不走向 GPU。",
+   "highlights": [
+    "支持两种后端：Apple Silicon Metal 与 NVIDIA CUDA，同一套代码",
+    "提供普通 SQL 透明改写与显式 gpu_* 函数两条使用路径",
+    "支持 joins、子查询、CTE、HAVING、ORDER BY LIMIT、count(DISTINCT) 及 DECIMAL/DATE/VARCHAR 键"
+   ],
+   "use_cases": [
+    "运行于百万行以上大表的重复性分析查询与聚合",
+    "接入现有 DuckDB 应用、BI 工具或 ORM，Python 中以 gpudb.connect() 替换 duckdb.connect",
+    "高基数 GROUP BY / top-k 与 EXISTS/IN 成员过滤等场景"
+   ]
+  },
+  "sha": "20791efbb7af",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b6fd0706736": {
+  "identity": {
+   "one_liner": "为已有 SQL 追加参数化 WHERE/ORDER BY/LIMIT 的 Go 库，sqlc 伴侣",
+   "review": "sqlwhere 是一个 Go 库（需 Go 1.22+，MIT 许可），用于在开发者已写好的 SQL 之上追加可选的 WHERE 谓词、ORDER BY 和 LIMIT，输出 (sql, args) 二元组，参数值不进入 SQL 文本。它面向使用 sqlc、需要动态列表过滤条件的团队；sqlc 生成函数不导出 SQL，因此需将列表查询 SQL 以文件或常量形式保留。支持 Postgres（$n）与 MySQL/SQLite（?）两种方言，标识符经白名单校验后加方言引号，生产依赖仅标准库。不支持复合查询上的谓词追加，Query 非并发安全。",
+   "highlights": [
+    "以 On/Bind/And/Order/Limit 构建器追加谓词，Build 输出参数化 SQL 与 args，值不进入 SQL 文本",
+    "标识符按 [A-Za-z_][A-Za-z0-9_]* 白名单校验并做方言引号处理，支持 Postgres 与 Question 两种方言",
+    "In/NotIn 为泛型实现，支持 []int、[]string 等切片；库源码仅依赖标准库"
+   ],
+   "use_cases": [
+    "sqlc 项目中的列表查询端点，需要可选的过滤条件而保留手写 SELECT",
+    "需要为已有 SQL 动态追加 IN、排序、分页子句的 Go 后端",
+    "MySQL/SQLite/Postgres 应用中希望用参数绑定而非拼接字符串构造 WHERE 条件"
+   ]
+  },
+  "sha": "5b6fd0706736",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

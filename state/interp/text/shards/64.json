@@ -3232,5 +3232,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a676454093f": {
+  "identity": {
+   "one_liner": "D 语言 ORM 框架，通过 DDBC 抽象层支持多数据库",
+   "review": "HibernateD 是面向 D 语言的 ORM 库，API 类似 Java 的 Hibernate，底层通过 DDBC 连接 SQLite、MySQL、Postgres、ClickHouse 等数据库。支持实体映射、HQL 查询、复合主键（@EmbeddedId）、查询取消与超时控制。README 明确记载了部分限制：复合键下 @ManyToOne/@ManyToMany 关系不可用，schema 自动生成不支持复合键，ClickHouse 方言无事务支持。",
+   "highlights": [
+    "基于 DDBC 抽象层，当前支持 SQLite（3.7.11+）、MySQL、Postgres、ClickHouse 23.8+ 方言",
+    "通过 @EmbeddedId 注解支持复合主键，可配合 @Embeddable 类使用",
+    "提供 Session.cancelQuery() 查询取消与 Query.setTimeout() 语句超时机制"
+   ],
+   "use_cases": [
+    "在 D 语言项目中用 ORM 方式操作关系型数据库",
+    "需要映射含复合主键的既有数据库表",
+    "在 ClickHouse 上以实体映射方式执行分析查询（不适用更新频繁的负载）"
+   ]
+  },
+  "sha": "7a676454093f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40f6c11362e8": {
+  "identity": {
+   "one_liner": "自托管的 CAD 文件 PDM 系统，提供零件编号、版本、BOM 与图框自动填充",
+   "review": "EasyPDM 是一个面向小型工程团队的自托管 PDM 系统，MIT 协议开源。每个零件和装配体拥有编号、版本、状态与变更记录；装配体可生成含数量、材料、厂商与订货号的 BOM 并导出 CSV；图纸标题栏可自动填写。服务器支持 Windows 安装向导、Docker 脚本或 Linux 包部署，默认运行于 5000 端口。SolidWorks、FreeCAD、SolidCraft 提供插件，Autodesk Inventor 的宏已停止开发。",
+   "highlights": [
+    "为每个零件和装配体提供编号、版本、状态、锁定及变更历史记录，BOM 可导出为 CSV",
+    "通过 CAD 插件从 SolidWorks、FreeCAD、SolidCraft 内上传和下载零件及装配体，图纸标题栏自动填写",
+    "提供 Windows 安装向导、Docker 脚本和 Linux 包三种部署方式，团队成员通过浏览器访问"
+   ],
+   "use_cases": [
+    "小型工程团队需要替代共享盘管理 CAD 文件版本与状态流转",
+    "从装配体直接生成 BOM 并导出 CSV 用于采购或订单",
+    "在 SolidWorks、FreeCAD 等软件中直接上传下载模型并自动生成填写完整的图纸"
+   ]
+  },
+  "sha": "40f6c11362e8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c3db9ffba8f": {
+  "identity": {
+   "one_liner": "数据库根因诊断工具，提供桌面应用、CLI 与 MCP 服务器",
+   "review": "Culprit SQL Studio 是一款运行于 macOS、Linux 和 Windows 的桌面应用与 CLI，用于 SQL Server、PostgreSQL、MySQL、ClickHouse、SQLite 等多种数据库的性能分析。它将查询统计、执行计划、等待事件与 schema 上下文整合到一个工作流中，按影响对检查结果排序，并附证据、建议修改与验证步骤；同时提供包含 27 个工具的 MCP 服务器，可在终端或编码代理中使用。功能随引擎、数据源与登录权限不同而变化。",
+   "highlights": [
+    "支持 8 种数据库提供方，各引擎读取 Query Store、pg_stat_statements、performance_schema、system.query_log 等对应数据源",
+    "提供执行计划图/树/表三种视图、计划对比、阻塞链追踪与已记录死锁的参与语句展示",
+    "内置只读后台采集器，可将事件与发现发布到 Azure Data Explorer 或 ClickHouse，并提供 Helm 部署的多架构镜像"
+   ],
+   "use_cases": [
+    "排查慢查询、执行计划回退、索引缺失或重复、死元组与统计信息过期等性能问题",
+    "部署后对比两个时间段的查询变化，定位变慢、新增或停止执行的语句",
+    "通过采集器与 Fleet 在不直连生产库的情况下进行持续监控与事后取证分析"
+   ]
+  },
+  "sha": "3c3db9ffba8f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f5f5e2242dc3": {
+  "identity": {
+   "one_liner": "面向 Ubuntu VPS 的开源主机控制面板，含 Web/邮件/DNS/数据库管理",
+   "review": "RAYXO 是运行于 Ubuntu 24.04 的虚拟主机控制面板，提供 Admin/Reseller/User 三级账户体系。Web 面板基于 Laravel + React 以非 root 用户运行，通过 Unix socket 与以 root 运行的 Go 编写的 rayxod agent 通信执行系统操作。安装脚本下载预编译包并校验 checksum，服务器无需 Composer/Node/Go。要求干净的 Ubuntu 24.04、FQDN 主机名及对应 A/PTR 记录。",
+   "highlights": [
+    "支持域名管理、Let's Encrypt SSL（含 wildcard）、PHP 7.4–8.5 多版本、MariaDB 与 PostgreSQL、PowerDNS、Postfix/Dovecot/Rspamd/Roundcube 邮件栈",
+    "提供三级账户体系（Admin/Reseller/User）、reseller 品牌定制、WHMCS 模块、REST API 及 cPanel/DirectAdmin 备份导入",
+    "每个账户为独立 Linux 用户并通过 cgroups 限制 CPU/RAM/IO；Web 面板以非 root 运行，系统操作经由封闭动作列表的 root agent"
+   ],
+   "use_cases": [
+    "在单台 Ubuntu VPS 上运营 shared hosting 业务（含 reseller 分销）",
+    "从 cPanel/DirectAdmin 迁移账户备份",
+    "需要域名、邮件、DNS、数据库一体化托管的个人或团队服务器管理"
+   ]
+  },
+  "sha": "f5f5e2242dc3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1731d5272017": {
+  "identity": {
+   "one_liner": "AI 原生工作区，文档、任务、代码等皆为一页，人与 AI 实时协作",
+   "review": "PageSpace 是一个 AI 原生协作工作区，把文档、表格、代码、任务、日历、频道、云开发机和发布站点统一为同一层级中的页面，人和 AI 可实时共同编辑。提供 CLI、类型化 SDK 和 MCP server，均由同一操作注册表生成；支持 100+ AI 模型与自带密钥。技术栈为 Next.js、Postgres、TypeScript，含 RBAC；可用云端、桌面应用或 npm 安装的 CLI 接入。",
+   "highlights": [
+    "提供 86 个工作区工具，由共享操作注册表同时生成 CLI 命令、SDK 方法和 MCP 工具",
+    "支持多 AI 提供商：内置模型、自带 API key（OpenAI/Anthropic/Google 等）及本地 Ollama/LM Studio 连接",
+    "提供云端开发沙箱（Fly Sprites microVM），按分支隔离，可运行编码 agent 执行读取、编辑、提交与 PR 操作"
+   ],
+   "use_cases": [
+    "团队在同一层级中混合管理文档、表格、任务、日历与代码，并让 AI 直接操作内容",
+    "通过 MCP 将 Claude Desktop、Cursor 等外部 AI 接入工作区进行读写",
+    "将 Document、Code、Sheet 或 Canvas 页面发布为带自定义域名和 TLS 的公开站点"
+   ]
+  },
+  "sha": "1731d5272017",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

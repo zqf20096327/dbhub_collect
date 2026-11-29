@@ -3605,5 +3605,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b2cf3364f02": {
+  "identity": {
+   "one_liner": "面向 AI 代理的 MFL 语言，经 C 编译为单个原生二进制，内置 HTTP/SQLite/加密",
+   "review": "machin 是一种以降低 AI 代理 token 成本为设计目标的 MFL 语言：无类型标注、每行一个规范声明，经 C 编译为单个原生二进制。工具链自托管于约 4k 行 MFL（selfhost/），CI 每次推送验证字节级自编译定点与 415 程序 codegen 差异。编译需本机 C 编译器（默认 cc，可用 CC 覆盖），wasm 目标需 zig；默认未启用边界检查，需 --safe 开启。",
+   "highlights": [
+    "编译为单个静态原生二进制，内置 SQLite、HTTP 服务器、路由器及加密（SHA-256、Ed25519、AES-GCM 等），无解释器或运行时",
+    "自托管编译器（lexer/parser/类型检查/C 代码生成），字节级自编译复现，CI 每次推送强制验证",
+    "支持 goroutine 并发与通道、TCP/TLS/WebSocket、C FFI（extern 块），并提供 machin guide 输出版本精确的 JSON 功能目录"
+   ],
+   "use_cases": [
+    "由 AI 代理编写和编辑的 REST + SQLite 服务，交付为单个小型二进制",
+    "需低冷启动与低内存占用的容器化部署（FROM scratch 镜像）",
+    "通过 C FFI 调用 C 库（如 raylib）的原生应用与 CLI 工具"
+   ]
+  },
+  "sha": "2b2cf3364f02",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dda63edc6896": {
+  "identity": {
+   "one_liner": "OpenEverest 的 TiDB provider，将 Instance 资源转换为 TiDB Operator v2 原生资源。",
+   "review": "该仓库是 OpenEverest 的 TiDB provider，把统一的 `Instance` 自定义资源翻译为 TiDB Operator v2 的组件资源（PDGroup、TiKVGroup、TiDBGroup 等），自身不直接管理 Pod。提供水平/垂直扩缩、版本升级、TLS、监控、S3 备份与时间点恢复等能力。依赖集群中已安装的 OpenEverest 核心组件，当前处于 pre-alpha 阶段，不适用于生产环境。",
+   "highlights": [
+    "将技术无关的 Instance CR 转换为 TiDB Operator v2 资源（PDGroup/TiKVGroup/TiDBGroup，可选 TiFlashGroup/TiProxyGroup），并在 Instance.status 回报健康状态与 MySQL 连接端点",
+    "支持按组件的副本数与资源配置、TOML 配置、调度策略、版本升级（拒绝降级）、TLS、监控、外部访问与基于 S3 的备份/计划备份/时间点恢复",
+    "Helm chart 自带 TiDB Operator v2（可禁用改用外部 operator），CRD 由 pre-install hook 从 GitHub release 拉取安装"
+   ],
+   "use_cases": [
+    "在已安装 OpenEverest 的 Kubernetes 集群中部署和管理 TiDB（可选 TiFlash/TiProxy）",
+    "需要通过统一 Instance API 进行扩缩容、版本升级、备份与恢复的 TiDB 集群运维",
+    "通过 LoadBalancer/NodePort 对外暴露 TiDB 或 TiProxy 的 MySQL 连接端点"
+   ]
+  },
+  "sha": "dda63edc6896",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

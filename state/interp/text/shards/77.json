@@ -3740,5 +3740,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4e3f5abb14fd": {
+  "identity": {
+   "one_liner": "基于 net/http 的 Go 模块化单体 REST API 脚手架，内置 Clean Architecture 分层。",
+   "review": "该项目是一个 Go REST API 起始模板，功能模块置于 internal/modules 下，每个模块内部包含 domain、use case、REST 传输层和 Postgres gateway 四层，并用一个架构测试强制约束 import 规则。技术栈为 pgx + goose 操作 PostgreSQL，通过环境变量配置，需 Docker 或 Go 1.26+ 运行。核心附带一个 article 参考模块及工作单元、认证接缝、进程内事件等通用接缝，适合作为搭建 HTTP API 服务的代码起点。",
+   "highlights": [
+    "模块化单体结构：各模块按 Clean Architecture 分层（domain、use case、REST 传输、Postgres gateway），import 规则由架构测试强制执行",
+    "集成 PostgreSQL（pgx）与嵌入版 goose 迁移，支持 RFC 9457 problem 错误响应、JWT/bcrypt 认证接缝、SMTP 邮件后台队列",
+    "内置 OpenTelemetry 追踪与指标（OTLP/HTTP 推送）、log/slog 结构化日志（密钥脱敏、运行时可调级别）、基于 handler 注解生成 OpenAPI 文档及 Swagger UI"
+   ],
+   "use_cases": [
+    "作为搭建 Go REST API 服务的代码起点，直接复制并按 docs/extending.md 扩展后台任务、outbox、缓存等能力",
+    "需要一个带有架构约束、可观测性（追踪/指标/日志）和生产级中间件的基础工程结构时使用",
+    "学习或遵循 Clean Architecture 分层组织的 Go 项目模板"
+   ]
+  },
+  "sha": "4e3f5abb14fd",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "181f71ec1e5f": {
+  "identity": {
+   "one_liner": "巴基斯坦全栈工程师 Syed Ahmer Shah 的 GitHub 个人主页 README",
+   "review": "这是一份个人简介型 profile README，用于展示作者 Syed Ahmer Shah（巴基斯坦海得拉巴的全栈开发者）的技能与经历。内容包括 8 个以 Django、Flask、Laravel、React、MySQL 等技术栈构建的项目条目（附案例研究链接）、带发行方验证链接的 29 项认证、教育经历和多平台账号索引。注意其为自述性质，各项目源码与详情在外部站点。",
+   "highlights": [
+    "列出 8 个项目的名称、用途与技术栈标签，每个项目附案例研究、视频与源码链接",
+    "包含 29 项认证表格，每条附发行方验证链接，覆盖 Coursera、HackerRank、LinkedIn Learning 等",
+    "提供分类的技能表和外部账号链接汇总（招聘平台、社交、写作平台等）"
+   ],
+   "use_cases": [
+    "了解该开发者的项目经历、技术栈与认证情况",
+    "作为个人主页/作品集式 profile README 的结构参考",
+    "获取其博客、开源账号等外部渠道入口"
+   ]
+  },
+  "sha": "181f71ec1e5f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4bbba8857f8a": {
+  "identity": {
+   "one_liner": "基于 /proc 轮询的 AI CLI 进程出站连接观察器，含 SQLite 记录",
+   "review": "rano 监测 Claude Code、Codex CLI、Gemini CLI 及其子进程的 socket，将端点标记为 anthropic/openai/google/unknown，实时终端输出并可选写入 SQLite。Linux 读 /proc，macOS 用 libproc；轮询间隔内开关的连接会漏采，不支持包捕获或载荷检查。适合开发与审计中观察 AI CLI 网络行为的使用者。",
+   "highlights": [
+    "轮询 /proc 或 libproc 将 socket 映射到 PID 及子进程，并按 provider 标注端点",
+    "支持 SQLite 持久化记录，内置 provider_counts 等聚合视图",
+    "提供 PTR 反向 DNS（默认，无需提权）与 libpcap 捕获 DNS/TLS SNI 两种域名归属模式，失败时自动回退 PTR"
+   ],
+   "use_cases": [
+    "开发过程中观察 AI CLI 工具的出站连接与 provider 分布",
+    "审计场景留存可查询的 socket 观测历史（SQLite 导出/对比）",
+    "在 Linux、macOS 或 WSL2 环境中跟踪指定进程或 PID 的网络活动"
+   ]
+  },
+  "sha": "4bbba8857f8a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e33505c32e11": {
+  "identity": {
+   "one_liner": "用 Rust 实现的 P2P 文档数据库，基于内容寻址 CRDT 与 GraphQL",
+   "review": "DefraDB.rs 是 Go 版 DefraDB 的 Rust 实现，提供 P2P 文档数据库能力：内容寻址 CRDT、访问控制、GraphQL 查询引擎，可与 Go DefraDB v1.0.0-rc1 网络互通复制。存储使用纯 Rust LSM-tree 引擎 Regolith，支持嵌入式、边缘、浏览器（WASM）和服务器部署。构建通过 just 工具完成，提供多架构 Docker 镜像。",
+   "highlights": [
+    "提供 GraphQL 查询引擎，支持查询、变更、订阅、聚合与 explain",
+    "通过 libp2p（主用）与 iroh（可选）传输实现 P2P 复制，Go 与 Rust 节点可连接并复制数据",
+    "提供 FFI 绑定（C 兼容静态库）与编译为 WebAssembly 的浏览器客户端"
+   ],
+   "use_cases": [
+    "需要与 Go DefraDB 节点互通的 P2P 数据复制场景",
+    "嵌入式或浏览器（WASM）环境中的文档数据库部署",
+    "通过 Postgres 兼容接口（实验性）以 psql 或 ORM 连接访问数据"
+   ]
+  },
+  "sha": "e33505c32e11",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6f5712f8a33": {
+  "identity": {
+   "one_liner": "面向卡纳塔克邦的农场到集市拼车物流与收割用工调度平台",
+   "review": "KisanShare 是一个面向农村农产品的全栈物流平台，提供拼车拼载、收割用工调度、APMC 拍卖时刻同步与回程货运匹配等功能，覆盖卡纳塔克邦 31 个县与 239 个乡。后端采用 Spring Boot + MySQL + Flyway，前端为离线优先的 React PWA 并集成 Leaflet 地图；调度采用 DBSCAN 聚类、装箱与 2-Opt 路径算法，运行方式为 Docker Compose 一键启动。",
+   "highlights": [
+    "提供基于 DBSCAN 聚类、FFD 装箱与 NN+2-Opt 路径优化的多约束拼载调度",
+    "包含收割用工五公里地理匹配、OTP 签到与不可变费用台账等模块",
+    "支持离线优先 PWA、DTMF IVR、SMS 通知与卡纳达语语音输入"
+   ],
+   "use_cases": [
+    "多个农场联合拼车运货至 APMC 集市以减少冗余班次",
+    "按半日班次调度收割用工队伍并管理出勤与结算",
+    "弱网农村环境下通过 PWA/IVR/SMS 进行物流协调"
+   ]
+  },
+  "sha": "c6f5712f8a33",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

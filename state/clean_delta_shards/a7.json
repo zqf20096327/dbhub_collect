@@ -35984,5 +35984,510 @@
    ]
   ],
   "at": "2026-11-25"
+ },
+ "b2b113f30afb+2": {
+  "fn": "piomin/claude-ai-spring-boot",
+  "clean_ver": "2",
+  "raw_lines": 32,
+  "ops": [
+   [
+    "equal",
+    0,
+    32,
+    0,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "The skills in `skills/` use the open `SKILL.md` format (frontmatter with `name` and `description`, optional `references/` folder), so OpenAI Codex can load them without changes. The repo is also a Codex plugin (`.codex-plugin/plugin.json`) with a marketplace file (`.agents/plugins/marketplace.json`)."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    48,
+    33,
+    48
+   ],
+   [
+    "replace",
+    48,
+    54,
+    48,
+    49,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    62,
+    49,
+    57
+   ],
+   [
+    "replace",
+    62,
+    63,
+    57,
+    58,
+    [
+     "OpenCode reads the same `SKILL.md` skills, and the agent definitions in `agents/` work in both tools: the frontmatter holds only `name`, `description` and `mode: subagent` (plus read-only settings for `code-reviewer`), and each agent inherits the model and tools you configure."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    68,
+    58,
+    63
+   ],
+   [
+    "replace",
+    68,
+    76,
+    63,
+    64,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    86,
+    64,
+    74
+   ],
+   [
+    "replace",
+    86,
+    87,
+    74,
+    75,
+    [
+     "|Agent|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    75,
+    76
+   ],
+   [
+    "replace",
+    88,
+    95,
+    76,
+    83,
+    [
+     "|`spring-boot-engineer`|Build Spring Boot 4.x apps with Problem Details errors, in the architecture style recorded for the project (layered CRUD by default, CQRS or Event Sourcing with the `event-driven` skill); adds the OpenAPI contract rules when the API is built for a UI|",
+     "|`architect`|Turns a GitHub issue labeled `architect` into up to 8 small, ordered issues with implementation plans (uses `gh`, runs unattended, read-only on code), in the project's recorded architecture style|",
+     "|`code-reviewer`|Read-only review of a diff or branch: fixes the scope, loads the `conventions` and `code-quality` skills (and `event-driven` for a CQRS or event-sourced project), reports cited findings by severity|",
+     "|`kubernetes-specialist`|K8s deployments, probes, ConfigMap/Secret, Prometheus, Skaffold|",
+     "|`devops-engineer`|CI/CD pipelines, Paketo Buildpacks, Skaffold|",
+     "|`docker-expert`|Multi-stage Dockerfiles, Paketo Buildpacks, image optimization|",
+     "|`security-engineer`|Spring Security, OWASP, input validation, SSL Bundles|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    100,
+    83,
+    88
+   ],
+   [
+    "replace",
+    100,
+    101,
+    88,
+    89,
+    [
+     "|Skill|What it teaches|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    89,
+    90
+   ],
+   [
+    "replace",
+    102,
+    112,
+    90,
+    100,
+    [
+     "|`conventions`|The architecture decision for a new project (dialog, `## Architecture` block) and the mandatory project rules: No Lombok, constructor injection, RestClient, testing standards, conditional Flyway for relational databases, Problem Details, conditional OpenAPI contract rules for APIs built for a UI|",
+     "|`spring-boot`|Core Spring Boot development with 7 reference guides (web incl. Problem Details and paging, OpenAPI with springdoc 3, data incl. Flyway migrations, security, cloud, Spring AI 2.x, testing)|",
+     "|`code-quality`|Review checklist loaded on demand from 6 references (correctness, security, performance, Spring signals, REST semantics, code smells); points to `conventions` and other skills for project rules instead of repeating them|",
+     "|`event-driven`|CQRS and Event Sourcing with 6 reference guides: topology (separate command and query services, or a single service), CQRS (commands, queries, events, projections), Event Sourcing (PostgreSQL event store, aggregates rebuilt from events, upcasting, projections with checkpoints), Axon Framework, Kafka (transactional outbox, relay, consumers) or in-process events with Spring Modulith, testing|",
+     "|`design-patterns`|Classic patterns (Factory, Builder, Strategy) + enterprise (Saga, and short summaries of Outbox and CQRS that link to `event-driven`)|",
+     "|`review-triage`|How to answer review feedback (PR comments, reviews, bot findings) without implementing everything: verify each remark against the code, accept, partly accept, reject or defer it with a one-line reason, and report point by point|",
+     "|`testing-patterns`|JUnit 5, Mockito, MockMvc, RestTestClient, Testcontainers with @ServiceConnection, relation and status-endpoint integration tests, Podman|",
+     "|`java-modern`|Java 21+ features: records, sealed classes, pattern matching, virtual threads|",
+     "|`jpa-patterns`|JPA/Hibernate pitfalls (N+1, lazy loading), Hibernate 6/7, optimistic locking across HTTP requests, relation writes with OSIV off, schema drift|",
+     "|`logging-patterns`|Structured JSON logging, SLF4J, MDC, AI-friendly formats|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    164,
+    100,
+    152
+   ],
+   [
+    "replace",
+    164,
+    165,
+    152,
+    153,
+    [
+     "|#|Question|Options|Asked when|"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    153,
+    154
+   ],
+   [
+    "replace",
+    166,
+    172,
+    154,
+    160,
+    [
+     "|1|Architecture style|Layered CRUD / CQRS / CQRS + Event Sourcing|always|",
+     "|2|Scope|Which aggregates or bounded contexts|style is not CRUD|",
+     "|3|Topology|Separate command and query services / Single service|style is not CRUD|",
+     "|4|Event transport|Apache Kafka / In-process events (Spring Modulith)|CQRS as a single service only|",
+     "|5|Read model store|PostgreSQL / another store|style is not CRUD|",
+     "|6|Event store|PostgreSQL append-only table / Axon Framework|style is Event Sourcing|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    186,
+    160,
+    174
+   ],
+   [
+    "replace",
+    186,
+    188,
+    174,
+    176,
+    [
+     " - *Separate services:* a Maven multi-module build with `<name>-events`, `<name>-command-service` and `<name>-query-service`, each service with its own database and Flyway migrations.",
+     " - *Single service:* one module with `command`, `query`, `domain` and `projection` packages, and a test that keeps them extractable."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    189,
+    176,
+    177
+   ],
+   [
+    "replace",
+    189,
+    195,
+    177,
+    183,
+    [
+     " - an append-only `event_store` table owned by Flyway; a version conflict on append returns 409",
+     " - aggregates without JPA: state is rebuilt from the events, and a command returns new events",
+     " - events are never changed; an old event is read through an upcaster",
+     " - projections track their position and can be rebuilt; no snapshots unless a load problem is measured",
+     " - no personal data in events without an erasure strategy in the project's README",
+     " - command endpoints return 201 or 202 with the aggregate id and its version"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    203,
+    183,
+    191
+   ],
+   [
+    "replace",
+    203,
+    204,
+    191,
+    192,
+    [
+     "Some rules are **required only when the API is built for a UI** (or another client generated from its OpenAPI contract), for example a UI made from crud-ui-blueprint. Say so in your prompt (\"the API backs a web UI generated from its OpenAPI contract\") or in the project's `CLAUDE.md` / `AGENTS.md`. The `conventions` skill then loads `skills/spring-boot/references/ui-contract.md`, the single source of these rules:"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    230,
+    192,
+    218
+   ],
+   [
+    "replace",
+    230,
+    283,
+    218,
+    219,
+    [
+     "…（53 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    294,
+    219,
+    230
+   ],
+   [
+    "replace",
+    294,
+    295,
+    230,
+    231,
+    [
+     "The artifact is what the ai-software-factory pipelines pull with `oras pull`."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    298,
+    231,
+    234
+   ],
+   [
+    "replace",
+    298,
+    299,
+    234,
+    235,
+    [
+     "You can find a detailed explanation of this plugin in the post: Claude Code Template for Spring Boot."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    301,
+    235,
+    237
+   ],
+   [
+    "delete",
+    301,
+    302,
+    237,
+    237
+   ],
+   [
+    "equal",
+    302,
+    303,
+    237,
+    238
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "1e85a6cd7a73+2": {
+  "fn": "opengauss-mirror/oGRAC-common-tools",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "仓库不含二进制依赖与固件包：Java 依赖按 `BUILD.md` 本地获取，整机固件见 `docs/ub-installation/firmware-README.md`。"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    24,
+    5,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "|路径|内容|责任人|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    39,
+    26,
+    39,
+    [
+     "|`skills/ograc-deploy-two-node/`|两节点集群构建、安装、启动、验证|zhangzq131|",
+     "|`skills/ograc-restore-cold-backup/`|`dsscmd cp` 冷备与整实例恢复|zhangzq131|",
+     "|`skills/ograc-prepare-tpcc-data/`|TPC-C 数据准备（默认 100 仓）|zhangzq131|",
+     "|`skills/ograc-run-process-fault-longrun/`|进程故障长稳流水线|zhangzq131|",
+     "|`skills/ograc-develop-from-design/`|设计文档驱动开发（GBP/UB）|shirley_zhengx|",
+     "|`skills/ograc-review-pr/`|GitCode PR 行级检视|shirley_zhengx|",
+     "|`skills/ograc-review-docs/`|中文文档低级错误检视与修复|luodongxu|",
+     "|`tools/`|会话外工具（单机 LUN 模拟环境）|zhangzq131|",
+     "|`vendor/benchmarksql_ograc/`|BenchmarkSQL 5.0 的 oGRAC 分支，只保留源码 + `BUILD.md`|hwworkholic|",
+     "|`docs/ub-installation/`|整机 OS 安装 + 固件升级手册；固件包已拆出|huan|",
+     "|`docs/`|跨工具文档；skill 规范见 `docs/skill-spec.md`|huan|",
+     "|`ci/`|仓库自检脚本|zhangzq131|",
+     "|`.gitcode/workflows/`|GitCode Actions 流水线：PR 与 push 到 master 时跑 `ci/check_repo.sh`|zhangzq131|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "skill 的命名、字段与摆放规则见 `docs/skill-spec.md`，校验入口 `python3 ci/check_skills.py`。"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    44,
+    41,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     "|内容|现在位置|原因|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    45,
+    46
+   ],
+   [
+    "replace",
+    46,
+    50,
+    46,
+    50,
+    [
+     "|安全研发 skill（`opengauss-secret-scan`、`opengauss-third-party-cve`）|独立仓库 `openGauss-security-skills`|与 oGRAC 工具不同生命周期（2026-11-26 拆出）|",
+     "|整机固件与 UB 软件包（111 个文件，约 231 MiB）|独立包 `oGRAC-firmware-packages`，清单见 `firmware-manifest.md`|二进制不入代码仓（2026-11-26 拆出）|",
+     "|BenchmarkSQL 的 jar 与构建产物|不再入库，按 `BUILD.md` 本地构建|只保留源码|",
+     "|两节点部署旧脚本 `install-two-node.sh`|已删除，内容仍在 git 历史|与 `skills/ograc-deploy-two-node` 重复且传明文口令|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    50,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "- 新增或修改 skill、脚本、二进制前，先读 `CONTRIBUTING.md`；**新增文件放哪个目录**见 `docs/pr-guide.md`；skill 的字段、命名与摆放规范见 `docs/skill-spec.md`。"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    54,
+    55
+   ],
+   [
+    "replace",
+    55,
+    58,
+    55,
+    58,
+    [
+     "- 同一套检查在流水线里跑：`.gitcode/workflows/gate.yml`，PR 提交与更新时自动执行。",
+     "- 每项整改的负责人、验收标准和进度见 `docs/migration-map.md`。",
+     "- 变更记录见 `CHANGELOG.md`。"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    60,
+    58,
+    60
+   ],
+   [
+    "replace",
+    60,
+    63,
+    60,
+    61,
+    [
+     "木兰宽松许可证，第 2 版（MulanPSL-2.0），见 LICENSE。"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

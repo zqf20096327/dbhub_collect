@@ -3751,5 +3751,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b34af4881c07": {
+  "identity": {
+   "one_liner": "D 语言的数据库连接器库，接口类似 JDBC",
+   "review": "DDBC 是面向 D 语言开发者的数据库连接库，提供类似 JDBC 的接口。通过 dub 的 subConfigurations 选择编译进来的驱动，支持 MySQL、PostgreSQL、SQLite、SQL Server、Oracle、ClickHouse 等，其中 PostgreSQL/SQL Server/Oracle/ClickHouse 有纯 D 原生客户端，可经 io_mode 参数在阻塞 socket 与 vibe.d 协程 socket 间切换。所有驱动统一抛出 SQLException 并按 JDBC 风格细分异常子类；使用 OMF 目标或 libpq/ODBC 等 C 库的配置需注意平台依赖。",
+   "highlights": [
+    "提供统一 URL 方案（mysql://、pgnative://、sqlserver:// 等）在编译进来的驱动间选择连接方式",
+    "支持 Statement.cancel() 与 setQueryTimeout()，可在另一线程或 vibe.d 任务中取消执行",
+    "通过 ddbc.pods 将结果集映射到 POD 结构体字段并自动生成 SELECT 语句"
+   ],
+   "use_cases": [
+    "在 D 项目中访问 MySQL、PostgreSQL、SQLite、SQL Server、Oracle、ClickHouse 等数据库",
+    "配合 hibernated（基于 DDBC 的 ORM）进行数据库应用开发",
+    "在 vibe.d 协程任务中使用原生驱动进行非阻塞数据库访问"
+   ]
+  },
+  "sha": "b34af4881c07",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ecdad2a1059": {
+  "identity": {
+   "one_liner": "自托管的浏览器端 Markdown 笔记应用，以文件为准并支持可缩放知识图谱",
+   "review": "nexlore 是一个自托管笔记服务：笔记以 Markdown 文件存于用户指定文件夹，浏览器内编辑，磁盘文件保持为数据源，可与 Obsidian、Syncthing 等同时操作同一目录，外部改动由文件监视器与定时全量扫描拾取，冲突时生成冲突副本而非覆盖。面向个人或小团队，提供空间与账号权限。技术栈包含 Python/FastAPI，标签中含 Docker 与 MCP；README 未给出安装命令细节，部署方式需查阅其他文档。",
+   "highlights": [
+    "提供 WebGL 绘制的知识图谱，支持语义缩放展开文件夹，README 称在十万笔记量级保持流畅；布局在服务端计算并以瓦片加载",
+    "编辑器只写回被修改的块，其余行保持字节级不变；支持 wiki 链接、嵌入、callout、标签、front matter 及 Obsidian Tasks 格式，重命名笔记时自动改写链接",
+    "支持 JSON Canvas 画布、PDF 内嵌阅读器、Typst 服务端导出 PDF、定时备份、版本历史与 30 天回收站，可选接入外部 AI 服务（默认关闭）"
+   ],
+   "use_cases": [
+    "个人或小团队自托管知识库，同时用 Obsidian、VS Code 或 Syncthing 读写同一 Markdown 文件夹",
+    "通过空间（spaces）与读/写/管理权限划分成员可见范围，供小团队协作并跨空间链接笔记",
+    "在浏览器或手机（PWA）中管理笔记、任务、画布与 PDF 附件的 Homelab 场景"
+   ]
+  },
+  "sha": "8ecdad2a1059",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -32177,5 +32177,3386 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "050d83a0d71a+2": {
+  "fn": "ClickHouse/ClickHouse.EntityFrameworkCore",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    2,
+    [
+     "ClickHouse Entity Framework Core Provider ",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    2,
+    3
+   ],
+   [
+    "replace",
+    7,
+    8,
+    3,
+    4,
+    [
+     "NuGet Version"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    11,
+    4,
+    7
+   ],
+   [
+    "replace",
+    11,
+    12,
+    7,
+    8,
+    [
+     "NuGet Downloads"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    15,
+    8,
+    11
+   ],
+   [
+    "replace",
+    15,
+    16,
+    11,
+    12,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    12,
+    15
+   ],
+   [
+    "replace",
+    19,
+    20,
+    15,
+    16,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    20,
+    22,
+    16,
+    18
+   ],
+   [
+    "replace",
+    22,
+    23,
+    18,
+    19,
+    [
+     "The official Entity Framework Core provider for ClickHouse, built on top of ClickHouse.Driver."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    19,
+    20
+   ],
+   [
+    "replace",
+    24,
+    27,
+    20,
+    21,
+    [
+     "Detailed documentation is available on the ClickHouse website."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    34,
+    21,
+    28
+   ],
+   [
+    "replace",
+    34,
+    56,
+    28,
+    29,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    60,
+    29,
+    33
+   ],
+   [
+    "replace",
+    60,
+    61,
+    33,
+    34,
+    [
+     "|Category|ClickHouse Types|CLR Types|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    34,
+    35
+   ],
+   [
+    "replace",
+    62,
+    81,
+    35,
+    54,
+    [
+     "|**Integers**|`Int8`/`Int16`/`Int32`/`Int64`, `UInt8`/`UInt16`/`UInt32`/`UInt64`|`sbyte`, `short`, `int`, `long`, `byte`, `ushort`, `uint`, `ulong`|",
+     "|**Big integers**|`Int128`, `Int256`, `UInt128`, `UInt256`|`BigInteger`|",
+     "|**Floats**|`Float32`, `Float64`, `BFloat16`|`float`, `double`|",
+     "|**Decimals**|`Decimal(P,S)`, `Decimal32(S)`, `Decimal64(S)`, `Decimal128(S)`, `Decimal256(S)`|`decimal` or `ClickHouseDecimal` (use `ClickHouseDecimal` for Decimal128/256 to avoid .NET decimal overflow)|",
+     "|**Bool**|`Bool`|`bool`|",
+     "|**Strings**|`String`, `FixedString(N)`|`string`|",
+     "|**Enums**|`Enum8(...)`, `Enum16(...)`|`string` or C# `enum`|",
+     "|**Date/time**|`Date`, `Date32`, `DateTime`, `DateTime64(P, 'TZ')`|`DateOnly`, `DateTime`|",
+     "|**Time**|`Time`, `Time64(N)`|`TimeSpan`|",
+     "|**UUID**|`UUID`|`Guid`|",
+     "|**Network**|`IPv4`, `IPv6`|`IPAddress`|",
+     "|**Arrays**|`Array(T)`|`T[]` or `List<T>`|",
+     "|**Maps**|`Map(K, V)`|`Dictionary<K,V>`|",
+     "|**Tuples**|`Tuple(T1, ...)`|`Tuple<...>` or `ValueTuple<...>`|",
+     "|**Variant**|`Variant(T1, T2, ...)`|`object`|",
+     "|**Dynamic**|`Dynamic`|`object`|",
+     "|**JSON**|`Json`|`JsonNode` or `string`|",
+     "|**Geographic**|`Point`, `Ring`, `LineString`, `Polygon`, `MultiLineString`, `MultiPolygon`, `Geometry`|`Tuple<double,double>` and arrays thereof; `object` for Geometry|",
+     "|**Wrappers**|`Nullable(T)`, `LowCardinality(T)`|Unwrapped automatically|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    134,
+    54,
+    107
+   ],
+   [
+    "replace",
+    134,
+    141,
+    107,
+    108,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    147,
+    108,
+    114
+   ],
+   [
+    "replace",
+    147,
+    148,
+    114,
+    115,
+    [
+     "> **Date range:** those default result types (`Date`, `DateTime`) only span 1970–2149/2106, so ClickHouse **narrows values outside that window** — a pre-1970 date is clamped to the epoch (calendar buckets) or wraps around (sub-day/interval buckets). From ClickHouse 26.11, `ToStartOfInterval` on a `DateTime64` column returns `DateTime64` and keeps the value. To preserve the full range, enable `enable_extended_results_for_datetime_functions` for your session — e.g. add `set_enable_extended_results_for_datetime_functions=1` to the connection string — which makes ClickHouse return `Date32`/`DateTime64` instead."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    159,
+    115,
+    126
+   ],
+   [
+    "replace",
+    159,
+    167,
+    126,
+    127,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    198,
+    127,
+    158
+   ],
+   [
+    "replace",
+    198,
+    205,
+    158,
+    159,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    213,
+    159,
+    167
+   ],
+   [
+    "replace",
+    213,
+    219,
+    167,
+    168,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    227,
+    168,
+    176
+   ],
+   [
+    "replace",
+    227,
+    231,
+    176,
+    177,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    277,
+    177,
+    223
+   ],
+   [
+    "replace",
+    277,
+    290,
+    223,
+    224,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    310,
+    224,
+    244
+   ],
+   [
+    "replace",
+    310,
+    314,
+    244,
+    245,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    331,
+    245,
+    262
+   ],
+   [
+    "replace",
+    331,
+    332,
+    262,
+    263,
+    [
+     " The cluster must be in the `remote_servers` server setting. You can also use a macro, for example `UseCluster(\"{cluster}\")`. If a host is not available, ClickHouse waits up to `distributed_ddl_task_timeout` (180 seconds by default) and the migration then fails."
+    ]
+   ],
+   [
+    "equal",
+    332,
+    347,
+    263,
+    278
+   ],
+   [
+    "replace",
+    347,
+    356,
+    278,
+    279,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    378,
+    279,
+    301
+   ],
+   [
+    "replace",
+    378,
+    379,
+    301,
+    302,
+    [
+     "- `ON CLUSTER` on all of the above and on check constraints with `UseCluster` (see Replication and Clusters)"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    404,
+    302,
+    327
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "cd833fc7dd9c+2": {
+  "fn": "htomasz/vultron",
+  "clean_ver": "2",
+  "raw_lines": 29,
+  "ops": [
+   [
+    "replace",
+    0,
+    29,
+    0,
+    29,
+    [
+     "GitHub release",
+     "GitHub last commit",
+     "Maintenance",
+     "GitHub license",
+     "GitHub issues",
+     "Add-on Repository",
+     "Security Scan",
+     "Python Security",
+     "Docker Linter",
+     "Vulnerability Scan",
+     "Secret Scan",
+     "Bash Scan",
+     "Lint & Semgrep",
+     "Python",
+     "Selenium",
+     "SQLite",
+     "Dependabot",
+     "Open in VS Code",
+     "Developerzy mile widziani",
+     "Docker Build",
+     "OpenSSF Scorecard",
+     "Tests",
+     "Cards XSS",
+     "Add-on Linter",
+     "HA min",
+     "Image Scan",
+     "Workflow Security",
+     "Signed Releases-2ea44f?style=flat-square&logo=sigstore&logoColor=white)",
+     "Vultron"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    29,
+    30
+   ],
+   [
+    "replace",
+    30,
+    34,
+    30,
+    32,
+    [
+     " Vultron Logo",
+     " Używanie projektu jest jawnym łamaniem regulaminu EduVulcan.pl. Nie rób tego. "
+    ]
+   ],
+   [
+    "equal",
+    34,
+    48,
+    32,
+    46
+   ],
+   [
+    "delete",
+    48,
+    49,
+    46,
+    46
+   ],
+   [
+    "equal",
+    49,
+    54,
+    46,
+    51
+   ],
+   [
+    "replace",
+    54,
+    55,
+    51,
+    52,
+    [
+     "- **📱 API mobilnym** (od 8.0.1, opcja `mobile_api`): raz rejestruje się jako telefon i pobiera dane bez przeglądarki, co 15 minut. Kiedy to włączyć: 📱 API mobilne."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    52,
+    53
+   ],
+   [
+    "replace",
+    56,
+    57,
+    53,
+    54,
+    [
+     "Konta GPE Gdańsk mogą korzystać z opcjonalnego dostawcy `gdansk`. Konfigurację GPE, obsługiwane dane i ograniczenia opisuje ten dokument: PL | EN. Domyślnie nadal używany jest eduVULCAN."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    61,
+    54,
+    58
+   ],
+   [
+    "replace",
+    61,
+    63,
+    58,
+    60,
+    [
+     "- @KamillJot — wsparcie dla GPE Gdańsk",
+     "- 🏴‍☠️ **Kradzione:** pomysł logowania przez API mobilne eduVULCAN podpatrzony w dampud/vulcan (AGPL-3.0), a oni w iris (AGPL-3.0). Implementacja w Vultronie (`vultron/hebe.py`) jest napisana od nowa (GPL-3.0-or-later). Dzięki!"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    60,
+    63
+   ],
+   [
+    "replace",
+    66,
+    68,
+    63,
+    64,
+    [
+     "**Nazwa Kodowa:** Sydharb 🌊🌊"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    70,
+    64,
+    66
+   ],
+   [
+    "replace",
+    70,
+    88,
+    66,
+    67,
+    [
+     "（目录 17 行略）"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    104,
+    67,
+    83
+   ],
+   [
+    "replace",
+    104,
+    105,
+    83,
+    84,
+    [
+     "**GPE Gdańsk** (`provider: gdansk`) działa inaczej. Za błąd logowania uznaje nie tylko złe hasło, ale też zbyt wolną odpowiedź portalu po zalogowaniu i wygasłą sesję. **Dodatek HA** zatrzymuje się po pierwszym takim błędzie. **Docker** ponawia raz w następnym cyklu, a po drugim błędzie z rzędu działa dalej bez logowania do `docker compose restart`. Stan pokazuje `sensor.vultron_gdansk_status`. Szczegóły: GDANSK.pl.md."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    111,
+    84,
+    90
+   ],
+   [
+    "replace",
+    111,
+    112,
+    90,
+    91,
+    [
+     "📝 Changelog"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    116,
+    91,
+    95
+   ],
+   [
+    "replace",
+    116,
+    117,
+    95,
+    96,
+    [
+     "- 📅 **Profesjonalny Plan Lekcji:** Klasyczny układ tabelaryczny z nawigacją tygodniową (poprzedni / obecny / następny — łącznie 3 tygodnie). Możliwość dodawania własnych zajęć. Opisane w Changelog 6.4.0"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    126,
+    96,
+    105
+   ],
+   [
+    "replace",
+    126,
+    127,
+    105,
+    106,
+    [
+     "- 📱 **API mobilne (opcjonalnie, płatna wersja eduVULCAN):** dane eduVULCAN bez przeglądarki, co 15 minut (do ustawienia), przez te same encje i karty. Szczegóły: 📱 API mobilne."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    129,
+    106,
+    108
+   ],
+   [
+    "replace",
+    129,
+    134,
+    108,
+    113,
+    [
+     " - Harmonogram poniżej dotyczy eduVULCAN. GPE Gdańsk pobiera co 40-60 min także w weekendy, z przerwą nocną 01:00-06:00 codziennie.",
+     " - Zapytania do serwerów Vulcan wysyłane są w losowych odstępach (40-60 min) w dni robocze. Z API mobilnym: co `mobile_interval` minut (domyślnie 15, minimum 10) ±2 minuty.",
+     " - **Weekendy:** pobieranie tylko o stałych porach (sobota 8:00, 16:00, 23:00; niedziela 8:00, 12:00, 20:00).",
+     " - **Tryb Nocny:** Całkowite wstrzymanie aktywności między 01:00 a 05:59.",
+     " - Od drugiego nieudanego logowania z rzędu przerwa wydłuża się o 10 min za każde kolejne (maks. +60 min)."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    113,
+    114
+   ],
+   [
+    "delete",
+    135,
+    136,
+    114,
+    114
+   ],
+   [
+    "equal",
+    136,
+    141,
+    114,
+    119
+   ],
+   [
+    "replace",
+    141,
+    171,
+    119,
+    148,
+    [
+     "|Moduł|Role|Opis techniczny|",
+     "|:---|:---|:---|",
+     "|`vultron.py`|🔑 Logowanie 📝 Oceny 💬 Uwagi ✉️ Wiadomości 📅 Plan lekcji 🎒 Zadania ✔️ Frekwencja 🏆 Osiągnięcia 📊 Monitoring 🎨 UI Setup ⚙️ Orkiestrator 👩‍🏫 Zebrania 🧸 Przedszkole|Główny silnik aplikacji. Obsługuje logowanie **Selenium Headless** (Panel Rodzica + Panel Wiadomości), ekstrakcję kluczy sesji (`key`), pobieranie ocen, uwag, wiadomości, planu lekcji, zadań, frekwencji i osiągnięć. Automatycznie rozpoznaje konta przedszkolne i przetwarza je osobną ścieżką (plan zajęć, ewidencja obecności, jadłospis, zebrania, opłaty, informacje o placówce, nauczyciele). Zarządza bazą **SQLite** (`vultron.db`), monitoringiem zasobów, automatyczną rejestracją kart w Home Assistant oraz pętlą czasową z mechanizmem anty-detekcji. Z opcją `mobile_api` prowadzi też cykl danych z API mobilnego (`_mobile_cycle`). Obsługuje żądania kart wiadomości (`input_text.vultron_zadanie` przez websocket HA): treść przeczytanych z lokalnej bazy i lokalny status przeczytania.|",
+     "|`gdansk.py`|🏫 **GPE Gdańsk**|Opcjonalny dostawca danych GPE/UONET+ (wybierany opcją `provider`). Ma własne logowanie i API, osobne od eduVULCAN. Opis: PL / EN.|",
+     "|`hebe.py`|📱 **API mobilne**|Klient API mobilnego eduVULCAN: odczyt `eduvulcan.pl/api/ap`, klucz urządzenia RSA (plik 0600), rejestracja urządzenia, podpisane żądania, stronicowanie, lista kont.|",
+     "|`hebe_web.py`|📱 **API mobilne**|Most: dane z API mobilnego w formacie odpowiedzi stron WWW, dla tych samych fetcherów, bazy i encji. Ścieżki, których API mobilne nie ma, idą do stron WWW.|",
+     "|`translations/pl.yaml`|🌐 **Interfejs**|Polskie nazwy i opisy opcji w zakładce Konfiguracja dodatku.|",
+     "|`vultron-card.js`|🎨 **Stylizacja**|Karta Lovelace — plan lekcji.|",
+     "|`vultron-grades-card.js`|🎨 **Stylizacja**|Karta Lovelace — oceny (widoki: PRZEDMIOTY, NAJNOWSZE, KOŃCOWE).|",
+     "|`vultron-messages-card.js`|🎨 **Stylizacja**|Karta Lovelace — wiadomości (treść przeczytanych na żądanie, status przeczytania w HA).|",
+     "|`vultron-stats-card.js`|🎨 **Stylizacja**|Karta Lovelace — frekwencja.|",
+     "|`vultron-osiagniecia-card.js`|🎨 **Stylizacja**|Karta Lovelace — osiągnięcia.|",
+     "|`vultron-uwagi-card.js`|🎨 **Stylizacja**|Karta Lovelace — uwagi i pochwały.|",
+     "|`vultron-daily-card.js`|🎨 **Stylizacja**|Karta Lovelace — co nowego doszło danego dnia (oceny, terminarz, uwagi, osiągnięcia, wiadomości), z historii HA.|",
+     "|`vultron-work-card.js`|🎨 **Stylizacja**|Karta Lovelace — zadania domowe i sprawdziany.|",
+     "|`vultron-zebrania-card.js`|🎨 **Stylizacja**|Karta Lovelace — zebrania.|",
+     "|`vultron-przedszkole-plan-card.js`|🎨 **Stylizacja**|Karta Lovelace — plan zajęć przedszkola.|",
+     "|`vultron-przedszkole-obecnosc-card.js`|🎨 **Stylizacja**|Karta Lovelace — obecność przedszkola (kalendarz miesięczny + godziny).|",
+     "|`vultron-przedszkole-jadlospis-card.js`|🎨 **Stylizacja**|Karta Lovelace — jadłospis przedszkola (skład, alergeny).|",
+     "|`vultron-przedszkole-zebrania-card.js`|🎨 **Stylizacja**|Karta Lovelace — zebrania przedszkola.|",
+     "|`vultron-przedszkole-oplaty-card.js`|🎨 **Stylizacja**|Karta Lovelace — opłaty przedszkola.|",
+     "|`vultron-przedszkole-informacje-card.js`|🎨 **Stylizacja**|Karta Lovelace — informacje o placówce przedszkolnej.|",
+     "|`vultron-przedszkole-nauczyciele-card.js`|🎨 **Stylizacja**|Karta Lovelace — nauczyciele przedszkola.|",
+     "|`vultron-przedszkole-wiadomosci-card.js`|🎨 **Stylizacja**|Karta Lovelace — wiadomości przedszkola (treść przeczytanych na żądanie, status przeczytania w HA).|",
+     "|`automation/node-red`|🔄 **Automatyzacje**|Przykładowe przepływy Node-RED.|",
+     "|`automation/ha`|🔄 **Automatyzacje**|Przykładowe natywne automatyzacje Home Assistant.|",
+     "|`automation/blueprints`|🔄 **Automatyzacje**|Przykładowe blueprinty automatyzacji.|",
+     "|`lovelace/`|🎨 **Stylizacja**|Przykładowe konfiguracje kart Lovelace. Zamiast *** wstaw imię i nazwisko dziecka (imie_nazwisko).|",
+     "|`vultron-szczesliwy-numerek-card.js`|🎨 **Stylizacja**|Karta Lovelace — szczęśliwy numerek.|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    180,
+    148,
+    157
+   ],
+   [
+    "replace",
+    180,
+    181,
+    157,
+    158,
+    [
+     "Dodaj repozytorium do Home Assistant"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    188,
+    158,
+    165
+   ],
+   [
+    "replace",
+    188,
+    194,
+    165,
+    166,
+    [
+     " Metoda 2: Ręczna / Deweloperska (SSH) "
+    ]
+   ],
+   [
+    "equal",
+    194,
+    197,
+    166,
+    169
+   ],
+   [
+    "replace",
+    197,
+    198,
+    169,
+    170,
+    [
+     "1. Zainstaluj dodatek SSH & Web Terminal."
+    ]
+   ],
+   [
+    "equal",
+    198,
+    209,
+    170,
+    181
+   ],
+   [
+    "delete",
+    209,
+    213,
+    181,
+    181
+   ],
+   [
+    "equal",
+    213,
+    217,
+    181,
+    185
+   ],
+   [
+    "replace",
+    217,
+    218,
+    185,
+    186,
+    [
+     "**Zalecenie:** jeśli Twoje urządzenie ma 2GB RAM, włącz **zram** (kompresowany swap w pamięci RAM - szybszy i nie zużywa karty SD, w przeciwieństwie do tradycyjnego swapu na pliku). To ustawienie na poziomie systemu Home Assistant OS, nie samego dodatku - najprościej przez dodatek zram / swap ze społecznościowego repozytorium, ewentualnie ręcznie z poziomu SSH. Vultron sam w sobie nie potrafi tego skonfigurować z poziomu kontenera."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    223,
+    186,
+    191
+   ],
+   [
+    "delete",
+    223,
+    224,
+    191,
+    191
+   ],
+   [
+    "equal",
+    224,
+    228,
+    191,
+    195
+   ],
+   [
+    "replace",
+    228,
+    231,
+    195,
+    196,
+    [
+     "📘 **Instrukcja krok po kroku:** DOCKER.md"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    236,
+    196,
+    201
+   ],
+   [
+    "replace",
+    236,
+    248,
+    201,
+    213,
+    [
+     "|Opcja w HA (klucz w `options.json`)|Opis|Domyślnie / przykład|",
+     "|:---|:---|:---|",
+     "|**Portal dziennika** (`provider`)|`eduvulcan` albo `gdansk` (GPE/UONET+ pod adresem uonetplus.edu.gdansk.pl, patrz PL / EN).|`eduvulcan`|",
+     "|**Imię i nazwisko ucznia (opcjonalnie)** (`student_name`)|Tylko dla GPE: dokładne imię i nazwisko. Puste pole pobiera wszystkich uczniów z bieżącego roku szkolnego. Dla eduVULCAN jest ignorowane.|puste|",
+     "|**Nazwa użytkownika** (`username`)|eduVULCAN: adres e-mail. GPE Gdańsk: login konta podany przy rejestracji (może różnić się od adresu e-mail).|`rodzic@email.pl`|",
+     "|**Hasło** (`password`)|Hasło do e-dziennika.|`TwojeTajneHasło`|",
+     "|**Klucz 2FA (tylko eduVULCAN, opcjonalnie)** (`totp_secret`)|Tylko przy włączonym logowaniu dwuskładnikowym. Przy włączaniu 2FA na eduvulcan.pl skopiuj pole **Klucz główny** tutaj i ten sam klucz dodaj w aplikacji na telefonie. Vultron sam wpisze kod, gdy eduVULCAN o niego poprosi. Klucz działa jak drugie hasło: trafia do konfiguracji dodatku i jej kopii zapasowych, więc szyfruj kopie zapasowe HA.|puste|",
+     "|**Poziom logowania** (`log_level`)|Szczegółowość logów w zakładce Logi: `info`, `debug` albo `trace`. `trace` zapisuje do logu pełne odpowiedzi dziennika (oceny, uwagi, treści wiadomości) - używaj tylko do diagnozy i wyłącz po niej. Linie synchronizacji mają znacznik źródła danych: `[INFO/API]` (API mobilne) albo `[INFO/WWW]` (strony WWW). Log trafia też do pliku `/data/vultron.log` (bieżący plik + 5 kopii po 1 MB) i zostaje tam po wyłączeniu `trace`.|`info` (nie rozumiesz, nie zmieniaj)|",
+     "|**Tryb testowy (bez przerw nocnych i weekendowych)** (`test_mode`)|Pobiera dane także w nocy i w weekendy. Odstęp między pobraniami się nie zmienia (40-60 min, a z API mobilnym `mobile_interval`). Tylko do testów, na co dzień wyłącz.|`false` (nie rozumiesz, nie zmieniaj)|",
+     "|**API mobilne (tylko eduVULCAN)** (`mobile_api`)|Dane bez przeglądarki, co 15 minut. Kiedy włączyć: 📱 API mobilne.|wyłączona|",
+     "|**Co ile minut pobierać dane (API mobilne)** (`mobile_interval`)|Tylko z `mobile_api`. Dni robocze w dzień, od 10 do 120 minut. Noce i weekendy bez zmian.|`15`|",
+     "|**Codzienne logowanie przez przeglądarkę (API mobilne)** (`mobile_web_refresh`)|Tylko z `mobile_api`. Osiągnięć i przedszkola API mobilne nie ma, więc Vultron raz na dobę loguje się po nie przeglądarką. Wyłącz, jeśli ich nie używasz.|włączona|"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    260,
+    213,
+    225
+   ],
+   [
+    "replace",
+    260,
+    261,
+    225,
+    226,
+    [
+     "Gdy na eduvulcan.pl włączysz logowanie dwuskładnikowe (Konto → Ustawienia zabezpieczeń), po wybraniu ucznia portal prosi o 6-cyfrowy kod (`logowanieDwuskladnikowe`). Vultron może go wpisać sam:"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    276,
+    226,
+    241
+   ],
+   [
+    "replace",
+    276,
+    283,
+    241,
+    248,
+    [
+     "|Twoja sytuacja|Portal dziennika|API mobilne|Imię i nazwisko ucznia|",
+     "|:---|:---|:---|:---|",
+     "|**eduVULCAN płatny**, dziecko w szkole|`eduvulcan`|**włączone**|puste|",
+     "|**eduVULCAN płatny**, dziecko w przedszkolu (też obok ucznia)|`eduvulcan`|wyłączone|puste|",
+     "|**eduVULCAN darmowy**|`eduvulcan`|wyłączone|puste|",
+     "|**Samorząd z własną domeną Vulcana** (np. Lublin, `uczen.edu.lublin.eu`)|`eduvulcan`|wyłączone (niesprawdzone)|puste|",
+     "|**GPE Gdańsk** (`uonetplus.edu.gdansk.pl`)|`gdansk`|nie dotyczy|dokładne imię i nazwisko albo puste (wszyscy uczniowie)|"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    248,
+    249
+   ],
+   [
+    "replace",
+    284,
+    287,
+    249,
+    250,
+    [
+     "Resztę zostaw domyślnie. Dlaczego tak: 📱 API mobilne."
+    ]
+   ],
+   [
+    "equal",
+    287,
+    296,
+    250,
+    259
+   ],
+   [
+    "replace",
+    296,
+    298,
+    259,
+    261,
+    [
+     "* **Na komputerze:** Użyj kombinacji **`Ctrl + F5`** (Windows/Linux) lub **`Cmd + Shift + R`** (Mac). Wymusza to na przeglądarce ponowne pobranie plików z serwera Home Assistant zamiast czytania ich z dysku.",
+     "* **W aplikacji mobilnej:** Zamknij całkowicie aplikację Home Assistant i uruchom ją ponownie. Możesz również wejść w *Ustawienia → Aplikacja towarzysząca → Debugowanie → Wyczyść pamięć podręczną*."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    301,
+    261,
+    264
+   ],
+   [
+    "replace",
+    301,
+    303,
+    264,
+    266,
+    [
+     "* W takim przypadku zalecane jest wyczyszczenie danych podręcznych dla adresu IP/domeny Twojego Home Assistanta.",
+     "* **Wskazówka:** Często najszybszym testem jest otwarcie panelu w **trybie Inkognito**. Jeśli tam karty działają poprawnie, oznacza to, że Twoja główna sesja przeglądarki wymaga czyszczenia cache."
+    ]
+   ],
+   [
+    "equal",
+    303,
+    332,
+    266,
+    295
+   ],
+   [
+    "replace",
+    332,
+    334,
+    295,
+    296,
+    [
+     " Szczegóły: co skąd, logi, harmonogram, awarie, bezpieczeństwo "
+    ]
+   ],
+   [
+    "equal",
+    334,
+    337,
+    296,
+    299
+   ],
+   [
+    "replace",
+    337,
+    342,
+    299,
+    304,
+    [
+     "|Dane|Źródło z `mobile_api`|Uwagi|",
+     "|:---|:---|:---|",
+     "|Oceny, plan lekcji ze zmianami, terminarz, uwagi, frekwencja, szczęśliwy numerek, zebrania, dni wolne|API mobilne|Ocena poprawiona: API mobilne podaje tylko obowiązującą, więc karta nie pokazuje starej („pop”).|",
+     "|Wiadomości|API mobilne|Tylko płatna wersja eduVULCAN.|",
+     "|Osiągnięcia, przedszkole|przeglądarka|API mobilne eduVULCAN ich nie ma.|"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    371,
+    304,
+    333
+   ],
+   [
+    "replace",
+    371,
+    376,
+    333,
+    334,
+    [
+     "- **Wyłączenie:** wyłącz opcję i usuń `hebe_device.json`. Urządzenie zostaje jednak zarejestrowane na koncie. Według dampud/vulcan unieważnia je zmiana hasła w eduVULCAN. W starym UONET+ zarejestrowane urządzenia widać na stronie „Dostęp mobilny”; czy eduVULCAN ma taką listę, jeszcze nie wiemy."
+    ]
+   ],
+   [
+    "equal",
+    376,
+    400,
+    334,
+    358
+   ],
+   [
+    "replace",
+    400,
+    401,
+    358,
+    359,
+    [
+     "|Pole|Wartości|Znaczenie|"
+    ]
+   ],
+   [
+    "equal",
+    401,
+    402,
+    359,
+    360
+   ],
+   [
+    "replace",
+    402,
+    404,
+    360,
+    362,
+    [
+     "|`day`|`pon`, `wt`, `sr`, `czw`, `pt`, `sob`, `nie`|dzień, od którego karta przełącza się na następny tydzień|",
+     "|`hour`|`0`–`23` (opcjonalnie, domyślnie `0`)|godzina w tym dniu|"
+    ]
+   ],
+   [
+    "equal",
+    404,
+    410,
+    362,
+    368
+   ],
+   [
+    "delete",
+    410,
+    411,
+    368,
+    368
+   ],
+   [
+    "equal",
+    411,
+    420,
+    368,
+    377
+   ],
+   [
+    "replace",
+    420,
+    421,
+    377,
+    378,
+    [
+     "|Tytuł wydarzenia|Efekt|"
+    ]
+   ],
+   [
+    "equal",
+    421,
+    422,
+    378,
+    379
+   ],
+   [
+    "replace",
+    422,
+    424,
+    379,
+    381,
+    [
+     "|`Jan: Basen`|zajęcia „Basen\" dla Jana|",
+     "|`Jan Kowalski: Dodatkowy angielski`|to samo, z pełnym imieniem i nazwiskiem|"
+    ]
+   ],
+   [
+    "equal",
+    424,
+    435,
+    381,
+    392
+   ],
+   [
+    "delete",
+    435,
+    437,
+    392,
+    392
+   ],
+   [
+    "equal",
+    437,
+    462,
+    392,
+    417
+   ],
+   [
+    "replace",
+    462,
+    463,
+    417,
+    418,
+    [
+     "- **Pomocnik** Vultron tworzy sam przy starcie, jeśli token ma uprawnienia administratora (dodatek HA: tak; Docker: token z konta administratora, patrz DOCKER.md Krok 8). Gdy się nie uda, log podpowie: **Ustawienia → Urządzenia i usługi → Pomocnicy → Utwórz pomocnika → Tekst**, nazwa `vultron_zadanie`."
+    ]
+   ],
+   [
+    "equal",
+    463,
+    495,
+    418,
+    450
+   ],
+   [
+    "replace",
+    495,
+    496,
+    450,
+    451,
+    [
+     "### ✔️ Frekwencja"
+    ]
+   ],
+   [
+    "equal",
+    496,
+    505,
+    451,
+    460
+   ],
+   [
+    "replace",
+    505,
+    512,
+    460,
+    461,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    608,
+    461,
+    557
+   ],
+   [
+    "replace",
+    608,
+    627,
+    557,
+    558,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    627,
+    643,
+    558,
+    574
+   ],
+   [
+    "replace",
+    643,
+    648,
+    574,
+    575,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    648,
+    665,
+    575,
+    592
+   ],
+   [
+    "delete",
+    665,
+    667,
+    592,
+    592
+   ],
+   [
+    "equal",
+    667,
+    669,
+    592,
+    594
+   ],
+   [
+    "replace",
+    669,
+    679,
+    594,
+    602,
+    [
+     "|Funkcja|Opis|Import|",
+     "|:---|:---|:---:|",
+     "|**Nowe Oceny**|Zaawansowane powiadomienia o ocenach (obsługuje wiele ocen naraz).|Importuj Blueprint|",
+     "|**Frekwencja**|Alert o nieobecnościach i spóźnieniach z nazwą przedmiotu z planu.|Importuj Blueprint|",
+     "|**Zmiana Planu**|Powiadomienia o zastępstwach, odwołanych lekcjach i przeniesieniach.|Importuj Blueprint|",
+     "|**Uwagi i Pochwały**|Informacja o zachowaniu dziecka z automatycznym doborem emoji (`🌟`/`⚠️`).|Importuj Blueprint|",
+     "|**Wiadomości**|Powiadomienie o nowej wiadomości od nauczyciela lub dyrekcji.|Importuj Blueprint|",
+     "|**Sprawdziany i zadania**|Powiadomienie o nowym sprawdzianie, kartkówce, klasówce lub zadaniu domowym w terminarzu (`📝`/`🏠`).|Importuj Blueprint|"
+    ]
+   ],
+   [
+    "equal",
+    679,
+    683,
+    602,
+    606
+   ],
+   [
+    "replace",
+    683,
+    689,
+    606,
+    612,
+    [
+     "* **Oceny:** `{{ uczen }}`, `{{ przedmiot }}`, `{{ ocena }}`, `{{ opis }}`, `{{ data }}`, `{{ okres }}`",
+     "* **Frekwencja:** `{{ uczen }}`, `{{ wiadomosc }}`",
+     "* **Zmiana Planu:** `{{ uczen }}`, `{{ wiadomosc }}`",
+     "* **Uwagi:** `{{ uczen }}`, `{{ kategoria }}`, `{{ tresc }}`, `{{ autor }}`, `{{ typ }}`, `{{ data }}`, `{{ wiadomosc }}`",
+     "* **Wiadomości:** `{{ uczen }}`, `{{ nadawca }}`, `{{ temat }}`, `{{ data }}`, `{{ wiadomosc }}`",
+     "* **Sprawdziany i zadania:** `{{ uczen }}`, `{{ typ }}`, `{{ przedmiot }}`, `{{ data }}`, `{{ opis }}`, `{{ autor }}`, `{{ ikona }}`, `{{ tytul }}`, `{{ wiadomosc }}`"
+    ]
+   ],
+   [
+    "equal",
+    689,
+    694,
+    612,
+    617
+   ],
+   [
+    "replace",
+    694,
+    695,
+    617,
+    618,
+    [
+     "Do działania wymagany jest node-red-contrib-home-assistant-websocket dla Node-RED. (najprościej zainstalować poprzez manage-palette)"
+    ]
+   ],
+   [
+    "equal",
+    695,
+    700,
+    618,
+    623
+   ],
+   [
+    "replace",
+    700,
+    707,
+    623,
+    630,
+    [
+     "- plan.json - powiadomienia o zmianach w planie",
+     "- frekwencja.json - powiadomienia o zmianach we frekwencji",
+     "- oceny.json - powiadomienia o zmianach w ocenach",
+     "- terminarz.json - powiadomienia o zmianach w zadaniach domowych/sprawdzianach",
+     "- uwagi.json - powiadomienia o zmianach w uwagach",
+     "- wiadomosci.json - powiadomienia o nowych wiadomościach",
+     "- patusek.json - wyjście do \"odłącz prąd i zablokuj MAC\" :D"
+    ]
+   ],
+   [
+    "equal",
+    707,
+    714,
+    630,
+    637
+   ],
+   [
+    "replace",
+    714,
+    731,
+    637,
+    638,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    731,
+    739,
+    638,
+    646
+   ],
+   [
+    "replace",
+    739,
+    745,
+    646,
+    652,
+    [
+     "- plan.yaml - powiadomienia o zmianach w planie",
+     "- frekwencja.yaml - powiadomienia o zmianach we frekwencji",
+     "- oceny.yaml - powiadomienia o zmianach w ocenach",
+     "- uwagi.yaml - powiadomienia o zmianach w uwagach",
+     "- terminarz.yaml - powiadomienia o nowych sprawdzianach i zadaniach domowych",
+     "- wiadomosci.yaml - powiadomienia o nowych wiadomościach"
+    ]
+   ],
+   [
+    "equal",
+    745,
+    750,
+    652,
+    657
+   ],
+   [
+    "replace",
+    750,
+    757,
+    657,
+    658,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    757,
+    758,
+    658,
+    659
+   ],
+   [
+    "delete",
+    758,
+    759,
+    659,
+    659
+   ],
+   [
+    "equal",
+    759,
+    763,
+    659,
+    663
+   ],
+   [
+    "replace",
+    763,
+    764,
+    663,
+    664,
+    [
+     "Plan lekcji"
+    ]
+   ],
+   [
+    "equal",
+    764,
+    766,
+    664,
+    666
+   ],
+   [
+    "replace",
+    766,
+    767,
+    666,
+    667,
+    [
+     "Terminarz"
+    ]
+   ],
+   [
+    "equal",
+    767,
+    769,
+    667,
+    669
+   ],
+   [
+    "replace",
+    769,
+    770,
+    669,
+    670,
+    [
+     "Frekwencja"
+    ]
+   ],
+   [
+    "equal",
+    770,
+    772,
+    670,
+    672
+   ],
+   [
+    "replace",
+    772,
+    773,
+    672,
+    673,
+    [
+     "Oceny1 Oceny3"
+    ]
+   ],
+   [
+    "equal",
+    773,
+    775,
+    673,
+    675
+   ],
+   [
+    "replace",
+    775,
+    776,
+    675,
+    676,
+    [
+     "Wiadomości"
+    ]
+   ],
+   [
+    "equal",
+    776,
+    778,
+    676,
+    678
+   ],
+   [
+    "replace",
+    778,
+    779,
+    678,
+    679,
+    [
+     "Uwagi"
+    ]
+   ],
+   [
+    "equal",
+    779,
+    781,
+    679,
+    681
+   ],
+   [
+    "replace",
+    781,
+    782,
+    681,
+    682,
+    [
+     "Monitoring"
+    ]
+   ],
+   [
+    "equal",
+    782,
+    784,
+    682,
+    684
+   ],
+   [
+    "replace",
+    784,
+    785,
+    684,
+    685,
+    [
+     "Numerek"
+    ]
+   ],
+   [
+    "equal",
+    785,
+    791,
+    685,
+    691
+   ],
+   [
+    "replace",
+    791,
+    792,
+    691,
+    692,
+    [
+     " > ⚠️ **Zrzut może zawierać dane prywatne.** Zależnie od momentu błędu widać na nim stronę logowania z wpisanym loginem (adresem e-mail) albo stronę po zalogowaniu, np. wybór profilu z imionami i nazwiskami dzieci. Pliki z `/local/` Home Assistant udostępnia **bez logowania** każdemu, kto zna adres (stąd losowa nazwa). Zrzut nie jest usuwany automatycznie, zostaje do następnego błędu. Po diagnozie usuń plik, a przed wysłaniem w zgłoszeniu zamaż dane."
+    ]
+   ],
+   [
+    "equal",
+    792,
+    807,
+    692,
+    707
+   ],
+   [
+    "replace",
+    807,
+    808,
+    707,
+    708,
+    [
+     "1. **Błędy bezpieczeństwa (Security):** Jeśli znalazłeś lukę dotyczącą haseł, sesji, wycieku danych lub prywatności, **NIE OTWIERAJ** publicznego zgłoszenia w Issues. Przeczytaj naszą politykę 🛡️ SECURITY.md i postępuj zgodnie z zawartą tam instrukcją prywatnego zgłoszenia."
+    ]
+   ],
+   [
+    "equal",
+    808,
+    810,
+    708,
+    710
+   ],
+   [
+    "replace",
+    810,
+    812,
+    710,
+    712,
+    [
+     " - Sprawdź, czy problem nie został już zgłoszony w GitHub Issues.",
+     " - Jeśli nie, otwórz nowe zgłoszenie tutaj."
+    ]
+   ],
+   [
+    "equal",
+    812,
+    815,
+    712,
+    715
+   ],
+   [
+    "replace",
+    815,
+    816,
+    715,
+    716,
+    [
+     "4. **Chcesz pomóc w kodzie?** Zajrzyj do 🤝 CONTRIBUTING.md — jak uruchomić testy, gdzie co leży i czego nie wklejać do logów. Zasady zachowania: 📜 CODE_OF_CONDUCT.md."
+    ]
+   ],
+   [
+    "equal",
+    816,
+    822,
+    716,
+    722
+   ],
+   [
+    "replace",
+    822,
+    823,
+    722,
+    723,
+    [
+     "4. Z `mobile_api`: urządzenie zostaje zarejestrowane na koncie eduVULCAN (patrz Bezpieczeństwo w sekcji API mobilnego)."
+    ]
+   ],
+   [
+    "equal",
+    823,
+    835,
+    723,
+    735
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "4564d8c65634+2": {
+  "fn": "Spelunkern/Shaiya-GX",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "### Download the complete gx-v0.1.23 portable — Client + Server + Data"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    16,
+    5,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "**Latest binary release: gx-v0.1.23.**"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "Setup and requirements · GitHub binary updates (without client game data)"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "Login screen"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "Character selection"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    23,
+    24
+   ],
+   [
+    "replace",
+    24,
+    27,
+    24,
+    25,
+    [
+     "In-game exploration and inventory"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    25,
+    28
+   ],
+   [
+    "replace",
+    30,
+    31,
+    28,
+    29,
+    [
+     "GX aims to build a functional foundation faithful to original Shaiya, rather than personal custom-server variants or unrelated graphical redesigns. Development is primarily on Linux; Go and OpenGL 4.5 remain the project's technical foundation, with Windows supported. Bug reports, refactors, missing original features, parity corrections, reverse engineering, measured optimizations and suggestions are welcome. Read CONTRIBUTING.md before proposing changes."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    29,
+    30
+   ],
+   [
+    "replace",
+    32,
+    33,
+    30,
+    31,
+    [
+     "GX reads loose assets from a `data/` folder beside the **Shaiya GX** executable. Interface textures are PNG and sounds are Ogg Vorbis. The complete Drive portable above includes client game data; the source repository and GitHub binary packages do not. External Wine Tahoma, Noto Unicode and colour-emoji fonts ship with their licenses in `data/fonts/` and load on demand. You can also import existing archives. The repository includes server maps/configuration and the requested development database snapshot, including test accounts, characters and inventory. It is test data, not a fresh production database."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    31,
+    34
+   ],
+   [
+    "replace",
+    36,
+    37,
+    34,
+    35,
+    [
+     "Linux/Windows binary portable · Separate client/server downloads"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    42,
+    35,
+    40
+   ],
+   [
+    "replace",
+    42,
+    43,
+    40,
+    41,
+    [
+     "Values depend on the scene, hardware, resolution and frame limit; a screenshot is not a benchmark. How to read the panel, colors and measurement limits."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    41,
+    44
+   ],
+   [
+    "replace",
+    46,
+    47,
+    44,
+    45,
+    [
+     "Snapshot: November 17, 2026 (gx-v0.1.12). Counts come from the server parity table; checklist entries differ in scope and are **not an overall project completion percentage**. Full client visual/gameplay parity remains in progress."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    45,
+    46
+   ],
+   [
+    "replace",
+    48,
+    49,
+    46,
+    47,
+    [
+     "|Delivered|Current result|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    47,
+    48
+   ],
+   [
+    "replace",
+    50,
+    54,
+    48,
+    52,
+    [
+     "|Portable clients|Native Linux and Windows builds; shared adjacent `data/`, including external fonts|",
+     "|Media migration|OGG audio, PNG interface and seven PNG cursors|",
+     "|Integrated server|Terminal-only GX Server, login/world and embedded development DB|",
+     "|Functional flows|Account entry, movement/combat, inventory/services and gatekeeper travel; scope and evidence in the progress guide|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    52,
+    53
+   ],
+   [
+    "replace",
+    55,
+    56,
+    53,
+    54,
+    [
+     "|Data role|Accepted format|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    54,
+    55
+   ],
+   [
+    "replace",
+    57,
+    63,
+    55,
+    61,
+    [
+     "|Interface and cursors|PNG|",
+     "|Audio|Ogg Vorbis (`.ogg`)|",
+     "|3D textures|Original supported DDS/TGA/BMP/JPEG/PNG layouts|",
+     "|Models, worlds and effects|Original supported binary formats|",
+     "|Active skill catalog|EP5 `Character/Skill.SData`|",
+     "|Runtime storage|Loose `data/`; SAH/SAF for import only|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    61,
+    62
+   ],
+   [
+    "replace",
+    64,
+    65,
+    62,
+    63,
+    [
+     "Progress, delivered workflows and remaining work · Complete format matrix · Changes and migrations"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    63,
+    66
+   ],
+   [
+    "replace",
+    68,
+    69,
+    66,
+    67,
+    [
+     "Follow the complete portable download and three-step setup above."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    67,
+    68
+   ],
+   [
+    "replace",
+    70,
+    73,
+    68,
+    71,
+    [
+     "GX releases.",
+     "Verify downloads and review the",
+     "portable guide before upgrading an existing installation."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    71,
+    72
+   ],
+   [
+    "replace",
+    74,
+    75,
+    72,
+    73,
+    [
+     "The portable server includes login, world, a terminal console, seed database, maps and configuration. Running the server needs no graphics libraries, Go, Docker, SQL Server, Python or external SQLite installation. Linux runtime packages and Windows build prerequisites are documented in building."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    73,
+    74
+   ],
+   [
+    "replace",
+    76,
+    77,
+    74,
+    75,
+    [
+     "Closing the console leaves login/world running. Use `shutdown server` before moving an installation or its database. Operating and updating covers persistence, LAN connections, logs and backups."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    82,
+    75,
+    80
+   ],
+   [
+    "replace",
+    82,
+    83,
+    80,
+    81,
+    [
+     "The client implements login, character creation/selection, world rendering, movement, combat, skills, inventory/equipment, NPC shops, loot, chat, party/raid, quests, trade, guilds, storage, blacksmith services, portals and social interfaces. Graphics include fog, water, actor shadows, effects and original UI artwork read from the data directory. Remaining limitations include visual/service variants, collision/navigation and some options. See interface status."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    88,
+    81,
+    86
+   ],
+   [
+    "replace",
+    88,
+    92,
+    86,
+    90,
+    [
+     "- GX Studio is the independent desktop editor for Shaiya GX client data, SQLite and supported GX World files.",
+     "- Map rules, weather and experience progression",
+     "- GitHub Wiki: features, item effects, GM commands and configuration",
+     "- Complete server reference: architecture, all packages and packet layouts"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    90,
+    91
+   ],
+   [
+    "replace",
+    93,
+    100,
+    91,
+    98,
+    [
+     "- First run on Windows and Linux",
+     "- Build, test and package",
+     "- Server operation, LAN, backup and updates",
+     "- Fixed-destination teleport runes",
+     "- Architecture, protocol, interface status",
+     "- Server database, distribution, gameplay parity",
+     "- Contributing and agent instructions"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    103,
+    98,
+    101
+   ],
+   [
+    "replace",
+    103,
+    104,
+    101,
+    102,
+    [
+     "|Input|Action|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    102,
+    103
+   ],
+   [
+    "replace",
+    105,
+    118,
+    103,
+    116,
+    [
+     "|W/S, A/D, Q/E|Move forward/back relative to camera, turn, side step|",
+     "|Right mouse / both buttons|Steer / move forward|",
+     "|Wheel / F9 / F10|Zoom / reset camera / first person|",
+     "|L|Toggle the local character light|",
+     "|Space / C / Tab / NumLock|Jump / sit / walk or run / automatic movement|",
+     "|F1–F7|Select a party member. F1–F6 select within your raid group|",
+     "|F / X / H|Assist the selected group member / stop attack / toggle catalog IDs|",
+     "|F11 / F12 or Print Screen|Toggle HUD / save a PNG in `screenshot`|",
+     "|I / T / K / B|Inventory / Status / skills / actions|",
+     "|U / G / M / V / O|Quests / guild / map / minimap / options|",
+     "|Enter / Up / Down|Chat / sent-message history while typing|",
+     "|1–9, 0 / numeric keypad|First / second action bar|",
+     "|Grave accent / Backspace|Cycle hostile mobs and players / previous target|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    127,
+    116,
+    125
+   ],
+   [
+    "replace",
+    127,
+    128,
+    125,
+    126,
+    [
+     "Source is BSD 3-Clause. The original server copyright and terms are retained in server/LICENSE. Third-party notices are in NOTICE. Original Shaiya game content and trademarks retain their respective ownership; the source license does not grant rights to game assets."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    126,
+    127
+   ],
+   [
+    "replace",
+    129,
+    130,
+    127,
+    128,
+    [
+     "The complete Client + Server + Data portable is hosted on Drive. Updated client builds with external fonts are available in GX releases; those archives do not include game data. Both executables may share one adjacent `data/` directory; see portable client instructions."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "9dee08dd7665+2": {
+  "fn": "nooriegarg/ContribIQ",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "delete",
+    6,
+    8,
+    6,
+    6
+   ],
+   [
+    "equal",
+    8,
+    9,
+    6,
+    7
+   ],
+   [
+    "replace",
+    9,
+    18,
+    7,
+    8,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    20,
+    8,
+    10
+   ],
+   [
+    "replace",
+    20,
+    21,
+    10,
+    11,
+    [
+     "|Document|What it covers|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    11,
+    12
+   ],
+   [
+    "replace",
+    22,
+    30,
+    12,
+    18,
+    [
+     "|docs/REQUIREMENTS.md|Problem statement, functional and non-functional requirements|",
+     "|docs/ARCHITECTURE.md|Architecture overview and decision records (ADRs)|",
+     "|CHANGELOG.md|Release history and notable changes per version|",
+     "|CONTRIBUTING.md|How to set up the project and open a pull request|",
+     "|SECURITY.md|How to report security vulnerabilities|",
+     "|CODE_OF_CONDUCT.md|Community conduct expectations|"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    35,
+    18,
+    23
+   ],
+   [
+    "replace",
+    35,
+    36,
+    23,
+    24,
+    [
+     "|Tool / approach|What it does|What ContribIQ adds|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    24,
+    25
+   ],
+   [
+    "replace",
+    37,
+    42,
+    25,
+    30,
+    [
+     "|**GitHub's \"good first issue\" label**|Tags issues for newcomers|ContribIQ scores each open issue against *your* skill profile and ranks them by fit — not just difficulty|",
+     "|**Swimm / CodeSee**|In-repo documentation and code walkthroughs|ContribIQ is external — it analyses *any* public repo without the maintainer needing to opt in|",
+     "|**GitHub Copilot \"explain this\"**|Answers code questions in the editor|ContribIQ builds a RAG index of the repo and answers questions in a browser — no IDE required|",
+     "|**OpenDigger / DevStats**|Repository health and contribution metrics|ContribIQ focuses on the *individual contributor onboarding experience*, not aggregate project statistics|",
+     "|**Raw LLM chat (ChatGPT / Claude)**|General-purpose Q&A|ContribIQ grounds answers in the repository's own source files via pgvector retrieval, which reduces made-up file names and function signatures (small local models can still get things wrong)|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    30,
+    31
+   ],
+   [
+    "replace",
+    43,
+    46,
+    31,
+    32,
+    [
+     "The key design constraint that makes these differences possible: **LLM inference runs through Claude Haiku via the Anthropic API, routed through LiteLLM**. The `AI_MODEL` setting can be switched to any LiteLLM-compatible provider (Ollama, OpenAI, etc.) via environment variable. See ADR-01 and ADR-05 for the architectural decisions behind this."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    55,
+    32,
+    41
+   ],
+   [
+    "replace",
+    55,
+    104,
+    41,
+    42,
+    [
+     "…（49 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    134,
+    42,
+    72
+   ],
+   [
+    "replace",
+    134,
+    137,
+    72,
+    73,
+    [
+     "> The diagram shows connections found in the code. It is a map for contributors, not a complete list of every module. Features marked in the Feature Areas tables as not dispatched, not mounted or not shown in the UI are intentionally left out of the arrows."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    144,
+    73,
+    80
+   ],
+   [
+    "replace",
+    144,
+    146,
+    80,
+    82,
+    [
+     "- PostgreSQL 16 with the pgvector extension",
+     "- Valkey 8+ (or any Redis-protocol-compatible server)"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    154,
+    82,
+    90
+   ],
+   [
+    "replace",
+    154,
+    158,
+    90,
+    91,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    191,
+    91,
+    124
+   ],
+   [
+    "delete",
+    191,
+    193,
+    124,
+    124
+   ],
+   [
+    "equal",
+    193,
+    207,
+    124,
+    138
+   ],
+   [
+    "replace",
+    207,
+    208,
+    138,
+    139,
+    [
+     "|Test file|Covers|"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    209,
+    139,
+    140
+   ],
+   [
+    "replace",
+    209,
+    228,
+    140,
+    159,
+    [
+     "|`test_readiness_service.py`|All five dimension scorers + `calculate_readiness`|",
+     "|`test_cache_service.py`|Cache key format, hit/miss, TTL enforcement|",
+     "|`test_onboarding_service.py`|Command safety whitelist, sanitization, fallback plan, LLM mocking|",
+     "|`test_tech_stack_service.py`|File-based tech detection, directory mapping|",
+     "|`test_issue_detail_service.py`|PR filtering, impact chain parsing, error fallbacks|",
+     "|`test_valkey_client.py`|`set_key`, `get_key`, `delete_key`, `key_exists`|",
+     "|`test_jwt.py`|Access/refresh token creation and decoding|",
+     "|`test_security.py`|bcrypt hash and verify (skipped on Python 3.14)|",
+     "|`test_repo_service.py`|Repository metadata fetching and error handling|",
+     "|`test_issues_matching.py`|Issue difficulty scoring and profile matching|",
+     "|`test_github_issues.py`|GitHub issues client|",
+     "|`test_score_issues.py`|Background scoring task|",
+     "|`test_analysis_flow.py`|Analysis pipeline flow|",
+     "|`test_architecture.py`|Architecture context collection|",
+     "|`test_auth_token_type.py`|JWT token type field|",
+     "|`test_login_rate_limit.py`|Per-client rate limiting|",
+     "|`test_oauth_routes_registered.py`|OAuth routes registration|",
+     "|`test_qa_route.py` / `test_qa_service.py`|`POST /qa/ask` validation and the Q&A retrieval pipeline|",
+     "|`test_pytest_cov_and_coverage.py`|Test-file counting and coverage measurement in `analyze_repository`|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    231,
+    159,
+    162
+   ],
+   [
+    "replace",
+    231,
+    232,
+    162,
+    163,
+    [
+     "Tests run with Vitest + React Testing Library."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    242,
+    163,
+    173
+   ],
+   [
+    "replace",
+    242,
+    243,
+    173,
+    174,
+    [
+     "|Test file|Covers|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    174,
+    175
+   ],
+   [
+    "replace",
+    244,
+    264,
+    175,
+    193,
+    [
+     "|`utils/format.test.ts`|`formatCount` number formatting|",
+     "|`utils/validation.test.ts`|`validateEmail`, `parseGitHubRepository`|",
+     "|`utils/issues.test.ts`|`getOpenIssues`, `getIssueLoadError`|",
+     "|`api/client.test.ts`|`apiCall` — headers, auth, error handling|",
+     "|`api/auth.test.ts`|`loginWithEmail`, `registerWithEmail`, `getGitHubOAuthUrl`|",
+     "|`api/analyze.test.ts`|`startAnalysis`, `getAnalysisResult`, `getIssueDetail`, `getReadinessScore`|",
+     "|`api/onboarding-profile.test.ts`|`getOnboardingPlan`, `getProfile`, `updateProfile`|",
+     "|`context/AuthContext.test.tsx`|Login/logout state, localStorage/sessionStorage, `useAuth` guard|",
+     "|`components/components-basic.test.tsx`|`DifficultyDots`, `MatchRing`, `ReadinessScore`, `Alert`, `WorkflowIcon`, `WorkflowHeader`, `CodeBlock`, `FileReadList`, `TechStack`, `DirectoryMap`, `TimelineSkeleton`|",
+     "|`components/components-interactive.test.tsx`|`ChipSelector`, `Checklist`, `IssueCard`, `SimilarPRs`, `ImpactChain`, `GitHubButton`, `IssuePreviewCard`, `RepoStats`, `RepoBanner`, `ExperienceSelector`|",
+     "|`components/RepoStats.test.tsx`|Test Coverage tile: percentage, test-file-count fallback, \"Not available\"|",
+     "|`components/WorkflowLayout-switcher.test.tsx` / `WorkflowLayout-delete.test.tsx`|Repository switcher, locked state, and remove-from-history modal|",
+     "|`components/WorkflowLayout-taskid-reset.test.tsx`|Switching taskId resets stale result, loading, error, maxStep, and analysisReady state|",
+     "|`hooks/useAnalysis-history.test.ts`|Per-user repository history in `localStorage`|",
+     "|`pages/DashboardPage-duplicate.test.tsx`|\"Analysis already exists\" prompt|",
+     "|`pages/LoginPage-redirect.test.ts`|Post-login redirect to the latest analysis|",
+     "|`pages/OnboardingPage-cache.test.tsx`|Cache versioning (v2 key served, v1 ignored) and regenerate-button behaviour|",
+     "|`pages/ProfileBack-navigate.test.tsx`|Back button uses `navigate(-1)`, not a hardcoded link|"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    271,
+    193,
+    200
+   ],
+   [
+    "replace",
+    271,
+    272,
+    200,
+    201,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    273,
+    201,
+    202
+   ],
+   [
+    "replace",
+    273,
+    278,
+    202,
+    207,
+    [
+     "|Login / signup UI|Done|`frontend/src/pages/LoginPage.tsx`, `frontend/src/components/LoginForm.tsx`, `frontend/src/components/SignupForm.tsx`|",
+     "|Email register & login endpoints|Done|`backend/api/routes/auth.py`|",
+     "|JWT access + refresh tokens|Done|`backend/core/jwt.py`, `backend/core/security.py`|",
+     "|Auth state (React context)|Done|`frontend/src/context/AuthContext.tsx`|",
+     "|Base API client (fetch wrapper)|Done|`frontend/src/api/client.ts`|"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    310,
+    207,
+    239
+   ],
+   [
+    "replace",
+    310,
+    311,
+    239,
+    240,
+    [
+     "The workflow follows the design in the HTML mockup:"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    342,
+    240,
+    271
+   ],
+   [
+    "delete",
+    342,
+    344,
+    271,
+    271
+   ],
+   [
+    "equal",
+    344,
+    346,
+    271,
+    273
+   ],
+   [
+    "replace",
+    346,
+    347,
+    273,
+    274,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    348,
+    274,
+    275
+   ],
+   [
+    "replace",
+    348,
+    354,
+    275,
+    279,
+    [
+     "|OAuth login redirect|Done|`backend/api/routes/oauth.py`|",
+     "|OAuth callback + user upsert|Done|`backend/api/routes/oauth.py`|",
+     "|CSRF state validation (Valkey)|Done|`backend/services/valkey_client.py`|",
+     "|Frontend callback handler|Done|`frontend/src/pages/AuthCallbackPage.tsx`, routed at `/auth/callback` in `frontend/src/App.tsx`|"
+    ]
+   ],
+   [
+    "equal",
+    354,
+    357,
+    279,
+    282
+   ],
+   [
+    "replace",
+    357,
+    358,
+    282,
+    283,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    359,
+    283,
+    284
+   ],
+   [
+    "replace",
+    359,
+    366,
+    284,
+    289,
+    [
+     "|Profile model + migration|Done|`backend/models/profile.py`, `alembic/versions/0005_create_contributor_profiles.py`|",
+     "|`GET /users/me/profile`|Done|`backend/api/routes/profile.py`|",
+     "|`PUT /users/me/profile`|Done|`backend/api/routes/profile.py`|",
+     "|Profile React screen|Done|`frontend/src/pages/ProfilePage.tsx` — language/interest chips, experience radio, profile API updates, and navigation to issues|",
+     "|Profile back navigation|Done|Both `ProfilePage.tsx` (workflow step 3) and `UserProfilePage.tsx` (`/profile`) use `navigate(-1)` to return to the calling page instead of a hardcoded link|"
+    ]
+   ],
+   [
+    "equal",
+    366,
+    371,
+    289,
+    294
+   ],
+   [
+    "replace",
+    371,
+    372,
+    294,
+    295,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    295,
+    296
+   ],
+   [
+    "replace",
+    373,
+    382,
+    296,
+    303,
+    [
+     "|GitHub API client (REST + GraphQL)|Done|`backend/services/github_client.py`|",
+     "|Repository model + metadata fetching|Done|`backend/models/repository.py`, `backend/services/repo_service.py`, `alembic/versions/0006_create_repositories.py`|",
+     "|TaskIQ + Valkey task queue|Done|`backend/worker/broker.py`, `backend/worker/tasks/__init__.py`, `docker-compose.yml`|",
+     "|Analysis pipeline tasks (file tree → tech stack → directories)|Done|`backend/worker/tasks/analyze.py`, `backend/services/tech_stack_service.py`|",
+     "|SSE progress endpoint|Done|`backend/api/routes/analysis.py` (`POST /analysis/start`, `GET /analysis/stream/{task_id}`, `GET /analysis/result/{task_id}`), `frontend/src/api/analyze.ts`, `frontend/src/hooks/useAnalysis.ts`|",
+     "|Worker tasks registered with TaskIQ|Done|`backend/worker/tasks/__init__.py` registers `analyze_repository`, `generate_diagram` and `score_issues`. All three are dispatched: `analyze_repository` and `generate_diagram` via `analysis.py`; `score_issues` via `analyze.py` lines 110–111 (after issue fetch) and 244–245 (end of pipeline)|",
+     "|Analysis result caching (Valkey, 24 h TTL)|Done|`backend/services/cache_service.py` — cache key is `analysis:{owner}:{repo}:{sha}`, 24 h TTL, wired into `analyze_repository` task|"
+    ]
+   ],
+   [
+    "equal",
+    382,
+    385,
+    303,
+    306
+   ],
+   [
+    "replace",
+    385,
+    386,
+    306,
+    307,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    387,
+    307,
+    308
+   ],
+   [
+    "replace",
+    387,
+    391,
+    308,
+    310,
+    [
+     "|Overview page (React)|Done|`frontend/src/pages/OverviewPage.tsx`, `frontend/src/components/RepoBanner.tsx`, `frontend/src/components/TechStack.tsx`, `frontend/src/components/DirectoryMap.tsx`, `frontend/src/components/RepoStats.tsx`, `frontend/src/utils/format.ts`|",
+     "|AI-generated architecture diagram (Mermaid via LiteLLM + Claude Haiku)|Done|`backend/services/architecture_service.py` (samples source files), `backend/services/ai_service.py` (prompt + validation + Mermaid output), `backend/worker/tasks/generate_diagram.py`, `frontend/src/components/ArchDiagram.tsx`. Endpoints: `POST /analysis/{task_id}/diagram` starts the task, `GET /analysis/diagram/{diagram_task_id}` returns the result|"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    396,
+    310,
+    315
+   ],
+   [
+    "replace",
+    396,
+    397,
+    315,
+    316,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    398,
+    316,
+    317
+   ],
+   [
+    "replace",
+    398,
+    402,
+    317,
+    319,
+    [
+     "|Onboarding plan generation (LLM)|Done (synchronous)|`backend/services/onboarding_service.py`, served by `GET /analysis/result/{task_id}/onboarding` in `backend/api/routes/analysis.py`. Runs in the API request (not a worker task) through LiteLLM + Claude Haiku, sanitises suggested shell commands, and returns a fallback plan if the model output is unusable|",
+     "|Onboarding path React screen|Done|`frontend/src/pages/OnboardingPage.tsx`, `frontend/src/components/Timeline.tsx`, `frontend/src/components/CodeBlock.tsx`, `frontend/src/components/FileReadList.tsx`, `frontend/src/components/IssuePreviewCard.tsx`; previews not found in the analysis are marked as unverified AI suggestions|"
+    ]
+   ],
+   [
+    "equal",
+    402,
+    407,
+    319,
+    324
+   ],
+   [
+    "replace",
+    407,
+    408,
+    324,
+    325,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    408,
+    409,
+    325,
+    326
+   ],
+   [
+    "replace",
+    409,
+    412,
+    326,
+    329,
+    [
+     "|Issue model + difficulty scoring|Done|`backend/models/issue.py`, `backend/services/issues_service.py`, `backend/services/difficulty_service.py`, `backend/worker/tasks/score_issues.py`, `alembic/versions/0007_create_issues.py`. Difficulty is a 1–5 average across files affected, cyclomatic complexity (radon), dependency count (tree-sitter), domain keywords, and estimated line changes|",
+     "|AI issue matching (LLM ranks issues against profile)|Done|`backend/schemas/match.py`, `backend/services/matching_service.py`. Match score rounded and clamped to 0–100, with exactly 3 non-empty plain-language reasons per issue|",
+     "|Issue discovery React screen|Done|`frontend/src/pages/IssuesPage.tsx`; search, label filters, real GitHub issues, difficulty dots, and match score ring with ranked display|"
+    ]
+   ],
+   [
+    "equal",
+    412,
+    431,
+    329,
+    348
+   ],
+   [
+    "delete",
+    431,
+    433,
+    348,
+    348
+   ],
+   [
+    "equal",
+    433,
+    437,
+    348,
+    352
+   ],
+   [
+    "replace",
+    437,
+    438,
+    352,
+    353,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    438,
+    439,
+    353,
+    354
+   ],
+   [
+    "replace",
+    439,
+    444,
+    354,
+    357,
+    [
+     "|pgvector + fastembed embedding pipeline|Done|`backend/db/vector.py`, `backend/models/code_chunk.py`, `backend/services/embedding_service.py`, `backend/worker/tasks/embed_repo.py`, `backend/worker/tasks/analyze.py`, `alembic/versions/0008_create_code_chunks.py`. fastembed `BAAI/bge-small-en-v1.5` model (384 dims), filters to text files ≤ 100 KB and embeds them in batches of 20. `analyze_repository` upserts the `repositories` row and queues `embed_repository`. Existing databases created with the earlier 768-dim column need a migration and re-embedding|",
+     "|Issue deep-dive backend|Done|`backend/services/issue_detail_service.py`, `backend/api/routes/issues.py` (`GET /issues/{issue_number}/detail?owner=&repo=`). AI explanation + impact chain via Claude Haiku, similar PRs from GitHub API. Requires `score_issues` to have run first (issues table must be populated)|",
+     "|Issue deep-dive React screen|Done|`frontend/src/pages/IssueDetailPage.tsx`, `frontend/src/components/Checklist.tsx`, `frontend/src/components/ReadinessScore.tsx`, `frontend/src/components/SimilarPRs.tsx`, `frontend/src/components/ImpactChain.tsx`. All tabs (Understanding, Similar PRs, Readiness) are wired to backend endpoints|"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    449,
+    357,
+    362
+   ],
+   [
+    "replace",
+    449,
+    450,
+    362,
+    363,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    451,
+    363,
+    364
+   ],
+   [
+    "replace",
+    451,
+    455,
+    364,
+    366,
+    [
+     "|Q&A backend (RAG pipeline)|Done; needs indexed repository|`backend/services/qa_service.py`, `backend/api/routes/qa.py` (`POST /qa/ask` with `{task_id, question}`). The route returns 400 until the analysis is complete and 404 until the repository is indexed. Pipeline: embed question → top-20 chunks by cosine similarity, one per file (max 12) → file-path manifest added for listing/structure questions → prompt with 5,000-token budget → LiteLLM answer using `qwen2.5-coder:1.5b`|",
+     "|Q&A panel (React)|Done|`frontend/src/components/QAPanel.tsx`, rendered on the overview page (`OverviewPage.tsx`). Answers need `code_chunks` filled by the embedding task above|"
+    ]
+   ],
+   [
+    "equal",
+    455,
+    460,
+    366,
+    371
+   ],
+   [
+    "replace",
+    460,
+    461,
+    371,
+    372,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    461,
+    462,
+    372,
+    373
+   ],
+   [
+    "replace",
+    462,
+    465,
+    373,
+    374,
+    [
+     "|Readiness score calculation|Done|`backend/services/readiness_service.py`, `GET /analysis/result/{task_id}/readiness/{issue_number}`. Five weighted dimensions: Repository Understanding (25%), Environment Setup (20%), Code Understanding (25%), Testing Knowledge (15%), Issue Understanding (15%). Displayed in the Readiness tab of the issue detail page via `frontend/src/components/ReadinessScore.tsx` — loaded lazily when the tab is first opened|"
+    ]
+   ],
+   [
+    "equal",
+    465,
+    468,
+    374,
+    377
+   ],
+   [
+    "replace",
+    468,
+    469,
+    377,
+    378,
+    [
+     "|Sub-feature|Status|Key files|"
+    ]
+   ],
+   [
+    "equal",
+    469,
+    470,
+    378,
+    379
+   ],
+   [
+    "replace",
+    470,
+    475,
+    379,
+    384,
+    [
+     "|Docker Compose file|Done|`docker-compose.yml` defines `db`, `valkey`, `api`, `worker`, `frontend`, and `ollama` services with health checks|",
+     "|Backend Dockerfile|Done|`backend/Dockerfile` — Python 3.12-slim, installs requirements, copies source|",
+     "|Frontend Dockerfile|Done|`frontend/Dockerfile` — multi-stage: Vite build then nginx serve|",
+     "|nginx config|Done|`frontend/nginx.conf` — serves React SPA, proxies `/api` to backend|",
+     "|Makefile|Done|`Makefile` — `make dev`, `make stop`, `make migrate`, `make pull-model`, `make logs-api`, `make logs-worker`|"
+    ]
+   ],
+   [
+    "equal",
+    475,
+    490,
+    384,
+    399
+   ],
+   [
+    "delete",
+    490,
+    492,
+    399,
+    399
+   ],
+   [
+    "equal",
+    492,
+    493,
+    399,
+    400
+   ],
+   [
+    "replace",
+    493,
+    509,
+    400,
+    401,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    509,
+    511,
+    401,
+    403
+   ],
+   [
+    "replace",
+    511,
+    512,
+    403,
+    404,
+    [
+     "|Layer|Technology|Why|"
+    ]
+   ],
+   [
+    "equal",
+    512,
+    513,
+    404,
+    405
+   ],
+   [
+    "replace",
+    513,
+    524,
+    405,
+    416,
+    [
+     "|Backend framework|FastAPI|Async-native, automatic OpenAPI docs|",
+     "|Database|PostgreSQL 16 + pgvector|SQL + vector similarity in one place|",
+     "|ORM / migrations|SQLAlchemy (async) + Alembic|Typed models, version-controlled schema|",
+     "|Cache / task broker|Valkey 8|BSD-3-Clause Redis-compatible fork; `taskiq-redis` client connects to it over the Redis wire protocol|",
+     "|Task queue|TaskIQ|Async-native, no Celery overhead|",
+     "|LLM interface|LiteLLM|Single API for Anthropic, Ollama, OpenAI — swap via `AI_MODEL` env var|",
+     "|AI model|Claude Haiku (via Anthropic API)|Fast, capable hosted model; switch to Ollama for fully local inference|",
+     "|Embeddings|fastembed (`BAAI/bge-small-en-v1.5`)|CPU-only, lightweight, 384 dims|",
+     "|Frontend|React 18 + TypeScript + Vite|Fast HMR, strict types|",
+     "|Auth|JWT (python-jose) + bcrypt (passlib)|Stateless access tokens, 7-day refresh tokens|",
+     "|GitHub auth|OAuth2 + CSRF state (Valkey)|Standard flow, state stored server-side|"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "28e03dd88260+2": {
+  "fn": "sadilet/ramusdb",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    2,
+    [
+     "ramusDB",
+     " ramusDB"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    2,
+    5
+   ],
+   [
+    "replace",
+    7,
+    8,
+    5,
+    6,
+    [
+     "**Questions, bugs: join the Discord.**"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    17,
+    6,
+    15
+   ],
+   [
+    "replace",
+    17,
+    32,
+    15,
+    16,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    47,
+    16,
+    31
+   ],
+   [
+    "replace",
+    47,
+    58,
+    31,
+    32,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    60,
+    32,
+    34
+   ],
+   [
+    "replace",
+    60,
+    61,
+    34,
+    35,
+    [
+     "The server implements `GET`, `SET`, `DEL`, `BRANCH`, `USE`, `BRANCHES`, `DELBRANCH`, `PING`, `ECHO`, `HELLO` and `QUIT`. It is not a Redis replacement: no persistence, no authentication, no RESP3, no other Redis commands (details)."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    64,
+    35,
+    38
+   ],
+   [
+    "replace",
+    64,
+    65,
+    38,
+    39,
+    [
+     "RamusDB vs Redis: GET throughput, GET latency and SET of new keys"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    39,
+    42
+   ],
+   [
+    "replace",
+    68,
+    69,
+    42,
+    43,
+    [
+     "> **Preliminary.** One small machine, short measurement windows, client and servers sharing cores. The GET runs are 3 repetitions of 3 s on 100k keys, taken at an earlier commit (`3ca9030`); the SET runs are 5 repetitions of 0.8-1.5 s. In the GET runs RamusDB used about 2-2.5 cores of server CPU against 0.7-0.9 for Redis. DEL is not shown: RamusDB is ahead with 1 client and behind (0.73x) with 8. Branch operations are not benchmarked here. Methodology, other workloads and raw data: `bench/README.md`, `mini-demo` summary. Regenerate the chart from those files with `python3 bench/readme_chart.py`."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    72,
+    43,
+    46
+   ],
+   [
+    "replace",
+    72,
+    73,
+    46,
+    47,
+    [
+     "Writes on a forked branch, before and after: time and bytes per write"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    47,
+    50
+   ],
+   [
+    "replace",
+    76,
+    77,
+    50,
+    51,
+    [
+     "> **Preliminary.** One laptop, in-process (no network), uniform keys unless stated. A write on a branch that owns its path was not changed (92 B, 170-180 ns here); the first writes after a fork still cost up to twice that, and DEL is not changed. A cost of up to about 10% on that exclusive update cannot be excluded (L87). Methodology and raw data: `COW_REPORT.md` (section 10). Regenerate the chart from the result files with `python3 bench/readme_cow_chart.py`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    51,
+    54
+   ],
+   [
+    "replace",
+    80,
+    85,
+    54,
+    59,
+    [
+     "- `docs/SERVER.md`: commands, RESP support, production build, architecture of the server.",
+     "- `docs/MEMORY.md`: how the index and branches own and free memory.",
+     "- `docs/TESTING.md`: test tiers, ownership verification, randomized branch-isolation fuzz, mutation survey.",
+     "- `bench/README.md`: benchmark suite, methodology and results.",
+     "- `LIMITATIONS.md`: known limitations, bugs and assumptions."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    59,
+    61
+   ],
+   [
+    "replace",
+    87,
+    89,
+    61,
+    62,
+    [
+     "Apache License 2.0, see `LICENSE`. The vendored C library in `vendor/hamt` keeps its own MIT license."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "e9c687afb4a1+2": {
+  "fn": "ys-ll/go-gbase8s",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "本项目采用 **Restricted Source License (GRSL)** 授权。源码和编译版本可公开获取，但使用、修改、商业部署及再分发均须遵守 LICENSE 中的具体条款。"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    41,
+    5,
+    41
+   ],
+   [
+    "replace",
+    41,
+    80,
+    41,
+    42,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    101,
+    42,
+    63
+   ],
+   [
+    "replace",
+    101,
+    105,
+    63,
+    64,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    115,
+    64,
+    74
+   ],
+   [
+    "replace",
+    115,
+    138,
+    74,
+    75,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    148,
+    75,
+    85
+   ],
+   [
+    "replace",
+    148,
+    172,
+    85,
+    86,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    212,
+    86,
+    126
+   ],
+   [
+    "replace",
+    212,
+    213,
+    126,
+    127,
+    [
+     "|参数|说明|"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    127,
+    128
+   ],
+   [
+    "replace",
+    214,
+    230,
+    128,
+    144,
+    [
+     "|`timeout`|连接超时配置，涵盖 TCP 拨号及握手操作。|",
+     "|`readTimeout`|网络协议读取操作的超时配置。|",
+     "|`writeTimeout`|网络协议写入操作的超时配置。|",
+     "|`sqlHostFile`|`sqlhosts` 配置文件路径，对应 `SQLH_FILE`。|",
+     "|`sqlmode`|SQL 兼容模式，例如 `oracle`、`gbase` 及其他受支持的 GBase8s 模式。|",
+     "|`protocol`|连接协议，例如 `onsoctcp`。|",
+     "|`gbasedbtserver`|GBase8s 服务器名称，对应 `GBASEDBTSERVER`；部分连接配置需要此参数。|",
+     "|`lockModeWait`|锁等待超时，单位为秒，对应 `LOCK_MODE_WAIT`。|",
+     "|`delimident`|是否启用双引号引用标识符。支持值：`true`、`false`、`1`、`0`。|",
+     "|`parseTime`|是否将日期或时间类型转换为 `time.Time`。|",
+     "|`loc`|时间位置配置，例如 `Local`、`UTC`、`Asia/Shanghai`。具体大小写规则以实现为准。|",
+     "|`wireTrace`|是否启用协议层数据跟踪，用于调试。|",
+     "|`params`|附加连接参数；通过 `Config.Params` 提供时具有最高优先级。|",
+     "|`DB_LOCALE`|数据库区域设置，例如 `zh_CN.utf8`。|",
+     "|`CLIENT_LOCALE`|客户端区域设置，例如 `zh_CN.utf8`。|",
+     "|`DBDATE`|日期格式配置，例如 `Y4MD-`。|"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    237,
+    144,
+    151
+   ],
+   [
+    "replace",
+    237,
+    238,
+    151,
+    152,
+    [
+     "|配置项|默认值|说明|"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    152,
+    153
+   ],
+   [
+    "replace",
+    239,
+    242,
+    153,
+    156,
+    [
+     "|`Timeout`|`6 * time.Second`|连接超时|",
+     "|`ReadTimeout`|`3 * time.Second`|网络读取超时|",
+     "|`WriteTimeout`|`3 * time.Second`|网络写入超时|"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    273,
+    156,
+    187
+   ],
+   [
+    "replace",
+    273,
+    276,
+    187,
+    190,
+    [
+     "- 变更记录（CHANGELOG）",
+     "- 许可证（LICENSE）",
+     "- 法律声明（NOTICE）"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    281,
+    190,
+    195
+   ],
+   [
+    "replace",
+    281,
+    282,
+    195,
+    196,
+    [
+     "GBase 官方社区"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    289,
+    196,
+    203
+   ],
+   [
+    "replace",
+    289,
+    290,
+    203,
+    204,
+    [
+     "使用者必须遵守 LICENSE 中的具体条款。生产环境使用资格、商业用途、修改版本发布以及随其他软件分发等行为，均受该许可证约束；未经许可的行为可能需要事先取得书面授权。"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    294,
+    204,
+    208
+   ],
+   [
+    "replace",
+    294,
+    297,
+    208,
+    209,
+    [
+     "- 网站：GBase 联系我们"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    300,
+    209,
+    212
+   ],
+   [
+    "replace",
+    300,
+    301,
+    212,
+    213,
+    [
+     "官方网站"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

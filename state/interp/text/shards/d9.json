@@ -3768,5 +3768,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "238b489942e8": {
+  "identity": {
+   "one_liner": "基于 Telethon userbot 与 aiogram 控制机器人的个人 Telegram AI 助理",
+   "review": "该项目以单一进程运行 userbot 与控制 bot 两部分：userbot 通过 MTProto 连接个人账号，将收发消息镜像到本地 SQLite（FTS5 全文索引，配合嵌入式 Qdrant 做向量搜索），控制 bot 通过 LLM agent 处理命令及自然语言/语音指令。仅限配置的 OWNER_TELEGRAM_ID 使用；会话与 API 密钥以 Fernet 加密存于本地。支持 OpenAI/Gemini、Whisper 转写、四种界面语言，可经 Docker 部署。",
+   "highlights": [
+    "实时镜像消息至本地 SQLite，FTS5 索引经触发器同步，可与向量搜索结果经 reciprocal rank fusion 合并",
+    "LLM agent 支持自由文本与语音消息，可执行发送草稿确认、摘要、待办提取、提醒创建、新闻订阅摘要等操作",
+    "后台任务（digest、news、reminders、auto-sync）在同一事件循环中由 supervisor 管理并在崩溃后重启"
+   ],
+   "use_cases": [
+    "对个人 Telegram 账号消息做本地全文/语义搜索与聊天摘要",
+    "以自然语言或语音指令管理提醒、待办与定时摘要",
+    "离线时按模板或智能自动回复处理私聊消息"
+   ]
+  },
+  "sha": "238b489942e8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d62e94246664": {
+  "identity": {
+   "one_liner": "基于 SawBot-MD 的 WhatsApp 群组机器人，含 AI 对话、游戏、经济与群管理功能",
+   "review": "ClaudIA 是一个运行于 Node.js 的 WhatsApp 群聊机器人，基于 SawBot-MD（后者源自 GataBot-MD）修改而成，面向乌拉圭一个 WhatsApp 好友群定制。它提供里约普拉特语风格的 AI 对话（Gemini 多模型级联，Groq、OpenRouter、NVIDIA、Cerebras 备援）、游戏与赌场系统、UruCoins 虚拟经济、小镇模拟，以及群组管理命令。Google 搜索验证功能需 Gemini 付费套餐。",
+   "highlights": [
+    "支持多模型 AI 回复：Gemini 级联，并以 Groq、OpenRouter、NVIDIA、Cerebras 作为备援；请求通过 JSON 输出解析",
+    "包含游戏、赌场（UruCoins）、企业与小镇经济系统，以及警告、黑名单、防刷屏等群管理命令",
+    "提供按群组的分组开关机制（.juegos、.casino、.diversion 等）与总开关 .claudia off"
+   ],
+   "use_cases": [
+    "朋友群组的娱乐聊天机器人，提供 AI 对话、小游戏与互动",
+    "需要积分经济、赌场游戏与投注市场的群组社区",
+    "需要警告、黑名单、防刷屏等群组管理功能的 WhatsApp 群主"
+   ]
+  },
+  "sha": "d62e94246664",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d60e08851a1": {
+  "identity": {
+   "one_liner": "面向 AI Agent 记忆检索的嵌入式语义向量数据库，基于 HNSW 的 C/C++ 实现。",
+   "review": "LogosDB 是用 C/C++ 编写的嵌入式语义向量数据库，通过 HNSW 索引对嵌入向量做近似最近邻检索，向量与元数据以内存映射的扁平二进制文件存储。提供 Python、Node.js 绑定、MCP 服务器及 n8n 节点，用于 LLM 推理中的嵌入记忆检索。限制包括：仅支持单进程访问、无内置客户端-服务器模式、嵌入向量需调用方预先计算。",
+   "highlights": [
+    "提供 Put/Get/Search 基础操作、时间戳范围过滤、内积/余弦/L2 三种距离度量，以及批量检索与 id 过滤",
+    "向量以内存映射扁平二进制存储，支持 float32/float16/int8 dtype、崩溃恢复与 NDJSON 导入导出",
+    "提供 LangChain 与 LlamaIndex VectorStore 适配器，并经 logosdb-mcp-server 集成 Claude Code"
+   ],
+   "use_cases": [
+    "为 LLM Agent 构建基于嵌入的本地记忆检索（RAG 场景）",
+    "通过 MCP 服务器在 Claude Code 等工具中接入向量检索能力",
+    "在单机 Python/Node.js 应用中嵌入运行向量检索，数据量可达百万级向量"
+   ]
+  },
+  "sha": "6d60e08851a1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

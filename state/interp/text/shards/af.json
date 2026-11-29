@@ -3625,5 +3625,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9be61bee310d": {
+  "identity": {
+   "one_liner": "自托管预约排程应用，Preact+Hono+SQLite 本地运行",
+   "review": "OpenSalon 是面向美容美发、纹身、宠物美容等预约制业务的开源排程应用，提供日历排班、客户与员工管理、服务目录、产品库存和屏蔽时段功能。前后端为 Preact + Hono，数据存于本地 SQLite，无云依赖；提供完整 REST API 及 AI 代理优化的 ?agent 界面，MIT 许可。",
+   "highlights": [
+    "日历视图支持按员工分列展示预约，可从空白时段点击直接创建预约，多服务预约自动计算时长与总价",
+    "提供覆盖客户、员工、服务、预约、产品、屏蔽时段的完整 REST API，使用 Zod 校验",
+    "通过 URL 追加 ?agent 可切换为面向 AI 代理的界面，并暴露显式操作按钮便于浏览器自动化"
+   ],
+   "use_cases": [
+    "自托管管理预约制门店的排班、客户档案与服务目录",
+    "将预约排程功能嵌入自有 SaaS 产品并基于 REST API 定制扩展",
+    "通过 MCP 兼容连接器让 ChatGPT/Claude 等 AI 助手操作预约数据"
+   ]
+  },
+  "sha": "9be61bee310d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d39b879b275b": {
+  "identity": {
+   "one_liner": "嵌入式 PostgreSQL 18 服务器，零配置运行并按连接自动建库",
+   "review": "autopg（原 pgserve）是一个以原生二进制分发的嵌入式 PostgreSQL 18 服务器，面向需要本地数据库的开发者与 AI 代理。运行后即可通过任意 PostgreSQL 客户端连接，数据库在首次连接时自动创建；默认内存存储，支持 --ram 与 --data 持久化、Unix socket 守护进程、基于 SO_PEERCRED 与 package.json 的指纹隔离、pm2/systemd 托管及异步复制到真实 PostgreSQL。安装脚本通过 Sigstore 校验签名。",
+   "highlights": [
+    "内置 pgvector（--pgvector 启用），支持 psql、node-postgres、Prisma、Drizzle、TypeORM 等客户端连接",
+    "基于内核 SO_PEERCRED 的指纹隔离，每个消费者自动创建独立数据库并阻止跨库路由",
+    "提供 daemon 模式、autopg install（pm2 托管）、doctor/gc/provision/trust 等运维子命令，支持 Linux、macOS、Windows"
+   ],
+   "use_cases": [
+    "本地开发与测试环境的临时 PostgreSQL 实例（内存模式）",
+    "需要数据保留的开发场景，通过 --data 指定持久化目录",
+    "多消费者共享同一主机的多租户隔离，或通过异步复制同步到生产 PostgreSQL"
+   ]
+  },
+  "sha": "d39b879b275b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

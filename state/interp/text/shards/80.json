@@ -3621,5 +3621,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8631ee9ed47a": {
+  "identity": {
+   "one_liner": "在 PostgreSQL 内运行 Kafka broker 的扩展，客户端经 9092 端口直接连接",
+   "review": "kafgres 是一个基于 pgrx 的 PostgreSQL 扩展，在数据库内实现 Kafka broker 协议，使标准 Kafka 客户端（librdkafka、Java、Sarama 等）可直接连接。写表与发事件可在同一事务内原子完成，无需 outbox 表或 relay。支持事务性生产、CDC 映射、SQL 读取记录、SCRAM/mTLS 认证。面向已运行 Postgres 并希望复用 Kafka 客户端生态的团队。许可为 Elastic License 2.0。",
+   "highlights": [
+    "提供 kafgres_produce() 与外层事务原子提交，无需 outbox 表、relay 或双写窗口",
+    "基于逻辑复制槽与自带 output plugin 实现 CDC 映射，映射可用 SQL 关联表、谓词过滤并构建 jsonb",
+    "提供 kafgres_read() 将主题记录按行返回，支持 offset/时间范围，供 SQL 过滤与连接"
+   ],
+   "use_cases": [
+    "在同一事务中写入表并发布事件，避免双写不一致的场景",
+    "不部署 Kafka Connect/Debezium 而用 SQL 映射将表变更发布到主题",
+    "用 SQL 对事件日志按 offset 或时间范围过滤、关联查询"
+   ]
+  },
+  "sha": "8631ee9ed47a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "999ff8606dda": {
+  "identity": {
+   "one_liner": "一键安装 Caddy2+MariaDB+PHP 环境的 Bash 脚本，附 lcmp 管理命令",
+   "review": "该项目是一个 Bash 脚本，用于在 Enterprise Linux 8-10、Debian 12/13 和 Ubuntu 22.04/24.04 上安装 LCMP（Linux + Caddy 2 + MariaDB + PHP）堆栈。它支持 dnf 与 apt-get 两种包管理器，通过数字选择组件，可安装 MariaDB 10.11/11.4/11.8 和 PHP 7.4-8.5 多个版本，支持 x86_64 与 aarch64 架构。要求 root 权限、至少 512 MiB 内存和 5 GiB 磁盘空间。软件包分别来自 Teddysun、MariaDB、Remi 和 deb.sury.org 仓库，组件升级与卸载通过系统包管理器完成。",
+   "highlights": [
+    "交互式选择组件，一条命令完成 Caddy2、MariaDB 与 PHP 的安装",
+    "支持 RPM 系（Enterprise Linux 8/9/10）与 DEB 系（Debian 12/13、Ubuntu 22.04/24.04）发行版及 x86_64/aarch64 架构",
+    "提供 lcmp 命令管理服务启停、虚拟主机增删和 MariaDB 数据库/用户的创建与删除"
+   ],
+   "use_cases": [
+    "在小内存 VPS（512 MiB 以上）上部署 Caddy + MariaDB + PHP 运行环境",
+    "需要在多版本 PHP（7.4 至 8.5）之间选择安装的 Web 服务器环境搭建",
+    "通过 lcmp vhost/db 子命令批量管理虚拟主机和数据库"
+   ]
+  },
+  "sha": "999ff8606dda",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

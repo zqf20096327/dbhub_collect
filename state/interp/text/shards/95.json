@@ -3592,5 +3592,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "be98a2fc63d1": {
+  "identity": {
+   "one_liner": "基于Erlang/OTP与PostgreSQL的可私有部署即时通讯平台后端",
+   "review": "IMBoy 是可私有部署的即时通讯平台，本仓库包含 Erlang/OTP 后端、数据库迁移与 Docker Compose 部署配置，Flutter 客户端和 React 管理后台在独立仓库。提供单聊、群聊、多端同步、RTC 通话、企业组织 RBAC 及客服功能，使用 PostgreSQL 持久化、Garage S3 存附件。许可证为 BSL 1.1，四年后转为 MPL 2.0。",
+   "highlights": [
+    "支持单聊、群聊、消息推送、离线/历史消息与多端同步，通过 HTTP API 与 WebSocket 长连接提供服务",
+    "包含企业组织/部门/工作区与 RBAC、人工客服坐席与访客 Widget、OA 对接（internal API / SSO / Webhook）",
+    "提供 Docker Compose 单节点部署，本地启动需 Docker 24+ 与 Compose v2.23.1+，LiveKit 与 Widget 可按需启用"
+   ],
+   "use_cases": [
+    "企业自建私有部署即时通讯系统，配合组织架构与 RBAC 管理",
+    "为已登录 App 提供好友间一对一语音/视频通话（RTC 可通过 features.rtc=false 关闭）",
+    "在应用内接入人工客服坐席与访客聊天 Widget"
+   ]
+  },
+  "sha": "be98a2fc63d1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bae4ad5551bd": {
+  "identity": {
+   "one_liner": "本地优先的 Telegram 陪伴型对话 Bot，以 SQLite 存原句实现可回溯长期记忆",
+   "review": "面向单人自托管使用者的 Telegram 陪伴型对话 Bot，用 SQLite 分层存储记忆（短期历史、固定设定、键值事实、语义检索、抽取队列），只保存用户原句而非模型生成的摘要，并支持任意 OpenAI 兼容端点与 /model 运行期切换。限制：单拥有者设计、无水平扩展、未验证多实例部署。",
+   "highlights": [
+    "记忆只存用户原句，来源消息撤回时衍生记忆一并排除，写入走单一 SQLite 事务",
+    "fail-closed 启动检查：严格配置校验、模型端点白名单、凭证仅从环境变量读取",
+    "提供 bounded thinking 预算（默认 128 token）以稳定低比特量化地端模型输出，并含 555 项无网络自动化测试"
+   ],
+   "use_cases": [
+    "在本地或私有环境运行个人陪伴型对话机器人，记忆可离线存储与备份",
+    "云端与地端模型双轨使用，通过 /model 按钮按场景切换 OpenAI 兼容后端",
+    "需要每条长期记忆可回溯到用户原始发言、拒绝模型摘要固化的记忆场景"
+   ]
+  },
+  "sha": "bae4ad5551bd",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

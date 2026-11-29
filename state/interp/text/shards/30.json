@@ -3361,5 +3361,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e6f2676b9127": {
+  "identity": {
+   "one_liner": "基于离线 schema 快照的 PostgreSQL MCP 服务器与 CLI，供 AI 助手做 lint 与迁移检查",
+   "review": "DryRun 是一个同时提供 CLI 和 MCP 服务器两种形态的 PostgreSQL 工具。CLI 连接数据库对系统目录做内省，将快照写入 .dryrun/history.db；MCP 服务器读取该快照，通过 stdio 或 SSE 向 AI 编码助手暴露 9 个工具，涵盖 schema 探索、查询校验、迁移检查、lint 与 vacuum 健康等，无需数据库凭据。需要 PostgreSQL 15 或更新版本，可用 Homebrew、npm/npx 安装或以 Go 1.27+ 从源码构建；快照可经 snapshot push/pull 在团队间共享。",
+   "highlights": [
+    "离线模式：CLI 从 .dryrun/history.db 快照读取 schema，运行 lint、迁移安全性检查与查询校验，无需连接数据库；快照可通过 snapshot push/pull 分发",
+    "提供 20+ 约定规则与 13 条结构审计规则，含迁移锁类型分析、表重写检测，以及基于 libpg_query 的列引用校验与反模式检测",
+    "MCP 服务器默认暴露 9 个工具，接入实时数据库后追加 explain_query、check_drift、columnar_report 三个工具；dryrun setup 可检测 Claude Code、Cursor、Codex 与 Zed 并写入配置"
+   ],
+   "use_cases": [
+    "AI 编码助手编写 SQL 前获取 schema 结构、索引、约束与外键关系等上下文",
+    "在部署前检查 DDL 迁移语句的锁类型、持续时间估计与表重写风险",
+    "有数据库访问权限的开发者生成快照提交到仓库，团队成员无需凭据即可使用 schema 数据"
+   ]
+  },
+  "sha": "e6f2676b9127",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

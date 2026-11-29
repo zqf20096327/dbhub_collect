@@ -3305,5 +3305,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b7ddb5dcc5fd": {
+  "identity": {
+   "one_liner": "面向表格数据的 Unix 终端分页器，为 psql 等 CLI 客户端设计",
+   "review": "pspg 是一款用 C 编写的 Unix 分页器，用于浏览表格数据，可作为 psql、mysql、sqlite、pgcli 等命令行客户端的 pager，也能查看 CSV/TSV 文件。核心机制包括冻结首行/列、按数值列排序、鼠标支持、选中区域复制到剪贴板。通过设置 PSQL_PAGER 环境变量启用；配置文件为 ~/.pspgconf。原生不支持 MS Windows，但可在 wsl2 中运行。",
+   "highlights": [
+    "支持冻结前几行或前几列、按指定数值列排序",
+    "支持搜索、选择行/列/块并将选中区域导出到剪贴板",
+    "可作为 CSV、TSV 查看器，提供 25 种内置主题及自定义主题"
+   ],
+   "use_cases": [
+    "为 psql、pgcli、mysql 等数据库命令行客户端配置分页器",
+    "在终端中浏览 CSV/TSV 文件",
+    "通过 watch 模式周期性刷新查询结果"
+   ]
+  },
+  "sha": "b7ddb5dcc5fd",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "697a497d4ae1": {
+  "identity": {
+   "one_liner": "基于 Postgres 的 AI 代理审计数据库，以因果链与哈希链记录决策日志",
+   "review": "ZizkaDB 是构建在 Postgres 上的开源数据库，用于记录 AI 代理的每一步操作及其因果来源。每个事件携带 parent_id 并做 SHA-256 校验与哈希链串联，支持 db.why() 追溯原因、db.at() 重建历史上下文，以及 EU AI Act 第 12 条的记录留存场景。提供 Python 与 TypeScript SDK、MCP 服务端、LangChain/LangGraph 等集成，可通过 Docker 单容器自托管（单代理、单 API key）或使用其云服务。许可证为 AGPL-3.0。",
+   "highlights": [
+    "每个事件包含 parent_id 与 SHA-256 校验和并按哈希链串联，db.verify_chain() 可验证记录未被编辑、删除或重排",
+    "提供 db.at() 历史状态重建、会话逐步回放，以及 db.behavior_change() 按时间窗对比代理行为变化",
+    "支持关键词检索（无需 OpenAI key）与向量混合检索，提供 Python/TypeScript SDK、MCP 服务端及 LangChain、CrewAI 等集成"
+   ],
+   "use_cases": [
+    "需要可验证审计记录以符合 EU AI Act Article 12 留存要求的代理应用",
+    "代理调试：通过 db.why() 追溯工具调用、LLM 响应与用户消息之间的因果链",
+    "生产环境自托管部署：单容器 Docker 运行于自有 Postgres，或以完整栈（含 Qdrant、Redis）部署"
+   ]
+  },
+  "sha": "697a497d4ae1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "043e8713b39c": {
+  "identity": {
+   "one_liner": "基于本体的 MCP 服务器，从数据库 schema 生成 RDF/OWL 本体并执行带校验的 Text-to-SQL。",
+   "review": "OrionBelt Analytics 是一个 MCP 服务器，读取 PostgreSQL、Snowflake、ClickHouse、Dremio 等 8 种数据库的 schema，生成含 SQL 映射注解的 RDF/OWL 本体，并通过 GraphRAG 辅助 schema 发现。它提供 26 个 MCP 工具，包括 OBQC 规则式 SQL 校验（含 fan-trap 检测）、SPARQL 1.1 查询和 Plotly 图表生成，供 MCP 兼容的 AI 客户端（如 Claude Desktop、LibreChat）调用。安装需 Python 3.13+ 与 uv，配置 .env 后以 HTTP 方式运行。",
+   "highlights": [
+    "连接 8 种数据库（PostgreSQL、MySQL、Snowflake、ClickHouse、Dremio、BigQuery、DuckDB/MotherDuck、Databricks SQL），生成带 oba: 命名空间注解与 W3C R2RML 映射的 RDF/OWL 本体",
+    "OBQC 校验器在 SQL 执行前进行确定性规则检查，涵盖表/列存在性、连接有效性、类型兼容性、GROUP BY 聚合正确性与 fan-trap 检测，错误级别问题阻止执行",
+    "提供 GraphRAG（图遍历最多 12 跳加 ChromaDB 向量嵌入，本地运行）、Oxigraph 持久 RDF 存储上的 SPARQL 1.1 查询，以及支持 MCP-UI 渲染的 Plotly 图表工具"
+   ],
+   "use_cases": [
+    "通过 MCP 客户端对支持的数据库进行关系感知的自然语言查询，依赖 OBQC 在执行前拦截结构错误的 SQL",
+    "从现有数据库 schema 生成本体与 R2RML 映射文件（Turtle 格式），并可通过 review_ontology 工具进行人工审核标记",
+    "在多 schema 场景下同时分析多个 schema，本体与 GraphRAG 状态按 schema 隔离，并可通过工作区持久化恢复会话"
+   ]
+  },
+  "sha": "043e8713b39c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

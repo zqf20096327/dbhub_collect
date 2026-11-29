@@ -3719,5 +3719,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "355f940e3ec5": {
+  "identity": {
+   "one_liner": "基于 deepagents 封装的 Python 生产级 Agent 运行时库",
+   "review": "octop-harness 是一个 Python 3.12+ 的 MIT 协议库（非应用），将 deepagents 的 create_deep_agent 封装为可部署运行时，最终调用委托给 deepagents。它在之上叠加模型路由、分层记忆、工作区后端、多 Agent 注册表、ACP 服务与终端 CLI，采用 L0–L3 分层组装方式，面向需要在生产环境运行 Agent 的开发者。",
+   "highlights": [
+    "ChatModelFactory 支持 OpenAI、Anthropic、AWS Bedrock 及 17 个可编辑的供应商预设（含混元、Kimi、GLM、DeepSeek 等）",
+    "octop-memory 中间件提供 L0→L3 分层记忆蒸馏，MEMORY.md 与 USER.md 按会话快照，通过 memory_save/memory_search 等接口读写",
+    "工作区后端可插拔，支持本地磁盘、S3、COS、PostgreSQL 及 CubeSandbox/E2B 沙箱；内置工具护栏、文件系统权限与 PII 脱敏"
+   ],
+   "use_cases": [
+    "在单进程内通过 AgentManager 注册并运行多个隔离 Agent，用 LangGraph checkpoint 实现可恢复会话",
+    "需要切换模型供应商、记忆或存储后端而无需重写 Agent 逻辑的部署场景",
+    "通过 stdio ACP 服务让 IDE 或终端 AI 客户端接入自有 Agent"
+   ]
+  },
+  "sha": "355f940e3ec5",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "afa4b12a53f2": {
+  "identity": {
+   "one_liner": "多租户守望先锋锦标赛平台，覆盖报名到赛后分析全流程。",
+   "review": "OWT 是一个用于组织守望先锋锦标赛的多租户平台，面向选手、观众和组织者：提供赛事报名、分组、地图 Ban/Pick、比赛日志解析与赛后分析等功能。架构上采用 monorepo，以 Go 网关作为唯一的 HTTP/WebSocket 入口，经 RabbitMQ 调度多个 Python 服务，另有 Rust 平衡求解器与 Next.js 前端。部署依赖 Docker Compose，需配置 JWT 密钥与 OAuth 加密密钥后方可启动，许可为 AGPL v3。",
+   "highlights": [
+    "提供工作区隔离、RBAC、API 密钥、Challonge/Google Sheets 同步、地图 Ban/Pick 与实时赛况更新等组织者工具",
+    "包含基于 Rust 遗传算法的队伍平衡求解器、比赛日志解析、成就评估及 LightGBM/XGBoost 赛后分析作业",
+    "技术栈为 Go 网关 + Python FastStream 微服务 + Rust 求解器 + Next.js 前端，使用 PostgreSQL、Valkey、RabbitMQ 与 S3 存储"
+   ],
+   "use_cases": [
+    "组织守望先锋战队锦标赛：报名、签到、分组、赛程与实时直播管理",
+    "解析比赛日志并生成选手统计、成就与赛后 ML 分析",
+    "通过 Discord 机器人进行日志上传、指令操作与通知"
+   ]
+  },
+  "sha": "afa4b12a53f2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b16c9a4a6f9": {
+  "identity": {
+   "one_liner": "macOS/Windows 本地优先 AI Agent 工作台，Electron 壳内嵌 Spring Boot 与 JRE 运行时",
+   "review": "AgentForge Desktop 是一款本地优先的 AI Agent 桌面应用，用 Electron 31 加 Vue 2.7/Vite 构建界面，内置打包的 Spring Boot 后端与 JRE 8，用户无需安装 JDK 或数据库。会话、记忆与配置存于 ~/.agentforge-desktop，SQLite 持久化，服务端仅绑定 127.0.0.1。支持流式任务断线续传、本地资源多模态注入、工作区绑定、技能管理与人机审批。构建需 Node 22+、JDK 8、Maven 3.9+，且首次构建依赖本地 AgentForge 源码。",
+   "highlights": [
+    "提供 SSE 流式任务的提交/停止/续传，事件序列持久化并支持 lastEventSeq 恢复与历史消息回放",
+    "支持本地图片/文件/文件夹内联插入，图片路由至视觉模型，文本文件读入上下文，agent 可通过 read_resource 工具主动读取路径",
+    "内置 ask_user 提问与高风险 bash 命令审批，中断快照存于 SQLite，支持默认/完全访问两种权限模式并按会话持久化"
+   ],
+   "use_cases": [
+    "在 macOS/Windows 桌面端与配置了工作区的本地项目进行流式 Agent 对话与工具调用",
+    "需要会话历史、草稿与输入状态跨重开恢复的本地任务管理场景",
+    "不希望安装 JDK/数据库环境、希望一键打包分发的桌面 Agent 使用与交付场景"
+   ]
+  },
+  "sha": "7b16c9a4a6f9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

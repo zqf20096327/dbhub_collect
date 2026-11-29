@@ -3630,5 +3630,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ee09441e40db": {
+  "identity": {
+   "one_liner": "基于 TanStack Start 部署到 Cloudflare Workers 的 SaaS 全栈应用源码",
+   "review": "该项目是 SaaSy Land 网站的开源源码，在单个 TanStack Start 应用中实现多语言营销站、文档、博客、认证、订阅、视频课程及 Polar 支付与许可管理，部署于 Cloudflare Workers。仓库仅含网站应用，CLI 与生成器模板另行维护，源码采用 MIT 许可。管理端数据经权限校验的服务器函数读取真实数据，并有 lint 规则禁止演示数据。",
+   "highlights": [
+    "整合营销站、文档、博客、认证、订阅、视频课程与 Polar 支付许可于一个 TanStack Start 应用",
+    "管理端屏幕通过权限校验的服务器函数从 D1 与 Polar 读取真实数据，无数据来源的屏幕不构建",
+    "admin-data/no-literal-data lint 规则在 bun run check 时阻止管理代码声明演示数据"
+   ],
+   "use_cases": [
+    "以 MIT 许可源码为起点搭建 SaaS 网站、客户工作区与管理控制台",
+    "在 Cloudflare Workers 上运行包含认证、支付与九种语言内容的应用",
+    "参考基于 D1、Drizzle、Better Auth 与 Polar 的集成实现"
+   ]
+  },
+  "sha": "ee09441e40db",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd3d57b56542": {
+  "identity": {
+   "one_liner": "在 Postgres/pgvector 或 Qdrant 上融合稠密向量与 BM25 检索的 Python RAG 库",
+   "review": "BestRAG 是一个 Python 库（MIT 协议，需 Python 3.10+），通过 uv/pip 安装，对文本和 PDF 建立混合检索索引：稠密向量与 BM25 关键词检索融合排序，可选交叉编码器重排（默认关闭）。支持自带嵌入提供商或内置本地模型，结果含页码等字段。v1.0 为重写版本，不兼容 0.3 的已有集合，需重新索引。",
+   "highlights": [
+    "混合检索：稠密向量与 BM25 融合，可检索 XJ-9042 等精确名称与代码",
+    "支持任意带 pgvector 的 Postgres（AWS RDS、Cloud SQL、Azure、Supabase、Neon）及本地或云端 Qdrant",
+    "PDF 按阅读顺序读取，含从右到左文字，每个结果保留页码；同名重建索引会替换旧版本"
+   ],
+   "use_cases": [
+    "对含 PDF 的文档集合构建兼具语义与关键词匹配的检索",
+    "在已有 Postgres/pgvector 或 Qdrant 实例上搭建 RAG 检索层",
+    "需要离线运行时使用内置本地模型（首次运行下载约 130MB）"
+   ]
+  },
+  "sha": "fd3d57b56542",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd383db76c55": {
+  "identity": {
+   "one_liner": "基于文本挖掘的 Windows 网页爬虫、索引与搜索教学项目",
+   "review": "该项目提供一个运行于 Windows 的网页爬虫、索引器和搜索页：C++/MFC 程序从 Wikipedia 起抓取网页，将标题与纯文本经 ODBC 存入 MySQL/MariaDB，SQL 存储函数按 TF-IDF 风格公式为词计算分值，search.php 按分值排序返回查询结果，另附独立 Python 爬虫。作者声明其为学习演示项目而非生产搜索引擎，且爬虫每次启动会删除重建索引表。",
+   "highlights": [
+    "爬虫维护 frontier 队列，按被引用次数加权的分值选择下一个抓取页面",
+    "存储函数 data_mining 每 1,000 页用 TF/IDF 公式重算词的相关性分值",
+    "HTML 转纯文本时解码 HTML Living Standard 命名字符引用并处理 UTF-8/UTF-16 编码转换"
+   ],
+   "use_cases": [
+    "学习网页爬虫、HTML 解析与倒排索引的实现原理",
+    "演示 TF-IDF 相关性打分在 SQL 存储函数中的应用",
+    "作为 C++/MFC、ODBC 与 MySQL 集成开发的参考示例"
+   ]
+  },
+  "sha": "dd383db76c55",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "265eea2d5ef2": {
+  "identity": {
+   "one_liner": "本地优先的 AI 阅读伴侣桌面应用，集成电子书、PDF、网页阅读与 LLM 标注讨论。",
+   "review": "Yomitomo 是一款基于 Electron + React + SQLite 的桌面阅读应用，支持导入网页文章、EPUB/AZW3/MOBI 电子书和 PDF，提供高亮、笔记、讨论评论、蒸馏与读者问答功能。LLM 通过 API key 或本地模型接入，阅读记忆使用本地嵌入模型索引。项目处于早期 alpha 阶段，提供 macOS Apple Silicon 与 Windows x64 安装包，采用 MIT 协议，面向需要本地管理阅读内容与标注的用户。",
+   "highlights": [
+    "支持网页文章、EPUB/AZW3/MOBI 电子书与 PDF 的导入和阅读，包含大纲、高亮、全文搜索与双语翻译",
+    "通过 API key 或 Ollama 接入 LLM，助手回复引用原文段落并可跳转回源文本",
+    "数据存储于本地 SQLite，API 密钥存于系统 keyring，内置本地多语言嵌入模型实现跨库检索"
+   ],
+   "use_cases": [
+    "在本地集中管理网页文章、电子书与 PDF 的阅读、标注与笔记",
+    "阅读时通过 @assistant 与 AI 讨论选中文本或提问文章内容",
+    "同步微信读书（WeRead）的笔记、想法与阅读统计，并导出 Markdown 笔记"
+   ]
+  },
+  "sha": "265eea2d5ef2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fcc0f8dc4a76": {
+  "identity": {
+   "one_liner": "本地优先的桌面数据库 GUI 客户端，单个 Go 可执行文件，支持四类数据源",
+   "review": "DB-G 是用 Go 编写的本地桌面 SQL 客户端，通过 mygo 实现单可执行文件分发，支持 SQLite、MySQL、PostgreSQL 和 ClickHouse 四种数据源的连接、查询、结果编辑与导出。面向需要在本机管理多类数据库的用户，无需 Java 或 WebView 运行时；连接密码本机 AES-256-GCM 加密，其中 ClickHouse 为只读，PostgreSQL 支持写操作。",
+   "highlights": [
+    "支持 SQLite、MySQL、PostgreSQL（pgx）、ClickHouse 四类数据源的连接、执行、对象树、补全与导出，PostgreSQL/MySQL/ClickHouse 支持顶栏切换 schema/库",
+    "提供 SQL 高亮编辑器、按方言的关键字/表/列补全、执行计划树（EXPLAIN）、多语句执行与 SQL 历史（每数据源最多 5000 条）",
+    "结果表格支持单元格编辑并以单事务提交、结果钉住对比，导出 CSV / JSON / JSONL / SQL INSERT，元数据按页加载并带 24 小时磁盘缓存"
+   ],
+   "use_cases": [
+    "需要在本机用单一客户端连接和查询 SQLite、MySQL、PostgreSQL、ClickHouse 多类数据库",
+    "需要查看执行计划（EXPLAIN 计划树）、浏览对象 DDL 与表统计信息",
+    "需要在无网络环境下本地运行 SQL 工作台，或通过 Git 仓库在多台机器间同步连接配置与控制台 SQL"
+   ]
+  },
+  "sha": "fcc0f8dc4a76",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe5ba4327e81": {
+  "identity": {
+   "one_liner": "Rust 编写的单二进制列式 OLAP 数据库，基于 Arrow 与 DataFusion",
+   "review": "Hercules OLAP 是用纯 Rust 实现的独立列式分析数据库，以单个二进制运行。写入路径为经 WAL 持久化的无锁 Arrow MemTable，后台压缩为 ZSTD Parquet 段并生成 min/max 统计用于跳过数据块；查询由 DataFusion 统一合并内存热数据与磁盘/对象存储冷数据。HTTP 接口兼容 ClickHouse 协议，存储后端可切换本地、S3、R2、GCS。采用 AGPLv3 加商业许可双授权，当前版本 v0.1.0。",
+   "highlights": [
+    "支持 JSONEachRow 与 Apache Arrow 流式写入，经崩溃安全的 WAL 追加到无锁内存 MemTable",
+    "查询统一合并内存未压缩行与 ZSTD 压缩的 Parquet 历史 segment，支持读写即时可见",
+    "存储后端可插拔：本地磁盘、AWS S3、Cloudflare R2、Google Cloud Storage"
+   ],
+   "use_cases": [
+    "实时遥测、日志摄入与可观测性数据分析",
+    "时间序列分析与高并发 OLAP 聚合查询",
+    "需要将历史数据直接落在 S3/R2/GCS 等对象存储上的云原生分析部署"
+   ]
+  },
+  "sha": "fe5ba4327e81",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

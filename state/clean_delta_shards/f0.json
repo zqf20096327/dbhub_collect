@@ -32964,5 +32964,4457 @@
    ]
   ],
   "at": "2026-11-26"
+ },
+ "436c3a8d7712+2": {
+  "fn": "sqliteai/sqlite-multiwriter",
+  "clean_ver": "2",
+  "raw_lines": 20,
+  "ops": [
+   [
+    "equal",
+    0,
+    20,
+    0,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "|16 writers|SQLite tx/s|multiwriter tx/s|Gain|Retries per 100 tx|Slowest 1 in 1000 commits|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    27,
+    22,
+    27,
+    [
+     "|Threads, each inserting its own rows|8,910|**51,558**|5.8x|156 → **0.0**|138 → **1.93** ms|",
+     "|Threads, own rows on shared pages (with rebase)|9,788|**71,788**|7.3x|29 → **0**|760 → **0.87** ms|",
+     "|Processes, each inserting its own rows|8,636|**25,987**|3.0x|189 → **0.1**|233 → **1.54** ms|",
+     "|Processes, own rows on shared pages (with rebase)|13,225|**51,472**|3.9x|30 → **0**|664 → **16.6** ms|",
+     "|Threads, all on the same 4 rows|10,189|**73,234**|7.2x|30 → **6.1**|717 → **0.86** ms|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    34,
+    27,
+    34
+   ],
+   [
+    "replace",
+    34,
+    37,
+    34,
+    37,
+    [
+     " writer 1 --> private WAL --+",
+     " writer 2 --> private WAL --+--> check and publish --> commit log --> database file",
+     " writer 3 --> private WAL --+ (first committer wins) (compaction)"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    50,
+    37,
+    50
+   ],
+   [
+    "replace",
+    50,
+    54,
+    50,
+    54,
+    [
+     " before: T1 installed -- fsync -- visible, OK",
+     " T2 reads T1 -- installed -- fsync -- OK one fsync per commit",
+     " now: T1 installed -- fsync ------------ OK",
+     " T2 reads T1 -- installed -- the fsync that covers T1 and T2 -- OK many commits per fsync"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    66,
+    54,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "||Threads|Processes (`mw_mp=1`)|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    67,
+    68
+   ],
+   [
+    "replace",
+    68,
+    71,
+    68,
+    71,
+    [
+     "|Who writes|many connections in one process|many processes (agents, workers, a CLI and a server) on the same file|",
+     "|Shared state|memory of the process|shared memory and a log in segments next to the database|",
+     "|Platforms|all|all (little use in an iOS app: one process)|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    78,
+    71,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "Every release has the extension for each platform (releases; `make extension` builds it for the machine you are on). Load it into a SQLite that"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    81,
+    79,
+    81
+   ],
+   [
+    "replace",
+    81,
+    83,
+    81,
+    83,
+    [
+     " .load ./multiwriter -- the sqlite3 shell (multiwriter.so, .dylib or .dll)",
+     " SELECT mw_version(); -- 0.7.0"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    86,
+    83,
+    86
+   ],
+   [
+    "replace",
+    86,
+    88,
+    86,
+    88,
+    [
+     " sqlite3_enable_load_extension(db, 1);",
+     " sqlite3_load_extension(db, \"./multiwriter\", \"sqlite3_multiwriter_init\", &err);"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    96,
+    88,
+    96
+   ],
+   [
+    "replace",
+    96,
+    97,
+    96,
+    97,
+    [
+     " #define URI \"file:app.db?vfs=multiwriter&mw_rebase=1\""
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    97,
+    98
+   ],
+   [
+    "replace",
+    98,
+    101,
+    98,
+    101,
+    [
+     " /* load the extension once (see Install), then in each thread: */",
+     " sqlite3 *db;",
+     " sqlite3_open_v2(URI, &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_URI, NULL);"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    101,
+    102
+   ],
+   [
+    "replace",
+    102,
+    111,
+    102,
+    111,
+    [
+     " for (;;) {",
+     " sqlite3_exec(db, \"BEGIN\", 0, 0, 0);",
+     " sqlite3_exec(db, \"UPDATE account SET balance = balance + 10 WHERE id = 7\", 0, 0, 0);",
+     " int rc = sqlite3_exec(db, \"COMMIT\", 0, 0, 0);",
+     " if (rc == SQLITE_OK) break;",
+     " sqlite3_exec(db, \"ROLLBACK\", 0, 0, 0);",
+     " if (rc != SQLITE_BUSY_SNAPSHOT && rc != SQLITE_BUSY) break; /* a real error */",
+     " /* otherwise run the whole transaction again */",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    111,
+    114
+   ],
+   [
+    "replace",
+    114,
+    115,
+    114,
+    115,
+    [
+     "|Parameter|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    115,
+    116
+   ],
+   [
+    "replace",
+    116,
+    123,
+    116,
+    123,
+    [
+     "|`mw`|`1`: the engine, and the default when the URI has `vfs=multiwriter`; `0`: off for that database; any other value fails the open|",
+     "|`mw_rebase=1`|replay a commit that lost only on shared pages instead of refusing it|",
+     "|`mw_spec`|`1` (default): the write transactions read commits that are installed and not yet durable, and commits that depend on each other share one fsync (see How it works); `0`: they read only durable commits, as before 0.7|",
+     "|`mw_profile=small`|smaller caches (8 MB of pages, 16 MB of log before compaction), for a phone or a small server|",
+     "|`mw_log_max_mb`|size of the log before it is compacted into the database|",
+     "|`mw_fullfsync=1`|`F_FULLFSYNC` for the log and the compaction on macOS|",
+     "|`mw_readcheck=0`|do not validate the pages a transaction read: fewer retries, but write skew becomes possible|"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    134,
+    123,
+    134
+   ],
+   [
+    "replace",
+    134,
+    135,
+    134,
+    135,
+    [
+     "|Threads|SQLite tx/s|retries|multiwriter tx/s|retries|with rebase tx/s|retries|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    135,
+    136
+   ],
+   [
+    "replace",
+    136,
+    140,
+    136,
+    140,
+    [
+     "|1|14,455|**0**|**16,216**|**0**|15,708|**0**|",
+     "|4|9,368|108|**35,539**|**0.0**|34,444|**0.0**|",
+     "|16|8,910|156|51,558|**0.0**|**51,989**|**0.0**|",
+     "|64|8,015|348|**47,613**|**0.1**|45,420|**0.1**|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    143,
+    140,
+    143
+   ],
+   [
+    "replace",
+    143,
+    144,
+    143,
+    144,
+    [
+     "|Threads|SQLite tx/s|retries|multiwriter tx/s|retries|with rebase tx/s|retries|"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    144,
+    145
+   ],
+   [
+    "replace",
+    145,
+    149,
+    145,
+    149,
+    [
+     "|1|9,146|**0**|31,089|**0**|**34,439**|**0**|",
+     "|4|9,591|5.9|**57,733**|2.1|57,376|**0**|",
+     "|16|9,788|29|**74,440**|5.2|71,788|**0**|",
+     "|64|10,733|119|**60,778**|5.3|58,018|**0**|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    149,
+    152
+   ],
+   [
+    "replace",
+    152,
+    153,
+    152,
+    153,
+    [
+     "|Threads|SQLite tx/s|retries|multiwriter tx/s|retries|with rebase tx/s|retries|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    153,
+    154
+   ],
+   [
+    "replace",
+    154,
+    158,
+    154,
+    158,
+    [
+     "|1|10,056|**0**|33,659|**0**|**35,044**|**0**|",
+     "|4|10,143|5.7|42,882|5.9|**51,020**|**5.5**|",
+     "|16|10,189|30|**73,234**|**6.1**|72,177|6.2|",
+     "|64|9,333|125|**61,685**|**5.9**|60,037|6.0|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    161,
+    158,
+    161
+   ],
+   [
+    "replace",
+    161,
+    162,
+    161,
+    162,
+    [
+     "|Threads|SQLite p50|p99|p99.9|multiwriter p50|p99|p99.9|"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    163,
+    162,
+    163
+   ],
+   [
+    "replace",
+    163,
+    167,
+    163,
+    167,
+    [
+     "|1|0.06|0.08|1.17|**0.06**|**0.08**|**0.11**|",
+     "|4|0.21|1.57|52.0|**0.10**|**0.19**|**0.66**|",
+     "|16|**0.22**|54.4|138|0.27|**0.93**|**1.93**|",
+     "|64|**0.26**|141|253|1.14|**3.39**|**38.4**|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    174,
+    167,
+    174
+   ],
+   [
+    "replace",
+    174,
+    175,
+    174,
+    175,
+    [
+     "The workload of the external comparison \"SQLite vs WAL vs Turso MVCC vs sqlite-multiwriter\", in C (`bench/events_bench.c`, `make bench`): 100 inserts of 64 bytes per"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    178,
+    175,
+    178
+   ],
+   [
+    "replace",
+    178,
+    179,
+    178,
+    179,
+    [
+     "|Where|fsync|tx/s|p99|p99.9|retries per 100 tx|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    179,
+    180
+   ],
+   [
+    "replace",
+    180,
+    185,
+    180,
+    185,
+    [
+     "|macOS, `MW_FULLFSYNC=1`|~3 ms|333 → **2,547**|694 → **20** ms|1,043 → **23** ms|545 → **7.1**|",
+     "|macOS, `synchronous=FULL`|fast|7,978 → **10,180**|56 → **11** ms|117 → **56** ms|143 → **6.8**|",
+     "|Linux (Docker, ext4 on the VM's disk)|~0.3 ms|1,820 → **7,625**|145 → **8.6** ms|247 → **37** ms|239 → **7.1**|",
+     "|Linux, tmpfs|none|**9,935** → 9,262|64 → **14** ms|161 → **22** ms|113 → **15**|",
+     "|Linux, `synchronous=OFF`|none|**9,660** → 9,145|62 → **13** ms|147 → **20** ms|121 → **13**|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    193,
+    185,
+    193
+   ],
+   [
+    "replace",
+    193,
+    194,
+    193,
+    194,
+    [
+     " #define URI \"file:agents.db?vfs=multiwriter&mw_mp=1&mw_rebase=1\""
+    ]
+   ],
+   [
+    "equal",
+    194,
+    204,
+    194,
+    204
+   ],
+   [
+    "replace",
+    204,
+    205,
+    204,
+    205,
+    [
+     "|Processes|SQLite tx/s|retries|multiwriter tx/s|retries|with rebase tx/s|retries|"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    205,
+    206
+   ],
+   [
+    "replace",
+    206,
+    209,
+    206,
+    209,
+    [
+     "|1|13,570|**0**|**15,005**|**0**|14,560|**0**|",
+     "|4|9,176|125|**28,489**|**0.0**|27,918|**0.0**|",
+     "|16|8,636|189|25,987|**0.1**|**26,744**|**0.1**|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    212,
+    209,
+    212
+   ],
+   [
+    "replace",
+    212,
+    213,
+    212,
+    213,
+    [
+     "|Processes|SQLite tx/s|retries|multiwriter tx/s|retries|with rebase tx/s|retries|"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    213,
+    214
+   ],
+   [
+    "replace",
+    214,
+    217,
+    214,
+    217,
+    [
+     "|1|13,392|**0**|**37,130**|**0**|36,376|**0**|",
+     "|4|13,865|5.2|49,527|20|**49,854**|**0**|",
+     "|16|13,225|30|50,389|102|**51,472**|**0**|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    220,
+    217,
+    220
+   ],
+   [
+    "replace",
+    220,
+    221,
+    220,
+    221,
+    [
+     "|Processes|SQLite tx/s|retries|multiwriter tx/s|retries|with rebase tx/s|retries|"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    221,
+    222
+   ],
+   [
+    "replace",
+    222,
+    225,
+    222,
+    225,
+    [
+     "|1|13,136|**0**|39,550|**0**|**39,592**|**0**|",
+     "|4|13,385|**4.4**|43,638|68|**43,940**|49|",
+     "|16|13,818|**24**|**46,352**|110|46,327|100|"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    225,
+    228
+   ],
+   [
+    "replace",
+    228,
+    229,
+    228,
+    229,
+    [
+     "|Processes|SQLite p50|p99|p99.9|multiwriter p50|p99|p99.9|"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    229,
+    230
+   ],
+   [
+    "replace",
+    230,
+    233,
+    230,
+    233,
+    [
+     "|1|0.07|**0.09**|1.27|**0.06**|0.21|**0.28**|",
+     "|4|0.22|1.69|69.3|**0.15**|**0.30**|**0.41**|",
+     "|16|**0.23**|77.9|233|0.60|**0.95**|**1.54**|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    238,
+    233,
+    238
+   ],
+   [
+    "replace",
+    238,
+    239,
+    238,
+    239,
+    [
+     "Archives and packages are on the current release."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    239,
+    240
+   ],
+   [
+    "replace",
+    240,
+    241,
+    240,
+    241,
+    [
+     "|Platform|File of the release|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    241,
+    242
+   ],
+   [
+    "replace",
+    242,
+    249,
+    242,
+    249,
+    [
+     "|Linux glibc, x86_64 and arm64|`multiwriter-linux-<arch>-<version>.tar.gz`|threads and processes|",
+     "|Linux musl (Alpine), x86_64 and arm64|`multiwriter-linux-musl-<arch>-...`|threads and processes|",
+     "|macOS, x86_64 and arm64|`multiwriter-macos-<version>` (universal), `multiwriter-macos-x86_64-...`, `multiwriter-macos-arm64-...`|threads and processes|",
+     "|iOS, iOS simulator, Mac Catalyst|`multiwriter-ios-...`, `-ios-sim-...`, `-mac-catalyst-...`|threads|",
+     "|Apple XCFramework|`multiwriter-apple-xcframework-<version>.zip`, and `Package.swift` (Swift Package Manager)|iOS, simulator, Catalyst, macOS|",
+     "|Android arm64-v8a, armeabi-v7a, x86_64, x86|`multiwriter-android-<abi>-...`, and `multiwriter-android-aar-<version>.aar`|API 26 or later, 16 KB pages|",
+     "|Windows x86_64|`multiwriter-windows-x86_64-<version>.zip`|threads and processes; Windows 10 1709 or later (`docs/windows.md`)|"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    256,
+    249,
+    256
+   ],
+   [
+    "replace",
+    256,
+    262,
+    256,
+    262,
+    [
+     " git clone https://github.com/sqliteai/sqlite-multiwriter && cd sqlite-multiwriter",
+     " make test # the test suite (about 95 programs, a few minutes)",
+     " make test-mp # the transaction tests with processes (mw_mp=1)",
+     " make test-io # errors of the file system and a full disk (minutes)",
+     " make bench # dist/mw_bench; bench/compare_sqlite.py: against stock SQLite",
+     " test/sanitize.sh asan|ubsan|tsan [tests]"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    262,
+    263
+   ],
+   [
+    "replace",
+    263,
+    264,
+    263,
+    264,
+    [
+     "SQLite 3.53.4 is vendored in `third_party/sqlite`; nothing else is needed. Design, guarantees and limits: `docs/design.md`. This project does not synchronise databases; for that see sqlite-sync."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    295,
+    264,
+    295
+   ],
+   [
+    "replace",
+    295,
+    298,
+    295,
+    296,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    296,
+    297
+   ],
+   [
+    "delete",
+    299,
+    300,
+    297,
+    297
+   ],
+   [
+    "equal",
+    300,
+    301,
+    297,
+    298
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "f3334899ea92+2": {
+  "fn": "heidsoft/itsm",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "ITSM "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    12,
+    6,
+    10,
+    [
+     "Go",
+     "Next.js",
+     "TypeScript",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    20,
+    11,
+    18,
+    [
+     "Release",
+     "Backend CI",
+     "Frontend CI",
+     "Go Report Card",
+     "Docker",
+     "Last Commit",
+     "Stars"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    24,
+    19,
+    20,
+    [
+     "简体中文 · English"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    27,
+    20,
+    23
+   ],
+   [
+    "replace",
+    27,
+    31,
+    23,
+    25,
+    [
+     " Contributors",
+     " Discussions"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    25,
+    26
+   ],
+   [
+    "replace",
+    32,
+    35,
+    26,
+    27,
+    [
+     " Star 增长趋势"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    27,
+    28
+   ],
+   [
+    "replace",
+    36,
+    41,
+    28,
+    29,
+    [
+     "heidsoft"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    29,
+    30
+   ],
+   [
+    "replace",
+    42,
+    47,
+    30,
+    31,
+    [
+     " 🤝 社区驱动 · ⭐ Star 持续增长 —— 了解社区与联系 · 参与讨论"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    49,
+    31,
+    33
+   ],
+   [
+    "replace",
+    49,
+    78,
+    33,
+    34,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    87,
+    34,
+    43
+   ],
+   [
+    "replace",
+    87,
+    88,
+    43,
+    44,
+    [
+     "- **异步操作要可靠**：工作流启动、通知发送等关键操作用事务 + outbox 模式，不依赖 goroutine fire-and-forget"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    44,
+    45
+   ],
+   [
+    "replace",
+    89,
+    90,
+    45,
+    46,
+    [
+     "> **当前版本 v1.6.x**：处于生产加固阶段。核心 ITIL 流程（工单、事件、问题、变更、SLA、CMDB）已经可用，但不同模块成熟度不同。有些功能还在预览阶段，生产使用前建议先看开源产品能力说明。"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    101,
+    46,
+    57
+   ],
+   [
+    "replace",
+    101,
+    102,
+    57,
+    58,
+    [
+     "|能力域|状态|说明|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    58,
+    59
+   ],
+   [
+    "replace",
+    103,
+    118,
+    59,
+    74,
+    [
+     "|工单与事件|可用|状态流转、分派、SLA、BPMN 绑定、租户隔离已完整。工作台保留领域原始状态，按生命周期阶段筛选列表及总数（见 `TestQueryPhaseFilterSkipsDomainsWithoutMatchingStatuses`）|",
+     "|工单类型与动态表单|可用|自定义字段、表单 Preset、Workflow/SLA 绑定|",
+     "|变更管理|可用|风险评估、审批链、回滚清单、PIR；提交门禁已收口（关键 CI/开放事件强制 high 风险等级 + 窗口冲突拦截）；审批主链路已原子化，会签/阈值/多级链在审批端点真实生效（未达阈值返回 pending），终态流转与审批链收口同事务；实施结果可如实记录（失败入口 + 失败/回滚原因必填并落 `outcomeNote`，PIR 仅对 completed/rolled_back/failed 开放）；失败可回退可验证——回滚清单逐项确认（done/skipped/failed + 备注/确认人/时间），未确认完所有步骤不许标记已回滚，实施开始后清单锁定；支持按创建人所属部门匹配已部署的 BPMN 流程|",
+     "|问题与 Known Error|可用|根因分析、临时方案、关联事件、SLA（与工单/事件同一引擎）、评论、知识沉淀|",
+     "|服务目录与请求|预览|目录管理、请求审批、服务任务；审批由 BPMN 唯一编排（三级审批网关 + 审批计划变量），免审批目录项直接履约；审批入口按当前节点审批人集合门控，非本级审批人看不到审批按钮；交付链路已收口「失败即终态」——执行权原子领取（重复执行 409 不再二次交付）、失败可重试（尝试次数封顶 5 次）、可人工判定并留痕；交付已接阿里云 ECS 真实 Provider（租户凭据库 `secret://` 引用，未配置即失败关闭），目前仅覆盖 ECS，中途失败的回滚补偿尚未实现|",
+     "|CMDB|可用|CI 类型、配置项、关系、拓扑、影响分析|",
+     "|CMDB 云发现|预览|阿里云/腾讯云/AWS/火山引擎/K8s 五类资源自动发现，差异落云资源后按云服务类型回写配置项（表外类型显式跳过、必填属性凑不齐时转人工补全、资源失联只标同步滞后不改生命周期）；覆盖水位线：中断 scope 断点续扫、缺失判定按窗口水位线（补采不误退役）、连续失败自动重置；主流云 API 无修改时间过滤，增量体现为覆盖进度推进；真实账号验收待做|",
+     "|BPMN 与审批|预览|流程定义、实例、任务、变量、执行历史；审批是 BPMN 唯一编排（业务侧无直批通道），三级审批网关 + 审批计划变量驱动，会签/阈值/多级链在审批端点真实生效；审批资格由后端判定并随响应下发，前端据此决定是否渲染审批入口，越权者拿不到可点击的审批按钮|",
+     "|SLA|可用|策略、截止时间、预警、违规统计|",
+     "|知识与 RAG|预览|文章管理、关键词/向量检索、问答降级、问题→知识沉淀（`POST /problems/:id/knowledge`，草稿进评审流）、发布门禁（未过评审不可发布，通过即入检索、驳回即出检索）|",
+     "|AI 辅助|预览|LLM Gateway、分诊、摘要、RAG|",
+     "|通知与连接器|预览|站内通知、投递审计、渠道诊断（通知已达可用）；飞书/企微/钉钉连接器均已实现（预览，部署就绪由 READY 环境变量申报）|",
+     "|应用市场与扩展交付|可用|商品目录、版本行与上下架；连接器与技能是可交付类型，技能安装按版本行 `skill://<技能码>` 激活本进程已注册的运行时技能，装不上即 `status=failed` 并给出可用技能码而不是假成功；`POST /marketplace/items/:id/upgrade` 承担升级与回滚（目标版本可点名、更旧即回滚、升级前按目标版本复核依赖、运行态起不来保持原版本），界面侧以弹窗列出该商品已发布版本供选择并写明「从 vX 变更为 vY」后二次确认，换版本会重新装载运行态；`auto_upgrade` 是可生效的显式开关并由 worker 周期执行；`GET /marketplace/dependency-status` 逐条复核存量安装的前置依赖，缺版本声明的存量商品单列 `declaration_missing` 不并入健康；**插件（plugin）暂不交付**——平台没有宿主运行时，安装/升级返回 `501`、上架返回 `400`；技能随发布分发，制品仓库/签名校验/沙箱执行尚未实现|",
+     "|RBAC/多租户|可用|角色权限、Endpoint ACL、租户隔离、审计日志|",
+     "|报表与运营|预览|SLA 与事件局部指标、Dashboard；管理者统一视图 `GET /reports/service-quality` 单请求聚合 KPI/SLA/满意度/趋势与工单/问题/变更统计（行级 tenant/own 口径），报表中心顶部总览已接入，窗口 30/60/90 天可切换|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    123,
+    74,
+    79
+   ],
+   [
+    "replace",
+    123,
+    124,
+    79,
+    80,
+    [
+     "> **语言说明**：v1.6.x 产品界面为**中文优先**（面向中国私有化部署场景），英文 README 提供入门指引；完整界面多语言（en-US 等）规划在 v1.7，详见 ROADMAP。"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    136,
+    80,
+    92
+   ],
+   [
+    "replace",
+    136,
+    137,
+    92,
+    93,
+    [
+     "|文件|用途|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    93,
+    94
+   ],
+   [
+    "replace",
+    138,
+    140,
+    94,
+    96,
+    [
+     "|`docker-compose.dev.yml`|本地开发。核心服务默认启动；`--profile ai` 加 Ollama，`--profile monitoring` 加 Prometheus + Grafana|",
+     "|`docker-compose.prod.yml`|生产部署。需要 `.env.prod`，包含 nginx 与后台 worker|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    151,
+    96,
+    107
+   ],
+   [
+    "replace",
+    151,
+    152,
+    107,
+    108,
+    [
+     "|服务|地址|"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    108,
+    109
+   ],
+   [
+    "replace",
+    153,
+    157,
+    109,
+    113,
+    [
+     "|Web|<http://localhost:3000>|",
+     "|后端 API|<http://localhost:8090>|",
+     "|Swagger|<http://localhost:8090/swagger/index.html>|",
+     "|MinIO Console|<http://localhost:9001>|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    211,
+    113,
+    167
+   ],
+   [
+    "replace",
+    211,
+    212,
+    167,
+    168,
+    [
+     "本机模式、PostgreSQL 17/pgvector 和代理排查见本地开发命令。"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    221,
+    168,
+    177
+   ],
+   [
+    "replace",
+    221,
+    225,
+    177,
+    178,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    239,
+    178,
+    192
+   ],
+   [
+    "replace",
+    239,
+    287,
+    192,
+    193,
+    [
+     "…（48 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    295,
+    193,
+    201
+   ],
+   [
+    "replace",
+    295,
+    317,
+    201,
+    202,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    329,
+    202,
+    214
+   ],
+   [
+    "replace",
+    329,
+    335,
+    214,
+    215,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    335,
+    337,
+    215,
+    217
+   ],
+   [
+    "replace",
+    337,
+    338,
+    217,
+    218,
+    [
+     "启动方式、安全模型、工具清单与排障见 ITSM MCP Server。"
+    ]
+   ],
+   [
+    "equal",
+    338,
+    341,
+    218,
+    221
+   ],
+   [
+    "replace",
+    341,
+    342,
+    221,
+    222,
+    [
+     "|场景|操作|"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    343,
+    222,
+    223
+   ],
+   [
+    "replace",
+    343,
+    349,
+    223,
+    229,
+    [
+     "|创建租户|`POST /api/v1/tenants` 创建租户后，可在该租户下创建用户|",
+     "|配置 SLA|通过 `POST /api/v1/sla/definitions` 创建 SLA 策略，用 `conditions` 按优先级等条件绑定|",
+     "|设计工作流|在前端「工作流」模块设计 BPMN 流程，绑定到业务对象|",
+     "|管理 CMDB|通过 `POST /api/v1/cmdb/cis` 创建配置项，建立 CI 关系|",
+     "|知识库检索|`POST /api/v1/knowledge/search` 搜索知识文章|",
+     "|接入外部告警|配置 `ALERT_SOURCE_CONFIG` 后，通过 `POST /api/v1/alerts/sources/:source/ingest` 接收告警 Webhook|"
+    ]
+   ],
+   [
+    "equal",
+    349,
+    350,
+    229,
+    230
+   ],
+   [
+    "replace",
+    350,
+    351,
+    230,
+    231,
+    [
+     "完整 API 文档见 API 参考。"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    358,
+    231,
+    238
+   ],
+   [
+    "replace",
+    358,
+    364,
+    238,
+    239,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    364,
+    392,
+    239,
+    267
+   ],
+   [
+    "replace",
+    392,
+    400,
+    267,
+    268,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    408,
+    268,
+    276
+   ],
+   [
+    "replace",
+    408,
+    409,
+    276,
+    277,
+    [
+     "|扩展点|当前实现|配置方式|"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    410,
+    277,
+    278
+   ],
+   [
+    "replace",
+    410,
+    412,
+    278,
+    280,
+    [
+     "|告警源|通用 Webhook（支持 Prometheus Alertmanager、PagerDuty 等）|`ALERT_SOURCE_CONFIG` 指向 YAML|",
+     "|向量存储|Milvus、Qdrant、PGVector，以及内存关键词后备|`VECTOR_STORE_CONFIG` 指向 YAML 或内联配置|"
+    ]
+   ],
+   [
+    "equal",
+    412,
+    441,
+    280,
+    309
+   ],
+   [
+    "replace",
+    441,
+    442,
+    309,
+    310,
+    [
+     "工单管理"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    443,
+    310,
+    311
+   ],
+   [
+    "replace",
+    443,
+    444,
+    311,
+    312,
+    [
+     "|事件与问题|变更与 CMDB|"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    445,
+    312,
+    313
+   ],
+   [
+    "replace",
+    445,
+    447,
+    313,
+    315,
+    [
+     "|事件管理|变更管理|",
+     "|问题管理|CMDB|"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    448,
+    315,
+    316
+   ],
+   [
+    "replace",
+    448,
+    449,
+    316,
+    317,
+    [
+     "|服务目录与知识|工作流与权限|"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    317,
+    318
+   ],
+   [
+    "replace",
+    450,
+    452,
+    318,
+    320,
+    [
+     "|服务目录|工作流|",
+     "|知识库|角色管理|"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    455,
+    320,
+    323
+   ],
+   [
+    "replace",
+    455,
+    456,
+    323,
+    324,
+    [
+     "|层|技术|"
+    ]
+   ],
+   [
+    "equal",
+    456,
+    457,
+    324,
+    325
+   ],
+   [
+    "replace",
+    457,
+    462,
+    325,
+    330,
+    [
+     "|后端|Go 1.25.13、Gin、Ent、PostgreSQL、Redis|",
+     "|前端|Next.js 15.5、React 19、TypeScript 6、Ant Design 6、Tailwind CSS|",
+     "|工作流|BPMN 2.0、流程定义/实例/任务/变量/历史|",
+     "|AI/RAG|LLM Gateway、pgvector、OpenAI/兼容接口、Ollama 可选|",
+     "|交付|Docker Compose、GHCR、GitHub Actions、Prometheus/Grafana 可选|"
+    ]
+   ],
+   [
+    "equal",
+    462,
+    467,
+    330,
+    335
+   ],
+   [
+    "replace",
+    467,
+    474,
+    335,
+    336,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    484,
+    336,
+    346
+   ],
+   [
+    "replace",
+    484,
+    506,
+    346,
+    347,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    508,
+    347,
+    349
+   ],
+   [
+    "replace",
+    508,
+    509,
+    349,
+    350,
+    [
+     "详细分层、测试策略和 E2E 用法见本地开发命令（隔离栈见 §2.5）和测试指南。"
+    ]
+   ],
+   [
+    "equal",
+    509,
+    535,
+    350,
+    376
+   ],
+   [
+    "replace",
+    535,
+    536,
+    376,
+    377,
+    [
+     "> 不要把开发默认配置用于生产。详细步骤见生产就绪计划和运维手册。"
+    ]
+   ],
+   [
+    "equal",
+    536,
+    539,
+    377,
+    380
+   ],
+   [
+    "replace",
+    539,
+    540,
+    380,
+    381,
+    [
+     "|文档|用途|"
+    ]
+   ],
+   [
+    "equal",
+    540,
+    541,
+    381,
+    382
+   ],
+   [
+    "replace",
+    541,
+    552,
+    382,
+    393,
+    [
+     "|文档中心|按角色和主题查找资料|",
+     "|开源产品能力说明|角色、业务闭环、成熟度、限制与验收入口|",
+     "|商业能力契约|能力成熟度、商业 MVP 和非目标|",
+     "|商业化架构|生产级总体架构|",
+     "|CMDB 商业 MVP|CMDB 可用/预览边界和验收门槛|",
+     "|Outbox 架构|可靠异步执行规范|",
+     "|API 参考|HTTP 接口文档|",
+     "|本地开发命令|开发命令、调试与故障排查|",
+     "|测试指南|单元、集成、契约和 E2E 测试|",
+     "|Roadmap|当前迭代方向唯一事实源|",
+     "|升级指南|v1.6.x → 最新：破坏性变更、环境变量、迁移与回滚|"
+    ]
+   ],
+   [
+    "equal",
+    552,
+    555,
+    393,
+    396
+   ],
+   [
+    "replace",
+    555,
+    556,
+    396,
+    397,
+    [
+     "欢迎提交 Issue、文档和代码。开始前请阅读 CONTRIBUTING.md。"
+    ]
+   ],
+   [
+    "equal",
+    556,
+    563,
+    397,
+    404
+   ],
+   [
+    "replace",
+    563,
+    581,
+    404,
+    405,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    581,
+    585,
+    405,
+    409
+   ],
+   [
+    "replace",
+    585,
+    586,
+    409,
+    410,
+    [
+     "|方式|说明|"
+    ]
+   ],
+   [
+    "equal",
+    586,
+    587,
+    410,
+    411
+   ],
+   [
+    "replace",
+    587,
+    592,
+    411,
+    416,
+    [
+     "|🐛 报告 Bug|使用 GitHub Issues|",
+     "|💡 提出功能|在 Discussions 中讨论|",
+     "|📖 完善文档|提交文档改进 PR|",
+     "|🔧 提交代码|通过 Pull Request 贡献代码|",
+     "|👀 代码审查|参与 PR 审查|"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    595,
+    416,
+    419
+   ],
+   [
+    "replace",
+    595,
+    596,
+    419,
+    420,
+    [
+     "代码风格（ESLint + gofmt）、提交信息规范、测试要求与 PR 流程见 CONTRIBUTING.md；PR 需通过全部 CI 检查才会合并。"
+    ]
+   ],
+   [
+    "equal",
+    596,
+    599,
+    420,
+    423
+   ],
+   [
+    "replace",
+    599,
+    600,
+    423,
+    424,
+    [
+     "- 查看贡献者"
+    ]
+   ],
+   [
+    "equal",
+    600,
+    605,
+    424,
+    429
+   ],
+   [
+    "replace",
+    605,
+    608,
+    429,
+    432,
+    [
+     "- 🤝 **社区主交流区**：GitHub Discussions（公告 / 问答 / Show and tell）",
+     "- 🐛 **问题反馈**：Issues",
+     "- 🌐 **官网 / 博客**：cloudmesh.top"
+    ]
+   ],
+   [
+    "equal",
+    608,
+    609,
+    432,
+    433
+   ],
+   [
+    "replace",
+    609,
+    610,
+    433,
+    434,
+    [
+     "- 📖 **社区与联系文档**：COMMUNITY.md（含沟通渠道、参与方式与 Star 致谢名单）"
+    ]
+   ],
+   [
+    "equal",
+    610,
+    612,
+    434,
+    436
+   ],
+   [
+    "replace",
+    612,
+    622,
+    436,
+    437,
+    [
+     "本项目采用 Apache License 2.0。允许商业使用、修改和分发；使用时请遵守许可证和 NOTICE 要求。"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "043e8713b39c+2": {
+  "fn": "ralforion/orionbelt-analytics",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    1,
+    [
+     "OrionBelt Logo"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    1,
+    2
+   ],
+   [
+    "replace",
+    5,
+    6,
+    2,
+    3,
+    [
+     " OrionBelt® Analytics "
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    3,
+    4
+   ],
+   [
+    "replace",
+    7,
+    8,
+    4,
+    5,
+    [
+     " The Ontology-based MCP server for your Text-2-SQL convenience. "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    5,
+    6
+   ],
+   [
+    "replace",
+    9,
+    14,
+    6,
+    11,
+    [
+     "Version 2.5.0",
+     "Python 3.13+",
+     "License: BUSL-1.1",
+     "FastMCP 4.0.5+",
+     "RDF/OWL"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    11,
+    12
+   ],
+   [
+    "replace",
+    15,
+    23,
+    12,
+    20,
+    [
+     "BigQuery",
+     "PostgreSQL",
+     "Snowflake",
+     "ClickHouse",
+     "Dremio",
+     "Databricks",
+     "DuckDB",
+     "MySQL"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    20,
+    21
+   ],
+   [
+    "replace",
+    24,
+    27,
+    21,
+    24,
+    [
+     "Docker Hub",
+     "Docker pulls",
+     "Image size"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    24,
+    29
+   ],
+   [
+    "replace",
+    32,
+    38,
+    29,
+    35,
+    [
+     "|Project|Purpose|",
+     "|------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|",
+     "|**OrionBelt Analytics** (this)|Schema analysis, ontology generation, GraphRAG, Text-to-SQL|",
+     "|**OrionBelt Semantic Layer**|Declarative YAML models compiled into dialect-specific, fan-trap-free SQL|",
+     "|**OrionBelt Ontology Builder**|Visual OWL ontology editor with reasoning and graph visualization (live demo)|",
+     "|**OrionBelt Chat**|AI chat UI for Analytics + Semantic Layer (Chainlit, multiple LLM providers)|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    43,
+    35,
+    40
+   ],
+   [
+    "replace",
+    43,
+    46,
+    40,
+    41,
+    [
+     " OrionBelt Analytics Architecture"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    41,
+    44
+   ],
+   [
+    "replace",
+    49,
+    50,
+    44,
+    45,
+    [
+     "- **GraphRAG** -- graph traversal (up to 12 hops) + ChromaDB vector embeddings for semantic schema discovery, run locally; a multilingual option lets questions in other languages find the schema (German *\"Umsatz\"* finds a column named *\"Net revenue\"*)"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    55,
+    45,
+    50
+   ],
+   [
+    "replace",
+    55,
+    56,
+    50,
+    51,
+    [
+     "- **MCP sampling** -- when the connected client supports sampling (e.g. OrionBelt Chat), `suggest_semantic_names` asks the host LLM to pre-fill rename suggestions for cryptic identifiers via `sampling/createMessage`, collapsing the previous review-then-apply flow into a single tool call. Clients without sampling support (e.g. Claude Desktop) silently fall back to the manual review path"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    63,
+    51,
+    58
+   ],
+   [
+    "replace",
+    63,
+    73,
+    58,
+    68,
+    [
+     "|Check|What it catches|",
+     "|---------------------------|-------------------------------------------------------------------------------------------------|",
+     "|**Table existence**|References to tables that don't exist in the schema|",
+     "|**Column existence**|References to columns not present in their table, ambiguous unqualified columns|",
+     "|**Join validity**|Missing join conditions (Cartesian products), join columns that don't match declared foreign keys|",
+     "|**Copies of a schema**|Joins from one prefixed copy of a schema into another (`OLD_ROOMS` to `NEW_BUILDING`)|",
+     "|**Type compatibility**|WHERE/ON comparisons between incompatible types (e.g. string vs. integer)|",
+     "|**Personal data**|Results that return columns whose names say they hold personal data (`email`, `date_of_birth`)|",
+     "|**Aggregation correctness**|SELECT columns missing from GROUP BY when aggregates are used|",
+     "|**Fan-trap detection**|Aggregations across one-to-many joins that silently multiply results, unless the GROUP BY keeps each row once (credits per student across a bridge table)|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    77,
+    68,
+    72
+   ],
+   [
+    "replace",
+    77,
+    78,
+    72,
+    73,
+    [
+     "2. When `execute_sql_query` is called, OBQC parses the SQL with sqlglot and validates every table, column, join, and aggregation against the ontology's schema model."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    80,
+    73,
+    75
+   ],
+   [
+    "replace",
+    80,
+    81,
+    75,
+    76,
+    [
+     "OBQC is fully deterministic -- no LLM calls, no probabilistic reasoning. It acts as a safety net that complements the LLM's SQL generation with hard structural guarantees. Errors **block query execution**; warnings are attached to the response for the LLM to act on. See OBQC documentation for the full rule reference, severity behavior, and annotation requirements."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    92,
+    76,
+    87
+   ],
+   [
+    "replace",
+    92,
+    93,
+    87,
+    88,
+    [
+     "> Requires **Python 3.13+** and **uv**."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    102,
+    88,
+    97
+   ],
+   [
+    "replace",
+    102,
+    103,
+    97,
+    98,
+    [
+     "See docs/configuration.md for all environment variables, transport options, and troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    122,
+    98,
+    117
+   ],
+   [
+    "replace",
+    122,
+    132,
+    117,
+    118,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    155,
+    118,
+    141
+   ],
+   [
+    "replace",
+    155,
+    156,
+    141,
+    142,
+    [
+     "OrionBelt works with LangChain, OpenAI Agents SDK, CrewAI, Google ADK, Vercel AI SDK, n8n, and ChatGPT Custom GPTs. See docs/integrations.md for setup examples."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    163,
+    142,
+    149
+   ],
+   [
+    "replace",
+    163,
+    172,
+    149,
+    158,
+    [
+     "|Tool|Description|",
+     "|-------------------|----------------------------------------------------------------------|",
+     "|`connect_database`|Connect to any supported database using `.env` credentials|",
+     "|`list_databases`|List the databases configured on the server, by name and description|",
+     "|`list_schemas`|List available schemas in the connected database|",
+     "|`reset_cache`|Clear cached schema and ontology data for the current session|",
+     "|`discover_schema`|Analyze schema structure with automatic GraphRAG + ontology generation|",
+     "|`get_table_details`|Get detailed column, key, and constraint info for a specific table|",
+     "|`cleanup_workspace`|Delete all workspace files for the current connection and start fresh|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    158,
+    161
+   ],
+   [
+    "replace",
+    175,
+    185,
+    161,
+    171,
+    [
+     "|Tool|Description|",
+     "|------------------------|---------------------------------------------------------------------|",
+     "|`generate_ontology`|Generate RDF/OWL ontology from schema with SQL mapping annotations|",
+     "|`suggest_semantic_names`|Detect abbreviations and cryptic names for business-friendly renaming|",
+     "|`apply_semantic_names`|Apply LLM-suggested semantic names and descriptions to ontology|",
+     "|`load_my_ontology`|Load a custom `.ttl` ontology file from an import folder|",
+     "|`validate_relationship`|Check a relationship against the data and record the verdict in the ontology|",
+     "|`confirm_join`|Link a column to another table's key once the data confirms it on all rows|",
+     "|`review_ontology`|Mark tables, columns and relationships reviewed or rejected by a person|",
+     "|`download_artifact`|Download ontology or R2RML mapping as a Turtle file|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    188,
+    171,
+    174
+   ],
+   [
+    "replace",
+    188,
+    193,
+    174,
+    179,
+    [
+     "|Tool|Description|",
+     "|-------------------|--------------------------------------------------------------------------|",
+     "|`sample_table_data`|Preview table data with row limit and injection protection|",
+     "|`execute_sql_query`|Execute SQL with OBQC validation, security checks, and fan-trap detection|",
+     "|`generate_chart`|Generate Plotly charts (bar, line, scatter, heatmap) with MCP-UI rendering|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    196,
+    179,
+    182
+   ],
+   [
+    "replace",
+    196,
+    204,
+    182,
+    190,
+    [
+     "|Tool|Description|",
+     "|-------------------------|-------------------------------------------------------------------------|",
+     "|`graphrag_search`|Semantic search + schema overview (auto-initialized by `discover_schema`)|",
+     "|`graphrag_query_context`|Get optimized context for SQL generation (85-95% token reduction)|",
+     "|`graphrag_find_join_path`|Discover join paths between tables via graph traversal|",
+     "|`reachable_from`|Dimension-capable tables for an anchor grain (many-to-one closure)|",
+     "|`measurable_from`|Measure-capable tables for an anchor grain (one-to-many closure)|",
+     "|`plan_composite_query`|Advise a fan-trap-safe Composite Fact Layer (UNION ALL) decomposition|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    207,
+    190,
+    193
+   ],
+   [
+    "replace",
+    207,
+    212,
+    193,
+    198,
+    [
+     "|Tool|Description|",
+     "|-----------------------|---------------------------------------------------------------|",
+     "|`store_ontology_in_rdf`|Persist ontology in Oxigraph for SPARQL access|",
+     "|`query_sparql`|Execute SPARQL queries (SELECT, ASK, CONSTRUCT — auto-detected)|",
+     "|`add_rdf_knowledge`|Add custom metadata triples to the RDF store|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    198,
+    201
+   ],
+   [
+    "replace",
+    215,
+    220,
+    201,
+    206,
+    [
+     "|Tool|Description|",
+     "|----------------------|----------------------------------------------------------|",
+     "|`save_semantic_model`|Save a semantic model (e.g., OBML YAML) to the workspace|",
+     "|`get_semantic_model`|Retrieve a stored semantic model by name|",
+     "|`list_semantic_models`|List all stored semantic models for the current connection|"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    206,
+    207
+   ],
+   [
+    "replace",
+    221,
+    222,
+    207,
+    208,
+    [
+     "For full parameter details, return values, and examples, see docs/tools-reference.md."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    254,
+    208,
+    240
+   ],
+   [
+    "replace",
+    254,
+    255,
+    240,
+    241,
+    [
+     "`mypy` are the gates. The Development guide has the full"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    271,
+    241,
+    257
+   ],
+   [
+    "replace",
+    271,
+    282,
+    257,
+    268,
+    [
+     "|Document|Contents|",
+     "|--------------------------------------------------|-----------------------------------------------------------------------------|",
+     "|Tools Reference|Full parameter docs, return values, and usage examples|",
+     "|Configuration|Environment variables, transport setup, troubleshooting|",
+     "|Warehouse SSO|Running each user's queries as that user (Databricks, Snowflake, BigQuery)|",
+     "|GraphRAG|Graph-based schema intelligence and OBML workflow|",
+     "|OBQC Overview|Short explanation of how OBQC works inside OrionBelt Analytics|",
+     "|OBQC|Validation rules, severity levels, blocking behavior, annotation requirements|",
+     "|Fan-Trap Prevention|The fan-trap problem, detection, and safe SQL patterns|",
+     "|Integrations|LangChain, OpenAI, CrewAI, Google ADK, Vercel, n8n, ChatGPT|",
+     "|Development|Project structure, testing, contributing|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    284,
+    268,
+    270
+   ],
+   [
+    "replace",
+    284,
+    293,
+    270,
+    271,
+    [
+     "Copyright 2025-2026 RALFORION d.o.o."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    295,
+    271,
+    273
+   ],
+   [
+    "replace",
+    295,
+    296,
+    273,
+    274,
+    [
+     "OrionBelt Analytics builds on open source. `THIRD_PARTY_NOTICES.md` lists every bundled dependency with its licence, and calls out the few that carry obligations beyond attribution (psycopg2's LGPL, wordfreq's CC-BY-SA data, the MPL-2.0 components)."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    299,
+    274,
+    277
+   ],
+   [
+    "replace",
+    299,
+    300,
+    277,
+    280,
+    [
+     " <a href=\"https://ralforion.com\">",
+     " RALFORION d.o.o.",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    280,
+    281
+   ],
+   [
+    "replace",
+    301,
+    311,
+    281,
+    283,
+    [
+     " Copyright © 2026 RALFORION d.o.o. ",
+     " OrionBelt® is a registered trademark of RALFORION d.o.o."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "95795ca30d8c+2": {
+  "fn": "PHclaw/agentflow",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "AgentFlow — 零代码 AI Agent 平台"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    7,
+    [
+     "Stars",
+     "Forks",
+     "Issues",
+     "License",
+     "PRs Welcome"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    7,
+    8
+   ],
+   [
+    "replace",
+    5,
+    19,
+    8,
+    14,
+    [
+     "CI",
+     "Python",
+     "FastAPI",
+     "React",
+     "TypeScript",
+     "Docker"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    22,
+    14,
+    17
+   ],
+   [
+    "replace",
+    22,
+    23,
+    17,
+    18,
+    [
+     "开源零代码 AI Agent 平台：拖拽式工作流编辑器 + 多模型热切换 + 知识库 RAG + Skill 广场 + 一键部署。 "
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    18,
+    20
+   ],
+   [
+    "replace",
+    25,
+    26,
+    20,
+    21,
+    [
+     "在线体验 · 打开即用"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    21,
+    22
+   ],
+   [
+    "replace",
+    27,
+    28,
+    22,
+    23,
+    [
+     " 无需安装 · 浏览器打开即可试用 · 注册即可创建自己的 Agent "
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    23,
+    24
+   ],
+   [
+    "replace",
+    29,
+    30,
+    24,
+    25,
+    [
+     "功能演示 · 快速开始 · 核心特性 · 内置技能 · 文档 · 常见问题"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    25,
+    26
+   ],
+   [
+    "replace",
+    31,
+    32,
+    26,
+    27,
+    [
+     "📖 文档站 · Wiki 入门 · 💬 Discussions"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    27,
+    28
+   ],
+   [
+    "replace",
+    33,
+    44,
+    28,
+    29,
+    [
+     "English · 中文"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    29,
+    32
+   ],
+   [
+    "replace",
+    47,
+    57,
+    32,
+    40,
+    [
+     "- 功能演示　·　界面一览",
+     "- 核心特性　·　内置技能",
+     "- 智能体群聊　·　核心特性",
+     "- 快速开始　·　关键配置",
+     "- 技术架构　·　项目结构",
+     "- 与 Dify / Coze 的差异",
+     "- 路线图　·　贡献",
+     "- 免责声明　·　许可证　·　支持与联系"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    62,
+    40,
+    45
+   ],
+   [
+    "replace",
+    62,
+    63,
+    45,
+    46,
+    [
+     " ① 全流程走一遍 "
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    46,
+    49
+   ],
+   [
+    "replace",
+    66,
+    67,
+    49,
+    50,
+    [
+     "产品全流程"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    50,
+    51
+   ],
+   [
+    "replace",
+    68,
+    69,
+    51,
+    52,
+    [
+     " ▶ 完整录屏 "
+    ]
+   ],
+   [
+    "equal",
+    69,
+    79,
+    52,
+    62
+   ],
+   [
+    "replace",
+    79,
+    80,
+    62,
+    63,
+    [
+     "打开 `http://localhost:3000` 注册即可；进「设置 → 模型配置」填一个 OpenAI 兼容端点就能对话。详见 快速开始 与 部署指南。"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    63,
+    64
+   ],
+   [
+    "replace",
+    81,
+    83,
+    64,
+    65,
+    [
+     " 展开看更多演示 ：一句话出 PPT · 拖拽搭工作流 · 贴表出图 · 知识库检索 · 工具调用（5 段） "
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    65,
+    66
+   ],
+   [
+    "replace",
+    84,
+    85,
+    66,
+    67,
+    [
+     " ② 一句话生成 PPT —— 端到端交付 "
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    67,
+    70
+   ],
+   [
+    "replace",
+    88,
+    89,
+    70,
+    71,
+    [
+     "对话生成 PPT 全流程"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    71,
+    72
+   ],
+   [
+    "replace",
+    90,
+    94,
+    72,
+    74,
+    [
+     " ▶ 完整对话过程 &nbsp;·&nbsp;",
+     " ▶ 生成结果逐页预览"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    74,
+    75
+   ],
+   [
+    "replace",
+    95,
+    96,
+    75,
+    76,
+    [
+     " ③ 拖拽搭建工作流 "
+    ]
+   ],
+   [
+    "equal",
+    96,
+    99,
+    76,
+    79
+   ],
+   [
+    "replace",
+    99,
+    100,
+    79,
+    80,
+    [
+     "拖拽搭建工作流"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    80,
+    81
+   ],
+   [
+    "replace",
+    101,
+    105,
+    81,
+    83,
+    [
+     " ▶ 完整录屏 &nbsp;·&nbsp;",
+     " ▶ 节点连线"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    83,
+    84
+   ],
+   [
+    "replace",
+    106,
+    107,
+    84,
+    85,
+    [
+     " ④ Skill 广场：贴一张表就出图 "
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    85,
+    88
+   ],
+   [
+    "replace",
+    110,
+    111,
+    88,
+    89,
+    [
+     "Skill 广场出图"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    89,
+    90
+   ],
+   [
+    "replace",
+    112,
+    113,
+    90,
+    91,
+    [
+     " ▶ 完整录屏 "
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    91,
+    92
+   ],
+   [
+    "replace",
+    114,
+    115,
+    92,
+    93,
+    [
+     " ⑤ 知识库上传与语义检索 "
+    ]
+   ],
+   [
+    "equal",
+    115,
+    118,
+    93,
+    96
+   ],
+   [
+    "replace",
+    118,
+    119,
+    96,
+    97,
+    [
+     "知识库上传与检索"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    97,
+    98
+   ],
+   [
+    "replace",
+    120,
+    121,
+    98,
+    99,
+    [
+     " ▶ 完整录屏 "
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    99,
+    100
+   ],
+   [
+    "replace",
+    122,
+    123,
+    100,
+    101,
+    [
+     " ⑥ 对话中的工具调用 "
+    ]
+   ],
+   [
+    "equal",
+    123,
+    126,
+    101,
+    104
+   ],
+   [
+    "replace",
+    126,
+    127,
+    104,
+    105,
+    [
+     "对话中的工具调用"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    105,
+    106
+   ],
+   [
+    "replace",
+    128,
+    133,
+    106,
+    107,
+    [
+     " ▶ 完整录屏 "
+    ]
+   ],
+   [
+    "equal",
+    133,
+    136,
+    107,
+    110
+   ],
+   [
+    "replace",
+    136,
+    137,
+    110,
+    111,
+    [
+     "工作流编辑器"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    140,
+    111,
+    114
+   ],
+   [
+    "replace",
+    140,
+    158,
+    114,
+    116,
+    [
+     " 落地页 落地页 — 无代码搭建的价值主张 ",
+     " 控制台 控制台 — 总 Agent 数、活跃对话、知识库、本月新增对话 "
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    116,
+    117
+   ],
+   [
+    "replace",
+    159,
+    160,
+    117,
+    125,
+    [
+     " Agent 配置 Agent 配置 — 名称、提示词、模型，工作流与知识库分页配置 ",
+     " 对话页 对话页 — 流式回复 + 产物内联预览 ",
+     "",
+     " 模板市场 模板市场 — 按分类挑，一键套用成 Agent ",
+     " Skill 广场 Skill 广场 — 技能扩展与安装入口 ",
+     "",
+     " 知识库 知识库 — 上传、分块、语义检索 ",
+     " 对话记录 对话记录 — 随时回到历史会话继续聊 "
+    ]
+   ],
+   [
+    "equal",
+    160,
+    174,
+    125,
+    139
+   ],
+   [
+    "delete",
+    174,
+    176,
+    139,
+    139
+   ],
+   [
+    "equal",
+    176,
+    180,
+    139,
+    143
+   ],
+   [
+    "replace",
+    180,
+    181,
+    143,
+    144,
+    [
+     "|依赖|版本|说明|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    144,
+    145
+   ],
+   [
+    "replace",
+    182,
+    185,
+    145,
+    148,
+    [
+     "|Python|3.11+|CI 基线版本；官方镜像用 3.13|",
+     "|Node.js|18+|CI 基线版本；官方镜像用 20|",
+     "|Docker|20+|推荐，一条命令起全部|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    212,
+    148,
+    175
+   ],
+   [
+    "replace",
+    212,
+    217,
+    175,
+    176,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    229,
+    176,
+    188
+   ],
+   [
+    "replace",
+    229,
+    232,
+    188,
+    189,
+    [
+     "> 环境变量、模型配置等细节见 **配置说明**。"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    235,
+    189,
+    192
+   ],
+   [
+    "replace",
+    235,
+    236,
+    192,
+    193,
+    [
+     "完整清单见 `.env.example`（每一项都写了注释）与 **配置说明**。最常改的几项："
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    193,
+    194
+   ],
+   [
+    "replace",
+    237,
+    238,
+    194,
+    195,
+    [
+     "|变量|必填|说明|"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    195,
+    196
+   ],
+   [
+    "replace",
+    239,
+    247,
+    196,
+    204,
+    [
+     "|`JWT_SECRET_KEY`|✅|不填会退化成内置明文密钥，等于任何人可伪造 token。`openssl rand -hex 32`|",
+     "|`DATABASE_URL`|—|留空＝SQLite；换 PostgreSQL 填 `postgresql+asyncpg://…`|",
+     "|`REDIS_URL`|—|留空＝验证码走进程内存；多实例部署才需要|",
+     "|`EMBEDDING_BASE_URL`|Docker 部署建议填|知识库向量模型。**官方镜像没装 sentence-transformers**，留空会走本地推理而失败|",
+     "|`ADMIN_EMAILS`|—|管理员邮箱白名单，登录即获得后台权限（只授予不回收）|",
+     "|`REQUIRE_EMAIL_CODE`|—|生产保持 `true`；内网演示可设 `false`|",
+     "|`MAIL_ENABLED`|—|`false` 时不发信，验证码直接打印在后端日志|",
+     "|`FREE_AGENTS` / `TEAM_AGENTS` 等|—|套餐额度，**只在这一处定义**，文案与判定共用|"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    254,
+    204,
+    211
+   ],
+   [
+    "delete",
+    254,
+    256,
+    211,
+    211
+   ],
+   [
+    "equal",
+    256,
+    258,
+    211,
+    213
+   ],
+   [
+    "replace",
+    258,
+    259,
+    213,
+    214,
+    [
+     "AgentFlow 系统框架"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    266,
+    214,
+    221
+   ],
+   [
+    "replace",
+    266,
+    267,
+    221,
+    222,
+    [
+     "|层|技术|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    222,
+    223
+   ],
+   [
+    "replace",
+    268,
+    275,
+    223,
+    230,
+    [
+     "|前端|React 18 · TypeScript 5.3 · Vite 5 · ReactFlow 11 · Tailwind CSS 3 · Zustand 4 · react-router 6|",
+     "|后端|Python 3.11+ · FastAPI · SQLAlchemy 2.0（async）· Alembic · pydantic-settings|",
+     "|存储|SQLite（默认，`aiosqlite`）· PostgreSQL + pgvector（可选）· Redis（可选）|",
+     "|模型|任意 OpenAI 兼容端点：OpenAI · Anthropic · DeepSeek · 通义 · Ollama …|",
+     "|检索|向量嵌入可独立配置，与对话模型解耦|",
+     "|部署|Docker Compose（FastAPI + nginx）· 本地 venv / npm|",
+     "|CI|GitHub Actions：ruff + pytest / tsc + vite build|"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    276,
+    230,
+    231
+   ],
+   [
+    "replace",
+    276,
+    279,
+    231,
+    232,
+    [
+     "系统架构、工作流节点类型、请求链路的完整说明见 **架构说明**。"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    286,
+    232,
+    239
+   ],
+   [
+    "replace",
+    286,
+    304,
+    239,
+    240,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    240,
+    241
+   ],
+   [
+    "delete",
+    305,
+    307,
+    241,
+    241
+   ],
+   [
+    "equal",
+    307,
+    312,
+    241,
+    246
+   ],
+   [
+    "replace",
+    312,
+    313,
+    246,
+    247,
+    [
+     "> **许可提示**：这些技能来自不同社区，许可证各不相同（Apache-2.0 / MIT / 无许可声明 / 保留所有权利），**不能整体按本仓库协议再分发**，各自归属与许可见 THIRD_PARTY_NOTICES.md。若要把本项目用于商业分发，请先核对该清单，或删除不需要的技能目录。"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    316,
+    247,
+    250
+   ],
+   [
+    "replace",
+    316,
+    317,
+    250,
+    251,
+    [
+     "|技能|做什么|"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    318,
+    251,
+    252
+   ],
+   [
+    "replace",
+    318,
+    331,
+    252,
+    265,
+    [
+     "|**Excel 表格助手**|上传 Excel/CSV 或直接贴表格 → 图表、按类别汇总、导出|",
+     "|**PPT 助手**|确认用途与页数后生成 16:9 HTML 简报，可编辑|",
+     "|**HTML 幻灯片**|多风格静态 HTML 演示稿|",
+     "|**前端幻灯片**|从零生成或转换成动画丰富的 HTML 演示|",
+     "|**PDF 处理助手**|上传 PDF → 提取目录、要点、表格，或直接就文档提问|",
+     "|**学术文献检索**|按主题检索论文，给出年份、作者、引用与可点击的摘要表|",
+     "|**文献速读笔记**|把论文整理成「问题 / 方法 / 结果 / 局限 / 引用」笔记|",
+     "|**会议纪要助手**|原始会议记录 → 结论、决策与任务表（负责人 / 截止时间）|",
+     "|**临床病例报告**|主诉与检查 → 结构化教学病例|",
+     "|**统计分析助手**|假设检验、样本量、置信区间，输出决策建议|",
+     "|**图表可视化**|按数据特征智能选型并生成图表|",
+     "|**API 文档助手**|把接口定义 / OpenAPI 整理成可交付文档：参数表、错误码表、curl 示例|",
+     "|**合同条款摘要**|上传合同 → 六类关键条款表格（主体 / 金额 / 付款 / 期限 / 违约 / 争议解决），逐条标出原文出处，缺项写「未找到」|"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    333,
+    265,
+    267
+   ],
+   [
+    "delete",
+    333,
+    336,
+    267,
+    267
+   ],
+   [
+    "equal",
+    336,
+    361,
+    267,
+    292
+   ],
+   [
+    "replace",
+    361,
+    363,
+    292,
+    294,
+    [
+     " `HANDOFF`（我做不了，换人）、`NEXT`（我做完了，请他补）、",
+     " `NEED_MEMBER`（群里没人能做，现招一个）"
+    ]
+   ],
+   [
+    "equal",
+    363,
+    377,
+    294,
+    308
+   ],
+   [
+    "replace",
+    377,
+    378,
+    308,
+    309,
+    [
+     "|功能|说明|"
+    ]
+   ],
+   [
+    "equal",
+    378,
+    379,
+    309,
+    310
+   ],
+   [
+    "replace",
+    379,
+    387,
+    310,
+    318,
+    [
+     "|引用回复|hover 消息点「↩ 回复这条」，引用块展示原文，原发言人接着答|",
+     "|@ 指定成员|输入 `@` 选择；另有「@全体成员」标记（只标注，不触发全员分别回复）|",
+     "|消息编辑 / 撤回|hover 出 `⋯` 菜单；编辑显示「已编辑」，撤回是软删除、保留引用链|",
+     "|表情回应|消息下方 `+ 表情`，已有回应聚合成 chip，再点一次取消|",
+     "|已读回执|进群自动标记已读，消息下方显示「N 人已读」|",
+     "|消息搜索|「搜索记录」输入即过滤历史消息|",
+     "|文件发送|上传后自动切「工作模式」，由能读写工作区的 PiAgent 真实读文件|",
+     "|Markdown|标题、列表、代码块、表格直接渲染，@ 名字高亮|"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    395,
+    318,
+    326
+   ],
+   [
+    "delete",
+    395,
+    397,
+    326,
+    326
+   ],
+   [
+    "equal",
+    397,
+    399,
+    326,
+    328
+   ],
+   [
+    "replace",
+    399,
+    400,
+    328,
+    329,
+    [
+     "||AgentFlow|Dify|Coze|WorkBuddy|Codex|"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    401,
+    329,
+    330
+   ],
+   [
+    "replace",
+    401,
+    408,
+    330,
+    337,
+    [
+     "|定位|零代码 Agent 编排平台|LLM 应用开发平台|对话 Bot 搭建平台|桌面办公智能体工作台|终端编程 Agent|",
+     "|部署形态|自托管优先，**默认 SQLite 单机可跑**|自托管 / 云|仅云|桌面客户端，安装即用|本地 CLI + 云端沙箱|",
+     "|数据归属|全部在你自己的库里|自托管时自主|在平台侧|本地执行，企业版统一管控|代码在本地，云端任务在沙箱|",
+     "|协议|**Apache-2.0**|开源（附加条款）|闭源|闭源商业产品|开源（CLI，Apache-2.0）|",
+     "|多模型热切换|界面里改，**不用重启**|需改配置|平台绑定|混元为主，支持多模型混合接入|OpenAI 系为主，可配端点|",
+     "|Skill 扩展|加一个带 `SKILL.md` 的目录|插件市场|插件市场|内置技能 + 办公连接器|MCP + 配置文件|",
+     "|产物交付|✅ 文件下载 + **图片内联预览**|部分|部分|直接生成报告 / PPT / 表格|代码改动与命令执行结果|"
+    ]
+   ],
+   [
+    "equal",
+    408,
+    411,
+    337,
+    340
+   ],
+   [
+    "replace",
+    411,
+    414,
+    340,
+    341,
+    [
+     "完整对比见 **与 Dify / Coze 的差异**。"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    426,
+    341,
+    353
+   ],
+   [
+    "replace",
+    426,
+    427,
+    353,
+    354,
+    [
+     "- [x] 英文 README — README.en.md"
+    ]
+   ],
+   [
+    "equal",
+    427,
+    428,
+    354,
+    355
+   ],
+   [
+    "delete",
+    428,
+    430,
+    355,
+    355
+   ],
+   [
+    "equal",
+    430,
+    433,
+    355,
+    358
+   ],
+   [
+    "replace",
+    433,
+    434,
+    358,
+    359,
+    [
+     "📖 **在线阅读**：<https://phclaw.github.io/agentflow/>　·　Wiki（入门与常见问题）"
+    ]
+   ],
+   [
+    "equal",
+    434,
+    435,
+    359,
+    360
+   ],
+   [
+    "replace",
+    435,
+    436,
+    360,
+    361,
+    [
+     "|文档|内容|"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    437,
+    361,
+    362
+   ],
+   [
+    "replace",
+    437,
+    445,
+    362,
+    370,
+    [
+     "|配置说明|环境变量 · 模型配置热切换 · SQLite 轻量模式|",
+     "|架构说明|系统架构 · 工作流节点类型 · 项目结构|",
+     "|部署指南|Docker · Nginx 反向代理 · 数据库备份|",
+     "|API 文档|REST 端点 · 认证 · 错误处理|",
+     "|开发指南|测试 · 数据库迁移 · UI 诊断脚本|",
+     "|常见问题|模型 · RAG · 自托管 · 计费|",
+     "|更新日志|版本变更记录与路线图|",
+     "|安全政策|漏洞报告流程 · 负责任披露致谢|"
+    ]
+   ],
+   [
+    "equal",
+    445,
+    447,
+    370,
+    372
+   ],
+   [
+    "delete",
+    447,
+    449,
+    372,
+    372
+   ],
+   [
+    "equal",
+    449,
+    455,
+    372,
+    378
+   ],
+   [
+    "replace",
+    455,
+    458,
+    378,
+    379,
+    [
+     "- 完整流程见 CONTRIBUTING.md；安全漏洞请按 SECURITY.md 私下报告"
+    ]
+   ],
+   [
+    "equal",
+    458,
+    494,
+    379,
+    415
+   ],
+   [
+    "replace",
+    494,
+    497,
+    415,
+    416,
+    [
+     "漏洞报告方式见 SECURITY.md，请勿公开提交。"
+    ]
+   ],
+   [
+    "equal",
+    497,
+    500,
+    416,
+    419
+   ],
+   [
+    "replace",
+    500,
+    503,
+    419,
+    420,
+    [
+     "本项目采用 **Apache License 2.0**，全文见 LICENSE。第三方技能与素材不随本仓库分发，其许可状态与归属见 THIRD_PARTY_NOTICES.md。"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    508,
+    420,
+    425
+   ],
+   [
+    "replace",
+    508,
+    509,
+    425,
+    426,
+    [
+     "|渠道|地址|"
+    ]
+   ],
+   [
+    "equal",
+    509,
+    510,
+    426,
+    427
+   ],
+   [
+    "replace",
+    510,
+    514,
+    427,
+    431,
+    [
+     "|常见问题解答|docs/FAQ.md|",
+     "|在线体验|http://159.75.21.251:3000/|",
+     "|问题反馈|Issues 页面|",
+     "|功能建议|Discussions 页面|"
+    ]
+   ],
+   [
+    "equal",
+    514,
+    526,
+    431,
+    443
+   ],
+   [
+    "delete",
+    526,
+    530,
+    443,
+    443
+   ],
+   [
+    "equal",
+    530,
+    532,
+    443,
+    445
+   ],
+   [
+    "replace",
+    532,
+    533,
+    445,
+    446,
+    [
+     "⭐ Star · 🍴 Fork · 🐛 Issues"
+    ]
+   ],
+   [
+    "equal",
+    533,
+    537,
+    446,
+    450
+   ],
+   [
+    "replace",
+    537,
+    542,
+    450,
+    453,
+    [
+     "",
+     " Star History Chart",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    542,
+    543,
+    453,
+    454
+   ],
+   [
+    "delete",
+    543,
+    545,
+    454,
+    454
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "ca77cb9c7056+2": {
+  "fn": "auditstream/auditstream",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "[![Coverage][badge-coverage]][url-sonar] "
+    ]
+   ],
+   [
+    "equal",
+    6,
+    14,
+    6,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "**auditstream.dev** · **Documentation** · **Quickstart** · **TypeScript SDK** · **Benchmarks**"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "**Status:** CLI v0.1.0 · Spec v0.1.1 (pre-1.0; breaking changes bump minor). See Version policy."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    24,
+    17,
+    24
+   ],
+   [
+    "replace",
+    24,
+    28,
+    24,
+    25,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    32,
+    25,
+    29
+   ],
+   [
+    "replace",
+    32,
+    33,
+    29,
+    30,
+    [
+     "Install the prebuilt `auditstream` CLI via GitHub Releases, Homebrew tap, npm, or GHCR:"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    38,
+    30,
+    35
+   ],
+   [
+    "replace",
+    38,
+    46,
+    35,
+    36,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    50,
+    36,
+    40
+   ],
+   [
+    "replace",
+    50,
+    51,
+    40,
+    41,
+    [
+     "- **Verify releases:** archives and container images publish SLSA build attestations (`gh attestation verify <artifact> -R auditstream/auditstream`)."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    73,
+    41,
+    63
+   ],
+   [
+    "replace",
+    73,
+    77,
+    63,
+    64,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    87,
+    64,
+    74
+   ],
+   [
+    "replace",
+    87,
+    88,
+    74,
+    75,
+    [
+     "Follow the full walkthrough in Record your first audit trail."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    91,
+    75,
+    78
+   ],
+   [
+    "replace",
+    91,
+    92,
+    78,
+    79,
+    [
+     "Measured on 2026-11-24 against PostgreSQL 19.0 and PgBouncer 1.26.1 (full benchmark evidence):"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    100,
+    79,
+    87
+   ],
+   [
+    "replace",
+    100,
+    107,
+    87,
+    94,
+    [
+     "|Target|Status|Details|",
+     "|---|---|---|",
+     "|PostgreSQL|Supported & tested|15 to 19 (14 reached end of life on 2026-11-12)|",
+     "|MySQL|Evaluating|Not supported yet — PostgreSQL is the only engine in v0.1|",
+     "|TypeScript SDK|Supported|Node.js 22.12+ (tested on 22, 24, and 26), `@prisma/client` 7.1+ (7.x; Prisma 8 after stable release), Drizzle 0.45 and 1.x|",
+     "|Python SDK|Planned|No native SDK yet — works today via `psycopg` and SQL comments|",
+     "|Plain SQL|Supported|Any language or driver (Go, Ruby, Java, `psql`) via SQL comments or `set_config`|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    119,
+    94,
+    106
+   ],
+   [
+    "replace",
+    119,
+    128,
+    106,
+    115,
+    [
+     "- Documentation site (`auditstream.dev/docs`) — getting started, TypeScript / Python / Plain SQL guides, CLI reference, and benchmark evidence",
+     "- User guide — tutorials, how-to guides, CLI and schema reference, and capture explanation",
+     "- Engineering handbook — architecture, capture design, evidence, and release process",
+     "- Specification 0.1.1 — normative actor, transport, history table, and export contract",
+     "- Architecture Decision Records (ADRs) — key technical decisions",
+     "- TypeScript adapters in `auditstream/auditstream-js`:",
+     " - `@auditstream/node`",
+     " - `@auditstream/prisma`",
+     " - `@auditstream/drizzle`"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    131,
+    115,
+    118
+   ],
+   [
+    "replace",
+    131,
+    133,
+    118,
+    120,
+    [
+     "Read CONTRIBUTING.md before opening a pull request.",
+     "Ask questions in GitHub Discussions or chat on the Auditstream Discord; see SUPPORT.md."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    120,
+    121
+   ],
+   [
+    "replace",
+    134,
+    137,
+    121,
+    124,
+    [
+     "CI enforces `cargo-deny` for dependency advisories and licenses, `zizmor` for workflow hardening, and GitHub Build Attestations for release artifacts.",
+     "Report vulnerabilities privately as described in SECURITY.md.",
+     "Participation is governed by CODE_OF_CONDUCT.md."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    139,
+    124,
+    126
+   ],
+   [
+    "replace",
+    139,
+    155,
+    126,
+    127,
+    [
+     "Auditstream is licensed under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "3bfce97f97f5+2": {
+  "fn": "andres-aguilar-dev/tablok",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Tablok "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    4,
+    [
+     " A fast, lightweight client for PostgreSQL, SQL Server and SQLite. ",
+     " macOS and Windows · English and Spanish"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    4,
+    5
+   ],
+   [
+    "replace",
+    7,
+    12,
+    5,
+    8,
+    [
+     " CI",
+     " Latest release",
+     " MIT license"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    8,
+    9
+   ],
+   [
+    "replace",
+    13,
+    19,
+    9,
+    10,
+    [
+     " Tablok: a table tab with the filter bar, table sizes in the sidebar and a foreign key"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    40,
+    10,
+    31
+   ],
+   [
+    "replace",
+    40,
+    41,
+    31,
+    32,
+    [
+     "There are no prebuilt downloads: build it from source. You need **Node 26**, **pnpm 10** and **Rust** stable, plus the Tauri prerequisites."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    52,
+    32,
+    43
+   ],
+   [
+    "replace",
+    52,
+    57,
+    43,
+    48,
+    [
+     "- Building: requirements, commands, macOS and Windows builds",
+     "- How it works: sessions, editing, filters, production safety, where your data lives",
+     "- Keyboard shortcuts",
+     "- Architecture: tech stack and project structure",
+     "- Changelog"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    59,
+    48,
+    50
+   ],
+   [
+    "replace",
+    59,
+    61,
+    50,
+    51,
+    [
+     "MIT. PostgreSQL, SQL Server and SQLite are trademarks of their owners; see trademarks."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "82f4e5202444+2": {
+  "fn": "TDK-99/9dollarBrain",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "📖 Contributing · ❓ Get Help · 🔒 Privacy"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    17,
+    8,
+    15,
+    [
+     "Python",
+     "Google GenAI",
+     "Gradio",
+     "TiDB",
+     "Hugging Face",
+     "License",
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    15,
+    18
+   ],
+   [
+    "delete",
+    20,
+    22,
+    18,
+    18
+   ],
+   [
+    "equal",
+    22,
+    24,
+    18,
+    20
+   ],
+   [
+    "replace",
+    24,
+    38,
+    20,
+    21,
+    [
+     "（目录 12 行略）"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    45,
+    21,
+    28
+   ],
+   [
+    "delete",
+    45,
+    47,
+    28,
+    28
+   ],
+   [
+    "equal",
+    47,
+    53,
+    28,
+    34
+   ],
+   [
+    "replace",
+    53,
+    55,
+    34,
+    36,
+    [
+     " and the first 300 characters of their content (for contacts this includes",
+     " the attributes field, e.g. phone numbers and e-mails);"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    64,
+    36,
+    45
+   ],
+   [
+    "replace",
+    64,
+    67,
+    45,
+    46,
+    [
+     "Gemini API terms first."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    88,
+    46,
+    67
+   ],
+   [
+    "delete",
+    88,
+    90,
+    67,
+    67
+   ],
+   [
+    "equal",
+    90,
+    92,
+    67,
+    69
+   ],
+   [
+    "replace",
+    92,
+    93,
+    69,
+    70,
+    [
+     "|Component|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    70,
+    71
+   ],
+   [
+    "replace",
+    94,
+    105,
+    71,
+    80,
+    [
+     "|LLM|Google GenAI SDK — `gemini-3.5-flash-lite` (primary), `gemini-3.1-flash-lite` (fallback), structured output with Pydantic|",
+     "|Resilience|Retry with exponential backoff + model fallback (`src/llm.py`)|",
+     "|UI|Gradio 6 — tabs Chat / New / Edit, dark theme, mobile-friendly|",
+     "|Database|TiDB Cloud Starter (MySQL-compatible) via PyMySQL, verified TLS (`certifi`)|",
+     "|Offline copy|SQLite built in memory, sent as an e-mail attachment|",
+     "|Email|smtplib (SMTP) — provider-agnostic (Gmail, Outlook/Office365, ...)|",
+     "|Hosting|Hugging Face Spaces (private)|",
+     "|Automation|GitHub Actions — CI, deploy, backup, restore, offline export|",
+     "|Config|python-dotenv, feature flags (`ENABLE_*`)|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    112,
+    80,
+    87
+   ],
+   [
+    "replace",
+    112,
+    129,
+    87,
+    88,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    131,
+    88,
+    90
+   ],
+   [
+    "replace",
+    131,
+    134,
+    90,
+    91,
+    [
+     "Three TiDB instances: **PROD** (the app), **DEV** (local development) and **BACK** (backup). `APP_ENV` picks which one the app uses. Details in docs/architecture.md."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    137,
+    91,
+    94
+   ],
+   [
+    "replace",
+    137,
+    138,
+    94,
+    95,
+    [
+     "9dollarBrain app"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    145,
+    95,
+    102
+   ],
+   [
+    "delete",
+    145,
+    147,
+    102,
+    102
+   ],
+   [
+    "equal",
+    147,
+    149,
+    102,
+    104
+   ],
+   [
+    "replace",
+    149,
+    151,
+    104,
+    106,
+    [
+     "1. Create three **TiDB Cloud Starter** instances in **MySQL compatible** mode (PROD, DEV, BACK) on tidbcloud.com; the free tier is enough.",
+     "2. Get a free Gemini API key from Google AI Studio."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    158,
+    106,
+    113
+   ],
+   [
+    "replace",
+    158,
+    162,
+    113,
+    115,
+    [
+     " - `ENABLE_BACKUP=true` → `DB_BACK_*` (backup and restore)",
+     " - `ENABLE_OFFLINE_EXPORT=true` → `SMTP_*`, `OFFLINE_EXPORT_FREQUENCY` (for Gmail, an app password)"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    180,
+    115,
+    133
+   ],
+   [
+    "replace",
+    180,
+    181,
+    133,
+    134,
+    [
+     "|Workflow|When|Needs|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    134,
+    135
+   ],
+   [
+    "replace",
+    182,
+    187,
+    135,
+    140,
+    [
+     "|`ci.yml`|every push and pull request|nothing|",
+     "|`deploy.yml`|after CI passes on your own push to `main`, or by hand|`HF_TOKEN` (write), `HF_SPACE` (`user/space`)|",
+     "|`backup.yml`|every night 02:00 UTC, or by hand|`ENABLE_BACKUP=true`, `DB_PROD_*`, `DB_BACK_*`|",
+     "|`restore.yml`|by hand only — **overwrites PROD** with the last backup, no confirmation|same as backup|",
+     "|`offline_export.yml`|nightly 03:00 UTC by `OFFLINE_EXPORT_FREQUENCY` (`day`, `3day`, `weekly`), or by hand|`ENABLE_OFFLINE_EXPORT=true`, `OFFLINE_EXPORT_FREQUENCY`, `APP_ENV`, `DB_PROD_*`, `SMTP_USER`, `SMTP_PASSWORD`|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    189,
+    140,
+    142
+   ],
+   [
+    "delete",
+    189,
+    191,
+    142,
+    142
+   ],
+   [
+    "equal",
+    191,
+    198,
+    142,
+    149
+   ],
+   [
+    "replace",
+    198,
+    229,
+    149,
+    150,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    229,
+    230,
+    150,
+    151
+   ],
+   [
+    "delete",
+    230,
+    232,
+    151,
+    151
+   ],
+   [
+    "equal",
+    232,
+    244,
+    151,
+    163
+   ],
+   [
+    "delete",
+    244,
+    246,
+    163,
+    163
+   ],
+   [
+    "equal",
+    246,
+    251,
+    163,
+    168
+   ],
+   [
+    "replace",
+    251,
+    254,
+    168,
+    169,
+    [
+     "- **Pull Requests** — fork, build, open the PR against `dev`; see CONTRIBUTING.md"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    257,
+    169,
+    172
+   ],
+   [
+    "replace",
+    257,
+    258,
+    172,
+    173,
+    [
+     "Apache 2.0 — see LICENSE and NOTICE."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

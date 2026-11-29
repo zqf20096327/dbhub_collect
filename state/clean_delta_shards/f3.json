@@ -29445,5 +29445,1791 @@
    ]
   ],
   "at": "2026-11-26"
+ },
+ "6accde4249b9+2": {
+  "fn": "aderaaij/loopback-training-server",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "CI",
+     "Docker image"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    4,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "**Website: loopback.ardenlab.dev**"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    11,
+    8,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "> **This is the server half of a two-part system — you also need the Loopback iOS app.** The app is what feeds the server: it syncs Apple HealthKit workouts and daily health metrics to it, and installs queued workouts on Apple Watch. The server runs fine on its own (API, dashboard, MCP), but without the app nothing puts data in or gets workouts onto your watch. The app installs from the **public TestFlight beta** (iOS 26), or builds from source."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "> **Naming note:** this is the companion server for the Loopback running app — no relation to the LoopBack Node.js framework or Rogue Amoeba's Loopback audio tool. The technical name used throughout the codebase (packages, containers, DB) is `training-api`."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "Overview — health snapshot, upcoming sessions, active plan"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     "|Workout detail|Health trends|"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    18,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "|Workout detail — heart rate, splits, cadence|Health trends — recovery, sleep, weight, steps|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    78,
+    20,
+    78
+   ],
+   [
+    "replace",
+    78,
+    80,
+    78,
+    80,
+    [
+     "3. Each athlete connects the **iOS app** (TestFlight beta). The quick way is a QR code: in the dashboard, open **Settings → Phone app → Show QR code**, then tap **Scan QR Code** on the app's sign-in screen and point it at the screen. Nothing is typed: the app shows the account and the server it is about to connect to, and on your say-so gets a token of its own. The code works once and for five minutes, and the address in it is the one the dashboard is open at, so open the dashboard at an address the phone can reach too (not `localhost`), or correct the address shown under the code. Typing the server URL, username and password into the app works as before.",
+     "4. Optional AI-coach access: each athlete connects their own assistant from the dashboard (**Settings → AI coach → Connect**; see MCP Server)."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    119,
+    80,
+    119
+   ],
+   [
+    "replace",
+    119,
+    120,
+    119,
+    120,
+    [
+     "Then `docker compose up -d`. This adds a Caddy container that obtains and renews a Let's Encrypt certificate by itself and serves everything at `https://<DOMAIN>`. It also closes plain-HTTP port 8001 to everything but the host itself, and makes the server see each client's real address, so the login rate limit applies per client and the audit trail shows who connected."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    125,
+    120,
+    125
+   ],
+   [
+    "replace",
+    125,
+    126,
+    125,
+    126,
+    [
+     "Tailscale puts the server on a private network of your own devices (a \"tailnet\"). The add-on below gives the server a Tailscale device of its own, with HTTPS and a name, and nothing to configure on your router. Add one line to `.env`:"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    131,
+    126,
+    131
+   ],
+   [
+    "replace",
+    131,
+    132,
+    131,
+    132,
+    [
+     "Then `docker compose up -d`, and `docker compose logs tailscale`: the log shows a link that adds the server to your tailnet. Open it and approve; there is no hurry, the link waits until you use it. (To skip the link, put an auth key in `.env` as `TS_AUTHKEY`.) The device is called `loopback`; set `TS_HOSTNAME` for another name."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    135,
+    132,
+    135
+   ],
+   [
+    "replace",
+    135,
+    136,
+    135,
+    136,
+    [
+     "|Address|Who can reach it|What is there|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    136,
+    137
+   ],
+   [
+    "replace",
+    137,
+    139,
+    137,
+    139,
+    [
+     "|`https://loopback.<your-tailnet>.ts.net:8443`|Devices on your tailnet|Everything: dashboard, API (the phone app), coach|",
+     "|`https://loopback.<your-tailnet>.ts.net/mcp`|The internet|The coach alone, for assistants that connect from the cloud (claude.ai)|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    142,
+    139,
+    142
+   ],
+   [
+    "replace",
+    142,
+    143,
+    142,
+    143,
+    [
+     "Only the coach is public, and it answers nothing without a token. What reaches the server from the internet is listed in `deploy/tailscale/serve.json`: `/mcp`, `/oauth/token` and two small documents that tell an assistant where to sign in. Tailscale answers every other path itself with a 404, so the dashboard, the API and every page that takes a password stay on your tailnet. Signing in to approve an assistant happens on the first address, in your own browser."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    143,
+    144
+   ],
+   [
+    "replace",
+    144,
+    145,
+    144,
+    145,
+    [
+     "Two settings in your tailnet make this work, both in the Tailscale admin console and both one-time: HTTPS certificates (with MagicDNS), and Funnel allowed for the device, which is what makes the second address public. Without Funnel the first address works all the same and only assistants in the cloud cannot connect."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    151,
+    145,
+    151
+   ],
+   [
+    "replace",
+    151,
+    153,
+    151,
+    153,
+    [
+     "- **Cloudflare Tunnel:** also works from behind a home router, with a domain on Cloudflare. Be aware that Cloudflare terminates the TLS connection, so it can read the health data passing through; with Caddy or Tailscale it is only ever decrypted on your own machine. `deploy/demo/docker-compose.public.yml` shows the pattern.",
+     "- **Your own reverse proxy:** put nginx / Traefik / Caddy with a real certificate in front and forward to `127.0.0.1:8001`. Set `FORWARDED_ALLOW_IPS` in `.env` to the address the proxy connects from, or every client shares one rate limit (see Configuration)."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    176,
+    153,
+    176
+   ],
+   [
+    "replace",
+    176,
+    177,
+    176,
+    177,
+    [
+     "Releases are git tags (`vX.Y.Z`) with notes in CHANGELOG.md; each one publishes multi-arch Docker images to GHCR. Three kinds of image tags exist:"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    177,
+    178
+   ],
+   [
+    "replace",
+    178,
+    179,
+    178,
+    179,
+    [
+     "|Image tag|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    179,
+    180
+   ],
+   [
+    "replace",
+    180,
+    183,
+    180,
+    183,
+    [
+     "|`0.1.0`|An exact release — immutable|",
+     "|`0.1`|The latest patch release of a minor line|",
+     "|`latest`|Every push to `main` — may be ahead of any release|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    196,
+    183,
+    196
+   ],
+   [
+    "replace",
+    196,
+    197,
+    196,
+    197,
+    [
+     "Database migrations run automatically on startup, and an upgrade with pending migrations dumps the database first (see Backups). The running version is reported by `GET /api/health` and on the admin **System** screen. Versioning is semantic, with the usual 0.x caveat: **breaking changes bump the minor version** until 1.0, so `0.1 → 0.2` deserves a changelog read while `0.1.x → 0.1.y` is always safe."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    204,
+    197,
+    204
+   ],
+   [
+    "replace",
+    204,
+    205,
+    204,
+    205,
+    [
+     "|Variable|Default|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    205,
+    206
+   ],
+   [
+    "replace",
+    206,
+    228,
+    206,
+    228,
+    [
+     "|`BOOTSTRAP_ADMIN_PASSWORD`|*(unset)*|Headless alternative to the browser setup screen: pre-sets the first-run admin password. Applied only while the admin has none, so rotating it later is a no-op|",
+     "|`BOOTSTRAP_ADMIN_USERNAME`|`admin`|First-run admin username|",
+     "|`POSTGRES_PASSWORD` / `POSTGRES_USER` / `POSTGRES_DB`|`training-api`|Database credentials (not published outside the compose network; also fed to the app as `DATABASE_URL`)|",
+     "|`API_PORT`|`8001`|Host port for the API + dashboard|",
+     "|`MCP_ENABLED`|`true`|Serve the coach MCP at `/mcp` on the same port (see MCP Server). `false` removes the endpoint|",
+     "|`PUBLIC_URL`|*(unset)*|The server's address as an assistant reaches it, e.g. `https://loopback.example.com`. Only needed behind a proxy that does not pass the original `Host` header on: the server otherwise reads its address from each request (see Signing in from an assistant)|",
+     "|`OAUTH_AUTHORIZATION_ORIGIN`|*(unset)*|Where the page that asks you to sign in and approve an assistant lives, when that is not the address the assistant connects to: a coach endpoint that is public next to a dashboard that is not|",
+     "|`OAUTH_AUTHORIZATION_PORT`|*(unset)*|The same, when the two differ only in the port: the coach on the standard port and the dashboard on this one. `deploy/tailscale/tailscale.yml` sets it to 8443 for you|",
+     "|`TS_HOSTNAME`|`loopback`|Name of the server's device on your tailnet, used with `deploy/tailscale/tailscale.yml` (see Exposing the server)|",
+     "|`TS_AUTHKEY`|*(unset)*|A Tailscale auth key, to add that device to your tailnet without opening the link from its log|",
+     "|`FORWARDED_ALLOW_IPS`|*(unset)*|Behind a reverse proxy: the address(es) or CIDR the proxy connects from, whose `X-Forwarded-For` the server trusts for the client address (login rate limit, audit trail). Unset, only loopback is trusted and every proxied client looks like the proxy. `deploy/https/caddy.yml` sets this for you. Never use `*` while port 8001 is reachable by anything but the proxy|",
+     "|`DOMAIN`|*(unset)*|Hostname for built-in HTTPS, used with `deploy/https/caddy.yml` (see Exposing the server)|",
+     "|`BACKUP_HOST_DIR`|`./backups`|Host directory the server writes its `pg_dump` backups to (and reports freshness from)|",
+     "|`BACKUP_ENABLED`|`true`|Server-managed backups: nightly dump, catch-up after downtime, pre-migration dump. `false` = bring your own (see Backups)|",
+     "|`BACKUP_TIME`|`03:30`|Nightly backup time, container-local (set `TZ` to make it your local time)|",
+     "|`BACKUP_KEEP`|`30`|How many dumps to keep — older `training-api-*.sql.gz` files in the backup dir are pruned|",
+     "|`TZ`|UTC|Container timezone (e.g. `Europe/Lisbon`), used by `BACKUP_TIME`|",
+     "|`CARTO_API_KEY`|*(unset)*|Route maps use CARTO's dark tiles, which now require a free API key (non-commercial, up to 5M requests/month, from CARTO); without one the map shows an \"API key required\" watermark. Setting this switches to the keyed CARTO URL|",
+     "|`MAP_TILE_URL`|*(unset)*|Use any other tile provider: a Leaflet URL template (`{s}` `{z}` `{x}` `{y}` `{r}` and a `?key=…` query are fine). Overrides `CARTO_API_KEY`|",
+     "|`MAP_TILE_ATTRIBUTION`|`&copy; OpenStreetMap &copy; CARTO`|Attribution line shown on the map (HTML allowed); set it to match your provider|",
+     "|`MAP_TILE_SUBDOMAINS`|`abcd`|Only used when `MAP_TILE_URL` contains `{s}`|",
+     "|`IMAGE_TAG`|`latest`|Docker image tag for the app service — pin a release like `0.1` or `0.1.0` (see Releases & upgrading)|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    248,
+    228,
+    248
+   ],
+   [
+    "replace",
+    248,
+    249,
+    248,
+    249,
+    [
+     "All `/api` endpoints except `/api/health`, `/api/auth/login` and `/api/auth/pairing/redeem` require a `Bearer` token in the `Authorization` header. Tokens are issued per device by `POST /api/auth/login` (username + password, rate-limited 5/min/IP), or by trading in the code from the dashboard's QR code; `/api/admin/*` additionally requires the `admin` role. A token is either *full* (everything its owner can do) or a *coach token*, which gets a 403 on every endpoint the coach's tools do not call (what that covers)."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    254,
+    249,
+    254
+   ],
+   [
+    "replace",
+    254,
+    255,
+    254,
+    255,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    255,
+    256
+   ],
+   [
+    "replace",
+    256,
+    267,
+    256,
+    267,
+    [
+     "|`GET`|`/api/auth/setup`|Whether first-run setup is open (`{\"required\": bool}`; unauthenticated)|",
+     "|`POST`|`/api/auth/setup`|Create the first admin account (returns a signed-in session; 409 once an admin exists)|",
+     "|`POST`|`/api/auth/login`|Log in, mint a per-device token (bad credentials → 401)|",
+     "|`GET`|`/api/auth/me`|Current user + their tokens (each with its `scope`: `full` or `coach`)|",
+     "|`POST`|`/api/auth/password`|Change own password (revokes every *other* token)|",
+     "|`POST`|`/api/auth/tokens`|Mint a named token (shown once; optional `expiresAt`; `\"scope\": \"coach\"` makes a coach token, the default is `full`)|",
+     "|`DELETE`|`/api/auth/tokens/{id}`|Revoke one of your own tokens|",
+     "|`POST`|`/api/auth/pairing`|Make a code for connecting the phone app: `{id, code, expiresAt, expiresIn}`. Good once, for five minutes; replaces your earlier code. The dashboard shows it as a QR code holding `https://loopback.ardenlab.dev/connect/#server=<address>&user=<username>&code=<code>`, a link iOS opens in the app (403 for an admin account or a coach token)|",
+     "|`GET`|`/api/auth/pairing/{id}`|What became of your code: `status` is `waiting`, `connected` (with the phone's `deviceName`) or `expired`|",
+     "|`POST`|`/api/auth/pairing/redeem`|Trade a code for a full per-device token (`{code, deviceName}`; unauthenticated, 10/min/IP; answers like a login; 401 for a code that is used, expired, unknown or not shaped like one)|",
+     "|`GET`|`/api/coach/claude-desktop.mcpb`|The Claude Desktop extension for the coach, as a file (optional `serverUrl` fills in the server address; never contains a token)|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    267,
+    268
+   ],
+   [
+    "replace",
+    268,
+    269,
+    268,
+    269,
+    [
+     "Signing in from an assistant (OAuth 2.1 with PKCE; see MCP Server). The first four take no token; the last three are the dashboard's approval page acting as the signed-in athlete."
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    269,
+    270
+   ],
+   [
+    "replace",
+    270,
+    271,
+    270,
+    271,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    271,
+    272
+   ],
+   [
+    "replace",
+    272,
+    279,
+    272,
+    279,
+    [
+     "|`GET`|`/.well-known/oauth-protected-resource`|Which server issues tokens for `/mcp` (also at `…/oauth-protected-resource/mcp`)|",
+     "|`GET`|`/.well-known/oauth-authorization-server`|Where to send the athlete and where to trade the code|",
+     "|`GET`|`/oauth/authorize`|Checks an assistant's request and passes the browser on to the approval page|",
+     "|`POST`|`/oauth/token`|Trades the one-time code for a token (a coach token; no refresh tokens)|",
+     "|`GET`|`/api/oauth/requests/{id}`|The request waiting for an answer (404 once answered or after 10 minutes)|",
+     "|`POST`|`/api/oauth/requests/{id}/approve`|Approve as yourself; returns where to send the browser (403 for an admin account)|",
+     "|`POST`|`/api/oauth/requests/{id}/deny`|Decline; returns where to send the browser|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    282,
+    279,
+    282
+   ],
+   [
+    "replace",
+    282,
+    283,
+    282,
+    283,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    283,
+    284
+   ],
+   [
+    "replace",
+    284,
+    292,
+    284,
+    292,
+    [
+     "|`GET`|`/api/admin/users`|List users with token stats + sync freshness|",
+     "|`POST`|`/api/admin/users`|Create a user|",
+     "|`PATCH`|`/api/admin/users/{id}`|Activate/deactivate (deactivation revokes all tokens)|",
+     "|`POST`|`/api/admin/users/{id}/password`|Reset a user's password|",
+     "|`GET`|`/api/admin/users/{id}/tokens`|List a user's tokens|",
+     "|`DELETE`|`/api/admin/users/{id}/tokens/{tid}`|Revoke a single token (one stolen device)|",
+     "|`GET`|`/api/admin/events`|Auth audit trail (logins, password/token/user changes; prunes >365d on read)|",
+     "|`GET`|`/api/admin/system`|Backup freshness, DB size, row counts, migration head|"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    295,
+    292,
+    295
+   ],
+   [
+    "replace",
+    295,
+    296,
+    295,
+    296,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    296,
+    297
+   ],
+   [
+    "replace",
+    297,
+    309,
+    297,
+    309,
+    [
+     "|`POST`|`/api/workouts`|Create or upsert a workout|",
+     "|`GET`|`/api/workouts`|List workouts (filters: `activity_type`, `start_after`, `start_before`, `plan_workout_id`, `limit`, `offset`)|",
+     "|`GET`|`/api/workouts/summary`|Aggregated stats by period (`week`/`month`/`year`) and activity type|",
+     "|`GET`|`/api/workouts/{id}`|Get workout detail|",
+     "|`GET`|`/api/workouts/{id}/splits`|Get per-split breakdown|",
+     "|`GET`|`/api/workouts/{id}/heartrate`|Get heart rate samples|",
+     "|`PUT`|`/api/workouts/{id}/shoe`|Assign a pair of shoes to a workout (`{\"shoeId\": null}` takes it off)|",
+     "|`DELETE`|`/api/workouts/{id}`|Delete a workout|",
+     "|`GET`|`/api/shoes`|List pairs of shoes with their mileage (meters), in use first|",
+     "|`POST`|`/api/shoes`|Add a pair (`name`, `startDistance`, `targetDistance`, `isDefault`)|",
+     "|`PATCH`|`/api/shoes/{id}`|Change a pair: rename, set distances, make it the default, retire it|",
+     "|`DELETE`|`/api/shoes/{id}`|Delete a pair (its workouts stay, without a pair)|"
+    ]
+   ],
+   [
+    "equal",
+    309,
+    312,
+    309,
+    312
+   ],
+   [
+    "replace",
+    312,
+    313,
+    312,
+    313,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    314,
+    313,
+    314
+   ],
+   [
+    "replace",
+    314,
+    325,
+    314,
+    325,
+    [
+     "|`POST`|`/api/queue`|Queue a structured workout (response carries an additive `validation` key with schedule warnings)|",
+     "|`POST`|`/api/queue/batch`|Queue several workouts at once → `{items, validation}` envelope|",
+     "|`GET`|`/api/queue`|List queue items (filter by `status`)|",
+     "|`GET`|`/api/queue/pending`|List pending items|",
+     "|`PATCH`|`/api/queue/{id}`|Edit a queue item's fields|",
+     "|`PATCH`|`/api/queue/{id}/status`|Update item status (`pending` / `fetched` / `synced` / `completed` / `skipped`)|",
+     "|`DELETE`|`/api/queue/{id}`|Delete a queue item|",
+     "|`GET`|`/api/workouts/queue`|App-facing: get pending workouts as WorkoutKit compositions|",
+     "|`GET`|`/api/workouts/queue/scheduled?from=`|App-facing: delivered, still-due workouts as compositions; the app restores missing ones onto a new or reinstalled phone's watch|",
+     "|`PATCH`|`/api/workouts/queue/{id}`|App-facing: confirm install → `synced` (never downgrades completed/skipped)|",
+     "|`DELETE`|`/api/workouts/queue/{id}`|App-facing: mark item as synced (persists the record)|"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    328,
+    325,
+    328
+   ],
+   [
+    "replace",
+    328,
+    329,
+    328,
+    329,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    330,
+    329,
+    330
+   ],
+   [
+    "replace",
+    330,
+    334,
+    330,
+    334,
+    [
+     "|`GET`|`/api/workouts/actions`|List pending edit/delete actions|",
+     "|`POST`|`/api/workouts/actions`|Create an edit or delete action|",
+     "|`POST`|`/api/workouts/actions/batch`|Create multiple actions at once|",
+     "|`DELETE`|`/api/workouts/actions/{id}`|Acknowledge a processed action|"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    337,
+    334,
+    337
+   ],
+   [
+    "replace",
+    337,
+    338,
+    337,
+    338,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    338,
+    339,
+    338,
+    339
+   ],
+   [
+    "replace",
+    339,
+    341,
+    339,
+    341,
+    [
+     "|`PUT`|`/api/workouts/inventory`|Sync full on-device workout snapshot (idempotent replace)|",
+     "|`GET`|`/api/workouts/inventory`|Get stored inventory|"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    344,
+    341,
+    344
+   ],
+   [
+    "replace",
+    344,
+    345,
+    344,
+    345,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    346,
+    345,
+    346
+   ],
+   [
+    "replace",
+    346,
+    348,
+    346,
+    348,
+    [
+     "|`POST`|`/api/workouts/feedback`|Record feedback for a missed workout (upsert by `workoutId`; `action: \"skip\"` retires the queue item)|",
+     "|`GET`|`/api/workouts/feedback`|Retrieve feedback history (filters: `since`, `limit`, `action`)|"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    351,
+    348,
+    351
+   ],
+   [
+    "replace",
+    351,
+    352,
+    351,
+    352,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    352,
+    353
+   ],
+   [
+    "replace",
+    353,
+    364,
+    353,
+    364,
+    [
+     "|`POST`|`/api/plans`|Create a training plan|",
+     "|`GET`|`/api/plans`|List plans (filters: `status`, `activity_type`; includes computed `progress` + `finishable`)|",
+     "|`GET`|`/api/plans/{id}`|Get plan with metadata|",
+     "|`PATCH`|`/api/plans/{id}`|Update plan fields|",
+     "|`POST`|`/api/plans/{id}/complete`|Complete an active plan (rating/feedback stored as a coaching note)|",
+     "|`POST`|`/api/plans/{id}/validate`|Deterministic schedule check → `{plan_id, warnings, weeks}` (ramp, taper, collisions, guardrails)|",
+     "|`DELETE`|`/api/plans/{id}`|Delete a plan (queue items keep `plan_id` set to null)|",
+     "|`GET`|`/api/plans/{id}/workouts`|Get all queued workouts for a plan|",
+     "|`GET`|`/api/plans/{id}/schedule`|Read the plan's recurring weekly cadence, resolved to dated sessions|",
+     "|`PUT`|`/api/plans/{id}/schedule`|Set the cadence (collisions with queued runs are warned, not blocked)|",
+     "|`DELETE`|`/api/plans/{id}/schedule`|Clear the cadence|"
+    ]
+   ],
+   [
+    "equal",
+    364,
+    367,
+    364,
+    367
+   ],
+   [
+    "replace",
+    367,
+    368,
+    367,
+    368,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    368,
+    369
+   ],
+   [
+    "replace",
+    369,
+    370,
+    369,
+    370,
+    [
+     "|`GET`|`/api/schedule/calendar?from=&to=`|Unified timeline merging queued runs + scheduled strength sessions, each with a `conflict` flag|"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    373,
+    370,
+    373
+   ],
+   [
+    "replace",
+    373,
+    374,
+    373,
+    374,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    374,
+    375,
+    374,
+    375
+   ],
+   [
+    "replace",
+    375,
+    381,
+    375,
+    381,
+    [
+     "|`POST`|`/api/plan-notes`|Add a cross-conversation coaching note|",
+     "|`GET`|`/api/plan-notes`|List notes (filters: `plan_id`, `kind`, `conversation_id`, `since_days`, `limit`)|",
+     "|`GET`|`/api/plan-notes/context`|Condensed coaching context (plans + notes) for LLM consumption|",
+     "|`GET`|`/api/plan-notes/{id}`|Get a note|",
+     "|`PATCH`|`/api/plan-notes/{id}`|Update a note|",
+     "|`DELETE`|`/api/plan-notes/{id}`|Delete a note|"
+    ]
+   ],
+   [
+    "equal",
+    381,
+    384,
+    381,
+    384
+   ],
+   [
+    "replace",
+    384,
+    385,
+    384,
+    385,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    386,
+    385,
+    386
+   ],
+   [
+    "replace",
+    386,
+    388,
+    386,
+    388,
+    [
+     "|`POST`|`/api/health/metrics`|Bulk upsert daily health metrics (null fields preserved)|",
+     "|`GET`|`/api/health/metrics`|Query metrics (required: `start_date`, optional: `end_date`)|"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    391,
+    388,
+    391
+   ],
+   [
+    "replace",
+    391,
+    392,
+    391,
+    392,
+    [
+     "|Method|Endpoint|Description|"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    392,
+    393
+   ],
+   [
+    "replace",
+    393,
+    397,
+    393,
+    397,
+    [
+     "|`POST`|`/api/nutrition`|Bulk upsert daily dietary totals (null fields preserved)|",
+     "|`GET`|`/api/nutrition`|Query daily rows (required: `start_date`; optional: `end_date`, `limit`)|",
+     "|`GET`|`/api/nutrition/summary`|Intake, body weight and training load per period (optional: `period=week\\|month`, `timezone`)|",
+     "|`DELETE`|`/api/nutrition/{date}`|Remove a whole day's row|"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    400,
+    397,
+    400
+   ],
+   [
+    "replace",
+    400,
+    401,
+    400,
+    401,
+    [
+     "The server ships with an MCP endpoint that exposes training data to AI assistants (e.g., Claude), so one can act as your running coach. **It is part of the same container and needs no setup**: wherever the dashboard is reachable, the coach is at `/mcp` on the same address."
+    ]
+   ],
+   [
+    "equal",
+    401,
+    406,
+    401,
+    406
+   ],
+   [
+    "replace",
+    406,
+    407,
+    406,
+    407,
+    [
+     "Each person connects as **themselves**, so the data is scoped to their account — this is the \"point your own Claude (or any LLM) at it\" path. There are two ways to do that. An assistant that can be given a header sends a token of that person's as `Authorization: Bearer` (the dashboard's **Connect** dialog makes one). An assistant that cannot, such as claude.ai, signs in with OAuth: you approve it in the dashboard and it is given a token of its own. Either way the assistant holds a *coach token*, which works for the coach and nothing else. A request without a valid token gets a 401. Set `MCP_ENABLED=false` in `.env` to serve no coach endpoint at all."
+    ]
+   ],
+   [
+    "equal",
+    407,
+    414,
+    407,
+    414
+   ],
+   [
+    "replace",
+    414,
+    415,
+    414,
+    415,
+    [
+     "||Sign in (OAuth)|A token|"
+    ]
+   ],
+   [
+    "equal",
+    415,
+    416,
+    415,
+    416
+   ],
+   [
+    "replace",
+    416,
+    419,
+    416,
+    419,
+    [
+     "|**Covers**|Claude everywhere at once: on the web, in the phone apps and in Claude Desktop. The connection belongs to your Claude account, so you set it up once. ChatGPT connects the same way|The one app you set it up in: Claude Desktop (through the Loopback extension), Claude Code, Cursor, VS Code and other clients on your computer|",
+     "|**You do**|Paste the server's address in Claude and approve in the dashboard (steps)|Create a token in the dashboard and give it to that app (below)|",
+     "|**Your server needs**|To be reachable from the internet over HTTPS: built-in HTTPS on a server with a domain, or the Tailscale add-on on a home server|To be reachable from the computer the app runs on; a home network or tailnet is enough|"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    442,
+    419,
+    442
+   ],
+   [
+    "replace",
+    442,
+    443,
+    442,
+    443,
+    [
+     " Claude Desktop warns that an extension can access your computer, and lists the developer as unknown. That is expected: it shows both for an extension that is installed from a file and is not signed. This one reads no files. It only passes messages between Claude Desktop and your server, and its two small scripts are readable in `backend/app/desktop_extension/server`."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    445,
+    443,
+    445
+   ],
+   [
+    "replace",
+    445,
+    446,
+    445,
+    446,
+    [
+     "You need the extension only when your server cannot be reached from the internet. If it can, sign in from Claude instead: that one connection also covers Claude Desktop, and you can skip this section. (Do one or the other in Claude Desktop, not both, or the coach is there twice.)"
+    ]
+   ],
+   [
+    "equal",
+    446,
+    455,
+    446,
+    455
+   ],
+   [
+    "replace",
+    455,
+    457,
+    455,
+    456,
+    [
+     " By hand, without the extension (<code>mcp-remote</code>) "
+    ]
+   ],
+   [
+    "equal",
+    457,
+    458,
+    456,
+    457
+   ],
+   [
+    "replace",
+    458,
+    459,
+    457,
+    458,
+    [
+     "The same connection through a config file and `mcp-remote`, for a Claude Desktop where extensions are switched off."
+    ]
+   ],
+   [
+    "equal",
+    459,
+    460,
+    458,
+    459
+   ],
+   [
+    "replace",
+    460,
+    461,
+    459,
+    460,
+    [
+     "1. **Install Node.js** (20.18 or newer) if you don't have it. The helper runs through `npx`, which comes with Node."
+    ]
+   ],
+   [
+    "equal",
+    461,
+    463,
+    460,
+    462
+   ],
+   [
+    "replace",
+    463,
+    465,
+    462,
+    464,
+    [
+     " - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`",
+     " - Windows: `%APPDATA%\\Claude\\claude_desktop_config.json`"
+    ]
+   ],
+   [
+    "equal",
+    465,
+    471,
+    464,
+    470
+   ],
+   [
+    "replace",
+    471,
+    481,
+    470,
+    471,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    481,
+    483,
+    471,
+    473
+   ],
+   [
+    "replace",
+    483,
+    484,
+    473,
+    474,
+    [
+     " Replace `https://<your-server>/mcp` with the address you open the dashboard at, plus `/mcp`, and `<your-token>` with the token from step 2 (keep the word `Bearer` and the space in front of it)."
+    ]
+   ],
+   [
+    "equal",
+    484,
+    485,
+    474,
+    475
+   ],
+   [
+    "replace",
+    485,
+    486,
+    475,
+    476,
+    [
+     " If your address starts with `http://` (for example `http://<machine-name>:8001` inside a tailnet), add one more line to `args`, or the helper refuses to connect:"
+    ]
+   ],
+   [
+    "equal",
+    486,
+    504,
+    476,
+    494
+   ],
+   [
+    "replace",
+    504,
+    507,
+    494,
+    495,
+    [
+     "**Claude: web, phone and desktop** (signing in with OAuth)"
+    ]
+   ],
+   [
+    "equal",
+    507,
+    521,
+    495,
+    509
+   ],
+   [
+    "replace",
+    521,
+    523,
+    509,
+    511,
+    [
+     "- **A server Claude can reach.** Claude connects from Anthropic's servers, so the address has to work from the internet, over HTTPS, on the standard port (443). The built-in HTTPS setup gives you that for a server with a domain, and the Tailscale add-on for a home server, where it publishes the coach and nothing else. A server that is only on your home network or tailnet cannot be connected this way; use Claude Desktop with the extension for that one.",
+     "- **Nothing to configure.** The server tells Claude where to sign in, and reads its own address from the request Claude makes, which is right behind Tailscale and Caddy. Behind a proxy that replaces the `Host` header, set `PUBLIC_URL` (see Configuration)."
+    ]
+   ],
+   [
+    "equal",
+    523,
+    534,
+    511,
+    522
+   ],
+   [
+    "replace",
+    534,
+    539,
+    522,
+    523,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    539,
+    547,
+    523,
+    531
+   ],
+   [
+    "replace",
+    547,
+    561,
+    531,
+    532,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    561,
+    569,
+    532,
+    540
+   ],
+   [
+    "replace",
+    569,
+    570,
+    540,
+    541,
+    [
+     "**Reachability:** clients that run on your own machine (Claude Desktop with the"
+    ]
+   ],
+   [
+    "equal",
+    570,
+    591,
+    541,
+    562
+   ],
+   [
+    "replace",
+    591,
+    592,
+    562,
+    563,
+    [
+     "uv."
+    ]
+   ],
+   [
+    "equal",
+    592,
+    608,
+    563,
+    579
+   ],
+   [
+    "replace",
+    608,
+    609,
+    579,
+    580,
+    [
+     "Want to contribute? See CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    609,
+    614,
+    580,
+    585
+   ],
+   [
+    "replace",
+    614,
+    625,
+    585,
+    586,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    625,
+    637,
+    586,
+    598
+   ],
+   [
+    "replace",
+    637,
+    638,
+    598,
+    599,
+    [
+     "3. The Docker workflow builds and publishes `ghcr.io/aderaaij/loopback-training-server:{0.1.0, 0.1}`."
+    ]
+   ],
+   [
+    "equal",
+    638,
+    645,
+    599,
+    606
+   ],
+   [
+    "replace",
+    645,
+    677,
+    606,
+    607,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    677,
+    680,
+    607,
+    610
+   ],
+   [
+    "delete",
+    680,
+    681,
+    610,
+    610
+   ],
+   [
+    "equal",
+    681,
+    682,
+    610,
+    611
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "09eae3d386f1+2": {
+  "fn": "FabianJ-L/omasql",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Omasql icon "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    7,
+    [
+     "CI",
+     "Release",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    12,
+    7,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Omarchy and Hyprland: it follows the Omarchy theme and"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    18,
+    13,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "Omasql: typing a query with autocomplete, fixing a failed statement with AI, and browsing the results"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    23,
+    19,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "latest release:"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    31,
+    24,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "**Update:** run `oma-update`. Every Oma app (Omasql, OmaTask, OmaTokens)"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    51,
+    32,
+    51
+   ],
+   [
+    "replace",
+    51,
+    52,
+    51,
+    52,
+    [
+     "SQLite URI works, so `?immutable=1` opens a"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    59,
+    52,
+    59
+   ],
+   [
+    "replace",
+    59,
+    61,
+    59,
+    61,
+    [
+     " as you type: tables after `FROM`/`JOIN`, columns of the tables in the",
+     " statement, columns after an alias (`o.`), keywords, and functions."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    61,
+    62
+   ],
+   [
+    "replace",
+    62,
+    64,
+    62,
+    64,
+    [
+     " queries run in the background and **Esc** cancels them. Errors put the",
+     " cursor where SQLite found the problem."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    64,
+    65
+   ],
+   [
+    "replace",
+    65,
+    74,
+    65,
+    74,
+    [
+     " **Ctrl+.**) sends it, SQLite's error, and the schema to the coding agent the",
+     " system is set up with (`omarchy default agent`; Claude and Codex answer in",
+     " the background) and puts the corrected statement in its place, selected, for",
+     " you to check and run. Ctrl+Z takes it back. Other agents open in their own",
+     " window with the error. The ▾ beside the button picks another installed",
+     " agent, such as Codex, and Omasql remembers it; `OMASQL_AGENT` forces one",
+     " from the command line. The first time",
+     " for each agent, Omasql asks before sending anything: the statement, the",
+     " error, and the table definitions go out, never the rows."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    74,
+    75
+   ],
+   [
+    "replace",
+    75,
+    77,
+    75,
+    77,
+    [
+     " a filter over tables and columns. Click a table to see its rows, click its",
+     " arrow to open or close it, click a column to insert its name."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    77,
+    78
+   ],
+   [
+    "replace",
+    78,
+    83,
+    78,
+    83,
+    [
+     " sort, drag a column edge to resize, arrows to move. **Ctrl+F** filters the",
+     " rows as you type; Shift+arrows select a block that Ctrl+C copies in a form",
+     " spreadsheets paste. A query shows its first 20,000 rows; when it only",
+     " reads, **Load 20,000 more** fetches the next ones and keeps your sort,",
+     " filter, and column widths."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    83,
+    84
+   ],
+   [
+    "replace",
+    84,
+    85,
+    84,
+    85,
+    [
+     " use the link in the row inspector) to open the row it points to."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    85,
+    86
+   ],
+   [
+    "replace",
+    86,
+    87,
+    86,
+    87,
+    [
+     " under the cursor, as the tree the `sqlite3` shell draws."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    87,
+    88
+   ],
+   [
+    "replace",
+    88,
+    89,
+    88,
+    89,
+    [
+     " blobs as hex."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    89,
+    90
+   ],
+   [
+    "replace",
+    90,
+    91,
+    90,
+    91,
+    [
+     " statements**."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    91,
+    92
+   ],
+   [
+    "replace",
+    92,
+    93,
+    92,
+    93,
+    [
+     " survives restarts."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    95,
+    93,
+    95
+   ],
+   [
+    "replace",
+    95,
+    96,
+    95,
+    96,
+    [
+     " German so far."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    96,
+    97
+   ],
+   [
+    "replace",
+    97,
+    98,
+    97,
+    98,
+    [
+     "Omasql: SQL editor with autocomplete, schema browser, results grid, and row inspector"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    101,
+    98,
+    101
+   ],
+   [
+    "replace",
+    101,
+    127,
+    101,
+    127,
+    [
+     "|Key|Does|",
+     "|---|---|",
+     "|Ctrl+Enter|Run the statement under the cursor, or the selection|",
+     "|Ctrl+Shift+Enter|Run everything in the editor|",
+     "|Ctrl+Shift+E|Show the query plan for the statement under the cursor|",
+     "|Ctrl+.|Let the AI agent fix the statement that failed|",
+     "|Esc|Cancel a running query, close lists|",
+     "|Ctrl+Space|Suggest tables, columns, keywords|",
+     "|Tab|Insert a suggestion (Enter too, once picked with the arrows)|",
+     "|Ctrl+/|Comment or uncomment lines|",
+     "|Tab / Shift+Tab|Indent or outdent lines|",
+     "|Ctrl+Z / Ctrl+Y (or Ctrl+Shift+Z)|Undo, redo; completions, comment toggles and AI fixes undo in one step|",
+     "|Ctrl+H|Query history|",
+     "|Ctrl+K|Filter tables and columns|",
+     "|Ctrl+1 / 2 / 3|Focus tables, editor, results|",
+     "|Arrows, Ctrl+C|Move through results, copy a cell|",
+     "|Shift+Arrows, Shift+Click|Select a block of cells to copy|",
+     "|Ctrl+F|Filter the rows shown|",
+     "|Ctrl+Click, Enter|Follow a foreign key to its row|",
+     "|Ctrl+Shift+C|Copy results as CSV|",
+     "|Ctrl+E|Export results as CSV|",
+     "|Ctrl+R|Reload the schema|",
+     "|Ctrl+O|Open a database|",
+     "|Ctrl+W|Close the database|",
+     "|F1 / ?|Show or hide the shortcuts|",
+     "|Ctrl+Q|Quit|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    147,
+    127,
+    147
+   ],
+   [
+    "replace",
+    147,
+    148,
+    147,
+    148,
+    [
+     "issues. If Omasql is useful to"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    151,
+    148,
+    151
+   ],
+   [
+    "replace",
+    151,
+    153,
+    151,
+    152,
+    [
+     "MIT. See LICENSE and NOTICE."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

@@ -3285,5 +3285,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "88dd034da747": {
+  "identity": {
+   "one_liner": "跨平台 C++ 全栈后端库，覆盖网络、加密、配置、协程等模块",
+   "review": "NexusForce 是一个 C++ 后端开发库，包含 HTTP/2、WebSocket、DNS、SMTP 等网络协议实现，JSON/TOML/YAML 配置解析，以及 AES-256、ChaCha20-Poly1305、SHA-2/BLAKE 系列等加密算法，支持 C++14/17/20 与协程。代码库 36 万余行（测试 10 万+），面向需要多协议、多算法工具集的 C++ 项目开发者与学习者。可通过 vcpkg 与 CMake 构建，CI 覆盖 18 个编译器/架构组合。",
+   "highlights": [
+    "支持 Windows/Linux/macOS/FreeBSD 下 MSVC、Clang、GCC 的 64 位组合，全部为 CI 保障的 Tier 1",
+    "网络、配置、加密组件各自声明遵循 RFC/NIST/ISO 等标准，含 HTTP/2 HPACK、WebSocket permessage-deflate、YAML 1.2 锚点别名等",
+    "提供 ASan/UBSan/TSan CI 矩阵、CodeQL 与 Clang-Tidy 静态分析，SHA-1/MD5 标注安全警告"
+   ],
+   "use_cases": [
+    "需要 HTTP/1.1、HTTP/2、WebSocket、DNS、SMTP 客户端能力的 C++ 后端服务开发",
+    "解析和生成 JSON、TOML、YAML 配置文件以及按 ANSI SQL 生成语句",
+    "对数据进行 AES-256、ChaCha20-Poly1305、SHA-2、BLAKE2/3、bcrypt 等加解密与哈希处理"
+   ]
+  },
+  "sha": "88dd034da747",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "362d6623ddeb": {
+  "identity": {
+   "one_liner": "VS Code 的 SQLite 数据库查看与编辑扩展，支持本地与 Web 双后端。",
+   "review": "SQLite Explorer 是一个 Visual Studio Code 扩展，用于直接打开和编辑 SQLite 数据库文件，支持 .sqlite、.db、.gpkg 等格式。它提供侧边栏模式浏览、表格分页、行内单元格编辑、SQL 查询工作区、CSV/JSON 导入和 BLOB 检查器，采用原生 SQLite 与 sql.js（WASM）双后端，可在 vscode.dev 及 SSH、WSL、容器等远程环境运行。README 明确了若干限制：SQL 工作区仅支持只读 SELECT/CTE，导入文件上限 64 MiB/10 万行，查询结果最多显示 1000 行。",
+   "highlights": [
+    "支持查看、过滤、排序、分页浏览数据库表，并可对单元格、行、列进行编辑操作，所有操作支持撤销/重做",
+    "内置 SQL 查询工作区，支持 schema 补全、位置参数绑定、Explain Query Plan 与会话历史，仅允许只读 SELECT/CTE",
+    "提供 CSV/JSON 导入（单事务、可回滚）与 CSV/JSON/SQL INSERT 导出，大数据量导出采用流式与 keyset 分页"
+   ],
+   "use_cases": [
+    "在 VS Code 中浏览和修改本地 SQLite 数据库文件的内容与结构",
+    "对数据库中的 BLOB（图片、音频、文本、十六进制数据）进行预览、下载与替换",
+    "在 vscode.dev 或 SSH/WSL/容器等远程开发环境中操作 SQLite 数据库"
+   ]
+  },
+  "sha": "362d6623ddeb",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd5a09e96d4c": {
+  "identity": {
+   "one_liner": "基于 pi 的渗透测试/SRC 漏洞挖掘 Agent，确定性收集+LLM 编排+验证复审闭环。",
+   "review": "ck-finder 是一个面向渗透测试与 SRC 漏洞挖掘场景的 Agent 工具，将信息收集（子域枚举、端口扫描、指纹识别、ICP 反查）、资产评分、LLM 驱动的自动挖洞、确定性验证（nuclei/sqlmap 等）与漏洞复审整合为单一流程，并提供 Vue3 Web 指挥台。它基于 pi Agent 运行时开发，采用 MIT 许可证，需要 Node.js ≥22.19、PostgreSQL 16 与 Redis。README 明确声明仅限对已获授权的目标使用，内置 Scope Gate、R1-R6 安全红线与审计日志机制。",
+   "highlights": [
+    "内置 ck-recon 收集引擎：支持 subfinder/OneForAll 双源子域枚举、nmap/masscan 端口扫描、httpx 指纹、FOFA 补充与 ICP 备案反查，以及 webpack/source-map 源码包还原与 LLM 源码审计",
+    "Agent 编排采用 planner 信号驱动派意图、worker 持续循环挖洞，finding 强制包含 poc/raw_request/raw_response/kill_chain/self_check 五项证据",
+    "提供 Reviewer AI 初审与人工裁决闭环、intel 库跨任务复用、report 导出 Markdown 报告、killsweep 通杀分析，以及 Vue3 七 Tab 指挥台与 Docker Compose 一键部署"
+   ],
+   "use_cases": [
+    "对已获明确授权的目标（域名/IP/CIDR）执行信息收集、资产测绘与攻击面地图生成",
+    "在 SRC 漏洞挖掘流程中进行自动化挖洞、漏洞验证与 AI 初审加人工裁决的复审闭环",
+    "通过持久化任务队列、多目标并发与 LLM 端点池实现长时间挂机式批量挖洞任务管理"
+   ]
+  },
+  "sha": "bd5a09e96d4c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ac98c8dd725": {
+  "identity": {
+   "one_liner": "纯 Rust 实现的 Access 式桌面数据库工具，多格式读写，GUI/CLI/MCP 共用一条命令总线。",
+   "review": "DataCraft 是一个以纯 Rust 编写的开源数据库工具，重现 Microsoft Access 的经典工作流（功能区、导航窗格、数据表/设计视图、QBE 查询构建器、窗体与报表画布）。它可读取 Jet3/Jet4 .mdb、ACE .accdb、SQLite 和 CSV，并对 Jet4/ACE 与 SQLite 提供经过验证的写入路径。GUI 每个操作对应命令总线上的一条命令，CLI 与 MCP/JSON-RPC 端点驱动同一套工具。项目处于 pre-1.0 阶段，README 明示可能存在破坏性变更，且为独立的 clean-room 项目，与 Microsoft 无关联。",
+   "highlights": [
+    "读取 Jet3/Jet4 .mdb、ACE .accdb、SQLite、CSV 目录与 Excel 工作簿；写入路径经过验证，兼容矩阵逐项列出已覆盖与不支持的范围",
+    "桌面 shell、CLI（datacraft-cli）与 MCP/JSON-RPC 端点（datacraft-mcp）通过同一条命令总线驱动相同能力，支持人工与 AI 代理操作",
+    "提供宏/VBA 提取与静态分析（不执行）、迁移就绪分析（只读 AnalyzeApp 命令）、报表打印预览导出 PDF、表导出 CSV/JSON、Jet4/ACE Compact 压缩等维护功能"
+   ],
+   "use_cases": [
+    "需要在不安装 Microsoft Access 的系统（macOS/Windows/Linux）上查看和编辑 Access 数据库文件",
+    "需要通过 CLI 或 MCP 端点以脚本化方式让 AI 代理或自动化流程操作数据库",
+    "评估 Access 应用的迁移工作量，读取对象覆盖情况、VBA 转译估算与链接表清单"
+   ]
+  },
+  "sha": "9ac98c8dd725",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be846a747f15": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的 Agent 自动化渗透测试平台，对话式驱动目标验证",
+   "review": "K7so 是一个面向授权安全测试的单用户 Web 平台：输入域名后由大模型 Agent 自主抓取页面、整理接口，按勾选的 64 项能力逐项验证，产出带请求与响应报文的漏洞清单。技术栈为 FastAPI、原生 HTML/CSS/JS 与 SQLite，运行依赖 4 个 Python 包，数据落在本地 data 目录。支持双模型协同、资产解析、批量作业与审计日志；压测、爆破、内网横向等破坏性操作在工具层被拒绝。",
+   "highlights": [
+    "提供 64 项分 7 组的测试能力台账与 25 个内置工具，破坏性命令在工具层拦截",
+    "支持左右两栏双模型协同：独立会话、共享工作目录、talk_to_peer 只同步进展不下指令",
+    "接入 15 个大模型连接器与 6 家测绘、Nmap/Nuclei/HTTPX 本地检测，密钥用 Fernet 加密存储"
+   ],
+   "use_cases": [
+    "对拥有或已获书面授权的域名执行自动化漏洞验证并生成带报文的清单",
+    "xlsx/docx/pdf 等文件批量解析资产，结合子域枚举与测绘连接器做资产监管",
+    "通过批量流水线（测绘→存活→端口→模板检测→AI 研判）进行无需对话的例行检查"
+   ]
+  },
+  "sha": "be846a747f15",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

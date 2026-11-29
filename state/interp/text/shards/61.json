@@ -3385,5 +3385,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1eba62130ba0": {
+  "identity": {
+   "one_liner": "Aho-Corasick 多模式串匹配库，提供 .NET 类库与 SQL Server CLR 函数。",
+   "review": "该项目实现 Aho-Corasick 多字符串匹配算法，面向 .NET（netstandard2.0/net40）开发者与 SQL Server 用户。支持动态添加关键词、自定义字符比较器（含大小写不敏感），并提供 SQL CLR 函数：词表以 XML 传入，可用静态对象句柄复用已构建的 trie，含表值函数返回匹配位置及词边界匹配；SQL Server 2017+ 需通过 sp_add_trusted_assembly 信任程序集。",
+   "highlights": [
+    "支持 .NET（netstandard2.0 与 net40）和 SQL Server（SQL CLR）两种运行环境",
+    "可在实例创建后添加关键词，并提供 IEqualityComparer<char> 自定义字符比较及大小写不敏感匹配",
+    "SQL CLR 提供 trie 静态对象句柄管理（创建/列出/删除）与返回匹配位置及词边界匹配的表值函数"
+   ],
+   "use_cases": [
+    "在 .NET 应用中对文本同时搜索多个关键词并获取匹配位置",
+    "在 SQL Server 查询中对列值执行多词表子串匹配",
+    "需要整词（词边界）匹配的多关键词文本筛选场景"
+   ]
+  },
+  "sha": "1eba62130ba0",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6ea4862ec23": {
+  "identity": {
+   "one_liner": "基于数据驱动流程引擎的企业内部请求运营门户",
+   "review": "Corelens 是一个面向企业的开源内部请求运营门户，集中处理报修、软件申请、证明开具、采购提案等工单。其核心机制是流程即数据：状态、步骤、角色与约束存于数据表中，改流程不改代码；事件日志采用只追加模式，支持流程挖掘定位瓶颈。底层为仅含 API 的 /core/v1 核心平台，供其他应用复用。运行需 Git 与 Docker Compose v2，通过 docker compose 一键部署演示集群。",
+   "highlights": [
+    "流程定义以数据存储，修改流程无需修改代码",
+    "每次状态转换写入只追加事件日志，可重建实际运行流程并识别瓶颈",
+    "可选本地大语言模型提供分类/优先级/部门建议，由人工确认后生效"
+   ],
+   "use_cases": [
+    "企业内部工单集中受理：报修、软件申请、证明开具、采购提案",
+    "需要按工作时间日历计算期限并自动升级超期工单的场景",
+    "其他应用通过 API 网关复用流程引擎与工单能力"
+   ]
+  },
+  "sha": "b6ea4862ec23",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1efdb26c2c6c": {
+  "identity": {
+   "one_liner": "供多个 AI 工具共享的开源数据库，以 append-only 日志记录状态时间线。",
+   "review": "saveslot 是一个供多个 AI Agent 共享的开源数据库：Agent 通过 MCP 将用户语句转为结构化写入，saveslot 负责确定性校验与记录，核心路径不调用模型。每个值附带来源与历史，全部状态由一条 append-only 日志派生。支持本地与服务器模式，通过 npm 全局安装，需 Node 24 或 26 特定版本，暂不支持 musl（如 Alpine）环境。当前版本 0.2，接口可能在 1.0 前变动。",
+   "highlights": [
+    "以 append-only 日志为唯一状态来源，导出即日志，可在任意后端重放得到相同状态",
+    "通过 MCP 连接 Claude Code、Codex、Cursor、Claude Desktop、VS Code 等宿主，提供本地与远程服务器模式",
+    "每个值携带来源与历史，核心路径确定性执行、不调用模型"
+   ],
+   "use_cases": [
+    "让多个 Agent 共享个人数据：向一个 Agent 告知的事实可被其他 Agent 查询",
+    "需要保留数据变更历史与证据来源的个人记录",
+    "通过脚本或 HTTP 连接器以确定性方式读写共享状态"
+   ]
+  },
+  "sha": "1efdb26c2c6c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3eb086a4be6e": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL、MySQL、SQLite 的任务队列并发问题实验课程配套练习库",
+   "review": "该仓库是 Edorax 课程《Database Challenges: Races, Locks and Transactions》的配套练习，通过故意破坏一个任务队列的三条规则（只认领一次、状态按序流转、崩溃后可恢复），再用事务、唯一索引、FOR UPDATE、SKIP LOCKED、advisory lock 等数据库工具修复。每个脚本在所有运行中的数据库上执行相同步骤，把结果写入 results.md 并生成 chart.svg。适合想在实际数据库上练习并发与锁行为的学习者，需 Node.js 22.13+ 和 Docker（无 Docker 时仅运行 SQLite 部分）。",
+   "highlights": [
+    "包含 4 个挑战（第 5 个待完成），覆盖重复认领、崩溃恢复、锁等待、advisory lock 与租约场景",
+    "脚本在 PostgreSQL 17、MySQL 8.4、SQLite 上运行相同步骤，并生成 results.md 与 chart.svg",
+    "仅依赖 pg 和 mysql2 两个包，SQLite 由 Node.js 内置的 node:sqlite 提供"
+   ],
+   "use_cases": [
+    "学习并发场景下任务队列的破坏与修复过程",
+    "在真实数据库上练习事务、锁与恢复机制",
+    "无 Docker 环境时仅用 SQLite 运行全部脚本与测试"
+   ]
+  },
+  "sha": "3eb086a4be6e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

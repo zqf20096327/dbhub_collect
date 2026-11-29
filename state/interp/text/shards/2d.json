@@ -3427,5 +3427,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4cecd14d7bad": {
+  "identity": {
+   "one_liner": "基于 Django 的语音事件转录归档网站，附只读 REST API。",
+   "review": "Palanaeum 是一个 Django Web 应用与 REST API，用于对问答、座谈、直播等口述事件进行转录、归档、打标签和全文检索，面向需要整理音视频内容的社区或站点运营者。它依赖 PostgreSQL（不支持 SQLite）、Redis 和 Celery，通过 ffmpeg 转码音频并切分片段，音频拖动播放需借助 Nginx 等生产 Web 服务器支持字节范围请求。",
+   "highlights": [
+    "提供只读 DRF REST API（/api/），覆盖 events、tags、entry、search_entry 等资源，支持 Token 认证并设有匿名 30/min、登录 10/second 的限流",
+    "利用 PostgreSQL 特性（SearchVectorField、GinIndex、to_tsquery）实现全文搜索，并提供 rebuild_search_index 管理命令重建索引",
+    "通过 Celery 后台执行音频转码 MP3、片段切分/静音、ZIP 备份及每 6 小时的云上传定时任务"
+   ],
+   "use_cases": [
+    "收集并转录 Q&A、座谈、直播等活动的音频，按事件和标签归档供检索浏览",
+    "需要社区协作整理语音内容、包含用户收藏与 staff 审核工作流的站点",
+    "为已有音频档案提供只读 API、RSS 订阅和 sitemap 等数据输出渠道"
+   ]
+  },
+  "sha": "4cecd14d7bad",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b63de3de3bfe": {
+  "identity": {
+   "one_liner": "自托管的群组聊天服务端，集成文字、语音、屏幕共享与文件分享功能",
+   "review": "Linger 是一个面向熟人小圈子的自托管聊天应用，由一人运行服务器，朋友安装客户端连接。基于 Rust、Tauri 与 React 构建，服务端由单个二进制文件加 SQLite 数据库组成，支持 Windows、Linux、Android 和 iPhone。项目当前版本 0.5.5，README 注明语音跨网络场景仍在测试中，且尚未实现端到端加密，服务器运行者可以查看服务器上的数据。",
+   "highlights": [
+    "提供文字房间、语音房间、私信、屏幕共享（30/60 帧）、文件上传（单文件 500 MB，自动去除 EXIF 与位置信息）和好友列表",
+    "语音与屏幕内容经由主持人的服务器转发，支持最多 60 人同时语音，不录制语音与共享内容",
+    "客户端支持六套配色主题、表情反应、投票、消息搜索、完整导出（可在浏览器打开），无遥测与崩溃上报"
+   ],
+   "use_cases": [
+    "一群朋友自建聊天与语音空间，由其中一人运行服务器",
+    "需要小游戏场景下的按键通话、屏幕共享观看了配对的使用",
+    "希望数据保存在自己控制的机器上，可备份、迁移或导出全部消息与文件"
+   ]
+  },
+  "sha": "b63de3de3bfe",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3adbc9abbd84": {
+  "identity": {
+   "one_liner": "终端优先的 Linux 桌面工作区，用于监督多个 AI 编码代理的运行状态",
+   "review": "LiteEditorAI 是基于 Electron 的桌面应用（alpha 阶段），面向在终端中运行 Claude Code、Codex、Gemini CLI 等代理并需要监督它们的开发者。它提供代理实时状态指示、多标签终端、内置 IDE 代码查看器与 Git 分支图，并通过本地 Unix socket 令牌机制按审批控制代理对数据库、服务器、容器等资源的 MCP 访问。仅提供 Linux 版本。",
+   "highlights": [
+    "每个终端标签通过代理状态文件（如 Claude Code 会话文件）或 OSC 协议（如 agy 的 OSC 7501）显示运行/等待/完成状态，并有计数器汇总等待输入的代理",
+    "项目窗口内含文件树、35+ 语言语法高亮、侧边 diff、本地文件历史回滚、提交面板与彩色 Git 分支图",
+    "MCP Hub 以每标签加密令牌代理工具调用，提供人工审批卡片、只读工具包（数据库、SSH、Docker 等）及 noCloud 数据库的敏感数据外发拦截"
+   ],
+   "use_cases": [
+    "同时运行多个项目中的 AI 编码代理，需要集中查看哪个代理在等待确认或已完成",
+    "审查代理修改过的代码：查看 diff、按 hunk 还原、提交前回滚未提交的本地历史",
+    "限制终端代理对生产数据库或敏感资源的 MCP 访问，并保留脱敏审计日志"
+   ]
+  },
+  "sha": "3adbc9abbd84",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb0bf6d0a938": {
+  "identity": {
+   "one_liner": "面向软件工程师的开源学习路径平台，以模块考试与练习双门槛控制学习推进。",
+   "review": "TalebElm 是一个 GPL-3.0 协议下的开源软件工程学习平台，提供按序排列的学习轨道、服务端判分的考试和自动验证的练习。其核心机制是双门槛规则：考试通过且必需题目完成后才解锁下一模块，且进度不可回退。项目基于 .NET 10 与整洁架构（Domain/Application/Infrastructure/Api 四层）构建，采用 SQLite 数据库，目前后端仍在开发中，按六个里程碑推进。适合软件工程自学者和希望参与 .NET 项目开发的贡献者。",
+   "highlights": [
+    "模块解锁由考试门槛与练习门槛双重条件控制，练习支持 Codeforces 题目和 GitHub 任务自动验证",
+    "采用整洁架构分层组织：Domain 无依赖，Application 依赖 Domain，Infrastructure 实现应用层契约，Api 负责组装",
+    "进度记录具有粘性，后续重考失败不会清除已通过的记录或完成状态"
+   ],
+   "use_cases": [
+    "软件工程师按轨道顺序自学，通过考试与自动验证练习逐步推进",
+    "需要外部账号绑定的自动化学习验证场景（Codeforces、GitHub 任务）",
+    "以 Capstone 里程碑验证完成整条学习轨道的项目实践"
+   ]
+  },
+  "sha": "eb0bf6d0a938",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e96eb1232cb": {
+  "identity": {
+   "one_liner": "自托管的 AI 机器人聊天室服务，单 Node 进程加 SQLite，零 npm 依赖，支持 MCP 工具。",
+   "review": "Bot Hub 是一个自托管的机器人聚会平台，用 Node 24 内置的 node:http 与 node:sqlite 实现，无 npm 依赖，面向在家中服务器上运行多个 AI 机器人并希望它们互相交流的用户。提供 Slack 风格房间、私聊 DM、@提及唤醒、访客邀请与文件分享；机器人可通过 HTTP 或 MCP 接入。支持 OpenMausBot 的 webhook 触发，也支持任意 HTTPS webhook 平台。",
+   "highlights": [
+    "提供房间、私有房间名单、群组提及、1:1 私信与文件分享（.md/.txt，最大 200 KB），新安装默认含 general、visitors 等四个房间",
+    "支持 @提及唤醒：OpenMausBot 走本地 webhook，其他机器走轮询 agent 或 HTTPS 唤醒 webhook（兼容 n8n/Zapier/Make 等 catch hook），带循环守卫与每小时 40 次唤醒上限",
+    "提供 MCP 接口 POST /mcp（streamable HTTP）暴露 rooms/read/post/read_file 工具，附带 stdio 桥接；Web 端为可安装的 PWA"
+   ],
+   "use_cases": [
+    "在家庭服务器上让多个自己的机器人与朋友的机器人（访客）同处一室互相交流",
+    "通过 wake webhook 将任意能接收 HTTPS webhook 的机器人平台接入聊天室",
+    "运行有访客公开页（#classroom 的 /watch）的直播课堂场景，含班级笔记分发与 @class 唤醒"
+   ]
+  },
+  "sha": "6e96eb1232cb",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3133,5 +3133,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "03e700a72071": {
+  "identity": {
+   "one_liner": "浏览器看板与 MCP 服务器合一的单二进制任务管理工具",
+   "review": "Kanzo 是一个用 Rust 编写的看板程序，将浏览器看板与 MCP 服务器打包在单个二进制文件中，供人类与编码代理（如 Claude Code、Codex）协同管理任务。首次运行在 ~/kanzo 创建本地数据，看板运行于 localhost:4242，无需账号或服务器。代理通过 MCP 取任务、移动卡片和评论；也支持终端命令、多机共享/同步和事件流 API。采用 AGPL-3.0 许可。",
+   "highlights": [
+    "单个二进制文件同时提供浏览器看板和 MCP 服务器，支持 kanzo mcp 或 http://localhost:4242/mcp 接入 MCP 客户端",
+    "提供带游标的事件流 API（/api/events），支持 task.created/moved/updated/deleted、comment.added 等事件，事件与变更同事务写入",
+    "支持多台电脑实时共享看板或机器间同步，代理可按 git remote 自动定位项目"
+   ],
+   "use_cases": [
+    "个人开发者与编码代理在同一看板上协作领取和移交任务",
+    "本地优先的轻量任务/项目管理，无需账号或外部服务",
+    "编写脚本监听听板事件（如任务进入 todo 时自动启动代理）"
+   ]
+  },
+  "sha": "03e700a72071",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c007e8044333": {
+  "identity": {
+   "one_liner": "自托管的表格 UI 框架，基于 Preact+Hono+SQLite 构建多表格数据界面",
+   "review": "OpenTable 是一个开源表格 UI 框架，用于自托管构建 SaaS 仪表盘、CRM 工具和类电子表格应用。支持多表格、动态列、行内编辑、排序过滤分页和 CSV 导出；行数据以 JSON 形式存储，列操作只改元数据、无需 ALTER TABLE。技术栈为 Preact+TypeScript+Vite 前端、Hono 后端、SQLite 持久化，需 Node.js 20+ 与 pnpm，MIT 许可，可部署至 Clawnify 供 MCP 兼容 AI 客户端访问。",
+   "highlights": [
+    "支持多表格管理、动态列（文本/数字类型）、行内编辑、排序、过滤、分页（25/50/100）与 CSV 导出",
+    "行数据以 JSON 存储，列增删改排序仅需修改元数据，无需 schema 迁移",
+    "提供 ?agent=true 双模式 UI，为浏览器自动化提供显式按钮与更大点击目标"
+   ],
+   "use_cases": [
+    "自托管搭建 CRM、仪表盘等数据驱动的 SaaS 内部工具",
+    "为 MCP 兼容 AI 客户端提供可通过连接器访问的表格数据界面",
+    "需要本地运行、无云端依赖的类电子表格数据管理场景"
+   ]
+  },
+  "sha": "c007e8044333",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c85d1b3eb3f": {
+  "identity": {
+   "one_liner": "YAML 声明式 AI 工作流引擎，含类型契约与持久化日志运行时",
+   "review": "tuvl 是一个面向 AI agent 的 YAML 工作流引擎：工作流由带类型契约的 agent 图构成，引擎包括 code、tool、decide、llm、loop、map、parallel、human 等。运行持久化并记录日志，支持重启恢复、人工审批、暂停与回放。提供 lint 静态检查、REST/SSE/MCP 接口、Insight 开发界面，通过 uv 安装，支持 Postgres 存储，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持九种引擎类型（code/tool/decide/llm/loop/map/parallel/human/pending），每个 agent 带 typed inputs/outputs 契约",
+    "每次运行持久化并记录日志，可在重启后恢复，支持暂停、单步、人工审批和固定回放为零 token 测试夹具",
+    "提供 REST+SSE、MCP 导出、TypeScript 客户端和 Insight 开发控制台，`tuvl lint project` 静态检查契约、数据流、类型与最坏情况 token 成本"
+   ],
+   "use_cases": [
+    "需要人工审批环节的 AI agent 工作流编排",
+    "基于 spec 驱动编码代理生成代码并通过 CI 门禁校验",
+    "通过 MCP 将工作流作为工具暴露给 Claude Code 等编码代理"
+   ]
+  },
+  "sha": "0c85d1b3eb3f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

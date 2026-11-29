@@ -3223,5 +3223,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5d0bf05041dd": {
+  "identity": {
+   "one_liner": "本地运行的 TypeScript AI 代理，将消息与定时事件转为任务",
+   "review": "LofiBot 是一个本地优先的 TypeScript AI 代理，把消息和定时事件转化为任务执行。其 Router 负责回复，Workers 在独立会话中运行任务，任务状态由 SQLite 持久化。需 Node.js 22+、pnpm 及 OpenAI 兼容模型，通过 pnpm 安装运行，支持 Feishu、iMessage、GitHub、A2A 等入口，另有 Rune 桌面客户端连接同一运行时。项目采用 MIT 许可证。",
+   "highlights": [
+    "Router 统一管理回复，Workers 在独立会话中执行任务，任务状态通过 SQLite 在重启后保留",
+    "支持 CLI、Feishu、iMessage、GitHub、A2A 等消息来源，与定时触发共享同一入口路径",
+    "提供跨会话的笔记复用与自动整理，可通过 pnpm lofibot memory 检查索引或读取历史快照"
+   ],
+   "use_cases": [
+    "需要本地运行、结合消息渠道与定时任务的 AI 代理场景",
+    "通过 Feishu 或 iMessage 等渠道接入个人助手的场景",
+    "需要任务状态跨重启持久化的后台自动化场景"
+   ]
+  },
+  "sha": "5d0bf05041dd",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac136332ee27": {
+  "identity": {
+   "one_liner": "为编码 Agent 提供数据探索、建模与语义层维护能力，以 exmergo-dex-core 引擎执行",
+   "review": "Dex 是由 Exmergo 开发的 Agent Skills 工具，让 Claude Code、Codex 等可加载 Agent Skills 的编码 Agent 连接数据库与数仓，执行探索（表画像、连接验证、ER 图）、转换（生成 dbt 模型、测试、指标）与维护（检测 schema 漂移）三类任务。源数据保持只读，构建在 dev 目标上运行，变更以 diff 形式供人工审查。依赖 uv，不适用于 claude.ai 网页端。",
+   "highlights": [
+    "通过 Snowflake、BigQuery、Databricks、Redshift、Postgres、DuckDB、ClickHouse、Trino 连接器连接数据源，每次扫描先估算费用、经确认后由服务端封顶，并在本地台账记录支出",
+    "查询防火墙阻止个人数据值进入 Agent 上下文（如拒绝返回 customers.email 但允许聚合统计），凭据不进入 Agent 上下文",
+    "以审查计划形式生成 dbt 模型、测试、文档与指标，维护模式基于快照对比检测 schema、数据量、粒度与指标定义的漂移并给出修改建议"
+   ],
+   "use_cases": [
+    "让 Agent 在数千张表中定位相关表、生成列画像与 Mermaid ER 图并验证连接关系",
+    "由 Agent 以可审查计划的方式构建 dbt 项目和语义层（dbt、Cube、Snowflake Semantic Views 等）并在 dev 目标上构建验证",
+    "数据源变更后对比快照，评估模型与指标受影响范围并审查建议修改"
+   ]
+  },
+  "sha": "ac136332ee27",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "96b2706372d6": {
+  "identity": {
+   "one_liner": "node.js 的 SQLite 绑定，基于 SQLite3MultipleCiphers，仅异步查询并支持加密",
+   "review": "esqlite 是 node.js 的 SQLite3MultipleCiphers 绑定，当前 SQLite 版本为 3.54.1，通过 npm 安装，要求 node.js v16.20.2 以上及 node-gyp 构建环境。它采用同步开库、异步查询（按连接队列在线程池执行）的设计，列值仅支持字符串、null 和 Buffer，仅使用 UTF-8 API；加密数据库仅支持 ChaCha20-Poly1305 密码。适合希望在 node.js 中以异步方式读写（含加密的）SQLite 数据库的开发者。",
+   "highlights": [
+    "仅提供异步查询 API，按连接维护查询队列，在线程池中执行以避免阻塞主线程",
+    "内置加密支持（SQLite3MultipleCiphers），加密库仅使用 ChaCha20-Poly1305，提供 kdf_iter/key/rekey 等 PRAGMA",
+    "支持参数绑定、行流式读取、authorizer 访问控制回调，以及内存数据库、只读、共享缓存等多种打开标志"
+   ],
+   "use_cases": [
+    "在 node.js 应用中读写本地 SQLite 数据库文件",
+    "需要加密 SQLite 数据库文件的场景（ChaCha20-Poly1305 密码）",
+    "需要通过 authorizer 回调控制 SQL 动作权限、或流式处理大量查询结果的场景"
+   ]
+  },
+  "sha": "96b2706372d6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0fa11db8c9f8": {
+  "identity": {
+   "one_liner": "Trickster Online 韩国 2014 客户端的本地服务器模拟器",
+   "review": "tPoseidon 用于在本机运行 Trickster Online 韩国 2014 版客户端所需的服务器（登录、频道、master、系统、游戏），面向想自行架服的玩家。它从用户自备的客户端读取游戏数据，账户与角色存于 PostgreSQL 14+，通过 tposeidon 命令行完成配置、启动与登录，支持 Windows 10/11 与 Linux x64，并提供独立启动器供他人连接。项目处于 beta 阶段，存在未完成系统与缺陷，beta 许可证禁止发布修改版。",
+   "highlights": [
+    "在本机运行登录、频道、master、系统、游戏全部服务器进程，游戏数据从用户自备的 KR 2014 客户端文件夹读取，不另行下载",
+    "账户与角色数据存于 PostgreSQL 14 或更新版本（可自行安装或以 Docker 运行），提供 tposeidon 命令行与控制面板用于安装配置、启动服务、管理账户与角色栏位（1-8 个，默认还原原版 3 个）",
+    "提供独立启动器（tposeidon-launcher），支持通过服务器 web 端口（默认 9990）验证登录、检查并下载客户端更新文件，设置保存在用户数据目录的 launcher.json 且不存储密码"
+   ],
+   "use_cases": [
+    "个人或小型社区在自己机器上架设 Trickster Online KR 2014 客户端可用的游戏服务器，供自己或局域网/互联网上的朋友游玩",
+    "希望保持原版 1x 倍率、原版界面与流程，并可调整每账户角色栏位（1-8）等设置的私服维护者",
+    "Linux x64 服务器环境下运行服务端（客户端需配合 Wine），并通过控制面板或命令行管理服务器状态与账户"
+   ]
+  },
+  "sha": "0fa11db8c9f8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d086d1be61d8": {
+  "identity": {
+   "one_liner": "自托管音乐后端：检索 YouTube Music/Spotify，串流并下载到 Navidrome",
+   "review": "tapedeck 是一个自托管音乐后端，基于 Python 3.11+ 与 uv，供已有 Navidrome/Subsonic 用户的个人服务器使用。它检索 YouTube Music、解析 Spotify 公开链接，通过 yt-dlp 代理音频流并下载带标签和封面的 AAC .m4a 到音乐库，提供 Web UI、HTTP API 和 MCP 端点（默认端口 4540），无需 Google/Spotify 账号或 API 密钥。依赖 yt-dlp 且需保持更新，YouTube 音频在某些网络可能被拒绝。",
+   "highlights": [
+    "支持搜索 YouTube Music 歌曲/专辑/艺人，并匹配导入 Spotify 公开播放列表、专辑或单曲链接",
+    "通过服务器代理音频流（支持 Range 请求），下载带标签与封面的 .m4a 且不重新编码，可按任务撤销下载",
+    "提供 Web UI、HTTP/1.1 JSON API、MCP server（含代理隐私过滤）和多用户账号，数据存于单个 SQLite 文件"
+   ],
+   "use_cases": [
+    "家庭自托管 Navidrome/Subsonic 音乐库的检索、串流与下载补充",
+    "为个人客户端应用对接 JSON HTTP API 或让 AI 代理经 MCP 搜索、播放与排队下载",
+    "多成员家庭共享一个下载库、各自拥有历史/喜欢/推荐流的场景"
+   ]
+  },
+  "sha": "d086d1be61d8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fae6be942e9e": {
+  "identity": {
+   "one_liner": "本地运行的 PowerDesigner PDM 数据字典工作台，支持搜索、字典维护与 DDL 导出。",
+   "review": "CodeBear 是一个 MIT 许可的桌面应用，将 PowerDesigner PDM 文件导入本地工作区，供数据库设计师、后端工程师和数据治理团队长期查阅与维护。它启动本地服务并在浏览器打开工作界面，支持表/字段搜索、业务字典绑定、外键关系查看及针对 MySQL、Oracle、达梦等数据库的 DDL 生成。macOS 版仅支持 Apple Silicon 且未经公证，首次启动需手动放行。",
+   "highlights": [
+    "按项目组织 PDM 文件，支持表与字段元数据搜索、多表标签页对比，可导出 Excel、CSV、JSON、Markdown 格式的表结构",
+    "解析 PDM 外键并支持手动补充关系，以列表或图形视图浏览上下游表；为 MySQL、Oracle、达梦、TDSQL MySQL、Apache Ignite 生成 DDL",
+    "本地运行并仅监听回环接口，编辑操作先自动备份，提供回收站与 .cbbak 备份迁移；可选接入自有 DeepSeek API Key 的 AI 助手"
+   ],
+   "use_cases": [
+    "在大型或继承的 PDM 模型中查找表、字段、描述与注释",
+    "将业务字典绑定到字段，维护状态码等枚举取值并追踪使用位置",
+    "为 MySQL、Oracle、达梦等目标数据库生成建表脚本"
+   ]
+  },
+  "sha": "fae6be942e9e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

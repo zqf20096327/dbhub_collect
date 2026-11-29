@@ -3422,5 +3422,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3ea2042dc8de": {
+  "identity": {
+   "one_liner": "面向 .NET 11 的加密嵌入式数据库，内置 gRPC 服务器、向量检索与 GraphRAG。",
+   "review": "SharpCoreDB 是一个面向 .NET 11 的数据库项目，以嵌入式引擎与 gRPC 服务器两种模式运行，数据经 AES-256-GCM 加密存储在单文件中，SQL 方言沿用 SQLite 语法，并提供向量检索、图算法与分析功能。它面向需要嵌入式存储或网络数据库的 .NET 团队。项目要求 .NET 11 SDK 构建，README 中的基准数据均来自项目自身测试，且部分 UPDATE/DELETE 数值低于 SQLite 参考值。",
+   "highlights": [
+    "提供嵌入式引擎与 gRPC（HTTP/2 + HTTP/3）服务器两种部署模式，使用 AES-256-GCM 加密单文件存储",
+    "内置向量检索、GraphRAG/图算法与分析功能，SIMD 实现基于 System.Runtime.Intrinsics（AVX-512→AVX2→SSE2→标量）",
+    "支持 win-x64、win-arm64、linux-x64、linux-arm64、osx-x64、osx-arm64 六个运行时，提供 EF Core 与 linq2db 提供程序"
+   ],
+   "use_cases": [
+    "在 .NET 应用中嵌入需要加密存储与 ACID 保障的本地数据库",
+    "通过 gRPC 将同一引擎以安全网络数据库方式对外提供，配合 TLS/JWT/mTLS/RBAC",
+    "需要向量检索或 GraphRAG/图算法能力的 .NET 数据分析场景"
+   ]
+  },
+  "sha": "3ea2042dc8de",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8e9d567c7d0": {
+  "identity": {
+   "one_liner": "基于纯 Markdown 与 node:sqlite 的零推理式 AI 代理记忆检索引擎",
+   "review": "HebbMesh 是一个运行于 Node.js（≥22.5）的记忆引擎，将记忆以普通 Markdown 文件组织，写入时通过 | sem: 后缀标注同义词，检索时在 node:sqlite（WAL 模式）上执行，README 称单查询 CPU 耗时低于 6 毫秒，不调用嵌入模型或外部 LLM。内置 lessons/graph/milestones/profile/private_vault 等可选文件结构，并提供 3D 可视化与 bridge 命令。适合为 Claude Code、Cursor 等代理工作流挂载本地记忆的 Node.js 开发者；README 中的性能数字来自自述基准（LoCoMo-10 等），使用前可自行复现。",
+   "highlights": [
+    "依赖 Node.js 内置 node:sqlite，无 npm 依赖、无 Docker、无 API Key，克隆后即可通过 CLI 运行",
+    "记忆存为带结构化前缀（A-xx、G-xx、PRIV-xx 等）的纯 Markdown 文件，private_vault.md 由隐私防火墙 F-01 隔离",
+    "提供 CLI spark/bridge 命令、三行 Node.js 调用接口（activateNetwork）以及 Claude Code/Cursor/Antigravity 的 hook 集成示例"
+   ],
+   "use_cases": [
+    "为 LLM 代理（Claude Code、Cursor、OpenCode 等）提供本地会话记忆检索",
+    "在不部署向量数据库或嵌入模型的环境中实现语义关联的笔记/规则召回",
+    "需要将部分记忆条目隔离（隐私防火墙）的知识库场景"
+   ]
+  },
+  "sha": "e8e9d567c7d0",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a30327fdec9e": {
+  "identity": {
+   "one_liner": "基于本地 SQLite WAL 的 MCP 记忆服务器，提供跨模型会话交接",
+   "review": "该仓库是一个独立 MCP 服务器，从 Nexus 架构中提取 IntelligenceStore、MemoryRuntime 与 SessionHandoffManager 组件，实现本地持久化记忆与跨模型会话交接。数据存储于 ~/.nexus/nexus-memory.db（SQLite WAL 模式），支持 GLOBAL/PROJECT/SESSION/TASK 四级作用域隔离，持久化前用 redactSensitiveTokens 引擎清洗 API 密钥等敏感信息。通过 stdio 方式接入 Claude Desktop、Cursor 等客户端，安装使用 pnpm 构建后配置 node 命令即可。",
+   "highlights": [
+    "提供 nexus_memory_set/get/search/list/consolidate 等记忆工具，含写入回执（created/updated/unchanged、redacted）与去重归档",
+    "nexus_session_handoff 将会话打包为 <800 token 摘要并生成 8 字符句柄，nexus_session_resume 可凭句柄恢复上下文",
+    "内置敏感信息脱敏引擎，支持 sk- 密钥、GitHub PAT、数据库凭据、私钥等模式；附带 12 项测试"
+   ],
+   "use_cases": [
+    "在不同 MCP 客户端（如 Claude Desktop 与 Cursor）之间交接开发会话上下文",
+    "为 AI 编程助手维护带项目隔离的本地持久记忆",
+    "需要在持久化前自动清除 API 密钥等敏感信息的本地记忆管理"
+   ]
+  },
+  "sha": "a30327fdec9e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

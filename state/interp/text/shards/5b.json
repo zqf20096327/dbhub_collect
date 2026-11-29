@@ -3087,5 +3087,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4f3d94ff1d21": {
+  "identity": {
+   "one_liner": "基于对象存储构建的LSM树嵌入式存储引擎",
+   "review": "SlateDB 是一个用 Rust 编写的嵌入式存储引擎，以日志结构合并树（LSM-tree）实现，将数据写入对象存储（S3、GCS、ABS 等），而非本地磁盘。写入先更新内存中的 WAL 与 MemTable，MemTable 按可配置间隔批量刷为 SST 以降低 PUT 成本；读取依托块缓存、布隆过滤器、压缩与本地磁盘缓存。适用于希望在应用中嵌入以对象存储为持久层的键值存储的 Rust 开发者。需注意对象存储的延迟与 API 成本高于本地磁盘，且项目目前不保证 API 编译期兼容性。",
+   "highlights": [
+    "提供 get/put/delete 基础 API、范围查询与事务能力，写入支持 await_durable 与 flush 控制持久性",
+    "使用 object_store crate，支持实现 ObjectStore trait 的任意对象存储",
+    "包含块缓存、磁盘缓存、压缩、布隆过滤器、Compaction、合并操作符、CDC、数据库克隆与拆分合并等功能"
+   ],
+   "use_cases": [
+    "需要以 S3 等对象存储为持久层、追求高持久性与无限容量的嵌入式键值存储场景",
+    "利用对象存储特性实现数据易于复制的应用架构",
+    "在 Rust 项目中通过 Cargo 依赖引入，并使用官方 Go/Java/Node.js/Python 等绑定的多语言集成场景"
+   ]
+  },
+  "sha": "4f3d94ff1d21",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f5c022fcf494": {
+  "identity": {
+   "one_liner": "单 Go 二进制的可自托管分布式在线监测系统，支持多种探测类型与告警升级",
+   "review": "SolidPing 是一个可自托管的分布式在线（uptime）监测系统，用 Go 编写为单二进制，支持 Docker、Homebrew、Kubernetes Helm 等多种部署方式，默认使用 SQLite，生产环境可切换 PostgreSQL（首次启动自动迁移）。面向需要监控服务可用性的运维/DevOps 场景，提供多区域 worker、私有 agent、状态页、事件与值班升级等机制；数据持久化在 /data 卷，初始管理员密码仅首次启动打印一次，须在首次登录时修改。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持 40 余种检查类型，覆盖 HTTP/TCP/UDP/ICMP/DNS、数据库连接、消息队列、Kubernetes/Docker 资源及心跳、无头浏览器等被动与脚本化探测",
+    "支持多区域 worker 与私有 agent 的分布式部署，附带状态页、事件管理与 on-call 升级功能",
+    "提供多种安装方式：Docker、二进制（Linux/macOS/Windows）、Homebrew、winget、Scoop、Helm chart 及多家云平台部署指南"
+   ],
+   "use_cases": [
+    "对网站、API、数据库、消息队列等多类服务做定期可用性探测与响应时间记录",
+    "需要自托管状态页、事件记录与值班升级流程的团队运维场景",
+    "用心跳检查监控 cron 任务或 CI 任务是否按时执行"
+   ]
+  },
+  "sha": "f5c022fcf494",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa23e0e9a20e": {
+  "identity": {
+   "one_liner": "面向智能体的记忆运行时，FastAPI 服务经 MCP/REST 接入六种持久化后端",
+   "review": "MNEMOS 是为 AI 智能体提供持久记忆的 FastAPI 运行时，核心为 mnemos-core 加可选命名空间子系统。它通过 MCP stdio/HTTP、OpenAI 兼容网关和 /v1/* REST 暴露记忆读写与检索，持久化层按 DSN 在 SQLite、PostgreSQL、Oracle、Db2、MySQL、MariaDB 间切换并自动建表。需注意其 pip 子系统包尚未发布到 PyPI，目前需从源码安装；权威源码托管在 GitLab。",
+   "highlights": [
+    "实现六种持久化后端（SQLite+sqlite-vec、PostgreSQL+pgvector、Oracle 26ai、IBM Db2、MySQL、MariaDB），运行时按 DSN 选择并幂等自建 schema",
+    "提供 MCP stdio 与 HTTP/SSE 传输及 OpenAI 兼容网关，暴露 search_memories、create_memory、kg_search 等 MCP 工具",
+    "包含 GRAEAE 推理总线、PANTHEON LLM 门面、GDPR 删除 worker、MIF/MPF 导入导出与 STYX 加密备份等模块"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor 等 MCP 兼容客户端/IDE 挂接持久记忆与语义检索",
+    "部署容器镜像并切换企业数据库（Oracle、Db2 等）承载多后端向量记忆",
+    "通过 /v1/webhooks 向外部 HTTPS 端点推送 memory.created/updated/deleted 等事件"
+   ]
+  },
+  "sha": "fa23e0e9a20e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d011ba7144e": {
+  "identity": {
+   "one_liner": "将公开 Telegram 频道同步为自包含 Zola 静态网站的 Rust 工具",
+   "review": "tg2zola 抓取公开频道的网页预览（无需 bot、token 或 API），下载媒体到本地，每次运行重新生成完整的 Zola 博客。每条消息转为页面包（Markdown + 媒体文件），可选 MTProto 后端补充音频、讨论区等内容。输出无 Telegram 依赖，频道删除后站点仍可运行；需另行安装 zola 二进制完成 HTML 构建。",
+   "highlights": [
+    "读取公开网页预览抓取全量历史消息，下载照片、视频、音频、文档和贴纸到本地，照片按 Telegram 文件 id 做内容寻址以避免重复下载",
+    "生成完整 RSS、音频/视频播客 RSS（iTunes 标签与 enclosure）、Open Graph/Twitter Card 标签，#hashtag 转为 Zola tags 分类",
+    "提供 offline 子命令将构建结果改写为相对链接，支持 file:// 离线打开；内置 13 种语言的界面本地化与 GitHub Actions 日常构建工作流"
+   ],
+   "use_cases": [
+    "为公开 Telegram 频道建立不依赖 Telegram 的内容备份站点",
+    "将频道中的音频/视频内容自动生成可在播客应用订阅的 RSS 源",
+    "在 GitHub Actions 上定时抓取并部署到 GitHub Pages 的自动化归档流水线"
+   ]
+  },
+  "sha": "8d011ba7144e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bb55f7de5fe": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 微服务的学术数字资源管理平台，含网关、JWT 与 PDF 切片",
+   "review": "Zyndex 是一个面向高校、图书馆和学术机构的分布式学术学习与数字资源管理平台，采用 Spring Boot 3.4 微服务架构，配合 React 18 + Vite 前端、Netflix Eureka 服务注册与 Spring Cloud Gateway 网关。安全方面使用 HMAC-SHA256 JWT、BCrypt 凭据存储与 OTP 认证；文档通过 Apache PDFBox 在内存中切片分发，未验证用户无法获取完整文件；支付环节提供 UPI 结账流程与 12 小时临时授权机制，并通过 Docker Compose 部署。",
+   "highlights": [
+    "微服务架构：Spring Cloud Gateway 响应式网关、Netflix Eureka 服务注册（30 秒心跳租约）、下游服务通过 X-Gateway-Secret 内部头校验阻止外部直连",
+    "PDF 在堆内存中实时切片（Apache PDFBox），浏览器内置阅读器支持跨页缩放、触控板捏合缩放与移动端滑动翻页",
+    "15 秒心跳遥测统计活跃阅读时长、独立读者数与并发会话；UPI 支付包含 UTR 校验、12 小时临时授权与管理端对账入口"
+   ],
+   "use_cases": [
+    "高校或图书馆向学生分发受控学术文档，限制完整文件下载",
+    "需要实时统计阅读时长、并发会话的数字资源运营场景",
+    "以 UPI 付款购买资源访问权限并生成发票的校园计费场景"
+   ]
+  },
+  "sha": "1bb55f7de5fe",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ea93e75e923": {
+  "identity": {
+   "one_liner": "基于 PHP 8.4 与 MySQL 的个人财务管理平台，含 Gemini AI 助手",
+   "review": "Droma 是一个用 PHP 8.4 与 MySQL（InnoDB）构建的个人财务管理系统，未使用重型框架，前端为 Vanilla JS 与 Chart.js。功能涵盖账户、信用卡分期、周期性收支、目标、投资 ROI、报表及 CSV/OFX 导入。数据访问全部使用 PDO 预处理语句，含 CSRF、IDOR 防护。可通过 Laragon/XAMPP 或 Docker Compose 运行。",
+   "highlights": [
+    "提供仪表盘、财务日历、目标、投资 ROI、周期性收支、报表等十余个功能模块，并附带 RESTful API v1.0 与 Bearer Token 认证",
+    "所有数据库查询使用 PDO 预处理语句，实现 CSRF Token 校验、IDOR 所有权验证与 XSS 输出转义",
+    "AI 助手接入 Google Gemini API，通过 MySQL 表限制每用户每日 3 次查询，并提供本地启发式备用诊断"
+   ],
+   "use_cases": [
+    "希望本地或私有服务器上自托管个人记账与投资跟踪工具的用户",
+    "需要 CSV/OFX 银行流水导入与 JSON 备份导出的个人数据管理场景",
+    "作为无重型框架的 PHP 财务系统学习或二次开发参考"
+   ]
+  },
+  "sha": "9ea93e75e923",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

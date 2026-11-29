@@ -3216,5 +3216,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9944070f9359": {
+  "identity": {
+   "one_liner": "本地自托管美股市场终端，含筛选器、热力图与直播新闻墙",
+   "review": "QuantPilot 是一个本地运行的美股市场终端，由 Python 标准库 HTTP 服务器加单个 HTML 页面构成，通过 pip 安装依赖后用 `python pilot.py` 启动。它提供约 7,000 只美股的本地筛选、行业热力图、K 线详情、财报与除息日历、IPO 看板以及嵌入 YouTube 的财经频道直播。运行需 Python 3.11+，SEC 文件面板需配置联系邮箱，直播行情依赖 yfinance 等可选依赖。",
+   "highlights": [
+    "18 个 Finviz 风格筛选下拉项加自由文本命令行，7,000 只股票本地毫秒级筛选，网格虚拟化滚动",
+    "提供行业热力图、含 SMA50/200 的 K 线图、盘前/盘后/隔夜时段、除息日历、IPO 看板、财报日历与世界地图",
+    "通过 youtube-nocookie 嵌入七家美国财经频道直播，从各频道读取直播状态并在旁显示头条相关股票"
+   ],
+   "use_cases": [
+    "本地筛选全美股票，如盘后涨幅、相对强度、避开财报等条件筛选",
+    "在同一界面查看行情图表、SEC 文件、公司新闻与财经频道直播",
+    "需要无 API 密钥、无账号、数据仅存于 ~/.quantpilot 的本地化部署"
+   ]
+  },
+  "sha": "9944070f9359",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e1146838305": {
+  "identity": {
+   "one_liner": "基于 SQLite 的按主题建库工具，供 AI 代理与用户经 MCP 或 CLI 协作读写。",
+   "review": "BaguetteDB（bdb）以一个二进制提供按主题的 SQLite 数据库，内置 Web 应用与 MCP 服务。AI 代理通过 MCP（stdio 或 HTTP）或命令行以 SQL 操作库，库的 schema 与规则会描述给代理，每次变更记入日志并可撤销、重做。数据存储在 ~/.baguettedb，每库经 SQLCipher 加密；支持按邀请共享与 Data API 供自建应用调用。支持 Linux 与 macOS，尚不支持 Windows；bdb serve 默认明文 HTTP，跨机访问需自行加 TLS 代理。许可为 FSL-1.1-ALv2。",
+   "highlights": [
+    "AI 代理可通过 MCP（stdio 或 Streamable HTTP）或 bdb 命令行查询与修改数据，所有变更记录日志并支持撤销、重做和整批回滚",
+    "Formulas 功能将带参数的 SQL 保存在库中按名称调用，并可在 Web 应用中呈现为视图或操作",
+    "每个 bdb 为独立加密 SQLite 文件（SQLCipher），支持成员角色（owner/editor/viewer）、导出导入及 Data API 密钥"
+   ],
+   "use_cases": [
+    "让支持 MCP 的 AI 代理（如 Claude Desktop、Claude Code、Codex）在共享的看板、清单等主题数据库中读写与重构数据",
+    "自建 Web 应用、脚本或移动端通过 Data API 密钥将某个 bdb 作为应用数据库",
+    "在同一台机器上以单二进制方式自托管多库数据，通过邀请与 token 与他人共享并保留变更历史"
+   ]
+  },
+  "sha": "1e1146838305",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

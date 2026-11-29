@@ -3347,5 +3347,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8303ede13ab0": {
+  "identity": {
+   "one_liner": "面向JS/TS、ASAR、WASM等产物的反AI逆向加固MCP服务与CLI",
+   "review": "BLA是一个开源防御工具，提供CLI（npx bla-agents harden）与MCP服务器两种接入方式，对构建产物注入诱饵结构、触发分析器资源上限等机制，覆盖JS/TS、Electron ASAR、WASM、Python、SQLite、GGUF/Safetensors、Android DEX等格式。工作流为audit→protect→verify，默认写入.bla-hardened/镜像目录，需--apply才会替换构建输出，源码不被修改。README声明仅限防御用途，多数触发上限可被调用方提高，且基准数字基于特定环境的REA实测。",
+   "highlights": [
+    "提供CLI命令（harden/--apply/--restore）与MCP工具链（bla_audit、bla_weave_plan、bla_harden、bla_verify等），可注册到Claude Code、Cursor、Codex等编码代理",
+    "自动发现dist/、build/、.asar、.wasm、.sqlite、.safetensors等构建产物，执行audit→protect→verify流程，默认写入.bla-hardened/镜像目录",
+    "提供Vite/Rollup/Webpack/esbuild打包插件，支持替换SourceMaps为VLQ v3 honey map、加固WASM资产与Electron Fuses"
+   ],
+   "use_cases": [
+    "软件作者对JS/TS、Electron、WASM、SQLite等发布产物做加固处理",
+    "通过MCP接入编码代理，由代理编排加固与校验闭环",
+    "在Vite/Rollup等打包流程中批量处理JS chunk与SourceMaps"
+   ]
+  },
+  "sha": "8303ede13ab0",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "254d3f0a1392": {
+  "identity": {
+   "one_liner": "离线命令行工具，用语义检索从自然语言描述查找终端命令",
+   "review": "askman 是用 Rust 编写的离线 CLI，用户输入自然语言描述即可获取最接近的终端命令及示例，命令库来自 tldr-pages。查询经本地 int8 量化 AllMiniLM-L6-v2 模型嵌入，通过 sqlite-vec 在 SQLite 数据库中匹配。首次运行需下载模型与 commands-v2.db，此后完全离线；结果默认按宿主 OS 过滤，可指定其他平台。仅支持捆绑的 ONNX Runtime 1.20，不支持链接系统版本。",
+   "highlights": [
+    "通过 sqlite-vec 在 SQLite 数据库上实现语义搜索，匹配 tldr-pages 真实命令示例",
+    "本地运行 int8 量化 AllMiniLM-L6-v2 模型生成查询嵌入，初始下载后完全离线",
+    "支持 --linux/--osx/--windows 参数指定目标系统，默认按宿主 OS 过滤结果"
+   ],
+   "use_cases": [
+    "忘记具体命令语法时，用自然语言描述查找对应终端命令及示例",
+    "在离线或无网络环境中查询命令用法",
+    "为非当前操作系统的平台查找命令（如在本机查 Windows 命令）"
+   ]
+  },
+  "sha": "254d3f0a1392",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71ed91349e6f": {
+  "identity": {
+   "one_liner": "自托管视频整理工具：扫描视频、观看时打标签、按标签自动归档文件。",
+   "review": "VideoSorter 是一套自托管视频整理工具，通过 FastAPI + SQLite 后端同时服务网页端、Android App 和 Windows 桌面端（Tauri），数据保存在本地。核心流程为扫描源文件夹、播放页边看边打标签、按标签移动文件归档，支持 ffmpeg 转码 HLS 播放、跨盘移动校验、整理撤销，适合 NAS/服务器上管理分散视频文件的用户。",
+   "highlights": [
+    "支持递归扫描 20+ 种视频格式，自动用 ffmpeg 抽取封面并读取时长/分辨率/编码，按 mtime+size 增量更新",
+    "不兼容格式（MKV/AVI/HEVC 等）自动转为 HLS 边转边播，支持 NVENC/QSV/AMF/VideoToolbox 硬件转码，转码缓存有上限与过期清理",
+    "整理操作支持预览、重名自动加后缀、跨盘复制后校验再删除、整批记录可撤销，并提供可写性检查与逐文件失败原因"
+   ],
+   "use_cases": [
+    "在 NAS（fnOS）或 Linux 服务器上集中管理分散在多个文件夹的视频，按标签自动归档",
+    "通过 Android 手机或平板在局域网内浏览、播放并给服务器上的视频打标签，支持上传下载",
+    "Windows 单机上以桌面应用形式整理本机磁盘视频文件"
+   ]
+  },
+  "sha": "71ed91349e6f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3148,5 +3148,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7ccd4584b635": {
+  "identity": {
+   "one_liner": "Rust 编写的本地知识管理 CLI，支持书签、片段存储与混合语义检索",
+   "review": "bkmr 是一个用 Rust 编写的本地优先知识管理命令行工具，用于存储 URL、代码片段、Shell 脚本、Markdown、环境变量和文本等条目，通过 SQLite 存储、FTS 全文加本地 ONNX 语义嵌入实现混合搜索（RRF 融合）。它面向开发者和 AI Agent：提供 --json/--np/--stdout 非交互接口、_mem_ 系统标签作为 Agent 记忆读写接口，以及内置 LSP 服务器向编辑器提供片段补全。支持 JSON 导出备份与按 ID 恢复、历史记录与回滚；每个条目最多一个系统标签，语义搜索离线运行无需 API 密钥。",
+   "highlights": [
+    "支持 URL、片段、脚本、Markdown、环境变量、文本、本地文件等多种内容类型，按系统标签自动分发打开动作",
+    "提供 FTS 全文与本地语义嵌入的混合搜索，含 --mode exact/semantic 切换与相似度分数输出",
+    "面向 Agent 与自动化提供 JSON 输出、非交互模式、_mem_ 记忆标签，可安装 bkmr-memory 技能"
+   ],
+   "use_cases": [
+    "为 AI Agent 提供本地持久化的长期记忆读写接口",
+    "集中管理书签、代码片段与脚本，并用全文/语义搜索检索",
+    "在编辑器中通过 LSP 完成快速插入代码片段"
+   ]
+  },
+  "sha": "7ccd4584b635",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64053c174d03": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理可观测性与评估工具，记录会话并转为评估",
+   "review": "coding.sh 通过 hooks、转录文件和 OpenTelemetry 记录 AI 编码代理（如 Claude Code、Codex CLI 等）的每次提示、模型调用、工具调用、文件变更及其成本，数据存入本机 SQLite 索引，通过本地查看器、CLI 或 MCP 读取。运行 `npx coding.sh` 可自动发现已装代理并导入历史会话。无运行时依赖，需 Node 22.16+，MIT 许可，无运行时账号要求；默认无配置时数据不出本机。",
+   "highlights": [
+    "通过 hooks 和转录捕获 Claude Code、Codex CLI、Goose 等 15 类代理的会话（含子代理），支持用 `coding.sh run --` 包装任意命令并用 OpenTelemetry 收集框架追踪",
+    "将失败会话转为可重放的评估，用代码评分器或校准的 LLM 评审跑实验，以配对统计 A/B 测试提示词、模型；支持 SQLite、Postgres 或 ClickHouse 后端，提供 TypeScript 和 Python SDK",
+    "支持全文搜索会话、查看延迟分位数与缓存率、估算成本，所有命令支持 `--json`，可通过 MCP 服务器让代理查询数据"
+   ],
+   "use_cases": [
+    "在本机查看多个编码代理的历史会话、耗时、token 与估算成本",
+    "将代理执行失败的会话转成评估用例，对比不同提示词或模型的表现",
+    "团队生产环境：单端口运行 ingest、查看器与 API，对接 LLM 网关账单成本"
+   ]
+  },
+  "sha": "64053c174d03",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b990af54358c": {
+  "identity": {
+   "one_liner": "基于 Supabase 构建首个应用后端的分步中文教程指南",
+   "review": "该仓库是一份教程文档，讲解如何在 Supabase 上搭建首个应用后端，内容涵盖数据库表与行级安全（RLS）、身份认证、客户端查询及环境配置。面向熟悉基础 Web 开发但不熟悉 Supabase 的开发者。内容按模块分层组织，包含数据建模、权限控制、常见错误排查和后续扩展方向，各模块可按序通读也可单独查阅作参考。",
+   "highlights": [
+    "覆盖数据表建模、行级安全、身份认证与客户端集成等后端核心主题",
+    "模块化结构，支持顺序通读或按单一主题独立查阅",
+    "包含常见错误排查说明与后续扩展方向的决策参考"
+   ],
+   "use_cases": [
+    "初次使用 Supabase 的开发者在写代码前规划后端结构",
+    "针对某一层（如访问控制）进行定向查阅与问题定位",
+    "完成首个后端后确认环境配置事项并规划后续开发步骤"
+   ]
+  },
+  "sha": "b990af54358c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

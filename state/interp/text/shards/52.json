@@ -3743,5 +3743,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bf733d33fe05": {
+  "identity": {
+   "one_liner": "以本地 SQLite 为缓存的只读 JDBC 驱动，在 SQL 工具中查询 Kafka 主题。",
+   "review": "KafCacheQL 是一个只读 JDBC 驱动，供 DBeaver、DataGrip 或 JVM 应用以 SQL 查询 Kafka 主题。它将主题映射为表：append 主题每条记录一行，compacted 主题每键一行；记录拉取到本地 SQLite 缓存后由 SQLite 执行 SELECT，支持 join、聚合与离线查询，支持 Avro/JSON Schema/Protobuf 字段列。仅支持 SELECT 与少量缓存语句，不生产记录、不提交消费位点，README 注明面向实验用途而非生产。",
+   "highlights": [
+    "以单个自包含 JAR 提供只读 JDBC 驱动，将 Kafka 主题呈现为表，支持过滤、join 和聚合",
+    "拉取记录到本地 SQLite 缓存，重复查询只获取缺失记录，缓存数据可在离线连接下查询，无需联系 Kafka 或 Schema Registry",
+    "支持 Avro、JSON Schema、Protobuf 模式列与 JSON 推断列，解码失败的记录保留为一行，含错误信息和原始字节"
+   ],
+   "use_cases": [
+    "在 DBeaver/DataGrip 中对 Kafka 主题进行一次性 SQL 探索与调试",
+    "对已缓存的主题做离线 SQL 查询，不连接 Kafka 或 Schema Registry",
+    "从脚本或终端通过命令行运行 SQL 并用 SYNC 保持缓存更新"
+   ]
+  },
+  "sha": "bf733d33fe05",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "974c70d11cdb": {
+  "identity": {
+   "one_liner": "开源一指盖楼浏览器游戏，扫码参与共建 3D 城市大屏",
+   "review": "一款面向年会、展会等现场活动的盖楼网页游戏：玩家扫码在手机浏览器堆叠楼层，成绩按层数计，大屏以 Three.js 渲染 3D 城市与排行榜。支持 Docker 自托管，数据存 SQLite，北京时间每日 00:00 重置。共六个街区、76 个展示位，超出部分可保留作品但不上屏。楼名与照片会公开展示，当前无内容审核，现场使用需自行考虑校验。MIT 许可证。",
+   "highlights": [
+    "玩家手机扫码即可在浏览器游玩，无需下载应用或注册账号",
+    "大屏以 Three.js/WebGL 展示 3D 城市（六个街区、76 个展示位）与排行榜，支持自动巡游、环绕缩放和楼名搜索",
+    "支持 Docker 自托管，技术栈为 TypeScript、Three.js、Node.js 与 SQLite，数据每日定时重置"
+   ],
+   "use_cases": [
+    "年会、展会等现场活动的扫码互动与大屏展示环节",
+    "团队破冰或暖场集体游戏，配合共享排行榜使用",
+    "通过 GitHub Pages 模拟页在无后端环境下本地试玩"
+   ]
+  },
+  "sha": "974c70d11cdb",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

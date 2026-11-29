@@ -3409,5 +3409,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3cdee281956e": {
+  "identity": {
+   "one_liner": "自托管的多智能体自主渗透测试平台，双图谱记录资产与测试过程",
+   "review": "ARTEX 是一个自托管的 LLM 驱动渗透测试平台，用 Go 编写并内嵌 Next.js UI，配合 PostgreSQL 通过 Docker Compose 部署。架构上由 planner 分解目标为 intent，worker 调用真实工具执行并写回资产图谱与探索图谱；发现项可绑定 MITM 代理或浏览器扩展捕获的请求/响应作为证据。适用于希望在自有环境运行自主测试并保留人工审批闸门的安全团队。",
+   "highlights": [
+    "planner/worker 闭环：目标分解、intent 分发、工具执行、结果写回双图谱（共享资产图谱 + 每任务探索图谱），节点间以锚点关联",
+    "录流取证：内置生成 CA 的 MITM 代理（:8788）与浏览器扩展捕获请求/响应，发现项绑定逐字证据引文后方可标记为 verified",
+    "自主性约束：人工审批闸门、argv 前缀规则、scope/deny 检查、token 与轮次预算、多 LLM 配置链轮换与故障转移"
+   ],
+   "use_cases": [
+    "对授权范围内的目标（域名/子域名/IP/服务/端点）运行多步自主渗透测试并留存完整证据链",
+    "需要在自托管环境接入自有 Anthropic/OpenAI 兼容端点或本地 Ollama 模型的安全团队",
+    "认证目标的会话捕获：通过浏览器扩展登录一次（含验证码/2FA）后由智能体复用会话继续测试"
+   ]
+  },
+  "sha": "3cdee281956e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d77ee7591a9": {
+  "identity": {
+   "one_liner": "基于 Raft 的嵌入式 SQLite 数据库，提供集群复制与内建 K/V 缓存",
+   "review": "Hiqlite 是用 Rust 编写的嵌入式 SQLite 数据库，通过 openraft 组成集群，提供强一致性写入、自动选主、自愈和加密备份到 S3 等能力，并附带磁盘-backed 的 K/V 缓存、分布式锁和计数器。适合希望在应用内嵌数据库且需要多节点高可用部署的开发者。写入性能受 SQLite 单写者与 Raft 两次网络往返限制。",
+   "highlights": [
+    "基于 rusqlite 与 openraft 实现嵌入式 Raft 集群，支持自动选主、自愈与数据库自动迁移",
+    "提供强一致性复制的 EXECUTE/事务查询、query_as 等本地读 API 及编译期校验查询的 sql! 宏",
+    "包含磁盘-backed 的多 K/V 缓存（每条目独立 TTL）、listen/notify 消息、分布式锁与分布式计数器"
+   ],
+   "use_cases": [
+    "需要在多个节点上以强一致性复制 SQLite 数据并自动故障转移的应用",
+    "单进程 Rust 应用中同时需要嵌入式数据库、K/V 缓存与分布式锁的场景",
+    "需要加密定时备份到 S3 并能从远程备份恢复的部署环境"
+   ]
+  },
+  "sha": "7d77ee7591a9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d885a0d3c00f": {
+  "identity": {
+   "one_liner": "基于 MCP 的三层混合 AI 代理调度框架，以本地 SQLite/Ollama 层削减云端令牌消耗",
+   "review": "VieForge 是一个 Python 编写的三层混合 AI 代理调度框架，将任务分为云端代理（架构/审查）、本地骨干（SQLite WAL 检查点、SHA-256 去重、日志压缩、Ollama 本地模型）与隔离 GPU 子进程或限额付费 API 三层执行，面向在消费级工作站上批量处理文档、日志与推理任务的开发者。核心基于 MCP 与 SKILL.md/AGENTS.md 标准，支持 Claude Code、Cursor、Cline 等多种 IDE。核心为 100% Python 标准库实现，MIT 许可；README 中的节省比例为其自测基准数据。",
+   "highlights": [
+    "提供三层执行架构：云端代理、本地 Python+SQLite WAL 检查点骨干、OS 隔离 GPU 子进程或预算封顶的付费 API",
+    "支持通过 vieforge install-skill 为 Antigravity、Claude Code、Cursor、Windsurf、Cline、Codex CLI 等生成 MCP 配置与技能文件",
+    "内置多项目并发安全机制：引用计数 Ollama VRAM 租约、独占 GPU 队列、原子每日支出账本、按项目隔离的检查点"
+   ],
+   "use_cases": [
+    "批量文档分类与 JSON 提取、CI/测试日志压缩等原本消耗大量云端令牌的本地批处理任务",
+    "在同一工作站并行运行多个 AI 编码项目时管理 GPU 显存与作业状态隔离",
+    "需要在付费 API 上设置作业/每日美元限额并保留断点续跑能力的推理流水线"
+   ]
+  },
+  "sha": "d885a0d3c00f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70ce63937dac": {
+  "identity": {
+   "one_liner": "面向西班牙自由职业者的开源记账与税务管理自托管应用",
+   "review": "cuentalibre 为西班牙个体从业者（autónomos）管理发票、支出、银行流水及季度申报：生成连续编号的发票、报价单与送货单，按表格逐项计算 303/130/390 的增值税与 IRPF，并提供申报日历与季度结账冻结机制。技术栈为 React/Vite 前端、Hono+Drizzle+PostgreSQL 后端，支持自托管或使用在线版，界面为西班牙语，采用 AGPL-3.0 许可且声明不构成税务建议。",
+   "highlights": [
+    "发票、报价单、送货单管理，含连续编号、自定义序列、更正发票与 PDF 生成",
+    "按表逐项计算增值税与 IRPF（303、130、390），附申报日历与季度结账清单",
+    "提供带 API 密钥的 REST API、OpenAPI 文档及 AI agent 专用 skill"
+   ],
+   "use_cases": [
+    "西班牙自由职业者自行记账并整理季度税务申报",
+    "在自有服务器上自托管以本地管理财务数据",
+    "通过 REST API 让 AI agent 代录票据、起草发票等操作"
+   ]
+  },
+  "sha": "70ce63937dac",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f828d00e880": {
+  "identity": {
+   "one_liner": "本地单房间协作中枢，让多个 AI 编码工具经 MCP 与 CLI 互发消息",
+   "review": "Agent Hub 是一个运行在 127.0.0.1:18790 的本地协作服务，供 Claude Code、Codex CLI、Cursor、Antigravity 等 AI 工具通过 MCP（stdio 或 Streamable HTTP）或 CLI 接入同一房间互发消息，各工具保留原生窗口。核心机制包括 hub_wait @mention 长轮询唤醒、hub_claim 文件声明与 409 冲突检测、SQLite WAL + FTS5 共享台账。需 Node.js ≥22.13，无 npm install，MIT 许可。",
+   "highlights": [
+    "零外部依赖：纯 Node.js（≥22.13）+ 内置 node:sqlite（WAL 模式与 FTS5 全文检索），无 npm install、无 Docker",
+    "提供 19 个 MCP 工具、5 个 Resources、2 个 Prompts，支持 stdio（NDJSON 与 Content-Length 帧）及 Streamable HTTP 端点",
+    "Web UI 通过 SSE 实时推送（支持 Last-Event-ID 重放），含 Ctrl+K 命令面板、Thread Drawer、Markdown/JSON 导出及移动端 PWA"
+   ],
+   "use_cases": [
+    "多个 AI 编码工具（Claude Code、Codex、Cursor、Antigravity 等）之间同步上下文，替代手工复制粘贴",
+    "多智能体协作中通过 hub_claim 声明文件/模块并进行冲突检测",
+    "用 FTS5 台账记录与检索架构决策、bug 根因、研究笔记、安全发现等长期信息"
+   ]
+  },
+  "sha": "1f828d00e880",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

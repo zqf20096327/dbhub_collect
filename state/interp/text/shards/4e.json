@@ -3606,5 +3606,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "518ba519c332": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 .NET 异步持久化键值存储库",
+   "review": "Akavache 是面向 .NET 桌面与移动应用的异步持久化键值存储，底层基于 SQLite3。它提供 UserAccount、LocalMachine、Secure、InMemory 四类缓存，支持可选加密与 System.Text.Json/Newtonsoft.Json 序列化。安装需核心包加存储后端和序列化器，支持 .NET Framework 4.7.2 至 .NET 10 及移动平台，MIT 协议，属 ReactiveUI 项目。",
+   "highlights": [
+    "提供 UserAccount、LocalMachine、Secure、InMemory 四种缓存类型，支持过期数据与加密存储",
+    "V12 直接访问 SQLitePCLRaw 3.x，含预编译语句复用、工作线程序列化与并发写合并",
+    "模块化 NuGet 包结构，序列化器支持 System.Text.Json 的 JsonTypeInfo<T> AOT 安全重载"
+   ],
+   "use_cases": [
+    "桌面与移动应用中持久化用户设置和偏好",
+    "存储可过期或可清理的本地缓存数据",
+    "通过 Secure 缓存加密保存凭据、API 密钥等敏感数据"
+   ]
+  },
+  "sha": "518ba519c332",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f744624c1721": {
+  "identity": {
+   "one_liner": "Oracle 维护的 Unbreakable Enterprise Kernel（UEK）Linux 内核源码仓库",
+   "review": "该仓库托管 Oracle 为 Oracle Linux 构建的 UEK 内核源码，包含少量尚未合入主线 Linux 的 Oracle 补丁，可在 ueknext/latest 分支预览。内核通过 Oracle Linux Support 获取支持，源码本身发布时不带支持。构建需 libdtrace-ctf 及标准内核构建工具，仓库每周随新开发版本刷新。",
+   "highlights": [
+    "提供 ueknext/latest、uek8/u2、uek7/u3、uek6/u3 等多个生产分支，基于 v5.4 至最新主线内核",
+    "目标架构为 x86_64 与 aarch64，配套 Oracle Linux 7 至 10 的用户空间",
+    "仓库每周随新开发版本刷新，UEK-next 二进制 RPM 公开提供"
+   ],
+   "use_cases": [
+    "查看尚未合入主线的 Oracle 内核补丁及其向主线的合并进展",
+    "为 Oracle Linux 9/10 等环境从源码构建 UEK 内核",
+    "与 Oracle 团队及合作伙伴协作开展内核开发工作"
+   ]
+  },
+  "sha": "f744624c1721",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07491dc33109": {
+  "identity": {
+   "one_liner": "DocForum 后端模块化单体，覆盖医疗预约、转诊、处方与托管支付流程",
+   "review": "DocForum 平台的后端仓库，基于 Node.js/TypeScript、Express、PostgreSQL 与 Prisma，以模块化单体形式实现 auth、预约、转诊、咨询、处方、检验单、通知等 14 个模块，并通过 @docforum/escrow-sdk 引入 Stellar 托管支付。该仓库同时是组织的中枢，持有 PRD、架构文档与路线图，且是唯一直接访问数据库和 PHI 的仓库。架构层面强制若干不变量：处方/检验单签发后不可变更、预订采用数据库级条件更新、转诊创建时快照咨询记录。项目处于分阶段开发中，部分阶段已完成并有集成测试覆盖。",
+   "highlights": [
+    "以模块化单体组织 14 个后端模块，各模块通过 service 接口被其他模块访问，payments 是唯一可导入 @docforum/escrow-sdk 的模块",
+    "预订采用数据库级条件更新/事务保证并发安全，集成测试通过 embedded-postgres 自建临时 Postgres 验证",
+    "处方与检验单签发后不可变更，修正通过 supersedes_*_id 创建新记录；转诊创建时快照咨询笔记而非实时读取"
+   ],
+   "use_cases": [
+    "需要患者—医生—机构全流程数字化追踪的医疗平台后端（搜索医生、预约、转诊、处方/检验、机构履约）",
+    "需要预订并发安全（避免双重预约）的排班/预约系统参考实现",
+    "需要以库依赖方式集成 Stellar/Soroban 托管合约做履约付款的系统"
+   ]
+  },
+  "sha": "07491dc33109",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c72799d3a28": {
+  "identity": {
+   "one_liner": "Auditstream 官网与文档站点，Astro 5 静态构建并内置 Pagefind 搜索。",
+   "review": "该仓库是 Auditstream（一个基于 PostgreSQL 触发器的审计工具，主仓库提供 Rust CLI 与生成的触发器）的官网与文档源码。站点用 Astro 5 静态输出，文档存于 Content Collections，构建时生成 Shiki 双主题高亮与 Pagefind 静态搜索索引。要求 Node.js 22.12+ 与 pnpm 12+，构建产物 dist/ 可部署到任意静态托管平台。",
+   "highlights": [
+    "使用 Astro 5 静态输出，文档内容由 Content Collections（src/content/docs/）管理",
+    "构建时生成 Shiki 双主题代码高亮与 Pagefind 静态搜索索引",
+    "pnpm build 产出 dist/ 静态目录，可部署至 Cloudflare Pages、Netlify 或 GitHub Pages"
+   ],
+   "use_cases": [
+    "为 Auditstream 项目维护与发布官网及文档",
+    "本地开发预览文档站点（pnpm dev 于 localhost:4321）",
+    "将文档作为静态站点部署到静态托管服务"
+   ]
+  },
+  "sha": "3c72799d3a28",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb035fee5f8a": {
+  "identity": {
+   "one_liner": "数据库课程实验：Docker 封装的 Flask+openGauss 三层 Web 应用",
+   "review": "该项目是数据库系统原理课程实验34的成果，实现一个三层架构 Web 应用：Flask 承担业务层，openGauss 作为数据层，通过 Docker 封装各组件以便部署运行。项目面向课程实验场景，README 仅包含标题与描述，未提供安装步骤、配置说明或使用文档，具体功能需查阅源码确认。",
+   "highlights": [
+    "采用 Flask 实现业务层",
+    "使用 openGauss 作为数据层",
+    "通过 Docker 封装三层架构应用"
+   ],
+   "use_cases": [
+    "数据库系统原理课程实验参考",
+    "基于 Docker 部署 Flask+openGauss 应用的示例",
+    "三层架构 Web 应用的学习材料"
+   ]
+  },
+  "sha": "bb035fee5f8a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

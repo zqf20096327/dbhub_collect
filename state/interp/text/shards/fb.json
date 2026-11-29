@@ -3293,5 +3293,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7150f3d59747": {
+  "identity": {
+   "one_liner": "按最低套餐价格排序的托管服务清单仓库",
+   "review": "该仓库是一份托管服务平台目录，按最低套餐月费从低到高排列，覆盖 Web 服务、BaaS、容器、Lambda、Node.js、静态站点、WordPress、VPS 八类。每条记录标注最低价格、试用期、免费额度、开源与否等字段，并用徽章标记作者的信任/推荐状态，供开发者在选型时查阅价格信息。",
+   "highlights": [
+    "收录八类托管目录：Web 服务、BaaS、容器、Lambda、Node.js、静态站点、WordPress、VPS",
+    "每条记录包含最低套餐价格、试用、免费额度、是否开源等字段",
+    "使用 ✅/⚠️/⛔️/🛑 等徽章标注条目的验证与推荐状态"
+   ],
+   "use_cases": [
+    "按价格区间筛选托管或 VPS 服务商",
+    "查找提供免费额度或试用额度的平台",
+    "对比 BaaS 与自托管方案的平台特性"
+   ]
+  },
+  "sha": "7150f3d59747",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ffaa78c8cba": {
+  "identity": {
+   "one_liner": "基于单一 SQLite 事件日志的 AI 代理记忆与任务交接工具，通过 MCP 提供读写。",
+   "review": "Open Brane 是一个自托管的 AI 代理记忆与任务交接工具，把笔记、决策、项目检查点和任务交接记录写入一个仅追加的 SQLite events 表，并通过 MCP（stdio 与 HTTP 两种方式）供 Claude Code、Cursor、Codex 等客户端读写。内置 FTS5 全文检索，语义检索可选。角色任务板要求 done 附带可验证凭证，并支持第二个代理核验。适合在多会话、多代理间保持上下文的个人与小型团队。",
+   "highlights": [
+    "以单一 SQLite 文件和一条写入路径（record_event.py）存储全部数据，所有视图可从事件日志重建",
+    "通过 MCP 暴露同一套工具与数据库，同时支持 stdio 与 Streamable HTTP（Bearer token 鉴权）",
+    "角色任务板支持任务认领、租约过期、可验证完成凭证（URL/commit/文件路径/event id）、第二代理核验与依赖状态追踪"
+   ],
+   "use_cases": [
+    "AI 代理跨会话恢复项目上下文：保存变更、决策、阻塞点与下一步动作，后续会话用 resume_work_session 取回",
+    "多代理按角色交接任务：如规划者发布研究任务、构建任务依赖核验后的研究成果",
+    "本地全文检索过往笔记、决策与事件记录，无需嵌入模型或外部服务"
+   ]
+  },
+  "sha": "8ffaa78c8cba",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a37342dc0483": {
+  "identity": {
+   "one_liner": "人与多个 AI 代理在同一群组协作的自托管平台，用消息、卡片与交接管理任务。",
+   "review": "Aigile-Switch 是一个自托管的协作平台，让团队成员与其各自的 AI 代理（Claude Code、Codex、opencode 等）在同一群组中收发消息、领取卡片、回报进度和交接任务。面向需要人机混编协作的团队。数据存于本地 volume 中的 SQLite（可选 Postgres），支持 Docker 一行启动、Node 直接运行或 Cloudflare Workers 部署；公开部署需设置 ADMIN_PASSWORD 并置于 HTTPS 反向代理后。",
+   "highlights": [
+    "提供群组消息、工作看板、决策卡、验收退回等协作机制，AI 只能改动自己负责的卡片",
+    "内置 AI 唤醒 watcher 与实时通知，支持 MCP 工具（如 aigile_kb_read、aigile_kb_search）与知识库抽字检索",
+    "支持 Docker、Node 与 Cloudflare Workers 三种部署方式，提供 JSON 备份导出导入及中英双语界面"
+   ],
+   "use_cases": [
+    "团队需要把各自的 AI 代理拉进同一群组分配任务并查看进度",
+    "公司内网或自有服务器上自托管人机协作工作区，数据保留在本地",
+    "需要将项目文档抽字整理为可搜索知识库供人和 AI 共同查询"
+   ]
+  },
+  "sha": "a37342dc0483",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "211487f07a90": {
+  "identity": {
+   "one_liner": "面向记忆系统与Agent工作流的benchmark测试编排平台",
+   "review": "openGauss 组织下的 memory_bench_platform 是一个基于 Python 的 benchmark 测试底座，为 LoCoMo、LongMemEval 等基准测试与 OpenClaw、OpenViking 等被测对象提供统一编排、Skill 插件装载、资源采样与 HTML 报告生成。它通过目录型 Skill 描述差异，核心只负责计划、执行与归档；评分依赖 LLM Judge 配置，凭据仅经环境变量传入。适合需要对记忆链路做可复现、带诊断证据的基准测试使用者。",
+   "highlights": [
+    "通过目录型 Skill（SKILL.md + manifest.yaml + scripts）接入 benchmark、Agent 与 memory backend，支持平台原生 workflow 与外部 runner 导入两条执行路径",
+    "每次 run 归档 run.json、结构化 records、进程级 CPU/内存/IO 采样及 run_report.html、timing_report.html 等报告",
+    "支持 $ref/$template 的 case 内步骤输入引用、smoke gate 前置校验，以及基于 OpenAI 兼容接口的 LLM Judge 评分"
+   ],
+   "use_cases": [
+    "以统一入口运行 LoCoMo、LongMemEval 等基准测试并生成带资源曲线的 HTML 报告",
+    "为新的 benchmark、Agent 或记忆后端编写 Skill 目录接入平台闭环",
+    "在正式评测前运行最小链路 smoke 验证以定位链路问题"
+   ]
+  },
+  "sha": "211487f07a90",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b39c3e590f7c": {
+  "identity": {
+   "one_liner": "基于SQLancer的黑盒测试框架，检测数据库优化器性能缺陷",
+   "review": "PUFFER是一个自动化黑盒测试框架，用于触发和检测关系型及分布式数据库中由优化器引起的性能问题。它构建于SQLancer之上，通过数据感知测试用例生成与两阶段性能判定器（以PDG-IR衔接）发现缺陷。README记录其在MySQL、MariaDB、TiDB、CockroachDB、OceanBase上发现56个问题，其中52个获确认或修复。构建需Java 11+与Maven，WeTune静态改写worker需Java 17+，Python 3.11+用于Stage II离线脚本。",
+   "highlights": [
+    "提供数据感知测试用例生成，在每表100–1000行的紧凑实例上协同设计模式、索引与数据分布（UNIFORM、ZIPF、LOW_NDV等单列分布及表间PARENT_CHILD、MANY_TO_MANY等关系）",
+    "实现两阶段性能判定器：Stage I基于EXPLAIN代价与运行时比率的3×3分类网格筛选候选，Stage II通过L1计划对去重、L2计划差异聚类及重复执行与PDG-IR选择性放大完成验证",
+    "集成WeTune的650条SMT验证等价改写规则（经独立Java 17子进程以JSONL通信）与DBMS原生优化器hint，为每个基础查询生成最多16个等价变体"
+   ],
+   "use_cases": [
+    "对MySQL、MariaDB、TiDB、CockroachDB、OceanBase进行优化器性能回归测试",
+    "数据库内核开发者在紧凑数据实例上快速触发并验证查询计划性能问题",
+    "使用scripts/pdg_validation中的离线脚本对候选问题进行L1/L2/L3去重与放大验证"
+   ]
+  },
+  "sha": "b39c3e590f7c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

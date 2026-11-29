@@ -3821,5 +3821,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a9dbd0e4b8a4": {
+  "identity": {
+   "one_liner": "C#/.NET 编写的 SQL 分布式数据库，基于 Raft 复制与事务性键值存储层",
+   "review": "CamusDB 是用 C# 在 .NET 上实现的 SQL 分布式数据库，提供 SQL 接口和 Raft 复制的事务性键值存储层，底层用 RocksDB 持久化。默认串行化隔离与强一致性，支持写时复制数据库分支、误删对象恢复、时间旅行读取，可通过 C# 扩展机制添加函数、触发器与存储过程。适用于 .NET 技术栈团队及需要 SQL 集群环境的场景；README 说明其部分功能尚新，API 与存储格式可能在版本间变化。",
+   "highlights": [
+    "默认串行化隔离：悲观两阶段锁（含范围/谓词锁）配合 wait-die 死锁避免与快照读，跨分区写入经 Raft 上的两阶段提交协调，也可按事务或进程默认改用 read-committed",
+    "支持写时复制数据库分支（CREATE DATABASE ... BRANCH FROM）、删除对象恢复（SHOW ORPHAN TABLES / RELINK TO）与 AS OF SYSTEM TIME 历史快照读取",
+    "引擎为单一 .NET 进程，SQL 解析到存储节点均可通过 C# 扩展；同一引擎可编译为 WebAssembly，提供浏览器内内存节点与三节点集群演示"
+   ],
+   "use_cases": [
+    ".NET 技术栈团队需要 SQL 数据库，且希望用 C# 编写标量函数、触发器和存储过程扩展数据库层",
+    "需要数据库分支（如从 prod 创建 staging）或按时间点读取历史数据、恢复被误删行的场景",
+    "通过浏览器 playground（camusdb.github.io/playground）学习或演示 Raft 集群选主与故障恢复过程"
+   ]
+  },
+  "sha": "a9dbd0e4b8a4",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

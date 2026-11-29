@@ -3628,5 +3628,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "99cd8997cd43": {
+  "identity": {
+   "one_liner": "基于 SQLite C 代码编译为 Go 汇编的免 CGO SQLite 驱动",
+   "review": "liustack/sqlite 是 Go 的 SQLite 驱动，通过 LLVM 将 SQLite 的 C 代码编译为 Go 汇编实现，可在 CGO_ENABLED=0 下构建，兼容 database/sql。面向需在单一 VPS 上部署静态二进制、数据存于 SQLite 的 Go 程序。当前版本 v0.1，API 在 v1 前可能变更。内置进程内写排队与基于 S3/R2/MinIO 的近实时复制。",
+   "highlights": [
+    "以 CGO_ENABLED=0 构建，无需 C 编译器即可交叉编译出静态二进制",
+    "同进程写操作按顺序排队并合并提交，WAL + _txlock=immediate 模式下避免锁竞争报错",
+    "内置复制器：每次提交约一秒后写入 S3/R2/MinIO，写入不等待上传，恢复布局与 Litestream 兼容"
+   ],
+   "use_cases": [
+    "需免 CGO 交叉编译单二进制、配合 scratch 镜像部署的 Go 应用",
+    "单 VPS 上以 SQLite 存储数据并需要近实时异地备份/恢复的场景",
+    "多 goroutine 并发写入且需要避免 database is locked 错误的程序"
+   ]
+  },
+  "sha": "99cd8997cd43",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff924b880f33": {
+  "identity": {
+   "one_liner": "Go 微服务后台脚手架：16 个 Gin 服务 + Traefik 网关 + React 前端，Compose 一键拉起",
+   "review": "GopherForge（曾用名 go-admin-kit）是一套开源 Go 微服务后台平台，用 Go/Gin 拆分 16 个服务（认证、RBAC、审计、监控等底座及 IM、CRM 等业务线），前端为 React 19 + Ant Design 6，Traefik 网关统一 ForwardAuth 鉴权，数据栈与应用栈分离，经 make compose-up 启动。面向需要搭建企业内部管理后台或 SaaS 管理端的 Go 团队。处于 0.x 阶段，API 与表结构可能调整；支付仅 mock 渠道，实验业务线需单独评估。",
+   "highlights": [
+    "后端按域拆分 16 个 Go/Gin 服务，Traefik 网关统一路由与 ForwardAuth 验签，业务服务只信任网关注入的 X-Auth-* 头",
+    "内置 JWT 刷新与撤销、OAuth2/OIDC 授权服务端、RBAC、共享库多租户（tenant_id）、goose 版本化迁移、OpenAPI 3.1 契约生成",
+    "支持 Prometheus/Grafana/Alertmanager 告警、OpenTelemetry 链路追踪、MinIO 对象存储，官方发布 amd64/arm64 多架构镜像"
+   ],
+   "use_cases": [
+    "快速搭建企业内部管理平台或 SaaS 管理后台的 Go 团队",
+    "希望以微服务架构（而非单体）作为起点且底座与业务域可按需裁剪的项目",
+    "前端技术栈为 React + Ant Design 的管理后台开发场景"
+   ]
+  },
+  "sha": "ff924b880f33",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3630,5 +3630,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec45fd3833f8": {
+  "identity": {
+   "one_liner": "基于 Python/Textual 的终端 SQL 数据库 TUI 客户端，支持多数据库连接与查询。",
+   "review": "sqlit 是一个用 Python（基于 Textual）编写的终端 UI SQL 客户端，用于在终端中连接和查询数据库。它面向希望在终端内执行 SQL 的开发者，支持 PostgreSQL、MySQL、SQLite、SQL Server 等 20 余种数据库，提供连接管理、Vim 风格编辑、查询历史、Docker 容器自动发现和 SSH 隧道。密码存于操作系统 keyring；除 SQLite 内置外，各数据库驱动按需安装；CLI 模式执行脚本时不包裹事务，出错前已提交的变更会保留。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、SQL Server、Oracle、DuckDB、BigQuery、Snowflake 等 20 余种数据库，缺失 Python 驱动时提供安装向导",
+    "提供连接管理器、查询历史、语法高亮、SQL 自动补全、结果模糊过滤，以及 Vim 风格的模式编辑与可自定义键位（keymap.json）",
+    "自动发现运行中的 Docker 数据库容器，支持经 Azure/AWS/GCP CLI 浏览云数据库，支持 SSH 隧道（密码或密钥认证），密码存于操作系统 keyring"
+   ],
+   "use_cases": [
+    "开发者在终端中连接本地或远程数据库，浏览表、视图、存储过程并执行 SQL 查询",
+    "通过 Docker 自动发现快速连接本机运行中的数据库容器进行调试",
+    "通过 CLI 模式（sqlit -c）从命令行或脚本执行 SQL 文件"
+   ]
+  },
+  "sha": "ec45fd3833f8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe6bcce3600a": {
+  "identity": {
+   "one_liner": "单二进制 SQLite 议题跟踪器，内置 MCP 供 AI 代理使用",
+   "review": "Lific 是一个面向 AI 代理的本地优先议题跟踪器，由单个 Rust 二进制（25–32 MB）和 SQLite 文件组成，内置 MCP 服务与 Web UI。它把计划与议题存到服务端数据库而非会话上下文，供一人指挥多个代理的工作流使用；README 明确说明其不适用于需要 SSO、多服务器同步的大型团队场景。",
+   "highlights": [
+    "提供 32 个 MCP 工具（issues、plans、pages、comments、附件、搜索等），工具定义合计 7,862 tokens",
+    "`lific connect` 可为 opencode、claude-code、cursor 等 11 种 AI 客户端写入 MCP 配置，支持远程 HTTP 与 stdio 直连 SQLite 两种模式",
+    "单个二进制内置 SQLite、Web UI 与备份；每小时自动写归档并保留 24 份，支持 `lific dump`/`restore`"
+   ],
+   "use_cases": [
+    "个人开发者让多个 AI 代理通过 MCP 读写议题、计划与页面，使工作跨会话延续",
+    "自托管轻量议题跟踪：`cargo install`/brew/winget 安装后 `lific init` 即在 ：3456 起服务，人用 Web UI，代理用 MCP",
+    "脚本化操作：CLI 直接读库或经 `--backend http` 访问远程，管道输出 JSON，可用 `lific doctor` 检查配置与服务状态"
+   ]
+  },
+  "sha": "fe6bcce3600a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09eae3d386f1": {
+  "identity": {
+   "one_liner": "面向 Linux 的键盘优先 SQLite 图形客户端与 SQL 编辑器，基于 Qt 6。",
+   "review": "Omasql 是一个用 Qt 6 和 C++ 编写的 SQLite 数据库浏览与 SQL 编辑工具，面向 Linux 桌面用户，针对 Omarchy 和 Hyprland 环境设计，也可运行于任意 Wayland 或 X11 桌面。它提供补全、架构浏览、结果过滤、外键跳转和多种格式导出；SQL 语句出错时可调用已配置的编码代理生成修正语句。Arch Linux 提供 pacman 包安装，其他平台需从源码构建。",
+   "highlights": [
+    "SQL 编辑器支持表、列（含别名）、关键字和函数的输入补全，Ctrl+Enter 运行语句，后台执行中可按 Esc 取消",
+    "支持只读打开（mode=ro、immutable URI）、内存临时库、查询计划树（Ctrl+Shift+E）以及外键值跳转到对应行",
+    "结果可导出为 CSV、JSON、Markdown 表格或 SQL INSERT 语句；DROP 及无 WHERE 的 DELETE/UPDATE 执行前要求确认"
+   ],
+   "use_cases": [
+    "在 Arch Linux/Omarchy 或 Hyprland 桌面上通过键盘操作浏览和查询 SQLite 数据库",
+    "需要只读检查数据库内容、跟踪外键关联行或查看查询计划的开发调试场景",
+    "临时创建内存数据库进行草稿查询，并将查询结果导出为 CSV/JSON/SQL 等格式"
+   ]
+  },
+  "sha": "09eae3d386f1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

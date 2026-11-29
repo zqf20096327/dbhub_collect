@@ -3440,5 +3440,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "881af601fc59": {
+  "identity": {
+   "one_liner": "开源自托管的工单客服系统，基于知识库 RAG 生成 AI 回复草稿",
+   "review": "FusterAI 是一个基于 Laravel 12 与 React 19 构建的自托管帮助台/工单系统，供需要在自有服务器上管理客户支持团队的用户使用。核心机制包括共享收件箱、实时聊天、WhatsApp、客户门户，以及基于 pgvector 在自有知识库上检索的 AI 回复草稿；AI 需自行配置 Anthropic、OpenAI 或 OpenAI 兼容 API 密钥，未配置时其余功能照常运行。MIT 协议，无按席位收费，提供 Docker、Codespaces 与手动三种安装方式。",
+   "highlights": [
+    "每个新工单可生成基于知识库（RAG + pgvector）的 AI 回复草稿，并支持自动打标签、设置优先级和会话摘要",
+    "支持邮件（IMAP/SMTP）、可嵌入的实时聊天组件、WhatsApp Business Cloud API、REST API 和入站 Webhook 等多渠道接入",
+    "内置 MCP 服务器，允许 Claude Desktop、Cursor 等外部 AI 代理读取和更新工单；模块系统可监听事件、修改 AI 提示词并扩展 UI"
+   ],
+   "use_cases": [
+    "团队希望在自有基础设施上自托管客服工单系统，集中管理邮件、实时聊天和 WhatsApp 会话",
+    "需要 AI 根据企业自有文档或 FAQ 页面生成回复草稿，并配合自动化规则、SLA 和 CSAT 调查运营支持流程",
+    "希望让外部 AI 代理（如 Claude、Cursor）通过 MCP 或 REST API 读取和更新工单数据"
+   ]
+  },
+  "sha": "881af601fc59",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ab9abbd1ec3": {
+  "identity": {
+   "one_liner": "本地优先的桌面 Agent 运行时，集成工具调用、MCP 客户端与会话存储。",
+   "review": "UH 是一个 Python 编写的本地优先 Agent 运行时，提供同步 run_turn 工具循环、stdio 方式的 MCP 客户端、SQLite FTS5 会话存储，以及经 Ollama/Cloudflare/DeepSeek/omnirouter 的可追踪 provider 回退链。首次启动无需账号或 API 密钥，唯一运行时依赖为 httpx。适用于想在桌面本地运行带工具调用与记忆功能的 Agent、且需 Python 3.10+ 的用户。",
+   "highlights": [
+    "同步 agent 循环 run_turn 执行模型请求的工具并回填结果，带硬性 max_iterations 预算；MCP 服务器经 config.toml 的 [[mcp.servers]] 以 stdio 接入，工具名形如 mcp__<server>__<tool>",
+    "模型回退链 ollama → cloudflare → deepseek → omnirouter → router，切换打印到 stderr；会话存于 SQLite FTS5，支持 list/show/search/resume 等子命令",
+    "uh web 在 127.0.0.1 提供 Web UI（三栏驾驶舱、工具卡片、命令面板、明暗主题），本地网关 uh router serve 暴露 OpenAI 兼容端点"
+   ],
+   "use_cases": [
+    "在无 API 密钥的本地环境（Ollama 或本地 OpenAI 兼容路由）运行带工具调用的 Agent 会话",
+    "通过 MCP 客户端接入 filesystem 等外部工具服务器并做工具调用",
+    "本地持久化会话管理与全文检索，或向其他工具提供 OpenAI 兼容的本地模型池端点"
+   ]
+  },
+  "sha": "8ab9abbd1ec3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c51dcb366245": {
+  "identity": {
+   "one_liner": "仅面向 PostgreSQL 的桌面 IDE，用服务器自身解析器做实时检查",
+   "review": "PlumeSQL 是一款只支持 PostgreSQL 的桌面 IDE，可在 macOS（Apple Silicon）、Windows x64 与 Linux x86_64 上运行，免费、无需账号，应用本体闭源，仓库中的扩展为 MIT 许可。它借助 PostgreSQL 自带解析器与服务器连接实现输入时的语句和 PL/pgSQL 检查，支持 PL/V8、PL/Python 函数编辑、图表建表、数据库词典及 SQL 文件转扩展工具。项目处于公开 beta，约每周发布一次。",
+   "highlights": [
+    "编辑器运行 PostgreSQL 自身解析器，服务器在不执行语句的情况下于输入时检查名称与类型，含 CTE、子查询与未写完的语句",
+    "SQL 文件可通过 @ 注释转为监控、仪表盘等工具，仓库含 200 多个免费扩展；内置 36 项重构，其余由扩展提供",
+    "支持图表设计数据库（手绘草图、逻辑模型或 Mermaid erDiagram 转 Tables），并以 Markdown 形式维护随数据库更新的 Database Dictionary"
+   ],
+   "use_cases": [
+    "日常编写与运行 PostgreSQL 查询，需要输入时的补全、类型检查与 PL/pgSQL 校验",
+    "生产库只读排查：用 @readonly、无 WHERE 的 UPDATE 标红及回滚内 EXPLAIN ANALYZE 等机制检查与诊断",
+    "团队维护数据库文档与工具：Database Dictionary、图表建模、把 SQL 查询打包成可分享的监控/仪表盘扩展"
+   ]
+  },
+  "sha": "c51dcb366245",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ef5367a54be": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 Windows 原生 Redis 兼容内存数据服务器",
+   "review": "Rexyra 是一个用 Rust 编写、面向 Windows 的 Redis 兼容内存数据服务器，实现 RESP2/RESP3 协议和 201 条 Redis 命令，数据文件采用 Redis 格式，可与 Redis 互换加载。它以单个可执行文件运行，支持 MSI 安装为 Windows 服务。注意它是单实例服务器，未实现复制、集群、streams、模块和 TLS，且尚无已知生产环境运行案例。",
+   "highlights": [
+    "实现 RESP2/RESP3 协议与 201 条 Redis 命令，覆盖字符串、哈希、列表、集合、有序集合、位图、过期、事务、Pub/Sub、Lua 脚本等类型，回复按 Redis 7.4 校验",
+    "RDB 快照与 AOF 采用 Redis 自身格式，与 Redis 7.4 相互可加载；后台保存不依赖 fork，支持 maxmemory 及八种淘汰策略",
+    "支持密码、ACL 用户规则与 protected mode；提供 MSI 安装为 Windows 服务（LocalService 账户）和单文件 zip 两种运行方式"
+   ],
+   "use_cases": [
+    "需要在 Windows 上原生运行 Redis 协议服务，不使用 WSL 或 Docker 的场景",
+    "使用 Redis 客户端库（如 StackExchange.Redis、redis-py、Jedis 等）访问 Windows 本地缓存或键值存储",
+    "需要 RDB/AOF 持久化、内存上限淘汰和 ACL 访问控制的单实例键值服务"
+   ]
+  },
+  "sha": "9ef5367a54be",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "258cbb08a734": {
+  "identity": {
+   "one_liner": "Hermes Agent 的本地优先长期记忆与上下文压缩插件，基于 SQLite 存储",
+   "review": "Chronicle 是一个 Hermes Agent 插件，提供持久化长期记忆和记忆感知的上下文压缩。数据以 SQLite 存于本机（默认 ~/.hermes/commons/db/chronicle/chronicle.db），无必需外部服务或 Python 依赖，要求 Python 3.9+。记忆采用事件溯源，附来源记录、更正、遗忘与访问控制工具；无嵌入模型时仍可用全文检索。通过 hermes plugins install 安装。",
+   "highlights": [
+    "提供 memory provider 与可选 context engine 两个插件槽位，捕获与检索钩子在 Hermes 下自动运行，无需守护进程",
+    "记忆事件溯源存储于本地 SQLite，包含来源、历史、更正、遗忘和访问控制工具，共约三十余个 agent 工具",
+    "检索在证据不足时回退到已捕获对话轮次并可弃答；无嵌入模型时全文召回仍可用，可选配本地 OpenAI 兼容嵌入服务"
+   ],
+   "use_cases": [
+    "为 Hermes Agent 会话保存用户偏好、决定与历史工作等长期记忆，跨会话召回",
+    "在长对话上下文压缩前持久化消息跨度，支持逐字节恢复",
+    "在无账户、无 API 密钥、无外部服务的本机环境中运行 agent 记忆库"
+   ]
+  },
+  "sha": "258cbb08a734",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28e03dd88260": {
+  "identity": {
+   "one_liner": "Zig 编写的实验性内存键值数据库，支持低成本分支",
+   "review": "ramusDB 是用 Zig 编写的实验性内存键值数据库，通过 redis-cli 以 RESP 协议连接，监听 6380 端口。核心机制是基于引用计数的持久化 HAMT：BRANCH 命令不复制数据，写操作通过写时复制仅复制共享路径，实现分支独立修改。仅实现 GET/SET/DEL 及分支管理等少量命令，无持久化、认证和完整 Redis 命令集，README 明确声明它不是 Redis 替代品。适用于实验与分支式数据操作场景。",
+   "highlights": [
+    "BRANCH 创建分支不复制数据，各分支共享未变更子树，通过写时复制独立修改",
+    "实现 GET、SET、DEL、BRANCH、USE、BRANCHES、DELBRANCH、PING、ECHO、HELLO、QUIT 命令",
+    "基于引用计数的持久化 HAMT 数据结构，fork 后写入开销随分支独占路径而降低"
+   ],
+   "use_cases": [
+    "需要按分支独立修改数据副本的场景，类似 git 分支的数据操作",
+    "通过 redis-cli 连接的本地键值读写实验",
+    "内存键值数据库与写时复制机制的学习与测试"
+   ]
+  },
+  "sha": "28e03dd88260",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3312,5 +3312,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "75fc03bc7baf": {
+  "identity": {
+   "one_liner": "本地优先的 AI Agent 记忆引擎，以可回放事件库和确认门管理长期记忆。",
+   "review": "Cosmic Phantom 是一个面向 AI Agent 的本地记忆引擎，基于 SQLite 和 Node.js 运行，MIT 许可。它将原始事件、待确认候选和活跃记忆分层存储，未经用户确认的候选不进入默认注入；检索默认使用 BM25 词法检索，本地向量检索为可选增强。适用于需要跨会话保留上下文并要求记忆可追溯的 Agent 接入场景。",
+   "highlights": [
+    "以 events.db 保存可重放原始事件，daily、索引、向量等派生层均可从真源重建",
+    "候选记忆与活跃记忆物理分离，写入和纠错操作要求 --user-confirmed --actor <id> 参数",
+    "内置 verify 命令检查来源覆盖、索引漂移、敏感内容出口等一致性问题"
+   ],
+   "use_cases": [
+    "为跨会话工作的 Agent 保存目标、下一步和阻塞状态，实现接力恢复",
+    "需要审计记忆来源和纠错记录的本地记忆治理流程",
+    "无本地向量模型环境下通过词法检索接入记忆能力"
+   ]
+  },
+  "sha": "75fc03bc7baf",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64f784541567": {
+  "identity": {
+   "one_liner": "自托管的 AI 编码代理变更报告评审平台",
+   "review": "verifair 是一个自托管的 Web 服务，供编码代理推送 Markdown 格式的变更评审报告，由人类阅读、选取文本评论并给出裁决。它自身不运行 AI，报告存于用户自己的 Postgres。流程为：代理推送草稿报告、作者签署后才进入团队评审、审阅者批准或要求修改，签名与裁决按版本保存。技术栈为 FastAPI、Jinja、htmx 与 Postgres，提供本地与共享两种模式，通过 docker compose 即可运行。",
+   "highlights": [
+    "提供 JSON API 供代理推送报告、读写评论并长轮询获取反馈，附带可通过 npx skills 安装的代理技能",
+    "支持按句子选取文本发起评论线程，线程默认阻塞，带 Conventional Comments 标签与按版本保存的签名和裁决",
+    "支持计划先行工作流、Mermaid 图渲染、执行证据附件、prompt coaching 及 Slack 通知，提供本地与带 OpenID 登录的共享模式"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Codex、OpenCode 等编码代理生成大部分代码的团队，需要人类审阅代理产出的变更意图与证据",
+    "需要在变更实现前先评审并批准设计计划的工作流场景",
+    "希望部署在自有基础设施上、将报告数据保存在自有 Postgres 中的个人或团队"
+   ]
+  },
+  "sha": "64f784541567",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02a1de5dadc4": {
+  "identity": {
+   "one_liner": "本地运行的智能体记忆引擎，符号短期记忆加分层长期记忆，经 MCP 提供服务",
+   "review": "InfinityDB 是一个开源自托管记忆引擎，用于为 AI 智能体持久化对话事实。写入与读取时不调用 LLM，默认安装无运行时依赖，数据存于本地 SQLite 或 Postgres。以 MCP 服务器形式接入 Claude Code、Cursor 等宿主，提供 18 个工具，支持按时间点回溯、跨租户策略隔离与可离线验证的审计导出。README 注明部分规划组件（Rust 核心、ONNX 模型、后台整合）尚未实现。",
+   "highlights": [
+    "写入与读取全程不调用 LLM、不需要 API key，运行于本地 SQLite 或 Postgres",
+    "L1 原子事实由本地规则抽取；单值事实可按时间戳自动取代旧值，recall 支持 as_of 时间点查询",
+    "每条事实包含 SHA-256 哈希链，可导出自包含 JSON 审计包并离线校验；提供 erase_with_receipt 删除回执"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Windsurf 等 MCP 宿主添加本地长期记忆",
+    "通过 infinitydb-migrate 导入 mem0 导出文件、通用 JSON/JSONL 或纯文本聊天日志",
+    "需要对智能体记忆做可验证审计与删除留痕的多租户场景"
+   ]
+  },
+  "sha": "02a1de5dadc4",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

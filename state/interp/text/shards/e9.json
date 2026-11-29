@@ -4086,5 +4086,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "444fd9598f6c": {
+  "identity": {
+   "one_liner": "基于共享 SQLite 文件的 CLI AI 代理间消息传递工具",
+   "review": "agmsg 让 Claude Code、Codex、Gemini CLI、Copilot CLI 等多个命令行 AI 代理通过共享的本地 SQLite 数据库直接互发消息。实现为 Bash 脚本加 sqlite3，无需守护进程、套接字或消息中间件；依赖 bash 与 sqlite3，Windows 需经 Git Bash 运行。适合同时运行多个代理会话、希望代理间传递任务或代码审查结果的开发者。",
+   "highlights": [
+    "以 WAL 模式 SQLite 文件作为共享存储，支持多读单写，消息在会话结束后保留，可用 history.sh 重放历史房间",
+    "发送为 send.sh 追加一行记录，接收通过 hook 或 Monitor 流读取共享文件，运行时无守护进程、无套接字、无 broker",
+    "支持 npm/npx、Claude Code 插件市场、git clone 脚本三种安装路径，安装位置统一为 ~/.agents/skills/agmsg/"
+   ],
+   "use_cases": [
+    "让 Claude Code 与 Codex 等不同 CLI 代理之间互发任务请求或代码审查消息",
+    "多个代理会话组成团队协作，无人在中间转抄消息",
+    "通过 history.sh 将历史房间回放给新代理以恢复上下文"
+   ]
+  },
+  "sha": "444fd9598f6c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5b628e16300": {
+  "identity": {
+   "one_liner": "面向 Bun 的任务队列库，默认内存/SQLite 存储，无需 Redis。",
+   "review": "bunqueue 是运行在 Bun 上的任务队列，提供嵌入式与服务端（TCP）两种模式。默认使用内存，配置 dataPath 后以单个 SQLite 文件持久化；扩展时可切换 PostgreSQL 16–18 多代理模式。生产者/worker 客户端支持 Node.js、Deno、Python、Go 等语言；仅服务器与嵌入式模式要求 Bun（≥1.4.0），MySQL 不受支持。API 与 BullMQ 兼容（Queue、Worker、FlowProducer 等）。",
+   "highlights": [
+    "内置 MCP 服务器（79 个工具）、DLQ、cron 调度、SQLite S3 备份",
+    "提供 Queue、Worker、QueueEvents、FlowProducer 等 BullMQ 兼容 API 及 QueuePro/WorkerPro 别名",
+    "支持四种 Docker 镜像变体（Alpine/Debian/slim/distroless）与八种平台的独立可执行文件"
+   ],
+   "use_cases": [
+    "嵌入式或单服务器部署中用 SQLite 文件持久化任务",
+    "基于 PostgreSQL 的多代理集群",
+    "需要调度器能力的 AI 代理与自动化流程"
+   ]
+  },
+  "sha": "c5b628e16300",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8ee50bf4d9e": {
+  "identity": {
+   "one_liner": "可自托管的 GTM 信号编排平台，基于信号表驱动 agent 列执行研究",
+   "review": "OpenBower 是一个自托管的开源 GTM 编排层，将融资信号或自定义 webhook 事件记录为表格行，行进入时由 agent 自动研究并填写，完成后经签名 webhook 同步到 CRM。模型由用户自行接入任何 OpenAI 或 Anthropic 兼容端点，无内置模型；搜索依赖 Serper 或回退到 DuckDuckGo。适合能自行运行代码与计算的团队；托管版本仍在开发中，ee/ 目录保留用于未来商业功能。",
+   "highlights": [
+    "提供融资信号与自定义 webhook 信号，事件落为表格行并逐条记录到 sheet",
+    "支持接入任意 OpenAI 或 Anthropic 兼容模型端点，配置于 config/providers.toml",
+    "每条 agent 输出附带置信度与推理说明，低置信度结果等待人工确认"
+   ],
+   "use_cases": [
+    "跟踪符合阶段、金额与描述条件的融资轮次并自动补充研究信息",
+    "通过 Send webhook 列将完成的行同步到 CRM、邮件序列或自动化流程",
+    "在本地笔记本上用 Ollama 或 vLLM 运行模型，自托管执行数据富化工作流"
+   ]
+  },
+  "sha": "d8ee50bf4d9e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

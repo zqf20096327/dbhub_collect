@@ -3548,5 +3548,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "914cc24a8c0a": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的 MCP 工具服务器，单一二进制捆绑 40 个文件/进程/网络/调试工具",
+   "review": "agent-tool 是一个用 Go 编写的 MCP 工具服务器，面向 Claude Code、Cursor、Codex CLI 等 MCP 兼容代理。它将文件编辑、进程管理、SSH/SFTP、MySQL/Redis、静态二进制分析、DAP 调试器和内存工具等 40 个工具打包为单个二进制文件，并通过配置文件（profile）机制控制暴露给模型的 schema 数量：默认 core 配置仅暴露 11 个 schema，core-lite 仅 5 个。文件工具保留编码（EUC-KR、Shift-JIS、GB18030）和缩进风格。",
+   "highlights": [
+    "提供 40 个工具，按 core/core-lite/coding/remote/analysis/full 配置文件控制暴露的 schema 数量，大文本响应默认 32K 字符、上限 128K，分页工具返回 next_offset/next_cursor",
+    "文件工具保留文件编码与行尾/缩进风格，支持 EUC-KR、Shift-JIS、GB18030 等编码读写与转换，Patch 逐行保留行尾",
+    "包含静态二进制分析（x86/x64/ARM 反汇编、借助 PDB/DWARF 类型反编译为 C、xref、函数边界）、DAP 调试器和进程内存读写工具；网络工具默认使用 ECH 与 DoH"
+   ],
+   "use_cases": [
+    "让 MCP 兼容代理编辑非 UTF-8 编码或使用 Tab 缩进的遗留项目文件",
+    "需要 SSH/SFTP 远程执行、MySQL/Redis 查询、HTTP 请求等运维操作与编码任务共用一个工具入口的场景",
+    "对 PE/ELF/Mach-O 文件做静态分析、反汇编、反编译，或对进程内存进行搜索、读取与调试的场景"
+   ]
+  },
+  "sha": "914cc24a8c0a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b0c0d9f546c": {
+  "identity": {
+   "one_liner": "独立运行的 Node MCP 服务器，为 Obsidian 仓库提供语义检索、知识图谱与笔记编辑能力",
+   "review": "obsidian-brain 是一个本地 stdio 进程形式的 MCP 服务器，直接读取磁盘上的 .md 文件，无需在 Obsidian 内安装插件。它通过 SQLite 索引实现标题粒度的分块语义检索（RRF 混合 FTS5 BM25）、PageRank/Louvain 图分析及笔记读写，支持 19 个 MCP 工具，供 Claude Desktop、Cursor 等 MCP 客户端调用。数据不出本机；首次启动需下载约 34 MB 嵌入模型并自动建索引。",
+   "highlights": [
+    "提供 19 个 MCP 工具，覆盖检索、图谱分析（find_connections、rank_notes、detect_themes）与笔记增删改写",
+    "支持本地嵌入模型，可经环境变量切换 Ollama、llama.cpp、LM Studio 等 OpenAI 兼容 /v1/embeddings 服务",
+    "以单一 stdio 进程运行，无需 Obsidian 运行或 REST API 插件；写入落盘后增量重建受影响文件的索引"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Claude Code、Cursor 等 MCP 客户端中通过自然语言检索和编辑 Obsidian 仓库笔记",
+    "对仓库做图谱分析，如查找连接路径、识别主题聚类、按影响力排序笔记",
+    "处理任意存放 .md 文件的文件夹，Obsidian 应用本身可不安装或处于关闭状态"
+   ]
+  },
+  "sha": "3b0c0d9f546c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50b586d68e35": {
+  "identity": {
+   "one_liner": "基于斯柯达官方公开API的自托管行程追踪、充电记录与远程控制工具",
+   "review": "该项目面向斯柯达车主，通过MyŠkoda应用生成的API密钥读取车辆状态，无需账户密码。行程与充电记录由轮询读数推导而来，历史数据存储在本地SQLite数据库中。README明确指出API存在约每小时20次的请求配额限制，不支持历史数据查询，也无法实现锁车、鸣笛等功能，仅限个人使用。",
+   "highlights": [
+    "使用斯柯达官方公开API并以API密钥认证，不需要账户密码，数据存储在本地SQLite",
+    "提供行程与充电记录推导、CSV导出/导入、电池SoC历史、统计图表、地图与活动时间线等功能",
+    "支持Docker部署、Home Assistant的MQTT Discovery集成、JSON API、演示模式及十五种界面语言"
+   ],
+   "use_cases": [
+    "自托管记录斯柯达电动车的行程、充电与能耗成本",
+    "通过网页界面远程控制充电开关、充电上限、空调与通风等车辆功能",
+    "将车辆状态接入Home Assistant进行本地化监控"
+   ]
+  },
+  "sha": "50b586d68e35",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

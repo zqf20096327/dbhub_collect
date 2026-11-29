@@ -3434,5 +3434,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "47764790c739": {
+  "identity": {
+   "one_liner": "基于 Internet Computer 的自托管后端平台，项目运行于 WASM 容器",
+   "review": "Juno 是一个用于托管静态网站、构建 Web 应用并运行 Serverless 函数的开源平台，项目各自运行在独立 WASM 容器中。提供认证、数据存储、文件存储、分析、监控与快照等模块，支持 TypeScript 或 Rust 编写函数，并通过 CLI 或 GitHub Actions 部署。README 明确标注该项目已弃用、不再维护，不建议用于新项目。",
+   "highlights": [
+    "提供认证、Datastore、文件存储、托管、Serverless 函数、分析、监控与快照模块",
+    "支持用 TypeScript 或 Rust 编写 Serverless 函数并部署到 WASM 容器",
+    "提供 juno emulator 本地仿真环境，可用 Docker 或 Podman 运行"
+   ],
+   "use_cases": [
+    "托管静态网站与前端应用",
+    "在自有 WASM 容器中运行后端逻辑与数据存储",
+    "使用模板（npm create juno）快速搭建网站、博客或 Web 应用"
+   ]
+  },
+  "sha": "47764790c739",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28a7fcd1673a": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理任务编排控制面，基于 ACP 驱动编码代理完成软件交付",
+   "review": "MAIster 是一个部署在自有基础设施上的共享工作区，团队通过项目看板发起任务，任务绑定版本固定的 Flow 包，由 supervisor 在隔离的 git worktree 中运行 ACP 编码代理（Claude Code、Codex 等），并设置人工输入与证据门控后进入评审和发布。包含 Next.js 控制面、Fastify supervisor 与 MCP 门面三个组件，支持 Linux/macOS（Windows 需 WSL2）。当前为 beta，作者注明尚不具备生产级隔离与 SSO 等能力。",
+   "highlights": [
+    "通过 Agent Client Protocol (ACP) 为每个会话生成独立的适配器进程，并在该边界强制执行能力限制",
+    "提供版本固定的 Flow 包安装机制，组合代理、CLI 步骤、门控与编排步骤",
+    "内置看板、Run 历史共享、人工输入请求、评审与 PR/分支发布等控制面功能，状态由 PostgreSQL 持久化"
+   ],
+   "use_cases": [
+    "团队在私有代码仓库上以看板分配任务并由 AI 编码代理执行，成员在同一任务上跟进 Run、回答问题或评审变更",
+    "需要在自有基础设施上运行多个执行主机并保留可审计运行记录的场景",
+    "在仓库之外将工作分配给公司成员响应事件（README 提及的非仓库任务分配）"
+   ]
+  },
+  "sha": "28a7fcd1673a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bac202e98e5a": {
+  "identity": {
+   "one_liner": "自带研究代理的开源 CRM，研究结果以带引用的结构化记录入库",
+   "review": "Batuda 是一个以研究代理为核心、围绕其构建的 MIT 开源 CRM，面向需要找联系人、发邮件、跟进并留存记录的机构或个人。研究运行必须每条发现附引用，结果以五种类型化 schema 输出，写入 CRM 需经提案确认；邮箱凭据 AES-256-GCM 加密，多租户靠 Postgres RLS 隔离。运行需 Node 24、pnpm 10、Postgres 与 S3 兼容存储，无一键部署包。",
+   "highlights": [
+    "研究发现的每个字段携带来源页面引用与置信度，页面快照存档；搜索、抓取、提取、LLM 各层均有缓存",
+    "提供商以角色端口（search/scrape/registry/enrich/verify/report）经环境变量选择，带回退链与零成本本地 stub",
+    "通过自有 IMAP/SMTP 收发邮件，MCP 服务器提供 90+ 类型化工具，OAuth 2.1 鉴权"
+   ],
+   "use_cases": [
+    "小型代理机构或独立创始人跟踪客户、投资人并自动化资料调研",
+    "通过 AI 聊天客户端（Claude/ChatGPT/n8n）操作 CRM 数据",
+    "自托管场景下使用自有搜索、模型与邮箱服务密钥运行研究流程"
+   ]
+  },
+  "sha": "bac202e98e5a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50edd285c238": {
+  "identity": {
+   "one_liner": "零云端本地优先的 AI 工程栈，含 SQLite FTS5 记忆、双视口浏览器与 Rust 终端。",
+   "review": "The Iron Stack 是一套 MIT 许可的本地优先 AI 编程辅助工具集，包含三个组件：iron 记忆 MCP 服务器（SQLite FTS5 + 512 维混合 RRF 排序，含 6 个 MCP 工具、`iron ui` 界面、10 个 skills 和 7 个 subagents）、26 工具的双视口浏览器 iron-browser（公测版）、以及 Rust+GPUI 终端 iron-term（预览版）。通过 stdio MCP、Unix socket 和 SSH 接入 Claude Code、Codex、Cursor 等编码代理，数据存储在本地 memory.db，无需云端 API 密钥。各组件版本阶段不同，iron-browser 与 iron-term 尚处早期。",
+   "highlights": [
+    "提供 6 个记忆 MCP 工具（memory_search/memory_get/memory_related/memory_remember/memory_feedback/system_graph），支持 FTS5 BM25 + RRF 混合排序、角色作用域和 UTF-8 字节上限（--max-bytes 256..65536）",
+    "支持通过 SSH 将一台主机的 SQLite WAL 存储作为多设备记忆中心，无需开放端口；system_graph 可从 Axum 路由、reqwest 客户端等提取跨仓库调用关系，刷新按文件 blob 哈希增量进行",
+    "iron-browser 提供 390×844 与 1280×720 双视口同窗镜像操作，26 个 MCP 工具，HTTP/WS/SSE/SFS2X 请求合并为单次上游飞行"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等 CLI 编码代理提供本地持久化记忆与跨会话知识检索",
+    "多台设备经 SSH 共享一份权威记忆库，避免同步冲突且不经云服务",
+    "在开发中同时验证移动端（390×844）与桌面端（1280×720）页面行为"
+   ]
+  },
+  "sha": "50edd285c238",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adc56f16ed6a": {
+  "identity": {
+   "one_liner": "单二进制 Go+SQLite 自托管无 Cookie 网站分析与在线监测工具",
+   "review": "Scout 是一个自托管网站分析工具，用 Go 编写并将前端嵌入单个静态二进制文件，数据存于 SQLite。它提供流量统计、访客会话、留存热力图、Core Web Vitals 采集和站点在线状态/SSL 到期监测，无 Cookie 且不落盘存储原始 IP。适合希望在自有服务器、小型 VPS 或 Android/Termux 上运行分析服务且不依赖外部数据库的用户。需自行构建前端并编译，或使用 Docker Compose 部署。",
+   "highlights": [
+    "编译为单个静态二进制，内嵌前端资源，README 标注运行内存约 18–25 MB、上限 28 MB，追踪脚本 gzip 后小于 1 KB",
+    "无 Cookie 设计：访客会话使用每日轮换的 HMAC-SHA256 哈希，留存队列使用月度加盐哈希，原始 IP 不写入磁盘",
+    "支持 Core Web Vitals（LCP/INP/CLS）采集、window.onerror 崩溃捕获、60 次在线心跳检测、SSL 到期跟踪及 Discord/Slack webhook 通知"
+   ],
+   "use_cases": [
+    "在低配 VPS、树莓派或 Android 手机（Termux）上自托管网站流量分析",
+    "采集真实用户 Core Web Vitals 与前端 JS 运行时错误报告",
+    "监测站点可用性、SSL 证书到期并通过 webhook 接收停机通知"
+   ]
+  },
+  "sha": "adc56f16ed6a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

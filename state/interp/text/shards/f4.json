@@ -3481,5 +3481,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9cb5cc0796a1": {
+  "identity": {
+   "one_liner": "用于 Supabase 的 Swift SDK，整合认证、数据库查询、实时订阅与文件存储",
+   "review": "该仓库是 Supabase 官方 Swift SDK，供 iOS、macOS 等 Apple 平台应用连接 Supabase 后端。SDK 拆分为 Auth、PostgREST、Realtime、Storage、Functions 等模块，可整体引入或按需单独引用；会话默认存于 Keychain，并通过 supabase-typegen 依据数据库 schema 生成 @Table 结构体。要求 Swift 6.2+，Linux/Android/Windows 可运行但非官方支持。",
+   "highlights": [
+    "包含 Auth（认证与会话管理）、PostgREST（REST 查询 Postgres）、Realtime（WebSocket 订阅变更）、Storage（文件管理）、Functions（调用 Edge Functions）等模块，可整体或单独引入",
+    "提供 supabase-typegen 可执行文件，通过 `supabase gen types --lang swift` 依据 schema 生成 @Table 结构体",
+    "在 Apple 平台将会话存储于 Keychain，SwiftUI 提供 @Observable 的 AuthModel 用于会话状态跟踪"
+   ],
+   "use_cases": [
+    "为 iOS/macOS/tvOS/watchOS/visionOS 应用接入 Supabase 认证、数据库查询与实时事件",
+    "在 Swift 应用中上传下载 Storage 文件、以 JSON 调用 Edge Functions 或流式读取响应",
+    "自托管 Supabase 的团队使用 Swift 客户端访问其服务（仅保证与各服务最新版本兼容）"
+   ]
+  },
+  "sha": "9cb5cc0796a1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02af4b72603a": {
+  "identity": {
+   "one_liner": "基于 pg_upgrade --link 实现自动检测并升级 PostgreSQL 数据目录版本的 Docker 镜像",
+   "review": "该 Docker 镜像启动时检测既有 PostgreSQL 数据目录的版本，必要时通过 pg_upgrade 的 --link 选项执行原地升级，随后启动服务并移除旧集群数据。镜像提供 Alpine 与 Debian 两种基础版本，支持 one-shot 单次升级模式和 Bitnami 容器数据迁移。因采用原地升级，README 要求使用者须自备备份，且不要额外配置 healthcheck。",
+   "highlights": [
+    "自动检测数据目录中的 PostgreSQL 版本并使用 pg_upgrade --link 原地升级到目标版本",
+    "提供 PGAUTO_ONESHOT 单次升级模式，可通过 Kubernetes initContainer 运行",
+    "支持从 Bitnami 镜像升级，自动补齐配置文件并处理 999/1001 用户 ID 差异"
+   ],
+   "use_cases": [
+    "需要升级 PostgreSQL 大版本时替代手动 pg_upgrade 流程",
+    "将 Bitnami Postgres 容器的数据迁移到官方镜像体系的场景",
+    "在 Kubernetes 中以 initContainer 形式执行一次性数据库版本升级"
+   ]
+  },
+  "sha": "02af4b72603a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81ebc0668ab0": {
+  "identity": {
+   "one_liner": "基于 go-kratos 的用户行为分析平台，经 Kafka 将埋点写入 OLAP 数仓",
+   "review": "GoWind UBA 是一个用户行为分析平台，包含 25 个分析模型（事件、漏斗、留存、归因、路径、分群及游戏专项等），由多端 SDK 采集事件经 Kafka 写入 Doris，配合 Superset 做报表，支持多租户与风险告警。需 Go 1.25+、Docker 等环境，提供 full_deploy 与 libs_only 两种部署模式。注意：ClickHouse 分支目前为编译期关闭状态，实际仅运行 Doris 入仓管道。",
+   "highlights": [
+    "提供 25 个分析模型，分为通用行为分析、用户深度洞察与游戏专项三类，覆盖漏斗、留存、归因、LTV、PCU 等指标",
+    "提供 11 种平台的采集 SDK（Web、Android、iOS、Flutter、Unity/C#、Unreal 等），事件由 Collector 写入 Kafka，经 Doris Routine Load 入仓",
+    "包含持久化用户分群、AB 实验、指标阈值告警、定时报告、ID-Mapping、rrweb 会话回放与多渠道通知功能"
+   ],
+   "use_cases": [
+    "网站/App 用户行为分析：通过漏斗、留存、路径等模型分析转化与流失",
+    "游戏运营数据：关卡卡关率、付费分层、LTV、滚服留存与经济系统监控",
+    "接入服务端事件源（支付、订单、风控）并配合风险规则引擎进行实时告警"
+   ]
+  },
+  "sha": "81ebc0668ab0",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2edc60a6314c": {
+  "identity": {
+   "one_liner": "自托管规范工作区，从代码库逆向提取功能规格并经 MCP 与 AI 客户端同步",
+   "review": "Lyriks Community Edition 是一个自托管的开源工作区，用于将代码库逆向整理为包含功能、规则、界面和数据的规格文档。AI 编码客户端通过 MCP 读取代码并写入规格，用户在浏览器中查看。安装需从官网获取免费激活密钥，镜像为 x86-64 架构，Apple Silicon 经 Rosetta 运行，不支持 ARM Linux。社区版限单用户单项目，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "通过 MCP（HTTP 端点 /mcp）供 Claude Code、Cursor、Copilot 等 MCP 客户端读取和写入规格",
+    "以图结构存储功能、规则、界面、数据，并检查规格中的缺口和矛盾，关联代码与文档来源",
+    "本地容器化运行，项目数据存于本地，无遥测，支持接入用户自选的 LLM"
+   ],
+   "use_cases": [
+    "从现有代码库生成结构化的产品规格，供团队成员查阅代码实现依据",
+    "为 AI 编码客户端提供集中的项目规格与上下文，作为其读写知识库",
+    "记录文档、工单与代码之间不一致的位置，用于梳理遗留系统的行为"
+   ]
+  },
+  "sha": "2edc60a6314c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "26ae534b3c66": {
+  "identity": {
+   "one_liner": "面向 Kubernetes 的 MySQL/PostgreSQL 数据库控制平面，经 Hub 与环境架构统一管理。",
+   "review": "PDS 是运行在自有 Kubernetes 集群上的 MySQL 与 PostgreSQL 控制平面，供平台工程师在单一 UI 中创建、连接、扩缩容、备份、恢复、监控和删除数据库，并可提交 Percona 支持工单。其架构为 Hub 加多个连接环境：Hub 不运行数据库，各环境通过 agent 与 Flux 落地 Instance 文件并由 OpenEverest 调和为 Percona Operator 集群。项目处于 alpha 阶段，尚无向后兼容承诺；每个数据库需要一个 LoadBalancer Service，在云上会产生费用。",
+   "highlights": [
+    "提供 Dev/Staging/Prod 三种资源档案，可在固定上限内覆盖 CPU、内存、存储与成员数",
+    "支持按需或按计划备份、恢复到新数据库，并通过 PMM 查看监控指标",
+    "可创建 AWS 托管环境（专用 VPC、EKS 集群、备份桶），或接入用户自建集群"
+   ],
+   "use_cases": [
+    "平台工程师在自有 Kubernetes 集群上集中管理多个 MySQL/PostgreSQL 实例",
+    "通过本地 kind 集群 lab 在单机上体验完整 Hub-环境拓扑",
+    "在 AWS 账户中一键构建带网络与备份桶的托管数据库环境"
+   ]
+  },
+  "sha": "26ae534b3c66",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "280cd0412b99": {
+  "identity": {
+   "one_liner": "基于 SQLyog 社区版的 Qt 6 跨平台数据库客户端，支持五种数据库。",
+   "review": "OpenYog 是 SQLyog 社区版的分支，将原 Windows 专用界面改为 Qt 6 实现，可在 Linux 和 Windows 上运行，连接 MySQL/MariaDB、PostgreSQL、SQLite 和 MongoDB。提供查询编辑器、Schema Designer、可视化 Query Builder、模式/数据同步、外部数据导入（CSV、Excel、其他连接）等功能，密码存于系统密钥链，无遥测。项目处于早期版本（0.1.2），HTTP 隧道与定时备份尚未实现，Windows 版此前仅在 wine 下测试。",
+   "highlights": [
+    "在单一工具中连接 MySQL/MariaDB、PostgreSQL、SQLite 和 MongoDB，支持 SSL/TLS 与 SSH 隧道",
+    "提供 Schema Designer 图形化设计与可视化 Query Builder，以及 Schema Sync / Data Sync 数据库比对脚本生成",
+    "支持从 CSV、Excel (.xlsx) 或其他连接导入数据并自动检测列类型，MongoDB 端支持聚合管道与文档编辑"
+   ],
+   "use_cases": [
+    "需要在 Linux 桌面使用 SQLyog 风格菜单、工具栏和快捷键的数据库管理场景",
+    "需要跨 MySQL、PostgreSQL、SQLite、MongoDB 多种数据库进行查询、表数据编辑与模式管理的日常工作",
+    "需要在两个数据库之间执行结构/数据比对同步，或从 CSV、Excel 导入数据的场景"
+   ]
+  },
+  "sha": "280cd0412b99",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3285,5 +3285,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cb4300be2de6": {
+  "identity": {
+   "one_liner": "腾讯会议命令行工具，通过 OAuth2 设备码授权操作会议、录制与参会报告。",
+   "review": "这是腾讯会议官方 CLI，命令名为 tmeet，供需要在终端或 AI Agent 中操作腾讯会议的用户使用。基于腾讯会议开放平台 OAuth2 设备码流程登录，凭证以 AES-256-GCM 加密存储于 ~/.tmeet/ 目录。可用 npm 安装或用 Go 源码构建，并附 CLI-SKILL 供 Agent 集成；README 明确提示接入 AI Agent 存在数据泄露与越权风险，需自行评估。",
+   "highlights": [
+    "提供会议管理（创建、查询、更新、取消、周期性会议、受邀成员）、录制管理（录制下载地址、智能纪要、逐字稿搜索与分享设置）及参会报告、通讯录检索等子命令",
+    "采用 OAuth2 设备码授权，凭证使用 AES-256-GCM 加密保存，支持 --format/--compact 全局输出控制与 --page-token 统一分页",
+    "可通过 npm 全局安装或 Go 源码构建，运行于 macOS、Linux、Windows"
+   ],
+   "use_cases": [
+    "在终端中批量创建、查询、取消会议或管理周期性会议",
+    "查询录制文件、获取下载地址、检索逐字稿与智能纪要内容",
+    "将会议操作接入 AI Agent 工作流（附 CLI-SKILL），并在授权范围内执行会务操作"
+   ]
+  },
+  "sha": "cb4300be2de6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c304c2bd62a6": {
+  "identity": {
+   "one_liner": "仅用 Rust 标准库从零实现的 SQL 数据库教学项目",
+   "review": "onyxdb 是用 Rust 标准库从零编写的 SQL 数据库，目标是理解数据库内部机制。项目分层组织为多个 crate，目前仅完成存储基础层：带校验和的固定大小页面文件、缓冲池、部分写前日志（WAL）和键值接口；B-tree、LSM、MVCC、SQL、网络服务等均处于计划或进行中阶段。每个里程碑都是可运行版本，采用模型测试和持续崩溃注入验证。仓库标注为早期进行中项目，MIT 协议。",
+   "highlights": [
+    "仅依赖 Rust 标准库，按 crate 分层实现 filesystem、pagefile、bufpool、wal、kv 等组件",
+    "已完成带校验和与空闲链表的固定大小页面存储、页面缓冲池，以及崩溃后可重放的部分 WAL",
+    "所有已实现层通过内存文件系统上的模型测试验证，且每次写入后进行崩溃注入"
+   ],
+   "use_cases": [
+    "学习存储引擎内部实现，如页面布局、缓冲池和写前日志机制",
+    "阅读项目源码和 docs/adr 中的设计决策记录，研究数据库分层构建路径",
+    "按里程碑（M1 键值存储到 M6 双引擎）观察 SQL 数据库的渐进式构建过程"
+   ]
+  },
+  "sha": "c304c2bd62a6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8223ed3ebc1": {
+  "identity": {
+   "one_liner": "GaussDB/openGauss 诊断智能体后端，含网关、K8s 隔离环境与技能包发布",
+   "review": "该项目是 GaussDB 数据库智能体的后端，将 opencode 与诊断技能部署进 Kubernetes，按用户分配 Pod 或池化槽位，状态存于 NAS；网关负责认证、环境分配与反向代理。仓库作为唯一发布出口，提供源码、诊断/知识库导入技能包分支、容器镜像与离线交付包。适用于部署面向 DBA 的诊断对话环境的实施与运维团队；技能包需配合设置 GSDB_SKILLS_DIR 并导入白名单增量。",
+   "highlights": [
+    "接入网关提供身份认证、环境分配与反向代理，按需创建 Pod 或使用固定池化槽位",
+    "提供 17 个诊断技能与 133 条白名单脚本，附部署自检工具核对版本、白名单与执行权限",
+    "支持 K8s 与 openFuyao 沙箱（预览）两种运行模式，提供 amd64/arm64 双架构镜像与离线交付包"
+   ],
+   "use_cases": [
+    "为 DBA 与运维人员部署 GaussDB 诊断对话环境（指标异常、SQL 调优、锁堵塞、存储过程分析等）",
+    "在离线/内网环境通过离线交付包与 OCI 沙箱模板完成部署",
+    "通过发版台执行资源扫描、按槽位在线替换、冒烟验证与回滚"
+   ]
+  },
+  "sha": "a8223ed3ebc1",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

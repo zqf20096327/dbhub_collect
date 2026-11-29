@@ -3324,5 +3324,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cb4fddca8993": {
+  "identity": {
+   "one_liner": "基于 TypeScript 的 ORM，以可读查询替代 SQL，经扩展 SPI 支持多数据库",
+   "review": "Prisma 8 是 Prisma ORM 的 TypeScript 重写版，供 Node.js/TypeScript 开发者以可读查询替代 SQL 编写数据库访问代码，支持 PostgreSQL、MongoDB、SQLite、MySQL、MariaDB。它为 AI 代理提供 SKILL.md 技能文件，数据库驱动通过公共 SPI 扩展实现。注意：8.0 发布前所有包均为候选版本，MySQL/MariaDB 为 Early Access。",
+   "highlights": [
+    "支持通过 npm create prisma 或 npx prisma orm init 安装，提供 Next.js、Hono、Nuxt 等应用模板",
+    "为 Claude Code、Cursor、Devin 等代理运行时安装 SKILL.md 技能文件，技能随所安装的 Prisma 包分发",
+    "提供公共 SPI 扩展机制，已有 pgvector、PostGIS、Supabase、可搜索加密等扩展"
+   ],
+   "use_cases": [
+    "在 TypeScript 项目中以可读查询替代 SQL 访问 PostgreSQL 或 MongoDB",
+    "为 Claude Code、Cursor 等 AI 代理提供数据库操作技能以驱动模型与查询变更",
+    "基于 SPI 编写扩展以集成自有数据库、工具或库"
+   ]
+  },
+  "sha": "cb4fddca8993",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3ac87b6daac": {
+  "identity": {
+   "one_liner": "SQL Server 与 PostgreSQL 性能监控工具，含采集器、实时告警与 MCP 服务器",
+   "review": "该项目为 SQL Server 与 PostgreSQL 提供性能监控，包含数据采集、实时告警、图形化执行计划查看和用于 AI 分析的 MCP 服务器。它有两个版本：Lite 是桌面应用，远程按需监控，数据存于本地 DuckDB 与 Parquet 文件，不向被监控服务器安装组件；Darling 是运行于 Windows 或 Linux 的服务，7×24 采集并写入中央 PostgreSQL 存储。数据保留在用户本地环境。适用于需要监控这些数据库实例的 DBA 与数据库团队。",
+   "highlights": [
+    "支持 SQL Server 2016 SP2 至 2025、Azure SQL、AWS RDS，以及 PostgreSQL 14–19（含 RDS、Aurora、Azure Database for PostgreSQL），对 PostgreSQL 10–13 尽力支持",
+    "内置 MCP 服务器，可将告警交给用户自行运行的 AI 代理；Darling 版可授权代理执行改静默、强制 Query Store 计划、终止会话等操作，每项功能默认关闭并可逐服务器开关",
+    "Lite 版将数据存储于本地 DuckDB 与 Parquet 文件；两个版本均不向外部发送数据"
+   ],
+   "use_cases": [
+    "用 Lite 桌面应用按需远程监控多台 SQL Server，无需在被监控服务器安装组件",
+    "用 Darling 在 Windows 或 Linux 上 7×24 采集多实例数据，集中存入 PostgreSQL 并通过查看器或 Web 仪表盘访问",
+    "通过 MCP 服务器把监控数据接入 AI 代理做分析，或在授权下执行计划强制、会话终止等处置操作"
+   ]
+  },
+  "sha": "e3ac87b6daac",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77f076a50e92": {
+  "identity": {
+   "one_liner": "C 语言编写的客户管理 REST API，使用 SQLite、cJSON 与 libmicrohttpd",
+   "review": "该项目是一个用 C 编写的客户管理 REST API，面向希望在 Linux 本地环境中学习和实践的开发者。它通过 GNU libmicrohttpd 提供 HTTP 端点，以 SQLite 做持久化（数据库自动生成于 data/clients.db），用 cJSON 解析和生成 JSON。提供完整的客户 CRUD、基本姓名/邮箱校验、邮箱唯一约束（重复返回 409）、16 KiB 请求体上限、参数化 SQL 查询和健康检查端点，编译为单文件 api-server 后运行在 8080 端口。README 明确说明其面向学习与本地运行，CORS 允许任意来源，生产部署前需自行补充认证、HTTPS、限流、日志等安全配置。",
+   "highlights": [
+    "提供客户 CRUD 端点、/api/health 健康检查，返回 JSON 响应与对应 HTTP 状态码",
+    "包含基本姓名/邮箱校验、邮箱唯一约束（重复返回 409）、16 KiB 请求体上限和参数化 SQL 查询",
+    "依赖 GCC、SQLite、cJSON 和 GNU libmicrohttpd，单文件编译后在 localhost:8080 运行"
+   ],
+   "use_cases": [
+    "学习和演示如何在 C 中结合 SQLite、cJSON 与 libmicrohttpd 构建 REST API",
+    "本地开发环境中的客户数据管理接口",
+    "参考基于 libmicrohttpd 的 HTTP 端点组织、JSON 响应格式与参数化 SQL 用法"
+   ]
+  },
+  "sha": "77f076a50e92",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "180c73cb0558": {
+  "identity": {
+   "one_liner": "OceanBase 前置应用后端，以纯 HTTP 提供鉴权、文档、文件、实时与访问规则。",
+   "review": "OceanGate 是部署在 OceanBase 键值数据库之前的网关式应用后端，为 Web 应用提供邮箱注册登录、JSON 文档集合、文件桶、SSE 实时事件和按集合/桶配置的访问规则。它是一个仅用 Go 标准库构建的单一静态二进制，支持平台模式（含开发者控制台）与单应用模式两种运行方式。",
+   "highlights": [
+    "单一 Go 静态二进制，仅用标准库，通过 HTTP 提供鉴权、文档 CRUD、文件桶和 SSE 实时事件",
+    "访问规则支持 public、authenticated、owner、service 四级，按集合/桶和操作粒度配置；未列出的集合默认仅 service 可用",
+    "提供无依赖的 ES 模块 JS SDK（浏览器、Node 18+、Deno、Bun）及 REST API，文档支持过滤、merge-patch 更新和乐观锁"
+   ],
+   "use_cases": [
+    "希望浏览器前端直接读写 OceanBase 数据、不自行编写后端的 Web 应用",
+    "需要为多个应用托管独立项目（各自密钥、用户、规则）的平台模式部署",
+    "用单个 Go 二进制配置单应用后端，规则以 JSON 文件管理"
+   ]
+  },
+  "sha": "180c73cb0558",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

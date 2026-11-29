@@ -3568,5 +3568,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "56af6a52293e": {
+  "identity": {
+   "one_liner": "读取 MaxMind GeoIP2/GeoLite2 .mmdb 文件的 Go IP 地理信息查询库",
+   "review": "该库基于 Go 的 maxminddb 读取器实现，用于解码 GeoLite2 与 GeoIP2 的 .mmdb 数据库记录，支持 City、Country、ASN、ISP、Enterprise 等多种数据库类型。v2 版本使用 netip.Addr 并加入 Network、IPAddress 字段与 HasData() 方法。适合需要在 Go 程序中查询 IP 关联数据的开发者；需自行获取数据库文件，且不支持的类型返回 UnknownDatabaseTypeError。close 时需注意并发调用限制。",
+   "highlights": [
+    "支持读取 GeoLite2 与 GeoIP2 多种数据库类型（City、Country、ASN、ISP、Domain、Enterprise、Anonymous IP 等），查询方法可被多个 goroutine 并发调用",
+    "v2 相比 v1 减少约 56% 的内存分配和 34% 的内存使用，结果结构体包含 JSON 标签并可序列化为 JSON",
+    "结果结构体包含 Network 与 IPAddress 字段，并提供 HasData() 方法判断是否查到数据"
+   ],
+   "use_cases": [
+    "在 Go 服务中根据 IP 地址查询城市、国家、经纬度等地理信息",
+    "结合 ASN/ISP/Connection Type 数据库获取 IP 的自治系统号、运营商与连接类型",
+    "结合 Anonymous IP 数据库识别代理或匿名网络相关 IP"
+   ]
+  },
+  "sha": "56af6a52293e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b953b5a7dd70": {
+  "identity": {
+   "one_liner": "一款基于本地镜像缓存快速打开 GitHub PR 的桌面应用",
+   "review": "PR Cockpit 是一款面向 macOS 和 Linux 的 GitHub PR 审查桌面应用，通过 webhook 保持本地 SQLite 镜像同步，使队列、diff、检查日志和评论线程从磁盘渲染。以键盘操作为主，附带供人和编码代理使用的 CLI。依赖 Git 2.38+ 和 GitHub CLI 登录，不支持 Windows；GitHub 仍为数据源。",
+   "highlights": [
+    "本地镜像由 webhook 保持更新，PR 队列、diff、检查日志与审查线程从磁盘读取渲染",
+    "提供 CLI 与自定义 URL scheme（prcockpit://），支持从编辑器全局快捷键或链接直接打开 PR",
+    "队列按 ready to merge、your move、waiting 等分组，支持标签工作流与堆叠 PR 分组"
+   ],
+   "use_cases": [
+    "需要在本地图形界面中批量浏览和筛选多个仓库 PR 的开发者",
+    "使用编码代理（CLI agent）处理 PR 审查流程的自动化场景",
+    "处理堆叠 PR、需要按状态或标签组织审查队列的维护者"
+   ]
+  },
+  "sha": "b953b5a7dd70",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0891f144f089": {
+  "identity": {
+   "one_liner": "DSH Desktop 的任务计划与学习模式插件，数据存本机 SQLite。",
+   "review": "该插件为 DSH Desktop 提供任务计划与学习模式两类功能，面向需要在桌面端管理任务和学习进度的用户。安装须同时装入 plugin 与 study-preset 两个 bundle 并重启宿主；任务、书架、错题与皮肤保存在本机 SQLite，学习建议经 DSH 调用 DeepSeek。要求 DSH ≥ 0.2.1-rc.4，MIT 许可。",
+   "highlights": [
+    "提供任务树、日历、看板、已归档四种视图，支持提醒扫描与批量操作；包含 43 个工具",
+    "学习模式支持列表库、知识树、题库等知识库类型，含新学/复习分离与 0–10 熟练度机制",
+    "数据保存于本机 ~/.dsh/life-planner/，支持设置内导出/导入备份，提供皮肤 JSON 导入导出"
+   ],
+   "use_cases": [
+    "在 DSH Desktop 中进行任务规划：任务树建任务、日历改期、看板看状态",
+    "搭建学习工作区：书架导入文件或目录，按知识库出题、批改并记录错题与熟练度",
+    "跟踪学习习惯：查看近 14 天学习对话时长与任务完成情况汇总"
+   ]
+  },
+  "sha": "0891f144f089",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

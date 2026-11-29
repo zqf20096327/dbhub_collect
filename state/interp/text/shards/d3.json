@@ -3349,5 +3349,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cfe07c4ce18a": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core 与 EF Core 的客户管理示例 REST API，DDD 分层 + Docker Compose",
+   "review": "这是一个管理客户数据的 REST API 参考项目，基于 ASP.NET Core、Entity Framework Core 和 SQL Server，作者随 .NET 版本更新并用作应用结构参考。项目只含 Customer 一个实体，采用 DDD 分层（Domain/Application 不依赖 ASP.NET 与 EF Core），提供注册、JWT 登录及本人记录的增删改查。可通过 Docker Compose 一键启动应用与数据库，也可用 .NET 11 SDK 配合 user-secrets 本地运行。",
+   "highlights": [
+    "通过 Docker Compose 同时构建 API 并运行 SQL Server，首次启动自动建库迁移",
+    "分层架构中 Domain 与 Application 不依赖 ASP.NET 或 EF Core，业务规则可在无 Web 服务器和数据库情况下测试",
+    "使用 JWT（HMAC-SHA256）认证，含安全戳机制，改密或删号后旧令牌失效"
+   ],
+   "use_cases": [
+    "作为 ASP.NET Core 项目分层组织的参考模板快速搭建新 API",
+    "学习 EF Core Code First 迁移与 Docker Compose 本地开发流程",
+    "演练 JWT 认证、角色授权（普通用户/管理员）与集成测试实践"
+   ]
+  },
+  "sha": "cfe07c4ce18a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "031ea28be727": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的本地优先可审计记忆控制平面，提供受治理的检索与执行证据记录",
+   "review": "AtMem 是一个为 OpenClaw、Pydantic AI、LangChain/LangGraph 等框架提供长期记忆的本地控制平面。它以影子模式启动，在仪表板审查后需显式激活注入；所有模型与工具事件记录在 Agent Black Box 中。通过 pip 安装，本地记忆无需外部 API。注意：Studies 保持实验性，Governed Task State 默认禁用。",
+   "highlights": [
+    "支持本地向量索引与嵌入，可选本地 Ollama、OpenAI 兼容模型、托管提供方或确定性回退，API 密钥仅存于环境变量",
+    "框架适配器自动化捕获、受治理检索、上下文注入与回合/工具证据记录，适配器不替换 Agent 的模型、工具或对话历史",
+    "提供离线基准测试，运行 24 个覆盖提取、矛盾、召回、注入、隐私、投毒等隔离用例"
+   ],
+   "use_cases": [
+    "为使用 Pydantic AI、LangGraph 或 OpenClaw 的 Agent 添加受治理的长期记忆",
+    "需要记录模型与工具事件、审计记忆变更的本地部署场景",
+    "通过 SQLCipher 加密本地 SQLite 存储的家庭或离线环境"
+   ]
+  },
+  "sha": "031ea28be727",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

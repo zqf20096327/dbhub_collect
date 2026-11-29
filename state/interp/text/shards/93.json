@@ -3537,5 +3537,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3443f431545c": {
+  "identity": {
+   "one_liner": "基于 Bacen 基础设施模拟环境的 Pix 数字钱包，采用 Go/gRPC 与 ISO 20022 报文。",
+   "review": "该项目实现一个 Pix 数字钱包，并配套模拟 Bacen 的 DICT（密钥目录与 MED）和 SPI（清算）两个组件，契约与报文遵循 Bacen 文档。README 称接入真实环境只需修改配置。组件间通过 gRPC/HTTP 通信，使用 Docker 启动依赖，内置网页模拟器与 Grafana 监控。简化点：无 mTLS、ICP-Brasil 证书、XML 签名及真实清算。适合需要在本地开发、测试 Pix 参与方接入的开发者。",
+   "highlights": [
+    "提供 DICT API v2.13.0 与 SPI 的模拟实现，交换 pacs.008/pacs.004/pacs.002 等ISO 20022 报文",
+    "钱包为独立 Go 模块，通过 gRPC 提供服务；模拟器通过 gRPC/HTTP 驱动支付、退回、故障等场景",
+    "通过 OTLP 将 traces、metrics、logs 发送至 OpenTelemetry collector，并附 Grafana Pix 概览仪表盘"
+   ],
+   "use_cases": [
+    "在本地开发与测试面向 Pix 的参与方系统（无需真实 Bacen 接入资质）",
+    "通过模拟器复现 SPI 各类应答（如 AC07、超时、FRAD）与退回、故障场景进行联调",
+    "借助 Grafana/Tempo 按 pix.end_to_end_id 追踪一笔支付的全链路日志与追踪"
+   ]
+  },
+  "sha": "3443f431545c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e71d9f812be": {
+  "identity": {
+   "one_liner": "本地优先的 OSINT 与取证研究工作台，基于 Python/Streamlit 与 SQLite。",
+   "review": "TRACEVAULT 是一个运行于本地的个人研究工作台，整合笔记库、案件记录、证据元数据与 SHA-256 完整性校验、来源追踪、时间线、Wi-Fi 信息查看及虚拟网络拓扑学习等功能。面向从事 OSINT 与数字取证记录工作的个人研究者，数据以本地 SQLite 和文件存储，界面为 Streamlit 构建。文档说明的运行环境为 Linux（如 Kali/Debian），Wi-Fi 模块依赖 nmcli 与兼容无线网卡。",
+   "highlights": [
+    "Integrity Sweep 模块可一次性对所有证据文件重新计算 SHA-256，将结果分为 verified、mismatched、missing、unreadable 四类并导出 Markdown/JSON 报告，且为只读操作不修改证据文件",
+    "Knowledge Vault 支持 Markdown 笔记、标签、文件夹组织及 [[wikilink]] 笔记间链接，Knowledge Graph 可将指向已有笔记的链接可视化为图谱",
+    "Network Lab 支持组装由 PC、服务器、路由器、交换机、防火墙等虚拟设备构成的拓扑，可添加虚拟链路、查看基本 IP 设置并导入/导出拓扑 JSON"
+   ],
+   "use_cases": [
+    "将研究笔记、案件记录、来源与发现、事件时间线集中在一个本地工作区内管理",
+    "对证据文件记录元数据与 SHA-256 摘要，定期执行完整性扫描并生成报告存档",
+    "通过网络拓扑 JSON 导入导出进行虚拟网络结构的搭建练习"
+   ]
+  },
+  "sha": "0e71d9f812be",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

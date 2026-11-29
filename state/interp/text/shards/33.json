@@ -3109,5 +3109,96 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "95795ca30d8c": {
+  "identity": {
+   "one_liner": "自托管零代码 AI Agent 平台，提供拖拽工作流、知识库 RAG 与内置技能。",
+   "review": "AgentFlow 是基于 React + FastAPI 的自托管 AI Agent 平台，用 ReactFlow 画布以拖拽方式编排触发器、LLM、知识库、工具等六类节点。默认 SQLite 单机运行，一条 docker compose 命令部署，数据落在本机。含 JWT 用户体系、群聊协作与技能目录扩展（SKILL.md），第三方技能许可证各异，商业分发前需核对清单。",
+   "highlights": [
+    "拖拽式工作流编辑器，支持触发器/LLM/知识库/工具/条件分支/回复六类节点",
+    "知识库 RAG：文档自动分块入库，向量模型与对话模型分开配置",
+    "内置 28 个技能目录，按 SKILL.md 格式添加文件夹即可扩展"
+   ],
+   "use_cases": [
+    "搭建 AI 客服、销售助手等场景化 Agent 的企业与团队",
+    "需要私有化部署并保留数据在本机的 LLM 应用运行环境",
+    "以可视化方式编排 LLM 工作流的开发者与产品验证"
+   ]
+  },
+  "sha": "95795ca30d8c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f7d4fe3c8a3": {
+  "identity": {
+   "one_liner": "为编码代理和开发者持久化项目知识的知识库，用 PostgreSQL+pgvector 存储并支持带引用的检索。",
+   "review": "Codifix 用 Rust 编写，将决策、修复过程、证据和工作交接存入 PostgreSQL（pgvector），供后续会话通过浏览器、TUI、CLI 和 MCP 带引用地检索。面向个人开发者和配置团队；团队私有共享、专家问答与离线同步需另行配置权限。macOS 包未签名，Windows 为预览版。",
+   "highlights": [
+    "提供词汇、语义、关系和代码图四种检索方式并生成带引用的答案",
+    "项目记忆包含来源出处、整理流程与审查提案，支持通过 CLI、repo 本地技能和 MCP 接入编码代理",
+    "支持知识区域路由、选择性离线同步，以及带检查与确认重试的后台任务"
+   ],
+   "use_cases": [
+    "编码代理跨会话检索项目历史决策与修复证据",
+    "开发者在改动前查询已完成工作，或在中断后恢复上下文",
+    "配置过的团队私有共享已审查的知识并进行离线同步"
+   ]
+  },
+  "sha": "3f7d4fe3c8a3",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc26aa172b61": {
+  "identity": {
+   "one_liner": "Rust 实现的自主智能体事项看板，通过租约认领机制协调多智能体分工",
+   "review": "",
+   "highlights": [
+    "提供原子认领机制，包含过期租约、心跳与令牌校验，用于拒绝过期工作节点；编辑需携带事项版本号以防止静默覆盖",
+    "支持 MCP（每 worker 一个 stdio 进程）、JSON CLI 和 Bearer 鉴权的 HTTP API 共 36 种操作，身份由 API key 派生，HTTP 侧禁止密钥与 webhook 管理",
+    "包含全文检索（词干化、短语、通配、OR 与过滤）、SSE 事件流、签名 webhook、幂等键重试，以及按智能体归属的不可变审计记录"
+   ],
+   "use_cases": [
+    "为多个自主智能体提供共享的任务计划、依赖检查与认领-提交-独立评审的工作循环",
+    "通过 MCP 配置或打包的 agent skill 将看板接入支持 MCP 或技能目录的智能体客户端",
+    "以只读仪表盘（每三秒刷新）跟踪各智能体的在途工作、负载与活动历史"
+   ],
+   "softened": [
+    "review:『史诗』置空"
+   ]
+  },
+  "sha": "bc26aa172b61",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "200c42557d21": {
+  "identity": {
+   "one_liner": "面向电器商店的离线优先 Next.js 库存/销售应用，IndexedDB 本地存储并同步 TiDB Cloud。",
+   "review": "这是一个用于电器/五金商店的离线优先全栈应用，基于 Next.js 构建，客户端以 IndexedDB（Dexie.js）为主数据库，数据带 synced 标记与 updatedAt，联网时自动推送至 TiDB Cloud MySQL，图片经 ImgBB 上传，并通过 Capacitor 打包 Android APK（GitHub Actions 自动构建，后端部署于 Vercel）。面向需要无网络环境下记账、库存管理的店主。v2 阶段加入了多角色用户体系（super_admin/admin/manager/staff）、设备与用户令牌校验、速率限制、append-only 库存台账与多店铺/仓库转移流程。README 也列出已知限制：部分推送尚缺服务端角色校验、转账状态存在伪造可能。",
+   "highlights": [
+    "本地使用 IndexedDB（Dexie.js）为主数据库，完全离线可操作，恢复联网后自动同步至 TiDB Cloud",
+    "实现基于角色（super_admin/admin/manager/staff_sales/staff_warehouse）的权限体系与审计日志，登录 bcrypt 校验可在离线端进行",
+    "库存采用 append-only movement ledger 记录出入库/转移/调整/损耗，StockLevel 作为缓存由台账汇总重算"
+   ],
+   "use_cases": [
+    "网络不稳定环境下进行 POS 开单、赊账（欠款）与客户管理的小型电器/五金店铺",
+    "需要多门店/多仓库间做库存转移、盘点与调低库存提醒的经营者",
+    "需要店主与销售/仓库员工分权限操作并留存操作审计日志的场景"
+   ]
+  },
+  "sha": "200c42557d21",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

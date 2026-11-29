@@ -3374,5 +3374,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7d6cb76e1c2b": {
+  "identity": {
+   "one_liner": "把 PostgreSQL 封装为单个可执行文件，以 .pgdb 目录形式管理数据库",
+   "review": "minipg 是一个单可执行文件工具，内嵌 Docker Hub 的 postgres:18-alpine 镜像，通过 h9 hypervisor 库直接在宿主机上运行 Alpine 的 Postgres 二进制，无需 Linux 内核、VM 镜像或 Docker。数据库以 .pgdb 目录形式存在，可像普通目录一样复制。面向需要在本地或 CI 中使用 PostgreSQL 而不想搭建服务环境的开发者。README 明确标注其为早期阶段，h9 属研究原型，建议不要用于无法重建的数据。",
+   "highlights": [
+    "单二进制内嵌 postgres:18-alpine 镜像，经 h9 hypervisor 直接运行，无需 Docker 或 VM 镜像",
+    "提供 shell/init/serve/run/dump/restore 等命令，数据库以 .pgdb 目录承载，包含数据、配置与凭据",
+    "支持多 Postgres 大版本（按需下载并按 digest 缓存），Linux 静态 musl 构建，可在 CI 中无特权运行"
+   ],
+   "use_cases": [
+    "本地开发：用 minipg app.pgdb 打开 psql shell，或 minipg run app.pgdb -- npm start 以 DATABASE_URL 运行应用",
+    "CI 测试：在 GitHub runner 上以静态二进制跑 init + run 组合，无需安装或 --privileged",
+    "快速备份恢复：minipg dump 导出 SQL，minipg restore 导入；停止状态的 .pgdb 可整目录复制"
+   ]
+  },
+  "sha": "7d6cb76e1c2b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a79288a4dc86": {
+  "identity": {
+   "one_liner": "本地优先的个人助理系统，将自然语言请求转化为可验证的持久任务",
+   "review": "Jeeves 是一个开源个人助理系统，用户以自然语言下达任务，系统将其转化为明确结果并在会话中返回。面向个人自托管（just local-up）与托管两种部署。采用 Rust Runtime 按租户隔离任务，Go 网关统一接入，内置 26 个工具（15 个默认开启）及 MCP 连接器，支持 12 家 LLM 提供商含本地 Ollama，敏感操作如 SMTP 发送需逐项授权并产生回执。",
+   "highlights": [
+    "内置 26 个工具（15 个默认开启、11 个需开关），支持 MCP 服务器与 OAuth 凭证续期",
+    "记忆系统包含语义事实（FTS5、支持 CJK）、带日期的事件记录与过程性 Skills，每回合执行本地关键词检索",
+    "预适配 12 家 LLM 提供商含本地 Ollama，REPL 内 /model 可切换模型无需重启；每回合提供任务回执显示已批准或拒绝的操作"
+   ],
+   "use_cases": [
+    "个人自托管：浏览器与 Mac 桌面端共享本地网关（端口 8743），处理信息检索、文档生成、价格比较等任务",
+    "通过 CalDAV 只读日历、IMAP 拉信与 SMTP 草稿审批流，结合飞书 CLI 处理日常沟通事务",
+    "编码任务在私有 Git worktree 中运行经批准的 CLI，父任务可集成子任务检查点并运行最终测试"
+   ]
+  },
+  "sha": "a79288a4dc86",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b66bdb783e06": {
+  "identity": {
+   "one_liner": "自托管的 AI 工具共享记忆与工具中枢，基于 MCP 协议连接",
+   "review": "palaia 是一个自托管中枢，供 Claude、ChatGPT、Codex、Gemini 等支持 MCP 的 AI 工具一次性接入，共享记忆与工具集，并支持代理间传递任务。记忆以纯 Markdown 文件存储在用户自己的硬件上。需 Docker 运行，部署于 NAS、树莓派或自有服务器。当前 v3 处于候选版本（3.0.0-rc12），v2 已停止新功能开发，仅提供迁移路径。",
+   "highlights": [
+    "支持任意 MCP 客户端接入，多个 AI 应用共享同一份记忆与工具集，记忆以纯 Markdown 文件存储",
+    "代理之间可传递任务并附带上下文，可查看各代理当前工作状态",
+    "提供浏览器仪表盘管理记忆、AI 应用接入、公共 MCP 注册表插件安装与一键备份"
+   ],
+   "use_cases": [
+    "在 NAS、树莓派或自有服务器上为多个 AI 工具建立共享记忆存储",
+    "为多个 AI 应用统一安装 MCP 插件，避免逐个应用重复配置",
+    "在不同设备（如笔记本与服务器）上的 AI 会话之间交接任务"
+   ]
+  },
+  "sha": "b66bdb783e06",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3670,5 +3670,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8415c7e37921": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的多平台 IM 渠道桥，以统一消息抽象接入多即时通讯平台",
+   "review": "octop-gateway 是一个 Python 3.12+ 编写的 IM 渠道桥接库（MIT 协议，已发布至 PyPI），用于将飞书、钉钉、QQ、企业微信、Telegram 等 10 个平台的消息归一化为统一的 InboundMessage/MessageEvent 流，开发者只需实现一个异步生成器处理器即可跨平台运行。内置 ChannelManager 调度、可插拔媒体后端、速率限制与推送路由，支持多租户与自定义渠道扩展。",
+   "highlights": [
+    "内置 10 个平台适配器（飞书、钉钉、QQ、企业微信、微信 iLink、元宝、小艺、MQTT、Telegram、Discord），均基于 BaseChannel 抽象实现",
+    "处理器为异步生成器，支持 MESSAGE/DELTA/COMPLETED/ERROR 事件类型，实现 token 级流式输出",
+    "提供每渠道速率限制/超时/输入指示器约束、可插拔 MediaBackend、push_text/push_to_all 推送及按 channel_id 隔离的多租户运行"
+   ],
+   "use_cases": [
+    "为 AI Agent 或机器人同时接入多个 IM 平台，且只维护一份消息处理逻辑",
+    "需要流式回复（token streaming）、媒体附件收发或主动推送消息的 IM 机器人",
+    "在群聊场景中运行 Agent，需要群可见性/激活策略、群主命令权限与工具调用保护等治理配置"
+   ]
+  },
+  "sha": "8415c7e37921",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7618d136c776": {
+  "identity": {
+   "one_liner": "离线 Android 单词练习 App，基于 SQLite 与间隔重复算法管理八种题型的单词复习",
+   "review": "这是一个运行在 Android 上的单词练习与复习应用，使用 Kotlin、SQLite 和 Material 3 构建，面向备考高中英语 3500 词与大学英语四级的学习者。它提供英译汉、汉译英、单词默写等八种题型，内置约 8389 条词条，并支持导入 Markdown 词表。复习排期采用 SM-2 间隔重复算法；词库、进度与备份保存在本机，仅在检查更新、AI 解析等场景联网。",
+   "highlights": [
+    "提供八种练习题型与每日学习包，将到期复习、错题和新词按配额合并成一轮练习",
+    "内置高中 3500 词与四级词库，支持导入 Markdown 词表并自动识别 UTF-8/GBK 编码",
+    "采用 SM-2 间隔重复算法安排复习排期，数据以 JSON 备份，提供自动快照与 CSV 导出"
+   ],
+   "use_cases": [
+    "高中生或大学生离线练习与复习内置或自组词库的单词",
+    "需要将自有词表（Markdown、CSV、OCR 文本）整理成词库并进行间隔重复复习",
+    "在无网络环境下使用系统 TTS 进行听音拼写、默写等单词训练"
+   ]
+  },
+  "sha": "7618d136c776",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "313ff9da64ac": {
+  "identity": {
+   "one_liner": "比对简历与职位并给出证据支撑匹配报告的 Web 应用",
+   "review": "ProofFit 基于 ASP.NET Core、React 和 PostgreSQL 构建，将简历 PDF 与职位发布进行比对，每条判定需引用简历行或公开 GitHub 证据；分数由代码计算而非模型输出。提供关键词引擎（默认）和 Gemini 模型引擎两种匹配方式，证据由 EvidenceValidator 用代码校验。演示部署在免费托管上，首次请求可能耗时较长。",
+   "highlights": [
+    "将简历解析为编号行，判定为已证明/部分证明/无证据并引用原文，支持 PDF 报告导出",
+    "证据由代码校验（EvidenceValidator），分数按判定以算术计算，必备项权重加倍",
+    "后台 worker 以 FOR UPDATE SKIP LOCKED 领取任务，进度经 SSE 推送，并集成 OpenTelemetry 追踪"
+   ],
+   "use_cases": [
+    "求职者检查简历是否满足职位要求并获得逐条证据",
+    "招聘/筛选环节需要可核验的匹配依据与报告导出",
+    "用于对比关键词与 LLM 两种匹配引擎的评估实验（自含 35 个标注用例）"
+   ]
+  },
+  "sha": "313ff9da64ac",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

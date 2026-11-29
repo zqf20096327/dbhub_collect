@@ -2930,5 +2930,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bda545c88c4b": {
+  "identity": {
+   "one_liner": "基于 Gin 框架的 Go 语言 RESTful API 脚手架，内置 JWT 认证与 GORM 多数据库支持",
+   "review": "gorest 是用 Go 和 Gin 框架编写的 RESTful API 脚手架，用于快速原型开发和构建 API 服务，采用 MIT 许可证发布。它通过 GORM 支持 MySQL、PostgreSQL、SQLite3、Redis 和 MongoDB，内置 JWT 认证、Argon2id 密码哈希、双因素认证、邮件验证等功能。配置通过环境变量（.env 文件）完成，2FA 功能需同时具备关系型数据库和 Redis。",
+   "highlights": [
+    "通过 GORM 支持 MySQL、PostgreSQL、SQLite3、Redis 和 MongoDB 五种数据库",
+    "内置 JWT 认证（支持 HS/ES/EdDSA/RS 等 10 种签名算法）、Argon2id 密码哈希、双因素认证、邮件验证与密码找回",
+    "提供基于 IP 的限流、IP 黑白名单防火墙、CORS 策略及用户隐私数据的静态加密选项"
+   ],
+   "use_cases": [
+    "使用 Go 快速搭建带用户认证体系的 RESTful API 原型或服务",
+    "需要多数据库选型（关系型数据库 + Redis/Mongo）的后端项目起点",
+    "需要 JWT、双因素认证、邮件验证等常见认证流程的 API 开发场景"
+   ]
+  },
+  "sha": "bda545c88c4b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9e85759e6c8": {
+  "identity": {
+   "one_liner": "自托管语音视频屏幕共享与聊天服务，Go 服务器加 Pion WebRTC SFU",
+   "review": "noXa 是可自托管的整体语音、视频、屏幕共享与聊天系统，由 Go 服务器、Windows x64 桌面客户端（Wails）和可安装的 PWA 组成，状态存于 PostgreSQL，可选依赖 Redis。它包含语音频道、私聊、群聊、频道论坛和角色管理；私聊与私群经 Olm 端到端加密，但频道与全局聊天、论坛内容尚未加密。适合想在自己服务器上运行通信服务的个人或小团队。",
+   "highlights": [
+    "提供语音频道、摄像头与屏幕共享、私聊群聊及频道论坛，使用 Pion WebRTC SFU 路由发布者轨道",
+    "私聊与私群消息采用 Olm（vodozemac）端到端加密，私密通话使用每通话密钥；频道聊天与论坛尚未端到端加密",
+    "支持 Docker 部署、PostgreSQL 持久化、可选 Redis 就绪依赖，并提供 ServerQuery API"
+   ],
+   "use_cases": [
+    "在自有服务器上为社区或小团队运行语音频道与屏幕共享",
+    "通过 PWA 在 Android/iOS/macOS 浏览器环境加入服务器通话与聊天",
+    "需要端到端加密私聊与私群的自托管通信部署"
+   ]
+  },
+  "sha": "d9e85759e6c8",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "866c064a2d37": {
+  "identity": {
+   "one_liner": "为 AI 编码代理提供本地记忆与协作层的 MCP 工具集",
+   "review": "MeMesh 是面向 AI 编码代理的本地协作层，基于本地 SQLite 知识图谱（默认 ~/.memesh/knowledge-graph.db）存储偏好、决策与教训，并提供代理间消息传递与跨会话交接。以 Claude Code、Codex 插件、Hermes Agent 及 npm CLI 形式分发，需 Node.js 22/24/26.x。支持自动更新、数据库修复、签名备份导入导出。",
+   "highlights": [
+    "提供 12 个记忆与协调工具：remember/recall/forget/learn/briefing/task_state/message/export/import/work_package/user_patterns/improvement",
+    "对话消息使用 discover/send/read/status 四种操作，消息与事件保留 14 天，信封限 8000 UTF-8 字节",
+    "导出备份带密钥签名，导入时验证来源；memesh doctor/repair 提供检查与损坏恢复"
+   ],
+   "use_cases": [
+    "跨会话保留项目决策、偏好与教训，无需每次重复说明",
+    "在同一台计算机上的多个代理会话间交换任务、提问与评审结果",
+    "记录目标、下一步与阻塞项，供下一会话接续被中断的工作"
+   ]
+  },
+  "sha": "866c064a2d37",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05b39e3fc09f": {
+  "identity": {
+   "one_liner": "Go SQL 查询构建器，支持六种方言与配套迁移工具",
+   "review": "Mist 是 Go 的 SQL 查询构建器，方言覆盖 PostgreSQL、MySQL、SQLite、Oracle、SQL Server 和达梦，pg 方言还兼顾 HighGo 与 KingbaseES。表结构定义在 struct 上，由 go generate 生成列描述与扫描函数；内置 migrate/ddl/check 工具与事务、分页、乐观锁。README 明确记录各方言的能力边界，如 Oracle 拒绝 returning/on conflict。",
+   "highlights": [
+    "提供 pg、mysql、sqlite、oracle、mssql、dm 六个方言包，各自的 Open 返回实现 mist.DB 的连接池",
+    "go generate 依据 struct 生成列描述与扫描函数，Go 类型可自动映射为 SQL 类型",
+    "内置迁移工具 migrate.Run，含 up/down、snapshot.json、按方言加锁机制，并支持 go:embed 嵌入"
+   ],
+   "use_cases": [
+    "需要在同一 API 下访问多种数据库（含达梦、人大金仓、瀚高）的 Go 项目",
+    "用 struct 声明表结构并生成代码的工程",
+    "需要目录式迁移管理与快照校验的数据库变更流程"
+   ]
+  },
+  "sha": "05b39e3fc09f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

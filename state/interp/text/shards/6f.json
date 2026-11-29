@@ -3510,5 +3510,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ccd679dc5c5b": {
+  "identity": {
+   "one_liner": "碧蓝档案角色名与Spine文件ID的对照数据表",
+   "review": "整理《碧蓝档案》角色名称与 CH/NP 形式 Spine 文件ID 的对应关系，供游戏资源解包者查表定位文件。数据来自基沃托斯古书馆，每日自动检查更新并发布 Release，通过 GitHub Pages 托管 JSON/CSV 文件；缓存结构不视为稳定接口，且不含任何游戏二进制素材。",
+   "highlights": [
+    "提供 students.json、spines.json、schools.json 及扁平化 students_data.csv 等多种数据文件，姓名字段分离存储",
+    "每天北京时间3点自动检查数据更新，若 students.json 变动则发布新 Release",
+    "数据通过 GitHub Pages、Release 与 data 分支多渠道分发，含完整爬取缓存 cache.zip"
+   ],
+   "use_cases": [
+    "解包 Steam 版或手机版游戏资源时，根据角色名查 ID 定位模型、立绘、回忆大厅等 bundle 文件名",
+    "下游项目通过 GitHub Pages URL 直接引用 JSON 数据",
+    "需要角色年龄、身高等额外字段的项目自行处理 cache.zip 数据源"
+   ]
+  },
+  "sha": "ccd679dc5c5b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0165d4926c9e": {
+  "identity": {
+   "one_liner": "单二进制多协议服务器：以 SQLite 为内核，经 3309 端口提供 MySQL/Redis/AMQP 服务、9000 端口提供 S3 服务",
+   "review": "GlacierTDB 是 Go 编写的单二进制服务器，以 SQLite 为存储内核，在同一端口按协议分发提供 MySQL、Redis、AMQP/MQTT 兼容接口，并在独立端口提供 S3 存储。README 说明其面向工控机、边缘盒子等资源受限环境，支持在线备份、整目录加密与掉电恢复。需注意它是单机部署，不支持 MySQL 预处理语句与跨库 JOIN，无集群。",
+   "highlights": [
+    "单端口协议分发：MySQL、Redis、AMQP/MQTT 客户端共用 3309 端口，按协议自动识别；S3 兼容 AWS SigV4 独立监听 9000",
+    "时序数据支持写入时维护分钟/小时/天三级预聚合，老数据按块 gzip 无损压缩（压缩比约 3.8），查询时自动解冻",
+    "编译为约 20 MB 无外部依赖的静态二进制，数据统一存于一个目录，支持 -backup 在线备份与默认整目录静态加密"
+   ],
+   "use_cases": [
+    "在工控机、边缘盒子等无外部数据库依赖的低功耗设备上运行 SQL、键值、消息队列服务",
+    "用 MySQL 客户端/ORM 直接查询设备时序历史数据，长范围聚合走预汇总表",
+    "无人值守场景下通过定时在线备份与数据同步上云实现容灾，换机后拷贝目录重部署"
+   ]
+  },
+  "sha": "0165d4926c9e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

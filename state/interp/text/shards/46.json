@@ -2979,5 +2979,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "015b07ace9c6": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core Razor Pages 的自托管个人博客系统，支持 PostgreSQL 与 SQL Server。",
+   "review": "Moonglade 是运行在 .NET 10 上的自托管个人博客系统，源码即 edi.wang 博客的实现。支持发布 HTML 或 Markdown 文章（含 Mermaid 图表、定时发布、分类、标签）与独立页面，提供 RSS/Atom、Webmention 和六种界面语言。管理后台要求桌面浏览器宽度不低于 1440 CSS 像素；账号支持最多一名所有者加两名协作者，默认启用 TOTP。README 明确声明不得用于服务中国大陆用户或发布中国法律禁止的内容。",
+   "highlights": [
+    "提供 Docker Compose 一键部署，默认搭配 PostgreSQL，也可配置使用 SQL Server",
+    "文章支持 HTML/Markdown、Mermaid 图表、定时发布、分类与标签，并可创建独立页面",
+    "内置 RSS/Atom 订阅、Webmention 支持、六种界面语言，默认要求 TOTP 双因素登录"
+   ],
+   "use_cases": [
+    "自托管个人博客或小型多作者博客（最多三名账号）",
+    "通过 Docker Compose 或反向代理（HTTPS/HTTP2）部署的站点",
+    "需要 RSS/Atom 输出与 Webmention 互联的内容发布场景"
+   ]
+  },
+  "sha": "015b07ace9c6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75cc3e53b070": {
+  "identity": {
+   "one_liner": "基于 pg_stat_statements 采样与统计检测的 PostgreSQL 查询性能回归归因工具",
+   "review": "该项目是一个 Go 编写的命令行工具，用于检测 PostgreSQL 查询延迟回归并将结果关联到引发它的 Kubernetes 部署事件。它定时抓取 pg_stat_statements，接收 Argo CD、Argo Rollouts、Flux 或通用 webhook 的部署事件，通过 E-divisive 变点定位加 Welch's t-test 确认的两阶段统计检测识别回归。支持 PostgreSQL 16/17/18，提供 operator、manager、collector、ingester 四个子命令，采用 Apache 2.0 许可证发布。",
+   "highlights": [
+    "对每条查询运行 E-divisive 变点定位与 Welch's t-test 确认的两阶段统计检测，输出查询文本、变更幅度与置信度分数",
+    "支持从 Argo CD、Argo Rollouts、Flux、Kubernetes 或通用 webhook 接收部署事件进行归因，也可在无部署事件的滚动调度下检测",
+    "可在回归附近捕获 EXPLAIN (FORMAT JSON, GENERIC_PLAN) 以区分执行计划变化与同计划变慢；manager 模式将回归存储为 PerformanceRegression CRD 资源"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上运行 PostgreSQL（如 CloudNativePG、Zalando 等部署方式）且每日多次发布应用变更的团队，定位引起查询变慢的部署",
+    "需要将回归告警发送至 Slack、Microsoft Teams、PagerDuty 或自定义 webhook 的监控流程",
+    "使用 Argo Rollouts 金丝雀发布并希望在回归超过置信阈值时中止发布（默认关闭，按 PostgresWatch 配置启用）"
+   ]
+  },
+  "sha": "75cc3e53b070",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3799,5 +3799,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "26debd979f53": {
+  "identity": {
+   "one_liner": "自托管项目管理与任务跟踪应用，基于Go与SQLite，支持看板、实时协作与MCP集成",
+   "review": "Scrumboy 是一个自托管项目管理与任务跟踪应用，使用 Go 编写，默认以 SQLite 存储数据。它面向需要本地部署看板协作的团队或个人，通过 Docker、源码或 Windows/macOS 可执行文件运行，无需环境变量即可启动。支持 Full 与 Anonymous 两种模式、系统与项目两级角色体系，GitHub App 集成、Android 客户端与邮件通知等属可选功能。",
+   "highlights": [
+    "提供可自定义列、颜色与优先级的看板工作流，支持实时同步、冲刺管理与高级过滤",
+    "提供 Webhooks、MCP 客户端集成与可选的 GitHub App 只读关联，支持 JSON 备份导入导出与 Trello 看板导入",
+    "支持 23 种界面语言、TOTP 两步验证、审计日志、日历 ICS 订阅与浏览器语音命令（VoiceFlow）"
+   ],
+   "use_cases": [
+    "团队或个人通过 Docker 在自有服务器上运行看板式项目管理",
+    "通过 MCP 兼容客户端（如 Claude、Cursor）以代理方式管理项目与任务",
+    "创建匿名分享或公开只读看板，供无需账号的访客浏览"
+   ]
+  },
+  "sha": "26debd979f53",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1dd13fd9894": {
+  "identity": {
+   "one_liner": "本地影片库管理器，Electron GUI 与 agent CLI 共享 TypeScript core 与 SQLite 库文件",
+   "review": "Kura 是元数据与文件整理工具，支持影视（TMDB）与番号制（DMM/JavBus/JavDB）两种库，扫描、刮削、整理三个动作互相独立，整理默认 dry-run。无服务端、无常驻进程，GUI 与 CLI 只共享同一个 SQLite 文件，不通过端口通信。适合本地已有合法持有视频文件、需要自托管整理元数据的用户，仅支持 Windows。",
+   "highlights": [
+    "CLI 为单文件二进制，提供 --json、--stream、schema 机器可读接口与固定退出码，扫描只读磁盘、刮削只读网络、整理默认 dry-run 需 --apply 才动磁盘",
+    "支持 NFO 双向同步（读写回写）、字段级来源记录与逐字段锁定、按 TMDB id 或文件名番号建立条目身份",
+    "内置翻译（仅日文标题/简介，任意 OpenAI 兼容端点）、海报下载缓存与多源代理配置，任务记录持久化可重试"
+   ],
+   "use_cases": [
+    "将根目录散落的视频文件按模板目录结构（如 {actor}/{year}/{number} 或 剧名 (年)/Season 01）批量归类，并生成 NFO 与本地海报",
+    "为影视库按 TMDB 刮取剧集/电影元数据，换盘或换电脑时用 nfo recover / library relocate / file bind 恢复索引与绑定",
+    "通过 CLI 的 schema --json 与 JSONL 流式输出，供脚本或 agent 调用执行扫描、刮削、条目管理等操作"
+   ]
+  },
+  "sha": "b1dd13fd9894",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a563c0cf329": {
+  "identity": {
+   "one_liner": "单用户自托管控制平面，为云端沙箱中的编码代理提供跨线程持久记忆",
+   "review": "ankacloud 是一个自托管的编码代理控制平面，面向单用户场景：每个对话线程对应一个云端沙箱（默认 E2B），沙箱用后即弃，而记忆、身份配置与技能集中存储于控制平面并注入各沙箱。后端为 FastAPI 加 SQLite，无需 Redis 或消息队列，通过 Docker、systemd 或源码运行。代码在隔离沙箱内执行，凭据由提供方侧注入，沙箱不接触真实令牌。",
+   "highlights": [
+    "单 FastAPI 进程加一个 SQLite 文件即可运行，按单用户多线程设计，无需队列或 Redis",
+    "每线程一个云沙箱，空闲自动暂停、按需恢复，沙箱丢失可从控制平面会话备份重建",
+    "记忆面板可读写 MEMORY.md、SOUL.md、IDENTITY.md，定时将已完成线程归并入长期记忆"
+   ],
+   "use_cases": [
+    "需要编码代理跨任务保留决策与项目上下文的个人工作流",
+    "希望在隔离云沙箱中执行代码、shell 与网络操作的无人值守任务",
+    "通过 Web 看板或 Telegram 远程管理与派发多个并行代理线程"
+   ]
+  },
+  "sha": "7a563c0cf329",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a87e7f54d47": {
+  "identity": {
+   "one_liner": "基于公开食品营养数据的个人饮食目标计算与记录 Web 服务",
+   "review": "healthpick 通过 GitHub Actions 每周从韩国食药处食品营养成分数据库 API 同步并清洗数据（5000 行精简至 1095 条、100g 基准），后端 FastAPI 提供 22 个端点，支持基于 Mifflin-St Jeor 公式的个人营养目标计算、AI 句子式饮食记录（Gemini，失败时回退内置规则分析器）及三级 RBAC。仓库未指定开源许可证。",
+   "highlights": [
+    "通过 GitHub Actions 定时批处理同步食品营养数据库公共数据，按 source_id UNIQUE 进行 upsert，实现幂等数据加载",
+    "提供 22 个 API 端点（认证、营养、膳食、AI 分析、食品、管理员、OAuth），配有 15 个 pytest 自动化测试",
+    "分离部署至 Netlify（前端）、Render Docker（API）和 GitHub Actions（批处理）"
+   ],
+   "use_cases": [
+    "记录日常饮食，并与根据年龄、性别和身体活动水平计算的个人营养目标进行对比",
+    "需要每周自动同步公共食品营养数据并进行清洗、加载的场景",
+    "学习基于 OAuth 和 RBAC 的 FastAPI + React 全栈结构"
+   ]
+  },
+  "sha": "2a87e7f54d47",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

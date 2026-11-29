@@ -3641,5 +3641,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b2b113f30afb": {
+  "identity": {
+   "one_liner": "面向 Spring Boot 4.x/Java 21+ 的 Claude Code 插件，提供技能与代理模板集",
+   "review": "该项目是一个 Claude Code 插件模板仓库，内含多个代理（agents）与技能（skills），用于指导 Claude 生成 Spring Boot 4.x、Java 21+ 应用代码，覆盖 REST API、JPA/Flyway、安全、测试和 Kubernetes 部署等主题。技能采用 SKILL.md 格式，也可被 OpenAI Codex 与 OpenCode 加载；agents 部分仅适用于 Claude Code。安装通过 claude plugin 命令完成，新项目会先询问架构风格并记录到 CLAUDE.md。",
+   "highlights": [
+    "包含 7 个代理（如 spring-boot-engineer、kubernetes-specialist、security-engineer）和 10 个技能（如 event-driven、testing-patterns、jpa-patterns），按 README 中列表提供",
+    "技能使用 SKILL.md 开放格式，可在 Claude Code、OpenAI Codex、OpenCode 中加载，agents 仅支持 Claude Code 格式",
+    "通过 conventions 技能强制执行一组规则：无 Lombok、构造器注入、RestClient、Flyway 管理 schema、Problem Details 错误格式等"
+   ],
+   "use_cases": [
+    "用 Claude Code 从零生成 Spring Boot REST API（含 PostgreSQL + Flyway + Testcontainers 测试）",
+    "构建 CQRS 或 Event Sourcing 架构的应用，交互式问答确定架构决策并持久化到 CLAUDE.md",
+    "在 Codex 或 OpenCode 中复用同一套 SKILL.md 技能进行代码审查、测试或 Kubernetes 部署指导"
+   ]
+  },
+  "sha": "b2b113f30afb",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91b163ce97eb": {
+  "identity": {
+   "one_liner": "自托管漏洞赏金范围追踪器，聚合四大平台项目与变更历史",
+   "review": "HuntDeck 是一个面向漏洞赏金猎人的自托管范围追踪工具，用 Docker 单容器部署（Go 编写，SQLite 存储）。它用用户自己的凭据从 HackerOne、Bugcrowd、Intigriti、YesWeHack 拉取项目（含私密邀请），在本地保存范围及其变更历史，并提供 HuntScore 排序、recon 导出、REST API 与通知。部分平台通过非官方网页接口读取，可能随网站变更失效；Web UI 无登录，仅绑定 127.0.0.1。",
+   "highlights": [
+    "支持 HackerOne、Bugcrowd、Intigriti、YesWeHack 四平台的项目导入（含私密邀请），每 15–30 分钟轮询一次",
+    "保存范围的完整历史：范围增删改、政策与赏金表变更的字词级 diff、项目上线/暂停/重开",
+    "提供 REST API（含 OpenAPI 描述）、纯文本目标列表、Burp/ZAP/Caido 范围文件、CSV、Atom 订阅及 subfinder 输出的范围匹配接口"
+   ],
+   "use_cases": [
+    "集中查看多平台可见项目（含私密邀请）及其范围变化历史",
+    "将范围内目标接入 recon 管道或 Burp/ZAP/Caido 工作流",
+    "本地追踪自己的报告状态与收益统计（HackerOne、Bugcrowd、Intigriti）"
+   ]
+  },
+  "sha": "91b163ce97eb",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9625ce23ea82": {
+  "identity": {
+   "one_liner": "用于创建、管理和恢复 MySQL 备份并支持时间点恢复的守护进程",
+   "review": "MyHoard 是一个运行于 Linux/systemd 环境的 MySQL 备份守护进程，内部使用 Percona XtraBackup 制作全量与增量备份，并以近实时方式上传二进制日志，支持基于时间戳的 PITR 恢复。它面向单主多备的 MySQL 集群，要求 ROW 格式 binlog、GTID 与 InnoDB 引擎。恢复时将备份的二进制日志以 relay log 分批交由 SQL 线程应用，恢复期间仅需少量额外磁盘空间。恢复操作通过本地 HTTP API 触发。",
+   "highlights": [
+    "支持自动周期性全量备份和近实时二进制日志备份，备份存储到 AWS S3、Google Cloud Storage 或 Azure 对象存储，并提供加密与压缩",
+    "通过操纵 relay log 索引将备份的二进制日志分批交给 MySQL SQL 线程回放，实现时间点恢复（PITR）并减少恢复时的本地磁盘占用",
+    "提供基于 statsd 的指标、Sentry 异常上报、HTTP 状态 API，并依据备份个数与保留天数自动清理历史备份"
+   ],
+   "use_cases": [
+    "单可写主库加多个只读备库的 MySQL 部署中，需要自动全量备份与二进制日志备份的场景",
+    "需要恢复到指定时间戳的点（如误操作前最后一笔事务）的恢复流程",
+    "主库故障后需要将备份职责切换到备库（promote 模式）并保持备份事务序列连续的多节点环境"
+   ]
+  },
+  "sha": "9625ce23ea82",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0dbcc819747e": {
+  "identity": {
+   "one_liner": "Roslyn 源生成器套件，通过声明式接口把事件与 IO 边界桥接为 R3/System.Reactive 流。",
+   "review": "该项目为 .NET 响应式编程提供源生成器，覆盖十个功能域：事件、HTTP、SignalR、MQTT、WebSocket、gRPC、SSE、NATS、PostgreSQL LISTEN/NOTIFY 和 Redis Pub/Sub。开发者在接口或类型上标注特性，生成器产出 Observable 代理。每个域提供 R3 与 System.Reactive 双后端 NuGet 包，依赖相互隔离。部分域有运行时限制：NATS v1 不含 JetStream，Redis v1 不含 Streams 与分片 Pub/Sub，PostgreSQL 需专用非池化连接。",
+   "highlights": [
+    "提供十个功能域的声明式接口标注（如 [Get]、[MqttSubscribe]、[Listen]），由源生成器生成 Observable/IObservable 代理实现",
+    "每个功能域提供 R3 与 System.Reactive 双后端 NuGet 包，RestAPI、MQTT、Redis 在 .NET 8+ 支持源生成 JSON 元数据",
+    "Events 域无需接口定义，对任意含 event 成员的类型调用 .Events()/.EventHandlers() 即生成对应的 Observable 属性"
+   ],
+   "use_cases": [
+    "将 WPF/Avalonia 路由事件或 .NET 事件接入 Rx 管道进行组合处理",
+    "以类型安全接口方式声明 HTTP、gRPC、SignalR 客户端并以 Observable 返回值消费",
+    "订阅 MQTT、NATS、Redis Pub/Sub、PostgreSQL LISTEN/NOTIFY 等消息通道并转为响应式流"
+   ]
+  },
+  "sha": "0dbcc819747e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1dbca37c57a": {
+  "identity": {
+   "one_liner": "JavaScript 事件循环与运行时可视化工具，含 AST 沙箱与面试练习场",
+   "review": "EventLoop Studio 是一个全栈开源项目，提供 19 个 JavaScript 概念的可视化实验（覆盖异步、作用域、内存、语言四个方向），用于展示调用栈、微任务/宏任务队列、Promise 状态机等运行过程。用户代码经 Acorn/Astring 四阶段 AST 管道执行，带 500 次迭代死循环保护；片段通过内嵌 SQLite + Prisma 持久化分享。适合 JavaScript 学习者与准备面试的开发者，支持英/波双语切换。",
+   "highlights": [
+    "提供 19 个交互式概念可视化实验，覆盖 Event Loop、闭包、提升、原型继承、垃圾回收等主题，按初/中/高级分级",
+    "用户代码经 Acorn + Astring 的四阶段 AST 沙箱管道执行，不使用裸 eval()，并内置 500 次迭代无限循环防护",
+    "包含 Predict-First 挑战区（10 道预置题目，预测输出后解锁解析）与基于 SQLite + Prisma 的代码片段分享/复刻功能"
+   ],
+   "use_cases": [
+    "从零建立 JavaScript 执行模型的学习者，通过可视化步骤理解调用栈与任务队列",
+    "准备 JavaScript 面试的工程师，练习预测 console.log 输出顺序并查看逐步状态推演",
+    "需要英/波斯语（LTR/RTL）双语界面的教学或自学场景"
+   ]
+  },
+  "sha": "b1dbca37c57a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

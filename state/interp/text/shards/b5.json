@@ -3299,5 +3299,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "050d83a0d71a": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 EF Core 提供程序，基于 ClickHouse.Driver，支持 LINQ 查询与迁移",
+   "review": "这是 ClickHouse 官方发布的 Entity Framework Core 提供程序，构建于 ClickHouse.Driver 之上，通过 NuGet 分发。它支持 LINQ 查询（Where、Join、GroupBy、子查询、集合运算等）、INSERT、表引擎配置及迁移，可经 dotnet ef migrations 或 EnsureCreated 建表。适合在 .NET 应用中用 EF Core 访问 ClickHouse 的开发者；README 注明该项目仍在活跃开发中。",
+   "highlights": [
+    "覆盖广泛的 ClickHouse 类型映射，包括 Int128/256、Decimal128/256、Map、Variant、Dynamic、JSON 与地理类型",
+    "SaveChanges 通过驱动原生 InsertBinaryAsync（RowBinary 编码加 GZip 压缩）写入数据，批量大小可配置，另有 BulkInsertAsync 用于批量导入",
+    "通过 EF.Functions 暴露 ClickHouse toStartOf* 时间截断函数，可在 GROUP BY 中使用，并自动处理 join_use_nulls、union_default_mode 等设置差异"
+   ],
+   "use_cases": [
+    "在 .NET/C# 项目中以 EF Core 模型定义 ClickHouse 表并通过迁移创建",
+    "对 ClickHouse 数据编写 LINQ 查询，含 Join、聚合、子查询与时间分桶分析",
+    "向 ClickHouse 批量写入实体数据（SaveChanges 或 BulkInsertAsync）"
+   ]
+  },
+  "sha": "050d83a0d71a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

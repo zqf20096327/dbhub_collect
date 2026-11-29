@@ -3565,5 +3565,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "19ea66c1473f": {
+  "identity": {
+   "one_liner": "基于 Spring Boot + Vue 3 + MySQL 的 AI 题库与在线考试系统，支持遗传算法组卷与 DeepSeek 出题。",
+   "review": "ExamMind Studio 是一个前后端分离的在线考试与题库系统，面向 Java/数据库课程设计学习者，实现管理员与学生两类角色的题库维护、考试发布、限时答题与自动判分流程。组卷模块支持遗传算法按目标难度与分类覆盖选题，AI 功能（出题、错题解析、学习周报）需自行配置 DeepSeek 密钥。首次启动自动建 9 张业务表；README 注明密码为 MD5、Token 无到期机制等面向课程学习的实现限制。",
+   "highlights": [
+    "管理员支持题目增删改查、遗传算法自动组卷、考试发布、成绩 Excel 导出；学生支持限时答题、自动判分、错题筛选与 AI 解析",
+    "AI 功能（DeepSeek 出题、错题解析、知识 Wiki、学习周报）为可选配置，未配置时基础题库与考试功能仍可运行",
+    "遗传算法采用 20 个体、30 代进化、20% 精英保留和 10% 变异率，按目标平均难度与分类覆盖评价试卷组合"
+   ],
+   "use_cases": [
+    "Java Web / 数据库课程设计的学习参考，含需求拆分、9 张业务表与角色流程",
+    "练习 Spring Boot + Vue 3 前后端分离、JDBC 数据访问与遗传算法组卷的实现",
+    "本地搭建题库管理与在线考试环境，配合 DeepSeek 密钥体验 AI 出题与错题分析"
+   ]
+  },
+  "sha": "19ea66c1473f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2272e379079a": {
+  "identity": {
+   "one_liner": "面向 Qwen3.5-4B-Memory-V2 的零依赖本地记忆引擎，基于 SQLite FTS5 与 MCP",
+   "review": "ZeroMem 是一个本地记忆引擎，仅用 Python 标准库实现，为运行在 Ollama 上的 Qwen3.5-4B-Memory-V2 模型提供事实存取。它把抽取的事实与原文片段写入单个 SQLite 文件的双轨 FTS5 索引，入库前经本地模型审校并对常见密钥脱敏为 [REDACTED]，写入阶段不调用云端 API。提供两种使用方式：CLI/SDK 单次检索预注，或零依赖 MCP 服务（4 个工具）接入 Claude Desktop、Cursor 等 7 款 Agent 客户端，另含 tkinter 桌面工作台。前置要求 Python 3.9+ 与 Ollama，检索为本地 FTS5 查询。",
+   "highlights": [
+    "零第三方 Python 依赖，使用标准库实现 MCP stdio 服务与 tkinter 桌面工作台，存储为单文件 SQLite + 双轨 FTS5 索引",
+    "提供 memory_remember / memory_recall / memory_stats / memory_delete 4 个 MCP 工具，兼容 NDJSON 与 Content-Length 双帧协议，含 7 款 Agent 客户端的一键接入与 .bak 备份命令",
+    "入库流程包含短窗切块、写前原生审校、门控替代链、确定性规则守卫与密钥脱敏，支持环境变量 ZEROMEM_DB / ZEROMEM_MODEL 等覆盖默认配置"
+   ],
+   "use_cases": [
+    "为运行 Ollama 本地 4B 模型的对话或编码 Agent 提供跨会话记忆存取",
+    "单主题问答场景下通过 CLI/SDK 做单次检索预注，替代全量历史注入以减少输入 Token",
+    "离线或内网环境中通过本地 GGUF 导入建立记忆库，并保持密钥脱敏写入"
+   ]
+  },
+  "sha": "2272e379079a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3724,5 +3724,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7c41e341056e": {
+  "identity": {
+   "one_liner": "自托管AI代理运行平台，以Docker沙箱、身份、凭据代理和积压任务管理代理。",
+   "review": "covey是一个面向组织（非个人）的自托管平台，用Go单二进制加Postgres构建，用于在企业内运行Claude Code、Codex等AI代理：每个代理拥有独立沙箱、身份、凭据代理和积压任务。关键机制包括平台侧（模型外）集中执行的安全护栏、按代理/模型记录的成本统计、一键全组织急停。首个版本发布于2026年8月，由单人维护，许可证为AGPL-3.0。",
+   "highlights": [
+    "提供按代理隔离的Docker沙箱、身份与积压任务，代理由webhook、定时或人工唤醒，空闲时消耗为零",
+    "安全护栏与审批在运行时外集中强制执行，凭据按运行短时、限定范围代理，秘密不进入沙箱",
+    "支持可替换的运行时引擎（Claude Code、Codex、SevenCode、educa AI）、插件化目标系统（Jira、GitLab、Zammad等）、带pgvector索引的可编辑wiki记忆及全程会话录制"
+   ],
+   "use_cases": [
+    "企业内IT/安全/团队负责人多角色集中管理AI代理 workforce 与权限",
+    "代理自动处理支持队列、开发工单（拉仓库、开MR）、无头浏览器QA等任务",
+    "需要成本按代理/模型核算、操作录制与组织级急停的代理运维场景"
+   ]
+  },
+  "sha": "7c41e341056e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a2bb4a19f02": {
+  "identity": {
+   "one_liner": "Flutter 原生壳加载 Web UI，通过签名 OTA 更新与原生 SQLite 实现离线移动应用",
+   "review": "Valence 让 Web 应用（SvelteKit 等构建为静态文件的 SPA）作为 Flutter 应用的界面：小型 Flutter 原生壳经应用商店发布一次，后续 UI 更新以签名 OTA 包下发，失败自动回滚；数据存于原生 SQLite 支持离线使用，一套 schema 同时生成 Dart 与 TypeScript 桥接代码。适用于已有 Web 应用需发布为移动应用的团队；注意 iOS 实现未经测试，新增原生能力仍需商店审核。",
+   "highlights": [
+    "签名 OTA 更新：按变更文件哈希增量下载，分阶段发布（10%→50%→100%），启动失败或 ready() 未在 15 秒内到达时自动回滚",
+    "离线优先：数据存于原生 SQLite，从内置种子数据启动，按序列号增量同步；令牌保存在 Android Keystore 而非数据库",
+    "一套桥接 schema 生成 Dart 主机接口与 TypeScript 客户端，消息严格按 schema 解码，桥接仅限本地回环来源的页面访问"
+   ],
+   "use_cases": [
+    "已有 Web SPA 需要作为移动应用界面分发，UI 迭代希望绕过商店审核流程",
+    "需要在弱网或离线环境下运行、数据可增量同步的移动应用",
+    "Web 与移动团队希望共用一套代码库并通过类型化桥接保持两端一致"
+   ]
+  },
+  "sha": "2a2bb4a19f02",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40a4af12d707": {
+  "identity": {
+   "one_liner": "本地优先的 AI 虚拟陪伴读书室，内置 MCP Server 支持独立运行或外接",
+   "review": "ClouDrift 云隙是一个基于 Node.js 和 SQLite 的本地优先 AI 陪伴自习室应用，面向需要专注学习环境的个人用户。它提供番茄钟、共享阅读器（PDF/TXT/DOCX）、聊天通讯、桌宠和像素家园等模块，各角色的记忆以独立 SQLite 数据库物理隔离，上下文按轮计窗（上限 200 轮）。可通过填入 OpenAI 兼容 API 独立运行，也可切换为 MCP 模式，以 Streamable HTTP、Legacy SSE 或 Stdio 三种方式接入 AstrBot、Claude Desktop 等外部 AI 框架。需自行配置模型 API Key。",
+   "highlights": [
+    "内置零依赖 MCP Server，支持 Streamable HTTP（/mcp）、Legacy SSE（/mcp/sse）与本地 Stdio（mcp-stdio.js）三种接入方式",
+    "每个角色卡在 data/memory/ 下拥有独立 SQLite 数据库，支持滑窗与满值批量抛弃、动态备忘录引擎及记忆清单查看",
+    "支持导入 PDF/TXT/DOCX 阅读、图片与语音消息（MiniMax TTS）、Tavily 联网搜索，以及同 Wi-Fi 下手机/电脑双端实时同步"
+   ],
+   "use_cases": [
+    "个人专注学习或阅读时，需要 AI 陪伴角色监督番茄钟、共读并批注文献的场景",
+    "已有 AstrBot、Cherry Studio、Claude Desktop、Cursor 等框架中的角色，希望外接自习室作为互动界面的场景",
+    "在同一局域网下用手机和电脑双端同步使用，或部署到 Linux 云服务器持续运行的场景"
+   ]
+  },
+  "sha": "40a4af12d707",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3bb0235a2885": {
+  "identity": {
+   "one_liner": "基于 OceanBase 的 Go 分布式锁存储后端，实现 go-storage-lock 适配层",
+   "review": "go-oceanbase-storage 是 storage-lock/go-storage-lock 项目中针对 OceanBase 的存储实现，包名为 oceanbase_storage。它为分布式锁提供三个能力：单 key 线性一致 CAS 写、跨节点可协调的可靠时间源、以及状态变更 Watch 通知。使用者可通过 DSN 或 host/port/config 两种方式构造连接管理器，再经 NewStorageLock 获得 Lock 实例。README 说明锁正确性依赖线性一致 CAS 与单调可靠时间源，能力标志仅为接口自述，具体约束需查阅 go-storage-lock 的 README。适合已使用 OceanBase 并需要分布式互斥锁的 Go 项目。MIT 协议。",
+   "highlights": [
+    "提供 CapabilityCAS 单 key 线性一致条件写与 CapabilityReliableTime 可靠跨节点时间源两个建锁前提能力",
+    "提供 CapabilityWatch 状态变更通知，README 注明仅用于优化等待而非互斥前提",
+    "支持 DSN 与 host/port/database/username/password 两种连接配置构造方式"
+   ],
+   "use_cases": [
+    "已部署 OceanBase 的 Go 应用需要基于存储后端实现分布式锁",
+    "需要多节点协调的时间源与线性一致条件写能力的存储适配层开发",
+    "参照 go-storage-lock-example 的统一流程（构造 Storage → NewStorageLock → Lock）接入 OceanBase 后端"
+   ]
+  },
+  "sha": "3bb0235a2885",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

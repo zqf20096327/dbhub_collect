@@ -3708,5 +3708,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7232e6e61525": {
+  "identity": {
+   "one_liner": "基于静态解析的 Django/SQLAlchemy 模型分析工具，提供 ER 图、N+1 检测与迁移风险检查",
+   "review": "ORM Lens（前身为 django-orm-lens）是一个面向 Django 与 SQLAlchemy/Alembic 项目的静态分析工具，用于生成 ER 图、检测 N+1 查询模式、识别 schema 漂移和迁移风险。它不连接数据库、不启动应用，直接解析模型文件即可运行。以 VS Code 扩展、CLI（17 个子命令）和 MCP 服务器三种形态分发，MIT 许可，需 Python 3.9+。",
+   "highlights": [
+    "纯静态解析，无需数据库连接、DJANGO_SETTINGS_MODULE 或可用的虚拟环境",
+    "提供 CLI（17 个子命令）、VS Code 扩展（18 条 lint 规则与 QuickFixes）和 14 个只读 MCP 工具三种使用形态",
+    "支持 schema 漂移检测、破坏性迁移影响分析（blast-radius）、N+1 循环检测，可输出 SARIF 与 PR 注释"
+   ],
+   "use_cases": [
+    "在 CI 中检查迁移风险与 schema 漂移，输出 PR 注释",
+    "在编辑器中浏览 Django/SQLAlchemy 模型结构、查看关系图并获取字段补全",
+    "为 AI 编码代理（Cursor、Claude Code 等）提供只读的模型 schema 查询 MCP 服务"
+   ]
+  },
+  "sha": "7232e6e61525",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9172bd47db9e": {
+  "identity": {
+   "one_liner": "自托管的持久记忆 MCP 服务器与本地 AI 工作区，数据存于单个 SQLite 文件。",
+   "review": "SynaBun 提供本地持久化记忆服务，通过 MCP 协议向 Claude Code、Codex、OpenCode、Gemini CLI 等工具提供 remember、recall、forget 等记忆操作，数据存于本地单个 SQLite 文件。附带 Neural Interface 本地 Web 应用（端口 3344），支持 3D 记忆图谱、终端、浏览器工具与任务自动化。需 Node.js 22.19+，不包含模型访问。",
+   "highlights": [
+    "通过 stdio 运行 MCP 服务器，提供 remember、recall、reflect、forget、restore 等记忆工具，供任意 MCP 客户端调用",
+    "记忆存储于本地单个 SQLite 文件，支持关键词与语义检索、修订历史、回收站与校验备份",
+    "Neural Interface 本地 Web 应用包含 3D 记忆图谱、多代理侧边栏、Automation Studio 与浏览器工具"
+   ],
+   "use_cases": [
+    "在多个项目与多个 AI 编码工具之间保留会话间的决策与上下文",
+    "用 SynaBun Assistant 将任务分派给 Claude Code、Codex 或 OpenCode 工作代理",
+    "在本地浏览、编辑、删除记忆内容并按计划运行任务模板"
+   ]
+  },
+  "sha": "9172bd47db9e",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fb5a4f6ce9c": {
+  "identity": {
+   "one_liner": "用 Zig 编写的零依赖内存键值缓存服务器，支持 RESP 风格协议。",
+   "review": "zcached 是一个用 Zig 编写的内存键值缓存服务器，支持字符串、整数、浮点、布尔、数组、映射、集合等值类型，提供 SET/GET/PING 及键过期命令。网络层基于 Zig std.Io 的 kqueue/io_uring 反应器，每 worker 一个线程，连接以协作式 fiber 运行；存储按 Fabric 哈希分片（默认 16 片），支持快照与 AOF 恢复、TLS（需 OpenSSL）、内存上限。构建需 Zig 0.17.1 编译器。",
+   "highlights": [
+    "支持标量与复合值类型：字符串、整数、浮点、布尔、null、数组、映射、集合",
+    "并发 I/O 基于 kqueue（macOS）/io_uring（Linux）反应器，连接以协作式 fiber 运行",
+    "提供快照与 AOF 两种持久化机制，键过期期限在恢复后保留"
+   ],
+   "use_cases": [
+    "需要进程内快速键值存取的应用缓存场景",
+    "需要通过 netcat/协议命令交互或 zcached-cli 进行调试的环境",
+    "依赖 Zig 编译器、希望以零依赖方式编译部署内存缓存的系统"
+   ]
+  },
+  "sha": "6fb5a4f6ce9c",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3bfce97f97f5": {
+  "identity": {
+   "one_liner": "基于 Tauri 和 Rust 的 PostgreSQL、SQL Server、SQLite 桌面客户端",
+   "review": "Tablok 是一款运行于 macOS 和 Windows 的桌面数据库客户端，用于浏览、筛选和编辑 PostgreSQL、SQL Server 数据及本地 SQLite 文件。用户无需编写 SQL 即可操作表格，也可使用带自动补全和历史的 SQL 编辑器。README 说明该项目不提供预构建下载，需自行从源码构建，依赖 Node 26、pnpm 10 和 Rust stable。",
+   "highlights": [
+    "支持连接 PostgreSQL、SQL Server 服务器及本地 .sqlite/.db 文件",
+    "提供无 SQL 筛选器、外键跳转、内联编辑（单事务保存）与 SQL 编辑器",
+    "结果可导出为 Excel、CSV 或 JSON，密码存于 Keychain / Credential Manager 或不存储"
+   ],
+   "use_cases": [
+    "日常浏览、筛选和编辑生产或开发环境中的数据表",
+    "查看表结构、DDL 及存储大小",
+    "导出查询结果为 Excel、CSV 或 JSON 文件"
+   ]
+  },
+  "sha": "3bfce97f97f5",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

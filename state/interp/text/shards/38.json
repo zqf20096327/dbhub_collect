@@ -3714,5 +3714,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c4d89c0b5f84": {
+  "identity": {
+   "one_liner": "面向 .NET 的数据中间件，以 XML 模型生成实体并支持多数据库访问与缓存、分表",
+   "review": "NewLife.XCode 是一个 .NET 数据中间件（ORM），以 XML 模型（db.xml）为数据源，通过 xcodetool 工具生成数据类与业务类实体代码，运行时提供 CRUD、LINQ 查询、多级缓存与分表分库能力。它通过独立 ADO.NET 驱动包接入 33 种内置数据库协议提供程序，另支持 22 种复用 MySQL/PostgreSQL/Prometheus 协议的兼容数据库。安装方式为 dotnet add package NewLife.XCode，或使用 NewLife.Templates 模板脚手架。README 未说明许可证具体条款以外的授权细节，需自行查阅仓库。",
+   "highlights": [
+    "内置 33 种数据库协议提供程序，覆盖关系型、时序、列式、文档等数据库，另含 22 种协议兼容别名（TiDB、Doris、openGauss、Redshift 等）",
+    "通过 db.xml 定义模型，xcodetool 生成实体类：数据类每次生成被覆盖，业务类首次生成后不再覆盖",
+    "提供多级缓存（Meta.Count 行数缓存、EntityCache 全表缓存，全表缓存建议少于 1000 行）、IQueryable LINQ 查询、窗口函数及表级/时间/主键分片策略"
+   ],
+   "use_cases": [
+    "需要以 XML 模型驱动代码生成、免手写 SQL 完成单表 CRUD 的 .NET 项目",
+    "需要同时对接多种数据库（含达梦、人大金仓等）或通过协议别名接入 TiDB/StarRocks 等兼容引擎的场景",
+    "读多写少、需要全表缓存与行数缓存，或需按时间/主键分表存储海量数据的系统"
+   ]
+  },
+  "sha": "c4d89c0b5f84",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2af32c71a779": {
+  "identity": {
+   "one_liner": "macOS 配额调度工具，监测 AI 订阅额度并在空闲时分发排队任务给编码代理。",
+   "review": "Redline 是一个本地运行的调度器，读取 Codex、Claude 等订阅的 5 小时与每周额度窗口，将积压的测试、重构、依赖升级等任务排队，在额度剩余多于均匀消耗节奏时自动启动 CLI 代理执行。任务在 Git worktree 或 DevX 会话中隔离运行，自动分发默认关闭，需用户手动开启；每次决策记录 RUN/WAIT/UNKNOWN 及理由。面向 macOS 13+，提供菜单栏应用与可跨平台运行的 headless 服务。",
+   "highlights": [
+    "支持 Codex CLI、Claude Code、Pi、Hermes 或任意自定义命令作为执行 harness，并内置 MCP server 供代理查询额度、检查队列、添加任务",
+    "本地化架构：回环服务 + SQLite 存储，依赖现有 CLI 登录，无云服务与遥测；保留可配置的额度 reserve 不用于自动分发",
+    "完成的运行保留结果、交付产物（如 PR 链接）、有界输出和生命周期时间线，可在 dashboard、菜单栏、CLI 或 MCP 中查看"
+   ],
+   "use_cases": [
+    "在订阅额度重置前消化积压任务：测试补齐、重构、依赖升级、文档整理等无人值守工作",
+    "在 Linux/Windows 服务器上以 headless 方式运行，让任务在夜间额度空闲时段分发执行",
+    "将临近过期的订阅月度 API 额度用于排队任务，或通过 MCP 让编码代理在对话中查询调度状态"
+   ]
+  },
+  "sha": "2af32c71a779",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d075f63a0a3a": {
+  "identity": {
+   "one_liner": "基于SQLite FTS5/BM25的Markdown本地检索与知识图谱工具",
+   "review": "LLM-Wikitila 是一个面向 Markdown 文件夹（如 Second Brain、文档目录）的本地检索工具，用 SQLite FTS5/BM25 建立索引，返回带文件、标题和原文段落的引用型答案，并通过 answer_status 标注答案状态。可选的 Graphify 知识图谱依赖 Ollama 本地模型，但仅用于导航而非证据来源。运行时不需要向量库、云服务或模型；Python ≥ 3.11 即可，索引存于目标文件夹的 .wikitila/index.db。安装通过 install.sh 在项目目录执行，采用 MIT 许可证。",
+   "highlights": [
+    "基于 SQLite FTS5/BM25 提供全文检索，单次搜索约 20 毫秒，无需 GPU 或后台服务",
+    "每条答案携带 answer_status（如 belegt / nicht_belegt）、原文段落 passages、覆盖率和 trace 信息",
+    "包含 Authority-Register 机制用于标记来源的权威性与有效期，支持 build/search/coverage/eval 等子命令"
+   ],
+   "use_cases": [
+    "为个人知识库或项目文档文件夹建立可搜索索引",
+    "需要返回原文出处和答案状态标记的检索场景",
+    "通过 Ollama 本地模型构建知识图谱并进行 Graph-RAG 查询的离线环境"
+   ]
+  },
+  "sha": "d075f63a0a3a",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

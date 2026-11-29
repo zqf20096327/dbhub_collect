@@ -3331,5 +3331,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "31aab20df0de": {
+  "identity": {
+   "one_liner": "开源计费平台，覆盖用量计量、订阅定价到发票支付全流程",
+   "review": "Meteroid 是一个开源（AGPL V3）的定价与计费平台，面向 SaaS、基础设施和 AI 公司，支持基于用量、订阅和混合计费模式。它将原始事件转化为可计费指标，管理计划版本、订阅、发票与支付。架构上由 Rust 编写的 API、Worker、计量服务和 React Web 应用组成，依赖 PostgreSQL、ClickHouse、Kafka 等存储组件，可通过 Docker Compose 或 Helm 部署。",
+   "highlights": [
+    "支持实时事件计量，通过 Kafka 写入 ClickHouse，摄入时去重，支持按事件属性过滤计费指标",
+    "计划支持平价、按量、阶梯、包量、矩阵、容量定价及组合，计划带版本化以隔离价格变更",
+    "提供订阅、额度钱包、报价签署、多语言发票、e-invoicing（Factur-X/XRechnung）及 Stripe、GoCardless、Mollie、Stancer 支付集成"
+   ],
+   "use_cases": [
+    "需要基于 API 调用、token、存储等用量数据计费的产品团队",
+    "需要管理订阅生命周期、试用期、优惠券与按比例升降级的 SaaS 公司",
+    "需要从报价签署到开票收款全流程自动化、并对接多种支付渠道的财务与工程团队"
+   ]
+  },
+  "sha": "31aab20df0de",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2fcab8b6542": {
+  "identity": {
+   "one_liner": "一组扩展 EF Core 的 .NET 库，提供临时表、批量操作等关系型数据库增强功能",
+   "review": "Thinktecture.EntityFrameworkCore 是一组按数据库提供程序拆分的 NuGet 包（SQL Server、PostgreSQL、MySQL、SQLite），在 Entity Framework Core 之上提供临时表、批量插入/更新/Upsert、窗口函数、嵌套事务、运行时切换默认 Schema 等扩展能力，并附带迁移期的包含列、标识列等便利配置。适合在 EF Core 项目中需要数据库特定功能或批量数据操作的开发者。注意 MySQL 批量插入默认使用多行 INSERT 语句，启用 MySqlBulkCopy 需在连接字符串与服务器端开启 local_infile。",
+   "highlights": [
+    "支持 SQL Server、PostgreSQL、MySQL、SQLite 四种提供程序的批量插入、更新、Upsert 与临时表",
+    "提供窗口函数（RowNumber、Sum、Average、Min、Max）支持，SQLite 仅支持 RowNumber 与 NTile",
+    "包含嵌套事务、SQL Server 表提示与跨库查询、运行时更改默认 Schema 等扩展功能"
+   ],
+   "use_cases": [
+    "需要将大量数据批量写入或更新数据库的 EF Core 应用",
+    "需要使用窗口函数、临时表等特定数据库特性而 EF Core 原生不支持的项目",
+    "迁移脚本中需要 include-columns、标识列、IfExists 检查等细粒度控制的团队"
+   ]
+  },
+  "sha": "f2fcab8b6542",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e9ce3f12154": {
+  "identity": {
+   "one_liner": "单进程运行的开源向量数据库与键值存储，多租户、磁盘索引省内存",
+   "review": "Skeg 是用 Rust 编写、以 Apache-2.0 许可发布的向量数据库与键值存储，在单进程中运行，可将向量与元数据关联检索。全精度向量存于磁盘，搜索阶段用紧凑向量编码筛选候选再从磁盘读取原向量重排，属于近似图搜索；部署支持多租户数据隔离。通过 Redis 客户端使用其支持的键值命令子集和 SKEG.* 向量命令，最低需要 Rust 1.88 构建。",
+   "highlights": [
+    "磁盘存储全精度向量，搜索用紧凑向量编码召回候选后从磁盘重排",
+    "提供多租户隔离，并支持 `--tenant-auth`/`--tenant-strict` 严格租户认证",
+    "兼容 Redis 客户端协议的命令子集，提供 SKEG.* 向量命令"
+   ],
+   "use_cases": [
+    "对文档嵌入做相似段落检索并按语言、类别等元数据过滤的 RAG 场景",
+    "单部署内需将各租户数据相互隔离的多租户向量服务",
+    "需通过现有 Redis 客户端接入向量搜索与键值读写的应用"
+   ]
+  },
+  "sha": "4e9ce3f12154",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

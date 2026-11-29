@@ -3445,5 +3445,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1c3380777dac": {
+  "identity": {
+   "one_liner": "自托管文档归档系统，单二进制运行，OCR 识别后按编号分类树自动归档",
+   "review": "Suchi 是一个自托管文档归档工具，将文档摄入、OCR、标题生成与编号分类归档整合在单个静态 Go 二进制中，后端使用 SQLite 与磁盘存储，不依赖 Postgres 或 Redis。摄入来源包括浏览器上传、监视文件夹、IMAP 邮箱和 iOS/Android 伴侣应用；不确定的分类会留在收件箱等待人工处理。适用于个人、家庭及自由职业者等小型团队的文档管理，当前版本 v0.6.0，作者提示需备份数据目录后再升级。",
+   "highlights": [
+    "单二进制架构：Go + SQLite + 内容寻址（SHA-256）存储，含 Tesseract OCR、全文检索、缩略图与条码支持",
+    "采用 Johnny.Decimal 风格编号分类树归档，文件名与分类先经文本匹配规则（automations）处理，可选接入本地或 OpenAI 兼容模型辅助建议",
+    "提供 suchi import 读取 Paperless-ngx 导出（含原件、标签、往来方、存储路径等），支持 OIDC、对象 ACL、审计事件与备份/恢复工具"
+   ],
+   "use_cases": [
+    "将邮件附件、扫描件或照片批量归档到带永久编号的目录树，并可浏览纯文件夹结构",
+    "从 Paperless-ngx 迁移文档库，或与其并行运行直至切换完成",
+    "通过手机伴侣应用离线排队扫描件，事后统一上传归档"
+   ]
+  },
+  "sha": "1c3380777dac",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5db9022f0b9d": {
+  "identity": {
+   "one_liner": "基于 Bun + SQLite 的自托管 AI 工程团队系统，以 PA 调度多专业 Agent 并通过 ACP 接入四种编码 Harness。",
+   "review": "CrewDesk 是一个自托管的 AI 编码协作系统：一个个人助理（PA）通过 Web 或飞书对话接收目标，将其转为可跟踪的 Requirement，并把 Coder、Reviewer 等专业 Worker 派发到隔离的 git 工作区执行。PA 在代码层面不持有执行工具，Worker 仅能推送 agent/<runId> 分支，高风险操作采用 fail-closed 审批。适用于希望在本地运行多 Agent 协作流程并保留知识沉淀的个人或团队。",
+   "highlights": [
+    "通过统一 ACP 通道接入 oma、Claude Code、pi、omp 四种编码 Harness，按 Agent 单独指定",
+    "PA 与 Worker 在代码层强制角色边界：PA 无 bash/write 等执行工具，Worker 仅推送 agent/<runId> 分支且受 deny_write_paths、deny_commands 限制",
+    "单一 Bun + SQLite 运行时，无外部数据库依赖；Web、Lark、TUI 共享同一会话账本，知识编译入 git-backed Wiki"
+   ],
+   "use_cases": [
+    "在自托管环境中通过 Web 或飞书调度多个编码 Agent 协作完成任务",
+    "使用工作流 DAG 编排含人工审批节点（human gate）的自动化 Agent 流程",
+    "将项目决策与经验沉淀到 git-backed Wiki，供后续对话引用"
+   ]
+  },
+  "sha": "5db9022f0b9d",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0cec284f539": {
+  "identity": {
+   "one_liner": "自托管在线课程平台，Vue3+Go 单容器，服务端 ffmpeg 转加密 HLS",
+   "review": "CourseHub 是一个用 Vue 3 与 Go 编写的自托管课程站点，面向需要自行部署课程平台的机构或个人。老师在教学中心建课并上传视频/图文/文档课时，学员经课程市场或邀请码加入；视频由服务器 ffmpeg 转 AES-128 加密的 HLS，播放走带有效期的签名 URL。元数据存 SQLite，存储支持本地/S3/WebDAV；不做支付，仅限单实例部署。",
+   "highlights": [
+    "视频上传后由服务端 ffmpeg 切为 HLS 并 AES-128 加密，播放地址为带有效期的签名 URL，未装 ffmpeg 时退化为 MP4 渐进播放",
+    "支持三种课时类型、作业/练习自动判分与错题重练、课程群聊/私聊及 WebRTC 1 对 1 通话",
+    "前端嵌入 Go 二进制单容器部署，元数据存 SQLite（纯 Go 驱动），存储后端可在本地/S3/WebDAV 间切换"
+   ],
+   "use_cases": [
+    "内网或自有服务器上搭建课程站点，数据与存储由自己管理",
+    "教师向学员分发视频/图文/文档课程并通过邀请码或课程市场控制加入方式",
+    "需要作业练习自动判分、错题重练与师生即时通讯的教学场景"
+   ]
+  },
+  "sha": "b0cec284f539",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

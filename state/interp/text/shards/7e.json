@@ -4151,5 +4151,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "81106e15e465": {
+  "identity": {
+   "one_liner": "基于 Next.js 与模块化引擎包的文档摄取、RAG 与知识图谱 TypeScript 引擎",
+   "review": "LaunchStack 是一个面向 AI 原生应用的 TypeScript 引擎，包含文档摄取、OCR、RAG、知识图谱、LLM 抽象与后台任务等模块，并附带一个 Next.js 参考应用演示各部分组合方式。仓库采用 pnpm workspace 结构，packages 下各模块尚未发布到 npm，当前需运行本仓库或通过两条命令 Docker 自托管使用。参考应用需配置 DATABASE_URL、认证密钥及聊天/嵌入模型凭据。",
+   "highlights": [
+    "提供 ingest、OCR、RAG、知识图谱、LLM 抽象与后台作业的模块化引擎，通过 createEngine(CoreConfig) 聚合",
+    "支持两条 Docker Compose 部署路径（lite 约 400MB 内存，含 Docling OCR 约 1.2GB），并提供 setup/status/doctor/backup 等运维命令",
+    "聊天模型通过 CHAT_BASE_URL 统一接入 OpenAI chat-completions 协议的供应商；无嵌入 API 凭据时上传文档可读取分块但不可检索"
+   ],
+   "use_cases": [
+    "自托管一个可上传、检索并与文档对话的实例",
+    "以 packages 内各模块为构件，组合构建 AI 原生应用（pipelines 包含 13 个产品纵向组合）",
+    "在本地开发环境（Node ≥20 + pnpm + 带 pgvector 的 Postgres）运行和修改引擎代码"
+   ]
+  },
+  "sha": "81106e15e465",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5709f92ea005": {
+  "identity": {
+   "one_liner": "抓取 Ashby/Lever/Greenhouse 职位的多源聚合系统，含评分与 Next.js 前端",
+   "review": "该系统通过各 ATS 的适配器抓取公开职位并存入 PostgreSQL，用内容哈希检测新增、更新与移除，并按关键词、地点、远程偏好与新鲜度评分排序。前端基于 Next.js，支持筛选与分页。公司注册表通过 Common Crawl CDX API 自动发现并验证新增；部署使用 Docker Compose 与 Cloudflare Tunnel。适合求职者使用在线看板，或开发者自托管运行。",
+   "highlights": [
+    "支持 Ashby、Lever、Greenhouse 三种 ATS 的职位抓取与归一化",
+    "通过 Common Crawl CDX API 自动发现并验证新公司看板，每日定时抓取并检测职位变更",
+    "提供 Next.js 前端（筛选、分页、apply/ignore 跟踪）与 CLI（run/start/report/add/discover/migrate）"
+   ],
+   "use_cases": [
+    "浏览并筛选跨多家公司 ATS 的聚合职位列表",
+    "自托管运行职位抓取与每日 Markdown 报告生成",
+    "通过 Web UI / CLI 添加指定公司的职位看板并持续追踪"
+   ]
+  },
+  "sha": "5709f92ea005",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c7ca5b80106": {
+  "identity": {
+   "one_liner": "R 包，为 DBI 后端开发者提供对应 DBI 规范的测试用例套件",
+   "review": "DBItest 是一个 R 包，包含覆盖 DBI 规范的成套测试用例，目标用户是 DBI 后端包的开发者。测试通过后端自己的 testthat 设置运行：调用 make_context() 提供驱动与连接参数，再调用 test_all()。它不定义接口、不自行连接数据库，且允许通过 default_skip 和 tweaks() 跳过不适用的测试。",
+   "highlights": [
+    "提供覆盖整个 DBI 规范的现成测试套件，可在后端的 testthat 设置中通过 make_context() 与 test_all() 运行",
+    "支持增量采用，测试函数按 vignette 章节划分，可逐个启用",
+    "通过 tweaks() 与 skip 参数配置不同数据库引擎间的合法差异"
+   ],
+   "use_cases": [
+    "DBI 后端包开发者在自己的测试设置中集成 DBI 规范测试",
+    "新后端逐步启用各章节测试函数进行增量适配",
+    "针对特定 DBMS 缺失的特性配置跳过相应测试用例"
+   ]
+  },
+  "sha": "1c7ca5b80106",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de42dd767533": {
+  "identity": {
+   "one_liner": "纯本地零遥测的液态玻璃 AI 多 Agent 桌面工作台与常驻秘书系统",
+   "review": "Prismux 是基于 Electron 44 + TypeScript + React 19 的 Windows 桌面应用，用于在同一窗口并行运行 Claude Code、Codex、Antigravity、dsh、OpenCode 等多个 Coding Agent。记忆收敛于单文件 SQLite（WAL+FTS5+sqlite-vec），支持二维码局域网/Tailscale 远控，数据留驻本机，无遥测与云端账号绑定。当前仅提供 Windows x64 安装包，macOS/Linux 通道预留，版本为 RC 阶段。",
+   "highlights": [
+    "多 Agent 并行托管：Claude Code、Codex、Antigravity（agy acp）、dsh（DeepSeek Harness）与 OpenCode 同台运行，配 24h 守护进程 @prismux/daemon",
+    "单文件记忆库 ~/.prismux/data/memory.db（SQLite WAL + FTS5 + sqlite-vec），传输层隔离群聊作用域",
+    "Cordis 双域插件内核，官方仅维护 qq 一款按需插件（默认零预装），支持 Argon2id+AEAD 加密同步与 GitHub/Gitee 双源自动更新"
+   ],
+   "use_cases": [
+    "在 Windows 桌面统一管理并并行使用多家 Coding Agent CLI 的开发者",
+    "需要长期记忆与会话数据全部留驻本机、不依赖云端账号的本地 AI 工作流",
+    "通过手机扫码（局域网/Tailscale）远控桌面秘书或经 QQ 插件接入 OneBot 消息的场景"
+   ]
+  },
+  "sha": "de42dd767533",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b107dd24347": {
+  "identity": {
+   "one_liner": "面向 AI 代理的 Postgres 操作台账，通过 MCP 记录、拦截和撤销代理写入。",
+   "review": "BasaltDB 是一个以 Go 编写的单二进制工具，在自有 Postgres 旁为 AI 代理提供写入护栏：引擎经 MCP 服务代理，数据库内的 basalt_meta guard 通过触发器记录读写并按行数执行策略，撤销与放行需人工 passkey 签名，在 Postgres 内校验。当前为 alpha 预发布，旧值仅保留 30 天，不适用于任务关键路径。",
+   "highlights": [
+    "以 MCP 协议接入任意客户端，引擎与代理同机运行并持有独立 OS 用户与受限角色凭据",
+    "在数据库内通过触发器记录每次代理读写的操作者、意图、前后行值，并统计含级联的行数",
+    "按默认策略放行 1–10 行写入、暂扣 11–50 行写入与全部 DELETE、拒绝 DDL 与多语句，放行和撤销需 passkey 签名"
+   ],
+   "use_cases": [
+    "允许代理直接操作内部工具或后台数据时保留可审查、可撤销的操作记录",
+    "个人或小型企业 bot 对自有 Postgres 执行受控写入并要求人工确认删除等敏感操作",
+    "需要代理读写留痕、并限制表访问范围与行数以降低注入泄露影响的场景"
+   ]
+  },
+  "sha": "9b107dd24347",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6463182ac30": {
+  "identity": {
+   "one_liner": "面向 Claude Code 的本地 MCP 记忆服务器，结合 Postgres/pgvector 与混合检索实现持久化记忆",
+   "review": "memorable 是一个 Go 编写的本地 MCP 服务器，为 Claude Code 提供持久化、可检索的记忆存储：Claude 在工作中保存决策、偏好与项目事实，并在会话启动和每次提交 prompt 时自动召回相关记忆。运行依赖 Docker 中的 Postgres/pgvector 与 Ollama 嵌入模型，均绑定 127.0.0.1，仅支持 macOS 与 Linux。",
+   "highlights": [
+    "通过 MCP 工具（memory_search、memory_write、memory_link 等）实现混合语义与关键词检索及记忆的写入、版本化、软删除与回滚",
+    "提供 UserPromptSubmit 钩子，按相关性百分比（默认阈值 70%）召回最多三条记忆指针，并可基于使用情况校准",
+    "包含密钥扫描拒绝、提示注入隔离、版本化与软删除机制，数据存储于本地 Postgres 容器（127.0.0.1:5434）"
+   ],
+   "use_cases": [
+    "跨多个项目的开发者需要按语义而非文件名检索历史决策与项目事实",
+    "团队将架构决策（如金额以整数分存储）持久化，供后续会话中 Claude 自动召回",
+    "需要区分不同目录上下文（如 work 与 personal）并按项目隔离记忆的用户"
+   ]
+  },
+  "sha": "f6463182ac30",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82f4e5202444": {
+  "identity": {
+   "one_liner": "基于聊天的个人知识库，Gemini 路由意图，TiDB 存储，含备份与离线导出",
+   "review": "9dollarBrain 是一个通过对话式聊天来保存、检索和编辑笔记与联系人记录的个人知识库。每条消息经 Gemini 路由为查找/保存/编辑三类操作，搜索时模型只返回记录 id，查询使用 sql/ 目录下的固定参数化模板；写入有护栏防止内容被改写。数据存在用户自己的 TiDB 实例，支持每晚备份和邮件发送 SQLite 离线副本。应用无登录功能，README 要求部署在私有 Space。适用于希望以自然语言管理个人笔记和联系人的 Python 用户。",
+   "highlights": [
+    "意图路由：每条消息由 Gemini 判定为 info/write/edit，输出强制为 Pydantic 结构化模式",
+    "AI 只负责理解和选择记录 id，SQL 全部为固定参数化模板，写入设护栏防止改数字/类别/姓名",
+    "每个写、改、删操作记录在 audit_log（含新旧值），支持每晚备份、恢复和 SMTP 邮件发送 SQLite 离线副本"
+   ],
+   "use_cases": [
+    "个人笔记与联系人记录的统一存储，通过聊天进行保存、检索、编辑和删除",
+    "需要离线副本的场景（邮件发送 SQLite 文件，手机上可无网阅读）",
+    "作为 Gradio + Gemini + TiDB 架构的参考实现部署到本地或 Hugging Face 私有 Space"
+   ]
+  },
+  "sha": "82f4e5202444",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

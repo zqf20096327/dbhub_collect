@@ -31829,5 +31829,1771 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "cfe07c4ce18a+2": {
+  "fn": "leandro-cervelin/cf_api_net_core",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Build & Test .NET 11.0 CodeQL .NET 11.0"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    11,
+    1,
+    11
+   ],
+   [
+    "replace",
+    11,
+    19,
+    11,
+    13,
+    [
+     "（目录 7 行略）",
+     "- Running it in production"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    22,
+    13,
+    16
+   ],
+   [
+    "replace",
+    22,
+    23,
+    16,
+    17,
+    [
+     "All you need is Docker with Linux containers. Docker builds the"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    38,
+    17,
+    32
+   ],
+   [
+    "replace",
+    38,
+    40,
+    32,
+    34,
+    [
+     " The sample values are fine for running it on your own machine. Change them before running it anywhere else.",
+     " `.env` is gitignored."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    47,
+    34,
+    41
+   ],
+   [
+    "replace",
+    47,
+    49,
+    41,
+    43,
+    [
+     " The first run takes a few minutes to download the images. Once the API logs that it's listening, go to",
+     " **http://localhost:8888**."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    56,
+    43,
+    50
+   ],
+   [
+    "replace",
+    56,
+    57,
+    50,
+    51,
+    [
+     "without Docker and open the interactive docs at"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    100,
+    51,
+    94
+   ],
+   [
+    "replace",
+    100,
+    108,
+    94,
+    102,
+    [
+     "|Endpoint|What it does|Who can call it|",
+     "|---|---|---|",
+     "|`POST /api/v1/customer`|sign up|anyone|",
+     "|`POST /api/v1/auth/token`|log in, returns a token|anyone|",
+     "|`GET /api/v1/customer/{id}`|read a customer|that customer, or an admin|",
+     "|`PUT /api/v1/customer/{id}`|update a customer|that customer, or an admin|",
+     "|`DELETE /api/v1/customer/{id}`|delete a customer|that customer, or an admin|",
+     "|`GET /api/v1/customer`|list and search customers|admins only|"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    102,
+    103
+   ],
+   [
+    "replace",
+    109,
+    110,
+    103,
+    104,
+    [
+     "Admins are set in configuration."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    119,
+    104,
+    113
+   ],
+   [
+    "replace",
+    119,
+    126,
+    113,
+    114,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    136,
+    114,
+    124
+   ],
+   [
+    "replace",
+    136,
+    147,
+    124,
+    135,
+    [
+     "1. **`CustomerController`** (Api) receives the request, checks",
+     " the caller is allowed to see customer 1, and hands off to the facade.",
+     "2. **`CustomerFacade`** (Application) is the layer the",
+     " controller talks to. It turns DTOs into domain objects with",
+     " `CustomerMapper` and calls the service.",
+     "3. **`CustomerService`** (Domain) applies the rules that",
+     " need the database, like unique emails and page size limits, and hashes passwords. Rules about a single",
+     " customer, like a valid email, live on the `Customer` entity.",
+     "4. **`CustomerRepository`** (Infrastructure)",
+     " queries SQL Server through",
+     " `CustomerContext`."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    135,
+    138
+   ],
+   [
+    "replace",
+    150,
+    151,
+    138,
+    139,
+    [
+     "`ExceptionFilter` turns those into `400` and `404`. It's the only place"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    154,
+    139,
+    142
+   ],
+   [
+    "replace",
+    154,
+    155,
+    142,
+    143,
+    [
+     "`AddCustomerCore`."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    158,
+    143,
+    146
+   ],
+   [
+    "replace",
+    158,
+    159,
+    146,
+    147,
+    [
+     "`CF.ConsoleApp` is a second entry point built on the same `AddCustomerCore` call."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    164,
+    147,
+    152
+   ],
+   [
+    "replace",
+    164,
+    170,
+    152,
+    158,
+    [
+     "- `Program.cs`: API startup, about 40 lines.",
+     "- `Customer.cs`: the entity and its validation.",
+     "- `CustomerService.cs`: rules like \"the email isn't taken\".",
+     "- `CustomerController.cs`: the endpoints.",
+     "- `CustomerServiceTest.cs`: how the rules are",
+     " tested."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    158,
+    159
+   ],
+   [
+    "replace",
+    171,
+    173,
+    159,
+    161,
+    [
+     "You can skip `Startup/ProductionSetup.cs` for now. It's rate limiting,",
+     "security headers and health checks, covered in docs/production.md."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    178,
+    161,
+    166
+   ],
+   [
+    "replace",
+    178,
+    186,
+    166,
+    174,
+    [
+     "|Layer|Add|",
+     "|---|---|",
+     "|Domain|`Entities/Address.cs` with its validation; `Repositories/IAddressRepository.cs` extending `IRepositoryBase<Address>`; `Services/AddressService.cs` and its interface|",
+     "|Infrastructure|a `DbSet<Address>` and its mapping in `CustomerContext`; `Repositories/AddressRepository.cs`; registrations in `AddCustomerCore`|",
+     "|Application|the DTOs, an `AddressMapper`, and `AddressFacade` with its interface|",
+     "|Api|`Controllers/AddressController.cs`|",
+     "|Migrations|a new migration (below)|",
+     "|Tests|the same kinds of tests `Customer` has|"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    174,
+    175
+   ],
+   [
+    "replace",
+    187,
+    188,
+    175,
+    176,
+    [
+     "`RepositoryBase<T>` already handles add, get,"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    210,
+    176,
+    198
+   ],
+   [
+    "replace",
+    210,
+    211,
+    198,
+    199,
+    [
+     "You need the .NET 11 SDK. From the repository root:"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    217,
+    199,
+    205
+   ],
+   [
+    "replace",
+    217,
+    218,
+    205,
+    206,
+    [
+     "with Testcontainers and calls the real API, so Docker has to be running."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    221,
+    206,
+    209
+   ],
+   [
+    "replace",
+    221,
+    222,
+    209,
+    210,
+    [
+     "You need the .NET 11 SDK and a SQL Server you can connect to."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    224,
+    210,
+    212
+   ],
+   [
+    "replace",
+    224,
+    225,
+    212,
+    213,
+    [
+     "user-secrets, from the `src` folder:"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    257,
+    213,
+    245
+   ],
+   [
+    "replace",
+    257,
+    258,
+    245,
+    246,
+    [
+     "The code is in `src/CF.Api/Authentication`."
+    ]
+   ],
+   [
+    "equal",
+    258,
+    304,
+    246,
+    292
+   ],
+   [
+    "replace",
+    304,
+    305,
+    292,
+    293,
+    [
+     "docs/production.md."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "8c2358f2a575+2": {
+  "fn": "0xXu/antigravity-orbit",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Antigravity Orbit Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    1,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     "**简体中文** · English"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "**下载安装包 (Releases)** · **架构与安全文档** · **问题反馈 (Issues)** · **开源协议 (GPL-3.0)**"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    21,
+    12,
+    17,
+    [
+     " Latest Release",
+     " Platform",
+     " = 26\" />",
+     " CI Status",
+     " License: GPL-3.0"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    17,
+    18
+   ],
+   [
+    "replace",
+    22,
+    23,
+    18,
+    19,
+    [
+     "Antigravity Orbit 光学引擎（浅/深色丝滑转场）、混合 HUD 与桌面控制台演示"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    19,
+    20
+   ],
+   [
+    "replace",
+    24,
+    27,
+    20,
+    21,
+    [
+     " 以上 20fps 舒缓节奏动态预览由离线导演舞台直接驱动本仓库 WebGL2 光学引擎、侧边栏光效、混合 HUD 与 Tauri 2 桌面控制台逐帧录制，示例工作区、账号与用量数据均为虚构。 "
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    21,
+    26
+   ],
+   [
+    "delete",
+    32,
+    34,
+    26,
+    26
+   ],
+   [
+    "equal",
+    34,
+    44,
+    26,
+    36
+   ],
+   [
+    "delete",
+    44,
+    46,
+    36,
+    36
+   ],
+   [
+    "equal",
+    46,
+    52,
+    36,
+    42
+   ],
+   [
+    "replace",
+    52,
+    55,
+    42,
+    43,
+    [
+     " WebGL2 光学渲染引擎：地平线字符波纹、光学玻璃边框高光与流式墨迹渐显"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    58,
+    43,
+    46
+   ],
+   [
+    "replace",
+    58,
+    61,
+    46,
+    47,
+    [
+     " 四套深浅配色方案预览"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    47,
+    48
+   ],
+   [
+    "replace",
+    62,
+    68,
+    48,
+    54,
+    [
+     "|主题名称|配置键值 (`theme`)|定位说明|",
+     "|:---|:---|:---|",
+     "|**深空黑曜**|`obsidian`|默认深色高对比度代码阅读主题|",
+     "|**暖炭玄岩**|`warm`|暖色调低蓝光夜间深色主题|",
+     "|**白昼冷晶**|`crystal`|冷调高明度浅色工作区主题|",
+     "|**暖白画册**|`alabaster`|柔和纸感低疲劳浅色主题|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    73,
+    54,
+    59
+   ],
+   [
+    "replace",
+    73,
+    76,
+    59,
+    60,
+    [
+     " 极速左侧内嵌 HUD、行内 Diff 与多账号管理预览"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    81,
+    60,
+    65
+   ],
+   [
+    "replace",
+    81,
+    84,
+    65,
+    66,
+    [
+     " Antigravity Orbit 独立桌面控制台预览"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    87,
+    66,
+    69
+   ],
+   [
+    "replace",
+    87,
+    92,
+    69,
+    74,
+    [
+     "|预设档位 (`visualBudget`)|HUD 风格|水墨淡入 / 滑块|地平线波纹 / 壁纸 / 光效|适用场景|",
+     "|:---|:---|:---:|:---:|:---|",
+     "|**完整光效** (`full-optics`)|`hybrid`|开启|按配置与交互按需加载|日常桌面高刷体验|",
+     "|**专注编码** (`focus`)|`capsules`|开启|关闭（0 字节不加载）|降低视觉干扰，专注编码|",
+     "|**静默省电** (`silent-eco`)|`capsules`|关闭|关闭（0 字节不加载）|笔记本续航与极限轻量模式|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    74,
+    75
+   ],
+   [
+    "replace",
+    93,
+    97,
+    75,
+    76,
+    [
+     " 技术细节：11 通道体积预算与纵深安全边界（点击展开） "
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    76,
+    79
+   ],
+   [
+    "replace",
+    100,
+    113,
+    79,
+    92,
+    [
+     "|通道 ID|职责|触发条件|体积上限|",
+     "|:---|:---|:---|:---:|",
+     "|`ch01-core`|微内核底座、主题系统、WebGL2 光学、水墨流式淡入|常驻|850 KB|",
+     "|`ch02-hud`|混合遥测 HUD 与上下文环形画布|`hud.enabled`|80 KB|",
+     "|`ch03-i18n`|界面本地化（支持自动礼让）|`i18n.enabled && language !== 'en'`|550 KB|",
+     "|`ch04-workbench`|代码折叠、大纲导轨、`/btw` 菜单、滑块|`workbench.enabled`|80 KB|",
+     "|`ch05-translator`|思考过程双模转译浮层|`translator.mode !== 'off'`|60 KB|",
+     "|`ch06-omni`|多格式流式检视台|`omni.enabled`|60 KB|",
+     "|`ch07-inline-diff`|行内 Git Diff 预览|`omni.enabled && omni.inlineDiff`|60 KB|",
+     "|`ch08-chat-mode`|Chat 专注对话布局|`chatMode.enabled`|60 KB|",
+     "|`ch09-optics-picker`|本地可选光学选择器扩展|非 `silent-eco` + 按需加载|按需|",
+     "|`ch11-optics-wallpaper`|本地静/动态壁纸渲染|非 `silent-eco` + 已配置壁纸路径|60 KB|",
+     "|`ch12-settings`|IDE 内快捷设置面板|设置面板打开按需加载|80 KB|"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    121,
+    92,
+    100
+   ],
+   [
+    "replace",
+    121,
+    126,
+    100,
+    101,
+    [
+     "更多架构细节请参见 docs/architecture.md。"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    131,
+    101,
+    106
+   ],
+   [
+    "replace",
+    131,
+    132,
+    106,
+    107,
+    [
+     "前往 **GitHub Releases** 下载对应平台产物："
+    ]
+   ],
+   [
+    "equal",
+    132,
+    163,
+    107,
+    138
+   ],
+   [
+    "replace",
+    163,
+    167,
+    138,
+    139,
+    [
+     " 开发命令与发布流程（点击展开） "
+    ]
+   ],
+   [
+    "equal",
+    167,
+    170,
+    139,
+    142
+   ],
+   [
+    "replace",
+    170,
+    179,
+    142,
+    151,
+    [
+     "|命令|说明|",
+     "|:---|:---|",
+     "|`npm run build`|编译 `shared`、打包 11 个 `runtime` 通道并编译 `core`|",
+     "|`npm run build:all`|执行 `build` 并构建 `desktop` 前端资源|",
+     "|`npm run typecheck`|全量类型检查（`shared` / `core` / `runtime` / `desktop`）|",
+     "|`npm test`|构建并执行全部 `node:test` 测试用例|",
+     "|`npm run test:only`|跳过构建直接运行测试（快速迭代）|",
+     "|`npm run verify`|CI 全量校验门禁（`typecheck` + `test` + `build:desktop:web`）|",
+     "|`npm run clean`|清理所有 `dist/`、`*.tsbuildinfo` 与 `coverage/`|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    151,
+    154
+   ],
+   [
+    "replace",
+    182,
+    183,
+    154,
+    155,
+    [
+     "推送形如 `v0.1.0` 的版本标签即可自动触发 `.github/workflows/release.yml`："
+    ]
+   ],
+   [
+    "equal",
+    183,
+    191,
+    155,
+    163
+   ],
+   [
+    "delete",
+    191,
+    195,
+    163,
+    163
+   ],
+   [
+    "equal",
+    195,
+    199,
+    163,
+    167
+   ],
+   [
+    "replace",
+    199,
+    200,
+    167,
+    168,
+    [
+     "- 本项目前端光学渲染引擎（`packages/runtime/src/optics-engine/`）的部分代码实现，以及 README 的视觉展示排版与动态 WebP 预览思路，借鉴并改编自开源项目 RMvdesi/obsidian-prism（原项目采用 GNU General Public License v3.0 协议），特此向原作者致谢。"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    203,
+    168,
+    171
+   ],
+   [
+    "replace",
+    203,
+    205,
+    171,
+    172,
+    [
+     "遵循上游协议与开源精神，本项目基于 **GNU General Public License v3.0 (GPL-3.0-only)** 开源发布，详见 LICENSE 与 NOTICE。"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "d086d1be61d8+2": {
+  "fn": "codeclawd/tapedeck",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    11,
+    4,
+    9,
+    [
+     "Python 3.11+",
+     "uv",
+     "MCP server",
+     "Navidrome",
+     "License: GPL v3+"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "tapedeck web UI: the Discover page with Quick picks and playlist shelves"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    17,
+    12,
+    13,
+    [
+     "tapedeck works like Sonarr or Lidarr, but for single songs and albums you pick yourself. You search the YouTube Music catalog or paste a Spotify link. You play the song right away. If you want to keep it, tapedeck saves a tagged `.m4a` with cover art into the folder your Navidrome server reads. Then it shows up in every Subsonic app you already use."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    29,
+    13,
+    25
+   ],
+   [
+    "replace",
+    29,
+    30,
+    25,
+    26,
+    [
+     "- **Synced lyrics** from YouTube Music and LRCLIB, line by line when timings exist, plain text when they don't."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    26,
+    27
+   ],
+   [
+    "replace",
+    31,
+    32,
+    27,
+    28,
+    [
+     "- **A JSON HTTP API** for your own client apps. It sticks to plain HTTP/1.1, so old devices (even iOS 13) can use it. See `docs/api.md`."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    36,
+    28,
+    32
+   ],
+   [
+    "replace",
+    36,
+    37,
+    32,
+    33,
+    [
+     "Searching for an artist in the tapedeck web UI, with play and download buttons on each song"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    33,
+    36
+   ],
+   [
+    "replace",
+    40,
+    41,
+    36,
+    37,
+    [
+     "You need Python 3.11 or newer, uv, and Deno or Node.js 22+. yt-dlp uses one of them to solve YouTube's JavaScript challenge."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    46,
+    37,
+    42
+   ],
+   [
+    "replace",
+    46,
+    56,
+    42,
+    43,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    62,
+    43,
+    49
+   ],
+   [
+    "replace",
+    62,
+    63,
+    49,
+    50,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    50,
+    51
+   ],
+   [
+    "replace",
+    64,
+    75,
+    51,
+    62,
+    [
+     "|`tapedeck search QUERY [--albums]`|Search YouTube Music. Results are numbered for the next command.|",
+     "|`tapedeck search --spotify LINK`|List a Spotify playlist, album or track, matched to YouTube Music.|",
+     "|`tapedeck play REF… [--url]`|Play, or print the audio URL.|",
+     "|`tapedeck get REF…`|Download into the library. `import` is an alias.|",
+     "|`tapedeck status`|Show what you have downloaded.|",
+     "|`tapedeck undo JOB`|Delete each file a download job added.|",
+     "|`tapedeck serve [--host] [--port]`|Run the web UI, HTTP API and MCP endpoint (default port 4540).|",
+     "|`tapedeck token --init` / `--show owner\\|agent`|Create or print the API tokens.|",
+     "|`tapedeck account add\\|password\\|list\\|remove NAME`|Manage logins for the people in your home.|",
+     "|`tapedeck hide\\|unhide\\|private`|Manage what agents can't see.|",
+     "|`tapedeck check-stream`|Exit 0 if YouTube audio is reachable from this network.|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    86,
+    62,
+    73
+   ],
+   [
+    "replace",
+    86,
+    87,
+    73,
+    74,
+    [
+     "Open `http://<your-server>:4540` and sign in. The server listens on every network interface by default. Tokens and logins protect it, but keep it on your LAN or a VPN such as Tailscale, or pass `--host 127.0.0.1`. On macOS, `deploy/com.tapedeck.server.plist` runs the server as a launchd agent. Change the paths in it to your home folder first."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    90,
+    74,
+    77
+   ],
+   [
+    "replace",
+    90,
+    91,
+    77,
+    78,
+    [
+     "tapedeck serves Model Context Protocol over Streamable HTTP at `/mcp`. Agents always get the privacy-filtered view."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    104,
+    78,
+    91
+   ],
+   [
+    "replace",
+    104,
+    105,
+    91,
+    92,
+    [
+     "tapedeck reads environment variables. It also loads `~/.config/tapedeck/env`, and real environment variables override that file. `deploy/tapedeck.env.example` documents each one."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    92,
+    93
+   ],
+   [
+    "replace",
+    106,
+    107,
+    93,
+    94,
+    [
+     "|Variable|Default|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    94,
+    95
+   ],
+   [
+    "replace",
+    108,
+    115,
+    95,
+    102,
+    [
+     "|`TAPEDECK_LIBRARY`|(required for downloads)|The music folder Navidrome reads|",
+     "|`TAPEDECK_DATA`|`~/.local/share/tapedeck`|SQLite database and caches|",
+     "|`TAPEDECK_PORT`|`4540`|Port for `tapedeck serve`. Set it in the shell environment, not in the env file.|",
+     "|`TAPEDECK_SLEEP`|`3-8`|Seconds between downloads in a batch|",
+     "|`TAPEDECK_PROXY`|none|HTTP proxy for YouTube and Spotify traffic, e.g. `http://127.0.0.1:8080`|",
+     "|`TAPEDECK_ON_STREAM_BLOCKED`|none|Command to run when YouTube refuses audio, e.g. to send you a notification|",
+     "|`NAVIDROME_URL`, `NAVIDROME_USER`, `NAVIDROME_PASSWORD`|none|Trigger a Navidrome rescan after downloads|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    118,
+    102,
+    105
+   ],
+   [
+    "replace",
+    118,
+    119,
+    105,
+    106,
+    [
+     "|Part|Built on|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    106,
+    107
+   ],
+   [
+    "replace",
+    120,
+    128,
+    107,
+    115,
+    [
+     "|Catalog, radios, artist pages|ytmusicapi, anonymous|",
+     "|Audio streams and downloads|yt-dlp, AAC format 140|",
+     "|Spotify import|Spotify's public embed pages|",
+     "|Tags and cover art|mutagen|",
+     "|Lyrics|YouTube Music, LRCLIB|",
+     "|HTTP API, web UI, MCP|Starlette, uvicorn, the MCP Python SDK|",
+     "|Recommendations|YouTube Music radios, plus Spotify and SoundCloud search for related songs|",
+     "|Storage|One SQLite file (WAL)|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    152,
+    115,
+    139
+   ],
+   [
+    "replace",
+    152,
+    153,
+    139,
+    140,
+    [
+     "- **No DRM.** tapedeck doesn't decrypt DRM-protected media. It never fetches audio from Spotify. It reads only Spotify's public pages, for track names. All audio comes from YouTube Music through yt-dlp."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    140,
+    141
+   ],
+   [
+    "replace",
+    154,
+    155,
+    141,
+    142,
+    [
+     "- **No warranty.** tapedeck comes with no warranty, as sections 15 and 16 of the license say."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    158,
+    142,
+    145
+   ],
+   [
+    "replace",
+    158,
+    160,
+    145,
+    146,
+    [
+     "GPL-3.0-or-later. You may use, change and share tapedeck. If you distribute a modified version, you must share its source under the same license."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "b0cec284f539+2": {
+  "fn": "su469843/docker-liook",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    20,
+    2,
+    17,
+    [
+     " <a href=\"https://github.com/su469843/docker-liook/releases\">",
+     " Release version",
+     " </a>",
+     " <a href=\"https://github.com/su469843/docker-liook/blob/master/LICENSE\">",
+     " License",
+     " </a>",
+     " <a href=\"https://github.com/su469843/docker-liook/pkgs/container/docker-liook\">",
+     " GHCR",
+     " </a>",
+     " <a href=\"https://github.com/su469843/docker-liook/stargazers\">",
+     " GitHub Stars",
+     " </a>",
+     " <a href=\"https://github.com/su469843/docker-liook/network\">",
+     " GitHub Forks",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    46,
+    17,
+    43
+   ],
+   [
+    "replace",
+    46,
+    47,
+    43,
+    44,
+    [
+     "|角色|能做什么|入口|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    44,
+    45
+   ],
+   [
+    "replace",
+    48,
+    51,
+    45,
+    48,
+    [
+     "|管理员 admin|管理用户（建老师/学员账号、改密、禁用）、设置注册模式与站点名、管全部课程（改任课老师、上架/下架、删除）|「后台管理」|",
+     "|老师 teacher|只在**教学中心**建课、管理课时（视频/图文/文档）、上传封面、上架市场、查看学员、发邀请码；布置并批改作业/练习（**圈画批注、音标/语音点评**）、查看学员打卡|「教学中心」|",
+     "|学员 student|在**课程市场**浏览已上架课程、凭邀请码加入课程、上课（看视频/图文/文档）、**做作业/练习（自动判分，可拍照/语音提交）**、**单词句子每日打卡**、**错题本（错题自动归集、一键重练）**、和老师私聊、和同班同学群聊|「发现课程」/「我的课程」/「练习中心」|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    62,
+    48,
+    59
+   ],
+   [
+    "replace",
+    62,
+    81,
+    59,
+    78,
+    [
+     "|能力|小鹅通|CourseHub（本项目）|状态|",
+     "|---|---|---|---|",
+     "|老师独立后台|知识店铺 + 讲师/员工角色|老师「教学中心」建课、管课时、看学员、发邀请码；管理员另有后台|✅|",
+     "|课程形态|视频 / 音频 / 图文 / 直播 / 专栏|视频（HLS）、图文（富文本）、文档（PDF/Word/PPT/文本）；**没有音频课时、直播、专栏合集**|🟡|",
+     "|上架与分发|知识商品、渠道分销、店铺装修|「上架到课程市场」让学员自助选课，或课程邀请码定向分发|✅|",
+     "|视频转码|云端多清晰度、自适应码率、秒开|服务端 ffmpeg 转**单码率** HLS（10s 分片）；**无多清晰度/自适应**，进度只显示「转码中」|🟡|",
+     "|大文件上传|断点续传、分片|默认直传（带进度）+ 可选 16MB 分片上传，单片可重传、服务端合并|✅|",
+     "|内容保护|防盗链、播放域名白名单、跑马灯水印、DRM|HLS **AES-128 加密** + **带有效期签名 URL**（分片/密钥都签名）+ 登录态与课程权限校验；**无水印、无 DRM、无并发设备数限制**|🟡|",
+     "|存储|点播云 / 对象存储|本地目录 / S3(MinIO) / WebDAV，后台一键切换并测试连接|✅|",
+     "|学习路径|目录、学习进度、学习记录、考试、作业、证书|课时目录 + 播放 + 「引用视频时间点」发群聊；**作业/练习（四题型客观题自动判分 + 简答批改 + 拍照/语音附件 + 老师圈画批注 + 错题本重练）、单词/句子打卡**；**无学习进度/完成度记录，无证书**|🟡|",
+     "|互动|社群、圈子、问答、评论、弹幕|课程群聊 + 老师私聊 + **1 对 1 语音/视频通话**；**无评论/问答板块、无弹幕**|🟡|",
+     "|通知|短信、服务号、App Push、邮件|站内未读红点（多标签页同步）；**无短信/邮件/微信推送**|🟡|",
+     "|用户与组织|会员体系、多门店、员工细分权限|三角色（管理员/老师/学员）+ 三档注册策略（开放 / 机构邀请码 / 关闭）；**无多租户、无机构层级、无细粒度权限**|🟡|",
+     "|营销|优惠券、拼团、分销、裂变海报|不做（本项目没有价格/订单概念）|⬜|",
+     "|支付|微信 / 支付宝 / 苹果 IAP、退款、发票|**明确不做**：课程免费开放，凭邀请码或课程市场自助加入|⬜|",
+     "|数据|数据看板、转化漏斗、留存分析|工作台只有基础计数（课程/学员/课时/上架数）；**无转化、留存、播放量分析**|🟡|",
+     "|客户端|小程序、H5、App、播放器 SDK|响应式 Web（手机浏览器可用）；**无小程序/App/原生 SDK**|🟡|",
+     "|直播|大班直播、连麦、回放|只有 1 对 1 点对点通话（WebRTC）；**无直播推流、大班连麦、直播回放**|🟡|",
+     "|部署形态|SaaS 多租户云服务|**自托管单实例**：一个 Docker 容器 + 一个数据目录|✅|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    83,
+    78,
+    80
+   ],
+   [
+    "replace",
+    83,
+    84,
+    80,
+    81,
+    [
+     "> 💝 **赞助支持专业版开发**：赞助后可获得专业版授权密钥（License Key），专业版完成后可凭密钥自行拉取构建使用。使用中遇到问题欢迎反馈，会尽力帮忙修复。有意向欢迎联系：GitHub Issues · su469843"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    116,
+    81,
+    113
+   ],
+   [
+    "replace",
+    116,
+    117,
+    113,
+    114,
+    [
+     "完整的威胁模型、逐条部署检查清单、已知限制与漏洞报告方式见 **SECURITY.md**。"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    151,
+    114,
+    148
+   ],
+   [
+    "replace",
+    151,
+    152,
+    148,
+    149,
+    [
+     "> 版本：当前 `v1.0.0`，发布说明见 Releases。"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    157,
+    149,
+    154
+   ],
+   [
+    "replace",
+    157,
+    158,
+    154,
+    155,
+    [
+     "**📄 文档**：部署手册 中文 · English｜二次开发指南 中文 · English"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    165,
+    155,
+    162
+   ],
+   [
+    "replace",
+    165,
+    176,
+    162,
+    163,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    187,
+    163,
+    174
+   ],
+   [
+    "replace",
+    187,
+    188,
+    174,
+    175,
+    [
+     "版本号以 `web/package.json` 的 `version` 字段为**唯一来源**（发版时改这里），构建时由 `scripts/version.sh` 自动叠加 git 提交号，所以每次构建出来的东西都有独立版本号，不用只认 `latest`："
+    ]
+   ],
+   [
+    "equal",
+    188,
+    238,
+    175,
+    225
+   ],
+   [
+    "replace",
+    238,
+    251,
+    225,
+    226,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    279,
+    226,
+    254
+   ],
+   [
+    "replace",
+    279,
+    286,
+    254,
+    261,
+    [
+     "|现象|原因 / 处理|",
+     "|---|---|",
+     "|点「接听」后提示权限被拒|浏览器地址栏允许摄像头/麦克风；http 访问时根本拿不到设备（改用 https / localhost）|",
+     "|接通后对方黑屏、没声音，但对方能看到自己|已修复（媒体流挂载时机）；升级前端后强制刷新一次（`Ctrl+F5`），入口页已改为 `no-cache`|",
+     "|画面一直「连接中…」然后失败|NAT 穿透失败，配 TURN；企业网络禁用 UDP 时也需 TURN（TURN over TCP 443）|",
+     "|通话中突然挂断|信令断线有 5 秒宽限，短暂切网/刷新不会掉线；多标签页也不会互相踢掉|",
+     "|没有摄像头也能用|摄像头不可用时自动降级为语音通话，不会整通失败|"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    289,
+    261,
+    264
+   ],
+   [
+    "replace",
+    289,
+    290,
+    264,
+    265,
+    [
+     "> 完整的本地开发流程、代码地图与改造示例见 **二次开发指南**（English: docs/DEVELOPMENT_EN.md）。"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    295,
+    265,
+    270
+   ],
+   [
+    "replace",
+    295,
+    303,
+    270,
+    271,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    313,
+    271,
+    281
+   ],
+   [
+    "replace",
+    313,
+    314,
+    281,
+    282,
+    [
+     "|变量|说明|默认|"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    315,
+    282,
+    283
+   ],
+   [
+    "replace",
+    315,
+    345,
+    283,
+    313,
+    [
+     "|`PORT`|容器内监听端口（一般不用改）|`8080`|",
+     "|`HOST_PORT`|docker compose 映射到宿主机的端口|`8080`|",
+     "|`IMAGE`|docker compose 使用的镜像名（从镜像仓库拉取时指定，可写具体版本标签）|`course-hub:latest`|",
+     "|`VERSION` / `COMMIT` / `BUILD_DATE`|构建时注入的版本信息（`docker compose build` 用；留空自动从 `web/package.json` + git 生成）|自动生成|",
+     "|`ADMIN_PASSWORD`|**首次初始化**创建 admin 账号的初始密码|`admin123`|",
+     "|`JWT_SECRET`|会话签名密钥。留空会自动生成并持久化到数据目录 `.jwt_secret`（重启不会掉登录）；**多实例部署必须显式指定同一个值**|自动生成|",
+     "|`SITE_NAME`|站点名称（首次初始化写入数据库，之后在后台改）|`课程中心`|",
+     "|`REGISTER_MODE`|注册模式（首次初始化写入数据库，之后在后台改）：`open` 开放 / `invite` 需机构邀请码 / `closed` 关闭|`open`|",
+     "|`ORG_INVITE_CODE`|机构注册邀请码（`REGISTER_MODE=invite` 时用；留空自动生成，后台可查看/重置）|自动生成|",
+     "|`ALLOW_REGISTER`|兼容旧配置：`REGISTER_MODE` 未设置时，`true` = open、`false` = closed|`true`|",
+     "|`COOKIE_SECURE`|全站 HTTPS 时设为 `true`（Cookie 仅经 HTTPS 传输）|`false`|",
+     "|`STORAGE_TYPE`|存储后端：`local` / `s3` / `webdav`|`local`|",
+     "|`STORAGE_LOCAL_DIR`|本地存储目录（SQLite 也在这里）|`./data`（容器内 `/data`）|",
+     "|`S3_ENDPOINT` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` / `S3_USE_SSL`|S3(MinIO 兼容) 配置|-|",
+     "|`WEBDAV_URL` / `WEBDAV_USERNAME` / `WEBDAV_PASSWORD`|WebDAV 配置（也可在后台「站点设置 → 文件存储」里改）|-|",
+     "|`FFMPEG_PATH`|服务端转 HLS 用的 ffmpeg（Docker 镜像内置 `/usr/bin/ffmpeg`；未安装则自动退化为 MP4 播放）|`ffmpeg`|",
+     "|`MAX_UPLOAD_MB`|单个视频上传上限（MB），超过请走分片上传|`4096`|",
+     "|`SIGN_TTL_MINUTES`|播放/下载签名 URL 有效期（分钟）|`120`|",
+     "|`TRANSCODE_CONCURRENCY`|同时转码任务数（按 CPU 核数调整）|`2`|",
+     "|`TURN_URL` / `TURN_USER` / `TURN_PASS`|可选 TURN 服务器（多个用逗号分隔）|-|",
+     "|`TURN_SECRET`|coturn `use-auth-secret` 共享密钥：配置后下发 2 小时临时账号，比固定账号更安全|-|",
+     "|`TTS_URL` / `TTS_KEY`|可选朗读代理：OpenAI 兼容 TTS 端点与 Bearer key。配置后单词/句子练习的 🔊 走 `/api/tts`（登录态鉴权 + 每用户限流 + 服务端内存缓存），key 不进前端；不配置则回退 Worker 直连或浏览器内置发音|-|",
+     "|`TTS_VOICE` / `TTS_SPEED`|朗读音色（Edge 音色名）与语速（0.5-2.0）|`en-US-AriaNeural` / `0.9`|",
+     "|`WHISPER_CLI_PATH`|英语口语跟读评分：whisper.cpp 的 `whisper-cli` 可执行文件。留空时找 `数据目录/asr/whisper-cli`，再退回 PATH；找不到则自动退化为「老师人工批改」|-|",
+     "|`WHISPER_MODEL_PATH`|ggml 模型文件（建议 `tiny.en` q5_1，约 30MB）。必须存在且 >1MB 才算就绪|-|",
+     "|`WHISPER_THREADS`|单次识别用的线程数（小机器别开太大，直接决定峰值内存和耗时）|`2`|",
+     "|`WHISPER_TIMEOUT`|单次评分的超时秒数（5-600）|`60`|",
+     "|`SPEAKING_MAX_SECONDS`|学员口语录音时长上限（秒，5-180），前端录音按钮同步限制|`60`|",
+     "|`SPEAKING_CONCURRENCY`|同时评分的任务数（内部再夹到 4；人多时排队而不是把内存打爆）|`1`|",
+     "|`CSP_DISABLE`|排障用：设 `true` 关闭 Content-Security-Policy（默认开启）|`false`|"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    354,
+    313,
+    322
+   ],
+   [
+    "replace",
+    354,
+    360,
+    322,
+    323,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    384,
+    323,
+    347
+   ],
+   [
+    "replace",
+    384,
+    385,
+    347,
+    348,
+    [
+     " `enabled=false`，口语题自动变成「交卷后由老师人工批改」，其它功能完全不受影响。"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    386,
+    348,
+    349
+   ],
+   [
+    "replace",
+    386,
+    388,
+    349,
+    351,
+    [
+     " 要开自动评分就在服务器上跑一次 `scripts/setup-speech.sh`（装到 `数据目录/asr/`），",
+     " 或按下面「自带依赖的镜像」自己构建。"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    389,
+    351,
+    352
+   ],
+   [
+    "replace",
+    389,
+    390,
+    352,
+    353,
+    [
+     " `SPEAKING_CONCURRENCY=1`，一次评分通常 1~5 秒；多人同时提交会排队，不会把内存打爆。"
+    ]
+   ],
+   [
+    "equal",
+    390,
+    402,
+    353,
+    365
+   ],
+   [
+    "replace",
+    402,
+    407,
+    365,
+    366,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    407,
+    440,
+    366,
+    399
+   ],
+   [
+    "replace",
+    440,
+    520,
+    399,
+    400,
+    [
+     "…（80 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    520,
+    536,
+    400,
+    416
+   ],
+   [
+    "replace",
+    536,
+    575,
+    416,
+    417,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    575,
+    579,
+    417,
+    421
+   ],
+   [
+    "replace",
+    579,
+    580,
+    421,
+    422,
+    [
+     "|页面|说明|"
+    ]
+   ],
+   [
+    "equal",
+    580,
+    581,
+    422,
+    423
+   ],
+   [
+    "replace",
+    581,
+    590,
+    423,
+    432,
+    [
+     "|登录 / 注册|左侧品牌区 + 右侧表单，按注册模式显示邀请码输入框|",
+     "|发现课程（首页）|站内课程市场：搜索、分类筛选、课程卡片，学员一键加入|",
+     "|我的课程|学员已加入的课程 + 邀请码加入入口|",
+     "|课程详情|封面、简介、目录预览、加入按钮；老师视角显示上架/邀请码管理|",
+     "|学习页|左侧视频 / 图文 / 文档内容，右侧「目录 / 讨论」切换，讨论区即课程群聊，可引用当前播放时间点|",
+     "|消息中心|私聊列表 + 课程群列表，未读角标，WebRTC 通话入口|",
+     "|教学中心|老师数据概览、新建课程、课程管理（上架/邀请码/删除）|",
+     "|课程管理|内容管理（视频/图文/文档课时）、学员列表、课程设置（封面/简介/上架）|",
+     "|后台管理|用户管理、注册设置（三档注册策略 + 机构邀请码）、课程管理|"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "bb035fee5f8a+2": {
+  "fn": "jialejunzi123/db-lab34-webapp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

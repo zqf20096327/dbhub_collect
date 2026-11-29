@@ -2773,5 +2773,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "41794d534b45": {
+  "identity": {
+   "one_liner": "rom-rb 的 SQL 适配器，为 Ruby 数据映射提供 SQL 支持",
+   "review": "rom-sql 是 rom-rb 生态的 SQL 适配器（gem），用于在 Ruby 的 rom 数据映射框架中连接和操作 SQL 数据库。主题标签显示支持 PostgreSQL、MySQL、MariaDB、SQLite、Oracle、MSSQL 等数据库。README 未包含安装与使用说明，仅给出用户文档与 API 文档链接；要求 Ruby MRI 3.3 及以上版本。具体用法需查阅其官方文档。",
+   "highlights": [
+    "作为 rom-rb 的适配器提供 SQL 数据库支持",
+    "主题标签涵盖 PostgreSQL、MySQL、MariaDB、SQLite、Oracle、MSSQL 等数据库",
+    "官方支持 Ruby MRI >= 3.3"
+   ],
+   "use_cases": [
+    "在 rom-rb 项目中接入 SQL 数据库",
+    "需要数据映射（data-mapping）能力的 Ruby 应用",
+    "使用多种 SQL 数据库后端的 Ruby 项目"
+   ]
+  },
+  "sha": "41794d534b45",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "436c3a8d7712": {
+  "identity": {
+   "one_liner": "以 VFS 扩展形式实现 SQLite 多线程/多进程并发写入",
+   "review": "sqlite-multiwriter 是一个 SQLite VFS 扩展，通过为每个写者提供私有 WAL、提交时校验快照并按 first-committer-wins 合并，使多个连接或进程可并发写同一数据库文件，无需修改 schema 或 SQL。需要应用处理 SQLITE_BUSY_SNAPSHOT 重试；rebase 仅支持按键的 INSERT/UPDATE/DELETE。适合本地多线程或多进程写同一库的场景。",
+   "highlights": [
+    "以扩展形式加载，通过 URI 参数 vfs=multiwriter 或 mw=1 启用，数据库文件保持为普通 SQLite 格式",
+    "支持单进程多连接与多进程（共享内存+分段日志）两种并发写入模式",
+    "提供 mw_rebase、mw_spec、mw_mp、mw_profile 等 URI 参数控制行为"
+   ],
+   "use_cases": [
+    "单进程内多线程并发写入同一 SQLite 数据库",
+    "多个进程（agents、workers、CLI 与 server）写同一数据库文件",
+    "写入热点分散在不同行/页、可接受事务重试的本地应用"
+   ]
+  },
+  "sha": "436c3a8d7712",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

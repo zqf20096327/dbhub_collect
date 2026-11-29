@@ -3502,5 +3502,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "85ab6d54c9a4": {
+  "identity": {
+   "one_liner": "基于 Java 单 JAR 的异构数据库同步引擎，内置浏览器配置界面与六类日志 CDC。",
+   "review": "Jync 捷同是一个面向信创迁移与异构数据集成的数据库同步工具，单个 jar 启动后通过浏览器建连接、选表、配置调度。内置 H2 元数据库，不需要 Kafka、Flink、ZooKeeper；支持 35 种数据库预设类型（含 19 种国产/信创库），其中部分数据库的 JDBC 驱动需自备 jar。运行要求 JDK 17+，默认端口 8080，默认账号 admin/123456，首次登录强制改密码。",
+   "highlights": [
+    "提供全量同步（keyset 分块、逐块提交与检查点）、只读轮询增量与六类日志 CDC（MySQL binlog、Oracle/达梦 LogMiner、PostgreSQL 逻辑解码、SQL Server CDC、崖山 YStream）",
+    "支持按 SQL 取数的 ETL 四种写入模式、Redis 缓存投影（CDC 变更同步更新/删除）及一源多目标分发，各目标独立位点",
+    "含管理员/运维/访客三角色与资源归属隔离、BCrypt 口令与密码加密存储、可推送钉钉/企业微信/飞书/Webhook 的告警，以及可选的 AI 运维助手（默认关闭，不参与同步链路）"
+   ],
+   "use_cases": [
+    "需要在 MySQL、Oracle、PostgreSQL、达梦、金仓等异构数据库之间持续同步结构与数据的场景",
+    "内网离线环境的私有化部署，可用 Docker、Kubernetes 清单部署，元数据库可切换为 MySQL/PostgreSQL/Oracle",
+    "Elasticsearch/OpenSearch → Easysearch、MongoDB → MongoDB、MongoDB → KingbaseES 等三条不走 JDBC 的专属迁移链路"
+   ]
+  },
+  "sha": "85ab6d54c9a4",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "103bb0c64dc2": {
+  "identity": {
+   "one_liner": "面向 .NET 的类型化对象存储，以 C# 类为模式，经 LINQ API 访问关系型后端",
+   "review": "RedBase 是一个 .NET 数据平台，将类型化对象存入 PostgreSQL、SQL Server 或 SQLite。模式定义为普通 C# 类，属性作为索引化的真实列存储（非 JSON），并提供树查询、列表、聚合与窗口函数的统一 LINQ 风格 API，不使用 EF Core 与迁移。适合希望以 C# 类驱动 schema 的 .NET 开发者；版本分为 Apache 2.0 的免费提供程序与 Pro 引擎两类 NuGet 包。",
+   "highlights": [
+    "支持 PostgreSQL、SQL Server 与 SQLite 三种后端，其中 SQLite 覆盖嵌入式/离线、Blazor WebAssembly 与移动场景",
+    "每个属性存为 _values 表中带类型列的索引行，树、列表、数组、字典均规范化存储，可在 SQL 层查询、过滤与聚合",
+    "提供 TreeQuery<T>()（含 CTE、深度、祖先）、SyncSchemeAsync() 动态模式同步、PropsCache 对象缓存，以及 init/schema/export/import/flat 等 redb CLI 命令"
+   ],
+   "use_cases": [
+    "以 C# 类为数据模式、无需编写迁移文件即可增删字段的 .NET 应用开发",
+    "需要存储和查询树形/层级结构数据而避免手写递归 CTE 的系统",
+    "使用 SQLite 嵌入式/离线存储的 Blazor WebAssembly 与移动端应用"
+   ]
+  },
+  "sha": "103bb0c64dc2",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87a1cb014e3f": {
+  "identity": {
+   "one_liner": "自托管开源备份软件，Web 控制台统一管理多平台备份",
+   "review": "BackupZit 是基于 Go 的自托管备份软件，由 Linux 控制台加各机器上的代理组成，代理直连存储，控制台不经手备份流量。可备份 Windows/Linux/macOS、Proxmox/ESXi/Hyper-V 虚拟机、主流数据库、NAS 与 Microsoft 365。采用 AGPLv3 许可，控制台支持 14 种语言，通过 VM 镜像、脚本或 Docker 部署。",
+   "highlights": [
+    "支持文件、整盘、三类虚拟机（无代理模式）、SQL Server/PostgreSQL/MySQL 数据库及 Microsoft 365 备份，含去重、压缩、AES-256 加密",
+    "提供不可变备份（S3 Object Lock 或强化仓库）、勒索软件检测、自动恢复验证测试与裸机恢复 ISO",
+    "控制台含 REST API（OpenAPI 规范）、LDAP/SAML/OIDC 登录、双因素认证、四级角色与审计日志"
+   ],
+   "use_cases": [
+    "企业自建备份体系，覆盖物理机、虚拟化平台与数据库的统一备份与灾难恢复",
+    "需要勒索软件防护与不可变存储、异地副本（3-2-1）的备份合规场景",
+    "Microsoft 365 或 NAS 共享数据的定期备份与文件级恢复"
+   ]
+  },
+  "sha": "87a1cb014e3f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8c915d40e6b": {
+  "identity": {
+   "one_liner": "基于 Java 21/Spring Boot 微服务与事件驱动的 AI 客服工单处理平台",
+   "review": "该平台用微服务架构自动处理客服工单：经 Kafka 异步触发 AI 情感与紧急度分析、基于规则与 AI 结果的路由，以及借助 PostgreSQL pgvector 的 RAG 知识检索，面向客服团队提供客户、坐席、管理员三端 React 仪表盘。需配置 Google GenAI 凭据，基础设施经 Docker Compose 启动，并含 JWT 认证、Outbox 模式、Resilience4j 熔断与 Correlation ID 追踪。",
+   "highlights": [
+    "提供工单全生命周期管理、AI 情感/紧急度分析与规则路由，通过 Kafka 实现服务间事件驱动异步通信",
+    "包含 Eureka 服务发现、API 网关、auth/ticket/rag 等 10 余个微服务模块，支持 local/docker/k8s 三种运行 profile",
+    "使用 PostgreSQL + pgvector 实现向量嵌入与语义检索，集成 Google GenAI (Gemini/Vertex AI) 完成 AI 分析"
+   ],
+   "use_cases": [
+    "客服工单的自动分类、优先级判定与分派流转",
+    "基于历史知识库的语义检索与上下文回复草稿生成",
+    "事件驱动微服务、Outbox 模式与 RAG 流程的工程实践参考"
+   ]
+  },
+  "sha": "d8c915d40e6b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3557,5 +3557,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2e6796c01ad9": {
+  "identity": {
+   "one_liner": "自托管餐厅管理系统，本地局域网服务器上运行 POS、厨房显示与预订等模块。",
+   "review": "OrderRestro 是面向餐厅、咖啡馆、快餐、云厨房及多门店的开源自托管管理系统，涵盖点餐计费、餐桌与预订、厨房显示（KDS）、库存采购、员工考勤工资、账务报表与 CRM 会员积分。技术栈为 NestJS、Next.js、Postgres 与 TypeScript，以 Docker Compose 部署，支持局域网断网运行，也安装到 VPS 或经隧道暴露外网。计费、税费、折扣等金额计算由服务端完成；README 明确 20 个模块中部分尚未实现，Windows 客户端部分场景未经验证。许可证为 AGPL v3。",
+   "highlights": [
+    "包含 POS 计费、餐桌与预订、KDS、菜单、库存、采购、CRM、员工工资、账务、配送、线上点餐、多门店与分析报表等模块，计费/税务/折扣/积分计算均在服务端执行",
+    "支持多种部署方式：Docker Compose、Linux 安装脚本、CasaOS/ZimaOS 应用清单、Google Play 与 Microsoft Store 客户端，以及 Cloudflare Tunnel/ngrok/Tailscale 等隧道接入",
+    "支持二维码/NFC 扫码点餐（需店员开启的实时桌码）、UPI QR 支付、多区域税费（印度 GST、美国 Sales Tax、欧盟 VAT、西班牙 IVA）及按客拆单"
+   ],
+   "use_cases": [
+    "餐厅局域网内部署：单机运行三个容器，点餐、计费、KDS 与打印在断开外网时仍可工作",
+    "多门店或远程管理：同一 Docker Compose 可直接运行于 VPS，配合分支切换与跨门店库存调拨",
+    "员工与账务一体化管理：按打卡工时生成工资单、小费池分成、夜间现金对账与损益/资产负债报表"
+   ]
+  },
+  "sha": "2e6796c01ad9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83031f5a8b9f": {
+  "identity": {
+   "one_liner": "JSON 原生的 TypeScript ORM，查询为纯 JSON，由编译器校验，可运行于多种 SQL 数据库与 MongoDB。",
+   "review": "UQL 是一个以 JSON 作为查询语言的 TypeScript ORM，供在 Node、Bun、Cloudflare Workers、浏览器等环境访问数据库的开发者使用。它以实体定义作为 schema，无需代码生成，查询键在编译期对照实体检查，查询结果类型随 select 字段收窄。安装仅需 uql-orm 与对应驱动包两个依赖，迁移通过 uql-migrate CLI 生成并应用差异。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、MSSQL、SQLite、Turso、libSQL、Cloudflare D1、Bun 原生 SQL、MongoDB 等数据库，零运行时依赖且所有方言打包在同一包内",
+    "查询为纯 JSON，编译器对照实体检查包括关联填充与 JSON/JSONB 点路径在内的每个键，结果类型与 select 的字段一致",
+    "实体可用 defineEntity 以纯数据声明，或用 TC39 标准装饰器声明为类，两者可在同一项目中混用；内置迁移 CLI 与行级策略、软删除、向量搜索、流式读取等机制"
+   ],
+   "use_cases": [
+    "在 Node、Bun、Cloudflare Workers、AWS Lambda、Vercel 或浏览器等运行时使用同一套查询代码访问 SQL 数据库或 MongoDB",
+    "需要迁移管理的工作流：通过 uql.config.ts 配置连接池，用 uql-migrate 生成待审查的差异迁移并应用",
+    "在浏览器中通过 HTTP、tRPC 或 oRPC 调用查询，由行级策略按登录用户约束字段访问"
+   ]
+  },
+  "sha": "83031f5a8b9f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

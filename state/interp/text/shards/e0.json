@@ -3522,5 +3522,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f2551845cdca": {
+  "identity": {
+   "one_liner": "Rust+GPUI 编写的跨平台 SSH 终端，集成 SFTP、数据库、Redis、Docker 与 AI 权限管控",
+   "review": "ShellAX 是用 Rust 与 GPUI 编写的终端 / SSH 客户端，面向需要在同一窗口管理主机、文件、多种数据库、Redis 和 Docker 的运维与开发人员。除 SSH 会话外，它实现权限引擎、带 SHA-256 哈希链的审计日志和组织托管策略，为内置 AI 与外部命令行 Agent 提供命令判定。支持 Windows x64 与 Mac（Apple Silicon），Linux 需源码构建；Windows 安装包未签名、Mac 应用未经公证。以 AGPL-3.0 发布。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、达梦、OceanBase 等 11 种数据库及 MongoDB，连接可经 SSH 隧道并标记只读/生产",
+    "提供权限引擎（询问/只读计划/自动三模式）、追加式 JSONL 审计日志（含 SHA-256 哈希链）与 /etc/shellax/managed-policy.yaml 组织托管策略",
+    "SSH 支持公钥/密码/ssh-agent/2FA 认证、ProxyJump、代理、连接复用与断线重连；API Key 与密钥口令存入系统钥匙串"
+   ],
+   "use_cases": [
+    "同时管理多台主机的 SSH 会话、SFTP 文件传输与端口转发",
+    "浏览与编辑 MySQL、达梦、MongoDB 等数据库，并经 MCP 服务接入 Cursor、Claude Code 或 Codex",
+    "为终端中运行的命令行 Agent 配置命令钩子，经权限引擎判定并记录审计"
+   ]
+  },
+  "sha": "f2551845cdca",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab0dc09d7153": {
+  "identity": {
+   "one_liner": "Astro 站点的开源自托管 CMS，基于 SQLite，含可视化编辑、表单、CRM 与 MCP 服务",
+   "review": "Velocity CMS 是面向 Astro 项目的开源内容管理系统，通过 npx velocity-cms init 安装后在 /admin 提供可视化页面编辑、内容类型、表单构建和内置 CRM。内容存于 SQLite/libSQL/D1 数据库，发布后约一秒生效、无需重新构建。它通过 MCP 服务器支持 AI 代理经 OAuth 连入编辑页面；目前为 0.x 开放测试版，插件与模板 API 仍可能变动。",
+   "highlights": [
+    "可视化编辑器支持在页面上直接改文字、拖动区块和预览主题配色与字体，内容存于自有 SQLite/libSQL/D1 数据库",
+    "内置表单构建器与 CRM（联系人、管道、交易与预测、CSV 导入），表单提交者自动成为联系人",
+    "每个站点提供 MCP 服务器（OAuth 连接）与访问令牌，AI 代理保存的更改几秒内同步到编辑器"
+   ],
+   "use_cases": [
+    "需要可视化编辑与多语言内容管理的 Astro 网站",
+    "通过表单收集线索并做联系人/交易跟进的小型业务站点",
+    "让 Claude/ChatGPT 等代理经 MCP 协作编辑页面内容的团队"
+   ]
+  },
+  "sha": "ab0dc09d7153",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "135e00d3b451": {
+  "identity": {
+   "one_liner": "基于 Tauri + Python FastAPI sidecar 的多数据库桌面浏览工具",
+   "review": "DB Desk 是一款支持 PostgreSQL、MySQL/MariaDB、SQL Server、ClickHouse、SQLite、MongoDB 与 Redis/Valkey 的桌面数据库浏览工具，采用 Tauri 外壳加本地 Python FastAPI sidecar 架构，sidecar 同时提供 UI 与数据库连接。提供 macOS/Windows/Linux 安装包，也支持源码运行和 Docker 自托管服务器模式。默认只读，写入需显示具体 SQL 并确认；SSH 隧道等本地功能在服务器模式下被关闭。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQL Server、ClickHouse、SQLite、MongoDB、Redis/Valkey 连接，可配置 SSH 隧道",
+    "提供数据网格编辑、SQL 标签页、时区显示转换，以及按连接配置 AES-256-GCM/CBC 密钥在网格内解密加密列",
+    "默认只读，写入时显示具体 SQL，生产连接需确认；secrets 以 AES-GCM 加密存储，MCP 绑定 loopback 并使用 bearer token"
+   ],
+   "use_cases": [
+    "需要在同一桌面工具中浏览多种 SQL 数据库及 MongoDB/Redis 数据的开发者",
+    "连接中的数据列以 Laravel APP_KEY 等方式 AES 加密、需在网格内解密查看的场景",
+    "通过 Docker 部署为带登录认证的浏览器端自托管数据库访问入口"
+   ]
+  },
+  "sha": "135e00d3b451",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28b3a44e367f": {
+  "identity": {
+   "one_liner": "为 Codex/Claude Code/Cursor 提供 Hooks+SQLite+SHA-256 强制执行的 AI 开发工作流插件",
+   "review": "SpecLock 是面向 Codex、Claude Code 和 Cursor 的 AI 开发工作流插件，将任务卡、人工审批、实现步骤与验证结果绑定。它通过宿主 Hooks、SQLite 状态机和 SHA-256 文件指纹强制流程门禁：代码变更会自动使已有验证证据失效，缺失或过期的读取回执会阻止实现。任务完成后停在",
+   "highlights": [
+    "通过 Hooks、SQLite 状态机和 SHA-256 指纹记录审批、读取回执、验证结果与评审证据，相关代码变更自动使证据失效",
+    "将 PRD 拆解为任务卡、按决策树澄清需求，并按 Light/Standard/Full 三个层级管理实现、验证与双轴评审",
+    "提供只读 Dashboard、status/history 查询与 render-md 导出，支持新会话从引擎状态恢复交接"
+   ],
+   "use_cases": [
+    "使用 Codex、Claude Code 或 Cursor 进行编码时，需要代理在缺少审批、跳过检查或证据过期时无法推进任务",
+    "团队需要人工确认任务层级、审批 proposal 并执行最终验收，与代理操作分离",
+    "多会话或更换代理时基于引擎状态而非聊天记忆恢复任务"
+   ]
+  },
+  "sha": "28b3a44e367f",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

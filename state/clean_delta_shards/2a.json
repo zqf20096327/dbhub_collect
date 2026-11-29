@@ -31236,5 +31236,693 @@
    ]
   ],
   "at": "2026-11-25"
+ },
+ "9655c666a575+2": {
+  "fn": "vow132/tutorial-site",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**简体中文** | English | Русский | 日本語"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    13,
+    10,
+    13,
+    [
+     "|首页（亮色）|首页（暗色）|",
+     "|---|---|",
+     "|首页亮色|首页暗色|"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    17,
+    14,
+    17,
+    [
+     "|文章阅读（系列目录 + 本页目录）|手机阅读|",
+     "|---|---|",
+     "|文章阅读|手机上的文章页|"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    21,
+    18,
+    21,
+    [
+     "|仪表盘|批量导入|",
+     "|---|---|",
+     "|管理后台仪表盘|批量导入|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    83,
+    21,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "第一次一键更新后 PM2 改用 `.updates/active.config.cjs` 启动，以后手动重启请用 `pm2 startOrReload .updates/active.config.cjs --update-env`。Fork 后改过代码的站点请按 定制指南 手动合并更新。"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    97,
+    84,
+    97
+   ],
+   [
+    "replace",
+    97,
+    98,
+    97,
+    98,
+    [
+     "完整模板和说明见 `.env.example`（Docker 用 `.env`，PM2 用 `.env.production`）。"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    98,
+    99
+   ],
+   [
+    "replace",
+    99,
+    109,
+    99,
+    109,
+    [
+     "|变量|说明|",
+     "|---|---|",
+     "|`SITE_URL`|**必填**，站点对外地址，如 `https://example.com`|",
+     "|`AUTH_SECRET`|**必填**，随机长字符串（`openssl rand -base64 48`）；没设或是示例里的占位值时后台拒绝登录|",
+     "|`TRUST_PROXY`|在 Nginx / Caddy 后面时设 `true`，才能拿到访客真实 IP；接在 Cloudflare 后面见「接入 Cloudflare」|",
+     "|`ADMIN_USERNAME` / `ADMIN_PASSWORD`|可选，第一次启动时直接建好站长账号|",
+     "|`DATA_ENCRYPTION_KEY`|可选，数据库敏感字段的加密密钥，不设时由 `AUTH_SECRET` 派生|",
+     "|`BACKUP_PASSPHRASE`|可选，备份加密口令（至少 12 位），务必另外保管|",
+     "|`ALERT_TIMEZONE`|可选，告警消息里的时区，默认 `Asia/Shanghai`|",
+     "|`DATABASE_URL`|PM2 部署的数据库位置，默认 `file:./prisma/dev.db`|"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    114,
+    109,
+    114
+   ],
+   [
+    "replace",
+    114,
+    122,
+    114,
+    122,
+    [
+     "|命令|作用|",
+     "|---|---|",
+     "|`npm run backup`|在线备份数据库到 `backups/`（保留 14 份；设了 `BACKUP_PASSPHRASE` 时加密）。不要直接复制 `.db` 文件，WAL 模式下最新数据可能还在 `-wal` 里|",
+     "|`npm run backup:restore -- <文件>`|把备份解成独立的 `restored-….db` 并检查完整性，不动线上库，再按输出的步骤替换|",
+     "|`npm run admin:reset`|忘记密码时用：重置站长密码、关闭两步验证、删除通行密钥、退出所有设备、关闭人机验证；可加 `-- --username admin --password '新密码'`|",
+     "|`npm run uploads:clean`|列出没被引用的上传图片，加 `-- --apply` 移到上传目录的 `.trash/`（后台「图片库」也能清理）|",
+     "|`npm run setup:code`|再看一次首次安装的安装码|",
+     "|`npm run images:variants`|给老图片补生成响应式小图|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    127,
+    122,
+    127
+   ],
+   [
+    "replace",
+    127,
+    128,
+    127,
+    128,
+    [
+     "1. **HTTPS 反向代理，不要直接暴露 3000 端口。** 参考 `deploy/nginx.conf.example`（HTTP 跳转 HTTPS、登录和搜索限流、公开页面缓存 1 分钟、更新期间返回缓存页而不是 502）。防火墙只放行 80/443，设置 `TRUST_PROXY=\"true\"` 和 `SITE_URL=\"https://你的域名\"`。"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    142,
+    128,
+    142
+   ],
+   [
+    "replace",
+    142,
+    147,
+    142,
+    147,
+    [
+     "|角色|能做什么|",
+     "|---|---|",
+     "|站长|全部，包括站点设置、账号管理、邮件订阅、安全日志、一键更新|",
+     "|编辑|所有教程、分类、标签、系列、关于页、读者留言、批量导入、图片库|",
+     "|作者|只能写、改、发布、删除自己的教程|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    179,
+    147,
+    179
+   ],
+   [
+    "replace",
+    179,
+    180,
+    179,
+    180,
+    [
+     "- 推荐：打开 `deploy/nginx.conf.example` 里「接在 Cloudflare 后面时」那段（`real_ip_header CF-Connecting-IP` + Cloudflare 的 IP 段），`TRUST_PROXY=\"true\"`；"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    212,
+    180,
+    212
+   ],
+   [
+    "replace",
+    212,
+    216,
+    212,
+    216,
+    [
+     "- 定制指南：后台能改什么、改代码动哪些文件、Fork 后怎么同步更新",
+     "- CHANGELOG.md：版本记录（后台侧栏底部显示正在运行的版本）",
+     "- CONTRIBUTING.md：参与开发",
+     "- SECURITY.md：私下报告安全问题"
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "85abd998fac0+2": {
+  "fn": "ahmershahdev/baithak",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Baithak"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    7,
+    2,
+    3,
+    [
+     " Team chat and issue tracking in one place, in real time. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    3,
+    4
+   ],
+   [
+    "replace",
+    8,
+    13,
+    4,
+    7,
+    [
+     " CI",
+     " Latest release",
+     " MIT license"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    7,
+    8
+   ],
+   [
+    "replace",
+    14,
+    23,
+    8,
+    13,
+    [
+     " Features ·",
+     " Run it locally ·",
+     " Documentation ·",
+     " Contributing ·",
+     " Security"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    34,
+    13,
+    24
+   ],
+   [
+    "replace",
+    34,
+    36,
+    24,
+    26,
+    [
+     "> deploy to `baithak.ahmershah.dev` come next. See docs/roadmap.md and",
+     "> docs/status.md."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    26,
+    27
+   ],
+   [
+    "replace",
+    37,
+    38,
+    27,
+    28,
+    [
+     "A channel with a thread open beside it"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    42,
+    28,
+    32
+   ],
+   [
+    "replace",
+    42,
+    44,
+    32,
+    34,
+    [
+     " member, and guests who use direct messages only), invitations by email, channel topics and",
+     " an audit log."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    34,
+    35
+   ],
+   [
+    "replace",
+    45,
+    47,
+    35,
+    37,
+    [
+     " group messages, mentions, reactions, edits and deletes, typing and online status, and unread counts that stay right",
+     " across devices."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    37,
+    38
+   ],
+   [
+    "replace",
+    48,
+    50,
+    38,
+    40,
+    [
+     " before anyone can open them and encrypted at rest, and full-text search over messages, files",
+     " and issues, limited to what the person can see."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    40,
+    41
+   ],
+   [
+    "replace",
+    51,
+    52,
+    41,
+    42,
+    [
+     " and an issue created from any message with its discussion kept in a thread."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    42,
+    43
+   ],
+   [
+    "replace",
+    53,
+    54,
+    43,
+    44,
+    [
+     " incoming webhooks for other tools, with a delivery log and retries."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    44,
+    45
+   ],
+   [
+    "replace",
+    55,
+    56,
+    45,
+    46,
+    [
+     " issues, with quiet hours in your time zone."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    46,
+    47
+   ],
+   [
+    "replace",
+    57,
+    59,
+    47,
+    49,
+    [
+     " wrong passwords, a privacy page, and self-serve account",
+     " deletion that keeps your posts in shared workspaces as from a deleted account."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    49,
+    50
+   ],
+   [
+    "replace",
+    60,
+    61,
+    50,
+    51,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    51,
+    52
+   ],
+   [
+    "replace",
+    62,
+    66,
+    52,
+    56,
+    [
+     "|The issue board|An issue with its discussion|",
+     "|The board: drag a card to change its status|An issue opened from a message, its thread as the discussion|",
+     "|Search results|The same channel in dark mode|",
+     "|Search, limited to what you can read|Light and dark themes|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    76,
+    56,
+    66
+   ],
+   [
+    "replace",
+    76,
+    77,
+    66,
+    67,
+    [
+     "|Part|Tools|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    67,
+    68
+   ],
+   [
+    "replace",
+    78,
+    86,
+    68,
+    76,
+    [
+     "|API and real time|Python 3.12, Django 5.2, Django REST Framework, drf-spectacular, Django Channels|",
+     "|Jobs|Celery and Celery beat (email, virus scans, previews, webhook deliveries, digests)|",
+     "|Uploads|ClamAV (clamd) for virus scanning, AES-256-GCM (`cryptography`) at rest|",
+     "|Data|MySQL 8.4 (InnoDB, FULLTEXT search), Redis (channel layer, presence, queue, cache)|",
+     "|Web|React 19, TypeScript 6 (strict), Vite, Tailwind CSS 4, TanStack Query, React Router|",
+     "|Quality|pytest, pytest-asyncio, factory_boy, Vitest, Playwright, Ruff, mypy, ESLint, Prettier|",
+     "|CI|GitHub Actions, CodeQL, SonarCloud, Dependabot|",
+     "|Run|Docker Compose|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    89,
+    76,
+    79
+   ],
+   [
+    "replace",
+    89,
+    90,
+    79,
+    80,
+    [
+     "You need Docker with Compose and Node 22.12 or later. uv is only"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    101,
+    80,
+    91
+   ],
+   [
+    "replace",
+    101,
+    102,
+    91,
+    92,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    92,
+    93
+   ],
+   [
+    "replace",
+    103,
+    106,
+    93,
+    96,
+    [
+     "|`npm run dev`|Start the stack and the web app|",
+     "|`npm run stop`|Stop the containers|",
+     "|`npm run logs`|Follow the backend and worker logs|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    154,
+    96,
+    144
+   ],
+   [
+    "replace",
+    154,
+    155,
+    144,
+    145,
+    [
+     "|Document|What is in it|"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    145,
+    146
+   ],
+   [
+    "replace",
+    156,
+    165,
+    146,
+    155,
+    [
+     "|docs/roadmap.md|Milestones M1 to M7 and what \"done\" means|",
+     "|docs/status.md|Where the project stands, updated every session|",
+     "|docs/architecture.md|Parts, data model, real-time design and every decision|",
+     "|docs/design.md|Logo, colors, themes, type and motion|",
+     "|docs/security-review.md|The pre-launch review against the OWASP Top 10:2025, and what it fixed|",
+     "|AGENTS.md|Code rules for contributors and coding agents|",
+     "|CONTRIBUTING.md|How to propose and send a change|",
+     "|CODE_OF_CONDUCT.md|How we treat each other|",
+     "|SECURITY.md|How to report a vulnerability|"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    168,
+    155,
+    158
+   ],
+   [
+    "replace",
+    168,
+    176,
+    158,
+    166,
+    [
+     "- HolidayOps: business-day calendars for countries",
+     " and companies.",
+     "- MarketClock: trading days and settlement dates",
+     " for stock exchanges.",
+     "- OfflineShelf: Wikipedia reading lists for",
+     " offline use.",
+     "- Karobar ERP: stock, sales, accounts and payroll",
+     " for small businesses."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    178,
+    166,
+    168
+   ],
+   [
+    "replace",
+    178,
+    180,
+    168,
+    169,
+    [
+     "MIT. Made by Syed Ahmer Shah."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

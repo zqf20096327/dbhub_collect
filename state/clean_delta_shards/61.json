@@ -38214,5 +38214,2190 @@
    ]
   ],
   "at": "2026-11-27"
+ },
+ "f27f4a3a49d3+2": {
+  "fn": "wzxsdf/DeepRAG",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    9,
+    0,
+    7
+   ],
+   [
+    "replace",
+    9,
+    15,
+    7,
+    13,
+    [
+     "CI",
+     "Python",
+     "LangGraph",
+     "FastAPI",
+     "Qdrant",
+     "stars"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    13,
+    14
+   ],
+   [
+    "replace",
+    16,
+    21,
+    14,
+    15,
+    [
+     "English TL;DR · 评测基线 · English README"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    78,
+    15,
+    72
+   ],
+   [
+    "replace",
+    78,
+    95,
+    72,
+    73,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    103,
+    73,
+    81
+   ],
+   [
+    "replace",
+    103,
+    116,
+    81,
+    82,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    126,
+    82,
+    92
+   ],
+   [
+    "replace",
+    126,
+    137,
+    92,
+    93,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    148,
+    93,
+    104
+   ],
+   [
+    "replace",
+    148,
+    149,
+    104,
+    105,
+    [
+     "|配置|R@1|R@5|nDCG@5|说明|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    105,
+    106
+   ],
+   [
+    "replace",
+    150,
+    155,
+    106,
+    111,
+    [
+     "|dense-only|0.839|0.938|0.895|BGE-M3 直排|",
+     "|hybrid(RRF)|0.834|0.938|0.893|sparse 权重扫参定 0.15|",
+     "|**漏斗 top20→rerank5**|**0.903**|**0.944**|**0.926**|候选池扩大+Cross-Encoder 精排|",
+     "|+CRAG(独立judge)|—|—|—|answer_correct **0.885~0.903**（跨窗口均值）|",
+     "|不可答负样本诚实降级|—|—|—|**10/10** 满格（不编造引用）|"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    165,
+    111,
+    121
+   ],
+   [
+    "replace",
+    165,
+    167,
+    121,
+    122,
+    [
+     " 全部验证脚本 "
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    122,
+    123
+   ],
+   [
+    "replace",
+    168,
+    169,
+    123,
+    124,
+    [
+     "|脚本|验证内容|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    124,
+    125
+   ],
+   [
+    "replace",
+    170,
+    183,
+    125,
+    136,
+    [
+     "|`scripts/test_connections.py`|MySQL / OSS / Qdrant 连接|",
+     "|`scripts/test_full_ingestion_final.py`|入库流水线（OSS+MySQL+Qdrant + 真实 embedding）|",
+     "|`scripts/test_hybrid_retrieval.py`|dense / sparse-BM25 / RRF 三路对比 + rerank|",
+     "|`scripts/test_agent_e2e.py`|CRAG 状态机端到端（带引用答案）|",
+     "|`scripts/test_api.py`|`/query` + `/health`|",
+     "|`scripts/test_parent_expansion.py`|父块展开（child 命中 + parent 上下文）|",
+     "|`scripts/test_multi_turn.py`|多轮对话持久化 + 指代理解|",
+     "|`scripts/test_multi_hop.py`|Planner 多跳（子查询分解 + 并行融合）|",
+     "|`scripts/run_w2_eval.py`|golden v3 消融+漏斗对照 → `docs/trials/<trial_id>_w2_ablation.{csv,md}`|",
+     "|`scripts/test_cache_invalidation.py`|缓存 generation 失效链路|",
+     "|`scripts/test_semantic_cache.py`|语义缓存命中链路 + kb_ids scope 隔离|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    186,
+    136,
+    139
+   ],
+   [
+    "replace",
+    186,
+    187,
+    139,
+    140,
+    [
+     "|层|技术|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    140,
+    141
+   ],
+   [
+    "replace",
+    188,
+    194,
+    141,
+    147,
+    [
+     "|Agent 编排|LangGraph 1.x（StateGraph + Command 声明式路由）|",
+     "|LLM 接入|langchain `init_chat_model` 统一网关（OpenAI 兼容端点，purpose 路由：生成/判断/评测异模型）|",
+     "|检索|BGE-M3 dense + Qdrant 原生 BM25 sparse（加权 RRF）+ BGE-Reranker-v2-M3 Cross-Encoder 精排|",
+     "|文档解析|PyMuPDF（页码+段落块保留）+ 父子分块|",
+     "|存储|MySQL 8.0（元数据/对话，aiomysql）+ 阿里云 OSS（原文/chunks/父块）+ Qdrant（dense+sparse）+ Redis（缓存）|",
+     "|服务|FastAPI + SSE（sse-starlette），入库流水线进程内异步|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    201,
+    147,
+    154
+   ],
+   [
+    "replace",
+    201,
+    210,
+    154,
+    155,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    224,
+    155,
+    169
+   ],
+   [
+    "replace",
+    224,
+    231,
+    169,
+    174,
+    [
+     "- docs/trials/baseline.md — **golden 基线**（mean±std + 治疗组注记）",
+     "- DESIGN.md — 完整技术方案",
+     "- docs/RESUME_MATERIAL.md — 架构图 + 量化 bullet + 消融数据",
+     "- docs/W1 / W2 / W3_VERIFICATION.md — 三阶段验收报告",
+     "- English README"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    233,
+    174,
+    176
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "d8999bf13d7d+2": {
+  "fn": "typednotes/linen",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "LINEN"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    11,
+    2,
+    4,
+    [
+     " A curated standard-library companion for Lean 4 — external concepts ported in,",
+     " with everything Lean already provides stripped out."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    4,
+    5
+   ],
+   [
+    "replace",
+    12,
+    19,
+    5,
+    10,
+    [
+     " CI",
+     " GitHub Stars",
+     " License",
+     " Last Commit",
+     " Lean 4"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    10,
+    11
+   ],
+   [
+    "replace",
+    20,
+    27,
+    11,
+    12,
+    [
+     " 810 modules · 512 compile-time theorems · 11701 <code>#guard*</code> directives "
+    ]
+   ],
+   [
+    "equal",
+    27,
+    41,
+    12,
+    26
+   ],
+   [
+    "replace",
+    41,
+    43,
+    26,
+    28,
+    [
+     " (e.g. `Id` over a hand-rolled identity functor, `· >=> ·` over a custom",
+     " Kleisli combinator, `List.foldlM` over `foldM`)."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    28,
+    29
+   ],
+   [
+    "replace",
+    44,
+    45,
+    29,
+    30,
+    [
+     " termination argument, and proofs are complete."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    30,
+    31
+   ],
+   [
+    "replace",
+    46,
+    47,
+    31,
+    32,
+    [
+     " `#guard` examples run with `lake test`."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    58,
+    32,
+    43
+   ],
+   [
+    "replace",
+    58,
+    59,
+    43,
+    44,
+    [
+     "release workflow."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    62,
+    44,
+    47
+   ],
+   [
+    "replace",
+    62,
+    63,
+    47,
+    48,
+    [
+     "`linen` covers the following areas — see **docs/modules.md**"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    48,
+    51
+   ],
+   [
+    "replace",
+    66,
+    69,
+    51,
+    54,
+    [
+     " missing from core (`Compose`/`Product`/`FunctorSum`, `Bifunctor`,",
+     " `Foldable`/`Traversable`, `mtl`-style `Reader`/`State`/`Except`, STM,",
+     " green-thread concurrency, …)."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    54,
+    55
+   ],
+   [
+    "replace",
+    70,
+    74,
+    55,
+    59,
+    [
+     " sockets, TLS, HTTP/1.1, WebSockets, database connections, and workers. The state",
+     " indices rule out a second close or operations after close in the same",
+     " program. See Scoped resource lifecycles",
+     " and Indexed monads by example."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    59,
+    60
+   ],
+   [
+    "replace",
+    75,
+    114,
+    60,
+    99,
+    [
+     " an open union over an effect row (`Data.OpenUnion`), the `Eff` monad with",
+     " `send`/`interpret`/`interpose`/`reinterpret`/`run`, and the",
+     " `Reader`/`State`/`Error`/`Writer`/`NonDet`/`Coroutine`/`Fresh`/`Trace`",
+     " effects — so a signature *is* an effect whitelist — plus canonical",
+     " `Handler`s so `Eff.handle` runs a whole row (e.g. `HTTP`, `FileSystem`,",
+     " `Trace`, `Error`) in `IO` at once. Its `FileSystem`, `HTTP`",
+     " and `PostgreSQL` effects go past what Haskell's rows can say, indexing the",
+     " effect on a `Capability` **value** and so constraining an effect's",
+     " *arguments*, not just which effects are named:",
+     " - `FileSystem` — a read-only capability makes `writeFile` fail to elaborate,",
+     " read/write/delete are separately grantable within one effect, and each",
+     " path `Scope` carries its own operation list, so one capability says \"read,",
+     " write and delete under `/srv/app/releases`, read only under `/etc/app`,",
+     " nothing anywhere else\". Roots are matched component-wise, so",
+     " `/tmp/sandbox-evil` is rejected where a string prefix would wrongly admit",
+     " it. Scopes union — no deny rules, no precedence — so `Capability.union`",
+     " provably takes nothing away (`permits_union_left`/`_right`).",
+     " - `HTTP` — methods are separately grantable, and each URL scope carries its",
+     " own method list, so one capability says \"GET anywhere under",
+     " `u!\"https://api.example.com/v1\"`, POST only to `/v1/events`\". Hosts are",
+     " compared as DNS labels and paths component-wise, so",
+     " `api.example.com.evil.com`, a scheme downgrade, a changed port and",
+     " `/v1-admin` are all rejected. For APIs that use the same `POST` endpoint",
+     " for reads and writes, `OperationHTTP`",
+     " adds a typed operation allowlist without exposing raw requests.",
+     " See the read-only POST cookbook for an offline example.",
+     " - `PostgreSQL` — the database, instance and role are capability fields the",
+     " handler builds its connection from, so no computation can reach another;",
+     " statement kinds and tables are separately grantable. Queries are a",
+     " parameterised AST rather than strings, because a `String` of SQL cannot be",
+     " checked by `decide` — and so the SQL sent cannot disagree with the SQL",
+     " authorised.",
+     " - `Connector` — credential-free named operations with exact/recursive resource",
+     " scopes and explicit byte bounds. Runtime authorization witnesses intersect",
+     " organization, connection, cell and warrant ceilings. Kernel-checked narrowing",
+     " and permission/bound theorems accompany strict runtime capability decoding.",
+     " - `Producer` — pure `do` blocks with `yield`, `yieldAll`, waits, branches and",
+     " finite loops, lowered to serializable cursor steps; `every` repeats a block",
+     " with caller-owned scheduling."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    99,
+    100
+   ],
+   [
+    "replace",
+    115,
+    120,
+    100,
+    105,
+    [
+     " ReactiveX's names (`Subject`, `map`, `scan`, `combineLatest`, `zip`,",
+     " `debounceTime`, …) and reactive-banana's glitch-free semantics over virtual",
+     " time; get every node's stream or just the results you select; graphs are",
+     " observables themselves and compose; acyclicity and arities are proven, and",
+     " graphs, logs and traces serialise to JSON and draw as DOT."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    105,
+    106
+   ],
+   [
+    "replace",
+    121,
+    126,
+    106,
+    111,
+    [
+     " `profunctors`/`indexed-traversable` prerequisites): `Lens`/`Prism`/`Iso`/",
+     " `Traversal`/`Fold`/`Getter`/`Setter`/`Review` and indexed variants, with",
+     " `Ixed`/`At`/`Each`/`Cons`/`Snoc`/`Wrapped` instances over most existing",
+     " containers; `makeLenses`-generated accessors are hand-written per field",
+     " instead, since Lean has no Template Haskell."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    127,
+    111,
+    112
+   ],
+   [
+    "replace",
+    127,
+    129,
+    112,
+    114,
+    [
+     " lazy, short, builder), Base64, Base16 (`Data.Hex`), case-insensitive text,",
+     " and ASCII byte classification."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    114,
+    115
+   ],
+   [
+    "replace",
+    130,
+    131,
+    115,
+    116,
+    [
+     " encode→decode round trips."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    116,
+    117
+   ],
+   [
+    "replace",
+    132,
+    133,
+    117,
+    118,
+    [
+     " YAML reader and the SQL decoders; Lean core has no `String.toFloat?`."
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    118,
+    119
+   ],
+   [
+    "replace",
+    134,
+    137,
+    119,
+    122,
+    [
+     " and YAML 1.2's core schema (block and flow collections, block scalars,",
+     " multi-document streams). Anchors, aliases, merge keys and custom tags are",
+     " rejected outright rather than silently mis-parsed."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    122,
+    123
+   ],
+   [
+    "replace",
+    138,
+    139,
+    123,
+    124,
+    [
+     " / …** — Haskell-style container and list APIs over core `Std`/`List` types."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    124,
+    125
+   ],
+   [
+    "replace",
+    140,
+    146,
+    125,
+    131,
+    [
+     " Julian-calendar conversion, Gregorian/Orthodox Easter dates, absolute",
+     " `Month`/`Quarter` counters, `(months, days)`/`(months, Duration)` calendar",
+     " periods, UT1 mean-solar-time conversion, and TAI↔UTC leap-second",
+     " conversion — the pieces `Std.Time` itself doesn't cover; `Data.Time.*`'s",
+     " day/UTC-instant/time-of-day types are `Std.Time.Date.PlainDate`/",
+     " `Std.Time.Duration`/`Std.Time.Zoned` underneath."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    131,
+    132
+   ],
+   [
+    "replace",
+    147,
+    156,
+    132,
+    141,
+    [
+     " `WebSockets`** — a network stack: HTTP/1.1 client & wire types, an",
+     " HTTP/2 server (multiplexed, flow-controlled; passes all 146 h2spec",
+     " conformance cases) with HPACK, HTTP/3 + QPACK wire formats, POSIX sockets",
+     " with a green-thread event dispatcher and millisecond timers. Socket state",
+     " tags are checked at compile time, and aliases retain their tags across",
+     " transitions. See the socket contract.",
+     " The stack also includes TLS 1.2/1.3",
+     " over OpenSSL with ALPN, and WebSockets (client and server). QUIC connections are **not implemented**:",
+     " `Network.QUIC.Client`/`Server` are stubs that throw."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    141,
+    142
+   ],
+   [
+    "replace",
+    157,
+    160,
+    142,
+    145,
+    [
+     " interface plus a server implementing it: HTTP/1.1 over plain TCP or TLS,",
+     " HTTP/2 over TLS (chosen by ALPN), and cleartext HTTP/2 (h2c, by prior",
+     " knowledge or HTTP/1.1 Upgrade), in both server modes."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    145,
+    146
+   ],
+   [
+    "replace",
+    161,
+    164,
+    146,
+    149,
+    [
+     " nesting and property/value mismatches are compile-time errors, with `elem!`",
+     " and `rule!` macro sugar; `<script>`/`<style>` bodies carry a proof that they",
+     " cannot close their element."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    149,
+    150
+   ],
+   [
+    "replace",
+    165,
+    166,
+    150,
+    151,
+    [
+     " CSV I/O, joins, sorting, grouping/aggregation, and statistics."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    151,
+    152
+   ],
+   [
+    "replace",
+    167,
+    168,
+    152,
+    153,
+    [
+     " hasql-style typed client (encoders/decoders, sessions, pooling)."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    153,
+    154
+   ],
+   [
+    "replace",
+    169,
+    171,
+    154,
+    156,
+    [
+     " SQLite amalgamation (no pkg-config), with an `Except Error`-returning",
+     " `Direct` layer and a public `IO`-throwing API."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    156,
+    157
+   ],
+   [
+    "replace",
+    172,
+    182,
+    157,
+    167,
+    [
+     " `Query`/`Only`/row-cons types, the error-accumulating `Ok` applicative,",
+     " SQLite date/time text parsing & rendering, `Connection`/`Statement`/`Field`",
+     " connection plumbing, and the `ToField`/`FromField`/`ToRow`/`FromRow`",
+     " parameter/row conversion classes (tuple instances up to arity 7); a public",
+     " facade (`withConnection`, `query`/`query_`/`execute`/`execute_`,",
+     " streaming `fold`/`fold_`, `withTransaction`/`withSavepoint`,",
+     " `lastInsertRowId`/`changes`); the `sql \"…\"` `syntax`/`macro_rules`",
+     " quasiquoter substitute; and user-defined scalar SQL function registration",
+     " (`createFunction0`–`createFunction3`/`deleteFunction`) via a new",
+     " Lean-closure-called-from-C `sqlite3_create_function_v2` bridge."
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    167,
+    168
+   ],
+   [
+    "replace",
+    183,
+    189,
+    168,
+    174,
+    [
+     " `libduckdb`: connection/query lifecycle, prepared statements & the",
+     " appender, `DataChunk`/`Vector`/validity-mask access to result data, the",
+     " logical-type system (primitive/`LIST`/`ARRAY`/`MAP`/`STRUCT`/`UNION`/",
+     " `ENUM`/`DECIMAL`), catalog/config/error/logging helpers, and user-defined",
+     " scalar SQL function registration via a Lean-closure-called-from-C",
+     " trampoline (mirroring the one built for `Database.SQLite.Simple`)."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    174,
+    175
+   ],
+   [
+    "replace",
+    190,
+    201,
+    175,
+    186,
+    [
+     " `Database.DuckDB.FFI`: the error-accumulating `Ok` applicative, `Query`/",
+     " `Only`/row-cons types, the `ToField`/`FromField`/`ToRow`/`FromRow`",
+     " parameter/row conversion classes (tuple instances up to arity 7) including",
+     " DuckDB's `STRUCT`/`UNION`/`LIST`/`MAP`/`ENUM`/`DECIMAL` logical-type decode",
+     " support and hand-written `STRUCT`/`UNION` decode combinators standing in for",
+     " GHC-generics-derived instances; catalog/config/file-system/logging helpers",
+     " and user-defined scalar SQL function registration; and a public facade",
+     " (`withConnection`, `query`/`query_`/`execute`/`execute_`, streaming",
+     " `fold`/`fold_`, `withTransaction`) built on the appender-free",
+     " prepared-statement/`DataChunk` fetch pipeline. Completes the",
+     " `sqlite-simple` → `duckdb-ffi` → `duckdb-simple` import chain."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    186,
+    187
+   ],
+   [
+    "replace",
+    202,
+    212,
+    187,
+    197,
+    [
+     " protocol (`Reply` encoder/parser over `Std.Internal.Parsec.ByteArray`) and",
+     " request/response pipelining over `Network.Socket`/`Network.TLS`; the",
+     " `Redis` monad with `RedisCtx`/`MonadRedis`; the full command surface",
+     " (simple + irregular `ManualCommands`); `ConnectInfo`/`redis://`-URL parsing",
+     " and an `IO.Ref`-guarded connection pool; `MULTI`/`EXEC`/`WATCH`",
+     " transactions; Pub/Sub (`publish`, `pubSub`, `pubSubForever`); Redis Cluster",
+     " (CRC16 hash slots, topology, `MOVED`/`ASK` redirects); and Sentinel-based",
+     " master discovery with failover — no separate prerequisite Hackage package",
+     " needed, every dependency resolving onto the Lean stdlib, an existing",
+     " `linen` port, or a small inlined slice."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    197,
+    198
+   ],
+   [
+    "replace",
+    213,
+    221,
+    198,
+    206,
+    [
+     " fused, direct-style `Stream` (a `Yield`/`Skip`/`Stop` `Step`-machine stepper)",
+     " and the CPS-encoded `StreamK`, bridged both ways; `Fold`/`Scanl` terminating",
+     " left folds and scans, `Unfold`/`Producer` generators, and a backtracking",
+     " streaming `Parser`; plus an unboxed-array subsystem (`MutByteArray`/`Unbox`,",
+     " `MutArray`, `Array.Unboxed`). A distinct streaming paradigm from the existing",
+     " `Conduit` port — the fused data encoding is reproduced faithfully, without",
+     " GHC's `fusion-plugin` optimizer that eager Lean has no analogue for; bounded",
+     " to `streamly-core`, deferring the concurrent `SVar` scheduler."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    206,
+    207
+   ],
+   [
+    "replace",
+    222,
+    227,
+    207,
+    212,
+    [
+     " document algebra (`literal`, `<+>`, `$$`, `vcat`, `nest`, `hang`, `flush`,",
+     " side-by-side blocks, ANSI/OSC-8 styling) and its `render`/`renderANSI` line-",
+     " wrapping engine, plus the `HasChars`/`Attributed`/`ANSIFont` layers beneath",
+     " it. `linen`'s first document-layout algebra, and a blocking prerequisite of",
+     " `pandoc` — every pandoc writer renders through it."
+    ]
+   ],
+   [
+    "equal",
+    227,
+    228,
+    212,
+    213
+   ],
+   [
+    "replace",
+    228,
+    242,
+    213,
+    227,
+    [
+     " shared AST (`Pandoc`/`Block`/`Inline`, folded in from `pandoc-types`) with",
+     " its `Walk`/`Generic` traversals and `Builder` combinator API; the shared",
+     " reader/writer infrastructure (`Extensions`, `Options`, `Parsing`,",
+     " `Shared`, `Templates`, `Writers.Shared`'s `gridTable`) and the pure",
+     " `PandocMonad`/`PandocPure`; and a working Markdown↔AST↔HTML round-trip",
+     " (`Readers`/`Writers.{Markdown,HTML}`) plus the AST-native `Native`/`JSON`",
+     " formats, dispatched through a top-level `getReader`/`getWriter`/`convert`",
+     " facade. `tagsoup` (the HTML tokenizer) and a YAML front-matter parser had",
+     " no other consumer, so each is folded in as a bounded slice directly inside",
+     " its one reader module rather than imported as its own package; `blaze-html`",
+     " substitutes onto the existing `Web.Html`. Scoped to the AST plus Markdown",
+     " and HTML (both directions) — the long tail of exotic formats, binary/zip",
+     " formats, the Lua-filter system, syntax highlighting, math typesetting,",
+     " citations, and templating are all deferred."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    244,
+    227,
+    229
+   ],
+   [
+    "replace",
+    244,
+    246,
+    229,
+    231,
+    [
+     " existing SHA-256/HMAC FFI and RFC 3986 escaping; checked against AWS's",
+     " published test vectors, so it also serves S3-compatible clouds."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    231,
+    232
+   ],
+   [
+    "replace",
+    247,
+    249,
+    232,
+    234,
+    [
+     " escaping): a character-at-a-time state machine feeding a stack-based tree",
+     " builder, so nesting needs no `partial` and no fuel."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    234,
+    235
+   ],
+   [
+    "replace",
+    250,
+    255,
+    235,
+    240,
+    [
+     " jitter over connection errors and 408/429/5xx, honouring `Retry-After`.",
+     " Alongside it, socket read/write deadlines (`SO_RCVTIMEO`/`SO_SNDTIMEO` plus",
+     " `poll`-based waiting) now bound every request: the blocking wrappers used to",
+     " retry `EAGAIN` in a hot loop, so a stalled peer meant an indefinite hang at",
+     " 100% CPU."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    240,
+    241
+   ],
+   [
+    "replace",
+    256,
+    261,
+    241,
+    246,
+    [
+     " client-credentials, device-authorization, JWT-bearer, resource-owner-password",
+     " and refresh-token grants; PKCE (`S256`) via two new OpenSSL-backed",
+     " `Crypto.SHA256`/`Crypto.SecureRandom` FFI primitives; typed request-builder",
+     " application config; and token/user-info/device-authorization HTTP flows over",
+     " `Network.HTTP.Client.Conduit`."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    246,
+    247
+   ],
+   [
+    "replace",
+    262,
+    266,
+    247,
+    251,
+    [
+     " inflate, RFC 1321 MD5, the RC4 stream cipher, and AES-128 CBC decryption",
+     " + PKCS5 unpadding — the primitives behind the PDF Standard Security",
+     " Handler. **`Crypto.SHA1`** — pure FIPS 180-4 SHA-1, for the WebSocket",
+     " handshake."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    251,
+    252
+   ],
+   [
+    "replace",
+    267,
+    268,
+    252,
+    253,
+    [
+     " a timing oracle; used by `Crypto.JOSE`'s HMAC verification."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    253,
+    254
+   ],
+   [
+    "replace",
+    269,
+    270,
+    254,
+    255,
+    [
+     " Linux Secret Service, Windows Credential Manager)."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    271,
+    255,
+    256
+   ],
+   [
+    "replace",
+    271,
+    275,
+    256,
+    260,
+    [
+     " `Data.PDF.Document`** — PDF parsing, rendering, and text extraction: a",
+     " buffer-resident `io-streams` port, the low-level object model/parser/",
+     " xref/encryption layer, content-stream operators and font/text-encoding",
+     " handling, and a document/page-tree API with text extraction."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    276,
+    260,
+    261
+   ],
+   [
+    "replace",
+    276,
+    277,
+    261,
+    262,
+    [
+     " argument parsing."
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    262,
+    263
+   ],
+   [
+    "replace",
+    278,
+    280,
+    263,
+    265,
+    [
+     " API request parsing, config, schema cache introspection, query planning,",
+     " auth, and OpenAPI generation."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    281,
+    265,
+    266
+   ],
+   [
+    "replace",
+    281,
+    283,
+    266,
+    268,
+    [
+     " for every protocol domain, plus a WebSocket-based runtime to connect to a",
+     " browser, send commands, and subscribe to events."
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    268,
+    269
+   ],
+   [
+    "replace",
+    284,
+    286,
+    269,
+    271,
+    [
+     " blending, CIE chromaticity/illuminants, RGB colour spaces (HSL/HSV, sRGB),",
+     " and named SVG colours."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    271,
+    272
+   ],
+   [
+    "replace",
+    287,
+    289,
+    272,
+    274,
+    [
+     " array library: `Delayed`/`Manifest`/`Cursored`/`Partitioned`/`Undefined`",
+     " representations, index-space operators, and stencil-based convolution."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    274,
+    275
+   ],
+   [
+    "replace",
+    290,
+    291,
+    275,
+    276,
+    [
+     " terminal styling, process exit codes, and buffered logging."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    276,
+    277
+   ],
+   [
+    "replace",
+    292,
+    295,
+    277,
+    280,
+    [
+     " killing its whole process group; **`System.LakeLog`** — `lake build`'s",
+     " output as diagnostics; **`System.Git.Remote`** — branch names and",
+     " repository URLs checked before they reach `git` or a hosting API."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    280,
+    281
+   ],
+   [
+    "replace",
+    296,
+    298,
+    281,
+    283,
+    [
+     " dependency locks by target, input-indexed results, and typed local or HTTPS calls.",
+     " See Precompiled Lean cells."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    283,
+    284
+   ],
+   [
+    "replace",
+    299,
+    300,
+    284,
+    285,
+    [
+     " typed request framing, deadlines, UTF-8 validation and synchronized retirement."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    285,
+    286
+   ],
+   [
+    "replace",
+    301,
+    307,
+    286,
+    292,
+    [
+     " (repo, commit, project, name, declared type) securely: the remote sources",
+     " are checked before compilation (plain, kernel-checked Lean only, effects",
+     " only through a monad in the type), compiled with your own toolchain and",
+     " checked again, then vendored into your project and compiled in as ordinary",
+     " functions, or called as a JSON-RPC worker over stdio or HTTP — either way",
+     " usable as the functions of a reactive graph."
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    292,
+    293
+   ],
+   [
+    "replace",
+    308,
+    310,
+    293,
+    295,
+    [
+     " (no dangling edges, typed attributes, proven quoting), and offline HTML pages",
+     " rendering it with Graphviz compiled to WebAssembly."
+    ]
+   ],
+   [
+    "equal",
+    310,
+    311,
+    295,
+    296
+   ],
+   [
+    "replace",
+    311,
+    313,
+    296,
+    298,
+    [
+     " \"portable anymap\" image formats (ASCII and binary variants, magic numbers",
+     " `P1`–`P6`) over `ByteArray`."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    314,
+    298,
+    299
+   ],
+   [
+    "replace",
+    314,
+    317,
+    299,
+    302,
+    [
+     " types and colorspace conversions, plus PNG, JPEG (baseline + progressive),",
+     " GIF (including animation), BMP, TGA, TIFF, and Radiance HDR encoders/",
+     " decoders, Exif/TIFF/JFIF metadata, and median-cut colour quantization."
+    ]
+   ],
+   [
+    "equal",
+    317,
+    318,
+    302,
+    303
+   ],
+   [
+    "replace",
+    318,
+    326,
+    303,
+    311,
+    [
+     " `HSI`/`CMYK`/`YCbCr`/complex/binary colour spaces over a shape-indexed",
+     " pixel array; geometric transforms (rotate/scale/translate/crop) with",
+     " nearest-neighbour/bilinear interpolation; kernel convolution and named",
+     " filters (Sobel, Gaussian, Laplacian, …); binary morphology (erode/dilate/",
+     " open/close); FFT-based complex-image processing; adaptive histogram",
+     " equalization; Hough-transform line detection; salt-and-pepper noise",
+     " generation; and PNG/JPEG/GIF/BMP/TGA/TIFF/HDR and PNM/PGM/PPM file I/O via",
+     " `Codec.Picture`/`Graphics.Netpbm`."
+    ]
+   ],
+   [
+    "equal",
+    326,
+    328,
+    311,
+    313
+   ],
+   [
+    "replace",
+    328,
+    341,
+    313,
+    326,
+    [
+     " Scaleway**: object stores, message queues and secret managers behind three",
+     " portable interfaces, each a record of closures with one implementation per",
+     " cloud. Scaleway's Object Storage and Queues speak the S3 and SQS APIs, so a",
+     " single client serves two clouds and differs only in the endpoint; Cloud",
+     " Storage gets its own JSON client, and Pub/Sub — a topic-and-subscription",
+     " system rather than a queue — splits into a `Producer` and a `Consumer` so",
+     " nothing has to pretend otherwise. Underneath: the three-source credential",
+     " chain (CLI config files, OS keychain, environment), RFC 7523 token minting",
+     " for GCP, locality-to-region tables, request signing over `Crypto.SigV4`, the",
+     " four wire dialects, a classified error taxonomy, and pagination that reports",
+     " whether it finished. Every interface has an **in-memory backend** and the",
+     " transport is swappable, so all of it is tested with no credentials and no",
+     " network."
+    ]
+   ],
+   [
+    "equal",
+    341,
+    342,
+    326,
+    327
+   ],
+   [
+    "replace",
+    342,
+    349,
+    327,
+    334,
+    [
+     " services as capability-restricted effects, on the `Effect.FileSystem`",
+     " pattern. A capability is a value indexing the effect, so it can confine a",
+     " program to one bucket's key prefix, let a worker read one queue and write",
+     " another without draining either, or grant a health check the right to see",
+     " that a secret *exists* while making `getValue` **fail to elaborate**. The",
+     " handler takes the backend as a parameter, so one program runs against S3,",
+     " against Cloud Storage, or against an in-memory double."
+    ]
+   ],
+   [
+    "equal",
+    349,
+    367,
+    334,
+    352
+   ],
+   [
+    "replace",
+    367,
+    371,
+    352,
+    353,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    379,
+    353,
+    361
+   ],
+   [
+    "replace",
+    379,
+    380,
+    361,
+    362,
+    [
+     "native development packages"
+    ]
+   ],
+   [
+    "equal",
+    380,
+    385,
+    362,
+    367
+   ],
+   [
+    "replace",
+    385,
+    386,
+    367,
+    368,
+    [
+     "See native linking for details."
+    ]
+   ],
+   [
+    "equal",
+    386,
+    405,
+    368,
+    387
+   ],
+   [
+    "replace",
+    405,
+    406,
+    387,
+    388,
+    [
+     "See the **documentation index** and the **module reference**."
+    ]
+   ],
+   [
+    "equal",
+    406,
+    416,
+    388,
+    398
+   ],
+   [
+    "replace",
+    416,
+    417,
+    398,
+    399,
+    [
+     "`lean_action_ci.yml`"
+    ]
+   ],
+   [
+    "equal",
+    417,
+    424,
+    399,
+    406
+   ],
+   [
+    "replace",
+    424,
+    425,
+    406,
+    407,
+    [
+     "`release.yml`"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    407,
+    408
+   ],
+   [
+    "replace",
+    426,
+    427,
+    408,
+    409,
+    [
+     "`ci/require-main-ci.sh`"
+    ]
+   ],
+   [
+    "equal",
+    427,
+    449,
+    409,
+    431
+   ],
+   [
+    "replace",
+    449,
+    450,
+    431,
+    432,
+    [
+     "Example programs live under `Examples/` and share one entrypoint,"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    456,
+    432,
+    438
+   ],
+   [
+    "replace",
+    456,
+    478,
+    438,
+    439,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    478,
+    485,
+    439,
+    446
+   ],
+   [
+    "replace",
+    485,
+    486,
+    446,
+    447,
+    [
+     "`Examples/Main.lean`."
+    ]
+   ],
+   [
+    "equal",
+    486,
+    559,
+    447,
+    520
+   ],
+   [
+    "replace",
+    559,
+    560,
+    520,
+    521,
+    [
+     "from `Web.Html`/`Web.Css` typed constructors — the ` `/` ` nesting, each"
+    ]
+   ],
+   [
+    "equal",
+    560,
+    562,
+    521,
+    523
+   ],
+   [
+    "replace",
+    562,
+    563,
+    523,
+    524,
+    [
+     "`CssTest` (e.g. a ` ` inside a ` `, or a `color` declaration given a"
+    ]
+   ],
+   [
+    "equal",
+    563,
+    632,
+    524,
+    593
+   ],
+   [
+    "replace",
+    632,
+    643,
+    593,
+    604,
+    [
+     "- docs/modules.md — the full module feature list and module table.",
+     "- docs/imports/index.md — Hackage-package import order, with a",
+     " per-package module dependency list under `docs/imports/<Package>/dependencies.md`.",
+     "- docs/linking.md — how native libraries are linked: static vs",
+     " dynamic, PIC, and the C++ exception/unwinder hazard on Linux. Read before",
+     " adding an FFI dependency.",
+     "- docs/rfcs.md — the specifications `linen` implements, mapped to",
+     " their modules; the foundational ones it rests on; and a few worth reading for",
+     " their own sake.",
+     "- CHANGELOG.md — notable changes per released version.",
+     "- AGENTS.md — conventions for contributing to the library."
+    ]
+   ],
+   [
+    "equal",
+    643,
+    645,
+    604,
+    606
+   ],
+   [
+    "replace",
+    645,
+    647,
+    606,
+    607,
+    [
+     "See LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
+ },
+ "ec1fa33e28b8+2": {
+  "fn": "Thanhh2615/datanoa",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Datanoa Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Datanoa Studio — Database Client &amp; SQL Studio for Orca "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " Connect, query, visualize, and edit across 12 built-in engines (SQLite, PostgreSQL, MySQL, MariaDB, CockroachDB, ClickHouse, Redis, LibSQL/Turso, Cloudflare D1, MSSQL, Oracle, MongoDB) + 7 BYOD drivers — right inside Orca. "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    18,
+    6,
+    12,
+    [
+     " Install in Orca",
+     " Listed on Orca Directory",
+     " =1.4.248\" />",
+     " 12 Built-In + 7 BYOD Database Engines",
+     " MIT License",
+     " Report Bug / Request Feature"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    12,
+    13
+   ],
+   [
+    "replace",
+    19,
+    24,
+    13,
+    14,
+    [
+     " Datanoa Studio — Database Client and SQL Studio for Orca"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    34,
+    14,
+    24
+   ],
+   [
+    "delete",
+    34,
+    36,
+    24,
+    24
+   ],
+   [
+    "equal",
+    36,
+    40,
+    24,
+    28
+   ],
+   [
+    "replace",
+    40,
+    41,
+    28,
+    29,
+    [
+     "|Engine|Default Port|Transport & Security|Highlights|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    29,
+    30
+   ],
+   [
+    "replace",
+    42,
+    54,
+    30,
+    42,
+    [
+     "|**SQLite**|Local / `:memory:`|Local `.db` / `.sqlite` / `.sqlite3` discovery|Transactions, table rebuild migrations (`GENERATED`, `CHECK`, `STRICT`, `WITHOUT ROWID`)|",
+     "|**PostgreSQL**|`5432`|Auto-SSL, fail-closed TLS/mTLS, SSH tunnel|Multi-schema browser, query cancel, `EXPLAIN`, savepoint TX, `COPY` streaming import|",
+     "|**MySQL**|`3306`|Auto-SSL, fail-closed TLS/mTLS, SSH tunnel|Pooled connections, query cancel, `EXPLAIN`, transactions|",
+     "|**MariaDB**|`3306`|Auto-SSL, fail-closed TLS/mTLS, SSH tunnel|Catalog introspection, `EXPLAIN`, transactions, Table Designer|",
+     "|**CockroachDB**|`26257`|TLS by default, custom TLS/mTLS, SSH tunnel|Cluster URI support, distributed transactions, `EXPLAIN`|",
+     "|**ClickHouse**|`8123` / `8443`|HTTP(S), Auto-HTTPS, TLS/mTLS, SSH tunnel|Streaming queries, verified mutations, chunked inserts, `EXPLAIN`|",
+     "|**Redis**|`6379`|TCP / TLS (`rediss://`), TLS/mTLS, SSH tunnel|`SCAN` keyspace browser (`db0`–`db15`), type inspector, command runner|",
+     "|**LibSQL / Turso**|`443`|HTTPS / `libsql://` (keyring token)|Batched pipeline writes, SQLite-compatible schema & `EXPLAIN`|",
+     "|**Cloudflare D1**|`443`|HTTPS API (`d1://`, keyring token)|Batched REST commits, lossless `BIGINT` parsing, schema & `EXPLAIN`|",
+     "|**SQL Server (MSSQL)**|`1433`|TLS/mTLS + TDS 8.0 `strict`, SSH tunnel|Bundled `mssql`/`tedious`, `GO` batches, pooled TX, `SET SHOWPLAN_XML` / `SHOWPLAN_ALL`|",
+     "|**Oracle Database**|`1521`|Thin TCP/TCPS, Easy Connect & TNS, SSH tunnel|Bundled `oracledb`, PL/SQL & `/` scripts, `EXPLAIN PLAN`|",
+     "|**MongoDB**|`27017`|`mongodb://` & `mongodb+srv://`, TLS/mTLS, SSH|Bundled `mongodb`, MQL console, transactions, BSON grid, `explain()`|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    59,
+    42,
+    47
+   ],
+   [
+    "replace",
+    59,
+    60,
+    47,
+    48,
+    [
+     "|Slot|Default Port|Starter Package|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    48,
+    49
+   ],
+   [
+    "replace",
+    61,
+    68,
+    49,
+    56,
+    [
+     "|**DuckDB** (`duckdb`)|Local file|`@duckdb/node-api`|",
+     "|**Snowflake** (`snowflake`)|`443`|`snowflake-sdk`|",
+     "|**Google BigQuery** (`bigquery`)|`443`|`@google-cloud/bigquery`|",
+     "|**Apache Cassandra** (`cassandra`)|`9042`|`cassandra-driver`|",
+     "|**Elasticsearch** (`elasticsearch`)|`9200`|`@elastic/elasticsearch`|",
+     "|**Neo4j** (`neo4j`)|`7687`|`neo4j-driver`|",
+     "|**Custom Adapter** (`custom`)|`5432`|Custom `IDatabaseDriver` module|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    71,
+    56,
+    59
+   ],
+   [
+    "delete",
+    71,
+    73,
+    59,
+    59
+   ],
+   [
+    "equal",
+    73,
+    75,
+    59,
+    61
+   ],
+   [
+    "replace",
+    75,
+    76,
+    61,
+    62,
+    [
+     "- **Orca Directory:** **Open & Install Datanoa Studio in Orca →** (directory page), or search **`Datanoa Studio`** in **Settings → Plugins → Community Plugins**."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    85,
+    62,
+    71
+   ],
+   [
+    "delete",
+    85,
+    87,
+    71,
+    71
+   ],
+   [
+    "equal",
+    87,
+    90,
+    71,
+    74
+   ],
+   [
+    "replace",
+    90,
+    93,
+    74,
+    76,
+    [
+     "",
+     " Datanoa Studio Split View with 5 view tabs, inline AI ghost completion, manual TX toolbar, data grid, and JSON Value Inspector"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    95,
+    76,
+    78
+   ],
+   [
+    "replace",
+    95,
+    98,
+    78,
+    80,
+    [
+     "",
+     " Datanoa interactive ER Diagram showing PostgreSQL schema graph, Crow"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    100,
+    80,
+    82
+   ],
+   [
+    "replace",
+    100,
+    103,
+    82,
+    84,
+    [
+     "",
+     " Datanoa Visual EXPLAIN Tree highlighting Seq Scan bottleneck alongside Missing Index DDL hints and AI Execution Plan Analysis"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    105,
+    84,
+    86
+   ],
+   [
+    "replace",
+    105,
+    108,
+    86,
+    88,
+    [
+     "",
+     " Datanoa Connection Manager with 12 built-in engines, 7 local BYOD drivers, verified TLS/SSH settings, folders, and workspace auto-discovery"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    110,
+    88,
+    90
+   ],
+   [
+    "replace",
+    110,
+    113,
+    90,
+    92,
+    [
+     "",
+     " Datanoa Schema Inspector table designer showing staged column edits, data types, foreign keys, indexes, and live SQL migration preview"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    115,
+    92,
+    94
+   ],
+   [
+    "replace",
+    115,
+    118,
+    94,
+    96,
+    [
+     "",
+     " Datanoa Studio in light theme with compact table switcher bar, pinned columns, and 3-state conditional highlighting"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    120,
+    96,
+    98
+   ],
+   [
+    "delete",
+    120,
+    123,
+    98,
+    98
+   ],
+   [
+    "equal",
+    123,
+    124,
+    98,
+    99
+   ],
+   [
+    "replace",
+    124,
+    125,
+    99,
+    100,
+    [
+     " Datanoa Side Panel with multi-engine schema explorer, staged Data Grid edits with live aggregates, and SQL Visual EXPLAIN tree"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    128,
+    100,
+    103
+   ],
+   [
+    "replace",
+    128,
+    129,
+    103,
+    104,
+    [
+     "|Shortcut / Gesture|Action|Scope|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    104,
+    105
+   ],
+   [
+    "replace",
+    130,
+    141,
+    105,
+    114,
+    [
+     "|`Ctrl+Enter` / `Cmd+Enter`|Run SQL statement at caret or selection (`Ctrl+Shift+Enter` runs all)|SQL Console & Side Panel|",
+     "|`Tab`|Accept AI ghost completion / statement diff, trigger AI after SQL, or indent|SQL Console & Side Panel|",
+     "|`Alt+\\`|Trigger AI Statement Edit (Mini-NEP typo/grammar fix & completion)|SQL Console & Side Panel|",
+     "|`Ctrl+Right` / `Ctrl+Alt+Right`|Accept next word / next line of AI ghost completion|SQL Console & Side Panel|",
+     "|`Ctrl+F` / `Ctrl+H`|Find / Find & Replace in SQL editor (`Shift+Alt+F` formats SQL)|Studio & Side Panel|",
+     "|`Ctrl+S` / `Cmd+S`|Submit staged data edits or schema migration|Data Grid & Table Designer|",
+     "|`Ctrl+K` (`Ctrl+P` in Studio) / `Ctrl+/`|Command Palette (`Ctrl+P`: Studio quick switcher) / Keyboard Shortcuts|Studio & Side Panel|",
+     "|`Enter` / `F2` / `Delete`|Edit cell inline / set selected nullable cells to `NULL`|Data Grid & Side Panel|",
+     "|`Ctrl+Click` (or `↗`)|Jump to referenced Foreign Key row (`Escape` closes or dismisses)|Data Grid & Side Panel|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    146,
+    114,
+    119
+   ],
+   [
+    "replace",
+    146,
+    147,
+    119,
+    120,
+    [
+     "|Capability|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    120,
+    121
+   ],
+   [
+    "replace",
+    148,
+    153,
+    121,
+    126,
+    [
+     "|`storage:own`|Connection profiles, saved queries, query history, grid display state, ER layout positions, BYOD trust records, session state.|",
+     "|`secrets:own`|Passwords, tokens, TLS passphrases, per-hop SSH secrets, and host-pinned AI API keys in Orca's OS keyring.|",
+     "|`workspace:read`|Scans `.env`, `docker-compose*.yml`/`compose*.yml`, and local SQLite `.db` files on user request.|",
+     "|`workspace:write`|Writes `.datanoa/` sessions, user-requested exports (data, DDL, ER `.mmd`/`.gv`/`.svg`/`.png`), and BYOD driver scaffolds.|",
+     "|`settings:own`|Reads `maxRows` (`1–50000`), `queryTimeoutSeconds` (`1–110`), AI settings (`aiEnabled: false`, `aiExplainEnabled: false` by default), and keymaps.|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    160,
+    126,
+    133
+   ],
+   [
+    "delete",
+    160,
+    162,
+    133,
+    133
+   ],
+   [
+    "equal",
+    162,
+    164,
+    133,
+    135
+   ],
+   [
+    "replace",
+    164,
+    167,
+    135,
+    138,
+    [
+     "- Use the in-app **`Feedback`** button or file an issue at **github.com/Thanhh2615/datanoa/issues**.",
+     "- See CONTRIBUTING.md and THIRD-PARTY-NOTICES.md.",
+     "- Released under the MIT License. Copyright © 2026 Thanhh2615."
+    ]
+   ]
+  ],
+  "at": "2026-11-29"
  }
 }

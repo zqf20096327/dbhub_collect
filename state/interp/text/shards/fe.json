@@ -3743,5 +3743,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5c8e24c03024": {
+  "identity": {
+   "one_liner": "面向茶叶合作社的开源数字化转型系统，无头核心加清单式 mini-app 扩展",
+   "review": "OpenTea-DX-OS 是为越南茶叶合作社构建的开源数字化系统，MIT 许可发布，连接合作社管理层、会计、技术员与农户，覆盖茶园日志、鲜叶称重结算、批次 QR 溯源与销售库存等模块。核心组件均采用 OSI 许可（PostgreSQL、Keycloak、APISIX、Hasura 等），非 OSI 组件仅作可选集成。架构采用六边形（Ports & Adapters）模式，扩展通过 app.yaml 清单以 mini-app 方式经 ./dxos 安装而不修改核心；AI Agent 仅提供建议并附证据，数据变更需人工确认。README 以越南语为主，模型对 Thai Nguyen 茶叶图像的实际准确率尚未完整测量。",
+   "highlights": [
+    "提供鲜叶称重、物资赊账、成员账本与结算模块，账本采用只追加方式，修改通过调整行实现；结算单含 VietQR 转账码",
+    "提供 /q/<批次码> 公开 QR 页面，展示来源、用药安全、烘焙批次与认证四层信息，认证支持 VietGAP、OCOP、有机等格式并可吊销",
+    "按角色划分五种账户（platform_admin/manager/accountant/officer/farmer），数据按合作社代码过滤；通过 APISIX 网关的 mini-app 请求须携带应用密钥，其余请求拒绝（fail closed）"
+   ],
+   "use_cases": [
+    "茶叶合作社记录田间作业日志、鲜叶称重与周期结算",
+    "通过公开 QR 页面向消费者展示批次溯源与认证状态",
+    "基于 IoT 传感器接入与 AI 模型登记表进行病虫害识别与预警（模型校验不通过则拒绝加载）"
+   ]
+  },
+  "sha": "5c8e24c03024",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3fc51b09754b": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的派生数据库，通过扩展实现分表、防篡改账本与节点控制台",
+   "review": "KingresDB 是从 PostgreSQL 派生的数据库，自研代码以 contrib/kingres_* 扩展和 kingres/ 目录形式存在，其余为 PostgreSQL 源码。它提供跨服务器分表、带独立校验器的防篡改账本、含 REST API 与 Web 控制台的集群控制面，以及近似聚合、时间分区、列式存储等分析扩展。适用于需要分片与账本能力的 PostgreSQL 使用者。当前版本 0.1.1 为早期发布，分布式事务原子可见性与多节点账本尚在设计阶段。",
+   "highlights": [
+    "以 contrib/kingres_* 扩展实现分表（sharding）、查询下推与表生命周期管理",
+    "提供防篡改账本表，附带独立校验器及签名、锚定功能",
+    "每个节点内置含 REST API 的集群控制面和 Web 控制台"
+   ],
+   "use_cases": [
+    "需要将表分片到多台服务器并配合查询下推的场景",
+    "需要防篡改账本表并可通过独立校验器核验数据的场景",
+    "需要每节点带 Web 控制台与 REST API 集群控制面的部署"
+   ]
+  },
+  "sha": "3fc51b09754b",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9655c666a575": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Prisma 的开源图文教程网站，前台阅读、后台写作管理，单机 SQLite 即可运行",
+   "review": "这是一个开源图文教程平台，包含前台阅读页与后台写作管理系统，使用 Next.js 16、React 19、Prisma 7、Tiptap 3 构建，数据存储采用 SQLite，无需另装数据库。适合个人或团队自建教程站点，支持 Docker Compose 与 PM2 两种部署方式，界面提供简体中文、English、Русский、日本語四种语言。",
+   "highlights": [
+    "写作端基于 Tiptap 富文本编辑器，支持拖拽/粘贴图片、表格、代码块、自动保存草稿、历史版本、定时发布及 Markdown 导入导出",
+    "支持从 Hexo / Hugo / Jekyll / Obsidian / WordPress 批量导入文章，保留发布时间与图片并生成旧地址跳转规则",
+    "提供 Docker 与 PM2 两种部署方式，支持在线备份/还原、健康检查接口 /api/health、两步验证、通行密钥与安全日志"
+   ],
+   "use_cases": [
+    "在一台服务器上自托管图文教程网站，使用 SQLite 存储数据",
+    "将现有 Hexo / Hugo / Jekyll / Obsidian / WordPress 内容批量迁移到新站点",
+    "多人团队协作撰写和管理系列教程，按角色分配写作与管理权限"
+   ]
+  },
+  "sha": "9655c666a575",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c884d031c487": {
+  "identity": {
+   "one_liner": "提供多种 RAG 流水线与全流程评估的 Python 库",
+   "review": "rag-titan 是一个 Python 库，封装 simple、adaptive、parent_child、hyde、rag_fusion、corrective、iterative 七种 RAG 流水线，通过 rag_type 参数切换；支持 SQLite、Chroma、Qdrant 索引存储与向量/BM25/混合检索，可接 Ollama 本地运行或 Claude、OpenAI 等云端模型；另提供 evaluate 命令对检索、生成各阶段输出 70+ 指标。需 Python 3.10+，本地运行需 Ollama，部分功能需额外安装可选依赖。",
+   "highlights": [
+    "提供 7 种 RAG 类型（simple/adaptive/parent_child/hyde/rag_fusion/corrective/iterative），每个类型实现 answer() 与返回执行步骤的 run()",
+    "支持 SQLite、Chroma、Qdrant 三种向量存储，检索可选向量、BM25 关键词或经 RRF 融合的混合模式，并提供 word 到 TextTiling 等 10 种分块器",
+    "包含 RAGEvaluator，可对分块、嵌入、检索、重排、生成等阶段计算 70+ 指标并输出 0-100 记分卡，不依赖 LLM 评审"
+   ],
+   "use_cases": [
+    "需要在本地（Ollama）对文档建立索引并进行带引用的问答",
+    "需要在自己标注的问题集上对比不同分块器与 RAG 类型的 recall、MRR、nDCG 等指标",
+    "已有其他 RAG 流水线，想用日志与标准答案对各阶段定位失败环节并做回归检查"
+   ]
+  },
+  "sha": "c884d031c487",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74eccc4a9334": {
+  "identity": {
+   "one_liner": "为编码智能体提供本地会话记忆的存储与检索工具",
+   "review": "Memento 是一个面向编码智能体的本地会话记忆工具，支持 OpenCode、Claude Code、Codex 和 agy 四种代理。工作流程为：集成保存会话片段，本地服务（默认 SQLite）存储并建立索引供搜索，续接会话接收摘要并按需检索详情。README 提示记忆并非完整转录，召回无保证。",
+   "highlights": [
+    "支持 OpenCode、Claude Code、Codex、agy 四种编码智能体的记忆搜索与会话交接",
+    "默认使用本地 SQLite 存储，Docker 为可选部署方式，提供一键安装脚本",
+    "为 OpenCode 提供模型切换上下文重写与 compaction，为多个代理提供子代理父级记忆"
+   ],
+   "use_cases": [
+    "在 OpenCode 会话中切换模型而无需重发完整转录",
+    "让新会话或其他受支持的代理接续之前的工作决策",
+    "检索历史工作中的决策、命令和改动文件"
+   ]
+  },
+  "sha": "74eccc4a9334",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ac3abbd46e6": {
+  "identity": {
+   "one_liner": "无代码工作流自动化平台，含可视化设计器、任务审批引擎与 LangGraph Copilot。",
+   "review": "AWAP 是一个多租户无代码工作流自动化平台，面向需要将审批、表单等业务流程数字化的团队。用户在可视化设计器中建模流程（START/FORM/APPROVAL/TASK/END 节点），平台提供任务路由、审批、截止期与审计记录。架构为三层 monorepo：Java/Spring Boot 后端、Next.js 前端、Python FastAPI AI 层，经 REST 与 Kafka 事件总线连接，通过 PostgreSQL 行级安全实现租户隔离。可经 make up 一键启动完整本地栈，全量配置约需 8 GB 内存。",
+   "highlights": [
+    "可视化拖拽流程建模，支持草稿/发布、版本化与回滚；任务支持认领、审批、驳回、改派与升级，含乐观锁与双审批保护",
+    "事件驱动引擎经事务性 outbox 写入 Kafka，带 DLQ 与重试；多租户基于 PostgreSQL 行级安全隔离",
+    "AI 层为 FastAPI/gRPC 服务，实现 LangGraph 智能体图、版本化提示词、经权限校验的工具调用、HITL 与审计；RAG/向量存储未实现"
+   ],
+   "use_cases": [
+    "将邮件、表格驱动的手工审批流程迁移为可审计的流程系统",
+    "需要在多租户环境下管理任务分配、表单提交与组织架构路由",
+    "为工作流平台集成 AI 助手（流程发现、任务查询、审批辅助）进行本地开发与评估"
+   ]
+  },
+  "sha": "9ac3abbd46e6",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

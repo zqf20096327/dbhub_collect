@@ -3396,5 +3396,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9e65b75b2ad9": {
+  "identity": {
+   "one_liner": "AI 代理可操作的 CRM，从邮件与会议自动生成记录",
+   "review": "Margince 是一款面向销售团队的 CRM，从连接的邮件、会议和日历中生成联系人、公司与交易记录。AI 代理通过 MCP 或 REST 接入，使用与用户相同的权限引擎，其每次变更均可追溯来源。项目采用 Business Source License 1.1，属 source-available 而非开源；无配置界面，定制需修改代码。技术栈为 Go 后端与 React 前端，依赖 Postgres 和 Redis。未包含外呼电话、无人值守外发邮件序列及多公司共装。",
+   "highlights": [
+    "AI 代理通过 MCP 或 REST 连接，权限继承自授权用户，用户被移除时代理随之停止",
+    "代理不可执行审批、同意、数据请求和管道设置操作，所有动作写入仅可追加的日志",
+    "支持本地模型（Ollama/vLLM）或云模型，提供拒绝云服务商的 sovereign 配置"
+   ],
+   "use_cases": [
+    "从邮件与会议数据自动建立客户、公司与交易记录的销售团队",
+    "需要为 AI 代理分配受控访问权限并保留操作审计日志的场景",
+    "通过自托管部署管理客户数据的单公司使用"
+   ]
+  },
+  "sha": "9e65b75b2ad9",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9570b4a34dc": {
+  "identity": {
+   "one_liner": "面向 RV1106 开发板的移动侦测录像方案，动态帧率录制 H.264 并经 Web 提供回放。",
+   "review": "这是一个运行在 Luckfox Pico Pro Max（Rockchip RV1106）上的移动侦测录像程序，将 H.264 录为 HLS 存至 ext4 SD 卡，并通过内置 Web 服务提供 WebRTC 实时画面与按日回放界面。架构上分两个进程：C 进程经 rockit 管理采集编码与移动侦测，Go 进程处理 HTTP/UI/API，两者经 unix socket 通信。空闲 1 fps、触发约 30 fps 录制，事件写入 SQLite。README 注明 HTTP 无鉴权、root 为默认密码，仅限受控局域网使用。",
+   "highlights": [
+    "空闲时以 1 fps 录制，检测到移动时切换至约 30 fps，阈值、灵敏度与夜模式可配置",
+    "H.264 按 HLS 存储，每个关键帧一个 .ts，按日期分目录，空间不足时自动删除最旧一天且不中断录制",
+    "C 进程负责 ISP/编码/IVS 管线，Go 进程（CGO_ENABLED=0 静态编译）提供 WebRTC 实时流、按日回放与 /api/status 端点，经 unix socket 通信"
+   ],
+   "use_cases": [
+    "静态时间长、偶发几秒活动的场景，如共用冰箱、宿舍、储物间、仓库通道、地下室",
+    "需要通过日历和进度条标记快速定位有动作片段并跳过空闲时段的回放查看",
+    "在 Luckfox Pico Pro Max 上以烧录镜像即用方式搭建局域网内监控录制"
+   ]
+  },
+  "sha": "e9570b4a34dc",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b70b3158639": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管图片论坛引擎，单二进制 + SQLite，内置 Tor 支持",
+   "review": "RustChan 是一个用 Rust 实现的自托管图片论坛程序，用户可创建版块、发帖并附带图片、视频等媒体。官方发布为单二进制文件，数据存储在可执行文件旁的 rustchan-data 文件夹，内含 SQLite 数据库，无需单独安装数据库或运行时依赖。管理、审核、备份均通过浏览器后台完成，Linux 官方二进制要求 glibc 2.39 以上。",
+   "highlights": [
+    "提供版块、主题串、回复、搜索和可视化目录，支持引用、投票、剧透和归档",
+    "支持图片、视频、音频上传及可选 PDF 等文件，可按版块设置上传类型与限制；可选 FFmpeg 用于视频转码",
+    "内置 Tor onion 托管、可选 HTTPS，支持备份保存/恢复与自动备份计划，无 JavaScript 也可核心浏览和发帖"
+   ],
+   "use_cases": [
+    "在个人电脑或服务器上自建图文讨论站点",
+    "需要通过 Tor onion 地址提供匿名访问的论坛",
+    "希望避免容器和运行时依赖、以单二进制方式部署的站长"
+   ]
+  },
+  "sha": "4b70b3158639",
+  "source": "readme",
+  "generated_at": "2026-11-29",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
