@@ -4,7 +4,7 @@
   "commit_90d": 32,
   "rel_ver": "v3.30.2",
   "rel_pub": "2026-11-25",
-  "rel_days": 2,
+  "rel_days": 3,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 135,
-  "enriched_at": "20261127",
+  "enriched_at": "20261128",
   "lang": {
    "Go": 98,
    "Makefile": 1,
@@ -22,7 +22,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261126",
-   "release": "20261127",
+   "release": "20261128",
    "security": "20261126"
   },
   "rel_notes": [
@@ -58,7 +58,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"13f11c9d6d0825fab7679549edfbae44986d065949c70e106ab9e53827965273\"",
+   "release": "W/\"dc72ffcc2a1ff4f0aa45ef90de612a625495183ed6df47c9b7e793ba90729342\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -70,23 +70,28 @@
   ]
  },
  "codenotary/immudb": {
-  "commit_7d": 0,
-  "commit_90d": 9,
-  "rel_ver": "v1.11.2",
-  "rel_pub": "2026-09-03",
-  "rel_days": 85,
-  "rel_n90": 1,
+  "commit_7d": 7,
+  "commit_90d": 17,
+  "rel_ver": "v1.12.1",
+  "rel_pub": "2026-11-27",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 2,
-  "sec_worst": null,
-  "sec_last": "2022-11-21",
+  "sec_n": 7,
+  "sec_worst": "high",
+  "sec_last": "2026-11-27",
   "sec_ids": [
+   "GHSA-984f-678g-77x2(-,high)",
+   "GHSA-cq58-3pgm-wgv6(-,high)",
+   "GHSA-f7pp-fgh4-77mq(-,high)",
+   "GHSA-6q62-8vx6-gwwj(-,high)",
+   "GHSA-9x6f-pr27-q95g(-,high)",
    "GHSA-6cqj-6969-p57x(CVE-2022-39199,medium)",
    "GHSA-672p-m5jq-mrh8(CVE-2022-36111,medium)"
   ],
   "contrib_n": 72,
-  "enriched_at": "20261121",
+  "enriched_at": "20261128",
   "lang": {
    "Go": 98,
    "Shell": 1,
@@ -96,18 +101,30 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261120",
-   "release": "20261121",
-   "security": "20261121"
+   "commit": "20261128",
+   "release": "20261128",
+   "security": "20261128"
   },
   "etag": {
-   "security": "W/\"1a2b9b4b16b286f64741d589ca7c69c972071f56b4ec0496b43d70e71b1d9674\"",
-   "release": "W/\"bc38ca841067bbe50955329f5c7e6071c42fb1897f47bcb318c39f305da45898\""
+   "security": "W/\"0a57b3e10b3f0eed2ba7ba0ee8033c2817fcf55d2ded2cf96847cebc732a844a\"",
+   "release": "W/\"081c08aed019741629107abb72fc66acd810de5b65494e145a10991d3e1be48b\""
   },
   "rel_dates": [
+   "2026-11-27",
+   "2026-11-27",
    "2026-09-03"
   ],
   "rel_notes": [
+   {
+    "t": "v1.12.1",
+    "d": "2026-11-27",
+    "n": "- `TruncateDatabase` rejects retention periods below 24h, including `0`; `ExcludeCommitTime` can no longer be changed after database creation (#2173).\n- **Breaking:** PostgreSQL-style database grants over pgsql, such as `GRANT CONNECT ON DATABASE db TO app` or `REVOKE … ON DATABASE db FROM app`, used to be silently ignored and now return an error. immudb only accepts `GRANT|REVOKE <privileges> ON DATABASE <db> TO USER <user>`; remove or rewrite such lines in migration scripts.\n- Deleting a database revoke"
+   },
+   {
+    "t": "v1.12.0",
+    "d": "2026-11-27",
+    "n": "- **GHSA-cq58-3pgm-wgv6** (High, 7.2): an admin of one database could take over users of other databases. Permission changes no longer rewrite the user's creator, and SQL privileges change only for the target database (`2f4cf56f`).\n## immudb — Changes from v1.11.2 to v1.12.0\n- **GHSA-9x6f-pr27-q95g** (High, 8.1): replica database settings disclosed the primary's replication password to users with read permission. The replication password is now write-only. After upgrading, rotate the replication account's"
+   },
    {
     "t": "v1.11.2",
     "d": "2026-09-03",
@@ -120,7 +137,7 @@
   "commit_90d": 750,
   "rel_ver": "v1.1.99",
   "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -129,7 +146,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 32,
-  "enriched_at": "20261127",
+  "enriched_at": "20261128",
   "lang": {
    "Go": 98,
    "Python": 1,
@@ -140,7 +157,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261127",
-   "release": "20261127",
+   "release": "20261128",
    "security": "20261126"
   },
   "rel_notes": [
@@ -196,7 +213,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"cfee6cb26d54f17e4e8885cf52dbfda574b0a1fb943078817599bb311aa978f9\"",
+   "release": "W/\"8ca77dc9e7eba87dd4f7fe63413db3c8fb296a78814bb17e0f28cd874269c45f\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -237,7 +254,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.2",
   "rel_pub": "2017-05-13",
-  "rel_days": 3485,
+  "rel_days": 3486,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -259,7 +276,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.6.4",
   "rel_pub": "2026-10-22",
-  "rel_days": 36,
+  "rel_days": 37,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -368,7 +385,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0",
   "rel_pub": "2022-09-13",
-  "rel_days": 1536,
+  "rel_days": 1537,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -407,7 +424,7 @@
   "commit_7d": 0,
   "rel_ver": "1222",
   "rel_pub": "2018-12-22",
-  "rel_days": 2897,
+  "rel_days": 2898,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -427,7 +444,7 @@
   "commit_7d": 2,
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-11-01",
-  "rel_days": 26,
+  "rel_days": 27,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -477,7 +494,7 @@
   "commit_7d": 7,
   "rel_ver": "3.0.10",
   "rel_pub": "2018-07-02",
-  "rel_days": 3070,
+  "rel_days": 3071,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -504,7 +521,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.1",
   "rel_pub": "2026-09-23",
-  "rel_days": 65,
+  "rel_days": 66,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -524,7 +541,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.7",
   "rel_pub": "2025-06-16",
-  "rel_days": 529,
+  "rel_days": 530,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -544,7 +561,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.3",
   "rel_pub": "2026-09-29",
-  "rel_days": 59,
+  "rel_days": 60,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -590,7 +607,7 @@
   "commit_7d": 0,
   "rel_ver": "newest",
   "rel_pub": "2023-02-11",
-  "rel_days": 1385,
+  "rel_days": 1386,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -623,7 +640,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.1",
   "rel_pub": "2018-08-13",
-  "rel_days": 3028,
+  "rel_days": 3029,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -661,7 +678,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2020-05-05",
-  "rel_days": 2397,
+  "rel_days": 2398,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -681,7 +698,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-06-29",
-  "rel_days": 151,
+  "rel_days": 152,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -723,7 +740,7 @@
   "commit_7d": 0,
   "rel_ver": "2.28",
   "rel_pub": "2024-12-31",
-  "rel_days": 696,
+  "rel_days": 697,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -742,7 +759,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-12-16",
-  "rel_days": 711,
+  "rel_days": 712,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -771,7 +788,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.31.4",
   "rel_pub": "2023-06-25",
-  "rel_days": 1251,
+  "rel_days": 1252,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -792,7 +809,7 @@
   "commit_7d": 0,
   "rel_ver": "3.3.0",
   "rel_pub": "2024-09-14",
-  "rel_days": 804,
+  "rel_days": 805,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -813,7 +830,7 @@
  "Aiven-Open/myhoard": {
   "rel_ver": "1.9.0",
   "rel_pub": "2026-08-28",
-  "rel_days": 91,
+  "rel_days": 92,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -910,8 +927,8 @@
  "pug-sh/pug": {
   "rel_ver": "v0.0.55",
   "rel_pub": "2026-11-10",
-  "rel_days": 17,
-  "rel_n90": 12,
+  "rel_days": 18,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1023,7 +1040,7 @@
  "ikalnytskyi/action-setup-postgres": {
   "rel_ver": "v8",
   "rel_pub": "2025-10-10",
-  "rel_days": 413,
+  "rel_days": 414,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1040,7 +1057,7 @@
  "fonsleenaars/tqdb": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2018-08-31",
-  "rel_days": 3010,
+  "rel_days": 3011,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1060,7 +1077,7 @@
  "leosuncin/nest-typeorm-custom-repository": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2022-06-23",
-  "rel_days": 1618,
+  "rel_days": 1619,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1122,7 +1139,7 @@
  "Oefenweb/ansible-percona-server": {
   "rel_ver": "v4.5.0",
   "rel_pub": "2026-01-27",
-  "rel_days": 304,
+  "rel_days": 305,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1140,7 +1157,7 @@
  "Chenkeliang/duckdb-query": {
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 80,
+  "rel_days": 81,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1188,7 +1205,7 @@
  "cumt-robin/express-blog-backend": {
   "rel_ver": "2.1.3",
   "rel_pub": "2024-06-18",
-  "rel_days": 892,
+  "rel_days": 893,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1307,7 +1324,7 @@
  "luislavena/drift": {
   "rel_ver": "tip",
   "rel_pub": "2025-07-13",
-  "rel_days": 502,
+  "rel_days": 503,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1325,7 +1342,7 @@
  "pkasila/gorm-crypto": {
   "rel_ver": "v1.0.3",
   "rel_pub": "2021-10-01",
-  "rel_days": 1883,
+  "rel_days": 1884,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1342,7 +1359,7 @@
  "Diegiwg/mycro-db": {
   "rel_ver": "v1.3.0",
   "rel_pub": "2024-07-13",
-  "rel_days": 867,
+  "rel_days": 868,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1372,7 +1389,7 @@
  "heike-07/BackupSerenity": {
   "rel_ver": "V2.1",
   "rel_pub": "2023-11-28",
-  "rel_days": 1095,
+  "rel_days": 1096,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1392,7 +1409,7 @@
  "NDXDeveloper/NDXSQLite": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-01-26",
-  "rel_days": 305,
+  "rel_days": 306,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1461,7 +1478,7 @@
  "supersoniko/dynamodb-paginator": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2024-05-04",
-  "rel_days": 937,
+  "rel_days": 938,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1528,7 +1545,7 @@
  "Azmodey/ch_dba_scripts": {
   "rel_ver": "1.3.0",
   "rel_pub": "2021-03-23",
-  "rel_days": 2075,
+  "rel_days": 2076,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1545,7 +1562,7 @@
  "traitecoevo/austraits": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2025-06-13",
-  "rel_days": 532,
+  "rel_days": 533,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1605,7 +1622,7 @@
  "uiters/ting-coffee": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2021-01-21",
-  "rel_days": 2136,
+  "rel_days": 2137,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1640,7 +1657,7 @@
  "JubaKitiashvili/context-mem": {
   "rel_ver": "v4.0.0",
   "rel_pub": "2026-04-18",
-  "rel_days": 223,
+  "rel_days": 224,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1702,7 +1719,7 @@
  "SunDi3yansyah/SunQA": {
   "rel_ver": "0.0.2",
   "rel_pub": "2016-01-12",
-  "rel_days": 3972,
+  "rel_days": 3973,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1738,7 +1755,7 @@
  "flipkart-incubator/diligent": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2022-09-21",
-  "rel_days": 1528,
+  "rel_days": 1529,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1759,7 +1776,7 @@
  "kaorimatz/mysqldump-loader": {
   "rel_ver": "v0.4.1",
   "rel_pub": "2020-05-07",
-  "rel_days": 2395,
+  "rel_days": 2396,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1876,7 +1893,7 @@
  "bankidz/bankidz-server": {
   "rel_ver": "v1.1.10",
   "rel_pub": "2023-01-01",
-  "rel_days": 1426,
+  "rel_days": 1427,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1895,7 +1912,7 @@
  "nanobus/nanobus": {
   "rel_ver": "v0.0.25",
   "rel_pub": "2023-03-24",
-  "rel_days": 1344,
+  "rel_days": 1345,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1929,7 +1946,7 @@
  "criccomini/outcrop": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-07-29",
-  "rel_days": 121,
+  "rel_days": 122,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2031,7 +2048,7 @@
  "sanmaxdev/linkforge": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-06-27",
-  "rel_days": 153,
+  "rel_days": 154,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2325,7 +2342,7 @@
  "dunhamsteve/nutrition-data": {
   "rel_ver": "sr27",
   "rel_pub": "2014-10-09",
-  "rel_days": 4432,
+  "rel_days": 4433,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2367,7 +2384,7 @@
  "finanalyst/grav-plugin-sqlite": {
   "rel_ver": "v1.5.4",
   "rel_pub": "2020-12-22",
-  "rel_days": 2166,
+  "rel_days": 2167,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2454,7 +2471,7 @@
  "zaydmulani09/vecdb": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-05-18",
-  "rel_days": 193,
+  "rel_days": 194,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3045,7 +3062,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 18,
+  "rel_days": 19,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3455,7 +3472,7 @@
   "commit_7d": 6,
   "rel_ver": "go-sdk/v0.1.0-release",
   "rel_pub": "2026-11-19",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 6,
   "rel_pre": true,
   "rel_none": false,
@@ -3530,7 +3547,7 @@
  "shreechaturvedi/entropy": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2025-12-27",
-  "rel_days": 335,
+  "rel_days": 336,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3811,5 +3828,54 @@
    "lang": "20261125"
   },
   "rel_n90": 0
+ },
+ "obendidi/httpx-cache": {
+  "etag": {
+   "release": "W/\"89359351e12c4cbe3fec34f496ad5fe22ab51ecefe1f98d3a28afb184850aa5f\"",
+   "security": "\"c51be17cd7b55ac3d670eddea8e95696394819145e71f14999cd91c0658b7fd8\""
+  },
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-11-27",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.2.0",
+    "d": "2026-11-27",
+    "n": "- **Prefix invalidation & SQLite schema versioning**: added `.keys(prefix)` and `.delete_prefix(prefix)` across all 5 stores and `PRAGMA user_version = 1` in `SqliteCache`.\n- **Actionable `CacheMissError`, secret scrubbing & diffable JSON cassettes**: `CacheMissError` suggests closest recorded keys (highlighting body/header mismatches on the same URL), `scrub_headers` strips sensitive headers before storage, and `JsonCache` + `SqliteCache.export_json()` / `import_json()` + `--httpx-cache-format=json` enable"
+   },
+   {
+    "t": "v1.1.0",
+    "d": "2026-11-27",
+    "n": "- **Live Redis CI coverage & automated MkDocs deployment**: added live `redis:7-alpine` integration tests in CI and automated GitHub Pages deployment (including `/llms.txt` at site root)."
+   },
+   {
+    "t": "v1.0.0",
+    "d": "2026-11-27",
+    "n": "- **Zero forced runtime dependencies**: pure Python stdlib core (Python 3.10+); bring whichever client you already use, with optional `[httpx]`, `[httpx2]`, and `[redis]` (`redis>=5`) extras.\n- **Persistent WAL-mode `SqliteCache` by default**: thread-safe and async-safe, indexed TTL expiry, `zlib` body compression, LRU `max_size_bytes` eviction, `.delete(key)`, `.clear()`, `.purge_expired()`, and `.stats()`.\n- **Refreshed `MemoryCache`, `FileCache`, and optional `RedisCache`**: string-keyed stores with atom"
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261128",
+  "dim_ts": {
+   "release": "20261128",
+   "security": "20261128",
+   "contrib": "20261128",
+   "lang": "20261128"
+  }
  }
 }

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.27-gold"></a>
+  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.29-gold"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-ISC-blue.svg"></a>
   <a href="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml"><img alt="Build" src="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml/badge.svg"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg">
@@ -120,6 +120,16 @@ npm run build
 
 LOG.md`](./CHANGELOG.md)。
 
+### v0.99.29 · 日志巡检：慢模型不再被每 30 秒重打
+
+- **问题**：本机 v0.99.27 日志里，某个模型端点变慢时健康探测会每 30 秒超时一次、连续 20 多次（11-28 24 连超时、11-27 Qwen 21 连超时），每次都阻塞探测循环 30 秒，其他模型的保活被拖后；这些超时也从未计入连续失败，永远不会触发最长 1 小时的退避。
+- **原因**：外层 `tokio::time::timeout(30s)` 先于探测自身的超时触发，取消探测的同时也取消了「记失败」这一步，失败计数和探测时间都停在旧值。
+- **修复**：超时分支补记一次失败（状态降为「降级」而非不可用，避免把只是慢的模型踢出候选；不记为真实使用，避免按活跃 10 秒节奏继续打）。现在超时后按闲置 5 分钟一次，连续 3 次交给退避重试。
+### v0.99.28 · 日志巡检：定时任务真正会跑、心跳不再 0 秒刷屏、关系图谱保语义
+
+- **问题**：本机 v0.99.27 日志里 2 条 ERROR 都是 `Invalid cron pattern '0 9 * * *'`——前端用标准 5 字段 cron，后端 `cron` crate 要 6/7 字段，UI 创建的定时任务保存成功但从未注册执行；`[Heartbeat] fired: elapsed=0s` 一天 431 条（占 WARN 45%），每次 LLM 调用都先发一条「已等待 0 秒」；Ingest Step2 一天 31 次把 `Family/Partner`、`敌对/控制`、`同伙分账/推诿` 等可归一的关系全降级成 `RelatedTo`，知识图谱丢语义。
+- **结果**：后端解析前为 5 字段补 0 秒（6/7 字段与 `@daily` 不变），既有 `续写训练 · 阴脉先生` 任务下次启动即注册；心跳先消费 tokio interval 的立即 tick，首条心跳在 10s 后发出；关系类型按英文枚举/复合后缀/中文关键词归一（`PotentialEnemy`→Enemy、`敌对/控制`→Enemy、`同门师兄妹`→Ally），Step2 prompt 改为显式枚举并禁止组合自造。Rust **2319/17**（+5）、tsc 0、Vitest **732/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
+
 ### v0.99.27 · 修复任务心跳与 finish 的落库竞态
 
 - **问题**：v0.99.26 的 macOS CI 唯一失败用例暴露真实时序——任务心跳是 fire-and-forget，`finish` 可能先写完成状态，后到的心跳被 `WHERE status IN ('running','waiting')` 静默丢弃，`turn_count` 少计；历史 tag 构建的「reporter heartbeat flake」都是它。
@@ -148,13 +158,4 @@ LOG.md`](./CHANGELOG.md)。
 ### v0.99.22 · v0.99.21 真机验证：总分 0.734 / 口吻 7.11 / 原书差距 7.07
 
 - **结果**：本机 10 章训练报告 `018e787e`（13:20–14:12）加权 **0.734**（历轮最高：v0.99.16 0.729、v0.99.20 0.689、v0.99.17 0.7175），style **7.01**、plot **7.67**、voice **7.11**、pacing **7.17**、hooks **7.28**，承接 8.9、`reference_gap` **7.07**（最初问题轮 2.9）；编审 **6 pass / 4 revise / 0 unavailable**，质量门 3 通过 / 7 修订 / 0 降级，主线探针 9/10 ✓；10 章全部落库 2.7–3.8k 字。承接近乎无缝、145/150/151 主线节点与真实章几乎逐一对应、148「妖孽，看我法宝」/151 碑线/152 身世落地。
-- **仍未根治**：146 小梅诊室试探改村口跪求、149 玉碟敕神/宋辨经考据压成三件套、147 周成荤腔纯情化、148/152/153 偶发格言/预告腔；文风探针句长仍 9.6–14.0（原文 19.2）。下一轮按报告改进项继续。测试 **2290/17**（文档验证版，数量不变）、tsc 0、Vitest **732/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
-
-### v0.99.21 · 创作 effort 回滚 + 封顶空稿降 effort 重试 + 文风门禁建议化
-
-- **问题**：v0.99.20 真机报告 `21b15629` 显示低 effort 让 10 章全部产出、编审 10/10 可用（上轮 8/10），但总分 **0.689**（上轮 0.7169）、style 6.75、voice 6.5（上轮 7.125）—— editor 判「黄玄然絮叨被削成短刀、陆尘音功能化、第一人称自嘲递减」。144 章 editor 原判 style 8/voice 8，确定性 style gate（句长 10.8<0.75×19.2）强制修订后报告 style 反而 6.5；空 content 仍在：writer 32768 封顶，`should_retry_truncated_empty` 因 `max_tokens < cap` 从未重试。
-- **结果**：创作 effort 回滚（结构化仍 low）；空稿封顶时仍重试一次并临时降 `reasoning_effort=low`（首次保留原 effort）；文风/AI 腔 `style_issue` 改为建议性——只在 editor 已判 RevisionRequired 且 style<7 时并入 issues，不再强制改 pass。新增断言更新；Rust **2290/17**（数量不变）、tsc 0、Vitest **732/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
-
-### v0.99.20 · 推理模型创作调用默认 low：训练主创不再被 CoT 吃空
-
-- **问题**：v0.99.19 真机训练启动段 12:05–12:08 连续 5 次 `agency_writer` 空 content——提示词约 37,899 tokens、completion 29,773–31,978 tokens、`finish_reason=le
+- **仍未根治**：146 小梅诊室试探改村口跪求、149 玉碟敕神/宋辨经考据压成三

@@ -26,6 +26,7 @@
 - [나만의 역량 강화, 지속 가능한 성장 방법](http://github.com/rlaope/estudy/blob/master/brains/Essentials/steady.md)
 - [카르페디엠(Carpe Diem)](http://github.com/rlaope/estudy/blob/master/brains/Essentials/carpedm.md)
 - [AI 시대에서 살아남는 방법](http://github.com/rlaope/estudy/blob/master/brains/Essentials/ai_ithink.md)
+- [Done is Better Than Perfect](http://github.com/rlaope/estudy/blob/master/brains/Essentials/perfect.md)
 
 ---
 
@@ -54,12 +55,12 @@
 - [Netty가 완료된 작업을 식별하는 메커니즘](http://github.com/rlaope/estudy/blob/master/brains/Back-End/nettyiden.md)
 - [Netty Async Flow Control(Future, Promise, Listener)](http://github.com/rlaope/estudy/blob/master/brains/Back-End/netty_async.md)
 - [EventLoopGroup](http://github.com/rlaope/estudy/blob/master/brains/Back-End/netty/elg.md)
-- [NioEventLoop vs EpollEventLoop](http://github.com/rlaope/estudy/blob/master/brains/Back-End/netty/nioepoll.md)
-- [Netty Native Memroy Tuning, Bac
+- [NioEventLoop vs EpollEventLoop](http://
 
 [...截断...]
 
-kPressure](http://github.com/rlaope/estudy/blob/master/brains/Back-End/netty/native.md)
+github.com/rlaope/estudy/blob/master/brains/Back-End/netty/nioepoll.md)
+- [Netty Native Memroy Tuning, BackPressure](http://github.com/rlaope/estudy/blob/master/brains/Back-End/netty/native.md)
 - [Reactive Programming](http://github.com/rlaope/estudy/blob/master/brains/Back-End/backend/reactive_programming.md)
 - [우아한 테크 세미나 - 우아한 스프링 배치](http://github.com/rlaope/estudy/blob/master/brains/Back-End/baemin_batch.md)
 - [Cache - Eviction, Expiration, Passivation](http://github.com/rlaope/estudy/blob/master/brains/Back-End/backend/eviction.md)
@@ -98,5 +99,4 @@ kPressure](http://github.com/rlaope/estudy/blob/master/brains/Back-End/netty/nat
 - [System Call Interface](http://github.com/rlaope/estudy/blob/master/brains/Linux/syscall.md)
 - [buffer_head](http://github.com/rlaope/estudy/blob/master/brains/Linux/buffer_head.md)
 - [분산 시스템에서 시간 동기화 문제와 해결 알고리즘](http://github.com/rlaope/estudy/blob/master/brains/Back-End/backend/timesync.md)
-- [분산 시스템 논리적 시계(렘포트 시계, 벡터 시계)](http://github.com/rlaope/estudy/blob/master/brains/Back-End/backend/logicaltime.md)
-- [IDC 이중화 구성으로 DR하기 + Kafka 이중화 예시](http://github.com
+- [분산 시스템 논리적 시계(렘포트 시계, 벡터 시계)](http://github.com/rlaope/estudy/

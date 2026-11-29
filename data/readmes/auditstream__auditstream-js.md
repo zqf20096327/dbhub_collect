@@ -23,19 +23,22 @@ All three packages are ESM-only, zero-dependency on the runtime path, and releas
 
 | Package | npm | Purpose | Docs |
 | --- | --- | --- | --- |
-| `@auditstream/node` | [![@auditstream/node][npm-node-badge]][npm-node-url] | `AsyncLocalStorage` actor scope (`audit.as()`, `audit.current()`), application events (`audit.log()`), record lookups (`audit.history()`), keyset-paginated queries (`audit.query()`), export record parser (`parseExportRecord()`), and Express, Hono, and Next.js integrations | [README](packages/node/README.md) |
+| `@auditstream/node` | [![@auditstream/node][npm-node-badge]][npm-node-url] | `AsyncLocalStorage` actor scope (`audit.as()`, `audit.current()`), ORM-agnostic driver wrappers (`/pg`, `/postgres-js`, `/neon-http`), application events (`audit.log()`), record lookups (`audit.history()`), keyset-paginated queries (`audit.query()`), export record parser (`parseExportRecord()`), and Express, Hono, and Next.js integrations | [README](packages/node/README.md) |
 | `@auditstream/prisma` | [![@auditstream/prisma][npm-prisma-badge]][npm-prisma-url] | Prisma 7 SQL comments plugin (`auditstream()`) and transaction-local `set_config` fallback (`auditTransaction()`) for Prisma Accelerate or proxies that strip comments | [README](packages/prisma/README.md) |
-| `@auditstream/drizzle` | [![@auditstream/drizzle][npm-drizzle-badge]][npm-drizzle-url] | Drizzle 1.x `.comment()` helper (`auditComment()`) and driver wrappers for `pg` / Neon WebSocket (`wrapPgPool`), `postgres.js` (`wrapPostgresJs`), and Neon HTTP (`wrapNeonHttp`) | [README](packages/drizzle/README.md) |
+| `@auditstream/drizzle` | [![@auditstream/drizzle][npm-drizzle-badge]][npm-drizzle-url] | Drizzle 1.x `.comment()` helper (`auditComment()`) and backwards-compatible re-exports of the `pg` / Neon WebSocket (`wrapPgPool`), `postgres.js` (`wrapPostgresJs`), and Neon HTTP (`wrapNeonHttp`) driver wrappers | [README](packages/drizzle/README.md) |
 
 Database migrations, capture triggers, `auditstream verify`, and `auditstream export` live in the [Auditstream Rust engine repository](https://github.com/auditstream/auditstream).
 
 ## Install
 
-First install the [`auditstream` CLI](https://auditstream.dev/docs/getting-started/) (`npm i -g auditstream` or `brew install auditstream/tap/auditstream`) and run `auditstream init` to create the database capture triggers.
+First install the [`auditstream` CLI](https://auditstream.dev/docs/getting-started/) (`npm i -g auditstream` or `brew install auditstream/tap/auditstream`), then generate the capture migration with `auditstream init` and apply it on a direct (non-pooled) PostgreSQL connection with your migration tool (Prisma Migrate, Drizzle Kit, or `psql`). `auditstream init` only writes migration files; the audit schema and capture triggers exist once the migration is applied.
 
 Then install `@auditstream/node` alongside the ORM adapter you use:
 
 ```sh
+# Plain pg / postgres.js / Neon / Kysely / TypeORM / Knex
+pnpm add @auditstream/node
+
 # Prisma 7.1+
 pnpm add @auditstream/node @auditstream/prisma @prisma/client
 
@@ -78,7 +81,7 @@ Runnable end-to-end apps with real engine-generated migrations and live PostgreS
 | PostgreSQL | `15` to `19` (only supported engine in v0.1; MySQL is under evaluation) |
 | Prisma | `@prisma/client` `7.1` or newer within `7.x` (Prisma 6 is unsupported; Prisma 8 follows its stable release; the `prisma` CLI is never a peer dependency) |
 | Drizzle | `0.45` and `1.x` |
-| Runtimes | Node.js (reference), Bun and Deno (tested in CI), Cloudflare Workers (`nodejs_als` flag or compatibility date `2026-08-04` or later) |
+| Runtimes | Node.js (reference), Bun and Deno (tested in CI), Cloudflare Workers (`@auditstream/node` tested in CI with workerd except `/express`; needs the `nodejs_als` flag or compatibility date `2026-08-04` or later) |
 
 ## Specification conformance
 
@@ -91,12 +94,14 @@ Requires Node.js 26 (for workspace tooling) and pnpm 12 (`corepack enable`):
 ```sh
 pnpm install --frozen-lockfile
 pnpm check               # Biome lint/format, typecheck, build, unit tests, API check, publint/attw, README snippets
-pnpm test:integration    # Live PostgreSQL + PgBouncer integration suite (requires Docker)
+pnpm test:workers        # Cloudflare Workers smoke suite in workerd (both documented compatibility configs)
+pnpm -r --if-present test:integration  # Live PostgreSQL + PgBouncer integration suite (requires Docker)
 ```
 
 ## Contributing and security
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Ask questions in [GitHub Discussions](https://github.com/auditstream/auditstream/discussions) or chat on the [Auditstream Discord](https://auditstream.dev/discord).
 Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 Participation is governed by [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 

@@ -1,10 +1,10 @@
 {
  "thedotmack/claude-mem": {
-  "commit_7d": 202,
-  "commit_90d": 2464,
-  "rel_ver": "v16.1.6",
+  "commit_7d": 172,
+  "commit_90d": 2573,
+  "rel_ver": "v17.0.2",
   "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "rel_days": 2,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 143,
-  "enriched_at": "20261126",
+  "enriched_at": "20261128",
   "lang": {
    "TypeScript": 46,
    "JavaScript": 40,
@@ -23,8 +23,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261124",
-   "release": "20261126",
+   "commit": "20261128",
+   "release": "20261128",
    "security": "20261126"
   },
   "rel_notes": [
@@ -32,6 +32,31 @@
     "t": "v16.1.6",
     "d": "2026-11-26",
     "n": "- Cloud Sync trial links now identify whether a user followed the GitHub README, the local timeline invitation, the startup message or the installer’s terminal link."
+   },
+   {
+    "t": "v17.0.2",
+    "d": "2026-11-26",
+    "n": "- **Restore refuses a file that isn't a claude-mem database** (#6460, thanks @ZedingZhang). A snapshot with no version stamp skipped the table check, so an unrelated SQLite file could replace your database. It now has to hold the worker tables, and your current database is left as it was."
+   },
+   {
+    "t": "v17.0.1",
+    "d": "2026-11-26",
+    "n": "- **Messages on Mac: someone leaving a group now reaches the transcript** (#6509, thanks @chuenchen309). The Mac source skipped the leave rows in chat.db. They now read \"(Ben left the group)\", the same as from the Photon source. Group photo and background changes are still skipped."
+   },
+   {
+    "t": "v17.0.0",
+    "d": "2026-11-26",
+    "n": "### Review Stack in My Work\n\n- Open **Review Stack** in local My Work or in your signed-in Cloud Sync Work View to review files, images, links and other work your agents submit. Browse lets you flip through a stack. Switch to Work to mark a card Seen, save it for later or leave a follow-up.\n- Hold **Seen** for three seconds to mark a whole Focus Area seen. You can undo the group action, revisit a card and find saved items and follow-ups across paired devices.\n\n### Claude-Mem Messages for macOS\n\n- Choose Mes"
+   },
+   {
+    "t": "v16.2.1",
+    "d": "2026-11-26",
+    "n": "- **After a release ships, the childhood skill now watches it for 24 hours by default instead of 30 minutes** (#6480). A full day catches slow npm registry updates, late CI and reports from users in other time zones. Checks are close together in the first hour, every 30 minutes until hour 6, then every 2 hours, with a final sweep at the 24-hour mark. A new problem brings that surface back to close checks until it settles. Between checks the agent uses a scheduled check or wake-up instead of holding a sessio"
+   },
+   {
+    "t": "v16.2.0",
+    "d": "2026-11-26",
+    "n": "### iMessage group chats\n\n- **The iMessage group chat observer keeps Claude-Mem notes on a group chat** (#6457). Add a Photon iMessage line to the group and run `npx claude-mem imessage setup`. Each group chat gets its own Claude-Mem project with what the group decided, planned, asked for and shared, and who said what. It only reads: it never sends, reacts or changes a group. See [docs/imessage-group-observer.md](imessage-group-observer.md).\n\n### iMessage on your Mac\n\n- **Claude-Mem Messages, a Mac app that"
    },
    {
     "t": "v16.1.5",
@@ -52,38 +77,18 @@
     "t": "v16.1.2",
     "d": "2026-11-24",
     "n": "### Installer improvements\n\n- On phones, **Set up my agents** stays within reach while you review the detected tools or expand the agent list.\n- A fresh installation shows how many agents you set up and what Cloud Sync can remember across devices. Setup only offers scan details when it has results or a reading error to show."
-   },
-   {
-    "t": "v16.1.1",
-    "d": "2026-11-23",
-    "n": "### Cloud Sync setup\n\n- Select **Try Cloud Sync free for 30 days** from your focus areas to open monthly checkout. The trial requires a card and costs $0 today, then $12/month after 30 days.\n- Setup preselects detected agents. You can discover your recent work or start with your next session. Annual Cloud Sync ($99 upfront) and free local setup are available before checkout. If you already have Cloud Sync, connect your device with your existing plan.\n- After Cloud Sync activates, setup shows token usage fro"
-   },
-   {
-    "t": "v16.1.0",
-    "d": "2026-11-23",
-    "n": "### Standalone Cloud Sync in the installer\n\n- Run `npx claude-mem install` and choose Cloud Sync to connect your devices while keeping your current memory provider. The monthly plan requires a card and includes a full 30-day trial, followed by $12 per month. The annual plan costs $99 upfront.\n- The installer carries your chosen plan into checkout and verifies that cmem.ai confirms the same offer. Hosted tokens are a separate, optional purchase. Existing bundled Pro setups keep their saved settings.\n- You ca"
-   },
-   {
-    "t": "v16.0.4",
-    "d": "2026-11-22",
-    "n": "- **`/api/advisor-calls` caps its offset like every other listing** (#6396, thanks @DeryFerd). A huge `offset` made SQLite scan and discard rows on the worker's shared connection. It now uses the shared listing cap, and a viewer that keeps paging stops with `offsetCapReached`."
-   },
-   {
-    "t": "v16.0.3",
-    "d": "2026-11-21",
-    "n": "- **The unauthenticated `/v1/info` no longer shows Redis error text** (#6380, thanks @DeryFerd). A queue lane that could not be read used to publish the driver's error, such as a host and port. The reason now stays in the server log."
-   },
-   {
-    "t": "v16.0.2",
-    "d": "2026-11-20",
-    "n": "- **My Work refresh prefers MXC for isolated Codex launches on Windows** (#6348, thanks @QuantScorpus, refs #5163). The refresh no longer picks the unelevated sandbox and fails before the agent starts."
    }
   ],
   "etag": {
-   "release": "W/\"2a9e0f799d99cb7d8792e9f9cb39ea44aba8c790c124cce5101837559fef4a8a\"",
+   "release": "W/\"88f1be9fec549f094717043afbbf87bf83781fc7be39a9ef374de4d724472c33\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-11-26",
+   "2026-11-26",
+   "2026-11-26",
+   "2026-11-26",
+   "2026-11-26",
    "2026-11-26",
    "2026-11-25",
    "2026-11-25",
@@ -108,12 +113,7 @@
    "2026-11-11",
    "2026-11-11",
    "2026-11-11",
-   "2026-11-11",
-   "2026-11-10",
-   "2026-11-10",
-   "2026-11-10",
-   "2026-11-09",
-   "2026-11-09"
+   "2026-11-11"
   ]
  },
  "porsager/postgres": {
@@ -121,7 +121,7 @@
   "commit_90d": 91,
   "rel_ver": "v4.1.1",
   "rel_pub": "2026-11-11",
-  "rel_days": 16,
+  "rel_days": 17,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -203,7 +203,7 @@
   "commit_90d": 6041,
   "rel_ver": "26.2.1.16",
   "rel_pub": "2026-11-20",
-  "rel_days": 7,
+  "rel_days": 8,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -212,7 +212,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 233,
-  "enriched_at": "20261127",
+  "enriched_at": "20261128",
   "lang": {
    "C++": 53,
    "C": 25,
@@ -223,7 +223,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261127",
-   "release": "20261127",
+   "release": "20261128",
    "security": "20261126"
   },
   "rel_notes": [
@@ -249,7 +249,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"ad12327e75e5671150f854a2dd5737953ec8e1034e34088e2eae889778234d80\"",
+   "release": "W/\"fffe79246f58c6dd082a055afaef3a7650ead8c3d1c3d3d09971a01efb402751\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -263,7 +263,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.5.41",
   "rel_pub": "2025-07-11",
-  "rel_days": 504,
+  "rel_days": 505,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -369,7 +369,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.0",
   "rel_pub": "2023-09-06",
-  "rel_days": 1178,
+  "rel_days": 1179,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -418,7 +418,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 23,
+  "rel_days": 24,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -565,7 +565,7 @@
   ],
   "rel_n90": 1,
   "rel_pub": "2026-11-16",
-  "rel_days": 11,
+  "rel_days": 12,
   "rel_pre": true,
   "rel_notes": [
    {
@@ -642,7 +642,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.9",
   "rel_pub": "2025-03-19",
-  "rel_days": 618,
+  "rel_days": 619,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -661,7 +661,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.2",
   "rel_pub": "2017-08-05",
-  "rel_days": 3401,
+  "rel_days": 3402,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -728,7 +728,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-04-02",
-  "rel_days": 239,
+  "rel_days": 240,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -749,7 +749,7 @@
   "commit_7d": 3,
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-18",
-  "rel_days": 1136,
+  "rel_days": 1137,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -784,7 +784,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.9",
   "rel_pub": "2023-11-08",
-  "rel_days": 1115,
+  "rel_days": 1116,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -827,7 +827,7 @@
  "simonw/markdown-to-sqlite": {
   "rel_ver": "1.0",
   "rel_pub": "2021-06-13",
-  "rel_days": 1993,
+  "rel_days": 1994,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -875,7 +875,7 @@
  "kkrisz1/staruml-reverse-db": {
   "rel_ver": "v2.1.8",
   "rel_pub": "2023-08-27",
-  "rel_days": 1188,
+  "rel_days": 1189,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -893,7 +893,7 @@
  "dan-kimani/mysql-mongo-etl": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2020-03-29",
-  "rel_days": 2434,
+  "rel_days": 2435,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -926,7 +926,7 @@
  "truenormis/savvy": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 80,
+  "rel_days": 81,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -960,7 +960,7 @@
  "daobab-projects/daobab-core": {
   "rel_ver": "Daobab",
   "rel_pub": "2023-11-29",
-  "rel_days": 1094,
+  "rel_days": 1095,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1068,7 +1068,7 @@
  "tikv/migration": {
   "rel_ver": "br-v1.0.2",
   "rel_pub": "2025-04-17",
-  "rel_days": 589,
+  "rel_days": 590,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1137,7 +1137,7 @@
  "epost/purescript-node-postgres": {
   "rel_ver": "v4.1.0",
   "rel_pub": "2017-12-16",
-  "rel_days": 3268,
+  "rel_days": 3269,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1156,7 +1156,7 @@
  "go-fries/fries": {
   "rel_ver": "v4.2.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 74,
+  "rel_days": 75,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1203,7 +1203,7 @@
  "majiayu000/remem": {
   "rel_ver": "v0.6.98",
   "rel_pub": "2026-09-27",
-  "rel_days": 61,
+  "rel_days": 62,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1224,7 +1224,7 @@
  "datreant/MDSynthesis": {
   "rel_ver": "0.6.1",
   "rel_pub": "2016-05-17",
-  "rel_days": 3846,
+  "rel_days": 3847,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1428,7 +1428,7 @@
  "kowala-tech/kcoin": {
   "rel_ver": "3.0.0",
   "rel_pub": "2018-10-04",
-  "rel_days": 2976,
+  "rel_days": 2977,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1539,7 +1539,7 @@
  "elky84/light": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-02",
-  "rel_days": 1790,
+  "rel_days": 1791,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1572,7 +1572,7 @@
  "oracle-quickstart/oci-elastic": {
   "rel_ver": "v2.0",
   "rel_pub": "2022-02-01",
-  "rel_days": 1760,
+  "rel_days": 1761,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1590,7 +1590,7 @@
  "nativeapptemplate/nativeapptemplateapi": {
   "rel_ver": "v1.0.0-with-nfc",
   "rel_pub": "2026-04-23",
-  "rel_days": 218,
+  "rel_days": 219,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1611,7 +1611,7 @@
  "ozankasikci/global-agent-memory": {
   "rel_ver": "v0.1.7",
   "rel_pub": "2026-08-31",
-  "rel_days": 88,
+  "rel_days": 89,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1645,7 +1645,7 @@
  "Dani3lSun/apex-plugin-videoplayer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2016-02-24",
-  "rel_days": 3929,
+  "rel_days": 3930,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1707,7 +1707,7 @@
  "HenryJi529/OpenMorningstar": {
   "rel_ver": "v0.2.14",
   "rel_pub": "2024-03-04",
-  "rel_days": 998,
+  "rel_days": 999,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1772,7 +1772,7 @@
  "oceanbase/spark-connector-oceanbase": {
   "rel_ver": "v1.5",
   "rel_pub": "2026-07-22",
-  "rel_days": 128,
+  "rel_days": 129,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1796,7 +1796,7 @@
  "gz08/database": {
   "rel_ver": "v1.0-final",
   "rel_pub": "2026-06-20",
-  "rel_days": 160,
+  "rel_days": 161,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1819,7 +1819,7 @@
  "huaweicloud-samples/database-dify-gaussdb": {
   "rel_ver": "v1.16.1-gaussdb",
   "rel_pub": "2026-08-15",
-  "rel_days": 104,
+  "rel_days": 105,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1885,7 +1885,7 @@
  "Linuxndroid/WhatsApp-Viewer": {
   "rel_ver": "v.1.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 400,
+  "rel_days": 401,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1936,7 +1936,7 @@
   "commit_7d": 0,
   "rel_ver": "flink-connector-jdbc-dameng_20250331_(适用于v3.3及以上版本)",
   "rel_pub": "2025-03-31",
-  "rel_days": 606,
+  "rel_days": 607,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2740,7 +2740,7 @@
  "macolszewski/dbeast_manager": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-10-18",
-  "rel_days": 40,
+  "rel_days": 41,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2787,7 +2787,7 @@
  "Paul0Franca/lurkqvd": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-24",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2853,7 +2853,7 @@
    "release": "W/\"7177ba5862f9a0c637b636b6639cb3c47c1a919a9feddd6c8374275dc96706a6\""
   },
   "rel_pub": "2026-11-15",
-  "rel_days": 12,
+  "rel_days": 13,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_dates": [
@@ -2925,7 +2925,7 @@
  "BalianWang/busytok": {
   "rel_ver": "v0.0.16",
   "rel_pub": "2026-07-15",
-  "rel_days": 135,
+  "rel_days": 136,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2969,7 +2969,7 @@
  "EnriqueMuhammad/Zephix-DBStudio": {
   "rel_ver": "v0.3.2",
   "rel_pub": "2026-11-01",
-  "rel_days": 26,
+  "rel_days": 27,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3112,7 +3112,7 @@
   },
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 17,
+  "rel_days": 18,
   "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
@@ -3241,7 +3241,7 @@
   },
   "rel_ver": "@tidblink/server@0.5.1",
   "rel_pub": "2026-11-20",
-  "rel_days": 7,
+  "rel_days": 8,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3328,7 +3328,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 14,
+  "rel_days": 15,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3369,7 +3369,7 @@
   },
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-10-29",
-  "rel_days": 29,
+  "rel_days": 30,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -3446,7 +3446,7 @@
   },
   "rel_ver": "v0.10.1",
   "rel_pub": "2026-11-14",
-  "rel_days": 13,
+  "rel_days": 14,
   "rel_n90": 16,
   "rel_pre": false,
   "rel_none": false,
@@ -3547,7 +3547,7 @@
   },
   "rel_ver": "v0.0.1-alpha.9",
   "rel_pub": "2026-11-19",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -3630,7 +3630,7 @@
   },
   "rel_ver": "v0.9.37",
   "rel_pub": "2026-11-19",
-  "rel_days": 8,
+  "rel_days": 9,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3696,7 +3696,7 @@
   },
   "rel_ver": "v1.6.0",
   "rel_pub": "2025-07-06",
-  "rel_days": 509,
+  "rel_days": 510,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3726,7 +3726,7 @@
   },
   "rel_ver": "v1.0.0-beta",
   "rel_pub": "2026-11-17",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,

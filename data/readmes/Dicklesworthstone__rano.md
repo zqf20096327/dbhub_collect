@@ -264,7 +264,7 @@ rano --once
 
 rano can resolve domains in two modes:
 
-- **PTR (default)**: reverse DNS lookups on two background workers. No elevated privileges required; target process descriptors must still be readable.
+- **PTR (default)**: reverse DNS lookups on Asupersync's bounded blocking pool. No elevated privileges required; target process descriptors must still be readable.
 - **pcap**: uses libpcap to capture DNS responses + TLS SNI. Requires a build with `--features pcap` and root/CAP_NET_RAW for live capture.
   If capture fails, rano logs a warning and falls back to PTR automatically.
 
@@ -273,12 +273,18 @@ PTR lookup never waits on the polling thread. A new endpoint initially has
 held endpoint and correct its original SQLite row, reports and exports. A
 one-poll `--once` run can finish before PTR completes. Queue saturation or an
 unresolved lookup leaves the hostname unknown. The final `ptr` health object
-reports requests, completions, unresolved/deferred work, pending age and cache
-occupancy. Scratch state is limited to 64 queued requests, two workers and 1,024
-cached positive/negative results with a 600-second TTL; accurate lifetime
-statistics still grow with distinct observed identities and names. Pending
-lookups cannot delay shutdown, though a blocked system call may occupy either
-worker until it returns. `--alert-unknown-domain` includes pending PTR results.
+reports requests, completions, unresolved/deferred work, cancelled jobs, pending
+age, cache occupancy and `shutdown_complete`. Scratch state is limited to 64
+queued requests, two resolver workers and 1,024 cached positive/negative results
+with a 600-second TTL. One Asupersync scheduler worker owns the runtime; the
+blocking workers start on demand and the unused I/O reactor is disabled.
+Accurate lifetime statistics still grow with distinct observed identities and
+names. Shutdown cancels queued work and waits at most 100 ms for runtime
+teardown. A blocked system call can outlive that wait; `shutdown_complete: false`
+reports this explicitly while Asupersync retains ownership of unfinished work.
+Worker panics and admission failures appear as failed PTR health, separately
+from an ordinary unresolved DNS answer. `--alert-unknown-domain` includes
+pending PTR results.
 
 Every resolved domain carries a **provenance source** so you can weigh
 attribution confidence:
@@ -401,6 +407,8 @@ rano report --latest --color always
 
 All report sections use one database read snapshot. JSON schema `meta.version = "2.0"` labels filtered metrics separately from full-session metadata. Durations include only nonnegative integer `duration_ms` values on close rows; absent samples produce `null`, while a measured zero remains zero. Domain/IP counts exclude unknown domains and absent peer addresses. Count ties sort by name, and an IP with several known domains uses the alphabetically first as its display representative.
 
+Connection counts, durations, peaks, endpoint rankings and ancestry connection counts exclude listener and bound-UDP lifetimes, including their `close` rows. Those observations and synthesized alerts remain in total events, provider event totals and hourly activity. Domain comparisons in `diff` likewise use known endpoint hostnames, so local socket or alert activity cannot manufacture a hostname change. Existing `provider_counts` and `session_summary` SQLite views adopt the corrected connection counts when monitoring next opens the database; stored observations are preserved.
+
 `summary.peak_active` reconstructs the stored connect/close ledger in UTC timestamp and event-ID order, carrying earlier history into a selected window. Aggregate reports take the maximum per session; they never add separate observers together. This event-order peak can differ from the monitor's reconciled poll-boundary peak and cannot recover connections missed by polling. Missing opening history, invalid timestamps, absent run identity or event ordering, and windows with no endpoint events produce a typed `peak_unavailable_reason`. Unfiltered reports count malformed-time rows in `unbucketed_events`; time-filtered queries refuse timestamps they cannot order. The filtered connect-close balance is historical arithmetic and can be negative when a window contains only closes.
 
 **Time range formats**
@@ -416,6 +424,9 @@ Dates are checked against the Gregorian calendar. Timestamps accept a known nume
 ### `rano diff`
 
 Compare two monitoring sessions and highlight behavioral changes.
+
+Session resolution and all domain, process, and provider counts share one database
+snapshot, so an active monitor can keep writing while the comparison remains consistent.
 
 ```bash
 # Compare two run IDs
@@ -619,7 +630,7 @@ As checked on 2026-10-14, the general CI, distribution, release automation and i
 
 ## Retry Detection
 
-rano watches for connection-churn storms (rapid reconnects to the same endpoint from the same PID) and warns once per endpoint per window.
+rano watches for connection-churn storms (rapid reconnects to the same endpoint from the same process) and warns once per source per window. TCP and UDP have separate histories and cooldowns. Process identity includes the kernel start time, so a reused PID cannot inherit an earlier process's retry history.
 
 ```bash
 # Warn when 5+ closes to one endpoint occur within 30 seconds
@@ -632,7 +643,7 @@ rano --pattern claude --retry-threshold 5 --retry-window-ms 30000
 | `--retry-window-ms <ms>` | 60000 | Detection window; also acts as the per-source re-warn cooldown |
 
 - Warnings print as yellow `⚠ Retry pattern:` lines on stderr in pretty mode.
-- In `--json` mode they are emitted as `{"type":"retry_warning","count":N,"endpoint":"ip:port","window_seconds":S}` on stdout, alongside events and alerts.
+- In `--json` mode they are emitted as `{"type":"retry_warning","count":N,"endpoint":"ip:port","window_seconds":S,"proto":"tcp","pid":P,"process_start_time":"T"}` on stdout, alongside events and alerts. Pretty warnings also identify the protocol, PID, and process start time.
 - The triggering close event persists `retry_count` in SQLite (`events.retry_count`) for post-hoc queries.
 
 ---
@@ -905,6 +916,11 @@ rano export --format csv --sqlite /path/to/observer.sqlite > export.csv
 | `--no-header` | Omit CSV header row |
 | `--output <path>` / `-o <path>` | Write to a file instead of stdout; replaces an existing destination |
 
+File exports protect the input SQLite database and its WAL, shared-memory, and
+rollback-journal files, including symbolic-link and hard-link aliases. Choose a
+separate destination for shell redirection too: the shell opens `>` targets before
+rano starts.
+
 ### Output Fields
 
 Both CSV and JSONL include these fields (in order for CSV):
@@ -1143,7 +1159,24 @@ no_banner=false
 theme=vivid
 ```
 
+File logging requires a separate destination from the SQLite database and its
+`-wal`, `-shm` and `-journal` files. Monitoring rejects direct paths, symlink or
+hard-link aliases, and log directories nested under those protected paths before
+writing. When using file logging, pass a filesystem path to `--sqlite`; SQLite
+`file:` URIs are rejected because their filename and VFS semantics cannot be
+checked as ordinary paths. `--no-sqlite` and `--sqlite :memory:` do not reserve a
+persistent database path.
+
 ### SQLite Batching Performance
+
+Graceful shutdown gives the SQLite writer one five-second retry budget for its
+entire accepted backlog, including poll metadata and hostname corrections. The
+budget starts before the shutdown message enters the queue. If contention
+outlasts that budget, unfinished batches roll back, unsaved events count as write
+loss, unsaved metadata counts as metadata loss, and the final summary and exit
+status report failure. After expiry, session finalization is still attempted
+without another lock wait. This bounds SQLite contention and application retries; it cannot
+interrupt an operating-system filesystem operation already in progress.
 
 SQLite writes use an async batching system for better performance under high event rates.
 
@@ -1164,6 +1197,15 @@ SQLite writes use an async batching system for better performance under high eve
 - **HDD storage**: Increase `db_batch_size` to 500+
 
 If the queue fills, events are dropped with a warning. The final JSON summary reports `sqlite.observed`, `persisted`, `queue_lost`, and `write_lost`; after shutdown, observed events equal persisted events plus both loss counts. Synthesized alert rows are included. `sqlite_dropped` includes queue and failed-batch losses. Any loss, database startup/finalization failure, or requested file creation/write failure produces a nonzero exit status. Database degradation remains visible in the final summary even when monitoring continues.
+
+A failed stdout destination, including a closed pipe, requests graceful shutdown.
+Events already observed in the current poll finish their normal file logging and
+SQLite accounting before the writer drains and the session finalizes. The final
+summary includes `stdout_failed`, and an output failure returns a nonzero exit
+status. If stdout first fails while printing the final summary, an available file
+log receives a separate `stdout_error` record after its single summary. File logs
+are finalized first so stdout can still report a file error discovered while
+writing the summary.
 
 ### Provider Configuration (`rano.toml`)
 

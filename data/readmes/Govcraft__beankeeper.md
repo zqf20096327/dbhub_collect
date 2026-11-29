@@ -1,8 +1,32 @@
 # Beankeeper
 
-The accounting runtime for AI agents. Your assistant manages your books -- `bk` makes sure it can't mess them up.
+The accounting runtime for AI agents. `bk` enforces balanced posting, scoped
+permissions, and tamper-evident audit history while your assistant manages
+your books.
 
 A CLI backed by SQLCipher-encrypted SQLite, with an embeddable Rust library underneath.
+
+See [beankeeper.app/developers](https://beankeeper.app/developers/) for the
+product overview, source repositories, and verified release files.
+[Beankeeper Desktop](https://beankeeper.app/) adds a background service,
+optional local browser views, and AI extension packaging under a separate
+[source-available license](https://github.com/Govcraft/beankeeper-desktop/blob/main/LICENSE.md).
+The ledger, CLI, and MCP server in this repository remain MIT/Apache-2.0 open source;
+you can use them independently of Desktop.
+
+## Accounting workflows
+
+| Workflow | What to use |
+| --- | --- |
+| Customers, vendors, invoices and bills | Maintain counterparty records, issue documents, allocate payments and credits, and age open balances by due date. [Counterparties](docs/beankeeper/references/commands.md#customers-and-vendors) · [Invoices and bills](docs/beankeeper/references/commands.md#invoices-and-bills) |
+| Bank feeds and payments | Review staged Plaid transactions, collect invoices through Stripe, and reconcile approved vendor payments through Wise. [Bank feeds](docs/bank-feeds.md) · [Stripe collections](docs/payment-collection.md) · [Vendor disbursements](docs/disbursements.md) |
+| Cash reporting | Run cash-basis income statements and compare cash forecasts built from postings, open items, and schedules. [Cash basis and forecasts](docs/beankeeper/references/commands.md#cash-basis-and-cash-forecast) |
+| Operating records | Track project costs and billable time, reconcile employee expenses, depreciate fixed assets, and value FIFO stock. [Projects](docs/beankeeper/references/commands.md#project-accounting) · [Expense claims](docs/expense-claims.md) · [Fixed assets](docs/fixed-assets.md) · [Inventory](docs/inventory.md) |
+| Payroll and tax | Import reviewed aggregate payroll, reconcile UK VAT on GBP documents, and prepare a 2025 US contractor worksheet. [Payroll](docs/beankeeper/references/commands.md#import-finalized-payroll) · [UK VAT](docs/document-vat.md) · [Contractor worksheet](docs/contractor-tax.md) |
+
+The CLI and MCP tool catalog expose these workflows with their applicable
+grants. Provider credentials and private evidence files are configured on the
+host. See [what changed and how to upgrade](CHANGELOG.md).
 
 ## Why Beankeeper?
 
@@ -25,7 +49,11 @@ Balance and closed-period failures return `VALIDATION` (exit code 3).
 
 ### Retries are safe
 
-Agents retry. Import scripts fail mid-batch. `--reference` takes a non-empty string (a bank reference number, a statement row hash, whatever), trims surrounding whitespace, and stores it verbatim as a key unique per company. Subsequent posts with the same reference in that company are rejected with the existing transaction ID, or skipped with `--on-conflict skip`. Retrying a referenced post does not create duplicates.
+Agents retry. Import scripts fail mid-batch. `--reference` takes a non-empty string (a bank reference number, a stateme
+
+[...截断...]
+
+nt row hash, whatever), trims surrounding whitespace, and stores it verbatim as a key unique per company. Subsequent posts with the same reference in that company are rejected with the existing transaction ID, or skipped with `--on-conflict skip`. Retrying a referenced post does not create duplicates.
 
 ### The agent gets structured feedback, not text to parse
 
@@ -53,11 +81,7 @@ A successful `bk export --output-format json` writes a standalone `{"beankeeper_
 
 Database triggers reject changes to posted financial fields, entry details, and audit records, including deletion and replacement. Transaction metadata and entry clearance status remain mutable for correlation, reversals, and reconciliation. Supported mutations append an actor, timestamp, and before/after snapshots in the same atomic operation.
 
-Every new posting, including imports and reversals, stores `posted_by` and a `create` audit record containing its imm
-
-[...截断...]
-
-utable transaction and entry details. Set the actor label with `--actor NAME` or `BK_ACTOR` on the CLI or MCP server. Both use the verified agent URI as the actor when a token is present and no label is configured. `bk txn show` displays the poster; JSON transaction output includes `posted_by`. Legacy transactions have an unknown poster (`null` in JSON).
+Every new posting, including imports and reversals, stores `posted_by` and a `create` audit record containing its immutable transaction and entry details. Set the actor label with `--actor NAME` or `BK_ACTOR` on the CLI or MCP server. Both use the verified agent URI as the actor when a token is present and no label is configured. `bk txn show` displays the poster; JSON transaction output includes `posted_by`. Legacy transactions have an unknown poster (`null` in JSON).
 
 `bk verify` checks every company in one ledger snapshot. It reports currency-by-currency
 debit and credit totals, row counts, named checks, and the SHA-256 audit-chain head
@@ -75,40 +99,4 @@ These protections detect tampering against the stored chain; they are not signat
 an attestation. Supply it with `--agent-token` or `BK_AGENT_TOKEN` to record its
 verified `agent_uri` and `token_jti` on new postings and audit rows. `txn show`,
 `audit log --agent URI`, and JSON `meta.agent` expose attribution; `agent list`
-and `agent revoke URI_OR_JTI` manage issued tokens. Stdio MCP uses one process
-token; HTTP accepts a bearer token per request and always requires verification.
-Both recheck every call. Invalid, expired or revoked supplied tokens return
-`UNAUTHORIZED` (exit 6 for CLI, HTTP 401 at the HTTP boundary).
-
-With enforcement off, writes without a token can record an unverified client
-hint from known runtime environment markers. The hint records only allowlisted
-marker names and leaves the actor label independent. See it in `bk audit log`
-and MCP `audit_log`. Use `--quiet` to suppress the stderr notice on CLI
-commands or when launching a stdio MCP server.
-
-Enforcement defaults to off. CLI 0.24.0 adds `bk policy show` and
-`bk policy set --enforce on|off`. Bootstrap by issuing a token with
-`ledger/read,ledger/admin`, saving it, then enabling as a named actor. Once on,
-all reads and mutations require tokens. Missing credentials return `UNAUTHORIZED`
-(exit 6); insufficient grants return `FORBIDDEN` (exit 7). Policy changes require
-`ledger/admin` and append `policy_change` audit records.
-
-| Grant | Operations |
-| --- | --- |
-| `ledger/read` | Lists, shows, reports, export, verify, audit, agent list, policy show, loan schedule |
-| `ledger/post` | Posting/import/attachments/annotations, investment trades, security writes, loan pay, schedule writes, rule writes |
-| `ledger/propose` | Propose, list and withdraw owned pending requests |
-| `ledger/approve` | List all proposals, approve or reject |
-| `ledger/reverse` | Reverse postings and undo eligible audit receipts |
-| `ledger/reconcile` | txn clear/reconcile |
-| `ledger/budget` | budget set/delete |
-| `ledger/admin` | Company/account writes, key init, agent issue/revoke, agent limit set/clear, policy set, backup/restore |
-
-Grants are siblings: admin does not imply posting, and post does not imply
-reverse. Issue the union needed; bare `ledger` grants are rejected. Stdio MCP
-filters tools by startup grants; HTTP filters discovery per request. Both recheck
-every call, and `--read-only` remains a ceiling.
-Tokens are bearer credentials without proof of private-key possession or signed
-writes. Back up before schema v18 upgrades: existing hashes remain intact, but
-older binaries cannot append the new v3 audit format. `init --force` requires an
-admin to disable enforcement first. S
+and `agent revoke URI_OR_JTI` manage issued tokens. Stdio

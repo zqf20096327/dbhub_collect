@@ -4,13 +4,15 @@
 
 [![Deploy with Clawnify](https://app.clawnify.com/deploy-button.svg)](https://app.clawnify.com/deploy?repo=clawnify/OpenDesign)
 
-A design editor for creating professional social media graphics — LinkedIn posts, quote cards, announcements, and more. Part of the [OpenClaw](https://github.com/openclaw/openclaw) ecosystem. Zero cloud dependencies — runs locally with SQLite.
+A design editor for creating professional social media graphics — LinkedIn posts, quote cards, announcements, and more. Zero cloud dependencies — runs locally with SQLite.
+
+The app is open source. Deploy it to Clawnify to use it from ChatGPT, Claude, or other MCP-compatible AI chats through the Clawnify connector.
 
 Built with **Preact + Fabric.js + Tailwind CSS + Hono + SQLite**. Ships with a Figma-inspired dark editor UI, retina canvas rendering, and pre-built LinkedIn post templates.
 
 ## What Is It?
 
-OpenDesign is a production-ready graphic design editor designed for the OpenClaw community. Think of it as an open-source Canva alternative — a visual design tool you can self-host, customize, and embed in any SaaS product.
+OpenDesign is a production-ready graphic design editor. Think of it as an open-source Canva alternative — a visual design tool you can self-host, customize, and embed in any SaaS product.
 
 Unlike Canva or Adobe Express, this runs entirely on your own infrastructure. No subscriptions, no watermarks, no vendor lock-in. Create pixel-perfect social media graphics with professional typography and export at 2x resolution.
 
@@ -26,7 +28,7 @@ Unlike Canva or Adobe Express, this runs entirely on your own infrastructure. No
 - **Custom fonts** — click **Import font from computer…** in a text or brand-kit font selector to upload TTF, OTF, WOFF or WOFF2 files (up to 10 MB). Fonts are saved with the app, load before the canvas renders, and travel with exported brand kits.
 - **Text editing** — font family, size, weight, alignment, color, line height, letter spacing
 - **Shapes** — rectangles, circles, triangles, lines with fill, stroke, border radius
-- **Image uploads** — drag-and-drop or click to upload, place on canvas
+- **Image uploads** — drag or choose images to place them on the canvas. Reuse saved images from Uploads in any design.
 - **Brand kits** — save a palette, a heading/body font pair and your logos, then apply them to any design in one click. Brand swatches appear wherever you pick a color. Kits export and import as plain JSON, so a kit moves between installs or over to a client instead of being stranded in one account
 - **Backgrounds** — solid colors, gradients, uploaded images
 - **Canvas sizes** — LinkedIn Square (1080x1080), LinkedIn Carousel (1080x1350), LinkedIn Landscape (1200x627), LinkedIn Portrait (1200x1500), Instagram Story (1080x1920)
@@ -64,7 +66,7 @@ pnpm run dev
 
 Open `http://localhost:5173` in your browser. Designs and uploads persist in the local D1 and R2 simulators under `.wrangler/`.
 
-### Agent Mode (for OpenClaw / Claude Code)
+### Agent Mode (for coding assistants)
 
 Append `?agent=true` to the URL:
 
@@ -97,7 +99,7 @@ curl -X PUT http://localhost:3006/api/designs/1 \
   -d '{"canvas_json": "{...}"}'
 ```
 
-OpenClaw agents can also use the browser tool to visually interact with the editor — navigate, click templates, edit text, and export PNGs.
+AI assistants with browser access can also use it to visually interact with the editor — navigate, click templates, edit text, and export PNGs.
 
 ## Tech Stack
 
@@ -167,6 +169,7 @@ templates (id, name, category, canvas_json, width, height, thumbnail_url, sort_o
 | POST | `/api/designs/:id/fill` | Fill those fields with values |
 | GET | `/api/templates` | List all templates |
 | GET | `/api/templates/:id` | Get a template |
+| GET | `/api/uploads` | List saved images. Pass the returned cursor to load the next page. |
 | POST | `/api/uploads` | Upload an image file |
 | GET | `/api/uploads/:filename` | Serve an uploaded image or font |
 | GET | `/api/fonts` | List imported fonts |
@@ -260,7 +263,7 @@ Worth knowing:
 
 ## Community & Contributions
 
-This project is part of the [OpenClaw](https://github.com/openclaw/openclaw) ecosystem. Contributions are welcome — open an issue or submit a PR.
+Contributions are welcome — open an issue or submit a PR.
 
 ## License
 

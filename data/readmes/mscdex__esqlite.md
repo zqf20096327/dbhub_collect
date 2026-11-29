@@ -3,7 +3,7 @@ Description
 
 An SQLite (more accurately [SQLite3MultipleCiphers](https://utelle.github.io/SQLite3MultipleCiphers/)) binding for [node.js](https://nodejs.org) focused on simplicity and (async) performance.
 
-Current SQLite version: 3.51.1
+Current SQLite version: 3.54.1
 
 When dealing with encrypted sqlite databases, this binding only supports the
 ChaCha20-Poly1305 cipher to keep things simple, secure, and working well across
@@ -187,9 +187,7 @@ my Linux desktop:
 
 # Requirements
 
-* [node.js](http://nodejs.org/)
-  * Windows: node v12.x or newer
-  * All other platforms: Latest node v10.x or newer
+* [node.js](http://nodejs.org/) v16.20.2 or newer
 * An appropriate build environment -- see [node-gyp's documentation](https://github.com/nodejs/node-gyp/blob/main/README.md)
 
 

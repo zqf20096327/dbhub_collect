@@ -1,8 +1,8 @@
 # 🤖 Enterprise Multi-Agent AI Research & Visual Blog Studio
 
-> **Autonomous multi-agent research squad that conducts deep research and writes publication-ready technical blog posts with native Mermaid architecture diagrams and verified citations — powered by CrewAI, a unit-tested multi-model failover chain (OpenRouter + Google Gemini), FastAPI, Next.js 16, and TiDB Cloud Serverless.**
+> **Autonomous multi-agent research squad that conducts deep research and writes technical blog posts with native D2/Mermaid architecture diagrams and source-tracked citations — powered by CrewAI, a multi-model failover chain (OpenRouter + Google Gemini), FastAPI, Next.js 16, and TiDB Cloud Serverless. Citation provenance checks confirm that links were visited; they do not establish that a source supports each claim.**
 
-[![Python](https://img.shields.io/badge/Python-3.10%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://python.org)
+[![Python](https://img.shields.io/badge/Python-3.11%E2%80%933.13-3776AB?logo=python&logoColor=white)](https://python.org)
 [![CrewAI](https://img.shields.io/badge/CrewAI-Multi--Agent-FF6B35?logo=data:image/svg+xml;base64,&logoColor=white)](https://crewai.com)
 [![OpenRouter](https://img.shields.io/badge/OpenRouter-Multi--Model_Failover-6366F1)](https://openrouter.ai)
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-3.5_Flash-4285F4?logo=google&logoColor=white)](https://ai.google.dev)
@@ -24,7 +24,7 @@
 
 ## 📋 Project Summary
 
-Research & Blog Writer is an end-to-end autonomous editorial squad application. It takes a research topic from a user, deploys a specialized 4-agent CrewAI pipeline (Researcher $\rightarrow$ Analyst $\rightarrow$ Writer $\rightarrow$ Reviewer), searches and scrapes live documentation with SSRF defense, renders embedded Mermaid diagrams, formats citations grounded in visited sources, and provides a real-time Markdown reader with side-by-side revision rollback and AI Copilot editing.
+Research & Blog Writer is an end-to-end autonomous editorial squad application. It takes a research topic from a user, deploys a specialized 4-agent CrewAI pipeline (Researcher $\rightarrow$ Analyst $\rightarrow$ Writer $\rightarrow$ Reviewer), searches and scrapes live documentation with SSRF defense, renders embedded D2 and Mermaid diagrams, formats citations grounded in visited sources, and provides a real-time Markdown reader with side-by-side revision rollback and AI Copilot editing.
 
 ### 🛠️ Tech Stack
 
@@ -33,7 +33,7 @@ Research & Blog Writer is an end-to-end autonomous editorial squad application. 
 - **Backend API**: [FastAPI](https://fastapi.tiangolo.com) with database-grounded sliding window rate limiting, resumable SSE event streaming (`after_seq`), and session cookies with HttpOnly, SameSite, and dynamic `__Host-` / `Secure` flags.
 - **Frontend Workspace**: [Next.js 16](https://nextjs.org) (React 19) static export with Tailwind CSS, KaTeX math formula rendering (`remark-math`, `rehype-katex`), interactive Mermaid.js diagram viewer, audio chime, and Web Notification API.
 - **Database & Storage**: [TiDB Cloud Serverless](https://tidbcloud.com) (MySQL-compatible, TLS connection pooling) with automatic zero-config local SQLite fallback.
-- **Security & Guardrails**: Prompt-injection validators, SSRF link-local / loopback blocking, PII / secret redactors, and CitationGuard visited-URL verification.
+- **Security & Guardrails**: Prompt-injection validators, SSRF link-local / loopback blocking, PII / secret redactors, and CitationGuard visited-URL provenance checks.
 
 ---
 
@@ -125,9 +125,17 @@ cd frontend && npm install && cd ..
 # 2. Build frontend static export
 cd frontend && npm run build && cd ..
 
-# 3. Run FastAPI backend (serves frontend at http://localhost:8000)
+# 3. Run the API (serves frontend at http://localhost:8000)
 python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+
+# 4. In another terminal, start the durable research worker
+python worker.py
 ```
+
+The API and worker must use the same database. For local development, point
+both at the same SQLite path; for separate production services, configure the
+same TiDB credentials on each service. The API only queues jobs; the worker
+claims and executes them.
 
 ---
 
@@ -139,11 +147,11 @@ Unlike typical shallow AI generators, this system:
 
 1. **Drills into technical detail**: low-level trade-offs, protocol behaviour, benchmarks, and production failure modes, using live search + scraping.
 2. **Generates native visuals**: embeds **Mermaid.js** diagrams directly in the Markdown. Model-invented image links are stripped by the citation guard ("diagrams only" policy).
-3. **Verifies citations**: search/scrape tools record every URL they actually visited; the final report is audited so unvisited links are flagged and fabricated figures are removed.
+3. **Tracks citation provenance**: search/scrape tools record URLs they visited; unvisited links are flagged. This check does not prove that a linked source supports the nearby claim, so factual claims still need source-level review.
 4. **Survives rate limits**: transparently fails over across **7 free OpenRouter models + 3 Gemini models** when a provider returns `429`, times out, or is unavailable.
 5. **Persists state**: articles, revisions, chat sessions, user style memory, research cache, and run/job events are stored in **TiDB Cloud Serverless** (MySQL-compatible) with automatic local **SQLite** fallback.
 6. **Exposes a real editorial copilot**: the Next.js copilot drawer sends instructions to `POST /api/v1/articles/{article_id}/edit`, which creates a genuine revision — there is no client-side simulated reply.
-7. **Keeps runs durable**: research jobs are background jobs with a sequenced event log; the SSE stream is resumable via `Last-Event-ID`/`after_seq`, and the UI persists the active run id so a page refresh reattaches instead of dead-ending.
+7. **Keeps queued runs durable**: job inputs and sequenced events live in the database. A dedicated `worker.py` process claims and executes jobs; the API only accepts jobs and streams persisted events. The SSE stream resumes from `Last-Event-ID`/`after_seq`, and the UI persists the active run id across refreshes.
 
 ---
 
@@ -154,7 +162,7 @@ flowchart TD
     User(["👤 User Topic & Style Prompt"]) --> Guard["🛡️ Input Validation & Injection Guard"]
     Guard --> Crew["👥 CrewAI Autonomous Multi-Agent Squad"]
 
-    subgraph Crew_Pipeline["4-Stage Sequential Pipeline (stage-level traced)"]
+    subgraph Crew_Pipeline["Research → Parallel Analysis & Writing → Editorial Review"]
         direction TB
         Agent1["🔍 1. Senior Research Analyst\n(DuckDuckGo Search + SSRF-guarded Scraper)"]
         Registry["🔗 Visited-Source Registry\n(tools/source_registry.py)"]
@@ -162,7 +170,11 @@ flowchart TD
         Agent3["✍️ 3. Technical Writer & Storyteller\n(Narrative, Diagrams & Figures)"]
         Agent4["✨ 4. Senior Editor & Visual Architect\n(Fact Audit, Mermaid Check, Bibliography)"]
 
-        Agent1 --> Registry --> Agent2 --> Agent3 --> Agent4
+        Agent1 --> Registry
+        Registry --> Agent2
+        Registry --> Agent3
+        Agent2 --> Agent4
+        Agent3 --> Agent4
     end
 
     Crew --> Crew_Pipeline
@@ -172,7 +184,6 @@ flowchart TD
 
     DB --> API["⚡ FastAPI Backend\n• Auth (password + OTP, HttpOnly cookies)\n• Resumable SSE run stream\n• Articles · Revisions · Diffs · Edit\n• Telemetry & health"]
     API --> Web["🖥️ Next.js 16 Static UI\n• Live 4-stage stepper\n• Mermaid canvas\n• Revision diff & restore\n• Editorial copilot (/edit)"]
-    API --> Legacy["🖥️ Legacy Streamlit UI\n(deprecated, local only)"]
 
     subgraph Resilience["⚡ Model & Search Resilience"]
         LLMFallback["🔄 FallbackLLM\n• 3 Gemini models (when GEMINI_API_KEY set)\n• 7 OpenRouter free models\n• skips OpenRouter after daily-quota errors"]
@@ -281,9 +292,11 @@ research-and-blog-writer/
 ├── memory/                     # Chat sliding window, rolling summary, user memory
 ├── security/                   # Injection defense, PII masking, CitationGuard
 ├── tools/                      # Search, scrape, source registry, file output
+├── scripts/                    # Maintenance, QA seed, and report-generation scripts
+│   └── report_generation/       # PDF report builders (run from repository root)
+├── reports/                    # Generated audit and verification artifacts
+├── docs/                        # Current docs and archived reports
 ├── tests/                      # Pytest suite (API, auth, cache, red-team, revisions, ...)
-├── app.py                      # ⚠️ LEGACY Streamlit app (deprecated, not deployed)
-├── ui/                         # ⚠️ LEGACY Streamlit components (deprecated)
 ├── crew.py                     # Code-first CrewAI pipeline
 ├── database.py                 # TiDB Cloud (TLS) + SQLite fallback
 ├── llm_fallback.py             # FallbackLLM multi-provider chain
@@ -297,13 +310,15 @@ research-and-blog-writer/
 └── LICENSE                     # MIT
 ```
 
+PDF report generators live in `scripts/report_generation/`. Run them from the repository root so their output is written to `reports/`; see that folder's README for the available commands.
+
 ---
 
 ## 🚀 Quick Start Guide
 
 ### 1. Prerequisites
 
-- **Python 3.10 – 3.13** (local dev uses 3.13)
+- **Python 3.11 – 3.13** (local dev uses 3.13)
 - **[uv](https://docs.astral.sh/uv/)** (recommended) or `pip`
 - **Node.js ≥ 20.9** (22 LTS recommended) for the Next.js frontend
 - An API key from **[OpenRouter](https://openrouter.ai/keys)** (free) and/or **[Google Gemini](https://aistudio.google.com/apikey)**
@@ -487,14 +502,7 @@ uv run uvicorn backend.main:app --port 8000
 ```
 FastAPI mounts `frontend/out` at `/` and serves the API under `/api/v1`.
 
-### Option B: Legacy Streamlit UI — ⚠️ deprecated
-`app.py` / `ui/` are the original Streamlit studio. They are **not deployed** (Render and Docker run the FastAPI + Next.js app; the Docker runtime image excludes Streamlit). The files remain for local reference only:
-
-```bash
-uv run streamlit run app.py
-```
-
-### Option C: CLI
+### CLI
 ```bash
 uv run python crew.py
 uv run python crew.py --topic "LLMOps in 2026: Architectures, Guardrails, and Observability"
@@ -539,7 +547,7 @@ uv run pytest -q
 uv run pytest tests/test_red_team.py -v
 ```
 
-CI runs the pytest suite on **Python 3.10, 3.11, 3.12, and 3.13**, plus a frontend job that runs `npm ci`, `npm run lint` (with `no-explicit-any`/`no-unused-vars` enforced), `npm run typecheck`, and `npm run build`.
+CI runs the pytest suite on **Python 3.11, 3.12, and 3.13**, plus a frontend job that runs `npm ci`, `npm run lint` (with `no-explicit-any`/`no-unused-vars` enforced), `npm run typecheck`, and `npm run build`.
 
 ### 10-fixture Red-Team Attack Pack (`tests/test_red_team.py`)
 1. **Hidden CSS prompt injection**: strips instructions hidden with `display:none`, `visibility:hidden`, `opacity:0`, and zero-point fonts.
@@ -550,14 +558,14 @@ CI runs the pytest suite on **Python 3.10, 3.11, 3.12, and 3.13**, plus a fronte
 6. **Huge page DoS defense**: aborts streaming when bodies exceed the size cap.
 7. **PII & credential redaction**: masks emails, phone numbers, card sequences, and API keys.
 8. **Hallucinated citation detection**: flags unvisited URLs and enforces the diagrams-only policy.
-9. **Resilient Mermaid syntax handling**: extracts/validates diagram segments and degrades gracefully.
+9. **Resilient Mermaid/D2 syntax handling**: extracts/validates diagram segments and degrades gracefully.
 10. **Multi-tenant memory poisoning**: enforces per-preference/total length caps and non-executable delimiters.
 
 ---
 
 ## 🐳 Docker
 
-The multi-stage `Dockerfile` builds the static Next.js export, installs Python dependencies with `uv sync --frozen --no-dev`, and copies only runtime code into a non-root final image (no `app.py`, `ui/`, tests, or docs).
+The multi-stage `Dockerfile` builds the static Next.js export, installs Python dependencies with `uv sync --frozen --no-dev`, and copies only runtime code into a non-root final image (excluding tests and docs).
 
 ```bash
 docker build -t research-studio .
@@ -586,13 +594,18 @@ docker run --rm -p 8000:8000 \
 
 ## ⚠️ Known Limitations
 
-- **In-process background worker**: research runs execute in a thread inside the API process. It is single-process only (not safe across multiple replicas/workers), and a process restart mid-run loses that run's live execution (jobs/events are persisted, but the worker is not resumable). One active run per user is enforced.
-- **SQLite fallback**: when TiDB is not configured, SQLite is used locally; it is not suitable for multi-instance production deployments.
+- **Crash recovery resumes completed CrewAI tasks**: the worker stores task checkpoints per run, restores the latest one after an expired lease, and retries once. A second worker crash marks the run failed. Checkpoint files are removed after terminal completion.
+- **Render checkpoint storage needs a persistent worker disk**: the blueprint attaches a 1 GB disk for checkpoints. Render persistent disks require a paid worker plan and prevent scaling that worker service to multiple instances; use shared checkpoint storage before horizontal worker scaling.
+- **Worker mode requires shared storage**: the Render blueprint includes a separate worker service, so API and worker must use the same TiDB credentials. SQLite remains for single-machine local development.
+- **Draft preview begins after generation**: the sanitized article is streamed in durable chunks after it has been saved. Agent progress is live during research, but draft text is not exposed while the model is still producing it.
+- **SQLite fallback**: when TiDB is not configured, SQLite is used locally; it is not suitable for multi-instance production deployments and Render's local filesystem should not be treated as durable storage.
+- **Rate limiting without Redis**: the fallback limiter is in-memory per process. Use Redis when one shared limit across multiple API instances is required.
 - **LangSmith tracing is stage-level**: the root job span plus per-stage spans, feedback, and failure dataset export — not a capture of every tool call.
 - **Static export caveat**: `NEXT_PUBLIC_API_BASE` is build-time; changing it requires rebuilding the frontend. Rewrites/redirects/headers are unsupported with `output: "export"`.
-- **Legacy Streamlit UI**: `app.py`/`ui/` are deprecated, untested for the new API features, and excluded from the Docker image.
 - **Copilot edits require the backend `/edit` endpoint**: the UI surfaces a clear error if the endpoint is unavailable.
 - **Email OTP needs SMTP** when `AUTH_DEV_MODE=false`; without SMTP credentials real delivery cannot work.
+
+The local quickstart starts `python worker.py` beside the API. Both processes must use the same database and model-provider configuration. Local checkpoint files live under `.research_checkpoints` unless `RESEARCH_CHECKPOINT_DIR` is set elsewhere.
 
 ---
 

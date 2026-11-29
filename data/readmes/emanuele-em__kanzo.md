@@ -81,6 +81,7 @@ The board opens at http://localhost:4242. That's all the setup there is: the fir
 - **Select tasks:** `⌘`-click them, or drag on empty board space, then move, tag or delete them together. Drag one and the rest follow.
 - **List view:** the list icon shows the same tasks as rows to sort and group.
 - **Human tasks:** mark a task Human and agents leave it to you. The person icon shows only those.
+- **Priority:** give a task P0, the highest, to P3. Agents take higher ones first, and a task without one counts as P2, so a board without priorities works as before. The list sorts and groups by it. Agents set it with `priority`. Turn Priority off in Settings and agents go by the column again.
 - **Images:** paste or drop one into a task or a comment.
 - **Move to another project:** pick it in a task's panel. Its number stays, so `api#12` becomes `web#12`. Agents move it with `project`.
 - **Links:** give a task a URL, like its pull request, and open it from its card. Agents set it with `url`.
@@ -104,7 +105,7 @@ Other MCP clients: run `kanzo mcp` (apps like Raycast need the full path, from `
 
 Then ask: *"take the next task from kanzo and do it."* The agent:
 
-- finds the project from the git remote of its repo; link more repos from the project's ⋯ menu;
+- finds the project from the git remote of its repo, on GitHub, GitLab or another host; link more repos from the project's ⋯ menu;
 - moves the card to `doing` and comments as it works;
 - on `review`, comments how to resume its session.
 
@@ -112,6 +113,24 @@ Then ask: *"take the next task from kanzo and do it."* The agent:
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/task-dark.jpg">
   <img alt="A task open on the board, with Claude Code's comments, one saying how to resume its session, and a reply" src="docs/img/task-light.jpg">
 </picture>
+
+## Hand a task off
+
+> [!TIP]
+> **Just ask your agent:** *"when you stop, move kanzo#12 to review for me, with a handoff comment."*
+
+One `update_task` call moves a task and saves its `comment`, signed with the agent's client name. Both are saved, or neither: an empty comment, one over 16 KiB or any refused change saves nothing.
+
+- **To you:** `status: "review"` with `escalated: true`. The card says **Escalated** until the task next moves, so dragging it back to `todo` gives it to agents again. With Notifications on in Settings, the board tells you.
+- **To another agent:** `status: "todo"` with the comment, which the next agent reads with `get_task`.
+- **What to write:** what happened, not secrets or the whole conversation:
+
+  ```text
+  Completed: what is done
+  Remaining: what is left
+  Verified: what was checked, and how
+  Next step: what to do first
+  ```
 
 ## Park ideas in a backlog
 
@@ -175,9 +194,11 @@ The board's filter (`f`), search (`/`) and the `filter` of `list_tasks` and `nex
 | `title:`, `description:`, `url:`, `comment:` | text in that field | `title:login`, `comment:"on hold"` |
 | `id:`, `comments:`, `images:` | a number, or a range | `id:12`, `comments:>2`, `images:1..3` |
 | `created:`, `updated:` | a date, or a range | `created:2026-11-05`, `updated:<2026-01-31` |
+| `priority:` | a priority, or a range | `priority:P0`, `priority:<=P1` |
 | `is:human` | tasks for you, not agents | `-is:human` |
 | `is:waiting` | tasks waiting on unfinished ones | `-is:waiting` |
-| `has:`, `no:` | `description`, `tags`, `url`, `comments` or `images` | `has:url`, `no:tags` |
+| `is:escalated` | tasks an agent handed to you | `is:escalated` |
+| `has:`, `no:` | `description`, `priority`, `tags`, `url`, `comments` or `images` | `has:url`, `no:tags` |
 
 Anything else is plain text. Use quotes for a phrase, `"on hold"`, or to look for text that reads like a qualifier, `"tag:bug"`. Agents can't filter through a property you've hidden in Settings.
 
@@ -290,6 +311,7 @@ Settings on the board:
 - **Task properties:** turn one off, like tags or comments, to hide it there and leave it out of what agents get. Nothing is deleted.
 - **Language:** English or Chinese, under Board.
 - **Theme:** system, light or dark, under Board.
+- **Notifications:** turn them on under Board, and when an agent escalates a task, this computer tells you, even with no board page open, while Kanzo runs. Clicking the notification opens the task in the installed app, or in a board tab. On a computer that joined a shared board, it's that board's escalations. The board offers them the first time it opens and after each update, until you turn them on or off. They need a browser with Web Push (Chrome, Edge, Firefox, Safari 16 or later), running and online, and the board at localhost or over https. Kanzo sends the browser's push service an empty push, and the browser asks Kanzo what to show, so no task goes through it.
 - **What's new:** this version's notes, under About.
 
 ## Small and fast

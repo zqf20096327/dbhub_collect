@@ -27,7 +27,8 @@ Built for [htmx 4](https://four.htmx.org) and its `hx-sse` extension, but any SS
 ## Requirements
 
 - Python 3.12 or newer, Django 5.2 or newer
-- PostgreSQL and psycopg 3.3.9 or newer
+- PostgreSQL 15 to 19 and psycopg 3.3.9 or newer.
+  Django 6.1 needs PostgreSQL 15, and PostgreSQL 14 reached its end of life in November 2026.
 - Middleware that sets `request.user`, such as `AuthenticationMiddleware`; the check `pg_sse.W001` warns without it.
   A session is optional: without one, `close_streams(session=...)` reaches no stream.
 - An ASGI server such as granian, uvicorn or daphne. `runserver` speaks WSGI and cannot stream an
@@ -59,8 +60,9 @@ Run `manage.py migrate` to create the event table.
 ## Usage
 
 Send HTML to a topic. The event goes out when the current transaction commits; a rollback sends
-nothing. A topic has at most 200 characters and an event name at most 100; `broadcast()` raises
-`ValueError` for longer ones.
+nothing. The data goes out unchanged, so escape user input, as templates do by default. A topic
+has at most 200 characters and an event name at most 100; `broadcast()` raises `ValueError` for
+longer ones.
 
 ```python
 from django_pg_sse import broadcast
@@ -273,7 +275,9 @@ Behind a PgBouncer in transaction mode, which pools `default` itself, silence `p
 - A query on a connection that a database restart ended runs once more on a new connection.
 - The view opts out of `ATOMIC_REQUESTS`, which Django does not allow for async views.
 - `close_streams()` stores an event on a close topic of the user or the session.
-  Only a process with a stream of that owner acts on it, and it needs no query.
+  Only a process with a stream of that owner acts on it.
+- Each listener checks every `NOTIFY` against the table, so only stored events count.
+  Each worker runs one query per batch of `NOTIFY`s, also for topics no stream of it reads.
 - A close topic holds a SHA-256 digest of the user's primary key or the session key.
 
 ## Compared to django-eventstream
@@ -301,6 +305,17 @@ Without such a proxy, both packages hold each open stream in an ASGI worker.
 
 django-pg-sse serialises `broadcast()` through an advisory lock, so the events per second have a
 lower ceiling than with Redis.
+
+## Compatibility
+
+The public API is every name in the
+[API reference](https://django-pg-sse.readthedocs.io/en/latest/api.html), the `PG_SSE` settings,
+the stream URL and the events a stream sends.
+Before 1.0, a minor release may break it, but never without notice.
+The minor release before announces each breaking change in the changelog.
+Where the code can detect the old use, that release also emits a `DeprecationWarning`.
+A patch release breaks nothing.
+Dropping a Python, Django or PostgreSQL version after its upstream end of life is not a breaking change.
 
 ## License
 

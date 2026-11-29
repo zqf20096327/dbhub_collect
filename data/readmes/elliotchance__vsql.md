@@ -9,7 +9,7 @@
 database lives in a single file (or in memory), with real transactions, strict
 types and standard SQL. Embed it in your program from [V](https://vsql.readthedocs.io/en/latest/language-v.html),
 [C](https://vsql.readthedocs.io/en/latest/language-c.html), [Go](https://github.com/elliotchance/vsql-go), [Python](https://github.com/elliotchance/vsql-python),
-[Java](https://github.com/elliotchance/vsql-java), [Rust](https://github.com/elliotchance/vsql-rust) or [Node.js](https://github.com/elliotchance/vsql-node),
+[Java](https://github.com/elliotchance/vsql-java), [Rust](https://github.com/elliotchance/vsql-rust), [Node.js](https://github.com/elliotchance/vsql-node) or [Swift](https://github.com/elliotchance/vsql-swift),
 connect to it with any [PostgreSQL client](https://vsql.readthedocs.io/en/latest/server.html), or browse it in
 your browser. It's a single binary written in pure V, with nothing else to install.
 
@@ -157,7 +157,7 @@ vsql app shop.vsql
 Then open http://127.0.0.1:3211. You can open several files at once, and each
 query tab remembers its own file and schema. The colors follow the light or dark
 setting of your system. See the
-[CLI docs](https://vsql.readthedocs.io/en/latest/cli.html#app) for its options.
+[app docs](https://vsql.readthedocs.io/en/latest/app.html) for its options.
 
 <table>
   <tr>
@@ -207,6 +207,8 @@ includes the whole database, so there's nothing else to install:
 | Java | [elliotchance/vsql-java](https://github.com/elliotchance/vsql-java) | JDBC driver |
 | Rust | [elliotchance/vsql-rust](https://github.com/elliotchance/vsql-rust) | An API like rusqlite |
 | Node.js | [elliotchance/vsql-node](https://github.com/elliotchance/vsql-node) | An API like better-sqlite3 |
+| Swift | [elliotchance/vsql-swift](https://github.com/elliotchance/vsql-swift) | A Swift package, with Codable rows |
+| Zig | [libvsql](https://vsql.readthedocs.io/en/latest/language-zig.html) | The SQL/CLI, from `libvsql.h` with `zig translate-c` |
 
 Any other language that can connect to PostgreSQL can use
 [`vsql server`](https://vsql.readthedocs.io/en/latest/server.html) instead.
@@ -266,7 +268,7 @@ The full documentation is at [vsql.readthedocs.io](https://vsql.readthedocs.io/)
 - [Installing & updating](https://vsql.readthedocs.io/en/latest/install.html)
 - [CLI](https://vsql.readthedocs.io/en/latest/cli.html) and
   [server](https://vsql.readthedocs.io/en/latest/server.html)
-- [SQL reference](https://vsql.readthedocs.io/en/latest/sql-reference.html),
+- [SQL statements](https://vsql.readthedocs.io/en/latest/sql-reference.html),
   [functions](https://vsql.readthedocs.io/en/latest/functions.html) and
   [SQLSTATE errors](https://vsql.readthedocs.io/en/latest/sqlstate.html)
 - [Transactions](https://vsql.readthedocs.io/en/latest/transactions.html) and

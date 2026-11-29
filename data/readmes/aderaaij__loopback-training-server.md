@@ -35,10 +35,10 @@ Built with FastAPI, PostgreSQL, SQLAlchemy, and React. Includes a built-in MCP (
 - **Health metrics** — Bulk upsert daily HealthKit metrics (sleep, HR, HRV, weight, VO2Max, steps, body composition) with date-based upsert
 - **Nutrition** — Daily dietary totals from HealthKit (energy, macros, fiber, sodium, water, caffeine + open-ended micronutrients), and a summary endpoint that aligns intake with body weight and training load per week or month, including protein g/kg — so diet can be read against performance in one query. Only energy and the macros are true daily totals; the rest are lower bounds, because food databases record them on a fraction of entries — the MCP tells the coach so it can't read a sparse sum as a deficiency
 - **Plan-workout linking** — Link queued workouts to plans (`plan_id`) and recorded workouts to their planned counterpart (`plan_workout_id`) for planned-vs-actual analysis
-- **Multi-user** — Username/password accounts with per-device API tokens (`POST /api/auth/login`); all data is scoped per user
+- **Multi-user** — Username/password accounts with per-device API tokens (`POST /api/auth/login`); all data is scoped per user. The phone app connects by scanning a QR code in the dashboard, with nothing to type
 - **Web dashboard** — Authenticated React SPA served same-origin by the API: overview, calendar, workouts, plans, health charts, and queue for athletes; user management and system monitoring for admins
 - **Admin & monitoring** — Per-user token inspection/revoke (cut off one stolen device), sync-freshness per athlete, an auth audit trail (logins, password/token/user changes), and a system screen reporting DB size and backup freshness
-- **MCP server** — Built in at `/mcp`: let AI assistants query your training data, create workouts and plans, and correlate health metrics via natural language
+- **MCP server** — Built in at `/mcp`: let AI assistants query your training data, create workouts and plans, and correlate health metrics via natural language. Claude and ChatGPT connect by signing in with OAuth (paste the address once and approve in the dashboard; for Claude that covers the web, the phone and the desktop app); other tools, and Claude Desktop on a server that is not reachable from the internet, use a token
 
 ## Quick Start
 
@@ -76,8 +76,8 @@ One instance serves a household: a handful of accounts, all data scoped per user
 
 1. As `admin`, open **Users** and create an account for each athlete (role `user`).
 2. Each athlete signs into the **dashboard** with their username + password.
-3. In the **[iOS app](https://github.com/aderaaij/loopback-training-app)** ([TestFlight beta](https://testflight.apple.com/join/fV73tucs)), each athlete enters the server URL plus their username + password; the app logs in and stores a per-device token.
-4. Optional AI-coach access: each athlete mints a token in the dashboard (**Settings → New token**) and points their MCP client at `/mcp` on the same address (see [MCP Server](#mcp-server)).
+3. Each athlete connects the **[iOS app](https://github.com/aderaaij/loopback-training-app)** ([TestFlight beta](https://testflight.apple.com/join/fV73tucs)). The quick way is a QR code: in the dashboard, open **Settings → Phone app → Show QR code**, then tap **Scan QR Code** on the app's sign-in screen and point it at the screen. Nothing is typed: the app shows the account and the server it is about to connect to, and on your say-so gets a token of its own. The code works once and for five minutes, and the address in it is the one the dashboard is open at, so open the dashboard at an address the phone can reach too (not `localhost`), or correct the address shown under the code. Typing the server URL, username and password into the app works as before.
+4. Optional AI-coach access: each athlete connects their own assistant from the dashboard (**Settings → AI coach → Connect**; see [MCP Server](#mcp-server)).
 
 Passwords, per-device tokens (revoke one stolen device without touching the rest), and deactivation are all managed in the dashboard. The same operations exist as a CLI fallback:
 
@@ -121,9 +121,34 @@ Then `docker compose up -d`. This adds a [Caddy](https://caddyserver.com) contai
 
 `COMPOSE_FILE` replaces Compose's automatic file discovery: if you keep a `docker-compose.override.yml`, add it to the list (`docker-compose.yml:docker-compose.override.yml:deploy/https/caddy.yml`). On Windows the separator is `;`.
 
+### Tailscale (a home server: no domain, no open ports)
+
+[Tailscale](https://tailscale.com) puts the server on a private network of your own devices (a "tailnet"). The add-on below gives the server a Tailscale device of its own, with HTTPS and a name, and nothing to configure on your router. Add one line to `.env`:
+
+```ini
+COMPOSE_FILE=docker-compose.yml:deploy/tailscale/tailscale.yml
+```
+
+Then `docker compose up -d`, and `docker compose logs tailscale`: the log shows a link that adds the server to your tailnet. Open it and approve; there is no hurry, the link waits until you use it. (To skip the link, put an [auth key](https://tailscale.com/kb/1085/auth-keys) in `.env` as `TS_AUTHKEY`.) The device is called `loopback`; set `TS_HOSTNAME` for another name.
+
+The server then has two entrances, both at `loopback.<your-tailnet>.ts.net`:
+
+| Address | Who can reach it | What is there |
+|---|---|---|
+| `https://loopback.<your-tailnet>.ts.net:8443` | Devices on your tailnet | Everything: dashboard, API (the phone app), coach |
+| `https://loopback.<your-tailnet>.ts.net/mcp` | The internet | The coach alone, for assistants that connect from the cloud ([claude.ai](#signing-in-from-an-assistant)) |
+
+Install Tailscale on each phone and point the app at the first address.
+
+Only the coach is public, and it answers nothing without a token. What reaches the server from the internet is listed in [`deploy/tailscale/serve.json`](deploy/tailscale/serve.json): `/mcp`, `/oauth/token` and two small documents that tell an assistant where to sign in. Tailscale answers every other path itself with a 404, so the dashboard, the API and every page that takes a password stay on your tailnet. Signing in to approve an assistant happens on the first address, in your own browser.
+
+Two settings in your tailnet make this work, both in the Tailscale admin console and both one-time: [HTTPS certificates](https://tailscale.com/kb/1153/enabling-https) (with MagicDNS), and [Funnel](https://tailscale.com/kb/1223/funnel) allowed for the device, which is what makes the second address public. Without Funnel the first address works all the same and only assistants in the cloud cannot connect.
+
+The add-on also closes plain-HTTP port 8001 to everything but the host itself, and makes the server see each client's real address. If your phones were using `http://<machine-name>:8001`, move them to the first address above. `COMPOSE_FILE` replaces Compose's automatic file discovery: if you keep a `docker-compose.override.yml`, add it to the list.
+
 ### Other ways
 
-- **Tailscale:** install Tailscale on the server and each phone; clients use `http://<machine-name>:8001` inside the tailnet and nothing is exposed to the internet. If the app must also work for people outside your tailnet, [Tailscale Funnel](https://tailscale.com/kb/1223/funnel) can publish the port (e.g. `tailscale funnel --bg --https 8443 8001`). Needs no domain and no open port, so it suits a home server.
+- **Tailscale on the host, without the add-on:** install Tailscale on the server and each phone; clients use `http://<machine-name>:8001` inside the tailnet and nothing is exposed to the internet. `tailscale serve --bg --https 8443 8001` adds HTTPS. An assistant in the cloud cannot connect to such a server; that is what the add-on above is for.
 - **Cloudflare Tunnel:** also works from behind a home router, with a domain on Cloudflare. Be aware that Cloudflare terminates the TLS connection, so it can read the health data passing through; with Caddy or Tailscale it is only ever decrypted on your own machine. [`deploy/demo/docker-compose.public.yml`](deploy/demo/docker-compose.public.yml) shows the pattern.
 - **Your own reverse proxy:** put nginx / Traefik / Caddy with a real certificate in front and forward to `127.0.0.1:8001`. Set `FORWARDED_ALLOW_IPS` in `.env` to the address the proxy connects from, or every client shares one rate limit (see [Configuration](#configuration)).
 - **LAN only:** fine for trying it out, but a phone that leaves the house stops syncing.
@@ -171,6 +196,8 @@ docker compose pull && docker compose up -d
 
 Database migrations run automatically on startup, and an upgrade with pending migrations dumps the database first (see [Backups](#backups)). The running version is reported by `GET /api/health` and on the admin **System** screen. Versioning is semantic, with the usual 0.x caveat: **breaking changes bump the minor version** until 1.0, so `0.1 → 0.2` deserves a changelog read while `0.1.x → 0.1.y` is always safe.
 
+Going back is not the same as upgrading in reverse. After a release that changed the database, an older version refuses to start on it (the log says it cannot locate a revision), so setting `IMAGE_TAG` back is not enough: restore the backup from before the upgrade as well.
+
 ## Configuration
 
 Everything is configured through environment variables in the root `.env` (read by Docker Compose):
@@ -182,6 +209,11 @@ Everything is configured through environment variables in the root `.env` (read 
 | `POSTGRES_PASSWORD` / `POSTGRES_USER` / `POSTGRES_DB` | `training-api` | Database credentials (not published outside the compose network; also fed to the app as `DATABASE_URL`) |
 | `API_PORT` | `8001` | Host port for the API + dashboard |
 | `MCP_ENABLED` | `true` | Serve the coach MCP at `/mcp` on the same port (see [MCP Server](#mcp-server)). `false` removes the endpoint |
+| `PUBLIC_URL` | *(unset)* | The server's address as an assistant reaches it, e.g. `https://loopback.example.com`. Only needed behind a proxy that does not pass the original `Host` header on: the server otherwise reads its address from each request (see [Signing in from an assistant](#signing-in-from-an-assistant)) |
+| `OAUTH_AUTHORIZATION_ORIGIN` | *(unset)* | Where the page that asks you to sign in and approve an assistant lives, when that is not the address the assistant connects to: a coach endpoint that is public next to a dashboard that is not |
+| `OAUTH_AUTHORIZATION_PORT` | *(unset)* | The same, when the two differ only in the port: the coach on the standard port and the dashboard on this one. `deploy/tailscale/tailscale.yml` sets it to 8443 for you |
+| `TS_HOSTNAME` | `loopback` | Name of the server's device on your tailnet, used with `deploy/tailscale/tailscale.yml` (see [Exposing the server](#exposing-the-server)) |
+| `TS_AUTHKEY` | *(unset)* | A Tailscale auth key, to add that device to your tailnet without opening the link from its log |
 | `FORWARDED_ALLOW_IPS` | *(unset)* | Behind a reverse proxy: the address(es) or CIDR the proxy connects from, whose `X-Forwarded-For` the server trusts for the client address (login rate limit, audit trail). Unset, only loopback is trusted and every proxied client looks like the proxy. `deploy/https/caddy.yml` sets this for you. Never use `*` while port 8001 is reachable by anything but the proxy |
 | `DOMAIN` | *(unset)* | Hostname for built-in HTTPS, used with `deploy/https/caddy.yml` (see [Exposing the server](#exposing-the-server)) |
 | `BACKUP_HOST_DIR` | `./backups` | Host directory the server writes its `pg_dump` backups to (and reports freshness from) |
@@ -214,7 +246,7 @@ npm run build      # production build (also run inside the Docker build)
 
 ## API
 
-All endpoints except `/api/health` and `/api/auth/login` require a `Bearer` token in the `Authorization` header. Tokens are issued per device by `POST /api/auth/login` (username + password, rate-limited 5/min/IP); `/api/admin/*` additionally requires the `admin` role.
+All `/api` endpoints except `/api/health`, `/api/auth/login` and `/api/auth/pairing/redeem` require a `Bearer` token in the `Authorization` header. Tokens are issued per device by `POST /api/auth/login` (username + password, rate-limited 5/min/IP), or by trading in the code from the dashboard's QR code; `/api/admin/*` additionally requires the `admin` role. A token is either *full* (everything its owner can do) or a *coach token*, which gets a 403 on every endpoint the coach's tools do not call ([what that covers](#what-an-assistant-can-do-with-its-token)).
 
 > **Wire casing:** JSON casing varies by resource — auth, admin, feedback, and calendar are camelCase; workouts, queue, plans, and health metrics are snake_case.
 
@@ -225,10 +257,26 @@ All endpoints except `/api/health` and `/api/auth/login` require a `Bearer` toke
 | `GET` | `/api/auth/setup` | Whether first-run setup is open (`{"required": bool}`; unauthenticated) |
 | `POST` | `/api/auth/setup` | Create the first admin account (returns a signed-in session; 409 once an admin exists) |
 | `POST` | `/api/auth/login` | Log in, mint a per-device token (bad credentials → 401) |
-| `GET` | `/api/auth/me` | Current user + their tokens |
+| `GET` | `/api/auth/me` | Current user + their tokens (each with its `scope`: `full` or `coach`) |
 | `POST` | `/api/auth/password` | Change own password (revokes every *other* token) |
-| `POST` | `/api/auth/tokens` | Mint a named token (shown once; optional `expiresAt`) |
+| `POST` | `/api/auth/tokens` | Mint a named token (shown once; optional `expiresAt`; `"scope": "coach"` makes a coach token, the default is `full`) |
 | `DELETE` | `/api/auth/tokens/{id}` | Revoke one of your own tokens |
+| `POST` | `/api/auth/pairing` | Make a code for connecting the phone app: `{id, code, expiresAt, expiresIn}`. Good once, for five minutes; replaces your earlier code. The dashboard shows it as a QR code holding `https://loopback.ardenlab.dev/connect/#server=<address>&user=<username>&code=<code>`, a link iOS opens in the app (403 for an admin account or a coach token) |
+| `GET` | `/api/auth/pairing/{id}` | What became of your code: `status` is `waiting`, `connected` (with the phone's `deviceName`) or `expired` |
+| `POST` | `/api/auth/pairing/redeem` | Trade a code for a full per-device token (`{code, deviceName}`; unauthenticated, 10/min/IP; answers like a login; 401 for a code that is used, expired, unknown or not shaped like one) |
+| `GET` | `/api/coach/claude-desktop.mcpb` | The Claude Desktop extension for the coach, as a file (optional `serverUrl` fills in the server address; never contains a token) |
+
+Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-from-an-assistant)). The first four take no token; the last three are the dashboard's approval page acting as the signed-in athlete.
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET` | `/.well-known/oauth-protected-resource` | Which server issues tokens for `/mcp` (also at `…/oauth-protected-resource/mcp`) |
+| `GET` | `/.well-known/oauth-authorization-server` | Where to send the athlete and where to trade the code |
+| `GET` | `/oauth/authorize` | Checks an assistant's request and passes the browser on to the approval page |
+| `POST` | `/oauth/token` | Trades the one-time code for a token (a coach token; no refresh tokens) |
+| `GET` | `/api/oauth/requests/{id}` | The request waiting for an answer (404 once answered or after 10 minutes) |
+| `POST` | `/api/oauth/requests/{id}/approve` | Approve as yourself; returns where to send the browser (403 for an admin account) |
+| `POST` | `/api/oauth/requests/{id}/deny` | Decline; returns where to send the browser |
 
 ### Admin
 
@@ -356,11 +404,23 @@ The server ships with an [MCP](https://modelcontextprotocol.io) endpoint that ex
 http://<machine-name>:8001/mcp
 ```
 
-Each person authenticates with their **own** token in an `Authorization: Bearer` header (mint one in the dashboard: **Settings → New token**), so the data is scoped to their account — this is the "point your own Claude (or any LLM) at it" path. A request without a bearer token gets a 401. Set `MCP_ENABLED=false` in `.env` to serve no coach endpoint at all.
+Each person connects as **themselves**, so the data is scoped to their account — this is the "point your own Claude (or any LLM) at it" path. There are two ways to do that. An assistant that can be given a header sends a token of that person's as `Authorization: Bearer` (the dashboard's **Connect** dialog makes one). An assistant that cannot, such as claude.ai, [signs in with OAuth](#signing-in-from-an-assistant): you approve it in the dashboard and it is given a token of its own. Either way the assistant holds a *coach token*, which works for the coach and [nothing else](#what-an-assistant-can-do-with-its-token). A request without a valid token gets a 401. Set `MCP_ENABLED=false` in `.env` to serve no coach endpoint at all.
 
 ### Connect a client
 
-The quickest way: in the dashboard, **Settings → AI coach → Connect** creates a token and shows the setup for your client with the server address and token already filled in. The snippets below are the same thing by hand; substitute your server's address and your token.
+The quickest way: in the dashboard, **Settings → AI coach → Connect** shows the setup for your client: an extension to install for Claude Desktop, the address to paste for Claude on the web and phone, and for the others a snippet with the server address and a new token already filled in. The sections below are the same thing by hand; substitute your server's address and your token.
+
+There are two ways to connect, and for any one assistant you only need one of them:
+
+| | Sign in (OAuth) | A token |
+|---|---|---|
+| **Covers** | Claude everywhere at once: on the web, in the phone apps and in Claude Desktop. The connection belongs to your Claude account, so you set it up once. ChatGPT connects the same way | The one app you set it up in: Claude Desktop (through the Loopback extension), Claude Code, Cursor, VS Code and other clients on your computer |
+| **You do** | Paste the server's address in Claude and approve in the dashboard ([steps](#signing-in-from-an-assistant)) | Create a token in the dashboard and give it to that app (below) |
+| **Your server needs** | To be reachable from the internet over HTTPS: [built-in HTTPS](#built-in-https-a-server-with-a-public-ip-and-a-domain) on a server with a domain, or the [Tailscale add-on](#tailscale-a-home-server-no-domain-no-open-ports) on a home server | To be reachable from the computer the app runs on; a home network or tailnet is enough |
+
+So: if your server can be reached from the internet, sign in once from Claude and you are done for the web, your phone and Claude Desktop. ChatGPT signs in the same way, from its own connector settings. The token route is for Claude Desktop on a server that cannot be reached from the internet, and for tools that run on your computer.
+
+Signing in is new in 0.1.30. Everything that worked with a token before still does, unchanged.
 
 **Claude Code**
 
@@ -372,12 +432,34 @@ claude mcp add training --scope user --transport http \
 
 `--scope user` makes the server available in every folder. To replace an existing entry (for example after rotating the token), run `claude mcp remove training --scope user` first; `add` refuses to overwrite.
 
-**Claude Desktop**
+**Claude Desktop** (with the extension, for a server that is not reachable from the internet)
 
-Claude Desktop cannot send a bearer token to a remote server by itself, so a small helper ([`mcp-remote`](https://github.com/geelen/mcp-remote)) does it. Do not use **Settings → Connectors → Add custom connector**: that flow connects from Anthropic's servers and expects OAuth, so it does not work with this server (see [Reachability](#reachability)).
+Claude Desktop cannot send a bearer token to a remote server by itself, so Loopback hands out a small **extension** that does it. Nothing else has to be installed, and no config file is edited.
+
+1. In the Loopback dashboard go to **Settings → AI coach → Connect**, pick **Claude Desktop** and create the token.
+2. Click **Download** and open the file (`loopback-coach.mcpb`). Claude Desktop shows it with an **Install** button. If the file does not open in Claude Desktop, use **Settings → Extensions → Advanced settings → Install Extension…** there and pick it.
+3. Install it. When it asks for settings, the server address is already filled in; paste the token into **Token**. Claude Desktop keeps it in the system keychain.
+
+   Claude Desktop warns that an extension can access your computer, and lists the developer as unknown. That is expected: it shows both for an extension that is installed from a file and is not signed. This one reads no files. It only passes messages between Claude Desktop and your server, and its two small scripts are readable in [`backend/app/desktop_extension/server`](backend/app/desktop_extension/server).
+4. Ask in a new chat: *"What did I run this week?"*
+
+You need the extension only when your server cannot be reached from the internet. If it can, [sign in from Claude](#signing-in-from-an-assistant) instead: that one connection also covers Claude Desktop, and you can skip this section. (Do one or the other in Claude Desktop, not both, or the coach is there twice.)
+
+The extension is one small script that passes messages between Claude Desktop and `/mcp` on your server, run by the Node.js that Claude Desktop ships. If the server restarts while Claude Desktop is open (an upgrade, a reboot), the extension reconnects by itself. The download is the same for everyone on the server: it holds the address but never a token, so it is safe to pass on to someone else in the household, who then pastes their own.
+
+If it does not connect:
+
+- **Claude says the token was rejected:** it was mistyped or revoked. Create a new one (step 1) and paste it under **Settings → Extensions → Loopback Coach** in Claude Desktop.
+- **The extension shows an error or its tools are missing:** this computer cannot reach the server. Open the dashboard address in a browser on the same computer to confirm; on a tailnet, check that Tailscale is on. The extension writes the exact reason to its log in Claude Desktop. Once the address is reachable again, restart Claude Desktop.
+- **The address changed:** edit it in the extension's settings; the dashboard address is enough, `/mcp` is added for you.
+
+<details>
+<summary>By hand, without the extension (<code>mcp-remote</code>)</summary>
+
+The same connection through a config file and [`mcp-remote`](https://github.com/geelen/mcp-remote), for a Claude Desktop where extensions are switched off.
 
 1. **Install [Node.js](https://nodejs.org)** (20.18 or newer) if you don't have it. The helper runs through `npx`, which comes with Node.
-2. **Create a token.** In the Loopback dashboard go to **Settings → New token**, name it (e.g. "Claude Desktop") and copy it. It is shown only once.
+2. **Create a token.** In the Loopback dashboard go to **Settings → AI coach → Connect**, pick **Claude Desktop**, create the token and copy it. It is shown only once. (You do not need the download it also offers.)
 3. **Open the config file.** In Claude Desktop: **Settings → Developer → Edit config**. This opens `claude_desktop_config.json`:
    - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
    - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
@@ -420,6 +502,30 @@ If it does not connect:
 
 Why the config looks like this: the token goes in `env` and is referenced as `${AUTH_HEADER}` because Claude Desktop on Windows mishandles spaces inside `args` values (on macOS a plain `"Authorization: Bearer <your-token>"` argument also works). `--allow-http` is needed because `mcp-remote` refuses plain HTTP to anything but localhost; that is acceptable inside a tailnet, where traffic is already encrypted by WireGuard, and not on the open internet.
 
+</details>
+
+<a id="signing-in-from-an-assistant"></a>**Claude: web, phone and desktop** (signing in with OAuth)
+
+claude.ai and the Claude phone apps cannot be given a token. They sign in instead, with OAuth: you paste the server's address, approve the connection in the Loopback dashboard, and Claude is handed a token of its own.
+
+1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
+2. Paste your server's address followed by `/mcp` (the dashboard shows it under **Settings → AI coach → Connect**, in the entry for Claude) and add it.
+3. Click **Connect**. Your browser opens the Loopback dashboard, which asks you to sign in if you are not, and then whether to let Claude act as your coach. Choose **Allow**.
+4. Ask in a new chat: *"What did I run this week?"*
+
+That is the whole setup for Claude. The connector belongs to your Claude account, so it is there in the Claude phone apps and in Claude Desktop too, with nothing to repeat on them. (In Claude Desktop you can also start from its own **Settings → Connectors**; it is the same connector.)
+
+The connection then shows up as **Coach · Claude** under **Settings → Devices & tokens**, where **Revoke** disconnects it. Claude never sees your password.
+
+What this needs:
+
+- **A server Claude can reach.** Claude connects from Anthropic's servers, so the address has to work from the internet, over HTTPS, on the standard port (443). The [built-in HTTPS](#built-in-https-a-server-with-a-public-ip-and-a-domain) setup gives you that for a server with a domain, and the [Tailscale add-on](#tailscale-a-home-server-no-domain-no-open-ports) for a home server, where it publishes the coach and nothing else. A server that is only on your home network or tailnet cannot be connected this way; use Claude Desktop with the extension for that one.
+- **Nothing to configure.** The server tells Claude where to sign in, and reads its own address from the request Claude makes, which is right behind Tailscale and Caddy. Behind a proxy that replaces the `Host` header, set `PUBLIC_URL` (see [Configuration](#configuration)).
+
+Only the coach has to be public for this, not the dashboard. Everything Anthropic's servers call is `/mcp`, `/oauth/token` and two documents under `/.well-known/`. The pages you sign in and approve on are opened by your own browser only, so they can stay on a private address, and no page that takes a password is then on the internet. The Tailscale add-on is set up this way. To do the same behind a proxy of your own, publish only those paths and tell the server where the dashboard is: `OAUTH_AUTHORIZATION_PORT` if it is the same name on another port, `OAUTH_AUTHORIZATION_ORIGIN` if it is another name.
+
+This has been used with claude.ai and, since 0.1.32, with ChatGPT: add the same address as a connector there and approve it the same way. Other assistants that sign in with OAuth can connect too, as long as they identify themselves with a published client document (the newer of the two ways an MCP client can introduce itself; Claude Code does, though signing in from it has not been tried here). An assistant Loopback does not know is shown by its web address on the approval page, with a warning. Assistants that expect to register themselves with the server first are not supported yet, and neither are ones that want the answer sent to an address scheme of their own instead of https.
+
 **Cursor** (`~/.cursor/mcp.json`)
 
 ```json
@@ -461,13 +567,23 @@ header (Cline, the OpenAI Agents SDK's `MCPServerStreamableHttp`, LangChain's
 behind the client is your choice. Sanity-check a new setup with
 `npx @modelcontextprotocol/inspector`.
 
-<a id="reachability"></a>**Reachability:** clients that run on your own machine (the four above) reach the
-server directly, at the same address as the dashboard. Cloud-hosted connectors — claude.ai's web
-connectors, OpenAI's *hosted* MCP tool — call from the provider's servers
-instead, so they need a publicly reachable URL ([Tailscale
-Funnel](https://tailscale.com/kb/1223/funnel) or a reverse proxy), and
-claude.ai's connector flow additionally expects OAuth, which this bearer-token
-setup doesn't advertise.
+<a id="reachability"></a>**Reachability:** clients that run on your own machine (Claude Desktop with the
+extension, Claude Code, Cursor, VS Code) reach the server directly, at the same
+address as the dashboard. Cloud-hosted connectors — claude.ai's connectors,
+OpenAI's *hosted* MCP tool — call from the provider's servers instead, so they
+need an address that works from the internet, over HTTPS on port 443.
+
+### What an assistant can do with its token
+
+A token an assistant gets by signing in, and one the **Connect** dialog makes, is a **coach token**. The server accepts it for the requests the coach's tools make and answers 403 to everything else. So whoever holds one, whether that is Anthropic's or OpenAI's servers or a config file on a laptop:
+
+- **can** read your workouts, plans and notes and the health data you share with the coach, and create or change plans, watch workouts, notes, shoes, fuelling and illness or injury entries. That includes deleting a recorded workout.
+- **cannot** change your password, create or revoke tokens, change what you share with the coach, approve another assistant, or upload data as if it were your phone.
+- **cannot read what you chose not to share**, also not by calling the API directly. For a coach token the sharing setting in the app is enforced by the server on every request.
+
+It does not expire. If one leaks, or you stop using an assistant, revoke it under **Settings → Devices & tokens**, where coach tokens are marked **Coach only**.
+
+Every other token is a **full** token, which can do everything you can: the ones the dashboard and the phone get when you log in, and the ones you make with **New token** for a script of your own. Tokens from before 0.1.33 are full tokens too, including those an assistant was given; nothing was taken away from them in the upgrade. To swap one for a coach token, revoke it and connect that assistant again.
 
 ### Running the MCP on its own
 
@@ -504,6 +620,9 @@ make create_migration m="add new column"
 
 # Backend tests (inside the container)
 docker compose exec app python -m pytest
+
+# The Claude Desktop extension's relay script (Node 18+, no install)
+node --test backend/tests/desktop_extension/relay.test.js
 ```
 
 ### Cutting a release (maintainers)
@@ -535,6 +654,8 @@ docker compose exec app python -m pytest
 │   │   ├── auth.py             # Bearer token auth
 │   │   ├── auth_events.py      # Audit trail recording helper
 │   │   ├── cli.py              # User/token admin CLI
+│   │   ├── coach_extension.py  # Builds the Claude Desktop extension (.mcpb) on request
+│   │   ├── desktop_extension/  # Its contents: manifest + the stdio-to-/mcp relay (server/relay.js)
 │   │   ├── database.py         # SQLAlchemy setup
 │   │   ├── models/             # ORM models
 │   │   ├── routes/             # API endpoints

@@ -5,6 +5,7 @@
 ### Stop guessing what's happening inside your backend. See it with TracerNest.
 
 **Self-hosted observability and operations dashboard for Node.js & Laravel 13 applications.**
+**Self-hosted observability and operations dashboard for Node.js & Laravel 13 applications.**
 
 *Centralized visibility into application logs, HTTP requests and responses, application health, operational diagnostics, and critical events through a configurable dashboard integrated directly into your existing backend.*
 
@@ -820,9 +821,10 @@ return [
 | `mode` | `TRACERNEST_MODE` | `string` | `'database'` | `'database'` (zero-overhead direct insert) or `'http'` (remote server ingest). |
 | `connection` | `TRACERNEST_DB_CONNECTION` | `string\|null` | `null` | Name of database connection from `config/database.php` (`null` = default DB). |
 | `table_prefix` | `TRACERNEST_TABLE_PREFIX` | `string` | `'tracenest_'` | Prefix for generated database tables (`tracenest_logs`, `tracenest_users`). |
-| `path` | `TRACERNEST_PATH` | `string` | `'/tracernest'` | URI prefix for the web dashboard on your Laravel server. |
+| `path` | `TRACERNEST_PATH` | `string` | `'/tracernest'` | URI prefix for the web dashboard on your Laravel server. Automatically synchronized with `endpoint` path if customized. |
 | `key` | `TRACERNEST_KEY` | `string` | `env('APP_KEY')` | Secret key used for HMAC session tokens and AES-256-GCM payload encryption. |
-| `endpoint` | `TRACERNEST_ENDPOINT` | `string` | `'http://127.0.0.1:8001/tracernest'` | Target URL when operating in remote `'http'` mode. |
+| `endpoint` | `TRACERNEST_ENDPOINT` | `string` | `'http://127.0.0.1:8001/tracernest'` | Target URL when operating in remote `'http'` mode. Routing prefix is automatically synchronized to prevent 404s. |
+| `expose_root_api` | `TRACERNEST_EXPOSE_ROOT_API` | `bool` | `true` | Registers `/api/logs/ingest` and `/api/ingest` as root fallbacks to prevent 404s when microservices omit the route prefix. |
 | `exclude_routes` | &mdash; | `array` | `['/up', ...]` | Array of route paths or wildcards (`'/horizon/*'`) excluded from capture. |
 | `sanitize_fields`| &mdash; | `array` | `['password', ...]`| Parameter keys masked with `••••••••••••` before saving. |
 | `body_size_limit`| `TRACERNEST_BODY_LIMIT` | `int` | `65536` (64 KB) | Byte limit for request and response body storage to protect database RAM. |
@@ -862,8 +864,9 @@ Navigate in your browser to: **`http://localhost:8000/tracernest`**
 - **Zero new ports opened.**
 - **Zero extra servers or background daemons.**
 - Intercepts all incoming API requests and visualizes execution times, status codes, and payloads live in real time.
+- Mounts all 25+ endpoints on your port (Authentication, RBAC User Management, Live SSE Log Streaming, Payload Decryption, NDJSON Export, System Health, Metrics, Retention Policies, Alert Integrations, and Excluded Routes).
 
-*For complete setup options, Monolog 3 integration, and Docker examples, see the [Laravel 13 Documentation Guide](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/laravel.md).*
+*For the complete routing table, Monolog 3 integration, and Docker examples, see the [Laravel 13 Documentation & Route Catalog](https://github.com/ankit-kumar-khandelwal/tracernest-logger/blob/main/docs/laravel.md).*
 
 ---
 
@@ -1012,7 +1015,7 @@ TracerNest Logger follows [Semantic Versioning (SemVer)](https://semver.org/):
 - **Minor (1.X.0):** New features, performance enhancements, and backward-compatible additions.
 - **Patch (1.0.X):** Bug fixes, security hardening, and documentation updates.
 
-Current Release: **`1.9.0`**
+Current Release: **`1.9.2`**
 
 ---
 

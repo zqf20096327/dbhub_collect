@@ -60,11 +60,13 @@ utive Architectural Abstract
 
 - **Strict Cryptographic Perimeter**: Dynamic 4-digit TLS-relayed OTP authentication, multi-device session management with real-time active session monitoring, 24-hour trusted device recognition with daily midnight IST reset, single-session token version enforcement (`session_token_version`), and stateless HMAC-SHA256 JWT access tokens.
 
-- **Zero-Leakage In-Memory PDF Slicing**: Proprietary academic documents are sliced on-the-fly in heap memory via Apache PDFBox for unverified and evaluation tiers, preventing client-side retrieval of complete files.
+- **Zero-Leakage In-Memory PDF Slicing & Advanced Hardware Reader**: Proprietary academic documents are sliced on-the-fly in heap memory via Apache PDFBox for unverified and evaluation tiers, preventing client-side retrieval of complete files. The interactive in-browser PDF reader features persistent zoom across page turns, browser-style focal-point zoom for laptop trackpads (Ctrl+Wheel / 2-finger pinch) and touchscreens, and mobile horizontal swipe page transitions.
 
 - **Real-Time Telemetry Engine**: Continuous 15-second client heartbeat aggregation that accurately measures active reading duration, total unique readers, and concurrent live sessions.
 
-- **Dedicated UPI Checkout & Instant Reconciliation**: Dedicated multi-segment checkout route (`/Zyndex/User/:name/:email/Profile/Billing/:amount/Payment/:orderId/UTR/*`) featuring real-time analog clock hands with digital countdown (5-minute QR window, 10-minute UTR window), live UPI payment intent generation, bank UTR hold verification, browser-authenticated invoice viewer (`/Zyndex/Invoice/:id`), and administrative reconciliation portal.
+- **Dedicated UPI Checkout, 12-Hour Provisional Grace Period & Instant Reconciliation**: Dedicated multi-segment checkout route (`/Zyndex/User/:name/:email/Profile/Billing/:amount/Payment/:orderId/UTR/*`) featuring real-time analog clock hands with digital countdown (5-minute QR window, 10-minute UTR window), live UPI payment intent generation, automatic 12-hour instant provisional grace entitlement upon UTR submission, bank UTR hold verification, browser-authenticated invoice viewer (`/Zyndex/Invoice/:id`), and administrative reconciliation portal. Non-UPI rails (Cards, Net Banking, Wallets) are explicitly guarded under "Coming Soon" with simulated auto-settlement disabled.
+
+- **Unified Custom In-App Modal Dialog Framework**: Complete replacement of insecure native browser alert/confirm URL banners with unified, accessible, glassmorphic modal popups (`DialogContext`) across user and administrator workflows.
 
 ---
 
@@ -99,17 +101,4 @@ flowchart TD
         GW["API Gateway (Port 8080)\nSpring Cloud Gateway + Stateless JWT Validation"]
     end
 
-    subgraph DiscoveryTier["🧭 Discovery & Service Mesh"]
-        EUREKA["Eureka Service Registry (Port 8761)\nHeartbeat Monitoring & Distributed Registry"]
-    end
-
-    subgraph ServiceMesh["⚙️ Autonomous Domain Microservices (Java 21 LTS + Spring Boot 3.4.3)"]
-        AUTH["auth-service (8081)\nIdentity, 4-Digit OTP, 24h Trust, BCrypt"]
-        CONTENT["content-service (8082)\nCatalog, PDFBox Slicing, Metadata"]
-        ACCESS["access-service (8083)\nTier Entitlements, Quotas, Token Issuance"]
-        USAGE["usage-service (8084)\nTelemetry Heartbeats, Aggregation Engine"]
-        SUB["subscription-service (8085)\nUPI QR Intent, 12-Digit UTR Hold Pipeline"]
-    end
-
-    subgraph StorageTier["💾 Persistence & State Store"]
-        DB[("MySQL 8.4 Enterprise RDBMS\nACI
+    subgraph DiscoveryTier["🧭 Discovery & S

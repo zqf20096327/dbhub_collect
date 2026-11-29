@@ -1,12 +1,6 @@
 <div align="center">
 
-<img src="client/frontend/public/branding/logo.png" alt="noXa logo" width="160" height="160" />
-
-# noXa
-
-**Self-hosted voice, video, screen sharing, and chat**
-
-*Go server, Windows desktop client, installable mobile/web PWA, and PostgreSQL persistence.*
+<img src="assets/readme/hero.svg" width="100%" alt="noXa: self-hosted voice, video, screen sharing and chat on a server you run yourself. Go server, Windows desktop client, installable web app, PostgreSQL." />
 
 [![CI](https://github.com/arumes31/noxa/actions/workflows/ci.yml/badge.svg)](https://github.com/arumes31/noxa/actions/workflows/ci.yml)
 [![Security Analysis](https://github.com/arumes31/noxa/actions/workflows/security.yml/badge.svg)](https://github.com/arumes31/noxa/actions/workflows/security.yml)
@@ -14,7 +8,7 @@
 [![Container Image](https://img.shields.io/badge/container-ghcr.io-blue?logo=docker)](https://github.com/arumes31/noxa/pkgs/container/noxa)
 [![License](https://img.shields.io/github/license/arumes31/noxa)](LICENSE)
 
-[Public test server](#public-test-server) • [Mobile / PWA](#mobile) • [Architecture](#architecture) • [Features](#features) • [Quick Start](#quick-start) • [Server Setup](#new-server-setup) • [Permissions](#permissions) • [ServerQuery API](#serverquery) • [Configuration](#configuration) • [Development](#development-and-checks) • [Operations](#operations)
+[Try it](#public-test-server) • [Features](#features) • [Quick Start](#quick-start) • [Server Setup](#new-server-setup) • [Architecture](#architecture) • [Configuration](#configuration) • [Mobile / PWA](#mobile) • [Permissions](#permissions) • [ServerQuery API](#serverquery) • [Operations](#operations) • [Security](#security) • [Encryption](#encryption) • [Development](#development-and-checks)
 
 ---
 
@@ -68,75 +62,38 @@ system permissions determine the available voice, camera and notification tools.
 
 </details>
 
-> [!NOTE]
-> **Encryption boundaries** (details in [Encryption](#encryption)): direct
-> messages and private groups are end-to-end encrypted with Olm (vodozemac),
-> and channel voice, video and screen sharing are end-to-en
+<p align="center">
+  <img src="assets/readme/encryption.svg" width="100%" alt="End-to-end encrypted: direct messages and private groups with their attachments, edits and deletes, channel voice, video and screen sharing, and p
 
 [...截断...]
 
-d encrypted with a
+rivate calls. Readable by the server: channel and global chat, forum posts, and metadata such as who talks to whom and when.">
+</p>
+
+> [!NOTE]
+> **Encryption boundaries** (details in [Encryption](#encryption)): direct
+> messages and private groups are end-to-end encrypted with Olm (vodozemac),
+> and channel voice, video and screen sharing are end-to-end encrypted with a
 > key shared by the channel's members. Private calls (direct and group) are
 > end-to-end encrypted with per-call keys sent over Olm. Channel/global chat
 > and forum bodies are **not** end-to-end encrypted yet. Upgrading? Deploy the
 > server before or together with the clients: see
 > [Upgrading to end-to-end encryption](#e2ee-upgrade).
 
-<a id="encryption"></a>
+<a id="features"></a>
 
-### Encryption
+<p align="center">
+  <img src="assets/readme/section-features.svg" width="100%" alt="Features: what you get">
+</p>
 
-**What is end-to-end encrypted.** Direct messages and private-group messages,
-with their attachments, edits and deletes, between desktops and the mobile web
-app:
+## ✨ Key Features
 
-- **Protocol.** Olm, the double ratchet as implemented by
-  [vodozemac](https://github.com/matrix-org/vodozemac), compiled to
-  WebAssembly and used by both clients (`noxa-olm-v1`). There is one Olm
-  session per pair of devices; every device of the sender and of the
-  recipients receives its own copy, and the conversation, sender, recipient
-  device and message ID are authenticated inside every message. Keys ratchet
-  forward with every message, so a session key stolen later cannot open
-  earlier messages (copied history is the exception, see "New devices").
-- **Primitives.** X25519 for the Olm handshake, AES-256-CBC with
-  HMAC-SHA-256 for messages. The Olm MAC is **truncated to 64 bits**, as the
-  Olm specification defines. Olm accounts are published as bundles signed by
-  each device's Ed25519 noXa key; contacts verify devices against the
-  identity they pinned (the account's first desktop and the devices it
-  approved). Changed identities need explicit confirmation; account resets
-  are accepted only through a signed reset chain.
-- **Not claimed.** This is not the Signal protocol and is not wire-compatible
-  with Signal or Matrix; it is not post-quantum.
-- **Server role.** The server relays and stores ciphertext and enforces
-  admission (complete device fanout, limits, membership) without being able
-  to read messages. It still sees metadata: who talks to whom, when, message
-  sizes and device lists.
-- **Older history and older apps.** Direct messages from before this protocol
-  used static X25519 + XSalsa20-Poly1305 (NaCl box) keys without forward
-  secrecy. Updated apps never send that way. Older apps still can, and
-  updated apps still show such messages, labelled as legacy encryption
-  (readable, not editable). An updated app never falls back to the weaker
-  encryption: if a contact has no end-to-end key yet, it does not send and
-  says that the contact needs to update.
-- **New devices.** Copying history to a newly linked device transfers
-  readable records only (signed per transfer by the source device, never keys
-  or sessions); copied records are marked as verified on the other device,
-  not on the new one. The copy is sealed with the two devices' long-term
-  X25519 keys (NaCl box) and kept by the server for up to 24 hours, so it has
-  no forward secrecy: someone who stores it and later obtains one of those
-  long-term keys can read the copied history.
-- **Private-call signalling** still uses the static device keys; private-call
-  media itself is end-to-end encrypted with per-call keys (see below).
-- **Guests.** A guest that signs in with an identity key (desktop password-less
-  logins, browser guests) uses the same protocol for direct messages: its key
-  is its own account root and registers its device itself. A browser guest has
-  no desktop to vouch for the server, so it pins the server's certificate on
-  first use; if the certificate changes, secure messaging pauses until the
-  guest explicitly reviews and accepts the new fingerprint. Sessions without an
-  identity key cannot send direct or group messages.
+### 🎙️ Voice, video, and screen sharing
 
-**Channel voice, video and screen sharing (`noxa-media-e2ee-v1`).** On a
-server that advertises this capability, every channel microphone, camera,
-screen and screen-audio frame is encrypted on the sending device before it
-reaches the server's media relay (SFU), and decrypted only on the receiving
-device. The frame cipher is the maintained LiveKit FrameCrypto
+* **Pion WebRTC SFU**: Routes individual publisher tracks to authorized subscribers, with separate camera, screen, microphone, and shared-audio streams. A new video receiver briefly probes the measured source rate and keeps an increase only when receiver feedback confirms it; congestion and missing feedback end that startup probe.
+* **Video packet repair**: The server waits only when a packet sequence has a gap, for up to 2.5 seconds. Ordered packets pass through immediately; a completed repair is released immediately too. Each incoming video track has hard limits of 16 MiB of encoded RTP and 16,384 queued packets (metadata adds overhead); storage pressure can end the wait earlier. The outgoing video queue retains a bounded repair backlog while congestion pacing drains it; audio keeps its separate low-latency queue. Configured relay bitrate ceilings still apply, including their burst limits. This is an on-demand repair window, not a fixed playback delay or a guarantee against freezes and bandwidth adaptation.
+* **Opus controls**: Per-channel bitrate, Forward Error Correction (FEC), Discontinuous Transmission (DTX), and stereo settings. The default bitrate is 32 kbps; latency and capacity depend on the network and host.
+* **One quality per stream**: Each camera or screen share uploads one encoding using the sender's selected settings. Screen sharing keeps the selected resolution unless the uplink is congested (see Screen-share resolution) while actual FPS can adapt to the sender's resources. All viewers receive the same source; a slower viewer needs the sender to lower the source settings manually. Different shares retain independent sender settings. On updated servers, video and screen-share audio upload pause without viewers or an active server recording; capture and previews remain available. Legacy publishers with multiple layers retain their compatible receive controls.
+* **Screen-share audio choices**: In channel shares and private calls, choose **No audio**, **Shared application**, or **System audio**. Application audio requires a window (on the desktop: Windows 11, WASAPI process loopback). It can include other windows of the same application. If application-only capture is unavailable or cannot be confirmed, video still starts without audio and a short notification explains the fallback. System audio is only shared when explicitly selected.
+* **Screen-share resolution**: The share dialog offers 720p, 1080p, 1440p, 4K, **Original source resolution**, and **Custom** dimensions (160–8192 pixels, 15/30/60 fps). The desktop app shares natively (see the [client README](client/README.md)): its output is at most 1080p, and a bandwidth ladder lowers bitrate, frame rate and then size under congestion and climbs back when the uplink recovers. Server limits still apply. The PWA shares through its browser, which applies the selected preset itself.
+* **Live share controls**: **Change source** and **Change quality** reopen the share picker with the running share's settings; starting from it replaces the share. Watched-stream details show mea

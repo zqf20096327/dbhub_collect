@@ -136,6 +136,15 @@
 |----------------------|----------------------|-------------------------------|
 | Web SDK (TypeScript) | 浏览器 / Node           | 网页端事件采集，自动埋点 + 自定义事件，sendBeacon 卸载兜底 |
 | C# SDK (.NET)        | Unity（原生 + WebGL）/ Godot 4 / .NET | 游戏/客户端埋点，批量上报 + 重试降级，零依赖核心库 |
+| Flutter SDK (Dart)   | Android / iOS / Windows / macOS / Linux | 移动端/桌面端埋点，离线队列补发 + 会话轮换 + 生命周期自动埋点（Flutter Web 暂不支持） |
+| 微信 SDK (TypeScript) | 微信小程序 / 小游戏       | 小程序端埋点，App/Page 自动埋点 + 离线补发 + AB 开关 |
+| Go SDK               | Go 服务端               | 服务端事件源（支付/订单/风控），零依赖，内存队列补发 |
+| Java SDK             | Java 服务端             | 服务端事件源（订单/支付/风控），零依赖（JDK 11+） |
+| Android SDK (Kotlin) | Android 原生            | 原生 App 埋点，Activity 自动 page_view + 落盘补发 |
+| iOS SDK (Swift)      | iOS / macOS            | 原生 App 埋点，SPM 包，UserDefaults 落盘补发（不采集 IDFA） |
+| Python SDK           | Python 服务端           | 脚本/自动化任务事件源，零依赖（仅标准库） |
+| Unreal SDK (C++)     | UE 游戏（PC / 主机）      | 核心 C++17 零依赖 + UE 插件壳（FHttpModule 桥接） |
+| HarmonyOS SDK (ArkTS) | HarmonyOS（鸿蒙）       | 原生 App 埋点，hvigor library（需 DevEco 验证） |
 
 > 接入指引见 [数据采集 SDK 接入指南](docs/sdk_integration.md)。
 
@@ -312,8 +321,19 @@ go-wind-uba/
 │   │   └── env/                        # 环境安装脚本
 │   └── docs/                           # 文档
 ├── frontend/                           # 前端项目
-│   ├── admin/                          # 管理后台（Vue 3 + Vben Admin）
-│   └── sdk/web/                        # Web 数据采集 SDK
+│   └── admin/                          # 管理后台（Vue 3 + Vben Admin）
+├── sdk/                                # 全部数据采集 SDK（11 端，见 sdk/README.md）
+│   ├── web/uba/                        # 浏览器/Node 埋点 TS SDK
+│   ├── wechat/uba/                     # 微信小程序/小游戏埋点 TS SDK
+│   ├── csharp/                         # C# SDK（Unity / Godot / .NET）
+│   ├── flutter/uba/                    # Flutter SDK（Android / iOS / 桌面）
+│   ├── go/uba/                         # Go 服务端 SDK
+│   ├── java/uba/                       # Java 服务端 SDK
+│   ├── android/uba/                    # Android SDK（Kotlin）
+│   ├── ios/uba/                        # iOS/macOS SDK（Swift）
+│   ├── python/uba/                     # Python 服务端 SDK
+│   ├── unreal/uba/                     # Unreal SDK（C++）
+│   └── harmonyos/uba/                  # HarmonyOS SDK（ArkTS）
 └── LICENSE                             # MIT 开源许可
 ```
 
@@ -323,11 +343,24 @@ go-wind-uba/
 
 | 文档 | 说明 | 适用读者 |
 |------|------|---------|
+| [上手教程](docs/tutorial.md) | 从零到看见第一条事件的端到端 walkthrough | 首次接入 / 试用评估 |
+| [数据分析教程](docs/analytics-tutorial.md) | 25 个分析模型怎么用：漏斗/留存/下钻/看板 | 分析师 / 运营 / 产品 |
+| [增长闭环教程](docs/growth-tutorial.md) | 分群/触达/AB实验/告警/定时报告的任务链 | 运营 / 增长 |
+| [AI 助手教程](docs/ai-tutorial.md) | 智能问数/知识库/对话与提供商配额管理 | 所有人 / 管理员 |
 | [系统架构](docs/architecture.md) | 服务职责、数据流转、存储分层、关键设计模式 | 想理解整体设计的人 |
 | [二次开发导引](docs/development_guide.md) | 代码生成管线、新增服务/实体/分析聚合/前端页面 | 二次开发者 |
 | [SDK 接入指南](docs/sdk_integration.md) | 获取 appId/appSecret、SDK 选型、上报协议、字段全集 | 埋点接入方 |
-| [Web SDK 文档](frontend/sdk/web/uba/README.md) | Web SDK 完整 API | Web 端接入 |
+| [Web SDK 文档](sdk/web/uba/README.md) | Web SDK 完整 API | Web 端接入 |
 | [C# SDK 文档](sdk/csharp/README.md) | C# SDK（Unity/Godot）完整 API | 游戏/客户端接入 |
+| [Flutter SDK 文档](sdk/flutter/uba/README.md) | Flutter SDK 完整 API | 移动端/桌面端接入 |
+| [微信 SDK 文档](sdk/wechat/uba/README.md) | 微信小程序/小游戏 SDK 完整 API | 小程序接入 |
+| [Go SDK 文档](sdk/go/uba/README.md) | Go 服务端 SDK 完整 API | 服务端事件源 |
+| [Java SDK 文档](sdk/java/uba/README.md) | Java 服务端 SDK 完整 API | 服务端事件源 |
+| [Android SDK 文档](sdk/android/uba/README.md) | Android SDK 完整 API | Android 原生接入 |
+| [iOS SDK 文档](sdk/ios/uba/README.md) | iOS/macOS SDK 完整 API | iOS 原生接入 |
+| [Python SDK 文档](sdk/python/uba/README.md) | Python 服务端 SDK 完整 API | 服务端事件源 |
+| [Unreal SDK 文档](sdk/unreal/uba/README.md) | Unreal SDK 完整 API | UE 游戏接入 |
+| [HarmonyOS SDK 文档](sdk/harmonyos/uba/README.md) | HarmonyOS SDK 完整 API | 鸿蒙原生接入 |
 | [部署文档](backend/docs/build_deploy.md) | 构建、Docker 部署 | 运维 |
 | [Superset 部署](backend/docs/deploy_superset.md) | BI 可视化平台对接 | 数据分析 |
 
@@ -568,7 +601,7 @@ uba.identify(1001);
 uba.track('purchase', { orderId: 'ORD-001' }, { amount: '99.90', quantity: 1 });
 ```
 
-> 详见 [Web SDK 文档](frontend/sdk/web/uba/README.md)
+> 详见 [Web SDK 文档](sdk/web/uba/README.md)
 
 ### C# SDK（Unity / Godot）
 
@@ -586,6 +619,172 @@ client.Track("scene_load", new() { ["scene"] = "Main" });
 
 > Unity WebGL 必须使用 `UnityWebRequestTransport`（HttpClient 在 WebGL 不可用）。
 > 详见 [C# SDK 文档](sdk/csharp/README.md)
+
+### Flutter SDK 快速接入
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:uba_flutter/uba_flutter.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // 初始化（单例，appId/appSecret 在管理后台「应用管理」中创建应用后获得）
+  final client = await UbaClient.init(UbaConfig(
+    appId: 'your_app_id',
+    appSecret: 'your_app_secret',
+    endpoint: 'http://localhost:5700', // collector 服务地址
+    appVersion: '1.0.0',
+  ));
+
+  // 退后台自动 flush + 会话轮换
+  UbaLifecycleObserver(client).register();
+  runApp(const MyApp());
+}
+
+// 设置公共属性（后续每条事件自动携带）
+client.setSuperProperties({'version': '1.0.0'});
+
+// 上报自定义事件
+client.track('button_click', properties: {'scene': 'home'});
+
+// 登录后绑定用户
+client.identify(1001);
+```
+
+> 详见 [Flutter SDK 文档](sdk/flutter/uba/README.md)
+
+### 微信小程序/小游戏 SDK 快速接入
+
+```ts
+import { UbaClient } from '@go-wind-uba/uba-wechat-sdk';
+
+// 初始化（单例，appId/appSecret 在管理后台「应用管理」中创建应用后获得）
+const uba = UbaClient.init({
+  appId: 'your_app_id',
+  appSecret: 'your_app_secret',
+  endpoint: 'https://collector.example.com', // 需加入小程序 request 合法域名
+});
+
+App(uba.instrumentApp({ onLaunch() {} })); // onHide 自动 flush + 会话轮换
+Page(uba.instrumentPage({ onLoad() {} })); // onLoad 自动埋 page_view
+
+uba.track('button_click', { scene: 'home' });
+uba.identify(1001);
+```
+
+> 详见 [微信 SDK 文档](sdk/wechat/uba/README.md)
+
+### Go 服务端 SDK 快速接入
+
+```go
+import "go-wind-uba/sdk/go/uba"
+
+client, _ := uba.NewClient(uba.Config{
+    AppID: "your_app_id", AppSecret: "your_app_secret",
+    Endpoint: "http://localhost:5700",
+})
+defer client.Close()
+
+client.Identify(1001)
+client.Track("order_paid", uba.P{"orderId": "ORD-001"},
+    &uba.TrackOptions{ObjectType: "order", Amount: "99.90"})
+```
+
+> 详见 [Go SDK 文档](sdk/go/uba/README.md)
+
+### Java 服务端 SDK 快速接入
+
+```java
+import com.gowind.uba.*;
+
+UbaClient client = new UbaClient(new UbaConfig()
+        .appId("your_app_id").appSecret("your_app_secret")
+        .endpoint("http://localhost:5700"));
+client.identify(1001);
+client.track("order_paid", TrackOptions.p("orderId", "ORD-001"),
+        new TrackOptions().objectType("order").amount("99.90"));
+client.close();
+```
+
+> 详见 [Java SDK 文档](sdk/java/uba/README.md)
+
+### Android SDK 快速接入
+
+```kotlin
+// Application.onCreate（android/ 适配层源码拷入宿主工程）
+UbaAndroid.init(this, UbaConfig(
+    appId = "your_app_id", appSecret = "your_app_secret",
+    endpoint = "http://localhost:5700", autoTrackLaunch = true,
+))
+
+UbaAndroid.client?.track("button_click", mapOf("scene" to "home"))
+UbaAndroid.client?.identify(1001)
+```
+
+> 详见 [Android SDK 文档](sdk/android/uba/README.md)
+
+### iOS SDK 快速接入
+
+```swift
+import UbaSDK
+
+let client = UbaClient(config: UbaConfig(
+    appId: "your_app_id", appSecret: "your_app_secret",
+    endpoint: "http://localhost:5700", autoTrackLaunch: true
+))
+client.identify(1001)
+client.track("button_click", properties: ["scene": "home"])
+```
+
+> 详见 [iOS SDK 文档](sdk/ios/uba/README.md)
+
+### Python SDK 快速接入
+
+```python
+from uba import UbaClient, UbaConfig, TrackOptions
+
+client = UbaClient(UbaConfig(
+    app_id="your_app_id", app_secret="your_app_secret",
+    endpoint="http://localhost:5700",
+))
+client.identify(1001)
+client.track("order_paid", {"orderId": "ORD-001"},
+             TrackOptions(object_type="order", amount="99.90"))
+client.close()
+```
+
+> 详见 [Python SDK 文档](sdk/python/uba/README.md)
+
+### Unreal SDK 快速接入
+
+```cpp
+// UnrealPlugin/ 拷入工程 Plugins/，C++ 初始化（Blueprint 有同名节点）
+#include "UbaSubsystem.h"
+FUbaSettings Settings;
+Settings.AppId = TEXT("your_app_id");
+Settings.AppSecret = TEXT("your_app_secret");
+Settings.Endpoint = TEXT("http://localhost:5700");
+GEngine->GetEngineSubsystem<UUbaSubsystem>()->Init(Settings);
+```
+
+> 详见 [Unreal SDK 文档](sdk/unreal/uba/README.md)
+
+### HarmonyOS SDK 快速接入
+
+```ts
+import { UbaClient, UbaConfig, loadDeviceId } from '@go-wind/uba-harmonyos'
+
+const config = new UbaConfig()
+config.appId = 'your_app_id'
+config.appSecret = 'your_app_secret'
+config.endpoint = 'https://collector.example.com'
+const deviceId = await loadDeviceId(this.context)
+const client = await UbaClient.create(config, deviceId)
+client.track('button_click', new Map([['scene', 'home']]))
+```
+
+> 详见 [HarmonyOS SDK 文档](sdk/harmonyos/uba/README.md)
 
 ---
 
@@ -606,6 +805,23 @@ client.Track("scene_load", new() { ["scene"] = "Main" });
 
 - [go-wind-admin](https://github.com/tx7do/go-wind-admin) — 开箱即用的企业级前后端一体中后台脚手架
 - [go-wind-cms](https://github.com/tx7do/go-wind-cms) — 开箱即用的企业级前后端一体内容平台
+
+---
+
+## 企业版
+
+开源版之外提供**企业版**(私有部署商业许可),在开源版基础上增加:
+
+| 能力 | 说明 |
+|---|---|
+| 单点登录(SSO) | OIDC 对接企业 IdP(Keycloak / Entra ID / 钉钉等) |
+| 字段级权限 | 用户邮箱/手机号等敏感字段按角色脱敏 |
+| 数据留存分级 | 按表配置事件数据留存天数(Doris / ClickHouse) |
+| 席位与事件量配额 | license 控制用户席位与日采集事件量 |
+| 商业支持 | 安装交付、升级支持与 SLA |
+
+开源版(本仓库,MIT)功能不受影响;企业版以订阅方式提供,签发离线 license。
+了解详情请联系下方微信(备注:go-wind-uba-enterprise)。
 
 ---
 

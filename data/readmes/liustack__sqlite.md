@@ -23,6 +23,17 @@ It is for Go programs that keep their data in SQLite and want to stay plain Go: 
 
 > liustack/sqlite is at v0.1. The APIs may still change before v1.
 
+## What stops you from running SQLite on a server?
+
+| The worry | Measured |
+| :-- | :-- |
+| `database is locked` | 256 goroutines writing for 30 s: 0 locked, mattn 283 ([how](docs/database-is-locked.md)) |
+| One writer at a time | 64 goroutines, `synchronous=FULL`: 55,955 writes/s, mattn 851 ([group commit](docs/group-commit.md)) |
+| Data on one machine | Every commit is in R2 about a second later. A new machine goes on where the old one stopped, and a bad deploy rewinds to the second before it ([replication](docs/replication.md)) |
+| cgo | No cgo, no C compiler, and reading one row by key takes 3.85 µs, mattn (cgo) 7.54 µs ([benchmarks](#benchmarks)) |
+
+Measured on linux/amd64, AMD EPYC 7B13, 4 cores. What is left is your app.
+
 ## Why it exists
 
 While building [Tifa](https://github.com/liustack/tifa), I wanted every app to deploy as one Go binary copied to a small VPS. The data had to live in SQLite, and CGO had to stay off, or there goes cross-compiling and the `scratch` image.
@@ -253,11 +264,11 @@ The driver registers as `sqlite`, as modernc.org/sqlite and glebarez/go-sqlite d
 - **The numbers show where it loses.** The tables above keep the rows where another driver is faster, and [docs/benchmarks.md](docs/benchmarks.md) says how each run was taken and what else ran on the machine.
 - **Every push is tested** on linux/amd64, linux/arm64, darwin/arm64, windows/amd64 and windows/arm64 (with the race detector, except on windows), with the sqlite3 shell writing the same database at the same time, and with processes killed while they write.
 
-## Not there yet
+## Left out on purpose
 
-- No loadable extensions: SQLite is built without `load_extension`.
-- No shared cache: `cache=shared` gives an error. For a memory database that all connections of a pool see, use `file:/name?vfs=memdb`.
-- Double-quoted strings are identifiers only (`SQLITE_DQS=0`, as SQLite advises): write string literals in single quotes.
+- No loadable extensions: SQLite is built without `load_extension`, as the engine is Go assembly with nothing to load a C library into. Built in instead: JSON, FTS5 (full-text search), R*Tree, the math functions and `median` and `percentile`, all compiled into the engine. The packages of `ext/` add regexp, uuid, hash, stats, unicode, csv, series and vec, and `sqlite.WithFunction` adds functions of your own in Go ([Use](#use)).
+- No shared cache: `cache=shared` gives an error. SQLite calls shared cache obsolete and advises WAL in its place. Connections that share a cache lock each other at the level of tables and get `database table is locked`, and leaving it out of the build makes SQLite faster. For a memory database that all connections of a pool see, use `file:/name?vfs=memdb`.
+- Double-quoted strings are identifiers only (`SQLITE_DQS=0`, as SQLite advises): write string literals in single quotes. SQL moved from mattn/go-sqlite3 or modernc.org/sqlite that writes `WHERE name = "bob"` gets `no such column: "bob"`. Those drivers read `"bob"` as text when no column has that name, so a column name spelled wrong turns into a string, and the query gives a wrong result with no error.
 - Other targets (freebsd, 32-bit, riscv64, ...) do not build: the build stops with an error that names the supported ones.
 
 ## Documentation
@@ -268,6 +279,7 @@ The driver registers as `sqlite`, as modernc.org/sqlite and glebarez/go-sqlite d
 | [Benchmarks](docs/benchmarks.md) | You want the full numbers, or to run them on your machine |
 | [Architecture](docs/architecture.md) | You want to know how C becomes Go assembly, or how group commit works |
 | [database is locked](docs/database-is-locked.md) | A write got `database is locked`, or you want to know how to write transactions so that none does |
+| [A WAL that grows](docs/wal-growth.md) | The `-wal` file is large or keeps growing, or your program holds reads open for long |
 | [Group commit](docs/group-commit.md) | You want to know which concurrent writes merge, and what error each gets when one fails |
 | [Statement cache](docs/query-cache.md) | You want to know which statements the driver keeps for you, and why a kept one never reads something stale |
 | [Replication](docs/replication.md) | You want a copy of the database in S3, R2 or MinIO, or to restore one |

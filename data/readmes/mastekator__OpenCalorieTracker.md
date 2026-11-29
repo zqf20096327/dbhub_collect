@@ -6,7 +6,7 @@
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue?style=flat-square)](LICENSE)
 [![CI](https://img.shields.io/github/actions/workflow/status/mastekator/OpenCalorieTracker/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/mastekator/OpenCalorieTracker/actions/workflows/ci.yml)
 
-Take a photo of your plate. A vision model of your choice lists the dishes with grams, kcal, protein, fat and carbs. Fix what's off, save it to your diary. No AI? Type it in.
+Take a photo of your plate. A vision model of your choice lists the dishes with grams, kcal, protein, fat and carbs. Fix what's off, save it to your diary. No AI? Type it in. Works offline too: the diary, edits, weight, recipes and your own foods keep working and sync when you're back online. Photo recognition and barcode lookup need a connection.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/steps-dark.png">
@@ -44,6 +44,7 @@ On the free tier of Google Gemini, Google may use your requests to improve its p
 | A quick estimate from a photo, often within 20–30% | Medical or dietary advice          |
 | A diary for you and the people you invite          | An account in someone else's cloud |
 | Free and open source, one Docker container         | Ads, subscriptions or upsells      |
+| Offline-first: the diary works without a network   | AI or barcode lookup offline       |
 
 Daily goals are approximate. Talk to a doctor or dietitian about your nutrition.
 
@@ -65,6 +66,13 @@ Open `PUBLIC_URL` and create the admin account with that code. Then connect an A
 <summary>Which AI model should I pick?</summary>
 
 Any model that reads images: Gemini, OpenAI, Anthropic, OpenRouter, or a local one through Ollama, or any OpenAI-compatible endpoint. See which ones pass our test photos in [Tested models](docs/MODELS.md).
+
+</details>
+
+<details>
+<summary>Can I use my ChatGPT subscription instead of an API key?</summary>
+
+Yes, for the admin: sign in to ChatGPT Plus or Pro on the AI provider screen, no key needed. It uses your subscription's limit, shared with ChatGPT and Codex, and serves only your own requests. Others can add their own API key in Settings → AI. See [ChatGPT subscription](docs/SELF_HOSTING.md#chatgpt-subscription).
 
 </details>
 
@@ -106,7 +114,7 @@ Yes. Send an invite link — each person gets their own diary and goal.
 
 </details>
 
-[Self-hosting](docs/SELF_HOSTING.md) · [How the daily goal is calculated](docs/DAILY_GOAL.md) · [Export format](docs/export-format.md) · [Tested models](docs/MODELS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Self-hosting](docs/SELF_HOSTING.md) · [How the daily goal is calculated](docs/DAILY_GOAL.md) · [Export format](docs/export-format.md) · [Tested models](docs/MODELS.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Accessibility](ACCESSIBILITY.md)
 
 ## License
 

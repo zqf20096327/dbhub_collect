@@ -1,4 +1,8 @@
-# zcached - A Lightweight In-Memory Cache System
+<p align="center">
+  <img src="website/logo-mark.svg" width="360" alt="zcached">
+</p>
+
+# A Lightweight In-Memory Cache System
 
 Welcome to `zcached`, a nimble and efficient in-memory caching system resembling databases like Redis. This README acts as a comprehensive guide, aiding in comprehension, setup, and optimal utilization.
 
@@ -26,6 +30,22 @@ reactor; its connections run as cooperative fibers, not individual OS threads.
 remain synchronous; see [network architecture](docs/internals/network_architecture.md)
 for ownership, copying, cancellation, and platform requirements.
 
+`zcached-cli` is installed alongside the server. It executes one-shot protocol
+commands and manages the local `auth.zon` principals file:
+
+```sh
+zig-out/bin/zcached-cli PING
+ZCACHED_CLI_TOKEN=secret zig-out/bin/zcached-cli SET app:key value
+zig-out/bin/zcached-cli auth list --file ./auth.zon
+```
+
+See the [operations guide](docs/operations.md) for principal add/remove/rotate
+and remote `AUTH RELOAD` usage.
+
+For production deployment and day-to-day operation, see the
+[operations guide](docs/operations.md), including resource limits, persistence,
+logs, Docker, systemd, monitoring, and recovery checks.
+
 Storage uses `Memory -> Fabric -> Shard`. Fabric hashes keys onto
 `.memory.shard_count` shards (default 16); each shard owns a separate heap,
 map, and reader/writer lock. `.memory.default_capacity` (default 64) is the
@@ -49,16 +69,26 @@ shared shard locks and must be released with `deinit()`, even on early exit.
   handshake). `.network.request_timeout_ms` limits how long an incomplete frame
   can take to arrive, even if the client keeps sending fragments. `0` disables
   either timeout.
-- `.network.max_pending_response_bytes` flushes queued replies before processing
-  more pipelined requests. `0` disables the threshold. A single reply may exceed
-  it; it is not a hard cap on response size or allocated capacity.
+- `.max_request_size` bounds unread request bytes per connection. It protects
+  both fragmented and pipelined input; `0` disables the limit.
+- `.network.max_pipeline_commands` and `.network.max_pending_response_bytes`
+  split a pipeline into batches by command count or queued response bytes.
+  Reaching either boundary flushes the completed replies before processing the
+  rest. `0` disables the corresponding batch boundary.
+- `.network.max_response_bytes` rejects one encoded response that is too large
+  with `RESPONSE_TOO_LARGE`, before serializing the reply. A finite response cap,
+  together with the queued-response batch boundary, bounds response allocation
+  per connection. `0` disables the single-response cap.
 - `.snapshot.path` defaults to `./persist`. `.snapshot.interval_secs = 0` leaves
   snapshots manual (`SAVE`); a positive value schedules periodic saves.
   `.snapshot.keep_last = 0` keeps all files; a positive value keeps the newest
-  timestamped snapshots after a successful save. Use a dedicated directory.
-  If automatic snapshots and AOF are both enabled, startup replays **only
-  the AOF**; snapshots are backups and are not an automatic fallback for a
-  missing journal. Disable AOF to start from a snapshot.
+  timestamped snapshots after every successful manual or scheduled save. A
+  just-completed save is always retained, even if the system clock moved
+  backwards or an existing filename has a future timestamp. Use a dedicated
+  directory. On startup, the newest valid snapshot is restored first. When
+  AOF is enabled, the AOF is then replayed over that state, so its later changes
+  take precedence. AOF disabled means snapshot-only recovery. If there is no
+  valid snapshot, recovery begins with the AOF.
 - `.log.level` filters operational messages (`.debug`, `.info`, `.warning`,
   `.@"error"`). `log_network_payloads` separately controls payload logs and is
   disabled by default because request and response data may contain secrets.

@@ -1,8 +1,8 @@
 # Codifix
 
-[![CI](https://github.com/3vilM33pl3/codifix/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/3vilM33pl3/codifix/actions/workflows/ci.yml?query=branch%3Amain) [![Nightly](https://github.com/3vilM33pl3/codifix/actions/workflows/nightly.yml/badge.svg?branch=main&event=schedule)](https://github.com/3vilM33pl3/codifix/actions/workflows/nightly.yml?query=branch%3Amain) [![Release](https://img.shields.io/badge/release-v3.0.0-blue?style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.0.0) [![Release date](https://img.shields.io/github/release-date/3vilM33pl3/codifix?label=release%20date&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.0.0) [![Downloads](https://img.shields.io/github/downloads/3vilM33pl3/codifix/total?label=downloads&style=flat)](https://github.com/3vilM33pl3/codifix/releases) [![Docs](https://img.shields.io/website?url=https%3A%2F%2Fcodifix.dev%2Fdocs&label=docs&style=flat)](https://codifix.dev/docs)
+[![CI](https://github.com/3vilM33pl3/codifix/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/3vilM33pl3/codifix/actions/workflows/ci.yml?query=branch%3Amain) [![Nightly](https://github.com/3vilM33pl3/codifix/actions/workflows/nightly.yml/badge.svg?branch=main&event=schedule)](https://github.com/3vilM33pl3/codifix/actions/workflows/nightly.yml?query=branch%3Amain) [![Release](https://img.shields.io/badge/release-v3.1.0-blue?style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.1.0) [![Release date](https://img.shields.io/github/release-date/3vilM33pl3/codifix?label=release%20date&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.1.0) [![Downloads](https://img.shields.io/github/downloads/3vilM33pl3/codifix/total?label=downloads&style=flat)](https://github.com/3vilM33pl3/codifix/releases) [![Docs](https://img.shields.io/website?url=https%3A%2F%2Fcodifix.dev%2Fdocs&label=docs&style=flat)](https://codifix.dev/docs)
 
-[![License](https://img.shields.io/badge/license-AGPL--3.0--or--later%20%2F%20commercial-2563eb?style=flat)](#license) [![Rust 2024](https://img.shields.io/badge/Rust-2024-000000?logo=rust&logoColor=white&style=flat)](Cargo.toml) [![Linux](https://img.shields.io/badge/platform-Linux-333333?logo=linux&logoColor=white&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.0.0) [![macOS](https://img.shields.io/badge/platform-macOS-333333?logo=apple&logoColor=white&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.0.0) [![Windows](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.0.0) [![Stars](https://img.shields.io/github/stars/3vilM33pl3/codifix?label=stars&style=flat)](https://github.com/3vilM33pl3/codifix) [![Forks](https://img.shields.io/github/forks/3vilM33pl3/codifix?label=forks&style=flat)](https://github.com/3vilM33pl3/codifix/forks) [![Open issues](https://img.shields.io/github/issues/3vilM33pl3/codifix?label=open%20issues&style=flat)](https://github.com/3vilM33pl3/codifix/issues) [![Open PRs](https://img.shields.io/github/issues-pr/3vilM33pl3/codifix?label=open%20PRs&style=flat)](https://github.com/3vilM33pl3/codifix/pulls) [![Last commit](https://img.shields.io/github/last-commit/3vilM33pl3/codifix/main?label=last%20commit&style=flat)](https://github.com/3vilM33pl3/codifix/commits/main) [![Citation](https://img.shields.io/badge/citation-CITATION.cff-2563eb?style=flat)](CITATION.cff)
+[![License](https://img.shields.io/badge/license-AGPL--3.0--or--later%20%2F%20commercial-2563eb?style=flat)](#license) [![Rust 2024](https://img.shields.io/badge/Rust-2024-000000?logo=rust&logoColor=white&style=flat)](Cargo.toml) [![Linux](https://img.shields.io/badge/platform-Linux-333333?logo=linux&logoColor=white&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.1.0) [![macOS](https://img.shields.io/badge/platform-macOS-333333?logo=apple&logoColor=white&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.1.0) [![Windows](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white&style=flat)](https://github.com/3vilM33pl3/codifix/releases/tag/v3.1.0) [![Stars](https://img.shields.io/github/stars/3vilM33pl3/codifix?label=stars&style=flat)](https://github.com/3vilM33pl3/codifix) [![Forks](https://img.shields.io/github/forks/3vilM33pl3/codifix?label=forks&style=flat)](https://github.com/3vilM33pl3/codifix/forks) [![Open issues](https://img.shields.io/github/issues/3vilM33pl3/codifix?label=open%20issues&style=flat)](https://github.com/3vilM33pl3/codifix/issues) [![Open PRs](https://img.shields.io/github/issues-pr/3vilM33pl3/codifix?label=open%20PRs&style=flat)](https://github.com/3vilM33pl3/codifix/pulls) [![Last commit](https://img.shields.io/github/last-commit/3vilM33pl3/codifix/main?label=last%20commit&style=flat)](https://github.com/3vilM33pl3/codifix/commits/main) [![Citation](https://img.shields.io/badge/citation-CITATION.cff-2563eb?style=flat)](CITATION.cff)
 
 Codifix gives coding agents and developers durable project knowledge: decisions,
 fixes, evidence and handoffs that the next session can retrieve with citations.
@@ -15,14 +15,19 @@ questions, and synchronize selected knowledge for offline use. These workflows
 require their own setup and permissions; a local query does not automatically
 search other areas.
 
-[Website](https://codifix.dev) · [Documentation](https://codifix.dev/docs) · [Codifix v3.0.0](https://github.com/3vilM33pl3/codifix/releases/tag/v3.0.0)
+[Website](https://codifix.dev) · [Documentation](https://codifix.dev/docs) · [Codifix v3.1.0](https://github.com/3vilM33pl3/codifix/releases/tag/v3.1.0)
 
-[v3.0.0](docs/releases/3.0.0.md) is the current stable release.
+[v3.1.0](docs/releases/3.1.0.md) is the current stable release.
 The release inventory identifies the exact source commit and package bytes. The
 macOS packages are unsigned and not notarized; Windows remains a preview.
-Windows packages remain a preview of client/operator functionality, not a
-complete native server stack. Use `codifix urls` to inspect the configured
-application URLs.
+Use `codifix urls` to inspect the configured application URLs.
+
+## What’s new in 3.1
+
+Connect the separately distributed [Linux Desktop](https://codifix.dev/docs/desktop)
+app to a knowledge area, then choose a project. With [Network and Inbox](https://codifix.dev/docs/network-inbox)
+enabled, you can find enrolled specialists and follow a private task through to its receipt.
+Operators can [set up specialists](https://codifix.dev/docs/specialists) for reviewed Linear work, incident recovery and certificate operations.
 
 ## Start here
 
@@ -56,10 +61,12 @@ If you are joining an existing company installation, follow
 origin and device enrollment. For a new standalone installation, prerequisites,
 and verification, start with the
 [Install guide](https://codifix.dev/docs/install) or download the
-[v3.0.0](https://github.com/3vilM33pl3/codifix/releases/tag/v3.0.0).
+[v3.1.0](https://github.com/3vilM33pl3/codifix/releases/tag/v3.1.0).
 Upgrading an existing installation? Read the
-[Update guide](https://codifix.dev/docs/install/update) first: the v3 transition
-requires a breaking reinstall, not an in-place upgrade.
+[Update guide](https://codifix.dev/docs/install/update) first. From 3.0.0, back up
+PostgreSQL and the instance configuration before applying the additive 3.1 migrations.
+Upgrades from the older v2 product require a separate reinstall procedure.
+
 The setup wizard configures the machine once and the project you are working
 in:
 

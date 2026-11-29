@@ -222,6 +222,22 @@ To run everything in containers instead, with the app on http://localhost:8080:
 docker compose up --build
 ```
 
+CI builds both images on every pull request and checks that the page and the API answer
+through the web server. Each commit to main publishes them to GitHub Container Registry as
+`ghcr.io/heek1/prooffit-api` and `ghcr.io/heek1/prooffit-web`, tagged `sha-<commit>` and
+`latest`.
+
+The demo's hosting is described in [`render.yaml`](render.yaml), a Render Blueprint: the API
+from its Dockerfile in Frankfurt, checked at `/health/ready` before a deploy goes live, and
+the page as a static site. Secrets (the database, the Gemini and GitHub keys) are declared
+there without values and are entered in Render. CI checks the file against Render's schema.
+
+Migrations are not applied by the running API in production. Each commit to main builds an
+EF Core migrations bundle in CI and applies it to the database once the tests pass, and
+Render deploys the commit only after its checks have passed, so new code always starts on a
+ready schema ([record 0011](docs/decisions/0011-migrations-run-before-deploy.md)). Locally and
+in Docker Compose the API still migrates on start.
+
 ## Configuration
 
 Everything is optional. With nothing set, analyses use the keyword engine and GitHub is read
@@ -260,6 +276,11 @@ The guarantees about evidence are also checked as properties (FsCheck): matcher 
 generated to be as wrong as a model can be, with invented ids, line numbers outside the resume
 and facts that were never gathered, and every verdict must still cite evidence that exists.
 
+Architecture tests (NetArchTest) keep dependencies pointing one way: the domain uses nothing
+else in the API, storage uses no feature, the matching core knows nothing of the database, the
+web or Gemini (only the model interface), and resumes, vacancies and the model client stand
+alone. GitHub reuses the skill catalogue but not the analysis pipeline.
+
 ```bash
 cd backend && dotnet test
 ```
@@ -271,6 +292,10 @@ badge above current. To see it locally:
 ```bash
 cd backend && dotnet tool restore && dotnet test --collect:"XPlat Code Coverage" --results-directory TestResults
 ```
+
+The frontend's tests cover the report's logic as plain functions, and its components with
+Testing Library in jsdom: the requirement list with its verdicts and quoted evidence, editing
+requirements and comparing again, and deleting a report after a confirmation.
 
 ```bash
 cd frontend && npm run lint && npm test && npm run build

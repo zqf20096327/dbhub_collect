@@ -1,8 +1,7 @@
 # onyxdb
 
 A SQL database built from scratch in Rust, with the standard library only, to
-understand how databases work inside. The reading behind each part is in
-[engineering-notes](https://github.com/PPRAMANIK62/engineering-notes).
+understand how databases work inside.
 
 **Early work in progress.** The storage foundation is done. The first version
 you can run, a crash-safe key-value store (M1), is next.
@@ -31,32 +30,31 @@ This runs today: write two keys, change one without a sync, crash, and open
 again.
 
 ```rust
-use std::sync::Arc;
+use filesystem::{FilePath, FileSystem};
 use kv::{Batch, Kv, Model};
-use vfs::Mem;
 
-let disk = Arc::new(Mem::new());
-let db = Model::create(disk.clone(), "kv").unwrap();
+let mut file_system = FileSystem::memory();
+let directory = FilePath::new("kv").expect("a valid path");
+let mut db = Model::create(&mut file_system, &directory).expect("a new store");
 
 // Applied with sync: on disk when apply returns.
 let mut batch = Batch::new();
-batch.put("apple", "red").unwrap();
-batch.put("pear", "green").unwrap();
-db.apply(batch, true).unwrap();
+batch.put(b"apple", b"red").expect("small");
+batch.put(b"pear", b"green").expect("small");
+db.apply(&mut file_system, &batch, true).expect("synced");
 
 // Not synced, so a crash may lose it.
-let mut batch = Batch::new();
-batch.delete("pear").unwrap();
-db.apply(batch, false).unwrap();
-drop(db);
+batch.clear();
+batch.delete(b"pear").expect("small");
+db.apply(&mut file_system, &batch, false).expect("applied");
 
 // Cut the power. The seed picks which unsynced writes survive.
-disk.crash(1);
+file_system.memory_mut().crash(1);
 
-let db = Model::open(disk, "kv").unwrap();
-assert_eq!(db.get(b"apple").unwrap(), Some(b"red".to_vec()));
+let mut db = Model::open(&mut file_system, &directory).expect("it recovers");
+assert_eq!(db.get(&mut file_system, b"apple").expect("readable"), Some(&b"red"[..]));
 // "green" after crash(1), where the delete was lost; None after crash(2).
-println!("{:?}", db.get(b"pear").unwrap());
+println!("{:?}", db.get(&mut file_system, b"pear").expect("readable"));
 ```
 
 ## The layers
@@ -80,18 +78,18 @@ The whole design, and how much of it exists. The decisions are in
      bufpool          │                                       done
         │             │
      pagefile        wal  pages; the log                      done; wal part 1 done
-        └──── vfs ────┘   every file operation                done
+        └ filesystem ┘   every file operation                done
 ```
 
 ## Crates
 
 | Crate | What it is | State |
 |---|---|---|
-| [`vfs`](crates/vfs) | every file operation behind a trait, and a file system in memory that can crash | done |
+| [`filesystem`](crates/filesystem) | every file operation, on disk or in memory | done |
 | [`pagefile`](crates/pagefile) | a file of fixed-size, checksummed pages | done |
 | [`bufpool`](crates/bufpool) | a buffer pool that caches pages | done |
 | [`wal`](crates/wal) | a write-ahead log | part 1 done |
-| [`kv`](crates/kv) | the key-value interface, a model engine, and a test suite for any engine | done |
+| [`kv`](crates/kv) | the key-value interface, a model engine, and a test suite | done |
 | `btree` | a B+tree engine | planned |
 | `lsm` | a log-structured merge tree engine | planned |
 | `mvcc` | transactions: snapshots, locks, isolation levels | planned |
@@ -103,9 +101,9 @@ The whole design, and how much of it exists. The decisions are in
 
 ```mermaid
 flowchart LR
-  vfs --> pagefile --> bufpool
-  vfs --> wal
-  vfs --> kv
+  filesystem --> pagefile --> bufpool
+  filesystem --> wal
+  filesystem --> kv
   kv --> mvcc --> sql --> server
   wire --> server
   wire --> client
@@ -126,26 +124,37 @@ flowchart LR
 Each milestone is a version that runs. When one is done, it gets a short demo
 here.
 
-| Milestone | What it adds | Parts built | State |
-|---|---|---|---|
-| M0 | pages on disk, cached and checksummed | `vfs`, `pagefile`, `bufpool` | done |
-| M1 `v0.1` | a key-value store on a B-tree that survives `kill -9`, with a command line | `wal` (records, sync, replay), `kv`, `btree`, `onyxdb` (data directory, recovery) | in progress |
-| M2 `v0.2` | SQL in a shell, one table per query, transactions taking turns | `mvcc` (versions, snapshots), `sql`, `client` (the shell) | planned |
-| M3 `v0.3` | the shell and other programs over the network | `wire`, `server`, `client` (the library) | planned |
-| M4 `v0.4` | many clients at the same time, every isolation level correct | `wal` (group commit, checkpoints), `btree` (concurrency), `mvcc` (locks, isolation levels), `server` (thread pool) | planned |
-| M5 `v0.5` | indexes, joins, queries bigger than memory, an optimizer | `sql` (indexes, joins, spilling, statistics), `wire` and `client` (prepared statements) | planned |
-| M6 `v1.0` | a second engine, and the whole design proven | `lsm`, `onyxdb` (engine choice, integrity check, backup) | planned |
+| Milestone | What it adds | State |
+|---|---|---|
+| M0 | pages on disk, cached and checksummed | done |
+| M1 `v0.1` | a key-value store on a B-tree that survives `kill -9`, with a shell | in progress |
+| M2 `v0.2` | SQL in a shell, one table per query, transactions taking turns | planned |
+| M3 `v0.3` | the shell and other programs over the network | planned |
+| M4 `v0.4` | many clients at the same time, every isolation level correct | planned |
+| M5 `v0.5` | indexes, joins, queries bigger than memory, an optimizer | planned |
+| M6 `v1.0` | a second engine, and the whole design proven | planned |
+
+| Milestone | Parts built |
+|---|---|
+| M0 | `filesystem`, `pagefile`, `bufpool` |
+| M1 | `wal` (records, sync, replay), `kv`, `btree`, `onyxdb` (data directory, recovery) |
+| M2 | `mvcc` (versions, snapshots), `sql`, `client` (the shell) |
+| M3 | `wire`, `server`, `client` (the library) |
+| M4 | `wal` (group commit, checkpoints), `mvcc` (locks, isolation levels), `server` (queue) |
+| M5 | `sql` (indexes, joins, spilling, statistics), `wire` and `client` (prepared statements) |
+| M6 | `lsm`, `onyxdb` (engine choice, integrity check, backup) |
 
 ## Build and test
 
 ```text
-scripts/check.sh                       std only, fmt, clippy, docs, tests
+cargo xtask check                      std only, fmt, clippy, docs, tests
 git config core.hooksPath .githooks    run the fast checks before each commit
 cargo doc --open
 ```
 
-`rust-toolchain.toml` pins the compiler version. CI runs `scripts/check.sh` on
-every push.
+`rust-toolchain.toml` pins the compiler version. CI runs `cargo xtask check` on
+every push. The rules for all code are in
+[docs/design-standards.md](docs/design-standards.md).
 
 ## License
 

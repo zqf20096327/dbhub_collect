@@ -1,21 +1,21 @@
 # DITAEditor
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v1.5.0-blue.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.8.0-blue.svg)](CHANGELOG.md)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-339933.svg)](package.json)
-[![Download macOS](https://img.shields.io/badge/download-macOS%20arm64-1d4ed8.svg)](https://github.com/Ericfeng84/DITAEditor/releases/latest/download/DITAEditor-1.5.0-mac-arm64.dmg)
-[![Download Windows](https://img.shields.io/badge/download-Windows%20x64-1d4ed8.svg)](https://github.com/Ericfeng84/DITAEditor/releases/latest/download/DITAEditor-1.5.0-win-x64.exe)
+[![Download macOS](https://img.shields.io/badge/download-macOS%20arm64-1d4ed8.svg)](https://github.com/Ericfeng84/DITAEditor/releases/latest/download/DITAEditor-1.8.0-mac-arm64.dmg)
+[![Download Windows](https://img.shields.io/badge/download-Windows%20x64-1d4ed8.svg)](https://github.com/Ericfeng84/DITAEditor/releases/latest/download/DITAEditor-1.8.0-win-x64.exe)
 
 **简体中文** · [English](README.en.md)
 
-面向技术文档团队的 **Web DITA 1.3 结构化写作工作台**：ProseMirror 可视化编辑与 CodeMirror 6 XML 源码双模，可折叠**文档大纲视图**与受 DITA 1.3 内容模型约束的拖拽重排，可视化 Map / Bookmap 编排，单一信息源语义引擎（Keyspace 键管理 / Conref / DITAVAL），**干净基线 + 个人草稿叠加层**的本地 Git 版本管理、检出锁与可视化 Diff，DITA-OT 4.x 权威校验与带主题的 HTML5 / 中文 PDF 发布，AI 片段级辅助，以及手册级 Topic 委派 —— 全部以标准 DITA XML 为唯一事实源，100% 无损往返、最小化 Git Diff。
+面向技术文档团队的 **Web DITA 1.3 结构化写作工作台**：ProseMirror 可视化编辑与 CodeMirror 6 XML 源码双模，可折叠**文档大纲视图**与受 DITA 1.3 内容模型约束的拖拽重排，可视化 DITA Map 编排，单一信息源语义引擎（Keyspace 键管理 / Conref / DITAVAL），**干净基线 + 个人草稿叠加层**的本地 Git 版本管理、检出锁与可视化 Diff，**成对翻译与双语审校**，DITA-OT 4.x 权威校验与带主题的 HTML5 / 中文 PDF 发布，AI 片段级辅助，以及手册级 Topic 委派 —— 全部以标准 DITA XML 为唯一事实源，100% 无损往返、最小化 Git Diff。
 
-> **v1.5.0**（Phase 0–13）· [更新日志](CHANGELOG.md) · [MIT 许可](LICENSE) · [架构基线与路线图](docs/architecture-and-plan.md) · [工程约定](AGENTS.md)
+> **v1.8.0**（Phase 0–16）· [更新日志](CHANGELOG.md) · [MIT 许可](LICENSE) · [架构基线与路线图](docs/architecture-and-plan.md) · [工程约定](AGENTS.md)
 
 | 在线体验 | 地址 | 说明 |
 | :--- | :--- | :--- |
 | 官网与双语文档站 | https://ericfeng84.github.io/DITAEditor/ | Astro 静态站，含 DITA 沙箱与全文搜索（英文入口 `/en/`） |
-| 完整版工作台 | https://www.cemplatformcvs.cloud/dita | GCP Cloud Run（子路径反代）：DITA-OT 4.2.1 严格校验、HTML5 主题与 Noto CJK PDF、Git 锁与 AI（[部署指南](docs/deploy-gcp-cloudrun.md)） |
+| 完整版工作台 | https://www.cemplatformcvs.cloud/dita | GCP Cloud Run（子路径反代）：DITA-OT 4.2.1 严格校验、HTML5 主题与 Noto CJK PDF、Git 锁与 AI（[部署指南](docs/deploy/gcp-cloudrun.md)） |
 | 纯浏览器离线版 | https://ericfeng84.github.io/DITAEditor/workbench/ | 内存中运行 `demo-dita-project`，无服务端 Git / 发布 / AI |
 
 ## 目录
@@ -52,6 +52,12 @@
 **DITA-OT 4.x 严格校验与异步 HTML5 / 中文 PDF 发布** — 发布对话框集中选择 Root Map、HTML5 / PDF、DITAVAL 与标题，实时展示运行时、构建命令、`build.log`、发布历史与产物；严格校验展示真实退出码、耗时与 `DOTJ` / `DOTX` 诊断并可跳回源码行列。PDF 使用纯 XML 的 Noto CJK font-mappings 插件，零自定义 Java 代码。
 
 ![发布对话框、构建日志与 HTML5 / PDF 产物](docs/pic/publish.webp)
+
+**成对翻译与双语审校（Phase 16）** — 目标语言是一本真实手册：左侧语言血缘展示 `zh-CN → ar-SA → uk-UA → en-US` 的多级关系与进度，右侧按文件列出「待处理 / 翻译中 / 待审校 / 待签入 / 已同步」状态、场景提示与批量操作；进入双语审校后可左右对照、逐段编辑、补插缺失行内标签并实时运行术语与 QA 检查。
+
+![翻译中心：语言血缘、流水线状态与按文件同步](docs/pic/translation-center.webp)
+
+![双语审校：左右对照、逐段 QA 与标签守恒](docs/pic/bilingual-review.webp)
 
 <details>
 <summary>展开更多截图（任务面板、双语界面、双栏对比、Git/Diff、严格校验、PDF 输出、AI 助手与 AI Diff）</summary>
@@ -131,15 +137,15 @@
 
 </details>
 
-### 4. 可视化 Map / Bookmap 树与多文件工作台
+### 4. 可视化 DITA Map 树与多文件工作台
 
-三栏可拖拽工作台 + 无损 Map / Bookmap DOM 引擎：拖拽调整 `topicref` / `mapref` / `topichead` / `chapter` / `keydef` 层级与顺序，同时原位保留 `<reltable>`、`<topicmeta>`、注释与 PI；配合多 Tab 编辑与项目级问题诊断面板。
+三栏可拖拽工作台 + 无损 DITA Map DOM 引擎：拖拽调整 `topicref` / `mapref` / `topichead` / `topicgroup` / `keydef` 层级与顺序，同时原位保留 `<reltable>`、`<topicmeta>`、注释与 PI；配合多 Tab 编辑与项目级问题诊断面板。
 
 <details>
 <summary>实现细节</summary>
 
 - **三栏可拖拽工作台**（`react-resizable-panels`）：左侧在「项目文件」「Map 结构树（`react-arborist`）」与「Keys 键空间」间切换；顶部提供 Root Map 选择器、DITAVAL 条件配置选择器与三态投影开关，以及快捷新建 / 导入 / 导出入口。
-- **无损 Map / Bookmap DOM 引擎**：拖拽调整层级与顺序，右键按模板新建并挂载 Topic、挂载已有文件、编辑节点属性、一键查看 Map 源码。
+- **无损 DITA Map DOM 引擎**：拖拽调整层级与顺序，右键按模板新建并挂载 Topic、挂载已有文件、编辑节点属性、一键查看 Map 源码。
 - **多 Tab 编辑与问题诊断**：多文档标签页、未保存状态追踪、单文件 / 全部保存、还原基线；底部项目级诊断面板汇总 XML 良构错误、断链 `href`、循环 `<mapref>`、缺失图片、未定义 `keyref`、非法 / 循环 `conref` 与 `.ditaval` 语法错误。
 
 </details>
@@ -165,7 +171,7 @@ Fastify 5 + Zod 提供工作区扫描、文件 CRUD、批量导入与按分支�
 <details>
 <summary>实现细节</summary>
 
-- **内置示例项目**：默认加载 `samples/demo-dita-project/`（`product-manual.ditamap`、`admin-book.bookmap`、公共复用库 `shared/common-reuse.dita`、`filters/cloud-edition.ditaval` & `onprem-admin.ditaval`、嵌套子 Map、Concept/Task/Reference 文档与 SVG 架构图），离线内存模式体验一致。
+- **内置示例项目**：首次启动把 `samples/demo-dita-project/` 模板拷贝为 `.dita-workspaces/demo-dita-project/`（`product-manual.ditamap`、`maps/admin-book.ditamap`、公共复用库 `shared/common-reuse.dita`、`filters/cloud-edition.ditaval` & `onprem-admin.ditaval`、嵌套子 Map、Concept/Task/Reference 文档与 SVG 架构图），此后它作为可编辑的内置手册；`samples/` 只作只读模板，不会因编辑而污染仓库工作区。离线内存模式体验一致。
 - **路径安全**：`resolveSafeWorkspacePath` 拦截路径穿越（`..`）、绝对路径、空字节与符号链接逃逸。
 - **资产管线**：Multipart 图片上传（`.png` / `.jpg` / `.jpeg` / `.gif` / `.svg` / `.webp` / `.avif`，单文件上限 10 MB），自动计算相对文档的 POSIX `href` 并提供预览路由。
 
@@ -259,6 +265,21 @@ AI 只输出被替换区间的 XML，由 `@dita/core` 按源码偏移无损拼�
 
 </details>
 
+### 13. 成对翻译与双语审校（Phase 16）
+
+目标语言不是翻译库里的一个字段，而是一本**真实手册**：独立目录、Git 仓库、分支、锁、草稿层与发布主题。翻译中心把源手册与目标手册按文件配对，按 Git 差异做段落级增量翻译，再逐段双语审校、应用草稿并签入目标基线；语言血缘支持任意深度（如 `zh-CN → en-US → ar-SA`）。
+
+<details>
+<summary>实现细节</summary>
+
+- **语言家族与配对**：`translation_links` 记录源/目标手册、分支与语言，`translation_file_states` 记录文件水位；可新建目标手册骨架或绑定已有手册，配对只建立映射，不复制 DITA 内容，解除配对不删除译文。
+- **增量同步与复用**：`git diff -M` 识别新增、修改、重命名与删除，跳过仅元数据变更；`S0 × S1 × T0` 三方段落对齐后直接复用未变段落（`unchanged`），`codeblock` / `pre` / `conref` / `translate="no"` 原样保护，结构匹配率低于 50% 时退化为带旧译参考的整篇重译。
+- **双语审校**：左右对照 / 双语交错 / 沉浸对照 / XML 差异四种视图；逐段富文本或 XML 编辑，缺标签可一键补插，`id` / `href` / `keyref` / `conref` 等属性必须与源文一致，实时提示术语、禁用译法、DNT、占位符与良构问题。
+- **术语库与 QA**：全局或手册级术语库支持同义词、大小写敏感、DNT / 禁用译法、多目标语言与 CSV / JSON / TBX-Basic 导入导出（先预检再写库）；可选独立 AI 审校与临时目录中的 DITA-OT 严格校验。
+- **签入才生效**：译文先写入目标 `working_drafts`（仅本人可见），签入后才推进目标分支 `HEAD`；翻译上下文只读源/目标基线，不读取他人草稿，应用时仍检查目标文件锁。
+
+</details>
+
 ---
 
 ## 系统架构与技术栈
@@ -267,11 +288,11 @@ AI 只输出被替换区间的 XML，由 `@dita/core` 按源码偏移无损拼�
 
 ```mermaid
 flowchart LR
-    Web["@dita/web (React 19 + Vite)<br/>ProseMirror 可视化 / CodeMirror 6 / 文档大纲 / Map 树 / Keys & DITAVAL"]
-    API["@dita/api (Fastify 5 + Zod)<br/>工作区 CRUD / 增量语义索引 / 资产 / 身份 / Git / 检出锁 / 草稿叠加层"]
+    Web["@dita/web (React 19 + Vite)<br/>ProseMirror 可视化 / CodeMirror 6 / 文档大纲 / Map 树 / Keys & DITAVAL<br/>翻译中心 / 双语审校"]
+    API["@dita/api (Fastify 5 + Zod)<br/>工作区 CRUD / 增量语义索引 / 资产 / 身份 / Git / 检出锁 / 草稿叠加层<br/>成对翻译队列 / 术语库"]
     Core["@dita/core (Isomorphic Kernel)<br/>slimdom + fontoxpath / PM Schema / CALS / Map / Keyspace / Conref / DITAVAL"]
-    FS[("本地 DITA 工作区<br/>默认 samples/demo-dita-project")]
-    DB[("SQLite + Drizzle<br/>身份 / 检出锁 / 草稿叠加层 / 发布任务")]
+    FS[("本地 DITA 工作区<br/>示例模板的可写副本")]
+    DB[("SQLite + Drizzle<br/>身份 / 检出锁 / 草稿叠加层 / 发布任务 / 翻译配对与术语库")]
     GIT[("本地 Git 仓库 + 分支 worktree<br/>无外部托管平台")]
     CLI["DITA-OT 4.x CLI<br/>DITA 1.3 严格校验 + HTML5/PDF + Noto CJK 插件"]
 
@@ -311,10 +332,10 @@ DITAEditor/
 │       │   ├── xml/            # slimdom 解析、位置追踪、确定性序列化、XPath、DOM 对比
 │       │   ├── model/          # DITA 1.3 元素元数据、内容约束与属性规则表
 │       │   ├── cals/           # OASIS CALS 表格 <-> colspan/rowspan 双向转换
-│       │   ├── map/            # Map/Bookmap DOM 树引擎与 POSIX 路径工具
+│       │   ├── map/            # DITA Map DOM 树引擎与 POSIX 路径工具
 │       │   ├── ditaval/        # .ditaval 解析、多值/分组条件求值与 Flag 合并
 │       │   ├── semantics/      # BFS Keyspace、Conref/Conkeyref 解析、DFS 环路检测与增量索引
-│       │   ├── templates/      # Topic (concept/task/reference/topic) 与 Map/Bookmap 模板
+│       │   ├── templates/      # Topic (concept/task/reference/topic) 与 DITA Map 模板
 │       │   ├── ai/             # AI 目标片段定位、候选 XML 规整、无损拼接校验与 DITA 约束摘要
 │       │   └── prosemirror/    # ProseMirror Schema 与 slimdom <-> PM Doc 无损双向转换
 │       └── test/fixtures/      # 10 份复杂 DITA 1.3 黄金往返测试样本
@@ -354,19 +375,15 @@ DITAEditor/
 ├── .github/workflows/          # deploy-site.yml / deploy-hf-space.yml / deploy-cloudrun.yml / release-desktop.yml
 ├── deploy/                     # 云端托管配置（huggingface/ 与 gcp/：cloudbuild.yaml、deploy-cloudrun.sh）
 ├── samples/
-│   └── demo-dita-project/      # 开箱即用的多变体 DITA 1.3 演示项目（Map/Bookmap/复用库/DITAVAL/SVG）
+│   └── demo-dita-project/      # 开箱即用的多变体 DITA 1.3 演示项目（Map/复用库/DITAVAL/SVG）
 ├── docs/
+│   ├── README.md               # 文档总导航（现行设计、ADR、部署指南与历史规划索引）
 │   ├── architecture-and-plan.md # 完整架构设计基线与分阶段实施路线
-│   ├── deploy-gcp-cloudrun.md  # GCP Cloud Run 低成本试用部署、子路径反代与 WIF 自动发布指南
-│   ├── deploy-huggingface-spaces.md # Hugging Face Spaces 单容器部署指南
-│   ├── deploy-github-pages.md  # GitHub Pages 官网与离线工作台部署指南
-│   ├── phase12-html-themes-plan.md # Phase 12 HTML5 发布样式主题与模板蓝图
-│   ├── phase13-versioning-overlay-plan.md # Phase 13 干净基线与个人草稿叠加层方案
-│   ├── key-management-integration-plan.md # Keyspace 键管理与新建 Key 工作流方案
-│   ├── checkin-validation-ai-fix-plan.md  # 检入校验门禁与 AI 修复闭环方案
+│   ├── design/                 # 现行专题设计与跨包契约（版本管理模型、写作合规、内容复用、AI 契约）
+│   ├── deploy/                 # 部署指南（GCP Cloud Run、Hugging Face Spaces、GitHub Pages）
 │   ├── adr/                    # 架构决策记录（手册工作区、请求隔离、软委派、草稿叠加层）
-│   ├── phase7-site-plan.md     # Phase 7 官网/沙箱/文档站蓝图
-│   ├── phase6-ai-contract.md   # Phase 6 AI 接口/SSE/DB/前端集成契约
+│   ├── dita/                   # DITA 1.3 主题编写规范参考（topic / concept / task / reference）
+│   ├── plans/                  # 已完成阶段规划蓝图与专项修复方案归档（Phase 6–14 / v1.5.0）
 │   └── pic/                    # 工作台界面截图
 ├── dita-ot-plugins/            # DITA-OT 4.x 插件与静态发布主题（纯 XML/CSS/JS，零 Java 代码）
 │   ├── com.ditaeditor.pdf-cjk/ # 中文 PDF 字体映射插件（Noto CJK）
@@ -438,7 +455,10 @@ pnpm dev
 - **macOS (Apple Silicon `arm64`)**：`DITAEditor-<version>-mac-arm64.dmg` / `.zip`
 - **Windows (`x64`)**：`DITAEditor-<version>-win-x64.exe`（NSIS 安装程序）/ `.zip`（便携版）
 
-桌面端在主进程内嵌 `@dita/api`（仅监听 `127.0.0.1` 随机端口），内置中文 PDF 字体插件与示例项目；所有工作区、SQLite 数据库（`dita-editor.sqlite`）、分支 `git worktree` 与发布产物均保存在系统用户数据目录（`app.getPath('userData')`，可通过环境变量 `DITA_DESKTOP_DATA_DIR` 覆盖）。轻量版会自动探测本机已安装的 Git 与 DITA-OT 4.x（若未安装，编辑、Map 编排、Keys/Conref/DITAVAL 与 AI 辅助仍可正常使用）。
+桌面端在主进程内嵌 `@dita/api`（仅监听 `127.0.0.1` 随机端口），内置中文 PDF 字体插件与示例项目；所有工作区、SQLite 数据库（`dita-editor.sqlite`）、`git worktree` 与发布产物默认保存在系统用户数据目录（`app.getPath('userData')`，可通过环境变量 `DITA_DESKTOP_DATA_DIR` 覆盖）。轻量版会在启动时补齐常见本机工具 `PATH` 并通过 `GET /api/runtime/environment` 自动探测 **Git**、**Java**、**DITA-OT 4.x**、**Noto CJK 字体**与 **MarkItDown / Docling** 文档导入解析器（缺失时纯编辑、Map 编排、Keys/Conref/DITAVAL 与 AI 辅助仍可正常使用）：
+
+- **更改默认存储文件夹**：点击顶栏「桌面设置」（或快捷键 `Cmd/Ctrl+,`）打开「存储位置」页签，可一键在系统文件管理器打开当前目录，或通过原生目录选择器更换默认存储位置；切换前会预检目录可写性与嵌套冲突，并支持**迁移当前数据**（自动执行 SQLite WAL 刷盘、重写数据库与 `workspaces.json` 绝对路径并清理旧 worktree 指针）、**直接使用目标目录已有数据**、**初始化全新工作区**及**恢复系统默认位置**。
+- **插件安装与环境引导**：缺失核心依赖时工作台首页会显示可关闭的引导横幅，发布、严格校验与文档导入弹窗也提供直达入口；「插件与运行环境」页签按 macOS / Windows 展示各插件实时状态、一键复制安装命令与官方下载链接，并支持直接通过目录选择器指定已解压的 `DITA_OT_HOME` 或 Noto CJK 字体目录（无需重启即可生效）。
 
 > 未配置商业代码签名证书的开源构建首次启动时：macOS 如遇 Gatekeeper 提示可执行 `xattr -cr /Applications/DITAEditor.app`；Windows SmartScreen 点击「更多信息 → 仍要运行」。
 
@@ -467,7 +487,7 @@ CSC_IDENTITY_AUTO_DISCOVERY=false pnpm --filter @dita/desktop run dist:win   # W
 GCP_PROJECT_ID="<你的GCP项目ID>" ./deploy/gcp/deploy-cloudrun.sh
 ```
 
-完整架构说明、子路径反代配置、WIF 无密钥 CI 配置、Artifact Registry 清理策略与一键清零费用命令详见 **[docs/deploy-gcp-cloudrun.md](docs/deploy-gcp-cloudrun.md)**（另提供 [Hugging Face Spaces](docs/deploy-huggingface-spaces.md) 与 [GitHub Pages](docs/deploy-github-pages.md) 部署指南）。
+完整架构说明、子路径反代配置、WIF 无密钥 CI 配置、Artifact Registry 清理策略与一键清零费用命令详见 **[docs/deploy/gcp-cloudrun.md](docs/deploy/gcp-cloudrun.md)**（另提供 [Hugging Face Spaces](docs/deploy/huggingface-spaces.md) 与 [GitHub Pages](docs/deploy/github-pages.md) 部署指南）。
 
 ### 方式五：仅编辑 / 语义写作（不安装 DITA-OT）
 
@@ -482,7 +502,7 @@ GCP_PROJECT_ID="<你的GCP项目ID>" ./deploy/gcp/deploy-cloudrun.sh
 | :--- | :--- | :--- |
 | `PORT` | `3001` | Fastify 服务监听端口 |
 | `DITA_BASE_PATH` | 空 | 反向代理子路径前缀（如 `/dita`）；Fastify 通过 `rewriteUrl` 自动剥离，配合构建期 `VITE_BASE=/dita/` |
-| `DITA_WORKSPACE_DIR` | `samples/demo-dita-project` | 启动时默认打开的本地 DITA 项目目录 |
+| `DITA_WORKSPACE_DIR` | `<DITA_IMPORTS_DIR>/demo-dita-project` | 内置手册所在的可编辑工作区；未设置时首次启动从只读模板 `samples/demo-dita-project` 拷贝 |
 | `DITA_IMPORTS_DIR` | `.dita-workspaces` | 导入项目、SQLite 数据库（`dita-editor.sqlite`）与分支 `git worktree` 的存放根目录 |
 | `DITA_LOCK_TTL_HOURS` | `72` | 检出锁过期提示阈值（小时，仅界面提醒，不自动删锁） |
 | `DITA_OT_HOME` / `DITA_HOME` | 空 | DITA-OT 4.x 安装目录；未设置时自动探测常见目录，最后回退 `PATH` 中的 `dita` |
@@ -515,9 +535,9 @@ GCP_PROJECT_ID="<你的GCP项目ID>" ./deploy/gcp/deploy-cloudrun.sh
 
 | 入口 | 内容 |
 | :--- | :--- |
-| `/` · `/en/` | 中英双语官网首页：Hero、真实工作台多 Tab 展台（手册工作台 / 三栏编辑 / 双模 / 单一信息源 / 发布 / AI）、CCMS / Markdown 对照表、「改一字仅变一行 XML」微演示、九大能力深度展台（含文档大纲视图）、单容器架构全景、Docker / pnpm / AI 三条快速启动路径 |
+| `/` · `/en/` | 中英双语官网首页：Hero、真实工作台多 Tab 展台（手册工作台 / 三栏编辑 / 双模 / 单一信息源 / 发布 / AI / 成对翻译）、CCMS / Markdown 对照表、「改一字仅变一行 XML」微演示、十大能力深度展台（含文档大纲视图与双语审校）、单容器架构全景、Docker / pnpm / AI 三条快速启动路径 |
 | `/workbench/` | **纯浏览器三栏离线工作台**：由 `@dita/web` 以 `VITE_STATIC_DEMO=true` 构建并合包发布，运行多文件示例项目、Map 树、可视化/源码双模编辑与 Keys/Conref/DITAVAL（不含服务端 Git、DITA-OT 发布与 AI 代理） |
-| `/docs/*` · `/en/docs/*` | 六篇对称文档（简介、Docker 快速开始、本地开发与字体配置、功能导览、AI 配置、架构参考），带页内 TOC、代码一键复制与中英静态全文检索（`Cmd/Ctrl+K`，Pagefind） |
+| `/docs/*` · `/en/docs/*` | 九篇对称文档（简介、Docker 快速开始、本地开发与字体配置、功能导览、AI 配置、成对翻译与双语审校、DITA 规范速查、架构参考），带页内 TOC、代码一键复制与中英静态全文检索（`Cmd/Ctrl+K`，Pagefind） |
 
 首页「改一个字，只变一行 XML」微演示以 `client:visible` 懒加载，首屏不加载 ProseMirror / CodeMirror chunk。
 
@@ -527,7 +547,7 @@ pnpm --filter @dita/site build    # 静态产物 + Pagefind 索引
 pnpm --filter @dita/site test     # 双语字典/文档 slug 对称性与预设往返无损
 ```
 
-部署：`.github/workflows/deploy-site.yml` 在 `main` 推送时构建 `@dita/site` 与离线版 `@dita/web`（输出至 `/workbench/`）并发布到 GitHub Pages（详见 [docs/deploy-github-pages.md](docs/deploy-github-pages.md)）；`SITE_URL` / `SITE_BASE` 通过仓库变量覆盖根路径或子路径（如 `/DITAEditor/`）。
+部署：`.github/workflows/deploy-site.yml` 在 `main` 推送时构建 `@dita/site` 与离线版 `@dita/web`（输出至 `/workbench/`）并发布到 GitHub Pages（详见 [docs/deploy/github-pages.md](docs/deploy/github-pages.md)）；`SITE_URL` / `SITE_BASE` 通过仓库变量覆盖根路径或子路径（如 `/DITAEditor/`）。
 
 ---
 
@@ -538,16 +558,16 @@ pnpm -r build && pnpm -r typecheck && pnpm -r test   # 全量
 pnpm build && pnpm typecheck && pnpm test            # 或 Turborepo 快捷脚本
 ```
 
-当前测试覆盖 **807/807 Vitest 全部通过**：
+当前测试覆盖 **1351 项 Vitest 全部通过（另 1 项跳过）**：
 
 <details>
 <summary>展开各包测试明细</summary>
 
-- `@dita/core`（232 项）：10 份复杂 DITA 1.3 黄金往返、未知/特化元素透传、OASIS CALS 表格网格计算、XML 解析/XPath 3.1、规则与模板、Phase 9 顺序/基数内容模型校验、Map/Bookmap 无损操作（含 `<keydef>` 增删改与降噪）、DITAVAL 条件求值（多值/分组/Flag/冲突配色）、BFS Keyspace + `keyscope`、Conref/Conkeyref/`conrefend` 展开与 DFS 环路检测、AI 片段定位与无损拼接，以及 Phase 14 Markdown 大纲切片、Base64 图片剥离与无损 Map 挂载。
-- `@dita/web`（356 项）：ProseMirror ↔ XML 桥接、表格命令、行内气泡栏、块级手柄与变换、顺序引导与结构装饰、CodeMirror DITA 补全（含 `keyref` / `conkeyref` / 条件属性语义补全）、Map 树工具与 DITAVAL 投影、可视化语义装饰无损往返断言、复用属性值组装、Phase 4 身份/锁只读投影、Phase 8 双语目录对称与源码硬编码中文扫描、Phase 10 手册工作台路由与防丢逻辑、文档大纲模型/拖拽重排、Keyspace 键管理与检入校验门禁，以及 Phase 14 导入进度步骤状态测试。
-- `@dita/api`（185 项）：内置示例项目零错误校验、55 个 Topic + 4 个嵌套子 Map 规模化扫描与安全/上传/断链测试、`/api/semantics/*` Root Map 切换与增量环路诊断、Phase 4 身份/Git/锁/跨分支隔离/强解备份、Phase 5 运行时探测（含 Windows `dita.bat` 调度封装 `resolveDitaSpawn`）、DOTJ/DOTX 日志归一化、严格校验与 HTML5/PDF 发布流水线、Phase 6 AI 配置/掩码/用量/SSE 回归、Phase 8 `x-dita-locale` 双语响应、Phase 10 多手册隔离与任务委派全链路、Phase 13 草稿叠加层/无污染合并/Tag/回滚/审计与检入结构预检，以及 Phase 14 双解析器路由、多角色 Agent、工具化 DITA-OT 修复 Agent（含跨文件修 Map / 熔断 / 终检门禁 / 非工具降级）与端到端导入路由测试。
+- `@dita/core`（309 项）：10 份复杂 DITA 1.3 黄金往返、未知/特化元素透传、OASIS CALS 表格网格计算、XML 解析/XPath 3.1、规则与模板、Phase 9 顺序/基数内容模型校验、DITA Map 无损操作（含 `<keydef>` 增删改与降噪）、DITAVAL 条件求值（多值/分组/Flag/冲突配色）、BFS Keyspace + `keyscope`、Conref/Conkeyref/`conrefend` 展开与 DFS 环路检测、AI 片段定位与无损拼接、Phase 14 Markdown 大纲切片与 Base64 图片剥离，以及 Phase 16 段落提取 / `S0 × S1 × T0` 增量对齐 / 术语匹配 / QA。
+- `@dita/web`（696 项）：ProseMirror ↔ XML 桥接、表格命令、行内气泡栏、块级手柄与变换、顺序引导与结构装饰、CodeMirror DITA 补全（含 `keyref` / `conkeyref` / 条件属性语义补全）、Map 树工具与 DITAVAL 投影、可视化语义装饰无损往返断言、复用属性值组装、Phase 4 身份/锁只读投影、Phase 8 双语目录对称与源码硬编码中文扫描、Phase 10 手册工作台路由与防丢逻辑、文档大纲模型/拖拽重排、Keyspace 键管理与检入校验门禁、Phase 14 导入进度步骤状态测试、桌面端存储切换与插件引导界面测试，以及 Phase 16 翻译中心、语言血缘、双语审校与术语编辑交互。
+- `@dita/api`（296 项通过 / 1 项跳过）：内置示例项目零错误校验、55 个 Topic + 4 个嵌套子 Map 规模化扫描与安全/上传/断链测试、`/api/semantics/*` Root Map 切换与增量环路诊断、Phase 4 身份/Git/锁/跨分支隔离/强解备份、Phase 5 运行时探测（含 Windows `dita.bat` 调度封装 `resolveDitaSpawn`）、DOTJ/DOTX 日志归一化、严格校验与 HTML5/PDF 发布流水线、Phase 6 AI 配置/掩码/用量/SSE 回归、Phase 8 `x-dita-locale` 双语响应、Phase 10 多手册隔离与任务委派全链路、Phase 13 草稿叠加层/无污染合并/Tag/回滚/审计与检入结构预检、Phase 14 双解析器路由/多角色 Agent/工具化 DITA-OT 修复 Agent 与端到端导入路由测试、Phase 16 配对 / 扫描 / 翻译队列 / 术语库 / 审校应用 / 签入全链路，以及 `/api/runtime/environment` 统一环境探测测试。
 - `@dita/site`（30 项）：中英双语字典键对称、文档 slug 对称、子路径（`SITE_BASE`）与离线工作台路由辅助，以及 `@dita/core` 预设无损往返。
-- `@dita/desktop`（4 项）：打包态/开发态资源与 `userData` 路径隔离、首次样本拷贝幂等性（跳过 `.git`、不覆盖用户修改）与 Release Tag 版本号规范化。
+- `@dita/desktop`（20 项）：打包态/开发态资源与 `userData` 路径隔离、首次样本拷贝幂等性（跳过 `.git`、不覆盖用户修改）、Release Tag 版本号规范化、GUI `PATH` 增强、目标存储目录预检、`desktop-settings.json` 原子读写，以及含 `better-sqlite3` 路径重写与 worktree 清理的数据迁移。
 
 </details>
 
@@ -572,7 +592,7 @@ pnpm build && pnpm typecheck && pnpm test            # 或 Turborepo 快捷脚�
 | `GET /api/files/tree` | 工作区文件树、Map 摘要与 Topic 标题映射 |
 | `GET /api/files/content?path=...` | 读取文件内容并附带 XML 良构性检查结果 |
 | `PUT /api/files/content` | 保存内容至磁盘并触发增量语义索引更新 |
-| `POST /api/files/create` | 基于标准模板新建 Topic / Map / Bookmap / DITAVAL 文件 |
+| `POST /api/files/create` | 基于标准模板新建 Topic / Map / DITAVAL 文件 |
 | `POST /api/files/mkdir` / `rename` | 创建工作区子目录 / 重命名或移动文件与目录 |
 | `DELETE /api/files?path=...` | 删除工作区内指定文件或目录 |
 | `POST /api/assets/upload` | 上传图片资产并返回相对于当前文档的 DITA `href` |
@@ -609,6 +629,7 @@ pnpm build && pnpm typecheck && pnpm test            # 或 Turborepo 快捷脚�
 | `POST /api/git/restore-file` / `revert-commit` | 单文件还原（`draft` / `commit`）与提交安全回滚 |
 | `GET /api/git/audit` | append-only 版本审计台账（检出 / 转派 / 检入 / 合并 / 回滚 / 发布） |
 | `GET /api/validate/runtime` | DITA-OT 版本、中文 PDF 插件与 Noto CJK 字体就绪状态 |
+| `GET /api/runtime/environment` | 桌面/本地环境统一探测：Git、Java、DITA-OT、Noto CJK 字体与 Docling / MarkItDown 就绪状态 |
 | `POST /api/validate/strict` | 按文件或 Root Map 执行 `--validate=yes --processing-mode=strict`，返回归一化 DOTJ/DOTX 诊断 |
 | `GET /api/publish/runtime` | 发布运行时状态与发布根目录 |
 | `GET /api/publish/themes` / `themes/:id/preview` | 内置 HTML5 发布主题列表与预览页 |
@@ -636,20 +657,20 @@ pnpm build && pnpm typecheck && pnpm test            # 或 Turborepo 快捷脚�
 
 - [x] **Phase 0**：Monorepo 底座、`@dita/core`（`slimdom` + `slimdom-sax-parser` + `fontoxpath` + ProseMirror Schema + CALS 适配器）与 10 份黄金往返测试。
 - [x] **Phase 1**：双模式 Topic 编辑器 MVP（ProseMirror 可视化编辑 + NodeView + CALS/simpletable 编辑 + `/` 上下文插入 + 属性面板 + 面包屑 + CodeMirror 6 源码补全/Lint 与切换保护）。
-- [x] **Phase 2**：可视化 Map / Bookmap 树（`react-arborist`）、无损 Map DOM 引擎、三栏多 Tab 工作台、Fastify 本地工作区/资产 API 与示例项目 `samples/demo-dita-project/`。
+- [x] **Phase 2**：可视化 DITA Map 树（`react-arborist`）、无损 Map DOM 引擎、三栏多 Tab 工作台、Fastify 本地工作区/资产 API 与示例项目 `samples/demo-dita-project/`。
 - [x] **Phase 3**：Root Map 跨文件语义引擎（`keydef/keyref` BFS + `keyscope`、`conref/conkeyref`/`conrefend` 与 DFS 循环检测、DITAVAL 三态过滤与 Flag、增量 `/api/semantics/*` 索引、Keys 面板、语义插入弹窗、条件属性编辑器与 CodeMirror 6 语义补全）。
 - [x] **Phase 4**：SQLite + Drizzle 身份与三档角色、本地 `simple-git` 仓库与分支隔离 `git worktree`、检出锁/签入/撤销/强解备份、CodeMirror 6 MergeView Diff 与左侧「版本」面板。
 - [x] **Phase 5**：`@dita/api` 直接调度 DITA-OT 4.x CLI（零 Java 业务代码，内置 DTD/RNG 严格校验 + 纯 XML Noto CJK 中文 PDF 插件）、零 Redis 的 SQLite + 进程内限流异步发布与 SSE 日志，以及单容器 `Dockerfile` 部署。
 - [x] **Phase 6**：LangChain.js AI 辅助（DeepSeek / OpenAI 兼容端点）、`@dita/core` 片段级无损替换与自动校验重试、SSE 流式写作/标签优化/错误修复、强制 Diff 确认与锁守卫、SQLite 配置与 token 用量审计；含真实端点脚本 `apps/api/scripts/e2e-ai-live.mts`。
 - [x] **Phase 7**：独立静态官网 `@dita/site`（Astro 5 + React 19 + Tailwind CSS 4，双语 + 6 篇对称文档 + Pagefind 搜索 + 首页微演示），并通过 GitHub Pages 托管纯前端离线版三栏工作台（`/workbench/`）。
-- [x] **Phase 8**：全栈中英双语（`@dita/core` 双语元素词典与语义/AI 诊断、`@dita/web` 强类型 i18n 与无损热切换、`@dita/api` 请求语言解析与双语提示、三套 i18n 防回归测试；规划见 [docs/phase8-i18n-plan.md](docs/phase8-i18n-plan.md)）。
+- [x] **Phase 8**：全栈中英双语（`@dita/core` 双语元素词典与语义/AI 诊断、`@dita/web` 强类型 i18n 与无损热切换、`@dita/api` 请求语言解析与双语提示、三套 i18n 防回归测试；规划见 [docs/plans/phase08-i18n.md](docs/plans/phase08-i18n.md)）。
 - [x] **Phase 9**：DITA 1.3 顺序/基数内容模型校验（`@dita/core` 纯规则内核、`getInsertionSlot()` 引导式插入，以及可视化装饰 / 源码 Lint / 问题面板三处同源结构诊断）。
-- [x] **Phase 10**：手册编辑工作台（Workbench Hub）与轻量 Topic 编辑任务（`Assignment`）委派闭环，多手册/多分支并发隔离与 Check-out/Check-in/Rename 联动（规划见 [docs/phase10-workbench-assignments-plan.md](docs/phase10-workbench-assignments-plan.md)）。
+- [x] **Phase 10**：手册编辑工作台（Workbench Hub）与轻量 Topic 编辑任务（`Assignment`）委派闭环，多手册/多分支并发隔离与 Check-out/Check-in/Rename 联动（规划见 [docs/plans/phase10-workbench-assignments.md](docs/plans/phase10-workbench-assignments.md)）。
 - [x] **Phase 11**：轻量桌面端 `@dita/desktop`（Electron 35 + `electron-builder`，内嵌 `@dita/api` 与 `userData` 隔离、Windows `dita.bat` 兼容修复）与 GitHub Release 自动构建（macOS `arm64` `.dmg`/`.zip` + Windows `x64` NSIS `.exe`/`.zip`）。
-- [x] **Phase 12**：HTML5 发布样式主题（`dita-ot-plugins/html5-themes/` 四套静态主题 + 共享排版底座与离线运行时、确定性 Node 后处理器、`/api/publish/themes` 与多视口预览、按手册保存品牌参数于 `manual_publish_profiles`；`vanilla` 主题保持原样）与 GCP Cloud Run 子路径部署（规划见 [docs/phase12-html-themes-plan.md](docs/phase12-html-themes-plan.md)）。
-- [x] **Phase 13**：干净基线 + 个人草稿叠加层（`working_drafts` 与仓库外草稿资产、`User Overlay` 读取视图、无污染合并、Tag / 安全回滚、`version_audit_logs` 版本审计，以及多 Tab 身份隔离与 `my_drafts` 发布快照；见 [ADR 0004](docs/adr/0004-baseline-and-draft-overlay.md) 与 [Phase 13 方案](docs/phase13-versioning-overlay-plan.md)）。
-- [x] **v1.5.0 增强**：编辑器文档大纲视图（`apps/web/src/editor/outline/`，结构骨架 / 全部块级、双向定位与受 DITA 1.3 约束的拖拽 / `Alt+↑/↓` 重排）、Keyspace 键管理与新建 Key 工作流（`NewKeyDialog` / `KeyrefAttrField` / `InsertKeyrefDialog`）、检入校验门禁与 AI 修复闭环（见 [docs/key-management-integration-plan.md](docs/key-management-integration-plan.md)、[docs/checkin-validation-ai-fix-plan.md](docs/checkin-validation-ai-fix-plan.md)）。
-- [x] **Phase 14**：文档智能导入与 AI Agent 撰写校验闭环（Docling + Microsoft MarkItDown 双解析器与直通、Base64 图片资产提取、Planner → Writer → 有界工具化 DITA-OT Repair Agent + 确定性 `strict` 终检门禁、新建干净基线手册或写 Phase 13 草稿叠加层、5 步向导与 SSE 实时进度，以及根级 `docker-compose.yml`；见 [docs/phase14-docling-agent-plan.md](docs/phase14-docling-agent-plan.md)）。
+- [x] **Phase 12**：HTML5 发布样式主题（`dita-ot-plugins/html5-themes/` 四套静态主题 + 共享排版底座与离线运行时、确定性 Node 后处理器、`/api/publish/themes` 与多视口预览、按手册保存品牌参数于 `manual_publish_profiles`；`vanilla` 主题保持原样）与 GCP Cloud Run 子路径部署（规划见 [docs/plans/phase12-html-themes.md](docs/plans/phase12-html-themes.md)）。
+- [x] **Phase 13**：干净基线 + 个人草稿叠加层（`working_drafts` 与仓库外草稿资产、`User Overlay` 读取视图、无污染合并、Tag / 安全回滚、`version_audit_logs` 版本审计，以及多 Tab 身份隔离与 `my_drafts` 发布快照；见 [ADR 0004](docs/adr/0004-baseline-and-draft-overlay.md) 与 [Phase 13 方案](docs/plans/phase13-versioning-overlay.md)）。
+- [x] **v1.5.0 增强**：编辑器文档大纲视图（`apps/web/src/editor/outline/`，结构骨架 / 全部块级、双向定位与受 DITA 1.3 约束的拖拽 / `Alt+↑/↓` 重排）、Keyspace 键管理与新建 Key 工作流（`NewKeyDialog` / `KeyrefAttrField` / `InsertKeyrefDialog`）、检入校验门禁与 AI 修复闭环（见 [docs/plans/key-management-integration.md](docs/plans/key-management-integration.md)、[docs/plans/checkin-validation-ai-fix.md](docs/plans/checkin-validation-ai-fix.md)）。
+- [x] **Phase 14**：文档智能导入与 AI Agent 撰写校验闭环（Docling + Microsoft MarkItDown 双解析器与直通、Base64 图片资产提取、Planner → Writer → 有界工具化 DITA-OT Repair Agent + 确定性 `strict` 终检门禁、新建干净基线手册或写 Phase 13 草稿叠加层、5 步向导与 SSE 实时进度，以及根级 `docker-compose.yml`；见 [docs/plans/phase14-docling-agent.md](docs/plans/phase14-docling-agent.md)）。
 
 </details>
 

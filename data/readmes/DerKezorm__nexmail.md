@@ -26,13 +26,15 @@ Roundcube is webmail bolted onto one mailbox. Thunderbird does not run in a
 browser. Commercial clients want to pull your mail onto their servers. nexmail
 is the third option — and if you can use Outlook, you should feel at home.
 
-> **Version 0.34.0.** It reads, writes, searches, sorts, labels, sends,
+> **Version 0.35.1.** It reads, writes, searches, sorts, labels, sends,
 > schedules, prints, answers for you while you are away, keeps a calendar and
 > your address books in sync with iCloud or Google, invites people to your own
-> appointments, rephrases a draft with an AI service of your choice, backs
-> itself up and reaches you when the browser is closed, on the desktop and on
-> the phone. It is used daily by its author against real iCloud and IMAP
-> mailboxes, and more than 2,000 automated tests watch over it, including more
+> appointments, rephrases a draft with an AI service of your choice, connects
+> with nextasks, nextime and nexpaper in one click, lets an AI program work
+> with your mail over MCP if you allow it, backs itself up and reaches you when
+> the browser is closed, on the desktop and on the phone. It is used daily by
+> its author against real iCloud and IMAP mailboxes, and more than 2,000
+> automated tests watch over it, including more
 > than 190 that drive a real browser against a real mailbox. It is still young: try
 > it on a mailbox you can afford to have trouble with before you point it at
 > the one that matters.
@@ -106,19 +108,23 @@ reach lets you conclude a message does not exist.
 **Tasks.** Turn a message into a task, tick it off, drag it into order, give it
 a due date. The task survives its message: if the mail is moved from your phone,
 the task follows it by `Message-ID`; if the mail is deleted, the task stays and
-says so. Each user can connect their own Todoist account under *Settings → Connections*
+says so. Each user can connect their own Todoist account under *Settings › My account › Connections*
 and send tasks to a Todoist list instead. Only the title, the due date, the
 sender and a link back to the mail go there, never the text of the mail. Ticking
 a task in nexmail closes it in Todoist, and what you complete, reschedule or
 delete in Todoist comes back within a few minutes. The same works with a
-self-hosted nextasks: enter its address
-and an API token that may read and write, then pick a list, with its space and
-section. nexmail checks the token against `/api/v1/me` before it saves anything,
-sends each message at most once (nextasks' `external_ref`), and sees completed,
-reopened, rescheduled and binned tasks within a few minutes; when the token runs
-out, *Renew token* keeps your tasks connected. A nextasks on your local network
-needs the operator's permission under *Settings → Server → General*, as webhooks and
-calendars do. With nextasks connected, the task view goes further: its spaces and
+self-hosted nextasks, connected in one click (see
+[Connecting other nex apps](#connecting-other-nex-apps)); then pick a list, with
+its space and section. nexmail sends each message at most once (nextasks'
+`external_ref`), and sees completed, reopened, rescheduled and binned tasks within
+a few minutes. A nextasks that cannot connect by click yet is connected by the
+operator by hand, with its address and an API key that may read and write (made
+in nextasks under *Settings › My account › Connections › API keys*); nexmail
+checks the key against `/api/v1/me` before it saves anything, and *Change key*
+keeps your tasks connected when the key is replaced. Such a nextasks on your
+local network needs the operator's permission under *Settings › Server › General ›
+Features for every account*, as webhooks and calendars do. With nextasks
+connected, the task view goes further: its spaces and
 lists appear in the sidebar with their symbols, read live from nextasks (nothing is
 copied), and you can tick off, edit, move and add tasks there, also without a mail;
 you choose in the nextasks card which lists nexmail shows. nexmail's own task list
@@ -186,12 +192,14 @@ would stay in their calendars and they would turn up.
 
 **Calendar.** Month, week and day, with your own calendars in nexmail or
 connected over CalDAV to iCloud, Nextcloud or anything else that speaks it.
-With a self-hosted [nextime](https://github.com/DerKezorm/nextime) (0.2.0 or
-later) one connection under *Settings → Connections* brings all its calendars,
-in its groups and colours, read live; invitations are accepted into a nextime
-calendar in one step, and *Turn into event* makes an event from any mail.
-A server on your own network or VPN is refused until the operator allows it
-under *Settings → Server → General*; the same switch covers address books and
+With a self-hosted nextime, one click under *Settings › My account › Connections*
+brings all its calendars, in its groups and colours, read live (see
+[Connecting other nex apps](#connecting-other-nex-apps)); invitations are accepted
+into a nextime calendar in one step, and *Turn into event* makes an event from any
+mail. A nextime from 0.2.0 that cannot connect by click yet is connected by the
+operator by hand, with its address and an API key.
+A calendar server on your own network or VPN is refused until the operator allows it
+under *Settings › Server › General › Features for every account*; the same switch covers address books and
 subscribed calendars.
 Google works too, through the same consent you gave for the mailbox. Recurring
 events are stored once and worked out for the window on screen, so a *every
@@ -228,10 +236,18 @@ repository is public, and both providers revoke a key they find in one, so
 each operator registers their own. The Server section of the settings says so plainly
 rather than letting you guess why nothing works.
 
-**Rephrasing with AI, if you want it.** Every user can connect their own AI
-service under *Settings → AI*: an address, a key and a model. nexmail knows no
-provider; anything that speaks the common chat completions interface works,
-from Claude, Gemini or OpenAI to Ollama on a machine in your own network. A
+**Rephrasing with AI, if you want it.** The operator decides under
+*Settings › Server › AI provider* who sets the AI service up: one service for
+everybody, entered there, or each account its own under *Settings › My account ›
+AI* (an address, a key and a model). An installation from before 0.35 stays with
+the second. nexmail knows no provider; anything that speaks the common chat
+completions interface (the OpenAI form) or Anthropic's Messages form works,
+from Claude, Gemini or OpenAI to Ollama on a machine in your own network. The
+operator's service may lie in your own network; an account's own access reaches
+a computer there only when the operator lists it (one already in use before 0.35
+is listed by itself), never a link-local or cloud metadata address, and no
+redirect is followed. Limits per person and minute, per person and day and for
+the whole server keep the bill in check. A
 service in your own network is asked not to think (`reasoning_effort: "none"`),
 so a thinking model such as Qwen3 or DeepSeek-R1 does not spend a short answer
 on its thoughts; a server that does not know the field is asked once more
@@ -356,7 +372,7 @@ The full compose file with every option and the reasoning behind each one is
 ### Your mailbox credentials
 
 nexmail asks for them **in its own interface and nowhere else**. You add
-mailboxes under *Settings → Mailboxes*. They are stored encrypted and never
+mailboxes under *Settings › Mail › Mailboxes*. They are stored encrypted and never
 leave your server.
 
 ![The mailbox list under Settings](docs/screenshots/postfaecher-en.webp)
@@ -381,27 +397,31 @@ Everything is under `/data`:
 
 ### Backup and restore
 
-Under *Settings → Server → Storage and backups*. Two things live there, and telling them apart
-matters when it counts:
+Under *Settings › Server › Storage and backups*. At the top you see how much
+space nexmail takes; below is one list of backups.
 
-**Restore points** are complete copies next to the database, made automatically
-when an update adds or rebuilds a table (not for a mere new column or index),
-and by hand whenever you want, on a schedule if you like. They are for a failed update or a contact deleted by mistake. If the disk
-dies, they die with it.
+**Backups in the list** are complete copies next to the database: on a schedule
+(every night, week or month at a time you pick), by hand whenever you want, before
+every restore, and automatically when an update adds or rebuilds a table (not for
+a mere new column or index). They are for a failed update or a contact deleted by
+mistake. If the disk dies, they die with it.
 
-**A backup** is what you download: an encrypted ZIP, and deliberately **without
-the messages**. Those are still in the mailbox on the server, and nexmail
-fetches them back after a restore. Measured on a real database: 1890 messages
-turn 0.36 MB into 2.79 MB, and the part that cannot be fetched again does not
-grow with the mailbox. An archive that grows with your mail is one nobody
-downloads.
+**Downloading** one gives you an encrypted ZIP with a password of its own, and
+deliberately **without the messages**. Those are still in the mailbox on the
+server, and nexmail fetches them back after a restore. Measured on a real
+database: 1890 messages turn 0.36 MB into 2.79 MB, and the part that cannot be
+fetched again does not grow with the mailbox. An archive that grows with your
+mail is one nobody downloads. Upload it on another server and it joins the list.
+*Back up now* takes an optional note, and a downloaded archive tells its date,
+kind and note once its password is entered.
 
-Restoring happens in two steps. The first only looks: it reports the version,
-whether the key is included, and whether the public address in the archive
-differs from the one you are using. It has to ask about that one, because
-invitation links and the OpenID Connect redirect are built from it — and the
-redirect URI registered with your provider is something nexmail cannot change
-for you, so the report spells it out.
+Restoring checks first: it reports the version, whether the key is included, and
+whether the public address in the archive differs from the one you are using.
+The restore window then asks whether the address from the backup should apply;
+without the tick the current one stays. It has to ask, because invitation links
+and the OpenID Connect redirect are built from it, and the redirect URI
+registered with your provider is something nexmail cannot change for you, so the
+check names it for each provider.
 
 > ⚠️ **Put `/data` on a local disk, never on an SMB or NFS share.** That is the
 > one way SQLite genuinely loses data: its locking does not work reliably over
@@ -441,7 +461,7 @@ offers no notifications.
 
 nexmail speaks OpenID Connect: authentik, Microsoft Entra ID, Keycloak,
 Authelia, Pocket ID and anything else that follows the spec. Everything lives
-under *Settings → Server → Sign-in*, in three cards:
+under *Settings › Server › Sign-in*, in three cards:
 
 1. **Sign-in.** *Sign-in with a password* can be switched off once a provider is
    active; then the sign-in page shows only the provider buttons. You as the
@@ -481,8 +501,8 @@ nexmail does not need one.
 
 **Who comes in:**
 
-1. **An existing link.** You create it while signed in, under *Settings →
-   Security → Sign-in providers*; your password confirms it. The operator sees
+1. **An existing link.** You create it while signed in, under *Settings ›
+   My account › Security › Sign-in providers*; your password confirms it. The operator sees
    the links in the account list and can remove one, with their own password.
 2. **An invitation.** On the invitation page, *Continue with …* takes the
    invitation key along (in the request body, never in an address). The new
@@ -511,10 +531,10 @@ nexmail does not need one.
 
 ## Several people
 
-Invite them under *Settings → Server → Accounts*: an email address and a display
+Invite them under *Settings › Server › Accounts*: an email address and a display
 name, both optional, and how long the link holds (1, 7 or 30 days). The person
 invited picks their own username. With an outgoing mail server of its own under
-*Settings → Server → Mail* nexmail sends the invitation itself — deliberately not
+*Settings › Server › Mail* nexmail sends the invitation itself — deliberately not
 the operator's mailbox, so that removing that mailbox does not take the
 invitations with it. Without one, nexmail shows the link for you to pass on.
 
@@ -531,9 +551,22 @@ A forgotten password has two ways back: a link by mail to the account's own
 address (one hour, with a mail server), or a link the operator makes under
 *Accounts* (1, 7 or 30 days), sent by mail or shown to pass on. A new password
 signs out every browser; the iPhone app and API keys keep working, and the next
-sign-in lists them with *Disconnect all*. The operator role can be handed on to
-another user, after confirming with your own password, so an installation never
-ends up without someone who can administer it.
+sign-in lists them with *Disconnect all*.
+
+Under *Accounts* each row has *Manage*. Any account can be made an operator, so
+there can be several; nexmail always keeps at least one who can sign in.
+*Block* keeps somebody out without deleting anything: while an account is
+blocked, nexmail syncs none of its mailboxes, calendars, address books or to-do
+apps and sends it no notifications, and AI programs connected over MCP are
+disconnected. *Unblock* and everything goes on. Deleting an account asks for
+your own password and leaves 30 days to bring it back; it gets no mail in that
+time. Whether an account may use the AI is set there too.
+
+**Languages.** German and English are built in. The operator adds more under
+*Settings › Server › General › Languages* as a JSON file of texts (at most
+512 KB); a template with the English texts can be downloaded there, and whatever
+a file leaves out falls back to English. A language added this way can be picked
+in the profile and on the sign-in page.
 
 ![Server settings with users and open invitations](docs/screenshots/verwaltung-en.webp)
 
@@ -541,15 +574,55 @@ Every user has their own mailboxes, contacts, rules and signatures. A guard test
 walks the entire route table and checks that no address answers without
 authentication and none hands out another user's data.
 
+## Connecting other nex apps
+
+nexmail works together with three other self-hosted nex apps: **nextasks** for
+tasks, **nextime** for calendars and **nexpaper** for documents. Connecting one
+takes a click, not an API key.
+
+**For everybody.** Under *Settings › My account › Connections › Other nex apps*,
+click *Connect with nextasks* (or nextime, or nexpaper). The other app opens,
+shows who you are signed in as there and says in plain words what each app gets
+from the other. Agree once, and you are back in nexmail. A connection gets only
+what it needs, never "read everything": in nextasks you choose which spaces
+nexmail sees, in nexpaper which vaults it may store into. The card then shows
+since when you are connected, when the connection was last used and what it may
+do, with *Check now* and *Disconnect*, which ends both directions; what you
+created stays in both apps. If something goes wrong in the other app, you land
+back in the card and read there what happened.
+
+| App | nexmail may there | What you do with it in nexmail |
+|---|---|---|
+| nextasks | read tasks, create and change them, tick them off, see the members of your spaces | *Turn into task* puts a mail into a nextasks list; its spaces and lists stand in the sidebar of the tasks, where you tick off, edit and add tasks and pick who is responsible |
+| nextime | read your calendars and events, create, change and delete events, answer invitations | its calendars in nexmail's calendar, events created, changed and deleted there, invitations accepted straight into a nextime calendar, *Turn into event* from any mail |
+| nexpaper | put documents into its inbox | *Send to nexpaper as a document* next to every attachment; if nexmail may store into more than one vault, a small window asks which, the one used last chosen |
+
+nextasks and nextime worked with nexmail before, over an API key typed in by
+hand. Those connections keep working as they are, and the card lets you renew
+them the new way; after that the connection keeps itself fresh, and nobody types
+a key again.
+
+**For the operator.** Under *Settings › Server › Connections › Other nex apps*, enter
+the address of each app once; from then on every account only clicks *Connect*.
+Until then the card tells people the app is not set up here, and shows you a
+link to that place. An app at an address in your own network (LAN, VPN) needs
+*Connections into the local network* ticked there; without it the error says
+exactly that. The switch *Connections with other nex apps* turns it all off:
+nobody connects anew, existing connections rest, nothing is deleted. The other
+app needs a release that can connect this way; if it cannot yet, the card says
+so, and you can still connect nextasks and nextime by hand with an address and
+an API key.
+
 ## Dashboards: read-only API keys
 
 A dashboard such as nexdeck can show how many unread messages are waiting and,
 if you allow it, sender and subject of the latest ones. It reads them with an
 API key that each user creates for their own mailboxes under
-*Settings → Connections*.
+*Settings › My account › Connections*.
 
 **Off by default.** API keys are a way out of nexmail, so the operator decides
-whether they exist on an installation at all, with a switch on the same page.
+whether they exist on an installation at all, with a switch under
+*Settings › Server › Connections › Interfaces*.
 Turning it off stops every key immediately; no key is deleted.
 
 **Each key has two limits, set when it is created.** It sees only the
@@ -585,9 +658,37 @@ Errors come as `{"detail": "<code>"}`: `api_schluessel_fehlt` and
 folder) and `502` when the mail server cannot be reached. Counts are as fresh as
 nexmail's last sync with the mail server.
 
+## AI tools (MCP)
+
+An AI program such as Claude Code works with a person's mail through MCP at
+`POST /api/mcp`. **Off by default**: the operator switches *MCP access* on
+under *Settings › Server › Connections › Interfaces*, and decides there whether
+programs may connect themselves, the highest level and which tools are blocked.
+An account the operator does not allow AI makes no MCP key, and its keys and
+programs rest until AI is allowed again.
+
+Each person sets it up under *Settings › My account › Connections ›
+AI tools (MCP)*: either *Connect* in the program (OAuth with PKCE, the person
+agrees on nexmail's page) or an MCP key made by hand (`nxk_…`). Either way it
+sees only the mailboxes chosen for it, at one of three levels: *read*,
+*read and drafts*, *read, drafts and change*. **Nothing is ever sent**: a draft
+lands in the mailbox's Drafts folder. The text of a message needs the extra
+*Read mail text* (off by default); attachments never leave nexmail. Rights can
+be set per tool to *allow*, *ask* or *deny*; a call that asks waits up to 24
+hours for a yes, and the person's browsers are told.
+
+| Tool | Level | Does |
+|---|---|---|
+| `mailbox_summary` | read | unread messages in the inbox of each mailbox |
+| `search_messages` | read | messages by sender, subject, date and folder, never by their text |
+| `read_message` | read, with *Read mail text* | a message with its text, without attachments |
+| `list_tags`, `list_tasks` | read | the person's tags, the tasks made from messages |
+| `draft_reply`, `create_draft` | drafts | a reply or a new message as a draft |
+| `set_tags`, `move_message`, `complete_task` | change | on the mail server, as in the app |
+
 ## Webhooks for tasks
 
-Under *Settings → Connections* each user can connect a webhook next to Todoist. It
+Under *Settings › My account › Connections* each user can connect a webhook next to Todoist. It
 then shows up as a list in *Turn into task*, and nexmail sends the task as a
 `POST` with a JSON body to your address. Before it saves the webhook, nexmail
 sends a `ping` and keeps the address only if it answers with 2xx; *Send test*
@@ -630,7 +731,7 @@ to the task in nexmail.
 
 **The text of the message** (`text`, `html`, `text_truncated` under `message`)
 is only sent if the user turns it on for the webhook *and* the operator allows
-it under *Settings → Server → General*. It is off by default, because on a shared
+it under *Settings › Server › General › Features for every account*. It is off by default, because on a shared
 installation any user can enter any address. `html` is the cleaned HTML nexmail
 shows itself, without scripts; very long messages are cut, and `text_truncated`
 says so.
@@ -685,7 +786,7 @@ without the option gets `403`. Tag changes send no event to the webhook.
 
 **Addresses.** Only `http` and `https`, no credentials in the URL, and
 redirects are not followed. Addresses on the local network work only after the
-operator allows them under *Settings → Server → General* (the same switch as for
+operator allows them under *Settings › Server › General › Features for every account* (the same switch as for
 calendar servers). `localhost` never works: inside the container it is nexmail
 itself. If your tool runs on the same host as the nexmail container, use the
 host's address on your network, for example `http://10.0.0.20:8080/hook`.
@@ -696,7 +797,7 @@ host's address on your network, for example `http://10.0.0.20:8080/hook`.
 single-use recovery codes, and a per-user switch — including for the operator.
 On a purely local network it is reasonable to leave it off; reachable from the
 internet it is not, and nexmail says so where you make the choice. The operator
-can require a second factor of everybody under *Settings → Server → Sign-in*;
+can require a second factor of everybody under *Settings › Server › Sign-in*;
 whoever has none sets it up at the next sign-in. Passkeys (over https) sign in
 without password or code and count as a second factor; the operator can switch
 them off. A lost phone is handled by the operator, who resets that account's
@@ -720,6 +821,14 @@ on disk, because syncing runs while nobody is signed in. The key sits in
 changes that. Setting `NEXMAIL_SECRET_KEY` moves the key out of the data
 directory, which is the one effective lever: a stolen backup alone is then
 worthless.
+
+**One question goes out by itself: whether a newer version is out.** Once a day,
+when an operator opens *Settings › About nexmail*, nexmail asks GitHub for the
+newest release, without names, contents, settings or its own version, and never
+through a proxy from the environment. The setup asks once whether to do this;
+the operator switches it on the About page, where *Check now* works either way.
+Members see their version and nothing of the check. `NEXMAIL_UPDATE_URL` points
+the question elsewhere.
 
 ## Development
 

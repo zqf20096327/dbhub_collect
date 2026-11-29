@@ -104,7 +104,9 @@ analysis, SQL over every source, MCP/JSON-RPC and a CLI — all over one
 command bus.
 
 - **Formats:** Jet3/Jet4 read; Jet4 and ACE write (tables, rows, schema,
-  indexes, relationships); SQLite read/write; CSV directories
+  indexes, relationships — declared relationships refuse orphan
+  writes, the same outcome as SQLite's enforced keys); SQLite
+  read/write; CSV directories
   read/write; Excel workbooks read-only (`.xlsx`/`.xlsm`/`.xls`/`.xlsb`,
   sheets as tables, values only); ACE complex values; RC4 passwords;
   Access lock-file co-existence.
@@ -117,7 +119,7 @@ command bus.
   visible `(NULL)` marker, and large tables open from a bounded window
   cache (scrolling loads windows, "Load all rows" upgrades); table design
   with the property sheet; QBE
-  builder; form and report designers with a runtime; relationship mapper;
+  builder; form and report designers with a runtime (control property sheet, resize handles, z-order and tab order, drag-and-drop field binding, preview zoom); relationship mapper;
   SQL window (names its dialect, query-plan view on SQLite).
 - **Programmability:** native saved queries (qualified dialect), macro
   inventory, VBA extraction, viewer and static analysis — no execution.
@@ -125,6 +127,12 @@ command bus.
   ODBC and Access-file links with their target, foreign name and flags,
   connect strings with credentials redacted; nothing is resolved, dialled
   or written.
+- **Migration readiness:** one read-only `AnalyzeApp` command (Database
+  Tools > Migration readiness, CLI `exec`, MCP `dispatch`) aggregates the
+  migration effort of the open database — per-object ring coverage with
+  precise unsupported reasons, a VBA transpilation estimate, the
+  linked-table inventory and an effort summary. Nothing is resolved,
+  dialled or written.
 - **Export:** a report's print preview exports to a new PDF file — the
   preview's page sequence, selectable text in the shipped Inter face,
   byte-identical re-export, an existing target refused. A table exports
@@ -162,7 +170,7 @@ lanes and CI runs — is in
 | Format / path | Read | Write | Known limits |
 | --- | --- | --- | --- |
 | **Jet3 `.mdb`** | ✅ tables, TDEF chains, jump-table rows, overflow/LVAL, embedded OLE, RC4 password | ⬜ | fixture-tested only (no libmdb oracle); no write path; Jet3 VBA/macro definitions stay name-only |
-| **Jet4 `.mdb`** | ✅ tables, catalog, rows, OLE/memo, relationships, native queries, index metadata, RC4 passwords | ✅ create/alter/drop table, insert/update/delete, indexes, relationships, journaled batches, AutoNumber; engine-accepted and user-verified in real Access (2026-11-07) | writer verified on Jet4 only; index leaves are maintained but never split (M15); engine-refused files recover through the create-path re-encode (49.4, M67); unsupported `MSysQueries` constructs surface as `native_queries_error` |
+| **Jet4 `.mdb`** | ✅ tables, catalog, rows, OLE/memo, relationships, native queries, index metadata, RC4 passwords | ✅ create/alter/drop table, insert/update/delete, indexes, relationships, journaled batches, AutoNumber; engine-accepted and user-verified in real Access (2026-11-07) | writer verified on Jet4 only; index B-trees are maintained incrementally and split at leaf capacity, with a two-level ceiling of ≈97k rows per indexed column until the interior split (M140); the dao-oracle engine accepts the written trees end to end (2026-11-29); engine-refused files recover through the create-path re-encode (49.4, M67); unsupported `MSysQueries` constructs surface as `native_queries_error` |
 | **ACE `.accdb`** | ✅ 2007/2010/2016 tables, complex values, named macros, VBA project | ✅ create/alter/drop table, insert/update/delete, indexes, relationships on 2007/2010 | no external ACE oracle; the write reference is decode∘op∘decode against the pinned bytes; Office-encrypted files answer `Unsupported` |
 | **Access co-existence** | ✅ a sibling lock file (`.ldb`/`.laccdb`) opens the session read-only and is named in the snapshot, the status bar and the Info page | ⬜ read-only while the lock file exists | DataCraft never creates or deletes lock files; detection is existence-only (M59) |
 | **Linked-table inventory** | ✅ a Jet/ACE file's `MSysObjects` link records are listed read-only: ODBC (`Type` 4) and Access-file (`Type` 6) links with local name, external database or connect string, foreign name and flags; connect strings arrive with `PWD`/`PASSWORD` redacted, in the nav pane, the CLI and the MCP snapshot | ⬜ no resolution, no connection, nothing written — opening a link answers a precise refusal | the target is never dialled or checked, so a link whose target is gone still reports its record; the inventory is the whole of roadmap §9 stage 0 (server drivers are later stages) |

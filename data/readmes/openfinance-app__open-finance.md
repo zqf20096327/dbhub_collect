@@ -24,7 +24,7 @@
 - **Operation history** — Undo/redo functionality
 - **Import, export & backup** — QIF/OFX/QFX/CSV/JSON import with duplicate detection
 - **File attachments** — Support for attaching files to transactions
-- **AI & intelligence** — Local AI assistant (Ollama), automated financial insights, and anomaly detection
+- **AI & intelligence** — Financial assistant with Ollama, OpenAI, or a compatible endpoint, automated financial insights, and anomaly detection
 - **Market data & news** — Live quotes and historical prices (Yahoo Finance), plus locale-aware financial news feeds
 - **Privacy, security & i18n** — Local-first with encryption at rest, JWT authentication, multi-currency support, and English/French interface
 
@@ -71,7 +71,7 @@ This sets the JVM timezone used for logs and server-local dates and times.
 
 ### Optional: With local AI assistant
 
-The AI chat/insight features need Ollama (~4.7GB image) + SearXNG, opt-in via the `ai` profile:
+To run the assistant locally with Ollama (~4.7GB image) and SearXNG, enable the `ai` profile.
 
 ```bash
 docker compose --profile ai up -d
@@ -79,6 +79,19 @@ docker compose --profile ai up -d
 docker compose --profile ai exec ollama ollama pull qwen2.5:0.5b
 # Open http://localhost:8080
 ```
+
+### Use OpenAI or a compatible server
+
+Set the provider in `.env` and run `docker compose up -d app`. This configuration applies to the whole installation. Use an API URL reachable from the app container and a model ID advertised by that server.
+
+```dotenv
+APPLICATION_AI_PROVIDER=openai
+APPLICATION_AI_OPENAI_BASE_URL=http://model-server:8000/v1
+APPLICATION_AI_OPENAI_MODEL=your-model-id
+APPLICATION_AI_OPENAI_API_KEY=
+```
+
+
 
 _Bug reports and feature requests → [GitHub Issues](https://github.com/openfinance-app/open-finance/issues)_
 

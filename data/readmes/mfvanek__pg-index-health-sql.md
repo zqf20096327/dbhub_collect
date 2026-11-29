@@ -17,6 +17,7 @@ It enables lightweight, database-native analysis without requiring external libr
 [![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-green.svg)](https://www.postgresql.org/about/news/postgresql-16-released-2715/ "PostgreSQL 16")
 [![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-green.svg)](https://www.postgresql.org/about/news/postgresql-17-released-2936/ "PostgreSQL 17")
 [![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-green.svg)](https://www.postgresql.org/about/news/postgresql-18-released-3142/ "PostgreSQL 18")
+[![PostgreSQL 19](https://img.shields.io/badge/PostgreSQL-19-green.svg)](https://www.postgresql.org/about/news/postgresql-19-released-3449/ "PostgreSQL 19")
 
 ### Support for previous versions of PostgreSQL
 
@@ -76,6 +77,7 @@ For more information please see [PostgreSQL Versioning Policy](https://www.postg
 47. Unlogged sequences ([sql](https://github.com/mfvanek/pg-index-health-sql/blob/master/sql/unlogged_sequences.sql)).
 48. Columns with [enum](https://www.postgresql.org/docs/current/datatype-enum.html) type ([sql](https://github.com/mfvanek/pg-index-health-sql/blob/master/sql/columns_with_enum_type.sql)).
 49. Cyclical relationships between tables via foreign keys ([sql](https://github.com/mfvanek/pg-index-health-sql/blob/master/sql/cyclic_foreign_keys.sql)).
+50. Primary keys with [integer or smallint](https://squawkhq.com/docs/prefer-bigint-over-int) type instead of bigint ([sql](https://github.com/mfvanek/pg-index-health-sql/blob/master/sql/primary_keys_with_integer_type.sql)).
 
 ## Local development
 

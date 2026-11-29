@@ -240,6 +240,42 @@ searchLocations("pur")
 // ]
 ```
 
+### Suggest (Autocomplete)
+
+Bilingual (English and Bengali) search with alias, phonetic, and typo-tolerant ranking:
+
+```javascript
+suggest("kaligonj", { within: { district: "Gazipur" }, limit: 5 })
+// [
+//   {
+//     type: "upazila",
+//     name: "Kaliganj",
+//     path: { division: "Dhaka", district: "Gazipur", upazila: "Kaliganj" },
+//     label: "Kaliganj, Gazipur, Dhaka",
+//     score: 0.89
+//   }
+// ]
+
+suggest("মিরপুর")
+// [
+//   {
+//     type: "thana",
+//     name: "Mirpur",
+//     nameBn: "মিরপুর",
+//     path: { division: "Dhaka", district: "Dhaka", thana: "Mirpur" },
+//     label: "Mirpur, Dhaka, Dhaka",
+//     labelBn: "মিরপুর, ঢাকা, ঢাকা",
+//     score: 1
+//   },
+//   ...
+// ]
+```
+
+Options:
+- `within`: filter results by `{ division?, district? }` (English, aliases, or Bengali)
+- `types`: restrict to `("division" | "district" | "upazila" | "thana")[]`
+- `limit`: maximum number of results (default `10`)
+
 ### Raw Data Access
 
 ```javascript
@@ -334,9 +370,13 @@ The data can also be fetched directly, without installing anything:
 
 Add a version after the package name (for example `bangladesh-address@2.2.0`) to pin the data to a release.
 
+## Example: cascading dropdown
+
+See [examples/react-dropdown/](examples/react-dropdown/) for a small React example with cascading Division → District → Upazila or Thana `<select>` dropdowns.
+
 ## Data sources
 
-City corporation names, district/division references and BBS codes come from [Bangladesh - Subnational Administrative Boundaries (COD-AB)](https://data.humdata.org/dataset/cod-ab-bgd) on the Humanitarian Data Exchange. The data is published by UN OCHA from Bangladesh Bureau of Statistics (BBS) sources and licensed under [CC BY-IGO](https://creativecommons.org/licenses/by/3.0/igo/legalcode).
+City corporation names and BBS codes, plus the division, district and upazila geocodes and centre coordinates in `bd-geo.json`, come from [Bangladesh - Subnational Administrative Boundaries (COD-AB)](https://data.humdata.org/dataset/cod-ab-bgd) on the Humanitarian Data Exchange. The data is published by UN OCHA from Bangladesh Bureau of Statistics (BBS) sources and licensed under [CC BY-IGO](https://creativecommons.org/licenses/by/3.0/igo/legalcode). Coordinates are rounded to five decimal places.
 
 ## Contribution
 

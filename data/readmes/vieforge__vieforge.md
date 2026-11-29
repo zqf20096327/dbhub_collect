@@ -1,5 +1,5 @@
 <p align="right">
-  <strong>English</strong> | <a href="README.vi.md">Tiếng Việt</a>
+  <strong>English</strong> | <a href="README.vi.md">Tiếng Việt</a> | <a href="README.ja.md">日本語</a>
 </p>
 
 # VieForge
@@ -14,11 +14,16 @@
 [![OS: Windows | macOS | Linux](https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](skills/three-tier-orchestrator/references/hardware-profiles.md)
 [![Crafted in Vietnam](https://img.shields.io/badge/Crafted%20in-Vietnam%20%F0%9F%87%BB%F0%9F%87%B3-da251d.svg)](README.vi.md)
 [![Website: vieforge.dev](https://img.shields.io/badge/Website-vieforge.dev-2563eb.svg)](https://vieforge.dev)
+[![Glama MCP Server](https://glama.ai/mcp/servers/vieforge/vieforge/badges/score.svg)](https://glama.ai/mcp/servers/vieforge/vieforge)
 
 <p align="center">
   <a href="https://vieforge.dev">
     <img src="website/assets/og-card.png" alt="VieForge — 3-Tier Hybrid AI Agent Harness" width="760" />
   </a>
+</p>
+
+<p align="center">
+  <img src="website/assets/vieforge-demo.gif" alt="VieForge Live Demo — 0.3s Benchmark, Browser Bridge Offload & VieForge Lens" width="760" />
 </p>
 
 Turn any consumer workstation into a **checkpointed, budget-guarded, multi-project local AI worker** to cut Cloud Agent quota and API spend by **70–90%**. Built on open **MCP (Model Context Protocol)** + **Agent Skill (`SKILL.md` / `AGENTS.md`)** standards for **Antigravity, Claude Code, Cursor, Codeium/Windsurf, Cline, VS Code Copilot, and Codex CLI**.
@@ -102,7 +107,17 @@ python scripts/benchmark_token_savings.py
 | 50-Item Job Crashed at 30/50 + SQLite Checkpoint Resume | 17,920 | 457 | **39.2x** | **-97.4%** |
 | **COMBINED NET (incl. 1,459-token session overhead)** | **52,732** | **3,114** | **16.9x** | **-94.1%** |
 
-> **Break-even transparency:** VieForge pays off its 1,459-token one-time session overhead after just **1 noisy CI log** or **3–5 batch items**. For quick 1-turn Q&A or single-file edits, you do not need to invoke VieForge. Run **`vieforge savings`** (or `vieforge savings --html savings.html`) to measure your real local token & USD savings and see your Usage Tier (`L0`–`L3`) — full empirical breakdown in [docs/REAL_WORLD_SAVINGS_BENCHMARK.md](docs/REAL_WORLD_SAVINGS_BENCHMARK.md).
+> **Break-even transparency:** VieForge pays off its 1,459-token one-time session overhead after just **1 noisy CI log** or **3–5 batch items**. For quick 1-turn Q&A or single-file edits, you do not need to invoke VieForge. Run **`vieforge savings`** (or `vieforge savings --html savings.html`) to measure your real local token & USD savings and see your Usage Tier (`L0`–`L3`).
+
+### Real-World Workstation Telemetry & 4 Usage Tiers (`L0`–`L3`)
+*Measured across **55 live Tier-0 QA runs** (`StateDB 1k = 29.57 ms`, `Trimmer 10k = 13.66 ms`) + local batch/CI workloads (`243,000 -> 1,699 tokens`, **`-99.3%` / `143.0x`**). Full 7-case archive: [docs/REAL_WORLD_SAVINGS_BENCHMARK.md](docs/REAL_WORLD_SAVINGS_BENCHMARK.md).*
+
+| Usage Tier | Target User Segment | Typical Volume | Real Net Reduction | Recommended Setup |
+| :--- | :--- | :---: | :---: | :--- |
+| **L0 — Casual** | Quick Q&A, single-file edits | `< 5` items/session | `0%` *(below break-even)* | Call Cloud Agent directly |
+| **L1 — Solo Indie / Vibe Coder** | Solo devs, freelancers, daily CI logs | `5–50` items/day | **70%–88%** (`3.5x–8.5x`) | `pip install vieforge && vieforge setup` |
+| **L2 — Power Dev / AI Studio** | Multi-project devs, AI media/doc pipelines | `51–500` items/day | **88%–95%** (`8.5x–20x`) | `batch_session()` + SQLite Cache + `exclusive_gpu` |
+| **L3 — Team / Enterprise** | Agencies, multi-repo CI, production workers | `500+` items/day | **94%–99%** (`16x–118x`) | Non-root `compose.yml` + `PolicyGuard` + OTel `gen_ai.*` |
 
 ---
 

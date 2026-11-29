@@ -10,7 +10,7 @@ Mahasiswa jarang gagal karena tidak mampu. Mereka gagal karena tidak tahu harus 
 
 DeadlineMate menjawabnya dengan tiga pendekatan. AI Task Breakdown memecah tugas menjadi sub-langkah yang jelas. Gamifikasi dengan sistem Shield menjaga streak tetap adil. Push notification mengingatkan secara proaktif sebelum tenggat, bukan setelahnya.
 
-## Screenshots
+## Screenshots (v1.0)
 
 ### Halaman Login
 
@@ -195,32 +195,16 @@ Dikembangkan oleh Kelompok 2 dari UKM Software Development 2026:
       Hacker
     </td>
     <td align="center">
-      <a href="https://github.com/ridho-novianto">
-        <img src="https://github.com/ridho-novianto.png" width="100" style="border-radius:50%" alt="Muhammad Slamet Ridho"/><br />
-        <sub><b>Muhammad Slamet Ridho</b></sub>
-      </a><br />
-      Hipster
-    </td>
-    <td align="center">
       <a href="https://github.com/username3">
         <img src="https://github.com/username3.png" width="100" style="border-radius:50%" alt="Hervina Alivia Fitri"/><br />
         <sub><b>Hervina Alivia Fitri</b></sub>
       </a><br />
       Hustler
     </td>
-  </tr>
-  <tr>
     <td align="center">
-      <a href="https://github.com/M-Zaki-Edi">
-        <img src="https://github.com/M-Zaki-Edi.png" width="100" style="border-radius:50%" alt="M Zaki Edi"/><br />
-        <sub><b>M Zaki Edi</b></sub>
-      </a><br />
-      Hacker
-    </td>
-    <td align="center">
-      <a href="https://github.com/username5">
-        <img src="https://github.com/username5.png" width="100" style="border-radius:50%" alt="Fahry Ibrahim"/><br />
-        <sub><b>Fahry Ibrahim</b></sub>
+      <a href="https://github.com/ridho-novianto">
+        <img src="https://github.com/ridho-novianto.png" width="100" style="border-radius:50%" alt="Muhammad Slamet Ridho"/><br />
+        <sub><b>Muhammad Slamet Ridho</b></sub>
       </a><br />
       Hipster
     </td>
@@ -231,8 +215,16 @@ Dikembangkan oleh Kelompok 2 dari UKM Software Development 2026:
       </a><br />
       Hustler
     </td>
+    <td align="center">
+      <a href="https://github.com/M-Zaki-Edi">
+        <img src="https://github.com/M-Zaki-Edi.png" width="100" style="border-radius:50%" alt="M Zaki Edi"/><br />
+        <sub><b>M Zaki Edi</b></sub>
+      </a><br />
+      Hacker
+    </td>
   </tr>
 </table>
+
 
 ## Lisensi
 

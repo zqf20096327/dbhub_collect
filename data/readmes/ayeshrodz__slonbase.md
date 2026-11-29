@@ -32,11 +32,11 @@
 </p>
 
 <p align="center">
-  <img alt="A tour of the slonbase dashboard: signing in, the overview and a live records grid" src="docs/assets/demo.webp" width="900">
+  <img alt="A short tour of the slonbase dashboard: the overview, then a collection's records in the live grid" src="docs/assets/demo.webp" width="900">
 </p>
 
 <p align="center">
-  <sub>A JavaScript client creating and updating a task. The dashboard's grid is live: realtime events arrive as the code runs.</sub>
+  <sub>A short tour of the dashboard: the overview, then a collection's records in the live grid.</sub>
 </p>
 
 ## Install
@@ -106,11 +106,15 @@ can query, replicate, back up and scale with the tools you already trust.
 - File fields on disk or any S3-compatible bucket; thumbnails, protected files, byte ranges
 
 **Operations**
-- An admin dashboard with live grids, a schema editor and diagram, logs and an SQL console
+- An admin dashboard with a data overview, live grids, a schema editor and diagram, logs, a
+  Health page and an SQL console
 - Request logs, rate limits, superuser IP restrictions, Prometheus metrics
 - gzip compression of JSON that never touches tokens
 - Backups (on a schedule, to S3) and one-click restores
-- JavaScript hooks, cron jobs, a query builder, and a Rust library API
+- [Automations](docs/automations.md): steps on a schedule or when a record changes, email
+  templates, signed webhooks, with no code
+- JavaScript hooks with time, memory and network limits, typed for your editor; a query builder
+  and a Rust library API
 - Migrations in JavaScript, each in a transaction, with automigrate
 
 </td>
@@ -221,6 +225,8 @@ anything it does, you can script too.
 The guides are also on the documentation site, with search:
 **[slonbase.com/docs](https://slonbase.com/docs/)**.
 
+- [Quick start](docs/quickstart.md): from nothing to a running backend and a first request
+- [Features](docs/features.md): everything slonbase does, in one page
 - [Installation](docs/installation.md): Docker, packages, binaries, first-run setup, upgrades
 - [Configuration](docs/configuration.md): server options and application settings
 - [Scaling](docs/scaling.md): several instances, PgBouncer, projects on several servers, connections
@@ -233,7 +239,8 @@ The guides are also on the documentation site, with search:
 - [Migrations](docs/migrations.md): collections and data changes in code
 - [Projects](docs/projects.md): several isolated installations, one database each, on one server
 - [Migrating from PocketBase](docs/migrating-from-pocketbase.md): the importer and the differences
-- [Benchmarks](bench/README.md): slonbase next to PocketBase on the same workloads
+- [Security](docs/security.md): how slonbase protects your data, and what to configure
+- [Benchmarks](docs/benchmarks.md): slonbase next to PocketBase and PostgREST on the same workloads ([how they are run](bench/README.md))
 - [Design](docs/design.md): the decisions behind slonbase
 - [Stability](docs/stability.md): what 1.0 keeps compatible, deprecations and upgrades
 - [Changelog](CHANGELOG.md)
@@ -247,9 +254,11 @@ The guides are also on the documentation site, with search:
 | `slonbase health` | Exit 0 if the local server is healthy (for container health checks). |
 | `slonbase superuser upsert\|update\|delete\|otp ...` | Manage superusers. `otp <email>` prints a one-time password for signing in with MFA when emails can't be sent. |
 | `slonbase import-pocketbase <pb_data or backup.zip>` | Import a PocketBase installation. |
-| `slonbase migrate up\|down\|create\|collections\|list ...` | Apply, revert or write [migrations](docs/migrations.md). |
+| `slonbase migrate up\|down\|create\|collections\|history-sync\|list ...` | Apply, revert or write [migrations](docs/migrations.md); `history-sync` forgets applied migrations whose files were deleted. |
 | `slonbase types` | Write `types.d.ts`: the hook API and each collection's records, [for your editor](docs/extending.md#types-for-your-editor). |
-| `slonbase project list\|create\|delete ...` | Manage [projects](docs/projects.md); `--project <name>` runs `superuser`, `import-pocketbase` and `migrate` on one. |
+| `slonbase project list\|create\|hosts\|delete ...` | Manage [projects](docs/projects.md); `hosts` shows or sets the host names a project is served on. `--project <name>` runs `superuser`, `import-pocketbase` and `migrate` on one. |
+| `slonbase rekey [--to <key>]` | Re-encrypt the settings of every installation with another [encryption key](docs/configuration.md#encrypting-the-settings), or remove the encryption. Stop every instance first. |
+| `slonbase decrypt-backup <backup> <archive.zip>` | Turn an encrypted [backup](docs/configuration.md#backups) back into its zip. |
 
 `slonbase --help` lists every option.
 
@@ -258,21 +267,23 @@ The guides are also on the documentation site, with search:
 Compared with PocketBase and PostgREST, on the same machine, the same data and the same HTTP
 workloads, with default settings ([method and full results](bench/README.md)):
 
-| Scenario | slonbase 2.2 req/s | PocketBase 0.40.6 req/s | PostgREST 16.5 req/s | p99 ms (slonbase / PocketBase / PostgREST) |
+<!-- bench:summary-async -->
+| Scenario | slonbase 2.7 req/s | PocketBase 0.40.6 req/s | PostgREST 16.5 req/s | p99 ms (slonbase / PocketBase / PostgREST) |
 |---|--:|--:|--:|--:|
-| Health check | 44,316 | 32,270 | 36,267 | 2.1 / 6.4 / 2.2 |
-| View one record | 19,965 | 11,484 | 5,197 | 3.7 / 23.4 / 14.4 |
-| List 30 records | 7,814 | 1,610 | 3,733 | 7.8 / 67.1 / 13.7 |
-| List 30, filtered | 7,100 | 105 | 3,315 | 8.2 / 439 / 15.4 |
-| List 30, expand a relation | 3,906 | 1,065 | n/a | 12.6 / 93.3 / n/a |
-| Create a record | 7,424 (8,722 with async commit) | 4,051 | 3,828 | 8.4 / 45.5 / 16.2 |
+| Health check | 13,003 | 11,570 | 12,325 | 5.3 / 10.7 / 5.8 |
+| View one record | 6,217 | 4,835 | 1,848 | 9.9 / 41.7 / 29.0 |
+| List 30 records | 2,254 | 513 | 1,371 | 23.8 / 185 / 31.8 |
+| List 30, filtered | 2,067 | 57.4 | 1,214 | 25.6 / 820 / 35.0 |
+| List 30, expand a relation | 1,209 | 372 | n/a | 38.2 / 254 / n/a |
+| Create a record | 2,575 | 2,457 | 1,436 | 18.5 / 58.7 / 29.6 |
+<!-- bench:end -->
 
-32 clients, medians of three 10-second runs on a 4-vCPU VM. slonbase is ahead in every scenario
-measured, from 1.2 times PocketBase's throughput (sign-in, which bcrypt bounds) to 68 times (filtered
-lists, where PostgreSQL uses the index). PostgREST is a leaner program that does much less (no sign-in,
-files, realtime or dashboard): a 15 MB process against slonbase's 40 MB. Writes are ahead of PocketBase
-with PostgreSQL's default durability, and further ahead when PostgreSQL makes the same trade-off as
-SQLite's default (`synchronous_commit = off`; see [why](docs/deployment.md#postgresql)). Lists are
+<!-- bench:notes -->
+32 clients, medians of 5 runs of 10s on one machine (11th Gen Intel Core i5-1135G7 @ 2.40GHz, 8 CPUs, 15 GB). slonbase was ahead of PocketBase in 7 of 10 scenarios, up to 36× (filtered lists); level on creating records and sign-in, which bcrypt bounds; behind on single-record reads from one client (0.5×). PostgREST is a leaner program that does much less (no sign-in, files, realtime or dashboard): a 14 MB process against slonbase's 41 MB.
+<!-- bench:end -->
+
+Writes use PostgreSQL's default durability; `synchronous_commit = off` makes the same trade-off as
+SQLite's default and is faster (see [why](docs/deployment.md#postgresql)). Lists are
 gzipped, a sixth of the bytes, which this loopback benchmark counts as CPU only. The numbers come from
 one machine and will differ on yours: the [bench README](bench/README.md) has the caveats and the commands to repeat them.
 

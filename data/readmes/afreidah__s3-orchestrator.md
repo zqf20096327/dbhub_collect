@@ -18,7 +18,7 @@ Most applications talk to one S3 backend, which ties them to that provider's upt
 Clients see one endpoint and one namespace. The backends never learn the orchestrator exists - they see ordinary S3 calls, so any provider the AWS SDK can talk to works.
 
 <p align="center">
-  <img src="docs/images/tui-backends.png" alt="The terminal browser's Backends view: twelve backends listed with health, state flags, quota used against limit and object count, above the selected backend's endpoint, holdings, answering instance and usage against each limit" width="900">
+  <img src="docs/images/tui-backends.png" alt="The terminal browser's Backends view: fourteen backends listed with health, state flags, quota used against limit and object count, above the selected backend's endpoint, holdings, answering instance and usage against each limit" width="900">
 </p>
 
 <details>
@@ -93,6 +93,7 @@ Full credentials and troubleshooting: [docs/quickstart.md](docs/quickstart.md).
 | Static binary | Linux amd64 and arm64 from [GitHub Releases](https://github.com/afreidah/s3-orchestrator/releases) |
 | Helm chart | `oci://ghcr.io/afreidah/charts/s3-orchestrator`, also on [Artifact Hub](https://artifacthub.io/packages/helm/s3-orchestrator/s3-orchestrator) |
 | Nomad pack | [`afreidah/nomad-pack-s3-orchestrator`](https://github.com/afreidah/nomad-pack-s3-orchestrator), or the tarball on [GitHub Releases](https://github.com/afreidah/s3-orchestrator/releases) |
+| Nomad job | [`afreidah/nomad-job-s3-orchestrator`](https://github.com/afreidah/nomad-job-s3-orchestrator) |
 | From source | `git clone && make build` |
 | Terraform provider | [`afreidah/s3-orchestrator`](https://registry.terraform.io/providers/afreidah/s3-orchestrator/latest/docs) on the Terraform Registry, or the [OpenTofu Registry](https://search.opentofu.org/provider/afreidah/s3-orchestrator/latest) |
 

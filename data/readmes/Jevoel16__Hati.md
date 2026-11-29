@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Jevoel16/Hati/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Jevoel16/Hati/ci.yml?branch=main&label=CI&style=flat" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/version-1.0.0-blue?style=flat" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.1.0-blue?style=flat" alt="Version 1.1.0">
   <img src="https://img.shields.io/badge/platform-web-lightgrey?style=flat" alt="Platform: web">
   <img src="https://img.shields.io/badge/React-19-blue?style=flat" alt="React 19">
 </p>
@@ -53,25 +53,24 @@ Hati (Filipino for "to split") is for housemates, project groups and friends who
 - Each member's balance, and the fewest payments that settle the whole group
 - Balances and an activity feed that update live, with no refresh
 - Payment QRs in peso groups: save up to 5 InstaPay QRs (GCash, Maya, Landbank or any bank), and the people who owe you pick one and get it with the exact amount filled in
-- Recorded payments that adjust everyone's balance
+- Recorded payments that adjust everyone's balance once the receiver confirms them: the payer gives the GCash, Maya or bank reference number, and cash is marked paid by the person who got it
 - Spending summary by category and by month, and any month downloaded as a CSV expense report
-- Sign-in with Google or GitHub, plus a public demo account
-- A username and password chosen on first sign-in
+- Sign-in with Google or GitHub; the first sign-in asks for a username and a password, and every password field has a Show button
 - A short guided tour for first-time users (start a group, add an expense, read balances, settle up) that can be skipped or replayed from the account page
 - A layout that uses the full width on desktop and phones, a system, light or dark theme switch and full keyboard access
 - Landing page with How it works, Features and Questions pages linked from its footer
 
 ## Tech Stack
 
-| Layer     | Tools                                                                          |
-| --------- | ------------------------------------------------------------------------------ |
-| Front end | React 19.3.1, React Router 7.18.5, Vite 8.3.8, plain CSS                       |
-| QR codes  | qrcode-generator 2.0.4 (drawing), jsQR 1.4.0 (camera and photo scanning)       |
-| Back end  | Node.js 26.13.1, Express 5.3.0, ws 8.23.0, Zod 4.6.7, TypeScript 6.0.3         |
-| Database  | MySQL 8 locally, TiDB Cloud deployed, through mysql2 3.24.6                    |
-| Hosting   | Vercel (static site, API and WebSocket in one function), TiDB Cloud            |
-| Analytics | Vercel Web Analytics through @vercel/analytics 2.0.1                           |
-| Tooling   | node:test through tsx 4.23.15, ESLint 10.15.0, Prettier 3.10.1, GitHub Actions |
+| Layer     | Tools                                                                                    |
+| --------- | ---------------------------------------------------------------------------------------- |
+| Front end | React 19.3.1, React Router 7.18.5, Vite 8.3.8, plain CSS, Instrument Serif (self-hosted) |
+| QR codes  | qrcode-generator 2.0.4 (drawing), jsQR 1.4.0 (camera and photo scanning)                 |
+| Back end  | Node.js 26.13.1, Express 5.3.0, ws 8.23.0, Zod 4.6.7, TypeScript 6.0.3                   |
+| Database  | MySQL 8 locally, TiDB Cloud deployed, through mysql2 3.24.6                              |
+| Hosting   | Vercel (static site, API and WebSocket in one function), TiDB Cloud                      |
+| Analytics | Vercel Web Analytics through @vercel/analytics 2.0.1                                     |
+| Tooling   | node:test through tsx 4.23.15, ESLint 10.15.0, Prettier 3.10.1, GitHub Actions           |
 
 ## Architecture
 
@@ -97,13 +96,12 @@ You need Node.js 26 and MySQL 8 (Workbench) with an empty `hati` database and a 
 
 ```bash
 npm install
-cp .env.example .env   # then fill in DATABASE_URL and JWT_SECRET
+cp .env.example .env   # then fill in DATABASE_URL, JWT_SECRET and a Google or GitHub OAuth app
 npm run migrate
-npm run seed
 npm run dev
 ```
 
-Open http://localhost:5173 and use "Open the demo".
+Open http://localhost:5173 and sign in with Google or GitHub. The first sign-in creates your account.
 
 ## Configuration
 
@@ -128,11 +126,11 @@ All settings are environment variables; [.env.example](.env.example) lists them 
 
 ## Usage
 
-1. Sign in with Google or GitHub and choose a password, or open the demo.
+1. Sign in with Google or GitHub and choose a password.
 2. Create a group and send its invite link or QR code to the others; they can scan it from Join a group.
 3. Optionally add the InstaPay QR of each wallet or bank you use on the Account page, so people who owe you can pay the exact amount.
 4. Add expenses as they happen and pick how each one is split.
-5. Check the Balances tab for the fewest payments that settle up, use Show QR to pick one of the payee's QRs and pay or share it, and record each payment once it is made.
+5. Check the Balances tab for the fewest payments that settle up, use Show QR to pick one of the payee's QRs and pay or share it, and record each payment once it is made with its reference number. The receiver confirms it before it counts.
 
 Guides: [Architecture](docs/architecture.md) · [API reference](docs/api.md) · [Deploying to Vercel](docs/deploy.md) · [Security](docs/security.md) · [State machines](docs/state-machines.md) · [Performance](docs/performance.md)
 
@@ -164,7 +162,6 @@ docker/    Dockerfiles for the web, API and database containers
 | `npm run lint`      | ESLint                                           |
 | `npm run format`    | Prettier                                         |
 | `npm run migrate`   | Applies database migrations                      |
-| `npm run seed`      | Creates or resets the demo account               |
 
 </details>
 

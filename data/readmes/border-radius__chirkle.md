@@ -41,6 +41,8 @@ Mentions & replies, which load on first use).
 - What you were typing is kept per room, even across a reload; "Jump to latest" whenever you are scrolled up
 - Invite links for private rooms: share one link that adds whoever opens it (after logging in or signing up) as a
   member; it works for 1, 7 or 30 days and can be revoked or replaced at any time (web and Android)
+- Pinned messages: up to 20 per room or DM, in a bar under its header; click to go to each, however far back. A room's
+  creator and moderators pin in rooms, either person in a DM; edits show in the pin, a deleted message is unpinned (web and the console client)
 - Moderators, chosen by the admin: they delete anyone's messages, change any room's access, archive rooms, and ban or
   unban people (a banned account can't log in); DMs and private rooms they aren't in stay out of their reach
 - Usage statistics at `/stats` for moderators and the admin: people online now, messages and active people over
@@ -69,7 +71,7 @@ Mentions & replies, which load on first use).
 **Documentation: [chirkle.com/docs](https://chirkle.com/docs/)**: installing and deploying, the user guide, administration, the
 Android app, linked servers, the Telegram bridge and the configuration reference.
 
-Design: [`docs/DESIGN.md`](docs/DESIGN.md) · Android app: [`docs/ANDROID.md`](docs/ANDROID.md) · QA: [`docs/QA.md`](docs/QA.md) · Refactoring plan: [`docs/REFACTOR.md`](docs/REFACTOR.md) · Archived plans: [MVP build](docs/history/BUILD_PLAN.md), [avatars, DMs, attachments](docs/history/NEXT_FEATURES_PLAN.md)
+Design: [`docs/DESIGN.md`](docs/DESIGN.md) · Android app: [`docs/ANDROID.md`](docs/ANDROID.md) · Console client: [`docs/CLI.md`](docs/CLI.md) · QA: [`docs/QA.md`](docs/QA.md) · Refactoring plan: [`docs/REFACTOR.md`](docs/REFACTOR.md) · Archived plans: [MVP build](docs/history/BUILD_PLAN.md), [avatars, DMs, attachments](docs/history/NEXT_FEATURES_PLAN.md)
 
 ## Requirements
 

@@ -1,6 +1,6 @@
-<div align="center">   
+<div align="center">       
                 
-# Silvaxs                 
+# Silvaxs                    
                          
 ### Angehende Fachinformatikerin · Python · SQL · Web · Android     
           
@@ -8,8 +8,8 @@ Ich suche eine **Ausbildung als Fachinformatikerin** ab 2027.
 
 [![English](https://img.shields.io/badge/English_version-README.md-0A66C2?style=flat-square)](README.en.md)
 [![E-Mail](https://img.shields.io/badge/E--Mail-nexusovertex%40gmail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:nexusovertex@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-el--tousy.github.io-8A2BE2?style=flat-square)](https://el-tousy.github.io)
-[![GitLab](https://img.shields.io/badge/GitLab-El--Tousy-FC6D26?style=flat-square&logo=gitlab&logoColor=white)](https://gitlab.com/El-Tousy)
+[![Portfolio](https://img.shields.io/badge/Portfolio-.-8A2BE2?style=flat-square)](https://)
+[![GitLab](https://img.shields.io/badge/GitLab--FC6D26?style=flat-square&logo=gitlab&logoColor=white)](https://gitlab.com/)
 
 Marokko 🇲🇦 · Bereit für einen Umzug nach Deutschland
   
@@ -29,7 +29,7 @@ Ich programmiere gern Anwendungen und arbeite mit Daten, zum Beispiel mit SQL, D
 
 | Zeitraum | Abschluss | Einrichtung |
 |---|---|---|
-| 2026 – Bis jetzt   | **Bachelor Künstliche Intelligenz und Data Science** (dreijähriges Hochschulstudium nach dem Abitur, Abschluss 2027) | Fachhochschule für Technologie, Marokko |
+| 2026 – Bis jetzt   | **Bachelor in KI und Datenwissenschaft** (dreijähriges Hochschulstudium nach dem Abitur, Abschluss 2027) | Fachhochschule für Technologie, Marokko |
 | 2024 – 2026 | **DUT Informatik** (Informatikingenieurwesen, zweijähriges Hochschulstudium nach dem Abitur) — abgeschlossen | Fachhochschule für Technologie, Marokko |
 | 2023 – 2024 | **Abitur**, Physikalische Wissenschaften | Marokko |
 
@@ -42,7 +42,7 @@ Ich programmiere gern Anwendungen und arbeite mit Daten, zum Beispiel mit SQL, D
 | Arabisch | Muttersprache |
 | Französisch | B2 |
 | Englisch | B2 |
-| Deutsch | B2 |
+| Deutsch |  |
 
 ---
 
@@ -52,7 +52,7 @@ Ich programmiere gern Anwendungen und arbeite mit Daten, zum Beispiel mit SQL, D
 
 **Frameworks und Technologien:** Flask · Firebase · MySQL · MariaDB · OpenAI-API · Meta WhatsApp Cloud API
 
-**Werkzeuge:** Git · GitHub · Docker · Docker · Android Studio · VS Code · XAMPP · phpMyAdmin
+**Werkzeuge:** Git · GitHub · Docker · Android Studio · VS Code · XAMPP · phpMyAdmin
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)

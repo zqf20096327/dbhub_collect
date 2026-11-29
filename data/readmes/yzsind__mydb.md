@@ -10,7 +10,7 @@ Mixed transactional and analytical workloads, with native AI retrieval.
 
 [English](README.md) · [简体中文](readme_cn.md)
 
-[Download](https://github.com/yzsind/mydb/releases/tag/v1.0.3) · [Why MyDB](docs/why-mydb.md) · [Performance evaluation](#performance-evaluation) · [Testing](#testing) · [Quick Start](#quick-start) · [Built for AI Agents](#built-for-ai-agents) · [Documentation](docs/README.md) · [MySQL Compatibility](docs/mysql80-compatibility.md)
+[Download](https://github.com/yzsind/mydb/releases/tag/v1.0.4) · [Why MyDB](docs/why-mydb.md) · [Performance evaluation](#performance-evaluation) · [Testing](#testing) · [Quick Start](#quick-start) · [Built for AI Agents](#built-for-ai-agents) · [Documentation](docs/README.md) · [MySQL Compatibility](docs/mysql80-compatibility.md)
 
 </div>
 
@@ -28,8 +28,8 @@ interfaces give services and agents direct access to the same engine. Automatic
 Zone Maps, online schema changes, and directly queryable backups reduce the
 work needed to tune access, evolve data structures, and inspect earlier data.
 
-MyDB 1.0.3 is a public-preview release intended for feature validation and controlled-environment evaluation.
-See the [1.0.3 release notes](docs/release-notes-1.0.3.md) for changes and upgrade requirements.
+MyDB 1.0.4 is a public-preview release intended for feature validation and controlled-environment evaluation.
+See the [1.0.4 release notes](docs/release-notes-1.0.4.md) for changes and upgrade requirements.
 
 | Core advantage | What it gives you |
 | --- | --- |
@@ -137,7 +137,7 @@ separate [November 17 scheduled run in the predecessor repository](https://githu
 ## Quick Start
 
 Download prebuilt packages for macOS ARM64, Linux x86_64, and Windows x64 from the
-[1.0.3 release page](https://github.com/yzsind/mydb/releases/tag/v1.0.3), which also
+[1.0.4 release page](https://github.com/yzsind/mydb/releases/tag/v1.0.4), which also
 includes SHA256 checksums and platform validation details.
 
 ### Run a downloaded binary
@@ -315,6 +315,14 @@ depend on the operation, types, and indexes. See
 [ALTER TABLE](docs/statement/ddl/alter-table.md),
 [online column type changes](docs/online-column-type-change.md), and the
 [DDL compatibility boundaries](docs/mysql80-compatibility.md#table-ddl).
+
+### Property graphs for GraphRAG
+
+Open property graphs support GQL pattern matching, bounded traversals, and graph
+updates over the existing MySQL connection. Use the same SQL transaction for
+vector retrieval, graph expansion, and document lookups. See the
+[property graph and GraphRAG guide](docs/graph-rag.md) for the supported GQL
+subset and runnable example.
 
 ### Native vectors: from storage to large-scale similarity search
 

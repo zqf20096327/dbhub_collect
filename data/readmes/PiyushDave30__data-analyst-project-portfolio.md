@@ -1,4 +1,4 @@
-<div align="center"> 
+<div align="center">  
  
 # Hi, I'm Piyush Dave 
  
@@ -135,3 +135,15 @@ I am a **Data Analyst** with hands-on experience through a virtual internship at
 **⭐ If you find this portfolio helpful, consider giving it a star!**
 
 </div>
+
+
+
+## Copyright & Usage Policy
+
+© 2026 Piyush Dave. All rights reserved.
+
+This portfolio is publicly available for viewing and demonstration purposes only.
+
+Copying, reproducing, modifying, redistributing, or presenting any part of this portfolio as your own work without prior written permission is prohibited.
+
+For usage permissions, contact: piyushdave3008@gmail.com

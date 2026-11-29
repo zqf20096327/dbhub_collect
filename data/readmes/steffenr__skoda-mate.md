@@ -26,16 +26,18 @@ no shared code.
 | Page | Content |
 |---|---|
 | **Overview** | Car render, battery, range, charging state, doors/windows/lock, climate, position, last trip and charge, 48 h chart |
-| **Trips** | Derived trips, day/month views, search, map, notes, cost, CSV export |
+| **Trips** | Derived trips, day/month views, search, map, notes, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe) |
 | **Charges** | Sessions with energy, AC/DC, Home/Public, charging curve, cost, CSV export |
 | **Prices** | Your kWh prices (home, public AC, public DC) and home position; costs recalculate everywhere |
-| **Battery** | SoC history, charging settings and profiles, capacity estimate from charges |
+| **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](docs/INSIGHTS.md#projected-range)) |
 | **Control** | Charging on/off, charge limit and mode, charging profiles, climate, auxiliary heater, ventilation |
-| **Statistics** | Monthly distance, energy, cost and consumption |
-| **Map · Events** | Places the car stood and charged; everything that happened, including every command |
-| **Settings · System** | Units, language, capacity, polling, API-key status, request budget, data parts, raw data, redacted diagnostics |
+| **Statistics** | Monthly distance, energy, cost and consumption; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](docs/INSIGHTS.md)); a **Parked** tab with the battery lost while parked ([how it is computed](docs/ACTIVITY.md#parked-loss)) |
+| **Map** | Places the car stood and charged |
+| **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](docs/ACTIVITY.md#the-timeline)) |
+| **Places** | Named places with radius, colour and per-place prices; visits, days, parked time and cost per place ([how places work](docs/PLACES.md)) |
+| **Settings · System** | Units, language, capacity, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](docs/ACTIVITY.md#data-quality)) |
 
-Also: Home Assistant via MQTT Discovery, a JSON API, CSV export, database backup, demo mode, English and German.
+Also: Home Assistant via MQTT Discovery, [signed webhooks](docs/WEBHOOKS.md), a JSON API, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
 
 ## Screenshots
 
@@ -48,8 +50,10 @@ From the built-in demo (`DEMO=1`): a fictional Enyaq with 60 days of history, no
 | ![Charges](docs/screenshots/charges.jpg) | ![Battery](docs/screenshots/battery.jpg) |
 | **Control** | **Statistics** |
 | ![Control](docs/screenshots/control.jpg) | ![Statistics](docs/screenshots/statistics.jpg) |
-| **Map** | **System** |
-| ![Map](docs/screenshots/map.jpg) | ![System](docs/screenshots/system.jpg) |
+| **Map** | **Places** |
+| ![Map](docs/screenshots/map.jpg) | ![Places](docs/screenshots/places.jpg) |
+| **Activity** | **System** |
+| ![Activity](docs/screenshots/activity.jpg) | ![System](docs/screenshots/system.jpg) |
 
 ## Install
 
@@ -91,22 +95,13 @@ for commands, so no root-owned files end up in `data/`.
 
 ### Unraid
 
-The app is submitted to Community Applications but not listed yet, so it installs from a private template. Both the
-template and `unraid/docker-compose.yml` (Compose Manager) pull the published image; nothing is built on the server.
+The app is listed in [Community Applications](https://ca.unraid.net/apps/skoda-mate-182eamj1i7s3dj); both the
+listing's template and `unraid/docker-compose.yml` (Compose Manager) pull the published image; nothing is built on the
+server.
 
-1. Open a terminal on the server: the Unraid web terminal, or SSH.
-2. Create the folder for private templates
-   ([Unraid FAQ](https://forums.unraid.net/topic/57181-docker-faq/)):
-   ```bash
-   mkdir -p /boot/config/plugins/community.applications/private/skoda-mate
-   ```
-3. Download the template into it:
-   ```bash
-   curl -fL https://raw.githubusercontent.com/steffenr/skoda-mate/main/unraid/skoda-mate.xml \
-     -o /boot/config/plugins/community.applications/private/skoda-mate/skoda-mate.xml
-   ```
-4. *Apps → search `skoda-mate`* (category **Private**) → *Install*. Configure port and data path as usual; the template
+1. *Apps → search `skoda-mate`* → *Install*. Configure port and data path as usual; the template
    uses `/mnt/user/appdata/skoda-mate` and port `8080`.
+2. Switch **Autostart** on for the container in the Docker tab so it comes back with the array.
 
 Autostart, Compose Manager, reverse proxies, updates and backups: [docs/UNRAID.md](docs/UNRAID.md). This route is
 tested on Unraid.
@@ -185,6 +180,11 @@ The API returns **one live reading per request** and a short command list. It ha
 - **Quota: about 20 requests per hour per car.** Parked: every 20 minutes. Charging, climatising or driving: every 5
   minutes. Settings can change the intervals, never below what Škoda allows. 4 requests stay reserved for commands and
   *Refresh now*. Škoda's `RateLimit-*` headers are authoritative.
+- **The counter in the top bar (e.g. `15/16`)** reads *requests used in the last 60 minutes / requests available for
+  background reading*. The second number is the quota minus the commands reserve (20 − 4 = 16), so it is not "15 left":
+  here one automatic read remains, and the 4 reserved requests are still free for commands and *Refresh now*. The
+  counter turns amber when no reading slot is left; Mate then waits until the oldest request ages out of the hour
+  (the status line shows when the next check happens). Details are on the **System** page.
 - **Not offered, because the API cannot:** lock/unlock, honk/flash, wake-up, outside temperature, maintenance and
   warning lights, battery health (an estimate is shown instead), push updates, sending a destination to the car.
 - **Battery capacity** is not reported; enter it in Settings to get energy, consumption and costs.
@@ -230,11 +230,22 @@ template fields or `unraid/docker-compose.yml` ([docs/UNRAID.md](docs/UNRAID.md)
   servers refuse requests without it). `/health` answers `{"ok": true}` to everyone for Docker's check; details need a
   session or the API token.
 
+## Automation
+
+Under **Settings → Automation**, Mate sends **webhooks**: signed JSON to your own URL when a trip or watched charge
+starts or ends, the charge limit is reached, the battery runs low, the car arrives at or leaves one of your places, and
+more. Failed deliveries are retried and logged. Events, payload, signature check and examples:
+[docs/WEBHOOKS.md](docs/WEBHOOKS.md).
+
+The webhook secret is stored encrypted, shown once and never logged. The events carry your car's name and VIN and your
+place names to the URL you enter, which may be in your own network.
+
 ## Home Assistant
 
 Set it up under **Settings → MQTT**: broker address, port, user, password (encrypted), **Test connection**, live status,
-no restart. Mate then creates a device per car through MQTT discovery with about 40 entities: battery, range, charging,
-odometer, doors and windows, position, Mate's last trip and last charge. Control buttons and a charge-limit slider are
+no restart. Mate then creates a device per car through MQTT discovery with about 35 entities: battery, range, charging,
+odometer, doors and windows, position, Mate's last trip and last charge, current place, parked loss, projected range and
+data-quality count. For other tools it can publish one topic per value, and it publishes events to `…/events`. Control buttons and a charge-limit slider are
 opt-in (**Allow commands from Home Assistant**); starting the auxiliary heater is not available over MQTT. There is no
 lock entity, because the API cannot lock.
 
@@ -254,7 +265,9 @@ two or more a car switcher appears in the header. Try it: `DEMO=1 DEMO_CARS=2`.
   [DESIGN.md](DESIGN.md).
 - Checks: `uv run --extra dev pytest -q`, `uv run --extra dev ruff check`, `uv run --extra dev mypy`. The frontend checks
   need **Node 26** (`.nvmrc`, so `nvm use` does it) and one `npm ci` in `scripts/dom-smoke`; `run.mjs` renders every page
-  in jsdom against a demo server, `a11y_axe.mjs` and `a11y_contrast.mjs` are the accessibility checks. CI runs all of it.
+  in jsdom against a demo server, `a11y_axe.mjs` and `a11y_contrast.mjs` are the accessibility
+  checks. CI runs the fast checks on every push; the accessibility audit runs on demand
+  (**Actions → Accessibility → Run workflow**) and files its findings as GitHub issues.
 - Agent instructions: [AGENTS.md](AGENTS.md). Feature comparison: [docs/FEATURE-PARITY.md](docs/FEATURE-PARITY.md).
 
 ### Releasing

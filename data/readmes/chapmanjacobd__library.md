@@ -123,6 +123,24 @@ To stop playing press Ctrl+C in either the terminal or mpv
 
 </details>
 
+<details><summary>Shell completions</summary>
+
+Bash, zsh, fish, and PowerShell completions are generated from the same
+command tree and argparse parsers. After `pip install library`, install
+completions for your current shell:
+
+    library completions --install
+
+Install for specific shells (or all supported shells) with:
+
+    library completions --install bash zsh fish powershell
+
+Remove generated files with `library completions --uninstall`. Ready-to-install
+files are also in the `completions/` directory. The `--list` flag prints the
+supported shells.
+
+</details>
+
 <details><summary>List all subcommands</summary>
 
 Commands are organized by workflow. Use `database` (or `db`) for database
@@ -135,7 +153,7 @@ flat commands are now only reachable through a group (for example
 `links extract`, `text extract`, and `torrent info`).
 
     $ library
-    library (v4.0.10; 143 subcommands)
+    library (v4.1.0; 144 subcommands)
 
     Media collection subcommands:
     ╭─────────────────────────────┬───────────────────────────────────────────────────────────────────────╮
@@ -159,11 +177,4 @@ flat commands are now only reachable through a group (for example
     ╰─────────────────────────────┴───────────────────────────────────────────────────────────────────────╯
 
     Playback subcommands:
-    ╭────────────────┬────────────────────────────────────────────────────────╮
-    │ play media     │ Play media of any supported type                       │
-    ├────────────────┼────────────────────────────────────────────────────────┤
-    │ play video     │ Watch / Listen                                         │
-    ├────────────────┼────────────────────────────────────────────────────────┤
-    │ play audio     │ Listen to audio                                        │
-    ├────────────────┼────────────────────────────────────────────────────────┤
-    │ play text      │ Read text                                         
+    ╭────────────────┬────────────────────────────────────────

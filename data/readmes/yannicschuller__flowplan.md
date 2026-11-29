@@ -440,7 +440,7 @@ Dashed lines are optional. Everything Flowplan stores lives in one data director
 | **People** | One container with SQLite carries about 20 people working at the same time, about 30 with PostgreSQL; beyond that, add instances in cluster mode ([Sizing](https://docs.flowplan.org/en/sizing)) |
 | **Network** | A domain with HTTPS through a reverse proxy; `http://` works for a test in your own network ([without HTTPS](https://docs.flowplan.org/en/installation#without-https)) |
 | **Browsers** | Current Chrome, Edge and Firefox (111 or newer) and Safari 16.4 or newer |
-| **Without Docker** | Node.js 22.13 or newer (the image uses Node 26) |
+| **Without Docker** | Node.js 24 or newer (the image uses Node 26) |
 
 With SQLite, run **exactly one** container per data directory – SQLite is not shared between replicas. Several instances need [cluster mode](https://docs.flowplan.org/en/cluster) with PostgreSQL, Redis and S3.
 
@@ -469,7 +469,7 @@ Please report vulnerabilities privately – see [SECURITY.md](SECURITY.md) for h
 - Full-text search including OCR for scanned PDFs and Office files
 - Prometheus metrics and a health endpoint; **Settings → About Flowplan** shows the running version, commit and build date, and tells admins about a newer release
 - Move a whole instance to another server from **Settings → Instance → Storage & backup**: the new server pulls the database, files and keys directly from the old one, with a short read-only final sync
-- `FLOWPLAN_SOURCE_URL` points the source links to your modified code (AGPL §13); `FLOWPLAN_HIDE_SPONSOR=true` hides the sponsor card on the About page
+- `FLOWPLAN_SOURCE_URL` points the source links to your modified code (AGPL §13); `FLOWPLAN_HIDE_SPONSOR=true` hides the sponsor card on the About page; **Copy for bug report** there puts version, build and device (for admins also Node.js, database, storage and the install method, `FLOWPLAN_INSTALL_METHOD`) into one line
 - Docker image for `amd64` and `arm64`, a **Helm chart** for Kubernetes
 
 </details>
@@ -539,7 +539,7 @@ Yes: OpenID Connect (Keycloak, Authentik, Zitadel, Entra ID …) with groups map
 
 ## Development
 
-Node.js 22.13 or newer (the Docker image and CI use Node 26).
+Node.js 24 or newer (the Docker image and CI use Node 26).
 
 ```sh
 npm ci

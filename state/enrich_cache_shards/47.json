@@ -2,9 +2,9 @@
  "t8y2/dbx": {
   "commit_7d": 256,
   "commit_90d": 4362,
-  "rel_ver": "v0.6.76-beta.20261126.1",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
+  "rel_ver": "v0.6.77-beta.20261128.1",
+  "rel_pub": "2026-11-28",
+  "rel_days": 0,
   "rel_n90": 29,
   "rel_pre": true,
   "rel_none": false,
@@ -15,7 +15,7 @@
    "GHSA-rqp4-8fxh-22vh(CVE-2026-55642,critical)"
   ],
   "contrib_n": 295,
-  "enriched_at": "20261127",
+  "enriched_at": "20261128",
   "lang": {
    "Rust": 40,
    "TypeScript": 29,
@@ -26,10 +26,30 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261127",
-   "release": "20261127",
-   "security": "20261121"
+   "release": "20261128",
+   "security": "20261128"
   },
   "rel_notes": [
+   {
+    "t": "v0.6.77-beta.20261128.1",
+    "d": "2026-11-28",
+    "n": "* Add switchable filter groups and bulk rule toggles by @ThugKd in https://github.com/t8y2/dbx/pull/15529\n* fix(export): keep backup snapshot alive during database export by @sx4im in https://github.com/t8y2/dbx/pull/15888\n* fix(ui): align update download progress controls by @eryajf in https://github.com/t8y2/dbx/pull/15162\n* feat(grid): pin cell details beside the result grid by @ThugKd in https://github.com/t8y2/dbx/pull/15851\n* fix(editor): scale DDL hover with the editor font by @ThugKd in https://gith"
+   },
+   {
+    "t": "v0.6.76",
+    "d": "2026-11-28",
+    "n": "- 不支持 COM_RESET_CONNECTION 的代理上查询不再反复新建连接，关闭后后端连接正常释放 (contributed by @Acd-kk) (PR [#15639](https://github.com/t8y2/dbx/pull/15639))\n- MySQL 与 MariaDB 支持重命名数据库\n- MySQL 数据网格复制行为 SQL 时支持生成 REPLACE INTO，键冲突时替换原记录 (contributed by @ThugKd) (PR [#15768](https://github.com/t8y2/dbx/pull/15768))\n- MySQL 表 DDL 查看支持复制时省略表级 AUTO_INCREMENT 起始值 (contributed by @ThugKd) ("
+   },
+   {
+    "t": "agents-v0.2.167",
+    "d": "2026-11-28",
+    "n": "- fix(goldendb): validate connections with a query instead of COM_PING (#15516)\n- fix(sqlserver): make empty-schema metadata compatible with SQL Server 2005\n### bigquery (0.1.95 → 0.1.96)\n### Apache Cassandra (0.1.55 → 0.1.56)\n### dameng (0.1.105 → 0.1.106)\n- fix(dameng): implement completion assistant search and editor fixes\n- fix(deps): update dependency com.databricks:databricks-jdbc to v3.4.5 (#15155)\n### db2 (0.1.95 → 0.1.96)\n- fix(db2): tolerate undecodable catalog comments without loosening w"
+   },
+   {
+    "t": "v0.6.76-beta.20261127.3",
+    "d": "2026-11-27",
+    "n": "* feat(mcp): add dbx_query read-only query tool by @tw2066 in https://github.com/t8y2/dbx/pull/15625\n* fix(desktop): open plugin workbench after save-and-connect by @jinpy666 in https://github.com/t8y2/dbx/pull/15791\n* Allow deletion from Kafka consumer groups by @ThugKd in https://github.com/t8y2/dbx/pull/15774\n* fix(saphana): 修复新建表新增字段和已有表设置主键 by @zipg in https://github.com/t8y2/dbx/pull/15822\n* feat(firebird): enable editing view definitions by @zipg in https://github.co"
+   },
    {
     "t": "v0.6.76-beta.20261126.1",
     "d": "2026-11-26",
@@ -59,33 +79,17 @@
     "t": "v0.6.74",
     "d": "2026-11-24",
     "n": "- 代码片段支持导入和导出 JSON 文件 (contributed by @AndreasK79) (PR [#15554](https://github.com/t8y2/dbx/pull/15554))\n- SQL 编辑器支持双击方括号或花括号选中括号内的内容 (contributed by @Acd-kk) (PR [#15589](https://github.com/t8y2/dbx/pull/15589))\n- SQL 编辑器在光标位于嵌套语句内时按层级提供「执行当前层语句」候选 (contributed by @dienaso) (PR [#15513](https://github.com/t8y2/dbx/pull/15513))\n- Shift+Delete / Ctrl+X 可剪切文档最后一行"
-   },
-   {
-    "t": "v0.6.73",
-    "d": "2026-11-23",
-    "n": "- DROP TABLE IF EXISTS 后补全表名，并按语句进度提示 IF/EXISTS 关键字 (contributed by @x-labb) (PR [#15233](https://github.com/t8y2/dbx/pull/15233))\n- SQL 补全支持未执行的 CREATE TABLE / ALTER TABLE 等 DDL 的本地派生结构，无需先执行即可补全表和字段 (contributed by @zenisann) (PR [#14994](https://github.com/t8y2/dbx/pull/14994))\n- 新增 SQL 补全自动激活延迟设置，默认 500ms，对齐 DBeaver 行为 (contributed by @dienaso) (PR [#15380](https://github"
-   },
-   {
-    "t": "v0.6.73-beta.20261122.1",
-    "d": "2026-11-22",
-    "n": "* fix(sql): complete table names after DROP TABLE IF EXISTS by @x-labb in https://github.com/t8y2/dbx/pull/15233\n* fix(grid): paste as new rows when the Web Clipboard API is unavailable (#15158) by @xiaou61 in https://github.com/t8y2/dbx/pull/15166\n* feat(xugu): support validated Oracle table and data transfers by @mapan0424 in https://github.com/t8y2/dbx/pull/13847\n* fix(mysql): progressively load object metadata with retry support by @CN-Scars in https://github.com/t8y2/dbx/pull/14396\n* feat(snippets) Add"
-   },
-   {
-    "t": "v0.6.73-beta.20261120.1",
-    "d": "2026-11-20",
-    "n": "* fix(postgres): use VIEW forms when editing view comments by @Ray0907 in https://github.com/t8y2/dbx/pull/15283\n* fix: 修复设置搜索高亮结束后圆角丢失 by @chukui2005 in https://github.com/t8y2/dbx/pull/15285\n* fix(redis): refill expanded groups after refreshing keys by @zipg in https://github.com/t8y2/dbx/pull/15314\n* fix(ui): restore condensed toolbar tier after pane regrows by @Abeautifulsnow in https://github.com/t8y2/dbx/pull/15160\n* fix(grid): parse quoted TSV cells from external clipboa"
-   },
-   {
-    "t": "v0.6.72",
-    "d": "2026-11-19",
-    "n": "- DB2 修复深链接报 Unsupported connection type: db2 无法打开连接的问题 (contributed by @Aaron3S) (PR [#15141](https://github.com/t8y2/dbx/pull/15141))\n- Kafka 新增查看 Broker 生效配置，可按名称、值和来源浏览 (contributed by @CSXFanMeng) (PR [#15227](https://github.com/t8y2/dbx/pull/15227))\n- Elasticsearch 支持按文本搜索索引文档\n- Redis 逻辑库节点下直接列出该库已保存的命令，点击即可打开编辑器 (contributed by @ThugKd) (PR [#15052](https"
    }
   ],
   "etag": {
-   "release": "W/\"4def3e5ff89bf4dea1e06b4d9a3a72cc2e8c915ed52fb56b2fa88b5231ed7ca6\"",
-   "security": "W/\"c046cb7f78616fe67541bf8d4783d8c7259c3ace7c6e929659c2ff6e5eef0472\""
+   "release": "W/\"1a7d76bafd461df05ddece0edb462af5b7322b491bcc53aef2abd6740ba48976\"",
+   "security": "W/\"353a791f3c62614748e8f026e8287d82dd0969fbda3d90969d0f0ecec9e830c7\""
   },
   "rel_dates": [
+   "2026-11-28",
+   "2026-11-28",
+   "2026-11-28",
+   "2026-11-27",
    "2026-11-26",
    "2026-11-26",
    "2026-11-26",
@@ -110,11 +114,7 @@
    "2026-11-12",
    "2026-11-13",
    "2026-11-12",
-   "2026-11-11",
-   "2026-11-11",
-   "2026-11-10",
-   "2026-11-10",
-   "2026-11-08"
+   "2026-11-11"
   ]
  },
  "deeplethe/utopia": {
@@ -122,7 +122,7 @@
   "commit_90d": 1003,
   "rel_ver": "v0.1.0-rc9",
   "rel_pub": "2026-10-11",
-  "rel_days": 47,
+  "rel_days": 48,
   "rel_n90": 9,
   "rel_pre": true,
   "rel_none": false,
@@ -131,7 +131,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 18,
-  "enriched_at": "20261127",
+  "enriched_at": "20261128",
   "lang": {
    "Rust": 74,
    "TypeScript": 20,
@@ -142,7 +142,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261127",
-   "release": "20261127",
+   "release": "20261128",
    "security": "20261126"
   },
   "rel_notes": [
@@ -193,7 +193,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"7a335eae80f41844d2c8069533eadaebfc6075c5c9bf46e082f496e215c6c26c\"",
+   "release": "W/\"6a003c36994ac31ba9254f75551e12f3e3cceac464a3bdb2016b50c065642bdf\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -213,7 +213,7 @@
   "commit_90d": 1,
   "rel_ver": "1.0.1",
   "rel_pub": "2019-02-24",
-  "rel_days": 2833,
+  "rel_days": 2834,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -244,7 +244,7 @@
   "commit_90d": 27,
   "rel_ver": "3.1.13",
   "rel_pub": "2026-10-25",
-  "rel_days": 33,
+  "rel_days": 34,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -307,8 +307,8 @@
   "commit_7d": 3,
   "rel_ver": "v5.1.1",
   "rel_pub": "2026-11-26",
-  "rel_days": 1,
-  "rel_n90": 16,
+  "rel_days": 2,
+  "rel_n90": 15,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -405,11 +405,11 @@
   ]
  },
  "meteroid-oss/meteroid": {
-  "commit_90d": 105,
-  "commit_7d": 57,
+  "commit_90d": 176,
+  "commit_7d": 103,
   "rel_ver": "v2.3.3",
   "rel_pub": "2026-11-25",
-  "rel_days": 2,
+  "rel_days": 3,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -432,10 +432,10 @@
    "Typst": 0,
    "CSS": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261128",
   "dim_ts": {
-   "commit": "20261125",
-   "release": "20261127",
+   "commit": "20261128",
+   "release": "20261128",
    "security": "20261126"
   },
   "rel_notes": [
@@ -491,7 +491,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"a931e29359f5ddcdab31d66000193997c77ffd8bc6078af7129ec052bce0321c\"",
+   "release": "W/\"06a1f69993c9d5494b4effe70d19b56d8d4c96fae54ff04e160102ada1a04384\"",
    "security": "W/\"2f2e32b2fa8007100725ad1654710bdb9cffb1382317802cec98178d06a13220\""
   },
   "rel_dates": [
@@ -513,7 +513,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.19.0",
   "rel_pub": "2025-10-25",
-  "rel_days": 398,
+  "rel_days": 399,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -540,7 +540,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-10-31",
-  "rel_days": 27,
+  "rel_days": 28,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -592,7 +592,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5",
   "rel_pub": "2016-11-18",
-  "rel_days": 3661,
+  "rel_days": 3662,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -611,7 +611,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.21.0",
   "rel_pub": "2025-06-24",
-  "rel_days": 521,
+  "rel_days": 522,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -666,7 +666,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.6",
   "rel_pub": "2024-01-24",
-  "rel_days": 1038,
+  "rel_days": 1039,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -712,7 +712,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.2",
   "rel_pub": "2022-12-09",
-  "rel_days": 1449,
+  "rel_days": 1450,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -735,7 +735,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.0",
   "rel_pub": "2021-07-16",
-  "rel_days": 1960,
+  "rel_days": 1961,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -757,7 +757,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.20.0",
   "rel_pub": "2025-06-25",
-  "rel_days": 520,
+  "rel_days": 521,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -780,7 +780,7 @@
   "commit_7d": 1,
   "rel_ver": "my-pi@0.9.0",
   "rel_pub": "2026-11-14",
-  "rel_days": 13,
+  "rel_days": 14,
   "rel_n90": 16,
   "rel_pre": false,
   "rel_none": false,
@@ -897,7 +897,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.3",
   "rel_pub": "2019-05-17",
-  "rel_days": 2751,
+  "rel_days": 2752,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -933,7 +933,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.5.0-alpha",
   "rel_pub": "2019-01-13",
-  "rel_days": 2875,
+  "rel_days": 2876,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -987,7 +987,7 @@
  "ImangazalievM/ReActiveAndroid": {
   "rel_ver": "1.4.3",
   "rel_pub": "2018-06-07",
-  "rel_days": 3095,
+  "rel_days": 3096,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1094,7 +1094,7 @@
  "aliuosio/mage2.docker": {
   "rel_ver": "4.7.0",
   "rel_pub": "2025-03-23",
-  "rel_days": 614,
+  "rel_days": 615,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1126,7 +1126,7 @@
  "Thibaut-Mouton/react-spring-messenger-project": {
   "rel_ver": "v1.0.0-alpha",
   "rel_pub": "2021-09-06",
-  "rel_days": 1908,
+  "rel_days": 1909,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1147,7 +1147,7 @@
  "janmotl/linkifier": {
   "rel_ver": "v3.2.9",
   "rel_pub": "2023-11-01",
-  "rel_days": 1122,
+  "rel_days": 1123,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1179,7 +1179,7 @@
  "Shape-Machine/tusk-gnome": {
   "rel_ver": "v2026.04.16-00",
   "rel_pub": "2026-04-16",
-  "rel_days": 225,
+  "rel_days": 226,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1229,7 +1229,7 @@
  "StefanoMartin/ArangoRB": {
   "rel_ver": "2.0.1",
   "rel_pub": "2019-04-14",
-  "rel_days": 2784,
+  "rel_days": 2785,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1261,7 +1261,7 @@
  "benjaminjonard/mendako": {
   "rel_ver": "1.4.0",
   "rel_pub": "2026-01-25",
-  "rel_days": 306,
+  "rel_days": 307,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1282,7 +1282,7 @@
  "elhadjx/Setram-Tramway-Control-APP": {
   "rel_ver": "v1.0",
   "rel_pub": "2021-07-18",
-  "rel_days": 1958,
+  "rel_days": 1959,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1359,7 +1359,7 @@
  "ClickHouse/flink-connector-clickhouse": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-05-27",
-  "rel_days": 184,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1377,7 +1377,7 @@
  "Chiaki/VKBK": {
   "rel_ver": "v0.9.1",
   "rel_pub": "2020-08-06",
-  "rel_days": 2304,
+  "rel_days": 2305,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1398,7 +1398,7 @@
  "andygrunwald/your-connection-deserves-a-name": {
   "rel_ver": "v1.6",
   "rel_pub": "2021-08-20",
-  "rel_days": 1925,
+  "rel_days": 1926,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1445,7 +1445,7 @@
  "gojinn-io/gojinn": {
   "rel_ver": "v1.0.0-rc7",
   "rel_pub": "2026-03-02",
-  "rel_days": 270,
+  "rel_days": 271,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1463,7 +1463,7 @@
  "Fortemi/fortemi": {
   "rel_ver": "v2026.9.11",
   "rel_pub": "2026-09-20",
-  "rel_days": 68,
+  "rel_days": 69,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1555,7 +1555,7 @@
  "ranjanrak/clickhouse-tickstore": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2022-04-27",
-  "rel_days": 1675,
+  "rel_days": 1676,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1572,7 +1572,7 @@
  "goodwix/doctrine-json-odm": {
   "rel_ver": "v0.6.0",
   "rel_pub": "2022-01-06",
-  "rel_days": 1786,
+  "rel_days": 1787,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1591,7 +1591,7 @@
  "VitorCarvalho67/ToDoShell": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-02-20",
-  "rel_days": 1011,
+  "rel_days": 1012,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1621,7 +1621,7 @@
  "dineug/vuerd-electron": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2019-04-30",
-  "rel_days": 2768,
+  "rel_days": 2769,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1757,7 +1757,7 @@
  "andreascandle/countries-states-cities-database": {
   "rel_ver": "v1.0",
   "rel_pub": "2020-05-25",
-  "rel_days": 2377,
+  "rel_days": 2378,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1774,7 +1774,7 @@
  "Yurunsoft/sql-diff": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2023-06-16",
-  "rel_days": 1260,
+  "rel_days": 1261,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1804,7 +1804,7 @@
  "risingwavelabs/wavelet": {
   "rel_ver": "v0.2.5",
   "rel_pub": "2026-03-30",
-  "rel_days": 242,
+  "rel_days": 243,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1867,7 +1867,7 @@
  "oracle-samples/mle-modules": {
   "rel_ver": "v23.26.1",
   "rel_pub": "2026-02-20",
-  "rel_days": 280,
+  "rel_days": 281,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1974,7 +1974,7 @@
  "chrishannah/CH-Uploads": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2016-10-17",
-  "rel_days": 3693,
+  "rel_days": 3694,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1992,7 +1992,7 @@
  "vinugawade/ms-bkp": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-01-22",
-  "rel_days": 1040,
+  "rel_days": 1041,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2172,7 +2172,7 @@
  "bralbral/telegram-stream-notifier": {
   "rel_ver": "27_09_2024",
   "rel_pub": "2024-09-27",
-  "rel_days": 791,
+  "rel_days": 792,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2192,7 +2192,7 @@
  "Continuous-Data/MSSQL-CICD-Helper": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2018-06-06",
-  "rel_days": 3096,
+  "rel_days": 3097,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2230,7 +2230,7 @@
   "commit_7d": 0,
   "rel_ver": "0.11",
   "rel_pub": "2026-04-08",
-  "rel_days": 233,
+  "rel_days": 234,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2297,7 +2297,7 @@
  "PerryLink/dsh-library": {
   "rel_ver": "v0.2.16",
   "rel_pub": "2026-09-25",
-  "rel_days": 63,
+  "rel_days": 64,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3108,7 +3108,7 @@
  "nickname21kmr/emaki": {
   "rel_ver": "v0.1.10",
   "rel_pub": "2026-10-04",
-  "rel_days": 54,
+  "rel_days": 55,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -3283,7 +3283,7 @@
  "DerKezorm/nexbooks": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-11-03",
-  "rel_days": 24,
+  "rel_days": 25,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3357,7 +3357,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 19,
+  "rel_days": 20,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3399,7 +3399,7 @@
   },
   "rel_ver": "v2.1.1",
   "rel_pub": "2026-11-17",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3511,7 +3511,7 @@
   },
   "rel_ver": "v0.6.41",
   "rel_pub": "2026-11-17",
-  "rel_days": 10,
+  "rel_days": 11,
   "rel_n90": 25,
   "rel_pre": false,
   "rel_none": false,
@@ -3620,7 +3620,7 @@
   },
   "rel_ver": "v0.3.2",
   "rel_pub": "2026-11-22",
-  "rel_days": 5,
+  "rel_days": 6,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,

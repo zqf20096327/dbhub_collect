@@ -20,6 +20,7 @@ dine-in, takeaway, delivery and kitchen operations.
 [![CasaOS / ZimaOS](https://img.shields.io/badge/CasaOS%20%2F%20ZimaOS-one--click%20app-1F6FEB)](casaos/README.md)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](./CONTRIBUTING.md)
 [![Status](https://img.shields.io/badge/status-active%20development-orange.svg)](./ROADMAP.md)
+[![Sponsor](https://img.shields.io/badge/sponsor-Raktim94-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Raktim94)
 
 Developed by [NodeDR Infotech Private Limited](https://www.nodedr.com/)
 
@@ -207,8 +208,14 @@ a Settings area (restaurant + branch details, per-branch tax regime — India
 GST/US Sales Tax/EU VAT/Spain IVA, tax-inclusive or -exclusive menu
 pricing) and staff account management (create/deactivate staff, assign
 roles) under **Settings** in the sidebar, photo upload on menu items, and
-a language switcher for English, Spanish, French and Brazilian Portuguese on the guest-facing QR
-ordering page and staff sidebar.
+a language switcher for English, Spanish, French and Brazilian Portuguese in the staff dashboard
+and on the guest QR ordering page. Staff can switch languages from the top bar while working.
+The browser remembers the choice. Restaurant records, including customer and dish names, keep
+the text entered by staff.
+
+### What's new in 1.47.0
+
+The staff dashboard follows the language picker on every page; a Paused view in Menu; paid bills, refunds, supplier payments and points history are never lost when an order, invoice or customer is deleted. See [CHANGELOG-1.47.0](docs/CHANGELOG-1.47.0.md).
 
 ### What's new in 1.46.0
 
@@ -562,6 +569,22 @@ docs/           Screenshots and supplementary docs
   negative rather than fail a paid order over a recipe-modeling gap; waste
   logging uses the same function with `allowNegative: false`, since it has
   no such urgency. See `apps/backend/src/modules/inventory/stock.service.ts`.
+
+## Sponsor OrderRestro
+
+OrderRestro is free: no subscription, no per-terminal fee, no paywalled features, and your data stays on your own server. It stays that way because people back it.
+
+If it saves your restaurant time or money, please consider sponsoring. Your support pays for:
+
+- faster releases and fixes for the bugs restaurants report
+- testing on real phones, printers and kitchen hardware
+- more languages, payment gateways and delivery integrations
+- security reviews, dependency updates and long-term upkeep
+- hosting for the website, demo and downloads
+
+[![Sponsor OrderRestro](https://img.shields.io/badge/Sponsor%20OrderRestro-%E2%9D%A4-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Raktim94)
+
+Can't sponsor? Starring the repo, telling another restaurant owner, reporting a bug or sending a translation helps just as much. Sponsoring never changes the license or unlocks hidden features. More at [orderrestro.nodedr.com/sponsor](https://orderrestro.nodedr.com/sponsor).
 
 ## Contributing
 

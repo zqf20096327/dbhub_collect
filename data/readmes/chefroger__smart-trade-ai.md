@@ -18,9 +18,9 @@
 ---
 
 <p align="center">
-  <img src="docs/screenshot-1.png" alt="AI Chat Interface" width="75%">
+  <img src="docs/screenshot-1.png" alt="Morning Brief" width="75%">
   <br>
-  <em>AI 对话界面 — 自动调用 web_search / read_file / database 工具</em>
+  <em>早安简报 — 实时汇率、大宗商品行情与市场新闻，由 AI 联网检索后生成</em>
 </p>
 
 ---
@@ -58,7 +58,7 @@ irm https://raw.githubusercontent.com/chefroger/smart-trade-ai/main/scripts/inst
 | 痛点 | 不用这个工具 | 用了之后 |
 |------|-------------|---------|
 | 早安简报 | 每天打开 5 个网站查汇率/金价/新闻 | 自动生成，含实时汇率+大宗商品行情+客户跟进提醒 |
-| 客户背调 | 手动 Google → LinkedIn → WHOIS | 一键 6 层验证：邮箱注册检测→WHOIS→制裁名单→邮箱验证→技术栈→LinkedIn |
+| 客户背调 | 手动 Google → LinkedIn → WHOIS | 一键 6 层验证：邮箱注册检测→WHOIS→邮箱验证→制裁名单→技术栈→LinkedIn |
 | 开发信 | 每封手动写，客户多了记不清 | 根据客户画像自动生成，带具体痛点引用 |
 | B2B 平台 | 每天登录阿里国际站/中国制造网看数据 | 定时自动检查，新询盘/待跟进报价一目了然 |
 | LinkedIn | 不知道发什么内容 | AI 按周生成内容日历，轮换行业洞察/产品案例/互动提问 |
@@ -67,10 +67,25 @@ irm https://raw.githubusercontent.com/chefroger/smart-trade-ai/main/scripts/inst
 ---
 
 <p align="center">
-  <img src="docs/screenshot-2.png" alt="Customer & Cron Panel" width="75%">
+  <img src="docs/screenshot-2.png" alt="Customer Management" width="75%">
   <br>
-  <em>客户管理 + 定时任务面板</em>
+  <em>客户管理 — 分级 / 标签 / 商机阶段 / 逾期提醒；右侧常驻今日简报、待办与定时任务</em>
 </p>
+
+---
+
+## 界面一览
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshot-3.png" alt="客户画像"><br><sub>客户画像 — 联系人、喜好与禁忌、互动时间线，可从聊天/邮件一键提取</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshot-4.png" alt="定时任务"><br><sub>定时任务 — 早安简报、邮件处理、LinkedIn 内容、B2B 平台检查</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/screenshot-5.png" alt="验厂计划"><br><sub>验厂计划 — 行程、分工、检查清单、内部风险与对外说明，可一键打印</sub></td>
+    <td align="center" width="50%"><img src="docs/screenshot-6.png" alt="询盘回复"><br><sub>询盘回复 — AI 结合客户档案与订单记录生成回复草稿</sub></td>
+  </tr>
+</table>
 
 ---
 
@@ -651,6 +666,10 @@ python server.py
 ### 升级后页面样式异常
 
 浏览器缓存了旧版 CSS/JS，按 `Cmd+Shift+R` (macOS) 或 `Ctrl+Shift+R` (Windows) 强制刷新即可。
+
+### 仓库安全检查
+
+CI 与本地均提供 `bash scripts/repo_safety.sh` 安全闸门，用于拦截疑似密钥/私钥内容、敏感路径及非白名单数据文件误入版本库。
 
 ---
 

@@ -7,7 +7,7 @@
 
 <p align="center"><strong>The Ontology-based MCP server for your Text-2-SQL convenience.</strong></p>
 
-[![Version 2.4.0](https://img.shields.io/badge/version-2.4.0-purple.svg)](https://github.com/ralforion/orionbelt-analytics/releases)
+[![Version 2.5.0](https://img.shields.io/badge/version-2.5.0-purple.svg)](https://github.com/ralforion/orionbelt-analytics/releases)
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
 [![License: BUSL-1.1](https://img.shields.io/badge/License-BUSL--1.1-orange.svg)](https://github.com/ralforion/orionbelt-analytics/blob/main/LICENSE)
 [![FastMCP 4.0.5+](https://img.shields.io/badge/FastMCP-4.0.5+-blue)](https://github.com/PrefectHQ/fastmcp)
@@ -273,6 +273,7 @@ and checks only the SHA and comment format.
 | -------------------------------------------------- | ----------------------------------------------------------------------------- |
 | [Tools Reference](docs/tools-reference.md)         | Full parameter docs, return values, and usage examples                        |
 | [Configuration](docs/configuration.md)             | Environment variables, transport setup, troubleshooting                       |
+| [Warehouse SSO](docs/warehouse-sso.md)             | Running each user's queries as that user (Databricks, Snowflake, BigQuery)    |
 | [GraphRAG](docs/graphrag.md)                       | Graph-based schema intelligence and OBML workflow                             |
 | [OBQC Overview](docs/obqc-overview.md)             | Short explanation of how OBQC works inside OrionBelt Analytics                |
 | [OBQC](docs/obqc.md)                               | Validation rules, severity levels, blocking behavior, annotation requirements |

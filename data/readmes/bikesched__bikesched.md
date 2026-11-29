@@ -12,7 +12,7 @@ minimal dependencies, no extra infrastructure and an optional admin UI**
 </p>
 
 > [!NOTE]
-> bikesched is at a super early stage (`0.2.0-SNAPSHOT`) and can break at any time: APIs and the
+> bikesched is at a super early stage (`0.4.0-SNAPSHOT`) and can break at any time: APIs and the
 > database schema may change without notice and without migrations.
 >
 > It is also a first experiment in building a library heavily with AI coding agents; hence the
@@ -58,7 +58,7 @@ modelling and no orchestration across services. If that's what you're after, hav
 |---|---|
 | [`bikesched-core`](bikesched-core) | the scheduler; depends on the PostgreSQL driver and the SLF4J API only; [optional schema migration spec](docs/specs/optional-schema-migration.md) |
 | [`bikesched-jackson`](bikesched-jackson) | `JacksonJsonMapper`: payloads, step results and events as records, via Jackson 3 |
-| [`bikesched-kotlin`](bikesched-kotlin) | Kotlin extensions: configuration DSL, typed handlers, `kotlin.time` durations |
+| [`bikesched-kotlin`](bikesched-kotlin) | Kotlin extensions: configuration DSL, typed and suspending handlers, `kotlin.time` durations |
 | [`bikesched-annotations`](bikesched-annotations) | job handlers declared as `@JobHandler` methods, see [Annotations](docs/integrations/annotations.md) |
 | [`bikesched-cron`](bikesched-cron) | cron expressions as `CronRecurrence` or as strings (`schedule("0 3 * * *")`, `@JobHandler`), via cron-utils, see [Cron expressions](docs/jobs/recurring-jobs.md#cron-expressions) |
 | [`bikesched-micrometer`](bikesched-micrometer) | Micrometer meters for claims, attempts and published events, see [Metrics](docs/operations/metrics.md) |
@@ -85,7 +85,8 @@ modelling and no orchestration across services. If that's what you're after, hav
 - **Polling**: jobs check an external service until a result is ready, as one durable step
   suspended between checks
 - **Child jobs**: jobs start other jobs exactly once and wait for their outcome and result without
-  holding a thread
+  holding a thread; batches of many children, optionally at most a few at a time, resume the parent
+  once
 - Optional typed `TypedJob`/`TypedEvent` constants, next to plain string names
 - A null-marked API ([JSpecify](https://jspecify.dev/)): IDEs, NullAway and Kotlin see which
   values may be `null`
@@ -174,7 +175,7 @@ The [documentation](docs/index.md) covers the concepts in detail:
 Runnable examples with tests — a taxi booking saga with event waits and compensation, a cinema
 ticket order with a `StandaloneJobHandler`, a webhook with a polling fallback, a provider's rate
 limit with Bucket4j, chat messages deduplicated by idempotency keys, an approval with a reminder and
-an escalation, a fan-out with child jobs, a recurring job on two nodes, and a Spring Boot
+an escalation, a fan-out with a job batch, a recurring job on two nodes, and a Spring Boot
 application whose node and handlers are wired by the starter — live in the
 [`bikesched-examples`](bikesched-examples/README.md) modules.
 
@@ -209,7 +210,7 @@ Releases (see the [GitHub Releases](https://github.com/bikesched/bikesched/relea
 are published to GitHub Packages: `org.bikesched:bikesched-core`, `bikesched-jackson`,
 `bikesched-kotlin`, `bikesched-annotations`, `bikesched-cron`, `bikesched-micrometer`,
 `bikesched-spring-boot-starter`, `bikesched-admin`, `bikesched-admin-shaded` and `bikesched-test`,
-all with the same version (`0.2.0-SNAPSHOT` on this branch). Reading from GitHub Packages requires a
+all with the same version (`0.4.0-SNAPSHOT` on this branch). Reading from GitHub Packages requires a
 GitHub token with the `read:packages` scope, even for public packages. How releases are cut:
 [RELEASING.md](RELEASING.md).
 
@@ -225,7 +226,7 @@ repositories {
 }
 
 dependencies {
-    implementation("org.bikesched:bikesched-core:0.2.0-SNAPSHOT")
+    implementation("org.bikesched:bikesched-core:0.4.0-SNAPSHOT")
 }
 ```
 

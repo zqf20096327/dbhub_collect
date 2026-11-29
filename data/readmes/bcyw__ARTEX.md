@@ -63,7 +63,7 @@ git checkout e6ec569
 | :---: | :---: |
 | ![发现](screenshots/findings.png) | ![资产](screenshots/assets.png) |
 
-| 资产事实触达图（力导向布局 · 事实触达高亮 · 非安全覆盖） |
+| 资产覆盖图（力导向布局 · 已测高亮 · 节点折叠展开） |
 | :---: |
 | ![资产覆盖图](screenshots/assets_test.png) |
 
@@ -81,25 +81,6 @@ git checkout e6ec569
 
 
 ---
-
-## 主动接口与参数发现
-
-任务中的**显式授权 HTTP 服务**先获得一次无漏洞类型的有预算站点侦察，再由 planner 根据前置事实、接口组与现有类型目录选择代表验证；不按「接口 × 参数 × 漏洞类型」机械铺开，也不通过第三方 URL、关联任务或响应内容扩大授权范围。
-
-- 静态代码、表单与运行时清单通过 `import_recon_inventory` 写回。方法或动态路径尚不明确时保留为**接口候选**，取得请求或可靠调用点依据后，按服务、方法、路径模板归并为**接口资产**；参数按位置与名称合并来源和置信度。凭据及请求样本留在流量证据中，不复制进参数元数据。
-- 浏览器请求导入即时补全参数；开启录制代理时，普通流量从独立流量库按 **64 条一批**异步投影，仅投影到显式授权任务。失败未确认的记录会重试，代理录制不等待业务库；投影恢复仍受原流量保留策略约束。
-- 每站状态为待侦察、侦察中、部分完成、已完成、受阻或预算耗尽；默认共享 **3 轮**预算。重启恢复不重置预算，结构性新增接口或参数才触发后续补全，重复来源不是增量。停止或删除的侦察不会被自动重新派发，历史意图与批量恢复同样受共享预算、单例和任务生命周期约束。
-- 全局与任务资产页将**接口候选**单独呈现；任务资产页的**站点侦察**页签可回查预算、结构增量、交接缺口、产物及代表接口。**已登记、已观察、已有验证方向、已有验证结论**分别展示；结论要求宿主核验过的实验执行与完整观察，不等于漏洞成立。原覆盖图和目标百分比表示事实触达，不代表全站安全覆盖。
-
-本地回归不依赖外部目标或真实模型，双站 SPA / 表单 fixture 使用真实 Python 采集脚本、请求导入、Planner、Worker 和 API：
-
-```bash
-go test ./server -run '^TestActiveInterfaceReconTwoSitesEndToEnd$' -count=1
-go test ./agent ./server ./db ./traffic -run 'SiteRecon|ReconViews|Traffic.*Project|RequestParams' -count=1
-(cd web && node --experimental-strip-types --test tests/recon-semantics.test.ts)
-```
-
-该 fixture 验证工程链路与证据语义，不用于估计隐藏接口发现率、模型效果或真实出洞率。完整前后端检查与全新 SQLite 双临时路径 smoke 见 `.github/workflows/ci.yml`。
 
 ## 审批记录详情
 
@@ -166,15 +147,15 @@ docker compose up -d --build  # 从源码构建并启动 ARTEX，自动创建 SQ
 
 ### 方式四：从源码编译单二进制
 
+Linux/macOS 安装 Go（版本见 `go.mod`）、Node.js/npm 和 rsync 后，在源码目录执行：
+
 ```bash
-# 1) 前端静态导出
-cd web && npm ci && npm run build:static && cd ..
-# 2) 拷进内嵌目录
-cp -r web/out server/webui/dist
-# 3) 编译（-tags embedui 才内嵌前端）
-CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
-./start.sh
+./start.sh build                      # 编译前端和后端，成功后立即启动
+# ./start.sh --build                  # 等价写法
+./start.sh build -addr :9000          # 可将后端参数接在 build 后
 ```
+
+该入口复用 `build.sh`，构建本机目标并将内嵌前端的新程序写入根目录 `./artex`，确保运行的就是本次编译产物。编译失败直接退出，不启动旧程序；守护重启时不会重复编译。日常无需重新编译时，仍使用 `./start.sh`。Windows `start.bat` 仍仅启动已有的 `artex.exe`。
 
 ### 方式五：构建跨平台 Release 压缩包
 
@@ -266,12 +247,11 @@ cp -r <解压目录>/skills ./ && cp <解压目录>/artex ./
 
 ### 方式五：从源码编译
 
+停止旧实例后，在 Linux/macOS 的源码目录执行：
+
 ```bash
 git pull
-cd web && npm ci && npm run build:static && cd ..
-cp -r web/out server/webui/dist
-CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
-# 重启 ./start.sh
+./start.sh build                      # 重新编译并启动本次产物
 ```
 
 ---
@@ -297,7 +277,7 @@ CGO_ENABLED=0 go build -tags embedui -o artex ./cmd/artex
 
 **并发**：每个任务的 work agent 数在「系统设置」里配置（默认 3）。
 
-**常用参数**：`./start.sh -addr :8787 -proxy :8788`（`-addr` 前端+API，`-proxy` 流量录制代理）。启动脚本会把参数原样透传给 `artex`。
+**常用参数**：`./start.sh -addr :8787 -proxy :8788`（`-addr` 前端+API，`-proxy` 流量录制代理）。除首个 `build` / `--build` 模式参数外，启动脚本会把参数原样透传给 `artex`。
 
 ### 反向代理部署（HTTPS / 只开放 443）
 

@@ -134,7 +134,7 @@ Where the data lives: the database and daily backups are in `~/Library/Applicati
 
 Updating: quit Loop Now, replace the app in Applications with the new DMG's copy and open it again; data is kept. "Check for updates" in the menu bar announces new versions and opens the download page; automatic installation arrives once the app is signed and notarized.
 
-Agents in the desktop app run on the bundled Pi 1.4.0 and Node 24.21; model accounts, CLI accounts and plugins are configured in the console exactly as in a source installation. External identities and `loopctl` need the external TLS port, which the desktop app cannot open yet.
+Agents in the desktop app run on the bundled Pi 1.4.0 and Node 24.21; model accounts, CLI accounts and plugins are configured in the console exactly as in a source installation. On first launch, Loop Now offers once to install the `loopctl` command line tool for your terminal (you can also install it any time from the menu bar / tray icon › "Install Command Line Tool…" or in **Global settings**). The external TLS port used by external identities and `loopctl` is opened automatically on this computer only (`127.0.0.1`, with a self-signed certificate maintained by the server); menu bar / tray icon › "External Identity Connection…" shows the address, certificate path and `loopctl` setup command.
 
 
 ### Server release bundle (Linux / macOS)
@@ -344,6 +344,7 @@ All server options and defaults are defined in [`internal/server/config/config.g
 The current release is intended for trusted personal use:
 
 - The console has no authentication. Keep it on loopback rather than exposing it to a public network.
+- Phones and other devices: **Global settings › Phones and other devices** turns on a second loopback listener, the remote door (off by default). Every request there needs a device paired with a one-time code that only this computer can make (a QR code and a link, valid for 10 minutes); the same page lists the devices and removes them, and a device unused for 30 days must pair again. Until a tunnel reaches it (a later release), the remote door opens only on this computer. Details: [Configuration › Phones and other devices](https://ai-for-anyone.github.io/loop-now/reference/configuration#phones-and-other-devices).
 - Agents execute local commands under the server's operating-system user. A separate task directory is not an OS security sandbox.
 - Plugins execute code; install sources you trust. Model and tool access also depends on the credentials and permissions you provide.
 - Workflows support linear steps, conditional branches, and bounded loops. Parallel joins, multi-replica deployment, and elastic scaling are outside this edition's current scope.

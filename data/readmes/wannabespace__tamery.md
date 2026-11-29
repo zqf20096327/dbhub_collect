@@ -23,7 +23,7 @@ It works with **PostgreSQL**, **TimescaleDB**, **MySQL**, **MariaDB**, **SQL Ser
    yay -S tamery-bin            # Arch Linux
    ```
 
-2. Sign in. Or skip it on desktop with **Continue without an account**.
+2. Sign in.
 3. Paste a connection string. Or an `.env` file, a JDBC URL, a `psql` command. Tamery figures it out.
 4. Open a table or run a query.
 
@@ -50,7 +50,7 @@ It works with **PostgreSQL**, **TimescaleDB**, **MySQL**, **MariaDB**, **SQL Ser
 
 ## Run it yourself
 
-You need [pnpm](https://pnpm.io), [Bun](https://bun.sh), and Postgres + Redis (or [Docker](https://docs.docker.com/get-docker/)).
+You need [pnpm](https://pnpm.io), [Bun](https://bun.sh), and Postgres, Redis and an S3-compatible store for chat attachments (or [Docker](https://docs.docker.com/get-docker/)).
 
 ```bash
 pnpm install

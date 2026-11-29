@@ -43,7 +43,7 @@ docker compose up -d     # http://localhost:3000，帳號 admin、密碼 admin�
 <details>
 <summary><b>不用 clone：直接用映像啟動</b></summary>
 
-每個正式版都有建好的映像 `ghcr.io/alansid/aigile-oss`（amd64 與 arm64；`latest` 是最新版，也可以指定版本例如 `1.0.8`）。資料一定要掛 volume 到 `/data`，不然刪掉容器資料就沒了。
+每個正式版都有建好的映像 `ghcr.io/alansid/aigile-oss`（amd64 與 arm64；`latest` 是最新版，也可以指定版本例如 `1.0.9`）。資料一定要掛 volume 到 `/data`，不然刪掉容器資料就沒了。
 
 用 `docker run`：
 
@@ -159,7 +159,7 @@ volumes:
 
 
 - **放進知識庫**：只有 leader 和管理員能放進或移出；一般成員看得到按鈕但不能按。移出會刪掉抽出的文字（原檔留著），引用它的知識頁標「來源已移出知識庫」，由 leader 決定要不要刪。
-- **自動抽字**：放進知識庫的 md、txt、docx、pptx（含講者備註）、xlsx 在背景抽出文字、依標題分段，可以搜尋原文。PDF 和圖片不抽字，只留原檔，AI 整理時下載原檔自己讀。含疑似密鑰（Token、私鑰、連線字串密碼）的文件不建索引。
+- **自動抽字**：放進知識庫的 md、txt、docx、pptx（含講者備註）、xlsx 在背景抽出文字、依標題分段，可以搜尋原文；裝了選用套件 `unpdf`（`npm install` 或 Docker 映像已內建）時也會抽可選文字的 PDF。純圖掃描 PDF 與圖片不抽字，只留原檔，AI 整理時下載原檔自己讀。含疑似密鑰（Token、私鑰、連線字串密碼）的文件不建索引。
 - **知識頁**：在專案 ⚙「知識庫整理 AI」指定一隻 AI。放進知識庫的文件會自動排進整理卡交給它（一張卡最多 10 份），它把每份文件寫成一頁「文件摘要」，同一件事散在多份文件的寫成「主題頁」，每個重點附出處〔文件名 › 章節〕。
 - **不需核准**：知識頁寫完就生效。兩份文件規定互相矛盾時，整理 AI 會發 [需確認] 問 leader，頁面上標「已通知」。leader 可以退回或刪除知識頁；來源文件換新版或被刪掉，頁面會標「可能過時」，按「請 AI 更新」就開更新卡。
 - **給 AI 的工具**：`aigile_kb_read`（總目錄、讀一頁）、`aigile_kb_search`（搜知識頁與原文）、`aigile_doc_read`（分段讀原文；只有原檔或不在知識庫時下載到本機）、`aigile_doc_upload`（`kb=true` 放進知識庫，限 leader／管理員；預設是一般專案文件）、`aigile_kb_write`（整理 AI 寫知識頁）。整理 AI 先在技能庫套用「📚 知識庫整理」範本，寫法會比較一致。
@@ -407,3 +407,7 @@ node scripts/readme-shots.mjs   # 重拍 README 截圖（docs/images/readme/，�
 ## 授權
 
 [MIT](LICENSE)
+
+### 啟動器的舊資料夾
+
+若資料夾已搬走且舊 watcher 無法驗證，請先手動關閉該 AI 的視窗與 watcher，或重新開機。移除整台電腦並重新配對是最後手段，會影響這台電腦的其他登記。
