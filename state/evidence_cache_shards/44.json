@@ -5,15 +5,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-22T00:01:30Z",
+  "collected_at": "2026-11-29T00:57:16Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-21",
-  "stars": 13392,
+  "pushed_at": "2026-11-28",
+  "stars": 13481,
   "tree": {
-   "sha": "6843e3f97e670e8e5f1e8b720f8538938dcaf700",
-   "etag": "W/\"526504a9fcdf27f87b1ad9bfe64659431f7defdc731f97c31b91d4d868a69f3e\"",
+   "sha": "f99a9902241ebd7d1b1f9d6635487eef634b1906",
+   "etag": "W/\"25c1868a6118ac217b538c8ea71b71af12e233dc7383ca4c8323f4f5052daa6e\"",
    "truncated": false,
-   "path_count": 4727,
+   "path_count": 4959,
    "matched": [
     "CubeAPI/Cargo.toml",
     "CubeMaster/go.mod",
@@ -23,6 +23,7 @@
     "Cubelet/go.mod",
     "OpsAgent/go.mod",
     "agent/Cargo.toml",
+    "cube-envd/Cargo.toml",
     "cube-lifecycle-manager/go.mod",
     "cubecow/Cargo.toml",
     "docs/package.json",
@@ -74,7 +75,6 @@
     "hypervisor/pci/Cargo.toml",
     "hypervisor/performance-metrics/Cargo.toml",
     "hypervisor/qcow/Cargo.toml",
-    "hypervisor/rate_limiter/Cargo.toml",
     "CubeAPI/Dockerfile",
     "CubeEgress/Dockerfile",
     "CubeObservability/Dockerfile",
@@ -734,9 +734,9 @@
    {
     "path": "agent/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "beb538127c7e618e63b6f710d561769730428d36",
+    "blob_sha": "bbe2490aeefc419abc53fa4c85c443daedbf9b00",
     "ecosystem": "cargo",
-    "bytes": 2598,
+    "bytes": 2490,
     "names": [
      "moniclock",
      "oci",
@@ -778,10 +778,7 @@
      "cgroups",
      "time",
      "tracing",
-     "tracing-subscriber",
-     "tracing-opentelemetry",
      "opentelemetry",
-     "vsock-exporter",
      "serde",
      "toml",
      "clap",
@@ -789,6 +786,55 @@
     ],
     "dev": [
      "tempfile"
+    ]
+   },
+   {
+    "path": "cube-envd/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "4f05a116123c2d7ed4e548c596b7ec134c5c064f",
+    "ecosystem": "cargo",
+    "bytes": 2246,
+    "names": [
+     "axum",
+     "base64",
+     "bytes",
+     "buffa",
+     "buffa-types",
+     "connectrpc",
+     "clap",
+     "flate2",
+     "futures",
+     "http",
+     "http-body",
+     "http-body-util",
+     "jiff",
+     "libc",
+     "memchr",
+     "opentelemetry",
+     "opentelemetry-http",
+     "opentelemetry-otlp",
+     "opentelemetry_sdk",
+     "serde",
+     "serde_json",
+     "sha2",
+     "tempfile",
+     "subtle",
+     "zeroize",
+     "reqwest",
+     "thiserror",
+     "tokio",
+     "tokio-stream",
+     "tower",
+     "tracing",
+     "tracing-subscriber"
+    ],
+    "dev": [
+     "opentelemetry_sdk",
+     "reqwest",
+     "tempfile",
+     "tokio",
+     "connectrpc-build",
+     "protoc-bin-vendored"
     ]
    },
    {
@@ -915,9 +961,9 @@
    {
     "path": "web/package.json",
     "kind": "dep",
-    "blob_sha": "5b1709aedd0c51427d7c96a29c26259d82c37136",
+    "blob_sha": "e50cf4b0fb4d5050b577d6e0a8a15e543b711246",
     "ecosystem": "npm",
-    "bytes": 2041,
+    "bytes": 2122,
     "names": [
      "@dicebear/collection",
      "@dicebear/core",
@@ -1740,18 +1786,6 @@
     ]
    },
    {
-    "path": "hypervisor/rate_limiter/Cargo.toml",
-    "kind": "dep",
-    "blob_sha": "1afd0ea8af29ffdff67dbd7f37b155b218a3738d",
-    "ecosystem": "cargo",
-    "bytes": 151,
-    "names": [
-     "libc",
-     "log",
-     "vmm-sys-util"
-    ]
-   },
-   {
     "path": "CubeAPI/Dockerfile",
     "kind": "image",
     "blob_sha": "328a8c3e0e9fe0612140cd70079f2defd2358a43",
@@ -1798,8 +1832,8 @@
    {
     "path": "CubeProxy/Dockerfile",
     "kind": "image",
-    "blob_sha": "3347f0c448dc279bbaff9ae9768c5dab4176cab7",
-    "bytes": 1229,
+    "blob_sha": "ac69af80253c2b56aa50d60ac44cca42715abd45",
+    "bytes": 1235,
     "images": [
      "${CUBE_PROXY_BASE_IMAGE}"
     ]
@@ -1807,8 +1841,8 @@
    {
     "path": "CubeShim/Dockerfile",
     "kind": "image",
-    "blob_sha": "5dac76c208f31270aa9ddb9616bd09648609e284",
-    "bytes": 2675,
+    "blob_sha": "daef6990bf9e761ee8a9437feec459a419580a5d",
+    "bytes": 2955,
     "images": [
      "${CUBE_BUILDER_IMAGE}",
      "ubuntu:22.04"
@@ -1984,8 +2018,8 @@
    {
     "path": ".github/workflows/code-review.yml",
     "kind": "ci",
-    "blob_sha": "fc4aa23dd9ddf2abb14e05fd7fb4dcfa29bfa3fb",
-    "bytes": 6171
+    "blob_sha": "def33cfe701be86208d45d34b6ec8f163bb0af4c",
+    "bytes": 6204
    },
    {
     "path": ".github/workflows/cube-s3lvol-test.yml",
@@ -2132,8 +2166,8 @@
    {
     "path": ".github/workflows/terraform-validate.yml",
     "kind": "ci",
-    "blob_sha": "8615b02d7cbbc3944af9f02ce8e888e0047e7b81",
-    "bytes": 6394
+    "blob_sha": "986aa027900a7f550a510c4634baaaf47281087b",
+    "bytes": 6527
    },
    {
     "path": ".github/workflows/test-arc-runer.yml",
@@ -2144,14 +2178,14 @@
    {
     "path": ".github/workflows/unit-test-check.yml",
     "kind": "ci",
-    "blob_sha": "ae5d08800ec17d43b83ebf3a6065b6ecb37da33e",
-    "bytes": 23092
+    "blob_sha": "db8b7c0446e395f3d2decc40307077312965e834",
+    "bytes": 23583
    },
    {
     "path": ".github/workflows/web-check.yml",
     "kind": "ci",
-    "blob_sha": "76f859dfd05cbc227fa448f9949042a41901716b",
-    "bytes": 1453
+    "blob_sha": "f2f01217f3e74587e5b1e85b7d1f80940759c03f",
+    "bytes": 1810
    }
   ],
   "clues": {
@@ -2161,7 +2195,7 @@
     "CubeTemplateCenter/README_EN.md",
     "CubeTemplateCenter/README_zh.md",
     "README_zh.md",
-    "deploy/one-click/README_zh.md"
+    "cube-envd/README_zh.md"
    ],
    "docs_matrix": [
     "docs/blog/posts/2026-07-08-cubesandbox-arm-support.md",
@@ -2225,6 +2259,7 @@
     "Cubelet/plugins/volume/doc.go",
     "Cubelet/plugins/volume/interface.go",
     "Cubelet/plugins/volume/manager.go",
+    "Cubelet/plugins/volume/manager_test.go",
     "Cubelet/plugins/workflow/context.go",
     "Cubelet/plugins/workflow/create_context_test.go",
     "Cubelet/plugins/workflow/engine.go",
@@ -2233,6 +2268,7 @@
     "Cubelet/plugins/workflow/request_param_qos_test.go",
     "Cubelet/plugins/workflow/restart.go",
     "Cubelet/plugins/workflow/telemetry_scope_test.go",
+    "Cubelet/plugins/workflow/volume_rollback_test.go",
     "Cubelet/plugins/workflow/workflow_test.go",
     "Cubelet/services/images/volumeplugin.go",
     "Cubelet/services/server/plugins_compat.go",
@@ -2290,6 +2326,7 @@
     "docs/zh/guide/integrations/opencode-plugin.md",
     "pkgs/blobstore/driver/fs/fs.go",
     "pkgs/blobstore/driver/fs/fs_test.go",
+    "pkgs/blobstore/driver/s3/prefix_test.go",
     "pkgs/blobstore/driver/s3/s3.go",
     "pkgs/blobstore/driver/s3/s3_test.go",
     "pkgs/proto/volumeplugin/grpctarget/target.go",
@@ -2323,6 +2360,7 @@
     "Cubelet/plugins/cube/internals/cgroup/pool_test.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_v1.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_v2.go",
+    "Cubelet/plugins/cube/internals/cgroup/pool_v2_disabled_test.go",
     "Cubelet/plugins/cube/internals/cgroup/usage_snapshot_test.go",
     "Cubelet/plugins/cube/internals/createid/plugin.go",
     "Cubelet/plugins/cube/internals/cubes/delete_check.go",
@@ -2332,6 +2370,7 @@
     "Cubelet/plugins/cube/internals/cubes/plugin.go",
     "Cubelet/plugins/cube/internals/cubes/restart.go",
     "Cubelet/plugins/cube/internals/cubes/restart_guest_metrics_epoch_test.go",
+    "Cubelet/plugins/cube/internals/cubes/restart_test.go",
     "Cubelet/plugins/cube/internals/metric/collector.go",
     "Cubelet/plugins/cube/internals/metric/handler.go",
     "Cubelet/plugins/cube/internals/metric/plugin.go",
@@ -2364,12 +2403,7 @@
     "Cubelet/plugins/snapshots/overlay/plugin/plugin.go",
     "docs/blog/posts/assets/2026-08-20-lenovo-cloud-agent/01-adapter-architecture.jpg",
     "docs/blog/posts/assets/2026-09-30-openclaw-dsh/11-openclaw-plugin.jpg",
-    "docs/blog/posts/assets/2026-09-30-openclaw-dsh/12-dsh-plugin.jpg",
-    "docs/blog/posts/assets/2026-09-30-openclaw-dsh/14-adapter-audit.jpg",
-    "pkgs/proto/services/schedulerplugin/v1/plugin.pb.go",
-    "pkgs/proto/services/schedulerplugin/v1/plugin.proto",
-    "pkgs/proto/services/schedulerplugin/v1/plugin_grpc.pb.go",
-    "pkgs/proto/services/volumeplugin/v1/volumeplugin.pb.go"
+    "docs/blog/posts/assets/2026-09-30-openclaw-dsh/12-dsh-plugin.jpg"
    ],
    "matrix_urls": [
     "https://img.shields.io/badge/🔌_API-E2B_Compatible-blueviolet"
@@ -2383,15 +2417,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-01T10:59:04Z",
+  "collected_at": "2026-11-29T01:21:06Z",
   "default_branch": "master",
-  "pushed_at": "2026-10-27",
+  "pushed_at": "2026-11-27",
   "stars": 275,
   "tree": {
-   "sha": "3f021a23a48e456383ac41907e0fe310be6ad68f",
-   "etag": "W/\"60df4005ebc707336ec0425b7cf4abd536f200d5233173bcd4bc1e591023aa16\"",
+   "sha": "2fc1063db880b04a21316b43098f3fb5cc4ed8a7",
+   "etag": "W/\"0133fd0bb5bc0d8094abc64c40eb387df9374e41af25398e16e87b5957e448aa\"",
    "truncated": false,
-   "path_count": 27250,
+   "path_count": 27327,
    "matched": [
     "go.mod",
     "examples/dms/rabbitmq/message-producer-and-consumer/apps/requirements.txt",
@@ -6280,15 +6314,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T06:38:40Z",
+  "collected_at": "2026-11-29T01:08:25Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-24",
-  "stars": 1841,
+  "pushed_at": "2026-11-28",
+  "stars": 1840,
   "tree": {
-   "sha": "c6ba59a421fb93e65e0d11093aa966559e52ab61",
-   "etag": "W/\"b8555977cd1fafaa8b106e5dd0511a2b0b7ce1b6c44b630913583f955bfedf0b\"",
+   "sha": "43e0da87a3b9ab04a14741c1ee02ee3810453cc9",
+   "etag": "W/\"379e2e1bcd69d12517baa9dbe680b0571d8c2bbf230828558edb7b5ac5e8b25f\"",
    "truncated": false,
-   "path_count": 1427,
+   "path_count": 1454,
    "matched": [
     "pom.xml",
     "schemacrawler-commandline/pom.xml",
@@ -10334,13 +10368,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T01:57:07Z",
+  "caps_v": 2,
+  "collected_at": "2026-11-29T02:02:06Z",
   "default_branch": "master",
-  "pushed_at": "2026-10-29",
+  "pushed_at": "2026-11-27",
   "stars": 10,
   "tree": {
-   "sha": "bbfe85ec3624dab1493b963046948946cdda9354",
-   "etag": "W/\"686f48d3e20bd2f7a7c4d990b3562a39f981e7ef706366648a1d8b499d7608cb\"",
+   "sha": "f34c4de73b532c798a444bf54f45fb340f5f1813",
+   "etag": "W/\"11787692903766598631aea671f7674053e79d718ab3cd5894f53ebfb8e6e5d5\"",
    "truncated": false,
    "path_count": 105,
    "matched": []
@@ -11354,13 +11389,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T10:15:58Z",
+  "collected_at": "2026-11-29T01:06:57Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-25",
-  "stars": 2372,
+  "pushed_at": "2026-11-28",
+  "stars": 2374,
   "tree": {
-   "sha": "c1c3d914093bb0e56d44d820a789accf3649e418",
-   "etag": "W/\"aa9ae61a2cfa7e3a1770d641d11d685a8e6fa21c314f80b71ca06333d9fdc9f5\"",
+   "sha": "ec003c9b84569a93cd9119120db6079b2d2f8555",
+   "etag": "W/\"30fb72f33d7191c764dd33390a82e5d2ac27e1766802b8115a8751e688a16050\"",
    "truncated": false,
    "path_count": 569,
    "matched": [
@@ -11372,9 +11407,9 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "2514301dfb9222254d615bc2f4f626a130dac9fe",
+    "blob_sha": "738051f4d638ac0df45a3a6dba377c1059c9d781",
     "ecosystem": "pyproject",
-    "bytes": 4659,
+    "bytes": 4654,
     "names": [
      "jsonschema",
      "packaging",
@@ -12352,15 +12387,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:03:46Z",
+  "collected_at": "2026-11-29T01:27:08Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
-  "stars": 140,
+  "pushed_at": "2026-11-28",
+  "stars": 141,
   "tree": {
-   "sha": "ee547864cf543aa26f0141ba177fbd5bfc12d03f",
-   "etag": "W/\"77b5b2e87131a288cb1ae1aa191a379a55d86bb9a8155a6b2312741b553169ed\"",
+   "sha": "a34d9443ab78c32fb8005af15dc0b1793e5f39a8",
+   "etag": "W/\"1535fd764b38b9d6fdd0aa9f273269bba45a7efbbd84c35d4684281dd679672a\"",
    "truncated": false,
-   "path_count": 551,
+   "path_count": 570,
    "matched": [
     "package.json",
     "domain-packs/aml/package.json",
@@ -12399,7 +12434,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "1f68b4e2605bb7495af86c8001208f2e82f6a884",
+    "blob_sha": "7695cb95d511884444f0c27a2fd01aab962abef1",
     "ecosystem": "npm",
     "bytes": 1245,
     "dev": [
@@ -12723,14 +12758,15 @@
    {
     "path": "tests/spi-conformance/package.json",
     "kind": "dep",
-    "blob_sha": "303f4f704f43ecf7d7c0c09ea30b86285dbb7278",
+    "blob_sha": "e22c74ca2ea29fbc9cefebb6870158d1858b15df",
     "ecosystem": "npm",
-    "bytes": 765,
+    "bytes": 817,
     "names": [
      "@openfoundry/spi"
     ],
     "dev": [
      "@openfoundry/storage-memory",
+     "@openfoundry/storage-postgres",
      "vitest"
     ]
    },
@@ -12805,8 +12841,8 @@
    {
     "path": "deploy/helm/openfoundry/values.yaml",
     "kind": "image",
-    "blob_sha": "5cb83e0f7745c9bbebfaafa96abb49c33a0317f2",
-    "bytes": 8463,
+    "blob_sha": "f11445e2e9aace56d94e833d04e6061246f88cfd",
+    "bytes": 9303,
     "images": [
      "repository:",
      "postgres:17"
@@ -12815,8 +12851,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "55f4abddc9a74c7cbae72545d87329a3896eee9d",
-    "bytes": 12887,
+    "blob_sha": "a5bcaeefcea11090ee87ddb74aad4fdb7af92291",
+    "bytes": 14606,
     "images": [
      "apache/age:release_PG17_1.6.0"
     ]
@@ -12824,8 +12860,8 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "850f384043663c4c2f6f1b5fbb25d8a55f2ac3c1",
-    "bytes": 12059
+    "blob_sha": "c58c28a6123fe19c0fc332652590ecd63e816f6b",
+    "bytes": 12455
    },
    {
     "path": ".github/workflows/security-scan.yml",
@@ -12933,13 +12969,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:06:06Z",
+  "collected_at": "2026-11-29T01:29:42Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-27",
   "stars": 110,
   "tree": {
-   "sha": "098109c6c878ce641280dd632363b587d16401f2",
-   "etag": "W/\"ab1b1ca348b9493f255b343c0088fd2386185ebce67b9c9cc6f82cd4800e8b6f\"",
+   "sha": "9759ca96de557a3621d277557f7be2bfc8fbc4f8",
+   "etag": "W/\"0adeaa98b778bb72a934e7dae6e276eb98b1d21142ab3c715c0628def05f11db\"",
    "truncated": false,
    "path_count": 891,
    "matched": [
@@ -13558,13 +13594,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:07:42Z",
+  "collected_at": "2026-11-29T01:36:04Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-24",
-  "stars": 57,
+  "pushed_at": "2026-11-28",
+  "stars": 58,
   "tree": {
-   "sha": "452f8be800d27d6a3a646276c14db71b4e48a98c",
-   "etag": "W/\"5bfcd1bc63ad2d1a4dc070ed8dc73124c0423cfffb9893069dbdb18d38ad56a6\"",
+   "sha": "9800bb3038f7b8b427701e352211928a82d954d6",
+   "etag": "W/\"4c3607358280b13748b688b2043a8e6a911b21bebf01f704d4517746ee509aa2\"",
    "truncated": false,
    "path_count": 1416,
    "matched": [
@@ -13576,7 +13612,7 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "56aedccf72257ee22121d849c88bd87e6ebf10b5",
+    "blob_sha": "0885038870496ec085f6ac9beb72e97f01428ca7",
     "ecosystem": "go",
     "bytes": 79,
     "names": [
@@ -19091,13 +19127,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-17T05:41:53Z",
+  "collected_at": "2026-11-29T01:40:58Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-16",
-  "stars": 37,
+  "pushed_at": "2026-11-27",
+  "stars": 38,
   "tree": {
    "sha": "5d3a2a08dacc213172693195da8528722f046066",
-   "etag": "W/\"51f413d095ce8d5b34ad851d0b1614b1d214ef5dc9bcfcfa4c13b71450ad2aea\"",
+   "etag": "W/\"88e80c0f87c1b485b8281f3c954e1c31b488c49dc5767a6803684fb2d2cf8edd\"",
    "truncated": false,
    "path_count": 2548,
    "matched": [
@@ -19658,15 +19694,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:34:26Z",
+  "collected_at": "2026-11-29T00:54:37Z",
   "default_branch": "unstable",
-  "pushed_at": "2026-11-26",
-  "stars": 27896,
+  "pushed_at": "2026-11-28",
+  "stars": 27918,
   "tree": {
-   "sha": "b8d6a54e7a5eb2adf7e71a18a8731e83f548d767",
-   "etag": "W/\"7118085647fb562f0527d3f46d816e436921a8007064e7a6a21334a8cf344320\"",
+   "sha": "28a074dd515b496e78f32cd787b57b42168c6e1c",
+   "etag": "W/\"ca0b8f5b800b357e00440824f28a9edc12b6e634d0e4cde238ec79ad142ee12a\"",
    "truncated": false,
-   "path_count": 2063,
+   "path_count": 2065,
    "matched": [
     "utils/reply-schema-linter/package.json",
     "utils/req-res-validator/requirements.txt",
@@ -20815,15 +20851,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:34:43Z",
+  "collected_at": "2026-11-29T02:04:54Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-27",
   "stars": 7,
   "tree": {
-   "sha": "772707c83709fbe20f5644ca7b36d90aec0729d9",
-   "etag": "W/\"d613481ef474ca98ee918892a70921231a559aee2b04250933d714d93e083186\"",
+   "sha": "5d1fbe0c1f5dd41ac1ac98dddb58a5d7c8a8d9a2",
+   "etag": "W/\"9500adb9a04883201d55302c2971eaa95307eb06cac25c28b0197702b0a9368d\"",
    "truncated": false,
-   "path_count": 164,
+   "path_count": 208,
    "matched": [
     "package.json"
    ]
@@ -20832,9 +20868,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "4e74762ce42969482f2d1b61b9614aa5876c761d",
+    "blob_sha": "d8e3696d7cd08962ea89adf2aee07751a8c6e514",
     "ecosystem": "npm",
-    "bytes": 1709,
+    "bytes": 1935,
     "dev": [
      "@codemirror/autocomplete",
      "@codemirror/commands",
@@ -20844,6 +20880,7 @@
      "@codemirror/state",
      "@codemirror/view",
      "@lezer/highlight",
+     "@replit/codemirror-vim",
      "@types/mssql",
      "@types/node",
      "@types/oracledb",
@@ -20876,6 +20913,7 @@
     "src/drivers/mssql/driver.ts",
     "src/drivers/mysql/driver.ts",
     "src/drivers/oracle/driver.ts",
+    "src/drivers/postgres/copy-in-stream.ts",
     "src/drivers/postgres/driver.ts",
     "src/drivers/sqlite/driver.ts",
     "src/drivers/sqlite/thread.ts",
@@ -20885,17 +20923,24 @@
     "src/drivers/index.ts",
     "src/drivers/lazy-loader.ts",
     "src/editor/driver-manager-modal.ts",
+    "src/drivers/common/bounded-file-reader.ts",
     "src/drivers/common/byod-templates.ts",
     "src/drivers/common/connection-uri.ts",
     "src/drivers/common/driver.ts",
     "src/drivers/common/engine-catalog.ts",
+    "src/drivers/common/network-dialer.ts",
+    "src/drivers/common/schema-er-graph.ts",
     "src/drivers/common/schema.ts",
     "src/drivers/common/sql-credentials.ts",
     "src/drivers/common/sql-formatter.ts",
     "src/drivers/common/sql-lexer.ts",
     "src/drivers/common/sql-migration.ts",
     "src/drivers/common/sql-tools.ts",
+    "src/drivers/common/ssh-hop-secrets.ts",
+    "src/drivers/common/ssh-host-keys.ts",
+    "src/drivers/common/ssh-multi-hop.ts",
     "src/drivers/common/tls-and-tunnel.ts",
+    "src/drivers/common/tls-prober.ts",
     "src/drivers/common/update-builder.ts",
     "src/drivers/d1/driver.ts",
     "src/drivers/libsql/driver.ts",

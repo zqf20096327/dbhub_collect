@@ -2826,15 +2826,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:05:16Z",
+  "collected_at": "2026-11-29T01:28:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 123,
   "tree": {
-   "sha": "fa80894a3f54af870714b74c4397479cc2d8033a",
-   "etag": "W/\"c694d2bf4edada90ced474b86a71f65a0030e315f602a27abe0eab2ea8e3156e\"",
+   "sha": "c0336709f3f3c0cdc0d1b14cdb877948328e6483",
+   "etag": "W/\"6b7c98c82d8cc2974492e0f6a14f41306bfd69778f644a11292b1aac555d9488\"",
    "truncated": false,
-   "path_count": 5016,
+   "path_count": 5094,
    "matched": [
     "apps/admin/package.json",
     "apps/android/build.gradle.kts",
@@ -2859,6 +2859,8 @@
     "apps/auth/Dockerfile",
     "apps/backend/Dockerfile",
     "infra/docker/Dockerfile.migrate",
+    "infra/selfhost/Dockerfile.gateway",
+    "infra/selfhost/Dockerfile.gateway.dockerignore",
     "apps/android/ci/Dockerfile",
     "infra/aws/docker/lambda-nodejs/Dockerfile",
     ".github/workflows/android-ci-reusable.yml",
@@ -2874,6 +2876,7 @@
     ".github/workflows/live-e2e-cleanup.yml",
     ".github/workflows/mcp-registry-publish.yml",
     ".github/workflows/pr-checks.yml",
+    ".github/workflows/selfhost-smoke.yml",
     ".github/workflows/store-screenshot-processing.yml"
    ]
   },
@@ -2881,7 +2884,7 @@
    {
     "path": "apps/admin/package.json",
     "kind": "dep",
-    "blob_sha": "0c571a79362388b3c2002022bbfe38245a004459",
+    "blob_sha": "b417ef0de15a6d582fe3624fcc86839b93b8586a",
     "ecosystem": "npm",
     "bytes": 549,
     "names": [
@@ -2908,9 +2911,9 @@
    {
     "path": "apps/auth/package.json",
     "kind": "dep",
-    "blob_sha": "f76c3bdc963a617a02008121a46c95ff0b1d18fe",
+    "blob_sha": "26142f4d870882b91e0cf19fbe67d8d9c25ec364",
     "ecosystem": "npm",
-    "bytes": 1014,
+    "bytes": 1042,
     "names": [
      "@aws-sdk/client-cognito-identity-provider",
      "@aws-sdk/client-kms",
@@ -2921,6 +2924,7 @@
      "@sentry/server-runtime-injection",
      "aws-jwt-verify",
      "hono",
+     "nodemailer",
      "pg"
     ],
     "dev": [
@@ -2933,9 +2937,9 @@
    {
     "path": "apps/backend/package.json",
     "kind": "dep",
-    "blob_sha": "02ac173f0344ba1a16474002487440834ceccc0b",
+    "blob_sha": "a29bb5ce088c1a7a45154c9adedb8ebc206b7810",
     "ecosystem": "npm",
-    "bytes": 2497,
+    "bytes": 2560,
     "names": [
      "@apple/app-store-server-library",
      "@aws-sdk/client-cloudwatch-logs",
@@ -2999,7 +3003,7 @@
    {
     "path": "apps/web/package.json",
     "kind": "dep",
-    "blob_sha": "ca879d43d843142b055c77aea9a054adf8f70713",
+    "blob_sha": "7ef2d3a6d50033641e31957277d9fa7c4d0294d3",
     "ecosystem": "npm",
     "bytes": 1698,
     "names": [
@@ -3038,7 +3042,7 @@
    {
     "path": "infra/aws/package.json",
     "kind": "dep",
-    "blob_sha": "fa721af4f1e7288a944cb67b1020151808ab963b",
+    "blob_sha": "e2f39b82bc703cbbc1d8267ca6aa1cc4b7f4c9ba",
     "ecosystem": "npm",
     "bytes": 1049,
     "names": [
@@ -3077,7 +3081,7 @@
    {
     "path": "apps/android/app/build.gradle.kts",
     "kind": "dep",
-    "blob_sha": "cb3bb04cabb131436d93ff0cd9c9bc4d639f8946",
+    "blob_sha": "da808f8f5196cfa1f5e6b90bd4231172351fee2b",
     "ecosystem": "gradle",
     "bytes": 16907
    },
@@ -3112,9 +3116,9 @@
    {
     "path": "apps/android/data/local/build.gradle.kts",
     "kind": "dep",
-    "blob_sha": "3225d30a740fe74be618380d6facdbffe68b8fb6",
+    "blob_sha": "bad0c1aafa79e76b44626a2e5bb08f6d2bace7a8",
     "ecosystem": "gradle",
-    "bytes": 1488
+    "bytes": 1529
    },
    {
     "path": "apps/android/feature/ai/build.gradle.kts",
@@ -3184,6 +3188,22 @@
     "images": [
      "postgres:18.7-alpine"
     ]
+   },
+   {
+    "path": "infra/selfhost/Dockerfile.gateway",
+    "kind": "image",
+    "blob_sha": "d512c43b6799bf2eff15da83c9f1fb4497d04169",
+    "bytes": 400,
+    "images": [
+     "node:24.22.3-alpine",
+     "caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0"
+    ]
+   },
+   {
+    "path": "infra/selfhost/Dockerfile.gateway.dockerignore",
+    "kind": "image",
+    "blob_sha": "a70429984d2e7d28554dc41d7208a813049840bd",
+    "bytes": 118
    },
    {
     "path": "apps/android/ci/Dockerfile",
@@ -3283,6 +3303,12 @@
     "kind": "ci",
     "blob_sha": "4c605e5dff51f1a11b834975fd3212cb97cf72b6",
     "bytes": 17724
+   },
+   {
+    "path": ".github/workflows/selfhost-smoke.yml",
+    "kind": "ci",
+    "blob_sha": "15e5fb7fda79a81b65208c1b92e668c4c8088af2",
+    "bytes": 944
    },
    {
     "path": ".github/workflows/store-screenshot-processing.yml",
@@ -7453,13 +7479,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:36:16Z",
+  "collected_at": "2026-11-29T00:56:46Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
-  "stars": 15254,
+  "pushed_at": "2026-11-28",
+  "stars": 15252,
   "tree": {
    "sha": "200ee8f4e6fd8a29920fd75621d873af1f770cd3",
-   "etag": "W/\"a32870c7f501bcede36459b5ffe26b9fafe648de461b26425b12bc290d51dfa8\"",
+   "etag": "W/\"a6b98d7d53dccbd2d7dc40b0426848b5d402ee1f2b2b09a19a86f78df10cea8f\"",
    "truncated": false,
    "path_count": 5803,
    "matched": [
@@ -7778,15 +7804,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:37:36Z",
+  "collected_at": "2026-11-29T00:58:16Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-27",
-  "stars": 11149,
+  "pushed_at": "2026-11-28",
+  "stars": 11179,
   "tree": {
-   "sha": "3068666d10763ecb4a2e37109aea1c7356aa535a",
-   "etag": "W/\"28557bbf1a37da6175816426cb71584c2b514bf7fdea4b553e273e4fa5eab13b\"",
+   "sha": "20dc3a25750e1542d49ffa6f479882a60e68c13b",
+   "etag": "W/\"ab4eaf7a4ce4a42a2735dfb91ea3f1c159daeb7327c6d18ec3beb30fb0a20089\"",
    "truncated": false,
-   "path_count": 2325,
+   "path_count": 2327,
    "matched": []
   },
   "files": [],
@@ -8209,13 +8235,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-14T23:36:10Z",
+  "collected_at": "2026-11-29T01:09:10Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-14",
-  "stars": 1532,
+  "pushed_at": "2026-11-28",
+  "stars": 1530,
   "tree": {
    "sha": "648af41c8ad43e3de053a1715178d46710805da3",
-   "etag": "W/\"0ced70d6b4d9e842d0592a7edf6c6a65bd055e643c4eac87b73294f679231cf6\"",
+   "etag": "W/\"35337089ac14d98025663ed441ffbd150f77703d42f189fb958732e1052fa562\"",
    "truncated": false,
    "path_count": 3,
    "matched": []
@@ -8662,15 +8688,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:51:02Z",
+  "collected_at": "2026-11-29T01:12:18Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 898,
   "tree": {
-   "sha": "519c29c0d243db3568f09c6780cf7959c4c76851",
-   "etag": "W/\"bea00c07f701b067de861c3f620f94242da927d2bad965d6db8714d835167292\"",
+   "sha": "b71b4510680c0928016f5816e2086ee2b005c4a8",
+   "etag": "W/\"df4b67ef9b8b45cda57669628e8d298b16a565b316563d60dd47192c66085f66\"",
    "truncated": false,
-   "path_count": 4221,
+   "path_count": 4299,
    "matched": [
     "package.json",
     "pipelines/package.json",
@@ -12450,13 +12476,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:08:04Z",
+  "collected_at": "2026-11-29T01:32:09Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 84,
   "tree": {
    "sha": "45f968dc7b3630002f25021e8c3dcd6c9239853b",
-   "etag": "W/\"56c3c5107f077c3213d004636b3a7160b8d487151775762646d991cccaf25579\"",
+   "etag": "W/\"076487ac5faa3e85895f4a1e5c97308bd7fa21ccac5281c4379525f8d1c80341\"",
    "truncated": false,
    "path_count": 431,
    "matched": [
@@ -13093,13 +13119,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T06:48:01Z",
+  "caps_v": 2,
+  "collected_at": "2026-11-29T01:42:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-09-14",
+  "pushed_at": "2026-11-28",
   "stars": 36,
   "tree": {
    "sha": "08840e499d365dd201c6e00f4de60a71b2d481e3",
-   "etag": "W/\"1db7dcab5cf9759df9a612cdf8d17c9c438ee95803dd464f640490da5ef9bd43\"",
+   "etag": "W/\"ffc21545664f42927b47b9abb0b9766709f3861c53508e0138b48541a21bcb08\"",
    "truncated": false,
    "path_count": 849,
    "matched": [
@@ -17306,13 +17333,13 @@
   "epoch": "sweep-1",
   "status": "partial",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:05:57Z",
+  "collected_at": "2026-11-29T01:29:32Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 110,
   "tree": {
-   "sha": "d6f2b99e4006261fd2a6d90c3c0038eec9752679",
-   "etag": "W/\"818787270e28f8ce0fb9e3aff1cd730eb5d27f9e6cb80f08a3c9912b30fc58cb\"",
+   "sha": "26e26e2af17f6662618bb10ce538effac3581006",
+   "etag": "W/\"98912135be1ed497fc9859fbb57395301204b5e1a1662c66f70286d1717ae13b\"",
    "truncated": true,
    "path_count": 79551,
    "matched": [
@@ -17847,13 +17874,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:18:45Z",
+  "collected_at": "2026-11-29T01:45:18Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 30,
   "tree": {
-   "sha": "b650fc3f18c34cb4cf855503339d59e85af4510f",
-   "etag": "W/\"c6646f154d27dba48c2ec93d751f63a3b452c02bfe5a44fb299a353fe8ebdc14\"",
+   "sha": "7bad05c294b69973a4bd4602dbe391060c35dd17",
+   "etag": "W/\"6ad898314f6e40062667e4e8f42ad3bab3570cadc82e68a49e64378048743415\"",
    "truncated": false,
    "path_count": 13,
    "matched": []
@@ -18267,15 +18294,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T11:00:30Z",
+  "collected_at": "2026-11-29T01:59:28Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-25",
+  "pushed_at": "2026-11-27",
   "stars": 12,
   "tree": {
-   "sha": "542e0b55b72ffe5d9234097cdf2ba1b472f9d43c",
-   "etag": "W/\"b98b9b572ac33a0229e9fb36b418e6c8895f735c8c19947841234c8d8b51fc0f\"",
+   "sha": "085a11adcfecbc3cb441484b06fe278f17455071",
+   "etag": "W/\"824ca27c945822ba58e05870c9988c00e6d2cf443365061a49377583f5a87b9a\"",
    "truncated": false,
-   "path_count": 4666,
+   "path_count": 4769,
    "matched": [
     "package.json",
     "cli/package.json",
@@ -18296,9 +18323,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "5f7dbe00dd7abfcca164d6e0fddaae9f9036b902",
+    "blob_sha": "57fff8aaff618ab0d2ff7fefa06af39ccd7b333f",
     "ecosystem": "npm",
-    "bytes": 39452,
+    "bytes": 40397,
     "names": [
      "@ai-sdk/anthropic",
      "@ai-sdk/google",
@@ -19644,15 +19671,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:35:27Z",
+  "collected_at": "2026-11-29T02:05:58Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-27",
   "stars": 5,
   "tree": {
-   "sha": "d52fc7e89d7327cfcf8873faf69235870fa7521f",
-   "etag": "W/\"024c6335b4106eec2bea78a0016ae554e62fe4967cada6b88c7baf24cdc07ac1\"",
+   "sha": "79e08bac97c0497a44ce8d7b23e269b88cb7628d",
+   "etag": "W/\"58cef4ece9d626aa5e6a269eb3b5872839a8c387fb8a60ad3194368ed4185974\"",
    "truncated": false,
-   "path_count": 262,
+   "path_count": 264,
    "matched": [
     "package.json",
     "requirements.txt",
@@ -19688,9 +19715,9 @@
    {
     "path": "requirements.txt",
     "kind": "dep",
-    "blob_sha": "a3806d3b37e63164f859d261231d44bb73333169",
+    "blob_sha": "13f3a2c9fbdb6273f233405a5115e8e95ed39c09",
     "ecosystem": "pypi",
-    "bytes": 1296,
+    "bytes": 1277,
     "names": [
      "fastapi",
      "uvicorn",
@@ -19703,7 +19730,7 @@
      "pgvector",
      "passlib",
      "bcrypt",
-     "python-jose",
+     "pyjwt",
      "httpx",
      "gidgethub",
      "taskiq",
@@ -19721,7 +19748,7 @@
    {
     "path": "frontend/package.json",
     "kind": "dep",
-    "blob_sha": "11e680ad80544e9ed8bcd69af686cca384de6630",
+    "blob_sha": "66df9246df87136854f29eb515a99972750bab55",
     "ecosystem": "npm",
     "bytes": 1137,
     "names": [
@@ -19808,8 +19835,8 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "bff084e4286ce070d7164fc191d386dd8277007f",
-    "bytes": 1864
+    "blob_sha": "6003199f0441acf17a5e9197fbaec5c529b1fc05",
+    "bytes": 1902
    },
    {
     "path": ".github/workflows/scorecard.yml",

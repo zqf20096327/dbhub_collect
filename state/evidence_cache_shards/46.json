@@ -703,15 +703,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:06:53Z",
+  "collected_at": "2026-11-29T01:30:42Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
-  "stars": 99,
+  "pushed_at": "2026-11-28",
+  "stars": 100,
   "tree": {
-   "sha": "c913de44d524df2df8688fef49b1addf2195a12e",
-   "etag": "W/\"97623c16f9707d355fb761550d5bae00f27b7a5b93ad013ab84095a9ea515ba4\"",
+   "sha": "d1c76abdeb06dcb018737870ca1be7974b0f47be",
+   "etag": "W/\"d30a36400991aab168a3f683908a7fc620beb10fb36ee5015379e597a149bfe9\"",
    "truncated": false,
-   "path_count": 2117,
+   "path_count": 2184,
    "matched": [
     "Cargo.toml",
     "package.json",
@@ -725,6 +725,7 @@
     "crates/platform-service-docs-wasm/Cargo.toml",
     "crates/platform-service-docs/Cargo.toml",
     "packages/app-builder/package.json",
+    "packages/app-ci/package.json",
     "packages/app-runtime/package.json",
     "packages/auth-proxy/package.json",
     "packages/contracts/package.json",
@@ -742,6 +743,7 @@
     "templates/google-drive/package.json",
     "templates/google-sheets/package.json",
     "templates/linear/package.json",
+    "templates/notion/package.json",
     "templates/onedrive/package.json",
     "templates/outlook/package.json",
     "templates/qonto/package.json",
@@ -752,6 +754,7 @@
     "infra/control-plane/Dockerfile",
     "infra/local/Dockerfile",
     "infra/runtime/Dockerfile",
+    "packages/app-ci/Dockerfile",
     ".github/workflows/build-release-images.yaml",
     ".github/workflows/check-release-images.yaml",
     ".github/workflows/check-suites.yaml",
@@ -765,9 +768,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "921d878826c8518dc3b8ac88e95c090df07ff09f",
+    "blob_sha": "15d875e5d87b30b01d1d6a94668d695b428c1fc7",
     "ecosystem": "cargo",
-    "bytes": 2866
+    "bytes": 2887
    },
    {
     "path": "package.json",
@@ -794,9 +797,9 @@
    {
     "path": "apps/control-plane/package.json",
     "kind": "dep",
-    "blob_sha": "b436d40e65952b79de22e18b1b903291973179e3",
+    "blob_sha": "3310f5cc3c9d69041f7aa6e8b2917d85135ca68c",
     "ecosystem": "npm",
-    "bytes": 4187,
+    "bytes": 4233,
     "names": [
      "@aws-sdk/client-s3",
      "@azure/identity",
@@ -862,9 +865,9 @@
    {
     "path": "crates/platform-agent/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "85312150d1074e5526ecd8699cafc2836d7079f1",
+    "blob_sha": "1580bc8e7f1bfa24386957961e62863521ba4a5f",
     "ecosystem": "cargo",
-    "bytes": 574,
+    "bytes": 625,
     "names": [
      "platform-core.workspace",
      "tokio.workspace",
@@ -873,6 +876,8 @@
      "serde.workspace",
      "serde_json.workspace",
      "uuid.workspace",
+     "base64.workspace",
+     "getrandom.workspace",
      "tracing.workspace",
      "tracing-subscriber.workspace",
      "bollard.workspace",
@@ -1000,6 +1005,21 @@
     ]
    },
    {
+    "path": "packages/app-ci/package.json",
+    "kind": "dep",
+    "blob_sha": "3f4c71e70cb8c2d89abd02f3170cd6fdfc111f2a",
+    "ecosystem": "npm",
+    "bytes": 385,
+    "names": [
+     "@platform/contracts",
+     "zod"
+    ],
+    "dev": [
+     "@cloudflare/workers-types",
+     "wrangler"
+    ]
+   },
+   {
     "path": "packages/app-runtime/package.json",
     "kind": "dep",
     "blob_sha": "6710f627d5f58164e9da521030ae65641cf1c9b0",
@@ -1047,10 +1067,11 @@
    {
     "path": "packages/contracts/package.json",
     "kind": "dep",
-    "blob_sha": "896c3849358e4c32a5c89076902baccb07321fa1",
+    "blob_sha": "e9184eac5d7c9bdc818e6507a9b38116aa2d2662",
     "ecosystem": "npm",
-    "bytes": 327,
+    "bytes": 386,
     "names": [
+     "jose",
      "zod"
     ]
    },
@@ -1113,10 +1134,12 @@
    {
     "path": "starters/sveltekit/package.json",
     "kind": "dep",
-    "blob_sha": "69c74b50459eb9c37f8a15e7e06e2729049bac99",
+    "blob_sha": "4e15762ad1cbcae3d7f7ff98939be0290db8f62d",
     "ecosystem": "npm",
-    "bytes": 1175,
+    "bytes": 1251,
     "names": [
+     "@ui-sdk/core",
+     "@ui-sdk/svelte",
      "better-result",
      "zod"
     ],
@@ -1140,12 +1163,16 @@
    {
     "path": "starters/tanstack-start/package.json",
     "kind": "dep",
-    "blob_sha": "803b94f3686b4479413ebbe62efe934bd7476e91",
+    "blob_sha": "13b369e6767a824fd4da7db5684f0db7910e42d2",
     "ecosystem": "npm",
-    "bytes": 1301,
+    "bytes": 1467,
     "names": [
+     "@tanstack/react-query",
      "@tanstack/react-router",
+     "@tanstack/react-router-ssr-query",
      "@tanstack/react-start",
+     "@ui-sdk/core",
+     "@ui-sdk/react",
      "better-result",
      "react",
      "react-dom",
@@ -1349,6 +1376,26 @@
     ]
    },
    {
+    "path": "templates/notion/package.json",
+    "kind": "dep",
+    "blob_sha": "e5ccde3498aed59158f146041a351a0918815bc1",
+    "ecosystem": "npm",
+    "bytes": 550,
+    "names": [
+     "better-auth",
+     "zod"
+    ],
+    "dev": [
+     "@cloudflare/workers-types",
+     "@tsconfig/strictest",
+     "@types/node",
+     "esbuild",
+     "miniflare",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
     "path": "templates/onedrive/package.json",
     "kind": "dep",
     "blob_sha": "a323eb15c4ecb9ee8bd1b3ae05b1aa625b6d2049",
@@ -1506,6 +1553,15 @@
      "rust:1.99.0-bookworm@sha256:59037199c44290f2befcdd58dcc540164763fc296950255aaefeef096a1866b0",
      "node:26.8.2-bookworm-slim@sha256:cd9f682fa2885cd1056e830424764158570061c59736a1da836bc3d73df095ae",
      "debian:bookworm-slim@sha256:3783cc01769c7b2b1b83a5c5ad96c815348e28ed7da68e2e3687004faa906251"
+    ]
+   },
+   {
+    "path": "packages/app-ci/Dockerfile",
+    "kind": "image",
+    "blob_sha": "ecd455c7692e3c449cc909026dc5f4b5d9b52e82",
+    "bytes": 680,
+    "images": [
+     "node:26.8.2-bookworm-slim@sha256:cd9f682fa2885cd1056e830424764158570061c59736a1da836bc3d73df095ae"
     ]
    },
    {
@@ -5986,15 +6042,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T10:15:54Z",
+  "collected_at": "2026-11-29T01:06:50Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-25",
-  "stars": 2440,
+  "pushed_at": "2026-11-28",
+  "stars": 2445,
   "tree": {
-   "sha": "602ac06b6c55c5336386cf72b1e5fefa014c5053",
-   "etag": "W/\"73e2a4aab33011824b4a2b2f2f50a527dc32d9df78689458b13280a903ab680d\"",
+   "sha": "c0fbb198948862071639ead8a06d035b00476ed6",
+   "etag": "W/\"aa1b005a230ae7738ec8a8097dede5c362365543fc739be9a339dc2a70d8b5d4\"",
    "truncated": false,
-   "path_count": 869,
+   "path_count": 903,
    "matched": [
     "go.mod",
     "console/frontend/go.mod",
@@ -6006,6 +6062,7 @@
     "docker/Dockerfile.ipinfo-geoipupdate",
     "docker/Dockerfile.ipinfo-geoipupdate.dockerignore",
     "docker/Dockerfile.nix",
+    ".github/workflows/ci-status.yml",
     ".github/workflows/ci.yml",
     ".github/workflows/ipinfo.yml",
     ".github/workflows/update-nix-flake-lock.yml",
@@ -6017,9 +6074,9 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "9a8cfd3b3901b12ccab604957ef02a24907b59f4",
+    "blob_sha": "23e99d6ad42d26503aa60a2b071bef231ac48f1f",
     "ecosystem": "go",
-    "bytes": 8534,
+    "bytes": 8481,
     "names": [
      "github.com/AfterShip/clickhouse-sql-parser",
      "github.com/ClickHouse/ch-go",
@@ -6096,7 +6153,6 @@
      "github.com/bitfield/gotestdox",
      "github.com/bufbuild/protocompile",
      "github.com/cespare/xxhash/v2",
-     "github.com/clipperhouse/stringish",
      "github.com/clipperhouse/uax29/v2",
      "github.com/cosiner/argv",
      "github.com/cpuguy83/go-md2man/v2",
@@ -6164,7 +6220,8 @@
      "github.com/sirikothe/gotextfsm",
      "github.com/sirupsen/logrus",
      "github.com/spf13/afero",
-     "github.com/spf13/pflag"
+     "github.com/spf13/pflag",
+     "github.com/tklauser/go-sysconf"
     ]
    },
    {
@@ -6282,10 +6339,16 @@
     ]
    },
    {
+    "path": ".github/workflows/ci-status.yml",
+    "kind": "ci",
+    "blob_sha": "8812a5a1ad5375c434dfbc0a0471eb5123dc9d24",
+    "bytes": 1137
+   },
+   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "6cac63653fb638b50b38d010c4fb1ae676b664a2",
-    "bytes": 17862
+    "blob_sha": "ae5ba94438b1853720df071a926c6abe0039ecff",
+    "bytes": 17726
    },
    {
     "path": ".github/workflows/ipinfo.yml",
@@ -6302,14 +6365,14 @@
    {
     "path": ".github/workflows/update-nix-hashes.yml",
     "kind": "ci",
-    "blob_sha": "03071730ba72a518d1ad6d793f8c9e7e169b0737",
-    "bytes": 1887
+    "blob_sha": "5b48a195af2378dfd3f39aec222795dce488a795",
+    "bytes": 2158
    },
    {
     "path": ".github/workflows/update-pgo.yml",
     "kind": "ci",
-    "blob_sha": "b467843729be0c09ae6fa2e8e33631fc3a6056b4",
-    "bytes": 1161
+    "blob_sha": "6341653405880a58122e56cf214924afe9521196",
+    "bytes": 1407
    }
   ],
   "clues": {
@@ -6860,15 +6923,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:47:33Z",
+  "collected_at": "2026-11-29T01:09:02Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
-  "stars": 1569,
+  "pushed_at": "2026-11-28",
+  "stars": 1570,
   "tree": {
-   "sha": "2c2b57449546a012e2c396593ee88eb6c0255eb6",
-   "etag": "W/\"bdb2b54fe53ff5e08f3a2c9c54010bcf1c508ddedf669aff1a42b971c806bdc5\"",
+   "sha": "b5a1b78f087c8efb11b66c23d65a9a8a526a7b02",
+   "etag": "W/\"eb6e39ef2c796e65977cdacb269c0aadcf03209fb73ea6e1d6fbbffe933869d6\"",
    "truncated": false,
-   "path_count": 225,
+   "path_count": 239,
    "matched": [
     "src/go.mod",
     ".github/workflows/branch-build.yml",
@@ -6881,9 +6944,9 @@
    {
     "path": "src/go.mod",
     "kind": "dep",
-    "blob_sha": "ed291a9232efefaedafeaeddbf3fbfbaed1468d6",
+    "blob_sha": "30b14a38dc4c87d382378e1523cc5837789c7c80",
     "ecosystem": "go",
-    "bytes": 1979,
+    "bytes": 1978,
     "names": [
      "filippo.io/age",
      "github.com/ProtonMail/go-crypto",
@@ -6935,8 +6998,8 @@
    {
     "path": ".github/workflows/branch-build.yml",
     "kind": "ci",
-    "blob_sha": "266a56597c32242fa1032c4c1267fe33894523c5",
-    "bytes": 9532
+    "blob_sha": "214440126053e0f0ca2cca811ddc23a00cd24818",
+    "bytes": 9531
    },
    {
     "path": ".github/workflows/container-build.yml",
@@ -6953,8 +7016,8 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "4461814f5a66f07296f970871838cf628f63f3e3",
-    "bytes": 3278
+    "blob_sha": "54a33c01990e5c25097284a7acdbba3ab7f017e7",
+    "bytes": 3506
    }
   ],
   "clues": {
@@ -6978,13 +7041,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:48:26Z",
+  "collected_at": "2026-11-29T01:10:13Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 1367,
   "tree": {
-   "sha": "ce46132e0040a9abce268381d07bda186fcc72ea",
-   "etag": "W/\"4ddc47fc2827e4f40456ce266773c09e3091ae449fb8b3bdb2ee6fdd7fe5a5c6\"",
+   "sha": "e7ecab5d5a8b36925d493df2d7363feb3fa2c83e",
+   "etag": "W/\"38d58c286c650efe5251fabd91763ba84c9d0178e71620397550cea326981071\"",
    "truncated": false,
    "path_count": 357,
    "matched": [
@@ -7930,15 +7993,16 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T04:36:48Z",
+  "caps_v": 2,
+  "collected_at": "2026-11-29T01:26:10Z",
   "default_branch": "main",
-  "pushed_at": "2026-10-26",
-  "stars": 147,
+  "pushed_at": "2026-11-27",
+  "stars": 154,
   "tree": {
-   "sha": "0daf5bbc1020dad4b531b842ad6f82e68287a845",
-   "etag": "W/\"4c30d3f2315d7335612297d3953f450558300868f0e405e3c0ca0ba6e585ac65\"",
+   "sha": "dfee7d77baa93d06c4c78d7924c606dd4ab04fa6",
+   "etag": "W/\"b8968b897785ef74f4c295813ba756840dc5d8731c5d74a8584ba0cc263d7eb7\"",
    "truncated": false,
-   "path_count": 1147,
+   "path_count": 1149,
    "matched": [
     "pg_duckdb/pyproject.toml",
     "pg_duckdb/requirements.txt",
@@ -11586,15 +11650,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:21:07Z",
+  "collected_at": "2026-11-29T01:47:49Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
+  "pushed_at": "2026-11-28",
   "stars": 26,
   "tree": {
-   "sha": "3572224e86c0ba33c00adb3f5410ec79bf63b2ef",
-   "etag": "W/\"03c5349bd73e8d896060a6140e2d65bfe2983a69bf441c9e2a14b891d2c1eb27\"",
+   "sha": "ac1bd396e03d60a3e6c4e0b319ab58386a6d383d",
+   "etag": "W/\"419c7643736a403fe29d2f75cafea31d8715e819573306078fbb85cf6ba7717d\"",
    "truncated": false,
-   "path_count": 2541,
+   "path_count": 2638,
    "matched": [
     "site/package.json",
     "vscode-extension/package.json",
@@ -11604,6 +11668,7 @@
     "cli/src/Core/CodeExplorer.Core/CodeExplorer.Core.csproj",
     "cli/src/Core/CodeExplorer.Gates/CodeExplorer.Gates.csproj",
     "cli/src/Core/CodeExplorer.Indexing/CodeExplorer.Indexing.csproj",
+    "cli/src/Core/CodeExplorer.Intent/CodeExplorer.Intent.csproj",
     "cli/src/Core/CodeExplorer.Storage/CodeExplorer.Storage.csproj",
     "cli/src/Cypher/CodeExplorer.Cypher/CodeExplorer.Cypher.csproj",
     "cli/src/Parsers/CodeExplorer.Parsers.Android/CodeExplorer.Parsers.Android.csproj",
@@ -11655,7 +11720,6 @@
     "cli/tests/SampleProjects/python/http-clients-service/requirements.txt",
     "cli/tests/SampleProjects/python/standard-lib/pyproject.toml",
     "cli/tests/SampleProjects/rust/microservices-workspace/Cargo.toml",
-    "cli/tests/SampleProjects/terraform/hybrid-python-tf/pyproject.toml",
     "Dockerfile",
     ".github/workflows/ci.yml",
     ".github/workflows/cla.yml",
@@ -11666,7 +11730,7 @@
    {
     "path": "site/package.json",
     "kind": "dep",
-    "blob_sha": "2a0e947a0f4c93f13cb017f14b2bdc72cd1fcc9e",
+    "blob_sha": "21ccd88ea683f9aa8559b345a23b4dd9b7a762ed",
     "ecosystem": "npm",
     "bytes": 533,
     "names": [
@@ -11685,7 +11749,7 @@
    {
     "path": "vscode-extension/package.json",
     "kind": "dep",
-    "blob_sha": "f747b841a3c0c2c6d3bb381e0605d2e2cc5dda4d",
+    "blob_sha": "64b13aecf0d3af4b018c8922e70a25fa51835d1b",
     "ecosystem": "npm",
     "bytes": 21203,
     "names": [
@@ -11718,9 +11782,9 @@
    {
     "path": "cli/tests/CodeExplorer.Cypher.Tests/CodeExplorer.Cypher.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "0a010b205deafe9dd7689d955f6d0dd0c8ee8eb9",
+    "blob_sha": "38c6614793b6719f367ff32feff612a46728581a",
     "ecosystem": "csproj",
-    "bytes": 1242,
+    "bytes": 1127,
     "names": [
      "AwesomeAssertions",
      "Microsoft.NET.Test.Sdk",
@@ -11734,9 +11798,9 @@
    {
     "path": "cli/tests/CodeExplorer.Tests/CodeExplorer.Tests.csproj",
     "kind": "dep",
-    "blob_sha": "0d1073631a39237f582d615c6c671878f8803cce",
+    "blob_sha": "e91ff823fdd2d6f79678d660ad1f2cf6bf64ba2c",
     "ecosystem": "csproj",
-    "bytes": 3807,
+    "bytes": 3805,
     "names": [
      "AwesomeAssertions",
      "Microsoft.NET.Test.Sdk",
@@ -11749,9 +11813,9 @@
    {
     "path": "cli/src/Core/CodeExplorer.Analysis/CodeExplorer.Analysis.csproj",
     "kind": "dep",
-    "blob_sha": "08e4a912c83e42e0f41d89366a2a59d98ed53a98",
+    "blob_sha": "189f24fb22744858a55eac519d89d4fab54c7a70",
     "ecosystem": "csproj",
-    "bytes": 1311,
+    "bytes": 1498,
     "names": [
      "JetBrains.Annotations"
     ]
@@ -11759,9 +11823,9 @@
    {
     "path": "cli/src/Core/CodeExplorer.Core/CodeExplorer.Core.csproj",
     "kind": "dep",
-    "blob_sha": "bc6df5e19188485f32ba0717a49aab3b1b24581f",
+    "blob_sha": "f814e9828829a24a658077f7ef241624bc8b9f57",
     "ecosystem": "csproj",
-    "bytes": 1502,
+    "bytes": 1596,
     "names": [
      "JetBrains.Annotations",
      "Microsoft.Extensions.Logging.Console",
@@ -11771,9 +11835,9 @@
    {
     "path": "cli/src/Core/CodeExplorer.Gates/CodeExplorer.Gates.csproj",
     "kind": "dep",
-    "blob_sha": "563e681543ce94e98621771457bedda2e927c35e",
+    "blob_sha": "3eb63ea7b62c87e0413493c6b5c1e28852f690d6",
     "ecosystem": "csproj",
-    "bytes": 599,
+    "bytes": 582,
     "names": [
      "YamlDotNet"
     ]
@@ -11781,12 +11845,11 @@
    {
     "path": "cli/src/Core/CodeExplorer.Indexing/CodeExplorer.Indexing.csproj",
     "kind": "dep",
-    "blob_sha": "b4ab3014caf030a9aae49fe976569f13ac2ebf16",
+    "blob_sha": "27994c66fffb41b482d5fd0d85b5a814cf8daec9",
     "ecosystem": "csproj",
-    "bytes": 4172,
+    "bytes": 4806,
     "names": [
      "JetBrains.Annotations",
-     "LLamaSharp",
      "Microsoft.CodeAnalysis.CSharp",
      "Microsoft.Extensions.Logging.Console",
      "Superpower",
@@ -11795,11 +11858,21 @@
     ]
    },
    {
+    "path": "cli/src/Core/CodeExplorer.Intent/CodeExplorer.Intent.csproj",
+    "kind": "dep",
+    "blob_sha": "d791a4a1d58358e56a0c6437e7523ee65c20760d",
+    "ecosystem": "csproj",
+    "bytes": 863,
+    "names": [
+     "LLamaSharp"
+    ]
+   },
+   {
     "path": "cli/src/Core/CodeExplorer.Storage/CodeExplorer.Storage.csproj",
     "kind": "dep",
-    "blob_sha": "4662150e11a85c19c657d01d741fb670d2b022a0",
+    "blob_sha": "cb050ae85739dc3e3ead06a236a4f7bf1d1bbff0",
     "ecosystem": "csproj",
-    "bytes": 1152,
+    "bytes": 1083,
     "names": [
      "Dapper",
      "JetBrains.Annotations",
@@ -11810,9 +11883,9 @@
    {
     "path": "cli/src/Cypher/CodeExplorer.Cypher/CodeExplorer.Cypher.csproj",
     "kind": "dep",
-    "blob_sha": "2aecb9f50fe09fdc602c54f8354273036bacd0c6",
+    "blob_sha": "7151658a4790eec879ab1a1e27b2bb36930146b8",
     "ecosystem": "csproj",
-    "bytes": 315,
+    "bytes": 299,
     "names": [
      "Superpower"
     ]
@@ -11883,9 +11956,9 @@
    {
     "path": "cli/src/Parsers/CodeExplorer.Parsers.Rust/CodeExplorer.Parsers.Rust.csproj",
     "kind": "dep",
-    "blob_sha": "0d5f6058420434561b1be351b33f1930c00a10d0",
+    "blob_sha": "1694ebefd9e47eff2080a848b9c5ef9424c1f7ac",
     "ecosystem": "csproj",
-    "bytes": 567,
+    "bytes": 550,
     "names": [
      "Tomlyn"
     ]
@@ -11914,9 +11987,9 @@
    {
     "path": "cli/src/Parsers/CodeExplorer.Parsers.Terraform/CodeExplorer.Parsers.Terraform.csproj",
     "kind": "dep",
-    "blob_sha": "35e59fdd9bfcc2fd05ad764ed8c34cdac1e6011e",
+    "blob_sha": "067981c8738f22e6a250f95a4dee605abcc3afce",
     "ecosystem": "csproj",
-    "bytes": 469,
+    "bytes": 453,
     "names": [
      "Superpower"
     ]
@@ -11931,9 +12004,9 @@
    {
     "path": "cli/src/Server/CodeExplorer.Server/CodeExplorer.Server.csproj",
     "kind": "dep",
-    "blob_sha": "71d7332d44a36f83655beef9b3adb62053e41186",
+    "blob_sha": "4c6af6cc3649bad1a5f6e733ff82c8bcc28864e4",
     "ecosystem": "csproj",
-    "bytes": 1534,
+    "bytes": 1483,
     "names": [
      "JetBrains.Annotations",
      "ModelContextProtocol",
@@ -11943,9 +12016,9 @@
    {
     "path": "cli/src/Tools/CodeExplorer.OntologyGen/OntologyGen.csproj",
     "kind": "dep",
-    "blob_sha": "0cd64091bde8a3c827e7777d786758b96734daee",
+    "blob_sha": "2c19a69c08331d11a0ab1b4fa8086bc0c85ce34e",
     "ecosystem": "csproj",
-    "bytes": 530,
+    "bytes": 513,
     "names": [
      "Microsoft.CodeAnalysis.CSharp"
     ]
@@ -11960,9 +12033,9 @@
    {
     "path": "cli/src/UI/CodeExplorer/CodeExplorer.csproj",
     "kind": "dep",
-    "blob_sha": "bf22393d76a58042b4e29907758e8e0ee2fc6c9e",
+    "blob_sha": "95969db2580434d60d76ce4a0e89aeec8fa18932",
     "ecosystem": "csproj",
-    "bytes": 6200,
+    "bytes": 6277,
     "names": [
      "CommandLineParser"
     ]
@@ -12247,16 +12320,9 @@
     "bytes": 257
    },
    {
-    "path": "cli/tests/SampleProjects/terraform/hybrid-python-tf/pyproject.toml",
-    "kind": "dep",
-    "blob_sha": "385bc3e8a8f615475d1e38a63c304449a2234237",
-    "ecosystem": "pyproject",
-    "bytes": 54
-   },
-   {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "411241a7f19f8acdc556a5712c7945c09a68747b",
+    "blob_sha": "18ff6cba9783e937cbfeee38a12dd6ce8691ff3f",
     "bytes": 675,
     "images": [
      "mcr.microsoft.com/dotnet/runtime-deps:10.0-noble"
@@ -14094,13 +14160,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T11:04:16Z",
+  "collected_at": "2026-11-29T02:04:02Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-25",
+  "pushed_at": "2026-11-27",
   "stars": 10,
   "tree": {
-   "sha": "68600d7c5d249a9a5461939b09c4f9c2b23defe0",
-   "etag": "W/\"15930fbfb0be1d839d03122e216aa40a5fdf880da3aa5a38b0bb78fad2ff3e0f\"",
+   "sha": "7c0f5d4ec2414748fae9c10931ecb2cdb93371f9",
+   "etag": "W/\"c516300e25b61377243cb7e2f648802a094df6132c15a8d3d720faf8333846c3\"",
    "truncated": false,
    "path_count": 623,
    "matched": [
@@ -14208,8 +14274,8 @@
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "0a9fbacf85e82d90e4071487f40a216d18c1ac94",
-    "bytes": 1253,
+    "blob_sha": "7bbf07fe87721c83cc682722fa68b7876de3ca1d",
+    "bytes": 1320,
     "images": [
      "node:24-bookworm-slim",
      "base"
@@ -14681,15 +14747,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-20T19:36:28Z",
+  "collected_at": "2026-11-29T01:30:53Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-19",
+  "pushed_at": "2026-11-27",
   "stars": 97,
   "tree": {
-   "sha": "597e94738f8d6bc013f11174e2d50139ab7eba5b",
-   "etag": "W/\"0997e1878e6a905bea81199ce66b74c4a0f72ab2f0ffe970325d46541d33f9cb\"",
+   "sha": "da546b35b9f732177a417701d527d3d9ce1df39d",
+   "etag": "W/\"7fa03e8eb9c8d8efe04b895defe53d42b0a802a3d364523ce1307e8e080ed3c2\"",
    "truncated": false,
-   "path_count": 7895,
+   "path_count": 7902,
    "matched": [
     "tests/requirements.txt",
     "scrapers/gbcompo21/requirements.txt",
@@ -15664,6 +15730,825 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": []
+  },
+  "fail_count": 0
+ },
+ "Skymly/Observables": {
+  "fn": "Skymly/Observables",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-11-29T00:49:50Z",
+  "default_branch": "main",
+  "pushed_at": "2026-11-27",
+  "stars": 11,
+  "tree": {
+   "sha": "7ee89ad9ef288b6491623d3fe03a73a0358f74ba",
+   "etag": "W/\"ed4fce10e6b9af957d8817471f8c23defd7f0c3aa8b06b4fd3533be7f46ecded\"",
+   "truncated": false,
+   "path_count": 1154,
+   "matched": [
+    "build/_build.csproj",
+    "Observables.Events/Observables.Events.Package/Observables.Events.Package.csproj",
+    "Observables.Events/Observables.Events.Package/Observables.Events.R3.csproj",
+    "Observables.Events/Observables.Events.Package/Observables.Events.Reactive.Pack.csproj",
+    "Observables.Events/Observables.Events.R3.SourceGenerators.Tests/Observables.Events.R3.SourceGenerators.Tests.csproj",
+    "Observables.Events/Observables.Events.R3.SourceGenerators/Observables.Events.R3.SourceGenerators.csproj",
+    "Observables.Events/Observables.Events.Reactive.SourceGenerators.Tests/Observables.Events.Reactive.SourceGenerators.Tests.csproj",
+    "Observables.Events/Observables.Events.Reactive.SourceGenerators/Observables.Events.Reactive.SourceGenerators.csproj",
+    "Observables.Events/Observables.Events.Tests/Observables.Events.Tests.csproj",
+    "Observables.Events/Observables.Events/Observables.Events.csproj",
+    "Observables.Grpc/Observables.Grpc.Package/Observables.Grpc.Package.csproj",
+    "Observables.Grpc/Observables.Grpc.Package/Observables.Grpc.R3.Pack.csproj",
+    "Observables.Grpc/Observables.Grpc.Package/Observables.Grpc.Reactive.Pack.csproj",
+    "Observables.Grpc/Observables.Grpc.R3.SourceGenerators.Tests/Observables.Grpc.R3.SourceGenerators.Tests.csproj",
+    "Observables.Grpc/Observables.Grpc.R3.SourceGenerators/Observables.Grpc.R3.SourceGenerators.csproj",
+    "Observables.Grpc/Observables.Grpc.R3/Observables.Grpc.R3.csproj",
+    "Observables.Grpc/Observables.Grpc.Reactive.SourceGenerators.Tests/Observables.Grpc.Reactive.SourceGenerators.Tests.csproj",
+    "Observables.Grpc/Observables.Grpc.Reactive.SourceGenerators/Observables.Grpc.Reactive.SourceGenerators.csproj",
+    "Observables.Grpc/Observables.Grpc.Reactive.Tests/Observables.Grpc.Reactive.Tests.csproj",
+    "Observables.Grpc/Observables.Grpc.Reactive/Observables.Grpc.Reactive.csproj",
+    "Observables.Grpc/Observables.Grpc.Tests/Observables.Grpc.Tests.csproj",
+    "Observables.Grpc/Observables.Grpc/Observables.Grpc.csproj",
+    "Observables.Mqtt/Observables.Mqtt.MQTTnet4/Observables.Mqtt.MQTTnet4.csproj",
+    "Observables.Mqtt/Observables.Mqtt.MQTTnet5.Tests/Observables.Mqtt.MQTTnet5.Tests.csproj",
+    "Observables.Mqtt/Observables.Mqtt.MQTTnet5/Observables.Mqtt.MQTTnet5.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Package/Observables.Mqtt.Package.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Package/Observables.Mqtt.R3.Pack.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Package/Observables.Mqtt.Reactive.Pack.csproj",
+    "Observables.Mqtt/Observables.Mqtt.R3.SourceGenerators.Tests/Observables.Mqtt.R3.SourceGenerators.Tests.csproj",
+    "Observables.Mqtt/Observables.Mqtt.R3.SourceGenerators/Observables.Mqtt.R3.SourceGenerators.csproj",
+    "Observables.Mqtt/Observables.Mqtt.R3/Observables.Mqtt.R3.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Reactive.SourceGenerators.Tests/Observables.Mqtt.Reactive.SourceGenerators.Tests.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Reactive.SourceGenerators/Observables.Mqtt.Reactive.SourceGenerators.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Reactive.Tests/Observables.Mqtt.Reactive.Tests.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Reactive/Observables.Mqtt.Reactive.csproj",
+    "Observables.Mqtt/Observables.Mqtt.Tests/Observables.Mqtt.Tests.csproj",
+    "Observables.Mqtt/Observables.Mqtt/Observables.Mqtt.csproj",
+    "Observables.Nats/Observables.Nats.Package/Observables.Nats.Package.csproj",
+    "Observables.Nats/Observables.Nats.Package/Observables.Nats.R3.Pack.csproj",
+    "Observables.Nats/Observables.Nats.Package/Observables.Nats.Reactive.Pack.csproj",
+    "Observables.Nats/Observables.Nats.R3.SourceGenerators.Tests/Observables.Nats.R3.SourceGenerators.Tests.csproj",
+    "Observables.Nats/Observables.Nats.R3.SourceGenerators/Observables.Nats.R3.SourceGenerators.csproj",
+    "Observables.Nats/Observables.Nats.R3/Observables.Nats.R3.csproj",
+    "Observables.Nats/Observables.Nats.Reactive.SourceGenerators.Tests/Observables.Nats.Reactive.SourceGenerators.Tests.csproj",
+    "Observables.Nats/Observables.Nats.Reactive.SourceGenerators/Observables.Nats.Reactive.SourceGenerators.csproj",
+    "Observables.Nats/Observables.Nats.Reactive.Tests/Observables.Nats.Reactive.Tests.csproj",
+    "Observables.Nats/Observables.Nats.Reactive/Observables.Nats.Reactive.csproj",
+    "Observables.Nats/Observables.Nats.Tests/Observables.Nats.Tests.csproj",
+    "Observables.Nats/Observables.Nats/Observables.Nats.csproj",
+    "Observables.Postgres/Observables.Postgres.Package/Observables.Postgres.Package.csproj",
+    "Observables.Postgres/Observables.Postgres.Package/Observables.Postgres.R3.Pack.csproj",
+    "Observables.Postgres/Observables.Postgres.Package/Observables.Postgres.Reactive.Pack.csproj",
+    "Observables.Postgres/Observables.Postgres.R3.SourceGenerators.Tests/Observables.Postgres.R3.SourceGenerators.Tests.csproj",
+    "Observables.Postgres/Observables.Postgres.R3.SourceGenerators/Observables.Postgres.R3.SourceGenerators.csproj",
+    "Observables.Postgres/Observables.Postgres.R3/Observables.Postgres.R3.csproj",
+    "Observables.Postgres/Observables.Postgres.Reactive.SourceGenerators.Tests/Observables.Postgres.Reactive.SourceGenerators.Tests.csproj",
+    "Observables.Postgres/Observables.Postgres.Reactive.SourceGenerators/Observables.Postgres.Reactive.SourceGenerators.csproj",
+    "Observables.Postgres/Observables.Postgres.Reactive.Tests/Observables.Postgres.Reactive.Tests.csproj",
+    "Observables.Postgres/Observables.Postgres.Reactive/Observables.Postgres.Reactive.csproj",
+    "Observables.Postgres/Observables.Postgres.Tests/Observables.Postgres.Tests.csproj",
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "build/_build.csproj",
+    "kind": "dep",
+    "blob_sha": "255be832214626b43f067e6778934c002b263567",
+    "ecosystem": "csproj",
+    "bytes": 522,
+    "names": [
+     "Nuke.Common",
+     "NuGet.Packaging",
+     "System.Security.Cryptography.Xml"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events.Package/Observables.Events.Package.csproj",
+    "kind": "dep",
+    "blob_sha": "eaf614a7e74146880641bd3a9af5282ee7fb4fbc",
+    "ecosystem": "csproj",
+    "bytes": 388
+   },
+   {
+    "path": "Observables.Events/Observables.Events.Package/Observables.Events.R3.csproj",
+    "kind": "dep",
+    "blob_sha": "1b7c1086423d23795c18ea467dfd7b214bb5e6c5",
+    "ecosystem": "csproj",
+    "bytes": 1711,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events.Package/Observables.Events.Reactive.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "4079553535fdda95a2ec83897b26f862e5816783",
+    "ecosystem": "csproj",
+    "bytes": 1793,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events.R3.SourceGenerators.Tests/Observables.Events.R3.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "a7fdafe2cff9fc0eb442f2d6529853c3dc04ceb6",
+    "ecosystem": "csproj",
+    "bytes": 943,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "R3",
+     "Verify.XunitV3",
+     "xunit.runner.visualstudio",
+     "xunit.v3"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events.R3.SourceGenerators/Observables.Events.R3.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "2a5c1fec426439ff316f56090bbe6c9273e3d963",
+    "ecosystem": "csproj",
+    "bytes": 538,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events.Reactive.SourceGenerators.Tests/Observables.Events.Reactive.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "37edbaf73ad45efc84c438750ac944c53d0e7e09",
+    "ecosystem": "csproj",
+    "bytes": 974,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "System.Reactive",
+     "Verify.XunitV3",
+     "xunit.runner.visualstudio",
+     "xunit.v3"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events.Reactive.SourceGenerators/Observables.Events.Reactive.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "6f53ab7e520795c061c187a457051af14746d14a",
+    "ecosystem": "csproj",
+    "bytes": 496,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events.Tests/Observables.Events.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "e6858ea318583b3443052cc9b3d3419f645a6146",
+    "ecosystem": "csproj",
+    "bytes": 803,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "R3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Events/Observables.Events/Observables.Events.csproj",
+    "kind": "dep",
+    "blob_sha": "995cf8dc1b5e0da0e434555287b1ac0b3c8864b2",
+    "ecosystem": "csproj",
+    "bytes": 355
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Package/Observables.Grpc.Package.csproj",
+    "kind": "dep",
+    "blob_sha": "342bf41e08b417611955126c2ac02c8239454c35",
+    "ecosystem": "csproj",
+    "bytes": 385
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Package/Observables.Grpc.R3.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "4154820bbbed08b4b772d08544d7ef560ef8f2bd",
+    "ecosystem": "csproj",
+    "bytes": 2580,
+    "names": [
+     "R3",
+     "Grpc.Core.Api",
+     "Google.Protobuf"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Package/Observables.Grpc.Reactive.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "b77a25d4bb70a7bf855821e814bad8fb54979439",
+    "ecosystem": "csproj",
+    "bytes": 2686,
+    "names": [
+     "System.Reactive",
+     "Grpc.Core.Api",
+     "Google.Protobuf"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.R3.SourceGenerators.Tests/Observables.Grpc.R3.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "0bea6e74e483041e7bfae62dc16281f10235cf5f",
+    "ecosystem": "csproj",
+    "bytes": 1052,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "R3",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.R3.SourceGenerators/Observables.Grpc.R3.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "c2d7a242cc7f4fc8ecc96a1def13833087898d5b",
+    "ecosystem": "csproj",
+    "bytes": 525,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.R3/Observables.Grpc.R3.csproj",
+    "kind": "dep",
+    "blob_sha": "26eeeba793e175bac65de741935cad2c08438546",
+    "ecosystem": "csproj",
+    "bytes": 652,
+    "names": [
+     "Grpc.Core.Api",
+     "Google.Protobuf",
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Reactive.SourceGenerators.Tests/Observables.Grpc.Reactive.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "1b8fb5b8c00ec0a18e096da53602937ec72f6797",
+    "ecosystem": "csproj",
+    "bytes": 1174,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "System.Reactive",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Reactive.SourceGenerators/Observables.Grpc.Reactive.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "2733a069ea7e11e643f66e16762ec25f4f2a49e8",
+    "ecosystem": "csproj",
+    "bytes": 554,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Reactive.Tests/Observables.Grpc.Reactive.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "1cb681fabcfa7847f70223e645dca6bf7905f1ab",
+    "ecosystem": "csproj",
+    "bytes": 1914,
+    "names": [
+     "Grpc.AspNetCore",
+     "Grpc.Net.Client",
+     "Microsoft.AspNetCore.TestHost",
+     "Microsoft.NET.Test.Sdk",
+     "System.Reactive",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Reactive/Observables.Grpc.Reactive.csproj",
+    "kind": "dep",
+    "blob_sha": "b49fe00b0f202e069518078814a689b471e86587",
+    "ecosystem": "csproj",
+    "bytes": 442,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc.Tests/Observables.Grpc.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "9e7b5ac43c6e66d8c70306c1a792cbc1be4efff6",
+    "ecosystem": "csproj",
+    "bytes": 1108,
+    "names": [
+     "Grpc.AspNetCore",
+     "Grpc.Net.Client",
+     "Microsoft.AspNetCore.TestHost",
+     "Microsoft.NET.Test.Sdk",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Grpc/Observables.Grpc/Observables.Grpc.csproj",
+    "kind": "dep",
+    "blob_sha": "717870280a27ae9d99f88c4bdb6312f7189f1c31",
+    "ecosystem": "csproj",
+    "bytes": 603,
+    "names": [
+     "Grpc.Core.Api",
+     "Google.Protobuf"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.MQTTnet4/Observables.Mqtt.MQTTnet4.csproj",
+    "kind": "dep",
+    "blob_sha": "ee06b06a964b2b149b9dc589756e53bd23ac9fba",
+    "ecosystem": "csproj",
+    "bytes": 701,
+    "names": [
+     "MQTTnet"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.MQTTnet5.Tests/Observables.Mqtt.MQTTnet5.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "07320d5bc6812c304a7dfbcf06a8d27a8846eb8d",
+    "ecosystem": "csproj",
+    "bytes": 1327,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "MQTTnet.Server",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.MQTTnet5/Observables.Mqtt.MQTTnet5.csproj",
+    "kind": "dep",
+    "blob_sha": "e7d336d7ac6dfea68d99ad55c8201cbe67eda275",
+    "ecosystem": "csproj",
+    "bytes": 799,
+    "names": [
+     "MQTTnet"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Package/Observables.Mqtt.Package.csproj",
+    "kind": "dep",
+    "blob_sha": "a73aa7a014ed4728881e93016c6cdf91bb246961",
+    "ecosystem": "csproj",
+    "bytes": 663
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Package/Observables.Mqtt.R3.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "1d519320ea7821c38ccf867b03b6ebaca8d3859c",
+    "ecosystem": "csproj",
+    "bytes": 2227,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Package/Observables.Mqtt.Reactive.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "ccde32d082e8fc51124df6fc1d7276f5513be6bc",
+    "ecosystem": "csproj",
+    "bytes": 2333,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.R3.SourceGenerators.Tests/Observables.Mqtt.R3.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "febf509bb9dbd1be3ed52f3270b4e1f60f841ca8",
+    "ecosystem": "csproj",
+    "bytes": 1052,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "R3",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.R3.SourceGenerators/Observables.Mqtt.R3.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "611f75b40a12c7bbc6d83f00419abb510e0af53a",
+    "ecosystem": "csproj",
+    "bytes": 530,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.R3/Observables.Mqtt.R3.csproj",
+    "kind": "dep",
+    "blob_sha": "3648e2bc55c0c16631b7aa450617425742274ee2",
+    "ecosystem": "csproj",
+    "bytes": 552,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Reactive.SourceGenerators.Tests/Observables.Mqtt.Reactive.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "61165dd67e862f0bdd2142bf4c2a80ff15c4c45c",
+    "ecosystem": "csproj",
+    "bytes": 1174,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "System.Reactive",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Reactive.SourceGenerators/Observables.Mqtt.Reactive.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "4f95907f1e905714e666b50df1aea01f49148190",
+    "ecosystem": "csproj",
+    "bytes": 560,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Reactive.Tests/Observables.Mqtt.Reactive.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "9c7dc5f3ad4afed9b8a38239f2c85ef430c88bb7",
+    "ecosystem": "csproj",
+    "bytes": 1432,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "System.Reactive",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Reactive/Observables.Mqtt.Reactive.csproj",
+    "kind": "dep",
+    "blob_sha": "85b9af316cc251f9a8862d0d2655527646445ae1",
+    "ecosystem": "csproj",
+    "bytes": 441,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt.Tests/Observables.Mqtt.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "10522b27c18ca6519ece8072393da14d24861d58",
+    "ecosystem": "csproj",
+    "bytes": 941,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Mqtt/Observables.Mqtt/Observables.Mqtt.csproj",
+    "kind": "dep",
+    "blob_sha": "18bb64e2019bcb6820d430752351cb7ed45facdc",
+    "ecosystem": "csproj",
+    "bytes": 1770,
+    "names": [
+     "System.Memory"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Package/Observables.Nats.Package.csproj",
+    "kind": "dep",
+    "blob_sha": "90c2ff05c2a2d696f03d7c620679c4fd2e130712",
+    "ecosystem": "csproj",
+    "bytes": 385
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Package/Observables.Nats.R3.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "6993182d12577264aa53de1a5ca666f6df8c629c",
+    "ecosystem": "csproj",
+    "bytes": 2615,
+    "names": [
+     "R3",
+     "NATS.Client.Core",
+     "NATS.Client.Serializers.Json"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Package/Observables.Nats.Reactive.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "7501c9ae7c82de508beddb2f86b6b09a2b3e1bba",
+    "ecosystem": "csproj",
+    "bytes": 2721,
+    "names": [
+     "System.Reactive",
+     "NATS.Client.Core",
+     "NATS.Client.Serializers.Json"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.R3.SourceGenerators.Tests/Observables.Nats.R3.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "8cd49ceee180becf660848bb04d0250395a57ff8",
+    "ecosystem": "csproj",
+    "bytes": 1052,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "R3",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.R3.SourceGenerators/Observables.Nats.R3.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "f023beaa5c3e0fdf72691004dec726104a9412ea",
+    "ecosystem": "csproj",
+    "bytes": 532,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.R3/Observables.Nats.R3.csproj",
+    "kind": "dep",
+    "blob_sha": "52a38aaf4a29453d4662b80304b03618c90e90f0",
+    "ecosystem": "csproj",
+    "bytes": 929,
+    "names": [
+     "NATS.Client.Core",
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Reactive.SourceGenerators.Tests/Observables.Nats.Reactive.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "5279ef31144fc842248c0f932292eb73d9042838",
+    "ecosystem": "csproj",
+    "bytes": 1174,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "System.Reactive",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Reactive.SourceGenerators/Observables.Nats.Reactive.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "93cd07d44523bdc21791067430139f9944910a95",
+    "ecosystem": "csproj",
+    "bytes": 562,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Reactive.Tests/Observables.Nats.Reactive.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "5c82bcc2d5369bdc522e22cd6e3fdfe4ac958ccf",
+    "ecosystem": "csproj",
+    "bytes": 1463,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "NATS.Client.Core",
+     "NATS.Client.Serializers.Json",
+     "System.Reactive",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Reactive/Observables.Nats.Reactive.csproj",
+    "kind": "dep",
+    "blob_sha": "a0c8b2e20c3645dc4e655a06391b946f19e38f79",
+    "ecosystem": "csproj",
+    "bytes": 441,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats.Tests/Observables.Nats.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "d0e8251c0425e2a48b4b1ee544cf72675554a155",
+    "ecosystem": "csproj",
+    "bytes": 960,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "NATS.Client.Core",
+     "NATS.Client.Serializers.Json",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Nats/Observables.Nats/Observables.Nats.csproj",
+    "kind": "dep",
+    "blob_sha": "9bfa020dc21dc2e79f3b49108855ab1afa0382c6",
+    "ecosystem": "csproj",
+    "bytes": 875,
+    "names": [
+     "NATS.Client.Core",
+     "NATS.Client.Serializers.Json"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Package/Observables.Postgres.Package.csproj",
+    "kind": "dep",
+    "blob_sha": "4e8fa1cfe8f86639c37f8647cf3fc8229873d32a",
+    "ecosystem": "csproj",
+    "bytes": 401
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Package/Observables.Postgres.R3.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "9b4252da12004bc9bbd826c9cecfafb8ca625b83",
+    "ecosystem": "csproj",
+    "bytes": 2271,
+    "names": [
+     "R3",
+     "Npgsql"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Package/Observables.Postgres.Reactive.Pack.csproj",
+    "kind": "dep",
+    "blob_sha": "e34ea16359fc3d31ee85f23b377ae467b9264778",
+    "ecosystem": "csproj",
+    "bytes": 2365,
+    "names": [
+     "System.Reactive",
+     "Npgsql"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.R3.SourceGenerators.Tests/Observables.Postgres.R3.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "a7ed9a02d8e15d64e505d7f3698a6cc854dceaa6",
+    "ecosystem": "csproj",
+    "bytes": 1114,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "Npgsql",
+     "R3",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.R3.SourceGenerators/Observables.Postgres.R3.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "0b0565dea528a0f6f4c7d7c8bc247f38c9551032",
+    "ecosystem": "csproj",
+    "bytes": 556,
+    "names": [
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.R3/Observables.Postgres.R3.csproj",
+    "kind": "dep",
+    "blob_sha": "399078d36d4d71252b6742377281c402e4342963",
+    "ecosystem": "csproj",
+    "bytes": 780,
+    "names": [
+     "Npgsql",
+     "R3"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Reactive.SourceGenerators.Tests/Observables.Postgres.Reactive.SourceGenerators.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "12ed7c112354f4ed6a3fe2b5cbe8554a0b15f74f",
+    "ecosystem": "csproj",
+    "bytes": 1244,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Microsoft.CodeAnalysis.CSharp",
+     "Npgsql",
+     "System.Reactive",
+     "Verify.XunitV3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Reactive.SourceGenerators/Observables.Postgres.Reactive.SourceGenerators.csproj",
+    "kind": "dep",
+    "blob_sha": "9894c689000f63abcc1fa3c4314e5bd2a34898ce",
+    "ecosystem": "csproj",
+    "bytes": 586,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Reactive.Tests/Observables.Postgres.Reactive.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "d7546bc8bf93b491108407d6878ba5778faff67c",
+    "ecosystem": "csproj",
+    "bytes": 1308,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Npgsql",
+     "System.Reactive",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Reactive/Observables.Postgres.Reactive.csproj",
+    "kind": "dep",
+    "blob_sha": "7e5bdcf82b82f6edd216710bc363228d5854a40f",
+    "ecosystem": "csproj",
+    "bytes": 538,
+    "names": [
+     "System.Reactive"
+    ]
+   },
+   {
+    "path": "Observables.Postgres/Observables.Postgres.Tests/Observables.Postgres.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "a9cc82c80fc32abd584246a61ea2216c6f283d93",
+    "ecosystem": "csproj",
+    "bytes": 944,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "Npgsql",
+     "R3",
+     "xunit.v3",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "aaaaba20af9f23bd77fe057d7d7a974e4e0973f0",
+    "bytes": 17128
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "b59e8c254f44e0cb65a87f73e1279fa2923a8a9b",
+    "bytes": 10844
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [
+    "Observables.Events/Observables.Events.Package/README.Events.R3.pack.md",
+    "Observables.Events/Observables.Events.Package/README.Events.Reactive.pack.md",
+    "Observables.Grpc/Observables.Grpc.Package/README.Grpc.R3.pack.md",
+    "Observables.Grpc/Observables.Grpc.Package/README.Grpc.Reactive.pack.md",
+    "Observables.Mqtt/Observables.Mqtt.Package/README.Mqtt.R3.pack.md"
+   ],
+   "docs_matrix": [],
+   "paths": [
+    "Observables.Grpc/Observables.Grpc.Reactive.Tests/GrpcAdapterTerminalTests.cs",
+    "Observables.Grpc/Observables.Grpc.Reactive.Tests/SystemReactiveGrpcAdapterTests.cs",
+    "Observables.Grpc/Observables.Grpc.Reactive/SystemReactiveGrpcAdapter.cs",
+    "Observables.Mqtt/Observables.Mqtt.Reactive.Tests/MqttAdapterCreateTests.cs",
+    "Observables.Mqtt/Observables.Mqtt.Reactive/SystemReactiveMqttAdapter.cs",
+    "Observables.Mqtt/Observables.Mqtt/NonGenericMqttPayloadSerializerAdapter.cs",
+    "Observables.Nats/Observables.Nats.Reactive/SystemReactiveNatsAdapter.cs",
+    "Observables.Nats/Observables.Nats/NonGenericNatsPayloadSerializerAdapter.cs",
+    "Observables.Postgres/Observables.Postgres.Reactive/SystemReactivePostgresAdapter.cs",
+    "Observables.Postgres/Observables.Postgres/NonGenericPostgresPayloadSerializerAdapter.cs",
+    "Observables.Redis/Observables.Redis.Reactive.Tests/RedisAdapterCreateTests.cs",
+    "Observables.Redis/Observables.Redis.Reactive/SystemReactiveRedisAdapter.cs",
+    "Observables.Redis/Observables.Redis/NonGenericRedisPayloadSerializerAdapter.cs",
+    "Observables.RestAPI/Observables.RestAPI.Reactive/SystemReactiveObservableAdapter.cs",
+    "Observables.SignalR/Observables.SignalR.Reactive.Tests/SignalRAdapterFromOnTests.cs",
+    "Observables.SignalR/Observables.SignalR.Reactive/SystemReactiveSignalRAdapter.cs",
+    "Observables.Sse/Observables.Sse.Reactive/SystemReactiveSseAdapter.cs",
+    "Observables.WebSocket/Observables.WebSocket.Reactive/SystemReactiveWebSocketAdapter.cs",
+    "docs/adr/ADR-004-mqtt-transport-adapters.md"
+   ]
   },
   "fail_count": 0
  }

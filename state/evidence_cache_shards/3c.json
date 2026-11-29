@@ -5,19 +5,20 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:15:10Z",
+  "collected_at": "2026-11-29T01:40:21Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-27",
   "stars": 41,
   "tree": {
-   "sha": "0bb7e9dad2af395909cb170a8cc915d62ed6f280",
-   "etag": "W/\"a882192d9be73b5e2454dcc2aadc640b965eff69b988534e02f9fa95fb862f79\"",
+   "sha": "1ccb306ae9fff65deabcd6ae351a26d27ca30a51",
+   "etag": "W/\"0e6f295a95e454894481a0b91f8982010798a3d1a2d95af2154d2a3b3b86a077\"",
    "truncated": false,
-   "path_count": 1750,
+   "path_count": 1777,
    "matched": [
     "go.mod",
     "client/go.mod",
     "jdbc_client/pom.xml",
+    "client_compatibility/node/package.json",
     ".github/workflows/go.yml",
     ".github/workflows/p0-evidence.yml"
    ]
@@ -26,9 +27,9 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "696c4f041e039f6cf97885ee6628c75daabba047",
+    "blob_sha": "4dd81c4e411f888754afe9ee6ed426bd60bc99e2",
     "ecosystem": "go",
-    "bytes": 1629,
+    "bytes": 2142,
     "names": [
      "github.com/AlexStocks/getty",
      "github.com/AlexStocks/goext",
@@ -46,24 +47,34 @@
      "github.com/smartystreets/assertions",
      "github.com/stretchr/testify",
      "gopkg.in/ini.v1",
+     "github.com/go-mysql-org/go-mysql",
      "github.com/go-sql-driver/mysql",
-     "github.com/pierrec/lz4/v4"
+     "github.com/klauspost/compress",
+     "github.com/pierrec/lz4/v4",
+     "golang.org/x/sys",
+     "golang.org/x/text"
     ],
     "dev": [
+     "filippo.io/edwards25519",
+     "github.com/Masterminds/semver",
      "github.com/StackExchange/wmi",
      "github.com/davecgh/go-spew",
      "github.com/go-ole/go-ole",
+     "github.com/goccy/go-json",
+     "github.com/google/uuid",
      "github.com/gorilla/websocket",
      "github.com/k0kubun/pp",
      "github.com/mailru/easyjson",
      "github.com/mattn/go-colorable",
      "github.com/mattn/go-isatty",
+     "github.com/pingcap/log",
+     "github.com/pingcap/tidb/pkg/parser",
      "github.com/pmezard/go-difflib",
      "github.com/shirou/gopsutil",
      "go.uber.org/atomic",
-     "golang.org/x/sys",
-     "golang.org/x/text",
-     "google.golang.org/appengine",
+     "go.uber.org/multierr",
+     "go.uber.org/zap",
+     "gopkg.in/natefinch/lumberjack.v2",
      "gopkg.in/yaml.v2",
      "gopkg.in/yaml.v3"
     ]
@@ -88,9 +99,9 @@
    {
     "path": "jdbc_client/pom.xml",
     "kind": "dep",
-    "blob_sha": "a2e09f4ba62081ce6367293cb3560a2cb3f9df1e",
+    "blob_sha": "4ce7e9f05d82b0c3d13182a427a35a716a2156dd",
     "ecosystem": "maven",
-    "bytes": 6694,
+    "bytes": 6612,
     "names": [
      "com.mysql:mysql-connector-j",
      "org.junit.jupiter:junit-jupiter-api",
@@ -104,16 +115,26 @@
     ]
    },
    {
+    "path": "client_compatibility/node/package.json",
+    "kind": "dep",
+    "blob_sha": "752f4a4cca29f1652b02c5c9a145b198623e3def",
+    "ecosystem": "npm",
+    "bytes": 223,
+    "names": [
+     "mysql2"
+    ]
+   },
+   {
     "path": ".github/workflows/go.yml",
     "kind": "ci",
-    "blob_sha": "1e3c4a34abec6636a49fc9841f6c55a1a30d2490",
-    "bytes": 721
+    "blob_sha": "0f050db0729e29a175639355e33d4ed80a5e1371",
+    "bytes": 1087
    },
    {
     "path": ".github/workflows/p0-evidence.yml",
     "kind": "ci",
-    "blob_sha": "561e8cd8ee5154288bcd17ee00a04519d55e54e1",
-    "bytes": 3106
+    "blob_sha": "794ce84dc797af7abfc7efc6bfe69fde9f0108e0",
+    "bytes": 4429
    }
   ],
   "clues": {
@@ -123,18 +144,14 @@
    ],
    "docs_matrix": [
     "docs/DATABASE_AND_TABLE_MANAGER_ANALYSIS.md",
+    "docs/compatibility/mysql84_command_support.md",
+    "docs/compatibility/mysql84_compatibility_matrix.md",
     "docs/development/DATAGRIP_METADATA_COMPATIBILITY_PLAN_20260725.md",
-    "docs/implementation/CREATE_DATABASE.md",
-    "docs/superpowers/plans/2026-07-16-jdbc-mysql-compatibility-closure.md",
-    "docs/superpowers/plans/2026-07-25-datagrip-metadata-compatibility.md"
+    "docs/fix-plan/JDBC_COMPATIBILITY_FIX_PLAN.md"
    ],
    "paths": [
     "cmd/test_jdbc_complete/data/mysql/plugin.ibd",
-    "server/auth/data/mysql/plugin.ibd",
     "server/net/data/mysql/plugin.ibd",
-    "server/innodb/manager/data/mysql/plugin.ibd",
-    "server/innodb/engine/testdata/innodb/mysql/plugin.ibd",
-    "server/innodb/manager/testdata/storage_opt/mysql/plugin.ibd",
     "server/innodb/engine/index_transaction_adapter.go",
     "server/innodb/engine/index_transaction_adapter_test.go",
     "server/innodb/engine/recovery_adapters.go",
@@ -143,17 +160,16 @@
     "server/innodb/manager/buffer_pool_adapter.go",
     "server/innodb/manager/enhanced_btree_adapter.go",
     "server/innodb/manager/record_row_adapter_test.go",
+    "server/innodb/manager/storage_page_manager_adapter.go",
+    "server/innodb/manager/storage_page_manager_adapter_test.go",
     "server/innodb/manager/storage_provider_space_adapter.go",
+    "server/innodb/manager/storage_provider_space_adapter_test.go",
     "cmd/test_jdbc_complete/data/information_schema/plugins.ibd",
-    "server/auth/data/information_schema/plugins.ibd",
     "server/net/data/information_schema/plugins.ibd",
-    "server/innodb/manager/data/information_schema/plugins.ibd",
     "jdbc_client/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst",
     "jdbc_client/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst",
     "jdbc_client/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst",
-    "jdbc_client/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst",
-    "server/innodb/engine/testdata/innodb/information_schema/plugins.ibd",
-    "server/innodb/manager/testdata/storage_opt/information_schema/plugins.ibd"
+    "jdbc_client/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst"
    ]
   },
   "fail_count": 0
@@ -1752,15 +1768,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:05:09Z",
+  "collected_at": "2026-11-29T01:28:34Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-27",
   "stars": 125,
   "tree": {
-   "sha": "146aa518ed2509b7d73e244481373eb202921062",
-   "etag": "W/\"fded7c37efd43d42a6fbeceb5487b510462234c0ec8beabc00280f517b4f23ff\"",
+   "sha": "ffb185fd0498ebf9abda14d24c8c68e14e117a2c",
+   "etag": "W/\"67e2fe68a407d7ff322e6b966a4e9a832c94e6cfeb4f450ea1a06f6f7489b971\"",
    "truncated": false,
-   "path_count": 2482,
+   "path_count": 2485,
    "matched": [
     "Cargo.toml",
     "pyproject.toml",
@@ -2821,6 +2837,7 @@
     "docs/docs/plugins/radix/radix_settings.md",
     "docs/docs/plugins/radix/supported_commands.md",
     "docs/docs/plugins/radix/usage.md",
+    "docs/docs/plugins/radix/vector_sets.md",
     "docs/docs/plugins/s3r/index.md",
     "docs/docs/reference/sql/alter_plugin.md",
     "docs/docs/reference/sql/create_plugin.md",
@@ -4824,13 +4841,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:42:07Z",
+  "collected_at": "2026-11-29T01:03:16Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
-  "stars": 4162,
+  "pushed_at": "2026-11-27",
+  "stars": 4169,
   "tree": {
    "sha": "b2198aa65138585f8bb160658e38249c94115aad",
-   "etag": "W/\"e9b6a6676b5bf65098a8d8e54c71a72ec5ff0c703aff15b8672ae7a36fe8e4cb\"",
+   "etag": "W/\"237bceb0dc3ec5379982f28fd65073ea3113e2ce5ecfaec720f6b88c6f4fd641\"",
    "truncated": false,
    "path_count": 434,
    "matched": [
@@ -10144,15 +10161,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:11:58Z",
+  "collected_at": "2026-11-29T01:36:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 55,
   "tree": {
-   "sha": "81ae580e3dc613c0565703c94784f489685a1cd8",
-   "etag": "W/\"dd77269064e90327d3f318e5257c9535cef05fcdf4de60502d71a0f8c2719906\"",
+   "sha": "aca9a899e6eb44509e67a6cd68e345440f51dab6",
+   "etag": "W/\"e6ce685ca48aadda739e0fca00e3159bf9ec25ca0ec52bfe69eb07512b7e72ce\"",
    "truncated": false,
-   "path_count": 248,
+   "path_count": 253,
    "matched": [
     "go.mod",
     "docs/requirements.txt",
@@ -10246,14 +10263,14 @@
    {
     "path": ".github/workflows/publish-apt-repo.yml",
     "kind": "ci",
-    "blob_sha": "603866e067926f5ca5f627ff156fc4364846a100",
-    "bytes": 4969
+    "blob_sha": "316d16e490340c313a53a93df71d05ab395b37f2",
+    "bytes": 421
    },
    {
     "path": ".github/workflows/release-deb.yml",
     "kind": "ci",
-    "blob_sha": "d5ee225ca816d621f7a8c358418240567140b2d8",
-    "bytes": 7488,
+    "blob_sha": "c3d4e5d6c15b182c19920499fc36859f18c9d284",
+    "bytes": 8569,
     "images": [
      "ubuntu:24.04"
     ]
@@ -10261,11 +10278,12 @@
    {
     "path": ".github/workflows/release-rpm.yml",
     "kind": "ci",
-    "blob_sha": "aaa9a548f625139a06c576d6d25af02ec7244bbb",
-    "bytes": 15313,
+    "blob_sha": "2d1441330b00479c40a1a3379ab4b98e9f9c83ab",
+    "bytes": 12439,
     "images": [
      "rockylinux:9",
-     "fedora:41"
+     "fedora:44",
+     "${{"
     ]
    }
   ],
@@ -10662,15 +10680,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:13:18Z",
+  "collected_at": "2026-11-29T01:38:18Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-27",
   "stars": 49,
   "tree": {
-   "sha": "71d7b0b271b52a4704792e4678cff5d70ada52f1",
-   "etag": "W/\"c5b738309dbcd55871d5bd94565886c66efbae9cc31932a003f5427ada90e463\"",
+   "sha": "20167b21bc83e44720162d270aa5efc3b8b363db",
+   "etag": "W/\"0816386acedb2666c6e3c94382d3fec9afc14c3a1c8032c445f5640f8d23cb18\"",
    "truncated": false,
-   "path_count": 630,
+   "path_count": 794,
    "matched": [
     "requirements.txt",
     "web/package.json",
@@ -10712,7 +10730,7 @@
    {
     "path": "web/package.json",
     "kind": "dep",
-    "blob_sha": "46fbaba88055fb110b1b9aed259b7eb5d728b91d",
+    "blob_sha": "71fd9b372eabab9e9af247de88417b888cdd648d",
     "ecosystem": "npm",
     "bytes": 2186,
     "names": [
@@ -10799,13 +10817,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:14:16Z",
+  "collected_at": "2026-11-29T01:39:20Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 44,
   "tree": {
    "sha": "6ae0e1b6026234fb7320e78544fbdb097bc557e6",
-   "etag": "W/\"6e2726bb69a8feb28ecdd41f4497699dcd46dadeb4077e5f058409de60c4ced8\"",
+   "etag": "W/\"8b95cb438bafe4516feaab6ab37790dc73bc40a112c3b4c2da36aea95fbd8dfa\"",
    "truncated": false,
    "path_count": 3979,
    "matched": [
@@ -12602,13 +12620,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-23T01:05:53Z",
+  "collected_at": "2026-11-29T01:48:34Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-22",
+  "pushed_at": "2026-11-28",
   "stars": 24,
   "tree": {
-   "sha": "1390ca7d12978798089164559b1beba8d03c4a5d",
-   "etag": "W/\"f630657376886f179cd3938f638aeabe1c9fa97be3faa9e4ce522c4b30ceb0be\"",
+   "sha": "e04132978e814c63e236419a2dd20f63bb30a891",
+   "etag": "W/\"640a021aefb18588ca9a330ad50d3cec96caa677b3abce216bfb005b75a03658\"",
    "truncated": false,
    "path_count": 314,
    "matched": [
@@ -12621,7 +12639,7 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "7be6ab1ea5964ac33faa2572d0159a36243f0186",
+    "blob_sha": "ab8494799f7213b8b6c6bc9d7fdf9f710bcbeabb",
     "ecosystem": "go",
     "bytes": 2387,
     "names": [
@@ -14207,13 +14225,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:25:05Z",
+  "collected_at": "2026-11-29T01:52:50Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 17,
   "tree": {
    "sha": "24b0aa7617b0b9438f795e2265e9cf5e6c6576d3",
-   "etag": "W/\"4f0f223802b6f4937edd5e7b22aea85b78bb4a7eda3e7ecb12a29911164a0911\"",
+   "etag": "W/\"06d7c77a9606d820d653ede5cf4d1bb1bc4589703bd87411d87840650f895d4d\"",
    "truncated": false,
    "path_count": 127,
    "matched": [
@@ -14740,13 +14758,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:25:59Z",
+  "collected_at": "2026-11-29T01:54:04Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 16,
   "tree": {
    "sha": "92886b82cb4b6562802f5a00d2f19de27a2da51e",
-   "etag": "W/\"103db715d77949e02bc14ee9ff0e1116bcf7ceac1e876222ec5caafbe34f4b4b\"",
+   "etag": "W/\"00fa17298b4e990caa80b3d81cab198938576ca13880307e27ffd3c64dd707f7\"",
    "truncated": false,
    "path_count": 24,
    "matched": [
@@ -16615,15 +16633,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:28:22Z",
+  "collected_at": "2026-11-29T01:57:20Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-27",
   "stars": 14,
   "tree": {
-   "sha": "1b8f4ecadea9a522e2c0527547026e07b6190610",
-   "etag": "W/\"b62cd0b27b37de866766733a136dc06e59c64651bdbaa97f9344ecd07a4ed619\"",
+   "sha": "4383b260f349489e648f9e77ff36997196162ec3",
+   "etag": "W/\"2562fbbe2f0de8d16383943db9510d04573c55ff2b53d53496730ebf568710f6\"",
    "truncated": false,
-   "path_count": 1588,
+   "path_count": 1590,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -17721,13 +17739,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:45:09Z",
+  "collected_at": "2026-11-29T01:07:00Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-11-28",
   "stars": 2346,
   "tree": {
-   "sha": "5b2e4d85ee7c1125a7e4d98a088a9966a3408e47",
-   "etag": "W/\"e4e1ccb70d5ef6b62799e92a048237652427fc45aeaa62484c79523fe24e0b26\"",
+   "sha": "862aa0702dac7910eecc6ff96c3d6ab3cec6e08a",
+   "etag": "W/\"7a66dcbbe032c6aa9eaafdfd189cb135adf9706c3a76c7c004207cb9778456ee\"",
    "truncated": false,
    "path_count": 30,
    "matched": [
@@ -17759,14 +17777,14 @@
    {
     "path": ".github/workflows/codeql-analysis.yml",
     "kind": "ci",
-    "blob_sha": "2619e5cc1aebca88e917e37e08c785601c23b209",
-    "bytes": 2234
+    "blob_sha": "cc05c99ff1d7f7ac40b57effb6cf9676c4c0a3eb",
+    "bytes": 1847
    },
    {
     "path": ".github/workflows/go.yml",
     "kind": "ci",
-    "blob_sha": "82337380badb82182a136254990672f8d9b92b6e",
-    "bytes": 1771
+    "blob_sha": "0800fd1086a0a17984c40f480462a538972f5d61",
+    "bytes": 2874
    },
    {
     "path": ".github/workflows/golangci-lint.yml",
