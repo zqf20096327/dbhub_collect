@@ -3518,5 +3518,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "356e2b5ba31b": {
+  "identity": {
+   "one_liner": "本地优先的加密文件数据库，以单个加密 .rizz 文件存储 JSON 文档。",
+   "review": "Rizzbase 是一个本地优先的加密存储库，每个 Project 为一个 AES-256-GCM 加密的 .rizz 文件（V2 为分页目录预览），数据保留在本机，无托管服务与账号。核心为 Go 引擎与 CLI，提供 Node.js/TypeScript、Python、Go SDK 和 Wails 桌面应用 Studio。查询为全量扫描，无持久索引，事务支持有限；JSON 备份为明文且限 64 MiB，且无口令找回机制。",
+   "highlights": [
+    "Project 以 AES-256-GCM（PBKDF2 60 万次迭代）加密存储，支持 V1 单文件与 V2 分页目录两种格式及迁移",
+    "提供 Node.js 20+、Python 3.10+、Go SDK 与 CLI，SDK 需单独安装引擎并通过版本与格式兼容性检查",
+    "支持带过滤、排序、limit 的类型化查询 API，以及有界的原子 Lobby/Yap 批量操作和 JSON 导出/导入"
+   ],
+   "use_cases": [
+    "需要数据保留在本机、以加密文件形式离线保存 JSON 文档的应用",
+    "希望自行备份加密 .rizz 文件或导出明文 JSON 快照的场景",
+    "通过桌面端 Studio 创建、打开 Project 并浏览、编辑 Lobbies 和 Yaps"
+   ]
+  },
+  "sha": "356e2b5ba31b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9966a629ab21": {
+  "identity": {
+   "one_liner": "Rust 编写的 GPU 渲染桌面数据库客户端，含 CLI 与默认只读的 MCP 服务",
+   "review": "Dbento 是一个用 Rust 编写、基于 GPUI GPU 渲染的桌面数据库客户端，同时提供 CLI 和 MCP 服务器。它通过各数据库自身语言连接 Postgres、SQLite、MySQL、SQL Server、DuckDB、MongoDB、SurrealDB、Redis、DynamoDB，并只读浏览 S3。工作区以 dbento.toml 和纯文本查询文件组织；只读由数据库层强制执行，MCP 写操作须经桌面应用逐条审批。部分引擎的只读存在 README 列出的例外。",
+   "highlights": [
+    "支持 9 类数据库与 S3 兼容对象存储的浏览与查询，服务器连接可经 SSH 隧道",
+    "结果流式载入虚拟化网格，可复制为 TSV/CSV/JSON/Markdown/INSERT 并导出 CSV/TSV/JSON",
+    "MCP 服务默认只读，execute 工具的写入需在桌面应用中逐条人工批准，连接变更后旧审批失效"
+   ],
+   "use_cases": [
+    "在同一界面管理多种 SQL 与 NoSQL 数据库并浏览 S3 对象",
+    "将保存查询与连接配置放入 git 供团队审查",
+    "让 AI 客户端经 MCP 查询数据库，写入操作由人工审批"
+   ]
+  },
+  "sha": "9966a629ab21",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

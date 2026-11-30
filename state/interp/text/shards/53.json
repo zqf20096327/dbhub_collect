@@ -3622,5 +3622,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "833d400a5d8b": {
+  "identity": {
+   "one_liner": "以 jemalloc 为后端的 Rust 全局内存分配器 crate",
+   "review": "该项目是 jemallocator 的后继版本，链接 jemalloc 并提供实现 GlobalAlloc trait 的 Jemalloc 类型，可声明为 #[global_allocator]，使程序中 Rust 代码的内存分配走 jemalloc。配套 tikv-jemalloc-sys 提供原始 C 绑定，tikv-jemalloc-ctl 封装 mallctl 控制与内省 API。仅支持非 MSVC 环境，Tier 1 目标在 stable/beta/nightly 测试，其余目标仅在 nightly 测试。",
+   "highlights": [
+    "提供实现 GlobalAlloc trait 的 Jemalloc 单元类型，可通过 #[global_allocator] 设为全局分配器",
+    "开启动态 trait ",
+    "tikv-jemalloc-ctl 提供 jemalloc mallctl* 控制与内省 API 的高层封装"
+   ],
+   "use_cases": [
+    "为 Rust 程序更换默认内存分配器为 jemalloc",
+    "需要通过 mallctl API 查询或调整分配器运行参数的程序",
+    "非 MSVC 目标（如 x86_64/aarch64 Linux、macOS）上构建的 Rust 项目"
+   ]
+  },
+  "sha": "833d400a5d8b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5573e43cbdc8": {
+  "identity": {
+   "one_liner": "自托管、兼容 Sentry 的错误追踪器，单容器 + SQLite + MCP 优先",
+   "review": "OpenFault 是一个自托管的错误追踪服务，接收 Sentry SDK 的上报数据（含 issues、releases、breadcrumbs），并内置 MCP server 供 Claude Code、Cursor 等编码代理读取和分诊问题。单容器运行，内部使用 SQLite，通过 Docker 部署，仅需替换现有 Sentry SDK 中的 DSN。项目处于早期开发阶段，官方注明尚不可用于生产环境。",
+   "highlights": [
+    "兼容 Sentry SDK 上报，更换 DSN 即可接入，支持 issues、releases 与 breadcrumbs",
+    "内置 MCP server，编码代理可通过与 UI 相同的处理器读取和分诊问题",
+    "支持 dSYM 上传进行 iOS 崩溃符号化，并提供 iOS 应用用于移动端分诊"
+   ],
+   "use_cases": [
+    "希望在自有服务器上保存错误数据、替代外部托管的团队",
+    "让编码代理（Claude Code、Cursor）通过 MCP 直接读取和分诊错误议题",
+    "需要 iOS 崩溃符号化与移动端推送分诊的 iOS 开发团队"
+   ]
+  },
+  "sha": "5573e43cbdc8",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bd7d8aa1542": {
+  "identity": {
+   "one_liner": "笔记应用：用 #主题 语法归档笔记，支持 PWA 离线与 Markdown 编辑",
+   "review": "Styra 是一款记笔记的 Web 应用：以 `#主题/页面/小节` 三层目标行归档内容，未归类进入收件箱；笔记以页面形式呈现并含目录。技术栈为 React 19 + TypeScript 前端，Node.js/Fastify 5 + SQLite 后端，登录依赖外部 Wupo 实例。界面为英文，采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "通过 `#thema/seite/abschnitt` 目标行（最多三层）将笔记写入对应主题，自动保存、可撤销删除",
+    "支持 Markdown 快捷输入、格式工具栏、任务列表、`!!Text!!` 重点标记及文本中日期识别",
+    "可安装为 PWA，草稿保留在设备本地，离线记录的笔记登录后同步"
+   ],
+   "use_cases": [
+    "按主题分层归档个人笔记并快速检索（全库搜索含收件箱）",
+    "移动端离线记录，登录后自动同步",
+    "在录入时粘贴 Markdown 并即时格式化为编辑器文档"
+   ]
+  },
+  "sha": "6bd7d8aa1542",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

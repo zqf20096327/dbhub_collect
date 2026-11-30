@@ -3129,5 +3129,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1f15aee1b520": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 逻辑复制的浏览器端同步引擎，将表数据复制到页面内本地查询。",
+   "review": "Calque 通过 PostgreSQL 逻辑复制把选定的表整表或按租户收窄后复制到浏览器，由页面内 worker 引擎执行过滤、排序、联接和计数，并通过流式日志跟随提交保持实时。面向以单一数据集为工作中心的内部工具、运维与支持控制台等应用。当前为 alpha，仅支持 PostgreSQL 17/18，工作集约 10 万行，仅 Chrome 完成基准测试，且不支持离线使用、分页和部分查询结果同步。",
+   "highlights": [
+    "通过 Rust 服务端读取 PostgreSQL 逻辑复制，生成带摘要校验的压缩列式快照，并流式跟随后续提交",
+    "查询在页面 worker 内以 8 ms 时间片运行，提供 useLiveQuery、useSuspenseLiveQuery、usePendingWrite 等 React 接口，查询以 TypeScript 编写且类型由表结构生成",
+    "集合整表加载或拒绝（CAPACITY_EXCEEDED），写入先本地显示待确认、重试不重复应用；服务端按用户和租户签署短期授权，可撤销或收窄已打开页面的访问；浏览器保留加密副本用于二次访问"
+   ],
+   "use_cases": [
+    "需要频繁过滤、排序并对全部行做计数、且数据集可整体放入页面的内部工具与运营/支持控制台",
+    "基于 PostgreSQL 17/18、要求页面数据来自同一事务且随提交实时更新的规划与报表应用",
+    "需要按租户控制可见性、页面内完成增删改并等待 PostgreSQL 确认的 Vite/React 19 应用"
+   ]
+  },
+  "sha": "1f15aee1b520",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

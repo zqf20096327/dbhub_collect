@@ -3967,5 +3967,96 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ed3e6eb243b8": {
+  "identity": {
+   "one_liner": "自托管的邀请制3D打印请求管理板，支持模型上传与打印流程跟踪",
+   "review": "这是一个面向小型办公室（约5人一台打印机）的自托管应用：他人上传.stl/.3mf模型提出请求，打印机所有者通过看板管理 Requested→Accepted→Printing→Delivery 流程。技术栈为 Next.js、Prisma、PostgreSQL，以 Docker Compose 部署，仅支持 linux/amd64，生产环境强制要求 HTTPS，单个上传文件上限 250MB。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持密码及 OpenID Connect（Authentik、Keycloak 等）登录，注册仅限受邀用户",
+    "提供浏览器端 3D 网格预览、打印状态看板、票据评论、优先级与历史记录重打",
+    "暴露 OpenAPI 3.1 JSON API 与 Swagger 控制台，可对接 PrusaSlicer 等切片器"
+   ],
+   "use_cases": [
+    "小型办公室内部管理共享打印机的请求队列",
+    "Homelab 环境中为家人或朋友提供邀请制的打印服务入口",
+    "跟踪打印任务状态、材料目录与历史记录，替代走廊口头传话"
+   ]
+  },
+  "sha": "ed3e6eb243b8",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d8a217a3a33": {
+  "identity": {
+   "one_liner": "风暴英雄数据网站 Heroes Profile 的公开源码仓库",
+   "review": "",
+   "highlights": [
+    "基于 Laravel、Vue3、Tailwind 与 Vite 构建，使用 MySQL 8.4 数据库，提供 Docker 与手动两种本地安装方式",
+    "提供 hp:test 分级测试套件（full/user/backend/unit/schema/old），测试运行于独立 MySQL 容器并使用快照比对",
+    "公共 API 端点支持 fixture 机制，未激活账户返回 canned 响应，并通过 api:check-fixtures 与 api:capture-samples 命令管理"
+   ],
+   "use_cases": [
+    "在本地部署并运行 Heroes Profile 网站副本",
+    "为该站点开发新功能或维护公共 API 端点",
+    "研究 Laravel/Vue3 项目中测试快照与 API fixture 的组织方式"
+   ],
+   "softened": [
+    "review:『#1』置空"
+   ]
+  },
+  "sha": "6d8a217a3a33",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfdcdbe61d74": {
+  "identity": {
+   "one_liner": "Antigravity 本地遥测与配额监控工具，只读 SQLite 分析计费",
+   "review": "AgyMate 是一个用纯 Go 编写的单二进制工具，为 Antigravity 用户提供本地遥测面板、5小时/每周配额监控、按项目聚合的只读 SQLite 计费分析，以及隔离的多配置文件管理。它通过 Web 控制台、CLI 和原生 MCP App 呈现数据，仅访问 127.0.0.1 本地回环接口，不修改官方客户端。支持 macOS、Linux 和 Windows（Beta），可通过脚本、Homebrew 或源码安装。",
+   "highlights": [
+    "以只读模式（mode=ro&query_only=1）读取本地 SQLite 数据库，分析每轮上下文增长、缓存未命中浪费和按项目聚合的 API 等价成本（USD/CNY）",
+    "轮询本地 Language Server Connect-RPC 守护进程获取配额与消耗率，并通过 Telegram 和 Webhook（Slack、Discord、飞书、钉钉等）发送低配额与恢复提醒",
+    "支持导出 Markdown 会话摘要或交接提示词、生成 SVG/PNG 用量回顾卡片、提供多配置文件隔离管理及内置中文本地化"
+   ],
+   "use_cases": [
+    "监控 Antigravity 订阅的 5 小时/每周配额消耗并获得低配额提醒",
+    "按项目工作区核算等效 API 成本与订阅 ROI，自定义模型单价",
+    "导出会话内容或生成结构化交接提示词，在新会话或另一账号中继续工作"
+   ]
+  },
+  "sha": "bfdcdbe61d74",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f54117c3fbf1": {
+  "identity": {
+   "one_liner": "基于 Flask+SQLite 的通用答题应用模板，Docker 部署并配置 Cloudflare SSL。",
+   "review": "一个通用答题/测验应用模板，面向想快速搭建自托管刷题站点、并持有自有域名与 Cloudflare 账号的用户。题目写入 questions.json 后由脚本重建 SQLite 数据库；技术栈为 Flask+Gunicorn、nginx 反向代理、Docker Compose 编排，SSL 依赖 Cloudflare Origin Certificate 与其代理，进度和书签存储在浏览器 localStorage，无用户登录机制。",
+   "highlights": [
+    "支持按分类筛选题目、普通答题、仅书签与错题回顾三种模式",
+    "答题进度与书签通过浏览器 localStorage 保存，无需登录",
+    "提供 setup.sh 交互式配置站点标题与域名，修改 questions.json 后重启即自动重建数据库"
+   ],
+   "use_cases": [
+    "为特定考试或学习主题搭建自托管刷题网站",
+    "需要 HTTPS 域名访问的问答练习站点部署",
+    "以 MIT 许可将答题功能集成到商业项目中"
+   ]
+  },
+  "sha": "f54117c3fbf1",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

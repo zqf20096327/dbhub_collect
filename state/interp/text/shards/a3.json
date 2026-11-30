@@ -3178,5 +3178,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "93923a3a5163": {
+  "identity": {
+   "one_liner": "位于编码代理与 Git 之间的 Go 静态二进制，提供零 token 的 AST 门禁与分支防护",
+   "review": "Nomos 是一个约 20 MB 的静态 Go 二进制（Apache 2.0），安装在编码代理与 Git 之间，不消耗 LLM token。它通过 nomos init 启用 Branch Guard、42 个多语言 AST 门禁与基线棘轮机制，拦截跳过的测试、空桩函数和泄漏的密钥，并将修复配方反馈给代理。支持 Claude Code、Cursor 等代理，通过 curl 安装脚本或 GitHub Action 部署。",
+   "highlights": [
+    "运行 42 个覆盖 Go、TypeScript、Python、Rust、Java 等 11 种语言的 AST 门禁，单文件检查约 24ms，全量 diff 验证约 460ms",
+    "提供 nomos xray 只读扫描，生成 0-100 的 AI Hangover Score 与热点报告，支持浏览器端零安装扫描",
+    "包含 pre-tool 安全拦截（阻止读取 ~/.ssh 等敏感路径、阻断 SSRF）与仅经验证通过的 SQLite 经验记忆（mneme.db）"
+   ],
+   "use_cases": [
+    "在 feat/* 分支上使用编码代理开发时，自动拦截跳过测试、空桩、超长函数等提交",
+    "接入 CI，通过 SARIF 输出与 GitHub Action 对 PR 做差异变异验证",
+    "多代理并行场景下，启用隔离 git worktree 与导出符号冲突检测"
+   ]
+  },
+  "sha": "93923a3a5163",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

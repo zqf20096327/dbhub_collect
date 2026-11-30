@@ -3474,5 +3474,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5e1c5b4af57b": {
+  "identity": {
+   "one_liner": "PHP 单文件嵌入式文档数据库，无需服务器，基于文件存储",
+   "review": "noneDB 是一个面向 PHP 的嵌入式文档数据库，整个引擎为单个 noneDB.php 文件，要求 PHP 8.1+、64 位和本地文件系统。它将记录存入目录文件，提供 MongoDB 风格的查询操作符与字段路径、跨进程锁、事务、TTL 与唯一值规则、磁盘索引与自动分片。文档注明不加密数据、不支持网络文件系统，配置需在 web 根目录外放置 .nonedb 密钥文件。适合 PHP 项目内嵌使用的场景。",
+   "highlights": [
+    "提供 insert/find/update/delete 及 $eq、$in、$regex、$or 等 MongoDB 风格操作符和点号嵌套字段路径查询",
+    "提供 transaction() 与 bulkWrite()，写入在进程被杀死后可回滚或补齐，配合跨进程 flock 锁",
+    "支持字段索引、R-tree 空间索引（GeoJSON）、自动分片、在线备份恢复、完整性检查与 1.4–3.x 迁移工具"
+   ],
+   "use_cases": [
+    "无独立数据库服务器的 PHP 应用内嵌数据存储",
+    "需要事务、唯一约束、TTL 等写入规则的单机 PHP 项目",
+    "含 GeoJSON 位置数据并需空间查询的场景"
+   ]
+  },
+  "sha": "5e1c5b4af57b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "157009e43b28": {
+  "identity": {
+   "one_liner": "将原始 JSON 即时转为带认证与 ACL 的 REST 后端的单二进制引擎",
+   "review": "ElysianDB 是用 Rust 编写的自包含后端引擎，读取 JSON 即自动生成含 CRUD、分页、过滤的 REST API，底层使用自研存储引擎 Ariane。内置 token/basic/用户认证、API 层 ACL、JavaScript hooks，并提供 TCP 协议与 KV 端点。适合原型开发与内部工具；README 明确说明它不支持复杂跨实体 join，非关系型数据库替代品。",
+   "highlights": [
+    "自动从 JSON 生成 REST API，支持分页、排序、过滤、投影和嵌套关联",
+    "内置认证（token/basic/用户）与 API 层 ACL，支持 JavaScript hooks 与事务",
+    "单二进制或 Docker 镜像分发，含 Admin UI、/health 检查、Prometheus /metrics 端点"
+   ],
+   "use_cases": [
+    "快速原型与 MVP 开发，避免手写 CRUD 端点",
+    "内部工具与管理后台",
+    "读多写少、访问模式可预测的简单 API 服务"
+   ]
+  },
+  "sha": "157009e43b28",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88583ad45808": {
+  "identity": {
+   "one_liner": "基于 Rust 与 PostgreSQL 18 的开源 ERP 框架，addon 结构与 Odoo 兼容",
+   "review": "ERPForAll 是用 Rust 编写、运行在 PostgreSQL 18 上的开源 ERP 框架，采用 MIT/Apache-2.0 双许可，支持自托管。它沿用 Odoo 式的模块化结构（_inherit、XPath 视图扩展、访问规则等），核心保持精简，会计、库存、销售、采购、HR 等以独立 addon 形式提供，可用原生 Rust crate、纯数据目录或沙箱 WebAssembly 模块编写。项目处于活跃开发阶段，未复制 Odoo 源码，为 clean-room 实现。",
+   "highlights": [
+    "类型化 ORM：精确 Decimal 数量与金额运算、domain 编译为 SQL、行/字段级访问策略在每条查询内执行",
+    "动态报表引擎：交互式树形表格，支持逐级展开、多期间对比、源单据钻取与 PDF/XLSX 服务端导出",
+    "业务模块覆盖会计（多币种支付、银行对账、固定资产）、库存（条码、质检、批次/序列号）与 CRM/销售全流程"
+   ],
+   "use_cases": [
+    "希望用 Rust、TOML/XML 或 WebAssembly 编写业务 addon 的开发团队",
+    "需要自托管 ERP 并运行采购付款、销售收款等完整业务周期的企业",
+    "熟悉 Odoo addon 结构、需在不 fork 核心的前提下定制 ERP 的团队"
+   ]
+  },
+  "sha": "88583ad45808",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

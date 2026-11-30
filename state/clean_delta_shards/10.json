@@ -30614,5 +30614,804 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "6d8a217a3a33+2": {
+  "fn": "Heroes-Profile/heroesprofile",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "equal",
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    "replace",
+    1,
+    3,
+    1,
+    2,
+    [
+     "Master Heroes Profile(master branch)"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    2,
+    5
+   ],
+   [
+    "replace",
+    6,
+    7,
+    5,
+    6,
+    [
+     "- `git clone --recursive https://github.com/Heroes-Profile/heroesprofile.git`"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    14,
+    6,
+    13
+   ],
+   [
+    "replace",
+    14,
+    15,
+    13,
+    14,
+    [
+     "Local Docker Installation Instructions"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    24,
+    14,
+    23
+   ],
+   [
+    "replace",
+    24,
+    25,
+    23,
+    24,
+    [
+     "Optional - A visual tool for looking at the database and data is suggested. We use DBeaver (MySQL Workbench does not work well with MySQL 8.4)."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    32,
+    24,
+    31
+   ],
+   [
+    "replace",
+    32,
+    37,
+    31,
+    36,
+    [
+     "- From the command line, navigate to the heroesprofile repository.",
+     "- Configure `.env` file using `.env.example`",
+     "- Run `npm install`",
+     "- Run `composer install`",
+     "- Run `php artisan key:generate` make sure the APP_KEY has this value in the .env file"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    40,
+    36,
+    39
+   ],
+   [
+    "replace",
+    40,
+    41,
+    39,
+    40,
+    [
+     "- Create the following schemas in your MySql database: `heroesprofile`, `heroesprofile_globals`, `heroesprofile_cache`, `heroesprofile_logs`, `heroesprofile_ngs`, `heroesprofile_ccl`, `heroesprofile_mcl`, `heroesprofile_hi`, `heroesprofile_hi_nc`"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    40,
+    41
+   ],
+   [
+    "replace",
+    42,
+    43,
+    41,
+    42,
+    [
+     "- Base site table migrations and seeders have been provided. Run `php artisan migrate` to run migrations and `php artisan db:seed`. It seems the seeders stop early sometimes, or error out on memory issues. If that occurs, just comment out the seeders that have already ran in `database\\seeders\\DatabaseSeeder.php` and then run `php artisan db:seed` again. You can also attempt to increase memory usage/and or execution timeout. E.g `php -d memory_limit=2G -d max_execution_time=0 artisan db:seed `"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    42,
+    43
+   ],
+   [
+    "replace",
+    44,
+    45,
+    43,
+    44,
+    [
+     "NOTE: The data provided in the seeders is not complete. A lot of player data maps to battletag ZEMILL#1940 and global data based on patch `2.55.4.91418`"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    44,
+    47
+   ],
+   [
+    "replace",
+    48,
+    54,
+    47,
+    52,
+    [
+     "- From the command line, navigate to the heroesprofile repository.",
+     "- Run `php artisan serve` - spins up the webserver",
+     "- The path to paste into the browser will show up in the command line.",
+     "- From a second command line, navigate to the heroesprofile repository.",
+     "- Run `npm run dev` - - watches for any changes and automatically recompiles"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    70,
+    52,
+    68
+   ],
+   [
+    "replace",
+    70,
+    71,
+    68,
+    69,
+    [
+     "|Suite|What it covers|"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    69,
+    70
+   ],
+   [
+    "replace",
+    72,
+    78,
+    70,
+    76,
+    [
+     "|`full`|All of the suites below. Run this before and after a framework or dependency upgrade.|",
+     "|`user`|Every page, the site's data endpoints (`api/v1/*`), every public API endpoint, the esports pages, the public Analytics sample and the signed-in pages. Each response is compared to a recorded snapshot in `tests/Feature/Characterization/snapshots`.|",
+     "|`backend`|The machinery behind those pages, with outside services faked at their edges and our own code running for real: the global stats pipeline through Cloud Tasks; Player Analytics with BigQuery faked; the API portal, billing (Cashier on a faked Stripe API, signed webhooks) and the admin console; the site's own writes, including help chat with Claude faked; replay uploads and NGS ingest, the parser answering with its own output for real replays; the Twitch extension on a faked Helix API; the middleware rules (privacy, bans, origins, rate limits, portal gates, API keys, quotas, poison markers); and the artisan commands, each writing to a temp directory.|",
+     "|`unit`|Support classes and input validation rules.|",
+     "|`schema`|Every Eloquent model's table exists, on its own connection.|",
+     "|`old`|The `user` suite's requests, checked against what the old design (`resources/old`, \"Classic\" to users) reads: the same status and view, and every view variable and JSON key in `tests/Feature/Characterization/old-design-baseline` still there. New keys are fine. Not part of `full`.|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    81,
+    76,
+    79
+   ],
+   [
+    "replace",
+    81,
+    84,
+    79,
+    82,
+    [
+     "- `--filter=...` runs only the tests whose name matches (`php artisan hp:test user --filter=Global`).",
+     "- `--update-snapshots` re-records every snapshot instead of comparing. Only use it when a response is *meant*",
+     " to change, and check the diff of `tests/Feature/Characterization/snapshots` before committing."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    121,
+    82,
+    119
+   ],
+   [
+    "replace",
+    121,
+    122,
+    119,
+    120,
+    [
+     "- Run `php artisan api:check-fixtures`"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    227,
+    120,
+    225
+   ],
+   [
+    "replace",
+    227,
+    231,
+    225,
+    226,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "bf2ec14ab165+2": {
+  "fn": "Yaro-lu/ruanruan",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**简体中文** | English"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "模型与 API · 部署前准备 · 具体部署流程 · AI 部署提示词 · 对话展示"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "**V1.2.0 · 2026-11-18 · 人格 V2。** 本版更新长期记忆、生活心跳和图片交付。新部署从空库开始积累自己的记录。更新记录 · 验证结果 · 数据库结构 · 部署说明"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    16,
+    11,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "下表列出 V1.2.0 角色示例和一套已使用的 API 配置。模型 ID、推理档位和 `fast` 的可用性取决于接入端点。使用 API 配置时，M1 和 M3 通过本机 Codex 运行器访问所选供应方，额度计入该 API 账号。切到 Codex 登录后端时，人物生成使用该登录账号的模型权限。角色配置示例"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    27,
+    18,
+    27,
+    [
+     "|环节|参考模型与档位|调用时机与路径|",
+     "|---|---|---|",
+     "|M0 接话判断|`gpt-5.6-luna` · `none` · `default`|需要判断是否接话时直调 Responses API。符合条件的私聊、原生 @ 或引用直接进入生成。|",
+     "|M1 人物回复|`gpt-6-luna` · `none` · `fast`|Codex app-server 接续人物会话，生成正文，按需查询记忆或素材。|",
+     "|M2 事实审稿与复审|`gpt-6-luna` · `none` · `fast`|API 后端独立请求 `/responses`。简单寒暄可本地通过，确需修稿时再复审。|",
+     "|M3 正文修稿|`gpt-6-luna` · `none` · `fast`|初审指出明确问题时，由运行器在独立会话修一轮。|",
+     "|生活心跳、记忆整理与摘要|`gpt-6-luna` · `low` · `default`|生活判定按心跳后端配置运行。整理在后台运行，`scope: character` 时可复用所选 API。普通本地心跳和词法检索无需调用语言模型。|",
+     "|界面视觉兜底、隔离修复|`gpt-6.1-sol` · `high` · `default`|两项分别配置。视觉模型只处理符合条件的界面故障，修代码使用独立 Codex CLI 任务。日常界面文字由本地 RapidOCR / ONNX Runtime 识别。|",
+     "|可选直播对话|OpenAI 配置示例使用 `gpt-6-luna`，生成可取 `low` 或 `none`|独立 `POST /v1/chat`，初始审稿关闭。开启后，OpenAI 配置默认使用 `gpt-6-sol` / `medium` 审稿。|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    27,
+    32
+   ],
+   [
+    "replace",
+    32,
+    40,
+    32,
+    40,
+    [
+     "|服务|什么时候联网|部署时准备什么|",
+     "|---|---|---|",
+     "|Codex 后端或 OpenAI 兼容模型服务|人物生成、审稿、修稿和选定的后台任务|运行用户的 Codex 登录，或供应方的 Base URL、API Key 和有权限的模型 ID。主对话 API 要支持 Responses、流式输出和工具调用。`llm.json` 选择后端，`useRoleModels: true` 启用分角色型号。|",
+     "|语义向量 API|长期记忆的后台索引和按需语义召回|可选 `/embeddings`，参考模型 `text-embedding-3-small`、1536 维。凭据和编码配置放在 `providers/openai-embeddings.json`。未启用向量时仍可用本地事实和全文检索。|",
+     "|语音转写 API|微信没有可用转写时才上传该条音频|可选 `/audio/transcriptions`。在 `providers/asr.json` 指定供应方及其实际模型；已有配置用过 `gpt-transcribe`。|",
+     "|图片生成 API|人物选中生图计划且前台交付完成后|可选 `/images/edits`、有权限的图像模型及自己的角色参考图。已有配置用过 `gpt-image-2.5-flare`。分享本地图片或视频无需生图。|",
+     "|MemeCub|选用外部表情时搜索并下载候选|可选 MemeCub Key，填入 `providers/memecub.json`。本地表情素材独立配置。|",
+     "|Open-Meteo|后台更新人物所在地天气，钓鱼功能按需查询地点和预报|当前客户端使用免 Key 的天气接口。准备人物所在城市，需要时配置经纬度。聊天读取本地天气缓存。|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    53,
+    40,
+    53
+   ],
+   [
+    "replace",
+    53,
+    61,
+    53,
+    61,
+    [
+     "|准备项|具体要求|如何核对|",
+     "|---|---|---|",
+     "|主机与权限|以 x86_64 Linux 为参考平台，需 systemd 系统服务及用户服务。准备一个固定部署用户，可使用 Docker，并有安装系统单元和项目网络规则的权限。|`uname -m`、`systemctl --user status`、`docker info`|",
+     "|运行时|Node.js ≥ 22.13.0、npm、Python ≥ 3.11、Git、Docker Engine 与 Compose 插件、兼容的 Codex CLI/app-server。服务用户需能找到这些命令。|`node -v`、`python3 --version`、`docker compose version`、`codex app-server --help`|",
+     "|网络与桌面入口|准备 SSH 或可信 HTTPS 入口、桌面登录密码。准备 `ip`、`iptables` 和 `flock`，选定一个未占用的私有 IPv4 子网。主机需能获取源码、npm 包、桌面/读库镜像，并访问选定的模型端点。|查看 `ip -4 route`、现有 Docker 网络与监听端口；把子网写入 `/etc/ruanruan/desktop-network.env` 的 `WCB_WECHAT_SUBNET`。|",
+     "|存储与资源|分别准备源码目录、仅部署用户可读写的数据目录和备份位置。桌面模板的内存上限是 1200 MiB，读库、OCR、Node、构建与系统也需要内存和磁盘。|`free -h`、`df -h`。使用宿主机的实际数值规划容量，首次构建需能拉取镜像。|",
+     "|账号与模型|准备本人有权使用的微信账号、已登录的手机和一个可核实的管理员联系人。选定上表后端和模型，准备本地登录或供应方凭据。|微信首次扫码与手机确认由本人完成。API Key 写入本机权限 `0600` 的凭据文件。|",
+     "|可选输入|需要发图时准备自己的素材目录，生图另需角色参考图。按需准备向量、ASR、MemeCub、直播客户端和相应凭据。|首次可先验收文字链路，再逐项开启所需能力。配置与部署|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    76,
+    61,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "5. **启用收发并验收。** 使用手册中的 `node desktop/activate.mjs --transport database` 完整参数启用服务。从本人账号发一条普通消息，核对界面回复、出站回执和人工接管退出后的恢复。需要直播时再构建并配置独立的 `/v1/chat` 接口。逐步命令与升级说明 · 直播协议"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    111,
+    77,
+    111
+   ],
+   [
+    "replace",
+    111,
+    112,
+    111,
+    112,
+    [
+     "当班时的闲聊"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    117,
+    112,
+    117
+   ],
+   [
+    "replace",
+    117,
+    118,
+    117,
+    118,
+    [
+     "从游西湖的提议到约定"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    123,
+    118,
+    123
+   ],
+   [
+    "replace",
+    123,
+    124,
+    123,
+    124,
+    [
+     "熟人间的玩笑"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    135,
+    124,
+    135
+   ],
+   [
+    "replace",
+    135,
+    142,
+    135,
+    142,
+    [
+     "|层|保存什么|如何使用|",
+     "|---|---|---|",
+     "|固定人格|身份、背景、表达习惯、价值取向、兴趣与边界|生成提示词；不靠每次对话随意重写|",
+     "|共享生活|心情、体力、财务、周排班、活动与计划|本地时间与规则结算；模型提出生活决策|",
+     "|按人关系|长期好感、亲近、冲突余波、互动姿态|依据该人的真实互动变化，不等同全局心情|",
+     "|对话事实|事实/计划/转述/不确定信息、来源、有效时间|按身份与私聊/群聊范围读写和召回|",
+     "|交付状态|候选、审查、队列、租约、已确认外发记录|决定“是否真的说了/发了”，与模型意图分开|"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    153,
+    142,
+    153
+   ],
+   [
+    "replace",
+    153,
+    193,
+    153,
+    154,
+    [
+     "…（40 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    197,
+    154,
+    158
+   ],
+   [
+    "replace",
+    197,
+    207,
+    158,
+    168,
+    [
+     "|位置|是否调用远程模型|触发条件|",
+     "|---|---|---|",
+     "|读库、身份、队列、合并、UI 操作与 OCR|否|本地常规流程|",
+     "|M0|是，条件触发|普通群旁聊接话判断；明确互动可免|",
+     "|M1 / M2 / M3|是，按路径触发|生成、事实审稿与修稿；quiet 和限定简单寒暄可免 M2|",
+     "|语音|可选|优先微信已有转写；缺少时解码真实音频并调用已配置 ASR|",
+     "|图片理解|随 M1 / M2|有需要理解的图片；不固定另起一次视觉请求|",
+     "|文本 embedding|可选|查询缓存未命中且值得语义召回；后台为新文本建索引|",
+     "|记忆整理、生活决策|是，后台条件触发|新记录、空闲时机和间隔/额度满足|",
+     "|生图、视觉恢复、隔离修代码|是，按需且需配置|合格计划或故障；不在每轮固定执行|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    168,
+    169
+   ],
+   [
+    "replace",
+    208,
+    209,
+    169,
+    170,
+    [
+     "完整主线、后台分支、默认预算及源文件索引见 ARCHITECTURE.md。"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    212,
+    170,
+    173
+   ],
+   [
+    "replace",
+    212,
+    213,
+    173,
+    174,
+    [
+     "当前人格不依赖一大段“性格形容词”。核心是明确她依据什么作出反应，并把需要长期一致的部分交给程序保存。以下总结对应现行 GENERATE.md 与 REVIEW.md 的设计取舍，不是历史版本流水账。"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    234,
+    174,
+    195
+   ],
+   [
+    "replace",
+    234,
+    241,
+    195,
+    202,
+    [
+     "|容易失真的问题|当前机制|",
+     "|---|---|",
+     "|每轮重复介绍自己，动态状态丢失|固定人物文件与本地生活/关系存储分离；同人/同群延续会话|",
+     "|私聊内容串进群聊|真实身份和 scope 控制；审稿检查来源与可见范围|",
+     "|说了就当做完成了|计划、候选、审查、实际回执分层|",
+     "|审稿导致语气僵硬或无端拒绝|只校正可明确指出的事实矛盾；情绪、关系表达及语气由生成模型决定|",
+     "|情绪和亲密度被一次互动重置|共享心情、长期关系、短期冲突分开演化|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    262,
+    202,
+    223
+   ],
+   [
+    "replace",
+    262,
+    275,
+    223,
+    224,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    277,
+    224,
+    226
+   ],
+   [
+    "replace",
+    277,
+    286,
+    226,
+    235,
+    [
+     "|表或结构|职责|",
+     "|---|---|",
+     "|`documents`|文档 ID、内容 hash、文本/JSON、类型、过期时间、聊天标记与词法 token|",
+     "|FTS5 与触发器|与文档同步的词法索引|",
+     "|`vectors` / `vectors_<profileHash>`|默认兼容方案与其他编码方案分别保存 `vec0` 向量，使用余弦距离|",
+     "|`embedding_profiles`|模型、端点、版本、维度及文本处理配方|",
+     "|`meta`|来源游标、修订与增量进度|",
+     "|`query_cache`|查询向量缓存，按 profile 与文本隔离，24 小时有效|",
+     "|`usage` / `usage_details`|embedding 用量及供应方原始 usage|"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    307,
+    235,
+    256
+   ],
+   [
+    "replace",
+    307,
+    308,
+    256,
+    257,
+    [
+     "事实分别记录有效状态、重要性和记忆强度。真实交流产生的新证据可以强化记忆。计划改期或取消沿用原事件 ID，跨事件摘要引用原事件及版本，来源更新后旧摘要随之失效。召回时复核来源，再按预算把少量资料放进当前会话。记忆生命周期"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    257,
+    258
+   ],
+   [
+    "replace",
+    309,
+    310,
+    258,
+    259,
+    [
+     "源码入口：memory-fact-store.ts、memory-context.ts、semantic-memory.ts、memory-recall.ts、consolidation.ts。"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    333,
+    259,
+    282
+   ],
+   [
+    "replace",
+    333,
+    341,
+    282,
+    283,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    351,
+    283,
+    293
+   ],
+   [
+    "replace",
+    351,
+    352,
+    293,
+    294,
+    [
+     "源码入口：media-catalog.ts、media-recognition.ts、media-state.ts、character-media.ts、generated-images.ts。"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    359,
+    294,
+    301
+   ],
+   [
+    "replace",
+    359,
+    372,
+    301,
+    314,
+    [
+     "|措施|作用与取舍|",
+     "|---|---|",
+     "|增量读库与持久游标|收件不依赖逐张截图扫描，重启接续进度|",
+     "|同人 2 秒静默合并|合并连续输入，减少过时回复和重复模型轮次；会增加小段等待|",
+     "|新消息检查|生成后、初审后识别同人新输入，阻止旧候选继续交付|",
+     "|同人/同群会话复用|减少重复初始化，保留连续性；历史输入仍有费用，不是免费上下文|",
+     "|分角色模型|当前示例 M1/M2/M3 均为 gpt-6-luna / none / fast；M0 与后台模型独立配置|",
+     "|记忆上下文预算、缓存与降级|少量事实/笔记，查询向量缓存，短超时后词法降级；没有模型重排|",
+     "|本地素材优先|检索、相似图匹配与账本在本地；已有素材可避免一次生图请求|",
+     "|异步整理、索引、生活与生图|新增内容和空闲时机触发，将可延后的工作移出前台|",
+     "|普通文字发送|在一次桌面控制调用中聚焦输入框并粘贴。发送时仍核对目标、草稿和服务器回执。|",
+     "|本地 OCR 与受限恢复|常规 GUI 核对本地执行，视觉模型只在符合条件的失败分支启用|",
+     "|OCR 裁剪与缓存|原生提及先识别变化区域，标题/发送按钮使用窄区；按像素、尺寸和差分底图缓存识别结果，空闲时提前安全检查并在有效期内复用|"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    401,
+    314,
+    343
+   ],
+   [
+    "replace",
+    401,
+    410,
+    343,
+    352,
+    [
+     "|阅读目的|文件|",
+     "|---|---|",
+     "|部署与 AI 协助部署|docs/DEPLOYMENT.md|",
+     "|全流程和模型调用位置|docs/ARCHITECTURE.md|",
+     "|桌面运行、人工接管与诊断|desktop/README.md|",
+     "|人格与独立审稿|GENERATE.md、REVIEW.md|",
+     "|角色模型与后端示例|character-models.example.json、llm.example.json|",
+     "|事实与向量记忆|memory-fact-store.ts、semantic-memory.ts|",
+     "|素材与发送记录|media-catalog.ts、media-state.ts|"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    413,
+    352,
+    355
+   ],
+   [
+    "replace",
+    413,
+    414,
+    355,
+    356,
+    [
+     "基于 DrDavidDa/WeChatCodex 演进，保留原项目作者信息与 MIT License。读库组件和钓鱼资料的来源与许可分别见 UPSTREAM.txt、BigFish SOURCE.md。部署者自行提供有使用权的角色素材与模型服务；源码许可不授予私有素材、人物参考图或第三方服务的权利。"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    417,
+    356,
+    359
+   ],
+   [
+    "replace",
+    417,
+    418,
+    359,
+    360,
+    [
+     "当前部署运行在 Linux。Windows 一体化 GUI、内嵌微信画面、可替换模型接口和单一直播 API 出口已列入待开发清单。Windows 整合方案"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

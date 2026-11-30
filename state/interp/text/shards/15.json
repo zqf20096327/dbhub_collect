@@ -3783,5 +3783,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c62688803ecb": {
+  "identity": {
+   "one_liner": "Rust 实现的 SPARQL 引擎与 RDF 流处理工具包，支持神经符号流推理。",
+   "review": "Kolibrie 是鲁汶大学 Stream Intelligence Lab 开发的 Rust 库，用于解析、存储与查询 RDF 数据。它提供 SPARQL SELECT/Update、RDF/XML、Turtle、N3、N-Triples 解析，内置 Volcano 优化器、规则推理与滑动窗口流处理，并经 PyO3 提供 Python 绑定。SPARQL Update 仅支持六种形式，WITH、LOAD 等不在本版本内。",
+   "highlights": [
+    "支持 RDF/XML、Turtle、N3、N-Triples 解析及 SELECT、INSERT、FILTER、GROUP BY、VALUES 等 SPARQL 子句，聚合支持 AVG、COUNT、SUM、MIN、MAX",
+    "使用 Rayon/Crossbeam 并行处理与 SIMD 指令，采用基于 Volcano 模型的代价优化器和字典编码（u32 id）存储",
+    "提供 ABox/TBox 断言、规则推理与向后链接，支持时间戳三元组与滑动窗口，经 PyO3 绑定可从 Python 调用查询 API、RSP 引擎与 Datalog 推理"
+   ],
+   "use_cases": [
+    "需要对 RDF 数据执行 SPARQL 查询与 Update 的 Rust 或 Python 项目",
+    "物联网与边缘场景下基于时间戳三元组和滑动窗口的流数据处理",
+    "需要知识图谱构建、规则推理及与 Python ML 框架集成的语义数据处理"
+   ]
+  },
+  "sha": "c62688803ecb",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4b5060aa7fa": {
+  "identity": {
+   "one_liner": "管理 TeknoParrot 街机游戏库的 Windows PowerShell 工具",
+   "review": "TeknoParrot Manager 是一个运行于 Windows 的 PowerShell 工具，用于管理 TeknoParrot 街机游戏库：批量解压并注册游戏、配置手柄布局、部署光枪准星、应用 ReShade/dgVoodoo2 兼容修复，并导出到 LaunchBox。它通过菜单驱动操作，修改文件前自动备份并提供预览模式。它本身不安装 TeknoParrot，需先自行安装。",
+   "highlights": [
+    "支持批量解压游戏 ZIP 并注册到 TeknoParrot，可从本地或网络驱动器读取",
+    "修改文件前先备份，提供预览模式和日志记录",
+    "提供 LaunchBox 集成、准星、ReShade、dgVoodoo2、GPU 修复、FFB、PostgreSQL 等菜单化配置功能"
+   ],
+   "use_cases": [
+    "批量将解压或 ZIP 形式的街机游戏注册进 TeknoParrot 游戏库",
+    "将已注册游戏同步导出到 LaunchBox 并填充详情与播放列表",
+    "为光枪游戏部署准星、为旧游戏应用 dgVoodoo2/GPU 兼容修复"
+   ]
+  },
+  "sha": "c4b5060aa7fa",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e46c3b76b025": {
+  "identity": {
+   "one_liner": "基于触发器为 Postgres 数组列元素提供外键约束的扩展",
+   "review": "pg_anyfk 是一个用 Rust/pgrx 编写的 Postgres 扩展，通过触发器为数组列（如 tag_ids bigint[]）的元素提供外键式约束，支持写入校验、restrict/scrub 两种删除策略、可延迟检查及违规查询。适用于已有数组列、不宜改造成中间表的存量模式。实现为触发器而非原生约束，故不出现在 pg_constraint，可通过禁用触发器关闭，且需双方表的 owner 权限。",
+   "highlights": [
+    "提供 anyfk.add/violations/drop_constraint/constraints 等接口管理数组元素外键约束",
+    "使用 FOR KEY SHARE 锁避免并发写入产生的悬空引用竞态",
+    "通过事件触发器处理表/列重命名与模式迁移，支持 Postgres 15–18 且无需重启"
+   ],
+   "use_cases": [
+    "已有数组列的存量表需要校验元素引用完整性",
+    "使用托管 Postgres 且无法配置 shared_preload_libraries 的环境",
+    "需要类似 ON DELETE 行为但避免引入中间表的短列表引用场景"
+   ]
+  },
+  "sha": "e46c3b76b025",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

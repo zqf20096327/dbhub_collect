@@ -3403,5 +3403,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5bc850858a93": {
+  "identity": {
+   "one_liner": "Postgres 扩展，为表创建 Iceberg 列存镜像以支持实时分析查询",
+   "review": "pg_mooncake 是一个 Postgres 扩展，通过 moonlink 组件以逻辑复制方式将表变更同步到本地 Iceberg 列存镜像，并借助 pg_duckdb 执行分析查询，写入会话立即可见自身变更，其他会话约半秒后可见。需配置 shared_preload_libraries 和 wal_level=logical，创建镜像与查询在实践中需要超级用户或受信角色权限。",
+   "highlights": [
+    "支持流式与批量 INSERT/UPDATE/DELETE 实时摄取，变更经逻辑复制同步到 Iceberg 镜像",
+    "查询通过 DuckDB 加速，镜像以本地 Parquet/Iceberg 格式存储，可被其他查询引擎访问",
+    "支持 Postgres 14–18，源表可位于另一台服务器（通过连接字符串指定）"
+   ],
+   "use_cases": [
+    "需要对 Postgres 表数据执行分析型聚合查询的场景",
+    "希望以 Iceberg/Parquet 格式暴露数据给其他查询引擎的团队",
+    "从另一台 Postgres 服务器复制表并构建本地列存副本"
+   ]
+  },
+  "sha": "5bc850858a93",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

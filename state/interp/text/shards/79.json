@@ -3656,5 +3656,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a242c6b23848": {
+  "identity": {
+   "one_liner": "「1С:Напарник」API 的自托管 HTTP 网关与 Web 管理面板",
+   "review": "本项目为 1С:Напарник 开发者 API 提供独立网关和管理界面：接收 IDE/Agent 请求，转换并转发到 Напарник API，返回客户端所选协议的响应。面向多机、多用户的组织开发场景，README 明确指出单人单机场景建议改用 naparnik-relay。Go 编写、内嵌 SQLite，编译为单个二进制文件。使用前需确认 1C 许可与套餐允许该用法，网关会在本地日志中明文存储最近一次用户提问。",
+   "highlights": [
+    "在同一端口提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini 四种协议端点，支持普通与 SSE 响应、tools 双向传递与 usage",
+    "API 密钥与令牌以 AES-GCM 加密存储、按哈希校验；提供请求日志（含延迟、token 统计、CSV 导出）与按密钥的额度监控、阈值通知（Telegram/Mattermost/Яндекс/JSON webhook）",
+    "支持多监听端口、HTTPS（PEM 证书）、Prometheus 指标端口；内置连接向导生成 Cline、Claude Code、Codex CLI、Gemini CLI 等客户端的配置说明"
+   ],
+   "use_cases": [
+    "团队多人共用 1С:Напарник API，需为每个 IDE 发行独立令牌并记录请求日志",
+    "组织内需跟踪各 API 密钥的额度消耗并设置阈值告警",
+    "需要在 Cline、Claude Code、Codex CLI、Gemini CLI 等客户端中以各自协议接入 Напарник API"
+   ]
+  },
+  "sha": "a242c6b23848",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d77efe8691c": {
+  "identity": {
+   "one_liner": "基于 TOML DSL 为 SQLite 数据库生成 REST、JSON-RPC 与 MCP 服务的工具",
+   "review": "Xepak 是一个以 Rust 编写、面向 SQLite 数据库的服务构建工具，通过 TOML 文件定义 DSL 配置，对外提供 REST、JSON-RPC 和 MCP 三类服务接口，并支持 Lua 脚本扩展。内置基于 API key 的认证与授权模块，支持 JSON/CBOR 双格式。当前仅支持 SQLite，其他数据库计划在未来支持，采用 zer0ver 版本方案。可通过 cargo、Docker、AUR、Homebrew 或 Scoop 安装。",
+   "highlights": [
+    "基于 TOML 文件的 DSL 配置，支持 REST、JSON-RPC 和 MCP 服务",
+    "支持 Lua 脚本用于输入校验、访问控制、限流等逻辑",
+    "内置认证模块，支持 API key、基于角色/ID 的授权表达式"
+   ],
+   "use_cases": [
+    "为 SQLite 数据库快速搭建有状态的 REST API 原型",
+    "在自托管硬件或树莓派等嵌入式设备上部署 API 服务",
+    "为本地优先应用或本地 RAG/AI 代理提供数据接口"
+   ]
+  },
+  "sha": "9d77efe8691c",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

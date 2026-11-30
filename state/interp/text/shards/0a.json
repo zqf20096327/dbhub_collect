@@ -2769,5 +2769,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bf809cedb34d": {
+  "identity": {
+   "one_liner": "自托管的 LLM 用量追踪面板，聚合多家 AI 编码代理配额与调用数据",
+   "review": "LLM Usage Tracker 是一个通过 Docker 在本机运行的自托管用量面板，聚合 Claude、OpenAI/Codex、Grok 和 Google Antigravity 的配额与调用数据。用户克隆仓库并生成加密密钥后以 docker compose 启动，在 Settings 中按提示接入各提供商。它面向同时使用多家 AI 编码工具、需要在浏览器或编辑器内查看用量的开发者；未报告的测量项以短横线标注。",
+   "highlights": [
+    "提供 Monitor 视图，实时显示各提供商当前调用、工具活动与配额余量、重置时间",
+    "提供 Analytics 模块，支持按周期对比各账户限额、会话、token 与工具调用，并按各账户自身重置窗口计算",
+    "提供 VS Code 与 Antigravity IDE 扩展，通过侧边栏和状态栏读取运行中追踪器的配额数据"
+   ],
+   "use_cases": [
+    "同时使用多家 AI 编码订阅、需要统一查看各配额剩余与重置时间的开发者",
+    "希望在编辑器内随时查看 AI 用量而不切换到浏览器的 VS Code/Antigravity IDE 用户",
+    "需要按会话、工具、文件或模型维度回看历史用量记录的场景"
+   ]
+  },
+  "sha": "bf809cedb34d",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39c2b40c5826": {
+  "identity": {
+   "one_liner": "Go 编写的本地桌面 SQL 客户端，单可执行文件支持五类数据源。",
+   "review": "DB-G 是一个本地优先的桌面数据库客户端，面向需要在本机完成连接、查询、编辑与导出的数据库使用者。基于 Go 与 mygo 构建，单个可执行文件无需 Java/Electron/WebView 运行时；README 限制为 Windows x64 与 Linux x64 平台，Linux 需 GTK 3。支持 SQLite、MySQL、PostgreSQL、ClickHouse、rqlite 五类数据源。",
+   "highlights": [
+    "提供 Windows/Linux 单可执行文件，免运行时依赖，Linux 需 GTK 3",
+    "支持 SQLite、MySQL、PostgreSQL、ClickHouse、rqlite 数据源，含对象树、SQL 补全、结果表格与 CSV/JSON/JSONL/SQL 导出",
+    "连接密码 AES-256-GCM 本机加密，日志自动脱敏，无遥测与账号"
+   ],
+   "use_cases": [
+    "在本机通过单一客户端连接和查询多种类型数据库",
+    "通过命令行 db-g -o 打开 .sql 文件并复用已有实例窗口",
+    "离线或本地优先环境下进行 SQL 执行、数据编辑与结果导出"
+   ]
+  },
+  "sha": "39c2b40c5826",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9f5f3f7ccaa": {
+  "identity": {
+   "one_liner": "为 TiDB/TiKV 下推提供 Go/Rust 位级一致的地理空间计算内核",
+   "review": "tidb-geo 为 TiDB tidb-server 与 TiKV coprocessor 下推实现确定性地理空间计算内核，提供 Go 与 Rust 双语言实现。两者固定同一 CORE-MATH commit（b464d7d）并强制相同的未融合 IEEE 754 求值顺序，使 arm64/amd64 上返回相同 64 位结果；实现 ST_Distance_Sphere、椭圆体 ST_Distance/ST_Length 等 MySQL/Boost.Geometry 兼容公式，并以 78 条 MySQL 9.7.2 参考向量做验证（71 条位级一致）。适用于需要跨语言计算结果一致的地理距离场景。",
+   "highlights": [
+    "Go 与 Rust 实现使用同一 CORE-MATH commit b464d7d，正确舍入（0.5 ULP RN），在 arm64/amd64 上 0 位差异",
+    "提供 ST_Distance_Sphere（SRID 0 与 4326）及基于 Boost.Geometry 1.77 acos Andoyer 公式的 ST_Distance/ST_Length，含 Neumaier 补偿求和与近对跖点 epsilon 保护",
+    "wkb/ 提供 0 分配 2D Point 编解码（TiDB stored v1、MySQL wire、OGC WKB），Rust 侧移除 CORE-MATH 的 printf/exit 调用以保证 TiKV 进程不被终止"
+   ],
+   "use_cases": [
+    "TiDB 与 TiKV coprocessor 下推中的地理距离/长度计算，要求 Go 与 Rust 结果位级一致",
+    "与 MySQL 9.7 ST_Distance_Sphere/ST_Distance 结果对齐的兼容性验证",
+    "TiDB 26 字节 stored v1 Point 布局的零分配 WKB 解码"
+   ]
+  },
+  "sha": "d9f5f3f7ccaa",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

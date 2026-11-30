@@ -3145,5 +3145,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ca5a589dd086": {
+  "identity": {
+   "one_liner": "基于 node-mysql2 的 FiveM MySQL 数据库通信资源",
+   "review": "oxmysql 是一个 FiveM 资源，通过 node-mysql2 与 MySQL 数据库通信。面向 FiveM 服务器开发者，提供 Lua 查询构建器（Builder 与 MySQL 两类可独立加载的导入）、Promise/async 异步查询处理、占位符支持及错误日志模块。要求通过 fxmanifest.lua 加载相应库文件。",
+   "highlights": [
+    "支持 mysql-async 与 ghmattimysql 语法，提供 Promise/async 查询处理",
+    "提供 SELECT、INSERT、UPDATE 查询构建器与谓词操作符，支持命名和未命名占位符",
+    "支持 URI 连接字符串和分号分隔值，包含错误日志提交模块（Fivemanage）"
+   ],
+   "use_cases": [
+    "FiveM 服务器资源中执行 MySQL 数据库查询",
+    "需要从 mysql-async 或 ghmattimysql 迁移的项目",
+    "使用 Lua 查询构建器编写 SELECT/INSERT/UPDATE 操作的场景"
+   ]
+  },
+  "sha": "ca5a589dd086",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "961ead8c6989": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理共享记忆库，用单个 SQLite 文件记录会话、提交与失败尝试",
+   "review": "Thenwise 是一个运行在本地的记忆插件，为 Claude Code、Copilot CLI、Codex、Antigravity 和 Cursor 提供同一份带日期的历史记录，内容包括聊天、提交、PR 和测试运行。它不调用模型、不需要 API key 和账号，死胡同由回退提交等信号自动标记。要求 Node 22.16+，通过各工具的插件市场安装，数据存储在单个 SQLite 文件中，笔记可写入 Markdown 供任意编辑器查看。",
+   "highlights": [
+    "在本地维护按日期排列的历史记录，聚合聊天、提交、PR 与测试运行，多个工具共享同一 SQLite 文件",
+    "提供 memory_why、memory_tried、memory_asof 等查询，决策可在后续提交改动相关文件时被重新核对",
+    "支持 thenwise export/import 导出脱敏记录、asof 按日期查看当时代码、vault 将笔记写入 Markdown 仓库"
+   ],
+   "use_cases": [
+    "隔周返回项目时，让代理恢复上次停止的位置、期间的提交与未完成事项",
+    "编辑文件前查看该文件此前的失败尝试与死胡同记录，避免重复路径",
+    "团队成员加入他人项目时，通过共享聊天记录了解代码背后的决策原因"
+   ]
+  },
+  "sha": "961ead8c6989",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "020b3970939f": {
+  "identity": {
+   "one_liner": "开源 CRM：报价、合同、理赔与客户聊天，可按业务定制",
+   "review": "Quilla 是一个基于 Next.js 16、TypeScript 与 SQLite 的开源 CRM（MIT 协议），内置示例保险业务，覆盖报价、保单、理赔、客户聊天与 Stripe 收款。通过克隆、pnpm install、db:setup 与 dev 四条命令即可在本地运行，预置演示账号。需 pnpm 与 Node 22，收发邮件与真实收款需自行配置 Stripe 与 Resend；退款、电子签名、续保等仍需开发。",
+   "highlights": [
+    "支持报价、保单、理赔与按理赔维度的客户聊天，含仅团队可见的内部备注",
+    "支付支持三种模式：默认模拟支付、Stripe 测试与 Stripe 正式收款，仅凭 Stripe 回调确认到账",
+    "提供可视化编辑器与三个业务模板（海运保险、自行车维修、车险），可调整问题、价格与措辞"
+   ],
+   "use_cases": [
+    "在本地演示或评估面向客户业务（报价、签约、收款、工单）的完整流程",
+    "以模板和可视化编辑器为起点，调整业务术语与定价后用于自有业务",
+    "作为 Next.js + SQLite + Better Auth 的全栈参考项目，供开发者阅读或改造"
+   ]
+  },
+  "sha": "020b3970939f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fd5f19dee24": {
+  "identity": {
+   "one_liner": "面向编程代理的本地代码库记忆工具，用 Rust 与 SQLite 存储",
+   "review": "FormSlot 为代码仓库建立索引与记忆：以 slot 记录可复用代码的位置和副本，读取仓库中的所有者规则与已否决方案，并按给定 token 预算生成任务上下文包。面向使用编程代理的开发者，通过 CLI、MCP 服务器、Claude Code hooks/skills 及本地 HTTP 服务访问。运行于本机，无需账号，许可证为 GPL-3.0。",
+   "highlights": [
+    "解析 TypeScript、Python、Rust、CSS、HTML 五种语言，构建逐仓库的调用与使用图，搜索融合 bm25、trigram、图、记忆与 slot 及 PageRank 仓库地图",
+    "提供 13 个 MCP 工具（11 个只读，slot_reindex 与 slot_remember 写入自身存储），支持 MCP 2026-07-28 及回溯至 2024-11-05 的握手版本",
+    "可接入 Claude Code、Codex、Cursor、Antigravity，默认仅本地运行，三个显式命令之外不外发数据"
+   ],
+   "use_cases": [
+    "让代理在写入代码前查找仓库中已有的 slot 与记忆记录，召回附带来源行的规则",
+    "按指定 token 预算（如 --tokens 4000）为任务生成包含 slot、记忆与代码摘录的上下文包",
+    "通过 formslot drift 报告检查仓库副本相对 slot 清单的漂移状态（clean/local/behind/diverged）"
+   ]
+  },
+  "sha": "6fd5f19dee24",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

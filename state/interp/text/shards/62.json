@@ -3646,5 +3646,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c5f92722f647": {
+  "identity": {
+   "one_liner": "面向 CPU 与 GPU 的 Rust/Python 字符串处理库基准测试集",
+   "review": "StringWars 是为 StringZilla（C/C++/CUDA 库，含 Rust 与 Python 绑定）搭建的基准对比仓库，覆盖子串搜索、多模式匹配、哈希、编辑距离、排序、加密等工作负载，对比 memchr、rapidfuzz、aho_corasick、polars、ring 等 Rust 及其 Python 绑定的吞吐量。基准以 `-C target-cpu=native` 编译，可用环境变量控制数据集、分词方式与时长，NVIDIA GPU 需显式启用 CUDA 特性。README 注明结果仅供参考，随 CPU、编译器与数据集而变。",
+   "highlights": [
+    "覆盖哈希、子串/多模式/字节集搜索、UTF-8 处理、排序、编辑距离、窗口重叠、加密等基准类别",
+    "支持在 NVIDIA GPU 上通过 CUDA 特性运行基准，含多核与 GPU 并行行项",
+    "每个基准含预热阶段，并通过 STRINGWARS_DATASET、STRINGWARS_TOKENS 等环境变量配置数据集与分词"
+   ],
+   "use_cases": [
+    "复现或扩展字符串处理库间的吞吐量对比",
+    "评估 SIMD（AVX-512/SVE）与 CUDA 环境下字符串操作的运行表现",
+    "为搜索、数据清洗、生物信息学等场景选取字符串库提供参考数据"
+   ]
+  },
+  "sha": "c5f92722f647",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27bce8cb0d90": {
+  "identity": {
+   "one_liner": "自托管分析引擎，每晚确定性批处理生成指标检测晨报",
+   "review": "Othor AI 是一个可自托管的分析引擎（Apache-2.0，Python 3.12），以只读方式连接 PostgreSQL、MySQL、Google Sheets，将业务模型编译为 SQL 物化指标，运行 11 类统计检测器并用 Benjamini–Hochberg 控制假发现率，每日 06:00 生成带溯源链接的晨报。面向企业主而非分析师。语言模型仅用于撰写文案，不参与数值计算；夜间运行在无模型服务时仍可完成。需 Docker Compose v2、uv 与 make，支持 Linux/macOS，Windows 需 WSL 2。",
+   "highlights": [
+    "每晚确定性批处理：294 项假设检验、154 条 SQL 查询可零模型调用完成，othor replay 可逐字节复现任一晚结果",
+    "11 类统计检测器（PELT 变点检测、ETS 预测、集中度、跨源矛盾等）配合 Benjamini–Hochberg 假发现率校正，所有数值带完整溯源",
+    "只读接入数据源，拒绝可写角色，PII 列在扫描时排除，凭据以 AES-256-GCM 加密存储"
+   ],
+   "use_cases": [
+    "企业主需要每晚自动检测多数据库业务指标异常与变点",
+    "需要对指标预测、目标达成与数据质量做可溯源审计的团队",
+    "需在本地/私有环境自托管、数据不出内网的商业分析部署"
+   ]
+  },
+  "sha": "27bce8cb0d90",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

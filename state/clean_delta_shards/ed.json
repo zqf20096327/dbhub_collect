@@ -32684,5 +32684,744 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "8136550d2fe8+2": {
+  "fn": "vuglll/SqlBranch",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    9,
+    4,
+    9,
+    [
+     "NuGet",
+     "NuGet",
+     ".NET 10",
+     "CI",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    13,
+    9,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "> This assumes the image already exists. Building the image is a one-time full restore that takes minutes or more (see Building an image)."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "SqlBranch demo: init, a 50.78 GiB image, then a branch created in about 3.5 s, listed with 288 KiB of own data, connected and removed"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     " Replay of a recorded session on x86-64 Linux with a 50.78 GiB StackOverflow2013 image. `branch create` runs at its real speed; `init` and the one-time `image build` are sped up, with their real durations shown. "
+    ]
+   ],
+   [
+    "equal",
+    18,
+    22,
+    18,
+    22
+   ],
+   [
+    "replace",
+    22,
+    25,
+    22,
+    25,
+    [
+     " test server, restore a backup **once** into an *image*. Run your masking",
+     " scripts before the image is sealed, so no branch ever sees real personal",
+     " data."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    30,
+    26,
+    30,
+    [
+     " image's files (XFS reflink): it shares the image's blocks on disk, so",
+     " creating one copies only metadata. A block is copied only when the branch",
+     " writes to it. That is why a branch of a 50 GB database takes about 0.4 s",
+     " and about 300 KB, whatever the size."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     " database on one SQL Server Developer container that SqlBranch manages."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    40,
+    32,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "> docs/roadmap.md."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    77,
+    41,
+    77
+   ],
+   [
+    "replace",
+    77,
+    78,
+    77,
+    78,
+    [
+     "||Testcontainers|SqlBranch|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    78,
+    79
+   ],
+   [
+    "replace",
+    79,
+    83,
+    79,
+    83,
+    [
+     "|What a test gets|A new SQL Server container, usually per test class or run, with an empty database|A branch of a prebuilt image on one long-running engine|",
+     "|Schema and data|You create them in every run (migrations, seed scripts)|Built once into the image: a backup, SQL scripts or a BACPAC|",
+     "|Cost of a 50 GB database|A restore in every run|One restore; each branch then takes seconds and almost no disk|",
+     "|Best for|Small schemas, empty or small seeded databases|Realistic data volume and query plans, slow migrations or seed|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    123,
+    83,
+    123
+   ],
+   [
+    "replace",
+    123,
+    124,
+    123,
+    124,
+    [
+     "Building and masking with SQL scripts."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    138,
+    124,
+    138
+   ],
+   [
+    "replace",
+    138,
+    139,
+    138,
+    139,
+    [
+     "error, 3 environment not ready); see docs/cli-output.md."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    139,
+    140
+   ],
+   [
+    "replace",
+    140,
+    144,
+    140,
+    144,
+    [
+     "Commands in detail: docs/engine.md (`init`, `status`,",
+     "`doctor`, `engine start|stop`, `teardown`), docs/images.md,",
+     "docs/branches.md and",
+     "docs/configuration.md (flags, `SQLBRANCH_*` variables,"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    150,
+    144,
+    150
+   ],
+   [
+    "replace",
+    150,
+    151,
+    150,
+    151,
+    [
+     "|Step|How often|Time|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    151,
+    152
+   ],
+   [
+    "replace",
+    152,
+    154,
+    152,
+    154,
+    [
+     "|`image build`|Once per backup (for example weekly)|About as long as a normal `RESTORE DATABASE` of that backup, plus a short seal step|",
+     "|`branch create`|Every developer, pull request, test or agent|Seconds, regardless of database size|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    162,
+    154,
+    162
+   ],
+   [
+    "replace",
+    162,
+    163,
+    162,
+    163,
+    [
+     "For reference: a 14.8 GB compressed backup (StackOverflow2013) built a 50.8 GB image in about 2 minutes on an 8-vCPU x86-64 Linux server with local disk (docs/research/2026-11-20-x86-64-release-gate-run.md)."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    170,
+    163,
+    170
+   ],
+   [
+    "replace",
+    170,
+    171,
+    170,
+    171,
+    [
+     "Images can also be built from SQL scripts (`--from-scripts`) and from a BACPAC (`--from-bacpac`, preview); see docs/images.md."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    173,
+    171,
+    173
+   ],
+   [
+    "replace",
+    173,
+    174,
+    173,
+    174,
+    [
+     "nightly image refresh guide."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    187,
+    174,
+    187
+   ],
+   [
+    "replace",
+    187,
+    192,
+    187,
+    188,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    198,
+    188,
+    194
+   ],
+   [
+    "replace",
+    198,
+    199,
+    194,
+    195,
+    [
+     "tests are covered in docs/testing.md; runnable projects are"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    203,
+    195,
+    199
+   ],
+   [
+    "replace",
+    203,
+    204,
+    199,
+    200,
+    [
+     "|Term|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    200,
+    201
+   ],
+   [
+    "replace",
+    205,
+    209,
+    201,
+    205,
+    [
+     "|**Pool**|Storage that can clone files without copying them: a directory on a reflink file system, or an XFS file that SqlBranch creates and mounts itself|",
+     "|**Engine**|One SQL Server Developer container that SqlBranch creates and owns, with the pool mounted at `/pool`|",
+     "|**Image**|A sealed, read-only set of database files, built once from a full backup|",
+     "|**Branch**|A writable database whose files are clones of an image, so changes never reach the image or another branch|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    215,
+    205,
+    211
+   ],
+   [
+    "replace",
+    215,
+    219,
+    211,
+    215,
+    [
+     " image's files and costs almost no disk until it writes. Creating one does not",
+     " depend on the database's size. On Linux without a reflink directory, and on",
+     " Docker Desktop for macOS, `init` creates an XFS file and mounts it itself,",
+     " which needs permission to run a privileged helper container."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    215,
+    216
+   ],
+   [
+    "replace",
+    220,
+    225,
+    216,
+    221,
+    [
+     " image and takes as long and as much disk as the copy does. `init` falls back",
+     " to this when it cannot make a thin pool, says why, and exits 0. Set",
+     " `requireThin: true` to refuse copies later: in copy mode, `branch create`",
+     " without `--copy` and `branch reset` then exit 3 with `thin_required`",
+     " before creating any file."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    235,
+    221,
+    231
+   ],
+   [
+    "replace",
+    235,
+    236,
+    231,
+    232,
+    [
+     "docs/research/spike-results.md): updating"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    246,
+    232,
+    242
+   ],
+   [
+    "replace",
+    246,
+    248,
+    242,
+    244,
+    [
+     " minutes to days and is reset often. A reset gives a fresh, unfragmented",
+     " clone."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    244,
+    245
+   ],
+   [
+    "replace",
+    249,
+    251,
+    245,
+    247,
+    [
+     " `--copy`. The setup is in the benchmark section of",
+     " docs/branches.md."
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    247,
+    248
+   ],
+   [
+    "replace",
+    252,
+    253,
+    248,
+    249,
+    [
+     " has drifted far from its image is visible."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    281,
+    249,
+    277
+   ],
+   [
+    "replace",
+    281,
+    282,
+    277,
+    278,
+    [
+     "docs/engine.md."
+    ]
+   ],
+   [
+    "equal",
+    282,
+    286,
+    278,
+    282
+   ],
+   [
+    "replace",
+    286,
+    288,
+    282,
+    284,
+    [
+     " filegroups. A differential, log or striped backup is refused. The engine must",
+     " be at least as new as the backup."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    284,
+    285
+   ],
+   [
+    "replace",
+    289,
+    291,
+    285,
+    287,
+    [
+     " and `enterprise-developer` (SQL Server 2025 and later) to match production's",
+     " feature set."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    287,
+    288
+   ],
+   [
+    "replace",
+    292,
+    294,
+    288,
+    290,
+    [
+     " created (60 GB by default, `poolSize`) and cannot be resized in 0.1. A copy",
+     " branch needs the image's full size free in the pool."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    290,
+    291
+   ],
+   [
+    "replace",
+    295,
+    296,
+    291,
+    292,
+    [
+     " Changing them means `teardown --force` and a new `init`."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    292,
+    293
+   ],
+   [
+    "replace",
+    297,
+    299,
+    293,
+    295,
+    [
+     " made by a client that was killed is repaired with `branch reset` or removed",
+     " with `branch rm`."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    295,
+    296
+   ],
+   [
+    "replace",
+    300,
+    301,
+    296,
+    297,
+    [
+     " roadmap."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    302,
+    297,
+    298
+   ],
+   [
+    "replace",
+    302,
+    303,
+    298,
+    299,
+    [
+     " Azure SQL Database trust only relative benchmark results."
+    ]
+   ],
+   [
+    "equal",
+    303,
+    306,
+    299,
+    302
+   ],
+   [
+    "replace",
+    306,
+    307,
+    302,
+    303,
+    [
+     "|Platform|Status|"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    303,
+    304
+   ],
+   [
+    "replace",
+    308,
+    311,
+    304,
+    307,
+    [
+     "|Linux x86-64 with Docker|✅ Supported. The SQL Server container image supports x86-64 Linux hosts only|",
+     "|macOS (Docker Desktop or Colima)|✅ Works through the managed pool. On Apple Silicon the engine runs under emulation, which is slower and less reliable, and `init` warns about it|",
+     "|Windows (Docker Desktop / WSL2)|🧪 Not verified yet; help wanted. The check is prepared in docs/research/windows-check.md. If the managed pool cannot be mounted, `init` falls back to copy mode and says so|"
+    ]
+   ],
+   [
+    "equal",
+    311,
+    314,
+    307,
+    310
+   ],
+   [
+    "replace",
+    314,
+    315,
+    310,
+    311,
+    [
+     "(docs/research/spike-results.md)."
+    ]
+   ],
+   [
+    "equal",
+    315,
+    317,
+    311,
+    313
+   ],
+   [
+    "replace",
+    317,
+    323,
+    313,
+    314,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    314,
+    315
+   ],
+   [
+    "replace",
+    324,
+    326,
+    315,
+    316,
+    [
+     "Apache-2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

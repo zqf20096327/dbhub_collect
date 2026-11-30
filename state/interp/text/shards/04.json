@@ -3559,5 +3559,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "539eb90c090f": {
+  "identity": {
+   "one_liner": "面向小学至高中的学科无关 AI 智慧教学平台，配置驱动、可离线部署",
+   "review": "SmartKBS 是基于 FastAPI + React 的中小学 AI 教学平台，覆盖备课出题、课堂互动、练习考试、学情分析与系统管理，共 60+ 功能点。学科、年级、题型、AI 提示词均来自配置文件，不限定学科；内置小学到高三 12 个年级主数据。AI 经统一服务接入 DashScope、DeepSeek 与本地 Ollama，按优先级降级；数据存本地 SQLite，支持完全离线部署。幼儿与高校学段需自行扩展。",
+   "highlights": [
+    "提供题库管理、智能组卷、考试与作业批改、课堂互动（闯关/抢答/投票/分组讨论/协作白板）、点名考勤、学情分析与成长档案等功能模块",
+    "AI 调用按三级优先级降级：云端百炼知识库 RAG、本地文库（Chroma 向量 + FTS 双索引）、直接调用大模型，生成可切换 DashScope/DeepSeek/Ollama 云端/混合/本地三档",
+    "支持 Windows 桌面版一键安装、源码包与 Git 部署三种方式，Git 部署支持在线增量升级，手机浏览器可访问 28 个学生端与 24 个教师端页面"
+   ],
+   "use_cases": [
+    "学校或任课教师开展含课堂互动、练习考试与学情分析在内的日常教学管理",
+    "需要数据不出校、本地或离线部署的教学场景",
+    "面向多学科、多年级（如教师跨年级任教）的教学组织，通过配置切换课程体系"
+   ]
+  },
+  "sha": "539eb90c090f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4eabdfbf9c06": {
+  "identity": {
+   "one_liner": "面向 SQL 数据库的 MCP 服务器，在服务器端对查询结果做隐私脱敏",
+   "review": "dbmcp 是一个 MCP 服务器，连接 MySQL、MariaDB、PostgreSQL 和 SQLite，在查询结果返回 AI 客户端前对敏感值进行替换脱敏，提供 objects、read、write、explain 四个工具。默认只读；写操作需显式开启，且在列规则生效时部分 DDL 语句会被拒绝。安装方式包括脚本、npm（npx 可启动）等，支持 stdio 和 HTTP 两种传输方式。",
+   "highlights": [
+    "内置 48 种数据类型检测（含校验和验证），识别邮箱、电话、银行卡号、证件号、API 密钥等，可选本地模型识别姓名、地名和公司名；检测在服务器内部运行，替换值使用带键令牌保持相等值一致，使 AI 客户端仍可计数、分组和关联",
+    "支持按列命名规则，无论查询通过别名、表达式、视图、CTE、join 还是 union 到达该列都会重写；无法证明安全的语句在执行前被拒绝",
+    "提供 schema 发现（objects）、数据读写（read/write）、执行计划（explain）四个 MCP 工具；支持 stdio 与 HTTP 传输、SSH 隧道、环境变量/环境文件/YAML 配置文件的分层配置"
+   ],
+   "use_cases": [
+    "通过 Claude Desktop、Cursor、Claude Code 等 MCP 客户端查询含有个人信息或财务数据的数据库，同时希望敏感值在进入 AI 客户端之前被替换",
+    "以只读模式向 AI 助手开放数据库的 schema 探索、SELECT 查询和执行计划分析",
+    "需要通过 SSH 堡垒机或 HTTP（含 bearer token 认证）方式连接数据库的本地或远程 AI 工作流"
+   ]
+  },
+  "sha": "4eabdfbf9c06",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3841,5 +3841,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "361f0955f8a3": {
+  "identity": {
+   "one_liner": "基于 ZFS 克隆的 MySQL/PostgreSQL 即时数据库分支工具，自托管",
+   "review": "db-branch 在自有服务器上为 MySQL 和 PostgreSQL 创建写时复制数据库分支：分支是基础快照的 ZFS 克隆，创建时不复制数据，支持重置、TTL 自动过期、检查点、fork、分支内逻辑合并及单独版本升级。通过 apt 安装于 Ubuntu 24.04/26.04，需 ZFS 池；核心版 Apache-2.0，部分模块闭源付费。分支间写入不可合并，适合一次性沙箱用途。",
+   "highlights": [
+    "创建分支为 ZFS 克隆，0 字节复制，支持 reset、--ttl 自动删除、checkpoint/restore/fork 与分支内 3-way 合并",
+    "提供 CLI、REST API、Web 控制台和内置 MCP 服务器四套同 API 界面，支持单节点或 Raft 集群加可选 ProxySQL 路由",
+    "按版本安装 MySQL/PostgreSQL 引擎运行时，可对单个分支做版本升级，失败自动回滚"
+   ],
+   "use_cases": [
+    "AI 代理沙箱：LLM 通过 MCP 服务器在分支上执行风险查询或迁移，不触碰生产数据",
+    "CI/PR 独立数据库：每个拉取请求获得大数据库的秒级副本，用 --ttl 自动回收",
+    "在单一分支上先行测试大版本升级（如 MySQL 8.0→8.4），用 --check-only 预检后再执行"
+   ]
+  },
+  "sha": "361f0955f8a3",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee1836d5144e": {
+  "identity": {
+   "one_liner": "本地优先的文档语义搜索工具，用嵌入与 SQLite 建立可检索私有文档库。",
+   "review": "DocFinder 是一款本地运行的文档语义搜索桌面应用，对 PDF、Office、EPUB、音视频等多格式文档建立嵌入索引（SQLite 存储），支持带编号引用的本地问答、OCR 和监控文件夹同步。用户可通过 OpenAI 兼容服务器自选嵌入与对话模型，并可为索引标记隐私模式。提供 macOS/Windows/Linux 安装包，源码运行需 Python 3.10+ 和 make。",
+   "highlights": [
+    "支持 PDF、Word、PowerPoint、Excel/CSV、OpenDocument、HTML、EPUB、Markdown、邮件、源码、图片、音频和视频等格式的语义搜索，并带多语言重排序",
+    "自动检测 Metal、CUDA、ROCm 或 CPU 后端加速，可连接任意 OpenAI 兼容服务器并独立选择嵌入与对话模型",
+    "包含离线 OCR、监控文件夹同步、标签/收藏/保存搜索/笔记等组织功能，隐私模式禁止远程 LLM 处理标记文档"
+   ],
+   "use_cases": [
+    "在个人电脑上离线检索大量多格式文档并获取带页码/时间戳引用的问答",
+    "对扫描件和截图等无文本层文件建立可搜索索引",
+    "对敏感文档要求全部处理留在本地、阻断远程模型访问的场景"
+   ]
+  },
+  "sha": "ee1836d5144e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ecccd1d17a58": {
+  "identity": {
+   "one_liner": "基于 Web 标准运行于 Deno/Node/Bun 的开源 SaaS 启动模板",
+   "review": "Seed 是一个 MIT 许可的 SaaS 起始模板，为要启动多用户 Web 产品的开发者提供登录（含二次验证、passkey、OAuth）、基于群组的租户与角色、按成员的 Stripe 计费、离线 SPA、管理后台和官网。基于 Hono、Postgres、Docker Compose，采用 CQRS 加 outbox 架构；服务器可跑在自控主机上，不适合 serverless 部署。初始化用 deno task init 写入 env 文件并生成密钥。",
+   "highlights": [
+    "支持邮箱密码、passkey、Google/GitHub 登录、邮箱验证码、访客账户及验证器应用二次验证，会话可查看和终止",
+    "以群组为唯一租户边界，注册时在同一数据库事务中创建账户、会话和首个群组，角色从 viewer 到 owner，群组删除后 30 天内可恢复",
+    "SPA 离线优先：数据存于 IndexedDB，写入带幂等键排队，重连后发送，冲突以显式方式呈现；支持九种语言（含 RTL 阿拉伯语）"
+   ],
+   "use_cases": [
+    "在开发首个业务功能前需要现成的认证、租户和运营基础的多用户 Web 产品",
+    "需要按成员计费（Stripe）、管理后台与审计日志的自托管 SaaS 项目",
+    "需要离线可用或多种登录方式、多语言界面的 PWA 应用"
+   ]
+  },
+  "sha": "ecccd1d17a58",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

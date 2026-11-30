@@ -3630,5 +3630,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "38add5f3f83d": {
+  "identity": {
+   "one_liner": "跑在自有设备上的插件式定时任务面板，Web 界面 + SQLite 存储",
+   "review": "一个用 Rust 编写的定时任务管理面板，通过浏览器操作任务、插件和脚本，数据存于单个 SQLite 文件，无需外部数据库或云服务。提供脚本运行时（sh/node/python3/php 等）和基于 LLTR 运行时的 JavaScript 插件系统，发布 aarch64/x86_64 Linux musl 静态二进制与 Windows 版本。注意仓库当前未附带开源许可证。",
+   "highlights": [
+    "支持标准五段 cron 和 @every 表达式，含抖动后缀、任务熔断与提前唤醒",
+    "插件通过 panel:host API 获取日志、SQLite、HTTP（含 SSRF 门）、通知与定时任务能力",
+    "单静态 musl 二进制加一个 SQLite 文件即可运行，安装脚本强制校验 SHA256"
+   ],
+   "use_cases": [
+    "在树莓派、ARM 盒子或低配小主机上长期运行定时签到、备份、清理任务",
+    "用 JavaScript 编写带 Web 界面和配置表单的插件来组织重复操作",
+    "手动托管并定时执行第三方脚本或二进制程序而无需完整插件开发"
+   ]
+  },
+  "sha": "38add5f3f83d",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e165edc7c79f": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL 数据库审计追踪引擎，通过 SQL 注释附加操作者并用触发器记录变更。",
+   "review": "Auditstream 是一个 Rust 编写的开源数据库审计追踪引擎，v0.1 仅支持 PostgreSQL 15–19。应用代码不直接写审计行：适配器在每条查询上附加 actor 信息，自动生成的触发器将变更写入 auditstream.changes 表，CLI 负责读取导出历史。安装提供 GitHub Releases、Homebrew、npm、GHCR 及 Cargo 源码方式，发布产物附 SLSA 构建证明。需注意 session_replication_role=replica 等方式可绕过捕获，可用 auditstream verify 检测触发器漂移。",
+   "highlights": [
+    "提供 init、verify、export 等 CLI 命令，生成触发器将变更记录到 auditstream.changes 表并支持 JSONL 导出与哈希查找",
+    "支持 SQL 尾注释与 set_config 两种 actor 传输方式，在 PgBouncer 连接池下测试无 actor 泄漏",
+    "通过 --exclude 排除指定列（如 password_hash），并提供 TypeScript/Prisma/Drizzle 适配器与 MIT 许可"
+   ],
+   "use_cases": [
+    "为 PostgreSQL 应用记录数据变更历史，满足审计与合规留痕需求",
+    "区分人工操作与委托 AI 代理的变更来源（actor 及其 source）",
+    "通过 CLI 导出历史或用 verify 检测触发器被禁用/删除导致的漂移"
+   ]
+  },
+  "sha": "e165edc7c79f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

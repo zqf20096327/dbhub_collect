@@ -3721,5 +3721,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "06a48adb371b": {
+  "identity": {
+   "one_liner": "提供 PowerDNS 授权服务器、递归器与 Admin 管理界面的 Docker 镜像集合",
+   "review": "该仓库包含 pdns-mysql、pdns-pgsql、pdns-recursor 和 pdns-admin 四个 Docker 镜像，用于以容器方式运行 PowerDNS 5.x 组件。数据库后端需外接 MySQL/Postgres，通过 --link 可自动配置连接并自动初始化缺失的数据表；所有组件以 PDNS_ 前缀环境变量写入配置文件。适合需要用 Docker 部署 DNS 服务及其 Web 管理端的运维人员。",
+   "highlights": [
+    "提供 pdns-mysql、pdns-pgsql、pdns-recursor、pdns-admin 四个镜像，并有 alpine 标签版本",
+    "以 PDNS_ 或 PDNS_ADMIN_ 前缀环境变量生成对应配置文件，支持在 docker run 命令内完成配置",
+    "pdns-admin 镜像内置 Caddy 与 uWSGI，可选通过 Let's Encrypt 处理 HTTPS，数据库缺失表时自动初始化"
+   ],
+   "use_cases": [
+    "以容器方式部署 PowerDNS 授权 DNS 主/从服务器（支持 SUPERMASTER_IPS 配置从服务器 supermaster）",
+    "部署 PowerDNS 递归解析器",
+    "配合 PowerDNS Admin Web 界面管理 PowerDNS 服务器，可选用 docker-compose 示例或 Ansible playbook 构建运行"
+   ]
+  },
+  "sha": "06a48adb371b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

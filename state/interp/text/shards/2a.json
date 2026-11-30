@@ -3190,5 +3190,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "750e09fe0fd8": {
+  "identity": {
+   "one_liner": "监听以太坊内存池的鲸鱼转账追踪器，支持WebSocket流式解析与Telegram即时告警",
+   "review": "该项目订阅以太坊WebSocket RPC的newPendingTransactions，解析ETH与ERC-20转账，按USD阈值过滤，并基于17+交易所标签钱包做方向分类与交易所流入流出监测；另维护按30日风险调整PnL排名的前50聪明钱钱包名单，触发集群告警。数据存入SQLite（可换PostgreSQL），可导出CSV/XLSX/JSON。需Python 3.10+和一个WebSocket RPC端点，Telegram告警需自建bot。README注明数据来自内存池、确认前即推送。",
+   "highlights": [
+    "订阅 newPendingTransactions WebSocket 流，解码 ETH 与 ERC-20 转账，按可配置 USD 阈值过滤并经 Telegram 推送 MarkdownV2 告警",
+    "内置 17+ 交易所/机构钱包标签包，提供 to_exchange/from_exchange/wallet_to_wallet 方向分类、24 小时交易所流监测与前 50 钱包聪明钱名单（65% 胜率与 $250k PnL 门槛）",
+    "数据写入 SQLite（DSN 可换 PostgreSQL，90 天保留期），支持 CSV/XLSX/JSON 导出及 REST 统计与健康接口；断线自动重连（1s→60s 退避）"
+   ],
+   "use_cases": [
+    "监控大额及交易所方向转账并接收 Telegram 实时告警",
+    "导出告警历史与钱包摘要用于自行做链上数据分析与研究",
+    "观察聪明钱钱包的大额移动及同代币集群进场信号"
+   ]
+  },
+  "sha": "750e09fe0fd8",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

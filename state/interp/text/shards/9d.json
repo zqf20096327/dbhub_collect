@@ -3577,5 +3577,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "abe9d00d698f": {
+  "identity": {
+   "one_liner": "基于 eBPF 的 PostgreSQL 锁活动追踪工具集",
+   "review": "pg-lock-tracer 是一组基于 eBPF 的 PostgreSQL 锁追踪工具，包含表级锁、轻量锁（LWLock）、行级锁和自旋锁延迟四个追踪器，以及锁图渲染工具。它通过 UProbes 和 USDT 挂接到运行中的 PostgreSQL 进程，生成带纳秒时间戳的事件流、统计和栈跟踪，无需修改服务器。支持 PostgreSQL 15-19，需 root 权限运行，Python 3.11+ 并依赖发行版的 BPF 包（如 python3-bpfcc）。对优化构建的部分支持为实验性且仅限 x86_64，需要 DWARF 调试符号。",
+   "highlights": [
+    "提供四个独立追踪器：表级重锁、LWLock、行级锁和自旋锁延迟，覆盖不同锁层级",
+    "通过 eBPF/UProbes/USDT 附加到运行中的进程，输出纳秒级时间戳事件流、统计和栈跟踪，不修改服务器",
+    "支持在优化构建（-O2、LTO）中利用 DWARF 调试信息定位内联函数副本并挂接探针（实验性，仅 x86_64）"
+   ],
+   "use_cases": [
+    "排查后端是否阻塞在内部轻量锁（如 WALWrite、ProcArray）或自旋锁延迟上",
+    "查看哪些表或行（如 SELECT ... FOR UPDATE）被锁定、锁等待时长及是否发生阻塞",
+    "从追踪输出生成动画锁图，用于分析锁时序与争用行为"
+   ]
+  },
+  "sha": "abe9d00d698f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

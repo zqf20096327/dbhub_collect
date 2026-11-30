@@ -3253,5 +3253,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "505bf8d713e2": {
+  "identity": {
+   "one_liner": "从 SQL 字符串和 schema 推断行与参数类型的 Python 静态类型检查工具",
+   "review": "sqlty 是一个无需数据库连接的 Python 静态分析工具：读取 SQL 查询字符串与 schema dump，推断行类型和参数类型，生成 SQL[T] 注解（str 子类），交由 mypy、Pyright 或 ty 检查。引擎为 Rust（sqlparser-rs），需 Python 3.14+，行类型端到端支持 psycopg 3，其他驱动需手动标注返回值。当前为 Beta，API 可能变动。",
+   "highlights": [
+    "支持 PostgreSQL、SQLite、MySQL 方言，从 CREATE TABLE 语句推断行类型，SQL[T] 为 str 子类，查询可直接当字符串运行",
+    "包含 70+ 条 lint 规则（如 select-star、unknown-column），提供 rewrite/check/strip/breaking 等命令，支持 TypedDict、NamedTuple、dataclass、Pydantic 模型的行类型检查",
+    "提供 VS Code 扩展与语言服务器（Neovim、Vim、Helix、Emacs），并通过 Claude Code 插件提供面向编码代理的 skills"
+   ],
+   "use_cases": [
+    "仓库中保存 schema dump 或 SQL 迁移文件、直接编写原生 SQL 的 Python 项目",
+    "CI 中检测迁移导致的列类型变更（如 NULL 约束变化）引发的类型漂移",
+    "使用 aiosql、PugSQL、sqlc 等 .sql 文件工作流的代码库"
+   ]
+  },
+  "sha": "505bf8d713e2",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

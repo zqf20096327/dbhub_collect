@@ -3423,5 +3423,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4a60f35d1e86": {
+  "identity": {
+   "one_liner": "Malloy 数据模型的查询服务引擎，经 MCP 与 REST 提供统一访问",
+   "review": "Publisher 是 Malloy 语言的开源分析引擎（MIT 许可，由 Credible 维护）。用户用 Malloy 定义数据模型——数据源、关联、度量与访问控制——服务器通过 MCP 面向 AI 代理、通过 REST 面向应用与 BI 工具提供服务。查询基于模型而非原始表执行；支持 DuckDB 读取本地 CSV/Parquet/JSON/Excel，也可连接 BigQuery、Snowflake、Postgres、Databricks 等。需 Node.js 20+，可用 npx、Docker 或 Compose 运行。服务器本身无认证，访问控制依赖外置网关验证用户身份。",
+   "highlights": [
+    "提供 MCP 与 REST 两类接口：代理经 get_context、execute_query 等工具查询，应用经 REST 端点调用，并输出 OpenAPI 规范",
+    "支持 DuckDB 内置读取 CSV、Parquet、JSON、换行分隔 JSON 与 Excel，并可经连接配置接入 BigQuery、Snowflake、Postgres、Databricks、MotherDuck 等",
+    "包含 #(materialize)、#(rollup) 物化注解、#(authorize)/#(access_filter) 访问控制注解，以及 compile_model 无需重启的模型校验"
+   ],
+   "use_cases": [
+    "为 AI 代理（Claude Code、Cursor、Codex 等）提供基于统一数据模型的 MCP 查询服务",
+    "在数据仓库或本地数据文件之上构建数据模型，供应用与 BI 工具经 REST 消费",
+    "以 .malloy 标签文件声明报告与无构建 HTML 数据应用并随包发布"
+   ]
+  },
+  "sha": "4a60f35d1e86",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3637437648e2": {
+  "identity": {
+   "one_liner": "基于 Node.js 与 SQLite 的自托管轻量级 ERP 系统，含进销存与财务模块",
+   "review": "x.erp 是一个面向中小企业的自托管 ERP，包含商品库存、销售采购、往来财务和人事报表模块，数据存储在本地 SQLite。可通过 Node.js 22+ 直接运行、Docker 镜像部署（支持群晖、威联通等 NAS）、飞牛 fnOS 应用包或 Windows 安装版运行，浏览器多人访问，另有安卓客户端。模块可按需启用，默认只开启库存与商品管理，界面为简体中文。",
+   "highlights": [
+    "支持多仓库与调拨单、批次/保质期、序列号、多单位条码，成本核算可选移动加权平均或 FIFO",
+    "提供 Excel/CSV 批量导入、淘宝订单导入、条码标签与单据打印模板自定义，库存提醒可推送至企业微信、钉钉、飞书",
+    "数据存于本地 SQLite，每日自动备份并保留 30 天，支持 JSON 备份导出/导入，可离线运行"
+   ],
+   "use_cases": [
+    "在 NAS（飞牛 fnOS、群晖、威联通、Unraid、CasaOS 等）或装有 Node.js 22+ 的机器上自建进销存与财务系统",
+    "需要完全离线运行、数据留在本地的小型商户库存与采购销售管理",
+    "需要扫描枪录入、批次/序列号追踪、多仓库分账或多公司独立账套的场景"
+   ]
+  },
+  "sha": "3637437648e2",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3525,5 +3525,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c5eaacc2ff34": {
+  "identity": {
+   "one_liner": "用 Bash 编写的控制台虚拟机管理器",
+   "review": "BashVM 是一个基于 Bash 的控制台虚拟机管理器，供管理员在终端中管理虚拟机，无需重量级管理守护进程或 Web 界面。安装脚本会部署 qemu-kvm、libvirt、cloud-init、dnsmasq 等依赖包，通过 bashvm.sh 启动；虚拟机记录保存在 bashvm.db（SQLite）文件中，升级时需手动备份该文件。推荐运行在 Debian、Ubuntu 及 Raspberry Pi OS 的 64 位系统上。",
+   "highlights": [
+    "以 Bash 脚本实现，仅需终端访问即可管理虚拟机",
+    "提供 bashvm-installer.sh 安装脚本，自动安装 qemu-kvm、libvirt、cloud-init、dnsmasq、sqlite3 等依赖包",
+    "使用 bashvm.db 文件存储数据，更新时可通过复制该文件保留记录"
+   ],
+   "use_cases": [
+    "在 Debian/Ubuntu 服务器上通过终端管理虚拟机",
+    "在 Raspberry Pi（arm64）上运行虚拟机管理",
+    "不希望部署 Web 界面或重型管理守护进程的环境"
+   ]
+  },
+  "sha": "c5eaacc2ff34",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce6a7779110b": {
+  "identity": {
+   "one_liner": "面向 ClickHouse 的存储与 schema 优化建议工具，先在样本数据上试运行再应用。",
+   "review": "Granulee 读取 ClickHouse 服务器的 system 表与查询日志，提出分区键、排序键、编解码器、数据类型和跳数索引的修改建议，并在草稿库中建立基线表与候选表进行对比测量，确认后再生成 ALTER TABLE 语句。推荐使用可读 system 表的账号；仅支持 MergeTree 族表和 HTTP/HTTPS 端点。通过 Docker 运行，含 Web 界面、用户隔离和可选的 MCP 服务。",
+   "highlights": [
+    "通过 system 表扫描服务器的大小、压缩、编解码器、类型、键、跳数索引与投影，不读取表数据",
+    "在草稿数据库中用相同数据行运行基线表与候选表，测量列大小、扫描量、插入吞吐并重放真实日志查询",
+    "提供 MCP 服务器，供编码代理读取建议、试验结果与查询优化器，默认关闭"
+   ],
+   "use_cases": [
+    "在修改生产表之前，用样本文本数据量化分区、排序键或索引变更对大小、插入和查询的影响",
+    "分析查询日志中最慢的查询，将其拆分为子句并对比重写前后的执行计划",
+    "通过 MCP 让编码代理检查代码中查询的计划或比较改写方案"
+   ]
+  },
+  "sha": "ce6a7779110b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4352fe7edd0": {
+  "identity": {
+   "one_liner": "基于 ProseMirror 与 CodeMirror 的 Web DITA 1.3 结构化写作工作台",
+   "review": "DITAEditor 是面向技术文档团队的 Web DITA 1.3 结构化写作工作台，提供可视化与 XML 源码双模编辑、Keyspace/Conref/DITAVAL 单一信息源管理、本地 Git 检出锁与草稿叠加层、DITA-OT 4.x 校验及 HTML5/中文 PDF 发布。采用 MIT 许可，可通过在线站点或本地 Node 环境运行，全部数据以标准 DITA XML 为事实源。",
+   "highlights": [
+    "ProseMirror 可视化编辑与 CodeMirror 6 XML 源码双模切换，XML 往返序列化幂等且保留声明、DOCTYPE、注释等元数据",
+    "提供键空间管理、conref 复用环路检测、DITAVAL 三态条件投影，以及按 (项目, 分支, 文件) 维度的 Git 独占检出锁",
+    "调用 DITA-OT 4.x 严格校验并异步发布 HTML5 ZIP 与嵌入 Noto CJK 字体的中文 PDF"
+   ],
+   "use_cases": [
+    "编写和维护符合 DITA 1.3 标准的技术文档手册与主题",
+    "需要 conref/keyref 复用与 DITAVAL 条件过滤的单一信息源内容管理",
+    "多角色协作场景下的版本检出、双语翻译审校与发布交付"
+   ]
+  },
+  "sha": "f4352fe7edd0",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

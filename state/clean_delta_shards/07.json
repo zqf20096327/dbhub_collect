@@ -34037,5 +34037,393 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "5bc850858a93+2": {
+  "fn": "Mooncake-Labs/pg_mooncake",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    2,
+    [
+     "pg_mooncake 🥮 ",
+     " Real-time analytics on Postgres tables "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    2,
+    7
+   ],
+   [
+    "delete",
+    8,
+    9,
+    7,
+    7
+   ],
+   [
+    "equal",
+    9,
+    27,
+    7,
+    25
+   ],
+   [
+    "delete",
+    27,
+    30,
+    25,
+    25
+   ],
+   [
+    "equal",
+    30,
+    36,
+    25,
+    31
+   ],
+   [
+    "replace",
+    36,
+    37,
+    31,
+    32,
+    [
+     "outside the data directory, so `pg_basebackup` works in it (see Backups and standbys). If you"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    49,
+    32,
+    44
+   ],
+   [
+    "delete",
+    49,
+    50,
+    44,
+    44
+   ],
+   [
+    "equal",
+    50,
+    55,
+    44,
+    49
+   ],
+   [
+    "replace",
+    55,
+    56,
+    49,
+    50,
+    [
+     " bindings."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    97,
+    50,
+    91
+   ],
+   [
+    "replace",
+    97,
+    99,
+    91,
+    93,
+    [
+     " `LOAD` fail with `pg_mooncake must be loaded via shared_preload_libraries`. `pg_upgrade` loads extension libraries",
+     " to check them, so the new cluster must preload `pg_duckdb,pg_mooncake` too."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    93,
+    94
+   ],
+   [
+    "replace",
+    100,
+    101,
+    94,
+    95,
+    [
+     " repository, which is why `duckdb.allow_community_extensions` is needed."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    151,
+    95,
+    145
+   ],
+   [
+    "replace",
+    151,
+    153,
+    145,
+    147,
+    [
+     " `postgresql.conf`, restart, then `GRANT <that role> TO <user>`). `GRANT SELECT` on the mirror alone is not enough:",
+     " queries fail with `DuckDB execution is not allowed because you have not been granted the duckdb.postgres_role`."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    147,
+    148
+   ],
+   [
+    "replace",
+    154,
+    156,
+    148,
+    150,
+    [
+     " both `pg_read_server_files` and `pg_write_server_files`. Without them, reads fail with",
+     " `File system LocalFileSystem has been disabled by configuration`."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    158,
+    150,
+    152
+   ],
+   [
+    "replace",
+    158,
+    159,
+    152,
+    153,
+    [
+     "see only some of the data. See Security."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    161,
+    153,
+    155
+   ],
+   [
+    "replace",
+    161,
+    162,
+    155,
+    156,
+    [
+     "`mooncake.data_directory` setting, see Backups and standbys). This includes the Iceberg tables"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    192,
+    156,
+    186
+   ],
+   [
+    "delete",
+    192,
+    193,
+    186,
+    186
+   ],
+   [
+    "equal",
+    193,
+    200,
+    186,
+    193
+   ],
+   [
+    "replace",
+    200,
+    201,
+    193,
+    194,
+    [
+     "Known limitations has the full list."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    207,
+    194,
+    200
+   ],
+   [
+    "replace",
+    207,
+    208,
+    200,
+    201,
+    [
+     "Durability and Recovery)."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    217,
+    201,
+    210
+   ],
+   [
+    "delete",
+    217,
+    218,
+    210,
+    210
+   ],
+   [
+    "equal",
+    218,
+    258,
+    210,
+    250
+   ],
+   [
+    "replace",
+    258,
+    260,
+    250,
+    252,
+    [
+     " requires them (see Roles), and they let a role read and write any file the Postgres server can,",
+     " through DuckDB as well as through `COPY`. That includes every mirror's data files."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    252,
+    253
+   ],
+   [
+    "replace",
+    261,
+    263,
+    253,
+    255,
+    [
+     " that can read one mirror can read all of them. Limit access by controlling who has the roles above, not with",
+     " privileges on individual mirrors."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    265,
+    255,
+    257
+   ],
+   [
+    "replace",
+    265,
+    266,
+    257,
+    258,
+    [
+     "The CHANGELOG lists the other known limitations."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    290,
+    258,
+    282
+   ],
+   [
+    "replace",
+    290,
+    292,
+    282,
+    284,
+    [
+     " `CREATE TABLE AS` doesn't copy the primary key or other constraints, so add them back",
+     " (`ALTER TABLE t_heap ADD PRIMARY KEY (id);`); a partitioned source needs a primary key to be mirrored."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    294,
+    284,
+    286
+   ],
+   [
+    "replace",
+    294,
+    299,
+    286,
+    291,
+    [
+     " `$PGDATA/mooncake_local_cache/`, and, if you set `mooncake.default_bucket`, the `mooncake_<database>_ _<oid>/`",
+     " prefixes in that bucket.",
+     "4. Install 0.3.0 (see Installation). Add `pg_duckdb,pg_mooncake` to `shared_preload_libraries`, set",
+     " `wal_level = logical` and `duckdb.allow_community_extensions = true`, and restart Postgres before",
+     " `CREATE EXTENSION pg_mooncake CASCADE`."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    291,
+    292
+   ],
+   [
+    "replace",
+    300,
+    301,
+    292,
+    293,
+    [
+     "Then follow the Quick Start. See the CHANGELOG for what 0.3.0 does and its known"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    304,
+    293,
+    296
+   ],
+   [
+    "replace",
+    304,
+    328,
+    296,
+    297,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

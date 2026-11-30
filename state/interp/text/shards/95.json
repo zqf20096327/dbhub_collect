@@ -3636,5 +3636,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "737d32c9cdec": {
+  "identity": {
+   "one_liner": "自托管的 LLM 多智能体渗透测试平台，用双图结构与流量证据链记录测试过程。",
+   "review": "ARTEX 是自托管的 LLM 驱动渗透测试平台，Go 单二进制内嵌 Next.js UI，依赖 PostgreSQL。规划器将目标拆解为意图，worker 调用真实工具执行并写回资产图与探索图；发现项绑定请求/响应证据。适用于安全团队的授权测试场景；在 Docker Desktop 的 Windows/macOS 上需加载额外 overlay 才能通过隔离自检。",
+   "highlights": [
+    "事件驱动引擎循环：规划器拆解目标为意图，worker 执行后写回资产图与探索图，直到 prove_goal 关闭任务",
+    "录制 MITM 代理（:8788）与浏览器扩展捕获流量，发现项携带请求/响应证据与验证状态",
+    "支持多 LLM 供应商 worker 轮换、人工审批门、scope/deny 规则、token 与轮次预算，模型可接 Anthropic/OpenAI 兼容端点或本地 Ollama"
+   ],
+   "use_cases": [
+    "对授权目标进行多步骤自主渗透测试，需要保留每一步的流量证据",
+    "在多个 LLM 供应商之间轮换 worker 以运行并发意图任务",
+    "需要人工介入验证码、2FA 等场景的共享浏览器带外接管测试"
+   ]
+  },
+  "sha": "737d32c9cdec",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d0ecd49ccf5": {
+  "identity": {
+   "one_liner": "自托管家庭计划板应用，整合日历、家务、餐食与热敏打印晨报，API优先。",
+   "review": "Marplanner 是面向共享显示屏（壁挂平板）的自托管家庭规划应用，包含日历（含 ICS 订阅）、按日段分组的家务打卡与连续记录、餐食计划、提醒等功能。可选功能以插件形式在管理后台启用。特点是通过 Web Bluetooth 直接向蓝牙热敏打印机发送 ESC/POS 指令，为每个孩子生成纸质晨报，无需打印服务器。数据存于 SQLite，支持 Docker 部署与 Render/Koyeb 等一键云演示，界面支持英语和西班牙语。默认凭据为公开示例值，实际部署需自行设置 MP_ACCESS_TOKEN、MP_BOOTSTRAP_KEY 等环境变量，且服务拒绝同一数据库上启动第二个进程。",
+   "highlights": [
+    "提供共享日历（本地事件加 ICS 订阅）、家务打卡与连续记录、每周餐食计划、提醒与每日消息",
+    "通过 Web Bluetooth 向热敏打印机发送 ESC/POS 指令生成个性化晨报，包含事件、天气、家务连续记录及 20 余种趣味内容块",
+    "API 优先设计，UI 使用与文档化 HTTP API 相同的接口，支持 OpenAPI 文档、插件启停、备份恢复与 Docker 部署"
+   ],
+   "use_cases": [
+    "在壁挂平板（kiosk 模式）上展示家庭共享日历、家务板和餐食菜单",
+    "每日早晨自动为每个孩子打印包含日程、天气和互动内容的纸质晨报便条",
+    "自托管部署（Docker、Render、Koyeb、DigitalOcean）以集中管理家庭成员的日程与日常事务"
+   ]
+  },
+  "sha": "9d0ecd49ccf5",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

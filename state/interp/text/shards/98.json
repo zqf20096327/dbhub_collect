@@ -3372,5 +3372,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ddbc422320f4": {
+  "identity": {
+   "one_liner": "一个包含30万+金融符号的开源CSV数据库，覆盖七类资产",
+   "review": "FinanceDatabase 是一个覆盖股票、ETF、基金、指数、货币、加密货币和货币市场共 305,598 个符号的开源数据库，数据以 CSV 文件存储，可经 pip 安装并通过 Python API 查询。它明确不提供实时基本面或行情数据，而用于按国家、行业、板块等产品维度检索符号，常与 Finance Toolkit 配合使用。各资产类别数据每周从交易所及市场来源更新。",
+   "highlights": [
+    "提供七类资产共 305,598 个符号，以 CSV 文件存储，社区可读可编辑，无需 API 密钥",
+    "每个资产类别提供 select（按类别过滤）、search（全文搜索）和 show_options（查看可选值）三种函数，支持 pandas 或 Polars DataFrame 返回",
+    "支持 only_primary_listing 与 exclude_delisted 参数，可只保留公司在其本国主交易所的主上市记录"
+   ],
+   "use_cases": [
+    "按板块、行业、国家等维度浏览和筛选金融产品，寻找市场上不易发现的标的",
+    "将检索到的代码输入 Finance Toolkit 等工具，进行基本面或竞争分析的数据输入",
+    "通过 MCP Server 在 AI 编程助手中直接查询数据库，无需编写代码"
+   ]
+  },
+  "sha": "ddbc422320f4",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "057d68858cca": {
+  "identity": {
+   "one_liner": "Go 编写的 MetaTube SDK 与 RESTful API 服务器，抓取并处理元数据",
+   "review": "metatube-sdk-go 用 Go 实现 MetaTube 的 SDK 和 API 服务器，提供 RESTful 接口，面向需要元数据抓取与整合的开发者。项目包含 30+ 个数据源提供者，支持文本翻译与图像处理（自动裁剪、徽章、人脸检测、图像哈希），基于 gin、colly、gorm、pigo 等库实现，数据库支持 SQLite 和 PostgreSQL。安装需 Go 1.27+，通过 go get 引入。README 未列出部署配置细节，需参阅官方文档。",
+   "highlights": [
+    "提供 RESTful API，内置 30+ 个数据源 provider",
+    "支持 SQLite 与 PostgreSQL 两种数据库",
+    "图像处理能力包含自动裁剪、徽章、人脸检测与图像哈希"
+   ],
+   "use_cases": [
+    "为 Emby/Jellyfin 等媒体服务器提供元数据 API 服务",
+    "作为 Go SDK 集成到自建的抓取/刮削工具链",
+    "需要文本翻译与人脸检测等图像处理的元数据管道"
+   ]
+  },
+  "sha": "057d68858cca",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d35c18ac6ad3": {
+  "identity": {
+   "one_liner": "基于 Clean Architecture 的 ASP.NET 11.0 Web API 项目模板，集成 gRPC 与 SignalR",
+   "review": "该项目是一个用于快速启动新项目的 ASP.NET 11.0 模板，采用 Clean Architecture 与领域驱动设计，使用 MediatR 实现进程内消息传递。内置 Identity 用户管理、JWT 认证与刷新令牌机制，数据库使用 PostgreSQL，支持 dotnet-ef 迁移建库。适用于需要 Web API、gRPC、SignalR 及 MCP 端点的 .NET 后端开发者。注意 Swagger 在 PATH_BASE 非 '/' 时不可用，非开发环境必须配置至少 64 字节的 JWT 签名密钥，否则启动失败。",
+   "highlights": [
+    "提供 REST API、gRPC 服务与 SignalR 三种通信方式，并包含 MCP 服务器端点",
+    "JWT 认证包含刷新令牌轮换机制：令牌以 SHA-512 哈希存储、单次使用，异常刷新会撤销该用户全部刷新令牌；登录与刷新接口按客户端 IP 限流",
+    "使用 Clean Architecture 分层，配合 MediatR、Command 与 Decorator 模式，包含 320 个测试用例，集成 CircleCI 与 Kubernetes 部署配置"
+   ],
+   "use_cases": [
+    "以该模板快速初始化采用 Clean Architecture 的 ASP.NET 新项目",
+    "搭建需要 JWT 认证、用户账户管理（创建、锁定、密码重置）的后端服务",
+    "部署到 Kubernetes 并通过 ingress 前缀路径运行的服务（需设置 PATH_BASE 环境变量）"
+   ]
+  },
+  "sha": "d35c18ac6ad3",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af412c16178e": {
+  "identity": {
+   "one_liner": "基于 React 与 Spring Boot 的校园图书馆借阅管理系统",
+   "review": "该系统面向校园图书馆，提供成员借书与馆员管理两套工作区：React 18 前端经 Axios 调用 Spring Boot 3 REST API，数据存储于 MySQL 8.4。核心机制包括 JWT 认证与角色校验、行锁+事务保证的借还与罚金结算、Flyway 迁移和审计日志。部署通过 Docker Compose 一键启动 MySQL、API 与 Nginx 前端；本地开发默认使用 H2 文件数据库并禁用 Flyway。",
+   "highlights": [
+    "支持 JWT 登录、BCrypt 密码哈希、API 端角色校验，以及登录、目录变更、借还、罚金操作的数据库审计记录",
+    "借还流程使用串行化限额检查与行锁，罚金评估与归还同事务完成，支持按日罚金、宽限期、部分还款与馆员减免",
+    "包含 Flyway 迁移、HikariCP 连接池、定时提醒任务、可选 SMTP 邮件，以及馆员报表与交易 CSV 导出"
+   ],
+   "use_cases": [
+    "校园或小型图书馆的图书目录、借阅、罚金与通知管理",
+    "需要 Docker Compose 快速部署的图书馆 Web 应用实践",
+    "学习 Spring Boot 3 + React 18 + Flyway + JWT 组合的全栈参考项目"
+   ]
+  },
+  "sha": "af412c16178e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

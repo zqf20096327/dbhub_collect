@@ -3350,5 +3350,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7f2da78344cd": {
+  "identity": {
+   "one_liner": "基于知识图谱的本地优先 AI agent 记忆库，数据存于单个 SQLite 文件。",
+   "review": "CortexDB 是一个用 Go 编写的 agent 记忆存储，面向 Claude Code、Codex 等编码 agent，以插件或 gRPC 服务器方式部署，多个 agent 和机器可共享同一记忆。它以单个 SQLite 文件存储数据，内置知识图谱、本体约束与全文检索，工作流以 DAG 记录每次调用。无需嵌入模型即可运行，接入模型后支持语义搜索。",
+   "highlights": [
+    "以单个 SQLite 文件存储，支持知识图谱查询（SPARQL、Cypher）及本体、推理和历史功能",
+    "通过 cortexdb-grpc 服务器让多个 agent 与多台机器共享同一记忆，偏好与决策在下次提示前被召回",
+    "提供 Web 实时视图展示图谱、召回记录与变更；MCP 工具均可从命令行调用"
+   ],
+   "use_cases": [
+    "为编码 agent（Claude Code、Codex、Antigravity）添加跨会话、跨机器的持久记忆",
+    "在无嵌入模型的本地环境中记录和检索 agent 的偏好、决策与项目事实",
+    "需要以 DAG 节点记录推理、执行、决策与验证过程并保留追加式调用日志的 agent 工作流"
+   ]
+  },
+  "sha": "7f2da78344cd",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91525064859f": {
+  "identity": {
+   "one_liner": "单二进制高并发 OLTP 数据库服务器，原生执行 T-SQL 与存储过程",
+   "review": "LionSQL 是用 Go 编写的单文件 OLTP 数据库服务器，可同时监听 PostgreSQL v3（5433 端口）与 MSSQL TDS（1433 端口）两种协议，并提供存储过程、触发器等 T-SQL 过程化能力。它提供内存 OCC 与 WiredTiger MVCC 两种存储引擎、内置 Web 管理界面与 REST API，支持 macOS、Linux 和 Windows，采用 GPL v3 许可证。构建需 Go 1.26 以上，WiredTiger 后端需另装开发库。",
+   "highlights": [
+    "支持 PGWire v3（:5433）与 TDS（:1433）双线协议，兼容 psql、SSMS、DBeaver、GORM、Prisma 等客户端",
+    "提供 CREATE PROCEDURE、标量/表值函数、AFTER/INSTEAD OF 触发器，以及 IF...ELSE、WHILE、TRY...CATCH、游标等 T-SQL 过程化语法",
+    "内置内存 OCC 引擎与 WiredTiger MVCC 磁盘引擎两种存储后端，并支持 WAL 流复制与在线热备份"
+   ],
+   "use_cases": [
+    "需要在不安装完整 SQL Server 的情况下运行 T-SQL 存储过程与脚本的场景",
+    "希望用 psql/pgx/GORM 等生态工具直接连接的应用开发环境",
+    "需要单二进制部署数据库加 Web 管理界面与静态前端托管的小型部署场景"
+   ]
+  },
+  "sha": "91525064859f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ec342973a1e": {
+  "identity": {
+   "one_liner": "面向 Docker 部署 Vaultwarden 的交互式备份恢复工具，含 age 加密与异地同步",
+   "review": "该工具用于备份以 Docker 部署的 Vaultwarden（SQLite）实例：自动发现容器与 /data 挂载路径，短暂停止服务后打包完整数据目录并用 age 公钥加密、附带签名与 SHA256 校验，可同步到 GitHub 私有仓库或 WebDAV，由 systemd timer 定时执行。适用于 Ubuntu/Debian 上自托管的个人或小型实例，要求 root 或 sudo 权限。不支持 MySQL/PostgreSQL 数据库、Podman 或非 /data 布局。",
+   "highlights": [
+    "使用 age 公钥加密完整 /data 目录并生成带签名的 SHA256 校验文件，恢复、验证和读取清单时验签",
+    "支持 GitHub 私有仓库和 WebDAV 两种独立远端目标，共用一次快照，上传失败进入待补传队列",
+    "恢复前对当前 /data 做加密回滚快照，在 /dev/shm tmpfs 中执行恢复演练，不写明文到持久磁盘"
+   ],
+   "use_cases": [
+    "为 Ubuntu/Debian VPS 上通过 Docker Compose、docker run 或 1Panel 部署的 Vaultwarden 实例建立定时加密备份",
+    "通过 age 加密备份与 GitHub Private 仓库或 WebDAV 实现异地存储和灾难恢复",
+    "在升级 Vaultwarden 或更换服务器前执行备份验证与恢复演练，确认备份可用"
+   ]
+  },
+  "sha": "0ec342973a1e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

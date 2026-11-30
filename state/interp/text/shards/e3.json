@@ -3596,5 +3596,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eff54c32e1fd": {
+  "identity": {
+   "one_liner": "自托管开源数据平台，用 Docker Compose 封装 Elasticsearch 与 PostgreSQL 全链路数据栈。",
+   "review": "NYX 是面向在野外采集数据的组织的自托管数据平台，通过单个 Docker Compose 栈整合表单采集、数据摄取、存储、分析与报告。组件包括 PostgreSQL 11.4、Elasticsearch 9.5、ActiveMQ、Apache Camel、Node-RED、Kibana/Grafana、Jasper 报表与 Jupyter。移动端应用已弃用不再部署。要求 Linux 主机至少 8 GB 内存，仓库仅为部署模板，含演示凭据，公开部署前需更换密码与证书。",
+   "highlights": [
+    "通过 Docker Compose 一键部署完整技术栈：nginx/OpenResty 终结 TLS 并路由，Python REST API 提供 Swagger UI，PostgreSQL 存储事务数据，Elasticsearch 支持搜索与分析（含 /_sql 接口）",
+    "内置数据处理与运维组件：Apache Camel 与 Node-RED 负责数据清洗和加载，ActiveMQ 处理异步消息，Logstash、ElastAlert、Cerebro 和集中日志实现监控",
+    "提供定时报告生成（Jasper 输出 PDF/XLS）与数据科学环境（Jupyter/Anaconda），Kibana、Grafana、Jupyter 共享同一数据源"
+   ],
+   "use_cases": [
+    "需要在本地或自有云账户部署离线数据采集、ETL、分析与报表的端到端平台",
+    "为 Vue.js Web 界面（nyx_ui）和 Python REST API（nyx_rest）等独立子仓库的应用开发提供现成的底层基础设施",
+    "需要按计划生成纸质报表（PDF/XLS）并通过 Kibana/Grafana 仪表盘和 Jupyter 分析同一份数据的团队"
+   ]
+  },
+  "sha": "eff54c32e1fd",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d173eb1e7d7e": {
+  "identity": {
+   "one_liner": "自托管的 TeslaMate 移动端伴侣仪表盘，读取其 PostgreSQL 数据。",
+   "review": "Mate4Mobile 是配合既有 TeslaMate 安装运行的自托管 Web 应用，通过受限只读角色读取其 PostgreSQL 数据库，在手机和桌面呈现电池、行程与充电记录。以 Node.js 后端加无框架前端实现，可作 PWA 安装；不调用 Tesla API、不向车辆发送指令，也不改动 TeslaMate 本身。",
+   "highlights": [
+    "读取既有 TeslaMate PostgreSQL 数据库，通过仅具备十张表 SELECT 权限的读者角色访问，不接触 tokens 表",
+    "提供行程地图、停放能耗、Wh/km 与温度散点、充电功率曲线、月度能耗费用和年度里程日历等 Explore 视图",
+    "支持 12 种界面语言、多种货币格式、7 种车型预设与 39 种车漆选择，偏好保存在服务端并跨浏览器同步"
+   ],
+   "use_cases": [
+    "已有 TeslaMate 用户希望在手机上以 PWA 方式查看车辆状态与历史记录",
+    "需要按电池化学类型（如 LFP）获取充电建议并分析充电成本与能耗",
+    "希望在自建服务器上集中管理仪表盘偏好，供多设备登录使用同一配置"
+   ]
+  },
+  "sha": "d173eb1e7d7e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

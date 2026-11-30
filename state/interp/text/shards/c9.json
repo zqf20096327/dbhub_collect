@@ -3110,5 +3110,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9fb205ffef98": {
+  "identity": {
+   "one_liner": "Go 的免 cgo SQLite 驱动，兼容 database/sql 并内置 S3 复制",
+   "review": "这是一个 Go 语言的 SQLite 驱动，无需 cgo 与 C 编译器，可将 SQLite 的 C 代码编译为 Go 汇编，兼容 database/sql，并内置向 S3/R2 实时复制的能力。面向需要在单台 VPS 上部署单一静态二进制、数据存于 SQLite 的 Go 开发者。当前为 v0.1，README 注明 API 在 v1 前可能变动。驱动默认将文件置于 WAL 模式，写事务通过 BEGIN IMMEDIATE 排队获取写锁。",
+   "highlights": [
+    "以 CGO_ENABLED=0 构建，无需 C 编译器，支持交叉编译为单一静态二进制",
+    "同一进程内的写操作按顺序排队等待写锁，写入合并且默认 busy 超时为 5 秒",
+    "内置实时复制：每次提交约一秒后写入 S3、Cloudflare R2 或 MinIO，上传不阻塞写入，恢复时执行完整性检查，且复制文件布局与 Litestream 兼容"
+   ],
+   "use_cases": [
+    "需要在无 C 编译器环境下（scratch 容器、跨平台编译）构建含 SQLite 的 Go 单二进制应用",
+    "单 VPS 部署且需要数据定期备份到 S3 兼容存储的应用",
+    "多协程并发读写 SQLite、希望按队列顺序处理写锁的场景"
+   ]
+  },
+  "sha": "9fb205ffef98",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

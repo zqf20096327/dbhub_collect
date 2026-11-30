@@ -3834,5 +3834,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2f45e4fd21ca": {
+  "identity": {
+   "one_liner": "Taskiq 的 PostgreSQL 集成库，支持四种驱动实现消息代理、结果后端与调度",
+   "review": "taskiq-postgres 为 Taskiq 任务队列框架提供 PostgreSQL 集成，包含基于 LISTEN/NOTIFY 的消息代理、可配置保留期的结果后端和持久化的 cron 式调度源，支持 asyncpg、psycopg3、psqlpy、aiopg 四种驱动，各驱动接口一致，切换时仅需更改 import。安装方式为 pip 按驱动选对应的 extra 依赖。README 注明项目动机是为多种驱动的 Taskiq 集成提供统一接口。",
+   "highlights": [
+    "提供基于 PostgreSQL LISTEN/NOTIFY 的消息代理和可配置保留期的任务结果持久化存储",
+    "支持 asyncpg、psycopg3、psqlpy、aiopg 四种驱动，安装时按驱动选择对应 extra",
+    "支持自定义表名、字段类型和连接选项，并提供 Pickle、JSON 等多种序列化方式"
+   ],
+   "use_cases": [
+    "在已使用 PostgreSQL 的项目中为 Taskiq 添加消息代理、结果存储或定时调度",
+    "需要在不同 PostgreSQL 驱动间切换或保持统一接口的 Taskiq 应用",
+    "需要 cron 式任务调度且调度记录持久化到 PostgreSQL 的场景"
+   ]
+  },
+  "sha": "2f45e4fd21ca",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82d137fddb65": {
+  "identity": {
+   "one_liner": "受 Django 启发的 Go 显式式 Web 框架，含 ORM、迁移与管理后台",
+   "review": "tanGO 是一个面向 Go 开发者的 Web 框架，通过结构体标签定义模型，从同一份代码生成类型化迁移、服务端渲染管理后台与 JSON API。脚手架产出的是用户拥有的普通 Go 代码，运行时不做代码生成。项目处于 v0.x 预发布阶段，minor 版本在弃用窗口后仍可能破坏 Covered API，README 提示阅读 Limitations 章节后再依赖。",
+   "highlights": [
+    "模型以 Go 结构体标签定义，支持 SQLite/PostgreSQL/MySQL，提供 CRUD、外键、两层校验与级联删除",
+    "内置服务端渲染 admin（分页、搜索、过滤、排序，带 CSRF 与限流的会话登录）及 tango CLI（makemigrations/migrate/shell/admin 等子命令）",
+    "从路由生成 OpenAPI 3.1 文档与 Swagger UI，可选 accounts、mail、storage（本地/S3）、cache（进程内/Redis/Memcached）等组件"
+   ],
+   "use_cases": [
+    "需要 Django 式管理后台与类型化迁移的 Go 后端服务",
+    "JSON API 与单页应用后端（accounts JSON 模式、JWT bearer、速率限制）",
+    "需要文件上传（本地磁盘/S3）、缓存、WebSocket 房间等组件的中型 Web 项目"
+   ]
+  },
+  "sha": "82d137fddb65",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55f28684f249": {
+  "identity": {
+   "one_liner": "面向 Claude Code/Codex/Cursor 的硬性工作流门禁工具，用 Hooks、SQLite 状态机与 SHA-256 快照约束 AI 编码流程",
+   "review": "SpecLock 是一个以 Python 3.9+ 编写、仅依赖标准库与 SQLite 的工作流门禁插件，通过宿主 Hooks 拦截未批准的编辑，自行运行 verify 命令并将退出码绑定到工作区 SHA-256 快照，文件变更后凭证自动标记为 stale。它按 Light/Standard/Full 分层管理任务，代理停在“评审通过、待人工验收”状态，证据存于本地 .speclock/ 目录，跨会话可恢复。",
+   "highlights": [
+    "无 mark-pass 命令：引擎以 argv 方式直接运行 verify 命令，记录退出码并绑定工作区 SHA-256 快照，文件变更后凭证自动失效",
+    "通过宿主 Hooks 与 SQLite 状态机阻止未批准的编辑、未读项目标准和被跳过的检查，状态可在会话或代理切换后恢复",
+    "提供本地只读 Dashboard，展示分层、待办、验证结果与评审证据，支持 status/history 查询与 render-md 导出 Markdown 评审报告"
+   ],
+   "use_cases": [
+    "约束 AI 编码代理必须先读取项目标准、确认范围并跑完检查后才能提交实现",
+    "任务需跨会话或更换代理继续时，从引擎状态而非聊天记录恢复进度",
+    "团队要求人工最终验收、需要留存每轮任务的检查与评审证据记录"
+   ]
+  },
+  "sha": "55f28684f249",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e67a39c956a4": {
+  "identity": {
+   "one_liner": "面向土耳其银行的自托管个人财务应用，读取账单并本地OCR记账",
+   "review": "HesapKitap 是一个运行在用户自有服务器上的个人财务管理应用，面向土耳其银行用户。它解析信用卡账单、账户流水、收据和发票，通过余额链和对账方程验证读取结果；无 AI 密钥时使用本地 Tesseract OCR。技术栈为 Python 3.12、FastAPI、React 19、SQLite，以 Docker 部署，许可证为 PolyForm Noncommercial，目前处于 Beta 阶段。",
+   "highlights": [
+    "支持解析信用卡账单、账户流水、收据和发票，通过余额链与对账方程逐分验证读取结果；无 AI 密钥时使用本地 Tesseract OCR 处理收据",
+    "内置 VakıfBank、Kuveyt Türk 读取器，含 Akbank、Garanti BBVA 等社区模板，其他银行可通过通用读取器学习规则或可选 Gemini 解析",
+    "提供 3–12 个月规划、税前到税后工资计算、分期管理、金/外币追踪、储蓄罐、利息提醒及按 Hanefî/Shâfiî 规则的天课计算"
+   ],
+   "use_cases": [
+    "在自有服务器或家庭设备上管理土耳其银行账户的收支、账单与预算",
+    "需要将信用卡账单、账户流水 PDF 及收据照片自动导入并去重对账",
+    "家庭多人共用部署时隔离各自财务数据，并统一管理天课、施舍与债务/债权记录"
+   ]
+  },
+  "sha": "e67a39c956a4",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

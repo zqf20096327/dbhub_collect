@@ -35292,5 +35292,605 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "906c635dc308+2": {
+  "fn": "wasabihu/cairnkit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "CI",
+     "License: MIT",
+     "Python 3.12+"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    14,
+    5,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "中文说明"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    22,
+    15,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "Five steps: source ticket, read, pending draft, human review, host save"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    23,
+    24
+   ],
+   [
+    "replace",
+    24,
+    26,
+    24,
+    26,
+    [
+     "Watch the 35-second walkthrough ·",
+     "Run the example and choose approve or reject"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    45,
+    26,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     " person, their roles and the record being worked on in a `ToolContext`."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    46,
+    47
+   ],
+   [
+    "replace",
+    47,
+    49,
+    47,
+    49,
+    [
+     " and allowed roles. Your proposal handler creates drafts; your application implements",
+     " approval and persistence. The access label alone does not enforce human review."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    49,
+    50
+   ],
+   [
+    "replace",
+    50,
+    51,
+    50,
+    51,
+    [
+     " limits, prompt-injection scanning and frozen snapshots, ported from Hermes Agent."
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    51,
+    52
+   ],
+   [
+    "replace",
+    52,
+    53,
+    52,
+    53,
+    [
+     " incremental structured summaries, real token anchors, cooldowns and verbatim user quotes."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    53,
+    54
+   ],
+   [
+    "replace",
+    54,
+    57,
+    54,
+    57,
+    [
+     " no database, no vector store: storage and permissions stay in your application. The",
+     " optional `knowledge` module adds document search on SQLite (standard library) and,",
+     " if you want it, local vector search; the database file is still yours."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    57,
+    60
+   ],
+   [
+    "replace",
+    60,
+    67,
+    60,
+    67,
+    [
+     "|Dimension|cairnkit|Hermes Agent|PydanticAI|LangGraph|",
+     "|---|---|---|---|---|",
+     "|Primary target|Multi-user business web backends|Personal CLI & multi-platform assistant|General typed Python agent SDK|Graph-based workflow orchestration|",
+     "|Identity & scope|Host-injected `ToolContext` (user, roles, record scope)|Single local operator & workspace|App dependency injection (`RunContext`)|Custom state schema per graph|",
+     "|Write review boundary|Built-in `propose` access tier + host approval/version check|Local confirmations & sandbox controls|Custom tool wrappers / Deferred tools|Interrupt / breakpoint nodes|",
+     "|Memory & long context|Hermes snapshot, compaction, archival projection & bounded consolidation|Built-in `MEMORY.md`, files & session store|Message history processors|Checkpointers & store interfaces|",
+     "|Core dependencies|`stdlib` + `httpx`|Full CLI/gateway agent suite|`pydantic`, model SDKs, etc.|Graph runtime & LangChain Core|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    67,
+    70
+   ],
+   [
+    "replace",
+    70,
+    91,
+    70,
+    91,
+    [
+     "|Area|Module|What it does|",
+     "|--------------------|----------------------------|--------------------------------------------------------------------------------------------------------------|",
+     "|Agent loop|`loop.py`|Model → tools → model, streaming, a forced plain answer when the step budget runs out|",
+     "|Tools|`tools.py`|Schema, handler, access level, allowed roles; identity is injected, never taken from the model|",
+     "|Loop protection|`guardrails.py`|Warns or stops on repeated failing calls and identical results|",
+     "|System prompt|`prompt.py`|Stable / context / volatile layers, assembled once per conversation for prompt caching|",
+     "|Memory|`memory.py`, `memory_ops.py`, `memory_layers.py`, `memory_archive.py`, `memory_consolidation.py`, `memory_governance.py`|Bounded snapshots, write screening, provenance & commit guards, ordinal layers, archive projections, and bounded consolidation (design)|",
+     "|History search|`search.py`|One tool, four modes (search, read, context, browse); no model calls|",
+     "|Skills|`skills.py`|`SKILL.md` folders, shown on demand, scanned for injection when loaded|",
+     "|Context compression|`compression.py`|Four-phase compaction with incremental summaries and per-conversation `CompressionState`|",
+     "|Output elision|`elision.py`|Deterministic tool-output elision (JSON/CSV/log/text + custom), scoped SQLite recall (`recall_tool_output`), and recall-rate calibration|",
+     "|Background review|`review.py`|After a turn, a forked agent decides whether anything should be remembered|",
+     "|Delegation|`delegate.py`|Hand a focused task to a specialist agent and get back only its answer (one level deep)|",
+     "|Skill curation|`curator.py`|Marks unused skills stale, suggests archives and merges; returns a plan, you decide|",
+     "|Injection scanning|`security.py`|Prompt injection, hidden characters and exfiltration patterns|",
+     "|Titles|`titles.py`|Instant title, upgraded by a small model; never overrides a title the user typed|",
+     "|Models|`llm/`|OpenAI-compatible client (streaming), OpenRouter, error classification, fallback chain, offline scripted model|",
+     "|Cost|`pricing.py`|Uses the provider's reported cost, otherwise a price table|",
+     "|Agent definitions|`agents.py`|One folder per agent: `agent.toml` + `SOUL.md`|",
+     "|Documents (optional)|`documents.py`|PDF, Word, Excel and text to Markdown, with size and zip-bomb limits|",
+     "|Knowledge (optional)|`knowledge/`|Searchable documents in SQLite: chunks by heading, English and Chinese keyword search, optional local vectors, scope filters, retrieval evaluation (design)|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    98,
+    91,
+    98
+   ],
+   [
+    "replace",
+    98,
+    102,
+    98,
+    99,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    121,
+    99,
+    118
+   ],
+   [
+    "replace",
+    121,
+    125,
+    118,
+    119,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    133,
+    119,
+    127
+   ],
+   [
+    "replace",
+    133,
+    145,
+    127,
+    128,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    149,
+    128,
+    132
+   ],
+   [
+    "replace",
+    149,
+    159,
+    132,
+    142,
+    [
+     "|Example|Shows|",
+     "|------------------------------------------------------|----------------------------------------------------------|",
+     "|examples/minimal.py|The smallest complete agent with one tool|",
+     "|examples/approval.py|Read a ticket, propose a change, approve or reject in the host|",
+     "|examples/web_approval.py|Minimal HTTP/ASGI + SQLite + SSE approval flow with 403/409/200 checks|",
+     "|examples/zero_call_memory.py|Zero-call screening, ordinal layering, archive projection, and overflow merge|",
+     "|examples/recallable_elision_demo.py|Deterministic tool-output elision, tenant/session-scoped SQLite recall, and recall-rate calibration|",
+     "|examples/read_document.py|Reading a PDF, Word or Excel file into Markdown|",
+     "|examples/knowledge.py|Search a fictional English and Chinese handbook and print the retrieval report (`--vectors` adds local embeddings)|",
+     "|examples/verify_citations.py|A read tool that checks a draft's DOIs and PMIDs with claimcite before review (needs network: `uv run --with claimcite python examples/verify_citations.py`)|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    164,
+    142,
+    147
+   ],
+   [
+    "replace",
+    164,
+    165,
+    147,
+    148,
+    [
+     " as `run(system_prompt=...)` on later turns so the provider's prompt cache keeps working."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    175,
+    148,
+    158
+   ],
+   [
+    "replace",
+    175,
+    186,
+    158,
+    159,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    192,
+    159,
+    165
+   ],
+   [
+    "replace",
+    192,
+    194,
+    165,
+    167,
+    [
+     " under a fixed character/item ceiling (skipping prompt injections and duplicate IDs) so",
+     " mid-conversation writes never invalidate provider prompt caches."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    167,
+    168
+   ],
+   [
+    "replace",
+    195,
+    197,
+    168,
+    170,
+    [
+     " `plan_operations` directly; adding `layer_facts` + `compact_entries` resolves lossless",
+     " normalization and same-fact deduplication with `attempts=0` when the result fits `limit`."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    170,
+    171
+   ],
+   [
+    "replace",
+    198,
+    200,
+    171,
+    173,
+    [
+     " detailed recent/protected items plus grouped topic summaries (`WorkingMemory`) while keeping",
+     " every original record intact for scoped retrieval."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    173,
+    174
+   ],
+   [
+    "replace",
+    201,
+    204,
+    174,
+    177,
+    [
+     " `minimum_chars` does not prove `capacity_unreachable`), `consolidate_memory` runs up to 3",
+     " structured selection proposals with `render_group`, 95% over-removal guards, and host",
+     " `validate` checks before returning an atomic `MemoryPlan`."
+    ]
+   ],
+   [
+    "equal",
+    204,
+    206,
+    177,
+    179
+   ],
+   [
+    "replace",
+    206,
+    208,
+    179,
+    181,
+    [
+     "docs/memory-design.md. See",
+     "examples/zero_call_memory.py for an offline runnable walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    215,
+    181,
+    188
+   ],
+   [
+    "replace",
+    215,
+    220,
+    188,
+    189,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    223,
+    189,
+    192
+   ],
+   [
+    "replace",
+    223,
+    224,
+    192,
+    193,
+    [
+     " visible sheet (dates as `2026-11-07`); PDF text is marked `[Page N]`."
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    193,
+    194
+   ],
+   [
+    "replace",
+    225,
+    226,
+    194,
+    195,
+    [
+     " and scanned PDFs get their own error codes so your UI can explain what to do."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    227,
+    195,
+    196
+   ],
+   [
+    "replace",
+    227,
+    228,
+    196,
+    197,
+    [
+     " macros and formulas never run."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    197,
+    198
+   ],
+   [
+    "replace",
+    229,
+    230,
+    198,
+    199,
+    [
+     " Docling, an OCR service) without changing callers."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    234,
+    199,
+    203
+   ],
+   [
+    "replace",
+    234,
+    235,
+    203,
+    204,
+    [
+     "Hermes Agent v0.23.0 (MIT, Nous Research):"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    240,
+    204,
+    209
+   ],
+   [
+    "replace",
+    240,
+    242,
+    209,
+    211,
+    [
+     "docs/hermes-porting.md for the map and",
+     "docs/upgrading-hermes.md for following new Hermes releases."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    250,
+    211,
+    219
+   ],
+   [
+    "replace",
+    250,
+    251,
+    219,
+    220,
+    [
+     " your code. CHANGELOG.md says what to change."
+    ]
+   ],
+   [
+    "equal",
+    251,
+    259,
+    220,
+    228
+   ],
+   [
+    "replace",
+    259,
+    260,
+    228,
+    229,
+    [
+     "See CONTRIBUTING.md. Security reports: SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    262,
+    229,
+    231
+   ],
+   [
+    "replace",
+    262,
+    265,
+    231,
+    232,
+    [
+     "MIT, see LICENSE. Ported Hermes Agent code keeps its MIT notice in"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

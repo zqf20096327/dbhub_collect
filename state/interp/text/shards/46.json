@@ -3023,5 +3023,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "223e7c1faab0": {
+  "identity": {
+   "one_liner": "零依赖 Rust CLI，将反编译源码索引进 SQLite 供命令行检索。",
+   "review": "gamedb 是一个单一原生命令行工具，把 C/C++/Java/C# 反编译源码目录解析后写入 SQLite，支持函数搜索、读取、调用图与模块查询，面向需要用 shell/agent 考察代码库的人。除源码目录外还能通过 IDA MCP 与 ghidra-cli 索引 .i64/.idb/.gpr 数据库。构建依赖 Rust 工具链与 C 链接器；SQLite 使用系统自带库而非内置，索引按名称解析调用边，不做类型推断。",
+   "highlights": [
+    "单个 Rust 可执行文件，Cargo 无依赖段，通过 FFI 使用系统 SQLite，正则与参数解析为内置实现",
+    "支持目录增量索引（mtime+size 跳过未变文件，单事务写入），以及经 IDA MCP / ghidra-cli 导出的数据库索引",
+    "提供 search、read、strings、graph、modules、stats 等子命令，支持 --json、--db、--timeout 等全局参数"
+   ],
+   "use_cases": [
+    "在 shell 中查询反编译游戏的函数定义、字符串字面量与调用关系",
+    "对 IDA/Ghidra 分析结果建立可增量刷新的 SQLite 索引",
+    "通过模块分类（自动派生或自定义 modules.txt 规则）了解代码库组成"
+   ]
+  },
+  "sha": "223e7c1faab0",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db0994293956": {
+  "identity": {
+   "one_liner": "基于 Node.js/Express 与 SQL 的学生学籍管理系统",
+   "review": "Scolarité Pro 是一个客户端-服务器架构的学生管理应用，用于集中管理学生、专业方向与学年周期数据。后端为 Node.js + Express + SQL 数据库，前端为原生 HTML/CSS/JavaScript。提供仪表盘统计、学生注册、按首字母筛选、专业与学年 CRUD 及 CSV 导出。需本地配置 SQL 服务器与环境变量后运行；采用专有许可，仅限内部行政使用。",
+   "highlights": [
+    "提供基于 SQL 实时查询的仪表盘统计、学生注册（服务端校验）与专业/学年的完整 CRUD 操作",
+    "支持数据 CSV 导出与备份机制，前端使用 startsWith() 在 DOM 上实现按首字母的即时筛选",
+    "采用 Mobile-First 响应式界面，使用 Inter 字体、SVG 图标和内置通知反馈"
+   ],
+   "use_cases": [
+    "高校或培训机构集中管理学生、专业与学年周期数据",
+    "按首字母快速检索学生名单并进行增删改查",
+    "定期导出学籍数据为 CSV 用于备份或归档"
+   ]
+  },
+  "sha": "db0994293956",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec05385a8c0e": {
+  "identity": {
+   "one_liner": "NoteSphere 笔记应用的 PHP 8.1 REST API 后端",
+   "review": "这是为 React 前端 notesphere-frontend 提供服务的 REST API，实现注册登录、会话管理、笔记增删改查、置顶、回收站恢复、标签与主题设置等接口，数据存于 TiDB Cloud（MySQL 兼容）并通过 Docker 部署在 Render。配置仅用环境变量。README 明确列出若干限制：密码明文存储、部分接口未用预处理语句、无 token 鉴权、CORS 允许任意来源。",
+   "highlights": [
+    "提供 JSON 格式的 REST 接口，覆盖认证会话、笔记、标签、回收站与主题设置",
+    "基于 PHP 8.1-Apache Docker 镜像，连接 TiDB Cloud 并使用 TLS",
+    "schema.sql 创建六张表（User、Note、Tag、Note_Tag、Login_Session、User_Settings），配置全部经环境变量注入"
+   ],
+   "use_cases": [
+    "为 NoteSphere React 前端提供后端 API",
+    "作为 PHP + MySQL/TiDB 的 REST API 参考实现",
+    "部署于 Render 平台的云笔记服务后端"
+   ]
+  },
+  "sha": "ec05385a8c0e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

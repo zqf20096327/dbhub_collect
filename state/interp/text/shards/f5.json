@@ -3324,5 +3324,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bb9d1a73b177": {
+  "identity": {
+   "one_liner": "纯Rust嵌入式数据库，单一内核融合向量检索、图与文档存储",
+   "review": "TriviumDB 是用 Rust 编写的进程内三模数据库引擎，通过全局 NodeId 让每个节点同时具备向量、JSON 文档、稀疏文本与图关系，面向 Agent 记忆、RAG 与知识图谱应用。提供 Python、Node.js、Rust 三端 API 与 TQL 查询语言。当前版本 0.9.4，历史磁盘格式需经外部迁移工具升级；HTTP 服务端形态为 nightly 预览，官方产品形态为嵌入式。",
+   "highlights": [
+    "同一存储内核支持向量检索（自研 QuIVer ANN 与精确检索）、属性图谱、JSON 文档查询，向量与 Payload 按 Rom/Mmap 双模式组织",
+    "提供 TQL 查询语言与 Prepared 参数化查询，可编排向量召回、图扩展、路径、图算法（PageRank、Leiden 等）、文本混合召回与集合代数",
+    "数据安全机制包含原子替换、WAL、事务干跑验证与 Mmap COW 隔离，快照 API 支持备份、校验与恢复；支持多进程共享只读打开与多实例 ResourceRuntime 资源管理"
+   ],
+   "use_cases": [
+    "AI Agent 长期记忆：对话存为含向量与元数据的节点，通过关系链在向量召回后做图谱扩散",
+    "RAG 检索管线：以 TQL 组合稠密/稀疏多路召回、引用扩展与重排，支持 EXPLAIN 查看执行计划",
+    "知识库与图谱分析：文档切片入节点并连边，使用 MATCH、Reachability、路径查询等按图结构导航检索"
+   ]
+  },
+  "sha": "bb9d1a73b177",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d25a0fdedd2b": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 的学习模式插件，将完成的工作转化为结构化讲解并本地调度复习。",
+   "review": "dsh-explain 是面向 DSH 的插件，把已完成的回答或选中文本转为可编辑的 /explain 讲解草稿，用本地 SQLite 存储学习线索，并按间隔复习调度回顾。它使用独立的辅助模型调用，不改动主代理；数据存于 $DSH_HOME，导出时会过滤常见凭据格式。用户可在设置中查看并更正模型推断的偏好，优先级为显式偏好、用户更正、模型推断。需 Node.js ≥24.9，安装时依赖具体 DSH 版本。",
+   "highlights": [
+    "提供 /explain、选中文本讲解、自动评估等入口，将已完成的回答转为可编辑讲解草稿",
+    "使用本地 SQLite 存储学习数据，支持间隔复习、偏好更正与类型化 CLEAR 清除",
+    "通过 DSH 第一方扩展点实现，不要求对 DSH 或其他插件打补丁；包含 108 项针对 34 个源版本的测试"
+   ],
+   "use_cases": [
+    "在 DSH Web 会话中从完成的回答或选中文本生成概念讲解并安排复习",
+    "查看并更正插件对个人讲解偏好与主题熟悉度的推断",
+    "在本地导出或清除学习数据，控制共享内容"
+   ]
+  },
+  "sha": "d25a0fdedd2b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba69e10f44d1": {
+  "identity": {
+   "one_liner": "扫码点单系统，客人手机下单，主机端 iPad 管理出杯队列",
+   "review": "ScanLu 是一个面向家庭/小型吧台活动的二维码点单系统：客人扫描二维码后在手机选饮品、糖奶加料并下单，凭取餐号等待提醒；主持人在 /admin 三列看板（New/Making/Ready）推进订单。运行基于 React 19、Vite、TypeScript 与 Supabase；无环境变量时自动降级为 localStorage 演示模式，数据不出浏览器且不跨设备共享。正式使用需在 Supabase 执行迁移 SQL 并开启匿名登录。MIT 许可。",
+   "highlights": [
+    "客人端无需账号即可下单，提供订单状态实时更新、响铃提醒、双语界面与售罄/余量提示",
+    "主机端提供实时看板、手动下单、当日统计（订单数、销售额、热门饮品）、菜单编辑器与二维码卡片打印",
+    "后端通过 Backend 接口抽象支持 localStorage 演示与 Supabase 生产两种实现，生产模式下单逻辑在 place_order 事务与 advisory lock 中完成"
+   ],
+   "use_cases": [
+    "开放日、家庭吧台等小型现场活动的饮品点单与出杯排队管理",
+    "需要多设备共享订单数据的快闪摊位（部署 Supabase 后）",
+    "无后端环境下本地演示或体验完整下单流程（demo 模式，单浏览器双标签同步）"
+   ]
+  },
+  "sha": "ba69e10f44d1",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8a1e31b48bc": {
+  "identity": {
+   "one_liner": "面向私人教师的多租户 SaaS 平台，基于 Angular 与 ASP.NET Core 实现",
+   "review": "Talmidon 是一个供私人教师独立管理学生、课程表、教学笔记与按课时计费的 SaaS 平台，前端为 Angular + PrimeNG（希伯来语 RTL 界面），后端为 ASP.NET Core + PostgreSQL，采用 JWT 认证与租户隔离。系统支持周期课自动生成（跳过犹太节日）、家长/学生受限视图、提醒邮件与 CSV 报表导出；产品按以色列场景设计，使用单一时区。",
+   "highlights": [
+    "按角色划分访问：教师拥有完整控制权，家长与学生获得受限视图，未登录访客可浏览公开教师目录并发起联系请求",
+    "通过 Hangfire 后台任务实现课程提醒、付款提醒与周期课系列滚动生成（8 周窗口）",
+    "支持按课时计费、月度收入与出勤报表导出 CSV（含 UTF-8 BOM），以及可选的服务端调用 Gemini 或 Anthropic 的 AI 课程规划功能"
+   ],
+   "use_cases": [
+    "私人教师独立管理学生档案、课程安排、教学笔记与付款流程",
+    "家长与学生查看课表、共享的学习材料、笔记及与教师的消息线程",
+    "面向潜在学生的无需登录的公开教师目录，可按科目和城市筛选并提交联系请求"
+   ]
+  },
+  "sha": "f8a1e31b48bc",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bb498d2c857": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮应用，单 Docker 容器加 SQLite，无账号",
+   "review": "Brewlab 是面向家庭冲煮者的自托管咖啡应用，通过 docker compose 一条命令运行，数据存于单个 SQLite 库且无登录机制。它提供引导式冲煮计时器、基于研磨区间位置换算的研磨度转换、咖啡豆库存、水质配方计算及冲煮记录图表统计。README 明确警告：任何能访问该服务的人都可读写全部数据，公开部署须在反向代理层加认证。",
+   "highlights": [
+    "研磨度转换按设置在源磨豆机区间内的位置映射到目标磨豆机区间，含按粉量与烘焙度微调的规则",
+    "水质配方支持按摩尔质量计算纯盐的 GH/KH（ppm CaCO₃），提供带出处引用的水配方库并可标记浓缩液",
+    "可开启 Prometheus 格式的 /metrics 端点供抓取；界面为 PWA，HTTPS 下可从浏览器安装"
+   ],
+   "use_cases": [
+    "在家庭网络中用手机记录冲煮配方、研磨设置与评分",
+    "在不同磨豆机之间换算研磨度设置",
+    "按水质、烘焙商等条件对比冲煮记录的评分与统计图表"
+   ]
+  },
+  "sha": "1bb498d2c857",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

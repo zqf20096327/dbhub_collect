@@ -3539,5 +3539,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0bcb5d0cafa5": {
+  "identity": {
+   "one_liner": "Go 编写的自托管短链接服务，单二进制部署，带钓鱼名单实时核查与点击统计",
+   "review": "Redrx 将长 URL 转为短码并做重定向，链接在每次点击时都会对照钓鱼黑名单复检，目标域名后续进入黑名单时链接即失效。后端为 Go 标准库实现，存储支持 PostgreSQL 与 SQLite，可选 Redis 用于限流与 GeoIP 缓存。面向需要自托管、内置访问统计和恶意链接自动清理的部署者，提供 Docker 镜像与本地构建两种方式。",
+   "highlights": [
+    "打包为约 25 MB 的静态二进制，模板与静态资源嵌入二进制内，支持 PostgreSQL、SQLite 存储及可选 Redis",
+    "每次重定向请求实时对照钓鱼黑名单复检，支持自动移除指向钓鱼域名的链接，MaxMind GeoLite2 国家识别为本地查询",
+    "支持自定义/自动生成 base62 短码、多目标轮换重定向、密码保护、有效期调度，并在 /metrics 暴露 Prometheus 指标（需 METRICS_TOKEN 或显式公开）"
+   ],
+   "use_cases": [
+    "需要自托管短链接服务并保留点击数、浏览器、平台与国家维度统计的场景",
+    "同一短链接需在多个目标地址间轮换流量（如 A/B 测试或服务器分流）的部署",
+    "需要后台刷新钓鱼名单、在链接目标事后变为恶意时自动停止解析的安全控制场景"
+   ]
+  },
+  "sha": "0bcb5d0cafa5",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

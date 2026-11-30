@@ -3388,5 +3388,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e7a726d411b6": {
+  "identity": {
+   "one_liner": "为 SQLite FTS5 提供 Lindera 分词器的 C ABI 扩展库",
+   "review": "lindera-sqlite 是一个以 C ABI 编写的动态库，向 SQLite FTS5 注册自定义分词器函数，用于在全文检索中处理中文、日文和韩文文本。它可使用各发布版提供的预编译扩展，也可通过 cargo 以不同 embed-* 特性嵌入 IPADIC、UniDic、Jieba 等词典构建；经 .load 加载后在建表时指定 tokenize='lindera_tokenizer' 即可使用，并通过 LINDERA_CONFIG_FILE 指定配置。",
+   "highlights": [
+    "提供 C ABI 共享库，作为 FTS5 自定义分词器加载到 SQLite",
+    "支持按特性嵌入多套日/中/韩词典（IPADIC、UniDic、ko-dic、CC-CEDICT、Jieba 等），预编译版本随发布按平台与词典分发",
+    "提供 japanese_dependency 依存关系 token filter，可将句子分组的文节依存信息用于查询加权示例"
+   ],
+   "use_cases": [
+    "在 SQLite 全文检索中索引和搜索中文、日文、韩文内容",
+    "基于形态素解析的 CJK 文本分词建表与 MATCH 查询（配合 bm25() 排序）",
+    "利用 japanese_dependency 过滤器和词对表对查询结果做依存关系加权排序实验"
+   ]
+  },
+  "sha": "e7a726d411b6",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

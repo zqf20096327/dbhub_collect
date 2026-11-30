@@ -3342,5 +3342,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c4ee44cdb1d4": {
+  "identity": {
+   "one_liner": "实时观测 AI CLI 进程外连 socket 并归属到提供方、可写 SQLite 的网络观察器",
+   "review": "rano 是一个面向 AI CLI 工具的网络观察器，用 Rust 编写，追踪 Claude Code、Codex CLI、Gemini CLI 及其子进程拥有的 socket，按 anthropic/openai/google/unknown 打标签，实时在终端显示统计并将历史记录到 SQLite。Linux 读 /proc，macOS 用 libproc；不支持 Windows，可用 WSL2。域名解析默认走 PTR 反查（无需特权），pcap 模式需 root。轮询方式可能漏掉观测间隔内开关的连接。",
+   "highlights": [
+    "通过轮询 /proc（Linux）或 libproc（macOS）将 socket 映射到 PID，标签为 anthropic/openai/google/unknown，并自动跟随子进程",
+    "提供终端实时统计（Top IP/域名、提供方汇总）、pretty/JSON 输出，以及带内置聚合视图（如 provider_counts）的 SQLite 日志",
+    "域名归属支持 PTR 反查（默认、无需提权）与 libpcap 捕获 DNS+TLS SNI（需 root/CAP_NET_RAW，失败自动回退 PTR）"
+   ],
+   "use_cases": [
+    "开发期间观察 Claude Code/Codex/Gemini 等 AI CLI 的出站连接行为",
+    "通过 SQLite 历史进行后续查询、报告与导出对比",
+    "在不使用 ptrace 或抓包的前提下进行低侵入的进程网络归属检查"
+   ]
+  },
+  "sha": "c4ee44cdb1d4",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

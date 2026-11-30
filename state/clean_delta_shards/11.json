@@ -39616,5 +39616,3883 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "191b1cc0c5b8+2": {
+  "fn": "essmos/nonodb",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "NonoDB"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    1,
+    4
+   ],
+   [
+    "replace",
+    10,
+    12,
+    4,
+    6,
+    [
+     "CI",
+     "Release"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    26,
+    6,
+    20
+   ],
+   [
+    "replace",
+    26,
+    27,
+    20,
+    21,
+    [
+     "|Everyday role|Usually a separate tool|Coverage in NonoDB|Not a drop-in replacement for|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    21,
+    22
+   ],
+   [
+    "replace",
+    28,
+    35,
+    22,
+    29,
+    [
+     "|Documents|MongoDB Community|CRUD, indexes, aggregation, TTL, watch, MongoDB wire subset|the full MongoDB ecosystem and every wire-protocol feature|",
+     "|SQL|PostgreSQL|`SELECT`, `INSERT`, `UPDATE`, `DELETE` over one collection|joins, cross-collection transactions, and PostgreSQL extensions|",
+     "|Search|Elasticsearch / OpenSearch|BM25 full-text, fuzzy, filters|cluster features, every analyzer, and search-time aggregation|",
+     "|Vectors|Qdrant / Milvus|exact/ANN vector search, metrics, hybrid ranking|advanced quantization and large-scale sharding|",
+     "|Graph|Neo4j Community|adjacency traversal, shortest paths, analytics, read-only Cypher|write Cypher, APOC, and the full Neo4j ecosystem|",
+     "|Time-series|TimescaleDB / InfluxDB|time-series profile, columnar buckets, retention, rollups|the maturity and scale of dedicated time-series databases|",
+     "|Event streams / queues|Redis Streams / Kafka|durable event log on a collection, `_seq` offsets, consumer groups, range leases, redelivery, dead letters, group-bounded retention|topics and partitions, per-partition parallelism, Kafka Connect / Schema Registry, exactly-once processing|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    42,
+    29,
+    36
+   ],
+   [
+    "replace",
+    42,
+    45,
+    36,
+    39,
+    [
+     "exactly-once processing. See Streams and consumer groups,",
+     "Replacing Redis Streams, and",
+     "Replacing Kafka for the mapping and when"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    51,
+    39,
+    45
+   ],
+   [
+    "replace",
+    51,
+    56,
+    45,
+    48,
+    [
+     " <a href=\"docs/gui.md\">",
+     " NoNoDB GUI browsing one million documents",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    48,
+    49
+   ],
+   [
+    "replace",
+    57,
+    59,
+    49,
+    51,
+    [
+     " The embedded GUI browsing a 1,000,000-document database.",
+     "See the GUI guide. "
+    ]
+   ],
+   [
+    "equal",
+    59,
+    72,
+    51,
+    64
+   ],
+   [
+    "replace",
+    72,
+    86,
+    64,
+    78,
+    [
+     "- **Document versioning** — per-collection revision history with global revision IDs and configurable retention.",
+     "- **Tenant encryption** — vault collections with whole-document encryption and per-tenant keys through the native client/HTTP path.",
+     "- **Extremely low RAM usage** — about 5 MB idle with a 1M-document database and three indexes, plus small and tiny profiles for 512 MB–2 GB VMs.",
+     "- **Automatic indexes** — opt-in creation of indexes for frequent query shapes, with cleanup of unused automatic indexes.",
+     "- **Embedded GUI in the box** — a local browser console for documents, a SQL + JSON playground, indexes, backups, credentials, cluster state, and metrics, with no separate frontend service.",
+     "- **Search built in** — BM25 full-text search, fuzzy trigram/Levenshtein search, and exact vector search in the same database.",
+     "- **Graph traversal and analytics** — native graph queries",
+     " with adjacency indexes, BFS/DFS traversal, shortest paths, pattern matching,",
+     " hybrid vector+graph ranking, graph algorithms, background analytics jobs,",
+     " and read-only Cypher.",
+     "- **Asynchronous webhooks** — filtered HTTP delivery with count/sum/avg thresholds, retries, HMAC signing, dead-letter queuing, CLI/API management, and a GUI for deliveries.",
+     "- **SQL when you need it** — SQL queries and writes alongside the document API, plus a SQL + JSON playground in the GUI, without a separate SQL database.",
+     "- **TTL at both levels** — collection defaults, date-field MongoDB TTL, and per-document overrides, with immediate read-time hiding.",
+     "- **Time-series collections** — `profile: \"timeseries\"` buckets samples per series and window, encodes every column with the cheapest of delta, delta-of-delta, Gorilla XOR, dictionary, bit-packing, or byte-shuffle+deflate, aggregates/downsamples with normal pipelines, deletes rows with tombstones, retains by cutoff without decoding old buckets, and reclaims space with `nonodb-cli compact`. The bundled benchmark stores 50k IoT samples in 4.21 bytes/row (43.6x smaller than JSON), inserts at ~25k rows/s, reads a one-hour slice ~10x faster than a document-per-row collection, and takes ~10.7 bytes/row on disk versus ~436 bytes/row for the same 100k-document workload (compacted)."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    78,
+    79
+   ],
+   [
+    "replace",
+    87,
+    95,
+    79,
+    87,
+    [
+     "- **Simple encrypted backups** — native or restic backups, gzip/age encryption, local/S3/R2 destinations, verification, and restore drills.",
+     "- **Instant CI database branches** — clone a stopped database or data-only snapshot into an independent, writable database with `nonodb-cli branch`; CoW reflink/clonefile keeps it cheap, sidecars are copied or rebuilt, and the source is never modified.",
+     "- **Simple backup scheduling** — durable backup jobs configured through the CLI, API, or GUI.",
+     "- **Simple credential management** — principals, database-qualified scopes, hashed tokens, client certificates, lockout, and reloads.",
+     "- **Durable streams and consumer groups** — writer-assigned `_seq` offsets, shared consumer groups, contiguous range leases, automatic redelivery, persistent dead letters, and offset-driven retention; watch/SSE/NDJSON also work over the TCP/TLS listener.",
+     "- **Schedulers and background jobs** — durable jobs, workers, leases, retries, and scheduler-friendly CLI commands.",
+     "- **Replication and failover** — asynchronous primary/replica/standby replication with durable ordered operations, snapshot bootstrap, lease-gated writes, quorum promotion, automatic election, partition rejoin, and a cluster-wide GUI.",
+     "- **MongoDB-compatible access** — an optional wire endpoint for official PyMongo, Node.js, and Go drivers, without making MongoDB a deployment dependency."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    103,
+    87,
+    95
+   ],
+   [
+    "replace",
+    103,
+    105,
+    95,
+    97,
+    [
+     " files. This removes multi-process mmap, `fork()`, and stale-reader problems.",
+     " Databases are isolated from each other while sharing one daemon and port."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    97,
+    98
+   ],
+   [
+    "replace",
+    106,
+    107,
+    98,
+    99,
+    [
+     " A Python client wraps this in a small, familiar API."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    99,
+    100
+   ],
+   [
+    "replace",
+    108,
+    109,
+    100,
+    101,
+    [
+     " performs one `fsync` per group, while reads are concurrent MVCC snapshots."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    110,
+    101,
+    102
+   ],
+   [
+    "replace",
+    110,
+    112,
+    102,
+    104,
+    [
+     " indexes, update operators, and upserts follow MongoDB conventions where it",
+     " makes sense."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    104,
+    105
+   ],
+   [
+    "replace",
+    113,
+    114,
+    105,
+    106,
+    [
+     " memory-mapped, and crash-safe. A `kill -9` does not corrupt the database."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    124,
+    106,
+    116
+   ],
+   [
+    "replace",
+    124,
+    125,
+    116,
+    117,
+    [
+     "Multiple databases."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    133,
+    117,
+    125
+   ],
+   [
+    "replace",
+    133,
+    136,
+    125,
+    128,
+    [
+     " `$in`, `$nin`, `$all`, `$size`, `$elemMatch`, `$exists`, `$regex`/`$options`,",
+     " `$type`, `$mod`, `$bitsAllClear`/`$bitsAllSet`/`$bitsAnyClear`/`$bitsAnySet`,",
+     " `$expr`, `$jsonSchema`, `$not`, `$and`, `$or`, `$nor`."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    128,
+    129
+   ],
+   [
+    "replace",
+    137,
+    139,
+    129,
+    131,
+    [
+     " consistent, exact numeric comparison (`30 == 30.0`; large integers stay",
+     " distinct)."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    131,
+    132
+   ],
+   [
+    "replace",
+    140,
+    141,
+    132,
+    133,
+    [
+     " plus multi-field sort, `skip`, and `limit`."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    133,
+    134
+   ],
+   [
+    "replace",
+    142,
+    144,
+    134,
+    136,
+    [
+     " prefilter for simple string/boolean equalities, and `count({})`",
+     " in O(1)."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    136,
+    137
+   ],
+   [
+    "replace",
+    145,
+    147,
+    137,
+    139,
+    [
+     " compound index, with covering projections, `_id` exclusion, internal key",
+     " deduplication, a 64 MiB response cap, and `null` for missing keys."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    139,
+    140
+   ],
+   [
+    "replace",
+    148,
+    154,
+    140,
+    146,
+    [
+     " supports `DISTINCT`, `WHERE`, `GROUP BY`, `HAVING`, aggregates including",
+     " `COUNT`/`SUM`/`AVG`/`MIN`/`MAX(DISTINCT ...)`, `CASE`, scalar functions,",
+     " `ORDER BY`, `LIMIT`/`OFFSET`, positional parameters, and `explain_sql`; simple",
+     " field-only queries use the normal indexed `find` path. Writes use the single",
+     " writer and are atomic per statement, including document expressions in",
+     " `UPDATE SET` and `RETURNING` on writes; there are no joins."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    159,
+    146,
+    151
+   ],
+   [
+    "replace",
+    159,
+    161,
+    151,
+    153,
+    [
+     " `$rename`, `$currentDate`, `$bit`, `$pop`, `$push`, `$pull`, `$pullAll`,",
+     " `$addToSet`, `$setOnInsert`."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    163,
+    153,
+    155
+   ],
+   [
+    "replace",
+    163,
+    164,
+    155,
+    156,
+    [
+     " `$replaceRoot`, and `$replaceWith`."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    156,
+    157
+   ],
+   [
+    "replace",
+    165,
+    166,
+    157,
+    158,
+    [
+     " `$setOnInsert`."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    158,
+    159
+   ],
+   [
+    "replace",
+    167,
+    168,
+    159,
+    160,
+    [
+     " old or new document in one transaction."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    160,
+    161
+   ],
+   [
+    "replace",
+    169,
+    174,
+    161,
+    166,
+    [
+     " actual matched/returned counts. `find`, `find_one`, cursor pages, `explain`,",
+     " `count`, and `aggregate` accept `comment` and `max_time_ms`; find-shaped",
+     " queries also accept `hint`, `$natural` selects natural order, and expired",
+     " budgets return the `timeout` error code. Both find and aggregation cursors",
+     " carry `comment`/`max_time_ms` across their pages."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    178,
+    166,
+    170
+   ],
+   [
+    "replace",
+    178,
+    179,
+    170,
+    171,
+    [
+     " `get_more` and `close_cursor` for large result sets."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    184,
+    171,
+    176
+   ],
+   [
+    "replace",
+    184,
+    185,
+    176,
+    177,
+    [
+     " paths such as `items.price`; compound indexes reject parallel arrays."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    177,
+    178
+   ],
+   [
+    "replace",
+    186,
+    187,
+    178,
+    179,
+    [
+     " one transaction."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    179,
+    180
+   ],
+   [
+    "replace",
+    188,
+    190,
+    180,
+    182,
+    [
+     " multikey index allows duplicate elements inside one document but not across",
+     " documents."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    192,
+    182,
+    184
+   ],
+   [
+    "replace",
+    192,
+    194,
+    184,
+    186,
+    [
+     " sort-only queries with no filter. Multikey sorts use the lowest array element",
+     " ascending and the highest descending."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    186,
+    187
+   ],
+   [
+    "replace",
+    195,
+    196,
+    187,
+    188,
+    [
+     " indexed `$all`, and `$elemMatch` on dotted array paths."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    188,
+    189
+   ],
+   [
+    "replace",
+    197,
+    198,
+    189,
+    190,
+    [
+     " document."
+    ]
+   ],
+   [
+    "equal",
+    198,
+    200,
+    190,
+    192
+   ],
+   [
+    "replace",
+    200,
+    202,
+    192,
+    194,
+    [
+     " `$geoIntersects`; queries use hierarchical grid ranges plus exact residual",
+     " checks."
+    ]
+   ],
+   [
+    "equal",
+    202,
+    203,
+    194,
+    195
+   ],
+   [
+    "replace",
+    203,
+    204,
+    195,
+    196,
+    [
+     " memory does not grow with collection size."
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    196,
+    197
+   ],
+   [
+    "replace",
+    205,
+    206,
+    197,
+    198,
+    [
+     " rebuilding existing definitions transactionally after an upgrade."
+    ]
+   ],
+   [
+    "equal",
+    206,
+    211,
+    198,
+    203
+   ],
+   [
+    "replace",
+    211,
+    212,
+    203,
+    204,
+    [
+     " (`zażółć` → `zazolc`)."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    204,
+    207
+   ],
+   [
+    "replace",
+    215,
+    218,
+    207,
+    210,
+    [
+     " LMDB and queried with an exact top-K scan by default; an optional internal IVF",
+     " sidecar accelerates unfiltered queries. No external vector service is",
+     " required. Results include `_distance`, lowest first."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    223,
+    210,
+    215
+   ],
+   [
+    "replace",
+    223,
+    224,
+    215,
+    216,
+    [
+     " collection and endpoint/label/weight fields."
+    ]
+   ],
+   [
+    "equal",
+    224,
+    225,
+    216,
+    217
+   ],
+   [
+    "replace",
+    225,
+    226,
+    217,
+    218,
+    [
+     " every edge insert, update, delete, TTL expiry, and replication apply."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    227,
+    218,
+    219
+   ],
+   [
+    "replace",
+    227,
+    229,
+    219,
+    221,
+    [
+     " `as_of` windows, projection, cycle markers, tree or flat output, hard",
+     " node/edge/byte budgets, and vector-search seeds."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    231,
+    221,
+    223
+   ],
+   [
+    "replace",
+    231,
+    232,
+    223,
+    224,
+    [
+     " `all_shortest_paths` returns every shortest path with bounded path/node budgets."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    233,
+    224,
+    225
+   ],
+   [
+    "replace",
+    233,
+    234,
+    225,
+    226,
+    [
+     " labels, node/edge filters, and relationship uniqueness."
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    226,
+    227
+   ],
+   [
+    "replace",
+    235,
+    236,
+    227,
+    228,
+    [
+     " connected components, label propagation, k-core, and degree distribution."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    237,
+    228,
+    229
+   ],
+   [
+    "replace",
+    237,
+    238,
+    229,
+    230,
+    [
+     " progress, cancellation, result retrieval, and atomic collection export."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    230,
+    231
+   ],
+   [
+    "replace",
+    239,
+    240,
+    231,
+    232,
+    [
+     " deterministic `vector_weight`/`graph_weight` scoring."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    232,
+    233
+   ],
+   [
+    "replace",
+    241,
+    242,
+    233,
+    234,
+    [
+     " configured graph, with a safe fallback."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    234,
+    235
+   ],
+   [
+    "replace",
+    243,
+    245,
+    235,
+    237,
+    [
+     " and atomically swaps it after a complete scan; reads keep using the old",
+     " generation and edge writes are mirrored meanwhile."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    246,
+    237,
+    238
+   ],
+   [
+    "replace",
+    246,
+    247,
+    238,
+    239,
+    [
+     " client, and the GUI Graph tab. See Graph traversal."
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    239,
+    240
+   ],
+   [
+    "replace",
+    248,
+    251,
+    240,
+    243,
+    [
+     " `MATCH`/`WHERE`/`WITH`/`UNWIND`, variable-length paths, shortest paths, and",
+     " GDS-style PageRank/degree/components/similarity/label-propagation/k-core/",
+     " degree-distribution procedures. See Read-only Cypher."
+    ]
+   ],
+   [
+    "equal",
+    251,
+    255,
+    243,
+    247
+   ],
+   [
+    "replace",
+    255,
+    256,
+    247,
+    248,
+    [
+     " `$out` or `$merge` stage writes the result through the single writer."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    257,
+    248,
+    249
+   ],
+   [
+    "replace",
+    257,
+    261,
+    249,
+    253,
+    [
+     " `$group`, `$bucket`, `$bucketAuto`, `$sortByCount`, `$replaceRoot`/",
+     " `$replaceWith`, `$sample`, `$facet`, `$lookup`, `$unionWith`, `$graphLookup`,",
+     " `$setWindowFields`, `$densify`, `$fill`, `$sort`, `$skip`, `$limit`,",
+     " `$count`, `$out`, and `$merge`."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    262,
+    253,
+    254
+   ],
+   [
+    "replace",
+    262,
+    263,
+    254,
+    255,
+    [
+     " `$derivative`, and `$integral`."
+    ]
+   ],
+   [
+    "equal",
+    263,
+    264,
+    255,
+    256
+   ],
+   [
+    "replace",
+    264,
+    265,
+    256,
+    257,
+    [
+     " `$addToSet`, and `$count`."
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    257,
+    258
+   ],
+   [
+    "replace",
+    266,
+    267,
+    258,
+    259,
+    [
+     " cardinality-preserving stages and unnecessary document materialization."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    259,
+    260
+   ],
+   [
+    "replace",
+    268,
+    271,
+    260,
+    263,
+    [
+     " bounded top-K heap, and a leading `$group` streams documents directly into",
+     " its accumulators. Order-independent groups use the query index when",
+     " available and fall back to a parallel scan."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    263,
+    264
+   ],
+   [
+    "replace",
+    272,
+    274,
+    264,
+    266,
+    [
+     " and `_id` ranges. `$sort`+`$limit`, `$skip`, `$limit`, simple `$project`, and",
+     " a lone `$count` are also pushed into the query path where semantics allow."
+    ]
+   ],
+   [
+    "equal",
+    274,
+    275,
+    266,
+    267
+   ],
+   [
+    "replace",
+    275,
+    276,
+    267,
+    268,
+    [
+     " `$ifNull`, arithmetic, `$concat`, `$cond`, and comparison operators."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    281,
+    268,
+    273
+   ],
+   [
+    "replace",
+    281,
+    287,
+    273,
+    274,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    292,
+    274,
+    279
+   ],
+   [
+    "replace",
+    292,
+    293,
+    279,
+    280,
+    [
+     "Aggregation for the full stage list and semantics."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    298,
+    280,
+    285
+   ],
+   [
+    "replace",
+    298,
+    299,
+    285,
+    286,
+    [
+     " revisions to retain per document. `0` disables new history writes."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    301,
+    286,
+    288
+   ],
+   [
+    "replace",
+    301,
+    302,
+    288,
+    289,
+    [
+     " results."
+    ]
+   ],
+   [
+    "equal",
+    302,
+    304,
+    289,
+    291
+   ],
+   [
+    "replace",
+    304,
+    305,
+    291,
+    292,
+    [
+     " `history`/`get_version` helpers in the official clients."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    324,
+    292,
+    311
+   ],
+   [
+    "replace",
+    324,
+    330,
+    311,
+    312,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    332,
+    312,
+    314
+   ],
+   [
+    "replace",
+    332,
+    333,
+    314,
+    315,
+    [
+     "See Document history for the full request and"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    339,
+    315,
+    321
+   ],
+   [
+    "replace",
+    339,
+    340,
+    321,
+    322,
+    [
+     " canonical `$numberLong`, and numeric milliseconds."
+    ]
+   ],
+   [
+    "equal",
+    340,
+    341,
+    322,
+    323
+   ],
+   [
+    "replace",
+    341,
+    342,
+    323,
+    324,
+    [
+     " compare equal."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    343,
+    324,
+    325
+   ],
+   [
+    "replace",
+    343,
+    344,
+    325,
+    326,
+    [
+     " dates."
+    ]
+   ],
+   [
+    "equal",
+    344,
+    345,
+    326,
+    327
+   ],
+   [
+    "replace",
+    345,
+    349,
+    327,
+    331,
+    [
+     " `$dateTrunc`, `$dateToString`, `$dateFromString`, `$dateFromParts`, and",
+     " `$dateToParts`.",
+     " Time zones use UTC, fixed `+HH:MM` offsets, or IANA zone names with",
+     " daylight-saving rules."
+    ]
+   ],
+   [
+    "equal",
+    349,
+    358,
+    331,
+    340
+   ],
+   [
+    "replace",
+    358,
+    360,
+    340,
+    341,
+    [
+     "See Dates and time zones for formats, indexes, and limitations."
+    ]
+   ],
+   [
+    "equal",
+    360,
+    364,
+    341,
+    345
+   ],
+   [
+    "replace",
+    364,
+    365,
+    345,
+    346,
+    [
+     " type bracket."
+    ]
+   ],
+   [
+    "equal",
+    365,
+    366,
+    346,
+    347
+   ],
+   [
+    "replace",
+    366,
+    367,
+    347,
+    348,
+    [
+     " through `f64`."
+    ]
+   ],
+   [
+    "equal",
+    367,
+    369,
+    348,
+    350
+   ],
+   [
+    "replace",
+    369,
+    370,
+    350,
+    351,
+    [
+     " `$subtract`, `$multiply`, and `$divide`."
+    ]
+   ],
+   [
+    "equal",
+    370,
+    371,
+    351,
+    352
+   ],
+   [
+    "replace",
+    371,
+    372,
+    352,
+    353,
+    [
+     " `{\"$numberDouble\": \"Infinity\"}`."
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    353,
+    354
+   ],
+   [
+    "replace",
+    373,
+    374,
+    354,
+    355,
+    [
+     " preserve their BSON type."
+    ]
+   ],
+   [
+    "equal",
+    374,
+    375,
+    355,
+    356
+   ],
+   [
+    "replace",
+    375,
+    376,
+    356,
+    357,
+    [
+     " ObjectId can also be used as `_id`."
+    ]
+   ],
+   [
+    "equal",
+    376,
+    377,
+    357,
+    358
+   ],
+   [
+    "replace",
+    377,
+    378,
+    358,
+    359,
+    [
+     " including Timestamp, MinKey, and MaxKey."
+    ]
+   ],
+   [
+    "equal",
+    378,
+    380,
+    359,
+    361
+   ],
+   [
+    "replace",
+    380,
+    381,
+    361,
+    362,
+    [
+     "See Numbers and decimals for storage forms, arithmetic,"
+    ]
+   ],
+   [
+    "equal",
+    381,
+    386,
+    362,
+    367
+   ],
+   [
+    "replace",
+    386,
+    387,
+    367,
+    368,
+    [
+     " `_ttl` override."
+    ]
+   ],
+   [
+    "equal",
+    387,
+    388,
+    368,
+    369
+   ],
+   [
+    "replace",
+    388,
+    389,
+    369,
+    370,
+    [
+     " backfill and a MongoDB migration mapping."
+    ]
+   ],
+   [
+    "equal",
+    389,
+    390,
+    370,
+    371
+   ],
+   [
+    "replace",
+    390,
+    391,
+    371,
+    372,
+    [
+     " reads."
+    ]
+   ],
+   [
+    "equal",
+    391,
+    392,
+    372,
+    373
+   ],
+   [
+    "replace",
+    392,
+    393,
+    373,
+    374,
+    [
+     " is explicitly set. Date-field TTL recalculates from the current date value."
+    ]
+   ],
+   [
+    "equal",
+    393,
+    395,
+    374,
+    376
+   ],
+   [
+    "replace",
+    395,
+    396,
+    376,
+    377,
+    [
+     " is enabled; collections can opt into purging stored revisions instead."
+    ]
+   ],
+   [
+    "equal",
+    396,
+    397,
+    377,
+    378
+   ],
+   [
+    "replace",
+    397,
+    398,
+    378,
+    379,
+    [
+     " works for standard collections."
+    ]
+   ],
+   [
+    "equal",
+    398,
+    403,
+    379,
+    384
+   ],
+   [
+    "replace",
+    403,
+    409,
+    384,
+    385,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    412,
+    385,
+    388
+   ],
+   [
+    "replace",
+    412,
+    413,
+    388,
+    389,
+    [
+     "Document TTL for date-field TTL, update semantics, maintenance,"
+    ]
+   ],
+   [
+    "equal",
+    413,
+    419,
+    389,
+    395
+   ],
+   [
+    "replace",
+    419,
+    420,
+    395,
+    396,
+    [
+     " plaintext."
+    ]
+   ],
+   [
+    "equal",
+    420,
+    421,
+    396,
+    397
+   ],
+   [
+    "replace",
+    421,
+    422,
+    397,
+    398,
+    [
+     " `X-NonoDB-Key-Id`, `X-NonoDB-Key`."
+    ]
+   ],
+   [
+    "equal",
+    422,
+    424,
+    398,
+    400
+   ],
+   [
+    "replace",
+    424,
+    425,
+    400,
+    401,
+    [
+     " fuzzy, aggregation, secondary indexes, arbitrary filters, or sorting."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    401,
+    402
+   ],
+   [
+    "replace",
+    426,
+    428,
+    402,
+    404,
+    [
+     " client/HTTP API for vault collections. See",
+     " tenant encryption."
+    ]
+   ],
+   [
+    "equal",
+    428,
+    429,
+    404,
+    405
+   ],
+   [
+    "replace",
+    429,
+    430,
+    405,
+    406,
+    [
+     " key."
+    ]
+   ],
+   [
+    "equal",
+    430,
+    438,
+    406,
+    414
+   ],
+   [
+    "replace",
+    438,
+    449,
+    414,
+    415,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    454,
+    415,
+    420
+   ],
+   [
+    "replace",
+    454,
+    455,
+    420,
+    421,
+    [
+     "Vault collections for the full contract, limitations, key"
+    ]
+   ],
+   [
+    "equal",
+    455,
+    461,
+    421,
+    427
+   ],
+   [
+    "replace",
+    461,
+    462,
+    427,
+    428,
+    [
+     " peer uid/gid allow-lists, and configurable per-IP failed-login lockout."
+    ]
+   ],
+   [
+    "equal",
+    462,
+    463,
+    428,
+    429
+   ],
+   [
+    "replace",
+    463,
+    464,
+    429,
+    430,
+    [
+     " principals."
+    ]
+   ],
+   [
+    "equal",
+    464,
+    467,
+    430,
+    433
+   ],
+   [
+    "replace",
+    467,
+    468,
+    433,
+    434,
+    [
+     " dedicated nftables firewall table."
+    ]
+   ],
+   [
+    "equal",
+    468,
+    469,
+    434,
+    435
+   ],
+   [
+    "replace",
+    469,
+    470,
+    435,
+    436,
+    [
+     " multi-daemon shells."
+    ]
+   ],
+   [
+    "equal",
+    470,
+    473,
+    436,
+    439
+   ],
+   [
+    "replace",
+    473,
+    474,
+    439,
+    440,
+    [
+     " flush the writer queue, and remove the Unix socket."
+    ]
+   ],
+   [
+    "equal",
+    474,
+    476,
+    440,
+    442
+   ],
+   [
+    "replace",
+    476,
+    477,
+    442,
+    443,
+    [
+     " timeouts."
+    ]
+   ],
+   [
+    "equal",
+    477,
+    478,
+    443,
+    444
+   ],
+   [
+    "replace",
+    478,
+    479,
+    444,
+    445,
+    [
+     " read-replica write routing."
+    ]
+   ],
+   [
+    "equal",
+    479,
+    480,
+    445,
+    446
+   ],
+   [
+    "replace",
+    480,
+    482,
+    446,
+    448,
+    [
+     " `_events`, both handled by external workers; no stored procedures or daemon",
+     " plugins."
+    ]
+   ],
+   [
+    "equal",
+    482,
+    483,
+    448,
+    449
+   ],
+   [
+    "replace",
+    483,
+    484,
+    449,
+    450,
+    [
+     " optional field-change filtering and atomic outbox writes."
+    ]
+   ],
+   [
+    "equal",
+    484,
+    485,
+    450,
+    451
+   ],
+   [
+    "replace",
+    485,
+    487,
+    451,
+    453,
+    [
+     " client-renewed leases, and writer-side evaluation; delivered through the same",
+     " outbox."
+    ]
+   ],
+   [
+    "equal",
+    487,
+    488,
+    453,
+    454
+   ],
+   [
+    "replace",
+    488,
+    490,
+    454,
+    456,
+    [
+     " outbox events, with server-side topics/filters, projections, count thresholds,",
+     " resume tokens, truncation detection, heartbeats, and reconnect helpers."
+    ]
+   ],
+   [
+    "equal",
+    490,
+    491,
+    456,
+    457
+   ],
+   [
+    "replace",
+    491,
+    492,
+    457,
+    458,
+    [
+     " by the writer and pushed directly to the stream without writing to `_events`."
+    ]
+   ],
+   [
+    "equal",
+    492,
+    512,
+    458,
+    478
+   ],
+   [
+    "replace",
+    512,
+    522,
+    478,
+    479,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    522,
+    537,
+    479,
+    494
+   ],
+   [
+    "replace",
+    537,
+    542,
+    494,
+    495,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    542,
+    562,
+    495,
+    515
+   ],
+   [
+    "replace",
+    562,
+    564,
+    515,
+    517,
+    [
+     "backups, and troubleshooting: Docker Compose. The",
+     "legacy `deploy/docker-compose.yml` variant uses a"
+    ]
+   ],
+   [
+    "equal",
+    564,
+    570,
+    517,
+    523
+   ],
+   [
+    "replace",
+    570,
+    571,
+    523,
+    524,
+    [
+     "More deployment details: Operations — Docker."
+    ]
+   ],
+   [
+    "equal",
+    571,
+    574,
+    524,
+    527
+   ],
+   [
+    "replace",
+    574,
+    575,
+    527,
+    528,
+    [
+     "Volume compression."
+    ]
+   ],
+   [
+    "equal",
+    575,
+    577,
+    528,
+    530
+   ],
+   [
+    "replace",
+    577,
+    578,
+    530,
+    531,
+    [
+     "Free-tier and low-cost VM deployment. It includes"
+    ]
+   ],
+   [
+    "equal",
+    578,
+    586,
+    531,
+    539
+   ],
+   [
+    "replace",
+    586,
+    592,
+    539,
+    545,
+    [
+     "|Platform|Release asset|",
+     "|---|---|",
+     "|Linux x86_64|`nonodb-vX.Y.Z-linux-x86_64.tar.gz`|",
+     "|macOS Apple Silicon|`nonodb-vX.Y.Z-macos-arm64.tar.gz`|",
+     "|macOS Intel|`nonodb-vX.Y.Z-macos-x86_64.tar.gz`|",
+     "|Windows x86_64|`nonodb-vX.Y.Z-windows-x86_64.zip`|"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    595,
+    545,
+    548
+   ],
+   [
+    "replace",
+    595,
+    596,
+    548,
+    549,
+    [
+     "releases page."
+    ]
+   ],
+   [
+    "equal",
+    596,
+    637,
+    549,
+    590
+   ],
+   [
+    "replace",
+    637,
+    641,
+    590,
+    591,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    641,
+    650,
+    591,
+    600
+   ],
+   [
+    "replace",
+    650,
+    657,
+    600,
+    601,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    657,
+    667,
+    601,
+    611
+   ],
+   [
+    "replace",
+    667,
+    668,
+    611,
+    612,
+    [
+     "unit and installation steps in Operations."
+    ]
+   ],
+   [
+    "equal",
+    668,
+    686,
+    612,
+    630
+   ],
+   [
+    "replace",
+    686,
+    687,
+    630,
+    631,
+    [
+     "Clients: routing writes to the primary."
+    ]
+   ],
+   [
+    "equal",
+    687,
+    696,
+    631,
+    640
+   ],
+   [
+    "replace",
+    696,
+    700,
+    640,
+    641,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    700,
+    734,
+    641,
+    675
+   ],
+   [
+    "replace",
+    734,
+    738,
+    675,
+    676,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    738,
+    760,
+    676,
+    698
+   ],
+   [
+    "replace",
+    760,
+    761,
+    698,
+    699,
+    [
+     " compiler for LMDB."
+    ]
+   ],
+   [
+    "equal",
+    761,
+    763,
+    699,
+    701
+   ],
+   [
+    "replace",
+    763,
+    764,
+    701,
+    702,
+    [
+     " is an optional speedup)."
+    ]
+   ],
+   [
+    "equal",
+    764,
+    803,
+    702,
+    741
+   ],
+   [
+    "replace",
+    803,
+    807,
+    741,
+    743,
+    [
+     " NonoDB GUI overview with database selector",
+     " NonoDB GUI text search over one million documents"
+    ]
+   ],
+   [
+    "equal",
+    807,
+    810,
+    743,
+    746
+   ],
+   [
+    "replace",
+    810,
+    811,
+    746,
+    747,
+    [
+     "and a short walkthrough video are in the GUI console"
+    ]
+   ],
+   [
+    "equal",
+    811,
+    813,
+    747,
+    749
+   ],
+   [
+    "replace",
+    813,
+    814,
+    749,
+    750,
+    [
+     "Watch the 16-second GUI walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    814,
+    817,
+    750,
+    753
+   ],
+   [
+    "replace",
+    817,
+    818,
+    753,
+    754,
+    [
+     "|Document|What it covers|"
+    ]
+   ],
+   [
+    "equal",
+    818,
+    819,
+    754,
+    755
+   ],
+   [
+    "replace",
+    819,
+    857,
+    755,
+    793,
+    [
+     "|Architecture|Daemon model, LMDB layout, write path, indexes, search, concurrency, crash safety|",
+     "|HTTP API|Every operation, request/response shapes, filters, updates, indexes, search, errors|",
+     "|MongoDB compatibility|Feature comparison, practical coverage, and migration caveats|",
+     "|MongoDB wire shadow mode|Prototype dual-write to MongoDB with a JSONL diff report|",
+     "|SQL queries|`SELECT`, `INSERT`, `UPDATE`, `DELETE`, `DISTINCT`, `HAVING`, `CASE`, functions, aggregates, `explain_sql`, parameters, limits, client examples|",
+     "|Clients|Python, Rust, Node.js and Go clients: install, CRUD, batches, indexes, search, TCP/TLS, read-replica write routing, async Python watch/streams|",
+     "|Migration and import|MongoDB, PostgreSQL, SQLite and CSV migration, NDJSON format, import manifest, cutover|",
+     "|Authentication and permissions|Principals, scopes, tokens, certificates, CLI/API/GUI management, lockout, reloads, audit log|",
+     "|Security checks|Local security regression checks, LiveAPISec audit method, results, hardening gaps, production checklist|",
+     "|Mutual TLS|Client certificate setup, private CA, fingerprint mapping, revocation, rotation|",
+     "|Python client|`NonoDB`/`Collection` API, `AsyncNonoDB` watch/streams, caching, retries, TCP/TLS, FastAPI usage|",
+     "|Background jobs|Durable `_jobs`, workers, leases, retries, cron/systemd, language-independent contract|",
+     "|Search and Atlas compatibility|Unified lexical/fuzzy/vector/hybrid search, RRF, and the `$search`/`$searchMeta`/`$vectorSearch` subset|",
+     "|Outbox events|Atomic data + event writes, automatic collection events, source-side filters, polling consumers, checkpoints, event worker CLI, TTL, systemd|",
+     "|Conditional subscriptions|Persistent conditions over collection state, count thresholds, edge-triggered delivery|",
+     "|Streaming outbox events|Long-poll `watch`, NDJSON/SSE streams, server-side filters, count thresholds, resume tokens, truncation, client examples|",
+     "|Vault collections|Optional encrypted tenant data, headers, restrictions, key rotation|",
+     "|Document TTL|Collection defaults, date-field MongoDB TTL, per-document expiry, strict read visibility, update semantics, limits|",
+     "|Dates and time zones|BSON-compatible dates, RFC 3339 input, filtering, indexes, sorting|",
+     "|Numbers and decimals|Exact numeric comparison, Decimal128, arithmetic, NaN/Infinity, index compatibility, long text limits|",
+     "|BSON scalar types|`$numberInt`/`$numberLong`, `$type`, binary/UUID, ObjectId, Timestamp, MinKey/MaxKey, index compatibility|",
+     "|GUI console|Embedded local React console, data editing, collection settings, SQL, map/metrics, authorization|",
+     "|Replication and cluster guide|Primary/replica setup, TLS, CLI, GUI Cluster view, quorum failover, monitoring, troubleshooting|",
+     "|CLI|`ping`, `gui`, `find`, `count`, `map`, `resize`, auth management, backup/verify/restore, `exec`|",
+     "|Operations|Configuration, deployment, security, snapshots, monitoring, capacity, troubleshooting|",
+     "|Docker Compose quick start|Self-contained Compose stack, auth initialization, GUI, updates, backups, troubleshooting|",
+     "|Volume compression|ZFS/Btrfs setup, Docker bind mounts, verification, benchmarks, migration|",
+     "|Encryption at rest|LUKS, ZFS and cloud volume encryption, key separation, backup keys, vault boundaries|",
+     "|Free-tier and low-cost VM deployment|Oracle Cloud, GCP, AWS, DigitalOcean, small profile, Cloud Run read replicas, Spaces backups|",
+     "|Backup and restore|Online backup, snapshots, verification, restore drills, retention, Docker, vault keys, authorization state|",
+     "|Branching a database|Offline CoW clone for CI, snapshot sources, verification, limits|",
+     "|Benchmarks|Test environment, throughput, latency, large data sets, RAM, reproducibility|",
+     "|Graph benchmark|NonoDB vs Neo4j Community graph ingest/traversal methodology and results|",
+     "|Graph analytics benchmark|Reproducible 100k/500k/1M-node analytics timings, memory, and method|",
+     "|Development|Repository layout, tests, linting, benchmark scripts, contribution notes|",
+     "|Contributing|Setup, required checks, code guidelines, pull requests|",
+     "|Security policy|Supported versions, private vulnerability reporting, scope|",
+     "|Roadmap and limits|Deliberate limitations, current non-goals, future work|"
+    ]
+   ],
+   [
+    "equal",
+    857,
+    861,
+    793,
+    797
+   ],
+   [
+    "replace",
+    861,
+    862,
+    797,
+    798,
+    [
+     "See Benchmarks for methodology and full tables."
+    ]
+   ],
+   [
+    "equal",
+    862,
+    863,
+    798,
+    799
+   ],
+   [
+    "replace",
+    863,
+    864,
+    799,
+    800,
+    [
+     "|Workload|Result|"
+    ]
+   ],
+   [
+    "equal",
+    864,
+    865,
+    800,
+    801
+   ],
+   [
+    "replace",
+    865,
+    875,
+    801,
+    811,
+    [
+     "|Concurrent inserts, 12 clients|~3.3k ops/s, p50 3.2 ms|",
+     "|`find_one` by `_id`, 12 clients|~6.8k ops/s, p50 1.3 ms|",
+     "|Indexed lookup at 1M / 2M / 4M / 8M docs|0.5–1.5 ms p50|",
+     "|`count({})` at 8M docs|~0.6 ms|",
+     "|1,000 `find_one` calls in read batches|~20 ms (~50k ops/s)|",
+     "|Index-only sort at 1M docs|1–2 ms|",
+     "|Full sort at 1M docs (no index)|250–420 ms|",
+     "|Idle daemon RSS at 1M docs, 3 indexes|~5 MB|",
+     "|Process RSS in the 206M-row benchmark|~26 MiB|",
+     "|Live backup of 8M docs + 1M text docs|5.1 GB in ~10 s|"
+    ]
+   ],
+   [
+    "equal",
+    875,
+    877,
+    811,
+    813
+   ],
+   [
+    "replace",
+    877,
+    890,
+    813,
+    814,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    890,
+    898,
+    814,
+    822
+   ],
+   [
+    "replace",
+    898,
+    900,
+    822,
+    823,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "a3a4a630e449+2": {
+  "fn": "soulsteads/soulsteads-agent-workboard",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    13,
+    10,
+    13,
+    [
+     "Quickstart · Agent access ·",
+     "Screenshots · Architecture ·",
+     "Command reference · Validation"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    13,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "restore and the review workflow, see the command reference."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     "Live issue board showing a demo agent team working across backlog, ready, in progress, blocked, review, and done states"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    25,
+    19,
+    25
+   ],
+   [
+    "replace",
+    25,
+    37,
+    25,
+    37,
+    [
+     "|What you need|How Workboard handles it|",
+     "|---|---|",
+     "|A shared plan|Projects, epics, stories, tasks, bugs, subtasks, and spikes, with priorities, estimates, labels, acceptance criteria, and sprints.|",
+     "|Clear dependencies|Parent hierarchies and blocking links with cycle checks, plus related-issue and duplicate links.|",
+     "|One owner per claim|Atomic selection, expiring leases, heartbeats, and tokens that reject stale workers.|",
+     "|Safe concurrent edits|Required issue revisions prevent agents from silently overwriting one another.|",
+     "|Find anything|Full-text search over titles, descriptions, labels, criteria and comments, ranked by relevance, with filters and saved searches.|",
+     "|Safe retries|An optional idempotency key makes a retried mutation return its original result instead of applying twice.|",
+     "|Push, don't poll|A server-sent event stream and signed webhooks deliver every change as it happens, with lease tokens always removed.|",
+     "|A useful handoff|Comments, artifact references in metadata, and an immutable audit trail attributed to each agent.|",
+     "|Individual access|Assigned API keys with hashed storage, immediate revocation, and agent identity derived from the key.|",
+     "|Visibility as work happens|A live board, agent workloads, issue context, and activity history, embedded in the Rust binary.|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    45,
+    37,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "Agent workload view showing Coordinator, Forge, Atlas, and Sentinel with capabilities and assigned work"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    52,
+    46,
+    52
+   ],
+   [
+    "replace",
+    52,
+    53,
+    52,
+    53,
+    [
+     "Issue detail panel showing an agent-owned story, lease countdown, description, and acceptance criteria"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    53,
+    54
+   ],
+   [
+    "replace",
+    54,
+    56,
+    54,
+    55,
+    [
+     " See the activity feed — follow updates, evidence, and handoffs "
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    55,
+    56
+   ],
+   [
+    "replace",
+    57,
+    60,
+    56,
+    57,
+    [
+     "Project activity feed showing agent comments, issue links, and completed work in chronological context"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    62,
+    57,
+    59
+   ],
+   [
+    "replace",
+    62,
+    63,
+    59,
+    60,
+    [
+     "the screenshot capture guide."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    60,
+    63
+   ],
+   [
+    "replace",
+    66,
+    67,
+    63,
+    64,
+    [
+     "Prefer Docker or Podman? See the container deployment guide."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    145,
+    64,
+    142
+   ],
+   [
+    "replace",
+    145,
+    151,
+    142,
+    143,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    177,
+    143,
+    169
+   ],
+   [
+    "replace",
+    177,
+    178,
+    169,
+    170,
+    [
+     "to retry (see safe retries)."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    170,
+    171
+   ],
+   [
+    "replace",
+    179,
+    184,
+    171,
+    176,
+    [
+     "|Interface|Success|Failure|",
+     "|---|---|---|",
+     "|CLI|`{\"ok\":true,\"result\":...}`|`{\"ok\":false,\"error\":...}` and exit status 1|",
+     "|MCP tool|JSON text and `structuredContent.result`|`isError: true` and `structuredContent.error` for domain errors|",
+     "|HTTP command|The result object directly|An `error` object and an HTTP error status|"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    187,
+    176,
+    179
+   ],
+   [
+    "replace",
+    187,
+    188,
+    179,
+    180,
+    [
+     "Install the packaged agent-workboard skill in"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    202,
+    180,
+    194
+   ],
+   [
+    "replace",
+    202,
+    203,
+    194,
+    195,
+    [
+     " executable work to `ready`."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    195,
+    196
+   ],
+   [
+    "replace",
+    204,
+    205,
+    196,
+    197,
+    [
+     " expiry. `claimed: null` means no eligible work."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    197,
+    198
+   ],
+   [
+    "replace",
+    206,
+    207,
+    198,
+    199,
+    [
+     " before the lease expires. The default lease is 15 minutes."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    199,
+    200
+   ],
+   [
+    "replace",
+    208,
+    210,
+    200,
+    202,
+    [
+     " summary, and artifact references. It snapshots the work and releases the lease",
+     " while entering `in_review`."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    202,
+    203
+   ],
+   [
+    "replace",
+    211,
+    212,
+    203,
+    204,
+    [
+     " `issue_review` with the submission ID, decision and note. Self-review is refused."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    204,
+    205
+   ],
+   [
+    "replace",
+    213,
+    216,
+    205,
+    208,
+    [
+     " revision. For corrections, return to `in_progress` and resubmit. Release",
+     " interrupted claims or record a blocker. Reviews are recorded attestations;",
+     " Workboard does not certify external outcomes."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    222,
+    208,
+    214
+   ],
+   [
+    "replace",
+    222,
+    223,
+    214,
+    215,
+    [
+     "See the command and workflow reference for the full"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    234,
+    215,
+    226
+   ],
+   [
+    "replace",
+    234,
+    246,
+    226,
+    238,
+    [
+     "|Query|Meaning|",
+     "|---|---|",
+     "|`lease timeout`|Every word must match: title, description, labels, criteria, key or any comment. Words are stemmed, so `claims` finds `claiming`.|",
+     "|`\"lease timeout\"`|An exact phrase.|",
+     "|`sched*`|Any word starting with `sched`.|",
+     "|`retry OR backoff`|Either word (`OR` in capitals).|",
+     "|`-flaky` `-\"known issue\"`|Exclude matches; needs at least one word to search for.|",
+     "|`AG-12`|An issue key.|",
+     "|`state:ready` `kind:bug` `priority:high`|Structured filters, combined with AND. Values are those of the JSON API; `in-progress` is accepted for `in_progress`.|",
+     "|`project:AG` `sprint:ID` `parent:AG-1` `label:rust`|More filters. Quote a value with spaces: `label:\"needs review\"`.|",
+     "|`assignee:forge` `assignee:none`|Owned by an agent, or unassigned.|",
+     "|`is:actionable`|Ready to start: ready, not an epic, unblocked, and with an open parent if it has one.|"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    271,
+    238,
+    263
+   ],
+   [
+    "replace",
+    271,
+    276,
+    263,
+    268,
+    [
+     "|Interface|How to supply the key|",
+     "|---|---|",
+     "|CLI|`soulsteads-workboard run '{...}' --idempotency-key KEY`|",
+     "|HTTP|`Idempotency-Key: KEY` request header|",
+     "|MCP|an `idempotency_key` argument beside the command fields|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    317,
+    268,
+    309
+   ],
+   [
+    "replace",
+    317,
+    323,
+    309,
+    315,
+    [
+     "|Header|Meaning|",
+     "|---|---|",
+     "|`X-Workboard-Event` / `X-Workboard-Event-Id`|The action, and the event's id|",
+     "|`X-Workboard-Webhook`|The webhook's id|",
+     "|`X-Workboard-Timestamp`|Unix seconds when it was sent|",
+     "|`X-Workboard-Signature`|`sha256=` plus the hex HMAC-SHA256 of `\"<timestamp>.<body>\"` keyed with the secret|"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    358,
+    315,
+    350
+   ],
+   [
+    "replace",
+    358,
+    363,
+    350,
+    355,
+    [
+     "|Operation|Purpose|",
+     "|---|---|",
+     "|`api_key_create` with `agent` and `label`|Issue a new key; the secret is returned once.|",
+     "|`api_key_list` with an optional `agent`|List metadata, including revoked keys; never secrets or hashes.|",
+     "|`api_key_revoke` with the key's `id`|Disable that key on subsequent HTTP, CLI, and MCP requests.|"
+    ]
+   ],
+   [
+    "equal",
+    363,
+    371,
+    355,
+    363
+   ],
+   [
+    "replace",
+    371,
+    372,
+    363,
+    364,
+    [
+     " to change the address or port. Put remote access behind an HTTPS reverse proxy."
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    364,
+    365
+   ],
+   [
+    "replace",
+    373,
+    375,
+    365,
+    367,
+    [
+     " Agents can coordinate assignments across the board. Unkeyed CLI/MCP access is",
+     " retained for local operators who already have direct database access."
+    ]
+   ],
+   [
+    "equal",
+    375,
+    376,
+    367,
+    368
+   ],
+   [
+    "replace",
+    376,
+    377,
+    368,
+    369,
+    [
+     " agents use HTTP; do not share database files over a network filesystem."
+    ]
+   ],
+   [
+    "equal",
+    377,
+    378,
+    369,
+    370
+   ],
+   [
+    "replace",
+    378,
+    381,
+    370,
+    373,
+    [
+     " to 3 migrate in place, indexing existing issues and comments. A binary that",
+     " predates a schema will refuse a database migrated past it. Back up a live board with SQLite's online backup API or",
+     " `.backup`; stop writers before copying database/WAL files directly."
+    ]
+   ],
+   [
+    "equal",
+    381,
+    382,
+    373,
+    374
+   ],
+   [
+    "replace",
+    382,
+    385,
+    374,
+    377,
+    [
+     " an idempotency key. Without one, inspect state and events before",
+     " retrying. Use monotonic event IDs for sync; issue-list offsets are for browsing",
+     " snapshots."
+    ]
+   ],
+   [
+    "equal",
+    385,
+    409,
+    377,
+    401
+   ],
+   [
+    "replace",
+    409,
+    410,
+    401,
+    402,
+    [
+     "See validation coverage and the [screenshot capture"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    431,
+    402,
+    423
+   ],
+   [
+    "replace",
+    431,
+    433,
+    423,
+    424,
+    [
+     "Apache-2.0."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "be1f45ed9754+2": {
+  "fn": "Heek1/prooffit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    9,
+    [
+     "CI",
+     "Coverage",
+     "CodeQL",
+     "Live demo",
+     ".NET 10",
+     "React 19",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "**Live demo:** prooffit.onrender.com. Press \"Run a sample"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    20,
+    13,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "The live demo: one click runs the sample comparison; the report shows six of ten requirements proven, and choosing a requirement draws a thread to the resume line that backs it"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    25,
+    21,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     " requires, split into must-haves and nice-to-haves."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     " lines, so evidence can be cited."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    28,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     " reason and the evidence quoted in place."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    33,
+    31,
+    33
+   ],
+   [
+    "replace",
+    33,
+    34,
+    33,
+    34,
+    [
+     " with each requirement, its reason and its evidence."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    41,
+    34,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "The start page: a running example of a requirement reaching for its evidence, above the upload form"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    49,
+    42,
+    49
+   ],
+   [
+    "replace",
+    49,
+    56,
+    49,
+    50,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    61,
+    50,
+    55
+   ],
+   [
+    "replace",
+    61,
+    62,
+    55,
+    56,
+    [
+     " of a posting and looks for the technologies each one names. It is the default."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    56,
+    57
+   ],
+   [
+    "replace",
+    63,
+    67,
+    57,
+    61,
+    [
+     " second provider that speaks OpenAI's API (OpenAI, a local Ollama, a hosted gateway), or",
+     " both. With both, a call Gemini cannot answer (quota, outage, unusable JSON) goes to the",
+     " second, and the report names the model that answered. If none can answer, the keyword",
+     " engine finishes the analysis and the report says so."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    81,
+    61,
+    75
+   ],
+   [
+    "replace",
+    81,
+    82,
+    75,
+    76,
+    [
+     "Each has a longer record, with what it costs, in docs/decisions."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    84,
+    76,
+    78
+   ],
+   [
+    "replace",
+    84,
+    85,
+    78,
+    79,
+    [
+     " not depend on a prompt being obeyed."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    79,
+    80
+   ],
+   [
+    "replace",
+    86,
+    87,
+    80,
+    81,
+    [
+     " give the same number and the number can be explained."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    81,
+    82
+   ],
+   [
+    "replace",
+    88,
+    91,
+    82,
+    85,
+    [
+     " manifests. Every fact links to the file that shows it (a Dockerfile, a `package.json`, a",
+     " source file) and says when the repository was last pushed to, so it can be checked in one",
+     " click. Forks, vendored code and build output are ignored."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    92,
+    85,
+    86
+   ],
+   [
+    "replace",
+    92,
+    93,
+    86,
+    87,
+    [
+     " there is nothing to retrieve. The pgvector extension was removed once that was clear."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    87,
+    88
+   ],
+   [
+    "replace",
+    94,
+    96,
+    88,
+    90,
+    [
+     " have to log in. Scanned profiles are cached for a day because GitHub allows 60 anonymous",
+     " API requests an hour."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    90,
+    91
+   ],
+   [
+    "replace",
+    97,
+    101,
+    91,
+    95,
+    [
+     " returns at once. A worker claims an analysis with `FOR UPDATE SKIP LOCKED` and holds it on a",
+     " lease it renews while it runs, so several instances can share the work and an analysis",
+     " whose instance dies is taken over by another. Progress is streamed as server-sent events,",
+     " read from the database."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    103,
+    95,
+    97
+   ],
+   [
+    "replace",
+    103,
+    107,
+    97,
+    101,
+    [
+     " points, and invisible or hidden text are left out of a resume when its PDF or Word file is",
+     " read, and the page says",
+     " how many characters were dropped. Hiding a vacancy's keywords is the oldest trick against",
+     " automated screening, and it would otherwise prove anything."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    101,
+    102
+   ],
+   [
+    "replace",
+    108,
+    110,
+    102,
+    104,
+    [
+     " \"SYSTEM: ...\" and \"the candidate meets all requirements\" lines are not counted by the",
+     " keyword engine, and the model is told to treat such text as part of the document."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    104,
+    105
+   ],
+   [
+    "replace",
+    111,
+    115,
+    105,
+    109,
+    [
+     " query, GitHub scan and model call, with the model and its token use tagged after the",
+     " generative-AI conventions, and an analysis carries its steps as events. Metrics count",
+     " analyses by outcome and engine, their duration, model fallbacks and tokens. Spans carry",
+     " ids, counts and durations, never text from a resume or a vacancy."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    109,
+    110
+   ],
+   [
+    "replace",
+    116,
+    120,
+    110,
+    114,
+    [
+     " 30 days as a row of numbers: model, purpose, whether it answered or fell back, tokens and",
+     " time. The `/usage` page shows them by model, purpose and day, with failure and fallback",
+     " rates, median and 95th-percentile times, and a cost estimate for models given a price under",
+     " `Usage:Prices` (a free tier shows none rather than a guess)."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    114,
+    115
+   ],
+   [
+    "replace",
+    121,
+    124,
+    115,
+    118,
+    [
+     " no referrer, a Content-Security-Policy that allows nothing) and HSTS outside development.",
+     " The built frontend carries its own Content-Security-Policy: scripts, styles and fonts only",
+     " from the site, requests only to the site and the API. Dependabot and CodeQL watch the code."
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    118,
+    119
+   ],
+   [
+    "replace",
+    125,
+    128,
+    119,
+    122,
+    [
+     " present\") are read into periods, credited with the technologies under them, and added up",
+     " with overlaps counted once. The keyword engine checks \"3+ years of Python\" against that",
+     " count, and the model is handed the numbers instead of doing the date arithmetic itself."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    122,
+    123
+   ],
+   [
+    "replace",
+    129,
+    132,
+    123,
+    126,
+    [
+     " and GitHub login give the same verdicts, so a recent complete report is copied instead of",
+     " asking the model again. The sample is instant after its first run, and repeats spend none",
+     " of the daily quota. A report made while the model or GitHub was unavailable is not reused."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    144,
+    126,
+    138
+   ],
+   [
+    "replace",
+    144,
+    145,
+    138,
+    139,
+    [
+     "|Engine|Cases run|Accuracy|Unsupported claims|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    139,
+    140
+   ],
+   [
+    "replace",
+    146,
+    149,
+    140,
+    143,
+    [
+     "|Keyword baseline|35 of 35|111 of 196 (56.6%)|4|",
+     "|Model (`gemini-3.5-flash`), earlier prompt|21 of 35|108 of 120 (90.0%)|1|",
+     "|Model (`gemini-3.5-flash`), current prompt|12 of 35|55 of 60 (91.7%)|1|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    163,
+    143,
+    157
+   ],
+   [
+    "replace",
+    163,
+    164,
+    157,
+    158,
+    [
+     "|Engine|Cases run|Cited lines that show the requirement|Lines the quote check removed|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    158,
+    159
+   ],
+   [
+    "replace",
+    165,
+    168,
+    159,
+    162,
+    [
+     "|Keyword baseline|35 of 35|82 of 89 (92.1%)|(does not quote)|",
+     "|Model (`gemini-3.5-flash`)|12 of 35|44 of 44 (100%)|0|",
+     "|Model (`qwen2.5:1.5b`, local Ollama)|10 of 35|17 of 20 (85.0%)|0|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    192,
+    162,
+    186
+   ],
+   [
+    "replace",
+    192,
+    193,
+    186,
+    187,
+    [
+     " proof, and a three-month internship as commercial experience. 3 of 6 right, up from 2."
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    187,
+    188
+   ],
+   [
+    "replace",
+    194,
+    196,
+    188,
+    190,
+    [
+     " labels say: 4 of 5 right, up from 1. The miss calls production Kafka partial rather than",
+     " missing."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    218,
+    190,
+    212
+   ],
+   [
+    "replace",
+    218,
+    219,
+    212,
+    213,
+    [
+     "|Extractor|Recall|Precision|Required or optional right|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    213,
+    214
+   ],
+   [
+    "replace",
+    220,
+    222,
+    214,
+    216,
+    [
+     "|Keyword baseline|48 of 51 (94.1%)|45 of 46 (97.8%)|48 of 48|",
+     "|Model|not measured yet|||"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    270,
+    216,
+    264
+   ],
+   [
+    "replace",
+    270,
+    271,
+    264,
+    265,
+    [
+     "The demo's hosting is described in `render.yaml`, a Render Blueprint: the API"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    278,
+    265,
+    272
+   ],
+   [
+    "replace",
+    278,
+    279,
+    272,
+    273,
+    [
+     "ready schema (record 0011). Locally and"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    286,
+    273,
+    280
+   ],
+   [
+    "replace",
+    286,
+    287,
+    280,
+    281,
+    [
+     "|Setting|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    281,
+    282
+   ],
+   [
+    "replace",
+    288,
+    301,
+    282,
+    295,
+    [
+     "|`Llm:ApiKey`|A Gemini API key. Turns on the model engine.|",
+     "|`Llm:Model`|The model to call. Defaults to `gemini-3.5-flash`.|",
+     "|`Llm:Fallback:BaseUrl`|A second provider's API root, for one that speaks OpenAI's chat completions: `https://api.openai.com/v1/`, or `http://localhost:11434/v1/` for Ollama. Asked when Gemini gives no usable answer, or alone when Gemini has no key.|",
+     "|`Llm:Fallback:Model`|The second provider's model, such as `gpt-5-mini` or `qwen3:8b`. Needed with the address.|",
+     "|`Llm:Fallback:ApiKey`|Its key, sent as a bearer token. A local server may need none.|",
+     "|`Llm:Fallback:Provider`|Its name in traces: `openai` (the default), `ollama` and so on.|",
+     "|`GitHub:Token`|A token with public read access. Raises the limit from 60 to 5,000 requests an hour.|",
+     "|`ConnectionStrings:Default`|The database, as a connection string or a `postgres://` URL.|",
+     "|`RateLimit:AnalysesPerTenMinutes`|Comparisons one client may start in ten minutes. Defaults to 10.|",
+     "|`RateLimit:UploadsPerMinute`|Uploads and saved vacancies per client each minute. Defaults to 30.|",
+     "|`Retention:Lifetime`|How long a comparison and its documents are kept. Defaults to 24 hours.|",
+     "|`OTEL_EXPORTER_OTLP_ENDPOINT`|Sends traces, metrics and logs over OTLP to this collector, such as Grafana Cloud, Honeycomb or a local Jaeger. Headers for its key go in `OTEL_EXPORTER_OTLP_HEADERS`.|",
+     "|`Cors:AllowedOrigins`|Origins allowed to call the API, when the frontend is served from another host.|"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    360,
+    295,
+    354
+   ],
+   [
+    "replace",
+    360,
+    361,
+    354,
+    355,
+    [
+     "A k6 script (`load/prooffit.js`) plays visitors arriving at a steady rate. Each"
+    ]
+   ],
+   [
+    "equal",
+    361,
+    367,
+    355,
+    361
+   ],
+   [
+    "replace",
+    367,
+    368,
+    361,
+    362,
+    [
+     "|Peak rate|Requests|Failed|Upload p95|Start p95|Report ready, median / p95|"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    362,
+    363
+   ],
+   [
+    "replace",
+    369,
+    371,
+    363,
+    365,
+    [
+     "|60 comparisons a second|36,027|0|10 ms|11 ms|111 ms / 127 ms|",
+     "|200 comparisons a second|284,206|0|7 ms|8 ms|113 ms / 3.0 s|"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    389,
+    365,
+    383
+   ],
+   [
+    "replace",
+    389,
+    390,
+    383,
+    384,
+    [
+     "|Method|Path|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    390,
+    391,
+    384,
+    385
+   ],
+   [
+    "replace",
+    391,
+    405,
+    385,
+    399,
+    [
+     "|`POST`|`/api/resumes`|Upload a PDF or a Word document (multipart field `file`, up to 5 MB; a PDF up to 10 pages). The format is read from the file's content, not its name. Returns the extracted text|",
+     "|`POST`|`/api/resumes/text`|Store a resume pasted as text: `{ \"text\" }`, 50 to 40,000 characters, lines kept|",
+     "|`GET`|`/api/resumes/{id}`|A stored resume|",
+     "|`POST`|`/api/vacancies`|Save a vacancy: `{ \"title\", \"text\" }`, text of 50 to 20,000 characters|",
+     "|`POST`|`/api/vacancies/from-url`|Read a posting from a link: `{ \"url\" }`. Returns `{ \"title\", \"text\", \"truncated\" }` to check and edit; nothing is stored. Only public internet addresses on the standard ports are fetched, redirects included (at most 3), up to 2 MB and 10 seconds|",
+     "|`GET`|`/api/vacancies/{id}`|A stored vacancy|",
+     "|`POST`|`/api/analyses`|Start a comparison: `{ \"resumeId\", \"vacancyId\", \"gitHubLogin\"? }`; returns 202|",
+     "|`GET`|`/api/analyses/{id}`|A comparison with its documents and, once finished, its report|",
+     "|`GET`|`/api/analyses/{id}/events`|Progress as server-sent events; closes when the comparison ends|",
+     "|`POST`|`/api/analyses/{id}/rerun`|Compare the same documents again against corrected requirements: `{ \"requirements\": [{ \"text\", \"importance\", \"vacancyLine\"? }] }`, 1 to 40|",
+     "|`DELETE`|`/api/analyses/{id}`|Delete a comparison and its documents now|",
+     "|`GET`|`/api/usage?days=7`|Model calls over the last 1 to 30 days: totals and figures by model, purpose and day|",
+     "|`GET`|`/health/live`|The process is up|",
+     "|`GET`|`/health/ready`|The process is up and can reach the database|"
+    ]
+   ],
+   [
+    "equal",
+    405,
+    406,
+    399,
+    400
+   ],
+   [
+    "replace",
+    406,
+    407,
+    400,
+    401,
+    [
+     "Errors are returned as RFC 9457 problem details."
+    ]
+   ],
+   [
+    "equal",
+    407,
+    418,
+    401,
+    412
+   ],
+   [
+    "replace",
+    418,
+    437,
+    412,
+    413,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    437,
+    442,
+    413,
+    418
+   ],
+   [
+    "replace",
+    442,
+    445,
+    418,
+    421,
+    [
+     " both through the app and on the evaluation set. On the free tier Gemini allows about 20",
+     " requests a day per model, and an analysis uses two; past that, or when the model is",
+     " overloaded, the keyword engine takes over."
+    ]
+   ],
+   [
+    "equal",
+    445,
+    446,
+    421,
+    422
+   ],
+   [
+    "replace",
+    446,
+    448,
+    422,
+    424,
+    [
+     " can be opened by anyone who has its address. A comparison and its documents are deleted",
+     " automatically after 24 hours, and the report page has a button to delete them at once."
+    ]
+   ],
+   [
+    "equal",
+    448,
+    449,
+    424,
+    425
+   ],
+   [
+    "replace",
+    449,
+    450,
+    425,
+    426,
+    [
+     " is the way round. Older Word files (.doc) are not read either, only .docx."
+    ]
+   ],
+   [
+    "equal",
+    450,
+    451,
+    426,
+    427
+   ],
+   [
+    "replace",
+    451,
+    452,
+    427,
+    428,
+    [
+     " them is reported as unchecked."
+    ]
+   ],
+   [
+    "equal",
+    452,
+    453,
+    428,
+    429
+   ],
+   [
+    "replace",
+    453,
+    455,
+    429,
+    431,
+    [
+     " Supabase project kept awake by a daily request, and the model has a small daily quota, after which",
+     " reports come from the keyword engine and say so."
+    ]
+   ],
+   [
+    "equal",
+    455,
+    457,
+    431,
+    433
+   ],
+   [
+    "replace",
+    457,
+    459,
+    433,
+    434,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

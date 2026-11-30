@@ -3445,5 +3445,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bbf1938e61ac": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 编码代理 shell 命令闸门，预览后果、备份并按策略放行或拦截",
+   "review": "Termaxa 是一个单二进制 Rust 工具，插入 Claude Code、Codex、Cursor、Copilot CLI、Hermes Agent 等代理的 hook 路径：按仓库内 policy.yaml 决定放行/询问/拒绝，预览命令将删除的文件、丢失的提交或数据行，并在执行前做可回滚的备份。提供 observe 模式、circuit breaker 与哈希链审计日志。面向单独或无人值守运行编码代理的开发者。",
+   "highlights": [
+    "按仓库内策略文件逐命令判定，复合命令按最危险片段裁决，未匹配默认询问",
+    "执行前预览影响范围并做备份，termaxa rollback 可恢复文件、ref 与数据表",
+    "断路器跨 shell 统计同一破坏性意图，全部决策写入仅追加的哈希链日志"
+   ],
+   "use_cases": [
+    "无人值守运行 AI 编码代理时拦截 rm -rf、git reset --hard、强推、DROP 等命令",
+    "接入新项目前用 replay 评估历史命令、用 observe 模式生成策略规则",
+    "审计代理执行过的 shell 命令并保留可回滚备份与决策记录"
+   ]
+  },
+  "sha": "bbf1938e61ac",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ecdbd9c29c30": {
+  "identity": {
+   "one_liner": "基于 Groq LLM 提取 PDF 发票并按规则校验审批的 Streamlit 应用",
+   "review": "InvoicePilot 是一个发票处理应用：上传 PDF 后由 PyMuPDF 提取文本、Groq LLM 转为结构化 JSON，再用 Python 规则校验供应商、采购订单匹配、数量与单价，输出批准/驳回/人工复核三种结论并存入 MySQL。财务决策由确定性规则而非 LLM 生成，每个结论附带原因。不执行付款，不支持无文本层的扫描件，采购订单与供应商数据以 CSV 维护。适合需要发票初审流程的业务与开发人员。",
+   "highlights": [
+    "LLM 负责从 PDF 提取结构化发票数据，校验由 Python 确定性规则实现，结论附原因说明",
+    "支持重复发票检测、供应商审批校验、采购订单条目级数量与单价比对",
+    "通过 Streamlit 展示处理结果与仪表盘，记录存入 MySQL，附带 pytest 测试套件（16 项测试）"
+   ],
+   "use_cases": [
+    "对 PDF 发票做自动初审，将不匹配项转入人工复核",
+    "检测重复发票与未审批供应商",
+    "作为 AI 提取加规则校验混合架构的参考实现"
+   ]
+  },
+  "sha": "ecdbd9c29c30",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

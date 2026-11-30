@@ -3630,5 +3630,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6c43b2bc28a1": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 .NET 桌面与移动端异步持久化键值存储",
+   "review": "Akavache 是面向 C# 桌面与移动应用的异步持久化键值存储，底层为 SQLite，可存储用户设置等持久数据及带过期时间的缓存数据。V12 重写 SQLite 后端，直接访问 SQLitePCLRaw 3.x，移除 sqlite-net-pcl ORM 层，支持加密数据库。安装需核心包加存储后端与序列化器，MIT 许可。",
+   "highlights": [
+    "提供 UserAccount、LocalMachine、Secure、InMemory 四类缓存，其中 Secure 为加密存储",
+    "V12 直接访问 SQLitePCLRaw 3.x，缓存预编译语句并实现并发写入的 commit coalescing",
+    "支持 System.Text.Json 与 Newtonsoft.Json 序列化，提供 JsonTypeInfo<T> 重载以支持 AOT 与裁剪"
+   ],
+   "use_cases": [
+    "存储用户设置与偏好，配置在应用更新后仍保留",
+    "缓存可设过期时间的本地数据",
+    "通过 Secure 缓存加密保存凭据与 API 密钥"
+   ]
+  },
+  "sha": "6c43b2bc28a1",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e007111555c1": {
+  "identity": {
+   "one_liner": "基于 Supabase 的 Flutter 聊天后端实现，含可选聊天 UI",
+   "review": "flutter_supabase_chat_core 是 flutter_chat_core 与 flutter_chat_ui 2.x 的 Supabase 后端实现，通过 Postgres + RLS 和 Supabase Realtime 支持房间、消息、附件、已读回执、反应、输入状态与在线状态。面向使用 Flutter 构建聊天功能并采用 Supabase（云或自托管）的开发者。2.0 版本更改了 Dart API 与数据库 schema，1.x 用户需按 MIGRATION.md 迁移；要求 Dart >=3.9.0、Flutter >=3.35.0，且 self-hosted Realtime 需 >= v2.33。",
+   "highlights": [
+    "支持私聊与群聊房间，消息类型覆盖文本、图片、文件、音频、视频及自定义类型，包含回复、编辑、反应、置顶与搜索",
+    "基于 Postgres RLS 保护所有表、Storage bucket 与 Realtime channel，消息表按周分区（pg_partman）并使用时间有序 UUIDv7",
+    "实时能力包括 Broadcast 私有频道消息同步、节流输入指示器、Presence 在线状态，提供乐观发送与失败重试机制"
+   ],
+   "use_cases": [
+    "为现有 Flutter 应用添加聊天功能，后端采用 Supabase 云或自托管实例",
+    "需要在多工作区/组织间隔离聊天数据的场景，可使用包内提供的 Scoping 钩子",
+    "作为 flutter_chat_ui 2.x 的数据层实现，配合 flyer_chat_*_message 系列渲染包使用"
+   ]
+  },
+  "sha": "e007111555c1",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

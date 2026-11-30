@@ -3504,5 +3504,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7bf9811e8ee7": {
+  "identity": {
+   "one_liner": "本地运行的 Oracle Cloud Infrastructure 模拟器，基于 Quarkus 构建",
+   "review": "floci-oci 是一个开源的 Oracle Cloud Infrastructure (OCI) 本地模拟器，用于开发、测试和 CI 环境。它以 Docker 容器形式运行在 4599 端口，无需 Oracle Cloud 账号即可提供 OCI 格式的 API。现有的 OCI SDK、CLI 及 Terraform/OpenTofu 可通过 --endpoint 参数指向 http://localhost:4599 直接使用，官方 Java/Python SDK 与 oci Terraform provider 无需修改即可对接。需注意它解析请求签名但从不校验，任意本地生成的 API key 均可用。从源码构建需 JDK 25。",
+   "highlights": [
+    "提供 Identity、Object Storage、Queue、Streaming、Vault/KMS、OKE、多种数据库等服务类别，并支持 work requests 异步操作与 opc-next-page 等真实 OCI 报文协议",
+    "兼容官方 oci-java-sdk、Python SDK、OCI CLI 及 oracle/oci Terraform provider，README 称其由兼容性测试套件持续验证",
+    "支持内存、持久化、混合与写前日志（WAL）四种持久化配置，提供 bin/ocilocal 包装脚本以自动注入模拟器端点"
+   ],
+   "use_cases": [
+    "在本地或 CI 中测试依赖 OCI 集成的应用程序，无需真实的租户和凭证",
+    "使用 Terraform/OpenTofu 编写并验证 OCI 基础设施代码的工作流开发",
+    "在无网络与付费账号条件下运行 OCI 相关功能（如 Queue、Streaming、Vault）的集成测试"
+   ]
+  },
+  "sha": "7bf9811e8ee7",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac8aa4adbbf7": {
+  "identity": {
+   "one_liner": "在数据库事务中提交的类型化持久任务链库",
+   "review": "Queuert 是一个面向 Node.js/TypeScript 的任务链库，将后台任务以类似 Promise 的链式结构定义在数据库中，支持 PostgreSQL、SQLite、MySQL/MariaDB 和 Redis 作为状态存储，无需独立工作流服务器。任务入队与处理端均可随数据库事务一同提交；步骤间输入输出与续接类型由编译器推断检查。运行时依赖为零，驱动库以 peerDependencies 形式引入。",
+   "highlights": [
+    "任务链支持在数据库事务内入队与提交，事务回滚时链不会创建，无需独立的 outbox 或幂等键流程",
+    "通过 defineJobTypes 对任务输入、输出与续接做端到端类型推断，续接类型不匹配会触发编译错误",
+    "支持 LISTEN/NOTIFY、Redis pub/sub、NATS 或单机 IPC 唤醒 worker，并可按指定时间或时长延迟任务、以退避方式调度重试"
+   ],
+   "use_cases": [
+    "需要在数据库事务内一并提交后台任务的 Node.js/TypeScript 服务",
+    "多步骤后台工作流需要崩溃恢复与类型化步骤衔接的场景",
+    "希望通过去重键合并相同任务链、实现至多一次执行的业务"
+   ]
+  },
+  "sha": "ac8aa4adbbf7",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9689606716d7": {
+  "identity": {
+   "one_liner": "网络设备资产发现与登记系统，单二进制 Go + 内嵌 SvelteKit SPA",
+   "review": "MiBeeSteward 是面向网络与 IoT 资产的 CMDB-lite：通过 ICMP/TCP/SNMP/HTTP/RTSP/ONVIF/mDNS 主动探测与插件式扫描器发现设备，推断品牌型号并跟踪变更，资产状态经 /metrics 与 /sd 输出给 Prometheus。采用 CGO-free Go + SQLite，前端经 go:embed 内嵌，可单二进制部署；支持中心+agent 跨网段分布式发现，适用于无独立告警/可视化栈的场景。",
+   "highlights": [
+    "多协议探测：SNMP v1/v2c/v3（USM 认证与加密凭据库）、ICMP、TCP、HTTP，扫描器为五层插件架构，可注册分类器+处理器扩展协议",
+    "支持设备配置定时 SSH 备份与版本 diff、TLS 证书链采集与到期追踪、MAC 厂商推断（IEEE OUI 最长前缀匹配）及基于 Bridge-MIB 的 L2 拓扑发现",
+    "提供变更检测（added/changed/lost/config_changed）含 SSE 实时流与 webhook/邮件通知、基于能力的 RBAC 加按网络授权、分布式 agent 以 HTTPS + bearer token 上报"
+   ],
+   "use_cases": [
+    "局域网/多网段环境的设备资产自动盘点与状态登记",
+    "以 Prometheus + Grafana/Alertmanager 承接指标与告警的网络监控部署",
+    "MSP 类多租户场景：按网络范围隔离权限，并通过远程 agent 发现跨网段设备"
+   ]
+  },
+  "sha": "9689606716d7",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f569acda39be": {
+  "identity": {
+   "one_liner": "用 Zig 编写的内存键值数据库，基于 HAMT 写时复制实现分支机制",
+   "review": "ramusDB 是一个实验性的内存键值数据库，用 Zig 编写，核心机制是引用计数的持久化 HAMT 与写时复制：`BRANCH` 创建分支时不复制数据，只在写入共享路径时按需复制。兼容 redis-cli 连接，实现了 GET/SET/DEL/BRANCH/USE 等命令。README 明确说明无持久化、无认证，非 Redis 替代品；基准数据标注为初步结果。",
+   "highlights": [
+    "BRANCH 命令零拷贝创建分支，各分支可独立写入且互不影响，基于引用计数的 HAMT 共享未变更子树",
+    "实现 GET、SET、DEL、BRANCH、USE、BRANCHES、DELBRANCH、PING、ECHO、HELLO、QUIT 命令，可用 redis-cli 连接（监听 127.0.0.1:6380）",
+    "分支写路径经写时复制优化：1M 键场景下分支写耗时从 289ns 降至 164ns，每写字节从 336B 降至 104B"
+   ],
+   "use_cases": [
+    "需要为同一数据集创建多个可独立修改版本进行测试或实验的场景",
+    "通过 redis-cli 探索分支式数据操作的内存键值场景",
+    "阅读源码了解 HAMT、写时复制与分支隔离机制的实现（含 fuzz 测试与内存所有权文档）"
+   ]
+  },
+  "sha": "f569acda39be",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

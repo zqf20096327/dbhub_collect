@@ -32258,5 +32258,1103 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "42fa3fe76fe7+2": {
+  "fn": "Minokun/wiki-context",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "English | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    14,
+    6,
+    12,
+    [
+     "License: Elastic-2.0",
+     "Commercial License",
+     "Python 3.11+",
+     "Dependencies: Zero",
+     "Protocol: MCP",
+     "M8ven Score"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    28,
+    12,
+    26
+   ],
+   [
+    "replace",
+    28,
+    39,
+    26,
+    27,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    27,
+    28
+   ],
+   [
+    "delete",
+    40,
+    42,
+    28,
+    28
+   ],
+   [
+    "equal",
+    42,
+    49,
+    28,
+    35
+   ],
+   [
+    "replace",
+    49,
+    52,
+    35,
+    38,
+    [
+     " - **`deepseek-v4.1-flash (max)`**: `66.25%` closed (`75.27s`, 5 timeouts) → **`91.25%`** `+wiki-context v0.5.12` (**+25.00 pp**, `doc_any_hit 98.75%`, **`17.72s`** = **4.2× faster**, 0 timeouts — **surpassing `Tongyi DeepResearch 90.6%`, `Kimi K2 Thinking 87%`, `GPT-5 High 86%`, `Claude Sonnet 4.5 85%`, `OpenAI o3 84%`, and `DeepSeek-R1 82.5%`**)",
+     " - **`kimi-k3.1-pro (high)`**: `81.25%` closed (`38.23s`, 1 timeout) → **`93.75%`** `+wiki-context` (**+12.50 pp**, `doc_any_hit 97.50%`, 0 timeouts — **surpassing `lumimax 92.84%`**)",
+     " - **`qwen3.8-flash-Q4`** (local quantized): `40.00%` closed → **`71.25%`** `+wiki-context` (**+31.25 pp**)"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    58,
+    38,
+    44
+   ],
+   [
+    "replace",
+    58,
+    66,
+    44,
+    52,
+    [
+     "|System / Stack|Doc Hits@10|Doc Hits@6|All@6 (All Gold)|Doc MAP@10|Doc MRR@10|Infra Footprint|",
+     "|:---|:---:|:---:|:---:|:---:|:---:|:---|",
+     "|**`wiki-context v0.5.12` (`wiki_search`, full articles)**|**`99.65%`**|**`98.63%`**|**`50.29%`**|**`64.90%`**|**`84.58%`**|Local SQLite FTS5, 0 GPU, p50 `21.8 ms`|",
+     "|**`wiki-context v0.5.12` (`wiki_search`, 256t chunks)**|**`99.16%`**|`96.27%`|`48.78%`|**`61.98%`**|**`80.25%`**|Local SQLite FTS5, 0 GPU, p50 `11.3 ms`|",
+     "|**`wiki-context v0.5.12` (`wiki_context`, full + doc headers)**|`97.74%`|**`97.74%`**|**`45.37%`**|**`59.63%`**|**`84.11%`**|Full pack + guardrails, p50 **`55.3 ms`** *(6.9× faster)*|",
+     "|**`wiki-context v0.5.12` (`wiki_context`, 256t chunks)**|`93.61%`|`93.61%`|`36.94%`|`54.98%`|`80.04%`|Full pack + HitMap, p50 **`51.7 ms`**|",
+     "|`lumimax` *(published self-reported)*|`92.95%`|—|—|`40.71%`|`74.25%`|Graph / hierarchical index + heavy stack|",
+     "|`DeCoR + e5-base-v2` / Paper dense baselines (`bge` / `ada-002`)|`45%–77%`|—|—|`17%–46%`|`25%–72.4%`|Dense embeddings + GPU reranker|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    52,
+    55
+   ],
+   [
+    "replace",
+    69,
+    76,
+    55,
+    60,
+    [
+     "|Benchmark & Metric|`qwen3.8-flash-Q4` *(Closed → `+wctx`)*|`deepseek-v4.1-flash (max)` *(Closed → `v0.5.12`)*|`kimi-k3.1-pro (high)` *(Closed → `v0.5.12`)*|Published Leaderboard Standing|",
+     "|:---|:---:|:---:|:---:|:---|",
+     "|**FRAMES (`n=80`, uniform neutral judge)**|`40.00%` → **`71.25%`** *(+31.25 pp · `doc_any 93.75%`)*|`66.25%` → **`91.25%`** *(**+25.00 pp** · `doc_any 98.75%`, **`17.7s` = 4.2× faster**)*|`81.25%` → **`93.75%`** *(v0.5.11)* *(+12.50 pp · `doc_any 97.50%`, 0 timeouts)*|**Top Tier (SOTA)**: beats `lumimax` **92.84%** / `Tongyi DR` **90.6%** / `GPT-5 High` **86%** / `o3` **84%**|",
+     "|**MultiHop-RAG (`n=80`, 4 balanced types)**|`56.25%` → **`60.00%`** *(`inf 90%`, `null 100%`)*|`58.75%` → **`78.75%`** *(**+20.00 pp** · `inf 100%`, `temp 80%`, `comp 55%`)*|`65.00%` → **`77.50%`** *(**+12.50 pp** · `inf 100%`, `null 95%`, **`19.1s`**)*|Exceeds paper RAG GPT-4 (`56%`) / Claude-2.1 (`52%`); **`80%–100%`** `null_query` abstention|",
+     "|**RAMDocs (`n=60`, `strict / all_gold / misinfo`)**|`28.3 / 51.7 / 25.0%` → `30.0 / 36.7 / 18.3%` *(v0.5.11)*|Direct `35.0 / 58.3 / 5.0%` v0.5.12 **`31.7 / 45.0 / 5.0%`** *(**+11.7pp**, **1.8×**)*|Direct `33.3 / 61.7 / 0.0%` v0.5.12 **`26.7 / 43.3 / 10.0%`** *(+5.0pp)*|Ties dedicated **`MADAM-RAG` (`34.4%` EM)** / `Astute RAG` (`31.8%`) with **`1.67%–5.0%`** misinfo|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    81,
+    60,
+    65
+   ],
+   [
+    "replace",
+    81,
+    90,
+    65,
+    72,
+    [
+     "|Workload Shape|Fit|Evidence & Architectural Rationale|",
+     "|:---|:---:|:---|",
+     "|**100 – 100,000+ Doc Private, Engineering, Legal, Spec & Obsidian Vaults**|**Golden Sweet Spot**|Exceeds any LLM context window. Delivers **`38–80 ms`** warm retrieval on 11k+ docs, lossless exact code matching (`RFC-042`, `TB/T-2075`), pinned table headers, sticky `doc_meta` headers, and provenance-inherited `PrefixACLPolicy`.|",
+     "|**High-Compliance / Zero-Hallucination Workflows**|**Golden Sweet Spot**|Frontier thinking models fabricate `68%–100%` of unanswerable MultiHop-RAG queries without grounding; `wiki-context` drives abstention accuracy to **`80%–100%`** with line-exact `L<a>-L ` provenance.|",
+     "|**Multi-Document Multi-Hop Evidence Synthesis**|**Strong Core Fit**|Hit Map locators + `wiki_search`/`wiki_read` carry `deepseek-v4.1-flash (max)` / `kimi-k3.1-pro (high)` to **`91.25%–93.75%`** on FRAMES while cutting reasoning time **1.7×–4.2×** and eliminating timeouts.|",
+     "|**Single-Window Zero-Lexical-Overlap Metaphor Puzzles (≤32K–128K)** *(e.g. NoLiMa-32K)*|**Out-of-Scope by Design**|**Why lexical-only recall is `17.9%–29.3%` (`34.5%–39.7%` E2E)**: NoLiMa removes all shared content words from a single 32K haystack — a task modern frontier LLMs already solve at **`94.8%–96.6%`** by reading directly without retrieval. In real technical/enterprise vaults (with entity, code, and spec anchors), **whenever `wiki-context` retrieves the needle, answer accuracy is `100.0%`**. An optional zero-dep 1-bit + `float32` semantic sidecar (`v0.6.0`) will add cross-doc metaphor recall when needed.|",
+     "|**Tiny Candidate Sets (2–12 Short Snippets, ≤10K Tokens)** *(e.g. RAMDocs)*|**Direct Prompting Works; v0.5.12 Closes Most Gap**|A 3K-char set already fits cleanly in one prompt; `v0.5.12` cuts misinfo to `1.67%–5.00%` and raises `all_gold_no_wrong` by `+11.67 pp`, leaving only 2–3 doc zero-overlap alias cases behind Direct.|"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    112,
+    72,
+    94
+   ],
+   [
+    "replace",
+    112,
+    116,
+    94,
+    98,
+    [
+     " - **Code-Preserving Bilingual FTS5 + Per-Source IDF**: Keeps intact identifiers (`RFC-042`, `350mm`, `v2.4`), segments CJK bigrams without external NLP deps, and computes IDF over **distinct source documents (`df_sources`)** rather than chunks.",
+     " - **Controlled 1-Hop Wiki Provenance**: High-confidence Wiki hits contribute synthesized guidance **and** boost (`1.25×`) their cited primary documents — *only* when the primary chunk independently matches a high-IDF query concept, preventing broad overview pages from dragging in noise.",
+     " - **Header-Discounted Table Windowing**: Oversized table sections are sliced with `table_header` **pinned automatically at the top of every window**, while discounting header tokens during window scoring so deep target rows are never missed.",
+     " - **Zero-Hit Anti-Hallucination & Provenance-Inherited ACL**: Unmatched core query terms trigger a mandatory `⚠️ Missing-Concept Alert`. Under `PrefixACLPolicy`, a Wiki page is visible *if and only if* the caller is authorized to read **every** primary document listed in its `sources:`."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    119,
+    98,
+    101
+   ],
+   [
+    "replace",
+    119,
+    133,
+    101,
+    113,
+    [
+     "|Dimension|Traditional Vector RAG|Pure LLM Wiki (Agent-Browsed)|**`wiki-context`**|",
+     "|:---|:---|:---|:---|",
+     "|**Core Paradigm**|Chunking + Dense Embeddings + Reranker|Markdown Wiki + Multi-turn Agent `read`/`grep`|**Offline Compiled Wiki + Deterministic Dual-Layer FTS5**|",
+     "|**Exact Codes & IDs (`RFC-042`, `HTTP-429`)**|Weak (semantic embedding blur)|Exact only if agent guesses right `grep`|**Exact** (code-preserving FTS5 + per-source `df_sources` IDF)|",
+     "|**Deep Tables (CSV / XLSX / MD)**|Loses column headers mid-table|Wiki summaries omit long-tail rows|**Pinned `table_header`** on every window + header-discounted slicing|",
+     "|**Cross-Document Synthesis**|Weak (isolated top-K fragments)|**Strong** (curated synthesis pages)|**Strong** (24% Wiki synthesis + 76% 1-hop primary ground truth)|",
+     "|**Colloquial -> Domain Jargon**|Fuzzy vector proximity (black-box)|Depends on agent guessing keywords|**Hot-reloaded `synonyms.json`** (deterministic 1-way concept merge)|",
+     "|**Stale Summary Detection**|N/A (no synthesis layer)|Manual discipline (silent drift risk)|**Automatic SHA-256 `source_hashes`** (`stale` badge + `0.5×` demotion)|",
+     "|**Unanswerable Query Defense**|High hallucination risk (feeds nearest chunks)|Depends on agent stopping on time|**Explicit `⚠️ Missing-Concept Alert`** + unmirrored boundary notes|",
+     "|**Online Latency & Token Cost**|1–5 s + Embedding/Rerank API calls|15–40 s (3–6 tool calls, ~30k–40k tokens)|**1 tool call, ~2–35 ms, 2.6k–4.8k tokens, 0 LLM calls**|",
+     "|**Access Control (RBAC)**|Chunk metadata filter (often leaky)|File-level OS permissions only|**Hot-reloaded `PrefixACLPolicy` + 100% Wiki provenance inheritance**|",
+     "|**Runtime Footprint**|Heavy (Milvus/Qdrant + Docker + SDKs)|Plain folder|**Zero dependencies** (Python 3.11+ stdlib + immutable SQLite FTS5)|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    144,
+    113,
+    124
+   ],
+   [
+    "replace",
+    144,
+    158,
+    124,
+    125,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    169,
+    125,
+    136
+   ],
+   [
+    "replace",
+    169,
+    173,
+    136,
+    137,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    137,
+    138
+   ],
+   [
+    "delete",
+    174,
+    176,
+    138,
+    138
+   ],
+   [
+    "equal",
+    176,
+    181,
+    138,
+    143
+   ],
+   [
+    "replace",
+    181,
+    183,
+    143,
+    145,
+    [
+     " - English (`--layout en`): `sources/`, `mirrors/`, `wiki/`, `index.md`, `log.md`",
+     " - Chinese Obsidian (`--layout zh`): `史料/`, `史料_md/`, `知识库/`, `目录.md`, `日志.md` (auto-detected with zero config on existing Obsidian LLM Wiki vaults)."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    185,
+    145,
+    147
+   ],
+   [
+    "delete",
+    185,
+    187,
+    147,
+    147
+   ],
+   [
+    "equal",
+    187,
+    196,
+    147,
+    156
+   ],
+   [
+    "replace",
+    196,
+    205,
+    156,
+    157,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    226,
+    157,
+    178
+   ],
+   [
+    "replace",
+    226,
+    234,
+    178,
+    179,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    242,
+    179,
+    187
+   ],
+   [
+    "replace",
+    242,
+    254,
+    187,
+    188,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    188,
+    189
+   ],
+   [
+    "delete",
+    255,
+    257,
+    189,
+    189
+   ],
+   [
+    "equal",
+    257,
+    262,
+    189,
+    194
+   ],
+   [
+    "replace",
+    262,
+    271,
+    194,
+    201,
+    [
+     "|Scenario|Recommended Setup|Client / Host Requirements|When to Use|",
+     "|:---|:---|:---|:---|",
+     "|**1. Personal Local Use**|**Desktop App** or **`wctx ui` (Web Console)**|Desktop App (or `wctx` CLI) locally|Drop folders in, auto-build indexes, auto-scan & connect 19 mainstream AI clients|",
+     "|**2. Personal Multi-Device / LAN**|Desktop App / `wctx ui` LAN sharing|Desktop App or `wctx` on both machines|5-minute single-use pairing code — zero manual IP or token copy-paste|",
+     "|**3. Team Server (Admin)**|**`wctx gateway`** + **`wctx service install`**|Python 3.11+, `wctx` (optional `poppler`) on server|Multi-vault hosting, SHA-256 Bearer auth, folder ACLs; open `wctx ui` via SSH tunnel if needed|",
+     "|**4. Pure-MCP Client (HTTP MCP)**|**Direct Streamable HTTP MCP**|**Zero install** (no Python, no `wctx`, no app)|Just put the server URL + Bearer token `wctx_...` into Claude Code / Cursor / VS Code / WorkBuddy|",
+     "|**5. Pure-MCP Client (stdio-only / Auto-Sync)**|**`wctx remote add`** or **`wctx bridge`**|`wctx` CLI (or Desktop App) locally|Auto-discover & configure all local AI clients, or bridge stdio-only clients over HTTPS|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    274,
+    201,
+    204
+   ],
+   [
+    "replace",
+    274,
+    281,
+    204,
+    211,
+    [
+     "- **Desktop App (Recommended)** ",
+     " Launch `wiki-context.app`, drag your local folders in (Markdown, PDF, DOCX, XLSX, PPTX), configure your LLM API key under **Model Settings** to enable automatic Wiki synthesis, and enable folder watching / tray mode. Open **Devices & Clients** to automatically scan installed tools across **19 mainstream AI agents** and connect/update/disconnect without disturbing existing MCP servers:",
+     " - **IDE Editors**: **Cursor, VS Code (Copilot), Windsurf, Trae, Kiro, Cline, Roo Code, Antigravity (AGY), Zed**",
+     " - **Terminal CLIs**: **Claude Code, Codex CLI, Gemini CLI, Qwen Code, Kimi CLI, OpenCode**",
+     " - **Desktop Apps**: **Claude Desktop, WorkBuddy, LM Studio, DeepSeek Harness (DSH)**",
+     "- **Built-in Web Console (`wctx ui`)** ",
+     " Prefer running without the Desktop wrapper? The exact same Web UI is already bundled inside the Python package (**zero Node.js or separate frontend build needed**):"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    287,
+    211,
+    217
+   ],
+   [
+    "replace",
+    287,
+    288,
+    217,
+    218,
+    [
+     "> **What is `poppler` and do I need it?** "
+    ]
+   ],
+   [
+    "equal",
+    288,
+    291,
+    218,
+    221
+   ],
+   [
+    "delete",
+    291,
+    293,
+    221,
+    221
+   ],
+   [
+    "equal",
+    293,
+    299,
+    221,
+    227
+   ],
+   [
+    "delete",
+    299,
+    301,
+    227,
+    227
+   ],
+   [
+    "equal",
+    301,
+    317,
+    227,
+    243
+   ],
+   [
+    "replace",
+    317,
+    322,
+    243,
+    244,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    330,
+    244,
+    252
+   ],
+   [
+    "replace",
+    330,
+    336,
+    252,
+    253,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    342,
+    253,
+    259
+   ],
+   [
+    "replace",
+    342,
+    344,
+    259,
+    261,
+    [
+     "- **Option A (Recommended: Administer `wctx ui` safely over SSH tunnel)**: ",
+     " Keep `wctx ui` bound to `127.0.0.1:8765` on the server and forward it locally:"
+    ]
+   ],
+   [
+    "equal",
+    344,
+    350,
+    261,
+    267
+   ],
+   [
+    "replace",
+    350,
+    351,
+    267,
+    268,
+    [
+     " Open `http://127.0.0.1:8765` in your local browser to onboard vaults, configure folder ACLs, and issue tokens (or place Nginx HTTPS + HTTP Basic Auth / SSO in front of `127.0.0.1:8765`)."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    355,
+    268,
+    272
+   ],
+   [
+    "replace",
+    355,
+    356,
+    272,
+    273,
+    [
+     " Write `/etc/wiki-context/tokens.json` (`chmod 600`):"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    360,
+    273,
+    277
+   ],
+   [
+    "replace",
+    360,
+    379,
+    277,
+    278,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    387,
+    278,
+    286
+   ],
+   [
+    "replace",
+    387,
+    399,
+    286,
+    287,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    401,
+    287,
+    289
+   ],
+   [
+    "replace",
+    401,
+    402,
+    289,
+    290,
+    [
+     "- **Exposing to teammates**: Front `127.0.0.1:8090` with Nginx HTTPS (`proxy_buffering off;` and forwarding `Authorization` — see docs/gateway-and-acl.md), or run over **Tailscale** on port `8090` with zero TLS setup."
+    ]
+   ],
+   [
+    "equal",
+    402,
+    407,
+    290,
+    295
+   ],
+   [
+    "delete",
+    407,
+    409,
+    295,
+    295
+   ],
+   [
+    "equal",
+    409,
+    423,
+    295,
+    309
+   ],
+   [
+    "replace",
+    423,
+    424,
+    309,
+    310,
+    [
+     " Equivalent `~/.claude.json`:"
+    ]
+   ],
+   [
+    "equal",
+    424,
+    428,
+    310,
+    314
+   ],
+   [
+    "replace",
+    428,
+    436,
+    314,
+    315,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    442,
+    315,
+    321
+   ],
+   [
+    "replace",
+    442,
+    450,
+    321,
+    322,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    456,
+    322,
+    328
+   ],
+   [
+    "replace",
+    456,
+    463,
+    328,
+    329,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    480,
+    329,
+    346
+   ],
+   [
+    "replace",
+    480,
+    481,
+    346,
+    347,
+    [
+     " Probes all vaults your token can access and losslessly updates all detected local AI client configs."
+    ]
+   ],
+   [
+    "equal",
+    481,
+    482,
+    347,
+    348
+   ],
+   [
+    "replace",
+    482,
+    483,
+    348,
+    349,
+    [
+     " - **Codex CLI (`~/.codex/config.toml`)**:"
+    ]
+   ],
+   [
+    "equal",
+    483,
+    489,
+    349,
+    355
+   ],
+   [
+    "replace",
+    489,
+    490,
+    355,
+    356,
+    [
+     " - **Generic Stdio JSON**:"
+    ]
+   ],
+   [
+    "equal",
+    490,
+    494,
+    356,
+    360
+   ],
+   [
+    "replace",
+    494,
+    500,
+    360,
+    361,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    500,
+    501,
+    361,
+    362
+   ],
+   [
+    "delete",
+    501,
+    503,
+    362,
+    362
+   ],
+   [
+    "equal",
+    503,
+    518,
+    362,
+    377
+   ],
+   [
+    "replace",
+    518,
+    544,
+    377,
+    378,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    544,
+    546,
+    378,
+    380
+   ],
+   [
+    "replace",
+    546,
+    555,
+    380,
+    387,
+    [
+     "|Layer / File|Maintained By|Role & Golden Rule|Commit to Git?|",
+     "|:---|:---:|:---|:---:|",
+     "|**`sources/` (`史料/`)**|**Humans only**|Immutable ground truth; **never modified, renamed, or deleted** by `wctx` or agents|Yes for Markdown/CSVs; Git LFS or shared storage for large binaries|",
+     "|**`mirrors/` (`史料_md/`)**|**`wctx sync` (Auto)**|Derived Markdown mirrors, `.assets/` figures, and `bm25.sqlite`; 100% reproducible|**Ignore `.index/`** (or ignore `mirrors/` entirely)|",
+     "|**`wiki/` (`知识库/`)**|**Agent / Human / `wctx compile`**|Cross-document architecture synthesis, trade-offs & caveats; **keep flat (`wiki/*.md`)**|**Yes** (plain Markdown, easy PR review)|",
+     "|**`notes/` (`记忆/`)**|**`wiki_remember` / `wctx remember`**|Domain session findings & read-only spec `📌 Errata Pins` (inherits `PrefixACLPolicy`; keep cross-project user habits in external memory like `magpie-memory`)|**Yes** (plain Markdown; consolidates into `wiki/` via `wctx compile`)|",
+     "|**`index.md` / `vault.json` / `synonyms.json`**|**Agent / Human / `wctx synonyms mine`**|Topic hierarchy catalog, vault policy config, and colloquial synonym map|**Yes**|"
+    ]
+   ],
+   [
+    "equal",
+    555,
+    572,
+    387,
+    404
+   ],
+   [
+    "replace",
+    572,
+    575,
+    404,
+    407,
+    [
+     " - **Admitted natively**: `.md`, `.markdown`, `.txt`, `.rst`, `.csv`, `.tsv`, `.docx`, `.pptx`, `.xlsx`, and `.pdf` (when `pdftotext` is installed).",
+     " - **Skipped safely**: Credentials & keys (`.env`, `*.pem`, `*.key`, `id_rsa`, `credentials.json`), machine dumps/logs (`.log`, `.json`, `.yaml`, `.sql`, `.sqlite`), media/archives, hidden/asset directories (`.git`, `.obsidian`, `*.assets`), and oversized files (`>2 MiB` by default, configurable via `max_doc_bytes`) are excluded with transparent reasons in `wiki_status`. Byte-identical copies (e.g., `spec (1).docx`) are automatically folded during indexing.",
+     " - **Targeted Image / Scan OCR**: Inline decorative images are skipped by default; to OCR architecture diagrams or scanned contracts in specific folders, add `\"ocr_image_dirs\": [\"03-diagrams-and-scans\"]` in `vault.json` and set `WCTX_OCR_CMD`."
+    ]
+   ],
+   [
+    "equal",
+    575,
+    590,
+    407,
+    422
+   ],
+   [
+    "replace",
+    590,
+    608,
+    422,
+    423,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    608,
+    609,
+    423,
+    424
+   ],
+   [
+    "replace",
+    609,
+    610,
+    424,
+    425,
+    [
+     " *(Note: Never compute `source_hashes` manually — `wctx compile` or `wctx freshness --vault ./my-kb snapshot` writes them automatically.)*"
+    ]
+   ],
+   [
+    "equal",
+    610,
+    616,
+    425,
+    431
+   ],
+   [
+    "replace",
+    616,
+    622,
+    431,
+    432,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    622,
+    629,
+    432,
+    439
+   ],
+   [
+    "replace",
+    629,
+    640,
+    439,
+    440,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    640,
+    646,
+    440,
+    446
+   ],
+   [
+    "replace",
+    646,
+    648,
+    446,
+    448,
+    [
+     " - **Automated CLI**: Run `wctx compile --vault ./my-kb` to compile new mirrors, refresh `stale` Wiki pages, snapshot hashes, run `lint`, and hot-swap `bm25.sqlite`.",
+     " - **Agent-in-the-Loop**: Ask Claude Code / Codex / DSH to update the relevant `wiki/*.md` page and `index.md`, then seal it with:"
+    ]
+   ],
+   [
+    "equal",
+    648,
+    653,
+    448,
+    453
+   ],
+   [
+    "replace",
+    653,
+    656,
+    453,
+    454,
+    [
+     " Running `wctx serve` or `wctx gateway` instances automatically hot-swap to the new snapshot on the very next request with zero downtime."
+    ]
+   ],
+   [
+    "equal",
+    656,
+    661,
+    454,
+    459
+   ],
+   [
+    "replace",
+    661,
+    672,
+    459,
+    470,
+    [
+     "|MCP Tool|Purpose|",
+     "|:---|:---|",
+     "|**`wiki_context`**|**Preferred default (answers 95% of queries in 1 call)**: assembles Wiki synthesis + primary evidence + table headers + visual hints + 1-hop Errata Pins + gap alerts|",
+     "|`wiki_inspect_visual`|**Native Multimodal Diagram Viewer**: returns embedded Office figures, standalone images, or rendered PDF visual pages as MCP `image` (base64) blocks|",
+     "|`wiki_remember`|**Layer-4 Operational Memory & Errata**: saves domain learnings or `errata` overrides into `notes/` (`记忆/`) with secret scrubbing & provenance ACL inheritance|",
+     "|`wiki_forget`|Archives/retracts obsolete or mistaken Layer-4 memory notes|",
+     "|`wiki_search`|Fine-grained BM25/FTS5 search with optional `section` / `page` / `wiki` unit filtering|",
+     "|`wiki_read`|Sandboxed exact line-range (`<=400` lines) or `page_num` reader over mirrors, Wiki pages, and `index.md`|",
+     "|`wiki_route`|Classifies query complexity (`fact` 2.6k budget vs. `complex` 4.8k budget)|",
+     "|`wiki_list`|Lists indexed documents and extraction methods with path filtering|",
+     "|`wiki_status`|Reports active index generation, document/chunk counts, active memory notes, skipped files, and coverage boundaries|"
+    ]
+   ],
+   [
+    "equal",
+    672,
+    681,
+    470,
+    479
+   ],
+   [
+    "replace",
+    681,
+    687,
+    479,
+    480,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    687,
+    712,
+    480,
+    505
+   ],
+   [
+    "replace",
+    712,
+    715,
+    505,
+    506,
+    [
+     "- **One-Command Sync & Stdio Bridge**: Teammates can run `wctx remote add --url https://kb.example.com --token <TOKEN>` to auto-configure all local AI clients, or bridge stdio-only clients via `wctx bridge --url https://kb.example.com/mcp/eng` with `WCTX_TOKEN` in `env`. See Scenarios 3 & 4 above and docs/gateway-and-acl.md."
+    ]
+   ],
+   [
+    "equal",
+    715,
+    727,
+    506,
+    518
+   ],
+   [
+    "replace",
+    727,
+    732,
+    518,
+    519,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    732,
+    742,
+    519,
+    529
+   ],
+   [
+    "replace",
+    742,
+    747,
+    529,
+    530,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    747,
+    751,
+    530,
+    534
+   ],
+   [
+    "delete",
+    751,
+    753,
+    534,
+    534
+   ],
+   [
+    "equal",
+    753,
+    755,
+    534,
+    536
+   ],
+   [
+    "replace",
+    755,
+    780,
+    536,
+    559,
+    [
+     "|Command|Description|",
+     "|:---|:---|",
+     "|`wctx ui [--port 8765]`|Launch the local loopback Web Control Console + dev Gateway (`wctx console`)|",
+     "|`wctx doctor [--json] [--probe-tls]`|Diagnose Python, the HTTPS CA trust store, `wctx` PATH, `poppler` (`pdftotext`/`pdftoppm`), AI clients & services; `--probe-tls` performs a real TLS handshake against the compiler host|",
+     "|`wctx service [status\\|render\\|install\\|uninstall]`|Generate or install a `launchd` / `systemd --user` background service for `gateway` or `ui`|",
+     "|`wctx init <path> [--layout en\\|zh]`|Initialize a four-layer vault (`sources/`, `mirrors/`, `wiki/`, `notes/`)|",
+     "|`wctx sync --vault <V> [--list]`|Incrementally extract changed documents & rebuild FTS5|",
+     "|`wctx index --vault <V> [--check --deep]`|Build or verify immutable `gen-<id>/bm25.sqlite` snapshot|",
+     "|`wctx context --vault <V> -q \"<Q>\"`|Assemble a single-call citation-anchored `<wiki_context>` pack|",
+     "|`wctx search --vault <V> -q \"<Q>\"`|Run raw BM25/FTS5 search or `--route` complexity classification|",
+     "|`wctx compile --vault <V> [--dry-run]`|Compile unindexed mirrors, refresh `stale` Wiki pages & consolidate Layer-4 notes|",
+     "|`wctx remember --vault <V> -t \"<T>\"`|Save an operational insight or `--kind errata` source pin into `notes/` (`记忆/`)|",
+     "|`wctx notes [list\\|forget\\|import] --vault <V>`|Inspect, archive, or import external JSON memories into Layer-4 `notes/`|",
+     "|`wctx synonyms mine --vault <V> [--apply]`|Auto-extract bilingual glossary tables & inline acronyms into `synonyms.json`|",
+     "|`wctx eval --vault <V> [--questions Q.json]`|Run quantitative Strict Recall, MRR, Latency, and Guardrail benchmark|",
+     "|`wctx freshness --vault <V> [check\\|snapshot]`|Detect `stale` Wiki pages when underlying primary sources change|",
+     "|`wctx lint --vault <V>`|Verify broken `[[wikilinks]]`, missing sources, and catalog drift|",
+     "|`wctx serve --vault <V> [--test]`|Run local stdio MCP server (9 tools, secret-scrubbed)|",
+     "|`wctx gateway --vault id=path [--test]`|Run multi-user, multi-vault Streamable HTTP MCP + REST gateway|",
+     "|`wctx remote [add\\|list\\|probe\\|remove]`|Connect to a remote gateway (`--url` + `--token`) & auto-configure local AI clients|",
+     "|`wctx remote pair <wctx1_code>`|Redeem a one-time pairing code (LAN / Tailscale) for a device-scoped token, register remote vaults & auto-configure local AI clients; powers the console's \"AI install prompt\"|",
+     "|`wctx bridge --url <URL> --token <T>`|Bridge local stdio MCP clients to a remote HTTP gateway|",
+     "|`wctx bridge --vault <local_id>`|Bridge a remote vault registered via `remote add/pair`; URL & token are read from wctx's own store, no plaintext token in client configs|"
+    ]
+   ],
+   [
+    "equal",
+    780,
+    783,
+    559,
+    562
+   ],
+   [
+    "replace",
+    783,
+    788,
+    562,
+    567,
+    [
+     "- v0.5.12 → v0.6.x Optimization Architecture Spec & Roadmap (Reviewed, ZH)",
+     "- Retrieval Engine Technical Advancement & Breakthroughs (vs. Elasticsearch / Vector RAG)",
+     "- Architecture & 5-Step Retrieval Design",
+     "- Vault Layout, Synonyms & SHA-256 Freshness Spec",
+     "- Multi-Vault Gateway, Authentication & Prefix ACL"
+    ]
+   ],
+   [
+    "equal",
+    788,
+    790,
+    567,
+    569
+   ],
+   [
+    "replace",
+    790,
+    796,
+    569,
+    570,
+    [
+     "Starting after `v0.5.12` (commit `ede6f4d`), `wiki-context` is dual-licensed under the **Elastic License 2.0 (ELv2)** and a separate **Commercial License**:"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

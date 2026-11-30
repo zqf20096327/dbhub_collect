@@ -3393,5 +3393,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f6b06c72d638": {
+  "identity": {
+   "one_liner": "本地运行的编码代理记忆 MCP 服务器，单一 SQLite 文件加本地嵌入",
+   "review": "palace-rs 是一个 Rust 编写的 MCP 服务器，为 Claude Code、Codex、Cursor 等编码代理提供跨会话记忆：原文存储决策、命令和偏好，通过 BM25 与本地嵌入余弦相似度混合检索，并附来源引用。嵌入由 ONNX Runtime 在本地 CPU 运行，无需 API 密钥。数据按 wing/room/drawer 层级组织，含知识图谱和按代理的日记。支持 macOS Apple Silicon、Linux x86_64（glibc 2.39+）和 Windows x86_64。",
+   "highlights": [
+    "单一二进制加一个 palace.db SQLite 文件，嵌入模型 all-MiniLM-L6-v2 经 ONNX Runtime 在本地 CPU 运行，不联网",
+    "混合检索融合 BM25 关键词评分与嵌入余弦相似度，查询按意图分类，结果附 wing、room、drawer id 与评分明细",
+    "内存按 wing/room/drawer 组织，包含时间戳知识图谱三元组和按代理的会话日记；提供 palace install/doctor/mine/search 等 CLI 命令"
+   ],
+   "use_cases": [
+    "为编码代理保存项目决策、修复方案与命令偏好，在下次会话自动注入相关记忆",
+    "在不联网环境下本地管理代码库或笔记的可检索记忆",
+    "通过 creative 和 personal profiles 用于世界观构建、小说或个人笔记等非软件场景"
+   ]
+  },
+  "sha": "f6b06c72d638",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

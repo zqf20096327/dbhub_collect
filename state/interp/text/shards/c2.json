@@ -3471,5 +3471,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3d483646ec93": {
+  "identity": {
+   "one_liner": "将 Uber H3 六边形层级地理索引系统绑定到 PostgreSQL 的扩展",
+   "review": "h3-pg 为 PostgreSQL 提供 H3 核心库的绑定，使 SQL 中可调用 H3 六边形层级索引函数。提供 Debian/Ubuntu、RedHat 系和 Windows 二进制包，也可经 PGXN 安装或用 CMake 自行编译，CI 测试覆盖 PostgreSQL 14-19。文档面向 H3 v4，SQL 函数名由 camelCase 改为 snake_case。",
+   "highlights": [
+    "提供 PostgreSQL 对 H3 核心库的绑定，SQL 函数命名采用 snake_case",
+    "提供多种安装方式：apt/yum 二进制包、PostGIS Windows 捆绑包、PGXN 客户端及源码编译（CMake 3.20+）",
+    "CI 在 Linux 上测试 PostgreSQL 14-19，macOS 上测试 15-18，支持固定版本安装（如 h3=4.2.3）"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 数据库中使用 H3 六边形索引进行地理空间数据处理",
+    "通过 SQL 查询直接调用 H3 v4 API 函数",
+    "以扩展形式在 Debian/Ubuntu、RHEL 系或 Windows 环境部署 H3 能力"
+   ]
+  },
+  "sha": "3d483646ec93",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85aabe67caf4": {
+  "identity": {
+   "one_liner": "离线Python CLI，将CSV/JSON财务审计日志规范化后存入带索引的SQLite并支持检索导出",
+   "review": "这是一个完全离线运行的Python命令行工具，用于导入CSV/JSON格式的财务审计日志（如Apache Fineract、Mifos导出的审计记录），将日期统一为ISO 8601 UTC后存入本地SQLite索引数据库，支持按交易ID精确/前缀查询和日期区间检索，并可导出CSV。面向需要本地检索审计日志的审查人员。仅依赖Python 3.10+标准库，不做财务正确性校验或对账。",
+   "highlights": [
+    "导入时将多种日期格式统一存储为ISO 8601 UTC，通过FIELD_ALIASES灵活匹配不同列名，畸形行被拒绝记录原因而不中断导入",
+    "重复检测基于交易ID加事件日期，支持skip/update策略，并保留来源文件名、SHA-256与导入时间的溯源信息",
+    "查询支持按账户、用户、操作、金额区间过滤；导出提供--excel-safe选项防止类公式文本被表格软件执行，并强制使用参数化SQL"
+   ],
+   "use_cases": [
+    "检索Apache Fineract/Mifos等系统导出的审计日志，按交易ID或日期区间定位记录",
+    "批量导入含重叠数据的多个日志文件并控制重复记录",
+    "将筛选后的审计记录导出为CSV用于离线查看或归档"
+   ]
+  },
+  "sha": "85aabe67caf4",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d5622d2b290": {
+  "identity": {
+   "one_liner": "本地运行于 Rust 单二进制与 SQLite 的 AI 编码代理记忆工具",
+   "review": "Omoikane 为 AI 编码代理提供本地持久记忆，将代理会话中的经验存为带类型的记忆条目，存入单个 SQLite 文件，通过 hook 在新会话自动注入相关记忆。支持 101 种语言的语义检索、通过 git 仓库加密同步、15 个代理的 setup 配置，并提供 CLI、TUI、web 视图与 HTTP API。1.x 版本承诺数据库与 MCP 接口不破坏性变更。",
+   "highlights": [
+    "提供 10 个 MCP 工具，单二进制内置 SQLite（FTS5 与 sqlite-vec），无需 Python、Node 或 Docker，可离线运行",
+    "支持 101 种语言的检索，并基于 model2vec 与 EmbeddingGemma 模型在超过 1,000 条记忆时启用语义检查",
+    "记忆包含来源标注、重复检测、历史记录、秘密脱敏、回收站与每日数据库副本，并可经加密 git 仓库在多设备与团队间同步"
+   ],
+   "use_cases": [
+    "为 AI 编码代理保存跨会话经验（如平台相关 bug、团队约定），新会话自动召回",
+    "团队经 git 仓库共享记忆，按客户空间隔离、按技术栈共享",
+    "无人在场的 CI、服务器与容器环境中为代理提供记忆，经环境变量配置"
+   ]
+  },
+  "sha": "4d5622d2b290",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

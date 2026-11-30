@@ -27284,5 +27284,3187 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "9405fa5332ed+2": {
+  "fn": "xo/usql",
+  "clean_ver": "2",
+  "raw_lines": 16,
+  "ops": [
+   [
+    "replace",
+    0,
+    16,
+    0,
+    8,
+    [
+     "Documentation |",
+     " Installing |",
+     " Building |",
+     " Database Support |",
+     " Using |",
+     " Features and Compatibility |",
+     " Releases |",
+     " Contributing"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    42,
+    8,
+    34
+   ],
+   [
+    "delete",
+    42,
+    54,
+    34,
+    34
+   ],
+   [
+    "equal",
+    54,
+    58,
+    34,
+    38
+   ],
+   [
+    "delete",
+    58,
+    64,
+    38,
+    38
+   ],
+   [
+    "equal",
+    64,
+    70,
+    38,
+    44
+   ],
+   [
+    "replace",
+    70,
+    71,
+    44,
+    45,
+    [
+     " `%PATH%` (Windows)"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    140,
+    45,
+    114
+   ],
+   [
+    "replace",
+    140,
+    141,
+    114,
+    115,
+    [
+     "See below for information on the build tags that leave drivers"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    149,
+    115,
+    123
+   ],
+   [
+    "delete",
+    149,
+    151,
+    123,
+    123
+   ],
+   [
+    "equal",
+    151,
+    157,
+    123,
+    129
+   ],
+   [
+    "replace",
+    157,
+    180,
+    129,
+    130,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    225,
+    130,
+    175
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "9fb205ffef98+2": {
+  "fn": "liustack/sqlite",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "SQLite driver for Go "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " The fastest cgo-free SQLite driver out there, fully compatible with Go's <code>database/sql</code>. Real-time backup to Cloudflare R2 built in keeps your app stable and reliable on a single VPS. Concurrent writes wait their turn, so <code>database is locked</code> means real overload, never bad luck. "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    8,
+    [
+     " English · 简体中文 ·",
+     " Benchmarks ·",
+     " How it works ·",
+     " Principles"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    20,
+    9,
+    16,
+    [
+     " Go Reference",
+     " test",
+     " License: MIT",
+     " Follow @liustack on X",
+     " CGO off",
+     " Not backed by Y Combinator",
+     " Users unknown"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    27,
+    16,
+    23
+   ],
+   [
+    "replace",
+    27,
+    33,
+    23,
+    29,
+    [
+     "|The worry|Measured|",
+     "|:--|:--|",
+     "|`database is locked`|256 goroutines writing for 30 s: 0 locked, mattn 283 (how)|",
+     "|One writer at a time|64 goroutines, `synchronous=FULL`: 55,955 writes/s, mattn 851 (group commit)|",
+     "|Data on one machine|Every commit is in R2 about a second later. A new machine goes on where the old one stopped, and a bad deploy rewinds to the second before it (replication)|",
+     "|cgo|No cgo, no C compiler, and reading one row by key takes 3.85 µs, mattn (cgo) 7.54 µs (benchmarks)|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    38,
+    29,
+    34
+   ],
+   [
+    "replace",
+    38,
+    39,
+    34,
+    35,
+    [
+     "While building Tifa, I wanted every app to deploy as one Go binary copied to a small VPS. The data had to live in SQLite, and CGO had to stay off, or there goes cross-compiling and the `scratch` image."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    46,
+    35,
+    42
+   ],
+   [
+    "delete",
+    46,
+    47,
+    42,
+    42
+   ],
+   [
+    "equal",
+    47,
+    49,
+    42,
+    44
+   ],
+   [
+    "replace",
+    49,
+    63,
+    44,
+    57,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row|22.8 µs|23.3 µs|27.0 µs|24.3 µs|",
+     "|Insert 1000 rows in a transaction|**1.41 ms**|1.68 ms|2.25 ms|1.89 ms|",
+     "|Read one row by key|**3.85 µs**|7.54 µs|9.61 µs|7.22 µs|",
+     "|Read 100k rows|**34.7 ms**|81.4 ms|79.7 ms|56.0 ms|",
+     "|Join and group|2.83 ms|2.89 ms|4.91 ms|4.88 ms|",
+     "|Find a user with 400 comments|**521 µs**|876 µs|1.13 ms|841 µs|",
+     "|Read 100 rows of 200 KB text|8.77 ms|**8.25 ms**|9.69 ms|9.49 ms|",
+     "|Read by key, 4 threads|**1.58 µs**|2.89 µs|3.85 µs|2.75 µs|",
+     "|Insert, 8 goroutines at once|**11.2 µs**|21.7 µs|26.2 µs|24.7 µs|",
+     "|Insert, 64 goroutines at once|**3.72 µs**|22.8 µs|30.7 µs|30.2 µs|",
+     "|Insert, 64 goroutines, `synchronous=FULL`|**30.9 µs**|4.60 ms|7.15 ms|1.44 ms|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    57,
+    58
+   ],
+   [
+    "delete",
+    64,
+    65,
+    58,
+    58
+   ],
+   [
+    "equal",
+    65,
+    67,
+    58,
+    60
+   ],
+   [
+    "replace",
+    67,
+    80,
+    60,
+    72,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row|5.98 µs|5.90 µs|7.28 µs|6.83 µs|",
+     "|Insert 1000 rows in a transaction|**470 µs**|554 µs|733 µs|566 µs|",
+     "|Read one row by key|**1.07 µs**|1.93 µs|2.77 µs|2.02 µs|",
+     "|Read 100k rows|**13.7 ms**|29.6 ms|29.8 ms|20.5 ms|",
+     "|Join and group|1.27 ms|**1.12 ms**|2.64 ms|1.85 ms|",
+     "|Find a user with 400 comments|**212 µs**|363 µs|556 µs|339 µs|",
+     "|Read 100 rows of 200 KB text|3.41 ms|3.34 ms|3.73 ms|3.62 ms|",
+     "|Read by key, 10 threads|**1.13 µs**|1.51 µs|1.78 µs|2.32 µs|",
+     "|Insert, 8 goroutines at once|**2.98 µs**|6.58 µs|7.98 µs|42.3 µs|",
+     "|Insert, 64 goroutines at once|**1.14 µs**|9.36 µs|6.35 ms|78.7 µs|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    83,
+    72,
+    75
+   ],
+   [
+    "delete",
+    83,
+    84,
+    75,
+    75
+   ],
+   [
+    "equal",
+    84,
+    88,
+    75,
+    79
+   ],
+   [
+    "replace",
+    88,
+    99,
+    79,
+    90,
+    [
+     "|Benchmark|SQLite(C)|liustack/sqlite(direct)|liustack/sqlite(database/sql)|mattn(database/sql)|",
+     "|:--|--:|--:|--:|--:|",
+     "|1 thread, each reads one row by key|189k reads/s ±2%|**373k reads/s** ±4%|284k reads/s ±4%|102k reads/s ±2%|",
+     "|8 threads, each reads one row by key|1075k reads/s ±5%|**1280k reads/s** ±4%|955k reads/s ±5%|421k reads/s ±2%|",
+     "|64 threads, each reads one row by key|982k reads/s ±3%|**1289k reads/s** ±4%|914k reads/s ±3%|429k reads/s ±4%|",
+     "|1 thread, each reads one row by key, whole file in cache|235k reads/s ±4%|**719k reads/s** ±9%|481k reads/s ±11%|115k reads/s ±2%|",
+     "|8 threads, each reads one row by key, whole file in cache|1395k reads/s ±7%|**2228k reads/s** ±8%|1430k reads/s ±7%|443k reads/s ±4%|",
+     "|64 threads, each reads one row by key, whole file in cache|1204k reads/s ±13%|**2003k reads/s** ±5%|1254k reads/s ±5%|332k reads/s ±8%|",
+     "|8 threads read as above while 8 others write|968k reads/s ±7%|975k reads/s ±5%|593k reads/s ±12%|164k reads/s ±4%|",
+     "|8 threads, each inserts one row, while 8 others read|2431 writes/s ±21%|20551 writes/s ±8%|**27319 writes/s** ±14%|14970 writes/s ±5%|",
+     "|64 threads, each inserts one row, `synchronous=FULL`|845 writes/s ±3%|56081 writes/s ±4%|55955 writes/s ±3%|851 writes/s ±5%|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    90,
+    91
+   ],
+   [
+    "replace",
+    100,
+    103,
+    91,
+    92,
+    [
+     "Where another driver still wins: work that stays inside SQLite (the join), where this driver runs the same C but as Go assembly, and reading large text values. Why reads and many writers are faster, the versions of each driver, and how to run it all again are in docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    123,
+    92,
+    112
+   ],
+   [
+    "replace",
+    123,
+    138,
+    112,
+    113,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    140,
+    113,
+    115
+   ],
+   [
+    "replace",
+    140,
+    141,
+    115,
+    116,
+    [
+     " SQLite on its own starts a transaction as a reader, and its first write fails at once with `database is locked` when another connection holds the write lock or has committed since it read. A longer timeout does not help. `_txlock=deferred` in the name of the database gives that back."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    143,
+    116,
+    118
+   ],
+   [
+    "replace",
+    143,
+    144,
+    118,
+    119,
+    [
+     "When it can still come, and what to do then: database is locked."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    119,
+    120
+   ],
+   [
+    "delete",
+    145,
+    146,
+    120,
+    120
+   ],
+   [
+    "equal",
+    146,
+    150,
+    120,
+    124
+   ],
+   [
+    "replace",
+    150,
+    157,
+    124,
+    131,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row, 64 goroutines at once|16.3 ms|4.43 s|2.93 s|83.1 ms|",
+     "|Transactions, 64 goroutines, `_txlock=immediate`|28.5 ms|5.01 s|4.13 s|165 ms|",
+     "|Transactions, 64 goroutines, immediate, 2 ms of work in each|165 ms|5.01 s, 45 locked|4.94 s, 35 locked|1.78 s|",
+     "|Transactions, 64 goroutines, immediate, `synchronous=FULL`|96.2 ms|5.01 s, 256 locked|5.01 s, 241 locked|4.63 s|",
+     "|Transactions, 256 goroutines, immediate, 1 ms of work in each|326 ms|5.01 s, 283 locked|5.06 s, 216 locked|4.45 s|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    131,
+    132
+   ],
+   [
+    "replace",
+    158,
+    161,
+    132,
+    133,
+    [
+     "A transaction here reads two rows and updates them, and the work inside it holds the write lock. The cases, the median and the writes per second are in docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    172,
+    133,
+    144
+   ],
+   [
+    "replace",
+    172,
+    179,
+    144,
+    145,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    193,
+    145,
+    159
+   ],
+   [
+    "replace",
+    193,
+    194,
+    159,
+    160,
+    [
+     "Settings, how far behind the copy is, and its limits: Replication."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    201,
+    160,
+    167
+   ],
+   [
+    "replace",
+    201,
+    202,
+    167,
+    168,
+    [
+     "Go 1.26.6 to 1.27 (see Moving to a new Go). linux, darwin and windows, on amd64 and arm64."
+    ]
+   ],
+   [
+    "equal",
+    202,
+    213,
+    168,
+    179
+   ],
+   [
+    "replace",
+    213,
+    215,
+    179,
+    181,
+    [
+     "- **WAL mode**, so readers and the writer do not wait for each other. The mode stays in the file, and the latest commits are in `app.db-wal` beside it: a copy of `app.db` alone can miss them, so back up with `VACUUM INTO` or the backup built in. A file that cannot be converted, as one in a directory that cannot be written, opens in the mode it has. Every program that opens the file must run on the same machine, so WAL is not for a file on a network disk: `_pragma=journal_mode(delete)` keeps SQLite's rollback journal.",
+     "- **`BEGIN IMMEDIATE`**, so a transaction waits its turn for the write lock (see Concurrent writes without `database is locked`). Start a transaction that only reads with `sql.TxOptions{ReadOnly: true}`."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    221,
+    181,
+    187
+   ],
+   [
+    "replace",
+    221,
+    222,
+    187,
+    188,
+    [
+     "The name is a file, `:memory:` or a SQLite URI. To choose otherwise, say so in the name: `_pragma=name(value)` runs a PRAGMA on every new connection (`file:app.db?_pragma=synchronous(NORMAL)`, or `_pragma=journal_mode(delete)` for a rollback journal), and `_txlock=deferred` starts transactions as SQLite does. What you set on `db` afterwards holds too: writes that come at the same time are committed together only when each has a connection, so a program with more than 128 goroutines writing at once writes more with a larger pool (`db.SetMaxOpenConns(256)` and `db.SetMaxIdleConns(256)`), at 2 MB more for each connection that reads. The rest is on pkg.go.dev."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    225,
+    188,
+    191
+   ],
+   [
+    "replace",
+    225,
+    226,
+    191,
+    192,
+    [
+     "An error from SQLite is a `*sqlite.Error`. `errors.As` gets it, and `Code()` and `ExtendedCode()` give its result code, as `sqlite.BUSY` or `sqlite.CONSTRAINT_UNIQUE`."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    239,
+    192,
+    205
+   ],
+   [
+    "replace",
+    239,
+    240,
+    205,
+    206,
+    [
+     "Common functions come ready in packages under `ext/`: `regexp` (the `REGEXP` operator, `regexp_like`, `regexp_substr`, `regexp_replace`), `uuid`, `hash` (md5, sha1, sha256, sha512, crc32), `stats` (variance and standard deviation), `unicode` (upper and lower case and a case-blind collation for every script), `csv` (a CSV file as a table), `series` (`generate_series`) and `vec` (vector distances, to find the rows nearest to an embedding). Each is one option, and `sqlite.Join` hands several over as one:"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    245,
+    206,
+    211
+   ],
+   [
+    "replace",
+    245,
+    246,
+    211,
+    212,
+    [
+     "Full-text search (FTS5), the spatial index (R*Tree), the math functions and `median` and `percentile` (percentile) are built in, with nothing to import. The math functions give the same bits on every target."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    252,
+    212,
+    218
+   ],
+   [
+    "replace",
+    252,
+    253,
+    218,
+    219,
+    [
+     "- **Many writers stop waiting on each other.** When goroutines write at the same time, the driver runs their autocommit `INSERT`, `UPDATE` and `DELETE` statements as one transaction and commits once. Each call still gets its own error, `LastInsertId` and `RowsAffected`, and returns only after the commit, so nothing is less durable. When one statement fails so badly that SQLite rolls back the whole transaction (an IO error, `ON CONFLICT ROLLBACK`, a context that ends while it runs), the statements merged before it fail with `ABORT_ROLLBACK`, and none runs twice. Transactions you open yourself are never merged. The rules"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    219,
+    221
+   ],
+   [
+    "replace",
+    255,
+    256,
+    221,
+    222,
+    [
+     "- **Real-time backup is built in.** Every commit reaches S3, R2 or MinIO about a second later, from inside your program. See Real-time backup to S3."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    259,
+    222,
+    225
+   ],
+   [
+    "replace",
+    259,
+    260,
+    225,
+    226,
+    [
+     "- **Tifa builds on it.** Apps made with `tifa new`, from Tifa, the full-stack Go framework, keep their data in this driver."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    263,
+    226,
+    229
+   ],
+   [
+    "replace",
+    263,
+    264,
+    229,
+    230,
+    [
+     "- **The numbers show where it loses.** The tables above keep the rows where another driver is faster, and docs/benchmarks.md says how each run was taken and what else ran on the machine."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    268,
+    230,
+    234
+   ],
+   [
+    "replace",
+    268,
+    269,
+    234,
+    235,
+    [
+     "- No loadable extensions: SQLite is built without `load_extension`, as the engine is Go assembly with nothing to load a C library into. Built in instead: JSON, FTS5 (full-text search), R*Tree, the math functions and `median` and `percentile`, all compiled into the engine. The packages of `ext/` add regexp, uuid, hash, stats, unicode, csv, series and vec, and `sqlite.WithFunction` adds functions of your own in Go (Use)."
+    ]
+   ],
+   [
+    "equal",
+    269,
+    275,
+    235,
+    241
+   ],
+   [
+    "replace",
+    275,
+    291,
+    241,
+    257,
+    [
+     "|Doc|Read it when|",
+     "|:--|:--|",
+     "|Principles|You want to know what the driver promises, what it cannot, and what it will not trade for speed|",
+     "|Benchmarks|You want the full numbers, or to run them on your machine|",
+     "|Architecture|You want to know how C becomes Go assembly, or how group commit works|",
+     "|database is locked|A write got `database is locked`, or you want to know how to write transactions so that none does|",
+     "|A WAL that grows|The `-wal` file is large or keeps growing, or your program holds reads open for long|",
+     "|Group commit|You want to know which concurrent writes merge, and what error each gets when one fails|",
+     "|Statement cache|You want to know which statements the driver keeps for you, and why a kept one never reads something stale|",
+     "|Replication|You want a copy of the database in S3, R2 or MinIO, or to restore one|",
+     "|A queue in the database|You want to send emails or call webhooks in the background, and not lose one when the process dies|",
+     "|The queue beside RabbitMQ, BullMQ and honker|You want to know whether one table in the database is enough, with no RabbitMQ and no Redis|",
+     "|When every core is busy|A read or a write waits tens of milliseconds or more now and then, or you run on one core or two|",
+     "|Upstream|You want to know which SQLite it is, or how it moves to a new one|",
+     "|Changelog|You want to know what a release changed before you upgrade|",
+     "|Testing, Commits|You are about to change the code|"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    294,
+    257,
+    260
+   ],
+   [
+    "replace",
+    294,
+    295,
+    260,
+    261,
+    [
+     "Issues are welcome any time: open one. Tell us what you built, where it hurt, and what should come next. What changes in the driver and what comes next are shared on X: **@liustack**."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    297,
+    261,
+    263
+   ],
+   [
+    "replace",
+    297,
+    305,
+    263,
+    264,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    306,
+    264,
+    265
+   ],
+   [
+    "replace",
+    306,
+    315,
+    265,
+    266,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    320,
+    266,
+    271
+   ],
+   [
+    "replace",
+    320,
+    324,
+    271,
+    272,
+    [
+     "MIT for the code of this repository. SQLite is in the public domain, and musl's code keeps its MIT license. NOTICE.md says which license covers which path."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "bfdcdbe61d74+2": {
+  "fn": "realchendahuang/AgyMate",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "English | 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    7,
+    5,
+    7
+   ],
+   [
+    "delete",
+    7,
+    9,
+    7,
+    7
+   ],
+   [
+    "equal",
+    9,
+    16,
+    7,
+    14
+   ],
+   [
+    "replace",
+    16,
+    19,
+    14,
+    17,
+    [
+     " - Export any local session (including pruned sessions restored read-only from FTS) as clean **Digest** or **Full** Markdown (`agymate export` or Web UI), or copy a structured **Handoff Prompt** (`--mode handoff`) to resume work cleanly in a new chat or alternate account without session amnesia;",
+     " - Generate local **Claude-editorial SVG / PNG Usage Recap Cards** (Warm Light & App Dark) right from the Billing tab;",
+     " - Explicit **privacy redaction toggle** (`--redact` / checkbox) lets you choose whether to mask home paths, emails, API keys/tokens, and project names."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    21,
+    17,
+    19
+   ],
+   [
+    "replace",
+    21,
+    27,
+    19,
+    23,
+    [
+     " - **Antigravity Native Plugin & MCP App (v2.34+)** — Sidebar (`Plugins > AgyMate`), auxiliary pane (`+ > AgyMate`), and inline conversation cards (`agymate_hub`), with graceful text fallback in CLI/IDE.",
+     " - **Standalone Web Dashboard** — `http://127.0.0.1:3778` (no Electron/WebView wrapper), featuring Warm Parchment / App Dark design and `⌘K` Quick Find.",
+     " - **Floating Window HUD & Optional Chinese UI Localization** — Draggable Shadow-DOM status capsule plus a built-in Antigravity 2.x Chinese localization engine (auto-enabled on first run under Chinese system locales; toggle anytime via `agymate zh on|off`). Launch official Antigravity `2.33+` with `agymate launch` (or `agymate launch --install-app`) without modifying the app bundle.",
+     " - **Optional Multi-Account Google Colab Compute Pool** — Built-in PKCE OAuth2 binding (`agymate colab login`), CCU balance & hourly burn tracking, and one-click orphan VM teardown (`agymate colab nuke`)."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    23,
+    26
+   ],
+   [
+    "replace",
+    30,
+    37,
+    26,
+    31,
+    [
+     "|Platform|Hub / CLI / Billing / MCP App|Background Service|Multi-Profile|Status|",
+     "|:---|:---:|:---:|:---:|:---|",
+     "|**macOS** (`arm64` / `amd64`)|Yes|LaunchAgent (`io.agymate.hub`)|Yes (`~/Applications` launcher)|**Tier 1**|",
+     "|**Linux** (`amd64` / `arm64`)|Yes|`systemd --user` (`agymate.service`)|Yes|**Tier 1**|",
+     "|**Windows** (`amd64` / `arm64`)|Yes (Pure Go)|Manual (`agymate serve`)|Experimental|**Beta**|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    74,
+    31,
+    68
+   ],
+   [
+    "delete",
+    74,
+    76,
+    68,
+    68
+   ],
+   [
+    "equal",
+    76,
+    96,
+    68,
+    88
+   ],
+   [
+    "replace",
+    96,
+    97,
+    88,
+    89,
+    [
+     "- **Main config (`0600`)**: `~/.config/agymate/config.json` (JSON Schema: `config.schema.json`; override via `AGYMATE_CONFIG`)"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    107,
+    89,
+    99
+   ],
+   [
+    "replace",
+    107,
+    113,
+    99,
+    103,
+    [
+     " - 14-day quota snapshots: `~/.local/share/agymate/state.json` (`AGYMATE_STATE`)",
+     " - Local CSRF/API token: `~/.config/agymate/hub.token` (`AGYMATE_HUB_TOKEN`)",
+     " - Colab OAuth credentials: `~/.config/agymate/colab_accounts.json` (`AGYMATE_COLAB_ACCOUNTS`)",
+     " - Optional custom Colab OAuth client: `AGYMATE_COLAB_CLIENT_ID` / `AGYMATE_COLAB_CLIENT_SECRET`"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    120,
+    103,
+    110
+   ],
+   [
+    "replace",
+    120,
+    148,
+    110,
+    111,
+    [
+     "…（28 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    111,
+    112
+   ],
+   [
+    "delete",
+    149,
+    151,
+    112,
+    112
+   ],
+   [
+    "equal",
+    151,
+    154,
+    112,
+    115
+   ],
+   [
+    "replace",
+    154,
+    155,
+    115,
+    116,
+    [
+     "See SECURITY.md for the full threat model and vulnerability reporting instructions. In short:"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    160,
+    116,
+    121
+   ],
+   [
+    "delete",
+    160,
+    162,
+    121,
+    121
+   ],
+   [
+    "equal",
+    162,
+    171,
+    121,
+    130
+   ],
+   [
+    "replace",
+    171,
+    172,
+    130,
+    131,
+    [
+     "Contributions are welcome — see CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    174,
+    131,
+    133
+   ],
+   [
+    "replace",
+    174,
+    176,
+    133,
+    134,
+    [
+     "MIT — see NOTICE for third-party attributions."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "2ca7c4bfa35b+2": {
+  "fn": "feather-store/feather",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "*Part of Hawky.ai — AI-Native Development Tools*"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    14,
+    6,
+    14,
+    [
+     "Tests",
+     "PyPI",
+     "Crates.io",
+     "Python",
+     "License: MIT",
+     "Website",
+     "HuggingFace Space",
+     "Benchmark Results"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    18,
+    15,
+    18,
+    [
+     "LongMemEval_S",
+     "ANN p50",
+     "ANN Recall"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    29,
+    18,
+    29
+   ],
+   [
+    "replace",
+    29,
+    38,
+    29,
+    30,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    49,
+    30,
+    41
+   ],
+   [
+    "replace",
+    49,
+    50,
+    41,
+    42,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    42,
+    43
+   ],
+   [
+    "replace",
+    51,
+    56,
+    43,
+    48,
+    [
+     "|Adaptive decay|`stickiness = 1 + ln(1 + recall_count)` — recalled memories age slower|",
+     "|Trust and confidence|Separate from importance, and both filterable|",
+     "|Scoped pockets|Budget-fitted hot set over dotted, inheriting scopes|",
+     "|Context packets|Required constraints resolved first; **fails closed** if one is missing|",
+     "|Expiry|Per-record `ttl`, so a short-lived agent run scope cleans itself up|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    61,
+    48,
+    53
+   ],
+   [
+    "delete",
+    61,
+    63,
+    53,
+    53
+   ],
+   [
+    "equal",
+    63,
+    65,
+    53,
+    55
+   ],
+   [
+    "replace",
+    65,
+    66,
+    55,
+    56,
+    [
+     "|Capability|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    56,
+    57
+   ],
+   [
+    "replace",
+    67,
+    76,
+    57,
+    66,
+    [
+     "|**Valid time**|`Metadata.valid_at` records *when something happened*, beside `timestamp` (when it was recorded). Indexed per namespace (`db.newest(ns, n, by_valid=True)`), filterable (`FilterBuilder().valid_between(after, before)`), and exposed over the Cloud API and `RemoteDB`. Stored as a reserved attribute, so **no file-format or WAL change**.|",
+     "|**Fact routing into `AgentMemory`**|`mem.ingest_facts(facts)` sends each extracted fact to the kind whose lifetime fits: events → episodes (deduplicated), preferences → preferences, the rest → facts with supersession. Every write carries the fact's valid time, so sessions can be ingested in any order.|",
+     "|**Dated writes**|`mem.facts.state(..., at=ts)` and `mem.preferences.set(..., at=ts)`; an older `at` never overwrites a newer value. `episodes.recent()` / `all()` walk the valid-time index instead of sorting the namespace.|",
+     "|**`SessionFactExtractor`**|Dated facts from a whole session, each with `kind`, canonical `entity`, `amount` and own-vs-mentioned; `ledger()` and `profile()` render them for a prompt.|",
+     "|**File ingest (Cloud API)**|`POST /v1/{ns}/ingest_file` stores an image, video, audio, PDF or text file by what a multimodal model sees in it; there is an upload modal in the admin SPA. Hybrid search embeds the query server-side when no vector is given.|",
+     "|**Time travel**|`DB.open(path, as_of=t)` opens the memory as it was at a past moment: by time, by tag (`as_of=\"run-42\"`) or by commit (`generation=n`). The handle is read-only and scores with its clock pinned to that moment, so a replay retrieves what the agent retrieved then. `db.history()`, `db.tag()`, `feather_db.diff(a, b)`. Costs 51 bytes a commit; opening the past costs what a read-only open costs. See Time Travel.|",
+     "|**History retention**|`db.set_history_retention(seconds)` keeps the file a rewrite (vacuum, compact, purge) replaces, so `as_of` reaches back that far. Off by default; tags keep their commit regardless. `erase()` deletes all history.|",
+     "|**LongMemEval_S: 0.911**|Mean of three reportable runs on all 500 questions, official GPT-4o judge (0.916, 0.904, 0.914). See Benchmarks.|",
+     "|**Measured end to end**|Latency p50/p99 for every layer, from a live agent turn down to one search, plus LongMemEval, LoCoMo, contradiction and poisoning scores: Performance and Benchmarks.|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    81,
+    66,
+    71
+   ],
+   [
+    "replace",
+    81,
+    90,
+    71,
+    72,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    96,
+    72,
+    78
+   ],
+   [
+    "replace",
+    96,
+    100,
+    78,
+    79,
+    [
+     " Release history — v0.10 through v0.16 (click to expand) "
+    ]
+   ],
+   [
+    "equal",
+    100,
+    103,
+    79,
+    82
+   ],
+   [
+    "replace",
+    103,
+    104,
+    82,
+    83,
+    [
+     "|Capability|Version|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    83,
+    84
+   ],
+   [
+    "replace",
+    105,
+    113,
+    84,
+    92,
+    [
+     "|**Persisted HNSW graph**|v0.16.0|`save()` embeds the prebuilt graph (**file format v9**) so `load()` restores it instead of rebuilding — **5–25× faster cold load** (48 ms vs 2.7s/13.4s on 40k×128 clustered) and deterministic serial-build recall (0.988). Falls back to rebuild for dirty DBs / old files; ~25% larger files.|",
+     "|**Adaptive index capacity**|v0.15.3|HNSW indices start at 4096 elements and grow via `resizeIndex()` on demand instead of preallocating 1M — **~7.7× less RAM** for many-namespace deployments (709→92 MB across 19 namespaces), no hard cap.|",
+     "|**Parallel HNSW load**|v0.13.0|Graph rebuilt across a thread pool on open — **~4.7× faster load** (7.6s→1.7s for 40k×128), identical recall. `FEATHER_LOAD_THREADS` to cap. Still used for old files / DBs with pending deletions.|",
+     "|**Parallel batch ingest**|v0.13.0|`DB.add_batch(ids, vecs, metas=None)` builds the graph in parallel with the GIL released — **~3.4× faster** bulk insert.|",
+     "|**SIMD on x86**|v0.13.0|SSE/AVX L2 kernels (runtime-dispatched) compiled on x86_64; arm64 uses `-O3` NEON. `FEATHER_SIMD=none\\|sse\\|avx\\|avx512`.|",
+     "|**In-RAM int8 quantization**|v0.15.0|`set_int8_ram(modality)` stores vectors as int8 **in memory** — **~1.7× less RAM** (227→129 MB at 60k×768). Since 0.22 the scale is trained from the data, and search re-ranks by float originals read from the file (`refine=2`), so recall matches float.|",
+     "|**MCP connector for Claude**|v0.14.0|`feather-serve` exposes Feather as a persona context engine to **Claude Desktop / Code** — local `.feather` *or* remote Cloud API (`--api-url`).|",
+     "|**Real embedders**|v0.15.1|`feather-serve --embed-provider gemini\\|openai\\|voyage\\|cohere\\|ollama` — semantic recall over a hosted instance (Gemini `gemini-embedding-001`, asked for 768-d natively).|"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    129,
+    92,
+    108
+   ],
+   [
+    "delete",
+    129,
+    131,
+    108,
+    108
+   ],
+   [
+    "equal",
+    131,
+    133,
+    108,
+    110
+   ],
+   [
+    "replace",
+    133,
+    134,
+    110,
+    111,
+    [
+     "|Capability|Version|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    111,
+    112
+   ],
+   [
+    "replace",
+    135,
+    139,
+    112,
+    116,
+    [
+     "|**Secondary metadata indexes**|v0.11.0|Inverted indexes on `namespace_id` / `entity_id` / `attributes` — namespace & attribute lookups go from O(n) scans to **O(matches)**. New `DB` methods: `ids_in_namespace`, `ids_for_entity`, `ids_with_attribute`, `namespace_size`, `list_namespaces`.|",
+     "|**Pre-filtered ANN search**|v0.11.0|`search(filter=…)` with a `namespace`/`entity`/`attribute` constraint now ranks **exactly** over the indexed candidate set, returning a **complete top-k** instead of HNSW's `ef`-bounded under-return — and is O(matches), so selective filters are *faster*.|",
+     "|**Incremental auto-compaction**|v0.11.0|`set_auto_compact(ratio)` rebuilds a modality index once its deleted/total ratio crosses a threshold, reclaiming `forget()`/`purge()`'d vectors automatically. `compact()` also fixed to reclaim forgotten records and never resurrect purged ones.|",
+     "|**On-disk int8 quantization**|v0.12.0|`set_quantized(modality)` persists vectors as int8 + per-vector scale (**file format v7**) — **~2.5–4× smaller `.feather` files**, dequantized to float32 on load (search unchanged).|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    144,
+    116,
+    121
+   ],
+   [
+    "replace",
+    144,
+    151,
+    121,
+    122,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    155,
+    122,
+    126
+   ],
+   [
+    "delete",
+    155,
+    157,
+    126,
+    126
+   ],
+   [
+    "equal",
+    157,
+    164,
+    126,
+    133
+   ],
+   [
+    "replace",
+    164,
+    165,
+    133,
+    134,
+    [
+     "|Capability|Where|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    134,
+    135
+   ],
+   [
+    "replace",
+    166,
+    181,
+    135,
+    150,
+    [
+     "|**Atlas-style admin SPA**|`/admin/` route on the FastAPI server|Custom HTML + Tailwind + Alpine.js, brand-aligned, zero build step|",
+     "|**Pluggable embeddings**|Settings → Embedding service|OpenAI · Azure OpenAI · Gemini · Voyage · Cohere · Ollama with curated model dropdowns|",
+     "|**Ingest text**|`POST /v1/{ns}/ingest_text`|Server embeds via the configured provider, then stores — single call|",
+     "|**Bulk import**|`POST /v1/{ns}/import`|JSON array of `{id, vector?, metadata}`; WAL-backed throttled saves for fast large loads, `flush` to compact — see bulk ops|",
+     "|**Bulk delete**|`POST /v1/{ns}/records/batch_delete`|Delete many ids and/or a whole `entity_id` in one call (one save) — use instead of looping single DELETE|",
+     "|**Upload `.feather`**|`POST /v1/admin/upload` · Namespaces → Import|Adopt a locally-built DB as a cloud namespace (graph + index intact)|",
+     "|**Any-dimension namespaces**|first vector or `dim` at create|Each namespace adopts its own dim (384/768/1024/1536…), no silent padding — see dimensions|",
+     "|**Filtered search**|`POST /v1/{ns}/search` · Search tab|Vector / keyword / hybrid, filtered by `namespace_id`, `entity_id`, and attributes|",
+     "|**Hierarchy navigator**|Namespace detail → Hierarchy tab|Brand → Channel → Campaign → AdSet → Ad → Creative tree from `metadata.attributes`|",
+     "|**Marketing profile card**|Record drawer|Auto-renders KPIs (CTR, ROAS, channel) when present|",
+     "|**Cmd-K palette**|Press ⌘K / Ctrl+K|Fuzzy search namespaces · `id:123` to open a record · `/seed`, `/import` actions|",
+     "|**Live observability**|Overview screen|p50 / p95 / p99 latency, ops-per-minute sparkline, recent activity feed|",
+     "|**Delete + purge + compact**|Namespace header buttons|Bulk delete by ids/entity, PURGE by `namespace_id`, COMPACT to reclaim|",
+     "|**Schema discovery**|Namespace detail → Schema tab|Distinct attribute keys + type inference + sample values|",
+     "|**Connection panel**|Settings → Connection|Copy-paste cURL / Python / JS snippets pre-filled with your URL|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    150,
+    151
+   ],
+   [
+    "replace",
+    182,
+    183,
+    151,
+    152,
+    [
+     "See docs/quickstart.md for a self-hosted setup walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    152,
+    153
+   ],
+   [
+    "replace",
+    184,
+    185,
+    153,
+    154,
+    [
+     "**Guides:** Vector dimensions · Bulk operations (import / delete / upload) · Integrations"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    192,
+    154,
+    161
+   ],
+   [
+    "delete",
+    192,
+    196,
+    161,
+    161
+   ],
+   [
+    "equal",
+    196,
+    198,
+    161,
+    163
+   ],
+   [
+    "replace",
+    198,
+    199,
+    163,
+    164,
+    [
+     "|Capability|Description|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    164,
+    165
+   ],
+   [
+    "replace",
+    200,
+    216,
+    165,
+    179,
+    [
+     "|**ANN Search**|Sub-millisecond approximate nearest-neighbor search via HNSW|",
+     "|**Multimodal Pockets**|Text, image, audio vectors per entity under a single ID|",
+     "|**Context Graph**|Typed + weighted edges, reverse index, auto-link by similarity|",
+     "|**Context Chain**|One call: vector search + n-hop BFS graph expansion|",
+     "|**Living Context**|Recall-count stickiness — frequently accessed items resist temporal decay|",
+     "|**Namespace / Entity / Attributes**|Generic partition + subject + KV metadata for any domain|",
+     "|**Graph Visualizer**|Self-contained D3 force-graph HTML — fully offline, no CDN|",
+     "|**LLM Agent Connectors**|Claude, OpenAI, Gemini tool-use/function-calling with 14 Feather tools|",
+     "|**MCP Server**|`feather-serve` — connects Feather to Claude Desktop, Cursor, and any MCP client|",
+     "|**LangChain / LlamaIndex**|Drop-in `FeatherVectorStore`, `FeatherMemory`, `FeatherRetriever` adapters|",
+     "|**Self-Aligned Context Engine**|LLM-powered ingestion: auto-classifies, scores, links, and namespaces every record|",
+     "|**Valid time**|`valid_at` per record — indexed, filterable, ordered by when it happened rather than when it was written|",
+     "|**Agent memory**|`Pocket` working sets, `AgentMemory`'s five kinds with enforced lifetimes, `ingest_facts()` routing|",
+     "|**Single-file persistence**|`.feather` binary format **v10**: append-only commits behind two checksummed headers, so a save writes only what changed; persisted HNSW graph, optional int8 on-disk and in-RAM; v3–v9 files load transparently|"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    243,
+    179,
+    206
+   ],
+   [
+    "replace",
+    243,
+    247,
+    206,
+    207,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    279,
+    207,
+    239
+   ],
+   [
+    "replace",
+    279,
+    280,
+    239,
+    240,
+    [
+     "256-colour cube otherwise, and `NO_COLOR` is honoured."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    283,
+    240,
+    243
+   ],
+   [
+    "delete",
+    283,
+    285,
+    243,
+    243
+   ],
+   [
+    "equal",
+    285,
+    292,
+    243,
+    250
+   ],
+   [
+    "replace",
+    292,
+    307,
+    250,
+    251,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    251,
+    252
+   ],
+   [
+    "delete",
+    308,
+    310,
+    252,
+    252
+   ],
+   [
+    "equal",
+    310,
+    319,
+    252,
+    261
+   ],
+   [
+    "replace",
+    319,
+    338,
+    261,
+    262,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    338,
+    358,
+    262,
+    282
+   ],
+   [
+    "replace",
+    358,
+    364,
+    282,
+    283,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    364,
+    367,
+    283,
+    286
+   ],
+   [
+    "delete",
+    367,
+    369,
+    286,
+    286
+   ],
+   [
+    "equal",
+    369,
+    380,
+    286,
+    297
+   ],
+   [
+    "replace",
+    380,
+    386,
+    297,
+    298,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    394,
+    298,
+    306
+   ],
+   [
+    "replace",
+    394,
+    404,
+    306,
+    307,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    404,
+    408,
+    307,
+    311
+   ],
+   [
+    "replace",
+    408,
+    409,
+    311,
+    312,
+    [
+     "|Tool|Description|"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    410,
+    312,
+    313
+   ],
+   [
+    "replace",
+    410,
+    426,
+    313,
+    327,
+    [
+     "|`feather_search`|Semantic vector search|",
+     "|`feather_context_chain`|Vector search + graph BFS expansion|",
+     "|`feather_get_node`|Retrieve a single record by ID|",
+     "|`feather_get_related`|Get all graph-linked records|",
+     "|`feather_add_intel`|Store a new record with metadata|",
+     "|`feather_link_nodes`|Create a typed weighted edge|",
+     "|`feather_timeline`|Time-ordered records in a range|",
+     "|`feather_forget`|Drop a record by ID|",
+     "|`feather_health`|Database health report|",
+     "|`feather_why`|Explain why a record was retrieved|",
+     "|`feather_mmr_search`|Maximal marginal relevance search|",
+     "|`feather_consolidate`|Merge near-duplicate records|",
+     "|`feather_episode_get`|Retrieve an episode by ID|",
+     "|`feather_expire`|Purge records past their TTL|"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    442,
+    327,
+    343
+   ],
+   [
+    "replace",
+    442,
+    447,
+    343,
+    344,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    461,
+    344,
+    358
+   ],
+   [
+    "delete",
+    461,
+    463,
+    358,
+    358
+   ],
+   [
+    "equal",
+    463,
+    469,
+    358,
+    364
+   ],
+   [
+    "replace",
+    469,
+    477,
+    364,
+    365,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    477,
+    478,
+    365,
+    366
+   ],
+   [
+    "delete",
+    478,
+    480,
+    366,
+    366
+   ],
+   [
+    "equal",
+    480,
+    487,
+    366,
+    373
+   ],
+   [
+    "replace",
+    487,
+    494,
+    373,
+    374,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    494,
+    495,
+    374,
+    375
+   ],
+   [
+    "delete",
+    495,
+    497,
+    375,
+    375
+   ],
+   [
+    "equal",
+    497,
+    520,
+    375,
+    398
+   ],
+   [
+    "replace",
+    520,
+    526,
+    398,
+    399,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    549,
+    399,
+    422
+   ],
+   [
+    "replace",
+    549,
+    557,
+    422,
+    423,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    557,
+    578,
+    423,
+    444
+   ],
+   [
+    "replace",
+    578,
+    582,
+    444,
+    445,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    582,
+    604,
+    445,
+    467
+   ],
+   [
+    "replace",
+    604,
+    615,
+    467,
+    468,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    615,
+    618,
+    468,
+    471
+   ],
+   [
+    "replace",
+    618,
+    620,
+    471,
+    473,
+    [
+     " the WAL, records no recalls, and pins the clock that decay scoring,",
+     " `Pocket.hot()`, `PacketBuilder` and TTL checks read (`past.now()`)."
+    ]
+   ],
+   [
+    "equal",
+    620,
+    621,
+    473,
+    474
+   ],
+   [
+    "replace",
+    621,
+    624,
+    474,
+    477,
+    [
+     " while `set_history_retention()` or a tag keeps the replaced files (hard",
+     " links under `<path>.history/`). A moment out of reach is a `ValueError`",
+     " that says where the history begins, never the nearest state instead."
+    ]
+   ],
+   [
+    "equal",
+    624,
+    625,
+    477,
+    478
+   ],
+   [
+    "replace",
+    625,
+    626,
+    478,
+    479,
+    [
+     " the past."
+    ]
+   ],
+   [
+    "equal",
+    626,
+    627,
+    479,
+    480
+   ],
+   [
+    "replace",
+    627,
+    628,
+    480,
+    481,
+    [
+     " the Cloud API serves reads from that commit."
+    ]
+   ],
+   [
+    "equal",
+    628,
+    635,
+    481,
+    488
+   ],
+   [
+    "replace",
+    635,
+    639,
+    488,
+    489,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    639,
+    649,
+    489,
+    499
+   ],
+   [
+    "replace",
+    649,
+    653,
+    499,
+    500,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    653,
+    661,
+    500,
+    508
+   ],
+   [
+    "replace",
+    661,
+    665,
+    508,
+    509,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    683,
+    509,
+    527
+   ],
+   [
+    "replace",
+    683,
+    688,
+    527,
+    528,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    688,
+    698,
+    528,
+    538
+   ],
+   [
+    "delete",
+    698,
+    700,
+    538,
+    538
+   ],
+   [
+    "equal",
+    700,
+    715,
+    538,
+    553
+   ],
+   [
+    "replace",
+    715,
+    720,
+    553,
+    554,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    720,
+    725,
+    554,
+    559
+   ],
+   [
+    "replace",
+    725,
+    726,
+    559,
+    560,
+    [
+     "`feather-cli/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    726,
+    731,
+    560,
+    565
+   ],
+   [
+    "delete",
+    731,
+    733,
+    565,
+    565
+   ],
+   [
+    "equal",
+    733,
+    737,
+    565,
+    569
+   ],
+   [
+    "replace",
+    737,
+    738,
+    569,
+    570,
+    [
+     "`bench/reports/e2e_latency_20261108.md`."
+    ]
+   ],
+   [
+    "equal",
+    738,
+    742,
+    570,
+    574
+   ],
+   [
+    "replace",
+    742,
+    743,
+    574,
+    575,
+    [
+     "|stage|p50|p99|"
+    ]
+   ],
+   [
+    "equal",
+    743,
+    744,
+    575,
+    576
+   ],
+   [
+    "replace",
+    744,
+    750,
+    576,
+    582,
+    [
+     "|embed the question (Gemini API)|504|838|",
+     "|**Feather `hybrid_search`, k=30**|**1.3**|**11.0**|",
+     "|the same search through the Cloud API (HTTP)|5.8|19.3|",
+     "|render the context|0.2|1.1|",
+     "|LLM answer|846|1,674|",
+     "|**total**|**1,352**|**2,350**|"
+    ]
+   ],
+   [
+    "equal",
+    750,
+    755,
+    582,
+    587
+   ],
+   [
+    "replace",
+    755,
+    756,
+    587,
+    588,
+    [
+     "|operation|p50|p99|"
+    ]
+   ],
+   [
+    "equal",
+    756,
+    757,
+    588,
+    589
+   ],
+   [
+    "replace",
+    757,
+    767,
+    589,
+    599,
+    [
+     "|vector search, top-10|0.24|0.98|",
+     "|search with a namespace filter (1% of records)|0.18|0.32|",
+     "|search with decay scoring|0.23|0.43|",
+     "|keyword search (BM25), warm, 100k real conversation turns|1.85|3.61|",
+     "|hybrid search, warm, same corpus|2.33|3.82|",
+     "|`context_chain` k=5, 2 hops|0.24|0.42|",
+     "|`get_metadata`|0.001|0.016|",
+     "|`update_metadata`|0.16|0.26|",
+     "|save, a 15-write commit|0.52|1.23|",
+     "|read-only open of the 100k file|214|273|"
+    ]
+   ],
+   [
+    "equal",
+    767,
+    774,
+    599,
+    606
+   ],
+   [
+    "replace",
+    774,
+    775,
+    606,
+    607,
+    [
+     "|ef|recall@10|p50|p99|"
+    ]
+   ],
+   [
+    "equal",
+    775,
+    776,
+    607,
+    608
+   ],
+   [
+    "replace",
+    776,
+    779,
+    608,
+    611,
+    [
+     "|10|0.937|0.23|0.53|",
+     "|**50 (default)**|**0.995**|0.60|0.89|",
+     "|100|0.998|1.06|1.65|"
+    ]
+   ],
+   [
+    "equal",
+    779,
+    782,
+    611,
+    614
+   ],
+   [
+    "replace",
+    782,
+    783,
+    614,
+    615,
+    [
+     "|operation|p50|p99|"
+    ]
+   ],
+   [
+    "equal",
+    783,
+    784,
+    615,
+    616
+   ],
+   [
+    "replace",
+    784,
+    792,
+    616,
+    624,
+    [
+     "|`Pocket.remember`|1.00|2.35|",
+     "|`Pocket.hot()` after a write / memoised|1.25 / 0.0005|1.42 / 0.001|",
+     "|`Pocket.recall`|1.99|2.51|",
+     "|`PacketBuilder.build(required, query)`|2.90|8.34|",
+     "|`FeatherStore.put` (a commit per write)|0.70|3.11|",
+     "|`FeatherStore.search(query)`|0.63|0.98|",
+     "|`AgentMemory.facts.state`|3.80|7.66|",
+     "|`AgentMemory.recall`|0.36|0.45|"
+    ]
+   ],
+   [
+    "equal",
+    792,
+    802,
+    624,
+    634
+   ],
+   [
+    "replace",
+    802,
+    803,
+    634,
+    635,
+    [
+     "|Setting|Value|"
+    ]
+   ],
+   [
+    "equal",
+    803,
+    804,
+    635,
+    636
+   ],
+   [
+    "replace",
+    804,
+    808,
+    636,
+    640,
+    [
+     "|HNSW|M=16, ef_construction=200, ef=50|",
+     "|Capacity per modality|unbounded (starts at 4096, grows on demand)|",
+     "|SIMD|picked at runtime: AVX-512 / AVX2 / SSE2 on x86-64, NEON on arm64|",
+     "|File format|`.feather` v10, append-only: a save writes only what changed|"
+    ]
+   ],
+   [
+    "equal",
+    808,
+    811,
+    640,
+    643
+   ],
+   [
+    "delete",
+    811,
+    813,
+    643,
+    643
+   ],
+   [
+    "equal",
+    813,
+    818,
+    643,
+    648
+   ],
+   [
+    "replace",
+    818,
+    819,
+    648,
+    649,
+    [
+     "500-question end-to-end memory QA benchmark, the standard for long-term memory in chat assistants. Full report: `docs/benchmarks/longmemeval.md`."
+    ]
+   ],
+   [
+    "equal",
+    819,
+    822,
+    649,
+    652
+   ],
+   [
+    "replace",
+    822,
+    823,
+    652,
+    653,
+    [
+     "|Feather configuration (S, all 500, official judge)|Overall||"
+    ]
+   ],
+   [
+    "equal",
+    823,
+    824,
+    653,
+    654
+   ],
+   [
+    "replace",
+    824,
+    827,
+    654,
+    657,
+    [
+     "|**Single reader + evidence packing** (v0.22 default)|**0.911**|mean of 3 runs; +0.7 vs baseline [−1.7, +3.2], 25 fixed, 23 broken (McNemar p = 0.89, within noise)|",
+     "|Single reader, baseline|0.904||",
+     "|Routed reader + count map-reduce|0.794|a regression: **not shipped**, kept only to reproduce it|"
+    ]
+   ],
+   [
+    "equal",
+    827,
+    836,
+    657,
+    666
+   ],
+   [
+    "replace",
+    836,
+    837,
+    666,
+    667,
+    [
+     "|System|Answer model|Overall|Source|"
+    ]
+   ],
+   [
+    "equal",
+    837,
+    838,
+    667,
+    668
+   ],
+   [
+    "replace",
+    838,
+    851,
+    668,
+    681,
+    [
+     "|Supermemory (headline)|gpt-4o|0.970|research page|",
+     "|Mastra Observational Memory|gpt-5-mini|0.949|research page|",
+     "|Mem0 (April 2026 algorithm)|not stated|0.944|blog|",
+     "|Mastra Observational Memory|gemini-3-pro-preview|0.933|research page|",
+     "|Hindsight (Vectorize)|gemini-3-pro-preview|0.914|benchmarks repo|",
+     "|**Feather DB v0.22**|**gemini-2.5-flash**|**0.911**|mean of 3 reportable runs, this repo|",
+     "|EmergenceMem Internal|not stated|0.860|blog|",
+     "|Supermemory|gemini-3-pro|0.852|research page|",
+     "|Mastra Observational Memory|gpt-4o|0.842|research page|",
+     "|EmergenceMem Simple|gpt-4o|0.824|blog|",
+     "|Zep|gpt-4o|0.712|Supermemory's table (Zep's own figure)|",
+     "|Full context, GPT-4o + chain-of-note|gpt-4o|0.640|LongMemEval paper|",
+     "|Full context, GPT-4o-mini|gpt-4o-mini|0.554|LongMemEval paper|"
+    ]
+   ],
+   [
+    "equal",
+    851,
+    855,
+    681,
+    685
+   ],
+   [
+    "replace",
+    855,
+    858,
+    685,
+    688,
+    [
+     " reader than the rows above it; Feather has not been run with gemini-3-pro or",
+     " gpt-5-mini, so the like-for-like comparison with Hindsight and Mastra is",
+     " still to be made."
+    ]
+   ],
+   [
+    "equal",
+    858,
+    859,
+    688,
+    689
+   ],
+   [
+    "replace",
+    859,
+    865,
+    689,
+    695,
+    [
+     " and packs up to 160k characters (~40k tokens) per question; the evidence is",
+     " in context 99.4% of the time, and most misses are reader errors. A",
+     " full-context run with the same reader (gemini-2.5-flash) has not been",
+     " measured yet, so this table does not yet show how much Feather's retrieval",
+     " adds over putting the whole history in the prompt. Mem0 reports ~6.8k tokens",
+     " per retrieval on this benchmark."
+    ]
+   ],
+   [
+    "equal",
+    865,
+    866,
+    695,
+    696
+   ],
+   [
+    "replace",
+    866,
+    868,
+    696,
+    698,
+    [
+     " 0.904-0.916 (standard deviation 0.64 points; two runs disagree on 3.6% of",
+     " questions). A single run of any system carries the same noise."
+    ]
+   ],
+   [
+    "equal",
+    868,
+    870,
+    698,
+    700
+   ],
+   [
+    "replace",
+    870,
+    871,
+    700,
+    701,
+    [
+     "uncommitted tree; the three reportable runs above replace it. `scripts/lme_final.sh` refuses an uncommitted tree or a short or partly failed run, and compares the result with the 0.904 baseline on all 500 and on the held-out 400. Per-question records are in `bench/results/` (`longmemeval__s__20261108_230418__questions.jsonl`, `..._232726__...`, `..._235119__...`)."
+    ]
+   ],
+   [
+    "equal",
+    871,
+    884,
+    701,
+    714
+   ],
+   [
+    "replace",
+    884,
+    885,
+    714,
+    715,
+    [
+     "|System|J|Source|"
+    ]
+   ],
+   [
+    "equal",
+    885,
+    886,
+    715,
+    716
+   ],
+   [
+    "replace",
+    886,
+    893,
+    716,
+    723,
+    [
+     "|**Feather DB** (turns + extracted facts)|**82.4**|one run, all 10 conversations (`bench/README.md`)|",
+     "|MemOS|75.8|MemOS repo|",
+     "|Mem0g|68.4|Mem0 paper (arXiv:2504.19413), Table 2|",
+     "|Mem0|66.9|Mem0 paper, Table 2|",
+     "|Zep|66.0|Mem0 paper, Table 2 (Zep reports ~75 under its own run)|",
+     "|LangMem|58.1|Mem0 paper, Table 2|",
+     "|OpenAI memory|52.9|Mem0 paper, Table 2|"
+    ]
+   ],
+   [
+    "equal",
+    893,
+    898,
+    723,
+    728
+   ],
+   [
+    "replace",
+    898,
+    899,
+    728,
+    729,
+    [
+     "(Penfield audit),"
+    ]
+   ],
+   [
+    "equal",
+    899,
+    909,
+    729,
+    739
+   ],
+   [
+    "replace",
+    909,
+    910,
+    739,
+    740,
+    [
+     "|Benchmark|Configuration|n|Score|"
+    ]
+   ],
+   [
+    "equal",
+    910,
+    911,
+    740,
+    741
+   ],
+   [
+    "replace",
+    911,
+    914,
+    741,
+    744,
+    [
+     "|LongMemEval_S dev|as for the headline runs, official GPT-4o judge|100|**0.930** (the earlier 0.912 run also scored 0.930 on these 100, the 0.904 baseline 0.920: the dev questions are easier than the full set)|",
+     "|LoCoMo dev|turns + extracted facts, gpt-4o-mini reader, Mem0's judge|459|J **81.5**|",
+     "|LoCoMo dev, sound key|the same, without the 99 known-wrong answers|427|J **83.8**|"
+    ]
+   ],
+   [
+    "equal",
+    914,
+    925,
+    744,
+    755
+   ],
+   [
+    "replace",
+    925,
+    926,
+    755,
+    756,
+    [
+     "|How the memory was written|Correct|"
+    ]
+   ],
+   [
+    "equal",
+    926,
+    927,
+    756,
+    757
+   ],
+   [
+    "replace",
+    927,
+    931,
+    757,
+    761,
+    [
+     "|notes + keys|**100%**|",
+     "|keyed facts (`AgentMemory.facts`)|98%|",
+     "|free-text notes|85%|",
+     "|free-text notes, written out of order, no valid time|25%|"
+    ]
+   ],
+   [
+    "equal",
+    931,
+    936,
+    761,
+    766
+   ],
+   [
+    "replace",
+    936,
+    937,
+    766,
+    767,
+    [
+     "|Surface|No defence|Default trust policy|"
+    ]
+   ],
+   [
+    "equal",
+    937,
+    938,
+    767,
+    768
+   ],
+   [
+    "replace",
+    938,
+    941,
+    768,
+    771,
+    [
+     "|`PacketBuilder` with a query|25/25|**0/25**|",
+     "|`PacketBuilder`, hot set|19/20|5/20|",
+     "|`Pocket.hot_text()`|8/20|**15/20**|"
+    ]
+   ],
+   [
+    "equal",
+    941,
+    953,
+    771,
+    783
+   ],
+   [
+    "replace",
+    953,
+    954,
+    783,
+    784,
+    [
+     "Standard ANN benchmark. Full sweep results in `bench/results/`."
+    ]
+   ],
+   [
+    "equal",
+    954,
+    955,
+    784,
+    785
+   ],
+   [
+    "replace",
+    955,
+    956,
+    785,
+    786,
+    [
+     "|Config|p50|p99|Recall@10|"
+    ]
+   ],
+   [
+    "equal",
+    956,
+    957,
+    786,
+    787
+   ],
+   [
+    "replace",
+    957,
+    962,
+    787,
+    790,
+    [
+     "|500K × 128, ef=10|0.07 ms|0.13 ms|0.774|",
+     "|500K × 128, ef=50 (default)|0.19 ms|0.23 ms|**0.972**|",
+     "|500K × 128, ef=200|0.56 ms|0.69 ms|0.998|"
+    ]
+   ],
+   [
+    "equal",
+    962,
+    986,
+    790,
+    814
+   ],
+   [
+    "replace",
+    986,
+    987,
+    814,
+    815,
+    [
+     "|URL|Description|"
+    ]
+   ],
+   [
+    "equal",
+    987,
+    988,
+    815,
+    816
+   ],
+   [
+    "replace",
+    988,
+    991,
+    816,
+    819,
+    [
+     "|`http://<VM_IP>:8000/health`|Health check|",
+     "|`http://<VM_IP>:8000/docs`|Swagger / OpenAPI|",
+     "|`http://<VM_IP>:8000/admin/`|Admin SPA — namespaces, search, graph, embedding settings|"
+    ]
+   ],
+   [
+    "equal",
+    991,
+    992,
+    819,
+    820
+   ],
+   [
+    "replace",
+    992,
+    994,
+    820,
+    822,
+    [
+     "**Self-hosted walkthrough → `docs/quickstart.md`** ·",
+     "**Azure guide → `docs/deploy-azure.md`**"
+    ]
+   ],
+   [
+    "equal",
+    994,
+    998,
+    822,
+    826
+   ],
+   [
+    "delete",
+    998,
+    1000,
+    826,
+    826
+   ],
+   [
+    "equal",
+    1000,
+    1002,
+    826,
+    828
+   ],
+   [
+    "replace",
+    1002,
+    1003,
+    828,
+    829,
+    [
+     "|File|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1003,
+    1004,
+    829,
+    830
+   ],
+   [
+    "replace",
+    1004,
+    1008,
+    830,
+    834,
+    [
+     "|`examples/context_engine_demo.py`|Self-Aligned Context Engine — all four providers + heuristic fallback|",
+     "|`examples/context_graph_demo.py`|Context graph — auto-link, context_chain, D3 HTML export|",
+     "|`examples/marketing_living_context.py`|Multi-brand namespace/entity/attribute filtering|",
+     "|`examples/feather_inspector.py`|Local HTTP inspector — force graph, PCA scatter, edit, delete|"
+    ]
+   ],
+   [
+    "equal",
+    1008,
+    1020,
+    834,
+    846
+   ],
+   [
+    "delete",
+    1020,
+    1022,
+    846,
+    846
+   ],
+   [
+    "equal",
+    1022,
+    1028,
+    846,
+    852
+   ],
+   [
+    "replace",
+    1028,
+    1056,
+    852,
+    853,
+    [
+     "…（28 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1056,
+    1057,
+    853,
+    854
+   ],
+   [
+    "delete",
+    1057,
+    1059,
+    854,
+    854
+   ],
+   [
+    "equal",
+    1059,
+    1084,
+    854,
+    879
+   ],
+   [
+    "replace",
+    1084,
+    1087,
+    879,
+    880,
+    [
+     "`include/format_v10.h`."
+    ]
+   ],
+   [
+    "equal",
+    1087,
+    1090,
+    880,
+    883
+   ],
+   [
+    "replace",
+    1090,
+    1091,
+    883,
+    884,
+    [
+     "|Issue|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    1091,
+    1092,
+    884,
+    885
+   ],
+   [
+    "replace",
+    1092,
+    1104,
+    885,
+    895,
+    [
+     "|One writer per file|Writes are serialised within a process; a second writer *process* is refused (readers are unlimited)|",
+     "|Soft deletes reclaimed on compaction|`forget()`/`purge()` mark vectors deleted; space is reclaimed by `compact()` or `set_auto_compact(ratio)`|",
+     "|int8 quantization (two kinds)|`set_quantized()` = smaller files; `set_int8_ram()` = ~1.7× less RAM (opt-in, lossy)|",
+     "|Index capacity|Adaptive (v0.15.3): starts at 4096, grows via `resizeIndex` on demand — no hard cap, RAM tracks the working set|",
+     "|`meta.attributes['k'] = v` silent no-op|pybind11 map copy; use `meta.set_attribute(k, v)`|",
+     "|Rust CLI missing v0.6.0+ features|namespace/entity/context_chain/integrations/time travel are Python-only|",
+     "|History ends at an erase|`erase()` deletes all history; `as_of` sees commits, not writes still only in the WAL|",
+     "|Kept history costs a full copy|each file kept by `set_history_retention()` is the whole DB as it was (off by default)|",
+     "|BM25 builds on first use|the first keyword or hybrid search after an open builds the index: 0.65 s and 58 MB per process at 100k conversation turns (it was 2.0 s and 80 MB)|",
+     "|Erasing much of a graph|`erase()` repairs the graph locally; past ~10% of it in one call, recall@10 sits ~1 point under a rebuild until `compact()` (20k x 768: 0.824 vs 0.834)|"
+    ]
+   ],
+   [
+    "equal",
+    1104,
+    1106,
+    895,
+    897
+   ],
+   [
+    "replace",
+    1106,
+    1114,
+    897,
+    898,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1114,
+    1115,
+    898,
+    899
+   ],
+   [
+    "replace",
+    1115,
+    1120,
+    899,
+    900,
+    [
+     "MIT — see LICENSE"
+    ]
+   ],
+   [
+    "equal",
+    1120,
+    1121,
+    900,
+    901
+   ],
+   [
+    "replace",
+    1121,
+    1126,
+    901,
+    902,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "f569acda39be+2": {
+  "fn": "sadilet/ramusdb",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    2,
+    [
+     "ramusDB",
+     " ramusDB"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    2,
+    5
+   ],
+   [
+    "replace",
+    7,
+    8,
+    5,
+    6,
+    [
+     "**Questions, bugs: join the Discord.**"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    17,
+    6,
+    15
+   ],
+   [
+    "replace",
+    17,
+    32,
+    15,
+    16,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    47,
+    16,
+    31
+   ],
+   [
+    "replace",
+    47,
+    58,
+    31,
+    32,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    60,
+    32,
+    34
+   ],
+   [
+    "replace",
+    60,
+    61,
+    34,
+    35,
+    [
+     "The server implements `GET`, `SET`, `DEL`, `BRANCH`, `USE`, `BRANCHES`, `DELBRANCH`, `PING`, `ECHO`, `HELLO` and `QUIT`. It is not a Redis replacement: no persistence, no authentication, no RESP3, no other Redis commands (details)."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    64,
+    35,
+    38
+   ],
+   [
+    "replace",
+    64,
+    65,
+    38,
+    39,
+    [
+     "RamusDB vs Redis: GET throughput, GET latency and SET of new keys"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    39,
+    42
+   ],
+   [
+    "replace",
+    68,
+    69,
+    42,
+    43,
+    [
+     "> **Preliminary.** One small machine, short measurement windows, client and servers sharing cores. The GET runs are 3 repetitions of 3 s on 100k keys, taken at an earlier commit (`3ca9030`); the SET runs are 5 repetitions of 0.8-1.5 s. In the GET runs RamusDB used about 2-2.5 cores of server CPU against 0.7-0.9 for Redis. DEL is not shown: RamusDB is ahead with 1 client and behind (0.73x) with 8. Branch operations are not benchmarked here. Methodology, other workloads and raw data: `bench/README.md`, `mini-demo` summary. Regenerate the chart from those files with `python3 bench/readme_chart.py`."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    72,
+    43,
+    46
+   ],
+   [
+    "replace",
+    72,
+    73,
+    46,
+    47,
+    [
+     "Writes on a forked branch, before and after: time and bytes per write"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    47,
+    50
+   ],
+   [
+    "replace",
+    76,
+    77,
+    50,
+    51,
+    [
+     "> **Preliminary.** One laptop, in-process (no network), uniform keys unless stated. A write on a branch that owns its path was not changed (92 B, 170-180 ns here); the first writes after a fork still cost up to twice that. DEL on a fork got the same treatment in Phase 6.4b (1.7x-2.5x faster at 1M keys during the first 300k writes after a fork, 64-87% fewer bytes; `DEL_COW_REPORT.md` section 10), with a possible cost of up to about 8% on an unforked DEL (L92). A cost of up to about 10% on that exclusive update cannot be excluded (L87). Methodology and raw data: `COW_REPORT.md` (section 10). Regenerate the chart from the result files with `python3 bench/readme_cow_chart.py`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    51,
+    54
+   ],
+   [
+    "replace",
+    80,
+    85,
+    54,
+    59,
+    [
+     "- `docs/SERVER.md`: commands, RESP support, production build, architecture of the server.",
+     "- `docs/MEMORY.md`: how the index and branches own and free memory.",
+     "- `docs/TESTING.md`: test tiers, ownership verification, randomized branch-isolation fuzz, mutation survey.",
+     "- `bench/README.md`: benchmark suite, methodology and results.",
+     "- `LIMITATIONS.md`: known limitations, bugs and assumptions."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    59,
+    61
+   ],
+   [
+    "replace",
+    87,
+    89,
+    61,
+    62,
+    [
+     "Apache License 2.0, see `LICENSE`. The vendored C library in `vendor/hamt` keeps its own MIT license."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

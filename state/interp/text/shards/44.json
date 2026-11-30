@@ -3409,5 +3409,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0a0bac562b6f": {
+  "identity": {
+   "one_liner": "本地多 Agent 协作工作区，用 Manager 编排任务流程",
+   "review": "Loop Now 是一个本地运行的开源多 Agent 工作区（Apache 2.0），将 Claude Code、Codex、Grok 等现有 CLI 作为 Agent 运行，由 Manager 把请求拆成带步骤的工作流，每步在独立 git worktree 中执行，可并行分支并最终开 PR。任务开始时冻结工作流，各步骤的对话、工具调用与 token 用量留档。提供 macOS Apple silicon 桌面应用与 macOS/Linux 服务器包，手机可通过 Cloudflare Tunnel 配对访问；功能可通过插件目录扩展。",
+   "highlights": [
+    "每个任务在独立 git worktree 与分支中运行，支持并行分支、join 合并与开 PR",
+    "Agent 可运行于 Claude Code、Codex、ACP 命令或内置 Pi，可在对话任意位置切换并继承上下文",
+    "插件以 package.json 为清单运行在 Node 插件宿主中，可订阅事件、拦截操作、保存密钥与调用平台 API"
+   ],
+   "use_cases": [
+    "将一个需求拆解为多 Agent 并行执行的编码任务并走 git 工作流开 PR",
+    "通过手机配对远程查看任务、批准 Agent 请求",
+    "在后台运行测试等长命令并等待 Agent 回报结果"
+   ]
+  },
+  "sha": "0a0bac562b6f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91fdd1c75c1f": {
+  "identity": {
+   "one_liner": "Windows 桌面应用，用于多 Codex 账户切换、限额查看与 DPAPI 加密",
+   "review": "这是一个运行于 Windows 10/11 的开源桌面应用，用于保存和切换多个 OpenAI Codex 账户登录，同时显示各账户的 5 小时与每周用量限额。凭据经 Windows DPAPI 加密存储，共享同一 .codex 目录以保留聊天、MCP 配置等数据；可通过可选的 Telegram 机器人远程控制 Codex 或 V2RayTun。仅支持 x64/x86 Windows，不支持 macOS、Linux 及 Windows 8.x；当前版本未做代码签名，安装时可能触发 SmartScreen 警告。适合在单机上管理多个 Codex 登录的用户。",
+   "highlights": [
+    "保存多个 Codex 账户配置，凭据用 Windows DPAPI 按当前用户加密，切换前校验 auth.json 并生成加密备份、支持回滚",
+    "显示各已存账户的 5 小时与每周限额，不展示 bearer token；配置数据存于本地 SQLite",
+    "提供可选的带鉴权 Remote API 与 Telegram 控制面板，可远程查看状态、启动/停止 Codex、控制 V2RayTun 及电源操作"
+   ],
+   "use_cases": [
+    "在同一台 Windows 电脑上保存并切换多个 OpenAI Codex 账户登录，同时保留共享的聊天、项目与 MCP 配置",
+    "通过 Telegram 机器人远程查看 PC 状态、切换账户、启停 Codex 或 V2RayTun、执行需一次性确认的电源操作",
+    "跨电脑以密码加密的 .codexprofiles 文件导入导出账户配置（不含聊天与远程控制设置）"
+   ]
+  },
+  "sha": "91fdd1c75c1f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

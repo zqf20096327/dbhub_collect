@@ -3716,5 +3716,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b061af4da269": {
+  "identity": {
+   "one_liner": "跨平台现代 C++ 全栈后端库，涵盖网络、加密、配置解析等模块",
+   "review": "NexusForce 是一个面向 C++14/17/20 的后端开发库，代码量超 36 万行，提供 HTTP/2、DNS、SMTP、JSON/TOML/YAML 解析、AES/ChaCha20/BLAKE3 等加密哈希组件。支持 Windows/Linux/macOS/FreeBSD 四种系统及 x86_64、ARM64、RISC-V、LoongArch 架构，全部 18 种组合为 CI 保证的 Tier 1。项目通过 vcpkg/CMake 构建，承诺次版本号更新保持 API 兼容。",
+   "highlights": [
+    "网络模块实现 RFC 9110/9112（HTTP/1.1）、RFC 7540/7541（HTTP/2 与 HPACK）、RFC 6455（WebSocket 含 permessage-deflate）等协议",
+    "加密模块提供 AES-256（ECB/CBC/GCM）、ChaCha20-Poly1305、SHA-2/BLAKE2/BLAKE3、HKDF、bcrypt，历史算法 SHA-1/MD5 带安全警告标记",
+    "CI 包含 CodeQL、Clang-Tidy、Valgrind、ASan/UBSan/TSan 检查，README 报告 0 漏洞、0 警告、0 内存泄漏"
+   ],
+   "use_cases": [
+    "需要在多平台多架构（含 RISC-V、LoongArch）部署的 C++ 后端服务开发",
+    "需要按国际标准实现 HTTP/WebSocket、DNS、SMTP 等网络协议通信的场景",
+    "需要在项目中集成 JSON/TOML/YAML 配置解析与对称加密、哈希、密码散列能力"
+   ]
+  },
+  "sha": "b061af4da269",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5d17dac2661": {
+  "identity": {
+   "one_liner": "面向 SaaS 工单的支持工作台，经人工审批执行修复并验证结果",
+   "review": "sAIpport 是一个处理 SaaS 工单的支持台应用：调查器读取账户、事件历史和对应版本文档，生成修复提案，由操作员审核批准后由 worker 执行，并通过再次读取账户验证效果。技术栈为 Python 3.12、FastAPI、PostgreSQL 17、React、TypeScript 与 MCP 工具。定位为可运行的组合演示，生产使用需接入真实业务连接器与访问管理。",
+   "highlights": [
+    "通过 stdio MCP 适配器运行七个类型化工具，委托令牌标识租户、操作者、运行与 worker 租约",
+    "修复提案带固定载荷、校验和与预期账户版本，仅操作员可批准，模型不能批准自身操作",
+    "worker 以可续期租约领取任务，记录进度支持中断恢复，并用幂等键执行操作后读取账户验证效果"
+   ],
+   "use_cases": [
+    "演示人工审批参与下的 LLM 支持工单调查与修复流程",
+    "本地复现离线固定脚本或 OpenRouter 免费模型的调查运行并保留工具轨迹与结果记录",
+    "检索对比与工作流评估：提供确定性评估脚本和开发/保留集用例"
+   ]
+  },
+  "sha": "d5d17dac2661",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52e8fff94afc": {
+  "identity": {
+   "one_liner": "韩国求职公告聚合与求职旅程追踪平台",
+   "review": "jobpick 从 6 个官方公开 API（Saramin、Work24、HRD-Net 等）收集招聘公告，进行去重、标准化并入库。基于匹配度（用户技能 ∩ 岗位需求）、技能差距分析、简历重写和模拟面试功能，构建了一个“求职旅程”，并使用组合式的 Pick Score 进行追踪。使用 FastAPI、SQLAlchemy、React 19 和 TiDB 构建，支持本地 SQLite 开发，并可通过 DATABASE_URL 切换至云端数据库。部署在 Render/Netlify 上，包含在线演示和演示账户。",
+   "highlights": [
+    "6个公开 API 收集器，支持基于 external_id 的去重和 upsert，实现幂等加载",
+    "适配度评分、技能差距排名，以及整合各阶段的 Pick Score（匹配度 50 + 差距 30 + 面试准备度 20）",
+    "三层权限模型（USER/TEST_ADMIN/ADMIN），分离 JWT 密钥，登录尝试失败锁定；支持 SQLite ↔ TiDB 切换，前端包含 Mock 模式"
+   ],
+   "use_cases": [
+    "收集并集中管理来自韩国多个渠道的招聘公告",
+    "在申请前，根据自身技能与岗位需求进行匹配和差距分析",
+    "在个人资料或公告变更时，无需重新运行流水线，即可进行实时适配度计算"
+   ]
+  },
+  "sha": "52e8fff94afc",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

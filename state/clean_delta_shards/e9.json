@@ -37822,5 +37822,2354 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "f92c45afdecb+2": {
+  "fn": "isdaniel/pg2any",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    4,
+    [
+     "Crates.io Version",
+     "Crates.io Downloads (recent)",
+     "Crates.io Total Downloads",
+     "docs.rs"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    11,
+    4,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "|Destination|Driver|Feature Flag|"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    17,
+    13,
+    17,
+    [
+     "|MySQL|mysql_async|`mysql` (default)|",
+     "|SQL Server|Tiberius (TDS)|`sqlserver` (default)|",
+     "|SQLite|SQLx|`sqlite` (default)|",
+     "|Kafka|rdkafka (librdkafka)|`kafka`|"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    22,
+    17,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "- **Initial snapshot** - Opt-in copy of the existing table data before streaming, with a seamless handoff to the WAL stream (see Initial Snapshot)"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    60,
+    23,
+    60
+   ],
+   [
+    "replace",
+    60,
+    65,
+    60,
+    61,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    73,
+    61,
+    69
+   ],
+   [
+    "replace",
+    73,
+    80,
+    69,
+    70,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    98,
+    70,
+    88
+   ],
+   [
+    "replace",
+    98,
+    106,
+    88,
+    89,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    114,
+    89,
+    97
+   ],
+   [
+    "replace",
+    114,
+    131,
+    97,
+    98,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    133,
+    98,
+    100
+   ],
+   [
+    "replace",
+    133,
+    134,
+    100,
+    101,
+    [
+     "The factory must return a fresh handler on every call: it is invoked for the main pipeline, for the consumer and, with the initial snapshot on, once per snapshot writer. A custom destination that does not override `snapshot_table_is_empty` cannot use the `fail_if_not_empty` snapshot policy. See the `DestinationHandler` trait for the full surface (event mode, bulk insert hooks, snapshot hooks, pre-commit checkpoint integration)."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    143,
+    101,
+    110
+   ],
+   [
+    "replace",
+    143,
+    152,
+    110,
+    111,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    162,
+    111,
+    121
+   ],
+   [
+    "replace",
+    162,
+    163,
+    121,
+    122,
+    [
+     "Small transactions (at most one batch, while the in-memory budget lasts; see Throughput options) skip steps 1-3 and 5 (no files); everything else is unchanged."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    122,
+    123
+   ],
+   [
+    "replace",
+    164,
+    165,
+    123,
+    124,
+    [
+     "**Crash recovery.** On restart pg2any drops incomplete transactions from `sql_received_tx/`, replays committed ones from `sql_pending_tx/` (resuming at `last_executed_command_index` inside a partially executed file), and resumes replication from the persisted `flush_lsn`. The replication slot is created (when it does not exist) before the replay and the stream is started after it: the server terminates a started stream that nothing reads after `wal_sender_timeout`, and a slot created only after a long replay would miss everything committed meanwhile. The opt-in initial snapshot is the one exception: it bypasses transaction files and recovers through its own marker file."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    168,
+    124,
+    127
+   ],
+   [
+    "replace",
+    168,
+    169,
+    127,
+    128,
+    [
+     "**Graceful shutdown.** On SIGINT/SIGTERM the producer flushes and stops; the consumer then applies every transaction the producer had committed, including any it commits while shutting down, `flush_lsn` is written atomically after each one (or each group), and the final position is acknowledged to PostgreSQL. Data still inside PostgreSQL (not yet read from the slot) is not part of the guarantee; it stays in the slot. A failing destination is retried with backoff until everything is applied; there is no time limit of its own, the stop timeout of the process manager (Docker `stop_grace_period`, Kubernetes `terminationGracePeriodSeconds`, systemd `TimeoutStopSec`) decides how long that may take. When it kills the process, the unapplied transactions stay in `sql_pending_tx/` (replayed on the next start, where the batch the destination had already committed hits duplicate keys that are skipped, logged at WARN: only the first `GROUP_COMMIT_MAX_TXNS` (128) transactions, one group, and a genuine destination-side conflict inside that window is skipped too; in-memory ones are re-sent by PostgreSQL; nothing is acknowledged for any of them). Size the stop timeout for the slowest destination you expect. Shutdown during the initial snapshot aborts it and the next start copies again. On the next start any transaction with `commit_lsn <= flush_lsn` is skipped, so correctness rests on exact position tracking (no `ON CONFLICT DO NOTHING` / `INSERT IGNORE`). If the final ACK fails, PostgreSQL re-sends from its `confirmed_flush_lsn` and the local position skips what was already applied."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    176,
+    128,
+    135
+   ],
+   [
+    "replace",
+    176,
+    177,
+    135,
+    136,
+    [
+     "|Variable|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    136,
+    137
+   ],
+   [
+    "replace",
+    178,
+    181,
+    137,
+    140,
+    [
+     "|`CDC_SOURCE_CONNECTION_STRING`|PostgreSQL connection string|`postgresql://user:pass@host:5432/db?replication=database`|",
+     "|`CDC_DEST_TYPE`|Target database type|`MySQL`, `SqlServer`, `SQLite`, `Kafka`|",
+     "|`CDC_DEST_URI`|Destination connection string|See below|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    140,
+    141
+   ],
+   [
+    "replace",
+    182,
+    183,
+    141,
+    142,
+    [
+     "|Database|`CDC_DEST_URI` format|Example|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    142,
+    143
+   ],
+   [
+    "replace",
+    184,
+    188,
+    143,
+    147,
+    [
+     "|MySQL|`mysql://user:pass@host:port/db`|`mysql://root:pass@localhost:3306/mydb`|",
+     "|SQL Server|ADO.NET connection string|`Server=tcp:localhost,1433;Database=mydb;User Id=sa;Password=pass;TrustServerCertificate=true`|",
+     "|SQLite|File path|`./replica.db`|",
+     "|Kafka|Broker list|`broker1:9092,broker2:9092`|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    191,
+    147,
+    150
+   ],
+   [
+    "replace",
+    191,
+    192,
+    150,
+    151,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    151,
+    152
+   ],
+   [
+    "replace",
+    193,
+    207,
+    152,
+    166,
+    [
+     "|`CDC_REPLICATION_SLOT`|`cdc_slot`|PostgreSQL replication slot name|",
+     "|`CDC_PUBLICATION`|`cdc_pub`|PostgreSQL publication name|",
+     "|`CDC_STREAMING`|`true`|Stream in-progress transactions (PostgreSQL 14+, requests replication protocol 2; `false` requests protocol 1)|",
+     "|`CDC_SCHEMA_MAPPING`||Schema translation, e.g. `public:cdc_db,sales:sales_db`|",
+     "|`CDC_CHANNEL_CAPACITY`|`1000`|Transaction channel capacity between producer and consumer|",
+     "|`CDC_BATCH_SIZE`|`1000`|SQL commands per batch execution|",
+     "|`CDC_MAX_ROWS_PER_INSERT`|`0`|Rows per multi-value INSERT (0 = destination limit; SQL Server is capped at 1000 and SQLite at 500, MySQL and Kafka ignore it)|",
+     "|`CDC_BULK_INSERT_THRESHOLD`|`500`|Minimum INSERT statements to trigger the bulk path|",
+     "|`CDC_TRANSACTION_SEGMENT_SIZE_MB`|`64`|Max segment file size in MB|",
+     "|`CDC_CONNECTION_TIMEOUT`|`30`|Connection timeout (seconds)|",
+     "|`CDC_LAST_LSN_FILE`|`./pg2any_last_lsn.metadata`|LSN metadata file|",
+     "|`CDC_TRANSACTION_FILE_BASE_PATH`|`./`|Base directory for transaction files|",
+     "|`PG2ANY_ENABLE_COMPRESSION`|`false`|Gzip compression for SQL files|",
+     "|`RUST_LOG`|`pg2any=debug`|Log level|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    212,
+    166,
+    171
+   ],
+   [
+    "replace",
+    212,
+    213,
+    171,
+    172,
+    [
+     "The initial snapshot has its own variables, see Snapshot settings."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    216,
+    172,
+    175
+   ],
+   [
+    "replace",
+    216,
+    217,
+    175,
+    176,
+    [
+     "Topics are named `<CDC_KAFKA_TOPIC_PREFIX>.<schema>. `; the topics must exist (or be auto-created by the broker)."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    176,
+    177
+   ],
+   [
+    "replace",
+    218,
+    219,
+    177,
+    178,
+    [
+     "|Variable|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    178,
+    179
+   ],
+   [
+    "replace",
+    220,
+    232,
+    179,
+    191,
+    [
+     "|`CDC_KAFKA_TOPIC_PREFIX`|`pg2any`|Topic name prefix|",
+     "|`CDC_KAFKA_SOURCE_DB_NAME`|`postgres`|Source database name in the message envelope|",
+     "|`CDC_KAFKA_KEY_COLUMNS`||Message key columns, `schema.table:col1,col2;schema2.table2:col3`|",
+     "|`CDC_KAFKA_COMPRESSION`|`lz4`|Producer compression|",
+     "|`CDC_KAFKA_ACKS`|`all`|Producer acks|",
+     "|`CDC_KAFKA_BATCH_SIZE` / `CDC_KAFKA_LINGER_MS`|`16384` / `5`|Producer batching|",
+     "|`CDC_KAFKA_MESSAGE_MAX_BYTES`|`1048576`|Largest message; a bigger row fails with `MessageSizeTooLarge`|",
+     "|`CDC_KAFKA_RETRIES` / `CDC_KAFKA_RETRY_BACKOFF_MS`|`3` / `200`|Producer retries|",
+     "|`CDC_KAFKA_MESSAGE_TIMEOUT_MS`|`30000`|Delivery timeout|",
+     "|`CDC_KAFKA_METADATA_REFRESH_INTERVAL_MS`|`5000`|Topic metadata refresh|",
+     "|`CDC_KAFKA_SECURITY_PROTOCOL`|`plaintext`|Security protocol|",
+     "|`CDC_KAFKA_SASL_MECHANISM`, `_USERNAME`, `_PASSWORD`||SASL credentials (optional)|"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    237,
+    191,
+    196
+   ],
+   [
+    "replace",
+    237,
+    238,
+    196,
+    197,
+    [
+     "**Group commit** (always on, no setting; the cap is the constant `GROUP_COMMIT_MAX_TXNS` = 128 in `consumer.rs`, see the sweep for why). The consumer merges the transactions that are *already queued* (it never waits for more, so there is no added latency: three transactions followed by silence are committed at once, whatever the cap or `CDC_BATCH_SIZE`) into one destination transaction, at most `GROUP_COMMIT_MAX_TXNS` transactions and `CDC_BATCH_SIZE` statements. Under light load nothing is queued and every transaction is applied on its own; the group grows by itself with the backlog. A group is all-or-nothing; if it fails, the same transactions are applied one by one, so an error is attributed to (and retried for) the transaction that causes it. On MySQL a group never contains a `TRUNCATE` (it commits implicitly, so a failed group would not be all-or-nothing): such transactions are applied one by one. Updates of the same row in successive transactions are never merged into one coalesced `UPDATE` (the later value would be lost), so a group of updates to one hot row costs one statement per update. MySQL assigns the SET columns left to right, so an UPDATE that changes a column of its own WHERE (a key change, or two changed columns under REPLICA IDENTITY FULL) is not coalesced there either. The position is persisted once per group, before its files are deleted: a crash before that replays the whole group, after it skips the whole group. A transaction with a resume checkpoint (partially applied before a restart) is never grouped. SQL destinations get one commit per group; Kafka enqueues a whole group and waits for delivery once (at-least-once as before, but a failed group is re-sent one by one, so up to a group of transactions can be delivered twice). On SQL Server and MySQL a group can reach `CDC_BULK_INSERT_THRESHOLD` statements and use the bulk path that a single small transaction would not (see the SQL Server note below; in the sweep MySQL switched to `LOAD DATA` at 10-row transactions from a cap of 50). On MySQL that path (`LOAD DATA LOCAL`) skips a row whose key collides at the destination (for example under a case-insensitive collation) with only a warning, where the same transaction applied alone fails with a duplicate-key error."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    245,
+    197,
+    204
+   ],
+   [
+    "replace",
+    245,
+    246,
+    204,
+    205,
+    [
+     "These numbers were taken while group commit and the in-memory fast path were switches: \"files only\" is the old default, \"group commit\" had only the first on, \"group commit + memory\" both. Both are always on now, which is the last column; the numbers were measured with a group cap of 100 (the shipped cap is 128, see the sweep)."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    249,
+    205,
+    208
+   ],
+   [
+    "replace",
+    249,
+    250,
+    208,
+    209,
+    [
+     "|destination|rows per transaction|files only|group commit|group commit + memory|"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    251,
+    209,
+    210
+   ],
+   [
+    "replace",
+    251,
+    267,
+    210,
+    226,
+    [
+     "|SQLite|1 (TPS)|92|1,844|12,589|",
+     "||10 (rows/s)|991|17,836|56,977|",
+     "||100 (rows/s)|9,386|61,207|68,198|",
+     "||1,000 (rows/s)|68,198|69,610|74,384|",
+     "|MySQL|1 (TPS)|51|1,766|3,338|",
+     "||10 (rows/s)|523|13,770|24,165|",
+     "||100 (rows/s)|4,675|26,086|29,414|",
+     "||1,000 (rows/s)|26,854|26,569|30,720|",
+     "|SQL Server *|1 (TPS)|100|1,916|9,041|",
+     "||10 (rows/s)|952|5,947|34,409|",
+     "||100 (rows/s)|7,972|7,993|37,591|",
+     "||1,000 (rows/s)|7,980|7,908|38,229|",
+     "|Kafka|1 (TPS)|152|2,116|9,859|",
+     "||10 (rows/s)|1,419|12,833|23,476|",
+     "||100 (rows/s)|9,440|21,799|23,960|",
+     "||1,000 (rows/s)|23,432|22,936|23,528|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    276,
+    226,
+    235
+   ],
+   [
+    "replace",
+    276,
+    277,
+    235,
+    236,
+    [
+     "|destination|0|10|25|50|100|200|500|1,000|"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    236,
+    237
+   ],
+   [
+    "replace",
+    278,
+    282,
+    237,
+    241,
+    [
+     "|SQLite|134|1,375|3,320|6,623|12,802|21,273|21,416|23,473|",
+     "|MySQL|64|567|1,230|2,580|4,574|5,604|10,043|11,322|",
+     "|SQL Server|124|1,319|3,329|5,697|6,324|8,164|13,119|14,058|",
+     "|Kafka|163|1,472|3,358|5,895|9,066|11,963|16,035|17,356|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    285,
+    241,
+    244
+   ],
+   [
+    "replace",
+    285,
+    286,
+    244,
+    245,
+    [
+     "|destination|0|10|25|50|100|200|500|1,000|"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    245,
+    246
+   ],
+   [
+    "replace",
+    287,
+    291,
+    246,
+    250,
+    [
+     "|SQLite|1,334|12,917|32,762|50,918|58,791|51,107|53,202|51,158|",
+     "|MySQL|612|4,498|9,032|12,744|17,424|16,290|16,407|16,736|",
+     "|SQL Server|1,316|11,393|16,480|10,332|7,696|9,064|8,946|8,876|",
+     "|Kafka|1,548|9,824|15,616|20,292|23,300|23,236|23,062|22,204|"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    313,
+    250,
+    272
+   ],
+   [
+    "replace",
+    313,
+    314,
+    272,
+    273,
+    [
+     "- **Not resumable.** A failed or interrupted snapshot starts over (see Recovery)."
+    ]
+   ],
+   [
+    "equal",
+    314,
+    317,
+    273,
+    276
+   ],
+   [
+    "replace",
+    317,
+    318,
+    276,
+    277,
+    [
+     "|Variable|Builder method|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    319,
+    277,
+    278
+   ],
+   [
+    "replace",
+    319,
+    324,
+    278,
+    283,
+    [
+     "|`CDC_INITIAL_SNAPSHOT`|`initial_snapshot(bool)`|`false`|Run the snapshot on the first start with a fresh slot|",
+     "|`CDC_SNAPSHOT_TARGET_POLICY`|`snapshot_target_policy(SnapshotTargetPolicy)`|`fail_if_not_empty`|What to do with non-empty destination tables (below)|",
+     "|`CDC_SNAPSHOT_WRITERS`|`snapshot_writers(usize)`|`4`|Concurrent writers, each with its own destination connection (> 0). SQLite and Kafka always use 1|",
+     "|`CDC_SNAPSHOT_BUFFER_MB`|`snapshot_buffer_bytes(usize)` (bytes)|`16`|Byte budget for batches queued or being written (>= 1). Not a cap on process memory|",
+     "|`CDC_SNAPSHOT_BATCH_ROWS`|`snapshot_batch_rows(usize)`|`20000`|Maximum rows per batch (> 0); a batch also ends at a table boundary and at `max(1 MiB, buffer / writers / 2)` of row data|"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    329,
+    283,
+    288
+   ],
+   [
+    "replace",
+    329,
+    330,
+    288,
+    289,
+    [
+     "|Policy|Behaviour|"
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    289,
+    290
+   ],
+   [
+    "replace",
+    331,
+    334,
+    290,
+    293,
+    [
+     "|`fail_if_not_empty` (default)|Every destination table is probed. A table that is non-empty, missing or unreadable fails the start before any row is copied; all such tables are listed in one error|",
+     "|`truncate`|Once every probe has passed, every destination table of the publication is emptied before the copy. **This destroys everything in those tables, including rows that did not come from the source**|",
+     "|`append`|Loads on top of the existing rows (tables must still exist). A snapshot row whose key collides with an existing row fails the copy, so use it only into tables that are empty or hold no colliding keys|"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    343,
+    293,
+    302
+   ],
+   [
+    "replace",
+    343,
+    344,
+    302,
+    303,
+    [
+     "|Found|Result|"
+    ]
+   ],
+   [
+    "equal",
+    344,
+    345,
+    303,
+    304
+   ],
+   [
+    "replace",
+    345,
+    351,
+    304,
+    310,
+    [
+     "|No slot, no marker|Run the snapshot|",
+     "|Slot present, no marker|Error|",
+     "|`completed` marker, slot present|Normal start|",
+     "|`completed` marker, slot gone or invalidated|Error, unless the policy is `truncate`: then an automatic re-sync that truncates every published table|",
+     "|`in_progress` marker|Clean up the tables listed in the marker (under `append` only when the run stopped before the first row was dispatched, since nothing was copied yet, the marker's `copy_started` is false and only the slot is dropped; once the copy began `append` refuses), then run again|",
+     "|Marker of another slot or (for an `in_progress` marker) of another destination, or an unreadable marker|Error: recovery empties the tables the marker lists, so it never runs against a destination other than the one written to the marker (compared without the password; a marker from an older version has none and is not checked)|"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    381,
+    310,
+    340
+   ],
+   [
+    "replace",
+    381,
+    386,
+    340,
+    345,
+    [
+     " - Keep `CDC_SNAPSHOT_BATCH_ROWS` at 20,000. With 4 writers, 1,000-row batches reached 55k rows/s on MySQL, 69k on SQL Server and 107k on SQLite; 20,000-row batches 99k, 131k and 283k.",
+     " - `CDC_SNAPSHOT_WRITERS`: MySQL 1/2/4/8 writers reached 62k/80k/82k/90k rows/s (5,000-row batches), SQL Server 66k/72k/129k/97k: use 4 for SQL Server and 4-8 for MySQL. SQLite and Kafka always use one.",
+     " - Kafka: the producer's default batching (`CDC_KAFKA_BATCH_SIZE=16384`, `CDC_KAFKA_LINGER_MS=5`) is the limit, not the client. `CDC_KAFKA_BATCH_SIZE=262144` with `CDC_KAFKA_LINGER_MS=10` gave 177-181k rows/s on narrow rows and 6.3-7.6k on 8 KiB rows; 512 KiB / 20 ms and 1 MiB / 50 ms 190-199k and 5.7-7.2k. Both settings also lengthen the wait of live changes by up to the linger time, which is why the defaults are unchanged.",
+     " - Destination servers decide the rest. Not measured here: give MySQL a large InnoDB buffer pool and redo log, pre-size the data and log files of SQL Server (and consider the `SIMPLE` or `BULK_LOGGED` recovery model for the duration of the copy), and put the destination close to the client.",
+     " - Source side: creating the slot waits for transactions that are open on the source, so a long-running transaction delays the start of the copy; and `max_slot_wal_keep_size` must exceed the WAL the source writes while the copy runs, or the slot is invalidated (the next start then fails, or re-syncs under the `truncate` policy: see the recovery table above)."
+    ]
+   ],
+   [
+    "equal",
+    386,
+    390,
+    345,
+    349
+   ],
+   [
+    "replace",
+    390,
+    391,
+    349,
+    350,
+    [
+     "The end-to-end suites are `#[ignore]`d and run serially against real services from `docker-compose.snapshot-test.yml`. They need docker compose v2 and the packages the CI job installs (`libpq-dev cmake libcurl4-openssl-dev pkg-config libssl-dev`; the first Kafka build compiles librdkafka). Use the compose services, not a shared database or broker: the harness creates and drops `snap_*` schemas, publications and slots, and the Kafka suite deletes every `snaptest*` topic."
+    ]
+   ],
+   [
+    "equal",
+    391,
+    400,
+    350,
+    359
+   ],
+   [
+    "replace",
+    400,
+    401,
+    359,
+    360,
+    [
+     "Every destination runs the same scenarios (handoff under concurrent writes, the three policies, existing slot, crash recovery, slot loss and re-sync, missing destination table, empty tables, special values, shutdown mid-copy, memory bounds, write failure mid-copy). The suites pin small settings (4 MiB buffer, 200-row batches), so no regular test runs the final default settings; only the benchmark with `PG2ANY_BENCH_BUFFERS=16` does. CI runs the same suites in `snapshot_integration_test.yml`."
+    ]
+   ],
+   [
+    "equal",
+    401,
+    410,
+    360,
+    369
+   ],
+   [
+    "replace",
+    410,
+    415,
+    369,
+    370,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    415,
+    427,
+    370,
+    382
+   ],
+   [
+    "replace",
+    427,
+    431,
+    382,
+    383,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    431,
+    439,
+    383,
+    391
+   ],
+   [
+    "replace",
+    439,
+    453,
+    391,
+    392,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    461,
+    392,
+    400
+   ],
+   [
+    "replace",
+    461,
+    465,
+    400,
+    401,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    465,
+    469,
+    401,
+    405
+   ],
+   [
+    "replace",
+    469,
+    470,
+    405,
+    406,
+    [
+     "|Crate|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    470,
+    471,
+    406,
+    407
+   ],
+   [
+    "replace",
+    471,
+    481,
+    407,
+    417,
+    [
+     "|pg_walstream|PostgreSQL logical replication protocol|",
+     "|tokio|Async runtime|",
+     "|sqlx|SQLite async driver|",
+     "|mysql_async|MySQL driver, `LOAD DATA LOCAL INFILE`|",
+     "|tiberius|SQL Server TDS protocol|",
+     "|rdkafka|Kafka producer (librdkafka wrapper)|",
+     "|serde / serde_json|Serialization|",
+     "|prometheus|Metrics collection|",
+     "|thiserror|Error handling|",
+     "|`flate2` / `async-compression`|SQL file compression|"
+    ]
+   ],
+   [
+    "equal",
+    481,
+    483,
+    417,
+    419
+   ],
+   [
+    "delete",
+    483,
+    484,
+    419,
+    419
+   ],
+   [
+    "equal",
+    484,
+    485,
+    419,
+    420
+   ],
+   [
+    "delete",
+    485,
+    486,
+    420,
+    420
+   ],
+   [
+    "equal",
+    486,
+    488,
+    420,
+    422
+   ],
+   [
+    "replace",
+    488,
+    491,
+    422,
+    425,
+    [
+     "- PostgreSQL Logical Replication Protocol",
+     "- PostgreSQL WAL Internals",
+     "- pg_walstream - Underlying replication library"
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "38c6c3bfc3ff+2": {
+  "fn": "EvanPluchart/kerno",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Kerno"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    8,
+    2,
+    3,
+    [
+     " Kerno: fast, native SQL client for PostgreSQL, MySQL, MariaDB and SQLite "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    3,
+    4
+   ],
+   [
+    "replace",
+    9,
+    13,
+    4,
+    6,
+    [
+     " A database client for macOS, Linux and Windows (preview). ",
+     " Written in Rust. Open source."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    6,
+    7
+   ],
+   [
+    "replace",
+    14,
+    17,
+    7,
+    8,
+    [
+     " Try it in your browser: the site has a live copy of the window (on a wide screen)."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    8,
+    9
+   ],
+   [
+    "replace",
+    18,
+    21,
+    9,
+    10,
+    [
+     " English · Français · Español · 한국어"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    10,
+    11
+   ],
+   [
+    "replace",
+    22,
+    26,
+    11,
+    12,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    32,
+    12,
+    18
+   ],
+   [
+    "replace",
+    32,
+    33,
+    18,
+    19,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    19,
+    20
+   ],
+   [
+    "replace",
+    34,
+    40,
+    20,
+    26,
+    [
+     "|**Starts in 0.3 s**|264 ms from launch to a usable window|",
+     "|**Stays light**|about 150 MB of memory with a connection and a query tab open|",
+     "|**Scrolls a million rows**|at the screen's full rate (8.4 ms a frame on a 120 Hz display)|",
+     "|**Shows rows at once**|the first rows appear 3 to 6 ms after the server starts sending|",
+     "|**Every query can be cancelled**|and results arrive in pages, so memory follows what you look at|",
+     "|**Nothing leaves your computer**|no telemetry, no analytics, no crash upload|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    26,
+    27
+   ],
+   [
+    "replace",
+    41,
+    42,
+    27,
+    28,
+    [
+     "Measured on an Apple M3 Pro; the method and every number are in docs/BENCH.md."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    47,
+    28,
+    33
+   ],
+   [
+    "replace",
+    47,
+    48,
+    33,
+    34,
+    [
+     "(docs/BENCH.md). Among the clients people compare it with, DBeaver and DataGrip run on the Java VM, Beekeeper Studio is"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    53,
+    34,
+    39
+   ],
+   [
+    "replace",
+    53,
+    65,
+    39,
+    40,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    68,
+    40,
+    43
+   ],
+   [
+    "replace",
+    68,
+    69,
+    43,
+    44,
+    [
+     "latest release. `SHA256SUMS` in the release lists the"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    75,
+    44,
+    50
+   ],
+   [
+    "replace",
+    75,
+    77,
+    50,
+    52,
+    [
+     " System Settings ▸ Privacy & Security and click **Open Anyway**. From a terminal:",
+     " `xattr -dr com.apple.quarantine /Applications/Kerno.app`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    52,
+    55
+   ],
+   [
+    "replace",
+    80,
+    81,
+    55,
+    56,
+    [
+     "|Package|Install|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    56,
+    57
+   ],
+   [
+    "replace",
+    82,
+    85,
+    57,
+    60,
+    [
+     "|`kerno_<version>_amd64.deb`, `kerno_<version>_arm64.deb`|`sudo apt install ./kerno_<version>_amd64.deb` (Debian, Ubuntu and their derivatives)|",
+     "|`kerno-<version>-linux-x86_64.tar.gz`, `…-aarch64.tar.gz`|`tar -xzf kerno-<version>-linux-x86_64.tar.gz -C ~/.local --strip-components=1`, then run `~/.local/bin/kerno`|",
+     "|`Kerno-<version>-x86_64.AppImage`, `…-aarch64.AppImage`|`chmod +x Kerno-<version>-x86_64.AppImage`, then run it|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    87,
+    60,
+    62
+   ],
+   [
+    "replace",
+    87,
+    88,
+    62,
+    63,
+    [
+     "libraries they need and the AppImage's options are in the guide."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    100,
+    63,
+    75
+   ],
+   [
+    "replace",
+    100,
+    101,
+    75,
+    76,
+    [
+     "roadmap."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    104,
+    76,
+    79
+   ],
+   [
+    "replace",
+    104,
+    107,
+    79,
+    82,
+    [
+     "1. **Add a connection**: press Cmd + N ( Ctrl + N on Linux), pick the",
+     " engine, fill in host, user and password, then **Test connection** and **Save and connect**. You can also",
+     " paste a URL, or start Kerno with one: `kerno postgres://ada@db.example.com:5432/shop`."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    82,
+    83
+   ],
+   [
+    "replace",
+    108,
+    112,
+    83,
+    87,
+    [
+     "3. **Query**: Cmd + T opens a query tab, Cmd + Enter runs the",
+     " statement at the cursor, Cmd + . cancels it.",
+     "4. **Find anything**: Cmd + K opens the command palette, which lists every action with",
+     " its shortcut."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    117,
+    87,
+    92
+   ],
+   [
+    "replace",
+    117,
+    121,
+    92,
+    93,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    93,
+    96
+   ],
+   [
+    "replace",
+    124,
+    125,
+    96,
+    97,
+    [
+     " agents such as 1Password, and every key type. A built-in client covers password logins."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    97,
+    98
+   ],
+   [
+    "replace",
+    126,
+    127,
+    98,
+    99,
+    [
+     " come from a command, AWS RDS IAM, 1Password, `~/.pgpass` or `~/.my.cnf`."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    99,
+    100
+   ],
+   [
+    "replace",
+    128,
+    129,
+    100,
+    101,
+    [
+     " refused, wrong password, TLS failure) and what to try, then shows the server's own message."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    132,
+    101,
+    104
+   ],
+   [
+    "replace",
+    132,
+    136,
+    104,
+    105,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    143,
+    105,
+    112
+   ],
+   [
+    "replace",
+    143,
+    147,
+    112,
+    113,
+    [
+     " Kerno showing a PostgreSQL EXPLAIN ANALYZE plan as a tree, with the cost, rows and time of each step and the slowest step marked"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    150,
+    113,
+    116
+   ],
+   [
+    "replace",
+    150,
+    151,
+    116,
+    117,
+    [
+     " tabs or stacked in one panel."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    153,
+    117,
+    119
+   ],
+   [
+    "replace",
+    153,
+    154,
+    119,
+    120,
+    [
+     " cursors, and an optional vim mode."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    158,
+    120,
+    124
+   ],
+   [
+    "replace",
+    158,
+    162,
+    124,
+    125,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    169,
+    125,
+    132
+   ],
+   [
+    "replace",
+    169,
+    173,
+    132,
+    133,
+    [
+     " A PostgreSQL table open in Kerno with pending edits (a changed cell, a row marked for deletion and a new row) before Apply"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    181,
+    133,
+    141
+   ],
+   [
+    "replace",
+    181,
+    185,
+    141,
+    142,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    191,
+    142,
+    148
+   ],
+   [
+    "replace",
+    191,
+    195,
+    148,
+    149,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    201,
+    149,
+    155
+   ],
+   [
+    "replace",
+    201,
+    205,
+    155,
+    156,
+    [
+     " A MariaDB connection marked as production in Kerno, its query tab, editor frame and status bar tinted red"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    212,
+    156,
+    163
+   ],
+   [
+    "replace",
+    212,
+    216,
+    163,
+    164,
+    [
+     " Kerno copying a PostgreSQL table to MySQL: the target type of each column and the CREATE TABLE that will run"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    218,
+    164,
+    166
+   ],
+   [
+    "replace",
+    218,
+    219,
+    166,
+    167,
+    [
+     " with the type of each column shown and editable."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    167,
+    168
+   ],
+   [
+    "replace",
+    220,
+    221,
+    168,
+    169,
+    [
+     " wizards that can be saved as tasks."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    226,
+    169,
+    174
+   ],
+   [
+    "replace",
+    226,
+    230,
+    174,
+    175,
+    [
+     " Kerno"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    240,
+    175,
+    185
+   ],
+   [
+    "replace",
+    240,
+    241,
+    185,
+    186,
+    [
+     "command line lists connections, shows a schema and runs a query without opening a window, read-only"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    186,
+    187
+   ],
+   [
+    "replace",
+    242,
+    243,
+    187,
+    188,
+    [
+     "item, is in docs/FEATURES.md."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    250,
+    188,
+    195
+   ],
+   [
+    "replace",
+    250,
+    252,
+    195,
+    197,
+    [
+     " no identifier; when a newer version is found, a second one reads that release's notes. Turn it off in",
+     " Settings ▸ Updates or with `KERNO_NO_UPDATE_CHECK=1`."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    260,
+    197,
+    205
+   ],
+   [
+    "replace",
+    260,
+    261,
+    205,
+    206,
+    [
+     "guide."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    266,
+    206,
+    211
+   ],
+   [
+    "replace",
+    266,
+    267,
+    211,
+    212,
+    [
+     "|Measure|Result|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    268,
+    212,
+    213
+   ],
+   [
+    "replace",
+    268,
+    277,
+    213,
+    222,
+    [
+     "|Cold start to a usable window|264 ms|",
+     "|Memory at rest, one connection and one query tab|150 MB|",
+     "|First rows on screen after the server starts sending|3 to 6 ms|",
+     "|Scrolling 1,000,000 rows|8.4 ms a frame (120 Hz)|",
+     "|1,000,000 rows × 20 columns fetched in full|340 MB (17 bytes a cell)|",
+     "|Scrolling a 300-column table|8.3 ms a frame|",
+     "|Opening a schema of 1,200 tables|103 ms|",
+     "|Running a 200 MB `.sql` file|17.7 s, the window stays responsive, cancel in 0.1 s|",
+     "|Usable again after the server comes back|1.0 s|"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    222,
+    223
+   ],
+   [
+    "replace",
+    278,
+    279,
+    223,
+    224,
+    [
+     "docs/BENCH.md has the method, the ranges and how to reproduce them."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    282,
+    224,
+    227
+   ],
+   [
+    "replace",
+    282,
+    288,
+    227,
+    233,
+    [
+     "- Guide: SSH, password sources, the AI assistant and what it sends, vim mode, updates,",
+     " keyboard shortcuts and the keymap file.",
+     "- Features: everything that works, with its tests and screenshots.",
+     "- Benchmarks, architecture, roadmap,",
+     " decisions.",
+     "- Contributing."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    300,
+    233,
+    245
+   ],
+   [
+    "replace",
+    300,
+    301,
+    245,
+    246,
+    [
+     "the local checks and the test databases are described in the guide."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    306,
+    246,
+    251
+   ],
+   [
+    "replace",
+    306,
+    308,
+    251,
+    253,
+    [
+     "said in the guide. Other engines, data compare and more are on the",
+     "roadmap."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    310,
+    253,
+    255
+   ],
+   [
+    "replace",
+    310,
+    314,
+    255,
+    256,
+    [
+     "MIT OR Apache-2.0, at your option: LICENSE-MIT and LICENSE-APACHE."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
+ },
+ "f3147b54a3ed+2": {
+  "fn": "MurrayCMY/sendfolio",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "SendFolio: see who reads your documents, page by page"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    8,
+    2,
+    4,
+    [
+     " The free, self-hosted DocSend alternative for founders. ",
+     " Send one link per person. Know who opened it, which pages held their attention, and when it was forwarded."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    4,
+    5
+   ],
+   [
+    "replace",
+    9,
+    17,
+    5,
+    11,
+    [
+     " CI",
+     " License: Apache 2.0",
+     " Node 22+",
+     " Docker ready",
+     " English and Chinese",
+     " PRs welcome"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    11,
+    12
+   ],
+   [
+    "replace",
+    18,
+    27,
+    12,
+    19,
+    [
+     " Product tour &nbsp;·&nbsp;",
+     " Features &nbsp;·&nbsp;",
+     " Quick start &nbsp;·&nbsp;",
+     " Deploy &nbsp;·&nbsp;",
+     " AI agents &nbsp;·&nbsp;",
+     " Docs &nbsp;·&nbsp;",
+     " 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    19,
+    20
+   ],
+   [
+    "replace",
+    28,
+    29,
+    20,
+    21,
+    [
+     " SendFolio admin overview"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    21,
+    22
+   ],
+   [
+    "replace",
+    30,
+    37,
+    22,
+    23,
+    [
+     " Overview — 7-day reading pulse, forwarding alerts, follow-up signals, and recent visits in one calm workspace. "
+    ]
+   ],
+   [
+    "equal",
+    37,
+    45,
+    23,
+    31
+   ],
+   [
+    "replace",
+    45,
+    46,
+    31,
+    32,
+    [
+     "||Hosted document-sharing services|**SendFolio**|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    32,
+    33
+   ],
+   [
+    "replace",
+    47,
+    53,
+    33,
+    37,
+    [
+     "|**Cost**|Per-seat subscription|**Free** — you only pay for a small server|",
+     "|**Documents & reader data**|Stored on their servers|**Stored on yours**|",
+     "|**Brand, domain & language**|Theirs|**Yours** (`docs.yourcompany.com`)|",
+     "|**Source code**|Closed|**Apache 2.0**|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    37,
+    40
+   ],
+   [
+    "replace",
+    56,
+    100,
+    40,
+    42,
+    [
+     " Links, presets &amp; bulk generator ",
+     " Custom addresses like <code>/acme</code>, 1-click security presets, bulk link creation (up to 50 recipients at once), and instant visitor preview."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    42,
+    43
+   ],
+   [
+    "replace",
+    101,
+    102,
+    43,
+    66,
+    [
+     " Page analytics &amp; version diff ",
+     " Active time per page, drop-off insights, version-to-version comparison (<code>v1</code> vs <code>v2</code>), forwarding detection, and a live “reading now” marker.",
+     "",
+     " Data rooms &amp; follow-up inbox ",
+     " Bundle multiple documents under one link and one NDA, track every visitor's status and private notes, and spot high-intent return readers.",
+     "",
+     " Verified access &amp; team admins ",
+     " Name + work email + 6-digit code, domain allowlists, visual personal-email blocklist, and multi-admin access for co-founders.",
+     "",
+     " NDA with e-signature ",
+     " Readers accept your NDA before viewing. Each acceptance generates a timestamped PDF with IP and text hash, emailed to the signer.",
+     "",
+     " Dynamic watermark &amp; dark reader ",
+     " Obsidian gallery reader with name, email, IP, and date baked into every page (and downloaded PDFs), plus an optional booking button.",
+     "",
+     " In-app branding ",
+     " Upload your logo, pick your brand colour, and add a “Book a call” button in the reader — all from Settings without touching code.",
+     "",
+     " Email, Slack &amp; Feishu / Lark alerts ",
+     " Real-time alerts when someone opens or forwards a link, plus reading summaries — with built-in 3-step setup guides.",
+     "",
+     " English &amp; 简体中文 · S3 ready ",
+     " Full bilingual UI, emails, and PDFs, with local disk, Netlify Blobs, or S3-compatible storage (Cloudflare R2, AWS S3, Aliyun OSS, MinIO)."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    105,
+    66,
+    69
+   ],
+   [
+    "replace",
+    105,
+    149,
+    69,
+    70,
+    [
+     " Obsidian gallery reader with personal watermark"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    70,
+    71
+   ],
+   [
+    "replace",
+    150,
+    151,
+    71,
+    98,
+    [
+     " Obsidian gallery reader ",
+     " Slides take center stage on a neutral dark canvas, with a per-viewer watermark and page thumbnails. ",
+     "",
+     " Per-page reading analytics and drop-off insights",
+     "",
+     " Per-page analytics &amp; insights ",
+     " See active reading time on every slide, hover for breakdowns, and compare across deck versions. ",
+     "",
+     " Global links directory with forwarding detection",
+     "",
+     " Global links &amp; forwarding alerts ",
+     " Manage every recipient link across documents, filter by status, and catch links opened by multiple people. ",
+     "",
+     " Visitor profile with follow-up status and private notes",
+     "",
+     " Visitor profile &amp; follow-up ",
+     " Track NDA status, total active reading time, private notes, and every visit across your documents. ",
+     "",
+     " Simplified Chinese admin interface",
+     "",
+     " Full Chinese &amp; English UI ",
+     " Switch languages in one click across the admin console, reader, emails, and NDA receipts. ",
+     "",
+     " Mobile reader view",
+     "",
+     " Built for phones ",
+     " Responsive vertical scroll on mobile with the same watermark protection and page progress. "
+    ]
+   ],
+   [
+    "equal",
+    151,
+    160,
+    98,
+    107
+   ],
+   [
+    "replace",
+    160,
+    164,
+    107,
+    108,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    172,
+    108,
+    116
+   ],
+   [
+    "delete",
+    172,
+    174,
+    116,
+    116
+   ],
+   [
+    "equal",
+    174,
+    178,
+    116,
+    120
+   ],
+   [
+    "replace",
+    178,
+    179,
+    120,
+    121,
+    [
+     "|Target|Best for|Database|Files|Guide|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    121,
+    122
+   ],
+   [
+    "replace",
+    180,
+    184,
+    122,
+    126,
+    [
+     "|**Docker Compose** *(recommended)*|Any VPS or home server|PostgreSQL (included)|Docker volume|Deploy with Docker →|",
+     "|**Netlify**|Zero server maintenance|Netlify Database or any Postgres|Netlify Blobs|Deploy on Netlify →|",
+     "|**Railway · Render · Fly.io**|Managed containers|Platform Postgres|Mounted volume|Container platforms →|",
+     "|**Plain Node.js**|Laptops, tiny servers|Embedded or Postgres|Local folder|Quick start|"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    126,
+    127
+   ],
+   [
+    "replace",
+    185,
+    187,
+    127,
+    128,
+    [
+     " Docker Compose in four commands "
+    ]
+   ],
+   [
+    "equal",
+    187,
+    195,
+    128,
+    136
+   ],
+   [
+    "replace",
+    195,
+    199,
+    136,
+    137,
+    [
+     "Automatic HTTPS (Caddy) and PostgreSQL are included. Full guide: docs/deploy-docker.md."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    212,
+    137,
+    150
+   ],
+   [
+    "replace",
+    212,
+    213,
+    150,
+    151,
+    [
+     "`AGENTS.md` holds the step-by-step runbook for every target, the questions to ask you, and how to verify the result."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    151,
+    152
+   ],
+   [
+    "delete",
+    214,
+    216,
+    152,
+    152
+   ],
+   [
+    "equal",
+    216,
+    223,
+    152,
+    159
+   ],
+   [
+    "replace",
+    223,
+    227,
+    159,
+    160,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    233,
+    160,
+    166
+   ],
+   [
+    "replace",
+    233,
+    236,
+    166,
+    167,
+    [
+     "More in docs/architecture.md."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    167,
+    170
+   ],
+   [
+    "replace",
+    239,
+    240,
+    170,
+    171,
+    [
+     "Everything is configured through environment variables; `.env.example` documents each one."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    171,
+    172
+   ],
+   [
+    "replace",
+    241,
+    243,
+    172,
+    173,
+    [
+     " Key environment variables "
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    173,
+    174
+   ],
+   [
+    "replace",
+    244,
+    245,
+    174,
+    175,
+    [
+     "|Variable|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    246,
+    175,
+    176
+   ],
+   [
+    "replace",
+    246,
+    254,
+    176,
+    184,
+    [
+     "|`ADMIN_EMAIL`|Primary admin address (add co-founders in **Settings → Team** or comma-separate in `.env`)|",
+     "|`SITE_URL`|Your public address, e.g. `https://docs.yourcompany.com`|",
+     "|`SESSION_SECRET`|32+ random characters (`npm run init` generates one)|",
+     "|`SMTP_HOST` `SMTP_USER` `SMTP_PASS` `MAIL_FROM`|Outgoing email|",
+     "|`APP_NAME` `COMPANY_NAME`|Your name in the UI, emails, and NDA|",
+     "|`DEFAULT_LOCALE`|`en` or `zh`|",
+     "|`TIMEZONE`|e.g. `UTC`, `America/New_York`, `Asia/Shanghai`|",
+     "|`DATABASE_URL`|PostgreSQL connection string (empty = embedded database)|"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    184,
+    185
+   ],
+   [
+    "replace",
+    255,
+    259,
+    185,
+    186,
+    [
+     "Full reference: docs/configuration.md · Branding, NDA, and languages: docs/customization.md"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    264,
+    186,
+    191
+   ],
+   [
+    "replace",
+    264,
+    265,
+    191,
+    192,
+    [
+     "- A watermark deters leaks and lets you trace them; **it cannot stop someone photographing a screen**. Details in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    265,
+    269,
+    192,
+    196
+   ],
+   [
+    "delete",
+    269,
+    271,
+    196,
+    196
+   ],
+   [
+    "equal",
+    271,
+    272,
+    196,
+    197
+   ],
+   [
+    "replace",
+    272,
+    288,
+    197,
+    198,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    198,
+    199
+   ],
+   [
+    "replace",
+    289,
+    295,
+    199,
+    200,
+    [
+     "Apache License 2.0. The name and logo are covered by TRADEMARKS.md; third-party notices are in NOTICE."
+    ]
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

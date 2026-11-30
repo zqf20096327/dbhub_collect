@@ -3257,5 +3257,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "434bc25b47c4": {
+  "identity": {
+   "one_liner": "基于SQLancer的优化器性能缺陷自动检测框架，结合数据感知用例生成与两阶段代价-运行时预言机。",
+   "review": "PUFFER构建于SQLancer之上，用于检测关系型与分布式数据库中优化器引起的性能问题。其机制包括：多粒度数据生成（列分布、表内依赖、表间关系）、以PDG-IR分离生成语义与物化数据以支持确定性扩容，以及两阶段预言机（Stage I代价-运行时筛选、Stage II去重聚类与1x/10x放大验证）。已向MySQL、MariaDB、TiDB、CockroachDB、OceanBase报告56个问题，其中52个被确认或修复。测试规模控制在100-1000行/表。",
+   "highlights": [
+    "支持数据感知测试用例生成，覆盖7种单列分布、3类表内依赖与5类表间关系，配合PDG-IR实现从s=1到s=10的确定性扩容",
+    "提供两阶段性能预言机：Stage I基于EXPLAIN代价-运行时3x3网格筛选，Stage II含L1去重、L2 Jaccard聚类与L3规模化验证",
+    "内置WeTune 650条静态等价改写规则，可通过优化器提示或改写生成至多16个等价查询变体"
+   ],
+   "use_cases": [
+    "对MySQL、MariaDB、TiDB、CockroachDB、OceanBase进行优化器性能回归检测",
+    "数据库优化器研究与查询计划质量分析",
+    "通过Docker Compose快速体验Stage I/II完整流程，无需本地安装Java或数据库"
+   ]
+  },
+  "sha": "434bc25b47c4",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

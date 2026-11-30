@@ -3339,5 +3339,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "75a6616409a6": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tokio 的流处理引擎，集成 LLM、向量检索与多源输入输出组件。",
+   "review": "ArkFlow 是用 Rust 和 Tokio 实现的流处理引擎，通过 YAML 配置文件定义数据流管道，连接多种输入输出源并进行处理。它面向需要实时数据管道与 AI 推理集成的场景，内置 Kafka、MQTT、SQL 等输入输出组件，以及 SQL、Python UDF、VRL 处理器和 LLM、embedding、向量检索处理器。支持 WAL 持久化投递与可选的 exactly-once，错误输出组件可将失败消息写入死信队列。采用 Apache 2.0 许可证，已收录于 CNCF Cloud Native Landscape。",
+   "highlights": [
+    "支持 Kafka、MQTT、HTTP、文件、SQL 数据库、NATS、Pulsar、Redis、Modbus 等输入输出组件",
+    "内置 SQL 查询、Python UDF、VRL、Protobuf 编解码处理器，以及 embedding、LLM、Qdrant/Milvus/pgvector 向量检索处理器",
+    "提供内存、会话窗口、滚动窗口等缓冲组件，支持每流 WAL 持久化的 at-least-once 投递与可选 exactly-once"
+   ],
+   "use_cases": [
+    "搭建 Kafka 到 Kafka 或 Kafka 到 Iceberg 的实时数据管道",
+    "对流数据批量调用 OpenAI 兼容 API 做文本向量化或补全，并写入向量库",
+    "结合 CDC 编解码与 Schema Registry 处理数据库变更事件流"
+   ]
+  },
+  "sha": "75a6616409a6",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "906c635dc308": {
+  "identity": {
+   "one_liner": "面向业务应用的 Python 智能体运行时，宿主应用控制身份与写入审批。",
+   "review": "cairnkit 是一个用于多用户业务后端的智能体运行时库。它将身份、权限与持久化留在宿主应用中：工具通过 ToolContext 接收登录用户与记录范围，写入类工具声明 propose 访问级别，由宿主实现草稿审批流程。核心依赖仅标准库和 httpx，需 Python 3.12+。仓库含离线可运行示例，审批逻辑由应用代码实现，非内置服务。",
+   "highlights": [
+    "工具通过 ToolContext 由宿主注入用户、角色与记录范围，身份不来自模型；工具声明 read/propose/write 访问级别",
+    "包含记忆快照与写筛查、上下文压缩、工具输出省略与 SQLite 召回、注入扫描等模块，部分标注为设计",
+    "核心仅依赖标准库与 httpx；可选 knowledge 模块基于 SQLite 提供中英文关键词检索和本地向量检索"
+   ],
+   "use_cases": [
+    "需要人工审批写入操作的多用户业务 Web 后端（如工单、发票变更流程）",
+    "需控制记忆规模与长对话上下文的智能体应用",
+    "需要本地中英文文档检索与 PDF/Word/Excel 转 Markdown 读取的应用"
+   ]
+  },
+  "sha": "906c635dc308",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

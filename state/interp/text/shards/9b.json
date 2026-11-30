@@ -3192,5 +3192,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8ad3bab34c69": {
+  "identity": {
+   "one_liner": "Rust 实现的 RESP 协议内存键值服务器，单进程集成锁、限流、任务队列等原语",
+   "review": "Ruvio 是用 Rust 编写的内存键值服务器，实现 RESP2/RESP3 协议，redis-cli 及现有 RESP 客户端可直接连接。它将分布式锁（LEASE）、信号量、限流（LIMIT）、条件写入（SETV）、变更订阅（CHANGES）等功能作为单条命令提供，基于 Raft 实现故障转移。服务器采用 AGPL-3.0 许可，客户端为 MIT，可通过 Docker、AUR、预编译二进制或源码构建运行。",
+   "highlights": [
+    "实现 RESP2 与 RESP3（HELLO 3 后）协议，redis-cli 与现有 RESP 客户端可直接连接",
+    "提供 LEASE、SEMAPHORE、LIMIT、SETV、IDEM、CHANGES 等单命令原语，支持 memory/snapshot/everysec/always 四种持久化模式",
+    "附带六个第一方客户端（Rust、C#、Go、Java、Python、Node.js），覆盖约 300 条命令并提供集群路由"
+   ],
+   "use_cases": [
+    "需要将锁、限流、任务队列等能力以单命令形式使用的键值存储场景",
+    "希望 redis-cli 及现有 RESP 客户端直接接入的服务端部署",
+    "需要多语言第一方客户端及集群路由的应用接入"
+   ]
+  },
+  "sha": "8ad3bab34c69",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21b4b13cdc03": {
+  "identity": {
+   "one_liner": "基于 DeepSeek API 的 Windows/Android AI 伴侣运行时，含人格版本化与本地长期记忆",
+   "review": "PCAR 是一款运行在 Windows 11 x64 与 Android ARM64 上的 AI 伴侣工作台，依赖用户自备的 DeepSeek API Key 生成回复。它支持从微信或 DeepSeek 导出的双人聊天 Markdown 提炼角色卡，提供人格版本化、跨会话长期记忆与可选的联网检索；角色资料、聊天记录和记忆保存在本机 SQLite。代码采用 AGPL-3.0-only 许可证。",
+   "highlights": [
+    "支持从微信（Moect 导出）或 DeepSeek 聊天记录 Markdown 自动生成角色卡，可导入历史接续聊天",
+    "人格版本化管理：记录各版本改动、可回看与恢复，角色资料、聊天记录与长期记忆保存在本机",
+    "提供 Windows 11 x64 安装包与 Android ARM64 APK，Python 和本地向量检索模型随包提供，需自备 DeepSeek API Key"
+   ],
+   "use_cases": [
+    "将已有的微信私聊或 DeepSeek 对话提炼为角色卡并携带历史继续对话",
+    "在同一工作台管理多位角色的人设、关系与会话，跨会话引用旧消息找回记忆",
+    "为本机长期记忆与角色数据本地存储的个人 AI 伴侣使用场景提供运行环境"
+   ]
+  },
+  "sha": "21b4b13cdc03",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a296b351791e": {
+  "identity": {
+   "one_liner": "本地 agent 记忆层：七层 SQLite 主库 + 星图索引，八个 memory_* 工具",
+   "review": "宏记忆（dsh-macro-memory / macro-memory，v0.22.0）为 agent 提供本地记忆：七层主库（soul/rules/user/project/topic/fact/lesson）作唯一真源，星图仅作可重建索引，检索含四道过滤闸并按轮落账。通过 DSH 插件、MCP 服务器（npx -y macro-memory mcp）、CLI 三种方式接入，多宿主共享同一份 memory.db，另有单写者 serve 与 ui 面板。注意：部分平台真机复跑未完成。",
+   "highlights": [
+    "提供 8 个 memory_* 工具，常驻注入手册 1,280 字符；README 称 1,200 条库检索 p50 为 2.9ms",
+    "七层主库为唯一真源，星图可删除重算；支持快照、写入归属记录（self/agent/global）与 private/workspace/global 三段 RRF 打分",
+    "可通过 DSH 插件、MCP 服务器、CLI、Homebrew 或单文件可执行文件（92 MB Windows exe）安装运行，多宿主读写同一份库"
+   ],
+   "use_cases": [
+    "为 DSH、Codex CLI、Claude Code、Cursor 等支持 MCP 的宿主接入统一本地记忆库",
+    "多个 agent 共享一份记忆库时需要单写者服务与归属记录的场景",
+    "脚本或 CI 中通过 CLI 子命令检索、写入记忆"
+   ]
+  },
+  "sha": "a296b351791e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3590,5 +3590,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "91b709152794": {
+  "identity": {
+   "one_liner": "自托管的求职流水线，抓取职位并用 LLM 筛选与生成申请材料",
+   "review": "findajob 是一个自托管的求职辅助系统：每日从 LinkedIn、Indeed、公司招聘页和 Gmail 抓取职位列表，用 LLM 按候选人背景打分筛选，并为选中的职位生成定制简历、求职信和公司简报，还记录拒信原因用于调整后续评分。面向熟悉 Docker、终端和 SQLite 的操作者，需 OpenRouter 账户付费调用 AI，通过 Docker Compose 部署，MIT 许可。",
+   "highlights": [
+    "支持从 LinkedIn、Indeed、Greenhouse、公司招聘页和 Gmail 多来源抓取职位列表，并按候选人背景逐条评分",
+    "对标记的职位生成公司简报、定制简历、求职信及外联草稿",
+    "记录未成功的申请原因（技能不匹配、地域、薪酬等）并反馈到新职位的评分"
+   ],
+   "use_cases": [
+    "需要从大量职位中筛出少量匹配职位供人工投递的个人求职者",
+    "替他人运行求职流程、熟悉 Docker 与终端的操作者",
+    "想跟踪申请结果与被拒原因并据其调整筛选标准的用户"
+   ]
+  },
+  "sha": "91b709152794",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ca7c4bfa35b": {
+  "identity": {
+   "one_liner": "单文件嵌入式向量数据库，面向 AI Agent 记忆存储与检索",
+   "review": "Feather DB 是一个嵌入进程内运行的单文件向量存储，以 `.feather` 文件保存数据，无需部署服务器或守护进程。面向 AI Agent 的记忆场景，提供自适应衰减、信任/置信度过滤、作用域热集和上下文包等记忆语义。限制为无事务、无查询计划器、每文件单写入者；支持 Python 与 Rust 安装（PyPI/Crates.io），MIT 协议。",
+   "highlights": [
+    "支持 HNSW 索引、预过滤 ANN 检索、int8 量化（内存与磁盘）与增量压缩",
+    "提供记忆语义：自适应衰减（stickiness 公式）、trust/confidence 过滤、按 TTL 过期、valid time 时间旅行（as_of 打开）",
+    "内置 MCP server（Claude Desktop/Code）与 LangGraph BaseStore 集成，另提供 Cloud API（FastAPI + 管理 SPA）与多 provider 嵌入服务"
+   ],
+   "use_cases": [
+    "为 AI Agent 提供进程内单文件记忆层（长期记忆、跨线程记忆）",
+    "通过 MCP 将本地或托管 Feather 作为 Claude Desktop/Code 的上下文引擎",
+    "多命名空间场景下的向量检索与文件/文本摄入（含图片、PDF 等多模态模型描述存储）"
+   ]
+  },
+  "sha": "2ca7c4bfa35b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3556001e0fe8": {
+  "identity": {
+   "one_liner": "拦截 MCP 与 Bash 大体积输出的 Claude Code 插件，存入 SQLite 并提供全文检索",
+   "review": "mcp-recall 是一个运行于 Bun/TypeScript 的 Claude Code 插件，通过 PostToolUse 钩子将大体积 MCP 和 Bash 工具输出替换为压缩摘要，完整原文存入本地 SQLite 并建立全文索引，供 Claude 通过 11 个 recall__* 工具检索。安装命令 mcp-recall install 会修改 ~/.claude.json 等配置文件，支持 Claude Code、pi、OpenCode 和 grok CLI；内置 Read/Grep/Glob 输出不经过处理。",
+   "highlights": [
+    "通过 PostToolUse 钩子用摘要替换大体积 MCP/Bash 输出，完整原文存入本地 SQLite 并建立 FTS 全文索引，提供 11 个 recall__* 检索工具",
+    "支持按输出形态路由的处理程序，git diff、测试运行器、编译器和 grep 的摘要将失败与错误信息前置；相同工具与命令的重复输出返回缓存摘要",
+    "支持 Claude Code、pi、OpenCode 和 xAI grok CLI，可全局安装或以独立二进制运行；数据保留在本机，不存储凭据"
+   ],
+   "use_cases": [
+    "会话较长且依赖返回大量结构化输出的 MCP 工具（浏览器自动化、GitHub、搜索/API 结果）的工作流",
+    "按 token 计费使用较小模型的场景，README 中 Haiku 研究显示运行成本约降低四分之一",
+    "需要将早前会话的工具输出保持可搜索、避免重新运行工具以获取细节的场景"
+   ]
+  },
+  "sha": "3556001e0fe8",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

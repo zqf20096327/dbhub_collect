@@ -39594,5 +39594,135 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "af412c16178e+2": {
+  "fn": "Anuragkumar13178/online-library-management-system",
+  "clean_ver": "2",
+  "raw_lines": 81,
+  "ops": [
+   [
+    "equal",
+    0,
+    81,
+    0,
+    81
+   ],
+   [
+    "replace",
+    81,
+    82,
+    81,
+    82,
+    [
+     "|Variable|Purpose|Default|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    82,
+    83
+   ],
+   [
+    "replace",
+    83,
+    94,
+    83,
+    94,
+    [
+     "|`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`|JDBC connection|Local MySQL URL, `library`, password required|",
+     "|`DB_POOL_MAX_SIZE`, `DB_POOL_MIN_IDLE`|Hikari pool size|`10`, `2`|",
+     "|`DB_POOL_CONNECTION_TIMEOUT_MS`|Wait for a connection|`30000`|",
+     "|`DB_POOL_IDLE_TIMEOUT_MS`, `DB_POOL_MAX_LIFETIME_MS`|Idle/lifetime limits|`600000`, `1800000`|",
+     "|`JWT_SECRET`, `JWT_EXPIRATION_MS`|JWT signing and lifetime|Secret required, `86400000` ms|",
+     "|`DDL_AUTO`|Hibernate schema behavior|`validate` outside local profile|",
+     "|`FINE_PER_DAY`, `FINE_GRACE_DAYS`|Fine amount and grace period|`1.00`, `0`|",
+     "|`REMINDER_CRON`, `REMINDER_TIMEZONE`|Reminder schedule|Daily at 09:00, `Asia/Kolkata`|",
+     "|`MAIL_ENABLED`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`|Optional SMTP delivery|Disabled|",
+     "|`CORS_ORIGIN`|Allowed browser origin|`http://localhost:5173`|",
+     "|`BORROWING_LIMIT`, `BORROWING_DAYS`|Loan rules|`5`, `14`|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    103,
+    94,
+    103
+   ],
+   [
+    "replace",
+    103,
+    104,
+    103,
+    104,
+    [
+     "|Method|Route|Access|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    104,
+    105
+   ],
+   [
+    "replace",
+    105,
+    119,
+    105,
+    119,
+    [
+     "|`POST`|`/api/auth/register`, `/login`, `/logout`|Public, public, signed in|Register, sign in, record sign-out|",
+     "|`GET`|`/api/books`|Public|Search, filter, sort, and paginate books|",
+     "|`POST`, `PUT`, `DELETE`|`/api/books[/{id}]`|Librarian|Catalog management|",
+     "|`POST`|`/api/transactions/borrow`|Member|Borrow a book|",
+     "|`PUT`|`/api/transactions/{id}/return`|Owner or librarian|Return a loan|",
+     "|`GET`|`/api/transactions/my`|Signed in|Current user's loan history|",
+     "|`GET`|`/api/fines/my`|Signed in|Current user's assessed fine records|",
+     "|`GET`|`/api/fines`|Librarian|Fine register|",
+     "|`PUT`|`/api/fines/{id}/payment`, `/waive`|Librarian|Record a payment or waiver|",
+     "|`GET`|`/api/notifications`, `/preferences`|Signed in|Notification history and preferences|",
+     "|`POST`|`/api/notifications`|Librarian|Send an in-app announcement|",
+     "|`POST`|`/api/notifications/email-test`|Signed in|Send a test email to the signed-in user's address, if SMTP is configured|",
+     "|`GET`|`/api/audit-logs?page=0&size=25`|Librarian|Paginated audit log; optional `action` and `entityType` filters|",
+     "|`GET`|`/api/reports/dashboard`, `/overdue`, `/member-activity`, `/transactions.csv`|Librarian|Summary, overdue list, paginated borrowing activity, CSV export|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    163,
+    119,
+    163
+   ],
+   [
+    "replace",
+    163,
+    164,
+    163,
+    164,
+    [
+     "Backend tests cover fine calculation and settlement rules, BCrypt and JWT behavior, API error mappings, and H2-backed concurrent borrowing, returns, borrowing limits, duplicate assessments, and fine payments. The frontend currently has no dedicated automated test script. MySQL-backed migration integration tests and end-to-end browser tests remain future work. The code review and verification matrix is in `CODE_REVIEW.md`."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    174,
+    164,
+    174
+   ],
+   [
+    "delete",
+    174,
+    175,
+    174,
+    174
+   ]
+  ],
+  "at": "2026-11-30"
  }
 }

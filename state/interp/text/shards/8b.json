@@ -3204,5 +3204,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "940fb0f0eeb5": {
+  "identity": {
+   "one_liner": "面向 Java 业务应用的模型驱动运行时库，提供类型化查询与审计式变更。",
+   "review": "TeaQL Java 是一个面向 Java 业务应用的库和运行时，基于语义模型生成 Q 查询、E 表达式和变更方法。Q 用于组合查询并声明加载关系，E 读取已加载图并区分 NULL 与未加载字段，变更通过单一 Save 边界执行 Checker 与 Policy。API 设计面向编码代理的上下文限制，运行时默认输出诊断日志。使用前需生成领域库并配置数据库提供者。",
+   "highlights": [
+    "基于语义模型生成类型化的 Q 查询和 E 表达式，E 读取时区分已加载 NULL 与未加载字段",
+    "变更操作通过单一 Save 边界提交，执行 Checker/Fix 和可配置的 Mutation Policy，附带审计原因",
+    "运行时默认生成查询与变更诊断日志，敏感参数经掩码处理，支持通过环境变量配置日志格式与 OpenTelemetry"
+   ],
+   "use_cases": [
+    "构建需要查询构建、关系加载和持久化集中处理的 Java 业务应用",
+    "需要变更留有审计原因和字段级变更记录的业务系统",
+    "配合编码代理开发时，为评审者提供业务操作级的代码审查面"
+   ]
+  },
+  "sha": "940fb0f0eeb5",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ce85f631f0d": {
+  "identity": {
+   "one_liner": "开源 macOS 磁盘空间分析器，含扫描对比与本地 MCP 清理工具。",
+   "review": "Cublet 是一款开源 macOS 磁盘空间分析应用（Rust 核心 + SQLite 索引，需 macOS 13+），提供树状图浏览、两次扫描差异对比、应用及关联文件清理审查，并可通过 MCP 将本地扫描/清理工具接入 Claude Code、Codex 等 Agent。系统权限决定扫描覆盖范围；APFS 克隆、快照等可能影响数字解读。可通过 Homebrew Cask 或签名 DMG 安装，MIT 许可。",
+   "highlights": [
+    "Space Explorer 将已分配磁盘用量渲染为比例树图，支持逐层下钻、列表浏览与 Finder 定位",
+    "Growth 基于本地保留的历史扫描（SQLite 存储）对比新增、移除与净变化，并显示 MCP 清理扫描历史",
+    "通过 MCP（stdio）向 Agent 暴露本地清理工具，含 Rust target/Go 构建缓存识别、授权范围控制与操作回执"
+   ],
+   "use_cases": [
+    "定位 macOS 磁盘空间占用来源并按目录下钻排查",
+    "对比保留扫描基线，查看某时段内哪些文件夹增长及净变化",
+    "授权 Agent 在指定范围内执行构建缓存回收与应用卸载清理"
+   ]
+  },
+  "sha": "2ce85f631f0d",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

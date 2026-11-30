@@ -3697,5 +3697,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "30fc69bb916c": {
+  "identity": {
+   "one_liner": "本地运行的 CPAP 数据查看器，C++ 服务配 Angular 网页界面",
+   "review": "HMS-CPAP 是一个仅本地运行的 CPAP 数据查看工具，读取 ResMed、Philips DreamStation 2、Löwenstein、Sefam、BMC Luna 等呼吸机 SD 卡数据，经 Sleep Bridge Lite、蓝牙、WiFi SD 卡或文件夹导入，解析后存入 SQLite/PostgreSQL/MySQL 并在网页仪表盘展示。支持 13 种信号图表、事件浏览、PDF 报告，可通过 MQTT 向 Home Assistant 发布传感器。README 明确声明它不是医疗器械，解析的是逆向工程的无文档格式，数值可能有误。",
+   "highlights": [
+    "支持 SD 卡、Sleep Bridge Lite、蓝牙、WiFi SD 卡、文件夹上传五种数据导入途径，部分机型支持治疗期间的实时图表",
+    "提供 13 个可缩放信号图表、呼吸事件浏览、日期范围 PDF 报告及 Wellue O2Ring 血氧数据叠加（CSV 导入）",
+    "内置五步设置向导，可运行于 Windows、macOS、Linux、树莓派、Docker 或作为 Home Assistant 附加组件"
+   ],
+   "use_cases": [
+    "在家中本地查看呼吸机各晚使用数据、AHI、漏气等信号趋势，无需上传云端",
+    "生成日期范围 PDF 报告供就诊时提供给医生",
+    "将使用数据以 MQTT 传感器接入 Home Assistant，配合耗材提醒实现自动化"
+   ]
+  },
+  "sha": "30fc69bb916c",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34cbf1aaa016": {
+  "identity": {
+   "one_liner": "每30分钟自动生成的DMR用户数据库，面向多款数字对讲机及Pi-Star。",
+   "review": "该仓库提供每30分钟自动生成的DMR用户ID数据库，包含319218条记录，针对Ailunce HD1、Anytone、Tytera MD-2017、MD-380/390及Pi-Star等设备生成不同格式文件。README给出了各版本条目数差异说明及Pi-Star的SSH替换数据源配置步骤。其局限为MD-2017仅收录前10万用户，新注册用户数据可能不完整。",
+   "highlights": [
+    "每30分钟自动更新，新注册的DMR用户会被自动加入",
+    "为Ailunce HD1、Anytone、Tytera MD-380/390、MD-2017及Pi-Star提供多种格式的数据库文件",
+    "提供Pi-Star的SSH配置修改方法，可将数据源替换为本仓库地址"
+   ],
+   "use_cases": [
+    "为Anytone AT-D868UV/AT-D878UV等电台导入最新DMR用户呼号数据库",
+    "配置Pi-Star热点的DMRIds.dat数据源更新",
+    "为Tytera MD-380/390刷写含用户数据库的固件提供数据文件"
+   ]
+  },
+  "sha": "34cbf1aaa016",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "209544cd0d0e": {
+  "identity": {
+   "one_liner": "面向 Laravel 的数据库安全工具包，对迁移实际发出的 SQL 做锁与停机风险检查",
+   "review": "SQLens for Laravel 是一个 Composer 包，用于 PostgreSQL 与 MySQL 上的 Laravel 应用。它读取迁移实际生成的 SQL（包括 DB::statement）进行 lint，审计线上 schema，提供 pass/fail/undetermined 三值结果，支持静态分析、格式检查、部署风险分类与 MCP server。要求 PHP 8.4+、Laravel 12/13、PostgreSQL 18+ 或 MySQL 8.4+；不支持 SQLite。会话以只读方式运行，不写入被检查的数据库。",
+   "highlights": [
+    "对 pending 迁移与线上 schema 分别提供 lint 与 audit 命令，结果为 pass、fail 或带原因的 undetermined 三值",
+    "以只读会话运行：读取目录与状态视图，不写入数据库、不取锁、无遥测，检查通过非特权角色加特定授权完成",
+    "提供八个套件（lint、audit、security、deploy、analyse、format、guard、agent），包含 PHPStan 扩展、MCP server 与 CI 可用的确定性检查"
+   ],
+   "use_cases": [
+    "在迁移到达数据库前，通过 sqlens:lint 检查其产生的锁与停机风险",
+    "在 CI 或部署门禁中以确定性检查结果作为构建是否通过的依据",
+    "以低权限角色审计生产数据库 schema，而不向数据库写入或取锁"
+   ]
+  },
+  "sha": "209544cd0d0e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f05846b7fe67": {
+  "identity": {
+   "one_liner": "个人数字足迹自查与公开信息聚合的 Docker+SQLite 可视化工作台",
+   "review": "该项目将 maigret、holehe、exiftool 等开源工具的输出经 adapters 归一化并幂等去重，统一存入 SQLite，通过多规则关联引擎生成候选线索，供人工复核标注并导出离线 HTML 报告。面向个人自查数字足迹及合法授权的安全研究场景，仅处理公开信息，Web 服务绑定 127.0.0.1 回环地址，代码与数据以 volume 挂载方式留在宿主机。",
+   "highlights": [
+    "通过 adapters 归一化各开源工具输出并做幂等去重，统一落入 SQLite 数据模型",
+    "提供含总览、运行、结果、关联图、标注五个视图的 Web 工作台，支持 SSE 实时日志与快捷键复核",
+    "内置 same_avatar（pHash）、same_site、same_device、email_domain 四类关联规则，可按 JSON 声明式扩展 adapter"
+   ],
+   "use_cases": [
+    "自查个人网名、邮箱、公开照片在互联网上的公开暴露情况",
+    "在合法授权的安全研究中聚合多工具公开线索并人工复核关联",
+    "离线导出 HTML/CSV/JSON 形式的足迹自查报告"
+   ]
+  },
+  "sha": "f05846b7fe67",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

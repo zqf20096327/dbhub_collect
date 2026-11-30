@@ -3392,5 +3392,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9405fa5332ed": {
+  "identity": {
+   "one_liner": "基于 psql 交互模型、连接多种 SQL 及 NoSQL 数据库的命令行工具",
+   "review": "usql 是用 Go 编写的通用数据库命令行界面，仿照 PostgreSQL 的 psql 设计，支持变量、反引号、反斜杠命令等 psql 核心特性，并提供多数据库支持、数据库间复制、上下文补全与终端图形等功能。面向需要在非 PostgreSQL 数据库上使用 psql 式操作方式的数据库管理员和开发者。安装提供 Release 二进制、Homebrew、AUR、go install 及 Docker 镜像等途径；构建时可通过 no_<tag>、no_drivers 等标签增删驱动。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、Oracle、SQLite3、SQL Server 及多种 NoSQL 数据库，可通过 ODBC 连接其他数据库",
+    "提供 psql 风格的变量、反引号、反斜杠命令，以及跨数据库复制、上下文补全和终端图形功能",
+    "构建时通过 build tag（如 no_drivers、no_<tag>、charts）控制包含的驱动，官方提供 Docker 镜像 usql/usql"
+   ],
+   "use_cases": [
+    "需要用 psql 式命令行操作 MySQL、Oracle、SQL Server 等非 PostgreSQL 数据库",
+    "在多个不同数据库之间执行查询和跨库复制数据",
+    "通过 Docker 容器或 ODBC 驱动接入环境中的数据库"
+   ]
+  },
+  "sha": "9405fa5332ed",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c0651615f8d": {
+  "identity": {
+   "one_liner": "Rust 编写的 PII 与机密检测脱敏引擎，提供 CLI、网关、Postgres 扫描与 WASM 形态。",
+   "review": "Censgate Redact 是一个用 Rust 实现的 PII/机密检测与脱敏工具集，包含 CLI（redact-cli）、OpenAI 兼容网关（redact-gateway）、只读 Postgres 扫描器（redact-scan）、REST API、redact-core 库和 WASM 构建，Apache-2.0 协议，版权属 Censgate LLC。面向需要在 CI 中拦截机密、盘点 Postgres 中 PII、或在向模型服务商发送提示前做脱敏并留存证据包的团队。默认编译 61 类实体识别器，NER 需另行加载，识别器按 ISO 639-1 语言提示运行；Postgres 扫描拒绝超级用户与写权限，仅输出位置与计数。",
+   "highlights": [
+    "提供四种形态：CLI（cargo install redact-cli）、OpenAI 兼容网关（含 Docker 镜像 ghcr.io/censgate/redact-gateway）、只读 Postgres 扫描器 redact-scan、可嵌入的 redact-core 库与 REST API，另有仅模式引擎的 WASM 构建",
+    "默认编译 61 类实体（redact --format json list-entities 可列出），支持 --fail-on-detect 在检测到内容时以退出码 1 终止，语言参数为 ISO 639-1 提示（默认 en），NER 为可选 ONNX 组件",
+    "redact-verify 可离线校验证据包：重算 body_hash、检查 prev_hash 哈希链、对 body_signature 应用 Ed25519 验证，并基于 Rekor 回执与编译内置信任集（src/trust.rs，EUTL 快照）计算 pack_anchored，仅在全部检查通过且 R2 为 pass 时退出 0"
+   ],
+   "use_cases": [
+    "在 CI 或 pre-commit 钩子中以 --fail-on-detect 拦截含机密的提交文本（无需额外服务，模式引擎为确定性运行、默认不联网）",
+    "对 Postgres（README 建议优先使用副本或 staging 库）做只读 PII 发现，生成仅含位置与计数的 JSON 报告，样本值默认不出本机，作为 GDPR Art. 30 记录盘点的输入",
+    "作为网关在提示发往模型服务商前脱敏，并通过 ledger 证据包 + redact-verify 供第三方离线核验"
+   ]
+  },
+  "sha": "3c0651615f8d",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

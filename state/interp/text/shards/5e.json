@@ -3698,5 +3698,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "10a5e7782dbd": {
+  "identity": {
+   "one_liner": "类 Rails 约定的 Ruby API 框架，借助 Spinel AOT 编译为单个原生二进制。",
+   "review": "Snails 是面向 API-only Ruby 应用的框架，保留路由、控制器、表单、后台任务与测试等 Rails 约定，通过 Spinel 编译器将应用、框架与 HTTP 服务器编译为一个原生二进制，单进程多线程运行。模型层不含 Active Record 与 gems，读写走轻量 SQL 层，校验移至表单，复杂查询需手写 SQL；数据库支持 SQLite 与 PostgreSQL。文档在 manual/ 与 snails-rb.org。",
+   "highlights": [
+    "将应用、框架与 HTTP 服务器编译为一个原生二进制，单进程多线程、多核运行，无 worker 进程",
+    "保留 Rails 约定：路由、控制器、表单、后台任务、测试；模型层为轻量 SQL 层，校验在表单中完成",
+    "内置 cookies、signed cookies 与 CORS；提供迁移、缓存、日志、追踪、邮件、部署等文档模块"
+   ],
+   "use_cases": [
+    "需要部署为单一原生二进制的 API-only Ruby 后端服务",
+    "从 Rails API 应用迁移、且接受手写 SQL 与表单校验替代 Active Record 的项目",
+    "前端为独立 SPA 或原生应用、仅需后端 JSON 接口的场景"
+   ]
+  },
+  "sha": "10a5e7782dbd",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "993678527337": {
+  "identity": {
+   "one_liner": "为编码代理构建本地 SQLite 代码图的索引工具",
+   "review": "Plexer 用 WASM Tree-sitter 将 36 种语言及 SFC 解析为本地 SQLite 代码图，索引符号、调用边与行号区间，供代理按行精准检索定义、调用者与影响范围。通过 `plexer init` 安装，可接入 Claude Code、Codex、Cursor 等 12 种宿主，提供生命周期钩子与 MCP 服务器。需 Node.js >= 22.13。README 含其自述的基准测试数据，属项目方自报结果。",
+   "highlights": [
+    "通过 WASM Tree-sitter 解析 36 种语言和单文件组件，以 node:sqlite WAL 存储到仓库内 plexer/ 目录，支持脏锥（dirty-cone）增量重建",
+    "提供 ask、skeleton、read、callers、blast、health、viz 等 18 个 CLI 命令，支持 BM25F 和 PageRank 排序的符号检索",
+    "通过 plexerd 守护进程在 Claude Code、Gemini CLI、Cursor 等宿主运行生命周期钩子，并提供含 9 个 plexer_* 工具的 JSON-RPC 2.0 stdio MCP 服务器"
+   ],
+   "use_cases": [
+    "让编码代理按符号和精确行区间检索代码，减少逐文件翻阅",
+    "通过 callers/impact/blast 查询符号调用链与 git diff 影响范围",
+    "使用 plexer health 的静态检测器和 triage 队列扫描代码库问题，或用 plexer viz 在 Canvas 图中浏览仓库结构"
+   ]
+  },
+  "sha": "993678527337",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

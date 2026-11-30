@@ -3519,5 +3519,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "75dbe2541cd8": {
+  "identity": {
+   "one_liner": "面向 Oracle AI 数据库与 OCI 的 RAG、向量搜索与 AI 代理示例资源集",
+   "review": "该仓库汇集基于 Oracle AI Database 与 OCI 服务的参考应用、Jupyter 笔记本与技术指南，覆盖 RAG、向量/混合检索、代理与代理记忆等主题，示例使用 LangChain、LangGraph 等。内容包括源码、部署配置、课程笔记本及会议演示文档，面向使用 Oracle 技术栈构建 AI 应用的开发者与工程师。",
+   "highlights": [
+    "包含 /apps 下的完整参考应用，附源码、部署配置与文档，如 agentic_rag、team-brain、finance-ai-agent-demo 等",
+    "包含 /notebooks 下的教程笔记本，覆盖多代理 RAG、代理记忆架构、混合搜索、RAG 评估、多云样本等主题",
+    "包含 /guides 下的会议演示与参考资料，涉及代理推理模式、记忆工程与基于 Oracle AI Database 的 LangChain/LangGraph 记忆方案"
+   ],
+   "use_cases": [
+    "参考示例构建基于 Oracle AI Database 的 RAG 或混合检索应用",
+    "学习代理记忆架构、推理模式与 LangChain/LangGraph 集成",
+    "在 AWS/Azure/Google Cloud 等环境运行 Oracle AI Database 相关样例"
+   ]
+  },
+  "sha": "75dbe2541cd8",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9a95bc5d505": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的持久化决策记忆，以本地 SQLite 存储按实体检索理由",
+   "review": "Selvedge 为 AI 编码代理提供决策记忆：记录选择某个方案的理由、被否决的替代方案及触发重新评估的条件，数据存于项目内 .selvedge/ 下的本地 SQLite 库，以函数、数据库列、API 路由、依赖等实体为查询键。适合会话结束后仍需回溯设计原因的个人开发者与团队。它不校验记录内容的真实性，也不保证代理一定会查询记录。",
+   "highlights": [
+    "通过本地 stdio MCP 服务器或 CLI 连接兼容代理，跨工具共用同一本地 SQLite 存储",
+    "支持按实体路径检索变更历史，可用 changeset 标签跨表、环境变量、路由、函数查询任务决策",
+    "提供 Agent Trace v0.1.0 格式的导入导出、只读库访问（read_only=True）及可选的 GitHub review Action"
+   ],
+   "use_cases": [
+    "原始会话丢失后回访项目的个人开发者，需要查询当初的决策理由",
+    "团队在不同会话与编码工具之间传递已记录的架构决策",
+    "在编辑前按实体查询既有约束是否仍然适用，如 users.api_key、env/STRIPE_SECRET_KEY 等路径"
+   ]
+  },
+  "sha": "c9a95bc5d505",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f0b9740185b": {
+  "identity": {
+   "one_liner": "连接 e-SUS APS/PEC 数据仓库（PostgreSQL）的只读 MCP 服务器",
+   "review": "该项目是一个基于 MCP 规范的只读服务器，用于读取巴西卫生部 e-SUS APS / PEC（公民电子病历）的 PostgreSQL 数据仓库（星型模型：tb_fat_* 事实表与 tb_dim_* 维度表）。面向需要对基本医疗数据进行临床审计、护理路径追踪和指标监测的分析工具与 MCP 客户端。通过静态 AST 测试禁止直接标识列、对姓名进行首字母缩写处理以及进行自由文本脱敏来实现 LGPD 合规。技术栈为 Python 3.10+ 和 FastMCP，README 中未包含安装和运行的具体说明。",
+   "highlights": [
+    "提供 24 个 MCP 工具，涵盖患者人口统计学、慢性病、SOAP 就诊记录、处方、生命体征（血压/HGT/HbA1c）、疫苗接种、口腔健康和集体活动",
+    "会话以只读模式打开，包含 statement_timeout（默认 30 秒），并通过静态 AST 测试和正则表达式检查禁止直接标识列（CPF、CNS 等）",
+    "以首字母缩写返回姓名，从不输出出生日期，并对 CPF/电话号码/电子邮件等自由文本进行脱敏处理；列表具有分页上限（200 或 500 条记录）"
+   ],
+   "use_cases": [
+    "对接 MCP 客户端的临床审计与护理路径追踪（慢性病、孕妇、血糖和血压监测）",
+    "基本医疗指标监测：口腔健康指标 B1–B6 和 eMulti M1–M2、 Finds apontamento",
+    "针对高血压、糖尿病或孕妇的主动寻访（busca ativa），生成匿名列表"
+   ]
+  },
+  "sha": "9f0b9740185b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e5c1916ced3": {
+  "identity": {
+   "one_liner": "在 TiDB v8.1.0 上复现 HTAP 存储优化研究 Jasper 的实验包。",
+   "review": "该仓库用于在单节点 TiDB v8.1.0（TiUP playground）集群上复现 PVLDB 2026 论文 Jasper 的主要结论，Jasper 是联合选择垂直拆分、水平分区和 TiFlash 副本的存储顾问。作者以 go-tpc 生成的 CH-benCHmark 数据，分别在 4 和 50 仓库规模下运行未修改的上游代码，自研部分集中在 jasper_repro/。复现结果显示部分结论方向成立但幅度缩小，CHANGES.md 记录 63 处偏差。面向需要验证该论文结果的研究者。",
+   "highlights": [
+    "运行未修改的 Jasper 上游 artifact（commit b173951），复现相关代码集中在 jasper_repro/ 目录",
+    "提供 4 仓库与 50 仓库两档规模的自动化流水线脚本，支持通过环境变量配置仓库数、迭代次数等参数",
+    "results/ 目录包含各次运行的原始 CSV/JSON、汇总与图表，CHANGES.md 记录 63 处与论文及 artifact 的偏差"
+   ],
+   "use_cases": [
+    "在 Ubuntu 22.04 x86-64 机器（建议 16 vCPU / 128 GB RAM / 100 GB 磁盘）上重复或检验 Jasper 论文的实验结论",
+    "作为 HTAP 存储布局优化研究的复现实验参考流程",
+    "研究 TiDB v8.1.0（TiKV/TiFlash）在 CH-benCHmark 不同仓库规模下的行为"
+   ]
+  },
+  "sha": "4e5c1916ced3",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

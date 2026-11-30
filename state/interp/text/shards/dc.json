@@ -3001,5 +3001,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "132c9e90554c": {
+  "identity": {
+   "one_liner": "PostgreSQL 的 NanoID 生成函数，输出带前缀的 URL 安全唯一 ID",
+   "review": "一个纯 SQL 实现的 PostgreSQL 函数集，用于生成类似 Stripe 风格的带前缀 NanoID（如 cus_xxx）。通过运行 nanoid.sql 安装，依赖 pgcrypto 扩展，采用拒绝采样保证零模偏差，支持自定义字母表（2-255 符号）、长度参数和基于毫秒时间戳的可排序 ID（nanoid_sortable）。适用于需要在数据库层直接生成对外展示 ID 的团队，要求 PostgreSQL 14+。",
+   "highlights": [
+    "支持自定义前缀、总长度（默认 21）与 2–255 符号的自定义字母表，可生成 Base62、base64url、hex、Crockford32 等格式",
+    "函数标记为 PARALLEL SAFE，README 中基准显示默认 Base62 生成速度约 650,000+ IDs/秒",
+    "提供 nanoid_sortable() 在 ID 中嵌入毫秒时间戳实现按字典序时间排序，并可用 nanoid_extract_timestamp 反解"
+   ],
+   "use_cases": [
+    "为对外 API 暴露的资源生成带业务前缀的公开 ID（如 cus_、ord_、user_），替代自增主键暴露",
+    "需要按 ID 字典序排序的审计日志、事件流等场景使用 nanoid_sortable()",
+    "分布式多节点写入场景下无需协调地批量生成唯一 ID（配合 generate_series 批量插入）"
+   ]
+  },
+  "sha": "132c9e90554c",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a37df40eb75": {
+  "identity": {
+   "one_liner": "基于 Go 的 TCP 键值 NoSQL 数据库，JSON 行协议并支持磁盘持久化",
+   "review": "Solune 是用 Go 编写的 TCP 键值数据库，默认监听 9000 端口，支持多命名存储、get/set/delete 三类 JSON 行指令、进程监督重启与基于 db/*.solstr 文件的持久化。项目已归档停止维护，无鉴权、WAL 与复制，仅提供 TCP JSON 协议接口。",
+   "highlights": [
+    "通过 TCP 发送 JSON 行指令（get/set/delete），响应为换行分隔的 JSON 对象",
+    "磁盘持久化采用 key,base64(value) 行格式文件，运行时以内存分片缓存值",
+    "包含 launcher/supervisor/worker 三层进程结构，worker 崩溃后由 supervisor 重启"
+   ],
+   "use_cases": [
+    "需要轻量 TCP 键值存储接口的本地开发或实验场景",
+    "阅读其持久化与进程监督实现作为 Go 项目参考",
+    "通过 go test 单元、基准与集成测试了解其测试组织方式"
+   ]
+  },
+  "sha": "2a37df40eb75",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

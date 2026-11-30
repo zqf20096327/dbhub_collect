@@ -3002,5 +3002,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ce8facc90fd9": {
+  "identity": {
+   "one_liner": "为 Gufo 推理服务器提供本地统计面板与 HTTP/SSE/WebSocket 代理。",
+   "review": "Gufo Dashboard 是部署在 Gufo 推理服务器前的本地统计面板与代理，客户端将 base URL 改为 8081 端口即可经过它访问。它按模型记录吞吐、首 token 时间、缓存命中与投机解码等指标，存入 SQLite；支持多后端按 model 字段路由，可选投影端口与上下文切换。无内置认证与 TLS，默认绑定 0.0.0.0，定位为可信本机或内网环境。",
+   "highlights": [
+    "代理 HTTP、SSE 与双向 WebSocket（含文本与二进制音频），覆盖 Chat Completions、Completions、Responses、Messages 及 Gufo 原生 /completion 端点",
+    "统计存储于 SQLite，含可配置保留期与按日汇总，按模型分别记录吞吐、首 token 时间、缓存命中与 draft acceptance",
+    "支持多后端注册：合并各后端 /v1/models 列表并按请求 model 字段路由；可选 projection 端口与 host 上下文控制器"
+   ],
+   "use_cases": [
+    "在可信本机或私有网络中观察 Gufo 推理服务器的 token 用量、吞吐与缓存命中随时间的变化",
+    "通过一个客户端 URL 接入多个模型后端，由 model 字段自动分流",
+    "对支持投影向量的 Gufo 构建以独立端口做 A/B 对比（实验性功能）"
+   ]
+  },
+  "sha": "ce8facc90fd9",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

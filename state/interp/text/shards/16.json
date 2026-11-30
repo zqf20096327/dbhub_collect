@@ -4101,5 +4101,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "73ace43af02d": {
+  "identity": {
+   "one_liner": "基于C++/cpp11实现的PostgreSQL DBI兼容R接口包",
+   "review": "RPostgres 是 R 语言连接 PostgreSQL 数据库的 DBI 接口实现，用 C++ 与 cpp11 从零编写。它通过 dbSendQuery()/dbBind() 支持参数化查询，避免拼接 SQL 字符串，并自动清理连接与结果集。构建依赖系统 libpq 库而非自带源码。目标用户是需要在 R 中读写 PostgreSQL（含 AWS Redshift）数据的开发者。",
+   "highlights": [
+    "支持通过 dbSendQuery() 与 dbBind() 进行参数化查询，值不必拼接进 SQL 字符串",
+    "自动清理打开的连接和结果集；类型映射上 64 位整数默认转为 bit64::integer64，bytea 经 blob 处理",
+    "通过 postgresWaitForNotify()、postgresImportLargeObject() 等函数暴露 DBI 无泛型的 PostgreSQL 功能，并提供 Redshift() 连接方式"
+   ],
+   "use_cases": [
+    "在 R 环境中连接并查询本地或远程 PostgreSQL 数据库",
+    "需要参数化查询以传递查询值的 R 数据分析流程",
+    "连接 AWS Redshift 集群或使用 PostgreSQL 的 LISTEN/NOTIFY、大对象功能"
+   ]
+  },
+  "sha": "73ace43af02d",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "069f3e6fe0a3": {
+  "identity": {
+   "one_liner": "为 PostgreSQL 和 MySQL 提供 Zero-ETL 列式分析副本，经原生协议路由查询",
+   "review": "DBTrail 通过 binlog 复制协议和 pgoutput 读取源库变更，在本地或 S3 生成 Parquet 格式的近实时列式副本，并模拟 PostgreSQL（端口 5433）与 MySQL（端口 3309）协议应答查询，无需在源库安装插件或代理。适合运行重报表和仪表盘查询的场景；事务与键值查找仍路由回源库，历史数据自安装日起累积，无高可用与备份能力。",
+   "highlights": [
+    "以列式副本应答重查询，写入、事务和按键查找经同一路由发往源库，应用 SQL 不变",
+    "通过内置 pgoutput 或 binlog 复制协议捕获变更，源库无需安装插件、代理或触发器；副本为 Parquet 文件，支持存入 S3",
+    "提供 AS OF 时间点查询、行变更历史与反向 SQL 生成，并可接入 MCP 客户端以自然语言查询"
+   ],
+   "use_cases": [
+    "用原有 psql、mysql 客户端或 Metabase、Grafana 等工具直连副本运行重报表查询",
+    "基于 binlog/pgoutput 行历史查看某时刻的表数据或生成撤销变更的 SQL",
+    "在自托管机器、RDS、Aurora 等环境部署分析副本，无需自建 ETL 流程"
+   ]
+  },
+  "sha": "069f3e6fe0a3",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

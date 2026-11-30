@@ -3713,5 +3713,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9448fcbf67f0": {
+  "identity": {
+   "one_liner": "单二进制 Rust 数据库，同一记录上提供图、向量与聚合查询",
+   "review": "RushDB 是一个以 Rust 单二进制发布的开源数据库（Apache-2.0），将 JSON、CSV、Cypher 等写入存储为类型化记录并链接成图，同一批记录支持关系查询、向量/全文检索与聚合。每次写入会更新由标签、字段、类型和值组成的实时 schema 目录，供 agent 查询前读取；可通过 HTTP、PostgreSQL 协议、Bolt、gRPC 和 MCP 连接。限制：Windows 无原生支持，需 WSL 2 或 Docker。",
+   "highlights": [
+    "支持图关系查询、向量（精确与 HNSW）、BM25 全文及混合检索与聚合，作用于同一批记录",
+    "每次写入维护标签、字段、类型与值的实时 schema 目录，MCP 服务器提供 findLabels、getSchemaSummary 等读取工具",
+    "通过 HTTP、PostgreSQL wire、gRPC、Bolt 及 MCP 连接，提供 Python 和 TypeScript SDK"
+   ],
+   "use_cases": [
+    "Agent 记忆与 RAG：记忆/文档按来源记录链接，检索先过滤后混合排序",
+    "分面搜索：过滤侧栏计数来自 schema 目录，无需单独搜索索引",
+    "Schema 随写入演化的应用：直接推送 JSON，类型自动推断，无迁移步骤"
+   ]
+  },
+  "sha": "9448fcbf67f0",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "26e8427c00d5": {
+  "identity": {
+   "one_liner": "开源自用车、摩托车等6类车辆品牌车型数据库，数据源自各国官方登记册",
+   "review": "VehiclesDB 提供 16,442 个车型、978 个品牌、覆盖 18 国官方登记数据的开源数据集，采用 CC-BY 4.0 许可。收录规则要求两个独立官方来源一致或单一来源 fleet 数量足以排除录入错误。以 CSV、Parquet、JSON、SQLite 及 Ruby gem 多格式分发，id 以 kind+make_slug+model_slug 组合键保持稳定，重命名通过 former_ids 别名延续。数据缺失表示未编目而非不存在，availability 表示登记证据而非官方销售证明。",
+   "highlights": [
+    "收录 6 类车辆（轿车、摩托车、轻便摩托车、厢式车、卡车、客车）共 16,442 个车型，数据来自 18 个国家的官方车辆登记或型式认证来源",
+    "提供 CSV、Parquet、JSON、SQLite 多格式文件及 Ruby gem，可通过 GitHub release、jsDelivr CDN 或 Hugging Face 获取",
+    "车型 id 为 (kind, make_slug, model_slug) 组合键，版本升级时列仅追加、id 重命名通过 former_ids 记录别名"
+   ],
+   "use_cases": [
+    "为零件目录、市场平台、维修/预约表单等应用构建品牌-车型选择器与兼容性过滤",
+    "作为种子数据导入 Postgres/MySQL 等数据库，或直接使用 SQLite/Parquet 进行分析查询",
+    "在缺乏本地官方车辆目录数据的市场中提供车型基础数据支撑车队与车牌类应用"
+   ]
+  },
+  "sha": "26e8427c00d5",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a818ffe22ed4": {
+  "identity": {
+   "one_liner": "纯托管 C# 实验性移植 Turso 的 SQLite 兼容数据库引擎，附 ADO.NET/EF Core 提供程序",
+   "review": "Ahtola 是 Turso Rust 内核的 C# 移植，直接读写 SQLite 磁盘格式，不依赖原生 SQLite 或 Rust 工具链。提供 ADO.NET 门面（兼容 Microsoft.Data.Sqlite 的 using 替换）、EF Core 提供程序、浏览器 OPFS 存储包及 PowerShell 模块，目标 net8.0–net10.0。README 明确标注为实验/原型项目，非生产就绪，生产负载应使用官方 Turso 绑定。",
+   "highlights": [
+    "纯托管实现，无 P/Invoke、原生组件或 Rust 工具链依赖；支持打开未加密的标准 SQLite 文件并按字节兼容读写",
+    "提供浏览器 WebAssembly 包，经 OPFS 持久化存储，默认异步连接，可选 ReadOnlyMirror 同步只读模式",
+    "内置 AES-GCM/AEGIS 页面加密（AHTLA 头格式），并支持 IPageCodec 扩展；桌面路径声明为 Trim/NativeAOT 无警告"
+   ],
+   "use_cases": [
+    "在 .NET 应用中以托管方式读写 SQLite 格式数据库，替换 Microsoft.Data.Sqlite 的 using 即可接入",
+    "Blazor/浏览器 WebAssembly 场景下的本地 OPFS 持久化数据存储",
+    "通过 PowerShell 7.4+ 模块以 cmdlet 管理连接与数据库操作"
+   ]
+  },
+  "sha": "a818ffe22ed4",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2038868d33b": {
+  "identity": {
+   "one_liner": "基于 Python 与 SQLite 的植物伴生关系可视化工具",
+   "review": "CPlant 用图形方式展示植物之间的伴生关系：左栏从目录选取植物加入生态系统，右栏用绿线/红线标注有益或有害关系，并可推荐适配植物或提示潜在威胁。数据存于 SQLite 数据库，支持增删改植物与生态系统，网络图可用鼠标调整布局。项目仍在开发中，可下载 Windows 可执行文件，另有无需安装、支持移动端的网页版。",
+   "highlights": [
+    "以图形展示植物间有益（绿线）与有害（红线）的伴生关系，并描述所建生态系统的植物配对关系",
+    "植物目录与关系数据存于 SQLite 数据库，支持创建、修改、删除植物和生态系统",
+    "提供 Windows 可执行文件下载，网页版无需安装且支持移动端使用"
+   ],
+   "use_cases": [
+    "为组建植物群落（生态系统）时查看植物间伴生或相克关系",
+    "管理植物目录，维护和编辑植物及其关系数据",
+    "通过浏览器快速演示或与他人分享生态系统配置"
+   ]
+  },
+  "sha": "a2038868d33b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3735,5 +3735,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d2b07f251d8f": {
+  "identity": {
+   "one_liner": "零 API 调用的 CVE 漏洞与 PoC 聚合索引数据库",
+   "review": "该仓库每日通过 GitHub Actions 聚合 CVEProject、Nuclei、Exploit-DB、Metasploit、Vulhub、CISA KEV 与 EPSS 等多源数据，归一化为压缩 JSON 索引，收录 158,586 条 CVE 记录并标注风险分数（基于 KEV、EPSS、CVSS 等信号）。面向安全运营、渗透测试与威胁情报团队，可本地 curl 下载查询，无需 API 密钥。许可为 MIT。",
+   "highlights": [
+    "包含 158,586 条 CVE 记录，其中 1,737 条标注 CISA KEV 在列，每日更新",
+    "聚合 CVEProject、Nuclei 模板、Exploit-DB、Metasploit 模块、Vulhub、CISA KEV 与 EPSS 多源数据并去重",
+    "提供压缩 JSON 数据层和基于 curl 的本地 CLI 查询方式，无需 API 密钥"
+   ],
+   "use_cases": [
+    "检索特定 CVE 的 PoC 代码链接与 Nuclei 模板",
+    "为威胁情报或 RAG 系统提供结构化漏洞数据源",
+    "漏洞管理团队按 KEV/EPSS/CVSS 信号筛选需要优先处理的漏洞"
+   ]
+  },
+  "sha": "d2b07f251d8f",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eccfe7706c2b": {
+  "identity": {
+   "one_liner": "本地优先的桌面媒体库，扫描本地视频/照片/音频并生成缩略图、标签与元数据",
+   "review": "Meguri 是一款基于 Electron + React + SQLite 的本地媒体库桌面应用，递归扫描指定文件夹，为视频、图片和音频生成缩略图、标签和元数据，支持全文搜索、评分、播放历史和自动打标。数据全部保存在本地，无账户和云服务；ffmpeg 以静态二进制内置，仅 SQLite 为原生依赖。提供 Windows、macOS、Linux 安装包，macOS 版尚未公证，首次启动需手动放行。",
+   "highlights": [
+    "递归扫描文件夹，通过 mtime/size 增量检查与内容哈希跟踪文件的移动和重命名",
+    "支持 FTS5 全文搜索及标签、类型、评分、日期范围等筛选排序",
+    "内置 ffmpeg 生成 WebP 缩略图，播放通过本地 HTTP 服务器以 Range 流式传输"
+   ],
+   "use_cases": [
+    "整理本地视频、照片和音频文件，通过标签、评分和搜索快速检索",
+    "离线管理大型媒体库，无需账户或云服务",
+    "自动连播收藏夹、搜索结果或整个文件夹，浏览图片和播放音乐"
+   ]
+  },
+  "sha": "eccfe7706c2b",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb7c57ea3f3c": {
+  "identity": {
+   "one_liner": "自托管的家庭照护协调应用，围绕被照护者组织照护圈",
+   "review": "OpenCare 是由 NexaFlow France 开发、AGPL-3.0 许可的自托管照护协调应用，面向照护年迈或失能亲属的家庭。它按被照护者组织照护圈，提供实时照护日志、用药提醒、共享日历、健康数据记录、分摊费用、魔法链接（专业人员免账号写入）、冰箱二维码急救卡和壁挂平板界面。数据存于自有的 PostgreSQL，支持 Docker 或 Windows 图形安装包部署，界面支持法语、英语、西班牙语。",
+   "highlights": [
+    "提供照护圈管理、带照片的实时照护日志（WebSocket 同步）、用药计划与续方提醒、共享日历（iCal 导出）和手工录入的健康指标趋势曲线",
+    "支持魔法链接（免账号写入）、二维码急救卡、壁挂平板界面、Home Assistant webhook 被动监测、本地 Whisper 语音日志及 AI 周报摘要",
+    "支持 Docker Compose 或捆绑 Node.js/PostgreSQL 的 Windows 安装包部署，为离线友好 PWA，全部数据可导出，界面支持法/英/西三语并适配屏幕阅读器"
+   ],
+   "use_cases": [
+    "家庭成员分工照护年迈或失能亲属，需要共享日志、日历、任务与用药记录",
+    "需要家政人员、护士等无账号专业人员通过链接参与记录照护情况",
+    "自建服务器且希望健康与照护数据保留在本地、支持离线使用的家庭"
+   ]
+  },
+  "sha": "eb7c57ea3f3c",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00d040e70289": {
+  "identity": {
+   "one_liner": "面向游戏运营的 Server/Agent/SDK 控制平台，基于统一 TCP 会话传输",
+   "review": "Croupier 是用 Go 编写的游戏运营控制平台，由 Server 控制面、Agent 代理和六种语言 SDK 组成，以 gameId+env 划分业务范围，适用于单公司多游戏多环境场景。传输层为单一长连接的轻量会话模型，支持双向请求、多路复用与重连。README 注明高危生产写操作尚未获批，ARMv7 仅支持部分 Agent 角色。",
+   "highlights": [
+    "提供 sidecar、devops、capture、synthetics 四类 Agent 角色，覆盖函数网关、远程运维、数据库 CDC 和外部探针",
+    "提供 Go/C#/Java/C++/Python/JS 六种官方 SDK，统一采用 JSON 载荷 + protobuf 信封的线路协议",
+    "通过 MCP 协议向 AI 代理暴露只读会话查询与函数调用接口"
+   ],
+   "use_cases": [
+    "游戏公司内部多游戏多环境的运营与控制（GM/运维后台）",
+    "游戏服务器的函数下发、任务调度与远程运维访问",
+    "数据库变更捕获、外部探针检测与可观测性接入"
+   ]
+  },
+  "sha": "00d040e70289",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

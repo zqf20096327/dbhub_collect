@@ -3285,5 +3285,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5106bca8b831": {
+  "identity": {
+   "one_liner": "本地 SQLite 持久化记忆的 MCP 服务器与自托管 AI 工作区",
+   "review": "SynaBun 是一个自托管的开源 AI 工作区：以单个本地 SQLite 文件存储跨会话记忆，通过 MCP 服务器向 Claude Code、Codex CLI、Gemini CLI、OpenCode 及其他 MCP 客户端提供 remember/recall 等工具。配套本地网页应用 Neural Interface 提供记忆地图、代理侧边栏与自动化。需 Node.js 22.19+，不含模型访问，需用户自备已登录的编程工具账号。",
+   "highlights": [
+    "记忆以单个 SQLite 文件存储于本地，支持关键词与语义混合检索（语义检索需另下载嵌入模型）",
+    "提供 MCP 服务器（stdio）及 remember、recall、reflect、forget、restore 等记忆工具，任意 MCP 客户端可接入",
+    "Neural Interface 本地应用含 3D 记忆地图、终端/文件浏览/白板工作区、任务模板调度与浏览器工具"
+   ],
+   "use_cases": [
+    "在多个会话与多个 AI 编码工具之间保留项目上下文，避免重复说明决策",
+    "通过 SynaBun Assistant 将任务分派给 Claude Code、Codex 或 OpenCode 工作代理并汇总结果",
+    "将重复任务保存为模板，以循环或定时方式自动执行"
+   ]
+  },
+  "sha": "5106bca8b831",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca76c73608a5": {
+  "identity": {
+   "one_liner": "分布式数据工作流平台，基于 Quartz 调度 DAG 并跨节点分发任务",
+   "review": "该仓库是 Flink Platform 的后端，用于定义和运行数据工作流，通过 Quartz 调度 DAG，将定义与运行状态持久化到 MySQL，并在对等节点间分发任务。支持 Flink SQL/JAR、Shell 及 SQL 任务等执行路径。项目含嵌入的 Runnelo UI 子模块，需 JDK 21 编译；开发库使用 schema.sql 初始化，其中包含 DROP TABLE 语句，不能对已有数据库执行。适合需要搭建工作流调度平台的团队部署使用。",
+   "highlights": [
+    "通过 Quartz 调度 DAG，使用 MySQL 持久化工作流定义和运行状态，经 gRPC 跨节点分发执行",
+    "支持 Flink SQL/JAR、Shell 及 SQL 任务等执行路径，提供存储与环境适配器模块",
+    "提供 Docker Compose 的 local、s3（MinIO）、hdfs 三种 profile 启动方式，包含嵌入式 Runnelo UI"
+   ],
+   "use_cases": [
+    "需要定义、调度并运行包含 Flink SQL/JAR、Shell 或 SQL 任务的数据工作流",
+    "以 Docker 本地部署（local/s3/hdfs profile）搭建带 Web 界面的工作流调度环境",
+    "对等节点间分发执行工作流任务的分布式部署场景"
+   ]
+  },
+  "sha": "ca76c73608a5",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "208a9d73d2f0": {
+  "identity": {
+   "one_liner": "自托管的非官方无浏览器 TikTok 私信 HTTP 桥接服务",
+   "review": "该服务将 TikTok 一对一私信通过本地 HTTP API 暴露，支持读取与回复既有会话文本消息。凭据需用户用浏览器一次性登录并导出请求后导入；运行期无需常驻浏览器。消息历史存于 SQLite，发送采用队列与幂等键，未实现群聊、建会话与媒体收发。适合需程序化处理自己账号私信的开发者自托管使用。",
+   "highlights": [
+    "提供 Bearer 认证的 HTTP API 与 OpenAPI schema，支持会话列表、历史读取、文本回复队列与发送状态查询",
+    "包含 SQLite 消息历史、持久发送队列、幂等键、带 HMAC-SHA256 签名与死信重试的 webhooks，以及 WebSocket 重连和收件箱同步",
+    "Docker 部署含 300MB 内存限制、非 root 用户、只读根文件系统；每实例仅支持一个账号"
+   ],
+   "use_cases": [
+    "对自己的 TikTok 账号私信进行程序化读取与文本回复",
+    "通过签名 webhook 将新消息事件推送到外部接收端处理",
+    "在自托管环境中以 HTTP 接口集成私信收发流程"
+   ]
+  },
+  "sha": "208a9d73d2f0",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

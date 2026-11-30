@@ -4305,5 +4305,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1829934ed33e": {
+  "identity": {
+   "one_liner": "Conduit 的 PostgreSQL 连接器插件，提供源和目的地双角色",
+   "review": "该仓库是 Conduit 数据管道框架的 PostgreSQL 连接器插件，用 Go 编写，同时实现 source（读取变更）和 destination（写入）两种连接器。source 先对配置的表做快照，随后通过逻辑复制槽（publication + replication slot）进入 CDC 模式逐条产生记录。连接 URL 支持 TLS/SCRAM，并可经宿主进程的 dialer 建立网络连接。v0.20.0 起修复了快照跳过主键 ≤0 行的问题，并含 slot 丢失/被替换的检测与恢复机制。",
+   "highlights": [
+    "提供 source 与 destination 两种连接器，source 支持初始快照加 CDC（逻辑复制槽+publication）模式",
+    "通过 URL 配置连接，支持 TLS 与 SCRAM 认证，channel binding 可经 URL 或环境变量控制",
+    "内置 slot 丢失/被替换检测（错误码 postgres.source.slot_wal_gap、slot_replaced），并以 WAL 中的 beacon 消息验证 slot 身份"
+   ],
+   "use_cases": [
+    "需要将 PostgreSQL 表数据变更以 CDC 方式流入 Conduit 管道的场景",
+    "需要从 PostgreSQL 表做初始全量快照后持续同步数据的场景",
+    "需要将数据写入 PostgreSQL 作为目的地的 Conduit 管道场景"
+   ]
+  },
+  "sha": "1829934ed33e",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

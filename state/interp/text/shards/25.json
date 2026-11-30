@@ -3766,5 +3766,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2bfcf9484943": {
+  "identity": {
+   "one_liner": "Go 编写的多租户文件保险库微服务，基于分块信封加密与多云预签名 URL 抽象存储。",
+   "review": "Arkhos 是一个用 Go 实现的后端微服务，将 AWS S3、GCS、Azure Blob 和本地磁盘统一为多租户文件存储层。每个租户映射到独立 bucket，上传采用 O(1) 内存、4 MB 分块的 AES-256-GCM 信封加密（每文件 DEK 由客户端 KEK 包装），支持 HTTP Range 随机解密下载。运行依赖 PostgreSQL 16，通过 arkhosctl 管理租户与密钥，Apache 2.0 许可。",
+   "highlights": [
+    "提供 STREAM_ENVELOPE 与 PRESIGNED_CLOUD 两种上传/交付模式，后者统一 S3/GCS/Azure 的预签名 URL 并规范了提供商差异",
+    "支持可插拔 KMSProvider，内置基于 HKDF-SHA256 + AES-256-GCM 的内部主密钥，可接入 AWS/GCP/Azure 托管 KMS",
+    "包含双认证（API Key + JWKS JWT）、最长前缀路径策略、WORM 法律保留（423 Locked）、Crypto-Shredding 删除及哈希链审计日志校验"
+   ],
+   "use_cases": [
+    "需要按租户隔离文件存储并在多云对象存储之间保持统一接口的应用后端",
+    "要求文件级信封加密、版本化及可即时加密擦除删除的数据合规场景",
+    "基于 PostgreSQL + MinIO/fake-gcs-server/Azurite 的本地化开发与自托管部署环境"
+   ]
+  },
+  "sha": "2bfcf9484943",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3649,5 +3649,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cc0bd264b8fe": {
+  "identity": {
+   "one_liner": "自托管的健康与屏幕时间数据栈：手机数据经签名 webhook 写入 Postgres 并由 Grafana 展示",
+   "review": "该项目是 Life Dashboard 手机应用的后端栈：Android（Health Connect、分应用屏幕时间）与 iPhone（Apple Health）应用将带 HMAC 签名的 JSON 推送到接收器，写入 Postgres 的单张 records 表，Grafana 通过只读用户访问 SQL 视图呈现六个面板。可选提供 MCP 服务器（README 中 MCP 工具数在 6 行写为 9、67 行写为 8，两处不一致）与只读 JSON API。支持 Docker Compose（含 Podman）或 Helm/CloudNativePG 部署，镜像覆盖 amd64 与 arm64。",
+   "highlights": [
+    "接收器校验每条 HMAC 签名，幂等写入：重复载荷只应用一次，迟到数据不覆盖新数据，手机端删除会同步删除",
+    "Android 应用的 34 种与 iPhone 应用的 28 种记录类型存入同一 records 表，dash 视图按时区转换为天、夜、小时与应用维度",
+    "提供六个 Grafana 面板、可选 MCP 服务器（仅只读工具）与只读 JSON API，均需设置令牌后启用"
+   ],
+   "use_cases": [
+    "将多台 Android/iPhone 的健康与屏幕时间数据集中存入自有的 Postgres，用 Grafana 查看",
+    "配合本地模型通过 MCP 只读工具查询个人历史数据",
+    "在家庭实验室（homelab）或 Kubernetes 上替代/配合 Home Assistant 存储传感器历史"
+   ]
+  },
+  "sha": "cc0bd264b8fe",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

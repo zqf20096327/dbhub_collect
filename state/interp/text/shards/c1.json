@@ -3412,5 +3412,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2476a39a3f61": {
+  "identity": {
+   "one_liner": "LAMP 一键安装脚本，基于包管理器部署 Apache + MariaDB + PHP",
+   "review": "这是一组 Bash 脚本，用于在 Enterprise Linux 8-10、Debian 12/13 与 Ubuntu 22.04-26.04 上通过 dnf 或 apt-get 安装 Apache 2.4、MariaDB 10.11/11.4/11.8 及 PHP 7.4-8.6，安装前通过输入数字选择组件。最低要求 512 MiB 内存与 5 GiB 磁盘、root 权限和网络连接。附带 lamp 命令管理服务、虚拟主机和数据库。",
+   "highlights": [
+    "支持 x86_64 与 aarch64 架构，交互式选择安装组件",
+    "PHP 可选 7.4 至 8.6 多个版本，分别来自 Remi 与 deb.sury.org 软件源",
+    "内置 lamp 命令，用于批量启停服务、增删虚拟主机及管理 MariaDB 数据库与用户"
+   ],
+   "use_cases": [
+    "在小内存 VPS 上快速部署 Apache + MariaDB + PHP 环境",
+    "需要多个 PHP 版本可选的 Web 服务器搭建",
+    "需要统一命令管理 LAMP 服务、虚拟主机与数据库的运维场景"
+   ]
+  },
+  "sha": "2476a39a3f61",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5dcf7ab0b440": {
+  "identity": {
+   "one_liner": "面向 .NET 的分布式后台任务编排引擎，基于集群数据库+传输层+执行层三层架构",
+   "review": "JobMaster 是一个 .NET 分布式后台任务编排库，提供作业存储、横向扩展和重复调度能力。其架构分为三层：作为事实来源的 Master 数据库（支持 PostgreSQL、MySQL、SQL Server、RavenDB）、传输层 Agent（支持 NATS JetStream）、以及通过原子锁认领任务的 Worker。使用方通过 DI 容器注册并实现 IJobMasterHandler 接口，内置仪表盘和 REST API 可部署在独立进程。README 提供 NuGet 预发布包。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQL Server、RavenDB 作为存储后端，传输层支持 NATS JetStream",
+    "Worker 通过原子锁认领作业，支持零停机横向扩展；重复调度使用 NaturalCron 表达式",
+    "提供浏览器仪表盘和 REST API 实时监控集群、作业与 Worker，可与 Worker 分进程部署"
+   ],
+   "use_cases": [
+    "需要在多个 .NET 实例间分布式执行后台作业的应用",
+    "需要重复/定时任务调度且依赖 .NET DI 容器注入服务的项目",
+    "需要通过仪表盘或 REST API 实时监控作业与集群状态的部署"
+   ]
+  },
+  "sha": "5dcf7ab0b440",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a370e8dfb79": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的分叉，增加表分片、防篡改账本与 Web 控制台",
+   "review": "KingresDB 是从 PostgreSQL 派生的数据库，新增分片与查询下推、带独立验证器的防篡改账本、含 REST API 与 Web 控制台的集群控制面，以及近似聚合、时间分区、列式存储等分析扩展。新功能主要以扩展形式实现，基于 PostgreSQL 18 与 19 分支构建。当前版本 0.2.0，分布式事务原子可见性与多节点账本尚在设计中。自有代码采用 AGPL-3.0-only 许可。",
+   "highlights": [
+    "提供跨服务器表分片与查询下推，并包含表生命周期、弹性伸缩与高可用功能",
+    "实现防篡改账本及独立验证器，支持签名与锚定",
+    "每个节点包含控制面 REST API、Web 控制台及捆绑的 pgvector、pg_cron、pgaudit 扩展，发布 Debian/RPM 包与容器镜像"
+   ],
+   "use_cases": [
+    "需要将表分布到多台服务器并使用查询下推的场景",
+    "需要防篡改账本记录并配合独立验证器核验的场景",
+    "希望通过 Web 控制台与 REST API 管理数据库集群的场景"
+   ]
+  },
+  "sha": "1a370e8dfb79",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbd6c031adbe": {
+  "identity": {
+   "one_liner": "Auditstream 数据库审计引擎的 TypeScript SDK，通过 SQL 注释传播操作者标识。",
+   "review": "为开源数据库审计引擎 Auditstream 提供的 TypeScript 适配器与查询助手，包含 @auditstream/node、@auditstream/prisma、@auditstream/drizzle 三个包。应用代码不直接写审计行，而是通过 AsyncLocalStorage 传递当前 actor 并以 SQL 注释附加到查询，由数据库捕获触发器记录操作者（含 onBehalfOf 委托）。捕获迁移需用 Rust 引擎的 auditstream CLI 生成。要求 Node.js 22.12+、PostgreSQL 15-19，仅支持 ESM，MIT 许可。",
+   "highlights": [
+    "提供 audit.as() AsyncLocalStorage actor 作用域、ORM 无关的 pg / postgres.js / Neon HTTP 驱动包装器，以及 Express、Hono、Next.js 集成",
+    "@auditstream/prisma 提供 Prisma 7 SQL 注释插件及事务级 set_config 回退；@auditstream/drizzle 提供 .comment() 助手与驱动包装器再导出",
+    "包含 audit.log() 应用事件、audit.history() 记录查询、keyset 分页的 audit.query() 与导出记录解析器，并按 spec-v0.1.1 一致性固件在 CI 验证"
+   ],
+   "use_cases": [
+    "为 Prisma 7 或 Drizzle 1.x 应用在 PostgreSQL 捕获触发器层面记录每个 SQL 语句的操作者归属",
+    "在 Express、Hono 或 Next.js 请求处理中将当前用户或委托 AI agent（onBehalfOf）传播到数据库查询",
+    "通过 pool-safe 驱动包装器在 PgBouncer 等连接池环境下实现基于 SQL 注释的 actor 标记"
+   ]
+  },
+  "sha": "dbd6c031adbe",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

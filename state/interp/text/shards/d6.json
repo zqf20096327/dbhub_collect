@@ -3762,5 +3762,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6c03bc560853": {
+  "identity": {
+   "one_liner": "三层混合 AI Agent 编排工具，结合 MCP、本地 LLM 与 SQLite 检查点",
+   "review": "VieForge 是一个 Python 编写的三层混合 Agent 编排工具：云端 Agent 负责架构与审查（Tier 1），本地 stdlib + SQLite WAL 检查点 + Ollama 处理批量任务（Tier 2），隔离 GPU 子进程或带预算上限的付费 API 处理重推理（Tier 3）。面向使用 Claude Code、Cursor、Cline 等 IDE 的开发者。通过 `pip install vieforge && vieforge setup` 安装，核心仅用 Python 标准库（MIT 协议），内置许可审计与跨项目并发锁。",
+   "highlights": [
+    "基于 MCP 与 SKILL.md/AGENTS.md 标准，可向 Antigravity、Claude Code、Cursor、Windsurf、Cline、Copilot、Codex CLI 安装技能并生成 MCP 配置",
+    "提供 SQLite WAL 逐项检查点与断点续跑、SHA-256 去重、日志压缩（output_trimmer.py）及节省量回执/基准测试脚本",
+    "支持多项目并发安全：Ollama VRAM 引用计数租约、Tier 3 独占 GPU 锁、原子每日花费账本与预算上限（--dry-run、MAX_JOB_USD、DAILY_USD_CAP）"
+   ],
+   "use_cases": [
+    "批量文档分类、JSON 抽取与 CI/pytest 日志压缩等本地可完成的重复任务",
+    "多项目共享一台工作站的本地 LLM/GPU 调度与作业检查点恢复",
+    "需要在付费 API 前用 --dry-run 与每日/每任务预算上限控制成本的工作流"
+   ]
+  },
+  "sha": "6c03bc560853",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

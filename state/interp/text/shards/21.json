@@ -3584,5 +3584,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8136550d2fe8": {
+  "identity": {
+   "one_liner": "基于写时复制克隆的 SQL Server 数据库分支工具，秒级创建可写分支",
+   "review": "SqlBranch 是一个 .NET 命令行工具，用于从一次完整还原的备份镜像创建 SQL Server 数据库的可写分支。它通过 XFS reflink 写时复制使每个分支只复制元数据（约 0.4 秒、数百 KB），并在单个托管的 SQL Server Developer 容器上挂载为独立数据库。仅限开发与测试用途，需 Docker 和 .NET 10 SDK，不支持生产环境。",
+   "highlights": [
+    "分支为镜像文件的写时复制克隆，创建时间与数据库大小无关（实测 50 GB 库约 0.4 秒，分支初始占用约 300 KB）",
+    "支持从 .bak 备份、SQL 脚本或 BACPAC（预览）构建镜像，可在镜像封存前用 --post-script 执行脱敏脚本",
+    "提供 SqlBranch.Testing 包，每个测试可获得私有数据库分支并在销毁时自动删除；所有命令支持 --format json 和稳定退出码"
+   ],
+   "use_cases": [
+    "为每个开发者、每个 pull request 或每条集成测试提供全量数据的独立可写数据库",
+    "在真实规模数据上运行迁移验证（如 NOT NULL 列、唯一索引冲突、长事务锁）",
+    "为 AI 代理提供可销毁或可 reset 的沙箱分支，用于执行迁移和破坏性查询"
+   ]
+  },
+  "sha": "8136550d2fe8",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9d09479850d": {
+  "identity": {
+   "one_liner": "面向 iPad 与桌面的离线优先 Web 代码编辑器 PWA，集成 AI 助手",
+   "review": "Studio IDE 是一个运行于浏览器的开发环境（当前版本 1.4.0），可安装为 PWA 在 iPad Safari 全屏使用，也支持桌面 PC。编辑器基于 CodeMirror 6，包含文件浏览器、分屏视图、实时预览、Python WebAssembly 与 C/C++/Rust/Java 运行器，以及通过 Groq、Gemini、OpenRouter、Mistral 免费层接入的多文件 AI 助手，并支持 GitHub 同步，全程无中间服务器。项目附带 795 项自动化测试。",
+   "highlights": [
+    "基于 CodeMirror 6 提供多标签编辑、分屏视图、Python/C/C++/HTML/CSS/JS/SQL 等语言的语法高亮与离线 linting，包含 10 个 WCAG 2.1 AA 主题",
+    "内置 AI 助手，连接 Groq/Google Gemini/OpenRouter/Mistral 免费层，支持 @文件提及、项目上下文图、Diff 查看器与一键撤销 AI 修改，并实时追踪各平台配额",
+    "离线优先且无中间服务器：支持 GitHub 同步、Python WebAssembly 与 C/C++/Rust/Java 运行器、实时预览，适配 iPadOS Stage Manager 与触控操作（长按上下文菜单、符号栏）"
+   ],
+   "use_cases": [
+    "在 iPad 上通过 PWA 进行前端（HTML/CSS/JS/TS）与 Python 等 WebAssembly 支持语言的编程",
+    "在无服务器的离线环境中编辑本地项目或同步 GitHub 仓库代码",
+    "使用 Groq/Gemini 等免费 API 层在浏览器中调用 AI 助手进行多文件代码生成与修改"
+   ]
+  },
+  "sha": "c9d09479850d",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4ecbb92a9ba": {
+  "identity": {
+   "one_liner": "面向德国的自托管开源发票软件，支持XRechnung/ZUGFeRD电子发票",
+   "review": "OpenInvoice Germany 是一套自托管的开源发票系统（AGPL-3.0），采用 Next.js 与 PostgreSQL 构建，面向德国自由职业者与中小企业。它生成符合 EN 16931 的 XRechnung 和 ZUGFeRD/Factur-X 混合 PDF，并用官方 Schematron 规则验证；包含 GoBD 核心机制（哈希链审计、不可变定稿、只增归档）、§ 14 UStG 必填字段检查、多种税制方案、催款与订阅计费。提供 REST API、Webhooks 与可选的 MCP AI 助手。README 提示：GoBD 合规需用户自行编写流程文档，MCP 接云端 LLM 时的数据传输不属于自动 GDPR 合规。",
+   "highlights": [
+    "生成并验证 XRechnung（UBL）与 ZUGFeRD/Factur-X（PDF/A-3b 内嵌 CII），使用官方 Schematron 规则，CI 中经 KoSIT 验证器与 veraPDF 交叉校验",
+    "包含 GoBD 机制：草稿定稿后不可变、无间断编号、追加式审计哈希链、取消而非删除、定期哈希链校验与税务审计导出",
+    "提供版本化 REST API（OpenAPI 文档、API Key 多作用域）、HMAC 签名 Webhooks，以及可连接任意 MCP 兼容 AI 助手的语音/对话式开票入口"
+   ],
+   "use_cases": [
+    "需要接收或开具结构化电子发票（XRechnung/ZUGFeRD）的德国自由职业者与中小企业自托管部署",
+    "需要按 § 19 小企业税制、reverse charge、欧盟境内供应等德国税制方案开具发票的财务流程",
+    "需要周期性订阅计费、分期/预付款/尾款发票及自动催款流程的团队"
+   ]
+  },
+  "sha": "b4ecbb92a9ba",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

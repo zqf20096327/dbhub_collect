@@ -3918,5 +3918,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cd26a76f893d": {
+  "identity": {
+   "one_liner": "基于 LadybugDB 图数据库的 Rust 版 agent 长期记忆系统，ONNX 推理。",
+   "review": "这是 ladybug-memory 的 Rust 移植版，为 pi 等 agent 提供长期记忆：通过 GLiNER2.5（ONNX Runtime）抽取实体并写入 LadybugDB 图，包含五步管线（抽取、比对、消解、决策、写入）。面向 Rust/CLI 用户与 pi agent 开发者。限制：模型约 780 MB 首次运行需下载，同一数据库文件不可混用两种摄入模式。",
+   "highlights": [
+    "纯 ONNX 推理（ORT + tokenizers），无 Python/torch 依赖，ORT 动态库自动从 PyPI 下载并按绝对路径加载",
+    "五步记忆管线，仅存储蒸馏事实，provenance 只保存 message_refs 不保存消息文本",
+    "支持 SQLite-first 摄入（intake 日志 → GLiNER → staging 表 → 图同步）及 embedded 扩展失效回退"
+   ],
+   "use_cases": [
+    "为 pi agent 通过 pi-plugin 或 CLI 记录、检索、遗忘跨会话长期记忆",
+    "按 project/session/global 三种作用域管理项目级与跨项目记忆",
+    "通过 lbm demo 可视化观察实体图的构建与检索过程"
+   ]
+  },
+  "sha": "cd26a76f893d",
+  "source": "readme",
+  "generated_at": "2026-11-30",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
