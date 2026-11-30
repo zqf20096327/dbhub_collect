@@ -3719,15 +3719,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T02:09:38Z",
+  "collected_at": "2026-11-30T02:32:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-11-29",
   "stars": 0,
   "tree": {
-   "sha": "d6319db1a4315b333f647014b3117818b5925f04",
-   "etag": "W/\"0bb873ccd4a54df01e9623fcddf39921d051ebb7e3ed2bbf95549d4d42746233\"",
+   "sha": "8ec1626be443609aeb0fe1415492d84141fa4efd",
+   "etag": "W/\"0fb089d738e43a95fe423b75bf237cddf16d9c1e4f786e9497d7c9dd2617c618\"",
    "truncated": false,
-   "path_count": 1820,
+   "path_count": 1850,
    "matched": [
     "Cargo.toml",
     "crates/base/Cargo.toml",
@@ -3896,24 +3896,29 @@
    {
     "path": "crates/domain/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "6c021c6bd4a6cdc63a69da5975f44c1c27e20834",
+    "blob_sha": "ff37c1d4689096e0d9edb845c8ece6372db80b3d",
     "ecosystem": "cargo",
-    "bytes": 1500,
+    "bytes": 2223,
     "names": [
      "tidb-base",
+     "tidb-log",
+     "tidb-parser",
      "tidb-kv",
      "tidb-model",
      "tidb-infoschema",
      "tidb-sessionctx",
+     "tidb-systable",
      "tokio",
      "tidb-metrics",
-     "futures"
+     "futures",
+     "etcd-client",
+     "serde",
+     "serde_json",
+     "parking_lot",
+     "uuid"
     ],
     "dev": [
-     "tokio",
-     "parking_lot",
-     "tidb-parser",
-     "tidb-log"
+     "tokio"
     ]
    },
    {
@@ -4272,14 +4277,28 @@
    {
     "path": "crates/privilege/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "6cba6ddbdbd9b823bd359e1507912de5ac1babd0",
+    "blob_sha": "640170aad85b07d6c255dfd1b59a0a53665504bd",
     "ecosystem": "cargo",
-    "bytes": 475,
+    "bytes": 772,
     "names": [
      "arc-swap",
+     "base64",
+     "parking_lot",
+     "ring",
+     "serde",
+     "serde_json",
+     "sha1",
+     "sha2",
+     "subtle",
      "tidb-base",
      "tidb-parser",
-     "tidb-types"
+     "tidb-types",
+     "tokio",
+     "tokio-util",
+     "x509-parser"
+    ],
+    "dev": [
+     "getrandom"
     ]
    },
    {
@@ -4328,42 +4347,59 @@
    {
     "path": "crates/server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "47ae9e5915295f25849ccec634425f02d689ac4f",
+    "blob_sha": "c748429efb970fb4e01a4c4b654cdcd4ca65519e",
     "ecosystem": "cargo",
-    "bytes": 1666,
+    "bytes": 2781,
     "names": [
      "tidb-base",
      "tidb-parser",
      "tidb-chunk",
      "tidb-types",
+     "tidb-execdetails",
+     "tidb-kv",
      "tidb-expression",
      "tidb-executor",
+     "tidb-infoschema",
+     "tidb-planner",
      "tidb-session",
      "tidb-sessionctx",
+     "tidb-sessiontxn",
+     "tidb-log",
+     "tidb-privilege",
      "tidb-runtime",
      "tidb-memory",
      "tidb-metrics",
      "arc-swap",
-     "parking_lot"
+     "async-trait",
+     "bytes",
+     "getrandom",
+     "nix",
+     "parking_lot",
+     "rcgen",
+     "rustls",
+     "time",
+     "tokio",
+     "tokio-rustls",
+     "tokio-util",
+     "x509-parser"
     ],
     "dev": [
+     "base64",
+     "ring",
      "serde_json",
+     "sha1",
      "flate2",
      "futures",
-     "tidb-infoschema",
-     "tidb-kv",
-     "tidb-log",
      "tidb-model",
-     "tidb-sessiontxn",
      "tokio"
     ]
    },
    {
     "path": "crates/session/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "b55540dab95a5b825b98dd6a2764015b05973730",
+    "blob_sha": "1a1ee4bfc14108172f1591c722bedf8c5123dd5c",
     "ecosystem": "cargo",
-    "bytes": 2472,
+    "bytes": 2507,
     "names": [
      "tidb-base",
      "tidb-metrics",
@@ -4373,11 +4409,14 @@
      "tidb-sessionctx",
      "tidb-privilege",
      "tidb-types",
+     "tidb-domain",
+     "tidb-expression",
      "tidb-planner",
      "tidb-executor",
      "tidb-sessiontxn",
      "tidb-kv",
      "tidb-store",
+     "tidb-model",
      "tidb-infoschema",
      "tidb-chunk",
      "tidb-memory",
@@ -4388,10 +4427,8 @@
      "tokio"
     ],
     "dev": [
-     "tidb-model",
      "tidb-tablecodec",
      "tidb-codec",
-     "tidb-expression",
      "tidb-statistics",
      "tidb-executor",
      "tokio",
@@ -4405,11 +4442,12 @@
    {
     "path": "crates/sessionctx/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "41bea777100ba8ad70c556cc1244b46d753936f7",
+    "blob_sha": "0c832a666a1912fbc8ac99e17248e138a9a43bd4",
     "ecosystem": "cargo",
-    "bytes": 1825,
+    "bytes": 1936,
     "names": [
      "tidb-base",
+     "tidb-metrics",
      "tidb-log",
      "tidb-types",
      "tidb-model",
@@ -4632,9 +4670,9 @@
    {
     "path": "crates/poc/domain/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "882184f98d901f098d1442a4ff099c11830ef115",
+    "blob_sha": "288dfcf3ee3fdb42ce5130eef5eaa7943ed1ee4b",
     "ecosystem": "cargo",
-    "bytes": 2109,
+    "bytes": 2130,
     "names": [
      "etcd-client",
      "futures",
@@ -4712,9 +4750,9 @@
    {
     "path": "crates/poc/server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "b5a553e1f5b4eccb03dd093dc7e00bfc4d8e63c0",
+    "blob_sha": "15508a153bce0a7e3b87af9894457108e44c798f",
     "ecosystem": "cargo",
-    "bytes": 2062,
+    "bytes": 2571,
     "names": [
      "bytes",
      "clap",
@@ -4729,6 +4767,8 @@
      "tidb-server",
      "tidb-session",
      "tidb-sessionctx",
+     "tidb-domain",
+     "tidb-kv",
      "tidb-distsql",
      "poc-domain",
      "poc-kv",
@@ -4743,19 +4783,31 @@
      "tidb-runtime",
      "tikv-jemallocator",
      "tokio",
+     "tokio-util",
      "log_wrappers"
+    ],
+    "dev": [
+     "async-trait",
+     "rustls",
+     "sha1",
+     "tidb-infoschema",
+     "tidb-privilege",
+     "tokio",
+     "tokio-rustls"
     ]
    },
    {
     "path": "crates/poc/session/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "5e821dfe5103079078f5e2ae2e46a535be608f33",
+    "blob_sha": "889e511049726714734caf3000fb53ecb021a7e2",
     "ecosystem": "cargo",
-    "bytes": 2489,
+    "bytes": 2558,
     "names": [
      "arc-swap",
+     "async-trait",
      "parking_lot",
      "futures",
+     "tidb-chunk",
      "tidb-distsql",
      "poc-domain",
      "poc-executor",
@@ -5136,7 +5188,10 @@
     "crates/parser/src/driver.rs",
     "crates/parser/tests/driver.rs",
     "crates/planner/tests/govec_optdriver.rs",
+    "crates/server/src/driver.rs",
+    "crates/server/src/driver_tidb.rs",
     "crates/executor/src/adapter/tests.rs",
+    "crates/poc/session/src/server_driver.rs",
     "crates/store/src/driver/backoff.rs",
     "crates/store/src/driver/error.rs",
     "crates/store/src/driver/mod.rs",
@@ -9551,19 +9606,19 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T06:03:36Z",
+  "caps_v": 2,
+  "collected_at": "2026-11-30T02:08:58Z",
   "default_branch": "main",
-  "pushed_at": "2025-12-05",
+  "pushed_at": "2026-11-29",
   "stars": 56,
   "tree": {
-   "sha": "cddf1a6da16ffe9c14d7650b525a369fec60e41a",
-   "etag": "W/\"b77dd55a04612d33de209a80542aab5343b9d4cbdcc0abb818a0b014f5f567b8\"",
+   "sha": "59a42cdd2fd0f4487e033e2e35ffb579090512c1",
+   "etag": "W/\"4eb8ceb5304340a9b9fc010073656811c7df1b29c48db608d90bc29dc8be46f7\"",
    "truncated": false,
-   "path_count": 63,
+   "path_count": 61,
    "matched": [
     "Cargo.toml",
     "build/docker/pgdd-debian-postgis/Dockerfile",
-    "build/docker/pgdd-ubuntu-jammy/Dockerfile",
     "build/docker/pgdd-ubuntu-noble/Dockerfile",
     ".github/workflows/deploy-mdbook.yml"
    ]
@@ -9572,9 +9627,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "77c82055d2b79440801d602ffa6a746369a023f5",
+    "blob_sha": "53d2093f4dae99afb49fd131cc5a2911631ede31",
     "ecosystem": "cargo",
-    "bytes": 569,
+    "bytes": 571,
     "names": [
      "pgrx"
     ],
@@ -9585,25 +9640,16 @@
    {
     "path": "build/docker/pgdd-debian-postgis/Dockerfile",
     "kind": "image",
-    "blob_sha": "b01dda8343fa265280b8d107adce086616ba2405",
-    "bytes": 1587,
+    "blob_sha": "b48437a4826cd97fa81fe580412c17d0325f9051",
+    "bytes": 1552,
     "images": [
-     "postgis/postgis:17-3.5"
-    ]
-   },
-   {
-    "path": "build/docker/pgdd-ubuntu-jammy/Dockerfile",
-    "kind": "image",
-    "blob_sha": "6c9f9e15713a3eeaadcf74e11b24b0561a728246",
-    "bytes": 1477,
-    "images": [
-     "ubuntu:jammy"
+     "postgis/postgis:19-3.7"
     ]
    },
    {
     "path": "build/docker/pgdd-ubuntu-noble/Dockerfile",
     "kind": "image",
-    "blob_sha": "5649b9bb833c7aca61056c148e473c6b5e971209",
+    "blob_sha": "30d028708bc524ee0b802d3544761382b4df8d39",
     "bytes": 1722,
     "images": [
      "ubuntu:noble"
@@ -9612,7 +9658,7 @@
    {
     "path": ".github/workflows/deploy-mdbook.yml",
     "kind": "ci",
-    "blob_sha": "d4776cdffa6186ef8aabd2ecf12c284d0c3d4713",
+    "blob_sha": "04532d50e9ce541190bfdb1d666deac4a7dac995",
     "bytes": 1156
    }
   ],
@@ -10798,13 +10844,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:36:01Z",
+  "collected_at": "2026-11-30T02:08:38Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-11-29",
   "stars": 58,
   "tree": {
    "sha": "27caabcf4b8f7f619777ac037fbb29960522f2a2",
-   "etag": "W/\"d109f339737c406358e96396e5f112a9d45a3416529b14089b2a55e4b7aae5c9\"",
+   "etag": "W/\"c5b4b9092a2370f17f8e451458c19e654e3743989e5c95b467241d5f02588b01\"",
    "truncated": false,
    "path_count": 3597,
    "matched": [
@@ -17682,15 +17728,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T11:06:09Z",
+  "collected_at": "2026-11-30T02:30:31Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-25",
+  "pushed_at": "2026-11-29",
   "stars": 4,
   "tree": {
-   "sha": "9e5445f4b3f4d57775fb8d4af0cf2c2937911e9d",
-   "etag": "W/\"e34e1a6c041dd4f0ab765dbc424b7fa83b2a9ca148be882c146fa07edeee7ac8\"",
+   "sha": "362b418c55480dc122a500111d03551cfc33e55a",
+   "etag": "W/\"966f62d3fd93dcdc6cd34b33a2bafc531bcc5d2e99178f06fe9d7edeee20127e\"",
    "truncated": false,
-   "path_count": 172,
+   "path_count": 177,
    "matched": [
     "build.gradle",
     "app/build.gradle"

@@ -9213,24 +9213,27 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:41:19Z",
+  "collected_at": "2026-11-30T02:12:32Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-11-29",
   "stars": 38,
   "tree": {
-   "sha": "2748cec8a8c6882e50d598025ad00219c83c6186",
-   "etag": "W/\"8fccab7a0ce34fb439a3297dfaf1f7fc8639154370fe873a6608a9cdccb16bc2\"",
+   "sha": "3bed49e0696f8e1c2e03658151910a08cd0733ac",
+   "etag": "W/\"ca8abc7087a611c67653089a904da9365d29a6a3e4abb8c9390ae4dcc0ff0391\"",
    "truncated": false,
-   "path_count": 1375,
+   "path_count": 1537,
    "matched": [
     "package.json",
     "docs/package.json",
     "benchmarks/processing-capacity/package.json",
     "benchmarks/query-performance/package.json",
     "benchmarks/runtime-performance/package.json",
+    "benchmarks/schema-migration/package.json",
     "benchmarks/type-complexity/package.json",
     "examples/guides-slices/package.json",
     "examples/guides/package.json",
+    "examples/tutorial/package.json",
+    "packages-internal/benchmark-results/package.json",
     "packages-internal/helpers/package.json",
     "packages-internal/rpc/package.json",
     "packages-internal/sync-async/package.json",
@@ -9274,15 +9277,13 @@
     "examples/postgresql/notify-redis-cluster-node-redis/package.json",
     "examples/postgresql/notify-redis-ioredis/package.json",
     "examples/postgresql/notify-redis-redis/package.json",
-    "examples/postgresql/onboarding/package.json",
     "examples/postgresql/state-bun-sql/package.json",
     "examples/postgresql/state-drizzle/package.json",
     "examples/postgresql/state-knex/package.json",
     "examples/postgresql/state-kysely/package.json",
     "examples/postgresql/state-mikro-orm/package.json",
     "examples/postgresql/state-pg/package.json",
-    "examples/postgresql/state-postgres-js/package.json",
-    "examples/postgresql/state-prisma/package.json",
+    ".github/workflows/check-workflows.yaml",
     ".github/workflows/deploy-docs.yml",
     ".github/workflows/main.yaml",
     ".github/workflows/publish.yaml"
@@ -9292,9 +9293,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "4a12d525e1ab13007061db64d468869ebd0a18e9",
+    "blob_sha": "644d16b524bbf6f5ba1401cc566e566e2d6aa98c",
     "ecosystem": "npm",
-    "bytes": 2101,
+    "bytes": 2098,
     "dev": [
      "@changesets/cli",
      "@changesets/config",
@@ -9303,8 +9304,8 @@
      "lint-staged",
      "oxfmt",
      "oxlint",
-     "oxlint-tsgolint",
      "tsdown",
+     "tsrs",
      "typescript",
      "vitest"
     ]
@@ -9312,26 +9313,44 @@
    {
     "path": "docs/package.json",
     "kind": "dep",
-    "blob_sha": "09568c569b3c2b68f598bd2088d9937488b8d7bd",
+    "blob_sha": "55eb3f60e01da89d66c79925241ef13e46a6bc16",
     "ecosystem": "npm",
-    "bytes": 1832,
+    "bytes": 2650,
     "dev": [
+     "@codemirror/autocomplete",
+     "@codemirror/commands",
+     "@codemirror/lang-javascript",
+     "@codemirror/language",
+     "@codemirror/lint",
+     "@codemirror/state",
+     "@codemirror/view",
+     "@electric-sql/pglite",
+     "@kobalte/core",
+     "@lezer/highlight",
      "@mdx-js/mdx",
      "@mdx-js/rollup",
      "@queuert/dashboard",
+     "@queuert/postgres",
+     "@queuert/sqlite",
      "@queuert/tsconfig",
      "@queuert/ui",
      "@solidjs/meta",
      "@solidjs/router",
-     "@solidjs/start",
+     "@solidjs/vite-plugin",
+     "@solidjs/web",
      "@tailwindcss/vite",
      "@types/estree-jsx",
      "@types/hast",
      "@types/mdast",
      "@types/node",
+     "@types/sql.js",
+     "benchmark-results",
      "estree-util-value-to-estree",
      "estree-util-visit",
      "example-observability-dashboard",
+     "example-postgresql-state-pglite",
+     "example-sqlite-state-sql-js",
+     "filesystem-routing",
      "github-slugger",
      "hast-util-from-html",
      "hast-util-to-string",
@@ -9351,6 +9370,7 @@
      "remark-rehype",
      "shiki",
      "solid-js",
+     "sql.js",
      "tailwindcss",
      "typedoc",
      "typedoc-plugin-markdown",
@@ -9359,16 +9379,15 @@
      "unist-util-visit",
      "vfile",
      "vite",
-     "vite-plugin-solid",
      "yaml"
     ]
    },
    {
     "path": "benchmarks/processing-capacity/package.json",
     "kind": "dep",
-    "blob_sha": "887039a4ebdf205cbeb9c5671fa3ae7f8648d0a3",
+    "blob_sha": "ffa6a56b4179ea271ad2812243c63a50a986fce0",
     "ecosystem": "npm",
-    "bytes": 2958,
+    "bytes": 2999,
     "names": [
      "@nats-io/transport-node",
      "@queuert/mysql",
@@ -9376,6 +9395,7 @@
      "@queuert/postgres",
      "@queuert/redis",
      "@queuert/sqlite",
+     "benchmark-results",
      "better-sqlite3",
      "example-mysql-state-mysql2",
      "example-postgresql-notify-pg",
@@ -9409,14 +9429,15 @@
    {
     "path": "benchmarks/query-performance/package.json",
     "kind": "dep",
-    "blob_sha": "fb6527b7c0a88c45bd354d53e936e33098d45c18",
+    "blob_sha": "5dd58db6ad7cefb324508a1548ba58e77a5232f1",
     "ecosystem": "npm",
-    "bytes": 1295,
+    "bytes": 1336,
     "names": [
      "@queuert/mysql",
      "@queuert/postgres",
      "@queuert/redis",
      "@queuert/sqlite",
+     "benchmark-results",
      "better-sqlite3",
      "example-mysql-state-mysql2",
      "example-postgresql-state-pg",
@@ -9438,9 +9459,9 @@
    {
     "path": "benchmarks/runtime-performance/package.json",
     "kind": "dep",
-    "blob_sha": "c869e98d129b8d199e6155f4dba3b70b00e31e28",
+    "blob_sha": "d213ec2c5f1e37c8b663e59fdc7cc8daca383596",
     "ecosystem": "npm",
-    "bytes": 2716,
+    "bytes": 2758,
     "names": [
      "@nats-io/transport-node",
      "@opentelemetry/api",
@@ -9454,6 +9475,7 @@
      "@queuert/sqlite",
      "@sinclair/typebox",
      "arktype",
+     "benchmark-results",
      "better-sqlite3",
      "example-mysql-state-mysql2",
      "example-postgresql-notify-postgres-js",
@@ -9488,12 +9510,48 @@
     ]
    },
    {
+    "path": "benchmarks/schema-migration/package.json",
+    "kind": "dep",
+    "blob_sha": "5bf3009a422f69d503f30f04eb62e685ca7ae167",
+    "ecosystem": "npm",
+    "bytes": 1848,
+    "names": [
+     "@queuert/mysql",
+     "@queuert/mysql-schema-v1",
+     "@queuert/postgres",
+     "@queuert/postgres-schema-v1",
+     "@queuert/redis",
+     "@queuert/redis-schema-v1",
+     "@queuert/sqlite",
+     "@queuert/sqlite-schema-v1",
+     "benchmark-results",
+     "better-sqlite3",
+     "example-mysql-state-mysql2",
+     "example-postgresql-state-pg",
+     "example-redis-state-ioredis",
+     "example-sqlite-state-better-sqlite3",
+     "ioredis",
+     "mysql2",
+     "pg",
+     "queuert-schema-v1"
+    ],
+    "dev": [
+     "@queuert/tsconfig",
+     "@testcontainers/postgresql",
+     "@testcontainers/redis",
+     "@types/better-sqlite3",
+     "@types/pg",
+     "testcontainers"
+    ]
+   },
+   {
     "path": "benchmarks/type-complexity/package.json",
     "kind": "dep",
-    "blob_sha": "80dbe5fd4121c9b8dc4180730986079461030774",
+    "blob_sha": "fac0f8a648e32760b69514818388349fc211b061",
     "ecosystem": "npm",
-    "bytes": 561,
+    "bytes": 599,
     "names": [
+     "benchmark-results",
      "queuert"
     ],
     "dev": [
@@ -9506,9 +9564,9 @@
    {
     "path": "examples/guides-slices/package.json",
     "kind": "dep",
-    "blob_sha": "b21466ba0db88be094d3b5ac4f64088037ff0b92",
+    "blob_sha": "39d9d790f6ca59ec36dc7781183709e87bfdd343",
     "ecosystem": "npm",
-    "bytes": 306,
+    "bytes": 307,
     "names": [
      "queuert"
     ],
@@ -9519,10 +9577,13 @@
    {
     "path": "examples/guides/package.json",
     "kind": "dep",
-    "blob_sha": "515d4f40441393bd288a3908a8655256ef1e541a",
+    "blob_sha": "19d84cd1d6155349719a58b3c842e6ceb428db72",
     "ecosystem": "npm",
-    "bytes": 339,
+    "bytes": 460,
     "names": [
+     "@opentelemetry/api",
+     "@opentelemetry/resources",
+     "@opentelemetry/sdk-metrics",
      "queuert"
     ],
     "dev": [
@@ -9530,11 +9591,41 @@
     ]
    },
    {
+    "path": "examples/tutorial/package.json",
+    "kind": "dep",
+    "blob_sha": "8a5a3d0278bdb76eff3680027e1dd3f1718abe99",
+    "ecosystem": "npm",
+    "bytes": 653,
+    "names": [
+     "@electric-sql/pglite",
+     "@queuert/postgres",
+     "@queuert/sqlite",
+     "example-postgresql-state-pglite",
+     "example-sqlite-state-sql-js",
+     "queuert",
+     "sql.js"
+    ],
+    "dev": [
+     "@queuert/tsconfig",
+     "@types/sql.js"
+    ]
+   },
+   {
+    "path": "packages-internal/benchmark-results/package.json",
+    "kind": "dep",
+    "blob_sha": "22c44835d893beb43fd9ae08ee31152d5b003244",
+    "ecosystem": "npm",
+    "bytes": 549,
+    "dev": [
+     "@queuert/tsconfig"
+    ]
+   },
+   {
     "path": "packages-internal/helpers/package.json",
     "kind": "dep",
-    "blob_sha": "edbff76bcd8bc297b5ee8b9b96735a7e62fd02f4",
+    "blob_sha": "1b8030ee1e8b301cba9984386e16cbd3e518ba78",
     "ecosystem": "npm",
-    "bytes": 690,
+    "bytes": 691,
     "dev": [
      "@queuert/sync-async",
      "@queuert/tsconfig"
@@ -9543,9 +9634,9 @@
    {
     "path": "packages-internal/rpc/package.json",
     "kind": "dep",
-    "blob_sha": "275168891810d86b98f6292edd96ead235ed2783",
+    "blob_sha": "9399abc28b24a0c177a78a0750c3615536b84314",
     "ecosystem": "npm",
-    "bytes": 773,
+    "bytes": 774,
     "names": [
      "@standard-schema/spec",
      "seroval"
@@ -9558,7 +9649,7 @@
    {
     "path": "packages-internal/sync-async/package.json",
     "kind": "dep",
-    "blob_sha": "ea804d829b68331d01e3e84663bd625b52ccd8d0",
+    "blob_sha": "eebd6481e5ec7346b350befd9048d92868bedec9",
     "ecosystem": "npm",
     "bytes": 725,
     "names": [
@@ -9571,9 +9662,9 @@
    {
     "path": "packages-internal/testcontainers/package.json",
     "kind": "dep",
-    "blob_sha": "49c14f2e7a506afab21dca213383359a33ea67d8",
+    "blob_sha": "4c12c6f09ed8ddccf60f3e99979ab93bc1a7a429",
     "ecosystem": "npm",
-    "bytes": 781,
+    "bytes": 782,
     "names": [
      "@testcontainers/nats",
      "@testcontainers/postgresql",
@@ -9601,9 +9692,9 @@
    {
     "path": "packages-internal/typed-sql/package.json",
     "kind": "dep",
-    "blob_sha": "997277dae2d74ea5c1a35d4406a66f7893b9d44b",
+    "blob_sha": "16f4997c18c98daade64e9552f1d0e86ea1d7bc3",
     "ecosystem": "npm",
-    "bytes": 822,
+    "bytes": 823,
     "dev": [
      "@queuert/helpers",
      "@queuert/sync-async",
@@ -9613,14 +9704,18 @@
    {
     "path": "packages-internal/ui/package.json",
     "kind": "dep",
-    "blob_sha": "86658780b5c7584dfa70f366dbd7f6eb7782d2aa",
+    "blob_sha": "86ceb33248f2125a1be60805ee8eee97e02fb490",
     "ecosystem": "npm",
-    "bytes": 876,
+    "bytes": 1021,
     "names": [
+     "@kobalte/core",
+     "@solidjs/web",
      "solid-js"
     ],
     "dev": [
+     "@kobalte/core",
      "@queuert/tsconfig",
+     "@solidjs/web",
      "queuert",
      "solid-js"
     ]
@@ -9628,9 +9723,9 @@
    {
     "path": "packages/core/package.json",
     "kind": "dep",
-    "blob_sha": "e97c13d31440f881f1c3114e588f8f4d7e1ad3fc",
+    "blob_sha": "c83873e9056ecffb1d24c21bb4921356a87c8140",
     "ecosystem": "npm",
-    "bytes": 1605,
+    "bytes": 1606,
     "dev": [
      "@queuert/helpers",
      "@queuert/sync-async",
@@ -9640,32 +9735,37 @@
    {
     "path": "packages/dashboard/package.json",
     "kind": "dep",
-    "blob_sha": "8a6bf9fb8345d6d6081e9f4479e96d37325fbf8e",
+    "blob_sha": "59d237556f5c9dafbaf9e4395c1e6ce6f6c8844b",
     "ecosystem": "npm",
-    "bytes": 1654,
+    "bytes": 1849,
     "names": [
      "queuert"
     ],
     "dev": [
+     "@kobalte/core",
      "@queuert/rpc",
+     "@queuert/sync-async",
      "@queuert/tsconfig",
      "@queuert/ui",
      "@solidjs/router",
+     "@solidjs/vite-plugin",
+     "@solidjs/web",
      "@tailwindcss/vite",
+     "@tanstack/solid-query",
+     "@tanstack/virtual-core",
      "queuert",
      "solid-js",
      "tailwindcss",
      "valibot",
-     "vite",
-     "vite-plugin-solid"
+     "vite"
     ]
    },
    {
     "path": "packages/ipc/package.json",
     "kind": "dep",
-    "blob_sha": "2c60c979bfcf05b1c8ba2a4c817a678ad0f36a9d",
+    "blob_sha": "402bab4df201fdc2b18e4c4ced8bdad9118609d8",
     "ecosystem": "npm",
-    "bytes": 1226,
+    "bytes": 1227,
     "names": [
      "queuert"
     ],
@@ -9678,9 +9778,9 @@
    {
     "path": "packages/mysql/package.json",
     "kind": "dep",
-    "blob_sha": "72dd85f388bec65b5c3c7f14eabf74aea8901003",
+    "blob_sha": "966886be99a22b5d5d6d8a2778ac02cf3a61e3b9",
     "ecosystem": "npm",
-    "bytes": 1714,
+    "bytes": 1715,
     "names": [
      "queuert"
     ],
@@ -9697,9 +9797,9 @@
    {
     "path": "packages/nats/package.json",
     "kind": "dep",
-    "blob_sha": "b3da258545f96c389bb861ded7883bd5514b49a4",
+    "blob_sha": "3f91b0b10dcd26e80926c5efe19aae4b4c49a271",
     "ecosystem": "npm",
-    "bytes": 1383,
+    "bytes": 1384,
     "names": [
      "@nats-io/nats-core",
      "queuert"
@@ -9716,9 +9816,9 @@
    {
     "path": "packages/otel/package.json",
     "kind": "dep",
-    "blob_sha": "fd080c7ff18ccc8e36cd9dc3e43389e8bfe63a9e",
+    "blob_sha": "b9b677ce5c0df85b4c4fda7e3bc54cd4137bd5bb",
     "ecosystem": "npm",
-    "bytes": 1466,
+    "bytes": 1467,
     "names": [
      "@opentelemetry/api",
      "queuert"
@@ -9735,9 +9835,9 @@
    {
     "path": "packages/postgres/package.json",
     "kind": "dep",
-    "blob_sha": "e0b881ee9f84293bd8a489edecaddddf1b9f99df",
+    "blob_sha": "486753a4a2cad287ddcc3d8befe35c24fb346004",
     "ecosystem": "npm",
-    "bytes": 1737,
+    "bytes": 1738,
     "names": [
      "queuert"
     ],
@@ -9755,9 +9855,9 @@
    {
     "path": "packages/redis/package.json",
     "kind": "dep",
-    "blob_sha": "41292da8f937afa886ef028142cc5eae31417073",
+    "blob_sha": "44659815daaa212b85841ad29112326f6c0047ca",
     "ecosystem": "npm",
-    "bytes": 1640,
+    "bytes": 1641,
     "names": [
      "queuert"
     ],
@@ -9775,9 +9875,9 @@
    {
     "path": "packages/sqlite/package.json",
     "kind": "dep",
-    "blob_sha": "8dc8112bd1675dabccb5186e8dbc6b5117a8c43d",
+    "blob_sha": "bcb2cd60c6076178eda5938f4b7e9980da09c25c",
     "ecosystem": "npm",
-    "bytes": 1595,
+    "bytes": 1596,
     "names": [
      "queuert"
     ],
@@ -9794,9 +9894,9 @@
    {
     "path": "examples/custom/notify-memory/package.json",
     "kind": "dep",
-    "blob_sha": "70a6a02a6115bab0657721b050073fd5a1ca82ef",
+    "blob_sha": "bca9636e0275b11b15c8ae91765dd730728def37",
     "ecosystem": "npm",
-    "bytes": 625,
+    "bytes": 626,
     "dev": [
      "@queuert/tsconfig",
      "example-custom-state-memory",
@@ -9806,9 +9906,9 @@
    {
     "path": "examples/custom/state-memory/package.json",
     "kind": "dep",
-    "blob_sha": "7fe61acf1b37b666996df4adbdb6c1721b4be5af",
+    "blob_sha": "f1d33c1c76f172fb2a7acd3a70a256fc166f2119",
     "ecosystem": "npm",
-    "bytes": 640,
+    "bytes": 641,
     "dev": [
      "@queuert/tsconfig",
      "queuert"
@@ -9817,9 +9917,9 @@
    {
     "path": "examples/ipc/notify/package.json",
     "kind": "dep",
-    "blob_sha": "dff7dd654daa25301fdd77d8acb62046ff9251d6",
+    "blob_sha": "8c3fbeb1d387fb3ee6b0b8b3a42a34161de509c1",
     "ecosystem": "npm",
-    "bytes": 773,
+    "bytes": 746,
     "dev": [
      "@queuert/ipc",
      "@queuert/sqlite",
@@ -9833,9 +9933,9 @@
    {
     "path": "examples/log/console/package.json",
     "kind": "dep",
-    "blob_sha": "ecd983dff64bc77ee4b96e951e9e1242d7f368ff",
+    "blob_sha": "4f9725d93edbbdea663f279107f8723332e3ee73",
     "ecosystem": "npm",
-    "bytes": 470,
+    "bytes": 471,
     "names": [
      "@queuert/sqlite",
      "@types/better-sqlite3",
@@ -9850,9 +9950,9 @@
    {
     "path": "examples/log/pino/package.json",
     "kind": "dep",
-    "blob_sha": "bcd5ccbd77742bc0395094b8cc5887feb3016387",
+    "blob_sha": "6026d8284e36f7c90d27a23cc01b5ce656ef4a7f",
     "ecosystem": "npm",
-    "bytes": 518,
+    "bytes": 519,
     "names": [
      "@queuert/sqlite",
      "@types/better-sqlite3",
@@ -9869,9 +9969,9 @@
    {
     "path": "examples/log/winston/package.json",
     "kind": "dep",
-    "blob_sha": "49a2d1bc2965db154d16e0149951b005864800f5",
+    "blob_sha": "b5610ddf6b279f21a24113a77f5f801825d6f8be",
     "ecosystem": "npm",
-    "bytes": 495,
+    "bytes": 496,
     "names": [
      "@queuert/sqlite",
      "@types/better-sqlite3",
@@ -9887,9 +9987,9 @@
    {
     "path": "examples/mysql/multi-worker/package.json",
     "kind": "dep",
-    "blob_sha": "dc93913a14430f330f1b779eb9158f64246ec76b",
+    "blob_sha": "d5bb0dafe69e68e3e659c539a62d7094475d7666",
     "ecosystem": "npm",
-    "bytes": 542,
+    "bytes": 543,
     "dev": [
      "@queuert/mysql",
      "@queuert/testcontainers",
@@ -9902,9 +10002,9 @@
    {
     "path": "examples/mysql/state-bun-sql/package.json",
     "kind": "dep",
-    "blob_sha": "5f99e32ef9844cf0124d8fc7aadff86f4978a392",
+    "blob_sha": "eacdbd4a6734378451987a4cce4e8ade1a901317",
     "ecosystem": "npm",
-    "bytes": 725,
+    "bytes": 726,
     "dev": [
      "@queuert/mysql",
      "@queuert/testcontainers",
@@ -9916,9 +10016,9 @@
    {
     "path": "examples/mysql/state-drizzle/package.json",
     "kind": "dep",
-    "blob_sha": "c033abe32dd744f4b580a24335554019ded63091",
+    "blob_sha": "37d8e9bf827509478bff89200f601574e849699f",
     "ecosystem": "npm",
-    "bytes": 732,
+    "bytes": 733,
     "dev": [
      "@queuert/mysql",
      "@queuert/testcontainers",
@@ -9931,9 +10031,9 @@
    {
     "path": "examples/mysql/state-knex/package.json",
     "kind": "dep",
-    "blob_sha": "5bdfd4078232d2a9378103ada88cb7264436bbdf",
+    "blob_sha": "36794377d922cc9e42175e241ed3a5f4bce961f3",
     "ecosystem": "npm",
-    "bytes": 714,
+    "bytes": 715,
     "dev": [
      "@queuert/mysql",
      "@queuert/testcontainers",
@@ -9946,9 +10046,9 @@
    {
     "path": "examples/mysql/state-kysely/package.json",
     "kind": "dep",
-    "blob_sha": "49911b0090a73defc3fd59a258f4cabbf67036a1",
+    "blob_sha": "e26e4ddb504c5ccbd42949645b021f66b4a674cb",
     "ecosystem": "npm",
-    "bytes": 721,
+    "bytes": 722,
     "dev": [
      "@queuert/mysql",
      "@queuert/testcontainers",
@@ -9961,9 +10061,9 @@
    {
     "path": "examples/mysql/state-mariadb/package.json",
     "kind": "dep",
-    "blob_sha": "d55e436aff3a65b77cd35f74790d93652aca40c2",
+    "blob_sha": "38b2eb0dcab2e9d7600afa6ea34c7e508ddda892",
     "ecosystem": "npm",
-    "bytes": 724,
+    "bytes": 725,
     "dev": [
      "@queuert/mysql",
      "@queuert/testcontainers",
@@ -9975,9 +10075,9 @@
    {
     "path": "examples/mysql/state-mikro-orm/package.json",
     "kind": "dep",
-    "blob_sha": "81368dc2729daa30106f5f449b9c85dfc4a11ffe",
+    "blob_sha": "49ad57f9e5df45004be140351a986e13fa670c44",
     "ecosystem": "npm",
-    "bytes": 838,
+    "bytes": 841,
     "dev": [
      "@mikro-orm/core",
      "@mikro-orm/mysql",
@@ -9991,9 +10091,9 @@
    {
     "path": "examples/mysql/state-mysql2/package.json",
     "kind": "dep",
-    "blob_sha": "b242411e3245f49336939b31f7cd652d3b84f338",
+    "blob_sha": "ff1b2c2128d6479a1873ecb5d481c5309ca9bbc8",
     "ecosystem": "npm",
-    "bytes": 708,
+    "bytes": 709,
     "dev": [
      "@queuert/mysql",
      "@queuert/testcontainers",
@@ -10005,9 +10105,9 @@
    {
     "path": "examples/mysql/state-prisma/package.json",
     "kind": "dep",
-    "blob_sha": "25bc67eb09fb040fbf7ab72f32834011f041a62e",
+    "blob_sha": "133ee07513dbf308d615f3d8f53d3ffb7fac114f",
     "ecosystem": "npm",
-    "bytes": 839,
+    "bytes": 840,
     "dev": [
      "@prisma/adapter-mariadb",
      "@prisma/client",
@@ -10021,11 +10121,12 @@
    {
     "path": "examples/observability/dashboard/package.json",
     "kind": "dep",
-    "blob_sha": "b2eb75229a514af4fa2ec354a8a6682ad2a48727",
+    "blob_sha": "f9edef88e42ab0d05b43fa47d84dba6fe8d2b664",
     "ecosystem": "npm",
-    "bytes": 974,
+    "bytes": 1014,
     "dev": [
      "@queuert/dashboard",
+     "@queuert/helpers",
      "@queuert/sqlite",
      "@queuert/tsconfig",
      "@types/better-sqlite3",
@@ -10037,9 +10138,9 @@
    {
     "path": "examples/observability/otel/package.json",
     "kind": "dep",
-    "blob_sha": "07f352209dbdf4b9f0f654ef726773fd3b0af3f5",
+    "blob_sha": "f2eff7866750d128314a3eea15c5a99aea3d1416",
     "ecosystem": "npm",
-    "bytes": 919,
+    "bytes": 920,
     "names": [
      "@opentelemetry/api",
      "@opentelemetry/context-async-hooks",
@@ -10063,9 +10164,9 @@
    {
     "path": "examples/postgresql/multi-worker/package.json",
     "kind": "dep",
-    "blob_sha": "3ebca5a08d0642e78fec2960d8d708e733cee170",
+    "blob_sha": "f8ce44a06fc59fc716e6a1c19870f3ba9947fc65",
     "ecosystem": "npm",
-    "bytes": 788,
+    "bytes": 789,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10079,9 +10180,9 @@
    {
     "path": "examples/postgresql/notify-bun-sql/package.json",
     "kind": "dep",
-    "blob_sha": "c8fe9233c10ed56bf016e29eda69760f712e1547",
+    "blob_sha": "1363dd75557d4c1f68684c19cf9acdb83a61751f",
     "ecosystem": "npm",
-    "bytes": 795,
+    "bytes": 796,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10094,9 +10195,9 @@
    {
     "path": "examples/postgresql/notify-nats/package.json",
     "kind": "dep",
-    "blob_sha": "807df25485daae0e07d68c4fc0ed461c777fd181",
+    "blob_sha": "9fdc2eb60b65b93b2519a3da48f721a5592ccd25",
     "ecosystem": "npm",
-    "bytes": 783,
+    "bytes": 784,
     "dev": [
      "@nats-io/transport-node",
      "@queuert/nats",
@@ -10112,9 +10213,9 @@
    {
     "path": "examples/postgresql/notify-pg/package.json",
     "kind": "dep",
-    "blob_sha": "acd46226782c469c7ed62021389019c2188549d4",
+    "blob_sha": "a2f521b1fcaec6883e4bc529e2df7b4fd02bc215",
     "ecosystem": "npm",
-    "bytes": 793,
+    "bytes": 794,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10128,9 +10229,9 @@
    {
     "path": "examples/postgresql/notify-postgres-js/package.json",
     "kind": "dep",
-    "blob_sha": "676a8313c18d449faf43380fd5a6aa7698ffc0dd",
+    "blob_sha": "315653954e0301568700265b0780151cf48705b0",
     "ecosystem": "npm",
-    "bytes": 782,
+    "bytes": 783,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10143,9 +10244,9 @@
    {
     "path": "examples/postgresql/notify-redis-bun/package.json",
     "kind": "dep",
-    "blob_sha": "fc758cefc3fa06d63a06169750696c56270f431b",
+    "blob_sha": "41d9cd2ad3dfa654fc3667aa3c6bcaae4a032c04",
     "ecosystem": "npm",
-    "bytes": 831,
+    "bytes": 832,
     "dev": [
      "@queuert/postgres",
      "@queuert/redis",
@@ -10159,9 +10260,9 @@
    {
     "path": "examples/postgresql/notify-redis-cluster-ioredis/package.json",
     "kind": "dep",
-    "blob_sha": "9fe9994890f6b183f9e65bc37ce0a4f8ced9198a",
+    "blob_sha": "430a3f605b3acbbab1157a2fb6e099f8b04d60dd",
     "ecosystem": "npm",
-    "bytes": 868,
+    "bytes": 869,
     "dev": [
      "@queuert/postgres",
      "@queuert/redis",
@@ -10177,9 +10278,9 @@
    {
     "path": "examples/postgresql/notify-redis-cluster-node-redis/package.json",
     "kind": "dep",
-    "blob_sha": "bfc0c74f503bbc56304aff9e142e39b32fae96dd",
+    "blob_sha": "e8e425239d6df67fbc879134dc0a5a35a02e205a",
     "ecosystem": "npm",
-    "bytes": 871,
+    "bytes": 872,
     "dev": [
      "@queuert/postgres",
      "@queuert/redis",
@@ -10195,9 +10296,9 @@
    {
     "path": "examples/postgresql/notify-redis-ioredis/package.json",
     "kind": "dep",
-    "blob_sha": "60eeeaad8857981c014965a83b4c9a78f4feeec6",
+    "blob_sha": "2df5d7e0237627958e9bf3a38db2f21977642d8b",
     "ecosystem": "npm",
-    "bytes": 849,
+    "bytes": 850,
     "dev": [
      "@queuert/postgres",
      "@queuert/redis",
@@ -10213,9 +10314,9 @@
    {
     "path": "examples/postgresql/notify-redis-redis/package.json",
     "kind": "dep",
-    "blob_sha": "42d3d119c088ef03c050c9083f9755b1197483e0",
+    "blob_sha": "01e288a3970fc4a9232880fc091394ff44c3a39a",
     "ecosystem": "npm",
-    "bytes": 848,
+    "bytes": 849,
     "dev": [
      "@queuert/postgres",
      "@queuert/redis",
@@ -10229,30 +10330,11 @@
     ]
    },
    {
-    "path": "examples/postgresql/onboarding/package.json",
-    "kind": "dep",
-    "blob_sha": "a24bb292c314176eb29d80a675a6006559e17bf1",
-    "ecosystem": "npm",
-    "bytes": 656,
-    "names": [
-     "@queuert/postgres",
-     "drizzle-orm",
-     "example-postgresql-state-drizzle",
-     "pg",
-     "queuert"
-    ],
-    "dev": [
-     "@queuert/testcontainers",
-     "@queuert/tsconfig",
-     "@types/pg"
-    ]
-   },
-   {
     "path": "examples/postgresql/state-bun-sql/package.json",
     "kind": "dep",
-    "blob_sha": "fa4f1be529e24f3f1a5f7fc92607a10ecf440f0c",
+    "blob_sha": "b920691605fc8a105d760c5acfac577e62c4d1f9",
     "ecosystem": "npm",
-    "bytes": 738,
+    "bytes": 739,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10264,9 +10346,9 @@
    {
     "path": "examples/postgresql/state-drizzle/package.json",
     "kind": "dep",
-    "blob_sha": "edaa2d41895122f158dd8de75a9135862fed6f67",
+    "blob_sha": "b3f65febe57fd1d504d8129b1a7964db76c9e0cf",
     "ecosystem": "npm",
-    "bytes": 768,
+    "bytes": 769,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10280,9 +10362,9 @@
    {
     "path": "examples/postgresql/state-knex/package.json",
     "kind": "dep",
-    "blob_sha": "37f30b8d6f7a6ec12621cdecf91250a47faa36e9",
+    "blob_sha": "ec7b44a7d76243688d2d06ee43ec8d301243e6e8",
     "ecosystem": "npm",
-    "bytes": 723,
+    "bytes": 724,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10295,9 +10377,9 @@
    {
     "path": "examples/postgresql/state-kysely/package.json",
     "kind": "dep",
-    "blob_sha": "bd77b6cbfe33f4a40424666b99155d8b2315b1db",
+    "blob_sha": "28441305c1a136bca2af713bc8782c14d0de304a",
     "ecosystem": "npm",
-    "bytes": 757,
+    "bytes": 758,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10311,9 +10393,9 @@
    {
     "path": "examples/postgresql/state-mikro-orm/package.json",
     "kind": "dep",
-    "blob_sha": "a3b1c82ce79a84c7791dd299e58c48157339b15f",
+    "blob_sha": "a3f16dfa1b3997694f3f14bc9e2e2af6e1d3078b",
     "ecosystem": "npm",
-    "bytes": 856,
+    "bytes": 859,
     "dev": [
      "@mikro-orm/core",
      "@mikro-orm/postgresql",
@@ -10327,9 +10409,9 @@
    {
     "path": "examples/postgresql/state-pg/package.json",
     "kind": "dep",
-    "blob_sha": "841f20f4d48af1104ae748146a98f34bce9ac81c",
+    "blob_sha": "8b83e903e1e89515f8d9c7d58a6456c83431a885",
     "ecosystem": "npm",
-    "bytes": 736,
+    "bytes": 737,
     "dev": [
      "@queuert/postgres",
      "@queuert/testcontainers",
@@ -10340,53 +10422,28 @@
     ]
    },
    {
-    "path": "examples/postgresql/state-postgres-js/package.json",
-    "kind": "dep",
-    "blob_sha": "8f9d9a9202d48067be2c20233626cc1a5578c65e",
-    "ecosystem": "npm",
-    "bytes": 721,
-    "dev": [
-     "@queuert/postgres",
-     "@queuert/testcontainers",
-     "@queuert/tsconfig",
-     "postgres",
-     "queuert"
-    ]
-   },
-   {
-    "path": "examples/postgresql/state-prisma/package.json",
-    "kind": "dep",
-    "blob_sha": "7751adb780ec93dbd600582ad88baf8146d5a15a",
-    "ecosystem": "npm",
-    "bytes": 867,
-    "dev": [
-     "@prisma/adapter-pg",
-     "@prisma/client",
-     "@queuert/postgres",
-     "@queuert/testcontainers",
-     "@queuert/tsconfig",
-     "pg",
-     "prisma",
-     "queuert"
-    ]
+    "path": ".github/workflows/check-workflows.yaml",
+    "kind": "ci",
+    "blob_sha": "75008d2b2da23eade32cfa840ffe6e781f0e9970",
+    "bytes": 548
    },
    {
     "path": ".github/workflows/deploy-docs.yml",
     "kind": "ci",
-    "blob_sha": "6d6dc647fad223cd7ef8a828c86fdaba19af6b1e",
-    "bytes": 1657
+    "blob_sha": "88ed60c0c1c63736a2eab9626ba7e244b2bab58f",
+    "bytes": 1932
    },
    {
     "path": ".github/workflows/main.yaml",
     "kind": "ci",
-    "blob_sha": "17c643d84ba52e19d2a64afdabd7427be7b73d2b",
-    "bytes": 4623
+    "blob_sha": "d8e6c8211e7962c46214691db2e8301778f8aaf4",
+    "bytes": 5410
    },
    {
     "path": ".github/workflows/publish.yaml",
     "kind": "ci",
-    "blob_sha": "3aad734ca817d225a91a8d160468da9d8f58b358",
-    "bytes": 745
+    "blob_sha": "8c978204f34670f8ce1761dccf953b2d34703adb",
+    "bytes": 1831
    }
   ],
   "clues": {
@@ -10399,25 +10456,30 @@
    "paths": [
     "examples/postgresql/notify-nats/src/adapter.spec.ts",
     "packages/mysql/src/specs-mysql2/state-adapter-conformance.spec.ts",
+    "packages/mysql/src/specs-mysql2/state-adapter-end-to-end.isolation-levels.spec.ts",
     "packages/mysql/src/specs-mysql2/state-adapter-end-to-end.mariadb-in-process-notify.spec.ts",
     "packages/mysql/src/specs-mysql2/state-adapter-end-to-end.mariadb-noop-notify.spec.ts",
     "packages/mysql/src/specs-mysql2/state-adapter-end-to-end.mysql-in-process-notify.spec.ts",
     "packages/mysql/src/specs-mysql2/state-adapter-end-to-end.mysql-noop-notify.spec.ts",
     "packages/mysql/src/specs-mysql2/state-adapter-end-to-end.spec-helper.ts",
     "packages/mysql/src/specs-mysql2/state-adapter-hazards.spec.ts",
+    "packages/mysql/src/specs-mysql2/state-adapter-isolation-levels.spec.ts",
     "packages/mysql/src/specs/state-adapter-guards.spec.ts",
-    "packages/mysql/src/specs/state-adapter-migration.spec.ts",
+    "packages/mysql/src/specs/state-adapter-retry.spec.ts",
     "packages/mysql/src/state-adapter/state-adapter.mysql.ts",
+    "packages/mysql/src/state-adapter/state-schema.migrations.mysql.ts",
+    "packages/mysql/src/state-adapter/state-schema.mysql.ts",
     "packages/postgres/src/notify-adapter/notify-adapter.pg.ts",
     "packages/postgres/src/specs-pg/notify-adapter-conformance.spec.ts",
     "packages/postgres/src/specs-pg/state-adapter-conformance.spec.ts",
     "packages/postgres/src/specs-pg/state-adapter-end-to-end.in-process-notify.spec.ts",
+    "packages/postgres/src/specs-pg/state-adapter-end-to-end.isolation-levels.spec.ts",
     "packages/postgres/src/specs-pg/state-adapter-end-to-end.noop-notify.spec.ts",
     "packages/postgres/src/specs-pg/state-adapter-end-to-end.pg-notify.spec.ts",
     "packages/postgres/src/specs-pg/state-adapter-end-to-end.spec-helper.ts",
-    "packages/postgres/src/specs/state-adapter-migration.process.ts",
-    "packages/postgres/src/specs/state-adapter-migration.spec.ts",
+    "packages/postgres/src/specs/state-adapter-isolation-levels.spec.ts",
     "packages/postgres/src/specs/state-adapter-options-validation.spec.ts",
+    "packages/postgres/src/specs/state-adapter-retry.spec.ts",
     "packages/postgres/src/specs/state-adapter-validate-id.spec.ts",
     "packages/postgres/src/specs/state-adapter-variance.all-custom-options.spec.ts",
     "packages/postgres/src/specs/state-adapter-variance.limits.spec.ts",
@@ -10425,26 +10487,29 @@
     "packages/postgres/src/specs/state-adapter-variance.spec-helper.ts",
     "packages/postgres/src/specs/state-adapter-variance.table-prefix.spec.ts",
     "packages/postgres/src/specs/state-adapter-variance.text-id.spec.ts",
-    "packages/postgres/src/state-adapter/legacy-upgrade.pg.ts",
     "packages/postgres/src/state-adapter/state-adapter.pg.ts",
     "packages/postgres/src/state-adapter/state-adapter.pg.types.spec.ts",
+    "packages/postgres/src/state-adapter/state-schema.migrations.pg.ts",
+    "packages/postgres/src/state-adapter/state-schema.pg.ts",
     "packages/sqlite/src/specs-better-sqlite3/state-adapter-end-to-end.async-in-process-notify.spec.ts",
     "packages/sqlite/src/specs-better-sqlite3/state-adapter-end-to-end.async-noop-notify.spec.ts",
     "packages/sqlite/src/specs-better-sqlite3/state-adapter-end-to-end.spec-helper.ts",
     "packages/sqlite/src/specs-better-sqlite3/state-adapter-end-to-end.sync-in-process-notify.spec.ts",
     "packages/sqlite/src/specs-better-sqlite3/state-adapter-end-to-end.sync-noop-notify.spec.ts",
     "packages/sqlite/src/specs/state-adapter-internals.spec.ts",
-    "packages/sqlite/src/specs/state-adapter-migration.process.ts",
-    "packages/sqlite/src/specs/state-adapter-migration.spec.ts",
     "packages/sqlite/src/specs/state-adapter-options-validation.spec.ts",
     "packages/sqlite/src/specs/state-adapter-validate-id.spec.ts",
     "packages/sqlite/src/specs/state-adapter-variance.all-custom-options.spec.ts",
     "packages/sqlite/src/specs/state-adapter-variance.limits.spec.ts",
     "packages/sqlite/src/specs/state-adapter-variance.spec-helper.ts",
     "packages/sqlite/src/specs/state-adapter-variance.table-prefix.spec.ts",
-    "packages/sqlite/src/state-adapter/legacy-upgrade.sqlite.ts",
     "packages/sqlite/src/state-adapter/state-adapter.sqlite.ts",
     "packages/sqlite/src/state-adapter/state-adapter.sqlite.types.spec.ts",
+    "packages/sqlite/src/state-adapter/state-schema.migrations.sqlite.ts",
+    "packages/sqlite/src/state-adapter/state-schema.sqlite.ts",
+    "docs/src/components/integrations/state-adapters/mysql.schema.ts",
+    "docs/src/components/integrations/state-adapters/postgres.schema.ts",
+    "docs/src/components/integrations/state-adapters/sqlite.schema.ts",
     "docs/src/content/docs/integrations/notify-adapters/postgres.tsx",
     "docs/src/content/docs/integrations/state-adapters/mysql.tsx",
     "docs/src/content/docs/integrations/state-adapters/postgres.tsx",
@@ -10457,6 +10522,7 @@
     "docs/plugins/content.ts",
     "docs/plugins/dashboard-demo-worker.spec.ts",
     "docs/plugins/dashboard-demo-worker.ts",
+    "docs/plugins/exercise.ts",
     "docs/plugins/highlight.ts",
     "docs/plugins/mdx.spec.ts",
     "docs/plugins/mdx.ts",
@@ -10468,6 +10534,7 @@
     "docs/plugins/static-output.ts",
     "docs/plugins/tsx-pages.spec.ts",
     "docs/plugins/tsx-pages.ts",
+    "docs/plugins/tutorial-types.ts",
     "docs/plugins/typedoc.spec.ts",
     "docs/plugins/typedoc.ts",
     "packages-internal/rpc/src/errorPlugin.ts",
@@ -10479,7 +10546,6 @@
     "examples/custom/notify-memory/src/notify-adapter.ts",
     "examples/custom/state-memory/src/state-adapter.spec.ts",
     "examples/custom/state-memory/src/state-adapter.ts",
-    "examples/ipc/notify/src/adapter.spec.ts",
     "examples/validation/arktype/src/arktype-adapter.spec.ts",
     "examples/validation/arktype/src/arktype-adapter.ts",
     "examples/validation/codec-superjson/src/superjson-adapter.spec.ts",
@@ -10556,7 +10622,6 @@
     "packages/redis/src/specs-ioredis/state-adapter-end-to-end.redis-notify.spec.ts",
     "packages/redis/src/specs-ioredis/state-adapter-end-to-end.spec-helper.ts",
     "packages/redis/src/specs-ioredis/state-adapter-job-locks.spec.ts",
-    "packages/redis/src/specs-ioredis/state-adapter-migrations.spec.ts",
     "packages/redis/src/specs-ioredis/state-adapter-rebuild-indexes.spec.ts",
     "packages/redis/src/specs-ioredis/state-adapter-reliability.spec.ts",
     "packages/redis/src/specs-ioredis/state-adapter-storage.spec.ts",
@@ -10565,14 +10630,18 @@
     "packages/redis/src/specs-node-redis/notify-adapter-conformance.spec.ts",
     "packages/redis/src/specs-node-redis/state-adapter-conformance.spec.ts",
     "packages/redis/src/state-adapter/claim-script.ts",
+    "packages/redis/src/state-adapter/consecutive-failures.redis.ts",
+    "packages/redis/src/state-adapter/rebuild-indexes.redis.ts",
     "packages/redis/src/state-adapter/redis-transaction.ts",
     "packages/redis/src/state-adapter/schema-lua.ts",
-    "packages/redis/src/state-adapter/schema.redis.ts",
     "packages/redis/src/state-adapter/state-adapter.redis.spec.ts",
     "packages/redis/src/state-adapter/state-adapter.redis.ts",
+    "packages/redis/src/state-adapter/state-schema.migrations.redis.ts",
+    "packages/redis/src/state-adapter/state-schema.redis.ts",
     "docs/src/components/integrations/overview/AdapterLayers.tsx",
     "docs/src/components/integrations/state-adapters/SchemaTables.tsx",
-    "docs/src/components/integrations/state-adapters/schema.ts",
+    "docs/src/components/integrations/state-adapters/redis.schema.tsx",
+    "docs/src/components/integrations/state-adapters/schema-types.ts",
     "docs/src/components/integrations/state-adapters/stateAdapterConfig.tsx",
     "docs/src/components/integrations/state-adapters/stateProvider.tsx",
     "packages/core/src/conformance.end-to-end/support/create-case-notify-adapter.ts",
@@ -10584,19 +10653,7 @@
     "packages/core/src/conformance.state-adapter/cases/add-jobs-blockers.ts",
     "packages/core/src/conformance.state-adapter/cases/close.ts",
     "packages/core/src/conformance.state-adapter/cases/complete-jobs.ts",
-    "packages/core/src/conformance.state-adapter/cases/continue-jobs.ts",
-    "packages/core/src/conformance.state-adapter/cases/count-cap.ts",
-    "packages/core/src/conformance.state-adapter/cases/count-chains-by-type-name.ts",
-    "packages/core/src/conformance.state-adapter/cases/count-jobs-by-type-name.ts",
-    "packages/core/src/conformance.state-adapter/cases/count-running-jobs-by-worker-id.ts",
-    "packages/core/src/conformance.state-adapter/cases/count-workers-by-type-name.ts",
-    "packages/core/src/conformance.state-adapter/cases/count-workers.ts",
-    "packages/core/src/conformance.state-adapter/cases/create-jobs.ts",
-    "packages/core/src/conformance.state-adapter/cases/delete-chains.ts",
-    "packages/core/src/conformance.state-adapter/cases/extend-worker-lease.ts",
-    "packages/core/src/conformance.state-adapter/cases/get-chain-type-names.ts",
-    "packages/core/src/conformance.state-adapter/cases/get-chains.ts",
-    "packages/core/src/conformance.state-adapter/cases/get-job-blockers.ts"
+    "packages/core/src/conformance.state-adapter/cases/continue-jobs.ts"
    ]
   },
   "fail_count": 0
@@ -13506,13 +13563,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-08T11:21:45Z",
+  "collected_at": "2026-11-30T01:46:59Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-08",
-  "stars": 3092,
+  "pushed_at": "2026-11-29",
+  "stars": 3088,
   "tree": {
-   "sha": "ced039c8927e56817cdb63da50c96820c0c350a0",
-   "etag": "W/\"a5fb684ea2291633c02b3eb261c4e21579ca80357e1a83c2de00eb4cb8593607\"",
+   "sha": "09c28f50aac8e4b879c05af931e79ca31c07839d",
+   "etag": "W/\"66cbbb9381c03bda57707608989d061babad43a721f3ad9cadcd2de3db1e702e\"",
    "truncated": false,
    "path_count": 67,
    "matched": [
@@ -13534,9 +13591,9 @@
    {
     "path": "setup.py",
     "kind": "dep",
-    "blob_sha": "32f1401e92af4fd52a4a28743852a9fb4eb3e4de",
+    "blob_sha": "58d9169916d6425bace2245738f550da35955735",
     "ecosystem": "setup_py",
-    "bytes": 7444
+    "bytes": 7568
    },
    {
     "path": ".github/workflows/artifacts_build.yml",
@@ -18979,15 +19036,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T02:07:55Z",
+  "collected_at": "2026-11-30T02:31:25Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-11-29",
   "stars": 3,
   "tree": {
-   "sha": "b49d82658d254acbe96c3fa2c39ea64d4e492ff7",
-   "etag": "W/\"33ce887d5afa3b5816f06888b711f9bff66933cd9f481713a10104dbd4003afe\"",
+   "sha": "7fef87d0e656313d8d7bbbc2be6302a1fd4d2db6",
+   "etag": "W/\"fc6e5a21b00cf7d197e3260f148b8fdfedef6d2ee09b5ecc796418467eb34a03\"",
    "truncated": false,
-   "path_count": 1671,
+   "path_count": 1673,
    "matched": [
     "package.json",
     "apps/server/package.json",
@@ -19202,6 +19259,117 @@
    "matrix_urls": [
     "https://soll.work/"
    ]
+  },
+  "fail_count": 0
+ },
+ "astmirzhan/TripDrip": {
+  "fn": "astmirzhan/TripDrip",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-11-30T01:37:22Z",
+  "default_branch": "main",
+  "pushed_at": "2026-11-29",
+  "stars": 4,
+  "tree": {
+   "sha": "d20e1027f37124af4ad73b6a317084d0bcf20ea1",
+   "etag": "W/\"5853b6148d680691c1d71ba707d2a4347fecd7006b19b438db1e224a5020aa13\"",
+   "truncated": false,
+   "path_count": 176,
+   "matched": [
+    "backend/go.mod",
+    "frontend/package.json",
+    "docker-compose.yml",
+    "backend/Dockerfile",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "backend/go.mod",
+    "kind": "dep",
+    "blob_sha": "a97193114fa664043748f43f7269b8c3a0c029ac",
+    "ecosystem": "go",
+    "bytes": 665,
+    "names": [
+     "github.com/go-chi/chi/v5",
+     "github.com/golang-jwt/jwt/v5",
+     "github.com/google/uuid",
+     "github.com/jackc/pgx/v5",
+     "github.com/pressly/goose/v3",
+     "golang.org/x/crypto"
+    ],
+    "dev": [
+     "github.com/jackc/pgpassfile",
+     "github.com/jackc/pgservicefile",
+     "github.com/jackc/puddle/v2",
+     "github.com/mfridman/interpolate",
+     "github.com/sethvargo/go-retry",
+     "go.uber.org/multierr",
+     "golang.org/x/sync",
+     "golang.org/x/text"
+    ]
+   },
+   {
+    "path": "frontend/package.json",
+    "kind": "dep",
+    "blob_sha": "f467917116dbdd4f7da36270e3128cd9bd7163bd",
+    "ecosystem": "npm",
+    "bytes": 697,
+    "names": [
+     "@tanstack/react-query",
+     "qrcode.react",
+     "react",
+     "react-dom",
+     "react-router-dom"
+    ],
+    "dev": [
+     "@tailwindcss/vite",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "oxlint",
+     "tailwindcss",
+     "typescript",
+     "vite"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "9d5a496e4ff52206323e728b3934b4f92d6b8478",
+    "bytes": 1402,
+    "images": [
+     "postgres:16-alpine"
+    ]
+   },
+   {
+    "path": "backend/Dockerfile",
+    "kind": "image",
+    "blob_sha": "51ce98e8e1907fdfac9c0570273a939a480ee568",
+    "bytes": 389,
+    "images": [
+     "golang:1.24-alpine",
+     "alpine:3.20"
+    ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "1999b5544dbb0986cbc631595064897680f055ec",
+    "bytes": 1335,
+    "images": [
+     "postgres:16-alpine"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
   },
   "fail_count": 0
  }
