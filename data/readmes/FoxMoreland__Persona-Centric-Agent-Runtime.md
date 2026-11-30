@@ -8,6 +8,13 @@ PCAR（Persona-Centric Agent Runtime）是一款开源 AI 伴侣工作台。**�
 
 [下载安卓 APK](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/releases/download/pcar-v1.4.2/PCAR-1.4.2-Android-arm64.apk) · [下载 Windows 安装包](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/releases/download/pcar-v1.4.2/PCAR-1.4.2-Windows-x64-Setup.exe) · [从聊天记录自动建卡](#从聊天记录自动建卡) · [正式版使用指南](docs/user/社区版.md) · [下载与开始](#下载与开始)
 
+### 社区版 1.5.0
+
+Windows 更新了联网查找和知识库。人物会结合刚才的对话自然接一句，优先查看符合问题时间的资料。网页原文在本机保留 24 小时，长期库只整理人物已经显示的回复。Android 本次优先提供聊天、角色卡、历史导入和本地记忆，网页检索待修复并验收后开放。
+
+[1.5.0 更新与数据迁移说明](docs/user/社区版.md#社区版-150)
+
+
 ## 从聊天记录自动建卡
 
 如果你在 DeepSeek 里已经聊出了一个熟悉的角色，或想从一段微信私聊提炼人设，可以在「人物 → 新建角色」选择「从聊天记录生成」。
@@ -72,7 +79,7 @@ PCAR（Persona-Centric Agent Runtime）是一款开源 AI 伴侣工作台。**�
 
 开发版探索 Gemini 4 Hydrogen 正文选项、Jev 决策接入和 G‑Auto。原 v0.4 和相应部署说明可继续查阅。[v0.4 发行页](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/releases/tag/v0.4) · [部署与升级](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/blob/v0.4/AGENT_INSTALL.md)
 
-内部开发版当前为 **0.5.4**。源码与验收记录在 [development/v0.5](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/tree/development/v0.5)。
+当前内部开发版为 **0.6.1.dev1**。新功能、修复与内测验收从远端 [内部开发分支](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/tree/codex/internal-v0.6) 的最新提交起步。本次基线是 [0.6.1.dev1 检查点](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/commit/aea5686c438ec82fc62452adc70d29f08896153a)，配置结构 4、SQLite 结构 39。 [开发基线与历史冻结清单](https://github.com/FoxMoreland/Persona-Centric-Agent-Runtime/blob/main/docs/development-baseline.md)
 
 Windows 和 Android 安装包按同一套正式版规则发布。开发与验收继续在内部开发版推进。[版本、发布与公告管理规则](docs/product/release-and-announcements.md)
 

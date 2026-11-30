@@ -26,7 +26,7 @@ Here is a related and explicative article https://dev.to/taymour/why-i-built-ely
 
 ## Storage Engine
 
-ElysianDB runs on its own storage engine, `internal`, designed together with its API. It is the only engine and the default one; the configuration can name it:
+ElysianDB runs on its own storage engine, Ariane, designed together with its API. It is the only engine and the default one; the configuration names it `internal`:
 
 ```yaml
 engine:
@@ -77,7 +77,7 @@ All of this ships as a single binary or Docker image.
 await fetch("http://localhost:8089/api/articles", {
   method: "POST",
   headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({ title: "Hello", tags: ["go", "kv"], published: true })
+  body: JSON.stringify({ title: "Hello", tags: ["rust", "kv"], published: true })
 });
 
 const res = await fetch("http://localhost:8089/api/articles?limit=20&offset=0&sort[title]=asc");
@@ -165,7 +165,7 @@ cargo run --release -- server
 
 ## Security Notes
 
-* With `security.authentication.enabled`, every HTTP route except `/health` and every TCP command except `PING`, `EXIT` and `AUTH` requires credentials. TCP clients authenticate with `AUTH <token>` or `AUTH <username> <password>`.
+* With `security.authentication.enabled`, every HTTP route except `/health` and `/ready` and every TCP command except `PING`, `EXIT` and `AUTH` requires credentials. TCP clients authenticate with `AUTH <token>` or `AUTH <username> <password>`.
 * Browsers on another origin can only call the API when that origin is listed in `server.http.cors.allowedOrigins` (empty by default).
 * `GET /config` redacts the token and the database password.
 

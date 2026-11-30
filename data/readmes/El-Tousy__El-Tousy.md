@@ -1,8 +1,8 @@
 <div align="center">       
                 
-# Silvaxs                    
+# Silvaxs                      
                          
-### Angehende Fachinformatikerin · Python · SQL · Web · Android     
+### Angehende Fachinformatikerin · Python · SQL · Web · Android        
           
 Ich suche eine **Ausbildung als Fachinformatikerin** ab 2027.   
 

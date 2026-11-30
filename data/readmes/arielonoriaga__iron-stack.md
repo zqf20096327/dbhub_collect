@@ -22,7 +22,7 @@ Raw AI output enters noisy and brittle. Iron's local gates remember what was lea
 </p>
 
 <p align="center">
-  <a href="https://mcprush.com/to/iron-suite-zero-cloud-sqlite-fts5-memory-hub-mcp?ref=badge"><img src="https://mcprush.com/badge/iron-suite-zero-cloud-sqlite-fts5-memory-hub-mcp/card.svg" alt="Iron Stack — Zero-Cloud SQLite FTS5 Memory Hub MCP server" /></a>
+  <a href="https://mcprush.com/to/iron-stack-iron-memory-zero-cloud-sqlite-fts5-mcp?ref=badge"><img src="https://mcprush.com/badge/iron-stack-iron-memory-zero-cloud-sqlite-fts5-mcp/card.svg" alt="Iron Stack — Zero-Cloud SQLite FTS5 Memory Hub MCP server" /></a>
 </p>
 
 <p align="center">
@@ -378,5 +378,38 @@ iron evolve cost                 # last 30 days
 iron evolve cost --since-days 7 --project my-repo --json
 ```
 
+The report ends with a daily trend in your local time: sparklines for the median session's cost per message and for startup load, the change versus the window's peak, and a 7-day estimate from a log-linear fit with an 80% band (days with fewer than 10 messages are ignored and the slope is capped at ±10%/day, so one odd day cannot swing it):
+
+```text
+━━ daily trend 11-13 → 11-28 ━━
+  cost per message  ▂▂▃▂▁▁▁▂▁▁▃█▄▄  220.2k now (median session) · ▼ -47% vs peak
+  startup load      ▂▃▃▃▂▂▃▂▁▁▃█▄▂  35.3k now · ▼ -45% vs peak 64.6k
+  next 7 days (est) ▲ +5.6%/day · ~194.1k per message (80%: 107.8k–349.6k) · ~229.2M tokens/week
+```
+
+When your workflow records verdicts with `ledger.sh record … verify VERIFIED`, the report also shows **tokens per verified change**: total weighted tokens divided by verified changes in the window. Unlike cost per message, it does not punish long sessions that ship.
+
 It is the measurement base of `iron evolve` (see `docs/design/iron-evolve.md`): cleanups and rule changes are judged by how they move these numbers without lowering quality.
+
+
+### Self-cleaning and rule trials (`iron evolve clean`, `iron evolve trial`)
+
+`iron evolve clean` compares what is installed with what the transcripts show was used: skills never loaded and MCP servers never called in the window become proposals, each with the startup tokens it costs. Nothing changes until you run `iron evolve accept <id>` (hides the skill via `skillOverrides`, or adds the server to the project's `disabledMcpServers`; both files are backed up first) or `iron evolve reject <id>`.
+
+`clean` also reads which subagent types run on the strongest model while only reading and searching (no file edits in at least 90% of runs, 10+ runs). Each becomes a `model_downgrade` proposal with the tokens it spent there; accepting one sets `model: sonnet` in that agent's file under `~/.claude/agents` (backed up first), and for built-in or plugin agents it tells you to pass the model when you dispatch them.
+
+`iron evolve trial` tests a one-line working rule before it becomes permanent. `propose` stores the text, `start <id> --sha <8 chars>` approves that exact text, and the SessionStart hook shows it to a random half of sessions (decided by a hash of the trial and session ids, so every device agrees). Once a day `score` compares the two halves: cost per user turn (Mann-Whitney), share of sessions with a correction (Fisher exact) and how often work was checked. A rule that makes sessions cheaper without more corrections or less checking is marked `promote` for you to adopt; a harmful one stops itself. Up to 3 rules run at once, each with its own split. Kill switch: `touch ~/.claude/evolve/evolve.off` or `IRON_EVOLVE=0`.
+
+
+### Reporting problems upstream (`iron evolve upstream`)
+
+`iron evolve upstream scan` looks for problems worth fixing in iron-stack itself: iron CLI errors and panics, failing or timed-out iron hooks, call shapes the system graph cannot resolve in two or more of your repos, rules your trials promoted, and shipped skills you hid as unused. Each becomes a local report with the text normalized and scrubbed (no paths, repo names, user, host, emails, IPs or remotes) and a fingerprint. Nothing leaves your machine until you opt in with `iron evolve upstream enable`, read the exact text with `show <fp>`, and run `send <fp> --confirm <fp>` (at most one a day). If an issue with that fingerprint already exists it gets a +1 instead of a duplicate; without an authenticated `gh` you get a prefilled link instead.
+### Sponsor
+
+Iron Stack is MIT and runs entirely on your machine. If it saves you tokens (or your sanity), you can feed the forge on **[GitHub Sponsors](https://github.com/sponsors/arielonoriaga)**: from a $3 Spark to a Patron of the Forge who gets a rule trial named after them.
+
+### Roadmap
+
+What comes next, and the metric each step should move, lives in [ROADMAP.md](ROADMAP.md).
+
 

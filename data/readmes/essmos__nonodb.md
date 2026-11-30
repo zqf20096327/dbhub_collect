@@ -11,12 +11,12 @@
 [![CI](https://github.com/essmos/nonodb/actions/workflows/ci.yml/badge.svg)](https://github.com/essmos/nonodb/actions/workflows/ci.yml)
 [![Release](https://github.com/essmos/nonodb/actions/workflows/release.yml/badge.svg)](https://github.com/essmos/nonodb/actions/workflows/release.yml)
 
-**One process for six everyday database roles.**
+**One process for seven everyday database roles.**
 
 NonoDB is the all-in-one JSON document database for small VMs and edge boxes:
-documents, SQL, full-text search, vector search, graph traversal, and
-time-series in one Rust daemon. One backup, one auth model, no JVM and no
-sidecar database servers.
+documents, SQL, full-text search, vector search, graph traversal, time-series,
+and durable streams in one Rust daemon. One backup, one auth model, no JVM and
+no sidecar database servers.
 
 **Verified RAM:** ~5 MB idle with 1M documents and three indexes; ~26 MiB
 process RSS in the 206M-row benchmark (OS page cache excluded). Crash-safe
@@ -32,14 +32,18 @@ LMDB storage and production features in one binary.
 | Vectors | Qdrant / Milvus | exact/ANN vector search, metrics, hybrid ranking | advanced quantization and large-scale sharding |
 | Graph | Neo4j Community | adjacency traversal, shortest paths, analytics, read-only Cypher | write Cypher, APOC, and the full Neo4j ecosystem |
 | Time-series | TimescaleDB / InfluxDB | time-series profile, columnar buckets, retention, rollups | the maturity and scale of dedicated time-series databases |
+| Event streams / queues | Redis Streams / Kafka | durable event log on a collection, `_seq` offsets, consumer groups, range leases, redelivery, dead letters, group-bounded retention | topics and partitions, per-partition parallelism, Kafka Connect / Schema Registry, exactly-once processing |
 
 Coverage means everyday workloads, not full API parity. One process replaces
-six separate operational surfaces, not six complete product ecosystems.
+seven separate operational surfaces, not seven complete product ecosystems.
 
-Streams and consumer groups add a durable event log on an ordinary collection:
-useful for simple Redis Streams-style work queues and fan-out, but not a full
-broker with topics, partitions, or the Kafka ecosystem. See
-[Streams and consumer groups](docs/streams.md).
+Streams and consumer groups turn an ordinary collection into a durable event
+log. They replace Redis Streams-style work queues and simple Kafka-style
+fan-out, but not a full broker: no topics, partitions, Kafka Connect, or
+exactly-once processing. See [Streams and consumer groups](docs/streams.md),
+[Replacing Redis Streams](docs/use-cases/replacing-redis-streams.md), and
+[Replacing Kafka](docs/use-cases/replacing-kafka.md) for the mapping and when
+to keep Kafka.
 
 One Rust daemon for small VMs and edge boxes: owns the LMDB files, speaks
 HTTP/JSON, exposes an optional MongoDB-compatible endpoint for official drivers,
@@ -515,7 +519,7 @@ docker run -d --name nonodb \
   --group-add "$(id -g)" \
   -v "$NONODB_AUTH_FILE:/etc/nonodb/auth.json:ro" \
   -v nonodb-data:/var/lib/nonodb \
-  ghcr.io/essmos/nonodb:0.35.0
+  ghcr.io/essmos/nonodb:0.36.0
 ```
 
 Check health and logs:
@@ -599,7 +603,7 @@ listener, so the Windows daemon requires TCP plus `NONODB_AUTH_FILE`.
 Download, verify, and extract the x86_64 archive:
 
 ```bash
-TAG=v0.35.0
+TAG=v0.36.0
 curl -LO "https://github.com/essmos/nonodb/releases/download/$TAG/nonodb-$TAG-linux-x86_64.tar.gz"
 curl -LO "https://github.com/essmos/nonodb/releases/download/$TAG/nonodb-$TAG-linux-x86_64.tar.gz.sha256"
 sha256sum -c "nonodb-$TAG-linux-x86_64.tar.gz.sha256"
@@ -687,7 +691,7 @@ connection failures, or `5xx`. You can also set `write_url` explicitly. See
 Download the archive matching your CPU (`uname -m` prints `arm64` or `x86_64`):
 
 ```bash
-TAG=v0.35.0
+TAG=v0.36.0
 ARCHIVE="nonodb-$TAG-macos-arm64.tar.gz"   # use macos-x86_64 on Intel
 curl -LO "https://github.com/essmos/nonodb/releases/download/$TAG/$ARCHIVE"
 curl -LO "https://github.com/essmos/nonodb/releases/download/$TAG/$ARCHIVE.sha256"
@@ -886,7 +890,7 @@ results. Visit [liveapisec.com](https://liveapisec.com) to learn more.
 
 ## Status
 
-nonodb is an early-stage project (`0.35.0`). Its core storage, query, index,
+nonodb is an early-stage project (`0.36.0`). Its core storage, query, index,
 search, batching, security, snapshot, and operational paths are covered by unit,
 property-based, end-to-end, concurrency, crash, and large-data tests. The API
 may still change before a stable release.

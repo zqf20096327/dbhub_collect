@@ -1,8 +1,43 @@
-# PUFFER: Small Data, Big Slowdowns — Data-Aware Triggering and Detection of Optimizer-Induced Performance Issues in DBMSs
+<div align="center">
+  <img src="assets/puffer-social-horizontal.svg" alt="PUFFER — Small Data, Big Slowdowns" width="720" />
+  <p>
+    <a href="https://github.com/ZhaoyungZhang/PUFFER/actions/workflows/ci.yml"><img src="https://github.com/ZhaoyungZhang/PUFFER/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI" /></a>
+    <a href="https://github.com/ZhaoyungZhang/PUFFER/releases"><img src="https://img.shields.io/github/v/release/ZhaoyungZhang/PUFFER?label=Release&color=2ea44f&include_prereleases" alt="Release" /></a>
+    <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-346ca9" alt="License: MIT" /></a>
+    <a href="https://github.com/sqlancer/sqlancer"><img src="https://img.shields.io/badge/Built_on-SQLancer-203e65" alt="Built on SQLancer" /></a>
+    <a href="#1-system-requirements"><img src="https://img.shields.io/badge/Java-11%20%7C%2017%2B-ED8B00?logo=openjdk&logoColor=white" alt="Java 11 | 17+" /></a>
+    <a href="#1-system-requirements"><img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python 3.9+" /></a>
+    <a href="#4-building-the-wetune-static-rewrite-worker-toolswetune-static-worker"><img src="https://img.shields.io/badge/WeTune_Rules-650_Verified-123b72" alt="WeTune 650 Rules" /></a>
+  </p>
+  <p>
+    <a href="#summary-table"><img src="https://img.shields.io/badge/Target_DBMSs-MySQL%20%7C%20MariaDB%20%7C%20TiDB%20%7C%20CockroachDB%20%7C%20OceanBase-346ca9" alt="Target DBMSs" /></a>
+    <a href="#detected-performance-issues-56-bug-catalog"><img src="https://img.shields.io/badge/Issues_Reported-56-123b72" alt="56 Issues Reported" /></a>
+    <a href="#detected-performance-issues-56-bug-catalog"><img src="https://img.shields.io/badge/Confirmed_%2F_Fixed-52_(92.9%25)-2ea44f" alt="52 Confirmed or Fixed" /></a>
+    <a href="#detected-performance-issues-56-bug-catalog"><img src="https://img.shields.io/badge/Max_Slowdown-43%2C083%C3%97-d9534f" alt="Max Slowdown 43,083x" /></a>
+  </p>
+  <p>
+    <a href="#overview">Overview</a> •
+    <a href="#key-contributions--architecture">Architecture</a> •
+    <a href="#prerequisites--setup">Setup</a> •
+    <a href="#running-puffer">Running PUFFER</a> •
+    <a href="#experimental-data-directory-experiments_data">Experiments Data</a> •
+    <a href="#detected-performance-issues-56-bug-catalog">Bug Catalog</a>
+  </p>
+</div>
 
-**PUFFER** is an automated black-box testing framework for triggering and detecting optimizer-induced performance issues (performance bugs) in relational and distributed database management systems (DBMSs). Built on top of [SQLancer](https://github.com/sqlancer/sqlancer), PUFFER integrates **data-aware test-case generation** with a **two-stage performance oracle** bridged by a **Parameterized Data Generation Intermediate Representation (PDG-IR)**.
+---
 
-Across five widely used production DBMSs (**MySQL**, **MariaDB**, **TiDB**, **CockroachDB**, and **OceanBase**), PUFFER has uncovered **56 optimizer-induced performance issues**, of which **52 have been confirmed or fixed (92.9%)** by official developers (**51 confirmed, 1 fixed**, and 4 awaiting triage in OceanBase). These findings demonstrate that severe optimizer defects—reaching up to **43,083×** slowdowns with an overall median slowdown of **69.9×** on a median validation database size of **17,500 rows** (**44.6%** reproduced on ≤ 10,000 rows, **81.5%** exceeding 10×, **40.7%** exceeding 100×, and **16.7%** exceeding 1,000×)—can be rapidly triggered on compact database instances (100–1,000 rows per table at exploration scale $s_0 = 1$) and validated via selective PDG-IR scale-up.
+## Overview
+
+**PUFFER** is an automated black-box testing framework built on [SQLancer](https://github.com/sqlancer/sqlancer) for triggering and detecting optimizer-induced performance issues in relational and distributed DBMSs. It pairs **data-aware test-case generation** with a **two-stage cost–runtime oracle** bridged by a **Parameterized Data Generation Intermediate Representation (PDG-IR)** (`pdg_ir.yaml`).
+
+| Highlight | Result |
+| :--- | :--- |
+| **Target Systems** | MySQL 9.7.1, MariaDB 12.3.2, TiDB v8.5.0, CockroachDB v26.2.2, OceanBase v4.5.0.0 |
+| **Real-World Issues** | **56** reported · **52** confirmed/fixed (**92.9%** confirmation rate, incl. 1 fixed; 4 OceanBase awaiting triage) |
+| **Impact & Compactness** | Median **69.9×** slowdown (peak **43,083×**) · Median size **17,500 rows** (**44.6%** ≤ 10,000 rows) |
+| **Instant Stage II Dry-Run** | Bundled witness cases in [`examples/stage2_quickstart/`](examples/stage2_quickstart/) run L1/L2/L3 out of the box |
+| **Artifact & Case Studies** | [`ARTIFACT_EVALUATION.md`](ARTIFACT_EVALUATION.md), [`examples/paper_case_studies/`](examples/paper_case_studies/), & [`docker/`](docker/) quickstart |
 
 ---
 
@@ -10,35 +45,18 @@ Across five widely used production DBMSs (**MySQL**, **MariaDB**, **TiDB**, **Co
 
 ### 1. Data-Aware Test-Case Generation (Section 4)
 
-- **Multi-Granularity Database Generation**: Co-designs schema, indexes, and data distributions on compact instances (100–1,000 rows per table at exploration scale $s_0 = 1$) across three granularities while enforcing a *unique-producer invariant* over a column dependency DAG $G_{\mathrm{dep}}$:
-  - *Single-Column Distributions*: `UNIFORM`, `GAUSSIAN`, `ZIPF`, `LOW_NDV`, `MONOTONIC` (`MONOTONIC_ASC` / `MONOTONIC_DESC`), `NULL_HEAVY`, and `POINT_SPIKE`.
-  - *Intra-Table Dependencies*: `FUNC_MAP` ($B = g(A)$, implemented via `FUNCTIONAL_DEPENDENCY` / `ANTI_CORRELATION`), `RANK_COUPLE` (rank correlation $r_s$ with unchanged marginals), and `COND_PATTERN` (conditional trigger-target patterns).
-  - *Inter-Table Relationships*: `PARENT_CHILD` ($1:1, 1:f$, implemented via `JOIN_FANOUT:ONE_TO_ONE` / `ONE_TO_MANY`), `MANY_TO_MANY` (`JOIN_FANOUT:MANY_TO_MANY`), `PARTIAL_REF` (overlap fraction $\eta \in (0,1)$, implemented via `REFERENTIAL_CORRELATION`), `SKEWED_FANOUT` (shared hot keys with Zipf skew $\alpha$), and `DISJOINT_RANGE` (shifted near-disjoint key domains).
-- **Parameterized Data Generation IR (PDG-IR) & Scaling Policies**:
-  - Separates generation semantics $\mathcal{G} = (\mathcal{S}, \mathcal{M}, \mathcal{R}, \boldsymbol{\pi})$ from materialized rows $D_s = \mathrm{Instantiate}(\mathcal{G}, s)$ (`pdg_ir.yaml`), enabling rapid compact exploration at $s_0 = 1$ and deterministic, distribution-preserving reconstruction at larger scales ($s = 10$).
-  - *PDG-IR Scaling Policies*:
-    - `SCALE_FREQ`: Scales per-key frequencies linearly ($f \propto s$) over a fixed domain and distribution shape ($J_s \simeq s^d J_1$ for $d$-way equality joins).
-    - `SCALE_DOMAIN`: Expands key domains or ranges linearly ($\propto s$), preserving per-key fanout $f$ in `PARENT_CHILD` ($J_s \propto s$) or relative range gaps in `DISJOINT_RANGE`.
-    - `SCALE_DEP`: Reapplies functional maps $g(\cdot)$, rank couplings $r_s$, or conditional trigger patterns across $s n$ rows.
-    - `SCALE_OVERLAP`: Scales matched and unmatched key pools proportionally ($\propto s$) to preserve overlap fraction $\eta$.
-- **Data-Aware Query & One-Step Equivalent Variant Generation**:
-  - *Zero-Query In-Memory Profiling*: Extracts an in-memory profile $\Phi_D$ (value histograms $h_c$, CDFs $F_c$, and sorted per-key frequencies $f_X(k)$) in a single $O(|D|)$ pass without issuing DBMS queries.
-  - *Data-Aware Predicate Binding*: Samples shape-aware target bands $I = [l, u]$ ($[10, 40{,}000]$ intermediate rows for result-collapsing queries with `DISTINCT`, `GROUP BY`, aggregates, or `LIMIT`; $[10, \min(8{,}000, \max(3{,}000, 8n_0))]$ for plain `SELECT` queries), builds candidate pools $\Theta_j$ ($|\Theta_j| \le 6$) from heavy hitters/quantiles or `FUNC_MAP` projections $g(a)$, and executes a 2-pass bounded coordinate search over materialization-free post-filter join cardinality estimates $m_B(\boldsymbol{\theta})$. Applied with probability $p_{\mathrm{bind}} = 0.5$ across $N = 64$ base queries per database.
-  - *One-Step Equivalent Transformations*: Generates up to $M = 16$ equivalent variants $Q'_{i,j} \equiv Q_i$ per base query within the same DBMS, each applying one localized intervention: either a **DBMS-native optimizer hint** (join ordering: `JOIN_ORDER`, `JOIN_PREFIX`/`SUFFIX`, `STRAIGHT_JOIN`; join methods: `HASH_JOIN`, `BKA`, `NO_BNL`, `MERGE_JOIN`, `INL_JOIN`; access paths: `INDEX`/`NO_INDEX`, `ORDER_INDEX`, `GROUP_INDEX`, `INDEX_MERGE`) or a **one-step semantics-preserving query rewrite** (`maxRewriteSteps=1`) from **650 SMT-verified WeTune static equivalence rules** after rendering schema constraints (`PRIMARY KEY`, `UNIQUE`, `NOT NULL`) into WeTune-compatible DDL.
+- **Multi-Granularity Database Generation**: Co-designs schemas, indexes, and distributions on compact instances (100–1,000 rows/table at exploration scale $s_0 = 1$) across single-column distributions (`UNIFORM`, `GAUSSIAN`, `ZIPF`, `LOW_NDV`, `MONOTONIC`, `NULL_HEAVY`, `POINT_SPIKE`), intra-table dependencies (`FUNC_MAP`, `RANK_COUPLE`, `COND_PATTERN`), and inter-table relationships (`PARENT_CHILD`, `MANY_TO_MANY`, `PARTIAL_REF`, `SKEWED_FANOUT`, `DISJOINT_RANGE`).
+- **PDG-IR & Scaling Policies**: Separates generation semantics (`pdg_ir.yaml`) from materialized rows $D_s = \mathrm{Instantiate}(\mathcal{G}, s)$ to enable deterministic scale-up (`SCALE_FREQ`, `SCALE_DOMAIN`, `SCALE_DEP`, `SCALE_OVERLAP`) from $s_0 = 1$ to $s = 10$.
+- **Zero-Query Profiling & Predicate Binding**: Extracts an $O(|D|)$ in-memory profile $\Phi_D$ and binds literal constants via a 2-pass bounded search over cardinality estimates ($p_{\mathrm{bind}} = 0.5$, $N = 64$ base queries/DB).
+- **One-Step Equivalent Variants**: Produces up to $M = 16$ equivalent queries per base query via **DBMS-native optimizer hints** (join order, join method, access path) or **one-step WeTune static equivalence rewrites** from **650 SMT-verified rules**.
 
 ### 2. Two-Stage Performance Oracle (Section 5)
 
-- **Stage I: Cost–Runtime Screening**:
-  - Invokes `EXPLAIN` on $(Q, Q')$ to obtain $(P_{\mathrm{d}}, C_{\mathrm{d}})$ and $(P', C')$, skipping execution immediately when normalized physical plans match ($\mathrm{Norm}(P_{\mathrm{d}}) = \mathrm{Norm}(P')$).
-  - Otherwise executes $(Q, Q')$ on the compact instance $D$ (with a 5 s Stage I query timeout) to compute estimated-cost ratio $\rho_C = C_{\mathrm{d}} / C'$ and measured runtime ratio $\rho_T = T_{\mathrm{d}} / T'$, mapping $(\rho_C, \rho_T)$ onto a **$3 \times 3$ cost–runtime classification grid** with similarity bands $(\tau_C, \tau_T) = (1.1, 1.3)$.
-  - Admits candidates across five active diagnostic classes using permissive admission gates:
-    - *Runtime-Gap Classes* (**A**: missed better plan, **D**: cost blind spot, **G**: cost inversion) admitted when $\rho_T \ge \theta_T$ ($\theta_T = 3$), **without an absolute-time floor** so sub-millisecond compact slowdowns are retained.
-    - *Cost-Rescued Classes* (**A**, **B**: overhead-masked, **C**: startup crossover) admitted when $\rho_C \ge \theta_C$ ($\theta_C = 10$), rescuing optimizer-preferred plans whose runtime savings are masked on compact data.
-    - Remaining cells (**E, F, H, I**) are discarded at zero Stage II cost.
-- **Stage II: Deduplication and Targeted Validation**:
-  - *L1 Plan-Pair Deduplication*: Encodes `EXPLAIN` plans into normalized physical operator trees $\mathrm{Norm}(\cdot)$ (retaining operator type, access path, join algorithm, structural flags, and descendant base-relation scope while stripping literals, aliases, and cost/row estimates) and collapses candidates per Stage I class sharing an identical relation-scoped directed plan difference from $\mathrm{Norm}(P_{\mathrm{d}})$ to $\mathrm{Norm}(P')$.
-  - *L2 Plan-Delta Clustering*: Strips concrete relation scopes and index names to form the schema-agnostic plan delta $\Delta(P_{\mathrm{d}}, P') = (\mathcal{O}(P_{\mathrm{d}}) \setminus \mathcal{O}(P'), \mathcal{O}(P') \setminus \mathcal{O}(P_{\mathrm{d}}), \delta_{\mathrm{ord}}(P_{\mathrm{d}}, P'))$, clustering candidates per Stage I class via complete-linkage weighted Jaccard similarity at threshold $\tau_{\mathrm{sim}} = 0.70$ into **L2 families** and selecting one top-ranked representative per family.
-  - *L3 Repeated Execution and Selective Scale-Up*: Evaluates each L2 representative using **1 warm-up pass + $R = 5$ interleaved replay trials** $(Q, Q', \dots)$ at $1\times$ (filtering transient $1\times$ jitter on runtime-admitted candidates while routing cost-rescued candidates directly to scale-up), then selectively reconstructs $D_s$ at scale $s = 10$ via PDG-IR, rebuilds indexes, runs `ANALYZE`, and repeats interleaved replay under timeout guard $T_{\max} = 20\;\mathrm{s}$. Using validation thresholds $\tau_{\mathrm{val}} = 3$, amplification factor $\gamma = 2$, and minimum scaled absolute gap $\delta_{\min} = 5\;\mathrm{ms}$, L3 emits validated **Potential Performance Issues (PPIs)** with verdicts `Amplified`, `Activated`, or `Sustained`.
+- **Stage I — Cost–Runtime Screening**: Runs `EXPLAIN` to prune identical normalized plans early; otherwise executes $(Q, Q')$ on compact data (5 s timeout) and maps cost/runtime ratios $(\rho_C, \rho_T)$ onto a $3 \times 3$ grid (`(1.1, 1.3)` bands). Admits **Runtime-Gap** cells (**A, D, G**) when $\rho_T \ge 3$ (without an absolute-time floor) and **Cost-Rescued** cells (**A, B, C**) when $\rho_C \ge 10$; discards **E, F, H, I**.
+- **Stage II — L1/L2 Consolidation & L3 Scale-Up**:
+  - **L1**: Collapses exact relation-scoped normalized plan-pair differences per Stage I cell.
+  - **L2**: Clusters schema-agnostic plan deltas $\Delta(P_{\mathrm{d}}, P')$ via complete-linkage weighted Jaccard ($\tau_{\mathrm{sim}} = 0.70$) and selects top-ranked representatives.
+  - **L3**: Runs interleaved `1×` replay (1 warm-up + 5 rounds), then selectively rebuilds $D_{10}$ via PDG-IR ($T_{\max} = 20\;\mathrm{s}$, $\tau_{\mathrm{val}} = 3$, $\gamma = 2$, $\delta_{\min} = 5\;\mathrm{ms}$) to emit validated PPIs (`Amplified`, `Activated`, `Sustained`).
 
 ---
 
@@ -46,6 +64,10 @@ Across five widely used production DBMSs (**MySQL**, **MariaDB**, **TiDB**, **Co
 
 ```text
 PUFFER/
+├── assets/                                  # Project emblem and README visual assets
+├── ARTIFACT_EVALUATION.md                   # Paper Claims-to-Artifacts mapping & offline verification guide
+├── CITATION.cff                             # Citation metadata for GitHub's "Cite this repository"
+├── docker/                                  # Single-command Docker Compose quickstart (Stage I + Stage II)
 ├── pom.xml                                  # Maven build configuration (Java 11 core)
 ├── README.md                                # Project documentation, setup guide, and 56-bug catalog
 ├── LICENSE.md                               # MIT License
@@ -77,6 +99,7 @@ PUFFER/
 │   ├── run-perfhint-threshold-campaign.sh   # Master threshold campaign orchestrator
 │   └── run_*_sqlancer.sh                    # Per-DBMS campaign wrapper scripts
 ├── examples/
+│   ├── paper_case_studies/                  # 4 self-contained real-world SQL + EXPLAIN case studies (incl. 43,083x & Fixed)
 │   └── stage2_quickstart/                   # Self-contained Stage I witness cases for instant Stage II L1/L2/L3 dry-run
 └── experiments_data/                        # Experimental artifacts, datasets, and bug reproductions
     ├── bug_reports/                         # [RQ1] Machine-readable summary CSVs & 56 official issue tracker links
@@ -94,10 +117,24 @@ PUFFER/
 - **Apache Maven 3.6+**
 - **Python 3.11+** (or **Python 3.9+** with `pip install -r scripts/pdg_validation/requirements.txt`, for Stage II offline L1/L2/L3 scripts in `scripts/pdg_validation/`)
 - Target DBMS instances: **MySQL 9.7.1**, **MariaDB 12.3.2**, **TiDB v8.5.0**, **CockroachDB v26.2.2**, or **OceanBase v4.5.0.0**
+- **Optional (Containerized Quickstart)**: **Docker Engine + Docker Compose v2** if running **Option C** below (bundles JDK 17, Maven/Gradle build, Python Stage II dependencies, and `mysql:9.7.1` with zero host setup)
 
-### 2. Building the Core PUFFER Engine
+### 2. Download Prebuilt Release Bundle (Optional, Zero-Build)
 
-From the repository root, compile and package the fat JAR using Maven:
+If you prefer to skip local Maven and Gradle builds, download the latest `puffer-<tag>-prebuilt.tar.gz` archive from [**GitHub Releases**](https://github.com/ZhaoyungZhang/PUFFER/releases/latest) (also accessible from the repository's **Releases** sidebar) and extract it into the repository root:
+
+```bash
+# Example for release v1.0.0 (run inside the PUFFER repository root):
+curl -fLO https://github.com/ZhaoyungZhang/PUFFER/releases/download/v1.0.0/puffer-v1.0.0-prebuilt.tar.gz
+tar -xzf puffer-v1.0.0-prebuilt.tar.gz
+rm puffer-v1.0.0-prebuilt.tar.gz
+```
+
+This extracts `target/sqlancer-2.0.0.jar`, `target/lib/`, and the prebuilt `tools/wetune-static-worker/` distribution directly into the expected paths so you can jump straight to [Running PUFFER](#running-puffer). *(Note: `target/sqlancer-2.0.0.jar` loads runtime dependencies from the sibling `target/lib/` directory—keep them together if moving the JAR.)*
+
+### 3. Building the Core PUFFER Engine from Source
+
+From the repository root, compile and package the core JAR and dependencies using Maven:
 
 ```bash
 mvn clean package -DskipTests
@@ -105,13 +142,9 @@ mvn clean package -DskipTests
 
 This produces `target/sqlancer-2.0.0.jar` and copies runtime dependencies into `target/lib/`.
 
-### 3. Building the WeTune Static Rewrite Worker (`tools/wetune-static-worker`)
+### 4. Building the WeTune Static Rewrite Worker (`tools/wetune-static-worker`)
 
-PUFFER integrates WeTune's static bank of 650 SMT-verified equivalence rules through an isolated Java 17 subprocess (`tools/wetune-static-worker`) communicating over JSONL.
-
-To make the repository **100% self-contained and immune to external GitLab network issues**, we have committed the 5 prebuilt WeTune core JARs (`common-0.1.jar`, `sql-0.1.jar`, `stmt-0.1.jar`, `spes-0.1.jar`, `superopt-0.1.jar`, plus `z3-4.8.9.jar`, ~3.4 MB total) directly in [`third_party/wetune/lib/`](third_party/wetune/lib) along with the rule bank [`third_party/wetune/wtune_data/prepared/rules.txt`](third_party/wetune/wtune_data/prepared/rules.txt).
-
-Build and verify the worker in one step (requires **Java 17+**):
+Prebuilt WeTune core JARs (`~3.4 MB`) and the 650-rule bank are vendored in [`third_party/wetune/`](third_party/wetune/) for offline builds ([provenance & licenses](third_party/wetune/README.md)). Build and verify the worker (**Java 17+**):
 
 ```bash
 cd tools/wetune-static-worker
@@ -122,33 +155,32 @@ cd tools/wetune-static-worker
 cd ../..
 ```
 
-*(See [`third_party/wetune/README.md`](third_party/wetune/README.md) for upstream provenance and license details of the bundled WeTune Apache-2.0 JARs, Z3 MIT JAR, and 650-rule bank.)*
-
 ---
 
 ## Running PUFFER
 
-### Option A: Using Campaign Wrapper Scripts (Recommended)
+### Option A: Using Campaign & Pipeline Scripts (Recommended)
 
-The campaign wrapper scripts under [`scripts/`](scripts/) and [`configs/`](configs/) automatically manage DBMS connection settings, WeTune worker preflight checks, and Stage I candidate snapshots:
+The wrapper scripts under [`scripts/`](scripts/) and YAML configs under [`configs/`](configs/) automatically manage DBMS connection settings, WeTune static-worker preflight checks, and Stage I candidate snapshots (with `DATA_ABLATION_PROFILE=full` enabled by default and QPG disabled):
 
 ```bash
-# Quick single-seed smoke test against a running MySQL 9.7.1 instance:
-./scripts/run_mysql_9_7_1_sqlancer.sh --config configs/mysql-9.7.1-qpg-perfhint-optimistic.properties smoke
+# Quick single-seed Stage I smoke test against a running MySQL 9.7.1 instance:
+./scripts/run_mysql_9_7_1_sqlancer.sh smoke
 
-# Full QPG-guided campaign on MySQL 9.7.1 or MariaDB 12.3.2 (with WeTune static rewrites):
-./scripts/run_mysql_9_7_1_sqlancer.sh --config configs/mysql-9.7.1-qpg-perfhint-optimistic.properties qpg-campaign
-./scripts/run_mariadb_12_3_2_sqlancer.sh --config configs/mariadb-12.3.2-qpg-perfhint-wetune-1w.properties qpg-campaign
+# Standard Stage I campaigns (add PERF_QUERY_REWRITE_PROVIDER=wetune-static to enable WeTune rewrites):
+PERF_QUERY_REWRITE_PROVIDER=wetune-static ./scripts/run_mysql_9_7_1_sqlancer.sh campaign
+PERF_QUERY_REWRITE_PROVIDER=wetune-static ./scripts/run_mariadb_12_3_2_sqlancer.sh campaign
+PERF_QUERY_REWRITE_PROVIDER=wetune-static ./scripts/run_tidb_8_5_0_sqlancer.sh campaign
+PERF_QUERY_REWRITE_PROVIDER=wetune-static ./scripts/run_cockroachdb_26_2_sqlancer.sh campaign
+PERF_QUERY_REWRITE_PROVIDER=wetune-static ./scripts/run_oceanbase_4_5_sqlancer.sh campaign
 
-# Full QPG-guided campaigns on TiDB v8.5.0, CockroachDB v26.2.2, or OceanBase v4.5.0.0:
-./scripts/run_tidb_8_5_0_sqlancer.sh --config configs/tidb-8.5.0-qpg-perfhint-wetune-1w.properties qpg-campaign
-./scripts/run_cockroachdb_26_2_sqlancer.sh --config configs/cockroachdb-26.2-qpg-perfhint-wetune-1w.properties qpg-campaign
-./scripts/run_oceanbase_4_5_sqlancer.sh --config configs/oceanbase-4.5.0-qpg-perfhint-wetune-1w.properties qpg-campaign
+# End-to-end Stage I + Stage II (L1/L2/L3) evaluation driver (full + wetune-static + PDG-IR scale-up):
+python3 scripts/run_ablation_experiment.py --config configs/mysql-data-ablation.yaml
 ```
 
 ### Option B: Direct Java CLI Invocation
 
-You can also invoke `target/sqlancer-2.0.0.jar` directly with the `PERFORMANCE_HINT` oracle using the paper's default parameters (100–1,000 initial rows per table at $s_0 = 1$, $N = 64$ base queries per database, predicate binding probability $p_{\mathrm{bind}} = 0.5$, Stage I similarity bands $(\tau_C, \tau_T) = (1.1, 1.3)$, admission gates $(\theta_T, \theta_C) = (3.0, 10.0)$, and a 5 s Stage I query timeout; the `0.2 ms` / `0.5 ms` parameters in `configs/*.yaml` and `configs/*.properties` act solely as a sub-millisecond clock-jitter/divide-by-zero guard rather than the 5 ms+ absolute runtime floors used by compact runtime-only oracles (Section 6.5)):
+Invoke `target/sqlancer-2.0.0.jar` directly using the paper's default Stage I parameters ($100\text{–}1{,}000$ rows/table at $s_0 = 1$, $N = 64$, $p_{\mathrm{bind}} = 0.5$, $\tau_C = 1.1$, $\tau_T = 1.3$, $\theta_T = 3.0$, $\theta_C = 10.0$, 5 s timeout; the `0.2 ms`/`0.5 ms` flags below only guard clock jitter/division by zero):
 
 ```bash
 java -jar target/sqlancer-2.0.0.jar \
@@ -174,6 +206,33 @@ java -jar target/sqlancer-2.0.0.jar \
   --perf-report-harmful-runtime-ratio 3.0 \
   --perf-report-cost-anomaly-ratio 10.0
 ```
+
+### Option C: Containerized Quickstart via Docker Compose (No Local Setup Required)
+
+If you do not want to install Java, Maven, Python, or a local DBMS on your host, [`docker/docker-compose.quickstart.yml`](docker/docker-compose.quickstart.yml) orchestrates a `mysql:9.7.1` database container together with a lightweight multi-stage PUFFER runtime container (`eclipse-temurin:17-jre-jammy`, ~807 MB):
+
+```bash
+cd docker
+docker compose -f docker-compose.quickstart.yml up --build --abort-on-container-exit
+```
+
+**What it runs & writes automatically:**
+1. Waits for `mysql:9.7.1` healthcheck readiness, verifies `wetune-static-worker` preflight, and runs a 25 s Stage I `campaign` (`DATA_ABLATION_PROFILE=full`, `PERF_QUERY_REWRITE_PROVIDER=wetune-static`, `QPG_ENABLE=0`).
+2. Feeds Stage I candidates (or falls back to [`examples/stage2_quickstart/cases`](examples/stage2_quickstart/cases) if the short window yields none) into Stage II **L1 → L2 → L3** live `1x/10x` validation against the containerized MySQL instance.
+3. Saves readable host outputs under `evaluation/docker_quickstart/stage1/` and `evaluation/docker_quickstart/stage2/` (e.g., `l3/summary.json`).
+
+**Common configuration overrides** (see [`docker/README.md`](docker/README.md) for more):
+- Change campaign duration, workers, or MySQL image:
+  ```bash
+  DURATION_SECONDS=60 MAX_CAMPAIGN_DURATION_SECONDS=60 WORKERS=4 \
+    PUFFER_MYSQL_IMAGE=mysql:9.7.1 \
+    docker compose -f docker-compose.quickstart.yml up --build --abort-on-container-exit
+  ```
+- Behind an HTTP/HTTPS proxy during `docker compose build`: [`docker/Dockerfile`](docker/Dockerfile) automatically honors standard `http_proxy` / `https_proxy` build args for Maven & Gradle without baking proxy settings into the final image (e.g., `docker compose -f docker-compose.quickstart.yml build --build-arg https_proxy=http://127.0.0.1:7890`).
+- Clean up containers and the MySQL data volume afterward:
+  ```bash
+  cd docker && docker compose -f docker-compose.quickstart.yml down -v
+  ```
 
 ### Stage II: Running Offline L1 Deduplication, L2 Clustering, and L3 PDG-IR Scale-Up Validation
 
@@ -215,12 +274,6 @@ python3 scripts/pdg_validation/03_scale_validate.py \
   --amplification-gap-multiplier 2.0 \
   --scaled-min-gap-ms 5.0 \
   --dry-run
-```
-
-Or run the unified online + offline ablation driver:
-
-```bash
-python3 scripts/run_ablation_experiment.py --config configs/mysql-data-ablation.yaml
 ```
 
 ---
@@ -350,4 +403,4 @@ PUFFER uncovered **56 optimizer-induced performance issues** across five product
 
 ## Acknowledgments & License
 
-PUFFER is developed on top of [SQLancer](https://github.com/sqlancer/sqlancer) and incorporates static equivalence rules adapted from [WeTune](https://github.com/VgSg/wetune). This project is released under the [MIT License](LICENSE.md).
+PUFFER is developed on top of [SQLancer](https://github.com/sqlancer/sqlancer) and incorporates static equivalence rules adapted from [WeTune](https://github.com/WeTune/WeTune-code). This project is released under the [MIT License](LICENSE.md).

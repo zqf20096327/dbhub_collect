@@ -90,6 +90,34 @@ The available APIs include:
 - DELETE `/api/accounts/{username}` - Delete a user using username.
 - GET `/api/protected` - Protected controller for testing role-based authorization.
 
+# gRPC
+
+## Postman
+
+- Server reflection of service definition is only available in local development mode.
+
+### Example Messages:
+
+- `Accounts/FindByUserName`
+  ```
+  {
+      "value": "mickey"
+  }
+  ```
+- `Accounts/FindByEmail`
+  ```
+  {
+      "value": "mickey@email.com"
+  }
+  ```
+- `Auth/Login`:
+  ```
+  {
+      "userName": "mickey",
+      "password": ""
+  }
+  ```
+
 # Logs
 
 - logs are available at `/var/log/aspnetcore/logYYYYMMDD_*`

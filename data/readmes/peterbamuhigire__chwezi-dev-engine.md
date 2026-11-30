@@ -1,10 +1,10 @@
 # Chwezi Dev Engine
 
-Use the [software delivery specialist guide](skills/ai/ai-agent-multi-agent-coordination/references/delivery-specialists.md) to assign responsibility from discovery to production and agree the evidence due at handoff.
+Assign discovery and delivery owners with the [specialist guide](skills/ai/ai-agent-multi-agent-coordination/references/delivery-specialists.md) and [technical routes](skills/ai/ai-agent-multi-agent-coordination/SKILL.md#selecting-a-technical-specialist). Diagnose regressions against fixed prompts and held-out cases with [agent evaluation](skills/ai/ai-agent-observability-evaluation/SKILL.md). Review [frontend recovery trials](docs/kaizen/2026-11-28-art-design-kaizen/trials/review.html).
 
-For agent regressions, trace the first observable failure and keep comparison prompts and held-out cases fixed across runs. See [AI agent observability and evaluation](skills/ai/ai-agent-observability-evaluation/SKILL.md).
+To decide which repair tickets deserve next-shift review, [replay the synthetic queue](examples/repair-queue/README.md), inspect site-level counts and compare the staffed rule with a trained text classifier.
 
-Use the [technical specialist routes](skills/ai/ai-agent-multi-agent-coordination/SKILL.md#selecting-a-technical-specialist) to assign a question and identify the evidence due back.
+Build and test the same tool reservation on [iPhone](examples/native-mobile-lending/ios/README.md) and [Android](examples/native-mobile-lending/android/README.md). Both use the [same rule fixtures](examples/native-mobile-lending/shared/README.md) to check that recovering a lost confirmation returns the original receipt.
 
 Chwezi Dev Engine is a catalogue of 171 routed `SKILL.md` files. It helps coding agents and engineers design, build, review, secure and operate software. Skills cover architecture, databases, security, languages, web and mobile clients, AI systems, SaaS, DevOps, game development and GIS.
 
@@ -73,6 +73,7 @@ These small, offline fixtures show what a task route does and where its evidence
 | If you need to… | Start here | Observable result and limit |
 |---|---|---|
 | Train and score a text-label baseline | [`ticket-triage`](skills/languages/python-ml-predictive/examples/ticket-triage/) — run `python skills/languages/python-ml-predictive/examples/ticket-triage/train.py --model "$env:TEMP/ticket-triage-model.json"`, then `python skills/languages/python-ml-predictive/examples/ticket-triage/score.py --model "$env:TEMP/ticket-triage-model.json"` in PowerShell. | Writes a small JSON model and prints held-out fixture predictions and class metrics. It is a deterministic synthetic baseline, not a production classifier. |
+| Check whether closing a route too soon changes its cost | [A* counterexample](skills/languages/algorithm-selection-and-complexity/examples/reopen_probe.py) — run with Python and compare the reported cost with exhaustive paths. |
 | Diagnose a retrieval fixture after negation is lost | [`curated-retrieval`](skills/ai/ai-rag-patterns/examples/curated-retrieval/evaluate.py) — run `python -B skills/ai/ai-rag-patterns/examples/curated-retrieval/evaluate.py`, then add `--drop-negation`. | The negative control exposes a changed retrieval/evaluation result. Lexical matching and exact claim checks do not evaluate generated answers or prove access control. |
 | Review adaptation metadata before use | [`adaptation-review`](skills/ai/ai-evaluation/examples/adaptation-review/review.py) — run `python -B skills/ai/ai-evaluation/examples/adaptation-review/review.py`. | Prints compatibility, duplicate-output and review-status findings from a fixture; it does not load weights, run inference or establish data rights. |
 | Inspect a release recovery scenario | [`release-diagnostics`](skills/languages/python-ml-predictive/examples/release-diagnostics/diagnose.py) — run `python -B skills/languages/python-ml-predictive/examples/release-diagnostics/diagnose.py`. | Prints fixture diagnoses and in-memory promotion/replay outcomes; no persistent service is changed. |

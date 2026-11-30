@@ -27,7 +27,7 @@ Notably, I also favor modern hardware with support for a wider range SIMD instru
 
 > [!IMPORTANT]  
 > The numbers in the tables below are provided for reference only and may vary depending on the CPU, compiler, dataset, and tokenization method.
-> The folder tables cover Intel Xeon6 Granite Rapids, AWS Graviton4 and Apple M5 Pro CPUs and the 188× Nvidia SM120 Blackwell-based __RTX PRO 6000__ GPU, using Rust with `-C target-cpu=native` optimization flag.
+> The folder tables cover several CPUs and GPUs, using Rust with `-C target-cpu=native` optimization flag.
 > To replicate the results, please refer to the [Replicating the Results](#replicating-the-results) section below.
 
 ## Benchmarks at a Glance
@@ -390,7 +390,7 @@ uv run --group sort --with-requirements requirements-cuda.txt sort/bench.py
 The StringZilla GPU rows need the same pinned revision built with its CUDA backends, `native` compiling for the visible GPU:
 
 ```sh
-uv pip install "stringzilla @ git+https://github.com/ashvardanian/StringZilla@c539a4083d54319c522206d4af14a1a3e72ea9d7" \
+uv pip install "stringzilla @ git+https://github.com/ashvardanian/StringZilla@ebe1f4e0620efcb851942102bbd6ed41f5976c79" \
     -C cmake.define.STRINGZILLA_CUDA_ARCH=native
 ```
 

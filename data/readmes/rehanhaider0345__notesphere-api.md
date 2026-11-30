@@ -8,6 +8,10 @@ The React frontend lives in [notesphere-frontend](https://github.com/rehanhaider
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Render](https://img.shields.io/badge/Render-46E3B7?logo=render&logoColor=black)
 
+<a href="https://notesphere-plum.vercel.app"><img src="https://raw.githubusercontent.com/rehanhaider0345/notesphere-frontend/main/docs/tour.gif" alt="The NoteSphere app that this API powers" width="100%" /></a>
+
+<sub>The [NoteSphere app](https://notesphere-plum.vercel.app) that this API powers.</sub>
+
 **Base URL:** `https://notesphere-api.onrender.com`
 
 ## Stack

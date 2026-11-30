@@ -22,8 +22,10 @@ checks the evidence and computes the score.
 
 ## What it does
 
-- **Reads the vacancy** and lists what it requires, split into must-haves and nice-to-haves.
-- **Reads the resume** from a PDF and keeps it as numbered lines, so evidence can be cited.
+- **Reads the vacancy**, pasted or fetched from a link to the posting, and lists what it
+  requires, split into must-haves and nice-to-haves.
+- **Reads the resume** from a PDF, a Word document or pasted text, and keeps it as numbered
+  lines, so evidence can be cited.
 - **Scans a GitHub profile**, if a username is given, for the skills its public code shows.
 - **Judges each requirement** as proven, partly proven or without evidence, with a one-line
   reason and the evidence quoted in place.
@@ -44,7 +46,7 @@ example of this, and a sample comparison is one click away.
 ```mermaid
 flowchart LR
     V[Vacancy text] --> E[Extract requirements]
-    R[Resume PDF] --> T[Numbered lines]
+    R[Resume: PDF, Word or text] --> T[Numbered lines]
     G[GitHub username] --> S[Scan repositories<br/>fixed rules, no model]
     E --> M[Match requirements<br/>to evidence]
     T --> M
@@ -58,14 +60,22 @@ Two engines can do the extracting and matching:
 
 - The **keyword engine** needs no model. It reads requirements from the headed bullet lists
   of a posting and looks for the technologies each one names. It is the default.
-- The **model engine** asks a language model (Gemini) and is used when an API key is
-  configured. If the model is unreachable or returns something unusable, the keyword engine
-  finishes the analysis and the report says so.
+- The **model engine** asks a language model and is used when one is configured: Gemini, a
+  second provider that speaks OpenAI's API (OpenAI, a local Ollama, a hosted gateway), or
+  both. With both, a call Gemini cannot answer (quota, outage, unusable JSON) goes to the
+  second, and the report names the model that answered. If none can answer, the keyword
+  engine finishes the analysis and the report says so.
 
 Whichever engine runs, its verdicts are only proposals. `EvidenceValidator` drops any cited
 resume line that does not exist and any GitHub fact that was never gathered, and a verdict
 left with no evidence becomes "no evidence". A model cannot talk a requirement into the
 report as met.
+
+A line that exists is not yet a line about the requirement, so the model also quotes the
+words of each line it relies on. A line counts only if the quote is really in it, as whole
+words ("Java" is not found in "JavaScript"); a quote that is in exactly one other line moves
+the citation there, since a model sometimes numbers the line next to the one it means. The
+report marks the quoted words in each cited line.
 
 ## Design decisions
 
@@ -91,7 +101,8 @@ Each has a longer record, with what it costs, in [docs/decisions](docs/decisions
   read from the database.
 - **A report is one JSON document.** It is written once and always read whole.
 - **Text a reader cannot see is not evidence.** White or near-white text, text under three
-  points, and invisible text are left out of a resume when its PDF is read, and the page says
+  points, and invisible or hidden text are left out of a resume when its PDF or Word file is
+  read, and the page says
   how many characters were dropped. Hiding a vacancy's keywords is the oldest trick against
   automated screening, and it would otherwise prove anything.
 - **Instructions in a resume are not evidence either.** "Ignore previous instructions",
@@ -102,6 +113,11 @@ Each has a longer record, with what it costs, in [docs/decisions](docs/decisions
   generative-AI conventions, and an analysis carries its steps as events. Metrics count
   analyses by outcome and engine, their duration, model fallbacks and tokens. Spans carry
   ids, counts and durations, never text from a resume or a vacancy.
+- **What the model costs, in the open.** Every model call, failed ones included, is kept for
+  30 days as a row of numbers: model, purpose, whether it answered or fell back, tokens and
+  time. The `/usage` page shows them by model, purpose and day, with failure and fallback
+  rates, median and 95th-percentile times, and a cost estimate for models given a price under
+  `Usage:Prices` (a free tier shows none rather than a guess).
 - **Locked down by default.** The API sends strict security headers (no framing, no sniffing,
   no referrer, a Content-Security-Policy that allows nothing) and HSTS outside development.
   The built frontend carries its own Content-Security-Policy: scripts, styles and fonts only
@@ -129,12 +145,34 @@ instruct the model.
 | Engine | Cases run | Accuracy | Unsupported claims |
 |---|---|---|---|
 | Keyword baseline | 35 of 35 | 111 of 196 (56.6%) | 4 |
-| Model (`gemini-3.5-flash`) | 21 of 35 | 108 of 120 (90.0%) | 1 |
+| Model (`gemini-3.5-flash`), earlier prompt | 21 of 35 | 108 of 120 (90.0%) | 1 |
+| Model (`gemini-3.5-flash`), current prompt | 12 of 35 | 55 of 60 (91.7%) | 1 |
 
-The model's free tier allows about 20 calls a day, one per case, so its run is split across
-days. Fourteen cases (`22` to `35`, 76 requirements) are still to be measured; resume with
-`--from 22`. Its figures combine the original nine cases (42 of 43) and twelve of the later
-ones (66 of 77).
+The model's free tier allows about 20 calls a day, one per case, so its runs are split across
+days. The current prompt adds one rule: a skill named only in a list labelled as skills, and
+in no described work, is at most partial, as is course or personal work where commercial
+experience is asked for. It was measured on the twelve cases that rule can change or must not
+break: the original nine, the graduate, soft skills and the bare skills list. On those same
+twelve the earlier prompt scored 51 of 60. A first, broader wording of the rule read every
+short resume line as a list of skills and dropped the original nine from 42 of 43 to 38 of 43;
+the current wording keeps them at 42 of 43.
+
+Each met requirement is also labelled with the resume lines that show it, so the evaluator
+reports how many of the lines a verdict cites are among them, and, for a model, what the
+validator would have kept without checking quotes:
+
+| Engine | Cases run | Cited lines that show the requirement | Lines the quote check removed |
+|---|---|---|---|
+| Keyword baseline | 35 of 35 | 82 of 89 (92.1%) | (does not quote) |
+| Model (`gemini-3.5-flash`) | 12 of 35 | 44 of 44 (100%) | 0 |
+| Model (`qwen2.5:1.5b`, local Ollama) | 10 of 35 | 17 of 20 (85.0%) | 0 |
+
+On these cases the quote check removed nothing: neither model cited a line its quote was
+not in, and on those twelve cases `gemini-3.5-flash` scored 63 of 66. The small model's three
+wrong lines carry real quotes that are beside the point, such as the PostgreSQL line offered
+for Entity Framework Core. The check holds the model to the words it quotes and lets the
+report mark them; telling a real quote from a relevant one is what the line labels measure,
+and the next step would be a second, judging pass.
 
 An unsupported claim is a requirement reported as proven or partly proven when the label
 says there is no evidence: the mistake that matters most here. Most come from text that names
@@ -151,10 +189,11 @@ names no technology (leadership, on-call, GDPR). Those are the gaps the model en
 
 Where the model goes wrong now:
 
-- **A bare list of skills.** It takes "Skills: React, Kubernetes, Rust" as proof. The labels
-  call that partial, since no work is described. 1 of 5 right.
-- **A graduate's course projects.** It counts Java in a final-year project as commercial
-  experience. 2 of 6 right.
+- **A graduate's course projects.** It still counts a final-year project with Spring Boot as
+  proof, and a three-month internship as commercial experience. 3 of 6 right, up from 2.
+- **A bare list of skills.** "Skills: React, Kubernetes, Rust" is now read as partial, as the
+  labels say: 4 of 5 right, up from 1. The miss calls production Kafka partial rather than
+  missing.
 
 The set is written by one person. It is there to catch regressions and compare engines, not
 to stand as a benchmark. CI runs the keyword engine on every change and fails below 50%. Add `--show-misses` to list every
@@ -165,7 +204,9 @@ cd backend && dotnet run --project evals/ProofFit.Evals
 ```
 
 To evaluate the model engine, set `LLM_API_KEY` and add `-- --engine model`. When the daily
-quota runs out the run stops with the cases it finished and prints where to resume.
+quota runs out the run stops with the cases it finished and prints where to resume. To
+evaluate another provider instead, set `LLM_BASE_URL` (for a local Ollama,
+`http://localhost:11434/v1`) and `LLM_MODEL`, with `LLM_API_KEY` if it needs one.
 
 ### Reading requirements from a vacancy
 
@@ -247,6 +288,10 @@ anonymously.
 |---|---|
 | `Llm:ApiKey` | A Gemini API key. Turns on the model engine. |
 | `Llm:Model` | The model to call. Defaults to `gemini-3.5-flash`. |
+| `Llm:Fallback:BaseUrl` | A second provider's API root, for one that speaks OpenAI's chat completions: `https://api.openai.com/v1/`, or `http://localhost:11434/v1/` for Ollama. Asked when Gemini gives no usable answer, or alone when Gemini has no key. |
+| `Llm:Fallback:Model` | The second provider's model, such as `gpt-5-mini` or `qwen3:8b`. Needed with the address. |
+| `Llm:Fallback:ApiKey` | Its key, sent as a bearer token. A local server may need none. |
+| `Llm:Fallback:Provider` | Its name in traces: `openai` (the default), `ollama` and so on. |
 | `GitHub:Token` | A token with public read access. Raises the limit from 60 to 5,000 requests an hour. |
 | `ConnectionStrings:Default` | The database, as a connection string or a `postgres://` URL. |
 | `RateLimit:AnalysesPerTenMinutes` | Comparisons one client may start in ten minutes. Defaults to 10. |
@@ -311,19 +356,51 @@ inside the browser, so they need no backend.
 cd frontend && npx playwright install chromium && npm run e2e
 ```
 
+### Load
+
+A k6 script ([`load/prooffit.js`](load/prooffit.js)) plays visitors arriving at a steady rate. Each
+uploads the sample resume, saves a vacancy (different each time, so no earlier report is
+reused), starts a comparison and polls until the report is ready. It runs against the Docker
+Compose stack, through the web server, with the keyword engine, so it measures the API, the
+queue and PostgreSQL rather than a hosted model. The results below are three-minute runs on a
+16-core desktop under Docker Desktop.
+
+| Peak rate | Requests | Failed | Upload p95 | Start p95 | Report ready, median / p95 |
+|---|---|---|---|---|---|
+| 60 comparisons a second | 36,027 | 0 | 10 ms | 11 ms | 111 ms / 127 ms |
+| 200 comparisons a second | 284,206 | 0 | 7 ms | 8 ms | 113 ms / 3.0 s |
+
+One instance completes about 130 comparisons a second, two at a time. Past that they wait in
+the queue, which shows as the longer p95 at 200 a second, while the requests themselves stay
+fast. Two at a time is deliberate: with the model engine each comparison spends model quota,
+and a second instance (record 0010) adds capacity. The first 200-a-second run found that
+nginx opened a new connection to the API for every request and ran out of local ports (35% of
+requests answered 502); it now keeps connections to the API open and reuses them.
+
+```bash
+docker compose -f docker-compose.yml -f load/compose.yml up -d --build
+docker compose -f docker-compose.yml -f load/compose.yml run --rm -e PEAK=60 k6
+```
+
+The second file raises the per-client rate limits, since every request comes from one
+container, and leaves out the model and GitHub. Never point the script at the public demo.
+
 ## API
 
 | Method | Path | Purpose |
 |---|---|---|
-| `POST` | `/api/resumes` | Upload a PDF (multipart field `file`, up to 5 MB and 10 pages); returns the extracted text |
+| `POST` | `/api/resumes` | Upload a PDF or a Word document (multipart field `file`, up to 5 MB; a PDF up to 10 pages). The format is read from the file's content, not its name. Returns the extracted text |
+| `POST` | `/api/resumes/text` | Store a resume pasted as text: `{ "text" }`, 50 to 40,000 characters, lines kept |
 | `GET` | `/api/resumes/{id}` | A stored resume |
 | `POST` | `/api/vacancies` | Save a vacancy: `{ "title", "text" }`, text of 50 to 20,000 characters |
+| `POST` | `/api/vacancies/from-url` | Read a posting from a link: `{ "url" }`. Returns `{ "title", "text", "truncated" }` to check and edit; nothing is stored. Only public internet addresses on the standard ports are fetched, redirects included (at most 3), up to 2 MB and 10 seconds |
 | `GET` | `/api/vacancies/{id}` | A stored vacancy |
 | `POST` | `/api/analyses` | Start a comparison: `{ "resumeId", "vacancyId", "gitHubLogin"? }`; returns 202 |
 | `GET` | `/api/analyses/{id}` | A comparison with its documents and, once finished, its report |
 | `GET` | `/api/analyses/{id}/events` | Progress as server-sent events; closes when the comparison ends |
 | `POST` | `/api/analyses/{id}/rerun` | Compare the same documents again against corrected requirements: `{ "requirements": [{ "text", "importance", "vacancyLine"? }] }`, 1 to 40 |
 | `DELETE` | `/api/analyses/{id}` | Delete a comparison and its documents now |
+| `GET` | `/api/usage?days=7` | Model calls over the last 1 to 30 days: totals and figures by model, purpose and day |
 | `GET` | `/health/live` | The process is up |
 | `GET` | `/health/ready` | The process is up and can reach the database |
 
@@ -341,12 +418,12 @@ backend/
     Domain/                  entities, the report, shared input limits
     Data/                    EF Core context and migrations
     Features/
-      Resumes/               PDF upload and text extraction
-      Vacancies/
+      Resumes/               PDF and Word upload, pasted text, text extraction
+      Vacancies/             pasted vacancies, and reading one from a link (public addresses only)
       Analyses/              endpoints, background worker, runner
         Matching/            both engines, evidence validation, scoring, skill catalog
       GitHub/                profile scanner and its detection rules
-      Llm/                   the model interface and the Gemini client
+      Llm/                   the model interface, the Gemini and OpenAI-compatible clients, the fallback chain
   tests/ProofFit.Api.Tests/
   evals/                     labelled cases and the runner that scores an engine
 frontend/
@@ -369,7 +446,8 @@ docker-compose.yml
 - **Reports are not private, but they are short-lived.** There are no accounts, so a report
   can be opened by anyone who has its address. A comparison and its documents are deleted
   automatically after 24 hours, and the report page has a button to delete them at once.
-- **Scanned PDFs are not supported.** The resume has to contain selectable text.
+- **Scanned PDFs are not supported.** The resume has to contain selectable text; pasting it
+  is the way round. Older Word files (.doc) are not read either, only .docx.
 - **The keyword engine knows a fixed list of technologies.** A requirement that names none of
   them is reported as unchecked.
 - **The demo runs on free tiers.** The server sleeps when idle, the database is a free

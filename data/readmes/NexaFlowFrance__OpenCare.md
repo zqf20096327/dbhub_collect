@@ -4,7 +4,7 @@
   <p><strong>The open-source, self-hosted care coordination app for family caregivers</strong><br>
   Coordinate the circle around an elderly loved one. On your server, with your data.</p>
 
-  🇬🇧 <strong>English</strong> · 🇫🇷 <a href="README.fr.md">Français</a>
+  🇬🇧 <strong>English</strong> · 🇫🇷 <a href="README.fr.md">Français</a> · 🇪🇸 <a href="README.es.md">Español</a>
 
   [![Release](https://img.shields.io/github/v/release/NexaFlowFrance/OpenCare?color=3E6B54&label=version)](https://github.com/NexaFlowFrance/OpenCare/releases/latest)
   [![CI](https://img.shields.io/github/actions/workflow/status/NexaFlowFrance/OpenCare/ci.yml?branch=main&label=CI)](https://github.com/NexaFlowFrance/OpenCare/actions/workflows/ci.yml)
@@ -38,7 +38,7 @@ All on **your** server: the health data of a vulnerable person should not live o
 | 📔 **Care journal** | The digital liaison book: timestamped entries with photos, real time on every device (WebSocket). The heart of the app |
 | 💊 **Medications** | Treatments and schedules, intake confirmation written to the journal, prescription renewal alerts |
 | 📅 **Shared calendar** | Visits, medical appointments, nurse rounds, recurrences, reminders, iCal export (.ics / webcal) |
-| ❤️ **Health tracking** | Hand-entered vitals (weight, blood pressure, pain, mood, temperature, glucose), curves over time |
+| ❤️ **Health tracking** | Hand-entered vitals (weight, blood pressure, pain, mood, temperature, glucose, oxygen saturation, heart rate), curves over time |
 | ✅ **Tasks and shopping** | Who does what this week, plus a shared shopping list the home aide can use too |
 | 💬 **Messages** | Circle thread and direct messages, attachments |
 | 📁 **Documents and contacts** | Prescriptions, reports, insurance, legal papers; the circle address book (GP, nurse, the neighbour who has the key) |

@@ -87,7 +87,9 @@ terchess --choose-engine
 
 Use `terchess --choose-engine` to reopen the Stockfish selector after you have remembered a preferred engine.
 
-> **Engine:** One-command installers discover existing Stockfish binaries first, verify their UCI version and Skill Level range, and offer an update or side-by-side installation when needed. New downloads are verified against the official SHA-256 digest. Manual ZIP installs still require a separate Stockfish download.\n>\n> **Security:** These commands download and execute an installer from this repository. You can inspect the scripts in the repository before running them. Use the dedicated Termux installer on Android; do not use the standard Linux installer inside Termux.
+> **Engine:** One-command installers discover existing Stockfish binaries first, verify their UCI version and Skill Level range, and offer an update or side-by-side installation when needed. New downloads are verified against the official SHA-256 digest. Manual ZIP installs still require a separate Stockfish download.
+>
+> **Security:** These commands download and execute an installer from this repository. You can inspect the scripts in the repository before running them. Use the dedicated Termux installer on Android; do not use the standard Linux installer inside Termux.
 
 ### Manual installation
 
@@ -113,21 +115,22 @@ See **[Installation guide](docs/INSTALL.md)** for complete platform-specific ins
 4. Choose **Play vs Stockfish**, **Hotseat**, or **Game History**.
 5. Switch between Board View and Blindfold mode from the main menu.
 
-## Move input
+## Special moves
 
-Enter moves in standard algebraic notation or coordinate notation:
+- **En passant:** If your pawn is on `e5` and the opponent's pawn has just moved from `d7` to `d5`, the pawns are now beside each other. Capture en passant by entering `e5d6` — your pawn moves to the square the opposing pawn passed over (`d6`), and the pawn on `d5` is removed. No `x` is used for en passant.
+- **Kingside castling (short):** Enter `O-O`.
+- **Queenside castling (long):** Enter `O-O-O`.
 
-```text
-e4      Nf3      Qxd5      O-O
-e2e4    g1f3
-```
+Castling is only legal when the king and the relevant rook have not moved, the squares between them are empty, and the king is not in check or moving through an attacked square.
 
-Useful in-game commands:
+## In-game commands
+
+These commands are entered instead of a chess move:
 
 | Command | Action |
 |---|---|
 | `help` | Show move-entry help |
-| `moves` | Print move history |
+| `moves` | Display the move history |
 | `resign` | Resign the current game |
 | `menu` | Return to the main menu |
 

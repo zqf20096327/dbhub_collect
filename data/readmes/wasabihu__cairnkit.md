@@ -74,10 +74,11 @@ proposed change becomes a saved record. cairnkit provides building blocks for th
 | Tools                | `tools.py`                   | Schema, handler, access level, allowed roles; identity is injected, never taken from the model                 |
 | Loop protection      | `guardrails.py`              | Warns or stops on repeated failing calls and identical results                                                 |
 | System prompt        | `prompt.py`                  | Stable / context / volatile layers, assembled once per conversation for prompt caching                         |
-| Memory               | `memory.py`, `memory_ops.py`, `memory_layers.py`, `memory_archive.py`, `memory_consolidation.py` | Bounded snapshots, write screening, ordinal layers, archive projections, and bounded consolidation ([design](docs/memory-design.md)) |
+| Memory               | `memory.py`, `memory_ops.py`, `memory_layers.py`, `memory_archive.py`, `memory_consolidation.py`, `memory_governance.py` | Bounded snapshots, write screening, provenance & commit guards, ordinal layers, archive projections, and bounded consolidation ([design](docs/memory-design.md)) |
 | History search       | `search.py`                  | One tool, four modes (search, read, context, browse); no model calls                                           |
 | Skills               | `skills.py`                  | `SKILL.md` folders, shown on demand, scanned for injection when loaded                                         |
 | Context compression  | `compression.py`             | Four-phase compaction with incremental summaries and per-conversation `CompressionState`                       |
+| Output elision       | `elision.py`                 | Deterministic tool-output elision (JSON/CSV/log/text + custom), scoped SQLite recall (`recall_tool_output`), and recall-rate calibration |
 | Background review    | `review.py`                  | After a turn, a forked agent decides whether anything should be remembered                                     |
 | Delegation           | `delegate.py`                | Hand a focused task to a specialist agent and get back only its answer (one level deep)                        |
 | Skill curation       | `curator.py`                 | Marks unused skills stale, suggests archives and merges; returns a plan, you decide                            |
@@ -152,6 +153,7 @@ Runnable examples, no API key needed:
 | [examples/approval.py](examples/approval.py)           | Read a ticket, propose a change, approve or reject in the host |
 | [examples/web_approval.py](examples/web_approval.py)   | Minimal HTTP/ASGI + SQLite + SSE approval flow with 403/409/200 checks |
 | [examples/zero_call_memory.py](examples/zero_call_memory.py) | Zero-call screening, ordinal layering, archive projection, and overflow merge |
+| [examples/recallable_elision_demo.py](examples/recallable_elision_demo.py) | Deterministic tool-output elision, tenant/session-scoped SQLite recall, and recall-rate calibration |
 | [examples/read_document.py](examples/read_document.py) | Reading a PDF, Word or Excel file into Markdown            |
 | [examples/knowledge.py](examples/knowledge.py)         | Search a fictional English and Chinese handbook and print the retrieval report (`--vectors` adds local embeddings) |
 | [examples/verify_citations.py](examples/verify_citations.py) | A read tool that checks a draft's DOIs and PMIDs with [claimcite](https://github.com/wasabihu/claimcite) before review (needs network: `uv run --with claimcite python examples/verify_citations.py`) |

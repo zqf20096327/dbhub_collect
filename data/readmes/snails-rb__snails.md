@@ -87,6 +87,7 @@ The manual is the product documentation for developers building an app. It lives
 - [Ruby Helpers](manual/19-ruby-helpers.md)
 - [Error Handling](manual/20-error-handling.md)
 - [Logging](manual/21-logging.md)
+- [Tracing](manual/30-tracing.md)
 
 **Operating**
 
@@ -108,7 +109,7 @@ Snails is split into the framework (`runtime/`), the CLI (`cli/`), and the proje
 
 ```
 runtime/        # app-agnostic framework code — copied into a consuming app as snails-core/
-scaffold/       # snails new and --scaffold templates, plus the harness skeleton
+scaffold/       # snails new and --scaffold templates, plus the test skeleton
 bin/snails      # the CLI entry point
 cli/            # the CLI implementation shipped in the dist
 scripts/        # repository-only verification and release tools (not in the dist)

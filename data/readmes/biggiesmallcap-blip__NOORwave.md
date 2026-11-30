@@ -1,108 +1,117 @@
-# NOORwave: TIDAL desktop music player
+# NOORwave: music videos, back on TV
 
 <p align="center">
   <img width="1280" height="640" alt="NOORwave" src="docs/assets/banner.svg" />
 </p>
 
 <p align="center">
-  <strong>Your TIDAL library, at local speed. Your music videos, indexed. Your genres, drawn as a galaxy.</strong>
+  <strong>Miss the way music used to find you?</strong>
 </p>
 
-NOORwave is a desktop music player for TIDAL built for **instant local search and fast library browsing**. Your synced library lives in a SQLite database on your own machine, so searching your saved collection runs locally. Your library and listening history stay on your disk; TIDAL supplies the audio.
-
-**Music video indexing** finds live performances, covers, and alternate versions of tracks in your library, bringing them together in a video wall you can browse by genre and year. Video stations turn that growing catalog into a daily lineup you can keep watching. **Genre Galaxy** maps your whole library as a navigable star field. Gapless hi-fi playback, automix, planned DJ transitions, and phone remote control round out the player.
+NOORwave turns your TIDAL library into music TV. Pick an artist and it plays one music video after another, each one picked from the last, on numbered channels with a TV guide. Around that sits a full desktop music player: instant local search, gapless hi-fi playback, automix and a phone remote. Free for Windows, macOS and Linux. You need a TIDAL account.
 
 <p align="center">
   <a href="https://noorwave.app"><strong>noorwave.app</strong></a> &middot;
-  <a href="https://noorwave.app/#download"><strong>Download v1.1.1</strong></a> &middot;
+  <a href="https://noorwave.app/#download"><strong>Download</strong></a> &middot;
   <a href="#connect-lastfm-seriously">Last.fm setup</a> &middot;
   <a href="#the-phone-remote-set-up">Phone remote</a> &middot;
-  <a href="../../issues">Report a bug</a>
+  <a href="https://noorwave.app/#help">Report a bug</a>
 </p>
 
 <p align="center">
-  <img alt="NOORwave TIDAL desktop music player tour: home, music video stations, the video player, Genre Galaxy, library, and listening analytics in dark, warm, and light themes" src="docs/assets/shots/tour.webp" width="960" />
+  <img alt="NOORwave On Air: channels playing now, picked for you this morning, with the channel list underneath" src="docs/assets/shots/onair-home.webp" width="960" />
 </p>
 
 ## Why this exists
 
-Streaming apps are built for browsing a catalogue. They are not built for the person who has thousands of tracks saved and wants to *listen*: to know what they own, to move through it fast, to have one record land on the next without a hole in the middle.
+Music videos are still the best way to get into an artist, but these days they sit behind a search bar. Music TV used to just play: one video ran into the next, and you ended up somewhere you never would have searched for.
 
-NOORwave is that second thing. It pulls your TIDAL library down into a SQLite database on your own machine, then builds a real desktop player on top of it. Search answers instantly because it never leaves your disk. The queue is something you shape, not something that happens to you. Transitions are planned instead of stumbled into. And your own taste becomes a map you can fly through.
+NOORwave brings that back, built from your own taste. It mirrors your TIDAL library into a SQLite database on your machine, finds the music videos, live takes and concerts for the artists you love, and programs them into channels. Your library and listening history stay on your disk; TIDAL supplies the audio and video.
 
-TIDAL stays the source of the audio. Everything else, the library, the play history, the audio analysis, the learned similarity, lives on your machine and belongs to you.
+## What's inside
+
+### On Air: a night of music TV, every night
+
+Dozens of channels built from what you love, over a hundred on a big library, from **Your Channel** to Jazz, House and Hard Rock, each playing on a daily clock. The guide shows what's on now and next. Flick through, tune in, or leave it running. Pick how far it roams with **Familiar**, **Mixed** or **Adventurous**, watch in up to 1080p with a soft dip between videos, and send it to the big screen with **Play on TV** (Chromecast and DLNA smart TVs).
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/shots/home-dark.webp" />
-    <img alt="NOORwave home: TIDAL music mixes, video mixes, and personal radio" src="docs/assets/shots/home-light.webp" width="900" />
-  </picture>
+  <img alt="The On Air TV guide: your channels and what's on each" src="docs/assets/shots/onair-guide.webp" width="900" />
 </p>
 
-## The parts worth showing up for
+### The Atlas: every artist on one map
+
+Your artists cluster into scenes like New R&B, Trip-Hop and Reggae and Dancehall, and every scene is a channel. Hover a cluster to see who's in it, switch between **Picture** and **You**, or take a journey from one corner of the map to another.
+
+<p align="center">
+  <img alt="The Atlas: hundreds of artists drawn as star clusters, each cluster a scene with its own channel" src="docs/assets/shots/atlas.webp" width="900" />
+</p>
+
+### Today: your own paper, every morning
+
+A front page about your music. New albums from artists you play, the story behind them, and how they fit into your library. Flick back through old issues any time.
+
+<p align="center">
+  <img alt="Today: a daily front page about a new album from an artist in your library" src="docs/assets/shots/today.webp" width="900" />
+</p>
+
+### Analytics: your month, drawn out
+
+A listening report for the last 7 days, the week, month, year or all time. How many new names you found and how many stuck, a ridgeline of when you actually listen across the day, your peak hour, sessions and longest sitting.
+
+<p align="center">
+  <img alt="The listening report: new artists this month and a ridgeline of every day's listening" src="docs/assets/shots/report.webp" width="900" />
+</p>
+
+### Home: picks up where you left off
+
+Jump back in to what you were playing, your daily mixes, and tracks and artists recommended from your Last.fm history, with synced lyrics running down the side of the player.
+
+<p align="center">
+  <img alt="NOORwave home: Jump back in, Music Mixes, Last.fm recommended tracks and artists, with lyrics in the side player" src="docs/assets/shots/home.webp" width="900" />
+</p>
+
+### Sound Space: seed, branch, build
+
+Start from whatever is playing and watch it branch out into songs that sit near it. Slide between Familiar and Adventurous, colour the map by energy, reason, confidence, source or genre, then queue the lot or play it straight away.
+
+<p align="center">
+  <img alt="Sound Space: a map of similar songs branching out from the track that is playing, with the results list on the right" src="docs/assets/shots/sound-space.webp" width="900" />
+</p>
 
 ### Speed is the feature
 
-Your whole TIDAL library is mirrored into SQLite on your disk. Search runs locally, so results land as you type: no spinner, no round trip, no rate limit. Artist pages, album pages, filters, and shuffle all read from the same local copy, and incremental sync keeps it fresh in seconds.
-
-### Your music videos, indexed
-
-**Discovery** is what you expect: search TIDAL's full video catalogue, play it in-app over HLS with a quality selector, autoplay through results, and pull in TIDAL's video mixes.
-
-**Library indexing** is the part no other client does. A background pass walks the artists in your library and asks TIDAL what videos exist for the tracks you have liked, then keeps every hit. Not deduped down to one canonical clip: live takes, covers, and alternate cuts are all kept on purpose, because a richer wall beats a tidy one. Four different videos titled "Jamming" get told apart by release year and runtime. The result is a filterable wall of videos *for music you already love*, sortable by genre, year, and recency, with Play all and Shuffle across the lot. When a match is wrong, hide it once and it stays hidden through the 90-day re-scan.
-
-Every clip plays with its own video session queue and a **Keep exploring** row of related artists underneath.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/shots/video-dark.webp" />
-    <img alt="NOORwave music video player with the video session queue and related artists" src="docs/assets/shots/video-light.webp" width="900" />
-  </picture>
-</p>
-
-### Video stations that keep playing
-
-Open **Videos -> Stations** for a daily lineup drawn from your taste and the indexed catalog: a rotating artist spotlight, a wild card, pure shuffle, deep cuts, big ones you missed, and a station for each of your genres, each showing how many videos you have not seen yet. Stations refill as you watch, drawing on genres, artist relationships, tags and charts where the catalog has enough videos. The page explains when discovery is still building the catalog or there is not enough to play.
-
-Background discovery fills in liked artists first, then explores related and new artists. Video radio and related-video suggestions use those connections, with videos you watch and enjoy helping guide the search. In **Settings -> Services -> TIDAL -> Video discovery**, choose **Full**, **Limited** for about a tenth of the requests, or **Off** to stop background discovery while retaining lookups for video radio you start.
-
-<p align="center">
-  <img alt="NOORwave video stations: today's artist spotlight, for-you stations, and genre stations" src="docs/assets/shots/stations-dark.webp" width="900" />
-</p>
+Your whole TIDAL library is mirrored into SQLite on your disk. Search runs locally, so results land as you type: no spinner, no round trip, no rate limit. Artist pages, album pages, filters and shuffle all read from the same local copy, and incremental sync keeps it fresh in seconds.
 
 ### Genre Galaxy
 
-Your library, drawn as gravity. Fourteen families, nearly two hundred genres, sized by how much of it you own and how much of it you actually play. Fly in, click a cluster, and start a session from it. Four lenses on the same map: **Map** for structure, **Heat** for what you have been playing, **Vibe** for mood, and **Rediscover** for the corners you have not touched in months. Toggle between your library's genres and TIDAL's, with auto drift on or off.
+Your library, drawn as gravity. Fourteen families and nearly three hundred genres, sized by how much of it you own and how much of it you actually play. Fly in, click a cluster, and start a session from it. Four lenses on the same map: **Map** for structure, **Heat** for what you have been playing, **Vibe** for mood, and **Rediscover** for the corners you have not touched in months.
 
-Genre runs through the rest of the player too: genre shuffle, genre-aware automix, genre video stations, and tags from MusicBrainz and Last.fm normalised into one taxonomy.
-
-<p align="center">
-  <img alt="Genre Galaxy: the music library drawn as genre gravity" src="docs/assets/shots/galaxy-dark.webp" width="900" />
-</p>
+Genre runs through the rest of the player too: genre shuffle, genre-aware automix, genre channels in On Air, and tags from MusicBrainz and Last.fm normalised into one taxonomy.
 
 ### Gapless is the baseline, not a checkbox
 
-A `NearEnd` event fires 15 seconds before a track ends so the next one is already decoded and buffered when the current one runs out. On every transition the output stream is rebuilt to match the source sample rate, so a 96 kHz record plays at 96 kHz instead of being quietly resampled to whatever the device was last set to. On Windows, NOORwave drives WASAPI in exclusive mode directly, which means the OS mixer is out of the path entirely. Crossfade, DASH segment seek, media keys, and tray transport are all in the core player rather than bolted on.
+The next track is already loaded before the current one ends, so albums play straight through with no gap. The output follows each track's sample rate, so a 96 kHz record plays at 96 kHz instead of being quietly resampled. On Windows you can turn on exclusive mode to take the system mixer out of the path entirely. Crossfade, instant seeking, media keys and play controls in the taskbar preview are all built in.
 
 ### Transitions that are planned, not hoped for
 
-The DJ cockpit reads the outgoing and incoming tracks as audio profiles and plans the cues, duration and gain changes ahead of time. Blends, cuts, bass swaps and energy changes use the available beat, phrase and harmonic evidence. **Conservative**, **Balanced** and **Adventurous** preferences guide the choices; uncertain analysis falls back to a safe crossfade.
+The DJ mode listens to both tracks and plans each transition ahead of time: where to cue, how long to blend, and when to cut, swap the bass or lift the energy. Pick **Conservative**, **Balanced** or **Adventurous** to set how bold it gets; when it is unsure, it falls back to a clean crossfade.
 
-DJ and Automix show the outgoing track, transition and incoming track together, with animation driven by confirmed playback. **Why this transition?**, **Fine Tune** and **Diagnostics** expose the reasoning and controls. Harmonic and BPM matching use Camelot key detection, tempo and energy analysis. Compatible keys get favoured, clashes get penalised, and unanalyzed tracks keep neutral scores. Seeking through a mix follows the incoming track's original audio and position, including while paused.
+It reads key, tempo and energy, so songs in compatible keys get favoured and clashes get avoided. The mix view shows the outgoing track, the transition and the incoming track together, and you can fine-tune any transition yourself.
 
 ### Automix that learns *your* library
 
-Automix keeps a running runway of tracks ahead of you and tells you why each one is there. It prefers learned neighbours from an embedding model trained on your own listening history, penalises hub tracks so the same twenty songs do not leak into every genre, and falls back to a session taste profile when the model has nothing to say. Clear the queue by hand and it backs off for a minute instead of immediately refilling what you just deleted. Four shuffle modes sit on a separate axis: plain, weighted by favourites and recency, genre-bucketed, and harmonically stabilised.
+Turn on **Keep playing** and NOORwave keeps a runway of tracks ahead of you, with a reason for each one. It learns from your own listening on your own machine, keeps the same handful of songs from turning up everywhere, and leans on your current session when it has less to go on. Clear the queue by hand and it backs off for a minute instead of refilling what you just deleted. **Smart shuffle** weaves fresh picks in between your own tracks.
 
 ### Make it yours
 
 <p align="center">
-  <img alt="The same NOORwave home screen cycling through dark, warm, and light themes" src="docs/assets/shots/themes.webp" width="900" />
+  <img alt="The full-screen player: big album art with synced lyrics scrolling over it" src="docs/assets/shots/now-playing.webp" width="900" />
 </p>
 
+- **Go full screen** with big art and synced lyrics that scroll with the song.
 - **Dock the player** on the right, the left, or as a bar along the bottom. On narrow windows it folds into a mobile layout.
-- **25+ colour schemes** (Iris, Clay, Ember, Abyss, Neon, Obsidian, and more), each in light, dark, or following your system.
-- **50+ animated backgrounds**: aurora ribbons, liquid chrome, spiral galaxies, stained glass, synthwave, live spectrum analysers. They pulse to the music, bend toward your cursor, and can take their colours from the album art.
+- **Pick your colours**: eleven accents (Iris, Sky, Mint, Coral, Crimson and more) on four backgrounds (Black, Graphite, Clay, Ink), each in light, dark, or following your system.
+- **60+ animated backgrounds**: aurora ribbons, liquid chrome, spiral galaxies, stained glass, synthwave, live spectrum analysers. They pulse to the music, bend toward your cursor, and can take their colours from the album art.
 
 
 ### The phone in your pocket is the remote
@@ -111,25 +120,11 @@ There is a full PWA at `/remote`, served by the same process on the same port. N
 
 ### A library that behaves like a local collection
 
-Incremental TIDAL sync, instant local search, artist and album pages, playlists, duplicate detection, and metadata enrichment from MusicBrainz, Last.fm, and Discogs. Anything you want on disk, you can have on disk: right-click a track, album, or playlist and save it as bit-perfect FLAC or 320 kbps MP3, tagged, into an `Artist/Album/NN - Title` tree you pick once.
-
-TIDAL catalogue replacements preserve track identity, original library dates and explicit favorite choices through sync. Playlist search also finds user-made Spotify playlists, with fallback sources for searching, opening and saving when the metadata proxy is unavailable.
+Incremental TIDAL sync, instant local search, artist and album pages, playlists, a duplicates finder, and genres and tags from MusicBrainz and Last.fm.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/shots/library-dark.webp" />
-    <img alt="NOORwave library: top artists, listen history suggestions, and shuffle picks" src="docs/assets/shots/library-light.webp" width="900" />
-  </picture>
+  <img alt="NOORwave library: your top artists, recently added, and suggested and random picks from your collection" src="docs/assets/shots/library.webp" width="900" />
 </p>
-
-### Listening analytics that are about listening
-
-Not a year-end slideshow. A ridgeline of when you actually listen across the day, peak hour, session count, completion rate, skip rate, and how all of it has moved over 24 hours, 7 days, 14 days, 30 days, or all time. 
-
-<p align="center">
-  <img alt="Listening analytics in the Clay light theme: listening pulse, rhythm, completion and skip rate over time" src="docs/assets/shots/analytics-light.webp" width="900" />
-</p>
-
 
 ## Connect Last.fm. Seriously.
 
@@ -138,7 +133,7 @@ Not a year-end slideshow. A ridgeline of when you actually listen across the day
 With a Last.fm API key in place you get:
 
 - **Genre tags across your whole library.** This is what fills in Genre Galaxy, the genre shuffle mode, and genre-aware automix. Without it, large parts of the map are empty.
-- **Similar-track radio.** Last.fm similarity is the producer behind the radio queue. Song radio and artist radio get much better reach.
+- **Better radio.** Song radio and artist radio draw on Last.fm's similar tracks, so they reach much further.
 - **Trending and charts data.**
 - **Scrobbling** to your Last.fm profile, once you add the shared secret as well.
 
@@ -155,27 +150,20 @@ No Last.fm key ships with the app, so this step is on you. It is worth the minut
 
 ## Download
 
-**NOORwave v1.1.1 is out.** Get it from [noorwave.app](https://noorwave.app/#download), or use the direct links below. They always serve the newest version.
+Get the latest version from [noorwave.app](https://noorwave.app/#download). It picks the right file for your computer and lists each file's SHA-256 fingerprint and VirusTotal scan.
 
 | Platform | Download | Notes |
 |---|---|---|
-| Windows | [Installer (.exe)](https://releases.noorwave.app/latest/NOORwave-windows-x64-setup.exe) | Per-user installer, updates in place. Recommended. |
-| Windows | [Portable (.zip)](https://releases.noorwave.app/latest/NOORwave-windows-x64.zip) | Unzip anywhere, run `NOORwave.exe`. |
-| Linux x64 | [Archive (.tar.gz)](https://releases.noorwave.app/latest/NOORwave-linux-x64.tar.gz) | Portable. |
-| macOS | [v1.1.0 on GitHub](../../releases/tag/v1.1.0) | Mac builds stay on v1.1.0 for now. Gatekeeper may need `xattr -cr NOORwave noor-server`. |
+| Windows | [Installer (.exe)](https://releases.noorwave.app/latest/NOORwave-windows-x64-setup.exe) | Recommended. Updates itself. |
+| Windows | [Portable (.zip)](https://releases.noorwave.app/latest/NOORwave-windows-x64.zip) | Unzip anywhere and run. |
+| macOS | [Apple silicon (.tar.gz)](https://releases.noorwave.app/latest/NOORwave-macos-arm64.tar.gz) | M1 and newer. On v1.2 for now. Not Apple-signed yet, see [noorwave.app](https://noorwave.app/#help). |
+| Linux x64 | [.deb](https://releases.noorwave.app/latest/NOORwave-linux-x64.deb) &middot; [AppImage](https://releases.noorwave.app/latest/NOORwave-linux-x64.AppImage) | Ubuntu, Debian and friends; AppImage for other distros. |
 
-SHA-256 checksums: [sha256sums.txt](https://releases.noorwave.app/v1.1.1/sha256sums.txt). New versions ship from noorwave.app; their [release pages](../../releases) here carry the notes and the same checksums.
+These links always serve the newest version. Release notes are on the [releases page](../../releases).
 
-**Already installed, or downloaded v1.1.0 from GitHub?** You do not need to reinstall. On Windows, v1.1.0 checks noorwave.app for updates and takes you on to v1.1.1 by itself. Older installs (v1.0.9 and before) update to v1.1.0 first, then straight on to v1.1.1. Linux and portable copies update by downloading the new build.
+**Already installed?** The Windows installer updates itself from noorwave.app. Very old installs (v1.0.9 and before) update to v1.1.0 first, then straight on to the latest. Portable, Mac and Linux copies tell you when a new version is out.
 
-### What's new in v1.1.1
-
-- **On Air:** music videos as numbered TV channels on a daily clock, with a channel for each scene.
-- **Atlas:** a map of every music video NOORwave knows, grouped into scenes, with journeys from one artist to the next.
-- **Archive and Logbook:** every song with all its versions and concerts, and your liked, saved and watched videos by day.
-- **Sound Space** gets a new layout, and Automix now weaves new songs through your library.
-
-Windows builds are not CA-signed yet, so SmartScreen can warn on first launch. Updates are signed and verified by the app before they install. Installed copies update themselves from noorwave.app.
+Windows builds are not CA-signed yet, so SmartScreen can warn on first launch: click **More info**, then **Run anyway**. Updates are signed and verified by the app before they install.
 
 ## The Phone Remote, Set Up
 
@@ -190,11 +178,11 @@ If the friendly `.local` address does not open, choose the direct Wi-Fi address 
 
 ## Bugs and ideas
 
-Bug reports are genuinely useful. Open an [issue](../../issues) with a screenshot and the version string from the sidebar.
+Bug reports are genuinely useful. Send one through the [help desk on noorwave.app](https://noorwave.app/#help) or open an [issue](../../issues), with a screenshot and the version string from the sidebar.
 
 ## Disclaimer
 
-NOORwave uses TIDAL's unofficial API through PKCE OAuth2. It is not affiliated with, endorsed by, or associated with TIDAL Music AS or MQA Ltd. Credentials are stored locally, encrypted, in SQLite. Intended for personal use only.
+NOORwave is an independent app. It is not affiliated with, endorsed by, or associated with TIDAL Music AS. You sign in with your own TIDAL account and need an active subscription to play music. Your sign-in is stored encrypted on your own computer. Intended for personal use only.
 
 ## License
 

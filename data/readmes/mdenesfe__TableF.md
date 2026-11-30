@@ -61,7 +61,7 @@ All screenshots use a fictional store database; none of the data is real.
 
 | Platform | Download |
 | --- | --- |
-| macOS 13+ (Apple silicon & Intel) | [TableF-macos-universal.dmg](https://github.com/mdenesfe/TableF/releases/latest/download/TableF-macos-universal.dmg) (installer) · [.zip](https://github.com/mdenesfe/TableF/releases/latest/download/TableF-macos-universal.zip) |
+| macOS 13+ (Apple silicon & Intel) | [TableF-macos-universal.dmg](https://github.com/mdenesfe/TableF/releases/download/mac-latest/TableF-macos-universal.dmg) (installer) · [.zip](https://github.com/mdenesfe/TableF/releases/download/mac-latest/TableF-macos-universal.zip) |
 | Windows 10/11 (x64) | [TableF-windows-amd64.zip](https://github.com/mdenesfe/TableF/releases/latest/download/TableF-windows-amd64.zip) |
 
 All versions and release notes are on the [releases page](https://github.com/mdenesfe/TableF/releases).
@@ -69,8 +69,11 @@ All versions and release notes are on the [releases page](https://github.com/mde
 - **macOS:** open the DMG and drag TableF to Applications. The app and the
   installer are signed with a Developer ID and notarized by Apple, so they
   open without warnings.
-- **Windows:** unzip and run `TableF.exe`. The Windows build isn't code-signed
-  yet: if SmartScreen appears, choose **More info → Run anyway**.
+- **Windows:** unzip and run `TableF.exe`; there is nothing to install, and
+  TableF updates itself from then on. The exe isn't code-signed yet (signing
+  with `scripts/release-windows.ps1` starts once a certificate is in place),
+  so Windows SmartScreen may say *"Windows protected your PC"*: choose
+  **More info → Run anyway**.
 
 Linux users can build from source (below) or run the web version.
 
@@ -90,6 +93,9 @@ The Windows release build is produced by `.github/workflows/release.yml` when
 a `v*` tag is pushed. The macOS release is signed and notarized on a Mac that
 holds the Developer ID certificate, with `scripts/release-mac.sh` (it needs
 notarytool credentials saved with `xcrun notarytool store-credentials`).
+The Windows exe is signed the same way, on a PC that holds a code-signing
+certificate, with `scripts/release-windows.ps1 -Tag vX.Y.Z`: it downloads the
+build CI attached to the release, signs it and replaces the zip on the release.
 
 DuckDB embeds a C++ library and is only included in cgo builds. Cross-compiling
 for Windows from macOS without a mingw toolchain (`CGO_ENABLED=0`) leaves it

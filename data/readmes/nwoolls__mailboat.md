@@ -26,7 +26,7 @@ A fast, keyboard-first Gmail client for macOS and Windows. Free and open source.
 
 </div>
 
-> **Early development.** Version 0.3.1 is out, with signed downloads for Mac
+> **Early development.** Version 0.4.0 is out, with signed downloads for Mac
 > (Apple silicon) and Windows on the
 > [releases page](https://github.com/nwoolls/mailboat/releases/latest), and it
 > offers updates that you install when you choose. Expect rough edges. You bring your own Google credentials,
@@ -55,7 +55,8 @@ which has since shut down.
 - **Undo send.** Five seconds to take it back by default, up to thirty.
 - **Templates.** Start an email from one you saved, or put one into what
   you're writing, with fields you fill in each time: a date in the format you
-  choose, a list of changes, a first name. Kept on your computer.
+  choose, a list of changes, a first name. Save one from what you're writing
+  or from an email you sent. Kept on your computer.
 - **AI that stays optional.** Summaries, a writing assistant, reply ideas and
   translation, through Apple Intelligence on your Mac or your own Claude or
   ChatGPT subscription. No API keys, and nothing is sent without you seeing it.

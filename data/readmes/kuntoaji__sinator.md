@@ -43,6 +43,13 @@ Generate app in current directory with database. `-d` option will generate app w
 ```
 sinator -n my_app -d
 ```
+Set the session secret. The web server does not start without it. The secret must be at least 64 bytes.
+For production, load the secret from a secrets manager, such as AWS Secrets Manager or SSM Parameter Store. Do not commit it.
+
+```
+export SESSION_SECRET=$(ruby -rsecurerandom -e 'puts SecureRandom.hex(64)')
+```
+
 Run web server on localhost.
 
 ```
@@ -52,7 +59,13 @@ bundle exec puma
 Run application console / interactive mode / IRB.
 
 ```
-bundle exec tux
+bundle exec rake console
+```
+
+Precompile assets for production. This needs a JavaScript runtime, such as Node.js.
+
+```
+RACK_ENV=production bundle exec rake assets:precompile
 ```
 
 ### Example Usage
@@ -125,6 +138,6 @@ See [github.com/kuntoaji/todo_sinator](https://github.com/kuntoaji/todo_sinator)
   </form>
   ```
 
-  11. run the server `bundle exec puma`
+  11. set `SESSION_SECRET` (see above) and run the server `bundle exec puma`
   12. open url `localhost:9292/artists`
   13. Enjoy! :)

@@ -28,7 +28,7 @@ Windows · macOS · Linux</p>
 
 BaseCraft brings back the Access way of building small data applications — tables, queries, forms, reports, macros and code — with a modern interface, and without being tied to Windows. Everything a database contains lives in **a single file**, which is a plain SQLite database that any SQLite tool can still open.
 
-> **Status: early development.** Stages A to D are complete in preview 0.5.0, and stage F (last form and report design features) is under way: tab order, themes, images and charts are done. Expect breaking changes before 1.0.
+> **Status: early development.** Stages A to F are complete in preview 0.6.0, Access import included. Expect breaking changes before 1.0.
 
 ## Screenshots
 
@@ -76,6 +76,7 @@ The goal: a good Excel user, without writing code, builds a small data-entry app
 - Import: text files (delimited and fixed width) and Excel; export: text files and Excel; Cut, Copy and Paste of objects
 - Linked tables: link the tables of another BaseCraft file or a SQLite file, Linked Table Manager; a linked table opens in Design view read-only, after a warning (as in Access)
 - Linked Access databases (`.accdb`, `.mdb`, password-protected ones too): link their tables read-only, refreshed when the file changes
+- Linked text files (CSV, delimited, fixed width) and Excel sheets (`.xlsx`): read-only, refreshed when the file changes (see [docs/linked-files.md](docs/linked-files.md))
 - Split database: Database Tools › Split Database moves the tables to a shared data file; several workstations enter data in it at the same time, with Access's Write Conflict dialog and refresh interval (see [Split database and shared data file](#split-database-and-shared-data-file))
 - PostgreSQL linked tables: External Data › PostgreSQL links server tables over TLS; datasheets, forms and queries on them run on the server, and two people editing the same record get the Write Conflict dialog (see [PostgreSQL linked tables](#postgresql-linked-tables))
 - SQL Server linked tables: External Data › SQL Server links server tables (SQL login, encrypted connection, named instances) the same way (see [SQL Server linked tables](#sql-server-linked-tables))
@@ -98,8 +99,8 @@ The goal: a good Excel user, without writing code, builds a small data-entry app
 | **B — Automate and distribute** ✅ | Events, macros, AutoExec, BaseCraft Runtime (run a database without design access) |
 | **C — Work together** ✅ | Linked tables on PostgreSQL, SQL Server, SQLite and Access; split database and shared data file with optimistic locking; pass-through queries; migration wizard to a server |
 | **D — Python** ✅ | Python code (Pyodide) in place of VBA, with BaseCraft objects: modules, Immediate window, events, Python functions in expressions, Convert Macros to Python |
-| **E — Access import** | Tables, data, queries, forms, reports and macros from `.mdb` / `.accdb` |
-| **F — Last form and report features** 🚧 | Done: tab order, themes, images, charts (ECharts); next: the remaining design features |
+| **E — Access import** ✅ | Tables, data, relationships, queries, forms, reports and macros from `.mdb` / `.accdb`, linked tables relinked, VBA kept as commented Python, with an import report |
+| **F — Last form and report features** ✅ | Tab order, themes, images, charts (ECharts) |
 
 Not planned: VBA compatibility, concurrent design by several people, a web or mobile version.
 
@@ -157,7 +158,7 @@ Database Tools › Split Database (« Fractionner la base de données ») moves 
   Set-SmbServerConfiguration -EnableOplocks $false -EnableLeasing $false
   ```
 
-  This support matrix comes from a concurrent-write spike run on one PC over a virtual network; the validation on two real machines is pending ([checklist](docs/superpowers/plans/2026-10-29-basecraft-c3-validation-manuelle.md)).
+  This support matrix comes from a concurrent-write spike run on one PC over a virtual network; the validation on two real machines is pending.
 
 - **Not supported:** Samba shares (a NAS, a Linux server). Linux workstations (and macOS ones, while macOS is on hold) open a data file on a network share **read-only**: their SMB client cannot take SQLite's write lock.
 - **Size:** 10 to 20 workstations on a local network. Every workstation must run a BaseCraft release that has the shared data file, or a later one: an older release does not know the shared mode and gets no write-conflict check.

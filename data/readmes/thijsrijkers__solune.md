@@ -1,3 +1,11 @@
+## ⚠️ Project Status: Archived
+
+This project is no longer maintained, and I don't recommend using it for new projects.
+
+Looking back, I disagree with several of the architectural and design decisions made during its development. While they made sense to me at the time, I now consider many of them poor choices.
+
+I'm keeping the repository available as a reference to document that journey, including the mistakes and lessons learned along the way.
+
 # Solune - A NoSQL Database
 
 Solune is a TCP-based key-value database written in Go.

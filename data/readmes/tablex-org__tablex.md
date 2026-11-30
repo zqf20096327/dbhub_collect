@@ -2,13 +2,13 @@
 
 # tablex
 
-A performance-first database client written in Rust with [GPUI](https://www.gpui.rs/).
+A fast, native, cross-platform database client written in Rust with [GPUI](https://www.gpui.rs/).
 
 - One native app for macOS, Linux and Windows. It is developed on macOS; the Linux and Windows builds are previews.
 - Database support comes from driver plugins that the app downloads, verifies and loads at run time.
 - Results travel as Apache Arrow from the driver to a virtualized grid.
 
-![tablex: a PostgreSQL query and its results](.github/screenshots/sql-results.png)
+![tablex in the dark and light themes](.github/screenshots/hero.png)
 
 ## Databases
 
@@ -22,6 +22,11 @@ PostgreSQL, MySQL, MariaDB, SQL Server, SQLite, DuckDB, MongoDB, Redis and Click
 - Tabs, split panes with drag and drop, a command palette, table and database diagrams.
 - An AI assistant (Anthropic, OpenAI, OpenAI-compatible servers, Ollama) that reads the schema and runs queries with the access you give each connection; every statement that changes data asks first.
 - `tablex-mcp`, a standalone MCP server over your saved connections, installed from Driver Manager → Tools. On macOS, run `tablex-mcp --authorize-keychain` once (or use Allow Keychain access there) so it can read saved passwords without prompting; run it once after installing, and again only if macOS asks after an update (releases are signed with a stable certificate, so an Always Allow normally survives updates). It speaks stdio, or Streamable HTTP with `--http`; see [`apps/tablex-mcp/README.md`](apps/tablex-mcp/README.md).
+
+## Security notes
+
+- On macOS, saved passwords and the master key live in the Keychain. On Linux (Secret Service) and Windows (Credential Manager), any program running as your user can read the stored master key without a prompt.
+- An SSH tunnel listens on a local port while it is open, and other users of the same machine can connect to that port, as with `ssh -L`.
 
 ## Screenshots
 
@@ -62,7 +67,7 @@ macOS 12 or later: the `.dmg` for your Mac (Apple silicon or Intel) from the [la
 
 **Windows (preview)**: for Windows 10 or 11 on x86_64, or Windows 11 on Arm (`aarch64`), from the same release. Run `tablex-<version>-windows-x86_64-setup.exe` (`-windows-aarch64-setup.exe` on Arm): it installs tablex for your user (no administrator rights, nothing else to install), adds it to the Start menu and Apps > Installed apps, and a newer installer upgrades it in place; uninstalling keeps your connections and settings. Or take the portable `tablex-<version>-windows-x86_64.zip`, unzip it and run `tablex.exe`. Neither is code signed yet, so SmartScreen asks for a confirmation the first time: **More info** > **Run anyway**.
 
-The Linux and Windows builds do not update themselves: the app tells you about a new release and opens its page.
+The Windows installer build updates itself from the app (**Install & Restart**). The portable zip and the Linux builds do not: the app tells you about a new release and opens its page.
 
 ## Building from source
 

@@ -135,7 +135,7 @@ On Android, [Google Play](https://play.google.com/store/apps/details?id=com.owen
 What you need:
 
 - **A machine for the stack**: Docker with Compose 2.20 or newer, or Podman 4.7 or newer, on a machine your phone can reach (the same network, or a VPN).
-- **A phone**: Android 9 or newer with Health Connect (Android 8.0 is enough for screen time alone), or an iPhone on iOS 17 or newer. Pairing with a QR code needs the Android app 1.16.0 or the iPhone app 1.4.0 or newer.
+- **A phone**: Android 9 or newer with Health Connect (Android 8.0 is enough for screen time alone), or an iPhone on iOS 17 or newer. Pairing with a QR code needs the Android app 1.16.0 or the iPhone app 1.4.0 or newer; calories and distance per workout, floors, and an iPhone's Activity rings, daylight and walking measures need the Android app 1.36.0 or the iPhone app 1.15.0.
 - **Something that fills it**: your watch or fitness app must write to Health Connect or Apple Health. The app sends what is in there.
 - **No Home Assistant**: the app sends straight to the stack. If you run Home Assistant too, the same app can send to both.
 
@@ -194,7 +194,7 @@ Every dashboard has a **Phone** picker at the top, and every panel an info icon 
 |---|---|---|
 | <img src="docs/screenshots/overview.png" width="240" alt="Overview dashboard"> | **Life Dashboard** (overview, home) | How were today and last night, and how does this week compare with the four before it? |
 | <img src="docs/screenshots/activity.png" width="240" alt="Activity dashboard"> | **Activity** | Steps, distance and calories per day, steps by hour, workout minutes per week next to the WHO guideline of 150, and calories and distance per workout and per week. Floors and daylight per day, and an iPhone's Activity rings against their goals. |
-| <img src="docs/screenshots/sleep.png" width="240" alt="Sleep dashboard"> | **Sleep** | Last night as a hypnogram, stages per night, bedtime and wake time, and the overnight low heart rate. |
+| <img src="docs/screenshots/sleep.png" width="240" alt="Sleep dashboard"> | **Sleep** | Last night as a hypnogram, stages per night, bedtime and wake time, the overnight low heart rate, and an Apple Watch's breathing disturbances. |
 | <img src="docs/screenshots/heart-body.png" width="240" alt="Heart and body dashboard"> | **Heart and body** | Heart rate per hour, resting heart rate, HRV, SpO2, breathing rate and weight with its 7-day mean. Blood pressure, glucose, body composition and temperature sit in folded rows. |
 | <img src="docs/screenshots/screen-time.png" width="240" alt="Screen time dashboard"> | **Screen time** | Minutes per day and per app, the top apps, and how long before sleep the phone was last used. Android only. |
 | <img src="docs/screenshots/data.png" width="240" alt="Data and sync dashboard"> | **Data and sync** | When each phone last sent data, which types you have, how many records arrive per day, and why raw step records count a walk twice. |

@@ -7,7 +7,7 @@
     <p>
         <img src="https://img.shields.io/badge/Caddy-2-00ADD8?style=flat-square&logo=caddy&logoColor=white" alt="Caddy 2">
         <img src="https://img.shields.io/badge/MariaDB-10.11|11.4|11.8-003545?style=flat-square&logo=mariadb&logoColor=white" alt="MariaDB">
-        <img src="https://img.shields.io/badge/PHP-7.4~8.5-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
+        <img src="https://img.shields.io/badge/PHP-7.4~8.6-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
         <img src="https://img.shields.io/badge/License-GPLv3-blue.svg?style=flat-square" alt="License">
     </p>
 </div>
@@ -50,7 +50,7 @@
 |-------------|----------|
 | **Enterprise Linux** | 8 / 9 / 10 (CentOS Stream, RHEL, Rocky Linux, AlmaLinux, Oracle Linux) |
 | **Debian** | 12 / 13 |
-| **Ubuntu** | 22.04 / 24.04 |
+| **Ubuntu** | 22.04 / 24.04 / 26.04 |
 
 ---
 
@@ -72,7 +72,9 @@
 |----------|----------|----------------|
 | **Caddy** | 2 | [Teddysun Repository](https://dl.lamp.sh/shadowsocks/) |
 | **MariaDB** | 10.11, 11.4, 11.8 | [MariaDB Repository](https://dlm.mariadb.com/browse/mariadb_server/) |
-| **PHP** | 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | [Remi Repository](https://rpms.remirepo.net/) (RPM) / [deb.sury.org](https://deb.sury.org/) (DEB) |
+| **PHP** | 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6 | [Remi Repository](https://rpms.remirepo.net/) (RPM) / [deb.sury.org](https://deb.sury.org/) (DEB) |
+
+> **Note:** On Ubuntu 26.04, only MariaDB 11.8 is available (10.11 and 11.4 do not provide packages for resolute).
 
 ---
 
@@ -95,7 +97,7 @@ chmod +x *.sh
 ./lcmp.sh
 ```
 
-### Debian 12 ~ 13 / Ubuntu 22.04 ~ 24.04
+### Debian 12 ~ 13 / Ubuntu 22.04 ~ 26.04
 
 ```bash
 apt-get -y install wget git
@@ -127,14 +129,14 @@ chown root:caddy /var/lib/php/{session,wsdlcache,opcache}
 dnf module switch-to php:remi-8.4
 ```
 
-### Debian 12 ~ 13 / Ubuntu 22.04 ~ 24.04
+### Debian 12 ~ 13 / Ubuntu 22.04 ~ 26.04
 
 ```bash
 # Upgrade individual components
 apt-get install --only-upgrade -y caddy
 apt-get install --only-upgrade -y mariadb-*
 
-# Upgrade PHP (replace 8.4 with your version: 7.4|8.0|8.1|8.2|8.3|8.4|8.5)
+# Upgrade PHP (replace 8.4 with your version: 7.4|8.0|8.1|8.2|8.3|8.4|8.5|8.6)
 php_ver="8.4"
 apt-get install --only-upgrade -y php${php_ver}-*
 ```
@@ -151,13 +153,13 @@ dnf remove -y MariaDB-*
 dnf remove -y php-*
 ```
 
-### Debian 12 ~ 13 / Ubuntu 22.04 ~ 24.04
+### Debian 12 ~ 13 / Ubuntu 22.04 ~ 26.04
 
 ```bash
 apt-get remove -y caddy
 apt-get remove -y mariadb-*
 
-# Remove PHP (replace 8.4 with your version: 7.4|8.0|8.1|8.2|8.3|8.4|8.5)
+# Remove PHP (replace 8.4 with your version: 7.4|8.0|8.1|8.2|8.3|8.4|8.5|8.6)
 php_ver="8.4"
 apt-get remove -y php${php_ver}-*
 ```

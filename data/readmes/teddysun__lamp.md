@@ -7,7 +7,7 @@
         <a href="https://github.com/teddysun/lamp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/teddysun/lamp?style=flat-square"></a>
         <img src="https://img.shields.io/badge/Apache%20httpd-2.4-D22128?style=flat-square&logo=apache&logoColor=white" alt="Apache httpd 2.4">
         <img src="https://img.shields.io/badge/MariaDB-10.11|11.4|11.8-003545?style=flat-square&logo=mariadb&logoColor=white" alt="MariaDB">
-        <img src="https://img.shields.io/badge/PHP-7.4~8.5-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
+        <img src="https://img.shields.io/badge/PHP-7.4~8.6-777BB4?style=flat-square&logo=php&logoColor=white" alt="PHP">
         <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/teddysun/lamp?style=flat-square&color=blue"></a>
     </p>
     <p>A powerful bash script for automated installation of Apache + MariaDB + PHP</p>
@@ -49,7 +49,7 @@ You can install Apache + MariaDB + PHP in a smaller memory VPS by package manage
 |-------------|----------|
 | **Enterprise Linux** | 8 / 9 / 10 (CentOS Stream, RHEL, Rocky Linux, AlmaLinux, Oracle Linux) |
 | **Debian** | 12 / 13 |
-| **Ubuntu** | 22.04 / 24.04 |
+| **Ubuntu** | 22.04 / 24.04 / 26.04 |
 
 ---
 
@@ -71,7 +71,7 @@ You can install Apache + MariaDB + PHP in a smaller memory VPS by package manage
 |----------|----------|---------------------|---------------------|
 | Apache | 2.4 | [Teddysun Repository](https://dl.lamp.sh/linux/) | Official Repository |
 | MariaDB | 10.11, 11.4, 11.8 | [MariaDB Repository](https://dlm.mariadb.com/browse/mariadb_server/) | [MariaDB Repository](https://dlm.mariadb.com/browse/mariadb_server/) |
-| PHP | 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 | [Remi Repository](https://rpms.remirepo.net/) | [deb.sury.org](https://deb.sury.org/) |
+| PHP | 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6 | [Remi Repository](https://rpms.remirepo.net/) | [deb.sury.org](https://deb.sury.org/) |
 
 ---
 
@@ -99,7 +99,7 @@ chmod 755 *.sh
 ./lamp.sh
 ```
 
-### Debian 12 ~ 13 / Ubuntu 22.04 ~ 24.04
+### Debian 12 ~ 13 / Ubuntu 22.04 ~ 26.04
 
 ```bash
 # Install dependencies
@@ -137,7 +137,7 @@ dnf update -y php-*
 dnf module switch-to php:remi-8.4
 ```
 
-### Debian 12 ~ 13 / Ubuntu 22.04 ~ 24.04
+### Debian 12 ~ 13 / Ubuntu 22.04 ~ 26.04
 
 ```bash
 # Upgrade Apache
@@ -168,7 +168,7 @@ dnf remove -y MariaDB-*
 dnf remove -y php-*
 ```
 
-### Debian 12 ~ 13 / Ubuntu 22.04 ~ 24.04
+### Debian 12 ~ 13 / Ubuntu 22.04 ~ 26.04
 
 ```bash
 # Remove Apache
@@ -222,7 +222,7 @@ apt-get remove -y php${php_ver}-*
 | MariaDB | `systemctl [start\|stop\|status\|restart] mariadb` |
 | PHP-FPM | `systemctl [start\|stop\|status\|restart] php-fpm` |
 
-### Debian 12 ~ 13 / Ubuntu 22.04 ~ 24.04
+### Debian 12 ~ 13 / Ubuntu 22.04 ~ 26.04
 
 | Process | Command |
 |---------|---------|

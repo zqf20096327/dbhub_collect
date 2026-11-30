@@ -2,10 +2,33 @@
 
 DSH Desktop 的**任务计划 + 学习模式**插件：任务树、日历、看板、学习工作区、错题与习惯都在同一个本地应用里，资料和记录保存在本机 SQLite。今日建议可通过 DSH 调用 DeepSeek。
 
-当前版本 **0.9.43**，要求 **DSH ≥ 0.2.1-rc.4**。运行时 Node 22 系列需 **22.16.0** 或更新版本，其他版本需 **23.8.0** 或更新版本。
+当前版本 **0.9.44**，要求 **DSH ≥ 0.2.1-rc.4**。运行时 Node 22 系列需 **22.16.0** 或更新版本，其他版本需 **23.8.0** 或更新版本。
 Windows 与 macOS 使用同一份发行包。macOS 通知、PDF 取文、书架去重、无边框窗口拖动、日历折叠均已内置。
 
 界面自带一张随包分发的默认背景图（`plugin/assets/default-background.webp`，1920×1080 webp），装好即有背景。
+
+## 界面预览
+
+以下界面使用 Clawd 皮肤和示例数据。
+
+![外部工作区显示学习目录、Agent 和最近同步时间](https://github.com/Ralirael/dsh-life-planner/releases/download/v0.9.43/external-workspaces.png)
+
+<details>
+<summary>查看更多预览（导入预设、今日学习、日历）</summary>
+
+**导入学习预设**
+
+![导入前确认将追加到 AGENTS.md 的学习预设](https://github.com/Ralirael/dsh-life-planner/releases/download/v0.9.43/preset-import-preview.png)
+
+**今日学习**
+
+![今日学习汇总外部任务的新学与复习进度](https://github.com/Ralirael/dsh-life-planner/releases/download/v0.9.43/synced-study-progress.png)
+
+**日历**
+
+![规划日历显示月历、天气、农历和当天任务](https://github.com/Ralirael/dsh-life-planner/releases/download/v0.9.43/planning-calendar.png)
+
+</details>
 
 ---
 
@@ -53,7 +76,7 @@ Windows 与 macOS 使用同一份发行包。macOS 通知、PDF 取文、书架�
 2. 已**重启** DSH。
 3. **新建会话**：预设下拉里有「学习模式」。
 4. 选中「学习模式」发一句话：工具里出现 `study_task_list` / `study_next_questions`。
-5. 设置弹窗标题版本为 **v0.9.43**。
+5. 设置弹窗标题版本为 **v0.9.44**。
 
 ---
 

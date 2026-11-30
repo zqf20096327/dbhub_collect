@@ -1,10 +1,10 @@
 # KafCacheQL
 
-[![release](https://img.shields.io/github/v/release/ifnesi/kafcacheql)][latest-release]
+[![release](https://img.shields.io/github/v/release/ifnesi/kafcacheql?sort=semver)][latest-release]
 [![Java](https://img.shields.io/badge/Java-21%2B-blue)](pom.xml)
 [![Kafka](https://img.shields.io/badge/Kafka-3.1%2B-blue)](https://kafka.apache.org/)
 [![licence](https://img.shields.io/github/license/ifnesi/kafcacheql)](LICENSE)
-[![JAR](https://img.shields.io/badge/JAR-kafcacheql--jdbc--0.2.0.jar-blue)][driver-jar]
+[![JAR](https://img.shields.io/badge/JAR-kafcacheql--jdbc--0.4.1.jar-blue)][driver-jar]
 
 **Explore Kafka with SQL, in the database tool you already use.**
 
@@ -16,6 +16,16 @@ Built for **ad-hoc SQL exploration, debugging, and offline querying of Kafka top
 consistent snapshot of the cached data; rerun it to fetch new records. This is not real-time streaming.
 
 For experimentation, not recommended for production use.
+
+Join two topics as if they were tables, with no stream processor or database server:
+
+```sql
+SELECT c.region, count(*) AS orders, round(sum(o.total_cents) / 100.0, 2) AS revenue
+FROM "shop-orders" o
+JOIN "shop-customers" c ON o.customer_id = c.customer_id
+GROUP BY c.region
+ORDER BY revenue DESC;
+```
 
 ## How it works
 
@@ -45,27 +55,40 @@ cache fails instead of returning an incomplete answer.
 
 No separate query service is needed. Schema Registry is used for records that name a schema. KafCacheQL never
 produces records or commits consumer offsets to Kafka. Besides SELECT, it accepts only a few [cache
-statements](docs/sql.md#cache-statements) that list, describe, sync or drop topics in the local cache. The cache is an
-unencrypted local copy; see [cache security](docs/configuration.md#cache-security). Optional
+statements](docs/sql.md#cache-statements) that list, describe, sync or drop topics in the local cache, or show
+how far it is behind Kafka. The
+cache is an unencrypted local copy; see [cache security](docs/configuration.md#cache-security). Optional
 [record transforms](docs/transforms.md) drop or mask private fields before they reach that copy.
 
 ## Why KafCacheQL
 
-**Why not Flink SQL or ksqlDB?** Use them to build pipelines: continuous queries that run on a cluster and
-write results back to Kafka. Confluent Cloud's Flink can also answer one-off snapshot queries, through its own
-JDBC driver, on a Flink compute pool. KafCacheQL needs none of that:
+**Why not Flink SQL or ksqlDB?** They're stream-processing engines, built for continuous queries that run on
+a cluster and write results back to Kafka. Both can answer one-off queries too, ksqlDB with pull queries and
+Confluent Cloud's Flink through its own JDBC driver, but they need a server or a compute pool running.
+KafCacheQL needs none of that:
 
 - **Kafka 3.1+:** Confluent Cloud, Confluent Platform 7.1+, self-managed or on a laptop. See
   [supported authentication](docs/configuration.md#authentication).
-- **Nothing to deploy or pay for:** one JAR inside your SQL tool, and a properties file.
+- **Nothing extra to deploy:** one JAR inside your SQL tool, and a properties file. Reading from Kafka still
+  costs what any consumer's reads cost.
 - **A local cache:** a rerun fetches only new records, and cached topics stay queryable offline.
-- **Made for debugging:** a record that fails to decode stays a row, with the error and its raw bytes, next to
-  its partition, offset and headers.
+- **Made for debugging:** a record that fails to decode stays a row, with its error, partition and offset.
+  On topics without [transforms](docs/transforms.md), its raw bytes and headers stay too.
+
+How much the cache saves, for a 3-million-record topic on one machine with a local broker (single runs, not a
+benchmark; see the [measurements](docs/performance.md)):
+
+| Query | Time | Records fetched from Kafka |
+|---|---:|---:|
+| First query, empty cache | 18.9 s | 3,000,000 |
+| The same query again | 1.09 s | 0 |
+| Again, after 1,000 new records | 2.09 s | 1,000 |
+| Offline, without Kafka | 1.09 s | 0 |
 
 From a terminal: build the driver, start the [web-store demo](demo/README.md), then query its topics with the
 [command line](docs/cli.md):
 
-![Building the driver, starting the demo, its topics in Control Center, then kafcacheql running help, SHOW TABLES, DESCRIBE, mode line, SELECT and SYNC](docs/imgs/kafcacheql-cli-demo.gif)
+![Building the driver, starting the demo, its topics in Control Center, then kafcacheql running help, SHOW TABLES, DESCRIBE, SHOW LAG, SYNC, mode line and SELECT](docs/imgs/kafcacheql-cli-demo.gif)
 
 The same `shop-customers` topic in three tools. In Confluent Control Center:
 
@@ -106,13 +129,21 @@ Wait for Kafka on `localhost:9092` and Schema Registry on <http://localhost:8081
 ### 2. Download the driver
 
 The driver is one self-contained JAR, with native libraries for Linux, macOS and Windows on x86-64 and ARM64.
-Download version 0.2.0, `kafcacheql-jdbc-0.2.0.jar`, from the [v0.2.0
-release](https://github.com/ifnesi/kafcacheql/releases/tag/v0.2.0), and save it where your tool can load it:
+Download version 0.4.1, `kafcacheql-jdbc-0.4.1.jar`, from the [v0.4.1
+release](https://github.com/ifnesi/kafcacheql/releases/tag/v0.4.1), and save it where your tool can load it:
 
 ```sh
 mkdir -p ~/.kafcacheql
 curl -fL -o ~/.kafcacheql/kafcacheql-jdbc.jar \
-  https://github.com/ifnesi/kafcacheql/releases/download/v0.2.0/kafcacheql-jdbc-0.2.0.jar
+  https://github.com/ifnesi/kafcacheql/releases/download/v0.4.1/kafcacheql-jdbc-0.4.1.jar
+```
+
+To check the download, compare its SHA-256 hash with the one published with the release; the two must match
+(on macOS, use `shasum -a 256` instead of `sha256sum`):
+
+```sh
+sha256sum ~/.kafcacheql/kafcacheql-jdbc.jar
+curl -fsSL https://github.com/ifnesi/kafcacheql/releases/download/v0.4.1/kafcacheql-jdbc-0.4.1.jar.sha256
 ```
 
 Saving it without the version keeps your tool's settings the same when you upgrade. Upgrading from 0.1.0?
@@ -144,8 +175,13 @@ GROUP BY status;
 ```
 
 The sample data returns two paid orders, one new order and one shipped order. Refresh the tool's navigator
-after this query to see the schema fields as columns. See [what a query reads](docs/sql.md#what-a-query-reads)
-before trying a larger topic.
+after this query to see the schema fields as columns.
+
+**Before you try a large topic:** a query with no `_offset` or `_timestamp` condition reads the whole topic
+the first time, even with `LIMIT 100`, and so does double-clicking a table in DBeaver. For append topics,
+limit what is fetched with a condition such as `WHERE _timestamp >= (unixepoch() - 900) * 1000`, a tail query
+for the last records, or a default window such as `append.default.window=1h` in the settings file. Compacted
+topics are always read to their full current state. See [what a query reads](docs/sql.md#what-a-query-reads).
 
 ## Go further
 
@@ -189,9 +225,10 @@ mvn verify -DskipITs        # unit tests only; no Docker needed
 Integration tests create uniquely named topics and may leave them behind. The stack's Kafka data lives in its
 containers: `docker compose down` discards it.
 
-Before a release, add the security checks: [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/)
-compares the libraries with known vulnerabilities, and [SpotBugs](https://spotbugs.github.io/) with
-[Find Security Bugs](https://find-sec-bugs.github.io/) reads the driver's own code:
+Before a release, add the security checks: [OWASP
+Dependency-Check](https://owasp.org/www-project-dependency-check/) compares the libraries with known
+vulnerabilities, and [SpotBugs](https://spotbugs.github.io/) with [Find Security
+Bugs](https://find-sec-bugs.github.io/) reads the driver's own code:
 
 ```sh
 mvn -Psecurity verify
@@ -208,4 +245,4 @@ minutes. Findings already reviewed, and why each one doesn't apply or is accepte
 [Apache License 2.0](LICENSE)
 
 [latest-release]: https://github.com/ifnesi/kafcacheql/releases/latest
-[driver-jar]: https://github.com/ifnesi/kafcacheql/releases/download/v0.2.0/kafcacheql-jdbc-0.2.0.jar
+[driver-jar]: https://github.com/ifnesi/kafcacheql/releases/download/v0.4.1/kafcacheql-jdbc-0.4.1.jar

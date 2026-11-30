@@ -183,6 +183,24 @@ await sql`select ${ flag }::bool as flag`
 
 `infer: true` types values from JavaScript instead, as v3 did: a `Date` as `timestamptz`, a `Buffer` or `Uint8Array` as `bytea`, a boolean as `boolean`, a `bigint` as `int8`, and an array by its first element. See [Upgrading from v3](#upgrading-from-v3) for what that changes.
 
+Temporal values are written as their own types: an `Instant` or `ZonedDateTime` as `timestamptz`, a `PlainDateTime` as `timestamp`, a `PlainDate` as `date`, a `PlainTime` as `time` and a `Duration` as `interval`, without the time zone and calendar annotations PostgreSQL can't read. `infer: true` types them the same way. Results are still `Date`s; to read them as Temporal, give parsers for the types:
+
+```js
+const sql = postgres({
+  types: {
+    instant: { from: [1184], parse: x => Temporal.Instant.from(x) },
+    plainDateTime: { from: [1114], parse: x => Temporal.PlainDateTime.from(x) },
+    plainDate: { from: [1082], parse: x => Temporal.PlainDate.from(x) }
+  }
+})
+
+await sql`insert into posts (created_at) values (${ Temporal.Now.instant() })`
+const [post] = await sql`select created_at from posts`
+// post.created_at is a Temporal.Instant
+```
+
+`infinity` and `-infinity` aren't valid Temporal values, so check for them in `parse` if you store them.
+
 ### Dynamic column selection
 
 ```js
@@ -575,7 +593,7 @@ This can be useful for specific performance/transformation reasons. The column d
 ### Parsers for One Query
 #### ```sql``.parsers(parsers)```
 
-Using `.parsers` will parse this query's values with parsers of its own, while every other query keeps the instance's [`types`](#custom-types). Give them by type, keyed by oid, on top of the instance's, or as a function that gets each column and returns the parser for it. A column given `null` keeps the server's text.
+Using `.parsers` will parse this query's values with parsers of its own, while every other query keeps the instance's [`types`](#custom-types). Give them by type, keyed by oid, on top of the instance's, or as a function that gets each column and its position and returns the parser for it. A column given `null` keeps the server's text.
 
 ```js
 const [row] = await sql`select 1.5::numeric as price, now() as at`.parsers({ 1700: Number })
@@ -586,6 +604,22 @@ const rows = await sql`select id, body from posts`.parsers(column => column.name
 ```
 
 The parsers are picked once for each result, and a query that reuses the same ones reuses the same compiled row reader. Pass the same functions each time: an inline one like `x => +x` is a new function on every call, so each query using it compiles a reader of its own.
+
+The instance's [`transform`](#data-transformation) still applies to what the parsers return. Add [`.transform(false)`](#results-without-the-transform) to leave it out.
+
+### Results Without the Transform
+#### ```sql``.transform(false)```
+
+Using `.transform(false)` gives this query's results as the server and its parsers do: the instance's [`transform`](#data-transformation) doesn't rename its columns or change its values and rows. Values sent and names given to helpers are still transformed.
+
+```js
+const sql = postgres({ transform: postgres.camel })
+
+const [row] = await sql`select user_id, settings from users`.transform(false)
+// row = { user_id: 1, settings: { dark_mode: true } }
+```
+
+This suits code that reads its own queries' results on an instance it didn't create, such as a library given an app's `sql`, a transaction or a reserved connection.
 
 ### Queries in Files
 #### `await sql.file(path, [args], [options]) -> Result[]`
@@ -1214,6 +1248,7 @@ The `columns` returned by the query useful to determine types, or map to the res
 ```js
 {
   name  : String,    // Column name,
+  _name : String,    // The server's name, when a column transform renamed it
   type  : oid,       // PostgreSQL oid column type
   parser: Function   // The function used by Postgres.js for parsing
 }
@@ -1251,6 +1286,7 @@ const sql = postgres('postgres://username:password@host:port/database', {
   ssl                  : false,         // true, prefer, require, verify-full, tls.connect options
   sslnegotiation       : null,          // 'direct' for TLS from the first byte (PostgreSQL 17+)
   channel_binding      : 'prefer',      // SCRAM-SHA-256-PLUS over TLS: 'disable', 'prefer' or 'require'
+  require_auth         : null,          // Authentication methods the server may ask for, as libpq's
   max                  : 10,            // Max number of connections
   min                  : 0,             // Connections kept open once the pool is used
   max_pipeline         : 100,           // Max number of queries pipelined on one connection
@@ -1366,6 +1402,14 @@ const sql = postgres('postgres://host/db?sslmode=verify-full&channel_binding=req
 ```
 
 Certificates signed with Ed25519, for which binding isn't defined, are not bound. Cloudflare Workers sockets don't expose the server certificate, so there `'prefer'` doesn't bind and `'require'` is rejected.
+
+#### Allowed authentication methods
+
+The server chooses how a client authenticates, so a server that isn't the one you meant to reach can ask for the password in the clear or as MD5 instead of SCRAM. `require_auth` works as in libpq, and can also be given in the url or as `PGREQUIREAUTH`: a comma separated list of `password`, `md5`, `gss`, `sspi`, `scram-sha-256` and `none` (no authentication at all), or the same each with `!` to allow all but those. Any other request ends the connection with `AUTH_METHOD_REFUSED` before anything is sent.
+
+```js
+const sql = postgres('postgres://host/db?require_auth=scram-sha-256')
+```
 
 
 ### Multi-host connections - High Availability (HA)
@@ -1589,6 +1633,31 @@ const sql = postgres({
 await sql`insert into items ${ sql({ embedding: sql.typed.vector([1, 2, 3]) }) }`
 ```
 
+A type can also read its values straight from the bytes the server sent, so no string is made for `parse`. Its `decode(x, start, end)` gets the row's buffer and the bounds of the value's text, and returns what `parse` would for that text. It reads the type's columns in query results, `.parsers()` included, and arrays of the type still go through `parse`. The buffer can be reused once `decode` returns, so a value that keeps bytes from it needs a copy.
+
+```js
+const sql = postgres({
+  types: {
+    bigint: {
+      to: 20,
+      from: [20],
+      serialize: x => x.toString(),
+      parse: x => BigInt(x),
+      decode: (x, start, end) => {
+        // up to 15 characters fit a number exactly
+        if (end - start > 15)
+          return BigInt(x.toString('latin1', start, end))
+        const negative = x[start] === 45 // -
+        let n = 0
+        for (let i = negative ? start + 1 : start; i < end; i++)
+          n = n * 10 + x[i] - 48
+        return BigInt(negative ? -n : n)
+      }
+    }
+  }
+})
+```
+
 ### Custom socket
 
 Easily do in-process ssh tunneling to your database by providing a custom socket for Postgres.js to use. The function (optionally async) is called with the options and the host and port to connect to, and must return a socket-like duplex stream. If the socket has done TLS itself, set `negotiated: true` on it so Postgres.js does not ask the server for TLS again.
@@ -1765,7 +1834,7 @@ dc.subscribe('postgres:pool', x => {
 
 Errors are all thrown to related queries and never globally. Errors coming from database itself are always in the [native Postgres format](https://www.postgresql.org/docs/current/errcodes-appendix.html), and the same goes for any [Node.js errors](https://nodejs.org/api/errors.html#errors_common_system_errors) eg. coming from the underlying connection.
 
-The stack of a query error leads to the line in your code that made the query, not into Postgres.js, even when the error comes back long after it was sent.
+The stack of a query error is the async stack of your code that awaited the query, from that `await` up through each async function above it, not into Postgres.js, even when the error comes back long after it was sent. Nothing is captured for queries that succeed.
 
 Query errors will also contain the `query` string and the `parameters`. These are not enumerable to avoid accidentally leaking confidential information in logs. To log these it is required to specifically access `error.query` and `error.parameters`, or set `debug: true` in options.
 
@@ -1855,6 +1924,11 @@ The server offered no SASL mechanism Postgres.js supports (SCRAM-SHA-256 or, ove
 > channel_binding is require, but the server did not offer it
 
 `channel_binding` is `'require'`, and the connection could not be bound to the server's certificate: it is not over TLS, the server did not offer SCRAM-SHA-256-PLUS, asked for a cleartext or MD5 password (which is then not sent) or authenticated without SCRAM, or the certificate could not be hashed for it.
+
+##### AUTH_METHOD_REFUSED
+> authentication method requirement "scram-sha-256" failed: server requested a cleartext password
+
+The server asked for an authentication method that `require_auth` doesn't allow, or, when it doesn't allow `none`, let the client in without asking for any. Nothing was sent in answer.
 
 ##### SSL_NOT_SUPPORTED
 > The server does not support SSL connections

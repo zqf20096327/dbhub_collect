@@ -5,7 +5,7 @@
 </p>
 
 <div align="center">
-  <img src="Resources/AppIcon.png" width="112" alt="SmartClip app icon">
+  <img src="Resources/READMEBrandMark-Midnight.png" width="112" alt="SmartClip clipboard mark in the Midnight appearance">
 
   **A private, encrypted clipboard history that feels at home on macOS.**
 
@@ -25,7 +25,7 @@ service, telemetry, or remote processing.
 ## Screenshots
 
 SmartClip supports light and dark appearances, list and card layouts, and an
-optional experimental translucent interface.
+optional translucent interface.
 
 <p align="center">
   <img src="docs/screenshots/clipboard-dark-translucent.jpg" width="820" alt="SmartClip clipboard history in the dark translucent appearance">
@@ -37,7 +37,7 @@ optional experimental translucent interface.
 
 | General settings | History settings |
 | --- | --- |
-| <img src="docs/screenshots/settings-general.jpg" alt="SmartClip general settings with the experimental translucent interface option"> | <img src="docs/screenshots/settings-history.jpg" alt="SmartClip history layout, storage, and retention settings"> |
+| <img src="docs/screenshots/settings-general.jpg" alt="SmartClip general settings with the translucent interface option"> | <img src="docs/screenshots/settings-history.jpg" alt="SmartClip history layout, storage, and retention settings"> |
 
 | Privacy settings | About and updates |
 | --- | --- |
@@ -64,11 +64,17 @@ optional experimental translucent interface.
 | Text, URLs, email, code, images, and file references | Search by type, time, source app, and favorites | Encrypted local payloads |
 | Duplicate handling and source-app estimate | Keyboard actions, drag-and-drop, exact or relative timestamps, and automatic paste | Sensitive-content masking or complete exclusion |
 | File type, size, and modification details in preview | Encrypted notes, named favorites, and per-entry retention | Capture pauses, permission checks, and excluded apps |
-| Automatic cleanup and storage limits | Menu-bar status and launch at login | Keep-favorites cleanup and no telemetry |
+| Automatic cleanup and storage limits | Optional local QR-code and image-text recognition | Keep-favorites cleanup and no telemetry |
+| Encrypted, approved sharing with nearby Macs | Menu-bar status and launch at login | No cloud processing of recognized images, text, or nearby transfers |
 
 > [!NOTE]
 > SmartClip stores references to files rather than copying them. Source-app,
 > code, and sensitive-content detection are intentionally best-effort.
+
+Nearby sharing is opt-in and sends one selected entry at a time over the local
+network. Both Macs must compare a fresh six-digit code and approve each transfer.
+File references are not transferable because their local paths do not identify
+the same files on another Mac.
 
 ## Install
 
@@ -118,7 +124,7 @@ Useful commands:
 ```sh
 zsh scripts/run-dev.sh          # build and restart the real app
 zsh scripts/run-dev.sh --ui     # isolated UI preview with sample data
-zsh scripts/test.sh             # run all 143 core checks
+zsh scripts/test.sh             # run all 150 core checks
 zsh scripts/build-app.sh        # create dist/SmartClip.app
 ```
 
@@ -133,7 +139,7 @@ styled DMG, verifies the package, signs the update with Sparkle EdDSA, creates a
 GitHub Release, and publishes the appcast through GitHub Pages.
 
 ```sh
-zsh scripts/package-release.sh v0.5.1
+zsh scripts/package-release.sh v0.6.0
 ```
 
 See the [release guide](docs/RELEASE.md), [test report](docs/TEST_REPORT.md), and

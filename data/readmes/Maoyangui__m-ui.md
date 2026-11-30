@@ -2,12 +2,13 @@
 <h1 align="center">m-ui</h1>
 <p align="center">内嵌 <a href="https://github.com/SagerNet/sing-box">sing-box</a> 的控制面,面向自托管与多服务器部署 · 一个 Go 二进制 · 线路代替 inbound/outbound/route · 每次应用先干跑、失败即回滚 · 一台主机管所有副机</p>
 <p align="center"><sub>m-ui · <a href="https://github.com/Maoyangui">Maoyangui</a> 的 sing-box 面板 · Go · Linux · GPL-3.0 —— 与其它同名 “m-ui” 项目无关</sub></p>
-<p align="center"><b>中文</b> · <a href="README.en.md">English</a> · <a href="https://maoyangui.github.io/m-ui/zh/">文档站</a> · <a href="https://maoyangui.github.io/m-ui/demo/">在线演示</a> · <a href="#架构">架构</a> · <a href="https://github.com/Maoyangui/m-ui/releases">下载</a></p>
+<p align="center"><b>中文</b> · <a href="README.en.md">English</a> · <a href="https://help.godusevpn.org/zh.html">帮助站</a> · <a href="https://maoyangui.github.io/m-ui/zh/">文档站</a> · <a href="https://maoyangui.github.io/m-ui/demo/">在线演示</a> · <a href="#架构">架构</a> · <a href="https://github.com/Maoyangui/m-ui/releases">下载</a></p>
 <p align="center">
   <a href="https://github.com/Maoyangui/m-ui/actions/workflows/ci.yml"><img src="https://github.com/Maoyangui/m-ui/actions/workflows/ci.yml/badge.svg" alt="tests"></a>
   <a href="https://github.com/Maoyangui/m-ui/actions/workflows/install-test.yml"><img src="https://github.com/Maoyangui/m-ui/actions/workflows/install-test.yml/badge.svg" alt="install smoke test"></a>
   <a href="https://github.com/Maoyangui/m-ui/releases/latest"><img src="https://img.shields.io/github/v/release/Maoyangui/m-ui?label=release" alt="latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Maoyangui/m-ui" alt="GPL-3.0"></a>
+  <a href="https://help.godusevpn.org/zh.html"><img src="https://godusevpn.org/api/support/help-badge?lang=zh" alt="帮助文档" height="20"></a>
 </p>
 
 ---
@@ -18,7 +19,9 @@
 bash <(curl -fsSL https://raw.githubusercontent.com/Maoyangui/m-ui/main/deploy/install.sh)
 ```
 
-装完打开 `http://<服务器IP>:2053/app/`,默认账号 `admin / admin`(登录后到「管理员」页改掉)。**没有域名也能用**:概览页的「开始使用」三步 —— 改密码 → 一键建线路(默认 VLESS + Reality,不用证书)→ 建用户、发订阅,几分钟就有一条能用的线路。详见 [安装](#安装) 与 [快速上手](#快速上手)。
+装完按屏幕上打印的地址打开面板(一路回车装的是 `https://<服务器IP>:2053/app/`,账号 `admin / admin`,登录后到「管理员」页改掉)。没有域名时面板用自签证书,浏览器第一次打开会提示「不安全」—— 那是自签证书的正常现象,连接照样加密,点「高级」→「继续前往」即可。**没有域名也能用**:概览页的「开始使用」三步 —— 改密码 → 一键建线路(默认 VLESS + Reality,不用证书)→ 建用户、发订阅,几分钟就有一条能用的线路。详见 [安装](#安装) 与 [快速上手](#快速上手)。
+
+**第一次用?** 先打开 [帮助站](https://help.godusevpn.org/zh.html):这是什么、怎么装、怎么建第一条线路、怎么把订阅发出去,一步步写在那里;用的时候遇到问题,也先到那里按症状查。
 
 **先看看再装?** [在线演示](https://maoyangui.github.io/m-ui/demo/) 就是真实的面板界面跑在示例数据上:不用登录、没有后端,随便点,刷新即恢复。安装命令后面加 `--dry-run` 可以先看它会写哪些文件。
 
@@ -50,13 +53,13 @@ m-ui 是一个自托管的代理面板:**一个二进制 + 一个数据库文件
 | 上游 | VLESS / VMess / Trojan / TUIC / Hysteria2 / Shadowsocks / SOCKS 落地,粘贴分享链接导入;一键测延迟、定时巡检、故障 / 恢复告警;WARP 一键接入;**线路也能加为上游**(链式代理),参数跟着线路自动走;**上游组**:几条上游自动用最快能通的,挂了自动换;可勾选几条一起测试、组成上游组、删除 |
 | 用户 | 配额(可到 0.1 GB)、到期(可设首次连接后才开始计时)、周期重置、同时在线设备数(按源 IP:IPv4 地址与 IPv6 /64 各自计数,跨服务器并集;经中转入口进来的连接不占名额)、上下行限速;超量 / 到期自动禁用并踢线;批量生成、批量操作、CSV 导出。代理的用户归代理管,不混进主面板用户页 |
 | 套餐 | 配额 / 时长 / 设备 / 限速 / 线路的模板,建号、续费(一次 N 期)、延期一键套用;换套餐可立即替换、叠加或按参考价折算,先预览再确认;可绑定限速规则,现有和以后的套餐用户都生效 |
-| 代理 | 给代理分配线路、流量 / 设备 / 带宽额度与到期日,他在自己的面板(默认 2054,路径 /dl)里建号、建套餐;用量汇总到代理,超额 / 到期 / 停用即刻断其全部用户 |
-| 订阅 | 通用链接、Clash、sing-box 三种格式,同一个地址按客户端自动给对的格式;Clash / sing-box 可自定义模板;外部节点可隐藏、改名、按关键词排除、测大陆连通;浏览器打开是落地页(用量、到期、一键导入、客户端下载、二维码、临时共享);订阅失效时给一页说明而不是空白 404;外部节点 / 外部订阅聚合(外部订阅在 Clash 里各成一个策略组);自签证书自动带 insecure |
-| 多服务器 | 主机推送配置、回收流量、集中判定;每台服务器可设流量倍率,以及流量额度与到期(按量计费、月租的机器用完或到期自己停下,续上后自动恢复);双栈服务器可按线路选 IPv4 / IPv6;副机失联 / 恢复告警;大陆连通检测(移动 
+| 代理 | 给代理分配线路、流量 / 设备 / 带宽额度与到期日,他在自
 
 [...截断...]
 
-/ 电信 / 联通家宽测点,手动 + 定时,被墙告警);**设为主机**(一键把主机换到另一台,订阅地址不变)与**主机容灾**(主机挂了由备用接任,确认后或自动)|
+己的面板(默认 2054,路径 /dl)里建号、建套餐;用量汇总到代理,超额 / 到期 / 停用即刻断其全部用户 |
+| 订阅 | 通用链接、Clash、sing-box 三种格式,同一个地址按客户端自动给对的格式;Clash / sing-box 可自定义模板;外部节点可隐藏、改名、按关键词排除、测大陆连通;浏览器打开是落地页(用量、到期、一键导入、客户端下载、二维码、临时共享);订阅失效时给一页说明而不是空白 404;外部节点 / 外部订阅聚合(外部订阅在 Clash 里各成一个策略组);自签证书自动带 insecure |
+| 多服务器 | 主机推送配置、回收流量、集中判定;每台服务器可设流量倍率,以及流量额度与到期(按量计费、月租的机器用完或到期自己停下,续上后自动恢复);双栈服务器可按线路选 IPv4 / IPv6;副机失联 / 恢复告警;大陆连通检测(移动 / 电信 / 联通家宽测点,手动 + 定时,被墙告警);**设为主机**(一键把主机换到另一台,订阅地址不变)与**主机容灾**(主机挂了由备用接任,确认后或自动)|
 | 证书 | 一台服务器可放多张证书:Let's Encrypt HTTP-01 / Cloudflare DNS-01 / 手动 DNS 签发(支持泛域名),到期前自动续期,热更新不重启;无域名时一键自签;线路默认、面板、订阅各选各的,每条线路也能单独选 |
 | 备份 | 一个 zip 含数据库一致快照与证书;上传即整机还原;定时备份、轮转、推送 Telegram;换机向导 |
 | 运维 | WARP 安装 / 启用 / 停用 / 卸载并验证出口;swap(按磁盘余量封顶)、内核参数 + BBR、文件句柄、NTP;限制系统日志(journald)占用;磁盘快满提醒与一键清理(主机能远程清理副机) |
@@ -67,7 +70,7 @@ m-ui 是一个自托管的代理面板:**一个二进制 + 一个数据库文件
 | 页面伪装 | 有人直接打开订阅 / 面板端口的根目录,或用浏览器连 AnyTLS、Trojan、Hysteria2 线路时,看到一个普通网站(下载镜像、软件下载、视频站、个人博客,每台服务器各自随机生成,不会都长一样),或跳转到你自己的网站;可选也放在空着的 80 / 443。默认关,真客户端和正确的订阅地址不受影响 |
 | 更新 | 面板自己发现新版本,侧栏版本号旁提示;一键更新 = 验发布者的签名、校验 SHA256 → 替换程序 → 重启,数据库、证书与所有设置不动(签名验不过就不装) |
 | 集成 | 外部 API(建号、批量建号、续费 N 期、换套餐、启停、订阅地址、按订阅地址找用户、按快到期 / 用完筛用户、面板概况 / 服务器 / 线路 / 在线、代理自己的剩余额度;建号可以不给名字,建号和套餐操作带幂等键重试不重复建、不重复加时,套餐操作可预览;可建多把密钥,每把单独勾权限、单独限来源 IP,各有一份调用日志),见 [docs/API.md](docs/API.md) |
-| 流量奖励 | 线路上每跑满 1 TB 真实流量得 1 积分,2027-09-03 按积分比例发放奖池(USDT);奖池 = godusevpn 节点订阅订单的 40% + 捐赠,逐笔入账公开可查;自愿参加,不登记领取地址就什么都不上报,设置里可关。见[流量奖励计划](#流量奖励计划) |
+| 流量奖励 | 线路上每跑满 1 TB 真实流量得 1 积分,2027-09-03 按积分比例发放奖池(USDT);奖池 = godusevpn 节点订阅订单的 40%(邀请来的订单先扣返佣)+ 捐赠,逐笔入账公开可查;自愿参加,不登记领取地址就什么都不上报,设置里可关。见[流量奖励计划](#流量奖励计划) |
 
 <table>
 <tr>
@@ -111,6 +114,4 @@ m-ui 是一个自托管的代理面板:**一个二进制 + 一个数据库文件
 ### 一次订阅请求怎么走
 
 <p align="center"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/subscription-dark.png">
-  <img src="docs/diagrams/subscription-light.png" width="848" alt="一次订阅请求:按地址认人 —— 用户名或随机令牌命中用户,临时共享令牌是同一个用户的另一套凭据,对不上给 404(浏览器看到「订阅地址无效」页);命中用户时看 User-Agent:浏览器看到落地页(停用、到期、用尽时顶部标明原因,共享令牌是精简版),代理客户端在停用、到期、用尽时拿到 404,否则 Clash 系客户端或 ?format=clash 拿到 Clash YAML,sing-box 系客户端或 ?format=json 拿到 sing-box 配置,其它拿到通用链接">
-</picture></p
+  <source media="

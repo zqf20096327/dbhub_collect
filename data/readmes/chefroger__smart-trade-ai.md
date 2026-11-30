@@ -1,5 +1,7 @@
 # Smart Trade AI
 
+> 🌐 官网：**[waimaopal.com](https://waimaopal.com/)** · English: [waimaopal.com/en.html](https://waimaopal.com/en.html)
+
 [![Test](https://github.com/chefroger/smart-trade-ai/actions/workflows/test.yml/badge.svg)](https://github.com/chefroger/smart-trade-ai/actions/workflows/test.yml)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
 [![Python 3.14](https://img.shields.io/badge/python-3.14-blue)](https://www.python.org/)
@@ -275,8 +277,8 @@ hermes setup      # 按提示选择 provider、填入 API Key
 git clone --branch main https://github.com/chefroger/smart-trade-ai.git ~/.trade/foreign-trade-assistant
 cd ~/.trade/foreign-trade-assistant
 python3.14 -m venv ~/.trade/venv
-~/.trade/venv/bin/pip install -r requirements.txt
-~/.trade/venv/bin/pip install -e "." --no-deps
+~/.trade/venv/bin/python -m pip install --no-user -r requirements.txt
+~/.trade/venv/bin/python -m pip install --no-user -e "." --no-deps
 
 # 4. 安装 skills 并启动
 ~/.trade/venv/bin/python -c "from trade.post_install import install_skills; install_skills()"
@@ -316,8 +318,8 @@ python -V        # 必须是 Python 3.14.x，是 3.11~3.13 就先回去重装
 git clone --branch main https://github.com/chefroger/smart-trade-ai.git $TradeHome\foreign-trade-assistant
 cd $TradeHome\foreign-trade-assistant
 python -m venv $TradeHome\venv
-$TradeHome\venv\Scripts\pip.exe install -r requirements.txt
-$TradeHome\venv\Scripts\pip.exe install -e "." --no-deps
+& "$TradeHome\venv\Scripts\python.exe" -m pip install --no-user -r requirements.txt
+& "$TradeHome\venv\Scripts\python.exe" -m pip install --no-user -e "." --no-deps
 
 # 4. 安装 skills、初始化数据库并启动
 $TradeHome\venv\Scripts\python.exe -c "from trade.post_install import install_skills; install_skills()"
@@ -494,138 +496,145 @@ trade doctor
 输出里 `✗` 分两种：标「无法正常使用」的是致命项（必须先修），标「功能不可用」的
 不影响基本使用。加 `--quick` 可跳过所有真实请求（零 token，安装脚本用的就是它）。
 
-### 用 Hermes 更新 Trade（推荐）
+### 用终端命令 `trade-update` 更新 Trade（推荐）
 
-最快的方式是让 AI 帮你更新。打开终端，启动 Hermes，在对话框里输入：
+打开终端直接运行 `trade-update`（与界面「更新系统」按钮共用同一套安全升级流程与跨进程锁，请不要使用 `git pull`）：
 
+```bash
+# macOS / Linux
+~/.trade/venv/bin/trade-update
 ```
-帮我更新trade，并重启trade，地址是https://github.com/chefroger/smart-trade-ai
+
+```powershell
+# Windows PowerShell
+& "$env:LOCALAPPDATA\trade\venv\Scripts\python.exe" -m trade.post_install update-trade
 ```
 
-Hermes 会自动执行 `git pull` → `pip install` → `install-trade-skills` → 数据库检查 → 重启 Trade。遇到报错它会自行排查重试，比手动操作更省心。
+升级会自动完成数据库备份 → 拉取 `stable` → 本地安装技能 → `python -m pip install` → 数据库检查。完成后重启 Trade 即可生效。
 
 ### 更新系统按钮点了没反应
 
-点击左下角「⬆️ 更新系统」按钮后，系统会自动执行 `git pull` + `pip install` + skills 更新。**更新完成后不会自动重启**——你会在界面上看到「✅ 更新完成。请点击"🔄 重启"以应用新版本。」，这时再点左下角「♻️ 重启」按钮生效。
+点击左下角「⬆️ 更新系统」按钮后，后台任务会自动执行代码同步、本地技能安装与依赖更新。**更新完成后不会自动重启**——你会在界面上看到「✅ 更新完成。请点击"🔄 重启"以应用新版本。」，这时再点左下角「♻️ 重启」按钮生效。
 
 重启时新进程先启动并等待旧进程释放端口（最多 10 秒），避免端口冲突。整个过程中页面会短暂不可用，之后自动恢复。
 
 如果更新后页面没有自动刷新，或出现异常，请手动按 `Ctrl+Shift+R`（Windows）/ `Cmd+Shift+R`（macOS）强制刷新浏览器。
 
-如果更新按钮完全无响应（常见于从极旧版本升级），请按以下步骤手动操作：
+如果更新按钮完全无响应（常见于从极旧版本升级），请**先完全退出 Trade 后台服务**再手动升级（仅关浏览器标签页不会停后台进程，Windows 下易触发 `WinError 32/5` 文件占用）：
 
 **macOS：**
 
-1. 关闭 Trade 页面（浏览器标签页）
-2. 打开「终端」（在 Launchpad 或 Spotlight 搜索"终端"）
-3. 逐行复制粘贴以下命令，每行按回车：
+1. 打开「终端」（在 Launchpad 或 Spotlight 搜索"终端"）
+2. 逐行执行（先停 LaunchAgent、备份数据、可选设置当前会话代理、再拉代码与装依赖）：
 
 ```bash
+# 1. 完全退出后台服务（停止 launchd 守护，避免被自动拉起）
+launchctl bootout "gui/$(id -u)/com.trade.assistant" 2>/dev/null || true
+
+# 2. 备份数据目录
+cp -a ~/.trade/data ~/.trade/data.bak.$(date +%Y%m%d-%H%M%S)
+
+# 3. 可选：仅在当前终端会话设置代理（不改全局配置）
+# export https_proxy="http://127.0.0.1:<代理端口>"
+# export http_proxy="http://127.0.0.1:<代理端口>"
+
+# 4. 暂存本地改动并同步到 stable
 cd ~/.trade/foreign-trade-assistant
+git stash push --include-untracked -m manual-upgrade
 git fetch origin stable
 git checkout -B stable origin/stable
-~/.trade/venv/bin/pip install -r requirements.txt
-~/.trade/venv/bin/pip install -e "." --no-deps
+
+# 5. 使用 python -m pip 安装依赖并同步本地技能与数据库
+~/.trade/venv/bin/python -m pip install --no-user -r requirements.txt
+~/.trade/venv/bin/python -m pip install --no-user -e "." --no-deps
 ~/.trade/venv/bin/python -c "from trade.post_install import install_skills; install_skills()"
+~/.trade/venv/bin/python -c "from trade.database import init_db; init_db()"
+
+# 6. 前台试跑确认无报错后，按 Ctrl+C 结束并重新加载后台服务
+~/.trade/venv/bin/python server.py --no-browser
+# launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.trade.assistant.plist
 ```
 
 > `--no-deps` 不能去掉：Hermes 的 setup.py 会拒绝构建 wheel，不加这个参数 pip 会去解析 hermes-agent 依赖并失败。
 
-4. 所有命令执行完后，关闭终端
-5. 重新运行 `~/.trade/venv/bin/python server.py` 启动
+**Windows（PowerShell）：**
 
-**Windows：**
-
-1. 关闭 Trade 页面
-2. 按键盘 `Win + R`，输入 `powershell`，回车
-3. 逐行复制粘贴以下命令，每行按回车：
+1. 按键盘 `Win + R`，输入 `powershell`，回车
+2. 逐行执行（先停掉后台 Trade 进程、备份数据、可选设置当前会话代理、再同步与安装）：
 
 ```powershell
-cd $env:LOCALAPPDATA\trade\foreign-trade-assistant
+# 1. 完全退出后台 Trade 进程（防止 WinError 32 / WinError 5 文件占用）
+Get-CimInstance Win32_Process |
+  Where-Object { $_.CommandLine -match 'server\.py|trade\.exe' } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+
+# 2. 备份数据目录
+$TradeHome = "$env:LOCALAPPDATA\trade"
+Copy-Item -Recurse -Force "$TradeHome\data" "$TradeHome\data.bak.$(Get-Date -Format yyyyMMdd-HHmmss)"
+
+# 3. 可选：仅在当前 PowerShell 会话设置代理（不改全局配置）
+# $env:HTTPS_PROXY = "http://127.0.0.1:<代理端口>"
+# $env:HTTP_PROXY  = "http://127.0.0.1:<代理端口>"
+
+# 4. 暂存本地改动并同步到 stable
+cd "$TradeHome\foreign-trade-assistant"
+git stash push --include-untracked -m manual-upgrade
 git fetch origin stable
 git checkout -B stable origin/stable
-$env:LOCALAPPDATA\trade\venv\Scripts\pip.exe install -r requirements.txt
-$env:LOCALAPPDATA\trade\venv\Scripts\pip.exe install -e "." --no-deps
-$env:LOCALAPPDATA\trade\venv\Scripts\python.exe -c "from trade.post_install import install_skills; install_skills()"
-```
 
-4. 所有命令执行完后，关闭 PowerShell
-5. 双击桌面上的 Trade 图标启动，或在终端重新运行 `$env:LOCALAPPDATA\trade\venv\Scripts\python.exe server.py`
+# 5. 使用 python -m pip 安装依赖并同步本地技能与数据库
+$Py = "$TradeHome\venv\Scripts\python.exe"
+& $Py -m pip install --no-user -r requirements.txt
+& $Py -m pip install --no-user -e "." --no-deps
+& $Py -c "from trade.post_install import install_skills; install_skills()"
+& $Py -c "from trade.database import init_db; init_db()"
+
+# 6. 前台试跑确认正常
+& $Py server.py
+```
 
 **Linux：**
 
-1. 关闭 Trade 页面
-2. 打开终端
-3. 逐行复制粘贴以下命令，每行按回车：
-
 ```bash
+pkill -f "foreign-trade-assistant/server.py" || true
+cp -a ~/.trade/data ~/.trade/data.bak.$(date +%Y%m%d-%H%M%S)
 cd ~/.trade/foreign-trade-assistant
+git stash push --include-untracked -m manual-upgrade
 git fetch origin stable
 git checkout -B stable origin/stable
-~/.trade/venv/bin/pip install -r requirements.txt
-~/.trade/venv/bin/pip install -e "." --no-deps
+~/.trade/venv/bin/python -m pip install --no-user -r requirements.txt
+~/.trade/venv/bin/python -m pip install --no-user -e "." --no-deps
 ~/.trade/venv/bin/python -c "from trade.post_install import install_skills; install_skills()"
-```
-
-4. 重新运行 `~/.trade/venv/bin/python server.py` 启动
-
-> 如果执行 `git pull` 时报错找不到 `git`，说明 Git 未安装。请先打开终端输入 `hermes` 确认 Hermes 正常，或从 [git-scm.com](https://git-scm.com) 下载安装 Git 后再试。
-
-### 升级时报错「更新结果未知」「更新失败」「请求超时」等
-
-前端升级失败的错误提示各不相同，但**根本原因几乎都是网络问题**——`git pull` 或 `pip install` 无法稳定连接 GitHub/PyPI。**所有此类错误的解决方法完全相同**：跳过前端，直接在终端里手动执行更新命令。
-
-**macOS / Linux：**
-
-1. 关闭 Trade 页面，打开终端
-2. 逐行执行（确保 VPN 全局模式已开启）：
-
-```bash
-cd ~/.trade/foreign-trade-assistant
-git fetch origin stable
-git checkout -B stable origin/stable
-~/.trade/venv/bin/pip install -r requirements.txt
-~/.trade/venv/bin/pip install -e "." --no-deps
-~/.trade/venv/bin/python -c "from trade.post_install import install_skills; install_skills()"
+~/.trade/venv/bin/python -c "from trade.database import init_db; init_db()"
 ~/.trade/venv/bin/python server.py
 ```
 
-**Windows：**
+> 如果执行 `git fetch` 时报错找不到 `git`，说明 Git 未安装。请先从 [git-scm.com](https://git-scm.com) 下载安装 Git 后再试。
 
-1. 关闭 Trade 页面，按 `Win + R`，输入 `powershell`，回车
-2. 逐行执行（确保 VPN 全局模式已开启）：
+### 升级时报错「更新结果未知」「更新失败」「请求超时」等
 
-```powershell
-cd $env:LOCALAPPDATA\trade\foreign-trade-assistant
-git fetch origin stable
-git checkout -B stable origin/stable
-$env:LOCALAPPDATA\trade\venv\Scripts\pip.exe install -r requirements.txt
-$env:LOCALAPPDATA\trade\venv\Scripts\pip.exe install -e "." --no-deps
-$env:LOCALAPPDATA\trade\venv\Scripts\python.exe -c "from trade.post_install import install_skills; install_skills()"
-$env:LOCALAPPDATA\trade\venv\Scripts\python.exe server.py
-```
+前端升级失败的常见原因是网络波动或连接 GitHub/PyPI 失败。优先在终端运行 `trade-update`；若仍失败，直接按上一节的「手动升级步骤」（先完全退出 Trade，再在当前终端会话内设置代理后执行 `git fetch` 与 `python -m pip install`）。
 
 **常见错误对照：**
 
 | 前端提示 | 实际原因 | 手动执行哪步 |
 |---------|---------|------------|
-| ⚠️ 更新结果未知，请检查网络 | `git pull` 超时（120s）或 HTTP 错误 | 全部步骤 |
-| ⚠️ 请求超时 | `fetch()` 120s AbortController 触发 | 全部步骤 |
-| ⚠️ 升级完成，但有 N 项警告 | skills 同步等**非关键步骤**失败（网络波动）——不影响升级 | 无需处理：代码与依赖已更新，**再点一次「♻️ 重启」即可生效**，仅技能清单可能未更新，可稍后手动执行 `install_skills()` |
-| ❌ 更新失败: Git 未安装或不在 PATH 中 | 系统找不到 `git` 命令 | [安装 Git](https://git-scm.com/download/win) 后重跑全部步骤 |
-| ❌ 更新失败: pip install failed | 依赖包下载失败（PyPI 不通） | `pip install -r requirements.txt` 重试 |
-| ❌ 更新失败: git pull / clone failed | GitHub 连不上 | 开 VPN 全局模式后重试 `git pull` |
+| ⚠️ 更新结果未知 / 暂时连不上本机服务 | 本机服务重启中或网络中断 | 等待几秒或按上方手动步骤排查 |
+| ⚠️ 升级完成，但有 N 项警告 | 技能本地安装、模板同步等**非关键步骤**警告——不影响升级 | 无需处理：代码与依赖已更新，**点「♻️ 重启」即可生效** |
+| ❌ 更新失败: Git 未安装或不在 PATH 中 | 系统找不到 `git` 命令 | [安装 Git](https://git-scm.com/download/win) 后重跑 `trade-update` |
+| ❌ 更新失败: pip install failed / 超时 | 依赖包下载失败（PyPI 不通） | 在当前会话设代理后重跑 `python -m pip install --no-user -r requirements.txt` |
+| ❌ 更新失败: git fetch / checkout failed | GitHub 连不上 | 在当前会话设代理或使用 `git -c http.proxy=http://127.0.0.1:<端口> fetch` |
 
-> 升级流程只有 **git pull / pip install / 数据库检查**三步属于关键步骤，失败才会中止升级并提示 `❌`；
-> skills 同步、模板同步、开机自启设置失败一律降级为警告（`⚠️`）**不会阻止你点重启**——避免因一次网络抖动把你锁在旧版本上。
+> 升级流程只有 **git 同步 / pip install / 数据库检查**三步属于关键步骤，失败才会中止升级并自动回滚；
+> 技能安装、模板同步、开机自启设置失败一律降级为警告（`⚠️`），**不会阻止你点重启**。
 
-> 如果 VPN 已开启但仍失败，尝试在终端中先设置代理再执行更新：
+> 如果 VPN 已开启但仍失败，仅在**当前终端会话**中设置代理再执行更新（不要改全局配置）：
 > ```bash
 > # macOS / Linux
-> export https_proxy=http://127.0.0.1:你的代理端口
+> export https_proxy="http://127.0.0.1:<代理端口>"
 >
 > # Windows PowerShell
-> $env:HTTPS_PROXY = "http://127.0.0.1:你的代理端口"
+> $env:HTTPS_PROXY = "http://127.0.0.1:<代理端口>"
 > ```
 
 ### 拖拽文件 / 上传报错「拒绝访问」

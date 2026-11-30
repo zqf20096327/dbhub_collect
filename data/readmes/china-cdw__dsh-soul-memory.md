@@ -44,17 +44,35 @@ dsh plugin --profile desktop add "$PWD"
 | 长会话被压缩后，旧过程细节消失 | 桥接 billion-context 的会话压缩摘要，只读检索 |
 | 不知道前几天到底在做什么 | 回合日志按天记一行「要了什么、写了什么、产物在哪」，`memory_journal` 直接读 |
 | 想换电脑或怕误删 | `memory_backup` 一键导出 JSON，导入默认只预演、写前自动快照 |
+| 想把记忆图谱给人看或提交 git | `node scripts/export-memory-md.mjs` 只读导出 Markdown；不含 span 原文，敏感节点正文隐藏 |
 | 在别的 AI 工具里干过的活找不回来 | `soul_recall source=external` 读 QClaw/OpenClaw 与 Claude Code 的对话转录，和本插件原文一起检索 |
+| 悬而未决的事散落在对话里，过几天就忘 | `memory_question` 单独记「还没想完的事」，默认不进系统提示，闭合时把结论写进归档 |
+| 参数要能说出出处 | `memory_write` 的 `evidence` 记材料名/页码条款/不超过 200 字的摘录；读取、检索、导出都会带出位置 |
+| 交付前怕漏掉硬性规格 | `memory_checklist` 按项目维护核对清单：初始化、逐项勾选、只看未核项，`memory_brief` 报完成度 |
 
 ## 0.4.0 的记忆行为
 
 - **「衰减」默认开启**（`memory.dynamics`）：检索排序会算一个 ACT-R 激活值——越久没被命中的旧节点分数越低、自然排到后面，但不会被删除；关掉就按固定权重排序。
 - **每条命中带两个标签**（`soul_recall`）：`match` 说明来源（quote 原话 / literal 字面命中 / spread 关键词散落命中 / graph 从图谱找到），`share` 说明命中了多少；每条另带 `evidence`（原文 / 图谱摘要 / 关联推断），引用原话只认「原文」。
-- **只翻原文**（`soul_recall source=quote`）：跳过知识图谱，直接跨会话搜原始对话。
+- **只翻原文**（`soul_recall source=quote`）：跳过知识图谱，直接跨会话搜原始对话。问句里带路径、错误码、版本号或标识符时，`soul_recall` 也会先查原文，并把 FTS 与字面量两路结果一起排序；图谱命中足够多而没查原文时，会明确提示可以改用 `soul_grep`。
+- **精确 grep**（`soul_grep`）：按字面量或正则找路径、错误码、命令和行号，只回 seq 与命中行片段，不把整段正文塞进上下文；可用 `countOnly` 先数命中，再用 `cursor` 翻页。
+- **检索有预算**（`memory.retrievalCalls` / `memory.retrievalBytes`）：每轮默认最多 3 次、约 12KB；连续两次零命中会要求停止换词重搜。
+- **出口统一脱敏**：原文检索、grep、expand 三个出口都过同一套 private / PII / 凭据检查；原文索引默认本地保留 90 天、外部转录 7 天（`memory.spanRetentionDays` / `memory.externalRetentionDays`）。
 - **回合日志**（`memory.turnLog`）：每轮只要有记忆写入，就在 `$DSH_HOME/memory/turns/YYYYMMDD.md` 记一行；闲聊不记。
-- **个人信息默认只标记**：身份证号、手机号、带标签的病历号/患者姓名在归档与图谱里标为敏感，正文照常保存，注入与检索只露标题；确需查看用 `memory_read`。不做全量打码，避免毁掉医疗材料。
-- **过期约束会提醒**：超过 `memory.staleConstraintDays`（默认 90 天）的约束，注入时多一句「记录于 YYYY-MM-DD，可能已过期」；设 0 关闭。
+- **个人信息默认只标记**：身份证号、手机号、带标签的病历号/患者姓名在归档与图谱里标为敏感，正文照常保存，注入与检索只露标题；确需查看用 `memory_read`。不做全量打码，避免毁掉医疗材料。误标可用 `memory_sensitive` 的 `list` / `unsensitive` 按条撤销，撤销后重新进入注入与检索。
+- **过期约束会提醒**：超过 `memory.staleConstraintDays`（默认 90 天）的约束，注入时多一句「记录于 YYYY-MM-DD，可能已过期」；设 0 关闭。`memory_brief` 另给一行「待复核 N 条」，只报条数与最早记录日，不返回正文。
 - **项目名看得见**：`memory_brief` 会显示当前项目的目录名和内部哈希，换目录后能一眼看出自己在哪里。
+- **未闭合问题有账可查**：等厂家回函、待复核结论这类「还没想完的事」用 `memory_question` 记，按项目隔离；它不参与普通记忆注入，只在 `memory_brief` 里报个条数（有账本时附「最久多少天没动」）。闭合时默认把结论写成归档笔记，放弃时只留原因、不写归档。`memory.questions: false` 可整个关掉（不注册工具、不建账本文件）。
+- **图谱可导出 Markdown**：`node scripts/export-memory-md.mjs` 只读打开记忆库，按 kind/id 稳定排序导出节点、边、归档笔记与问题账本；不注册工具，不增加每轮固定 token；不包含 span 原文与笔记正文，敏感节点和敏感摘录只露遮蔽与原因。没有项目归属的历史笔记、以及会话没有绝对目录时写的 `session:` 笔记，会标注「未归属项目（历史笔记）」后一起导出，不会静默消失。默认写到当前目录的 `memory-export.md`，可用 `--db`、`--scope`、`--out` 指定。
+- **参数有出处可查**：归档笔记可带 1–8 条证据位置（材料名、页码/章节条款、≤200 字短摘录、优先级）。写盘前先摘 `<private>` 并打码凭据，绝对路径只保留文件名；`memory_read` 显示位置与摘录，`memory_search` 显示位置，导出脚本带位置。笔记被标敏感后，摘录与正文一样不出现在读取、检索、导出和 `/notes` 路由里；四个出口共用同一处判定（索引标记或文件 front-matter 任一为真即按敏感处理），手工改文件也会立刻生效。
+- **交付规格可核对**：`memory_checklist` 按项目维护交付硬性规格清单，支持 `init` 从模板初始化、`list` 看未核项、`check` / `uncheck` 逐项勾选；模板在 `$DSH_HOME/memory/CHECKLISTS.template.json`，可自己改。它不进系统提示，只在 `memory_brief` 多一行「交付规格 N/M 已核」；`memory.checklists: false` 关掉后不注册工具、不建文件。
+- **换项目能接手**：`memory_handoff` 显式返回当前项目的最近结论标题、核心分节、未闭合问题、待复核约束与交付规格完成度；只给标题与计数，不返回正文，也不进每轮系统提示。`memory.handoff: false` 可关掉。
+- **疑似冲突只看不改**：`memory_conflicts` 用确定性规则（结构键 + 数值/相反结论）列候选对，只给 id 与原因，**不自动取代、不改 `supersedes` / `valid_to`**；是否取代由人核对后决定。`memory.conflicts: false` 可关掉。
+- **敏感复核有队列**：`memory_sensitive pending` 列带「请复核」原因的条目，`confirm` 确认保留并写审计账（`$DSH_HOME/memory/SENSITIVE_REVIEWS.jsonl`）；确认不会把标记洗白，撤销仍走 `unsensitive`。
+- **别名扩检索**：`memory_aliases` 维护术语/型号/厂商/英文名的别名表（`$DSH_HOME/memory/ALIASES.json`）；检索只做一层扩展并标注「别名命中」，别名命中**不算原文证据**，表坏时自动回落空表。`memory.aliases: false` 可关掉。
+- **复核与别名有设置界面**：设置页新增「复核」和「别名」两个页签：前者列敏感待复核与冲突候选，只能确认保留标记，不会洗白或自动取代；后者增删查别名表。页面只显示标题、原因、id 和规则名，不显示正文。
+- **离线体检报告**：`node scripts/memory-report.mjs --db <evolve.sqlite> --scope <scope> --out <文件>` 只读输出节点/边、分级、孤儿、重复候选、冷记忆、过期约束、待复核敏感与未闭合问题的统计；不注册工具、不增加每轮 token、不含正文。可用 `--stale-days` 调过期口径。
+- **上线前自动备份**：`npm run gate -- --home <DSH_HOME> --source <源码目录> --installed <安装副本>` 先备份源码、安装副本、可读记忆文件与全部图谱库（SQLite `VACUUM INTO`），逐文件校验 sha256 与 `integrity_check`；加 `--deploy` 才同步安装副本，校验不过就不同步。回滚说明写在备份目录的 `manifest.json`。
 
 ## 为什么合成一个插件
 
@@ -194,13 +212,13 @@ dsh plugin --profile desktop add "$PWD"
 
 ## 工具
 
-下表是默认注册的 21 个工具，总开关是 `config.memory.enabled`（设成 false，`memory_*` 与 `soul_*` 一起不注册）。`evolve_status`、`evolve_diagnose`、`evolve_request`、`evolve_tree` 等 `evolve_*` 是另一组，由顶层 `config.enabled` 控制；打开它会同时要求配好 provider/model，否则加载时报错。两组都开时最多 25 个。
+下表是默认注册的 28 个工具，总开关是 `config.memory.enabled`（设成 false，`memory_*` 与 `soul_*` 一起不注册）。`evolve_status`、`evolve_diagnose`、`evolve_request`、`evolve_tree` 等 `evolve_*` 是另一组，由顶层 `config.enabled` 控制；打开它会同时要求配好 provider/model，否则加载时报错。两组都开时最多 31 个。
 
 代码图谱两个工具（`code_explore` / `code_impact`）是可选的：需要额外装一次 [CodeGraph](https://github.com/colbymchenry/codegraph)（`npm i -g @colbymchenry/codegraph`），并在目标仓库跑一次 `codegraph init`。没装或没建索引时它们只回复「怎么装 / 怎么建」，不影响其余记忆功能；`config.codegraph.enabled: false` 可以整个关掉。
 
 | 工具 | 用途 | 主要参数 |
 | --- | --- | --- |
-| `memory_write` | 写一条归档笔记 | `title`、`content`、`tags?`、`force?`、`supersedes?` |
+| `memory_write` | 写一条归档笔记 | `title`、`content`、`tags?`、`force?`、`supersedes?`、`evidence?` |
 | `memory_read` | 按 id 读全文 | `id`（支持唯一前缀） |
 | `memory_list` | 列归档（可按标签过滤） | `limit?`、`tag?` |
 | `memory_search` | 三路检索：归档 + 图谱 + billion-context | `query` |
@@ -213,11 +231,18 @@ dsh plugin --profile desktop add "$PWD"
 | `persona` | 回复风格 | `action`（get/set/custom/disable）、`preset?`、`text?` |
 | `coding_rules` | 编码规范（可弹窗编辑、新增时自动查重） | `action`（show/list/add/propose/pending/approve/reject/forget/dupes）、`text?`、`ids?` |
 | `memory_tier` | 记忆分级与回收（🔴🟡🟢，30 天内可恢复） | `action`（status/collect/restore）、`apply?`、`minAgeDays?`、`ids?` |
+| `memory_sensitive` | 查看敏感标记、待复核队列、确认保留与撤销；确认不洗白，撤销后重新进入注入与检索，并写审计 | `action`（list/pending/confirm/unsensitive）、`id?`（支持唯一前缀）、`reason?` |
+| `memory_question` | 未闭合问题账本：开/看/触碰/闭合/放弃；不进入系统提示，闭合结论默认写归档 | `action`（open/list/touch/close/abandon）、`text?`、`owner?`、`id?`、`conclusion?`、`reason?`、`remember?`、`all?`、`limit?` |
+| `memory_checklist` | 交付规格核对清单：初始化/看未核/勾选/取消；按项目隔离，不进系统提示 | `action`（init/list/check/uncheck）、`id?`、`reset?`、`all?` |
+| `memory_handoff` | 项目交接卡：最近结论标题、核心分节、未闭合问题、待复核约束与交付规格完成度；只给标题与计数 | — |
+| `memory_conflicts` | 结构化冲突预警：列同项目下疑似冲突的节点对，只出候选、不自动取代 | `limit?`（默认 20，上限 100） |
+| `memory_aliases` | 领域别名表：术语/型号/厂商/英文名，检索时一层扩展并标注「别名命中」 | `action`（list/add/remove）、`term?`、`aliases?` |
 | `memory_backup` | 备份/搬家：导出 JSON、列备份、从备份恢复 | `action`（export/list/import）、`file?`、`apply?` |
 | `memory_journal` | 回合日志：按天看「这一轮做了什么」 | `action`（read/list）、`days?` |
 | `lessons` | 踩坑记录（可给每条标「靠什么强制」，并区分已强制/还只是线索） | `action`（list/route/forget/clear）、`text?`、`limit?`（默认 50，上限 200）、`fp?`、`level?`（structure/type/check/test/rule）、`enforce?`、`prove?` |
 | `review_brief` | 生成只读评审的 brief：写死只读边界、`文件:行号 + 严重度 + 改法` 格式、超时不算通过、最多 4 轮 | `goal?`、`repo?`、`base?`、`diff?`、`outOfScope?`、`checks?`、`focus?`、`round?` |
 | `soul_recall` | 从会话图谱/历史原文/其他 AI 工具的转录里回捞（每条带 `evidence`：原文副本 / 图谱摘要 / 关联推断） | `query`、`k?`、`source?`（auto/quote/graph/external） |
+| `soul_grep` | 精确检索会话原文：按字面量或正则找路径、错误码、命令、行号，只返回 seq 与短片段；要逐字原文再用 `soul_expand` | `query`、`regex?`、`scope?`（project/session/external）、`limit?`（默认 3，上限 5）、`context?`、`countOnly?`、`cursor?` |
 | `soul_expand` | 按 seq 区间展开原文（默认 2000 字节 / 200 条，上限 20000 / 1000）；首条事件被裁剪时用 `from=resume.seq` + `offset=resume.offset` 续读，其他截断用 `from=to+1`；零预算返回的 `next` 即续读起点 | `from`、`to`（必填，0–1000000）；`limit?`、`maxEvents?`、`offset?`（默认 2000 / 200 / 0） |
 | `code_explore` | 在仓库的代码索引里查符号/文件/功能：返回源码片段、入口与调用关系，替代「先 grep 再逐个翻文件」 | `query`、`repo?`、`maxBlocks?`（默认 3、上限 6）、`maxChars?` |
 | `code_impact` | 查符号或文件的影响半径：谁依赖它、调用关系，改动前判断波及面 | `symbol?`、`file?`（二选一）、`repo?`、`depth?`（默认 3）、`maxChars?` |
@@ -239,7 +264,7 @@ dsh plugin --profile desktop add "$PWD"
 - 响应带 `Cache-Control: no-store`，风格属于个人数据，不缓存。
 ### 灵魂记忆设置页
 
-设置页里的「灵魂记忆」由 `client.js` 注册到宿主设置页的插槽（slot），一共六个页签：待批区、记忆内容、记忆流、规则、称呼与风格、记忆分级（「记忆内容」和「记忆流」共用 `/memories` 与 `/notes` 两条路由：一个按主题筛，一个按天倒序看）。数据来自同源 `fetch` 的六条路由（同样只在宿主提供 `webServer` 时注册，基础安全模型与 `/persona` 一致：回环 Host、Origin 同源、`x-dsh-soul-memory: 1` 头）：
+设置页里的「灵魂记忆」由 `client.js` 注册到宿主设置页的插槽（slot），一共八个页签：待批区、记忆内容、记忆流、规则、称呼与风格、记忆分级、复核、别名（「记忆内容」和「记忆流」共用 `/memories` 与 `/notes` 两条路由：一个按主题筛，一个按天倒序看；「复核」把敏感待复核和冲突候选放在一起，「别名」维护领域别名表）。数据来自同源 `fetch` 的十二条路由（同样只在宿主提供 `webServer` 时注册，基础安全模型与 `/persona` 一致：回环 Host、Origin 同源、`x-dsh-soul-memory: 1` 头）：
 
 | 路由 | 方法 | 作用 |
 | --- | --- | --- |
@@ -249,8 +274,14 @@ dsh plugin --profile desktop add "$PWD"
 | `/dsh-soul-memory/rules` | POST | `forget` 删规则、`edit` 改规则（正文 / 为什么 / 陷阱） |
 | `/dsh-soul-memory/tier` | POST | `preview` / `collect` / `restore` 分级回收 |
 | `/dsh-soul-memory/dreaming` | POST | 开 / 关闲时整理 |
+| `/dsh-soul-memory/backup` | POST | 导出 / 列出 / 恢复记忆备份 |
+| `/dsh-soul-memory/memories` | GET | 记忆内容快照（主题、分级、体检摘要） |
+| `/dsh-soul-memory/notes` | POST | 读 / 保存 / 删除单条归档笔记（敏感时摘录也遮蔽） |
+| `/dsh-soul-memory/session` | GET/POST | 读 / 切本会话记忆开关 |
+| `/dsh-soul-memory/review` | GET/POST | 敏感待复核与冲突候选；确认保留敏感标记 |
+| `/dsh-soul-memory/aliases` | GET/POST | 别名表增删查 |
 
-写操作额外要求 `x-dsh-soul-memory-token` 请求头：令牌由 `/state` 随机生成下发、只存在进程内存里（重启即换），缺失或错误返回 403。
+写操作额外要求 `x-dsh-soul-memory-token` 请求头：令牌由 `/state` 下发，持久化在 `$DSH_HOME/memory/.ui-token`（重启后仍可用），缺失或错误返回 403。
 
 工具失败时，返回文本末尾带机器可读后缀 `[err:CODE]`（例如 `[err:E_NOT_FOUND]`、`[err:E_GUARD]`）；注意宿主层仍把这类结果当作成功（`isError` 为 false），调用方要自己认出这个后缀，才能走失败分支。
 
@@ -270,6 +301,11 @@ config:
     enabled: true           # 核心记忆 + 归档 + 图谱
     projectionBytes: 600    # 图谱每轮投影字节数
     staleConstraintDays: 90 # 约束超过多少天在注入时提醒可能过期；0 关闭
+    questions: true         # 未闭合问题账本；关掉不注册 memory_question、不建文件
+    checklists: true        # 交付规格清单；关掉不注册 memory_checklist、不建文件
+    handoff: true           # 项目交接卡；关掉不注册 memory_handoff
+    conflicts: true         # 冲突候选（确定性规则）；关掉不注册 memory_conflicts
+    aliases: true           # 别名表一层扩展；关掉不注册 memory_aliases，检索零变化
     maintenance: true       # 每 20 轮去重与边衰减
   coding:
     enabled: true
@@ -290,7 +326,7 @@ config:
 示例里**没写**的键用代码默认值（`index.js` 的 `readConfig`），这也给出各自的可调范围：
 
 - `dreaming.*`：`enabled: false`、`autoApply: false`、`idleDelaySeconds: 120`、`minIntervalMinutes: 180`、`maxNotes: 3`、`ai: true`、`provider: ''`、`model: ''`、`maxScanNodes: 60`、`maxRetirePerRun: 20`；
-- `memory.maxNodes: 500`（50–5000）、`verifyArtifacts: true`、`dynamics: true`、`turnLog: true`、`promote: false`、`staleConstraintDays: 90`（0–3650）、`maintenanceTurns: 20`（5–500）；
+- `memory.maxNodes: 500`（50–5000）、`verifyArtifacts: true`、`dynamics: true`、`turnLog: true`、`promote: false`、`staleConstraintDays: 90`（0–3650）、`questions: true`（关闭后不注册工具、不建账本文件）、`checklists: true`（关闭后不注册工具、不建文件）、`handoff: true`、`conflicts: true`、`aliases: true`（三项关闭后对应工具都不注册，检索/注入逐字不变）、`maintenanceTurns: 20`（5–500）、`retrievalCalls: 3`（1–10，每轮检索次数）、`retrievalBytes: 12000`（2000–40000，每轮检索总字节）、`grep: true`（关掉后不注册 `soul_grep`）、`spanRetentionDays: 90`（本地原文保留天数，0 表示只按条数上限）、`externalRetentionDays: 7`（外部转录保留天数）；
 - `codegraph.maxChars: 8000`（1000–40000）、`coding.budget: 3500`（400–8000）、`lessons.budget: 600`（200–4000）。
 
 所以想开 dreaming、改 `maxNodes` 或调预算，直接写进自己的 `cordis.patch.yml` 即可——它们本来就不在示例里，不是不能配。
@@ -322,7 +358,7 @@ $DSH_HOME/memory/
 
 - 私钥块、常见 token 形状：写入即拒收；
 - 凭据赋值形状：可保存但标记敏感，不进系统提示、检索时隐藏正文；
-- 个人信息（身份证号、手机号、带标签的病历号/患者姓名）：只标记、不删正文；不进系统提示、检索只露标题，显式 `memory_read` 才看正文；图谱节点同样按敏感过滤；
+- 个人信息（身份证号、手机号、带标签的病历号/患者姓名）：只标记、不删正文；不进系统提示、检索只露标题，显式 `memory_read` 才看正文；图谱节点同样按敏感过滤；原文索引（span）入库即标记，查询时整段遮蔽；误标用 `memory_sensitive` 按条撤销；0.4.20 自动标记的旧节点带「历史标记」原因，可复核；
 - 私钥整块打码：`redact` 把整块替换成 `[REDACTED KEY]`，发布闸门与 `memory_doctor` 都用合成样例验一遍（这一层 0.4.17 曾因正则少一个反斜杠静默失效）；
 - 踩坑记录写入前过一遍脱敏，含 `password` / `token` / `secret` / `bearer` 等字样的行直接丢弃；
 - 发布前自检：
@@ -385,7 +421,7 @@ node scripts/sync-upstream.mjs --from <dsh-soul 目录>  # 同步上游新版本
 
 完整对照表在 [AUTHORITY.md](./AUTHORITY.md)，几条最容易踩的：
 
-- 系统提示里的核心记忆是衍生视图：超 3000 字会被截断，**文件才是权威**；截断说明里会写「尾部多少字没注入、全文在哪」。
+- 系统提示里的核心记忆是衍生视图：写入时满 3000 字会被拒绝（`E_CORE_FULL`，并说明超出多少）；手工改文件导致超预算时，注入仍会截断并写「尾部多少字没注入、全文在哪」，**文件才是权威**。
 - `index.json` 只是目录缓存：唯一认的是 `notes/*.md`；只改索引，下次自动核对时会被改回去。
 - 图谱节点是摘要，不是原话：`soul_recall` 的每条结果都标 `evidence`（原文副本 / 图谱摘要 / 关联推断）。原文副本是会话日志的脱敏索引，用来定位，不保证逐字；要逐字原话用 `soul_expand` 展开。
 - 备份只是历史存档，不参与读取；`memory_backup import` 默认只预演（dry-run），写之前自动快照。
@@ -422,13 +458,14 @@ node scripts/sync-upstream.mjs --from <dsh-soul 目录>  # 同步上游新版本
 node --check index.js
 node scripts/sync-upstream.mjs --check
 npm run preflight
+node scripts/export-memory-md.mjs --help
 ```
 
 ```bash
 npm test          # 全部自检脚本；任何一项失败即非零退出
 ```
 
-自检脚本随包发布在 `scripts/` 下：核心层 104 项、编码层 14 项、踩坑层 16 项、记住意图 30 项、事件重放 11 项、billion-context 桥接 14 项、修复项回归 26 项、记忆分级 16 项、规则晋升 15 项、设置页 23 项、备份/回合日志 5 项、记忆体检 5 项、外部转录 6 项、记忆主题 4 项、评审 brief 5 项、代码图谱 17 项，共 311 项断言，覆盖写入/检索/取代/守卫/快照/索引锁/并发/缓存失效/桥接的边界情况。单跑某一个：`node scripts/dsh-memory-audit.mjs`。
+自检脚本随包发布在 `scripts/` 下：核心层 127 项、编码层 14 项、踩坑层 16 项、记住意图 30 项、事件重放 11 项、billion-context 桥接 14 项、修复项回归 26 项、记忆分级 16 项、规则晋升 15 项、设置页 27 项、备份/回合日志 5 项、记忆体检 5 项、外部转录 6 项、记忆主题 4 项、评审 brief 5 项、代码图谱 17 项、问题账本 9 项、导出与复核 7 项、证据与清单 16 项、项目交接卡 5 项、敏感复核 6 项、离线体检报告 6 项、结构化冲突 4 项、领域别名 5 项、上线闸门 2 项，共 398 项断言，覆盖写入/检索/取代/守卫/快照/索引锁/并发/缓存失效/桥接的边界情况。单跑某一个：`node scripts/dsh-memory-audit.mjs`。
 
 ---
 

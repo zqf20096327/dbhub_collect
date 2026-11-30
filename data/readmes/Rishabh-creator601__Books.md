@@ -6,24 +6,13 @@
 ![alt text](./__assets/book_banner.png)
 
 
-**Before We Dive In, Here Are Some Cool Sites You Should Visit at Least Once**
-
-1. [Goal Kicker](https://goalkicker.com/)
-2. [RoadMap.sh](https://roadmap.sh/)
-3. [MlCourse.ai](https://mlcourse.ai/book/index.html) - classic ml
-4. [dl2.ai](https://d2l.ai/) - Main DL concepts with clear explanation and practical implementation
-5. [Devops for DataScience](https://do4ds.com/)
-6. [for LLMS Enthusiasts](https://comfyai.app/about)
-
-(*a small collection of links shared by [Marian](https://github.com/MarianSlassi) covering ML, DL, DevOps, and LLM tools.)
-<hr /> 
 
 ## Roadmap for AIML (Beginners)
 **If you prefer everything in a proper blog format, I’ve written detailed guides that cover:**
 
-- where to start ?
-- what exact topics to focus on ?
-- and how to progress in the right order
+where to start ?
+what exact topics to focus on ?
+and how to progress in the right order
 
 Roadmap guide (Part 1): Roadmap : [AIML | Medium](https://medium.com/@rashesh369/roadmap-that-made-me-expert-in-aiml-in-just-4-months-c87bd191ead9) <br />
 Detailed topics breakdown (Part 2): Roadmap 2 : [AIML | medium](https://medium.com/h7w/a-practical-ai-ml-roadmap-that-took-me-from-beginner-to-professional-in-30-days-1c48ce8ebeca)
@@ -36,6 +25,16 @@ Detailed topics breakdown (Part 2): Roadmap 2 : [AIML | medium](https://medium.c
 | :----: | :---------------------------------------------- |
 |   🌟   | **Highly recommended / Must-read**              |
 
+
+
+### Here Are Some Cool Sites You Should Visit at Least Once**
+
+1. [Goal Kicker](https://goalkicker.com/)
+2. [RoadMap.sh](https://roadmap.sh/)
+3. [MlCourse.ai](https://mlcourse.ai/book/index.html) - classic ml
+4. [dl2.ai](https://d2l.ai/) - Main DL concepts with clear explanation and practical implementation
+5. [Devops for DataScience](https://do4ds.com/)
+6. [for LLMS Enthusiasts](https://comfyai.app/about)
 
  
 

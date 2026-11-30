@@ -8,13 +8,17 @@ TeknoParrot Manager is made for beginners and is also useful if you already know
 
 Canonical links: [GitHub repository](https://github.com/Jumpstile/teknoparrot-manager) | [Releases](https://github.com/Jumpstile/teknoparrot-manager/releases) | [Issue tracker](https://github.com/Jumpstile/teknoparrot-manager/issues)
 
-This guide is for v1.0 RC9.4.
+This guide is for v1.0 RC9.5.
 
 **Jump to:** [Quick Start](QUICKSTART.md) | [Full user guide](docs/USER-GUIDE.md) | [Changelog](TeknoParrot-Manager-CHANGELOG.txt) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [Start Here (first game in 10 minutes)](docs/START-HERE.md)
 
+## Who this is for
+
+New players get plain screens and one clear next step. If you already know TeknoParrot, you can use the same tool to repeat work safely. AutoSync and Register work on a whole library, Preview mode shows the planned changes without making them, supported changes are backed up first, and Details and the log show what happened. From the command line you can also compare an outside controller list with your game profiles. That check only reads and changes nothing. See [Advanced users](docs/ADVANCED-USERS.md).
+
 ## Download
 
-Release page of the latest published release: [v1.0 RC9.4](https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.4).
+Latest published release: [v1.0 RC9.5](https://github.com/Jumpstile/teknoparrot-manager/releases/tag/v1.0-RC9.5).
 
 1. Download the ZIP file from the release page.
 2. Extract the whole package to a short folder outside Program Files, for example `C:\TPM`. Keep all the folders.
@@ -38,13 +42,13 @@ These are the main things TeknoParrot Manager can do:
 - **Controls (menu 4).** Pick your controller layout (Xbox, PlayStation, Nintendo or arcade stick). TeknoParrot Manager sets up your games' buttons from it and can check which games have all their controls. It never invents a binding.
 - **Crosshair setup (menu 5).** Gives lightgun games custom player 1 and player 2 crosshairs.
 - **ReShade setup (menu 6).** Adds picture effects (shaders) to the games you pick. You can also use bezel pictures you already have.
-- **dgVoodoo2 setup (menu 7).** Fixes older games that crash or show a black screen on old graphics settings.
-- **GPU fix setup (menu 8).** Detects AMD, NVIDIA or Intel and applies the matching fix.
-- **Force feedback setup (menu 9).** Sets up the native FFB Blaster (membership) or a free third-party plugin for wheel games. The plugin comes in the newest release, with each game's own settings file. It lists your game controllers by name (Xbox, PlayStation, wheel). It recognizes old plugin files and upgrades them a
+- **dgV
 
 [...截断...]
 
-fter a backup. It always asks first.
+oodoo2 setup (menu 7).** Fixes older games that crash or show a black screen on old graphics settings.
+- **GPU fix setup (menu 8).** Detects AMD, NVIDIA or Intel and applies the matching fix.
+- **Force feedback setup (menu 9).** Sets up the native FFB Blaster (membership) or a free third-party plugin for wheel games. The plugin comes in the newest release, with each game's own settings file. It lists your game controllers by name (Xbox, PlayStation, wheel). It recognizes old plugin files and upgrades them after a backup. It always asks first.
 - **BepInEx setup (menu 10).** Installs or updates BepInEx for the games that need it, after you approve.
 - **Region setup (menu 11).** Pick the country your games start in, choose which games, confirm, and switch back to automatic any time.
 - **Postgres setup (menu 12).** Sets up the local PostgreSQL database that some Incredible Technologies games need.
@@ -95,8 +99,4 @@ The normal backup protects UserProfiles (TeknoParrot's saved game settings) only
 | 8 | **GPU fix setup** | Apply the AMD / NVIDIA / Intel fix to registered games |
 | 9 | **Force feedback (FFB) setup** | Native FFB Blaster (membership) or a free third-party plugin |
 | 10 | **BepInEx setup** | Install or update after you approve, using stable x64/x86 releases |
-| 11 | **Region setup** | Pick the country your games start in, choose which games, confirm |
-| 12 | **Postgres setup** | Set up the local PostgreSQL database some Incredible Technologies games need |
-| 13 | **Required game patches** | Find, check, back up, install, verify, or undo a required fix from your local ZIP |
-| 14 | **Library health check** | Report what is registered, broken, or missing, without changing anything |
-| 15 | **Restore backup** | Put profiles, LaunchBox library files, or Postgres databases back from an earlier co
+| 11 | **Region setup** | Pic

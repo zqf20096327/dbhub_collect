@@ -31,8 +31,11 @@ English.
 
 > [!NOTE]
 > **Pre-release (`v0.6.0`).** Milestones M1 to M6 are done: chat, files, search, notifications,
-> issues and integrations all work. M7 (docs and launch) is under way; end-to-end tests and the
-> deploy to `baithak.ahmershah.dev` come next. See [docs/roadmap.md](docs/roadmap.md) and
+> issues and integrations all work. M7 (docs and launch) is under way: end-to-end tests are in,
+> and the deploy to `baithak.ahmershah.dev` waits until hosting is confirmed.
+>
+> **Deployment is optional and not confirmed.** Baithak is complete without a public instance;
+> it runs locally with Docker Compose, and a hosted copy may or may not follow. See [docs/roadmap.md](docs/roadmap.md) and
 > [docs/status.md](docs/status.md).
 
 ![A channel with a thread open beside it](docs/screenshots/channel.png)
@@ -84,6 +87,32 @@ those rules, with tests for each.
 | Quality | pytest, pytest-asyncio, factory_boy, Vitest, Playwright, Ruff, mypy, ESLint, Prettier |
 | CI | GitHub Actions, CodeQL, SonarCloud, Dependabot |
 | Run | Docker Compose |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  web["React web app"]
+  api["Django + DRF"]
+  ws["Channels consumers"]
+  db[("MySQL")]
+  redis[("Redis")]
+  worker["Celery: email, virus scans, previews, webhooks"]
+  gh["GitHub"]
+  web -->|REST| api
+  web -->|WebSocket| ws
+  api --> db
+  api -->|after commit| redis
+  redis --> ws
+  api -->|tasks| redis
+  redis --> worker
+  worker --> db
+  gh -->|signed webhooks| api
+```
+
+Messages are saved before they are broadcast, each channel numbers its messages, and a client
+that reconnects asks for what it missed. The data model, the message flow and every decision are
+in [docs/architecture.md](docs/architecture.md).
 
 ## Run it locally
 
@@ -138,6 +167,22 @@ cd frontend
 npm run typecheck && npm run lint && npm run format:check
 npm test
 npm run contrast
+```
+
+End-to-end tests, in real browsers against a backend of their own (an empty database on every
+run, so development data is never touched). The first run needs `npx playwright install
+chromium` in `frontend`:
+
+```sh
+npm run e2e
+```
+
+Fifteen simulated people using and abusing the app at once (throttles, lockouts, socket limits,
+bad files, races), and a read-only smoke check of any running copy:
+
+```sh
+npm run swarm
+python backend/scripts/smoke.py http://localhost:5173
 ```
 
 ### Screenshots

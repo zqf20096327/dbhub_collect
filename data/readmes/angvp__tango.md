@@ -60,11 +60,11 @@ curl http://localhost:8000/greetings/World/
 
 - **Explicit lifecycle**: `Config`, `App` and `Registry`; nothing boots implicitly.
 - **Routing**: named routes with reverse lookup, built on [chi](https://github.com/go-chi/chi) internally (chi is never part of your imports), and `Context` helpers for JSON, request binding and redirects.
-- **Models from structs**: a handful of tags (`tango:"pk"`, `tango:"unique"`, `tango:"index"`, `tango:"fk=Other"`) and no schema DSL.
+- **Models from structs**: a handful of tags (`tango:"pk"`, `tango:"unique"`, `tango:"index"`, `tango:"fk=Other"`), composite indexes declared at registration, and no schema DSL.
 - **Persistence**: `db.Store` for CRUD, queries and raw SQL on SQLite, PostgreSQL or MySQL, with foreign keys, two-layer validation and cascade delete. See [relationships and admin foreign keys](docs/guides/relationships-and-admin-foreign-keys.md).
 - **Typed Go migrations**: `tango makemigrations`, `migrate` and `migrate down`.
-- **Admin**: server-rendered list, create, edit and delete with pagination, search, filters and ordering, behind a session-cookie login with CSRF protection and a rate-limited login. Accounts are managed with `tango admin create/resetpassword/deactivate`.
-- **Batteries, each optional**: accounts with password reset, email verification and a JSON mode for single-page apps; SMTP `mail`; `storage` with local-disk and S3 stores; `cache` with in-process, Redis and Memcached stores; WebSocket rooms; a token-bucket rate limiter.
+- **Admin**: server-rendered list, create, edit and delete with pagination, search, filters and ordering, behind a session-cookie login with CSRF protection and a rate-limited login; search-as-you-type foreign keys, file fields and staff-only pages of your own. Accounts are managed with `tango admin create/resetpassword/deactivate`.
+- **Batteries, each optional**: accounts with password reset, email verification and a JSON mode for single-page apps; SMTP `mail`; `storage` with local-disk and S3 stores (and an experimental Google Cloud Storage one); `cache` with in-process, Redis and Memcached stores; WebSocket rooms; a token-bucket rate limiter.
 - **OpenAPI 3.1** generated from your routes, with Swagger UI (`openapi.New`, or `openapi.Dev` to serve it only while developing).
 - **A CLI** (`tango run/check/makemigrations/openapi/migrate/newproject/newapp/tui/shell/admin`) that wraps ordinary `go build` and `go run` rather than replacing them.
 
@@ -86,13 +86,14 @@ curl http://localhost:8000/greetings/World/
 - **[API reference](docs/reference.md)** — the supported public surface, linked to runnable examples. Generated package docs are also available via `go doc` or [pkg.go.dev](https://pkg.go.dev/github.com/angvp/tango).
 - **[Examples](examples/)**, each with a README giving its purpose and commands:
   - [`jsonapi`](examples/jsonapi): the smallest JSON application, one hand-written app;
-  - [`api-with-admin`](examples/api-with-admin): a JSON API and the HTML admin over one set of models, linked by a foreign key;
+  - [`api-with-admin`](examples/api-with-admin): a JSON API and the HTML admin over one set of models, linked by a foreign key, with a dev-only OpenAPI document and Swagger UI;
   - [`notes-starter`](examples/notes-starter): a keepable starter with generated migrations, the admin and rate limiting;
   - [`jwt-api`](examples/jwt-api): a JSON route behind stateless bearer JWTs;
-  - [`realtime-chat`](examples/realtime-chat): WebSocket rooms with JWT auth and graceful shutdown;
+  - [`realtime-chat`](examples/realtime-chat): WebSocket rooms with JWT auth, sequenced frames and graceful shutdown;
   - [`accounts-mail`](examples/accounts-mail): the `accounts` app's password reset and email verification, with emails printed to the terminal;
   - [`spa-accounts`](examples/spa-accounts): the backend of a single-page app: `accounts`' JSON mode with bearer tokens, a host profile written in the registration transaction, a JSON field edited in the admin, and bounded `varchar` fields;
   - [`uploads`](examples/uploads): a document locker: `storage.Upload` reads one multipart file, the host keeps the generated key in its own model, and `storage.Serve` delivers it to its owner, on the local disk;
+  - [`existing-postgres`](examples/existing-postgres): adopting a PostgreSQL database that already exists: `int4`, `naive`, `notnull`, defaults and named indexes describe it exactly, a `model.Date` field, and the baseline recorded as applied instead of run;
   - [`cache`](examples/cache): `cache.FetchJSON` over a bounded in-process cache for a recomputable read, with a versioned prefix and a fail-open hook;
   - [`reusable-greetings`](examples/reusable-greetings) and [`reusable-greetings-host`](examples/reusable-greetings-host): a reusable app with contributed migrations and static assets, and a host installing it;
   - [`board`](examples/board): the tutorial's finished application, deployable as a container.

@@ -2,40 +2,29 @@
 
 Self-hosted SQLite databases with branches. One server holds many databases, and you reach them through an HTTP API, a TypeScript SDK, the libSQL protocol, a CLI, an MCP endpoint for AI agents, and a web dashboard.
 
-Website and docs: https://lumbung.zakiego.com
+[Website](https://lumbung.zakiego.com) · [Docs](https://lumbung.zakiego.com/docs) · [Changelog](https://lumbung.zakiego.com/docs/changelog)
 
-<!-- Screenshot: add a dashboard screenshot here, e.g. docs/images/dashboard.png -->
+![The Lumbung dashboard: a workspace with three databases](apps/site/public/docs/screenshots/overview-light.png)
 
-## What it does
+## Features
 
 - Many SQLite databases on one server, each with branches you can change, diff, reset and promote without touching `main`.
-- Snapshots and restore per branch, a trash for deleted databases, nightly backup scripts and a restore check.
+- Snapshots and restore per branch, a trash for deleted databases, and `lumbungd backup` and `restore` for the whole instance.
 - An S3-compatible API for files, with buckets that live next to the databases.
 - Workspaces that keep one app's or agent's databases, buckets and tokens away from another's.
 - Scoped tokens: instance, workspace, database or bucket, with read, write or admin access.
 - A SQL sandbox. A statement can't attach another file, vacuum into a path, load an extension, or reach the engine's own records. Fuzz tests check this on every CI run.
 - An invite-only dashboard with passwords, passkeys and roles. There is no public sign-up.
 
-## How it's built
+## How it works
 
-```
-             browser                       apps, agents, CLI
-                │                                  │
-        ┌───────▼────────┐   REST + service   ┌────▼──────────────────────┐
-        │   dashboard    │ ─────── token ───▶ │  lumbungd (engine)        │
-        │ TanStack Start │                    │  /v1 REST   /mcp   /libsql│
-        │  Better Auth   │                    │  /v1/s3     /health       │
-        └────────────────┘                    └────┬──────────────────────┘
-                                                   │
-                                     meta.db + one SQLite file per branch
-                                     + object files, on local disk
-```
+![How Lumbung fits together: the dashboard, apps and agents, and the CLI reach the lumbungd engine over one HTTP API, and the engine keeps meta.db, one SQLite file per branch and object files in one data folder on your server](docs/diagrams/architecture.svg)
 
 | Part | Stack | Path |
 |---|---|---|
 | Engine `lumbungd` and CLI `lumbung` | Go, pure-Go SQLite (no cgo), Huma for the OpenAPI spec | `apps/engine` |
 | Dashboard | TanStack Start on Nitro, ui-sdk, Better Auth | `apps/dashboard` |
-| Website and docs | Astro and Starlight | `apps/site` |
+| Website and docs | Next.js and Fumadocs | `apps/site` |
 | TypeScript SDK and Drizzle adapter | `@lumbung/client` on npm | `packages/client` |
 | Examples, tested in CI | Drizzle, `@libsql/client` | `examples/` |
 
@@ -74,7 +63,7 @@ Every setting is an environment variable, and all of them are optional. Secrets 
 | `LUMBUNG_DATA_DIR` | engine | `./data` | Where databases, objects and generated secrets live. Use a local disk. |
 | `LUMBUNG_ADDR` | engine | `127.0.0.1:4870` | Listen address. |
 | `LUMBUNG_DASHBOARD_URL` | dashboard | `http://localhost:4871` | The public address of the dashboard, without `/app`. Cookies and passkeys bind to it. |
-| `LUMBUNG_PUBLIC_ENGINE_URL` | dashboard | the dashboard's address | Engine address shown in connect snippets. |
+| `LUMBUNG_PUBLIC_ENGINE_URL` | dashboard | the dashboard's address (`http://localhost:4870` under Compose) | Engine address shown in connect snippets. |
 | `LUMBUNG_ENGINE_URL` | dashboard | `http://127.0.0.1:4870` | Where the dashboard reaches the engine. |
 | `LUMBUNG_SERVICE_TOKEN` | both | generated | Instance admin token the dashboard uses. |
 | `LUMBUNG_AUTH_SECRET` | dashboard | generated | Signs sessions, 32+ characters. |
@@ -98,11 +87,11 @@ pnpm test           # Go tests with -race, TS tests against a real engine
 pnpm lint && pnpm typecheck
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for every command.
+See [AGENTS.md](AGENTS.md) for every command.
 
-## Security
+## Contributing
 
-Please report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
+Bug reports and small fixes are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the conventions, and the [code of conduct](CODE_OF_CONDUCT.md) applies. Report a vulnerability privately, the way [SECURITY.md](SECURITY.md) describes.
 
 ## License
 

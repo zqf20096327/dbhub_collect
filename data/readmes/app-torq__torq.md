@@ -16,8 +16,9 @@ Self-hosted · one small Docker container · your data stays on your server
 [![License: MIT](https://img.shields.io/github/license/app-torq/torq)](LICENSE)
 [![Languages](https://img.shields.io/badge/i18n-English%20%7C%20Deutsch-informational)](#)
 [![Demo](https://img.shields.io/badge/Demo-Available-green)](https://demo.torq-app.tech)
+[![Docs](https://img.shields.io/badge/Docs-docs.torq--app.tech-blue)](https://docs.torq-app.tech)
 
-[Quick start](#quick-start) · [Features](#features) · [On your phone](#use-torq-on-your-phone) · [Configuration](#configuration) · [Wiki](https://github.com/app-torq/torq/wiki) · [Demo](https://demo.torq-app.tech)
+[Quick start](#quick-start) · [Features](#features) · [On your phone](#use-torq-on-your-phone) · [Configuration](#configuration) · [Documentation](https://docs.torq-app.tech) · [Demo](https://demo.torq-app.tech)
 
 </div>
 
@@ -41,7 +42,9 @@ Self-hosted · one small Docker container · your data stays on your server
 - 🚗 **Vehicle catalog that works offline**: enter the HSN/TSN from the German registration certificate, or pick make → model → chassis code (W203, E46, Golf IV) → engine to fill in the technical data. Motorcycles go make → model → version.
 - 📋 **Spec sheet** with oil and fluid specs, capacities, lug torque and tyre pressure, filled in from the web on request, with a source link for every value.
 - 🏷️ **QR code and public link per vehicle**: stick a label on the vehicle that opens it in torq, or turn on a read-only link (off by default) so a workshop or a buyer can see the service history and upcoming maintenance without an account. Costs, license plate and VIN only when you include them; renew or turn it off at any time.
-- 🔔 **Notifications** via webhooks to Discord, ntfy, Gotify, Home Assistant or any JSON endpoint.
+- 🧰 **Accessories**: record what was fitted after purchase (tow bar, lights, wheels) with dates, reading, costs, warranty, invoices and photos; included in the cost report, the printed history and, if you like, the public link.
+- ⚖️ **Legal notice and privacy policy**: link your own pages (off by default); they appear on the sign-in page, at the bottom of every page and on public vehicle pages.
+- 🔔 **Notifications** via webhooks to Discord, ntfy, Gotify, Home Assistant or any JSON endpoint, or by **email** through your own mail server: every user chooses due, overdue and weekly or monthly summary mails, limited to what they may see. With email set up, users with a confirmed address can reset a forgotten password themselves, and administrators can invite new users by email so they choose their own password.
 - 📊 **Reports**: costs per vehicle, service vs. repair, cost per km, a timeline and a printable history with JSON/CSV export.
 - 📱 **On your phone like an app**: add torq to the home screen, no app store and no extra install.
 - 👥 **Roles and permissions**: several users share one garage; administrators decide per role what may be changed (read only, add service entries but not delete them, …) whether a user sees every vehicle or only the ones assigned to them, and what they see on a vehicle: a role can hide costs, notes, attachments, VIN and license plate, or the Service Logbook, projects, reminders and reports altogether. With permission, users share their own vehicles with others themselves.
@@ -69,7 +72,7 @@ The image is a ~29 MB static binary on a distroless base. It runs as non-root, n
 
 ## Use torq on your phone
 
-torq installs as an app from the browser, no app store needed: in Safari tap **Share → Add to Home Screen**, in Chrome **⋮ → Install app**. It then opens in its own window and starts instantly. Your data stays on your server; the phone keeps only the app itself. Details, including what needs HTTPS, are in [`docs/install-on-phone.md`](docs/install-on-phone.md).
+torq installs as an app from the browser, no app store needed: in Safari tap **Share → Add to Home Screen**, in Chrome **⋮ → Install app**. It then opens in its own window and starts instantly. Your data stays on your server; the phone keeps only the app itself. Details, including what needs HTTPS, are in [Using torq on your phone](https://docs.torq-app.tech/docs/notifications-and-apps/phone-app).
 
 ## Configuration
 
@@ -78,30 +81,33 @@ All settings are optional environment variables. The most common ones:
 | Variable | Default | Purpose |
 |---|---|---|
 | `TZ` | `UTC` | Time zone for reminder dates and digests |
-| `TORQ_BASE_URL` | *(empty)* | Public URL, e.g. `https://torq.example.com`. Enables links in notifications, passkeys and, with https, `Secure` cookies (also set for any request that arrives over HTTPS) |
+| `TORQ_BASE_URL` | *(empty)* | Public URL, e.g. `https://torq.example.com`. Enables links in notifications, passkeys, password reset and invitations by email and, with https, `Secure` cookies (also set for any request that arrives over HTTPS) |
 | `TORQ_TRUSTED_PROXIES` | *(empty)* | CIDRs of your reverse proxy, so login throttling sees real client IPs and `X-Forwarded-Proto` is trusted |
 | `TORQ_MAX_UPLOAD_MB` | `25` | Per-file upload limit (JPEG, PNG, WebP, HEIC, PDF) |
 | `TAVILY_API_KEY`, `GEMINI_API_KEY` | *(empty)* | Both together enable the optional spec-sheet auto-fill |
+| `TORQ_SMTP_HOST`, `TORQ_SMTP_PORT`, `TORQ_SMTP_SECURITY`, `TORQ_SMTP_USERNAME`, `TORQ_SMTP_PASSWORD` (or `TORQ_SMTP_PASSWORD_FILE`), `TORQ_SMTP_FROM`, `TORQ_SMTP_FROM_NAME` | *(empty)* | Set the mail server for notification emails instead of **Settings → Email server** (security `starttls` by default, or `tls`/`none`) |
 
-The full list, including logging, cookies, the Gemini model and catalog updates, is in the wiki under [Configuration](https://github.com/app-torq/torq/wiki/Configuration).
+The full list, including logging, cookies, the Gemini model and catalog updates, is in the documentation under [Configuration](https://docs.torq-app.tech/docs/getting-started/configuration).
 
 Apps and scripts use the same REST API as the web app. A mobile app is in development. [docs/api.md](docs/api.md) explains sign-in with tokens and the compatibility promise; the contract is [`openapi.yaml`](openapi.yaml).
 
 > [!NOTE]
-> The spec-sheet auto-fill is the only feature that sends data to third parties: the vehicle's make, model, chassis code, year, engine and HSN/TSN go to [Tavily](https://tavily.com) and Google Gemini. It is off unless both keys are set. Both services have free tiers. See [Spec sheet auto-fill](https://github.com/app-torq/torq/wiki/Spec-Sheet-Auto-Fill).
+> Apart from webhooks and email, which go where you point them, the spec-sheet auto-fill is the only feature that sends data to third parties: the vehicle's make, model, chassis code, year, engine and HSN/TSN go to [Tavily](https://tavily.com) and Google Gemini. It is off unless both keys are set. Both services have free tiers. See [Spec sheet auto-fill](https://docs.torq-app.tech/docs/garage/spec-sheet-auto-fill).
 
 ## Data and backups
 
 Everything lives in the data directory (`/data` in the container): the SQLite database, uploaded photos and PDFs, `secret.key` (it encrypts the authenticator-app secrets for two-factor sign-in) and automatic copies taken before each schema upgrade. Back up the whole directory: without `secret.key`, authenticator codes stop working and users sign in with a recovery code.
 
 > [!WARNING]
-> Back up `/data` regularly. Copying it while torq is running can catch the database mid-write: stop the container first, or use the [online backup command](https://github.com/app-torq/torq/wiki/Data-and-Backups#backups) from the wiki.
+> Back up `/data` regularly. Copying it while torq is running can catch the database mid-write: stop the container first, or use the [online backup command](https://docs.torq-app.tech/docs/operations/data-and-backups#creating-backups) from the documentation.
 
-Schema migrations only move forward and run automatically at startup. More in [Data and backups](https://github.com/app-torq/torq/wiki/Data-and-Backups).
+Schema migrations only move forward and run automatically at startup. More in [Data and backups](https://docs.torq-app.tech/docs/operations/data-and-backups).
 
 ## Documentation
 
-The [wiki](https://github.com/app-torq/torq/wiki) covers installation, all settings, notifications and webhook payloads, the vehicle catalog, the spec-sheet auto-fill, backups, deployment and development.
+The documentation at **[docs.torq-app.tech](https://docs.torq-app.tech)** covers installation, all settings, every feature, notifications and webhook payloads, the vehicle catalog, the spec-sheet auto-fill, backups, deployment and troubleshooting. It has a search and starts with an [overview](https://docs.torq-app.tech/docs/intro).
+
+Notes for contributors (building, testing, the catalog tooling) are in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Vehicle data & licenses
 
@@ -124,7 +130,7 @@ make test    # go test + vitest
 make e2e     # Playwright suite against bin/torq
 ```
 
-Requirements: Go 1.26+, Node.js 22, golangci-lint v2, and sqlc (only after editing `internal/store/queries`). More in [Development](https://github.com/app-torq/torq/wiki/Development).
+Requirements: Go 1.26+, Node.js 22, golangci-lint v2, and sqlc (only after editing `internal/store/queries`). More in [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 Contributions are welcome, from bug reports to corrections of the chassis-code table (`internal/catalog/catalogsync/chassis.txt`).
 

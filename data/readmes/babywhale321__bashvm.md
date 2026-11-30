@@ -44,14 +44,13 @@ Copy the database file back into the bashvm directory
 - Ubuntu 24.04 (64-bit)
 
 #### arm64
-- Raspberry Pi OS Lite (64-bit)
-- Ubuntu Server 22.04.5 LTS (64-bit)
+- Raspberry Pi OS Lite (64-bit) (Debian Trixie)
 
 
 ### bashvm-installer.sh
 The bashvm installer script installs the following packages
 
-- qemu-kvm, libvirt-daemon-system, libvirt-clients, virt-manager, qemu-utils, cloud-init, bridge-utils, net-tools, ufw, ifstat, ndppd, dnsmasq, btop, bc, sqlite3
+- qemu-kvm, libvirt-daemon-system, libvirt-clients, virt-manager, qemu-utils, cloud-init, bridge-utils, net-tools, ufw, ifstat, ndppd, dnsmasq, btop, bc, sqlite3, gnutls-bin
     
 ### Screenshots
 https://bashvm.com/screenshots.html

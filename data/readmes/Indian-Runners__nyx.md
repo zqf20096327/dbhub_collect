@@ -34,7 +34,7 @@ changed, and what did not move. See
 ## Why NYX
 
 - **Collect data where there is no reliable network.** Offline form capture, through the mobile client — **deprecated**, see the component list below.
-- **Turn raw files into queryable data.** The XLS importer and Apache Camel workers clean, reshape and load incoming data automatically.
+- **Turn raw files into queryable data.** Apache Camel workers clean, reshape and load incoming data automatically.
 - **Answer questions without writing infrastructure.** Dashboards (Kibana, Grafana), Jupyter notebooks and Vega visualizations share the same data.
 - **Ship paper reports on a schedule.** Jasper-based report runner generates PDF/XLS reports on a timer and stores them for download.
 - **Know when something breaks.** ElastAlert rules, container monitoring and centralized logs keep watch over the platform.
@@ -46,13 +46,13 @@ changed, and what did not move. See
 | Web interface | NYX_UI (Vue.js), served by OpenResty at `/` |
 | REST API | NYX_REST (Python / gunicorn), Swagger UI at `/api/doc/` |
 | Mobile app | NYX_MOB, served at `/mobile/` — **deprecated, not deployed** on the current instance |
-| Field-data ingestion | NYX XLS importer, Apache Camel workers, Node-RED at `/nodered/` |
+| Field-data ingestion | Apache Camel workers, Node-RED at `/nodered/` |
 | Messaging | Apache ActiveMQ (STOMP + AMQC monitoring at `/amqc/`) |
 | Structured data | PostgreSQL 11.4 |
-| Analytics & search | Elasticsearch 7.2, Kibana 7.2 at `/kibana/`, Elasticsearch SQL plugin |
+| Analytics & search | Elasticsearch 9.5, Kibana 9.5 at `/kibana/`, SQL over `/_sql` (part of the distribution) |
 | Reporting | Report runner (Jasper), report scheduler, Grafana export |
 | Data science | Jupyter / Anaconda at `/ipython/` |
-| Logging & monitoring | Logstash, the console's log and file browser at `/logs/`, Curator, ElastAlert, Elasticsearch admin via Cerebro at `/cerebro/` |
+| Logging & monitoring | Logstash, the console's log and file browser at `/logs/`, index lifecycle (ILM), ElastAlert, Elasticsearch admin via Cerebro at `/cerebro/` |
 
 ## Architecture
 
@@ -60,12 +60,12 @@ changed, and what did not move. See
 flowchart LR
     clients["Web browser"]
     nginx["OpenResty / nginx<br/>TLS · routing · Basic Auth"]
-    app["NYX_UI · NYX_REST<br/>NYX_WS_SERVER<br/>Node-RED · XLS importer<br/>Camel workers · reports"]
+    app["NYX_UI · NYX_REST<br/>NYX_WS_SERVER<br/>Node-RED<br/>Camel workers · reports"]
     pg[(PostgreSQL)]
     redis[(Redis)]
     amq[(ActiveMQ)]
     es[(Elasticsearch)]
-    obs["Kibana · Cerebro<br/>Elasticsearch SQL<br/>Logstash · ElastAlert<br/>Curator"]
+    obs["Kibana · Cerebro<br/>Elasticsearch SQL<br/>Logstash · ElastAlert<br/>ILM"]
 
     clients --> nginx --> app
     app --> pg
@@ -208,6 +208,7 @@ changing application behaviour usually means bumping an image tag in the compose
 Start with the [documentation index](docs/README.md):
 
 - [Architecture](docs/architecture.md) — services, ports, routes, volumes, known gaps
+- [What an instance adds](docs/instance.md) — the services a real deployment runs on top of the template, and the ones it drops
 - [Broker contract](docs/broker-contract.md) — queues, topics, payloads
 - [Data model](docs/data-model.md) — indices, screens (`nyx_app`), access rules, sessions
 - [Signing in](docs/authentication.md) — password, Active Directory, GitHub, Entra ID: how each is configured, and who is let through
