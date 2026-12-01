@@ -2,7 +2,7 @@
 oneM2M IoT Server Platform
 
 ## Version
-3.0.1
+3.1.3
 
 Mobius is actively maintained and keeps being updated. [Mobius4](https://github.com/iotketi/mobius4) is a **separate edition** of Mobius built for AI integration; it is not the successor of this project. Use Mobius for a standard oneM2M IN-CSE, and Mobius4 when you need the AI integration layer on top of oneM2M.
 
@@ -18,6 +18,59 @@ A single page per language covering the whole path from first install to daily u
 - **Running** — the first-start wizard, the settings commands, sealed secrets, the admin console, and what each exit code means
 - **Usage** — worked `curl` examples from registering an AE through storing data, discovery, subscriptions and access control
 
+## What's New in 3.1.3
+
+### Dependencies
+- The npm packages `ip` and `merge` are removed. Dependabot reported both (`ip` CVE-2024-29415, `merge` CVE-2020-28499); Mobius did not call the affected functions, but the alerts stay open while the packages are listed.
+- The host address in the CSEBase `poa` and in the startup log is read with Node's `os` module, using the rule `ip.address()` used: the first IPv4 address that is not a loopback, in interface order, or `127.0.0.1` when there is none.
+- Shallow object merges use `Object.assign`.
+
+### Upgrading from 3.1.2
+1. There is no schema change; restarting on the new code is enough.
+2. `npm prune` removes the two packages from an existing `node_modules`. Leaving them there does no harm, because nothing loads them.
+
+## What's New in 3.1.2
+
+### Configuration
+- The default backend is SQLite. A `conf.json` without a `db` key starts on SQLite, `npm run conf -- unset db` returns to SQLite, and the first-start wizard lists SQLite first so pressing Enter picks it.
+
+### Upgrading from 3.1.1
+1. There is no schema change; restarting on the new code is enough.
+2. A MySQL installation whose `conf.json` has no `db` key would now start on an empty SQLite database. Set it before restarting: `npm run conf -- set db mysql`.
+
+## What's New in 3.1.1
+
+### Configuration
+- The database backend is chosen by the `db` key in `conf.json` only. A backend argument (`node mobius.js sqlite`, `node mobius.js mysql`) no longer overrides it, and the admin console (`node admin/server.js`) follows the same key. To switch, run `npm run conf -- set db sqlite` (or `mysql`) and start Mobius again.
+- The first-start wizard always asks for the database, whatever arguments are given.
+
+### Upgrading from 3.1.0
+1. There is no schema change; restarting on the new code is enough.
+2. If you start Mobius with a backend argument, set `db` in `conf.json` to that backend before restarting, because the argument is now ignored.
+
+## What's New in 3.1
+
+### Admin console
+- The console can run together with Mobius. With `adminAutoStart` set to `on`, `node mobius.js` starts `admin/server.js` as a child process of the master, starts it again when it dies and stops it when Mobius stops. A console that fails right after starting (no `adminPassword`, port in use) is not restarted, and Mobius keeps running.
+- The screens are reorganised under one navigation: status, resource management, access control, subscriptions and verification.
+- Access control: create an ACP under an AE and attach or detach `acpi` by picking from a list, with the verdict matrix previewed before saving.
+- Subscriptions are grouped by notification endpoint with the core's reachability verdict; broken subscriptions can be deleted as a batch.
+- Detection of unconnected (orphan) resources runs as a background job that scans in chunks, keeps a sample and can continue where the previous run stopped. contentInstance rows left only in `lookup` ("data without content") can be reviewed and deleted.
+- A statistics screen shows the daily request counts, the number of AEs and the stored contentInstance bytes.
+- Batch jobs report skipped items by kind (nothing to do, excluded, needs another look), so a finished job says whether the cleanup is complete.
+
+### Core
+- `/hit`, `/total_ae` and `/total_cbs` are no longer served by the core. They answered without authentication, ahead of the header and access control checks; the console now provides them behind its session (`/api/stats/*`), and the three URLs return 404 from the core.
+- The attribute lists per resource type moved from `mobius/resource.js` to `mobius/attr_lists.js`. `mobius/expiry_policy.js` derives from them which types accept an `et` update, and the console's expiry screen reads that instead of keeping its own constants.
+
+### Configuration
+- New key `adminAutoStart` (`on` / `off`, default `off`).
+- A port written as a JSON number in `conf.json` (`"csebaseport": 7579`) is accepted by `npm run conf` the same way the server accepts it.
+
+### Upgrading from 3.0
+1. There is no schema change; restarting on the new code is enough.
+2. The console front end (`admin/web`) now depends on `vue-router`. If you build it yourself, run `npm install` in `admin/web` again before building.
+
 ## What's New in 3.0
 
 Mobius 3.0 is a rewrite of the server core on the same oneM2M resource model and API. The main items:
@@ -29,7 +82,7 @@ Mobius 3.0 is a rewrite of the server core on the same oneM2M resource model and
 - Identifiers and names are compared byte for byte (binary collation), as oneM2M requires; `rn`, `sri` and `spi` are 200 characters wide.
 
 ### SQLite support
-Mobius runs on SQLite as well as MySQL. SQLite requires no separate database server and creates its schema automatically at startup, which makes it suitable for embedded gateways, development and small deployments. Select the backend at launch (`node mobius.js sqlite`) or through the `db` option in `conf.json`. See [Configuration](#configuration).
+Mobius runs on SQLite as well as MySQL. SQLite requires no separate database server and creates its schema automatically at startup, which makes it suitable for embedded gateways, development and small deployments. The backend is chosen by the `db` option in `conf.json` and by nothing else. See [Configuration](#configuration).
 
 The SQLite backend currently covers six resource types: CSEBase, AE, accessControlPolicy, container, contentInstance and subscription. Creating any other type while running on SQLite is rejected with `501 Not Implemented` (`X-M2M-RSC: 5001`) instead of being attempted, so the resource tree is never left in a partial state. Deployments that need group, flexContainer, node, remoteCSE, mgmtObj or semanticDescriptor should run on MySQL.
 
@@ -64,7 +117,6 @@ The SQLite backend currently covers six resource types: CSEBase, AE, accessContr
 
 ### Admin console
 - `admin/` is an operator console that runs as a separate process (`node admin/server.js`): expired resources, orphan rows, access control policy review and simulation, batch deletion. It uses the core database facade and the core policy tables. Configuration and process control are deliberately not part of the web UI.
-- `/hit`, `/total_ae` and `/total_cbs` are no longer served by the core; the console provides them behind its session.
 
 ### Removed
 - The MQTT, CoAP and WebSocket request bindings (the protocol proxies). HTTP is the only request binding; three years of traffic showed http 124,988,941 / mqtt 32 / coap 0 / ws 0.
@@ -245,11 +297,11 @@ The first matching rule wins, so array order is priority order. A rule that is m
 ## Run
 ```bash
 node mobius.js          # npm start does the same
-node mobius.js sqlite   # force SQLite for this run
-node mobius.js mysql    # force MySQL for this run
 ```
 
-Without an argument the backend follows the `db` key in `conf.json`.
+The backend follows the `db` key in `conf.json`; without the key it is SQLite, and the setup
+questions offer SQLite first, so pressing Enter picks it. To switch, change that key, for example
+with `npm run conf -- set db mysql`, and start Mobius again.
 
 When `conf.json` is missing and the terminal is interactive, `node mobius.js` runs the setup
 questions itself. When it is missing and the output is not a terminal, which is what happens

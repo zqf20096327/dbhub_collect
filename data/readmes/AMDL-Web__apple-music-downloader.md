@@ -222,8 +222,10 @@ Finished files go under `download.downloads_dir` (`./data/downloads` with Compos
 albums and artists share one library, `library/{AlbumArtist}/{AlbumName}/{SongNumber:02d}.
 {SongName}` by default: a track lands at one path however it was downloaded, and a file
 already there is skipped. Playlists and stations each have their own folder. All three
-path templates are built from variables such as `{AlbumArtist}`, `{AlbumName}` and
-`{SongName}`. Standalone covers and
+path templates are built from variables such as `{AlbumArtist}`, `{PrimaryAlbumArtist}`,
+`{AlbumName}`, `{ArtistName}` (the track performer, useful for compilation filenames) and
+`{SongName}`, with optional `download.disc_folder_format` for multi-disc subfolders
+(`CD1`, `Disc 1`, etc.) and `download.artist_separator` for multi-artist formatting. Standalone covers and
 `.lrc` / `.ttml` lyrics files can be saved next to the audio. The templates, their
 variables and the sidecar options are documented in
 [`configs/config.example.yaml`](configs/config.example.yaml) and
@@ -365,9 +367,9 @@ script tests.
 then simulates the transfer, decryption and file writes while publishing the same statuses
 and events as a real download.
 
-CI runs the `make check` steps on every push to `main` and `dev` and on every pull
-request, and builds the Docker image. Work lands on `dev`; `main` changes only through a
-release pull request. Every commit needs a DCO sign-off (`git commit -s`); see
+CI runs the `make check` steps on every push to `main` and on every pull request,
+and builds the Docker image. Work lands on `main` through pull requests from feature
+branches. Every commit needs a DCO sign-off (`git commit -s`); see
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

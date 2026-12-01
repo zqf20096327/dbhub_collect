@@ -47,6 +47,12 @@ Both add Kanzo to your `PATH`, for terminals you open from then on. To use it in
 
 Or download the Windows zip from the [latest release](https://github.com/emanuele-em/kanzo/releases/latest) and put `kanzo.exe` in a folder named `bin` on your `PATH`, like `%USERPROFILE%\.cargo\bin`: the board updates itself only there.
 
+On macOS and Linux, Homebrew installs it too, and `brew upgrade kanzo` updates it:
+
+```sh
+brew install kanzo
+```
+
 Every release is signed by GitHub: check a download with `gh attestation verify <file> --repo emanuele-em/kanzo`. Or with Cargo:
 
 ```sh
@@ -87,7 +93,7 @@ The board opens at http://localhost:4242. That's all the setup there is: the fir
 - **Links:** give a task a URL, like its pull request, and open it from its card. Agents set it with `url`.
 - **Files:** `[name](file:///path)` in a description or comment opens in your editor.
 - **Task panel:** drag its left edge to resize it, or expand it to the whole window. Double-click the edge to reset it.
-- **Sidebar:** the panel button beside search folds it to its icons. Drag a project to reorder the list, for everyone on a shared board.
+- **Sidebar:** the panel button beside search folds it to its icons. Drag a project to reorder the list, for everyone on a shared board. A project with no open tasks can be archived from its **⋯** menu: it moves to a folded **Archived** group under the others and keeps its tasks, and agents' `list_projects` leaves it out until it has an open task again. **Restore** brings it back.
 - **App:** in Chrome or Edge, **Install app** at the bottom of the sidebar makes the board an app of its own. `⌘1`–`⌘8` pick a project, `⌘9` the last one, `⌘0` all of them. On macOS, `kanzo` then opens it instead of a tab, on the default port.
 - **Updates:** when a new version is out, the sidebar offers it. One click installs it.
 

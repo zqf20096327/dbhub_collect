@@ -478,7 +478,7 @@ xf search "AI" --limit 5
 
 ### `xf import <zip_file>`
 
-Extract an X archive `.zip` and index it in one step.
+Extract an X archive `.zip` and index it in one step. Later imports merge records for the same account. On this command, `--force` replaces the extracted files.
 
 ```bash
 xf import ~/Downloads/twitter-archive.zip
@@ -492,7 +492,7 @@ xf import ~/Downloads/twitter-archive.zip --no-index
 
 ### `xf index <archive_path>`
 
-Index an X data archive directory (or `.zip` file directly).
+Index an X data archive directory (or `.zip` file directly). Each database and search index pair belongs to one account. To keep another account searchable separately, pass a different pair of `--db` and `--index` paths when indexing and searching.
 
 ```bash
 xf index ~/Downloads/x-archive
@@ -562,6 +562,8 @@ xf search "meeting" --types dm --context --format json
 | `lexical` | Exact terms, boolean queries | Classic BM25 keyword matching (falls back to SQLite FTS5 if Tantivy index is absent) |
 | `semantic` | Similar wording | Vector similarity (`XFVI` mmap + SIMD `f16` dot product) |
 | `two-tier` | Progressive refinement | Blends fast embeddings (`vector.fast.idx`) with quality embeddings (`vector.quality.idx`) |
+
+Run `xf config --set search.fuzzy=true` to match unquoted terms within one character edit, including adjacent transpositions. This applies to Tantivy keyword matching in both `xf search` and `xf shell`. Queries containing double quotes retain exact phrase matching. The SQLite FTS5 fallback uses its usual keyword matching.
 
 **Query syntax:**
 - Simple terms: `machine learning`
@@ -648,13 +650,18 @@ xf models benchmark --count 100
 
 ### `xf daemon`
 
-Manage the background model server (`start`, `stop`, `status`).
+Manage the background model server and its embedding jobs. Use `--db` to select the archive. With the daemon running, `submit` builds vectors directly from the indexed database, including after an import with `--no-embeddings`. A new submission supersedes unfinished passes for that archive. After the daemon exits, `status` still shows the archive’s recorded job IDs and progress, and `cancel` can retire interrupted passes.
 
 ```bash
 xf daemon status
 xf daemon start
+xf --db archive.db --index archive-index daemon submit --two-tier
+xf --db archive.db daemon cancel --slot quality  # Keep the fast pass running
+xf --db archive.db daemon cancel                 # Cancel all active passes for this archive
 xf daemon stop
 ```
+
+For a custom socket such as `/tmp/archive.sock`, the daemon records its PID in `/tmp/archive.sock.pid`. The socket and PID each have a `.lock` file that stays on disk between runs. The operating system releases those locks when the daemon exits. A second start on the same socket reports an error while the first daemon is running or finishing accepted jobs.
 
 ### `xf benchmark`
 

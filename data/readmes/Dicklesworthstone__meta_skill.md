@@ -225,6 +225,16 @@ The extraction pipeline:
 4. Synthesizes into structured skill format
 5. Links evidence back to source sessions
 
+A canonical spec also compiles to agent-specific documents without initializing `ms`. The default `generic-md` target reproduces the package’s `SKILL.md`. The Claude and OpenAI targets use the normalized skill ID as the frontmatter name. Place the file in a skill directory with that name. The Cursor target emits an on-demand project rule.
+
+```bash
+ms compile skill.spec.json --target claude --out SKILL.md
+ms compile skill.spec.json --target openai --out SKILL.md
+ms compile skill.spec.json --target cursor --out review.mdc --context-dir .
+```
+
+For an agent export with conditional blocks, pass `--context-dir` to choose the project whose files and dependencies determine the exported instructions. Add `--lens spec.lens.json` to write each emitted block’s ID and UTF-8 byte range alongside the document. Regenerate a conditional export when the context changes. For a skill that extends or includes others, pass each referenced canonical file with `--with-spec FILE`. For example, `ms compile child.json --with-spec parent.json --with-spec common.json --target claude --out SKILL.md` resolves nested references by skill ID.
+
 ### 3. Bundle Import
 
 Install pre-packaged skill sets:
@@ -440,13 +450,37 @@ ms experiment conclude <experiment-id> --winner control
 `--variant-skill variant=skill` binds a variant to a canonical indexed skill ID
 (aliases are resolved when the experiment is created). Unmapped variants use the
 base skill, so labels alone do not create different content. Newly created
-experiments pin each variant's resolved spec, including inheritance and includes,
-and its captured companion files. Changed or missing content is rejected before
+skill-scope experiments pin each variant's resolved spec, including inheritance
+and includes, and its captured companion files. Changed or missing content is rejected before
 recording a load or assignment; create a new experiment to compare a revision.
 Runtime overlays and prerequisite loading retain the normal `ms load` behavior.
 `--variant` selects a specific variant for reproducible loading; omitting it uses
 the allocation strategy. Paused or concluded experiments cannot assign or load
-variants. Skill substitution currently requires `--scope skill`.
+variants.
+
+Slice experiments replace a single canonical block while retaining the base
+skill's metadata, companions, and all other blocks. Use a block ID that exists in
+both indexed specs:
+
+```bash
+ms experiment create rust-error-handling --scope slice --scope-id rules-block-1 \
+  --variant control --variant concise \
+  --variant-skill concise=rust-error-handling-concise
+ms experiment load <experiment-id> --variant concise
+ms experiment load <experiment-id> --variant concise --pack 800
+ms load rust-error-handling --experiment-id <experiment-id> --variant-id concise --full
+
+```
+
+The slice pin covers the resolved base, its captured companions, and the selected
+donor block. Changes elsewhere in the donor skill do not affect the trial.
+Missing or ambiguous block IDs and unsatisfied slice prerequisites fail at
+creation. Slice loads default to full disclosure; explicit minimal, overview,
+and standard views are rejected because they can omit or truncate the treatment.
+Packing adds the selected ID to any existing contract's mandatory slices and
+includes its prerequisite closure. An insufficient budget, a false condition, or
+an overlay that changes the tested block fails before recording usage or an
+assignment. Other overlays and dependency loading retain normal behavior.
 
 Metrics and outcomes:
 - Use `--metric key=value` pairs on `ms experiment record`. Values can be booleans, numbers, or strings.
@@ -457,9 +491,11 @@ Metrics and outcomes:
 
 Robot payloads:
 - `ms experiment load --robot` returns the usual `ms load` JSON plus an `experiment` block:
-  - `experiment.id`, `experiment.metric`, `experiment.variant`, and the assignment `event`.
+  - `experiment.id`, `experiment.scope`, `experiment.scope_id`, `experiment.metric`,
+    `experiment.variant`, and the assignment `event`.
   - Variants include `skill_id` and `content_hash`; usage records attribute the
-    actual loaded skill to the selected experiment and variant.
+    actual loaded skill to the selected experiment and variant. For slice trials,
+    the loaded skill is the base and the variant's `skill_id` identifies the donor.
 
 # Bandit state
 ```bash
@@ -527,6 +563,24 @@ ms conflicts resolve <skill> --strategy prefer-local --apply
 ms machine info                      # Machine identity
 ```
 
+Select which skills a remote exchanges with repeatable skill-ID globs:
+
+```bash
+ms remote add team /path/to/team-archive --type filesystem \
+  --include 'rust-*' --include 'shared-*' --exclude '*-private'
+ms sync team --dry-run
+```
+
+An empty include list selects all skill IDs; exclusions take precedence. The
+selection applies to pushes, pulls, deletions, and queued cloud uploads. Excluded
+skills stay untouched on both sides, and their queued changes remain paused until
+they are included again. These filters work with filesystem, Git, and JFP Cloud
+remotes; RU operates on whole repositories and rejects skill filters.
+
+Set `sync_skills = false` under `[sync]` in `sync.toml` to pause skill sync before
+contacting a remote. Cloud cursors, revisions, and offline queues belong to a
+remote name and URL; use a new remote name when switching cloud destinations.
+
 #### RU (Repo Updater) Backend
 
 If you use `ru` for repo sync, configure it in `config.toml`:
@@ -566,6 +620,7 @@ ms doctor --fix                      # Auto-repair issues
 ms backup create                     # Snapshot ms state
 ms backup list                       # List backups
 ms backup restore --latest --approve # Restore latest snapshot
+ms compile skill.spec.json --out SKILL.md  # Render a canonical spec without a workspace
 ms fmt                               # Normalize skill formatting
 ms diff skill-a skill-b              # Semantic diff
 ms migrate                           # Upgrade skill spec versions

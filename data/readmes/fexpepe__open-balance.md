@@ -23,6 +23,10 @@ As telas acima usam dados fictícios.
 - Parcelamentos, assinaturas e cartões (faturas, parcelas futuras, limite)
 - Categorias com regras próprias e uma fila "A revisar" para o que ficou genérico
 - Orçamento mensal por categoria e fechamento do mês
+- Controle de contas no formato de planilha (contas fixas, auxílios, extras, assinaturas): cada mês fica pago
+  sozinho quando a transação aparece, e dá para marcar à mão o que o sistema não pegar
+- Resumo por ano (entradas, gastos, sobra), com os anos antigos informados à mão
+- Empréstimos a terceiros por pessoa, somando as transferências e o que você anotar
 
 **Investimentos**
 
@@ -45,6 +49,10 @@ As telas acima usam dados fictícios.
 O passo a passo completo, com dicas de exportação e de backup, está em [LEIA-ME.txt](LEIA-ME.txt).
 
 A rotina diária agendada (`python app.py --agendar`) usa o Agendador de Tarefas do Windows. O restante funciona em qualquer sistema.
+
+Dá para ter mais de uma cópia no mesmo computador, cada uma na sua pasta, com os próprios dados, a sua
+tarefa agendada e o seu endereço: a primeira fica com a porta 8765, a segunda com a 8766, e assim por diante
+(a lista fica em `%LOCALAPPDATA%\Open Balance\portas.json`).
 
 ## Conexão pelo Open Finance (opcional)
 

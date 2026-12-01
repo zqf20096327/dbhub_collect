@@ -14,7 +14,7 @@ Adapters attach the actor to each query, generated triggers record changes in `a
 
 **[auditstream.dev](https://auditstream.dev)** · **[Documentation](https://auditstream.dev/docs/)** · **[Quickstart](https://auditstream.dev/docs/getting-started/)** · **[TypeScript SDK](https://auditstream.dev/docs/typescript/)** · **[Benchmarks](https://auditstream.dev/docs/evidence/)**
 
-**Status:** CLI v0.1.0 · Spec v0.1.1 (pre-1.0; breaking changes bump minor). See [Version policy](docs/handbook/releases.md#version-policy).
+**Status:** CLI v0.2.4 · Spec v0.2.1 (pre-1.0; breaking changes bump minor). See [Version policy](docs/handbook/releases.md#version-policy).
 
 ## How it works
 
@@ -43,12 +43,12 @@ brew install auditstream/tap/auditstream
 npm i -g auditstream
 
 # Docker
-docker run --rm ghcr.io/auditstream/auditstream:0.1.0 --help
+docker run --rm ghcr.io/auditstream/auditstream:0.2.4 --help
 ```
 
 - **PowerShell (Windows):** `powershell -ExecutionPolicy Bypass -c "irm https://github.com/auditstream/auditstream/releases/latest/download/auditstream-installer.ps1 | iex"`
 - **From source (Cargo):** `cargo install --path crates/auditstream --locked`
-- **Verify releases:** archives and container images publish [SLSA build attestations](https://github.com/auditstream/auditstream/attestations) (`gh attestation verify <artifact> -R auditstream/auditstream`).
+- **Verify releases:** archives and container images publish [SLSA build attestations](https://github.com/auditstream/auditstream/attestations) (`gh attestation verify <artifact> -R auditstream/auditstream`); so do the installers, the npm package and the Homebrew formula from 0.2.3 on. The shell installer and Homebrew check the SHA-256 of the archive they download; the npm package and the PowerShell installer do from 0.2.3 on.
 
 ## Quick start
 
@@ -63,20 +63,34 @@ docker compose down -v
 
 If port `5432` is already in use locally, prefix with `AUDITSTREAM_PG_PORT=55432`.
 
-> The quick starts connect as a superuser to stay short. A superuser, the owner of the audited tables and the migration role can change or bypass the history. In a real setup, connect the application as a separate role without those privileges and list it in `capture.app_roles`: it can read the history and call `log_event()`, and PostgreSQL rejects its writes to the history with `ERROR 42501`.
+The superuser only installs Auditstream. The sample writes run as `app_user`, which reads the history, calls `log_event()` and gets `ERROR 42501` when it tries to change the history.
 
-### Manual 6-command walkthrough
+### Manual walkthrough
 
-Or run these six commands from an empty directory with Docker, `psql`, and `auditstream` installed:
+Or run these commands from an empty directory with Docker, `psql`, and `auditstream` installed:
 
 ```sh
 docker run -d --rm --name as-readme -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres:18
-psql postgres://postgres:postgres@127.0.0.1:5432/postgres -c "CREATE TABLE public.invoice (id int PRIMARY KEY, status text NOT NULL, password_hash text);"
-auditstream --database-url postgres://postgres:postgres@127.0.0.1:5432/postgres init --migrations sql --table public.invoice --exclude public.invoice.password_hash
-psql postgres://postgres:postgres@127.0.0.1:5432/postgres -v ON_ERROR_STOP=1 -f migrations/*_auditstream.sql
+export ADMIN="postgres://postgres:postgres@127.0.0.1:5432/postgres"
+export APP="postgres://app_user:app@127.0.0.1:5432/postgres"
+until psql "$ADMIN" -c "SELECT 1" >/dev/null 2>&1; do sleep 1; done
+
+# The application role: not a superuser, owns nothing
+psql "$ADMIN" -c "CREATE TABLE public.invoice (id int PRIMARY KEY, status text NOT NULL, password_hash text)"
+psql "$ADMIN" -c "CREATE ROLE app_user LOGIN PASSWORD 'app'" -c "GRANT SELECT, INSERT, UPDATE ON public.invoice TO app_user"
+
+# Install, as the superuser
+auditstream --database-url "$ADMIN" init --migrations sql --table public.invoice --exclude public.invoice.password_hash --app-role app_user
+psql "$ADMIN" -v ON_ERROR_STOP=1 -f migrations/*_auditstream.sql
+auditstream --database-url "$ADMIN" verify
+
+# Write and read, as the application
 # eyJ0eXBlIjoidXNlciIsImlkIjoidXNyXzQyIn0 decodes to {"type":"user","id":"usr_42"}
-psql postgres://postgres:postgres@127.0.0.1:5432/postgres -c "INSERT INTO public.invoice VALUES (1, 'draft', 'secret') /*auditstream='eyJ0eXBlIjoidXNlciIsImlkIjoidXNyXzQyIn0'*/;"
-auditstream --database-url postgres://postgres:postgres@127.0.0.1:5432/postgres history --table public.invoice --record-id 1
+psql "$APP" -c "INSERT INTO public.invoice VALUES (1, 'draft', 'secret') /*auditstream='eyJ0eXBlIjoidXNlciIsImlkIjoidXNyXzQyIn0'*/"
+auditstream --database-url "$APP" history --table public.invoice --record-id 1
+
+# The application cannot change the history
+psql "$APP" -v VERBOSITY=sqlstate -c "DELETE FROM auditstream.changes"
 ```
 
 Example output:
@@ -84,36 +98,59 @@ Example output:
 ```text
 OCCURRED_AT                  OP      TABLE           RECORD_ID  ACTOR        ACTOR_SOURCE  CHANGED
 2026-11-24T15:22:00.000000Z  INSERT  public.invoice  {"id":1}   user:usr_42  comment       -
+
+ERROR:  42501
 ```
+
+A superuser, the owner of the audited tables and the migration role can still change or bypass the history, so keep them out of the application. `auditstream verify` fails when a role in `capture.app_roles` is one of these.
 
 Stop the container with `docker stop as-readme`.
 Follow the full walkthrough in [Record your first audit trail](docs/tutorials/first-audit-trail.md).
 
-## Verified performance
+### Keep the monthly partitions ahead
 
-Measured on 2026-11-24 against PostgreSQL 19.0 and PgBouncer 1.26.1 ([full benchmark evidence](https://auditstream.dev/docs/evidence)):
+Auditstream runs no daemon. `init` creates the partitions of the current month and the next three; a scheduled job must create the following ones. Run it at least once a month, from cron or [from CI](docs/how-to/verify-in-ci.md#maintain-monthly-partitions-automatically):
 
-- **Durable disk (`fsync=on`, 16 clients):** single-row `UPDATE` **`+3.2% (+5.1 µs/row)`**, single-row `INSERT` **`−0.2%`**, 10k bulk `INSERT` **`60.5 ms (+3.8 µs/row)`**.
+```text
+0 6 * * 1 AUDITSTREAM_DATABASE_URL="..." auditstream verify --fix
+```
+
+Without it nothing is lost: later events are stored in `changes_default`, `verify` fails, and `verify --fix` prints the SQL that moves them.
+
+## Measured performance
+
+Capture runs in the writing transaction, so its cost depends on what limits your writes. 0.2.0 on PostgreSQL 19.0, 2026-11-29 ([raw output](bench/results/0.2.0/README.md)):
+
+| Single-row write | Without capture | With capture | Throughput |
+| --- | ---: | ---: | ---: |
+| `UPDATE`, limited by the CPU (`tmpfs`, 4 clients) | 188,715 tps | 50,897 tps | −73 % |
+| `INSERT`, limited by the CPU (`tmpfs`, 4 clients) | 200,873 tps | 57,265 tps | −71 % |
+| `UPDATE`, limited by the disk (`fsync=on`, 16 clients) | 6,591 tps | 6,152 tps | −7 % |
+
+With 10,000 rows per statement, capture adds about 4 µs per row to an `INSERT` and 24 µs per row to an `UPDATE`.
+
+Measured with 0.1.0 on 2026-11-24, PostgreSQL 19.0 and PgBouncer 1.26.1 ([benchmark evidence](https://auditstream.dev/docs/evidence); the raw output was not kept):
+
 - **`tmpfs` throughput:** bulk `INSERT`/`DELETE` **`211k–213k rows/s`** and excluded-column no-op **`208k tps`** (`0` rows written).
 - **PgBouncer 1.26.1:** **`2,407,659`** pooled transactions at 8× oversubscription with **`0` actor leaks** (`comment` **`1.8×–2.4×`** faster than `set_config`).
-- **500k-row CLI `export` & lookup:** **`29.3k events/s`** JSONL / **`28.8k events/s`** redacted (`−1.8%`) and **`0.101 ms`** partial hash lookup (**`157k`** concurrent QPS).
+- **500k rows, CLI `export`, and SQL lookup through the partial hash index** (the CLI `history` does not use it yet, [#206](https://github.com/auditstream/auditstream/issues/206)): **`29.3k events/s`** JSONL / **`28.8k events/s`** redacted (`−1.8%`) and **`0.101 ms`** partial hash lookup (**`157k`** concurrent QPS).
 
 ## Supported versions
 
 | Target | Status | Details |
 | --- | --- | --- |
 | PostgreSQL | Supported & tested | 15 to 19 (14 reached end of life on 2026-11-12) |
-| MySQL | Evaluating | Not supported yet — PostgreSQL is the only engine in v0.1 |
+| MySQL | Evaluating | Not supported yet — PostgreSQL is the only engine today |
 | TypeScript SDK | Supported | Node.js 22.12+ (tested on 22, 24, and 26), `@prisma/client` 7.1+ (7.x; Prisma 8 after stable release), Drizzle 0.45 and 1.x |
 | Python SDK | Planned | No native SDK yet — works today via [`psycopg` and SQL comments](https://auditstream.dev/docs/python/) |
 | Plain SQL | Supported | Any language or driver (Go, Ruby, Java, `psql`) via [SQL comments or `set_config`](https://auditstream.dev/docs/plain-sql/) |
 
 ## Limits
 
-- **Aurora DSQL** has no triggers and cannot run Auditstream v0.1.
+- **Aurora DSQL** has no triggers and cannot run Auditstream.
 - **CockroachDB** is unproven and unsupported.
-- **Prisma Accelerate** apps must use transaction-local `set_config` instead of trailing SQL comments.
-- **AWS RDS Proxy** pins sessions under `set_config`; use the trailing SQL comment transport there.
+- **Prisma Accelerate** is not tested: [Prisma documents](https://www.prisma.io/docs/orm/prisma-client/observability-and-logging/sql-comments) that comment plugins do not receive the SQL there, not whether comments reach the database. Use transaction-local `set_config`. It [retires on December 1, 2026](https://www.prisma.io/docs/accelerate) for databases outside Prisma Postgres.
+- **AWS RDS Proxy** is not tested: [AWS documents](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html) that `set_config(..., true)` pins the session and names no rule about comments for PostgreSQL, so use the trailing SQL comment transport there.
 - **Single-statement bulk `UPDATE` (~15k rows/s):** updating 10,000 rows in one SQL statement runs row-by-row (`665 ms`, `+64.5 µs/row`) by design because statement-level `UPDATE` transition tables split primary-key changes; bulk `INSERT` and `DELETE` are statement-level (`211k–213k rows/s`).
 - **Bypasses:** `session_replication_role = replica` and disabled or dropped triggers bypass capture. Run `auditstream verify` to detect trigger drift.
 
@@ -122,7 +159,7 @@ Measured on 2026-11-24 against PostgreSQL 19.0 and PgBouncer 1.26.1 ([full bench
 - [Documentation site (`auditstream.dev/docs`)](https://auditstream.dev/docs/) — getting started, TypeScript / Python / Plain SQL guides, CLI reference, and benchmark evidence
 - [User guide](docs/README.md) — tutorials, how-to guides, CLI and schema reference, and capture explanation
 - [Engineering handbook](docs/handbook/README.md) — architecture, capture design, evidence, and release process
-- [Specification 0.1.1](spec/README.md) — normative actor, transport, history table, and export contract
+- [Specification 0.2.1](spec/README.md) — normative actor, transport, history table, and export contract
 - [Architecture Decision Records (ADRs)](docs/decisions/README.md) — key technical decisions
 - TypeScript adapters in [`auditstream/auditstream-js`](https://github.com/auditstream/auditstream-js):
   - [`@auditstream/node`](https://github.com/auditstream/auditstream-js/blob/main/packages/node/README.md)

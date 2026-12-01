@@ -3,10 +3,10 @@
 This repository contains the source code for [Tad](https://www.tadviewer.com), an application for viewing and analyzing tabular
 data sets.
 
-The Tad desktop application lets you quickly view and explore tabular data: CSV and TSV, Parquet, JSON and Excel files, the tables of SQLite and DuckDB database files, dataset folders and globs of Parquet or CSV files, and data piped in from another command.
+The Tad desktop application lets you quickly view and explore tabular data: CSV, TSV and Parquet files, the tables of SQLite and DuckDB database files, dataset folders and globs of Parquet or CSV files, and data piped in from another command.
 Internally, the application is powered by an in-memory instance of [DuckDB](https://duckdb.org/), a fast, embeddable database engine optimized for analytic queries.
 
-The core of Tad is a React UI component that implements a hierarchical pivot table. It lets you combine pivots (down the side and across the top), filters, aggregations, sorting, calculated columns, colours by value, and the choice, order and format of the columns. Tad delegates to a SQL database for storage and analytics, and generates SQL queries to perform all
+The core of Tad is a React UI component that implements a hierarchical pivot table. It lets you combine pivots (down the side and across the top), filters, aggregations, sorting, calculated columns, colors by value, and the choice, order and format of the columns. Tad delegates to a SQL database for storage and analytics, and generates SQL queries to perform all
 analytic operations specified in the UI.
 
 Tad can be launched from the command line like this:
@@ -23,9 +23,26 @@ The [Quick Start](doc/site/quickstart.html) (Help › Quick Start Guide in the a
 
 # Installing Tad
 
-The easiest way to install the Tad desktop app is to use a pre-packaged binary release, for macOS (Intel and Apple silicon), Windows and Linux. See [the Tad website](https://www.tadviewer.com) for the latest release and download links, or go straight to the [releases](https://github.com/antonycourtney/tad/releases) page.
+The easiest way to install the Tad desktop app is to use a pre-packaged binary release, for macOS (Intel and Apple silicon), and Windows and Linux (Intel and ARM). See [the Tad website](https://www.tadviewer.com) for the latest release and download links, or go straight to the [releases](https://github.com/antonycourtney/tad/releases) page.
 
 Tad is also in Homebrew (`brew install --cask tad`) and in Scoop's Extras bucket (`scoop install extras/tad`).
+
+On Windows, the installer can run silently, to roll Tad out to many computers:
+
+    Tad-Setup-1.0.0.exe /S /allusers      # for every user of the computer, in Program Files (as administrator)
+    Tad-Setup-1.0.0.exe /S /currentuser   # for the current user only
+
+On an ARM PC, the installer is `Tad-Setup-1.0.0-arm64.exe`, with the same options.
+
+To uninstall silently: `"C:\Program Files\Tad\Uninstall Tad.exe" /S /allusers`. Tad checks GitHub for a new version once a day; setting the environment variable `TAD_NO_UPDATE_CHECK=1` for its users turns that off.
+
+# Problems and ideas
+
+[Open an issue on GitHub](https://github.com/antonycourtney/tad/issues), or email [tad-feedback@tadviewer.com](mailto:tad-feedback@tadviewer.com) if you'd rather. Email is best for anything private, such as a file you can't share publicly. To report a security problem, see [SECURITY.md](SECURITY.md).
+
+# License
+
+Tad is MIT licensed: free for personal and commercial use, with no separate EULA. See [LICENSE](LICENSE).
 
 # History and What's Here
 

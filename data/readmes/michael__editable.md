@@ -383,7 +383,7 @@ Notation: `text` is an editable text value (allowed marks in the comment), `[a |
 page {
 	title: text          // single line, no marks; used for page metadata
 	description: text    // no marks
-	image: image         // preview image for page metadata
+	image: image         // preview image when the page is shared
 	body: [prose | prose_grid | figure | captioned_figure | gallery | feature |
 	       double_feature | titled_gallery | descriptive_gallery | listing |
 	       descriptive_listing | tabs | accordion | code_block]
@@ -399,6 +399,7 @@ nav {
 	start_items: [nav_media | nav_link | nav_button]    // usually logo first
 	middle_items: [nav_link | nav_button | nav_media]   // usually page links
 	end_items: [nav_link | nav_button | nav_media]      // usually calls to action
+	favicon: image                                      // the site's icon, a square image
 }
 
 nav_link { href, target, label: text }
@@ -625,12 +626,12 @@ hero: {
 		},
 		title: {
 			type: 'text',
-			mark_types: MINIMAL_MARKS,
+			mark_types: STYLE_MARKS,
 			allow_newlines: false
 		},
 		description: {
 			type: 'text',
-			mark_types: MINIMAL_MARKS,
+			mark_types: STYLE_MARKS,
 			allow_newlines: true
 		},
 		media: {
@@ -642,7 +643,7 @@ hero: {
 },
 ```
 
-`MINIMAL_MARKS` (emphasis and highlight) keeps the hero copy clean — swap in `ALL_MARKS` if you want links and inline code in there too. Then allow the hero on pages by adding `'hero'` to the `body` node types of the `page` definition in the same file:
+`STYLE_MARKS` allows every inline style except links — swap in `ALL_MARKS` if you want links in there too. Then allow the hero on pages by adding `'hero'` to the `body` node types of the `page` definition in the same file:
 
 ```js
 body: {
@@ -1212,6 +1213,10 @@ On backend deployments, language versions are included automatically in the site
 Removing a language from the list hides its translations without deleting them. A list of one, such as `LANGUAGES="de"`, is a single-language site.
 
 This feature is experimental: its behavior and storage format may change. Back up your database before upgrading.
+
+## Pages for AI agents
+
+Every page is also served as Markdown, for AI agents and LLMs that read your site: at its URL with `.md` added, such as `/about.md` or `/index.md` for the home page, and at its own URL when a request asks for `text/markdown` in its `Accept` header. The Markdown is made from the stored page, without the banner, navigation, and footer, and pages link it in their head as an alternate. `/llms.txt` lists the pages of the sitemap with their descriptions, linking their Markdown versions, and `robots.txt` points to it.
 
 ## Edit with AI agents (experimental)
 

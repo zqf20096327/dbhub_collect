@@ -238,8 +238,8 @@ the exact content before sending. It never runs anything: it inserts SQL for you
 
 An administration view (sessions, locks, roles, sizes, settings), a command palette, a main toolbar, three
 tab layouts, a keymap file, and `kerno <url>` from the shell. For scripts and AI agents, the `kerno`
-[command line](docs/GUIDE.md#kerno-from-the-command-line) lists connections, shows a schema and runs a query without opening a window, read-only
-unless asked, and `kerno mcp` serves the connections you name to an agent, read-only always. The full list, with the test that covers each
+[command line](docs/GUIDE.md#kerno-from-the-command-line) lists connections, shows a schema, runs a query and
+runs or imports saved tasks without opening a window, read-only unless asked, and `kerno mcp` serves the connections you name to an agent, read-only always. The full list, with the test that covers each
 item, is in [docs/FEATURES.md](docs/FEATURES.md).
 
 ## Privacy
@@ -302,7 +302,7 @@ the local checks and the test databases are described in the [guide](docs/GUIDE.
 
 ## Status
 
-Version 2026.11.6. It covers PostgreSQL, MySQL, MariaDB and SQLite on macOS (Apple Silicon), Linux
+Version 2026.11.7. It covers PostgreSQL, MySQL, MariaDB, SQLite, SQL Server (preview), Oracle (preview), and Redis and Valkey (preview, keys browsed and read only) on macOS (Apple Silicon), Linux
 (x86_64 and arm64) and, as a preview, Windows (x86_64); PostgreSQL from 9.1 and MySQL from 5.1 on, with what each old release lacks
 said in the [guide](docs/GUIDE.md#supported-servers). Other engines, data compare and more are on the
 [roadmap](docs/ROADMAP.md).

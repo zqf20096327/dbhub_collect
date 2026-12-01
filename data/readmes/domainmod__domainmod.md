@@ -1,6 +1,6 @@
 [![DomainMOD](https://domainmod.org/images/logo.png)](https://domainmod.org)
 
-[![ACR B1b](https://img.shields.io/badge/ACR-B1b-2140B5)](ACR.md)
+[![ACR B2b](https://img.shields.io/badge/ACR-B2b-2140B5)](ACR.md)
 
 Project Home: <https://domainmod.org>  
 Project Demo: <https://demo.domainmod.org>  
@@ -11,6 +11,8 @@ Source Code: <https://domainmod.org/source/>
 About
 -----
 DomainMOD is a free, open source, self-hosted application for managing your domains, hosting, SSL certificates, and other internet assets in one place. DomainMOD also includes a Data Warehouse framework that allows you to import your web server data so that you can view, export, and report on your live data. Currently the Data Warehouse only supports web servers running WHM/cPanel.
+
+As of v5.0.0, people can also sign in through your organization's identity provider with single sign-on (OpenID Connect), such as Okta, Microsoft Entra ID, Google Workspace, Keycloak, or Authentik, alongside DomainMOD's own passwords and MFA. See the User Guide: <https://domainmod.org/docs/userguide/single-sign-on/>
 
 Live Demo
 ---------
@@ -63,7 +65,7 @@ If you used Git to retrieve the source code in the previous step, just change to
 
 1. Create a MySQL database that will be used to store DomainMOD's data.
 
-2. In the '_includes' folder, copy config.SAMPLE.inc.php to config.inc.php and then update config.inc.php to reflect your web server's settings (including the recommended `$secret_key` for MFA).
+2. In the '_includes' folder, copy config.SAMPLE.inc.php to config.inc.php and then update config.inc.php to reflect your web server's settings (including the recommended `$secret_key`, which encrypts MFA secrets and saved credentials).
 
 3. Make sure the web server can write to the 'temp' folder and the files in it, or restores are turned off. If your cron job runs as a different user, give both users write access to the folder.
 
@@ -97,7 +99,7 @@ Although we've done our best to secure DomainMOD, unfortunately there are many f
 
 3. Do not use easy-to-guess passwords. **Ever**.
 
-4. Turn on MFA (multi-factor authentication) in **Settings** -> **Security**, and set `$secret_key` in config.inc.php (or `DOMAINMOD_SECRET_KEY` for Docker), ideally when you install, so DomainMOD encrypts each user's MFA secret. See config.SAMPLE.inc.php for details.
+4. Turn on MFA (multi-factor authentication) in **Settings** -> **Security**, and set `$secret_key` in config.inc.php (or `DOMAINMOD_SECRET_KEY` for Docker), ideally when you install, so DomainMOD encrypts each user's MFA secret and every saved credential. See config.SAMPLE.inc.php for details. If people sign in with single sign-on, require MFA at your identity provider too, since those sign-ins skip DomainMOD's own MFA.
 
 5. Although DomainMOD has its own authentication system, we recommend that you also use HTTP authentication on your installation directory to add an extra layer of security.
 
@@ -144,7 +146,7 @@ As of v4.27.0, the web server needs to be able to write to the 'temp' folder and
 
 As of v4.27.0, domains no longer have a Web Hosting Provider field. The upgrade turns each domain's old Web Hosting Provider into a hosting service named after the provider, in a new hosting account with the username "Imported" (one account and service for each provider and owner, shared by their domains), and links the domains to it. Domains set to a placeholder such as [no hosting] aren't linked. Check the imported services under Hosting after upgrading.
 
-As of v4.27.0, if your users turn on MFA, we recommend adding `$secret_key` to config.inc.php with a long random value, so DomainMOD encrypts each user's MFA secret (Docker installs use the `DOMAINMOD_SECRET_KEY` variable). Secrets saved before the key was set are encrypted the next time each user signs in with a code from their authenticator app. Keep the key safe, since it isn't in DomainMOD's backups, and use the same value when you move or restore your installation. If it's lost or changed, users with MFA on need a recovery code or an administrator's reset to sign in.
+We recommend adding `$secret_key` to config.inc.php with a long random value, so DomainMOD encrypts each user's MFA secret (as of v4.27.0) and every saved credential (as of v5.0.0). Docker installs use the `DOMAINMOD_SECRET_KEY` variable. If the key is set when you upgrade to v5.0.0, the upgrade encrypts the credentials already saved. Otherwise, they're encrypted once a key is set, by the daily System Cleanup task or right away with **Administration** -> **Cleanup** -> **Encrypt Saved Credentials**. MFA secrets saved before the key was set are encrypted by the System Cleanup task or Encrypt Saved Credentials too (not by the upgrade), or the next time each user signs in with a code from their authenticator app. Keep the key safe, since it isn't in DomainMOD's backups, and use the same value when you move or restore your installation. If it's lost, the saved credentials it encrypted have to be entered again, and users whose MFA secrets it encrypted need a recovery code or an administrator's reset to sign in. To change it, see Changing the Key in the User Guide: <https://domainmod.org/docs/userguide/security/#changing-the-key>
 
 Data Warehouse
 --------------

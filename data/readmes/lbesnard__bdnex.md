@@ -33,6 +33,14 @@ BDneX is a French comics tagger and library manager. **Documentation: <https://b
 
 ![The review screen](docs/_static/screens/review-screen.png)
 
+The same on a phone or a tablet (`bdnex serve`, from the demo library): the library as icons, the folders as a drawer, a file with the album beside it.
+
+<p>
+  <img src="docs/_static/screens/web-phone-library.png" alt="The library on a phone, as small icons" width="230">
+  <img src="docs/_static/screens/web-phone-folders.png" alt="The folders and filters drawer on a phone" width="230">
+  <img src="docs/_static/screens/web-phone-file.png" alt="A file next to its album, on a phone" width="230">
+</p>
+
 Three ways to use it, **CLI**, **TUI** (`bdnex`) and **web** (`bdnex serve`): [what each one can do](https://bdnex.readthedocs.io/en/latest/guides/features.html).
 
 ## Quick install
@@ -43,7 +51,7 @@ Python 3.11 to 3.13. Recommended, with [uv](https://docs.astral.sh/uv/) (every o
 curl -fsSL https://raw.githubusercontent.com/lbesnard/bdnex/main/install.sh | sh
 ```
 
-`.cbr` files also need `unrar`, `unar` or `bsdtar` on your system. The other ways (a given release, the `main` branch, a clone) and the
+`.cbr` files also need `unar` or `unrar` on your system (`bsdtar` reads only some). The other ways (a given release, the `main` branch, a clone) and the
 programs bdnex can use are in [Install](https://bdnex.readthedocs.io/en/latest/guides/install.html).
 
 ### Or with Docker
@@ -72,8 +80,8 @@ bdnex move --copy                # copy into the library tree defined in the con
 ```
 
 Album pages (authors, summary, ISBN...) come from Bédéthèque, which blocks scripted requests: bdnex works offline from the album list
-and does not get around that protection. To complete the albums you save the pages from your browser or give bdnex a fetcher: see
-[Album pages](https://bdnex.readthedocs.io/en/latest/guides/getting-started.html#album-pages).
+and does not get around that protection. To complete the albums you need a [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) instance (its address goes in `fetch.endpoint`), or save the pages from your browser: see
+[Album pages](https://bdnex.readthedocs.io/en/latest/guides/workflow.html#album-pages-where-the-details-come-from).
 
 ## Documentation
 

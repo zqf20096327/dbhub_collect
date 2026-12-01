@@ -85,6 +85,7 @@ Roadmap Hub currently includes a mix of full learning tracks and practical refer
 | [HTTP](https://samikhan43.github.io/roadmap-hub/http-roadmap/) | 7 | 32 | **Production Live** |
 | [Protocols](https://samikhan43.github.io/roadmap-hub/protocols/) | 7 | 35 | **Production Live** |
 | [Data Structures & Algorithms](https://samikhan43.github.io/roadmap-hub/dsa/) | 6 | 139 | **Production Live** |
+| [Redis](https://samikhan43.github.io/roadmap-hub/redis-roadmap/) | 8 | 24 | **Production Live** |
 | [Git & GitHub](https://samikhan43.github.io/roadmap-hub/git-github/) | — | — | **Reference Guide** |
 
 > The **SQL** and **PostgreSQL** tracks cover database fundamentals, query design, indexing, transactions, and production operations. **FastAPI** and **Authentication & Authorization** focus on API and security architecture, while **HTTP**, **Protocols**, and **Git & GitHub** provide deeper operational and systems-level foundations.

@@ -6,7 +6,7 @@
   <a href="https://github.com/nghqqa/tizhou/releases/latest"><img src="https://img.shields.io/github/v/release/nghqqa/tizhou?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="最新版本"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-2f855a.svg" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%2F11-0078D4" alt="Windows 10/11">
-  <img src="https://img.shields.io/badge/%E6%B5%8B%E8%AF%95-613%20%E9%A1%B9%E5%8D%95%E5%85%83%20%2B%2027%20E2E-brightgreen" alt="613 项单元测试与 27 项 E2E">
+  <img src="https://img.shields.io/badge/%E6%B5%8B%E8%AF%95-861%20%E9%A1%B9%E5%8D%95%E5%85%83%20%2B%2028%20E2E-brightgreen" alt="861 项单元测试与 28 项 E2E">
 </p>
 
 **题舟** 是一个**本地优先**的开源考公学习工作台：学习数据存在你自己的电脑上，无广告、无推送、无遥测；题库由你自己导入，扫描版题本 PDF 也能一键转成结构化题库；内置可选**备考规划 Agent**与透明的**本机长期学习记忆**（五协议 Tool Calling + 人工审批门禁），不装模型也能完整离线刷题。
@@ -54,7 +54,7 @@
 - **申论作答**：给定材料 + 题干 + 草稿自动保存 + AI 评估，支持按关键词检索申论题
 - **学习分析**：今日工作台、学习报告、能力诊断、学习计划
 - **数据安全**：每日自动备份、跨机迁移包、旧版本数据目录自动迁移
-- **自动更新**：应用内检查更新，增量下载后一键安装
+- **自动更新**：启动时默认在后台静默检查新版本并温和提醒（支持跳过特定版本或在设置中关闭），也可随时点击「检查更新」增量下载后一键安装
 
 ## 下载安装
 
@@ -102,7 +102,7 @@
 - ❌ 不上传学习数据，不上传你导入的 PDF / Word 资料
 - ❌ 不收集使用统计或诊断数据，无遥测
 - ✅ API Key 使用 Windows DPAPI 加密存储，明文不落盘
-- ✅ 仅在主动使用 AI 功能时调用你配置的模型服务；检查更新只访问 GitHub Releases 版本信息
+- ✅ 仅在主动使用 AI 功能时调用你配置的模型服务；自动或手动检查更新只访问 CNB / GitHub Releases 版本信息，且可在「应用设置」关闭自动检查
 
 ## 开发者
 
@@ -128,7 +128,7 @@ src/
 ├── shared/            类型契约、Prompt 协议、OCR 解析器
 └── preload/           IPC 桥
 tools/                 OCR worker（Python）、直导脚本、打包烟雾测试
-tests/                 Vitest 单元测试（613 项，含真实 OCR 与 Agent 运行时集成测试）
+tests/                 Vitest 单元测试（861 项，含真实 OCR 与 Agent 运行时集成测试）
 docs/                  用户手册、导入指南、UAT 清单、架构文档
 ```
 
@@ -137,8 +137,8 @@ docs/                  用户手册、导入指南、UAT 清单、架构文档
 ```bash
 npm install
 npm run dev            # 开发模式
-npm test               # 运行 613 项单元测试
-npm run test:e2e       # 运行 27 项 E2E（真实 Electron 实例）
+npm test               # 运行 861 项单元测试
+npm run test:e2e       # 运行 28 项 E2E（真实 Electron 实例）
 npm run typecheck      # 类型检查
 npm run format:check   # 代码格式检查
 npm run package        # 打包 Windows 安装包

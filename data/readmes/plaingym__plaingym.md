@@ -74,7 +74,8 @@ see who is ready, and promote several members together.
 ### Schedule and booking
 
 Weekly class templates with capacity limits, a waitlist that moves people up on its
-own, a cancellation cutoff, and attendance taken by coaches.
+own, a cancellation cutoff, and attendance taken by coaches. Coaches can ask for cover
+and take each other's classes.
 
 <p align="center">
 <a href="apps/server/src/demo/screenshots/schedule-light-2x-3f9ebcebff1964b7.webp">
@@ -103,7 +104,7 @@ through Checkout. Failed payments can be retried through a payment link.
 ### Leads and reports
 
 A leads board with sources and conversion, member activity, revenue by plan,
-attendance by program, and member emails.
+attendance by program, classes taught by each coach, and member emails.
 
 <p align="center">
 <a href="apps/server/src/demo/screenshots/reports-light-2x-0dad518960293c14.webp">

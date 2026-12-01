@@ -11,9 +11,9 @@
   </p>
   <p>
     <a href="#summary-table"><img src="https://img.shields.io/badge/Target_DBMSs-MySQL%20%7C%20MariaDB%20%7C%20TiDB%20%7C%20CockroachDB%20%7C%20OceanBase-346ca9" alt="Target DBMSs" /></a>
-    <a href="#detected-performance-issues-56-bug-catalog"><img src="https://img.shields.io/badge/Issues_Reported-56-123b72" alt="56 Issues Reported" /></a>
-    <a href="#detected-performance-issues-56-bug-catalog"><img src="https://img.shields.io/badge/Confirmed_%2F_Fixed-52_(92.9%25)-2ea44f" alt="52 Confirmed or Fixed" /></a>
-    <a href="#detected-performance-issues-56-bug-catalog"><img src="https://img.shields.io/badge/Max_Slowdown-43%2C083%C3%97-d9534f" alt="Max Slowdown 43,083x" /></a>
+    <a href="#detected-performance-issues-58-bug-catalog"><img src="https://img.shields.io/badge/Issues_Reported-58-123b72" alt="58 Issues Reported" /></a>
+    <a href="#detected-performance-issues-58-bug-catalog"><img src="https://img.shields.io/badge/Confirmed_%2F_Fixed-53_(91.4%25)-2ea44f" alt="53 Confirmed or Fixed" /></a>
+    <a href="#detected-performance-issues-58-bug-catalog"><img src="https://img.shields.io/badge/Max_Slowdown-43%2C083%C3%97-d9534f" alt="Max Slowdown 43,083x" /></a>
   </p>
   <p>
     <a href="#overview">Overview</a> •
@@ -21,7 +21,7 @@
     <a href="#prerequisites--setup">Setup</a> •
     <a href="#running-puffer">Running PUFFER</a> •
     <a href="#experimental-data-directory-experiments_data">Experiments Data</a> •
-    <a href="#detected-performance-issues-56-bug-catalog">Bug Catalog</a>
+    <a href="#detected-performance-issues-58-bug-catalog">Bug Catalog</a>
   </p>
 </div>
 
@@ -34,8 +34,8 @@
 | Highlight | Result |
 | :--- | :--- |
 | **Target Systems** | MySQL 9.7.1, MariaDB 12.3.2, TiDB v8.5.0, CockroachDB v26.2.2, OceanBase v4.5.0.0 |
-| **Real-World Issues** | **56** reported · **52** confirmed/fixed (**92.9%** confirmation rate, incl. 1 fixed; 4 OceanBase awaiting triage) |
-| **Impact & Compactness** | Median **69.9×** slowdown (peak **43,083×**) · Median size **17,500 rows** (**44.6%** ≤ 10,000 rows) |
+| **Real-World Issues** | **58** reported · **53** confirmed/fixed (**91.4%** confirmation rate: 51 confirmed, 2 fixed; 5 OceanBase pending, incl. 1 with community fix PR) |
+| **Impact & Compactness** | Median **66.9×** slowdown (peak **43,083×**) · Median size **17,500 rows** (**43.1%** ≤ 10,000 rows) |
 | **Instant Stage II Dry-Run** | Bundled witness cases in [`examples/stage2_quickstart/`](examples/stage2_quickstart/) run L1/L2/L3 out of the box |
 | **Artifact & Case Studies** | [`ARTIFACT_EVALUATION.md`](ARTIFACT_EVALUATION.md), [`examples/paper_case_studies/`](examples/paper_case_studies/), & [`docker/`](docker/) quickstart |
 
@@ -69,7 +69,7 @@ PUFFER/
 ├── CITATION.cff                             # Citation metadata for GitHub's "Cite this repository"
 ├── docker/                                  # Single-command Docker Compose quickstart (Stage I + Stage II)
 ├── pom.xml                                  # Maven build configuration (Java 11 core)
-├── README.md                                # Project documentation, setup guide, and 56-bug catalog
+├── README.md                                # Project documentation, setup guide, and 58-bug catalog
 ├── LICENSE.md                               # MIT License
 ├── configs/                                 # Campaign .properties profiles, ablation YAML configs, & connection TOML
 │   └── puffer-case-investigator-v1.toml     # Stage II / investigator DBMS connection profiles
@@ -102,7 +102,7 @@ PUFFER/
 │   ├── paper_case_studies/                  # 4 self-contained real-world SQL + EXPLAIN case studies (incl. 43,083x & Fixed)
 │   └── stage2_quickstart/                   # Self-contained Stage I witness cases for instant Stage II L1/L2/L3 dry-run
 └── experiments_data/                        # Experimental artifacts, datasets, and bug reproductions
-    ├── bug_reports/                         # [RQ1] Machine-readable summary CSVs & 56 official issue tracker links
+    ├── bug_reports/                         # [RQ1] Machine-readable summary CSVs & 58 official issue tracker links
     ├── baseline_comparison/                 # [RQ2] 8-hour end-to-end comparison data against 5 SOTA baselines
     └── ablation_study/                      # [RQ3 & RQ4] Data-aware generation & two-stage oracle ablation data
 ```
@@ -283,7 +283,7 @@ python3 scripts/pdg_validation/03_scale_validate.py \
 All paper artifacts and experimental datasets corresponding to Section 6 (RQ1–RQ4) are organized under [`experiments_data/`](experiments_data/):
 
 1. **[`experiments_data/bug_reports/`](experiments_data/bug_reports/) (RQ1: Real-World Issue Detection)**:
-   Contains machine-readable summary CSV tables (`issue_data_volumes.csv`, `issue_component_counts.csv`) and direct links to all **56 public official issue tracker reports** (52 confirmed or fixed, 92.9%) across MySQL, MariaDB, TiDB, CockroachDB, and OceanBase, where self-contained reproduction SQL, paired plans, and developer confirmations are hosted (corresponding to Tables 2–4 and Figure 6 in the paper).
+   Contains machine-readable summary CSV tables (`issue_data_volumes.csv`, `issue_component_counts.csv`) and direct links to all **58 public official issue tracker reports** (53 confirmed or fixed, 91.4%) across MySQL, MariaDB, TiDB, CockroachDB, and OceanBase, where self-contained reproduction SQL, paired plans, and developer confirmations are hosted (corresponding to Tables 2–4 and Figure 6 in the paper).
 2. **[`experiments_data/baseline_comparison/`](experiments_data/baseline_comparison/) (RQ2: Comparison with Existing Techniques)**:
    Contains 8-hour end-to-end evaluation datasets, cross-tool root-cause overlap audits (71 distinct issue patterns), discovery timelines, slowdown distributions, and optimizer/execution code-coverage traces comparing PUFFER against five state-of-the-art baselines: AMOEBA, CERT, PUPPY, HULK, and SCor across MySQL, MariaDB, TiDB, and CockroachDB (corresponding to Table 5 and Figure 7 in the paper).
 3. **[`experiments_data/ablation_study/`](experiments_data/ablation_study/) (RQ3 & RQ4: Data-Aware Generation & Two-Stage Oracle Ablations)**:
@@ -291,22 +291,22 @@ All paper artifacts and experimental datasets corresponding to Section 6 (RQ1–
 
 ---
 
-## Detected Performance Issues (56-Bug Catalog)
+## Detected Performance Issues (58-Bug Catalog)
 
-PUFFER uncovered **56 optimizer-induced performance issues** across five production DBMSs, of which **52 have been confirmed or fixed (92.9%)** (**51 confirmed, 1 fixed**) by official developers.
+PUFFER uncovered **58 optimizer-induced performance issues** across five production DBMSs, of which **53 have been confirmed or fixed (91.4%)** (**51 confirmed, 2 fixed**; plus 5 pending in OceanBase, 1 with an open community fix PR) by official developers.
 
 ### Summary Table
 
-| DBMS | Tested Version | Reported | Confirmed / Fixed | Confirmed | Fixed | Submitted | LO | CE | CM | PO | Median Size (Rows) | Median Slowdown |
+| DBMS | Tested Version | Reported | Confirmed / Fixed | Confirmed | Fixed | Pending | LO | CE | CM | PO | Median Size (Rows) | Median Slowdown |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **MySQL** | 9.7.1 | 15 | 15 | 15 | 0 | 0 | 3 | 3 | 2 | 7 | 3,164 | **82.2×** |
 | **MariaDB** | 12.3.2 | 10 | 10 | 10 | 0 | 0 | 3 | 1 | 5 | 1 | 21,450 | **36.1×** |
-| **TiDB** | v8.5.0 | 18 | 18 | 17 | 1 | 0 | 8 | 1 | 5 | 4 | 14,570 | **90.7×** |
+| **TiDB** | v8.5.0 | 18 | 18 | 16 | 2 | 0 | 8 | 1 | 5 | 4 | 14,570 | **90.7×** |
 | **CockroachDB** | v26.2.2 | 7 | 7 | 7 | 0 | 0 | 5 | 1 | 0 | 1 | 18,000 | **67.8×** |
-| **OceanBase** | v4.5.0.0 | 6 | 2 | 2 | 0 | 4 | 5 | 1 | 0 | 0 | 20,000 | **82.9×** |
-| **Total / Overall** | — | **56** | **52 (92.9%)** | **51** | **1** | **4** | **24** | **7** | **12** | **13** | **17,500** | **69.9×** |
+| **OceanBase** | v4.5.0.0 | 8 | 3 | 3 | 0 | 5 | 5 | 1 | 1 | 1 | 20,000 | **63.4×** |
+| **Total / Overall** | — | **58** | **53 (91.4%)** | **51** | **2** | **5** | **24** | **7** | **13** | **14** | **17,500** | **66.9×** |
 
-*(Optimizer Components: **LO** = Logical Optimization, **CE** = Cardinality Estimation, **CM** = Cost Modeling, **PO** = Physical Optimization. Median slowdowns are computed over the 54 issues with measured paired execution times, excluding the two pure cardinality/statistics defects MySQL `#120902` and TiDB `#69931`.)*
+*(Optimizer Components: **LO** = Logical Optimization, **CE** = Cardinality Estimation, **CM** = Cost Modeling, **PO** = Physical Optimization. Median slowdowns are computed over the 56 issues with measured paired execution times, excluding the two pure cardinality/statistics defects MySQL `#120902` and TiDB `#69931`.)*
 
 ---
 
@@ -349,7 +349,7 @@ PUFFER uncovered **56 optimizer-induced performance issues** across five product
 
 ---
 
-### 3. TiDB (18 Reported, 17 Confirmed, 1 Fixed)
+### 3. TiDB (18 Reported, 16 Confirmed, 2 Fixed)
 
 | # | Issue ID & Link | Title | Variant | Instance Size (Rows) | Slowdown | Status |
 | :-: | :--- | :--- | :---: | :---: | :---: | :---: |
@@ -368,7 +368,7 @@ PUFFER uncovered **56 optimizer-induced performance issues** across five product
 | 13 | [TiDB #69989](https://github.com/pingcap/tidb/issues/69989) | planner: A MergeJoin estimated 13.7x more expensive runs 20.8x faster for LEFT JOIN with LIMIT 1 | Hint | 8,998 | **20.8×** | Confirmed |
 | 14 | [TiDB #71319](https://github.com/pingcap/tidb/issues/71319) | 3-table pre-join sort regression (`3.14 s` vs `437.0 ms`) | Rewrite | 5,341 | **7.2×** | Confirmed |
 | 15 | [TiDB #73610](https://github.com/pingcap/tidb/issues/73610) | planner: optimizer drops lower-cost ordered join plan under ORDER BY LIMIT | Hint | 6,300 | **95.4×** | Confirmed |
-| 16 | [TiDB #73755](https://github.com/pingcap/tidb/issues/73755) | planner: greedy join reorder expands 25.7M rows before a selective join; DP is 225x faster on three small tables | Hint | 26,893 | **314.7×** | Confirmed |
+| 16 | [TiDB #73755](https://github.com/pingcap/tidb/issues/73755) | planner: greedy join reorder expands 25.7M rows before a selective join; DP is 225x faster on three small tables | Hint | 26,893 | **314.7×** | **Fixed** |
 | 17 | [TiDB #73756](https://github.com/pingcap/tidb/issues/73756) | planner: TopN(1) has zero comparison CPU cost, favoring a 2.6M-row HashJoin over a faster MIN early-stop plan | Hint | 11,140 | **28.1×** | Confirmed |
 | 18 | [TiDB #73785](https://github.com/pingcap/tidb/issues/73785) | planner: impossible NULLIF(0, expr) filter is not folded to TableDual, executing a 12.5M-pair join | Rewrite | 20,000 | **1,294.1×** | Confirmed |
 
@@ -388,16 +388,18 @@ PUFFER uncovered **56 optimizer-induced performance issues** across five product
 
 ---
 
-### 5. OceanBase (6 Reported, 2 Confirmed, 4 Submitted)
+### 5. OceanBase (8 Reported, 3 Confirmed, 5 Pending)
 
 | # | Issue ID & Link | Title | Variant | Instance Size (Rows) | Slowdown | Status |
 | :-: | :--- | :--- | :---: | :---: | :---: | :---: |
 | 1 | [OceanBase #2423](https://github.com/oceanbase/oceanbase/issues/2423) | [Performance Bug] DISTINCT prevents LIMIT pushdown to an unreferenced Cartesian input, causing a 381x slowdown | Rewrite | 1,000,100 | **381.2×** | Confirmed |
 | 2 | [OceanBase #2424](https://github.com/oceanbase/oceanbase/issues/2424) | [Bug] Performance Bug: DISTINCT join misses correlated EXISTS early-out, causing a 202x slowdown | Rewrite | 22,000 | **202.2×** | Confirmed |
-| 3 | [OceanBase #2425](https://github.com/oceanbase/oceanbase/issues/2425) | [Bug] Performance Bug: DISTINCT inner join expands duplicate matches before deduplication, causing a 72x slowdown | Rewrite | 15,567 | **72.0×** | Submitted |
-| 4 | [OceanBase #2436](https://github.com/oceanbase/oceanbase/issues/2436) | [Performance Bug] Join cardinality overestimation makes a ~3.3x faster hybrid plan appear ~22x slower | Hint | 350,015 | **3.3×** | Submitted |
-| 5 | [OceanBase #2437](https://github.com/oceanbase/oceanbase/issues/2437) | [Performance Bug] Paired `>=` and `<=` join predicates are not recognized as equality, causing a 54.8x slowdown | Rewrite | 18,000 | **54.8×** | Submitted |
-| 6 | [OceanBase #2438](https://github.com/oceanbase/oceanbase/issues/2438) | [Performance Bug] `BETWEEN x AND x` join predicates are not recognized as equality, causing a 93.8x slowdown | Rewrite | 18,000 | **93.8×** | Submitted |
+| 3 | [OceanBase #2425](https://github.com/oceanbase/oceanbase/issues/2425) | [Bug] Performance Bug: DISTINCT inner join expands duplicate matches before deduplication, causing a 72x slowdown | Rewrite | 15,567 | **72.0×** | Pending |
+| 4 | [OceanBase #2436](https://github.com/oceanbase/oceanbase/issues/2436) | [Performance Bug] Join cardinality overestimation makes a ~3.3x faster hybrid plan appear ~22x slower | Hint | 350,015 | **3.3×** | Pending |
+| 5 | [OceanBase #2437](https://github.com/oceanbase/oceanbase/issues/2437) | [Performance Bug] Paired `>=` and `<=` join predicates are not recognized as equality, causing a 54.8x slowdown | Rewrite | 18,000 | **54.8×** | Pending |
+| 6 | [OceanBase #2438](https://github.com/oceanbase/oceanbase/issues/2438) | [Performance Bug] `BETWEEN x AND x` join predicates are not recognized as equality, causing a 93.8x slowdown | Rewrite | 18,000 | **93.8×** | Pending |
+| 7 | [OceanBase #2501](https://github.com/oceanbase/oceanbase/issues/2501) | [Performance Bug]: Prefix-sort LIMIT costing uses average group size and underestimates a skewed leading group, choosing a ~17x slower NLJ | Hint | 12,500 | **16.7×** | Pending ([Community Fix PR #2503](https://github.com/oceanbase/oceanbase/pull/2503)) |
+| 8 | [OceanBase #2502](https://github.com/oceanbase/oceanbase/issues/2502) | [Performance Bug]: Normal NLJ candidates are skipped once a hash-join path exists, missing a much cheaper ordered DISTINCT/LIMIT plan | Hint | 60,000 | **6.7×** | Confirmed |
 
 ---
 

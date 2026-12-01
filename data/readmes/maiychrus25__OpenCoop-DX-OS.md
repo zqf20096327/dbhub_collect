@@ -1,10 +1,12 @@
 <div align="center">
 
-  <h1>🍃 OpenTea DX-OS</h1>
+  <img src="./apps/web/public/icon-192x192.png" alt="OpenCoop DX-OS Logo" width="88" height="88">
 
-  <p><strong>Hệ điều hành số mã nguồn mở cho hợp tác xã chè</strong></p>
+  <h1>OpenCoop DX-OS</h1>
 
-  <p><em>Ghi nhật ký đồng ruộng · cân búp và thanh toán · truy xuất lô bằng QR · một bảng điều hành cho cả HTX</em></p>
+  <p><strong>Hệ điều hành chuyển đổi số mã nguồn mở đa hợp tác xã</strong></p>
+
+  <p><em>Lõi OS dùng chung đa ngành (Chè, Tôm, Vải, Lúa...) · Xưởng AI Agentic · Plugin qua <code>app.yaml</code> · Truy xuất QR ký số</em></p>
 
   <p>🌐 <a href="https://app.ahvlabs.com"><strong>Dùng thử bản demo</strong></a> · <a href="https://opentea.ahvlabs.com/"><strong>Trang giới thiệu</strong></a> · <a href="https://opentea.ahvlabs.com/en/">English</a> · <a href="https://opentea.ahvlabs.com/docs/">Tài liệu trực tuyến</a></p>
 
@@ -35,7 +37,7 @@
 
 ## 🌱 Vì sao mã nguồn mở
 
-OpenTea DX-OS là hệ điều hành số cho hợp tác xã chè tại Việt Nam. Nó nối **ban quản trị HTX**, **kế toán**, **cán bộ kỹ thuật** và **nông hộ** trên cùng một bộ dữ liệu: thửa chè, nhật ký canh tác, phiếu cân, kỳ thanh toán, lô hàng và mã QR truy xuất.
+OpenCoop DX-OS là hệ điều hành chuyển đổi số mã nguồn mở cho các hợp tác xã đa ngành tại Việt Nam (Chè, Tôm, Vải, Lúa, Làng nghề...), phát triển trên định hướng kiến trúc v2.0 ([ADR 0006](./docs/adr/0006-opencoop-multi-coop-agentic-dxos.md)), với **OpenTea** là Domain Plugin tham chiếu đầu tiên cho chuỗi giá trị chè. Hệ thống nối **ban quản trị HTX**, **kế toán**, **cán bộ kỹ thuật** và **xã viên** trên một Lõi dùng chung cô lập theo từng HTX (`htx_code`), kết hợp Xưởng AI Agentic hỗ trợ nhập liệu và kiểm toán minh bạch.
 
 Mã nguồn được phát hành theo **MIT**. Các thành phần làm nên lõi của hệ thống đều có giấy phép OSI, nên một HTX hay một đơn vị khác có thể tự chạy, kiểm tra và sửa đổi toàn bộ phần lõi. Phần không phải OSI chỉ là các tích hợp tuỳ chọn, và hệ thống chạy đầy đủ khi không có chúng.
 
@@ -140,7 +142,7 @@ Nguyên tắc:
 | Lõi | Keycloak 24 · APISIX 3.19 · Hasura 2.51 · SeaweedFS 4.50 | Apache-2.0 (OSI) |
 | Lõi | Ollama · mô hình qwen2.5:0.5b | MIT · Apache-2.0 (OSI) |
 | Lõi | Piper · whisper.cpp | MIT · MIT (OSI) |
-| Lõi | `dxos-agent`, `dxos-telegram`, `dxos-zalo` | MIT (dự án) |
+| Lõi | `dxos-agent`, `dxos-telegram`, `dxos-zalo`, `dxos-outbox` | MIT (dự án) |
 | Ứng dụng | Next.js 14 · React 18 · Prisma 5 · Zod · Leaflet | MIT · MIT · Apache-2.0 · MIT · BSD-2-Clause |
 | AI | FastAPI · TensorFlow · Keras | MIT · Apache-2.0 · Apache-2.0 |
 | Tuỳ chọn, không OSI | **n8n** (workflow) | Sustainable Use License |
@@ -154,14 +156,14 @@ Danh sách đầy đủ, kèm phiên bản và giấy phép từng gói, nằm t
 
 1. **Lấy mã nguồn và tạo file cấu hình:**
    ```bash
-   git clone https://github.com/maiychrus25/OpenTea-DX-OS.git
-   cd OpenTea-DX-OS
+   git clone https://github.com/maiychrus25/OpenCoop-DX-OS.git
+   cd OpenCoop-DX-OS
    cp .env.example .env.local
    cp docker/.env.local.example docker/.env.local
    ```
    Thay mọi mật khẩu và secret mặc định trong `docker/.env.local` trước khi dùng cho dữ liệu thật.
 
-   Tải ba tệp model (nhận diện bệnh lá, mô hình chè, giọng đọc tiếng Việt). Chúng không nằm trong Git mà ở bản [`models-2026.11`](https://github.com/maiychrus25/OpenTea-DX-OS/releases/tag/models-2026.11); script kiểm SHA-256 của từng tệp theo `models.sha256`:
+   Tải ba tệp model (nhận diện bệnh lá, mô hình chè, giọng đọc tiếng Việt). Chúng không nằm trong Git mà ở bản [`models-2026.11`](https://github.com/maiychrus25/OpenCoop-DX-OS/releases/tag/models-2026.11); script kiểm SHA-256 của từng tệp theo `models.sha256`:
    ```bash
    bash download-model.sh          # Windows: .\download-model.ps1
    ```
@@ -179,7 +181,7 @@ Danh sách đầy đủ, kèm phiên bản và giấy phép từng gói, nằm t
    cd ../.. && make demo-seed           # dữ liệu cho buổi trình diễn: giá hôm nay, phiếu cân, mẻ, lô A3, kỳ quyết toán, cảnh báo đối soát
    ./dxos demo accounts                 # đưa năm tài khoản demo về trạng thái dùng được, không yêu cầu hành động lần đầu
    ```
-   `make demo-seed` và `./dxos demo accounts` được thêm trong v1.24.0. Năm tài khoản là `platform_admin`, `manager_tc`, `accountant_tc`, `officer_tc` và `farmer_tc`. Lệnh không đổi mật khẩu trừ khi có `--password`, và `--reset-otp` xoá mã OTP đã đăng ký. Trước mỗi buổi trình diễn trên sân khấu, chạy lại `./dxos demo accounts`. Các bước bấm theo từng vai trò nằm trong [docs/dev-setup.md](./docs/dev-setup.md).
+   `make demo-seed` và `./dxos demo accounts` được thêm trong v1.24.0. Năm tài khoản của TC là `platform_admin`, `manager_tc`, `accountant_tc`, `officer_tc` và `farmer_tc`; từ v1.29.0 có thêm ba tài khoản `manager_st`, `officer_st`, `farmer_st` của HTX tôm mẫu ST, do `make demo-seed-shrimp` tạo (xem docs/dev-setup.md), và ba tài khoản `manager_bt`, `officer_bt`, `farmer_bt` của HTX thanh long mẫu BT, do `make demo-seed-dragon-fruit` tạo (xem miniapps/dragon-fruit/README.md). Lệnh không đổi mật khẩu trừ khi có `--password`, và `--reset-otp` xoá mã OTP đã đăng ký. Trước mỗi buổi trình diễn trên sân khấu, chạy lại `./dxos demo accounts`. Các bước bấm theo từng vai trò nằm trong [docs/dev-setup.md](./docs/dev-setup.md).
 
 4. **Mở dịch vụ:**
 
@@ -199,7 +201,7 @@ Phần lõi tối thiểu để đăng nhập, dùng bảng điều hành và Kh
 
 ```bash
 make platform-up     # lần đầu
-make up-core         # postgres, keycloak, hasura, apisix, web
+make up-core         # postgres, keycloak, hasura, apisix, web, dxos-outbox
 make stop-extras     # dừng (không xoá) các nhóm tuỳ chọn; dữ liệu còn nguyên
 ```
 
@@ -242,11 +244,15 @@ Mini-app là app cài thêm qua `app.yaml` và `./dxos`, không sửa lõi. Bả
 
 | App | Phiên bản | Việc làm |
 | --- | --- | --- |
-| `tea-shop` (Cửa hàng chè) | 0.4.0 | Bán lẻ; lấy hàng từ tồn kho lô qua Core Action API |
-| `tea-tour` (Đặt tour đồi chè) | 0.2.0 | Tour và đặt chỗ trên đồi chè |
+| `tea-shop` (Cửa hàng chè) | 0.4.1 | Bán lẻ; lấy hàng từ tồn kho lô qua Core Action API |
+| `tea-tour` (Đặt tour đồi chè) | 0.2.1 | Tour và đặt chỗ trên đồi chè |
 | `custom-books` (Sổ tự tạo) | 0.3.0 | Sổ ghi chép trưởng HTX tự tạo từ mẫu, không cần lập trình |
 | `hello` (Xin chào) | 0.1.0 | App mẫu tối giản để bắt đầu |
-| `hello-node` (Xin chào, Node.js) | 0.1.0 | App mẫu bằng Node.js cho người không dùng Python |
+| `hello-node` (Xin chào, Node.js) | 0.2.0 | App mẫu bằng Node.js cho người không dùng Python |
+| `shrimp-farm` (Nuôi tôm) | 0.7.0 | Plugin Go đầu tiên và ngành thứ hai: tuyến kênh, lịch thả, trại giống và lô giống có giấy kiểm dịch, nhật ký ao, báo bệnh, bán chung, nhật ký cho ăn (cả bằng một câu nhắn Telegram, người duyệt bấm một chạm), lô thu hoạch có trang truy xuất công khai, worker báo oxy thấp; chỉ bật cho HTX tôm (`ST`) |
+| `dragon-fruit` (HTX Thanh long) | 0.1.0 | Plugin Go ngành thứ ba: vườn và số trụ, nhiều đợt hoa chồng nhau, chong đèn, thị trường xuất khẩu, mã vùng trồng (PUC) và cơ sở đóng gói (PHC) có chứng nhận qua kho tệp của lõi; bật theo HTX (`BT`) |
+| `coop-finance` (Mua chung và cho vay nội bộ) | 0.1.0 | Plugin Go ngang cho mọi HTX: mua chung vật tư có so giá và cho vay nội bộ theo trần vốn |
+| `coop-ledger` (Sổ cái và quyết toán HTX) | 0.1.0 | Plugin Go ngang cho mọi HTX: sổ cái tách giao dịch nội bộ và bên ngoài, quyết toán vụ, phân phối thu nhập cuối năm |
 
 Các app `leaf-purchase`, `farm-supply`, `htx-dashboard` và `hub-mobile` đã đóng băng: vẫn nằm trong repo, không được quảng bá, và kho app ẩn chúng khi `DXOS_LABS` tắt. Nghiệp vụ của ba app đầu đã chuyển vào lõi; `hub-mobile` là trang tải app điện thoại, cũng đang đóng băng.
 
@@ -263,12 +269,12 @@ Các app `leaf-purchase`, `farm-supply`, `htx-dashboard` và `hub-mobile` đã �
 
 Trưởng HTX bật và tắt app cho HTX của mình tại **Kho ứng dụng** (`/manager/app-store`). Thao tác cài và gỡ cần `./dxos worker` đang chạy. Chi tiết và ràng buộc của từng app: [docs/miniapps.md](./docs/miniapps.md).
 
-Các tính năng thử nghiệm (mini-app factory, autopilot, agent chiến lược, MCP, đồng bộ nhân sự) chỉ chạy khi bật `DXOS_LABS=1` (ADR 0005). Mặc định tắt.
+Các tính năng thử nghiệm (mini-app factory, agent chiến lược, MCP, đồng bộ nhân sự) chỉ chạy khi bật `DXOS_LABS=1` (ADR 0005). Mặc định tắt. Chế độ tự vận hành không còn trong nhóm này từ 1.34.0: nó chạy cho mọi HTX khi trưởng HTX bật, và chỉ với việc rủi ro thấp (xem `docs/rules-and-limits.md`).
 
 ## 📦 Bản phát hành (Releases)
 
 - Phiên bản theo [Semantic Versioning](https://semver.org/), ghi trong [CHANGELOG.md](./CHANGELOG.md) theo [Keep a Changelog](https://keepachangelog.com/).
-- Mỗi bản trên [GitHub Releases](https://github.com/maiychrus25/OpenTea-DX-OS/releases) có ghi chú, gói `opentea-dx-os-X.Y.Z.tar.gz` (kèm `SHA256SUMS`) và các image GHCR cùng tag `X.Y.Z`:
+- Mỗi bản trên [GitHub Releases](https://github.com/maiychrus25/OpenCoop-DX-OS/releases) có ghi chú, gói `opentea-dx-os-X.Y.Z.tar.gz` (kèm `SHA256SUMS`) và các image GHCR cùng tag `X.Y.Z`:
 
   | Image | Ghi chú |
   | --- | --- |
@@ -281,6 +287,7 @@ Các tính năng thử nghiệm (mini-app factory, autopilot, agent chiến lư�
   | `…-agent` | `dxos-agent` |
   | `…-telegram` | `dxos-telegram` |
   | `…-zalo` | `dxos-zalo` |
+  | `…-outbox` | `dxos-outbox`, giao sự kiện tới n8n và web |
 
 **Dựng demo từ bản phát hành bằng một lệnh** (từ bản clone mã nguồn, chạy image dựng sẵn; điền secret trong `docker/.env.local` trước):
 
@@ -288,7 +295,7 @@ Các tính năng thử nghiệm (mini-app factory, autopilot, agent chiến lư�
 make demo-up OPENTEA_VERSION=X.Y.Z DEMO_PASSWORD='<mật khẩu demo>'
 ```
 
-Lệnh này tải và kiểm model, kéo image của bản `X.Y.Z`, dựng stack theo đúng thứ tự bên dưới, seed dữ liệu mẫu nếu database còn trống, chuẩn bị năm tài khoản demo và nạp câu chuyện demo của HTX Tân Cương.
+Lệnh này tải và kiểm model, kéo image của bản `X.Y.Z`, dựng stack theo đúng thứ tự bên dưới, seed dữ liệu mẫu nếu database còn trống, chuẩn bị năm tài khoản demo và nạp câu chuyện demo của HTX Tân Cương. Từ v1.29.0 lệnh còn cài `shrimp-farm` cho HTX tôm mẫu ST (`make demo-seed-shrimp`); broker cần một mục `ST:<mật khẩu>` trong `DXOS_MQTT_DEVICES` của `docker/.env.local` (tệp mẫu đã có), nếu thiếu thì bước số đo MQTT bị bỏ qua kèm hướng dẫn (sau khi thêm mục, chạy lại `make demo-up OPENTEA_VERSION=<cùng phiên bản>`; không dùng `make up-sensors` trên bản phát hành vì nó dùng tệp compose phát triển) và `make demo-up` vẫn hoàn tất.
 
 **Triển khai một bản phát hành:**
 
@@ -298,7 +305,7 @@ cp .env.example .env.local && cp docker/.env.local.example docker/.env.local   #
 bash download-model.sh                     # model không nằm trong gói: tải từ bản models-2026.11, kiểm SHA-256
 export OPENTEA_VERSION=X.Y.Z
 COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
-$COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-agent dxos-telegram dxos-zalo
+$COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-outbox dxos-agent dxos-telegram dxos-zalo
 $COMPOSE up -d --wait postgres
 $COMPOSE run --rm platform-init
 $COMPOSE --profile tools run --rm migrate
@@ -313,9 +320,147 @@ $COMPOSE --profile tools run --rm ollama-init   # kéo mô hình, cần mạng r
 **Chạy trên máy chủ công khai sau reverse proxy** (nginx, Caddy giữ HTTPS): thêm `-f docker/docker-compose.public.yml` vào `COMPOSE`. Tệp này ghim mọi cổng của stack vào `127.0.0.1` (cổng Docker đi vòng qua tường lửa của máy) và lấy URL công khai của Keycloak từ `KC_PUBLIC_URL`. Trong `docker/.env.local` đặt thêm `AUTH_URL`, `KC_PUBLIC_ISSUER`, `KC_PUBLIC_URL` và `MINIO_PUBLIC_ENDPOINT` theo tên miền của web, Keycloak và S3; proxy chuyển `X-Forwarded-Proto/Host/For` và chặn `/admin` của Keycloak.
 
 > [!IMPORTANT]
-> Thứ tự khởi động là bắt buộc: postgres, platform-init, migrate, platform-init lần hai, các dịch vụ còn lại. Hasura chỉ nạp metadata lúc khởi động, nên sau khi nâng cấp hãy `restart hasura apisix`. Production chỉ chạy image dựng sẵn (`--no-build`). Để quay lại, đặt `OPENTEA_VERSION` về bản cũ và chạy lại `up -d --no-build`. Migration không tự đảo: sao lưu database trước khi nâng cấp.
+> Thứ tự khởi động là bắt buộc: postgres, platform-init, migrate, platform-init lần hai, các dịch vụ còn lại. Hasura chỉ nạp metadata lúc khởi động, nên sau khi nâng cấp hãy `restart hasura apisix`. Production chỉ chạy image dựng sẵn (`--no-build`). Đặt `OPENTEA_VERSION` về bản cũ và chạy lại `up -d --no-build` chỉ lùi được giữa hai bản không chuyển bảng sang schema khác; để lùi từ v1.30.0 (tám bảng lõi sang `core`) hoặc v1.31.0 (hai mươi tám bảng chè sang `app_tea`) làm theo mục "Lùi về bản trước" bên dưới. Migration không tự đảo: sao lưu database trước khi nâng cấp.
 
 Ghi chú nâng cấp từng bản nằm trong mục "Upgrade notes" của CHANGELOG.
+
+### Nâng cấp một cài đặt đang chạy
+
+Có ba loại cài đặt; chọn khối đúng với cách bạn đã dựng stack. Mọi lệnh chạy từ thư mục ghi ở dòng đầu khối. Ghi chú riêng của từng bản (ví dụ v1.30.0: tám bảng lõi chuyển sang schema `core`; v1.31.0: hai mươi tám bảng chè chuyển sang schema `app_tea`; cả hai: web cũ không được chạy khi migrate; v1.32.0: dịch vụ lõi mới `dxos-outbox` và nhập lại workflow `mattermost-push`; v1.33.0: các trang đọc lõi qua Hasura nên Hasura phải chạy, không có migration; v1.34.0: năm cột và một chỉ mục mới của `platform.agent_proposals` do lượt init của `make platform-up` / `make demo-up` thêm, không có bước thủ công; v1.35.0: bảng `telemetry.alert_state` do cùng lượt init thêm, và app `shrimp-farm` đã cài chỉ lên 0.2.0 khi chạy `./dxos upgrade miniapps/shrimp-farm`; v1.36.0: hai cột nullable của `platform.assistant_requests` do lượt init của `09-telegram.sql` thêm, nên lượt init phải chạy trước khi web mới khởi động, và `shrimp-farm` 0.3.0 cũng chỉ lên khi chạy `./dxos upgrade miniapps/shrimp-farm` (cần `./dxos apps actor enable` nếu chưa bật, không thì mọi hành động và kiểm của app trả 503 `POLICY_CHECK_UNAVAILABLE`); v1.37.0: các bảng và cột của Zalo hai chiều do lượt init của `09-telegram.sql` và `10-zalo.sql` thêm, nên lượt init phải chạy trước khi web mới khởi động, rồi `make gateway-sync` và khởi động lại `apisix` để nạp route công khai `zalo-webhook`; nhận tin từ Zalo vẫn đóng cho tới khi có người đọc tài liệu chính thức của Zalo; v1.38.0: giao diện Trung tâm duyệt v2, không migration và không dịch vụ mới; metadata Hasura đổi (vai `accountant` đọc hộ gia đình) nên `restart hasura apisix`, và các app `shrimp-farm` 0.7.0, `coop-finance`, `coop-ledger` chỉ có khi bạn cài hoặc chạy `./dxos upgrade`; v1.39.0: trang Nông hộ dùng chung cho mọi HTX, không migration và không dịch vụ mới, chỉ cần web mới) nằm ở mục "Upgrade notes" của bản đó trong [CHANGELOG.md](./CHANGELOG.md). Sao lưu cơ sở dữ liệu trước khi nâng cấp: migration không tự đảo.
+
+Nhận biết loại cài đặt (chọn sai khối sẽ tạo lại container từ tệp compose khác, ví dụ khối A trên cài đặt B): `docker inspect -f '{{.Config.Image}}' opentea-web`. Kết quả là `docker-web` (image dựng tại máy từ mã nguồn; phần trước `-web` là tên project compose, mặc định `docker`): loại A. Kết quả là `ghcr.io/maiychrus25/opentea-dx-os-web:X.Y.Z` (image dựng sẵn; phần trước `-web` khác nếu bạn đặt `OPENTEA_IMAGE_PREFIX`): loại B nếu stack được dựng từ bản clone mã nguồn (thư mục có `Makefile`), loại C nếu được dựng từ thư mục gói `opentea-dx-os-X.Y.Z` (không có `Makefile`).
+
+**A. Bản clone mã nguồn, image dựng từ mã nguồn** (`make platform-up`, `make web-up`):
+
+```bash
+# thư mục gốc của bản clone, đã checkout bản mới (ví dụ git checkout v1.39.0)
+make web-stop        # chỉ dừng web; web cũ không được chạy khi migrate
+make platform-up     # init, migrate, init; khởi động lại hasura, apisix và n8n nếu chúng đã chạy từ trước
+make web-up          # dựng image web từ mã nguồn mới, khởi động web và disease-api
+make stop-extras     # chỉ khi bạn giữ các dịch vụ tuỳ chọn ở trạng thái tắt (platform-up đã bật chúng)
+```
+
+**B. Bản clone mã nguồn, image dựng sẵn** (`make demo-up OPENTEA_VERSION=...`, dùng `docker/.env.local` và tệp `docker-compose.release.yml`):
+
+```bash
+# thư mục gốc của bản clone, đã checkout bản mới
+make web-stop
+make demo-up OPENTEA_VERSION=1.39.0   # kéo image, migrate, tạo lại dịch vụ có image mới, khởi động lại hasura, apisix và n8n đã chạy từ trước; chạy lại cả phần seed demo
+make stop-extras                      # chỉ khi bạn giữ các dịch vụ tuỳ chọn ở trạng thái tắt
+```
+
+**C. Gói phát hành** (`opentea-dx-os-X.Y.Z.tar.gz`: không có Makefile; mỗi bản giải nén vào thư mục riêng, cùng một project compose `docker` nên volume dùng chung):
+
+```bash
+# giải nén gói mới cạnh gói cũ rồi vào thư mục của nó
+tar -xzf opentea-dx-os-1.39.0.tar.gz && cd opentea-dx-os-1.39.0
+OLD=../opentea-dx-os-1.38.0            # thư mục của bản đang chạy (1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x, 1.32.x, 1.31.x, 1.30.x hoặc 1.29.x)
+cp "$OLD/docker/.env.local" docker/.env.local   # secret mà compose đọc (--env-file và env_file); giữ nguyên tệp cũ, không bao giờ bắt đầu từ tệp .example khi nâng cấp
+cp "$OLD/.env.local" .env.local                 # không tệp compose nào đọc tệp này; chỉ để giữ bản của gói cũ, bỏ qua nếu gói cũ không có
+bash download-model.sh                 # model không nằm trong gói
+export OPENTEA_VERSION=1.39.0
+COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
+$COMPOSE stop web n8n                  # web cũ không được chạy khi migrate
+$COMPOSE pull web disease-api postgres migrate dxos-scanner dxos-ingest dxos-lifecycle dxos-outbox dxos-agent dxos-telegram dxos-zalo
+$COMPOSE up -d --wait postgres
+$COMPOSE run --rm platform-init
+$COMPOSE --profile tools run --rm migrate
+$COMPOSE run --rm platform-init
+$COMPOSE up -d --no-build              # khởi động mọi dịch vụ không có profile, kể cả n8n và các dịch vụ tuỳ chọn
+$COMPOSE restart hasura apisix         # Hasura chỉ nạp metadata lúc khởi động; nếu container không bị tạo lại, nó còn giữ metadata cũ
+```
+
+Nếu bạn giữ dịch vụ tuỳ chọn ở trạng thái tắt, dừng lại bằng `$COMPOSE stop <tên dịch vụ>` sau bước `up -d`.
+
+### Lùi về bản trước
+
+Từ 1.39.0 về 1.38.0 không cần script: 1.39.0 không đổi cơ sở dữ liệu, không thêm dịch vụ và không đổi metadata Hasura; chỉ có mã web (trang Nông hộ của mọi HTX, vai `manager` tạo hộ, `accountant` không còn sửa hộ). Đặt `PREV=1.38.0` ở khối dưới. Từ 1.38.0 về 1.37.0 không cần script: 1.38.0 không thêm bảng hay cột của lõi; chỉ có metadata Hasura (quyền đọc của `accountant`, web 1.37.x và Hasura cũ bỏ qua), một route mới của lõi cho app (`PUT /files/content`) mà bản cũ không có, và giao diện. Nếu bạn đã cài `shrimp-farm` 0.7.0, nó vẫn chạy trên 1.37.x (bảng của nó nằm yên, migration của app không tự đảo) nhưng tải tệp chứng nhận lên sẽ trả 404 cho tới khi web quay lại 1.38.0; `coop-finance` và `coop-ledger` trả 502 ở các trang đọc hộ gia đình khi Hasura quay về metadata cũ. Đặt `PREV=1.37.0` ở khối dưới. Từ 1.37.0 về 1.36.0 không cần script: các bảng mới (`zalo_links`, `zalo_link_codes`, `zalo_inbound`, `zalo_conversations`, `zalo_cs_outbox`) và các cột mới (`zalo_credentials.app_id`, `webhook_secret_enc`, `assistant_requests.channel`, `zalo_user_id`) bị web 1.36.x bỏ qua; webhook `/api/public/zalo/webhook` trả 404 trên bản cũ nên Zalo tự bỏ sự kiện; relay `dxos-zalo` cũ chỉ gửi ZNS và không thuê hàng đợi trả lời. Chỉ một việc phải làm nếu bạn đã bật nhận tin từ Zalo: sau khi dừng web (`make web-stop`, hoặc `$COMPOSE stop web` ở loại C; khối bên dưới dừng nó ở dòng đầu, chạy việc này ngay sau dòng đó, khi postgres còn chạy) xoá các yêu cầu trợ lý của kênh Zalo còn tồn, bằng `docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -c "DELETE FROM platform.assistant_requests WHERE channel = '\''zalo'\''"'`, vì web 1.36.x không biết kênh này và sẽ lỗi khi hết hạn một yêu cầu không có `chat_id`. Chạy trước khi dừng web thì một yêu cầu tạo sau đó vẫn còn. Đặt `PREV=1.36.0` ở khối dưới. Từ 1.36.0 về 1.35.0 không cần script: hai cột nullable mới của `platform.assistant_requests` (`message_id`, `photo_key`) và điều kiện `role` rộng hơn không làm web 1.35.x hỏng (nó không đọc chúng), và ảnh nằm yên dưới `intake/` trong `agrimarket-private`. Một việc phải làm trước khi lùi, vì `shrimp-farm` 0.3.0 cần người gửi: web 1.35.x không gửi bốn header `Requested-By-*`, nên một đề xuất `record_feeding` đang mở được duyệt trên bản cũ sẽ bị app từ chối (400 "Thiếu người ghi nhật ký.") và thành `failed`, không có dòng nhật ký nào không rõ người ghi. Để tránh đề xuất hỏng, trước khi lùi hãy quyết (duyệt hoặc từ chối) các đề xuất `record_feeding` đang mở rồi đưa `shrimp-farm` về 0.2.0 (chỉ làm được trên loại A và B, vì loại C không có `./dxos`): `git checkout v1.35.0`, chạy `./dxos upgrade miniapps/shrimp-farm` (web vẫn là 1.36.0 lúc này; 0.2.0 cần lõi từ 1.35.0 nên lệnh được chấp nhận), rồi chạy khối lùi bên dưới với `PREV=1.35.0` (khối A và B tự `git checkout v$PREV` lần nữa, không hại gì). Đặt `PREV=1.35.0` ở khối dưới. Từ 1.35.0 về 1.34.0 không cần script: bảng `telemetry.alert_state` mới không ai đọc khi lùi (cứ để nguyên, `13-registered-assets.sql` của 1.34.0 không đụng tới nó), bộ nhận MQTT cũ không phát sự kiện ngưỡng nên `shrimp-farm` 0.2.0 (nếu đã nâng) vẫn chạy bằng lịch 30 phút như trước, và agent cũ gọi worker của nó theo lịch (worker vẫn khai `every_minutes`); đặt `PREV=1.34.0` ở khối dưới, và không đặt `DXOS_LABS` sau khi lùi. Từ 1.34.0 về 1.33.0 không cần script: các cột mới của `platform.agent_proposals` đều nullable và web 1.33.x chỉ đọc, ghi các cột nó biết nên bỏ qua chúng; đặt `PREV=1.33.0` ở khối dưới, và không đặt `DXOS_LABS` sau khi lùi. Từ 1.33.0 về 1.32.0 không cần script: 1.33.0 không thêm migration, chỉ đổi metadata Hasura, nên đặt `PREV=1.32.0` ở khối dưới (khối bỏ qua SQL lùi, khởi động bản cũ và khởi động lại Hasura để nạp metadata của nó). Từ 1.33.0 về 1.31.0 (hoặc từ 1.32.0) không cần script (đặt `PREV=1.31.0`; khối gỡ `opentea-outbox` vì bản cũ không có nó): các bảng `core.outbox*` và ràng buộc `source` của `platform.system_alerts` mà 1.32.0 thêm không làm 1.31.x hỏng; chỉ cần dừng `opentea-outbox` (`docker rm -f opentea-outbox`) rồi khởi động bản cũ. Script lùi chỉ có ở hai bản (v1.31.0: `scripts/schema-move-rollback-tea.sql`; v1.30.0: `scripts/schema-move-rollback-core.sql`; cả hai có trong gói phát hành). Từ 1.31.0 về 1.30.x chạy script chè; về 1.29.x chạy script chè rồi script lõi (script lõi từ chối khi schema `app_tea` còn bảng; chỉ nó mới đặt lại `search_path`). Thứ tự luôn là: dừng những gì ghi vào cơ sở dữ liệu, chạy SQL lùi, rồi khởi động bản trước từ thư mục của chính nó và khởi động lại Hasura (Hasura đọc metadata từ thư mục nó được khởi động và chỉ lúc khởi động; metadata 1.31.0 ghi `schema: app_tea` và metadata 1.30.0 ghi `schema: core` sẽ không khớp với bảng đã về `public`). Mỗi khối dưới đây chạy các script đó qua `docker exec` vào container postgres, sau khi đã dừng web và n8n, nên không cần `psql` trên máy chủ. Chọn khối theo loại cài đặt (cách nhận biết ở mục trên).
+
+Mỗi khối dưới đây đặt `PREV` ở dòng đầu rồi suy mọi lệnh sau từ nó, và chạy trong một subshell `( set -e; ... )`: lệnh nào lỗi thì các lệnh sau không chạy và terminal của bạn không bị đóng. `PREV` là 1.38.0 để lùi về 1.38.x (không script), 1.37.0 để lùi về 1.37.x (không script), 1.36.0 để lùi về 1.36.x (không script), 1.35.0 để lùi về 1.35.x (không script, gỡ `shrimp-farm` 0.3.0 trước), 1.34.0 để lùi về 1.34.x (không script), 1.33.0 để lùi về 1.33.x (không script), 1.32.0 để lùi về 1.32.x (không script), 1.31.0 để lùi về 1.31.x (không script, gỡ `opentea-outbox`), 1.30.0 để lùi về 1.30.x (chỉ script chè), hoặc một bản 1.29.x (script chè rồi script lõi; khối tự quyết từ `PREV`).
+
+**A. Bản clone mã nguồn, image dựng từ mã nguồn:**
+
+```bash
+# thư mục gốc của bản clone (bản 1.39.0)
+PREV=1.30.0   # hoặc 1.38.0, 1.37.0, 1.36.0, 1.35.0, 1.34.0, 1.33.0, 1.32.0, 1.31.0, 1.29.0: bản muốn quay về (đúng số phiên bản, không phải mẫu 1.29.x)
+(
+set -e
+git rev-parse -q --verify "refs/tags/v$PREV" >/dev/null || { echo "Không có tag v$PREV: đặt PREV đúng phiên bản, ví dụ 1.29.0" >&2; false; }
+make web-stop
+make stop-extras          # dừng cả n8n; web-stop chỉ dừng web
+case "$PREV" in
+  1.29.*|1.30.*) docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -v ON_ERROR_STOP=1' < scripts/schema-move-rollback-tea.sql ;;   # 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x, 1.32.x và 1.31.x giữ nguyên bố cục schema: không SQL
+esac
+case "$PREV" in
+  1.29.*) docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -v ON_ERROR_STOP=1' < scripts/schema-move-rollback-core.sql ;;   # chỉ khi lùi về 1.29.x, và luôn sau script chè
+esac
+case "$PREV" in 1.29.*|1.30.*|1.31.*) docker rm -f opentea-outbox ;; esac   # bản cũ hơn 1.32.0 không có dxos-outbox, và `up -d` không gỡ container mồ côi
+git checkout "v$PREV"
+make platform-up
+make web-up
+)
+# stop-extras cũng dừng piper, dxos-stt và mattermost; hai target trên không bật lại chúng: dùng make up-voice / make up-chat nếu bạn cần
+```
+
+**B. Bản clone mã nguồn, image dựng sẵn:**
+
+```bash
+# thư mục gốc của bản clone (bản 1.39.0)
+PREV=1.30.0   # hoặc 1.38.0, 1.37.0, 1.36.0, 1.35.0, 1.34.0, 1.33.0, 1.32.0, 1.31.0, 1.29.0: bản muốn quay về (đúng số phiên bản, không phải mẫu 1.29.x)
+(
+set -e
+git rev-parse -q --verify "refs/tags/v$PREV" >/dev/null || { echo "Không có tag v$PREV: đặt PREV đúng phiên bản, ví dụ 1.29.0" >&2; false; }
+make web-stop
+make stop-extras
+case "$PREV" in
+  1.29.*|1.30.*) docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -v ON_ERROR_STOP=1' < scripts/schema-move-rollback-tea.sql ;;   # 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x, 1.32.x và 1.31.x giữ nguyên bố cục schema: không SQL
+esac
+case "$PREV" in
+  1.29.*) docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -v ON_ERROR_STOP=1' < scripts/schema-move-rollback-core.sql ;;   # chỉ khi lùi về 1.29.x, và luôn sau script chè
+esac
+case "$PREV" in 1.29.*|1.30.*|1.31.*) docker rm -f opentea-outbox ;; esac   # bản cũ hơn 1.32.0 không có dxos-outbox, và `up -d` không gỡ container mồ côi
+git checkout "v$PREV"
+make demo-up OPENTEA_VERSION="$PREV"   # không dùng make platform-up / make web-up ở đây: chúng tạo lại postgres và các dịch vụ từ tệp compose dev, không có tệp release và không có --env-file
+docker restart opentea-hasura opentea-apisix   # demo-up của 1.29.0 không khởi động lại Hasura (container không bị tạo lại), nên nó còn giữ metadata mới với bảng ở schema khác; với 1.30.0 dòng này vô hại
+)
+```
+
+**C. Gói phát hành:** gói của bản `PREV` phải đã được giải nén cạnh gói hiện tại (`../opentea-dx-os-$PREV`, giữ nguyên `docker/.env.local` của nó). Một cài đặt đi thẳng từ 1.29.x lên 1.39.0 không có thư mục của các bản giữa (1.30.0 đến 1.38.0), nên chỉ lùi được về 1.29.x (đặt `PREV` là bản 1.29.x đó); khối dừng ngay, trước khi dừng dịch vụ nào, nếu thiếu thư mục.
+
+```bash
+# thư mục của gói 1.39.0
+PREV=1.30.0   # hoặc 1.38.0, 1.37.0, 1.36.0, 1.35.0, 1.34.0, 1.33.0, 1.32.0, 1.31.0, 1.29.0: bản muốn quay về (đúng số phiên bản, không phải mẫu 1.29.x)
+(
+set -e
+[ -d "../opentea-dx-os-$PREV" ] || { echo "Không thấy ../opentea-dx-os-$PREV: giải nén gói $PREV cạnh gói này trước" >&2; false; }
+export OPENTEA_VERSION=1.39.0          # tệp release bắt buộc biến này, kể cả khi chỉ dừng dịch vụ
+COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
+$COMPOSE stop web n8n
+case "$PREV" in
+  1.29.*|1.30.*) docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -v ON_ERROR_STOP=1' < scripts/schema-move-rollback-tea.sql ;;   # 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x, 1.32.x và 1.31.x giữ nguyên bố cục schema: không SQL
+esac
+case "$PREV" in
+  1.29.*) docker exec -i opentea-postgres sh -c 'psql -U "$POSTGRES_USER" -d agrimarket -v ON_ERROR_STOP=1' < scripts/schema-move-rollback-core.sql ;;   # chỉ khi lùi về 1.29.x, và luôn sau script chè
+esac
+case "$PREV" in 1.29.*|1.30.*|1.31.*) docker rm -f opentea-outbox ;; esac   # bản cũ hơn 1.32.0 không có dxos-outbox, và `up -d` không gỡ container mồ côi
+cd "../opentea-dx-os-$PREV"
+export OPENTEA_VERSION="$PREV"
+COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
+$COMPOSE up -d --no-build              # cũng bật lại n8n và các dịch vụ tuỳ chọn; dừng lại nếu bạn giữ chúng tắt
+$COMPOSE restart hasura apisix         # nạp metadata của bản cũ
+)
+```
+
+Lùi về 1.38.x, 1.37.x, 1.36.x, 1.35.x, 1.34.x, 1.33.x hoặc 1.32.x trên loại A hoặc B: `make stop-extras` đã bỏ đăng ký n8n (`n8n-notifications`) và `make platform-up` / `make demo-up` của 1.32.0 trở lên không đăng ký lại, nên Mattermost chỉ đẩy theo lịch 15 phút; chạy `make up-workflow` (sau khi nó kiểm n8n) để n8n nhận lại `core.notification.created`. Một lùi xuống dưới 1.32.0 (1.31.x, 1.30.x, 1.29.x) còn để n8n giữ bản `mattermost-push` của 1.32.0 (webhook và lịch 15 phút); muốn đẩy mỗi phút như cũ, nhập lại `workflows/mattermost-push.json` của bản cũ. Loại C (gói phát hành, không có `make` và `./dxos`) chưa từng có đăng ký nào, và `make up-workflow` không có ở đó: sau khi đã nhập `mattermost-push` mới, bật nó bằng CLI của n8n và khởi động lại n8n, chạy từ thư mục gói (cùng tên, mẫu và đích với `make up-workflow`; `dxos-cli` không có image phát hành nên compose dựng nó từ `platform/cli` của gói):
+
+```bash
+# thư mục của gói đang chạy (ví dụ opentea-dx-os-1.39.0)
+export OPENTEA_VERSION=1.39.0          # số phiên bản của gói này; tệp release bắt buộc biến này
+COMPOSE="docker compose --env-file docker/.env.local -f docker/docker-compose.yml -f docker/docker-compose.release.yml"
+$COMPOSE --profile tools build --quiet dxos-cli && $COMPOSE --profile tools run --rm -T dxos-cli events subscribe n8n-notifications core.notification.created http://n8n:5678/webhook/outbox-notification
+```
+
+Điều cần xác nhận trước (đây là phép kiểm của `make up-workflow`): `docker exec opentea-n8n n8n list:workflow --active=true --onlyId` có `mattermost-push-wf` và `docker exec opentea-n8n n8n export:workflow --id=mattermost-push-wf` có chuỗi `outbox-notification`; chưa thì webhook trả 404 và sự kiện bị bỏ qua sau vài lần thử.
 
 ## 🧪 Kiểm thử và chất lượng
 
@@ -334,7 +479,7 @@ Mọi Pull Request vào `main` đi qua **CI Quality Gate** trên GitHub Actions:
 ## 📂 Cấu trúc thư mục
 
 ```text
-OpenTea-DX-OS/
+OpenCoop-DX-OS/
 ├── apps/
 │   ├── web/                # Next.js 14: giao diện, API, schema Prisma và migration
 │   ├── disease-api/        # FastAPI: nhận diện bệnh hại cây trồng
@@ -356,7 +501,8 @@ OpenTea-DX-OS/
 
 - 🗂️ **[Mục lục tài liệu](./docs/README.md)** — bản đồ tài liệu theo vai trò.
 - 📖 **[Project context](./docs/project-context.md)** — công nghệ, thuật ngữ ngành chè và các luật cốt lõi.
-- 🧭 **[Lộ trình sản phẩm](./docs/product-roadmap.md)** — giai đoạn GĐ0–GĐ4 và các chỉ số.
+- 🧭 **[Lộ trình sản phẩm v1.x](./docs/product-roadmap.md)** — giai đoạn GĐ0–GĐ4 chuỗi giá trị chè.
+- 🚀 **[Lộ trình sản phẩm v2.0 (OpenCoop DX-OS)](./docs/product-roadmap-v2.md)** & **[ADR 0006](./docs/adr/0006-opencoop-multi-coop-agentic-dxos.md)** — định hướng đa HTX, plugin ngành & Xưởng AI Agentic.
 - 🏛️ **[Rules and limits](./docs/rules-and-limits.md)** — ràng buộc nghiệp vụ và giới hạn đã biết.
 - 🔌 **[API contract](./docs/api-contract.md)** — endpoint của web app và gateway.
 - 🗄️ **[Database schema](./docs/database-schema.md)** — cấu trúc PostgreSQL, đối chiếu với `schema.prisma`.
@@ -369,7 +515,7 @@ OpenTea-DX-OS/
 
 ## 🐛 Báo lỗi và đóng góp
 
-- **Báo lỗi và đề xuất:** tạo issue tại [GitHub Issues](https://github.com/maiychrus25/OpenTea-DX-OS/issues).
+- **Báo lỗi và đề xuất:** tạo issue tại [GitHub Issues](https://github.com/maiychrus25/OpenCoop-DX-OS/issues).
 - **Đóng góp:** đọc [CONTRIBUTING.md](./CONTRIBUTING.md) và [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) trước khi gửi Pull Request.
 - **Lỗ hổng bảo mật:** không mở issue công khai; xem [SECURITY.md](./SECURITY.md).
 - **Commit:** [Conventional Commits](https://www.conventionalcommits.org/) bằng tiếng Anh, ví dụ `feat(journal): add withdrawal-day validation`.
@@ -385,5 +531,5 @@ OpenTea-DX-OS/
 ---
 
 <div align="center">
-  <p>Phát triển bởi <strong>OpenTea Developers</strong> 🍃</p>
+  <p>Phát triển bởi <strong>OpenCoop Developers</strong></p>
 </div>

@@ -64,7 +64,6 @@ All the variable names should be mentioned in `{}`.
 > **API**: For more details see the [**related Wiki page**](https://github.com/nicolay-r/bulk-chain/wiki)
 
 ```python
-from bulk_chain.core.utils import dynamic_init
 from bulk_chain.api import iter_content
 
 content_it = iter_content(
@@ -73,10 +72,10 @@ content_it = iter_content(
       {"prompt": "extract topic: {text}", "out": "topic" },
       {"prompt": "extract subject: {text}", "out": "subject"},
     ],
-    # 2. Your third-party model implementation.
-    llm=dynamic_init(class_filepath="replicate_104.py")(
-       api_token="<API-KEY>",
-       model_name="meta/meta-llama-3-70b-instruct"),
+    # 2. Your model: a path, a `(path, kwargs)` pair, or a ready instance.
+    llm=("replicate_104.py", {
+       "api_token": "<API-KEY>",
+       "model_name": "meta/meta-llama-3-70b-instruct"}),
     # 3. Toggle streaming if needed
     stream=False,
     # 4. Toggle Async API mode usage.

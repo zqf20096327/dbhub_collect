@@ -207,8 +207,11 @@ attente d'un retour, en rouge passé trois jours) et l'**historique** du projet.
 Les compteurs sont tenus par des déclencheurs, rien n'est recompté à
 l'affichage. *Projets* liste chaque projet avec son avancement et sa prochaine
 étape, sous un bandeau des sites : les visiteurs sur trente jours (Umami), un
-site à la fois, et sur la page d'un projet la disponibilité de son site
-(Uptime Kuma). Un projet surveillé sans statistiques le signale à l'équipe.
+site à la fois, et sur la page d'un projet la pastille de son site (Uptime
+Kuma) : « Tout va bien », ou ce qui l'en empêche. Elle mène à la page **Santé
+du site** : état, disponibilité sur trente jours, certificat de sécurité et
+incidents du mois. Un projet surveillé sans statistiques le signale à
+l'équipe.
 
 ![Portail client](docs/images/portail-accueil.jpg)
 
@@ -304,7 +307,7 @@ fichier `VERSION` à chaque release : il indique toujours la version en cours.
 Historique détaillé dans [CHANGELOG.md](CHANGELOG.md).
 
 <!-- roadmap:readme -->
-**Version actuelle : `1.6.0`** — détail de chaque release dans [ROADMAP.md](ROADMAP.md).
+**Version actuelle : `1.7.1`** — détail de chaque release dans [ROADMAP.md](ROADMAP.md).
 
 | Statut | Version | Nom | Espace | Objectif |
 |---|---|---|---|---|
@@ -323,8 +326,8 @@ Historique détaillé dans [CHANGELOG.md](CHANGELOG.md).
 | ✅ Livrée | 1.3.0 | Modules : disponibilité et statistiques | Tous | Modules Uptime Kuma et Umami liés aux projets ; page « Statistiques » du portail ; tableau de bord du portail repensé |
 | ✅ Livrée | 1.4.0 | Maintenance et rapport mensuel | Tous | Journal des interventions, formules de maintenance, rapport mensuel par projet (disponibilité, audience, interventions, mises en ligne) relu puis envoyé |
 | ✅ Livrée | 1.5.0 | Import et RGPD | Admin | Import CSV clients, contacts, projets, temps ; export et suppression RGPD |
-| 📍 Actuelle | **1.6.0** | Sources du rapport | Admin | Un module à la fois : déploiements Coolify, mises à jour de dépendances (Git), sauvegardes, expiration du domaine |
-| ⏳ À venir | 1.7.0 | Qualité, documents et santé du site | Tous | Tests de bout en bout en CI sur les parcours clés ; documents de projet exigés (devis, cahier des charges, PV de recette, avenant) avec accusé horodaté ; santé du site sur le portail |
+| ✅ Livrée | 1.6.0 | Sources du rapport | Admin | Un module à la fois : déploiements Coolify, mises à jour de dépendances (Git), sauvegardes, expiration du domaine |
+| 📍 Actuelle (`1.7.1`) | **1.7.0** | Qualité, documents et santé du site | Tous | Tests de bout en bout en CI sur les parcours clés ; documents de projet exigés (devis, cahier des charges, PV de recette, avenant) avec accusé horodaté ; santé du site sur le portail |
 | ⏳ À venir | 1.8.0 | Interface en anglais | Tous | Traduction du front et des e-mails (français et anglais), langue par compte et par défaut d'instance, textes de l'API traduisibles |
 | ⏳ À venir | 1.9.0 | Rapports internes | Admin | Temps par client et projet en CSV, activité de l'équipe |
 | ⏳ À venir | 1.10.0 | Portail : historique des mises en ligne | Client | Les mises en ligne reçues par Git, avec ce qui a changé (tickets clos, pull requests fusionnées) |
@@ -347,8 +350,8 @@ make release V=minor                  # publie
 
 1. vérifie qu'on est sur `master`, que l'arbre est propre, à jour avec
    `origin`, et que le tag n'existe pas ;
-2. lance `make check`, qui exige les dépendances du front
-   (`cd web && npm ci` une fois) ;
+2. lance `make check`, qui exige les dépendances du front et des parcours
+   (`cd web && npm ci` et `cd e2e && npm ci` une fois) ;
 3. prépare les notes de version, puis te les soumet : publier, éditer,
    régénérer ou abandonner ;
 4. met à jour `VERSION`, `CHANGELOG.md` et le statut des releases dans la
@@ -549,6 +552,7 @@ location / {
     proxy_pass http://127.0.0.1:8080;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;  # adresse du visiteur
     proxy_buffering off;          # flux SSE /api/v1/admin/notifications/stream
     client_max_body_size 30m;     # pièces jointes (MAX_UPLOAD_MIB + marge)
 }
@@ -696,9 +700,11 @@ que de la laisser répondre 500 à la première requête.
 | `READ_TIMEOUT` / `WRITE_TIMEOUT` | `30s` | Timeouts HTTP |
 | `SHUTDOWN_TIMEOUT` | `15s` | Délai laissé aux requêtes en cours à l'arrêt |
 | `DRAIN_DELAY` | `5s` | À l'arrêt, temps pendant lequel l'instance se déclare en arrêt et sert encore, que la passerelle l'écarte sans faire échouer de requête |
+| `CLOUDFLARE_IPS` | *(vide)* | Plages d'adresses de Cloudflare, lues par la passerelle. Vide : celles que publie Cloudflare, intégrées à l'image. `off` : l'en-tête `CF-Connecting-IP` n'est jamais lu. Une liste séparée par des virgules remplace celle de l'image. Une valeur illisible empêche la passerelle de démarrer. Voir [Derrière Cloudflare](#derrière-cloudflare) |
 | `DELIVERABLE_REMINDER_AFTER` | `72h` | Un livrable sans réponse du client est relancé par e-mail, une fois, au-delà de ce délai (SMTP requis). `0` pour ne jamais relancer |
 | `GIT_WEBHOOK_SECRET` | *(vide)* | Secret des webhooks GitHub/GitLab. Vide : Piilot en tire un, visible dans *Paramètres > Dépôts Git*. Renseigné : c'est lui, et l'écran ne permet plus de le changer |
 | `AUDIT_RETENTION` | `8760h` | Durée de conservation du journal d'audit (un an) |
+| `EVIDENCE_RETENTION` | `52560h` | Conservation des preuves des documents de projet (six ans) : en deçà, un client qui a accepté des documents ne s'efface pas sans motif ; au-delà, les accusés perdent l'identité de qui les a donnés. `0` : rien n'est conservé ni purgé. Voir [la conception](docs/documents-de-projet.md) |
 | `APP_TIMEZONE` | `Europe/Paris` | Fuseau de l'agence, au format IANA (`America/Montreal`, `Africa/Casablanca`…) : il fixe « aujourd'hui », les semaines et les mois des agrégats, les dates des e-mails et des exports. Un fuseau inconnu empêche le démarrage |
 | `INBOUND_ADDRESS` | *(vide)* | Adresse de support des tickets par e-mail. Vide : elle se règle dans *Paramètres > E-mails entrants* |
 | `INBOUND_IMAP_HOST` / `INBOUND_IMAP_PORT` / `INBOUND_IMAP_SECURITY` | *(vide)* / `993` / `tls` | Boîte relevée chaque minute. Renseignées, elles priment sur l'écran ; `none` seulement pour un serveur de test local |
@@ -752,6 +758,25 @@ Chaque domaine doit pointer vers le serveur dans votre DNS — un enregistrement
 
 En multi-domaines, les référentiels (services, modèles de projet) relèvent de
 l'administration : seuls les administrateurs les modifient.
+
+### Derrière Cloudflare
+
+L'adresse IP de l'appelant sert à la limite de tentatives de connexion, au
+journal d'audit et aux accusés des documents de projet. Derrière Cloudflare
+(proxy activé), la connexion vient d'un serveur de Cloudflare : la passerelle
+reconnaît ses adresses, dont la liste publiée est intégrée à l'image, et lit
+alors celle du visiteur dans l'en-tête `CF-Connecting-IP`. Rien n'est à
+régler.
+
+L'en-tête n'est lu que pour une requête qui arrive d'une adresse de
+Cloudflare : écrit par quelqu'un d'autre, il est ignoré. Sans Cloudflare, rien
+ne change.
+
+`CLOUDFLARE_IPS` désactive la liste intégrée (`off`) ou la remplace : si
+Cloudflare publie de nouvelles plages ([cloudflare.com/ips](https://www.cloudflare.com/ips/))
+avant la version qui les intègre, ou avec Cloudflare Tunnel, où la connexion
+vient du conteneur `cloudflared` et non d'une adresse de Cloudflare : on donne
+alors l'adresse de ce conteneur.
 
 ### Fixées par l'image
 
@@ -1030,6 +1055,20 @@ Ce que Piilot en fait :
 - **Projets** : *Paramètres du projet → Disponibilité* lie un ou plusieurs
   sites, en production ou en préproduction, et montre leurs trente derniers
   jours, leur certificat et leurs incidents.
+- **Alerte** : l'ouverture d'un incident sur un site de production prévient
+  les comptes qui gèrent les rapports (les admins par défaut), par la cloche
+  et par e-mail, dans les quinze secondes. Un site qui retombe dans l'heure ne
+  prévient pas une seconde fois ; la préproduction et les sites liés à aucun
+  projet ne préviennent pas : Kuma s'en charge lui-même.
+- **Portail** : le client voit, pour chaque site de production, une pastille
+  — tout va bien, certificat à renouveler (14 jours ou moins), incidents ce
+  mois-ci, hors ligne — et la page *Santé du site* : état, trente jours,
+  certificat et incidents du mois. Le certificat vient de `/metrics` : Kuma
+  donne les jours restants, l'échéance s'en déduit à un jour près. Une panne
+  s'y dit en clair, comme dans le rapport mensuel : « Le site ne répondait
+  pas », « Erreur du serveur », « Page introuvable », « Certificat
+  invalide », « Adresse introuvable », sinon « Site indisponible ». L'API
+  traduit la raison de Kuma ; la raison brute ne quitte pas l'équipe.
 
 Aucun écran n'appelle Kuma : la relève est une tâche de fond, et la page du
 module lit ce qu'elle a écrit.
@@ -1247,11 +1286,15 @@ le front (`STATIC_DIR` reste vide).
 | `make -C api sqlc` | Régénère le code Go des requêtes SQL |
 | `make -C api migrate-new name=...` | Crée une migration |
 | `make -C api test-integration` | Tests d'intégration contre la base locale |
+| `make e2e` | Parcours de bout en bout dans un navigateur, contre l'image de production (voir [e2e/README.md](e2e/README.md)) |
 | `cd web && npm run api:types` | Régénère les types du front depuis `/openapi.json` |
+
+`make check` vérifie aussi les types des parcours : `cd e2e && npm ci` une
+fois avant.
 
 La CI (`.github/workflows/ci.yml`) construit l'image de production, ce qui
 exécute toutes les vérifications. Elle lance aussi les tests d'intégration de
-l'API contre un vrai Postgres.
+l'API contre un vrai Postgres, et les parcours de bout en bout contre l'image.
 
 Principes à respecter en contribuant :
 
@@ -1281,6 +1324,7 @@ web/                        front React
 ├── src/routes/             écrans (routage par fichiers)
 ├── src/features/           logique par module
 └── src/components/         composants partagés (shadcn/ui)
+e2e/                        parcours de bout en bout (Playwright)
 scripts/release.sh          publication d'une version
 scripts/roadmap.sh          statut des releases, recalculé depuis VERSION
 docs/images/                captures du README
@@ -1289,6 +1333,7 @@ docker-compose.yml          déploiement : passerelle, serveur, updater, backup,
 docker-compose.build.yml    construction de l'image depuis les sources
 docker-compose.selfhost.yml publication du port hors Coolify
 docker-compose.dev.yml      Postgres + Redis pour le développement
+docker-compose.e2e.yml      pile jetable des parcours de bout en bout
 .env.example                variables pour une installation hors Coolify
 VERSION                     version courante, tenue par le script de release
 CHANGELOG.md                historique des versions

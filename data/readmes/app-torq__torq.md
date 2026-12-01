@@ -32,6 +32,8 @@ Self-hosted · one small Docker container · your data stays on your server
 > 
 > The Login is Username: `demo`, Password: `password123`
 
+torq is a free, open-source (MIT) web app for people who maintain their own vehicles: cars, motorcycles, and machinery tracked by operating hours. It keeps the service logbook, DIY repair projects, spec sheet and accessories of every vehicle, reminds you of due maintenance by webhook or email, and creates the service history as a PDF for a buyer or a warranty claim. A household, club or small shop can share one garage with roles, per-vehicle access, two-factor sign-in and single sign-on. It runs as one small Docker container with SQLite, offline and without any cloud service, in English and German, with metric, US or UK units.
+
 ## Features
 
 - 🛢️ **Service logbook**: oil changes, fluids, filters, brakes. Each entry records brand, spec, quantity, part numbers and cost, and resets its reminder.
@@ -43,12 +45,15 @@ Self-hosted · one small Docker container · your data stays on your server
 - 📋 **Spec sheet** with oil and fluid specs, capacities, lug torque and tyre pressure, filled in from the web on request, with a source link for every value.
 - 🏷️ **QR code and public link per vehicle**: stick a label on the vehicle that opens it in torq, or turn on a read-only link (off by default) so a workshop or a buyer can see the service history and upcoming maintenance without an account. Costs, license plate and VIN only when you include them; renew or turn it off at any time.
 - 🧰 **Accessories**: record what was fitted after purchase (tow bar, lights, wheels) with dates, reading, costs, warranty, invoices and photos; included in the cost report, the printed history and, if you like, the public link.
+- 🪪 **Your shop's name and logo**: shown in the app, on the sign-in page, on QR labels, public vehicle pages and the history PDF, with your address and contact details on printouts.
 - ⚖️ **Legal notice and privacy policy**: link your own pages (off by default); they appear on the sign-in page, at the bottom of every page and on public vehicle pages.
 - 🔔 **Notifications** via webhooks to Discord, ntfy, Gotify, Home Assistant or any JSON endpoint, or by **email** through your own mail server: every user chooses due, overdue and weekly or monthly summary mails, limited to what they may see. With email set up, users with a confirmed address can reset a forgotten password themselves, and administrators can invite new users by email so they choose their own password.
-- 📊 **Reports**: costs per vehicle, service vs. repair, cost per km, a timeline and a printable history with JSON/CSV export.
+- 📊 **Reports**: costs per vehicle, service vs. repair, cost per km, a timeline and a printable history as PDF (also by email to yourself, or from a public link) and JSON/CSV export.
 - 📱 **On your phone like an app**: add torq to the home screen, no app store and no extra install.
 - 👥 **Roles and permissions**: several users share one garage; administrators decide per role what may be changed (read only, add service entries but not delete them, …) whether a user sees every vehicle or only the ones assigned to them, and what they see on a vehicle: a role can hide costs, notes, attachments, VIN and license plate, or the Service Logbook, projects, reminders and reports altogether. With permission, users share their own vehicles with others themselves.
 - 🔐 **Two-factor sign-in and passkeys**: authenticator apps with recovery codes, and passkeys that sign you in with a fingerprint or face, no password needed. Administrators can require a second factor per role or per user.
+- 🪪 **Single sign-on** with the identity provider you already run (Authentik, Keycloak, Authelia, Pocket ID or any OpenID Connect provider): users link their account or get one at their first sign-in, groups can decide the role, and password sign-in can be limited to administrators.
+- 🔌 **REST API** with token sign-in for apps and scripts, documented in [`openapi.yaml`](openapi.yaml) and [`docs/api.md`](docs/api.md); signed-in devices are listed and can be signed out.
 - 🌍 English and German; metric, US or UK units per user (each vehicle keeps its own km or mile odometer); multiple users per garage.
 
 ## Quick start
@@ -81,10 +86,11 @@ All settings are optional environment variables. The most common ones:
 | Variable | Default | Purpose |
 |---|---|---|
 | `TZ` | `UTC` | Time zone for reminder dates and digests |
-| `TORQ_BASE_URL` | *(empty)* | Public URL, e.g. `https://torq.example.com`. Enables links in notifications, passkeys, password reset and invitations by email and, with https, `Secure` cookies (also set for any request that arrives over HTTPS) |
+| `TORQ_BASE_URL` | *(empty)* | Public URL, e.g. `https://torq.example.com`. Enables links in notifications, passkeys, single sign-on, password reset and invitations by email and, with https, `Secure` cookies (also set for any request that arrives over HTTPS) |
 | `TORQ_TRUSTED_PROXIES` | *(empty)* | CIDRs of your reverse proxy, so login throttling sees real client IPs and `X-Forwarded-Proto` is trusted |
 | `TORQ_MAX_UPLOAD_MB` | `25` | Per-file upload limit (JPEG, PNG, WebP, HEIC, PDF) |
 | `TAVILY_API_KEY`, `GEMINI_API_KEY` | *(empty)* | Both together enable the optional spec-sheet auto-fill |
+| `TORQ_OIDC_ISSUER`, `TORQ_OIDC_CLIENT_ID`, `TORQ_OIDC_CLIENT_SECRET` (or `TORQ_OIDC_CLIENT_SECRET_FILE`) | *(empty)* | Single sign-on with an OpenID Connect provider; needs `TORQ_BASE_URL`. Register `<TORQ_BASE_URL>/api/v1/auth/oidc/callback` as the redirect URI. More options (button label, account creation, role mapping, access for mapped groups only, `TORQ_LOCAL_SIGNIN`) are in the documentation |
 | `TORQ_SMTP_HOST`, `TORQ_SMTP_PORT`, `TORQ_SMTP_SECURITY`, `TORQ_SMTP_USERNAME`, `TORQ_SMTP_PASSWORD` (or `TORQ_SMTP_PASSWORD_FILE`), `TORQ_SMTP_FROM`, `TORQ_SMTP_FROM_NAME` | *(empty)* | Set the mail server for notification emails instead of **Settings → Email server** (security `starttls` by default, or `tls`/`none`) |
 
 The full list, including logging, cookies, the Gemini model and catalog updates, is in the documentation under [Configuration](https://docs.torq-app.tech/docs/getting-started/configuration).
@@ -136,4 +142,4 @@ Contributions are welcome, from bug reports to corrections of the chassis-code t
 
 ## License
 
-The torq source code is licensed under the [MIT License](LICENSE). The bundled vehicle catalog is licensed separately under the ODbL 1.0 (see above).
+The torq source code is licensed under the [MIT License](LICENSE). The bundled vehicle catalog is licensed separately under the ODbL 1.0 (see above). History PDFs use subsets of the **Noto Sans** font by the Noto Project Authors, licensed under the [SIL Open Font License 1.1](internal/pdf/fonts/OFL.txt) ([notice](internal/pdf/fonts/NOTICE.md)).

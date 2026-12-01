@@ -17,7 +17,7 @@ source with evidence levels each time.
 
 ## [What the model sees](https://t-macabee.github.io/lurp/MODEL_VIEW.html)
 
-A point-in-time map of one Lurp 4.2.0 index (extractor 1.14.0) of
+A point-in-time map of one Lurp 4.2.0 index (extractor 1.15.0) of
 [eNoteV2](https://github.com/t-macabee/eNoteV2) (`eNote/eNote.sln` at `4ba9901`, 7 projects):
 the evidence level of every edge, the DI, routing and EF Core surfaces, and the
 full edge ledgers behind them. [`scripts/model-view/`](scripts/model-view/)
@@ -87,7 +87,7 @@ capsule global::eNote.Application.Features.Academic.Courses.Services.CourseServi
   omitted: registered_implementations (unmodeled_construct)
   omitted: outgoing_paths (summarized)
   omitted: surrounding_source (summarized) : fetch with --tier=surrounding_source
-  written: ./out/capsule-<id>.json
+  written: /path/to/out/capsule-<id>-<hash>.json
 ```
 
 When a tier is `budget_exhausted`, fetch it on its own with no budget applied:
@@ -194,7 +194,7 @@ Measured on 2026-11-21 with Lurp 4.0.0 (Release build from `f683ccf` with the P2
 
 ## Status & roadmap
 
-Shipped as a global tool (`dotnet tool install lurp`). This source tree is <!-- generated:versions -->tool 4.2.0, schema v55, extractor 1.14.0, CLI/MCP contract v9, output schema v8<!-- /generated:versions -->. Each release, and whether it needs an index run, is listed under
+Shipped as a global tool (`dotnet tool install lurp`). This source tree is <!-- generated:versions -->tool 4.2.0, schema v57, extractor 1.15.0, CLI/MCP contract v9, output schema v8<!-- /generated:versions -->. Each release, and whether it needs an index run, is listed under
 [Documentation & license](#documentation--license). `windows-latest`
 and `ubuntu-latest` CI plus a manual real-parity gate on eNoteV2 that runs on Windows and Linux
 GitHub-hosted runners (`workflow_dispatch`); a release publishes only the CI-built package of a commit
@@ -207,8 +207,7 @@ by design (see
 
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md): product model, storage, pipeline, rules.
 - [CLI_REFERENCE.md](docs/CLI_REFERENCE.md): commands, options, output shapes, snapshot lifecycle, MCP.
-- [RELEASE_NOTES_4.3.0.md](docs/RELEASE_NOTES_4.3.0.md) (draft)
-- [RELEASE_NOTES_4.2.0.md](docs/RELEASE_NOTES_4.2.0.md): updated declaration spans, symbol search ranking, impact and context traversal, and expanded framework coverage. Run one full index after the upgrade.
+- [RELEASE_NOTES_4.2.0.md](docs/RELEASE_NOTES_4.2.0.md): updated declaration spans, symbol search ranking, impact and context traversal, and expanded framework coverage, and user annotations stored per workspace. Run one full index after the upgrade.
 - [RELEASE_NOTES_4.1.0.md](docs/RELEASE_NOTES_4.1.0.md): the 4.1.0 changes to EF Core mapping and the MCP tool results (CLI/MCP contract 8). Run one full index after the upgrade.
 - [RELEASE_NOTES_4.0.0.md](docs/RELEASE_NOTES_4.0.0.md): the 4.0.0 changes to extraction, storage, indexing and the CLI/MCP contract. Run one full index after the upgrade.
 - [RELEASE_NOTES_3.6.1.md](docs/RELEASE_NOTES_3.6.1.md): the 3.6.1 changes (release workflow waits up to 60 minutes for nuget.org to index); no index run is needed.

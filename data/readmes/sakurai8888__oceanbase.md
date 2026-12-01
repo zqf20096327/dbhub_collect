@@ -7,6 +7,11 @@ This repository contains materials for **OceanBase database** related technical 
 ### Docs (`docs/`)
 
 - `test_case_lists.txt` — PoC test case index (numbering for `poc_scripts/`).
+- `oci_instant_client_installation_for_dblink.md` — Installing and
+  configuring the Oracle Instant Client (OCI) library on all OBServer
+  nodes so Oracle-mode tenants can use DBLink to a remote Oracle
+  database: ZIP extraction into the OceanBase home, the
+  `libclntsh.so` symbolic link, and DBLink verification.
 - `oracle_tenant_sql_diagnosis_views.md` — How to use
   `gv$ob_plan_cache_plan_stats`, `gv$ob_sql_audit`, and
   `gv$ob_sql_plan_monitor` in an Oracle tenant: column reference, view

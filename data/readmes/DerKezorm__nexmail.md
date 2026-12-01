@@ -26,7 +26,7 @@ Roundcube is webmail bolted onto one mailbox. Thunderbird does not run in a
 browser. Commercial clients want to pull your mail onto their servers. nexmail
 is the third option — and if you can use Outlook, you should feel at home.
 
-> **Version 0.35.3.** It reads, writes, searches, sorts, labels, sends,
+> **Version 0.36.1.** It reads, writes, searches, sorts, labels, sends,
 > schedules, prints, answers for you while you are away, keeps a calendar and
 > your address books in sync with iCloud or Google, invites people to your own
 > appointments, rephrases a draft with an AI service of your choice, connects
@@ -142,7 +142,8 @@ sides, and a vCard file can be imported straight into one of them;
 contact groups that expand into their members when picked as a recipient;
 rules that run after each sync and only on new mail, can move, mark, flag and
 tag, can be run once over a folder that is already full, and can be started
-from a message with a right-click (*Create rule*); signatures per mailbox.
+from a message with a right-click (*Create rule*); signatures per mailbox,
+with pictures such as a logo, sent inline with the mail.
 
 **Housekeeping.** Trash and junk can empty themselves after a number of days —
 off by default, measured by how long a message has been in the folder, and
@@ -564,8 +565,9 @@ time. Whether an account may use the AI is set there too.
 
 **Languages.** German and English are built in. The operator adds more under
 *Settings › Server › General › Languages* as a JSON file of texts (at most
-512 KB); a template with the English texts can be downloaded there, and whatever
-a file leaves out falls back to English. A language added this way can be picked
+512 KB); a template with the English texts can be downloaded there, covering the
+shared cards such as Devices, Log and Backups as well, and whatever a file leaves
+out falls back to English. A language added this way can be picked
 in the profile and on the sign-in page.
 
 ![Server settings with users and open invitations](docs/screenshots/verwaltung-en.webp)
@@ -685,6 +687,7 @@ hours for a yes, and the person's browsers are told.
 | `list_tags`, `list_tasks` | read | the person's tags, the tasks made from messages |
 | `draft_reply`, `create_draft` | drafts | a reply or a new message as a draft |
 | `set_tags`, `move_message`, `complete_task` | change | on the mail server, as in the app |
+| `mark_read`, `trash_messages` | change | read or unread, or into the trash (not for good, optionally marked as read first), on the mail server |
 
 ## Webhooks for tasks
 

@@ -25,14 +25,15 @@ command-line client.
   multi-version concurrency control, savepoints, a write-ahead log and
   crash recovery.
 - Row and column storage chosen per table,
-  [partitioned tables](doc/sql/23-partitioning.md) and large objects.
+  [partitioned tables](doc/sql/24-partitioning.md) and large objects.
 - A cost-based optimizer and
   [parallel](doc/operator/04-settings.md#parallel-queries), vectorized
   execution within one memory budget, spilling to disk past it, with
   [EXPLAIN ANALYZE](doc/sql/statements/explain.md#explain-analyze) showing
   what each operator did.
-- Indexes by B-link trees and hash tables, over expressions too, and
-  R-trees over coordinates and geometries.
+- Indexes by B-link trees and hash tables, over expressions too,
+  R-trees over coordinates and geometries, and indexes of words, JSON
+  and XML documents, vectors and graphs.
 - Analytic SQL with window functions, grouping sets, recursive queries and
   row pattern recognition.
 - Exact numbers of up to 38 digits, DECFLOAT, arrays, multisets, row,
@@ -46,22 +47,22 @@ command-line client.
   [linear referencing](doc/sql/17-linear-referencing.md).
 - [Full-text search](doc/data/01-fulltext.md) in 43 languages, and
   collations from binary order to the Unicode Collation Algorithm.
-- [Vectors](doc/data/04-vectors.md) with nearest-neighbour and
+- [Vectors](doc/data/04-vectors.md) with nearest-neighbor and
   [hybrid search](doc/sql/15-hybrid-search.md), and embedding models.
-- [Property graphs](doc/sql/20-property-graphs.md) queried by GRAPH_TABLE
+- [Property graphs](doc/sql/21-property-graphs.md) queried by GRAPH_TABLE
   and [GQL](doc/sql/statements/execute-gql.md), with
-  [graph algorithms](doc/sql/21-graph-algorithms.md).
+  [graph algorithms](doc/sql/22-graph-algorithms.md).
 - Stored procedures and functions in SQL/PSM, triggers, and
   [a routine debugger](doc/user/11-debugging.md).
 - Replication over mutual TLS, online
   [backups](doc/operator/10-backups.md) and recovery to a point in time.
 - Compression and encryption at rest, and roles with privileges.
-- External [plug-ins](doc/client/04-plugins.md) of many kinds, storage
+- External [plug-ins](doc/client/07-plugins.md) of many kinds, storage
   engines, index methods, data types and functions among them, run as
   processes of their own and installed from signed packages.
 - A [native protocol](doc/client/05-protocol.md) over TCP with TLS, Unix
   sockets or Windows named pipes, and a
-  [client library](doc/client/02-library-connections.md) that pools
+  [client library](doc/client/04-library-connections.md) that pools
   connections and chooses among several servers.
 - [Monitoring](doc/operator/11-monitoring.md) of connections, statements,
   tables and indexes.
@@ -87,8 +88,9 @@ cargo xtask verify       # every check a change must pass
 
 ## Documents
 
-- [doc/](doc/README.md) holds the manuals, a User's Guide, the SQL
-  Reference, an Operator's Guide, the Client Reference and Specialized Data.
+- [doc/](doc/README.md) holds the manuals, the User's Guide, the SQL
+  Reference Manual, the Operator's Guide, the Client Reference and
+  Specialized Data, with their appendices.
 - [VERSIONING.md](VERSIONING.md) covers releases, alpha, and the versions
   of the file formats and the protocol.
 - [CONFORMANCE.md](CONFORMANCE.md) says what is implemented of the

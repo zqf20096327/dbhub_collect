@@ -2,7 +2,7 @@
 
 Simpler Stock Management is a web application designed to help manage warehouse and shop stock efficiently. The application provides features for searching, sorting, updating, and transferring stock items between the warehouse and shops. Data is stored in a local SQLite3 database.
 
-**Warning**: This is a beta release. Deploy to production at your own risk (see the steps in [Security](#Security), below).
+**Warning**: This is a beta release. Deploy to production at your own risk (see the steps in [Security](#Security), below). The app **MUST NOT** be run without a TLS-terminating reverse proxy, such as NGINX, in front of it.
 
 This is an entire rewrite of the earlier (pre-V5) 'Simple Stock Management' app, from scratch. Little-used functionality has been removed and the code is now simpler and [more maintainable](#what-changed). The earlier legacy version is now unmaintained, however the code may still be accessed in the [legacy_v4 branch](https://github.com/consciousuniverse/simple-stock-management/tree/legacy_v4).
 
@@ -14,12 +14,14 @@ A focused AI security review (carried out over two passes) was undertaken for th
 
 A further AI security review for the v5.4.0-beta release found two low-risk issues, both now fixed: the warehouse, shop and transfer lists could be sorted by any database field, which let a shop user work out which items other shops had requested and roughly how much stock they held; and the Pipfile named a deprecated third-party `dotenv` package instead of `python-dotenv`.
 
+A further AI security review for the v5.5.0-beta release found no high or medium severity issues. Acting on its low-risk findings, the release removes every address, page and API action the app does not use (including the browsable API and Django's built-in password reset by email pages, which nothing in the app linked to), adds a three-strikes lockout to the change password pages, stops notification emails being written to the log file, limits the size of spreadsheet uploads, keeps every quantity within what the database and spreadsheets store exactly, names a missing environment variable at startup instead of crashing, and fixes two timing problems with cancelling and sending transfer requests. A further review of the release's own changes found no new issues.
+
 This is **not** a substitute for a professional third-party audit, and the app has not undergone one. Undiscovered vulnerabilities may still exist. **Please continue to deploy conservatively**:
 
 - Deploy on a server that has **no access** to your primary systems, or indeed any system where compromise could reveal personally identifiable information or other sensitive data (for example, a standalone VPS machine).
 - Remember to remotely back up the sqlite database.
 - Keep the Python dependencies updated to the latest versions, to ensure patching of any discovered vulnerabilities (this may be achieved through your python package manager, such as pip, uv or pipenv).
-- Run behind a TLS-terminating reverse proxy (see the installation steps below); with `DEBUG=False` the app enables secure cookies, HSTS and HTTPS redirection, and expects the proxy to set the `X-Forwarded-Proto` header.
+- **The app MUST NOT be run without a TLS-terminating reverse proxy (such as NGINX) in front of it, and gunicorn must listen only on a Unix socket or on localhost, so that every request passes through the proxy.** The app relies on the proxy for TLS: with `DEBUG=False` it sets secure cookies, HSTS and HTTPS redirection, and trusts the `X-Forwarded-Proto` header to tell it which requests arrived over HTTPS, so the proxy must set that header itself rather than pass on the client's (in NGINX, `proxy_set_header X-Forwarded-Proto $scheme;`). Protections added at the proxy, such as the admin IP restriction below, also do not apply to requests that reach gunicorn directly.
 - Limit the admin section to your own IP address at the reverse proxy, as it can change any user, password or setting. For example, with NGINX:
 
    ```nginx
@@ -45,6 +47,7 @@ This is **not** a substitute for a professional third-party audit, and the app h
 - **Login/Logout**: Users can log in and log out of the application.
 - **User Status**: Displays the logged-in user's status.
 - **Brute Force Protection**: Manager & shop user logins protected from brute-force login attempts.
+- **Change Password**: Users can change their own password from the dashboard (switched on or off with `ALLOW_PW_CHANGE` in the .env file). A wrong current password counts as a failed login, so three in a row log the user out and lock the account, as at the login page; the admin section's change password page works the same way.
 
 ### Stock Management
 
@@ -56,6 +59,8 @@ This is **not** a substitute for a professional third-party audit, and the app h
   - If records exist in the spreadsheet but not in the database, they are added to the database.
   - If records on the spreadsheet differ, the database is updated.
   - If records already in the database are not present on the spreadsheet, they are deleted from the database (this is optional and may be configured though a checkbox on the system admin page).
+  - Spreadsheets larger than the maximum upload size set on the system admin page (2 MB by default) are refused, because loading a spreadsheet takes roughly 85 times its file size in memory; keep the limit low on a server with little memory.
+  - Quantities must be whole numbers from 0 to 2,147,483,647; an upload containing any other quantity is refused, with a message naming the row.
   - Excel spreadsheets may be uploaded either in the system default schema (i.e., what you get when you download the warehouse and shop inventories), or in a custom schema. If uploading a custom schema, a conversion function file may be added to translate your spreadsheet columns into the system schema (an example custom function is included).
 - **Customise Pagination**: Change displayed rows per table through the system admin page.
 
@@ -111,10 +116,10 @@ The backend is still Django Rest Framework, while the frontend is now plain old 
 - Set up your forwarding (reverse proxy) web server, and configure 'systemd' to run gunicorn. As an example: by creating this file `/etc/systemd/ssm-gunicorn.service` with this content:
 
     ![Example systemd file](github_assets/image.png)
-    - Terminate TLS at the reverse proxy and ensure it sets/forwards the `X-Forwarded-Proto: https` header. With `DEBUG=False` the app enables secure cookies and HTTPS redirection and relies on this header (via `SECURE_PROXY_SSL_HEADER`) to recognise secure requests; without it you may see redirect loops or cookies that fail to set.
+    - Terminate TLS at the reverse proxy and ensure it sets the `X-Forwarded-Proto` header itself, replacing any value sent by the client (see [Security](#security)). With `DEBUG=False` the app enables secure cookies and HTTPS redirection and relies on this header (via `SECURE_PROXY_SSL_HEADER`) to recognise secure requests; without it you may see redirect loops or cookies that fail to set.
     - The app sends a Content-Security-Policy that allow-lists the jQuery and Bootstrap CDN hosts referenced by the templates. If you change those CDN URLs, update `CONTENT_SECURITY_POLICY` in `ssm/settings.py` to match.
 - Do the database migrations, i.e., from the project root run: `python manage.py makemigrations`, `python manage.py makemigrations stock_manager`,  then `python manage.py migrate`.
-    - When upgrading to a release whose notes say it changes the database (v5.4.0-beta does), back up the database, then run `python manage.py makemigrations stock_manager` and `python manage.py migrate` again.
+    - When upgrading to a release whose notes say it changes the database (v5.4.0-beta and v5.5.0-beta do), back up the database, then run `python manage.py makemigrations stock_manager` and `python manage.py migrate` again.
 - Start the 'systemd' service, and enable at boot: `systemctl start ssm-gunicorn` and `systemctl enable ssm-gunicorn`.
 - Create the superuser, i.e., from the project root run: `python manage.py createsuperuser`.
 - Login to the admin section with your superuser (e.g., <https://your-site.domain/admin>) and create your superadmin user, warehouse manager user, and shop users.
@@ -122,7 +127,7 @@ The backend is still Django Rest Framework, while the frontend is now plain old 
 - Still in the admin section, create the 'managers', 'shop_users' and 'receive_mail' user groups.
 - It's recommended to assign all 'SSM | App Configuration' permissions to the 'managers' group.
 - Assign the warehouse manager user to the 'managers' group, the shop users to the 'shop_users' group, and those managers who you wish to receive notification emails to the 'receive_mail' group.
-- Still in the admin section, head to SSM > App Configuration > Configuration Options to switch on/off uploads, upload deletions, notification emails and shop user cancellations.
+- Still in the admin section, head to SSM > App Configuration > Configuration Options to switch on/off uploads, upload deletions, notification emails and shop user cancellations, and to set the maximum upload size.
     - Shop users cannot cancel a transfer request once they have sent it, unless 'Allow shop user cancellations' is switched on. It is off by default, because managers may be emailed the request and dispatch it before they see a cancellation in the app. Managers can always cancel.
 - If you wish to use the notification email feature, you'd need an account with a mail provider. The installation described here uses Sparkpost, but this may be changed in the settings provided the correct version of Anymail is installed (via Pip or Pipenv).
 
@@ -174,7 +179,7 @@ Simpler Stock Management is licensed under the GPLv3. See the [LICENSE](LICENSE)
 
 ## Current Version
 
-v5.4.0-beta
+v5.5.0-beta
 
 See the [release notes](RELEASE_NOTES.md) for what changed.
 

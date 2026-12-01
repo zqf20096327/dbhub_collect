@@ -25,23 +25,28 @@ no shared code.
 
 | Page | Content |
 |---|---|
-| **Overview** | Car render, battery, range, charging state, doors/windows/lock, climate, position, last trip and charge, 48 h chart |
-| **Trips** | Derived trips, day/month views, search, map, notes, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe) |
+| **Overview** | Car render, battery or fuel level, electric and total range, charging state, doors/windows/lock, climate, position, last trip and charge, 48 h chart |
+| **Trips** | Derived trips, day/month views, search, map, notes, electric and fuel use, refuel flag, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe) |
 | **Charges** | Sessions with energy, AC/DC, Home/Public, charging curve, cost, CSV export |
-| **Prices** | Your kWh prices (home, public AC, public DC) and home position; costs recalculate everywhere |
+| **Prices** | Your kWh prices (home, public AC, public DC), a fuel price per litre or kilogram, and home position; costs recalculate everywhere. Optional [evcc](https://evcc.io) link prices home charges with their real cost and solar share |
 | **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](docs/INSIGHTS.md#projected-range)) |
+| **Fuel** | Fuel use per trip and month, average consumption, fuel cost, AdBlue range for diesels |
 | **Control** | Charging on/off, charge limit and mode, charging profiles, climate, auxiliary heater, ventilation |
-| **Statistics** | Monthly distance, energy, cost and consumption; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](docs/INSIGHTS.md)); a **Parked** tab with the battery lost while parked ([how it is computed](docs/ACTIVITY.md#parked-loss)) |
+| **Statistics** | Monthly distance, electric or fuel consumption, cost split into electricity and fuel; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](docs/INSIGHTS.md)); a **Parked** tab with the battery lost while parked ([how it is computed](docs/ACTIVITY.md#parked-loss)) |
 | **Map** | Places the car stood and charged |
 | **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](docs/ACTIVITY.md#the-timeline)) |
 | **Places** | Named places with radius, colour and per-place prices; visits, days, parked time and cost per place ([how places work](docs/PLACES.md)) |
-| **Settings · System** | Units, language, capacity, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](docs/ACTIVITY.md#data-quality)) |
+| **Settings · System** | Units, language, battery capacity, tank size and fuel unit, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](docs/ACTIVITY.md#data-quality)) |
+
+Mate recognises the drivetrain from what the API reports (electric, plug-in hybrid, hybrid, petrol, diesel, CNG, LPG)
+and shows only what applies: a diesel has no Charges or Battery page, an electric car no Fuel page, a plug-in hybrid
+both. Full support for hybrids, CNG and LPG is still a follow-up.
 
 Also: Home Assistant via MQTT Discovery, [signed webhooks](docs/WEBHOOKS.md), a JSON API, CSV export, database backup, demo mode, and fifteen languages: Catalan, Czech, Danish, Dutch, English, Finnish, French, German, Hungarian, Italian, Norwegian, Spanish, Swedish, Turkish and Ukrainian ([how to add a language](docs/TRANSLATIONS.md)).
 
 ## Screenshots
 
-From the built-in demo (`DEMO=1`): a fictional Enyaq with 60 days of history, no account and no network.
+From the built-in demo (`DEMO=1`): a fictional Enyaq with 60 days of history, no account and no network. `DEMO_CARS=3` adds a Superb iV plug-in hybrid and an Octavia TDI diesel.
 
 | Overview | Trips |
 |:--:|:--:|
@@ -187,8 +192,14 @@ The API returns **one live reading per request** and a short command list. It ha
   (the status line shows when the next check happens). Details are on the **System** page.
 - **Not offered, because the API cannot:** lock/unlock, honk/flash, wake-up, outside temperature, maintenance and
   warning lights, battery health (an estimate is shown instead), push updates, sending a destination to the car.
-- **Battery capacity** is not reported; enter it in Settings to get energy, consumption and costs.
+- **Battery capacity** is not reported; enter it in Settings to get energy, consumption and costs. A plug-in hybrid
+  needs its own capacity: the global default is meant for electric cars and is not used for it.
+- **Tank size and fuel price** are not reported either; a fuel car needs both in Settings and Prices to turn the fuel
+  level into consumption and cost. Without a fuel price, fuel cost and the total show as unknown, never as 0.
 - **Costs** come from your prices; they are estimates unless you enter a charge's real total.
+- **evcc** (optional, Settings, next to Home Assistant): tells solar charging from grid charging at home, so home
+  charges cost what they really cost. Mate reads this from evcc instead of rebuilding it, using only local requests that
+  need no evcc login. See [evcc](#evcc) below.
 - **The API key expires.** Mate shows the date and warns two weeks ahead.
 
 ## Configuration
@@ -199,7 +210,7 @@ The API returns **one live reading per request** and a short command list. It ha
 | `COOKIE_SECURE` | off | `true` forces the `Secure` flag on the session cookie (HTTPS). |
 | `API_TOKEN` | unset | Bearer token so scripts can call the JSON API without a session. |
 | `SETUP_CODE` | generated | Your own first-run setup code; then no `setup-code.txt` is written. |
-| `DEMO` / `DEMO_CARS` | off / `1` | Fictional car(s) with 60 days of history, no account, no network. `DEMO_CARS=2` adds a second car. |
+| `DEMO` / `DEMO_CARS` | off / `1` | Fictional car(s) with 60 days of history, no account, no network. `DEMO_CARS=2` adds a second Enyaq; `DEMO_CARS=3` gives the Enyaq, a PHEV and a diesel instead. |
 | `MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASSWORD` | unset, `1883`, empty | Home Assistant fallback for older installs; dashboard settings win. |
 | `MQTT_PREFIX` | `skoda_mate` | Discovery and topic prefix. |
 
@@ -243,19 +254,37 @@ place names to the URL you enter, which may be in your own network.
 ## Home Assistant
 
 Set it up under **Settings → MQTT**: broker address, port, user, password (encrypted), **Test connection**, live status,
-no restart. Mate then creates a device per car through MQTT discovery with about 35 entities: battery, range, charging,
-odometer, doors and windows, position, Mate's last trip and last charge, current place, parked loss, projected range and
-data-quality count. For other tools it can publish one topic per value, and it publishes events to `…/events`. Control buttons and a charge-limit slider are
+no restart. Mate then creates a device per car through MQTT discovery with the entities that car supports: battery,
+electric range and charging for electric cars and plug-in hybrids, fuel level and fuel range for fuel cars, and for all
+cars total range, odometer, doors and windows, position, Mate's last trip (with fuel use and cost) and last charge,
+current place, parked loss, projected range and data-quality count. For other tools it can publish one topic per value, and it publishes events to `…/events`. Control buttons and a charge-limit slider are
 opt-in (**Allow commands from Home Assistant**); starting the auxiliary heater is not available over MQTT. There is no
 lock entity, because the API cannot lock.
 
 Entities, dashboard and automation examples, troubleshooting: [docs/HOME-ASSISTANT.md](docs/HOME-ASSISTANT.md).
 
+## evcc
+
+With PV at home, a kWh charged from your own solar surplus costs only the feed-in tariff you give up, while a kWh
+from the grid costs the full price. [evcc](https://evcc.io) already knows which is which: it supports practically every
+wallbox, follows the PV surplus and meters every session. Škoda Mate uses that knowledge instead of building its own
+meter or inverter integration, and it deliberately stops there. It does not rebuild evcc or mirror its features;
+evcc is a mature product, and its own interface remains the place for charging plans and everything else.
+
+What Mate takes from evcc is small: the sessions with their real price and solar share, and the loadpoint state. As a
+small convenience it also offers evcc's three basic charge modes (Off / Smart / Fast) on Overview and Control, plus
+Target SoC and Min SoC on Control, so a switch to fast charging does not mean changing apps while Mate is open. All of
+it uses local API requests that evcc answers without a login; Mate never calls anything that needs evcc's admin
+password. Set it up under
+**Settings → Energy manager (EMS)**; without it, none of this is visible and every charge is priced from your tariff.
+
+Details, the exact endpoints and how sessions are matched: [docs/EVCC.md](docs/EVCC.md).
+
 ## Several cars
 
 Up to **5 cars** with one API key that covers all of them (choose all cars when creating it). Add VINs during setup, or
 add and remove cars under Settings. Each car has its own data, quota (Škoda counts per car) and battery capacity. With
-two or more a car switcher appears in the header. Try it: `DEMO=1 DEMO_CARS=2`.
+two or more a car switcher appears in the header. Try it: `DEMO=1 DEMO_CARS=3` for a BEV, PHEV and diesel.
 
 ## Development
 

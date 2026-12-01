@@ -547,6 +547,13 @@ There are some differences compared to Oracle, however:
 * next_item_type knows about TIMESTAMP (type 13)
 * PostgreSQL doesn't know about the RAW type, use bytea instead
 
+Pipes are shared by all databases of the cluster. Text items are converted
+from the encoding of the sending database to the encoding of the receiving
+database by unpack_message_text (an error is raised for characters that have
+no equivalent in the receiving encoding). Pipe names are compared byte by
+byte; when the name of a pipe is not valid in the encoding of the current
+database, dbms_pipe.db_pipes shows its non-ASCII bytes as '?'.
+
 == Package dbms_alert
 
 Another means of inter-process communication.
@@ -554,6 +561,16 @@ Another means of inter-process communication.
 Signals are delivered only when the signaling transaction commits. Signals
 queued after a savepoint are discarded if that savepoint is rolled back;
 releasing a savepoint defers delivery until the outer transaction commits.
+
+Messages are stored in the orafce shared memory, which is also used by
+dbms_pipe. A message can be at most 82687 bytes long. When the shared
+memory is full at the time of commit, the signal is not delivered and a
+warning is reported (the transaction itself commits).
+
+Alerts are shared by all databases of the cluster. A message is converted
+from the encoding of the signaling database to the encoding of the receiving
+database by waitone and waitany (an error is raised for characters that have
+no equivalent in the receiving encoding).
 
 ----
 -- Session A

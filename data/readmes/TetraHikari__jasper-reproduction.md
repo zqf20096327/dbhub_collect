@@ -9,11 +9,23 @@ This repository reproduces the main claims of Jasper, a storage advisor that joi
 | Claim | Paper | Ours |
 |---|---|---|
 | C1 sync overhead on OLAP (Fig 1b), TP:AP 1:1 / 10:1 | +16.5% / +74.4% | 4 wh: +2.0% / +7.0%; 50 wh: −1.2% / +1.8% → not reproduced |
-| C2 completion time vs TiDB (Fig 6) | −20.72% to −40.59% | Jasper split+partitions at 50 wh: −4.9% (10:1@8), −4.5% (1:1@8), −3.7% (10:1@16) → direction holds, magnitude not |
-| C3 OLAP latency vs TiDB (Fig 7) | −39.7% | −5.4% / −1.0% / −1.9% → not reproduced |
+| C2 completion time vs TiDB (Fig 6) | −20.72% to −40.59% | 50 wh, all 7 settings: −2.6% to −4.9% with split + partitions, −1.9% to +1.6% with the split only (table below) → direction holds, magnitude not |
+| C3 OLAP latency vs TiDB (Fig 7) | −39.7% | 50 wh, split + partitions: −1.0% to −5.5% → not reproduced |
 | C4 search time (Table 2) | 348 s | 119–203 s for 6000 iterations; layouts differ across seeds |
 
-Raw numbers, summaries and plots are in `results/` (see `results/step3/summary_step3b.md` and `results/step3/plots/`).
+Completion time vs TiDB default at 50 wh (mean of 3 reps; TP:AP op ratio @ client threads):
+
+| Setting | Jasper split + partitions | Jasper split only |
+|---|---|---|
+| 10:1@8 | −4.9% | −1.9% |
+| 1:1@8 | −4.5% | −0.4% |
+| 1:10@8 | −4.0% | +0.5% |
+| 10:1@16 | −3.7% | +0.7% |
+| 1:1@16 | −3.9% | +1.6% |
+| 10:1@4 | −2.6% | +0.1% |
+| 1:1@4 | −2.9% | +0.8% |
+
+Raw numbers, summaries and plots are in `results/` (see `results/step3/summary_step3b.md` and `results/step3/plots/`). `results/step2_freshbox/` holds the fresh-machine check of `scripts/setup.sh` + `scripts/run_step2.sh` (2026-11-30): TiDB default 156.33 ± 2.51 s, Jasper split + partitions +2.4%, split only −0.7%, upstream SQL −1.2%.
 
 ## Requirements
 
@@ -33,11 +45,13 @@ git clone https://github.com/TetraHikari/jasper-reproduction ~/Jasper-repro
 cd ~/Jasper-repro
 
 # 1. Install packages + venv, clone upstream Jasper @ b173951 into ~/Jasper, start TiDB v8.1.0,
-#    smoke test, and load CH-benCHmark (4 warehouses) into database `ch`.
+#    smoke test, and load CH-benCHmark (4 warehouses) into database `ch` (about 3 min).
 LOAD_CH=1 bash scripts/setup.sh
 
-# 2. Step 2 at 4 warehouses (about 1 h): date fix, full MCTS search (6000 iterations, 3 runs),
-#    layouts, database builds, query checks, balanced benchmark (TiDB vs Jasper, with and without partitions).
+# 2. Step 2 at 4 warehouses (about 50 min): date fix, layouts, database builds, query checks,
+#    balanced benchmark (TiDB vs Jasper, with and without partitions). The MCTS search is skipped
+#    because its committed output (results/best_advisor_0717_6000.txt) is reused; add RERUN_ADVISOR=1
+#    to run it again (3 runs of 6000 iterations, about 2 min each).
 bash scripts/run_step2.sh
 
 # 3. Step 3 at 50 warehouses (about 5-6 h): load ch50, E1 (sync on/off), estimator metadata + seeded
@@ -51,7 +65,7 @@ bash scripts/run_step3.sh
 - `scripts/start_cluster.sh`: `TIDB_VERSION` (default `v8.1.0`).
 - `scripts/run_step2.sh`: `RERUN_ADVISOR=1` forces a new search, `ADVISOR_REPEATS` (default 1, which runs the 2 extra searches), `N`, `TPC`, `APC`, `REPS` (defaults 200, 4, 4, 3), and `RUN_NOPART` (default 1).
 
-All three steps can be re-run: finished stages and benchmark runs are skipped. The cluster keeps its data under `~/.tiup/data/jasper`. Restart it with `bash scripts/start_cluster.sh`, and stop it with `kill -INT $(pgrep -f tiup-playground)`.
+All three steps can be re-run. Finished stages (data load, date fix, search) are skipped, but the step 2 databases and benchmark runs are rebuilt and re-measured, and the new numbers overwrite the committed files in `results/step2/`, `layouts/` and `logs/`. Use `git diff` to compare your run with ours. The cluster keeps its data under `~/.tiup/data/jasper`. Restart it with `bash scripts/start_cluster.sh`, and stop it with `kill -INT $(pgrep -f tiup-playground)`.
 
 ## Repository layout
 
@@ -94,10 +108,6 @@ Folders:
 
 [CHANGES.md](CHANGES.md) lists all 63 deviations from the paper and the artifact, with the reason for each: environment, data, monitoring, search, layout application, workload driver, and the 50-warehouse scale-up.
 
-Known caveat: we ran these scripts step by step on the EC2 box. The full sequence `scripts/setup.sh` → `scripts/run_step2.sh` → `scripts/run_step3.sh` has not been run end to end on a fresh machine.
+Known caveat: we ran these scripts step by step on the EC2 box. `LOAD_CH=1 bash scripts/setup.sh` followed by `bash scripts/run_step2.sh` was later checked on a fresh r6i.4xlarge (Ubuntu 22.04) exactly as written above and finished without manual steps (setup 3 min, step 2 51 min). `scripts/run_step3.sh` has not been run end to end on a fresh machine.
 
 Some raw search logs (`results/step3/search/*/Output/jasper.log`, about 21 MB each) are left out of this repository because of their size. The search results (`best_advisor_0717_6000.txt`, `advisor.log`, `run.json`) are included.
-
-## Author
-
-Peeranat Patarakittisopol

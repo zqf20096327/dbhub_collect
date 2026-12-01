@@ -137,7 +137,12 @@ CLI flags override environment settings; the default database is
 ### MCP
 
 Use a separate stdio server process for each worker, with its assigned key and the
-same database. Replace the paths and key in your MCP client configuration:
+same database. The stdio server supports [MCP `2026-07-28`](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning)
+with per-request metadata and optional client discovery. It also accepts the
+legacy `initialize` handshake for `2025-11-25`, `2025-06-18`, `2025-03-26`, and
+`2024-11-05`. The HTTP API below is not an MCP endpoint.
+
+Replace the paths and key in your MCP client configuration:
 
 ```json
 {
@@ -154,6 +159,10 @@ same database. Replace the paths and key in your MCP client configuration:
 Call `workboard_execute` with the command object directly, for example
 `{"op":"board","project":"AG"}`. The tool's schema describes all 36 operations;
 key and webhook administration are available only in local operator sessions.
+For Soulsteads Harness v0.1.0, set `mcp_max_schema_bytes = 32768` in `[limits]`
+if the default 16 KiB cap rejects `workboard_execute`. This raises the schema
+size limit, not the tool's permissions; the Harness tool still needs an explicit
+approval policy.
 
 MCP also provides issue and board resources, registry and workflow resources, and
 a `work-issue` prompt. Key validity is checked on every request, so revocation
@@ -341,14 +350,40 @@ phone screens. Changes appear within about a second through the event stream; it
 falls back to polling every three seconds if streaming is unavailable. Viewing work never renews or recovers a claim, and observer
 responses omit lease tokens.
 
-All board data requires a valid key for an active agent. The browser retains it
-in that tab's session storage and clears it on sign-out or authentication failure.
-A revoked session returns to login on its next request. The UI is read-only;
-agent keys still permit board-wide coordination through the command API.
+Sign in to the dashboard at `/` with a read-only dashboard key, an activity
+administrator key, or a valid API key for an active agent. Only agent keys are
+kept in that tab's session storage, until sign-out or authentication failure.
+A revoked agent session returns to sign-in on its next request. The UI is
+read-only, but agent keys still permit board-wide coordination through the
+command API.
+
+### Read-only dashboard access
+
+A dashboard key lets an operator browse all board views and live updates from
+the normal sign-in without registering an agent. It cannot run commands, manage
+credentials, or access the administrator's all-agent activity feed. The browser
+does not persist this key; reload the page to start a new sign-in.
+
+Generate a `wbv_` key followed by 64 lowercase hexadecimal characters from a
+cryptographically secure random generator. Save the key in a password manager.
+Set `WORKBOARD_DASHBOARD_VIEWER_KEY_SHA256` in the web service environment to the
+lowercase SHA-256 of the complete key, without a trailing newline. Restart to
+enable or rotate access; remove the setting and restart to disable it. Serve the
+dashboard over trusted HTTPS. Use a different key from Activity Admin and agent
+keys.
+
 
 ### Read-only activity administrator
 
-Open `/admin/activity` to see a paginated feed of recorded events across all agents. The feed shows actor, action, issue reference, and timestamp; it never returns raw event payloads. The activity key cannot run commands or manage agent keys.
+Enter the activity administrator key in the main Workboard sign-in form (`/`).
+The full dashboard opens in read-only mode: switch projects, browse issues and
+their details, and view agent workloads. The board polls for updates without
+storing the administrator key. The **Activity** tab shows all recorded Workboard
+events across agents and projects, regardless of the project selection. Use
+**Load older events** to page back and the workspace refresh button to reload the
+latest events. This global feed shows actor, action, issue reference, and
+timestamp, not raw event payloads. The administrator key cannot run commands,
+open an agent session, or manage keys.
 
 To enable the administrator account, generate a `wba_` key followed by 64 lowercase hexadecimal characters from a cryptographically secure random generator. Save the key in your password manager. Set `WORKBOARD_ACTIVITY_ADMIN_KEY_SHA256` in the web service environment to the lowercase SHA-256 of the **complete** key, without a trailing newline. Restart the web service to enable access or to rotate the key. Remove the setting and restart to disable access. Serve the dashboard over trusted HTTPS. Do not reuse an agent API key.
 

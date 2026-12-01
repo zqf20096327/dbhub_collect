@@ -100,7 +100,7 @@ The core plugin is dependency-free. Heavier optional extras (embedding model, PD
 
 ```
 /rtfm:install-embeddings    # FastEmbed ONNX (~85 MB), semantic + hybrid search
-/rtfm:install-pdf           # pdftext only (~50 MB), fast text extraction
+/rtfm:install-pdf           # pdftext + pdfplumber (~60 MB), text and ruled tables
 /rtfm:install-pdf-full      # + marker-pdf + CPU-only torch (~1.5 GB), complex layouts
 ```
 
@@ -283,7 +283,7 @@ RTFM works anywhere your project isn't just code:
 - **Native Claude Code plugin** — `/plugin install rtfm@roomi-fields/rtfm`, auto-init per project
 - **Pure-Python MCP server** — 0 external deps, no `mcp` SDK / `pydantic` / native binaries
 - **Cross-platform** — Linux, macOS, Windows, WSL (only requires Python ≥ 3.10 on PATH)
-- **14 MCP tools** — search, context, expand, graph, history, sync, tags, ...
+- **15 MCP tools** — search, context, expand, graph, history, sync, tags, ...
 - **Manual install fallback** — `pip install rtfm-ai` for Cursor, Codex, Claude Desktop chat, any other MCP client
 - **CLI + Python API** — scriptable for pipelines
 - **Non-invasive** — doesn't touch your code, doesn't replace your editor
@@ -371,6 +371,7 @@ See [JSON schema mappings](docs/json-mappings.md) for the full reference, and [R
 | `rtfm_tag_chunks` | Add tags to specific chunks                           |
 | `rtfm_remove`     | Remove a file from the index                          |
 | `rtfm_graph`      | Show dependency graph for a source (imports, links)   |
+| `rtfm_verify`     | Check a quotation stands word for word on its page    |
 | `rtfm_history`    | File version history and memory snapshots             |
 | `rtfm_coverage`   | What the index holds against what is on disk          |
 

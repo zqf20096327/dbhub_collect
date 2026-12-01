@@ -149,7 +149,7 @@ and other agents:
 - **Context7 MCP**: library ID `/kirimatt/goncordia`. With the
   [Context7 MCP server](https://github.com/upstash/context7) installed, add
   `use context7` or `use library /kirimatt/goncordia` to your prompt.
-  Versions are indexed per release (`/kirimatt/goncordia/v2.11.0`).
+  Versions are indexed per release (`/kirimatt/goncordia/v2.11.1`).
 - **Plain text, no MCP**: [context7.com/kirimatt/goncordia/llms.txt](https://context7.com/kirimatt/goncordia/llms.txt)
   (add `?topic=EnqueueTx` to narrow it) and
   [goncordia.docs7.io/llms.txt](https://goncordia.docs7.io/llms.txt).
@@ -180,7 +180,7 @@ See [the MCP guide](https://goncordia.docs7.io/mcp).
 Requires Go 1.26 or newer.
 
 ```bash
-go get github.com/kirimatt/goncordia/v2@v2.11.0
+go get github.com/kirimatt/goncordia/v2@v2.11.1
 ```
 
 Pick a driver:
@@ -610,6 +610,8 @@ so rescue does not duplicate healthy long-running work. `Shutdown(ctx)` stops
 new claims, keeps active heartbeats alive, and returns `ctx.Err()` if the drain
 does not finish. Cancelling the pool context yields an interrupted claim without
 consuming an attempt.
+
+See the [graceful shutdown guide](https://goncordia.docs7.io/graceful-shutdown) for a runnable API and worker pair and the order to stop them.
 
 Create the pool with `NewWorkerPoolChecked` when configuration errors must be
 reported before startup. The source-compatible `NewWorkerPool` reports the same
@@ -1094,11 +1096,18 @@ cs := goncordia.NewCronScheduler(d, []goncordia.PeriodicJob{
 
 `core.Cron` accepts standard five-field expressions and evaluates calendar
 boundaries in the supplied location, including daylight-saving transitions.
-Pass `nil` to use UTC. Invalid expressions return an error during setup.
+Pass `nil` to use UTC. Invalid expressions return an error during setup, as do
+expressions that never occur, such as `0 9 31 2 *`.
 
 ### Notes
 
 - The scheduler fires each job on the **first tick** after `Start`, then respects the interval.
+- A custom process-local schedule requests that first run by returning a zero time.
+  After that run, a zero time means there is no next occurrence to enqueue.
+  The scheduler reports that to `ErrorHandler` once and skips the job from then on.
+- Because of that first run, a process-local job is enqueued on every process start.
+  Give a rare schedule, such as a yearly or leap-day job, a stable `ID` and `StartAt`
+  so it runs only on its calendar occurrences.
 - A job with an empty `ID` uses that legacy process-local behavior. For durable
   scheduling, provide a stable `ID` and `StartAt`; the first occurrence is
   `Schedule.Next(StartAt)`.

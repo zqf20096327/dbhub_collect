@@ -1,0 +1,289 @@
+<h1 align="center"><img src="build/icon.svg" width="112" alt="DeckRush"/><br>DeckRush</h1>
+
+<p align="center">
+	<a href="README.md">English</a>
+	&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+	<a href="README_zh.md">简体中文</a>
+</p>
+
+<p align="center" style="color:gray;">
+	A local, single-user courseware speed reader: page-by-page explanations and page-bound Q&A for PDF, PPTX and DOCX.
+</p>
+
+<p align="center">
+	<img src="https://img.shields.io/badge/Language-TypeScript-3178c6?logo=typescript&logoColor=white" alt="TypeScript">
+	<img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-informational?logo=electron&logoColor=white" alt="Platform">
+	<img src="https://img.shields.io/badge/License-AGPL--3.0-blue?logo=opensourceinitiative&logoColor=white" alt="License">
+	<img src="https://img.shields.io/github/stars/EduNovaTeam/DeckRush?style=flat&label=Stars&color=FFC700&logo=github&logoColor=white" alt="Stars">
+	<img src="https://img.shields.io/github/forks/EduNovaTeam/DeckRush?style=flat&label=Forks&color=60adff&logo=git-fork&logoColor=white" alt="Forks">
+	<img src="https://img.shields.io/github/v/release/EduNovaTeam/DeckRush?color=32cd32&label=Release&logo=github-actions&logoColor=white" alt="Release">
+	<img src="https://img.shields.io/github/last-commit/EduNovaTeam/DeckRush?color=rebeccapurple&logo=git&logoColor=white" alt="Last Commit">
+	<img src="https://img.shields.io/github/commit-activity/m/EduNovaTeam/DeckRush?style=flat&color=FF69B4&logo=github" alt="Commit Activity">
+	<img src="https://img.shields.io/github/languages/code-size/EduNovaTeam/DeckRush?style=flat&color=blueviolet" alt="Code Size">
+</p>
+
+## Project Overview
+
+DeckRush is a desktop app for speed-reading courseware on your own computer.
+Open a PDF, PowerPoint (`.pptx`) or Word (`.docx`) file and the workspace splits into three columns:
+
+- the **explanation column** — a streamed explanation of the focused page, one per page;
+- the **preview** — the whole document laid out vertically, with zoom and page jumps;
+- the **chat column** — questions bound to the current page, with quotes from the page or the explanation.
+
+There is no account and no cloud storage: courseware, sessions and learning memory stay in a local data directory, and only the OpenAI-compatible model you configure is contacted (plus one release lookup on GitHub at startup, see [Privacy](#privacy)).
+
+> The model provider receives the page text, page screenshot, conversation history and relevant learning memory of each request you send. Read [Privacy](#privacy) before pointing DeckRush at a hosted model.
+
+## Screenshots
+
+<p align="center" width="100%">
+	<img src="docs/screenshots/workspace.png" width="45%" alt="Workspace: explanation, preview and chat">
+	&nbsp;
+	<img src="docs/screenshots/thinking.png" width="45%" alt="Chat answer with its reasoning expanded">
+	<br><sub>Workspace — page explanation, preview and a question about the page; the model's reasoning expanded above its answer</sub>
+</p>
+
+<p align="center" width="100%">
+	<img src="docs/screenshots/memory.png" width="45%" alt="Settings: Memory tab">
+	&nbsp;
+	<img src="docs/screenshots/dark-theme.png" width="45%" alt="Workspace in the Rosé Pine Moon theme">
+	<br><sub>Settings → Memory with profile entries the model saved; the Rosé Pine Moon theme</sub>
+</p>
+
+## Features
+
+### Reading
+
+- PDF, PPTX and DOCX up to 100 MB, one file per session; PowerPoint and Word files are rendered locally
+- The whole document is laid out vertically; the page nearest the centre of the preview is the focused page, and clicking a page pins the focus
+- Ctrl/⌘ + wheel or pinch zooms from 20% to 400% around the pointer; clicking the page number in the bottom-left corner jumps to a typed page
+- Both side columns can be dragged wider or narrower and collapsed; their widths and collapsed state are remembered
+
+### Explanations
+
+- **Explain this page** streams a Markdown explanation of the focused page, with LaTeX formulas
+- The request carries the page screenshot and its text; explanations can be stopped and regenerated, and are kept per page
+- Explanations are written in the interface language and never show the model's reasoning
+
+### Questions
+
+- Every question is bound to the page it was asked on
+- The chat column has tabs at the top: each tab is a separate conversation, named after its first question. **+** opens a new one; when the tabs do not fit they scroll sideways. The model sees only the open tab's questions (explanations are shared by all tabs), and different tabs can answer at the same time. Closing a tab with questions takes a second click and deletes them
+- Select text in the preview or in an explanation and click **Quote**; the quotes are sent with the question (4 by default, see **Settings → Chat**)
+- The screenshot button on the left of the input box dims the learning area: drag to frame any part of it (the preview, an explanation, the chat) and confirm; the screenshots go with the question as images (3 per question by default, see **Settings → Chat**). The button is disabled when the question model does not accept images
+- When the model needs more context it can read the text of the pages before and after the current one through a tool call (5 on each side by default, see **Settings → Chat**), with at most two model requests per question
+- With a thinking model, the reasoning is saved with the answer and shown collapsed above it as **Reasoning**
+- Long conversations are compacted: older turns are summarized once the history exceeds its budget, and the latest turns stay verbatim
+
+### Translation
+
+- The translate button at the bottom-right of the preview translates the courseware in place; click it again to hide the translation. Hovering over it opens the options: **Show original**, **Source language** (detect automatically or one of 20 languages) and **Translate to** (the system language or a chosen one)
+- With **Show original** on, the preview shows two columns, the original on the left and the translation on the right; with it off, the translation takes the place of the original text
+- PDF translations are drawn over the page in the surrounding colours; PowerPoint and Word translations replace the text in a copy of the rendered pages, keeping fonts, colours and bullets. Text inside images is not translated, and the button is disabled for files without enough text
+- Only the visible pages and two pages on either side are translated, at most two at a time. Translations are cached per page and target language, so reopening a page does not call the model again
+- Translated text can be quoted like the original
+
+### Sessions
+
+- One session per courseware; the sidebar creates, searches (by session name, file name and message text), renames and deletes sessions, with a two-step confirmation for deletion
+- Reopening a session returns to the page you left
+
+### Learning memory
+
+- From your questions DeckRush gradually records who you are — background, goals, preferences (the profile) — and what you are working on (memory notes)
+- Explanations and answers take the relevant memory into account; while answering a question the model can also save or look up memory directly
+- Settings → Memory lists the profile entries and memory notes: edit, disable, restore or roll back an entry, inspect or unlink its evidence, delete a note
+- Recording and using memory are two separate switches (see [Capability switches](#capability-switches))
+
+### Interface
+
+- Interface language: 中文 / English, or follow the system
+- 18 themes, Rosé Pine Dawn by default
+- External links open in the system browser
+
+## Installation
+
+### Prebuilt packages
+
+DeckRush needs no installation. Packages are attached to [GitHub Releases](https://github.com/EduNovaTeam/DeckRush/releases); until the first release is published, build them yourself (see [Build from source](#build-from-source)).
+
+| System | File | Run |
+| --- | --- | --- |
+| Windows 10 / 11 (x64) | `DeckRush-<version>-win-x64-portable.exe` | Double-click |
+| macOS (Apple silicon / Intel) | `DeckRush-<version>-mac-arm64.zip` / `-mac-x64.zip` | Unzip and open `DeckRush.app` |
+| Linux (x64) | `DeckRush-<version>-linux-x86_64.AppImage` | `chmod +x`, then run |
+
+Each release also carries `SHA256SUMS` for checking the downloads (for example `sha256sum --check --ignore-missing SHA256SUMS`).
+
+The packages are **not code-signed**, so the first launch is blocked:
+
+- **Windows**: on "Windows protected your PC", click "More info" → "Run anyway".
+- **macOS**: when the app cannot be opened, go to System Settings → Privacy & Security and click "Open Anyway" at the bottom of the page.
+
+### Build from source
+
+```bash
+git clone https://github.com/EduNovaTeam/DeckRush.git
+cd DeckRush
+npm ci
+npm run install:web   # dependencies of frontend/ (also copies the PDF.js assets)
+npm run dist          # package for the current system into release/
+```
+
+### Requirements
+
+- Building: Node.js 24.15 or later (`node:sqlite`) and npm
+- Running a package: nothing else; Electron ships with it
+- An OpenAI-compatible model endpoint; the model used for explanations should accept image input. A local server (for example a vision model in Ollama) keeps everything on your computer
+
+## First Run and Data Directory
+
+On first launch, open Settings (bottom-left) → Model and fill in the default model before explaining or asking.
+
+Data is stored in the first of:
+
+1. `--data-dir <path>` on the command line
+2. the `DECKRUSH_DATA_DIR` environment variable
+3. **portable mode** — a folder named `data` next to the program: next to the `.exe` on Windows, the `.AppImage` on Linux, or `DeckRush.app` on macOS
+4. the system default:
+
+| System | Default location |
+| --- | --- |
+| Windows | `%APPDATA%\DeckRush` |
+| macOS | `~/Library/Application Support/DeckRush` |
+| Linux | `~/.config/DeckRush` |
+
+For portable mode on macOS, move `DeckRush.app` out of Downloads with Finder before opening it; otherwise macOS runs it from a temporary location and the `data` folder next to it is not found.
+
+The data directory holds:
+
+- `deckrush.db` — SQLite database: sessions, explanations and messages (with the model's reasoning), translations, learning memory and settings (including API keys)
+- `documents/` — the original courseware files
+- `attachments/` — screenshots sent with questions (removed with their session; screenshots never sent are cleaned up on the next start)
+- `browser/` — the window's browser profile
+- `port` — the last local port, reused so the window keeps its cached theme and language
+
+## Configuration
+
+### Models
+
+Settings → Model holds a **Default model** and any number of additional models (**Add model**), each with:
+
+| Field | Notes |
+| --- | --- |
+| API base URL | Prefix of the OpenAI-compatible API, usually ending in `/v1` (not the full `/chat/completions`) |
+| API key | Hidden as dots; the eye icon reveals it |
+| Model | Model id sent to the endpoint |
+| Context window | Token budget used for history and compaction |
+| Reasoning effort | Optional; `none` disables thinking, other levels are sent as the model supports them |
+| Supports image input | On by default; turn off for text-only models |
+| Supports tool calls | On by default; turn off for models without tool calling |
+
+Under **Feature models**, each feature can pick a model from a dropdown. Every feature uses the default model unless you pick another, and a picked model without an API base URL or model id also falls back to the default model:
+
+| Feature | Used for |
+| --- | --- |
+| Explain | **Explain this page** |
+| Question | Answers in the chat column |
+| Context compaction | Summarizing older turns |
+| Memory extraction | Turning accumulated conversations into memory candidates |
+| Memory consolidation | Merging candidates into the profile |
+| Translation | Translating the preview |
+
+### Chat
+
+**Settings → Chat** controls what goes along with each question:
+
+| Setting | Default | Range |
+| --- | --- | --- |
+| Courseware context (pages before / after the focused page) | 5 / 5 | 0–20 each |
+| Screenshots per question | 3 | 1–10 |
+| Quotes per question | 4 | 1–20 |
+
+**Explain this page** always uses 5 pages on each side. Screenshots are sent as images; some model APIs limit the number of images per request.
+
+### Capability switches
+
+| Switch | When off |
+| --- | --- |
+| Supports image input (per model) | Only page text is sent, no page screenshot; scanned courseware cannot be explained, and questions cannot carry screenshots |
+| Supports tool calls (per model) | Nearby pages' text is attached to the question and the model is called once; the model cannot save or look up memory |
+| Context compaction (Settings → Model) | History is no longer summarized; only the latest complete turns within budget are kept |
+| Record learning memory (Settings → Memory) | No memory is extracted from conversations, and the model cannot add, edit or delete memory; existing memory is kept |
+| Use learning memory in answers (Settings → Memory) | Explanations and answers no longer include memory, and the model cannot look it up |
+
+## Privacy
+
+- Courseware, sessions, explanations and messages (with the model's reasoning), screenshots, learning memory and settings (including API keys) stay in the local data directory. API keys are stored in plain text in the local database and shown in Settings only on request.
+- Data leaves your computer only when you click **Explain this page**, send a question or turn on translation: the page text, page screenshot, the screenshots attached to the question, conversation history and relevant learning memory go to the model endpoint you configured, and translation sends only the text of the pages it translates. While recording learning memory is on, accumulated conversations are also sent in the background to the models chosen for memory extraction and consolidation.
+- The app's local server listens on the loopback address (127.0.0.1) only and rejects requests from other web pages.
+- At startup the desktop app asks GitHub once for the latest DeckRush release (`api.github.com/repos/EduNovaTeam/DeckRush/releases/latest`). The request carries no data of yours (GitHub sees your IP address and the DeckRush version); if a newer version exists, the new-conversation page shows a notice in its top right corner linking to the release page. Nothing is downloaded or installed automatically; a failed lookup is ignored.
+
+## Notes
+
+- Command line: `--data-dir <path>` is the only flag.
+- Environment variables: `DECKRUSH_DATA_DIR` (data directory); `DECKRUSH_MODEL_BASE_URL`, `DECKRUSH_MODEL_ID` and `DECKRUSH_MODEL_API_KEY` fill in the default model only while its base URL is still empty; `MODEL_TIMEOUT_MS` (default `120000`), `MODEL_OUTPUT_TOKENS` (default `4096`) and `MODEL_EXPLAIN_OUTPUT_TOKENS` limit model requests.
+- One instance runs per data directory; launching again with the same directory brings the existing window to the front.
+- Packages are produced for Windows x64, macOS arm64 / x64 and Linux x64.
+
+## Tech Stack
+
+- Desktop shell: Electron, packaged with electron-builder (Windows portable, macOS zip, Linux AppImage)
+- Local server: Hono + `node:sqlite`; courseware files stored on disk
+- Model calls: Vercel AI SDK (`@ai-sdk/openai-compatible`) + Zod
+- Interface: Vue 3 + Vite + Naive UI + vue-i18n, Ionicons 5
+- Documents: PDF.js; vue-office for PPTX / DOCX, modern-screenshot for their page images
+- Markdown: markdown-it + KaTeX + highlight.js, sanitized with DOMPurify
+- Tests: Vitest, @vue/test-utils, Playwright
+
+## Development
+
+```bash
+npm ci
+npm run install:web   # dependencies of frontend/ (also copies the PDF.js assets)
+npm run dev           # local server on http://127.0.0.1:3000, data in ./.data
+npm run dev:web       # in another terminal: UI dev server on http://127.0.0.1:5180 (/api proxied to 3000)
+```
+
+```bash
+npm run build         # UI (frontend/dist) and main process (dist-electron/)
+npm start             # open with Electron
+npm run dist          # package for the current system into release/
+```
+
+`frontend/` is the interface, `src/server/` the local server and `src/main/` the Electron main process, which starts the server and opens it in a window; `npm run dev` runs the same server. `npm run dev` also reads `DECKRUSH_PORT`, `DECKRUSH_STATIC_DIR` and `DECKRUSH_ALLOWED_ORIGINS`.
+
+```bash
+npm run typecheck
+npm run lint
+npm test                        # server and main process (Vitest)
+npm run test:web                # interface components and logic (Vitest)
+npx playwright install chromium
+npm run test:e2e                # browser acceptance against a deterministic model stand-in; no real key needed
+```
+
+The real-model acceptance test covers explanations, questions with and without tools, reasoning, learning memory, the English interface and text-only requests. Pass the key through the environment only:
+
+```bash
+E2E_REAL_MODEL=1 E2E_MODEL_BASE_URL=https://<endpoint>/v1 E2E_MODEL_ID=<model> E2E_MODEL_API_KEY=<key> npm run test:e2e
+```
+
+The model's output is saved under `test-results/browser/`; the database in `test-results/e2e-data/` then contains the key, so delete it afterwards.
+
+CI runs on every push to `main` and every pull request: `check.yml` runs the type check, lint, build and an unpacked Linux package; `test.yml` runs the server tests on Linux, Windows and macOS, then the interface tests and the browser acceptance tests on Linux.
+
+To release, set the new version with `npm version <x.y.z> --no-git-tag-version`, commit it to `main` and push the tag `v<x.y.z>`. `release.yml` checks that the tag matches `package.json` and is on `main`, runs both gates, builds the Windows, macOS and Linux packages and publishes them with `SHA256SUMS` to GitHub Releases. Running `release.yml` manually is a dry run that keeps the packages as workflow artifacts.
+
+## License
+
+Copyright (C) 2026 白鞋油 (professor-lee)
+
+DeckRush is licensed under [AGPL-3.0-only](LICENSE).
+
+Third-party components and their licenses are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+---
+## Star History
+
+[![Star History Chart](https://api.star-history.com/image?repos=EduNovaTeam/DeckRush&type=date&legend=top-left)](https://www.star-history.com/?repos=EduNovaTeam%2FDeckRush&type=date&legend=top-left)

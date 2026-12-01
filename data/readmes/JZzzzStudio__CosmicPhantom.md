@@ -49,22 +49,30 @@ CP 的边界也很明确：它不是云端多租户平台，不把在线 LLM 摘
 前提：Node.js 22.5+、Git。GPU 不是必需条件；没有本地向量模型时仍可使用词法检索。
 
 ```bash
-git clone https://github.com/JZzzzStudio/CosmicPhantom.git CosmicPhantom
-cd CosmicPhantom
-npm install
+git clone https://github.com/JZzzzStudio/cosmic-phantom.git
+cd cosmic-phantom
+npm run demo:memory
+```
+
+演示只用合成数据和离线关键词检索，不安装第三方依赖，结束后清理临时实例。逐步命令见[首条记忆演示](docs/FIRST-MEMORY.md)。
+
+代码仓自检：
+
+```bash
 node --experimental-sqlite memory-cli.js verify --root .
 ```
 
-这是代码仓的自检，不会自动带入个人会话数据。要使用已有实例，应按部署环境配置数据根和来源，再执行：
+要使用已有实例，应按部署环境配置数据根和来源，再执行：
 
 ```bash
 node --experimental-sqlite memory-cli.js verify --root <CP_ROOT>
 node resume-context.js fingerprint --root <CP_ROOT>
 ```
 
-需要本地语义检索时，再准备模型和向量库：
+需要本地语义检索时，先安装可选运行时，再准备模型和向量库：
 
 ```bash
+npm install
 node embed.js fetch --root <CP_ROOT>
 node embed.js build --root <CP_ROOT>
 ```
@@ -103,13 +111,13 @@ node embed.js build --root <CP_ROOT>
 
 候选默认不会进入普通检索、自动注入、身份卡或恢复胶囊。确认后会保留来源指针、作用域和确认人/时间，便于后续审计。
 
-明确写入旧版长期记忆时，仍可使用兼容入口；它不写入三域产品目录：
+顶层 `add` 创建待审、未归类候选，并传入 `--scope` 和 `--source-ref`。旧参数 `--source` 仍可作为 `--source-ref` 的别名。
 
 ```bash
-node --experimental-sqlite memory-cli.js add "明确要长期保留的内容" --scope workspace --root <CP_ROOT>
+node --experimental-sqlite memory-cli.js add "待审候选" --scope workspace --source-ref 'manual:example' --root <CP_ROOT>
 ```
 
-三域 P1 目前作为隔离的新 API/CLI 运行：只写 `candidates/unclassified/`、`domains/` 和 `data/memory-audit/`。未归类候选不参与检索；新检索必须明确指定域或显式跨域。旧版 `search`、`inject` 和根级候选命令保持原行为；三域活跃记忆暂不进入默认检索/注入。创建、归类、确认、编辑、暂缓、恢复、拒绝和纠错都要求 `--user-confirmed --actor <id>`。三域规格仍为 draft，真实旧数据迁移未实现。
+三域候选先保存在 `candidates/unclassified/`，归类后先预览，再由用户确认进入活跃记忆。标准事件可通过 `candidate distill-events --three-domains` 提取待审候选。手动运行 `domains candidate create`、归类、确认、编辑、暂缓、恢复、拒绝和提交纠错都要求 `--user-confirmed --actor <id>`。默认 `search` 和 `inject` 读取项目域的工作区记忆及偏好域的全局记忆；知识域和其他域、作用域组合需通过显式检索访问。旧版数据保留兼容入口，迁移须显式执行。
 
 ## 🔎 检索和证据
 
@@ -163,6 +171,20 @@ CP 不绑定任何主流 Agent，属于通用型 Agent 插件。任何接入端�
 + verify 不把失效机制报成正常
 ```
 
+## 🔒 隐私与私有实例
+
+公开仓只含代码、文档、合成样例和脱敏验收数字，不含个人会话、实例数据库或凭据。
+
+CP 默认是公开实例，不要求 GitHub 身份。需要把某个实例标记为私有仓库对应的写入域时，在实例根启用 `.cp/private.json`：
+
+```bash
+node --experimental-sqlite memory-cli.js auth login --repo <owner/repo> --owner <github-id> --agent <agent-id> --root <CP_ROOT>
+```
+
+登录会在线核对当前 GitHub 身份对该私有仓有推送权限，并签发绑定机器、Agent 和有效期的本机票据。之后写命令、MCP 写工具和数据同步都会先核验票据；换 Agent、换机器、票据过期或任何同步前都要重验。未认证时只读。`auth status` 查看状态，`auth logout` 撤销。默认不启用私有标记。
+
+票据防的是未认证 Agent 写入，不防本机操作系统用户。
+
 ## 🔧 常用命令
 
 ```bash
@@ -177,11 +199,13 @@ node --experimental-sqlite memory-cli.js candidate list --root <CP_ROOT>
 node --experimental-sqlite memory-cli.js candidate confirm <candidate-id> --root <CP_ROOT>
 node --experimental-sqlite memory-cli.js compatibility report --root <CP_ROOT>  # 只读检查旧根级记忆/候选的三域兼容状态
 
-# 隔离三域 P1（不接旧默认 search/inject）
-node --experimental-sqlite memory-cli.js domains candidate create --content "待审候选" --source-ref "manual:example" --user-confirmed --actor user --root <CP_ROOT>
+# 三域候选、确认和显式检索
+node --experimental-sqlite memory-cli.js candidate distill-events --three-domains --apply --root <CP_ROOT>
+node --experimental-sqlite memory-cli.js add "待审候选" --scope workspace --source-ref 'manual:example' --root <CP_ROOT>
 node --experimental-sqlite memory-cli.js domains candidate list --root <CP_ROOT>
 node --experimental-sqlite memory-cli.js domains candidate classify --id <candidate-id> --domain project --user-confirmed --actor user --root <CP_ROOT>
-node --experimental-sqlite memory-cli.js domains candidate confirm --id <candidate-id> --user-confirmed --actor user --root <CP_ROOT>
+node --experimental-sqlite memory-cli.js domains candidate preview --id <candidate-id> --root <CP_ROOT>
+node --experimental-sqlite memory-cli.js domains candidate confirm --id <candidate-id> --preview-hash <hash> --user-confirmed --actor user --root <CP_ROOT>
 node --experimental-sqlite memory-cli.js domains search --query "当前任务" --domain project --root <CP_ROOT>
 node --experimental-sqlite memory-cli.js domains search --query "当前任务" --cross-domain --root <CP_ROOT>
 # 单独运行隔离验收
@@ -198,6 +222,24 @@ node resume-context.js fingerprint --root <CP_ROOT>
 
 # 回归
 npm test
+```
+
+### 纠错与直接激活
+
+提交确认或纠错时，先核对预览，再使用各自返回的哈希。纠错预览和提交都使用同一个当前版本 ID 和相同内容。
+
+```sh
+node --experimental-sqlite memory-cli.js domains correct --id <current-version> --content "更正后的内容" --preview --root <CP_ROOT>
+node --experimental-sqlite memory-cli.js domains correct --id <current-version> --content "更正后的内容" --preview-hash <hash> --user-confirmed --actor user --root <CP_ROOT>
+```
+
+如果纠错已提交但未验证，用返回的新版本 ID 运行 `domains correct --verify --id <new-version>`。如果候选确认因遗留的锁中断，等锁清除后用原预览哈希原样重跑 `domains candidate confirm`。
+
+用户原本就明确要求立即写入活跃记忆时，使用单独的 `domains activate` 流程。`--source-ref` 可填写 `manual:<id>` 或现有的用户事件锚点。核对预览后，沿用相同的内容、域、作用域和来源，并以用户原本的明确请求为依据提交确认。
+
+```sh
+node --experimental-sqlite memory-cli.js domains activate --content "立即写入的内容" --domain preference --scope global --source-ref 'manual:example' --preview --root <CP_ROOT>
+node --experimental-sqlite memory-cli.js domains activate --content "立即写入的内容" --domain preference --scope global --source-ref 'manual:example' --preview-hash <hash> --user-confirmed --actor user --root <CP_ROOT>
 ```
 
 ## 📁 仓库结构
@@ -220,10 +262,12 @@ npm test
 ## ⚠️ 当前限制
 
 - 事件身份、来源替换、完整隐私删除和跨作用域保护仍在持续硬化，不宣称已经达到生产级完备。
+- 私有实例授权是可选开关，默认关闭；启用后离线写入只在票据有效期内成立。
 - 本地向量检索是可选增强层，当前质量必须用固定题集与词法基线同集比较。
+- 三域迁移保证实体搬移、来源和回滚记录，不等于逐卡正文复核。
 - 召回率、端到端答对率和读者上限不是同一个指标，不能混用。
 - 单人本地系统不等于多租户权限系统；`scope` 是内容作用域，不是账号权限。
-- 关系图默认不参与答案生成，避免弱关联扩散为噪声。
+- 关系图和主题树是派生导航，可能滞后于当前活跃卡，默认不参与答案生成。
 
 ## 📚 继续阅读
 

@@ -1,0 +1,225 @@
+# KNIGA
+
+<p align="center">
+  <img src="docs/kniga-book-3d.svg" alt="KNIGA: an ASCII-art leather book with a gold title, spinning in 3D" width="396">
+</p>
+
+<p align="center">
+  <a href="https://github.com/tejuaee/kniga/actions/workflows/ci.yml"><img src="https://github.com/tejuaee/kniga/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/node-%E2%89%A522.13-3c873a" alt="Node 22.13+">
+  <img src="https://img.shields.io/badge/types-tsc%20strict%20(JSDoc)-3178c6" alt="Type-checked with tsc">
+  <img src="https://img.shields.io/badge/API%20coverage-97%25-brightgreen" alt="API line coverage 97%">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
+
+**Your reading life is scattered across a notes app, a spreadsheet, and memory. KNIGA puts it in one place.** It's
+a self-hostable social reading diary for readers who want to log every book, rate it in half stars, write reviews
+(with spoiler guards), and see what friends are reading, without handing their data to a big platform.
+
+<!--
+  DEMO GIF: record 10–15 s (log a book → rate it 4½★ → see it on your profile), save as docs/demo.gif (< 5 MB),
+  then uncomment:
+  <p align="center"><img src="docs/demo.gif" alt="KNIGA demo: logging a book, rating it, and seeing it on the profile" width="720"></p>
+-->
+
+---
+
+## Quick start
+
+You need **Node 22.13+**. That's all: no database server, no API keys.
+
+```bash
+git clone https://github.com/tejuaee/kniga.git
+cd kniga
+npm install
+npm run dev
+```
+
+1. Open **http://localhost:5173**.
+2. Click **Continue as dev guest** to look around straight away, or create an account. In development the
+   confirmation link is **printed in the API terminal** instead of emailed.
+3. Search for a book, log it, rate it, and open your profile.
+
+On first run, SQLite creates `data/kniga.db` and seeds a 56-book catalog. Run `npm run covers` to fetch cover
+images for it from Open Library.
+
+---
+
+## Features
+
+| Area              | What you can do                                                                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Accounts**      | Sign up, confirm your email, log in with email _or_ username, "keep me logged in", reset a forgotten password, sign in with Google, change username / email / password, delete the account |
+| **Search**        | Search the catalog by title, author or ISBN; misses fall back to Open Library and are saved to the catalog                                                                                 |
+| **Logging**       | Log a read with date, ½–5★ rating, review, spoiler flag, re-read flag, heart and tags                                                                                                      |
+| **Diary**         | Every log grouped by month, filterable by year, editable and deletable                                                                                                                     |
+| **Book page**     | Reader average (one active rating per reader), reader count, your own history, Want to read                                                                                                |
+| **Profile**       | Stats, ratings histogram, top tags, Top 4 favourites, recent activity and reviews                                                                                                          |
+| **Lists**         | Public or private ordered lists (up to 500 books), with reordering, likes, comments, and "Add to list" from any book page                                                                  |
+| **Social**        | Follow readers, an activity feed, like or dislike reviews, comment, and get notifications for likes, comments (on reviews and lists) and follows                                           |
+| **Critics**       | Ask to be verified as a critic with links to published reviews and a note, then follow the request's status                                                                                |
+| **Reader search** | Find members by username; prefix matches rank first                                                                                                                                        |
+
+---
+
+## System architecture
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI["React 18 SPA<br/>(Vite, React Router)"]
+  end
+
+  subgraph Server["Node.js process"]
+    direction TB
+    MW["Middleware<br/>requireJson · body limit · loadUser"]
+    R["Routers<br/>auth · books · logs · lists · users · social"]
+    DB["db adapter<br/>get / all / run / transaction"]
+    OL["open-library.js"]
+    MW --> R --> DB
+    R --> OL
+  end
+
+  UI -- "fetch /api/* (JSON, session cookie)" --> MW
+  DB --> SQLite[("SQLite<br/>node:sqlite")]
+  DB -.-> PG[("Postgres<br/>(DB_CLIENT=postgres)")]
+  OL -- "search.json, 5 s timeout" --> OpenLib["openlibrary.org"]
+```
+
+In development, Vite serves the app on :5173 and proxies `/api` to Express on :3001. In production
+(`npm run build && npm start`), one Express process serves both the API and the built app.
+
+### Repo layout
+
+```
+server/
+  app.js            createApp(db, options): wires middleware and routers (no I/O, so tests can build one per DB)
+  index.js          process entry: opens the DB and listens
+  auth.js           sign-up, login, sessions, email verification, password reset, rate limits
+  oauth.js          Google sign-in (OAuth code flow), account linking by email
+  account.js        settings: change password, email, username; delete account
+  critics.js        critic verification requests
+  books.js          catalog search (+ Open Library fallback), book pages, read / liked / want-to-read status
+  logs.js           diary entries: validation, tags, CRUD
+  lists.js          reading lists and their ordered items
+  users.js          profiles, stats, Top 4, member search, follows
+  social.js         feed, likes / dislikes, comments, notifications
+  open-library.js   the only module that talks to openlibrary.org
+  http.js           HttpError, async handler wrapper h(), parseId(), error handler
+  db/               adapters (sqlite.js, postgres.js), schemas, openDb(), one(), count()
+  types.d.ts        shared types for JSDoc (Db, Row, PublicUser, AppOptions …)
+  test/             node:test suites + harness.js (in-memory app per file)
+src/
+  pages/            one component per route
+  components/       shared UI (Stars, TagInput, LogModal, …) and their *.test.jsx
+  api.js            fetch wrapper → ApiError with field errors
+scripts/            Python generators for the ASCII-book SVGs in docs/
+design/             Figma links for the current screens (README) and the original profile mockup
+```
+
+---
+
+## Key design decisions
+
+**One database interface, two engines.** Every route talks to a 4-method interface (`get`, `all`, `run`,
+`transaction`), typed in `server/types.d.ts`. SQLite (built into Node, zero setup) is the default; Postgres or
+Supabase is one env var away. The SQL rules that keep both engines working are documented at the top of
+`server/db/index.js`, and CI type-checks both adapters.
+
+**JavaScript, checked like TypeScript.** The code is plain ESM with JSDoc types, checked by `tsc` (`strict` on the
+server). You get type safety without a build step for the server, and `node server/index.js` runs exactly the
+code you read.
+
+**Dependency injection over mocking.** `createApp(db, { openLibrary })` takes its database and its Open Library
+client as arguments. Tests give it an in-memory SQLite database and an "offline" Open Library, so they run in about
+a second with no network and no mocks of internals.
+
+**Security defaults, not add-ons.**
+
+- Passwords: scrypt with a per-user salt, NFKC-normalised, compared in constant time. Unknown users still run a
+  dummy hash, so response time doesn't reveal which accounts exist.
+- Sessions: 256-bit random tokens, stored **hashed**, in `HttpOnly`, `SameSite=Lax`, `Secure` (in production)
+  cookies.
+- CSRF: every state-changing request must be `application/json`. Browsers can't send that cross-site without a
+  CORS preflight, and the server never approves one.
+- Password reset links are single-use, expire after an hour, and end every session. Asking for one gives the same
+  answer whether or not the email has an account, and is rate limited per address and per IP.
+- Login and sign-up rate limits, a 100 KB body cap, LIKE-wildcard escaping, and errors that never leak internals.
+- The demo guest login is opt-in (`--dev-guest`) and refused outright when `NODE_ENV=production`. CI checks this.
+
+**Ratings that can't be gamed by re-logging.** A reader can log a book many times; their _active_ rating is the
+one on their most recent rated entry. Book averages count one rating per reader.
+
+<details>
+<summary><b>Database tables</b></summary>
+
+`users`, `sessions`, `email_verifications`, `password_resets`, `oauth_accounts`, `books`, `log_entries`, `tags`, `entry_tags`, `user_books` (read /
+liked / want-to-read without a log), `favorite_books` (Top 4), `follows`, `likes`, `dislikes`, `comments`,
+`notifications`, `lists`, `list_items`, `critic_requests`. See `server/db/schema.sqlite.sql`.
+
+</details>
+
+---
+
+## Running tests
+
+```bash
+npm test                # API (node:test, 95+ tests) + web components (Vitest + Testing Library)
+npm run test:coverage   # API coverage report; fails below 85% lines (currently ~97%)
+npm run check           # everything CI runs: lint, format, type-check, tests, build
+```
+
+- **API integration tests** (`server/test/*.test.js`) start a real server on a random port over an in-memory
+  database and drive it with a cookie-keeping `fetch` client, the same way a browser would.
+- **Unit tests** (`server/test/unit.test.js`) cover the rate limiter, password hashing, validation, cookie
+  parsing, both DB adapters (Postgres through a fake pool), and the Open Library client.
+- **Component tests** (`src/**/*.test.jsx`) cover the half-star rating input (mouse and keyboard), tag entry,
+  and the API client's error handling.
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push and pull request: lint, format
+check, type-check, tests on Node 22 and 24, a production build, and a smoke test of the production server.
+
+---
+
+## Configuration
+
+Copy `.env.example` to `.env`. Every variable is optional.
+
+| Variable        | Default                 | Purpose                               |
+| --------------- | ----------------------- | ------------------------------------- |
+| `PORT`          | `3001`                  | API port (and app port in production) |
+| `DB_CLIENT`     | `sqlite`                | `sqlite` or `postgres`                |
+| `DATABASE_PATH` | `data/kniga.db`         | SQLite file                           |
+| `DATABASE_URL`  | (none)                  | Postgres connection string            |
+| `APP_URL`       | `http://localhost:5173` | Base URL used in email links          |
+
+## Commands
+
+| Command                      | What it does                                                             |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `npm run dev`                | API on :3001 (with dev guest login) and web app on :5173                 |
+| `npm run build && npm start` | Production: one server on :3001 serves the API and the built app         |
+| `npm run covers`             | Fetch covers for catalog books that have none (Open Library, no API key) |
+| `npm run lint` / `format`    | ESLint / Prettier                                                        |
+| `npm run typecheck`          | `tsc` over server (strict), tests and web app                            |
+
+---
+
+## Roadmap
+
+- [x] Password reset
+- [ ] A real email provider (the mailer is a single `send()` to swap)
+- [ ] Postgres job in CI
+- [ ] Admin review of critic requests, and patron covers
+- [ ] Import from Goodreads CSV
+
+## Contributing
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) to get set up (it takes about two minutes) and
+see the conventions, and please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues
+privately: see [SECURITY.md](SECURITY.md).
+
+## Credits
+
+Built by Ш.Тэмүжин, С.Сүхбат and Т.Цэгц. Book data and covers come from [Open Library](https://openlibrary.org).
+Released under the [MIT License](LICENSE).

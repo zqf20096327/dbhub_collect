@@ -51,7 +51,7 @@ First launch on macOS: right-click the app and choose **Open** — the build is 
 docker compose -f deploy/docker-compose.yml up -d
 ```
 
-Host and web UI in two containers over one volume; an optional SearXNG profile keeps `web_search` on your own infrastructure. Updates: `docker compose -f deploy/docker-compose.yml pull && docker compose -f deploy/docker-compose.yml up -d` — the desk shows a toast and a Settings → Updates entry when a newer release exists.
+Host and web UI in two containers over one volume; an optional SearXNG profile keeps `web_search` on your own infrastructure. Updates: `docker compose -f deploy/docker-compose.yml pull && docker compose -f deploy/docker-compose.yml up -d` — the desk shows a toast and a Settings → Updates entry when a newer release exists. Served over HTTPS, the same UI installs on phones and tablets as an app — see [`docs/PWA.md`](docs/PWA.md).
 
 ### Server binaries and CLI
 
@@ -73,7 +73,7 @@ harnesys update               # self-update host/web binaries from the latest re
 2. **Open the desk** — the app starts a local host on `127.0.0.1:47474` and opens the UI. Data stays in `~/.harnesys`.
 3. **Add a model** — pick a provider from the catalog (OpenAI, Anthropic, Google, OpenRouter, Groq, local Ollama, …) or point at any OpenAI-compatible endpoint.
 4. **Give an agent a task** — pick a preset or draw a graph, write the task in chat, approve the steps you care about.
-5. **Grow into a fleet** — pair machines with the CLI, add cron schedules and label rules; the inbox collects what needs you.
+5. **Reach more machines** — add SSH hosts in Hosts for terminals, live file editing and a doctor, promote a host to a fleet node from the wizard, or pair workers with the CLI; cron schedules and label rules keep the inbox fed.
 
 ## What you get
 
@@ -82,6 +82,7 @@ harnesys update               # self-update host/web binaries from the latest re
 | **Runs you can audit** | Full transcript per run, question cards with fixed options, stop/restart at any point. |
 | **Agents you can shape** | Presets for agents and whole teams, graph editor with spawn/handoff/map/wait nodes, thirteen config categories. |
 | **A workspace built in** | Files, Monaco editor with LSP, git panel, real PTY terminals — next to the chat, for when the work is code. |
+| **Hosts you can reach** | Register SSH hosts with a Vault password or key, open terminals, edit remote files through live SFTP, attach SSH sources, run a doctor, and promote a host to a fleet node from a wizard. |
 | **Work while you sleep** | Cron schedules bind an agent + thread + permission mode; webhooks wake threads; label rules dispatch issues. |
 | **Memory that persists** | Pins, promoted facts, episodic logs, knowledge roots with hybrid full-text + vector search (RAG). |
 | **Extend everything** | Skills agents can author themselves, plugins from git/npm, `mcp.json` per org or project, hooks on 19 lifecycle events. |
@@ -110,6 +111,7 @@ harnesys update               # self-update host/web binaries from the latest re
 | [`apps/webui`](apps/webui) | Desk SPA: layout, realtime, theming |
 | [`apps/cli`](apps/cli) | CLI: commands, session files |
 | [`apps/desktop`](apps/desktop) | Tauri shell: sidecar, updater, builds |
+| [`docs/PWA.md`](docs/PWA.md) | Installable web app: manifest, service worker, HTTPS and proxy rules |
 | [`deploy/`](deploy) | Docker compose, Dockerfiles, SearXNG |
 | [`docs/external-addons`](docs/external-addons) | Build and install an add-on without the monorepo |
 
@@ -131,6 +133,14 @@ bun run build:cli      # build/harnesys
 bun run build:desktop  # Tauri bundles (dmg/nsis/appimage/deb)
 
 bun run release <semver>  # bump versions, tag, push
+```
+
+The same dev stand runs in a container against the production toolchain
+(Debian/glibc, chromium libs, git/node) with isolated state — see
+[`deploy/dev/README.md`](deploy/dev/README.md):
+
+```bash
+docker compose -f deploy/dev/docker-compose.yml up -d --build   # UI :5173, API :47473
 ```
 
 Monorepo layout (Bun workspaces):

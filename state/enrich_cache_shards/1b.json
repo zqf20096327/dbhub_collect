@@ -1,10 +1,10 @@
 {
  "thedotmack/claude-mem": {
-  "commit_7d": 172,
-  "commit_90d": 2573,
-  "rel_ver": "v17.1.0",
-  "rel_pub": "2026-11-29",
-  "rel_days": 0,
+  "commit_7d": 243,
+  "commit_90d": 2630,
+  "rel_ver": "v17.1.2",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -13,7 +13,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 143,
-  "enriched_at": "20261129",
+  "enriched_at": "20261201",
   "lang": {
    "TypeScript": 46,
    "JavaScript": 40,
@@ -23,15 +23,25 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261128",
-   "release": "20261129",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261126"
   },
   "rel_notes": [
    {
+    "t": "v17.1.2",
+    "d": "2026-11-30",
+    "n": "- **A backup restore can no longer lose a write made during the restore** (#6609, thanks @ZedingZhang). On macOS and Linux, a commit from another process between the safety copy and the database swap was lost. The restore now holds an exclusive SQLite lock from the checkpoint until the swap is done.\n- **A restore stops when its checkpoint helper fails unexpectedly** (#6611, thanks @ZedingZhang). An unexpected exit from the checkpoint helper was reported as a successful restore, which could reuse observation"
+   },
+   {
     "t": "v17.1.0",
     "d": "2026-11-29",
     "n": "## My Work, redesigned\n\nMy Work, Memory and setup now look and work like one app. (#6587, @thedotmack)\n\n- **One top bar everywhere:** My Work, Focus areas, Requests, Review Stack and My Rules, then Find work (Cmd K or Ctrl K), Memory and \"…\". On a phone the places sit in a bottom bar. Every page has its own address, so Back works.\n- **Home answers one question first:** how many requests are waiting on you. The first one leads with the thing to do.\n- **Requests** is its own page, with tabs for All, Needs y"
+   },
+   {
+    "t": "v17.1.1",
+    "d": "2026-11-29",
+    "n": "- **JSON import and export use `CLAUDE_MEM_WORKER_URL`** (#6529, thanks @ZedingZhang). Both scripts built the address from host and port even when the worker URL pointed elsewhere, so an import could land in the wrong database. An invalid URL now stops the command before the first request.\n- **Server Beta: the SQLite API-key prefix lookup is capped at 8 keys, like Postgres** (#6535, thanks @DeryFerd), so a known prefix cannot trigger unbounded key-derivation work."
    },
    {
     "t": "v16.1.6",
@@ -67,23 +77,15 @@
     "t": "v16.1.5",
     "d": "2026-11-25",
     "n": "- Eligible existing installs receive a dated holiday Cloud Sync offer from the new Messages from Claude-Mem queue on their next interactive startup. Each installation records the dispatch time locally. Agents can optionally acknowledge sharing the message with `claude-mem messages acknowledge <message-id>`.\n- The local memory timeline now offers eligible Claude-Mem users a 30-day Cloud Sync and remote Work Viewer trial with no credit card required. Dismissing the invitation hides it on that browser.\n- The r"
-   },
-   {
-    "t": "v16.1.4",
-    "d": "2026-11-25",
-    "n": "- Setup offers a 30-day Cloud Sync trial without a credit card. People installing directly or with an agent can choose a private, signed-in My Work view. Explicit local and custom sync settings are preserved.\n- The cloud viewer uses the current account to load synced work, evidence and review changes. Returning to a tab verifies the signed-in account before showing its contents. Retrying a save after a lost response reuses the same action ID.\n- During the trial, My Work offers optional guidance for trying c"
-   },
-   {
-    "t": "v16.1.3",
-    "d": "2026-11-24",
-    "n": "- **`claude-mem server jobs retry` no longer reports `requeued` for a job it did not publish** (#6439, thanks @HEOJUNFO). If Redis was unreachable, or the shell had no `CLAUDE_MEM_QUEUE_ENGINE=bullmq`, the command printed `\"outcome\": \"requeued\"` and exited 0, and the job never ran. It now moves the row back to `failed` with `retry_republish_failed`, prints the reason and exits 1, so the same command works once the queue is reachable.\n- **`POST /v1/events` answers 400 instead of 500 for data Postgres can nev"
    }
   ],
   "etag": {
-   "release": "W/\"88a16d8f3c7027038c5e85ecaa27ed018262eaec75fad66f44f3a23ca612ded0\"",
+   "release": "W/\"b69e4f72e2c2052740011ec8479d6f4aeee330cc454f84af2b778790a633d989\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-11-30",
+   "2026-11-29",
    "2026-11-29",
    "2026-11-26",
    "2026-11-26",
@@ -111,18 +113,16 @@
    "2026-11-12",
    "2026-11-12",
    "2026-11-12",
-   "2026-11-11",
-   "2026-11-11",
    "2026-11-11"
   ]
  },
  "porsager/postgres": {
   "commit_7d": 32,
   "commit_90d": 123,
-  "rel_ver": "v4.2.0",
-  "rel_pub": "2026-11-29",
-  "rel_days": 0,
-  "rel_n90": 4,
+  "rel_ver": "v3.4.10",
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -130,7 +130,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 77,
-  "enriched_at": "20261129",
+  "enriched_at": "20261201",
   "lang": {
    "JavaScript": 100
   },
@@ -138,9 +138,14 @@
    "lang": "20260929",
    "security": "20261126",
    "commit": "20261129",
-   "release": "20261129"
+   "release": "20261201"
   },
   "rel_notes": [
+   {
+    "t": "v3.4.10",
+    "d": "2026-11-30",
+    "n": "- A query that fails to build no longer breaks its connection  c9a09ce\r\n\r\n---\r\n\r\nhttps://github.com/porsager/postgres/compare/v3.4.9...v3.4.10"
+   },
    {
     "t": "v4.2.0",
     "d": "2026-11-29",
@@ -168,10 +173,11 @@
    }
   ],
   "etag": {
-   "release": "W/\"3019d28701e5ae20ec45beb76c0f527a69c624b700462d83d3eec80ac001ce47\"",
+   "release": "W/\"2573b389b140df70051ecdf993f07277d1ebdc2c9ea5a106df5bafe7914be29c\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-11-30",
    "2026-11-29",
    "2026-11-11",
    "2026-11-05",
@@ -205,11 +211,11 @@
   }
  },
  "ydb-platform/ydb": {
-  "commit_7d": 427,
-  "commit_90d": 6041,
+  "commit_7d": 418,
+  "commit_90d": 5994,
   "rel_ver": "26.2.1.16",
   "rel_pub": "2026-11-20",
-  "rel_days": 9,
+  "rel_days": 11,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -218,7 +224,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 233,
-  "enriched_at": "20261129",
+  "enriched_at": "20261201",
   "lang": {
    "C++": 53,
    "C": 25,
@@ -228,8 +234,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261127",
-   "release": "20261129",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261126"
   },
   "rel_notes": [
@@ -255,7 +261,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"d880f692a133f8d5b5afb11f5bb320db04c84421ece944e70ad22d1763495509\"",
+   "release": "W/\"1de6d694211af4b389ef0a46aedd509a0becfae48972b22a0cd7e297b5c21261\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -269,7 +275,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.5.41",
   "rel_pub": "2025-07-11",
-  "rel_days": 506,
+  "rel_days": 508,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -375,7 +381,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.0",
   "rel_pub": "2023-09-06",
-  "rel_days": 1180,
+  "rel_days": 1182,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -424,7 +430,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-11-04",
-  "rel_days": 25,
+  "rel_days": 27,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -571,7 +577,7 @@
   ],
   "rel_n90": 1,
   "rel_pub": "2026-11-16",
-  "rel_days": 13,
+  "rel_days": 15,
   "rel_pre": true,
   "rel_notes": [
    {
@@ -648,7 +654,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.9",
   "rel_pub": "2025-03-19",
-  "rel_days": 620,
+  "rel_days": 622,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -667,7 +673,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.2",
   "rel_pub": "2017-08-05",
-  "rel_days": 3403,
+  "rel_days": 3405,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -734,7 +740,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-04-02",
-  "rel_days": 241,
+  "rel_days": 243,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -755,7 +761,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-10-18",
-  "rel_days": 1138,
+  "rel_days": 1140,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -790,7 +796,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.9",
   "rel_pub": "2023-11-08",
-  "rel_days": 1117,
+  "rel_days": 1119,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -833,7 +839,7 @@
  "simonw/markdown-to-sqlite": {
   "rel_ver": "1.0",
   "rel_pub": "2021-06-13",
-  "rel_days": 1995,
+  "rel_days": 1997,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -881,7 +887,7 @@
  "kkrisz1/staruml-reverse-db": {
   "rel_ver": "v2.1.8",
   "rel_pub": "2023-08-27",
-  "rel_days": 1190,
+  "rel_days": 1192,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -899,7 +905,7 @@
  "dan-kimani/mysql-mongo-etl": {
   "rel_ver": "v1.4.0",
   "rel_pub": "2020-03-29",
-  "rel_days": 2436,
+  "rel_days": 2438,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -932,7 +938,7 @@
  "truenormis/savvy": {
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-09-08",
-  "rel_days": 82,
+  "rel_days": 84,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -966,7 +972,7 @@
  "daobab-projects/daobab-core": {
   "rel_ver": "Daobab",
   "rel_pub": "2023-11-29",
-  "rel_days": 1096,
+  "rel_days": 1098,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1074,7 +1080,7 @@
  "tikv/migration": {
   "rel_ver": "br-v1.0.2",
   "rel_pub": "2025-04-17",
-  "rel_days": 591,
+  "rel_days": 593,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1143,7 +1149,7 @@
  "epost/purescript-node-postgres": {
   "rel_ver": "v4.1.0",
   "rel_pub": "2017-12-16",
-  "rel_days": 3270,
+  "rel_days": 3272,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1162,7 +1168,7 @@
  "go-fries/fries": {
   "rel_ver": "v4.2.0",
   "rel_pub": "2026-09-14",
-  "rel_days": 76,
+  "rel_days": 78,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1209,7 +1215,7 @@
  "majiayu000/remem": {
   "rel_ver": "v0.6.98",
   "rel_pub": "2026-09-27",
-  "rel_days": 63,
+  "rel_days": 65,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1230,7 +1236,7 @@
  "datreant/MDSynthesis": {
   "rel_ver": "0.6.1",
   "rel_pub": "2016-05-17",
-  "rel_days": 3848,
+  "rel_days": 3850,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1434,7 +1440,7 @@
  "kowala-tech/kcoin": {
   "rel_ver": "3.0.0",
   "rel_pub": "2018-10-04",
-  "rel_days": 2978,
+  "rel_days": 2980,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1545,7 +1551,7 @@
  "elky84/light": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2022-01-02",
-  "rel_days": 1792,
+  "rel_days": 1794,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1578,7 +1584,7 @@
  "oracle-quickstart/oci-elastic": {
   "rel_ver": "v2.0",
   "rel_pub": "2022-02-01",
-  "rel_days": 1762,
+  "rel_days": 1764,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1596,7 +1602,7 @@
  "nativeapptemplate/nativeapptemplateapi": {
   "rel_ver": "v1.0.0-with-nfc",
   "rel_pub": "2026-04-23",
-  "rel_days": 220,
+  "rel_days": 222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1617,7 +1623,7 @@
  "ozankasikci/global-agent-memory": {
   "rel_ver": "v0.1.7",
   "rel_pub": "2026-08-31",
-  "rel_days": 90,
+  "rel_days": 92,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1651,7 +1657,7 @@
  "Dani3lSun/apex-plugin-videoplayer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2016-02-24",
-  "rel_days": 3931,
+  "rel_days": 3933,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1713,7 +1719,7 @@
  "HenryJi529/OpenMorningstar": {
   "rel_ver": "v0.2.14",
   "rel_pub": "2024-03-04",
-  "rel_days": 1000,
+  "rel_days": 1002,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1778,7 +1784,7 @@
  "oceanbase/spark-connector-oceanbase": {
   "rel_ver": "v1.5",
   "rel_pub": "2026-07-22",
-  "rel_days": 130,
+  "rel_days": 132,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1802,7 +1808,7 @@
  "gz08/database": {
   "rel_ver": "v1.0-final",
   "rel_pub": "2026-06-20",
-  "rel_days": 162,
+  "rel_days": 164,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1825,7 +1831,7 @@
  "huaweicloud-samples/database-dify-gaussdb": {
   "rel_ver": "v1.16.1-gaussdb",
   "rel_pub": "2026-08-15",
-  "rel_days": 106,
+  "rel_days": 108,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1843,8 +1849,8 @@
   }
  },
  "IoTKETI/Mobius": {
-  "commit_90d": 40,
-  "commit_7d": 0,
+  "commit_90d": 43,
+  "commit_7d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1859,14 +1865,18 @@
    "CSS": 2,
    "TypeScript": 2
   },
-  "enriched_at": "20260929",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20260929",
-   "release": "20260929",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20260929",
    "contrib": "20260929",
    "lang": "20260929"
-  }
+  },
+  "etag": {
+   "release": "\"4c13438c8d2b3df9d6cc1cfc9dc9028fb7a150accc879fc600124a8ed990767b\""
+  },
+  "rel_dates": []
  },
  "Magerko/TelegramHelper": {
   "rel_ver": null,
@@ -1891,7 +1901,7 @@
  "Linuxndroid/WhatsApp-Viewer": {
   "rel_ver": "v.1.0",
   "rel_pub": "2025-10-23",
-  "rel_days": 402,
+  "rel_days": 404,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1942,7 +1952,7 @@
   "commit_7d": 0,
   "rel_ver": "flink-connector-jdbc-dameng_20250331_(适用于v3.3及以上版本)",
   "rel_pub": "2025-03-31",
-  "rel_days": 608,
+  "rel_days": 610,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2746,7 +2756,7 @@
  "macolszewski/dbeast_manager": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-10-18",
-  "rel_days": 42,
+  "rel_days": 44,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -2793,7 +2803,7 @@
  "Paul0Franca/lurkqvd": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-10-24",
-  "rel_days": 36,
+  "rel_days": 38,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2837,9 +2847,9 @@
   }
  },
  "Flow-Steward/ext-data-oceanbase": {
-  "commit_90d": 22,
-  "commit_7d": 15,
-  "rel_ver": "v1.3.10",
+  "commit_90d": 40,
+  "commit_7d": 6,
+  "rel_ver": "v1.3.18",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -2847,22 +2857,30 @@
   "sec_ids": [],
   "contrib_n": null,
   "lang": {},
-  "enriched_at": "20261117",
+  "enriched_at": "20261201",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261201",
+   "release": "20261201",
    "security": "20261102",
    "contrib": "20261102",
    "lang": "20261102"
   },
   "etag": {
-   "release": "W/\"7177ba5862f9a0c637b636b6639cb3c47c1a919a9feddd6c8374275dc96706a6\""
+   "release": "W/\"e9c7fa43fa13835c52f0402174b6d0c8b09fd623b03362158ffef913ab20d65a\""
   },
-  "rel_pub": "2026-11-15",
-  "rel_days": 14,
-  "rel_n90": 11,
+  "rel_pub": "2026-11-30",
+  "rel_days": 1,
+  "rel_n90": 19,
   "rel_pre": false,
   "rel_dates": [
+   "2026-11-30",
+   "2026-11-26",
+   "2026-11-24",
+   "2026-11-21",
+   "2026-11-20",
+   "2026-11-20",
+   "2026-11-17",
+   "2026-11-17",
    "2026-11-15",
    "2026-11-13",
    "2026-11-13",
@@ -2877,6 +2895,46 @@
   ],
   "rel_notes": [
    {
+    "t": "v1.3.18",
+    "d": "2026-11-30",
+    "n": "## What's Changed\n* Centralize CodeQL scanning by @vasily-piksis in https://github.com/Flow-Steward/ext-data-oceanbase/pull/6\n* Update MySQL Go driver to v1.11.0 for v1.3.18 by @vasily-piksis in https://github.com/Flow-Steward/ext-data-oceanbase/pull/7\n\n\n**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.17...v1.3.18"
+   },
+   {
+    "t": "v1.3.17",
+    "d": "2026-11-26",
+    "n": "## What's Changed\n* Update reviewed native dependencies by @vasily-piksis in https://github.com/Flow-Steward/ext-data-oceanbase/pull/5\n\n\n**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.16...v1.3.17"
+   },
+   {
+    "t": "v1.3.16",
+    "d": "2026-11-24",
+    "n": "## What's Changed\n* Update Toolbox and reviewed dependencies for v1.3.16 by @vasily-piksis in https://github.com/Flow-Steward/ext-data-oceanbase/pull/3\n\n\n**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.15...v1.3.16"
+   },
+   {
+    "t": "v1.3.15",
+    "d": "2026-11-21",
+    "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.14...v1.3.15"
+   },
+   {
+    "t": "v1.3.14",
+    "d": "2026-11-20",
+    "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.13...v1.3.14"
+   },
+   {
+    "t": "v1.3.13",
+    "d": "2026-11-20",
+    "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.12...v1.3.13"
+   },
+   {
+    "t": "v1.3.12",
+    "d": "2026-11-17",
+    "n": "## What's Changed\n* build: update MySQL driver to v1.10.2 (1.3.12) by @vasily-piksis in https://github.com/Flow-Steward/ext-data-oceanbase/pull/2\n\n\n**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.11...v1.3.12"
+   },
+   {
+    "t": "v1.3.11",
+    "d": "2026-11-17",
+    "n": "## What's Changed\n* Rebuild grpc-gateway v2.34.0 in 1.3.11 by @vasily-piksis in https://github.com/Flow-Steward/ext-data-oceanbase/pull/1\n\n## New Contributors\n* @vasily-piksis made their first contribution in https://github.com/Flow-Steward/ext-data-oceanbase/pull/1\n\n**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.10...v1.3.11"
+   },
+   {
     "t": "v1.3.10",
     "d": "2026-11-15",
     "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.9...v1.3.10"
@@ -2885,53 +2943,13 @@
     "t": "v1.3.9",
     "d": "2026-11-13",
     "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.8...v1.3.9"
-   },
-   {
-    "t": "v1.3.8",
-    "d": "2026-11-13",
-    "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.7...v1.3.8"
-   },
-   {
-    "t": "v1.3.7",
-    "d": "2026-11-13",
-    "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.6...v1.3.7"
-   },
-   {
-    "t": "v1.3.6",
-    "d": "2026-11-11",
-    "n": "**Full Changelog**: https://github.com/Flow-Steward/ext-data-oceanbase/compare/v1.3.4...v1.3.6"
-   },
-   {
-    "t": "v1.3.4",
-    "d": "2026-11-10",
-    "n": "Rebuilds the reviewed connector with the official, checksum-pinned Go 1.27.4 SDK, including current Go security and bug fixes.\r\n\r\nThe Toolbox 1.16.0 source, pinned module graph, approved profiles, parameter binding and existing connector safety/compatibility patches are preserved. Build provenance identifies the immutable bootstrap image, SDK installer and selected official SDK URL/hash; actual binary metadata is checked for Go 1.27.4.\r\n\r\nBoth Linux AMD64 and ARM64 packages passed native, compiler/module/pr"
-   },
-   {
-    "t": "v1.3.3",
-    "d": "2026-11-10",
-    "n": "Migrates to exact Toolbox v1.16.0 (06ea49d9a487a72c22419b5a8d5c22c11f0d7485), pinned Go 1.27.3 and reviewed current dependencies. Preserves the existing fixed stdio database profiles, bound query values, execute-once writes and resource limits. Unused prompt/file/text registrations are excluded and startup update checks are disabled."
-   },
-   {
-    "t": "v1.3.2",
-    "d": "2026-11-10",
-    "n": "Validation: both architecture builds, native regression controls, extension and packaged tests, actual binary/provenance checks, catalog acceptance and exact-version OSV checks passed. Authenticated live database integration was not exercised.\nRebuilds Linux AMD64 and ARM64 with pinned Go 1.26.10 and the reviewed dependency security baseline. Preserves fixed database profiles, stdio behavior and existing Flow Steward safety patches."
-   },
-   {
-    "t": "v1.3.1",
-    "d": "2026-11-02",
-    "n": "Official OceanBase artwork with recorded source attribution replaces the generic icon. Release version metadata and instructions are aligned. Existing provider operations and runtime dependencies are unchanged."
-   },
-   {
-    "t": "v1.3.0",
-    "d": "2026-11-02",
-    "n": "Standalone OceanBase connector with database-specific settings and a minimal OceanBase driver. Separate Linux AMD64 and ARM64 archives. Read and write operations; no triggers.\r\n\r\nExplicit password validation and direct/resolved environment secrets are supported. Validation: canonical Docker extension checks passed at the tagged commit: 159 passed, 72 skipped. Both archives passed catalog inspection. Live OceanBase service testing was not performed. Legacy extension ID retained for upgrade compatibility."
    }
   ]
  },
  "BalianWang/busytok": {
   "rel_ver": "v0.0.16",
   "rel_pub": "2026-07-15",
-  "rel_days": 137,
+  "rel_days": 139,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2975,7 +2993,7 @@
  "EnriqueMuhammad/Zephix-DBStudio": {
   "rel_ver": "v0.3.2",
   "rel_pub": "2026-11-01",
-  "rel_days": 28,
+  "rel_days": 30,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3118,7 +3136,7 @@
   },
   "rel_ver": "v2.12.0",
   "rel_pub": "2026-11-10",
-  "rel_days": 19,
+  "rel_days": 21,
   "rel_n90": 17,
   "rel_pre": false,
   "rel_none": false,
@@ -3247,7 +3265,7 @@
   },
   "rel_ver": "@tidblink/server@0.5.1",
   "rel_pub": "2026-11-20",
-  "rel_days": 9,
+  "rel_days": 11,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -3334,7 +3352,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 16,
+  "rel_days": 18,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3375,7 +3393,7 @@
   },
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-10-29",
-  "rel_days": 31,
+  "rel_days": 33,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -3452,7 +3470,7 @@
   },
   "rel_ver": "v0.10.1",
   "rel_pub": "2026-11-14",
-  "rel_days": 15,
+  "rel_days": 17,
   "rel_n90": 16,
   "rel_pre": false,
   "rel_none": false,
@@ -3553,7 +3571,7 @@
   },
   "rel_ver": "v0.0.1-alpha.9",
   "rel_pub": "2026-11-19",
-  "rel_days": 10,
+  "rel_days": 12,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -3636,7 +3654,7 @@
   },
   "rel_ver": "v0.9.37",
   "rel_pub": "2026-11-19",
-  "rel_days": 10,
+  "rel_days": 12,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3702,7 +3720,7 @@
   },
   "rel_ver": "v1.6.0",
   "rel_pub": "2025-07-06",
-  "rel_days": 511,
+  "rel_days": 513,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3732,7 +3750,7 @@
   },
   "rel_ver": "v1.0.0-beta",
   "rel_pub": "2026-11-17",
-  "rel_days": 12,
+  "rel_days": 14,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3764,6 +3782,34 @@
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
+  }
+ },
+ "leizz334/fastapi-beyond-CRUD": {
+  "etag": {
+   "release": "\"4c13438c8d2b3df9d6cc1cfc9dc9028fb7a150accc879fc600124a8ed990767b\"",
+   "security": "\"4c13438c8d2b3df9d6cc1cfc9dc9028fb7a150accc879fc600124a8ed990767b\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 74,
+   "Vue": 10,
+   "TypeScript": 8,
+   "JavaScript": 3,
+   "CSS": 2
+  },
+  "enriched_at": "20261201",
+  "dim_ts": {
+   "release": "20261201",
+   "security": "20261201",
+   "contrib": "20261201",
+   "lang": "20261201"
   }
  }
 }

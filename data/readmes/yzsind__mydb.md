@@ -10,7 +10,7 @@ Mixed transactional and analytical workloads, with native AI retrieval.
 
 [English](README.md) · [简体中文](readme_cn.md)
 
-[Download](https://github.com/yzsind/mydb/releases/tag/v1.0.4) · [Why MyDB](docs/why-mydb.md) · [Performance evaluation](#performance-evaluation) · [Testing](#testing) · [Quick Start](#quick-start) · [Built for AI Agents](#built-for-ai-agents) · [Documentation](docs/README.md) · [MySQL Compatibility](docs/mysql80-compatibility.md)
+[Download](https://github.com/yzsind/mydb/releases/tag/v1.0.5) · [Fast download in China](#quick-start) · [Why MyDB](docs/why-mydb.md) · [Performance evaluation](#performance-evaluation) · [Testing](#testing) · [Quick Start](#quick-start) · [Built for AI Agents](#built-for-ai-agents) · [Documentation](docs/README.md) · [MySQL Compatibility](docs/mysql80-compatibility.md)
 
 </div>
 
@@ -28,8 +28,8 @@ interfaces give services and agents direct access to the same engine. Automatic
 Zone Maps, online schema changes, and directly queryable backups reduce the
 work needed to tune access, evolve data structures, and inspect earlier data.
 
-MyDB 1.0.4 is a public-preview release intended for feature validation and controlled-environment evaluation.
-See the [1.0.4 release notes](docs/release-notes-1.0.4.md) for changes and upgrade requirements.
+This source checkout builds MyDB 1.0.5, a public preview for feature validation and controlled-environment evaluation.
+See the [1.0.5 release notes](docs/release-notes-1.0.5.md) for changes and migration requirements when upgrading from 1.0.4.
 
 | Core advantage | What it gives you |
 | --- | --- |
@@ -81,21 +81,22 @@ The benefit depends on data layout and selectivity. See the
 [feature overview](docs/feature-overview.md) for the mechanism and fallbacks.
 
 
-**MyDB vs. MySQL 8.0**, measured November 17, 2026:
+**MyDB 1.0.5 vs. MySQL 8.0.46 · December 1, 2026**
 
-| Workload | MyDB | MySQL | Advantage |
+| Workload | MyDB | MySQL | Throughput ratio or speedup |
 | --- | --- | --- | --- |
-| Point queries · 100M rows, 20 clients | 295,724 queries/s | 184,108 queries/s | **1.61x throughput** |
-| Read-only transactions · 100M rows, 20 clients | 13,522 transactions/s | 7,477 transactions/s | **1.81x throughput** |
-| TPC-H-derived analytics · SF=10, 22 query medians summed | 50.636 s | 1,205.299 s | **23.80x speedup** |
-| TPC-DS-derived analytics · SF=10, 84/99 matching on MyDB and MySQL | 92.427 s | 4,468.101 s | **48.34x speedup on that subset** |
-| Bulk import · TPC-H SF=10, `LOAD DATA LOCAL INFILE` | 37.281 s | 374.490 s | **10.04x speedup** |
+| Point queries · 100M rows, 20 clients | 362,229 queries/s | 209,711 queries/s | **1.73x throughput** |
+| Read-only transactions · 100M rows, 20 clients | 15,422 transactions/s | 7,951 transactions/s | **1.94x throughput** |
+| TPC-C-derived New-Order · 10 warehouses, 20 terminals | 136,094.80 commits/min | 117,943.00 commits/min | **1.15x throughput** |
+| TPC-H-derived analytics · SF=10, 22/22 matching queries | 51.334 s | 1,216.016 s | **23.69x speedup** |
+| TPC-DS-derived analytics · SF=10, 87/99 matching query files | 98.098 s | 4,614.178 s | **47.04x speedup on that subset** |
+| Bulk import · TPC-H SF=10, `LOAD DATA LOCAL INFILE` | 35.617 s | 370.317 s | **10.40x speedup** |
 
-Same 16-vCPU host, 10 GiB database memory limits, and durable commits.
-TPC-DS reports only matching MyDB/MySQL files; its subset differs from the
-historical three-engine subset. TPC-derived results are unaudited. See the
-[detailed comparison](docs/performance-comparison.md) for results, test
-conditions, result differences, and limitations.
+Both engines used the same 16-vCPU host, 10 GiB database memory limits, and
+durable commits. Analytical totals cover matching results. TPC-derived
+measurements are unaudited. For both scale factors, read-write and TPC-C
+results, per-query timings, and test conditions, see the
+[detailed comparison](docs/performance-comparison.md).
 
 **Cohere 1M HNSW**, November 24, 2026: 768-dimensional FLOAT32 cosine Top-100,
 with MyDB query-candidate memoization disabled.
@@ -136,9 +137,14 @@ separate [November 17 scheduled run in the predecessor repository](https://githu
 
 ## Quick Start
 
-Download prebuilt packages for macOS ARM64, Linux x86_64, and Windows x64 from the
-[1.0.4 release page](https://github.com/yzsind/mydb/releases/tag/v1.0.4), which also
-includes SHA256 checksums and platform validation details.
+Download a prebuilt package from the [MyDB 1.0.5 release page](https://github.com/yzsind/mydb/releases/tag/v1.0.5) or the Hangzhou OSS mirror. Verify its SHA-256 checksum before extracting it.
+
+| Platform or file | GitHub | Fast download in China (Hangzhou OSS) |
+| --- | --- | --- |
+| macOS Apple Silicon | [tar.gz](https://github.com/yzsind/mydb/releases/download/v1.0.5/mydb-1.0.5-macos-arm64.tar.gz) | [tar.gz](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.0.5/mydb-1.0.5-macos-arm64.tar.gz) |
+| Linux x86_64 (glibc 2.17+) | [tar.gz](https://github.com/yzsind/mydb/releases/download/v1.0.5/mydb-1.0.5-linux-x86_64.tar.gz) | [tar.gz](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.0.5/mydb-1.0.5-linux-x86_64.tar.gz) |
+| Windows x64 | [zip](https://github.com/yzsind/mydb/releases/download/v1.0.5/mydb-1.0.5-windows-x86_64.zip) | [zip](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.0.5/mydb-1.0.5-windows-x86_64.zip) |
+| SHA-256 checksums | [SHA256SUMS](https://github.com/yzsind/mydb/releases/download/v1.0.5/SHA256SUMS) | [SHA256SUMS](https://yzsind-mydb.oss-cn-hangzhou.aliyuncs.com/release/v1.0.5/SHA256SUMS) |
 
 ### Run a downloaded binary
 
@@ -263,7 +269,7 @@ verification details, Windows limitations, and distribution scope.
 
 ## Architecture
 
-![MyDB product architecture: MySQL, optional REST SQL and MCP access; shared SQL engine with online DDL, hybrid retrieval and external AI model calls; native heap storage, Zone Maps, HNSW and IVF; MVCC transactions and time travel; unified memory, sessions, security and metadata; queryable backups, native WAL replication and MySQL ROW/FULL binlog integration](assets/mydb-architecture.svg)
+![MyDB product architecture: MySQL, optional REST SQL and MCP access; shared SQL and GQL engine with online DDL, hybrid retrieval, external AI model calls, property graphs and transactional GraphRAG; native heap storage, graph adjacency indexes, Zone Maps, HNSW and IVF; MVCC transactions and time travel; unified memory, sessions, security and metadata; queryable backups, native WAL replication and MySQL ROW/FULL binlog integration](assets/mydb-architecture.svg)
 
 ## REST SQL
 

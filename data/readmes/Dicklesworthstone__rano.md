@@ -133,10 +133,12 @@ Native monitoring has two backends with the same events and output:
 
 The monitor checks its backend before starting capture or creating SQLite/file output, and refuses with an actionable error (`backend_unavailable` in JSON diagnostics) if the check fails:
 
-- **Linux:** readable self process identity, descriptors, network namespace and the selected TCP/UDP tables.
+- **Linux:** readable self process identity, descriptors, network namespace and the selected TCP/UDP tables. IPv4-only kernels may omit `tcp6`/`udp6`; missing IPv4 tables, unreadable tables and invalid headers still fail explicitly. Socket-table headers are checked on every poll so a failed read cannot masquerade as all sockets closing.
 - **macOS:** its own process record, plus a loopback UDP probe socket (connected, never sent on) that must decode with the expected addresses, ports and protocol. A future kernel with a different socket record layout therefore fails closed instead of reporting zero sockets.
 
 Target-specific visibility failures during monitoring remain explicit observation errors and may coexist with valid observations of other targets. On macOS, an unprivileged observer cannot list the descriptors of other users' processes (root daemons, for example). Each such target is reported as an observation error, like an unreadable `/proc/<pid>/fd` on Linux.
+
+The running observer always excludes its own PID from monitored targets, including explicit PID selection and descendant expansion. Its `--pattern` arguments and PTR lookup sockets therefore cannot create apparent AI traffic. Monitored parents, siblings and other descendants remain observable.
 
 | Command | Linux | macOS |
 |---------|-------|-------|
@@ -301,14 +303,24 @@ The source appears as `"domain_source"` in `--json` events, in SQLite
 Top Domains rows.
 Socket ownership metadata includes `domain_evidence`: observation scope, `capture_kind`
 (`live`, `offline`, or `none`), the original capture timestamp, ambiguity flags,
-the number of valid DNS candidates, and a sorted sample of up to eight names.
+the number of retained valid DNS candidates, and a sorted sample of up to eight names.
 Multiple DNS candidates remain ambiguous; PTR can still provide a separately labeled
-fallback. DNS records expire at their observed TTL, capped at five minutes; SNI
+fallback. If cache pressure discards valid DNS evidence, `dns_incomplete: true`
+marks candidate sets that may be missing names. A remaining single candidate then
+cannot establish DNS attribution. The cache retains a bounded expiry watermark,
+so newly seen IPs can also be conservative until the discarded evidence expires;
+complete groups already retained in the cache stay usable. Independently observed
+SNI and labeled PTR fallback remain available. DNS records expire at their observed TTL, capped at five minutes; SNI
 cache entries expire after ten minutes. Expired/future captures, older reordered
 SNI messages, known inode changes and retired tuples cannot supply an old association.
 A hostname already observed on the same held inode remains historical evidence
 after cache expiry. Sockets that disappear entirely between polls remain outside
 the observer's coverage.
+Each held observation also remembers the time of its latest TLS evidence or
+conflict, independently of DNS/PTR fallback timestamps. Cache eviction cannot let
+an older ClientHello replace a newer observed name, or make a same-time conflict
+disappear. An eligible, strictly newer TLS capture can resolve a dated conflict;
+a conflict with unknown timing remains ambiguous.
 Report domain/provider groups containing multiple provenance kinds are labeled
 `mixed`; a single SNI row does not promote other DNS/PTR/unresolved observations
 in that group to SNI evidence.
@@ -319,9 +331,39 @@ original connect row rather than inserting another connection. Exports and repor
 provenance with unchanged connect/close/provider counts; metadata-write failure is
 reported separately and makes the run unsuccessful.
 
-Pcap capture supports Ethernet frames with up to two VLAN tags; the capture filter
-admits untagged, single-tagged and double-tagged DNS/TLS traffic. Other datalink
-types produce an actionable startup warning and fallback. Live idle timeouts keep
+A completed PTR lookup is also applied when a previously observed socket closes
+before the next poll. Its opening row, close row and any late domain alert retain
+the same observation ID and explicitly use `ptr` / `reverse-ip` provenance.
+Closing observations do not start another lookup.
+
+Delayed capture can correct a closing observation only within its recorded
+observation interval. TLS evidence must have an original capture timestamp at
+or after the first successful socket observation and at or before the last one;
+reconciliation never binds an absent inode or changes a replacement socket's
+cache entry. A newly observed inode reusing an active TCP tuple must wait for
+fresh evidence after reuse is observed, even if the old cache binding was absent
+or evicted. Retiring a TCP connection records a boundary even when its hostname
+mapping has not arrived, so a packet queued during the closing poll cannot name
+a replacement in a later poll. These records share the configured cache cap;
+when a recorded boundary is evicted or cleaned up, newly created flow records
+inherit a conservative time floor. A backward clock does not erase that boundary.
+DNS evidence remains IP-scoped and is evaluated at the last socket
+observation. Forgotten DNS versions, expired-history cleanup and cache eviction
+make historical candidate sets incomplete rather than establishing a unique name.
+
+On shutdown, rano stops capture and drains accepted mappings, then collects
+already completed PTR results before finalizing SQLite. Eligible corrections and
+late domain alerts reach live output, file logs and the original durable rows.
+This final reconciliation preserves observation times and connection counts;
+it does not invent close events for sockets still held at exit. An unfinished
+lookup can still leave a one-poll run unresolved.
+
+Pcap capture supports Ethernet and Linux cooked SLL/SLL2 frames, including up to
+two VLAN tags. This enables `--pcap-interface any` for host-wide Linux capture and
+offline replay of captures made with `tcpdump -i any`. Capture filters select
+DNS/TLS traffic for the actual datalink; the bounded parsers validate packet
+framing before accepting hostname evidence. Other datalink types produce an
+actionable startup warning and fallback. Live idle timeouts keep
 the capture worker running. Final summaries expose `pcap` packet/mapping/delivery/
 drain/loss counters, kernel/interface drop snapshots, state and errors. Mapping
 loss or a runtime capture failure warns, falls back to PTR (or unresolved names
@@ -329,12 +371,33 @@ with `--no-dns`) and ends with a nonzero status while preserving valid socket
 observations. Offline EOF is successful completion; truncated-file read errors
 are failures. Queue delivery/drain counters describe parsed messages, not a
 guarantee that every message contains unexpired hostname evidence.
+DNS-over-TCP capture processes coalesced replies and can reassemble length prefixes
+and message bodies split across ordered TCP segments after an observed SYN. TLS
+capture can likewise assemble the first visible ClientHello across consecutive
+TLS records and ordered TCP segments. Each completed DNS message or ClientHello
+retains its first-byte capture
+time, so delayed replay does not refresh old evidence.
+
+Reassembly tracks at most 128 directional flows and reserves at most 4 MiB of
+payload buffers, with a 30-second idle limit in both processing and capture time.
+DNS buffers are bounded by the DNS length field. Each TLS record is limited to
+16 KiB; a ClientHello can span at most 256 handshake records and 256 KiB of handshake
+content. All retained TLS record headers count against the shared wire-buffer
+budget; completed multi-record decoding uses one temporary copy of at most
+256 KiB. Identical retransmissions are accepted; gaps, conflicting overlaps and
+inconsistent connection generations cannot supply assembled hostname evidence.
+Starting capture midstream still permits complete messages in one packet, but
+fragmented messages require a captured SYN. These fixed reassembly limits are
+separate from the DNS/SNI cache controlled by `--pcap-cache-max`.
 Examples:
 
 ```bash
 # Prefer pcap attribution (falls back if unavailable)
 rano --domain-mode pcap
 rano --pcap --pattern claude
+
+# Observe Linux interfaces together, including loopback and VPN traffic
+rano --pcap --pcap-interface any
 
 # Force PTR mode (no packet capture)
 rano --domain-mode ptr
@@ -350,11 +413,18 @@ RANO_PCAP_FILE=tests/fixtures/pcap/dns-fixture.pcap \
   rano --pcap --once --json --no-banner
 ```
 
-The pcap E2E script generates current packet fixtures for real held sockets and
-also tests real live capture inside a private Linux network namespace. TLS
-extraction requires a complete visible ClientHello in one captured transport
-payload. Segmented handshakes, encrypted ClientHello inner names and encrypted
-DNS are not reconstructed; an outer SNI name is not proof of an ECH inner name.
+Ctrl-C interrupts replay between mappings and during idle queue waits. Shutdown
+stops the capture worker and drains the mappings it already delivered; any mapping
+abandoned under backpressure remains visible in capture loss counters. An
+uninterrupted replay consumes the complete queue through producer disconnection,
+so a completion-state race cannot discard its final mappings.
+
+The pcap E2E scripts generate current packet fixtures for real held sockets and
+also test real live capture inside a private Linux network namespace. TLS
+extraction requires one complete visible ClientHello within the bounded record
+and stream assembly limits above. Out-of-order buffering, encrypted ClientHello
+inner names and encrypted DNS
+are not reconstructed; an outer SNI name is not proof of an ECH inner name.
 
 ### `rano update`
 
@@ -479,6 +549,13 @@ rano status --sqlite /path/to/rano.sqlite
 
 Activity comes from the monitor's published poll count, with its host and PID/kernel-start-time identity checked. Its observation timestamp must be no older than the greater of five seconds or three configured poll intervals; a blocked or stopped monitor cannot refresh it by publishing old observations later. Finalized sessions always return zero current activity without inventing close events. Legacy history lacks this proof and returns zero activity with `unverified`; its totals and name remain available. A newer empty session still takes precedence. Counts and metadata are read from one SQLite snapshot while the monitor keeps writing. Database/query errors are returned explicitly.
 
+A poll published after SQLite loses an event or metadata reports `degraded` and
+zero current activity, even if the queue has since drained. Later successful
+writes cannot restore missing history. Accepted events still waiting to be
+written do not by themselves indicate loss. A temporary process-visibility
+failure can recover to `fresh` after a complete valid poll when SQLite has lost
+no data; the final summary still records the earlier observation failure.
+
 **Shell integration examples**
 
 ```bash
@@ -540,7 +617,17 @@ rano --alert-domain "*.suspicious.com" \
 | `--alert-cooldown-ms <N>` | Suppress duplicate alerts within N ms (default: 10000) |
 | `--no-alerts` | Disable all alerting |
 
-Global and provider thresholds are evaluated once after each poll has reconciled new and closed sockets. A replacement in the same poll does not create a transient breach. Ongoing breaches and re-crossings can alert again after the configured cooldown; `per_provider` retains lifetime totals, while `active_per_provider` in the final JSON summary reports current counts. Peak activity is sampled at the same poll boundary.
+Global and provider thresholds are evaluated once after each complete, valid
+poll has reconciled new and closed sockets. A replacement in the same poll does
+not create a transient breach. If process or socket visibility is incomplete,
+previous episodes are retained, but those uncertain counts cannot trigger a
+threshold alert, consume its cooldown, or raise the peak. Evaluation resumes
+when visibility recovers. Alerts tied to an individual endpoint actually
+observed in a partial poll can still fire. Ongoing breaches and re-crossings can
+alert again after the configured cooldown; `per_provider` retains lifetime
+totals, while `active_per_provider` in the final JSON summary reports retained
+endpoint counts. Peak activity is sampled only at valid poll boundaries;
+`observation_errors` identifies a run that encountered incomplete observations.
 
 ### Alert Output Format
 
@@ -560,21 +647,34 @@ In JSON mode, alerts are JSON objects on **stdout**, interleaved with connection
 
 ### SQLite Alert Tracking
 
-Rows are flagged with `alert=1` only when an alert actually **emitted** — repeats
-suppressed by `--alert-cooldown-ms` leave the flag unset, so SQL counts match what
-you saw on screen. Threshold alerts (`--alert-max-connections`,
-`--alert-max-per-provider`) have no natural connection row; each emitted breach
-writes a dedicated row with `event='alert'` and NULL `pid`:
+Rows are flagged with `alert=1` only when an alert actually **emitted**. Each
+emission stores its original JSON alert in `alert_json`, including its timestamp,
+kind, severity and the values that triggered it. Cooldown-suppressed alerts do
+not create receipts. These durable counts match emitted alerts when SQLite
+reports no event or metadata loss.
+
+The first connection alert uses its opening row; a duration alert uses its close
+row. Later hostname evidence can trigger additional alerts for the same held
+connection. Each additional emission gets a connection-associated `event='alert'`
+row, preserving the original receipt while the opening row's hostname is
+corrected. Threshold alerts (`--alert-max-connections`,
+`--alert-max-per-provider`) also use dedicated `event='alert'` rows, with NULL
+`pid`. Alert rows do not increase connect/close counts. Historical databases may
+have `alert=1` without a receipt; their missing details remain unavailable.
 
 ```sql
--- Find all emitted alerts (connect/close flags plus threshold breaches)
+-- Find all durable alert receipts, including alerts on later hostname evidence
 SELECT * FROM events WHERE alert = 1;
 
 -- Count alerts by domain
 SELECT domain, COUNT(*) as alerts FROM events WHERE alert = 1 GROUP BY domain;
 
--- Threshold breaches land as their own event kind
-SELECT ts, provider FROM events WHERE event = 'alert';
+-- Inspect the reason and values recorded at the moment of emission
+SELECT json_extract(alert_json, '$.ts') AS alert_ts,
+       json_extract(alert_json, '$.kind') AS kind,
+       json_extract(alert_json, '$.severity') AS severity,
+       alert_json
+FROM events WHERE alert = 1;
 ```
 
 ### Use Cases
@@ -635,6 +735,9 @@ rano watches for connection-churn storms (rapid reconnects to the same endpoint 
 Changes to a socket's owner, monitored root or provider can create new attribution
 episodes in the event history. Those changes do not enter retry history while
 the same kernel socket, transport and local/remote endpoints remain observed.
+Leaving pattern or exclusion scope also ends an attribution episode without
+proving a network close; retry history requires readable socket observations
+or a confirmed exit/replacement of the owning process.
 Retry detection uses sampled socket closures; reconnects entirely between polls
 can still be missed.
 
@@ -665,8 +768,32 @@ Masking preserves `/proc` argument boundaries, including empty arguments and val
 | Mode | Behavior |
 |------|----------|
 | `off` *(default)* | Store cmdlines verbatim |
-| `secrets` | Mask `KEY=value` assignments whose key mentions key/token/secret/password/credential, `--api-key <value>` / `--token=value` style flags, known token prefixes (`sk-`, `ghp_`, `xox`, `AKIA`), JWT-shaped blobs, and high-entropy arguments |
+| `secrets` | Mask `KEY=value` assignments whose key mentions key/token/secret/password/credential, named credential flags, HTTP authentication options and headers, URLs containing userinfo, known token prefixes (`sk-`, `ghp_`, `xox`, `AKIA`), JWT-shaped blobs, and high-entropy arguments |
 | `all` | Replace the whole cmdline with `<redacted:N args>` |
+
+For HTTP headers, `secrets` recognizes `Authorization`, `Proxy-Authorization`,
+`Cookie`, `Set-Cookie`, `X-API-Key`, and `API-Key` case-insensitively. It masks
+the complete field value in a header argument, including attached forms such as
+`-HAuthorization: …` and `--proxy-header=Proxy-Authorization: …`.
+
+OAuth credential options such as `--client-secret`, `--refresh-token` and
+`--oauth2-bearer` also mask the complete value in both separate and
+`--option=value` forms.
+
+When a single argument, match pattern or session name contains several words
+and a recognized credential flag or assignment, masking covers the complete
+value, including spaces and newlines. Configuration inspection also withholds
+such values.
+
+HTTP credentials in `--user`, `--proxy-user`, `--http-password`,
+`--ftp-password`, and `--proxy-password` are masked in both separate and
+attached forms. Short `-u` and `-U` options are masked when their separate or
+attached value contains `username:password`; ordinary `python -u` arguments
+remain intact. URLs with userinfo, such as `https://user:password@host/path`,
+are replaced in full, preserving any option or assignment prefix. An `@` in
+the URL's path, query or fragment alone does not trigger this rule.
+Git authorization and cookie headers supplied through `-c http.extraHeader=…`
+or `-chttp.extraHeader=…`, including URL-scoped keys, are also masked.
 
 ```bash
 # Audit preset enables this by default; equivalently:
@@ -870,6 +997,15 @@ rano export --format jsonl | jq 'select((.ancestry_path // "") | contains("tmux"
 
 Each poll uses a process snapshot with kernel start times. Ancestry is cached for at most 30 seconds and reused only while every process identity and comm in the chain is unchanged; PID reuse and reparenting invalidate it. Ancestry capture is active when `--show-ancestry` is passed; without it the stored `ancestry_path` is null. Display truncates chains deeper than five levels to `... → grandparent → leaf`, while JSON and SQLite retain the full chain. Reserved path characters (`%`, comma, colon and line breaks) in comm names use percent escapes so process names remain unambiguous.
 
+Linux parent links must also respect process birth order: a visible parent that
+started after its child is an inconsistent snapshot, often caused by PID reuse.
+Such a link cannot select or exclude the older subtree, supply its provider, or
+extend its ancestry. Equal start ticks remain valid. If a required ancestor is
+inconsistent, existing possible socket observations are preserved with a visible
+observation error instead of fabricating a close; reused root/provider identities
+are never retained. This monotonic comparison is Linux-specific because macOS
+process identities use wall-clock time.
+
 Exclusions prune the matching process and its descendants, including explicitly selected PIDs and nested pattern matches. The nearest selected ancestor defines each monitored root. For a socket shared by multiple monitored processes, the lowest PID is the primary owner. `ownership_json` in JSON events, SQLite and exports contains the socket inode, owner/root PID and kernel start time, and all observed monitored holders; decode this field as JSON to inspect shared ownership. PID reuse, inode replacement or a change of monitored root starts a new observation episode rather than reusing stale metadata. These records describe sampled ownership; they do not prove which holder initiated a shared socket.
 
 Provider matching uses original comm/argv before redaction. A unique direct match wins even when the monitored ancestor belongs to another provider. An unmarked or ambiguous process inherits the nearest uniquely matched ancestor within the monitored tree; an unclassifiable root stays `unknown`. Nested roots and simultaneous providers are resolved per process. `ownership_json.provider_origin` identifies the supplying PID/start time and whether the match was `direct` or inherited from an `ancestor`; the owner and monitored root remain separate identities. Changes of provider or origin start a new observation episode.
@@ -935,7 +1071,7 @@ Both CSV and JSONL include these fields (in order for CSV):
 |-------|------|-------------|
 | `ts` | string | ISO 8601 timestamp |
 | `run_id` | string | Session identifier |
-| `event` | string | `connect`, `close`, `listen`, `bind`, or synthesized threshold `alert` |
+| `event` | string | `connect`, `close`, `listen`, `bind`, or a dedicated `alert` receipt |
 | `provider` | string | anthropic, openai, google, unknown |
 | `pid` | integer | Process ID; absent on synthesized threshold alerts |
 | `comm` | string | Process command name |
@@ -950,6 +1086,7 @@ Both CSV and JSONL include these fields (in order for CSV):
 | `ancestry_path` | string | Process ancestry chain (`comm:pid,comm:pid,...`); NULL unless `--show-ancestry` is enabled |
 | `duration_ms` | integer | Connection duration in ms (close events only) |
 | `alert` | integer | `1` when an alert emitted for this event (cooldown-suppressed alerts stay `0`) |
+| `alert_json` | string | Original emitted alert as encoded JSON; includes its reason and trigger values; decode separately |
 | `retry_count` | integer | Connections-in-window at retry-warning trigger time (close events only) |
 | `ownership_json` | string | Encoded JSON with observation/owner/root identity, socket kind, peer presence, direction and hostname evidence; decode separately |
 
@@ -1044,7 +1181,7 @@ explicitly requested presets still load. Missing explicit or environment-selecte
 sources are errors.
 
 Inspection omits raw source contents and masks recognized credential flags,
-assignments and token shapes even when monitoring uses `redact_cmdline=off`.
+assignments, credential-bearing headers and token shapes even when monitoring uses `redact_cmdline=off`.
 Original values still drive matching. Arbitrary credentials embedded in unrecognized
 free text or filenames remain outside this heuristic policy.
 
@@ -1173,6 +1310,20 @@ writing. When using file logging, pass a filesystem path to `--sqlite`; SQLite
 checked as ordinary paths. `--no-sqlite` and `--sqlite :memory:` do not reserve a
 persistent database path.
 
+When requesting pcap mode, file logging also protects the offline capture named
+by `RANO_PCAP_FILE`, including its symlink and hard-link aliases and planned log
+directories under that path. This applies with `--no-sqlite`, in-memory SQLite,
+and capture fallback. Use a separate log destination so startup diagnostics or
+events cannot be appended to the capture input.
+
+Pretty events, alerts, reports and file logs render external field values
+literally: newlines, carriage returns and tabs appear as `\n`, `\r` and `\t`;
+other control characters, terminal escape characters and Unicode direction
+controls use `\u{...}`. Literal backslashes are doubled so these representations
+remain distinguishable. Rano's own color styling remains available. JSON and
+SQLite retain the original field values, subject to the selected command-line
+redaction mode.
+
 ### SQLite Batching Performance
 
 Graceful shutdown gives the SQLite writer one five-second retry budget for its
@@ -1204,6 +1355,8 @@ SQLite writes use an async batching system for better performance under high eve
 
 If the queue fills, events are dropped with a warning. The final JSON summary reports `sqlite.observed`, `persisted`, `queue_lost`, and `write_lost`; after shutdown, observed events equal persisted events plus both loss counts. Synthesized alert rows are included. `sqlite_dropped` includes queue and failed-batch losses. Any loss, database startup/finalization failure, or requested file creation/write failure produces a nonzero exit status. Database degradation remains visible in the final summary even when monitoring continues.
 
+After SQLite finalizes a run, `rano report --latest --json` and `report --run-id ID --json` expose its full-session writer counts under `session.sqlite`, including `metadata_lost` and `failed`. The counts remain available when a report selects a shorter time window. An older session, a running monitor, or a failed finalization has no final accounting and returns `null`. The session's `connects` and `closes` fields also return `null` when their final totals have never been recorded. The report's `summary` counts stored events in the selected window.
+
 A failed stdout destination, including a closed pipe, requests graceful shutdown.
 Events already observed in the current poll finish their normal file logging and
 SQLite accounting before the writer drains and the session finalizes. The final
@@ -1212,6 +1365,15 @@ status. If stdout first fails while printing the final summary, an available fil
 log receives a separate `stdout_error` record after its single summary. File logs
 are finalized first so stdout can still report a file error discovered while
 writing the summary.
+
+If a pipe stays open but its reader stops consuming output, SIGINT or SIGTERM
+cancels a display write that cannot make progress. This also applies to stderr
+diagnostics, so a blocked diagnostic pipe cannot prevent durable finalization.
+Immediately writable shutdown output still proceeds normally. Cancelling a
+blocked stdout write may leave a partial terminal record; its complete file and
+SQLite records still follow the normal current-poll accounting, and the run
+reports `stdout_failed` with a nonzero exit status. While monitoring continues,
+slow readers retain ordinary backpressure without an unbounded output queue.
 
 ### Provider Configuration (`rano.toml`)
 
@@ -1458,6 +1620,19 @@ The pcap test uses the shared harness for current offline packets and live captu
 ```bash
 scripts/e2e/run.sh pcap-attribution scripts/e2e/pcap-attribution.sh
 ```
+
+The stream-specific proof uses offline captures, OpenSSL-generated ClientHello
+bytes and a real held loopback TCP socket. It needs permission to bind the fixture
+at `127.77.0.1:443`, but does not open a live capture device:
+
+```bash
+scripts/e2e/run.sh pcap-streams scripts/e2e/pcap-streams.sh
+```
+
+Set `RANO_PCAP_STREAM_BASELINE` to a pre-reassembly binary to run the same split
+DNS/TLS captures against both versions and check the missing-evidence regression.
+Set `RANO_PCAP_RECORD_BASELINE` to a binary without multi-record ClientHello support
+to compare those same captures, including a passing single-record control.
 
 Logs:
 - `logs/e2e/pcap-attribution-<timestamp>.log`

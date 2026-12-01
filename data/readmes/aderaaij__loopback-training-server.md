@@ -3,11 +3,13 @@
 [![CI](https://github.com/aderaaij/loopback-training-server/actions/workflows/ci.yml/badge.svg)](https://github.com/aderaaij/loopback-training-server/actions/workflows/ci.yml)
 [![Docker image](https://github.com/aderaaij/loopback-training-server/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/aderaaij/loopback-training-server/actions/workflows/docker-publish.yml)
 
-The self-hosted backend behind **Loopback – Run Coach**, an iOS running app. It stores workout history, queues structured workouts for delivery to Apple Watch via WorkoutKit, manages training plans and daily health metrics, and serves an authenticated web dashboard for athletes and admins.
+**A self-hosted running coach for Claude, ChatGPT or another AI assistant.** The assistant you already use connects to the built-in MCP endpoint and does more than read your data: the training plan it writes becomes structured workouts on your Apple Watch, and each finished run comes back linked to the workout it was planned as. Loopback Server keeps your runs, sleep and recovery data from Apple Health next to your plans, and a web dashboard shows the same data to athletes and admins.
+
+It is the server half of **Loopback – Running Coach**, an open-source app for iPhone and Apple Watch.
 
 **Website: [loopback.ardenlab.dev](https://loopback.ardenlab.dev/)**
 
-Built with FastAPI, PostgreSQL, SQLAlchemy, and React. Includes a built-in MCP (Model Context Protocol) endpoint so an AI assistant can act as your running coach over the same data.
+Built with FastAPI, PostgreSQL, SQLAlchemy, and React. The MCP (Model Context Protocol) endpoint is part of the same container and needs no setup of its own.
 
 > **This is the server half of a two-part system — you also need the [Loopback iOS app](https://github.com/aderaaij/loopback-training-app).** The app is what feeds the server: it syncs Apple HealthKit workouts and daily health metrics to it, and installs queued workouts on Apple Watch. The server runs fine on its own (API, dashboard, MCP), but without the app nothing puts data in or gets workouts onto your watch. The app installs from the **[public TestFlight beta](https://testflight.apple.com/join/fV73tucs)** (iOS 26), or builds from source.
 
@@ -23,10 +25,11 @@ Built with FastAPI, PostgreSQL, SQLAlchemy, and React. Includes a built-in MCP (
 
 ## Features
 
+- **MCP server** — Built in at `/mcp`: let AI assistants query your training data, create workouts and plans, and correlate health metrics via natural language. Claude and ChatGPT connect by signing in with OAuth (paste the address once and approve in the dashboard; for Claude that covers the web, the phone and the desktop app); other tools, and Claude Desktop on a server that is not reachable from the internet, use a token
+- **Workouts onto Apple Watch** — Queue structured workouts (intervals, warm-up and cooldown, pace alerts); the Loopback iOS app schedules them on the watch through WorkoutKit
+- **Workout actions** — Edit or delete workouts already synced to Apple Watch via pending action queue
 - **Workout storage** — CRUD API for workouts with activity type, distance, duration, heart rate, splits, and arbitrary JSONB data
 - **Analytics** — Summary endpoints with aggregation by week, month, or year
-- **Training queue** — Queue structured workouts (intervals, warmup/cooldown, pace alerts) for sync to Apple Watch via an iOS companion app
-- **Workout actions** — Edit or delete workouts already synced to Apple Watch via pending action queue
 - **Device inventory** — Track what workouts are currently on the user's Apple Watch
 - **Missed workout feedback** — Record and query feedback when users miss scheduled workouts, with pattern detection for coaching
 - **Training plans** — Create and manage training plans with goals, guardrails, phases, and athlete context stored as flexible JSONB metadata, plus an explicit completion flow (rating + feedback fed back to the coaching context)
@@ -38,7 +41,6 @@ Built with FastAPI, PostgreSQL, SQLAlchemy, and React. Includes a built-in MCP (
 - **Multi-user** — Username/password accounts with per-device API tokens (`POST /api/auth/login`); all data is scoped per user. The admin invites people with a link, and each picks their own username and password. The phone app connects by scanning a QR code in the dashboard, with nothing to type
 - **Web dashboard** — Authenticated React SPA served same-origin by the API: overview, calendar, workouts, plans, health charts, and queue for athletes; user management and system monitoring for admins
 - **Admin & monitoring** — Per-user token inspection/revoke (cut off one stolen device), sync-freshness per athlete, an auth audit trail (logins, password/token/user changes), and a system screen reporting DB size and backup freshness
-- **MCP server** — Built in at `/mcp`: let AI assistants query your training data, create workouts and plans, and correlate health metrics via natural language. Claude and ChatGPT connect by signing in with OAuth (paste the address once and approve in the dashboard; for Claude that covers the web, the phone and the desktop app); other tools, and Claude Desktop on a server that is not reachable from the internet, use a token
 
 ## Quick Start
 
@@ -75,13 +77,17 @@ For headless or scripted installs, set `BOOTSTRAP_ADMIN_PASSWORD` in `.env` befo
 One instance serves a household: a handful of accounts, all data scoped per user, and no open registration — nobody gets an account without the admin.
 
 1. As `admin`, open **Users → Invite someone**. You get a link, which you can copy, share, or show as a QR code to someone next to you. It works once and for seven days, and you can withdraw it under **Waiting invitations** until it is used. The admin account itself has no training screens, so for your own training **invite yourself**: the dialog has a link that opens the invitation in the browser you are in.
-2. Whoever opens the link picks **their own username and password** and is signed in to the dashboard at once, on a page that walks them through the next two steps. The admin never sees the password. The link opens the dashboard, so it works where the dashboard does: the device opening it has to be able to reach the server (same network, or your VPN on), and the address in the link is the one your dashboard is open at unless you change it in the dialog.
+2. Whoever opens the link picks **their own username and password** and is signed in to the dashboard at once, on a page that walks them through the next two steps. The admin never sees the password. The link opens the dashboard, so it works where the dashboard does: the device opening it has to be able to reach the server (same network, or your VPN on), and the address in the link is the one your dashboard is open at unless you change it in the dialog. A link to a server their device cannot reach opens nothing at all, not even a page that says why, so check what your way of exposing the server asks of them before you send it: nothing for a public address, a good deal for a tailnet or another VPN (see [What each person needs](#what-each-person-needs)). The dialog reads the address in the link and lists what it can tell from it.
 3. Each athlete connects the **[iOS app](https://github.com/aderaaij/loopback-training-app)** ([TestFlight beta](https://testflight.apple.com/join/fV73tucs)). The quick way is a QR code: in the dashboard, open **Settings → Phone app → Show QR code**, then tap **Scan QR Code** on the app's sign-in screen and point it at the screen. Nothing is typed: the app shows the account and the server it is about to connect to, and on your say-so gets a token of its own. The code works once and for five minutes, and the address in it is the one the dashboard is open at, so open the dashboard at an address the phone can reach too (not `localhost`), or correct the address shown under the code. Typing the server URL, username and password into the app works as before.
 4. Optional AI-coach access: each athlete connects their own assistant from the dashboard (**Settings → AI coach → Connect**; see [MCP Server](#mcp-server)).
 
 An account can still be made by hand (**Users → Create by hand**, where you choose the username and the password and pass them on). That is how another admin is added: an invitation only ever makes an ordinary account.
 
-Passwords, per-device tokens (revoke one stolen device without touching the rest), and deactivation are all managed in the dashboard. Changing or resetting an admin's password, or deactivating that admin, also cancels the invitations they made that are still waiting. The same operations exist as a CLI fallback:
+Passwords, per-device tokens (revoke one stolen device without touching the rest), and deactivation are all managed in the dashboard. Changing or resetting an admin's password, or deactivating that admin, also cancels the invitations they made that are still waiting.
+
+A deactivated account keeps its data and its username and can be reactivated. To remove one for good, deactivate it and then choose **Delete** on its row: the account goes with everything stored for it, the username becomes free again, and it cannot be undone. Backups made before that still contain the account until newer ones replace them (see [Backups](#backups)).
+
+Creating accounts, setting passwords and making tokens also exist as a CLI fallback:
 
 ```bash
 docker compose exec app python -m app.cli --help
@@ -144,6 +150,22 @@ The server then has two entrances, both at `loopback.<your-tailnet>.ts.net`:
 
 Install Tailscale on each phone and point the app at the first address.
 
+#### Adding a person on Tailscale
+
+Everything a person does with the server happens on the first address: opening their invitation, connecting the app, the app's syncing, and signing in to approve an assistant. So each device they use has to get there, and three things have to be true for that:
+
+1. **Tailscale on each of their devices**, installed, signed in and switched on. That is the phone the app runs on, and whatever they open the invitation on.
+2. **A place on your tailnet.** In the Tailscale admin console, invite them on the **Users** page, or share the server's device with them from the **Machines** page (for someone with a tailnet of their own, who then sees that one device and nothing else of yours).
+3. **Access to the server's device on TCP port 8443.** A tailnet starts out letting every device reach every other, and then there is nothing to do. If yours has rules of its own (the **Access controls** page), being on the tailnet is not enough: add a rule for them. As a grant, with the Tailscale IP address of the server's device from the Machines page:
+
+   ```json
+   { "src": ["sam@example.com"], "dst": ["100.101.102.103"], "ip": ["tcp:8443"] }
+   ```
+
+When one of the three is missing, nothing says which: the invitation link does not load, the app reports that it could not reach the server, and an assistant's sign-in page stays empty. The dashboard therefore says it up front: **Users → Invite someone** lists the three with the name and the port from the link.
+
+Each name on your tailnet is a device with rules of its own. If the server can also be reached under another one (Tailscale on the host itself next to the add-on, say), hand out one address, or give people access to both. With `PUBLIC_URL` set to the add-on's address (`https://loopback.<your-tailnet>.ts.net`), a dashboard opened under the other name knows where assistants send people to sign in, lists that address in the invitation dialog as well, and checks it from the device before someone sets off to connect Claude.
+
 Only the coach is public, and it answers nothing without a token. What reaches the server from the internet is listed in [`deploy/tailscale/serve.json`](deploy/tailscale/serve.json): `/mcp`, `/oauth/token` and two small documents that tell an assistant where to sign in. Tailscale answers every other path itself with a 404, so the dashboard, the API and every page that takes a password stay on your tailnet. Signing in to approve an assistant happens on the first address, in your own browser. The page behind an [invitation link](#4-add-your-household) is one of those pages: someone you invite has to be on your tailnet before the link opens for them.
 
 Two settings in your tailnet make this work, both in the Tailscale admin console and both one-time: [HTTPS certificates](https://tailscale.com/kb/1153/enabling-https) (with MagicDNS), and [Funnel](https://tailscale.com/kb/1223/funnel) allowed for the device, which is what makes the second address public. Without Funnel the first address works all the same and only assistants in the cloud cannot connect.
@@ -154,20 +176,50 @@ The add-on also closes plain-HTTP port 8001 to everything but the host itself, a
 
 - **Tailscale on the host, without the add-on:** install Tailscale on the server and each phone; clients use `http://<machine-name>:8001` inside the tailnet and nothing is exposed to the internet. `tailscale serve --bg --https 8443 8001` adds HTTPS. An assistant in the cloud cannot connect to such a server; that is what the add-on above is for.
 - **Cloudflare Tunnel:** also works from behind a home router, with a domain on Cloudflare. Be aware that Cloudflare terminates the TLS connection, so it can read the health data passing through; with Caddy or Tailscale it is only ever decrypted on your own machine. [`deploy/demo/docker-compose.public.yml`](deploy/demo/docker-compose.public.yml) shows the pattern.
+
+### What each person needs
+
+The way you expose the server decides what has to be in place on the devices of the people you invite, before their invitation link opens at all. A link to a server a device cannot reach opens nothing, not even a page that says why, so this is worth a look before you send one.
+
+| The server's address is | Each of their devices needs | You arrange |
+|---|---|---|
+| Public: built-in HTTPS, a Cloudflare Tunnel, a reverse proxy of your own | Nothing | Nothing |
+| On Tailscale | Tailscale installed, signed in and switched on | A place on your tailnet, and access to the server's port: [Adding a person on Tailscale](#adding-a-person-on-tailscale) |
+| On another VPN (WireGuard, ZeroTier and the like) | That VPN set up and switched on | Their device as a peer, let through to the server's address and port |
+| On your home network and nowhere else | To be on that network | Nothing. Their phone syncs only at home |
+
+"Their devices" is the phone the app runs on, and whatever they open the invitation or approve an assistant on.
+
+Two things hold whichever row is yours:
+
+- **No login page in front of the server.** Cloudflare Access, Authelia, a proxy's own password and the like stop the phone app and every assistant: those can sign in to Loopback and to nothing else. Loopback has its own accounts, and nobody gets one without you; let its address through.
+- **A certificate their devices trust**, when the address starts with `https`. Certificates from Let's Encrypt (the built-in HTTPS), Tailscale and Cloudflare are trusted everywhere. One your server signed itself, or one from a certificate authority of your own, has to be installed and trusted on each device first: without that a browser warns, and the app does not connect.
+
+The dashboard says what it can tell from the address when you invite someone (**Users → Invite someone**): for a Tailscale address the list above with the name and the port filled in, for a private address (`192.168.…`, `10.…`, a `.local` name) that their device has to be on that network or on a VPN that leads to it. For both it offers the invited person's part as a note to send with the link. A public name gets no list, since it asks nothing of them. On the phone, the app's sign-in screen says the same when nothing answers at a Tailscale address.
 - **Your own reverse proxy:** put nginx / Traefik / Caddy with a real certificate in front and forward to `127.0.0.1:8001`. Set `FORWARDED_ALLOW_IPS` in `.env` to the address the proxy connects from, or every client shares one rate limit (see [Configuration](#configuration)).
 - **LAN only:** fine for trying it out, but a phone that leaves the house stops syncing.
 
 If the server ends up publicly reachable: login is rate-limited (5/min per client address), there is no registration endpoint (the first-run setup endpoint closes permanently once the admin account exists), and the admin System screen shows an auth audit trail — but public exposure still means **strong passwords on every account**.
 
+[SECURITY.md](SECURITY.md) says what the server protects and from whom, what leaves it (your AI assistant, map tiles), where its protection stops, and how to report a problem.
+
 ## Backups
 
 The server backs itself up. A nightly `pg_dump` (03:30 container time by default) is written into the `BACKUP_HOST_DIR` mount (default `./backups`), keeping the newest 30 dumps; if the server was off at backup time it catches up shortly after starting. Upgrades that include database migrations take an extra dump right before migrating. The admin **System** screen reports backup freshness (green < 26 h old) and has a **Back up now** button. Tune with `BACKUP_TIME`, `BACKUP_KEEP`, and `TZ` in `.env`.
 
-The dumps are plain `pg_dump | gzip` files — point `BACKUP_HOST_DIR` at (or sync it to) somewhere off-machine and you're covered. One caveat for NAS setups: the **database volume itself must live on local disk** — Postgres data over NFS/SMB is the classic self-hoster corruption trap; syncing the dump directory to the NAS is the safe way to get backups off-machine. Restore with:
+The dumps are plain `pg_dump | gzip` files — point `BACKUP_HOST_DIR` at (or sync it to) somewhere off-machine and you're covered. One caveat for NAS setups: the **database volume itself must live on local disk** — Postgres data over NFS/SMB is the classic self-hoster corruption trap; syncing the dump directory to the NAS is the safe way to get backups off-machine.
+
+**Restoring.** A dump holds the whole database and loads into an empty one, so restoring empties the database first, and everything stored since the dump was made is gone afterwards:
 
 ```bash
-gunzip -c <dump>.sql.gz | docker exec -i postgres__training-api psql -U training-api training-api
+docker compose stop app
+docker exec postgres__training-api dropdb -U training-api training-api
+docker exec postgres__training-api createdb -U training-api training-api
+gunzip -c backups/<dump>.sql.gz | docker exec -i postgres__training-api psql -U training-api training-api
+docker compose up -d
 ```
+
+The first line stops the server so nothing writes while the dump loads, the next two empty the database, and the last starts the server again, which brings a dump from an older version up to date. Do not skip the two in the middle: loaded into a database that still holds data, nearly every statement fails because the tables are already there, nothing is put back, and `psql` does not say so at the end. One line of output is expected, `ERROR:  unrecognized configuration parameter "transaction_timeout"`: the dump is written by a newer `pg_dump` than the PostgreSQL 16 it is loaded into, and that setting is all that is lost. On a new machine the steps are the same after a first `docker compose up -d`, and there is no admin account to create, since the accounts are in the dump.
 
 Prefer to manage backups yourself? Set `BACKUP_ENABLED=false`, mount the directory read-only (`:ro` in an override file), and run something like this on the host — the System screen reports freshness on whatever `training-api-*.sql.gz` files it finds either way:
 
@@ -200,7 +252,7 @@ docker compose pull && docker compose up -d
 
 Database migrations run automatically on startup, and an upgrade with pending migrations dumps the database first (see [Backups](#backups)). The running version is reported by `GET /api/health` and on the admin **System** screen. Versioning is semantic, with the usual 0.x caveat: **breaking changes bump the minor version** until 1.0, so `0.1 → 0.2` deserves a changelog read while `0.1.x → 0.1.y` is always safe.
 
-Going back is not the same as upgrading in reverse. After a release that changed the database, an older version refuses to start on it (the log says it cannot locate a revision), so setting `IMAGE_TAG` back is not enough: restore the backup from before the upgrade as well.
+Going back is not the same as upgrading in reverse. After a release that changed the database, an older version refuses to start on it (the log says it cannot locate a revision), so setting `IMAGE_TAG` back is not enough: the backup from before the upgrade has to go back as well. Set `IMAGE_TAG` to the older version, then follow the restore steps under [Backups](#backups) with the dump the upgrade made, the `…-premigrate.sql.gz` file with the time of the upgrade in its name. Their last line starts the server on the version you set. Do not leave an older version running on the newer database in the meantime: it restarts over and over, and every restart writes another `-premigrate` dump, of the newer database, which pushes your older dumps out once there are more than `BACKUP_KEEP`.
 
 ## Configuration
 
@@ -208,7 +260,7 @@ Everything is configured through environment variables in the root `.env` (read 
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `BOOTSTRAP_ADMIN_PASSWORD` | *(unset)* | Headless alternative to the browser setup screen: pre-sets the first-run admin password. Applied only while the admin has none, so rotating it later is a no-op |
+| `BOOTSTRAP_ADMIN_PASSWORD` | *(unset)* | Headless alternative to the browser setup screen: pre-sets the first-run admin password. Applied only while the admin has none, so rotating it later is a no-op. If that account was deleted and another admin exists, it is not made again |
 | `BOOTSTRAP_ADMIN_USERNAME` | `admin` | First-run admin username |
 | `POSTGRES_PASSWORD` / `POSTGRES_USER` / `POSTGRES_DB` | `training-api` | Database credentials (not published outside the compose network; also fed to the app as `DATABASE_URL`) |
 | `API_PORT` | `8001` | Host port for the API + dashboard |
@@ -294,6 +346,7 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 | `POST` | `/api/admin/invites` | Make an invitation: `{id, code, displayName, createdBy, createdAt, expiresAt}` (optional `displayName` says who it is for). Good once, for seven days. The `code` is shown only here; the dashboard puts it in a link to its own page, `<address>/join#code=<code>` |
 | `DELETE` | `/api/admin/invites/{id}` | Withdraw an invitation that is still waiting |
 | `PATCH` | `/api/admin/users/{id}` | Activate/deactivate (deactivation revokes all tokens), or make read-only with `{"readOnly": true}`: the account can then be read and every change is refused with a 403 (not for admins) |
+| `DELETE` | `/api/admin/users/{id}` | Delete an account for good, with all its data. Only a deactivated account (409 otherwise), never your own (400) |
 | `POST` | `/api/admin/users/{id}/password` | Reset a user's password |
 | `GET` | `/api/admin/users/{id}/tokens` | List a user's tokens |
 | `DELETE` | `/api/admin/users/{id}/tokens/{tid}` | Revoke a single token (one stolen device) |
@@ -407,7 +460,7 @@ Signing in from an assistant (OAuth 2.1 with PKCE; see [MCP Server](#signing-in-
 
 ## MCP Server
 
-The server ships with an [MCP](https://modelcontextprotocol.io) endpoint that exposes training data to AI assistants (e.g., Claude), so one can act as your running coach. **It is part of the same container and needs no setup**: wherever the dashboard is reachable, the coach is at `/mcp` on the same address.
+The server ships with an [MCP](https://modelcontextprotocol.io) endpoint that exposes training data to AI assistants (Claude or ChatGPT, for example), so one can act as your running coach. **It is part of the same container and needs no setup**: wherever the dashboard is reachable, the coach is at `/mcp` on the same address.
 
 ```
 http://<machine-name>:8001/mcp
@@ -517,10 +570,10 @@ Why the config looks like this: the token goes in `env` and is referenced as `${
 
 claude.ai and the Claude phone apps cannot be given a token. They sign in instead, with OAuth: you paste the server's address, approve the connection in the Loopback dashboard, and Claude is handed a token of its own.
 
-1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
-2. Paste your server's address followed by `/mcp` (the dashboard shows it under **Settings → AI coach → Connect**, in the entry for Claude) and add it.
-3. Click **Connect**. Your browser opens the Loopback dashboard, which asks you to sign in if you are not, and then whether to let Claude act as your coach. Choose **Allow**.
-4. Ask in a new chat: *"What did I run this week?"*
+1. In the Loopback dashboard, open **Settings → AI coach → Connect**, pick the entry for Claude and click **Open in Claude**. Claude opens its **Add custom connector** form with the name and your server's address filled in. Add it.
+   By hand it is the same form: in Claude, **Settings → Connectors → Add custom connector**, then paste your server's address followed by `/mcp` (the dashboard shows it in that same entry).
+2. Click **Connect**. Your browser opens the Loopback dashboard, which asks you to sign in if you are not, and then whether to let Claude act as your coach. Choose **Allow**.
+3. Ask in a new chat: *"What did I run this week?"*
 
 That is the whole setup for Claude. The connector belongs to your Claude account, so it is there in the Claude phone apps and in Claude Desktop too, with nothing to repeat on them. (In Claude Desktop you can also start from its own **Settings → Connectors**; it is the same connector.)
 
@@ -645,6 +698,7 @@ node --test backend/tests/desktop_extension/relay.test.js
    ```
 
 3. The [Docker workflow](.github/workflows/docker-publish.yml) builds and publishes `ghcr.io/aderaaij/loopback-training-server:{0.1.0, 0.1}`.
+4. The same workflow then lists the release in the [MCP Registry](https://registry.modelcontextprotocol.io) from `server.json`. It fills in the version and the image tag from the git tag, so that file needs no bump. If this job fails the image is still published; the registry simply keeps showing the previous release.
 
 ### Project Structure
 

@@ -15,7 +15,7 @@ TypeScript adapters and query helpers for [Auditstream](https://github.com/audit
 
 Application code never writes audit rows directly. These packages propagate the active actor through `AsyncLocalStorage` and attach it to outgoing SQL queries so database capture triggers record who acted — including delegated AI agents (`onBehalfOf`).
 
-**Status:** v0.3.0 (pre-1.0), targeting [Auditstream Specification 0.1.1 (`spec-v0.1.1`)](https://github.com/auditstream/auditstream/tree/spec-v0.1.1/spec).
+**Status:** v0.7.0 (pre-1.0), targeting [Auditstream Specification 0.2.1 (`spec-v0.2.1`)](https://github.com/auditstream/auditstream/tree/spec-v0.2.1/spec).
 
 ## Packages
 
@@ -24,7 +24,7 @@ All three packages are ESM-only, zero-dependency on the runtime path, and releas
 | Package | npm | Purpose | Docs |
 | --- | --- | --- | --- |
 | `@auditstream/node` | [![@auditstream/node][npm-node-badge]][npm-node-url] | `AsyncLocalStorage` actor scope (`audit.as()`, `audit.current()`), ORM-agnostic driver wrappers (`/pg`, `/postgres-js`, `/neon-http`), application events (`audit.log()`), record lookups (`audit.history()`), keyset-paginated queries (`audit.query()`), export record parser (`parseExportRecord()`), and Express, Hono, and Next.js integrations | [README](packages/node/README.md) |
-| `@auditstream/prisma` | [![@auditstream/prisma][npm-prisma-badge]][npm-prisma-url] | Prisma 7 SQL comments plugin (`auditstream()`) and transaction-local `set_config` fallback (`auditTransaction()`) for Prisma Accelerate or proxies that strip comments | [README](packages/prisma/README.md) |
+| `@auditstream/prisma` | [![@auditstream/prisma][npm-prisma-badge]][npm-prisma-url] | Prisma 7 SQL comments plugin (`auditstream()`) and transaction-local `set_config` fallback (`auditTransaction()`) for paths where comments do not reach PostgreSQL | [README](packages/prisma/README.md) |
 | `@auditstream/drizzle` | [![@auditstream/drizzle][npm-drizzle-badge]][npm-drizzle-url] | Drizzle 1.x `.comment()` helper (`auditComment()`) and backwards-compatible re-exports of the `pg` / Neon WebSocket (`wrapPgPool`), `postgres.js` (`wrapPostgresJs`), and Neon HTTP (`wrapNeonHttp`) driver wrappers | [README](packages/drizzle/README.md) |
 
 Database migrations, capture triggers, `auditstream verify`, and `auditstream export` live in the [Auditstream Rust engine repository](https://github.com/auditstream/auditstream).
@@ -39,8 +39,9 @@ Then install `@auditstream/node` alongside the ORM adapter you use:
 # Plain pg / postgres.js / Neon / Kysely / TypeORM / Knex
 pnpm add @auditstream/node
 
-# Prisma 7.1+
-pnpm add @auditstream/node @auditstream/prisma @prisma/client
+# Prisma 7.1+ (without a version, npm installs a pre-release of the Prisma 8 CLI)
+pnpm add @auditstream/node @auditstream/prisma @prisma/client@7
+pnpm add -D prisma@7
 
 # Drizzle 0.45 or 1.x
 pnpm add @auditstream/node @auditstream/drizzle drizzle-orm
@@ -50,14 +51,16 @@ Wrap request or job work in `audit.as()` — the adapter attaches the actor to e
 
 ```ts
 import { audit } from "@auditstream/node";
-import { auditstream } from "@auditstream/prisma";
+import { auditstream, wrapPrisma } from "@auditstream/prisma";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "./generated/prisma/client.js";
 
-const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
-  comments: [auditstream()],
-});
+const prisma = wrapPrisma(
+  new PrismaClient({
+    adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }),
+    comments: [auditstream()],
+  }),
+);
 
 await audit.as({ type: "user", id: "usr_42" }, () =>
   prisma.invoice.update({ where: { id: 1 }, data: { status: "paid" } }),
@@ -79,15 +82,22 @@ Runnable end-to-end apps with real engine-generated migrations and live PostgreS
 
 | Dependency | Supported versions |
 | --- | --- |
-| Node.js | `22.12` or newer (CI tests `22`, `24`, and `26`) |
-| PostgreSQL | `15` to `19` (only supported engine in v0.1; MySQL is under evaluation) |
-| Prisma | `@prisma/client` `7.1` or newer within `7.x` (Prisma 6 is unsupported; Prisma 8 follows its stable release; the `prisma` CLI is never a peer dependency) |
-| Drizzle | `0.45` and `1.x` |
-| Runtimes | Node.js (reference), Bun and Deno (tested in CI), Cloudflare Workers (`@auditstream/node` tested in CI with workerd except `/express`; needs the `nodejs_als` flag or compatibility date `2026-08-04` or later) |
+| Node.js | `22.12` or newer (CI tests `22.12.0` and the newest `22`, `24`, and `26`) |
+| Engine ([`auditstream` CLI](https://auditstream.dev/docs/getting-started/)) | `0.2.0` or newer within `0.2.x` (tested with `0.2.4`) |
+| PostgreSQL | `15` to `19` (only supported engine; MySQL is under evaluation) |
+| Prisma | `@prisma/client` `7.1` or newer within `7.x` (CI tests `7.1.0` and `7.10.1`; Prisma 6 is unsupported; Prisma 8 follows its stable release; the `prisma` CLI is never a peer dependency) |
+| Drizzle | `0.45` from `0.45.2` and `1.x` from `1.0.0-rc.1` (CI tests `0.45.2`, `0.45.4`, `1.0.0-rc.1` and `1.0.0-rc.6`) |
+| Kysely, TypeORM, Knex | With a wrapped `pg.Pool` (`@auditstream/node/pg`); CI tests Kysely `0.28.20` and `0.29.9`, TypeORM `0.3.31` and `1.1.3`, and Knex `3.3.0` (the oldest that works) |
+| Frameworks | Express `4.21` or newer within `4.x` and `5.x`, Hono `4.x`, Next.js `16.x` (CI tests Express `4.21.0`, `5.0.0` and the newest, Hono `4.0.0` and `4.13.20`, Next.js `16.0.0` and `16.4.6`) |
+| Runtimes | Node.js (reference), Bun and Deno (CI imports every entry point and writes to PostgreSQL through `pg`, `postgres.js`, Drizzle and Prisma), Cloudflare Workers (tested in CI with workerd, except `@auditstream/node/express`; the Prisma and Drizzle adapters on the Neon HTTP driver; needs the `nodejs_als` flag or compatibility date `2026-08-04` or later) |
 
 ## Specification conformance
 
-`@auditstream/node` pins the `spec-v0.1.1` conformance fixtures in [`conformance.json`](conformance.json) (verified by SHA-256) and runs every transport encode/decode test case in CI (`packages/node/test/conformance.test.ts`), including without `globalThis.Buffer`.
+`@auditstream/node` pins the `spec-v0.2.1` conformance fixtures in [`conformance.json`](conformance.json) (verified by SHA-256). CI runs every case:
+
+- **Encode and decode** in `@auditstream/node`, also without `globalThis.Buffer`, with the error code of each rejected case (`packages/node/test/conformance.test.ts`).
+- **Active scope** through every driver wrapper (`packages/node/test/active-scope.test.ts`) and the Prisma comments plugin (`packages/prisma/test/active-scope.test.ts`).
+- **Decode, precedence and capture** in PostgreSQL 15 to 19, against the SQL of the engine release in [`engine.json`](engine.json) (`packages/node/test/integration/conformance-engine.test.ts`).
 
 ## Local development
 

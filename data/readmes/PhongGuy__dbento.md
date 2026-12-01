@@ -1,6 +1,6 @@
 # <img src="assets/icon/dbento-32.svg" alt="" width="40" height="40" align="top"> Dbento
 
-**A fast, native database client.** Dbento is free and open source, written in Rust and drawn on the GPU: no Electron, no webview. It comes as a desktop app, a command line, and an MCP server that gives an AI client read-only access to your databases by default. It speaks SQL to Postgres, SQLite, MySQL, SQL Server and DuckDB, and each NoSQL store's own language to MongoDB, SurrealDB, Redis and DynamoDB, and it browses Amazon S3 and S3-compatible object stores read-only. Server connections can go through an SSH tunnel. The name is db + bento: data in neat compartments.
+**A fast, native database client.** Dbento is free and open source, written in Rust and drawn on the GPU: no Electron, no webview. It comes as a desktop app, a command line, and an MCP server that gives an AI client read-only access to your databases by default. It speaks SQL to Postgres, SQLite, libSQL (Turso and sqld), MySQL, SQL Server and DuckDB, and each NoSQL store's own language to MongoDB, SurrealDB, Redis and DynamoDB, and it browses Amazon S3 and S3-compatible object stores read-only. Server connections can go through an SSH tunnel. The name is db + bento: data in neat compartments.
 
 ![Dbento with the demo shop open: the explorer on the left, a saved query in the editor and its result in the grid](assets/screenshots/hero.png)
 
@@ -17,6 +17,7 @@
 | --- | --- | --- | --- |
 | PostgreSQL | `postgres` | SQL | `.sql` |
 | SQLite | `sqlite` | SQL | `.sql` |
+| libSQL: Turso Cloud and self-hosted sqld | `libsql` (or `turso`) | SQL, as SQLite | `.sql` |
 | MySQL and MariaDB | `mysql` (or `mariadb`) | SQL | `.sql` |
 | SQL Server | `mssql` (or `sqlserver`) | T-SQL | `.sql` |
 | DuckDB | `duckdb` | SQL | `.sql` |
@@ -68,7 +69,8 @@ Edit cells, add rows and delete rows in a browsed Postgres or SQLite table. Chan
 
 - `query` always runs read-only, one statement in the connection's own language: SQL, a mongosh statement, SurrealQL, one Redis command, PartiQL, or one S3 command. Redis commands in the `@dangerous`, `@blocking`, `@scripting` and `@pubsub` categories are refused. It returns 100 rows by default and at most 1,000, about 64 KiB, under a statement timeout of 30 seconds by default.
 - On S3, `list_schemas` lists the buckets (the connection's `buckets`, else every bucket `ListBuckets` returns), and `query` takes `ls`, `ls [-r] 's3://bucket/prefix'`, `stat 's3://bucket/key'` or `cat 's3://bucket/key'`, with keys in single quotes. `cat` returns an object's first bytes: text whole up to about 64 KiB, other bytes as hex cut at 2 KiB, with the object's size and whether it was cut. `list_tables` and `describe_table` are refused with a pointer to `ls`, there is no download, and `execute` answers `not_a_write` to every S3 command, since none of them writes.
-- `explain` shows the plan of one statement on Postgres, SQLite, MySQL and MariaDB in the same read-only session, so an AI can preview an `UPDATE` or `DELETE` without running it. On MySQL and MariaDB the read-only session refuses a plan of `INSERT`, `UPDATE`, `DELETE` or `REPLACE`, so only reads can be explained there. `ANALYZE` is refused.
+- `explain` shows the plan of one statement on Postgres, SQLite, libSQL, MySQL and MariaDB in the same read-only session, so an AI can preview an `UPDATE` or `DELETE` without running it. On MySQL and MariaDB the read-only session refuses a plan of `INSERT`, `UPDATE`, `DELETE` or `REPLACE`, so only reads can be explained there. `ANALYZE` is refused.
+- On libSQL, give the connection MCP uses a read-only token (`turso db tokens create --read-only`), so the server itself refuses writes. `list_connections` lists a libSQL connection's level as `unknown`, since it follows the token and is known only after connecting; each `query` result carries the level.
 - `list_saved_queries` and `read_saved_query` read the saved query files (`.sql`, `.js`, `.surql`, `.redis`, `.partiql`, `.s3`) under the workspace's `queries/` folder and nothing outside it, not even through a symlink.
 - `execute` never runs a write on its own. The first call files a request and answers `approval_required`; you approve or deny that exact call in the desktop app, and the AI's retry of the same call then runs it once or gets the denial. When you deny a call you can type a reason, and the AI gets it back with the denial. If the connection's target or session settings change after you approve, the old approval never runs against the changed connection; the AI gets `connection_changed` with a new request to approve.
 
@@ -83,13 +85,14 @@ Query results are passed to the AI as untrusted data. The app's approvals panel 
 - A MySQL or MariaDB `read_only` connection, and every MCP session on one, runs each statement in `START TRANSACTION READ ONLY`. The server still lets a few things through: `SELECT ... INTO OUTFILE` or `DUMPFILE`, `SET GLOBAL` and `SET PERSIST`, `FLUSH`, `GET_LOCK`, and an existing stored procedure that commits and then writes. For a production database, use an account without the FILE, RELOAD, SYSTEM_VARIABLES_ADMIN or SUPER privileges and without EXECUTE on such procedures, ideally one granted only SELECT.
 - On SQL Server, give a `read_only` connection a `read_only_user` (a login that can only read) and the database enforces it. Without one the session is best effort: Dbento fences each batch in a transaction it rolls back and refuses the batches it can parse as writes, but a login with the rights can get past the fence with a hidden commit. `list_connections` states the level of each connection to an AI client.
 - On MongoDB, Dbento reads the user's privileges when it connects. A user that can only read is enforced by the server; for any other user Dbento refuses every command it cannot show reads.
+- On libSQL the level follows the auth token. A read-only token (`turso db tokens create --read-only`) makes the server refuse every write. With any other token read-only is best effort: Dbento refuses `ATTACH`, `DETACH`, `PRAGMA` and every statement the server describes as a write, before sending it.
 - On SurrealDB each statement runs in a transaction that is cancelled, and a VIEWER login is enforced by the server. At either level, stored logic reached from a `SELECT` can still advance sequences, call `http::*` functions or write files, and a root OWNER or anonymous login can run `ALTER SYSTEM`.
 - On Redis and Valkey, Dbento checks the user's ACL against the server's command table when it connects. A user whose ACL refuses every write is enforced by the server; otherwise Dbento refuses writes and commands it cannot classify. The check runs once, so a later `ACL SETUSER` can widen the user.
 - DynamoDB has no read-only session. A read-only connection sends only `ListTables`, `DescribeTable`, `Scan` and PartiQL `SELECT`, but only IAM stops someone with the same keys from writing, so give a production connection keys that can only read.
 - S3 browsing is read-only by design: Dbento sends only `ListBuckets`, `ListObjectsV2`, `HeadObject` and `GetObject`, and has no command that writes or deletes. IAM still decides what the keys may do, so give a production connection keys granted only `s3:ListAllMyBuckets`, `s3:ListBucket` and `s3:GetObject`.
 - A connection tagged red, or in a red folder, is marked as production in its query tab's toolbar and the status bar.
 - `UPDATE` or `DELETE` without `WHERE`, `DROP` (and MongoDB's `drop` or SurrealDB's `REMOVE`), `TRUNCATE`, `updateMany` or `deleteMany` with an empty filter, and `FLUSHDB` or `FLUSHALL` ask before they run. DynamoDB statements never ask.
-- Write detection follows each engine: `pg_query` for Postgres and DuckDB, so a write hidden in a CTE is still caught; SQLite's own read-only check; sqlparser for MySQL and SQL Server; an allowlist of read methods for MongoDB; the server's command table for Redis; a keyword scan for SurrealDB; and the first keyword of a PartiQL statement for DynamoDB. Outside a read-only session, a statement the parser cannot handle is never blocked for that reason alone.
+- Write detection follows each engine: `pg_query` for Postgres and DuckDB, so a write hidden in a CTE is still caught; SQLite's own read-only check; the server's describe for libSQL; sqlparser for MySQL and SQL Server; an allowlist of read methods for MongoDB; the server's command table for Redis; a keyword scan for SurrealDB; and the first keyword of a PartiQL statement for DynamoDB. Outside a read-only session, a statement the parser cannot handle is never blocked for that reason alone.
 
 ### Also
 
@@ -132,7 +135,7 @@ engine = "sqlite"
 path = "data/app.db"
 ```
 
-The NoSQL stores and S3 take their own keys:
+The NoSQL stores, libSQL and S3 take their own keys:
 
 ```toml
 [connections.docs]
@@ -164,9 +167,14 @@ namespace = "app"
 database = "main"
 user = "reader"
 auth_level = "database"
+
+[connections.edge]
+engine = "libsql"
+url = "libsql://app-acme.turso.io"
 ```
 
 - **MongoDB** takes everything in `uri`, options such as `authSource` and `tls=true` included. A password in `uri` is refused; the secret is stored like any other.
+- **libSQL** takes a `url`: `libsql://` (read as `https://`), `https://`, or `http://` only to this machine (`localhost` or a loopback address). A path after the host is allowed, for a server behind a proxy prefix. A query string is refused, and an `authToken` in it is refused with a pointer to the keychain. The auth token is the connection's secret, kept in the keychain by default, or `secret = "none"` for an sqld without auth. `tls_ca` names a CA certificate to trust, and `ssh` is refused. Three limits are worth knowing: inside an open transaction, about 10 seconds idle ends the session and the server rolls the transaction back; an infinite float and TEXT that is not valid UTF-8 show as errors (`CAST(col AS TEXT)` shows the float, `CAST(col AS BLOB)` the text); and statements sqld refuses, such as `VACUUM`, `CREATE TEMP TABLE` and connection `PRAGMA`s like `PRAGMA query_only = 1`, show the server's error. Dbento's tests run against self-hosted sqld v0.24.32, and the project has not yet verified Turso Cloud. Turso Cloud speaks the same Hrana 3 protocol, so expect the same behaviour, except that its idle timeout, response size cap and refusal texts may differ; a mismatch shows as an error or as best-effort read-only, never as a silent write.
 - **Redis and Valkey** take `host` (default `127.0.0.1`), `port` (6379), `user`, and `database` as a DB index (0 when left out).
 - **DynamoDB** takes its region from `region`, else the profile's region, else `AWS_REGION` or `AWS_DEFAULT_REGION`, and on the default chain last from the profile named by `AWS_PROFILE`, else `default`. It takes an `endpoint` for a local server; plain `http` is allowed only on this machine. Its credentials come from one of three places (see [AWS credentials](#aws-credentials) below): with `access_key_id` the secret access key is the connection's secret; with `profile` they come from that profile in `~/.aws/config`; with neither, from the AWS default chain. `profile` and `access_key_id` are exclusive. `consistent_read = true` makes reads strongly consistent.
 - **S3** takes `region` and its credentials the same way as DynamoDB, and an `endpoint` for an S3-compatible store such as MinIO, with the same rule for plain `http`. With an `endpoint` requests use path-style URLs, unless `virtual_hosted = true` puts the bucket in the host name; without one they go to AWS. `secret` is allowed only with `access_key_id`, and never as `"none"`. `buckets` lists the buckets to show, for keys that may not call `ListBuckets`; without it the explorer and `ls` list every bucket the keys can see.
@@ -192,7 +200,7 @@ user = "deploy"
 identity_file = "~/.ssh/id_ed25519"
 ```
 
-`auth` can pin the sign-in to `"agent"`, `"key"` or `"password"`; without it Dbento tries the SSH agent, then key files, then a stored password. When OpenSSH's `ssh` is on the PATH, Dbento asks it to resolve the host (`ssh -G`), so `Match` blocks and `%` tokens in `~/.ssh/config` work. A host whose resolved settings use `ProxyCommand`, `HostKeyAlias`, `CanonicalizeHostname` or a known-hosts setting of its own is still refused. Without `ssh` on the PATH, Dbento reads `~/.ssh/config` itself and refuses `Match` and `ProxyCommand`. Either way, the values can be written in `dbento.toml` instead. All the keys are in [the workspace format](crates/dbento-workspace/FORMAT.md#ssh-tunnels).
+`auth` can pin the sign-in to `"agent"`, `"key"` or `"password"`; without it Dbento tries the SSH agent, then key files, then a stored password, then keyboard-interactive. When OpenSSH's `ssh` is on the PATH, Dbento asks it to resolve the host (`ssh -G`), so `Match` blocks and `%` tokens in `~/.ssh/config` work. A host whose resolved settings use `ProxyCommand`, `HostKeyAlias`, `CanonicalizeHostname` or a known-hosts setting of its own is still refused. Without `ssh` on the PATH, Dbento reads `~/.ssh/config` itself and refuses `Match` and `ProxyCommand`. Either way, the values can be written in `dbento.toml` instead. All the keys are in [the workspace format](crates/dbento-workspace/FORMAT.md#ssh-tunnels).
 
 A tunnel can pass through jump hosts. Write them in `dbento.toml` as `jump = ["ops@bastion", "inner:2222"]`, outermost first (`jump = []` connects directly), or let the host's `ProxyJump` in `~/.ssh/config` supply them; a written `jump` wins. Each jump host is resolved from its own config the way `ssh -J` does, and its host key is checked and asked about like any other. A jump host signs in with the SSH agent, its own `IdentityFile` (else the default keys), then a password stored for that jump host (set in the app under Edit connection, Jump hosts, or with `dbento secret set --jump`). The connection's `auth`, `identity_file` and password apply only to the last host and are never sent to a jump host. A jump-host key is opened with that jump host's own stored passphrase first, then the connection's. A route may hold at most 8 jump hosts, and a loop or the same host and port twice is refused before anything connects. A `Host *` block with `ProxyJump bastion` that does not exclude the bastion itself is such a loop (OpenSSH recurses on it without end); write `Host * !bastion` instead. Three limits are worth knowing:
 
@@ -201,6 +209,17 @@ A tunnel can pass through jump hosts. Write them in `dbento.toml` as `jump = ["o
 - With `keepalive = false`, a jump host that stalls without closing is noticed only when TCP gives up, as with a direct tunnel.
 
 Dbento keeps its own `ssh_known_hosts` and also reads `~/.ssh/known_hosts`, but never writes to it. The first time the app meets an SSH server, it shows the key's fingerprint and asks whether to trust it, once for every tab on that server. A key that changed is never trusted from the dialog: it names the command that clears the old one. From the command line, `dbento ssh trust <connection>` checks and stores the key, asking once for each jump host on the route and then for the last host (pass `--fingerprint SHA256:...` when no terminal is attached; it decides one key per run, so a route of unknown hosts takes one run per host). `dbento ssh forget <connection>` removes the last host's key only; a jump host's stored key is removed by deleting its line from `ssh_known_hosts`.
+
+A server can also prove itself with a host certificate. An `@cert-authority` line for the host in either known_hosts file makes Dbento ask the server for a certificate and check it: it must be signed by that CA, be within its validity period, be a host certificate rather than a user one, list the host name exactly as a principal, carry no critical options, and not be signed with SHA-1 (`ssh-rsa`). A certificate from a CA marked `@revoked` is refused outright. Any other failed certificate is checked again as the server's plain key against the plain lines, as OpenSSH does, and is refused when no plain line lists that key; it is never offered for trust. `dbento ssh trust` stores plain keys only, and a host that a `@cert-authority` line already covers does not need it. Trusting such a host's plain key anyway lets a broken certificate still connect through that plain key, unless its CA is revoked.
+
+To sign in, Dbento also offers user certificates: those held by the SSH agent, and a `<identity_file>-cert.pub` file next to the key it opens. An RSA certificate file is skipped, because this client signs it in a form that OpenSSH 8.8 and later refuses; load it into the agent with `ssh-add` instead. The SSH config's `CertificateFile` setting is ignored.
+
+Some SSH servers sign in by asking questions (keyboard-interactive): a PAM password, a one-time code, or both. Without `auth`, Dbento tries keyboard-interactive last. It also runs after a server accepts a key but asks for more, with no `auth` or with `auth` set to `"key"` or `"agent"`, so `AuthenticationMethods publickey,keyboard-interactive` bastions work. Jump hosts do the same. A stored SSH password answers the first round by itself only when that round is one hidden question containing "password". It is not filled in when the server listed `password` among its methods and then refused the stored password in the same connect. If the server refused the password before saying which sign-in methods it takes, the stored password still fills the question once. Every other question goes to a person. The app shows the server's questions in a prompt, with hidden answers masked. From the command line, `dbento` asks on the terminal, and only when both stdin and stderr are terminals; otherwise the connect fails and says why. `auth = "password"` also answers a PAM password question, but never asks a person, so a server that asks for more fails with a step that says so. The MCP server never asks: it refuses such a server and says to open the connection in the app. Answers are never stored or logged.
+
+Each connect makes one keyboard-interactive attempt, so a wrong answer means connecting again. A question left unanswered for five minutes ends the attempt. Two limits are worth knowing:
+
+- Each session the app opens signs in on its own, so a one-time-code server asks again: when the connection opens, and again when the editor's completion opens its own session. This lasts until sessions share one SSH connection. A time-based code may be reused within its window if the server allows it; a server that refuses a reused code needs the next one.
+- While someone is typing, the sign-in keeps its handshake slot. Each SSH address has four, so another session to it can time out when every slot is held.
 
 In the app, the connection dialog's "Connect over SSH" section edits the same settings.
 
@@ -214,7 +233,7 @@ Each jump host has its own password and key passphrase in the keychain, tied to 
 
 When `dbento.toml` changes while the app is open (a `git pull`, another editor) and a connection was renamed, the app moves its keychain password, key passphrase and SSH secrets to the new name. It does so without asking when only the name changed, asks first when the server and user stay the same but another setting changed, and never moves them when the server or user changed. A password kept in an environment variable such as `DBENTO_SECRET_<NAME>` cannot be moved, so the app names the variable to rename instead. A rename made while the app was closed, such as a pull before starting it, is caught the next time the app opens that workspace, as long as the app had opened it at least once before the change. The command line and the MCP server leave the move to the app: until the app has opened the workspace, `dbento` finds no password under the new name; store it with `dbento secret set`.
 
-A saved database password is tied to the server it was saved for: its host, port and user (for MongoDB its URI, for DynamoDB and S3 its access key, region and endpoint) and the SSH server it goes through. If `dbento.toml` points a connection somewhere else, for example after a teammate's change, Dbento does not send the saved password there and asks for it again. Passwords saved by an older Dbento are tied to their server the first time the new app opens the workspace, as long as the connection still points where it did. Otherwise the app asks you to enter the password in the connection's form, and on the command line `dbento secret pin <connection>` shows the server and, once you confirm it (or with `--yes`), sends the old password there from then on.
+A saved database password is tied to the server it was saved for: its host, port and user (for MongoDB its URI, for libSQL its URL, for DynamoDB and S3 its access key, region and endpoint) and the SSH server it goes through. If `dbento.toml` points a connection somewhere else, for example after a teammate's change, Dbento does not send the saved password there and asks for it again. Passwords saved by an older Dbento are tied to their server the first time the new app opens the workspace, as long as the connection still points where it did. Otherwise the app asks you to enter the password in the connection's form, and on the command line `dbento secret pin <connection>` shows the server and, once you confirm it (or with `--yes`), sends the old password there from then on.
 
 ## Download
 
@@ -316,6 +335,14 @@ dbento-app ~/my-databases
 ```
 
 The workspace name in the title bar opens a menu of recent workspaces, Open workspace and Close workspace (Ctrl+K Ctrl+O and Ctrl+K F), so you can switch without restarting the app.
+
+You can also open a single SQLite or DuckDB file without a workspace:
+
+```sh
+dbento-app ~/Downloads/chinook.sqlite
+```
+
+Dbento tells SQLite from DuckDB by the file's header, not its extension. An empty file opens as a new SQLite database only when its name ends in `.sqlite`, `.sqlite3` or `.db`. The file opens read-only, enforced by the database engine, and the status bar says **Read-only**. Click **Unlock** there to write to it. The unlock is remembered in the app's recent files list, which the welcome view shows next to **Open file…**. Remove a file from that list to forget its unlock. Dbento writes nothing of its own next to the file; tabs and drafts live in the app's state folder. A file opened this way has no `dbento.toml`, so the AI client (`dbento mcp`) never sees it, and its connection cannot be edited or its queries saved. Opening `.sql` scripts and double-click file associations are not available yet.
 
 ### Connect an AI client
 

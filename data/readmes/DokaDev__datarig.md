@@ -104,8 +104,9 @@ own in a file.
 
 **Early, pre-1.0.** Releases have binaries for macOS, Linux and Windows and a Homebrew formula.
 **PostgreSQL** is implemented (a table's structure, its DDL and the key marks need
-PostgreSQL 12 or newer), and **MySQL** in part (see
-[MySQL](https://dokadev.github.io/datarig/guide/mysql.html) for what it supports). The
+PostgreSQL 12 or newer), **MySQL** in part (see
+[MySQL](https://dokadev.github.io/datarig/guide/mysql.html) for what it supports), and
+**SQLite** files (see [SQLite](https://dokadev.github.io/datarig/guide/sqlite.html)). The
 configuration format, key bindings and behaviour may still change between releases.
 
 Platforms: developed and tested on macOS; CI runs the full test suite on Linux. On Windows CI
@@ -156,8 +157,9 @@ for inclusion in datarig by you, as defined in the Apache-2.0 license, shall be 
 above, without any additional terms or conditions.
 
 Third-party code: `vendor/tokio-postgres`, `vendor/mysql_async` and `vendor/ssh-key` keep their
-own MIT/Apache-2.0 licences, and the C code built in through `pg_query` (libpg_query,
-PostgreSQL, protobuf-c, xxHash) has its notices in `vendor/licenses/pg_query/`.
+own MIT/Apache-2.0 licences, the C code built in through `pg_query` (libpg_query,
+PostgreSQL, protobuf-c, xxHash) has its notices in `vendor/licenses/pg_query/`, and SQLite
+(public domain), built in through `libsqlite3-sys`, has its notice in `vendor/licenses/sqlite/`.
 `scripts/third-party-notices.sh` (cargo-about) writes `THIRD-PARTY-NOTICES.html` with the
 licences of every crate in the binary; CI builds it as an artefact. `cargo deny check` keeps the
 dependencies to permissive licences.

@@ -1,333 +1,301 @@
+<div align="center">
 
 # Quantified Self MCP
-[![CI](https://github.com/Thecimal/quantified-self-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Thecimal/quantified-self-mcp/actions)
-[![CodeQL](https://github.com/Thecimal/quantified-self-mcp/actions/workflows/codeql.yml/badge.svg)](https://github.com/Thecimal/quantified-self-mcp/actions/workflows/codeql.yml)
-[![PyPI](https://img.shields.io/pypi/v/quantified-self-mcp.svg)](https://pypi.org/project/quantified-self-mcp/)
-[![Python Versions](https://img.shields.io/pypi/pyversions/quantified-self-mcp.svg)](https://pypi.org/project/quantified-self-mcp/)
-[![License](https://img.shields.io/github/license/Thecimal/quantified-self-mcp)](https://github.com/Thecimal/quantified-self-mcp/blob/main/LICENSE)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
-[![M8ven Score](https://m8ven.ai/badge/mcp/thecimal-quantified-self-mcp-v6tlvp)](https://m8ven.ai/mcp/thecimal-quantified-self-mcp-v6tlvp)
-[![Quantified Self MCP Server MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/Thecimal/quantified-self-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Thecimal/quantified-self-mcp)
 
-<img width="1536" height="1024" alt="bd0ee6dc-c3e0-4c7d-8bc7-17de569e1cb5" src="https://github.com/user-attachments/assets/447e8018-b56f-4dfb-bfa9-909e9ad0de6f" />
+**Local SQLite health storage, Python analytics, and an MCP server — with source provenance and data-quality caveats.**
 
-> **Your health data. Your AI. Your machine.**
->
-> A local-first MCP server that gives AI agents access to your personal health data — with **privacy, provenance, and evidence built in**.
+A local-first Model Context Protocol (MCP) server for personal health exports (Apple Health, Oura, Health Connect, Google Fit, WHOOP v2 JSON, and CSV). Keep storage and math on your machine, use **LM Studio / Ollama** for local inference or connect **Claude Desktop / Cursor / Windsurf** with field-level redaction.
 
+<!-- mcp-name: io.github.Thecimal/quantified-self-mcp -->
 
-· **[Documentation](docs/)**
+<p align="center">
+  <a href="https://github.com/Thecimal/quantified-self-mcp/actions/workflows/ci.yml"><img src="https://github.com/Thecimal/quantified-self-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/Thecimal/quantified-self-mcp/actions/workflows/codeql.yml"><img src="https://github.com/Thecimal/quantified-self-mcp/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+  <a href="https://pypi.org/project/quantified-self-mcp/"><img src="https://img.shields.io/pypi/v/quantified-self-mcp.svg" alt="PyPI"></a>
+  <a href="https://pypi.org/project/quantified-self-mcp/"><img src="https://img.shields.io/pypi/pyversions/quantified-self-mcp.svg" alt="Python Versions"></a>
+  <a href="https://github.com/Thecimal/quantified-self-mcp/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Thecimal/quantified-self-mcp" alt="License"></a>
+  <a href="https://glama.ai/mcp/servers/Thecimal/quantified-self-mcp"><img src="https://glama.ai/mcp/servers/Thecimal/quantified-self-mcp/badges/score.svg" alt="Glama Score"></a>
+  <a href="https://m8ven.ai/mcp/thecimal-quantified-self-mcp-v6tlvp"><img src="https://m8ven.ai/badge/mcp/thecimal-quantified-self-mcp-v6tlvp" alt="M8ven Score"></a>
+  <a href="https://mcpservers.org/servers/thecimal/quantified-self-mcp"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
+  <a href="https://github.com/astral-sh/ruff"><img src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json" alt="Ruff"></a>
+</p>
 
----
+<p align="center">
+  <a href="#-instant-client-setup"><b>⚡ Instant Client Setup</b></a> •
+  <a href="#-quick-start"><b>🚀 Quick Start</b></a> •
+  <a href="#-why-quantified-self-mcp"><b>💡 Why This?</b></a> •
+  <a href="#-data-quality-caveats--provenance"><b>🔎 Data-Quality Checks</b></a> •
+  <a href="#-supported-data--integrations"><b>📊 Supported Data</b></a> •
+  <a href="https://github.com/Thecimal/quantified-self-mcp/discussions"><b>💬 Community & Discussions</b></a> •
+  <a href="docs/"><b>📚 Documentation</b></a>
+</p>
 
-## What is it?
+<img width="1200" height="420" alt="Quantified Self MCP Architecture" src="https://raw.githubusercontent.com/Thecimal/quantified-self-mcp/main/docs/assets/banner.svg" />
 
-Quantified Self MCP gives an AI agent a **local, structured interface to your own health history**.
-
-Instead of another health dashboard, you can ask your AI questions like:
-
-```text
-Why did my HRV change recently?
-
-How has my sleep changed over the last 30 days?
-
-What happened to my resting heart rate after my workouts increased?
-
-What patterns do you see across my recent health data?
-
-Which metrics changed the most this month?
-```
-
-The AI retrieves the relevant data through MCP and analyzes it.
-
-> **The goal isn't another health dashboard.**
->
-> **It's a trustworthy interface between your health history and your AI.**
+</div>
 
 ---
 
-## Why is it different?
+## ⚡ Instant Client Setup
 
-### 🔒 Local-first
+Connect Quantified Self MCP to your favorite AI assistant in seconds:
 
-Your health database runs locally in SQLite.
+### Claude Desktop
 
-You control where your data goes.
+Add this to your Claude Desktop configuration:
+* **macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
+* **Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+* **Linux**: `~/.config/Claude/claude_desktop_config.json`
 
-You can use a completely local AI stack:
+```json
+{
+  "mcpServers": {
+    "quantified-self": {
+      "command": "uvx",
+      "args": ["quantified-self-mcp"]
+    }
+  }
+}
+```
+*(Or point `"command"` to your installed `quantified-self-mcp` binary if installed via pip).*
 
-```text
-Health Data
-     ↓
-Local SQLite
-     ↓
-Quantified Self MCP
-     ↓
-MCP Agent
-     ↓
-Local LLM
+### Cursor
+
+In Cursor, navigate to **Settings → Features → MCP Servers → Add New MCP Server**, or add to `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "quantified-self": {
+      "command": "uvx",
+      "args": ["quantified-self-mcp"]
+    }
+  }
+}
 ```
 
-Cloud models are also supported. In that configuration, the MCP database remains local, but data returned by MCP tools may be sent to the model provider.
+### Windsurf
 
-### 🤖 AI-native
+Add to your `mcp_config.json`:
 
-Built specifically for **MCP-compatible AI agents**, rather than another standalone health application.
-
-### 🔎 Evidence & provenance
-
-Analytics can be traced back to the underlying health data and its provenance.
-
-The goal is not simply:
-
-```text
-HRV ↓ 24%
+```json
+{
+  "mcpServers": {
+    "quantified-self": {
+      "command": "uvx",
+      "args": ["quantified-self-mcp"]
+    }
+  }
+}
 ```
 
-but understanding:
-
-```text
-What data produced this result?
-Where did it come from?
-What period was analyzed?
-How strong is the evidence, and how strongly may it be claimed?
-```
-
-Concretely, every trend, baseline, anomaly, comparison, correlation, recent change, and explained metric carries a `claim` alongside its numbers — not just descriptive coverage, but an explicit, machine-checkable statement of how strongly the result may be reported:
-
-```text
-Analysis result
-    ↓
-claim: ClaimEvidence
-    ├── evidence   → what data was actually observed (coverage, gaps, freshness)
-    ├── profile    → how much evaluative evidence exists, per dimension
-    │                (sample, temporal, missingness, ...)
-    └── decision   → what claim strength is justified: insufficient,
-                     suggestive, detectable_not_meaningful, or supported —
-                     plus the specific caveats that must be stated
-```
-
-`evidence` is descriptive: it reports the coverage a result rests on (how many days were logged, how large any gaps are, how fresh the data is). `profile` evaluates that coverage along several independent dimensions rather than collapsing it into one number. `decision` is the authoritative output: the only field that says how strongly the result may actually be claimed, and it is derived exclusively from the assessed dimensions in `profile` — never from a raw coverage number by itself. Composite results (like explaining a metric change, which combines a headline claim, a trend claim, and any correlations) roll their component decisions up into a single `overall_decision`, which is never stronger than the weakest component.
-
-**Without evidence:**
-> Your HRV decreased 24% over the last 30 days.
-
-**With evidence:**
-> Your HRV decreased 24% over the last 30 days — but HRV was only logged on 71% of those days, so treat this trend cautiously rather than as a settled pattern.
-
-The second answer is what `calculate_metric_trend` (and every other analytics tool) is designed to make possible: the tool returns the 24% figure *and* a `claim.decision` alongside it (e.g. `tier: "suggestive"`, with `must_state` naming the specific gaps and low-coverage days behind that tier), and each tool's own description tells the calling model to report that tier and those caveats rather than stating the number as if it came from a complete series.
-
-### 📊 Longitudinal
-
-Analyze health history across days, weeks, months, and years:
-
-- trends
-- baselines
-- anomalies
-- period comparisons
-- correlations
-- recent changes
-- metric explanations
-
-### 📥 Import existing data
-
-Bring your existing health history into the local database.
-
-Supported imports include:
-
-- CSV
-- Apple Health exports
-
-See the [import documentation](docs/importing.md).
+> [!TIP]
+> **Need guides for LM Studio, Open WebUI, or Android Health Connect?**
+> See our step-by-step [Client Guides](docs/clients/).
 
 ---
 
-## What can your AI do?
+## 🚀 Quick Start
 
-### Read
-
-- Health metrics
-- Metric history
-- Raw measurements
-- Workout sessions
-- Data provenance
-
-### Analyze
-
-- Baselines
-- Trends
-- Anomalies
-- Period comparisons
-- Correlations
-
-### Explain
-
-- Recent changes
-- Metric changes
-- Supporting evidence
-- Data provenance
-
-The MCP currently exposes **20 tools** across data access, measurements, workouts, analytics, personal intelligence, and data freshness (`get_data_status`, `get_import_status`).
-
-See the [tool reference](docs/tools.md) for the complete list.
-
----
-
-## Supported data
-
-Currently supported metrics include:
-
-- 👟 Steps
-- 😴 Sleep
-- ❤️ Heart rate
-- ❤️ Resting heart rate
-- 📈 HRV
-- ⚖️ Weight
-- 🏋️ Workout minutes
-- 🙂 Mood
-- 💧 Water
-
-The data model is extensible, so you can keep only the metrics you actually use.
-
----
-
-## Quick start
-
-### Install
+### 1. Install
 
 ```bash
 pip install quantified-self-mcp
 ```
 
-### Import your data
+### 2. Initialize (Try in 10 Seconds with Demo Data)
 
-CSV:
-
-```bash
-quantified-self-init-db your-health-data.csv
-```
-
-Apple Health:
+Quantified Self MCP automatically creates and manages a local SQLite database (`health.db`). You can test it immediately with 60 days of realistic sample data, or import your personal health history:
 
 ```bash
-quantified-self-init-db export.xml
+# Instant demo mode (seeds 60 days of synthetic health data):
+quantified-self-init-db --demo
+
+# Or import your own wearable exports:
+quantified-self-init-db export.zip                 # Apple Health (.zip or export.xml)
+quantified-self-init-db oura.json --source oura    # Oura Ring API (v2)
+quantified-self-init-db health_connect_export.json --source health-connect # Android Health Connect
+quantified-self-init-db takeout-fit.zip --source google-fit # Google Fit (Google Takeout)
+quantified-self-init-db whoop.json --source whoop  # WHOOP Developer API (v2, synthetic-tested)
+quantified-self-init-db your-health-data.csv       # CSV
 ```
 
-### Verify your setup (optional)
+### 3. Verify Setup
 
-Run the built-in diagnostic tool to check Python, dependencies, and database readiness:
+Run the built-in diagnostic tool to verify Python dependencies, schema integrity, and database readiness:
 
 ```bash
 quantified-self-doctor
 ```
 
-### Connect an MCP client
+### 4. Ask Your AI
 
-Configure your preferred MCP-compatible client to run:
-
-```bash
-quantified-self-mcp
-```
-
-Client-specific setup guides are available in [`docs/clients/`](docs/clients/).
-
-### Ask your AI
+Open your MCP-connected assistant and ask questions in plain English:
 
 ```text
-How has my sleep changed over the last 30 days?
+"How has my sleep and resting heart rate changed over the last 30 days?"
+"Why did my HRV drop last week?"
+"What patterns exist between my workout minutes and sleep quality?"
+"Which of my health metrics changed the most this month?"
 ```
-
-That's it.
 
 ---
 
-## Privacy
+## 💡 Why Quantified Self MCP?
 
-Health data is sensitive.
+Most health apps either trap your data in a closed cloud dashboard or feed raw numbers blindly into an LLM. Quantified Self MCP provides a **trustworthy, analytical bridge**:
 
-Quantified Self MCP is designed around **local ownership**:
+| Feature | Standard Health Dashboards | Naive LLM Prompts | Quantified Self MCP |
+| :--- | :---: | :---: | :---: |
+| **Data Ownership** | ❌ Locked in Cloud | ⚠️ Raw exports pasted to cloud | ✅ **Local SQLite (`health.db`)** |
+| **Privacy Redaction** | ❌ All or nothing | ❌ Raw data dumped | ✅ **Granular Field Exclusion** |
+| **Data-Quality Checks** | ⚠️ Uncalibrated percentages | ❌ Hallucinated correlations | ✅ **Sample, Gap & Source Caveats** |
+| **Provenance Tracking** | ❌ Opaque | ❌ None | ✅ **Per-device origin resolution** |
+| **Atomic Snapshots** | ⚠️ Manual exports | ❌ None | ✅ **WAL-safe backup/restore** |
 
-- Your database stays on your machine.
-- No proprietary health-data cloud is required.
-- You choose the AI model.
-- You can run the entire stack locally.
-- Private metrics can be excluded from AI access.
+### 🔒 Local Storage vs. Where Inference Runs
+Your database and MCP server run locally in SQLite with no proprietary health cloud or telemetry. **Local storage is not local inference:** if you connect a cloud assistant (like Claude Desktop or Cursor), the JSON returned by tool calls goes to that LLM provider. For end-to-end local privacy, pair the server with a local model via **LM Studio** or **Ollama**.
 
-For example:
-
+You can also redact specific sensitive metrics from being exposed to any AI client:
 ```bash
-HEALTH_PRIVATE_FIELDS=weight_kg,mood
+export HEALTH_PRIVATE_FIELDS=weight_kg,mood
 ```
-
-Private fields remain stored locally but are excluded from MCP read and analytical operations.
-
-See [`SECURITY.md`](SECURITY.md) for security considerations.
+*Private fields remain stored in SQLite for your own records, but are blocked from all AI queries and analytics.*
 
 ---
 
-## Architecture
+## 🔎 Data-Quality Caveats & Provenance
+
+When an AI summarizes your personal health logs, **a percentage without coverage context is easy to misread**.
+
+If an LLM sees a 24% drop in HRV, did it come from 30 continuous days of wearable data, or 14 sparse readings with a 5-day gap or a mid-month device switch?
+
+Quantified Self MCP runs deterministic N=1 data-quality checks in Python (`qs_evidence/registry.yaml`) alongside every analytical result:
 
 ```text
-                  AI Agent
-                     │
-                 MCP Protocol
-                     │
-                     ▼
-          ┌─────────────────────┐
-          │ Quantified Self MCP │
-          │                     │
-          │  Data · Analytics   │
-          │  Evidence           │
-          └──────────┬──────────┘
-                     │
-                     ▼
-              Local SQLite
-                     │
-                     ▼
-              Your Health Data
+Analysis Result
+     ↓
+claim: ClaimEvidence
+     ├── evidence   → Raw coverage observed (days logged, max gap, freshness)
+     ├── profile    → Dimension checks (sample size, temporal spread, missingness, provenance)
+     └── decision   → Claim tier + mandatory caveats (must_state):
+                      [ insufficient | suggestive | detectable_not_meaningful | supported ]
 ```
 
-The MCP server is the bridge between your health history and your AI.
+### Example: Naive vs. Caveated AI Response
+
+* **Without Caveats (Naive LLM)**:
+  > *"Your HRV dropped 24% over the last month. You may be overtraining."*
+
+* **With Quantified Self MCP Caveats**:
+  > *"Your HRV decreased 24% over the last 30 days — though HRV was logged on 71% of days with a 5-day gap, so this is capped at `suggestive` rather than `supported`. (Source: Apple Watch)."*
+
+> [!NOTE]
+> The cutoffs in [`qs_evidence/registry.yaml`](qs_evidence/registry.yaml) are conservative engineering heuristics (not clinical criteria). Today, trends, comparisons, correlations, and anomalies cap at `suggestive` (`practical_not_evaluated`) until practical effect-size checking is implemented; only `baseline` can reach `supported`. See [Evidence Thresholds & Claim Tiers](docs/tools.md#evidence-thresholds--claim-tiers) for the exact numbers.
 
 ---
 
-## Documentation
+## 📊 Supported Data & Integrations
 
-Detailed documentation lives outside the README:
+Quantified Self MCP ships with 20 specialized tools spanning raw measurements, longitudinal statistics, and data health:
 
-- **[Client setup](docs/clients/)**
-- **[Importing health data](docs/importing.md)**
-- **[Tool reference](docs/tools.md)**
-- **[Security](SECURITY.md)**
-- **[Contributing](CONTRIBUTING.md)**
-- **[Changelog](CHANGELOG.md)**
+```text
+                  AI Agent (Claude / Cursor / LM Studio)
+                                   │
+                              MCP Protocol
+                                   │
+                                   ▼
+          ┌──────────────────────────────────────────────────┐
+          │               Quantified Self MCP                │
+          │                                                  │
+          │  • Data Access         • Longitudinal Analytics  │
+          │  • Workout Tracking    • ClaimEvidence Engine    │
+          │  • Provenance Resolver • Data Freshness/Health   │
+          └────────────────────────┬─────────────────────────┘
+                                   │
+                                   ▼
+                         Local SQLite (health.db)
+```
+
+### Metrics Supported Out of the Box
+
+| Metric | Category | Standard Unit | Notes |
+| :--- | :--- | :--- | :--- |
+| 👟 **Steps** | Activity | count | Summed per day with multi-source deduplication |
+| 😴 **Sleep** | Recovery | hours | Provenance-checked interval handling |
+| ❤️ **Resting Heart Rate** | Cardiovascular | bpm | Daily baseline tracking & anomaly detection |
+| 📈 **HRV** (Heart Rate Variability) | Recovery | ms | RMSSD/SDNN normalized |
+| ⚖️ **Weight & Body Fat** | Measurements | kg / % | High-precision episodic measurement tracking |
+| 🏋️ **Workouts** | Activity | minutes / kcal | Individual workout sessions with sport metadata |
+| 🙂 **Mood** | Wellness | 1-5 scale | Subjective well-being logs |
+| 💧 **Water Intake** | Nutrition | ml | Daily fluid tracking |
+
+*The schema is fully extensible with custom metric definitions in `metric_registry.py`.*
 
 ---
 
-## Open source
+## 🔌 Client Compatibility
 
-Quantified Self MCP is open source and built for the wider MCP ecosystem.
-
-Contributions are welcome — especially around:
-
-- health-data imports
-- analytics
-- evidence and data quality
-- privacy
-- MCP client integrations
-- documentation
-
-See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+| Client / Assistant | Compatibility | Documentation |
+| :--- | :---: | :--- |
+| **Claude Desktop** | ✅ Official Support | [Claude Desktop Setup Guide](docs/clients/claude-desktop.md) |
+| **Cursor** | ✅ Full Support | [Cursor IDE Setup Guide](docs/clients/cursor.md) |
+| **Windsurf** | ✅ Full Support | Configure via `mcp_config.json` |
+| **LM Studio** | ✅ Local AI | [LM Studio Setup Guide](docs/clients/lm-studio.md) |
+| **Open WebUI** | ✅ Self-Hosted | [Open WebUI Setup Guide](docs/clients/open-webui.md) |
+| **Android Health Connect** | ✅ Export & Ingest | [Health Connect Guide](docs/clients/android-health-connect.md) |
 
 ---
 
-## License
+## 🛠️ Operations & Data Safety
 
-MIT
+### Atomic WAL Backups
+Never copy `health.db` while your server or MCP client is running: SQLite runs in WAL mode, meaning uncommitted writes live in `health.db-wal`. 
+
+Use the built-in backup CLI, which takes a live, consistent snapshot:
+
+```bash
+# Create a verified snapshot:
+quantified-self-backup create ~/backups/health-2026-11-04.db
+
+# Safe restore (checks schema integrity before moving old DB aside):
+quantified-self-backup restore ~/backups/health-2026-11-04.db
+```
+
+### Diagnostics
+Run anytime to check your Python runtime, database version, and environment configuration:
+
+```bash
+quantified-self-doctor
+```
 
 ---
 
-> **Your health data. Your AI. Your machine.**
->
-> **Local data. Open protocol. AI-powered insight.**
+## 📚 Documentation
+
+Deep-dive documentation and technical specs:
+
+* **[Complete Tool Catalog (20 Tools)](docs/tools.md)**
+* **[Data Import Guide (Apple Health, Oura, Health Connect, Google Fit, WHOOP, CSV)](docs/importing.md)**
+* **[Client Setup Guides](docs/clients/)**
+* **[Security & Threat Model](SECURITY.md)**
+* **[Contribution Guidelines](CONTRIBUTING.md)**
+* **[Changelog](CHANGELOG.md)**
+
+---
+
+## 🤝 Contributing
+
+Contributions are warmly welcomed! We are actively looking for contributions in:
+- New wearable & app adapters (Garmin, Fitbit)
+- Real-account validation & fixtures for the WHOOP v2 adapter
+- Practical effect-size / minimum-detectable-change evaluators
+- Automated local sync recipes (iOS Shortcuts, background collectors)
+
+Please review [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) before opening a pull request.
+
+---
+
+## 📄 License
+
+Licensed under the [MIT License](LICENSE).

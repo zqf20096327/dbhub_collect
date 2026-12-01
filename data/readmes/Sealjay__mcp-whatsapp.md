@@ -127,10 +127,10 @@ The default set is 43 tools grouped by purpose. `-enable-labels` adds four read-
 | Tool | Purpose |
 |---|---|
 | `search_contacts` | Substring search across cached contact names and phone numbers |
-| `list_messages` | Query + filter messages; returns formatted text with context windows |
+| `list_messages` | Query + filter messages; returns formatted text with context windows; replies show what they quote |
 | `list_chats` | List chats with last-message preview; sort by activity or name |
 | `get_chat` | Chat metadata by JID |
-| `get_message_context` | Before/after window around a specific message |
+| `get_message_context` | Before/after window around a specific message, plus the message it replies to (or a flag when that message is not cached) |
 | `get_poll_results` | Return the tally for a poll we have cached (includes 0-vote options) |
 | `download_media` | Download persisted media to a local path |
 | `request_sync` | Ask WhatsApp to backfill history for a chat that already has at least one cached message |
@@ -169,7 +169,7 @@ Enable with `serve -enable-labels` or `WHATSAPP_MCP_LABELS=1`. Label tools are n
 | `send_reaction` | React to a message (empty emoji clears an existing reaction) |
 | `send_reply` | Text reply that quotes a prior message |
 | `edit_message` | Edit a previously-sent message |
-| `delete_message` | Revoke (delete for everyone) a message |
+| `delete_message` | Delete a message for everyone (revoke), or only for this account with `scope: for_me` |
 | `send_typing` | Set per-chat composing / recording presence |
 
 ### Groups
@@ -244,6 +244,7 @@ Global flags go **before** the subcommand: `./bin/whatsapp-mcp -store /path/to/s
 
 Environment only:
 
+- `WHATSAPP_MCP_PUBLIC_ORIGIN`: optional exact public HTTPS origin for browser clients behind a reverse proxy, for example `https://whatsapp.example.com`. Requires `-allow-remote` and bearer authentication.
 - `WHATSAPP_MCP_MEDIA_ROOT`: the allowlist root for user-supplied file paths (see [Sending and receiving files](#sending-and-receiving-files)).
 - `WHATSAPP_MCP_TRANSCRIBE_URL`: enables `transcribe_audio`. Base URL of a speech-to-text service that implements the OpenAI-compatible `POST /v1/audio/transcriptions` (a local whisper.cpp or faster-whisper server, LocalAI, or a hosted API). Unset = feature off. Loopback HTTP endpoints are allowed; non-loopback endpoints require HTTPS and explicit opt-in with `WHATSAPP_MCP_TRANSCRIBE_ALLOW_REMOTE=1`. That opt-in sends audio to another service, so use a trusted endpoint. HTTP redirects are refused; configure the final transcription endpoint directly.
   Optional: `WHATSAPP_MCP_TRANSCRIBE_MODEL`, `WHATSAPP_MCP_TRANSCRIBE_LANGUAGE` (ISO 639-1; empty = autodetect), `WHATSAPP_MCP_TRANSCRIBE_TOKEN` (bearer token for the service), `WHATSAPP_MCP_TRANSCRIBE_MAX_SECONDS` (default 600). Ogg/Opus duration is checked before upload; malformed streams are rejected. Other formats rely on the service's duration limit. Transcripts are third-party content and are cached in `messages.db`. The first transcript is reused; changing the model or language affects only messages without a cached transcript.
@@ -255,7 +256,7 @@ WHATSAPP_MCP_TOKEN="$TOKEN" ./bin/whatsapp-mcp serve \
   -addr 127.0.0.1:8765 -allow-remote
 ```
 
-Set `TOKEN` to your secret bearer token. `-allow-remote` activates token authentication even on loopback; without it, the daemon ignores `WHATSAPP_MCP_TOKEN`. The proxy must forward the `Authorization` header. Configure the client to use `https://whatsapp.example.com/mcp` with that bearer token.
+Set `TOKEN` to your secret bearer token. `-allow-remote` activates token authentication even on loopback; without it, the daemon ignores `WHATSAPP_MCP_TOKEN`. The proxy must forward the `Authorization` header and set the upstream `Host` to `127.0.0.1:8765` (or the authority of your configured loopback listener). For a browser client, set `WHATSAPP_MCP_PUBLIC_ORIGIN` and preserve the incoming `Origin` header. Configure the client to use `https://whatsapp.example.com/mcp` with that bearer token.
 
 For an archive or summarisation client, start with the explicit read-only mode:
 
@@ -269,7 +270,7 @@ For an archive or summarisation client, start with the explicit read-only mode:
 
 - **Sending:** `send_file` and `send_audio_message` take a `media_path` under the root.
 - **Receiving:** `download_media` caches to `<store>/<chat_jid>/<hex(message_id)>/<safe_filename>` (checked against the stored size and SHA-256). An optional `output_path` also writes a separate copy under the root. An existing file there is never replaced: the call succeeds without downloading again if that file already holds this media, and fails otherwise.
-- **MCP resource:** `whatsapp://media/{chat_jid}/{message_id}` returns the media bytes over MCP, downloading (and, for expired links, asking your phone to re-upload) when needed. It is available in read-only mode.
+- **MCP resource:** `whatsapp://media/{chat_jid}/{message_id}` returns up to 5 MiB of media bytes over MCP, downloading (and, for expired links, asking your phone to re-upload) when needed. It is available in read-only mode. Use `download_media` with `output_path` for larger files.
 - **Expired media links:** media links from history sync carry a signed expiry and usually fail with HTTP 403 by the time you ask. `download_media` (and reads of the `whatsapp://media/…` resource) then asks the account's own phone to re-upload the file (WhatsApp's media retry receipt, the same request WhatsApp Web sends), waits up to 30 seconds for the answer, and downloads once more. The link is saved only after whatsmeow decrypts the payload and its size and SHA-256 match the cached message. This explicit recovery also works in read-only mode; the request goes only to your own phone, with no notification to the sender or chat. The phone must be online; media it has deleted cannot be recovered. This happens only for the message you asked for, never in bulk.
 
 Paths outside the root, including symlinks that resolve outside it, are rejected. Anything inside the root is readable and writable by the tools, so keep secrets out.
@@ -280,12 +281,15 @@ Paths outside the root, including symlinks that resolve outside it, are rejected
 
 ### Edits and deletions
 
-The cache follows edits and deletions for everyone, whether they arrive live, in history sync, or are made through `edit_message` / `delete_message`:
+The cache follows edits and deletions, whether they arrive live, in history sync, or are made through `edit_message` / `delete_message`:
 
 - **Edits** replace the cached text (or media caption) and keep the message's ID and timestamp. `list_messages` marks the row `[edited]` and searches match the new text.
 - **Deletions for everyone** mark the row deleted and record when: `list_messages` shows `[deleted <time> UTC]` before the text, and `get_message_context` adds `revoked: true` and `revoked_at`. The cache never removes the message: its text, media fields, poll data and any downloaded copy are kept, and it still matches searches.
 - Only the original sender's edits and deletions are applied; a deletion of someone else's message is applied only in a group, from an admin. Edits and deletions of messages that are not cached are ignored.
 - `list_messages` cursors are positional (the normalised timestamp key plus the message ID), not offsets: pass the `next_cursor` line of a previous response back as `cursor` to continue. An edit keeps both ordering fields and a deletion never removes the row, so an issued cursor survives edits and deletions; messages arriving mid-walk can neither duplicate nor skip results.
+
+- **Deletions for me** use `delete_message` with `scope: for_me` and apply to the paired account only. The cache keeps the original row, downloaded media and transcript, and hides the message from MCP reads. If a direct-chat deletion could match a message ID under the other PN/LID namespace, the cache hides that candidate too to protect deleted content.
+- Leaving out `scope` preserves the original delete-for-everyone response. Explicit scopes report `sent`, `refused`, or `unknown`. For an unknown outcome, check WhatsApp before retrying.
 
 ## Running the daemon
 
@@ -347,7 +351,8 @@ Common problems:
 - **Device limit reached:** WhatsApp caps linked devices. Remove one from *Settings → Linked Devices* on your phone.
 - **No messages loading:** the initial sync can take several minutes and depends on the phone. Check `get_status`, then use `request_sync` on a chat that has a cached message.
 - **`ffmpeg not found`:** `send_audio_message` needs ffmpeg on `PATH` to convert non-Opus audio. Use `send_file` for raw audio instead.
-- **Reset from `/pair`:** this unlinks the device and leaves `messages.db` in place. It is not a cache rebuild.
+- **Reset from `/pair`:** re-pair the same account to keep its history. To switch accounts, stop the daemon and run it with a fresh `-store` directory. Keep the original directory to return to that account.
+- **Upgrade a populated store:** stop the daemon and verify that the archive belongs to its saved WhatsApp account. Run `whatsapp-mcp -store DIR login -adopt-legacy-store` once, then restart `serve` with the same store. Adoption records your confirmation and exits without connecting. If you cannot establish which account owns the archive, or the saved session is missing, preserve the directory and use a fresh store.
 
 ### Last resort: rebuild the local store
 
