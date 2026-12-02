@@ -3674,5 +3674,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1a4416e2a241": {
+  "identity": {
+   "one_liner": "带数据库支持的端到端 Python 离群点检测系统",
+   "review": "PyODDS 是由德州农工大学 DATA Lab 开发的 Python 离群点检测系统，支持在 TDengine 或 Apache IoTDB 数据库内直接执行检测算法，无需将数据移出数据库。它提供统计、机器学习与深度学习三类算法及统一 API，支持静态与时间序列数据（滑动窗口分割），并包含自动机器学习功能。仅兼容 Python 3.6 及以上，采用 MIT 许可证。",
+   "highlights": [
+    "实现统计类（CBLOF、HBOS、IFOREST、KNN、LOF、OCSVM、PCA 等）、深度学习类（AutoEncoder、DAGMM）与时间序列类（LSTMAD、LSTM 编码-解码器、Luminol）共十余种检测算法",
+    "支持连接 TDengine 和 Apache IoTDB 2.x 作为后端数据库，在库内执行机器学习算法",
+    "提供 fit/predict/decision_function 统一 API，以及评估指标输出（Accuracy、Precision、Recall、F1、ROC-AUC）与分布、离群得分可视化功能"
+   ],
+   "use_cases": [
+    "对存于 TDengine 或 IoTDB 中的时序/静态数据执行离群点检测，避免数据出库传输",
+    "需要用统一接口批量试用多种统计或深度学习异常检测算法的场景",
+    "通过 demo.py 配合 ground_truth 和可视化参数进行检测结果的评估与展示"
+   ]
+  },
+  "sha": "1a4416e2a241",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0714aa5831f0": {
+  "identity": {
+   "one_liner": "Rust 与 GPUI 构建的数据库 IDE",
+   "review": "ZQLZ 是一个用 Rust 和 GPUI 构建的数据库 IDE，处于早期阶段。目前仅 SQLite 功能完整，PostgreSQL 和 MySQL 支持处于开发中，Redis 也在开发。本地连接无需账号，托管的加密备份与跨设备同步为可选付费服务。客户端采用 GPL-3.0-or-later 许可。macOS 为主要验证平台。",
+   "highlights": [
+    "支持 SQLite、PostgreSQL、MySQL 连接，Redis 支持在开发中",
+    "本地数据库工作免费，本地连接数量不限且无需账号",
+    "提供 GUI 应用与 CLI 两个组件，CLI 无子命令时兼作启动器"
+   ],
+   "use_cases": [
+    "对本地 SQLite 数据库进行编辑管理",
+    "在 Rust 1.75+ 的 macOS/Windows/Linux 环境中运行数据库图形工具",
+    "需要连接设置、代码片段的加密备份与跨设备同步的团队"
+   ]
+  },
+  "sha": "0714aa5831f0",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "645896b1e676": {
+  "identity": {
+   "one_liner": "基于 SQLite 与 FTS5 的文件式 AI Agent 长期记忆插件家族，无向量数据库与嵌入模型。",
+   "review": "Sibyl-Memory 是五个 PyPI 包构成的本地优先记忆基础设施：SDK、CLI、MCP 服务器、Hermes 适配器和 LangGraph BaseStore，共享同一 SQLite 五层分层架构（HOT/WARM/COLD/REFERENCE/ARCHIVE）与 FTS5 搜索。运行于 Linux、macOS 与 WSL2。使用需激活账号并持有服务器签名的 entitlement，每小时或每天联网签到续期；本地数据不上传，MIT 许可下 fork 可移除账号检查但失去托管功能。",
+   "highlights": [
+    "SQLite 五层分层架构，实体唯一性由 UNIQUE(tenant_id, category, name) 约束在 schema 层强制",
+    "提供 MCP 服务器与 LangGraph BaseStore 适配器，支持 Claude Code、Codex、Cursor 等 MCP 客户端",
+    "包含 debloat 功能，按 chars/4 确定性测量并修剪 CLAUDE.md 等文件的累积历史"
+   ],
+   "use_cases": [
+    "为 MCP 兼容的 Agent 客户端提供跨会话的长期记忆存取",
+    "作为 LangGraph 应用的 BaseStore 实现跨线程持久存储",
+    "整理与瘦身 agent 每次会话加载的上下文配置文件"
+   ]
+  },
+  "sha": "645896b1e676",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f9096925279": {
+  "identity": {
+   "one_liner": "基于 Docker 部署的数据库管理后台生成工具，通过环境变量配置后提供 Web 管理面板",
+   "review": "Rocket Admin 是一个用于创建数据库管理后台的自托管服务，面向需要为自己的服务快速搭建管理面板的团队。部署方式为 Docker 或 Helm，内置 PGlite（WASM 版 Postgres）作为内部数据库并支持自动版本迁移；通过 DATABASE_URL、JWT_SECRET、PRIVATE_KEY 等环境变量配置，可选 SMTP 邮件、可信代理头登录和 OpenAI 集成。API 服务仅监听 127.0.0.1，对外经 nginx 暴露 8080 端口。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、MSSQL、Oracle 等多种数据库",
+    "内置嵌入式 PGlite 存储内部数据，自动检测并迁移旧版数据目录",
+    "支持 JWT 认证、数据库凭据加密（PRIVATE_KEY）、SMTP 邮件与可信反向代理头部登录"
+   ],
+   "use_cases": [
+    "为团队内部服务快速搭建带用户管理的数据库管理后台",
+    "结合 Tailscale 或 nginx 等代理，在私有网络中部署免登录入口的管理面板",
+    "在 Kubernetes 集群中通过 Helm 以可配置方式部署管理后台"
+   ]
+  },
+  "sha": "7f9096925279",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c9af1d2eb7e": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的记忆运行时，基于 FastAPI 与多后端持久化，经 MCP 等接口提供服务",
+   "review": "MNEMOS 是一个用于 AI Agent 的记忆运行时服务，以 FastAPI 打包并提供单一 mnemos CLI 管理。它管理记忆的写入、嵌入、检索、压缩、版本与导出等生命周期，支持 SQLite、PostgreSQL+pgvector、Oracle、Db2、MySQL、MariaDB 六种后端（由 DSN 在运行时选择，首次连接自动建表）。Agent 可经 MCP stdio/HTTP、REST 或 OpenAI 兼容 SDK 接入。注意其 pip 子包尚未发布到 PyPI，需从源码安装；官方源码托管于 GitLab。",
+   "highlights": [
+    "提供六种持久化后端（SQLite+sqlite-vec 为默认，含 PostgreSQL+pgvector、Oracle 26ai、IBM Db2、MySQL、MariaDB），同一协议实现，后端首次连接时自动幂等建表",
+    "通过 MCP stdio/HTTP/SSE、/v1/* REST 和 OpenAI 兼容网关三类接口暴露 search_memories、create_memory、kg_search 等工具，支持多框架接入",
+    "包含 GRAEAE 推理总线、PANTHEON LLM 门面、GDPR 删除 worker、CHARON 导入导出（MIF/MPF）与 STYX 加密备份、KRONOS 召回可观测性等子系统"
+   ],
+   "use_cases": [
+    "为基于 MCP 的 Agent（如 Claude Code、Cursor 等客户端）提供持久化语义记忆与知识图谱检索",
+    "在边缘或开发环境以 SQLite 默认后端运行无服务器依赖的轻量部署",
+    "将记忆数据在多后端间迁移或导出为 MIF/MPF 格式，并执行合规删除与加密备份"
+   ]
+  },
+  "sha": "3c9af1d2eb7e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f87ba60dfc90": {
+  "identity": {
+   "one_liner": "自托管 Robinhood Chain 节点与索引器，用 Docker Compose 一栈运行 Nitro 节点加 ClickHouse。",
+   "review": "rhnode 在单机上通过 docker compose 运行 Robinhood Chain（chain id 4663，Arbitrum Orbit L2）的 Arbitrum Nitro 节点和 ClickHouse 索引器，解码区块为代币余额、持有人、转账、swap 价格、1 分钟 K 线和钱包交易等数据，并提供 JSON-RPC、WebSocket 与 Blockscout 兼容 API。支持三种递进部署：仅索引器（8GB 内存）、自带节点（16GB+）、自带以太坊 L1 节点（64GB）。限制包括：仍依赖 Robinhood 的 sequencer feed 与交易转发 RPC，无法自托管。",
+   "highlights": [
+    "提供三级可组合部署：仅索引器、加自建 Nitro 节点（--profile node）、加自建 Geth+Lighthouse L1 节点（--profile l1）",
+    "从区块解码生成 ERC-20 转账、代币持有人余额、swap 价格、1 分钟 K 线、钱包交易及 PnL 输入，历史回溯可执行至创世块",
+    "对外提供 /rpc、/ws、Blockscout 兼容 /api、/v1/stream 数据流（支持断点续传）及 /v1 insights REST 接口，含网页浏览器界面"
+   ],
+   "use_cases": [
+    "需要自托管链上数据索引与查询服务、不使用付费 API 供应商的 Robinhood Chain 交易或分析应用",
+    "部署私有 JSON-RPC/WebSocket 节点，供自己或第三方应用调用链数据",
+    "搭建包含区块、交易、代币、地址页面的链上浏览器站点"
+   ]
+  },
+  "sha": "f87ba60dfc90",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

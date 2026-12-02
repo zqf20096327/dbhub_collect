@@ -4150,5 +4150,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4594f7226e59": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 逻辑复制的 CDC 工具，将变更实时写入多种目标数据库",
+   "review": "pg2any 是一个用 Rust 编写的 CDC 工具，通过 PostgreSQL 逻辑复制读取 WAL 变更，写入 MySQL、SQL Server、SQLite 或 Kafka。它采用基于文件的 producer-consumer 架构，崩溃后可从持久化的 LSN 和事务文件恢复。可作为库或容器运行，依赖源库开启 wal_level=logical 并创建 publication。",
+   "highlights": [
+    "内置支持 MySQL、SQL Server、SQLite、Kafka 四种目标端，并可通过 DestinationHandler 注册自定义目标",
+    "基于文件的事务持久化与崩溃恢复，重启后按 flush_lsn 精确续传，仅跳过 commit_lsn 已确认的事务",
+    "提供可选初始快照、多值 INSERT 批量合并、gzip 压缩事务文件和 Prometheus 指标端点"
+   ],
+   "use_cases": [
+    "需要将 PostgreSQL 数据变更同步到 MySQL、SQL Server、SQLite 或 Kafka 的场景",
+    "首次接入时需复制既有表数据再进入增量流式同步的场景",
+    "在容器环境中通过环境变量配置、以库形式嵌入 Rust 应用运行的场景"
+   ]
+  },
+  "sha": "4594f7226e59",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

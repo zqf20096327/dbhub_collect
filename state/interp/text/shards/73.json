@@ -3709,5 +3709,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f725408788ef": {
+  "identity": {
+   "one_liner": "校验 AI Agent 工具调用是否真实落库的开源工具，通过装饰器记录声明、后台 worker 读取 Postgres 回读比对。",
+   "review": "Verilays 是一个 Python 开源工具，用于检查 Agent 工具调用声称成功的写操作是否真的写入数据库。它通过装饰器记录工具声明，由后台 worker 以只读连接定期回查你自己的 Postgres，给出 verified/mismatch/missing 等状态报告。适合使用 LLM Agent 修改数据库的团队。限制：目前仅支持 Postgres；工具需返回或接受 lookup_field。",
+   "highlights": [
+    "提供装饰器包装工具，worker 以只读连接回查 Postgres，按 deadline 重试检查，输出 verified/mismatch/missing/ambiguous/failed/expired 等状态及差异报告",
+    "支持 LangGraph 节点、Langfuse trace 打分集成和 webhook 告警（POST JSON，含 action_id 去重字段）",
+    "记录失败不中断工具执行；支持多数据库（db 参数）、字段映射、expected 值、删除检查（exists=False）及自定义 verify 函数"
+   ],
+   "use_cases": [
+    "监控 Agent 预订/下单类工具的静默失败：返回成功但未写库、写入值错误或重复写入",
+    "在 Langfuse trace 中为每次工具调用附加落库校验结果 score",
+    "通过 webhook 将 missing/mismatch 等最终状态推送到自建告警或 Slack"
+   ]
+  },
+  "sha": "f725408788ef",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d89c3e59ddc": {
+  "identity": {
+   "one_liner": "基于 RPA 采集韩国三大院线放映时刻表、按位置评分推荐座位并提供空位 WebSocket 通知的电影选座辅助服务",
+   "review": "movpick 通过 Playwright/Requests 适配器定时采集 CGV、MEGABOX、乐天影院首尔·京畿·仁川约 180 个影厅的放映时刻表，为电影观众提供场次筛选、座位评分推荐与空座监控通知。由于院线 API 仅提供剩余座位数，其座位占用状态与座位热力图基于 NumPy 评分模型估算生成。后端为 Python 3.11 + FastAPI，前端为 React 19，数据存储使用 TiDB Cloud 或本地 SQLite。",
+   "highlights": [
+    "以 30 分钟为周期的采集循环覆盖三大院线、首尔·京畿地区约 180 个影厅，默认采集未来 7 天场次；数据以 (chain, external_id) 唯一约束实现可重复加载",
+    "提供基于剩余座位数的座位位置评分模型（参考屏幕约 62% 深度与中心列偏好），评分前约 18% 被分类为优选座位，最多推荐 4 个空位；README 明确标注座位状态为估算模型",
+    "通过 WebSocket 按用户推送新空出的监控座位并防止重复通知，支持 Telegram/Discord/Email 外部通道；境外 IP 被屏蔽时使用带 X-RPA-Token 认证的 /api/rpa/ingest 远程采集器分离采集端与 API 服务器"
+   ],
+   "use_cases": [
+    "按日期、地区、院线筛选 CGV/MEGABOX/乐天影院的放映场次与剩余座位数",
+    "查看座位评分热力图并注册对全部或指定座位的监控，在新座位空出时通过 WebSocket 或外部渠道接收通知",
+    "需要采集器与 API 服务器分离部署的场景，可通过远程采集器经带认证的 ingest API 上传数据"
+   ]
+  },
+  "sha": "9d89c3e59ddc",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

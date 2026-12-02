@@ -3657,5 +3657,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b90652d1361d": {
+  "identity": {
+   "one_liner": "一个本地优先的客户端数据库与同步引擎，用于构建协作应用",
+   "review": "Tandem 为每个客户端提供本地可查询数据库，写入先在本地生效，再由后台同步到服务器并回放待处理变更。面向构建协作或多端同步应用的开发者。项目处于 pre-1.0 阶段，API 可能无通知变更；服务端支持 PostgreSQL、MySQL、D1 及 JSON 文件存储适配器。",
+   "highlights": [
+    "提供乐观本地写入，服务器拒绝时回滚",
+    "支持带 select、where、orderBy、limit、offset 及 with 关系的类型化查询，以及实时订阅",
+    "客户端可选 IndexedDB 持久化，并在浏览器标签页间共享"
+   ],
+   "use_cases": [
+    "需要多客户端实时同步数据的协作应用",
+    "基于 React 的本地优先应用开发",
+    "搭建本地运行、后台同步到服务器的离线可用应用"
+   ]
+  },
+  "sha": "b90652d1361d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b626fe9deec6": {
+  "identity": {
+   "one_liner": "面向委内瑞拉五金店的 POS 系统，支持小数库存与 USD/VES 双币计价",
+   "review": "FerrePOS 是为委内瑞拉五金建材店设计的销售点与库存管理系统，包含 CodeIgniter 4 后端 API、MySQL 8.0 数据库、Redis 缓存与 Vue 3 前端 SPA，通过 Docker Compose 编排。核心机制包括 USD 锚定汇率的双币计价、小数单位库存（米/公斤/升）、不可变库存流水（Kardex）与混合支付开票。系统含 CAJERO 与 ADMIN 两种角色，本地部署需运行 migrations 与 seeder，默认密码需在上线后修改。",
+   "highlights": [
+    "双币种（USD/VES）计价：每笔销售冻结交易时点汇率，支持混合支付与双币找零",
+    "库存支持小数单位与采购/销售单位转换因子，所有库存变动在 movimientos_inventario 生成可审计记录",
+    "Redis 实现多收银台库存临时预留、分布式锁（SET NX EX + Lua）、登录限流（15 req/min）与 JWT 黑名单"
+   ],
+   "use_cases": [
+    "五金建材零售门店的柜台销售与开票（PDV 场景，支持条码扫描与快捷小数加量）",
+    "需要按官方 BCV 汇率记录 USD/VES 双币销售与收银班次对账的商店",
+    "按米/公斤/升等小数单位进行散卖，且整卷采购需自动转换为销售单位的库存管理"
+   ]
+  },
+  "sha": "b626fe9deec6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb0885f676d9": {
+  "identity": {
+   "one_liner": "Rust + GPUI 编写的原生开源 SQL 客户端，支持 PostgreSQL、MySQL、MariaDB 与 SQLite。",
+   "review": "Kerno 是用 Rust 和 GPUI（Zed 编辑器的 UI 框架）编写的桌面数据库客户端，提供模式树、SQL 编辑器、数据编辑、表结构设计、ER 图、备份与管理视图等功能。面向使用 PostgreSQL、MySQL、MariaDB 和 SQLite 的开发者与数据库管理员，支持 macOS、Linux 和 Windows（预览版），采用 MIT 或 Apache-2.0 双许可。安装方式包括 dmg、deb、tar.gz、AppImage 和 Windows 安装包；备份功能依赖本机的 pg_dump、mysqldump 等工具。README 声明的性能数据出自 docs/BENCH.md。",
+   "highlights": [
+    "提供模式树、SQL 编辑器（补全、EXPLAIN 树、每标签页事务、查询历史、保存的查询、vim 模式）、数据编辑、表结构表单、ER 图导出 SVG/PNG/Mermaid 等功能",
+    "支持 SSL/TLS、通过本机 OpenSSH 的 SSH 隧道（含跳板链、SSH 代理）、密码来自系统钥匙串/AWS RDS IAM/1Password/~/.pgpass 等，并提供连接环境标记、只读连接与二次确认规则",
+    "命令行 kerno 可列出连接、显示模式、执行查询与导入任务，kerno mcp 以只读方式向代理提供命名连接；AI 助手默认关闭且可指定端点"
+   ],
+   "use_cases": [
+    "在 macOS、Linux 或 Windows（预览）桌面上对 PostgreSQL、MySQL、MariaDB、SQLite 进行查询、数据编辑与表结构设计",
+    "通过 pg_dump/pg_restore/mysqldump 等工具执行备份与恢复，或在 PostgreSQL 与 MySQL/MariaDB 之间复制表数据",
+    "通过 kerno 命令行与 kerno mcp 在脚本或 AI 代理流程中执行只读查询"
+   ]
+  },
+  "sha": "cb0885f676d9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

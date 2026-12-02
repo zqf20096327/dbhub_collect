@@ -3631,5 +3631,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb8a9eaf2d5f": {
+  "identity": {
+   "one_liner": "自托管的德国 GoBD 模式文档归档系统，以哈希链实现不可变存证。",
+   "review": "Belegt 是一个自托管的文档归档应用（AGPL-3.0，Beta 状态），面向德国个体经营者和小型企业，用于归档邮件、电子发票（ZUGFeRD/XRechnung）、OCR 扫描件等文件，按 § 147 AO 计算保留期限并在到期前锁定，删除需第二人确认。通过 PostgreSQL 中的印章与哈希链、RFC 3161 时间戳实现防篡改，提供审计员访问（Z1）与审计数据载体（Z3）。README 明确指出软件不提供 GoBD 测试证明（Testat），且当前为 Beta，升级前需备份，迁移不可回滚。",
+   "highlights": [
+    "支持多种邮件来源：IMAP、JMAP、Microsoft 365、Google、SMTP 日志、EML/MBOX/PST，以及扫描仪 FTP 传入和手机拍照上传",
+    "识别 XRechnung 与 ZUGFeRD 电子发票，可选通过 KoSIT 校验器验证",
+    "在 PostgreSQL 中存储印章与哈希链，可选 S3 Object Lock 与每日 RFC 3161 时间戳；提供 REST API、Webhooks、MCP 与 OpenID Connect 接入"
+   ],
+   "use_cases": [
+    "按德国法定期限保存发票、银行流水、商业信函，并可向税务审计出示",
+    "为税务顾问和审计员分配受限账户，删除操作需第二人确认",
+    "从 Paperless-ngx 迁移文档（含标签、字段、备注）并转换为带保留期限的归档"
+   ]
+  },
+  "sha": "eb8a9eaf2d5f",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e843321c7ad": {
+  "identity": {
+   "one_liner": "兼容易支付协议的 Go 支付网关，含插件化通道、订单编排与哈希链账本",
+   "review": "PayGateway 是一个面向学习和授权业务集成的 Go 支付网关参考实现，兼容易支付（epay）协议，提供商家通道（支付宝、微信）、订单状态机、对账补账，以及基于哈希链加 ECDSA 签名的追加式审计账本，另含 Android 设备池编排模块。管理后台为 Vue3 单页应用并嵌入二进制，数据存储使用 SQLite，运行需 Go 1.25+ 编译并配置主密钥环境变量。仓库声明账本的防篡改仅为技术语义，且设备自动化须在获得授权的前提下使用。",
+   "highlights": [
+    "兼容易支付协议下单接口（MD5 签名 /submit.php、/api.php 查单），商家通道按上游 pid 路由验签（RSA2/HMAC-SHA256），支持查单补账与超时关单",
+    "审计账本采用哈希链 + ECDSA 签名并独立存储（ledger.db），每日生成快照；账户与上游密钥以 AES-256-GCM 加密入库",
+    "内置设备池编排层：DeviceActor 串行化租约、时间占比公平调度、负载感知分配，设备侧结果不直接改变订单资金状态"
+   ],
+   "use_cases": [
+    "个人或团队研究支付网关的订单状态机、回调验签、对账与异常池等工程设计的参考实现",
+    "在授权业务场景中自部署兼容易支付协议的收款集成，需自行配置通道密钥并确认合规要求",
+    "授权测试环境下研究 Android 设备自动化编排（ADB、scrcpy 桥接、soak 压测脚本）的工程实现"
+   ]
+  },
+  "sha": "9e843321c7ad",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

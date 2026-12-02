@@ -3351,5 +3351,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2414f01c5bef": {
+  "identity": {
+   "one_liner": "AI CLI 进程网络观测器：轮询系统进程表，实时归属套接字并记录 SQLite",
+   "review": "rano 用 Rust 编写，通过轮询 Linux /proc 或 macOS libproc，将 Claude Code、Codex CLI、Gemini CLI 及其子进程持有的套接字映射到 PID，并以 anthropic/openai/google 等提供商标签输出事件。安装支持脚本、Cargo 或源码构建；不支持 Windows，需 WSL2。域名解析默认用 PTR 反查，pcap 模式需 root。提供 install.sh 脚本安装、cargo install 或源码编译三种方式；不支持 Windows，可通过 WSL2 运行 Linux 版。域名归属默认用 PTR 反查，pcap 模式需 root 权限。README 自述轮询机制可能漏掉两次观测间开关的连接，且资源消耗评估尚未完成。",
+   "highlights": [
+    "轮询 Linux /proc 或 macOS libproc，将目标进程及其子进程的套接字映射到 PID 并标记提供方（anthropic/openai/google/unknown）",
+    "支持 SQLite 持久化记录观测历史，内置 provider_counts 等聚合视图可查询",
+    "提供 PTR（默认，无需提权）与 pcap（需 root/CAP_NET_RAW）两种域名归属模式，pcap 失败时自动回退 PTR"
+   ],
+   "use_cases": [
+    "开发过程中观察 AI CLI 工具的实际网络连接端点与提供方分布",
+    "安全审计场景下按进程与提供方记录外联历史并事后用 SQL 导出/对比",
+    "排查 AI CLI 子进程的网络行为，通过 --pattern/--pid 定向观测"
+   ]
+  },
+  "sha": "2414f01c5bef",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

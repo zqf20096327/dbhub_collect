@@ -3591,5 +3591,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1cea576af13f": {
+  "identity": {
+   "one_liner": "基于 Raft 的树状结构、可复制、落盘的 Erlang/Elixir 数据库库",
+   "review": "Khepri 是面向 Erlang 和 Elixir 的树状复制式磁盘数据库库，底层依赖 Ra（Raft 共识算法实现），数据以树节点路径组织。它提供 put/get/delete、事务函数、存储过程与触发器，并配有 Mnesia 迁移工具。数据集同时保存在内存与磁盘上，README 提示其容量存在实际限制，不建议存放文件大对象；API 尚未发布 1.0.0，仍可能有不兼容变更。",
+   "highlights": [
+    "以树结构存储数据，路径支持原子/二进制列表及类 Unix 路径字符串两种写法",
+    "通过 Ra 集群（Raft 共识）实现一致性与复制，数据持久化到磁盘",
+    "支持匿名函数事务、存储过程与基于事件过滤器注册的触发器"
+   ],
+   "use_cases": [
+    "Erlang/Elixir 应用中需要多节点复制与落盘的结构化元数据存储（如 RabbitMQ 4.2.x 将其作为默认元数据存储）",
+    "需要事务性查询与更新，且事务可接受无副作用、无不确定性输入限制的场景",
+    "从 Mnesia 向 Khepri 迁移已有数据与集群成员的项目"
+   ]
+  },
+  "sha": "1cea576af13f",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e384a710a5af": {
+  "identity": {
+   "one_liner": "基于 Go 与 React 的多租户虚拟主机控制面板，经数据库驱动的 reconciler 汇聚各服务。",
+   "review": "Jabali Panel 面向在 Debian 13 上托管 WordPress 与 PHP 站点的管理员和租户用户。单二进制提供 API 与内嵌 SPA，特权操作经 root Unix-socket agent 处理；每用户 PHP-FPM、cgroup v2 配额与 bubblewrap SSH 沙箱实现隔离。集成 Stalwart 邮件、PowerDNS、restic 备份与 CrowdSec 安全套件。仅支持 Debian 13。",
+   "highlights": [
+    "每用户独立 Linux 账户与 PHP-FPM master、cgroup v2 资源限制、POSIX 配额，SSH 强制进入 bubblewrap 沙箱",
+    "60 秒 reconciler 读取面板数据库并收敛 nginx vhost、PHP 池、邮箱、DKIM、DNS、SSL 与用户限额",
+    "内置 restic 加密备份（SFTP/S3/B2/Azure/GCS 目标）、PowerDNS DNSSEC、CrowdSec AppSec WAF 与 cPanel/WHM 迁移"
+   ],
+   "use_cases": [
+    "在单台 Debian 服务器上为多租户托管 WordPress 及 15 种应用目录中的一键安装站点",
+    "从 cPanel/WHM 或外部 IMAP 服务器迁移账户、数据库与邮件",
+    "需要按域名 DNSSEC、每用户出站防火墙与加密计划备份的自管主机环境"
+   ]
+  },
+  "sha": "e384a710a5af",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

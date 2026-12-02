@@ -3321,5 +3321,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "728f1832ebe3": {
+  "identity": {
+   "one_liner": "面向 EF Core 8+ 的多数据库批量插入扩展库",
+   "review": "该项目为 Entity Framework Core 8 及以上版本提供批量插入能力，支持 SQL Server、PostgreSQL、SQLite、MySQL 和 Oracle 五种数据库。开发者通过在 DbContextOptions 中注册对应提供程序，即可调用 ExecuteBulkInsertAsync 执行插入，并支持冲突处理（upsert）、返回已插入实体、OpenTelemetry 埋点和 EF Core 风格日志。当前不支持导航属性、复杂类型、owned 类型、影子属性和继承，MIT 协议发布。",
+   "highlights": [
+    "提供 ExecuteBulkInsertAsync / ExecuteBulkInsert 同步与异步批量插入 API",
+    "通过 OnConflictOptions 实现 based on 唯一约束列的冲突检测与更新（upsert）",
+    "提供 OpenTelemetry 埋点包与事件 1004/1005 的日志输出"
+   ],
+   "use_cases": [
+    "需向 SQL Server、PostgreSQL、MySQL、SQLite 或 Oracle 批量写入大量实体数据的 EF Core 应用",
+    "需要在插入时按唯一约束列执行跳过或更新等冲突处理逻辑的场景",
+    "希望在不同数据库提供程序间复用同一批量插入代码的多数据库项目"
+   ]
+  },
+  "sha": "728f1832ebe3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f97b6bdc5eb": {
+  "identity": {
+   "one_liner": "Gorose ORM 的增强分支，Go 语言数据库 ORM，支持多数据库与嵌套事务",
+   "review": "GoRose-ORM-Pro 是 Gorose ORM 的升级改版分支，用于在 Go 项目中操作 MySQL、MariaDB、PostgreSQL、Oracle、MSSQL、SQLite3、ClickHouse 等数据库。它在保留原版接口的基础上增加嵌套事务、参数化子查询、多线程分页器等能力，并修复原版未处理的问题。README 标注项目支持周期为 2021 年 10 月至 2028 年 8 月，通过 go get 安装。",
+   "highlights": [
+    "支持 MySQL、MariaDB、PostgreSQL、Oracle、MSSQL、SQLite3、ClickHouse 驱动，并可配置集群混用不同数据库进行读写路由",
+    "提供嵌套事务、复杂 AND/OR 条件组合、参数绑定的 SubQuery/SubWhere 子查询、Replace 方法（Oracle）",
+    "提供 Paginator 与多线程 PaginatorWG 分页器、Scan 结构体输出、Chunk/ChunkWG 分块读取"
+   ],
+   "use_cases": [
+    "需要嵌套事务与多级回退的订单、支付类 Go 后端项目",
+    "需要同一集群读写分离、混用多种数据库的应用",
+    "需要在 Apple Silicon（ARM）环境直连 Oracle 数据库的场景"
+   ]
+  },
+  "sha": "9f97b6bdc5eb",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "216c96141c1b": {
+  "identity": {
+   "one_liner": "在本地 PGlite 多会话中检测 PostgreSQL 竞态与 Supabase 迁移问题的 CLI。",
+   "review": "VibeRaven 是一个命令行工具，用于在发布前检查仓库中的 Supabase 迁移（RLS、Data API grants）和 Stripe webhook 问题，并通过 `race` 命令在单个 PGlite WebAssembly 实例中运行两个会话、枚举有界语句顺序来重现重复预订等竞态。面向使用 Supabase/PostgreSQL 并配合 Claude Code、Codex、Cursor 等编码代理的开发者。`race` 需 Node 24+ 并启用 JSPI，未修复的示例以退出码 1 报告；其引擎为 @viberaven/sessions。",
+   "highlights": [
+    "迁移文件原样载入固定的 PostgreSQL 18.6，两个独立会话在单实例中运行并具备真实锁",
+    "broken 语句顺序可逐字节重放（提供 replay 命令），支持 Prisma、Drizzle、pg、postgres.js、supabase-js",
+    "提供 MCP 接入：本地 stdio 工具包与托管端点 https://viberaven.dev/mcp，并通过 init 写入 AGENTS.md"
+   ],
+   "use_cases": [
+    "上线前审查 Supabase 迁移中缺失的 RLS 与 Data API grants，定位文件和行号",
+    "模拟两个用户同时预订最后一个座位等并发场景，验证 count 类约束是否成立",
+    "本地重放重复或乱序的 Stripe webhook 事件，测试支持的 handler 行为"
+   ]
+  },
+  "sha": "216c96141c1b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ed24aeccc25": {
+  "identity": {
+   "one_liner": "本地运行的个人财务面板，账户、信用卡与投资集中在 Python + SQLite 单机应用中。",
+   "review": "这是一个仅在本机运行的个人财务面板，覆盖账户、信用卡账单、分期、订阅、预算和投资组合。数据存于本地 SQLite 文件，Web 界面只监听 127.0.0.1。数据导入支持 OFX/CSV/TXT/Excel 导出文件，或通过 Pluggy 连接 Open Finance 自动读取（只读）。依赖仅 Python 3.10+ 标准库；投资收益与税额为估算值，作者声明不构成正式财务依据。",
+   "highlights": [
+    "数据仅存本地 SQLite 文件，面板只监听 127.0.0.1，仅依赖 Python 3.10+ 标准库",
+    "支持 OFX、CSV、TXT、Excel 文件导入，并可经 Pluggy 接入 Open Finance 只读取数据",
+    "投资模块包含多类别组合、TWR 收益对比 CDI/IPCA/Ibovespa、B3 公告与国库券市值、个税估算；每日自动备份至 dados/backup/"
+   ],
+   "use_cases": [
+    "个人在本地管理账户、信用卡账单、分期、订阅与月度预算",
+    "跟踪投资组合收益并将估算个税结果用于报税准备",
+    "用银行导出的对账单文件或 Open Finance 连接替代手工记账"
+   ]
+  },
+  "sha": "5ed24aeccc25",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

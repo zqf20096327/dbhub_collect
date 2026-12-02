@@ -3825,5 +3825,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b440b1023176": {
+  "identity": {
+   "one_liner": "SQL 超集查询层，提供实时查询、关系遍历与数据同步",
+   "review": "LinkedQL 是一个 SQL 超集，通过 JSON Literals 在查询中定义输出形状，用 DeepRefs 箭头语法沿外键遍历关系，并以 { live: true } 返回自动更新的实时结果集。它提供 PGClient、MySQLClient、FlashQL 等多种客户端，支持服务器、浏览器、边缘环境运行，压缩后约 100 KiB。项目处于活跃开发阶段，MySQL/MariaDB 的实时查询支持尚未完成。",
+   "highlights": [
+    "支持在 SELECT 中使用 JSON Literals 定义输出结构，用 ~> 与 <~ 语法正向或反向遍历外键关系",
+    "通过 { live: true } 开启实时查询，result.rows 随底层数据变更自动更新，支持连接、过滤、聚合等完整 SELECT 范围",
+    "提供 PGClient、MySQLClient、MariaDBClient、FlashQL、EdgeClient 等客户端，可在服务器、浏览器、边缘与 worker 环境运行，并内置可嵌入的本地 SQL 引擎 FlashQL，支持远程表视图声明与本地/远端双向同步"
+   ],
+   "use_cases": [
+    "应用或代理需要直接以结构化形式查询数据库并跨外键遍历关系，而不引入 ORM 或手动 JOIN",
+    "前端或边缘环境需要订阅数据变更、构建响应式界面",
+    "本地优先（local-first）或离线优先架构中，需将远端 PostgreSQL 数据物化为本地表并保持双向同步"
+   ]
+  },
+  "sha": "b440b1023176",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9cb13b4c911b": {
+  "identity": {
+   "one_liner": "全栈 2D 传奇类网页 MMO，AI 独立编写的开源可自部署游戏项目",
+   "review": "这是一个斜 45 度俯视的 2D 角色扮演网游，包含 Cocos Creator 3.8.7 客户端、NestJS 权威服务端（SQLite 存储）、React 管理后台与 Docker Compose 部署方案，面向想自建服务器游玩或改造的开发者。项目宣称全部代码由 AI 编写，含 62 张地图、220 种怪物、28 环主线等完整玩法。注意：2.4G 游戏素材已无公开下载渠道，且线上服务器暂停。",
+   "highlights": [
+    "采用服务器权威架构：血量、伤害、掉落等数据由服务端计算，接口定义自动同步至客户端与后台",
+    "提供 Docker Compose 一键部署四个容器（网站、管理后台、接口服务、实时服务），并内置 /api-docs 接口文档",
+    "包含管理端功能：账号封禁、地图与掉落表配置、运行时参数调整、操作日志与配置版本回滚"
+   ],
+   "use_cases": [
+    "自建一套可玩的传奇类网页游戏服务器",
+    "作为 AI 独立完成全栈项目的工程过程参考资料",
+    "学习 Cocos Creator + NestJS + React 三端协作的游戏开发结构"
+   ]
+  },
+  "sha": "9cb13b4c911b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a5751457f034": {
+  "identity": {
+   "one_liner": "纯 Go 标准库实现的嵌入式 SQL 引擎，支持内存与持久化存储",
+   "review": "tinySQL 是一个用纯 Go 标准库编写的嵌入式 SQL 数据库引擎，提供内存与持久化两种存储模式，可通过 Go、C、Python、Rust、Swift 调用，也可经 WebAssembly 在浏览器运行。它实现 SQL 的一个子集，README 明确列出部分特性未支持（如复合主键、ATTACH/DETACH、分布式事务），适合作为阅读数据库内部机制用途的示例代码。",
+   "highlights": [
+    "仅依赖 Go 标准库实现，支持连接、递归 CTE、窗口函数、全文与向量检索、地理空间查询",
+    "提供 CLI 与 Go 嵌入方式，支持 database/sql 接口及 C、Python、Rust、Swift 语言绑定",
+    "支持 BM25、向量检索与混合检索管线，以及 HTTP/gRPC 服务、备份与 Prometheus 指标等运行功能"
+   ],
+   "use_cases": [
+    "通过阅读源码学习 SQL 数据库引擎的内部实现",
+    "在 Go 应用中嵌入使用内存或持久化 SQL 数据库",
+    "构建包含 BM25/向量检索的搜索或 RAG 管线"
+   ]
+  },
+  "sha": "a5751457f034",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dfd513799ea": {
+  "identity": {
+   "one_liner": "为 SQLite 提供实时查询：读取集版本化与提交事件实现区间交集失效。",
+   "review": "SqLive 是一个 Rust 库，为 SQLite 增加实时查询能力：每条查询返回行数据及其读取集（依赖的表、列、键范围），每次提交写入发出带新旧值的提交事件，通过 read_set.intersects(&event) 判定需重跑的查询。查询在只读连接上运行（WAL 模式），写入在单一写连接上串行执行。提供 ReadSetIndex 按约束索引订阅，并经 napi-rs 提供 Node.js 绑定。文本须为 UTF-8，不支持 UTF-16 数据库。",
+   "highlights": [
+    "每条查询附带读取集，每次提交发出列出变更行新旧值的提交事件，支持交集判定",
+    "查询在 WAL 只读连接上并发运行，提供 snapshot 多查询同版本读取与 rerun 变更检测",
+    "ReadSetIndex 支持按约束检索受影响的订阅键，Node.js 包提供 Linux/macOS/Windows 预构建插件"
+   ],
+   "use_cases": [
+    "需要将数据库变更推送到客户端的实时订阅应用",
+    "在单进程内管理大量查询订阅并按提交事件增量失效的场景",
+    "基于 SQLite 构建且需同版本一致性快照读取的服务"
+   ]
+  },
+  "sha": "2dfd513799ea",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c2d03310b1b9": {
+  "identity": {
+   "one_liner": "基于 opencode 的 GaussDB/openGauss 诊断智能体，按工号以 K8s Pod 容器化交付",
+   "review": "该项目将 opencode 与 GaussDB/openGauss DBA 技能集容器化：每个用户一个无状态 runtime Pod，会话与知识库状态全部存放在 NAS 的 RWX PVC 上，知识库导入与诊断分成两个独立镜像，另含前端、标准知识库与向量库共五个镜像。面向行内 DBA 与实施团队，提供离线包、发版台与配套部署文档；SQL 白名单限制可执行语句范围，业务库需支持 A/M 兼容模式。",
+   "highlights": [
+    "每用户一个无状态 Pod，状态持久化在 NAS（RWX PVC），SQLite 经 NFS 锁与启动自检管理",
+    "提供五个镜像：诊断 runtime、知识库导入、前端、标准知识库、向量库，支持 x86_64 与 aarch64 离线交付包",
+    "诊断技能包含 Top SQL、健康检查、WDR、死锁日志解析、参数体检等，SQL 白名单共 133 条，支持业务库 M 兼容模式"
+   ],
+   "use_cases": [
+    "行内 DBA 经 Web 或 CLI 对 GaussDB/openGauss 实例做慢 SQL 分析、健康检查与死锁诊断",
+    "知识库管理员将本地文档、扫描件、网页剪藏等整理入库，供诊断时引用",
+    "实施团队用发版台与离线包在无外网环境完成首次部署、升级与回滚"
+   ]
+  },
+  "sha": "c2d03310b1b9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3576,5 +3576,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d431bbb27ea9": {
+  "identity": {
+   "one_liner": "Go 类型安全 ORM：普通结构体加编译期检查查询，无需代码生成",
+   "review": "ant 是面向 Go 1.27+ 的 ORM，用字段指针替代字符串列名，使列名、关系和值类型错误在编译期暴露。支持变更跟踪、批量 Include 加载、Upsert/MERGE/COPY、事务与迁移。五种数据库均可读写，但迁移工具仅支持 PostgreSQL，且项目处于 1.0 之前的阶段，API 可能变更。",
+   "highlights": [
+    "查询基于字段指针实现编译期检查，支持条件、连接、投影、聚合、子查询、CTE 与窗口函数",
+    "提供变更跟踪，SaveChanges 仅写入变更列；支持 Upsert、MERGE、COPY 与无条件 UPDATE/DELETE 防护",
+    "迁移通过 diff 从结构体生成 SQL，drift 可核对数据库差异"
+   ],
+   "use_cases": [
+    "需要编译期排查列名与类型错误的 Go 数据库应用",
+    "PostgreSQL 项目中从结构体管理 SQL 迁移",
+    "从 GORM/Bun/ent 迁移或移植现有应用数据层（如 listmonk、Pagila 示例）"
+   ]
+  },
+  "sha": "d431bbb27ea9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e797b3198111": {
+  "identity": {
+   "one_liner": "Java 分布式任务调度器，用现有数据库作队列持久化执行后台任务",
+   "review": "Ratchet 是面向 Java 的分布式任务调度库，通过 CDI 注入 JobSchedulerService 提交方法引用即可运行持久化后台任务、定时调度、批处理与多步工作流。它以 PostgreSQL、MySQL、Oracle、SQL Server 或 MongoDB 作为队列存储，无需独立守护进程。当前处于 0.6.0-SNAPSHOT，标注 @Incubating 的接口在版本间可能变动。",
+   "highlights": [
+    "支持多步工作流：链式调用、基于结果的条件分支、批处理，以及挂起等待外部信号恢复的任务",
+    "内置重试退避、断路器和死信队列，提供超过两个 dozen 的 CDI @Alternative SPI 扩展点",
+    "提供 MySQL、PostgreSQL、Oracle、SQL Server、MongoDB 存储实现，并附带可复用的存储 TCK 一致性测试套件"
+   ],
+   "use_cases": [
+    "在 Jakarta EE、Quarkus、Spring Boot 或 Micronaut 应用中运行集群化的持久后台任务和 cron 调度",
+    "构建带条件分支与审批/ Webhook 信号暂停恢复的多步业务流程",
+    "利用 PostgreSQL LISTEN/NOTIFY、JMS、Infinispan 或 Hazelcast 作为集群协调器的部署场景"
+   ]
+  },
+  "sha": "e797b3198111",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

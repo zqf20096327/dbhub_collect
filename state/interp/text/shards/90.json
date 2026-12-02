@@ -3762,5 +3762,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ff412ae3f0b5": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL LISTEN/NOTIFY 的 Node.js 发布/订阅封装库",
+   "review": "该库封装 node-postgres，将 PostgreSQL 的 LISTEN/NOTIFY 命令用于 Node.js 应用的异步消息机制。面向需要在 Node 服务中实现数据库通知的开发者，提供按频道订阅、自动重连、JSON 载荷解析，以及进程间锁机制。采用单连接方式，重连时会重建底层 pg 客户端，因此建议通过连接参数而非传入 pgClient 实例来构造。",
+   "highlights": [
+    "支持自动重连与指数退避（初始 100ms，最大 10s），并可配置重试上限与延迟",
+    "提供进程间锁与执行锁（executionLock）选项，用于多进程部署下协调通知处理",
+    "消息载荷按 JSON 自动解析，支持 message 事件与按频道两种监听方式"
+   ],
+   "use_cases": [
+    "多实例分布式 Node 服务中需要保证单进程监听数据库通知的场景",
+    "通过数据库触发器或应用层 NOTIFY 推送结构化变更事件（如 user:insert 类频道）",
+    "已有 PostgreSQL 实例上需要发布/订阅机制而不引入额外消息组件的场景"
+   ]
+  },
+  "sha": "ff412ae3f0b5",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19cac5f7cd32": {
+  "identity": {
+   "one_liner": "Rust 编写的开源数据库工具，以命令总线复刻经典 Access 工作流。",
+   "review": "DataCraft 是用 Rust 实现的 clean-room 项目，提供 Access 风格的桌面外壳（功能区、导航窗格、数据表视图、QBE 查询构建器、窗体/报表画布）。它读取 Jet3/Jet4 .mdb、ACE .accdb、SQLite、CSV 和 Excel，写入经验证的 Jet4/ACE 和 SQLite 路径；GUI、CLI 和 MCP/JSON-RPC 端点驱动同一命令总线，可被人或 AI 代理操作。项目处于 pre-1.0，可能存在破坏性变更，与 Microsoft 无隶属关系。",
+   "highlights": [
+    "读取 Jet3/Jet4 .mdb、ACE .accdb、SQLite、CSV 目录和 Excel 工作簿，写入经 Access 可读性验证的 Jet4/ACE 与 SQLite 表/行/关系路径",
+    "桌面外壳、CLI 与 MCP/JSON-RPC stdio 端点共享同一命令总线，每个 GUI 操作对应一条命令",
+    "支持窗体/报表设计器、关系映射器、SQL 查询、宏/VBA 提取与静态分析（不执行 VBA）、Jet4/ACE 与 SQLite 间的相互转换及 Compact 压缩"
+   ],
+   "use_cases": [
+    "在 macOS、Windows 或 Linux 上查看和编辑 .mdb/.accdb/SQLite/CSV 数据文件",
+    "通过 CLI 或 MCP 端点以无头方式让脚本或 AI 代理操作数据库",
+    "评估 Access 应用的迁移准备度（AnalyzeApp 命令逐对象给出覆盖情况与不支持原因）"
+   ]
+  },
+  "sha": "19cac5f7cd32",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

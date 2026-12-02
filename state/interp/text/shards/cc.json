@@ -3351,5 +3351,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a4a4f805a280": {
+  "identity": {
+   "one_liner": "基于 Django 的语音活动转录、归档、标签与检索网站及 REST API",
+   "review": "Palanaeum 是一个 Django Web 应用与只读 REST API，用于对问答、座谈、直播等语音内容进行转录、归档、打标签和全文搜索，并支持音频片段截取、用户收藏和管理员审核流程。技术上依赖 Python 3.12、PostgreSQL 17（不支持 SQLite）、Redis 和 Celery，音频转码等任务依赖 ffmpeg。适合需要整理语音活动内容的社区或团队自建部署。",
+   "highlights": [
+    "使用 PostgreSQL 全文检索（SearchVectorField、GinIndex、to_tsquery）实现语音条目搜索，并提供 rebuild_search_index 管理命令重建索引",
+    "通过 Celery 执行音频转码为 MP3、片段截取/静音、ZIP 备份等后台任务，并每 6 小时定时将新资源上传至 Backblaze B2 云存储",
+    "提供 /api/ 下的只读 DRF 接口（events、tags、entry、search_entry 等），支持 Token 认证，附带 RSS 订阅与 sitemap"
+   ],
+   "use_cases": [
+    "整理并归档线上问答、座谈、直播等语音活动的问题与答案文本",
+    "为转录内容建立可搜索、可打标签、可收藏的社区资料站",
+    "需要音频片段提取、来源管理和员工审核工作流的内容管理场景"
+   ]
+  },
+  "sha": "a4a4f805a280",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

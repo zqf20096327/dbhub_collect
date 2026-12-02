@@ -3677,5 +3677,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e9110b1e32e3": {
+  "identity": {
+   "one_liner": "基于 Spring Cloud 微服务与 Python Agent 的 B2C 电商平台，写操作经提案确认闭环",
+   "review": "这是一个 B2C 单商家在线电商平台，Java 侧按领域拆为商品、订单、支付、库存等微服务，智能客服为独立的 Python Agent 进程，经 MCP Server 调用 15 个业务工具。读操作直接返回结构化数据，写操作只生成待确认提案，用户确认后由 Java 执行改库。项目提供微服务与单体两个分支版本，面向希望实践电商全链路与 LLM 编排结合的开发者，本地部署需至少 16GB 内存并配置 LLM/Embedding API Key。",
+   "highlights": [
+    "Agent 经 MCP Streamable HTTP 调用 15 个业务工具（9 读 / 6 写提案），写操作走「提案、用户确认、Java 执行」闭环，确认经 Lua CAS 原子落定状态",
+    "搜索实现 ES 关键词 + 向量 RRF 混合召回，并含品类/同义词相关性过滤与未命中兜底文案；商品变更经 MQ 异步向量化",
+    "订单状态机集中约束流转，库存用 MySQL 行锁预检 + 条件更新防超卖，秒杀券采用 Redis Lua 原子预扣，超时未支付经 RabbitMQ TTL/DLX 关单并回补"
+   ],
+   "use_cases": [
+    "学习 Spring Cloud 微服务拆分、一域一库与 OpenFeign 内部调用的电商系统实现",
+    "研究 LangChain/LangGraph 编排 LLM 工具调用、MCP Server 工具暴露与读写分离的 Agent 架构",
+    "参考防超卖、订单状态机、幂等关单、签到位图等电商交易链路的具体实现"
+   ]
+  },
+  "sha": "e9110b1e32e3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd74eae2c917": {
+  "identity": {
+   "one_liner": "为 AI 编码代理提供本地持久化决策记忆的 SQLite 工具，经 MCP 或 CLI 存取。",
+   "review": "Selvedge 将决策理由、被否方案与实体变更历史以函数、数据库列、路由等实体为键，存入项目内 `.selvedge/` 的本地 SQLite 存储，供后续会话经本地 stdio MCP 或 CLI 查询。面向个人开发者与团队；核心存取不调用 LLM，仅检索显式保存的记录，不验证其真实性。",
+   "highlights": [
+    "支持通过本地 stdio MCP 服务器或 CLI 保存与检索决策记录，记录按函数、列、路由、依赖等实体键控",
+    "数据存储于项目本地 SQLite（.selvedge/），跨工具切换保持同一存储，无需托管账号，核心存取不产生 LLM 调用",
+    "支持 Agent Trace v0.1.0 格式的导入导出、changeset 标签聚合查询，以及 read_only=True 的只读库访问方式"
+   ],
+   "use_cases": [
+    "开发者在新会话或原对话丢失后，按实体查询此前记录的实现理由与被否方案",
+    "团队在多个会话和编码工具之间传递已记录的决策（支持 claude-code、codex、copilot、cursor、gemini、windsurf 等预设）",
+    "通过 GitHub review Action 或 `selvedge diff`/`watch` 在代码评审与日常编辑前查看实体的决策历史"
+   ]
+  },
+  "sha": "dd74eae2c917",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

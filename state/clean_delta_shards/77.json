@@ -40111,5 +40111,2493 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "68093c43a769+2": {
+  "fn": "vahid-sohrabloo/chconn",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    5,
+    [
+     "Go Reference",
+     "codecov",
+     "Go Report Card",
+     "Actions Status",
+     "FOSSA Status"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "chconn is a pure Go driver for ClickHouse using the native TCP protocol. It is designed for high-performance, column-oriented data access with full generics support."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    26,
+    9,
+    26
+   ],
+   [
+    "replace",
+    26,
+    28,
+    26,
+    28,
+    [
+     " are now generic methods. Calls such as `column.NewString().LowCardinality().Array()`",
+     " do not change."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     " Call the method, or use the constructor: `column.NewBaseNullable(col)`."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     " `Nullable()` or `Array()` no longer matches the column types."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    32,
+    34
+   ],
+   [
+    "replace",
+    34,
+    38,
+    34,
+    38,
+    [
+     " `Rows.Scan`) is now a `*column.FixedString`, and its values are `string`, not",
+     " `[N]byte`. Code that type-asserts it to `*column.Base[[N]byte]`, or expects",
+     " `[N]byte` from `RowAny`, must change. `Scan` into `*[N]byte`, `*string` or `*[]byte`",
+     " still works. Typed columns from `column.New[[N]byte]()` do not change."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    41,
+    39,
+    41,
+    [
+     " `ValidateInsert`, and so the insert, return an error. Shorter strings are padded",
+     " with zero bytes, as ClickHouse does."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    48,
+    41,
+    48
+   ],
+   [
+    "replace",
+    48,
+    102,
+    48,
+    49,
+    [
+     "…（54 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    114,
+    49,
+    61
+   ],
+   [
+    "replace",
+    114,
+    131,
+    61,
+    62,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    141,
+    62,
+    72
+   ],
+   [
+    "replace",
+    141,
+    156,
+    72,
+    73,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    166,
+    73,
+    83
+   ],
+   [
+    "replace",
+    166,
+    180,
+    83,
+    84,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    190,
+    84,
+    94
+   ],
+   [
+    "replace",
+    190,
+    209,
+    94,
+    95,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    225,
+    95,
+    111
+   ],
+   [
+    "replace",
+    225,
+    244,
+    111,
+    112,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    268,
+    112,
+    136
+   ],
+   [
+    "replace",
+    268,
+    275,
+    136,
+    137,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    281,
+    137,
+    143
+   ],
+   [
+    "replace",
+    281,
+    282,
+    143,
+    144,
+    [
+     "|ClickHouse Type|Go Column|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    144,
+    145
+   ],
+   [
+    "replace",
+    283,
+    308,
+    145,
+    170,
+    [
+     "|Bool|`column.Newbool`|",
+     "|UInt8/16/32/64/128/256|`column.Newuint8`, `column.Newtypes.Uint128`, etc.|",
+     "|Int8/16/32/64/128/256|`column.Newint8`, `column.Newtypes.Int128`, etc.|",
+     "|Float32/64|`column.Newfloat32`, `column.Newfloat64`|",
+     "|BFloat16|`column.Newtypes.BFloat16`|",
+     "|Decimal32/64/128/256|`column.Newtypes.Decimal32`, etc.|",
+     "|String|`column.NewString()`|",
+     "|FixedString(N)|`column.New[[N]byte]()`|",
+     "|Date, Date32|`column.NewDatetypes.Date`, `column.NewDatetypes.Date32`|",
+     "|DateTime, DateTime64|`column.NewDatetypes.DateTime`, `column.NewDatetypes.DateTime64`|",
+     "|Time, Time64|`column.Newtypes.ChTime`, `column.Newtypes.ChTime64`|",
+     "|UUID|`column.Newtypes.UUID`|",
+     "|IPv4, IPv6|`column.Newtypes.IPv4`, `column.Newtypes.IPv6`|",
+     "|Enum8, Enum16|`column.Newint8`, `column.Newint16`|",
+     "|Array(T)|`col.Array()`|",
+     "|Nullable(T)|`col.Nullable()`|",
+     "|LowCardinality(T)|`col.LowCardinality()`|",
+     "|Map(K, V)|`column.NewMapK, V`|",
+     "|Tuple(T1, ..., Tn)|`column.NewTuple(cols...)` or typed `column.NewTuple2T`|",
+     "|Nested|`column.NewNested(cols...)`|",
+     "|JSON|`column.NewJSON()`|",
+     "|Variant(T1, ..., Tn)|`column.NewVariant(cols...)`|",
+     "|Dynamic|`column.NewDynamic(cols...)`|",
+     "|Point, Ring, Polygon, MultiPolygon|`column.NewPoint()`|",
+     "|Nothing|`column.NewNothing()`|"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    170,
+    171
+   ],
+   [
+    "replace",
+    309,
+    310,
+    171,
+    172,
+    [
+     "`Array()`, `Nullable()`, `LC()` and `LowCardinality()` are generic methods. Call them without type arguments, for example `column.NewString().LowCardinality().Array()`. Go builds a wrapper type only in the packages that call these methods, so a package that uses `column.Newuint64` does not also compile the nullable, array and low-cardinality types of `uint64`."
+    ]
+   ],
+   [
+    "equal",
+    310,
+    339,
+    172,
+    201
+   ],
+   [
+    "replace",
+    339,
+    347,
+    201,
+    202,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    347,
+    360,
+    202,
+    215
+   ],
+   [
+    "replace",
+    360,
+    365,
+    215,
+    220,
+    [
+     " This includes `bool` on `UInt8` (written as 0/1) and chconn's own `types.DateTime`,",
+     " `types.Date` and `types.Date32` on their chtype. On a `Nullable` or",
+     " `LowCardinality(Nullable(...))` column, `*T` writes `nil` as NULL; a plain `T` is",
+     " never NULL and reads NULL back as the zero value. Array and Map elements still",
+     " need `*T`, or"
+    ]
+   ],
+   [
+    "equal",
+    365,
+    366,
+    220,
+    221
+   ],
+   [
+    "replace",
+    366,
+    369,
+    221,
+    224,
+    [
+     " directions: `type Flag int8` with `chtype:\"Int8\"` writes `int8(m.Flag)` and reads",
+     " `Flag(...)`. Pointers and slices of named types (`*Flag`, `[]Flag`) are not cast;",
+     " use `chconv` for them, or"
+    ]
+   ],
+   [
+    "equal",
+    369,
+    370,
+    224,
+    225
+   ],
+   [
+    "replace",
+    370,
+    376,
+    225,
+    231,
+    [
+     " func that takes one argument; `chconv:\".Method\"` writes `m.X.Method()`. The",
+     " result type must match the `chtype`. `Read` cannot invert a func or method, so",
+     " it leaves these fields zero. `chconv:\"Type\"` names a type instead: a `float32`",
+     " field with `chtype:\"Int32\" chconv:\"int32\"` writes `int32(m.X)` and reads",
+     " `float32(...)`. These are Go conversions, so they can lose data: `1.9` is",
+     " written as `1`, and an out-of-range value wraps."
+    ]
+   ],
+   [
+    "equal",
+    376,
+    387,
+    231,
+    242
+   ],
+   [
+    "replace",
+    387,
+    388,
+    242,
+    243,
+    [
+     " `write`, `read`, `setWriteBufferSize`, `reset`, `columnNames`, `insertQuery`, `iter`."
+    ]
+   ],
+   [
+    "equal",
+    388,
+    401,
+    243,
+    256
+   ],
+   [
+    "replace",
+    401,
+    404,
+    256,
+    259,
+    [
+     " `AppendMethod`, `WriteExpr`, `ReadExpr` (empty when it cannot be read back),",
+     " `NeedsStrictFalse` (`Constructor` already calls `SetStrict(false)`), `ArrLen`, `IsTuple`,",
+     " `IsNested`, `TupleType`, `SubColumns`"
+    ]
+   ],
+   [
+    "equal",
+    404,
+    405,
+    259,
+    260
+   ],
+   [
+    "replace",
+    405,
+    406,
+    260,
+    261,
+    [
+     " `Constructor`, `AppendMethod`, `WriteExpr`, `ReadExpr`"
+    ]
+   ],
+   [
+    "equal",
+    406,
+    415,
+    261,
+    270
+   ],
+   [
+    "replace",
+    415,
+    420,
+    270,
+    271,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    420,
+    432,
+    271,
+    283
+   ],
+   [
+    "replace",
+    432,
+    436,
+    283,
+    284,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    446,
+    284,
+    294
+   ],
+   [
+    "replace",
+    446,
+    453,
+    294,
+    295,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    461,
+    295,
+    303
+   ],
+   [
+    "replace",
+    461,
+    467,
+    303,
+    304,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    467,
+    489,
+    304,
+    326
+   ],
+   [
+    "replace",
+    489,
+    490,
+    326,
+    327,
+    [
+     "For more information, please see the documentation and Go package reference."
+    ]
+   ],
+   [
+    "equal",
+    490,
+    493,
+    327,
+    330
+   ],
+   [
+    "replace",
+    493,
+    494,
+    330,
+    331,
+    [
+     "For comparison with other Go ClickHouse drivers, see the benchmark repository and ch-bench results."
+    ]
+   ],
+   [
+    "equal",
+    494,
+    499,
+    331,
+    336
+   ],
+   [
+    "replace",
+    499,
+    510,
+    336,
+    337,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    510,
+    513,
+    337,
+    340
+   ],
+   [
+    "replace",
+    513,
+    515,
+    340,
+    341,
+    [
+     "FOSSA Status"
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "424a34075b2e+2": {
+  "fn": "hms-homelab/hms-cpap",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "License: MIT",
+     "GHCR",
+     "Build",
+     "Buy Me A Coffee"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    17,
+    6,
+    17
+   ],
+   [
+    "replace",
+    17,
+    20,
+    17,
+    20,
+    [
+     "> Read DISCLAIMER.md before using this. By using it you accept",
+     "> the Terms of Use. Not affiliated with ResMed, Philips, Löwenstein,",
+     "> Sefam, BMC, React Health, SleepHQ, or anyone else named here. See NOTICE."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    33,
+    22,
+    33
+   ],
+   [
+    "replace",
+    33,
+    34,
+    33,
+    34,
+    [
+     "|Manufacturer|Models|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    34,
+    35
+   ],
+   [
+    "replace",
+    35,
+    40,
+    35,
+    40,
+    [
+     "|ResMed|AirSense 10, AirSense 11, AirCurve 10, AirCurve 11|",
+     "|Philips|DreamStation 2|",
+     "|BMC / React Health|Luna|",
+     "|Löwenstein|Prisma Line (20A, 20C, 25S, 25ST), Prisma Smart (Max, Plus, Soft)|",
+     "|Sefam|S.Box AUTO (1263R), SleepBox AUTO (1200R)|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    43,
+    40,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "|Machine|Card reader or upload page|Sleep Bridge Lite|Bluetooth from this computer|Mule & Miner (Bluetooth)|Mule & Miner (WiFi SD card, ez Share)|Toshiba FlashAir|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    44,
+    45
+   ],
+   [
+    "replace",
+    45,
+    53,
+    45,
+    53,
+    [
+     "|ResMed AirSense 10|✅ after the night|✅ live|❌|❌|✅ live|✅ live|",
+     "|ResMed AirSense 11|✅ after the night|✅ live|✅ live|✅ live|✅ live|Not tested yet|",
+     "|ResMed AirCurve 10|✅ after the night|✅ live|❌|❌|✅ live|✅ live|",
+     "|ResMed AirCurve 11|✅ after the night|✅ live|✅ live|✅ live|✅ live|Not tested yet|",
+     "|Philips DreamStation 2|✅ after the night, through OSCAR|✅ live, through OSCAR|✅ after the night|✅ after the night|❌|❌|",
+     "|BMC / React Health Luna|✅ after the night|✅ live|❌|❌|✅ after the night|Not tested yet|",
+     "|Löwenstein Prisma Line, Prisma Smart|✅ after the night|❌|❌|❌|❌|❌|",
+     "|Sefam S.Box, SleepBox|✅ after the night|Not tested yet|❌|❌|Not tested yet|Not tested yet|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    57,
+    53,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     "What each machine gives you in HMS-CPAP."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    107,
+    58,
+    107
+   ],
+   [
+    "replace",
+    107,
+    108,
+    107,
+    108,
+    [
+     "Releases and run it. No"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    114,
+    108,
+    114
+   ],
+   [
+    "replace",
+    114,
+    115,
+    114,
+    115,
+    [
+     "Releases, unzip, run:"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    188,
+    115,
+    188
+   ],
+   [
+    "replace",
+    188,
+    190,
+    188,
+    190,
+    [
+     " is installed and what is missing, installs and builds nothing, and exits 1",
+     " when something is missing."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    198,
+    190,
+    198
+   ],
+   [
+    "replace",
+    198,
+    199,
+    198,
+    199,
+    [
+     "|Requirement|Minimum|Needed for|When|Package (Debian / Ubuntu apt)|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    199,
+    200
+   ],
+   [
+    "replace",
+    200,
+    227,
+    200,
+    227,
+    [
+     "|CMake|3.16|configures the build|always|`cmake`|",
+     "|C++ compiler|C++17, with `<filesystem>`|compiles hms-cpap|always|`build-essential`|",
+     "|C compiler||llama.cpp's ggml (the local sleep model)|always|`build-essential`|",
+     "|make||runs the build|always|`build-essential`|",
+     "|git||CMake downloads the parser, cpapdash-ds2-ble, miniz, hms-shared and llama.cpp|always|`git`|",
+     "|CA certificates||those downloads are HTTPS|always|`ca-certificates`|",
+     "|time zone database||the machine's time zone, at run time and in the tests|always|`tzdata`|",
+     "|Drogon|1.9.11|the web server and web UI|always|v1.9.14 built from source by the script (not `libdrogon-dev`)|",
+     "|jsoncpp||JSON for the API and config, and Drogon|always|`libjsoncpp-dev`|",
+     "|libcurl||HTTP client|always|`libcurl4-openssl-dev`|",
+     "|OpenSSL||TLS and hashing, and Drogon|always|`libssl-dev`|",
+     "|SQLite||the default database|always|`libsqlite3-dev`|",
+     "|libpq||PostgreSQL support (on by default)|always|`libpq-dev`|",
+     "|libpqxx||PostgreSQL support (on by default)|always|`libpqxx-dev`|",
+     "|libharu||PDF reports|always|`libhpdf-dev`|",
+     "|nlohmann/json||JSON|always|`nlohmann-json3-dev`|",
+     "|spdlog||logging|always|`libspdlog-dev`|",
+     "|Paho MQTT C||MQTT (Home Assistant)|always|`libpaho-mqtt-dev`|",
+     "|Paho MQTT C++||MQTT (Home Assistant)|always|`libpaho-mqttpp-dev` (macOS: built from source by the script)|",
+     "|GoogleTest, GoogleMock||the unit tests the script runs|always|`libgtest-dev libgmock-dev`|",
+     "|zlib, Brotli||Drogon|always|`zlib1g-dev libbrotli-dev`|",
+     "|uuid||Drogon|Linux|`uuid-dev`|",
+     "|Node.js|20.19, 22.12 or 24|builds the web UI|not with `--skip-fe`|NodeSource, not Ubuntu's `nodejs` (18, too old)|",
+     "|npm|8|installs the web UI's packages|not with `--skip-fe`|comes with Node.js|",
+     "|sdbus-c++||direct Bluetooth LE (BlueZ)|only with `-DBUILD_WITH_BLE=ON`|`libsdbus-c++-dev`|",
+     "|MySQL / MariaDB client||MySQL support|only with `-DBUILD_WITH_MYSQL=ON`|`libmariadb-dev`|",
+     "|gnuplot||the charts in PDF reports|optional, at run time|`gnuplot`|"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    266,
+    227,
+    266
+   ],
+   [
+    "replace",
+    266,
+    267,
+    266,
+    267,
+    [
+     "Introducing Sleep Bridge Lite."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    282,
+    267,
+    282
+   ],
+   [
+    "replace",
+    282,
+    286,
+    282,
+    286,
+    [
+     " `\"sleep_bridge\": { \"enabled\": true, \"port\": 8894 }`. In Docker publish",
+     " `-p 8894:8894`; the Home Assistant add-on publishes it already. Only the",
+     " stream answers on that port, never the web UI, and it has no login: keep",
+     " it on your local network."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    286,
+    287
+   ],
+   [
+    "replace",
+    287,
+    290,
+    287,
+    290,
+    [
+     " choose **My hms-cpap** and type the IP address or hostname of this",
+     " computer, and the port: 8894 unless you changed `sleep_bridge.port` in",
+     " hms-cpap. The bridge tests the address before it keeps it."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    291,
+    290,
+    291
+   ],
+   [
+    "replace",
+    291,
+    294,
+    291,
+    294,
+    [
+     " card when it starts, and seeing that read is what lets the rebuild trust",
+     " the card's layout. Until then hms-cpap holds what it receives and writes",
+     " no file."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    294,
+    295
+   ],
+   [
+    "replace",
+    295,
+    301,
+    295,
+    301,
+    [
+     " machine's own layout. The data dir is `~/.hms-cpap` natively, `/config`",
+     " in the Docker image (the `cpap_config` volume) and `/data` in the add-on.",
+     " Point a **Local folder** source at that folder (5 below), ResMed format.",
+     " `GET /api/sleepbridge` lists every bridge with its folder (`card_root`),",
+     " the machine it recognised (`card_machine`) and the format to read it with",
+     " (`card_format`)."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    313,
+    301,
+    313
+   ],
+   [
+    "replace",
+    313,
+    314,
+    313,
+    314,
+    [
+     "shows them (see The night, live, on MQTT below)."
+    ]
+   ],
+   [
+    "equal",
+    314,
+    321,
+    314,
+    321
+   ],
+   [
+    "replace",
+    321,
+    322,
+    321,
+    322,
+    [
+     "docs/SLEEP_BRIDGE_LOCAL_STREAM.md; the"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    345,
+    322,
+    345
+   ],
+   [
+    "replace",
+    345,
+    346,
+    345,
+    346,
+    [
+     "|Download|Bluetooth|"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    347,
+    346,
+    347
+   ],
+   [
+    "replace",
+    347,
+    352,
+    347,
+    352,
+    [
+     "|macOS (the `.dmg`)|Yes, through the Mac's own Bluetooth. The first time, macOS asks whether CpapDash may use Bluetooth: allow it (System Settings, Privacy & Security, Bluetooth, if you said no). If Bluetooth is off, switch it on: macOS does not let an app do that.|",
+     "|Windows (installer or zip)|Yes, Windows 10 or 11 with Bluetooth LE. If Bluetooth is off, hms-cpap switches it on. Use the Bluetooth adapter maker's own driver: on some adapters (a Realtek combo, for one) Windows' generic driver finds the device but never connects to it. No Windows pairing is involved.|",
+     "|Docker image, Home Assistant add-on|Yes, through the host's BlueZ: give the container the host's D-Bus, see the Docker section.|",
+     "|Raspberry Pi zip|Yes, through BlueZ.|",
+     "|Built from source on Linux|Only with `-DBUILD_WITH_BLE=ON` (needs libsdbus-c++).|"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    374,
+    352,
+    374
+   ],
+   [
+    "replace",
+    374,
+    377,
+    374,
+    377,
+    [
+     " same ones its `STR.edf` carries, pulled every `airsense11.pull_hours` (6 by",
+     " default) and stored as STR days, so the dashboard, trends and reports show",
+     " them."
+    ]
+   ],
+   [
+    "equal",
+    377,
+    378,
+    377,
+    378
+   ],
+   [
+    "replace",
+    378,
+    394,
+    378,
+    394,
+    [
+     " pressure, leak, respiratory rate, tidal volume, minute ventilation, snore",
+     " and flow limitation, and its own scored events. hms-cpap writes them as a",
+     " card under `<data dir>/as11/<machine serial>/`: `DATALOG/<night>/` with",
+     " BRP, PLD, EVE and CSL files (SAD when an oximeter rode along), the",
+     " machine's `Identification.json`, and an `STR.edf` built from the summaries",
+     " when the model's layout is known. Each file is a valid EDF at every moment,",
+     " rewritten as the stream goes. When the night ends it goes through the same",
+     " session import as a card's files and lands as its own session, with its",
+     " metrics, files and the night's summary, whatever source the rest of the",
+     " setup reads (none, a card, a WiFi card); nights found on disk at start-up",
+     " that the database does not hold are imported then. A card read beside it",
+     " wins the stretches it carries: a card session overlapping a Bluetooth one",
+     " in time replaces it, and the Bluetooth session stays where the card has",
+     " nothing. Pointing a **Local folder** source at the folder (5 below) is no",
+     " longer needed, and still works for reading the night while it is being",
+     " written."
+    ]
+   ],
+   [
+    "equal",
+    394,
+    406,
+    394,
+    406
+   ],
+   [
+    "replace",
+    406,
+    410,
+    406,
+    410,
+    [
+     " confirm on both within about 30 seconds. On a Mac, macOS shows the code in",
+     " a window of its own instead: accept there and on the machine. Unlike the",
+     " AirSense 11, this is a real Bluetooth pairing of the computer with the",
+     " machine."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    411,
+    410,
+    411
+   ],
+   [
+    "replace",
+    411,
+    413,
+    411,
+    413,
+    [
+     " DreamMapper, or any other reader, on that machine: forget the machine in",
+     " the old reader's Bluetooth settings (the phone's, for DreamMapper) first."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    414,
+    413,
+    414
+   ],
+   [
+    "replace",
+    414,
+    416,
+    414,
+    416,
+    [
+     " of pairing unless you pick another. Sessions before it (a used machine's",
+     " previous owner) are skipped and never stored."
+    ]
+   ],
+   [
+    "equal",
+    416,
+    443,
+    416,
+    443
+   ],
+   [
+    "replace",
+    443,
+    444,
+    443,
+    444,
+    [
+     "The night, live, on MQTT below), for"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    447,
+    444,
+    447
+   ],
+   [
+    "replace",
+    447,
+    448,
+    447,
+    448,
+    [
+     "protocol is in docs/MULE_LOCAL_STREAM.md."
+    ]
+   ],
+   [
+    "equal",
+    448,
+    485,
+    448,
+    485
+   ],
+   [
+    "replace",
+    485,
+    486,
+    485,
+    486,
+    [
+     "hms-mm (Mule & Miner) to put it on"
+    ]
+   ],
+   [
+    "equal",
+    486,
+    487,
+    486,
+    487
+   ],
+   [
+    "replace",
+    487,
+    488,
+    487,
+    488,
+    [
+     "hms-mm web flasher flashes both of"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    518,
+    488,
+    518
+   ],
+   [
+    "replace",
+    518,
+    528,
+    518,
+    528,
+    [
+     " holds both `STR.edf` and `DATALOG/`), on a USB reader, a NAS share, or any",
+     " mount, and say which machine wrote it. In `config.json`: `\"transport\":",
+     " \"local\"`, `\"local_dir\"`, and `\"format\"`: `resmed`, `lowenstein` (a Prisma",
+     " tree, a serial folder with no `DATALOG`), `sefam`, `bmc` for a Luna, or",
+     " `philips` for a DreamStation card (a DreamStation 2 encrypts its card:",
+     " hms-cpap does not decrypt it and reads it through your own OSCAR, set in",
+     " `\"oscar\": {\"program\", \"data_dir\", \"profile\"}`, see above). A",
+     " path one level too deep is refused rather than guessed. This is also how",
+     " the folders written by a Sleep Bridge Lite (1) and the AirSense 11 streams",
+     " (2 and 3) are read."
+    ]
+   ],
+   [
+    "equal",
+    528,
+    529,
+    528,
+    529
+   ],
+   [
+    "replace",
+    529,
+    531,
+    529,
+    531,
+    [
+     " Löwenstein or Luna card is recognised by its files, and every night not yet",
+     " stored is imported. No shared network needed."
+    ]
+   ],
+   [
+    "equal",
+    531,
+    537,
+    531,
+    537
+   ],
+   [
+    "replace",
+    537,
+    538,
+    537,
+    538,
+    [
+     "|Entity|Topic|What it holds|"
+    ]
+   ],
+   [
+    "equal",
+    538,
+    539,
+    538,
+    539
+   ],
+   [
+    "replace",
+    539,
+    543,
+    539,
+    543,
+    [
+     "|**Mask** (`binary_sensor`, Running / Not running)|`cpap/<device_id>/realtime/mask`|`ON` / `OFF`, retained|",
+     "|its attributes|`cpap/<device_id>/realtime/mask_changed`|the change that set it, retained: `state`, `source`, `source_id`, `session`, `occurred_at`, `detected_at`, `delay_s`|",
+     "|**Live events** (`sensor`)|`cpap/<device_id>/realtime/live_events`|events since the mask went on: `{\"total\":3,\"OA\":1,\"H\":2}`, retained; the per-type counts are its attributes|",
+     "|(no entity)|`cpap/<device_id>/realtime/event`|one respiratory event as it lands, not retained|"
+    ]
+   ],
+   [
+    "equal",
+    543,
+    551,
+    543,
+    551
+   ],
+   [
+    "replace",
+    551,
+    552,
+    551,
+    552,
+    [
+     "|Source (`source`)|Mask on|Mask off|Events|Typical `delay_s`|"
+    ]
+   ],
+   [
+    "equal",
+    552,
+    553,
+    552,
+    553
+   ],
+   [
+    "replace",
+    553,
+    557,
+    553,
+    557,
+    [
+     "|Sleep Bridge Lite (`sleep_bridge`)|the first therapy write streamed|the STR the machine writes at mask-off, or 5 min with no therapy write while the bridge is still delivering; a bridge gone completely silent is waited on for 15 min, since a link that stalls and delivers late looks the same|yes|on: up to about a minute (the machine's first write); off: seconds after the STR, about 5 min on the fallback, 15 on a silent link|",
+     "|Mule & Miner, AirSense 11 Bluetooth mode (`mule_ble`)|the stream starts|the stream ends (the end of its last block)|yes|seconds|",
+     "|AirSense 11 over this computer's Bluetooth (`as11_ble`)|the stream starts|the stream ends|yes|seconds|",
+     "|ez Share (`ezshare`), FlashAir (`flashair`), local folder (`local`)|a burst finds the session's BRP grown|the BRP has not grown for 135 s|no|about 2 minutes, up to a burst interval more: a change needs the next burst to show|"
+    ]
+   ],
+   [
+    "equal",
+    557,
+    572,
+    557,
+    572
+   ],
+   [
+    "replace",
+    572,
+    573,
+    572,
+    573,
+    [
+     "docs/MULE_LOCAL_STREAM.md describes them. New"
+    ]
+   ],
+   [
+    "equal",
+    573,
+    587,
+    573,
+    587
+   ],
+   [
+    "replace",
+    587,
+    591,
+    587,
+    588,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    591,
+    600,
+    588,
+    597
+   ],
+   [
+    "replace",
+    600,
+    607,
+    597,
+    598,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    607,
+    628,
+    598,
+    619
+   ],
+   [
+    "replace",
+    628,
+    629,
+    619,
+    620,
+    [
+     "**docs/REFERENCE.md**."
+    ]
+   ],
+   [
+    "equal",
+    629,
+    632,
+    620,
+    623
+   ],
+   [
+    "replace",
+    632,
+    633,
+    623,
+    624,
+    [
+     "The `architecture/` folder maps the code:"
+    ]
+   ],
+   [
+    "equal",
+    633,
+    634,
+    624,
+    625
+   ],
+   [
+    "replace",
+    634,
+    641,
+    625,
+    632,
+    [
+     "- **architecture/db.md**: every table on SQLite, MySQL",
+     " and PostgreSQL, how they are keyed and related, who writes and reads each",
+     " one, and the time rules every date follows.",
+     "- **architecture/layers.md**: the layers of the app",
+     " (entities, the database layer, services, the web query layer, controllers,",
+     " the frontend) and how a web request and a collection burst travel through",
+     " them."
+    ]
+   ],
+   [
+    "equal",
+    641,
+    645,
+    632,
+    636
+   ],
+   [
+    "replace",
+    645,
+    647,
+    636,
+    638,
+    [
+     " monitoring or alarm system. Never adjust your therapy based on this software.",
+     " DISCLAIMER.md"
+    ]
+   ],
+   [
+    "equal",
+    647,
+    648,
+    638,
+    639
+   ],
+   [
+    "replace",
+    648,
+    650,
+    639,
+    641,
+    [
+     " formats and collection can fail silently. Cross-check with your clinician or",
+     " the manufacturer's own tools."
+    ]
+   ],
+   [
+    "equal",
+    650,
+    651,
+    641,
+    642
+   ],
+   [
+    "replace",
+    651,
+    652,
+    642,
+    643,
+    [
+     " expose it to the internet."
+    ]
+   ],
+   [
+    "equal",
+    652,
+    653,
+    643,
+    644
+   ],
+   [
+    "replace",
+    653,
+    655,
+    644,
+    646,
+    [
+     " SleepHQ, CpapDash sync, myAir, and LLM summaries, all off by default and each",
+     " one you enable yourself. PRIVACY.md"
+    ]
+   ],
+   [
+    "equal",
+    655,
+    656,
+    646,
+    647
+   ],
+   [
+    "replace",
+    656,
+    659,
+    647,
+    650,
+    [
+     " Löwenstein Medical, Sefam, BMC, React Health, SleepHQ, or any other company named here. Trademarks",
+     " belong to their owners. No OSCAR source was copied or derived from; it was",
+     " consulted only to understand file formats. NOTICE"
+    ]
+   ],
+   [
+    "equal",
+    659,
+    660,
+    650,
+    651
+   ],
+   [
+    "replace",
+    660,
+    661,
+    651,
+    652,
+    [
+     " LICENSE · TERMS.md"
+    ]
+   ],
+   [
+    "equal",
+    661,
+    662,
+    652,
+    653
+   ],
+   [
+    "replace",
+    662,
+    666,
+    653,
+    657,
+    [
+     " Bridge's stream is not MIT source: it is a prebuilt binary under its own",
+     " licence, LICENSE-sleepbridge, linked only into builds",
+     " made with `BUILD_WITH_SLEEPBRIDGE=ON`. The stream itself is documented in",
+     " docs/SLEEP_BRIDGE_LOCAL_STREAM.md."
+    ]
+   ],
+   [
+    "equal",
+    666,
+    670,
+    657,
+    661
+   ],
+   [
+    "replace",
+    670,
+    671,
+    661,
+    662,
+    [
+     "docs/CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    671,
+    673,
+    662,
+    664
+   ],
+   [
+    "replace",
+    673,
+    674,
+    664,
+    665,
+    [
+     "buying me a coffee or starring the repo."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "ab97fd0abb02+2": {
+  "fn": "pingcap/go-randgen",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "中文文档"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "go version of mysql rangen for db fuzz test"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    21,
+    5,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    22,
+    40,
+    22,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    41,
+    59,
+    41,
+    59
+   ],
+   [
+    "replace",
+    59,
+    61,
+    59,
+    61,
+    [
+     "",
+     "If you don't want to use built-in zz,"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    88,
+    61,
+    88
+   ],
+   [
+    "replace",
+    88,
+    89,
+    88,
+    89,
+    [
+     "SQLite CLI dot-commands. This"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    89,
+    90
+   ],
+   [
+    "replace",
+    90,
+    92,
+    90,
+    92,
+    [
+     "quoting rules: mysql client commands",
+     "and psql meta-commands"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    122,
+    92,
+    122
+   ],
+   [
+    "delete",
+    122,
+    123,
+    122,
+    122
+   ],
+   [
+    "equal",
+    123,
+    146,
+    122,
+    145
+   ],
+   [
+    "replace",
+    146,
+    147,
+    145,
+    146,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    147,
+    246,
+    146,
+    245
+   ],
+   [
+    "replace",
+    246,
+    260,
+    245,
+    246,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    283,
+    246,
+    269
+   ],
+   [
+    "replace",
+    283,
+    312,
+    269,
+    270,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    341,
+    270,
+    299
+   ],
+   [
+    "replace",
+    341,
+    343,
+    299,
+    301,
+    [
+     "",
+     "Use built-in zz as an example:"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    348,
+    301,
+    306
+   ],
+   [
+    "replace",
+    348,
+    374,
+    306,
+    307,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    374,
+    381,
+    307,
+    314
+   ],
+   [
+    "replace",
+    381,
+    382,
+    314,
+    315,
+    [
+     "cartesian product will be evaluated, "
+    ]
+   ],
+   [
+    "equal",
+    382,
+    385,
+    315,
+    318
+   ],
+   [
+    "replace",
+    385,
+    386,
+    318,
+    319,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    386,
+    396,
+    319,
+    329
+   ],
+   [
+    "replace",
+    396,
+    398,
+    329,
+    331,
+    [
+     " generated by randgen all have the same fields.",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    398,
+    404,
+    331,
+    337
+   ],
+   [
+    "replace",
+    404,
+    411,
+    337,
+    343,
+    [
+     " above as an example, `null`,`12.991`, etc. are literals,",
+     " they will be take directly as a value, but when `tinyint`",
+     " (it is a generator) is taken, it will generate a random",
+     " value in `-128~127` ",
+     " (to know more generators, see following for detail). ",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    411,
+    413,
+    343,
+    345
+   ],
+   [
+    "replace",
+    413,
+    419,
+    345,
+    350,
+    [
+     "|keys|mean|options|default|",
+     "|--------|-----|----|----|",
+     "|rows|record number in table|any positive number|[0, 1, 2, 10, 100]|",
+     "|charsets|table's character set|'utf8','utf8mb4','ascii','latin1','binary', 'undef' means not set charset explicitly|['undef']|",
+     "|partitions|partition number of table|any positive number or 'undef', 'undef' means no partition|['undef']|"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    421,
+    350,
+    352
+   ],
+   [
+    "replace",
+    421,
+    422,
+    352,
+    353,
+    [
+     "gendata/tables.go "
+    ]
+   ],
+   [
+    "equal",
+    422,
+    425,
+    353,
+    356
+   ],
+   [
+    "replace",
+    425,
+    430,
+    356,
+    361,
+    [
+     "|keys|mean|options|default|",
+     "|------|-----|----|----|",
+     "|types|field type|any valid MySQL type|['int', 'varchar', 'date', 'time', 'datetime']|",
+     "|keys|index or not|'key' means add index to the field, 'undef' means not|['undef', 'key']|",
+     "|sign|unsigned or not|'signed', 'unsigned'|['signed']|"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    432,
+    361,
+    363
+   ],
+   [
+    "replace",
+    432,
+    433,
+    363,
+    364,
+    [
+     "gendata/fields.go."
+    ]
+   ],
+   [
+    "equal",
+    433,
+    441,
+    364,
+    372
+   ],
+   [
+    "replace",
+    441,
+    442,
+    372,
+    373,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    442,
+    448,
+    373,
+    379
+   ],
+   [
+    "replace",
+    448,
+    452,
+    379,
+    380,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    452,
+    460,
+    380,
+    388
+   ],
+   [
+    "replace",
+    460,
+    462,
+    388,
+    390,
+    [
+     " `summaryType` variable in gendata/data.go.",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    462,
+    464,
+    390,
+    392
+   ],
+   [
+    "replace",
+    464,
+    465,
+    392,
+    393,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    465,
+    467,
+    393,
+    395
+   ],
+   [
+    "replace",
+    467,
+    468,
+    395,
+    396,
+    [
+     "gendata/generators/register.go"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    479,
+    396,
+    407
+   ],
+   [
+    "replace",
+    479,
+    492,
+    407,
+    408,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    492,
+    507,
+    408,
+    423
+   ],
+   [
+    "replace",
+    507,
+    509,
+    423,
+    424,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    509,
+    514,
+    424,
+    429
+   ],
+   [
+    "replace",
+    514,
+    515,
+    429,
+    430,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    515,
+    516,
+    430,
+    431
+   ],
+   [
+    "delete",
+    516,
+    517,
+    431,
+    431
+   ],
+   [
+    "equal",
+    517,
+    531,
+    431,
+    445
+   ],
+   [
+    "replace",
+    531,
+    532,
+    445,
+    446,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    532,
+    542,
+    446,
+    456
+   ],
+   [
+    "replace",
+    542,
+    543,
+    456,
+    457,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    543,
+    544,
+    457,
+    458
+   ],
+   [
+    "replace",
+    544,
+    545,
+    458,
+    459,
+    [
+     "You can see the `NewKeyfun` function in gendata/gendata.go"
+    ]
+   ],
+   [
+    "equal",
+    545,
+    550,
+    459,
+    464
+   ],
+   [
+    "replace",
+    550,
+    551,
+    464,
+    465,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    551,
+    569,
+    465,
+    483
+   ],
+   [
+    "replace",
+    569,
+    570,
+    483,
+    484,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    570,
+    572,
+    484,
+    486
+   ],
+   [
+    "replace",
+    572,
+    575,
+    486,
+    489,
+    [
+     " application of head code block is the declaration of variables",
+     " or functions:",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    575,
+    579,
+    489,
+    493
+   ],
+   [
+    "replace",
+    579,
+    596,
+    493,
+    494,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    596,
+    606,
+    494,
+    504
+   ],
+   [
+    "replace",
+    606,
+    610,
+    504,
+    505,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    610,
+    622,
+    505,
+    517
+   ],
+   [
+    "replace",
+    622,
+    627,
+    517,
+    518,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    627,
+    632,
+    518,
+    523
+   ],
+   [
+    "delete",
+    632,
+    633,
+    523,
+    523
+   ],
+   [
+    "equal",
+    633,
+    636,
+    523,
+    526
+   ],
+   [
+    "replace",
+    636,
+    637,
+    526,
+    527,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    637,
+    641,
+    527,
+    531
+   ],
+   [
+    "replace",
+    641,
+    646,
+    531,
+    532,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    646,
+    649,
+    532,
+    535
+   ],
+   [
+    "replace",
+    649,
+    650,
+    535,
+    536,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    650,
+    662,
+    536,
+    548
+   ],
+   [
+    "replace",
+    662,
+    663,
+    548,
+    549,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    663,
+    667,
+    549,
+    553
+   ],
+   [
+    "replace",
+    667,
+    671,
+    553,
+    554,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    671,
+    693,
+    554,
+    576
+   ],
+   [
+    "replace",
+    693,
+    694,
+    576,
+    577,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    694,
+    695,
+    577,
+    578
+   ],
+   [
+    "replace",
+    695,
+    696,
+    578,
+    579,
+    [
+     ""
+    ]
+   ],
+   [
+    "equal",
+    696,
+    702,
+    579,
+    585
+   ],
+   [
+    "replace",
+    702,
+    711,
+    585,
+    586,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    711,
+    743,
+    586,
+    618
+   ],
+   [
+    "replace",
+    743,
+    745,
+    618,
+    620,
+    [
+     "in `init` function in ",
+     "gendata/generators/register.go"
+    ]
+   ],
+   [
+    "equal",
+    745,
+    752,
+    620,
+    627
+   ],
+   [
+    "replace",
+    752,
+    753,
+    627,
+    628,
+    [
+     "`NewKeyfun` function in gendata/gendata.go"
+    ]
+   ],
+   [
+    "equal",
+    753,
+    756,
+    628,
+    631
+   ],
+   [
+    "replace",
+    756,
+    757,
+    631,
+    632,
+    [
+     " - do not need to add `;` at the end of bnf expression, which is the habit of mysql randgen. go-randgen do not depend on `;` to recognize different bnf expression. Of course, there is no problem if you add `;` at the end of bnf expression, because we are compatible with mysql randgen"
+    ]
+   ],
+   [
+    "equal",
+    757,
+    760,
+    632,
+    635
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

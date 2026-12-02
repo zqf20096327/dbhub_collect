@@ -3632,5 +3632,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cfac7b926f03": {
+  "identity": {
+   "one_liner": "单二进制的自托管看板，内置 MCP 服务器供人机共用任务",
+   "review": "Kanzo 是一个运行于浏览器、内嵌 MCP 服务器的看板程序，发布为单个二进制文件，首次运行时在 ~/kanzo 创建全部数据。人类通过看板界面、编码代理通过 MCP 工具、终端脚本通过 kanzo 命令三条路径操作同一份任务，支持任务交接、依赖等待、事件流接口和多台电脑的共享或同步。数据全部保存在本机目录中。",
+   "highlights": [
+    "内置 MCP 服务器，代理可领取、移动任务并添加带客户端署名的评论",
+    "提供 /api/events 事件流接口，事件与变更写入同一事务并保留最近 1,000 条",
+    "支持 tag:/status:/priority:/is:waiting 等 GitHub 风格过滤语法，看板与 CLI 共用同一套查询"
+   ],
+   "use_cases": [
+    "人类与编码代理在同一看板上协作管理任务",
+    "脚本或服务通过事件接口在任务状态变化时触发动作",
+    "跨多台电脑共享或同步同一份看板数据"
+   ]
+  },
+  "sha": "cfac7b926f03",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c3e7524e165": {
+  "identity": {
+   "one_liner": "Rust/pgrx 编写的 PostgreSQL 扩展，在解析阶段拦截缺少 WHERE 的 UPDATE/DELETE。",
+   "review": "pg_strict 是一个 PostgreSQL 扩展，通过 post_parse_analyze_hook 在解析/分析阶段检查 UPDATE 和 DELETE 语句是否包含 WHERE 子句，可在解析时阻止语句或仅记录警告。扩展用 Rust 与 pgrx 实现，支持 PostgreSQL 15–19，规则按会话、事务、数据库或角色粒度配置，提供 tarball/rpm/deb 预构建包，也可从源码构建。限制包括仅针对顶层语句、非空 WHERE 条件均视为安全。",
+   "highlights": [
+    "通过 post_parse_analyze_hook 在解析/分析阶段检查 UPDATE/DELETE 是否带 WHERE 子句",
+    "提供 off/warn/on 三种模式，支持 SET、SET LOCAL、ALTER ROLE/DATABASE 等标准 GUC 配置方式",
+    "提供内省与验证辅助函数，如 pg_strict_config()、pg_strict_validate_update()、pg_strict_validate_delete()"
+   ],
+   "use_cases": [
+    "防止开发或运维环境中误执行缺少 WHERE 条件的全表 UPDATE/DELETE",
+    "对导入、清理等需全表操作的场景，可在事务内用 SET LOCAL 临时关闭规则",
+    "在数据库或角色级别设定默认规则，例如对生产库默认启用 on 模式"
+   ]
+  },
+  "sha": "2c3e7524e165",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

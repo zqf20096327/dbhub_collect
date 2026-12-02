@@ -3919,5 +3919,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5d79792d06de": {
+  "identity": {
+   "one_liner": "直接读取 PostgreSQL 数据文件与 WAL 的离线数据恢复导出工具",
+   "review": "PDU 是面向 PostgreSQL 14-18 的开源物理数据恢复工具，在实例无法启动时直接解析堆/TOAST 数据文件将表导出为 CSV，并扫描可用 WAL 文件找回被误删的行或更新前的值，无需完整 PITR 回放。适用于 DBA 的灾备恢复场景。使用前需修改 basic.h 中的 PG_VERSION_NUM 后编译，通过 pdu.ini 配置 PGDATA 与 WAL 目录，以分号结尾的交互式命令操作；不支持枚举、复合、范围类型和 tsvector 等类型。",
+   "highlights": [
+    "直接解析 PostgreSQL 堆文件与 TOAST 数据（含 LZ4 解压），支持版本 14-18，以只读方式导出表为 CSV 或生成 DDL/COPY 语句",
+    "扫描 WAL 文件提取 DELETE 记录与 UPDATE 前值，支持按事务 ID 或时间范围过滤，输出编码可选 utf8/gbk",
+    "提供交互式命令集，包括元数据引导、库/模式/表浏览、表级与模式级导出、手动添加表元数据（add）及丢弃表扫描（scan drop）等"
+   ],
+   "use_cases": [
+    "实例因目录或文件损坏无法启动时，从数据文件离线导出表数据",
+    "生产环境误执行 DELETE/UPDATE 后，从可用 WAL 归档中恢复被删行或更新前字段值",
+    "特定数据文件丢失或损坏时，从剩余文件重建数据"
+   ]
+  },
+  "sha": "5d79792d06de",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4636842414ba": {
+  "identity": {
+   "one_liner": "面向乌拉圭 WhatsApp 群组的 JavaScript 聊天机器人，含 AI 对话、游戏与群内经济系统",
+   "review": "ClaudIA 是基于 SawBot-MD（其源自 GataBot-MD）修改的 WhatsApp 群聊机器人，用 Node.js 运行，为乌拉圭一个 WhatsApp 群组定制开发。它提供拉普拉塔河口西语口吻的 AI 对话（Gemini 多模型级联，Groq/OpenRouter/NVIDIA/Cerebras 备援）、群记忆、游戏赌场、UruCoins 经济系统及群管理功能。Google 搜索验证依赖 Gemini 付费计划。",
+   "highlights": [
+    "提供多模型 AI 对话：多个 Gemini 模型级联并以 Groq、OpenRouter、NVIDIA、Cerebras 作为备援，指令解析走 JSON 输出",
+    "包含 UruCoins 经济系统： Casino 游戏、企业、职业、村庄、银行与选举等模块",
+    "实现群组管理功能：警告、黑名单、防链接、防刷屏、按群开关各功能模块"
+   ],
+   "use_cases": [
+    "朋友或社区 WhatsApp 群组运行带人设的 AI 聊天机器人",
+    "在群内运行游戏、赌场与虚拟货币互动系统",
+    "执行群组日常管理与内容过滤"
+   ]
+  },
+  "sha": "4636842414ba",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3780,5 +3780,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "51cd49f3a448": {
+  "identity": {
+   "one_liner": "面向 LLM Agent 的本地优先持久记忆引擎，基于证据分层与审计机制",
+   "review": "Octop Memory 是一个面向 LLM Agent 的持久记忆引擎，以 Python 库、CLI、HTTP MCP 服务或 JSON-RPC 桥形式运行。它将记忆分为原始事件、候选、事实卡片与冲突日志四层，支持追溯证据来源。核心依赖为零（Python 标准库 + SQLite/FTS5），可扩展至 PostgreSQL；需 Python 3.12+，模型辅助提取需自行注入 LLMClient，向量检索仍属实验性。",
+   "highlights": [
+    "支持通过 HTTP MCP 与按客户端作用域的令牌，在 Claude Code、Codex、Cursor、Kiro、DSH 等终端间共享同一记忆空间",
+    "零核心依赖（Python 标准库 + SQLite/FTS5）即可运行手动存储与词法召回；可切换 PostgreSQL 后端并支持命名空间隔离",
+    "提供 JSONL 导出/导入与 .hmpkg 便携包，可在支持的宿主之间迁移记忆；冲突替换写入 Journal 审计日志"
+   ],
+   "use_cases": [
+    "为编码 Agent（Claude Code、Cursor、Codex 等）跨会话保留用户偏好与项目决策",
+    "在自有 Python 应用中嵌入记忆层，处理捕获、提取、召回与存储",
+    "通过 stdio JSON-RPC 桥为跨语言或独立进程的 Agent 提供记忆服务"
+   ]
+  },
+  "sha": "51cd49f3a448",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62e6e351b05b": {
+  "identity": {
+   "one_liner": "面向 Swift 的 SQLite 编译器、静态分析器与代码生成器",
+   "review": "PureSQL 读取 Migrations 与 Queries 目录下的 SQL 文件，编译并静态检查后生成访问 SQLite 的 Swift 数据层代码，包括表结构体、查询输入输出类型与依赖注入协议。支持 Swift Package Manager 插件、CLI 工具（Homebrew 可装）及 @Database 宏两种方式；连接默认启用 WAL 模式并自动处理查询调度。README 注明 @Database 宏暂不适用于较大项目。",
+   "highlights": [
+    "对 SQL 迁移与查询做编译期静态检查，schema 变更时产生编译错误",
+    "为表与查询自动生成 Swift 结构体，支持 AS 自定义映射类型与 @dynamicMemberLookup 嵌套表结构",
+    "连接默认以 WAL 模式打开，内置连接池与查询线程调度；每个查询文件生成可注入的 Queries 协议及 noop 实现"
+   ],
+   "use_cases": [
+    "希望以纯 SQL 编写 SQLite 数据访问层并在编译期获得类型检查的 Swift/SwiftPM 项目",
+    "需要为 ViewModel 注入可替换查询协议（Queries.Just/Queries.Test）以进行单元测试",
+    "通过 Migrations 目录以递增编号 SQL 文件管理数据库 schema 迁移"
+   ]
+  },
+  "sha": "62e6e351b05b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

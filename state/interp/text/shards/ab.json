@@ -3369,5 +3369,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cf7c1046d02e": {
+  "identity": {
+   "one_liner": "基于 ZFS 克隆的 MySQL/PostgreSQL 秒级数据库分支工具",
+   "review": "db-branch 在自托管 Ubuntu 服务器上基于 ZFS 克隆实现写时复制的数据库分支，支持 MySQL 与 PostgreSQL 多版本并存。提供 CLI、REST API、Web 控制台与内置 MCP 服务器同一套接口；多节点组成 Raft 集群，可用 ProxySQL 路由。分支为块级克隆，不支持跨分支合并/rebase，设计上用于可丢弃的沙箱。",
+   "highlights": [
+    "基于 ZFS 克隆创建分支，创建时不复制数据（copy-on-write），支持 reset、--ttl 自动过期、checkpoint 与 fork",
+    "内置 MCP 服务器与 REST API/CLI/Web 控制台共用同一 API，LLM 代理可自行创建和查询分支",
+    "支持单分支版本升级（--check-only 预检，失败自动回滚），可单机或 Raft 集群部署并可选 ProxySQL 路由"
+   ],
+   "use_cases": [
+    "为 AI 智能体提供可创建/操作/删除的数据库沙箱，避免触碰生产数据",
+    "为每个 CI 运行或 pull request 提供独立数据库副本并按 TTL 自动清理",
+    "在单分支上先演练主版本升级（如 MySQL 8.0→8.4），确认影响后再处理基础库"
+   ]
+  },
+  "sha": "cf7c1046d02e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

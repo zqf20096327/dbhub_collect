@@ -3782,5 +3782,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "49d6bacf6ce3": {
+  "identity": {
+   "one_liner": "自托管的 MCP 中心，为多 AI 工具提供共享记忆、工具与协作。",
+   "review": "palaia 是一个部署在自有硬件上的中心服务（hub），供 Claude、ChatGPT、Codex、Gemini 等 MCP 客户端接入。接入后各工具共享以纯 Markdown 文件存储的记忆、共享已安装的插件工具，并可在会话间传递任务。通过 Docker 运行，浏览器仪表盘管理；v3 目前为候选版本（3.0.0-rc13），v2 已退役仅接收关键修复。",
+   "highlights": [
+    "支持任意 MCP 兼容客户端一次接入，共享记忆与工具集",
+    "记忆以纯 Markdown 文件存储于用户自有硬件，可用任意编辑器打开",
+    "提供浏览器仪表盘，管理记忆、AI 应用接入、插件安装与一键备份"
+   ],
+   "use_cases": [
+    "多个 AI 助手需要读取同一份项目知识或决策记录",
+    "在 NAS、树莓派或自有服务器上集中管理 MCP 工具配置",
+    "在不同设备上的 AI 会话之间交接任务并附带上文"
+   ]
+  },
+  "sha": "49d6bacf6ce3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "676cac1b5b26": {
+  "identity": {
+   "one_liner": "AstrBot 拟人化聊天插件：分级记忆、睡眠模拟与 QQ 扩展，含可视化面板",
+   "review": "astrbot_plugin_congling 是 AstrBot 平台上的插件（版本 1.4.5），运行于 aiocqhttp/OneBot v11 平台，包含拟人化表达、五级衰减长期记忆、特殊消息解析、睡眠阶段模拟、日记、主动发消息、实用查询与 QQ 空间操作等八个模块，使用标准库 sqlite3 存储，带桌面与手机两套静态配置面板，面向通过 QQ（OneBot v11）搭建 LLM 聊天机器人的 AstrBot 用户。它不自建对话主循环，启动时会探测其他插件并让位对应功能。安装与更多文档见其 README、插件介绍.md 与官方群。",
+   "highlights": [
+    "长期记忆按六级（0-5）分级衰减，含永久档、BM25 加可选向量召回（RRF 融合）与每日反思，支持与「鱼的心」插件共享记忆",
+    "睡眠模块实现精力数值、入睡/唤醒掷骰、90 分钟周期五段睡眠阶段，做梦只在 REM 段触发，阶段按时间现算不落库",
+    "提供桌面（pages/fromling）与手机（mobile.html）两套纯静态配置面板，设置项按 schema 动态渲染"
+   ],
+   "use_cases": [
+    "基于 AstrBot 与 OneBot v11（QQ）运行 LLM 聊天机器人，需要记忆留存与拟人化回复节奏",
+    "需要处理合并转发、引用、图片、语音等特殊 QQ 消息类型的场景",
+    "需要 QQ 空间读写（说说、签名、头像）及定时日记、主动消息等扩展行为的部署"
+   ]
+  },
+  "sha": "676cac1b5b26",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3957b34b6d3": {
+  "identity": {
+   "one_liner": "本地优先、零云的 AI 编程代理工具集，含 SQLite FTS5 记忆、浏览器与终端组件",
+   "review": "The Iron Stack 是一个 MIT 协议的 monorepo，为 Claude Code、Codex、Cursor 等 CLI 编程代理提供本地化增强：iron 基于 SQLite FTS5 + 512 维混合 RRF 实现跨会话持久记忆（6 个 stdio MCP 工具），iron-browser 提供双视口 Chromium 与 26 个 MCP 工具，iron-term 为 Rust + GPUI 编写的终端。数据存储于本地 SQLite，支持通过 SSH 在多台设备共享一个 hub，不依赖云服务或 API 密钥。安装方式包括 install.sh 脚本、cargo、npx skills 及 Claude Code 插件市场。",
+   "highlights": [
+    "提供 6 个记忆 MCP 工具（memory_search/get/related/remember/feedback、system_graph），带 UTF-8 字节预算上限与角色隔离（developer/reviewer/verifier）",
+    "iron-browser 支持手机与桌面双视口（390×844 与 1280×720）并行，包含 WebGL、CPU 与堆分析，共 26 个 MCP 工具",
+    "system graph 从代码中提取 Axum 路由与 reqwest/SPA 客户端调用关系，生成跨仓库调用图谱，未解析项标记为 fog"
+   ],
+   "use_cases": [
+    "为 CLI 编程代理配置跨会话持久记忆，在多台机器间通过 SSH 共享同一 SQLite hub",
+    "需要在移动端与桌面端视口下同时验证前端页面表现的代理工作流",
+    "梳理多个服务之间的 HTTP 调用关系并查询影响范围（who-calls / impact）"
+   ]
+  },
+  "sha": "b3957b34b6d3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3169,5 +3169,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71ba7d42898e": {
+  "identity": {
+   "one_liner": "Armbian 系统配置工具，通过终端交互菜单自动化常见系统任务",
+   "review": "Armbian Config 是随 Armbian 镜像预装的终端配置工具，用于初始设置、网络配置、软件安装、内核/固件管理和桌面环境管理。基于 Bash 与 whiptail 实现交互菜单，模块由 JSON 配置驱动并通过脚本组装。主要面向单板计算机用户，也可安装到其他基于 systemd 与 APT 的发行版。",
+   "highlights": [
+    "提供终端交互菜单，执行软件安装、网络配置、防火墙设置等系统任务",
+    "随 Armbian 镜像预装，可在本地终端或 SSH 中运行",
+    "模块以 Bash 脚本与 JSON 配置组织，支持本地组装、Bats 单元测试和 Markdown 文档生成"
+   ],
+   "use_cases": [
+    "单板计算机（SBC）系统初始化与网络、防火墙等设置",
+    "在 Armbian 或其他 systemd/APT 兼容发行版上通过菜单管理软件安装",
+    "内核、固件与桌面环境的管理与调整"
+   ]
+  },
+  "sha": "71ba7d42898e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3fe79cb1c1eb": {
+  "identity": {
+   "one_liner": "将 SQL 数据模型 DDL 转为单个自包含 HTML 交互式 ER 图查看器",
+   "review": "mcdview 是一个 Python CLI 工具，读取 SQL DDL 或多种建模工具文件，生成一个可直接以 file:// 打开的单文件 HTML 页面，用于浏览表、外键关系和字段详情。支持 PostgreSQL 内置解析及经 sqlglot 的十余种方言，可从运行中的数据库读取 schema。默认零依赖，`.dbm`/`.dbml`/`.prisma` 等输入需对应外部转换器。",
+   "highlights": [
+    "生成自包含 HTML 页面，无服务器、无构建步骤，可离线打开；支持表隔离、搜索、拖拽重排、SVG 导出和 #schema.table 永久链接",
+    "支持 8 种输入格式：PostgreSQL 及约 15 种 SQL 方言（经 sqlglot）、pgModeler .dbm、dbdiagram.io .dbml、Prisma、MySQL Workbench .mwb、Rails schema.rb、Mermaid erDiagram、Drizzle schema.ts",
+    "提供 --diff 版本对比（增删改着色）、--to-mermaid 导出、--db 直读运行中数据库、--lint 模式检查等 CLI 功能"
+   ],
+   "use_cases": [
+    "为 SQL DDL 文件生成可分享、离线浏览的数据库模型交互图",
+    "在运行迁移前对比两个版本的模型差异，并输出 JSON 变更摘要",
+    "在 Markdown 文档中嵌入 GitHub/GitLab 可原生渲染的 Mermaid ER 图"
+   ]
+  },
+  "sha": "3fe79cb1c1eb",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2cd5ffd4b88": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL 数据库审计追踪引擎，经触发器与查询内 actor 标注记录变更历史。",
+   "review": "Auditstream 是一个用 Rust 编写的开源数据库审计追踪引擎，当前仅支持 PostgreSQL 15-19。它无需常驻守护进程：应用通过适配器在 SQL 中附加 actor，生成的触发器将变更写入 auditstream.changes 分区表，CLI 负责初始化、校验与导出历史。捕获在同一写事务内完成，README 的基准数据显示 CPU 受限时写入吞吐下降约 71-73%。项目处于 pre-1.0 阶段，破坏性变更提升次版本号。",
+   "highlights": [
+    "无守护进程架构，通过生成的触发器在写事务内捕获变更，CLI 提供 init、verify 与 export/history 命令",
+    "actor 通过 SQL 注释或 set_config 附着于查询，兼容 PgBouncer 连接池（基准显示 240 万次池化事务 0 泄漏）",
+    "发布产物附 SLSA 构建证明，CI 强制 cargo-deny、禁止 unsafe，MIT 许可"
+   ],
+   "use_cases": [
+    "需要对 PostgreSQL 数据表变更记录操作者与差异历史的合规/审计场景",
+    "使用 Prisma、Drizzle 或任意语言驱动访问 Postgres、希望由数据库层统一记录审计而非在应用代码写审计行的团队",
+    "已使用 PgBouncer 等连接池、需要在池化连接下传递 actor 身份的应用"
+   ]
+  },
+  "sha": "a2cd5ffd4b88",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

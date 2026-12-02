@@ -3500,5 +3500,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "41783b163311": {
+  "identity": {
+   "one_liner": "运行在既有数据库上的 Go 后台任务队列，通过 Driver[TTx] 接口适配多种存储后端。",
+   "review": "goncordia 是一个 Go 后台任务队列库，直接使用应用已有的数据库作存储，支持 Postgres、MySQL、SQLite、MongoDB、Redis、Cassandra、ClickHouse、DynamoDB、Firestore 等后端。核心机制是 Driver[TTx] 泛型接口和 EnqueueTx 事务性入队：任务在业务事务内写入，随事务提交而可见，回滚即消失。提供 Future 获取任务类型化返回值、重试、cron、管理面板与 OpenTelemetry。需 Go 1.26+，v2 按驱动分子模块。",
+   "highlights": [
+    "EnqueueTx 实现事务性 outbox 模式，任务与业务数据在同一事务中原子提交",
+    "提供 typed Future（Await/Call）读取任务处理结果的返回值",
+    "支持重试退避、优先级、唯一去重、cron 调度、崩溃恢复、队列暂停/恢复、可嵌入管理面板和 Prometheus 端点"
+   ],
+   "use_cases": [
+    "Go 服务中发送邮件/通知、webhook、报告与缩略图生成、外部 API 同步等后台任务",
+    "希望任务与业务写入保持事务一致性（outbox 模式）且不引入独立消息代理的场景",
+    "调用方需要等待后台任务返回值的流程（future.Func.Call）"
+   ]
+  },
+  "sha": "41783b163311",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3953f6db5a68": {
+  "identity": {
+   "one_liner": "本地优先的桌面 AI 编程工具管理器，以灵动岛常驻显示额度并统一路由多平台模型。",
+   "review": "Jolu 是一款基于 Tauri 2、Rust 与 React 的桌面应用，用于管理 Claude Code、Codex、Gemini CLI 等多款 AI 编程工具。它提供桌面灵动岛显示额度与会话、统一本机回环地址的模型路由、限流自动等待续跑、每日签到、用量统计与 Skills/MCP 跨工具同步。数据存于本机 SQLite，凭证仅在 Rust 后端处理，支持出站内存级脱敏。README 标注 Windows 为主要验收平台，macOS 与 Linux 可安装但尚未真机全面验收。",
+   "highlights": [
+    "提供桌面灵动岛常驻显示 5h/7d 额度、会话与路由状态，支持经典卡片与胶囊两种样式及最多 8 个分身",
+    "实现统一本机回环地址的模型路由，覆盖 14 款内置工具一键接线，接入与 Skills/MCP 写入前自动备份、断开可按快照还原",
+    "统计记录写入本机 SQLite，出站脱敏映射表仅驻留内存、不落盘，凭证仅在 Rust 后端处理"
+   ],
+   "use_cases": [
+    "同时使用多款 AI 编程工具和多账号的个人开发者，需要在本机统一查看额度、统计用量并切换模型",
+    "长耗时或夜间批处理任务需在撞限流后自动等待额度并在原会话续跑的场景",
+    "工作室或小团队需在局域网内签发带限额与模型白名单的客户端 Key 共享额度"
+   ]
+  },
+  "sha": "3953f6db5a68",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d2ace943e17": {
+  "identity": {
+   "one_liner": "代理机构运营管理应用：项目、任务、工时、交付物、工单与CRM，含客户门户，Go API加React前端。",
+   "review": "Piilot 是法国代理机构 Plugiit 的运营管理工具，将项目管理、任务、工时记录、交付物、工单和 CRM 集成于单应用，并提供面向客户的门户。后端为 Go API，前端为 React，以单个 Docker 镜像发布，数据存于 PostgreSQL。每个界面由一个 API 调用供给数据；计划模块不与外部日历同步；客户门户 API 按租户做 SQL 级隔离并有 CI 测试。适用于希望自托管（AGPL）并统一管理内部与客户协作的代理机构。",
+   "highlights": [
+    "包含三个空间：内部后台（admin/team 角色）、客户门户（client 角色）、统一登录页；按角色权限控制菜单与功能（如仪表板需 dashboard.read 权限）",
+    "支持工时按日/周记录、项目里程碑与预算预警（80% 标记为 à surveiller，超支标记为 hors budget）、交付物多版本校验（含邮件签名链接免登录操作）、工单邮件收发与生命周期管理",
+    "提供 SSE 实时通知、客户门户独立 API（/api/v1/client/*，按请求 SQL 隔离客户数据并含 CI 隔离测试），门户计数由触发器维护而非即时重算"
+   ],
+   "use_cases": [
+    "代理机构内部管理项目进度、任务看板、团队工时与售出小时预算消耗",
+    "通过客户门户向客户展示项目里程碑、交付物审批、站点状态（Umami 访问量与 Uptime Kuma 健康页）与在线支持工单",
+    "以邮件方式处理客户支持请求：支持地址来信自动转为工单，回复邮件并入会话线程"
+   ]
+  },
+  "sha": "2d2ace943e17",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

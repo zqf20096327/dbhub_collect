@@ -3534,5 +3534,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "111dc474e6b8": {
+  "identity": {
+   "one_liner": "自托管数据库备份工具，支持PITR时点恢复与恢复验证",
+   "review": "Databasus 是 Apache 2.0 协议下的自托管备份工具，通过 Docker 或 Helm 部署，用于备份 PostgreSQL、MySQL、MariaDB 和 MongoDB。它提供物理（全量+增量+WAL 流式）和逻辑两类备份、多种存储目标、GFS 等保留策略，并通过启动数据库容器执行真实恢复来验证备份可用性。物理备份仅支持 PostgreSQL 17-19，其余为逻辑备份。",
+   "highlights": [
+    "支持物理备份（全量、增量、WAL 流式，实现 PITR）与引擎原生格式逻辑备份，物理备份兼容 Patroni 与 CloudNativePG 集群主从切换后的时间线变化",
+    "通过启动数据库容器执行真实恢复并核对恢复大小与各表行数来验证备份，可按计划触发",
+    "支持 S3、Azure Blob、SFTP 等多存储目标同时写入，提供时间段/数量/GFS/容量上限保留策略，备份文件使用 AES-256-GCM 加密"
+   ],
+   "use_cases": [
+    "需要 PITR 与低 RPO/RTO 的 PostgreSQL 灾难恢复场景，包括 Patroni/CNPG 高可用集群",
+    "需要将数据库备份分发到多个云存储并按 3-2-1-1-0 规则保留的团队",
+    "需要通过 Web 界面、工作区和角色权限集中管理多数据库备份计划的 DevOps 团队"
+   ]
+  },
+  "sha": "111dc474e6b8",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09d00a751d59": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 Yjs CRDT 移植，与 yjs V1/V2 线格式逐字节兼容。",
+   "review": "ygo 是协作框架 Yjs 的纯 Go 移植，实现 Map、Array、Text、UndoManager、快照、子文档等共享类型，通过跨语言 fixture 验证与 yjs@13.6.33 的 V1/V2 更新字节兼容（README 列明例外）。适用于 Go 服务端/客户端需要与 y-websocket 生态互通的场景；SQLite 存储模块需 Go 1.26，未实现部分 XmlFragment 观察者等。",
+   "highlights": [
+    "以 890 个跨语言 fixture（基于 yjs@13.6.33）双向验证 V1/V2 更新、快照、子文档、撤销、感知、同步协议等编码兼容（README 列明 Any 值等例外）",
+    "纯 Go 无 CGO，可在 go tool dist list 的全部 47 个目标编译，gomobile 可生成 Android AAR 与 iOS xcframework 移动 SDK",
+    "提供 yserve 单二进制服务器（y-websocket 协议、SQLite 持久化、文档版本化）、可嵌入离线同步客户端，以及可选 NATS/Redis 背板与 Matrix 传输模块"
+   ],
+   "use_cases": [
+    "Go 后端接入 y-websocket/Hocuspocus 生态的实时协作服务",
+    "iOS/Android 应用内嵌协作编辑（Kotlin/Swift 只做 UI 渲染）",
+    "离线优先客户端、机器人、CLI 工具等需本地持久化并在重连后同步的场景"
+   ]
+  },
+  "sha": "09d00a751d59",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1f7cee76cef": {
+  "identity": {
+   "one_liner": "本地优先的以色列家庭理财应用，同步18家银行与信用卡数据",
+   "review": "Penny 是一款面向以色列家庭的本地优先理财桌面应用，每日从18家银行及信用卡公司拉取交易并自动分类，提供预算预测、养老金/投资余额追踪和25+计算器。基于 Electron/Next.js 与 SQLite 构建，希伯来语优先并支持 RTL。无需注册或订阅，数据存储在本机单文件中；银行密码以 AES-256-GCM 加密。README 警告自动抓取可能违反银行服务条款，仅限个人使用，不应作为互联网服务运行。",
+   "highlights": [
+    "每日同步18家以色列银行与信用卡，不支持的机构可从 Excel/CSV 文件导入",
+    "追踪8家养老金与投资机构的余额及管理费，银行密码以 AES-256-GCM 加密存储",
+    "支持 Windows/Mac 安装包及 Docker 部署，可通过家庭网络从手机访问，含 Telegram 通知与 AI 代理集成"
+   ],
+   "use_cases": [
+    "以色列家庭集中管理多银行账户交易、分类预算与月末余额预测",
+    "检查养老金管理费、重复保险、银行手续费等年度支出",
+    "在本地环境完成税务退税估算与家庭财务存档（支持加密备份到网盘）"
+   ]
+  },
+  "sha": "b1f7cee76cef",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "feee51356079": {
+  "identity": {
+   "one_liner": "自托管团队 AI 聊天服务，单个 Go 二进制加 Postgres 运行。",
+   "review": "Kera 是面向团队的自托管 AI 聊天应用，数据存储于用户自己的 Postgres。它支持 Ollama 及 OpenAI 兼容模型，内置知识库混合检索、MCP/OpenAPI 工具、护栏审计与按人计费，经 Docker Compose 部署。非桌面/移动应用，界面仅英文；某些功能（如代码解释器、重排序）需自行启动额外服务。",
+   "highlights": [
+    "支持 Ollama 与任意 OpenAI 兼容端点（含 Responses API），提供流式 Markdown、引用、临时会话等聊天功能",
+    "知识库支持 PDF/DOCX/PPTX/ODT/HTML/表格上传与扫描件 OCR，采用向量加全文混合检索，可通过 pipelines 定时同步外部文件夹",
+    "每次模型调用经过护栏（个人数据脱敏或阻断、提示注入与黑名单检查、可选审核），并记录不保存命中文本的审计日志"
+   ],
+   "use_cases": [
+    "团队或公司在自己服务器上部署带登录、分组、访问控制和审计的 AI 聊天工作区",
+    "构建可检索公司文档（含扫描件 OCR）并给出引用来源的内部知识问答",
+    "通过 OpenAPI/MCP 工具服务器和定时 Cowork 任务执行带浏览器与 shell 的自动化流程"
+   ]
+  },
+  "sha": "feee51356079",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

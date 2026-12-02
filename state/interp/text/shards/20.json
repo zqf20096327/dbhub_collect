@@ -3269,5 +3269,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "21ae4f7c89a9": {
+  "identity": {
+   "one_liner": "1С:Напарник API 的独立网关与 Web 管理面板，Go 单二进制加 SQLite。",
+   "review": "该项目为「1С:Напарник разработчика」公共 API 提供独立 HTTP 网关和管理面板，接收来自 IDE 与代理的请求，转换为所选客户端格式并转发至 Напарник API。适合多机、多用户的组织内使用（README 说明单人单机场景建议改用其 naparnik-relay）。实现上为 Go 单二进制，内置 SQLite，管理界面经 go:embed 打包，密钥采用 AES-GCM 加密。运行方式为源码编译或 Docker Compose，默认管理端口 47850、网关端口 47851。",
+   "highlights": [
+    "在同一端口提供 OpenAI Chat Completions/Responses、Anthropic Messages、Gemini 四类端点，支持普通与 SSE 响应、tools 双向传递与 usage",
+    "可为 IDE 签发独立令牌并绑定到指定 API 密钥，密钥与令牌值以 AES-GCM 加密，按哈希校验",
+    "提供每密钥用量与余量监控图表、请求日志（含最后一条用户消息、延迟、token 计数）、CSV 导出及 Telegram/Mattermost 等阈值通知"
+   ],
+   "use_cases": [
+    "团队多名开发者共用 Напарник API 密钥，需按人签发 IDE 令牌并跟踪用量限额",
+    "在 IDE（Cline、Claude Code、Gemini CLI 等）中接入 1С:Напарник 并保留请求日志与上下文监控",
+    "组织内自托管部署网关，配置 HTTPS 监听器与告警阈值"
+   ]
+  },
+  "sha": "21ae4f7c89a9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

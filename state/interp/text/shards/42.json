@@ -3147,5 +3147,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "17b0620a3c84": {
+  "identity": {
+   "one_liner": "Couchbase 官方 MCP 服务器，以只读默认模式让 AI 客户端访问 Couchbase 集群数据",
+   "review": "Couchbase 官方发布的自托管 MCP 服务器，以 PyPI 包和 Docker 镜像分发，用于将 Claude Desktop、Cursor、VS Code 等 MCP 客户端接入 Capella 或自管 Couchbase 集群。包含两个子命令：operational 服务器提供 52 个工具，覆盖集群健康、模式发现、KV 操作、SQL++ 查询、索引与搜索；Operational Insights 服务器提供 13 个工具。默认只读模式不加载写工具，认证支持用户名密码或 mTLS 客户端证书，需 Python 3.11+。",
+   "highlights": [
+    "提供 operational（52 个工具）与 operational-insights（13 个工具）两个服务器子命令，支持 STDIO 与 Streamable HTTP 传输及 OAuth 2.1",
+    "默认只读模式：写工具不加载、修改类 SQL++ 语句被阻止，可逐个禁用工具或要求用户确认",
+    "支持用户名密码或 mTLS 证书认证，自管集群专属工具需 Couchbase Server 7.6+"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor、Windsurf、VS Code、JetBrains AI Assistant 等客户端中通过自然语言查询集群结构、文档与慢查询",
+    "对 Capella 免费层或自管集群做健康检查、模式发现、SQL++ 查询与索引建议",
+    "共享部署场景下通过 Streamable HTTP、OAuth、审计日志和多 worker 运行接入多用户"
+   ]
+  },
+  "sha": "17b0620a3c84",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "379c9e74553e": {
+  "identity": {
+   "one_liner": "基于 NodeJS、Express、Sequelize 与 MySQL 的个人财务收支记录 REST API。",
+   "review": "该 API 用于登记个人收入（Receitas）与支出（Despesas）并生成月度报表，支出须归入 8 个预置类别。技术栈包含 NodeJS、Express、Sequelize、MySQL、Redis 与 JWT。数据库需手工创建 schema，表结构由 Sequelize 迁移生成，月报计算依赖数据库触发器；部署依赖 Redis 存储令牌列表。",
+   "highlights": [
+    "提供收入、支出、用户与报表的 REST 路由，支持按月/年查询、按描述搜索及增删改操作",
+    "实现 JWT 双令牌机制：AccessToken 有效期 15 分钟，RefreshToken 有效期 2 天，通过 Redis 的 allowlist/blocklist 管理令牌状态",
+    "包含 Swagger 在线文档、Jest 与 Supertest 编写的路由单元测试，并通过 nodemailer 发送注册确认与账号删除后的恢复邮件"
+   ],
+   "use_cases": [
+    "个人收入支出的记录、分类与月度收支汇总查看",
+    "需要 JWT 认证、RefreshToken 轮换及 Redis 令牌管理的 NodeJS API 学习或二次开发参考",
+    "作为包含迁移、触发器、Seeders、测试与 Swagger 文档的完整 NodeJS 项目结构示例"
+   ]
+  },
+  "sha": "379c9e74553e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4f6de7cb1a9": {
+  "identity": {
+   "one_liner": "自托管的 AI agent 团队控制平面，集中监督运行并审批敏感步骤",
+   "review": "Harnesys 是一个自托管控制平面：一台主机运行 API 与桌面 UI，工作机通过邀请码组成集群，为 agent 提供线程、工具、技能、知识、定时任务与审批。每轮运行可见、敏感步骤需人工决策。数据为本地 SQLite，无需云账号。采用 FSL-1.1-ALv2 许可，桌面端未经公证，macOS 首次启动需右键打开。",
+   "highlights": [
+    "提供权限门控（allow/ask/deny）覆盖文件写入、shell、网络、MCP 与 agent，配合逐轮 token 计数与完整运行记录",
+    "支持可视化图编辑器（默认 ReAct）、agent 间 spawn/handoff、cron 定时、webhook 触发与标签规则分派",
+    "数据以按组织的 SQLite 存储于本机目录，支持约 20 家模型供应商或本地 Ollama，提供桌面应用、Docker 与 CLI 三种部署方式"
+   ],
+   "use_cases": [
+    "需要审批卡片介入敏感步骤的 agent 团队运行监督",
+    "通过 SSH 主机注册实现远程终端、文件编辑与多机集群协作",
+    "用 cron/webhook/标签规则让 agent 在无人值守时自动接活"
+   ]
+  },
+  "sha": "f4f6de7cb1a9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

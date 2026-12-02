@@ -3489,5 +3489,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1c5c1a41fec6": {
+  "identity": {
+   "one_liner": "自托管的文档智能平台，用 RAG 实现上传、解析与带引用的文档问答",
+   "review": "DocuMind 是一个自托管文档智能平台，面向需要追溯答案来源的研究者、分析师及评估解析检索栈的开发团队。处理链路为：上传校验（SHA-256 去重）→ Celery 任务经 IBM Docling 做版面感知解析 → 本地生成 384 维嵌入写入 Qdrant → 服务端从向量元数据构建引用并调用 Gemini 合成答案。技术栈为 Next.js + FastAPI + PostgreSQL，Docker Compose 单机部署；README 注明生产就绪验证尚未完成。",
+   "highlights": [
+    "结构保留解析：Docling 提取版面层级、多栏阅读顺序和表格为 Markdown，支持 PDF/DOCX/XLSX/PPTX/TXT/CSV/Markdown，上限 25MB",
+    "本地嵌入（Sentence Transformers all-MiniLM-L6-v2，384 维）与 Qdrant 强制 user_id/document_id 过滤，引用由后端从向量元数据构建",
+    "PostgreSQL 状态机 + Celery 租约恢复的处理管线，支持 Markdown/JSON/HTML 等多格式导出"
+   ],
+   "use_cases": [
+    "查阅长篇报告并将答案追溯到源文档章节的研究与分析场景",
+    "搭建私有部署的文档解析与语义检索环境",
+    "作为异步摄取、租户隔离检索与引用完整性机制的参考实现"
+   ]
+  },
+  "sha": "1c5c1a41fec6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cdea9d5464d9": {
+  "identity": {
+   "one_liner": "基于 Rust 单二进制的全栈框架，集成 axum、React 与 SQLite。",
+   "review": "Northstack 是一个将 axum/sqlx 后端、React + Tailwind + shadcn/ui 前端与 SQLite (WAL) 打包进单个约 6 MB 二进制的全栈框架。类型从 SQLite 表生成 Rust 结构体和 TypeScript 客户端，SQL 查询在编译期校验。内置认证、OAuth、多租户组织、后台任务、cron、文件存储、备份及 /_admin 管理面板，面向使用编码代理和自托管部署的开发者。",
+   "highlights": [
+    "从 SQLite 表自动生成 Rust 结构体与 TypeScript 客户端，sqlx 查询在编译期校验，可通过 just check 列出受影响的查询与页面",
+    "内置认证（Argon2id、HttpOnly 会话、OAuth 2.0）、多租户组织与 RBAC、事务性后台任务队列、UTC cron、S3/R2 存储与自动备份",
+    "提供嵌入式 /_admin 管理面板，支持任务检查、用户与组织管理、只读 SQLite 浏览器、备份触发及审计日志，默认拒绝所有请求并可配置授权"
+   ],
+   "use_cases": [
+    "需要单二进制自托管部署的 Web 应用（提供 distroless Docker 镜像与 app serve/worker/migrate/backup 等 CLI 模式）",
+    "使用 Claude Code、Codex、Cursor 等编码代理的开发流程，应用内置 AGENTS.md 与对应框架版本的 docs/northstack.md 指南",
+    "需要类型贯穿数据库到 UI 的全栈项目，配合 Next.js 风格文件夹路由与 Tailwind v4 + shadcn/ui 组件"
+   ]
+  },
+  "sha": "cdea9d5464d9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3924,5 +3924,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2b4817aeb2df": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理技能管理平台，SQLite+Git 双持久化并经 MCP 暴露工具",
+   "review": "ms 是用 Rust 编写的 CLI 平台（MIT 许可，需 pinned nightly-2026-08-31 工具链），将技能以结构化工件存储与管理。数据同时写入 SQLite（查询/全文搜索）和 Git（审计与历史），支持 BM25 加本地哈希嵌入的混合检索、Thompson 采样 bandit 建议引擎、ACIP 注入隔离与 DCG 命令分级等安全层，并通过 MCP server（stdio/HTTP）向 Claude、Codex 等代理提供 search/load/list 等 6 个工具。技能可来自手写 SKILL.md、CASS 会话挖掘、bundle 导入或规格编译到 claude/openai/cursor 目标。",
+   "highlights": [
+    "双持久化：SQLite 负责查询与元数据，Git 存档提供不可变历史与审计，互为重建来源",
+    "混合检索：FNV-1a 384 维本地哈希嵌入 + BM25，经 Reciprocal Rank Fusion 融合，无外部模型依赖",
+    "MCP 集成：ms mcp serve 暴露 search/load/evidence/list/show/doctor 六个工具，支持 stdio 与 HTTP 传输"
+   ],
+   "use_cases": [
+    "需要跨机器同步和审计历史的 AI 代理技能库管理",
+    "将既有 CASS 会话挖掘为可复用技能并保留证据溯源",
+    "为支持 MCP 的代理（如 Claude Code）提供原生技能检索与加载工具"
+   ]
+  },
+  "sha": "2b4817aeb2df",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4a44e76abf2": {
+  "identity": {
+   "one_liner": "自托管 Apple Music 无损下载后端，解密、重封装并打标签为 .m4a",
+   "review": "AMDL 是一个用 Go 编写的自托管服务，用于解析 Apple Music 歌曲、专辑、播放列表等链接，经下载、解密（FairPlay）、ffmpeg 重封装和打标签后保存 .m4a 文件。它需要一个 Apple Music 订阅和一个持有登录态的 wrapper 服务；提供 REST+SSE API、SQLite 存储和内嵌 Web 控制台，可用 Docker Compose 或二进制方式部署。目录接口基于未公开的 amp-api，可能变动。",
+   "highlights": [
+    "单个 Go 进程包含 SQLite 数据库、/api/v1 上的 REST 与 SSE 接口及内嵌 Web 控制台，提供 Docker 镜像与 Compose 部署文件",
+    "解密在进程内以纯 Go 实现，解密样本直接管道输入 ffmpeg 重封装，不落盘整轨明文",
+    "命令行 amdl 输出 JSON 结果，支持 service/wrapper 安装子命令，并可作为 MCP 工具服务"
+   ],
+   "use_cases": [
+    "在 NAS 或服务器上通过 Docker Compose 自托管下载服务，配合 wrapper-manager v2 或 wrapper-lite 登录 Apple 账号",
+    "通过 REST/SSE API 或 JSON 输出的命令行、MCP 工具把下载能力集成到脚本与代理流程中",
+    "在桌面端以服务方式运行，与桌面应用共享同一后端和下载历史"
+   ]
+  },
+  "sha": "c4a44e76abf2",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da39caf7b874": {
+  "identity": {
+   "one_liner": "德国自托管开源电子发票软件，支持XRechnung/ZUGFeRD与GoBD规范",
+   "review": "OpenInvoice Germany 是一个面向德国市场的自托管发票系统，用于生成 XRechnung 与 ZUGFeRD 电子发票并按官方 Schematron 校验，内置 GoBD 审计哈希链、§14 UStG 必填字段检查及多种税务方案。通过 Next.js 与 PostgreSQL 运行（npm 启动），提供 REST API 与 MCP AI 助手接口，采用 AGPL-3.0 许可。README 提示 GoBD 合规还需用户自行编写流程文档，且不构成税务或法律建议。",
+   "highlights": [
+    "生成 XRechnung（UBL, EN 16931）与 ZUGFeRD/Factur-X 混合 PDF，并按官方 Schematron 规则验证",
+    "提供版本化 REST API（OpenAPI 文档、Bearer API key）与 MCP AI 助手集成，含 HMAC 签名 webhook",
+    "支持报价单、订阅/周期发票、部分与预付款发票、分期催款及 SEPA 相关流程（README 描述范围）"
+   ],
+   "use_cases": [
+    "需向德国 B2B/B2G 客户开具结构化电子发票（XRechnung/ZUGFeRD）的自由职业者与中小企业",
+    "需要自托管、数据本地存储并支持 REST API 集成现有系统的场景",
+    "需要周期性订阅计费、部分/预付款结算与催款流程的团队"
+   ]
+  },
+  "sha": "da39caf7b874",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67e49c5bd16c": {
+  "identity": {
+   "one_liner": "基于 aiogram 3 与 SQLite 的 Python Telegram 机器人启动模板",
+   "review": "这是一个 Python Telegram 机器人模板项目，基于 aiogram 3 框架与 SQLite 存储。README 介绍其包含多语言支持（EN/ES）、条款与隐私同意界面、模块化导航、后台调度器及管理工具（/stats、/broadcast）。注意：完整模块与本地化文件需在 Gumroad 购买获取。",
+   "highlights": [
+    "基于 aiogram 3 框架与 SQLite 数据库",
+    "提供多语言支持（EN/ES）与条款及隐私同意界面",
+    "包含后台调度器与管理员命令 /stats、/broadcast"
+   ],
+   "use_cases": [
+    "构建 MVP 阶段的 Telegram 机器人",
+    "开发商品目录类机器人",
+    "搭建线索收集类机器人"
+   ]
+  },
+  "sha": "67e49c5bd16c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

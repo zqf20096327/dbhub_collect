@@ -3592,5 +3592,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ad9e409d0641": {
+  "identity": {
+   "one_liner": "R 语言中符合 DBI 规范的 PostgreSQL 数据库接口，基于 C++ 与 cpp11 实现",
+   "review": "RPostgres 提供 R 语言访问 PostgreSQL 的 DBI 兼容接口，使用 C++ 和 cpp11 从零重写。它通过 dbSendQuery() 与 dbBind() 支持参数化查询，自动清理打开的连接与结果集；需依赖系统 libpq 构建，包内不捆绑客户端库源码。适合需要在 R 中连接、查询 PostgreSQL（含 AWS Redshift）的场合。",
+   "highlights": [
+    "通过 dbSendQuery() 与 dbBind() 完整支持参数化查询，值无需拼接进 SQL 字符串",
+    "自动清理打开的连接与结果集；以 bit64::integer64、blob 等映射 PostgreSQL 类型",
+    "通过 DBItest 套件验证 DBI 规范实现，并提供 Redshift() 连接 AWS Redshift 集群"
+   ],
+   "use_cases": [
+    "在 R 环境中连接本地或远程 PostgreSQL 数据库执行 SQL 查询",
+    "通过 dbBind() 执行参数化查询以避免手写 SQL 字符串拼接",
+    "连接 AWS Redshift 集群，或使用 LISTEN/NOTIFY 与大对象等 DBI 泛型之外的特性"
+   ]
+  },
+  "sha": "ad9e409d0641",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "368f0137cf02": {
+  "identity": {
+   "one_liner": "NYCMesh 社区网络的成员与节点跟踪数据库，基于 Django 构建",
+   "review": "MeshDB 是 NYCMesh 社区网络使用的数据库系统，用于跟踪建筑物、成员、安装记录、节点、设备和链路信息，供自动化程序（robots）和人工操作通过 API 访问。技术栈为 Python/Django/PostgreSQL，配合 Redis、Pelias 与 Celery 后台任务，使用 Docker Compose 编排外部服务，生产环境依赖 Nginx 和 Gunicorn。README 提供了完整的开发环境搭建、数据库导入、单元/集成测试流程，数据导入部分明确标注含真实成员数据、不得外传。",
+   "highlights": [
+    "通过 Django REST Framework 提供 API，支持三级权限（未认证、Installer、Admin）并使用 Token 认证",
+    "提供 compose.yaml 一键启动 PostgreSQL、Pelias、Redis 等外部服务，并支持 Dev Container 与 uv 管理依赖",
+    "使用 Celery 运行后台 worker 与 beat 任务，并提供 pytest 单元测试与集成测试流程"
+   ],
+   "use_cases": [
+    "NYCMesh 网络成员及屋顶设备安装信息的记录与查询",
+    "作为 Oxidized 的 HTTP 设备清单来源（/api/v1/devices/lookup/ 端点）",
+    "为对接该网络的自动化程序提供 API Token 访问接口"
+   ]
+  },
+  "sha": "368f0137cf02",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7901f765e89": {
+  "identity": {
+   "one_liner": "本地优先的牙科诊所管理桌面软件，用 SQLite 存储病历并支持 FDI 牙位图",
+   "review": "Dental Ark 是面向小型独立牙科诊所的桌面管理软件，提供患者登记、预约排班、就诊记录、FDI 牙位图标注、治疗笔记、账单与图片附件等功能，运行于 Windows、macOS 和 Linux，数据存于本地 SQLite，无订阅费用，支持手动 zip 备份与 PDF/CSV 导出。免费社区版限制为 50 名患者、200 次就诊、200 个预约和 100 张图片；不含 AI 诊断功能。",
+   "highlights": [
+    "本地 SQLite 存储患者数据，无需联网即可运行全部核心功能",
+    "原生 FDI 牙位图，支持按牙标注、图片附件与就诊间历史追踪",
+    "手动备份生成含数据库、图片、配置的完整 zip，并支持 PDF/CSV 导出"
+   ],
+   "use_cases": [
+    "小型独立牙科诊所的前台登记、预约与日队列管理",
+    "牙医逐牙记录就诊情况与治疗笔记",
+    "离线环境下的账单开具、余额追踪与手动备份"
+   ]
+  },
+  "sha": "e7901f765e89",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

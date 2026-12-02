@@ -3650,5 +3650,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0f58c7fab88": {
+  "identity": {
+   "one_liner": "为 AI 代理提供长期记忆的单二进制 MCP 服务，本地离线运行",
+   "review": "Uteke 是一个用 Rust 实现的 AI 代理长期记忆工具，以单个二进制文件分发，支持自托管（Apache-2.0）或 Uteke Cloud 托管。它通过 MCP 协议（stdio/HTTP）供 Claude Code、Cursor、Codex 等 MCP 客户端共享同一记忆库；检索路径不调用 LLM，采用本地嵌入与 SQLite 全文搜索融合排序。首次运行需下载约 200 MB 嵌入模型；Windows 安装脚本使用 ExecutionPolicy Bypass 方式执行。",
+   "highlights": [
+    "检索路径零 LLM 调用，README 报告 LongMemEval-S recall@5 98.2%（含弃答题，strict recall_all@5 87.6%），原始输出已提交仓库可复算",
+    "混合检索：本地向量与 SQLite 全文搜索融合排名，支持点时召回（--at）、关系图、衰减等机制",
+    "Rooms 功能为每条记忆记录作者归属，多个代理通过 MCP 共享同一存储；密钥在存储前掩码处理，无遥测"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex 等多个 MCP 客户端配置共享的长期记忆存储",
+    "需求数据不出本机的本地化代理记忆方案（自托管/Docker）",
+    "通过 `uteke bench` 在自有机器上测量延迟与吞吐，或复现 LongMemEval-S 基准结果"
+   ]
+  },
+  "sha": "b0f58c7fab88",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5554a4893af2": {
+  "identity": {
+   "one_liner": "基于 Laravel 的 GPS 轨迹自托管服务器，位置数据以平面文件存储",
+   "review": "Compass 是一个接收、存储并展示 GPS 位置数据的服务器，位置数据以平面文件保存，MySQL 仅用于账户、数据库列表和派生统计。面向使用 Overland 等记录应用的个人用户，登录采用 IndieAuth（以网站地址为身份）。提供地图浏览、年度统计、地理围栏、临时分享链接及 Micropub 发布；运行需 PHP 8.4+，并需手动运行迁移、geo:import 与统计回填等 artisan 命令。",
+   "highlights": [
+    "提供地图浏览（含电量/速度图表）、年度统计、六边形世界地图、地理围栏与临时位置分享链接",
+    "提供读写位置的 API，供 Overland 等应用使用；行程可通过 Micropub 发布到个人网站",
+    "地理围栏支持圆形（最小 50 米）与 GeoJSON 形状，内置城市/地区/国家/机场判定，机场数据约 9,000 个 IATA 机场"
+   ],
+   "use_cases": [
+    "自托管记录个人位置轨迹并按日/年浏览与统计",
+    "通过 Micropub 将行程发布到个人网站（IndieWeb 场景）",
+    "生成可嵌入他人网站的世界到访地图，或向他人限时分享当前位置"
+   ]
+  },
+  "sha": "5554a4893af2",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "892f17f1dacd": {
+  "identity": {
+   "one_liner": "Windows 单文件加密记事本，SQLite FTS5 全文检索与 SQLCipher 加密的富文本笔记应用",
+   "review": "KillerNotes 是一款运行于 Windows 10/11 x64 的免费笔记应用，将多条笔记集中在标签页中管理，数据存于 SQLite，可用 SQLCipher 对整个数据库做 AES-256 加密。支持富文本、Markdown、wikilinks 反向链接与笔记关系图、即时过滤搜索及备份恢复。单个 exe 基于 .NET Framework 4.8，无需额外安装依赖，可通过 WinGet、Chocolatey 或直接下载使用。",
+   "highlights": [
+    "基于 SQLite FTS5 的即时全文搜索，支持 tag:、group:、after: 等过滤器、保存的搜索与跨笔记查找替换",
+    "可选 SQLCipher 数据库加密，支持立即锁定、自动锁定与密码保护的 .knote/.kndb 文件分享",
+    "富文本与 Markdown 编辑（含图片、表格、清单、代码高亮），wikilinks、反向链接与笔记关系图；版本历史、回收站与可验证的计划备份"
+   ],
+   "use_cases": [
+    "需要将多个零散记事本标签页整合为单一可搜索、可选加密数据库的技术人员笔记管理",
+    "通过 wikilinks、反向链接与笔记图组织互联文档（可从 Obsidian 导入）",
+    "需要离线使用并携带单文件 exe 的便携式笔记与 Markdown 编辑场景"
+   ]
+  },
+  "sha": "892f17f1dacd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ddb8d1d043c": {
+  "identity": {
+   "one_liner": "自托管的 Go + SvelteKit 在线状态监控与状态页平台",
+   "review": "Netra Uptime 是一个面向自托管场景的开源在线状态监控与状态页平台，后端为 Go 并发 worker 池，前端为 SvelteKit。它通过 HTTP/TCP/ICMP 探测服务可用性，生成事件记录并触发多渠道告警，同时提供公/私状态页。支持 npx、Docker Compose 与 Windows 桌面版三种运行方式，许可为 AGPL-3.0。",
+   "highlights": [
+    "支持 HTTP/HTTPS（自定义方法、头部、请求体）、TCP 端口与非特权 ICMP Ping 多协议探测",
+    "内置自动重试、维护窗口抑制、事件自动生成与恢复，以及 SSL 证书和域名到期跟踪",
+    "提供公/私状态页、REST API、基于角色的多租户隔离（owner/admin/member）及 /healthz 健康端点"
+   ],
+   "use_cases": [
+    "自托管监控网站、API、TCP 服务与内网设备（NAS、路由器等 homelab 服务）的可用性",
+    "面向用户或客户发布带维护计划与组件分组的状态页",
+    "通过 REST API 与 Webhook/Slack/Discord/Email 通知集成到现有 DevOps 告警流程"
+   ]
+  },
+  "sha": "1ddb8d1d043c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b08409e7582": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的本地优先可审计记忆控制平面，带策略治理检索与执行证据记录",
+   "review": "AtMem 是一个为 AI Agent 提供受治理长期记忆的控制平面，适配 OpenClaw、Pydantic AI、LangChain/LangGraph 并提供 MCP 接口。它按策略返回上下文，将模型与工具事件记录到 Agent Black Box，并以自身权限管理记忆候选。本地记忆无需外部 API；默认以 shadow 模式启动， Governed Task State 默认关闭。",
+   "highlights": [
+    "通过 CLI/API/MCP 支持键到 Agent 的设置流程，并维护独立的管理 MCP profile，其权限不含账单变更与账号删除",
+    "提供本地向量索引，可在设置时选择本地 Ollama、本地 OpenAI 兼容模型、托管提供商或确定性回退；API 密钥仅存于环境变量",
+    "内置离线基准命令，运行 24 个覆盖提取、矛盾、召回、隐私、注入等场景的独立测试用例"
+   ],
+   "use_cases": [
+    "为 OpenClaw、Pydantic AI 或 LangChain/LangGraph Agent 接入受策略治理的长期记忆",
+    "需要记录模型与工具事件、保留执行证据的 Agent 运维场景",
+    "多个编码 Agent 之间共享项目记忆与跨 Agent 记忆交接（AtMem Code）"
+   ]
+  },
+  "sha": "3b08409e7582",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "307e40e9c1d5": {
+  "identity": {
+   "one_liner": "本地优先的考公学习桌面应用，支持 PDF OCR 导题库、模考与离线刷题",
+   "review": "题舟（Tizhou）是基于 Electron + React 19 + SQLite 的 Windows 考公学习桌面应用。数据存本机，题库由用户自行导入 PDF（扫描件经 RapidOCR 本地识别切题，入库前需人工审核确认）；提供行测训练、真题整卷限时模考、错题间隔复习、申论作答与学习报告。可选接入 AI 助教与规划 Agent，支持五协议 Tool Calling，行动类提案需人工确认。应用不分发题目内容，仅内置示例库。",
+   "highlights": [
+    "扫描版题本 PDF 本地 OCR 导入，逐页检测文字层，切题结果经人工确认门禁后入库",
+    "行测三种训练模式、真题原卷限时模考与逐题复盘、错因记录与分级间隔复习",
+    "可选 AI 助教兼容 OpenAI/Anthropic/Gemini/Ollama 等五协议 Tool Calling，含只读查库工具与需人工确认的落库提案；关闭时保持完全离线"
+   ],
+   "use_cases": [
+    "将自有的题本/解析 PDF 转为结构化题库进行离线刷题与模考",
+    "对错题进行错因记录与间隔复习，生成学习报告",
+    "在本地环境处理学习数据，不依赖云端存储或遥测"
+   ]
+  },
+  "sha": "307e40e9c1d5",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -35663,5 +35663,657 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "8c9a840ccb8c+2": {
+  "fn": "mergecrew/mergecrew",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    11,
+    4,
+    11,
+    [
+     "CI",
+     "GitHub stars",
+     "license: Apache 2.0",
+     "status: alpha",
+     "docs",
+     "Discussions",
+     "PRs welcome"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    18,
+    11,
+    18
+   ],
+   [
+    "replace",
+    18,
+    39,
+    18,
+    19,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    19,
+    21
+   ],
+   [
+    "replace",
+    41,
+    42,
+    21,
+    22,
+    [
+     "> **Try it in 5 minutes:** `docker compose -f docker-compose.full.yml up`, open `http://localhost:3000`. You land directly in the seeded `demo-saas` project — a guided coachmark tour walks you through the completed sample run, then drops you in the wizard when you click **Set up your own project →**. Full walkthrough: docs/00-quickstart.md."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    45,
+    22,
+    25
+   ],
+   [
+    "replace",
+    45,
+    75,
+    25,
+    29,
+    [
+     " <a href=\"docs/assets/screenshots/02-today.light.desktop.png\">",
+     " Today dashboard — post-login hub with welcome card, project list, and recent activity feed.",
+     " </a>",
+     " Today — post-login dashboard. Welcome card on first visit, projects list with status, recent activity from every run. "
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    29,
+    30
+   ],
+   [
+    "replace",
+    76,
+    77,
+    30,
+    46,
+    [
+     " <a href=\"docs/assets/screenshots/06-timeline.light.desktop.png\">",
+     " Live run timeline — planner, coder, reviewer agent cards with token counts and costs.",
+     " </a>",
+     " Live run timeline — per-agent steps streaming over SSE with input, output, tool calls, token usage and cost as the run unfolds. ",
+     "",
+     " <a href=\"docs/assets/screenshots/07-digest.light.desktop.png\">",
+     " Daily digest — one changeset with Promote, Rollback, and Defer buttons.",
+     " </a>",
+     " Digest — what the agents produced today, ready for one human decision: Promote, Defer, or Rollback. ",
+     "",
+     " <a href=\"docs/assets/screenshots/10-lifecycle.light.desktop.png\">",
+     " Lifecycle configuration — Coder, Planner, and Reviewer agents with bound skills.",
+     " </a>",
+     " Lifecycle — agents, workflows, skills, and human gates. Versioned <code>mergecrew.yaml</code>, editable from the UI or your repo. ",
+     "",
+     "More captures live in `docs/assets/screenshots/`. Regenerate with `pnpm screenshots`."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    84,
+    46,
+    53
+   ],
+   [
+    "delete",
+    84,
+    86,
+    53,
+    53
+   ],
+   [
+    "equal",
+    86,
+    95,
+    53,
+    62
+   ],
+   [
+    "replace",
+    95,
+    96,
+    62,
+    63,
+    [
+     "- **Multi-tenant by design.** One workspace per org, tenant-isolated Postgres (RLS), per-org budgets, per-org provider keys, per-org runner profile (BYO) so a hosted deployment never runs other tenants' containers on the operator's VM. Self-host privately or run as a service."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    63,
+    65
+   ],
+   [
+    "replace",
+    98,
+    99,
+    65,
+    66,
+    [
+     "- **Multi-agent specialization.** Optional planner → coder → reviewer split with a reviewer loop-back; cheaper reviewer catches obvious mistakes before a human gets paged. See `docs/03-infrastructure/18-multi-agent.md`."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    66,
+    69
+   ],
+   [
+    "replace",
+    102,
+    103,
+    69,
+    70,
+    [
+     "|Project|Triggered by|Lifecycle scope|Multi-tenant|Prod gate|License|"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    70,
+    71
+   ],
+   [
+    "replace",
+    104,
+    110,
+    71,
+    77,
+    [
+     "|**Mergecrew**|scheduled (cron)|spec → deploy → digest|yes|mandatory|Apache 2.0|",
+     "|OpenHands|task / chat|code only|yes (Cloud)|optional|MIT|",
+     "|Aeon|scheduled (cron)|code only|no|none (\"no babysitting\")|MIT|",
+     "|SWE-agent|issue|code only|no|n/a|MIT|",
+     "|MetaGPT / GPT Pilot|one-shot prompt|greenfield only|no|n/a|MIT|",
+     "|Devin / Cursor / Copilot agent|task / chat|code only|no|optional|proprietary|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    77,
+    78
+   ],
+   [
+    "replace",
+    111,
+    112,
+    78,
+    79,
+    [
+     "The combination of *scheduled lifecycle + multi-tenant + mandatory prod gate* is currently whitespace. Detailed positioning is in docs/00-product/02-scope.md."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    115,
+    79,
+    82
+   ],
+   [
+    "replace",
+    115,
+    116,
+    82,
+    83,
+    [
+     "Mergecrew is a pnpm-workspace monorepo. Four NestJS services (`api`, `orchestrator`, `runner`, `worker-cron`) plus a Next.js web app share a Postgres database with row-level security, a Redis instance for BullMQ queues, and an S3-compatible blob store for artifacts. Agents run as LangGraph state graphs over a pluggable LLM router. Deploy and VCS are behind adapter interfaces — GitHub Actions and Vercel ship by default. The full spec lives in `docs/`."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    120,
+    83,
+    87
+   ],
+   [
+    "delete",
+    120,
+    122,
+    87,
+    87
+   ],
+   [
+    "equal",
+    122,
+    128,
+    87,
+    93
+   ],
+   [
+    "replace",
+    128,
+    129,
+    93,
+    94,
+    [
+     "- **Agent runtime.** LangGraph.js graph + LangChain.js provider integrations (Anthropic, OpenAI, AWS Bedrock, Ollama)."
+    ]
+   ],
+   [
+    "equal",
+    129,
+    137,
+    94,
+    102
+   ],
+   [
+    "replace",
+    137,
+    156,
+    102,
+    103,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    103,
+    104
+   ],
+   [
+    "delete",
+    157,
+    159,
+    104,
+    104
+   ],
+   [
+    "equal",
+    159,
+    162,
+    104,
+    107
+   ],
+   [
+    "replace",
+    162,
+    163,
+    107,
+    108,
+    [
+     "> **First time?** Follow `docs/00-quickstart.md` for a 15-minute step-by-step walkthrough that takes you from `git clone` to your first agent-generated PR using only Docker. The two paths below are the abbreviated versions."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    165,
+    108,
+    110
+   ],
+   [
+    "replace",
+    165,
+    166,
+    110,
+    111,
+    [
+     "**mergecrew-sample-app**"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    171,
+    111,
+    116
+   ],
+   [
+    "replace",
+    171,
+    172,
+    116,
+    117,
+    [
+     "**deploy-target cookbook**"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    189,
+    117,
+    134
+   ],
+   [
+    "replace",
+    189,
+    190,
+    134,
+    135,
+    [
+     "This path uses dev-mode defaults (zero JWT secret, no OAuth, no TLS) and is for local trials only. Production self-host uses `docker-compose.prod.yml` — see docs/03-infrastructure. For an automated single-VM deploy via GitHub Container Registry, see docs/03-infrastructure/19-vm-deploy.md."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    197,
+    135,
+    142
+   ],
+   [
+    "replace",
+    197,
+    198,
+    142,
+    143,
+    [
+     "|Tool|Purpose|Install|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    143,
+    144
+   ],
+   [
+    "replace",
+    199,
+    204,
+    144,
+    149,
+    [
+     "|Node 22+ (LTS)|runtime|`nvm install --lts && nvm alias default lts/*`|",
+     "|pnpm 9+|package manager|`npm install -g pnpm@9.12.0`|",
+     "|Docker|Postgres + Redis|Docker Desktop|",
+     "|Homebrew|macOS package manager (used for Ollama)|https://brew.sh|",
+     "|Ollama (optional but recommended)|local LLM, no API keys|`brew install ollama`|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    289,
+    149,
+    234
+   ],
+   [
+    "replace",
+    289,
+    303,
+    234,
+    235,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    315,
+    235,
+    247
+   ],
+   [
+    "delete",
+    315,
+    317,
+    247,
+    247
+   ],
+   [
+    "equal",
+    317,
+    319,
+    247,
+    249
+   ],
+   [
+    "replace",
+    319,
+    320,
+    249,
+    250,
+    [
+     "|Service|URL|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    321,
+    250,
+    251
+   ],
+   [
+    "replace",
+    321,
+    327,
+    251,
+    257,
+    [
+     "|Web|<http://localhost:3000>|Next.js|",
+     "|API|<http://localhost:4000>|NestJS HTTP + SSE|",
+     "|OpenAPI|<http://localhost:4000/v1/openapi.json>||",
+     "|Postgres|localhost:5432|user `mergecrew` / pw `mergecrew` / db `mergecrew`|",
+     "|Redis|localhost:6379||",
+     "|Ollama|localhost:11434|only if installed|"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    353,
+    257,
+    283
+   ],
+   [
+    "replace",
+    353,
+    355,
+    283,
+    285,
+    [
+     " - GitHub: reuses the GitHub App you set up for repo integration. In the App's settings → **Identifying and authorizing users**, set the callback URL to `http://localhost:3000/api/auth/callback/github` (or your prod equivalent). NextAuth reads `GITHUB_APP_CLIENT_ID` / `GITHUB_APP_CLIENT_SECRET` from `.env`.",
+     " - Google (optional): <https://console.cloud.google.com/apis/credentials> — callback `http://localhost:3000/api/auth/callback/google`. Fill `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET`."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    365,
+    285,
+    295
+   ],
+   [
+    "replace",
+    365,
+    371,
+    295,
+    296,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    377,
+    296,
+    302
+   ],
+   [
+    "replace",
+    377,
+    378,
+    302,
+    303,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    378,
+    379,
+    303,
+    304
+   ],
+   [
+    "replace",
+    379,
+    388,
+    304,
+    313,
+    [
+     "|`pnpm install`|install all workspaces|",
+     "|`pnpm compose:up` / `pnpm compose:down`|Postgres + Redis (Docker)|",
+     "|`pnpm db:migrate`|apply migrations|",
+     "|`pnpm db:seed`|seed demo org + project|",
+     "|`pnpm db:reset`|drop + recreate + migrate + seed|",
+     "|`pnpm dev`|run all services in watch mode|",
+     "|`pnpm build`|build all packages and apps|",
+     "|`pnpm typecheck`|typecheck across the workspace|",
+     "|`pnpm test`|run tests|"
+    ]
+   ],
+   [
+    "equal",
+    388,
+    393,
+    313,
+    318
+   ],
+   [
+    "replace",
+    393,
+    394,
+    318,
+    319,
+    [
+     " `psql \"$DATABASE_URL\" -c \"select id, email from users;\"`"
+    ]
+   ],
+   [
+    "equal",
+    394,
+    398,
+    319,
+    323
+   ],
+   [
+    "delete",
+    398,
+    400,
+    323,
+    323
+   ],
+   [
+    "equal",
+    400,
+    406,
+    323,
+    329
+   ],
+   [
+    "replace",
+    406,
+    407,
+    329,
+    330,
+    [
+     "- **No paid runtime dependencies.** Observability hooks are open (Langfuse drops in via LangChain callbacks) but not required."
+    ]
+   ],
+   [
+    "equal",
+    407,
+    409,
+    330,
+    332
+   ],
+   [
+    "replace",
+    409,
+    414,
+    332,
+    333,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    415,
+    333,
+    334
+   ],
+   [
+    "replace",
+    415,
+    420,
+    334,
+    335,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    420,
+    421,
+    335,
+    336
+   ],
+   [
+    "replace",
+    421,
+    423,
+    336,
+    337,
+    [
+     "Apache 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

@@ -4327,5 +4327,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "332f55967e6d": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 的进程内 OLAP SQL 引擎，无需安装独立服务",
+   "review": "chDB 将 ClickHouse 引擎以库形式嵌入 Python 进程，用户通过 pip 安装后即可执行 SQL，无需部署独立 ClickHouse 服务。它提供 chdb.query()、连接 API、有状态 Session、Python DB-API 2.0 等多种接口，并附有兼容 pandas 语法的 DataStore（惰性求值）。当前支持 macOS 与 Linux 上的 Python 3.9+，另提供 WebAssembly 浏览器版本。",
+   "highlights": [
+    "支持 Parquet、CSV、JSON、Arrow、ORC 等 60+ 数据格式的输入与输出，可通过 SQL 直接查询本地文件",
+    "提供 pandas 兼容的 DataStore API、Python DB-API 2.0、有状态会话、流式查询、标量 UDF 以及 AI 辅助 SQL 生成",
+    "数据在 C++ 与 Python 之间通过 memoryview 传递；chdb.query_arrow 等入口可直接返回 PyArrow 类型"
+   ],
+   "use_cases": [
+    "在 Python 数据处理流程（pandas/pyarrow 工作流）中直接用 SQL 查询 Parquet、CSV、JSON 等文件",
+    "需要嵌入 OLAP SQL 能力但不希望部署独立数据库服务的应用",
+    "对 pandas 代码做惰性求值改造，由 DataStore 生成 SQL 并按步骤缓存中间结果"
+   ]
+  },
+  "sha": "332f55967e6d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b73036823a0e": {
+  "identity": {
+   "one_liner": "在 Emacs 内查询并浏览多种数据库的交互式客户端",
+   "review": "Clutch 是运行在 Emacs 中的数据库交互客户端，可在普通可编辑缓冲区执行查询、以交互式网格展示结果，并支持暂存 SQL 行编辑后再提交。它面向使用 Emacs 的数据库开发者与运维人员。原生以 Emacs Lisp 直连 MySQL、PostgreSQL、XTDB、SQLite、MongoDB 和 Redis；Oracle、SQL Server、DuckDB、ClickHouse 等其他数据库则通过一个 Java 17+ 的 JDBC sidecar 接入。非关系型与 JDBC 后端的功能范围有限，具体以支持级别文档为准。",
+   "highlights": [
+    "在缓冲区内异步执行 SQL，结果以可分页、排序、过滤的交互式网格展示，并支持查看 JSON/XML/BLOB 值",
+    "支持暂存插入、单元格编辑与删除，生成 SQL 可预览后在事务或 savepoint 内提交",
+    "提供表/列补全、DDL 跳转、外键跟踪、ER 视图、执行计划树以及 TSV/CSV/Org 等格式的复制与导出"
+   ],
+   "use_cases": [
+    "在 Emacs 工作流中直接查询 MySQL、PostgreSQL、SQLite 等关系型数据库",
+    "通过结果网格浏览数据并暂存、预览、提交行级 SQL 编辑",
+    "通过 JDBC sidecar 连接 Oracle、SQL Server、ClickHouse 等数据库执行查询与元数据浏览"
+   ]
+  },
+  "sha": "b73036823a0e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a019dee02c1e": {
+  "identity": {
+   "one_liner": "自托管 NAS 应用：按计划增量备份 YouTube 频道，复用 archive.txt 与已有媒体。",
+   "review": "Channel Vault NAS 以 Docker 双容器（FastAPI 后端 + React 前端）运行，用于把 YouTube 频道备份到 NAS。它扫描已有视频、缩略图、字幕和 info.json 边车文件，复用 archive.txt，只下载缺失视频；媒体文件为持久数据源，SQLite 索引可从磁盘重建，并提供 Preservation Watch 检测源列表中消失的视频。面向已有 NAS 文件夹或 archive.txt 的自托管用户，支持 FastAPI、MCP 插件，通过 docker compose 两条命令启动。",
+   "highlights": [
+    "扫描并复用磁盘上已有的视频、缩略图、字幕、info.json 与 archive.txt，仅下载缺失视频",
+    "按频道设置检查间隔与每批数量，运行自动备份计划并显示已存/剩余/下次运行状态",
+    "SQLite 索引可从 NAS 文件夹重建；可选插件提供本地字幕全文检索与只读 stdio MCP 服务器"
+   ],
+   "use_cases": [
+    "已持有 YouTube 频道备份文件或 archive.txt，希望接入统一管理与增量补全的 NAS 用户",
+    "需要在 homelab/QNAP/Synology 等设备上按计划定时备份频道的自托管场景",
+    "需要对已存档字幕做本地全文检索，或在 Claude Desktop 等客户端中引用时间戳字幕的 MCP 用户"
+   ]
+  },
+  "sha": "a019dee02c1e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

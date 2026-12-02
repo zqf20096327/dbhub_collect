@@ -3463,5 +3463,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "16c7c35039ff": {
+  "identity": {
+   "one_liner": "只读 JDBC 驱动，用 SQL 查询 Kafka 主题并以本地 SQLite 做缓存",
+   "review": "KafCacheQL 是一个只读 JDBC 驱动，将 Kafka 主题映射为表，在 DBeaver、DataGrip、自带 CLI 或任意 JVM 应用中执行 SELECT、JOIN 和聚合。记录被拉取到本地 SQLite 缓存文件，重复查询只补取缺失区间，也支持不连 Kafka 的离线查询；驱动不写记录、不提交消费位点，README 声明用于实验而非生产环境。",
+   "highlights": [
+    "提供单 JAR 驱动，可加载进 DBeaver、DataGrip 或任意 JVM 应用，并通过 CLI 运行",
+    "将 Kafka 记录缓存到本地 SQLite 文件，重复查询只拉取缺失记录，支持离线查询",
+    "支持 Avro、JSON Schema、Protobuf 字段列及 JSON 键值，append 与 compacted 主题分别按历史和当前状态呈现"
+   ],
+   "use_cases": [
+    "在 DBeaver/DataGrip 中对 Kafka 主题做临时 SQL 探索与 JOIN 聚合",
+    "调试消息内容，包含解码失败记录的错误、分区与偏移量信息",
+    "在无 Kafka 连接的环境下基于已有缓存离线执行查询"
+   ]
+  },
+  "sha": "16c7c35039ff",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3036,5 +3036,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "99d2bbf4ce6a": {
+  "identity": {
+   "one_liner": "自托管的 AI 工程团队控制台，基于 Bun + SQLite，PA 与专家 Worker 协作",
+   "review": "CrewDesk 是一个自托管的 AI 多智能体控制台，通过代码强制的 PA（无执行工具）+ 专家 Worker（隔离子会话与 git 副本）分工，接 oma、Claude Code、pi、omp 四种 ACP harness，提供 Ask Q&A 卡片、fail-closed 审批、双智能体交付门、Git Wiki 及 Web/飞书同步。适用于需要在本地运行多编码智能体并管理注意力与审批的工程团队。当前发布为 rc 版本。",
+   "highlights": [
+    "支持 4 种 ACP 编码 harness（oma、Claude Code、pi、omp），按 worker 单独分配",
+    "PA 无 bash/write/eval 等执行工具，worker 仅推送 agent/<runId> 分支并受 deny_write_paths/deny_commands 约束",
+    "提供 Rewind/Replay 回放、*.eval.json 功能评测、eval_auto_tune 与评测回归门"
+   ],
+   "use_cases": [
+    "在 Web 或飞书/Lark 中通过聊天派发、跟踪与审批多智能体编码任务",
+    "将每次失败固化为可回放的评测用例并跟踪通过率趋势",
+    "用 Git Wiki 沉淀决策与经验，并同步 Web 与飞书端"
+   ]
+  },
+  "sha": "99d2bbf4ce6a",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "590e07e7f46b": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的 DSH 社区插件，用多个长期会话组成有负责人的 agent 团队。",
+   "review": "这是运行在 DeepSeek Harness 内的社区插件，不是独立应用。它把多条线（label 稳定身份 + 可替换 sessionId + 租约）组织成负责人加成员的团队，消息至少一次投递并落盘 SQLite，支持交接、换代、只读看板；不负责 DAG、跨机多活，Session 写者互斥，仅兼容 DSH 0.2.1-rc.5 至 0.3.0。",
+   "highlights": [
+    "提供 27 个工具，支持线创建、消息投递、交接（line_handoff）与会话替换（line_rebind），幂等权威依赖 DSH 的 requestId",
+    "数据存储于本地 SQLite（默认 lines.db），网络文件系统会被拒绝；同一 Session 时刻仅允许一个 writer",
+    "只读融合 DSH 官方智能体团队插件的任务与成员数据，看板不编造进度，缺失时显示「未采集/不可得」"
+   ],
+   "use_cases": [
+    "长期项目需要固定分工的角色（调研/开发/测试/发布）跨会话保留任务与记忆",
+    "会话满了需要换 Session 但保留角色，通过交接单继承任务状态与关键记忆",
+    "小说、视频、研究、运营等非开发团队，按负责人加长期成员的方式编排流程"
+   ]
+  },
+  "sha": "590e07e7f46b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

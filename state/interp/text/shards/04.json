@@ -3603,5 +3603,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a51277de2e32": {
+  "identity": {
+   "one_liner": "命令行工具，用 Tantivy 和 SQLite 索引并检索 X 数据导出存档。",
+   "review": "xf 是一个 Rust 编写的命令行工具，用于检索个人 X（Twitter）数据导出存档。它解析存档中 window.YTD.* 格式的 JavaScript 文件，将推文、点赞、私信和 Grok 对话建立索引，支持 BM25 关键词、向量相似度及混合检索模式，输出 JSON/CSV 等格式。数据全部存于本地，搜索时无网络访问；启用 --semantic 时需下载 MiniLM 模型并重建索引。",
+   "highlights": [
+    "提供混合检索：BM25 关键词与向量相似度经 RRF 融合，支持短语、通配符和布尔运算符",
+    "支持检索推文、点赞、私信、Grok 对话等数据类型，可用 --types、--since、--until 过滤",
+    "提供 JSON、CSV 等输出格式，以及 stats、doctor、shell（交互 REPL）等子命令"
+   ],
+   "use_cases": [
+    "在本地命令行中检索自己 X 存档中的推文、私信或点赞内容",
+    "需要将搜索结果以 JSON/CSV 输出供脚本或其他工具处理时",
+    "查看某条私信匹配项所在完整会话上下文（--context）"
+   ]
+  },
+  "sha": "a51277de2e32",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d220cf26f864": {
+  "identity": {
+   "one_liner": "开源 AI 代理记忆巩固工具：读取会话记录，离线提炼模式并写入 AGENTS.md",
+   "review": "OpenDream 是面向 AI 代理的会话记忆巩固流水线，通过适配器读取 Claude Code、Aider 等工具的会话历史，经 Reflect（单会话反思）与 Dream（多周期合并）两阶段 LLM 处理，将提炼结果写入 AGENTS.md 供下一会话读取。数据存于本地 SQLite，支持自选 LLM 后端。当前为 v0，README 自述其 15 任务评测聚合提升 +4.0pp，未达 5pp 目标。",
+   "highlights": [
+    "三阶段流水线：trace → reflect → consolidate → memory，含 claude_code、aider、generic_jsonl 三个适配器",
+    "将巩固记忆导出到 AGENTS.md 幂等标记之间，只重写标记内内容；Claude Code 可通过符号链接使用",
+    "双后端 LLM 客户端（OpenAI 兼容 + Anthropic 原生），会话数据存本地 SQLite，提供 --dry-run 提示词调试与自定义适配器接口"
+   ],
+   "use_cases": [
+    "跨工具复用会话记忆：在一个工具（如 Claude Code）中记录会话，供读取 AGENTS.md 的其他代理工具使用",
+    "需要离线批量处理会话历史、提取可复用模式与决策点的代理开发流程",
+    "本地化部署场景：不依赖 SaaS，可用 Ollama、vLLM 等本地 OpenAI 兼容模型运行"
+   ]
+  },
+  "sha": "d220cf26f864",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

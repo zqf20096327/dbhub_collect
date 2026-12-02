@@ -3664,5 +3664,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c722ed308dea": {
+  "identity": {
+   "one_liner": "把十个编码渠道逆向封装为 OpenAI/Anthropic 兼容 API 的凭证池网关",
+   "review": "该项目将 CodeBuddy、TRAE SOLO、Kilo 等十个上游渠道的会话凭证汇入公共池，对外提供 /v1/chat/completions、/v1/messages 等多种协议端点，附带按健康度调度、额度探测与管理台。基于 Python 3.12+/FastAPI，SQLite 存储账号，支持 Docker 部署。属逆向接口，未做安全审计，公网部署需自配鉴权与白名单。",
+   "highlights": [
+    "提供 OpenAI、Responses、Anthropic Messages、Gemini generateContent 等多种协议端点，支持流式与非流式",
+    "实现公共凭证池管理、健康度调度、多轮会话粘性与到期额度优先策略",
+    "包含三角色权限（admin/operator/viewer）、审计日志、用量统计与月度账单导出"
+   ],
+   "use_cases": [
+    "个人学习研究多渠道编码模型的 API 封装与调度机制",
+    "团队内搭建共享凭证池并按人统计 token 用量与成本",
+    "为 Claude Code、Codex CLI 等 OpenAI 兼容客户端提供统一接入点"
+   ]
+  },
+  "sha": "c722ed308dea",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ac04d125200": {
+  "identity": {
+   "one_liner": "跨平台本地开发环境应用，将项目文件夹运行在各自可信的 https://*.localhost 域名下",
+   "review": "DevCatz 是面向 macOS、Windows 和 Linux 的开源本地开发环境应用：放入项目文件夹后自动检测栈与框架并运行，每个站点使用浏览器信任的 https://*.localhost 证书。它为 Web 开发者提供运行时、数据库、对象存储、邮件捕获、隧道和 Docker 集成，无需账号和付费层，采用 GPL 许可证。Windows 与 Linux 包当前未经代码签名。",
+   "highlights": [
+    "支持 PHP、Node.js/Bun、Python、Ruby、Go、Rust 项目，自动检测框架及版本，支持 monorepo 与 Git worktrees",
+    "内置 MySQL、PostgreSQL、Redis、MongoDB 等服务，兼容 OrbStack、Docker Desktop、Colima、Podman 等多种容器引擎",
+    "可选 AI 功能，自带 provider（Claude、OpenAI、Gemini、Ollama 等），默认关闭"
+   ],
+   "use_cases": [
+    "Web 开发者在本机运行多项目并配置对应运行时、数据库和服务的场景",
+    "需要为本地站点生成可信 HTTPS 证书并通过隧道分享给他人时",
+    "从项目栈自动生成 Docker 文件、编辑 .env、查看日志等单应用工作流"
+   ]
+  },
+  "sha": "0ac04d125200",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6cae6236993f": {
+  "identity": {
+   "one_liner": "基于 MCP 的 Logitech 外设插件，按当前应用上下文动态调整按键动作。",
+   "review": "这是 HackaTUM 2025 期间开发的 C#/.NET 8 插件，面向 Logitech MX、Loupedeck、Razer Stream Controller 等硬件，运行于 Windows 10/11。它通过 MCP Registry 在应用切换时查找对应动作，用 Gemini 解析工作流、VoyageAI 生成向量嵌入，并以余弦相似度聚类学习用户行为，数据存储于本地 SQLite3。学习功能需用户启用，UI 事件原始数据 24 小时自动删除；API 调用仅涉及 Gemini 与 VoyageAI。",
+   "highlights": [
+    "应用切换时经 MCP Registry 查找并展示对应动作，无需手动配置",
+    "基于 VoyageAI 嵌入与余弦相似度聚类，识别使用模式并调整动作环内容",
+    "数据存储于本地 SQLite3，原始 UI 事件 24 小时自动删除"
+   ],
+   "use_cases": [
+    "在 VS Code、Slack、Chrome 等应用间切换时，通过硬件按键调用对应的 MCP 动作",
+    "希望根据使用频率自动增加常用动作（如运行测试）的用户",
+    "使用 Logitech MX Master 3/4 或 Loupedeck 等设备的 Windows 用户"
+   ]
+  },
+  "sha": "6cae6236993f",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d113771f86b": {
+  "identity": {
+   "one_liner": "自托管的稍后阅读收件箱，通过 Telegram 机器人提交链接并由 AI 摘要",
+   "review": "SiftLater 是一个自托管（AGPL-3.0）的稍后阅读应用：用户向 Telegram 机器人发送链接或截图，系统读取内容并按原文语言生成摘要、按主题归档到私人网站。技术上基于 Next.js 与 Postgres（含 pgvector），部署在 Vercel 上，AI 提供商可配置（网关、OpenAI、Anthropic、OpenRouter、Ollama）。安装依赖 Telegram bot、数据库和 AI key，README 提供让编码代理按 SETUP-WITH-AN-AGENT.md 自动部署的流程。限制：单用户设计，分享链接为公开访问。",
+   "highlights": [
+    "支持发送链接或截图，按内容原语言生成摘要并按主题归档",
+    "支持 Keep/Later/Done/Drop 聊天内按钮操作、每日 09:00 推送 1-3 条精选及三周未读项的最后提醒（转 Archive，不删除）",
+    "支持 Postgres 全文与语义搜索、JSON/CSV 导出、Markdown 笔记关联，内嵌播放 YouTube/TikTok/Spotify 等来源内容"
+   ],
+   "use_cases": [
+    "个人稍后阅读/观看队列：从 Telegram 随手提交链接，在私人网页或聊天中整理归档",
+    "每日信息筛选：早晨推送精选与未读最后提醒，减少堆积",
+    "自托管 AI 摘要工具：使用自己选择的 AI 提供商与数据库部署运行"
+   ]
+  },
+  "sha": "6d113771f86b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "582ef1f51d33": {
+  "identity": {
+   "one_liner": "基于韩国公共实际交易数据与 AI，区分价格口径并推荐公寓的项目作品集平台",
+   "review": "aptpick 是一个 4 人团队项目，使用韩国国土交通部公共实际交易数据，将实际成交价、报价与 AI 估算价三类价格分开呈现，并按生活方式（Life Pick）给出附依据的公寓推荐。技术栈含 FastAPI、React、scikit-learn、TiDB。README 提供演示视频与作品集页面；页面数值基于虚拟样本数据，讲解为合成语音。",
+   "highlights": [
+    "提供实际成交价、报价、AI 估算价三种价格口径的区分展示",
+    "基于国土交通部公共实际交易数据，按生活方式维度生成附依据的公寓推荐",
+    "提供 10 分钟演示视频、实时演示、API 文档及团队作品集页面"
+   ],
+   "use_cases": [
+    "查看韩国公寓实际交易数据与 AI 估算价的对比展示",
+    "按生活方式偏好筛选并获取附推荐依据的公寓列表",
+    "作为数据/AI 团队项目成果的演示与作品集浏览"
+   ]
+  },
+  "sha": "582ef1f51d33",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

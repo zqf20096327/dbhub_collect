@@ -3446,5 +3446,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5768eeaa9172": {
+  "identity": {
+   "one_liner": "StarRocks 官方 MCP Server，为 AI 助手提供数据库访问桥接",
+   "review": "该项目实现 Model Context Protocol 服务端，作为 AI 助手与 StarRocks 数据库之间的桥接，提供 SQL 执行、数据库探索、概要获取和 Plotly 图表生成能力。面向使用 MCP 宿主（如 AI 助手客户端）的用户，需 Python 3.11+ 和可访问的 StarRocks FE 服务（默认 localhost:9030，MySQL 协议）。可通过 uv、Docker 或直接安装运行，支持 stdio/sse/http/streamable-http 四种传输模式，sse 模式已弃用。",
+   "highlights": [
+    "提供 read_query（SELECT）和 write_query（DDL/DML）两类 SQL 执行工具，以及 table_overview、db_overview 概要工具（含列定义、行数、样本数据），概要结果在内存中缓存且可绕过",
+    "支持 starrocks:// 资源列出库和表结构，proc:// 资源路径访问 StarRocks 内部指标和状态，query_and_plotly_chart 工具从查询结果生成 Plotly 图表",
+    "连接配置支持单个环境变量、STARROCKS_URL 连接 URL（优先级更高）、密码文件、macOS Keychain 和 systemd 加密凭据等多种方式"
+   ],
+   "use_cases": [
+    "让支持 MCP 协议的 AI 助手对 StarRocks 集群执行查询、探索库表结构",
+    "通过查询结果直接生成 Plotly 图表进行数据可视化",
+    "通过 systemd 加密凭据或 Keychain 等方式管理密码并在服务器环境部署"
+   ]
+  },
+  "sha": "5768eeaa9172",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a5825e3a2dd7": {
+  "identity": {
+   "one_liner": "TiDB 生态的下一代监控服务器，内嵌 VictoriaMetrics 引擎。",
+   "review": "ng-monitoring 是一个监控服务器项目，通过 make 构建为单个二进制运行，支持 TOML 配置文件与 SIGHUP 热重载。其 Top SQL 功能在内嵌的 VictoriaMetrics 引擎中对 SQL digest 按累计用量排序，并读取对应的 SQL/plan 曲线与 Other 聚合。README 主要面向需要部署该服务并查询 Top SQL 的使用者。",
+   "highlights": [
+    "内嵌 VictoriaMetrics 引擎，Top SQL 按 SQL digest 累计用量排序并支持 top=0 时返回全部聚合",
+    "支持 TOML 配置文件加载与 SIGHUP 信号触发的配置热重载",
+    "查询内建并发槽位限制（1-6 个 VM 槽位）与请求级扇出限制，读取失败可串行重试一次"
+   ],
+   "use_cases": [
+    "为 TiDB 集群部署独立监控服务并按 SQL/plan 维度查询性能曲线",
+    "需要通过排名筛选消耗最高的 SQL 及其执行计划聚合数据",
+    "以单二进制加配置文件方式运行监控组件并在线调整配置"
+   ]
+  },
+  "sha": "a5825e3a2dd7",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

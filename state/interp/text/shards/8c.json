@@ -3272,5 +3272,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ed60a7b28fc4": {
+  "identity": {
+   "one_liner": "本地插件，将编码代理的工具输出存入本地 SQLite 索引，按需检索以减少上下文占用",
+   "review": "Context Mode 是面向 11 个编码代理（Claude Code、Codex、Gemini CLI、Copilot CLI 等）的本地插件，通过 hooks 将工具输出转入本地沙盒执行，完整结果存入 ~/.context-mode 下的 SQLite 索引（每项目一个 context.db），代理通过 9 个 MCP 工具（如 ctx_execute、ctx_index、ctx_search）按需取回所需片段，并支持 Code Mode 让代理写脚本处理数据。需 Node 24.15.0+，Windows 需 Git for Windows。README 附基准数据及独立托管的 Gateway 服务说明。",
+   "highlights": [
+    "在本地沙盒运行工具调用，完整输出存入本地 SQLite（FTS5）索引，代理按需检索片段",
+    "提供 9 个 MCP 工具（ctx_execute、ctx_index、ctx_search 等），支持代理写脚本处理数据、仅脚本输出进入上下文",
+    "支持 11 个编码代理的 hooks/MCP/Skills 安装，安装后可离线运行，README 声明零遥测"
+   ],
+   "use_cases": [
+    "代理抓取网页或运行命令产生大体积输出时，仅将相关片段传入上下文",
+    "代理需处理大量 JSON/数据记录并只返回少量答案的场景",
+    "长会话压缩（compaction）后需要恢复此前工具输出的检索场景"
+   ]
+  },
+  "sha": "ed60a7b28fc4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca123731893e": {
+  "identity": {
+   "one_liner": "基于 React+Vite 与 Node.js/Express 的全栈开发者作品集应用，内容存于 MySQL/TiDB 数据库。",
+   "review": "该仓库是一个前后端分离的全栈应用：React/Vite 前端部署在 Vercel，Express API 部署在 Render，内容数据来自 MySQL/TiDB 兼容数据库。面向展示个人项目、技能、证书与博客的开发者使用场景。采用 HttpOnly Cookie 会话认证（可选 TOTP），含管理后台 CRUD、Gemini AI 说明功能、/system 实时遥测面板、12 个纯本地浏览器工具，并配 Docker Compose 本地栈与 GitHub Actions CI/CD。README 注明规模为单管理员身份、四张内容表、一个 API 实例，无浏览器 E2E 测试。",
+   "highlights": [
+    "前后端独立部署：React/Vite 前端部署于 Vercel，Express API 部署于 Render，数据库使用 MySQL 8 兼容的 TiDB Cloud（TLS 连接）",
+    "认证与内容管理：HttpOnly/Secure/SameSite=Lax Cookie 会话加 CSRF，支持可选 TOTP；管理后台对项目、技能、证书做 CRUD 并集成 Cloudinary 上传",
+    "附带 7 个 CI 作业的 GitHub Actions 流水线、Docker Compose 本地完整栈（React+Nginx、Express、MySQL）、158 个本地测试、/system 实时遥测接口及 12 个无网络请求的浏览器工具"
+   ],
+   "use_cases": [
+    "开发者搭建由数据库驱动、前后端分离的个人作品集网站",
+    "需要管理后台进行内容增删改查并配合图片上传（Cloudinary）的场景",
+    "通过 /system 页面向访问者展示后端 CPU、内存、运行时长等实时遥测信息"
+   ]
+  },
+  "sha": "ca123731893e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

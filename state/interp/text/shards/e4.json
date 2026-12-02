@@ -3551,5 +3551,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "68093c43a769": {
+  "identity": {
+   "one_liner": "基于原生 TCP 协议的 ClickHouse 纯 Go 驱动，支持泛型列式读写",
+   "review": "chconn 是一个通过 ClickHouse 原生 TCP 协议通信的纯 Go 数据库驱动，v3 要求 Go 1.27 及以上。它面向需要在 Go 程序中直接读写 ClickHouse 的开发者，提供列式批量插入/读取与行式 Query/Scan 两种数据访问方式，使用泛型泛列实现按需编译以减小构建体积；v3.1.0 对 Nullable/Array/LowCardinality 等 API 有破坏性变更。",
+   "highlights": [
+    "支持列式批量插入/读取、行式查询、结构体映射及流式插入多种数据访问模式",
+    "覆盖 ClickHouse 全部数据类型，包括 Array、Nullable、LowCardinality、Map、Tuple、Nested、JSON、Variant、Dynamic 等",
+    "提供连接池、LZ4/ZSTD 压缩、TLS/SSL、参数化查询、SQL Builder、代码生成器 chgen、JSON 导出及进度/Profile 回调"
+   ],
+   "use_cases": [
+    "Go 应用中向 ClickHouse 进行列式批量数据写入",
+    "逐块流式读取大结果集或导出为 JSON",
+    "从 ClickHouse 表结构生成 Go 模型与列样板代码（chgen）"
+   ]
+  },
+  "sha": "68093c43a769",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30c229daa8fd": {
+  "identity": {
+   "one_liner": "装进 Git 仓库的多智能体团队基座，以数据库持久化身份与记忆，通过外部编码 harness 运行",
+   "review": "Subfloor 是一个可安装到既有 Git 仓库的 shell 基座：为十个预置 agent shell（Planner/Developer/Reviewer/Admin/Cartographer）提供数据库支撑的身份、记忆与规格交接，执行则交给用户自己的 harness。支持 Claude Code、Codex、OpenCode、Mistral Vibe、Kimi Code 五种适配器，含 Sprint 协调、受控 worktree 合并授权与本地浏览器 GUI。限制：依赖 Python 3.14 与 Docker 沙箱（或 systemd host 运行时），Windows 需 Linux VM，Claude Code 最低版本 2.1.304。",
+   "highlights": [
+    "安装时种子化十个 shell（2 Planner、4 Developer、2 Reviewer、1 Admin、1 Cartographer，另含 DevOps 等六种风味），身份与决策跨会话持久化",
+    "提供五个 harness 适配器（Claude Code、Codex、OpenCode、Mistral Vibe、Kimi Code），共享同一 shell 上下文，各适配器支持的界面不同",
+    "Developer 在独立 worktree 分支工作；Sprint 外合并需操作者显式指令，Sprint 内需实时授权；引擎可原地更新、回滚与受控移除"
+   ],
+   "use_cases": [
+    "在单一代码仓库内维护长期运行的 AI 开发团队，跨会话保留记忆与决策记录",
+    "通过 Planner 备好的 Sprint 工作道协调多 agent 并行开发、评审与授权合并",
+    "通过 Playwright 扩展连接专用 Chromium 配置，让裸机上的 Claude/Codex/OpenCode 使用 drive_browser 执行浏览器任务"
+   ]
+  },
+  "sha": "30c229daa8fd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

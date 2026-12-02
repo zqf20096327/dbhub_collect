@@ -3200,5 +3200,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "23f33606c957": {
+  "identity": {
+   "one_liner": "面向 Exasol 的湖内查询引擎，以 Rust UDF 运行 DataFusion 查询 Iceberg/Delta/Parquet",
+   "review": "lakehouse-engine-rs 是部署在 Exasol 上的 Virtual Schema 查询引擎，通过 Rust UDF 内嵌 Apache DataFusion 直接查询 Iceberg、Delta 与 Parquet 表，支持 Iceberg REST、Unity Catalog、AWS Glue 及直连存储等目录形式。其机制为按查询解析文件列表并分片到集群节点并行扫描，不下推之外的操作留在 Exasol 执行，不做任何物化或数据拷出。MIT 许可，社区支持。",
+   "highlights": [
+    "执行模型为每个 Rust UDF 调用创建一个无状态 DataFusion 会话，完成后丢弃",
+    "支持投影、过滤、LIMIT、Top-N、聚合及广播型内连接/左外连接下推",
+    "支持 Iceberg REST（含 Lakekeeper）、Unity Catalog、AWS Glue 和直接存储访问，含 Databricks 托管表"
+   ],
+   "use_cases": [
+    "在 Exasol SQL 中直接查询 Iceberg、Delta 或 Parquet 表，无需数据拷出",
+    "连接 Iceberg REST 目录、Unity Catalog 或 AWS Glue 的湖仓元数据访问",
+    "利用 Exasol 集群并行与 DataFusion 向量化执行进行分片扫描查询"
+   ]
+  },
+  "sha": "23f33606c957",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61e8557a1978": {
+  "identity": {
+   "one_liner": "为 HanziWriter 提供多文字系统笔画数据的数据库",
+   "review": "该项目为 HanziWriter 库提供数据，将 hanzi-writer-data、含假名的日语数据 AnimCJK 及自研笔画切分模型生成的数据合并为单一数据库，覆盖繁简中文、日文汉字与假名、韩语汉字、拉丁、西里尔、希腊等文字。数据经 ci.sh 脚本自动生成，通过 CDN 以 JSON 形式按字加载，可用 character-map.json 查询字符清单，并以约 1MB 分块形式整库下载。",
+   "highlights": [
+    "支持繁体中文、简体中文、日文汉字、韩语汉字、片假名、平假名、拉丁、西里尔、希腊等文字的字符数据",
+    "同一字符可提供区域变体数据，如 高-ko.json（韩版）、高-jp.json（日版）",
+    "提供 character-map.json 字符清单及带 sha256 校验的约 1MB 分块整库下载方案，数据由 ci.sh 脚本自动生成"
+   ],
+   "use_cases": [
+    "在网站中通过自定义数据加载器为 HanziWriter 加载中文、日文假名等多文字系统的笔画练习数据",
+    "需要预下载完整字符数据库的应用，可通过分块清单只更新有变化的块",
+    "同一汉字需按中文、日文或韩文笔画版本分别展示的场景"
+   ]
+  },
+  "sha": "61e8557a1978",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce383a84abff": {
+  "identity": {
+   "one_liner": "在 GaussDB（M 兼容模式）上部署 Flowable 工作流引擎的部署工具包",
+   "review": "该工具包用于在 GaussDB M 兼容模式下部署 Flowable 6.8.1 与 8.0，包含实施手册、预建表 SQL、Liquibase 方言扩展（GaussMLiquibaseDatabase）、UI 适配器与验证工具。按 lctn 参数与版本分为五个部署场景，统一使用 databaseType=mysql 与华为官方 JDBC 驱动。README 注明 lctn=1 + 自动建表组合不可用。",
+   "highlights": [
+    "提供 Flowable 6.8.1/8.0 的预建表 SQL（45 张表），按 ORDER.txt 顺序执行",
+    "包含 GaussMLiquibaseDatabase 与 Spring Boot 配置类 FlowableGaussMConfig，databaseType 设为 mysql",
+    "附带验证工具与已验证组合清单，含官方 flowable-ui.war 的 adapter.jar 与预建 16 张元数据表"
+   ],
+   "use_cases": [
+    "DBA 统一建表或已有库时，以预建 45 表加 database-schema-update=off 方式接入 Flowable",
+    "应用自动建表场景下，通过 Liquibase 扩展在 lctn=0 库上初始化表结构",
+    "官方 Flowable UI 6.8.1 连接 GaussDB M 库，经 adapter.jar 与启动脚本部署"
+   ]
+  },
+  "sha": "ce383a84abff",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

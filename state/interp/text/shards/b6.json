@@ -3496,5 +3496,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f868787cfd07": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 Spring AI 的开源 AI 面试辅助平台，集成 RAG 知识库。",
+   "review": "InterviewGuide 是一个集成简历分析、文字/语音模拟面试、面试安排、知识库 RAG 问答与题库面试的平台，面向求职者、HR 和培训机构。后端基于 Java 25 虚拟线程与 Spring Boot 4.1，使用 Redis Stream 处理简历分析与向量化等异步任务，PostgreSQL + pgvector 存储向量数据。语音面试依赖百炼 ASR/TTS 服务；项目功能开源，配套教程为付费内容。",
+   "highlights": [
+    "支持简历多格式解析、异步分析、失败自动重试与分析报告 PDF 导出",
+    "内置 10+ 面试方向的 Skill 驱动出题，文字与语音面试共用统一评估引擎",
+    "集成 pgvector 实现 RAG 检索增强问答，支持多 LLM Provider 配置与默认模型切换"
+   ],
+   "use_cases": [
+    "求职者进行文字或语音模拟面试练习并获取评估报告",
+    "搭建知识库 RAG 问答系统用于面试知识问答与题库生成",
+    "作为学习 Spring AI、Redis Stream 异步任务与 pgvector 向量检索的实践项目或毕设选题"
+   ]
+  },
+  "sha": "f868787cfd07",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a0a9710cbe1": {
+  "identity": {
+   "one_liner": "自托管离线优先的 PWA 卡路里与营养素追踪器，本地存储可同步",
+   "review": "openCalory 是用 Next.js 构建的可自托管 PWA，用于记录卡路里与宏量/微量营养素。数据默认写入浏览器 IndexedDB 实现离线使用，可选通过 SQLite/Turso 跨设备同步，AI 功能（拍餐识别、标签 OCR）需自备 OpenAI 兼容 API 密钥。内置 130,362 条食物目录以 SQLite-WASM 在端上检索。支持 Node.js、Docker Compose 或 Vercel + Turso 三种部署方式。",
+   "highlights": [
+    "内置 130,362 条去重食物的 SQLite FTS5 目录（20.17 MiB 压缩包），经 SQLite-WASM 在 OPFS Web Worker 中离线全文检索并支持条码查询",
+    "支持本地/远程混合存储：本地自动使用 SQLite 文件，Vercel 部署可切换 Turso Cloud，删除以 90 天墓碑记录避免多设备合并冲突",
+    "AI 功能兼容任意 OpenAI 接口的视觉 API，支持配置备用密钥与模型，凭据仅保存在服务端路由中"
+   ],
+   "use_cases": [
+    "希望数据留在本地设备、可离线记录饮食与体重的个人营养追踪",
+    "自托管部署（Node.js/Docker/Vercel）并以口令保护后跨设备同步记录",
+    "需要条码扫描、营养成分表 OCR 或自备 AI 密钥进行餐食拍照估算的用户"
+   ]
+  },
+  "sha": "1a0a9710cbe1",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6de10bbf6d41": {
+  "identity": {
+   "one_liner": "纯 Go 的 SQLite database/sql 驱动，将 SQLite 的 C 代码编译为 Go 汇编，无需 cgo。",
+   "review": "这是一个面向 Go 语言的 SQLite 驱动，兼容 database/sql 接口，通过 LLVM 将 SQLite 的 C 代码编译为 Go 汇编实现，因此构建时无需 CGO 或 C 编译器，可交叉编译为单个静态二进制。内置按序排队写入机制以减少 database is locked 报错，并支持将每次提交约一秒后复制到 S3/R2/MinIO。当前为 v0.1，API 在 v1 前可能变更。适合需要纯 Go 构建、单二进制部署 SQLite 应用的开发者。",
+   "highlights": [
+    "支持 CGO_ENABLED=0 构建，兼容 Go database/sql 接口",
+    "同一进程的写入按顺序排队等待，写入操作合并提交",
+    "内置实时复制功能，每次提交约一秒后写入 S3、Cloudflare R2 或 MinIO，格式与 Litestream 兼容"
+   ],
+   "use_cases": [
+    "希望以单个静态 Go 二进制部署、构建容器中不含 C 编译器的 SQLite 应用",
+    "单机 VPS 上运行、需要将数据定期复制到 S3 兼容对象存储的程序",
+    "同一进程内有多个 goroutine 并发写入 SQLite 的场景"
+   ]
+  },
+  "sha": "6de10bbf6d41",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62a00b4eff20": {
+  "identity": {
+   "one_liner": "本地运行的照片与素材管理器，基于 SQLite 目录与本地模型检索",
+   "review": "FormDAM 是本地优先的照片与素材管理应用，用于编目、检索、编辑和分享本机上的图片、视频、音频及文档等文件。它以 FastAPI 引擎加 SQLite 目录组织素材，支持 RAW/HEIC 等多种格式、设备端 CLIP 语义搜索、非破坏性编辑（写入 XMP sidecar 并保留 30 天回收站）、离线地图与加密私密相册，仅接受本机回环连接且无账号。面向需要在本地管理个人或团队媒体库的用户。源码以 Python 3.10+ 与 Node 20.19/22.12+ 运行，桌面端为 Tauri 外壳，许可证为 Apache-2.0（v1.27.5 之前为 MIT）。",
+   "highlights": [
+    "支持 JPEG、HEIC/HEIF、23 种相机 RAW、PSD、SVG、EXR、PDF、DOCX、GLB/OBJ 等多种格式的读取，导出支持 JPEG、HEIC、PNG、TIFF、WebP，并使用 XMP sidecar",
+    "提供文本、日期、地点检索与设备端 CLIP 视觉搜索，以及人物识别、物种/地标识别和 LaMa 清理工具",
+    "引擎仅响应回环连接，私密项目加密存放于库的 vault 目录，编辑通过 XMP sidecar 与 30 天 Recently Deleted 保持可回退"
+   ],
+   "use_cases": [
+    "在本机集中管理照片、视频、RAW 文件与文档素材，配合星级、颜色标签、层级关键词和智能相册整理",
+    "使用离线地图按城市/国家浏览带 GPS 的照片集合，或通过 CLIP 以视觉语义检索图库",
+    "从源码运行 Web 界面浏览或参与开发，桌面构建由 FormCompiler 发布"
+   ]
+  },
+  "sha": "62a00b4eff20",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

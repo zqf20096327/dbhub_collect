@@ -41723,5 +41723,889 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "7f9096925279+2": {
+  "fn": "rocket-admin/rocketadmin",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "**Backend test coverage:** latest report",
+     "(rewritten on every `main` build by the backend workflow)"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "720"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    31,
+    6,
+    31
+   ],
+   [
+    "replace",
+    31,
+    38,
+    31,
+    32,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    48,
+    32,
+    42
+   ],
+   [
+    "replace",
+    48,
+    53,
+    42,
+    47,
+    [
+     " - `username`: Your database username.",
+     " - `password`: Your database password.",
+     " - `host`: The hostname or IP address of your database server.",
+     " - `database`: The specific database name to connect to.",
+     " - `?ssl_mode=require` (optional): Connect to the database using TLS"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    47,
+    48
+   ],
+   [
+    "replace",
+    54,
+    55,
+    48,
+    49,
+    [
+     " `PGLITE_FOLDER_PATH` keeps the internal database in an embedded PGlite (Postgres in WebAssembly) data directory. Each PGlite release can use a new Postgres major version. At start, RocketAdmin reads `PG_VERSION` in the data directory. When the data comes from an older supported major version, RocketAdmin dumps it with the old engine and restores it into the current engine before it opens the database. The old files stay in `<PGLITE_FOLDER_PATH>/.pglite-backup-pg<version>-<time>/`. You can delete that directory after you make sure that the instance works. If the upgrade fails, the process stops and the data directory does not change."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    68,
+    49,
+    62
+   ],
+   [
+    "replace",
+    68,
+    69,
+    62,
+    63,
+    [
+     "9. **TRUSTED_AUTH_HEADER** (optional, self-hosted only): The name of a request header that carries the email of a user that a trusted reverse proxy signed in, for example `Tailscale-User-Login` for Tailscale Serve. When it is set, the web app exchanges that header for a normal session when it starts without one, so users skip the login form. By default, only existing RocketAdmin users can sign in this way. Invite each user with the email that the proxy sends. The user must accept the invitation link one time. Users with two-factor authentication and suspended users must use the login form."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    63,
+    64
+   ],
+   [
+    "replace",
+    70,
+    72,
+    64,
+    66,
+    [
+     " - **TRUSTED_AUTH_AUTO_CREATE_USERS** (optional, `true` or `false`, default `false`): When `true`, a header sign-in with an unknown email creates the user. The new user joins the company of the instance with the `USER` role and no groups. The user sees no connections until an administrator adds the user to a group. When the instance has no users yet, the first user becomes the administrator. Auto-creation is refused when the instance has more than one company.",
+     " - **TRUSTED_AUTH_PROXY_SECRET** (optional): When set, header sign-in also requires the `X-RocketAdmin-Proxy-Secret` request header with this value. Use it with a proxy that can add a request header, for example nginx (`proxy_set_header X-RocketAdmin-Proxy-Secret <value>;`), Caddy or Traefik. If your proxy cannot add a header, as with a plain `tailscale serve` setup, rely on the port binding below."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    66,
+    67
+   ],
+   [
+    "replace",
+    73,
+    74,
+    67,
+    68,
+    [
+     " **Security:** The API server on port 3000 listens only on `127.0.0.1`. All requests must go through nginx on port 8080, so publish only port 8080. RocketAdmin trusts the email header. Enable it only when every request goes through the proxy, and the proxy removes the header from client requests before it adds its own value. Do not publish the container port on an interface that other clients can reach. Example with Tailscale Serve on the Docker host: run the container with `-p 127.0.0.1:8080:8080 -e TRUSTED_AUTH_HEADER=Tailscale-User-Login`, then `tailscale serve --bg 8080`. With auto-creation on, everyone who can reach the proxy gets an account, so limit access at the proxy (for example, with Tailscale ACLs)."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    98,
+    68,
+    92
+   ],
+   [
+    "replace",
+    98,
+    99,
+    92,
+    93,
+    [
+     " Replace `my-rocketadmin` with your desired release name."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    102,
+    93,
+    96
+   ],
+   [
+    "replace",
+    102,
+    103,
+    96,
+    97,
+    [
+     " You can customize the installation by creating a `values.yaml` file and specifying your configurations. Then install with:"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    108,
+    97,
+    102
+   ],
+   [
+    "replace",
+    108,
+    111,
+    102,
+    103,
+    [
+     "For more details, refer to the Rocketadmin Charts repository."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    119,
+    103,
+    111
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "f574e5763b27+2": {
+  "fn": "stekhub/wardroom",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    3,
+    [
+     "Wardroom",
+     "",
+     " Newsgroups deserve a modern home. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    37,
+    3,
+    33
+   ],
+   [
+    "replace",
+    37,
+    40,
+    33,
+    34,
+    [
+     " The discover view: the groups of the server, sorted by activity"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    34,
+    35
+   ],
+   [
+    "replace",
+    41,
+    44,
+    35,
+    36,
+    [
+     " A discussion opened as a conversation"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    55,
+    36,
+    47
+   ],
+   [
+    "replace",
+    55,
+    64,
+    47,
+    48,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    78,
+    48,
+    62
+   ],
+   [
+    "replace",
+    78,
+    79,
+    62,
+    63,
+    [
+     "|Setting|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    63,
+    64
+   ],
+   [
+    "replace",
+    80,
+    84,
+    64,
+    68,
+    [
+     "|`PUID`, `PGID`|User and group ID that Wardroom runs as. Files in `config` belong to this user.|",
+     "|`TZ`|Time zone of the container, for example `Europe/Vienna`.|",
+     "|`ports`|Wardroom listens on port 8119. To use another port on the host, change the left number, for example `\"9000:8119\"`.|",
+     "|`./config:/config`|The data directory. It holds the database, the encryption key and automatic backups.|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    87,
+    68,
+    71
+   ],
+   [
+    "replace",
+    87,
+    88,
+    71,
+    72,
+    [
+     "The user guide covers everything beyond the quick install:"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    72,
+    73
+   ],
+   [
+    "replace",
+    89,
+    93,
+    73,
+    77,
+    [
+     "- Backups and updates",
+     "- Troubleshooting: forgotten password, lost key file, more detail in the log",
+     "- Advanced: keeping the encryption key outside the data directory",
+     "- Building from source"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    96,
+    77,
+    80
+   ],
+   [
+    "replace",
+    96,
+    98,
+    80,
+    82,
+    [
+     "- Contribution guidelines: how to report problems and send changes.",
+     "- AI guidelines: Wardroom is built with the help of an AI coding assistant. This document explains how, and which rules keep humans in control."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "dcf112ad3814+2": {
+  "fn": "PhongGuy/dbento",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# Dbento"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Dbento with the demo shop open: the explorer on the left, a saved query in the editor and its result in the grid"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    15,
+    5,
+    15
+   ],
+   [
+    "replace",
+    15,
+    28,
+    15,
+    28,
+    [
+     "|Database|`engine` in `dbento.toml`|Query language|Saved query files|",
+     "|---|---|---|---|",
+     "|PostgreSQL|`postgres`|SQL|`.sql`|",
+     "|SQLite|`sqlite`|SQL|`.sql`|",
+     "|libSQL: Turso Cloud and self-hosted sqld|`libsql` (or `turso`)|SQL, as SQLite|`.sql`|",
+     "|MySQL and MariaDB|`mysql` (or `mariadb`)|SQL|`.sql`|",
+     "|SQL Server|`mssql` (or `sqlserver`)|T-SQL|`.sql`|",
+     "|DuckDB|`duckdb`|SQL|`.sql`|",
+     "|MongoDB|`mongodb` (or `mongo`)|a subset of mongosh: `find`, `aggregate`, `insertOne`, `updateMany` and more|`.js`|",
+     "|SurrealDB|`surrealdb` (or `surreal`)|SurrealQL, over WebSocket|`.surql`|",
+     "|Redis and Valkey|`redis` (or `valkey`)|Redis commands, one per line|`.redis`|",
+     "|Amazon DynamoDB|`dynamodb` (or `dynamo`)|PartiQL|`.partiql`|",
+     "|Amazon S3 and S3-compatible stores|`s3`|S3 browse commands, one per line or `;`: `ls`, `ls [-r] s3://bucket[/prefix]`, `stat s3://bucket/key` and `cat s3://bucket/key`|`.s3`|"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "Other engines are tracked in the issue tracker."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    41,
+    30,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "Completion in a WHERE clause offering the columns of orders, the customers table and SQL keywords"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    47,
+    42,
+    47
+   ],
+   [
+    "replace",
+    47,
+    48,
+    47,
+    48,
+    [
+     "The orders table expanded in the explorer, with its index's CREATE INDEX statement in the definition dock"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    63,
+    48,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "Two staged price changes on products and the prompt: affects 2 rows, roll back or commit"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    78,
+    64,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "The app asking whether to approve an AI's UPDATE on the shop connection"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    103,
+    79,
+    103
+   ],
+   [
+    "replace",
+    103,
+    104,
+    103,
+    104,
+    [
+     "- Try it from a checkout without a database server: `make demo` (see Try the demo)."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    109,
+    104,
+    109
+   ],
+   [
+    "replace",
+    109,
+    110,
+    109,
+    110,
+    [
+     "All of the logic lives in one core library with no UI: the workspace format, the keychain, the database drivers behind one async interface, streamed results, and the safety checks. The `dbento` command line, the MCP server it hosts (`dbento mcp`) and the `dbento-app` desktop app are thin shells over it, so all three behave the same. The crates are described in CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    113,
+    110,
+    113
+   ],
+   [
+    "replace",
+    113,
+    114,
+    113,
+    114,
+    [
+     "A workspace is any folder with a `dbento.toml` in it. Connections live in that file, and saved queries in `queries/<connection>/`, as `.sql` files or the extension of the connection's language, so a query file knows which connection it runs on. Folders group connections and give them a color. Every key, rule and error code is described in the workspace format."
+    ]
+   ],
+   [
+    "equal",
+    114,
+    119,
+    114,
+    119
+   ],
+   [
+    "replace",
+    119,
+    135,
+    119,
+    120,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    143,
+    120,
+    128
+   ],
+   [
+    "replace",
+    143,
+    173,
+    128,
+    129,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    178,
+    129,
+    134
+   ],
+   [
+    "replace",
+    178,
+    179,
+    134,
+    135,
+    [
+     "- **DynamoDB** takes its region from `region`, else the profile's region, else `AWS_REGION` or `AWS_DEFAULT_REGION`, and on the default chain last from the profile named by `AWS_PROFILE`, else `default`. It takes an `endpoint` for a local server; plain `http` is allowed only on this machine. Its credentials come from one of three places (see AWS credentials below): with `access_key_id` the secret access key is the connection's secret; with `profile` they come from that profile in `~/.aws/config`; with neither, from the AWS default chain. `profile` and `access_key_id` are exclusive. `consistent_read = true` makes reads strongly consistent."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    181,
+    135,
+    137
+   ],
+   [
+    "replace",
+    181,
+    182,
+    137,
+    138,
+    [
+     "- **SQL Server** can take a `read_only_user`, a user that can only read, for its read-only work (see Safety the database enforces)."
+    ]
+   ],
+   [
+    "equal",
+    182,
+    202,
+    138,
+    158
+   ],
+   [
+    "replace",
+    202,
+    203,
+    158,
+    159,
+    [
+     "`auth` can pin the sign-in to `\"agent\"`, `\"key\"` or `\"password\"`; without it Dbento tries the SSH agent, then key files, then a stored password, then keyboard-interactive. When OpenSSH's `ssh` is on the PATH, Dbento asks it to resolve the host (`ssh -G`), so `Match` blocks and `%` tokens in `~/.ssh/config` work. A host whose resolved settings use `ProxyCommand`, `HostKeyAlias`, `CanonicalizeHostname` or a known-hosts setting of its own is still refused. Without `ssh` on the PATH, Dbento reads `~/.ssh/config` itself and refuses `Match` and `ProxyCommand`. Either way, the values can be written in `dbento.toml` instead. All the keys are in the workspace format."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    239,
+    159,
+    195
+   ],
+   [
+    "replace",
+    239,
+    246,
+    195,
+    202,
+    [
+     "|System|Desktop app|Command line|",
+     "|---|---|---|",
+     "|Linux x86_64|.deb · AppImage|tar.gz|",
+     "|Linux arm64|.deb · AppImage|tar.gz|",
+     "|macOS Apple silicon|Dbento_aarch64.dmg|tar.gz|",
+     "|macOS Intel|Dbento_x86_64.dmg|tar.gz|",
+     "|Windows x64|Installer (.exe)|zip|"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    202,
+    203
+   ],
+   [
+    "replace",
+    247,
+    248,
+    203,
+    204,
+    [
+     "The links point to the latest release; to build it yourself, see Build from source. The macOS and Windows packages have not yet been tested on those systems."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    204,
+    205
+   ],
+   [
+    "replace",
+    249,
+    250,
+    205,
+    206,
+    [
+     "Releases are listed on the releases page, with checksums. See Install notes for the first launch on macOS and Windows."
+    ]
+   ],
+   [
+    "equal",
+    250,
+    255,
+    206,
+    211
+   ],
+   [
+    "replace",
+    255,
+    262,
+    211,
+    218,
+    [
+     "|Platform|Desktop app|Command line|",
+     "|---|---|---|",
+     "|Linux x86_64|`dbento-app_<v>_amd64.deb`, `dbento-app_<v>_x86_64.AppImage`|`dbento-<v>-x86_64-unknown-linux-gnu.tar.gz`|",
+     "|Linux arm64|`dbento-app_<v>_arm64.deb`, `dbento-app_<v>_aarch64.AppImage`|`dbento-<v>-aarch64-unknown-linux-gnu.tar.gz`|",
+     "|macOS Apple silicon|`Dbento_<v>_aarch64.dmg`|`dbento-<v>-aarch64-apple-darwin.tar.gz`|",
+     "|macOS Intel|`Dbento_<v>_x86_64.dmg`|`dbento-<v>-x86_64-apple-darwin.tar.gz`|",
+     "|Windows x64|`dbento-app_<v>_x64-setup.exe`|`dbento-<v>-x86_64-pc-windows-msvc.zip`|"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    285,
+    218,
+    241
+   ],
+   [
+    "replace",
+    285,
+    286,
+    241,
+    242,
+    [
+     "You need Rust 1.99 or newer, a C and C++ compiler and libclang, and on Linux the system libraries listed in CONTRIBUTING.md. From a checkout, `make` builds and installs `dbento` and `dbento-app`, and on Linux adds a desktop entry and the icon under `~/.local/share` (`make uninstall` removes them again). On Windows, or without `make`:"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    242,
+    243
+   ],
+   [
+    "replace",
+    287,
+    289,
+    243,
+    245,
+    [
+     " cargo install --locked --path crates/dbento-cli",
+     " cargo install --locked --path crates/dbento-app"
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    245,
+    246
+   ],
+   [
+    "replace",
+    290,
+    291,
+    246,
+    247,
+    [
+     "The install options, the Cargo features and the demo workspace are in CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    296,
+    247,
+    252
+   ],
+   [
+    "replace",
+    296,
+    297,
+    252,
+    253,
+    [
+     "From a checkout, `make demo` opens the app on a small SQLite shop with saved queries to try, with no database server or keychain needed. CONTRIBUTING.md says what it holds."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    307,
+    253,
+    263
+   ],
+   [
+    "replace",
+    307,
+    308,
+    263,
+    264,
+    [
+     "This writes `dbento.toml` and an empty `queries/` folder. Add a connection to `dbento.toml`, such as `app-dev` from the example above, then store its password in the keychain. `dbento secret set` prompts for it, or reads the first line of stdin, and never takes it from the command line:"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    354,
+    264,
+    310
+   ],
+   [
+    "replace",
+    354,
+    359,
+    310,
+    311,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    359,
+    364,
+    311,
+    316
+   ],
+   [
+    "replace",
+    364,
+    367,
+    316,
+    317,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    367,
+    368,
+    317,
+    318
+   ],
+   [
+    "delete",
+    368,
+    369,
+    318,
+    318
+   ],
+   [
+    "equal",
+    369,
+    370,
+    318,
+    319
+   ],
+   [
+    "delete",
+    370,
+    375,
+    319,
+    319
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

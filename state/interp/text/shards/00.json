@@ -3105,5 +3105,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0f5323460cc5": {
+  "identity": {
+   "one_liner": "自托管的 DMARC 报告监控应用，读取 rua= 邮箱并解析、绘图",
+   "review": "该应用面向代理机构等需要管理多个客户域名的使用者，通过轮询接收 DMARC rua= 报告的邮箱，自动采集、解析并以图表展示数据，不按域名计费。技术栈为 ASP.NET Core（API/worker）、React + Vite 与 PostgreSQL。邮箱凭据以 DMARC_ENCRYPTION_KEY 加密存储，更换该密钥会使已存密码不可解密；首账户注册后注册通道关闭。",
+   "highlights": [
+    "提供预构建 Docker 镜像（linux/amd64 + arm64），同一镜像以 APP_MODE 支持 api、worker、all、migrate 四种运行模式",
+    "后台循环轮询报告邮箱并自动摄取 DMARC 聚合报告，提供 /api/v1 下的域名、客户、分析汇总、告警及邮箱同步等 API 端点",
+    "支持 Render、Railway、Coolify、Dokploy 一键部署，可外接已有 Postgres 或分离运行 worker，启动时自动执行数据库迁移"
+   ],
+   "use_cases": [
+    "为代理机构集中监控多个客户域名的 DMARC 聚合报告",
+    "在自有基础设施内自托管邮件认证报告数据",
+    "通过 Helm/Compose 或 IAM 认证的 AWS RDS 部署于 Kubernetes 等编排环境"
+   ]
+  },
+  "sha": "0f5323460cc5",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ecee8113d53": {
+  "identity": {
+   "one_liner": "面向新加坡 SkillsFuture 培训生态的自托管学习与培训管理系统",
+   "review": "AI-LMS-TMS 是一个基于 Next.js、TypeScript 和 PostgreSQL 的学习与培训管理系统，面向新加坡的培训提供方、讲师和学员。系统覆盖课程创建、报名、考勤、评估与证书流程，对接 SkillsFuture Singapore API 与 TPGateway，支持 QR 签到、七种角色仪表盘、多租户 Docker 部署及 QuickBooks 财务集成。AI 功能依赖外部 OpenClaw/Hermes 代理经 WhatsApp/Telegram 提供。",
+   "highlights": [
+    "提供 7 种角色（学员、讲师、管理员、开发者、财务、薪资、培训提供方）的专属仪表盘，并支持通过 Coolify 以 Dockerfile 或 Docker Compose 进行多租户部署",
+    "对接 SkillsFuture Singapore API，支持课程运行、报名、评估、补助与申请流程，包含 NRIC/FIN 校验与 UEN 验证",
+    "包含电子考勤（QR 签到）、SSG 实时签到同步、SWDA 名册导出、QuickBooks 财务集成以及 200 余个 REST API 端点"
+   ],
+   "use_cases": [
+    "新加坡培训提供方管理 SkillsFuture 课程运行、报名与补助申请流程",
+    "讲师进行班级考勤管理、评估发布与成绩评定",
+    "学员完成课程浏览报名、作业提交与证书下载"
+   ]
+  },
+  "sha": "2ecee8113d53",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

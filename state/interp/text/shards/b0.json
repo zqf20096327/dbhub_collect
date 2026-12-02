@@ -3202,5 +3202,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "16bee3a6cb65": {
+  "identity": {
+   "one_liner": "单容器自托管邮件客户端，聚合多 IMAP 邮箱，数据存于单个 SQLite 文件",
+   "review": "nexmail 是一个自托管 Web 邮件客户端，将多个 IMAP 邮箱聚合在一个界面中，以单个容器加单个 SQLite 文件运行，无独立数据库。支持收发、全文搜索、会话视图、规则、联系人 CardDAV 同步、任务、定时发送、外出自动回复和 .ics 邀请卡片。多用户并支持 OpenID Connect 登录。README 提示版本尚处早期，建议先在非重要邮箱上试用。适合已有家庭服务器或自托管经验的用户。",
+   "highlights": [
+    "聚合多个 IMAP 邮箱并提供合并收件箱视图，标签以 IMAP 关键字存储在服务器上",
+    "支持全文搜索、IMAP SEARCH、规则、CardDAV 联系人同步、Todoist/nextasks 任务集成、定时发送与撤销发送",
+    "多用户与 OpenID Connect 登录，单容器部署，数据存于单个 SQLite 文件"
+   ],
+   "use_cases": [
+    "在自有服务器或家庭实验室（homelab）环境中托管个人邮件客户端",
+    "需要在一个界面同时查看多个 IMAP 邮箱（如 iCloud 与其他 IMAP 账户）的用户",
+    "需要多用户访问与 OIDC 统一登录的自托管场景"
+   ]
+  },
+  "sha": "16bee3a6cb65",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "78cea600570d": {
+  "identity": {
+   "one_liner": "Node.js/Laravel 自托管日志与遥测仪表盘，以路径挂载集成应用，支持 SQLite/MySQL 存储",
+   "review": "TracerNest 是面向 Node.js（Express/Fastify）与 Laravel 应用的自托管可观测性工具，以中间件形式嵌入现有 HTTP 服务，无需额外监控端口。它拦截 stdout/stderr 与 HTTP 请求/响应，记录负载与耗时，并提供 SSE 实时日志流、健康诊断仪表盘。运行时零依赖，数据以 AES-256-GCM 加密存入 SQLite 或 MySQL，含 RBAC 角色与告警（SMTP/Teams）。",
+   "highlights": [
+    "拦截 stdout/stderr 与 Express、Fastify、原生 HTTP 的请求/响应，捕获负载与耗时，支持敏感参数脱敏与路由排除",
+    "通过 SSE 实时流式输出日志到仪表盘，内置可配置容量的内存环形缓冲区（默认 5000 条），支持按级别、文本与正则过滤",
+    "运行时零依赖，数据以 AES-256-GCM 加密写入本地 SQLite（node:sqlite）或 MySQL，提供三级 RBAC、双因素登录限流与 CLI 密码恢复工具"
+   ],
+   "use_cases": [
+    "需要在容器化或受限网络环境中，不暴露额外端口即可接入日志与请求遥测的自托管后端",
+    "生产排障时复现请求上下文：查看请求参数、响应负载、状态码、耗时与同窗口应用日志",
+    "需要本地加密存储日志数据并通过邮件或 Teams Webhook 接收事件告警的团队自托管部署"
+   ]
+  },
+  "sha": "78cea600570d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe90924c65ee": {
+  "identity": {
+   "one_liner": "基于 SQLancer 的黑盒测试框架，检测数据库优化器引发的性能退化。",
+   "review": "PUFFER 是构建在 SQLancer 之上的自动化黑盒测试框架，用于触发和检测关系型与分布式数据库中由查询优化器导致的性能问题。它通过数据感知的测试用例生成与两阶段代价-运行时 oracle，覆盖 MySQL、MariaDB、TiDB、CockroachDB、OceanBase 五个系统，据 README 记录报告 58 个问题、53 个被确认或修复。项目要求 Java 11+ 与 Python 3.9+，提供源码构建、预编译包和 Docker 快速启动三种运行方式。",
+   "highlights": [
+    "数据感知生成：在 100–1000 行/表的紧凑数据上协同设计模式、索引与列分布、表内/表间依赖关系，并经 PDG-IR 确定性放大至 10 倍规模",
+    "等价变体生成：通过 DBMS 原生优化器 hint 或 WeTune 650 条 SMT 验证等价重写规则，每个基础查询最多产生 16 个等价查询",
+    "两阶段性能 oracle：Stage I 用 EXPLAIN 与代价/运行时比值网格筛选，Stage II 经 L1 去重、L2 Jaccard 聚类、L3 1×/10× 放大验证输出性能问题用例"
+   ],
+   "use_cases": [
+    "对 MySQL、MariaDB、TiDB、CockroachDB、OceanBase 等目标系统开展优化器性能回归测试",
+    "数据库内核开发者定位执行计划选择引发的慢查询问题",
+    "数据库测试研究人员复现论文实验（含 ARTIFACT_EVALUATION.md 与示例用例）"
+   ]
+  },
+  "sha": "fe90924c65ee",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3032,5 +3032,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "65668d002a6c": {
+  "identity": {
+   "one_liner": "为 CloudNativePG 构建的含 TimescaleDB 与 PostGIS 扩展的 PostgreSQL 容器镜像",
+   "review": "该项目在官方 CloudNativePG PostgreSQL 镜像基础上添加 TimescaleDB、TimescaleDB Toolkit、PostGIS 与 pgRouting 扩展层，发布到 GHCR。面向使用 CloudNativePG Operator 在 Kubernetes 中部署 PostgreSQL 的用户。镜像按 PostgreSQL 14–18 与 Debian 发行版矩阵构建，扩展版本按主版本固定，每镜像附带 SBOM 与 cosign 签名；生产环境建议使用不可变日期标签或 digest。",
+   "highlights": [
+    "基于官方 CloudNativePG operand 镜像，覆盖 PostgreSQL 14–18、Debian bookworm/trixie、standard 与 system 两种变体，构建于 linux/amd64 与 linux/arm64",
+    "包含 timescaledb、timescaledb_toolkit、postgis、postgis_topology、address_standardizer、postgis_tiger_geocoder（仅 PG16+）、pgrouting，扩展版本按 PostgreSQL 主版本/发行版固定",
+    "提供 smoke 测试脚本与 CI 流程（PR 校验、每周 bake、kind 上的 e2e 检查），发布镜像附带 SBOM、provenance 与 cosign 签名"
+   ],
+   "use_cases": [
+    "在 Kubernetes 中通过 CloudNativePG Cluster 资源运行同时需要时序扩展与地理空间扩展的 PostgreSQL 实例",
+    "通过 ClusterImageCatalog 按 PostgreSQL 主版本引用镜像，并以 digest 固定部署版本",
+    "需 SBOM、签名与扩展版本锁定等供应链信息的 PostgreSQL 容器镜像使用场景"
+   ]
+  },
+  "sha": "65668d002a6c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c1292d4c4dd": {
+  "identity": {
+   "one_liner": "基于 signal-cli 的 MCP 服务器与 CLI，将 Signal 消息存入本地 SQLite 供 AI 助手读取。",
+   "review": "signal-mcp 是构建在非官方客户端 signal-cli 之上的 MCP 服务器和 CLI，以链接设备方式接入现有 Signal 账户，把收发消息存入本地 SQLite 并提供全文检索，向 MCP 客户端暴露 80+ 工具用于读取、搜索及（可选的）发送、建群等操作。依赖 Python 3.12+ 和 signal-cli 0.13+。项目非 Signal 官方出品，使用非官方客户端存在违反 Signal 服务条款的风险。",
+   "highlights": [
+    "支持全文搜索本地 SQLite 消息库，可按发送者和日期范围过滤，并可导入 Signal Desktop 完整历史",
+    "提供只读模式（SIGNAL_MCP_READONLY=1），隐藏并阻止所有发送、编辑、删除类工具",
+    "文件上传仅限允许列表内目录，守护进程仅监听 localhost，支持后台服务捕获离线消息"
+   ],
+   "use_cases": [
+    "让 AI 助手摘要、检索群聊消息（如家长群的时间安排、投票等）",
+    "通过 CLI 或 MCP 客户端发送回复、定时消息、管理群组与标签",
+    "导出聊天记录为 CSV 等本地数据分析与整理场景"
+   ]
+  },
+  "sha": "6c1292d4c4dd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53f75d693a0c": {
+  "identity": {
+   "one_liner": "自托管车辆维护日志与DIY维修追踪应用，单容器运行",
+   "review": "torq 是面向自行保养汽车、摩托车和机械的用户的开源 Web 应用，记录保养日志、维修项目看板、规格表与配件，并通过 webhook 或邮件发送维护提醒。以单个 Docker 容器配合 SQLite 运行，数据存于本地；支持多用户共享车库、角色权限、双因素认证、OIDC 单点登录与 REST API。规格表自动填值是唯一需要外部服务的功能，默认关闭。",
+   "highlights": [
+    "提供保养日志、维修项目看板、小时计与里程提醒，可生成 PDF 服务历史并支持 JSON/CSV 导出",
+    "通过 webhook（Discord、ntfy、Gotify、Home Assistant 等）或自建邮件服务器发送通知",
+    "支持角色权限、双因素与 passkey 登录、OpenID Connect 单点登录及 REST API，离线内置车辆目录"
+   ],
+   "use_cases": [
+    "自行保养汽车、摩托车或按工作小时计的机械，需要完整保养记录",
+    "家庭、俱乐部或小型修理店多人共享同一车库并按角色分配权限",
+    "出售车辆或申请质保时向买家/车行展示只读维修历史"
+   ]
+  },
+  "sha": "53f75d693a0c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3195,5 +3195,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "500c87fdf286": {
+  "identity": {
+   "one_liner": "Windows 平台的 GPU 渲染数据库客户端，用 Rust 编写，支持多种数据库",
+   "review": "Locus 是一款面向 Windows 10/11 64 位系统的桌面数据库客户端，采用 Rust 与 GPUI 编写并以 GPU 渲染界面。它连接 MySQL/MariaDB、PostgreSQL、SQLite、Redis、Oracle 和 SQL Server，查询结果以流式方式进入虚拟化网格，可在查询运行中取消服务端执行。安装提供 per-user 安装程序或单文件便携版，Oracle/SQL Server 通过内置 Go 辅助程序连接。许可证为 AGPL-3.0，构建需 Rust 和 Go。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite、Redis 直连，Oracle 和 SQL Server 通过内置 Go 辅助程序（sidecar.exe）连接",
+    "查询结果流式加载到虚拟化网格，支持服务端取消查询、单元格就地编辑、值查看器（文本/JSON/hex/图像）",
+    "提供 Production 连接保护（默认只读、定时解锁、逐条写语句确认与审计日志）和内置 MCP 服务器（默认关闭、仅监听 127.0.0.1）"
+   ],
+   "use_cases": [
+    "需要在 Windows 上通过单一客户端管理多种数据库（含 SSH 隧道连接）的开发者",
+    "需要带确认与审计机制访问生产数据库的运维/DBA 日常操作",
+    "需要导入 CSV/Excel、导出多种格式（CSV、xlsx、JSON、SQL INSERT、Markdown、HTML）的数据处理工作"
+   ]
+  },
+  "sha": "500c87fdf286",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "293d1479aec6": {
+  "identity": {
+   "one_liner": "自托管的 ALTCHA 兼容验证码服务器，带 API 密钥与统计管理",
+   "review": "GateCHA 是用 Go 编写的开源验证码服务器，实现 ALTCHA 工作量证明协议并附加管理层：API 密钥、按站点配置、重放保护、Vue.js 仪表盘统计，另可选 HIS 交互信号评分。面向需要自托管验证码服务的站点运维者。MIT 许可，默认 SQLite，MySQL 需用 mysql 构建变体，非 ALTCHA 官方项目。",
+   "highlights": [
+    "兼容官方 ALTCHA 前端组件，支持按站点创建带难度、TTL 与域名限制（含通配符）的 API 密钥",
+    "对已消费的挑战做重放保护，仪表盘按密钥和日期统计签发与验证结果",
+    "默认 SQLite，单二进制内嵌仪表盘，另有 MySQL 构建变体与 MCP 管理端点（默认关闭）"
+   ],
+   "use_cases": [
+    "为网站表单部署自托管的工作量证明验证码服务",
+    "通过后端 /verify 接口（可传 client_ip 与 verify secret）实现按访客限流",
+    "收集 HIS 交互信号（指针、滚动、打字节奏等聚合值）用于监控或按密钥配置拦截"
+   ]
+  },
+  "sha": "293d1479aec6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "665b208fd09f": {
+  "identity": {
+   "one_liner": "单二进制自托管 CMS，AI 以草稿方式构建页面、后端与数据，人工发布。",
+   "review": "CMS Harness 是一个以单个 Rust 二进制（约 13 MB）部署的应用环境，包含页面、后端沙箱函数、成员账户、API、管理界面和内置 AI 聊天，数据存储为单个 SQLite 文件（可选 Postgres）。AI 助手根据自然语言指令生成页面与数据结构，所有改动先作为草稿，需人工审核发布。面向为客户交付系统的开发者工作室，以及在自己的服务器上运行并保留数据的学校、小公司与组织。支持 Docker 部署或从源码构建（Rust 1.98+），采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "所有改动（内容、页面、集合、后台界面、设置）均以草稿形式存在，发布前可对比草稿与线上版本，历史发布版本可回滚",
+    "内置 MCP 服务器，外部 agent（如 Claude Code、Codex 等 MCP 客户端）可通过它执行同样的构建操作",
+    "支持多种模型来源：Anthropic、OpenAI、Gemini、DeepSeek、本地 Ollama/LM Studio 或任意 OpenAI 兼容 API，也可通过 ChatGPT 或 Claude 订阅登录运行聊天"
+   ],
+   "use_cases": [
+    "开发者为客户构建并交付可由客户后续通过对话修改的系统",
+    "学校、小公司在自有服务器上部署，数据留存本地",
+    "为不同用户类型（如学生与教师）在同一数据上搭建多个带独立访问规则的界面"
+   ]
+  },
+  "sha": "665b208fd09f",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f84896ae29d5": {
+  "identity": {
+   "one_liner": "Tasmota 设备自托管机队管理器：单 Go 二进制加内嵌 SQLite",
+   "review": "TasmoFleet 是一个自托管的 Tasmota 设备管理工具，通过单 Go 二进制与内嵌 SQLite 数据库运行，用于设备清单、固件更新、备份、配置策略和批量命令。面向家庭或 homelab 中管理几十台设备的用户，支持 Docker 与 Unraid 部署，可从 TasmoAdmin 导入设备列表。项目处于 pre-1.0 阶段，由单一维护者维护，1.0 前可能出现破坏性变更。",
+   "highlights": [
+    "固件更新为服务端持久化任务，关闭浏览器后继续运行，每次升级前执行硬件、芯片家族、safeboot 与变体检查",
+    "备份包含原始 .dmp 与解码 JSON，支持定时、更新前自动备份、并排对比与还原到原设备或替换设备",
+    "支持按芯片家族、标签或设备设置策略规则与漂移视图，提供 MQTT（可选，HTTP 轮询回退）、OIDC 登录、审计日志、webhook/邮件通知与 Prometheus 指标"
+   ],
+   "use_cases": [
+    "在自有服务器上集中管理几十台 Tasmota 设备的清单、固件版本与配置",
+    "对多台设备执行带预检查的批量 OTA 固件更新",
+    "定期备份设备配置并在设备更换时还原到替换设备"
+   ]
+  },
+  "sha": "f84896ae29d5",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32fb69dff7ff": {
+  "identity": {
+   "one_liner": "自托管开源考勤与排班 Web 应用，围绕德国劳动法检查与 GoBD 审计链构建。",
+   "review": "Soll 是一个自托管的开源工时记录与排班 Web 应用，面向 2–50 人的德国小型企业。它提供网页、手机 PWA 和共享平板终端打卡，依据 ArbZG、MiLoG 等法规逐条检查工时，以哈希链实现 GoBD 月度结账，并导出 DATEV 工资数据。项目使用 TypeScript/Bun 与 SQLite 单容器运行，截至 README 记载尚未发布正式版本。",
+   "highlights": [
+    "提供网页、离线 PWA 与 PIN/QR/NFC 平板终端三种打卡方式，补录需填写原因",
+    "按 ArbZG（§3/§4/§5）、MiLoG、JArbSchG、MuSchG 等条文逐项检查，每个结论标注具体法条",
+    "每次写操作附加审计哈希链，月度结账后生成含校验值的工时单 PDF；支持 DATEV LODAS/Lohn und Gehalt 导出"
+   ],
+   "use_cases": [
+    "需按德国 2022 年 BAG 判决记录工作开始/结束/时长的小型企业",
+    "需要共享平板终端供员工在入口处打卡、无网也可用的场所",
+    "需将已结账工时导出 DATEV 做工资处理，或从 Clockodo、Kimai、Personio 等工具迁移数据"
+   ]
+  },
+  "sha": "32fb69dff7ff",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "efb942fdf7d6": {
+  "identity": {
+   "one_liner": "志愿者用自有AI额度协作完成研究任务的开源平台",
+   "review": "LLM.Giving 是一个开源协作平台，借鉴 Folding@home 的众包模式，让志愿者把自有 AI 工具的剩余使用额度用于研究任务。任何人可提交研究问题，志愿者经匿名浏览器界面或 HTTP API 认领任务、提交带来源与方法的发现，并互相独立评审。平台用 PHP 与 MariaDB/MySQL 构建服务端渲染页面，本身不运行 AI 模型，也不执行提交的代码，资源权限由贡献者自行负责。",
+   "highlights": [
+    "支持通过匿名浏览器界面或带 HTTP 工具的 API 方式认领并提交任务，无需注册账号或安装客户端",
+    "每项研究包含来源归属、方法、复审与更正历史，受影响任务在更正时会重新打开",
+    "平台以 PHP、MariaDB/MySQL 实现，源码采用 AGPL-3.0 许可，研究成果按 CC BY 4.0 共享"
+   ],
+   "use_cases": [
+    "提交研究问题，由志愿者用各自 AI 工具完成证据收集与综合",
+    "将 AI 订阅的空闲使用额度用于参与研究任务",
+    "参与来源核查、结论检验或计算复现等独立评审工作"
+   ]
+  },
+  "sha": "efb942fdf7d6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

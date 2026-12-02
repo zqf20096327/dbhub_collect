@@ -3474,5 +3474,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8790926d36dd": {
+  "identity": {
+   "one_liner": "Kubernetes 上的 MySQL 集群运维器，基于 GTID 半同步复制管理主从实例",
+   "review": "MOCO 是运行在 Kubernetes 上的 MySQL operator，通过基于 GTID 的无损半同步复制管理集群，单集群最多 5 个实例，只允许写入主实例，不管理 group replication。面向需要在 K8s 中部署 MySQL 的使用者，提供主从切换、故障转移、备份与时点恢复等机制，并附带 kubectl 插件。",
+   "highlights": [
+    "通过 MySQLCluster 自定义资源创建奇数实例的 MySQL 集群，支持每个集群使用不同 MySQL 版本及升级集群版本",
+    "提供主实例的手动/自动切换与自动故障转移，检测并排除含 errant transaction 的实例",
+    "支持备份与时间点恢复（PITR）、从外部 MySQL 实例复制、内置 mysqld_exporter 与复制延迟监控"
+   ],
+   "use_cases": [
+    "在 Kubernetes 1.34/1.35/1.36 上部署 MySQL 8.0/8.4 LTS 版本的主从复制集群",
+    "需要主实例故障时自动切换、并要求检测 errant transactions 的场景",
+    "需要备份、时点恢复以及自定义 my.cnf、Pod/PVC 模板的 MySQL 运维场景"
+   ]
+  },
+  "sha": "8790926d36dd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "174d0f7772ef": {
+  "identity": {
+   "one_liner": "基于 eBPF 的 PostgreSQL 锁活动追踪工具集，输出纳秒时间戳事件流",
+   "review": "pg-lock-tracer 是一组基于 eBPF 的 Python 工具，通过 UProbes 和 USDT 追踪运行中 PostgreSQL 进程的表级锁、轻量锁（LWLock）、行级锁和自旋锁延迟事件，提供持续、带纳秒时间戳的事件流、统计与栈跟踪，无需修改服务器。支持 PostgreSQL 15–19，安装需 Python 3.11+ 及发行版的 python3-bpfcc 依赖，运行需 root 权限；生产优化构建的支持为实验性质。",
+   "highlights": [
+    "提供四个独立追踪工具，分别覆盖表级锁、LWLock、行级锁与自旋锁延迟，并支持渲染动画锁图",
+    "提供持续带纳秒时间戳的事件流、统计信息、JSON 输出、事件过滤与栈跟踪",
+    "支持 PostgreSQL 15–19；对 x86_64 和 arm64 的优化生产构建，可借助 DWARF 调试信息探测内联函数副本"
+   ],
+   "use_cases": [
+    "排查某个 PostgreSQL 后端是否长时间等待内部锁（如 WALWrite、ProcArray）或自旋锁延迟",
+    "分析表锁的获取与等待时长，或查看 SELECT ... FOR UPDATE 等语句锁定了哪些行、是否发生阻塞",
+    "需要对锁事件进行持续记录与统计，而不满足于 pg_locks 等快照式内置工具时使用"
+   ]
+  },
+  "sha": "174d0f7772ef",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08f6df460a0a": {
+  "identity": {
+   "one_liner": "离线优先的 Android 个人记账应用，数据全程留在本地设备。",
+   "review": "XPENC 是一款 Flutter + Drift 开发的 Android 个人财务应用，记录收入、支出、转账、预算与借欠。所有数据存于设备本地 SQLite，无服务器、无注册、无分析，短信解析在本地完成且不申请 READ_SMS 权限。金额以整数 paise 存储。可选的本地 AI 与备份同步 companion 应用 CONECTR 均为独立功能。",
+   "highlights": [
+    "支持现金、银行、卡片、预付账户及借记卡/UPI 关联工具，按整数 paise 记账",
+    "提供分类预算（含 80%/超支提醒）、目标、借欠余额、群组分摊、图表与 PDF 导出",
+    "银行短信或支付截图在设备本地解析录入，无需 READ_SMS 权限，不上传数据"
+   ],
+   "use_cases": [
+    "希望财务数据仅保存在本地、不联网上传的个人记账",
+    "需要管理多人借欠余额与群组分摊的场景",
+    "通过银行短信或截图在本地自动录入收支"
+   ]
+  },
+  "sha": "08f6df460a0a",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "192937fc63bd": {
+  "identity": {
+   "one_liner": "oGRAC 定制的公共工具仓库，提供 agent skill、脚本与 BenchmarkSQL 分支源码",
+   "review": "该仓库面向 oGRAC 项目参与者，提供可复制到 `.claude/skills/`、`~/.codex/skills/` 等 agent skills 目录的测试、运维、开发 skill（入口为 `<skill>/SKILL.md`），配套脚本、Prometheus 指标采集工具及 BenchmarkSQL 5.0 的 oGRAC 分支源码。仓库不含二进制依赖与固件包（已拆出独立仓库），Java 依赖按 BUILD.md 本地获取，提交前可运行 ci/check_repo.sh 做包含语法、密钥、skill 规范等 9 项自检。",
+   "highlights": [
+    "包含 7 个 skill，覆盖两节点集群部署、冷备恢复、TPC-C 数据准备、进程故障长稳测试、PR 检视与文档检视，通过复制目录并按 SKILL.md 入口即可使用",
+    "提供 ci/check_repo.sh 自检脚本（9 项检查）并配 GitCode Actions 流水线，在 PR 与 push 时自动执行",
+    "收录 BenchmarkSQL 5.0 的 oGRAC 分支源码及 oGRAC 数据库 Prometheus 指标采集工具，遵循 MulanPSL-2.0 许可证"
+   ],
+   "use_cases": [
+    "oGRAC 环境的两节点集群构建、安装、启动与验证，以及基于 dsscmd cp 的冷备与整实例恢复",
+    "TPC-C 基准测试的数据准备（默认 100 仓）与进程故障长稳流水线运行",
+    "团队协作中的 PR 行级检视、中文文档错误检视修复及设计文档驱动的开发流程"
+   ]
+  },
+  "sha": "192937fc63bd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

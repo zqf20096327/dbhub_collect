@@ -3124,5 +3124,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b1aa9edce69d": {
+  "identity": {
+   "one_liner": "Rust 编写的开源图数据库，内置向量检索与 BM25 全文搜索，基于对象存储。",
+   "review": "HelixDB 是 Apache 2.0 协议的图数据库，用带标签属性图存储实体、关系、嵌入与文本，在同一事务引擎内支持图遍历、向量近邻检索与 BM25 关键词搜索的组合查询。可通过 Rust、TypeScript、Python、Go SDK 访问，支持嵌入模式、本地/自托管服务器（Docker 或 Podman 运行）及 Helix Cloud 托管部署；本地默认存内存，`--disk` 参数可持久化。",
+   "highlights": [
+    "单一事务引擎内同时提供图遍历、向量近似近邻检索（可由图遍历预过滤）和 BM25 全文搜索",
+    "提供 Rust/TypeScript/Python/Go 四种 SDK，经 POST /v2/query 发送 JSON 查询；源码构建还支持 openCypher 读取与 CRUD",
+    "支持嵌入进程内运行、本地/自托管服务器（内存、磁盘或 S3 兼容对象存储）及托管云部署，三种方式共用同一套 SDK"
+   ],
+   "use_cases": [
+    "AI 应用的记忆与检索场景，如长期 agent 记忆、GraphRAG 与混合 RAG",
+    "将文档、人员、工具与决策关联的内部知识图谱构建",
+    "需要向量、关系与文本同事务读写、避免维护独立向量库的应用"
+   ]
+  },
+  "sha": "b1aa9edce69d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3cc3cc6e6fc3": {
+  "identity": {
+   "one_liner": "自托管宠物健康照护记录器，基于 SvelteKit 与 SQLite，单容器运行",
+   "review": "EinVault 是部署在自有硬件上的宠物健康与照护追踪应用，记录健康档案、日常活动、用药与提醒，数据仅存本地，无云依赖。适用于家用服务器用户及家庭照护协作。生产部署要求 Docker 24+、Compose v2 和提供 TLS 的反向代理，数据存于 ./data 卷中的 SQLite 数据库。",
+   "highlights": [
+    "提供宠物档案、日志、健康事件、用药、耗材、提醒、全文搜索与可撤销 ICS 日历订阅等功能",
+    "三种角色权限：管理员管理应用、成员记录健康、看护人记录活动；支持七种界面语言",
+    "提供 Bearer-token API，可从脚本与设备无头读取伴侣、排班和名册数据并写入活动与健康记录"
+   ],
+   "use_cases": [
+    "在家庭服务器上集中管理宠物的健康记录、体重、疫苗和就诊历史",
+    "为临时照护者生成可打印的照护单页并按排班记录活动与事件",
+    "通过 API 或日历订阅把用药剂量、提醒和健康事件接入脚本、智能按钮或 Home Assistant"
+   ]
+  },
+  "sha": "3cc3cc6e6fc3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29371bd15d96": {
+  "identity": {
+   "one_liner": "面向 .NET 11 的嵌入式加密数据库，内置 gRPC 服务器与向量检索",
+   "review": "SharpCoreDB 是面向 .NET 团队的嵌入式数据库引擎，提供 AES-256-GCM 加密、ACID 事务、向量搜索、图算法与 gRPC（HTTP/2+HTTP/3）网络访问，SQL 方言沿用 SQLite 语法并兼容 EF Core 与 linq2db。当前 master 分支为 v2.2.1，仅支持 net11.0，需 .NET 11 SDK 构建；另有一条 net10.0 维护线（release/v2.0）。",
+   "highlights": [
+    "提供 AES-256-GCM 加密与 ACID 事务的嵌入式存储，支持通过 gRPC 以 HTTP/2 和 HTTP/3 提供网络访问",
+    "内置向量搜索、分析能力与 GraphRAG/图算法，SIMD 实现基于 System.Runtime.Intrinsics（AVX-512/AVX2/SSE2/标量）",
+    "支持 EF Core 与 linq2db 提供者，运行时覆盖 win/linux/osx 的 x64 与 arm64 共六个平台"
+   ],
+   "use_cases": [
+    ".NET 应用中需要加密嵌入式存储的场景（替代文件存储）",
+    "需要向量搜索或 GraphRAG 能力的检索与知识库应用",
+    "需要跨进程/跨网络访问同一数据库的客户端-服务端部署"
+   ]
+  },
+  "sha": "29371bd15d96",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9cfbe4b13927": {
+  "identity": {
+   "one_liner": "基于 LangGraph 的开源 AI 聊天助手，FastAPI 后端 + React 前端",
+   "review": "OpenGPT 是一个使用 LangGraph 构建的开源聊天助手，提供 FastAPI 后端和 React 18 前端。它支持任意 OpenAI 或 Anthropic 兼容 API 端点（含 Ollama 等本地模型），会话持久化于 MySQL，RAG 检索基于 FAISS 与本地运行的 HuggingFace 嵌入模型。功能含工具调用、Deep Research、文档问答、MCP 连接器及编码代理，可通过 Docker 镜像或 start.sh 脚本部署。README 注明 Agent 页面为预览状态，尚未完成完整测试。",
+   "highlights": [
+    "支持任意 OpenAI 或 Anthropic 兼容端点，可通过 LLM_PROVIDER/LLM_BASE_URL 配置，含本地模型发现功能",
+    "提供流式聊天、网页搜索/天气/股票/计算器工具、FAISS 向量检索的文档问答（PDF/Markdown/文本）",
+    "会话以 MySQL 持久化并支持临时聊天；含 MCP 连接器、技能（SKILL.md）、跨会话记忆与项目分组功能"
+   ],
+   "use_cases": [
+    "搭建自托管的个人或团队 AI 工作台，接入自有模型端点",
+    "上传 PDF/Markdown/文本文档进行检索式问答",
+    "多步骤研究任务（Deep Research）与博客文章生成"
+   ]
+  },
+  "sha": "9cfbe4b13927",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec21fc6e7e24": {
+  "identity": {
+   "one_liner": "本机运行的单用户课件速读工具，逐页AI讲解与页级问答",
+   "review": "DeckRush 是一款 Electron 桌面应用，用于在本机快速阅读 PDF、PPTX 和 DOCX 课件。工作区分为讲解列、纵向文档预览和绑定当前页的聊天列三部分，讲解与问答由用户配置的 OpenAI 兼容模型生成，并提供原地翻译和学习记忆功能。数据存于本地数据目录，无账户与云存储；使用托管模型时页面文本、截图等会发送给模型服务商。适合需要逐页理解课件的学习者。",
+   "highlights": [
+    "支持打开最大 100 MB 的 PDF、PPTX、DOCX 文件，逐页流式生成含 LaTeX 公式的 Markdown 讲解",
+    "支持页面级问答、划选引用、随问截图、前后页上下文读取及长对话压缩；提供原地翻译，按页缓存译文",
+    "从问答中逐步记录用户画像与记忆笔记，可编辑、停用或回滚；会话与记忆保存在本地 SQLite 数据库"
+   ],
+   "use_cases": [
+    "逐页阅读并理解 PDF、PPTX、DOCX 格式的课程讲义",
+    "针对课件当前页提问，引用页面原文或截图获取解释",
+    "在阅读外文课件时原地翻译预览页面，并保留双语对照"
+   ]
+  },
+  "sha": "ec21fc6e7e24",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

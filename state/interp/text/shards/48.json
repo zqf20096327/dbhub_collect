@@ -3464,5 +3464,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7e15034239c2": {
+  "identity": {
+   "one_liner": "基于 DuckDB 的 MySQL/Postgres 兼容分析型服务器",
+   "review": "MyDuck Server 以 DuckDB 为存储与查询引擎，对外实现 MySQL 与 PostgreSQL 线协议，可部署为独立服务器或通过 START REPLICA / CREATE SUBSCRIPTION 从主库实时复制数据。README 说明其通过事务批处理写入 DuckDB，数据经 Docker 提供，支持 LOAD DATA/COPY 批量导入与 Parquet/Arrow 列式传输。适合已有 MySQL/Postgres 数据、需要单独分析副本的团队。",
+   "highlights": [
+    "实现 MySQL 与 PostgreSQL 线协议，可分别用 mysql、psql 客户端连接，MySQL 方言查询自动翻译为 DuckDB 执行",
+    "支持作为 MySQL 副本或 PostgreSQL standby 进行实时复制，并支持 LOAD DATA LOCAL INFILE、COPY FROM STDIN/TO STDOUT 批量导入导出",
+    "基于 Postgres COPY 协议扩展列式格式（FORMAT parquet | arrow），并支持与 MySQL Shell、pg_dump 等工具集成加载快照"
+   ],
+   "use_cases": [
+    "为生产 MySQL/Postgres 主库建立独立的实时分析副本，承接 ad-hoc 查询、批处理任务",
+    "以 DML 路由到主库、分析查询路由到 MyDuck 的方式，配合 ProxySQL、MaxScale、PGPool-II 等代理搭建 HTAP 架构",
+    "以服务器模式共享同一 DuckDB 实例，供团队或应用通过 Postgres 客户端直接执行 DuckDB SQL"
+   ]
+  },
+  "sha": "7e15034239c2",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "655d1413bbec": {
+  "identity": {
+   "one_liner": "自托管的 Agent 优先 AEO/GEO 平台，通过 REST API 统一采集与执行",
+   "review": "Canonry 是一个开源、可自托管的 AI 搜索可见性（AEO/GEO）平台，追踪品牌在 ChatGPT、Claude、Gemini 等答案引擎中的提及与引用，并结合 Search Console、GA4、服务器日志中的 AI 爬虫流量、站点 Agent 就绪度审计和 DataForSEO 关键词数据。所有功能暴露在 /api/v1 REST API 上，仪表盘、CLI（cnry）、MCP 服务器和 Claude Code/Codex 插件均调用同一 API，供编码代理读取证据并执行内容草稿、WordPress 发布、ChatGPT 广告管理等操作。运行需自备各模型 API 密钥，通过 npm 全局安装后 cnry bootstrap 启动。",
+   "highlights": [
+    "所有功能基于统一 REST API（含 OpenAPI 规范），配套 CLI、MCP 服务器及 Claude Code/Codex 插件，供代理读取与操作",
+    "按查询和引擎追踪品牌提及与引用，覆盖 ChatGPT、Claude、Gemini、Perplexity、Meta (Muse)、OpenRouter、Exa、Parallel 及 OpenAI 兼容本地模型",
+    "包含 Agent Readiness 站点审计（AI 爬虫访问、llms.txt、结构化数据、可提取内容）、服务器端 AI 流量分析和 WordPress 发布、Google/Bing 索引提交"
+   ],
+   "use_cases": [
+    "监测品牌在多个 AI 答案引擎中的提及、引用份额及竞品对比，并追溯每条答案的来源",
+    "审计站点对 AI 代理的可访问性与可引用性（爬虫访问、llms.txt、结构化数据），生成修复基线并跟踪变化",
+    "让编码代理基于证据自动发现内容缺口、起草页面、发布到 WordPress 并提交索引，发布前需人工批准"
+   ]
+  },
+  "sha": "655d1413bbec",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e52b56878100": {
+  "identity": {
+   "one_liner": "开源兽医诊所管理系统，自托管，内置REST API与AI代理集成点",
+   "review": "OpenVPM 是一个面向兽医诊所的开源执业管理系统（AGPLv3），整合预约排班、病历（SOAP 记录、疫苗、处方）、计费、库存与受控物质追踪。技术栈为 Next.js 15 + PostgreSQL 16 + Drizzle ORM + tRPC，对外提供版本化 /api/v1 REST 接口与签名 webhook。通过 Docker Compose 或 Vercel 部署；短信、邮件、AI 等功能需另行配置服务提供商，README 提示上线前需阅读试点就绪指南评估功能边界。",
+   "highlights": [
+    "API-first 架构：仪表盘使用带 Zod 校验和 RBAC 的 tRPC，外部集成使用 API 密钥认证、带限流和审计日志的 /api/v1 REST 接口与签名 webhook",
+    "覆盖患者/客户管理、排班（冲突检测）、EMR、计费、库存、受控物质追踪、客户门户与报表导出",
+    "多租户行级安全、五种角色 RBAC、可选 TOTP MFA，支持 Docker Compose 自托管，并提供种子演示诊所数据"
+   ],
+   "use_cases": [
+    "兽医诊所的前台排班、临床记录与结算收尾工作流",
+    "希望在自有基础设施上运行并保留诊所数据的机构",
+    "需要通过 REST API 与 webhook 对接预约、签到、发票等事件的第三方集成或 AI 代理开发"
+   ]
+  },
+  "sha": "e52b56878100",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21480ec73e20": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core MVC 的个人与业务管理 Web 应用，含财务、预算、日历与看板等模块。",
+   "review": "Maroik 是一个 ASP.NET Core MVC Web 应用，提供支出记账、电子表格式年度预算、带邮件提醒的日历、公告板、个人看板、文件管理和基于角色的用户管理，面向个人与业务管理场景。项目采用 DDD 与 Clean Architecture，部署脚本支持本地构建或跟随 GitHub main 的 Docker 部署，依赖 PostgreSQL、RabbitMQ、ClamAV 与外部备份盘，使用 git-ignored 的 .env.prod 等三份服务器端配置。",
+   "highlights": [
+    "财务管理：金额以 numeric(20,4) 精确存储，收支与资产余额在同事务行锁下更新，支持 Excel 导出",
+    "预算模块：按年提供电子表格，支持 Excel 兼容公式、范围选择/复制粘贴/撤销重做，每次请求由服务器重算",
+    "文件管理：16 MB 分块上传、ClamAV 后台病毒扫描、按管理员设定的账户配额限制；日历事件支持附件与邮件提醒"
+   ],
+   "use_cases": [
+    "个人或小型业务的收支记录与年度收支预算编制",
+    "需要日历日程、公告板与看板的自托管站点",
+    "需要文件管理与基于角色用户管理的内部站点"
+   ]
+  },
+  "sha": "21480ec73e20",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9449152ff22f": {
+  "identity": {
+   "one_liner": "基于 Gemini Vision 图像分析与公共数据的农作物病虫害诊断管理平台",
+   "review": "farmpick 是一个面向农户与农业企业的智慧农场 Web 平台：上传作物生长照片后由 Gemini Vision 输出病害名称、置信度、严重度与防治建议，并提供病虫害图鉴、发生趋势分析与农场诊断历史管理。后端 FastAPI + TiDB，前端 React，支持 Docker 部署；未配置 GEMINI_API_KEY 或 DATABASE_URL 时以 Mock 层返回同结构响应，全功能可离线演示。",
+   "highlights": [
+    "Gemini Vision 图像诊断以强制 JSON Schema 返回，密钥缺失或调用失败时自动回退到基于图鉴数据库的 Mock 响应，通过 mock 标志标识",
+    "包含病虫害图鉴筛选、月度/地区发生趋势与气象关联图表（Recharts）、农场 CRUD 与诊断历史时间线、以及区分读写与只读权限的管理员控制台",
+    "backend 通过 readonly_guard 中间件对只读角色拦截全部写请求；提供 .env 配置与 docker compose 一键启动"
+   ],
+   "use_cases": [
+    "非专业种植者上传作物照片获取病虫害名称与防治步骤指引",
+    "农业企业或机构按作物、地区查看发生趋势统计与企业需求数据",
+    "无外部 API 密钥的本地开发与教学演示（Mock 模式运行全部功能）"
+   ]
+  },
+  "sha": "9449152ff22f",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

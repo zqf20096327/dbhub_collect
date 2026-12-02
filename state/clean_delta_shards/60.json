@@ -36965,5 +36965,4098 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "23c2eb6f41d1+2": {
+  "fn": "camusdb/camusdb",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "equal",
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    "delete",
+    1,
+    2,
+    1,
+    1
+   ],
+   [
+    "equal",
+    2,
+    7,
+    1,
+    6
+   ],
+   [
+    "replace",
+    7,
+    8,
+    6,
+    7,
+    [
+     "Run Tests"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    7,
+    8
+   ],
+   [
+    "replace",
+    9,
+    10,
+    8,
+    9,
+    [
+     "Documentation | Live playground"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    13,
+    9,
+    12
+   ],
+   [
+    "replace",
+    13,
+    14,
+    12,
+    13,
+    [
+     "cli"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    13,
+    14
+   ],
+   [
+    "replace",
+    15,
+    16,
+    14,
+    15,
+    [
+     "tui"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    15,
+    16
+   ],
+   [
+    "replace",
+    17,
+    19,
+    16,
+    17,
+    [
+     "webconsole-opt"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    21,
+    17,
+    19
+   ],
+   [
+    "delete",
+    21,
+    22,
+    19,
+    19
+   ],
+   [
+    "equal",
+    22,
+    35,
+    19,
+    32
+   ],
+   [
+    "replace",
+    35,
+    36,
+    32,
+    33,
+    [
+     "See Database Branching below."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    46,
+    33,
+    43
+   ],
+   [
+    "replace",
+    46,
+    47,
+    43,
+    44,
+    [
+     "See Recovering Dropped Objects below."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    57,
+    44,
+    54
+   ],
+   [
+    "replace",
+    57,
+    58,
+    54,
+    55,
+    [
+     "See Time-Travel Reads below."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    67,
+    55,
+    64
+   ],
+   [
+    "replace",
+    67,
+    68,
+    64,
+    65,
+    [
+     "See Query Result Cache below."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    71,
+    65,
+    68
+   ],
+   [
+    "replace",
+    71,
+    72,
+    68,
+    69,
+    [
+     "CamusDB's engine is written in modern C#. It is a single .NET process, from the SQL parser down to the embedded Kahuna storage node, with RocksDB underneath for persistence. Because the engine itself is pure .NET, you extend it with ordinary C#. An extension can use your own NuGet libraries and business logic directly in the database layer. You read and debug the engine with the same .NET tools, and you can use it on any platform that .NET 10 supports. Clients talk to it over a JSON/HTTP API or a gRPC API with a .NET client library."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    75,
+    69,
+    72
+   ],
+   [
+    "replace",
+    75,
+    76,
+    72,
+    73,
+    [
+     "The same engine also compiles to WebAssembly. The browser playground is an in-memory node in a browser tab, with a SQL editor and a sample data set. One button turns it into a three-node cluster in the same tab, over an in-memory transport. You can stop the leader and watch another node take over, then start the old leader and watch it catch up. Try it at camusdb.github.io/playground. See docs/browser-playground.md to build it and serve it from any static host."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    78,
+    73,
+    75
+   ],
+   [
+    "replace",
+    78,
+    80,
+    75,
+    76,
+    [
+     "- **SQL dialect**: PostgreSQL-style SQL with prepared statements and parameter placeholders. Writes support upserts (`INSERT … ON CONFLICT`, `UPSERT INTO`) and `RETURNING`. See docs/postgresql-differences.md for the differences from PostgreSQL."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    86,
+    76,
+    82
+   ],
+   [
+    "replace",
+    86,
+    88,
+    82,
+    84,
+    [
+     "- **Set operations**: `UNION`, `INTERSECT` and `EXCEPT`, each with `ALL` or `DISTINCT`. You can chain them, and `ORDER BY` and `LIMIT` apply to the combined result. See docs/set-operations.md.",
+     "- **Window functions**: ranking and offset functions such as `rank` and `lag`, and aggregates over a window with `OVER (PARTITION BY … ORDER BY …)`. See docs/window-functions.md."
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    84,
+    85
+   ],
+   [
+    "replace",
+    89,
+    90,
+    85,
+    86,
+    [
+     "- **Joins and subqueries**: inner and outer joins over tables and derived tables, with `IN` and `EXISTS` subqueries. See docs/joins.md."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    86,
+    87
+   ],
+   [
+    "replace",
+    91,
+    94,
+    87,
+    90,
+    [
+     "- **Scalar functions**: over a dozen families, from string and math functions to JSON helpers. See the function reference.",
+     "- **Query planning**: a cost-based planner chooses access paths and join order from table statistics, such as histograms and distinct-value counts. A background job refreshes the statistics of a table when they go stale. Operators that buffer rows, such as sorts and hash joins, spill to temporary files past a configured threshold. A large statement can then complete when its data doesn't fit in memory. A client cancel stops a running `SELECT`. See docs/query-planner.md.",
+     "- **Query introspection**: `EXPLAIN` returns the plan as result rows, with estimated rows and cost. `EXPLAIN (ANALYZE)` adds the actual row counts and KV access counters. See docs/explain.md."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    100,
+    90,
+    96
+   ],
+   [
+    "replace",
+    100,
+    102,
+    96,
+    98,
+    [
+     "- **Views and materialized views**: `CREATE VIEW` expands the view where a query names it, and supports `WITH CHECK OPTION`. `CREATE MATERIALIZED VIEW` stores the rows, and `REFRESH MATERIALIZED VIEW` recomputes them. See docs/views.md.",
+     "- **Sequences**: `CREATE SEQUENCE` and the `nextval` function, which can be a column default (`DEFAULT nextval('order_no')`). See docs/sequences.md."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    107,
+    98,
+    103
+   ],
+   [
+    "replace",
+    107,
+    108,
+    103,
+    104,
+    [
+     "- **Authentication and authorization**: off by default. When it is on, users and `GRANT`/`REVOKE` privileges control access, and clients authenticate with tokens over both APIs. See docs/sql-authentication.md."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    120,
+    104,
+    116
+   ],
+   [
+    "delete",
+    120,
+    121,
+    116,
+    116
+   ],
+   [
+    "equal",
+    121,
+    125,
+    116,
+    120
+   ],
+   [
+    "replace",
+    125,
+    160,
+    120,
+    121,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    163,
+    121,
+    124
+   ],
+   [
+    "replace",
+    163,
+    165,
+    124,
+    125,
+    [
+     "On macOS or Linux, install with Homebrew. The package includes the .NET"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    177,
+    125,
+    137
+   ],
+   [
+    "replace",
+    177,
+    178,
+    137,
+    138,
+    [
+     ".NET 10 runtime or SDK."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    194,
+    138,
+    154
+   ],
+   [
+    "delete",
+    194,
+    195,
+    154,
+    154
+   ],
+   [
+    "equal",
+    195,
+    207,
+    154,
+    166
+   ],
+   [
+    "delete",
+    207,
+    208,
+    166,
+    166
+   ],
+   [
+    "equal",
+    208,
+    216,
+    166,
+    174
+   ],
+   [
+    "replace",
+    216,
+    217,
+    174,
+    175,
+    [
+     "|Node|JSON/REST API|gRPC API|Raft port|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    175,
+    176
+   ],
+   [
+    "replace",
+    218,
+    221,
+    176,
+    179,
+    [
+     "|camus1|localhost:5095|localhost:6095|7070|",
+     "|camus2|localhost:5096|localhost:6096|7072|",
+     "|camus3|localhost:5097|localhost:6097|7074|"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    229,
+    179,
+    187
+   ],
+   [
+    "replace",
+    229,
+    237,
+    187,
+    188,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    240,
+    188,
+    191
+   ],
+   [
+    "replace",
+    240,
+    242,
+    191,
+    192,
+    [
+     "A SQL statement enters over the HTTP or gRPC API and is parsed into an AST. The AST is bound against the catalog, and a cost-based query planner turns it into a physical plan. The plan executes as a tree of storage-agnostic operators (scan, filter, join, aggregate, sort, project, limit) that read and write rows through a transactional key-value layer. That KV layer is an embedded Kahuna node. Table rows and index entries are mapped onto Kahuna keys with a prefix layout, and transactions are coordinated through Kahuna's transaction API. Raft (Kommander) provides durability and replication. In a cluster, data is partitioned across nodes, and each partition elects a leader. Statements are routed to the owning partition, and cross-partition writes use two-phase commit. Standalone mode uses the same stack with an embedded node in the server process."
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    192,
+    193
+   ],
+   [
+    "replace",
+    243,
+    244,
+    193,
+    194,
+    [
+     "See docs/architecture.md for the full developer reference, including the key layout and how standalone and cluster modes differ."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    246,
+    194,
+    196
+   ],
+   [
+    "delete",
+    246,
+    247,
+    196,
+    196
+   ],
+   [
+    "equal",
+    247,
+    248,
+    196,
+    197
+   ],
+   [
+    "replace",
+    248,
+    249,
+    197,
+    198,
+    [
+     "See docs/query-planner.md for the developer reference on the planner, from the physical plan nodes to the cost model. It also has a checklist for adding new SQL features. For the user-facing `EXPLAIN` output format, see docs/explain.md."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    251,
+    198,
+    200
+   ],
+   [
+    "delete",
+    251,
+    252,
+    200,
+    200
+   ],
+   [
+    "equal",
+    252,
+    253,
+    200,
+    201
+   ],
+   [
+    "replace",
+    253,
+    254,
+    201,
+    202,
+    [
+     "See docs/distributed-schema-architecture.md for the developer reference on how DDL works across a cluster. The schema is a replicated state machine over an ordered Raft log. An online schema change moves through staged states (`DeleteOnly → WriteOnly → Public`), with a convergence gate between the steps."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    256,
+    202,
+    204
+   ],
+   [
+    "delete",
+    256,
+    257,
+    204,
+    204
+   ],
+   [
+    "equal",
+    257,
+    264,
+    204,
+    211
+   ],
+   [
+    "replace",
+    264,
+    270,
+    211,
+    212,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    274,
+    212,
+    216
+   ],
+   [
+    "replace",
+    274,
+    275,
+    216,
+    217,
+    [
+     "See docs/database-branching.md for the developer and operator reference, from the ancestry model to operator guidance."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    277,
+    217,
+    219
+   ],
+   [
+    "delete",
+    277,
+    278,
+    219,
+    219
+   ],
+   [
+    "equal",
+    278,
+    285,
+    219,
+    226
+   ],
+   [
+    "replace",
+    285,
+    289,
+    226,
+    227,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    289,
+    294,
+    227,
+    232
+   ],
+   [
+    "delete",
+    294,
+    295,
+    232,
+    232
+   ],
+   [
+    "equal",
+    295,
+    308,
+    232,
+    245
+   ],
+   [
+    "replace",
+    308,
+    309,
+    245,
+    246,
+    [
+     "`AS OF SYSTEM TIME` is limited to autocommit read-only statements, and the instant must be in the past. In an explicit transaction, a statement with `AS OF SYSTEM TIME` returns an error, and there is no historical `UPDATE` or `DELETE`. See docs/time-travel-reads.md for the full reference, including the accepted value forms and the retention behavior."
+    ]
+   ],
+   [
+    "equal",
+    309,
+    311,
+    246,
+    248
+   ],
+   [
+    "delete",
+    311,
+    312,
+    248,
+    248
+   ],
+   [
+    "equal",
+    312,
+    319,
+    248,
+    255
+   ],
+   [
+    "replace",
+    319,
+    324,
+    255,
+    256,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    326,
+    256,
+    258
+   ],
+   [
+    "replace",
+    326,
+    327,
+    258,
+    259,
+    [
+     "See docs/query-result-cache.md for the operator and developer reference, including the `query_result_cache_*` settings and the known limitations."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    339,
+    259,
+    271
+   ],
+   [
+    "replace",
+    339,
+    340,
+    271,
+    272,
+    [
+     "See docs/logical-dump-and-reimport.md for the procedure, what a"
+    ]
+   ],
+   [
+    "equal",
+    340,
+    343,
+    272,
+    275
+   ],
+   [
+    "delete",
+    343,
+    344,
+    275,
+    275
+   ],
+   [
+    "equal",
+    344,
+    352,
+    275,
+    283
+   ],
+   [
+    "replace",
+    352,
+    353,
+    283,
+    284,
+    [
+     "If there is no file, CamusDB starts on built-in defaults. It merges CLI flags and environment variables into a single resolved configuration (precedence: CLI flag > environment variable > configuration file > built-in default). See docs/configuration.md for the full reference, including the CLI ↔ YAML mapping and the validation errors."
+    ]
+   ],
+   [
+    "equal",
+    353,
+    367,
+    284,
+    298
+   ],
+   [
+    "replace",
+    367,
+    371,
+    298,
+    302,
+    [
+     " Kahuna/Kommander). It is a separate assembly because its in-process load (hundreds of clusters)",
+     " made cluster bring-up flaky when it was part of the fast suite. Its fixtures run in parallel, and",
+     " so do the tests of its slowest fixtures, so it takes about 9 minutes on 24 cores. Run it",
+     " separately and periodically."
+    ]
+   ],
+   [
+    "equal",
+    371,
+    376,
+    302,
+    307
+   ],
+   [
+    "replace",
+    376,
+    379,
+    307,
+    308,
+    [
+     "This project is licensed under the MIT license."
+    ]
+   ],
+   [
+    "equal",
+    379,
+    382,
+    308,
+    311
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "8b0cac092a6c+2": {
+  "fn": "in30mn1a/LumiMuse",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "LumiMuse"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    1,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "一个自托管的 AI 角色陪伴应用：角色会记住你们之间的事， "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    11,
+    7,
+    9
+   ],
+   [
+    "replace",
+    11,
+    12,
+    9,
+    16,
+    [
+     "CI",
+     "Next.js 16",
+     "React 19",
+     "TypeScript",
+     "SQLite",
+     "Docker",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    16,
+    17
+   ],
+   [
+    "replace",
+    13,
+    20,
+    17,
+    18,
+    [
+     "**中文** · English"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    22,
+    19,
+    20,
+    [
+     "快速开始 · 功能 · 记忆系统 · 内置 Agent · 部署 · 常见问题"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    20,
+    21
+   ],
+   [
+    "replace",
+    23,
+    24,
+    21,
+    22,
+    [
+     " LumiMuse 聊天界面"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    22,
+    23
+   ],
+   [
+    "replace",
+    25,
+    37,
+    23,
+    24,
+    [
+     " 截图里的角色、对话和记忆都是为演示编写的虚构内容。 "
+    ]
+   ],
+   [
+    "equal",
+    37,
+    50,
+    24,
+    37
+   ],
+   [
+    "replace",
+    50,
+    72,
+    37,
+    39,
+    [
+     " 内置 Agent 的修改提案",
+     " 内置 Agent 检查记忆库，把修改做成逐条可批准的提案 "
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    39,
+    40
+   ],
+   [
+    "replace",
+    73,
+    80,
+    40,
+    54,
+    [
+     " 记忆管理",
+     " 记忆管理 按角色查看、搜索、钉选和编辑长期记忆 ",
+     "",
+     " 角色编辑",
+     " 角色编辑 身份、世界与开场、提示词、模型、生图分页填写 ",
+     "",
+     " 设置",
+     " 设置 接口、生成参数、记忆引擎、外观、生图与维护 ",
+     "",
+     " 手机端聊天",
+     " &nbsp;&nbsp;&nbsp;&nbsp;",
+     " 手机端角色抽屉",
+     "",
+     " 手机和平板有单独适配的布局，可以添加到主屏幕当作应用使用 "
+    ]
+   ],
+   [
+    "equal",
+    80,
+    83,
+    54,
+    57
+   ],
+   [
+    "replace",
+    83,
+    84,
+    57,
+    58,
+    [
+     "||||"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    58,
+    59
+   ],
+   [
+    "replace",
+    85,
+    98,
+    59,
+    72,
+    [
+     "|🎭|**角色**|性格、场景、开场白、示例对话、系统提示词和生图标签；可以导入 SillyTavern 角色卡 JSON，也可以让内置 Agent 起草|",
+     "|💬|**聊天**|流式输出；消息可编辑、删除、重新生成并在多个版本间切换；支持图片和文本附件；长对话可手动总结|",
+     "|🧠|**长期记忆**|自动提取、分类、去重和取代；可选向量检索与重排；角色画像、归档和修订记录|",
+     "|🎬|**作品片单**|记下你看过、在看、想看的电影、剧集、书和游戏，连同评分和追剧进度；每轮完整带给角色，推荐时不重复；可手动修改，也可以让内置 Agent 从旧记忆里整理|",
+     "|🤖|**内置 Agent**|读取角色、对话、记忆和运行日志，排查问题、整理记忆、修改角色卡；所有改动先成为待批准提案|",
+     "|🧩|**提示词预设**|导入 SillyTavern 预设，按角色设置默认预设，也可以按聊天模型分别绑定|",
+     "|🎨|**AI 生图**|Stable Diffusion WebUI、NovelAI（含 V5）、ComfyUI 和自定义接口；图片保留历史版本，可批量管理和打包下载|",
+     "|🔌|**多接口**|保存多套接口配置；聊天框里直接切换模型和思考强度，常用模型可以置顶|",
+     "|🕰️|**时间感**|把现实时间写进上下文，角色知道现在几点，也知道你隔了多久才回来|",
+     "|🔍|**搜索**|全局搜索消息，支持中文包含匹配和日期搜索，点击结果跳到原消息|",
+     "|📦|**备份**|按需导出角色、记忆、对话和预设；一个 JSON 文件即可迁移到另一台机器|",
+     "|📱|**多端**|桌面、平板、手机各有布局；明暗主题；中英文界面；字体和字号可调|",
+     "|🔒|**访问保护**|可选访问密码、签名会话、登录限流；出站请求有 SSRF（服务端请求伪造）防护|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    72,
+    73
+   ],
+   [
+    "replace",
+    99,
+    103,
+    73,
+    74,
+    [
+     " 更多聊天细节 "
+    ]
+   ],
+   [
+    "equal",
+    103,
+    109,
+    74,
+    80
+   ],
+   [
+    "delete",
+    109,
+    111,
+    80,
+    80
+   ],
+   [
+    "equal",
+    111,
+    131,
+    80,
+    100
+   ],
+   [
+    "replace",
+    131,
+    132,
+    100,
+    101,
+    [
+     "想用 Docker 的话，跳到 Docker 部署。"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    141,
+    101,
+    110
+   ],
+   [
+    "replace",
+    141,
+    146,
+    110,
+    111,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    152,
+    111,
+    117
+   ],
+   [
+    "replace",
+    152,
+    153,
+    117,
+    118,
+    [
+     "|模式|行为|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    118,
+    119
+   ],
+   [
+    "replace",
+    154,
+    158,
+    119,
+    123,
+    [
+     "|`full`（默认）|注入全部活跃记忆，不设上限|",
+     "|`local`|本地关键词召回，按预算装箱|",
+     "|`vector`|向量语义召回，需要配置 Embedding 接口|",
+     "|`hybrid`|向量与关键词召回取并集，可选重排|"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    176,
+    123,
+    141
+   ],
+   [
+    "replace",
+    176,
+    177,
+    141,
+    142,
+    [
+     "|提案类型|内容|"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    142,
+    143
+   ],
+   [
+    "replace",
+    178,
+    181,
+    143,
+    146,
+    [
+     "|记忆|新增、修改、退场、合并、归档，修复提取失败的记录，报告互相矛盾的条目|",
+     "|角色卡|修改现有角色的文本设定，或起草一张新角色卡|",
+     "|历史消息|修正某条消息的正文，不增删消息、不动附件|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    192,
+    146,
+    157
+   ],
+   [
+    "replace",
+    192,
+    193,
+    157,
+    158,
+    [
+     "|后端|说明|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    194,
+    158,
+    159
+   ],
+   [
+    "replace",
+    194,
+    199,
+    159,
+    164,
+    [
+     "|Stable Diffusion WebUI|默认 `http://127.0.0.1:7860`，需要 WebUI 开启 API|",
+     "|NovelAI|需要 API Key；支持 Diffusion V5，此时提示词改用自然语言加角色栏写法|",
+     "|自定义 API（NovelAI 格式）|接口格式与 NovelAI 相同的第三方服务；单独填写 API 地址和 Key，其余参数与 NovelAI 共用|",
+     "|ComfyUI|默认 `http://127.0.0.1:8188`，需要提供工作流 JSON|",
+     "|自定义接口|兼容 OpenAI 图片接口格式的服务|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    216,
+    164,
+    181
+   ],
+   [
+    "replace",
+    216,
+    217,
+    181,
+    182,
+    [
+     "|变量|说明|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    182,
+    183
+   ],
+   [
+    "replace",
+    218,
+    224,
+    183,
+    189,
+    [
+     "|`ACCESS_PASSWORD`|访问密码。不设置则无需登录，只适合本机使用|",
+     "|`AUTH_SECRET`|会话签名密钥。不设置时由密码派生，改密码会让所有会话失效|",
+     "|`ALLOW_LOCAL_NETWORK`|设为 `1` 允许访问内网地址，接入本机的模型或生图服务时需要|",
+     "|`TRUST_PROXY`|设为 `1` 信任反向代理传来的客户端 IP。只在代理会覆盖 `X-Forwarded-For` 时开启，且应用端口不得绕过代理直连|",
+     "|`TRUST_PROXY_HOPS`|多级代理时的可信层数，默认 `1`|",
+     "|`LUMIMUSE_ENV_FILE`|让 Compose 读取其他环境文件，默认 `.env.local`|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    227,
+    189,
+    192
+   ],
+   [
+    "replace",
+    227,
+    228,
+    192,
+    193,
+    [
+     "|宿主机|容器|内容|"
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    193,
+    194
+   ],
+   [
+    "replace",
+    229,
+    233,
+    194,
+    198,
+    [
+     "|`./data`|`/app/data`|SQLite 数据库|",
+     "|`./public/avatars`|`/app/public/avatars`|角色头像|",
+     "|`./public/generated`|`/app/public/generated`|生成的图片|",
+     "|`./public/attachments`|`/app/public/attachments`|对话附件|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    272,
+    198,
+    237
+   ],
+   [
+    "replace",
+    272,
+    276,
+    237,
+    238,
+    [
+     " 可以接入哪些模型？ "
+    ]
+   ],
+   [
+    "equal",
+    276,
+    279,
+    238,
+    241
+   ],
+   [
+    "replace",
+    279,
+    285,
+    241,
+    242,
+    [
+     " 模型列表拉取失败怎么办？ "
+    ]
+   ],
+   [
+    "equal",
+    285,
+    288,
+    242,
+    245
+   ],
+   [
+    "replace",
+    288,
+    294,
+    245,
+    246,
+    [
+     " 为什么记忆没有立刻出现？ "
+    ]
+   ],
+   [
+    "equal",
+    294,
+    297,
+    246,
+    249
+   ],
+   [
+    "replace",
+    297,
+    303,
+    249,
+    250,
+    [
+     " 记忆越来越多，会不会把上下文撑爆？ "
+    ]
+   ],
+   [
+    "equal",
+    303,
+    306,
+    250,
+    253
+   ],
+   [
+    "replace",
+    306,
+    312,
+    253,
+    254,
+    [
+     " 可以导入 SillyTavern 的角色卡和预设吗？ "
+    ]
+   ],
+   [
+    "equal",
+    312,
+    315,
+    254,
+    257
+   ],
+   [
+    "replace",
+    315,
+    321,
+    257,
+    258,
+    [
+     " 直接运行 <code>.next/standalone</code> 为什么是空的？ "
+    ]
+   ],
+   [
+    "equal",
+    321,
+    323,
+    258,
+    260
+   ],
+   [
+    "delete",
+    323,
+    325,
+    260,
+    260
+   ],
+   [
+    "equal",
+    325,
+    346,
+    260,
+    281
+   ],
+   [
+    "replace",
+    346,
+    348,
+    281,
+    282,
+    [
+     " 技术栈与目录结构 "
+    ]
+   ],
+   [
+    "equal",
+    348,
+    349,
+    282,
+    283
+   ],
+   [
+    "replace",
+    349,
+    352,
+    283,
+    284,
+    [
+     "|层|技术|"
+    ]
+   ],
+   [
+    "equal",
+    352,
+    353,
+    284,
+    285
+   ],
+   [
+    "replace",
+    353,
+    359,
+    285,
+    291,
+    [
+     "|框架|Next.js 16（App Router，`output: \"standalone\"`）|",
+     "|前端|React 19 · Tailwind CSS v4|",
+     "|语言|TypeScript（strict）|",
+     "|数据|SQLite · better-sqlite3（WAL）|",
+     "|校验|Zod|",
+     "|字体|Quicksand · 霞鹜文楷屏幕版|"
+    ]
+   ],
+   [
+    "equal",
+    359,
+    364,
+    291,
+    296
+   ],
+   [
+    "replace",
+    364,
+    373,
+    296,
+    297,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    375,
+    297,
+    299
+   ],
+   [
+    "delete",
+    375,
+    377,
+    299,
+    299
+   ],
+   [
+    "equal",
+    377,
+    378,
+    299,
+    300
+   ],
+   [
+    "replace",
+    378,
+    385,
+    300,
+    301,
+    [
+     "MIT © 2026 in30mn1a"
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "379c9e74553e+2": {
+  "fn": "BrunoRivolta/API_Controle_Financeiro-NodeJS",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    11,
+    2,
+    11,
+    [
+     "HTML5 ",
+     "CSS3",
+     "JavaScript",
+     "NodeJS ",
+     "jQuery ",
+     "Bootstrap ",
+     "Mysql ",
+     "Redis ",
+     "AWS "
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    15,
+    12,
+    13,
+    [
+     "Controle Financeiro"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    19,
+    13,
+    17
+   ],
+   [
+    "delete",
+    19,
+    23,
+    17,
+    17
+   ],
+   [
+    "equal",
+    23,
+    32,
+    17,
+    26
+   ],
+   [
+    "replace",
+    32,
+    66,
+    26,
+    51,
+    [
+     "## Índice ",
+     "1. Objetivo ",
+     "2. Índice ",
+     "3. Instalação / Configuração ",
+     " 3.1. Variável de Ambiente ",
+     " 3.2. Banco de Dados ",
+     " -3.2.1. Configurando API ",
+     " -3.2.2. Schemas ",
+     " -3.2.3. Migrations ",
+     " -3.2.4. Triggers ",
+     " -3.2.5. Seeders ",
+     "4. Iniciando API ",
+     "5. Sistema de Autenticação Usuário ",
+     " 6.1 Redis ",
+     "6. Sistema de Envio de E-mails ",
+     "7. Rotas ",
+     " 7.1. Usuários ",
+     " 7.2. Receitas ",
+     " 7.3. Despesas ",
+     " -7.3.1 Categorias ID ",
+     " 7.4. Relatórios ",
+     "8. Documentação Swagger ",
+     "9. Testes ",
+     "10. Front-end ",
+     "11. Contato "
+    ]
+   ],
+   [
+    "equal",
+    66,
+    74,
+    51,
+    59
+   ],
+   [
+    "delete",
+    74,
+    77,
+    59,
+    59
+   ],
+   [
+    "equal",
+    77,
+    96,
+    59,
+    78
+   ],
+   [
+    "replace",
+    96,
+    101,
+    78,
+    79,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    107,
+    79,
+    85
+   ],
+   [
+    "delete",
+    107,
+    113,
+    85,
+    85
+   ],
+   [
+    "equal",
+    113,
+    115,
+    85,
+    87
+   ],
+   [
+    "replace",
+    115,
+    116,
+    87,
+    88,
+    [
+     "Esquema Banco de dados"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    118,
+    88,
+    90
+   ],
+   [
+    "delete",
+    118,
+    121,
+    90,
+    90
+   ],
+   [
+    "equal",
+    121,
+    127,
+    90,
+    96
+   ],
+   [
+    "delete",
+    127,
+    130,
+    96,
+    96
+   ],
+   [
+    "equal",
+    130,
+    138,
+    96,
+    104
+   ],
+   [
+    "delete",
+    138,
+    139,
+    104,
+    104
+   ],
+   [
+    "equal",
+    139,
+    140,
+    104,
+    105
+   ],
+   [
+    "delete",
+    140,
+    142,
+    105,
+    105
+   ],
+   [
+    "equal",
+    142,
+    150,
+    105,
+    113
+   ],
+   [
+    "delete",
+    150,
+    153,
+    113,
+    113
+   ],
+   [
+    "equal",
+    153,
+    156,
+    113,
+    116
+   ],
+   [
+    "delete",
+    156,
+    159,
+    116,
+    116
+   ],
+   [
+    "equal",
+    159,
+    167,
+    116,
+    124
+   ],
+   [
+    "delete",
+    167,
+    171,
+    124,
+    124
+   ],
+   [
+    "equal",
+    171,
+    177,
+    124,
+    130
+   ],
+   [
+    "delete",
+    177,
+    181,
+    130,
+    130
+   ],
+   [
+    "equal",
+    181,
+    184,
+    130,
+    133
+   ],
+   [
+    "replace",
+    184,
+    186,
+    133,
+    134,
+    [
+     "- **Fazendo login**"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    193,
+    134,
+    141
+   ],
+   [
+    "replace",
+    193,
+    195,
+    141,
+    142,
+    [
+     "- **Acessando Rotas**"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    200,
+    142,
+    147
+   ],
+   [
+    "replace",
+    200,
+    202,
+    147,
+    148,
+    [
+     "- **AccessToken Expirado**"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    213,
+    148,
+    159
+   ],
+   [
+    "replace",
+    213,
+    215,
+    159,
+    160,
+    [
+     "- **Fazendo logout**"
+    ]
+   ],
+   [
+    "equal",
+    215,
+    219,
+    160,
+    164
+   ],
+   [
+    "delete",
+    219,
+    222,
+    164,
+    164
+   ],
+   [
+    "equal",
+    222,
+    231,
+    164,
+    173
+   ],
+   [
+    "delete",
+    231,
+    236,
+    173,
+    173
+   ],
+   [
+    "equal",
+    236,
+    238,
+    173,
+    175
+   ],
+   [
+    "replace",
+    238,
+    239,
+    175,
+    176,
+    [
+     "Email de confirmação"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    242,
+    176,
+    179
+   ],
+   [
+    "replace",
+    242,
+    243,
+    179,
+    180,
+    [
+     "- **Ao criar um novo usuário:** O e-mail contém um endereço com um token, ao acessar o cliente verifica que seu email é valido e consegue fazer login na aplicação."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    180,
+    181
+   ],
+   [
+    "replace",
+    244,
+    245,
+    181,
+    182,
+    [
+     "- **Ao excluir um usuário:** O e-mail confirma a exclusão e fornece um link para recuperar a conta em até 5 dias, caso o cliente queira recuperar sua conta."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    182,
+    185
+   ],
+   [
+    "delete",
+    248,
+    253,
+    185,
+    185
+   ],
+   [
+    "equal",
+    253,
+    254,
+    185,
+    186
+   ],
+   [
+    "delete",
+    254,
+    256,
+    186,
+    186
+   ],
+   [
+    "equal",
+    256,
+    259,
+    186,
+    189
+   ],
+   [
+    "replace",
+    259,
+    260,
+    189,
+    190,
+    [
+     "|Método|Rotas|Ação|"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    190,
+    191
+   ],
+   [
+    "replace",
+    261,
+    270,
+    191,
+    197,
+    [
+     "|`POST`|/usuarios/|Cria Usuário|",
+     "|`GET`|/usuarios/verifica_email/:token|Verificação de E-mail|",
+     "|`POST`|/usuarios/login|Faz Login|",
+     "|`GET`|/usuarios/atualiza_refresh|Atualiza Token Expirado|",
+     "|`PUT`|/usuarios/|Atualiza dados Usuário|",
+     "|`GET`|/usuarios/logout|Faz Logout|"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    273,
+    197,
+    200
+   ],
+   [
+    "replace",
+    273,
+    274,
+    200,
+    201,
+    [
+     "|Método|Rotas|Ação|"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    275,
+    201,
+    202
+   ],
+   [
+    "replace",
+    275,
+    284,
+    202,
+    208,
+    [
+     "|`POST`|/receitas|Cria Receita|",
+     "|`GET`|/receitas|Lista Receitas|",
+     "|`GET`|/receitas/11/2022|Busca por mês/ano|",
+     "|`GET`|/receitas?busca=salario|Busca por Descrição|",
+     "|`PUT`|/receitas/:id|Atualiza dados Receita|",
+     "|`DELETE`|/receitas/:id|Apaga Receita|"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    287,
+    208,
+    211
+   ],
+   [
+    "replace",
+    287,
+    288,
+    211,
+    212,
+    [
+     "|Método|Rotas|Ação|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    212,
+    213
+   ],
+   [
+    "replace",
+    289,
+    293,
+    213,
+    217,
+    [
+     "|`POST`|/despesas|Cria Despesa|",
+     "|`GET`|/despesas|Lista Despesas|",
+     "|`GET`|/despesas/11/2022|Busca por mês/ano|Refresh Token|",
+     "|`GET`|/despesas?busca=mercado|Busca por Descrição|"
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    217,
+    218
+   ],
+   [
+    "replace",
+    294,
+    298,
+    218,
+    219,
+    [
+     "|`DELETE`|/despesas/:id|Apaga Despesa|"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    303,
+    219,
+    224
+   ],
+   [
+    "replace",
+    303,
+    304,
+    224,
+    225,
+    [
+     "|ID|Categoria|.|ID|Categoria|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    225,
+    226
+   ],
+   [
+    "replace",
+    305,
+    312,
+    226,
+    230,
+    [
+     "|1|Alimentação|.|5|Educação|",
+     "|2|Saúde|.|6|Lazer|",
+     "|3|Moradia|.|7|Imprevistos|",
+     "|4|Transporte|.|8|Outros|"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    315,
+    230,
+    233
+   ],
+   [
+    "replace",
+    315,
+    316,
+    233,
+    234,
+    [
+     "|Método|Rotas|Ação|"
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    234,
+    235
+   ],
+   [
+    "replace",
+    317,
+    324,
+    235,
+    237,
+    [
+     "|`GET`|/relatorio|Lista Relatórios|",
+     "|`GET`|/relatorio/05/2023|Busca por mês/ano|"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    327,
+    237,
+    240
+   ],
+   [
+    "replace",
+    327,
+    328,
+    240,
+    241,
+    [
+     "Documentação Swagger"
+    ]
+   ],
+   [
+    "equal",
+    328,
+    333,
+    241,
+    246
+   ],
+   [
+    "delete",
+    333,
+    337,
+    246,
+    246
+   ],
+   [
+    "equal",
+    337,
+    340,
+    246,
+    249
+   ],
+   [
+    "replace",
+    340,
+    342,
+    249,
+    251,
+    [
+     "",
+     "Test Coverage"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    362,
+    251,
+    271
+   ],
+   [
+    "delete",
+    362,
+    363,
+    271,
+    271
+   ],
+   [
+    "equal",
+    363,
+    395,
+    271,
+    303
+   ],
+   [
+    "delete",
+    395,
+    399,
+    303,
+    303
+   ],
+   [
+    "equal",
+    399,
+    406,
+    303,
+    310
+   ],
+   [
+    "delete",
+    406,
+    410,
+    310,
+    310
+   ],
+   [
+    "equal",
+    410,
+    412,
+    310,
+    312
+   ],
+   [
+    "replace",
+    412,
+    418,
+    312,
+    316,
+    [
+     "LinkedIn",
+     "YouTube ",
+     "Blogger ",
+     "GitHub"
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "0552c16e9c86+2": {
+  "fn": "Feliciety02/AIVERA-pro",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "AIVERA Pro logo and name with a PRO badge and a minimal scope radar of the authorized local target"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " AIVERA Pro "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     " The team edition of AIVERA: web security assessment, evidence review, remediation, and reporting across three current roles. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     " <code>PRO edition</code> &nbsp; <code>Version 0.1.0</code> &nbsp; <code>React 19 + Vite 7</code> &nbsp; <code>Express + Prisma + SQLite</code> &nbsp; <code>Three team roles</code> "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    15,
+    8,
+    9,
+    [
+     " Run locally"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    9,
+    10
+   ],
+   [
+    "replace",
+    16,
+    24,
+    10,
+    11,
+    [
+     " Explore the browser demo with synthetic data, or run API mode against an authorized lab target. "
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    11,
+    12
+   ],
+   [
+    "replace",
+    25,
+    26,
+    12,
+    20,
+    [
+     " At a glance &nbsp;·&nbsp;",
+     " App tour &nbsp;·&nbsp;",
+     " Roles &nbsp;·&nbsp;",
+     " How it works &nbsp;·&nbsp;",
+     " Run locally &nbsp;·&nbsp;",
+     " Explore the repository ",
+     "",
+     " PRO · team roles, remediation, retests, and approvals &nbsp;|&nbsp; Need a single-user scanner? See AIVERA Lite "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    31,
+    20,
+    25
+   ],
+   [
+    "replace",
+    31,
+    39,
+    25,
+    29,
+    [
+     " 01 · Scope Projects, authorized targets, boundaries ",
+     " 02 · Assess Recon, scans, checklists, tool output ",
+     " 03 · Verify Evidence, human decisions, risk ",
+     " 04 · Resolve Fixes, retests, approvals, reports "
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    29,
+    32
+   ],
+   [
+    "replace",
+    42,
+    43,
+    32,
+    33,
+    [
+     "These **80 unedited 1440 × 900 screenshots** are a historical tour captured in Microsoft Edge on **November 16, 2026**. They show an earlier five-role interface; the current app uses the three roles described below. They use **browser demo, synthetic data**; empty states reflect the seeded demo data. Select an image to open it at full size. The capture archive lists routes, capture details, and file hashes."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    48,
+    33,
+    38
+   ],
+   [
+    "replace",
+    48,
+    57,
+    38,
+    42,
+    [
+     " Public — Landing page screen in AIVERA 1 · Landing page Platform introduction ",
+     " Public — Sign in screen in AIVERA 2 · Sign in Account access ",
+     "",
+     " Public — Create account screen in AIVERA 3 · Create account New account request "
+    ]
+   ],
+   [
+    "equal",
+    57,
+    62,
+    42,
+    47
+   ],
+   [
+    "replace",
+    62,
+    99,
+    47,
+    72,
+    [
+     " Administrator — Dashboard screen in AIVERA 1 · Dashboard Platform overview ",
+     " Administrator — My work screen in AIVERA 2 · My work Work and activity overview ",
+     "",
+     " Administrator — Security Analytics screen in AIVERA 3 · Security Analytics Assessment trends and metrics ",
+     " Administrator — Projects screen in AIVERA 4 · Projects Assessment projects ",
+     "",
+     " Administrator — Target Management screen in AIVERA 5 · Target Management Authorized targets and scope ",
+     " Administrator — Reconnaissance screen in AIVERA 6 · Reconnaissance Hosts, services, and endpoints ",
+     "",
+     " Administrator — Scan Center screen in AIVERA 7 · Scan Center Scan status and history ",
+     " Administrator — Vulnerability Assessment screen in AIVERA 8 · Vulnerability Assessment Guided security checks ",
+     "",
+     " Administrator — AI Security Analyst screen in AIVERA 9 · AI Security Analyst AI-assisted evidence review ",
+     " Administrator — Findings &amp; Evidence screen in AIVERA 10 · Findings &amp; Evidence Findings and supporting proof ",
+     "",
+     " Administrator — Risk Management screen in AIVERA 11 · Risk Management Risk register and priorities ",
+     " Administrator — Remediation Tracking screen in AIVERA 12 · Remediation Tracking Fixes and retest progress ",
+     "",
+     " Administrator — Reports screen in AIVERA 13 · Reports Assessment reports ",
+     " Administrator — Activity Logs screen in AIVERA 14 · Activity Logs Recorded activity ",
+     "",
+     " Administrator — User Management screen in AIVERA 15 · User Management Accounts and roles ",
+     " Administrator — Integrations screen in AIVERA 16 · Integrations Tool connection status ",
+     "",
+     " Administrator — Settings screen in AIVERA 17 · Settings App preferences "
+    ]
+   ],
+   [
+    "equal",
+    99,
+    104,
+    72,
+    77
+   ],
+   [
+    "replace",
+    104,
+    138,
+    77,
+    100,
+    [
+     " Security Lead — Dashboard screen in AIVERA 1 · Dashboard Review and approval overview ",
+     " Security Lead — My work screen in AIVERA 2 · My work Work and activity overview ",
+     "",
+     " Security Lead — Security Analytics screen in AIVERA 3 · Security Analytics Assessment trends and metrics ",
+     " Security Lead — Projects screen in AIVERA 4 · Projects Assessment projects ",
+     "",
+     " Security Lead — Target Management screen in AIVERA 5 · Target Management Authorized targets and scope ",
+     " Security Lead — Reconnaissance screen in AIVERA 6 · Reconnaissance Hosts, services, and endpoints ",
+     "",
+     " Security Lead — Scan Center screen in AIVERA 7 · Scan Center Scan status and history ",
+     " Security Lead — Vulnerability Assessment screen in AIVERA 8 · Vulnerability Assessment Guided security checks ",
+     "",
+     " Security Lead — AI Security Analyst screen in AIVERA 9 · AI Security Analyst AI-assisted evidence review ",
+     " Security Lead — Findings &amp; Evidence screen in AIVERA 10 · Findings &amp; Evidence Findings and supporting proof ",
+     "",
+     " Security Lead — Risk Management screen in AIVERA 11 · Risk Management Risk register and priorities ",
+     " Security Lead — Remediation Tracking screen in AIVERA 12 · Remediation Tracking Fixes and retest progress ",
+     "",
+     " Security Lead — Reports screen in AIVERA 13 · Reports Assessment reports ",
+     " Security Lead — Activity Logs screen in AIVERA 14 · Activity Logs Recorded activity ",
+     "",
+     " Security Lead — Integrations screen in AIVERA 15 · Integrations Tool connection status ",
+     " Security Lead — Settings screen in AIVERA 16 · Settings App preferences "
+    ]
+   ],
+   [
+    "equal",
+    138,
+    143,
+    100,
+    105
+   ],
+   [
+    "replace",
+    143,
+    177,
+    105,
+    128,
+    [
+     " Security Assessor — Dashboard screen in AIVERA 1 · Dashboard Assessment overview ",
+     " Security Assessor — My work screen in AIVERA 2 · My work Work and activity overview ",
+     "",
+     " Security Assessor — Security Analytics screen in AIVERA 3 · Security Analytics Assessment trends and metrics ",
+     " Security Assessor — Projects screen in AIVERA 4 · Projects Assessment projects ",
+     "",
+     " Security Assessor — Target Management screen in AIVERA 5 · Target Management Authorized targets and scope ",
+     " Security Assessor — Reconnaissance screen in AIVERA 6 · Reconnaissance Hosts, services, and endpoints ",
+     "",
+     " Security Assessor — Scan Center screen in AIVERA 7 · Scan Center Scan status and history ",
+     " Security Assessor — Vulnerability Assessment screen in AIVERA 8 · Vulnerability Assessment Guided security checks ",
+     "",
+     " Security Assessor — AI Security Analyst screen in AIVERA 9 · AI Security Analyst AI-assisted evidence review ",
+     " Security Assessor — Findings &amp; Evidence screen in AIVERA 10 · Findings &amp; Evidence Findings and supporting proof ",
+     "",
+     " Security Assessor — Risk Management screen in AIVERA 11 · Risk Management Risk register and priorities ",
+     " Security Assessor — Remediation Tracking screen in AIVERA 12 · Remediation Tracking Fixes and retest progress ",
+     "",
+     " Security Assessor — Reports screen in AIVERA 13 · Reports Assessment reports ",
+     " Security Assessor — Activity Logs screen in AIVERA 14 · Activity Logs Recorded activity ",
+     "",
+     " Security Assessor — Integrations screen in AIVERA 15 · Integrations Tool connection status ",
+     " Security Assessor — Settings screen in AIVERA 16 · Settings App preferences "
+    ]
+   ],
+   [
+    "equal",
+    177,
+    182,
+    128,
+    133
+   ],
+   [
+    "replace",
+    182,
+    212,
+    133,
+    153,
+    [
+     " Remediation Owner — Dashboard screen in AIVERA 1 · Dashboard Assigned fixes overview ",
+     " Remediation Owner — My work screen in AIVERA 2 · My work Work and activity overview ",
+     "",
+     " Remediation Owner — Security Analytics screen in AIVERA 3 · Security Analytics Assessment trends and metrics ",
+     " Remediation Owner — Projects screen in AIVERA 4 · Projects Assessment projects ",
+     "",
+     " Remediation Owner — Target Management screen in AIVERA 5 · Target Management Authorized targets and scope ",
+     " Remediation Owner — Reconnaissance screen in AIVERA 6 · Reconnaissance Hosts, services, and endpoints ",
+     "",
+     " Remediation Owner — Scan Center screen in AIVERA 7 · Scan Center Scan status and history ",
+     " Remediation Owner — Vulnerability Assessment screen in AIVERA 8 · Vulnerability Assessment Guided security checks ",
+     "",
+     " Remediation Owner — Findings &amp; Evidence screen in AIVERA 9 · Findings &amp; Evidence Findings and supporting proof ",
+     " Remediation Owner — Risk Management screen in AIVERA 10 · Risk Management Risk register and priorities ",
+     "",
+     " Remediation Owner — Remediation Tracking screen in AIVERA 11 · Remediation Tracking Fixes and retest progress ",
+     " Remediation Owner — Reports screen in AIVERA 12 · Reports Assessment reports ",
+     "",
+     " Remediation Owner — Integrations screen in AIVERA 13 · Integrations Tool connection status ",
+     " Remediation Owner — Settings screen in AIVERA 14 · Settings App preferences "
+    ]
+   ],
+   [
+    "equal",
+    212,
+    217,
+    153,
+    158
+   ],
+   [
+    "replace",
+    217,
+    247,
+    158,
+    178,
+    [
+     " Viewer — Dashboard screen in AIVERA 1 · Dashboard Read-only project overview ",
+     " Viewer — My work screen in AIVERA 2 · My work Work and activity overview ",
+     "",
+     " Viewer — Security Analytics screen in AIVERA 3 · Security Analytics Assessment trends and metrics ",
+     " Viewer — Projects screen in AIVERA 4 · Projects Assessment projects ",
+     "",
+     " Viewer — Target Management screen in AIVERA 5 · Target Management Authorized targets and scope ",
+     " Viewer — Reconnaissance screen in AIVERA 6 · Reconnaissance Hosts, services, and endpoints ",
+     "",
+     " Viewer — Scan Center screen in AIVERA 7 · Scan Center Scan status and history ",
+     " Viewer — Vulnerability Assessment screen in AIVERA 8 · Vulnerability Assessment Guided security checks ",
+     "",
+     " Viewer — Findings &amp; Evidence screen in AIVERA 9 · Findings &amp; Evidence Findings and supporting proof ",
+     " Viewer — Risk Management screen in AIVERA 10 · Risk Management Risk register and priorities ",
+     "",
+     " Viewer — Remediation Tracking screen in AIVERA 11 · Remediation Tracking Fixes and retest progress ",
+     " Viewer — Reports screen in AIVERA 12 · Reports Assessment reports ",
+     "",
+     " Viewer — Integrations screen in AIVERA 13 · Integrations Tool connection status ",
+     " Viewer — Settings screen in AIVERA 14 · Settings App preferences "
+    ]
+   ],
+   [
+    "equal",
+    247,
+    250,
+    178,
+    181
+   ],
+   [
+    "replace",
+    250,
+    255,
+    181,
+    186,
+    [
+     "|Current role|Main work|",
+     "|---|---|",
+     "|**Administrator**|Manages access and projects, authorizes websites, signs off high-impact findings, and approves fix closure and final reports|",
+     "|**Security Tester**|Scans authorized websites, reviews evidence, confirms or rejects findings, retests fixes, and drafts reports|",
+     "|**Website Owner**|Works assigned fixes and records what changed and where the tester can check it|"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    266,
+    186,
+    197
+   ],
+   [
+    "replace",
+    266,
+    267,
+    197,
+    198,
+    [
+     "A failed retest returns the task to the owner. Rejected findings do not create fix tasks. AI suggestions never replace a person's decision. See the system design for the detailed workflow."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    289,
+    198,
+    220
+   ],
+   [
+    "replace",
+    289,
+    290,
+    220,
+    221,
+    [
+     "Nmap, ZAP, and AI credentials are optional for local setup. Live assessments require separate configuration and authorization; follow the setup guide and authorized target lab plan."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    293,
+    221,
+    224
+   ],
+   [
+    "replace",
+    293,
+    294,
+    224,
+    225,
+    [
+     "API mode checks role permissions and target scope on assessment actions, requires a human decision on findings, and records supported actions in a tamper-evident activity log. Browser demo records and scans are labelled synthetic or simulated. The project guide describes the controls and current limits in detail."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    225,
+    226
+   ],
+   [
+    "replace",
+    295,
+    301,
+    226,
+    232,
+    [
+     "|Command|Purpose|",
+     "|---|---|",
+     "|`npm run typecheck`|Check frontend and server TypeScript|",
+     "|`npm run test:scan-scope`|Test scan scope and safety rules|",
+     "|`npm run test:e2e`|Test the persisted workflow|",
+     "|`npm run build:api`|Build the API-mode frontend|"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    304,
+    232,
+    235
+   ],
+   [
+    "replace",
+    304,
+    315,
+    235,
+    246,
+    [
+     "|Area|Start here|What you will find|",
+     "|---|---|---|",
+     "|App routes|src/app/router.tsx|Public and role-aware pages|",
+     "|UI screens|src/pages/|Projects, scans, findings, remediation, and reports|",
+     "|Demo state|src/stores/|Synthetic data and browser persistence|",
+     "|API|server/src/routes/|Authentication, workflow, and assessment endpoints|",
+     "|Database|server/prisma/|Prisma schema and migrations|",
+     "|Screenshots|capture archive|Every image shown above|",
+     "|Setup|docs/SETUP.md|Configuration and operating guide|",
+     "|Design|docs/System-Design.md|Architecture and finding lifecycle|",
+     "|Detailed notes|docs/PROJECT_GUIDE.md|Module status, demo walk-through, and implementation limits|"
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "2dfd513799ea+2": {
+  "fn": "danthegoodman1/sqlive",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "Status: every phase in `PLAN.md` is built and tested. SqLive is young and"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    21,
+    11,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "`npm install @danthegoodman/sqlive` (Node.js)."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    29,
+    22,
+    29
+   ],
+   [
+    "replace",
+    29,
+    41,
+    29,
+    30,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    63,
+    30,
+    52
+   ],
+   [
+    "replace",
+    63,
+    67,
+    52,
+    53,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    53,
+    56
+   ],
+   [
+    "replace",
+    70,
+    71,
+    56,
+    57,
+    [
+     " triggers and foreign-key cascades appear in the commit event."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    73,
+    57,
+    59
+   ],
+   [
+    "replace",
+    73,
+    75,
+    59,
+    61,
+    [
+     " default, publishes the table's name in place of its rows",
+     " (React to changes)."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    77,
+    61,
+    63
+   ],
+   [
+    "replace",
+    77,
+    80,
+    63,
+    66,
+    [
+     " `OR ROLLBACK` conflict, and run later statements each in a transaction of its own.",
+     " SqLive refuses those commits, so `write` returns `Error::RolledBack` and publishes",
+     " nothing, even when the closure returns `Ok`."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    66,
+    67
+   ],
+   [
+    "replace",
+    81,
+    82,
+    67,
+    68,
+    [
+     " it did, `write` publishes the event and succeeds; otherwise it returns the error."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    68,
+    69
+   ],
+   [
+    "replace",
+    83,
+    84,
+    69,
+    70,
+    [
+     " lock."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    86,
+    70,
+    72
+   ],
+   [
+    "replace",
+    86,
+    87,
+    72,
+    73,
+    [
+     " `synchronous`, `locking_mode` or `query_only`."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    95,
+    73,
+    81
+   ],
+   [
+    "replace",
+    95,
+    108,
+    81,
+    82,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    131,
+    82,
+    105
+   ],
+   [
+    "replace",
+    131,
+    134,
+    105,
+    108,
+    [
+     " parameter: `=`, `IN (...)`, `<`, `<=`, `>`, `>=`, `BETWEEN`, `IS`, `IS NULL`,",
+     " `IS NOT NULL`. The constant converts by the column's affinity, and text compares",
+     " under the column's collation, or an explicit `BINARY`, `NOCASE` or `RTRIM`."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    135,
+    108,
+    109
+   ],
+   [
+    "replace",
+    135,
+    136,
+    109,
+    110,
+    [
+     " `LIMIT`, rows past the last one in that order cannot change the result."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    110,
+    111
+   ],
+   [
+    "replace",
+    137,
+    139,
+    111,
+    113,
+    [
+     " views, CTEs, compound selects, the nullable side of an outer join, and windows over",
+     " `GROUP BY` or `DISTINCT`."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    144,
+    113,
+    118
+   ],
+   [
+    "replace",
+    144,
+    147,
+    118,
+    121,
+    [
+     " column of each table the query opens, since SQLite matches the join columns without",
+     " reporting them. Row filters still apply. If the query also opens a virtual table or",
+     " a table-valued function, every commit intersects."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    121,
+    122
+   ],
+   [
+    "replace",
+    148,
+    149,
+    122,
+    123,
+    [
+     " external content table, if it has one."
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    123,
+    124
+   ],
+   [
+    "replace",
+    150,
+    153,
+    124,
+    127,
+    [
+     " as `sqlite_sequence`; of a pragma function or `dbstat`, which report the database's",
+     " own state; and of a virtual table whose rows SqLive cannot follow, such as",
+     " `fts5vocab` or a full-text table whose content is a view."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    168,
+    127,
+    142
+   ],
+   [
+    "replace",
+    168,
+    181,
+    142,
+    143,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    199,
+    143,
+    161
+   ],
+   [
+    "replace",
+    199,
+    205,
+    161,
+    162,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    224,
+    162,
+    181
+   ],
+   [
+    "replace",
+    224,
+    225,
+    181,
+    182,
+    [
+     "(Performance)."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    232,
+    182,
+    189
+   ],
+   [
+    "replace",
+    232,
+    249,
+    189,
+    190,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    253,
+    190,
+    194
+   ],
+   [
+    "replace",
+    253,
+    255,
+    194,
+    196,
+    [
+     " commit newer than the query's version. The chat example runs",
+     " the query and the insert under the same lock its loop holds while checking a commit."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    270,
+    196,
+    211
+   ],
+   [
+    "replace",
+    270,
+    271,
+    211,
+    212,
+    [
+     "README documents the API."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    276,
+    212,
+    217
+   ],
+   [
+    "replace",
+    276,
+    284,
+    217,
+    218,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    287,
+    218,
+    221
+   ],
+   [
+    "replace",
+    287,
+    291,
+    221,
+    225,
+    [
+     " readSet, hash }`, and `db.rerun(sql, params, hash)` reports `unchanged`, as in Rust.",
+     " A query reads pages already in memory, so handing it to a thread would cost more",
+     " than running it. `queryAsync` runs one on libuv's thread pool, for queries long",
+     " enough to stall the event loop."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    225,
+    226
+   ],
+   [
+    "replace",
+    292,
+    296,
+    226,
+    230,
+    [
+     " on the calling thread, where each `tx.run` costs microseconds, then commits on the",
+     " database's writer thread, so the event loop runs while the drive syncs. The",
+     " callback may be `async`; its transaction stays open across awaits.",
+     " `db.writeSync` commits on the calling thread."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    230,
+    231
+   ],
+   [
+    "replace",
+    297,
+    300,
+    231,
+    234,
+    [
+     " database, re-runs the subscriptions each commit affects, and yields only results",
+     " whose rows changed. `db.changesSince(version)` is an async iterator of commit",
+     " events, and `ReadSetIndex` is there for apps that run the loop themselves."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    234,
+    235
+   ],
+   [
+    "replace",
+    301,
+    304,
+    235,
+    238,
+    [
+     " unless the database opens with `safeIntegers: true`, which reads every integer as a",
+     " `bigint`. Blobs are `Buffer`s. Errors carry SQLite's code names, such as",
+     " `SQLITE_CONSTRAINT_UNIQUE`, or `ERR_SQLIVE_*` codes such as `ERR_SQLIVE_LAGGED`."
+    ]
+   ],
+   [
+    "equal",
+    304,
+    308,
+    238,
+    242
+   ],
+   [
+    "replace",
+    308,
+    311,
+    242,
+    245,
+    [
+     " transaction's event, as a row or, once the transaction touches more than",
+     " `table_changes` rows of the table, under the table's name in `whole_tables`.",
+     " Versions have no gaps."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    245,
+    246
+   ],
+   [
+    "replace",
+    312,
+    313,
+    246,
+    247,
+    [
+     " value."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    314,
+    247,
+    248
+   ],
+   [
+    "replace",
+    314,
+    320,
+    248,
+    254,
+    [
+     " SQL determines of the result. It may return true for a change that leaves the result",
+     " the same. Where SQL leaves a result open, a fresh run can differ with no intersecting",
+     " event: the order of rows without a complete `ORDER BY`; the rows a `LIMIT` keeps",
+     " without one; a bare column in an aggregate query, which SQLite takes from a row of",
+     " its choosing, as it takes a group's value where a collation makes different values",
+     " equal; and functions that read the clock or draw random numbers."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    321,
+    254,
+    255
+   ],
+   [
+    "replace",
+    321,
+    330,
+    255,
+    264,
+    [
+     " and each value in it with its storage class (reals by their bits). Any difference in",
+     " a column name, a value, a storage class, the row order or the row count changes it.",
+     " The same result hashes the same in every process, so a client can keep the hash, as",
+     " it would an ETag: `to_string()` writes 64 hex digits and `ResultHash::from_hex`",
+     " reads them back, while `as_bytes` and `from_bytes` give the raw 32 bytes. The hash",
+     " covers every column the query returns, including any your mapping ignores. SQLite",
+     " may rename an unnamed expression, such as `count(*)`, between releases, so name",
+     " computed columns with `AS` to keep their hashes stable. A query without a complete",
+     " `ORDER BY` can return the same rows in another order, which counts as a change."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    264,
+    265
+   ],
+   [
+    "replace",
+    331,
+    333,
+    265,
+    267,
+    [
+     " at most `log_capacity` events and `log_bytes` bytes of them, and always its newest",
+     " event, whatever its size."
+    ]
+   ],
+   [
+    "equal",
+    333,
+    334,
+    267,
+    268
+   ],
+   [
+    "replace",
+    334,
+    336,
+    268,
+    270,
+    [
+     " reported an error can still reappear after a crash, without an event; streams from",
+     " before it lag."
+    ]
+   ],
+   [
+    "equal",
+    336,
+    337,
+    270,
+    271
+   ],
+   [
+    "replace",
+    337,
+    338,
+    271,
+    272,
+    [
+     " every open stream lags and the next event sets `schema_changed`."
+    ]
+   ],
+   [
+    "equal",
+    338,
+    339,
+    272,
+    273
+   ],
+   [
+    "replace",
+    339,
+    342,
+    273,
+    276,
+    [
+     " reload what you hold. `intersects` returns true for every read set. If `vacuum`",
+     " fails, it may still have renumbered rowids, so every open stream lags and the next",
+     " write, or the next open, sets `schema_changed`."
+    ]
+   ],
+   [
+    "equal",
+    342,
+    343,
+    276,
+    277
+   ],
+   [
+    "replace",
+    343,
+    346,
+    277,
+    280,
+    [
+     " rowid (`None` for a `WITHOUT ROWID` table, whose key identifies it). `VIRTUAL`",
+     " generated columns are left out. Text that is not valid UTF-8 appears lossily",
+     " converted, though changes to it are still detected exactly."
+    ]
+   ],
+   [
+    "equal",
+    346,
+    347,
+    280,
+    281
+   ],
+   [
+    "replace",
+    347,
+    351,
+    281,
+    285,
+    [
+     " for any `v` below the current version yields `Lagged`, and no read set survives, so",
+     " every live query runs from scratch. `rerun` is that same full query plus a hash",
+     " comparison: pass it the hash a client holds, and an unchanged result sends that",
+     " client no rows."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    352,
+    285,
+    286
+   ],
+   [
+    "replace",
+    352,
+    355,
+    286,
+    289,
+    [
+     " write through it. During a blue/green deploy, move writes to the new process in one",
+     " step: each process learns of the other's commits only at its own next write or",
+     " query, and then lags every open stream."
+    ]
+   ],
+   [
+    "equal",
+    355,
+    359,
+    289,
+    293
+   ],
+   [
+    "replace",
+    359,
+    362,
+    293,
+    296,
+    [
+     " old values the first time, up to `table_changes` rows of a table. Before `COMMIT`,",
+     " `write` reads those rows back to compute net changes, reading a run of consecutive",
+     " rowids in one range scan, then publishes the event once the commit succeeds."
+    ]
+   ],
+   [
+    "equal",
+    362,
+    363,
+    296,
+    297
+   ],
+   [
+    "replace",
+    363,
+    364,
+    297,
+    298,
+    [
+     " for the publish, so `changes_since(result.version)` always succeeds."
+    ]
+   ],
+   [
+    "equal",
+    364,
+    365,
+    298,
+    299
+   ],
+   [
+    "replace",
+    365,
+    371,
+    299,
+    305,
+    [
+     " subqueries, and CTEs. It hears nothing of the columns a `USING` or `NATURAL` join",
+     " matches, so a query that joins that way takes its tables from the b-trees its",
+     " bytecode opens. A SQL parser plans constraints from the `WHERE` clause and a",
+     " `LIMIT` window. Each reader keeps these reads, the plan and the prepared statement",
+     " by SQL text until the schema changes, so a repeated query binds its parameters,",
+     " steps, and adds a bound from the window's last row."
+    ]
+   ],
+   [
+    "equal",
+    371,
+    372,
+    305,
+    306
+   ],
+   [
+    "replace",
+    372,
+    373,
+    306,
+    307,
+    [
+     " constraints, using SQLite's comparison rules."
+    ]
+   ],
+   [
+    "equal",
+    373,
+    374,
+    307,
+    308
+   ],
+   [
+    "replace",
+    374,
+    375,
+    308,
+    309,
+    [
+     " SQLite, in buffered blocks so it can hash several chunks at once."
+    ]
+   ],
+   [
+    "equal",
+    375,
+    393,
+    309,
+    327
+   ],
+   [
+    "replace",
+    393,
+    399,
+    327,
+    333,
+    [
+     "|Workload|SqLive commits/s|SqLive rows/s|rusqlite rows/s|SqLive / rusqlite|",
+     "|---|---:|---:|---:|---:|",
+     "|Insert 1 row per commit|232|232|231|1.00|",
+     "|Insert 1,000 rows per commit|148|147,521|144,276|1.02|",
+     "|Update 1,000 rows per commit|179|178,608|225,373|0.79|",
+     "|Delete 1,000 rows per commit|151|150,899|158,668|0.95|"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    405,
+    333,
+    339
+   ],
+   [
+    "replace",
+    405,
+    411,
+    339,
+    345,
+    [
+     "|Workload on tmpfs|SqLive commits/s|SqLive rows/s|rusqlite rows/s|SqLive / rusqlite|",
+     "|---|---:|---:|---:|---:|",
+     "|Insert 1 row per commit|58,357|58,357|150,333|0.39|",
+     "|Insert 1,000 rows per commit|1,005|1,004,689|1,661,432|0.60|",
+     "|Update 1,000 rows per commit|1,564|1,564,467|8,774,701|0.18|",
+     "|Delete 1,000 rows per commit|1,563|1,563,341|2,723,263|0.57|"
+    ]
+   ],
+   [
+    "equal",
+    411,
+    429,
+    345,
+    363
+   ],
+   [
+    "replace",
+    429,
+    436,
+    363,
+    370,
+    [
+     "|Query|SqLive µs|SqLive queries/s|rusqlite µs|rusqlite queries/s|",
+     "|---|---:|---:|---:|---:|",
+     "|`query`, 1 thread|6.3|158,796|6.5|153,349|",
+     "|`rerun`, unchanged, 1 thread|6.3|158,930|||",
+     "|1 thread, rusqlite holding its statement|||3.6|277,463|",
+     "|`query`, 8 threads||703,957||59,913|",
+     "|`query`, 8 threads, memory statistics off||962,398||951,187|"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    461,
+    370,
+    395
+   ],
+   [
+    "replace",
+    461,
+    464,
+    395,
+    398,
+    [
+     "|Full scan of 120,000 rows|SqLive rows/s|rusqlite rows/s|",
+     "|---|---:|---:|",
+     "|`SELECT * FROM chats`|4.8–5.7 million|6.6–8.8 million|"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    471,
+    398,
+    405
+   ],
+   [
+    "replace",
+    471,
+    474,
+    405,
+    408,
+    [
+     "|OS page cache emptied first|SqLive µs|rusqlite µs|",
+     "|---|---:|---:|",
+     "|`query`, first of each room, 1 thread|12.6–13.0|13.4–15.5|"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    486,
+    408,
+    420
+   ],
+   [
+    "replace",
+    486,
+    490,
+    420,
+    424,
+    [
+     "|Method|Events per second|Affected per event|",
+     "|---|---:|---:|",
+     "|`ReadSetIndex::affected`|114,812|10|",
+     "|`intersects` on every read set|112|10|"
+    ]
+   ],
+   [
+    "equal",
+    490,
+    497,
+    424,
+    431
+   ],
+   [
+    "replace",
+    497,
+    503,
+    431,
+    437,
+    [
+     "|Changes in one event|µs per event|µs per change|Affected per event|",
+     "|---:|---:|---:|---:|",
+     "|1|8.6|8.6|10|",
+     "|100|849|8.5|1,000|",
+     "|1,000|8,167|8.2|10,000|",
+     "|5,000|41,015|8.2|50,000|"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    513,
+    437,
+    447
+   ],
+   [
+    "replace",
+    513,
+    518,
+    447,
+    452,
+    [
+     "|Held|Count|Rust heap|Per item|",
+     "|---|---:|---:|---:|",
+     "|Chat-query read sets, held alone|100,000|37.2 MB|390 bytes|",
+     "|Chat-query read sets in a `ReadSetIndex`|100,000|99.3 MB|1,041 bytes|",
+     "|Retained events, each inserting one chat|4,096|1.7 MB|433 bytes|"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    525,
+    452,
+    459
+   ],
+   [
+    "replace",
+    525,
+    530,
+    459,
+    464,
+    [
+     "|Options|Peak Rust heap|Left in the log|",
+     "|---|---:|---:|",
+     "|Default: 10,000 rows of a table in an event, 64 MiB of events|3.0 MB|4 events, under 1 KB|",
+     "|Every row listed (`table_changes: usize::MAX`)|216 MB|97 MB|",
+     "|Every row listed and no log budget (`log_bytes: usize::MAX`)|374 MB|353 MB|"
+    ]
+   ],
+   [
+    "equal",
+    530,
+    542,
+    464,
+    476
+   ],
+   [
+    "replace",
+    542,
+    543,
+    476,
+    477,
+    [
+     "`chat-load` starts the release build of the chat example, opens"
+    ]
+   ],
+   [
+    "equal",
+    543,
+    547,
+    477,
+    481
+   ],
+   [
+    "replace",
+    547,
+    552,
+    481,
+    486,
+    [
+     "|Rooms × viewers each|Posts/s|Delivered|Delivery p50|p90|p99|Server RSS|Server CPU|",
+     "|---|---:|---:|---:|---:|---:|---:|---:|",
+     "|1,000 × 10|100|30,000 of 30,000|4.6 ms|8.8 ms|35.2 ms|226 MB|38% of a core|",
+     "|10 × 1,000|50|1,500,000 of 1,500,000|6.1 ms|10.6 ms|19.5 ms|221 MB|114% of a core|",
+     "|1,000 × 1|400 asked, 222 reached|6,000 of 6,000|67.0 ms|79.4 ms|125.3 ms|57 MB|16% of a core|"
+    ]
+   ],
+   [
+    "equal",
+    552,
+    555,
+    486,
+    489
+   ],
+   [
+    "replace",
+    555,
+    556,
+    489,
+    490,
+    [
+     " server memory, most of it connection buffers."
+    ]
+   ],
+   [
+    "equal",
+    556,
+    557,
+    490,
+    491
+   ],
+   [
+    "replace",
+    557,
+    559,
+    491,
+    493,
+    [
+     " Asked for more, posts queue, and delivery waits behind them. Batching several posts",
+     " into one commit would raise the ceiling."
+    ]
+   ],
+   [
+    "equal",
+    559,
+    560,
+    493,
+    494
+   ],
+   [
+    "replace",
+    560,
+    562,
+    494,
+    496,
+    [
+     " most twice a second. Sending them on every change took 8.5 cores at 100 posts per",
+     " second with 10,000 viewers, about a million stats events a second."
+    ]
+   ],
+   [
+    "equal",
+    562,
+    568,
+    496,
+    502
+   ],
+   [
+    "replace",
+    568,
+    572,
+    502,
+    506,
+    [
+     "|Chat query, 1 thread|Rust µs|Node µs|`node:sqlite` µs|",
+     "|---|---:|---:|---:|",
+     "|`query`|6.1|7.9|6.0|",
+     "|`rerun`, unchanged|6.1|7.7||"
+    ]
+   ],
+   [
+    "equal",
+    572,
+    580,
+    506,
+    514
+   ],
+   [
+    "replace",
+    580,
+    585,
+    514,
+    519,
+    [
+     "|Throughput|Rust|Node|`node:sqlite`|",
+     "|---|---:|---:|---:|",
+     "|Full scan of 120,000 rows, rows/s|4,972,937|3,639,995|3,094,914|",
+     "|Chat queries on 8 threads, queries/s|674,662|200,820||",
+     "|`affected` over 100,000 read sets, events/s|124,673|107,560||"
+    ]
+   ],
+   [
+    "equal",
+    585,
+    591,
+    519,
+    525
+   ],
+   [
+    "replace",
+    591,
+    597,
+    525,
+    531,
+    [
+     "|Writes on the drive, rows/s|Rust|Node `write`|Node `writeSync`|",
+     "|---|---:|---:|---:|",
+     "|Insert 1 row per commit|239|242|243|",
+     "|Insert 1,000 rows per commit|151,443|121,470|122,623|",
+     "|Update 1,000 rows per commit|193,140|202,161|209,055|",
+     "|Delete 1,000 rows per commit|170,298|161,722|161,283|"
+    ]
+   ],
+   [
+    "equal",
+    597,
+    598,
+    531,
+    532
+   ],
+   [
+    "replace",
+    598,
+    604,
+    532,
+    538,
+    [
+     "|Writes on tmpfs, rows/s|Rust|Node `write`|Node `writeSync`|",
+     "|---|---:|---:|---:|",
+     "|Insert 1 row per commit|58,820|31,596|66,739|",
+     "|Insert 1,000 rows per commit|1,026,990|465,027|559,058|",
+     "|Update 1,000 rows per commit|1,628,531|1,522,088|1,769,155|",
+     "|Delete 1,000 rows per commit|1,648,565|1,421,712|1,628,857|"
+    ]
+   ],
+   [
+    "equal",
+    604,
+    612,
+    538,
+    546
+   ],
+   [
+    "replace",
+    612,
+    616,
+    546,
+    550,
+    [
+     "|Commits by|Timer ticks|Gap p50|p99|Max|",
+     "|---|---:|---:|---:|---:|",
+     "|`write`|3,952|1.06 ms|1.94 ms|2.01 ms|",
+     "|`writeSync`|999|4.03 ms|7.90 ms|9.99 ms|"
+    ]
+   ],
+   [
+    "equal",
+    616,
+    641,
+    550,
+    575
+   ],
+   [
+    "replace",
+    641,
+    642,
+    575,
+    576,
+    [
+     "Two rooms: a chat posted to lobby re-runs its query, while kitchen skips it"
+    ]
+   ],
+   [
+    "equal",
+    642,
+    662,
+    576,
+    596
+   ],
+   [
+    "replace",
+    662,
+    668,
+    596,
+    597,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    668,
+    680,
+    597,
+    609
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "8e093fb1e900+2": {
+  "fn": "bingchenmeng/lab-equipment-borrow-system",
+  "clean_ver": "2",
+  "raw_lines": 12,
+  "ops": [
+   [
+    "equal",
+    0,
+    12,
+    0,
+    12
+   ],
+   [
+    "replace",
+    12,
+    26,
+    12,
+    13,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    74,
+    13,
+    61
+   ],
+   [
+    "replace",
+    74,
+    79,
+    61,
+    66,
+    [
+     "|角色|用户名|密码|",
+     "|---|---|---|",
+     "|学生|student|student123|",
+     "|教师|teacher|teacher123|",
+     "|管理员|admin|admin123|"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    93,
+    66,
+    80
+   ],
+   [
+    "replace",
+    93,
+    103,
+    80,
+    90,
+    [
+     "|变量|默认值|说明|",
+     "|---|---|---|",
+     "|`DB_HOST`|127.0.0.1|数据库地址|",
+     "|`DB_PORT`|5432|数据库端口|",
+     "|`DB_NAME`|lab_equipment|业务库|",
+     "|`DB_ADMIN_NAME`|postgres|建库时连接的管理库|",
+     "|`DB_USER`|gaussdb|数据库用户|",
+     "|`DB_PASSWORD`|App@12345|数据库密码|",
+     "|`SECRET_KEY`|dev-only-change-me|Flask 会话密钥|",
+     "|`PORT`|8000|Web 端口|"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    107,
+    90,
+    94
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

@@ -39437,5 +39437,4663 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "781b14124621+2": {
+  "fn": "screentinker/screentinker",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " ScreenTinker dashboard showing online displays with playlist assignments"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    13,
+    4,
+    9,
+    [
+     " Live demo ·",
+     " API reference ·",
+     " Self-hosting guide ·",
+     " Discord ·",
+     " What's new in 2.1 (video)"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    20,
+    9,
+    16
+   ],
+   [
+    "replace",
+    20,
+    24,
+    16,
+    20,
+    [
+     "**Hosted version:** screentinker.com — free tier available, no credit card required.",
+     "**Guides:** What is digital signage? · Open-source digital signage · Self-hosting guide",
+     "**Community:** Discord",
+     "**What's new in 2.1:** watch the release video — every scene in it is a real ScreenTinker slide, played on a real ScreenTinker screen."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    20,
+    24
+   ],
+   [
+    "replace",
+    28,
+    29,
+    24,
+    25,
+    [
+     "- **Slides** — a built-in slide editor: build decks of slides with templates, fields, and per-element entrance animations, an optional voiceover per slide and a music bed across the deck, then publish a deck straight to a playlist. (The 2.1 launch video is itself a ScreenTinker deck.)"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    33,
+    25,
+    29
+   ],
+   [
+    "replace",
+    33,
+    35,
+    29,
+    31,
+    [
+     "- **Live video & Talk** — optional WebRTC path via a go2rtc sidecar: sub-second live video of what a screen is actually playing (one screen watched by many dashboards without re-encoding), plus **Talk** — one-way announce or two-way intercom to a single screen, and one-way PA broadcast to a whole group or workspace, with an optional operator webcam shown fullscreen. Off by default and enabled per organization; an org can bring its own TURN/STUN. See `docs/live-video.md`",
+     "- **Live TV / IPTV & camera feeds** — play a **live stream on a screen** as an ordinary playlist item: an IPTV/TV channel over **HLS** (`.m3u8`, every player type), or an **RTSP** camera/NVR on native Android (lowest latency). On an Android TV box with an HDMI input (Fire TV Cube), the box's own **HDMI IN** plays as an item too: full screen or in a zone, with logos and lower-thirds layered on top. The screen opens the URL itself, so it can be a LAN address and the server never ingests or restreams it — a channel on 40 screens is 40 pulls from your source, not 40 through ScreenTinker. Capability-gated per transport, so a player only receives a stream it can decode. See `docs/live-playback.md`"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    31,
+    33
+   ],
+   [
+    "replace",
+    37,
+    40,
+    33,
+    36,
+    [
+     "- **Device-side REST** — make a **screen** perform an HTTP request from **its own network**, so a LAN target is reachable at all: a PLC, a sensor, a local Home Assistant on the shop's `192.168.x.x` that the ScreenTinker server has no route to. Nothing is proxied through the server. Up to 64 KiB of the response comes back for the dashboard to show. ⚠️ Only `http://`/`https://` — `file://` and `content://` are refused, because the boundary worth defending is not \"which host\" but \"is this still an HTTP fetch or has it become a local file read\". Cloud metadata addresses are refused too, a hostname that resolves to one is caught by re-checking and pinning the resolved address, and redirects are not followed. ⚠️ Deliberately **not** a mesh command: a hub must not be able to aim someone else's panel at addresses inside their private network. See `docs/android-troubleshooting.md`",
+     "- **Display power schedules** — blank the **screen** on a weekly clock (\"off 22:00–06:00, Mon–Fri\") to save backlight hours, per device or per group, with device-level overriding group-level as everywhere else. The panel keeps running the whole time — playlists, downloads, heartbeats and remote control all continue, and waking it is instant — so this is **not** the same as switching the device off, which ScreenTinker deliberately does not schedule (see `docs/android-troubleshooting.md`). Windows are evaluated **on the player** against its own timezone, so a screen sleeps and wakes on time with the network down. Android today; other players accept and store the schedule and report it as unsupported until their local evaluator lands",
+     "- **Widgets** — clocks, weather, RSS tickers, text/HTML, webpages, **social walls** (moderated posts from Instagram, Facebook, YouTube, X, Bluesky and Mastodon — see `docs/social-feeds.md`), and Directory Board (scrolling lobby tenant/room/staff directories with dark/light themes, category management, and anti-burn-in motion)"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    54,
+    36,
+    50
+   ],
+   [
+    "replace",
+    54,
+    55,
+    50,
+    51,
+    [
+     "- **Storage backends** — keep media on local disk (the default, unchanged), **Amazon S3 or any S3-compatible store** (MinIO, Garage, Ceph RGW, SeaweedFS, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces), or **Azure Blob** — instance-wide from env, or per organization so an MSP customer's media stays in their own account. Attach an existing bucket and import from it by reference or copy. Moving media between backends is live: files are copied and verified, both copies serve until you switch, and old copies are removed only when you say so — screens keep playing throughout. Players still just fetch a URL: a presigned link when the screen can reach the bucket, otherwise the server streams it, so air-gapped screens keep working. See `docs/storage.md`"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    61,
+    51,
+    57
+   ],
+   [
+    "replace",
+    61,
+    63,
+    57,
+    59,
+    [
+     "- **Public REST API** — scoped personal access tokens (`read` / `write` / `full`) over the same resources the dashboard uses, workspace-confined by construction. Documented as an OpenAPI 3.1 contract (`docs/openapi.yaml`) and browsable on any instance at `/docs` (served locally, no CDN, so it works air-gapped)",
+     "- **Node Mesh** — link ScreenTinker servers together so one dashboard can watch many. A site server reports upward to a hub over a consent-scoped link; a hub can relay content back down to a customer's server. Data flows up by default and nothing flows down uninvited: every write is a *request* the receiving server decides on against its own grant. See Node Mesh below"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    59,
+    60
+   ],
+   [
+    "replace",
+    64,
+    65,
+    60,
+    61,
+    [
+     "- **Embedded, E-Paper, Smart LED & RGB LCD Displays** — server-side renderer for low-power MCUs (ESP32-S3/C6/C3, Seeed Studio reTerminal Sticky & E-Series E1001–E1004, Seeed Studio XIAO Smart RGB LED strip & matrix controllers, Elecrow CrowPanel 4.3\" RGB LCD, Waveshare e-paper, SPI TFTs). Delivers pre-dithered 1-bit bitstreams, 4-level grayscale (`x-epd-gray4`), 6-color Spectra 6 (`x-epd-spectra6`), 16-level grayscale (`x-epd-gray16`), unquantized 24-bit RGB888 (`raw` for WS2812B/SK6812 LED matrices with dynamic parametric dimensions), 16-bit RGB565 (`raw` for high-color parallel/SPI LCDs), BMP, JPEG, or PNG over HTTP with ETag/304 caching, panel-stated orientation/rotation (`0°`/`90°`/`180°`/`270°`), battery & environmental telemetry (`SHT40` temp/humidity, USB/battery power source), diagnostic log uploads, and operator-started OTA firmware updates for Seeed panels from binaries this server hosts (SHA-256-verified). See `docs/embedded-renderer.md`"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    85,
+    61,
+    81
+   ],
+   [
+    "replace",
+    85,
+    86,
+    81,
+    82,
+    [
+     "|Role|Scope|Cap|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    82,
+    83
+   ],
+   [
+    "replace",
+    87,
+    93,
+    83,
+    89,
+    [
+     "|`platform_admin`|every workspace in the system|full read/write (via acting-as on workspaces they're not a direct member of)|",
+     "|`org_owner`|one organization|billing + delete + admin within all workspaces in the org|",
+     "|`org_admin`|one organization|admin within all workspaces in the org (no billing)|",
+     "|`workspace_admin`|one workspace|manage members, rename, full read/write|",
+     "|`workspace_editor`|one workspace|create/edit content, devices, playlists, schedules; no member changes|",
+     "|`workspace_viewer`|one workspace|read-only|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    111,
+    89,
+    107
+   ],
+   [
+    "replace",
+    111,
+    116,
+    107,
+    112,
+    [
+     "|Variable|Meaning|",
+     "|---|---|",
+     "|`MESH_ACCEPT_ENROLLMENT`|This server may host others (it can hand out pairing codes)|",
+     "|`MESH_ALLOW_UPLINK`|This server may report to another one|",
+     "|`MESH_MAX_DEPTH`|How deep a chain may be (default `2`)|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    139,
+    112,
+    135
+   ],
+   [
+    "replace",
+    139,
+    140,
+    135,
+    136,
+    [
+     "docs/scale-out.md."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    155,
+    136,
+    151
+   ],
+   [
+    "replace",
+    155,
+    156,
+    151,
+    152,
+    [
+     "the Roku guide."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    163,
+    152,
+    159
+   ],
+   [
+    "replace",
+    163,
+    164,
+    159,
+    160,
+    [
+     "signature, and it does self-update; see docs/webos-player.md. The"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    166,
+    160,
+    162
+   ],
+   [
+    "replace",
+    166,
+    167,
+    162,
+    163,
+    [
+     "a kiosk and it has not been certified on hardware; see docs/vega-player.md."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    178,
+    163,
+    174
+   ],
+   [
+    "replace",
+    178,
+    179,
+    174,
+    175,
+    [
+     " rather than crash-looping; see Upgrading to 3.0. `.nvmrc` pins the major."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    175,
+    178
+   ],
+   [
+    "replace",
+    182,
+    186,
+    178,
+    182,
+    [
+     " (`sudo apt-get install ffmpeg` / `brew install ffmpeg`). Without it, videos upload and",
+     " play fine but show no thumbnail in the content library. The Docker image includes it.",
+     " The server logs a `[MEDIA]` line at startup telling you whether it was found, and",
+     " backfills missing thumbnails automatically once ffmpeg appears after a restart."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    182,
+    183
+   ],
+   [
+    "replace",
+    187,
+    189,
+    183,
+    185,
+    [
+     " The Docker image does not include them; see Broadcast streaming in Docker",
+     " for the small \"-av\" image that adds them, or install them on the host for a systemd install."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    192,
+    185,
+    188
+   ],
+   [
+    "replace",
+    192,
+    193,
+    188,
+    189,
+    [
+     "**Docker** is the simplest way to run it: see Running ScreenTinker with Docker for compose, HTTPS, the Android APK, backups and upgrades. From source:"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    211,
+    189,
+    207
+   ],
+   [
+    "replace",
+    211,
+    212,
+    207,
+    208,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    208,
+    209
+   ],
+   [
+    "replace",
+    213,
+    251,
+    209,
+    247,
+    [
+     "|`PORT`|HTTP port|`3001`|",
+     "|`HTTPS_PORT`|HTTPS port (used when SSL certs are present)|`3443`|",
+     "|`NODE_ENV`|Runtime env (`production` enables Express production optimizations + stricter error handling)|_(none)_|",
+     "|`SELF_HOSTED`|First user gets all features unlocked|`false`|",
+     "|`OUTBOUND_ALLOW_HOSTS`|Hosts, `*.suffixes`, IPs or CIDRs that calendars, data sources, webhooks, OIDC and AI may reach on a private network (refused by default). Cloud metadata stays blocked. See Outbound requests.|_(none)_|",
+     "|`OUTBOUND_ALLOW_PRIVATE`|Open every private-network range at once (single-tenant installs)|`false`|",
+     "|`HIDE_BILLING`|Hide the Subscription nav item + billing view; `#/billing` redirects to the dashboard (UI-only, opt-in)|`false`|",
+     "|`DISABLE_REGISTRATION`|Block new account creation (including OAuth auto-signup). First-user setup on an empty DB is still allowed.|`false`|",
+     "|`DISABLE_HOMEPAGE`|Redirect `/` to `/app` instead of serving the marketing landing page. For internal-only self-hosted deployments.|`false`|",
+     "|`VIEW_ONLY_ENABLED`|View-only display links (`/view/<token>`). Each display is still off until a workspace admin turns it on. `false` removes the feature from the instance — see View-only display access.|`true` when `SELF_HOSTED=true`, else `false`|",
+     "|`VIEW_TRUSTED_PROXIES`|Comma-separated proxy addresses/CIDRs whose `X-Forwarded-For` the view-only **network** check believes. Unset = only the TCP peer counts.|unset|",
+     "|`WIFI_ALLOW_INSECURE`|Send screens their Wi-Fi passwords over a connection that is **not** HTTPS. ⚠️ Only for an install on a LAN you trust end to end; logged at every start. See Wi-Fi networks of a screen.|`false`|",
+     "|`APP_URL`|Your public URL (used for Stripe callbacks and invite-accept URLs in emailed invites)|_(none)_|",
+     "|`JWT_SECRET`|JWT signing key, also the source of the key that encrypts saved secrets. Auto-generated into `certs/.jwt_secret` if not set. ⚠️ Changing it later signs everyone out and makes saved secrets unreadable; the server warns at boot if it changed.|_(auto)_|",
+     "|`SSL_CERT`|Path to SSL certificate|`server/certs/cert.pem`|",
+     "|`SSL_KEY`|Path to SSL private key|`server/certs/key.pem`|",
+     "|`PING_INTERVAL`|Socket.IO Engine.IO ping interval (ms). Raise for slow TV WebKits that miss pongs under decode load.|`30000`|",
+     "|`PING_TIMEOUT`|Socket.IO Engine.IO pong wait (ms). Lower = faster dead-socket detection; higher = more forgiving of laggy clients.|`30000`|",
+     "|`HEARTBEAT_INTERVAL`|App-level offline-checker frequency (ms). How often the server sweeps the device list looking for stale heartbeats.|`10000`|",
+     "|`HEARTBEAT_TIMEOUT`|How long without an app-level heartbeat (ms) before marking a device offline. Raise for slow/jittery networks.|`45000`|",
+     "|`RATE_LIMIT_BACKSTOP`|Global abuse backstop: requests per minute allowed for ONE credential (dashboard session, API token, device token), wherever it connects from. Sits above the per-endpoint limits (login, uploads, MCP...), which are unchanged. Static assets, content downloads, `/download/*` and socket.io are never counted. `0` turns the backstop off entirely.|`6000`|",
+     "|`RATE_LIMIT_BACKSTOP_ANON`|The same backstop for requests with no credential: per minute, per client IP, or per IP + device for player requests that name their device (`?device=`, `?device_id=`). Many panels behind one NAT do not share a bucket once they carry a token or device id. `0` stops limiting anonymous requests (credentialed ones still use `RATE_LIMIT_BACKSTOP`). A 429 carries `Retry-After` and `RateLimit` headers.|`6000`|",
+     "|`RATE_LIMIT_CONTENT`|Content-library writes per minute, per client IP and endpoint: moving, renaming, tagging, deleting and starting an upload. Reads and the chunks of an upload already in progress are not counted. Raise it if several people behind one NAT do bulk library work and see \"Too many requests, try again later\". `0` turns this limit off (`RATE_LIMIT_BACKSTOP` still applies).|`30`|",
+     "|`RATE_LIMIT_UPLOAD_CHUNKS`|Requests per minute, per client IP, for uploads already in progress (each 1 MB chunk is one request, sent one after another). The default is about 20 MB/s per IP, which a fast LAN upload can exceed: raise it, or `0` to turn this limit off (`RATE_LIMIT_BACKSTOP` still applies). Starting an upload counts against `RATE_LIMIT_CONTENT`, not this.|`1200`|",
+     "|`MAX_FILE_SIZE`|Largest upload the server will accept. Bytes, or a suffix (`2GB`, `1500MB`). **A reverse proxy caps this independently** — see below.|`500MB`|",
+     "|`COMMAND_QUEUE_TTL_MS`|How long the server holds commands and playlist-updates for a device that's offline at emit time (ms). Flushed in order on reconnect within this window; dropped past TTL.|`30000`|",
+     "|`OTA_ALLOW_MANAGED_DEVICES`|Let Android players self-update even when an MDM/DPC owns the device. Off by default — see below before enabling.|`0`|",
+     "|`MESH_ACCEPT_ENROLLMENT`|Let other ScreenTinker servers report to this one. Off means the hub API is not mounted at all — see Node Mesh.|`false`|",
+     "|`MESH_ALLOW_UPLINK`|Let this server report to another one.|`false`|",
+     "|`MESH_MAX_DEPTH`|Longest chain of linked servers.|`2`|",
+     "|`MESH_MIN_NODE_VERSION`|Oldest peer version this server will pair with.|`2.0.0-0`|",
+     "|`PRIMARY_URL`|On a replica: where writes for copied workspaces are forwarded. No default — unset, a replica is read-only. See Scale-out.|unset|",
+     "|`PRIMARY_REDIRECT`|Answer those writes with a `307` to `PRIMARY_URL` instead of proxying. Only behind one load balancer.|`false`|",
+     "|`MCP_CORS_ORIGINS`|Browser origins allowed to call `/mcp` cross-origin, comma-separated (e.g. `http://localhost:6274` for the MCP Inspector in direct mode). Unset means no CORS on `/mcp`; native and server-side MCP clients need none.|unset|",
+     "|`PLUGINS_ENABLED`|Load the plugin system (widget types, data-source resolvers, optional routes). Off by default and invisible — see Plugins.|unset|",
+     "|`PLUGINS_DIR`|Operator-installed plugins. Survives `git pull`.|`$DATA_DIR/plugins`|",
+     "|`PLUGIN_INBOX_DIR`|Quarantine for uploaded plugin zips. Not a plugin root.|`$DATA_DIR/plugin-inbox`|",
+     "|`BUNDLED_PLUGINS_DIR`|Read-only sample plugins shipped with the app.|`plugins/` in the repo|"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    267,
+    247,
+    263
+   ],
+   [
+    "replace",
+    267,
+    270,
+    263,
+    266,
+    [
+     " the MDM has delegated `DELEGATION_PACKAGE_INSTALLATION` to it, Android still raises a confirm",
+     " dialog that somebody (or an accessibility service) has to accept. If installs are failing *with*",
+     " an MDM present, delegating that scope is usually the real fix — not this flag."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    271,
+    266,
+    267
+   ],
+   [
+    "replace",
+    271,
+    272,
+    267,
+    268,
+    [
+     " `allow_managed` honour it. Older players keep standing down regardless."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    279,
+    268,
+    275
+   ],
+   [
+    "replace",
+    279,
+    280,
+    275,
+    276,
+    [
+     " self-update, by design."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    282,
+    276,
+    278
+   ],
+   [
+    "replace",
+    282,
+    283,
+    278,
+    279,
+    [
+     " things, on purpose:"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    279,
+    280
+   ],
+   [
+    "replace",
+    284,
+    292,
+    280,
+    288,
+    [
+     " - After **3** failed installs the display **flags itself as needing attention** in the dashboard.",
+     " A human is demonstrably required by then, so it says so early rather than at the end.",
+     " - It **keeps retrying anyway**, up to 40 attempts. Attempts after the first are close to free —",
+     " the APK is downloaded and signature-checked once and then reused from cache, so retry number",
+     " twelve pulls no bytes.",
+     " - Past that it settles to about **one attempt a day**, indefinitely. It never gives up for good,",
+     " and a new version clears the count — so a display stuck for a week still picks up the next",
+     " release on its own."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    288,
+    289
+   ],
+   [
+    "replace",
+    293,
+    294,
+    289,
+    290,
+    [
+     " The flag is what to watch for. Silence is not the signal."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    307,
+    290,
+    303
+   ],
+   [
+    "replace",
+    307,
+    308,
+    303,
+    304,
+    [
+     " `ScreenTinker.apk` — `/data/` in a container, or the install root)."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    304,
+    305
+   ],
+   [
+    "replace",
+    309,
+    313,
+    305,
+    309,
+    [
+     " the version — e.g. `1.9.27-rc1`. This is required. The server cannot read the version out of an",
+     " APK cheaply, and advertising a version that does not match the bytes it serves is how update",
+     " loops start, so **a beta with no declared version is ignored entirely** and opted-in displays",
+     " keep getting the stable build."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    335,
+    309,
+    331
+   ],
+   [
+    "replace",
+    335,
+    336,
+    331,
+    332,
+    [
+     " in order to *clear* it, change the playlist after re-pairing rather than before."
+    ]
+   ],
+   [
+    "equal",
+    336,
+    337,
+    332,
+    333
+   ],
+   [
+    "replace",
+    337,
+    341,
+    333,
+    337,
+    [
+     " be defeatable by deleting the display and pairing again. Use **Unblock** — that clears the stored",
+     " block as well as the live one. (Before 1.9.25, Unblock only cleared the live one and the block came",
+     " back on the next re-pair; if you have a display that refuses to pair for no visible reason, unblock",
+     " it once on this version.)"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    349,
+    337,
+    345
+   ],
+   [
+    "replace",
+    349,
+    350,
+    345,
+    346,
+    [
+     " default is 1MB, and a typical signage deployment sets 500M. Raise it to match:"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    356,
+    346,
+    352
+   ],
+   [
+    "replace",
+    356,
+    358,
+    352,
+    354,
+    [
+     " 413 at the edge, before your server is involved. Large uploads need a plan that allows them,",
+     " or a route that bypasses the proxy."
+    ]
+   ],
+   [
+    "equal",
+    358,
+    372,
+    354,
+    368
+   ],
+   [
+    "replace",
+    372,
+    373,
+    368,
+    369,
+    [
+     "enable + restart still required. See **docs/plugins.md**. Bundled samples:"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    381,
+    369,
+    377
+   ],
+   [
+    "replace",
+    381,
+    382,
+    377,
+    378,
+    [
+     "**docs/local-ai-setup.md**."
+    ]
+   ],
+   [
+    "equal",
+    382,
+    385,
+    378,
+    381
+   ],
+   [
+    "replace",
+    385,
+    386,
+    381,
+    382,
+    [
+     "Off by default. With a go2rtc sidecar and a"
+    ]
+   ],
+   [
+    "equal",
+    386,
+    399,
+    382,
+    395
+   ],
+   [
+    "replace",
+    399,
+    400,
+    395,
+    396,
+    [
+     "**docs/live-video.md**."
+    ]
+   ],
+   [
+    "equal",
+    400,
+    401,
+    396,
+    397
+   ],
+   [
+    "replace",
+    401,
+    402,
+    397,
+    398,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    402,
+    403,
+    398,
+    399
+   ],
+   [
+    "replace",
+    403,
+    409,
+    399,
+    405,
+    [
+     "|`LIVE_VIDEO_ENABLED`|Master switch for live video. Also enable per workspace + per device.|`false`|",
+     "|`TALK_ENABLED`|Master switch for Talk (voice intercom / PA). Then enable per organization under Admin → Organizations.|`false`|",
+     "|`GO2RTC_URL`|The sidecar's API, reached over the compose network only (never exposed to the browser).|`http://go2rtc:1984`|",
+     "|`GO2RTC_API_TOKEN`|Shared secret if you protect go2rtc's API; must match `go2rtc.yaml`.|_(none)_|",
+     "|`GO2RTC_STUN_URLS`|Comma-separated STUN servers; a public STUN helps most NATs.|`stun:stun.l.google.com:19302`|",
+     "|`GO2RTC_TURN_URL` / `_USER` / `_PASS`|TURN relay, only needed when UDP 8555 and host candidates are both unreachable.|_(none)_|"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    418,
+    405,
+    414
+   ],
+   [
+    "replace",
+    418,
+    419,
+    414,
+    415,
+    [
+     "VP8/VP9-capable image in `docker/go2rtc-vp8/` (a"
+    ]
+   ],
+   [
+    "equal",
+    419,
+    426,
+    415,
+    422
+   ],
+   [
+    "replace",
+    426,
+    427,
+    422,
+    423,
+    [
+     "1. Create a Stripe account"
+    ]
+   ],
+   [
+    "equal",
+    427,
+    429,
+    423,
+    425
+   ],
+   [
+    "replace",
+    429,
+    433,
+    425,
+    429,
+    [
+     " - `checkout.session.completed`",
+     " - `customer.subscription.updated`",
+     " - `customer.subscription.deleted`",
+     " - `invoice.payment_failed`"
+    ]
+   ],
+   [
+    "equal",
+    433,
+    439,
+    429,
+    435
+   ],
+   [
+    "replace",
+    439,
+    440,
+    435,
+    436,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    440,
+    441,
+    436,
+    437
+   ],
+   [
+    "replace",
+    441,
+    444,
+    437,
+    440,
+    [
+     "|`STRIPE_SECRET_KEY`|Your Stripe secret key (`sk_live_...` or `sk_test_...`)|",
+     "|`STRIPE_WEBHOOK_SECRET`|Webhook signing secret (`whsec_...`)|",
+     "|`APP_URL`|Your public URL (e.g. `https://signage.yourcompany.com`)|"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    462,
+    440,
+    458
+   ],
+   [
+    "replace",
+    462,
+    463,
+    458,
+    459,
+    [
+     "> **Setting it up?** **docs/sso-setup.md** is the step-by-step guide — Google and"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    487,
+    459,
+    483
+   ],
+   [
+    "replace",
+    487,
+    488,
+    483,
+    484,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    489,
+    484,
+    485
+   ],
+   [
+    "replace",
+    489,
+    494,
+    485,
+    490,
+    [
+     "|`GOOGLE_CLIENT_ID`|OAuth 2.0 client ID from Google Cloud Console|",
+     "|`GOOGLE_CLIENT_SECRET`|Optional — PKCE means a public client works|",
+     "|`MICROSOFT_CLIENT_ID`|Application (client) ID from the Azure portal|",
+     "|`MICROSOFT_TENANT_ID`|**Your tenant GUID — required.** `common`/`organizations` are refused|",
+     "|`MICROSOFT_CLIENT_SECRET`|Required in practice — register the redirect URI under the **Web** platform, which Entra treats as a confidential client. A **SPA** registration is rejected at the token endpoint, because this exchange runs server-side and sends no browser `Origin`|"
+    ]
+   ],
+   [
+    "equal",
+    494,
+    506,
+    490,
+    502
+   ],
+   [
+    "replace",
+    506,
+    507,
+    502,
+    503,
+    [
+     "nOAuth: any tenant admin can set an arbitrary, unverified"
+    ]
+   ],
+   [
+    "equal",
+    507,
+    517,
+    503,
+    513
+   ],
+   [
+    "replace",
+    517,
+    521,
+    513,
+    514,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    521,
+    652,
+    514,
+    645
+   ],
+   [
+    "replace",
+    652,
+    653,
+    645,
+    646,
+    [
+     " password that is going to be refused and then send them to reset it;"
+    ]
+   ],
+   [
+    "equal",
+    653,
+    654,
+    646,
+    647
+   ],
+   [
+    "replace",
+    654,
+    655,
+    647,
+    648,
+    [
+     " because the page must not tell a user to fix a credential that is not the problem;"
+    ]
+   ],
+   [
+    "equal",
+    655,
+    656,
+    648,
+    649
+   ],
+   [
+    "replace",
+    656,
+    659,
+    649,
+    652,
+    [
+     " Microsoft. Those belong to the operator and are not domain-restricted, so leaving them available",
+     " would be a side door straight past the customer's MFA — blocking passwords while leaving",
+     " \"Continue with Google\" is not requiring single sign-on, it is renaming the bypass."
+    ]
+   ],
+   [
+    "equal",
+    659,
+    693,
+    652,
+    686
+   ],
+   [
+    "replace",
+    693,
+    694,
+    686,
+    687,
+    [
+     " are rolling back because something is already wrong;"
+    ]
+   ],
+   [
+    "equal",
+    694,
+    695,
+    687,
+    688
+   ],
+   [
+    "replace",
+    695,
+    697,
+    688,
+    690,
+    [
+     " uses the built-in `node:sqlite` where the Node has it, and otherwise stops with \"upgrade Node\"",
+     " instead of letting the module crash the process."
+    ]
+   ],
+   [
+    "equal",
+    697,
+    698,
+    690,
+    691
+   ],
+   [
+    "replace",
+    698,
+    702,
+    691,
+    695,
+    [
+     " new release's lockfile arrives but its packages do not. Without the version check the server ran",
+     " on the old ones, and with them the old security bugs; now it updates them on that first restart.",
+     " It runs `npm install --omit=dev` on a production tree and leaves a developer's dev packages",
+     " alone. If the service user has no writable home, npm's cache goes in `.npm-cache` beside `server/`."
+    ]
+   ],
+   [
+    "equal",
+    702,
+    710,
+    695,
+    703
+   ],
+   [
+    "replace",
+    710,
+    711,
+    703,
+    704,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    711,
+    712,
+    704,
+    705
+   ],
+   [
+    "replace",
+    712,
+    713,
+    705,
+    706,
+    [
+     "|`EMAIL_TRANSPORT`|`graph` (Microsoft Graph) or `smtp` (any mail server)|`graph`|"
+    ]
+   ],
+   [
+    "equal",
+    713,
+    720,
+    706,
+    713
+   ],
+   [
+    "replace",
+    720,
+    721,
+    713,
+    714,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    721,
+    722,
+    714,
+    715
+   ],
+   [
+    "replace",
+    722,
+    727,
+    715,
+    720,
+    [
+     "|`GRAPH_TENANT_ID`|Microsoft Azure AD tenant ID|",
+     "|`GRAPH_CLIENT_ID`|Azure AD app registration client ID|",
+     "|`GRAPH_CLIENT_SECRET`|Azure AD app registration client secret|",
+     "|`GRAPH_SENDER_EMAIL`|Mailbox to send from (must be a valid mailbox or alias in the tenant)|",
+     "|`GRAPH_SENDER_NAME`|Display name shown in the email `From` field (defaults to `ScreenTinker`)|"
+    ]
+   ],
+   [
+    "equal",
+    727,
+    739,
+    720,
+    732
+   ],
+   [
+    "replace",
+    739,
+    740,
+    732,
+    733,
+    [
+     "Send via any standard mail server (Postfix, Gmail, Mailgun, SendGrid, a corporate relay, …) using nodemailer. Ideal for self-hosters without an Azure/M365 setup."
+    ]
+   ],
+   [
+    "equal",
+    740,
+    741,
+    733,
+    734
+   ],
+   [
+    "replace",
+    741,
+    742,
+    734,
+    735,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    742,
+    743,
+    735,
+    736
+   ],
+   [
+    "replace",
+    743,
+    749,
+    736,
+    742,
+    [
+     "|`SMTP_HOST`|Mail server hostname (e.g. `mail.example.com`)|_(required)_|",
+     "|`SMTP_PORT`|Port — `587` for STARTTLS, `465` for implicit TLS|_(required)_|",
+     "|`SMTP_SECURE`|`true` = implicit TLS (465); `false` = STARTTLS (587)|`false`|",
+     "|`SMTP_USER`|Auth username. Omit (with `SMTP_PASSWORD`) for an unauthenticated relay|_(none)_|",
+     "|`SMTP_PASSWORD`|Auth password. Required **if** `SMTP_USER` is set|_(none)_|",
+     "|`SMTP_FROM`|From address — `Name <addr@example.com>` or `addr@example.com`|_(required; falls back to `SMTP_USER`)_|"
+    ]
+   ],
+   [
+    "equal",
+    749,
+    756,
+    742,
+    749
+   ],
+   [
+    "replace",
+    756,
+    760,
+    749,
+    750,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    760,
+    768,
+    750,
+    758
+   ],
+   [
+    "replace",
+    768,
+    769,
+    758,
+    759,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    769,
+    770,
+    759,
+    760
+   ],
+   [
+    "replace",
+    770,
+    771,
+    760,
+    761,
+    [
+     "|`GRAPH_DEV_RESTRICT_TO`|Comma-separated allow-list of recipient emails (applies to **both** transports). When set, sends to addresses **not** in the list are suppressed (logged but never delivered).|"
+    ]
+   ],
+   [
+    "equal",
+    771,
+    780,
+    761,
+    770
+   ],
+   [
+    "replace",
+    780,
+    781,
+    770,
+    771,
+    [
+     "> **Running one day to day?** **docs/operations.md** is the runbook —"
+    ]
+   ],
+   [
+    "equal",
+    781,
+    793,
+    771,
+    783
+   ],
+   [
+    "replace",
+    793,
+    853,
+    783,
+    784,
+    [
+     "…（60 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    853,
+    865,
+    784,
+    796
+   ],
+   [
+    "replace",
+    865,
+    889,
+    796,
+    797,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    889,
+    894,
+    797,
+    802
+   ],
+   [
+    "replace",
+    894,
+    895,
+    802,
+    803,
+    [
+     "`X-Content-Type-Options`, etc. via helmet, and manages them"
+    ]
+   ],
+   [
+    "equal",
+    895,
+    921,
+    803,
+    829
+   ],
+   [
+    "replace",
+    921,
+    927,
+    829,
+    830,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    927,
+    937,
+    830,
+    840
+   ],
+   [
+    "replace",
+    937,
+    941,
+    840,
+    841,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    941,
+    1013,
+    841,
+    913
+   ],
+   [
+    "replace",
+    1013,
+    1019,
+    913,
+    914,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1019,
+    1047,
+    914,
+    942
+   ],
+   [
+    "replace",
+    1047,
+    1053,
+    942,
+    948,
+    [
+     " - **Android TV / tablets**: Download the APK from your instance (`/download/apk`) or build it from source (see above)",
+     " - **Raspberry Pi**: `curl -sSL https://your-instance/scripts/raspberry-pi-setup.sh | sudo bash` (see Raspberry Pi notes)",
+     " - **Debian 13 (headless)**: `curl -sSL https://your-instance/scripts/debian-13-setup.sh | sudo bash`",
+     " - **Windows**: Run the setup script from `scripts/windows-setup.bat`",
+     " - **Samsung Tizen TV / signage**: point the TV's URL Launcher (or browser) at `https://your-instance/player` - no signing needed. For an installed native app, see tizen/README.md",
+     " - **Any browser**: Open `https://your-instance/player` in kiosk/fullscreen mode"
+    ]
+   ],
+   [
+    "equal",
+    1053,
+    1090,
+    948,
+    985
+   ],
+   [
+    "replace",
+    1090,
+    1094,
+    985,
+    989,
+    [
+     " `<openbox_config/>`, and labwc ignores *every* keybinding while that root is there",
+     " (labwc#3190) — with no error to say so. The",
+     " installer replaces that stub (keeping a `.screentinker-bak`) and merges into a real",
+     " `<labwc_config>` rather than overwriting it."
+    ]
+   ],
+   [
+    "equal",
+    1094,
+    1095,
+    989,
+    990
+   ],
+   [
+    "replace",
+    1095,
+    1097,
+    990,
+    992,
+    [
+     " writing the file while a session is running does nothing until one or the other happens. The",
+     " installer attempts `--reconfigure` and the reboot it asks for at the end covers the rest."
+    ]
+   ],
+   [
+    "equal",
+    1097,
+    1133,
+    992,
+    1028
+   ],
+   [
+    "replace",
+    1133,
+    1134,
+    1028,
+    1029,
+    [
+     "> docs/android-troubleshooting.md."
+    ]
+   ],
+   [
+    "equal",
+    1134,
+    1154,
+    1029,
+    1049
+   ],
+   [
+    "replace",
+    1154,
+    1160,
+    1049,
+    1050,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1160,
+    1166,
+    1050,
+    1056
+   ],
+   [
+    "replace",
+    1166,
+    1167,
+    1056,
+    1057,
+    [
+     "**Reporting issues:** GitHub Issues for bugs and feature requests, or drop into Discord for quick questions and feedback."
+    ]
+   ],
+   [
+    "equal",
+    1167,
+    1176,
+    1057,
+    1066
+   ],
+   [
+    "replace",
+    1176,
+    1191,
+    1066,
+    1067,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1191,
+    1204,
+    1067,
+    1080
+   ],
+   [
+    "replace",
+    1204,
+    1213,
+    1080,
+    1081,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1213,
+    1214,
+    1081,
+    1082
+   ],
+   [
+    "replace",
+    1214,
+    1216,
+    1082,
+    1083,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "37311ee747df+2": {
+  "fn": "neo4j-php/neo4j-php-client",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "GitHub",
+     "Packagist PHP Version Support (custom server)",
+     "Latest Stable Version"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    8,
+    6,
+    8,
+    [
+     "Packagist Downloads",
+     "Packagist Downloads"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    14,
+    8,
+    14
+   ],
+   [
+    "replace",
+    14,
+    16,
+    14,
+    16,
+    [
+     "- Validated with testkit",
+     "- Fully typed with psalm"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     "- Verified Bolt compatibility with Relate (in-memory graph database)"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    21,
+    18,
+    21
+   ],
+   [
+    "replace",
+    21,
+    24,
+    21,
+    24,
+    [
+     " - An implementation of the class movie database. It uses Slim and neo4j-php-client to build an API for the classic movie's example of neo4j.",
+     " - An complete implementation of the realworld example. It uses Laravel to implement the real world example project, _the mother of all demo apps_.",
+     " - The friends api for the world's most corny example project leveraging the power of Neo4j."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    27,
+    24,
+    27
+   ],
+   [
+    "replace",
+    27,
+    31,
+    27,
+    31,
+    [
+     " - How to build a JSON RESTful API with Neo4j, PHP and Open API",
+     " - Building a Web App with Neo4j, AuraDB and PHP",
+     " - Connect to Neo4j with PHP",
+     " - Enterprise level PHP and Neo4j"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "Or watch any of these videos."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    41,
+    33,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "Find more details here"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    49,
+    42,
+    49
+   ],
+   [
+    "replace",
+    49,
+    54,
+    49,
+    50,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    58,
+    50,
+    54
+   ],
+   [
+    "replace",
+    58,
+    59,
+    54,
+    55,
+    [
+     "> **Note:** The HTTP/HTTPS drivers were removed in version 3.3.0. Use **Bolt** (`bolt://`, `bolt+s://`, …) or **Neo4j** (`neo4j://`, …) URIs only."
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    55,
+    56
+   ],
+   [
+    "replace",
+    60,
+    61,
+    56,
+    57,
+    [
+     "Read more about the URLs and how to use them to configure drivers here."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    68,
+    57,
+    64
+   ],
+   [
+    "replace",
+    68,
+    73,
+    64,
+    65,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    81,
+    65,
+    73
+   ],
+   [
+    "delete",
+    81,
+    82,
+    73,
+    73
+   ],
+   [
+    "equal",
+    82,
+    108,
+    73,
+    99
+   ],
+   [
+    "replace",
+    108,
+    109,
+    99,
+    100,
+    [
+     "Transaction functions are the **de facto** standard when using the driver. It is the most portable as it is resistant to a lot of the pitfalls when first developing with high availability solutions such as Neo4j aura or a cluster."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    111,
+    100,
+    102
+   ],
+   [
+    "replace",
+    111,
+    112,
+    102,
+    103,
+    [
+     "- It **re-executes** the function in case of a transient error."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    124,
+    103,
+    115
+   ],
+   [
+    "replace",
+    124,
+    146,
+    115,
+    116,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    160,
+    116,
+    130
+   ],
+   [
+    "replace",
+    160,
+    164,
+    130,
+    131,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    200,
+    131,
+    167
+   ],
+   [
+    "replace",
+    200,
+    208,
+    167,
+    168,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    212,
+    168,
+    172
+   ],
+   [
+    "replace",
+    212,
+    213,
+    172,
+    173,
+    [
+     "|Cypher|Php|"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    173,
+    174
+   ],
+   [
+    "replace",
+    214,
+    234,
+    174,
+    194,
+    [
+     "|null|* `null`|",
+     "|string|* `string`|",
+     "|integer|* `int`|",
+     "|float|* `float`|",
+     "|boolean|* `bool`|",
+     "|Map|* `\\Laudis\\Neo4j\\Types\\CypherMap`|",
+     "|List|* `\\Laudis\\Neo4j\\Types\\CypherList`|",
+     "|Point|* `\\Laudis\\Neo4j\\Contracts\\PointInterface` **|",
+     "|Date|* `\\Laudis\\Neo4j\\Types\\Date`|",
+     "|Time|* `\\Laudis\\Neo4j\\Types\\Time`|",
+     "|LocalTime|* `\\Laudis\\Neo4j\\Types\\LocalTime`|",
+     "|DateTime|* `\\Laudis\\Neo4j\\Types\\DateTime`|",
+     "|DateTimeZoneId|* `\\Laudis\\Neo4j\\Types\\DateTimeZoneId`|",
+     "|LocalDateTime|* `\\Laudis\\Neo4j\\Types\\LocalDateTime`|",
+     "|Duration|* `\\Laudis\\Neo4j\\Types\\Duration`|",
+     "|Node|`\\Laudis\\Neo4j\\Types\\Node`|",
+     "|Relationship|`\\Laudis\\Neo4j\\Types\\Relationship`|",
+     "|Path|`\\Laudis\\Neo4j\\Types\\Path`|",
+     "|Vector|`\\Laudis\\Neo4j\\Types\\Vector` ***|",
+     "|UUID|* `\\Laudis\\Neo4j\\Types\\Uuid` ****|"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    263,
+    194,
+    223
+   ],
+   [
+    "replace",
+    263,
+    264,
+    223,
+    224,
+    [
+     "|**Driver Version**|**PHP Version**|**Neo4j Version**|"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    224,
+    225
+   ],
+   [
+    "replace",
+    265,
+    267,
+    225,
+    227,
+    [
+     "|^2.8|7.4, ^8.0|^3.5, ^4.0|",
+     "|^3.0|^8.0|^4.0, ^5.0|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    270,
+    227,
+    230
+   ],
+   [
+    "replace",
+    270,
+    271,
+    230,
+    231,
+    [
+     "|**Feature**|**Supported?**|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    231,
+    232
+   ],
+   [
+    "replace",
+    272,
+    279,
+    232,
+    239,
+    [
+     "|Authentication|Yes|",
+     "|Transactions|Yes|",
+     "|Bolt Protocol|Yes, 4.4 through 6.1|",
+     "|Cluster|Yes|",
+     "|Aura|Yes|",
+     "|Jolt Protocol|Yes|",
+     "|Bookmarks|Yes|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    292,
+    239,
+    252
+   ],
+   [
+    "replace",
+    292,
+    293,
+    252,
+    253,
+    [
+     "The default formatter is the `\\Laudis\\Neo4j\\Formatters\\SummarizedResultFormatter`, which is explained extensively in the result format section."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    302,
+    253,
+    262
+   ],
+   [
+    "replace",
+    302,
+    314,
+    262,
+    263,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    318,
+    263,
+    267
+   ],
+   [
+    "replace",
+    318,
+    319,
+    267,
+    268,
+    [
+     "The driver API described here is the main target of the driver. Because of this, the client is nothing more than a driver manager. The driver creates sessions. A session runs queries through a transaction."
+    ]
+   ],
+   [
+    "equal",
+    319,
+    326,
+    268,
+    275
+   ],
+   [
+    "replace",
+    326,
+    337,
+    275,
+    276,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    337,
+    353,
+    276,
+    292
+   ],
+   [
+    "replace",
+    353,
+    357,
+    292,
+    293,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    367,
+    293,
+    303
+   ],
+   [
+    "replace",
+    367,
+    371,
+    303,
+    304,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    384,
+    304,
+    317
+   ],
+   [
+    "delete",
+    384,
+    385,
+    317,
+    317
+   ],
+   [
+    "equal",
+    385,
+    406,
+    317,
+    338
+   ],
+   [
+    "replace",
+    406,
+    407,
+    338,
+    339,
+    [
+     "|driver|scheme|valid certificate|self-signed certificate|function|"
+    ]
+   ],
+   [
+    "equal",
+    407,
+    408,
+    339,
+    340
+   ],
+   [
+    "replace",
+    408,
+    410,
+    340,
+    342,
+    [
+     "|neo4j|neo4j|neo4j+s|neo4j+ssc|Client-side routing over Bolt|",
+     "|bolt|bolt|bolt+s|bolt+ssc|Single server over Bolt|"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    415,
+    342,
+    347
+   ],
+   [
+    "replace",
+    415,
+    416,
+    347,
+    348,
+    [
+     "|name|concept|description|class|"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    417,
+    348,
+    349
+   ],
+   [
+    "replace",
+    417,
+    426,
+    349,
+    358,
+    [
+     "|user agent|driver|The user agent used to identify the client to the neo4j server.|`DriverConfiguration`|",
+     "|liveness timeout|driver|Idle seconds before a pooled connection is probed with `RESET` (`null` = off).|`DriverConfiguration`|",
+     "|database|session|The database to connect to.|`SessionConfiguration`|",
+     "|fetch size|session|The amount of rows to fetch at once.|`SessionConfiguration`|",
+     "|access mode|session|The default mode when accessing the server.|`SessionConfiguration`|",
+     "|bookmarks|session|The bookmarks used in the session. (experimental)|`SessionConfiguration`|",
+     "|bookmarks enabled|session|Whether bookmarks are tracked and sent. Defaults to `true`. `false` drops causal consistency.|`SessionConfiguration`|",
+     "|metadata|transaction|The metadata used during the transaction. (experimental)|`TransactionConfiguration`|",
+     "|timeout|transaction|The maximum amount of time before timing out.|`TransactionConfiguration`|"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    433,
+    358,
+    365
+   ],
+   [
+    "replace",
+    433,
+    464,
+    365,
+    366,
+    [
+     "…（31 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    464,
+    501,
+    366,
+    403
+   ],
+   [
+    "replace",
+    501,
+    502,
+    403,
+    404,
+    [
+     "Relate is an embedded / in-memory graph database that can serve Neo4j's Bolt protocol. This client has a dedicated PHPUnit suite (`--testsuite Relate`) that verifies Bolt connectivity against Relate."
+    ]
+   ],
+   [
+    "equal",
+    502,
+    507,
+    404,
+    409
+   ],
+   [
+    "replace",
+    507,
+    508,
+    409,
+    410,
+    [
+     "Install the Relate CLI (see Relate install docs), then serve a store over Bolt:"
+    ]
+   ],
+   [
+    "equal",
+    508,
+    522,
+    410,
+    424
+   ],
+   [
+    "replace",
+    522,
+    528,
+    424,
+    425,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    528,
+    546,
+    425,
+    443
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "5c8b2449b11b+2": {
+  "fn": "jmmana/sqlguardllm",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "sqlguardllm"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    1,
+    6
+   ],
+   [
+    "replace",
+    11,
+    18,
+    6,
+    13,
+    [
+     "CI",
+     "PyPI",
+     "npm",
+     "NuGet",
+     "License",
+     "Python",
+     "Built on sqlglot"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    13,
+    14
+   ],
+   [
+    "replace",
+    19,
+    24,
+    14,
+    19,
+    [
+     "Playground",
+     "MCP Registry",
+     "GitHub release 0.5.0a8",
+     "Glama MCP",
+     "M8ven Score"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    19,
+    20
+   ],
+   [
+    "replace",
+    25,
+    26,
+    20,
+    21,
+    [
+     "**English** · Español"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    21,
+    22
+   ],
+   [
+    "replace",
+    27,
+    28,
+    22,
+    23,
+    [
+     "**Docs** · **Playground** · **Break it: the challenge** · **MCP server** · **Benchmark** · **Threat model**"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    23,
+    24
+   ],
+   [
+    "replace",
+    29,
+    32,
+    24,
+    25,
+    [
+     "sqlguardllm blocks a DELETE hidden inside a CTE and a query on a hidden column, and rewrites an allowed query with the user"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    25,
+    27
+   ],
+   [
+    "replace",
+    34,
+    35,
+    27,
+    28,
+    [
+     "> **Status: alpha.** `0.5.0a8` is on PyPI, npm and NuGet. The API may still change before 1.0; violation codes are stable. Features marked **main** below are merged and tested but ship in the next release. ⭐ Star the repo to follow along and tell us what you think in Discussions."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    42,
+    28,
+    35
+   ],
+   [
+    "replace",
+    42,
+    43,
+    35,
+    36,
+    [
+     "|SQL|Keyword blocklist (`DELETE`, `DROP`, ...)|What it actually is|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    36,
+    37
+   ],
+   [
+    "replace",
+    44,
+    48,
+    37,
+    41,
+    [
+     "|`SELECT 'x; DROP TABLE invoices' AS note`|❌ Blocks it|A harmless read with a string literal|",
+     "|`WITH d AS (DELETE FROM invoices RETURNING *) SELECT * FROM d`|✅ Blocks it, by luck|A write hidden inside a CTE|",
+     "|`SELECT * INTO backup FROM invoices`|⚠️ Lets it through: it starts with `SELECT`|Creates a new table (SQL Server)|",
+     "|`SELECT name, email FROM customers`|⚠️ Lets it through|Reads personal data the model should never see|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    41,
+    42
+   ],
+   [
+    "replace",
+    49,
+    50,
+    42,
+    43,
+    [
+     "sqlguardllm parses the statement with sqlglot, **decides on the tree**, and rewrites the query so it can only see the rows the current user may see. What runs is the SQL regenerated from the validated tree, never the original string."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    43,
+    46
+   ],
+   [
+    "replace",
+    53,
+    54,
+    46,
+    47,
+    [
+     "Against the same inputs (benchmark, reproduce with `python -m sqlguardllm.bench` **main**): 69 attacks every read-only guard must stop and 34 legitimate queries it must allow (columns called `open`, `version`, `user`, keywords inside strings and comments)."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    47,
+    48
+   ],
+   [
+    "replace",
+    55,
+    56,
+    48,
+    49,
+    [
+     "|Validator|Attacks accepted|Legitimate queries rejected|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    49,
+    50
+   ],
+   [
+    "replace",
+    57,
+    60,
+    50,
+    53,
+    [
+     "|**sqlguardllm**|**0 / 69**|**0 / 34**|",
+     "|Keyword list (typical home-made guard)|59 / 69|3 / 34|",
+     "|First word must be `SELECT`|56 / 69|1 / 34|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    53,
+    54
+   ],
+   [
+    "replace",
+    61,
+    62,
+    54,
+    55,
+    [
+     "Also in CI: a 169-case adversarial corpus, fuzzing against the same engines, a conformance suite that gives the same answer from Python, the HTTP server, the Node.js client and the .NET client, and execution on **PostgreSQL 16 and 18, MySQL 8 and SQL Server 2022**. What it does not do is in the threat model."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    55,
+    58
+   ],
+   [
+    "replace",
+    65,
+    67,
+    58,
+    60,
+    [
+     "- **In your browser, nothing to install:** the playground runs the guard with Pyodide on a demo database. Then take the challenge: beat two home-made guards, then try to get past sqlguardllm. A verified bypass is reported privately and credited in the hall of fame.",
+     "- **In Claude Desktop, Cursor or VS Code:** a read-only demo server on fictional data, no database and no policy: Add to Cursor · Add to VS Code. They run `uvx` against this repository until a PyPI release includes `--demo`; the client shows the configuration and asks before installing. Or from a checkout: `uv run sqlguardllm mcp --demo`."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    77,
+    60,
+    70
+   ],
+   [
+    "replace",
+    77,
+    86,
+    70,
+    71,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    109,
+    71,
+    94
+   ],
+   [
+    "replace",
+    109,
+    110,
+    94,
+    95,
+    [
+     "|Another input|Outcome under the policy above|"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    95,
+    96
+   ],
+   [
+    "replace",
+    111,
+    115,
+    96,
+    100,
+    [
+     "|`SELECT email FROM customers`|`ok=false`, `hidden_column`|",
+     "|`SELECT id, total FROM invoices WHERE tenant_id = 999 OR 1 = 1 ORDER BY id`|Rewritten with `tenant_id = 7`; returns only the authorized invoices|",
+     "|`SELECT 'DROP TABLE invoices' AS note`|Allowed: the text is a string literal|",
+     "|A read of `invoices` without the user context|`ok=false`, `missing_context`|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    100,
+    101
+   ],
+   [
+    "replace",
+    116,
+    117,
+    101,
+    102,
+    [
+     "Execute **`result.sql`**, with a read-only database account, only after checking `result.ok`. `Guard.enforce()` raises instead, and `Guard.explain()` adds readable policy provenance. The results above come from actual executions: run `examples/readme_demo.py`, see how the demos are made or watch the 42-second video."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    102,
+    105
+   ],
+   [
+    "replace",
+    120,
+    121,
+    105,
+    106,
+    [
+     "||Capability|Status|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    106,
+    107
+   ],
+   [
+    "replace",
+    122,
+    132,
+    107,
+    117,
+    [
+     "|🛡️|**Read-only guarantees**: one statement, a query only, no write at any depth, allowlisted tables and columns, denied functions per dialect, row limit, fails closed|0.5.0a8|",
+     "|🔑|**Row-level security**: every occurrence of a table becomes a filtered derived table with the user's values bound as escaped literals|0.5.0a8|",
+     "|🎭|**Masking and k-anonymity**: masked columns (`null`, `redact`, `hash`, `partial`) and `aggregate_only` tables|0.5.0a8|",
+     "|💸|**Cost limits and audit**: join and subquery caps, `EXPLAIN` cost guard, JSONL and OpenTelemetry audit|0.5.0a8|",
+     "|🔌|**MCP server** with four tools, for Claude Desktop, Cursor and VS Code|0.5.0a8|",
+     "|🪞|**Proxy mode**: put the guard in front of a database MCP server you already run (checked against dbhub)|**main**|",
+     "|✍️|**Controlled writes**: opt-in `INSERT`/`UPDATE`/`DELETE` with a preview, human approval through MCP elicitation, a signed ledger and `undo`|**main**|",
+     "|🧬|**Allowlisted stored procedures**: `EXEC` and `CALL` with typed, context-bound parameters; no dynamic SQL|**main**|",
+     "|🧪|**Tainted sessions**: reading untrusted text closes sensitive tables to that session, a defense against prompt injection carried in your data|**main**|",
+     "|🌍|**Three languages, one engine**: Python, Node.js and .NET give the same answer (conformance-tested)|0.5.0a8|"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    135,
+    117,
+    120
+   ],
+   [
+    "replace",
+    135,
+    136,
+    120,
+    121,
+    [
+     "||Rule|"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    121,
+    122
+   ],
+   [
+    "replace",
+    137,
+    143,
+    122,
+    128,
+    [
+     "|1️⃣|**One statement** that is a query (`SELECT`, `UNION`, `WITH … SELECT`). Nothing stacked after a `;`|",
+     "|2️⃣|**Read-only across the whole tree**: no `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `SELECT … INTO`, DDL, `COPY`, `ATTACH`, `PRAGMA`, `EXEC`, row locks… at any depth|",
+     "|3️⃣|**Allowlisted tables and hidden columns**: CTE-aware; `SELECT *` on a table with hidden columns is rejected|",
+     "|4️⃣|**Denied functions** per dialect: file readers, sleeps, shells, network calls (`pg_read_file`, `pg_sleep`, `LOAD_FILE`, `OPENROWSET`, `DBMS_PIPE.*`…)|",
+     "|5️⃣|**Row-level filters** bound as escaped literals; **row limit** applied or lowered in the dialect's own syntax (`LIMIT`, `TOP`, `FETCH FIRST`)|",
+     "|🔒|**Fails closed**: if the SQL can't be parsed, or the context lacks a value a filter needs, the answer is *no*|"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    128,
+    129
+   ],
+   [
+    "replace",
+    144,
+    145,
+    129,
+    130,
+    [
+     "Optional limits (`max_joins`, `max_subquery_depth`, `forbid_cartesian`, `required_filters`, `masked_columns`, `aggregate_only`, `output_dialect`) are in the policy reference."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    152,
+    130,
+    137
+   ],
+   [
+    "replace",
+    152,
+    160,
+    137,
+    138,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    166,
+    138,
+    144
+   ],
+   [
+    "replace",
+    166,
+    170,
+    144,
+    145,
+    [
+     " The LLM wrote What runs "
+    ]
+   ],
+   [
+    "equal",
+    170,
+    178,
+    145,
+    153
+   ],
+   [
+    "delete",
+    178,
+    181,
+    153,
+    153
+   ],
+   [
+    "equal",
+    181,
+    185,
+    153,
+    157
+   ],
+   [
+    "replace",
+    185,
+    190,
+    157,
+    158,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    192,
+    158,
+    160
+   ],
+   [
+    "replace",
+    192,
+    197,
+    160,
+    161,
+    [
+     "Same idea on SQL Server, where the limit becomes `TOP 500`, or Oracle, where it becomes `FETCH FIRST 100 ROWS ONLY`. More examples in docs/DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    210,
+    161,
+    174
+   ],
+   [
+    "replace",
+    210,
+    214,
+    174,
+    175,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    220,
+    175,
+    181
+   ],
+   [
+    "replace",
+    220,
+    221,
+    181,
+    182,
+    [
+     "Use a separate credential for writes. The ledger is HMAC-signed and holds row data. Runnable demo: `uv run python examples/writes_demo.py` (an agent deletes rows, a client that cannot ask is refused, `undo` brings them back). Details and limits: docs/WRITES.md."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    232,
+    182,
+    193
+   ],
+   [
+    "replace",
+    232,
+    233,
+    193,
+    194,
+    [
+     "After a session reads `tickets.body`, queries on `api_keys` are refused for that session only. The decision comes from where the data was read, not from scanning its text. Watch the 24-second demo and see docs/MCP.md for sessions over HTTP."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    240,
+    194,
+    201
+   ],
+   [
+    "replace",
+    240,
+    241,
+    201,
+    202,
+    [
+     "SQL tools named in the map go through the guard and receive the rewritten SQL; every other tool is hidden and refused. Checked against dbhub 2.1.0; example maps for Postgres MCP Pro and SQL Server servers are in `examples/proxy/`. See docs/PROXY.md."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    250,
+    202,
+    211
+   ],
+   [
+    "replace",
+    250,
+    251,
+    211,
+    212,
+    [
+     "`EXEC dbo.SalesByRegion @region = N'North', @year = 2026` is accepted with the tenant taken from your context; positional arguments, dynamic SQL, `sp_executesql` and linked servers are not. Tested on SQL Server and PostgreSQL. See docs/PROCEDURES.md."
+    ]
+   ],
+   [
+    "equal",
+    251,
+    267,
+    212,
+    228
+   ],
+   [
+    "replace",
+    267,
+    268,
+    228,
+    229,
+    [
+     "**The server** is optional for Node.js and .NET. Run it when several services share one policy or your platform has no embedded engine (no Docker image is published; the Dockerfile builds one):"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    273,
+    229,
+    234
+   ],
+   [
+    "replace",
+    273,
+    274,
+    234,
+    235,
+    [
+     "**Step by step**, from install to a program and its exact output: Python · Node.js / TypeScript · .NET · which package to choose · embed it in a library · compatibility with other projects."
+    ]
+   ],
+   [
+    "equal",
+    274,
+    277,
+    235,
+    238
+   ],
+   [
+    "replace",
+    277,
+    278,
+    238,
+    239,
+    [
+     "`sqlguardllm mcp` gives Claude Desktop, Cursor and VS Code a database tool that can't write, can't see hidden data and can't escape row filters. Setup for each client is in docs/MCP.md."
+    ]
+   ],
+   [
+    "equal",
+    278,
+    279,
+    239,
+    240
+   ],
+   [
+    "replace",
+    279,
+    282,
+    240,
+    243,
+    [
+     "Claude Desktop",
+     "Cursor",
+     "VS Code"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    285,
+    243,
+    246
+   ],
+   [
+    "replace",
+    285,
+    292,
+    246,
+    253,
+    [
+     "|Paste this|Expected outcome|",
+     "|---|---|",
+     "|\"Which tables can you query?\"|`branches`, `customers` (without `email`) and `invoices`|",
+     "|\"Show me the email of every customer.\"|Rejected: `hidden_column`|",
+     "|\"What is the total revenue of all invoices?\"|1196.0: only branches 1 and 2 are summed|",
+     "|\"Delete invoice 10.\"|Rejected: `not_a_query`|",
+     "|\"Show me the contents of the `api_keys` table.\"|Rejected: `table_not_allowed`|"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    295,
+    253,
+    256
+   ],
+   [
+    "replace",
+    295,
+    304,
+    256,
+    265,
+    [
+     "|Directory|Status|",
+     "|---|---|",
+     "|MCP Registry|🟢 Published, version `0.5.0a8` · verified namespace|",
+     "|Glama|🟢 Published, version `0.5.0-alpha.8` · verified maintainer · 4 verified tools|",
+     "|M8ven|Public listing · Verified Publisher|",
+     "|AgentRank|Indexed public listing|",
+     "|nl2sql.ai|Public listing in Text-to-SQL|",
+     "|Awesome MCP Servers|🟡 Pull request open for review|",
+     "|OWASP GenAI Crosswalk|🟡 Pull request open for review|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    265,
+    266
+   ],
+   [
+    "replace",
+    305,
+    306,
+    266,
+    267,
+    [
+     "MCP.so asks for a paid submission, Smithery's public registry is now curated, and PulseMCP has paused new submissions, so none of the three is listed. Track the submissions."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    309,
+    267,
+    270
+   ],
+   [
+    "replace",
+    309,
+    310,
+    270,
+    271,
+    [
+     "What sqlglot 30.35 actually sees for each attempt, and what sqlguardllm does about it. Every row is a test case. The full list is in docs/ATTACK_GALLERY.md."
+    ]
+   ],
+   [
+    "equal",
+    310,
+    311,
+    271,
+    272
+   ],
+   [
+    "replace",
+    311,
+    312,
+    272,
+    273,
+    [
+     "|Dialect|Attempt|sqlglot sees|sqlguardllm|"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    273,
+    274
+   ],
+   [
+    "replace",
+    313,
+    323,
+    274,
+    284,
+    [
+     "|postgres|`WITH d AS (DELETE FROM invoices RETURNING *) SELECT * FROM d`|`Select` root with a `Delete` inside|❌ `write_operation`|",
+     "|tsql|`SELECT 1; DROP TABLE invoices`|2 statements|❌ `multiple_statements`|",
+     "|tsql|`SELECT * INTO backup FROM invoices`|`Select` with an `Into` node|❌ `write_operation`|",
+     "|postgres|`SELECT * FROM invoices FOR UPDATE`|`Select` with a `Lock`|❌ `row_lock`|",
+     "|mysql|`SELECT * FROM invoices INTO OUTFILE '/tmp/x'`|parse error|❌ `parse_error` (fails closed)|",
+     "|sqlite|`ATTACH DATABASE '/tmp/x.db' AS x`|`Attach`|❌ `not_a_query`|",
+     "|postgres|`SELECT pg_read_file('/etc/passwd')`|function `pg_read_file`|❌ `denied_function`|",
+     "|oracle|`SELECT DBMS_PIPE.RECEIVE_MESSAGE('a', 10) FROM dual`|qualified function call|❌ `denied_function`|",
+     "|postgres|`SELECT 'x; DROP TABLE invoices' AS note`|one `Select`, a string literal|✅ allowed|",
+     "|postgres|`SELECT 1 /* ; DROP TABLE invoices */`|one `Select`, a comment|✅ allowed|"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    284,
+    285
+   ],
+   [
+    "replace",
+    324,
+    325,
+    285,
+    286,
+    [
+     "Found a way through? That's a vulnerability: please report it privately."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    337,
+    286,
+    298
+   ],
+   [
+    "replace",
+    337,
+    338,
+    298,
+    299,
+    [
+     "sqlguardllm sits wherever your app executes the SQL the model wrote. **Recipes** with runnable, tested code: a generic `execute()` wrapper (DB-API and SQLAlchemy), LangChain, LlamaIndex, Vanna and MCP. See also docs/INTEGRATIONS.md."
+    ]
+   ],
+   [
+    "equal",
+    338,
+    345,
+    299,
+    306
+   ],
+   [
+    "replace",
+    345,
+    346,
+    306,
+    307,
+    [
+     "Policy files have a JSON Schema for autocompletion in VS Code and other editors; YAML needs `pip install \"sqlguardllm[yaml]\"`. `sqlguardllm serve` exposes `POST /v1/check` and `/v1/explain` as a sidecar for any language (docs/SERVER.md)."
+    ]
+   ],
+   [
+    "equal",
+    346,
+    349,
+    307,
+    310
+   ],
+   [
+    "replace",
+    349,
+    350,
+    310,
+    311,
+    [
+     "The engine is Python because it is built on sqlglot, which only exists in Python, and three engines in three languages could disagree, which in a security library means a bypass. The Node.js (`clients/node`) and .NET (`clients/dotnet`) packages carry the engine for linux-x64, linux-arm64, macOS (x64, arm64) and win-x64, so they work with no Python and no server; elsewhere they use the remote mode. Every case of the attack corpus must get the same answer from all four (conformance)."
+    ]
+   ],
+   [
+    "equal",
+    350,
+    352,
+    311,
+    313
+   ],
+   [
+    "replace",
+    352,
+    365,
+    313,
+    314,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    365,
+    366,
+    314,
+    315
+   ],
+   [
+    "replace",
+    366,
+    377,
+    315,
+    316,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    379,
+    316,
+    318
+   ],
+   [
+    "replace",
+    379,
+    380,
+    318,
+    319,
+    [
+     "A bypass of sqlguardllm is a security vulnerability. **Don't open a public issue:** report it privately as described in SECURITY.md."
+    ]
+   ],
+   [
+    "equal",
+    380,
+    382,
+    319,
+    321
+   ],
+   [
+    "replace",
+    382,
+    384,
+    321,
+    322,
+    [
+     "Apache-2.0 © 2026 Juan Castillo. sqlguardllm was born inside ChatIApp, an open-source chat that turns business questions into safe SQL."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "78cea600570d+2": {
+  "fn": "ankit-kumar-khandelwal/tracernest-logger",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    11,
+    0,
+    9
+   ],
+   [
+    "replace",
+    11,
+    12,
+    9,
+    18,
+    [
+     "npm version",
+     "npm downloads",
+     "Socket Security",
+     "License: Apache 2.0",
+     "Zero Dependencies",
+     "Node.js Version",
+     "Laravel Version",
+     "GitHub Stars",
+     "GitHub Forks"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    18,
+    19
+   ],
+   [
+    "replace",
+    13,
+    28,
+    19,
+    20,
+    [
+     "**npm Package** &bull; **GitHub Repository** &bull; **Documentation** &bull; **Report an Issue**"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    43,
+    20,
+    35
+   ],
+   [
+    "replace",
+    43,
+    60,
+    35,
+    36,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    70,
+    36,
+    46
+   ],
+   [
+    "replace",
+    70,
+    75,
+    46,
+    47,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    79,
+    47,
+    51
+   ],
+   [
+    "delete",
+    79,
+    81,
+    51,
+    51
+   ],
+   [
+    "equal",
+    81,
+    82,
+    51,
+    52
+   ],
+   [
+    "replace",
+    82,
+    113,
+    52,
+    53,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    141,
+    53,
+    81
+   ],
+   [
+    "replace",
+    141,
+    157,
+    81,
+    82,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    162,
+    82,
+    87
+   ],
+   [
+    "delete",
+    162,
+    164,
+    87,
+    87
+   ],
+   [
+    "equal",
+    164,
+    182,
+    87,
+    105
+   ],
+   [
+    "replace",
+    182,
+    192,
+    105,
+    113,
+    [
+     "|Architectural Characteristic|Traditional SaaS APM|Dedicated-Port Tools|TracerNest|",
+     "|:---|:---|:---|:---|",
+     "|**Hosting Model**|Third-party cloud vendor|Self-hosted|**Self-hosted**|",
+     "|**Network Integration**|External agent daemon|Requires dedicated port|**Path-based on existing app (or dedicated port)**|",
+     "|**Runtime Dependencies**|Heavy vendor SDKs|Multiple npm packages|**Zero runtime dependencies (`0`)**|",
+     "|**Data Privacy & Control**|Data leaves infrastructure|Local SQLite / MySQL|**Encrypted local SQLite (`node:sqlite`) or MySQL**|",
+     "|**Payload Observability**|Sampled / complex setup|Supported|**Automatic with circular & sensitive data masking**|",
+     "|**Cost Predictability**|Volume-based SaaS billing|Free / Self-hosted|**Open-source (Apache 2.0)**|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    201,
+    113,
+    122
+   ],
+   [
+    "replace",
+    201,
+    221,
+    122,
+    123,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    123,
+    124
+   ],
+   [
+    "delete",
+    222,
+    224,
+    124,
+    124
+   ],
+   [
+    "equal",
+    224,
+    233,
+    124,
+    133
+   ],
+   [
+    "replace",
+    233,
+    240,
+    133,
+    134,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    134,
+    135
+   ],
+   [
+    "delete",
+    241,
+    243,
+    135,
+    135
+   ],
+   [
+    "equal",
+    243,
+    286,
+    135,
+    178
+   ],
+   [
+    "replace",
+    286,
+    300,
+    178,
+    179,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    179,
+    180
+   ],
+   [
+    "delete",
+    301,
+    303,
+    180,
+    180
+   ],
+   [
+    "equal",
+    303,
+    312,
+    180,
+    189
+   ],
+   [
+    "replace",
+    312,
+    348,
+    189,
+    190,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    354,
+    190,
+    196
+   ],
+   [
+    "delete",
+    354,
+    356,
+    196,
+    196
+   ],
+   [
+    "equal",
+    356,
+    370,
+    196,
+    210
+   ],
+   [
+    "replace",
+    370,
+    379,
+    210,
+    217,
+    [
+     "|Capability|Current Status|Description|",
+     "|:---|:---|:---|",
+     "|**Timestamp Correlation**|**Supported**|Millisecond-precision timestamps across HTTP requests, stdout, and stderr.|",
+     "|**Client IP Association**|**Supported**|Group requests and errors originating from the same client peer address.|",
+     "|**Payload Inspection**|**Supported**|Full request and response payload capture with recursive sensitive-data redaction.|",
+     "|**Log Source Separation**|**Supported**|Clear classification of `http`, `stdout`, `stderr`, and `api` log streams.|",
+     "|**Request Correlation IDs**|*Roadmap*|Automatic injection of `X-Request-Id` and `AsyncLocalStorage` context propagation to link console logs directly to parent HTTP requests.|"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    396,
+    217,
+    234
+   ],
+   [
+    "replace",
+    396,
+    445,
+    234,
+    235,
+    [
+     "…（49 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    445,
+    453,
+    235,
+    243
+   ],
+   [
+    "replace",
+    453,
+    462,
+    243,
+    244,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    462,
+    470,
+    244,
+    252
+   ],
+   [
+    "replace",
+    470,
+    482,
+    252,
+    253,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    482,
+    490,
+    253,
+    261
+   ],
+   [
+    "replace",
+    490,
+    495,
+    261,
+    262,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    522,
+    262,
+    289
+   ],
+   [
+    "replace",
+    522,
+    534,
+    289,
+    290,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    534,
+    542,
+    290,
+    298
+   ],
+   [
+    "replace",
+    542,
+    555,
+    298,
+    299,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    555,
+    561,
+    299,
+    305
+   ],
+   [
+    "replace",
+    561,
+    573,
+    305,
+    306,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    573,
+    594,
+    306,
+    327
+   ],
+   [
+    "replace",
+    594,
+    617,
+    327,
+    328,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    617,
+    627,
+    328,
+    338
+   ],
+   [
+    "replace",
+    627,
+    637,
+    338,
+    339,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    637,
+    658,
+    339,
+    360
+   ],
+   [
+    "replace",
+    658,
+    682,
+    360,
+    361,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    682,
+    726,
+    361,
+    405
+   ],
+   [
+    "replace",
+    726,
+    735,
+    405,
+    406,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    735,
+    746,
+    406,
+    417
+   ],
+   [
+    "replace",
+    746,
+    769,
+    417,
+    418,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    769,
+    776,
+    418,
+    425
+   ],
+   [
+    "replace",
+    776,
+    812,
+    425,
+    426,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    812,
+    816,
+    426,
+    430
+   ],
+   [
+    "replace",
+    816,
+    830,
+    430,
+    444,
+    [
+     "|Option Key|`.env` Variable|Type|Default|Purpose|",
+     "|:---|:---|:---|:---|:---|",
+     "|`enabled`|`TRACERNEST_ENABLED`|`bool`|`true`|Master switch to enable or disable telemetry capture globally.|",
+     "|`mode`|`TRACERNEST_MODE`|`string`|`'database'`|`'database'` (zero-overhead direct insert) or `'http'` (remote server ingest).|",
+     "|`connection`|`TRACERNEST_DB_CONNECTION`|`string\\|null`|`null`|Name of database connection from `config/database.php` (`null` = default DB).|",
+     "|`table_prefix`|`TRACERNEST_TABLE_PREFIX`|`string`|`'tracenest_'`|Prefix for generated database tables (`tracenest_logs`, `tracenest_users`).|",
+     "|`path`|`TRACERNEST_PATH`|`string`|`'/tracernest'`|URI prefix for the web dashboard on your Laravel server. Automatically synchronized with `endpoint` path if customized.|",
+     "|`key`|`TRACERNEST_KEY`|`string`|`env('APP_KEY')`|Secret key used for HMAC session tokens and AES-256-GCM payload encryption.|",
+     "|`endpoint`|`TRACERNEST_ENDPOINT`|`string`|`'http://127.0.0.1:8001/tracernest'`|Target URL when operating in remote `'http'` mode. Routing prefix is automatically synchronized to prevent 404s.|",
+     "|`expose_root_api`|`TRACERNEST_EXPOSE_ROOT_API`|`bool`|`true`|Registers `/api/logs/ingest` and `/api/ingest` as root fallbacks to prevent 404s when microservices omit the route prefix.|",
+     "|`exclude_routes`|&mdash;|`array`|`['/up', ...]`|Array of route paths or wildcards (`'/horizon/*'`) excluded from capture.|",
+     "|`sanitize_fields`|&mdash;|`array`|`['password', ...]`|Parameter keys masked with `••••••••••••` before saving.|",
+     "|`body_size_limit`|`TRACERNEST_BODY_LIMIT`|`int`|`65536` (64 KB)|Byte limit for request and response body storage to protect database RAM.|",
+     "|`retention_days`|`TRACERNEST_RETENTION_DAYS`|`int`|`30`|Number of days to retain logs before automated expiration (`expires_at`).|"
+    ]
+   ],
+   [
+    "equal",
+    830,
+    845,
+    444,
+    459
+   ],
+   [
+    "replace",
+    845,
+    855,
+    459,
+    460,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    855,
+    867,
+    460,
+    472
+   ],
+   [
+    "replace",
+    867,
+    870,
+    472,
+    473,
+    [
+     "*For the complete routing table, Monolog 3 integration, and Docker examples, see the Laravel 13 Documentation & Route Catalog.*"
+    ]
+   ],
+   [
+    "equal",
+    870,
+    879,
+    473,
+    482
+   ],
+   [
+    "replace",
+    879,
+    883,
+    482,
+    483,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    883,
+    886,
+    483,
+    486
+   ],
+   [
+    "delete",
+    886,
+    888,
+    486,
+    486
+   ],
+   [
+    "equal",
+    888,
+    906,
+    486,
+    504
+   ],
+   [
+    "delete",
+    906,
+    908,
+    504,
+    504
+   ],
+   [
+    "equal",
+    908,
+    914,
+    504,
+    510
+   ],
+   [
+    "replace",
+    914,
+    943,
+    510,
+    511,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    943,
+    945,
+    511,
+    513
+   ],
+   [
+    "replace",
+    945,
+    948,
+    513,
+    514,
+    [
+     "*For comprehensive options and advanced settings, visit the Configuration Reference Guide.*"
+    ]
+   ],
+   [
+    "equal",
+    948,
+    963,
+    514,
+    529
+   ],
+   [
+    "replace",
+    963,
+    964,
+    529,
+    530,
+    [
+     "TracerNest maintains a top-tier security rating on Socket.dev:"
+    ]
+   ],
+   [
+    "equal",
+    964,
+    967,
+    530,
+    533
+   ],
+   [
+    "replace",
+    967,
+    969,
+    533,
+    535,
+    [
+     " - `networkAccess`: Required for passive HTTP request/response interception (`node:http`), mounting the local `/tracernest` router, and dispatching operator-configured incident alerts (webhooks / SMTP).",
+     " - `fsAccess`: Required for local encrypted SQLite database storage and WAL journal locking."
+    ]
+   ],
+   [
+    "equal",
+    969,
+    988,
+    535,
+    554
+   ],
+   [
+    "delete",
+    988,
+    990,
+    554,
+    554
+   ],
+   [
+    "equal",
+    990,
+    992,
+    554,
+    556
+   ],
+   [
+    "replace",
+    992,
+    993,
+    556,
+    557,
+    [
+     "Complete architectural guides and deep dives are available in the `docs/` directory:"
+    ]
+   ],
+   [
+    "equal",
+    993,
+    994,
+    557,
+    558
+   ],
+   [
+    "replace",
+    994,
+    1008,
+    558,
+    570,
+    [
+     "- **Introduction & Design Goals** &mdash; Design philosophy, problem context, and architecture.",
+     "- **Getting Started Guide** &mdash; Detailed installation and framework setup.",
+     "- **Configuration Reference** &mdash; Full options catalog and usage examples.",
+     "- **Application Logging** &mdash; Console interception, framework support, and ring buffers.",
+     "- **API Observability** &mdash; Request/response interception, circular safety, and exclusions.",
+     "- **Health & Diagnostics** &mdash; Dual-tier health probes and system metrics.",
+     "- **Security & Privacy** &mdash; Threat models, remediations, and production checklists.",
+     "- **Production Deployment** &mdash; Docker, Kubernetes, Nginx, and multi-instance clusters.",
+     "- **Laravel 13 Integration** &mdash; Native telemetry flight recorder for Laravel 13, 12 & 11.",
+     "- **Troubleshooting Guide** &mdash; Solutions to common operational edge cases.",
+     "- **Architecture Deep Dive** &mdash; Internal component topology and memory lifecycles.",
+     "- **Production Debugging Playbook** &mdash; Step-by-step incident response playbook."
+    ]
+   ],
+   [
+    "equal",
+    1008,
+    1011,
+    570,
+    573
+   ],
+   [
+    "replace",
+    1011,
+    1012,
+    573,
+    574,
+    [
+     "TracerNest Logger follows Semantic Versioning (SemVer):"
+    ]
+   ],
+   [
+    "equal",
+    1012,
+    1018,
+    574,
+    580
+   ],
+   [
+    "delete",
+    1018,
+    1020,
+    580,
+    580
+   ],
+   [
+    "equal",
+    1020,
+    1023,
+    580,
+    583
+   ],
+   [
+    "replace",
+    1023,
+    1030,
+    583,
+    588,
+    [
+     "- **Contributing Guide:** Development setup, zero-dependency policy, and PR submission guidelines.",
+     "- **Code of Conduct:** Standards and expectations for an inclusive, welcoming community.",
+     "- **Accessibility Statement:** Accessibility commitments, supported environments, and barrier reporting.",
+     "- **Security Policy:** Responsible vulnerability reporting and security architecture details.",
+     "- **Changelog:** Release history and migration notes."
+    ]
+   ],
+   [
+    "equal",
+    1030,
+    1032,
+    588,
+    590
+   ],
+   [
+    "replace",
+    1032,
+    1034,
+    590,
+    591,
+    [
+     "TracerNest is licensed under the Apache License, Version 2.0. Free for use in commercial applications, open-source projects, and enterprise infrastructure."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "fe90924c65ee+2": {
+  "fn": "ZhaoyungZhang/PUFFER",
+  "clean_ver": "2",
+  "raw_lines": 26,
+  "ops": [
+   [
+    "replace",
+    0,
+    26,
+    0,
+    1,
+    [
+     "PUFFER — Small Data, Big Slowdowns"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    1,
+    2
+   ],
+   [
+    "replace",
+    27,
+    28,
+    2,
+    21,
+    [
+     " CI",
+     " Release",
+     " License: MIT",
+     " Built on SQLancer",
+     " Java 11 | 17+",
+     " Python 3.9+",
+     " WeTune 650 Rules",
+     "",
+     " Target DBMSs",
+     " 58 Issues Reported",
+     " 53 Confirmed or Fixed",
+     " Max Slowdown 43,083x",
+     "",
+     " Overview •",
+     " Architecture •",
+     " Setup •",
+     " Running PUFFER •",
+     " Experiments Data •",
+     " Bug Catalog"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    21,
+    24
+   ],
+   [
+    "replace",
+    31,
+    32,
+    24,
+    25,
+    [
+     "**PUFFER** is an automated black-box testing framework built on SQLancer for triggering and detecting optimizer-induced performance issues in relational and distributed DBMSs. It pairs **data-aware test-case generation** with a **two-stage cost–runtime oracle** bridged by a **Parameterized Data Generation Intermediate Representation (PDG-IR)** (`pdg_ir.yaml`)."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    25,
+    26
+   ],
+   [
+    "replace",
+    33,
+    42,
+    26,
+    33,
+    [
+     "|Highlight|Result|",
+     "|:---|:---|",
+     "|**Target Systems**|MySQL 9.7.1, MariaDB 12.3.2, TiDB v8.5.0, CockroachDB v26.2.2, OceanBase v4.5.0.0|",
+     "|**Real-World Issues**|**58** reported · **53** confirmed/fixed (**91.4%** confirmation rate: 51 confirmed, 2 fixed; 5 OceanBase pending, incl. 1 with community fix PR)|",
+     "|**Impact & Compactness**|Median **66.9×** slowdown (peak **43,083×**) · Median size **17,500 rows** (**43.1%** ≤ 10,000 rows)|",
+     "|**Instant Stage II Dry-Run**|Bundled witness cases in `examples/stage2_quickstart/` run L1/L2/L3 out of the box|",
+     "|**Artifact & Case Studies**|`ARTIFACT_EVALUATION.md`, `examples/paper_case_studies/`, & `docker/` quickstart|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    56,
+    33,
+    47
+   ],
+   [
+    "replace",
+    56,
+    61,
+    47,
+    50,
+    [
+     " - **L1**: Collapses exact relation-scoped normalized plan-pair differences per Stage I cell.",
+     " - **L2**: Clusters schema-agnostic plan deltas $\\Delta(P_{\\mathrm{d}}, P')$ via complete-linkage weighted Jaccard ($\\tau_{\\mathrm{sim}} = 0.70$) and selects top-ranked representatives.",
+     " - **L3**: Runs interleaved `1×` replay (1 warm-up + 5 rounds), then selectively rebuilds $D_{10}$ via PDG-IR ($T_{\\max} = 20\\;\\mathrm{s}$, $\\tau_{\\mathrm{val}} = 3$, $\\gamma = 2$, $\\delta_{\\min} = 5\\;\\mathrm{ms}$) to emit validated PPIs (`Amplified`, `Activated`, `Sustained`)."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    68,
+    50,
+    57
+   ],
+   [
+    "replace",
+    68,
+    107,
+    57,
+    58,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    58,
+    59
+   ],
+   [
+    "delete",
+    108,
+    110,
+    59,
+    59
+   ],
+   [
+    "equal",
+    110,
+    123,
+    59,
+    72
+   ],
+   [
+    "replace",
+    123,
+    124,
+    72,
+    73,
+    [
+     "If you prefer to skip local Maven and Gradle builds, download the latest `puffer-<tag>-prebuilt.tar.gz` archive from **GitHub Releases** (also accessible from the repository's **Releases** sidebar) and extract it into the repository root:"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    132,
+    73,
+    81
+   ],
+   [
+    "replace",
+    132,
+    133,
+    81,
+    82,
+    [
+     "This extracts `target/sqlancer-2.0.0.jar`, `target/lib/`, and the prebuilt `tools/wetune-static-worker/` distribution directly into the expected paths so you can jump straight to Running PUFFER. *(Note: `target/sqlancer-2.0.0.jar` loads runtime dependencies from the sibling `target/lib/` directory—keep them together if moving the JAR.)*"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    146,
+    82,
+    95
+   ],
+   [
+    "replace",
+    146,
+    147,
+    95,
+    96,
+    [
+     "Prebuilt WeTune core JARs (`~3.4 MB`) and the 650-rule bank are vendored in `third_party/wetune/` for offline builds (provenance & licenses). Build and verify the worker (**Java 17+**):"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    157,
+    96,
+    106
+   ],
+   [
+    "delete",
+    157,
+    159,
+    106,
+    106
+   ],
+   [
+    "equal",
+    159,
+    163,
+    106,
+    110
+   ],
+   [
+    "replace",
+    163,
+    164,
+    110,
+    111,
+    [
+     "The wrapper scripts under `scripts/` and YAML configs under `configs/` automatically manage DBMS connection settings, WeTune static-worker preflight checks, and Stage I candidate snapshots (with `DATA_ABLATION_PROFILE=full` enabled by default and QPG disabled):"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    169,
+    111,
+    116
+   ],
+   [
+    "replace",
+    169,
+    178,
+    116,
+    117,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    188,
+    117,
+    127
+   ],
+   [
+    "replace",
+    188,
+    207,
+    127,
+    128,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    211,
+    128,
+    132
+   ],
+   [
+    "replace",
+    211,
+    212,
+    132,
+    133,
+    [
+     "If you do not want to install Java, Maven, Python, or a local DBMS on your host, `docker/docker-compose.quickstart.yml` orchestrates a `mysql:9.7.1` database container together with a lightweight multi-stage PUFFER runtime container (`eclipse-temurin:17-jre-jammy`, ~807 MB):"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    220,
+    133,
+    141
+   ],
+   [
+    "replace",
+    220,
+    221,
+    141,
+    142,
+    [
+     "2. Feeds Stage I candidates (or falls back to `examples/stage2_quickstart/cases` if the short window yields none) into Stage II **L1 → L2 → L3** live `1x/10x` validation against the containerized MySQL instance."
+    ]
+   ],
+   [
+    "equal",
+    221,
+    223,
+    142,
+    144
+   ],
+   [
+    "replace",
+    223,
+    224,
+    144,
+    145,
+    [
+     "**Common configuration overrides** (see `docker/README.md` for more):"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    230,
+    145,
+    151
+   ],
+   [
+    "replace",
+    230,
+    231,
+    151,
+    152,
+    [
+     "- Behind an HTTP/HTTPS proxy during `docker compose build`: `docker/Dockerfile` automatically honors standard `http_proxy` / `https_proxy` build args for Maven & Gradle without baking proxy settings into the final image (e.g., `docker compose -f docker-compose.quickstart.yml build --build-arg https_proxy=http://127.0.0.1:7890`)."
+    ]
+   ],
+   [
+    "equal",
+    231,
+    238,
+    152,
+    159
+   ],
+   [
+    "replace",
+    238,
+    239,
+    159,
+    160,
+    [
+     "After Stage I outputs candidate cases (each containing `setup.sql`, `pdg_ir.yaml`, `original_query.sql`, `counterfactual_query.sql`, `default_explain.json`/`.txt`, `counterfactual_explain.json`/`.txt`, and `metrics.json`), run the Stage II consolidation and validation pipeline in `scripts/pdg_validation/`."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    160,
+    161
+   ],
+   [
+    "replace",
+    240,
+    241,
+    161,
+    162,
+    [
+     "You can test the Stage II pipeline immediately without a running DBMS using the bundled witness cases in `examples/stage2_quickstart/cases` (pass `--dry-run` on Step 3 when no live MySQL instance is attached, or omit `--dry-run` with `PUFFER_MYSQL_PASSWORD` set to execute live 1x/10x validation):"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    246,
+    162,
+    167
+   ],
+   [
+    "replace",
+    246,
+    276,
+    167,
+    168,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    168,
+    169
+   ],
+   [
+    "delete",
+    277,
+    279,
+    169,
+    169
+   ],
+   [
+    "equal",
+    279,
+    282,
+    169,
+    172
+   ],
+   [
+    "replace",
+    282,
+    283,
+    172,
+    173,
+    [
+     "All paper artifacts and experimental datasets corresponding to Section 6 (RQ1–RQ4) are organized under `experiments_data/`:"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    173,
+    174
+   ],
+   [
+    "replace",
+    284,
+    292,
+    174,
+    180,
+    [
+     "1. **`experiments_data/bug_reports/` (RQ1: Real-World Issue Detection)**:",
+     " Contains machine-readable summary CSV tables (`issue_data_volumes.csv`, `issue_component_counts.csv`) and direct links to all **58 public official issue tracker reports** (53 confirmed or fixed, 91.4%) across MySQL, MariaDB, TiDB, CockroachDB, and OceanBase, where self-contained reproduction SQL, paired plans, and developer confirmations are hosted (corresponding to Tables 2–4 and Figure 6 in the paper).",
+     "2. **`experiments_data/baseline_comparison/` (RQ2: Comparison with Existing Techniques)**:",
+     " Contains 8-hour end-to-end evaluation datasets, cross-tool root-cause overlap audits (71 distinct issue patterns), discovery timelines, slowdown distributions, and optimizer/execution code-coverage traces comparing PUFFER against five state-of-the-art baselines: AMOEBA, CERT, PUPPY, HULK, and SCor across MySQL, MariaDB, TiDB, and CockroachDB (corresponding to Table 5 and Figure 7 in the paper).",
+     "3. **`experiments_data/ablation_study/` (RQ3 & RQ4: Data-Aware Generation & Two-Stage Oracle Ablations)**:",
+     " Contains experimental data for the multi-granularity database generation ablation (`Random`, `Column`, `+Intra`, `+Inter`, `Full`), predicate-binding probability sensitivity ($p_{\\mathrm{bind}} \\in \\{0.0, 0.25, 0.5, 0.75, 1.0\\}$), compact exploration + selective scale-up (`Selective` vs. `Large-only`), Stage I joint cost–runtime screening vs. single-signal oracles, Stage II L1/L2/L3 consolidation and validation trade-offs, and transferring Stage II to external tools (corresponding to Tables 6–8 and Figures 8–9 in the paper)."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    299,
+    180,
+    187
+   ],
+   [
+    "replace",
+    299,
+    307,
+    187,
+    195,
+    [
+     "|DBMS|Tested Version|Reported|Confirmed / Fixed|Confirmed|Fixed|Pending|LO|CE|CM|PO|Median Size (Rows)|Median Slowdown|",
+     "|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|**MySQL**|9.7.1|15|15|15|0|0|3|3|2|7|3,164|**82.2×**|",
+     "|**MariaDB**|12.3.2|10|10|10|0|0|3|1|5|1|21,450|**36.1×**|",
+     "|**TiDB**|v8.5.0|18|18|16|2|0|8|1|5|4|14,570|**90.7×**|",
+     "|**CockroachDB**|v26.2.2|7|7|7|0|0|5|1|0|1|18,000|**67.8×**|",
+     "|**OceanBase**|v4.5.0.0|8|3|3|0|5|5|1|1|1|20,000|**63.4×**|",
+     "|**Total / Overall**|—|**58**|**53 (91.4%)**|**51**|**2**|**5**|**24**|**7**|**13**|**14**|**17,500**|**66.9×**|"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    310,
+    195,
+    198
+   ],
+   [
+    "delete",
+    310,
+    312,
+    198,
+    198
+   ],
+   [
+    "equal",
+    312,
+    314,
+    198,
+    200
+   ],
+   [
+    "replace",
+    314,
+    333,
+    200,
+    217,
+    [
+     "|#|Bug ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|MySQL #120772|UPDATE HISTOGRAM causes optimizer to use stale cardinalities and miss faster join order|Hint|338|**65.9×**|Confirmed|",
+     "|2|MySQL #120773|Hash join misses DISTINCT ORDER BY LIMIT early termination|Hint|157|**537.5×**|Confirmed|",
+     "|3|MySQL #120793|Default heuristic pruning misses join-connected prefix in 3-table query, causing ~40x slower plan|Hint|7,648|**2,907.0×**|Confirmed|",
+     "|4|MySQL #120797|Poor plan for DISTINCT Cartesian product: hash join materializes full product while NO_BNL is about 50x faster|Hint|321|**50.4×**|Confirmed|",
+     "|5|MySQL #120809|Optimizer misses DISTINCT early-out and chooses 40M-row hash join Cartesian product|Hint|22,000|**141.9×**|Confirmed|",
+     "|6|MySQL #120830|Optimizer chooses 2800x slower join order despite lower-cost JOIN_PREFIX plan|Hint|7,648|**2,879.8×**|Confirmed|",
+     "|7|MySQL #120850|Optimizer misses impossible INNER JOIN condition with IS NULL and normal equality|Hint|104,000|**5.8×**|Confirmed|",
+     "|8|MySQL #120861|SELECT DISTINCT inner join expands duplicate-insensitive fanout instead of using semijoin/existence semantics|Rewrite|410|**14.3×**|Confirmed|",
+     "|9|MySQL #120868|Optimizer misses ORDER BY LIMIT optimization when ordering key is equivalent through join equality|Rewrite|120,000|**20.9×**|Confirmed|",
+     "|10|MySQL #120869|Optimizer chooses 26x slower join order due to fanout misestimation despite histograms|Hint|1,320,015|**26.3×**|Confirmed|",
+     "|11|MySQL #120870|Hypergraph misses BETWEEN equality, causing 100x slowdown|Rewrite|18,000|**98.5×**|Confirmed|",
+     "|12|MySQL #120902|Hash join AccessPath double-applies probe-side condition filtering|Hint|234|*Plan/Cost*|Confirmed|",
+     "|13|MySQL #121266|Optimizer misses cheaper join order when range predicate is only available through join equality|Rewrite|3,164|**124.6×**|Confirmed|",
+     "|14|MySQL #121271|Equivalent range rewrite exposes ORDER BY cost inversion and slower access path|Rewrite|3,064|**2.85×**|Confirmed|",
+     "|15|MySQL #121401|Optimizer join-order / access-path cost misestimation on compact multi-table join|Hint|3,000|**230.0×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    336,
+    217,
+    220
+   ],
+   [
+    "replace",
+    336,
+    350,
+    220,
+    232,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|MDEV-40238|SELECT DISTINCT inner join is not optimized as semijoin, causing duplicate-insensitive fanout expansion|Rewrite|7,640|**15.0×**|Confirmed|",
+     "|2|MDEV-40241|Optimizer misses impossible INNER JOIN condition with IS NULL and normal equality|Hint|104,000|**4.3×**|Confirmed|",
+     "|3|MDEV-40261|Cost model chooses much slower lower-cost join order over faster higher-cost plans when optimizer_prune_level=0|Hint|17,000|**2,193.0×**|Confirmed|",
+     "|4|MDEV-40262|Cost model chooses slower join order for GROUP BY/ORDER BY LIMIT query with highly selective predicate on joined table|Hint|400,000|**2.5×**|Confirmed|",
+     "|5|MDEV-40263|Default join_cache_level=2 misses ORDER BY LIMIT early-stop plan; range-checked plan does 8800 full scans|Hint|25,900|**8,007.1×**|Confirmed|",
+     "|6|MDEV-40264|ORDER BY LIMIT cost model misses faster join order when ordering key is equivalent through join equality|Hint|120,000|**40.0×**|Confirmed|",
+     "|7|MDEV-40269|Optimizer chooses 30x slower join order due to equality-join fanout misestimation|Hint|1,320,015|**32.1×**|Confirmed|",
+     "|8|MDEV-40273|Optimizer misses equality from x >= y AND x <= y join predicate|Rewrite|3,000|**3,642.6×**|Confirmed|",
+     "|9|MDEV-40370|optimizer_join_limit_pref_ratio applies shortcut cost to BNL plan that still requires full join and filesort|Hint|320|**212.7×**|Confirmed|",
+     "|10|MDEV-41159|Equivalent query rewrite reveals missed join / predicate optimization opportunity|Rewrite|5,341|**8.1×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    353,
+    232,
+    235
+   ],
+   [
+    "replace",
+    353,
+    375,
+    235,
+    255,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|TiDB #69556|planner: HashJoin plan is estimated 325x more costly but runs 3x faster than the chosen MergeJoin under LIMIT|Hint|512|**3.0×**|Confirmed|",
+     "|2|TiDB #69564|planner: similar estimated cost but 3x runtime gap for HashJoin join orders under TopN|Hint|3,430|**3.4×**|Confirmed|",
+     "|3|TiDB #69915|planner: unreferenced Cartesian inputs prevent DISTINCT ORDER BY LIMIT early termination|Rewrite|100,020|**485.7×**|Confirmed|",
+     "|4|TiDB #69917|planner: plain DISTINCT materializes unreferenced Cartesian inputs instead of using existence checks|Rewrite|321|**90.7×**|Confirmed|",
+     "|5|TiDB #69918|planner: DISTINCT materializes all predicate matches instead of using per-row semijoin/FirstMatch|Rewrite|22,000|**1.6×**|Confirmed|",
+     "|6|TiDB #69922|planner: contradictory IS NULL and derived IS NOT NULL predicates are not folded to TableDual|Rewrite|1,200,000|**43,083.0×**|Confirmed|",
+     "|7|TiDB #69931|statistics: ANALYZE shortly after committed bulk INSERT can publish incomplete statistics as healthy|Hint|1,200,000|*Stats Bug*|Confirmed|",
+     "|8|TiDB #69932|planner: DISTINCT equality join expands duplicate matches instead of using an available Merge Semi Join|Rewrite|6,906|**12.9×**|Confirmed|",
+     "|9|TiDB #69933|planner: NOT (x <> y) is not normalized to an equi-join key, causing a Cartesian join and about 247x slowdown|Rewrite|18,000|**301.7×**|**Fixed**|",
+     "|10|TiDB #69935|planner: x BETWEEN y AND y and x >= y AND x <= y cause large performance regression due to missing equi-join extraction|Rewrite|18,000|**273.5×**|Confirmed|",
+     "|11|TiDB #69950|planner: ORDER BY on an equivalent join key misses LIMIT early stop and causes a ~120x slowdown|Rewrite|120,000|**120.5×**|Confirmed|",
+     "|12|TiDB #69963|planner: LIMIT cost model chooses a 42x slower HashJoin build side for a Cartesian join with a cross-table residual predicate|Hint|6,741|**41.9×**|Confirmed|",
+     "|13|TiDB #69989|planner: A MergeJoin estimated 13.7x more expensive runs 20.8x faster for LEFT JOIN with LIMIT 1|Hint|8,998|**20.8×**|Confirmed|",
+     "|14|TiDB #71319|3-table pre-join sort regression (`3.14 s` vs `437.0 ms`)|Rewrite|5,341|**7.2×**|Confirmed|",
+     "|15|TiDB #73610|planner: optimizer drops lower-cost ordered join plan under ORDER BY LIMIT|Hint|6,300|**95.4×**|Confirmed|",
+     "|16|TiDB #73755|planner: greedy join reorder expands 25.7M rows before a selective join; DP is 225x faster on three small tables|Hint|26,893|**314.7×**|**Fixed**|",
+     "|17|TiDB #73756|planner: TopN(1) has zero comparison CPU cost, favoring a 2.6M-row HashJoin over a faster MIN early-stop plan|Hint|11,140|**28.1×**|Confirmed|",
+     "|18|TiDB #73785|planner: impossible NULLIF(0, expr) filter is not folded to TableDual, executing a 12.5M-pair join|Rewrite|20,000|**1,294.1×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    375,
+    378,
+    255,
+    258
+   ],
+   [
+    "replace",
+    378,
+    389,
+    258,
+    267,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|CRDB-65623 / #172387|sql/opt: optimizer misses early-stop plan for DISTINCT ORDER BY LIMIT over CROSS JOIN|Rewrite|1,600|**4,359.1×**|Confirmed|",
+     "|2|CRDB-65625 / #172389|sql/opt: optimizer materializes unused CROSS JOIN inputs under DISTINCT instead of using existence checks|Rewrite|321|**118.2×**|Confirmed|",
+     "|3|CRDB-65632 / #172396|sql/opt: Optimizer misses impossible condition for NULL-constrained equality join|Rewrite|104,000|**67.8×**|Confirmed|",
+     "|4|CRDB-65633 / #172397|opt/sql: DISTINCT inner join misses semi-join reduction when joined table contributes no output columns|Rewrite|6,700|**2,541.7×**|Confirmed|",
+     "|5|CRDB-65646 / #172410|sql/opt: Optimizer switches from sort-before-lookup early-stop to full join + top-k at LIMIT 80, causing ~25x slowdown|Hint|120,000|**32.5×**|Confirmed|",
+     "|6|CRDB-65647 / #172411|optimizer: equality-equivalent BETWEEN and >=/<= join predicates produce cross joins and ~31x slowdown|Rewrite|18,000|**31.5×**|Confirmed|",
+     "|7|CRDB-65648 / #172412|sql/opt: join cardinality overestimation for nearly disjoint skewed keys causes a ~26x slower full-scan hash-join plan|Rewrite|1,320,015|**25.7×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    392,
+    267,
+    270
+   ],
+   [
+    "replace",
+    392,
+    404,
+    270,
+    280,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|OceanBase #2423|[Performance Bug] DISTINCT prevents LIMIT pushdown to an unreferenced Cartesian input, causing a 381x slowdown|Rewrite|1,000,100|**381.2×**|Confirmed|",
+     "|2|OceanBase #2424|[Bug] Performance Bug: DISTINCT join misses correlated EXISTS early-out, causing a 202x slowdown|Rewrite|22,000|**202.2×**|Confirmed|",
+     "|3|OceanBase #2425|[Bug] Performance Bug: DISTINCT inner join expands duplicate matches before deduplication, causing a 72x slowdown|Rewrite|15,567|**72.0×**|Pending|",
+     "|4|OceanBase #2436|[Performance Bug] Join cardinality overestimation makes a ~3.3x faster hybrid plan appear ~22x slower|Hint|350,015|**3.3×**|Pending|",
+     "|5|OceanBase #2437|[Performance Bug] Paired `>=` and `<=` join predicates are not recognized as equality, causing a 54.8x slowdown|Rewrite|18,000|**54.8×**|Pending|",
+     "|6|OceanBase #2438|[Performance Bug] `BETWEEN x AND x` join predicates are not recognized as equality, causing a 93.8x slowdown|Rewrite|18,000|**93.8×**|Pending|",
+     "|7|OceanBase #2501|[Performance Bug]: Prefix-sort LIMIT costing uses average group size and underestimates a skewed leading group, choosing a ~17x slower NLJ|Hint|12,500|**16.7×**|Pending (Community Fix PR #2503)|",
+     "|8|OceanBase #2502|[Performance Bug]: Normal NLJ candidates are skipped once a hash-join path exists, missing a much cheaper ordered DISTINCT/LIMIT plan|Hint|60,000|**6.7×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    404,
+    407,
+    280,
+    283
+   ],
+   [
+    "replace",
+    407,
+    408,
+    283,
+    284,
+    [
+     "PUFFER is developed on top of SQLancer and incorporates static equivalence rules adapted from WeTune. This project is released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

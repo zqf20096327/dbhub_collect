@@ -3676,5 +3676,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1e96eb04d040": {
+  "identity": {
+   "one_liner": "开源的 AI Agent 上下文服务，将对话与文档转为可检索、可溯源的记忆",
+   "review": "PowerContext 是 OceanBase 开源的面向 AI Agent 的上下文管理服务，遵循 Apache 2.0 协议，提供 Python 包。它将对话、文档等来源在后台处理为记忆、画像、经验、技能等工件，并通过 HTTP、MCP、SDK 或网关供 Agent 调用，支持多 Agent 通过 Handoff 与 Scope 共享记忆。安装需 Python 3.11+、Git 与 uv，当前固定 1.6.1 版本，支持 macOS 与 Linux，Windows 为实验性支持，存储可用 SQLite、OceanBase 或 seekDB。",
+   "highlights": [
+    "支持通过 hooks、MCP、SDK 或可选网关接入 Claude Code、Codex、OpenCode 等 Agent，在 Scope 内共享记忆并进行任务交接",
+    "每条记忆可追溯到来源证据与具体版本，Scope 级别的记忆规则可自定义且保留修订历史，生成内容经审核后才被召回",
+    "提供 24 项 SWE-bench Pro 任务基准数据：含记忆生成在内 token 减少 32.57%，估计模型成本降低 15.42%"
+   ],
+   "use_cases": [
+    "编码 Agent 跨会话延续工作：上一会话留下验证过的进度与下一步，新会话从中继续",
+    "个人助手在长对话压缩前保存要点，使次日新对话保留关键信息",
+    "团队将 Markdown 与图片构建为可检索知识库，检索结果指向原文具体位置"
+   ]
+  },
+  "sha": "1e96eb04d040",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7e11d995899": {
+  "identity": {
+   "one_liner": "通过 SSM 跳板将 AWS 私有资源映射到 localhost 的 CLI 工具",
+   "review": "airlock 是一个 Go 编写的单命令行工具，用于访问 AWS 私网中的 RDS、EKS、ElastiCache、DynamoDB、S3 和 CloudWatch Logs，经由 SSM 跳板建立 localhost 隧道，无需 VPN 或 SSH；同一连接还会作为受控 MCP server 提供给 AI 助手，调用被实时展示并写入 JSONL 审计日志。面向使用 AWS 的开发者与运维。RDS/EKS/ElastiCache 隧道需要 AWS CLI v2、Session Manager 插件及带 ssm:StartSession 权限的 AWS profile。",
+   "highlights": [
+    "支持 RDS/EKS/ElastiCache 经 SSM 跳板转发，DynamoDB/S3/CloudWatch Logs 走 AWS API，也支持直连与 Docker 数据库",
+    "每个会话同时提供 localhost 连接和 MCP server，MCP 调用写入每日 JSONL 审计日志",
+    "RDS 支持 IAM 短期令牌、密码及 Secrets Manager 登录，支持并行隧道、.airlock.json 项目栈与 IntelliJ 数据源注册"
+   ],
+   "use_cases": [
+    "开发者在本地 IDE 或 CLI 访问 AWS 私有子网中的数据库、Kubernetes 集群和缓存",
+    "让 AI 助手通过带审计与只读默认的 MCP 工具查询数据库，无需交付密码",
+    "团队通过 .airlock.json 与配置导出/导入共享目标连接定义"
+   ]
+  },
+  "sha": "d7e11d995899",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

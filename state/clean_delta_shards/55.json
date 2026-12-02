@@ -35296,5 +35296,387 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "a4a4f805a280+2": {
+  "fn": "17thshard/palanaeum",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "delete",
+    3,
+    5,
+    3,
+    3
+   ],
+   [
+    "equal",
+    5,
+    13,
+    3,
+    11
+   ],
+   [
+    "replace",
+    13,
+    16,
+    11,
+    14,
+    [
+     " - the Celery message broker and result backend,",
+     " - the Django cache backend (`default`, `search`, and `config` caches, plus `cached_db` sessions) when `PALA_CACHE_CONFIG=redis`, and",
+     " - the `sorl-thumbnail` key-value store (`THUMBNAIL_KVSTORE`)."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    33,
+    14,
+    31
+   ],
+   [
+    "delete",
+    33,
+    35,
+    31,
+    31
+   ],
+   [
+    "equal",
+    35,
+    45,
+    31,
+    41
+   ],
+   [
+    "replace",
+    45,
+    46,
+    41,
+    42,
+    [
+     " (`web` runs `manage.py runserver_plus` on `http://127.0.0.1:9000/`, with the repository bind-mounted at `/app` for live reload.)"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    73,
+    42,
+    69
+   ],
+   [
+    "replace",
+    73,
+    74,
+    69,
+    70,
+    [
+     " *(Use `-r requirements.txt` if you do not need `coverage`.)*"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    79,
+    70,
+    75
+   ],
+   [
+    "replace",
+    79,
+    80,
+    75,
+    76,
+    [
+     " In `.env`, set at least:"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    84,
+    76,
+    80
+   ],
+   [
+    "replace",
+    84,
+    90,
+    80,
+    81,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    98,
+    81,
+    89
+   ],
+   [
+    "replace",
+    98,
+    99,
+    89,
+    90,
+    [
+     " Palanaeum will be available at `http://127.0.0.1:9000/`."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    104,
+    90,
+    95
+   ],
+   [
+    "replace",
+    104,
+    105,
+    95,
+    96,
+    [
+     " To also run periodic tasks (`upload_new_sources_to_cloud` every 6 hours), run Celery Beat in another terminal:"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    110,
+    96,
+    101
+   ],
+   [
+    "delete",
+    110,
+    112,
+    101,
+    101
+   ],
+   [
+    "equal",
+    112,
+    121,
+    101,
+    110
+   ],
+   [
+    "replace",
+    121,
+    126,
+    110,
+    115,
+    [
+     " - redirecting `MEDIA_ROOT`, `CONFIG_UPLOADS`, `UPLOAD_DIRECTORY`, `CHUNKS_DIRECTORY`, and `BACKUP_DIR` to a temporary directory cleaned up after the run,",
+     " - overriding `CACHES` (`default`, `search`, `config`) to `DummyCache` (and rebinding module-level caches when individual tests opt into `LocMemCache`),",
+     " - switching `sorl-thumbnail` to `cached_db_kvstore` and Celery to `memory://`,",
+     " - using `MD5PasswordHasher` for fast user/auth setup, and",
+     " - resetting `GlobalRequestKeeper` thread-local requests and active timezones before and after each test."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    136,
+    115,
+    125
+   ],
+   [
+    "replace",
+    136,
+    146,
+    125,
+    126,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    154,
+    126,
+    134
+   ],
+   [
+    "delete",
+    154,
+    156,
+    134,
+    134
+   ],
+   [
+    "equal",
+    156,
+    160,
+    134,
+    138
+   ],
+   [
+    "replace",
+    160,
+    168,
+    138,
+    146,
+    [
+     "|Area|Key Variables|Notes|",
+     "|---|---|---|",
+     "|Core & Security|`PALA_DEBUG`, `PALA_SECRET_KEY`, `PALA_ALLOWED_HOSTS`, `PALA_CSRF_TRUSTED_ORIGINS`, `PALA_USE_X_FORWARDED_PROTO`, `PALA_SECURE_COOKIES`|`PALA_SECRET_KEY` is **required** whenever `PALA_DEBUG=False` (including `collectstatic` builds).|",
+     "|Appearance|`PALA_STYLE`, `PALA_TINYMCE_API_KEY`|`PALA_STYLE` must be `blue` (default), `green`, or `pink`. Compiled CSS lives under `palanaeum/static/palanaeum/css/` (SCSS sources in `palanaeum/sass/`).|",
+     "|Database|`PALA_DB_HOST`, `PALA_DB_PORT`, `PALA_DB_NAME`, `PALA_DB_USER`, `PALA_DB_PASSWORD`|PostgreSQL connection parameters.|",
+     "|Redis & Cache|`PALA_REDIS_HOST`, `PALA_REDIS_PORT`, `PALA_REDIS_DB`, `PALA_CACHE_CONFIG`|`PALA_CACHE_CONFIG` accepts `dummy` (default) or `redis`.|",
+     "|Storage Paths|`PALA_MEDIA_ROOT`, `PALA_BACKUP_DIR`, `PALA_UPLOAD_DIRECTORY`, `PALA_CHUNKS_DIRECTORY`|Media, backups, and Fine Uploader chunk directories.|",
+     "|Email|`PALA_EMAIL_HOST`, `PALA_EMAIL_PORT`, `PALA_EMAIL_USER`, `PALA_EMAIL_PASSWORD`, `PALA_EMAIL_BACKEND`, `PALA_ADMINS`|Defaults to `console.EmailBackend` when `PALA_EMAIL_HOST` is empty.|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    173,
+    146,
+    151
+   ],
+   [
+    "delete",
+    173,
+    175,
+    151,
+    151
+   ],
+   [
+    "equal",
+    175,
+    182,
+    151,
+    158
+   ],
+   [
+    "replace",
+    182,
+    194,
+    158,
+    159,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    159,
+    160
+   ],
+   [
+    "delete",
+    195,
+    197,
+    160,
+    160
+   ],
+   [
+    "equal",
+    197,
+    205,
+    160,
+    168
+   ],
+   [
+    "replace",
+    205,
+    206,
+    168,
+    169,
+    [
+     " Send the token in the HTTP `Authorization` header:"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    210,
+    169,
+    173
+   ],
+   [
+    "replace",
+    210,
+    214,
+    173,
+    175,
+    [
+     " - `/recent/feed/` and `/events/<id>-<slug>/feed/` (RSS feeds)",
+     " - `/sitemap.xml` (event sitemap)"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    229,
+    175,
+    190
+   ],
+   [
+    "replace",
+    229,
+    234,
+    190,
+    191,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    243,
+    191,
+    200
+   ],
+   [
+    "delete",
+    243,
+    245,
+    200,
+    200
+   ],
+   [
+    "equal",
+    245,
+    247,
+    200,
+    202
+   ],
+   [
+    "replace",
+    247,
+    248,
+    202,
+    203,
+    [
+     "- Production deployment manifests for **k3s** (Gunicorn + Nginx sidecar, PostgreSQL, Redis, Celery, Traefik Ingress) live under `deploy/k3s/`, alongside the root `Dockerfile` and `docker-compose.yml`."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    250,
+    203,
+    205
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

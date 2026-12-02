@@ -3785,5 +3785,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "60ee2b021dd7": {
+  "identity": {
+   "one_liner": "基于 Bun 全栈运行时的 Hono + SQLite + Inertia v3 应用脚手架",
+   "review": "Dulak 是一个完全运行在 Bun 上的全栈起始模板：HTTP 用 Hono，数据用 bun:sqlite 原生 prepared statements，Inertia v3 SSR 在同一进程内完成。内置 argon2id 认证、Google OAuth、角色守卫、tus 断点续传、版本化迁移与 E2E 测试，通过 `bun create dulak` 脚手架生成，提供 React 19/Svelte 5/Vue 3 六种模板分支。README 声明其约定（路由仅存于 routes/ 文件、SQL 集中在 db.ts）面向人类与 AI 维护者。",
+   "highlights": [
+    "整套栈运行于单一 Bun 进程：Bun.serve 提供 HTTP、bun:sqlite 存取数据、Bun.build 打包、bun test 运行测试，SSR 内嵌无独立 SSR 服务",
+    "认证包含 argon2id 密码、DB 会话 Cookie、CSRF Origin 校验、Google OAuth（纯 fetch 实现）与 60 分钟过期的哈希重置令牌",
+    "双上传通道：≤100 MB 走 multipart（头像经 Bun.Image 缩放为 256×256 WebP），>100 MB 走 tus v1 断点续传，状态存于 SQLite"
+   ],
+   "use_cases": [
+    "需要单运行时部署、以 Bun 全套工具链启动的中小型全栈 Web 应用开发",
+    "需要内建认证、角色、断点续传上传等已接线基础设施、再补充业务逻辑的项目起点",
+    "希望按固定文件约定（URL 对应唯一路由文件）组织代码、便于人类或 AI 代理维护的代码库"
+   ]
+  },
+  "sha": "60ee2b021dd7",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

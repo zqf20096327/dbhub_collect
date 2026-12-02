@@ -3829,5 +3829,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4d6dca4f6cc0": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理控制平面，基于 SQLite 的本地仪表盘统一调度与治理",
+   "review": "Mission Control 是一个自托管的 AI 代理控制平面，用 Next.js 与 SQLite（WAL 模式）构建，用于分发任务、审查运行、追踪花费并协调多个运行时。它不代理代理的推理与工具循环，只在运行时之上提供观测与治理层。项目处于 alpha 阶段，API、schema 与配置可能跨版本变更，需参考安全指引后再暴露到网络。",
+   "highlights": [
+    "任务流程覆盖收件箱、分配、执行、审查、Aegis 质量门与完成回执，任务需有审批记录才能标记完成",
+    "提供 Web UI、CLI、MCP 服务器、OpenAPI 描述的 REST API、WebSocket 和 SSE 多种接口",
+    "适配 OpenClaw、Claude Code、Codex、CrewAI、LangGraph、AutoGen 等运行时，并包含记忆浏览、技能注册表、cron 调度、花费与令牌用量视图"
+   ],
+   "use_cases": [
+    "多个代理或运行时并存时，需要统一回答任务归属、执行内容、审查结果与花费/失败分布",
+    "运维人员希望通过单一本地仪表盘追踪代理心跳、会话、日志、成本与定时任务",
+    "需要通过 REST API、CLI 或 MCP 实现无头方式接入代理与脚本"
+   ]
+  },
+  "sha": "4d6dca4f6cc0",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d1fe5706220": {
+  "identity": {
+   "one_liner": "Malloy 开源分析引擎：一次建模，经 MCP 与 REST 服务于代理、应用与 BI",
+   "review": "Publisher 是 Malloy 语言的开源分析引擎，由 Credible 维护。用户用 Malloy 编写数据模型（来源、连接、度量、访问控制注解），服务器经 MCP 与 REST 提供查询，支持 DuckDB 本地文件（CSV/Parquet/JSON/Excel）及 BigQuery、Snowflake、Postgres 等数据库连接。需 Node.js 24+，可经 npx、Docker 或 Compose 运行；服务器本身无状态、不鉴权，访问控制依赖外部网关验证身份。",
+   "highlights": [
+    "通过 MCP 端点（默认 http://localhost:4040/mcp）供 Claude、Cursor、Codex 等代理调用，同时提供 REST API 并输出 OpenAPI 规范",
+    "内置 DuckDB 读取 CSV、Parquet、JSON、NDJSON、Excel 文件；经连接支持 BigQuery、Snowflake、Postgres、Databricks、MotherDuck 等",
+    "支持 #(materialize)、#(rollup)、#(authorize)、#(access_filter) 等注解实现物化、度量上卷与访问控制；提供 compile_model/reload_package 无需重启即可校验模型"
+   ],
+   "use_cases": [
+    "为 AI 代理提供统一数据模型层，代理经 get_context/execute_query 对模型而非原始表组合 Malloy 查询",
+    "在包内以 .malloy 文件声明报告与免构建 HTML 数据应用，linear 或 grid 布局展示",
+    "本地分析自有文件或数仓数据，或作为微服务部署在云内网关之后按身份下发 givens"
+   ]
+  },
+  "sha": "1d1fe5706220",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "027cf7d38761": {
+  "identity": {
+   "one_liner": "OceanBase 开源的 AI 分布式数据库，采用存算分离的 lakehouse 一体化架构",
+   "review": "OceanSeek 是 OceanBase AI 数据库的开源发行版，将计算、日志、存储解耦为三层，统一关系表、宽表、向量、JSON、文本、空间等多种数据模型。面向 AI 应用、Agent 数据管理与湖仓分析场景，可通过 Docker Compose 或 Kubernetes（ob-operator）部署，部署前需准备 S3 兼容对象存储并创建数据与日志桶。",
+   "highlights": [
+    "单表可混合结构化、JSON、向量与文本列，提供二级索引、HNSW/IVF 向量索引、BM25 全文索引及 GIS 索引等多条索引路径",
+    "单条 SQL 可执行向量、全文与标量的混合检索，内置 RRF、MINMAX_NORMALIZER、WEIGHT_SUM 等排序融合算法",
+    "计算节点无状态可独立弹性伸缩，LogService 以三副本 Paxos 保证数据持久性（RPO=0），冷热数据在本地 SSD 与对象存储间自动迁移"
+   ],
+   "use_cases": [
+    "RAG 与语义搜索：文档解析、切块、向量化、混合检索与模型推理可在库内通过 AI 函数与 Python UDF 完成",
+    "Agent 数据管理：五层隔离（租户/库/命名空间/表/行列级）与写时复制沙箱，支持大量 Agent 的记忆检索与实验数据丢弃",
+    "湖仓分析：对接 Iceberg、Hive、Paimon，支持 Parquet/ORC/CSV 格式，通过 CatalogSync 同步元数据到 HMS"
+   ]
+  },
+  "sha": "027cf7d38761",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05c3dcaafcfd": {
+  "identity": {
+   "one_liner": "自托管个人财务管理应用，追踪账户、支出、预算与净资产。",
+   "review": "HomeLedger 是一个开源个人财务管理应用，用于追踪银行账户、信用卡、投资和净资产，记录收支、设定预算与储蓄目标、管理订阅和贷款。技术栈为 SvelteKit、Fastify、TypeScript 和 SQLite，采用 MIT 许可。可通过 Docker 部署到自有服务器或 NAS，也提供 Windows 桌面预览版和 Home Assistant 插件。",
+   "highlights": [
+    "支持账户、支出、预算、储蓄目标、订阅与净资产追踪，可导入银行文件并按规则自动分类交易",
+    "提供 Docker、Windows 桌面安装包和 Home Assistant 插件三种部署方式，附 REST API 与可选 MCP 集成（默认关闭）",
+    "内置多语言包（英语、西班牙语、巴西葡萄牙语）、多主题界面，支持收据附件与数据导出备份"
+   ],
+   "use_cases": [
+    "在自有服务器、NAS 或家庭实验室环境中自托管个人财务数据",
+    "集中管理多币种账户、预算、贷款与订阅付款提醒",
+    "通过 Home Assistant 集成或 API 将财务数据接入现有工具链"
+   ]
+  },
+  "sha": "05c3dcaafcfd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0a2f34a2e8d": {
+  "identity": {
+   "one_liner": "基于 YStream 的 YashanDB 变更数据捕获连接器，将变更事件写入 Kafka",
+   "review": "这是 Debezium 生态中处于孵化状态的 CDC 连接器，用于捕获 YashanDB（崖山数据库）行级的插入、更新、删除变更并发送至 Kafka。面向需要将 YashanDB 数据接入 Kafka 流水线的用户。连接器依赖 Debezium 3.6.0 与 JDK 21，通过 YashanDB 的 YStream 技术实现变更捕获，支持快照、增量快照与模式演进历史记录。注意其每个实例仅支持单任务，且需在服务端启用 YStream。",
+   "highlights": [
+    "基于 Debezium 3.6.0，借助 YashanDB 的 YStream 技术捕获 insert、update、delete 行级变更并投递到 Kafka 主题",
+    "支持 initial/initial_only/schema_only/schema_only_recovery/always 等快照模式，以及基于信号的增量快照",
+    "提供原生 YashanDB 与 MySQL 兼容两种模式，MySQL 模式下使用 Debezium MySQL ANTLR 语法解析增量 DDL 并记录到模式历史主题"
+   ],
+   "use_cases": [
+    "将 YashanDB 中的行级变更实时流转到 Kafka 主题，供下游消费",
+    "对 YashanDB 表执行初始快照并同步后续增量变更",
+    "在 MySQL 兼容模式的 YashanDB 上进行 CDC，含 UNSIGNED/ZEROFILL 整数与超过 24 小时 TIME 值的类型映射处理"
+   ]
+  },
+  "sha": "e0a2f34a2e8d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "489c3d1ec83a": {
+  "identity": {
+   "one_liner": "信创迁移演练仓库：x86+MySQL Spring Boot 应用迁至麒麟 ARM+达梦 DM8 的改造记录",
+   "review": "该仓库包含源系统（x86+MySQL）与目标系统（麒麟 ARM+达梦 DM8）两套 Spring Boot 应用及 90 个迁移场景，覆盖 SQL 方言改写、native 库 ARM 适配、运行期失败案例复现和 systemd 部署脚本。适配通过 SqlDialectService 按配置改写 SQL、native 库按 os.arch 选择加载，业务代码零改动。范围限于应用层，不含主机加固与内核调优。适合信创迁移的教学演练与外协作品展示。",
+   "highlights": [
+    "提供 90 个迁移场景：36 条系统类（x86→ARM）与 54 条数据库类（MySQL→DM8），含 56 条报错场景对照文档",
+    "通过 db.type 配置切换 MySQL/DM8，达梦模式下由 SqlDialectService 改写必要语法，MySQL 模式 SQL 原样执行",
+    "native 库按 os.arch 选择并随 jar 打包解压至临时目录，R1–R4 失败案例与 legacy JNI 已完成 ARM 适配"
+   ],
+   "use_cases": [
+    "演练 Spring Boot 应用从 x86+MySQL 向麒麟 ARM+达梦 DM8 的迁移改造过程",
+    "对照查阅 MySQL 与 DM8 的语法改写（分页、函数、类型、DDL、JDBC）及迁移报错差异",
+    "排查麒麟系统上 Spring Boot 启动类、native 库与数据库连接相关报错"
+   ]
+  },
+  "sha": "489c3d1ec83a",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

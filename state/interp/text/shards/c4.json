@@ -3818,5 +3818,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5c8b2449b11b": {
+  "identity": {
+   "one_liner": "基于 SQL 语法树的策略防火墙，用于校验和重写 LLM 生成的 SQL。",
+   "review": "sqlguardllm 基于 sqlglot 解析 LLM 或 agent 生成的 SQL，在语法树上执行只读、白名单表/列、按用户行级过滤和行数限制等策略检查，执行时使用重写后重新生成的 SQL 而非原始字符串，支持 30+ 方言。提供 Python/Node.js/.NET 三端一致实现和只读 MCP server。当前为 alpha 版本（0.5.0a8），API 在 1.0 前可能变动，violations 代码保持稳定。",
+   "highlights": [
+    "在 sqlglot 语法树上做只读校验，覆盖任意深度的 CTE 与子查询，解析失败或缺上下文时默认拒绝",
+    "行级安全通过将过滤表替换为带转义字面量的派生表实现，并按方言生成 LIMIT/TOP/FETCH FIRST 行数限制",
+    "提供含四工具的只读 MCP server、代理模式、opt-in 的受控写入（预览/人工批准/撤销）与污染会话机制"
+   ],
+   "use_cases": [
+    "为 text-to-SQL、数据 agent 或 MCP 数据库工具在执行前校验和重写模型生成的 SQL",
+    "按用户隔离多租户数据，通过行级过滤和列脱敏限制模型可读范围",
+    "以代理模式包住已有数据库 MCP server，或拦截数据内嵌提示注入的敏感表读取"
+   ]
+  },
+  "sha": "5c8b2449b11b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

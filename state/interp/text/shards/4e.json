@@ -3738,5 +3738,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2f5af4f6dc60": {
+  "identity": {
+   "one_liner": "在 PostgreSQL 中直接查询 ClickHouse 的扩展，无需改写 SQL",
+   "review": "pg_clickhouse 是 ClickHouse 维护的 PostgreSQL 扩展，供在 PostgreSQL 中运行 ClickHouse 分析查询的用户使用。它支持 PostgreSQL 14+ 与 ClickHouse v23+，提供查询下推机制，通过 Docker 镜像、源码编译或 PGXN 安装，依赖 libcurl、libuuid、liblz4、libzstd 等库。README 的 TPC-H 测试表中部分查询实现完整下推，部分尚未下推。",
+   "highlights": [
+    "无需改写 SQL 即可在 PostgreSQL 中运行 ClickHouse 分析查询",
+    "支持将查询作为单个或多个 foreign scan 下推执行，README 提供 22 条 TPC-H 查询的下推情况与耗时对比表",
+    "支持 Docker 镜像、源码编译、PGXN 及 CloudNativePG 多种安装方式，可用 SCHEMA 子句指定安装模式"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 环境中导入 ClickHouse 表并下推分析查询",
+    "通过 Docker 镜像快速试用扩展与 ClickHouse 的连接",
+    "在 CloudNativePG 集群中以 ExtensionConfiguration 方式集成扩展"
+   ]
+  },
+  "sha": "2f5af4f6dc60",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d76b94a512cd": {
+  "identity": {
+   "one_liner": "基于 OpenIddict 与 redb.Route 的传输无关 OAuth 2.1 / OIDC 服务器",
+   "review": "redb.Identity 是面向 redb 生态的身份认证服务器，构建于 OpenIddict 之上，所有端点均为 direct-vm:// 路由，可通过 HTTP、gRPC、SOAP、消息总线或进程内调用访问。提供用户、客户端、会话等 redb 存储、MFA/WebAuthn、联邦登录与 SCIM 2.0。支持 PostgreSQL、MSSQL、SQLite，初始管理员为 admin/admin，需在首次启动前配置密码。",
+   "highlights": [
+    "核心端点（token、authorize、userinfo、introspect、revoke、jwks、PAR、JAR、Device Code、DCR）仅经 direct-vm:// 路由实现，运输层以 facade .tpkg 包形式按需挂载",
+    "支持 TOTP、SMS/Email OTP、WebAuthn (FIDO2)、恢复码，以及 OIDC/GitHub/LDAP 外部联邦提供者和 SCIM 2.0 (RFC 7644) 供应",
+    "声明遵循多项 RFC：RFC 7662、7591/7592、8628、9126、9101、9068、8707、8693、9449、8417，并经 OpenID Foundation 一致性套件（Config OP、Basic OP）验证"
+   ],
+   "use_cases": [
+    "在 .NET/Tsak 工作进程中托管 OIDC/OAuth 2.1 服务，由其他进程内模块以零网络开销直接调用 token、userinfo 等端点",
+    "需要多实例/集群部署的身份服务：通过 redb 对象存储共享 DataProtection 密钥环与签名密钥，清理定时任务仅由主节点执行",
+    "面向最终用户的自助服务场景：个人资料、会话、MFA、WebAuthn、授权同意与联邦账号管理（/me/* 端点）"
+   ]
+  },
+  "sha": "d76b94a512cd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c9a840ccb8c": {
+  "identity": {
+   "one_liner": "开源 agentic SDLC 平台，按日调度多智能体完成开发并以人工审批门控生产发布",
+   "review": "Mergecrew 是一个以 NestJS 四服务加 Next.js 前端构成的 monorepo，通过 cron 定时调度 LangGraph 状态图形式的 planner/coder/reviewer 智能体，针对用户仓库执行规格、构建、部署到 dev、扫描 bug 并生成 digest 的流程，晋升到生产环境需人工审批。数据层使用带 RLS 的 Postgres 与 BullMQ/Redis，支持多租户。当前为 alpha 状态，API 与数据库 schema 在版本间可能变更，README 标注不推荐用于生产租户。",
+   "highlights": [
+    "按 cron 定时运行完整生命周期：spec → 设计 → 构建 → 部署 dev → bug 扫描 → digest → 人工审批 → prod",
+    "支持多租户（Postgres RLS 隔离、按组织配置预算/密钥/runner profile），LLM 路由可插拔（Anthropic、OpenAI、AWS Bedrock、Ollama）",
+    "内置 demo 模式，无需配置 LLM key 即可走通完整多智能体循环；提供四种 stock 生命周期模板"
+   ],
+   "use_cases": [
+    "团队希望以定时方式让智能体对真实仓库执行每日开发与部署到 dev 的工作流",
+    "需要在晋升生产前保留强制人工审批（Promote/Defer/Rollback 决策）的组织",
+    "开发者使用 Docker + Ollama 在本地试用多智能体 SDLC 平台或参与贡献"
+   ]
+  },
+  "sha": "8c9a840ccb8c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

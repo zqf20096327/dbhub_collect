@@ -3175,5 +3175,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "00d17e2afc6e": {
+  "identity": {
+   "one_liner": "基于 Rust/Ratatui 的终端应用，汇集多来源机会信息并用规则评分排序",
+   "review": "SENTRI 是一个运行于 Linux 终端的个人信息聚合工具，通过 RSS/Atom、iCalendar、GitHub、Hacker News、GDG、Devpost 等连接器收集奖学金、黑客松、课程、职位、开源项目等条目，去重后按兴趣、地点、截止日期等规则生成可解释评分。数据存储于内嵌 SQLite（单二进制、无外部服务），配置经 config.toml 声明式管理。面向学生和开发者，可经 SSH 远程使用。",
+   "highlights": [
+    "内置连接器支持 RSS/Atom、iCalendar、GitHub、Hacker News、Devpost、Kaggle 等来源，单个连接器失败不影响其余采集",
+    "基于规则的评分系统覆盖兴趣、城市、国家、形式、截止日期等维度，并依据点赞、收藏、忽略等交互调整推荐",
+    "数据保存在本机内嵌 SQLite，HTTP 客户端限制 SSRF、内容大小与时长并对文本做终端净化处理"
+   ],
+   "use_cases": [
+    "在终端内集中浏览和筛选奖学金、黑客松、职位等多类机会",
+    "通过 sentri add 收集任意链接的公开元数据并纳入统一信息流",
+    "在 SSH 或无图形界面的环境中查看带日历视图的机会信息"
+   ]
+  },
+  "sha": "00d17e2afc6e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70c8bd01ec26": {
+  "identity": {
+   "one_liner": "受 Django 启发的实验性 Rust Web 框架，内置类型化 ORM 与服务端渲染管理后台。",
+   "review": "Fexu 是构建于 Axum、Tera、SeaQuery、rusqlite 与 SQLx 之上的 Rust Web 框架，包含 16 个 crate 组成的 workspace，提供模型派生、带校验和回滚的版本化迁移、Argon2id 认证及原生 Tera 管理后台。支持 SQLite 与 PostgreSQL。README 明确标注为实验性、未声明生产就绪，最新发布版为 0.2.0，0.1.2 升级需手动改源码。",
+   "highlights": [
+    "通过 #[derive(FexuModel)] 定义带校验的类型化模型，经 SeaQuery 生成 SQL，支持 SQLite 与 PostgreSQL",
+    "提供 JSON 迁移计划与校验和，支持 migrate plan/up/down 命令",
+    "生成 Axum CRUD 路由、OpenAPI 与 Swagger UI，内置服务端渲染管理后台与 Argon2id 认证"
+   ],
+   "use_cases": [
+    "使用 Rust 开发模型驱动的服务端渲染 Web 应用与 REST API",
+    "需要 SQLite（无需额外服务）或 PostgreSQL 后端的本地原型与实验项目",
+    "通过 fexu CLI 进行项目脚手架、模型生成、迁移管理与管理后台注册"
+   ]
+  },
+  "sha": "70c8bd01ec26",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae6e12977097": {
+  "identity": {
+   "one_liner": "纯 Rust 地理编码引擎，基于 mmap SQLite 分片与 S2 几何，支持无服务器查询。",
+   "review": "texspace 是用 Rust 编写的地理编码引擎，提供全球地址正向/反向查询、自动补全、离线 GeoIP 与时区查询。它以 HTTP Range 请求读取静态 .txg 归档或本地 mmap SQLite 分片，数据来自 OpenStreetMap、Overture Maps 等来源，可在浏览器、Cloudflare Workers、iOS/Android 离线运行。注意完整行星数据需 63.8 GB 磁盘，查询延迟随数据规模变化。",
+   "highlights": [
+    "提供 CLI、HTTP 服务器（Pelias 兼容 GeoJSON 端点、OpenAPI 3.1）、Rust/Python/C ABI、DuckDB 扩展、WASM 及 iOS/Android SDK 等多种接口",
+    "实现 4 级地址解析（parcel→rooftop→building-snapped→interpolated），含非拉丁文字自动罗马化与拼音/音译检索",
+    "支持 51 个离线移动端数据包（单个城市 5–44 MB 压缩），以及基于 SIGHUP 的 OSM 增量热更新"
+   ],
+   "use_cases": [
+    "在浏览器或 Cloudflare Workers 中直接查询全球地址索引，无需部署后端服务器",
+    "移动端离线地理编码：按 GPS 坐标自动选择城市数据包",
+    "在 DuckDB SQL 或自托管 HTTP 服务中批量执行地理编码、反向编码、GeoIP 与时区查询"
+   ]
+  },
+  "sha": "ae6e12977097",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

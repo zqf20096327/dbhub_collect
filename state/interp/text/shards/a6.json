@@ -3436,5 +3436,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e51b2ca9bd69": {
+  "identity": {
+   "one_liner": "本地 Node MCP 服务器，为 Obsidian 库提供语义搜索、知识图谱分析与笔记编辑。",
+   "review": "obsidian-brain 是一个独立运行的 Node MCP 服务器，通过 stdio 进程直接读取磁盘上的 Markdown 文件，为 MCP 客户端（如 Claude Desktop、Cursor 等）提供对 Obsidian 库的语义搜索、知识图谱分析和笔记写入能力。它无需在 Obsidian 内安装插件，也不需要 API 密钥，数据全程留在本地。运行需 Node 22.12+，首次启动会下载约 34 MB 嵌入模型并后台建索引，检索与写入均经由 SQLite 索引完成。",
+   "highlights": [
+    "提供 19 个 MCP 工具，涵盖搜索读取（search/read_note）、图谱分析（PageRank、Louvain 社区、最短路径）与笔记写入（create/edit/move/delete）",
+    "搜索采用标题粒度分块的语义检索，与 FTS5 BM25 通过 RRF（倒数排名融合）混合排序",
+    "嵌入模型可本地运行，支持 Ollama 及 llama.cpp/LM Studio/vLLM 等 OpenAI 兼容端点，通过环境变量切换"
+   ],
+   "use_cases": [
+    "在 Claude Desktop 等客户端中以自然语言检索和编辑本地 Obsidian 笔记库",
+    "分析笔记间的链接关系，查找影响力笔记、主题聚类与笔记间路径",
+    "Obsidian 未运行或库仅为 Markdown 文件夹时仍可进行索引与检索"
+   ]
+  },
+  "sha": "e51b2ca9bd69",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6b5169412f0": {
+  "identity": {
+   "one_liner": "本地 SQLite 存储的 MCP 记忆服务器，支持跨模型会话交接",
+   "review": "Nexus Memory MCP 是一个从 Nexus 架构中抽出的独立 MCP 服务器，用于为 AI 客户端提供持久化记忆与会话交接。记忆按 GLOBAL/PROJECT/SESSION/TASK 四级作用域存储在本地 SQLite（WAL 模式）文件中，写入前按模式掩蔽 API key 等敏感令牌，README 注明该脱敏为尽力而为。安装为 clone 后 pnpm install && pnpm run build，以 stdio 命令方式接入 Claude Desktop、Cursor 等客户端。",
+   "highlights": [
+    "记忆存储于本地 SQLite（WAL 模式），按 GLOBAL/PROJECT/SESSION/TASK 四级作用域隔离，写入时对 API key、GitHub PAT 等模式进行脱敏",
+    "提供会话交接机制：生成 8 字符句柄打包会话上下文（<800 tokens），在另一客户端用该句柄恢复上下文，无需 LLM 做摘要",
+    "提供记忆的写入回执、关键词检索（支持 CJK bigram）、按覆盖度/重要性/新旧排序及去重归档工具"
+   ],
+   "use_cases": [
+    "在不同 MCP 客户端（如 Claude Desktop 与 Cursor）之间跨模型交接任务上下文",
+    "按项目/会话/任务维度分离管理 AI 助手的偏好、架构规则与任务笔记",
+    "需要在本地保存记忆、不依赖托管服务的 AI 工作流"
+   ]
+  },
+  "sha": "f6b5169412f0",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

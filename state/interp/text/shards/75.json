@@ -3591,5 +3591,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "61180be9d080": {
+  "identity": {
+   "one_liner": "AI 问数 Agent 与 MCP Server 数据库安全网关，Go 实现，受控 SQL 执行与脱敏审计",
+   "review": "AgentSQL 提供两条问数入口：自有页面供用户以自然语言查询已绑定数据源；外部 AI Agent 可将其作为 MCP Server（支持 stdio 和 HTTP）调用。两条入口共用身份授权、受控 SQL 执行、结果脱敏和持久审计。README 注明 v4.23.0 未在用户真实业务系统验证，公网 Demo 模型仅模拟展示。",
+   "highlights": [
+    "支持独立页面问数与 MCP Server 两种使用方式，二者共用授权、脱敏与审计链路",
+    "提供行列权限控制与敏感字段脱敏，历史重开和导出均按当前权限逐次复核",
+    "支持 PostgreSQL 已验路径、MySQL 8.4.13 指定场景及托管 CSV/XLSX 数据源；SQLBot 为经固定版本适配器接入的可选客户端"
+   ],
+   "use_cases": [
+    "员工通过自有页面用自然语言查询数据库并在授权范围内核对 SQL 与结果",
+    "为外部 AI Agent 配置 API Key，通过 MCP 工具在授权范围内执行受控查询",
+    "需要对问数链路进行脱敏、审计与权限管理的数据库运维场景"
+   ]
+  },
+  "sha": "61180be9d080",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb9bd6ccb249": {
+  "identity": {
+   "one_liner": "基于 Rust、Tauri v2 与 SQLite 的 Windows 下载管理器",
+   "review": "Zing 是一款运行于 Windows 10/11 x64 的桌面下载管理器，采用 Rust 与 Tauri v2 构建，使用 SQLite 存储状态。它提供多连接分段下载、暂停续传、浏览器接管、yt-dlp 视频下载、远程 ZIP 预览、队列调度与 CLI 等功能。安装包内含 FFmpeg 与 QuickJS-NG，yt-dlp 则在首次启动时按需安装。提供 NSIS、MSI 和便携版三种分发形式，许可证为 MIT。",
+   "highlights": [
+    "将文件下载拆分为最多 32 个并行连接，支持暂停后跨重启续传，并可刷新过期的下载链接",
+    "通过浏览器扩展（Chrome/Edge/Brave/Firefox）与 Native Messaging 接管下载，内置 yt-dlp 与 FFmpeg 用于 YouTube、HLS/DASH 视频及音频下载",
+    "支持远程 ZIP 预览与按需提取、批量通配符下载、站点抓取、队列计划任务，以及悬浮 Drop Basket 和命令行工具（zing.exe、idmctl.exe）"
+   ],
+   "use_cases": [
+    "在 Windows 10/11 上管理大文件的多连接分段下载与断点续传",
+    "从 YouTube 及网页保存视频、播放列表、字幕或 MP3/M4A 音频",
+    "按计划时段执行批量下载队列，完成后执行睡眠、休眠或关机等操作"
+   ]
+  },
+  "sha": "eb9bd6ccb249",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

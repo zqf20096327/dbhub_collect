@@ -3459,5 +3459,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f4d6cac813d4": {
+  "identity": {
+   "one_liner": "可自托管的 AI 原生 CRM，内置 MCP 服务器供 AI 代理读写数据",
+   "review": "NextCRM 是一个 MIT 许可的开源 CRM，运行在用户自己的服务器上，数据存于自有 PostgreSQL 数据库。除销售管道外还涵盖项目、发票、文档和邮件。通过内置 MCP 服务器和 API 令牌，AI 代理可在与团队相同权限下读写 CRM 记录。部署依赖 docker compose，需要配置邮件以完成首次管理员登录。",
+   "highlights": [
+    "内置 MCP 服务器（Streamable HTTP），Claude、Cursor 等代理可通过个人 API 令牌读写各 CRM 模块",
+    "提供 AI 富化功能：E2B 沙箱中的代理通过真实浏览器研究公司、补全字段并查找联系人",
+    "包含发票（多币种、PDF 导出）、Kanban 项目板、语义搜索（pgvector）与审计日志"
+   ],
+   "use_cases": [
+    "团队需要将 CRM 及周边工作流（发票、项目、文档、邮件）部署在自有服务器上",
+    "让 Claude、Cursor 等代理以受控权限访问和更新 CRM 数据",
+    "基于已有客户账户直接开具发票，替代独立计费工具"
+   ]
+  },
+  "sha": "f4d6cac813d4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de669860f0ae": {
+  "identity": {
+   "one_liner": "基于 Rust/Ratatui 的终端数据库客户端与 SQL 编辑器，支持 PostgreSQL、MySQL 与 SQLite。",
+   "review": "datarig 是一个运行在终端里的数据库客户端和 SQL 编辑器（TUI），面向习惯键盘操作的数据库使用者。它支持多连接标签页、schema 浏览、带补全的 SQL 编辑、结果网格编辑与导出（含 Excel/Parquet）、查询计划可视化和服务器监控。数据编辑采用待定变更机制，应用前展示确切 SQL 并在单事务中执行；支持只读 profile。项目处于 pre-1.0 阶段，PostgreSQL 完整实现（需 12+），MySQL 部分实现，配置和按键可能仍会变动。",
+   "highlights": [
+    "提供网格数据编辑：变更在 Changes 标签中列出确切 SQL，Apply 在单个事务中执行，危险语句先确认；只读 profile 在发送前拒绝写入，PostgreSQL 上服务端也强制执行",
+    "支持 EXPLAIN / EXPLAIN ANALYZE 的多种视图（树形、icicle、flame graph、treemap、timeline、row flow），以及基于已取回结果的图表（柱状、横条、折线）",
+    "内置服务器监控标签（负载图表、会话、锁等待、复制），通过 SSH 隧道、TLS（rustls）与连接池连接；以单一原生二进制分发，结果分页加载"
+   ],
+   "use_cases": [
+    "在终端中浏览、过滤、排序和编辑 PostgreSQL / MySQL / SQLite 数据，且要求应用修改前审阅确切 SQL",
+    "阅读和分析查询计划的耗时分布与各节点占比",
+    "监控服务器负载、会话与锁等待，取消语句或结束会话时需确认"
+   ]
+  },
+  "sha": "de669860f0ae",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14d3d6a257b2": {
+  "identity": {
+   "one_liner": "Android 工具集合库，封装基类、通信、加密、数据库等常用功能",
+   "review": "yutils 是一个 Android 工具类集合，包含基类、蓝牙控制、Socket 长连接、UDP 通信、SQLite 数据库、加密解密、图片与日期处理、相机与 webView 封装、线程池处理等模块。面向 Android 开发者，以库形式引入使用。README 为作者 GitHub 主页，项目细节需查看 project.md 或源码。",
+   "highlights": [
+    "提供蓝牙控制、Socket 长连接、UDP 通信、自定义总线等通信类工具",
+    "包含 SQLite 数据库、加密解密、文件处理保存、对象保存等数据类工具",
+    "封装 webView、相机、多媒体播放、popupWindow、通知栏下载、APP 版本更新等组件"
+   ],
+   "use_cases": [
+    "Android 应用开发中需要常用工具类封装时引入复用",
+    "需要快速实现拍照、选相册、截图、二维码等设备功能调用的场景",
+    "涉及串口、蓝牙、Socket、UDP 等通信开发的 Android 项目"
+   ]
+  },
+  "sha": "14d3d6a257b2",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "79cf1f4f6084": {
+  "identity": {
+   "one_liner": "本地优先的《任天堂明星大乱斗 Melee》Slippi 录像分析与 AI 教练工具",
+   "review": "MAGI 读取 Slippi .slp 录像的原始帧数据，为 Melee 玩家生成统计、趋势与对手分析，内置 Windows 下运行 Slippi 的 Play Mode、录像回放的 Game Theater、实时数据提醒的 Cornerman，以及可选的 AI 教练功能。软件本身免费开源（MIT），需自备 Slippi Dolphin 与游戏文件；AI 教练需自行接入 ChatGPT 等服务或本地模型。",
+   "highlights": [
+    "读取录像原始帧数据生成统计，统计定义与证据标准有书面说明，仅在条件全部满足时标注具体技术",
+    "支持在应用内运行 Slippi（Windows）、OBS 浏览器源集成、直播数据提醒与局间语音播报",
+    "回放库、角色分析、Session 趋势、Rivals 侦察报告与基于录像时间戳的片段剪辑回放"
+   ],
+   "use_cases": [
+    "整理本地 Slippi 录像库并按对手、角色、场地、结果检索复盘",
+    "比赛间隙查看实时统计与局间建议，或在赛后生成练习计划",
+    "准备对阵特定对手的 set，查阅交锋历史与对方习惯的侦察报告"
+   ]
+  },
+  "sha": "79cf1f4f6084",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

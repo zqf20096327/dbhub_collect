@@ -3318,5 +3318,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7b6b40da65ce": {
+  "identity": {
+   "one_liner": "开源用量计量与按使用量计费 API，将产品用量事件转化为发票与收入。",
+   "review": "Lago 是一套计量计费引擎：应用发送用量事件（token、GPU、API 调用等），经计量、定价、权益、发票到收款，覆盖按量、订阅、预付充值等模式。采用 headless、API-first 架构，提供 REST API、SDK、CLI 与 MCP server；许可证为 AGPLv3，可自托管或使用其云服务。",
+   "highlights": [
+    "支持实时事件摄入、按 transaction_id 幂等去重、原子批量处理",
+    "定价模型涵盖按量、阶梯、打包、百分比、最低承诺与混合计费",
+    "计量与支付解耦，可对接 Stripe、Adyen、GoCardless 等支付服务商"
+   ],
+   "use_cases": [
+    "AI 产品的 token/GPU 用量计费与预付信用额度管理",
+    "以 API/SDK 将计费能力嵌入自有产品或平台（白标场景）",
+    "自托管环境中处理订阅、发票与收入分析"
+   ]
+  },
+  "sha": "7b6b40da65ce",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5707f179936": {
+  "identity": {
+   "one_liner": "确定性应用运行时，以追加日志实现流量录制回放与有状态 Wasm actor",
+   "review": "Kronik 是一个 source-available 的应用运行时，将系统定义为历史的确定性函数：输入、副作用结果与状态变更在每轮执行前写入追加式日志。提供 kronik 单二进制、CLI/JSON API/MCP 接口与内置管理网页。适用于需要在变更上线前回放生产流量并审查行为差异的团队。当前为 pre-alpha，未完成独立安全评审，集群功能部分实现（单节点日志复制与故障转移），接口可能在版本间变动。",
+   "highlights": [
+    "所有输入、副作用结果与状态变更在回合应用前写入追加式日志，支持对已录流量进行确定性回放并生成行为 diff",
+    "运行 Wasm 组件 actor（含键值状态与独立 SQLite 数据库），支持 TypeScript、Rust、Python、Go 编写，或运行 OCI 镜像中的 Linux 程序",
+    "提供 CLI、JSON API、MCP 服务器及内置 OIDC 登录的管理网页，发布包含静态 musl 二进制、SBOM 与双构建字节一致性证据"
+   ],
+   "use_cases": [
+    "将提议的代码变更回放到录制的历史流量上，以行为 diff 形式在上线前审查",
+    "运行带有状态持久化（KV + SQLite）的确定性 Wasm actor 工作负载",
+    "通过 MCP 服务器或 GitHub Action 将录制回放验证集成到部署流程中"
+   ]
+  },
+  "sha": "d5707f179936",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58f97cfe2dbe": {
+  "identity": {
+   "one_liner": "把新标签页变成标签、笔记与待办看板的 Chrome 扩展",
+   "review": "TabCabin 是一款 Manifest V3 的 Chrome 扩展，在新标签页和侧边栏中以看板形式整理打开的标签、链接、笔记和待办，支持多工作区、标签筛选、提醒、搜索、导入导出（Toby、tabExtend、书签文件、OneTab 等）。数据存于浏览器 IndexedDB，可离线使用；登录后可通过自建 Docker 同步服务器在多台设备间同步。开发需 Node.js 22+ 与 pnpm。",
+   "highlights": [
+    "以看板视图和集合视图按分组整理标签页、链接、笔记与待办，支持拖拽、标签、提醒、撤销与回收站",
+    "数据存于浏览器 IndexedDB，可离线使用；支持通过 Docker 部署的自建同步服务器（SQLite、Caddy 自动 HTTPS）进行多设备同步",
+    "支持导入 Toby、tabExtend、浏览器书签文件、OneTab 列表等，并可导出为 JSON、书签文件或 CSV"
+   ],
+   "use_cases": [
+    "需要将堆积的浏览器标签页保存、分组并在日后一键恢复打开",
+    "在自建服务器上于多台电脑之间同步看板数据，不依赖第三方服务",
+    "从其他标签管理工具或书签文件迁移既有链接与分组数据"
+   ]
+  },
+  "sha": "58f97cfe2dbe",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "79f39a892acc": {
+  "identity": {
+   "one_liner": "基于FunRec增量开发的电影推荐后端，Spring Boot在线业务结合对话式选片Agent。",
+   "review": "该项目基于Datawhale FunRec固定commit增量开发，构建电影推荐平台：Spring Boot承担登录、行为写入、缓存与对话编排，Python保留推荐计算与DeepSeek调用。提供多路召回、DeepFM排序、偏好记忆与工具调用治理。数据、模型与API密钥不随仓库发布，需按REPRODUCE.md自行准备，CPU即可运行。",
+   "highlights": [
+    "提供多路召回、DeepFM排序与多样性重排的推荐链路，首页不依赖LLM",
+    "支持对话式选片，含多轮约束追踪、偏好记忆（来源/时间追踪、撤销与删除）及最多2轮模型决策、6次工具调用的治理机制",
+    "包含超时重试、熔断恢复、分级降级、幂等控制及PostgreSQL/Redis存储架构"
+   ],
+   "use_cases": [
+    "需要带对话条件筛选与偏好记忆的电影推荐场景",
+    "学习推荐系统工程实践（缓存、事务、可靠性、评测协议）",
+    "基于FunRec进行推荐系统增量开发与复现实验"
+   ]
+  },
+  "sha": "79f39a892acc",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc104452b94e": {
+  "identity": {
+   "one_liner": "面向武馆与精品健身房的自托管会员、排课、账单管理系统",
+   "review": "PlainGym 是一个面向武术馆和精品健身房的开源管理系统，覆盖会员与家庭档案、段位晋升、排课预约、签到、Stripe 账单、电子签免责任书及会员门户。采用 Docker Compose 运行 Caddy、应用与 PostgreSQL 三个容器，最低 1 GB 内存即可部署，AGPL-3.0 许可，数据与支付走馆主自己的服务器和 Stripe 账户。",
+   "highlights": [
+    "支持会员/家庭管理、段位与晋升、周课表预约与候补、签到亭、账单（会员计划、家庭折扣、促销码、课包）、免责任书、线索看板与报表",
+    "提供可安装的会员门户应用与前台签到亭，会员可预约课程、出示 QR 码、支付账单、管理家庭信息",
+    "Docker Compose 单命令安装，含加密备份与恢复、夜间补丁更新带回滚、健康检查、CSV 导入导出；Stripe/邮件/存储以模块方式接入，可一键导出全部数据为 ZIP/CSV"
+   ],
+   "use_cases": [
+    "武术类场馆（含 BJJ、柔道、空手道等内容包）或精品健身房自托管管理会员、排课与账单",
+    "需要前台平板签到、家庭共同签到并隐藏支付问题信息的场馆",
+    "希望数据留在自有服务器、用自己的 Stripe 账户收款且平台不抽成的经营者"
+   ]
+  },
+  "sha": "dc104452b94e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

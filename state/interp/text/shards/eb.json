@@ -3372,5 +3372,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bd95f59efe75": {
+  "identity": {
+   "one_liner": "IDA Pro 9.x 插件，将 PE 二进制的结构上下文提取为 SQLite 数据库与 C++ 源文件供 AI 代理使用",
+   "review": "DeepExtract 是面向 IDA Pro 9.x 的插件，用于把 PE 文件（.exe/.dll/.sys）的元数据、函数签名、反汇编、Hex-Rays 反编译代码、交叉引用、循环与栈帧等信息提取出来，写入每个二进制对应的 SQLite 数据库（含 file_info、functions、function_xrefs 三张表），并可生成按类/模块分组的 C++ 文件与 JSON 索引。支持 headless 批处理（idat.exe -A）和 IDA GUI 交互两种模式，目标用户是使用 Claude Code、Codex、Cursor 等 AI 代理进行漏洞研究和逆向分析的人员。部分能力（vtable、间接调用解析）标注为实验性。",
+   "highlights": [
+    "提取文件级 30+ 元数据点（哈希、PE 头、安全特性 ASLR/DEP/CFG、Rich header、TLS 回调、.NET CLR 元数据等）与函数级分析数据（签名、反汇编、反编译代码、入/出交叉引用、480+ 危险 API 匹配、循环与栈帧分析）",
+    "输出 SQLite 数据库（file_info、functions、function_xrefs 三张表，支持 SQL 调用图查询），可选生成按类/模块分组的 .cpp/.asm 文件及 function_index.json、module_profile.json 等元数据文件",
+    "提供 headless 命令行批处理模式（idat.exe -A 配合 PowerShell 批量脚本）与 IDA GUI 交互模式（Edit > Plugins > DeepExtract，Ctrl-Shift-E）"
+   ],
+   "use_cases": [
+    "将 PE 二进制的结构化上下文导出供 Claude Code、Codex、Cursor 等 AI 编码代理读取和推理，用于 AI 辅助漏洞研究",
+    "自动化批量提取大型二进制数据集（如系统目录下的多个 .dll/.sys）到 SQLite 数据库",
+    "在 IDA Pro 中对单个二进制做交互式提取分析，生成含元数据头的 C++/汇编源文件供浏览和程序化查询"
+   ]
+  },
+  "sha": "bd95f59efe75",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

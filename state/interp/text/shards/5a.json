@@ -3069,5 +3069,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "47bbd56ccb02": {
+  "identity": {
+   "one_liner": "自托管的机架、布线与 VLAN 规划应用，单 Go 服务内嵌浏览器 UI 与 API",
+   "review": "WireDraft 是一个自托管应用，用于在浏览器中规划机架布局、端口到端口连线、VLAN 与链路组，并验证 VLAN 不匹配、环路和生成树问题，可导出 PDF、HTML、SVG、PNG、JSON 等格式。单个 Go 服务器内嵌 UI 与 API，拓扑文档、用户、TOTP 状态等存于 PostgreSQL，照片存于独立受保护卷。面向需要记录物理网络基础设施的团队，通过 Docker Compose 部署，支持本地/TOTP 与 Microsoft Entra 登录。",
+   "highlights": [
+    "支持在浏览器中放置机架设备、绘制端口间连线、建模 VLAN 与链路组，并校验 VLAN 不匹配、环路和生成树",
+    "可导出 PDF、HTML、workbook、SVG、PNG、JSON 格式；支持本地/TOTP 与 Microsoft Entra (OIDC) 登录及多组织访问控制",
+    "提供 GHCR 镜像（linux/amd64 与 linux/arm64），运行时镜像基于 FROM scratch、静态链接、以 UID 10001 运行，内置 healthcheck 探测 /api/v1/health"
+   ],
+   "use_cases": [
+    "数据中心或机房机架布局与布线文档化",
+    "VLAN 规划与拓扑校验（不匹配、环路、生成树）",
+    "多组织隔离的团队网络基础设施档案管理"
+   ]
+  },
+  "sha": "47bbd56ccb02",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f35070d38d61": {
+  "identity": {
+   "one_liner": "Python 雷达无人机探测后端，多传感器融合跟踪并经 REST/WebSocket 输出",
+   "review": "该仓库提供基于 Python/FastAPI 的后端，接收雷达、RF、Remote ID 等传感器数据，用 IMM/EKF 融合成航迹，含微多普勒无人机/鸟类分类、区域告警与 SQLite 记录。面向需要空域感知后端服务的开发者与集成方。依赖五个库，安全机制仅用标准库实现；性能数据来自模拟器场景。",
+   "highlights": [
+    "支持雷达、RF、Remote ID、EO/IR 等多传感器融合，输出含 ID、三维位置、速度、RCS、分类与置信度的航迹",
+    "提供 REST 与 WebSocket API，支持签名摄取（HMAC-SHA256）、角色访问控制、审计链与签名 webhook",
+    "包含模拟器、确定性重放与场景评分工具，依赖 numpy/scipy/fastapi/pydantic/uvicorn 五个库"
+   ],
+   "use_cases": [
+    "无需硬件即可用模拟器搭建周界入侵演示与测试环境",
+    "为雷达/RF 等传感器数据提供实时融合跟踪与告警 API 服务",
+    "边缘节点经签名 HTTPS 将本地探测数据转发至中心枢纽"
+   ]
+  },
+  "sha": "f35070d38d61",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

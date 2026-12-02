@@ -3326,5 +3326,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c3ec453b8975": {
+  "identity": {
+   "one_liner": "为 PostgreSQL 与 MySQL 提供零 ETL 列式分析副本的代理服务",
+   "review": "DBTrail 在源库旁运行，通过 pgoutput 或 binlog 复制协议读取变更，在本地或 S3 上维护近实时的 Parquet 列式副本，并以 PostgreSQL 协议（端口 5433）或 MySQL 协议（端口 3309）应答查询，按规则将事务与键查找路由回源库。支持 MySQL 8.0+、Percona、MariaDB 10.11+、PostgreSQL 15+ 及 RDS/Aurora。需 ROW binlog 全行镜像、InnoDB 主键表；无高可用与故障转移，历史默认保留 48 小时。",
+   "highlights": [
+    "通过 pgoutput/binlog 复制协议读取变更，源库无需安装插件、代理或触发器",
+    "分析副本为本地磁盘或 S3 上的 Parquet 文件，同一连接内按查询类型路由到源库或副本",
+    "提供 AS OF 时间点查询、行级变更历史与撤销 SQL 生成，并可接入 MCP 客户端以自然语言查询变更"
+   ],
+   "use_cases": [
+    "将仪表盘（Metabase、Grafana 等）和重报表查询分流到列式副本，源库只处理事务",
+    "排查误操作：查看某时刻的表数据或某行的历史版本，并生成撤销 SQL",
+    "托管云数据库（RDS/Aurora）上无代理安装条件时的分析副本方案"
+   ]
+  },
+  "sha": "c3ec453b8975",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ad8fff9e7ba": {
+  "identity": {
+   "one_liner": "自托管家庭实验室网络发现工具，用 Go 单二进制绘制到交换机端口的实时拓扑",
+   "review": "Rackward 是面向家庭实验室运维者的自托管发现工具：通过只读 API 读取路由器、交换机、AP、虚拟化平台和 NAS，合并 LLDP、LACP、MAC 表等来源生成含证据和置信度的拓扑图，并记录变更、检查服务、监控磁盘备份与 UPS、按根因聚合告警。提供内置假实验室演示模式，无需配置即可体验。注意：无容器镜像，以 systemd 原生或 Proxmox LXC 方式安装。",
+   "highlights": [
+    "支持接入 UniFi、MikroTik、Proxmox VE、TrueNAS、OpenWrt、SNMP、syslog 等只读数据源，默认不修改任何设备，Wake-on-LAN 等写操作需在 config.yaml 中逐项启用",
+    "合并多源数据生成每设备、每链路的拓扑图与交换机前面板视图，支持机架/平面图绘制、变更比对、服务检查与经 shoutrrr 多通道的根因告警",
+    "单一 Go 静态二进制（amd64/arm64）内置 Web UI，内置演示实验室可通过 make build && ./rackward serve --demo 一条命令运行"
+   ],
+   "use_cases": [
+    "绘制家庭实验室的物理网络拓扑，包括交换机端口级连线、机架布局与 Wi-Fi 覆盖估计",
+    "追踪网络与虚拟化环境的变更历史、配置版本 diff、过时软件与已知 CVE",
+    "对磁盘、备份、UPS、服务可用性进行轮询检查，并按根因发送聚合告警到 ntfy、Telegram、Slack 等目标"
+   ]
+  },
+  "sha": "7ad8fff9e7ba",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a18821e3a9d3": {
+  "identity": {
+   "one_liner": "基于 Azure OpenAI 的代码 Bug 修复 SaaS 应用",
+   "review": "这是一个代码 Bug 修复类 SaaS 项目，由 AI Anytime 开发并配有 YouTube 教程。项目使用 Azure OpenAI 生成修复结果，通过 Stripe 处理订阅或付费，数据存储采用 SQLite。适合跟随教程学习 AI 应用开发与商业化整合的开发者。README 内容较简短，具体功能需参考代码与视频教程。",
+   "highlights": [
+    "调用 Azure OpenAI 实现代码 Bug 修复功能",
+    "集成 Stripe 实现付费/订阅流程",
+    "使用 SQLite 存储数据"
+   ],
+   "use_cases": [
+    "学习构建基于生成式 AI 的 SaaS 产品",
+    "搭建代码修复类在线服务原型",
+    "参考 Azure OpenAI 与 Stripe 集成示例"
+   ]
+  },
+  "sha": "a18821e3a9d3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aba4cf9f9ae0": {
+  "identity": {
+   "one_liner": "自托管家庭共享日历，Go 单二进制 + SQLite，内置 CalDAV 服务。",
+   "review": "Pocket Calendar 是一个面向同住家庭的自托管共享日历：支持按角色共享（free/busy、read、write、manage）、站内邀请与 RSVP、RRULE 全量重复规则、自然语言快速添加和服务端提醒。每个事件以 iCalendar 对象存于 CalDAV 集合，可被常见日历客户端原样同步，并双向同步 iCloud/Google/Nextcloud 等外部账户。运行依赖为一个 Go 二进制与一个 SQLite 文件，通过 Docker 部署。",
+   "highlights": [
+    "内置 CalDAV 服务器（/dav/ 与 /remote.php/dav/），双向同步 iCloud、Google（OAuth）、Nextcloud、Fastmail 及任意 CalDAV 账户，支持只读 .ics/webcal 订阅",
+    "日历共享支持按人、邮箱或全员四种角色：free/busy、read、write、manage；私人事件对读者仅显示 Busy",
+    "服务端提醒通过 Apprise、ntfy 或 webhook 推送；提供自然语言快速添加与完整 RRULE 重复规则"
+   ],
+   "use_cases": [
+    "家庭共享日程安排：查看各成员忙闲、挑选共同空闲时段、邀请与 RSVP",
+    "将 iCloud/Google/Nextcloud 等多个日历源汇聚到一个自托管界面",
+    "让 iPhone/Android/Thunderbird 等设备通过 CalDAV 直接同步自托管日历"
+   ]
+  },
+  "sha": "aba4cf9f9ae0",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

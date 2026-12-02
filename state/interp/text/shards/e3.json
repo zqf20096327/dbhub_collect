@@ -3640,5 +3640,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b7416a7eabc3": {
+  "identity": {
+   "one_liner": "基于6种官方公开API收集招聘公告并做规则化能力差距分析的求职平台",
+   "review": "jobpick 是一个通过 6 种官方开放 API 适配器收集招聘公告，并按统一 Schema 进行去重和 upsert 落库的招聘信息平台。它基于能力交集为用户提供适配度计算、合格分数（80）差距以及缺口能力优先级排序，并以 FastAPI、React 19 和 MySQL/TiDB 构建，包含三级服务端权限模型（ADMIN/TEST_ADMIN/USER）。目前 README 中明确标注：Gemini 简历修改、面试评估、收集调度器和自动化测试均为 stub 或未实现，且 `/api/jobs` 的适配度计算使用固定的样本能力列表。",
+   "highlights": [
+    "通过针对每个来源的适配器（httpx，30秒超时）收集 6 种官方开放 API 数据，并使用 `external_id` 前缀执行 dedupe 和 upsert 以确保幂等性",
+    "基于规则计算 `fit = |所需∩持有| / |所需|`，在请求时即时提供缺口分析和缺口能力优先级排序，并在服务器端处理 JWT 密钥分离、TEST_ADMIN 非 GET 请求拦截、OAuth state/nonce 验证以及 5 次失败登录锁定",
+    "在本地使用 SQLite 并在生产环境中使用 MySQL·TiDB，只需通过一个 `DATABASE_URL` 进行切换，CI 包含 Docker 构建、启动以及 `/api/health` 检测"
+   ],
+   "use_cases": [
+    "需要将多个机构的招聘公告收集为统一 Schema 时",
+    "使用来自韩国官方 API 的招聘数据以适应 Korean 开发者职位",
+    "需要 RBAC 与 JWT/OAuth 认证流程的 FastAPI + React 项目参考"
+   ]
+  },
+  "sha": "b7416a7eabc3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3074,5 +3074,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ad9c0fb58fd2": {
+  "identity": {
+   "one_liner": "基于自有 Postgres 的开源 BaaS，提供 REST、鉴权、存储与实时能力",
+   "review": "Corabase 是一个自托管的 Postgres 后端即服务：用 TypeScript 的 defineTable 声明表并要求行级安全策略后，自动生成 Drizzle ORM schema、迁移、REST API 和类型化 SDK，内置鉴权、S3 兼容存储、WebSocket 实时与 pg_dump 备份。管理面板是可选的第二层，可按 BaaS、CMS、Full 三种模式采用。处于公开 beta，API 可在 minor 版本变更。",
+   "highlights": [
+    "以 TypeScript defineTable 声明表，未配置 RLS 的表不被 API 提供服务",
+    "支持 OAuth 十余家提供商、魔法链接、TOTP MFA、RBAC 及基于 WebSocket 的实时订阅、广播与在线状态",
+    "内置 MCP 服务器、SDK 生成器、CSV/JSON/Excel 导入导出与定时备份"
+   ],
+   "use_cases": [
+    "为自有 Postgres 数据库快速补齐 REST API、鉴权与文件存储的自托管后端",
+    "需要离线优先客户端同步或实时数据订阅的应用",
+    "需要 schema 驱动管理后台（表格/卡片/看板视图）的内容管理场景"
+   ]
+  },
+  "sha": "ad9c0fb58fd2",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb1000f6ffdb": {
+  "identity": {
+   "one_liner": "在合并前静态检测 PostgreSQL 迁移中锁风险的 SQL 分析工具",
+   "review": "safe-migrate 是一款用 Rust 编写的 CI/CD 工具，用于检查 PostgreSQL 迁移 SQL 文件中可能导致锁表的重写、索引、约束等风险。它解析 .sql 文件并模拟 schema 逐步变更，与只读同步的数据库基线快照比对，全程不执行迁移 SQL。支持 PostgreSQL 14–18，提供 CLI、GitHub Actions 双工作流和 Rust 库三种接入方式，安装需 Rust 1.99+ 或使用校验和验证的二进制。",
+   "highlights": [
+    "解析 .sql 迁移文件并逐语句模拟 schema 变迁，基于只读同步的数据库快照离线检查，不执行迁移 SQL",
+    "覆盖锁与重写风险、schema 漂移与依赖破坏、权限/RLS/超时等运维护栏三类规则，按 Tier1/Tier2/Tier3 分级输出并区分退出码",
+    "提供 CLI 命令（lint、lint-chain、sync、rules 等）、GitHub Actions 两工作流生成，并可通过 safe_migrate::api 嵌入 Rust 工具"
+   ],
+   "use_cases": [
+    "在 PR 阶段离线检查迁移文件，避免对大表的非并发索引或约束扫描操作进入生产",
+    "用 lint-chain 按文件名顺序检查迁移目录，检测语句顺序冲突和与基线的 schema 漂移",
+    "生成 GitHub Actions 双工作流：受保护环境刷新加密基线缓存，PR 仅还原缓存离线运行，数据库凭据不进入 PR"
+   ]
+  },
+  "sha": "cb1000f6ffdb",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

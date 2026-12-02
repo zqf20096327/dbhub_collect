@@ -3170,5 +3170,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "210aeb16b3b3": {
+  "identity": {
+   "one_liner": "本地优先的仓库证据工具，扫描代码、测试与配置验证对仓库的声明",
+   "review": "DevTime 是一个 Python 编写的 CLI 工具，用于在本地扫描软件仓库，从代码、测试、配置、路由和决策记录中提取证据，验证关于仓库的声明（如认证、Webhook 签名）并输出 SUPPORTED/CONTRADICTED/STALE 等状态。适用于需要从证据理解陌生或长期维护代码库的开发者。扫描不联网、不执行代码、不调用 AI；目前仅支持六个概念族，验证功能为实验性。",
+   "highlights": [
+    "扫描本地仓库并验证内置声明（路由认证、计费 Webhook 签名、JWT 认证等五项），输出状态、证据文件路径与矛盾双方信息",
+    "跟踪证据新鲜度：已验证声明背后的文件变更时标记为 STALE；支持 dtc review --base 比较两个提交间声明的变化",
+    "通过本地只读 MCP 服务器向编码代理提供四个工具（列表概念、解释、上下文包、验证声明），仅本地 stdio 通信"
+   ],
+   "use_cases": [
+    "入职陌生代码库时，从证据文件而非记忆理解某功能（如认证）在哪里实现",
+    "PR 审查中用 dtc risk --diff 和 dtc review 查看改动涉及的概念及受影响的已验证声明（advisory，不阻塞 PR）",
+    "为 MCP 兼容的编码代理（如 Claude Code）提供基于仓库证据的只读上下文"
+   ]
+  },
+  "sha": "210aeb16b3b3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0509f4f2066b": {
+  "identity": {
+   "one_liner": "开源本地邮件客户端，含供 AI 代理调用的 ragdoll 命令行工具",
+   "review": "Ragdoll Mail 是一款 MIT 开源的 Mac/Windows 邮件应用，并附带可在终端运行的 ragdoll 命令（也支持 Linux）。邮件在本机建索引以实现离线全文检索，支持 Gmail、腾讯企业邮、QQ 邮箱等任意 IMAP 账户；AI 代理可通过命令搜索邮件、起草回复，草稿须确认后才会发送。需注意应用尚未经 Apple/Microsoft 签名，且暂不支持手机端与日历。",
+   "highlights": [
+    "邮件在本机索引，支持离线即时搜索，查询语法含 from:、has:attachment、since: 等，并支持中日韩文",
+    "提供 ragdoll 命令行，可独立于应用运行（需 Python 3.10+），密码存入系统凭据存储",
+    "发送前检查（缺附件、空主题、占位符）及发送后 30 秒内可撤回"
+   ],
+   "use_cases": [
+    "让 Claude Code 等终端 AI 代理通过命令行搜索邮件并起草回复，用户确认后发送",
+    "需要在腾讯企业邮、QQ 邮箱、163 等邮箱上使用本地全文检索的用户",
+    "在无图形界面的 Linux 服务器上仅用命令行收发与检索邮件"
+   ]
+  },
+  "sha": "0509f4f2066b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

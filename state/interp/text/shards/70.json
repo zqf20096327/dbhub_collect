@@ -3422,5 +3422,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c118970fd80d": {
+  "identity": {
+   "one_liner": "面向 SQL 数据库的 MCP 服务器，默认对敏感数据脱敏后再交给 AI 客户端",
+   "review": "dbmcp 是一个 MCP 服务器，连接 MySQL、MariaDB、PostgreSQL 和 SQLite，向 Claude Desktop、Cursor 等 AI 客户端提供 schema 查询、SQL 读写和执行计划工具。其核心机制是在服务器内部完成脱敏：48 种内置类型模式识别配合校验，结果以带键令牌替换原值，保持相同值可分组、连接；命名列在别名、视图、CTE 等路径下均被重写。默认只读，HTTP 传输支持 bearer token 认证。适合需要在 AI 工作流中限制敏感数据外泄的数据库使用者。",
+   "highlights": [
+    "内置 48 种数据类型检测（邮箱、电话、银行卡号、API 密钥等，含校验和验证），检测在服务器内运行，替换结果使用带键令牌以保留相等性",
+    "提供 objects、read、write、explain 四个 MCP 工具，默认只读模式隐藏 write；无法证明安全的语句在执行前被拒绝",
+    "支持 stdio 和 HTTP 传输、SSH 隧道、`DBMCP_*` 环境变量与 YAML 配置文件的分层配置，安装方式包括安装脚本、npm 与 npx"
+   ],
+   "use_cases": [
+    "通过 Claude Desktop、Cursor、Claude Code 等 MCP 客户端查询 MySQL/MariaDB/PostgreSQL/SQLite 数据，同时不将邮箱、证件号、API 密钥等模式识别值暴露给 AI 客户端",
+    "对指定列（如薪资、利润率）设置列规则，使值在别名、表达式、视图、CTE、join、union 等查询路径下均被重写",
+    "经 stdio 连接本地客户端，或经 HTTP 传输（配合 bearer token）供远程/多客户端访问数据库"
+   ]
+  },
+  "sha": "c118970fd80d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

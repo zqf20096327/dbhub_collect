@@ -3258,5 +3258,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e652802425d5": {
+  "identity": {
+   "one_liner": "基于原生TDS协议连接Microsoft SQL Server的DuckDB扩展",
+   "review": "该扩展使DuckDB可通过原生TDS协议直连SQL Server 2019及以上版本，无需ODBC/JDBC等外部驱动。提供目录集成、谓词与远程查询下推、DML/事务、BCP批量加载、Azure AD/Kerberos认证，并支持脱离SQL Server直接读取.bak备份文件。安装方式为INSTALL mssql FROM community，需DuckDB v1.4.1+，项目处于实验阶段，API可能随版本变动。",
+   "highlights": [
+    "实现原生TDS协议连接（含TLS证书验证），支持Azure AD、Kerberos/Windows SSPI认证",
+    "支持过滤谓词与远程查询下推（join、聚合、ORDER BY/LIMIT 等以单条T-SQL在SQL Server执行），并提供完整DML、事务与BCP批量加载",
+    "mssql_backup_scan 等表函数可在无SQL Server环境下从.bak文件（本地/s3/https）读取备份元信息、表结构与数据行"
+   ],
+   "use_cases": [
+    "在DuckDB中查询和分析已_ATTACH的SQL Server数据库数据",
+    "将DuckDB查询结果通过CTAS或COPY写入SQL Server表",
+    "在无SQL Server实例的机器上检查.bak备份文件的内容与事务日志"
+   ]
+  },
+  "sha": "e652802425d5",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fda10aba33d4": {
+  "identity": {
+   "one_liner": "本地优先、供应商无关的 Python 代理框架，含 MCP 客户端与会话存储",
+   "review": "uh-harness 是一个以 httpx 为唯一运行时依赖的 Python 代理框架，提供聊天界面、工具调用、MCP 客户端、会话存储和备份功能。面向希望在本地运行代理且首启无需 API key 的用户。安装通过 pip，命令 uh 启动；代理循环 run_turn 同步执行工具并在 max_iterations 上限处停止。支持 Ollama、Cloudflare、DeepSeek 等多供应商回退链。",
+   "highlights": [
+    "提供 MCP 客户端，通过 stdio 连接外部服务器，工具以 mcp__<server>__<tool> 形式进入代理循环，带每服务器 allowlist 与消息/结果大小限制",
+    "会话存储于 SQLite（FTS5 全文搜索），支持 list/show/search/delete/resume 命令；Web UI 由 127.0.0.1 提供服务并带每进程 token",
+    "供应商回退链为 ollama → cloudflare → deepseek → omnirouter → router，每次切换打印到 stderr，无 key 的供应商被跳过"
+   ],
+   "use_cases": [
+    "在本地机器上通过 Ollama 或 OpenAI 兼容路由运行代理对话，无需云端 API key",
+    "通过 MCP 服务器让代理读取文件系统、笔记目录等本地工具",
+    "用 uh dream 定时任务读取 SiYuan、RAG 与 skills 生成建议与工作流提案（只提议不执行）"
+   ]
+  },
+  "sha": "fda10aba33d4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3248,5 +3248,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c20ee1955352": {
+  "identity": {
+   "one_liner": "通过预加载库让非超级用户安全使用高级 Postgres 功能",
+   "review": "supautils 是一个 PostgreSQL 扩展，以共享/会话预加载库方式运行，让特权角色在不持有 SUPERUSER 权限的情况下创建 event triggers、publications、FDW 和指定扩展。操作被临时委托给配置的超级用户后改回所有者归属。全程由 postgresql.conf 配置管理，不向数据库添加表、函数或 security label。适用于无法向终端用户开放超级用户权限的云部署环境。已知限制：特权角色的事件触发器在创建 publications、FDW 或扩展时不会触发。",
+   "highlights": [
+    "特权角色可创建 publications、FDW、event triggers 及列入 privileged_extensions 的扩展，创建过程委托给配置的超级用户并转移所有权",
+    "事件触发器对超级用户和保留角色跳过执行，以防止提权；可通过 log_skipped_evtrigs 记录跳过行为",
+    "支持自定义扩展安装前后脚本、默认安装 schema、扩展参数覆盖（当前仅 schema）、版本限制（off/warn/error）及按角色授予 RLS 策略管理与删除触发器权限"
+   ],
+   "use_cases": [
+    "云数据库部署中需向终端用户提供高级 Postgres 能力但不授予 SUPERUSER 的场景",
+    "需要让特定角色管理非自有表的 RLS 策略或删除触发器的托管服务",
+    "需要统一控制扩展安装 schema、版本或安装前后脚本的多租户集群"
+   ]
+  },
+  "sha": "c20ee1955352",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "add4147b4f4e": {
+  "identity": {
+   "one_liner": "一体化运行时间监控系统，提供可用性检查、状态页与值班告警。",
+   "review": "uptimepage 是一个用 Rust 编写的开源监控服务，支持 HTTP、TCP、ICMP、DNS、TLS 证书、域名到期及浏览器登录流程等 9 类检查，内置公开状态页、事件管理与值班轮换。可托管使用或按 AGPL-3.0 自托管，自托管需运行单个二进制文件及 Postgres 与 ClickHouse 两个数据库；支持 REST API、Terraform 与 MCP 接口。",
+   "highlights": [
+    "支持 9 种检查类型，最短检查间隔 10 秒，可部署多区域探测代理",
+    "内置公开状态页（HTML/JSON/RSS）、事件记录与多渠道告警（Slack、PagerDuty、邮件等 14 种以上）",
+    "提供 REST API、Terraform provider 与 MCP server，支持以代码方式管理监控目标"
+   ],
+   "use_cases": [
+    "为面向客户的服务搭建公开状态页并订阅事件通知",
+    "配置多区域探测与值班轮换，通过升级策略推送告警",
+    "自托管监控与状态页服务，用 Terraform 管理监控配置"
+   ]
+  },
+  "sha": "add4147b4f4e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86ac29312138": {
+  "identity": {
+   "one_liner": "Go 向量存储库，用统一模型 API 将类型化结构体存入多种后端并按向量检索。",
+   "review": "go-vectorstore 是一个 Go 语言向量存储库，受 Microsoft.Extensions.VectorData 设计启发，用于将带向量的类型化 Go 结构体存入 SQLite、PostgreSQL、Redis、Qdrant 或内存集合并执行检索。API 遵循 key/data/vector-property 模型，支持类型化 CRUD、元数据过滤、余弦/L2/内积/L1 距离搜索及二进制与稀疏向量。SQLite 后端无需数据库服务器，PostgreSQL 后端要求 16+ 并安装 pgvector 扩展。",
+   "highlights": [
+    "支持 SQLite、PostgreSQL、Redis、Qdrant 和内存等多种后端，共享同一模型 API",
+    "提供类型化 CRUD、元数据过滤（Eq/In/ContainsAny 等）、距离阈值与投影控制的向量搜索",
+    "支持稠密、二进制（Hamming）与稀疏向量，PostgreSQL 提供 HNSW/IVFFlat 索引与混合搜索"
+   ],
+   "use_cases": [
+    "在 Go 应用中以嵌入式 SQLite 文件做本地持久化向量存储，无需服务器",
+    "基于 PostgreSQL/pgvector 的语义检索与 RAG 应用",
+    "开发与契约测试场景使用内存集合，多后端间保持同一数据模型 API"
+   ]
+  },
+  "sha": "86ac29312138",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b3b09cc91b4": {
+  "identity": {
+   "one_liner": "运行于官方 Linux 微信客户端的拟人化长期对话 Agent",
+   "review": "阮阮是一个基于官方微信客户端收发消息的拟人人物 Agent，用 TypeScript 编写，面向自建服务部署的研究者或爱好者。系统通过只读增量读库接收消息、GUI 发送回复，采用 M0 接话判断、M1 生成、M2 事实审稿、M3 修稿的多模型链路，记忆由 SQLite/FTS5/sqlite-vec 混合检索实现，状态分固定人格、共享生活与按人关系多层保存。README 明确提示驱动真实客户端存在微信风控与封号风险，建议使用测试账号。",
+   "highlights": [
+    "通过官方 Linux 微信客户端的只读读库与 GUI 发送实现收发，发送链路不依赖逆向 Hook 注入，以外发记录核对实际交付",
+    "分角色多模型链路（接话判断、生成、事实审稿、修稿），适配 Codex 登录后端与 OpenAI 兼容 Responses API",
+    "使用 SQLite、FTS5 与 sqlite-vec 组成混合检索的持久记忆，区分事实、计划、转述与不确定信息，支持带来源更正和遗忘墓碑"
+   ],
+   "use_cases": [
+    "需要长期运行、具备生活排班与记忆连续性的微信私聊及群聊人物对话",
+    "通过独立 API 复用同一人格的直播观众对话场景",
+    "研究多模型审稿链路、分层状态与混合检索记忆机制的工程参考"
+   ]
+  },
+  "sha": "2b3b09cc91b4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

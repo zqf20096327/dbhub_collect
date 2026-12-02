@@ -3533,5 +3533,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0a632298358c": {
+  "identity": {
+   "one_liner": "基于 Python 与 SQLite 创建和操作 OGC GeoPackage 的轻量库",
+   "review": "fudgeo 是一个用于创建和管理 OGC GeoPackage 的 Python 库，通过 SQLite 语法以常规 Python 对象读写几何与属性数据。支持创建/打开 GeoPackage、定义要素类与表、构建几何对象、启用空间索引、元数据及 Schema 扩展（依据 GeoPackage 编码标准 F.3/F.8/F.9 章节）。兼容 Python 3.11–3.15，在 macOS 与 Windows 上开发测试，采用 MIT 许可证。空间参考定义不做校验，需用户自行确保与目标平台兼容。",
+   "highlights": [
+    "支持创建/打开 GeoPackage、要素类与表，几何支持 Z/M 维度，可用 SQL（SELECT/INSERT/UPDATE/DELETE）操作数据",
+    "实现 GeoPackage 编码标准的空间索引（R-Tree）、元数据与 Schema 扩展，空间参考定义不限制且不校验来源",
+    "兼容 Python 3.11–3.15，提供 datetime/date 转换器、属性索引、字段重命名及 copy/explode 方法，MIT 许可证"
+   ],
+   "use_cases": [
+    "在 Python 程序中以 SQLite 方式读写 GeoPackage 矢量数据",
+    "需要为要素类添加 R-Tree 空间索引或按 GeoPackage 标准写入元数据/Schema 扩展的场景",
+    "配合 ArcGIS、QGIS 等 GIS 软件使用 GeoPackage 文件的数据准备工作流"
+   ]
+  },
+  "sha": "0a632298358c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bb269cc5955": {
+  "identity": {
+   "one_liner": "基于YOLO11s与Supabase的城市垃圾事件检测、派发与核验闭环框架",
+   "review": "SafaiOS 是一个面向市政环卫的开源系统，覆盖市民上报垃圾事件、AI检测分类、司机派单、清理前后照片核验到奖励发放的完整流程。技术栈为YOLO11s检测模型（768px输入、5类材质分类）、PostgreSQL 17/Supabase 数据层（16张表全部启用行级安全）。限制方面，数据集以印度街头垃圾为主，核验依赖报告市民或管理员在7天内响应。适合市政科技开发者与开源贡献者参与。",
+   "highlights": [
+    "YOLO11s 检测引擎在 768px 分辨率下分类塑料瓶、包装袋、纸类、玻璃、金属 5 类材质，配套含 10,000+ 张标注图像的 SafaiOS_Dataset_v10k 数据集",
+    "16 张数据表全部启用行级安全（RLS），含追加式审计日志、带幂等键的 Safai Coins 奖励账本，客户端仅作展示层、状态变更经服务端校验",
+    "提供市民上报、市政派单中心、司机执行界面、双角色核验引擎等子系统，含禁止自核验的反欺诈路由与 7 天超时自动升级为行政审核机制"
+   ],
+   "use_cases": [
+    "市民上报垃圾堆放并追踪从派单、清理到照片核验的事件闭环",
+    "市政部门管理司机派发、重复事件筛查与全流程审计日志",
+    "面向市政场景的计算机视觉检测模型训练与评估实验（含 CoarseDropout 遮挡增强协议）"
+   ]
+  },
+  "sha": "6bb269cc5955",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f04b9ffe12ac": {
+  "identity": {
+   "one_liner": "单二进制 Go 服务，用于 TiDB 优化器 issue 分诊与 PR 状态追踪",
+   "review": "该项目是一个单二进制 Go 服务，内嵌 SQLite（WAL 模式）与双语 Web 工作台，用于分诊 TiDB SQL 优化器 issue、追踪动态重新分诊信号并监控开放 PR 的阻塞状态。CLI 提供 sync-issues、sync-prs、pending、triage 等命令，支持 GitHub GraphQL 同步、JSON 决策校验应用，并可通过 bind 将本地仓库绑定到远程工作台。默认只读浏览，写入需 token 或 GitHub OAuth 白名单授权。",
+   "highlights": [
+    "单二进制 Go 服务，内嵌 SQLite 与前端资源，支持 serve/sync-issues/sync-prs/triage/backup 等 CLI 子命令",
+    "SQLite 以 WAL 模式运行，可与常驻 serve 进程并发执行 CLI 命令；备份快照会剥离会话数据",
+    "访问控制分四级：匿名只读、Token 解锁写入、GitHub OAuth（数字 ID 白名单 + PKCE）、--readonly 强制只读"
+   ],
+   "use_cases": [
+    "TiDB 优化器维护者按周期同步 issue/PR 状态并批量分诊决策",
+    "团队部署中心化 Web 工作台，配合远程轻量 worker 通过 HTTP 执行 AI 辅助分诊",
+    "离线分析：直接用 sqlite3 只读查询本地数据库或导出 pending/re-triage 任务包"
+   ]
+  },
+  "sha": "f04b9ffe12ac",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

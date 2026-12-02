@@ -4145,5 +4145,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "498df243f1ed": {
+  "identity": {
+   "one_liner": "Swift 编写的类型安全 SQL 查询构建 DSL，支持 PostgreSQL/MySQL/DuckDB 方言",
+   "review": "Swift Stream SQL（前身 SwifQL）是一个 Swift DSL 库，用于以强类型、可组合的方式构建 SQL 语句。它提供链式与 Swift Result Builder 两种声明式写法，支持基于模型类型安全引用表和列，也可通过 DB 命名空间显式指定 catalog/schema。查询经 prepare(.psql/.mysql/.duck) 生成对应方言的 SQL 与绑定值，但库本身不负责连接、事务与执行，需由数据库驱动完成。要求 Swift 6.3+，当前稳定版为 3.2.0，MIT 许可。",
+   "highlights": [
+    "支持链式与 Result Builder 两种声明式查询写法，子句为可复用的 SQLable 值",
+    "可针对 PostgreSQL、MySQL、DuckDB 方言准备语句，输出 plain 渲染或 splitted 绑定值两种形式",
+    "提供 prepareObserving(_:) 返回 fail-closed 语义追踪，包含关系、谓词与绑定槽位信息"
+   ],
+   "use_cases": [
+    "Swift 服务端项目中以类型安全方式构建 SELECT/INSERT/UPDATE/DELETE 语句",
+    "为多方言数据库驱动或集成层生成带占位符与绑定值的 SQL",
+    "封装可复用的参数化查询（SQLQuery）并在更大查询中组合使用"
+   ]
+  },
+  "sha": "498df243f1ed",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "516cc41ace23": {
+  "identity": {
+   "one_liner": "运行在 DeepSeek Harness 中的红队测试智能体编排插件，过程数据写入本机 SQLite。",
+   "review": "该项目是一个运行于 DeepSeek Harness 的插件，通过 7 个角色组织已授权渗透测试流程：信息收集、资产梳理、漏洞发现、漏洞利用、内网信息收集与内网渗透。资产、漏洞、凭据、证据等写入本机 SQLite，供控制台面板和报告共用。它只提供编排、事实库与报告逻辑，不内置攻击工具，工具由使用者自备，且仅面向已授权测试场景。",
+   "highlights": [
+    "包含 63 个工具、41 个技能和 7 个角色，主会话派发任务，六个执行角色作为叶子节点完成具体工作",
+    "资产、端口、漏洞、凭据、WebShell、隧道、得分与证据截图均写入本机 SQLite，控制台 9 个页面与报告使用同一份数据",
+    "对外隧道强制配置认证，业务数据默认写入 $DSH_HOME/redteam/，不包含遥测或云端同步"
+   ],
+   "use_cases": [
+    "已授权的攻防演练中，按信息收集到内网渗透的流程组织多角色测试并留存过程证据",
+    "单资产漏洞深挖：按 surface/web/auth/cve/app 五项逐个资产检查，未完成项持续回到队列",
+    "测试交付阶段生成含资产证明、得分汇总和可复现步骤的报告"
+   ]
+  },
+  "sha": "516cc41ace23",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

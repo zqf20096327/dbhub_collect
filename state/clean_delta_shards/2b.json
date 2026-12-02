@@ -30418,5 +30418,3037 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "c722ed308dea+2": {
+  "fn": "RobbsLuo/Coding2API",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "CI",
+     "Release",
+     "License: MIT",
+     "Image"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    28,
+    6,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "协议层（私有信封、签名、门禁伪装）见 `TECHNICAL.md`。"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    34,
+    29,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "|凭证管理：池概况与渠道分组|用量统计：请求 / token / 成本|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    43,
+    36,
+    43,
+    [
+     "|凭证管理|用量统计|",
+     "|**Playground：模型 × 渠道与倍率**|**模型列表：OpenRouter 刊例价与能力分**|",
+     "|Playground|模型列表|",
+     "|**上游状态：区分上游故障与本服务问题**|**API Key：客户端接入说明与配额**|",
+     "|上游状态|API Key|",
+     "|**用户管理：三角色与一次性激活**|**审计日志：登录成败都留痕**|",
+     "|用户管理|审计日志|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    48,
+    43,
+    48
+   ],
+   [
+    "replace",
+    48,
+    49,
+    48,
+    49,
+    [
+     "前置：**Linux 或 macOS**（Windows 用 WSL2 / Docker，见「部署注意」）、Python 3.12+、uv、Node.js 24+、pnpm 10+（仅前端构建）。"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    74,
+    49,
+    74
+   ],
+   [
+    "replace",
+    74,
+    75,
+    74,
+    75,
+    [
+     "> **macOS / Docker 用户注意**：`docker-compose.yml` 默认把数据放进 **named volume `coding2api-data`**（VM 本地 ext4）。**别改回 `./data:/app/data` bind mount**——macOS 的 virtiofs 共享挂载上放 SQLite 会损坏库（反复 `database disk image is malformed`，最严重时主库头被清零）。详见「部署注意」。"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    80,
+    75,
+    80
+   ],
+   [
+    "replace",
+    80,
+    81,
+    80,
+    81,
+    [
+     "ker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.15.1`）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「公网部署」。"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    86,
+    81,
+    86
+   ],
+   [
+    "replace",
+    86,
+    87,
+    86,
+    87,
+    [
+     "|角色|能做什么|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    87,
+    88
+   ],
+   [
+    "replace",
+    88,
+    91,
+    88,
+    91,
+    [
+     "|`admin`|用户管理、任务与配置、凭证读写、全部统计、审计日志、服务端日志、上游状态、模型列表|",
+     "|`operator`|凭证读写（导入 / 删除 / 启停 / 签到 / 成长 / 切换账号）、全部统计、上游状态、模型列表|",
+     "|`viewer`|只读：仪表盘、凭证列表、统计、Playground|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    115,
+    91,
+    115
+   ],
+   [
+    "replace",
+    115,
+    118,
+    115,
+    118,
+    [
+     " - **脱敏是硬前提**：每行发出前过白名单；命中 `token` / `secret` / `authorization` / `cookie` / `password` / `api_key`、`sk-…` 形状或 `Bearer <值>` → 整行丢弃。",
+     " - 内存缓冲 `LOG_BUFFER_LINES`（默认 500，可热更，`0` 关整页）；**落库** `LOG_PERSIST_LINES`（默认 2000，可热更）写 SQLite `log_events` 环形表，重启后可回看，支持 `?request_id=` / `?since=<epoch>` / `?level=ERROR`。容量按最近 N 行裁剪。写库失败只告警一次，不上抛。",
+     " - 单行 ≤4000 字符；带 `seq` / 时间 / 级别 / logger / `request_id`。点行尾 `#前8位` 即按该 request_id 过滤（一次请求的换号 / 冷却 / 降级都同 ID）；`X-Request-ID` 可直接粘进关键字框。订阅者上限 4，超出 429。"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    122,
+    118,
+    122
+   ],
+   [
+    "replace",
+    122,
+    129,
+    122,
+    129,
+    [
+     " - **CodeBuddy**（含国际）：设备码登录，或粘 `{\"token\":\"...\"}`。",
+     " - **TRAE**：粘凭证 JSON（`accessToken`/`uid`/`refreshToken`）或回调链接（`apiHost` 只收官方地址）。",
+     " - **Qoder / CodeArts**：设备码 / OAuth2 授权码登录（CodeArts 授权后把打不开的本地回调链接粘回页面）。",
+     " - **OfficeAce**：点「登录 OfficeAce」走华为云授权（回调由云端承接）。",
+     " - **小浣熊 / 灵犀**：无登录按钮，只能粘网页会话凭据（小浣熊 `{\"access_token\":\"<xhx_token>\"}`，灵犀整段 Cookie 或裸 `wps_sid`）。",
+     " - **通用粘法**：「JSON 导入」接受整段 Cookie，或 DevTools → Network → 右键请求 → **Copy as cURL (bash)**（HttpOnly cookie 也能拿到）；有明确特征（`wps_sid` / `xhx_token` / TRAE 字段 / AK·SK）时自动识别渠道并记住。",
+     " - **OpenCode Zen / Kilo**：无需添加，启动自动出虚拟凭证（删了可在同面板补回）；Zen 已充值时可在同面板粘贴 Console API Key 切付费档。"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    151,
+    129,
+    151
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "f35070d38d61+2": {
+  "fn": "NietoDeveloper/Radar-Drones-DT",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Typing SVG"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " <a href=\"https://github.com/NietoDeveloper/sdt-drone-radar\">"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    6,
+    [
+     " </a>",
+     " <a href=\"docs/API.md\">"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    6,
+    7
+   ],
+   [
+    "replace",
+    6,
+    7,
+    7,
+    9,
+    [
+     " </a>",
+     " <a href=\"docs/SECURITY.md\">"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    9,
+    10
+   ],
+   [
+    "replace",
+    8,
+    41,
+    10,
+    11,
+    [
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    53,
+    11,
+    23
+   ],
+   [
+    "delete",
+    53,
+    57,
+    23,
+    23
+   ],
+   [
+    "equal",
+    57,
+    59,
+    23,
+    25
+   ],
+   [
+    "replace",
+    59,
+    60,
+    25,
+    26,
+    [
+     "v2 updates typing animation"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    26,
+    27
+   ],
+   [
+    "replace",
+    61,
+    66,
+    27,
+    28,
+    [
+     "|Update|Description|Measured impact (simulator)|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    28,
+    29
+   ],
+   [
+    "replace",
+    67,
+    78,
+    29,
+    38,
+    [
+     "|🧮 **IMM Motion Model**|A quiet and a manoeuvre constant-velocity model, blended by how well each explains the data, with exact per-second switching|Horizontal RMSE **10.2 → 7.7 m**; never-matched false tracks **1.1 → 0.25** per 150 s|",
+     "|📡 **Doppler-Aided Updates**|Radar radial velocity enters the filter as a gated range-rate measurement|Velocity estimates sharpen (tested ≥ 20 % lower RMSE); bad Doppler is gated out|",
+     "|🎥 **Bearing-Only Fusion**|EO/IR, acoustic and RF direction finders feed azimuth/elevation (no range) into the same tracker|With one EO/IR array: **5.5 m horizontal / 5.7 m vertical** RMSE (was 10.2 / 12.7), ID switches **1.4** per run|",
+     "|🔐 **Roles + Lockout + Tickets**|Hashed API keys (viewer < operator < admin), rate limits, brute-force lockout, single-use WebSocket tickets|Verified live: forbidden / locked-out / ticket-reuse all refused|",
+     "|✍️ **Signed Ingest**|Per-sensor HMAC-SHA256, clock-skew window, replay cache, fail-closed secrets|Verified live: unsigned, forged and replayed detections rejected and audited|",
+     "|📜 **Audit Chain**|Every security event hashed into the previous one; `audit-verify` finds the first tampered line|Edit / delete / reorder all detected in tests|",
+     "|📊 **Prometheus + JSON Logs**|`/metrics`, request-id correlated structured logs, automatic retention|Scrape-ready out of the box|",
+     "|🔔 **Signed Webhooks**|Alert delivery with retry/back-off and a bounded queue — never blocks tracking|Tested against a live HTTP receiver|",
+     "|🛰️ **Edge Forwarder**|`sdt-radar forward`: collect locally, sign, batch, ship over verified HTTPS, survive outages|Verified live: edge node → TLS hub → tracks|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    85,
+    38,
+    45
+   ],
+   [
+    "replace",
+    85,
+    113,
+    45,
+    46,
+    [
+     "…（28 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    46,
+    47
+   ],
+   [
+    "delete",
+    114,
+    116,
+    47,
+    47
+   ],
+   [
+    "equal",
+    116,
+    123,
+    47,
+    54
+   ],
+   [
+    "replace",
+    123,
+    144,
+    54,
+    55,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    55,
+    56
+   ],
+   [
+    "delete",
+    145,
+    147,
+    56,
+    56
+   ],
+   [
+    "equal",
+    147,
+    150,
+    56,
+    59
+   ],
+   [
+    "replace",
+    150,
+    153,
+    59,
+    60,
+    [
+     "|Layer|Technologies|Engineering Focus|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    60,
+    61
+   ],
+   [
+    "replace",
+    154,
+    167,
+    61,
+    70,
+    [
+     "|🎯 **Tracking**|NumPy (vectorised `einsum`) · SciPy Hungarian|IMM · EKF (position, bearing, Doppler) · GNN association · 500 tracks|",
+     "|🦅 **Classification**|SciPy STFT · NumPy inference · L-BFGS training|Micro-Doppler features · per-track evidence accumulation|",
+     "|🌐 **API**|FastAPI · Pydantic v2 · Uvicorn|Strict validation · OpenAPI · REST + WebSocket|",
+     "|🔐 **Security**|`hashlib` · `hmac` · `secrets` (stdlib only)|Roles · lockout · signed ingest · audit chain — no crypto dependencies|",
+     "|🗄️ **Storage**|SQLite (WAL) · JSONL|Writer thread · raw audit log · deterministic replay|",
+     "|📊 **Observability**|Prometheus text format · JSON logs|Request ids · latency quantiles · sensor health|",
+     "|🔔 **Delivery**|Signed webhooks · asyncio · threads|Bounded queues · retry/back-off · drop-oldest|",
+     "|🧪 **Quality**|pytest · mypy · ruff|Scenario scoring against ground truth|",
+     "|🐳 **DevOps**|Docker · GitHub Actions|Non-root image · lint + type + test matrix|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    176,
+    70,
+    79
+   ],
+   [
+    "replace",
+    176,
+    190,
+    79,
+    80,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    198,
+    80,
+    88
+   ],
+   [
+    "replace",
+    198,
+    204,
+    88,
+    89,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    212,
+    89,
+    97
+   ],
+   [
+    "replace",
+    212,
+    226,
+    97,
+    98,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    234,
+    98,
+    106
+   ],
+   [
+    "replace",
+    234,
+    242,
+    106,
+    107,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    107,
+    108
+   ],
+   [
+    "delete",
+    243,
+    245,
+    108,
+    108
+   ],
+   [
+    "equal",
+    245,
+    250,
+    108,
+    113
+   ],
+   [
+    "replace",
+    250,
+    251,
+    113,
+    124,
+    [
+     "|Module|Capability|Endpoint|Role|",
+     "|:-------|:-----------|:---------|:----:|",
+     "|🎯 **Live Tracks**|Active tracks with class, confidence, σ, sensors|`GET /api/v1/tracks`|viewer|",
+     "|🗺️ **Trajectories**|Stored history per track; archive of past tracks|`GET /api/v1/tracks/{id}/history`|viewer|",
+     "|⚡ **Live Stream**|Snapshots + alert events, per-client filters|`WS /ws/v1/stream` (ticket)|viewer|",
+     "|🚨 **Alerts**|Open and historical intrusion / approach alerts|`GET /api/v1/alerts`|viewer|",
+     "|🛡️ **Zones**|Circle / polygon + altitude band, persisted|`POST/DELETE /api/v1/zones`|operator|",
+     "|📥 **HTTP Ingest**|Batch detections (≤ 5 000)|`POST /api/v1/ingest/detections`|operator|",
+     "|📡 **Sensors**|Registry, health, `signed` status|`GET/POST /api/v1/sensors`|viewer / admin|",
+     "|📜 **Audit**|Hash-chained security events + head hash|`GET /api/v1/audit`|admin|",
+     "|📊 **Metrics**|JSON + Prometheus exposition|`/api/v1/metrics` · `/metrics`|viewer|"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    124,
+    125
+   ],
+   [
+    "replace",
+    252,
+    267,
+    125,
+    126,
+    [
+     "Full contract (fields, status codes, WebSocket messages, wire formats): **docs/API.md**."
+    ]
+   ],
+   [
+    "equal",
+    267,
+    270,
+    126,
+    129
+   ],
+   [
+    "replace",
+    270,
+    271,
+    129,
+    130,
+    [
+     "|Field|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    130,
+    131
+   ],
+   [
+    "replace",
+    272,
+    282,
+    131,
+    139,
+    [
+     "|`track_id` · `seq`|Unique ID and per-run sequence number|",
+     "|`status`|`tentative` → `confirmed` → `coasting` (→ `lost` in the archive)|",
+     "|`lat` `lon` `alt_m` · `east_m` `north_m` `up_m`|WGS-84 position and local ENU position|",
+     "|`vel_*` · `speed_mps` · `heading_deg` · `climb_mps`|Velocity, course over ground (0° = North, clockwise)|",
+     "|`target_class` · `class_confidence`|`drone` / `bird` / `clutter` / `unknown` and its posterior|",
+     "|`confidence`|Heuristic existence score 0–1 — **not** a calibrated probability|",
+     "|`position_sigma_m` · `rcs_dbsm`|Filter uncertainty and smoothed RCS|",
+     "|`sensors` · `first_seen` · `last_seen` · `age_s` · `hits`|Provenance and lifetime|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    316,
+    139,
+    173
+   ],
+   [
+    "replace",
+    316,
+    325,
+    173,
+    174,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    340,
+    174,
+    189
+   ],
+   [
+    "replace",
+    340,
+    346,
+    189,
+    190,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    368,
+    190,
+    212
+   ],
+   [
+    "replace",
+    368,
+    378,
+    212,
+    213,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    378,
+    394,
+    213,
+    229
+   ],
+   [
+    "replace",
+    394,
+    399,
+    229,
+    230,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    400,
+    230,
+    231
+   ],
+   [
+    "delete",
+    400,
+    402,
+    231,
+    231
+   ],
+   [
+    "equal",
+    402,
+    412,
+    231,
+    241
+   ],
+   [
+    "replace",
+    412,
+    422,
+    241,
+    242,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    424,
+    242,
+    244
+   ],
+   [
+    "replace",
+    424,
+    425,
+    244,
+    245,
+    [
+     "|Token|Hex|Role|"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    245,
+    246
+   ],
+   [
+    "replace",
+    426,
+    433,
+    246,
+    251,
+    [
+     "|`drone`|`#FFD700`|Drone tracks · primary highlights|",
+     "|`unknown` / `warning`|`#FEB60D`|Unclassified tracks · warning alerts|",
+     "|`bird` / `info`|`#DCDCDC`|Birds · informational|",
+     "|`critical`|`#FF0000`|Intrusion alerts|",
+     "|`dark`|`#111111`|Dark map surfaces and panels|"
+    ]
+   ],
+   [
+    "equal",
+    433,
+    440,
+    251,
+    258
+   ],
+   [
+    "replace",
+    440,
+    450,
+    258,
+    259,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    452,
+    259,
+    261
+   ],
+   [
+    "replace",
+    452,
+    453,
+    261,
+    262,
+    [
+     "|Environment|Ingest|API|"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    454,
+    262,
+    263
+   ],
+   [
+    "replace",
+    454,
+    458,
+    263,
+    265,
+    [
+     "|**Development**|`udp://127.0.0.1:9100`|`http://127.0.0.1:8080` (open on loopback)|",
+     "|**Production**|Firewalled UDP/TCP with signatures, or HTTPS from edge nodes|HTTPS behind a proxy (or `--tls-cert`), keys required|"
+    ]
+   ],
+   [
+    "equal",
+    458,
+    465,
+    265,
+    272
+   ],
+   [
+    "replace",
+    465,
+    468,
+    272,
+    273,
+    [
+     "|Requirement|v1 baseline|**v2 measured**|"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    469,
+    273,
+    274
+   ],
+   [
+    "replace",
+    469,
+    479,
+    274,
+    282,
+    [
+     "|Track-level detection rate ≥ 90 %|≥ 99 %|**≥ 99 %** (8 seeds); **99 %** with 500 targets|",
+     "|Horizontal / vertical position error|10.2 / 12.7 m|**7.7 / 11.0 m** · **5.5 / 5.7 m** with EO/IR|",
+     "|Never-matched false tracks per 150 s|1.1 (worst 3)|**0.25** (worst 1) · 0.9 (worst 2) with EO/IR|",
+     "|ID switches per 150 s (21 targets)|2.9|4.5 (worst 11) · **1.4** (worst 4) with EO/IR|",
+     "|100–500 simultaneous tracks|500 · p50 73 ms|**500 · p50 112 ms · p99 184 ms** per 2 s scan (4.1× real time)|",
+     "|500-target ID switches|83|**43**|",
+     "|Display latency < 500 ms|p99 249 ms ingest→tracked|unchanged pipeline timing; suite asserts p99 < 500 ms|",
+     "|Drone ↔ bird confusions|0 (8 seeds)|**0** (8 seeds)|"
+    ]
+   ],
+   [
+    "equal",
+    479,
+    492,
+    282,
+    295
+   ],
+   [
+    "delete",
+    492,
+    494,
+    295,
+    295
+   ],
+   [
+    "equal",
+    494,
+    498,
+    295,
+    299
+   ],
+   [
+    "replace",
+    498,
+    500,
+    299,
+    301,
+    [
+     " Jacobians, IMM invariants (no transition at `dt = 0`, per-second switching), manoeuvre following, gated bad",
+     " Doppler, bearing-only refinement that can neither start nor confirm tracks, two-sensor fusion gain, duplicate merging."
+    ]
+   ],
+   [
+    "equal",
+    500,
+    501,
+    301,
+    302
+   ],
+   [
+    "replace",
+    501,
+    503,
+    302,
+    304,
+    [
+     " secrets, ticket single-use, audit edit/delete/reorder/restart, RBAC matrix over every endpoint, hardening",
+     " headers, body limit, Host allow-list, secrets never in API output."
+    ]
+   ],
+   [
+    "equal",
+    503,
+    504,
+    304,
+    305
+   ],
+   [
+    "replace",
+    504,
+    505,
+    305,
+    306,
+    [
+     " batching/signing/outage/auth-error behaviour, retention task, Prometheus output, CLI and configuration validation."
+    ]
+   ],
+   [
+    "equal",
+    505,
+    506,
+    306,
+    307
+   ],
+   [
+    "delete",
+    506,
+    508,
+    307,
+    307
+   ],
+   [
+    "equal",
+    508,
+    514,
+    307,
+    313
+   ],
+   [
+    "replace",
+    514,
+    515,
+    313,
+    314,
+    [
+     " planning-grade (Swerling-I detection, range-scaled noise)."
+    ]
+   ],
+   [
+    "equal",
+    515,
+    516,
+    314,
+    315
+   ],
+   [
+    "replace",
+    516,
+    517,
+    315,
+    316,
+    [
+     " recorded data per band. Clutter is its weakest class."
+    ]
+   ],
+   [
+    "equal",
+    517,
+    518,
+    316,
+    317
+   ],
+   [
+    "replace",
+    518,
+    519,
+    317,
+    318,
+    [
+     " sensors enter as detections (polar, angular or geodetic)."
+    ]
+   ],
+   [
+    "equal",
+    519,
+    520,
+    318,
+    319
+   ],
+   [
+    "replace",
+    520,
+    522,
+    319,
+    321,
+    [
+     " rate-limit/lockout state is per-process memory; keys need a restart to rotate; **unsigned UDP/TCP ingest is",
+     " spoofable** (signatures are opt-in); no third-party penetration test. See docs/SECURITY.md §8."
+    ]
+   ],
+   [
+    "equal",
+    522,
+    524,
+    321,
+    323
+   ],
+   [
+    "replace",
+    524,
+    525,
+    323,
+    324,
+    [
+     " tracks; hard manoeuvres can still fragment tracks; GNN, not JPDA/MHT."
+    ]
+   ],
+   [
+    "equal",
+    525,
+    528,
+    324,
+    327
+   ],
+   [
+    "replace",
+    528,
+    531,
+    327,
+    328,
+    [
+     "The prioritised fix list is in docs/ROADMAP.md."
+    ]
+   ],
+   [
+    "equal",
+    531,
+    534,
+    328,
+    331
+   ],
+   [
+    "replace",
+    534,
+    535,
+    331,
+    343,
+    [
+     "|Resource|Link|",
+     "|:---------|:-----|",
+     "|📂 **GitHub Repository**|github.com/NietoDeveloper/sdt-drone-radar|",
+     "|👤 **Developer Profile**|github.com/NietoDeveloper|",
+     "|🏛️ **Architecture**|docs/ARCHITECTURE.md|",
+     "|🔐 **Security Model**|docs/SECURITY.md|",
+     "|📡 **API Contract**|docs/API.md|",
+     "|🔌 **Sensor Integration**|docs/SENSOR_INTEGRATION.md|",
+     "|🦅 **Classification**|docs/CLASSIFICATION.md|",
+     "|🛠️ **Operations**|docs/OPERATIONS.md|",
+     "|📚 **Radar Primer**|docs/RADAR_PRIMER.md|",
+     "|🗺️ **Roadmap** · 🧾 **Changelog**|docs/ROADMAP.md · CHANGELOG.md|"
+    ]
+   ],
+   [
+    "equal",
+    535,
+    536,
+    343,
+    344
+   ],
+   [
+    "replace",
+    536,
+    560,
+    344,
+    347,
+    [
+     "Source",
+     "GitHub Profile",
+     "Security"
+    ]
+   ],
+   [
+    "equal",
+    560,
+    565,
+    347,
+    352
+   ],
+   [
+    "replace",
+    565,
+    569,
+    352,
+    353,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    569,
+    576,
+    353,
+    360
+   ],
+   [
+    "delete",
+    576,
+    582,
+    360,
+    360
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "ca123731893e+2": {
+  "fn": "mayuresh-2601/MK-PORTFOLIO",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    9,
+    0,
+    7
+   ],
+   [
+    "replace",
+    9,
+    13,
+    7,
+    11,
+    [
+     "Live Site",
+     "API",
+     "CI/CD Pipeline",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    23,
+    12,
+    21,
+    [
+     "React",
+     "Vite",
+     "Node.js",
+     "Express",
+     "TiDB",
+     "Docker",
+     "TypeScript",
+     "Tests",
+     "Security"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    21,
+    22
+   ],
+   [
+    "replace",
+    24,
+    33,
+    22,
+    27,
+    [
+     "🌐 **Live Site** &nbsp;|&nbsp;",
+     "❤️ **API Health** &nbsp;|&nbsp;",
+     "📚 **Documentation** &nbsp;|&nbsp;",
+     "🐛 **Report Bug** &nbsp;|&nbsp;",
+     "✨ **Request Feature**"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    36,
+    27,
+    30
+   ],
+   [
+    "replace",
+    36,
+    62,
+    30,
+    31,
+    [
+     "（目录 24 行略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    71,
+    31,
+    40
+   ],
+   [
+    "replace",
+    71,
+    72,
+    40,
+    41,
+    [
+     "|Practice|Implementation|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    41,
+    42
+   ],
+   [
+    "replace",
+    73,
+    83,
+    42,
+    52,
+    [
+     "|**Separate frontend/backend**|Deployed independently to Vercel and Render|",
+     "|**Cookie-session auth**|HttpOnly, Secure, SameSite=Lax + CSRF + optional TOTP|",
+     "|**Production database**|TiDB Cloud (MySQL 8 compatible) with TLS|",
+     "|**Docker Compose**|Full local stack: React+Nginx, Express, MySQL|",
+     "|**7-job CI/CD**|Lint, test, build, deploy, smoke-test on every push|",
+     "|**Live telemetry**|`/system` shows real CPU, memory, uptime, AI status|",
+     "|**Technical blog**|6 dependency-free articles grounded in this repo|",
+     "|**12 browser tools**|Local-only utilities: JWT, UUID, Hash, Contrast, etc.|",
+     "|**Crawlable routes**|Build-time route docs, sitemap, RSS, llms.txt, 404.html|",
+     "|**Optional integrations**|Gmail API, Cloudinary, Google Gemini (all fail gracefully)|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    86,
+    52,
+    55
+   ],
+   [
+    "replace",
+    86,
+    89,
+    55,
+    56,
+    [
+     "> **Honest scope:** one admin identity, four content tables, one API instance. No browser E2E suite, no external uptime monitor, no fabricated traffic or ranking claims. See TESTING.md and MONITORING.md."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    56,
+    59
+   ],
+   [
+    "replace",
+    92,
+    93,
+    59,
+    60,
+    [
+     "|Layer|Platform|URL|Status|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    60,
+    61
+   ],
+   [
+    "replace",
+    94,
+    101,
+    61,
+    68,
+    [
+     "|**Frontend**|Vercel|<https://mk-portfolio-phi-silk.vercel.app>|Vercel|",
+     "|**API**|Render|<https://mk-portfolio-api.onrender.com>|Render|",
+     "|**API Health**|Render|<https://mk-portfolio-api.onrender.com/api/health>|Health|",
+     "|**Live Telemetry**|Vercel+Render|<https://mk-portfolio-phi-silk.vercel.app/system>|Real-time|",
+     "|**Repository**|GitHub|<https://github.com/mayuresh-2601/MK-PORTFOLIO>|Public|",
+     "|**CI/CD**|GitHub Actions|Pipeline|CI|",
+     "|**Database**|TiDB Cloud|Private TLS:4000|Secured|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    106,
+    68,
+    73
+   ],
+   [
+    "replace",
+    106,
+    109,
+    73,
+    74,
+    [
+     "> **🧪 Repository checks:** 30 Nov 2026 — 120 server tests, 38 client tests (158 total), lint, production build, 39 sitemap URLs, 42 route documents, clean-URL/404 checks passed. See AUDIT/RUN_ALL_REPORT.md."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    112,
+    74,
+    77
+   ],
+   [
+    "replace",
+    112,
+    113,
+    77,
+    78,
+    [
+     "14 production captures: portfolio, admin and system pages at **1440 × 900**; blog and tools pages at **1286 × 894**. The `home.png` and `system.png` captures predate small UI changes and are labelled accordingly in the docs."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    116,
+    78,
+    81
+   ],
+   [
+    "replace",
+    116,
+    117,
+    81,
+    82,
+    [
+     "|Home|About|Projects|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    82,
+    83
+   ],
+   [
+    "replace",
+    118,
+    119,
+    83,
+    84,
+    [
+     "|Home page - Kinetic Brutalism hero|About page|Projects page with cards|"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    84,
+    85
+   ],
+   [
+    "replace",
+    120,
+    121,
+    85,
+    86,
+    [
+     "|Skills|Certificates|Contact|"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    86,
+    87
+   ],
+   [
+    "replace",
+    122,
+    123,
+    87,
+    88,
+    [
+     "|Skills with AI explainers|Certificates grid|Contact form|"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    88,
+    89
+   ],
+   [
+    "replace",
+    124,
+    125,
+    89,
+    90,
+    [
+     "|Live System|Blog Index|Blog Post|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    90,
+    91
+   ],
+   [
+    "replace",
+    126,
+    127,
+    91,
+    92,
+    [
+     "|Live telemetry dashboard|Blog with taxonomy|Article with TOC|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    130,
+    92,
+    95
+   ],
+   [
+    "replace",
+    130,
+    131,
+    95,
+    96,
+    [
+     "|Login|Dashboard|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    96,
+    97
+   ],
+   [
+    "replace",
+    132,
+    133,
+    97,
+    98,
+    [
+     "|Admin login|Admin dashboard CRUD|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    136,
+    98,
+    101
+   ],
+   [
+    "replace",
+    136,
+    137,
+    101,
+    102,
+    [
+     "|Tools Index|JWT Decoder|Contrast Checker|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    102,
+    103
+   ],
+   [
+    "replace",
+    138,
+    141,
+    103,
+    104,
+    [
+     "|12 tools navigation|JWT with expiry|WCAG contrast|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    146,
+    104,
+    109
+   ],
+   [
+    "replace",
+    146,
+    147,
+    109,
+    110,
+    [
+     "|#|Article|Category|Description|Live Link|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    110,
+    111
+   ],
+   [
+    "replace",
+    148,
+    154,
+    111,
+    117,
+    [
+     "|1|**How I Built My Full-Stack Developer Portfolio**|Full Stack|Architecture decisions: React+Vite, Express+MySQL, Docker, CI/CD, cookie sessions|📖 Read|",
+     "|2|**React and Vite Architecture for a Portfolio SPA**|Frontend|Self-hosted fonts, code splitting, React Router 7, Tailwind 4, SEO route documents|📖 Read|",
+     "|3|**The Docker CI Bug That Broke a bcrypt Hash**|DevOps|How Docker Compose interpolated `$` in a bcrypt hash, the single-quote fix, and CI hardening|📖 Read|",
+     "|4|**Cookie Sessions Without the JWT Tax**|Security|HttpOnly cookie, SHA-256 token hash in MySQL, absolute/idle timeouts, per-session CSRF|📖 Read|",
+     "|5|**Static SEO Documents and Real 404s in a React SPA**|Frontend|Vite build writes route-specific HTML; Vercel cleanUrls + `404.html` = real HTTP 404s|📖 Read|",
+     "|6|**Fail Fast: Validating the Server Environment Before It Serves Traffic**|DevOps|Startup validation: required vars, placeholder detection, auth rules, session bounds, optional integrations|📖 Read|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    165,
+    117,
+    128
+   ],
+   [
+    "replace",
+    165,
+    166,
+    128,
+    129,
+    [
+     "|Index with taxonomy & search|Article with sticky TOC|"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    129,
+    130
+   ],
+   [
+    "replace",
+    167,
+    170,
+    130,
+    131,
+    [
+     "|Blog index with category/tag filters|Article page with table of contents|"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    175,
+    131,
+    136
+   ],
+   [
+    "replace",
+    175,
+    176,
+    136,
+    137,
+    [
+     "|Tool|Description|Key Features|"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    137,
+    138
+   ],
+   [
+    "replace",
+    177,
+    189,
+    138,
+    150,
+    [
+     "|**JSON Formatter**|Pretty-print & validate|Syntax highlight, error location, copy formatted|",
+     "|**Base64 Encoder/Decoder**|UTF-8 safe|Encode/decode, Unicode emoji support|",
+     "|**URL Encoder/Decoder**|Percent-encoding|Query strings, paths, full URLs|",
+     "|**HTML Entity Encoder/Decoder**|Escape `& < > \" '`|Round-trip safe, entity map|",
+     "|**Regex Tester**|Live matching|Flags, groups, zero-width safety, match index|",
+     "|**JWT Payload Decoder**|Inspect header/payload|**Shows `iat`/`nbf`/`exp` + expiry state**, no signature verification|",
+     "|**UUID v4 Generator**|RFC 4122 v4|`crypto.getRandomValues`, version/variant bits set|",
+     "|**SHA Hash Generator**|SHA-256/384/512|Web Crypto API, test vectors included, password warning|",
+     "|**Unix Timestamp Converter**|Seconds/ms/ISO 8601|Auto-detect unit, UTC + local time, RFC 822|",
+     "|**WCAG Contrast Checker**|2.2 AA/AAA|Ratio + pass/fail for normal/large text & UI, live preview|",
+     "|**CSS Gradient Generator**|Linear/radial|Angle, stops, named colors + hex, copyable CSS|",
+     "|**HTTP Status Reference**|Code lookup|Category, label, search by code/name|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    199,
+    150,
+    160
+   ],
+   [
+    "replace",
+    199,
+    200,
+    160,
+    161,
+    [
+     "|All 12 tools|JWT decoder (expiry)|WCAG contrast checker|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    161,
+    162
+   ],
+   [
+    "replace",
+    201,
+    204,
+    162,
+    163,
+    [
+     "|Developer tools index|JWT payload decoder with expiry|WCAG 2.2 contrast checker|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    245,
+    163,
+    204
+   ],
+   [
+    "delete",
+    245,
+    247,
+    204,
+    204
+   ],
+   [
+    "equal",
+    247,
+    249,
+    204,
+    206
+   ],
+   [
+    "replace",
+    249,
+    250,
+    206,
+    207,
+    [
+     "|Layer|Technology|Version|Why|"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    251,
+    207,
+    208
+   ],
+   [
+    "replace",
+    251,
+    271,
+    208,
+    226,
+    [
+     "|**UI Framework**|React|18|Component model, concurrent features|",
+     "|**Router**|React Router|7|Client-side routes, nested layout, URL state|",
+     "|**Build Tool**|Vite|6|Fast HMR, optimized production builds|",
+     "|**Styling**|Tailwind CSS + Custom|4|Utility workflow + Kinetic Brutalism design system|",
+     "|**HTTP Client**|Axios|1.15|Interceptors, timeout, retry|",
+     "|**Icons**|Lucide React|1.11|Consistent, accessible, tree-shakeable|",
+     "|**Fonts**|Fontsource|5.3|Self-hosted Inter + Space Mono|",
+     "|**Runtime**|Node.js|22 LTS|Modern async, native test runner|",
+     "|**API Framework**|Express|5|Lightweight, modern middleware|",
+     "|**Database**|MySQL2 + TiDB|8.0|Relational, TLS, connection pooling|",
+     "|**Auth**|bcryptjs|3.0|Production hash; timing-safe fallback|",
+     "|**Security**|Helmet, CORS, express-rate-limit|Latest|Headers, origin allowlist, abuse limits|",
+     "|**Uploads**|Multer + Cloudinary|Latest|Memory-buffered, 5 MB limit|",
+     "|**Email**|Nodemailer + Gmail API|Latest|HTTPS delivery on Render|",
+     "|**AI**|Google Gemini|3.5 Flash Lite|On-demand explanations, 20 s timeout|",
+     "|**Local Runtime**|Docker Compose|v2|Reproducible full-stack env|",
+     "|**CI/CD**|GitHub Actions|Latest|7 jobs: lint, test, build, deploy, smoke|",
+     "|**Hosting**|Vercel, Render, TiDB|Managed|Static frontend, Node API, managed DB|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    278,
+    226,
+    233
+   ],
+   [
+    "replace",
+    278,
+    320,
+    233,
+    234,
+    [
+     "…（42 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    342,
+    234,
+    256
+   ],
+   [
+    "delete",
+    342,
+    344,
+    256,
+    256
+   ],
+   [
+    "equal",
+    344,
+    350,
+    256,
+    262
+   ],
+   [
+    "replace",
+    350,
+    389,
+    262,
+    263,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    390,
+    263,
+    264
+   ],
+   [
+    "delete",
+    390,
+    392,
+    264,
+    264
+   ],
+   [
+    "equal",
+    392,
+    397,
+    264,
+    269
+   ],
+   [
+    "replace",
+    397,
+    398,
+    269,
+    270,
+    [
+     "|Requirement|Version|"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    270,
+    271
+   ],
+   [
+    "replace",
+    399,
+    404,
+    271,
+    276,
+    [
+     "|Node.js|22.x (see `.nvmrc`)|",
+     "|npm|10+|",
+     "|Git|Any recent version|",
+     "|MySQL|8.0+ or TiDB Cloud cluster|",
+     "|Docker|Optional (for all-in-one stack)|"
+    ]
+   ],
+   [
+    "equal",
+    404,
+    411,
+    276,
+    283
+   ],
+   [
+    "replace",
+    411,
+    416,
+    283,
+    284,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    424,
+    284,
+    292
+   ],
+   [
+    "replace",
+    424,
+    434,
+    292,
+    293,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    434,
+    457,
+    293,
+    316
+   ],
+   [
+    "replace",
+    457,
+    463,
+    316,
+    317,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    475,
+    317,
+    329
+   ],
+   [
+    "replace",
+    475,
+    483,
+    329,
+    330,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    483,
+    491,
+    330,
+    338
+   ],
+   [
+    "replace",
+    491,
+    495,
+    338,
+    339,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    496,
+    339,
+    340
+   ],
+   [
+    "delete",
+    496,
+    498,
+    340,
+    340
+   ],
+   [
+    "equal",
+    498,
+    503,
+    340,
+    345
+   ],
+   [
+    "replace",
+    503,
+    504,
+    345,
+    346,
+    [
+     "|File|Purpose|Committed?|"
+    ]
+   ],
+   [
+    "equal",
+    504,
+    505,
+    346,
+    347
+   ],
+   [
+    "replace",
+    505,
+    508,
+    347,
+    350,
+    [
+     "|`.env` (root)|Docker Compose DB values only|❌ Use `.env.example`|",
+     "|`client/.env`|Public Vite variables|❌ Use `client/.env.example`|",
+     "|`server/.env`|API, DB, auth, email, upload, AI secrets|❌ Use `server/.env.example`|"
+    ]
+   ],
+   [
+    "equal",
+    508,
+    513,
+    350,
+    355
+   ],
+   [
+    "replace",
+    513,
+    514,
+    355,
+    356,
+    [
+     "|Variable Group|Local Dev|Local Docker|Render API|Vercel Frontend|"
+    ]
+   ],
+   [
+    "equal",
+    514,
+    515,
+    356,
+    357
+   ],
+   [
+    "replace",
+    515,
+    520,
+    357,
+    362,
+    [
+     "|`DB_*`|`server/.env`|Root `.env` + Compose|Render Environment|—|",
+     "|`ADMIN_*`|`server/.env`|`server/.env`|Render Environment|—|",
+     "|Gmail|`server/.env`|`server/.env`|Render Environment|—|",
+     "|Cloudinary|`server/.env`|`server/.env`|Render Environment|—|",
+     "|`GEMINI_API_KEY`|`server/.env`|`server/.env`|Render Environment|—|"
+    ]
+   ],
+   [
+    "equal",
+    520,
+    525,
+    362,
+    367
+   ],
+   [
+    "replace",
+    525,
+    526,
+    367,
+    368,
+    [
+     "|Variable|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    527,
+    368,
+    369
+   ],
+   [
+    "replace",
+    527,
+    539,
+    369,
+    379,
+    [
+     "|`CLIENT_URL`|✅|Comma-separated allowed origins (no trailing slash)|",
+     "|`DB_HOST` / `DB_PORT` / `DB_USER` / `DB_PASSWORD` / `DB_NAME` / `DB_SSL`|✅|TiDB Cloud (port 4000, SSL) or local MySQL|",
+     "|`ADMIN_EMAIL`|✅|Single admin email|",
+     "|`ADMIN_PASSWORD_HASH`|✅ (prod)|bcrypt from `npm run hash-password`|",
+     "|`ADMIN_PASSWORD`|Local only|12+ chars; **rejected in production**|",
+     "|`ADMIN_TOTP_SECRET`|Optional|Base32; enables MFA at login|",
+     "|`SESSION_TTL_MINUTES`|Optional|5–1440, default 120|",
+     "|`SESSION_IDLE_MINUTES`|Optional|5–1440, ≤ TTL, default 30|",
+     "|`EMAIL_TRANSPORT`|Optional|`auto`, `gmail-api`, `smtp`, `none`|",
+     "|`GEMINI_API_KEY`|Optional|AI endpoints return `502` until set|"
+    ]
+   ],
+   [
+    "equal",
+    539,
+    548,
+    379,
+    388
+   ],
+   [
+    "replace",
+    548,
+    549,
+    388,
+    389,
+    [
+     "1. Google Cloud Console → Create project"
+    ]
+   ],
+   [
+    "equal",
+    549,
+    551,
+    389,
+    391
+   ],
+   [
+    "replace",
+    551,
+    554,
+    391,
+    394,
+    [
+     " - `openid`",
+     " - `email`",
+     " - `https://www.googleapis.com/auth/gmail.send`"
+    ]
+   ],
+   [
+    "equal",
+    554,
+    583,
+    394,
+    423
+   ],
+   [
+    "replace",
+    583,
+    584,
+    423,
+    424,
+    [
+     "|Key|Value|"
+    ]
+   ],
+   [
+    "equal",
+    584,
+    585,
+    424,
+    425
+   ],
+   [
+    "replace",
+    585,
+    592,
+    425,
+    430,
+    [
+     "|`EMAIL_USER`|Your Gmail address|",
+     "|`GMAIL_CLIENT_ID`|OAuth Desktop client ID|",
+     "|`GMAIL_CLIENT_SECRET`|OAuth Desktop client secret|",
+     "|`GMAIL_REFRESH_TOKEN`|From `npm run gmail:auth`|",
+     "|`EMAIL_TRANSPORT`|`gmail-api`|"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    609,
+    430,
+    447
+   ],
+   [
+    "replace",
+    609,
+    612,
+    447,
+    448,
+    [
+     "Get key from Google AI Studio. AI endpoints return `502` until set."
+    ]
+   ],
+   [
+    "equal",
+    612,
+    617,
+    448,
+    453
+   ],
+   [
+    "replace",
+    617,
+    618,
+    453,
+    454,
+    [
+     "|Service|Image|Host Port|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    618,
+    619,
+    454,
+    455
+   ],
+   [
+    "replace",
+    619,
+    622,
+    455,
+    458,
+    [
+     "|`client`|Multi-stage Node → Nginx|80|React build + `/api` proxy|",
+     "|`server`|Node 22 Alpine|5000|Express API|",
+     "|`db`|MySQL 8 (baked schema)|3307|Local DB; internal 3306|"
+    ]
+   ],
+   [
+    "equal",
+    622,
+    629,
+    458,
+    465
+   ],
+   [
+    "replace",
+    629,
+    640,
+    465,
+    466,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    640,
+    654,
+    466,
+    480
+   ],
+   [
+    "delete",
+    654,
+    656,
+    480,
+    480
+   ],
+   [
+    "equal",
+    656,
+    660,
+    480,
+    484
+   ],
+   [
+    "replace",
+    660,
+    661,
+    484,
+    485,
+    [
+     "|Environment|Base URL|"
+    ]
+   ],
+   [
+    "equal",
+    661,
+    662,
+    485,
+    486
+   ],
+   [
+    "replace",
+    662,
+    665,
+    486,
+    489,
+    [
+     "|Production|`https://mk-portfolio-api.onrender.com`|",
+     "|Local|`http://localhost:5000`|",
+     "|Docker|`http://localhost:5000` (or same-origin `/api` via Nginx)|"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    668,
+    489,
+    492
+   ],
+   [
+    "replace",
+    668,
+    669,
+    492,
+    493,
+    [
+     "|Method|Endpoint|Auth|Description|"
+    ]
+   ],
+   [
+    "equal",
+    669,
+    670,
+    493,
+    494
+   ],
+   [
+    "replace",
+    670,
+    673,
+    494,
+    497,
+    [
+     "|`GET`|`/`|Public|Service metadata & environment|",
+     "|`GET`|`/api/health`|Public|Liveness check, uptime|",
+     "|`GET`|`/api/health/ready`|Public|Readiness: verifies DB with `SELECT 1`|"
+    ]
+   ],
+   [
+    "equal",
+    673,
+    676,
+    497,
+    500
+   ],
+   [
+    "replace",
+    676,
+    677,
+    500,
+    501,
+    [
+     "|Method|Endpoint|Auth|Description|"
+    ]
+   ],
+   [
+    "equal",
+    677,
+    678,
+    501,
+    502
+   ],
+   [
+    "replace",
+    678,
+    679,
+    502,
+    503,
+    [
+     "|`POST`|`/api/auth/login`|Public|Email/password → cookie session|"
+    ]
+   ],
+   [
+    "equal",
+    679,
+    692,
+    503,
+    516
+   ],
+   [
+    "replace",
+    692,
+    697,
+    516,
+    517,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    697,
+    717,
+    517,
+    537
+   ],
+   [
+    "replace",
+    717,
+    718,
+    537,
+    538,
+    [
+     "|Method|Endpoint|Auth|Description|"
+    ]
+   ],
+   [
+    "equal",
+    718,
+    719,
+    538,
+    539
+   ],
+   [
+    "replace",
+    719,
+    731,
+    539,
+    551,
+    [
+     "|`GET`|`/api/projects`|Public|List projects (paginated)|",
+     "|`POST`|`/api/projects`|Admin|Create (multipart image)|",
+     "|`PUT`|`/api/projects/:id`|Admin|Update|",
+     "|`DELETE`|`/api/projects/:id`|Admin|Delete|",
+     "|`GET`|`/api/skills`|Public|List skills (paginated)|",
+     "|`POST`|`/api/skills`|Admin|Create|",
+     "|`PUT`|`/api/skills/:id`|Admin|Update|",
+     "|`DELETE`|`/api/skills/:id`|Admin|Delete|",
+     "|`GET`|`/api/certificates`|Public|List certificates (paginated)|",
+     "|`POST`|`/api/certificates`|Admin|Create (multipart image)|",
+     "|`PUT`|`/api/certificates/:id`|Admin|Update|",
+     "|`DELETE`|`/api/certificates/:id`|Admin|Delete|"
+    ]
+   ],
+   [
+    "equal",
+    731,
+    734,
+    551,
+    554
+   ],
+   [
+    "replace",
+    734,
+    735,
+    554,
+    555,
+    [
+     "|Method|Endpoint|Auth|Description|"
+    ]
+   ],
+   [
+    "equal",
+    735,
+    736,
+    555,
+    556
+   ],
+   [
+    "replace",
+    736,
+    739,
+    556,
+    559,
+    [
+     "|`POST`|`/api/messages`|Public|Submit contact message|",
+     "|`GET`|`/api/messages`|Admin|Read inbox|",
+     "|`DELETE`|`/api/messages/:id`|Admin|Delete message|"
+    ]
+   ],
+   [
+    "equal",
+    739,
+    742,
+    559,
+    562
+   ],
+   [
+    "replace",
+    742,
+    743,
+    562,
+    563,
+    [
+     "|Method|Endpoint|Auth|Description|"
+    ]
+   ],
+   [
+    "equal",
+    743,
+    744,
+    563,
+    564
+   ],
+   [
+    "replace",
+    744,
+    747,
+    564,
+    567,
+    [
+     "|`POST`|`/api/ai/explain-skill`|Public|Explain a skill|",
+     "|`POST`|`/api/ai/explain-certificate`|Public|Explain a certificate|",
+     "|`POST`|`/api/ai/ask-about-me`|Public|Portfolio Q&A (max 300 chars)|"
+    ]
+   ],
+   [
+    "equal",
+    747,
+    750,
+    567,
+    570
+   ],
+   [
+    "replace",
+    750,
+    751,
+    570,
+    571,
+    [
+     "|Method|Endpoint|Auth|Description|"
+    ]
+   ],
+   [
+    "equal",
+    751,
+    752,
+    571,
+    572
+   ],
+   [
+    "replace",
+    752,
+    753,
+    572,
+    573,
+    [
+     "|`GET`|`/api/system`|Public|CPU, memory, uptime, AI status, deploy commit|"
+    ]
+   ],
+   [
+    "equal",
+    753,
+    756,
+    573,
+    576
+   ],
+   [
+    "replace",
+    756,
+    757,
+    576,
+    577,
+    [
+     "|Scope|Limit|"
+    ]
+   ],
+   [
+    "equal",
+    757,
+    758,
+    577,
+    578
+   ],
+   [
+    "replace",
+    758,
+    763,
+    578,
+    583,
+    [
+     "|General `/api/*`|300 req / 15 min / IP|",
+     "|`/api/system`|120 req / min / IP|",
+     "|`POST /api/auth/login`|10 failed / 15 min / IP|",
+     "|`POST /api/messages`|5 / 15 min / IP|",
+     "|`/api/ai/*`|10 req / min / IP|"
+    ]
+   ],
+   [
+    "equal",
+    763,
+    765,
+    583,
+    585
+   ],
+   [
+    "delete",
+    765,
+    767,
+    585,
+    585
+   ],
+   [
+    "equal",
+    767,
+    772,
+    585,
+    590
+   ],
+   [
+    "replace",
+    772,
+    773,
+    590,
+    591,
+    [
+     "|Table|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    773,
+    774,
+    591,
+    592
+   ],
+   [
+    "replace",
+    774,
+    779,
+    592,
+    597,
+    [
+     "|`projects`|Title, description, GitHub URL, demo URL, image|",
+     "|`skills`|Name, proficiency level (0–100)|",
+     "|`certificates`|Title, issuer, optional verification link, optional image|",
+     "|`messages`|Contact form submissions|",
+     "|`admin_sessions`|Opaque sessions: token hash, CSRF, expiry, revocation|"
+    ]
+   ],
+   [
+    "equal",
+    779,
+    798,
+    597,
+    616
+   ],
+   [
+    "delete",
+    798,
+    800,
+    616,
+    616
+   ],
+   [
+    "equal",
+    800,
+    804,
+    616,
+    620
+   ],
+   [
+    "replace",
+    804,
+    805,
+    620,
+    621,
+    [
+     "|#|Job|Verifies|"
+    ]
+   ],
+   [
+    "equal",
+    805,
+    806,
+    621,
+    622
+   ],
+   [
+    "replace",
+    806,
+    813,
+    622,
+    629,
+    [
+     "|1|**Repository Hygiene**|No `.env`, secrets, `node_modules`, `dist`, build output tracked|",
+     "|2|**Server Syntax & Tests**|Node syntax + 120 server tests|",
+     "|3|**Client Tests, Lint & Build**|38 client tests + ESLint + production build (42 route docs, 39 sitemap URLs)|",
+     "|4|**Lint Dockerfiles**|Hadolint on all 3 Dockerfiles|",
+     "|5|**Build & Test Full Stack**|Compose stack up, MySQL/API/Nginx, schema/seed, API/auth/update tests|",
+     "|6|**Deploy API to Render**|Triggers deploy hook, waits for `/api/system` to report commit live|",
+     "|7|**Production Smoke Tests**|Render health/ready, public endpoints, CORS, admin auth, Vercel routes, security headers, robots/sitemap/RSS/llms/404|"
+    ]
+   ],
+   [
+    "equal",
+    813,
+    818,
+    629,
+    634
+   ],
+   [
+    "replace",
+    818,
+    819,
+    634,
+    635,
+    [
+     "|Name|Type|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    819,
+    820,
+    635,
+    636
+   ],
+   [
+    "replace",
+    820,
+    821,
+    636,
+    637,
+    [
+     "|`RENDER_DEPLOY_HOOK_URL`|Secret|Render deploy hook|"
+    ]
+   ],
+   [
+    "equal",
+    821,
+    824,
+    637,
+    640
+   ],
+   [
+    "replace",
+    824,
+    825,
+    640,
+    641,
+    [
+     "|Name|Default|"
+    ]
+   ],
+   [
+    "equal",
+    825,
+    826,
+    641,
+    642
+   ],
+   [
+    "replace",
+    826,
+    828,
+    642,
+    644,
+    [
+     "|`PRODUCTION_API_URL`|`https://mk-portfolio-api.onrender.com`|",
+     "|`PRODUCTION_SITE_URL`|`https://mk-portfolio-phi-silk.vercel.app`|"
+    ]
+   ],
+   [
+    "equal",
+    828,
+    830,
+    644,
+    646
+   ],
+   [
+    "delete",
+    830,
+    832,
+    646,
+    646
+   ],
+   [
+    "equal",
+    832,
+    848,
+    646,
+    662
+   ],
+   [
+    "replace",
+    848,
+    851,
+    662,
+    665,
+    [
+     " - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL`",
+     " - `ADMIN_PASSWORD_HASH` (required), `ADMIN_EMAIL`, `CLIENT_URL`",
+     " - Optional: Cloudinary, Gmail API, Gemini"
+    ]
+   ],
+   [
+    "equal",
+    851,
+    870,
+    665,
+    684
+   ],
+   [
+    "delete",
+    870,
+    872,
+    684,
+    684
+   ],
+   [
+    "equal",
+    872,
+    889,
+    684,
+    701
+   ],
+   [
+    "delete",
+    889,
+    891,
+    701,
+    701
+   ],
+   [
+    "equal",
+    891,
+    893,
+    701,
+    703
+   ],
+   [
+    "replace",
+    893,
+    894,
+    703,
+    704,
+    [
+     "|Symptom|Likely Cause|Fix|"
+    ]
+   ],
+   [
+    "equal",
+    894,
+    895,
+    704,
+    705
+   ],
+   [
+    "replace",
+    895,
+    909,
+    705,
+    719,
+    [
+     "|First request 30–60s|Render free tier waking|Wait; frontend timeout 60s|",
+     "|CORS error|`CLIENT_URL` mismatch|Add exact Vercel origin (no trailing slash), redeploy Render|",
+     "|`503` image upload|Cloudinary not configured|Add `CLOUD_NAME`, `CLOUD_API_KEY`, `CLOUD_API_SECRET`|",
+     "|Message saved, no email|Gmail vars missing/invalid|Follow Email Notifications, check Render logs|",
+     "|`Email not configured` in logs|Expected without 5 Gmail vars|Configure Gmail API; messages still saved|",
+     "|API can't connect TiDB|Wrong port/SSL/creds|Port `4000`, `DB_SSL=true`, verify TiDB user|",
+     "|Admin login `401`|Email/hash mismatch|Check `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH`; plain password rejected in prod|",
+     "|API refuses start: plain password|`ADMIN_PASSWORD` set in prod|Generate hash, set `ADMIN_PASSWORD_HASH`, remove `ADMIN_PASSWORD`|",
+     "|Local calls Render API|Custom build bakes cross-site URL|Remove API-origin var; client uses same-origin `/api`|",
+     "|Docker MySQL no tables|Old image/existing volume|`docker compose build --no-cache db` then `docker compose down -v`|",
+     "|Docker daemon not found|Docker Desktop stopped|Start Docker Desktop|",
+     "|AI `502`|`GEMINI_API_KEY` missing/invalid|Add valid key in API env|",
+     "|Broken images|Cloudinary upload failed|Check API logs, re-upload after config|",
+     "|`npm ci` fails|Lockfile/package.json mismatch or wrong Node|Use Node 22, run `npm install`|"
+    ]
+   ],
+   [
+    "equal",
+    909,
+    927,
+    719,
+    737
+   ],
+   [
+    "delete",
+    927,
+    929,
+    737,
+    737
+   ],
+   [
+    "equal",
+    929,
+    931,
+    737,
+    739
+   ],
+   [
+    "replace",
+    931,
+    932,
+    739,
+    740,
+    [
+     "|Command|Location|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    932,
+    933,
+    740,
+    741
+   ],
+   [
+    "replace",
+    933,
+    954,
+    741,
+    760,
+    [
+     "|`npm run dev`|`client/`|Vite dev server|",
+     "|`npm run build`|`client/`|Prod build + route docs + sitemap + RSS + llms.txt|",
+     "|`npm run lint`|`client/`|ESLint|",
+     "|`npm test`|`client/`|38 client unit tests|",
+     "|`npm run seo:build`|`client/`|Regenerate SEO from existing `dist`|",
+     "|`npm run dev`|`server/`|API with file watching|",
+     "|`npm test`|`server/`|120 server tests|",
+     "|`npm run check`|`server/`|Syntax check|",
+     "|`npm run db:setup`|`server/`|Create DB + schema|",
+     "|`npm run db:seed`|`server/`|Load baseline content|",
+     "|`npm run db:check`|`server/`|Verify schema & counts|",
+     "|`npm run hash-password`|`server/`|Generate bcrypt admin hash|",
+     "|`npm run gmail:auth`|`server/`|Authorize Gmail API, write refresh token|",
+     "|`npm run email:check`|`server/`|Validate email config|",
+     "|`npm run email:test`|`server/`|Send test email|",
+     "|`docker compose up --build -d`|root|Full local stack|",
+     "|`docker compose ps`|root|Container status|",
+     "|`docker compose logs -f server`|root|Tail API logs|",
+     "|`docker compose down -v`|root|Stop + remove DB volume|"
+    ]
+   ],
+   [
+    "equal",
+    954,
+    957,
+    760,
+    763
+   ],
+   [
+    "replace",
+    957,
+    958,
+    763,
+    764,
+    [
+     "|Document|Contents|"
+    ]
+   ],
+   [
+    "equal",
+    958,
+    959,
+    764,
+    765
+   ],
+   [
+    "replace",
+    959,
+    979,
+    765,
+    783,
+    [
+     "|docs/ARCHITECTURE.md|System design, request flow, module boundaries|",
+     "|docs/API.md|Full endpoint reference, response shapes|",
+     "|docs/AUTHENTICATION.md|Cookie sessions, CSRF, MFA, prod hash, session lifecycle|",
+     "|docs/DEPLOYMENT.md|Step-by-step Vercel, Render, TiDB, GitHub Actions setup|",
+     "|docs/SEO_SETUP.md|Route docs, sitemap, RSS, llms.txt, robots, clean URLs, 404s|",
+     "|docs/TESTING.md|Server/client test layers, build proof, manual/prod checks|",
+     "|docs/THREAT_MODEL.md|Assets, actors, threats, controls, residual risks|",
+     "|docs/SCALE.md|Capacity model, bottlenecks, measurement, thresholds|",
+     "|docs/RESILIENCE.md|Failure matrix, graceful degradation, recovery, gaps|",
+     "|docs/COMPLIANCE.md|Privacy, cookies, accessibility, AI disclosure|",
+     "|docs/DATA_RETENTION.md|Stored data, retention schedule, deletion requests|",
+     "|docs/INTEGRATIONS.md|Gmail API OAuth, Cloudinary, Gemini, deploy integrations|",
+     "|docs/SECURITY_OPERATIONS.md|Secret rotation, incident response, operational checks|",
+     "|docs/DEBUGGING.md|Common failures, logs, Gmail-specific errors|",
+     "|docs/FINAL_PRODUCTION_AUDIT.md|Prod audit evidence, fixes, remaining warnings|",
+     "|docs/PROJECT_SETUP.md|Local setup, env files, verification|",
+     "|docs/IMPLEMENTATION_PLAN.md|Delivered phases, implementation status|",
+     "|AUDIT/RUN_ALL_REPORT.md|Final run evidence, FAIL/BLOCKED items, owner actions|"
+    ]
+   ],
+   [
+    "equal",
+    979,
+    998,
+    783,
+    802
+   ],
+   [
+    "delete",
+    998,
+    1000,
+    802,
+    802
+   ],
+   [
+    "equal",
+    1000,
+    1002,
+    802,
+    804
+   ],
+   [
+    "replace",
+    1002,
+    1003,
+    804,
+    805,
+    [
+     "This project is licensed under the **MIT License**. See LICENSE for full text."
+    ]
+   ],
+   [
+    "equal",
+    1003,
+    1006,
+    805,
+    808
+   ],
+   [
+    "replace",
+    1006,
+    1011,
+    808,
+    809,
+    [
+     "**Built and maintained by Mayuresh Kasar**"
+    ]
+   ],
+   [
+    "equal",
+    1011,
+    1014,
+    809,
+    812
+   ],
+   [
+    "replace",
+    1014,
+    1020,
+    812,
+    816,
+    [
+     "🌐 Portfolio &nbsp;|&nbsp;",
+     "🐙 GitHub &nbsp;|&nbsp;",
+     "🔗 API &nbsp;|&nbsp;",
+     "📧 Contact"
+    ]
+   ],
+   [
+    "equal",
+    1020,
+    1022,
+    816,
+    818
+   ],
+   [
+    "delete",
+    1022,
+    1024,
+    818,
+    818
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

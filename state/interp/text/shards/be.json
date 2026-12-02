@@ -3369,5 +3369,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "223b7f9ce75f": {
+  "identity": {
+   "one_liner": "跨 Windows/macOS/Linux 的本地开发环境托盘应用，以原生进程管理 PHP/Node 全套服务",
+   "review": "EnvKit 是一个免费的桌面应用，用于在本地运行 PHP 和 Node 开发栈：以原生进程方式管理 nginx/Apache/Caddy、多版本 PHP、MySQL、PostgreSQL、Redis、MongoDB 等服务，不依赖 Docker 或 WSL。面向需要本地 Web 开发环境的开发者，提供 .test 域名可信 HTTPS、内置 MCP 服务器供 AI 客户端调用，并支持从 Laragon、XAMPP 等工具导入项目。macOS 仅支持 Apple Silicon，Linux 包未 GPG 签名。",
+   "highlights": [
+    "支持 nginx、Apache、Caddy、FrankenPHP，可按站点切换 PHP 版本，集成 MySQL/MariaDB、PostgreSQL、Redis、MongoDB、Mailpit 等服务",
+    "每个站点自动分配 .test 域名和由本地 CA 签发的可信 HTTPS 证书",
+    "内置 MCP 服务器（默认关闭，仅监听 127.0.0.1 并使用 bearer token），可注册到 Claude Code、Cursor、VS Code 等 AI 客户端"
+   ],
+   "use_cases": [
+    "本地运行 Laravel、WordPress、Node/Next.js 等项目，需要可信 HTTPS 和多 PHP 版本隔离",
+    "从 Laragon、XAMPP、Herd 迁移现有项目和数据库",
+    "通过 MCP 让 AI 助手诊断和修复本地服务（如端口冲突、服务启动失败）"
+   ]
+  },
+  "sha": "223b7f9ce75f",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e01c8e71fc6": {
+  "identity": {
+   "one_liner": "ioBroker 适配器，将数据点历史记录存入 SQL 数据库",
+   "review": "该适配器将 ioBroker 数据点的历史值写入 SQL 数据库，支持 SQLite、MySQL/MariaDB、PostgreSQL 和 MS SQL Server。适配器自动建库建表，用户在管理界面按数据点启用记录后，可在表格和图表中查看数据，供 vis 图表适配器读取。README 提示 SQLite 适合少量数据点，旧表需手动迁移才能存储 emoji 等字符。",
+   "highlights": [
+    "支持 SQLite、MySQL/MariaDB、PostgreSQL 和 Microsoft SQL Server 四种数据库",
+    "提供防抖、仅记录变化值、最小差值、保留期和 RAM 缓冲等按数据点的记录设置",
+    "内置数据浏览器和统计标签页，可查看存储状态并用 Clean up 按钮预览后清理数据"
+   ],
+   "use_cases": [
+    "为 ioBroker 数据点保存历史数据并在 vis 中以 Flot 或 eCharts 绘制图表",
+    "嵌入式或单机环境使用 SQLite 单文件存储少量数据点的历史",
+    "更换设备后通过 Alias-ID 保持同一数据点的连续记录"
+   ]
+  },
+  "sha": "1e01c8e71fc6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3543ccd5cabb": {
+  "identity": {
+   "one_liner": "面向 AI 应用的自托管基础设施核心库，以状态图运行代理并管理持久化状态",
+   "review": "10xGraph 是一个 MIT 许可的开源 Python 库（自托管，无托管服务），供开发者构建 AI 代理工作流：通过 StateGraph 编排节点与工具，用 Postgres/Redis 做检查点与租户隔离，支持 MCP、长期记忆与多模型接入。需 Python 3.12+，API 服务和客户端在另外两个仓库。README 明确提示工具重放有边界情况，租户隔离需手动声明，自动工具级权限未内置。",
+   "highlights": [
+    "以 StateGraph 构建工作流，内置 ReAct、Swarm、Supervisor 等预置代理，支持 OpenAI、Gemini、Anthropic 等模型，不依赖 LangChain",
+    "提供 PgCheckpointer 持久化检查点（Postgres + Redis，含版本化 CAS 写入）、PgVectorStore/QdrantStore 向量存储与租户列、行级安全",
+    "工具调用具备重放记录机制，支持 MCP、依赖注入、human approval（interrupt）、事件发布（Kafka/Redis/RabbitMQ）与 OpenTelemetry 等追踪"
+   ],
+   "use_cases": [
+    "需要持久化线程状态、崩溃恢复和重放安全工具调用的代理应用（如涉及支付的退款类操作，配合幂等键）",
+    "多租户 SaaS 后端：通过 tenant_columns 与 Postgres 行级安全做数据隔离，配合 API 服务器的 JWT 认证",
+    "自托管部署团队：用 10xgraph build 生成 Docker/Kubernetes 部署文件，并对接 SOC 2 / ISO 27001 审计的控制映射"
+   ]
+  },
+  "sha": "3543ccd5cabb",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9403a8be7c8c": {
+  "identity": {
+   "one_liner": "基于终端的 SQL Server 管理应用，以单可执行文件在 Linux/macOS/Windows 运行",
+   "review": "goSSMS 是一个 TUI 形式的 SQL Server 管理工具，使用 Go 编写，以单个可执行文件分发，不依赖安装器、SQL 客户端工具或独立数据库驱动。支持 Homebrew、APT 和直接下载安装，可从 SQL Server、Windows 集成认证或多种 Microsoft Entra ID 方式连接。运行需要支持 UTF-8 和 256 色的终端及 SQL Server 网络访问；Windows 上需使用 Windows Terminal 以避免显示问题。",
+   "highlights": [
+    "提供 Object Explorer，支持命名实例、IPv6、连接字符串等连接方式，连接历史与密码可保存于 config.json",
+    "支持 SQL Server、Windows 集成认证及多种 Entra ID 认证方式（MFA、Device Code、Service Principal、Managed Identity 等）",
+    "针对 Fabric Data Warehouse 和 Azure SQL Database 提供按引擎识别的裁剪版对象树布局；发布附 cosign 无钥签名校验的 checksums.txt"
+   ],
+   "use_cases": [
+    "在 Linux 或 macOS 服务器/工作站上通过终端管理 SQL Server 实例",
+    "使用 Entra ID（MFA、设备码、服务主体、托管标识）连接 Azure SQL 环境的运维场景",
+    "管理 Fabric Data Warehouse 或 Azure SQL Database 等不支持完整 SSMS 功能集的目标"
+   ]
+  },
+  "sha": "9403a8be7c8c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

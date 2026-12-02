@@ -3679,5 +3679,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1ba5d4e5962d": {
+  "identity": {
+   "one_liner": "零依赖纯 Python SQL 解析、转译、优化与执行引擎",
+   "review": "SQLGlot 是一个无第三方依赖的 Python SQL 工具库，提供解析、方言间转译、格式化、优化和语义 diff 等功能，支持 DuckDB、Spark、BigQuery 等 30 多种方言。使用者可将 SQL 解析为 AST 并以编程方式构建、遍历和修改表达式树。安装方式为 pip install sqlglot 或安装 mypyc 编译的 sqlglot[c] 加速版本。需要注意：转译并非完全准确，部分方言组合可能缺少对特定输入的支持。",
+   "highlights": [
+    "支持 30 多种 SQL 方言间的转译，含日期时间函数、标识符分隔符和数据类型转换",
+    "将 SQL 解析为 AST，支持表达式树的遍历、递归转换与程序化构建查询",
+    "提供语法错误检测（含结构化错误信息）、优化器重写、AST 语义 diff，以及通过继承 Dialect 类自定义方言"
+   ],
+   "use_cases": [
+    "在多引擎数据平台（如 Spark 与 DuckDB、Presto 与 Hive）之间迁移或转换 SQL 查询",
+    "格式化 SQL 语句，以及对查询进行解析分析，例如提取查询中引用的列和表",
+    "以编程方式构建或修改 SQL，或基于其优化后的 AST 实现查询处理工具"
+   ]
+  },
+  "sha": "1ba5d4e5962d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c0374d7fc8fe": {
+  "identity": {
+   "one_liner": "基于 Rust 的 MySQL 兼容数据库，面向 HTAP 混合负载与 AI 代理场景",
+   "review": "MyDB 是用 Rust 编写的通用数据库，为同一份数据提供事务读写与分析查询，并内置全文和向量检索及 SQL 模型调用。应用可复用 MySQL 客户端与驱动，另提供 REST 和 MCP 接口。当前 1.0.5 为公开预览版，README 注明适用于功能验证和受控环境评估， zonemap 等能力依赖数据布局与选择性，需阅读发布说明后升级。",
+   "highlights": [
+    "在同一数据集上支持事务读写与分析查询，包含并行执行、向量化扫描和默认开启的自动 Zone Maps",
+    "提供原生向量与混合检索、SQL 调用外部模型、REST 与 MCP 接口，兼容 MySQL 客户端、JDBC 驱动和 ROW/FULL binlog",
+    "README 附有 sysbench、TPC-C/TPC-H/TPC-DS、HNSW 向量基准数据及 12,077 项回归测试和 106 万次 fuzz 执行的 CI 记录"
+   ],
+   "use_cases": [
+    "需要在同一份业务数据上混合运行事务处理与分析查询的场景",
+    "让 AI 代理通过 SQL、REST 或 MCP 直接访问业务数据与向量检索的场景",
+    "复用现有 MySQL 客户端、驱动和 binlog 集成的应用迁移或接入"
+   ]
+  },
+  "sha": "c0374d7fc8fe",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4afc92b40e81": {
+  "identity": {
+   "one_liner": "为 sqlite-utils 交互式使用提供易用性改进的 Python 库",
+   "review": "fastlite 在 sqlite-utils 之上提供交互式使用的便利封装：通过 t/c 属性列出和访问表与列，在 Jupyter、IPython 等环境中支持自动补全，表与列可字符串化后嵌入 f-string SQL。支持从表结构动态生成 dataclass、按主键索引、xtra 字段过滤、多字段主键、CSV 导入及基于 graphviz 的数据库图。动态生成的 dataclass 在静态编辑器中无自动补全，需用 create_mod 导出模块。适合在交互环境操作 SQLite 的开发者。",
+   "highlights": [
+    "通过 t/v/c 属性访问表、视图与列，并在 Jupyter、IPython 等交互环境中提供自动补全",
+    "支持从表结构动态生成 dataclass，insert/update 支持字典、dataclass 与普通类",
+    "支持多字段主键、xtra 字段过滤、CSV 导入，以及基于 graphviz 生成数据库关系图"
+   ],
+   "use_cases": [
+    "在 Jupyter 中交互式浏览和查询 SQLite 数据库",
+    "以 dataclass 方式对 SQLite 表执行增删改查",
+    "导入 CSV 文件建表或生成数据库结构图"
+   ]
+  },
+  "sha": "4afc92b40e81",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19e5eb09be60": {
+  "identity": {
+   "one_liner": "基于静态解析的 Django/SQLAlchemy 模型分析工具，提供 ER 图、N+1 检测与迁移风险检查",
+   "review": "ORM Lens 通过静态解析分析 Django 与 SQLAlchemy 模型，无需数据库连接或启动应用。它提供编辑器扩展（VS Code/Cursor 等）、CLI 与 MCP server 三种形态，用于生成 ER 图、检测 N+1 查询循环、识别迁移风险与 schema 漂移。需 Python 3.9+（MCP server 3.10+），CLI 无运行时依赖，MIT 许可，前身为 django-orm-lens。",
+   "highlights": [
+    "静态解析实现：无数据库、无 runserver、不依赖可用的 venv 即可分析模型与迁移",
+    "提供三种分发形态：VS Code 扩展（18 条 lint 规则与 QuickFixes）、CLI（17 个子命令，支持 SARIF 与 PR 注解）、MCP server（14 个只读工具）",
+    "包含 ER 图（Mermaid，可导出 SVG）、N+1 检测、schema drift 检测、blast-radius 迁移影响分析与 factory_boy 工厂生成器"
+   ],
+   "use_cases": [
+    "在 CI 中对 schema 变更进行迁移风险检查与 PR 注解（含 GitHub Action 与 pre-commit hook）",
+    "接手陌生 Django 项目时快速浏览应用/模型结构与关系图，无需配置 DJANGO_SETTINGS_MODULE",
+    "为 AI 编码代理（Cursor/Claude Code 等）提供 MCP 工具以回答 schema 相关问题"
+   ]
+  },
+  "sha": "19e5eb09be60",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "424a34075b2e": {
+  "identity": {
+   "one_liner": "本地运行的 CPAP 数据查看器，解析呼吸机 SD 卡数据并以 Web 仪表盘展示。",
+   "review": "HMS-CPAP 是一个 C++ 服务加 Angular Web UI，读取 ResMed、Philips DreamStation 2、Löwenstein、Sefam、BMC Luna 等呼吸机写入 SD 卡的数据（经 Sleep Bridge Lite、蓝牙、WiFi SD 卡或文件夹），自行解析后存入 SQLite/PostgreSQL/MySQL 并在本地仪表盘展示，支持 13 张信号图、事件标记、PDF 报告及发布到 Home Assistant。README 注明其解析的是逆向工程的无文档格式，数字可能有误，且非医疗设备，不应据此调整治疗参数。",
+   "highlights": [
+    "支持 SD 卡、Sleep Bridge Lite、蓝牙、WiFi SD 卡与文件夹等多种数据来源，解析器内置，数据完全本地存储",
+    "提供 13 张可缩放信号图、事件浏览器、30 天趋势、日期范围 PDF 报告及 Wellue O2Ring 血氧叠加",
+    "可发布 47+ MQTT 传感器到 Home Assistant，支持 Docker、HA add-on、Windows/macOS/Linux 及树莓派运行"
+   ],
+   "use_cases": [
+    "在家中本地查看呼吸机各夜的 AHI、压力、漏气等数据与趋势",
+    "通过 Home Assistant 集成实现面罩/滤芯耗材提醒与自动化",
+    "生成日期范围 PDF 报告供就诊时向医生出示"
+   ]
+  },
+  "sha": "424a34075b2e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b250b4ddd1d": {
+  "identity": {
+   "one_liner": "运行于本地的 AI API 网关，统一池化管理多个服务商的订阅与密钥。",
+   "review": "Token Proxy（基于 yetone/magpie 的分支）是本地运行的 AI API 网关，监听 127.0.0.1:9208，将 Claude、OpenAI、Gemini 等协议互转，把用户付费的多个订阅和密钥池化给任意支持的代理工具使用。面向同时使用多个 AI 编码代理和多个服务商的用户；需注意 macOS 包未做 Apple 签名公证，且不自动迁移旧版 Tauri 数据。",
+   "highlights": [
+    "网关支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 和 Gemini 四种协议并在其间互译，包含流式、工具调用与推理内容",
+    "支持按优先级的多账号与路由组故障转移，额度用尽时切换下一账号或模型",
+    "提供可选的本地隐私掩码功能，将提示中的密钥、邮箱等替换为占位符并在回复中还原，值仅存于内存"
+   ],
+   "use_cases": [
+    "同时使用 Claude Code、Codex、Gemini CLI 等多个编码代理，希望为它们统一分配和切换模型",
+    "持有多个订阅或密钥，需要跨代理共享使用并在额度耗尽时自动切换账号",
+    "希望在本机对发往服务商的请求做密钥与敏感信息掩码处理"
+   ]
+  },
+  "sha": "8b250b4ddd1d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b3adb9014b2": {
+  "identity": {
+   "one_liner": "单二进制 Go MCP 服务器，通过 whatsmeow 将个人 WhatsApp 账号暴露为 MCP 工具。",
+   "review": "Sealjay/mcp-whatsapp 是一个 MIT 许可的本地 MCP 服务器，基于 whatsmeow 库以单二进制 Go 程序实现。常驻进程监听 127.0.0.1:8765，在 /mcp 提供 MCP 接口、/pair 提供配对页面，并用 SQLite 缓存消息供多个 MCP 客户端共享。提供 43 个默认工具，涵盖消息搜索收发、群组管理、媒体下载、投票与隐私设置；需源码构建（Go 1.26+ 与 CGO），配对方式为手机扫码或手机号验证码。个人消息数据经客户端可能传给模型服务商，read-only 模式可屏蔽发送与账号变更类工具。",
+   "highlights": [
+    "默认提供 43 个 MCP 工具，覆盖消息搜索读取、发送文本/文件/语音/投票/联系人卡片、群组与隐私管理、媒体按需下载",
+    "HTTP 常驻进程维护 WhatsApp 连接与本地 SQLite 缓存，支持多 MCP 客户端共享且跨客户端重启存活",
+    "支持 -read-only 只读模式（15/19 个工具）与可选的 WhatsApp Business 标签只读工具"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor、Claude Desktop 等 MCP 客户端搜索和读取本地缓存的 WhatsApp 会话与联系人",
+    "通过 AI 客户端代发消息、文件、语音笔记、投票与回复/表情",
+    "需要只读分析聊天记录、下载媒体或转写语音笔记（自配语音转文字服务）的场景"
+   ]
+  },
+  "sha": "3b3adb9014b2",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "441e913b0dd9": {
+  "identity": {
+   "one_liner": "Windows 软件使用时长记录工具，后台常驻采样，数据仅存本机 SQLite",
+   "review": "Global Software Timer 是一款 Windows 桌面应用，常驻后台每 5 秒采样一次，自动记录各软件的运行、窗口、后台和专注时长，数据存入本机 SQLite 数据库；除用户主动检查更新外不联网。面向想了解自己软件使用情况的 Windows 10/11 用户。基于 Tauri v2、Rust、React 和 TypeScript 构建，安装包小于 10 MB；安装包目前无数字签名，Windows 可能弹出提示。",
+   "highlights": [
+    "每 5 秒采样一次自动记录软件运行时长，区分记录、活跃、窗口、后台、专注等口径，支持近 7 天到最长 366 天的区间统计",
+    "支持 CSV 导出、PNG 分享海报、设置导出导入、全库备份与从备份恢复，导出文件为带 BOM 的 UTF-8",
+    "已发现软件支持中文、英文、拼音全拼与首字母的离线搜索；不读取窗口标题、文档名和键盘输入"
+   ],
+   "use_cases": [
+    "想了解每天在各个软件上花费时长的 Windows 个人用户",
+    "关注本机数据处理、不希望应用联网上传使用记录的用户",
+    "需要把软件使用数据导出为 CSV 或备份整个数据库留存的场景"
+   ]
+  },
+  "sha": "441e913b0dd9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

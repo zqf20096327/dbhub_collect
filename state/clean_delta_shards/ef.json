@@ -34503,5 +34503,570 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "9c2860fcad43+2": {
+  "fn": "theNetworkChuck/the-burrow",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "- **Use whatever tools you want**: works **100% standalone out of the box** with zero `.env` keys required (using built-in demo providers and local SQLite; demo mode is on by default when integrations are unconfigured, and setting `BURROW_DEMO_MODE=off` disables all sample demo data immediately). If you happen to run Google Calendar, Home Assistant, Immich, or Music Assistant, each one connects independently—or you can paste a prompt from `PROMPTS.md` into Claude Code, Codex, or Cursor to swap in whatever tools you actually own."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    13,
+    10,
+    11,
+    [
+     "The Burrow 1920x1080 Kitchen Wall Home Board"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    22,
+    11,
+    20
+   ],
+   [
+    "replace",
+    22,
+    26,
+    20,
+    21,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    41,
+    21,
+    36
+   ],
+   [
+    "replace",
+    41,
+    45,
+    36,
+    38,
+    [
+     "- **Kitchen Wall Dashboard (1920×1080, login-free on LAN)**: `http://localhost:7780/panel`",
+     "- **Family Portal (Phone & Desktop)**: `http://localhost:7780/` (initial parent sign-in credentials are written to `var/initial-credentials.txt` on first seed, or in Docker via `docker compose exec burrow cat /app/var/initial-credentials.txt`; kids' demo wall PINs are `1111`, `2222`, `3333`, `4444`)."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    38,
+    41
+   ],
+   [
+    "replace",
+    48,
+    49,
+    41,
+    42,
+    [
+     "|Module|Wall Surface (`/panel`)|Family Portal (`/`)|Standalone vs. Connected|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    42,
+    43
+   ],
+   [
+    "replace",
+    50,
+    58,
+    43,
+    51,
+    [
+     "|**Calendar** (`calendar`)|**Today Card** with face rings + **THE DAY** (Week & Month views, PIN/voice event add, automatic 60-day birthday & holiday countdowns)|`/calendar` schedule & countdown manager|Boots with relative-to-today demo events and supports standalone local SQLite event creation; optionally mirrors Google Calendar (`BURROW_CAL_*`).|",
+     "|**Tasks & Burrow Koin** (`tasks`)|**Tasks Card** with live progress rings, **Burrow Koin** balances, Zone Mode chore timer takeover, and PIN-gated reward shop (`FAMILY`)|`/tasks` parent task editor, coin pay table, & reward approvals|100% local SQLite with append-only coin ledger (`tasks_koin`); optional Home Assistant `script.zone_mode` cues.|",
+     "|**Groceries & Dinner** (`grocery`)|**Tonight's Dinner** banner at the foot of Today + voice update door|`/grocery` shared shopping list & weekly dinner planner|100% local SQLite (`grocery/dinner.md` export).|",
+     "|**Pensieve & The Daily Burrow** (`pensieve`)|**On This Day** tilted photo card, full-screen **Memories** album viewer, and **The Daily Burrow** moving-photo newspaper screen saver|`/pensieve` photo memories & face chooser|Boots with synthetic photos and looping H.264 MP4 motion clips; optionally connects to Immich (`BURROW_IMMICH_*`).|",
+     "|**The Owlery** (`owlery`)|Pinned yellow **Note Slip** beside today's photo + full-screen **finger-drawing Note Board**|`/owlery` ink pad & family owl mail|100% local SQLite (`owlery_note_sheets` & `owlery_letters`).|",
+     "|**The Marauder's Map** (`map`)|**THE HOUSE** interactive 2-floor etched-ink floorplan with tap-to-toggle room candles, house spells, header **Weather**, and **Timers**|`/map` room & device controls|Ships with a 19-room, 2-floor sample house and demo weather; optionally connects to Home Assistant (`BURROW_HASS_*`).|",
+     "|**Music** (`music`)|**Music Card** on the home board with play/pause and room speaker picker|`/music` household favorites (`music_hearts`) & home speakers (`music_home_speakers`)|Boots with demo speaker queues; optionally connects to Music Assistant (`BURROW_MUSIC_ASSISTANT_*`, `BURROW_MUSIC_SPEAKERS`), with live speaker playback routed through Home Assistant speaker entities (`BURROW_HASS_URL` + `BURROW_HASS_TOKEN`).|",
+     "|**The Remembrall** (`scriptorium`)|**Verse / Memory Card** at bottom-right of the home board|`/remembrall` shared decks with per-person FSRS-6.0 spaced repetition|100% local SQLite seeded from `data/family-verses.md` and `data/family-catechism.md`.|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    63,
+    51,
+    56
+   ],
+   [
+    "replace",
+    63,
+    64,
+    56,
+    57,
+    [
+     "The Daily Burrow Moving-Photo Newspaper"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    69,
+    57,
+    62
+   ],
+   [
+    "replace",
+    69,
+    72,
+    62,
+    63,
+    [
+     "The Two-Floor Marauder's Map"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    77,
+    63,
+    68
+   ],
+   [
+    "replace",
+    77,
+    86,
+    68,
+    77,
+    [
+     "1. **`PROMPTS.md` — 6 Copy-Paste AI Customization Prompts**",
+     " - **Prompt 1 (`Interview Me & Customize Our Family Portal`)**: Your AI interviews you about your family members, kids' ages, chore rewards, and screens, writes your personal roster to gitignored `data/family.local.json` (so public GitHub forks never commit real children's names, birthdays, or PINs!), and runs `bun run reset-family --yes` (or in Docker: `docker compose cp data/family.local.json burrow:/app/var/family.local.json && docker compose exec burrow bun run reset-family --yes`, or via `BURROW_FAMILY_CONFIG`).",
+     " - **Prompt 2 (`Swap or Remove External Integrations`)**: Replace Immich with a local photo folder, replace Google Calendar with an `.ics` URL, or remove smart-home/music cards for a simpler board.",
+     " - **Prompt 3 (`Draw Our House Map from a Floorplan Image`)**: Hand your AI a photo or sketch of your floorplan to generate custom etched-ink room SVGs in `client/public/map/plan/rooms/`.",
+     " - **Prompt 4 (`Build a Brand-New Module`)**: Add a new module through the one-line `server/modules/index.ts` contract.",
+     " - **Prompt 5 (`Mockup a New Screen First`)**: Generate a standalone HTML mockup before editing React components.",
+     " - **Prompt 6 (`Optional Voice Assistant & Home Assistant Wiring`)**: Customize the Home Assistant YAML and voice webhooks for your entities.",
+     "2. **`AGENTS.md` / `CLAUDE.md` — The AI Agent Operating Manual**",
+     " - Auto-loaded by Claude Code, Codex, Cursor, and Antigravity. Teaches your AI the `\"shared content, per-person state\"` SQLite pattern, the 1-line module contract, the 1920×1080 no-scroll wall geometry rules, and the CSS/React guardrails."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    77,
+    78
+   ],
+   [
+    "replace",
+    87,
+    90,
+    78,
+    79,
+    [
+     " - Automated validator that every prompt runs to verify `data/family.json` (and `data/family.local.json`), Map room/SVG parity, CSS token rules, `AGENTS.md` references, and TypeScript compilation."
+    ]
+   ],
+   [
+    "equal",
+    90,
+    95,
+    79,
+    84
+   ],
+   [
+    "replace",
+    95,
+    100,
+    84,
+    87,
+    [
+     "- **`docs/VIDEO-577-BUILD.md`** — Full walkthrough covering the Waveshare 27\" capacitive touch monitor, Raspberry Pi 5 (8GB), Keyestudio ReSpeaker 2-Mic Pi HAT v1.0 (`wm8960-soundcard` overlay), PipeWire split HDMI-speaker / HAT-mic routing, Wayland Chromium kiosk flags, and Linux Voice Assistant pairing.",
+     "- **`examples/video-577-pi-and-ha/wall/`** — Generic, env-driven `setup-pi.sh` (supports `--dry-run`), `kiosk.service`, `pipewire-wall.sh`, `lva_launch.py` (`WALL_ONE_ASK=1` + `cancel_run`), and `probe_cancel.py`.",
+     "- **`examples/video-577-pi-and-ha/home-assistant/pat-and-zone-mode.yaml`** — Ready-to-import Home Assistant `script.zone_mode` and `rest_command` webhooks for Pat's 3 voice webhook doors (`/api/m/grocery/dinner/voice`, `/api/m/calendar/countdowns/voice`, `/api/m/calendar/events/voice`) plus `/api/m/tasks/zone-mode/start` (using a parent-bound `tasks:keeper` token with `{\"via\": \"voice\"}`)."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    105,
+    87,
+    92
+   ],
+   [
+    "replace",
+    105,
+    106,
+    92,
+    93,
+    [
+     "|Destination|Env Keys|When Called|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    93,
+    94
+   ],
+   [
+    "replace",
+    107,
+    112,
+    94,
+    99,
+    [
+     "|**None (Default Demo / Standalone Mode)**|*(none, or `BURROW_DEMO_MODE=off`)*|**Zero outbound network requests.** Calendar, Tasks, Groceries, Owlery, Pensieve, Map, Music, and Remembrall run 100% locally. Demo mode is on by default when integrations are unconfigured; setting `BURROW_DEMO_MODE=off` disables all sample demo data immediately.|",
+     "|**Google Calendar API** (`oauth2.googleapis.com`, `www.googleapis.com`)|`BURROW_CAL_*`|Only when configured to mirror or add events to your Google Calendar.|",
+     "|**Home Assistant / Music Assistant** (Local LAN)|`BURROW_HASS_*`, `BURROW_MUSIC_ASSISTANT_*`, `BURROW_MUSIC_SPEAKERS`|Only when configured to sync local smart-home states, weather, or speakers (live Music Assistant playback routes through Home Assistant speaker entities via `BURROW_HASS_URL` + `BURROW_HASS_TOKEN`).|",
+     "|**Immich** (Local LAN)|`BURROW_IMMICH_*`|Only when configured to pull On-This-Day family photos and faces from your local Immich server.|",
+     "|**Optional AI Providers** (`server/ai.ts`: Anthropic, OpenAI, Gemini)|`BURROW_ANTHROPIC_KEY` (`ANTHROPIC_API_KEY`), `BURROW_OPENAI_KEY` (`OPENAI_API_KEY`), `BURROW_GEMINI_KEY` (`GEMINI_API_KEY`)|Only when explicitly configured and an admin triggers Remembrall study-question drafting or card illustration generation.|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    114,
+    99,
+    101
+   ],
+   [
+    "replace",
+    114,
+    117,
+    101,
+    102,
+    [
+     "- **Trusted Wall Subnet Fence (`BURROW_WALL_NETS`)**: All login-free wall writes (Note pad saves, Timers, Burrow Koin requests, Calendar wall adds, Map/Music device controls, and Pat voice webhooks) and full photo album browsing are restricted to source IPs listed in `BURROW_WALL_NETS` (defaulting to loopback `127.0.0.1,::1` when unset, and supporting the `private` / `lan` shorthand for RFC1918 private networks such as `192.168.1.1/24` or `10.0.0.1/8`). See `SECURITY.md` for details."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    124,
+    102,
+    109
+   ],
+   [
+    "replace",
+    124,
+    132,
+    109,
+    110,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    134,
+    110,
+    112
+   ],
+   [
+    "delete",
+    134,
+    136,
+    112,
+    112
+   ],
+   [
+    "equal",
+    136,
+    137,
+    112,
+    113
+   ],
+   [
+    "replace",
+    137,
+    139,
+    113,
+    114,
+    [
+     "Released under the **MIT License** (`Copyright (c) 2026 NetworkChuck`). Fork it, point your AI at `PROMPTS.md` (which writes your personal family roster to gitignored `data/family.local.json`), and make it your family's own."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "114f742bbc62+2": {
+  "fn": "BigFatFish4Wm/PwA",
+  "clean_ver": "2",
+  "raw_lines": 11,
+  "ops": [
+   [
+    "equal",
+    0,
+    11,
+    0,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "|能力|说明|"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    19,
+    13,
+    19,
+    [
+     "|看局面|楼层、幕、玩家/敌人、手牌（含是否可打出及原因）、意图、牌堆、金币、遗物、药水、地图、事件、奖励、商店、营火、宝箱、选牌界面|",
+     "|出牌/战斗|打出任意牌（可用稳定的 `target_id` 指定敌人）、用药水、弃药水、结束回合|",
+     "|推进流程|地图选点、事件选项、宝箱、遗物、奖励（金币/药水/卡牌）、商店买卖、营火、继续/跳过、结算页退出|",
+     "|选择界面|网格选牌、三选一、卡牌包、选遗物、跳过；超选会被拒绝|",
+     "|联机|本机双窗口：host 自己跑 broker 中继，agent 连 client 窗口；共享状态（回合/阵营/敌人血量）同步|",
+     "|省调用|World 侧自动收金币/药水、继续、开箱、无牌可出时自动结束回合（可关）|"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    22,
+    19,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "详细步骤（含截图式说明、排错）见 **docs/使用教程.md**。最短路径："
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    23,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     " `…\\Slay the Spire 2\\mods\\PwABridge\\`（目录名和 json 里的 id 都要是 `PwABridge`）；"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     " `…\\coopanion\\data\\extensions\\node_modules\\cortico-world-pwa`），启用后重启 Coopanion；"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    48,
+    28,
+    48
+   ],
+   [
+    "replace",
+    48,
+    49,
+    48,
+    49,
+    [
+     "|窗口|谁玩|Mod 端口|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    49,
+    50
+   ],
+   [
+    "replace",
+    50,
+    52,
+    50,
+    52,
+    [
+     "|host|你|8091|",
+     "|client|助手（汐）|8092|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    52,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "两个窗口都用键鼠，操作哪个窗口哪个窗口响应；World 自动连 client。机制和限制见 docs/PwA-联机.md。"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    61,
+    54,
+    61
+   ],
+   [
+    "replace",
+    61,
+    62,
+    61,
+    62,
+    [
+     "接口细节：docs/PwA-接口.md。"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    71,
+    62,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     "|现象|检查|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    72,
+    73
+   ],
+   [
+    "replace",
+    73,
+    77,
+    73,
+    77,
+    [
+     "|助手连不上|`http://127.0.0.1:8090/health` 是否 200；`%LOCALAPPDATA%\\PwA\\endpoints\\` 是否有当前 pid 的 json|",
+     "|画面是 UNKNOWN|转场中；等 1–2 秒或 `sts2_view full=true`|",
+     "|联机超时/连不上|两个窗口都要装同一个 Mod；host 先起；看 `%LOCALAPPDATA%\\PwA\\coop-<pid>.log`|",
+     "|桌宠被工具调用刷屏|见下方「桌宠通知静音」|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    90,
+    77,
+    90
+   ],
+   [
+    "replace",
+    90,
+    100,
+    90,
+    91,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    109,
+    91,
+    100
+   ],
+   [
+    "delete",
+    109,
+    110,
+    100,
+    100
+   ],
+   [
+    "equal",
+    110,
+    111,
+    100,
+    101
+   ],
+   [
+    "delete",
+    111,
+    113,
+    101,
+    101
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

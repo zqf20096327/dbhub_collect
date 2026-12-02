@@ -3887,5 +3887,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "332d95004d8c": {
+  "identity": {
+   "one_liner": "开源能源交易与风险管理系统，覆盖电力、天然气、LNG与原油的前台到后台流程",
+   "review": "LeanETRM 是一个开源 ETRM（能源交易与风险管理）系统，面向电力、天然气、原油、LNG 和 NGL 的多币种商品交易，覆盖交易捕获、实物运营、估值与风险、结算及库存成本等环节，供交易、调度、风险、结算与会计团队使用。系统运行于未修改的 PostgreSQL 数据库，保留精确数量与现金运算的历史记录；NGL 运营、组合保证金等方法仍在规划中。",
+   "highlights": [
+    "支持期货、上市期权、金融掉期、因子掉期及 PPA 的交易捕获，且修正不覆盖历史记录",
+    "提供实物天然气交割、日期指定、结算、失衡现金出清与运输容量/路径管理能力",
+    "在标准未修改的 PostgreSQL 上运行，所有金融产品必须派生自 Instrument 合约"
+   ],
+   "use_cases": [
+    "电力、天然气、LNG 等商品交易的捕获、修正与结算管理",
+    "天然气实物交割调度、输送 nominations 与失衡对账",
+    "基于合成数据的本地预览与 PPA 定价/结算演练"
+   ]
+  },
+  "sha": "332d95004d8c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c84bb6f3d7f6": {
+  "identity": {
+   "one_liner": "基于 LadybugDB 的 Rust 智能体长期记忆库，GLiNER2.5 经 ONNX 抽取实体构建知识图谱",
+   "review": "ladybug-memory-rs 是 ladybug-memory 的 Rust 移植，在 LadybugDB 实体图上实现五步记忆流水线：抽取、比对、合并、判定（去重/冲突/隔离/新增）、写入，仅存蒸馏事实并保留 message_refs 溯源。由 gliner-onnx、lb-memory、lbm 三个 crate 组成，提供 JSON I/O 的 CLI 与 pi 插件，推理仅依赖 ONNX Runtime，无需 Python 或 torch。",
+   "highlights": [
+    "GLiNER2.5 实体抽取以 ONNX Runtime 运行，首跑自动下载模型（约780MB）与 ORT 动态库，支持环境变量覆盖与 HF_HUB_OFFLINE 离线模式",
+    "记忆作用域支持 project/session/global；提供 remember/search/forget 等子命令及 ohi.dev 本体导入、auto-onto 概念层与 HNSW 向量索引",
+    "--via-sqlite 路径将每条 remember 先写入 SQLite intake 日志，经 staging 后同步复制到原生图存储"
+   ],
+   "use_cases": [
+    "为使用 pi 扩展的智能体会话提供跨项目长期记忆存储与检索",
+    "需要在无 Python/torch 环境下以纯 ONNX 方式运行知识图谱抽取的部署",
+    "导入 OWL/LinkML 本体并生成可审计的查询模板用于概念接地"
+   ]
+  },
+  "sha": "c84bb6f3d7f6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

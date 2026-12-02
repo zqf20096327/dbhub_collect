@@ -3723,5 +3723,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e689e3f404d6": {
+  "identity": {
+   "one_liner": "面向自主 Agent 的身份基础设施，基于 OAuth 2.1 与 RFC 8693 实现代理授权链",
+   "review": "ZeroID 是一个用 Go 编写的自主智能体身份管理系统（AAIMS），为 Agent、MCP 服务器等服务签发可加密验证的短期凭证并支持实时级联吊销。它面向需要审计\"哪个 Agent、代表谁、以何权限\"的安全与合规团队，核心机制包括 WIMSE/SPIFFE 身份 URI、委托时 scope 自动衰减、on-behalf-of act 链记录，以及 OAuth 2.1/CIBA/DPoP 等多种授权流程。它不替代人类 IAM 或通用 NHI 平台，而是构建于这些原语之上。",
+   "highlights": [
+    "支持 OAuth 2.1 多种授权流程：client_credentials、jwt_bearer（RFC 7523）、token_exchange（RFC 8693）、CIBA、authorization_code + PKCE、DPoP（RFC 9449）发送方约束令牌",
+    "每个 Agent 获得全局唯一的 WIMSE/SPIFFE 身份 URI，令牌携带完整 on-behalf-of 委托链，委托时 scope 逐级衰减并强制委托深度上限",
+    "支持 RFC 7591 动态客户端注册、CIMD 零预注册接入、RFC 9396 富授权请求，以及基于 CAE/SSF 信号的实时级联吊销"
+   ],
+   "use_cases": [
+    "多 Agent 编排场景中为子 Agent 建立可审计的授权委托链，区分执行者与授权者",
+    "需要人类事后/带外审批的 Agent 操作（CIBA），如金融工具调用等细粒度授权（RAR）",
+    "Agent 与 MCP 服务器的注册、生命周期管理与信任分级治理"
+   ]
+  },
+  "sha": "e689e3f404d6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d624917ad45": {
+  "identity": {
+   "one_liner": "本地优先的桌面算法刷题追踪器，自带 JSONL 题库与 SQLite 存储",
+   "review": "LeetCode Tracker 是一个基于 Tauri 打包的本地优先桌面应用，用于记录和规划算法题练习。用户导入自有 JSONL 题库，按周策略生成每日练习计划，内置计时器、Markdown 笔记与进度统计。数据存于本机 SQLite；可选接入 Gemini、OpenAI 或 DeepSeek 作辅助。安装包现提供 Windows 11 x64 和 Apple Silicon macOS 14+ 两个平台。",
+   "highlights": [
+    "以用户提供的 JSONL 文件作为题库来源，不内置题目数据集或爬虫",
+    "支持周策略计划、间隔复习设置、365 天活动热图与 Topic Insights 统计",
+    "提供 Markdown 笔记、Snapshot Bundle v5 迁移包，以及可选的多 provider AI 对话（含数据读取与写入确认机制）"
+   ],
+   "use_cases": [
+    "需要在本机离线记录算法练习过程与复习节奏的个人学习者",
+    "已有可用的 JSONL 题目元数据、希望自定义每日题量与难度配比的用户",
+    "在 Windows 与 macOS 之间迁移刷题记录与笔记的多设备用户"
+   ]
+  },
+  "sha": "2d624917ad45",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

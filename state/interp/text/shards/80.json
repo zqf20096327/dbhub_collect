@@ -3687,5 +3687,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bc4dd8854bae": {
+  "identity": {
+   "one_liner": "开源 Gmail 桌面客户端，多账户统一收件箱，键盘优先操作",
+   "review": "Mailboat 是面向 macOS 和 Windows 的 Gmail 桌面客户端，用 Tauri、Rust 和 React 构建，GPL-3.0 协议开源。它直接调用 Gmail API 并在本地保留加密缓存，SQLite 配 FTS5 实现跨账户全文搜索；Rust 负责同步、存储、登录与搜索，React 界面只做渲染。用户需自建 Google 凭据并自行完成一次配置；项目处于早期开发阶段，尚无第三方安全审计，Windows 需从 Mac 构建。",
+   "highlights": [
+    "多账户统一收件箱，线程不跨账户合并，本地缓存支持全文搜索，并合并 Gmail 自身的搜索语法",
+    "兼容 Gmail 键盘快捷键并提供 ⌘K 命令面板；邮件在 Rust 侧清洗后在沙箱视图显示，去除追踪像素",
+    "通过 MCP 允许 Claude 等应用读取邮件和保存草稿（默认关闭，不可发送）；凭据存于系统密钥链，缓存加密"
+   ],
+   "use_cases": [
+    "在 macOS 或 Windows 上用单一收件箱管理多个 Gmail 账户",
+    "偏好键盘操作、需要本地快速搜索的 Gmail 重度用户",
+    "想让本地 AI 应用（如 Claude）只读访问邮件和草稿的场景"
+   ]
+  },
+  "sha": "bc4dd8854bae",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfce6585d588": {
+  "identity": {
+   "one_liner": "基于 Telethon 的 Telegram 聊天与论坛导出工具，写入 SQLite 并按话题分文件夹。",
+   "review": "tg-chat-dump 是一个 Python CLI 工具，用于将整个 Telegram 聊天或论坛导出到 SQLite 数据库，并按论坛话题生成文件夹。它使用 Telethon 库和 Telegram 的 takeout 导出模式，支持多账号并行工作，README 称速率可达每分钟 10 万条以上。可按日期、作者、消息类型或话题过滤，中断后可从 SQLite 断点续传，并能识别后续的编辑与删除消息。适合需要本地备份或二次处理聊天记录的 Telegram 用户。安装方式为 pipx/uv/pip，首次运行需在 my.telegram.org 申请 api_id 与 api_hash。导出包含他人消息，README 提醒遵守 Telegram API 条款及本地数据保护法律。",
+   "highlights": [
+    "调用 Telegram 的 takeout 导出模式，支持多账号并行 worker，README 称速率超过每分钟 100,000 条消息",
+    "进度存于 SQLite，中断后续跑只拉取新消息，并记录编辑与删除（删除消息保留并标记）",
+    "输出多种格式：离线 HTML 阅读器、messages.txt、messages.jsonl、CSV、SQLite 数据库，以及可读取回的 Telegram Desktop 导出 JSON"
+   ],
+   "use_cases": [
+    "一次性备份整个聊天或论坛（按话题分目录），或通过 --update-all 增量更新之前导出过的聊天",
+    "用 cron/脚本以命令行参数无人值守运行导出任务",
+    "以 jsonl/CSV/SQLite 格式输出，供脚本处理或电子表格分析"
+   ]
+  },
+  "sha": "bfce6585d588",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

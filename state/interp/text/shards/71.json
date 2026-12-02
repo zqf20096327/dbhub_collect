@@ -3397,5 +3397,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9f3e4ce0f193": {
+  "identity": {
+   "one_liner": "本地媒体整理工具，用感知哈希去重、EXIF 按日期归档和端侧 AI 分类。",
+   "review": "Clean-Backup 是一个以 Docker 打包的本地媒体整理工具：基于 Rust 实现的 DCT 感知哈希检测调整尺寸或转码后的重复图片，按 EXIF 日期归档，并通过 ONNX Runtime 在本机运行场景识别与人脸分组。面向拥有大量照片/视频库的个人用户。Web UI 默认仅监听 127.0.0.1 且无登录鉴权，需配合备份使用。",
+   "highlights": [
+    "Rust（phash_rs）通过 Rayon 并行计算感知哈希，Hamming 距离阈值可在 0 到 10+ 之间调节；无内置扩展时自动回退到纯 Python 实现",
+    "提供 SHA-256 回执的树形备份与校验命令（backup-tree / verify-backup），支持中断续传与逐文件读回验证",
+    "内置 MobileNetV2 场景分类（15 类）、YuNet 人脸检测与 ArcFace 人脸分组，低置信度结果进入人工审核队列；云端同步目前实现 Google Drive（OAuth2），S3 为占位未实现"
+   ],
+   "use_cases": [
+    "整理跨设备积累、含大量重复照片和视频的个人媒体库，按年/月目录归档",
+    "需要可校验回执的本地树形备份，并验证备份完整性",
+    "在本机离线运行场景分类和人脸分组，配合 Web 面板人工审核后再移动文件"
+   ]
+  },
+  "sha": "9f3e4ce0f193",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "78d9ce731908": {
+  "identity": {
+   "one_liner": "基于 Clean Architecture 的 ASP.NET 11.0 Web API 项目模板，含 gRPC、SignalR 与 JWT 认证",
+   "review": "这是一个用于快速创建新项目的 ASP.NET 11.0 模板，同时提供 REST API、gRPC 服务和 SignalR。架构遵循 Clean Architecture 与领域驱动设计，使用 MediatR 做进程内消息传递，数据层使用 PostgreSQL，通过 dotnet-ef 迁移建库。内置 ASP.NET Identity 用户管理、带轮换刷新令牌的 JWT 认证、滑动窗口限流及约 350 个测试用例。需自行配置 TLS 证书与 JWT 签名密钥；Swagger 在 PATH_BASE 非根路径时不可用。",
+   "highlights": [
+    "同时提供 REST API、gRPC 服务（含本地开发模式下的服务反射）与 SignalR 三种接口",
+    "JWT 签名密钥不落库：开发环境自动生成密钥存储于用户目录，其他环境须通过环境变量提供 64 字节以上密钥，缺失则启动失败",
+    "刷新令牌以 SHA-512 哈希存储、单次使用轮换，REST 与 gRPC 端点按客户端 IP 或登录用户做滑动窗口限流"
+   ],
+   "use_cases": [
+    "作为采用 Clean Architecture 和 DDD 分层的新 ASP.NET 项目起点",
+    "需要同时暴露 REST、gRPC 接口并集成 ASP.NET Identity 用户体系的后端服务",
+    "部署于 Kubernetes（通过 PATH_BASE 环境变量支持 ingress 前缀路径）并使用 CircleCI 持续集成的场景"
+   ]
+  },
+  "sha": "78d9ce731908",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

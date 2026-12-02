@@ -3645,5 +3645,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1a1c3176d670": {
+  "identity": {
+   "one_liner": "跨平台 Electron 桌面客户端，统一接入 Meshtastic、MeshCore、MeshCom 与 Reticulum 四种 RF mesh 协议。",
+   "review": "Mesh-Client 是一款基于 Electron 的桌面应用，运行于 macOS、Linux 和 Windows，用于连接四种 RF mesh 协议栈，通过协议切换器在多个会话间切换。连接方式包括 BLE、USB 串口、Wi-Fi/TCP 和 MQTT；消息与节点历史存于本地 SQLite 数据库，保留期限可配置；另含路由诊断、实时包捕获、16 种语言界面，以及 MECP/TAK 应急通信支持。项目由志愿者维护，MeshCom 需在设置中手动启用。",
+   "highlights": [
+    "支持 Meshtastic、MeshCore、MeshCom、Reticulum 四种协议，通过侧边栏协议切换器切换，其余会话保持后台连接",
+    "本地 SQLite 存储消息与节点历史，保留期限可配置；诊断日志另存于轮转的本地文件",
+    "支持 BLE、USB 串口、Wi-Fi/TCP、MQTT 传输；MQTT 支持 AES-128/256-CTR 解密、TLS 与命名配置文件"
+   ],
+   "use_cases": [
+    "需要通过 BLE、串口或 MQTT 在桌面端管理 LoRa mesh 电台的用户",
+    "需要本地保存消息历史并查看路由诊断、信号与数据包统计的 mesh 网络用户",
+    "参与应急通信（EMCOMM）并使用 MECP/TAK 格式的场景"
+   ]
+  },
+  "sha": "1a1c3176d670",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a081502afca4": {
+  "identity": {
+   "one_liner": "在单节点 TiDB v8.1.0 上复现 HTAP 存储优化论文 Jasper 的可复现性包",
+   "review": "该仓库是对 PVLDB 2026 论文 Jasper（HTAP 存储布局优化）主要结论的复现包，面向需要验证论文结果的研究者。它运行未修改的作者上游代码，配套自研的日期修复、布局应用、工作负载驱动与指标绘图脚本，在 TiUP playground 单节点 TiDB 上以 CH-benCHmark 分别按 4 与 50 仓库规模执行。复现者报告论文四个声明中方向不完全一致，CHANGES.md 记录 63 处偏差。",
+   "highlights": [
+    "运行未修改的 Jasper 上游 artifact（commit b173951），复现自身代码集中在 jasper_repro/ 目录，不修改上游文件",
+    "提供三个入口脚本 setup.sh / run_step2.sh / run_step3.sh，覆盖环境安装、4 仓库与 50 仓库两条流水线，结果以 CSV/JSON 与图表存于 results/",
+    "以 CH-benCHmark 在 4 和 50 仓库规模测量，结果表逐项对照论文 C1-C4 声明，CHANGES.md 记录全部 63 处偏差及原因"
+   ],
+   "use_cases": [
+    "验证或扩展 HTAP 存储布局优化（垂直切分、水平分区、TiFlash 副本）论文结果的复现研究",
+    "在 TiDB v8.1.0 单节点环境用 go-tpc 生成 CH-benCHmark 负载并测量 TP/AP 混合性能",
+    "需要一个含 50 仓库规模、附带原始指标与绘图的 HTAP 基准实验框架"
+   ]
+  },
+  "sha": "a081502afca4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

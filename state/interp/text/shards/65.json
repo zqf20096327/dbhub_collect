@@ -3403,5 +3403,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cdc7a3d2768f": {
+  "identity": {
+   "one_liner": "基于 SQLite 的文档数据库与事件存储，Marten 同源 API，随进程内单文件运行",
+   "review": "Fisher 是 Critter Stack 中面向 SQLite 的事件存储与文档数据库，提供与 Marten/Polecat 相同的 API，数据库为进程内文件，无需安装服务器。支持 LINQ（含连接、分组、分页）、五种投影、异步投影守护进程、多租户及 ASP.NET Core/EF Core 伴生包。限制包括每库文件单写入者、无消息总线、部分 Marten 功能缺失（如编译查询），且不承诺与其他两库行为等价。",
+   "highlights": [
+    "通过 AddFisher 进行 DI 注册，连接仅指向 SQLite 文件，提供文档存储与事件溯源两类能力",
+    "通过 JasperFx.Events.ComplianceTests 的 79 个套件、1063 项测试，并附 4300 余项自有测试",
+    "提供 Fisher.AspNetCore、Fisher.EntityFrameworkCore、Fisher.Aspire.Hosting 伴生包，支持十租户两种风格与异步投影守护进程"
+   ],
+   "use_cases": [
+    "希望以进程内单文件承载事件溯源与文档存储、无需部署数据库服务器的 .NET 应用",
+    "按租户一文件实现数据库级隔离的多租户场景",
+    "在 Critter Stack 生态内编写可跨 Marten/Polecat/Fisher 编译移植的代码"
+   ]
+  },
+  "sha": "cdc7a3d2768f",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e901e0be232": {
+  "identity": {
+   "one_liner": "本地运行的 Hey.com 邮箱 MCP 服务器，通过 37 个工具读写检索邮件",
+   "review": "mcp-hey 是一个本地 MCP 服务器，让 Claude 等 MCP 客户端读取、发送、搜索和整理 Hey.com 邮箱。由 Bun/TypeScript 实现 MCP 协议，Python 助手在首次调用时经系统 webview 捕获会话 cookie（存为 600 权限文件），本地 SQLite 缓存消息并支持全文搜索。由于 Hey 无公开 API，使用仿浏览器请求访问 web 端点，可能因网页变更失效；仅支持英文界面、单账户，且存在邮件提示注入风险。",
+   "highlights": [
+    "提供 37 个工具，覆盖读取、标签/集合、发送/草稿、分拣、Bubble up、Screener、搜索等分类",
+    "本地存储仅会话 cookie（权限 600），无遥测、无网络监听，无云中继",
+    "本地 SQLite 缓存消息、线程与全文搜索，写操作先获取 CSRF token 并按 x-ratelimit 退避"
+   ],
+   "use_cases": [
+    "通过 Claude Code、Claude Desktop、Cursor 等 MCP 客户端管理 Hey.com 收件箱",
+    "按发件人分组（imbox/feed/paper_trail/screened_out）筛选搜索结果",
+    "需要本地运行、不外发凭据的邮件自动化场景"
+   ]
+  },
+  "sha": "0e901e0be232",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f43285a99c26": {
+  "identity": {
+   "one_liner": "面向 Web 开发者的开源学习社区平台，基于 Next.js + TiDB 构建",
+   "review": "LynxDev 是一个开源开发者学习社区平台，提供课程、路线图、面试题库、DSA 题目、系统设计模块和工程博客，面向初中级 Web 开发者、训练营毕业生和自学者。技术栈为 Next.js 16、React 19、TypeScript、Drizzle ORM 与 TiDB Cloud，认证用 Clerk，AI 功能接入 Mistral AI。所有外部服务依赖各自免费额度，需配置 Clerk、TiDB、Mistral 的环境变量后方可本地运行。",
+   "highlights": [
+    "包含课程学习（含 Monaco 沙箱代码编辑器）、5 条路线图共 96 个主题、1000+ 面试题、220+ DSA 题目和 15 个系统设计模块（含流量模拟器）",
+    "采用 Server Components 默认架构，代理层 proxy.ts 作为统一认证边界，CI 流水线包含审计与 schema 漂移检查门禁",
+    "数据库使用 TiDB Cloud (MySQL) + Drizzle ORM，支持通过 drizzle-kit 生成和应用迁移"
+   ],
+   "use_cases": [
+    "初中级 Web 开发者按路线图学习前端/后端/全栈/系统设计并跟踪进度",
+    "准备技术面试时按标签练习题目或使用 AI 生成定制化面试题",
+    "开发者将代码部署到 Vercel 免费额度上运行社区学习站点或参考其架构实践"
+   ]
+  },
+  "sha": "f43285a99c26",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

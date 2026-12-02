@@ -3540,5 +3540,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2ec47727c19a": {
+  "identity": {
+   "one_liner": "自托管协作平台，提供文档、数据库、白板与日志，单容器运行",
+   "review": "Flowplan 是一个以 AGPL-3.0 许可发布的自托管协作平台，整合文档编辑、数据库视图、白板、每日日志、项目工单与工作流，面向团队使用。默认单容器搭配 SQLite 运行，较大团队可切换 PostgreSQL、Redis 与多实例集群，支持 OIDC/LDAP 单点登录、S3 备份及从 Notion、Obsidian 等导入数据。",
+   "highlights": [
+    "包含块编辑器、11 种视图的数据库、白板、每日日志、项目工单、表单、工作流与记忆卡片模块",
+    "支持单容器 SQLite 部署，也可配置 PostgreSQL（含 pgvector）、Redis 与多实例集群模式",
+    "提供 Markdown/CSV/ZIP 导出、S3 与 Git 定时备份，以及从 Notion、Confluence、Obsidian 等导入"
+   ],
+   "use_cases": [
+    "团队自托管的知识库与文档协作",
+    "使用数据库视图与工单管理项目和冲刺",
+    "通过画布节点编排自动化工作流与表单收集"
+   ]
+  },
+  "sha": "2ec47727c19a",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe5dd5d40bab": {
+  "identity": {
+   "one_liner": "位于编码代理与 Git 之间的零 token Go 执行层，通过 AST 门禁拦截提交",
+   "review": "Nomos 是一个约 20MB 的静态 Go 二进制，介于编码代理（Claude Code、Cursor、Gemini CLI 等）与 Git 之间，不消耗 LLM token。它提供 nomos xray 只读扫描、nomos init 初始化基线棘轮与分支保护，在 feat/* 分支提交时运行 42 项多语言 AST 门禁，拦截跳过测试、空实现、删除 WORKAROUND 标记等行为，并向代理返回修复提示。安装通过 curl 脚本，可选启用 CI 变异证明与隔离 git worktree。",
+   "highlights": [
+    "在 feat/* 分支对 Go、TypeScript、Python、Rust、Ruby、C/C++、Java、Kotlin、C# 运行 42 项 polyglot AST 门禁，单文件约 24ms，不消耗 LLM token",
+    "提供 nomos xray 只读扫描（11 种语言的 AI Hangover Score 0-100、CLAUDE.md/SKILL.md 路径漂移、HACK/WORKAROUND 标记、秘密泄漏等），零仓库写入",
+    "通过 pre-tool 钩子阻止代理读取 ~/.ssh、~/.aws 等敏感路径，阻断云元数据 SSRF，并在验证通过后将 trap→fix 经验写入本地 SQLite mneme.db"
+   ],
+   "use_cases": [
+    "在 feat/* 分支上让编码代理提交前被确定性 AST 门禁拦截并自动修复跳过测试、空实现等捷径行为",
+    "Day-0 接手遗留代码库时用 nomos init 锁定既有债务基线，保证零既有文件失败",
+    "多个代理并行工作时通过 nomos init --worktrees 启用隔离 git worktree 沙箱与符号冲突雷达"
+   ]
+  },
+  "sha": "fe5dd5d40bab",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

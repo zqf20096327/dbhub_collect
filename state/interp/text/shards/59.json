@@ -2839,5 +2839,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fd10f2f89dba": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源自改进上下文框架，基于查询意图审计记录",
+   "review": "Skardi 是一个开源的 AI Agent 上下文框架，用 Rust 编写。Agent 通过统一的 SQL 接口联邦查询多种数据源，并在每次查询时以 ai_context 声明意图；这些意图被写入 SQLite/Postgres 审计账本，反复出现的查询可被提升为命名 pipeline（YAML），并以 shell、REST、MCP 等多种绑定暴露。适合需要跨 Postgres、对象存储、SaaS API 等数据源构建 Agent 工具链的团队。项目处于 Beta 阶段，API 可能变动。",
+   "highlights": [
+    "通过 ctx.yaml 注册多数据源，支持单条 SQL 联邦查询，查询时以 ai_context 记录 purpose、session_id、task 等意图字段",
+    "审计账本存储于 SQLite（可切换为 Postgres，按 session_id 与 created_at 索引），重复出现的查询可被提升为 pipeline，并支持 shell、REST 及本地 stdio/远程 HTTP 两种 MCP 绑定",
+    "提供 auto-context（混合检索：向量+FTS+RRF）、retrieval、graph-source、graph-rag 四个技能，支持 Claude Code、Codex、Cursor 等多个 Agent Skills 宿主"
+   ],
+   "use_cases": [
+    "Agent 反复执行相似查询的场景，可从审计账本识别重复意图并将其固化为可复用的命名 pipeline",
+    "需要跨 Postgres、Parquet/S3、MongoDB、Redis 等多数据源统一查询的 RAG 与数据分析 Agent",
+    "基于图关系的问答场景，通过 graph-source 与 graph-rag 技能查询属性图"
+   ]
+  },
+  "sha": "fd10f2f89dba",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

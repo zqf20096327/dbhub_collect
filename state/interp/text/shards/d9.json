@@ -3922,5 +3922,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3e813e23f62e": {
+  "identity": {
+   "one_liner": "基于内嵌 DuckDB 的桌面表格数据查看与透视分析应用",
+   "review": "Tad 是一款 Electron 桌面应用，用于查看和分析 CSV、TSV、Parquet 文件及 SQLite、DuckDB 数据库表。UI 核心是层级透视表 React 组件，所有分析操作由应用生成 SQL 交给内嵌 DuckDB 执行，自绘网格仅请求可视区域数据。支持命令行启动、多列筛选聚合排序及导出，MIT 协议。",
+   "highlights": [
+    "支持 CSV、TSV、Parquet 文件、SQLite/DuckDB 数据库表、数据集文件夹及管道输入等多种数据源",
+    "内嵌 DuckDB 内存实例执行分析查询，自绘网格按需加载可视行，可浏览数百万行数据",
+    "reltab 层支持多数据库后端驱动，核心透视表组件为独立可嵌入的 React 模块"
+   ],
+   "use_cases": [
+    "快速浏览和探索本地大型 CSV 或 Parquet 数据文件",
+    "通过透视、筛选、聚合对表格数据做交互式分析",
+    "将透视表组件嵌入其他前端应用中复用"
+   ]
+  },
+  "sha": "3e813e23f62e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84a158ba87b9": {
+  "identity": {
+   "one_liner": "自托管电子书库服务器，经 KOReader 插件记录阅读会话并提供统计",
+   "review": "Tome 是一个以单 Docker 镜像分发的自托管电子书库服务器，基于 FastAPI、React 与 SQLite 构建，支持 EPUB、CBZ/CBR、PDF 的浏览器阅读。其核心机制是自定义 KOReader 插件 TomeSync，按页粒度记录阅读会话并在设备与网页间双向同步进度。适用于在电子阅读器上使用 KOReader 的用户；不支持有声书、Kobo 同步及 Calibre 数据库。",
+   "highlights": [
+    "内置阅读器支持 EPUB、漫画（CBZ/CBR）与 PDF，提供双页、RTL、webtoon 滚动等模式",
+    "TomeSync 插件记录阅读会话、双向同步阅读位置并可离线工作（KOReader v2024.07+）",
+    "从 Hardcover、Google Books、OpenLibrary 三个来源获取并比对元数据，提供 OPDS 订阅源与 OIDC 单点登录"
+   ],
+   "use_cases": [
+    "在 KOReader 电子阅读器上阅读并希望同步进度、高亮与阅读统计的个人用户",
+    "通过 OPDS 客户端（KOReader、Panels、Chunky 等）浏览和下载书库",
+    "在 NAS 上以单容器方式托管电子书与漫画库，配合 Bindery 收件箱自动导入新文件"
+   ]
+  },
+  "sha": "84a158ba87b9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a575af68302d": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理语义记忆服务，通过 MCP 提供跨会话持久记忆",
+   "review": "OmniMem 是一个自托管的 AI 代理记忆服务，以单个 Rust 二进制与 SQLite 文件运行，通过 MCP 协议向 Claude Code、Cursor 等 MCP 客户端提供 49 个工具。它存储情景、项目上下文、RSS 知识、偏好与技能五类记忆，检索时按相似度、生命周期、经验权重和信任度组合排序。嵌入模型 all-MiniLM-L6-v2 本地运行，可选接入 Anthropic API 用于事实提取与矛盾检查。",
+   "highlights": [
+    "以 MCP over HTTP 提供服务，支持 claude.ai、Claude Code、Cursor、GitHub Copilot、OpenAI Codex CLI 等客户端接入",
+    "提供五种记忆类型（情景、项目上下文、RSS 知识、偏好、技能）、死亡尝试记录（graveyard）、经验评分与矛盾检测",
+    "单二进制架构，嵌入模型本地运行，数据存于单个 SQLite 文件，支持 JSON 导出备份"
+   ],
+   "use_cases": [
+    "希望编码代理在多个会话间保留项目决策、修复记录与已验证的失败尝试记录",
+    "团队或个人在多台设备上通过反向代理共享同一份代理记忆库",
+    "需要本地运行、数据不出机器的自托管记忆存储，桌面托盘应用或服务器部署均可"
+   ]
+  },
+  "sha": "a575af68302d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70f0497d4add": {
+  "identity": {
+   "one_liner": "法语漫画元数据标注与库管理工具，基于本地专辑列表匹配生成 ComicInfo.xml",
+   "review": "BDneX 是面向法语漫画（BD）的标注和库管理工具，供管理 .cbz/.cbr/.pdf 收藏的用户使用。它离线匹配 Bédéthèque 专辑列表，将元数据存入可搜索的 SQLite 库，写入 ComicInfo.xml，并按模板重命名文件。项目处于 1.0 前阶段，升级可能出现破坏性变更，需备份数据库；获取专辑页面需 FlareSolverr 或手动保存页面。提供 CLI、TUI 和 web 三种界面，采用 uv 脚本或 Docker 安装，AGPL-3.0 许可。",
+   "highlights": [
+    "离线匹配漫画文件与 Bédéthèque 专辑列表，元数据保存在可搜索的 SQLite 库中",
+    "写入标准 ComicInfo.xml 标签，无损转换 CBR/PDF 为 CBZ，并按自定义模板重命名文件",
+    "提供 CLI、TUI 审阅界面（bdnex）和 Web 界面（bdnex serve），支持过滤、批量编辑和向 Komga 推送元数据"
+   ],
+   "use_cases": [
+    "为法语漫画收藏批量补全 ComicInfo.xml 元数据并按模板整理目录结构",
+    "在 TUI 或 Web 界面中逐个人工核对文件与专辑的匹配结果",
+    "用查询语句（如 series、author、year 范围）检索本地漫画库并找出缺失卷"
+   ]
+  },
+  "sha": "70f0497d4add",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4970f4bb294d": {
+  "identity": {
+   "one_liner": "Auditstream 数据库审计引擎的 TypeScript SDK，通过 AsyncLocalStorage 将操作者附加到 SQL 语句",
+   "review": "auditstream-js 是开源数据库审计引擎 Auditstream 的 TypeScript SDK，包含 @auditstream/node、@auditstream/prisma、@auditstream/drizzle 三个包。应用代码不直接写审计行，SDK 用 AsyncLocalStorage 传播当前操作者并附加到出站 SQL，由数据库捕获触发器记录行为者，支持 onBehalfOf 委托 AI 代理。数据库迁移与捕获触发器由 Rust 引擎仓库的 CLI 负责。当前为 v0.7.0 预发布版，仅支持 PostgreSQL。",
+   "highlights": [
+    "提供 audit.as() 作用域与驱动包装器（/pg、/postgres-js、/neon-http），自动将操作者以 SQL 注释形式附加到语句",
+    "包含 Prisma 7 SQL comments 插件与事务内 set_config 回退、Drizzle auditComment() 辅助函数，以及 Express、Hono、Next.js 集成",
+    "提供 audit.log() 应用事件、audit.history() 记录查询、audit.query() 键集分页查询与导出记录解析器"
+   ],
+   "use_cases": [
+    "需要由 PostgreSQL 捕获触发器记录谁执行了写入的 Node.js 应用（pg、postgres.js、Neon、Kysely、TypeORM、Knex 等）",
+    "在 Prisma 7 或 Drizzle 0.45/1.x 项目中为 SQL 语句附加操作者标识，包括池化连接场景",
+    "在 Express、Hono 或 Next.js 应用中将请求上下文中的用户、服务或 AI 代理（onBehalfOf）与数据库审计记录关联"
+   ]
+  },
+  "sha": "4970f4bb294d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

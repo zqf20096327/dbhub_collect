@@ -3625,5 +3625,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "73ddf279ce4d": {
+  "identity": {
+   "one_liner": "面向 JS/TS、ASAR、WASM、SQLite、GGUF 等产物的抗 AI 逆向 MCP 服务与 CLI",
+   "review": "BLA 是一个开源 CLI 与 MCP 服务器，用于对构建产物（.asar、.wasm、.sqlite、.safetensors、GGUF、原生二进制、Android DEX 等）做防护处理，机制包括植入格式合法的诱饵数据、触发分析器默认资源上限、以及绑定制品间的 SHA-256 校验。面向保护自有软件的作者与安全团队。README 同时注明：多数分析器预算可被调用方调高，实测仅覆盖其所运行的环境。",
+   "highlights": [
+    "提供 CLI（npx bla-agents harden）自动发现构建产物并执行 audit → protect → verify 流程，支持 --apply / --restore",
+    "可作为 MCP 服务器注册到编码代理（Claude Code、Cursor、Codex 等），提供 bla_weave_plan、bla_harden、bla_verify 等工具",
+    "提供 Vite / Rollup / Webpack / esbuild 打包插件，可在构建时处理 JS chunk、替换 SourceMaps 与 .wasm 资产"
+   ],
+   "use_cases": [
+    "软件作者在发布前对构建产物执行防护处理",
+    "安全团队将防护流程集成进 CI 或打包器构建链路",
+    "已使用编码代理的团队通过 MCP 在代理内闭环执行防护与校验"
+   ]
+  },
+  "sha": "73ddf279ce4d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc2002ab5c7d": {
+  "identity": {
+   "one_liner": "面向 LLM 的长期记忆后端，AI 自写记忆，网关在回复前注入相关线索。",
+   "review": "Stiller Brain 是一个 Python/SQLite 实现的 LLM 长期记忆后端，包含自我定义、情感、学习、工具、规划、幻觉黑匣子等模块。AI 通过 MCP 工具写入、查询与修改记忆，ST 网关（OpenAI 兼容 Chat Completions 接口）在新消息到达后、回复生成前按关键词、场景、情绪等线索注入相关记忆；也支持仅接 MCP 的主动查询模式。接入要求客户端具备 MCP 连接与工具续轮能力。安装向导支持 Windows/Linux 及 Android Termux 实验部署，许可为非商业源码预览。",
+   "highlights": [
+    "提供 ST 网关与 MCP 工具两种接入方式，可连接同一份 SQLite 记忆数据",
+    "记忆按模块分类存储，保留原文、版本历史与自写提醒，支持自主整理与改写",
+    "网关支持短期换窗交接、图片原图存取、情绪词表与按模块的记忆注入开关"
+   ],
+   "use_cases": [
+    "为具备 MCP 工具调用能力的模型与客户端搭建长期记忆库",
+    "需要对话中按话题自动带入既往经历、方法与计划的场景",
+    "宿主开发者适配 OpenAI 兼容网关或等价注入能力的接入开发"
+   ]
+  },
+  "sha": "fc2002ab5c7d",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7cbd96e8d94": {
+  "identity": {
+   "one_liner": "基于 Rust 的跨平台 SQL/NoSQL 数据库桌面客户端",
+   "review": "DataBug 是用 Rust 编写的桌面数据库客户端，支持 macOS、Windows 与 Linux，采用 Apache-2.0 许可。它连接关系型、文档、键值、宽列、时序和分析型数据库，提供基于 schema 的 SQL 补全、ER 图、查询计划、表编辑和 CSV 导入。支持只读与生产连接确认，从源码构建需 Rust 1.89+ 和 C 编译器。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、MongoDB、Redis、Cassandra、DuckDB 等多类数据库引擎",
+    "提供表、列、join 补全、跳转定义、重命名重构等基于 schema 的编辑功能",
+    "包含查询计划、schema 比较、ER 图、表编辑、CSV 导入与文档视图工具"
+   ],
+   "use_cases": [
+    "在同一客户端中管理 SQL 与 NoSQL 数据库的日常查询",
+    "面向生产库执行带只读模式与确认机制的连接操作",
+    "导入 CSV 数据并查看文档类数据库中的附件与文档"
+   ]
+  },
+  "sha": "a7cbd96e8d94",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

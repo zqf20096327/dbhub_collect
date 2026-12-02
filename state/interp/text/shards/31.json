@@ -3341,5 +3341,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f2e49eb2be82": {
+  "identity": {
+   "one_liner": "将 Lindera 形态素分析器作为 SQLite FTS5 自定义分词器的 C ABI 扩展库",
+   "review": "lindera-sqlite 是一个 C ABI 共享库，向 SQLite 注册 FTS5 分词器函数，用于在全文检索中处理中文、日文和韩文文本。它按平台和词典发布预构建包，也可用 cargo 按特性嵌入 IPADIC、UniDic、ko-dic、CC-CEDICT、Jieba 等词典。要求 SQLite 3.20.0 及以上并启用 FTS5，通过 .load 加载后即可在 CREATE VIRTUAL TABLE 中指定该分词器。",
+   "highlights": [
+    "提供 FTS5 自定义分词器，支持中文、日文、韩文全文检索",
+    "支持嵌入多套词典：IPADIC、IPADIC NEologd、UniDic、JUMAN、ko-dic、CC-CEDICT、Jieba 及 CJK 组合",
+    "tokenize 参数支持 config 指定表级配置文件与 query any 查询模式，另含 japanese_dependency 依存关系过滤器"
+   ],
+   "use_cases": [
+    "在 SQLite 中对中日韩文本建立 FTS5 全文索引与检索",
+    "需要按词典选择分词方案（如日语 UniDic、中文 Jieba）的应用",
+    "基于 bunsetsu 依存对进行日文查询排序的实验或搜索场景"
+   ]
+  },
+  "sha": "f2e49eb2be82",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa3454895184": {
+  "identity": {
+   "one_liner": "单二进制 Go 自托管包仓库，统一管理 11 种格式并由 PostgreSQL 支持",
+   "review": "Hangar 是一个用 Go 编写的自托管包仓库，以单个二进制文件运行，元数据存于 PostgreSQL，制品可存文件系统或 S3。它支持 Docker/OCI、npm、Maven、PyPI、NuGet、Go、Helm、Cargo、APT、RPM 及原始文件共 11 种格式，提供 hosted/proxy/group 三类仓库、访问令牌、清理策略、OSV/Trivy 漏洞扫描与 OIDC/LDAP 登录，供需要自建制品库的团队和 CI 使用。README 注明项目未达 1.0。",
+   "highlights": [
+    "支持 11 种包格式，每类均以真实客户端做过测试；提供 hosted、proxy、group 三种仓库类型",
+    "包含用户/角色/作用域访问令牌、审计日志、清理策略（删除前可预览）及 OSV 与 Trivy 漏洞扫描",
+    "提供 Prometheus 指标、JSON 日志、OpenTelemetry 追踪及 Grafana 面板；自 v0.2.0 起发布件带签名、SBOM 与构建来源"
+   ],
+   "use_cases": [
+    "为团队集中托管 Docker 镜像、npm、PyPI、Maven 等多种制品",
+    "作为公共仓库的代理缓存，供 CI 就近拉取依赖",
+    "在 Kubernetes 上通过 Helm chart 或 Compose 部署私有包仓库"
+   ]
+  },
+  "sha": "fa3454895184",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3219,5 +3219,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6b8bb2ccc6e0": {
+  "identity": {
+   "one_liner": "Linux 协作式有栈 fiber 调度器库，含 NUMA 感知 work-stealing 与 io_uring 集成",
+   "review": "Silk 是一个面向 Linux 的 C++ 协作式 fiber 调度器：fiber 为有栈协程，挂起时不阻塞宿主 OS 线程；调度采用每 CPU 调度线程与拓扑感知 work-stealing，并集成 io_uring 异步 IO。项目提供同步原语、TLS 安全规则、GDB 扩展与基准工具，构建依赖 Clang 21 与 CMake >= 3.28，适合需要在用户态实现高并发的 C++ 开发者。",
+   "highlights": [
+    "提供有栈 fiber 协程与 NUMA/拓扑感知的 work-stealing 调度器，集成 io_uring 异步文件与网络 IO",
+    "包含 FiberFuture/FiberMutex 等同步原语、无锁数据结构、GDB 调试扩展及 file-perf/net-perf/simulator 等基准与负载模拟工具",
+    "通过 ./bb 脚本统一 configure/build/test/bench 流程，支持 sanitizer、覆盖率与火焰图生成"
+   ],
+   "use_cases": [
+    "在 Linux 上以低开销运行大量并发任务（网络服务、异步文件 IO）",
+    "评估与对比 fiber 调度器性能（io_uring 文件/TCP 基准、与 fio 及 Asio 对比、合成负载模拟）",
+    "学习或调试 fiber 调度机制（文档、GDB fiber 扩展、work-stealing 模拟配置）"
+   ]
+  },
+  "sha": "6b8bb2ccc6e0",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37311ee747df": {
+  "identity": {
+   "one_liner": "Neo4j 图数据库的 PHP 客户端与驱动，通过 Bolt 协议执行 Cypher 查询与事务。",
+   "review": "该项目是 Neo4j 数据库的 PHP 客户端与驱动，包名为 laudis/neo4j-php-client，通过 Composer 安装。客户端管理多个驱动，驱动维护连接池并创建会话，会话通过书签串联事务。支持自动提交查询、事务函数和手动事务三种方式；3.3.0 起移除了 HTTP/HTTPS 驱动，仅支持 Bolt（bolt://）与 Neo4j（neo4j://）URI。要求 PHP ≥7.4、Neo4j ≥3.5 及 bcmath、json、sockets 扩展。",
+   "highlights": [
+    "提供 Bolt 与 Neo4j（自动路由）两种驱动，支持集群与 Aura，事务函数在瞬时错误时自动重试，并在 neo4j 协议下路由到 follower 或 leader 服务器",
+    "支持 Bolt 协议 4.4 至 6.1 版本，以及 Jolt 协议和 Bookmarks；驱动 2.x 兼容 PHP 7.4 与 Neo4j 3.5/4.0，3.x 兼容 PHP 8.0 与 Neo4j 4.0/5.0",
+    "将 Cypher 类型映射为对应 PHP 类（如 CypherMap、CypherList、Date、Duration、Node、Path、Vector、UUID），并提供 ParameterHelper 区分空的列表与映射参数"
+   ],
+   "use_cases": [
+    "在 PHP 项目（含 Laravel、Slim 等框架）中连接 Neo4j 数据库执行 Cypher 查询",
+    "在集群或 Aura 高可用环境中运行事务，需要自动重试与读写路由的场景",
+    "需要手动控制事务提交与回滚（beginTransaction/commit/rollback）的底层操作场景"
+   ]
+  },
+  "sha": "37311ee747df",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

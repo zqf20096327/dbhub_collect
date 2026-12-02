@@ -3788,5 +3788,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ea4b7943daae": {
+  "identity": {
+   "one_liner": "计算机使用代理资源的溯源目录，含论文、模型、数据集与基准",
+   "review": "该项目是一份计算机使用代理（CUA）领域的资源目录，收录经审校的论文、GUI 模型、数据集、基准、框架与工具，并链接到一手来源。目录以 JSONL、SQLite 和 Hugging Face 数据集形式提供，附带 SHA-256 清单与 Atom 订阅源，每日三次定时扫描更新。收录条目按审校状态分级（curated/reviewed/awaiting review/discovered），可按平台和主题筛选，也可用仓库自带 Python 脚本（Python 3.11+，无依赖）本地检索。",
+   "highlights": [
+    "收录 5,347 条经审校资源、1,718 篇论文与综述，覆盖 Web、桌面、Android、iOS 等平台",
+    "提供 Catalog JSONL、Hugging Face 只读镜像、llms.txt 导航文件及带校验和的下载清单",
+    "条目按 curated、awaiting review、discovered 三级审校状态标注，并附各资源的许可证信息"
+   ],
+   "use_cases": [
+    "按基准指南（平台、任务、评估器、版本）为 GUI 代理选择评估环境",
+    "按监督方式、数据划分与许可证查找训练数据",
+    "克隆仓库后用 catalog.py 脚本离线检索和复用目录数据"
+   ]
+  },
+  "sha": "ea4b7943daae",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b0cac092a6c": {
+  "identity": {
+   "one_liner": "自托管的 AI 角色陪伴应用，以长期记忆提取与注入为核心机制",
+   "review": "LumiMuse 是一个基于 Next.js 16 与 SQLite 的自托管 AI 角色陪伴应用，面向想与角色长期对话的用户。用户配置角色卡后接入任意兼容 OpenAI Chat Completions 格式的模型即可聊天；聊天中后台自动提取长期记忆并按相关性注入上下文，内置 Agent 以待批准提案的方式协助整理记忆和角色卡，所有改动需人工批准且可撤销。全部数据存于本机一个 SQLite 文件及三个媒体目录，可通过 Docker 部署。",
+   "highlights": [
+    "记忆系统支持自动提取、合并、取代，提供 full/local/vector/hybrid 四种注入模式，可选向量检索与重排",
+    "内置 Agent 可读取角色、对话、记忆与运行日志，所有修改以逐条可批准的提案形式呈现并记入修订历史",
+    "支持导入 SillyTavern 角色卡 JSON 与提示词预设，对接 SD WebUI、NovelAI、ComfyUI 等五种生图后端"
+   ],
+   "use_cases": [
+    "想在本地或私有服务器上自托管 AI 角色聊天，且数据不出本机的用户",
+    "需要角色跨会话记住约定、偏好与经历事件的长期陪伴对话",
+    "需要接入本机模型或生图服务（需设置 ALLOW_LOCAL_NETWORK=1）进行文生图的场景"
+   ]
+  },
+  "sha": "8b0cac092a6c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5712d59e1536": {
+  "identity": {
+   "one_liner": "把仓库/文档/音视频变成带掌握度追踪的解锁式课程的本地桌面学习应用",
+   "review": "LookatStudy 是一款 Electron 桌面应用，支持把 GitHub 仓库、网页、音频、视频、EPUB 等多种来源导入并生成解锁式课程，内置基于 BKT 的知识点掌握模型与 SM-2 复习调度，AI 导师负责讲解，章节考试负责测评。数据存于本地 SQLite 文件，大模型 key 由用户自备。适合想按课程方式自学既有材料的开发者，无 key 时部分智能导入退回纯规则模式。",
+   "highlights": [
+    "支持 GitHub 链接、本地文件夹、网页/视频链接、粘贴文本、EPUB 五种导入入口，可解析 12 种文档格式与 30 多种代码文件，音频经本机 Whisper 转写成课",
+    "每道题的作答更新对应知识点的 BKT 掌握模型，课程掌握度取各知识点的最低值，章节考试不回写掌握度数据",
+    "数据存储为本地 SQLite 文件，无账号与云同步，LLM key 仅存于主进程，支持预置 19 家服务商及任意 OpenAI 兼容端点"
+   ],
+   "use_cases": [
+    "把克隆后难以坚持读完的教程仓库转换成逐课解锁的学习内容",
+    "将讲座录音、B 站多分 P 课程或 YouTube 视频转写成多集课程并安排复习",
+    "在无网络或不愿数据上云的环境下，用自带 key 的本地模型进行自学"
+   ]
+  },
+  "sha": "5712d59e1536",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "497f7ba79dce": {
+  "identity": {
+   "one_liner": "面向 GaussDB/openGauss 内核的多智能体修后 bug 举一反三排查 skill",
+   "review": "这是一个面向 GaussDB 与 openGauss C++ 内核的 AI Agent Skill，用于在修复一个 bug 后进行同类缺陷排查（举一反三/变体分析）。它以种子 commit 与根因分析为输入，通过五阶段多智能体流水线（含确定性的 Python Stage 0 和 Hunter/Skeptic 角色智能体）检索语义变体。安装方式为将目录复制到 Antigravity、Claude Code 或项目本地的 skills 目录；Stage 0 仅依赖 Python 3 标准库。可选启用 clangd-mcp 导航与 SQL 沙箱复现验证。README 中记录了在 5 个 openGauss 真实修复 commit 上的测试结果。",
+   "highlights": [
+    "提供 5 阶段多智能体排查流水线，输入种子 commit/diff 与根因分析，输出变体发现结果",
+    "Stage 0 为确定性 Python 脚本，仅依赖标准库，负责 diff 解析、git 共同变更、调用者共现与对称映射",
+    "可选支持 clangd-mcp 编译级导航，以及通过 SQL 沙箱实例将 SQL 可触发发现升级为已验证结论"
+   ],
+   "use_cases": [
+    "数据库内核团队在修复 bug 后排查同一根因的未修复同类缺陷",
+    "针对宏密集的 C++ 内核代码进行语义级变体检索",
+    "需要在分布式/单机、行执行/向量化等平行引擎间做对称性缺陷排查"
+   ]
+  },
+  "sha": "497f7ba79dce",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

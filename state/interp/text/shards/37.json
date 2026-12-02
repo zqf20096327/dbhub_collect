@@ -3473,5 +3473,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "114f742bbc62": {
+  "identity": {
+   "one_liner": "杀戮尖塔 2 的本机桥接 Mod，经 MCP/HTTP 将游戏状态与动作暴露给 AI 助手",
+   "review": "PwA 由两部分组成：Harmony Mod（PwABridge）读取《杀戮尖塔 2》窗口状态并以 MCP/HTTP 暴露 34+ 原子动作；cortico-world-pwa World 将其翻译为助手工具（sts2_view/act/plan 等）。面向 Coopanion 用户，适配游戏 v0.111.0（Windows/Steam），支持单人或本机双窗口联机，端口按角色分配 8090/8091/8092。Mod 只提供动作不做决策。",
+   "highlights": [
+    "Mod 把楼层、手牌、意图、牌堆、商店等游戏状态暴露为本机 MCP/HTTP 接口，提供 34+ 原子动作，不做决策",
+    "World 侧暴露 sts2_view/sts2_act/sts2_plan 等工具，支持自动收金币、开箱、无牌可出时自动结束回合（可关）",
+    "支持单人及本机双窗口联机，host 窗口运行 broker 中继，共享状态同步"
+   ],
+   "use_cases": [
+    "让 Coopanion 助手（汐）读取局面并代打出牌、推进地图、事件、商店等流程",
+    "本机双窗口联机：玩家操作 host 窗口，助手操作 client 窗口共同游戏",
+    "需要查看或诊断助手与游戏连接状态时，用 sts2_diag / health 端点排查"
+   ]
+  },
+  "sha": "114f742bbc62",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6917798a7c17": {
+  "identity": {
+   "one_liner": "面向 Plex/Jellyfin 的自托管媒体遥测与播放统计引擎，Kotlin/Ktor 实现",
+   "review": "Miru 是一个自托管的媒体服务器遥测工具，用于收集 Plex 和 Jellyfin 的直播会话、播放历史和媒体库统计。后端采用 Kotlin/Ktor 与 Arrow-kt，支持 SQLite 和 PostgreSQL 存储，并捆绑 SvelteKit PWA 前端。它通过 WebSocket 订阅媒体服务器事件并经 SSE 推送到浏览器，凭证以 AES-256-GCM 加密存储。部署提供 Docker Compose 与 Helm Chart 两种方式，还实现了 Tautulli 兼容 API 供 Kometa、Seerr 等工具读取。",
+   "highlights": [
+    "支持 Plex 和 Jellyfin 的 WebSocket 实时事件订阅，通过 SSE 向浏览器推送直播会话更新，并提供播放历史追踪与媒体库统计",
+    "支持 SQLite 与 PostgreSQL 双数据库持久化，媒体服务器凭证以 AES-256-GCM 加密存储，支持 OIDC 登录与按用户/媒体库分区的 RBAC",
+    "提供 OpenAPI 3.1 接口契约、Prometheus 指标端点、带 HMAC-SHA256 签名的出站 webhook，以及兼容 Tautulli 的只读 API 和 SQLite 导入"
+   ],
+   "use_cases": [
+    "自托管 Plex/Jellyfin 的用户需要实时监控直播会话、内外网带宽与播放历史",
+    "需要将播放统计数据接入 Kometa、Seerr 等依赖 Tautulli API 的工具链",
+    "在 Kubernetes 环境中通过 Helm 部署并接入 Prometheus/Grafana 监控体系"
+   ]
+  },
+  "sha": "6917798a7c17",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcddd9e2734b": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 与 Excel 的电商收入、Pareto 集中度与退货流失分析项目",
+   "review": "该项目对 100 万条亚马逊印度电商交易数据（2024-03-31 至 2026-03-31）进行审计、建模与可视化。数据经 PostgreSQL 完成类型化加载与探索性审计，使用 CTE 与窗口函数构建分析层，并通过视图预聚合压缩至 32,412 行供 Excel 消费；Excel 侧以 Power Query 清洗，用数据透视表、切片器、条件格式热力图搭建交互式仪表板，面向商业、财务与物流决策者。README 还记录了 INR 货币推断依据与 raw/clean/Excel 三层数据对账结果。",
+   "highlights": [
+    "PostgreSQL 分析层使用 CTE 与窗口函数（LAG、RANK、SUM() OVER），并通过视图预聚合将 100 万行压缩为 32,412 行供 Excel 使用",
+    "Excel 仪表板基于 Power Query 转换，采用共享缓存的数据透视表、加权计算字段、切片器与条件格式热力图",
+    "README 包含数据质量审计（空值、重复、退货一致性校验）、INR 货币推断与 raw/clean/Excel 三层指标对账表"
+   ],
+   "use_cases": [
+    "以单表交易型数据为源、需要 SQL 建模加 Excel 仪表板交付的经营分析流程参考",
+    "需要处理不完整月份、避免 MoM/YoY 日历失真的时间序列对比分析",
+    "需验证货币单位、数据完整性与跨层指标一致性的数据审计场景"
+   ]
+  },
+  "sha": "bcddd9e2734b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

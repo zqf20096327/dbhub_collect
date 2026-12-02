@@ -3608,5 +3608,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "23c2eb6f41d1": {
+  "identity": {
+   "one_liner": "基于 .NET 的分布式 SQL 数据库，采用 Raft 复制的事务性键值存储层。",
+   "review": "CamusDB 是用 C#/.NET 编写的分布式 SQL 数据库，提供 SQL 接口与 Raft 复制的事务性键值存储层，底层使用 RocksDB 持久化，以单个 .NET 进程运行。面向需要 SQL 与事务的场景，默认串行化隔离与强一致性。README 提示其部分功能较新，API 与存储格式可能随版本变化。",
+   "highlights": [
+    "事务默认串行化隔离，采用悲观两阶段锁、wait-die 死锁避免与快照读；跨分区写入基于 Raft 上的两阶段提交，也支持按事务或进程级配置 read-committed",
+    "支持写时复制数据库分支、已删除对象在保留期内恢复（RELINK）以及 AS OF SYSTEM TIME 历史快照读取",
+    "可通过 JSON/HTTP 或 gRPC API 访问，支持 C# 编写的函数、触发器与存储过程扩展，引擎可编译为 WebAssembly 在浏览器中运行"
+   ],
+   "use_cases": [
+    "需要 SQL 接口与串行化事务的场景",
+    "需要为数据库创建分支副本（如从 prod 派生 staging）或读取历史时间点数据的场景",
+    "以 C#/.NET 为技术栈、希望用 NuGet 库在数据库层内编写扩展的开发团队"
+   ]
+  },
+  "sha": "23c2eb6f41d1",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcf112ad3814": {
+  "identity": {
+   "one_liner": "原生 Rust 桌面数据库客户端，含 CLI 与默认只读的 MCP 服务器。",
+   "review": "Dbento 是一个用 Rust 编写、基于 GPUI 通过 GPU 渲染的开源数据库客户端，提供桌面应用、CLI 和 MCP 服务器三种形态。它通过各引擎自身语言连接 Postgres、SQLite、libSQL、MySQL、SQL Server、DuckDB 及 MongoDB、SurrealDB、Redis、DynamoDB，并只读浏览 S3；连接可走 SSH 隧道。工作区为文件夹（dbento.toml 加纯文本保存查询），便于纳入 git；写操作默认需在桌面应用中人工审批。",
+   "highlights": [
+    "支持多引擎：SQL 类（Postgres/SQLite/libSQL/MySQL/SQL Server/DuckDB）与 NoSQL（MongoDB/SurrealDB/Redis/DynamoDB），并只读浏览 S3 及兼容对象存储",
+    "只读由数据库强制：Postgres 在 BEGIN READ ONLY 中执行、SQLite/DuckDB 只读打开，MCP 服务器 query 默认只读，execute 写入需桌面应用人工审批",
+    "结果流式进入虚拟化网格，支持按行数上限截断、复制为 TSV/CSV/JSON/Markdown/INSERT 及导出 CSV/TSV/JSON"
+   ],
+   "use_cases": [
+    "需要统一桌面工具浏览多类 SQL 与 NoSQL 数据库、含索引/触发器等定义查看的团队",
+    "让 AI 客户端通过 MCP 只读查询数据库，写操作由人工逐条审批的场景",
+    "以文件（dbento.toml 与纯文本查询）管理工作区并纳入 git 审查的协作流程"
+   ]
+  },
+  "sha": "dcf112ad3814",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

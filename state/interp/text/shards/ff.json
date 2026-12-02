@@ -3807,5 +3807,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9c4130616f74": {
+  "identity": {
+   "one_liner": "DefraDB 的 Rust 实现：基于内容寻址 CRDT 的 P2P 文档数据库",
+   "review": "该项目用 Rust 实现 DefraDB，提供 GraphQL 查询、P2P 复制、访问控制和全文检索，存储层采用纯 Rust 的 LSM-tree 引擎 Regolith。目标部署环境包括嵌入式设备、浏览器（WASM）和服务器，并通过 FFI 提供 C 兼容静态库。README 注明当前与 Go 版 DefraDB v1.0.0-rc1 兼容，且 P2P 使用 Go 节点不支持的 pinc 协议；Postgres 兼容为实验性功能。",
+   "highlights": [
+    "提供 GraphQL 查询引擎，支持查询、变更、订阅、聚合与 explain，覆盖 defradb 测试套件",
+    "存储引擎为纯 Rust 的 ACID LSM-tree（Regolith），读取与扫描以流方式处理，内存占用与数据规模无关",
+    "支持 WASM 客户端、C 兼容 FFI 静态库、BM25 全文检索、WASM Lens 模式迁移与可搜索加密索引"
+   ],
+   "use_cases": [
+    "需要嵌入到 Go 或其他语言应用中的文档数据库场景（通过 FFI 静态库）",
+    "运行在浏览器（WASM）或边缘设备上的本地数据存储与查询",
+    "需要与 Go 版 DefraDB v1.0.0-rc1 网络互通的部署环境"
+   ]
+  },
+  "sha": "9c4130616f74",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d712d1873ad": {
+  "identity": {
+   "one_liner": "将 TypeScript、Go 和 PostgreSQL 查询翻译为 Lean 4 定义的工具。",
+   "review": "Tolean 读取 TypeScript 纯函数、Go 代码（含接口调用映射为状态 monad）以及面向 sqlc 的 PostgreSQL 查询，生成可读的 Lean 4 定义，用于对源代码本身撰写证明。它只接受各语言的一个子集，其余输入会被拒绝并报告文件、行号和原因。通过 npm 安装，配置 tolean.json 后运行 tolean translate；CI 中可用 --check 生成结果是否过期，再由 lake build 检查证明。",
+   "highlights": [
+    "支持 TypeScript 纯函数、Go（含状态 monad 形式的副作用函数）与 sqlc 风格 PostgreSQL 查询三类输入，拒绝子集之外的代码并报告位置与原因",
+    "提供 tolean translate --check 用于 CI 中验证生成代码与提交副本一致，证明由 lake build 检查",
+    "提供 tolean chain trust 命令列出每条命题所依赖的信任链环节，另含浏览器端 playground 与带全文检索的文档站点"
+   ],
+   "use_cases": [
+    "对排序、权限校验等纯函数逻辑编写 Lean 前置/后置条件或不变式证明",
+    "对依赖数据库接口的 Go 代码证明其性质，并与翻译后的 SQL 查询模型联立验证",
+    "在 CI 中以 --check 保持生成 Lean 代码与源码同步，防止漂移"
+   ]
+  },
+  "sha": "7d712d1873ad",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "284e959356ab": {
+  "identity": {
+   "one_liner": "自托管的多库 SQLite 服务器，带分支、HTTP API、CLI 与面板",
+   "review": "Lumbung 用 Go 编写（纯 Go SQLite 实现，无 cgo），在单台服务器上承载多个 SQLite 数据库，每个库支持分支操作（变更、diff、重置、晋升），通过 HTTP API、libSQL 协议、TypeScript SDK、CLI、MCP 端点和 Web 面板访问，并提供 S3 兼容的文件 API。面向自托管用户，通过 Docker Compose 部署，端口默认仅绑定本机，需反向代理对外暴露。项目处于实验早期阶段。",
+   "highlights": [
+    "每个 SQLite 数据库支持分支的修改、diff、重置与晋升，并按分支提供快照与恢复，含已删数据库的回收站与整实例的 backup/restore 命令",
+    "通过一个 HTTP API 统一暴露 TypeScript SDK、libSQL 协议、CLI、MCP 端点（供 AI agent）和 Web 面板",
+    "SQL 沙箱限制 attach、路径写入 vacuum、扩展加载等语句，CI 每次运行模糊测试；作用域令牌分实例/工作区/数据库/桶四级，权限分读/写/管理员"
+   ],
+   "use_cases": [
+    "在同一台自托管服务器上集中管理多个应用的 SQLite 数据库与文件桶",
+    "需要数据库分支与快照流程（如开发/预览数据副本）的场景",
+    "让 AI agent 通过 MCP 端点以作用域令牌访问数据库与文件"
+   ]
+  },
+  "sha": "284e959356ab",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ae2f688e3fd": {
+  "identity": {
+   "one_liner": "Go 编写的 SSH/Telnet/HTTP 蜜罐，带假 bash、MITRE 技术标注与实时仪表盘",
+   "review": "honeynet 是一个伪装成防护薄弱 Ubuntu 服务器的蜜罐，在同一 Go 进程内提供 SSH、Telnet、HTTP 三个传感器。攻击者在内存文件系统上运行的模拟 bash 中执行命令，所有事件被记录并标注技术类型，经 WebSocket 展示在带会话回放的仪表盘。适用于蓝队情报收集，支持 Docker 部署，无任何真实命令执行。",
+   "highlights": [
+    "提供 SSH、Telnet、HTTP 三个传感器，模拟 bash 支持 100+ 命令、管道与重定向，全部在内存文件系统上运行，无真实执行",
+    "按命令序列指纹聚类会话形成 campaign，事件标注 SQLi、Log4Shell、持久化等技术，松散对应 MITRE ATT&CK",
+    "导出 STIX 2.1、CSV 与纯文本黑名单，支持 Telegram/Discord/webhook 告警及 Prometheus /metrics 端点"
+   ],
+   "use_cases": [
+    "在 VPS 上部署以记录互联网扫描与 SSH 暴力破解活动",
+    "为 MISP/OpenCTI 等 THREAT 情报平台导出 IOC 指标",
+    "通过会话回放与攻击者画像分析 botnet 攻击脚本的执行流程"
+   ]
+  },
+  "sha": "7ae2f688e3fd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

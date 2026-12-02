@@ -39802,5 +39802,2093 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "21480ec73e20+2": {
+  "fn": "IkhyeonJo/Maroik",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "|Role|Email|Password|Seeded by|"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    8,
+    6,
+    8,
+    [
+     "|Admin|`admin@maroik.com`|`demoO12!!`|`Debugging/Init.sql`|",
+     "|User (public demo)|`demo@maroik.com`|`demoO12!!`|`Debugging/Init.sql`, then `SeedDemo.sql`|"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    19,
+    8,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "1"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    22,
+    20,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    23,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    26,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    31,
+    29,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    34,
+    32,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    35,
+    37
+   ],
+   [
+    "replace",
+    37,
+    39,
+    37,
+    39,
+    [
+     "image",
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    41,
+    39,
+    41
+   ],
+   [
+    "replace",
+    41,
+    42,
+    41,
+    42,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    42,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     "image"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    54,
+    45,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "|Choice|What it deploys|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    55,
+    56
+   ],
+   [
+    "replace",
+    56,
+    59,
+    56,
+    59,
+    [
+     "|`1` / `local` — build here|The source in the clone as it is (a clone on any branch, or source copied by hand). Builds the three app images on the server (release build, as CI does), asks how the site is reached (below) and starts the stack for it. No GitHub, no ghcr.io, no CI check; does not install `AutoDeploy.sh` (and removes it from the cron jobs).|",
+     "|`2` / `github` — GitHub|The newest `main` whose CI `publish` job succeeded: checks it out, pulls its three images from ghcr.io, starts the stack and installs `AutoDeploy.sh`, so merged changes reach production by themselves.|",
+     "|`3` — quit|Nothing.|"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    63,
+    59,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "|Answer|What runs|Arguments|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    64,
+    65
+   ],
+   [
+    "replace",
+    65,
+    68,
+    65,
+    68,
+    [
+     "|No domain|The website on a port of this server (default 80) over plain HTTP — for a home network: passwords and sessions travel unencrypted. Also asks the address the mails link to (default `http://<LAN IP>[:port]/`).|`local nodomain [port] [address]`|",
+     "|Domain, Cloudflare Tunnel|cloudflared, no port opened (as choice 2). Needs `TUNNEL_TOKEN`.|`local tunnel <domain>`|",
+     "|Domain, port forwarding|Caddy on 80 / 443 with a Let's Encrypt certificate for `<domain>` and `www.<domain>` (asks the e-mail Let's Encrypt writes to). The router forwards 80 / 443 here and the domain's DNS points at the public IP.|`local portforward <domain> <e-mail>`|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    75,
+    68,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "|Item|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    76,
+    77
+   ],
+   [
+    "replace",
+    77,
+    80,
+    77,
+    80,
+    [
+     "|`.env.prod`|Passwords and settings: copy `.env.prod.example` and fill in the database, RabbitMQ and SMTP credentials, `TUNNEL_TOKEN` (Cloudflare Zero Trust > Networks > Tunnels > connector token; the tunnel only), `EXTERNAL_DRIVE_UUID` (`sudo blkid`), `EXTERNAL_DRIVE_MOUNT` (the folder the drive is mounted on) and `BACKUP_BASE_DIR`.|",
+     "|`Maroik.DB/PostgreSQL/SQL_Init_Script/Production/Init.sql`|The database the stack starts from: a backup's `pg_dump`, or `Debugging/Init.sql` (same schema, demo data) on a new server. `SQL_Init_Script/SeedDemo.sql` (tracked, shared by both compose files) runs right after it and puts the demo account back to its sample data; other accounts are not touched.|",
+     "|`Maroik.FileStorage/upload/`|Uploaded attachments. Empty is allowed only on a new server: `Deploy.sh` asks first (`ALLOW_EMPTY_UPLOAD=1` skips the question).|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    96,
+    80,
+    96
+   ],
+   [
+    "replace",
+    96,
+    104,
+    96,
+    97,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    114,
+    97,
+    107
+   ],
+   [
+    "replace",
+    114,
+    118,
+    107,
+    108,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    131,
+    108,
+    121
+   ],
+   [
+    "replace",
+    131,
+    144,
+    121,
+    122,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    160,
+    122,
+    138
+   ],
+   [
+    "replace",
+    160,
+    161,
+    138,
+    139,
+    [
+     " administrator sets (0 GB by default)"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    173,
+    139,
+    151
+   ],
+   [
+    "replace",
+    173,
+    174,
+    151,
+    152,
+    [
+     " worker through the mail queue"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    194,
+    152,
+    172
+   ],
+   [
+    "replace",
+    194,
+    195,
+    172,
+    173,
+    [
+     " totals, 30 free rows, columns A..Z (B..M months, N the year total, O..Z free)"
+    ]
+   ],
+   [
+    "equal",
+    195,
+    196,
+    173,
+    174
+   ],
+   [
+    "replace",
+    196,
+    197,
+    174,
+    175,
+    [
+     " formula bar that colors references, matches parentheses and suggests functions"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    200,
+    175,
+    178
+   ],
+   [
+    "replace",
+    200,
+    201,
+    178,
+    179,
+    [
+     " `#REF!`, a circular reference `#CYCLE!`"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    179,
+    180
+   ],
+   [
+    "replace",
+    202,
+    203,
+    180,
+    181,
+    [
+     " cannot be stale); the Excel download writes the calculated values"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    224,
+    181,
+    202
+   ],
+   [
+    "replace",
+    224,
+    230,
+    202,
+    208,
+    [
+     " suggested class under the field; it is applied only when the user clicks it. A per-account text model — character",
+     " n-grams weighted by TF-IDF and a logistic regression over all classes (ML.NET) — learns from the user's own records (no data",
+     " leaves the server). The worker trains it when the records change (asked through RabbitMQ) and stores it in the file storage;",
+     " the web server only reads it, keeping a bounded number of models in memory. Measured with monthly retraining on the",
+     " newest records it was right 98.5 % (expenditures) and 98.4 % (incomes) of the time; naive Bayes reached 91 %, and a",
+     " \"same content as before\" rule in front of the model added nothing, so it was dropped."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    231,
+    208,
+    209
+   ],
+   [
+    "replace",
+    231,
+    232,
+    209,
+    210,
+    [
+     " currency (the box-plot rule on log amounts, groups of at least 8): 1.9 % of the records, against 4.8 % on raw amounts."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    233,
+    210,
+    211
+   ],
+   [
+    "replace",
+    233,
+    234,
+    211,
+    212,
+    [
+     " is not a known code keeps every stored decimal."
+    ]
+   ],
+   [
+    "equal",
+    234,
+    246,
+    212,
+    224
+   ],
+   [
+    "replace",
+    246,
+    248,
+    224,
+    226,
+    [
+     " a binder, a tree-walking evaluator and a dependency graph (Tarjan / Kahn) in the Domain project. User text is never",
+     " compiled to code: it can only build a closed set of nodes and call the `FormulaFunctions` catalog."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    226,
+    227
+   ],
+   [
+    "replace",
+    249,
+    252,
+    227,
+    230,
+    [
+     " templates) are checked over every source with the Roslyn parser; memory-safety, security, culture and banned-API",
+     " (direct clock reads, sync-over-async) analyzers are build errors; one .NET SDK is pinned for `global.json`, every",
+     " Dockerfile and CI."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    253,
+    230,
+    231
+   ],
+   [
+    "replace",
+    253,
+    256,
+    231,
+    234,
+    [
+     " time-ordered train / test splits and monthly retraining for the classifier, an exact significance test between close",
+     " candidates — and only what won was built. The measurements, the alternatives not taken and the known",
+     " limits are written down next to the code (`.claude/rules/finance.md`)."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    263,
+    234,
+    241
+   ],
+   [
+    "replace",
+    263,
+    264,
+    241,
+    242,
+    [
+     "|When|Milestone|"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    242,
+    243
+   ],
+   [
+    "replace",
+    265,
+    297,
+    243,
+    275,
+    [
+     "|2021-05|Project starts as *MyLaboratory*: ASP.NET Core (2.1 → .NET 5) with MariaDB, run under docker-compose from the first week|",
+     "|2021-06|AdminLTE 3 layout, NonFactors MVC grid|",
+     "|2021-07|Excel export, registration with e-mail confirmation, password reset, separate admin / user dashboards, English / Korean localization (resx)|",
+     "|2021-08|Account book: assets, income, expenditure, fixed income / expenditure with deposit-day notices|",
+     "|2021-12|MariaDB 10.6|",
+     "|2022-07|User dashboard backend and charts for income and expenditure|",
+     "|2022-08|Public anonymous dashboard and landing pages; role-based navigation menu (Admin / User / Anonymous) stored in the database|",
+     "|2022-09|.NET 6|",
+     "|2022-10|Renamed to **Maroik**; Free Forum with Summernote editor and HTML sanitizing|",
+     "|2022-11|Forum comments, locked and notice posts; security headers|",
+     "|2023-03|.NET 7|",
+     "|2023-04|Income and expenditure statistics|",
+     "|2023-08|Global AJAX error handling; debugging docker-compose in VS Code|",
+     "|2024-02|.NET 8; dashboard breakdowns of each income / expenditure class|",
+     "|2024-04 – 09|Calendar (FullCalendar): calendars, events, reminders, sharing, browsing others' calendars|",
+     "|2024-05|Private notes, per-account time zones, default monetary unit, dashboard year / month selection|",
+     "|2024-09|Maroik.FileStorage service|",
+     "|2025-01|Attachments and inline images for forum posts, calendar events and private notes; server resource monitoring on the admin dashboard; Let's Encrypt certificates renewed automatically with Certbot|",
+     "|2025-03|.NET 9|",
+     "|2025-04|MariaDB → PostgreSQL|",
+     "|2025-05|DNS moved from AWS Route 53 to Cloudflare; ClamAV virus scanning of uploads; public demo account|",
+     "|2025-07|Database transactions for account-book writes|",
+     "|2025-08|BCrypt password hashing|",
+     "|2025-11|.NET 10; data access split into repositories and clients|",
+     "|2025-12|Project split into Core layers (Repository, Service, Client, PostgreSQL)|",
+     "|2026-04|Maroik.Core.Contract; first unit tests|",
+     "|2026-05 – 08|DDD + Clean Architecture refactor, ending with the Maroik.Core.Domain project; CI/CD with a coverage gate; Serilog|",
+     "|2026-07|Valkey (replacing Redis), RabbitMQ and the Maroik.Worker mail service|",
+     "|2026-09|Client scripts migrated to TypeScript; repository and E2E tests on real PostgreSQL (Testcontainers); a series of whole-solution reviews fixing race conditions and security gaps; strict TDD and logging rules; mutation testing (Domain 78 % → 92 %)|",
+     "|2026-09-28|Moved from the private repository to this public repository, where all development continues; the private repository's cleaned history was merged here in 2026-11 and the private repository deleted|",
+     "|2026-10|Service mutation score 70 % → 96 %; TLS ended at Cloudflare through a Cloudflare Tunnel; RSA replaced with ASP.NET Core Data Protection; memory-safety, logging-template, security and banned-API analyzers as build errors; admin and menu safeguards against locking administrators out; GitHub Actions CI (coverage gate, isolated E2E run), release-only minified client scripts, semver from Conventional Commits, images published to GHCR and pulled by the server; calendar reminders delivered by e-mail (scheduled by the domain, sent once a minute by the worker through the mail queue); one pinned .NET SDK with a weekly bump pull request; personal Kanban board; personal File Manager (chunked uploads, quotas, background virus scan, download progress); Income and Expenditure Budget sheets with an Excel-compatible formula engine; `Deploy.sh` hosting modes (Cloudflare Tunnel, port forwarding behind Caddy, no domain)|",
+     "|2026-11|Income and expenditure class suggestion with ML.NET (logistic regression on character n-grams, chosen over naive Bayes on the author's own records; trained by the worker, stored in the file storage); unusual-amount marks in the expenditure list; amounts shown in each currency's own decimals; a CSS fix reported upstream to NonFactors Mvc.Grid ships in 8.1.0 (see Open Source Contributions)|"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    300,
+    275,
+    278
+   ],
+   [
+    "replace",
+    300,
+    301,
+    278,
+    279,
+    [
+     "|Project|Contribution|Released in|"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    302,
+    279,
+    280
+   ],
+   [
+    "replace",
+    302,
+    303,
+    280,
+    281,
+    [
+     "|NonFactors Mvc.Grid|Reported a bug, with its fix, in `mvc-grid.css`: the filter popup's inputs set a white background but no text color, so on a dark page theme (AdminLTE dark mode) they inherited a light color and showed white text on white. The suggested fix — set the text color next to the background — is the one-line change Maroik had run since 2021. The maintainer took it in and extended it into dark-mode colors for the whole grid (`light-dark()`). Reported by e-mail (the repository takes no issues or merge requests), 2026-11-19.|8.1.0 (2026-11)|"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    323,
+    281,
+    301
+   ],
+   [
+    "replace",
+    323,
+    344,
+    301,
+    302,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    344,
+    347,
+    302,
+    305
+   ],
+   [
+    "replace",
+    347,
+    351,
+    305,
+    309,
+    [
+     " (finance class taxonomies, amounts and history, asset usage, reminder limits and schedules, calendar access, fixed",
+     " schedules, passwords, nicknames, sessions, admin and menu safeguards, uploads, File Manager quotas and names, Kanban",
+     " lanes) and the budget formula engine. It calls no other project, logs nothing, never reads the clock (the current time is passed in) and reports every error through",
+     " `DomainError`, so the outer layers can translate it."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    352,
+    309,
+    310
+   ],
+   [
+    "replace",
+    352,
+    354,
+    310,
+    312,
+    [
+     " the transaction (each write that runs in one spells out `BeginAsync` / `CommitAsync` / `RollbackAsync`), maps to DTOs and logs. It",
+     " calls Repository and Client only through their Contract interfaces."
+    ]
+   ],
+   [
+    "equal",
+    354,
+    355,
+    312,
+    313
+   ],
+   [
+    "replace",
+    355,
+    357,
+    313,
+    315,
+    [
+     " Contract interfaces. Website controllers and views never call them; the Worker calls the SMTP client itself and",
+     " FileStorage calls the ClamAV client itself."
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    315,
+    316
+   ],
+   [
+    "replace",
+    358,
+    359,
+    316,
+    317,
+    [
+     " JSON reply; views only render. The navigation menu doubles as the access-control list (`AuthorizationFilter`)."
+    ]
+   ],
+   [
+    "equal",
+    359,
+    360,
+    317,
+    318
+   ],
+   [
+    "replace",
+    360,
+    361,
+    318,
+    319,
+    [
+     " from a domain policy serialized into the page, and the server re-validates every write."
+    ]
+   ],
+   [
+    "equal",
+    361,
+    376,
+    319,
+    334
+   ],
+   [
+    "replace",
+    376,
+    387,
+    334,
+    335,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    417,
+    335,
+    365
+   ],
+   [
+    "replace",
+    417,
+    420,
+    365,
+    368,
+    [
+     " - Improved performance",
+     " - Enhanced routing",
+     " - Better dependency injection"
+    ]
+   ],
+   [
+    "equal",
+    420,
+    422,
+    368,
+    370
+   ],
+   [
+    "replace",
+    422,
+    425,
+    370,
+    373,
+    [
+     " - Improved query performance",
+     " - Better async support",
+     " - Enhanced change tracking"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    373,
+    374
+   ],
+   [
+    "replace",
+    426,
+    429,
+    374,
+    377,
+    [
+     " - Multi-stage builds",
+     " - Container orchestration",
+     " - Environment isolation"
+    ]
+   ],
+   [
+    "equal",
+    429,
+    430,
+    377,
+    378
+   ],
+   [
+    "replace",
+    430,
+    432,
+    378,
+    380,
+    [
+     " - Session Authentication",
+     " - Role-based access control"
+    ]
+   ],
+   [
+    "equal",
+    432,
+    444,
+    380,
+    392
+   ],
+   [
+    "replace",
+    444,
+    451,
+    392,
+    399,
+    [
+     " - The custom client scripts are authored in TypeScript at `Maroik.Website/TypeScripts/{admin,anonymous,user}/custom/**/site.ts` and compiled 1:1 by `tsc` to `Maroik.Website/wwwroot/**/custom/**/site.js` (no bundler, no Babel). The release build (`npm run build`, used by the Docker image) then minifies each `site.js` in place with terser; `npm run build:debug` leaves it readable with a source map.",
+     " - Compiled under `--strict`; each file is an IIFE-wrapped global script (no `import`/`export`).",
+     " - Scripts keep only DOM wiring, widget init, AJAX transport, and notifications — business logic lives in `Maroik.Core.*` (DDD + Clean Architecture). Client-side rule checks are UX mirrors; the server always re-validates.",
+     " - `wwwroot/**/site.js` is build output and git-ignored. Docker Compose builds generate it in the Dockerfile's Node stage; running the site on the host, or running the client-script tests, needs Node 22 + `npm ci` in `Maroik.Website/`.",
+     " - MSBuild runs `tsc` on `dotnet build` when `node_modules/` is present; Docker builds run it in a dedicated `node:22-alpine` stage.",
+     " - Unit-tested with Vitest + jsdom in `Maroik.Website/TypeScripts.Tests/` (one `*.test.ts` per script, exercising the compiled `site.js`).",
+     " - Details: `Maroik.Website/TypeScripts/README.md`."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    478,
+    399,
+    426
+   ],
+   [
+    "replace",
+    478,
+    479,
+    426,
+    427,
+    [
+     " code, and the log entries a use case must write are asserted like any other result."
+    ]
+   ],
+   [
+    "equal",
+    479,
+    480,
+    427,
+    428
+   ],
+   [
+    "replace",
+    480,
+    483,
+    428,
+    431,
+    [
+     " with the production schema and seed data (Testcontainers, one throwaway database per test class); messaging against",
+     " a real RabbitMQ 4; mail against an in-process SMTP server; controllers through `WebApplicationFactory` against a real",
+     " database; and the whole site in a real browser with Playwright."
+    ]
+   ],
+   [
+    "equal",
+    483,
+    484,
+    431,
+    432
+   ],
+   [
+    "replace",
+    484,
+    485,
+    432,
+    433,
+    [
+     " (`BeginAsync` / `CommitAsync` / `RollbackAsync`), the exact error code / key / type, and every `catch`'s log entry."
+    ]
+   ],
+   [
+    "equal",
+    485,
+    486,
+    433,
+    434
+   ],
+   [
+    "replace",
+    486,
+    488,
+    434,
+    436,
+    [
+     " (`ModelMatchesSchemaTests`); every message key a controller can receive must exist in its `en-US` and `ko-KR`",
+     " resources (`ServiceErrorKeyResxTests`); every localized text a page script reads must be rendered by its view."
+    ]
+   ],
+   [
+    "equal",
+    488,
+    489,
+    436,
+    437
+   ],
+   [
+    "replace",
+    489,
+    490,
+    437,
+    438,
+    [
+     " fail the build when broken."
+    ]
+   ],
+   [
+    "equal",
+    490,
+    491,
+    438,
+    439
+   ],
+   [
+    "replace",
+    491,
+    493,
+    439,
+    441,
+    [
+     " script, against fixtures that carry what the real views and replies carry. Guard tests keep `any` and type",
+     " assertions out of the TypeScript, and a compile probe proves that untyped library values are rejected."
+    ]
+   ],
+   [
+    "equal",
+    493,
+    494,
+    441,
+    442
+   ],
+   [
+    "replace",
+    494,
+    496,
+    442,
+    444,
+    [
+     " elements each of the site's own CSS rules targets on the real pages, after the AdminLTE / Bootstrap / FullCalendar",
+     " stylesheets they override, so a rule that is removed, outranked or no longer loaded fails a test."
+    ]
+   ],
+   [
+    "equal",
+    496,
+    497,
+    444,
+    445
+   ],
+   [
+    "replace",
+    497,
+    499,
+    445,
+    447,
+    [
+     " testing with Stryker.NET (Domain 96 %, Service 96 %, measured 2026-10-13 — the survivors left are equivalent mutants",
+     " or ones the MTP runner miscounts inside static field initializers)."
+    ]
+   ],
+   [
+    "equal",
+    499,
+    503,
+    447,
+    451
+   ],
+   [
+    "replace",
+    503,
+    504,
+    451,
+    452,
+    [
+     "|Tests|What they cover|Needs Docker|"
+    ]
+   ],
+   [
+    "equal",
+    504,
+    505,
+    452,
+    453
+   ],
+   [
+    "replace",
+    505,
+    515,
+    453,
+    463,
+    [
+     "|`Maroik.Core.Domain.Tests`, `Maroik.Core.Contract.Tests`|entities, policies, value objects, DTOs, the layering / package-reference architecture rules|no|",
+     "|`Maroik.Core.Service.Tests`|use-case orchestration (mocked repositories)|no|",
+     "|`Maroik.Core.Repository.Tests`|EF Core repositories against a real PostgreSQL 17 loaded from `Maroik.DB/.../Debugging/Init.sql`|yes|",
+     "|`Maroik.Core.PostgreSQL.Tests`|the EF model against the real schema of both init scripts (tables, columns, keys, foreign keys, indexes)|yes|",
+     "|`Maroik.Core.Client.Tests`|mail (in-process SMTP server), file storage, ClamAV, RabbitMQ publisher and health check (real RabbitMQ)|yes|",
+     "|`Maroik.Worker.Tests`|the e-mail consumer and the worker host, against a real RabbitMQ and an SMTP relay|yes|",
+     "|`Maroik.FileStorage.Tests`|the file-storage service|no|",
+     "|`Maroik.Website.Tests`|controllers, filters, views and start-up through `WebApplicationFactory` against a real PostgreSQL|yes|",
+     "|`Maroik.Website/TypeScripts.Tests`|every client script (Vitest + jsdom), run with `npm test` in `Maroik.Website/`|no|",
+     "|`Maroik.E2E.Tests`|the running site in a real browser (Playwright), including the computed styles of the site's own stylesheets over the vendor CSS|yes|"
+    ]
+   ],
+   [
+    "equal",
+    515,
+    534,
+    463,
+    482
+   ],
+   [
+    "replace",
+    534,
+    535,
+    482,
+    483,
+    [
+     "2. Open Maroik.slnx and build the solution; restart Rider when it asks (see Rider settings)"
+    ]
+   ],
+   [
+    "equal",
+    535,
+    562,
+    483,
+    510
+   ],
+   [
+    "replace",
+    562,
+    567,
+    510,
+    511,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    567,
+    572,
+    511,
+    516
+   ],
+   [
+    "replace",
+    572,
+    576,
+    516,
+    520,
+    [
+     " suite, every .NET test project one after another, then the E2E suite on its own (run side by side, the other projects'",
+     " Testcontainers change the Docker network under the browser), and the coverage gate (line >= 80 %, branch >= 65 %). It",
+     " also builds the Dockerfile's client-script stage both ways, so a pull request that breaks the image build fails before",
+     " it is merged: the release build must ship minified `site.js` without source maps, the debug build the opposite."
+    ]
+   ],
+   [
+    "equal",
+    576,
+    577,
+    520,
+    521
+   ],
+   [
+    "replace",
+    577,
+    579,
+    521,
+    523,
+    [
+     " FileStorage and Worker images with that version stamped into the assemblies, checks that the website image ships",
+     " minified scripts and no source maps, pushes the images to GHCR and tags the commit."
+    ]
+   ],
+   [
+    "equal",
+    579,
+    580,
+    523,
+    524
+   ],
+   [
+    "replace",
+    580,
+    581,
+    524,
+    525,
+    [
+     "**Versioning.** Semantic Versioning from Conventional Commits since the last"
+    ]
+   ],
+   [
+    "equal",
+    581,
+    594,
+    525,
+    538
+   ],
+   [
+    "replace",
+    594,
+    603,
+    538,
+    539,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    603,
+    604,
+    539,
+    540
+   ],
+   [
+    "replace",
+    604,
+    606,
+    540,
+    541,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    606,
+    607,
+    541,
+    542
+   ],
+   [
+    "replace",
+    607,
+    609,
+    542,
+    543,
+    [
+     "This project is licensed under the MIT License - see the LICENSE file for details."
+    ]
+   ],
+   [
+    "equal",
+    609,
+    611,
+    543,
+    545
+   ],
+   [
+    "replace",
+    611,
+    612,
+    545,
+    546,
+    [
+     " (`TUNNEL_TOKEN`); `.env.prod.example` lists every setting with dummy values."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "0a8b4fa51951+2": {
+  "fn": "ayeshrodz/slonbase",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "slonbase"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    1,
+    2
+   ],
+   [
+    "replace",
+    7,
+    13,
+    2,
+    6,
+    [
+     " Your whole backend, built on PostgreSQL. ",
+     " slonbase is an open-source backend platform on PostgreSQL: a REST and realtime API, auth with",
+     " roles, files, hooks and an admin dashboard for many projects, in one Rust binary.",
+     " Every collection is a real PostgreSQL table."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    6,
+    7
+   ],
+   [
+    "replace",
+    14,
+    22,
+    7,
+    13,
+    [
+     " CI",
+     " Release",
+     " Docker image",
+     " PostgreSQL 14+",
+     " Rust",
+     " Apache 2.0 license"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    13,
+    14
+   ],
+   [
+    "replace",
+    23,
+    33,
+    14,
+    22,
+    [
+     " Website ·",
+     " Features ·",
+     " Quick start ·",
+     " Live demo ·",
+     " Install ·",
+     " API ·",
+     " Hooks ·",
+     " Benchmarks"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    22,
+    23
+   ],
+   [
+    "replace",
+    34,
+    37,
+    23,
+    24,
+    [
+     " A short tour of the slonbase dashboard: the overview, then a collection"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    24,
+    25
+   ],
+   [
+    "replace",
+    38,
+    41,
+    25,
+    26,
+    [
+     " A short tour of the dashboard: the overview, then a collection's records in the live grid. "
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    26,
+    30
+   ],
+   [
+    "replace",
+    45,
+    53,
+    30,
+    38,
+    [
+     " installs PostgreSQL if needed, creates its role and database, installs slonbase and creates",
+     " your first superuser. The installation guide does every step by hand,",
+     " and covers packages, Docker and building from source.",
+     "- **What changed lately:** see the changelog and the",
+     " releases.",
+     "- **More:** the tour of the dashboard, benchmarks",
+     " against PocketBase and PostgREST, and every feature in",
+     " one list."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    62,
+    38,
+    47
+   ],
+   [
+    "replace",
+    62,
+    63,
+    47,
+    48,
+    [
+     " reports, replicate it, back it up with `pg_dump`, or run it on a managed service."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    48,
+    49
+   ],
+   [
+    "replace",
+    64,
+    66,
+    49,
+    51,
+    [
+     " it: the API, your SQL, an auth flow or another program. Each subscriber gets only what its",
+     " rules allow."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    51,
+    52
+   ],
+   [
+    "replace",
+    67,
+    70,
+    52,
+    55,
+    [
+     " schema changes, settings and rate limits are shared through PostgreSQL, so no sticky sessions.",
+     " Tested layouts (a balancer, PgBouncer, projects on other servers) and the connection budget are",
+     " in the scaling guide."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    55,
+    56
+   ],
+   [
+    "replace",
+    71,
+    72,
+    56,
+    57,
+    [
+     " no build step; or a Rust library API."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    57,
+    58
+   ],
+   [
+    "replace",
+    73,
+    74,
+    58,
+    59,
+    [
+     " database of its own, with a command center for all of them."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    59,
+    60
+   ],
+   [
+    "replace",
+    75,
+    76,
+    60,
+    61,
+    [
+     " designer and a sign-in page you lay out yourself, with your name, colours and logo."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    61,
+    62
+   ],
+   [
+    "replace",
+    77,
+    78,
+    62,
+    63,
+    [
+     " parameterized SQL that uses your indexes (benchmarks)."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    63,
+    64
+   ],
+   [
+    "replace",
+    79,
+    80,
+    64,
+    65,
+    [
+     " Docker, `.deb`/`.rpm` packages or a plain binary, and finish with a setup wizard."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    82,
+    65,
+    67
+   ],
+   [
+    "delete",
+    82,
+    86,
+    67,
+    67
+   ],
+   [
+    "equal",
+    86,
+    100,
+    67,
+    81
+   ],
+   [
+    "delete",
+    100,
+    103,
+    81,
+    81
+   ],
+   [
+    "equal",
+    103,
+    110,
+    81,
+    88
+   ],
+   [
+    "replace",
+    110,
+    111,
+    88,
+    89,
+    [
+     " Health page and an SQL console"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    89,
+    92
+   ],
+   [
+    "replace",
+    114,
+    116,
+    92,
+    94,
+    [
+     "- Automations: steps on a schedule or when a record changes, email",
+     " templates, signed webhooks, with no code"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    94,
+    95
+   ],
+   [
+    "replace",
+    117,
+    118,
+    95,
+    96,
+    [
+     " and a Rust library API"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    96,
+    97
+   ],
+   [
+    "delete",
+    119,
+    123,
+    97,
+    97
+   ],
+   [
+    "equal",
+    123,
+    126,
+    97,
+    100
+   ],
+   [
+    "replace",
+    126,
+    127,
+    100,
+    101,
+    [
+     "> your data, hooks or migrations (see stability). Back up before upgrading anyway, and"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    132,
+    101,
+    106
+   ],
+   [
+    "replace",
+    132,
+    133,
+    106,
+    107,
+    [
+     "PostgreSQL), and its API stays compatible with PocketBase's, the project"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    107,
+    108
+   ],
+   [
+    "replace",
+    134,
+    135,
+    108,
+    109,
+    [
+     "how the two differ:"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    139,
+    109,
+    113
+   ],
+   [
+    "replace",
+    139,
+    140,
+    113,
+    114,
+    [
+     " password hashes, so nobody has to reset a password."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    143,
+    114,
+    117
+   ],
+   [
+    "replace",
+    143,
+    144,
+    117,
+    118,
+    [
+     "(compat/). The migration guide lists the"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    160,
+    118,
+    134
+   ],
+   [
+    "replace",
+    160,
+    161,
+    134,
+    135,
+    [
+     "installation guide shows every step by hand, from a bare server."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    175,
+    135,
+    149
+   ],
+   [
+    "replace",
+    175,
+    178,
+    149,
+    152,
+    [
+     "**On a hosting platform:** Render (one click), Railway,",
+     "Fly.io, Coolify and",
+     "Dokploy each have a ready-made setup with a database."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    152,
+    153
+   ],
+   [
+    "replace",
+    179,
+    180,
+    153,
+    154,
+    [
+     "Deploy to Render"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    182,
+    154,
+    156
+   ],
+   [
+    "replace",
+    182,
+    184,
+    156,
+    158,
+    [
+     "releases page, and the apt and dnf",
+     "repositories are described in the installation guide."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    158,
+    159
+   ],
+   [
+    "replace",
+    185,
+    186,
+    159,
+    160,
+    [
+     "macOS (Apple silicon) and Windows (x64),"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    203,
+    160,
+    177
+   ],
+   [
+    "replace",
+    203,
+    204,
+    177,
+    178,
+    [
+     "|Records|Overview|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    205,
+    178,
+    179
+   ],
+   [
+    "replace",
+    205,
+    214,
+    179,
+    188,
+    [
+     "|A collection|Overview|",
+     "|**Schema**|**Logs**|",
+     "|Schema editor|Logs|",
+     "|**Projects: the command center**|**SQL console**|",
+     "|Every installation side by side: requests per minute, errors, latency, data and configuration|The SQL console: tables and columns, a highlighted query and its results, ready to export|",
+     "|**Record editor**|**API rules**|",
+     "|A record open in the drawer beside the grid|API rules|",
+     "|**Settings: appearance**|**Email designer**|",
+     "|Settings: color mode, thirteen named accents and a preview|The email designer: the layout and each template, with a live preview below|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    188,
+    189
+   ],
+   [
+    "replace",
+    215,
+    217,
+    189,
+    191,
+    [
+     " The schema diagram: every collection with its fields, and its relations ",
+     " The schema diagram, drawn from the collections: hover one to follow its relations. "
+    ]
+   ],
+   [
+    "equal",
+    217,
+    226,
+    191,
+    200
+   ],
+   [
+    "replace",
+    226,
+    227,
+    200,
+    201,
+    [
+     "**slonbase.com/docs**."
+    ]
+   ],
+   [
+    "equal",
+    227,
+    228,
+    201,
+    202
+   ],
+   [
+    "replace",
+    228,
+    247,
+    202,
+    221,
+    [
+     "- Quick start: from nothing to a running backend and a first request",
+     "- Features: everything slonbase does, in one page",
+     "- Installation: Docker, packages, binaries, first-run setup, upgrades",
+     "- Configuration: server options and application settings",
+     "- Scaling: several instances, PgBouncer, projects on several servers, connections",
+     "- Hosting platforms: Render, Railway, Fly.io, Coolify and Dokploy",
+     "- Running in production: reverse proxy, PostgreSQL, several instances,",
+     " backups, monitoring, security",
+     "- API: endpoints, collections, filters and rules, files, realtime",
+     "- Extending: JavaScript hooks and the Rust library",
+     "- Automations: steps that pass data on, run on a schedule or when a record changes, signed webhooks, and email templates",
+     "- Migrations: collections and data changes in code",
+     "- Projects: several isolated installations, one database each, on one server",
+     "- Migrating from PocketBase: the importer and the differences",
+     "- Security: how slonbase protects your data, and what to configure",
+     "- Benchmarks: slonbase next to PocketBase and PostgREST on the same workloads (how they are run)",
+     "- Design: the decisions behind slonbase",
+     "- Stability: what 1.0 keeps compatible, deprecations and upgrades",
+     "- Changelog"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    250,
+    221,
+    224
+   ],
+   [
+    "replace",
+    250,
+    251,
+    224,
+    225,
+    [
+     "|Command|Description|"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    225,
+    226
+   ],
+   [
+    "replace",
+    252,
+    262,
+    226,
+    236,
+    [
+     "|`slonbase serve`|Start the server (default).|",
+     "|`slonbase setup`|Set up without the web wizard.|",
+     "|`slonbase health`|Exit 0 if the local server is healthy (for container health checks).|",
+     "|`slonbase superuser upsert\\|update\\|delete\\|otp ...`|Manage superusers. `otp <email>` prints a one-time password for signing in with MFA when emails can't be sent.|",
+     "|`slonbase import-pocketbase <pb_data or backup.zip>`|Import a PocketBase installation.|",
+     "|`slonbase migrate up\\|down\\|create\\|collections\\|history-sync\\|list ...`|Apply, revert or write migrations; `history-sync` forgets applied migrations whose files were deleted.|",
+     "|`slonbase types`|Write `types.d.ts`: the hook API and each collection's records, for your editor.|",
+     "|`slonbase project list\\|create\\|hosts\\|delete ...`|Manage projects; `hosts` shows or sets the host names a project is served on. `--project <name>` runs `superuser`, `import-pocketbase` and `migrate` on one.|",
+     "|`slonbase rekey [--to <key>]`|Re-encrypt the settings of every installation with another encryption key, or remove the encryption. Stop every instance first.|",
+     "|`slonbase decrypt-backup <backup> <archive.zip>`|Turn an encrypted backup back into its zip.|"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    268,
+    236,
+    242
+   ],
+   [
+    "replace",
+    268,
+    269,
+    242,
+    243,
+    [
+     "workloads, with default settings (method and full results):"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    243,
+    244
+   ],
+   [
+    "replace",
+    270,
+    272,
+    244,
+    245,
+    [
+     "|Scenario|slonbase 2.7 req/s|PocketBase 0.40.6 req/s|PostgREST 16.5 req/s|p99 ms (slonbase / PocketBase / PostgREST)|"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    273,
+    245,
+    246
+   ],
+   [
+    "replace",
+    273,
+    280,
+    246,
+    252,
+    [
+     "|Health check|13,003|11,570|12,325|5.3 / 10.7 / 5.8|",
+     "|View one record|6,217|4,835|1,848|9.9 / 41.7 / 29.0|",
+     "|List 30 records|2,254|513|1,371|23.8 / 185 / 31.8|",
+     "|List 30, filtered|2,067|57.4|1,214|25.6 / 820 / 35.0|",
+     "|List 30, expand a relation|1,209|372|n/a|38.2 / 254 / n/a|",
+     "|Create a record|2,575|2,457|1,436|18.5 / 58.7 / 29.6|"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    281,
+    252,
+    253
+   ],
+   [
+    "delete",
+    281,
+    282,
+    253,
+    253
+   ],
+   [
+    "equal",
+    282,
+    283,
+    253,
+    254
+   ],
+   [
+    "delete",
+    283,
+    284,
+    254,
+    254
+   ],
+   [
+    "equal",
+    284,
+    286,
+    254,
+    256
+   ],
+   [
+    "replace",
+    286,
+    287,
+    256,
+    257,
+    [
+     "SQLite's default and is faster (see why). Lists are"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    257,
+    258
+   ],
+   [
+    "replace",
+    288,
+    289,
+    258,
+    259,
+    [
+     "one machine and will differ on yours: the bench README has the caveats and the commands to repeat them."
+    ]
+   ],
+   [
+    "equal",
+    289,
+    291,
+    259,
+    261
+   ],
+   [
+    "replace",
+    291,
+    303,
+    261,
+    262,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    303,
+    304,
+    262,
+    263
+   ],
+   [
+    "replace",
+    304,
+    318,
+    263,
+    264,
+    [
+     "slonbase is licensed under the Apache License 2.0: free to use, modify, host and sell"
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

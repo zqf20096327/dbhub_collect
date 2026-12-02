@@ -3244,5 +3244,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "46bcd7e8a774": {
+  "identity": {
+   "one_liner": "本地优先的个人 AI 代理，含持久记忆、定时任务与 Rust 桌面客户端",
+   "review": "LofiBot 是一个 TypeScript 编写的本地优先个人 AI 代理：Router 接收消息，Worker 在独立 ReAct 会话中执行任务，结果经持久化 Outbox 回传；状态存储于 SQLite，通过桌面端、CLI、Feishu、iMessage、GitHub 等渠道交付回复。需要 Node.js 22.15+、pnpm 与 OpenAI 兼容模型，采用 MIT 许可。",
+   "highlights": [
+    "Router/Worker 架构：Worker 在独立异步 ReAct 会话中执行任务并经 Outbox 回传结果",
+    "跨会话的持久记忆：作用域转录、可编辑笔记、自动整合并发布带版本的记忆更新",
+    "可选用 MCP 服务器、本地专家代理、沙箱执行与所有者审批流，OpenTelemetry 追踪发送至本地 Phoenix 收集器"
+   ],
+   "use_cases": [
+    "需要跨会话记忆与自动记忆整合的个人助手使用",
+    "通过 daemon 运行定时例行任务并处理频道事件",
+    "用 Rust/Rune 桌面客户端进行流式回复对话、任务审批与项目终端操作"
+   ]
+  },
+  "sha": "46bcd7e8a774",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07a65313de9e": {
+  "identity": {
+   "one_liner": "基于 Dapper 的 .NET 扩展库，通过 Microsoft DI 集成多数据库支持与主从连接管理",
+   "review": "该库为 .NET 应用封装 Dapper 数据访问，提供 MySQL、SQL Server、PostgreSQL、Oracle、SQLite 和 ODBC 六种提供程序，通过 Microsoft DI 注册命名连接并支持显式主从选择。SQL 可存于 XML 文件，附带内存/Redis 查询缓存与慢查询监控。主从选择需显式指定角色，readOnly 不强制数据库权限，构建需 .NET SDK 11.0.100 及以上。",
+   "highlights": [
+    "提供六种数据库提供程序包，通过 AddDapperForXXX 系列扩展方法注册到 Microsoft DI，支持按 serviceKey 注册多个命名连接",
+    "支持显式主从选择：IDapperResolver 运行时解析、[FromDapper] 特性构造函数注入，从库按加权轮询选择",
+    "包含内存与 Redis 查询缓存、SQL XML 文件存储（支持重载）、慢查询监控与 MiniProfiler 集成，可自定义 IConnectionStringProvider 连接串来源"
+   ],
+   "use_cases": [
+    "ASP.NET Core 或控制台应用中需要通过 Microsoft DI 管理多个数据库连接的场景",
+    "需要读写分离、由代码显式指定主库或从库的查询场景（如读写紧跟且不接受复制延迟时用主库）",
+    "需要分页查询（QueryPageAsync 分离 count 与 data SQL）或集中管理 SQL 语句的项目"
+   ]
+  },
+  "sha": "07a65313de9e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "702ac0ca9c52": {
+  "identity": {
+   "one_liner": "基于 Rust MCTS 引擎的 Dota 2 队长模式 24 步 ban/pick 桌面助手",
+   "review": "OracleDraft 是 Windows 桌面应用，用于 Dota 2 队长模式 24 步 ban/pick 流程：本地 Rust 端运行 MCTS（每步 10,000 次迭代），结合克制与协同矩阵、位置推断和玩家英雄池给出推荐，并实时显示双方胜率估计。内置 SQLite 英雄数据库，可经 STRATZ/OpenDota API 更新数据。数据更新需自行获取 STRATZ API token。",
+   "highlights": [
+    "支持 Radiant/Dire 先手序列的 24 步 ban/pick 追踪与实时时间线显示",
+    "Rust 端 MCTS 引擎每步运行 10,000 次迭代，纳入 meta 强度、克制、协同、1–5 号位适配与玩家英雄池",
+    "内置预置 SQLite 数据库，支持 8 个天梯分段的统计过滤与基于 OpenDota/STRATZ 的应用内数据更新"
+   ],
+   "use_cases": [
+    "队长模式训练或比赛准备中辅助 ban/pick 决策",
+    "按天梯分段查询英雄克制关系与阵容评估",
+    "通过 OpenDota 检索玩家英雄池与近期对局并绑定阵容位置"
+   ]
+  },
+  "sha": "702ac0ca9c52",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b711a664a524": {
+  "identity": {
+   "one_liner": "自托管的求职流水线，用 LLM 筛选职位并生成定制求职材料。",
+   "review": "findajob 是一个自托管求职基础设施：每日拉取 LinkedIn、Indeed、公司招聘页和 Gmail 的职位信息，用 LLM 按候选人背景打分筛选，对值得申请的职位生成定制简历、求职信和公司简报，并将拒信原因反馈进评分。部署依赖 Docker、git 和 SQLite，AI 调用经 OpenRouter 按量计费；项目处于 1.0 前活跃开发阶段，README 建议锁定 release 标签安装。",
+   "highlights": [
+    "从 LinkedIn、Indeed（经 RapidAPI）、公司招聘页和 Gmail 拉取职位列表，用 LLM 按候选人背景打分筛选",
+    "对标记的职位生成公司简报、定制简历、求职信和联系人 outreach 草稿",
+    "为被拒职位打标签（如技能不匹配、地区、薪资），并将拒因和实际结果用于后续评分；通过 Docker Compose 部署并提供 Web UI 用于日常分诊"
+   ],
+   "use_cases": [
+    "个人求职者自建实例，自动汇总多渠道职位并生成针对性申请材料",
+    "技术运营者为无技术背景的求职者搭建并运行实例，对方通过 Web UI 使用",
+    "作为多阶段 LLM 流水线在生产环境组织的代码参考案例供开发者研究"
+   ]
+  },
+  "sha": "b711a664a524",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09ba95047569": {
+  "identity": {
+   "one_liner": "自托管电动车数据记录器，基于 Cloudflare Workers + D1 或 Docker 运行",
+   "review": "EVBook 是一个开源电动车日志应用，通过 Tesla Owner API 及 Volvo、Škoda、现代/起亚/捷尼赛思（欧洲，beta）等厂商 API 记录行驶、充电、电池健康与成本数据。架构为每车一个状态机 Actor，按分钟轮询并让车辆休眠；可部署为单个 Cloudflare Worker 加 D1 数据库（免费额度覆盖一两辆车），或以 Docker 容器运行。数据可 CSV 导出，部署需 Bun 1.4+ 与 Node 22.18+。",
+   "highlights": [
+    "支持 Tesla、Volvo、Škoda（beta）及欧洲现代/起亚/捷尼赛思（beta）API 接入，可添加多个车辆账号",
+    "每车一个纯状态机 Actor 决定轮询与休眠策略，记录行驶、充电曲线、电池健康、统计与行程",
+    "提供 CSV 导出、GPX 导出、历史数据导入（Tessie/TeslaMate）、PWA 离线壳、Glovebox 证件存储"
+   ],
+   "use_cases": [
+    "无服务器环境下长期记录 Tesla 或 Volvo 等车辆的行驶、充电与电池衰减数据",
+    "希望将已有 Tessie 或 TeslaMate 历史迁移到自托管环境的用户",
+    "需按地点设置分时电价并统计充电成本与能耗的车辆运营记录"
+   ]
+  },
+  "sha": "09ba95047569",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "330f29892aa3": {
+  "identity": {
+   "one_liner": "面向 Shaiya GX 客户端资源的桌面数据编辑器，基于 Python 与 Qt",
+   "review": "GX Studio 是一款用 Python 和 Qt 编写的开源桌面编辑器，用于浏览和修改 Shaiya GX 客户端与服务器数据，包括 WLD 地图、SData 目录和 SQLite 数据库。它为 Windows 和 Linux 提供便携版，包含内置 Python/Qt 运行时，面向 Shaiya 私服维护者。测试版覆盖了记录的目录；部分 GX World 目录和加密 SData 变体仍无法编辑或仅支持只读。",
+   "highlights": [
+    "提供 Live 3D 地图编辑，可直接在 GX 渲染器中打开 WLD 文件，支持地形绘制、光照图绘制、高度编辑、水体/天气调整及物体放置",
+    "包含针对物品、技能、任务、NPC、怪物和道具商城（Item Mall）的编辑器，支持将更改保存到客户端 SData 文件或直接保存到 rapture.sqlite",
+    "以便携压缩包形式发布，内置 Python 和 Qt，提供 SHA256SUMS.txt 校验文件，并可自动检测 GX 数据库"
+   ],
+   "use_cases": [
+    "编辑 Shaiya GX 游戏数据，如物品、技能、任务、NPC 和怪物定义",
+    "在 3D 视图中创建或修改客户端 WLD 地图及服务端 svmap 数据，包括传送点、出生点和 NPC 巡逻路径",
+    "浏览或提取旧版 Shaiya 客户端存档，并通过 File → Open Legacy Data 查看受支持的传统文件"
+   ]
+  },
+  "sha": "330f29892aa3",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

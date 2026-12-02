@@ -3561,5 +3561,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fe72389b0b30": {
+  "identity": {
+   "one_liner": "纯 PHP 实现的 MySQL 复制协议客户端库，可从 binlog 接收行级事件流",
+   "review": "该库以 PHP 实现 MySQL 复制协议，作为类 slave 连接主库并从 binlog 流式接收 insert/update/delete 事件（含行数据与原始 SQL）。支持 GTID/MariaDB GTID、半同步复制、按库表正则过滤事件、基于 TABLE_MAP 元数据解析列信息。要求服务端开启 log_bin 且 binlog-format=row，用户需 REPLICATION SLAVE/CLIENT 与 SELECT 权限；崩溃后需定期持久化 binlog 位置或 GTID 以便续传。经 composer require krowinski/php-mysql-replication 安装，集成测试覆盖 PHP 8.2–8.5 与 MySQL/MariaDB 多版本。",
+   "highlights": [
+    "以 PHP 实现 MySQL 复制协议，可接收 insert/update/delete 行事件及其数据与原始 SQL 查询",
+    "支持 GTID 与 MariaDB GTID 起点、GTID 自动定位、半同步复制、心跳检测与 socket 读超时",
+    "提供 eventsOnly/eventsIgnore/tablesOnly/databasesRegex 等事件与库表过滤配置，可从 TABLE_MAP_EVENT 元数据读取列名、无符号标志与主键"
+   ],
+   "use_cases": [
+    "异步处理数据库写入事件，配合 RabbitMQ/Redis/Kafka 队列系统分发数据",
+    "缓存失效、搜索引擎数据同步、实时分析与审计场景",
+    "需要从 binlog 获取行变更而不在所有写入入口埋点的多入口数据库环境"
+   ]
+  },
+  "sha": "fe72389b0b30",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a178207d652": {
+  "identity": {
+   "one_liner": "面向家庭实验室的自托管 EDR/XDR，内置 SIEM，Docker 部署。",
+   "review": "HomeXDR 为家庭实验室提供自托管端点检测与响应：通过 ETW、eBPF 及 macOS Endpoint Security 采集遥测，事件存入 ClickHouse（或 lite 模式的 SQLite），支持 Sigma 规则检测、IOC 查询、进程隔离/终止等响应动作，并可关联 OPNsense、Suricata 等网络日志。README 注明项目处于 beta 状态，不建议用于生产环境；采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持 Windows（ETW/事件日志）、Linux（eBPF 及 netlink/procfs 回退）与 macOS（Endpoint Security/eslogger）三类端点遥测采集",
+    "内置 Sigma 检测规则，可从控制台导入 SigmaHQ 等规则仓库并配置自动或手动更新",
+    "通过 Community ID 将 OPNsense filterlog、Suricata EVE 日志与端点进程关联，支持 NetFlow/IPFIX、DHCP 等无代理网络可见性"
+   ],
+   "use_cases": [
+    "为家庭实验室的桌面与服务器主机集中采集端点事件并运行 Sigma 规则检测",
+    "将防火墙/Suricata 网络日志与端点进程做关联调查",
+    "粘贴 IP、域名或哈希调用 VirusTotal、AbuseIPDB 等来源获取 IOC 评分与背景信息"
+   ]
+  },
+  "sha": "2a178207d652",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d75018cf9be": {
+  "identity": {
+   "one_liner": "OpenCode 的本地 SQLite 会话历史搜索插件，零 LLM token 消耗",
+   "review": "该插件为 OpenCode 提供 /search TUI 弹窗和 Desktop 侧边栏搜索，直接查询本地 opencode.db 会话历史，不经过 LLM。支持多词 AND、精确短语、正则、模糊匹配及 role/date/file/tool 等内联过滤器，回车后跳转到匹配消息。面向日常使用 OpenCode 并需回溯历史会话的开发者，需 OpenCode 运行时内置的 SQLite 驱动。",
+   "highlights": [
+    "直接查询本地 SQLite 会话库（bun:sqlite / node:sqlite），搜索不消耗 LLM token，无外部 npm 依赖",
+    "支持会话级多词 AND、\"精确短语\"、~模糊、/正则/ 匹配，以及 role/scope/date/file/tool/in: 内联过滤语法",
+    "回车打开匹配会话并自动滚动到匹配消息；兼容 OpenCode V2 与 V1 两种数据库 schema"
+   ],
+   "use_cases": [
+    "在不消耗 token、不发起模型请求的前提下回溯过往会话中的消息、工具调用与涉及文件",
+    "按日期、文件路径、工具名或消息角色过滤定位历史工作记录",
+    "在 Desktop 或 TUI 中统一搜索同一份本地会话历史并直接跳转到匹配消息"
+   ]
+  },
+  "sha": "4d75018cf9be",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3789,5 +3789,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5688d01341ec": {
+  "identity": {
+   "one_liner": "Windows 桌面应用，用于在多个 OpenAI Codex 账户配置间安全切换并查看用量限额。",
+   "review": "这是一个运行于 Windows 10/11 的开源桌面应用，用于管理多个 OpenAI Codex 账户配置：切换时保留共享的 .codex 目录（聊天、项目、MCP 服务器等），凭据以 Windows DPAPI 按当前用户加密存储，切换前校验 auth.json 并生成加密备份以支持回滚。提供安装器与便携版，面向需要在本机保存多套 Codex 登录的 Windows 用户；不支持 macOS/Linux，签名为开发者自签证书。",
+   "highlights": [
+    "以 Windows DPAPI（CurrentUser）加密保存账户凭据，切换前校验 auth.json 并创建可回滚的加密备份",
+    "显示所有已保存配置的 5 小时与每周用量限额，不展示 bearer token；设置与元数据存于本地 SQLite",
+    "提供可选的带鉴权 Remote API 与 Telegram 按钮控制面板，支持 Codex 启停、PC 状态、V2RayTun 控制等操作"
+   ],
+   "use_cases": [
+    "在同一台 Windows 电脑上保存并切换多个 Codex 账户登录",
+    "通过系统托盘持续查看各账户的 5 小时与每周用量限额",
+    "通过 Telegram 机器人远程查看账户状态、启动/停止 Codex 或执行受确认保护的电源操作"
+   ]
+  },
+  "sha": "5688d01341ec",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "671d0356be38": {
+  "identity": {
+   "one_liner": "在 SQL Server 内运行的开源存储过程，收集索引诊断并交由自有 Azure OpenAI 部署生成索引建议。",
+   "review": "该项目以 T-SQL 存储过程形式在 SQL Server 2025 等平台内运行：sp_AIIndexTuner 收集缺失索引、重复索引、非 SARGable 谓词、Query Store 统计等诊断信息，通过 sp_invoke_external_rest_endpoint 调用用户自有的 Azure OpenAI 部署，建议存入表，CREATE 模式可在校验后创建索引。需用户自备模型部署与 API 密钥，暂不支持其他模型。",
+   "highlights": [
+    "单存储过程收集缺失索引、索引重叠、非 SARGable 谓词、Query Store 前 50 查询等诊断数据",
+    "支持 CREATE 模式在变更控制与阈值内创建经校验的新索引，并可经 SQL Server Agent 定时执行",
+    "通过 sp_invoke_external_rest_endpoint 调用用户自有的 Azure OpenAI 或 Microsoft Foundry 部署，凭据为数据库范围凭据"
+   ],
+   "use_cases": [
+    "SQL Server 2025 数据库的索引调优与冗余索引清理",
+    "结合 Query Store 数据分析参数敏感与非 SARGable 查询",
+    "由 SQL Server Agent 定时任务的自动化索引建议收集与应用"
+   ]
+  },
+  "sha": "671d0356be38",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

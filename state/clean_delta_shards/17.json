@@ -33161,5 +33161,297 @@
    ]
   ],
   "at": "2026-11-29"
+ },
+ "d106d334d225+2": {
+  "fn": "ConsciousUniverse/simple-stock-management",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**Warning**: This is a beta release. Deploy to production at your own risk (see the steps in Security, below). The app **MUST NOT** be run without a TLS-terminating reverse proxy, such as NGINX, in front of it."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "This is an entire rewrite of the earlier (pre-V5) 'Simple Stock Management' app, from scratch. Little-used functionality has been removed and the code is now simpler and more maintainable. The earlier legacy version is now unmaintained, however the code may still be accessed in the legacy_v4 branch."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "~~Live demo available below.~~"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "A focused AI security review (carried out over two passes) was undertaken for the v5.3.0-beta release. The issues it identified, including a stored cross-site scripting (XSS) flaw, a broken access-control check on item creation, an insecure direct object reference on transfer cancellation, and spreadsheet formula injection on export, have been fixed, and defence-in-depth measures added (a Content-Security-Policy, HTTPS/secure-cookie hardening, read-only stock endpoints, output escaping in the dashboard and notification emails, and non-revealing API error messages). See the release notes for the full list."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    35,
+    13,
+    35
+   ],
+   [
+    "replace",
+    35,
+    36,
+    35,
+    36,
+    [
+     " If you are behind Cloudflare's proxy (highly recommended), NGINX sees Cloudflare's addresses rather than yours, so also tell it to trust Cloudflare's published ranges and read your real address from the `CF-Connecting-IP` header. This may be accomplished by running the following bash command:"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    58,
+    36,
+    58
+   ],
+   [
+    "replace",
+    58,
+    64,
+    58,
+    64,
+    [
+     " - If records exist in the spreadsheet but not in the database, they are added to the database.",
+     " - If records on the spreadsheet differ, the database is updated.",
+     " - If records already in the database are not present on the spreadsheet, they are deleted from the database (this is optional and may be configured though a checkbox on the system admin page).",
+     " - Spreadsheets larger than the maximum upload size set on the system admin page (2 MB by default) are refused, because loading a spreadsheet takes roughly 85 times its file size in memory; keep the limit low on a server with little memory.",
+     " - Quantities must be whole numbers from 0 to 2,147,483,647; an upload containing any other quantity is refused, with a message naming the row.",
+     " - Excel spreadsheets may be uploaded either in the system default schema (i.e., what you get when you download the warehouse and shop inventories), or in a custom schema. If uploading a custom schema, a conversion function file may be added to translate your spreadsheet columns into the system schema (an example custom function is included)."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    96,
+    64,
+    96
+   ],
+   [
+    "replace",
+    96,
+    97,
+    96,
+    97,
+    [
+     "alt text"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    100,
+    97,
+    100
+   ],
+   [
+    "replace",
+    100,
+    101,
+    100,
+    101,
+    [
+     "alt text"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    117,
+    101,
+    117
+   ],
+   [
+    "replace",
+    117,
+    122,
+    117,
+    122,
+    [
+     " Example systemd file",
+     " - Terminate TLS at the reverse proxy and ensure it sets the `X-Forwarded-Proto` header itself, replacing any value sent by the client (see Security). With `DEBUG=False` the app enables secure cookies and HTTPS redirection and relies on this header (via `SECURE_PROXY_SSL_HEADER`) to recognise secure requests; without it you may see redirect loops or cookies that fail to set.",
+     " - The app sends a Content-Security-Policy that allow-lists the jQuery and Bootstrap CDN hosts referenced by the templates. If you change those CDN URLs, update `CONTENT_SECURITY_POLICY` in `ssm/settings.py` to match.",
+     "- Do the database migrations, i.e., from the project root run: `python manage.py makemigrations`, `python manage.py makemigrations stock_manager`, then `python manage.py migrate`.",
+     " - When upgrading to a release whose notes say it changes the database (v5.4.0-beta and v5.5.0-beta do), back up the database, then run `python manage.py makemigrations stock_manager` and `python manage.py migrate` again."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    130,
+    122,
+    130
+   ],
+   [
+    "replace",
+    130,
+    131,
+    130,
+    131,
+    [
+     " - Shop users cannot cancel a transfer request once they have sent it, unless 'Allow shop user cancellations' is switched on. It is off by default, because managers may be emailed the request and dispatch it before they see a cancellation in the app. Managers can always cancel."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    133,
+    131,
+    133
+   ],
+   [
+    "replace",
+    133,
+    134,
+    133,
+    134,
+    [
+     "Remember not to host the app on a server containing any personal or other sensitive information. Although a security review has been carried out (see the Security section), the app has not undergone a professional third-party audit and should not be treated as guaranteed secure."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    168,
+    134,
+    168
+   ],
+   [
+    "replace",
+    168,
+    170,
+    168,
+    170,
+    [
+     " `pytest.ini`), so it ignores your local `.env` and does not touch your real",
+     " `db.sqlite3`; the test database is created and destroyed automatically."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    170,
+    171
+   ],
+   [
+    "replace",
+    171,
+    174,
+    171,
+    174,
+    [
+     " and therefore need the `playwright install chromium` step above. If you are",
+     " offline or want to skip them, use `-m \"not e2e\"` to run the backend tests",
+     " only."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    176,
+    174,
+    176
+   ],
+   [
+    "replace",
+    176,
+    179,
+    176,
+    177,
+    [
+     "Simpler Stock Management is licensed under the GPLv3. See the LICENSE file for more details."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    183,
+    177,
+    181
+   ],
+   [
+    "replace",
+    183,
+    184,
+    181,
+    182,
+    [
+     "See the release notes for what changed."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    187,
+    182,
+    185
+   ],
+   [
+    "replace",
+    187,
+    188,
+    185,
+    186,
+    [
+     "Dan Bright - GitHub, <github@danbright.uk> (now, in this current version, 'authorship' is managing code generation by Anthropic's Claude Code Opus 5.5)."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

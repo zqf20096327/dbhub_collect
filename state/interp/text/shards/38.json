@@ -3802,5 +3802,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3bc607e9e874": {
+  "identity": {
+   "one_liner": "零数据访问的 PostgreSQL/Supabase/Neon 模式漂移与 RLS 审计 CLI",
+   "review": "pgseal 是一个 Go 编写的 CLI 工具，同时提供 GitHub Action。它以最小权限角色连接 PostgreSQL（含 Supabase、Neon），只读 pg_catalog 与 pg_stat 目录，不扫描用户表数据，用于检测 schema 漂移、RLS 暴露、迁移 SQL 风险与表新鲜度异常。每次运行记录零行访问的验证声明。基准数据由作者自测，依赖 README 所述环境。",
+   "highlights": [
+    "使用零 SELECT 权限角色，仅读取 pg_catalog.* 与 pg_stat_*，在只读事务中运行并输出零行访问验证",
+    "包含 7 条 RLS 审计规则与 9 条离线迁移 SQL 检查规则，支持 drift/rls/check-sql/watch 四种模式",
+    "提供 GitHub Action，下载固定版本二进制并校验 SHA-256，在 PR 中以单条 sticky 评论输出结果"
+   ],
+   "use_cases": [
+    "在 CI/PR 流程中检测 PostgreSQL、Supabase、Neon 数据库的 schema 漂移与 RLS 配置变化",
+    "对迁移 SQL 文件进行离线静态检查，识别如缺少 CONCURRENTLY、锁超时设置等模式",
+    "以 watch 模式定时监控表数据新鲜度与行数变化（如疑似 TRUNCATE）"
+   ]
+  },
+  "sha": "3bc607e9e874",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

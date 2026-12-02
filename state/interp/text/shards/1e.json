@@ -3524,5 +3524,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e1bd4dc5e4a1": {
+  "identity": {
+   "one_liner": "Go 编写的 OpenStreetMap 数据导入工具，将 PBF 文件导入 PostgreSQL/PostGIS",
+   "review": "Imposm 读取 OSM PBF 文件并写入 PostgreSQL/PostGIS，可配置 JSON 映射文件定义目标表结构，支持通过 imposm run 后台服务应用 OSM 差量更新。并行处理解析与写入，节点缓存基于文件型 key-value 存储。作者声明项目处于维护状态，聚焦依赖兼容性修复，不提供最终用户支持，也不再扩展新功能。",
+   "highlights": [
+    "支持 PBF 读取、PostGIS 写入及基于差量文件的自动数据库更新",
+    "支持自定义数据库 schema、标签过滤、值统一化及自动生成低分辨率概化表",
+    "提供单二进制部署（Linux x86_64 免额外依赖），可通过 GeoJSON 多边形限定导入范围"
+   ],
+   "use_cases": [
+    "为瓦片渲染或 WMS 服务准备 OSM 底图数据库",
+    "需要持续同步 OSM 变更（差量更新）的地图数据管线",
+    "按城市/州/国家等边界（GeoJSON 多边形）导入区域 OSM 数据"
+   ]
+  },
+  "sha": "e1bd4dc5e4a1",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b5575eb0fb7": {
+  "identity": {
+   "one_liner": "自托管剪贴板与文件中转服务，单 Go 进程加 Web 客户端，私有网络内多设备共享时间线",
+   "review": "Ferry 是一个自托管的剪贴板与文件传输服务：单个 Go 进程内置 Web 应用，将消息、设备身份存入 SQLite，上传文件存于本地 blob 目录，所有加入设备共享一条持久时间线。任何浏览器打开服务地址即可作为客户端，无账户体系；iOS/Android 原生应用为可选。通过 Docker Compose 部署，文件上限 64 MB 且不重新编码。默认仅监听回环地址，局域网监听需显式配置。",
+   "highlights": [
+    "单 Go 进程提供 Web 应用与 API，数据存储于 SQLite 与本地 blob 目录，浏览器即客户端，无需在设备上安装",
+    "设备以可选共享密码加入并获得可撤销 token；支持消息撤回、多选批量撤回与备份/恢复脚本",
+    "默认监听回环地址，LAN 与全接口监听为显式选项；支持 TLS 反向代理 origin 配置"
+   ],
+   "use_cases": [
+    "家庭或 homelab 私有网络内多设备间互发链接、文本、截图与文件（单文件上限 64 MB）",
+    "不想经过第三方服务器或创建云账户、又需要可回溯历史记录的设备间内容传递",
+    "通过 Docker 在一台常开电脑上部署，用二维码让手机扫码加入同一时间线"
+   ]
+  },
+  "sha": "4b5575eb0fb7",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6a23e0109d5": {
+  "identity": {
+   "one_liner": "自托管野外数据采集平台，用 Docker Compose 整合 Elasticsearch、PostgreSQL 及处理链。",
+   "review": "NYX 是面向在野外采集数据的机构的自托管数据平台，以 Docker Compose 打包表单采集、数据摄取、存储、分析与报表全链路，含 Vue.js 界面、Python REST API、Camel/Node-RED 数据管道、ActiveMQ、PostgreSQL 18、Elasticsearch 9 及 Kibana/Grafana/Jupyter/Jasper 报表等组件。运行需 Linux 主机至少 8GB 内存与 Docker Compose v2；仓库仅含部署与配置，属带演示凭据的模板，移动端已弃用。",
+   "highlights": [
+    "以单条 docker compose up -d 启动完整栈：TLS 由 certgen 首次启动生成自签名证书，.env 必须设置 PG_PASSWORD 与 AMQC_PASSWORD",
+    "内置 Camel ETL worker 清洗转换加载数据，Jasper 报表定时生成 PDF/XLS，ElastAlert 与集中日志用于监控",
+    "经 nginx/OpenResty 暴露 Kibana、Node-RED、Cerebro、Jupyter、Swagger UI 等路径，配置文件以 bind-mount 方式挂载，改配置只需重启容器"
+   ],
+   "use_cases": [
+    "在无可靠网络环境下采集表单数据并集中入库查询",
+    "搭建本地化或自有云上的数据摄取、分析仪表盘与定时报表栈",
+    "以 Docker Compose 模板为基础替换镜像标签定制应用行为"
+   ]
+  },
+  "sha": "c6a23e0109d5",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d27e80a773ef": {
+  "identity": {
+   "one_liner": "面向 Spring Boot 的事务性幂等库，将去重标记与业务数据在同一事务中原子提交。",
+   "review": "该库为 Spring Boot 应用提供事务性幂等能力：按 scope 和 key 预留去重标记，与业务写操作在同一本地事务中提交，重复请求被跳过，失败则回滚以便后续重试。支持 @Idempotent 注解和编程式 API，持久层为 JDBC（关系数据库）或 MongoDB 原生事务。使用要求受保护写操作与标记共享同一数据库资源和事务管理器；远程调用等外部副作用不在事务范围内，且需在既有事务之外调用。目标环境为 Java 17+ 与 Spring Boot 4.2，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "在同一本地事务中提交去重标记与业务数据，失败时整体回滚",
+    "提供 @Idempotent 注解与 IdempotencyOperations.execute 两种 API，支持多实例间通过共享数据库协调去重",
+    "支持 JDBC 与 MongoDB 持久化、标记过期与自动清理配置、可选 Micrometer 指标与分布式追踪，并提供 Spring Modulith 异步监听器保护与多命名实例配置"
+   ],
+   "use_cases": [
+    "消息重试或多实例并发消费场景下防止业务操作重复执行",
+    "Spring Modulith 事件驱动的模块监听器防重复投递",
+    "基于 PostgreSQL 或 MongoDB 的 Spring Boot 应用的幂等消费者实现"
+   ]
+  },
+  "sha": "d27e80a773ef",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6489a8db18b": {
+  "identity": {
+   "one_liner": "Auditstream 官网与文档站源码，基于 Astro 构建的静态站点",
+   "review": "该仓库包含 Auditstream 官方网站与文档的源码，使用 Astro 5 以静态输出方式构建，文档内容存放在 Content Collections 中，采用 Shiki 双主题代码高亮和 Pagefind 静态搜索。README 同时列出了组织内其他仓库的角色分工。运行要求 Node.js 22.12+ 与 pnpm 12+，构建产物 dist/ 可部署到 Cloudflare Pages、Netlify 或 GitHub Pages 等静态托管平台。",
+   "highlights": [
+    "文档内容通过 Astro Content Collections（src/content/docs/）组织管理",
+    "构建时集成 Shiki 双主题代码高亮与 Pagefind 静态搜索索引",
+    "提供 pnpm dev/check/build/preview 等标准开发与构建命令"
+   ],
+   "use_cases": [
+    "本地开发或预览 Auditstream 官网与文档站点",
+    "为 Auditstream 项目部署静态文档站到 Cloudflare Pages、Netlify 或 GitHub Pages",
+    "查阅组织仓库分工：Rust CLI 引擎、TypeScript 适配器及组织配置"
+   ]
+  },
+  "sha": "f6489a8db18b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

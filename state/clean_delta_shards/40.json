@@ -30689,5 +30689,692 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "6de10bbf6d41+2": {
+  "fn": "liustack/sqlite",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "SQLite driver for Go "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " The fastest cgo-free SQLite driver out there, fully compatible with Go's <code>database/sql</code>. Real-time backup to Cloudflare R2 built in keeps your app stable and reliable on a single VPS. Concurrent writes wait their turn, so <code>database is locked</code> means real overload, never bad luck. "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    8,
+    [
+     " English · 简体中文 ·",
+     " Benchmarks ·",
+     " How it works ·",
+     " Principles"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    20,
+    9,
+    16,
+    [
+     " Go Reference",
+     " test",
+     " License: MIT",
+     " Follow @liustack on X",
+     " CGO off",
+     " Not backed by Y Combinator",
+     " Users unknown"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    27,
+    16,
+    23
+   ],
+   [
+    "replace",
+    27,
+    33,
+    23,
+    29,
+    [
+     "|The worry|Measured|",
+     "|:--|:--|",
+     "|`database is locked`|256 goroutines writing for 30 s: 0 locked, mattn 273 (how)|",
+     "|One writer at a time|64 goroutines, `synchronous=FULL`: 57,966 writes/s, mattn 868 (group commit)|",
+     "|Data on one machine|Every commit is in R2 about a second later. A new machine goes on where the old one stopped, and a bad deploy rewinds to the second before it (replication)|",
+     "|cgo|No cgo, no C compiler, and reading one row by key takes 3.83 µs, mattn (cgo) 7.45 µs (benchmarks)|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    38,
+    29,
+    34
+   ],
+   [
+    "replace",
+    38,
+    39,
+    34,
+    35,
+    [
+     "While building Tifa, I wanted every app to deploy as one Go binary copied to a small VPS. The data had to live in SQLite, and CGO had to stay off, or there goes cross-compiling and the `scratch` image."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    46,
+    35,
+    42
+   ],
+   [
+    "delete",
+    46,
+    47,
+    42,
+    42
+   ],
+   [
+    "equal",
+    47,
+    49,
+    42,
+    44
+   ],
+   [
+    "replace",
+    49,
+    63,
+    44,
+    57,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row|22.9 µs|23.5 µs|26.9 µs|24.6 µs|",
+     "|Insert 1000 rows in a transaction|**1.45 ms**|1.67 ms|2.21 ms|1.88 ms|",
+     "|Read one row by key|**3.83 µs**|7.45 µs|9.39 µs|7.23 µs|",
+     "|Read 100k rows|**35.6 ms**|83.3 ms|79.1 ms|54.6 ms|",
+     "|Join and group|2.84 ms|2.87 ms|4.99 ms|4.82 ms|",
+     "|Find a user with 400 comments|**518 µs**|897 µs|1.13 ms|826 µs|",
+     "|Read 100 rows of 200 KB text|8.97 ms|**8.13 ms**|9.31 ms|9.30 ms|",
+     "|Read by key, 4 threads|**1.51 µs**|2.64 µs|3.72 µs|2.51 µs|",
+     "|Insert, 8 goroutines at once|**10.4 µs**|20.6 µs|25.9 µs|24.0 µs|",
+     "|Insert, 64 goroutines at once|**3.36 µs**|22.6 µs|30.5 µs|29.2 µs|",
+     "|Insert, 64 goroutines, `synchronous=FULL`|**31.1 µs**|4.77 ms|6.27 ms|1.48 ms|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    57,
+    58
+   ],
+   [
+    "delete",
+    64,
+    65,
+    58,
+    58
+   ],
+   [
+    "equal",
+    65,
+    67,
+    58,
+    60
+   ],
+   [
+    "replace",
+    67,
+    80,
+    60,
+    72,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row|6.02 µs|6.01 µs|7.29 µs|6.94 µs|",
+     "|Insert 1000 rows in a transaction|**472 µs**|548 µs|731 µs|588 µs|",
+     "|Read one row by key|**1.11 µs**|1.94 µs|2.78 µs|2.03 µs|",
+     "|Read 100k rows|**13.8 ms**|29.9 ms|30.0 ms|20.4 ms|",
+     "|Join and group|1.26 ms|**1.14 ms**|2.67 ms|1.85 ms|",
+     "|Find a user with 400 comments|**215 µs**|368 µs|559 µs|341 µs|",
+     "|Read 100 rows of 200 KB text|3.51 ms|3.38 ms|3.74 ms|3.58 ms|",
+     "|Read by key, 10 threads|**1.15 µs**|1.51 µs|1.75 µs|2.31 µs|",
+     "|Insert, 8 goroutines at once|**3.04 µs**|6.87 µs|8.07 µs|40.5 µs|",
+     "|Insert, 64 goroutines at once|**1.16 µs**|9.68 µs|9.70 ms|81.7 µs|"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    83,
+    72,
+    75
+   ],
+   [
+    "delete",
+    83,
+    84,
+    75,
+    75
+   ],
+   [
+    "equal",
+    84,
+    88,
+    75,
+    79
+   ],
+   [
+    "replace",
+    88,
+    99,
+    79,
+    90,
+    [
+     "|Benchmark|SQLite(C)|liustack/sqlite(direct)|liustack/sqlite(database/sql)|mattn(database/sql)|",
+     "|:--|--:|--:|--:|--:|",
+     "|1 thread, each reads one row by key|194k reads/s ±1%|**376k reads/s** ±2%|292k reads/s ±3%|103k reads/s ±2%|",
+     "|8 threads, each reads one row by key|1198k reads/s ±11%|**1351k reads/s** ±3%|1039k reads/s ±4%|450k reads/s ±4%|",
+     "|64 threads, each reads one row by key|1158k reads/s ±5%|**1357k reads/s** ±4%|990k reads/s ±5%|462k reads/s ±5%|",
+     "|1 thread, each reads one row by key, whole file in cache|244k reads/s ±1%|**733k reads/s** ±4%|488k reads/s ±3%|116k reads/s ±1%|",
+     "|8 threads, each reads one row by key, whole file in cache|1662k reads/s ±13%|**2404k reads/s** ±4%|1602k reads/s ±4%|499k reads/s ±5%|",
+     "|64 threads, each reads one row by key, whole file in cache|1375k reads/s ±9%|**2225k reads/s** ±6%|1405k reads/s ±5%|364k reads/s ±5%|",
+     "|8 threads read as above while 8 others write|1191k reads/s ±5%|1104k reads/s ±6%|689k reads/s ±4%|171k reads/s ±3%|",
+     "|8 threads, each inserts one row, while 8 others read|2006 writes/s ±33%|17122 writes/s ±20%|**25689 writes/s** ±15%|15926 writes/s ±3%|",
+     "|64 threads, each inserts one row, `synchronous=FULL`|857 writes/s ±3%|58543 writes/s ±4%|57966 writes/s ±4%|868 writes/s ±2%|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    90,
+    91
+   ],
+   [
+    "replace",
+    100,
+    103,
+    91,
+    92,
+    [
+     "Where another driver still wins: work that stays inside SQLite (the join), where this driver runs the same C but as Go assembly, and reading large text values. Why reads and many writers are faster, the versions of each driver, and how to run it all again are in docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    123,
+    92,
+    112
+   ],
+   [
+    "replace",
+    123,
+    138,
+    112,
+    113,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    140,
+    113,
+    115
+   ],
+   [
+    "replace",
+    140,
+    141,
+    115,
+    116,
+    [
+     " SQLite on its own starts a transaction as a reader, and its first write fails at once with `database is locked` when another connection holds the write lock or has committed since it read. A longer timeout does not help. `_txlock=deferred` in the name of the database gives that back."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    143,
+    116,
+    118
+   ],
+   [
+    "replace",
+    143,
+    144,
+    118,
+    119,
+    [
+     "When it can still come, and what to do then: database is locked."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    119,
+    120
+   ],
+   [
+    "delete",
+    145,
+    146,
+    120,
+    120
+   ],
+   [
+    "equal",
+    146,
+    150,
+    120,
+    124
+   ],
+   [
+    "replace",
+    150,
+    157,
+    124,
+    131,
+    [
+     "|Workload|liustack/sqlite|mattn (cgo)|modernc|ncruces|",
+     "|:--|--:|--:|--:|--:|",
+     "|Insert one row, 64 goroutines at once|13.4 ms|3.83 s|2.83 s|77.6 ms|",
+     "|Transactions, 64 goroutines, `_txlock=immediate`|27.4 ms|4.93 s|4.43 s|197 ms|",
+     "|Transactions, 64 goroutines, immediate, 2 ms of work in each|164 ms|5.01 s, 35 locked|5.01 s, 19 locked|1.52 s|",
+     "|Transactions, 64 goroutines, immediate, `synchronous=FULL`|101 ms|5.01 s, 266 locked|5.01 s, 252 locked|3.72 s|",
+     "|Transactions, 256 goroutines, immediate, 1 ms of work in each|330 ms|5.01 s, 273 locked|5.02 s, 244 locked|4.85 s|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    131,
+    132
+   ],
+   [
+    "replace",
+    158,
+    161,
+    132,
+    133,
+    [
+     "A transaction here reads two rows and updates them, and the work inside it holds the write lock. The cases, the median and the writes per second are in docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    172,
+    133,
+    144
+   ],
+   [
+    "replace",
+    172,
+    179,
+    144,
+    145,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    193,
+    145,
+    159
+   ],
+   [
+    "replace",
+    193,
+    194,
+    159,
+    160,
+    [
+     "Settings, how far behind the copy is, and its limits: Replication."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    201,
+    160,
+    167
+   ],
+   [
+    "replace",
+    201,
+    202,
+    167,
+    168,
+    [
+     "Go 1.26.6 to 1.27 (see Moving to a new Go). linux, darwin and windows, on amd64 and arm64."
+    ]
+   ],
+   [
+    "equal",
+    202,
+    213,
+    168,
+    179
+   ],
+   [
+    "replace",
+    213,
+    215,
+    179,
+    181,
+    [
+     "- **WAL mode**, so readers and the writer do not wait for each other. The mode stays in the file, and the latest commits are in `app.db-wal` beside it: a copy of `app.db` alone can miss them, so back up with `VACUUM INTO` or the backup built in. A file that cannot be converted, as one in a directory that cannot be written, opens in the mode it has. Every program that opens the file must run on the same machine, so WAL is not for a file on a network disk: `_pragma=journal_mode(delete)` keeps SQLite's rollback journal.",
+     "- **`BEGIN IMMEDIATE`**, so a transaction waits its turn for the write lock (see Concurrent writes without `database is locked`). Start a transaction that only reads with `sql.TxOptions{ReadOnly: true}`."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    221,
+    181,
+    187
+   ],
+   [
+    "replace",
+    221,
+    222,
+    187,
+    188,
+    [
+     "The name is a file, `:memory:` or a SQLite URI. To choose otherwise, say so in the name: `_pragma=name(value)` runs a PRAGMA on every new connection (`file:app.db?_pragma=synchronous(NORMAL)`, or `_pragma=journal_mode(delete)` for a rollback journal), and `_txlock=deferred` starts transactions as SQLite does. What you set on `db` afterwards holds too: writes that come at the same time are committed together only when each has a connection, so a program with more than 128 goroutines writing at once writes more with a larger pool (`db.SetMaxOpenConns(256)` and `db.SetMaxIdleConns(256)`), at 2 MB more for each connection that reads. The rest is on pkg.go.dev."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    225,
+    188,
+    191
+   ],
+   [
+    "replace",
+    225,
+    226,
+    191,
+    192,
+    [
+     "An error from SQLite is a `*sqlite.Error`. `errors.As` gets it, and `Code()` and `ExtendedCode()` give its result code, as `sqlite.BUSY` or `sqlite.CONSTRAINT_UNIQUE`."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    239,
+    192,
+    205
+   ],
+   [
+    "replace",
+    239,
+    240,
+    205,
+    206,
+    [
+     "Common functions come ready in packages under `ext/`: `regexp` (the `REGEXP` operator, `regexp_like`, `regexp_substr`, `regexp_replace`), `uuid`, `hash` (md5, sha1, sha256, sha512, crc32), `stats` (variance and standard deviation), `unicode` (upper and lower case and a case-blind collation for every script), `csv` (a CSV file as a table), `series` (`generate_series`) and `vec` (vector distances, to find the rows nearest to an embedding). Each is one option, and `sqlite.Join` hands several over as one:"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    245,
+    206,
+    211
+   ],
+   [
+    "replace",
+    245,
+    246,
+    211,
+    212,
+    [
+     "Full-text search (FTS5), the spatial index (R*Tree), the math functions and `median` and `percentile` (percentile) are built in, with nothing to import. The math functions give the same bits on every target."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    252,
+    212,
+    218
+   ],
+   [
+    "replace",
+    252,
+    253,
+    218,
+    219,
+    [
+     "- **Many writers stop waiting on each other.** When goroutines write at the same time, the driver runs their autocommit `INSERT`, `UPDATE` and `DELETE` statements as one transaction and commits once. Each call still gets its own error, `LastInsertId` and `RowsAffected`, and returns only after the commit, so nothing is less durable. When one statement fails so badly that SQLite rolls back the whole transaction (an IO error, `ON CONFLICT ROLLBACK`, a context that ends while it runs), the statements merged before it fail with `ABORT_ROLLBACK`, and none runs twice. Transactions you open yourself are never merged. The rules"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    255,
+    219,
+    221
+   ],
+   [
+    "replace",
+    255,
+    256,
+    221,
+    222,
+    [
+     "- **Real-time backup is built in.** Every commit reaches S3, R2 or MinIO about a second later, from inside your program. See Real-time backup to S3."
+    ]
+   ],
+   [
+    "equal",
+    256,
+    259,
+    222,
+    225
+   ],
+   [
+    "replace",
+    259,
+    260,
+    225,
+    226,
+    [
+     "- **Tifa builds on it.** Apps made with `tifa new`, from Tifa, the full-stack Go framework, keep their data in this driver."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    263,
+    226,
+    229
+   ],
+   [
+    "replace",
+    263,
+    264,
+    229,
+    230,
+    [
+     "- **The numbers show where it loses.** The tables above keep the rows where another driver is faster, and docs/benchmarks.md says how each run was taken and what else ran on the machine."
+    ]
+   ],
+   [
+    "equal",
+    264,
+    268,
+    230,
+    234
+   ],
+   [
+    "replace",
+    268,
+    269,
+    234,
+    235,
+    [
+     "- No loadable extensions: SQLite is built without `load_extension`, as the engine is Go assembly with nothing to load a C library into. Built in instead: JSON, FTS5 (full-text search), R*Tree, the math functions and `median` and `percentile`, all compiled into the engine. The packages of `ext/` add regexp, uuid, hash, stats, unicode, csv, series and vec, and `sqlite.WithFunction` adds functions of your own in Go (Use)."
+    ]
+   ],
+   [
+    "equal",
+    269,
+    275,
+    235,
+    241
+   ],
+   [
+    "replace",
+    275,
+    291,
+    241,
+    257,
+    [
+     "|Doc|Read it when|",
+     "|:--|:--|",
+     "|Principles|You want to know what the driver promises, what it cannot, and what it will not trade for speed|",
+     "|Benchmarks|You want the full numbers, or to run them on your machine|",
+     "|Architecture|You want to know how C becomes Go assembly, or how group commit works|",
+     "|database is locked|A write got `database is locked`, or you want to know how to write transactions so that none does|",
+     "|A WAL that grows|The `-wal` file is large or keeps growing, or your program holds reads open for long|",
+     "|Group commit|You want to know which concurrent writes merge, and what error each gets when one fails|",
+     "|Statement cache|You want to know which statements the driver keeps for you, and why a kept one never reads something stale|",
+     "|Replication|You want a copy of the database in S3, R2 or MinIO, or to restore one|",
+     "|A queue in the database|You want to send emails or call webhooks in the background, and not lose one when the process dies|",
+     "|The queue beside RabbitMQ, BullMQ and honker|You want to know whether one table in the database is enough, with no RabbitMQ and no Redis|",
+     "|When every core is busy|A read or a write waits tens of milliseconds or more now and then, or you run on one core or two|",
+     "|Upstream|You want to know which SQLite it is, or how it moves to a new one|",
+     "|Changelog|You want to know what a release changed before you upgrade|",
+     "|Testing, Commits|You are about to change the code|"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    294,
+    257,
+    260
+   ],
+   [
+    "replace",
+    294,
+    295,
+    260,
+    261,
+    [
+     "Issues are welcome any time: open one. Tell us what you built, where it hurt, and what should come next. What changes in the driver and what comes next are shared on X: **@liustack**."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    297,
+    261,
+    263
+   ],
+   [
+    "replace",
+    297,
+    305,
+    263,
+    264,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    306,
+    264,
+    265
+   ],
+   [
+    "replace",
+    306,
+    315,
+    265,
+    266,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    320,
+    266,
+    271
+   ],
+   [
+    "replace",
+    320,
+    324,
+    271,
+    272,
+    [
+     "MIT for the code of this repository. SQLite is in the public domain, and musl's code keeps its MIT license. NOTICE.md says which license covers which path."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

@@ -3672,5 +3672,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8485a0e2d6bf": {
+  "identity": {
+   "one_liner": "将 EduVulcan 电子日志数据接入 Home Assistant 的插件",
+   "review": "Vultron 是一个 Home Assistant 插件（也支持 Docker 部署），用于从 EduVulcan.pl 电子日志读取成绩、消息、课程表、考勤等数据，并以传感器和 Lovelace 卡片形式呈现，面向家长和学生。它通过无头 Chromium 浏览器每 40-60 分钟模拟登录抓取数据，或可选通过移动 API 每 15 分钟获取；支持多子女账户与幼儿园账户。README 明确指出使用该项目违反 EduVulcan.pl 服务条款，且安装前需先在网页端完成登录并接受新条款。",
+   "highlights": [
+    "提供两种数据获取方式：默认以 Selenium 无头浏览器模拟登录（40-60 分钟随机间隔），或可选 mobile_api 模式（每 15 分钟，最低 10 分钟）通过注册设备并以 RSA 签名请求读取移动 API",
+    "支持多学生账户自动检测，每个孩子生成独立传感器集；包含课程表、成绩、考勤、消息、事件日程、家长会、幼儿园账户（含出勤记录、食谱）等数据模块，并提供配套 JavaScript Lovelace 卡片",
+    "内置调度控制：工作日随机间隔抓取、周末固定时段抓取、夜间 01:00-05:59 暂停；连续两次登录被拒后停止登录尝试以避免账户锁定，并提供 SQLite 本地数据库（vultron.db）与实体大小监控（16384 字节上限告警）"
+   ],
+   "use_cases": [
+    "使用 EduVulcan 电子日记系统的家庭，希望在 Home Assistant 中以传感器和卡片形式查看子女的成绩、消息、课程表与考勤",
+    "需要 Docker 独立部署或 Home Assistant 插件（add-on）方式运行的场景，README 提供两种安装形态",
+    "GPE 格但斯克（Gdańsk）账户用户，可通过 provider: gdansk 选项接入该地区平台数据"
+   ]
+  },
+  "sha": "8485a0e2d6bf",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a57a623a9fe0": {
+  "identity": {
+   "one_liner": "管理达梦数据库独立 Rust 插件的 Cargo 生态命令行工具",
+   "review": "dm-cli 是一款用 Rust 编写的插件管理器，用于下载、编译、安装和升级达梦数据库的独立 Rust 插件程序。支持从 GitHub 仓库或本地可执行文件两种安装来源，插件索引存储在 DuckDB 数据库中，可用 SQL 直接查询。命令用法参照 Homebrew 手册设计，遵循 XDG 目录规范。安装期间会执行仓库的 Cargo 构建代码，文档提示用户应选择信任的来源。",
+   "highlights": [
+    "支持从 GitHub 仓库（可固定提交、指定包和二进制目标）或本地可执行文件两种方式安装插件",
+    "插件索引写入 DuckDB 数据库，支持用 DuckDB CLI 只读查询 plugins 表",
+    "提供 update/upgrade 命令刷新与升级插件，支持 --dry-run 预览、批量升级时单个失败保留原安装并继续"
+   ],
+   "use_cases": [
+    "从 GitHub 源码或本地二进制安装达梦数据库 Rust 插件并管理版本升级",
+    "用 SQL 直接查询已安装插件清单、来源、版本和 Git 提交信息",
+    "需要固定插件提交版本或按语义化版本升级本地文件来源插件的场景"
+   ]
+  },
+  "sha": "a57a623a9fe0",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

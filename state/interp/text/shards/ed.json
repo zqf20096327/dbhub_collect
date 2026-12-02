@@ -3200,5 +3200,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "507ce2ecf903": {
+  "identity": {
+   "one_liner": "单 Go 二进制的分布式自托管拨测监控系统，支持47种检查类型。",
+   "review": "SolidPing 是一个自托管的分布式在线状态监控系统，以单个 Go 二进制或 Docker 容器运行，默认使用 SQLite 存储数据（位于 /data 卷），生产环境可通过环境变量切换到 PostgreSQL，首次启动自动执行迁移并打印一次性管理员密码。它面向需要监控服务可用性的运维人员，提供 HTTP/TCP/数据库/消息队列/浏览器等检查、状态页与值班升级机制，并可在多区域部署 worker。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持 47 种检查类型，涵盖 HTTP、TCP/UDP/ICMP、DNS、SSL 证书、多种数据库与消息队列，以及无头浏览器和沙箱 JavaScript 脚本检查",
+    "支持多区域 worker 和私有 agent 部署，提供状态页、事件管理与值班升级功能",
+    "可通过 Docker、二进制、Homebrew/winget/Scoop、Helm chart 及多个托管平台方式安装，配置项均为 SP_ 前缀环境变量"
+   ],
+   "use_cases": [
+    "对网站、API、数据库、消息队列等多种服务进行可用性巡检并接收告警",
+    "利用 heartbeat 检查监控 cron 任务或 CI 流水线是否按时执行",
+    "需要面向外部发布服务状态页并管理事件与值班升级流程的团队"
+   ]
+  },
+  "sha": "507ce2ecf903",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42ac7d84e244": {
+  "identity": {
+   "one_liner": "基于 Zig 编写的零依赖内存键值缓存系统，支持分片存储、TLS 与 AOF 持久化。",
+   "review": "zcached 是用 Zig 编写的内存键值缓存服务器，协议类似 Redis，面向需要快速读写数据的应用。运行时采用自定义 std.Io 反应器（Linux 用 io_uring、macOS 用 kqueue），连接以协程方式运行；存储按 Fabric 哈希分片（默认 16 片），支持快照与 AOF 恢复。明文使用无第三方依赖，TLS 功能需 OpenSSL；分片数在创建后固定，写入达到内存上限后会被拒绝。",
+   "highlights": [
+    "支持字符串、整数、浮点、布尔、null、数组、映射与集合类型的值存储，密钥可通过 EX/PX/EXPIRE 设置过期并随持久化恢复",
+    "网络层基于 Zig std.Io 反应器（io_uring/kqueue），每个 worker 线程运行协程连接，支持可取消任务、背压与管道批量处理",
+    "提供快照与 AOF 两种持久化及组合恢复，附带 C 与 Zig 客户端库（支持 TLS、认证、重连退避）和 zcached-cli 工具"
+   ],
+   "use_cases": [
+    "需要内存键值缓存以加快数据读取与存储的应用服务",
+    "需要在传输层启用 TLS 加密与客户端证书验证的部署环境",
+    "需要快照/AOF 持久化与重启后数据恢复的缓存场景"
+   ]
+  },
+  "sha": "42ac7d84e244",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

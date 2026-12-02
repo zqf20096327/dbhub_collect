@@ -3773,5 +3773,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ee886f0263bf": {
+  "identity": {
+   "one_liner": "以库形式嵌入后端的关系型数据库，支持实时查询、协作富文本与本地优先客户端。",
+   "review": "Jazz 是一个可作为库导入后端的关系型数据库，提供表、blob、持久流、协作富文本和声明式权限，数据存储在部署平台的存储上，无需单独运行数据库服务器。服务器和客户端组件均可发起实时查询，客户端可切换为本地优先模式，在设备上运行同一 Rust 引擎。当前为 2.0 beta 版本，采用 MIT 许可证。",
+   "highlights": [
+    "提供表、blob、持久流、协作富文本和声明式权限",
+    "支持浏览器、移动端、后端客户端在自己域名上实时同步查询",
+    "客户端可运行相同的 Rust 引擎实现本地优先与离线使用"
+   ],
+   "use_cases": [
+    "在自有云平台部署后端并以内嵌库方式使用数据库",
+    "需要在组件中直接进行实时同步查询的 Web 与移动应用",
+    "需要离线使用与即时读取的本地优先应用开发"
+   ]
+  },
+  "sha": "ee886f0263bf",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4816e2b096a8": {
+  "identity": {
+   "one_liner": "跨平台 SQL Server 执行计划分析器，解析 .sqlplan 并按 30 条规则输出警告，含 CLI、GUI 与内置 MCP 服务器。",
+   "review": "PerformanceStudio 是一个 MIT 许可的 SQL Server 执行计划分析工具，解析 .sqlplan XML 并检测内存授予过大、行数估算偏差、缺失索引、TempDB 溢出、隐式转换等问题，每条警告附严重级别与节点 ID。它提供 Avalonia 桌面 GUI 与 dotnet tool 安装的 CLI（需 .NET 10 运行时），并内置 MCP 服务器供 AI 客户端调用分析；文件分析无需连接 SQL Server，仅在线捕获计划时需要实例。",
+   "highlights": [
+    "提供 30 条分析规则，检测缺失索引、参数嗅探、隐式转换、并行倾斜等问题，每条警告包含 Info/Warning/Critical 严重级别与算子节点 ID",
+    "支持 CLI（planview 命令，JSON/紧凑输出，可装为 .NET 全局工具）、桌面 GUI（查询编辑器、计划树、计划对比、Query Store 集成）与内置 stdio MCP 服务器",
+    "MCP 服务器可通过环境变量 PLANVIEWER_OUTPUT_FORMAT=gcf 启用有损性受控的紧凑输出，仅在可无损解码且体积更小时重编码；离线分析 .sqlplan 文件无需连接 SQL Server"
+   ],
+   "use_cases": [
+    "离线分析从 SSMS 等工具保存的 .sqlplan 文件，获取逐条语句的警告与可执行的 CREATE INDEX 语句",
+    "在 CI 管道中以固定版本安装 planview 工具，对计划文件进行自动化分析",
+    "通过内置 MCP 服务器让 Claude Code 等 AI 客户端读取已加载计划、识别警告、建议索引或对比计划"
+   ]
+  },
+  "sha": "4816e2b096a8",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

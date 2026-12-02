@@ -3394,5 +3394,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ee18a05731f1": {
+  "identity": {
+   "one_liner": "存储 Allure 测试结果、生成 Allure 2 报告并通过 REST API 与 Web UI 提供访问的 Spring Boot 服务",
+   "review": "该服务用于接收、存储和管理 Allure 2 格式的测试结果并生成报告，通过 REST API 和服务端渲染的 Web UI 提供访问，测试自动化团队可用其集中管理多项目的测试报告。运行需 Java 25，支持 H2 与 PostgreSQL；认证始终开启，首次启动使用默认 admin 账户且须先轮换密码才能访问 REST API。",
+   "highlights": [
+    "仅接受 Allure 2 适配器产出的 allure-results zip 归档上传，不支持 Allure 1 XML 与 Allure 3 输入",
+    "提供 Swagger(OpenAPI) 文档、基于 X-API-Token 头的 API 认证，以及 GUEST/USER/ADMIN 三级角色控制",
+    "提供 Docker 镜像（Docker Hub 与 GHCR）和 Helm chart，数据库凭据通过 Kubernetes secret 注入，支持 H2 与 PostgreSQL"
+   ],
+   "use_cases": [
+    "CI 流水线通过 API 上传 allure-results 并按 path 分组生成与访问最新报告",
+    "在 Kubernetes 中通过 Helm chart 部署集中式测试报告服务",
+    "通过 Web UI 管理用户、API token 与报告访问权限"
+   ]
+  },
+  "sha": "ee18a05731f1",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

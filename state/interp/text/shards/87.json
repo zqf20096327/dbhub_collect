@@ -3215,5 +3215,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec60369a94ca": {
+  "identity": {
+   "one_liner": "将向量搜索能力嵌入 SQLite 的跨平台 C 扩展",
+   "review": "SQLite-Vector 是一个 SQLite 扩展，通过加载方式为嵌入式数据库添加向量搜索功能。向量以 BLOB 形式存于普通表，无需虚拟表和预建索引，支持 Float32/Float16/Int8/1Bit 及 TurboQuant 2/3/4-bit 量化，距离计算使用 SIMD 内核。提供各平台预编译二进制和 WASM 版本，可通过 .load 或 load_extension 加载，适用于已有 SQLite 应用的开发者在端侧或服务器上运行向量检索。",
+   "highlights": [
+    "向量直接以 BLOB 存储在普通表中，无需虚拟表与预索引阶段",
+    "支持 Float32、Float16、BFloat16、Int8、UInt8、1Bit 与 TurboQuant 2/3/4-bit 量化，通过 SIMD 距离内核实现全量扫描",
+    "默认内存占用约 30MB，提供 Linux/macOS/Windows/Android/iOS 预编译二进制及 WASM 版本"
+   ],
+   "use_cases": [
+    "在移动端、浏览器（WASM）或边缘设备上离线运行向量检索",
+    "在现有 SQLite 应用中为表中的向量列添加相似度搜索",
+    "以 SQL 语句执行量化扫描（如 vector_quantize 与 qtype=TURBO）进行低内存占用的大规模向量查询"
+   ]
+  },
+  "sha": "ec60369a94ca",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de29cfaa1f91": {
+  "identity": {
+   "one_liner": "单文件嵌入式双时态图数据库，以 Datalog 查询并支持时间回溯",
+   "review": "Minigraf 是用 Rust 编写的单文件嵌入式图数据库，以 EAV 事实存储关系数据，使用 Datalog 查询，每个事实同时携带事务时间与有效时间，可重建任意历史时点的知识状态。通过 crates.io、PyPI、npm、Maven Central、SwiftPM、C FFI 等发布，浏览器端为实验性 WASM 绑定。设计上不提供分布式、客户端-服务器模式，目标规模为 100 万节点以下；v2.x 存在同事务写入多值属性可能只读回单值的已知问题（#371），v3.0.0 计划通过更改文件格式修复。",
+   "highlights": [
+    "双时态模型：每个事实包含事务时间与有效时间，可查询任意历史时点",
+    "支持 Datalog 查询、递归规则及 :over 窗口函数（sum/count/min/max/avg/rank/row-number）",
+    "支持预编译语句（$slot 绑定令牌），解析与规划一次、多次执行"
+   ],
+   "use_cases": [
+    "AI 代理记忆：存储信念、更正且保留历史，回放过往状态用于审计",
+    "移动端离线优先存储：支持追溯更正数据且保留原始记录",
+    "与向量库组合的 GraphRAG 模式：图库负责关系、记录者与时间 T 时的信念状态查询"
+   ]
+  },
+  "sha": "de29cfaa1f91",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce8509597ec6": {
+  "identity": {
+   "one_liner": "面向 DNF90 official-24.9 客户端的 Go 游戏服务端，Docker Linux 部署 + MariaDB 存档。",
+   "review": "ServerS5A3 是用 Go 编写的 DNF90 Linux 游戏服务端源码仓库，面向持有 official-24.9 配套客户端与 PVF 的搭建者，需在装有 Docker 与 Python 3.10+ 的 Linux 服务器上运行游戏服务与 MariaDB。关键机制是通过 deploy/docker 配置生成器与 runtime/docker/instance.json 的运行开关控制玩法（如 tournament 仅接受 vendor 值）；大量玩法开关在源码中默认关闭，裸跑二进制会导致功能异常。构建脚本仅产出可执行文件，不生成运行配置。",
+   "highlights": [
+    "提供 Docker 镜像、实例配置生成器 manage.sh/manage.py、推荐开关预设包与 120 频道外部 ETC 校验",
+    "实现账号登录令牌、频道引导、组队 UDP 中继、副本战斗协议，以及角色、背包、拍卖、公会等模块的 MariaDB 增量事务",
+    "支持通过 build.sh/build.bat 跨平台构建，产物含 DNF90Server、DNF90Control 与预检工具 DNF90Doctor，并提供本地按范围验证脚本"
+   ],
+   "use_cases": [
+    "在 Linux 服务器上用 Docker 自建 DNF90 游戏服务与 MariaDB 存档环境",
+    "让 Windows 玩家通过 PurpleMagic 登录器或 SSH 端口转发接入局域网/公网游戏服",
+    "基于 4 核 16 GiB 同机混跑配置或百人负载维护场景做实例开关与表结构调优"
+   ]
+  },
+  "sha": "ce8509597ec6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab97fd0abb02": {
+  "identity": {
+   "one_liner": "Go 实现的 SQL 随机模糊测试工具，基于 BNF 语法生成 SQL 并比对结果",
+   "review": "go-randgen 用 yy/zz 语法文件（BNF 形式）随机生成 SQL，供数据库测试者对两个 DSN 执行相同 SQL 并 dump 结果不一致项。它提供 gentest、gendata、gensql、exec 子命令，无需连接数据库也可仅生成 SQL；兼容 MySQL randgen 的 yy 语法（不含内嵌 Perl），以 Lua 代码块替代 Perl。内置 SQL 执行安全策略与受限 Lua 环境，输出文件以 0600 权限创建。",
+   "highlights": [
+    "支持 yy/zz BNF 语法文件生成 SQL，内置 zz 文件且可离线生成",
+    "exec 命令可在两个 DSN 上执行同一批 SQL 并 dump 结果不一致的语句，默认无序比较，支持 --order 逐字节比较",
+    "内置 SQL 安全策略与受限 Lua 沙箱（禁文件/进程访问，单代码块 1 秒时限），输出文件限定 0600 权限"
+   ],
+   "use_cases": [
+    "对两个数据库实例执行随机 SQL 并自动发现执行结果不一致的语句",
+    "仅需批量生成测试用 SQL/DDL、DML 数据脚本而不连接数据库",
+    "复用 MySQL randgen 的 yy 语法文件（不含内嵌 Perl 代码）进行模糊测试"
+   ]
+  },
+  "sha": "ab97fd0abb02",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9381a4ec17dc": {
+  "identity": {
+   "one_liner": "自托管家庭藏书编目系统，支持条码扫描与 AI 拍照批量入库",
+   "review": "Shelf 是一个用于管理个人藏书的自托管编目应用，覆盖书籍、音乐、影视、游戏和桌游。用户可通过摄像头或 USB/蓝牙扫码枪录入条码，或拍摄整架书由视觉模型识别批量导入；元数据来自 Open Library、TMDb、IGDB、BoardGameGeek 等数据源。技术栈为 FastAPI + SQLite + HTMX，单 Docker 容器运行，数据不出本地网络。提供 8 种扫描模式、借出追踪、书架盘点、重复记录合并、回收站与基于 ISBNdb 的估值报告。",
+   "highlights": [
+    "条码扫描与拍照批量录入：支持手机摄像头、USB/蓝牙扫码枪，视觉模型可用 Anthropic API、OpenAI 兼容接口或本地 Ollama",
+    "多数据源级联元数据查询：Open Library、Hardcover、Google Books，并按 ISBN 前缀路由至 DNB、BnF、SBN、BNE、NeoDB 等国家书目",
+    "多用户与多图书馆：邀请链接分享角色权限，单服务器可托管多个相互独立的馆藏"
+   ],
+   "use_cases": [
+    "为家庭藏书（书籍、影音、游戏、桌游）建立统一的本地编目与借出记录",
+    "批量盘点书架：拍照导入、库存审计、重复记录合并与缺失标记",
+    "离线场景使用：PWA 离线店铺模式，适合家庭服务器/ Homelab 环境"
+   ]
+  },
+  "sha": "9381a4ec17dc",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "889a751fc15b": {
+  "identity": {
+   "one_liner": "自托管的 AI 智能体发布工作区，经 MCP 写入交互式内容",
+   "review": "Serangkai 是一个单容器自托管工作区，AI 智能体通过内置 MCP（支持 OAuth 2.1、设备码和 API 令牌三种接入方式）向其写入报告、仪表盘、HTML 应用和图表，用户在网页端浏览、编辑和分享这些名为 rangka 的内容。默认使用 SQLite 和本地文件，每个实例只有一个所有者账户，无注册页面；数据存储在挂载的 /data 卷中，MIT 协议开源。",
+   "highlights": [
+    "内置 MCP 端点 /api/mcp，智能体经 OAuth 2.1（PKCE）、设备码或作用域 API 令牌接入，权限分 read/write/full 且令牌可撤销",
+    "Markdown 经 Comark 与 Selaras 渲染为表格、标注卡、选项卡、Mermaid 图和 TanStack 图表，HTML 内容在沙箱 iframe 中运行",
+    "单容器部署，默认 SQLite 与本地文件，可选 Turso、S3 兼容存储或 Cloudflare Workers，含文件夹、搜索、版本历史与分享链接"
+   ],
+   "use_cases": [
+    "让智能体生成的报告、仪表盘和小工具持久保存并可通过链接分享",
+    "为智能体提供可读写的工作区，使用 OAuth 2.1 与作用域令牌控制权限",
+    "自托管部署，避免外部服务依赖，数据保留在本地或自有存储中"
+   ]
+  },
+  "sha": "889a751fc15b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

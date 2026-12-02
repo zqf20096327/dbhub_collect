@@ -2996,5 +2996,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9a6302a92c21": {
+  "identity": {
+   "one_liner": "管理 Steam 机器人账户并追踪其库存价值的 Web 应用。",
+   "review": "这是一个用于管理 Steam 机器人（交易或存储账户）并集中追踪其库存价值的 Web 应用，面向需要管理多个 Steam 账户的用户。前端为 Angular 22（signals、Material 3），后端为 NestJS 12 + TypeORM + PostgreSQL，以单服务形式部署在 Railway。登录通过 Steam OpenID 2.0 完成，应用不存储密码；库存按页（每页 2000 项）从 Steam 导入；价格仅覆盖 CS2 物品（来源为 market.csgo.com，每 6 小时同步，EUR）。项目创建于 2019 年，2026 年借助 AI 升级了依赖、重构代码并补充测试。本地运行需 Node.js 26、npm 11 与 Docker。",
+   "highlights": [
+    "通过 Steam OpenID 2.0 登录，应用不存储密码；JWT 存于 localStorage 并以 Bearer 头发送",
+    "按 AppID/ContextID 导入任意公开 Steam 库存（CS2、Dota 2、TF2 等），大库存按每页 2000 项分页获取，刷新时先取新数据再替换",
+    "CS2 物品价格来自 market.csgo.com 价格表（EUR），每 6 小时同步；其他游戏物品无价格来源"
+   ],
+   "use_cases": [
+    "集中管理多个 Steam 交易/存储机器人账户及其 SteamID64、交易链接、2FA 状态等信息",
+    "追踪按游戏（AppID/ContextID）导入的公开库存物品数量与 CS2 物品总价值",
+    "需要基于角色的多用户管理场景，如普通用户管理自己的机器人、管理员管理全部用户"
+   ]
+  },
+  "sha": "9a6302a92c21",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e48f29ef44f6": {
+  "identity": {
+   "one_liner": "Windows 桌面素材管理器，以索引不搬文件方式管理本地素材库",
+   "review": "AssetManager 是一个基于 Tauri v2 + React + Rust 的 Windows 桌面素材管理器。它只对原文件建 SQLite 索引而不移动文件，支持 JPG/PSD/RAW 等多格式缩略图、标签分组、基于内容指纹（xxh3-128）的快照、无限画布灵感板和截图标注，标签数据存于库内 .AssetManager/ 目录。仅支持 Windows 10/11 x64，版本号仍为 0.x，数据结构可能变动。",
+   "highlights": [
+    "索引式管理：不移动原文件，所有拖出、复制、打开操作作用于磁盘原文件，索引存于本地 SQLite",
+    "多格式缩略图管线：支持 JPG/PNG/WebP/AVIF/HEIC、PSD/PSB、AI/EPS、SVG/WMF/EMF、各厂 RAW、PDF",
+    "快照以文件内容指纹（xxh3-128）为身份，改名或换目录后导入仍可匹配，支持合并/差集与导出清单或打包"
+   ],
+   "use_cases": [
+    "管理磁盘上大量分散在不同文件夹的设计素材（含 PSD/RAW 等格式），需要浏览和打标签",
+    "用内容指纹快照做素材集合的记录与找回，或导出清单/打包",
+    "截图选区、标注与贴图对比场景，配合 F1/F3 快捷键工作流"
+   ]
+  },
+  "sha": "e48f29ef44f6",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3801,5 +3801,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fd80cc783cca": {
+  "identity": {
+   "one_liner": "为 AI 编码代理提供跨会话持久记忆的工具，自动记录、压缩并回注上下文",
+   "review": "Claude-Mem 通过伴随运行的观察代理记录编码代理会话内容，经 AI 压缩后在新会话开始时注入紧凑索引，需要时再检索详情。数据默认存于本机 ~/.claude-mem。支持 Claude Code、Codex、OpenCode 等多种代理，部分代理仅支持记忆搜索。通过 npx claude-mem install 安装，观察者功能含 30 天试用，可选自备模型密钥跳过登录。",
+   "highlights": [
+    "运行伴随代理记录会话，压缩为分层索引并在新会话注入，仅按需打开详情",
+    "提供 mem-search 三步搜索（索引、时间线、详情）查询项目历史，观察条目含可引用 ID",
+    "支持 <private> 标签排除存储，遥测可通过 telemetry disable 关闭"
+   ],
+   "use_cases": [
+    "多会话编码项目中让代理延续此前工作上下文，避免重复读文件和重问问题",
+    "跨多个代理工具（如 Claude Code 与 OpenCode）共享同一份项目记忆",
+    "团队协作中按成员选择性共享发现与工作列表"
+   ]
+  },
+  "sha": "fd80cc783cca",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3af386efddac": {
+  "identity": {
+   "one_liner": "本地优先的视频知识库，将视频转录为带时间轴原文并提供跨视频检索问答",
+   "review": "ViNote 是一个开源的本地优先视频知识库应用，支持粘贴 B 站、YouTube、抖音链接或本地文件，生成带时间轴的转录原文、AI 总结、知识卡片和思维导图，并提供基于 BM25 与向量混合检索的跨视频问答与出处回放。运行时需在设置页填入 OpenAI 兼容的模型地址；转录、播放、导出等基础功能不依赖模型。支持 SQLite 或 PostgreSQL + pgvector 存储，后台任务要求单进程运行。适合把视频作为学习或调研资料、希望数据留在本机的用户。",
+   "highlights": [
+    "支持 B 站（含分 P 整套课程）、YouTube、抖音链接及本地音视频/字幕文件导入，转录时逐条生成带时间点的笔记",
+    "采用 BM25 + 向量混合检索（RRF 融合），回答标注来源视频和时间点，可点击回放对应片段",
+    "数据存储于本地 temp/ 目录，支持 SQLite 默认或 PostgreSQL + pgvector，Docker 一条命令部署"
+   ],
+   "use_cases": [
+    "将整套视频课程导入为可检索的学习资料库，配合间隔复习的知识卡片",
+    "跨多个视频提问并定位到原片具体时间点的研究/调研场景",
+    "团队或个人自托管部署，数据保留在本机的视频素材沉淀库"
+   ]
+  },
+  "sha": "3af386efddac",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9af8e6f16eab": {
+  "identity": {
+   "one_liner": "本地优先的项目管理工具，以单二进制+SQLite提供CLI、Web UI与AI代理技能",
+   "review": "Pad 是一个用 Go 编写的本地项目管理工具，通过单个二进制在本地运行，数据存于 SQLite，提供 CLI、localhost Web UI 和面向 AI 编码代理的 /pad 技能，支持 Claude Code、Cursor、Codex 等工具。内置任务、想法、计划等集合与自定义字段，代理写入会在活动流中署名。可选 Pad Cloud 用于多设备同步与协作。",
+   "highlights": [
+    "单二进制本地运行，数据存储于本机 SQLite，提供 CLI 与 localhost:7777 Web UI",
+    "提供 /pad 代理技能，支持 Claude Code、Cursor、Windsurf、Codex、OpenCode、GitHub Copilot、Amazon Q、JetBrains Junie",
+    "支持集合与类型化自定义字段、约定（conventions）与多步 playbook，代理操作在活动流与审计日志中署名"
+   ],
+   "use_cases": [
+    "开发者在终端与本机管理个人或小型项目的任务、计划与文档",
+    "让 AI 编码代理通过自然语言读写项目条目，并用约定和 playbook 约束其工作流程",
+    "通过 Docker 自托管服务，并可按导出/导入方式迁移到 Pad Cloud 实现同步与协作"
+   ]
+  },
+  "sha": "9af8e6f16eab",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4aa0fb376a4": {
+  "identity": {
+   "one_liner": "Rust+SQLite 本地优先学习引擎，将课程文件转为掌握路径与复习系统",
+   "review": "StudyGrind 是用 Rust 与 SQLite 构建的本地优先学习工具，通过 http://127.0.0.1:8765 提供网页界面，把 .pdf/.pptx/.docx/.txt/.md/.csv 讲义文件夹转换为带先修依赖图（DAG）的课程，并附 SKILL.md 无头 Agent Skill CLI。数据存储于本地 SQLite，提供 FSRS 复习间隔、多角色课堂、模拟考试与 Anki .apkg 导出，支持 Linux 与 macOS，采用 MIT 许可证。",
+   "highlights": [
+    "基于 SQLite 的先修依赖 DAG 与 FSRS 间隔复习队列，错题概念持久化至 missed_concepts 表",
+    "支持 .pdf/.pptx/.docx 等讲义文件夹导入，并可将卡片导出为 Anki .apkg 格式",
+    "提供 19 个可切换主题、100 分模拟卷生成器与多角色课堂循环"
+   ],
+   "use_cases": [
+    "将本地讲义文件整理为分阶段掌握课程并按依赖图逐步学习",
+    "备考复习：FSRS 遗忘曲线闪卡、考前冲刺清单与 100 分模拟试卷",
+    "在无云依赖环境下跟踪考试时间表、项目里程碑与作业截止日期"
+   ]
+  },
+  "sha": "f4aa0fb376a4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

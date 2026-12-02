@@ -2835,5 +2835,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "32745108fa84": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core Razor Pages 的自托管个人博客系统",
+   "review": "Moonglade 是一个自托管个人博客系统，运行在 .NET 10 上，默认使用 PostgreSQL，也支持 SQL Server。它提供 HTML/Markdown 文章发布、定时发布、分类标签、评论管理、RSS/Atom 订阅、Webmentions 和六种界面语言。管理端要求桌面浏览器宽度不低于 1440 CSS 像素。每个博客数据库只能运行一个应用进程，升级时需手动执行数据库脚本。许可证为 GPL-3.0，README 注明不得用于服务中国大陆用户或发布中国法律禁止的内容。",
+   "highlights": [
+    "支持 PostgreSQL（默认）和 SQL Server 两种数据库，通过 Docker Compose 可一键启动",
+    "提供 Markdown 自定义色彩扩展（如 ::important text::{.post-red}），支持 Mermaid 图表、定时发布和独立页面",
+    "内置 RSS/Atom 订阅、Webmentions、六种界面语言，账号登录默认要求 TOTP 两步验证"
+   ],
+   "use_cases": [
+    "个人博主自托管博客，通过 Docker 或 .NET 10 SDK 部署",
+    "需要多人协作写作的场景（支持站长加最多两名协作者）",
+    "需要 Markdown 自定义样式扩展和 Mermaid 图表的技术博客写作"
+   ]
+  },
+  "sha": "32745108fa84",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fe0538abaa8": {
+  "identity": {
+   "one_liner": "单用户自托管 RSS 阅读器，静态 Rust 二进制+SQLite+Svelte 前端",
+   "review": "NanoRSS 面向个人使用的自托管 RSS/Atom/JSON Feed 阅读器，以单个静态 musl Rust 二进制加一个 SQLite 文件（WAL 模式）运行于 distroless 容器，README 给出镜像≤12MiB、空闲内存≤25MiB、冷启动≤300ms 的 CI 预算约束。部署通过 docker compose，端口仅绑定 127.0.0.1，需 TLS 反向代理提供 HTTPS；数据目录须在本地文件系统（不支持 NFS/SMB）。内置 SSRF 防护抓取、按订阅源代理、GitHub 仓库订阅及无 JavaScript 的公开分享页。",
+   "highlights": [
+    "所有出站请求经统一 HTTP 客户端 safehttp，逐跳校验 SSRF 与 DNS rebinding，并有体积/时限限制；代理仅支持 HTTP(S)/SOCKS5(h)，失败不回退直连",
+    "抓取间隔自适应（5 分钟至 24 小时），支持 ETag/Last-Modified 条件请求、Retry-After，失败指数退避",
+    "支持以 owner/repo 订阅 GitHub Releases/Commits/Tags，可选只读 token 回填历史；可发布含 RSS/Atom/JSON Feed/OPML 的公开页"
+   ],
+   "use_cases": [
+    "单人在自有服务器或 NAS 上通过 Docker 自托管个人 RSS 阅读",
+    "需要为不同订阅源配置独立代理或 SOCKS5 出口（含 warpsocks/WARP sidecar）的场景",
+    "将部分订阅源以只读公开页形式分享给他人，输出 RSS/Atom/JSON Feed/OPML"
+   ]
+  },
+  "sha": "2fe0538abaa8",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fb910370c74": {
+  "identity": {
+   "one_liner": "FastAPI+Vue3 二手书交易平台，聚焦库存守恒、幂等与可靠消息",
+   "review": "BookTrade 是基于 FastAPI Beyond CRUD 课程扩展的二手书交易与限时抢购项目，适合学习并发交易一致性的开发者。核心机制包括：PostgreSQL 唯一约束处理 Idempotency-Key 重放、Lua 校验加 Redis Streams 异步受理抢购、事务 Outbox 加 Celery 保证消息至少一次交付、Cache-Aside 配随机 TTL 与负缓存治理缓存。抢购开关默认关闭，支付为模拟支付，未含统一许可证。",
+   "highlights": [
+    "普通下单通过 PostgreSQL 唯一约束与条件更新在同一事务内完成订单、明细与库存结算，同键不同参数不被视为同一操作",
+    "抢购采用 Lua 脚本校验资格与库存后写入 Redis Stream，HTTP 202 仅表示受理，最终以 PG 终态为准",
+    "提供 Locust 对照实验、库存与消息对账脚本及 CI 自动检查（含 182 项后端隔高测试与 Playwright E2E 验收记录）"
+   ],
+   "use_cases": [
+    "学习并发场景下库存扣减、订单幂等与状态机竞争的实现方式",
+    "参考事务 Outbox、Redis Stream 与 Celery 组合的可靠消息交付模式",
+    "作为 FastAPI 模块化单体与 Vue 3 前后端联调的本地演示环境"
+   ]
+  },
+  "sha": "6fb910370c74",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

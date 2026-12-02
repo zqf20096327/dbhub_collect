@@ -3421,5 +3421,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9b5521093d20": {
+  "identity": {
+   "one_liner": "mysqldump 输出的流式数据匿名化工具，基于 HMAC 确定性哈希规则",
+   "review": "Myanon 是一个 C 编写的命令行工具，用于对 mysqldump 生成的 SQL 文件做流式脱敏处理，面向需要向非生产环境提供脱敏数据的 MySQL/MariaDB 使用者。它通过配置文件按表、列声明匿名化规则，采用 HMAC-SHA256 确定性哈希，同一输入在跨表时生成相同输出，从而保留外键引用关系；支持 JSON 列内路径级规则、正则表名匹配，并可通过 --with-python 编译启用自定义 Python 函数。未匹配表默认原样复制，也可设为 truncate。",
+   "highlights": [
+    "内置 HMAC-SHA256 确定性哈希规则（texthash/inthash/emailhash），同一输入跨表生成相同输出以保留引用关系",
+    "以流方式处理 dump，无中间存储；支持 JSON 列内嵌套路径规则、正则表名匹配、fixed/substring/truncate/keep 等规则",
+    "可选启用 Python 支持定义自定义匿名化函数，可访问 get_row/get_table 等工具函数实现跨字段逻辑"
+   ],
+   "use_cases": [
+    "从生产 mysqldump 生成脱敏后的开发/测试数据集",
+    "通过 tee 管道同时生成加密真实备份与匿名备份",
+    "在容器或 Kubernetes 环境中运行脱敏处理，或需处理 latin1 等非 UTF-8 编码的 dump"
+   ]
+  },
+  "sha": "9b5521093d20",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f32bb4e0e94": {
+  "identity": {
+   "one_liner": "自托管 Škoda 车辆行程追踪、充电记录与远程控制工具",
+   "review": "Skoda Mate 是一个自托管 Web 应用，通过 Škoda 官方公共 API 与 MyŠkoda 应用生成的 API key 连接车辆，无需账户密码。它从里程、驻车/充电状态等读数推导行程与充电记录，存入本地 SQLite，并提供远程充电/空调控制。适合 Škoda 车主私有部署；API 每车每小时约 20 次请求配额，行程精度受轮询间隔限制，且仅限个人使用。",
+   "highlights": [
+    "使用 Škoda 官方公共 API 与 MyŠkoda 应用生成的 API key 认证，数据存储于本地 SQLite",
+    "提供行程/充电记录、电池与油耗统计、地图、远程控制页面，支持 BEV/PHEV/柴油/汽油等动力类型的页面适配",
+    "支持 Docker/Unraid/DDEV 部署、Home Assistant MQTT Discovery、JSON API、CSV 导出/导入及十五种界面语言"
+   ],
+   "use_cases": [
+    "Škoda 车主自托管记录行程与充电历史并导出 CSV",
+    "通过 Web 界面或 Home Assistant 远程控制充电与空调",
+    "在本地管理电价/油价并自动计算充电与用车成本"
+   ]
+  },
+  "sha": "7f32bb4e0e94",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c7199abfaf9": {
+  "identity": {
+   "one_liner": "基于 Oxigraph 的 Rust RDF 三元组存储，内置空间与路径查询能力",
+   "review": "TripleTrail 是面向铁路、道路、管网等空间网络的 RDF 三元组存储，用 Rust 编写并基于 Oxigraph crates 构建。它支持 SPARQL 1.1/1.2、GeoSPARQL 1.1、PostGIS ST_* 与 pgRouting pgr_* 函数，兼容 Apache Jena Fuseki 的 URL 与管理 API，适合处理地理空间知识图谱数据的开发者与机构使用。服务器默认只绑定 127.0.0.1 且无认证，对外暴露前需配置访问控制。",
+   "highlights": [
+    "提供 GeoSPARQL 1.1、PostGIS ST_* 函数与 pgRouting pgr_* 函数（最短路径、等时线、车辆路径等），空间查询经由 R-tree 空间索引回答",
+    "以 Fuseki 兼容端点提供服务（Graph Store Protocol、admin API、web UI），并支持 SHACL 验证、SHACL-AF 规则与 RDFS/OWL 2 RL 推理",
+    "通过 SPARQL Anything（Facade-X）与 R2RML/RML 映射读取 CSV、JSON、XML、Excel 等文件，并支持 OGC API Features、矢量瓦片与 GeoParquet 读写"
+   ],
+   "use_cases": [
+    "铁路、道路、公用设施等空间网络的知识图谱构建与 SPARQL 查询",
+    "需要空间函数与网络路径分析（最短路径、等时线）结合的链接数据应用",
+    "从 Fuseki 迁移或替换的场景，以及通过管道（lift、load、infer、validate、export）运行的 ETL 流程"
+   ]
+  },
+  "sha": "3c7199abfaf9",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

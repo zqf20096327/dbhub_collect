@@ -3491,5 +3491,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "504ce596980b": {
+  "identity": {
+   "one_liner": "本地运行的多 Agent 协作工作区，以任务工作流驱动多个编码 Agent 分步或并行执行",
+   "review": "Loop Now 是一个开源的本地多 Agent 工作区，可运行 Claude Code、Codex、Antigravity、Grok、任意 ACP 命令或内置 Pi 引擎，供需要在本地编排多个编码 Agent 协作的开发者使用。核心机制是 Manager Agent 将请求转为步骤化任务，每步在独立 git worktree 中运行，支持并行分支、有界评审循环和最终开 PR；数据保存在本机。提供 macOS Apple silicon 桌面应用（DMG 未公证，首次需手动放行）与 macOS/Linux 服务器 bundle，可通过 Cloudflare Tunnel 配对手机远程访问，插件以 Node 目录形式扩展平台事件、审批与通知。",
+   "highlights": [
+    "每个任务在独立 git worktree 与分支中运行，支持并行分支、join 合并与冲突处理，最终可开 PR 并等待 CI",
+    "Agent 可在任意消息处切换运行时（如 Claude Code 换 Codex），对话内容随之迁移",
+    "插件为含 package.json 清单的单一目录，可订阅事件、拦截或修改平台行为、保存状态与密钥，经审批的令牌调用平台 API"
+   ],
+   "use_cases": [
+    "用一句话驱动 Manager 拆解为多步骤任务，前后端并行开发、评审后合并开 PR",
+    "在后台运行测试等长命令，结束后由 Agent 主动汇报结果",
+    "通过 QR 码配对手机，在外出时跟进任务、审批 Agent 请求"
+   ]
+  },
+  "sha": "504ce596980b",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85d345071261": {
+  "identity": {
+   "one_liner": "自托管推送通知服务器，Rust+axum+SQLite，经HTTP或邮件向手机和浏览器推送",
+   "review": "MG-Notify 用于把脚本、服务器和自动化流程中的通知推送到 iPhone、Android 和浏览器，发送方式包括单个 HTTP 请求或邮件，消息会送达账号登录的所有设备。服务端为 Rust（axum）加 SQLite，支持 APNs、Firebase Cloud Messaging 和 Web Push 三种投递通道；官方提供托管服务和 iOS 应用，自托管需自行配置并使应用指向自己的服务器。许可证为 MIT。",
+   "highlights": [
+    "通过单个 HTTP GET 请求或邮件发送通知，送达账号下所有已登录设备",
+    "支持 APNs、Firebase Cloud Messaging 和 Web Push 投递，各通道可选配置、未配置则跳过",
+    "通知分优先级（仿 Prowl 编号），从仅列表显示到可穿透专注模式、勿扰模式和静音模式的关键警报"
+   ],
+   "use_cases": [
+    "脚本或服务器监控中发送告警（如磁盘使用率提醒）",
+    "自动化流程中通过邮件触发多设备通知",
+    "自托管部署，将 iOS/Android 应用指向自建服务器使用"
+   ]
+  },
+  "sha": "85d345071261",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

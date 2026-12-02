@@ -2976,5 +2976,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5e66588bdc72": {
+  "identity": {
+   "one_liner": "本地运行的 Oracle Cloud Infrastructure 模拟器，通过 Docker 提供兼容 OCI 的服务接口",
+   "review": "floci-oci 是一个开源的本地 OCI 模拟器，用于在无 Oracle Cloud 账号和 API 密钥的情况下开发、测试与 CI。它基于 Quarkus 构建，通过 Docker Compose 在 4599 端口实现 OCI 请求签名、分页、etag、work requests 等线协议，官方 SDK、OCI CLI 及 Terraform provider 可不改配置直接指向本地端点。部分服务（如 Streaming、数据库）依赖 Docker sidecar 提供真实运行时，源码构建需 JDK 25。",
+   "highlights": [
+    "实现 OCI 线协议：opc-request-id、opc-next-page 分页、etag/if-match 条件请求、OCID 与 work requests 异步操作",
+    "支持官方 oci-java-sdk、Python SDK、OCI CLI 与 oracle/oci Terraform provider，可按原工作流指向 http://localhost:4599",
+    "提供内存、持久化、混合与写前日志四种存储配置，并提供 bin/ocilocal 包装脚本自动注入本地端点"
+   ],
+   "use_cases": [
+    "在本地或 CI 流水线中测试 OCI 集成，替代真实租户与网络往返",
+    "为 Terraform/OpenTofu 的 OCI provider 提供可重复执行的本地开发环境",
+    "在无 Oracle Cloud 账号条件下开发针对 Object Storage、Queue、Streaming、Vault 等 OCI 服务的应用"
+   ]
+  },
+  "sha": "5e66588bdc72",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e1f8e1035ed": {
+  "identity": {
+   "one_liner": "自托管的键盘驱动 issue 跟踪器，含周期、项目与编码代理支持",
+   "review": "Kuayle 是一个基于 Go API 与 SvelteKit 前端的开源 issue 跟踪器，运行在用户自己的服务器上，涵盖 issues、周期、项目与 wiki，并可将 issue 委派给运行在自托管 Dev Machines 上的编码代理。部署采用 Docker Compose 参考栈（Caddy、PostgreSQL、Redis）。README 明确说明当前版本为可运行的 MVP，不含 SSO 等企业模块，上线前需自行评估测试。",
+   "highlights": [
+    "支持 issues、带燃尽与速率图的周期、跨团队甘特图项目、wiki 与每日记录，提供命令面板、快捷键、多负责人、子 issue、关系与版本历史",
+    "内置可接 OpenAI 兼容服务的 AI 助手，支持将 issue 委派给 Claude Code、Codex、OpenCode 等编码代理，并通过可视化编辑器设计代理工作流（高风险操作需人工批准）",
+    "单仓库 Apache 2.0 许可，无付费层与许可证密钥；提供 HTTP API、OpenAPI 3.1 文档、签名 Webhook、MCP server、GitHub App 集成及官方 CLI 与 Rust SDK"
+   ],
+   "use_cases": [
+    "需要自行托管且源码可访问的 issue 跟踪与迭代管理",
+    "将编码代理接入自托管开发机，按工作流执行实现、测试、评审到合并的任务",
+    "通过 HTTP API、Webhook 或 MCP 让外部工具与代理读写 issues 和 wiki 页面"
+   ]
+  },
+  "sha": "3e1f8e1035ed",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d50d73f9fd86": {
+  "identity": {
+   "one_liner": "自托管团队工时追踪应用，Symfony 8 + SolidJS，支持 Jira 同步与 LDAP 登录",
+   "review": "TimeTracker 是 Netresearch 开源（AGPL-3.0）并用于生产环境的自托管 Web 应用，用于按项目和客户记录工时。员工在键盘友好的表格网格中录入工时，后台自动将工作日志同步到 Jira Server/DC 与 Jira Cloud；项目主管可导出月度 XLSX 报表。依赖 PHP 8.6 与 MariaDB 12+（README 明确说明迁移使用 MariaDB 特有语法，MySQL 无法解析），认证依赖 LDAP v3 服务器。通过 Docker 镜像或手动安装部署，配置经环境变量完成。",
+   "highlights": [
+    "支持 Jira Server/DC（OAuth 1.0a）与 Jira Cloud（OAuth 2.0 / 3LO）的工时后台自动同步（创建/更新/删除），Jira 令牌加密存储",
+    "提供 LDAP / Active Directory 登录与首次登录自动建号，支持 passkey 与 2FA",
+    "表格化内联编辑工时网格、工单号自动补全、XLSX/CSV 导出、英文/德文双语界面"
+   ],
+   "use_cases": [
+    "需要将工时记录镜像到 Jira Server 或 Jira Cloud 的开发团队",
+    "已部署 LDAP/Active Directory、希望统一登录并自动开通账号的企业",
+    "需要按客户/项目维度统计工时并导出月度报表用于控制与开票的项目主管"
+   ]
+  },
+  "sha": "d50d73f9fd86",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "92ee6b210752": {
+  "identity": {
+   "one_liner": "本地优先的 Notion 式桌面应用，JSON 文件为唯一数据源。",
+   "review": "MyGotion 是一个面向个人跨设备离线使用的桌面笔记应用，提供块级文档编辑与多维表格。数据以独立 JSON 文件存于磁盘，SQLite 仅作 FTS5 搜索索引投影，可通过 WebDAV 或 GitHub 做三方增量同步并生成冲突副本。项目说明实时协同与高级数据库计算不在范围内。",
+   "highlights": [
+    "块编辑器基于 TipTap/ProseMirror，支持页面链接、反向链接、代码块、KaTeX、Mermaid、PDF 嵌入等元素",
+    "多维表格提供 Table/Kanban/Calendar/Gallery 视图，每视图筛选排序可持久化",
+    "通过 WebDAV 或 GitHub 增量同步，冲突生成页面级副本，删除进回收站"
+   ],
+   "use_cases": [
+    "个人跨设备离线文档与数据管理",
+    "通过坚果云/Nextcloud/自建 WebDAV 或 GitHub 仓库同步笔记",
+    "需要 Markdown 导入导出与 zip 整库备份的数据可携带场景"
+   ]
+  },
+  "sha": "92ee6b210752",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

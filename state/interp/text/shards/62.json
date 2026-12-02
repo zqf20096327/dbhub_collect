@@ -3690,5 +3690,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bde117ab50fc": {
+  "identity": {
+   "one_liner": "Go 与 Scheme 实现的列式内存 SQL 数据库，兼容 MySQL 协议",
+   "review": "MemCP 是用 Go（存储与协议）和 Scheme（SQL 解析与查询优化）编写的持久化列式数据库，采用主/增量（main/delta）内存架构，通过 MySQL 线协议或 MySQL/PostgreSQL/T-SQL/SPARQL 多种 HTTP 端点提供事务、搜索与分析能力。GPL-3.0 协议，当前处于 Beta 阶段，README 建议在生产切换前验证查询、持久化与备份配置。",
+   "highlights": [
+    "支持 MySQL 线协议及 /sql、/psql、/tsql、/rdf 等多方言 HTTP 端点，含 SPARQL 引擎",
+    "列式存储采用位压缩、字典、范围等紧凑表示，数据可从内存换出并按需重载",
+    "基于成本的查询规划器将相关子查询改写为可重排连接，并提供缓存计划的适应性调整"
+   ],
+   "use_cases": [
+    "需同时进行持续写入、过滤列表与分析查询的混合负载应用",
+    "希望用现有 MySQL 客户端连接的自托管 Linux 部署环境",
+    "需要 SPARQL 查询 RDF/Turtle 数据的场景"
+   ]
+  },
+  "sha": "bde117ab50fc",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b95d3cdda8ee": {
+  "identity": {
+   "one_liner": "Rust 单二进制 MeshCore/Meshtastic 无线电控制面板，内置 Web 界面与 API",
+   "review": "meshctl 是用 Rust 编写的控制面板，用于管理 Meshtastic 和 MeshCore 网状网络电台。它常驻运行并保持与电台的连接，把收听到的数据存入 SQLite，从一个二进制文件提供 Web 界面和 API。支持聊天、地图显示、traceroute、自动回复和通知，可通过桌面应用（Windows/Linux Flatpak）、Android APK、容器镜像运行，默认监听 127.0.0.1:7434。README 明确标注 1.0 前接口、API 和数据库可能变更，并排除了机器人、MQTT 桥接、遥测仪表盘等功能。",
+   "highlights": [
+    "同一面板连接多个 Meshtastic 和 MeshCore 电台，支持网络地址、USB 串口（可指定波特率）和蓝牙方式接入",
+    "由单个二进制文件提供 Web 界面、REST API（文档位于 /api/docs）和 SQLite 数据存储，可在 Raspberry Pi 或路由器上运行",
+    "支持频道与私信聊天（保留离线期间历史）、按需 traceroute 及其历史、由守护进程执行的自动回复和浏览器/应用通知"
+   ],
+   "use_cases": [
+    "在服务器、容器、树莓派或手机上长期保持与网状电台的连接并保存收听记录",
+    "查看周边网状网络节点（位置、信号、距离）的列表与地图展示",
+    "通过桌面应用或手机浏览器安装的 PWA 进行频道/私信聊天并接收通知"
+   ]
+  },
+  "sha": "b95d3cdda8ee",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a8b4fa51951": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源后端平台，单个 Rust 二进制提供 REST/实时 API、认证与管理面板",
+   "review": "slonbase 用 Rust 编写、以单个二进制运行，将 REST 与 SSE 实时 API、带角色的认证、文件存储、hooks 和管理面板打包在同一进程中，每个 collection 对应一张真实的 PostgreSQL 表。它面向希望自托管后端、并直接使用 PostgreSQL 工具链（SQL、pg_dump、复制）的开发者；API 与 PocketBase 兼容，可直接使用其 JS/Dart SDK，并提供 pb_migrations/hooks 的导入命令。运行要求 PostgreSQL 14+，支持多实例共享同一数据库水平扩展。",
+   "highlights": [
+    "每个 collection 对应一张真实 PostgreSQL 表，可用 SQL、pg_dump、复制等既有工具直接操作数据",
+    "每个表通过触发器广播写入事件，SSE 订阅按规则过滤；多实例共享同一数据库即可水平扩展，无需 sticky sessions",
+    "API 兼容 PocketBase，官方 JS/Dart SDK 可直接连接，并提供导入 collections、records、文件与密码哈希的迁移命令"
+   ],
+   "use_cases": [
+    "需要自托管后端服务（API、认证、文件、实时订阅），且数据必须保留在 PostgreSQL 中的项目",
+    "已有基于 PocketBase SDK 或 pb_hooks/pb_migrations 的应用，希望迁移到 PostgreSQL 后端的场景",
+    "在一台服务器上通过管理面板托管多个相互隔离的项目，每个项目使用独立数据库"
+   ]
+  },
+  "sha": "0a8b4fa51951",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

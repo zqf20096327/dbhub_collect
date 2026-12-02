@@ -3603,5 +3603,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "30b7c809579a": {
+  "identity": {
+   "one_liner": "自托管的编码代理控制平面，每线程一个云沙箱并跨任务持久化记忆。",
+   "review": "ankacloud 是一个自托管的单用户控制平面，用 FastAPI 与 SQLite 运行，管理在一次性云沙箱中执行任务的编码代理，并在沙箱销毁后保留对话、记忆与人格配置。它面向需要长期与代理协作的单操作者；部署方式为 Docker 容器、源码运行或 systemd 脚本，沙箱默认使用 E2B，也支持其他供应商与自托管 E2B，模型通过任意 OpenAI 兼容端点接入。架构上无队列、无 Redis，代理本体不修改，控制平面只负责线程注册、沙箱生命周期、消息中继与记忆持久化。",
+   "highlights": [
+    "单进程 FastAPI + SQLite 架构，无队列无 Redis，按单用户设计（一操作者、多线程）",
+    "一线程对应一云沙箱，闲置自动暂停、下条消息恢复，沙箱丢失后从控制平面会话备份重建",
+    "记忆面板可读写 MEMORY.md/SOUL.md/IDENTITY.md，dreamer 在定时与归档时把完结线程折叠进长期记忆"
+   ],
+   "use_cases": [
+    "需要代理跨任务保留记忆、人格与技能的个人自托管部署",
+    "在隔离云沙箱中运行不信任的代码与 shell 操作",
+    "通过 Web 看板或 Telegram 远程管理多线程代理任务并在完成时接收推送"
+   ]
+  },
+  "sha": "30b7c809579a",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8247d79e7c2c": {
+  "identity": {
+   "one_liner": "零第三方依赖的 Node 全栈考公刷题系统，本地 SQLite 存储 + FTS5 检索 + 5 个可插拔 AI 智能体。",
+   "review": "面向考公/事业编备考者的自托管刷题系统，后端仅用 Node 22.5+ 内置模块（node:http、node:sqlite），node server.mjs 即可启动。题库、做题记录、AI 配置均为本地 SQLite 文件，同一套前端代码经 Capacitor 打包为 Android 应用。仓库只含代码不含题库，需用户自行通过文本粘贴、Excel/CSV 或 PDF/图片三种方式导入题目；AI 功能需自备 OpenAI 兼容接口。",
+   "highlights": [
+    "零第三方运行时依赖，基于 Node 内置 node:http 与 node:sqlite 实现，服务端与浏览器（sql.js WASM）共享同构查询层",
+    "基于 SQLite FTS5 trigram 建立题目全文检索索引，中文无需分词；README 记录作者实例规模为 9.9 万道题、9.3 万条索引",
+    "包含行测解析、申论批改、识图转写、学习顾问、题目解析 5 个 AI 智能体，配置存 SQLite、支持提示词版本回滚与 SKILL.md 技能包注入"
+   ],
+   "use_cases": [
+    "在本地或自有服务器自托管刷题环境，数据以本地文件保存并经自有服务端跨设备同步",
+    "通过文本/Excel/PDF 导入自有题库，进行知识点树刷题、错题本与做题统计",
+    "接入 OpenAI 兼容接口（云端或本地 Ollama/LM Studio）获得题目解析、申论评分与图形推理识图转写"
+   ]
+  },
+  "sha": "8247d79e7c2c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

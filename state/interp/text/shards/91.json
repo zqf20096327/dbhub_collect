@@ -3416,5 +3416,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0fe12b2e1b12": {
+  "identity": {
+   "one_liner": "Windows 本地优先的多 Agent 任务管理器，桌面、MCP 与 CLI 共写同一 SQLite 事实源",
+   "review": "AyanamiTaskManager（ATM）是面向 Windows 的本地任务与上下文管理器，把计划、进度、阻塞、长期记录和 Session 交接存进一个 SQLite 库，供 Codex、Claude、Kimi 等 Agent 通过 MCP/CLI/本地 HTTP 读写同一份 brief 接续工作。仅支持 Windows 10/11 x64，3.0 用 Rust 重写核心并附带升级与回退机制；手机同步需自建中继，默认关闭。",
+   "highlights": [
+    "桌面 UI（WebView2）、MCP、CLI 与本地 HTTP 共用同一 SQLite 数据库",
+    "提供 13 个 MCP 工具，分 core 与 memory 等 Profile，含 atm_begin/brief/end 交接流程与跨项目共享知识库",
+    "服务仅监听 loopback，每次启动生成新 Bearer token；3.0 单进程 Rust 实现，支持 2.x 数据转换与回退"
+   ],
+   "use_cases": [
+    "多 Agent 或多次 Session 间交接开发任务，避免重新梳理项目历史",
+    "跨项目沉淀规范、接口约定等共享知识并带版本引用",
+    "在本地桌面端集中查看各项目进度、在线 Session 与受阻任务"
+   ]
+  },
+  "sha": "0fe12b2e1b12",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d952944c9127": {
+  "identity": {
+   "one_liner": "用于开发环境的 ClickHouse 数据流可视化 Web 服务",
+   "review": "ch-flow 是一个 Web 服务，用于可视化 ClickHouse 数据流，面向开发者，帮助其在本地或开发环境中查看表之间的数据依赖与转换路径。它将表、视图和物化视图渲染为有向无环图，支持通过环境变量配置数据库连接，以 Docker 镜像形式运行，端口 3000 提供访问，另有 GitHub Codespaces 演示方式。注意它是非官方工具，与 ClickHouse Inc. 无隶属关系。",
+   "highlights": [
+    "将表、视图和物化视图渲染为有向无环图",
+    "支持导出 PDF 和 SVG 格式",
+    "支持多数据库配置，提供 linux/amd64 与 linux/arm64 多平台 Docker 镜像"
+   ],
+   "use_cases": [
+    "查看本地或开发环境中 ClickHouse 表间的数据依赖与转换路径",
+    "将数据库血缘图导出为 PDF/SVG 用于文档或分享",
+    "通过 GitHub Codespaces 在浏览器中快速试用"
+   ]
+  },
+  "sha": "d952944c9127",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd628b215521": {
+  "identity": {
+   "one_liner": "可自托管的社交阅读日记，用 React+Express+SQLite/Postgres 记录书评与评分。",
+   "review": "KNIGA 是一个自托管的社交阅读日记应用，用于记录书目、半星级评分、带防剧透标记的书评，并支持关注好友和创建书单。适合不想把阅读数据交给第三方平台的读者。它只需 Node 22.13+ 即可运行，默认使用 SQLite 并预置 56 本书的目录，切换 Postgres 仅需一个环境变量；评分按每位读者仅计一次，防止重复记录刷分。",
+   "highlights": [
+    "支持半星评分、书评、剧透标记、重读标记、标签与书单（最多 500 本）等阅读记录功能",
+    "提供关注、动态流、评论、点赞/点踩和通知等社交功能；书目搜索未命中时回退 Open Library 并存入目录",
+    "数据库通过 4 方法接口抽象，SQLite 与 Postgres 双引擎支持；API 测试行覆盖率约 97%"
+   ],
+   "use_cases": [
+    "个人阅读记录与统计：按月归档日记、评分直方图、热门标签等",
+    "朋友间分享书评与动态，且数据保留在自己服务器上",
+    "需要免配置快速部署或切换 SQLite/Postgres 的自托管场景"
+   ]
+  },
+  "sha": "fd628b215521",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

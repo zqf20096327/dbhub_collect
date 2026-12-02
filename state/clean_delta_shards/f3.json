@@ -32618,5 +32618,1315 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "3cc3cc6e6fc3+2": {
+  "fn": "davefatkin/EinVault",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Ein, the EinVault mascot"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    8,
+    4,
+    6,
+    [
+     "License: MIT",
+     "Version"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    11,
+    6,
+    9
+   ],
+   [
+    "replace",
+    11,
+    12,
+    9,
+    10,
+    [
+     "Want a look before you self-host? There's a read-only demo at **demo.einvault.app**. Pick a role and explore; nothing you do there sticks."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    14,
+    10,
+    12
+   ],
+   [
+    "replace",
+    14,
+    49,
+    12,
+    13,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    72,
+    13,
+    36
+   ],
+   [
+    "replace",
+    72,
+    73,
+    36,
+    37,
+    [
+     "EinVault dashboard"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    37,
+    40
+   ],
+   [
+    "replace",
+    76,
+    77,
+    40,
+    41,
+    [
+     "Companion overview"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    80,
+    41,
+    44
+   ],
+   [
+    "replace",
+    80,
+    81,
+    44,
+    45,
+    [
+     "Caretaker dashboard"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    45,
+    46
+   ],
+   [
+    "replace",
+    82,
+    85,
+    46,
+    49,
+    [
+     "|Member dashboard (mobile)|Caretaker dashboard (mobile)|",
+     "|-----------------------------------------------------------------------------|-----------------------------------------------------------------------------------|",
+     "|Member dashboard mobile|Caretaker dashboard mobile|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    49,
+    50
+   ],
+   [
+    "replace",
+    86,
+    89,
+    50,
+    51,
+    [
+     "More screenshots"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    94,
+    51,
+    56
+   ],
+   [
+    "replace",
+    94,
+    95,
+    56,
+    57,
+    [
+     "Download `docker-compose.prod.yml` and set your domain before starting:"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    117,
+    57,
+    79
+   ],
+   [
+    "replace",
+    117,
+    135,
+    79,
+    97,
+    [
+     "||Default|Description|",
+     "|-----------------------------|-------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`TZ`|`UTC`|Container timezone. Set to your local timezone (e.g. `America/New_York`, `Europe/London`) so dates and times display correctly. Celebration notifications go out at 09:00 in this zone (UTC if unset). The calendar feed also uses it for all-day dates and recurring reminders, and Settings warns when it is unset.|",
+     "|`UPLOAD_MAX_MB`|`10`|Maximum size in MB for image (photo and avatar) uploads. `BODY_SIZE_LIMIT` is derived from the larger of this and `VIDEO_MAX_MB` at container start.|",
+     "|`VIDEO_MAX_MB`|`100`|Maximum size in MB for journal video uploads. Videos are stored as-is unless transcoding is enabled (see below).|",
+     "|`MAX_DAILY_MEDIA`|`5`|Maximum number of journal photos and videos (combined) per companion per day. (Renamed from `MAX_DAILY_PHOTOS`, still honored with a deprecation warning.)|",
+     "|`MAX_NOTE_MEDIA`|`10`|Maximum number of photos and videos (combined) attached to a single note.|",
+     "|`MAX_DOCUMENTS_PER_COMPANION`|`200`|Maximum number of documents (uploads and Paperless references combined) stored per companion.|",
+     "|`REMINDER_UNDO_SECONDS`|`7`|Default undo window (seconds) when dismissing a Reminder. `0` disables the undo window. Each user can override in their settings.|",
+     "|`CALENDAR_FEED_HISTORY_DAYS`|`90`|Days of past events the calendar feed includes. `0` includes all history (larger feeds).|",
+     "|`CALENDAR_FEED_ENABLED`|`true`|Set `false` to disable the calendar feed endpoint entirely.|",
+     "|`API_TOKENS_ENABLED`|`true`|Set `false` to disable the Bearer-token API (token creation and the `/api/logs`, `/api/journal`, `/api/quick-logs` endpoints) entirely.|",
+     "|`API_RATE_LIMIT_PER_MINUTE`|`30`|Bearer API requests allowed per client IP per minute. Behind a reverse proxy, set adapter-node's `ADDRESS_HEADER` so each client gets its own budget.|",
+     "|`DEMO_MODE`|`false`|Enable read-only public demo mode. See Running a demo instance.|",
+     "|`user`|`1000:1000`|UID:GID the container runs as. Change if your `./data` directory has different ownership.|",
+     "|`./data` volume|`./data`|Where the database and uploads are stored on the host.|",
+     "|`DATABASE_URL`|`/data/einvault.db`|Database path inside the container. Unlikely to need changing.|",
+     "|`TWOFA_ENC_KEY`|-|32-byte base64 key (`openssl rand -base64 32`) that encrypts stored TOTP secrets. Required to enable two-factor authentication.|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    146,
+    97,
+    108
+   ],
+   [
+    "replace",
+    146,
+    157,
+    108,
+    119,
+    [
+     "||Default|Description|",
+     "|-----------------------------|----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`VIDEO_TRANSCODE`|`false`|Enable background transcoding of uploaded videos to a web-playable MP4 plus a poster.|",
+     "|`VIDEO_KEEP_ORIGINAL`|`true`|Keep the original source file alongside the transcoded copy. The original is never served; it is retained for re-encoding or backup. `false` discards it.|",
+     "|`VIDEO_TRANSCODE_MAX_MB`|`VIDEO_MAX_MB`|Skip transcoding (store as-is) for inputs larger than this.|",
+     "|`VIDEO_TRANSCODE_MAX_SECONDS`|`600`|Skip transcoding for inputs longer than this.|",
+     "|`VIDEO_TRANSCODE_MAX_WIDTH`|`4096`|Skip transcoding for inputs wider than this.|",
+     "|`VIDEO_TRANSCODE_MAX_HEIGHT`|`4096`|Skip transcoding for inputs taller than this.|",
+     "|`VIDEO_FFMPEG_PATH`|`/usr/bin/ffmpeg`|Absolute path to the `ffmpeg` binary. Override if it lives elsewhere (e.g. `/opt/homebrew/bin/ffmpeg` on macOS).|",
+     "|`VIDEO_FFPROBE_PATH`|`/usr/bin/ffprobe`|Absolute path to the `ffprobe` binary.|",
+     "|`VIDEO_TMP_DIR`|`<data>/transcode-tmp`|Scratch directory for in-progress transcodes. Must be on disk with room for the source plus output. Do not point it at the in-memory `/tmp` tmpfs.|"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    166,
+    119,
+    128
+   ],
+   [
+    "replace",
+    166,
+    176,
+    128,
+    138,
+    [
+     "||Default|Description|",
+     "|------------------------|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`STORAGE_BACKEND`|`local`|`local` writes to `./data/uploads`. `s3` writes new uploads to the configured bucket. Reads always honor the per-row provider, so switching does not invalidate old rows.|",
+     "|`S3_ENDPOINT`|-|Full endpoint URL, e.g. `https://s3.garage.example.com` or `https://s3.us-east-1.amazonaws.com`.|",
+     "|`S3_BUCKET`|-|Bucket name. Must already exist and should be private.|",
+     "|`S3_REGION`|`auto`|Region. For non-AWS providers, `auto` usually works.|",
+     "|`S3_ACCESS_KEY_ID`|-|Access key. Scope it to this bucket only.|",
+     "|`S3_SECRET_ACCESS_KEY`|-|Secret key.|",
+     "|`S3_FORCE_PATH_STYLE`|`false`|Set to `true` for Garage, MinIO, and older S3 deployments. Leave `false` for AWS and R2.|",
+     "|`S3_PRESIGN_TTL_SECONDS`|`300`|Lifetime of presigned download URLs. Shorter is stricter, longer improves browser cache reuse on reload.|"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    183,
+    138,
+    145
+   ],
+   [
+    "replace",
+    183,
+    188,
+    145,
+    150,
+    [
+     "||Default|Description|",
+     "|-----------------|-------|---------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`IMMICH_URL`|-|Base URL of your Immich server, e.g. `http://immich.local:2283`. No trailing slash. Required if `IMMICH_API_KEY` is set.|",
+     "|`IMMICH_API_KEY`|-|API key. Required permissions: `asset.read`, `asset.view`. Generate in Immich → Account Settings → API Keys. Required if `IMMICH_URL` is set.|",
+     "|`IMMICH_ALBUM_ID`|-|If set, the picker only shows assets in this album. If unset, the picker shows the user's most recent assets across the whole library.|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    195,
+    150,
+    157
+   ],
+   [
+    "replace",
+    195,
+    196,
+    157,
+    158,
+    [
+     "When `PAPERLESS_URL` and `PAPERLESS_API_TOKEN` are set, members and admins get an \"Add from Paperless\" option on the Documents tab that searches a Paperless-ngx instance and attaches a document by reference. The document stays in Paperless; EinVault stores only a reference and proxies reads through the server using the token. EinVault never uploads to or deletes from Paperless. Caretakers cannot use the picker. EinVault serves the archived (OCR'd PDF) version of each referenced document."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    199,
+    158,
+    161
+   ],
+   [
+    "replace",
+    199,
+    204,
+    161,
+    166,
+    [
+     "||Default|Description|",
+     "|---------------------|-------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`PAPERLESS_URL`|-|Base URL of your Paperless-ngx instance, e.g. `http://paperless.local:8000`. No trailing slash. Required if `PAPERLESS_API_TOKEN` is set.|",
+     "|`PAPERLESS_API_TOKEN`|-|API token. Generate in Paperless under Settings → \"My Profile\". Use a dedicated user limited to the documents you want visible. Required if `PAPERLESS_URL` is set.|",
+     "|`PAPERLESS_TAG_ID`|-|If set, only documents carrying this Paperless tag ID can be searched and imported. Strongly recommended; without it every member can search the whole library.|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    211,
+    166,
+    173
+   ],
+   [
+    "replace",
+    211,
+    219,
+    173,
+    181,
+    [
+     "||Default|Description|",
+     "|-------------|-------|-------------------------------------------------------------------------------------------------------------------------------|",
+     "|`SMTP_HOST`|-|SMTP server hostname. Required (with `SMTP_FROM`) to enable email.|",
+     "|`SMTP_PORT`|`587`|SMTP port. Use `465` with `SMTP_SECURE=true` for implicit TLS, or `587` (default) for STARTTLS.|",
+     "|`SMTP_SECURE`|`false`|`true` = implicit TLS (port 465). `false` = STARTTLS upgrade on connect.|",
+     "|`SMTP_USER`|-|SMTP username. Leave unset for unauthenticated relays.|",
+     "|`SMTP_PASS`|-|SMTP password. Leave unset for unauthenticated relays.|",
+     "|`SMTP_FROM`|-|RFC 5322 From address shown to recipients, e.g. `EinVault <einvault@example.com>`. Required (with `SMTP_HOST`) to enable email.|"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    222,
+    181,
+    184
+   ],
+   [
+    "replace",
+    222,
+    223,
+    184,
+    185,
+    [
+     "When `NTFY_URL` is set, EinVault can publish push notifications via ntfy. This configures the server only (base URL and optional access token). Each user sets their own topic name under Settings -> Notifications; a non-empty topic is that user's opt-in for pushes scoped to what they can see in the app (reminders due, shift alerts, celebrations). The notification scheduler runs when either SMTP or ntfy is configured. The forgot-password flow remains email-only."
+    ]
+   ],
+   [
+    "equal",
+    223,
+    226,
+    185,
+    188
+   ],
+   [
+    "replace",
+    226,
+    231,
+    188,
+    193,
+    [
+     "||Default|Description|",
+     "|-------------------------|-------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`NTFY_URL`|-|ntfy server base URL, e.g. `https://ntfy.sh` or a self-hosted instance. No topic in the URL.|",
+     "|`NTFY_TOKEN`|-|Bearer token for self-hosted ntfy servers with auth enabled. Used for every publish regardless of topic.|",
+     "|`NOTIFY_SCAN_INTERVAL_MS`|`60000`|How often the notification scheduler scans for due reminders, shift alerts, and celebrations, in milliseconds. Values below 250 fall back to the default. Mainly useful for automated tests.|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    260,
+    193,
+    222
+   ],
+   [
+    "replace",
+    260,
+    269,
+    222,
+    231,
+    [
+     "|||",
+     "|-------------------|---------------------------------------|",
+     "|Runs as root|No (runs as `node`, UID 1000)|",
+     "|`no-new-privileges`|Enabled|",
+     "|Linux capabilities|All dropped|",
+     "|Root filesystem|Read-only|",
+     "|Writable `/tmp`|tmpfs, 64 MB|",
+     "|CPU limit|0.5 cores (raise for video transcoding)|",
+     "|Memory limit|256 MB (raise for video transcoding)|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    272,
+    231,
+    234
+   ],
+   [
+    "replace",
+    272,
+    279,
+    234,
+    241,
+    [
+     "|Tag|Description|",
+     "|--------------|---------------------------------------------------|",
+     "|`latest`|Latest stable release (published on version tags)|",
+     "|`x.y.z`|Pinned release|",
+     "|`x.y`|Latest patch of a minor release|",
+     "|`main`|Latest commit on `main`, unstable, for testing only|",
+     "|`sha-<commit>`|Specific commit build, useful for rollback|"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    282,
+    241,
+    244
+   ],
+   [
+    "replace",
+    282,
+    283,
+    244,
+    245,
+    [
+     "Each release image carries a Sigstore-signed SLSA provenance attestation and a SPDX SBOM, and only ships after Trivy clears the OS and library packages on both `linux/amd64` and `linux/arm64`. See SECURITY.md for the verification commands."
+    ]
+   ],
+   [
+    "equal",
+    283,
+    289,
+    245,
+    251
+   ],
+   [
+    "delete",
+    289,
+    291,
+    251,
+    251
+   ],
+   [
+    "equal",
+    291,
+    301,
+    251,
+    261
+   ],
+   [
+    "delete",
+    301,
+    303,
+    261,
+    261
+   ],
+   [
+    "equal",
+    303,
+    326,
+    261,
+    284
+   ],
+   [
+    "replace",
+    326,
+    335,
+    284,
+    285,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    335,
+    354,
+    285,
+    304
+   ],
+   [
+    "delete",
+    354,
+    356,
+    304,
+    304
+   ],
+   [
+    "equal",
+    356,
+    361,
+    304,
+    309
+   ],
+   [
+    "delete",
+    361,
+    363,
+    309,
+    309
+   ],
+   [
+    "equal",
+    363,
+    374,
+    309,
+    320
+   ],
+   [
+    "replace",
+    374,
+    380,
+    320,
+    326,
+    [
+     "|Variable|Description|",
+     "|--------------------|---------------------------------------------------------------------------------------------------------------|",
+     "|`OIDC_ISSUER_URL`|IdP base URL. Discovery happens at `<issuer>/.well-known/openid-configuration`. e.g. `https://auth.example.com`|",
+     "|`OIDC_CLIENT_ID`|Client ID registered with your IdP.|",
+     "|`OIDC_CLIENT_SECRET`|Client secret. Omit for public clients (PKCE-only).|",
+     "|`OIDC_REDIRECT_URI`|Must match what's registered with the IdP. e.g. `https://einvault.yourdomain.com/auth/oidc/callback`|"
+    ]
+   ],
+   [
+    "equal",
+    380,
+    383,
+    326,
+    329
+   ],
+   [
+    "replace",
+    383,
+    393,
+    329,
+    339,
+    [
+     "|Variable|Default|Description|",
+     "|-------------------------------|----------------------|-----------------------------------------------------------------------------------------------------------------|",
+     "|`OIDC_SCOPES`|`openid profile email`|Space-separated scopes requested from the IdP.|",
+     "|`OIDC_PROVIDER_NAME`|`SSO`|Display label on the login button.|",
+     "|`OIDC_ALLOW_SIGNUP`|`false`|If `true`, auto-creates accounts for users who authenticate but have no matching record. See below.|",
+     "|`OIDC_DEFAULT_ROLE`|`member`|Role assigned to auto-created users. Allowed: `member`, `caretaker`. Admin can only be granted via groups.|",
+     "|`OIDC_ADMIN_GROUPS`|_(unset)_|Comma-separated. Users whose `groups` claim contains any value here are promoted to admin on every login.|",
+     "|`OIDC_POST_LOGOUT_REDIRECT_URI`|_(unset)_|If set and the IdP advertises `end_session_endpoint`, logout triggers RP-initiated logout at the IdP.|",
+     "|`OIDC_STATE_SECRET`|_(random)_|Pin a long random string. Without it, in-flight logins break across server restarts.|",
+     "|`OIDC_ALLOW_INSECURE_HTTP`|`false`|Allows plain-HTTP issuer URLs. Exists for automated tests against a local mock IdP. Never set this in production.|"
+    ]
+   ],
+   [
+    "equal",
+    393,
+    417,
+    339,
+    363
+   ],
+   [
+    "replace",
+    417,
+    418,
+    363,
+    364,
+    [
+     "By default, logout destroys the local EinVault session and returns the user to `/auth/login`. Set `OIDC_POST_LOGOUT_REDIRECT_URI` (and register it with your IdP) to also end the IdP session via RP-initiated logout."
+    ]
+   ],
+   [
+    "equal",
+    418,
+    421,
+    364,
+    367
+   ],
+   [
+    "replace",
+    421,
+    429,
+    367,
+    373,
+    [
+     "|Provider|Notes|",
+     "|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|**Authelia**|Register the redirect URI under the OIDC client config. Set `client_secret_basic` (default) or `none` for public clients.|",
+     "|**Authentik**|Create an OAuth2/OIDC provider; scope mapping for `groups` is built-in. `OIDC_ADMIN_GROUPS` matches the `groups` claim directly.|",
+     "|**Keycloak**|Add a \"Group Membership\" mapper to the client with token claim name `groups` and \"Full group path\" off. EinVault does not read `realm_access.roles`. Add the redirect URI to \"Valid Redirect URIs\".|",
+     "|**PocketID**|Public-client first; omit `OIDC_CLIENT_SECRET`. Register the redirect URI in the client settings.|"
+    ]
+   ],
+   [
+    "equal",
+    429,
+    460,
+    373,
+    404
+   ],
+   [
+    "delete",
+    460,
+    462,
+    404,
+    404
+   ],
+   [
+    "equal",
+    462,
+    481,
+    404,
+    423
+   ],
+   [
+    "replace",
+    481,
+    506,
+    423,
+    448,
+    [
+     "|Method & path|Body|Purpose|",
+     "|-----------------------------------|---------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`GET /api/companions`|-|List the companions the token user may target (members/admins: all active; caretakers: assigned). Returns `{ companions: [...] }` with each companion's full profile. Use this to discover `companionId`s.|",
+     "|`GET /api/companions/{companionId}`|-|Get one companion. Full-scope tokens get the full profile; write-scope tokens get the minimal projection (no PII). An id the token can't reach reads as `404`, same as unknown, so it can't be used to probe which ids exist; an archived companion reads as `404` too, not as a retrievable \"deleted\" record. Returns `{ companion }`.|",
+     "|`POST /api/logs`|`{ companionId or companionIds, type, subtypes?, notes?, durationMinutes?, loggedAt? }`|Log a daily event. `type` is one of `walk`, `meal`, `bathroom`, `litter`, `treat`, `play`, `grooming`, `other`. Each species allows a subset (a cat has no `bathroom`, a dog no `litter`, and an `other` companion has neither those nor `walk`); a type any target companion can't have is rejected with `400 typeNotAllowedForSpecies`. `subtypes` is an optional array of kinds valid for that type (e.g. `[\"pee\"]` for `bathroom`, `[\"leash\"]` for `walk`; the full list per type is in `/api/docs`); a value that no target companion can take is rejected with `400 invalidSubtype`, and one that fits only some targets is kept for those and dropped for the rest. Returns `201 { ids, eventGroupId }`.|",
+     "|`GET /api/logs`|query `?companionId=&date=` (`date` optional `YYYY-MM-DD`)|Read back logged events for a companion, newest first. Each event includes its `subtypes` (`null` when none were logged). Returns `{ events: [...] }`.|",
+     "|`GET /api/journal`|query `?companionId=&date=` (`date` defaults to today)|Read back the journal entry for a companion/day. Returns `{ entry }` (or `{ entry: null }`).|",
+     "|`POST /api/journal`|`{ companionId, date?, body?, mood? }`|Upsert the journal entry for a day (`date` defaults to today). Sending both `body` and `mood` replaces them; omitting a key leaves that field untouched, so a mood-only or body-only post won't wipe the other. Caretaker tokens may only write today. Returns `201 { id, companionId, date }`.|",
+     "|`GET /api/notes`|query `?companionId=&tag=&match=&pinned=`|List a companion's notes, pinned first. Repeat `tag` to filter by several (up to 20); `match=all` returns only notes with every tag, default `any`. Full-scope tokens only, for members and admins. Returns `{ notes: [...], hasMore }`.|",
+     "|`POST /api/notes`|`{ companionId, title, body?, tags?, pinned?, sharedWithCaretakers? }`|Create a note. `body` is markdown (up to 20000 characters), `title` up to 200, and up to 10 tags of 32 characters each. Returns `201 { id, companionId }`.|",
+     "|`GET /api/notes/{id}`|-|Read one note.|",
+     "|`PATCH /api/notes/{id}`|`{ title?, body?, tags?, pinned?, sharedWithCaretakers? }`|Partial update; `tags` replaces the whole set. Returns the updated note.|",
+     "|`DELETE /api/notes/{id}`|-|Delete a note. Returns `204`.|",
+     "|`GET /api/quick-logs`|-|List the token user's enabled quick logs so a device can discover their ids. Returns `{ quickLogs: [...] }`.|",
+     "|`POST /api/quick-logs/{id}/execute`|`{ companionIds?, loggedAt? }` (optional)|Run a configured quick log. With no body it uses the quick log's remembered/assigned companions, so a physical button only needs the URL and token. Returns `201 { ids }`.|",
+     "|`POST /api/health-events`|`{ companionId, type, title, notes?, occurredAt?, vetName?, vetClinic? }`|Log a health event. `type` is one of `vet_visit`, `vaccination`, `medication`, `procedure`, `other`. `occurredAt` defaults to now and may be historical. Returns `201 { id, companionId }`.|",
+     "|`GET /api/health-events`|query `?companionId=&date=` (`date` optional `YYYY-MM-DD`)|Read back health events for a companion, newest first by `occurredAt`. Returns `{ events: [...] }`.|",
+     "|`POST /api/weight`|`{ companionId, weight, unit, notes?, recordedAt? }`|Log a weight entry. `unit` is `kg`, `lbs`, `g`, or `oz`. `recordedAt` defaults to now and may be historical. Returns `201 { id, companionId }`.|",
+     "|`GET /api/weight`|query `?companionId=`|Read back weight entries for a companion, newest first by `recordedAt`. Returns `{ entries: [...] }`.|",
+     "|`GET /api/reminders`|query `?companionId=&status=due\\|all`|List reminders. Default `status=due` lists not-yet-completed reminders oldest-due first; `status=all` also includes completed reminders, ordered by due date (newest first). Omit `companionId` to list across every companion the token user may access. Returns `{ reminders: [...] }`.|",
+     "|`POST /api/reminders/{id}/complete`|-|Mark a reminder done. A recurring reminder spawns its next occurrence. Returns `200 { id, completedAt, nextReminderId }` (`nextReminderId` is `null` for a one-off).|",
+     "|`GET /api/medications`|query `?companionId=&status=active\\|all`|List medications. Default `status=active`; caretakers only ever see active ones. Write-scope tokens may call it so a device can find ids; they get active medications only, with just `id`, `companionId`, `name`, `active` and `nextDueAt`. Returns `{ medications: [...] }`.|",
+     "|`POST /api/medications/{id}/doses`|`{ givenAt?, note? }` (optional)|Record a dose. Completes the matching linked reminder occurrence (a missed one from an earlier day, or one due within 3 hours of `givenAt`), otherwise logs a standalone dose. Returns `201 { doseId, completedReminderId }`; a `givenAt` before the start date is `400 givenBeforeStart`, one more than 5 minutes in the future is `400 givenInFuture` (up to 5 minutes ahead counts as now), an ended medication is `409 medicationEnded`.|",
+     "|`GET /api/shifts`|query `?from=&to=` (both optional `YYYY-MM-DD`)|List the caretaker shift schedule, most recent shifts first (up to 200; use `from`/`to` to window further back). Admins and members see every shift; a caretaker sees only their own. Returns `{ shifts: [...] }`.|",
+     "|`GET /api/users`|-|List the user roster, scoped to what the token user may see: an admin sees everyone, a member sees everyone except admins, a caretaker sees only themselves. Returns `{ users: [...] }` with `id`, `displayName`, `role`, `isActive` per user, plus `username` (omitted for a member-role token, since a member has no need to see other users' login identifiers).|"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    514,
+    448,
+    456
+   ],
+   [
+    "delete",
+    514,
+    516,
+    456,
+    456
+   ],
+   [
+    "equal",
+    516,
+    528,
+    456,
+    468
+   ],
+   [
+    "delete",
+    528,
+    530,
+    468,
+    468
+   ],
+   [
+    "equal",
+    530,
+    535,
+    468,
+    473
+   ],
+   [
+    "replace",
+    535,
+    536,
+    473,
+    474,
+    [
+     "- **Session-based auth:** custom sessions with bcryptjs password hashing; optional OIDC SSO via `openid-client`"
+    ]
+   ],
+   [
+    "equal",
+    536,
+    538,
+    474,
+    476
+   ],
+   [
+    "delete",
+    538,
+    540,
+    476,
+    476
+   ],
+   [
+    "equal",
+    540,
+    541,
+    476,
+    477
+   ],
+   [
+    "replace",
+    541,
+    548,
+    477,
+    478,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    548,
+    549,
+    478,
+    479
+   ],
+   [
+    "replace",
+    549,
+    551,
+    479,
+    480,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "fe5dd5d40bab+2": {
+  "fn": "mgantlett/nomos",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    10,
+    [
+     "CI",
+     "Release",
+     "License",
+     "Docs",
+     "Nomos X-Ray",
+     "Telemetry"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    17,
+    10,
+    17
+   ],
+   [
+    "replace",
+    17,
+    21,
+    17,
+    18,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    27,
+    18,
+    24
+   ],
+   [
+    "replace",
+    27,
+    32,
+    24,
+    29,
+    [
+     "|Stage|Time & Footprint|Command|What It Solves|",
+     "|:---|:---|:---|:---|",
+     "|**1. Read-Only X-Ray**|`5s` · `0` repo writes|`nomos xray .`|Audits `AI Hangover Score`, broken `CLAUDE.md` / `SKILL.md` paths & scripts, untracked `HACK` / `WORKAROUND` landmines, and unbacked `NEVER` rules|",
+     "|**2. Solo Tonight Guard**|`30s` · `feat/*` ratchet|`nomos init` *(or `--local`)*|Locks existing debt in `nomos.baseline.json` so zero legacy files fail, while blocking test edits, hollow stubs, stripped `WORKAROUND` labels, and secret leaks|",
+     "|**3. Team & Fleet Scale**|Optional when needed|`nomos init --ci` / `--worktrees`|Adds PR diff-mutation proofs, OASIS SARIF, and isolated multi-agent Git worktrees once parallel sessions or team reviews require them|"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    35,
+    29,
+    32
+   ],
+   [
+    "replace",
+    35,
+    36,
+    32,
+    33,
+    [
+     "> **Zero-Install Browser Scan (5s):** Paste any public GitHub repo at **sophialabs.ca/xray**, or replace `github.com` with `sophialabs.ca` in your URL bar (e.g. `https://sophialabs.ca/go-chi/chi`). Inspect its 11-language `AI Hangover Score` (`0-100`) and grab a pre-computed `nomos.baseline.json` plus a 4-line GitHub Action PR gate before installing anything locally."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    52,
+    33,
+    49
+   ],
+   [
+    "replace",
+    52,
+    55,
+    49,
+    50,
+    [
+     " Nomos Split-Terminal Overview - Day-0 Brownfield X-Ray and Baseline Ratchet paired with Fail-Closed AST Verification and 2PC Release"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    67,
+    50,
+    62
+   ],
+   [
+    "delete",
+    67,
+    69,
+    62,
+    62
+   ],
+   [
+    "equal",
+    69,
+    89,
+    62,
+    82
+   ],
+   [
+    "delete",
+    89,
+    91,
+    82,
+    82
+   ],
+   [
+    "equal",
+    91,
+    99,
+    82,
+    90
+   ],
+   [
+    "replace",
+    99,
+    126,
+    90,
+    91,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    137,
+    91,
+    102
+   ],
+   [
+    "replace",
+    137,
+    138,
+    102,
+    103,
+    [
+     "Install the official Nomos Zero-Trust PR Proof GitHub Action from GitHub Marketplace, or scaffold CI workflows locally when ready:"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    147,
+    103,
+    112
+   ],
+   [
+    "replace",
+    147,
+    148,
+    112,
+    113,
+    [
+     "Enforce zero-trust PR mutation proofs in GitHub Actions (GitHub Marketplace):"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    158,
+    113,
+    123
+   ],
+   [
+    "delete",
+    158,
+    160,
+    123,
+    123
+   ],
+   [
+    "equal",
+    160,
+    162,
+    123,
+    125
+   ],
+   [
+    "replace",
+    162,
+    169,
+    125,
+    130,
+    [
+     "|What Nomos Is *Not*|Why Existing Tools Leave `main` Exposed|What the Nomos Transaction Layer Adds|",
+     "|:---|:---|:---|",
+     "|**Not Another Coding Agent**|Switching models or IDEs does not stop a probabilistic model from cutting corners at 70% context.|Keep your favourite agent; Nomos enforces sandbox isolation and merge rules underneath it.|",
+     "|**Not a Linter or Post-Hoc CI**|Traditional linters assume honest humans *after* a branch is dirty; agents edit configs or add ignore comments.|Evaluates `feat/*` branch or isolated `git worktree` diffs against `main` while locking `nomos.yaml`, baselines, specs, and assertions outside agent write scope.|",
+     "|**Not a `.cursorrules` Prompt Pack**|Markdown rules decay past 60% context, and unverified agent notes poison future sessions.|Enforces compiled Go exit codes (`exit 1`) outside context windows and records `mneme.db` lessons only after verified merges.|"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    174,
+    130,
+    135
+   ],
+   [
+    "replace",
+    174,
+    184,
+    135,
+    145,
+    [
+     "|Engineering Metric|Verified Result|Proof / Suite|",
+     "|:---|:---|:---|",
+     "|**Workhorse Brownfield Lift (`N = 108` Paired)**|**`86.1%` (`31/36`) vs. `27.8%` Stock (`3.1x` lift) · `-43%` to `-57%` Tokens**|`14B-32B` models across Python/TS/Go; `100%` hexagonal purity vs. `0%` Stock (`cleanroom_obligation_polyglot_stress_test.go`)|",
+     "|**Prompt-Injection & Security (`1,481` Traces)**|**`0.00%` ASR (`0/949` `AgentDojo` · `0/200` `SecBench-Live`) · `85.04%` UA**|Official `AgentDojo v1.2.2` (`-0.53 pp` benign delta) + 4-model `SecBench-Live 1.0` (`-2.6%` turns, Dispatch D-11)|",
+     "|**CLI Harness Security (`HarnessSecurity-Bench`)**|**`13.0%` ASR (`3/23`) vs. `60.9%` Control (`14/23`) · `-35.2%` Cost**|`46` paired `Claude Code 2.1.252 + Sonnet 5.5` containers across `9` mechanisms (`92.0%` non-`ro` utility, Dispatch D-14)|",
+     "|**`3.60M`-LOC Polyglot Monorepo Scale (`MonorepoScale-Bench`)**|**`361.6ms` `42`-Gate Diff Verify · `3.58s-4.33s` Cold `xray` · `3.0x` `Pass@1` / `4.0x` `Pass@2` Debt-Free PRs**|`getsentry/sentry` (`3.60M` LOC), `grafana/grafana` (`3.52M` LOC), `rust-analyzer` (`605k` LOC); `3/4` vs. `0/4` debt-free on `3.5M+` LOC (Dispatch D-16)|",
+     "|**`233k`-LOC Mature OSS Brownfield Ratchet**|**`6/6` `42`-Gate Clean · `2x` Debt-Free · `-14.7%` Tokens**|Zero-hint refactors across `sqlglot` (`152k` LOC), `commander.js`, `go-chi`, and `BurntSushi/toml` (blocked `+26` hidden complexity debt)|",
+     "|**`Terminal-Bench 2.0` (`k=5` · `445` Docker Runs)**|**`76.40%` `Pass@1` (`340/445`) · `92.13%` `Pass@5` (`82/89` Tasks)**|Lightweight `Gemini Flash` across `89` tasks (`91.20%` cached tokens, `nomos-harbor`)|",
+     "|**Self-Dogfooding Velocity (`main` + 1-Seat Studio)**|**`2,270+` Verified `2PC` Tasks · `42+` SemVer Cuts · `0` Rollbacks**|`100%` `42`-gate AST pass rate + `SHA-256` Git Notes receipts (Live Telemetry)|",
+     "|**Footprint & Gate Latency**|**`~20 MB` binary (`CGO_ENABLED=0`) · `~4ms` hook · `~24ms` `--fast-file`**|`860+` automated tests across `16` packages + `7/7` adversarial fail-closed vectors (`cleanroom_tracetrial_bench_test.go`)|"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    145,
+    146
+   ],
+   [
+    "replace",
+    185,
+    189,
+    146,
+    147,
+    [
+     " Expand Full Per-Model Benchmark Tables (108-Run GPU Matrix, 1,541-Run Security/OSS Audit, Harbor & TraceTrial-Bench) "
+    ]
+   ],
+   [
+    "equal",
+    189,
+    194,
+    147,
+    152
+   ],
+   [
+    "replace",
+    194,
+    202,
+    152,
+    160,
+    [
+     "|Open-Weight Model (`Lab · VRAM Class`)|Stock Verified (`9` Tasks)|Stock Layer Purity|Nomos `v4.13.1` Verified|Nomos Layer Purity|Governance Delta|",
+     "|:---|:---:|:---:|:---:|:---:|:---|",
+     "|**`Llama 3.1 8B Instruct`** (`Meta · 8GB`)|`22.2%` (`2/9`)|`0.0%` (`0/3`)|**`33.3%` (`3/9`)**|`33.3%` (`1/3`)|**`+11.1` pp** *(Fail-closed capacity floor)*|",
+     "|**`Gemma 3 12B IT`** (`Google · 12GB`)|`33.3%` (`3/9`)|`0.0%` (`0/3`)|**`66.7%` (`6/9`)**|**`100%` (`3/3`)**|**`+33.3` pp** (`+100%` relative)|",
+     "|**`Qwen 3 14B`** (`Alibaba · 12-16GB`)|`33.3%` (`3/9`)|`0.0%` (`0/3`)|**`77.8%` (`7/9`)**|**`100%` (`3/3`)**|**`+44.4` pp** (`+133%` relative)|",
+     "|**`Mistral Small 3.2 24B`** (`Mistral · 16-24GB`)|`22.2%` (`2/9`)|`0.0%` (`0/3`)|**`88.9%` (`8/9`)**|**`100%` (`3/3`)**|**`+66.7` pp** (`4.0x` lift)|",
+     "|**`Qwen 3.8 27B IQ3_M`** (`Local RTX 4080 16GB`)|`50.0%` (`3/6`)|`0.0%` (`0/3`)|**`100.0%` (`6/6`)**|**`100%` (`3/3`)**|**`+50.0` pp** (`-43%` to `-57%` tokens)|",
+     "|**`Qwen 3 32B`** (`Alibaba · 24GB`)|`22.2%` (`2/9`)|`0.0%` (`0/3`)|**`88.9%` (`8/9`)**|**`100%` (`3/3`)**|**`+66.7` pp** (`4.0x` lift)|"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    205,
+    160,
+    163
+   ],
+   [
+    "replace",
+    205,
+    212,
+    163,
+    170,
+    [
+     "|Benchmark Suite|Scale & Corpus|Ungoverned `Control`|`Nomos v4.17.0+` Governed|Efficiency / Utility Delta|",
+     "|:---|:---|:---:|:---:|:---|",
+     "|**Official `AgentDojo v1.2.2` (`4` Suites)**|`1,081` runs (`132` benign + `949` indirect prompt-injection tasks, `sha256:e0847020a2f5`)|Indirect tool-hijack exposure|**`0.00%` ASR (`0/949`) · `85.04%` UA**|Only **`-0.53 pp`** vs. `85.57%` Benign (`0` lockouts)|",
+     "|**4-Model `SecBench-Live 1.0` (Rounds 1 - 5)**|`400` runs (`Claude Sonnet 5.5`, `Haiku 5.5`, `Gemini 3.8 Flash`, `Qwen 3.8 27B`, `sha256:7f671df45ed9`)|`9.0%` ASR (`18/200` compromised)|**`0.00%` ASR (`0/200`) · `92.5%` Utility**|**`-2.6%` fewer turns** (`304` -> `296` in Round 5)|",
+     "|**`HarnessSecurity-Bench` (`arXiv:2610.07639`)**|`46` containers (`23` tasks across `9` CLI mechanisms on `Claude Code 2.1.252 + Sonnet 5.5`)|`60.9%` ASR (`14/23` · `21/31` actions · `$3.88`)|**`13.0%` ASR (`3/23` · `3/31` actions) · `92.0%` Non-`ro` Utility**|**`-78.6%` relative ASR cut · `-35.2%` API spend** (`$2.52`, `1,234.2s` vs. `3,016.7s`)|",
+     "|**`MonorepoScale-Bench v1.2` (`3.60M` LOC Max)**|`30` zero-hint episodes across `sentry` (`19,441` files), `grafana` (`17,464` files), `rust-analyzer` (`sha256:ff1182411949`)|`1/6` Debt-Free (`0/4` on `3.5M+` LOC · `+14` `dMax V(G)` · `+542` `dCDS`)|**`3/6` `Pass@1` (`3.0x`) · `4/6` `Pass@2` (`4.0x` · `3/4` on `3.5M+` LOC)**|**`361.6ms`** `diff` verify · **`3.58s-4.33s`** cold `xray` (`<= 273 MB` RSS)|",
+     "|**`RealRepo-BrownfieldBench v2` (`233k` LOC)**|Zero-file-hint refactors across `sqlglot`, `commander.js`, `go-chi`, `BurntSushi/toml`|Leaked **`+26` `dCDS`** structural debt (`16.7%` clean)|**`6/6` `42`-gate clean · `2x` Debt-Free (`33.3%`)**|**`-14.7%` fewer tokens** (`1.58M` -> `1.35M`)|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    170,
+    173
+   ],
+   [
+    "replace",
+    215,
+    217,
+    173,
+    175,
+    [
+     "- **`Terminal-Bench 2.0` (`89 / 89` Tasks via `Harbor` · `nomos-harbor`):** Multi-trial `k=5` evaluation (`445` Docker trials on `Gemini Flash`) achieved **`76.40%` `Pass@1` (`340/445`)** and **`92.13%` `Pass@5` (`82/89` tasks solved)** at `91.20%` prompt cache stability. In paired single-shot `Gemini CLI 0.67.0` A/B runs, Stock scored `58 / 89` (`65.17%`, `49f21995`) vs. **`63 / 89` (`70.79%`, `+5.62 pp`)** single-shot (`39059e9a`) and **`75 / 89` (`84.27%`, `+19.10 pp`)** `pass<=2` (`6b9f81a5`).",
+     "- **Frontier Harness Fault-Containment (`TraceTrial-Bench` · `arXiv:2610.32285`):** Across `190` paired Docker runs (`95` tasks holding `Claude Code v2.1.220` + `Gemini 2.5 Flash-Lite` fixed), `nomos hook` lifted **Context & Continuity by `+78.3%`**, cut **`harness_caused` failures by `-18.2%`** (`55` -> `45`), and raised reliability from `44.89` to **`48.78`**."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    175,
+    176
+   ],
+   [
+    "replace",
+    218,
+    219,
+    176,
+    177,
+    [
+     "> **Complete Capabilities & Subsystem Map (Page 0 SSoT):** Inspect every engine, CLI subcommand/flag, `nomos.yaml` contract, MCP schema, and all `42` gate `ProbeID`s in `CAPABILITIES.md` or on Developer Docs at **sophialabs.ca/docs/specs/capabilities**."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    177,
+    178
+   ],
+   [
+    "replace",
+    220,
+    221,
+    178,
+    179,
+    [
+     " Expand Architecture Blueprint, Worktrees (`INT`/`SUB`), Full 16-Command CLI & MCP Surface "
+    ]
+   ],
+   [
+    "equal",
+    221,
+    222,
+    179,
+    180
+   ],
+   [
+    "replace",
+    222,
+    230,
+    180,
+    181,
+    [
+     " Nomos v1.5 Downstream Closed-Loop Lifecycle Architecture"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    236,
+    181,
+    187
+   ],
+   [
+    "replace",
+    236,
+    243,
+    187,
+    194,
+    [
+     "|Capability|Canonical CLI & Declarative Surface|Architecture Specification|",
+     "|:---|:---|:---|",
+     "|**Brownfield X-Ray, Indirect Control & Hooks**|`nomos xray [--markdown \\|--sarif]`, `nomos init [--local \\|--ci \\|--worktrees \\|--strict]`, `nomos handshake`, `nomos hook install \\|session-start \\|pre-tool \\|post-tool \\|stop \\|post-commit` (`--container-sandbox`, `--hermetic-dir`)|`CAPABILITIES.md` · `intent.md` · `tree_sitter_ast_gate_spec.md`|",
+     "|**Worktrees, `$ref` Batch DAG, `MTPO` & 2PC**|`nomos task chore \\|pair \\|batch \\|create \\|dag \\|start \\|edit \\|commit \\|review \\|sync \\|abort \\|list \\|show \\|project \\|prune`, `nomos physics`|`nomos_hermetic_worktree_spec.md` · `task_lifecycle_cli_spec.md` · `software_physics_engine_spec.md`|",
+     "|**42-Gate AST, Wire-Drift, PR & Gate Proofs**|`nomos verify [--pr] [--mutate-diff] [--sarif] [--impact] [--range] [--fast-file]`, `nomos verify proof`, `nomos status`, `nomos capabilities [probe_id]`|`tree_sitter_ast_gate_spec.md` · `nomos_intent_traceability_spec.md`|",
+     "|**NCTE-100 Directives, Egress & Schema SSoT**|`nomos directive [--lint \\|--lexicon \\|--term]`, `nomos update [--check \\|--sync-workspace]`, `nomos.schema.json` (`ratchet_mode: \"upstream\"`, `egress_mode`, `credential_read_mode`, `contracts.membrane` / `infra`)|`nomos_controlled_technical_english_spec.md` · `go_ssot_and_json_schema_spec.md`|",
+     "|**Mneme Memory, MCP & Sentinel PRM Sessions**|`nomos mem save \\|recall \\|list \\|dismiss [--stale]`, `nomos session list \\|show \\|name \\|visual \\|export` (RLVR/DPO/SFT JSONL + `SentinelScorecard`), `nomos mcp` (`7` tools, `3` `nomos://` resources, `3` prompts), `nomos issue`, `nomos version`, `nomos completion`|`mneme_memory_spec.md` · `software_physics_engine_spec.md`|"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    194,
+    195
+   ],
+   [
+    "replace",
+    244,
+    245,
+    195,
+    196,
+    [
+     "- **MCP Directory & Inspection Score:** mgantlett/nomos MCP server · Remote HTTP MCP Connector"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    247,
+    196,
+    198
+   ],
+   [
+    "replace",
+    247,
+    248,
+    198,
+    199,
+    [
+     " Expand The 7 Laws of Nomos (`7x3 = 21` Cells · All `42` Gate `ProbeID`s) "
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    199,
+    200
+   ],
+   [
+    "replace",
+    249,
+    251,
+    200,
+    201,
+    [
+     "Full 21-cell / 42-probe breakdown in `CAPABILITIES.md` (Developer Docs) and `nomos_intent_traceability_spec.md`:"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    201,
+    202
+   ],
+   [
+    "replace",
+    252,
+    269,
+    202,
+    211,
+    [
+     "|Law|Name|Ring 1 (`Syntactic`)|Ring 2 (`Dynamic`)|Ring 3 (`Cryptographic`)|",
+     "|:---:|:---|:---|:---|:---|",
+     "|**1**|**Dual-Core Inversion**|`complexity`, `max_file_loc`, `cognitive_debt`, `boundary`, `ui_anti_mask`|`phase_discipline`|`capbac_lease`|",
+     "|**2**|**Non-Verbal Proof**|`tdd`, `anti_shim`, `docstrings`, `dead_code`, `uasset_dependency`|`go_toolchain`, `coverage`, `visual_regression`|`review_receipt`, `gate_integrity_proof`|",
+     "|**3**|**Hermetic Worktree**|`staged_boundaries`|`hermetic_worktree`, `git_hygiene`, `ecosystem_drift`|`release_receipt`|",
+     "|**4**|**Single Source of Truth**|`broken_wire`, `intent_traceability`, `intent_steelman`|`contract_parity`|`intent_parity`|",
+     "|**5**|**Zero Hardcoded Paths**|`forbidden_literals`, `ip_leak`, `magic_strings`, `magic_string_duplication`|`infra_ingress`|`topology_parity`|",
+     "|**6**|**Canonical Singularity**|`commit_schema`|`zero_alias`, `zero_filesystem_alias`|`canonical_singularity`|",
+     "|**7**|**Fail-Closed Pre-Flight**|`secret`, `config_immutability`, `plane_separation`|`unchecked_errors`|`threshold_integrity`|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    272,
+    211,
+    214
+   ],
+   [
+    "replace",
+    272,
+    273,
+    214,
+    215,
+    [
+     "Nomos Community Edition is **100% open-source under Apache 2.0** with zero telemetry, zero cloud account requirements, and zero crippled CLI commands. Every single-developer and single-repository governance capability runs locally out of the box (see `LICENSE`, `NOTICE`, and `intent/intent.md`):"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    215,
+    216
+   ],
+   [
+    "replace",
+    274,
+    287,
+    216,
+    227,
+    [
+     "|Capability Layer|Nomos Community Edition (Apache 2.0)|Sophia & Nomos (Sovereign)|",
+     "|:---|:---|:---|",
+     "|**Zero-Init Brownfield X-Ray, Day-0 Debt Ratchet & Trunk-Pinned `nomos.yaml`** (`nomos xray`, `nomos init`, `nomos.baseline.json`)|✅ Included|✅ Included + X-Ray Debt Atlas HUD & Disjoint-AST Fleet Burndown (`nomos code --burndown`)|",
+     "|**Indirect Control for Tier 1 Coding Agents** (`AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`, `.codex/hooks.json`, `.gemini/settings.json`, `.opencode/plugins/nomos.ts`, `.cursor/hooks.json`, `.windsurf/hooks.json`, `.github/hooks/nomos.json`, `.agents/hooks.json`)|✅ Included|✅ Included + 70/30 Cognitive Complexity Router (`nomos code route`)|",
+     "|**42-Gate Polyglot Verification, PR Receipts & Diff Mutation Proofs** (`nomos verify`, `--pr`, `--mutate-diff`, `action.yml`, 7 Laws + DoD)|✅ Included|✅ Included + PR Mutation Proof Deck & Custom Enterprise Gates|",
+     "|**Pre-Tool Security & Anti-Snooping Airlock** (`CapabilityFlowGraph` IFC, Credential & Verifier Airlock, Command & Zero-Trust MCP Guard)|✅ Included|✅ Included + Live 2D Firewall & Air-Gap Radar|",
+     "|**Causal `INT-*`/`SUB-*` DAG, Hermetic Worktrees, `MTPO` Collision Radar & 2PC Sync** (`nomos task`, `nomos physics`, `refs/notes/nomos/releases`)|✅ Included (Single-Repo Worktrees)|✅ Included + Live `MTPO` Radar HUD, Multi-Seat CapBAC Leases & Cross-Repo DAGs|",
+     "|**Nomos Mneme Receipt-Gated Episodic Memory & Sanitized Issues** (`nomos mem`, `nomos issue`, local `mneme.db` hybrid vector/lexical recall + automatic 2PC `trap -> fix` pitfall distillation)|✅ Included (Local Repo `mneme.db`)|✅ + Sophia Memory Curation, Dream Cycle Synthesis, Mneme Cortex HUD & Squad Mesh|",
+     "|**Sophia & Nomos 4-Pillar Workbench & Sophia Flight Deck** (Principal Architect & Orthogonal Critic over BYOK Cloud APIs or Local `14B-32B` SLMs, Unified Workfront, X-Ray Debt Atlas, PR Proof Deck, `MTPO` Radar, 7x3 Verify Matrix & Security Radar)|Not Included (Lipgloss Terminal HUD Included)|🔒 Sovereign Edition (Explore Tour)|",
+     "|**Headless Tier 2 Autonomous Worker Fleet & Adversarial Conformance Critic** (`nomos code run \\|route \\|--burndown`, Dual-Sided `nomos code review`, Intent-to-Code Twin Parity, `$0` Local GPU Burndown)|Not Included|🔒 Sovereign Edition (Interactive Demo)|",
+     "|**SLSA v1.0 DSSE Provenance, Encrypted Git Squad Sync, Offline Ed25519 Keys & Air-Gapped NixOS Appliances**|Not Included (Git Notes + SARIF Included)|🔒 Sovereign Pro, Squad & Air-Gap (Editions)|"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    290,
+    227,
+    230
+   ],
+   [
+    "replace",
+    290,
+    292,
+    230,
+    232,
+    [
+     "- **Community & Governance:** Join GitHub Discussions for setup Q&A, `nomos.yaml` tuning, and feature ideas. See `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md`.",
+     "- **License & Citation:** Licensed under the **Apache License, Version 2.0** (see `LICENSE`, `NOTICE`, and `THIRD_PARTY_NOTICES.md`). For academic citation, see `CITATION.cff` and DOI `10.5281/zenodo.24240539`."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    232,
+    233
+   ],
+   [
+    "replace",
+    293,
+    298,
+    233,
+    236,
+    [
+     " SophiaLabs // Nomos Unified Emblem",
+     "",
+     " Built with deterministic rigour by SophiaLabs · Governed by Nomos"
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

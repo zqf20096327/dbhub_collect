@@ -3260,5 +3260,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "140cb528f193": {
+  "identity": {
+   "one_liner": "面向AI代理的代码索引MCP服务器，用tree-sitter与SQLite提供毫秒级代码检索",
+   "review": "code-index-mcp 是一个为 MCP 客户端（如 Claude Code、Cursor、VS Code）提供代码检索能力的 Rust 服务器：它用 tree-sitter 解析源码，将符号、函数体、调用关系等写入 SQLite，服务器只读索引、由后台守护进程构建索引。除 14 种通用语言外，bsl-indexer 构建版本支持解析 1C:Enterprise 8.3 的 Configurator 与 EDT 导出。支持 HTTP 与 stdio 两种接入方式，并提供 npm 包与单二进制发行版。",
+   "highlights": [
+    "提供 MCP 协议工具集，涵盖函数/类搜索、调用图查询（callers/callees/find_path）、文件读取、grep 与 git 历史查询",
+    "支持 14 种语言的 tree-sitter AST 解析，并提供解析 1C:Enterprise（Configurator 和 EDT 导出）及 BSL/OneScript 的专用构建版本",
+    "以单个二进制文件分发（约 39-41 MB），索引存储于 SQLite，serve 进程仅读索引、由独立 daemon 进程构建"
+   ],
+   "use_cases": [
+    "为支持 MCP 协议的 AI 编程客户端（Claude Code、Cursor、VS Code、LibreChat 等）提供代码符号查找与调用图查询",
+    "检索和导航 1C:Enterprise 配置导出，查询对象结构、表单事件处理器、事件订阅和数据链接",
+    "通过 code-index-guard 钩子约束 Claude Code/Codex CLI 对已索引目录的读取方式；通过 code-index-copy 迁移带索引的项目副本"
+   ]
+  },
+  "sha": "140cb528f193",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42b3a11c764c": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理软件交付工作台，以版本化 Flow 包治理任务与代理执行",
+   "review": "MAIster 是一个自托管的控制平面，将产品任务、人工审核与 AI 编码代理（经 ACP 协议驱动 Claude Code、Codex 等）整合在同一工作区，适用于需要私有代码上运行代理交付的团队。架构上由 Next.js web 层与 Fastify supervisor 两个 Node 进程组成，Postgres 存状态，supervisor 持有 Git worktree 并按会话生成代理进程；支持多主机执行与 cron/事件/webhook 触发。项目处于 beta，README 自述尚未包含容器隔离、SSO/MFA 等生产能力。",
+   "highlights": [
+    "通过 Agent Client Protocol 驱动多种编码代理，每会话生成独立适配器进程并在此边界强制能力限制",
+    "提供 Space/Project 组织、版本固定的 Flow 包（含门禁、有限返工、共识）、Engineering/Product 双视图与看板",
+    "支持多 supervisor 主机分布式执行，各主机持有自己的 worktree、MCP 缓存与模型密钥；代理可由 @mentions、计划任务、事件和 webhook 触发"
+   ],
+   "use_cases": [
+    "私有代码库上的自托管 AI 代理交付流水线，含人工审核与策略晋升门禁",
+    "非代码仓库任务如站会诊断、日志分析（经 stand-connector 与专家 webhook）",
+    "将 BMAD、OpenSpec、spec-kit 等方法论以 Flow 包形式跨项目复用"
+   ]
+  },
+  "sha": "42b3a11c764c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

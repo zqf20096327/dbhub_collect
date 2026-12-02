@@ -3694,5 +3694,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "19c62edfc0b7": {
+  "identity": {
+   "one_liner": "连接 Oracle Cloud 对象存储的 HDFS 连接器",
+   "review": "oci-hdfs-connector 是 Oracle 维护的开源 HDFS 连接器，实现 Hadoop 文件系统接口与 OCI Object Storage 的对接，供在 Hadoop 生态中读写 OCI 存储的用户使用。支持委托令牌注入、默认启用的异步向量读取及可选 Netty range-GET 传输；README 提示 3.2.1.1 及更早版本在特定认证提供者下存在数据损坏问题，需升级到 3.2.1.3 以上。",
+   "highlights": [
+    "提供 HDFS 公共连接器，与 OCI Object Storage 集成，支持通过环境变量或 Hadoop 属性配置委托令牌",
+    "默认启用原生异步向量读取，可配置 Hadoop positioned-read 回退及按 bucket 覆盖",
+    "可选 Netty range-GET 异步传输，提供并发、队列容量、合并范围等可调参数"
+   ],
+   "use_cases": [
+    "在 Hadoop/Spark 作业中直接读写 OCI Object Storage 数据",
+    "需通过委托令牌进行认证的 Hadoop 集群接入 OCI 场景",
+    "使用 Hadoop 3.4 readVectored/Parquet 向量 API 的读取工作负载"
+   ]
+  },
+  "sha": "19c62edfc0b7",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c27f61c65877": {
+  "identity": {
+   "one_liner": "本地优先、可回放、可审计的 AI Agent 记忆引擎",
+   "review": "Cosmic Phantom 是一个 MIT 许可的 Node.js（≥22.5）记忆引擎，为 AI Agent 提供跨会话长期记忆。它将原始事件、待确认候选与活跃记忆分层存储于 SQLite 与文件目录，写入需经用户确认门，检索默认使用词法方案，本地向量检索为可选增强层。适合需要本地化、可审计记忆治理的 Agent 接入者，通过 CLI、适配器或 MCP 接入。",
+   "highlights": [
+    "事件写入 events.db 后正常流程不物理改写原始行，派生层可从真源重建",
+    "候选记忆与活跃记忆分离，确认、纠错、激活等操作要求显式 --user-confirmed 与 --actor 参数",
+    "本地向量资源缺失或不匹配时回退词法 BM25 检索，verify 命令报告实际运行模式与一致性检查"
+   ],
+   "use_cases": [
+    "跨会话保存任务目标、下一步与阻塞状态，实现 Agent 接力",
+    "对记忆写入设确认门，隔离候选内容避免未确认信息进入上下文注入",
+    "检索结果回溯到记忆卡、工作日志和原始事件，进行来源审计与故障自证"
+   ]
+  },
+  "sha": "c27f61c65877",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "714e457c5704": {
+  "identity": {
+   "one_liner": "DeepAgents 后端实验仓库，验证 SQLite 虚拟文件系统与 OpenSandbox 隔离执行",
+   "review": "该仓库将 DeepAgents 所需的文件读写、命令执行与状态持久化拆分为可运行的后端实验模块，包含 StateBackend、SQLiteBackend 和 OpenSandbox 适配器，适合需要在 LangGraph 多智能体项目中集成持久化与隔离执行的开发者参考。README 记录了主机文件交换的边界拒绝策略、5 MiB 传输上限、分页读取协议以及 10 万路径的查询验证文档，仓库本身不安装沙箱服务器，需依赖外部 OpenSandbox 服务。",
+   "highlights": [
+    "提供三个后端实现：基于 LangGraph 内存检查点的 StateBackend、SQLite 虚拟文件后端及 OpenSandbox 的 BaseSandbox 适配器",
+    "主机文件交换实施路径遍历拒绝、凭据文件名过滤、5 MiB 大小限制与默认禁止覆盖的边界策略",
+    "SQLite 后端使用 BEGIN IMMEDIATE、WAL 与 5 秒 busy timeout 保护跨连接的读改写操作，并以 256 条分页的 keyset 遍历执行列表与 glob"
+   ],
+   "use_cases": [
+    "为 LangGraph 多智能体应用选择和验证持久化后端（内存检查点或 SQLite 虚拟文件系统）",
+    "通过 OpenSandbox 适配器试验隔离环境中的命令执行、文件操作与解释器调用",
+    "将 SQLiteBackend 作为可导入组件嵌入测试或其他 DeepAgents 应用中"
+   ]
+  },
+  "sha": "714e457c5704",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2141ccd5992a": {
+  "identity": {
+   "one_liner": "零依赖静态学习站，以 JSON 驱动的路线图页面呈现开发者学习路径",
+   "review": "Roadmap Hub 是一个纯静态网站，将 SQL、PostgreSQL、FastAPI、HTTP 等后端主题组织为分级别、含练习与迷你项目的学习路线图，面向偏好结构化自学的开发者。查看内容无需安装任何依赖，双击 index.html 即可打开；每条路线由一个 JSON 内容文件加 Python 构建脚本生成页面，部署到 GitHub Pages。学习进度默认存于浏览器 localStorage，需联网加载 CDN 上的 Tailwind 与图标资源。",
+   "highlights": [
+    "提供 9 条生产上线的学习路径（SQL、PostgreSQL、FastAPI、认证授权、后端工程、HTTP、协议、数据结构与算法、Redis）及 Git & GitHub 参考指南",
+    "支持零依赖运行：原生 HTML/CSS/JavaScript 实现，无需编译或包安装，通过 python3 scripts/build.py 从 JSON 内容生成路线图页面",
+    "实现本地进度追踪（localStorage）、键盘快捷导航、响应式布局，并支持可选的 Supabase Auth（邮箱密码与 GitHub OAuth）及 PostgreSQL RLS 数据隔离"
+   ],
+   "use_cases": [
+    "按级别自学后端、数据库、API 与协议等主题，配合练习题与迷你项目检验掌握程度",
+    "开发者或贡献者通过编写 JSON 内容文件新增自定义学习路径，经 GitHub Actions 校验后自动部署到 GitHub Pages",
+    "本地浏览部署指南（如 PostgreSQL Setup Guide）与架构库中的工具原理解析文档"
+   ]
+  },
+  "sha": "2141ccd5992a",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

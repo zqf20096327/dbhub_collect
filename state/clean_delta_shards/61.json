@@ -41396,5 +41396,1641 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "12f53f69e51f+2": {
+  "fn": "Max-Zit/backupzit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    10,
+    [
+     "Latest release",
+     "License: AGPL v3",
+     "Downloads",
+     "Website",
+     "CI",
+     "Security scan",
+     "OpenSSF Scorecard",
+     "Go Report Card"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    16,
+    10,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "- **Free and open source** under the AGPLv3. MaxZit offers commercial support."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    19,
+    17,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "**Download:** latest release · **Install:** quick start · **Website:** backupzit.com (14 languages) · **Step-by-step guides:** backupzit.com/guides · **Questions:** Discussions"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "A backup job in the BackupZit console"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "||||"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    27,
+    25,
+    27,
+    [
+     "|A finished backup with restore options|Calendar of backup runs|The built-in guide, here for Proxmox VE|",
+     "|A finished backup: what was read, what was new, restore right from here|Calendar of runs|The built-in guide in 14 languages|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    27,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "- **VM image:** import backupzit-appliance.ova (VMware), .qcow2 (Proxmox/KVM) or .vhdx (Hyper-V) and start it; its screen shows the address and the initial password."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    37,
+    33,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "- **Docker:** see Docker."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    42,
+    39,
+    40,
+    [
+     "Then open `https://<address>:8443`, sign in as `admin`, add storage, enroll an agent and create a job — first steps. All five ways are described under Installation."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    40,
+    42
+   ],
+   [
+    "replace",
+    44,
+    62,
+    42,
+    43,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    64,
+    43,
+    45
+   ],
+   [
+    "replace",
+    64,
+    65,
+    45,
+    46,
+    [
+     "|What|How|Restore|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    46,
+    47
+   ],
+   [
+    "replace",
+    66,
+    76,
+    47,
+    57,
+    [
+     "|**Files and folders** (Windows, Linux, macOS)|incremental, from a VSS snapshot on Windows (per job: automatic, required or off); `{users}` paths (e.g. the Documents of every user) and wildcards; one job can cover several or all agents; files that are only in the cloud (OneDrive online-only, iCloud Drive) are never downloaded|single files from the browser (download), into a folder or to the original location|",
+     "|**Macs** (Apple silicon and Intel, macOS 13+)|files and folders from an APFS local snapshot, with owners, permissions, extended attributes, BSD file flags, creation times and sparse files; a menu bar app with a permission assistant for Full Disk Access|like other file backups, metadata included|",
+     "|**Whole disks** (Windows)|disk images of one, several or all disks, changed blocks only|bare metal from the recovery ISO (graphical, also without the console), onto different hardware or a smaller or larger disk, single partitions, GPT↔MBR, boot repair; single files from the image|",
+     "|**Linux systems**|all file systems and the disk layout|bare metal from the Linux recovery ISO, or as a new Proxmox VM (P2V)|",
+     "|**Proxmox VE** VMs and containers|agentless, changed blocks only (containers on ZFS file by file, changed files only); the node's own configuration (`/etc/pve`, `config.db`) with a files job|new VM or in place, **instant recovery** (the VM runs from the backup in seconds), replication, automatic boot tests|",
+     "|**VMware ESXi** and **vCenter** VMs|agentless through a proxy agent (one per ESXi host under vCenter, all at once), changed block tracking, hot-add (no copy on the datastore); the console needs no route to the host when the proxy connects to it|new VM or in place, instant recovery over NFS|",
+     "|**Hyper-V** VMs, also **failover clusters**|agentless, resilient change tracking (also for VMs that are off); optionally application-consistent only (VSS in the guest, for AD and SQL Server); all VMs except chosen ones; data disks can be left out; a clustered VM keeps its history when it moves to another node, also during a backup|new VM on the same or another Hyper-V host, also onto a Cluster Shared Volume as a cluster role; the vTPM (BitLocker) is kept|",
+     "|**Databases**|SQL Server, PostgreSQL, MySQL/MariaDB with native tools; log backups|a single database to any point in time, under a new name or in place|",
+     "|**NAS shares**|SMB or NFS share read by any agent, nothing installed on the NAS|into a folder or back onto the share|",
+     "|**Microsoft 365**|Exchange Online mail (.eml), calendars (.ics), contacts (.vcf), OneDrive and SharePoint through Microsoft Graph, read-only permissions|browse and download, or restore into a folder|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    100,
+    57,
+    81
+   ],
+   [
+    "replace",
+    100,
+    101,
+    81,
+    82,
+    [
+     "- Two-factor sign-in and a REST API with an OpenAPI specification (openapi.json): status, agents, jobs, runs, restores (also starting a file restore), reports, storage and Prometheus metrics; webhooks for finished runs."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    110,
+    82,
+    91
+   ],
+   [
+    "replace",
+    110,
+    120,
+    91,
+    92,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    130,
+    92,
+    102
+   ],
+   [
+    "replace",
+    130,
+    131,
+    102,
+    103,
+    [
+     "|Way|Best for|Needs|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    103,
+    104
+   ],
+   [
+    "replace",
+    132,
+    137,
+    104,
+    109,
+    [
+     "|**1. Ready-made VM image** (OVA, qcow2, VHDX)|import, start, sign in, in a few minutes|VMware, Proxmox/KVM or Hyper-V; no internet access|",
+     "|**2. Appliance ISO**|a new VM or a physical server, unattended|internet access during installation|",
+     "|**3. Install script**|an existing Debian, Ubuntu, AlmaLinux or Rocky Linux server|root and internet access|",
+     "|**4. Packages by hand**|your own PostgreSQL, configuration management, offline servers|the server package from the release|",
+     "|**5. Docker**|a Docker host, NAS or homelab you already run|Docker with the compose plugin|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    146,
+    109,
+    118
+   ],
+   [
+    "replace",
+    146,
+    147,
+    118,
+    119,
+    [
+     "|File|What|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    119,
+    120
+   ],
+   [
+    "replace",
+    148,
+    154,
+    120,
+    126,
+    [
+     "|backupzit-appliance.ova|VM image for VMware ESXi, Workstation, VirtualBox|",
+     "|backupzit-appliance.qcow2|VM image for Proxmox VE and KVM|",
+     "|backupzit-appliance-vhdx.zip|VM image for Hyper-V (generation 1)|",
+     "|backupzit-appliance.iso|appliance installer ISO|",
+     "|install.sh|install script for an existing Linux server|",
+     "|SHA256SUMS|checksums of the images and the ISO|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    126,
+    127
+   ],
+   [
+    "replace",
+    155,
+    156,
+    127,
+    128,
+    [
+     "The agent installers (MSI, deb, rpm), the server packages and the Linux recovery ISO are listed on the release page."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    160,
+    128,
+    132
+   ],
+   [
+    "replace",
+    160,
+    162,
+    132,
+    134,
+    [
+     " - **VMware ESXi:** in the Host Client choose *Create / Register VM → Deploy a virtual machine from an OVF or OVA file* and select `backupzit-appliance.ova`. On vSphere use *Deploy OVF Template*.",
+     " - **Proxmox VE:** create a VM without a disk (2 vCPU, 2–4 GB RAM, VirtIO network). Copy `backupzit-appliance.qcow2` to the node, then run:"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    165,
+    134,
+    137
+   ],
+   [
+    "replace",
+    165,
+    167,
+    137,
+    139,
+    [
+     " Attach the imported disk as SCSI, make it the boot disk and enable the QEMU guest agent.",
+     " - **Hyper-V:** unzip `backupzit-appliance-vhdx.zip`. Create a *generation 1* VM with 2–4 GB RAM and choose the VHDX as its disk."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    176,
+    139,
+    148
+   ],
+   [
+    "replace",
+    176,
+    177,
+    148,
+    149,
+    [
+     "The appliance is Debian with BackupZit and PostgreSQL, hardened SSH (no root sign-in, no forwarding, strong ciphers), hardened kernel settings and no answers to ICMP timestamp requests; each release image is checked with Trivy, Lynis, testssl.sh and Nuclei (see SECURITY.md)."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    182,
+    149,
+    154
+   ],
+   [
+    "replace",
+    182,
+    185,
+    154,
+    157,
+    [
+     " - it **erases the first disk**;",
+     " - it installs Debian, PostgreSQL and the console;",
+     " - it takes about 10–20 minutes and needs internet access."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    205,
+    157,
+    177
+   ],
+   [
+    "replace",
+    205,
+    206,
+    177,
+    178,
+    [
+     "|Option|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    207,
+    178,
+    179
+   ],
+   [
+    "replace",
+    207,
+    212,
+    179,
+    184,
+    [
+     "|`--version 0.50.0`|install this release instead of the newest|",
+     "|`--source URL`|download from a mirror laid out like `https://github.com/Max-Zit/backupzit/releases` (the default), or from a local folder with the release files|",
+     "|`--db postgres://user:pw@host:5432/db`|use an existing PostgreSQL database|",
+     "|`--hosts backup.example.local,10.0.0.10`|names and addresses for the console's certificate|",
+     "|`--no-auto-updates`|leave automatic security updates as they are|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    273,
+    184,
+    245
+   ],
+   [
+    "replace",
+    273,
+    274,
+    245,
+    246,
+    [
+     "The console is also published as a container image, `ghcr.io/max-zit/backupzit`, built from the same signed server package. Put docker-compose.yml and .env.example into a folder, copy `.env.example` to `.env`, set the database password and the console's address, then:"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    286,
+    246,
+    258
+   ],
+   [
+    "replace",
+    286,
+    287,
+    258,
+    259,
+    [
+     "3. **Enroll agents:** on *Agents* click *Create enrollment token* and install the agent on each machine with the code (see Installing agents). Machines appear within a minute."
+    ]
+   ],
+   [
+    "equal",
+    287,
+    289,
+    259,
+    261
+   ],
+   [
+    "replace",
+    289,
+    292,
+    261,
+    264,
+    [
+     " - email notifications under *Settings → Email*;",
+     " - a trusted HTTPS certificate under *Settings → Certificate* (upload or Let's Encrypt);",
+     " - the time zone under *Settings → Network* (on the appliance; other servers use their own time zone, Docker the `TZ` in `.env`)."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    328,
+    264,
+    300
+   ],
+   [
+    "replace",
+    328,
+    329,
+    300,
+    301,
+    [
+     " A `backupzit-enroll.txt` next to the `.pkg` on the Mac's startup disk (e.g. in `/Users/Shared`; not on a USB stick or a network share, where any file can claim to belong to root) also works for a Mac that is not enrolled yet, if it belongs to root or an administrator and nobody else may change it."
+    ]
+   ],
+   [
+    "equal",
+    329,
+    352,
+    301,
+    324
+   ],
+   [
+    "replace",
+    352,
+    353,
+    324,
+    325,
+    [
+     "|Component|Systems|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    325,
+    326
+   ],
+   [
+    "replace",
+    354,
+    360,
+    326,
+    332,
+    [
+     "|Console|Debian 12+, Ubuntu 22.04+, AlmaLinux / Rocky Linux 9+ (x86-64), PostgreSQL 13+; or the ready-made appliance|",
+     "|Windows agent|Windows 10, 11, Server 2016 and newer (MSI); Windows 7 SP1, Server 2008 R2 SP1, 2012 R2 (legacy MSI)|",
+     "|Linux agent|Debian, Ubuntu, AlmaLinux, Rocky Linux (64-bit), Proxmox VE 7, 8 and 9|",
+     "|macOS agent|macOS 13 and newer on Apple silicon and Intel (one universal package): files and folders. Not on a Mac: system / bare-metal backups (the sealed system volume is reinstalled), disk images, hypervisor hosts and the VMware proxy, NAS share jobs|",
+     "|Hypervisors|Proxmox VE 7/8/9, Hyper-V (Windows Server 2016+ including failover clusters, Windows 10/11), VMware ESXi 6.7, 7, 8 (also with the free license), vCenter Server 7, 8|",
+     "|Microsoft 365|any tenant with an app registration (application permissions, read-only)|"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    371,
+    332,
+    343
+   ],
+   [
+    "replace",
+    371,
+    377,
+    343,
+    344,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    414,
+    344,
+    381
+   ],
+   [
+    "replace",
+    414,
+    416,
+    381,
+    383,
+    [
+     " backupzit-agent snapshots --repo s3://... --as-of 2026-10-01T14:30",
+     " backupzit-agent restore --repo s3://... --as-of 2026-10-01T14:30 --target D:\\Restore latest"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    425,
+    383,
+    392
+   ],
+   [
+    "replace",
+    425,
+    430,
+    392,
+    397,
+    [
+     " apt install ./backupzit-repo_*.deb # or dnf install ./backupzit-repo-*.rpm",
+     " vi /etc/backupzit-repo/repo.env # immutability period, storage directory",
+     " systemctl start backupzit-repo",
+     " backupzit-repo add-key office-console # access key (shown once)",
+     " backupzit-repo fingerprint # certificate fingerprint"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    436,
+    397,
+    403
+   ],
+   [
+    "replace",
+    436,
+    439,
+    403,
+    406,
+    [
+     " period configured **on the repository server** (+1 day). Not even root can",
+     " delete or change it without removing the attribute first. The service runs as",
+     " an unprivileged user whose only capability is `CAP_LINUX_IMMUTABLE`."
+    ]
+   ],
+   [
+    "equal",
+    439,
+    440,
+    406,
+    407
+   ],
+   [
+    "replace",
+    440,
+    443,
+    407,
+    410,
+    [
+     " only **hide** files until their period ends; then they are removed.",
+     " `backupzit-repo status` shows hidden data, `backupzit-repo undelete --since TIME`",
+     " brings it back, and `--as-of TIME` on the agent CLI reads the state before."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    410,
+    411
+   ],
+   [
+    "replace",
+    444,
+    448,
+    411,
+    415,
+    [
+     " compromised computer reaches only its own backups and cannot fill the disk:",
+     " `backupzit-repo add-key pc-anna --path office/pc-anna --quota 500G --daily 100G",
+     " --rate 600` (change with `set-key`). Limits only refuse new uploads; they never",
+     " delete anything and never slow down restores."
+    ]
+   ],
+   [
+    "equal",
+    448,
+    449,
+    415,
+    416
+   ],
+   [
+    "replace",
+    449,
+    451,
+    416,
+    418,
+    [
+     " Prometheus metrics per access key (new data, deletes, refused requests, used",
+     " space), measured by the server rather than reported by the agents."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    452,
+    418,
+    419
+   ],
+   [
+    "replace",
+    452,
+    454,
+    419,
+    421,
+    [
+     " console (iDRAC/iLO/hypervisor) — the immutability is only as strong as the",
+     " root account of that machine."
+    ]
+   ],
+   [
+    "equal",
+    454,
+    472,
+    421,
+    439
+   ],
+   [
+    "replace",
+    472,
+    475,
+    439,
+    442,
+    [
+     " ~1 MiB average). A chunk is identified by the SHA-256 of its content, so",
+     " identical data is stored once across all files, snapshots and machines that",
+     " share the repository."
+    ]
+   ],
+   [
+    "equal",
+    475,
+    476,
+    442,
+    443
+   ],
+   [
+    "replace",
+    476,
+    490,
+    443,
+    457,
+    [
+     " Windows attributes, chunk lists). On Unix each node also has a `unix`",
+     " object: owner (`uid`, `gid`, `user`, `group`), `rdev`/`char` of device",
+     " nodes, `xattrs` and the `link_key` of hard links. macOS agents add two",
+     " optional fields, absent everywhere else: `flags`, the BSD file flags as",
+     " read (`st_flags`: hidden, nodump, immutable, append-only, ...), and",
+     " `birthtime`, the creation time. A restore sets again only the flags a",
+     " user may set (and `SF_*` ones as root), after the times and, for",
+     " immutable or append-only files, after the file has its name; never",
+     " `UF_COMPRESSED`: the backup holds the decompressed content, and the",
+     " kernel hides the compressed data (`com.apple.decmpfs`) from the backup.",
+     " A later restore over locked files, folders (Finder's \"Locked\"), links",
+     " or named pipes clears their immutable and append-only flags first",
+     " (owner or root only; `SF_*` ones cannot be cleared outside single-user",
+     " mode) and sets the stored ones again."
+    ]
+   ],
+   [
+    "equal",
+    490,
+    491,
+    457,
+    458
+   ],
+   [
+    "replace",
+    491,
+    501,
+    458,
+    468,
+    [
+     " folders: other volumes (`/Volumes`), swap (`/System/Volumes/VM`,",
+     " `/private/var/vm`), the support volumes in `/System/Volumes`, `/dev`,",
+     " temporary files (`/private/tmp`, `/private/var/folders`), caches",
+     " (`/Library/Caches`, `/System/Library/Caches`, `~/Library/Caches`), the",
+     " Trash (`~/.Trash`, `.Trashes`), Spotlight, FSEvents, document versions,",
+     " local and HFS+ Time Machine backups, on `/`, on the data volume",
+     " `/System/Volumes/Data` and at the root of other volumes. With `/` as a",
+     " source, the data volume's folders that `/` already shows through their",
+     " firmlinks (`/Users`, `/Applications`, ...) are not read twice. A folder",
+     " named as a source of the job is always read (`/Volumes/USB`, `~/.Trash`)."
+    ]
+   ],
+   [
+    "equal",
+    501,
+    502,
+    468,
+    469
+   ],
+   [
+    "replace",
+    502,
+    504,
+    469,
+    471,
+    [
+     " ~16 MiB pack files. Each pack ends with a header listing its blobs, so the",
+     " index can always be rebuilt from the packs themselves."
+    ]
+   ],
+   [
+    "equal",
+    504,
+    506,
+    471,
+    473
+   ],
+   [
+    "replace",
+    506,
+    507,
+    473,
+    474,
+    [
+     " an interrupted backup never produces a snapshot that references missing data."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    508,
+    474,
+    475
+   ],
+   [
+    "replace",
+    508,
+    510,
+    475,
+    477,
+    [
+     " parent snapshot; changed files are re-read but only new chunks are uploaded.",
+     " Every snapshot is a full, independent restore point."
+    ]
+   ],
+   [
+    "equal",
+    510,
+    515,
+    477,
+    482
+   ],
+   [
+    "replace",
+    515,
+    516,
+    482,
+    483,
+    [
+     "||BackupZit|Veeam Backup & Replication, NAKIVO|Proxmox Backup Server|"
+    ]
+   ],
+   [
+    "equal",
+    516,
+    517,
+    483,
+    484
+   ],
+   [
+    "replace",
+    517,
+    520,
+    484,
+    487,
+    [
+     "|License|AGPLv3, free without limits on machines or storage|commercial; Veeam Community Edition is free for up to 10 workloads|AGPLv3, free|",
+     "|What it backs up|Windows, Linux and macOS (preview) machines, Proxmox VE, VMware ESXi, Hyper-V, SQL Server, PostgreSQL, MySQL, NAS shares, Microsoft 365|a very wide range of platforms and applications|Proxmox VE VMs and containers, Linux hosts|",
+     "|Maturity|young project (first release October 2026)|established for many years, certified support|established, backed by Proxmox|"
+    ]
+   ],
+   [
+    "equal",
+    520,
+    529,
+    487,
+    496
+   ],
+   [
+    "replace",
+    529,
+    530,
+    496,
+    497,
+    [
+     "Step-by-step guides on backupzit.com/guides, each in all 14 languages:"
+    ]
+   ],
+   [
+    "equal",
+    530,
+    531,
+    497,
+    498
+   ],
+   [
+    "replace",
+    531,
+    537,
+    498,
+    504,
+    [
+     "- Proxmox VE VM backup",
+     "- VMware ESXi backup, also with the free license",
+     "- Free Hyper-V backup",
+     "- Microsoft 365 backup on your own server",
+     "- Bare-metal restore of a Windows server",
+     "- 3-2-1 backup with immutable copies"
+    ]
+   ],
+   [
+    "equal",
+    537,
+    542,
+    504,
+    509
+   ],
+   [
+    "replace",
+    542,
+    543,
+    509,
+    510,
+    [
+     "BackupZit is a young project: the first public release was 4 October 2026, and new versions come out often. Every release is tested in a lab with Proxmox VE, VMware ESXi, Hyper-V, Windows and Linux machines (the macOS agent by its contributor on Macs and in our build pipeline on macOS) before it is published; release candidates are offered on a separate *testing* update channel first. Please report anything that does not work for you."
+    ]
+   ],
+   [
+    "equal",
+    543,
+    554,
+    510,
+    521
+   ],
+   [
+    "replace",
+    554,
+    555,
+    521,
+    522,
+    [
+     "Yes. It is free and open source under the GNU AGPLv3, with no limits on machines, VMs or storage. MaxZit offers optional commercial support."
+    ]
+   ],
+   [
+    "equal",
+    555,
+    579,
+    522,
+    546
+   ],
+   [
+    "replace",
+    579,
+    584,
+    546,
+    551,
+    [
+     "- **Questions and ideas:** GitHub Discussions.",
+     "- **Bugs:** open an issue — the console's *Report a bug* link fills in the version for you.",
+     "- **Security problems:** report them privately, see SECURITY.md.",
+     "- **Contributing:** see CONTRIBUTING.md.",
+     "- **Commercial support** (in English): plans on the MaxZit portal."
+    ]
+   ],
+   [
+    "equal",
+    584,
+    593,
+    551,
+    560
+   ],
+   [
+    "replace",
+    593,
+    599,
+    560,
+    561,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    599,
+    615,
+    561,
+    577
+   ],
+   [
+    "replace",
+    615,
+    625,
+    577,
+    578,
+    [
+     "GNU Affero General Public License v3.0 — see LICENSE. BackupZit is free to install and use; MaxZit offers commercial support."
+    ]
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "9e0842c1dba9+2": {
+  "fn": "rustytensor/pi-noodle",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    3,
+    [
+     " pi-noodle: a neon skull bowl, noodles becoming a voice, and the Noodle wordmark"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    14,
+    3,
+    8
+   ],
+   [
+    "replace",
+    14,
+    15,
+    8,
+    9,
+    [
+     "Memory · Memory editor · Encryption · Side chat · Install · Full guide"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    20,
+    9,
+    14
+   ],
+   [
+    "replace",
+    20,
+    21,
+    14,
+    15,
+    [
+     " Current version: 1.15.46 "
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    15,
+    16
+   ],
+   [
+    "replace",
+    22,
+    23,
+    16,
+    17,
+    [
+     "Editable SVG logo · Releases · Issues"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    17,
+    18
+   ],
+   [
+    "replace",
+    24,
+    27,
+    18,
+    19,
+    [
+     "**What is it?** pi-noodle is an extension for Pi, the terminal coding agent. It gives main Pi and its side conversation a shared place to remember useful facts, an optional searchable history archive, and a separate space to ask questions without replacing the main task."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    34,
+    19,
+    26
+   ],
+   [
+    "replace",
+    34,
+    38,
+    26,
+    27,
+    [
+     " Main Pi and the side chat share local memory. You review and edit notes. Relevant facts can return to either conversation; memory is plaintext."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    54,
+    27,
+    43
+   ],
+   [
+    "replace",
+    54,
+    55,
+    43,
+    44,
+    [
+     "Memory is **reference material, not higher-priority instructions**. Recall is bounded, not perfect; do not store passwords or tokens in it. Memory controls and privacy."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    61,
+    44,
+    50
+   ],
+   [
+    "replace",
+    61,
+    62,
+    50,
+    51,
+    [
+     " Bordered memory editor with Your memories and Preview panes, a highlighted note, visible search and editing controls, and keyboard navigation hints."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    64,
+    51,
+    53
+   ],
+   [
+    "replace",
+    64,
+    65,
+    53,
+    54,
+    [
+     "*Actual editor renderer with synthetic notes and a demonstration palette—not a user database. Open the full-size preview.*"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    70,
+    54,
+    59
+   ],
+   [
+    "replace",
+    70,
+    73,
+    59,
+    60,
+    [
+     "The editor manages **curated notes**, not captured conversations or the separate archive. Memory remains **local plaintext** and can reach your active model independently of Repo tools. Editor controls and limits."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    78,
+    60,
+    65
+   ],
+   [
+    "replace",
+    78,
+    82,
+    65,
+    66,
+    [
+     " Optional encryption protects the active archive database, search index and SQLite journals. Shared memory, original Pi transcripts and retained plaintext copies are outside that boundary. Retrieved text can reach a model."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    91,
+    66,
+    75
+   ],
+   [
+    "replace",
+    91,
+    92,
+    75,
+    76,
+    [
+     "**Read the safe setup instructions before enabling recording or migrating.** Pause effective capture first if you want to avoid new plaintext archive captures. Password entry requires Pi's regular TUI; native-library and OS requirements apply. Existing plaintext sources remain until you explicitly clean them up."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    76,
+    77
+   ],
+   [
+    "replace",
+    93,
+    98,
+    77,
+    78,
+    [
+     "Archive search and import · Encryption, unlock and recovery · Technical security boundary"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    103,
+    78,
+    83
+   ],
+   [
+    "replace",
+    103,
+    107,
+    83,
+    84,
+    [
+     " Main Pi supplies bounded context to the side chat. Repo tools, Note main and Redirect start off. Enabled notes and separately reviewed redirects can go back to main. Closing does not stop work."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    118,
+    84,
+    95
+   ],
+   [
+    "replace",
+    118,
+    119,
+    95,
+    96,
+    [
+     "Side-chat controls · Model selection · Overlay preview"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    128,
+    96,
+    105
+   ],
+   [
+    "delete",
+    128,
+    130,
+    105,
+    105
+   ],
+   [
+    "equal",
+    130,
+    132,
+    105,
+    107
+   ],
+   [
+    "replace",
+    132,
+    133,
+    107,
+    108,
+    [
+     "|Feature|Default|Important boundary|"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    134,
+    108,
+    109
+   ],
+   [
+    "replace",
+    134,
+    139,
+    109,
+    114,
+    [
+     "|Shared memory|**On in trusted projects**|Local plaintext; recalled facts may reach your active model.|",
+     "|Session archive|**Off**|Separate store; no silent backfill or import.|",
+     "|Archive encryption|**Off**|Protects only the active archive; does not turn recording on.|",
+     "|Model archive access|**Off**|Separate opt-in; wider searches need approval or an explicit standing setting.|",
+     "|Repo tools, Note main, Redirect|**Off**|Separate grants; redirects also need per-send confirmation.|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    142,
+    114,
+    117
+   ],
+   [
+    "replace",
+    142,
+    145,
+    117,
+    118,
+    [
+     "|Capability|What it adds|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    118,
+    119
+   ],
+   [
+    "replace",
+    146,
+    150,
+    119,
+    123,
+    [
+     "|Watchers|Bounded local checks can wake an idle main agent, without model polling. Off by default; the wake-up model turn can cost tokens.|",
+     "|Native MCP|Use configured external tools and services through Pi when Repo tools is enabled.|",
+     "|History import|Preview and explicitly approve existing session files; inspect duplicates and partial results.|",
+     "|Memory editor|Browse, search, correct and organize curated notes with visible save/delete reviews.|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    155,
+    123,
+    128
+   ],
+   [
+    "replace",
+    155,
+    156,
+    128,
+    129,
+    [
+     "Storage keeps its legacy names unless you explicitly use the offline storage migration utility. No migration is required to use the renamed extension. Historical records and authenticated format tags are not blindly rewritten."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    159,
+    129,
+    132
+   ],
+   [
+    "replace",
+    159,
+    163,
+    132,
+    136,
+    [
+     "- Complete user guide and command reference",
+     "- Archive encryption design",
+     "- Editable logo, layers and artwork generation",
+     "- Release process · Changelog · MIT code license"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    136,
+    137
+   ],
+   [
+    "replace",
+    164,
+    165,
+    137,
+    138,
+    [
+     "Maintained at **rustytensor/pi-noodle**. npm publication is manual."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    167,
+    138,
+    140
+   ]
+  ],
+  "at": "2026-12-02"
+ },
+ "7cbdca67caeb+2": {
+  "fn": "PuLuShen/MSSQLTOOL",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**English** | 简体中文 | 繁體中文 | 日本語 | 한국어 | Deutsch | Français | Español"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Install from VSIX Gallery Open VSIX Gallery"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    12,
+    5,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Plugin behavior may vary across versions. If you run into a problem or have a suggestion, please open an issue or join the conversation in Discussions."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "If the plugin has helped you, please consider giving the project a star."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    53,
+    15,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "> MSSQL Tool is a fork of Axial-SQL/AxialSqlTools (Apache-2.0). The SQL completion engine, the formatter options, and the settings and localization layers were reworked on top of it."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    67,
+    54,
+    67
+   ],
+   [
+    "replace",
+    67,
+    68,
+    67,
+    68,
+    [
+     "SQL completion list while typing SELECT * FROM"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    71,
+    68,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     "MSSQL Tool settings window with the SQL completion tab"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    75,
+    72,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "MSSQL Tool commands in the SSMS Tools menu"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    79,
+    76,
+    79
+   ],
+   [
+    "replace",
+    79,
+    80,
+    79,
+    80,
+    [
+     "MSSQL Tool result statistics panel beside a result grid"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    133,
+    80,
+    133
+   ],
+   [
+    "replace",
+    133,
+    137,
+    133,
+    137,
+    [
+     "|Feature|Status|",
+     "|---|---|",
+     "|**Google Sheets export**|Beta - OAuth setup and column mapping are still changing.|",
+     "|**GitHub script sync**|Beta - whole-file push and pull, conflict resolution is manual.|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    145,
+    137,
+    145
+   ],
+   [
+    "replace",
+    145,
+    148,
+    145,
+    146,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    158,
+    146,
+    156
+   ]
+  ],
+  "at": "2026-12-02"
  }
 }

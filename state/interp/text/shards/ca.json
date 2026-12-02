@@ -3530,5 +3530,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9b6e13773b69": {
+  "identity": {
+   "one_liner": "开源语义层：以代码定义指标与访问规则，经SQL/REST/GraphQL API对外提供",
+   "review": "Cube Core 是一个开源语义层（headless，无自带UI），用于在代码中一次性定义指标、维度、连接与访问规则，并通过 SQL、REST、GraphQL API 供 BI 工具、自定义应用或 AI 代理调用。支持 Snowflake、Databricks、BigQuery、Postgres 等 SQL 数据源，内置关系缓存引擎。可用 Docker 本地运行或自托管；开发模式会关闭 JWT 验证，仅限本地使用，不可暴露于生产环境。商业版 Cube 基于同一数据模型，二者双向兼容。",
+   "highlights": [
+    "在代码中定义指标、维度、连接和访问规则，通过 SQL、REST、GraphQL API 暴露给下游消费方",
+    "支持各类 SQL 数据源，包括 Snowflake、Databricks、BigQuery、Presto、Amazon Athena、Postgres 等",
+    "内置关系缓存引擎，用于降低 API 请求延迟并支持并发；数据模型与商业版 Cube 双向兼容"
+   ],
+   "use_cases": [
+    "为自建 BI 或分析产品提供统一的指标定义与查询 API",
+    "面向客户应用的嵌入式分析（headless 集成到产品中）",
+    "为 AI 代理/对话式分析提供受治理的语义层接口"
+   ]
+  },
+  "sha": "9b6e13773b69",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c119e2b8a81": {
+  "identity": {
+   "one_liner": "纯 Go 编写的嵌入式持久化键值存储，支持可序列化事务与多种数据结构",
+   "review": "NutsDB 是用纯 Go 编写的嵌入式持久化键值存储，供 Go 开发者在应用内直接集成使用。所有操作在事务（Tx）中执行，支持只读与读写事务；提供 List、Set、Sorted Set 等数据结构，通过 nutsdb.Open() 打开数据库，需配置 Dir、EntryIdxMode 与 SegmentSize，要求 Go 1.24+。注意 v1.0.0 起底层存储协议变更，旧版数据不兼容，Bucket 需手动创建。",
+   "highlights": [
+    "支持完全可序列化事务，只读事务可读取与迭代键值对，读写事务可更新和删除键",
+    "提供 List、Set、Sorted Set 等数据结构操作",
+    "引入 Merge V2 压缩算法与 HintFile 索引持久化，HintFile 缺失或损坏时自动回退为扫描数据文件"
+   ],
+   "use_cases": [
+    "Go 应用中需要嵌入式持久化键值存储的场景",
+    "需要事务保证和数据结构（List/Set/Sorted Set）操作的本地存储需求",
+    "数据量大、重启频繁的应用，可通过 HintFile 加速启动重建索引"
+   ]
+  },
+  "sha": "1c119e2b8a81",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc2add5a8f1a": {
+  "identity": {
+   "one_liner": "基于 Rust 与 React 的自托管问题跟踪与敏捷项目管理工具，采用 Docker Compose 部署。",
+   "review": "Kanbrix 是一个自托管的 issue 跟踪系统，面向软件团队，提供拖拽式看板、sprint backlog、可配置工作流和仪表盘报表。技术栈为 Rust（Axum + SQLx 模块化单体）加 Vite/React 前端，使用 PostgreSQL，支持 Markdown 描述、附件（单文件上限 100 MiB）及 MCP 连接器供 AI 编码工具读写工单。路线图以 Jira Cloud 公司管理的软件项目为兼容目标；产品界面目前仅英文。",
+   "highlights": [
+    "支持任务、bug、story、epic 的创建，看板列间拖拽流转，可按负责人、优先级、类型、逾期状态过滤；看板在成员变更时自动刷新",
+    "提供从 Jira（Cloud REST v3 / Server/DC v2）、GitHub Issues、Linear、CSV/JSON 的导入与同步，并可导出项目为 CSV/JSON；Git webhook 可按 PR 标题或提交信息中的 issue key 自动关联并流转状态",
+    "集成事件 feed 与出站 webhook 通过 bearer token 配置，交付为异步，需接收方按 X-Kanbrix-Event-Id 头去重，失败 5 次后可在事件列表中手动重试"
+   ],
+   "use_cases": [
+    "希望在自有基础设施上运行 issue 跟踪与看板的软件团队，通过 docker compose 一条命令启动数据库、API 和 Web 界面",
+    "需要从 Jira、GitHub、Linear 或 CSV/JSON 迁移或定期同步工单的团队，可预览外部状态映射后再导入",
+    "搭建支持服务台：添加自定义 Ticket 类型和 Customer impact 必填字段，使用含 Triage/Resolved 列的模板项目并停用 sprint"
+   ]
+  },
+  "sha": "bc2add5a8f1a",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

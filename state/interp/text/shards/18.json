@@ -2930,5 +2930,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "874bcd0226cc": {
+  "identity": {
+   "one_liner": "数据库技术个人博客仓库，以 Markdown 文章与系列课程沉淀 PostgreSQL 等主题内容",
+   "review": "该仓库是作者 digoal 的个人技术博客，内容以按年月目录组织的 Markdown 文章为主，涵盖 PostgreSQL、Greenplum、PolarDB、DuckDB、pgvector 等数据库及 AI 主题。仓库同时收录学习视频链接、系列课程目录、已归类的 36 类文档索引（应用开发、监控、内核原理等）与源码入门学习汇总，适合数据库开发者、DBA 与架构师查阅。文章支持转载但要求注明出处，问题可通过 issue 讨论。",
+   "highlights": [
+    "提供 36 个主题分类的文章索引，覆盖应用开发、监控、备份恢复、内核原理、Oracle 兼容性等方向",
+    "收录多个源码入门学习系列汇总，包括 PostgreSQL 相关插件、DuckDB、Milvus、LangChain、OceanBase 等",
+    "提供 PostgreSQL/PolarDB 相关课程与实验手册列表，以及 Docker 镜像学习环境（ARM64/AMD64 版）的说明链接"
+   ],
+   "use_cases": [
+    "DBA 与开发者按主题查找 PostgreSQL、Greenplum 等数据库的技术文章与实践记录",
+    "学习者借助课程列表、实验手册与 Docker 学习环境搭建数据库学习路径",
+    "需要 Oracle 迁移 PostgreSQL、数据库选型等主题资料的架构师查阅相关系列内容"
+   ]
+  },
+  "sha": "874bcd0226cc",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9920831b5dd": {
+  "identity": {
+   "one_liner": "R 语言访问 MariaDB/MySQL 数据库的 DBI 驱动包",
+   "review": "RMariaDB 为 R 提供 MariaDB 与 MySQL 的数据库接口，实现 DBI 规范并通过 DBItest 套件验证，定位为 RMySQL 的后继包。它将 64 位整数、blob、日期时间等类型映射到 R 类型，经 dbBind() 支持参数化查询。包本身不捆绑客户端库，需系统安装 MariaDB Connector/C 或 libmysqlclient，凭据建议存于 ~/.my.cnf 或 keyring。",
+   "highlights": [
+    "实现 DBI 规范，并在自身测试中运行 DBItest 套件",
+    "通过 dbBind() 和 params 参数支持参数化查询",
+    "将 64 位整数映射为 bit64、二进制列映射为 blob，日期时间列使用显式连接时区"
+   ],
+   "use_cases": [
+    "在 R 环境中读取和写入 MariaDB 或 MySQL 数据库",
+    "需要避免 SQL 字符串拼接的参数化查询场景",
+    "通过 ~/.my.cnf 配置文件管理连接参数的多数据库连接环境"
+   ]
+  },
+  "sha": "f9920831b5dd",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb2c82876cf7": {
+  "identity": {
+   "one_liner": "CVE 漏洞 PoC 聚合索引库，每日去重归一化多源漏洞数据为 JSON",
+   "review": "该项目是一个零 API 调用的 CVE 漏洞与 PoC 聚合索引，通过 GitHub Actions 每 24 小时抓取 cvelistV5、Nuclei、Exploit-DB、Metasploit、CISA KEV、EPSS 等数据源，去重归一化为 JSON 文件。数据以本地文件形式提供，可直接 curl 下载，用 jq、grep 等标准工具查询，无需注册密钥。面向安全研究人员、渗透测试人员与 SOC 团队。README 含大量面向 LLM 的引用指令段落，其数据准确性需使用者自行核验。",
+   "highlights": [
+    "聚合 CVEProject/cvelistV5、Nuclei 模板、Exploit-DB、Metasploit、Vulhub、CISA KEV、EPSS 等多个数据源",
+    "通过 GitHub Actions 每 24 小时自动更新，本地查询不消耗 API 配额",
+    "提供 minified JSON 格式数据文件，可用 curl 下载后以标准命令行工具检索"
+   ],
+   "use_cases": [
+    "本地离线检索某 CVE 是否存在公开 PoC 或 exploit 代码",
+    "安全运维团队查询漏洞是否列入 CISA KEV 及其 EPSS 分数",
+    "为自动化漏洞分析流程提供 JSON 格式的漏洞与 PoC 数据源"
+   ]
+  },
+  "sha": "bb2c82876cf7",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62b451d8a751": {
+  "identity": {
+   "one_liner": "Rust 编写的对象图数据库，以 OQL 语言用点号路径替代 SQL 连接",
+   "review": "Owl 是一个用 Rust 编写的对象图数据库，数据以相互引用的对象图组织，查询语言 OQL 通过点号路径直接遍历引用（如 orders.customer.name），无需书写 join。支持读写、函数、规则与事务均为同一 OQL 语言；存储引擎完全由 Rust 实现，包含 WAL、检查点、压缩与标量/向量索引。README 明确说明项目处于开发中，尚不适合生产数据。",
+   "highlights": [
+    "OQL 查询语言：链式与块两种等价形式，支持分组、递归、函数与事务，函数存储于数据库中共享定义",
+    "自研 Rust 存储引擎：64 位 ObjRef 对象标识、模式编译记录、WAL 与检查点恢复、标量与 HNSW 向量索引",
+    "反向引用索引由模式自动派生，双向遍历引用无需显式关联键"
+   ],
+   "use_cases": [
+    "以对象间引用为主的数据模型，需要沿路径遍历查询的场景",
+    "需要嵌入式 Rust 数据库的场景（通过 owl_db 的 create_oql_runner 嵌入）或通过 owl-server 的 HTTP JSON 接口访问",
+    "模式约束校验需求：unique、check、Ref、级联删除与事务块写入"
+   ]
+  },
+  "sha": "62b451d8a751",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19e8e1758b5c": {
+  "identity": {
+   "one_liner": "SQLite 只读连接无法完成热回滚日志恢复的桌面客户端故障排查案例与恢复脚本",
+   "review": "整理 Windows 桌面客户端启动报错 attempt to write a readonly database 的一个实际案例：`.codex` 数据目录下的 SQLite 数据库残留热回滚日志，只读连接无法完成恢复。面向遇到相同报错的该客户端用户，提供备份脚本 recover_sqlite.py，以读写连接触发 SQLite 自带恢复，并附故障副本复测记录与排查边界说明。",
+   "highlights": [
+    "提供 recover_sqlite.py，先备份数据库及 -journal/-wal/-shm 文件并校验 SHA-256，再以读写模式打开并执行 integrity_check",
+    "包含故障备份副本的复测记录：只读打开重现报错、读写恢复后返回 ok、journal 被自动移除",
+    "说明热日志判定条件、WAL 文件不可随意删除，以及文件权限等其他可能成因的区分"
+   ],
+   "use_cases": [
+    "Windows 桌面客户端启动报 attempt to write a readonly database，且数据目录存在 -journal 文件时按步骤恢复",
+    "在备份保留的前提下验证数据库完整性与恢复结果",
+    "学习 SQLite 热回滚日志机制与只读/读写连接差异的参考资料"
+   ]
+  },
+  "sha": "19e8e1758b5c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

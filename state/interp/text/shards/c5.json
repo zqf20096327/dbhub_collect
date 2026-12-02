@@ -3754,5 +3754,92 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "40590ed04620": {
+  "identity": {
+   "one_liner": "基于 SQLite 文件存储的 Go 任务队列库",
+   "review": "sqliteq 是用 Go 编写的队列库，以 SQLite 文件为存储实现 FIFO 与优先级队列，支持确认/拒绝、按 job ID 去重入队、批量认领，并提供 VarMQ 存储适配与可跨进程保留的工作流存储。安装需 Go 1.27+ 并开启 cgo（依赖 mattn/go-sqlite3 的 C 编译器）。队列限单主机使用，不提供重试上限与死信队列。",
+   "highlights": [
+    "提供 FIFO 与优先级队列，支持单文件或每队列一个文件两种存储布局",
+    "实现确认/拒绝机制，进程死亡后未确认任务经心跳超时返回队列；支持单语句批量认领",
+    "提供 EnqueueOnce 按 job ID 去重入队，并与 VarMQ 集成实现可跨重启的工作流"
+   ],
+   "use_cases": [
+    "单主机上多个进程共享的持久化任务队列",
+    "需要任务在进程重启后不丢失的后台作业处理",
+    "作为 VarMQ 的 SQLite 存储适配器使用"
+   ]
+  },
+  "sha": "40590ed04620",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3d96e8de929": {
+  "identity": {
+   "one_liner": "面向气候/地球科学的多源科研数据采集框架，含AI计划审核与断点续传",
+   "review": "ResearchDataHub（RDH）是一个面向气象、气候、遥感与地球科学的数据获取工具，覆盖发现、拆分、下载、校验、交付与记录流程。支持CLI、MCP接入AI编程助手及本地Web应用，AI只产出计划草稿，执行前需人工确认。提供断点续传、完整性校验、SQLite任务登记与交付清单。MIT许可，需Python 3.12+；README注明本版未做实机验证、未运行测试。",
+   "highlights": [
+    "支持CDS（ERA5等）、NCAR GDEX/RDA、NASA Earthdata、Copernicus Data Space四类来源，并提供bulk-first等路线策略",
+    "下载采用临时文件与原子提交，支持断点续传、有限重试、校验和与科研格式检查，验证失败文件进入隔离区",
+    "提供CLI、MCP与本地Web应用三种使用方式，凭据经环境变量或受控配置引用，任务状态存于SQLite"
+   ],
+   "use_cases": [
+    "批量获取ERA5、NCAR等公开科研数据并保留来源、校验和与交付清单",
+    "通过MCP让AI编程助手代为生成与执行数据获取计划",
+    "将一次数据获取流程重复运行或迁移到其他电脑的课题组工作流"
+   ]
+  },
+  "sha": "d3d96e8de929",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "918cfcfdac35": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮应用：单 Docker 容器加 SQLite，含配方、研磨换算与冲煮记录。",
+   "review": "Brewlab 是一个面向家庭冲煮者的自托管咖啡应用，通过 docker compose 部署，数据存于单个 SQLite 数据库，默认不启用登录。功能包括引导式冲煮计时器、研磨度换算（基于研磨度区间位置映射）、咖啡豆库存、水质配方及冲煮统计图表。项目为 PWA，可从浏览器安装；文档明确提示不应直接暴露于公网。",
+   "highlights": [
+    "提供研磨度换算：将设置按区间位置映射到其他磨豆机的对应区间，不使用微米每格数值",
+    "包含水质配方模块，按输入实时计算硬度（GH）与碱度（KH），并支持浓缩液按克添加",
+    "Insights 模块生成冲煮次数、用量、评分与比例分布等图表，支持 7/30/90 天、一年或全部时间范围"
+   ],
+   "use_cases": [
+    "家庭冲煮者记录配方、冲煮日志并按磨豆机、水质、烘焙度等维度筛选比较",
+    "在不同磨豆机之间换算研磨设置，或按粉量与烘焙度微调研磨度",
+    "通过 Docker 在家庭网络或 Tailscale/WireGuard 内运行个人咖啡数据管理服务"
+   ]
+  },
+  "sha": "918cfcfdac35",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf30bc18e032": {
+  "identity": {
+   "one_liner": "阿里云 PolarDB 2017-08-01 API 的 Swift SDK，基于 OpenAPI 生成",
+   "review": "该仓库提供 AlibabacloudPolardb20170801 库，用于在 Swift 项目中调用阿里云 PolarDB 的 2017-08-01 版本 API，面向 iOS 与 macOS 开发者。要求 iOS 13.3+ / macOS 10.15+、Xcode 11.3+ 与 Swift 5.6，支持通过 Carthage 或 Swift Package Manager 安装（版本 8.6.0）。仓库描述写为 Go SDK，与 README 标题（Swift）不一致，以 README 为准。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "封装阿里云 PolarDB 2017-08-01 版本 API 的 Swift 调用",
+    "支持 Carthage 与 Swift Package Manager 两种安装方式",
+    "要求 Swift 5.6、Xcode 11.3+，支持 iOS 13.3+ 与 macOS 10.15+"
+   ],
+   "use_cases": [
+    "在 iOS/macOS 应用中管理或查询阿里云 PolarDB 资源",
+    "需要通过 Swift Package Manager 或 Carthage 集成阿里云 API 的项目"
+   ]
+  },
+  "sha": "cf30bc18e032",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

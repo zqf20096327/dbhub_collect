@@ -3351,5 +3351,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "61dda1676c17": {
+  "identity": {
+   "one_liner": "面向 MCP 客户端的 PostgreSQL 服务器，默认以只读事务执行 SQL",
+   "review": "这是一个 Model Context Protocol 服务器，供 Claude Code、Cursor 等 MCP 客户端连接 PostgreSQL 数据库执行查询。它提供 schema 内省、EXPLAIN 计划、慢查询与锁等性能诊断、健康快照及角色权限检查工具。SQL 默认在 BEGIN READ ONLY 事务中运行，通过 ALLOW_WRITES=1 开启写操作；项目建议配合最小权限数据库角色使用。安装需在项目根目录 .mcp.json 中配置 npx 命令与 DATABASE_URL。",
+   "highlights": [
+    "提供 pg_query、pg_list_schemas、pg_describe_table 等 schema 内省工具，返回列、主键、外键与索引信息",
+    "支持 pg_top_queries、pg_seq_scan_tables、pg_table_bloat、pg_inspect_locks、pg_replication_status、pg_health 等诊断工具",
+    "用户 SQL 经扩展查询协议发送，支持 $1/$2 参数化查询；结果默认截断至 POSTGRES_MAX_ROWS（默认 1000 行）"
+   ],
+   "use_cases": [
+    "让 AI 编码代理在只读模式下查询和分析 PostgreSQL 数据库结构与数据",
+    "排查慢查询、表膨胀、锁等待等数据库性能问题",
+    "通过角色与权限工具检查数据库访问配置，或执行迁移前的 schema 检查"
+   ]
+  },
+  "sha": "61dda1676c17",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab32fc5cd863": {
+  "identity": {
+   "one_liner": "Windows 便携式 WAMP 整合包：Apache、MariaDB/MySQL、PHP 单压缩包解压即用",
+   "review": "winpacho 是面向 Windows 本地开发环境的便携 WAMP 服务器包，将 Apache、MariaDB/MySQL（可切换）、PHP 8.3/8.4/8.5 与 Adminer 打包进单个 zip，解压后运行 WinpachoController.exe 即可启动，无安装器、无注册表项。它由 Uniform Server 的控制程序源码（Free Pascal/Lazarus 编写）延续而来，控制器可管理多虚拟主机（含 HTTPS）与 PHP 版本切换。包内数据库默认 MariaDB，MySQL 8.4 LTS 备用；无内置升级器，升级需手动替换文件或迁移 www、数据库与配置。",
+   "highlights": [
+    "单个 zip 包含 Apache、MariaDB 与 MySQL（可切换）、PHP 8.3/8.4/8.5（可在控制器中切换）、Adminer，无需额外下载或安装",
+    "控制器以 Free Pascal 编写，支持创建多个虚拟主机并写入 hosts 文件，http 与 https 均可用",
+    "提供以 Windows 服务方式运行服务器的 WinpachoService 模块，CI 每月自动检查并发布组件更新版本"
+   ],
+   "use_cases": [
+    "在 Windows 上搭建本地 PHP 开发环境，无需安装过程或注册表改动",
+    "需要运行多个虚拟主机（含 HTTPS）的本地站点开发",
+    "在 MariaDB 与 MySQL 之间切换或测试不同 PHP 版本（8.3/8.4/8.5）的本地环境"
+   ]
+  },
+  "sha": "ab32fc5cd863",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

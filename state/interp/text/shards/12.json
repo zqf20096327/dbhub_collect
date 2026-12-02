@@ -3233,5 +3233,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "89c0ff313ec4": {
+  "identity": {
+   "one_liner": "面向应用开发的 Swift SQLite 数据库工具库",
+   "review": "GRDB 是一个 Swift 编写的 SQLite 数据库工具库，用于将应用的持久化数据保存到 SQLite。它提供 SQL 生成、数据库观察、多线程并发访问、数据库迁移等内置能力，同时支持直接执行原始 SQL 和读取原始行。面向需要本地持久化存储的 iOS/macOS/tvOS/watchOS 应用开发者，要求 iOS 13+/macOS 10.15+、SQLite 3.20+、Swift 6.1+。",
+   "highlights": [
+    "提供 SQL 生成、记录类型与 Swift 查询接口，支持直接执行原始 SQL 和读取原始行",
+    "提供数据库观察机制，值变更时可发出通知，并支持 Swift 并发、Combine 与 RxSwift",
+    "支持多线程并发读写（含 WAL 数据库）与数据库 schema 迁移"
+   ],
+   "use_cases": [
+    "iOS/macOS 等苹果平台应用将永久数据保存到本地 SQLite 数据库",
+    "需要在数据库内容变更时接收通知以刷新界面或多组件同步的场景",
+    "应用随版本迭代需要演进数据库表结构（迁移）的场景"
+   ]
+  },
+  "sha": "89c0ff313ec4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1fef6dfc1fc4": {
+  "identity": {
+   "one_liner": "面向小型店铺的网页版销售点系统，含库存、扫码收银与销售面板",
+   "review": "CornerTill 是一个基于 Laravel 12、Inertia、React 18 与 TypeScript 构建的网页版 POS 应用，使用 MySQL 存储数据，打包为单个 Docker 镜像。它面向小型零售店铺，提供库存管理、条码收银、票据打印和销售看板，界面支持英文与阿拉伯文（含完整 RTL 布局）。许可证仅允许非商业使用，docker-compose.yml 仅用于本地试用（固定数据库密码、无 HTTPS），服务器部署文档指向 Coolify。",
+   "highlights": [
+    "提供库存管理（名称、价格、库存、条码、图片、缺货列表）、点击/搜索/扫码添加商品的结账、含找零计算的现金与数字支付、带 QR 码的票据和月度销售图表面板",
+    "支持英文与阿拉伯文双语言及完整 RTL 布局，自动检测浏览器语言，可经页头开关切换，选择保存在 localStorage 与 cookie",
+    "提供 Docker Compose 一键启动（含演示数据），并支持 config/features.php 启动开关控制支付、Google/GitHub/X 登录等功能路由"
+   ],
+   "use_cases": [
+    "小型零售店用浏览器完成扫码收银、库存记录与账单查看",
+    "需要阿拉伯语 RTL 界面的店铺或开发者进行本地化部署与二次开发",
+    "通过 Docker Compose 或 Coolify 在本地或服务器上运行试用环境"
+   ]
+  },
+  "sha": "1fef6dfc1fc4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1af9a81cd68": {
+  "identity": {
+   "one_liner": "单容器自托管日志聚合器与 syslog 服务器，面向 homelab。",
+   "review": "LogShed 是面向家庭实验室的单容器日志聚合器，通过内置 syslog 服务器（UDP/TCP 1514）、Docker 日志尾随和 HTTP 摄取接口收集多来源日志，存储于本地 SQLite 并以 FTS5 支持全文搜索，提供实时流、告警、Apprise 通知、维护窗口及可选的 AI 错误解释。README 注明其面向家庭网络和个人服务器，非多租户或高吞吐企业场景，默认保留期为 14 天。",
+   "highlights": [
+    "内置 syslog 服务器（UDP/TCP 端口 1514），并支持尾随本地与远程 Docker 容器日志、通过 POST /api/v1/ingest 接收 HTTP 日志",
+    "基于 SQLite FTS5 的全文搜索，支持按主机、应用、严重级别与相对时间过滤，并提供实时日志流与日志量图表",
+    "支持错误阈值、模式匹配与速率激增告警，通过 Apprite 发送通知至 100+ 服务，可设置维护窗口静默或丢弃日志"
+   ],
+   "use_cases": [
+    "将路由器、防火墙、NAS、hypervisor 与 Docker 容器日志集中到一个可搜索的 Web 控制台",
+    "为家庭服务器设置错误告警、日志风暴检测与每日摘要，并通过 Discord、Telegram、ntfy 等接收通知",
+    "备份或升级期间通过维护窗口静默告警，可与 Home Assistant 集成自动化"
+   ]
+  },
+  "sha": "f1af9a81cd68",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b44542723138": {
+  "identity": {
+   "one_liner": "给任意 agent 的本地记忆插件，以 SQLite 七层库存储并提供 8 个记忆工具与常驻注入。",
+   "review": "dsh-macro-memory 是一个面向 agent 宿主的本地记忆层，npm 包提供 DSH 插件、MCP 服务器和 CLI 三种接入方式，数据落在本地 memory.db，由七层主库加可重建的星图索引组成。检索走关键词、重要度与时间打分并经四道闸过滤，每轮注入附带落账记录。适合需要跨会话、跨宿主共享一份记忆库的 agent 用户；README 注明 mac/Linux 真机复跑尚未完成。",
+   "highlights": [
+    "提供 8 个 memory_* 工具、约 1,280 字符常驻注入手册，支持 DSH 插件、MCP 服务器（npx -y macro-memory mcp）与 CLI 三种接入方式",
+    "记忆库由 soul/rules/user/project/topic/fact/lesson 七层主库与可删除重建的星图索引组成，含自动快照与复原前比对机制",
+    "支持多 agent 共享同一份库：写入经单写者服务、条目记录归属标签、按 private/workspace/global 三段 RRF 融合打分"
+   ],
+   "use_cases": [
+    "在 Codex、Claude Code、Cursor 等支持 MCP 的宿主中为 agent 添加本地持久记忆",
+    "同一台机器上多个 agent 共享读写同一份记忆库并区分条目归属",
+    "通过 CLI 子命令在脚本或 CI 中检索、写入记忆或执行快照、导入导出等运维操作"
+   ]
+  },
+  "sha": "b44542723138",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

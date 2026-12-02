@@ -3045,5 +3045,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a8979e09812c": {
+  "identity": {
+   "one_liner": "本地文档库与编码代理会话历史检索工具，通过 CLI 和只读 stdio MCP 服务器提供查询",
+   "review": "agent-whisker 是一个运行在本机的文档库与会话存储工具，用于索引 Markdown、纯文本、PDF、DOCX 及本地编码代理的会话记录，代理或操作者通过 CLI 或只读 stdio MCP 服务器查询片段、PDF 页面与会话轮次。数据存于 ~/.agent-whisker 下：truth/ 保存只追加的原始数据，derived/ 中的 SQLite FTS5 索引可重建；检索基于 node:sqlite 和 jieba-wasm 分词。MCP 端仅提供只读工具，导入与维护需走 CLI 或后台服务；PDF 导入读取现有文本层，不含 OCR。当前版本 0.2.0，要求 Node 24.x 或 26.x。",
+   "highlights": [
+    "通过只读 stdio MCP 服务器提供 seven 个检索工具（library_search/read/catalog/grep、session_search/read/grep），并可配置 library_extract 用于 1–4 页 PDF 字段抽取",
+    "采用 truth/ 只追加存储与可重建的 SQLite FTS5 索引架构，支持文档版本化、会话保留及已知密钥模式的脱敏",
+    "提供 agent-whisker install 为 Claude Code、Codex、pi、Antigravity、DeepSeek Harness 等程序注册 MCP 服务器、会话收集与 taskstate 集成，并提供 taskstate 只追加任务账本记录 expect/run/claim/conclude 记录"
+   ],
+   "use_cases": [
+    "导入本地 runbook、论文、标准等文档（agent-whisker ingest），用 search/grep 检索片段或字面字符串，用 read 打开匹配段落或 PDF 页面",
+    "同步并检索多个本地编码代理的会话记录（sessions sync/search/read），在宿主程序删除日志后仍可读取已保留的条目",
+    "用 taskstate 分别记录用户预期、实际命令运行（含退出码、git commit）与完成声明，供合并后由其他模型的 review 子代理核验"
+   ]
+  },
+  "sha": "a8979e09812c",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f241ced810b1": {
+  "identity": {
+   "one_liner": "基于单张数据库表的分布式互斥锁，依赖 Postgres/MySQL 自身约束实现互斥",
+   "review": "db-mutex 是一个 Python 库，用于在 Postgres 或 MySQL 上实现分布式互斥锁。它通过单表 UNIQUE+CHECK 约束保证每个锁名仅一行，加锁即插入，心跳保活并采用双阈值处理陈旧锁（30秒告警、10分钟自动释放），陈旧判断全部在数据库语句内计算以规避客户端时钟偏移。适合已运行 Postgres/MySQL、需要单实例执行定时任务的场景。v1 不含 fencing token、读写锁，MySQL 需 8.0.16 以上。",
+   "highlights": [
+    "通过 UNIQUE(locked, lock_name) 与 CHECK 约束由数据库保证每锁单行，加锁为一次 INSERT",
+    "持有者每 10 秒心跳，双阈值机制：默认 30 秒触发告警回调，600 秒无心跳自动释放",
+    "支持同步/异步 API、装饰器用法、DSN 或外部连接池两种连接方式，兼容 Postgres 与 MySQL 8.0.16+"
+   ],
+   "use_cases": [
+    "多实例部署中确保定时任务（如夜间报表）只在单实例执行",
+    "已有 Postgres/MySQL 且不希望引入 Redis/ZooKeeper 等协调服务的应用",
+    "需要区分持有者缓慢与崩溃、并接入自定义指标告警的长任务互斥场景"
+   ]
+  },
+  "sha": "f241ced810b1",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

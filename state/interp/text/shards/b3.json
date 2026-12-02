@@ -3509,5 +3509,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6868e0f5ba6e": {
+  "identity": {
+   "one_liner": "面向 ClickHouse 的 MCP 服务器，供 AI 助手执行 SQL 与浏览数据库。",
+   "review": "该项目是一个实现 Model Context Protocol 的服务器，用于将 ClickHouse 接入 AI 助手。提供 run_query、list_databases、list_tables 等工具，支持命名参数绑定、DESCRIBE/EXPLAIN ESTIMATE 预检、chDB 内嵌查询，以及 HTTP/SSE 下的 Bearer/OAuth 认证和 /health 健康检查。查询默认只读，写入需显式开启，超大整数以十进制字符串返回。适用于已在使用 ClickHouse 并希望让 MCP 客户端查询数据的团队。",
+   "highlights": [
+    "提供 run_query、list_databases、list_tables 工具，支持分页、LIKE 过滤和 {name:Type} 命名参数绑定",
+    "查询默认只读（CLICKHOUSE_ALLOW_WRITE_ACCESS=false），支持 DESCRIBE 与 EXPLAIN ESTIMATE 预检查询",
+    "支持 stdio/HTTP/SSE 传输，HTTP/SSE 默认要求 Bearer token 或 OAuth/OIDC 认证，并提供 /health 健康检查端点；chDB 内嵌查询需安装 mcp-clickhouse[chdb]"
+   ],
+   "use_cases": [
+    "让 MCP 客户端对 ClickHouse 集群执行只读分析查询并浏览库表结构",
+    "通过 chDB 直接对文件、URL 等数据源运行 SQL 而无需导入数据",
+    "在 Kubernetes 或负载均衡环境中部署并通过 /health 做存活探针"
+   ]
+  },
+  "sha": "6868e0f5ba6e",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d2db7cc34e4": {
+  "identity": {
+   "one_liner": "基于列式存储的 Postgres 只读副本，用 Node.js 运行并由 DuckDB 执行查询",
+   "review": "Mason 是一个可运行的 Postgres 只读副本实现：按需、轮询或逻辑复制三种方式同步选定的表和列，将 Postgres SQL 查询改写后在 DuckDB 列式引擎上执行，任意 Postgres 客户端可连接查询。面向需要对接 BI 工具或 AI 代理的数据分析场景。限制包括：只读不写、逻辑复制要求 wal_level=logical 且无主键表需改用轮询。许可证为 Apache-2.0，需 Node 22.13+。",
+   "highlights": [
+    "支持 on-demand、poll（1s–24h）和 logical replication 三种表同步方式，可通过 mason add/remove 管理同步的表、列与外键关系",
+    "将 Postgres SQL 查询改写到 DuckDB 列式引擎执行，支持 COUNT、SUM、GROUP BY 等分析查询",
+    "提供按表、列、行的角色访问控制（RBAC），每用户独立凭证，越权查询返回 42501 错误，并原生支持 MCP"
+   ],
+   "use_cases": [
+    "为 BI 工具（如 Metabase）提供分析查询数据源，通过 mason user add 获取连接 URL 接入",
+    "为 AI 代理提供受 RBAC 约束的数据读取通道，支持 SQL 或 MCP 方式连接",
+    "在不改动现有 Postgres SQL 的情况下，对大表运行定时报表或仪表盘查询"
+   ]
+  },
+  "sha": "1d2db7cc34e4",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0552c16e9c86": {
+  "identity": {
+   "one_liner": "基于 React 与 Express 的授权 Web 安全评估与漏洞管理平台",
+   "review": "AIVERA Pro 是一个面向团队的 Web 安全评估平台，覆盖授权范围界定、扫描、证据复核、修复跟踪与 PDF 报告环节。采用 React 19 + Vite 前端、Express + Prisma + SQLite 后端，支持浏览器演示（合成数据）与 API 两种运行模式，可选接入 Gemini AI 辅助解读，每条发现仍需人工确认。设置三种团队角色：管理员、安全测试员、网站所有者。版本 0.1.0。",
+   "highlights": [
+    "按授权范围（scope）管理项目与目标，API 模式将项目和发现存储于 SQLite 并执行角色与范围检查",
+    "支持侦察、扫描、清单式检查、证据复核、修复与复测跟踪及报告的完整流程",
+    "可选 Gemini AI 辅助发现解读，人工对每条发现进行确认或拒绝"
+   ],
+   "use_cases": [
+    "在已授权的实验目标上执行团队协作式 Web 安全评估",
+    "跟踪修复进度、安排复测与批准关闭",
+    "基于评估数据生成面向客户的报告"
+   ]
+  },
+  "sha": "0552c16e9c86",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3517,5 +3517,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f8336eeb8a12": {
+  "identity": {
+   "one_liner": "面向 Pi 的 ChatGPT 与 Grok 网页预言机扩展，支持异步任务与项目上下文归档",
+   "review": "pi-oracle 是一个 Pi 扩展（npm 包），让 Pi 会话以异步方式把项目上下文归档并发送到 ChatGPT 或 Grok 网页端查询。它通过隔离的有头浏览器完成一次性登录并将凭据存储在本地，后续任务以无头模式运行，任务完成后唤醒会话。需 Node.js ≥24.22.3，仅支持 Apple Silicon macOS 或 Linux，以 MIT 协议发布。",
+   "highlights": [
+    "支持 ChatGPT 五个推理档位（instant 至 pro）与 Grok 五种模式（auto/fast/expert/build/heavy），可生成最大 512 MB（.tar.zst）/150 MB（.tar.gz）上下文归档",
+    "通过 /oracle-auth 在隔离有头浏览器中登录一次，凭据以 0600 权限存于 ~/.pi/agent/oracle/state/，后续任务无头运行",
+    "空闲时基于 fs.promises.watch 的事件驱动作业监控，无轮询定时器与子进程；提供 /oracle、/oracle-followup、/oracle-status 等命令与五个 agent 工具"
+   ],
+   "use_cases": [
+    "在 Pi 中异步向 ChatGPT 或 Grok 提交代码审查、策略审计等长时查询，任务完成后自动唤醒会话",
+    "在同一 provider 会话线程中追加后续提问（/oracle-followup）以继续讨论",
+    "将项目上下文打包为 tar.zst/tar.gz 归档并捕获生成的可下载产物"
+   ]
+  },
+  "sha": "f8336eeb8a12",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a498704e1c7": {
+  "identity": {
+   "one_liner": "自托管服务器，将多台机器上的编码代理会话汇总为手机端列表",
+   "review": "muster 是一个自托管服务，把各机器 tmux 中运行的编码代理会话（Claude Code、Codex、opencode 等）汇入一个手机可访问的列表。服务器以单个 Go 二进制加 Postgres 在 Docker Compose 中运行，各机器上的 muster-mirror 守护进程将 tmux 窗口镜像为会话，手机通过 Tailscale 网络以 PWA 形式访问。仅支持 Linux（macOS 为实验性），且只能看到 tmux 内的会话。",
+   "highlights": [
+    "通过 muster-mirror 将每台机器的 tmux 窗口镜像为会话，手机发出的消息会被输入到原会话中",
+    "支持 Claude Code 提问转为手机端表单推送，并可在代理空闲 30 秒后排队发送后续消息",
+    "提供插件与 Officer 机制，可将邮件、聊天等收件箱接入并由代理起草回复，发送前需人工批准"
+   ],
+   "use_cases": [
+    "同时运行多个编码代理、需要在离开键盘时查看和回复会话的开发者",
+    "跨多台 Linux 机器管理代理任务，希望在手机上统一处理各会话的请求",
+    "通过插件和 Officer 构建按频道处理常规消息的自动化代理助手"
+   ]
+  },
+  "sha": "9a498704e1c7",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba9efbfafa17": {
+  "identity": {
+   "one_liner": "本地运行的 agent 任务编排框架，以 OpenCode 插件和 MCP stdio 服务为入口",
+   "review": "agent-steward 是一个 MIT 协议的本地优先 agent 编排框架，面向 OpenCode 用户及任意 MCP 客户端。核心机制是把 agent 任务当作工作流处理：支持 DAG 依赖、矩阵构建、质量门禁、git/文件/webhook 等多种触发器，cron 与一次性任务注册到操作系统原生调度器，无需 OpenCode 常驻即可运行。运行历史存于 SQLite，并提供本地 Web 仪表盘。运行需 Node.js 26.4+，无遥测、无账号。",
+   "highlights": [
+    "提供 DAG 依赖、成功/错误链式任务和矩阵扇出（并行/顺序、并发限制、聚合任务）编排能力",
+    "支持 cron、一次性、git 提交、文件变更、MCP 事件和带 HMAC 的 webhook 六种触发方式；cron/一次性任务注册到 Windows Task Scheduler、launchd 或 crontab",
+    "内置 SQLite 运行历史、Prometheus /metrics、OTLP 导出、JSONL 日志和默认 localhost:3782 的本地仪表盘，同一核心也可通过 `agent-steward mcp` 以 MCP stdio 服务暴露全部 34 个工具"
+   ],
+   "use_cases": [
+    "需要定时运行 agent 任务（如每日汇总 git 提交生成报告）并在本机无人值守执行的场景",
+    "多仓库批量运行同一任务模板、并要求某命令（如 npm test）通过才算成功的流水线场景",
+    "通过 MCP 客户端（如 VS Code、JetBrains）接入调度与编排工具而不安装 OpenCode 的场景"
+   ]
+  },
+  "sha": "ba9efbfafa17",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

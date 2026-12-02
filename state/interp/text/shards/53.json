@@ -3688,5 +3688,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a14b4ce11619": {
+  "identity": {
+   "one_liner": "基于JSON模式定义Chain-of-Thought提示链，批量处理大规模文本集合的LLM推理框架",
+   "review": "bulk-chain 是一个 Python 框架，用于将 Chain-of-Thought 提示模式应用于大规模文本集合。用户以 JSON 定义由 prompt 和输出变量组成的 CoT 步骤列表，通过第三方托管的 LLM 逐条执行，输出为附加了各变量结果的迭代条目。安装时使用 --no-deps，依赖与虚拟环境需用户自行配置。适用于需要对批量文本执行多步 LLM 推理流程的开发者。",
+   "highlights": [
+    "支持以 JSON 格式声明 Chain-of-Thought 模式，列表中每项包含 prompt 与输出变量名，变量以 {} 引用",
+    "提供对无限量输入上下文的迭代器（iter_content），以流水线方式逐条处理数据",
+    "提供单条与批量的同步/异步推理 API：ask、ask_stream、ask_async、ask_stream_async、ask_batch、ask_async_batch"
+   ],
+   "use_cases": [
+    "对大规模文本集合批量执行多步推理任务，如情感分析、主题抽取",
+    "将文本通过 schema 增强后输出 JSONL 格式的结果条目，接入下游处理流程",
+    "结合第三方模型托管服务构建自定义的 LLM 推理流水线"
+   ]
+  },
+  "sha": "a14b4ce11619",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d6633ba2abe": {
+  "identity": {
+   "one_liner": "本地运行的编码代理代码库记忆工具，基于 Rust 与 SQLite 索引可复用代码。",
+   "review": "FormSlot 为仓库建立索引，以「槽位」（含文件、哈希与副本清单）和记忆记录的形式，供编码代理在写代码前查找已有实现与所有者规则。支持 CLI、MCP（stdio/HTTP）、Claude Code 插件与 hooks 等接入方式，检索结果按 token 预算打包。默认数据留在本地，仅三条命令会访问外部服务。当前版本 0.18.5，采用 GPL-3.0 许可。",
+   "highlights": [
+    "解析 TypeScript、Python、Rust、CSS、HTML 五种语言，构建每仓库的调用与使用图，结合 bm25、trigram、记忆与槽位进行排序检索",
+    "提供 13 个 MCP 工具（其中 11 个只读），同一索引供 CLI、MCP 服务器与 Claude Code hooks 使用",
+    "槽位可追踪代码副本状态（clean/local/behind/diverged），上下文包按用户设定的 token 预算生成并带字节稳定前缀"
+   ],
+   "use_cases": [
+    "让代理在编写新代码前检索仓库中已有的实现与相关所有者规则",
+    "通过 slots 与 drift 报告检查仓库中重复副本与主实现的偏离情况",
+    "为 Claude Code、Codex、Cursor、Antigravity 等程序配置共享的本地代码检索服务"
+   ]
+  },
+  "sha": "2d6633ba2abe",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

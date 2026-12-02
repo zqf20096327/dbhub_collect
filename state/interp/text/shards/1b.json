@@ -4128,5 +4128,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d46f8eb4a945": {
+  "identity": {
+   "one_liner": "把 PostgreSQL 封装为单文件可执行、以 .pgdb 目录存放整个数据库的工具",
+   "review": "minipg 将 Docker Hub 的 postgres:18-alpine 镜像内嵌进单个可执行文件，通过 h9 hypervisor 库直接运行 Alpine 的 Postgres 二进制，无需 Linux 内核、VM 镜像或 Docker。数据库整体存于 .pgdb 目录，提供 shell/url/run/dump 等命令。适用于需要本地或 CI 中使用 Postgres 的开发者；README 标注 h9 属早期研究原型，不适合存放无法重建的数据。",
+   "highlights": [
+    "内嵌 postgres:18-alpine 镜像，支持经 init --pg 17 等方式按需下载其他 major 版本，并按 sha256 digest 校验",
+    "以 .pgdb 目录集中存放数据、配置、凭据与 Postgres 版本，停止后可整目录复制；dump/restore 支持 pg_dump 格式",
+    "支持 Linux x86_64、Windows x86_64 等平台，Linux 为静态 musl 二进制，容器/CI 中无需安装或特权"
+   ],
+   "use_cases": [
+    "本地开发时以 minipg run app.pgdb -- npm start 方式为应用提供 DATABASE_URL",
+    "CI 测试：init 后用 run 包裹 go test 等命令，在 GitHub runner 上无需特权即可运行",
+    "通过 dump/restore 做备份恢复，或用 exec 调用 pg_dump/pg_restore/psql 等 Postgres 工具"
+   ]
+  },
+  "sha": "d46f8eb4a945",
+  "source": "readme",
+  "generated_at": "2026-12-02",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
