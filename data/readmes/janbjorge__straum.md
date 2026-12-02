@@ -121,7 +121,10 @@ curl --json '{
 }
 ```
 
-Every commit made before `as_of` is in the answer.
+Every commit made before `as_of` is in the answer. `POST /subscribe`
+takes the same ask, then pushes each change of the answer as
+Server-Sent Events
+([subscriptions](https://janbjorge.github.io/straum/asks.html#subscriptions)).
 
 ## What you get
 
@@ -174,6 +177,11 @@ Docker. `just demo` loads January's trips on your machine, times trips
 by pickup borough, then inserts a trip, deletes it, and moves two zones
 into a borough of their own. It needs Docker and
 [uv](https://docs.astral.sh/uv/).
+
+Run `just doctor` before you start. It prints a line for each tool
+that the recipes need: `ok`, `missing`, or `differs` from the version
+that `.github/workflows/ci.yml` pins, with the recipe that needs it. It
+installs nothing, and exits with 1 when a tool is missing or differs.
 
 ## License
 

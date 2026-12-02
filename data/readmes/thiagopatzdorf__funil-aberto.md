@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/thiagopatzdorf/funil-aberto/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/thiagopatzdorf/funil-aberto/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-16a34a?style=flat-square">
+  <img alt="Licença AGPL-3.0" src="https://img.shields.io/badge/licen%C3%A7a-AGPL--3.0%20ou%20comercial-16a34a?style=flat-square">
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="Zero dependências" src="https://img.shields.io/badge/depend%C3%AAncias-0-16a34a?style=flat-square">
   <img alt="Pix sem gateway" src="https://img.shields.io/badge/Pix-sem%20gateway-32bcad?style=flat-square">
@@ -25,7 +25,7 @@
 
 # funil-aberto
 
-<!-- resumo: A operação de venda online (digital/DR) num processo só e de código aberto (MIT): tracker com atribuição por UTM e Meta CAPI, página de VSL com CTA no segundo certo, checkout com Pix direto na chave do vendedor (sem gateway), área de membros, recuperação de checkout abandonado por WhatsApp e e-mail, robô de mensagens por palavra-chave e biblioteca de anúncios; Python stdlib + SQLite. -->
+<!-- resumo: A operação de venda online (digital/DR) num processo só e de código aberto (AGPL-3.0): tracker com atribuição por UTM e Meta CAPI, página de VSL com CTA no segundo certo, checkout com Pix direto na chave do vendedor (sem gateway), área de membros, recuperação de checkout abandonado por WhatsApp e e-mail, robô de mensagens por palavra-chave e biblioteca de anúncios; Python stdlib + SQLite. -->
 
 > *"É possível fazer um open source que substitua todos os softwares que alguém usa numa operação de digital/DR/venda online?
 > Tracker, VSL, Manychat, área de membros, spy, checkout, remarketing. Vejo todo mundo criando a própria; não faria mais sentido
@@ -191,4 +191,12 @@ Sem credencial nada sai da máquina e o painel mostra `simulado`: "simulado" nun
 PRs são bem-vindos. Comece pelo [`AGENTS.md`](AGENTS.md): mapa do código, regras que os testes cobram, como fazer as mudanças comuns e a
 lista do que ainda falta. O passo a passo curto está em [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-Licença MIT.
+Licença AGPL-3.0.
+
+## Licença e preços
+
+**AGPL-3.0-only ou licença comercial**, desde 01/12/2026 ([LICENCA.md](LICENCA.md)). As versões publicadas até essa data
+continuam MIT. Pela AGPL: use, mude e venda, mas quem oferece o Funil Aberto como serviço pela rede entrega o código-fonte
+com as mudanças. Produto fechado, SaaS sem abrir o código ou revenda: licença comercial. Referência: R$ 150/mês
+(R$ 290 com a sua marca), suporte R$ 100/mês, suporte com SLA R$ 150/mês, implantação de R$ 1.000 a R$ 5.000.
+Contratar: comercial@genesisinnovation.io.

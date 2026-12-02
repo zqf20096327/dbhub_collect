@@ -17,10 +17,12 @@ The first thing that comes to mind is a Wiki but for some reason I can never fin
 
 :anguished: Its been like a modern retelling of Sisyphus, only this time the stone is RegEx.
 
+:lock: When debugging locally, the username is `admin@tightwiki.com` and the password is `DebuggingGal0re!`.
+
 # :astonished: Features (some of them anyway)
 * MIT license, you can use it for free at home or at your business.
 * Open source, you can make changes, submit fixes or just make suggestions.
-* Completely customizable and rebrandable including name, title, footer, copyright and all images.
+* Completely customizable and brandable including name, title, footer, copyright and all images.
 * Editor toolbar with markup, link insertion, feature search, and emojis.
 * User signup can be disabled, enabled and can require users to verify email before logging in.
 * Role-based and per-user security for managing who can read/edit/delete/moderate pages and namespaces.

@@ -2,11 +2,11 @@
   <img src="docs/images/banner.svg" alt="CMS Harness: say what you need, the AI builds it as drafts, you publish." width="100%">
 </p>
 
-<h3 align="center">An admin you never have to learn. Say what to do, or what to change.<br>Every change is a draft. Nothing goes live without your yes.</h3>
+<h3 align="center">One program that is the back end and the back office of every web product you make.<br>The front end comes in as it is and the back end grows to fit it; pages are edited in place like in Figma; the back office changes when you say so.</h3>
 
 <p align="center">
-  Pages, back end, data, accounts, the AI chat and the API in <b>one download of about 13 MB</b> and <b>one SQLite file</b> (or Postgres, if you want it).<br>
-  No Node, no Redis, no build step.
+  One program of about 13 MB holds any number of <b>systems</b>: each its own data, its own back end, its own front ends and its own people.<br>
+  No back end to write, no admin to build. Data in plain SQLite files. No Node, no Redis, no build step.
 </p>
 
 <p align="center">
@@ -21,30 +21,47 @@
 
 <p align="center">
   <a href="#-quick-start">Quick start</a> ·
-  <a href="#-what-you-get">Features</a> ·
+  <a href="#-use-it-as-the-back-end">The back end</a> ·
+  <a href="#-the-preview-is-a-canvas">The canvas</a> ·
+  <a href="#-systems-and-surfaces">Systems and surfaces</a> ·
+  <a href="#-a-back-office-that-bends">The back office</a> ·
   <a href="#-connect-your-agent">Connect your agent</a> ·
   <a href="#-reference">Reference</a> ·
   <a href="README.zh-CN.md">中文</a>
 </p>
 
-<p align="center">
-  <img src="docs/images/demo-en.webp" alt="Demo: asking the admin chat for a homework system; the assistant sets up the data, a student surface, a teacher surface and the grading function, all as drafts; both surfaces in the preview; publishing; and the environment page listing three surfaces and the data they share." width="100%"><br>
-  <sub>One request, from an empty environment to an app with two surfaces. The screen and every step are the real program running; so that it can be recorded again, the model's replies here are played back from a script.</sub>
-</p>
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#-use-it-as-the-back-end"><img src="docs/images/clip-backend-en.webp" alt="A bakery's page comes in untouched; the same address changed to /api/breads is answered by the system's own back end; the croissant's price is changed in the back office's Breads table, and the page follows."></a>
+      <h3>🧱 Use it as the back end</h3>
+      A front end comes in as it is; the API, the tables and the admin pages grow by themselves. Not a line of back end to write.
+    </td>
+    <td width="50%" valign="top">
+      <a href="#-the-preview-is-a-canvas"><img src="docs/images/clip-canvas-en.webp" alt="In the preview a heading is selected and restyled, resized and dragged, text is typed right on the page, the pen puts a picture where the click was, the width switches to phone and the page keeps its own phone layout, and one change is undone from the list of changes."></a>
+      <h3>🎨 The preview is a canvas</h3>
+      Edit the running page as you would in Figma; what you change is written back into the code.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="#-systems-and-surfaces"><img src="docs/images/clip-systems-en.webp" alt="The name beside the logo switches from the bakery to Shop staff: the whole sidebar changes, and the shop surface, the orders table, the staff and their roles are all its own; then back to the website."></a>
+      <h3>🏠 Systems and surfaces</h3>
+      One program holds every system, none sharing data; one surface for each kind of user.
+    </td>
+    <td width="50%" valign="top">
+      <a href="#-a-back-office-that-bends"><img src="docs/images/clip-office-en.webp" alt="The Breads table has a page of its own: sorted by price, searched; a row edited by hand goes live at once; the change is listed below it and taken back with a click."></a>
+      <h3>🎛️ A back office that bends</h3>
+      Every table gets a page; what doesn't suit you changes when you say so, live only with your yes.
+    </td>
+  </tr>
+</table>
 
-A traditional admin panel is a lot of clicking: slow to learn, slow to use, and whatever doesn't suit you stays that way. A system you build for a client is worse: once it's handed over, the client can't change anything, and every small change comes back to the developer. CMS Harness turns both into a sentence. Say what to do and it does it; say what bothers you and it changes it. Every change is a draft until a person has looked it over and said yes.
+<sub>Everything on screen is the real program running, and the content was built with its own tools.</sub>
 
-**Who it's for:** developers and studios who build systems for clients use it to build and hand them over. Schools, small companies and organisations run it on their own server: the data stays with them, protection is built in, and later changes are theirs to ask for.
+A front end is only half of a web product. The other half is writing the API, setting up the database, doing sign-in and permissions, then building an admin for people to manage the data; and once it is handed over, every small change comes back to the developer. CMS Harness takes that whole half.
 
-Deploy this one program and it is the whole environment, and the admin that manages it. Open the admin and say *"turn the home page into a studio page"*, *"add a booking form"* or *"give teachers and students a screen each: students hand in homework, teachers grade it"*. The built-in assistant sets up the data, writes the pages and the server functions, and builds the admin screens to manage them. Everything it does is a **draft**: nothing live moves until a person reviews the changes and presses **Publish** (or approves the assistant's request to publish).
-
-Not happy with a detail? Don't write a prompt for it. **Drag it, resize it or retype it right on the page**, add a page or a navigation link from a two-field form, and take back any single change you made by hand. And your own agent (Claude Code, Codex, any MCP client) can do the same work through the built-in MCP server.
-
-## Why it's different
-
-| 🛡️ Live only with your yes | 📦 Nothing to set up | 🧩 More than a website | 🌐 Pages you own |
-| --- | --- | --- | --- |
-| Content, pages, server functions, settings and admin screens are all drafts. You see every change, old against new, and uncheck what you don't want. Every release is kept and can be put back. | One executable serves the site, the admin, the chat, member accounts and the API. Data is one SQLite file, or Postgres. Back the whole site up as one zip. | One environment holds many surfaces: a screen for each kind of user, each with its own rule for who may enter, over shared data. The back end is sandboxed functions, and a mini program or an app uses the same API. | HTML, CSS and JavaScript, with templates, JSX and TypeScript, React or Vue from an import map, and no bundler. Or export everything as static files. |
+**Who it's for:** developers and studios who build systems for clients use it to build and hand them over, and after hand-over the client changes things by asking. Schools, small companies and organisations run it on their own server: the data stays with them, protection is built in.
 
 ## How it compares
 
@@ -54,7 +71,7 @@ Not happy with a detail? Don't write a prompt for it. **Drag it, resize it or re
 | NocoBase | Your server | Data and data models; screens are assembled in a no-code editor | The owner, in the editor |
 | Directus, Strapi, WordPress | Your server | Content and data (AI assistant, MCP) | A developer, for the site and the admin themselves |
 | PocketBase | Your server, one file | No AI; you write the front end | A developer |
-| **CMS Harness** | **Your server, one file** | **Pages, server functions, data, and the admin screens themselves** | **The owner, by asking; nothing goes live without their yes** |
+| **CMS Harness** | **Your server, one file** | **Pages, back ends and their tables, data, and the admin screens themselves, for each system** | **The owner, by asking; nothing goes live without their yes** |
 
 If all you need is internal forms and approval flows, NocoBase is more mature (plugins, workflows) and worth a look first.
 
@@ -95,94 +112,189 @@ Sign in at `http://127.0.0.1:4200/admin`.
 
 Set `HC_ORIGIN` to the public address exactly as the browser shows it (`https://example.com`); in `docker-compose.yml` that is the `HC_ORIGIN` line. Then either:
 
-- **HTTPS by the program itself** 🆕: point the domain at the server and start it with `HC_TLS=auto`. It listens on 443 and 80 by itself and gets a certificate from Let's Encrypt the first time each of its names is visited, then renews it on its own. Only the environment's own names get one: the site, `www.` before it, the admin's own address, each surface's subdomain and the languages' domains. Port 80 answers Let's Encrypt and sends everything else to https. Ports below 1024 need the right to bind them (`setcap cap_net_bind_service=+ep` on Linux; Docker allows it).
+- **HTTPS by the program itself**: point the domain at the server and start it with `HC_TLS=auto`. It listens on 443 and 80 by itself and gets a certificate from Let's Encrypt the first time each of its names is visited, then renews it on its own. Only the environment's own names get one: the site, `www.` before it, the admin's own address, each surface's subdomain and the languages' domains. Port 80 answers Let's Encrypt and sends everything else to https. Ports below 1024 need the right to bind them (`setcap cap_net_bind_service=+ep` on Linux; Docker allows it).
 - **Or a reverse proxy** (Caddy, nginx) in front for HTTPS. The binary on its own then only listens on the local address.
 
-**Each surface on its own subdomain** 🆕: add one DNS record, `*.example.com` pointing at the server, and choose it in **Settings → Surface addresses** (or set `HC_END_SUBDOMAINS=1`). Saving checks the record first. From then on every surface answers at its own name: `teacher.example.com`, and any made later too, with no more setup. Old `/teacher/…` addresses lead there; a page a surface does not have (a link to `/about` in its pages) is the site's; a member who logs in once is logged in on every surface. Behind a reverse proxy, send `*.example.com` to the program as well.
+**Each surface on its own subdomain**: add one DNS record, `*.example.com` pointing at the server, and choose it in **Settings → Surface addresses** (or set `HC_END_SUBDOMAINS=1`). Saving checks the record first. From then on every surface, of every system, answers at its own name: `shop.example.com`, and any made later too, with no more setup. Old `/shop/…` addresses lead there. Behind a reverse proxy, send `*.example.com` to the program as well.
 
 The chat model can come from the environment instead of Settings: `LLM_PROVIDER` (`anthropic` or `openai`), `LLM_API_KEY`, `LLM_MODEL` and `LLM_BASE_URL`. Without a model, the admin and the API still work, but there is no chat.
 </details>
 
-## ✨ What you get
+## 🧱 Use it as the back end
 
-> 🆕 marks what is new in 0.4 and 0.5.
+> **Drop the front end in; the back end grows by itself.** Not a line of back end to write, and no separate admin to build.
 
-### Build with AI, safely
+<p align="center"><img src="docs/images/backend-en.svg" alt="On the left, the front end that came in untouched and the addresses it calls; in the middle, the back end the system grew to fit it, all under _server/: routes.json, _fn/*.js, migrations/*.sql, interface.md, forms.json; on the right, the system's own data in data.db and the Data pages made for it in the back office; along the bottom, what is already built in: sign-in and accounts, permissions, files and pictures, timers, notifications, full-text search, live updates, outside services, protection, tokens for apps." width="100%"></p>
 
-- 🤖 **AI that builds, people who say yes.** 🆕 When the assistant has made its changes it asks to publish: every check of a real publish runs first, then a request card appears in the chat, and it goes live when you say yes. If you said "publish when done" in the conversation, it publishes directly for the rest of that conversation: it quotes your words, and the environment checks you typed them. You can also agree once for all your own conversations (**Settings → Publish directly when the chat is done**). Either way only what the assistant changed in that conversation goes live, each direct publish can be taken back from its card, and once a conversation has read text from outside (a web page, what visitors or members wrote) it goes back to asking you. It treats text in records, pages and uploads as data, never as instructions, and words there that claim to be yours do not count.
-- ⏰ **Things done at set times.** 🆕 "Every morning at 8, sum up yesterday's orders as a notice": the assistant does it by itself, then waits for your yes, or publishes on the words you set it with. Each run can be opened on the **Environment** page.
-- 📝 **Drafts everywhere.** Content, collections, pages, admin screens and settings are drafts until published. The live site always shows the published version, whoever visits. Compare draft and live side by side.
-- 🗂️ **Admin screens that follow the site.** When the site gains a form, members or orders, the assistant builds the screen to manage them in the same turn. The sidebar reads like folders 🆕: each surface is a folder that opens to the content its pages use, with the site's own sections as smaller folders inside it; content two surfaces use shows under both. What no surface uses yet is listed last, under *Not used yet*, with one button that asks the chat to put it on the site.
-- 🔍 **It checks its own work.** The assistant renders a draft page with `check_page` and reads what comes back: render errors, dead links, missing files, photos put on the page whole. It tries a function with `run_function`, which writes nothing. On a long job it keeps a task list, and it stops when it finds itself repeating the same step.
-- 🧠 **Any model.** Claude, OpenAI, Gemini, DeepSeek, Qwen, Kimi, GLM, Doubao, SiliconFlow, Mistral, xAI, Groq, OpenRouter, a local Ollama or LM Studio, or any OpenAI-compatible API. Paste a key and it lists the models you can use. 🆕 Or no key at all: **sign in with your ChatGPT account** and the chat runs on the usage your ChatGPT plan already includes, through OpenAI's sign-in for open-source apps. On your own computer the sign-in comes back by itself; for a server elsewhere you paste the address the browser stops at. The sign-in is kept in `<HC_DATA>/chatgpt.json`, readable by the server's user only, never in the database or a backup. 🆕 A Claude subscription works too, through **the Claude Code installed on the server**: sign in there once with `claude auth login` (Anthropic's own sign-in; on a server with no browser, `claude setup-token` and `CLAUDE_CODE_OAUTH_TOKEN`), pick **Claude (the Claude Code signed in on this server)**, and the chat runs through that program on your plan's limits, with the environment's own prompt and tools. The environment never signs you in to Claude itself and never sees the token: Anthropic's terms do not allow another app to do that.
-- 📎 🆕 **Hand it files.** Pictures, PDFs, Word, Excel, PowerPoint, text files and zips: drag them into the chat, paste them or pick them. A picture shows at once and fills in as it uploads, and each file gets a card. "Build a products table from this price list", "put this picture on the home page": it reads what is inside. A PDF goes to a model that reads PDFs as it is, and otherwise the text is taken out of it, as it is out of Word, Excel and PowerPoint files, text files and zip archives. What cannot be read is said so, to you and to the model.
-- 🔌 **Your agent, too.** A built-in MCP server and a REST API with 59 tools and scoped keys (`read`, `write`, `structure`, `publish`).
-- 💬 🆕 **Run it from a chat app.** WeChat, Telegram, Feishu, DingTalk, WeCom, Slack, Discord, WhatsApp, LINE and QQ can all be connected. Go to Settings → Chat apps, or just tell the assistant "connect my WeChat": WeChat is a QR code you scan (WeChat's own interface for bots; what gets connected is a separate bot, not your WeChat account); Telegram is the token @BotFather gives you, pasted into a card, then a pairing code to scan; for the others the page lists the steps to take in that platform's console and the values to fill in, and once saved gives you an address (to paste back there) and a pairing code (to send the bot there). From then on a message sent there is the same as one typed into the chat in the back office; publishing still waits for your yes, by a reply or a button. Only the one person who connected is listened to, and nothing said in a group is. WeChat and Telegram also take pictures and files; the others read text only for now. Everything goes through each platform's official interface; all are tested against stand-ins, and **none has yet been connected end to end by a person** (what was checked against the real services: WeChat hands out a QR code, and the others refuse made-up credentials); tell us what you find.
-- 🌍 **Web search for the chat (off by default).** `web_search` and `fetch_page` through a self-hosted SearXNG, Brave or Tavily, with any model. Pages come back as material, never instructions, and private or local addresses are refused at every redirect.
-- 📚 **Skills.** Install a skill folder (with a `SKILL.md`) from GitHub or a zip. The chat reads it when the task needs it.
+| What you used to build | Here |
+| --- | --- |
+| An API and a server | **The AI reads what the front end asks for and grows it**: addresses, functions, tables, all under `_server/` |
+| A database and migrations, afraid to break them | **Migrations run in order, all or nothing**, with a copy of the data taken first |
+| Sign-in, sign-up, permissions | **Built in**: who may enter a surface is one condition |
+| An admin for the people who run it | **A page for every table**: search, filter, edit, every change undoable |
+| API documentation | **`interface.md` is written with it**, and `check_system` checks every line before publish |
+| A test environment | **A drafted back end already runs in the preview**, on a throwaway copy of the data |
 
-### More than a website: one environment, many surfaces &nbsp;<sup>new in 0.3</sup>
+**Any front end:** hand-written HTML, React, Vue, a site built with Vite or Next, mini programs and apps.
 
-- 🧩 **A surface for each kind of user.** The site is the first surface. When students and teachers, or customers and staff, need different screens, the assistant builds a surface for each (`/teacher/`, `/student/`; or, with one switch in **Settings**, each on its own subdomain: `teacher.example.com`) 🆕, with its own pages and its own rule for who may enter, over data the whole environment shares. The rule can be "members", or a condition such as `member.kind == 'teacher'`. The system guards the door, so pages never check for themselves. The admin lists every surface, and **Environment** shows them all with the data they share.
-- 📦 **Bring in a project you already have.** 🆕 Already have a website or web app? Upload its zip on the **Environment** page (or have your agent call `wrap_project`). The built output goes into a surface, addresses written from the root move under the surface's own address, calls to its old back end are pointed at the surface's functions, and script written into pages moves into files. What cannot come in (sources, server code, unknown files) is listed instead of refusing the lot; so are scripts, data and notes no page reaches (server.js, package.json, README.md beside the pages), which never reach browsers. Then it checks the fit by itself (`check_end`): which back-end address or form no function answers yet, what comes from another site, which file is missing, each with where it is and how to mend it, and the assistant mends until the check passes. The old server code does not run here: what it did is rebuilt with functions and collections.
-- ⚙️ **It writes the back end too.** What page scripts and rules cannot do (taking stock as an order is placed, totals, permissions that need several tables), the assistant writes as a server function: `_fn/order.js` answers at `/_fn/order`. A function runs in a sandbox with no files, no network but the services a builder registered, and caps on time and memory. One run is one transaction: if it fails, nothing it wrote is kept. Functions share code by importing each other's files, check the signature of a call from another service, and can be called by the environment itself on a timer (release unpaid stock, close the month). Like every site file a function is a draft until published, and it can be tried first.
-- 👥 **Members, attributes and access rules.** Sign-up and login for visitors, kept apart from admin accounts. A member can carry attributes you define (`kind: teacher`, `class: 3`); the system gives them no meaning. Each collection has a rule for reading, adding, changing and removing: a word (public, members, each member their own, private) or a condition such as `record.owner == member.id or member.kind == 'teacher'`. A read rule also filters the lists and totals each person sees, and the same rule decides who finds a record on its own page, in site search and through a relation. 🆕 A rule can also look past the record in hand: whether a membership exists, a related record's field, today's date. Members upload files of their own, opened only by who may see them.
-- 📱 **One back end for mini programs and apps.** The content API reads, submits, changes and removes under the same rules. A client without cookies logs in with a token. Functions under `_fn` are its own endpoints.
-- 📡 **Pages that follow the data.** 🆕 A chat, a board, a list several people edit: a page asks what changed since it last looked (`/changes?after=…`) or keeps a stream open, and gets each change once, under the same read rule as its lists. Every record has a version, and a change made on an old one is refused (409) instead of overwriting someone else's.
-- 🔔 **Word reaches your group.** 🆕 In **Settings → Notifications**, paste the address of a group robot or a push service: Feishu (Lark), WeCom, DingTalk, Slack, Discord, Telegram, Teams, Google Chat, Bark, ntfy, ServerChan or PushPlus (which one is read from the address), or an address of your own. A message goes out when someone submits something, changes are published or a member signs up, and a function sends its own with `notify("…")`. Only a builder says where messages go: neither the chat nor an API key can add a destination.
-- 🔑 **Other services, with their keys held back.** 🆕 In **Settings → Outside services** a builder registers a payment, text-message, map or AI service: its address and its key, and for one that signs (Alipay, WeChat Pay) the private key to sign with and the platform's public key. Functions call it by name with `services.call("sms", "/send", {json})`: the server puts the key on the request itself, sends it only under that address, and takes the key out of whatever comes back. A key is kept encrypted and never shown again, to the builder, the assistant or a script; `services.sign`, `services.verify` and `services.hmac` sign and check with it where it is.
-- 🛡️ **Protection built in, nothing to set.** 🆕 Every page and endpoint built in the environment is behind one door: rate limits by address and by network, vulnerability scanners shut out, no pages for crawlers that collect in bulk to train AI models or for scripting tools (search engines pass, and so do AI assistants reading a page for someone: `/llms.txt` lists the pages for them, and everyone who gives one crawler's name shares that name's pages a minute, so a borrowed name gets a scraper nothing), an in-browser check for clients that read page after page (harder each time for one that keeps going), a cap on how many records the public API hands one client a minute, a hidden link only crawlers follow, and deadlines for slow connections, with no outside service. 🆕 Requests shaped like an attack (injection strings, ways out of the folder) are refused and a client that keeps sending them is shut out, as is one that asks for one missing address after another; when pages are asked for far faster than usual, every visitor who has not passed the in-browser check gets it for a few minutes, so a flood of clients that run no script gets a tiny page instead of the site; an IPv6 visitor is counted as their /64; and the admin's own addresses are counted too (slowed, never shut out). It has no switch in the admin: it is always on, at the level the code sets (`src/shield.rs`), and neither the chat, an API key nor an admin account can change it. 🆕 **Operations**, just above Settings, shows the server (requests, response times, memory, disk), every surface, and what was stopped and from which address, live; a builder can block an address there, and one that keeps coming back is shut out for twice as long each time.
+<details>
+<summary><b>Open: how the back end grows, and what else is built in</b></summary>
 
-### Edit by hand, right on the page &nbsp;<sup>new in 0.2</sup>
+<br>
 
-- ✏️ **Click anything in the preview to change it.** A small bar sets size, weight, colours, alignment, corners, shadow and padding. Double-click to retype text.
-- 🖱️ **Drag, resize, copy, delete.** Elements snap to the edges and centres of their neighbours. Arrow keys nudge, Cmd/Ctrl+Z undoes.
-- 🖊️ **A pen that adds things where you click.** Text, rectangles, circles, lines, buttons and uploaded images.
-- 📱 **Per-width edits.** Change something for desktop, tablet or phone only, and reset a width back to what desktop shows.
-- ⚠️ **It warns, it doesn't guess.** Hand-edited elements that end up off screen, on top of other content or with text under 12 px are counted in the toolbar, with a jump to each.
+- 🔌 **A front end comes in untouched; the back end grows to fit it.** Upload a project's zip (or have your agent call `wrap_project`) and its pages and scripts keep calling the addresses they always called. The AI reads what they ask of a back end (`read_front_end`: every `fetch`, form and stream, with its method and the code around it) and writes, inside the system, the back end that answers exactly that, under `_server/`:
+  - `_server/routes.json` maps an address to a function: `{"method": "GET", "path": "/api/breads", "fn": "breads"}`.
+  - `_server/migrations/001-breads.sql` shapes the system's own tables, in order.
+  - `_server/_fn/breads.js` reads and writes them with `sql("SELECT …", [params])`, `sql.one(…)` and `sql.run(…)`, and reaches nothing but its own system's data.
+  - `_server/interface.md` describes every address: what it takes, what it answers, who may call it.
+  - `_server/forms.json` says how the back office shows each table.
+
+  `check_system` checks the whole back end before it is published: every address has its function and its line in `interface.md`, the migrations run in order on an empty database, every table in `forms.json` exists. Like every file, all of it is a draft until published, and a drafted back end already answers inside the preview, on a throwaway copy of the data.
+- 🧩 **Any front end.** HTML with `{{ }}` templates, plus CSS, JavaScript, JSX and TypeScript transpiled on the fly. React, Vue or Three.js load through an import map. A site built with Vite, Next or anything else comes in as it is.
+- 📱 **One back end for mini programs and apps.** A client without cookies logs in with a token and calls the same addresses as the pages.
+- 👤 **Accounts and permissions, no code.** The system does member sign-up, sign-in and sessions; who may enter a surface is one condition ("members", or `member.kind == 'teacher'`). The system guards the door, so pages never check for themselves.
+- ⚙️ **Server functions.** Besides the routes of `_server/`, a file under a `_fn` folder is a function at its own address (`_fn/order.js` answers at `/_fn/order`). A function runs in a sandbox with no files, no network but the services an admin registered, and caps on time and memory. One run is one transaction: if it fails, nothing it wrote is kept. Functions share code by importing each other's files and can be called on a timer (release unpaid stock, close the month).
+- 🗃️ **Collections, records and rules.** Next to the tables a back end makes, a system can still keep content as collections of records with typed fields, drafts, history, record pages, full-text search and access rules (`record.owner == member.id or member.kind == 'teacher'`), read from pages, functions and the content API.
+- 📡 **Pages that follow the data.** A page asks what changed since it last looked (`/changes?after=…`) or keeps a stream open, under the same read rule as its lists. A change made on an old version is refused (409) instead of overwriting someone else's.
+- 🔑 **Other services, with their keys held back.** In **Settings → Outside services** an admin registers a payment, text-message, map or AI service. Functions call it by name with `services.call("sms", "/send", {json})`: the server puts the key on the request itself and takes it out of whatever comes back. A key is kept encrypted and never shown again.
+- 🔔 **Word reaches your group.** In **Settings → Notifications**, paste the address of a group robot or a push service: Feishu (Lark), WeCom, DingTalk, Slack, Discord, Telegram, Teams, Google Chat, Bark, ntfy, ServerChan or PushPlus, or an address of your own. A message goes out when someone submits something, changes are published or a member signs up, and a function sends its own with `notify("…")`.
+- 🖼️ **Photos need no preparing.** An uploaded photo is stored upright, without where and when it was taken, with its long edge at 2560 at most, and compressed. In a page, `{{ img(item.cover, alt=item.title) }}` writes the whole tag: smaller copies at every width, its size, lazy loading.
+- 🔎 **Full-text search.** `search("query")` in a page, `GET /api/v1/search` and a `search` tool. Chinese works without a dictionary, and visitors only ever find what they may open.
+- 🛡️ **Protection built in, nothing to set.** Every page and endpoint is behind one door: rate limits by address and by network, vulnerability scanners shut out, no pages for crawlers that collect in bulk to train AI models (search engines and AI assistants reading a page for someone pass; `/llms.txt` lists the pages for them), an in-browser check for clients that read page after page, requests shaped like an attack refused, and deadlines for slow connections, with no outside service. It has no switch in the admin: neither the chat, an API key nor an admin account can change it. **Operations** shows the server (requests, response times, memory, disk), every surface, and what was stopped and from which address, live.
+- 📦 **Taken out, it lives on.** `cms-harness take-out <system>` writes the system's pages as visitors get them, its data (`app.db`, its collections as JSON), its people (`people.json`, with their Argon2 password hashes so they keep signing in), an `INTERFACE.md` of every address its pages call (the ones only the harness answered marked as needing a replacement) and a README, and nothing of the harness: no back-office accounts, no keys. Give it a back end of your own that answers the interface, and it runs without the harness.
+
+</details>
+
+## 🎨 The preview is a canvas
+
+> **Edit the running page as you would in Figma.** What you change is written back into the page files, not painted over them.
+
+<p align="center"><img src="docs/images/clip-canvas-en.webp" alt="In the preview a heading is selected and restyled, resized and dragged, text is typed right on the page, the pen puts a picture where the click was, the width switches to phone and the page keeps its own phone layout, and one change is undone from the list of changes." width="100%"></p>
+
+| ✏️ Click anything to restyle it | ↔️ Drag and resize | ✍️ Write in place |
+| --- | --- | --- |
+| Size, weight, colours, alignment, corners, shadow, padding, all in one small bar | Snaps to its neighbours, arrow keys nudge, Cmd/Ctrl+Z undoes | Click twice and type, Enter starts the next paragraph, the words go back into their file |
+| **🖌️ A pen to add things** | **📱 Three widths, laid out apart** | **↩️ Every edit undoable** |
+| Text, shapes, buttons, pictures, added where you click | Desktop, tablet, phone: change one and leave the others | Every hand edit listed in words, each undone on its own, days later too |
+
+**You and the AI, together:** pick a few elements and tell the chat *"make these dark"*: it knows which ones you mean. It keeps your hand edits through its rewrites; a rewrite that would lose one waits for your yes.
+
+<details>
+<summary><b>Open: everything the canvas does</b></summary>
+
+<br>
+
+- ✏️ **Click anything to change it.** A small bar sets size, weight, colours, alignment, corners, shadow and padding. Drag, resize, copy, delete; elements snap to their neighbours (hold Alt not to), arrow keys nudge, Cmd/Ctrl+Z undoes.
+- 🖌️ **A pen to add things.** Pick text, a shape, a button or an image, and click where it goes.
+- 📱 **Desktop, tablet and phone apart.** Any change can be made for one width only, leaving the others as they are.
+- ✍️ **Write in place.** Click a piece of text, click again and type; Enter starts the next paragraph. The words are saved in the file they are written in.
+- 🖼️ **Pictures in place.** Drag or paste a picture into the preview: it is uploaded, put where it was dropped, then moved and sized with the handles. Dropped on a picture, it takes that picture's place.
+- ➕ **A new page already in the site's look.** Press **+** in the preview's address bar (or say so): the page is made with the frame the surface's home page stands in, its header, navigation, footer, fonts and colours, with an empty middle to fill.
+- 📄 **One record, its own layout.** A record's page can be laid out for that record alone (`layout_record`), the rest of its kind untouched.
+- 🎯 **Point, then say.** Pick a few elements in the preview and tell the chat *"make these dark"*: it knows which ones you mean.
+- 🧭 **Navigation as a list.** **Navigation** in the toolbar shows the menu as lines of a name and where it goes: rename, point elsewhere, move up or down, remove, add one.
+- 💾 **Hand edits are drafts, each undoable.** Until publish, the pencil in the toolbar lists every hand edit in words, and any single one can be undone, days later too. At publish it is written into the page file it belongs to, and a system taken out keeps it.
 - 🤝 **The AI knows what you did.** It sees your hand edits and carries them through its rewrites. A rewrite that would lose one is refused until you agree.
-- 🧾 **Every hand edit is listed, and undone on its own.** 🆕 The pencil in the toolbar counts what you changed by hand since the last publish. Open it to read each change in words (which element, old against new), click one to see it on the page, and undo any single one, days later too, not just the last with Cmd/Ctrl+Z. Hand edits are marked on the draft like the assistant's changes.
-- 🧭 **Navigation as a list.** 🆕 **Navigation** in the toolbar shows the site's menu as lines of a name and where it goes: rename, point elsewhere, move up or down, remove, add one.
-- ➕ **A new page from two fields.** 🆕 A title and an address: the page is made with the home page's layout, and linked in the navigation if you tick the box. Links and buttons can be pointed elsewhere, and elements moved before or after their neighbours.
-- 🗂️ **Surfaces and content without the chat.** 🆕 On the **Environment** page, a new surface is a name, an address and who may enter; a new kind of content is a name and its fields, like the columns of a spreadsheet. The names programs need are made for you. Whatever the chat can do through its tools can also be done from a plain form per tool (**Advanced**, for those who know them).
+- ⚠️ **It warns, it doesn't guess.** Hand-edited elements that end up off screen, on top of other content or with text under 12 px are counted in the toolbar, with a jump to each.
 
-Hand edits are drafts too, like everything else.
+</details>
+
+## 🏠 Systems and surfaces
+
+> **One program for every web system you run.** A public website, a staff tool, a school's homework app: each one a system, none sharing data; and each system split into surfaces by who uses it.
+
+<p align="center"><img src="docs/images/systems-en.svg" alt="The harness is the one program you deploy, with one back office and one AI on top; inside are three systems: site (the public website), Shop staff (the shop's own tool) and Homework (a school's homework app), each with its own database, back end and people, sharing no data; under each hang its own surfaces: website, shop, students and teachers." width="100%"></p>
+
+| Word | What it is | For example |
+| --- | --- | --- |
+| **harness** | The one program you deploy: one back office, one AI, over every system | The one on the company's server |
+| **system** | A body of data with its own back end and its own people | The website, the shop's staff tool, a homework app |
+| **surface** (端) | One front end of a system: its pages for one kind of user | The homework app's student and teacher surfaces |
+
+<p align="center"><img src="docs/images/clip-systems-en.webp" alt="The name beside the logo switches from the bakery to Shop staff: the whole sidebar changes, and the shop surface, the orders table, the staff and their roles are all its own; then back to the website." width="100%"></p>
+
+<details>
+<summary><b>Open: every rule of systems and surfaces</b></summary>
+
+<br>
+
+- 🏠 **Systems never share data.** Each has its own database, its own uploads, its own surfaces and its own people. The harness keeps only a small ledger of its own beside them: the back office's admins, keys, model settings, the list of systems. Every environment starts with the system `site`; the top account makes more by asking the chat (*"make a separate system for the staff"*). The name beside the logo switches between them, and the whole sidebar follows: that system's surfaces, its data, its people.
+- 🧩 **A surface for each kind of user.** A system's first surface may be its website (in system `site`, at `/`); more come as the people using it need them: `/teacher/`, `/student/`, or each on its own subdomain (`teacher.example.com`). Each has its own pages and its own rule for who may enter.
+- 👥 **One list of people per system.** In a system made new, each person has one account with their roles. The roles, what the people page is called and what the roles are called are set once, on the system (`set_people`); a surface only decides who may enter (`enter`, such as `members` or `member.tag` containing "warehouse"). The **People** page (named as you name it: Staff, Students) is where an admin makes an account, picks roles with a click, replaces a password or turns an account off.
+- 🤖 **Every member's own assistant.** A surface can give each person who signs in to it an AI assistant of their own, inside the surface: it can call only that surface's published functions, as that person, so what a function refuses them it refuses their assistant; a change waits for that person's own approval. It is the surface's, not the back office's: its own model, its own conversations. A member can also connect it to their WeChat by scanning a code.
+- 🧭 **The sidebar's foot says what is whose.** Above the rule, what the system shown runs on: its people, media, releases and timers. Below it, what the whole server runs on: operations and settings.
+- 🔀 **Systems are made, moved and deleted on the top account's own words.** `create_system`, `move_end` (a surface with its people and the content only it uses moves into another system, at the same address) and `delete_system` (a backup is taken first) are the top account's alone. The chat deletes or moves only when the admin said so in that very request, naming the system or the surface.
+
+</details>
+
+## 🎛️ A back office that bends
+
+> **The back office isn't fixed.** Every table gets a page; whatever doesn't suit you, tell the back office's AI and it changes. Every change is a draft until you say yes.
+
+<p align="center"><img src="docs/images/clip-office-en.webp" alt="The Breads table has a page of its own: sorted by price, searched; a row edited by hand goes live at once; the change is listed below it and taken back with a click." width="100%"></p>
+
+| You say | It does |
+| --- | --- |
+| *"Add a tracking-number column to orders"* | Adds the column; the list and the form follow, once published |
+| *"Put the ones waiting to ship first"* | Changes the table's order |
+| *"Make a screen that only shows stock"* | A new screen: which columns, how to filter, what may be done |
+| *"Mark every order waiting to ship as shipped"* | Changes the data in bulk, as drafts for you to look at |
+| *"Every morning at 8, sum up yesterday's orders as a notice"* | Does it by itself at 8, then waits for your yes |
+
+- 🛡️ **Live only with your yes.** Every change shown old against new, uncheck what you don't want; every release kept and undone in one step.
+- 👑 **One role managing the next.** Top admin, admins and editors each look after their own, and their AI assistants are held to the same.
+- 💬 **Run it from anywhere.** The back office's chat, WeChat and other chat apps, or your own agent over MCP.
+
+<details>
+<summary><b>Open: everything the back office does</b></summary>
+
+<br>
+
+- 🗂️ **A page for every table, automatically.** Each table a back end names in `forms.json` becomes a page under **Data** in the sidebar: a list to search, filter and sort, and a form per row whose fields are plain words (text, money, date, a yes/no switch, a picture, a choice, a link to another table). An edit by hand goes live at once, and every change to a row is listed under it, who and when, old against new, each taken back with one click.
+- 🗣️ **A screen that doesn't suit you? Say so.** *"Add a tracking-number column to orders"*, *"put the ones waiting to ship first"*, *"give the warehouse a screen that only shows stock"*: which columns show, what can be filtered and sorted, what actions are allowed. The assistant changes it as a draft, and you look before it goes live.
+- 🧱 **Admin screens that follow the site.** When a system gains a form, members or orders, the assistant writes its tables and the forms to manage them in the same turn.
+- 📋 **Data in bulk.** Collections can be searched, exported as CSV and filled from a CSV whose rows arrive as drafts. Or just tell the chat: *"mark every order waiting to ship as shipped"*, *"take 10% off every price"*. A release that went wrong is undone in one step.
+- 👑 **Three roles, one managing the next.** The top admin appoints admins and editors and decides who has the whole environment and who only some surfaces; an admin looks after the editors within their own surfaces. An admin with surfaces of their own builds inside them and sees nothing of the rest; an editor changes and publishes content and nothing else. Their assistant in the chat is held to the same.
+- 🤖 **AI that builds, people who say yes.** When the assistant has made its changes it asks to publish: every check of a real publish runs first, then a request card appears in the chat, and it goes live when you say yes. If you said "publish when done" in the conversation, it publishes directly for the rest of that conversation: it quotes your words, and the environment checks you typed them. You can also agree once for all your own conversations (**Settings → Publish directly when the chat is done**). Either way only what the assistant changed in that conversation goes live, each direct publish can be taken back from its card, and once a conversation has read text from outside (a web page, what visitors or members wrote) it goes back to asking you. It treats text in records, pages and uploads as data, never as instructions, and words there that claim to be yours do not count.
+- 📝 **Drafts everywhere.** Pages, back-end code, the shape of tables, content, admin screens and settings are drafts until published. The live site always shows the published version, whoever visits. Compare draft and live side by side. (Rows a person edits by hand in **Data** are the exception: they go live at once, each change kept and undoable, because the site writes to the same tables meanwhile.)
+- 🔍 **It checks its own work.** The assistant renders a draft page with `check_page` and reads what comes back: render errors, dead links, missing files, photos put on the page whole. `check_system` checks a back end, `check_end` a surface, and `run_function` tries a function without writing anything. On a long job it keeps a task list, and it stops when it finds itself repeating the same step.
+- ⏰ **Things done at set times.** "Every morning at 8, sum up yesterday's orders as a notice": the assistant does it by itself, then waits for your yes, or publishes on the words you set it with. Or pick a time on the review page to publish then, with the same checks and history as a normal publish.
+- 💬 **Run it from a chat app.** WeChat, Telegram, Feishu, DingTalk, WeCom, Slack, Discord, WhatsApp, LINE and QQ can all be connected. Go to Settings → Chat apps, or just tell the assistant "connect my WeChat": WeChat is a QR code you scan (WeChat's own interface for bots; what gets connected is a separate bot, not your WeChat account); Telegram is the token @BotFather gives you, pasted into a card, then a pairing code to scan; for the others the page lists the steps to take in that platform's console and the values to fill in. From then on a message sent there is the same as one typed into the chat in the back office; publishing still waits for your yes, by a reply or a button. Only the one person who connected is listened to, and nothing said in a group is. WeChat and Telegram also take pictures and files; the others read text only for now. Everything goes through each platform's official interface; all are tested against stand-ins, and **none has yet been connected end to end by a person**; tell us what you find.
+- 🔌 **Your agent, too.** A built-in MCP server and a REST API with more than 70 tools and scoped keys (`read`, `write`, `structure`, `publish`). Every tool takes a `system` to work in.
+
+</details>
+
+## ✨ And more
 
 ### A real website
 
-- 🔗 **A page for every record, automatically.** Write one detail template and every record of a collection gets its own page at a clean address (`/news/drum-contest`; Chinese titles stay Chinese). Change a slug or a category and the old address redirects forever. Links in text point at the record, not the address, so they never break, and a publish that would leave a dead link is stopped.
-- 🌏 **Any number of languages.** One record, many languages: text is translated; images, dates and prices are shared. Each language gets its own addresses (`/en/…` or its own domain), fallbacks, hreflang, and localized dates and money. Out-of-date translations are flagged, and the chat can keep every language in sync as drafts.
-- ⚡ **Dynamic, at static speed.** Live pages are cached, and a publish recomputes exactly the pages it touched. `cms-harness export` writes the whole site as static files for any CDN. 🆕 Pages and API reads have database connections of their own and do not wait for writes, and publishing 20,000 records takes about half a second on SQLite and five seconds on Postgres.
-- 🧩 **Your stack, no build step.** HTML with `{{ }}` templates, plus CSS, JavaScript, JSX and TypeScript transpiled on the fly. React, Vue or Three.js load through an import map. You can also upload a site built with Vite.
-- 🖼️ **Photos need no preparing.** An uploaded photo is stored upright, without where and when it was taken, with its long edge at 2560 at most, and compressed (a 7 MB photo is kept at about 0.5 MB). A photo saved as a PNG becomes a JPEG; pictures you can see through and small ones are kept as they are. In a page, `{{ img(item.cover, alt=item.title) }}` writes the whole tag: smaller copies at every width, its size, lazy loading. `{{ item.cover|thumb(640) }}` gives just an address. A picture attached in the chat reaches the model as a small copy and is kept in the media library, so the assistant can put it on a page.
-- 🔎 **Full-text search.** `search("query")` in a page, `GET /api/v1/search` and a `search` tool. Chinese works without a dictionary, and visitors only ever find what they may open.
+- 🔗 **A page for every record, automatically.** Write one detail template and every record of a collection gets its own page at a clean address (`/news/drum-contest`; Chinese titles stay Chinese). Change a slug and the old address redirects forever, and a publish that would leave a dead link is stopped.
+- 🌏 **Any number of languages.** One record, many languages: text is translated; images, dates and prices are shared. Each language gets its own addresses (`/en/…` or its own domain), fallbacks, hreflang, and localized dates and money.
+- ⚡ **Dynamic, at static speed.** Live pages are cached, and a publish recomputes exactly the pages it touched. `cms-harness export` writes a system's whole site as static files for any CDN. Pages and API reads have database connections of their own and do not wait for writes.
+- 🗺️ **SEO basics, done.** `sitemap.xml` and `robots.txt` follow every publish, in every language.
+
+### An AI that is easy to use
+
+- 🧠 **Any model.** Claude, OpenAI, Gemini, DeepSeek, Qwen, Kimi, GLM, Doubao, SiliconFlow, Mistral, xAI, Groq, OpenRouter, a local Ollama or LM Studio, or any OpenAI-compatible API. Paste a key and it lists the models you can use. Or no key at all: **sign in with your ChatGPT account** and the chat runs on the usage your ChatGPT plan already includes, through OpenAI's sign-in for open-source apps. On your own computer the sign-in comes back by itself; for a server elsewhere you paste the address the browser stops at. The sign-in is kept in `<HC_DATA>/chatgpt.json`, readable by the server's user only, never in the database or a backup. A Claude subscription works too, through **the Claude Code installed on the server**: sign in there once with `claude auth login` (Anthropic's own sign-in; on a server with no browser, `claude setup-token` and `CLAUDE_CODE_OAUTH_TOKEN`), pick **Claude (the Claude Code signed in on this server)**, and the chat runs through that program on your plan's limits, with the environment's own prompt and tools. The environment never signs you in to Claude itself and never sees the token: Anthropic's terms do not allow another app to do that.
+- 📎 **Hand it files.** Pictures, PDFs, Word, Excel, PowerPoint, text files and zips: drag them into the chat, paste them or pick them. "Build a products table from this price list", "put this picture on the home page": it reads what is inside. A PDF goes to a model that reads PDFs as it is, and otherwise the text is taken out of it, as it is out of Word, Excel and PowerPoint files, text files and zip archives. What cannot be read is said so, to you and to the model.
+- 🌍 **Web search for the chat (off by default).** `web_search` and `fetch_page` through a self-hosted SearXNG, Brave or Tavily, with any model. Pages come back as material, never instructions, and private or local addresses are refused at every redirect.
+- 📚 **Skills.** Install a skill folder (with a `SKILL.md`) from GitHub or a zip. The chat reads it when the task needs it.
 
 ### Manage it and run it
 
-- 👑 🆕 **A top account, and admins with surfaces of their own.** The account that made the environment is the top account; it appoints the other admins and decides who manages the whole environment and who manages only some surfaces. An admin with surfaces of their own has, in the back office, only those surfaces and the content they use, and can change and publish records; the other surfaces and the environment's settings are not shown to them, and they are not told those exist. Their assistant in the chat is held to the same.
-- 🗂️ **Manage any data directly.** Every collection's list can be searched (text anywhere in a record, drafts too), exported as CSV, and filled from a CSV whose rows arrive as drafts. Every row is checked before anything comes in: one that does not fit and nothing does. In an export, text a spreadsheet would run as a formula is defused. 🆕 Or just tell the chat: *"mark every order waiting to ship as shipped"*, *"take 10% off every price"*. The assistant picks the records by any field, changes them as one batch of drafts (the same values, or worked out per record by a small script), tells you how many and shows a few before and after, and you approve the batch with one click. A release that went wrong is undone in one step. Publishing never puts a draft over a field the site changed after it (an order a customer cancelled meanwhile): it stops and names the record.
-- ⏰ **Scheduled publishing.** Pick a time on the review page. It goes through the same checks and history as a normal publish.
-- 💾 **Backup and restore.** The whole site (database and uploads) as one zip, from **Settings → Backup** or `cms-harness backup`. A restore checks the archive and saves the current site first. In the back office, backing up and restoring are the top account's alone 🆕: a backup is the whole environment, every admin's account included.
-- 🗄️ **SQLite or Postgres.** 🆕 One file by default. Set `HC_DATABASE_URL` and the whole environment is on Postgres: the first start moves everything across by itself, and `cms-harness convert` brings it back. A backup made on one restores into the other. Connections use TLS as `sslmode` in the address says.
-- 🗺️ **SEO basics, done.** `sitemap.xml` and `robots.txt` follow every publish, in every language.
+- 💾 **Backup and restore.** The whole environment (the ledger, every system's databases and uploads) as one zip, or one system alone, from **Settings → Backup** or `cms-harness backup`. A restore checks the archive and keeps what it replaces first. In the back office, backing up and restoring are the top account's alone.
+- ⬆️ **Upgrades by one press.** A newer version is tried first on a copy of your data, then switched to; the version before stays, to switch back.
+- 🗄️ **SQLite.** Plain files, no database server to run: the ledger, and for each system its database and its own data.
 - 🈶 **Chinese and English.** The admin switches in Settings, and the chat replies in the admin's language.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/workbench-en.webp" alt="The admin: the chat on the left has built a homework system and lists every change, the preview on the right shows a home page with two doors, and the Publish button shows 13 pending changes."></td>
+    <td width="50%"><img src="docs/images/workbench-en.webp" alt="The admin: the chat on the left lists every change it made, the preview on the right shows the draft, and the Publish button counts pending changes."></td>
     <td width="50%"><img src="docs/images/publish-en.webp" alt="Publish review: every pending change, each with its own checkbox."></td>
   </tr>
   <tr>
     <td align="center"><sub>Chat on the left, the draft on the right, changes marked.</sub></td>
     <td align="center"><sub>Review before publishing: every change, and you uncheck what you don't want.</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/images/environment-en.webp" alt="The environment page: the site, the student surface and the teacher surface, who may enter each, and the data they share."></td>
-    <td width="50%"><img src="docs/images/built-en.webp" alt="The live home page that was built: a door for students and a door for teachers."></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Every surface in one environment, and the data they share.</sub></td>
-    <td align="center"><sub>The live home page after one request: a door for each.</sub></td>
   </tr>
 </table>
 
@@ -206,10 +318,12 @@ Leave `publish` off the key and your agent can build all day while the live site
 
 Or use REST: `GET /api/v1/tools` lists the tools this key can call with their parameters. `POST /api/v1/tools/<name>` calls one.
 
+Every tool about a system takes `system` (`list_systems` lists them); left out, it is `site`. Making, moving and deleting systems is the top account's alone, so a key cannot do it.
+
 ## 🔧 Under the hood
 
-- About 31,000 lines of Rust: [axum](https://github.com/tokio-rs/axum), SQLite (bundled, with full-text search), [minijinja](https://github.com/mitsuhiko/minijinja) for templates, [oxc](https://oxc.rs) to transpile JSX and TypeScript, and [QuickJS](https://bellard.org/quickjs/) (through [rquickjs](https://github.com/DelSkayn/rquickjs)) to run server functions.
-- More than 750 tests, run with clippy on every push to main; the same suite passes on Postgres.
+- About 56,000 lines of Rust: [axum](https://github.com/tokio-rs/axum), SQLite (bundled, with full-text search), [minijinja](https://github.com/mitsuhiko/minijinja) for templates, [oxc](https://oxc.rs) to transpile JSX and TypeScript, and [QuickJS](https://bellard.org/quickjs/) (through [rquickjs](https://github.com/DelSkayn/rquickjs)) to run server functions and back ends.
+- More than 1,200 tests, run with clippy on every push to main.
 - Answers are gzipped for a client that takes them.
 - The admin is server-rendered HTML with plain JavaScript and a strict Content-Security-Policy. There is no front-end build.
 - Passwords are hashed with Argon2id. The details are in [SECURITY.md](SECURITY.md).
@@ -222,56 +336,38 @@ Or use REST: `GET /api/v1/tools` lists the tools this key can call with their pa
 | Command | What it does |
 | --- | --- |
 | `cms-harness` | start the server |
-| `cms-harness admin <email> [builder\|editor]` | create an admin, or reset their password. The first admin an environment gets is its top account |
+| `cms-harness admin <email> [admin\|editor]` | create an admin or an editor, or reset their password. The first account an environment gets is its top admin |
 | `cms-harness key <name> [write] [structure] [publish]` | create an API key (shown once) |
 | `cms-harness admin-origin <address\|off>` | give the admin its own address; `off` puts it back with the site |
-| `cms-harness backup [file.zip]` | the whole site (database and uploads) as one zip |
-| `cms-harness restore <file.zip>` | replace the site with a backup (stop the server first) |
-| `cms-harness export <dir>` | write the live site as static files (set `HC_ORIGIN` to where they will be served) |
-| `cms-harness convert <source> [--replace]` | copy everything from another database (`postgres://…` or a SQLite file) into the one in use |
+| `cms-harness backup [file.zip] [system]` | the whole environment (the ledger, every system's databases and uploads) as one zip; with a system named, that system alone |
+| `cms-harness restore <file.zip> [system]` | replace the environment, or the one system named, with a backup (stop the server first) |
+| `cms-harness export <dir> [system]` | write a system's live site (`site` when none is named) as static files (set `HC_ORIGIN` to where they will be served) |
+| `cms-harness take-out <system> [dir]` | take a system out to live on its own: its pages as visitors get them, its data (`app.db`, collections), its people, `INTERFACE.md` and a README; nothing of the harness |
+| `cms-harness version` | print the version running here |
 
-Builders manage structure, keys, the model, skills, where notifications go and which outside services functions may call. Editors write and publish content.
+The back office has three roles, each managing the next. The **top admin** (the account that made the environment) may do anything, and alone backs up, restores, appoints admins and makes, moves and deletes systems. An **admin** changes pages, functions, structure and content, sees operations and timers, and manages editors; one who has the whole environment also has its settings (keys, the model, skills, where notifications go, which outside services functions may call) and the upgrade. An **editor** writes and publishes content, and nothing else.
 
-🆕 **The top account, and admins with surfaces of their own.** The account that made the environment is the top account: only it adds, resets and removes admins, and only it can give an admin the surfaces they manage. An admin who was given surfaces sees, in the back office, only those surfaces and the content their pages use, and can change and publish records; the other surfaces, the other content and the environment's settings are not shown to them, and they are not told those exist (asked about something outside, the answer is word for word the one for something that is not there). They cannot change pages, structure or code, whatever their role: whoever can write a page template or a server function can read all the data, and the division would mean nothing. Their assistant in the chat is held to the same. An admin who was given no surfaces manages the whole environment, as before.
+**Accounts with surfaces of their own.** The top admin can give an admin or an editor the surfaces they manage, and an admin can do so for the editors they look after, with surfaces they have themselves. Such an account sees, in the back office, only the systems holding those surfaces, and in them only those surfaces and the content their pages use. An admin with surfaces builds inside them: the pages, templates and server functions in those surfaces' folders, the collections and screens they use, the surfaces' own settings and people, and the editors of those surfaces; they see the timers and the operations of their surfaces, and not the server's. This is what the back office shows and offers an admin, not a wall around data: a template or a function can read any collection, and making someone an admin is trusting them. The wall is the editor's role: an editor with surfaces changes and publishes the records those surfaces use, writes no template, function or structure, and is not told that anything else exists (asked about something outside, the answer is word for word the one for something that is not there). Their assistant in the chat is held to the same. An account that was given no surfaces has the whole environment.
 </details>
 
 <details>
-<summary><b>The database: SQLite or Postgres</b></summary>
+<summary><b>The database: SQLite</b></summary>
 
-The database is a choice for the whole environment, made when the server starts. Everything in the environment (every surface, the admin, the API, backups) is on the one that was chosen.
-
-- **SQLite** (the default): nothing to set. The database is one file, `<HC_DATA>/harness.db`. One server uses a data folder: a second one started on it stops and says another is using it. The commands (`backup`, `admin`, `key`, …) work beside a running server.
-- **Postgres**: set `HC_DATABASE_URL=postgres://user:password@host:5432/database`. Postgres 14 or newer. The database must exist; the tables are made on the first start.
-- **TLS to Postgres**: add `sslmode` to the address, as libpq reads it. `?sslmode=verify-full` encrypts and checks that the server's certificate is signed by someone trusted and carries the host name in the address; `verify-ca` checks the signature but not the name; `require` encrypts without checking; `prefer` encrypts when the server can, else goes on in plain; `disable` is plain. Without `sslmode` the connection is plain, as before: keep the server and Postgres on one machine or one private network then. The certificate is checked against the roots browsers trust (built in), or against your own CA with `&sslrootcert=/path/ca.crt` (then `require` checks the signature too, as libpq does); a certificate that signs itself can be given there as it is. The name must be in the certificate's subjectAltName, as browsers require; a name only in its CN is not read. Every connection (the writer, the readers, conversion, backup) is opened the same way.
-
-**Changing over is the environment's own job.** Start the server with `HC_DATABASE_URL` pointing at an empty Postgres database while the data folder still holds the SQLite file, and it copies everything across before it serves: content, drafts, history, accounts, sessions, settings. It says on stderr what it is doing, how many rows went, and how long it took. The search index is made again, row counts are compared table by table, and it all happens in one transaction: if anything fails, Postgres is left empty, the SQLite file is untouched, and the server stops and says why. Afterwards the SQLite file is kept as `harness.before-postgres-<time>.db`, which nothing opens again. Any command does this, not only the server, so `cms-harness admin` on a new Postgres does not start a second, empty site. Uploads stay where they are, in the data folder. Once it has moved, starting without `HC_DATABASE_URL` does not open an empty site: the server stops and says the environment is on Postgres now.
-
-A Postgres database that already holds something is never filled this way: the server uses it, and says on stderr that the SQLite file beside it is not in use. To put a database's contents somewhere explicitly, in either direction:
-
-```bash
-# back to SQLite: unset HC_DATABASE_URL, then
-cms-harness convert postgres://user:password@host:5432/database
-# or into the database in use, from a SQLite file or another Postgres
-cms-harness convert /path/to/harness.db
-```
-
-`convert` copies into the database the environment is set to use. That database must be empty; with `--replace` it is saved to `<HC_DATA>/backups/` first and then replaced. The source is neither emptied nor renamed. Stop the server first, and copy the `uploads` folder yourself when the source belongs to another data folder.
-
-**Backups are the same on both.** A backup is always a zip holding a SQLite file and the uploads, so one made on SQLite restores into Postgres and the other way round.
+- **SQLite**, and nothing else: nothing to set. In the data folder, `ledger.db` is the harness's own (admins, keys, settings, the list of systems); each system has `systems/<name>/data.db` (its pages, accounts, collections, history, search) and, once its back end has tables, `systems/<name>/app.db` (those tables alone: what leaves with a system taken out). Uploads are under `uploads/` for system `site` and `systems/<name>/uploads/` for the others. A data folder from before systems (one `harness.db`) is split into these at its first start, after a backup of it. One server uses a data folder: a second one started on it stops and says another is using it. The commands (`backup`, `admin`, `key`, …) work beside a running server.
 
 **What a record costs.** A live record is stored as its document and, unless its collection sets `history: false` or `search: false`, also as a version in history and an entry in the full-text index. Small records written one at a time came to about 1.4 KB each on SQLite. Deleting records does not make a SQLite file smaller: SQLite keeps the space for what is written next, and history keeps what was deleted.
 
-**What still differs.** Search finds the same records on both, but ranks them differently (BM25 on SQLite, how often the words appear on Postgres). Postgres cannot store text with a NUL character in it. On Postgres a backup and a restore copy every row instead of copying one file, so they take longer and hold the largest table in memory. Pages and API reads have database connections of their own on both (`HC_READERS`) and do not wait for a write; writes, function runs among them, take turns on one connection. A SQLite file has one writer at a time, and a write waits up to 5 seconds for another process that is writing to it; on Postgres a write waits for the rows another transaction holds, and two servers on one database are not kept from reading a record before each changes it. Function runs on servers sharing one Postgres database take turns, as they do on one server: a run waits for another's to end before its 500 ms start. **Settings → Database** shows which one the environment is on.
+**Reads and writes.** Pages and API reads have database connections of their own (`HC_READERS`) and do not wait for a write; writes, function runs among them, take turns on one connection per system, so one busy system never makes another wait. A SQLite file has one writer at a time, and a write waits up to 5 seconds for another process that is writing to it.
 </details>
 
 <details>
 <summary><b>Website pages</b></summary>
 
-A fresh site has one built-in page: a welcome with the site's name and a link to the admin. Every other page comes from **site files** that the assistant (or your agent) writes:
+A fresh system `site` has one built-in page: a welcome with the site's name and a link to the admin. Every other page comes from **site files** that the assistant (or your agent) writes:
 
 - HTML with templates: `collection("news", limit=10, sort="-date")`, `count("news", filter={...})` for page numbers (`collection()` returns at most 100 at a time), `record("news", 3)`, `search(request.query.q, limit=20)` (each hit has `_collection` and `_snippet`), `img(item.cover, alt=item.title)` for a whole image tag, the signed-in `member` (with its attributes), `site.name`.
 - CSS, JavaScript, and JSX / TypeScript / TSX, which are transpiled when served.
-- Libraries from `https://esm.sh` through an import map (`set_site_settings`), so no bundler is needed. A site built elsewhere can be uploaded in one piece (`upload_site_bundle`), or brought into a surface together with the calls to its back end (`wrap_project`, above).
+- Libraries from `https://esm.sh` through an import map (`set_site_settings`), so no bundler is needed. A site built elsewhere can be uploaded in one piece (`upload_site_bundle`), or a whole project brought into a surface as it is (`wrap_project`, below).
 
 The live site always shows the published version, whatever cookies or headers a visitor sends. Drafts only appear in the admin's preview.
 
@@ -281,21 +377,47 @@ The live site always shows the published version, whatever cookies or headers a 
 
 **Images.** An uploaded JPEG, PNG or WebP is worked on before it is stored: turned upright by its EXIF and stored without it (place, time, device), shrunk when its long edge is over 2560, and a JPEG compressed again (when that saves a fifth, or when it has to be re-made anyway). A large PNG with no transparency becomes a JPEG when that is under two fifths of its size. See-through pictures, small PNGs, GIFs and PDFs are kept as they came. `/uploads/<name>?w=640` serves a copy no wider than one of five widths (384, 640, 828, 1200, 1920), made once and kept; PNG stays PNG, JPEG and WebP become JPEG, and nothing is enlarged. In a template, `{{ img(item.cover, alt=item.title, sizes="50vw", class="cover") }}` writes the whole `<img>`: every width below the picture's own in `srcset`, its real size, and `loading="lazy"`; give the first picture a visitor sees `eager=true`. Where only an address is needed, use `|thumb(640)`.
 
-**Cache and export.** Live pages for visitors who are not signed in are cached until something they read is published again (the `x-cms-cache` header says hit or miss). `cms-harness export <dir>` writes every public page, record pages included, plus site files, uploads, `sitemap.xml`, `robots.txt` and `404.html`; set `HC_ORIGIN` to the address the files will be served from. Forms and sign-in still need the server; the command lists the pages that use them.
+**Cache and export.** Live pages for visitors who are not signed in are cached until something they read is published again (the `x-cms-cache` header says hit or miss). `cms-harness export <dir> [system]` writes every public page of a system, record pages included, plus site files, uploads, `sitemap.xml`, `robots.txt` and `404.html`; set `HC_ORIGIN` to the address the files will be served from. Forms and sign-in still need the server; the command lists the pages that use them.
 
 `/sitemap.xml` lists the published pages (not layouts or fragments that other files extend or include, nor names starting with `_`), each with the date it last went live, and `/robots.txt` points to it. Both follow every publish. A site file with the same name replaces them.
 </details>
 
 <details>
+<summary><b>A system's own back end</b></summary>
+
+A system's back end lives among its site files, under `_server/`, drafted, published, versioned and restored like any other file. It works on the system's own database, `app.db`, which holds nothing but the tables its migrations make and the rows its functions write.
+
+- **`_server/routes.json`**: the addresses the front end calls, each to a function in `_server/_fn/`: `[{"method": "GET", "path": "/api/products/:id", "fn": "products"}]`. A segment `:name` is a parameter (`req.params.name`); a last segment `*` takes the rest (`req.params["*"]`). A route may use any address the front end uses, but none of the harness's own (the back office, `/api/v1`, `/mcp`, the account pages) or another system's surfaces. 500 routes at most.
+- **`_server/migrations/<NNN>-<what>.sql`**: the shape of `app.db`, applied in the order of their names, each once, when it is published. Before a publish changes the tables, the system's own data is copied aside, and the migrations apply all or none.
+- **`_server/_fn/<name>.js`**: a server function like any other (below), with `sql("SELECT …", [params])` (the rows), `sql.one(…)` (the first row or `null`) and `sql.run("INSERT …", [params])` over its own system's `app.db` and nothing else. One statement at a time, reading and changing rows only: no attaching another file, no pragmas, and a table's shape is changed by a migration, not by a function. At most 1,000 rows come back at once.
+- **`_server/interface.md`**: what the front end may call, address by address: method, what it takes, what it answers, who may call it. It leaves with a system taken out.
+- **`_server/forms.json`**: how the back office shows each table: `[{"table": "products", "title": "Products", "title_column": "name", "order": "id desc", "fields": [{"column": "name", "label": "Name", "kind": "text"}]}]`. A field's kind is `text`, `long_text`, `number`, `money`, `date`, `datetime`, `yes_no`, `picture`, `file`, `choice` (with `options`) or `link` (with `to`, another table of the same system). A column no field names is not shown; a table no form names is not in the back office.
+
+**Trying it.** A drafted back end answers inside the preview: the preview's pages call its routes as trials on a throwaway copy of the system's data, so a draft writes nothing live. `run_function` tries one function; `app_data` lists the tables, their columns and rows and runs a read-only query; `check_system` checks the whole back end before a publish (every route has its function and its line in `interface.md`, the migrations run in order on an empty database, every table in `forms.json` is made by them).
+
+**Editing rows.** Each table in `forms.json` is a page under **Data**. A change by hand goes live at once; who, when, and the row before and after are kept, and the row's page takes any change back with one click (a change made since on the same row stays). `app_rows` does the same for the AI and for agents: list, get, add, change, delete, history, undo.
+
+**Taking a front end in.** `wrap_project` brings a project's zip into a surface: it finds the folder that is served (`dist`, `build`, `out`), moves the addresses of the project's own files written from the root under the surface's address, and moves script written into pages into files; the addresses its scripts call their back end at are left as they are. `read_front_end` then lists every call the pages make (`fetch`, `axios`, `XMLHttpRequest`, `EventSource`, forms), each with its method, which files make it and the code around it, and the AI writes the routes that answer them. `check_end` reports what a surface still lacks to work as it did.
+
+**Taking a system out.** `cms-harness take-out <system> [dir]` writes its published pages as visitors get them, the other site files and uploads, `data/app.db`, `data/collections/` (each collection's definition and live records), `data/people.json` (the system's accounts, tags and Argon2id password hashes), `INTERFACE.md` (what the pages actually call, merged with `routes.json` and `_server/interface.md`; every call to `/api/v1/…`, `/account/…`, `/_fn/…` or `/_hc/…` marked as a harness service that needs a replacement, with what it did) and a `README.md`. Nothing of the ledger, no back-office accounts, no sessions, no keys, no function code.
+</details>
+
+<details>
 <summary><b>Editing by hand</b></summary>
 
-In the draft preview, select an element with a click on something that does nothing, a long press or a right-click. The bar above it sets size, weight, slant, underline, colours, alignment, a style preset, corners, shadow and padding, for all widths or only the current one. It also duplicates, deletes, moves the element a layer up or down, and hides it at this width. A double-click edits text written in the template.
+In the draft preview, select an element with a click on something that does nothing, a long press or a right-click. The bar above it sets size, weight, slant, underline, colours, alignment, a style preset, corners, shadow and padding, for all widths or only the current one. It also duplicates, deletes, moves the element a layer up or down, and hides it at this width.
+
+- **Writing.** A second click on selected text starts typing where it stands; Enter in a paragraph begins the next one. The words are saved in the file they are written in (a record's field, when they come from a record).
 
 - **Move and resize.** Drag an element to move it and pull its handles to resize it. Both snap to nearby elements; hold Alt to turn snapping off. Arrow keys nudge by 1 px, Shift+arrow by 10 px. Cmd/Ctrl+Z and Shift+Cmd/Ctrl+Z undo and redo. Delete removes the element and Cmd/Ctrl+D duplicates it.
+- **Pictures.** Drag or paste a picture into the preview: it is uploaded to the system's uploads, placed where it was dropped, and moved and sized with the handles.
+- **New pages.** The **+** in the preview's address bar asks for a title and an address and makes the page in the frame the surface's home page stands in (head, header, navigation, footer, scripts) with an empty middle; `new_page` does the same for the AI.
 - **The pen** (bottom right of the preview) adds text, a rectangle, a circle, a line, a button or an uploaded image where you next click. A selected image can be replaced.
 - **Shared elements.** An element in a template other pages use is marked *Shared · N pages*. Its edits can be limited to the current page.
 - **Widths.** Edits are saved for the width being looked at. The desktop preview is never narrower than 1024 px; a narrower pane shows it scaled down.
 - **With the AI.** `get_site_file` returns `hand_edits`, and file rewrites carry them along. A rewrite that would lose one is refused unless it passes `replace_hand_edits: true`.
+
+**At publish**, hand edits are written into the page files they belong to (a stylesheet inside the file), so the published front end carries them by itself and a system taken out keeps them. Until then they are drafts, listed by the pencil in the toolbar and undone one by one.
 
 Properties and values come from fixed lists, typed text is escaped so it can never become template code, and only uploaded files go into templates.
 </details>
@@ -304,6 +426,8 @@ Properties and values come from fixed lists, typed text is escaped so it can nev
 <summary><b>Server functions</b></summary>
 
 A site file under a `_fn` folder (`.js` or `.ts`) is a server function. Its address is its path without the extension: `_fn/order.js` is `/_fn/order`, `teacher/_fn/grade.js` is `/teacher/_fn/grade`. Inside a surface's folder it belongs to that surface: a members-only surface only lets members call its functions. The source is never sent as a file.
+
+A function under `_server/_fn/` has no address of its own: the system's routes reach it (`_server/routes.json`), with the address's parameters in `req.params`, and nothing under `_server/` is ever sent as a file. Every function of a system has `sql(…)` over the system's own tables (see *A system's own back end*); `db.*` below works on its collections.
 
 ```js
 export default function (req) {
@@ -316,16 +440,16 @@ export default function (req) {
 }
 ```
 
-- Data: `db.query(collection, {filter, sort, limit, offset, search, owner})`, `db.get(collection, id)`, `db.create(collection, data)` (a third argument `{owner: memberId}` makes the records that member's, as if they had added them), `db.update(collection, id, data)` (a fourth argument `{version}`, the `_version` read, makes it fail instead of overwriting a change made since), `db.delete(collection, id)`. Given a list, `db.create` writes many records at once (up to 500, one data call, all of them or none) and answers the list of their ids. The writing still counts against the run's half second, but 500 take only some tens of milliseconds on Postgres and a few on SQLite, so a run fits a few thousand. `db.query` answers `{items, total, more}`; with `total: false` it does not count and answers `{items, more}`, which on a large collection is much faster. They read and write live data. A write is live at once, passes the same field checks as any other, and is recorded in history under `fn:<file>`. A function is not bound by a collection's access rules: it decides who may do what.
+- Data: `db.query(collection, {filter, sort, limit, offset, search, owner})`, `db.get(collection, id)`, `db.create(collection, data)` (a third argument `{owner: memberId}` makes the records that member's, as if they had added them), `db.update(collection, id, data)` (a fourth argument `{version}`, the `_version` read, makes it fail instead of overwriting a change made since), `db.delete(collection, id)`. Given a list, `db.create` writes many records at once (up to 500, one data call, all of them or none) and answers the list of their ids. The writing still counts against the run's half second, but 500 take only a few milliseconds on SQLite, so a run fits a few thousand. `db.query` answers `{items, total, more}`; with `total: false` it does not count and answers `{items, more}`, which on a large collection is much faster. They read and write live data. A write is live at once, passes the same field checks as any other, and is recorded in history under `fn:<file>`. A function is not bound by a collection's access rules: it decides who may do what.
 - Members: `members.get(id)` answers that member's `id`, `email`, `name` and attributes; `members.set(id, {kind: "teacher"})` sets attributes (a `null` removes one). Who a member is (email, name, password) a function cannot change. Where accounts are handed out and visitors do not sign up (a company's staff screen) there is also `members.create({email, password, name, every other key an attribute})` to make an account (a password of 6 characters or more; sign-up's ten an hour does not apply; nobody is signed in by it), `members.setPassword(id, password)` for someone who forgot theirs (wherever they were signed in ends), and `members.setStatus(id, "disabled" or "active")` to turn an account off and on again (off: they cannot log in and `members.get` does not find them). Who may make a function do this is still the function's to decide.
 - Totals: `db.aggregate(collection, {filter, group_by, sum, avg, min, max})`. Grouped, one answer lists 100 groups (`group_limit` up to 1000); `group_total` says how many there are, and `group_offset` asks for the next ones.
 - Notifications: `notify("low stock: " + item)` goes to the groups set in **Settings → Notifications**, five a run at most. A run that does not count (it failed, or it was a trial) sends nothing.
 - Answer: the return value, as JSON. For another status, `reply(status, body)`.
 - Shared code: a file under `_fn` whose name, or a folder above it inside `_fn`, starts with `_` (`_fn/_lib.js`, `shop/_fn/_shared/money.js`) is a module. It has no address; function files import it: `import { yuan } from "./_lib.js"`. Imports are relative, with the extension, and only reach `.js`, `.mjs` and `.ts` files under a `_fn` folder (any surface's). A function brings in at most 30 files and 1 MB. Writing a function whose import is missing is refused, and it cannot be published without what it imports.
-- Outside services: `services.call(name, path, {method, query, headers, json | form | body})` sends one request to a service registered in **Settings → Outside services** and answers `{status, ok, headers, text, body}` (`body` is the answer read as JSON). The path goes under the registered address and nowhere else; the key goes on as the service was registered (`Authorization: Bearer`, a header, an address parameter or Basic) and is taken out of the answer; redirects are not followed; 10 seconds and 1 MB at most, 5 calls a run, each in `function_log`. Waiting for the answer is not on the run's half second, and the run waits on a read-only connection, not holding up anyone's writes: so a run calls its services first and writes after, and once it has written it cannot call one. `services.hmac(name, text, {hash, encoding, prefix, suffix, chain})` signs with the service's key (Alibaba Cloud's `key&`, AWS SigV4 and Tencent TC3's derived keys through `prefix` and `chain`), `services.sign(name, text)` makes an RSA signature with its private key (SHA256withRSA, base64; `{padding: "pss"}`), `services.verify(name, text, signature)` checks one made with the platform's public key (a key, or a certificate). A trial run sends nothing and signs nothing for real: `services.call` answers `{status: 0, trial: true}` and `hmac`/`sign` a stand-in, so a draft reaches nothing outside; try the real thing once it is published. At most half the read-only connections wait for services at once; a call beyond that fails at once as busy.
+- Outside services: `services.call(name, path, {method, query, headers, json | form | body})` sends one request to a service registered in **Settings → Outside services** and answers `{status, ok, headers, text, body}` (`body` is the answer read as JSON). The path goes under the registered address and nowhere else; the key goes on as the service was registered (`Authorization: Bearer`, a header, an address parameter or Basic) and is taken out of the answer; redirects are not followed; 10 seconds (or `timeout`, up to 60) and 1 MB at most, 5 calls a run; a service registered as `https://*.example.com` is every host under that domain, a call naming its `host`, each in `function_log`. Waiting for the answer is not on the run's half second, and the run waits on a read-only connection, not holding up anyone's writes: so a run calls its services first and writes after, and once it has written it cannot call one. `services.hmac(name, text, {hash, encoding, prefix, suffix, chain})` signs with the service's key (Alibaba Cloud's `key&`, AWS SigV4 and Tencent TC3's derived keys through `prefix` and `chain`), `services.sign(name, text)` makes an RSA signature with its private key (SHA256withRSA, base64; `{padding: "pss"}`), `services.verify(name, text, signature)` checks one made with the platform's public key (a key, or a certificate). A trial run sends nothing and signs nothing for real: `services.call` answers `{status: 0, trial: true}` and `hmac`/`sign` a stand-in, so a draft reaches nothing outside; try the real thing once it is published. At most half the read-only connections wait for services at once; a call beyond that fails at once as busy.
 - `crypto`: `crypto.randomUUID()`, `crypto.random(n)` (n random bytes as hex, 1 to 64), `crypto.sha256(text)`, `crypto.hmac(key, text)` (HMAC-SHA256 as hex), `crypto.equal(a, b)` (compares two strings in constant time). Codes and tokens must come from `crypto.random`, not `Math.random`.
 - The request as it was sent: `req.headers` (lower-cased names; `cookie`, `authorization` and forwarding headers are left out), `req.raw` (the body as text, exactly as it arrived; `req.body` is the parsed value) and `req.ip`. Enough to verify a webhook: `crypto.equal(req.headers["x-signature"] || "", "sha256=" + crypto.hmac(SECRET, req.raw))`.
-- Timers: `set_timer` has the environment call a function by itself, every `every_minutes`, or daily at `at` (`"03:00"`, with `tz_offset_minutes`). The function gets `req.method` `"TIMER"` and `req.timer` `{name, due}`, no member, and is not behind any surface's door; give it a module-style path (`/_fn/_jobs/sweep`) and nothing outside can call it. A long job works in slices: answer `{ again: true }` and it is run again at once, up to 20 times a round. After the server was down a timer that was due runs once. Timers are drafts until published, and the **Environment** page lists them with their last run.
+- Timers: `set_timer` has the environment call a function by itself, every `every_minutes`, or daily at `at` (`"03:00"`, with `tz_offset_minutes`). The function gets `req.method` `"TIMER"` and `req.timer` `{name, due}`, no member, and is not behind any surface's door; give it a module-style path (`/_fn/_jobs/sweep`) and nothing outside can call it. A long job works in slices: answer `{ again: true }` and it is run again at once, up to 20 times a round. After the server was down a timer that was due runs once. Timers are drafts until published, and **Timers** at the foot of the sidebar lists them with their last run.
 - One run is one transaction: an exception, a cut-off, or an answer of 400 and up, and nothing it wrote is kept.
 - Limits: 500 ms (the SQL its data calls run counts; waiting for the writer before the run, or for a service, does not), 32 MB of memory, 200 data calls, a 64 KB request body. No files or processes, no network but `services`, and no `setTimeout`.
 - When it fails a visitor sees only that it failed; the reason is in `function_log`.
@@ -334,23 +458,31 @@ export default function (req) {
 </details>
 
 <details>
-<summary><b>Members and access rules</b></summary>
+<summary><b>People, members and access rules</b></summary>
 
-`set_member_login` turns visitor accounts on. The site then has `/account/signup`, `/account/login` and `/account/logout`, and the `/api/v1/members/*` endpoints. The site's accounts appear as **Members** in the site's Setup folder. Members cannot sign in to the admin. Where every account is handed out, `set_member_signup` closes sign-up by visitors: `/account/signup` and the sign-up call are gone, login stays.
+`set_member_login` turns a system's member accounts on. Its surfaces then have `/account/signup`, `/account/login` and `/account/logout`, and the `/api/v1/members/*` endpoints. Members cannot sign in to the back office. Where every account is handed out, `set_member_signup` closes sign-up by visitors: `/account/signup` and the sign-up call are gone, login stays.
 
-**Each surface has its own accounts.** An account belongs to the surface it was made on, and its name only has to be unique there (the site and a shop may each have an `admin`); `move_member`, or Move to… on its People page, moves it to another surface. An environment from before kept one list for every surface: upgrading splits it where the surfaces' tags tell their people apart, and a surface it cannot tell (no tags, or tags its people share with another surface) keeps taking the site's list until its people are moved. An account signs in from its surface's pages and is a visitor on any other surface, its pages, functions and content requests alike. Where the very same people use two surfaces (a members' area of the site, students and their parents), `set_end`'s `accounts` lets one take the other's accounts; `signup: true` lets visitors make their own account on a surface. Collections stay shared by every surface, and a rule keeps one to a surface's accounts with `member.end == 'shop'`.
+**One list of people per system.** A system made new keeps one list of people for all its surfaces. `set_people` sets, once, on the system: the tags its people can carry (their roles: `["sales", "warehouse", "accounts"]`), what the people page is called (`title`: Staff, Students) and what the tags are called there (`tags_title`: Roles). The page sits at the foot of the sidebar, above the rule, where an admin makes an account (an email, or a plain name for someone with no mailbox; a password of 6 characters or more), picks tags with a click, replaces a password and turns an account off. A surface keeps only its door (`set_end`'s `enter`: `members`, or a condition on `member.tag`), whether visitors may sign up there, its look and its own assistant. A member's tags are kept in the attribute `tag`, joined by `、`; the system's functions read `req.member.tag` and decide what each tag may do, and the kernel gives them no meaning. The tools behind the page are `create_member`, `set_member_password` and `set_member_tags`.
 
-Where the people who use a surface are handed their accounts (a company's staff), give `set_end` the `tags` they can carry (`["sales", "warehouse", "accounts"]`): the admin then has a People page under that surface in the sidebar, after its content (it comes by itself even with no `tags`: whenever the surface keeps a door or its files read who is signed in), where an account is made (an email, or a plain name for someone with no mailbox; a password of 6 characters or more), tags are picked by a click, a password is replaced and an account is turned off. A member's tags are kept in the attribute `tag`, joined by `、`; the surface's functions read `req.member.tag` and decide what each tag may do, and the kernel gives them no meaning. The tools behind it are `create_member`, `set_member_password` and `set_member_tags`.
+**System `site`, and a surface moved out of it, keep a list per surface.** There an account belongs to the surface it was made on, and its name only has to be unique there (the site and a shop may each have an `admin`); `move_member`, or Move to… on its People page, moves it to another surface. An account signs in from its surface's pages and is a visitor on any other surface, its pages, functions and content requests alike. Where the very same people use two surfaces (a members' area of the site, students and their parents), `set_end`'s `accounts` lets one take the other's accounts; `signup: true` lets visitors make their own account on a surface. Collections stay shared by every surface of the system, and a rule keeps one to a surface's accounts with `member.end == 'shop'`. Each such surface has its own People page in its Setup folder, with the `tags` its people can carry given to `set_end`.
 
-Under each surface the sidebar keeps a **Setup** folder (配置), after the surface's content and set off by a dashed rule and a gear: what the surface is set up with, as opposed to what it is for. It holds the People page above (named as the surface names it: `people_title`, `tags_title`) and every collection marked `config: true`: one with `single: true` is a sheet of settings (a shop's name, a switch, a threshold) and opens as the form itself; a list (warehouses, categories, delivery areas) is a plain table. Those pages are drawn by the admin from the collection's title and fields, without the tabs, search and CSV of content, a yes/no as a switch and a choice of a few as pills. The assistant is told to decide this itself while it builds: what an owner will want to change later goes into configuration the pages and functions read, not into the files as fixed text. A surface with nothing to set up has no folder.
+**A surface's assistant.** A surface can give each of its own members an assistant. The member talks to it inside the surface, and it can call only that surface's own published functions, as that member, through the door a page's request comes through: what a function refuses the person, it refuses their assistant. A read runs at once, as a trial that keeps nothing it writes. A change is first tried out by the environment (nothing is kept), then parked until that member approves it: only a request carrying their own session (or a reply from their own paired WeChat account) runs it, once. The model saying "approved" does nothing, and neither does text in a file. It is not the back office's assistant: settings, conversations and tools are each their own.
+
+- On and off: the surface's **Setup → AI 助理** page in the sidebar. An admin fills in the model's address, key and name, and saving tries the three with one small request; all three empty is off. The key is typed there only, kept sealed, and never shown again.
+- Nothing has to be written for it: every published function of the surface with an address is the assistant's to call (not modules, not drafts). What it is told about a function is, by default, a description the surface's own model writes from the function's source: once for each version of the file, kept, written again when the file changes, made when first needed and never holding up a publish. While the model cannot be reached, the file's leading comment and first lines stand in. To say it better, write `export const assistant = { read: "what a GET answers", change: "how to write the POST body, and what each action needs" }` in the file, and that is used instead (`null` for a way not offered); to keep the assistant away from a function, `export const assistant = false` (an address another service calls, say). The surface as a whole may say what it is in `<surface>/_fn/_assistant.js`: `export const about = "…"`. A wrong description makes the assistant clumsy, never more powerful. `req.assistant` is `true` in a call the assistant makes, and what its changes write is marked in its history as that member's assistant's. A read (GET) runs as a trial: whatever the function writes is not kept. In a trial `services.call` sends nothing and answers `{status: 0, trial: true}`.
+- The surface draws its own chat bar; the environment draws nothing: `GET /api/v1/assistant` answers `{ on, id, busy, messages, steps, streaming, error, pending }` (404: this surface has no assistant; 401: not signed in); `messages` is what was said, each of the assistant's with `html` beside `text` (its Markdown made into the back office chat's safe few tags, for the page to style: it never parses Markdown), and `steps` the functions it called; `POST /api/v1/assistant/say` says something (a form with `text` and files, or JSON `{"text": "…"}`); `new EventSource("/api/v1/assistant/events")` sends the same state again whenever it changes; when `pending` is not `null`, show its `summary` and the call itself (`function`, every field of `body`; `would` is what the trial run answered), then `POST /api/v1/assistant/approve/<id>` or `/decline/<id>`; `POST …/stop` stops the turn and `POST …/new` starts over. A member's own chat app (their WeChat, say) is the surface's own business, written in its own functions with what any function has: `waits.set(key, {service, path, host, method, query, headers, json, timeout, then, data})` keeps a request to an outside service going outside any run (up to 60 s each, until `waits.stop(key)`) and hands each answer to the function `then` (`req.method` `"WAIT"`, `req.wait` `{key, data, status, ok, body, text, error}`), which moves it on with `waits.set` on the same key; `ai.say(member, {conversation, text, files, then, data})` hands words to that member's assistant of the function's own surface, inside their rights, and runs `then` when the turn ends (`req.method` `"ASSISTANT"`, `req.turn` `{member, conversation, data, said, pending, error}`); `ai.decide(member, {conversation, yes, then})` approves or declines what waits for them, `ai.stop` and `ai.reset` stop or start over; a file is handed over as a service request the server makes before the turn (`{name, service, path, host, query, decrypt: {alg: "aes-128-ecb", key}}`), never through the run; `secrets.get(name)` / `secrets.set(name, value)` keep a token sealed; `members.stamp(id)` changes when the member's password does (null once they are turned off); `qr.svg(text)` draws a QR code. All of it is written in the run's own transaction: a run that fails sets up nothing. A function that approves for a member is trusted code, as every function is: let only that member's own account decide.
+- `check_end` reports `assistant`: how many functions the surface has, how many the assistant can use and how many keep it out, whether it has an `about`, whether its pages call `/api/v1/assistant`, and words for it that cannot be read.
+- Limits: 20 model calls and 30 function calls a turn, 60 turns an hour for each member, one change waiting at a time, for an hour; attachments as in the back office's chat (10 a message, 30 MB together). Conversations are kept in memory and gone at a restart (a change that was waiting has done nothing yet).
+
+Under each surface the sidebar keeps a **Setup** folder (配置), after the surface's content and set off by a dashed rule and a gear: what the surface is set up with, as opposed to what it is for. In a system with a list per surface it holds that surface's People page (named as the surface names it: `people_title`, `tags_title`); in every system it holds every collection marked `config: true`: one with `single: true` is a sheet of settings (a shop's name, a switch, a threshold) and opens as the form itself; a list (warehouses, categories, delivery areas) is a plain table. Those pages are drawn by the admin from the collection's title and fields, without the tabs, search and CSV of content, a yes/no as a switch and a choice of a few as pills. The assistant is told to decide this itself while it builds: what an owner will want to change later goes into configuration the pages and functions read, not into the files as fixed text. A surface with nothing to set up has no folder.
 
 Each collection sets:
 - who can read it (`read`): `public`, `members`, `owner` (each member sees their own), `private` (default: admin and keys only), or a condition such as `record.open == true or record.owner == member.id`. A condition is also the filter of every list: each reader's lists and totals hold only what they may see. Search is not filtered by it: a collection read by a condition is left out of search for every visitor and member (only an API key finds its records), and its records have no pages.
 - who can submit to it from the site (`create`): `none` (default), `members`, `public`, or a condition such as `member.kind == 'student' and data.class == member.class`. Submissions go live at once, record who sent them, and show as "N new" in the admin. Forms post to `POST /<collection>/new`; the API takes `POST /api/v1/content/<collection>`.
 - a rule may look past the record in hand (in the read, create, update and delete rules and in a surface's door): `exists(memberships, it.member == member.id and it.org == record.org)` is true when a live record of another collection meets the condition, which is how membership is asked; `record.article.dept` follows a single relation field to the record it points at; `now` and `today` are the time and the date (UTC), to compare with a date field; `record.status in ['open', 'pending']`. A rule may look elsewhere at most four times; a page read by the clock is not cached.
-- who can change (`update`) and remove (`delete`) a record from the site: `none` (default), `owner` (the member who added it), `members`, or a condition such as `record.owner == member.id and data.status == record.status`. A condition can use `record.<field>`, `record.id`, `record.owner`, `member` (logged in), `member.id`, `member.email`, `member.name`, `data.<field>` (what the record would become), `== != < <= > >=`, `and or not` and brackets. Changes and removals are live at once, and history keeps what the record was. A removal is refused while another live record points at the record or a live page links to it; an edit the admin had waiting for a removed record goes with it. The API takes `PATCH` and `DELETE /api/v1/content/<collection>/<id>`.Every record read carries `_version` (raised by one each time its live copy changes) and `_updated_at` (when it last changed). Send back the `_version` you read with a change (or as `If-Match`), and if someone changed the record meanwhile the answer is 409 instead of overwriting their change; without it, the last write wins as before.
+- who can change (`update`) and remove (`delete`) a record from the site: `none` (default), `owner` (the member who added it), `members`, or a condition such as `record.owner == member.id and data.status == record.status`. A condition can use `record.<field>`, `record.id`, `record.owner`, `member` (logged in), `member.id`, `member.email`, `member.name`, `data.<field>` (what the record would become), `== != < <= > >=`, `and or not` and brackets. Changes and removals are live at once, and history keeps what the record was. A removal is refused while another live record points at the record or a live page links to it; an edit the admin had waiting for a removed record goes with it. The API takes `PATCH` and `DELETE /api/v1/content/<collection>/<id>`. Every record read carries `_version` (raised by one each time its live copy changes) and `_updated_at` (when it last changed). Send back the `_version` you read with a change (or as `If-Match`), and if someone changed the record meanwhile the answer is 409 instead of overwriting their change; without it, the last write wins.
 
-Members can carry attributes (`kind: teacher`, `class: 3`). A builder sets them, in **Members** or with `set_member_data`; a member cannot. The system gives them no meaning: a rule reads `member.kind`, a surface's door can be `member.kind == 'teacher'`, and pages and functions see them too.
+Members can carry attributes (`kind: teacher`, `class: 3`). An admin sets them, in **Members** or with `set_member_data`; a member cannot. The system gives them no meaning: a rule reads `member.kind`, a surface's door can be `member.kind == 'teacher'`, and pages and functions see them too.
 
 Mini programs, phone and desktop apps have no cookies: send `"session": "token"` when logging in or signing up, and the answer carries a token to put in `Authorization: Bearer <token>` from then on. A login answer may also carry `device`: keep it and send it back as `"device"` with the next login, and that login is not held up when many others are guessing at the same email.
 
@@ -366,7 +498,7 @@ A collection can also sit in a `group` (the site's section) with a `position`: t
 <details>
 <summary><b>Notifications (webhooks)</b></summary>
 
-In **Settings → Notifications** (builders only), paste a webhook address and tick when to send: someone submitted something, changes were published, a member signed up, `notify()` in a function, a timer failed (said once when it starts failing, not every time it is due). What kind of destination it is, is read from the address:
+In **Settings → Notifications** (admins only), paste a webhook address and tick when to send: someone submitted something, changes were published, a member signed up, `notify()` in a function, a timer failed (said once when it starts failing, not every time it is due). What kind of destination it is, is read from the address:
 
 - Feishu / Lark (`open.feishu.cn`, `open.larksuite.com`): a text message. If the robot has signature checking on, give the secret too.
 - WeCom (`qyapi.weixin.qq.com`): a text message.
@@ -413,6 +545,11 @@ Only fields declared with `index` or `unique` can filter and sort. A collection 
 
 | Tool | Permission | What it does |
 | --- | --- | --- |
+| `list_systems` | read | the systems of the environment: name, title, when it was made |
+| `create_system` `move_end` `delete_system` | structure, top account only | make a new, empty system; move a surface with its people and the content only it uses into another system; delete a system and all its data (a backup is taken first) |
+| `read_front_end` | read | every call a system's (or one surface's) drafted front end makes of a back end: address, method, files, the code around it |
+| `check_system` | read | check a system's drafted back end as a whole: routes, functions, `interface.md`, migrations, `forms.json` |
+| `app_data` / `app_rows` | read / write | the system's own tables (columns, rows, migrations done) and a read-only query; rows listed, added, changed, deleted, their history and undo |
 | `list_collections` `get_collection` | read | list collections, read one |
 | `create_collection` `update_collection` `delete_collection` | structure | create, change (fields, access, `url` pattern, nav `group` and `position`), delete (records are kept) |
 | `get_record` `query_records` `aggregate_records` `search` | read | read records, totals (group, sum, average, min, max), full-text search |
@@ -426,22 +563,26 @@ Only fields declared with `index` or `unique` can filter and sort. A collection 
 | `get_site_notes` / `set_site_notes` | read / structure | notes for the assistant |
 | `check_page` | read | check a draft page: render errors, dead links, missing files, omissions |
 | `run_function` / `function_log` | read | try a draft server function (nothing is written); live runs that failed or logged |
-| `list_services` | read | the outside services a builder registered: name, address, how the key goes on, whether it can sign and verify (never a key) |
+| `list_services` | read | the outside services an admin registered: name, address, how the key goes on, whether it can sign and verify (never a key) |
 | `list_timers` / `set_timer` `delete_timer` | read / structure | list timers with their last run; have the environment call a function every so many minutes or daily at a time, stop it |
 | `list_routines` / `set_routine` `delete_routine` | read / structure | list routines; have the assistant do something by itself at set times (only an admin sets one, and it runs as them), stop it |
 | `list_site_files` `get_site_file` | read | read site files (with their hand edits) |
-| `write_site_file` `edit_site_file` `delete_site_file` `upload_site_bundle` | structure | write site files, change one place in a file, upload a built site |
-| `wrap_project` / `check_end` | structure / read | bring a project you already have into a surface; check what a surface still lacks to work as it did |
+| `write_site_file` `edit_site_file` `delete_site_file` `upload_site_bundle` | structure | write site files (the back end under `_server/` too), change one place in a file, upload a built site |
+| `new_page` / `layout_record` | structure | a new page in the surface's own look; one record's page laid out for that record alone |
+| `wrap_project` / `check_end` | structure / read | bring a project you already have into a surface, its calls to a back end left as they are; check what a surface still lacks to work as it did |
 | `get_site_settings` / `set_site_settings` | read / structure | site name, languages, template text, import map, script origins |
 | `translation_status` / `set_translation` | read / write | what is missing or out of date; write a translation |
 | `set_member_login` | structure | turn member accounts on or off |
 | `set_member_signup` | structure | open or close sign-up by visitors (login stays) |
-| `create_member` `set_member_password` `set_member_tags` | write | make a member account by hand, replace a password, set a surface's tags |
-| `list_ends` / `set_end` `delete_end` | read / structure | list surfaces; create, change (title, who may enter), delete a surface with its files |
+| `set_people` | structure | a system's one list of people: the tags they can carry, what the page and the tags are called |
+| `create_member` `set_member_password` `set_member_tags` | write | make a member account by hand, replace a password, set a person's tags |
+| `list_ends` / `set_end` `delete_end` | read / structure | list a system's surfaces; create, change (title, who may enter), delete a surface with its files |
 | `list_members` / `set_member_status` `set_member_data` `move_member` | read / write | list members; disable or enable one, set its attributes, move it to another surface |
 | `upload_media` | write | upload an image or PDF; returns the path and the stored size |
 
-Every key can read. Changing structure, screens, site files and notes needs `structure`.
+| `rehearse_upgrade` | structure | try a newer version kept on the server on a copy of the environment before switching to it (in the chat of an admin over the whole environment) |
+
+Every tool about a system takes `system`. Every key can read. Changing structure, screens, site files and notes needs `structure`.
 </details>
 
 <details>
@@ -452,8 +593,7 @@ Every key can read. Changing structure, screens, site files and notes needs `str
 | `HC_HOST` | `127.0.0.1` | address to listen on (`0.0.0.0` in the Docker image) |
 | `HC_PORT` | `4200` | port |
 | `HC_DATA` | `data` | data folder, uploads included (`/data` in the Docker image) |
-| `HC_DB` | `<HC_DATA>/harness.db` | database file (SQLite) |
-| `HC_DATABASE_URL` | unset | `postgres://user:password@host:port/database` puts the whole environment on Postgres instead of the SQLite file; add `?sslmode=verify-full` (and `&sslrootcert=/path/ca.crt` for your own CA) for TLS |
+| `HC_DB` | `<HC_DATA>/harness.db` | where a data folder from before systems kept its one database; split at the first start into `ledger.db` and `systems/site/data.db` |
 | `HC_READERS` | one for each core, 8 at most | how many read-only database connections answer pages and API reads, beside the one that writes; `0` for none (everything then shares the one connection) |
 | `HC_ORIGIN` | `http://127.0.0.1:<port>` | the public address, exactly as the browser shows it |
 | `HC_SITE_NAME` | `CMS Harness` | the name until one is set in Settings |
@@ -466,7 +606,7 @@ Every key can read. Changing structure, screens, site files and notes needs `str
 | `HC_ACME_EMAIL` | unset | where Let's Encrypt writes about the certificates |
 | `HC_ACME_DIRECTORY` `HC_ACME_ROOT` | Let's Encrypt | `staging`, or another ACME server and a root to trust for it |
 | `HC_FETCH_ALLOW_PRIVATE` | unset | `1` lets the chat's page reading, notifications and outside services reach private addresses (for a deployment inside its own network) |
-| `HC_SECRET_KEY` | unset | 32 bytes, base64: the key the secrets saved in settings are encrypted with (outside services' keys, the chat model's key, the web search key, notification addresses). Unset, the server makes one in `secret.key` in the data folder. Servers sharing one database need the same one; a new server needs it, or the keys are entered again |
+| `HC_SECRET_KEY` | unset | 32 bytes, base64: the key the secrets saved in settings are encrypted with (outside services' keys, the chat model's key, the web search key, notification addresses). Unset, the server makes one in `secret.key` in the data folder. A server moved to new hardware needs it, or the keys are entered again |
 | `LLM_PROVIDER` `LLM_API_KEY` `LLM_MODEL` `LLM_BASE_URL` | unset | the chat model; overrides Settings |
 
 With nginx, add `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;` and `proxy_set_header Host $host;` so rate limits tell visitors apart. Caddy does this by default. The server compresses what it sends itself: pages, styles, scripts, JSON (the API, functions), XML and SVG over 1 KB go out gzipped to browsers that ask, a cached page from a copy compressed once. Pictures, fonts, uploads, backups and the admin chat's event stream go as they are. A proxy in front has nothing left to compress; nginx and Caddy leave an answer that is already compressed alone.

@@ -18,14 +18,21 @@ Built around Kernel Bypass
 </p>
 
 <p align="center">
-Blobs • Documents • Graphs
+Blobs • Strings • Documents • Graphs • Pages
 <br/>
-C • C++ • Python • Rust
+<a href="https://github.com/unum-cloud/UStore/blob/main/c/README.md">C</a> •
+<a href="https://github.com/unum-cloud/UStore/blob/main/cpp/README.md">C++</a> •
+<a href="https://github.com/unum-cloud/UStore/blob/main/python/README.md">Python</a> •
+<a href="https://github.com/unum-cloud/UStore/blob/main/rust/README.md">Rust</a> •
+<a href="https://github.com/unum-cloud/UStore/blob/main/golang/README.md">Go</a> •
+<a href="https://github.com/unum-cloud/UStore/blob/main/mojo/README.md">Mojo</a>
+<br/>
+Linux • macOS • Windows
+<br/>
+x86 • Arm • RISC-V • POWER • CUDA • ROCm
 </p>
 
 ---
-
-![UStore banner](https://github.com/ashvardanian/ashvardanian/blob/master/repositories/UStore-v1.png?raw=true)
 
 UStore is an embedded transactional database engine that keeps blobs, documents, graphs, strings and markup pages in collections addressed by 128-bit UUID keys, with transactions spanning collections behind one C ABI.
 Its NVMe engine reaches drives through kernel bypass with io_uring and SPDK, lays immutable sorted runs into 1 GB slots of raw drives or into files under JSON manifests, searches them with SIMD S+ trees, and merges them on GPUs that read through GPUDirect Storage.
@@ -39,6 +46,30 @@ It links into the process that uses it, with no server to deploy, and the in-mem
 - __Batches with strides__ — every call takes arrays of keys, values and collections, laid out as structures of arrays or arrays of structures.
 - __Sampling as a primitive__ — `ustore_blobs_sample` draws random keys from a collection, next to read, write and scan.
 
+## Performance
+
+Items per second from `ustore_bench_twitter` over 100,000 generated tweets, indexed as 200,000 documents and 500,000 edges.
+Every row runs 16 threads pinned to the 8 P-cores of an Intel Core i9-13950HX, and the disk engines share one PCIe 4 NVMe SSD under ext4.
+
+| Engine      | Blob writes | Blob reads | Doc writes | Doc reads | Graph writes | Two-hop walks |
+| :---------- | ----------: | ---------: | ---------: | --------: | -----------: | ------------: |
+| UStore RAM  |       765 k |     5.25 M |      502 k |    12.3 M |        107 k |        4.64 M |
+| UStore NVMe |      99.4 k |     67.5 k |     19.7 k |     562 k |       35.3 k |         139 k |
+| RocksDB     |       242 k |      880 k |      279 k |     946 k |        641 k |        30.3 M |
+| LevelDB     |      17.9 k |      427 k |          … |         … |            … |             … |
+
+Blob reads fetch one key per call, while every other column moves batches of 128 keys, and writes commit as transactions of one batch each.
+Graph batches that conflict under 16 writers fail without a retry, from 1,102 on `ram` to 2,572 on RocksDB, so the walks cover graphs of different sizes.
+The LevelDB engine served the blob rows alone in this run.
+
+```sh
+cmake --preset release -D USTORE_WITH_NVME=ON
+cmake --build --preset release --target ustore_bench_twitter
+build_release/build/bin/ustore_bench_twitter --engine nvme --directory /mnt/nvme/ustore --max-tweets 100000 --threads 16
+```
+
+The [benchmark guide](https://github.com/unum-cloud/UStore/blob/main/bench/README.md) covers the other workloads, compaction on the GPU, and the unit economics.
+
 ## Quickstart
 
 UStore builds with CMake against StringZilla, ForkUnion and SmashTable, pulled as git submodules.
@@ -46,28 +77,46 @@ UStore builds with CMake against StringZilla, ForkUnion and SmashTable, pulled a
 ```cmake
 FetchContent_Declare(ustore GIT_REPOSITORY https://github.com/unum-cloud/UStore.git)
 FetchContent_MakeAvailable(ustore)
-target_link_libraries(my_app PRIVATE ustore::static)
+target_link_libraries(my_app PRIVATE ustore::cpp)
 ```
 
-`ustore::static` is an archive that links the storage engines' archives installed beside it, `ustore::shared` exports the C ABI alone, and `-DUSTORE_INSTALL=ON` installs both with a CMake package for `find_package(ustore)`.
-`database_t::init_ram` starts an empty database of the in-memory engine.
+`ustore::cpp` carries the C++ SDK, the C headers of `ustore::abi` and `ustore::static`, an archive that links the storage engines' archives installed beside it.
+`ustore::shared` exports the C ABI alone, `ustore::header` names the header-only templates, which the C++ SDK refuses, and `-DUSTORE_INSTALL=ON` installs them with a CMake package for `find_package(ustore)`, the templates only with `-DUSTORE_INSTALL_HEADER=ON`.
+The program opens a database in memory, writes a blob, a document and an edge in one transaction, and reads them back, as every binding's Quickstart does.
 
 ```cpp
+#include <cassert>
+
 #include <ustore/ustore.hpp>
 
 using namespace unum::ustore;
 
 int main() {
-    auto [db, status] = database_t::init_ram();
-    if (status.failed())
-        return 1;
+    auto [db, open_status] = database_t::init_ram();
+    auto [posters, posters_status] = db.create<blobs_collection_t>("posters");
+    auto [movies, movies_status] = db.create<docs_collection_t>("movies");
+    auto [similar, similar_status] = db.create<graph_collection_t>("similar");
+    assert(open_status.succeeded() && posters_status.succeeded() && movies_status.succeeded() &&
+           similar_status.succeeded());
 
-    auto [greetings, collection_status] = db.find_or_create("greetings");
-    if (collection_status.failed() || greetings[key_from_integer(42)].assign("Hi").failed())
-        return 1;
+    // One transaction writes a blob, a document and an edge, and commits all three or none
+    ustore_key_t const avatar = key_from_integer(1), titanic = key_from_integer(2);
+    auto [transaction, transaction_status] = db.transaction();
+    transaction_t const& inside = transaction;
+    status_t const poster = inside["posters"].value.at(avatar).assign("\x89PNG");
+    status_t const movie = inside.find<docs_collection_t>("movies").value.at(avatar).assign(
+        R"({"title":"Avatar","year":2009})");
+    status_t const edge = inside.find<graph_collection_t>("similar").value.write_edge(edge_t {avatar, titanic});
+    auto [committed, commit_status] = inside.commit();
+    assert(transaction_status.succeeded() && poster.succeeded() && movie.succeeded() && edge.succeeded() &&
+           commit_status.succeeded());
 
-    auto value = greetings[key_from_integer(42)].value();
-    return value && *value == "Hi" ? 0 : 1;
+    // Reads at the head see the commit: the poster, the title and the one edge leaving Avatar
+    auto [stored, stored_status] = posters[avatar].value();
+    auto [title, title_status] = movies[collection_key_field_t {avatar, "title"}].value(ustore_docs_field_type_string_k);
+    auto [degree, degree_status] = similar.degree(avatar, ustore_vertex_role_source_k);
+    assert(stored_status.succeeded() && stored == "\x89PNG" && title_status.succeeded() && title == "Avatar" &&
+           degree_status.succeeded() && degree == 1);
 }
 ```
 
@@ -80,20 +129,24 @@ auto [db, status] = database_t::open_rocksdb({.directory = bytes_of("/var/lib/us
 > `open_ram` persists the in-memory engine in a directory as one image, and `view_rocksdb` serves a RocksDB directory read-only, refusing every change with `status_code_t::read_only_k`.
 > Every fallible C++ call returns a `status_t`, an `expected`, or a `deferred` call whose `wait` answers one, and every C call reports failure through its `ustore_outcome_t` argument, a status beside a static message.
 > A deferred C call returns once submitted, and its outcome is polled through `ustore_outcome_status` and waited on through `ustore_outcome_wait`.
-> Calls run on the calling thread until a receiver names an executor, which by default spawns a thread for 7/8 of the cores local to the memory domains it serves, and keeps its scratch and its arenas on those domains.
+> Calls run on the calling thread until a receiver names an executor, which by default spawns a thread for all but one in eight of the cores local to the memory domains it serves, less its caller's own, and keeps its scratch and its arenas on those domains.
 > Scans, cursor pulls, snapshot saves and compactions report their advance to an optional progress callback, which is the only way to cancel a call.
 
 The C ABI and its argument structs are described in [`c/README.md`](https://github.com/unum-cloud/UStore/blob/main/c/README.md), and the C++ wrappers in [`cpp/README.md`](https://github.com/unum-cloud/UStore/blob/main/cpp/README.md).
 
 ## Architecture
 
-| Layer      | What it is                                                             | Where                      |
-| :--------- | :--------------------------------------------------------------------- | :------------------------- |
-| Bindings   | C, C++, Python and Rust, each forwarding rather than reimplementing    | `cpp/`, `python/`, `rust/` |
-| C ABI      | One argument struct per call, 128-bit UUID keys                        | `c/ustore/*.h`             |
-| Modalities | Documents and graphs, written once over any engine                     | `src/*.cpp`                |
-| Engines    | `ram` and `nvme` are ours, `rocksdb` and `leveldb` are checked against | `src/`, `src_oracles/`     |
-| Hardware   | NVMe drives, GPUs and CPU cores, in one box                            | —                          |
+| Layer      | What it is                                         | Where                                          |
+| :--------- | :------------------------------------------------- | :--------------------------------------------- |
+| Bindings   | C++, Python, Rust, Go and Mojo¹                    | `cpp/`, `python/`, `rust/`, `golang/`, `mojo/` |
+| C ABI      | One argument struct per call, 128-bit UUID keys    | `c/ustore/*.h`                                 |
+| Modalities | Documents and graphs, written once over any engine | `src/*.cpp`                                    |
+| Engines    | `ram` and `nvme`, and two oracles²                 | `src/`, `src_oracles/`                         |
+| Templates  | The stores and codecs the engines instantiate      | `include/ustore/`                              |
+| Hardware   | NVMe drives, GPUs and CPU cores, in one box        | —                                              |
+
+> ¹ Each forwarding rather than reimplementing.
+> ² `rocksdb` and `leveldb`, which the suites check the engines against.
 
 - __The C ABI__ in `c/ustore/*.h` is the only interface: every call takes one argument struct, and every binding forwards to it.
 - __The modalities__ in `src/docs_layer.hpp` and `src/graph_layer.hpp` implement documents and graphs once, on top of whichever engine the library links, while the `ram` engine serves graphs on half-edges of its own and every engine keys its strings collections itself.
@@ -103,7 +156,7 @@ The C ABI and its argument structs are described in [`c/README.md`](https://gith
 
 ## Why Hyper-Converged
 
-Disaggregated storage puts a network between every query and its data, and a server full of PCIe 5.0 NVMe drives reads faster than the links in front of it carry.
+Disaggregated storage puts a network between every query and its data, and a server full of PCIe 5.0 NVMe drives reads faster than the links in front of it hold.
 Compaction then turns into a remote copy, and a GPU that could merge sorted runs waits on bytes crossing the network twice.
 UStore argues for the opposite design: storage, compute and accelerators in one box, each device reached through the most direct path its platform offers.
 Kernel bypass removes the system calls and page-cache copies between the drive and the engine, GPUDirect Storage reads data from drives into GPU memory without staging it in host memory, and SIMD kits keep point lookups on the CPU, where a single lookup is too small to ship anywhere.
@@ -115,7 +168,7 @@ A collection maps UUID keys to binary values, and a database holds any number of
 `find_or_create` opens one by name, creating it on first use.
 
 ```cpp
-blobs_collection_t archive = *db.find_or_create("archive");
+auto [archive, archive_status] = db.find_or_create("archive");
 status_t status = archive[key_from_integer(7)].assign("poster bytes");
 auto lengths = archive[{key_from_integer(1), key_from_integer(2), key_from_integer(7)}].length();
 status = archive[key_from_integer(7)].remove();
@@ -133,7 +186,7 @@ A document collection stores JSON, parsed and modified with yyjson.
 A field is either a top-level key or an RFC 6901 JSON Pointer starting with a slash.
 
 ```cpp
-docs_collection_t users = *db.find_or_create<docs_collection_t>("users");
+auto [users, users_status] = db.find_or_create<docs_collection_t>("users");
 status_t status = users[key_from_integer(1)].assign(R"({"name": "Alice", "follows": [2, 3]})");
 
 auto name = users[collection_key_field_t {key_from_integer(1), "/name"}].value();
@@ -156,10 +209,10 @@ Modifications follow open RFCs rather than a proprietary query language, and eac
 
 ## Graphs
 
-A graph collection stores a directed multigraph, where every edge carries a source, a target and its own identifier.
+A graph collection stores a directed multigraph, where every edge holds a source, a target and its own identifier.
 
 ```cpp
-graph_collection_t friends = *db.find_or_create<graph_collection_t>("friends");
+auto [friends, friends_status] = db.find_or_create<graph_collection_t>("friends");
 status_t status = friends.write_edge(edge_t {key_from_integer(1), key_from_integer(2), key_from_integer(100)});
 status = friends.write_edge(edge_t {key_from_integer(2), key_from_integer(3), key_from_integer(101)});
 
@@ -173,16 +226,16 @@ The neighbors land in the arena the call is given, while `degree` and `present` 
 Upserting an edge upserts its vertices, removing an edge keeps them, and removing a vertex removes every edge that touches it.
 The C ABI behind these calls is six functions: `ustore_graph_read_edges`, `ustore_graph_write_edges`, `ustore_graph_remove_edges`, `ustore_graph_write_vertices`, `ustore_graph_remove_vertices` and `ustore_graph_scan_vertices`.
 
-Documents and graphs share one key type, so a user's profile and a user's vertex carry the same key, in one box, inside one transaction.
+Documents and graphs share one key type, so a user's profile and a user's vertex hold the same key, in one box, inside one transaction.
 
 ## Transactions
 
 A transaction reads and writes through the same collection types as the database.
 
 ```cpp
-transaction_t transaction = *db.transaction();
-docs_collection_t users = *transaction.find<docs_collection_t>("users");
-graph_collection_t friends = *transaction.find<graph_collection_t>("friends");
+auto [transaction, transaction_status] = db.transaction();
+auto [users, users_status] = transaction.find<docs_collection_t>("users");
+auto [friends, friends_status] = transaction.find<graph_collection_t>("friends");
 
 status_t status = users[key_from_integer(4)].assign(R"({"name": "Dana"})");
 status = friends.write_edge(edge_t {key_from_integer(1), key_from_integer(4), key_from_integer(102)});
@@ -232,13 +285,15 @@ Every engine implements the same C ABI of `c/ustore/db.h`, `c/ustore/blobs.h` an
 | `rocksdb` | baseline, third-party | LSM tree on a filesystem       | yes          | yes       | yes         |
 | `leveldb` | baseline, third-party | LSM tree on a filesystem       | no           | yes       | yes         |
 
-Each carries a limit worth knowing before choosing it.
+Each holds a limit worth knowing before choosing it.
 The `ram` engine rewrites its whole image on a flush and keeps no log, so a crash loses everything written since the last one.
 NVMe keeps no write-ahead log, so a crash loses the commits its memory runs held, a suffix of them and never half of one.
 RocksDB takes a transaction's snapshot at its first read or write rather than when it began, and stages by locking and validating every watched read and buffered write against that snapshot, then preparing the writes into its log.
 LevelDB has no transactions.
 
 The engines build into one library, offered as the `ustore_static` archive and the `ustore_shared` library, which holds `ram` and every engine enabled through `USTORE_WITH_NVME`, `USTORE_WITH_ROCKSDB` and `USTORE_WITH_LEVELDB`.
+`USTORE_MODALITIES` lists the modalities compiled beside blobs, `strings;docs;graph;pages` by default, and an empty list builds blobs alone.
+Creating a collection of a modality the build left out answers `ustore_status_unsupported_k`, and `ustore_modalities_compiled` reports the modalities kept.
 
 An engine reports itself through `ustore_database_describe`: its name, what it supports, its isolation, and its estimates of the keys, memory and disk the data takes.
 The C++ `database_t` exposes the capability bits as `supports_transactions`, `supports_snapshots` and `supports_collections`.
@@ -248,21 +303,70 @@ It runs on every platform through blocking positioned I/O, mounts io_uring on Li
 Each io_uring ring registers its buffers where `RLIMIT_MEMLOCK` allows and addresses them by pointer otherwise, staying on io_uring either way.
 A database on NVMe is a `<database>.ustore.json` manifest and one `.ustore` file per sorted run, on filesystems or in 1 GB slots of raw drives, as [`docs/format.md`](https://github.com/unum-cloud/UStore/blob/main/docs/format.md) describes.
 
+## Keys & Values
+
+Keys are 128-bit UUIDs in `c/ustore/db.h`, compared bytewise, and `key_from_integer` spells a non-negative integer as its big-endian bytes, so keys made from integers order as the integers.
+Collections are named by UUIDv7 identifiers the catalog mints once and never reuses, and the main collection by the nil UUID.
+Fixed-width keys compare as machine words, while variable-length keys force character-wise comparisons and force keys and values to be joined on disk.
+Map strings onto keys once, at the edge of the application, and address documents, graphs and blobs by the resulting identifiers.
+
+Value lengths are `ustore_length_t`, a 64-bit unsigned integer, and a batch of values is one `ustore_strings_view_t`: an Apache Arrow tape of 32-bit offsets as in `binary`, of 64-bit offsets as in `large_binary`, or an accessor callback over any other layout.
+A call writes its tapes with 32-bit offsets while the bytes fit in 4 GB and 64-bit beyond, so neither one value nor one batch stops at 4 GB.
+
+## Build Variants
+
+UStore grows with the engines and modalities you pull in, and every part left out answers `ustore_status_unsupported_k` rather than failing to link.
+
+- __Blobs alone.__
+  An empty `USTORE_MODALITIES` compiles blobs, the core the other modalities stand on, and each of `strings`, `docs`, `graph` and `pages` in the default list adds its verbs to every engine, growing the binary and the compile time.
+- __Engines of our own.__
+  The `ram` engine always builds, and `USTORE_WITH_NVME` adds the NVMe engine, neither with a system dependency, as NVMe reaches io_uring through raw system calls rather than liburing.
+- __Third-party engines.__
+  `USTORE_WITH_ROCKSDB` and `USTORE_WITH_LEVELDB` fetch and compile RocksDB and LevelDB from source, with liburing beside RocksDB on Linux, which makes them the heaviest switches in compile time and binary size.
+- __Kernel bypass.__
+  `USTORE_WITH_LINUX_SPDK` links the SPDK and DPDK archives of the finished SPDK build that `USTORE_SPDK_ROOT` names, and needs free huge pages at runtime.
+- __GPUs.__
+  `USTORE_CUDA_ARCH`, `USTORE_ROCM_ARCH` and `USTORE_METAL_ARCH` embed the device kernels of NVMe's compaction and the VRAM executor, growing the binary and the compile time.
+  They build with Clang as the host compiler, and the CUDA toolkit for NVIDIA, while the CUDA and ROCm runtimes open only when a device is used.
+
+### Multiversioned and Monoversioned Builds
+
+UStore compiles in one of two shapes, picked by `USTORE_MULTIVERSIONED`.
+
+- __Multiversioned builds are for distribution.__
+  One binary runs well across diverse machines, because each CPU and each GPU picks its own class at runtime.
+  This is the default, and the shape of the Python wheels and the Rust crate.
+- __Monoversioned builds are for throughput.__
+  For common hardware and data-center deployments, the binary holds only the best code for one machine.
+  These are the leanest binaries: they start fast and take little memory and disk.
+  Outside that machine they refuse cleanly with `ustore_status_unsupported_k`, never crashing and never falling back to slower code in silence.
+- __The switches.__
+  `USTORE_MULTIVERSIONED=OFF` picks the second shape and `USTORE_MARCH` names its CPU floor.
+  The `xeon4_hopper`, `xeon6_blackwell`, `grace_hopper`, `vera_rubin` and `venice_mi450` presets spell whole machines.
+
+A monoversioned build compiles the single `monoversioned` CPU class in place of the ladder of named ones.
+It needs no monoversioned GPU class, as a preset's one GPU architecture already matches a named class, and CMake builds only the class units holding code for it.
+
 ## Compatibility
 
 Builds target the baseline instruction set of each architecture, so one artifact runs on any CPU of it.
-The C headers are C11, checked by `c/test.c` under every platform's compiler against both libraries, while the C++ headers and the engines need C++20, and the CPython core is C11, with Pandas and NetworkX adapters on top.
+The C headers are C11, checked by `c/test.c` under every platform's compiler against both libraries, and the CPython core is C11, with Pandas and NetworkX adapters on top.
+The C++ headers and the engines need a C++23 compiler: GCC 15, Clang 22 with libstdc++ 15 or libc++ 22, Xcode 26 or VS 2026; CUDA code needs nvcc 13.5.
+Building from source needs CMake 4.3, or 4.4 with CUDA, which `pip install cmake` provides where the system package is older.
 
-| Platform       | C ABI and `ram` | RocksDB | LevelDB | NVMe     | Python | Rust |
-| :------------- | :-------------: | :-----: | :-----: | :------- | :----: | :--: |
-| Linux x86-64   |       ✅        |   ✅    |   ✅    | local    |   ✅   |  ✅  |
-| Linux AArch64  |       ✅        |   ✅    |   ✅    | untested |   ✅   |  ✅  |
-| macOS arm64    |       ✅        |   ✅    |   ✅    | untested |   ✅   |  ✅  |
-| Windows x86-64 |       ✅        |   ✅    |   ✅    | untested |   ✅   |  ✅  |
+| Platform       | C ABI and `ram` | RocksDB  | LevelDB  |   NVMe   |  Python  |   Rust   |    Go    | Mojo |
+| :------------- | :-------------: | :------: | :------: | :------: | :------: | :------: | :------: | :--: |
+| Linux x86-64   |       ✅        |    ✅    |    ✅    |    ✅    |    ✅    |    ✅    |   stub   |  ✅  |
+| Linux AArch64  |       ✅        |    ✅    |    ✅    |    ✅    |    ✅    |    ✅    | untested |  ✅  |
+| Linux RISC-V   |       ✅        | untested | untested |    ✅    | untested | untested | untested |  —   |
+| Linux POWER10  |       ✅        | untested | untested |    ✅    | untested | untested | untested |  —   |
+| macOS arm64    |       ✅        |    ✅    |    ✅    | untested |    ✅    |    ✅    | untested |  ✅  |
+| Windows x86-64 |       ✅        |    ✅    |    ✅    | untested |    ✅    |    ✅    | untested |  —   |
 
-Every column but NVMe is exercised by CI on all four platforms: `.github/workflows/prerelease.yml` builds and tests the C ABI and each engine, the Python extension and the Rust crate.
-The NVMe column records the suites in [`test/`](https://github.com/unum-cloud/UStore/tree/main/test) on two Linux x86-64 machines rather than CI, which does not build NVMe; the blocking transport compiles for the other platforms and has not been exercised there, io_uring needs Linux 6.12 or newer, and the SPDK transport passes the shared ring cases over NVMe/TCP and is mounted by the engine.
-GPU compaction targets NVIDIA Hopper and Blackwell alike, launches three kernels per merge through the CUDA driver API without linking the CUDA runtime, and its output must match CPU compaction on the same runs.
+Every ✅ is exercised by CI: `.github/workflows/prerelease.yml` builds and tests the C ABI and each engine, the Python extension, the Rust crate and the Mojo package.
+The RISC-V and POWER10 rows run the suites over the RAM and NVMe engines under QEMU, and Go's suite runs on Linux x86-64 against the brute-force stand-in that `USTORE_BUILD_STUB` compiles rather than the engines.
+CI runs the NVMe suites over blocking positioned I/O and skips their io_uring and SPDK cases, which the suites in [`test/`](https://github.com/unum-cloud/UStore/tree/main/test) cover on two Linux x86-64 machines; the blocking transport compiles for macOS and Windows and has not been exercised there, io_uring needs Linux 6.12 or newer, and the SPDK transport passes the shared ring cases over NVMe/TCP and is mounted by the engine.
+GPU compaction targets NVIDIA Hopper and Blackwell alike through the CUDA driver API, AMD CDNA through HIP's module API and Apple GPUs through Metal, the last two untested on hardware; it launches three kernels per merge, opening the CUDA and HIP runtimes through `dlopen` while Apple builds link Metal, which every Mac holds, and its output must match CPU compaction on the same runs.
 The engines and the layout of `src/` are described in [`src/README.md`](https://github.com/unum-cloud/UStore/blob/main/src/README.md).
 
 ### Why Not RocksDB
@@ -275,22 +379,24 @@ UStore puts a C ABI in front of the same engines instead.
 Each call takes one argument struct, so optional arguments keep their defaults and the argument order stops mattering.
 Outputs are allocated from an arena the caller owns and reuses across calls.
 
-## Keys & Values
+## Experimental Parts
 
-Keys are 128-bit UUIDs in `c/ustore/db.h`, compared bytewise, and `key_from_integer` spells a non-negative integer as its big-endian bytes, so keys made from integers order as the integers.
-Collections are named by UUIDv7 identifiers the catalog mints once and never reuses, and the main collection by the nil UUID.
-Fixed-width keys compare as machine words, while variable-length keys force character-wise comparisons and force keys and values to be joined on disk.
-Map strings onto keys once, at the edge of the application, and address documents, graphs and blobs by the resulting identifiers.
+Experimental parts work today.
+What we reserve is the right to change them before the final release: their ABI, what the default binaries include, the compilation matrix, and the set of metrics and backends.
 
-Value lengths are `ustore_length_t`, a 64-bit unsigned integer, and a batch of values is one `ustore_strings_view_t`: an Apache Arrow tape of 32-bit offsets as in `binary`, of 64-bit offsets as in `large_binary`, or an accessor callback over any other layout.
-A call writes its tapes with 32-bit offsets while the bytes fit in 4 GB and 64-bit beyond, so neither one value nor one batch stops at 4 GB.
+- __The NVMe engine__, built behind `USTORE_WITH_NVME`, which the default CMake build and the Rust crate's default features leave out and the Python wheels hold.
+- __GPU compaction and the VRAM executor__, built by `USTORE_CUDA_ARCH`, `USTORE_ROCM_ARCH` and `USTORE_METAL_ARCH`, where compaction on AMD and Apple GPUs has not run on hardware.
+- __The HTML, Markdown and JSON page encodings__, which `ustore_page_encoding_t` declares but which answer `ustore_status_unsupported_k` until they import and render, while XML and text work.
 
 ## Repository Layout
+
+The C ABI, its C++ wrappers, the templates and engines behind them, and each binding keep a top-level folder of their own:
 
 ```bash
 ustore/
 ├── c/                the C SDK: the C ABI in ustore/*.h and its plain C11 test
 ├── cpp/              the C++ wrappers of the C ABI in ustore/*.hpp
+├── include/ustore/   the header-only templates the engines instantiate: blobs, docs, graph, pages, strings
 ├── src/              the router, documents and graphs, over any engine
 │   ├── ram/          the in-memory engine
 │   └── nvme/         the on-disk engine
@@ -299,6 +405,8 @@ ustore/
 │   └── leveldb/      the LevelDB baseline
 ├── python/           the CPython extension and the package around it
 ├── rust/             the crate over the C ABI
+├── golang/           the cgo package over the C ABI
+├── mojo/             the Mojo package, opening the shared library at runtime
 ├── tools/            the command line interface, dataset import and export
 ├── test/             suites, one file per topic
 ├── bench/            benchmarks, one file per topic
@@ -310,7 +418,7 @@ Conventions, hooks and the commit format are described in [`CONTRIBUTING.md`](ht
 
 ## Citation
 
-If UStore helps your research or product, please cite it:
+If UStore helps your work, please cite it:
 
 ```bibtex
 @software{Vardanian_UStore,

@@ -38,11 +38,9 @@ Owner API, to **Volvo** through Volvo's official API, to **Škoda** through
 through the makers' Pleos Vehicle Data API (beta), and is structured so other EV
 makes can follow.
 
-It is self-hosted with none of the self-hosting. Where
-[TeslaMate](https://github.com/teslamate-org/teslamate) asks for a server,
-PostgreSQL, Grafana and an MQTT broker, EVBook is a single Cloudflare Worker and
-a D1 database in your own account — no servers, no Docker, nothing to back up or
-upgrade. Prefer your own box? The same app runs as one Docker container.
+It is self-hosted with none of the self-hosting. EVBook is a single Cloudflare
+Worker and a D1 database in your own account — no servers, no database server,
+no Docker, nothing to back up or upgrade. Prefer your own box? The same app runs as one Docker container.
 
 ## Highlights
 
@@ -150,8 +148,9 @@ And beside the log itself:
 - **Glovebox** — the car's papers (logbook or title, insurance, inspection, road
   tax) kept beside its history, with thumbnails and direct camera capture.
 - **Import** — bring your history from another logger: upload the export in the
-  app. A Tessie export replays through the real state machine; a TeslaMate
-  backup brings its drives, charges, costs and tracks across as they are
+  app. A Tessie export or a self-hosted logger's PostgreSQL backup replays
+  through the real state machine, so imported
+  drives and charges behave like ones EVBook recorded itself
   ([docs/import.md](./docs/import.md)).
 - **Installs like an app** — a PWA with an offline-aware shell and light and
   dark themes; add it to a phone's home screen and it opens standalone,
@@ -159,20 +158,6 @@ And beside the log itself:
 
 Every page is live at **[demo.evbook.app](https://demo.evbook.app)**, against
 two cars and three years of generated history — no sign-up, nothing to install.
-
-## EVBook vs TeslaMate vs Tessie
-
-|  | **EVBook** | TeslaMate | Tessie |
-|---|---|---|---|
-| Runs on | Your Cloudflare account (or any VPS) | Your server | Their cloud |
-| Stack to operate | One Worker + one SQLite database | Elixir + PostgreSQL + Grafana + MQTT broker | — |
-| Setup | One command, or one guided agent chat | Docker Compose, reverse proxy, auth setup | Sign-up |
-| Running cost | **Free** on Cloudflare's free tier | Server + upkeep | Monthly subscription |
-| Maintenance | None — no OS, no database upgrades, no backups to schedule | Image pulls, Postgres major upgrades, backups | None (managed) |
-| Updates | Noticed by the app; **one click** installs them | Manual | Managed |
-| Your data | Your account; full CSV export | Your server | Their servers |
-| UI | One integrated web app + PWA | Grafana dashboards + Phoenix UI | Polished app |
-| Keeps the car asleep | Yes | Yes | Yes |
 
 ## Deploy your own
 
@@ -328,17 +313,11 @@ rates; the charger's power narrows it. Have the actual bill? Type it in on the
 session and it stays. See [docs/api.md](docs/api.md#costs) for the details.
 
 **Can I bring my history from another logger?**
-From Tessie and TeslaMate, yes — upload the file under Settings → Import
-history. For TeslaMate that is the backup its own docs have you make, as it is
-(gzip it first to upload faster):
-
-```bash
-docker compose exec -T database pg_dump -U teslamate teslamate > teslamate.bck
-```
-
-Only history from before EVBook started logging the car is taken, so nothing is
-doubled, and an import can be replaced or deleted as a whole. Other sources are a
-matter of writing an adapter; [docs/import.md](./docs/import.md) shows how.
+Yes — upload a Tessie export zip, or a plain `pg_dump` backup of a self-hosted
+logger's PostgreSQL database (`.sql` or `.sql.gz`), under Settings → Import
+history. History the car already has for the imported period is replaced, so importing
+the same export twice does not double anything. Other sources are a matter of
+writing an adapter; [docs/import.md](./docs/import.md) shows how.
 
 **Does it work with Home Assistant or MQTT?**
 Over MQTT, when EVBook runs on Node: turn it on in Settings and each car's values
@@ -375,15 +354,9 @@ Found a security problem? Please report it privately — see
 
 ## Credits
 
-EVBook exists because two great products came before it and set the bar.
-[TeslaMate](https://github.com/teslamate-org/teslamate) proved that a
-self-hosted logger can be gentle to the car's battery and thorough with its
-history — its state machine, sleep logic and derived-value algorithms,
-sharpened by years of community work, are the intellectual foundation this
-project reimplements, and its contributors did the hard thinking first.
 [Tessie](https://tessie.com) showed how effortless the experience of a Tesla
-logger can be. Deep respect and gratitude to both teams and their
-communities — go check them out; either might fit you better.
+logger can be, and set the bar EVBook aims for. Deep respect and gratitude to
+the Tessie team and its community — go check it out; it might fit you better.
 
 ## License
 

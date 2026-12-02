@@ -7,8 +7,7 @@ a practical way to work with Shaiya's files.
 [Read Castor's original release post](https://www.elitepvpers.com/forum/shaiya-pserver-guides-releases/1063024-release-shstudio-multi-purposes-editor.html).
 
 GX Studio is a modern, lightweight, open-source desktop editor built with
-Python and Qt for **Shaiya GX**, with portable builds for Windows and Linux.
-Browse assets, edit game data, and see map changes in 3D from
+Python and Qt for **Shaiya GX**, with portable builds for Windows and Linux. Browse assets, edit game data, and see map changes in 3D from
 one workspace. Everyday editing uses visual controls
 and guided save dialogs, so you don't need programming or file-format
 knowledge to get started.

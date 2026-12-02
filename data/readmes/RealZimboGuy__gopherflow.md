@@ -20,14 +20,14 @@
 Write workflows as plain Go structs. Every state transition is persisted to a database you already run — Postgres, MySQL or SQLite — so workflows survive restarts, crashes and deploys, and resume from where they stopped. The engine, the REST API and the web console are a library you import into your own binary: no control-plane cluster, no broker, no sidecar, no separate worker fleet to operate.
 
 ```
-go get github.com/RealZimboGuy/gopherflow@v1.9.1
+go get github.com/RealZimboGuy/gopherflow@v1.10.1
 ```
 
 ## Why GopherFlow
 
 - **One static binary, one database.** `gopherflow.Setup(registry)` in your `main()` gives you the engine, the API and the console. Schema migrations run themselves on start. Pure Go, no cgo — the container runs under the default seccomp profile and cross-compiles without a C toolchain.
 - **No determinism rules to learn.** States are ordinary Go methods that return the next state. Keep them idempotent and the engine handles persistence, retry and backoff — there is no replay model and no workflow-versioning trap.
-- **Operable on day one.** Dashboard, search, per-workflow action history, live executor list, and a flow diagram generated from the definition with the executed path overlaid.
+- **Operable on day one.** Dashboard, search by type, state and status, per-workflow action history, a live view of every node (busy workers, queue, runs per minute, errors), and a flow diagram generated from the definition with the executed path overlaid.
 - **Scale by starting another copy.** Executors register in the database, heartbeat, and repair each other's stuck workflows. Adding capacity means running your binary again.
 
 ## How it compares
@@ -50,7 +50,8 @@ Choose **Temporal** if you need signals and queries, workers in several language
 - each function is idempotent and can be retried
 - Persistent storage (Postgres, SQLite, Mysql supported) with action history
 - Concurrent execution with executor registration, heartbeats, and stuck-workflow repair
-- Web console (dashboard, search, definitions with diagrams, executors, details)
+- Web console (dashboard, search, definitions with diagrams, live executor load and throughput graphs, details)
+- Built-in maintenance workflow that archives old finished workflows, deletes old archived ones and trims long action histories; archived workflows stay searchable and can be restored
 - Mermaid-like flow visualization generated from workflow definitions
 - Container-friendly, single-binary deployment
 - Parent / Child Workflows
@@ -75,7 +76,7 @@ This starts the demo application with a SQLite database, there are two workflows
         -e GFLOW_DATABASE_TYPE=SQLLITE \
         -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \
         -v gflow-data:/data \
-        juliangpurse/gopherflow:1.9.1
+        juliangpurse/gopherflow:1.10.1
 
 Access the web console at http://localhost:8080/
 
@@ -94,7 +95,7 @@ your account is not writable by the container unless you say who to run as:
         -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \
         -v "$(pwd):/data" \
         --user $(id -u):$(id -g) \
-        juliangpurse/gopherflow:1.9.1
+        juliangpurse/gopherflow:1.10.1
 
 ### Postgres quickstart (docker compose)
 
@@ -119,12 +120,217 @@ in the named volume `gopherflow-postgres`.
 <img src="screenshots/definition.png" alt="A workflow definition rendered as a flow diagram" width="32%">
 </p>
 
+### Executors
+
+<p align="center">
+<img src="screenshots/executors.png" alt="Executors page: live nodes, busy workers, throughput and problems, a runs-per-minute chart and a card per node" width="90%">
+</p>
+
+The Executors page shows what the cluster is doing right now, refreshed every
+15 seconds:
+
+- **Summary tiles** — live nodes, workers busy out of total capacity,
+  throughput (a 5-minute average), and errors, retries, repairs and overdue
+  workflows over the last 15 minutes.
+- **Workflow runs per minute** — finished runs and errors across all nodes for
+  the last 60 minutes, ending at the last complete minute.
+- **A card per live node** — its group and version, uptime and last heartbeat,
+  busy workers and queue depth as of the last heartbeat (plus the peak over the
+  last 2 minutes, since short runs finish between heartbeats), its own
+  60-minute graph, and the workflows it is running right now, each linking to
+  its details.
+- **Stopped executors** — nodes seen in the last 48 hours that are no longer
+  heartbeating, collapsed into an expandable section with how long each ran
+  and how many runs it recorded within the retention period.
+
+A node counts as live while its heartbeat is less than 2 minutes old. Each node
+registers under its hostname; where every host reports `localhost` (Cloud Run,
+some containers) it uses the revision name, or `node`, plus a short random
+suffix, and `EXECUTOR_NAME` overrides both.
+
+The graphs are fed by the `executor_stats` table: each node writes one small
+row per flush interval, and rows older than the retention period are deleted
+automatically. The page never reads the action history, so it stays cheap on a
+large database. Graphs start empty after an upgrade and fill in as nodes
+report.
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `GFLOW_ENGINE_STATS_FLUSH_INTERVAL` | `60s` | How often each node writes an `executor_stats` row (a Go duration, `1s` to `60s`) |
+| `GFLOW_ENGINE_STATS_RETENTION_DAYS` | `7` | How many days of `executor_stats` rows to keep |
+| `EXECUTOR_NAME` | hostname | The name this node registers under |
+| `GFLOW_MAINTENANCE_ENABLED` | `true` | Create the maintenance instance on start. When `false` nothing is created; an instance that already exists is left alone, so stop it from the console |
+
+Upgrading from a release without this page adds a schema migration. Upgrade
+every node together: a node still on the old version will refuse to start once
+the migration has run. Upgrade all nodes of an executor group together for a
+second reason: an older node that picks up the `gopherflowMaintenance` instance
+does not know the type.
+
+### Search
+
+Search filters by ID, external ID or business key, status, workflow type,
+state and executor group. The State filter lists the states of the selected
+workflow type, so it is enabled once a type is chosen. The Status, Workflow
+type, State and limit filters are type-to-search dropdowns.
+
+Tick **Search archived** to search the archive instead of the live workflows
+(see below). Archived results are marked "Archived" and open a read-only details
+page.
+
+### Maintenance and archiving
+
+The `workflow` and `workflow_actions` tables grow without bound, so GopherFlow
+runs a built-in workflow, `gopherflowMaintenance`, that keeps them small. You
+do not register it, and it cannot be created manually (the console and the API
+refuse it). On start, each node's executor group gets one instance
+(external ID `gopherflowMaintenance:<group>`, shown with the other workflows in
+the console) unless a live one already exists. Each run, in this order:
+
+1. **Deletes from the archive** the archived workflows (and their actions)
+   archived more than `deleteArchivedAfterDays` ago.
+2. **Archives** workflows with status FINISHED, FAILED or ERROR that were last
+   modified more than `archiveAfterDays` ago, moving the workflow and its
+   actions to the `workflow_archive` and `workflow_actions_archive` tables in
+   one transaction. A workflow that is still live is never archived, a parent
+   waits until its children are archived, and a child is kept while its parent
+   is still running. A workflow parked in a Manual state has status FINISHED
+   and is archived like any other.
+3. **Trims action history**: a live workflow with more than
+   `maxActionsPerWorkflow` action rows loses its oldest rows. Trimmed rows are
+   deleted permanently, not archived. The limit is not hard: a workflow can
+   pass it between runs.
+
+Each run writes a `LOG` action on the maintenance instance, such as
+`Archived:120 Deleted archived:40 Trimmed actions:300`, or `No actions`. A run
+stops starting new batches after 60 seconds and, if work is left, runs again
+in a minute instead of waiting for the full interval. A problem in a run (a bad
+variable, a database error) is reported in that action and tried again at the
+next interval; it does not stop the workflow.
+
+The retention is set by state variables on the maintenance instance. They are
+created with these defaults, so you can edit them from the details page or the
+API without a redeploy. An edit applies from the next run. `0` turns that step
+off (for the interval and batch size it means "use the default").
+
+| State variable | Default | Meaning |
+| --- | --- | --- |
+| `archiveAfterDays` | `30` | Days a finished workflow rests before it is archived (`0` = off) |
+| `deleteArchivedAfterDays` | `365` | Days an archived workflow is kept, counted from when it was archived (`0` = off) |
+| `runIntervalMinutes` | `60` | Minutes between runs |
+| `batchSize` | `500` | Workflows moved or deleted per transaction (at most 500) |
+| `maxActionsPerWorkflow` | `1000` | Newest action rows kept per live workflow (`0` = off) |
+
+A value that is not a non-negative integer turns that step off for the run and
+is reported in the run's action. Limits: day values above 36500 are rejected,
+so that step is skipped for the run and reported in the run's action;
+`runIntervalMinutes` above 525600 falls back to 60; `maxActionsPerWorkflow`
+above 1000000 switches trimming off for the run; `batchSize` above 500 is
+treated as 500.
+
+`GFLOW_MAINTENANCE_ENABLED` (default `true`, see the settings table above)
+controls whether the instance is created on start. When `false` nothing is
+created, and an instance that already exists is left alone, so stop it from the
+console.
+
+The first run happens one run interval (60 minutes by default) after the
+instance is first created, which gives you time to change the state variables or
+set them to `0` before anything is archived or trimmed. Catching up a large
+backlog takes many runs: each run stops after 60 seconds of work and resumes a
+minute later. Trimmed action rows are permanently deleted.
+
+If the maintenance instance ever ends at rest (an operator moves it to `Finish`,
+or it ends in ERROR), the next application start creates a new instance with the
+default variables. To switch a step off, set its variable to `0` rather than
+finishing the instance. To stop maintenance entirely, set
+`GFLOW_MAINTENANCE_ENABLED=false` and finish the instance. An application that
+registers its own workflow under the name `gopherflowMaintenance` gets no
+built-in instance.
+
+**Reading the archive.** Search can look in the archive (the "Search archived"
+checkbox, or `"archived": true` in `POST /api/workflows/search`).
+`GET /api/workflows/{id}` and `GET /api/actions/byWorkflowId/{id}` fall back to
+the archive, and the workflow response carries `archived` and `archivedAt`.
+Archived workflows cannot be changed: every other endpoint looks only at the
+live table and answers not found. The home overview and definition counts show
+live workflows only. A new workflow may reuse the external ID of an archived
+one.
+
+**Restore.** The details page of an archived workflow has a "Restore to
+active" button, and `POST /api/workflows/{id}/restore` does the same (200, 404
+if the workflow is not archived, 409 if any workflow in the live
+tables already uses its external ID, whatever its type or status). The workflow and its actions return to the live tables with their
+original IDs, `modified` is set to now so the next run does not archive it
+again, and a `RESTORED` action records who did it. Status, state and state
+variables are unchanged; move it on with the normal controls. An archived parent
+is restored with it (and its parent, and so on), since the live table needs it;
+if the parent no longer exists anywhere, the workflow is restored without the
+parent link. Children stay in the archive.
+
+**Upgrading.** The release adds migration 000005, which creates the two archive
+tables and adds an index on `workflow.parent_workflow_id` (on Postgres this
+briefly write-locks the `workflow` table while it builds). MySQL 8.0 or later is
+required for archiving: earlier versions can reuse an auto-increment id after a
+restart, which would collide with an archived row. The first run happens one run
+interval (60 minutes by default) after the instance is first created. On that
+run, workflows that have been at rest for more than 30 days move to the archive
+and workflows with more than 1000 action rows lose their oldest ones
+permanently. Nothing is deleted from the archive for a year, because that age
+counts from the moment of archiving. If you do not want this, set
+`GFLOW_MAINTENANCE_ENABLED=false` before upgrading, or change `archiveAfterDays`
+and `maxActionsPerWorkflow` on the maintenance instance (to `0` to turn them off)
+before the first run.
+
+### Users and roles
+
+Every user has one of two roles, set when the user is created or edited on the
+Users tab:
+
+- **Admin** can do everything: create workflows, change a workflow's state or
+  state variables, restore archived workflows, manage users, and see the
+  Settings page.
+- **Read only** can look but not change. A read-only user can see the dashboard,
+  search (live and archive), workflow details with their actions and state
+  variables, definitions and executors. They cannot create a workflow, update a
+  state or state variable, restore an archived workflow, or see the Users and
+  Settings tabs. The console hides those controls, and the server refuses the
+  request regardless: the answer is `403` with `Forbidden: read-only user`.
+  `POST /api/workflows/search` is a read and works for a read-only user.
+
+The role applies to a user's API key as well as the console login, so an API
+key belonging to a read-only user can call every `GET` endpoint (except
+`/api/users`) and the search, but gets `403` on every endpoint that creates or
+changes data and on all of `/api/users`. The role is read from the database on
+each request, so demoting a user takes effect on their next request, including
+for a session that is already signed in.
+
+In the console the role is a required choice and defaults to "Read only". In
+the API, `POST /api/users` takes `"role": "ADMIN"` or `"role": "READ_ONLY"`; if
+`role` is left out the user is created as `ADMIN`, so existing API clients keep
+working, and any other value is a `400`. `GET /api/users` and the Users tab show
+each user's role. The users API never returns password hashes or session
+ids; it does return each user's API key, which is why it is admin only. The API can create and delete users; changing a role, disabling a user or
+changing an API key is done in the console. GopherFlow will not let you delete,
+disable or demote the last enabled admin (the API answers `409` to a delete, the
+console shows the message).
+
+Manual changes are attributed. When someone changes a workflow's state or a
+state variable from the console or the API, the `LOG` action added to that
+workflow names the user, for example `User admin manually changed state to
+Init`. A request made with an API key is named after the key's user.
+
+**Upgrading.** The release adds migration 000006, which adds a `role` column to
+`users`. Every existing user, including the seeded `admin`, becomes an Admin, so
+nothing changes for them until you set someone to Read only. On Postgres the
+migration also moves the `users` id sequence past the seeded admin, which fixes
+a duplicate key error when creating the first user on a fresh database.
+
 ## REST API
 
 GopherFlow provides a REST API for programmatic interaction with workflows. A Postman collection is available in the `postman` directory to help you get started:
 
 - **Collection File**: in the `postman/` directory
-- **API Key Authentication**: All endpoints use an `X-API-Key` header for authentication, check users tab in the web ui for the api key
+- **API Key Authentication**: All endpoints use an `X-API-Key` header for authentication, check users tab in the web ui for the api key. A key carries the role of its user: see [Users and roles](#users-and-roles)
 
 ### Available Endpoints:
 
@@ -132,9 +338,11 @@ GopherFlow provides a REST API for programmatic interaction with workflows. A Po
 2. **Create Workflow** - `POST /api/workflows`
 3. **Get Workflow Details** - `GET /api/workflows/{id}`
 4. **Get Workflow by External ID** - `GET /api/workflowByExternalId/{externalId}`
-5. **Search Workflows** - `POST /api/workflows/search`
+5. **Search Workflows** - `POST /api/workflows/search` - add `"archived": true` to search the archive
 6. **Create and Wait** - `POST /api/createAndWait` - Create a workflow and wait for it to reach specific states
-7. **Update State and Wait** - `POST /api/workflows/{externalId}/stateAndWait` - Update a workflow's state and wait for it to reach specific states
+7. **Update State and Wait** - `POST /api/workflows/{id}/stateAndWait` - Update a workflow's state and wait for it to reach specific states (`{id}` may be the numeric ID or the external ID)
+8. **Get Executors** - `GET /api/executors` - The 20 most recently active nodes with their group, worker count, queue capacity, version and the busy workers and queue depth from their last heartbeat
+9. **Restore Archived Workflow** - `POST /api/workflows/{id}/restore` - Move an archived workflow (and any archived parent) back to the live tables
 
 To use the Postman collection:
 1. Import the collection into Postman
@@ -208,7 +416,7 @@ refer to the example application:  https://github.com/RealZimboGuy/gopherflow-ex
 
 ### Specific details
 
-    go get github.com/RealZimboGuy/gopherflow@v1.9.1
+    go get github.com/RealZimboGuy/gopherflow@v1.10.1
 
 a struct that extends the base 
 ```go

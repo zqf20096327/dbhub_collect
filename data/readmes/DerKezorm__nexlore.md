@@ -6,10 +6,10 @@ work on the same folder at the same time.
 
 nexlore is one of the nex apps and looks like them: turquoise, dark and light.
 
-![The graph: folders as faint circles behind their notes, one note chosen and its links lit](docs/screenshots/graph.png)
+![The map of one space: its folders as islands, the notes as dots, one note chosen and its neighbours lit](docs/screenshots/graph.png)
 
-*The graph. Folders are bubbles; zoom in and they open to show their notes and the links between them. It is drawn
-with WebGL and stays smooth with 100,000 notes. Folders, tags or topics found in the text, at the switch on top.*
+*The map, one space at a time. Its folders are islands with their notes inside; from afar bands with the number of
+links join them, close up every link is a thin line. Folders, tags or topics found in the text, at the switch on top.*
 
 ## Screenshots
 
@@ -55,10 +55,10 @@ from one space into another that only resolve for people who may read both.*
 - **Links follow a rename.** Rename or move a note or a folder and every link to it is rewritten in the style it was
   written in, also in other spaces. Large renames rewrite their links in small parts, so nobody waits, and a server
   stopped half way carries on at its next start.
-- **The graph**, drawn with WebGL: folders are bubbles that open as you zoom in (semantic zoom), grouped by folder,
-  by tag or by topics worked out from the notes themselves. 100,000 notes stay fluid; the layout is computed on the
-  server and loaded in tiles. It shows every space you may read or only the ones you pick, and every note also
-  shows its local graph.
+- **The map** of one space, always whole in view, chosen at the top: its folders as islands with symbol, name and
+  count, notes as dots sized by their links, bands between the islands from afar and every link close up, names
+  only where they fit. Grouped by folder, by tag or by topics worked out from the notes themselves. A search flies to
+  any note, a click lights its neighbours; every note also shows its local graph.
 - **Canvases** in the open JSON Canvas format (`.canvas`, as Obsidian writes them): lay notes, text, pictures and
   links on a surface without edges, group them and join them with arrows. Notes show on their cards and open beside
   the canvas for editing, text cards are edited in place with the same editor, cards snap to each other while you
@@ -78,8 +78,8 @@ from one space into another that only resolve for people who may read both.*
   file's page lists the notes that link the PDF, with their pages.
 - **Print and PDF**: a note, or a whole folder with contents and page numbers, as a PDF set on the server (Typst),
   with a preview of the pages and the choices that matter on paper. Also through the API.
-- **Spaces, accounts and rights**: a space is a folder at the top of the vault with members who read, write or
-  manage. Links may lead into another space (`[[Team/Note]]`) and resolve only for whoever may read it. What
+- **Spaces, accounts and rights**: a space is a folder at the top of the vault, shared with people who read, edit or
+  manage it; the dialog "Share" offers every account of the server with its picture, as in every nex app. Links may lead into another space (`[[Team/Note]]`) and resolve only for whoever may read it. What
   somebody may not read does not show up anywhere, not in search, graph, backlinks or tasks, not even its title.
 - **Sign-in** by user name or mail address, with a password and optionally a second factor (codes from an
   authenticator app, recovery codes) or a passkey (at an https address, when the operator allows them), or
@@ -102,6 +102,10 @@ from one space into another that only resolve for people who may read both.*
   nexnotes may only add notes there: it sees your account and the names of those spaces, never what your notes say.
   "End access" ends the connection on both sides. The operator enters the address of nexnotes once under
   Server › Connections › Other nex apps (and allows "Connections into the local network" when it runs at home).
+- **From Immich**: photos and videos from an [Immich](https://immich.app) straight into a note or onto a canvas, at `/`,
+  the toolbar's clip, the right-click and the canvas's bar. Each is copied once as the original and kept like an uploaded
+  file (attachment folder, name from Immich, place and device taken out). The operator enters the one address of the
+  Immich under Server › Connections; everybody connects with a key of their own under My account › Connections.
 - **Public pages**: share a note or a folder as a reading page, with an expiry and a password if you like. Off until
   the operator opens it.
 - **Versions and trash**: every save is a version (bundled per session, thinned out over time), deleted files wait
@@ -231,8 +235,8 @@ Syncthing also works on, mount it and point nexlore at it:
 The container adjusts the owner of `/data` to `PUID`/`PGID` on every start, but not of a vault mounted elsewhere:
 that folder must already be writable for the user `PUID`/`PGID`.
 
-Every folder at the top of the vault is a space. A space without members belongs to the operator; invite people
-into it under Settings.
+Every folder at the top of the vault is a space. A space without members belongs to the operator; share it with
+people under Settings › Spaces.
 
 Some network shares and container mounts deliver no change notifications. Set `NEXLORE_WATCH_POLLING: "true"`
 there, or rely on the full pass every five minutes.

@@ -1,5 +1,7 @@
 # simple-memory (`sm`)
 
+![Three cards lifted out of a card-file drawer, drawn as a blueprint, with the line "memory db that can't be forgotten."](assets/banner.jpg)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust 1.99.1](https://img.shields.io/badge/rust-1.99.1-orange.svg)](rust/rust-toolchain.toml)
 [![SQLite + FTS5](https://img.shields.io/badge/SQLite-FTS5%20bundled-003B57.svg)](DESIGN.md)
@@ -129,13 +131,14 @@ sm put --kind decision --tag decided --supersedes m_01M7R3512K8Q9V4X7B2N6M3P1R \
 
 ## Agent integrations
 
-Print ready-to-merge JSON for each harness (`sm hooks print` writes no files):
+Print ready-to-merge JSON for each harness (`sm hooks print` writes no files). Codex CLI takes the MCP server through its own command:
 
 | Harness | Command | Merge target |
 |---|---|---|
 | Claude Code | `sm hooks print claude-code` | Top level of `~/.claude/settings.json`: the fragment already holds the `"hooks"` key; when `hooks` exists, add the `UserPromptSubmit` entry to it and keep the entries it holds |
 | Antigravity CLI (`agy`) | `sm hooks print agy` | `~/.gemini/config/hooks.json` |
 | Any MCP client | `sm hooks print mcp` | Top level of `.mcp.json` or client MCP config: the fragment already holds the `"mcpServers"` key; when `mcpServers` exists, add the `simple-memory` entry to it |
+| Codex CLI | `codex mcp add simple-memory -- sm mcp` | None: Codex writes `[mcp_servers.simple-memory]` to `~/.codex/config.toml` itself; check with `codex mcp list` |
 
 Example output of `sm hooks print claude-code` (a binary path that holds a space is quoted):
 

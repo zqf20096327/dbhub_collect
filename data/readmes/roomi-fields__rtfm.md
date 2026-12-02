@@ -100,11 +100,10 @@ The core plugin is dependency-free. Heavier optional extras (embedding model, PD
 
 ```
 /rtfm:install-embeddings    # FastEmbed ONNX (~85 MB), semantic + hybrid search
+/rtfm:install-gpu           # optional, NVIDIA card: faster indexing (~2.5 GB)
 /rtfm:install-pdf           # pdftext + pdfplumber (~60 MB), text and ruled tables
-/rtfm:install-pdf-full      # + marker-pdf + CPU-only torch (~1.5 GB), complex layouts
+/rtfm:install-reader        # optional, NVIDIA card: scans and tables without rules (~10 GB)
 ```
-
-The `pdf-full` install uses PyTorch's CPU-only index (no CUDA, no GPU needed) to stay around 1.5 GB instead of 5 GB.
 
 Restart Claude Code after install for the extras to be picked up.
 
@@ -267,7 +266,7 @@ RTFM works anywhere your project isn't just code:
 
 ### Search & retrieval
 - **FTS5 full-text search** — instant, zero-config, works out of the box
-- **Semantic search** — optional embeddings (FastEmbed/ONNX, no GPU needed)
+- **Semantic search** — optional embeddings (FastEmbed/ONNX, no GPU needed; an NVIDIA card is used for indexing if the GPU extra is installed)
 - **Hybrid mode** — combine both, rank by relevance score
 - **Metadata-first** — results return file paths + scores (~300 tokens), not content dumps
 - **Progressive disclosure** — agent expands only the chunks it actually needs

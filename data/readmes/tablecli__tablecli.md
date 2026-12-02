@@ -1,0 +1,168 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="tablecli" width="96" />
+</p>
+
+<h1 align="center">tablecli</h1>
+
+<p align="center">
+  A fast, light terminal UI for databases. One portable binary.
+</p>
+
+<p align="center">
+  <a href="#install">install</a> · <a href="#quick-start">quick start</a> · <a href="docs/usage.md">usage &amp; keys</a> · <a href="docs/benchmarks.md">benchmarks</a> · <a href="docs/comparison.md">comparison</a> · <a href="CHANGELOG.md">changelog</a>
+</p>
+
+---
+
+![tablecli: catalog, editor with autocomplete, results, the JSON tree and the command palette](docs/demo/demo.gif)
+
+> **Status:** 0.1.0, the first release, for macOS and Linux (Windows is a
+> preview). Everything is tested against real servers. From here on the
+> settings files and the plugin protocol stay compatible.
+
+## Why tablecli?
+
+[Harlequin](https://harlequin.sh) showed how good a SQL IDE in the terminal
+can be, and tablecli owes it a lot. tablecli exists for one reason:
+**nothing to install first**. It's a single binary (about 15 MB, no Python,
+no runtime, no virtualenv) that starts instantly and runs the same on a
+laptop, a server over SSH or a minimal container. Download it, point it at
+a database, a folder of Parquet files or an S3 bucket, and go.
+
+- 🪶 **Light on memory.** Written in Rust; results stream into a virtualised
+  grid, so a big query won't eat your RAM. [Benchmarks](docs/benchmarks.md),
+  and [how it compares](docs/comparison.md) with other terminal tools.
+- ⌨️ **Keyboard first, mouse friendly.** `:` for every command, `?` for every
+  key; click, scroll and resize anything.
+
+## Databases
+
+| Stable | Experimental | Planned |
+|---|---|---|
+| ✅ SQLite | 🧪 SQL Server | ⏳ Redis |
+| ✅ PostgreSQL | 🧪 ClickHouse | ⏳ MongoDB |
+| ✅ MySQL / MariaDB | 🧪 DynamoDB | ⏳ libSQL / Turso |
+| ✅ DuckDB (and CSV, Parquet, JSON files) | 🧪 Any ODBC source | ⏳ Cloudflare D1 |
+| ✅ Folders of data files | 🧪 S3 buckets of data files | ⏳ BigQuery |
+| | | ⏳ Snowflake |
+| | | ⏳ Trino |
+
+Experimental adapters work and are tested against real servers, but they
+are newer and less used: expect rough edges, and please report them.
+
+Adding one is [a small Rust crate](docs/adapters.md) or a
+[plugin in any language](docs/plugins.md).
+
+DuckDB comes as a separate, optional program next to `tablecli`:
+`tablecli-duckdb`, about 47 MB, because it contains the whole DuckDB engine
+(a C++ database; the tablecli code in it is about 1 MB, the S3 client
+4 MB). It runs only when you open a DuckDB database, a data file, a folder
+or a bucket, and a crash in it can't take the app down. For the lighter
+install, delete `tablecli-duckdb`: everything else works.
+
+## Features
+
+- 🗂️ **Catalog:** browse and search tables and columns; structure, keys and
+  definitions.
+- 🧭 **ER diagrams:** `:erd` draws tables and their foreign keys right in
+  the terminal, for a whole schema or a few tables; find a table, open it,
+  copy the Mermaid. Mermaid `erDiagram` files draw too, no database needed.
+- ✍️ **Editor:** highlighting, schema-aware autocomplete, formatting, vim
+  keys, history and saved queries.
+- 📊 **Results:** sort, filter, follow foreign keys, edit cells, JSON as a
+  tree, compare two results; a page per result set of a script.
+- 📁 **Files and S3:** a folder or an S3 bucket in the catalog; CSV, Parquet
+  and JSON files open like tables, partitions as one table, SQL across them.
+- 📤 **Export:** copy or save as CSV, JSON, Markdown, `INSERT`s or Parquet.
+- 🔌 **Connections:** SSH tunnels, Docker discovery, project connections
+  shared in git.
+- 🔒 **Careful with credentials:** passwords in the OS keychain, never in
+  files; read-only mode; confirmation before writes on connections marked
+  production (destructive ones on staging). Encryption follows each
+  database's own default, and tablecli warns when a remote connection
+  isn't encrypted or verified.
+- 🎨 **Themes:** dark, light, nord, gruvbox, dracula, solarized; preview
+  with `:theme`, change any colour.
+- 🤖 **Scriptable:** `tablecli db -e "select …"` prints CSV, JSON or a table.
+
+## Install
+
+macOS and Linux:
+
+```sh
+# Homebrew
+brew install tablecli/tap/tablecli
+# or the installer script
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/tablecli/tablecli/releases/latest/download/tablecli-installer.sh | sh
+# or Nix
+nix run github:tablecli/tablecli
+```
+
+Or download an archive for macOS (Apple silicon, Intel) or Linux (x86_64,
+arm64) from the [releases page](https://github.com/tablecli/tablecli/releases)
+and keep `tablecli` and `tablecli-duckdb` side by side. The macOS binaries
+aren't notarised by Apple: one downloaded with a browser may be refused
+until its quarantine mark is removed (`xattr -d com.apple.quarantine
+tablecli tablecli-duckdb`); Homebrew and the installer script don't set
+that mark.
+
+**Windows is a preview.** A build is published with every release and
+passes the automated tests, but nobody has used it by hand yet. To try
+it:
+
+```sh
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/tablecli/tablecli/releases/latest/download/tablecli-installer.ps1 | iex"
+```
+
+From source (Rust 1.95 or newer):
+
+```sh
+cargo install --locked --git https://github.com/tablecli/tablecli tablecli
+```
+
+[Building from source](docs/usage.md#building-from-source) covers the
+DuckDB and ODBC plugins and slimmer builds.
+
+## Quick start
+
+```sh
+tablecli                              # the connections picker
+tablecli --demo                       # a sample shop database to try it on
+tablecli app.db                       # a SQLite file
+tablecli postgres://me@localhost/app  # asks for the password if needed
+tablecli sales.parquet                # CSV, Parquet, JSON files, through DuckDB
+tablecli ~/data                       # a folder of data files
+tablecli s3://bucket/sales            # an S3 bucket or prefix (AWS credentials as usual)
+tablecli "local pg"                   # a saved connection, by name
+tablecli app.db -e "select * from users" > users.csv   # no TUI
+```
+
+| Key | Does |
+|---|---|
+| `:` | Command palette: every command and action |
+| `?` | Every key for where you are |
+| `Ctrl+Enter` (or `F5`) | Run the statement under the cursor |
+| `Esc` / `i` | Leave / start typing in the editor |
+| `1` `2` `3` | Catalog, editor, results |
+| `c` / `n` | Connections / new connection |
+
+Everything else, with settings and file locations, is in
+[docs/usage.md](docs/usage.md).
+
+## Contributing
+
+Start with [the architecture](docs/architecture.md). Plans are in
+[docs/plans](docs/plans/README.md), decisions in
+[docs/decisions](docs/decisions/README.md), and the
+[changelog](CHANGELOG.md) records every change and the reason for it.
+[Benchmarks](docs/benchmarks.md) come with the script that produced them.
+
+Questions and ideas: [GitHub Discussions](https://github.com/tablecli/tablecli/discussions).
+Bugs: [issues](https://github.com/tablecli/tablecli/issues).
+
+## License
+
+Licensed under either of [Apache License 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT) at your option. Unless you explicitly state
+otherwise, any contribution you submit shall be dual licensed as above,
+without any additional terms or conditions.

@@ -221,5 +221,5 @@ does not permit that. Each one leaves usql if its upstream project does not
 fix this.
 
 ```sh
-# build/install with every driver and the opt-in VoltDB driver
-$ go install -tags
+# build/install with every driver and the opt-in chai driver
+$ go install -tags c

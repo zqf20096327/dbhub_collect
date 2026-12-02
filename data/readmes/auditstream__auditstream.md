@@ -14,7 +14,7 @@ Adapters attach the actor to each query, generated triggers record changes in `a
 
 **[auditstream.dev](https://auditstream.dev)** · **[Documentation](https://auditstream.dev/docs/)** · **[Quickstart](https://auditstream.dev/docs/getting-started/)** · **[TypeScript SDK](https://auditstream.dev/docs/typescript/)** · **[Benchmarks](https://auditstream.dev/docs/evidence/)**
 
-**Status:** CLI v0.2.4 · Spec v0.2.1 (pre-1.0; breaking changes bump minor). See [Version policy](docs/handbook/releases.md#version-policy).
+**Status:** CLI v0.2.5 · Spec v0.2.1 (pre-1.0; breaking changes bump minor). See [Version policy](docs/handbook/releases.md#version-policy).
 
 ## How it works
 
@@ -43,7 +43,7 @@ brew install auditstream/tap/auditstream
 npm i -g auditstream
 
 # Docker
-docker run --rm ghcr.io/auditstream/auditstream:0.2.4 --help
+docker run --rm ghcr.io/auditstream/auditstream:0.2.5 --help
 ```
 
 - **PowerShell (Windows):** `powershell -ExecutionPolicy Bypass -c "irm https://github.com/auditstream/auditstream/releases/latest/download/auditstream-installer.ps1 | iex"`
@@ -119,30 +119,30 @@ Without it nothing is lost: later events are stored in `changes_default`, `verif
 
 ## Measured performance
 
-Capture runs in the writing transaction, so its cost depends on what limits your writes. 0.2.0 on PostgreSQL 19.0, 2026-11-29 ([raw output](bench/results/0.2.0/README.md)):
+Capture runs in the writing transaction, so its cost depends on what limits your writes. 0.2.5 on PostgreSQL 19.0, 2026-12-01 ([raw output and commands](bench/results/0.2.5/README.md)):
 
-| Single-row write | Without capture | With capture | Throughput |
+| Write, with the CPU as the limit (`tmpfs`) | Without capture | With capture | |
 | --- | ---: | ---: | ---: |
-| `UPDATE`, limited by the CPU (`tmpfs`, 4 clients) | 188,715 tps | 50,897 tps | −73 % |
-| `INSERT`, limited by the CPU (`tmpfs`, 4 clients) | 200,873 tps | 57,265 tps | −71 % |
-| `UPDATE`, limited by the disk (`fsync=on`, 16 clients) | 6,591 tps | 6,152 tps | −7 % |
+| Single-row `UPDATE`, 4 clients | 206,883 tps | 55,143 tps | −73 % |
+| Single-row `INSERT`, 4 clients | 216,185 tps | 62,683 tps | −71 % |
+| Single-row `UPDATE`, 15 columns and a 368-byte actor, 32 clients | 297,829 tps | 57,415 tps | −81 % |
+| Single-row `UPDATE` of an excluded column only (no history row) | 271,393 tps | 160,293 tps | −41 % |
+| `INSERT` of 100,000 rows in one statement | 67 ms | 414 ms | +3.5 µs per row |
+| `UPDATE` of 10,000 rows in one statement | 13 ms | 407 ms | +39 µs per row |
 
-With 10,000 rows per statement, capture adds about 4 µs per row to an `INSERT` and 24 µs per row to an `UPDATE`.
+When commits wait for the disk, the wait hides most of that. On the disk of this machine the time of a commit changes more from run to run than with capture: the medians of 12 alternating pairs are −1.4 % (`UPDATE`) and −3.5 % (`INSERT`), with single pairs from −72 % to +106 %.
 
-Measured with 0.1.0 on 2026-11-24, PostgreSQL 19.0 and PgBouncer 1.26.1 ([benchmark evidence](https://auditstream.dev/docs/evidence); the raw output was not kept):
-
-- **`tmpfs` throughput:** bulk `INSERT`/`DELETE` **`211k–213k rows/s`** and excluded-column no-op **`208k tps`** (`0` rows written).
-- **PgBouncer 1.26.1:** **`2,407,659`** pooled transactions at 8× oversubscription with **`0` actor leaks** (`comment` **`1.8×–2.4×`** faster than `set_config`).
-- **500k rows, CLI `export`, and SQL lookup through the partial hash index** (the CLI `history` does not use it yet, [#206](https://github.com/auditstream/auditstream/issues/206)): **`29.3k events/s`** JSONL / **`28.8k events/s`** redacted (`−1.8%`) and **`0.101 ms`** partial hash lookup (**`157k`** concurrent QPS).
+- **PgBouncer 1.26.1, 64 clients on 8 server connections:** 4,507,076 transactions, 0 failed, each recorded with its transport. In the 499,749 that mix `set_config` and no actor on the same connections, 0 leaks. Comments run 2.3 times as many transactions as `set_config`.
+- **500,000 events in 3 partitions, with 0.2.6 ([raw output](bench/results/0.2.6/README.md)):** `export` writes 220,638 events per second as JSON Lines (185,756 with two redacted columns). The query of `history --record-id` takes 0.113 ms in the database through the lookup index, and the CLI takes 5.7 ms (p50) with process start and connection.
 
 ## Supported versions
 
 | Target | Status | Details |
 | --- | --- | --- |
 | PostgreSQL | Supported & tested | 15 to 19 (14 reached end of life on 2026-11-12) |
-| MySQL | Evaluating | Not supported yet — PostgreSQL is the only engine today |
+| MySQL | [Demand-gated](https://auditstream.dev/docs/roadmap/#out-of-scope-and-demand-gated) | Not supported yet — PostgreSQL is the only engine today |
 | TypeScript SDK | Supported | Node.js 22.12+ (tested on 22, 24, and 26), `@prisma/client` 7.1+ (7.x; Prisma 8 after stable release), Drizzle 0.45 and 1.x |
-| Python SDK | Planned | No native SDK yet — works today via [`psycopg` and SQL comments](https://auditstream.dev/docs/python/) |
+| Python SDK | [Planned for v0.4](https://github.com/auditstream/auditstream/issues/285) | No native SDK yet — works today via [`psycopg` and SQL comments](https://auditstream.dev/docs/python/) |
 | Plain SQL | Supported | Any language or driver (Go, Ruby, Java, `psql`) via [SQL comments or `set_config`](https://auditstream.dev/docs/plain-sql/) |
 
 ## Limits
@@ -151,7 +151,7 @@ Measured with 0.1.0 on 2026-11-24, PostgreSQL 19.0 and PgBouncer 1.26.1 ([benchm
 - **CockroachDB** is unproven and unsupported.
 - **Prisma Accelerate** is not tested: [Prisma documents](https://www.prisma.io/docs/orm/prisma-client/observability-and-logging/sql-comments) that comment plugins do not receive the SQL there, not whether comments reach the database. Use transaction-local `set_config`. It [retires on December 1, 2026](https://www.prisma.io/docs/accelerate) for databases outside Prisma Postgres.
 - **AWS RDS Proxy** is not tested: [AWS documents](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy-pinning.html) that `set_config(..., true)` pins the session and names no rule about comments for PostgreSQL, so use the trailing SQL comment transport there.
-- **Single-statement bulk `UPDATE` (~15k rows/s):** updating 10,000 rows in one SQL statement runs row-by-row (`665 ms`, `+64.5 µs/row`) by design because statement-level `UPDATE` transition tables split primary-key changes; bulk `INSERT` and `DELETE` are statement-level (`211k–213k rows/s`).
+- **`UPDATE` of many rows in one statement:** about 25,000 rows per second with a 368-byte actor in a comment and 51,000 in `set_config`, because `UPDATE` is captured row by row: statement-level transition tables split primary-key changes. `INSERT` and `DELETE` are captured per statement, at 242,000 and 262,000 rows per second ([raw output](bench/results/0.2.5/workloads-memory.txt)).
 - **Bypasses:** `session_replication_role = replica` and disabled or dropped triggers bypass capture. Run `auditstream verify` to detect trigger drift.
 
 ## Documentation
@@ -187,7 +187,7 @@ Auditstream is licensed under the [MIT License](LICENSE).
 [badge-coverage]: https://img.shields.io/sonar/coverage/auditstream_auditstream?server=https%3A%2F%2Fsonarcloud.io&style=flat
 [url-sonar]: https://sonarcloud.io/project/overview?id=auditstream_auditstream
 [badge-unsafe]: https://img.shields.io/badge/unsafe-forbidden-brightgreen?style=flat
-[url-unsafe]: https://github.com/auditstream/auditstream/blob/main/Cargo.toml#L41-L42
+[url-unsafe]: https://github.com/auditstream/auditstream/blob/auditstream-v0.2.5/Cargo.toml#L44-L45
 [badge-release]: https://img.shields.io/github/v/release/auditstream/auditstream?filter=auditstream-*&style=flat&label=release
 [url-release]: https://github.com/auditstream/auditstream/releases/latest
 [badge-license]: https://img.shields.io/github/license/auditstream/auditstream?style=flat

@@ -221,7 +221,9 @@ Schema migrations run automatically on first boot — no manual migration comman
 | `DISABLE_REGISTRATION` | Block new account creation (including OAuth auto-signup). First-user setup on an empty DB is still allowed. | `false` |
 | `DISABLE_HOMEPAGE` | Redirect `/` to `/app` instead of serving the marketing landing page. For internal-only self-hosted deployments. | `false` |
 | `VIEW_ONLY_ENABLED` | View-only display links (`/view/<token>`). Each display is still off until a workspace admin turns it on. `false` removes the feature from the instance — see [View-only display access](docs/view-only-access.md). | `true` when `SELF_HOSTED=true`, else `false` |
-| `VIEW_TRUSTED_PROXIES` | Comma-separated proxy addresses/CIDRs whose `X-Forwarded-For` the view-only **network** check believes. Unset = only the TCP peer counts. | unset |
+| `VIEW_TRUSTED_PROXIES` | Comma-separated proxy addresses/CIDRs whose `X-Forwarded-For` the view-only **network** check and the [trusted networks](docs/lan-fence.md) fence believe. `cloudflare` stands for Cloudflare's published ranges. Unset = only the TCP peer counts. | unset |
+| `LAN_FENCE` | Self-hosted only: accept login-free writes (triggers, inbound hooks, room displays, staff links) only from these networks. Comma-separated CIDRs, addresses, `private` or `loopback`. Ignored on a hosted server, where each workspace sets its own. See [Trusted networks](docs/lan-fence.md). | unset (off) |
+| `LAN_FENCE_SCOPES` | Which families `LAN_FENCE` covers: any of `screens`, `automation`, `staff`, `visitors`. | `screens,automation,staff` |
 | `WIFI_ALLOW_INSECURE` | Send screens their Wi-Fi passwords over a connection that is **not** HTTPS. ⚠️ Only for an install on a LAN you trust end to end; logged at every start. See [Wi-Fi networks of a screen](docs/wifi-networks.md). | `false` |
 | `APP_URL` | Your public URL (used for Stripe callbacks and invite-accept URLs in emailed invites) | _(none)_ |
 | `JWT_SECRET` | JWT signing key, also the source of the key that encrypts saved secrets. Auto-generated into `certs/.jwt_secret` if not set. ⚠️ Changing it later signs everyone out and makes saved secrets unreadable; the server warns at boot if it changed. | _(auto)_ |
@@ -245,6 +247,7 @@ Schema migrations run automatically on first boot — no manual migration comman
 | `PRIMARY_URL` | On a replica: where writes for copied workspaces are forwarded. No default — unset, a replica is read-only. See [Scale-out](docs/scale-out.md). | unset |
 | `PRIMARY_REDIRECT` | Answer those writes with a `307` to `PRIMARY_URL` instead of proxying. Only behind one load balancer. | `false` |
 | `MCP_CORS_ORIGINS` | Browser origins allowed to call `/mcp` cross-origin, comma-separated (e.g. `http://localhost:6274` for the MCP Inspector in direct mode). Unset means no CORS on `/mcp`; native and server-side MCP clients need none. | unset |
+| `SERVER_FOLDER_ROOTS` | On-premises only: folders on this server's disk (typically a mounted Windows/SMB share) that can be synced into a library, comma-separated, optionally labelled (`Signage=/mnt/signage`). ⚠️ Every workspace on the server can pick folders under them: leave unset on a multi-tenant server. Each must be a mount point unless `SERVER_FOLDER_REQUIRE_MOUNT=false`. See [Media from an SMB share](docs/onprem-smb-share.md). | unset |
 | `PLUGINS_ENABLED` | Load the plugin system (widget types, data-source resolvers, optional routes). Off by default and invisible — see [Plugins](docs/plugins.md). | unset |
 | `PLUGINS_DIR` | Operator-installed plugins. Survives `git pull`. | `$DATA_DIR/plugins` |
 | `PLUGIN_INBOX_DIR` | Quarantine for uploaded plugin zips. Not a plugin root. | `$DATA_DIR/plugin-inbox` |

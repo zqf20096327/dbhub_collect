@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.29-gold"></a>
+  <a href="./CHANGELOG.md"><img alt="Version" src="https://img.shields.io/badge/version-v0.99.30-gold"></a>
   <a href="./LICENSE"><img alt="License" src="https://img.shields.io/badge/license-ISC-blue.svg"></a>
   <a href="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml"><img alt="Build" src="https://github.com/91zgaoge/StoryMoss/actions/workflows/build.yml/badge.svg"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg">
@@ -120,6 +120,11 @@ npm run build
 
 LOG.md`](./CHANGELOG.md)。
 
+### v0.99.30 · 日志巡检：编辑审查不再无谓熔断、导入书不再刷屏
+
+- **问题**：本机 v0.99.27 日志（11-25～12-01）里，本地编辑器审查有两次连续 3 轮被判「action JSON 解析失败：缺 type」直接熔断——它其实已经输出了完整裁决 JSON，只是没套 `{"type":"final"}` 外壳，之后只能多花两轮 LLM 走散文回退。另有一本约 190 章的导入书，因为前 185 章没有逐章摘要，每次保存都会打印 18–19 条「第 N 段数据不足」并往质量台账写同样多条重复记录。
+- **结果**：工具循环现在把含 `verdict`/`dimension_scores`/`blocking_issues` 的裸裁决直接按终态收下；分层摘要发现全书没有任何逐章摘要时只提示一条（可在数据维护运行「重算」回填）并跳过。Rust **2323/17**（+2）、tsc 0、Vitest **732/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
+
 ### v0.99.29 · 日志巡检：慢模型不再被每 30 秒重打
 
 - **问题**：本机 v0.99.27 日志里，某个模型端点变慢时健康探测会每 30 秒超时一次、连续 20 多次（11-28 24 连超时、11-27 Qwen 21 连超时），每次都阻塞探测循环 30 秒，其他模型的保活被拖后；这些超时也从未计入连续失败，永远不会触发最长 1 小时的退避。
@@ -155,7 +160,4 @@ LOG.md`](./CHANGELOG.md)。
 - **问题**：主线投影、原文语体样本/基线、前情提要（StoryBrief）、直连编审 gate 此前只在续写训练沙盒注入（训练执行器显式 `with_*`），普通创世与续写只拿到部分能力；训练出的质量改进无法进入真实创作路径。
 - **结果**：新增生产复用层——从故事大纲/CHAPTER 合同/卷纲/Blueprint 派生故事主线，从前文 scene 抽语体样本/基线（无前文退到 StyleDNA/corpus），确定性构建前情提要；genesis fastpath、单章/批量/导演续写、修订、章纲、GateRunner/后台 QC 全部接入；生产默认直连编审 JSON；genesis 自动绑定题材推荐风格 DNA；自动续写/单角色 writer 任务也注入语体样本、前情提要、红线等章号无关能力；生产写作红线 9 条。批量主线只有首章用「下一节点」，后续章用合同/卷纲 beat。训练显式字段优先，不覆盖训练 LLM brief。Rust **2299/17**（+9）、tsc 0、Vitest **732/3**、Playwright **144/5**、fmt/clippy/guard/prettier 全绿。
 
-### v0.99.22 · v0.99.21 真机验证：总分 0.734 / 口吻 7.11 / 原书差距 7.07
-
-- **结果**：本机 10 章训练报告 `018e787e`（13:20–14:12）加权 **0.734**（历轮最高：v0.99.16 0.729、v0.99.20 0.689、v0.99.17 0.7175），style **7.01**、plot **7.67**、voice **7.11**、pacing **7.17**、hooks **7.28**，承接 8.9、`reference_gap` **7.07**（最初问题轮 2.9）；编审 **6 pass / 4 revise / 0 unavailable**，质量门 3 通过 / 7 修订 / 0 降级，主线探针 9/10 ✓；10 章全部落库 2.7–3.8k 字。承接近乎无缝、145/150/151 主线节点与真实章几乎逐一对应、148「妖孽，看我法宝」/151 碑线/152 身世落地。
-- **仍未根治**：146 小梅诊室试探改村口跪求、149 玉碟敕神/宋辨经考据压成三
+### v0.99.

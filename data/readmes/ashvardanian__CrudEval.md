@@ -351,7 +351,7 @@ crud-eval-*
       Key sampling override: uniform, zipf or latest.
   --entries <N|PERCENT>                 10%
       Attempted entries per ordinary phase, a count like 20K or a share of records.
-  --time-limit <DURATION>               unset
+  --time-limit <DURATION>               none
       Time limit per ordinary phase instead of --entries, like 30s or 500ms.
   --warmup <DURATION>                   30s
       Untimed run of each ordinary phase before its timed run; 0s skips it.
@@ -362,10 +362,10 @@ crud-eval-*
   --output <DIR>                        results
       Directory for JSON reports.
   --seed <SEED>                         42
-      Seed for data and per-worker generators, or random.
+      Seed of data and per-worker generators, or random.
   --durability <POLICY>                 none
       Requested write durability: none, buffered or flushed.
-  --memory-limit <SIZE>                 the cgroup's limit
+  --memory-limit <SIZE>                 the cgroup's limit, else all RAM
       Memory the engine may use, page cache included, at most the cgroup's limit; servers get it as their container's.
   --data-model <MODEL>                  key-value
       key-value, documents or graph.
@@ -375,14 +375,14 @@ crud-eval-*
       Ascending, unique keys that ordinals index into: .i32bin, .u64bin or .uuidbin; excludes --key-type.
   --degree <N>                          8
       Outgoing graph degree, capped at the initial population minus one.
-  --calls-per-transaction <N>           unset
+  --calls-per-transaction <N>           none
       Logical operations per transaction; unset leaves boundaries to the adapter.
-  --calls-per-second <RATE>             unset
+  --calls-per-second <RATE>             none
       Aggregate scheduled operations per second across workers.
   --verify <LEVEL>                      values
       values checks payloads and structure, structure skips payload checks.
   --perf-counters                       off
-      Record worker hardware counters; Linux and the perf-counters feature only.
+      Record worker hardware counters per phase; Linux and the perf-counters feature only.
   --between-runs <POLICY>               keep
       keep, reopen, or reopen-and-drop-caches on Linux; embedded engines only.
 ```
@@ -440,7 +440,7 @@ Dropping the page cache requires Linux permissions and affects the whole host.
 It does not provide a separate process or machine for each phase.
 
 Reports are rewritten atomically after each phase.
-They contain the machine, requested configuration, engine metadata, capabilities, completed/skipped/failed phases, successful entries, missing entries, errors, processed bytes, and disk size.
+They contain the machine, requested configuration, engine metadata, capabilities, completed/skipped/failed phases, successful entries, missing entries, aborted entries, errors, processed bytes, and disk size.
 Latency is recorded in nanoseconds with p50, p90, p99, p99.9, and maximum per operation.
 The timeline counts successful entries when published, after commit for grouped transactions.
 Flush/checkpoint time is reported separately from workload time.
@@ -450,7 +450,10 @@ These snapshots are not interval-average server measurements.
 Optional `--perf-counters` requires a Linux build with the `perf-counters` feature and kernel permission to open hardware counters.
 Counters cover worker threads, excluding background engine threads and server processes.
 Missing results, failed operations, and corrupted values are distinct; failed measured phases preserve their report and produce a nonzero exit status.
-A short range near the end of the keyspace can legitimately contribute missing entries; full scans require complete coverage.
+A call that loses to a concurrent transaction writes nothing and counts its entries as aborted, and the phase continues; the summary line prints the aborted share of attempted entries.
+An aborted insert leaves its keys unwritten and an aborted delete leaves its keys alive, and the data directory's manifest keeps both across runs.
+On backends with transactions, under `--calls-per-transaction`, a conflict on any call or on the commit rolls back and aborts its whole group.
+A short range near the end of the keyspace can legitimately contribute missing entries; full scans require complete coverage, except for the keys of aborted inserts, which they count as missing.
 
 ```sh
 uv run scripts/plot.py results/ --output plots/
@@ -503,6 +506,7 @@ The key reservation lock protects publication of committed keys; an uncommitted 
 SQLite's coordinator lock covers checkpointing outside timed CRUD operations.
 
 Schema 2 reports record attempted operation latency and successful committed throughput separately.
+Schema 3 reports record `time_limit` and `warmup` in `config`, spelled like their flags, such as `30s` or `500ms`, and leave `time_limit` out when it is unset.
 Plots separate schema versions so their different measurement semantics cannot be silently combined.
 
 ## Benchmark Pitfalls

@@ -136,7 +136,7 @@ JavaScript and TypeScript client available at:
 docker run --rm -p 8089:8089 -p 8088:8088 taymour/elysiandb:latest
 ```
 
-The image ships with the Admin UI and a `HEALTHCHECK` on `/health`, which needs no credentials. The default configuration (`docker/elysian.yaml`) disables authentication and the Admin UI; mount your own file to change it:
+The image ships with the Admin UI and a `HEALTHCHECK` on `/health`, which needs no credentials and gives a starting container 6 minutes before it judges it. Load balancers use `/ready`. The default configuration (`docker/elysian.yaml`) disables authentication and the Admin UI; mount your own file to change it:
 
 ```bash
 docker run -d -p 8089:8089 -v elysian-data:/data -v $(pwd)/elysian.yaml:/app/elysian.yaml:ro taymour/elysiandb:latest
@@ -151,7 +151,7 @@ make build-admin   # optional: builds the Admin UI, embedded by the next build
 make build && ./elysiandb server
 ```
 
-`make build` stamps the binary with the version from `git describe`, returned in the `X-Elysian-Version` header and by `/stats`; outside a git checkout, from a source archive for example, it reports `dev`. A plain `cargo build` reports `dev`:
+`make build` stamps the binary with the version from `git describe`, returned on authenticated requests in the `X-Elysian-Version` header, and by `/stats`; outside a git checkout, from a source archive for example, it reports `dev`. A plain `cargo build` reports `dev`:
 
 ```bash
 cargo build --release && ./target/release/elysiandb server

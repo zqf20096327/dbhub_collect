@@ -156,8 +156,8 @@ struct User { /* fields as above */ }
 | Format | Crate | Transaction | Read across versions | Notes |
 |--------|-------|------------:|----------------------|-------|
 | JSON | `serde_json` | 1174 B (100%) | yes, bytes are unchanged | readable, any language; the one to store long-term |
-| CBOR | `ciborium` | 933 B (79%) | no, see [Upgrading](#upgrading-from-09) | self-describing, writes field names |
-| MessagePack | `rmp-serde` | 498 B (42%) | no, see [Upgrading](#upgrading-from-09) | `to_vec` writes fields as an array, `to_vec_named` keeps field names |
+| CBOR | `ciborium` | 933 B (79%) | no, see [Upgrading](docs/upgrading/0.10-to-0.11.md#serde-formats) | self-describing, writes field names |
+| MessagePack | `rmp-serde` | 498 B (42%) | no, see [Upgrading](docs/upgrading/0.10-to-0.11.md#serde-formats) | `to_vec` writes fields as an array, `to_vec_named` keeps field names |
 | postcard | `postcard` | 349 B (30%) | same version on both ends | smallest, `no_std` friendly, Rust to Rust |
 | bincode 2 | `bincode` | 361 B (31%) | same version on both ends | Rust to Rust; the crate is unmaintained, so prefer postcard in new code |
 
@@ -371,6 +371,18 @@ postgresql://user:pass@host/db?replication=database&application_name=orders-cdc&
 - `options` pins GUCs for the session. The text of a decoded `timestamptz`, date or interval follows the walsender's `TimeZone`, `DateStyle` and `IntervalStyle`, so pin them when the same value must render the same wherever it is read. `client_encoding` cannot be changed this way: the stream decodes UTF-8.
 - `PGAPPNAME` and `PGOPTIONS` are not read; of the environment variables only `PGPASSWORD` is.
 
+## Unix-Domain Sockets
+
+A `host` that starts with `/` is the directory of a Unix-domain socket, as in libpq: the server is reached at `<host>/.s.PGSQL.<port>`. Both backends accept it (libpq always did; the native backend used to look the path up as a host name).
+
+```text
+host=/var/run/postgresql user=cdc dbname=app replication=database
+postgresql:///app?host=/var/run/postgresql&replication=database
+postgresql://cdc@%2Fvar%2Frun%2Fpostgresql/app?replication=database
+```
+
+As in libpq, `sslmode` has no effect over a socket (no TLS is used, `verify-full` included), and `keepalives*` and `tcp_user_timeout` do not apply. An empty `host` still means `localhost`: libpq's default socket directory is not looked up, so name the directory.
+
 ## PostgreSQL Setup
 
 ```conf
@@ -433,6 +445,10 @@ The gap is OpenSSL's per-call bookkeeping, not crypto: with TLS, libpq spends ab
 - A reconnect that lands on a different cluster or a new timeline (failover, PITR) is rejected as a permanent error rather than resumed: an LSN is only meaningful within one cluster on one timeline. Compare the confirmed LSN against the switchpoint in `TIMELINE_HISTORY <tli>` to decide whether to resume or re-sync.
 
 - **The minimum supported Rust version is 1.88.**
+
+## Upgrading
+
+Upgrade notes are in the [`docs/upgrading`](docs/upgrading) folder, one file per version step, named `<from>-to-<to>.md`. Before moving to a new version, read the file for each step between the version you run and the one you want; for example, [0.10 to 0.11](docs/upgrading/0.10-to-0.11.md).
 
 ## Resources
 

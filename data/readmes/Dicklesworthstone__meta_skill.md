@@ -434,6 +434,10 @@ ms feedback list --skill rust-error-handling
 ms outcome rust-error-handling --success
 ms outcome rust-error-handling --failure
 
+# Recompute quality using observed outcomes and explicit feedback
+ms quality rust-error-handling --update
+ms quality --all --update
+
 # Experiments (index both source skills first)
 ms experiment create rust-error-handling --variant control --variant concise \
   --variant-skill concise=rust-error-handling-concise
@@ -446,6 +450,14 @@ ms experiment record <experiment-id> control --metric task_success=true
 ms load rust-error-handling --experiment-id <experiment-id> --variant-id control
 ms experiment conclude <experiment-id> --winner control
 ```
+
+Quality scoring reads canonical indexed packages, including archive-only skills.
+Successful uses, failed uses, and explicit feedback affect the usage component;
+loads without an outcome remain unknown. `ms quality --update` stores the new
+scores for search and recommendation filters, and reindexing retains these
+observations. The breakdown reports the observed counts, success rate, feedback
+score, and their weight. Explicit file paths can preview unindexed packages, but
+updating a registered score requires that the source match its canonical package.
 
 `--variant-skill variant=skill` binds a variant to a canonical indexed skill ID
 (aliases are resolved when the experiment is created). Unmapped variants use the
@@ -623,6 +635,8 @@ ms backup restore --latest --approve # Restore latest snapshot
 ms compile skill.spec.json --out SKILL.md  # Render a canonical spec without a workspace
 ms fmt                               # Normalize skill formatting
 ms diff skill-a skill-b              # Semantic diff
+ms version history rust-error-handling --limit 10  # Inspect archived package revisions
+ms version diff rust-error-handling <revision>     # Compare an archived revision with HEAD
 ms migrate                           # Upgrade skill spec versions
 ms prune list                        # List prunable data
 ms prune analyze                     # Analyze pruning candidates
@@ -636,6 +650,28 @@ ms validate rust-error-handling --ubs  # With static analysis
 ms test rust-error-handling          # Run skill tests
 ms update --check                    # Check for CLI updates
 ```
+
+Backups contain a self-contained database snapshot and checksums for their
+payloads. Restore validates and stages the complete snapshot before replacing
+live files, refuses to run while another database connection is open, and
+retains the previous generation with recovery paths recorded in its journal.
+Close other `ms` commands and MCP servers before restoring. Failed file
+installation attempts roll back the replacement; an interrupted restore leaves a journal
+that blocks normal store opening until the retained state is recovered.
+Automatic recovery of an interrupted restore is not implemented, and restoring
+currently requires the live `ms.db` file to exist (it may be corrupt).
+
+`ms version history` reports changes to the exact skill ID along the archive's
+first-parent history, including provenance, companion-only updates, and deleted
+packages. Use its revision IDs with `ms version diff <skill-id> <from> [to]`;
+`to` defaults to the archive's `HEAD`. Diffs show canonical metadata and block
+changes, provenance, and companion paths, hashes, and executable permissions.
+These commands inspect committed archive objects, so unsaved source edits do
+not affect the result. Aliases are not followed, which keeps retired IDs and
+their replacements independently inspectable. Missing legacy companion
+snapshots are reported as unknown (`null`), distinct from a captured empty
+package. Add `--robot` for structured history or field changes with JSON Pointer
+paths. The commands do not change versions, restore packages, or pin updates.
 
 ---
 

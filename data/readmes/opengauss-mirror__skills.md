@@ -32,11 +32,16 @@ skills/
 
 ### 测试（testing）
 
-暂无
+| Skill | 说明 |
+| --- | --- |
+| [opengauss-pr-review](skills/opengauss-pr-review/SKILL.md) | 依据 openGauss 官方规则检视 server PR，核对代码缺陷、升级兼容与测试证据 |
 
 ### 发布运维（release）
 
-暂无
+| Skill | 说明 |
+| --- | --- |
+| [opengauss-npu-index-build](skills/opengauss-npu-index-build/SKILL.md) | 构建和验证包含 GV NPU 向量索引、AGE、SPQ v2 的 openGauss CANN 镜像及安装包 |
+| [opengauss-branching-deploy](skills/opengauss-branching-deploy/SKILL.md) | 在本地、Docker 或 K8s + Supabase 环境部署并验收 openGauss 数据分支 |
 
 ### 协作文档（collaboration）
 

@@ -28,14 +28,14 @@ no shared code.
 | **Overview** | Car render, battery or fuel level, electric and total range, charging state, doors/windows/lock, climate, position, last trip and charge, 48 h chart |
 | **Trips** | Derived trips, day/month views, search, map, notes, electric and fuel use, refuel flag, cost, CSV export in the MyŠkoda app's layout for the car — BEV or PHEV (so it can be imported again), and import of the app's trip CSV (duplicate-safe) |
 | **Charges** | Sessions with energy, AC/DC, Home/Public, charging curve, cost, CSV export |
-| **Prices** | Your kWh prices (home, public AC, public DC), a fuel price per litre or kilogram, and home position; costs recalculate everywhere. Optional [evcc](https://evcc.io) link prices home charges with their real cost and solar share |
+| **Prices** | Your kWh prices (home, public AC, public DC) and a fuel price per litre or kilogram, with a price history so a past trip keeps the price of its date; a trip or a charge can carry its own price. Also home position; costs recalculate everywhere. Optional [evcc](https://evcc.io) link prices home charges with their real cost and solar share |
 | **Battery** | SoC history, charging settings and profiles, capacity estimate from charges, projected range at 100 % ([how it is computed](docs/INSIGHTS.md#projected-range)) |
 | **Fuel** | Fuel use per trip and month, average consumption, fuel cost, AdBlue range for diesels |
 | **Control** | Charging on/off, charge limit and mode, charging profiles, climate, auxiliary heater, ventilation |
 | **Statistics** | Monthly distance, electric or fuel consumption, cost split into electricity and fuel; **Charging** and **Driving** tabs with power, charge curves, destinations and heatmaps ([what they mean](docs/INSIGHTS.md)); a **Parked** tab with the battery lost while parked ([how it is computed](docs/ACTIVITY.md#parked-loss)) |
 | **Map** | Places the car stood and charged |
 | **Activity** | Day timeline (drive, charge, climate, parked) and the event list with every command ([how it reads](docs/ACTIVITY.md#the-timeline)) |
-| **Places** | Named places with radius, colour and per-place prices; visits, days, parked time and cost per place ([how places work](docs/PLACES.md)) |
+| **Places** | Named places with radius, colour and per-place prices with their own price history; visits, days, parked time and cost per place ([how places work](docs/PLACES.md)) |
 | **Settings · System** | Units, language, battery capacity, tank size and fuel unit, polling, API-key status, request budget, data parts, raw data, redacted diagnostics, a data-quality card with safe fixes and "mark as reviewed" ([details](docs/ACTIVITY.md#data-quality)) |
 
 Mate recognises the drivetrain from what the API reports (electric, plug-in hybrid, hybrid, petrol, diesel, CNG, LPG)
@@ -184,12 +184,14 @@ The API returns **one live reading per request** and a short command list. It ha
 - **Restarts do not poll early:** Mate waits the normal interval since its last request.
 - **Quota: about 20 requests per hour per car.** Parked: every 20 minutes. Charging, climatising or driving: every 5
   minutes. Settings can change the intervals, never below what Škoda allows. 4 requests stay reserved for commands and
-  *Refresh now*. Škoda's `RateLimit-*` headers are authoritative.
-- **The counter in the top bar (e.g. `15/16`)** reads *requests used in the last 60 minutes / requests available for
+  *Refresh now*. Škoda's `RateLimit-*` headers are authoritative in both directions: its quota window resets on its own
+  schedule, so it may allow more than a sliding hour of Mate's calls suggests. Mate's own log of calls is the cautious
+  fallback before the first answer, after the window Škoda described has ended, and if a header is missing.
+- **The counter in the top bar (e.g. `15/16`)** reads *requests Škoda counts as used / requests available for
   background reading*. The second number is the quota minus the commands reserve (20 − 4 = 16), so it is not "15 left":
   here one automatic read remains, and the 4 reserved requests are still free for commands and *Refresh now*. The
-  counter turns amber when no reading slot is left; Mate then waits until the oldest request ages out of the hour
-  (the status line shows when the next check happens). Details are on the **System** page.
+  counter turns amber when no reading slot is left; Mate then waits for Škoda's window to reset or the oldest request
+  to age out of the hour (the status line shows when the next check happens). Details are on the **System** page.
 - **Not offered, because the API cannot:** lock/unlock, honk/flash, wake-up, outside temperature, maintenance and
   warning lights, battery health (an estimate is shown instead), push updates, sending a destination to the car.
 - **Battery capacity** is not reported; enter it in Settings to get energy, consumption and costs. A plug-in hybrid
@@ -210,7 +212,7 @@ The API returns **one live reading per request** and a short command list. It ha
 | `COOKIE_SECURE` | off | `true` forces the `Secure` flag on the session cookie (HTTPS). |
 | `API_TOKEN` | unset | Bearer token so scripts can call the JSON API without a session. |
 | `SETUP_CODE` | generated | Your own first-run setup code; then no `setup-code.txt` is written. |
-| `DEMO` / `DEMO_CARS` | off / `1` | Fictional car(s) with 60 days of history, no account, no network. `DEMO_CARS=2` adds a second Enyaq; `DEMO_CARS=3` gives the Enyaq, a PHEV and a diesel instead. |
+| `DEMO` / `DEMO_CARS` | off / `1` | Fictional car(s) with 60 days of history, no account, no network. A dashboard login cannot be created; webhooks can be edited but nothing is sent (no deliveries, **Send test** refused); evcc and MQTT cannot be set up or tested. `DEMO_CARS=2` adds a second Enyaq; `DEMO_CARS=3` gives the Enyaq, a PHEV and a diesel instead. |
 | `MQTT_HOST`, `MQTT_PORT`, `MQTT_USER`, `MQTT_PASSWORD` | unset, `1883`, empty | Home Assistant fallback for older installs; dashboard settings win. |
 | `MQTT_PREFIX` | `skoda_mate` | Discovery and topic prefix. |
 

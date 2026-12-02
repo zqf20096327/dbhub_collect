@@ -209,7 +209,7 @@ SQLite opens SQLite only.
 - **Arch Linux / Omarchy:** the AUR packages (`tabletist-bin` and
   `tabletist`) are not published yet. Until they are, use the release
   AppImage or `.tar.gz` (see Other Linux below).
-- **macOS:** `brew install --cask igor-alexandrov/tabletist/tabletist`, or
+- **macOS:** `brew install --cask tabletist`, or
   download `tabletist-v<version>-macos-universal.dmg` from the
   [releases](https://github.com/igor-alexandrov/tabletist/releases) and drag
   Tabletist to Applications.
@@ -255,4 +255,5 @@ MariaDB and SSH integration tests against `compose.yaml`) and the release proces
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The fonts and icons Tabletist bundles keep
+their own licences, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

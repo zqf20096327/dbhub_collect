@@ -1,25 +1,26 @@
 # Shaiya GX
 
-Shaiya GX is an open-source project for building MMORPGs inspired by Shaiya.
-It provides a complete environment with a game client, **GX Server**, an
-embedded **SQLite** database, and **GX Studio**, a dedicated visual editor for
-game data and maps.
+Shaiya GX is a high-performance, open-source suite of client, server, and
+development tools inspired by Shaiya 5.4. It provides a foundation for
+building MMORPGs.
 
-GX runs natively on **Linux and Windows**, with Linux as the primary
-development platform. The client and server are written in **Go**, chosen for
-its performance and straightforward code that contributors can learn,
-modify, and maintain. The client renders with **OpenGL 4.5**.
+GX is written in Go for its readable syntax and straightforward development
+workflow. The client uses Vulkan 1.3 for cross-platform graphics, and the
+server uses SQLite as its embedded database. GX runs natively on Linux and
+Windows, with Linux as the primary development platform.
 
-[![A player exploring a village in Shaiya GX](gallery/2026-11-29-in-game.png)](gallery/2026-11-29-in-game.png)
+See the [build guide](docs/building.md) to get started. GX Studio is the
+companion editor for game data and maps.
 
-[See the screenshot gallery](gallery/README.md) ·
+![A player exploring a village in Shaiya GX](screenshot.png)
+
 [Download and play](#download-and-play) ·
 [Explore GX Studio](https://github.com/Spelunkern/GX-Studio)
 
 ## Download and play
 
-The [gx-v0.1.24 complete portable build](https://drive.google.com/file/d/1uAOxNS38L2V4eg7AlERIJ4n_dzPi8F9B/view?usp=sharing)
-bundles the Windows and Linux client, GX Server, game data, a development
+The [gx-v0.1.27 complete portable build](https://drive.google.com/file/d/10ZgxV9vWPsF_ycMKqsgvjCD7K5m0o6q4/view?usp=sharing)
+bundles the Windows and Linux clients, GX Server, game data, a development
 database for local play, and tools including GX Studio. Everything is ready
 to use after extraction. You can get started without building from source
 or setting up a separate database.
@@ -59,7 +60,8 @@ choose to use it.
 
 ## License
 
-The project is released under the permissive [BSD 3-Clause License](LICENSE).
-Keep the copyright and license notices when redistributing GX. Using the
-copyright holder's or contributors' names to endorse or promote a derived
-project requires prior written permission.
+Shaiya GX is distributed under the [BSD 3-Clause License](LICENSE). See the
+[third-party licenses and notices](THIRD_PARTY_LICENSES.md) for bundled dependencies.
+Keep the copyright and license notices when redistributing GX. Do not use
+the author's or contributors' names to brand, endorse, or promote projects
+built with this code.

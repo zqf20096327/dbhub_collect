@@ -54,7 +54,7 @@ Veri Fin 是一款仅面向 Android 的个人记账应用。没有账号、没�
 ## 核心能力
 
 - **快速记账**：支出、收入、转账，支持多级分类、多标签、图片附件、退款和周期记账。
-- **账本与资产**：多账本隔离、多币种账户、离线汇率、信用账户、净资产与余额趋势。
+- **账本与资产**：多账本隔离、多币种账户、离线汇率、信用账户、净资产、余额趋势与账户报告。
 - **预算与看板**：总预算、分类预算、按日预算、自定义预算周期，以及日常、月度、年度多维分析。
 - **可选 AI**：用自己的 OpenAI 兼容端点记账、查询账目或识别图片；AI 只生成草稿，不会静默写入。
 - **数据由你掌控**：账本保存在本地，支持加密备份、WebDAV、账单导入和本应用 CSV 导出。
@@ -71,7 +71,7 @@ Veri Fin 是一款仅面向 Android 的个人记账应用。没有账号、没�
 | 数据 | SQLite（`sqflite`）、SharedPreferences、分层数据库迁移 |
 | 备份与安全 | AES-GCM + PBKDF2、流式 ZIP、WebDAV、Android SAF |
 | AI | OpenAI 兼容端点、原生 Tool Calls、图片输入 |
-| Android 集成 | Jetpack Glance 小组件、本地通知、快捷磁贴、MethodChannel |
+| Android 集成 | 原生 RemoteViews 小组件、本地通知、快捷磁贴、MethodChannel |
 
 ## 下载
 
@@ -80,7 +80,7 @@ Veri Fin 已上架 Google Play，也可以从官网或 GitHub Releases 获取安
 - **[Google Play](https://play.google.com/store/apps/details?id=top.talyra42.verifin)**：推荐大多数用户使用，由商店按设备架构分发并自动更新；应用内隐藏「检查更新」入口。
 - **[GitHub Releases](https://github.com/LumiDesk/verifin/releases)** / **[官网](https://verifin.talyra42.top/)**：GitHub 分发版提供 `arm64-v8a` APK；应用内「检查更新」只查询 GitHub 正式版并跳转对应 Release 页面，不下载、不安装 APK。
 
-两个渠道使用同一个 `applicationId` 和同一签名，账目数据都只保存在设备本地。升级或切换渠道时可直接覆盖安装，**不要卸载旧版本或清除应用数据**；换机、重装或切换渠道前，仍建议先在「数据管理」导出备份。
+两个渠道使用同一个 `applicationId` 和同一签名，账目数据都只保存在设备本地。升级或切换渠道时可直接覆盖安装，**不要卸载旧版本或清除应用数据**；换机、重装或切换渠道前，仍建议先在「数据管理 → 本地备份」导出备份。
 
 ## 开发
 

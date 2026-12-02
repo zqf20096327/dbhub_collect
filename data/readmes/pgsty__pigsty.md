@@ -572,7 +572,7 @@ pg-meta:
 
 There are other pro, beta, or pilot modules, and there will be more coming in the future:
 
-[![SUPABASE](https://img.shields.io/badge/SUPABASE-%233FCF8E?style=flat&logo=supabase&labelColor=3FCF8E&logoColor=white)](https://pigsty.io/docs/pgsql/kernel/supabase) [![KAFKA](https://img.shields.io/badge/KAFKA-%23231F20?style=flat&logo=apachekafka&labelColor=231F20&logoColor=white)](https://pigsty.io/docs/kafka) [![MYSQL](https://img.shields.io/badge/MYSQL-%234479A1?style=flat&logo=mysql&labelColor=4479A1&logoColor=white)](https://pigsty.io/docs/mysql) [![VAULT](https://img.shields.io/badge/VAULT-%23000000?style=flat&logo=vault&labelColor=000000&logoColor=white)](https://pigsty.io/docs/vault) [![JUICE](https://img.shields.io/badge/JUICE-%2300C853?style=flat&logo=infinityfree&labelColor=00C853&logoColor=white)](https://pigsty.io/docs/juice) [![AGENT](https://img.shields.io/badge/AGENT-%236E56CF?style=flat&logo=probot&labelColor=6E56CF&logoColor=white)](https://pigsty.io/docs/agent) [![DUCKDB](https://img.shields.io/badge/DUCKDB-%23FFF000?style=flat&logo=duckdb&labelColor=FFF000&logoColor=black)](https://pigsty.io/docs/pilot/duckdb) [![KUBE](https://img.shields.io/badge/KUBE-%23326CE5?style=flat&logo=kubernetes&labelColor=326CE5&logoColor=white)](https://pigsty.io/docs/pilot/kube) [![CONSUL](https://img.shields.io/badge/CONSUL-%23F24C53?style=flat&logo=consul&labelColor=F24C53&logoColor=white)](https://pigsty.io/docs/pilot/consul) [![JUPYTER](https://img.shields.io/badge/JUPYTER-%23F37626?style=flat&logo=jupyter&labelColor=F37626&logoColor=white)](https://pigsty.io/docs/vibe/)
+[![SUPABASE](https://img.shields.io/badge/SUPABASE-%233FCF8E?style=flat&logo=supabase&labelColor=3FCF8E&logoColor=white)](https://pigsty.io/docs/pgsql/kernel/supabase) [![KAFKA](https://img.shields.io/badge/KAFKA-%23231F20?style=flat&logo=apachekafka&labelColor=231F20&logoColor=white)](https://pigsty.io/docs/kafka) [![MYSQL](https://img.shields.io/badge/MYSQL-%234479A1?style=flat&logo=mysql&labelColor=4479A1&logoColor=white)](https://pigsty.io/docs/mysql) [![JUICE](https://img.shields.io/badge/JUICE-%2300C853?style=flat&logo=infinityfree&labelColor=00C853&logoColor=white)](https://pigsty.io/docs/juice) [![AGENT](https://img.shields.io/badge/AGENT-%236E56CF?style=flat&logo=probot&labelColor=6E56CF&logoColor=white)](https://pigsty.io/docs/agent) [![DUCKDB](https://img.shields.io/badge/DUCKDB-%23FFF000?style=flat&logo=duckdb&labelColor=FFF000&logoColor=black)](https://pigsty.io/docs/pilot/duckdb) [![KUBE](https://img.shields.io/badge/KUBE-%23326CE5?style=flat&logo=kubernetes&labelColor=326CE5&logoColor=white)](https://pigsty.io/docs/pilot/kube) [![CONSUL](https://img.shields.io/badge/CONSUL-%23F24C53?style=flat&logo=consul&labelColor=F24C53&logoColor=white)](https://pigsty.io/docs/pilot/consul) [![JUPYTER](https://img.shields.io/badge/JUPYTER-%23F37626?style=flat&logo=jupyter&labelColor=F37626&logoColor=white)](https://pigsty.io/docs/vibe/)
 
 
 ----------------
@@ -582,19 +582,19 @@ There are other pro, beta, or pilot modules, and there will be more coming in th
 The v4.6.0 release baseline is PostgreSQL **18.7** and [PIG **1.11.0**](https://github.com/pgsty/pig/releases/tag/v1.11.0).
 PostgreSQL inventory parameters select the major version (`pg_version: 18`); package repositories supply minor updates.
 
-We recommend using Rocky Linux 9.8 / 10.2, Debian 12.15 / 13.7, and Ubuntu 22.04.5 / 24.04.5 / 26.04.1 for production use.
+For new deployments, we recommend Rocky Linux 10.3 / 9.9, Debian 13.8 / 12.15, or Ubuntu 22.04.5 / 24.04.5 / 26.04.1. For an offline installation, match the host to the OS minor version listed for the archive. [Offline packages](https://pigsty.io/docs/setup/offline/)
 
 Pigsty runs directly on bare Linux, and focuses on actively maintained mainstream LTS [**Linux Distributions**](https://pigsty.io/docs/ref/linux):
 
 |   Code   | Distro                  | Minor   |                      `x86_64`                       |                       `aarch64`                       |
 |:--------:|-------------------------|---------|:---------------------------------------------------:|:-----------------------------------------------------:|
-| **EL10** | RHEL / Rocky / Alma 10  | 10.2    | [`el10.x86_64`](roles/node_id/vars/el10.x86_64.yml) | [`el10.aarch64`](roles/node_id/vars/el10.aarch64.yml) |
-| **EL9**  | RHEL / Rocky / Alma 9   | 9.8     |  [`el9.x86_64`](roles/node_id/vars/el9.x86_64.yml)  |  [`el9.aarch64`](roles/node_id/vars/el9.aarch64.yml)  |
+| **EL10** | RHEL / Rocky / Alma 10  | 10.3    | [`el10.x86_64`](roles/node_id/vars/el10.x86_64.yml) | [`el10.aarch64`](roles/node_id/vars/el10.aarch64.yml) |
+| **EL9**  | RHEL / Rocky / Alma 9   | 9.9     |  [`el9.x86_64`](roles/node_id/vars/el9.x86_64.yml)  |  [`el9.aarch64`](roles/node_id/vars/el9.aarch64.yml)  |
 | **EL8**  | RHEL / Rocky / Alma 8   | 8.10    |  [`el8.x86_64`](roles/node_id/vars/el8.x86_64.yml)  |  [`el8.aarch64`](roles/node_id/vars/el8.aarch64.yml)  |
 | **U26**  | Ubuntu 26.04 (resolute) | 26.04.1 |  [`u26.x86_64`](roles/node_id/vars/u26.x86_64.yml)  |  [`u26.aarch64`](roles/node_id/vars/u26.aarch64.yml)  |
 | **U24**  | Ubuntu 24.04 (noble)    | 24.04.5 |  [`u24.x86_64`](roles/node_id/vars/u24.x86_64.yml)  |  [`u24.aarch64`](roles/node_id/vars/u24.aarch64.yml)  |
 | **U22**  | Ubuntu 22.04 (jammy)    | 22.04.5 |  [`u22.x86_64`](roles/node_id/vars/u22.x86_64.yml)  |  [`u22.aarch64`](roles/node_id/vars/u22.aarch64.yml)  |
-| **D13**  | Debian 13 (trixie)      | 13.7    |  [`d13.x86_64`](roles/node_id/vars/d13.x86_64.yml)  |  [`d13.aarch64`](roles/node_id/vars/d13.aarch64.yml)  |
+| **D13**  | Debian 13 (trixie)      | 13.8    |  [`d13.x86_64`](roles/node_id/vars/d13.x86_64.yml)  |  [`d13.aarch64`](roles/node_id/vars/d13.aarch64.yml)  |
 | **D12**  | Debian 12 (bookworm)    | 12.15   |  [`d12.x86_64`](roles/node_id/vars/d12.x86_64.yml)  |  [`d12.aarch64`](roles/node_id/vars/d12.aarch64.yml)  |
 
 

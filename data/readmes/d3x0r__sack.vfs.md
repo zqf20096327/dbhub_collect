@@ -257,7 +257,19 @@ that `module://` support was added.  TODO: Fix stall, workaround, use `module://
 ---
 
 ## Changelog
-- 1.3.134(in progress)
+- 1.3.135(in progress)
+   - JSOX: read an object or array used as an object key -- `map{{id:1}:x}`, `map{[1,2]:x}`.  The parser hands the key's text up with a new `bNameIsComplex` flag and the addon parses it as a document of its own; previously `map{{id:1}:x}` came back as a circular `Map(0)` and `map{[1,2]:x}` was rejected, so a Map the JS library wrote could not be read back here.  A type that accepts such a key is required -- a plain object would turn it into `[object Object]`, which is what the syntax exists to replace.
+   - JSOX: fixed an array as the value under a key in a `map` arriving empty (`map{x:[7,8]}` gave `'x' => []`); the elements were filled in after the array had been read back out of the Map by property name, which a Map entry is not.
+   - JSOX: fixed `Tag{}` -- a tag with nothing between the brackets -- producing no value.  An empty body cannot be a class definition, since a definition with no fields names nothing, so it is read as a tagged object with no fields: `map{}` (how an empty Map is written) came back as "Pending value could not complete", and in a stream `foo{a:1} foo{}` quietly delivered only the first value.
+   - JSOX: `stringify` now writes a `Map` key that has no text form of its own -- an object, an array, a boolean, a BigInt -- instead of failing in the field-name code.
+   - JSOX: a tag ahead of an object or array used as a key is part of that key: `map{tag{a:1}:x}`, `map{ref[1]:x}`, `map{ab[AAA]:x}`.  The key's text is collected from the bracket, and the bracket alone started it, so a tag defeated it and the bracket opened a value instead -- `map{tag{a:1}:5}` failed as a duplicate colon, and the other two silently came back as empty Maps.  A reference used as a key now says so: the text is parsed as a document of its own, and there is no outer document there for the path to point into.
+   - Lists grow by doubling instead of by a fixed 8 slots, so a list that keeps growing is reallocated and copied O(log n) times rather than every 8 items.  A list that never passes 8 items -- most of them -- is unchanged.
+   - JSON6: fixed a parse state leaked by every `JSON6.parse()`.  The parser is kept with the message it produced and released by `json6_dispose_message()`, but `json_dispose_message()` was called instead, which frees the message and leaves the parser pending -- so a loop of parses accumulated one parse state each, until `Create view of file for memory access failed` / `Failed to expand space`.  The number benchmarks could not finish; they now run in full.  Also disposes the message on the `Multiple values would result` path, which disposed nothing at all.
+   - JSON, JSON6, JSOX and VESL: a parse state taken from the pool now clears the string gatherer's own state -- the escape, hex, unicode-wide and octal flags that have to live across a `write()` that splits a string.  A document that ended part-way through an escape poisoned the next parse to reuse that state, so a plain `"\n\r"` could come back as the fault `parsing hex of \x`.  Nothing showed this while a finished state was never returned to the pool, since every parse then got untouched memory.
+   - `json6_get_message_parser()` returned the list node cast to a parse state, where the node's first member is the message rather than the state.  It has never had a caller.
+   - JSON, JSON6, JSOX and VESL: fixed a leak of one accumulator per unclosed container level in a document that fails to parse.  A document that ends inside an object or array leaves the enclosing levels' accumulators parked on their parse contexts, since the close that would have restored them never came; the dispose popped those contexts without freeing them, so `{a:{a:{a:` leaked three datalists every time it was parsed.  50,000 failed parses cost 62MB (JSON6), 51MB (JSON) and 42MB (JSOX) and climbed without limit; memory now plateaus.
+   - `system.dumpMemory( verbose, filename )` reads the filename from the second argument.  It read the first -- the verbose flag -- and stringified it, so `dumpMemory( false, "heap.txt" )` wrote the dump to a file named `false` in the working directory and the name given was never used.  The `Utf8Value` holding it was also never released.
+- 1.3.134
    - Took some time to stress test and debug corner cases in networking.
    - Implemented HTTP 1.1 streaming request API.
    - Improved performance; enabled TCP no delay on websocket connections; cache alignment and spin lock scheduling improvements on concurrent HTTP requests.
@@ -273,6 +285,7 @@ that `module://` support was added.  TODO: Fix stall, workaround, use `module://
    - Windows builds of libssh2 now use the bundled LibreSSL instead of WinCNG; WinCNG offered no key exchange current OpenSSH (10.x) accepts and could not load OpenSSH-format RSA keys.
    - Fixed SSH receive-buffer rotation that duplicated a buffer and overwrote unread data once more than one read was queued (corrupted streams, then a 100% CPU spin); a session read error no longer spins.
    - Fixed SSH sessions leaving received bytes unprocessed until more data arrived (libssh2 was fed one 4K read at a time, and stops after a short read); the end of a stream - last data, EOF, close - could stall indefinitely, especially with chacha20-poly1305.
+   - Fixed escaped carriage return as a escaped newline JSON6 and JSOX.
 - 1.3.133
    - Added `getRoot` export utility that can find the root package.json.
    - Added program name to task information in task manager.  Program name support is used for process exit signal generation.
@@ -293,45 +306,4 @@ that `module://` support was added.  TODO: Fix stall, workaround, use `module://
    - enableExitSignal() deadlocks on linux; bypass feature.  Process control signals are better handled in other ways on not-Windows.
    - throw exception when socket open fails (instead of just logging state)
    - improve JSOX error reporting.
-- 1.3.130
-   - Found connector number for display info, so can specify literal port now.
-   - Get display name information for displays.
-   - Fix error getting monitor info.
-   - Add bypass for linux exit signal support which has a potential deadlock.
-   - Fix SQL date conversion when ODBC fails to convert 0 date to null.
-- 1.3.129
-   - Fix failure to build on *nix from updated COM port features.
-- 1.3.128
-   - Fix thread local initialization of file system interfaces.
-- 1.3.127
-   - fix potential internal error checking for directory existance.
-- 1.3.126
-   - Add method to expand a path name with symbolic character to full name.
-- 1.3.125
-   - Add get root filesystems call.
-- 1.3.124
-   - added slab-array and bloom-n-hash utilities
-   - separated object-storage to a separate module to include (reduce required initial parsing)
-   - Added monitor name to windows task getDisplay call.
-   - Fixed network deadlock processing a request on socket that closes while in process.
-   - Fixed potential network out-of-order read.
-   - Added file creation and last written timestamps to result of vfs dir().
-   - Added COM port ability to reset the logical port.
-- 1.3.123
-   - Apply actual fix for libressl clang windows build.
-- 1.3.122
-   - Add to windows WIFI interface to allow scripts to monitor, connect, and disconnect the wifi device given existing configurations.
-   - Protect against null tick callback.
-   - Improve windows system tray icon interface; allow changing the text of menu items after creating them, apply check mark to menu items, sort the items so the program name is on top and exit is last.
-   - Add ability to set program name, which affects what the default system tray icon title is.
-   - Improve windows keyboard/mouse interface to support multiple instances of the event handlers.
-   - Improve COM port interface to get more information about the COM port.
-   - Restore ability to open second listener for any address to listen on ::0 and 0.0.0.0.  Otherwise the listener will listen to only the specified address.
-   - Updated libssh2, libressl.
-   - Improve HTTPS hosting with multiple certificates.
-- 1.3.121
-   - Implements interface compatible with isolated-vm.
-   - Adds some utility functions to support isolated-vm; setTimeout and setInterval for examples.
-   - Fixes some small limits of set size in SACK threads; migrate small dynamic object THREAD_EVENT to a set managed object.
-   - Fixes some client HTTP requesting.
 - More in [CHANGELOG.md](CHANGELOG.md)

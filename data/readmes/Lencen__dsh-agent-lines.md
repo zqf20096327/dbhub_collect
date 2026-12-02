@@ -6,7 +6,7 @@
 
 GitHub: [Lencen/dsh-agent-lines](https://github.com/Lencen/dsh-agent-lines)
 
-> 当前发布：v0.14.3（2026-11-27；回退位 v0.14.2）——0.14.3 = 页面加载期不再误报「没有数据」+ KNOWN_ISSUES 增加「叫醒不生效」的自救说明，详见 CHANGELOG；回退位 v0.14.2（默认视图移除示意数据 + 门禁参数 fail-closed）。
+> 当前发布：v0.15.1（2026-12-02；回退位 v0.15.0）——0.15.1 = 三处可见变化（卡死可见 / 对方忙时不再白等 / 心跳不再白写）+ 13 条判据缺陷修复；详见 CHANGELOG；回退位 v0.15.0（叫醒/重启/投递三态 + 机制台账随包 + 基线棘轮）。
 
 > DeepSeek Harness 社区插件，不是 DeepSeek 官方产品。
 
@@ -28,7 +28,7 @@ DSH 的 super agent 平替插件。
 - **关键约束**：只有 `createFrom` 线（且 `allowCreate: true`）能调用 `line_create`；**worker profile 不要开 `allowCreate`**；一个 Session 同时只有一个 writer；不要在另一个 DSH 进程打开线 Session（会 `session/writer-held`）。
 - **零配置行为**：未绑定根会话可调用 `line_claim_manager({ confirm: "bind-manager" })` 自行绑定（需 `allowClaim: true`，零配置下默认开启）。
 - **投递语义**：至少一次；幂等权威是 DSH 的 `requestId`；失败态可查可救（`line_messages` / `line_trace` / `line_redeliver`），**ack 超时只报数不自动重投**。
-- **AI 操作契约**：[AGENTS.md](AGENTS.md)（配置字段、27 个工具、`line_status` 字段、硬性约束）；设计思想：[docs/PHILOSOPHY.md](docs/PHILOSOPHY.md)｜[网页版](https://lencen.github.io/dsh-agent-lines/philosophy.html)。
+- **AI 操作契约**：[AGENTS.md](AGENTS.md)（配置字段、28 个工具、`line_status` 字段、硬性约束）；设计思想：[docs/PHILOSOPHY.md](docs/PHILOSOPHY.md)｜[网页版](https://lencen.github.io/dsh-agent-lines/philosophy.html)。
 
 ## 阅读顺序（先看哪一页）
 
@@ -196,7 +196,22 @@ L1 管理线会话（用户只说目标）
 
 ## 版本能力与业务场景
 
-### 0.14.3：页面加载期不再误报空数据 + 自救说明（候选）
+### 0.15.1：卡死能看见、对方忙时不再白等、心跳不再白写（已发布 2026-12-02）
+
+- 卡死可见：`line_list` / `line_status` 新增派生 `turn.turnState` —— `thinking` / `stuck` / `idle` / `unknown`（显式不可判，不猜）；阈值 `turnStuckThresholdMs`（默认 120000，env `DSH_LINE_TURN_STUCK_MS` 可覆盖）；零迁移。
+- 忙时不白等：`session/agent-busy` 走短退避，`busyBackoffMs` 默认 5000、`busyRetryBudgetMs` 默认 120000 —— 连续忙 2 分钟内每 5 秒重试、不判死，超时转终态并记录原因。
+- 心跳不白写：距上次成功续约不足 `leaseTtlMs/3`（默认 10 秒）跳过写入，跳过次数有计数出口日志；心跳失败不节流，下一 tick 必重试。
+- 无 schema / protocol 变更；工具数 **28**（与 0.15.0 相同，无增减）；schema v15、protocolVersion 0.4 不变。
+
+### 0.15.0：叫醒不再假成功、发送带投递三态 + 机制台账随包（已发布 2026-12-01；npm 周四）
+
+- `line_wake` 三种结果分开：真唤醒 / 需要重启（给出原因码）/ 本来就醒着；`already` 只表示重复调用，当前状态看 `action`。
+- 新增第 28 个工具 `line_restart`：Session 丢了或租约不在本实例时重建新 Session；已经在跑时返回 `action:'none'` 且不建会话。
+- `line_send` 恒返回 `delivery`（`pending`/`deferred`/`refused`）与 `targetLeaseLive`/`targetLive`；**目标不存在由抛 `LINE_NOT_FOUND` 改为 `refused`+`reason:'not-found'`**（契约变更，调用方需同时判断 `delivery`）。
+- 明确 `last_seen`（step 边界）与 `lastActivityAt`（消息层）不可互推；本版不提供「当前 turn 已持续多久」，只能看 `health`/`stalledForMs`。
+- 本版无数据库结构变化；schema v15 / protocolVersion 0.4 不变。
+
+### 0.14.3：页面加载期不再误报空数据 + 自救说明（已打 tag，npm 待发）
 
 - 页面在数据尚未就绪时不再短暂显示空态（改为「数据已就绪」判定，不用固定时长猜测）；看板回归测试改为等事实，重试次数单列上报，不隐藏。
 - KNOWN_ISSUES 增加 K10：一条线实际没在运行时，叫醒命令可能「看起来成功」，临时办法是先休眠这条线、再叫醒它。
@@ -699,14 +714,14 @@ claim 不会对每个新会话自动执行：需要用户明确要求，或运�
 
 - 不能把 Session 迁移到不同目录（`line_move_workspace` 只在 Session cwd 与 workspace path 完全一致时可挂载）；换人用 `line_handoff` / `line_rebind` / `line_create({ replace: true })`。
 - 多线是同进程多 Session，不是进程隔离。
-- 一个插件实例只支持一个 manager/团队；同一个 DSH 进程里同时跑开发、小说等多个团队不支持；独立 profile/DB 只是临时 workaround，不是产品模型。
+- 一个插件实例只支持一个 manager/团队。**这是产品决策，不是待补的缺口**（2026-12-01 拍板：插件不做多团队、不做 `team_id` 命名空间）：要多团队就开多个 DSH 进程，各自独立 profile/DB —— 这是官方支持的用法，不是 workaround。
 - 没有 `line_delete`；建线会产生持久行，测试也会留下真实记录。
 - 空白线 Session 可能需要第一条任务后才落盘。
 - 一个 Session 只能有一个 writer；不要从另一个 DSH 进程打开线 Session。
 
 ## 状态
 
-当前发布 `0.14.3`（2026-11-27；回退位 `0.14.2`）（维护期）。请同时锁定 DSH 与插件版本；升级前读 CHANGELOG / KNOWN_ISSUES。
+当前发布 `0.15.1`（2026-12-02；回退位 `0.15.0`）（维护期）。请同时锁定 DSH 与插件版本；升级前读 CHANGELOG / KNOWN_ISSUES。
 
 ## 致谢
 

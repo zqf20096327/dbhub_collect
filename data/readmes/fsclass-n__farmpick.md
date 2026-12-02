@@ -1,5 +1,7 @@
 # farmpick
 
+### 👉 [포트폴리오 바로가기 — https://fsclass-n.github.io/farmpick/](https://fsclass-n.github.io/farmpick/)
+
 **AI 이미지 진단 × K-AI 데이터 분석 기반 농작물 병해충 진단 관리 플랫폼**
 
 농작물 생육 사진을 AI(Gemini Vision)가 분석해 병해충 · 신뢰도 · 중증도 · 방제법을 추천(Pick)하고,

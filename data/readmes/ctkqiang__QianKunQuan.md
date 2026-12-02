@@ -5,7 +5,8 @@
 ![Go](https://img.shields.io/badge/Go-1.25+-00ADD8?style=flat-square&logo=go)
 ![Version](https://img.shields.io/badge/Version-2.0.0--redteam-red?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
-![Platform](https://img.shields.io/badge/Platform-macOS%20|%20Linux%20|%20Windows-lightgrey?style=flat-square)
+![Platform](https://img.shields.io/badge/Platform-macOS%20|%20Linux%20|%20Windows%20|%20Android%2FTermux-lightgrey?style=flat-square)
+![CGO](https://img.shields.io/badge/CGO-not%20required-success?style=flat-square)
 ![China](https://img.shields.io/badge/Made%20with-❤️%20in%20China-red?style=flat-square)
 
 **🔴 红队侦察作战平台 | Red Team Reconnaissance Framework**
@@ -46,10 +47,17 @@
 
 ---
 
+## 🖥️ 界面预览
+
+![乾坤圈端口扫描仪表盘](docs/demo.png)
+
+> `qiankunquan scan -t localhost -p common` 的真实输出：
+> 终端自适应宽度、颜色、按服务语义分组，并按需展示 banner / CVE 详情。
+
 ## ✨ 核心功能
 
 ### 🔍 侦察模块
-- **端口扫描**：高并发TCP扫描，自动识别服务+版本+CVE
+- **端口扫描**：高并发TCP扫描，自动识别服务+版本+CVE；实时进度行 + 分组仪表盘输出
 - **Web侦察**：目录爆破（300+敏感路径）+ CMS识别 + WAF检测 + 技术栈识别
 - **子域名枚举**：DNS爆破 + HTTP存活探测（200+常见前缀字典）
 - **全量侦察**：一键执行 子域名→端口→Web→漏洞→攻击路径→报告
@@ -80,14 +88,77 @@
 ### 安装
 
 ```bash
-# 从源码编译（推荐）
+# 从源码编译（推荐，纯 Go，无需 CGO/clang）
 git clone https://github.com/ctkqiang/QianKunQuan.git
 cd QianKunQuan
-go build -o qiankunquan cmd/main.go
+make build          # 等价于 CGO_ENABLED=0 go build -o qiankunquan ./cmd
 
 # 验证安装
-./qiankunquan
+./qiankunquan --version
+./qiankunquan env
 ```
+
+不安装也可以直接跑（仓库根目录与 cmd/ 下都有入口）：
+
+```bash
+go run . scan -t localhost -p common
+go run main.go scan -t localhost -p common
+go run ./cmd scan -t localhost -p common
+make run ARGS="scan -t localhost -p common"
+```
+
+> 依赖说明：CVE 数据库使用 `modernc.org/sqlite`（纯 Go 实现），
+> 因此编译时不需要 gcc/clang，`CGO_ENABLED=0` 的二进制也完整支持 CVE 检测，
+> 可以直接拷到 Termux、Alpine 等没有 glibc 的环境运行。
+
+### 数据目录
+
+运行时数据（CVE 数据库、feed 缓存）不再写死在当前目录，按以下优先级解析：
+
+| 优先级 | 位置 |
+|:---|:---|
+| 1 | `--data-dir <路径>` |
+| 2 | 环境变量 `QIANXUNQUAN_DATA_DIR` |
+| 3 | Termux：`$PREFIX/var/lib/qiankunquan` |
+| 4 | `$XDG_DATA_HOME/qiankunquan` |
+| 5 | `~/.local/share/qiankunquan` |
+| 6 | 兜底：`./.qiankunquan` |
+
+`qiankunquan env` 会打印最终解析结果与来源，排查“数据写到哪了”非常方便。
+
+### 📱 Termux / Android 安装
+
+```bash
+# 方式一：从源码编译（推荐）
+pkg install -y golang git
+git clone https://github.com/ctkqiang/QianKunQuan.git
+cd QianKunQuan
+./scripts/install-termux.sh     # 安装到 $PREFIX/bin/qiankunquan
+
+# 方式二：直接下载 Release 里的 android-arm64 二进制
+curl -L -o $PREFIX/bin/qiankunquan \
+  https://github.com/ctkqiang/QianKunQuan/releases/latest/download/QianKunQuan-android-arm64
+chmod +x $PREFIX/bin/qiankunquan
+
+# 验证
+qiankunquan env
+qiankunquan scan -t 127.0.0.1 -p top100
+```
+
+手机端要点：
+- 不需要 clang，`CGO_ENABLED=0` 即可完整工作；
+- 数据默认落在 `$PREFIX/var/lib/qiankunquan`，不占共享存储；
+- 手机 CPU 弱，建议 `-p top100` 或 `-p common`，并把线程数降到 `-th 50`；
+- 内置 DNS 回退：系统解析失败时自动改用 `$PREFIX/etc/resolv.conf`（可用
+  `QIANXUNQUAN_RESOLV_CONF` 指定），并用解析到的 IP 扫描；
+- 详细说明见 [docs/TERMUX.md](docs/TERMUX.md)。
+
+### 文档
+
+| 文档 | 内容 |
+|:---|:---|
+| [docs/USAGE.md](docs/USAGE.md) | 全部子命令与参数说明 |
+| [docs/TERMUX.md](docs/TERMUX.md) | Termux / Android 安装与排障 |
 
 ### 一键全量侦察（最常用）
 
@@ -157,6 +228,9 @@ go build -o qiankunquan cmd/main.go
 # 对目标快速扫描并生成攻击路径
 ./qiankunquan attack -t example.com
 
+# 整个网段一起分析（每条路径会标注来源主机）
+./qiankunquan attack -t 192.168.1.0/28
+
 # 从扫描结果文件生成
 ./qiankunquan attack -i scan_result.json -o attack.md -f markdown
 
@@ -196,26 +270,39 @@ go build -o qiankunquan cmd/main.go
 | `attack` | 攻击路径推荐 | `qiankunquan attack -t target.com` |
 | `report` | 红队报告生成 | `qiankunquan report --full -t target.com` |
 | `update` | 更新漏洞数据库 | `qiankunquan update` |
+| `env` | 运行环境/数据目录/构建信息 | `qiankunquan env -f json` |
+| `version` | 版本与构建信息 | `qiankunquan version` |
 
 ### 端口预设
 
 | 预设 | 说明 |
 |:---|:---|
-| `common` | 常见端口（~70个，默认） |
-| `top100` | Nmap Top 100 |
-| `top1000` | Nmap Top 1000 |
-| `full` | 全端口 1-65535 |
+| `common` | 常见服务端口（~53 个，默认） |
+| `top100` | 最常见的 100 个 TCP 端口 |
+| `top1000` | 1-1024 全端口 + 常用高位端口（共 1104 个） |
+| `full` / `all` | 全端口 1-65535 |
 | `22,80,443` | 自定义端口 |
 | `1-1000` | 端口范围 |
 
+目标支持单主机、域名、URL、CIDR、IP 段与逗号组合：
+
+```bash
+./qiankunquan scan -t 192.168.1.0/24 -p top100      # CIDR：展开 256 台
+./qiankunquan scan -t 10.0.0.10-20 -p 22,3306        # IP 段
+./qiankunquan scan -t "10.0.0.1,example.com" -p 80   # 多目标
+./qiankunquan scan -t 10.0.0.0/16 --max-hosts 512    # 提高/限制展开上限（默认 1024）
+```
+
 ### 扫描模式
 
-| 模式 | 说明 |
-|:---|:---|
-| `default` | 默认速度 |
-| `fast` | 快速模式（高并发） |
-| `sneaky` | 隐蔽模式（低速率） |
-| `deep` | 深度模式（含banner提取） |
+| 模式 | 超时 | 线程 | 说明 |
+|:---|:---|:---|:---|
+| `default` | 3s | 200 | 默认速度 |
+| `fast` | 2s | 500 | 快速模式（高并发，牺牲精度） |
+| `sneaky` | 8s | 10 | 隐蔽模式（低速率，模拟正常流量） |
+| `deep` | 5s | 100 | 深度模式（慢扫描，含 banner 提取） |
+
+显式传入的 `-T/--timeout` 与 `-th/--threads` 优先于模式预设。
 
 ---
 
@@ -241,40 +328,88 @@ QianKunQuan/
 │   │   ├── exploit_db.go            # 漏洞利用数据库
 │   │   ├── fingerprints.go          # CMS/WAF指纹库
 │   │   └── port_services.go         # 端口服务映射
-│   ├── cvedb/                       # CVE数据库
+│   ├── cvedb/                       # CVE数据库（纯 Go SQLite，无 CGO）
+│   ├── appdir/                      # 数据目录解析（Termux/XDG 适配）
+│   ├── appinfo/                     # 运行环境信息（env 子命令）
+│   ├── target/                      # CIDR/IP段/多目标展开
 │   └── utils/                       # 工具函数
 ├── pkg/
 │   └── cli/
 │       ├── parser.go                # CLI参数解析（子命令架构）
+│       ├── modes.go                 # 扫描模式（fast/sneaky/deep）
 │       └── output_formatter.go      # 输出格式化
+├── scripts/
+│   └── install-termux.sh            # Termux 一键安装
+├── Makefile                         # 构建/测试/交叉编译入口
 └── config/
-    └── config.yaml                  # 配置文件
+    └── config.yaml                  # 配置文件示例
 ```
 
 ---
 
 ## 🎨 输出示例
 
-### 端口扫描输出
+### 端口扫描仪表盘（终端自适应宽度 + 颜色）
 
 ```
-📡 乾坤圈端口扫描器 2.0.0-redteam
-══════════════════════════════════════════════════════
-目标: 192.168.1.1
-状态: 在线 (192.168.1.1)
+  🪷 乾坤圈 · 端口侦察                                        2.0.0-redteam
+  ────────────────────────────────────────────────────────────────────────
 
-📊 端口状态统计: 开放(6) | 过滤(2) | 关闭(92)
+  目标  localhost                        耗时  2.49s
+  端口  common · 53 个                   并发  200 线程 · 3s 超时
+  状态  在线 (::1)                       模式  default
 
-🔍 端口扫描结果:
-────────────────────────────────────────────────────────
-端口      状态        服务          版本        CVE信息      风险等级
-22/tcp    🟢 开放     ssh           8.2p1       -            ⚪ -
-80/tcp    🟢 开放     http          1.1         -            ⚪ -
-443/tcp   🟢 开放     https         2.0         -            ⚪ -
-3306/tcp  🟢 开放     mysql         8.0.32      CVE-2023...  🔴 高
-6379/tcp  🟢 开放     redis         -           -            ⚪ -
-8080/tcp  🟢 开放     http-proxy    -           -            ⚪ -
+  开放 9  ·  过滤 0  ·  关闭 44  ·  漏洞 0  ·  风险 低
+  ███████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  17% 开放率
+
+  ▎ 开放端口 · 9
+
+    ◆ 远程访问 (1)
+         22/tcp  ssh                 2.0                 ●
+                 SSH-2.0-OpenSSH_10.5
+
+    ◆ Web 服务 (2)
+       5000/tcp  flask               -                   ●
+       8080/tcp  http-proxy          1.1                 ●
+                 HTTP/1.1 501 Unsupported method ('GET') Server: BaseHTTP/0.6 …
+
+    ◆ 数据库 (4)
+       3306/tcp  mysql               9.7.1               ●
+       5432/tcp  postgresql          -                   ●
+       6379/tcp  redis               8.8.0               ●
+                 # Server redis_version:8.8.0
+       9200/tcp  elasticsearch       -                   ●
+
+    ◆ 文件共享 (1)
+        445/tcp  smb                 -                   ●
+
+    ◆ 基础设施 (1)
+         53/tcp  dns                 -                   ●
+
+  ────────────────────────────────────────────────────────────────────────
+  ✓ 未发现已知 CVE 漏洞
+  ↪ 下一步  qiankunquan vuln -s ssh,dns,smb,mysql
+  ↪ 深挖    qiankunquan scan -t localhost -p top1000 -f json -o result.json
 ```
+
+有 CVE 时端口行会变成风险徽章，并在下方展开前 3 条漏洞：
+
+```
+       6379/tcp  redis               8.8.0               严重
+                 ├─ CVE-2022-0543 · CVSS 10.0 · 严重 · Redis Lua sandbox escape
+                 └─ CVE-2021-41099 · CVSS 8.8 · 高 · Integer overflow in SETRANGE
+```
+
+界面相关环境变量：
+
+| 变量 | 作用 |
+|:---|:---|
+| `NO_COLOR` / `QKQ_COLOR=never` | 关闭颜色（默认在非 TTY 或 `TERM=dumb` 时自动关闭） |
+| `QKQ_COLOR=always` | 强制着色（如输出到 `less -R`） |
+| `QKQ_WIDTH=80` | 手动指定渲染宽度（默认按终端列数自动适配，58-200） |
+| `QKQ_PROGRESS=always/never` | 强制开关扫描时的实时进度行（默认仅 TTY 且非 `-v` 时显示） |
+
+JSON / CSV 输出保持机器可读，不受 UI 影响。
 
 ### 漏洞利用索引输出
 
@@ -337,18 +472,24 @@ SSH | FTP | SMB | MySQL | Redis | MongoDB | Elasticsearch | PostgreSQL | Oracle 
 
 ### 环境要求
 - Go 1.25+
-- SQLite3（CVE数据库）
+- 不需要 CGO/clang（SQLite 为纯 Go 驱动 `modernc.org/sqlite`）
 
 ### 编译与测试
 
 ```bash
-# 编译
-go build -o qiankunquan cmd/main.go
+make build          # 编译（CGO_ENABLED=0）
+make test           # 单元测试
+make vet            # 静态检查
+make fmt            # gofmt
+make release        # 交叉编译 linux/darwin/windows/android 到 dist/
+make install-termux # 在 Termux 中安装到 $PREFIX/bin
+```
 
-# 运行测试
+等价的手工命令：
+
+```bash
+CGO_ENABLED=0 go build -trimpath -o qiankunquan ./cmd
 go test ./...
-
-# 静态检查
 go vet ./...
 ```
 
@@ -391,8 +532,8 @@ go vet ./...
 ### 场景1：快速打点
 
 ```bash
-# 对一个C段快速扫描常见端口
-./qiankunquan scan -t 192.168.1.0 -p common -m fast -th 500
+# 对一个 C 段快速扫描常见端口（CIDR 直接展开）
+./qiankunquan scan -t 192.168.1.0/24 -p common -m fast -th 500
 
 # 发现Web服务后立即Web侦察
 ./qiankunquan web -u http://192.168.1.100

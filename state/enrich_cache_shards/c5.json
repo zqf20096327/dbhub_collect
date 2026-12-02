@@ -4,7 +4,7 @@
   "commit_90d": 0,
   "rel_ver": "5.4",
   "rel_pub": "2023-09-29",
-  "rel_days": 1159,
+  "rel_days": 1160,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -30,11 +30,11 @@
   }
  },
  "synctv-org/synctv": {
-  "commit_7d": 5,
-  "commit_90d": 75,
+  "commit_7d": 14,
+  "commit_90d": 86,
   "rel_ver": "v1.0.19",
   "rel_pub": "2026-11-27",
-  "rel_days": 4,
+  "rel_days": 5,
   "rel_n90": 15,
   "rel_pre": false,
   "rel_none": false,
@@ -43,7 +43,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 7,
-  "enriched_at": "20261128",
+  "enriched_at": "20261202",
   "lang": {
    "Rust": 100,
    "Shell": 0,
@@ -53,8 +53,8 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261126",
-   "release": "20261128",
+   "commit": "20261202",
+   "release": "20261202",
    "security": "20261126"
   },
   "rel_notes": [
@@ -110,7 +110,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"12ae3b64bb042764060a4eb1ba572b7c6ae17bd5c0902a3d73ed66fcbb64fbf0\"",
+   "release": "W/\"4ca56ddb7b89b5c5af4d3f5f1592ef0b5fef6bf3c713efd147def4e27710ad79\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
@@ -128,8 +128,7 @@
    "2026-10-31",
    "2026-10-23",
    "2026-10-21",
-   "2026-10-14",
-   "2026-08-31"
+   "2026-10-14"
   ]
  },
  "tikv/grpc-rs": {
@@ -137,7 +136,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.13.0",
   "rel_pub": "2023-10-07",
-  "rel_days": 1151,
+  "rel_days": 1152,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -165,9 +164,9 @@
  "feigeCode/navop": {
   "commit_90d": 2328,
   "commit_7d": 219,
-  "rel_ver": "v0.24.5",
-  "rel_pub": "2026-11-29",
-  "rel_days": 2,
+  "rel_ver": "v0.26.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -183,13 +182,23 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261202",
   "dim_ts": {
    "commit": "20261201",
-   "release": "20261201",
+   "release": "20261202",
    "security": "20261126"
   },
   "rel_notes": [
+   {
+    "t": "v0.26.1",
+    "d": "2026-12-02",
+    "n": "- Fixed sessions staying marked in use after running SQL or switching schema, and database tabs sometimes taking a long time to close: the session claim is released when execution finishes, closing disconnects sessions concurrently, and both the lock wait and the disconnect are bounded so a stuck driver no longer blocks closing a tab.\n- Fixed restored database tabs failing to connect after a restart (28P01): tab restore now resolves runtime credentials the same way a normal open does, instead of passing raw"
+   },
+   {
+    "t": "v0.26.0",
+    "d": "2026-12-01",
+    "n": "- 修复表头列宽拖动时列宽在指针两侧来回抖动的问题（一次 40px 拖动会变成 80px），改为按拖动起点锚定宽度；Redis 值表同步修复。\n- Fixed table header column widths jittering back and forth around the pointer while dragging (a 40px drag used to move the column by 80px); the width is now anchored to the drag start, and the same fix is applied to Redis value tables."
+   },
    {
     "t": "v0.24.5",
     "d": "2026-11-29",
@@ -229,23 +238,15 @@
     "t": "v0.23.3",
     "d": "2026-11-16",
     "n": "- Extensions can now appear in more than a tab: `contributes.panels` adds panels to the terminal or database sidebar (`terminal-sidebar` / `db-sidebar`, with `order` and `when`), and `commands[].handler.kind: \"nsh\"` opens an extension page straight from the database tree context menu — inside the database tab's own tab bar.\n- New `nativeModule(\"navop\")` host API: `App.open`, `Ui.notify`, `Terminal.{list,read,write,wait,exec,sshExec}` and `Db.{listConnections,openSession,execute,listDatabases,listSchemas,l"
-   },
-   {
-    "t": "v0.23.2",
-    "d": "2026-11-13",
-    "n": "本版本集中修复连接稳定性与输入体验问题，并补上 0.23.1 说明里提到的日志级别、SFTP 上传让路与提权自动填入改进。\n\n### 更新内容\n\n- Windows 原生 RDP 连接加固：与本地辅助进程握手时校验协议版本，新增心跳与超时检测，上行请求改为批量合并发送，断线重连时回放剪贴板等上次状态；网络抖动下不再出现「看着在线、实际卡死」。\n- SFTP 目录下载改为有界并发：同一会话里的多个文"
-   },
-   {
-    "t": "v0.23.1",
-    "d": "2026-11-12",
-    "n": "### 更新内容\n\n- SSH 主机支持一次性验证码（TOTP）：在「编辑主机 → 高级选项」里填 `otpauth://` 地址或 base32 密钥，也可以直接扫描、粘贴二维码图片；登录时客户端本地生成验证码自动应答，不用再手输，行内会显示当前验证码与剩余秒数。密钥随连接一起加密保存，只在本机生成、不联网。\n- SSH 会话内自动填入 `su` / `sudo` 密码：执行提权命令被要求输入密码时自动提交，默认跟随登"
    }
   ],
   "etag": {
-   "release": "W/\"3e85bf23c35408aa7a4801e3a0a72adad0094d5395f38df6313c19bd0d75fb76\"",
+   "release": "W/\"9979ecc8c9346873d922a3dce99232ae11d988f9d6a3f974b092f462c964b1ff\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-02",
+   "2026-12-01",
    "2026-11-29",
    "2026-11-29",
    "2026-11-27",
@@ -273,9 +274,7 @@
    "2026-10-10",
    "2026-10-06",
    "2026-09-28",
-   "2026-09-28",
-   "2026-09-24",
-   "2026-09-24"
+   "2026-09-28"
   ]
  },
  "mymarilyn/clickhouse-driver": {
@@ -283,7 +282,7 @@
   "commit_7d": 0,
   "rel_ver": "0.2.11",
   "rel_pub": "2026-07-17",
-  "rel_days": 137,
+  "rel_days": 138,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -309,7 +308,7 @@
   "commit_7d": 0,
   "rel_ver": "2.10.3",
   "rel_pub": "2026-10-19",
-  "rel_days": 43,
+  "rel_days": 44,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -353,7 +352,7 @@
   "commit_7d": 0,
   "rel_ver": "2.14.1",
   "rel_pub": "2026-08-26",
-  "rel_days": 97,
+  "rel_days": 98,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -396,7 +395,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.0",
   "rel_pub": "2020-09-10",
-  "rel_days": 2273,
+  "rel_days": 2274,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -416,7 +415,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2025-03-13",
-  "rel_days": 628,
+  "rel_days": 629,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -467,7 +466,7 @@
   "commit_7d": 0,
   "rel_ver": "3.1.8",
   "rel_pub": "2021-07-01",
-  "rel_days": 1979,
+  "rel_days": 1980,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -510,7 +509,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2024-12-11",
-  "rel_days": 720,
+  "rel_days": 721,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -547,7 +546,7 @@
   "commit_7d": 23,
   "rel_ver": "v0.15.0",
   "rel_pub": "2026-11-14",
-  "rel_days": 17,
+  "rel_days": 18,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -660,7 +659,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-10-14",
-  "rel_days": 48,
+  "rel_days": 49,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -683,7 +682,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-04-02",
-  "rel_days": 243,
+  "rel_days": 244,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -786,7 +785,7 @@
  "macbre/index-digest": {
   "rel_ver": "v1.7.0",
   "rel_pub": "2025-05-23",
-  "rel_days": 557,
+  "rel_days": 558,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -806,7 +805,7 @@
  "interference-project/interference": {
   "rel_ver": "2020.1.1",
   "rel_pub": "2020-03-05",
-  "rel_days": 2462,
+  "rel_days": 2463,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -853,7 +852,7 @@
  "fabianfiorotto/quick-query": {
   "rel_ver": "v1.3.3",
   "rel_pub": "2024-09-30",
-  "rel_days": 792,
+  "rel_days": 793,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -871,7 +870,7 @@
  "mujib77/cosmo": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-06-15",
-  "rel_days": 169,
+  "rel_days": 170,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -888,7 +887,7 @@
  "clarisma/geodesk-py": {
   "rel_ver": "v2.2.5",
   "rel_pub": "2026-09-16",
-  "rel_days": 76,
+  "rel_days": 77,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -952,7 +951,7 @@
  "zorantica/plsql-word": {
   "rel_ver": "v2.4",
   "rel_pub": "2024-12-13",
-  "rel_days": 718,
+  "rel_days": 719,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -995,7 +994,7 @@
  "dux-web/DuxCMS3": {
   "rel_ver": "3.1.3",
   "rel_pub": "2019-04-12",
-  "rel_days": 2790,
+  "rel_days": 2791,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,7 +1089,7 @@
  "leapfrogtechnology/sync-db": {
   "rel_ver": "v2.3.1",
   "rel_pub": "2026-06-26",
-  "rel_days": 158,
+  "rel_days": 159,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1257,7 +1256,7 @@
  "nicolay-r/bulk-chain": {
   "rel_ver": "1.3.0",
   "rel_pub": "2026-08-30",
-  "rel_days": 93,
+  "rel_days": 94,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1390,7 +1389,7 @@
  "XilinJia/Life-Dots": {
   "rel_ver": "2.2.3",
   "rel_pub": "2023-07-30",
-  "rel_days": 1220,
+  "rel_days": 1221,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1422,7 +1421,7 @@
  "mehmetdemircs/RepoSpend": {
   "rel_ver": "v0.1.4",
   "rel_pub": "2026-09-24",
-  "rel_days": 68,
+  "rel_days": 69,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1457,7 +1456,7 @@
  "Dabji/Veterinaria": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-04-04",
-  "rel_days": 241,
+  "rel_days": 242,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1517,7 +1516,7 @@
  "matei-tm/f-orm-m8-sqlite": {
   "rel_ver": "v0.7.1",
   "rel_pub": "2020-04-17",
-  "rel_days": 2419,
+  "rel_days": 2420,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1553,7 +1552,7 @@
  "kylemclaren/jevql": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-09-18",
-  "rel_days": 74,
+  "rel_days": 75,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -1646,7 +1645,7 @@
  "mfscpayload-690/lintd": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-04-24",
-  "rel_days": 221,
+  "rel_days": 222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1834,7 +1833,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-01-31",
-  "rel_days": 304,
+  "rel_days": 305,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1858,7 +1857,7 @@
  "jrhy/s3db": {
   "rel_ver": "v0.1.66",
   "rel_pub": "2025-04-22",
-  "rel_days": 588,
+  "rel_days": 589,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1923,7 +1922,7 @@
  "gkdr/axc": {
   "rel_ver": "v0.3.7",
   "rel_pub": "2022-01-29",
-  "rel_days": 1767,
+  "rel_days": 1768,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2248,7 +2247,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.3",
   "rel_pub": "2021-07-27",
-  "rel_days": 1953,
+  "rel_days": 1954,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2381,7 +2380,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.6",
   "rel_pub": "2026-05-08",
-  "rel_days": 207,
+  "rel_days": 208,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2875,7 +2874,7 @@
  "hsuanshao/TeamAgentMemory": {
   "rel_ver": "v0.5.1",
   "rel_pub": "2026-10-28",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2931,7 +2930,7 @@
  "itsgoharrehman/learnza": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-11-03",
-  "rel_days": 28,
+  "rel_days": 29,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3074,7 +3073,7 @@
   },
   "rel_ver": "v1786263223926",
   "rel_pub": "2026-08-09",
-  "rel_days": 114,
+  "rel_days": 115,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,

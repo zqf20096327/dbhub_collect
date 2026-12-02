@@ -64,8 +64,9 @@ cargo binstall scythe-cli              # prebuilt binary, no compile
 brew install Goldziher/tap/scythe
 ```
 
-No Rust toolchain required — both wrappers download the prebuilt binary for your platform and verify
-its checksum:
+No Rust toolchain required — both wrappers install a registry-provided platform package that carries the prebuilt
+binary and its parser helpers, so no download or proxy is needed. Hosts without a platform package fall back to
+downloading the release archive:
 
 ```bash
 pnpm add --save-dev scythe-cli
@@ -135,7 +136,7 @@ yourself to run it.
 ```yaml
 repos:
   - repo: https://github.com/Goldziher/scythe
-    rev: v0.20.3
+    rev: v0.21.1
     hooks:
       - id: scythe-fmt        # format SQL
       - id: scythe-lint       # lint with auto-fix

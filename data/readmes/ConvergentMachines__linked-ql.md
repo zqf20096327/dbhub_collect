@@ -95,7 +95,7 @@ https://github.com/user-attachments/assets/402c2918-36f1-4785-97ec-0bacc4ab179e
 > LinkedQL is in active development. The core query model and interfaces are stabilizing and backed by 1,200+ tests. MySQL/MariaDB live query support is still in progress. Feedback, issues, and PRs are welcome — see [Contributing](https://github.com/linked-db/linked-ql#-contributing); see [Issues](https://github.com/linked-db/linked-ql/issues).
 
 > [!IMPORTANT]
-> 🚀 **LinkedQL is transitioning from "@linked-db/linked-ql" to "@convergentmachines/linked-ql" on github, and to "@cvgt/linked-ql" on npm. Also, FlashQL is transitioning to a standalone embeddable database as LinkedDB: "@convergentmachines/linked-db" on github, "@cvgt/linked-db" on npm.**
+> 🚀 **LinkedQL is transitioning from "@linked-db/linked-ql" to "@convergentmachines/linked-ql". Also, FlashQL is transitioning to a standalone embeddable database as LinkedDB: "@convergentmachines/linked-db"**
 
 ---
 
@@ -488,8 +488,8 @@ MIT — see [LICENSE](https://github.com/linked-db/linked-ql?tab=MIT-1-ov-file)
 [npm-version-href]: https://npmjs.com/package/@linked-db/linked-ql
 [npm-downloads-src]: https://img.shields.io/npm/dm/@linked-db/linked-ql?style=flat&colorA=18181B&colorB=F0DB4F
 [npm-downloads-href]: https://npmjs.com/package/@linked-db/linked-ql
-[coverage-src]: https://img.shields.io/coverallsCoverage/github/linked-db/linked-ql?style=flat&colorA=18181B&colorB=F0DB4F
-[coverage-href]: https://coveralls.io/github/linked-db/linked-ql
+[coverage-src]: https://img.shields.io/coverallsCoverage/github/convergentmachines/linked-ql?style=flat&colorA=18181B&colorB=F0DB4F
+[coverage-href]: https://coveralls.io/github/convergentmachines/linked-ql
 [bundle-src]: https://img.shields.io/bundlephobia/minzip/@linked-db/linked-ql?style=flat&colorA=18181B&colorB=F0DB4F
 [bundle-href]: https://bundlephobia.com/result?p=@linked-db/linked-ql
 [license-src]: https://img.shields.io/github/license/linked-db/linked-ql.svg?style=flat&colorA=18181B&colorB=F0DB4F

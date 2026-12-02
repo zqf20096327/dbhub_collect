@@ -307,7 +307,7 @@ fichier `VERSION` à chaque release : il indique toujours la version en cours.
 Historique détaillé dans [CHANGELOG.md](CHANGELOG.md).
 
 <!-- roadmap:readme -->
-**Version actuelle : `1.7.1`** — détail de chaque release dans [ROADMAP.md](ROADMAP.md).
+**Version actuelle : `1.7.2`** — détail de chaque release dans [ROADMAP.md](ROADMAP.md).
 
 | Statut | Version | Nom | Espace | Objectif |
 |---|---|---|---|---|
@@ -327,7 +327,7 @@ Historique détaillé dans [CHANGELOG.md](CHANGELOG.md).
 | ✅ Livrée | 1.4.0 | Maintenance et rapport mensuel | Tous | Journal des interventions, formules de maintenance, rapport mensuel par projet (disponibilité, audience, interventions, mises en ligne) relu puis envoyé |
 | ✅ Livrée | 1.5.0 | Import et RGPD | Admin | Import CSV clients, contacts, projets, temps ; export et suppression RGPD |
 | ✅ Livrée | 1.6.0 | Sources du rapport | Admin | Un module à la fois : déploiements Coolify, mises à jour de dépendances (Git), sauvegardes, expiration du domaine |
-| 📍 Actuelle (`1.7.1`) | **1.7.0** | Qualité, documents et santé du site | Tous | Tests de bout en bout en CI sur les parcours clés ; documents de projet exigés (devis, cahier des charges, PV de recette, avenant) avec accusé horodaté ; santé du site sur le portail |
+| 📍 Actuelle (`1.7.2`) | **1.7.0** | Qualité, documents et santé du site | Tous | Tests de bout en bout en CI sur les parcours clés ; documents de projet exigés (devis, cahier des charges, PV de recette, avenant) avec accusé horodaté ; santé du site sur le portail |
 | ⏳ À venir | 1.8.0 | Interface en anglais | Tous | Traduction du front et des e-mails (français et anglais), langue par compte et par défaut d'instance, textes de l'API traduisibles |
 | ⏳ À venir | 1.9.0 | Rapports internes | Admin | Temps par client et projet en CSV, activité de l'équipe |
 | ⏳ À venir | 1.10.0 | Portail : historique des mises en ligne | Client | Les mises en ligne reçues par Git, avec ce qui a changé (tickets clos, pull requests fusionnées) |
@@ -879,8 +879,10 @@ en base, avec de nouvelles tentatives si le serveur ne répond pas. Sans SMTP,
 rien ne bloque : les liens s'affichent à l'écran, à transmettre soi-même, et
 la page « mot de passe oublié » oriente vers un administrateur.
 
-**Garde-fous** : un administrateur ne peut ni se désactiver ni changer son
-propre rôle, et il reste toujours au moins un administrateur actif.
+**Garde-fous** : un administrateur ne peut ni se désactiver, ni changer son
+propre rôle, ni se créer un lien de réinitialisation (il change son mot de
+passe depuis *Mon compte*). Il reste toujours au moins un administrateur
+actif, même quand deux retraits arrivent en même temps.
 
 ### Mise à jour depuis l'interface
 
@@ -1244,10 +1246,14 @@ compte consent sur l'écran de Piilot, et coupe l'accès depuis la même carte. 
 permission `claude.connect` (admin et team) ouvre ou ferme le connecteur par
 rôle.
 
-Seul Claude peut se connecter. Rien de ce qu'il fait n'écrit à un client ni
-ne publie sur le portail. Chaque outil rappelle la route de l'interface :
-mêmes permissions, même journal d'audit. Détails, jetons et sécurité :
-[docs/connecteur-claude.md](docs/connecteur-claude.md).
+Seul Claude peut se connecter. Il lit ; il modifie la gestion de projet et le
+CRM si le compte coche « Modifier » sur l'écran de consentement, et les
+réglages s'il coche « Régler », jamais coché par défaut. Il n'écrit au client
+(réponse à un ticket, livrable, document, PV, avenant, rapport) qu'avec
+l'accord de l'utilisateur, envoi par envoi. Chaque outil
+rappelle la route de l'interface : mêmes permissions, même validation, et
+chaque écriture de Claude s'inscrit au journal d'audit. Détails, portées,
+jetons et sécurité : [docs/connecteur-claude.md](docs/connecteur-claude.md).
 
 ### Sondes
 

@@ -90,24 +90,26 @@ https://github.com/MaribelHearm/sgcc-home-assistant-bridg
 
 ### ARM64 / aarch64 设备可以运行吗？
 
-目前发布的 app 和 browser-service 镜像仅支持 `linux/amd64`，ARM64 适配正在准备中。
+`v0.1.10` 起支持 `linux/amd64` 和 `linux/arm64`。amd64 使用官方 Google Chrome，ARM64 使用 Debian Chromium 和配套 ChromeDriver。
 
-项目的 Python、SQLite 和 MQTT 部分基本可以直接运行在 ARM64 上，主要差异在浏览器环境。amd64 版本使用官方 Google Chrome，ARM64 版本预计使用 Debian Chromium。国网登录会综合判断浏览器和运行环境，因此 ARM64 镜像完成构建后，还需要在真实设备上验证登录和连续抓取。
+ARM64 app 与 browser-service 镜像已在 Oracle A1（aarch64）上原生构建，并通过 Chromium 启动、CDP 连通和 Selenium 控制测试。国网实际登录和长时间计划任务仍建议在自己的设备上观察。
 
 目前进度：
 
 - [x] 确认 Python 基础镜像和主要依赖支持 ARM64；
 - [x] 确认当前构建阻塞点是 Google Chrome、ChromeDriver 和 amd64-only CI；
 - [x] 确定 amd64 保持 Google Chrome、ARM64 使用 Debian Chromium 的初步方案；
-- [ ] 完成多架构 Dockerfile 和 Buildx CI；
-- [ ] 发布成对的 ARM64 preview 镜像；
-- [ ] 完成真实 ARM64 设备的登录和计划任务测试。
+- [x] 完成 ARM64 Dockerfile，并在 OCI A1 原生构建 app 与 browser-service 镜像；
+- [x] 验证 Chromium、CDP 和 Selenium 控制链路；
+- [x] 多架构 CI 构建 amd64 与 ARM64 镜像；
+- [x] 在 Oracle A1 上验证 Chromium、CDP 和 Selenium；
+- [ ] 收集真实国网登录与长期计划任务的设备反馈。
 
-进展和测试反馈见 [Issue #19](https://github.com/MaribelHearm/sgcc-home-assistant-bridg/issues/19)。当前建议在 x86_64 NAS、服务器或电脑上运行正式镜像。
+进展和测试反馈见 [Issue #19](https://github.com/MaribelHearm/sgcc-home-assistant-bridg/issues/19)。
 
 ### 项目目前进展到哪里了？
 
-最新正式版本是 `v0.1.9`，已经包含多户号余额刷新、国网登录前端适配、短信二次验证、腾讯文字点选验证码、二维码兜底和 Debug 取证改进。app 和 browser-service 应使用相同的版本 tag；启动日志会检查两者的 revision 是否一致。
+最新正式版本是 `v0.1.10`，增加 ARM64 镜像支持，并包含多户号余额刷新、国网登录前端适配、短信二次验证、腾讯文字点选验证码、二维码兜底和 Debug 取证改进。app 和 browser-service 应使用相同的版本 tag；启动日志会检查两者的 revision 是否一致。
 
 ### 遇到 RK001 怎么办？
 

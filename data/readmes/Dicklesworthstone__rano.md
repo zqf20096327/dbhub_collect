@@ -124,11 +124,19 @@ An unresolved latest release or failed archive download exits unsuccessfully; th
 
 Archive installation requires a valid SHA256 using `sha256sum` or stock macOS `shasum`, a supported regular-file archive layout and a binary whose reported version matches the selected release. `--artifact-url`, `--checksum` and `--checksum-url` support explicit archives and checksum sidecars. Candidates are verified before installation, and verification failures return nonzero; prior destination bytes and temporary/source files are retained for recovery. `--quiet` suppresses ordinary output, and startup files are changed only with explicit `--easy-mode`. The updater completes its installer download before execution and passes custom OWNER/REPO and literal arguments to the installer process.
 
+Both archive and source installs stage the executable beside the destination,
+verify the staged bytes and version, and run the requested self-test before an
+atomic rename activates it. A failed copy, failed verification, or interruption
+before activation leaves the installed executable untouched. A previous
+executable is copied into retained recovery files before replacement, and failed
+staging files are also retained. Readers of the installed path see a complete
+old or new executable throughout activation.
+
 ### Platform support
 
 Native monitoring has two backends with the same events and output:
 
-- **Linux** reads `/proc`: process records, `/proc/<pid>/fd` socket links and the `/proc/net/{tcp,tcp6,udp,udp6}` tables.
+- **Linux** reads `/proc`: process records, each target thread's `/proc/<pid>/task/<tid>/fd` socket links and the `/proc/net/{tcp,tcp6,udp,udp6}` tables.
 - **macOS** (since 0.2.1) reads the whole process table with `sysctl(KERN_PROC_ALL)` and arguments with `KERN_PROCARGS2`. For each target it lists socket descriptors with `proc_pidinfo(PROC_PIDLISTFDS)` and reads each socket's TCP/UDP endpoints and state with `proc_pidfdinfo(PROC_PIDFDSOCKETINFO)`.
 
 The monitor checks its backend before starting capture or creating SQLite/file output, and refuses with an actionable error (`backend_unavailable` in JSON diagnostics) if the check fails:
@@ -137,6 +145,26 @@ The monitor checks its backend before starting capture or creating SQLite/file o
 - **macOS:** its own process record, plus a loopback UDP probe socket (connected, never sent on) that must decode with the expected addresses, ports and protocol. A future kernel with a different socket record layout therefore fails closed instead of reporting zero sockets.
 
 Target-specific visibility failures during monitoring remain explicit observation errors and may coexist with valid observations of other targets. On macOS, an unprivileged observer cannot list the descriptors of other users' processes (root daemons, for example). Each such target is reported as an observation error, like an unreadable `/proc/<pid>/fd` on Linux.
+
+Selecting a Linux process includes sockets in all its worker threads, including
+threads with independent descriptor tables. A socket shared by several threads
+is counted once for that process, and provider attribution stays with the process.
+If the main thread exits while workers continue, rano reads the shared command
+line from a verified surviving thread and keeps observing sockets under the
+original process PID. An exited thread's absent descriptor and namespace links
+do not make the surviving workers unobservable.
+An explicit nonleader thread ID keeps its narrower, single-thread descriptor
+scope. Detected task changes or inaccessible tables make the poll incomplete;
+earlier socket episodes remain open until a later complete observation can
+establish their closure. Successfully read sockets can still create new events
+during an incomplete descriptor scan, provided their process and supporting
+thread identities remain verified. An unreadable unrelated descriptor therefore
+does not hide every other socket in the process. Uncertain process, ancestry or
+provider metadata still prevents new attribution, and incomplete polls cannot
+establish concurrent thresholds or a new active-connection peak.
+Socket evidence retains one supporting task per distinct inode. If that task
+disappears, changes identity or becomes terminal before validation completes,
+its provisional socket evidence is deferred to a later poll.
 
 The running observer always excludes its own PID from monitored targets, including explicit PID selection and descendant expansion. Its `--pattern` arguments and PTR lookup sockets therefore cannot create apparent AI traffic. Monitored parents, siblings and other descendants remain observable.
 
@@ -360,9 +388,15 @@ lookup can still leave a one-poll run unresolved.
 
 Pcap capture supports Ethernet and Linux cooked SLL/SLL2 frames, including up to
 two VLAN tags. This enables `--pcap-interface any` for host-wide Linux capture and
-offline replay of captures made with `tcpdump -i any`. Capture filters select
-DNS/TLS traffic for the actual datalink; the bounded parsers validate packet
-framing before accepting hostname evidence. Other datalink types produce an
+offline replay of captures made with `tcpdump -i any`. BSD NULL/LOOP and headerless
+RAW/IPV4/IPV6 formats also support DNS/SNI attribution. NULL replay handles either
+capture byte order and the documented BSD IPv6 family values; LOOP requires
+network byte order. Offline checks cover real DNS observations and SNI mapping
+delivery. Real TLS socket association through these new formats, native macOS
+capture and individual live interfaces still require runtime qualification.
+Capture filters select DNS/TLS traffic for the actual datalink; the bounded
+parsers validate packet framing and IP version before accepting hostname
+evidence. Other datalink types produce an
 actionable startup warning and fallback. Live idle timeouts keep
 the capture worker running. Final summaries expose `pcap` packet/mapping/delivery/
 drain/loss counters, kernel/interface drop snapshots, state and errors. Mapping
@@ -437,6 +471,18 @@ rano update --system
 rano update --owner your-org --repo rano --branch main
 ```
 
+The update source defaults to `Dicklesworthstone/rano` in every working directory.
+A project's Git remotes do not select the installer that rano downloads and runs.
+To select a different source, provide both `--owner` and `--repo`, or set both
+`RANO_OWNER` and `RANO_REPO`. A complete CLI pair takes precedence over environment
+settings; incomplete or invalid selected overrides fail before any download.
+
+The installer ref comes from `--branch`, then `RANO_BRANCH`, then `main`.
+Slash-containing refs such as `feature/routing` and full tag refs are supported.
+Literal URL characters and UTF-8 ref names are encoded as part of the ref;
+traversal, empty components and invalid Git ref syntax are rejected before
+transport. `--version` still selects the release installed by that installer.
+
 ### `rano report`
 
 Generate reports from SQLite event history.
@@ -468,6 +514,7 @@ rano report --latest --color always
 
 **Report sections**
 
+- **Observation and Persistence Quality**: failed sessions, unavailable final accounting, and full-session observation and SQLite loss totals
 - **Session**: run ID, start/end times, duration, host, patterns
 - **Summary**: total events, connects, closes, filtered connect-close balance, observed event peak, and average/maximum valid close duration with sample count
 - **Providers**: event/connect/close counts and distinct observed domains and peer IPs per provider
@@ -476,6 +523,48 @@ rano report --latest --color always
 - **Hourly Activity**: UTC hour bins with event counts per provider
 
 All report sections use one database read snapshot. JSON schema `meta.version = "2.0"` labels filtered metrics separately from full-session metadata. Durations include only nonnegative integer `duration_ms` values on close rows; absent samples produce `null`, while a measured zero remains zero. Domain/IP counts exclude unknown domains and absent peer addresses. Count ties sort by name, and an IP with several known domains uses the alphabetically first as its display representative.
+
+Observed socket durations use a monotonic clock. Adjusting the system date or
+time does not inflate duration alerts or erase a close's elapsed-time sample.
+Live-statistics rotation and SQLite batch-flush deadlines also use elapsed time.
+Event timestamps and capture correlation retain wall-clock time; timestamps
+across a clock adjustment can therefore be nonmonotonic even when the measured
+duration is valid.
+
+Completed sessions also retain `session.observation`: total `polls`,
+`incomplete_polls`, `observation_errors`, a `failed` flag, and optional `pcap` and
+`ptr` health objects matching the final monitor summary. An unreadable or missing
+requested process can leave valid connection rows and healthy SQLite persistence
+while observation quality is degraded. A later complete poll does not erase that
+earlier gap. Incomplete polls, capture loss or runtime capture failure, and PTR
+worker failure make the monitor exit unsuccessfully; ordinary unresolved PTR
+lookups remain explicit health counters. A capture startup fallback is still
+reported by the startup warning and the session's effective domain mode.
+
+Observation accounting, the session end marker and SQLite accounting commit
+together after final hostname reconciliation. Legacy and unfinished sessions
+report `observation: null` (final accounting unavailable). Reports remain read-only
+and reject corrupt health metadata. Observation quality describes recorded
+monitoring failures, separately from final stdout/file delivery and the limits
+of polling; it does not certify that every network connection was observed.
+
+Every report also includes aggregate `quality`, including reports without
+`--latest` or `--run-id`. A session that lost every event still contributes its
+recorded failure receipts. The state is `degraded` when a selected session has
+recorded failure, `unknown` when accounting is unavailable, `no_recorded_failures`
+when all selected final receipts are available without recorded failure, or
+`no_selected_sessions` when the selection contains no sessions or unidentified
+events. Legacy and unfinished sessions retain explicit unavailable counts;
+events without a run identity are counted separately.
+
+Quality receipts cover full sessions overlapping the selection, even when
+event metrics use a narrower time window. Selection includes both contributing
+event identities and overlapping session metadata, including empty sessions.
+Recorded UTC start/end times bound finalized sessions conservatively when a
+clock rollback reverses them. Receipt totals are never prorated to the window.
+Degraded and unknown session counts can overlap when one receipt records failure
+and another is missing. Contradictory persistence totals or invalid failure flags
+are rejected instead of being rendered as successful accounting.
 
 Connection counts, durations, peaks, endpoint rankings and ancestry connection counts exclude listener and bound-UDP lifetimes, including their `close` rows. Those observations and synthesized alerts remain in total events, provider event totals and hourly activity. Domain comparisons in `diff` likewise use known endpoint hostnames, so local socket or alert activity cannot manufacture a hostname change. Existing `provider_counts` and `session_summary` SQLite views adopt the corrected connection counts when monitoring next opens the database; stored observations are preserved.
 
@@ -493,10 +582,15 @@ Dates are checked against the Gregorian calendar. Timestamps accept a known nume
 
 ### `rano diff`
 
-Compare two monitoring sessions and highlight behavioral changes.
+Compare the stored observations of two monitoring sessions. Both pretty and JSON
+output identify the comparison basis as `stored_observations` and include validated
+quality accounting for the old and new sessions. A lost event can make a process or
+domain disappear from stored history while its connection remains open; a set
+difference therefore does not establish actual appearance or disappearance.
 
-Session resolution and all domain, process, and provider counts share one database
-snapshot, so an active monitor can keep writing while the comparison remains consistent.
+Session resolution, final quality receipts, and all domain, process, and provider
+counts share one database snapshot, so an active monitor can keep writing while the
+comparison remains consistent.
 
 ```bash
 # Compare two run IDs
@@ -507,16 +601,41 @@ rano diff --old "abc123" --new "def456" --threshold 25 --json
 
 # Compare named sessions
 rano diff --old "morning-claude-audit-2026-01-20" --new "afternoon-claude-audit-2026-01-20"
+
+# For automation: require finalized receipts with no recorded failures on either side
+rano diff --old "abc123" --new "def456" --strict --json
 ```
 
-**Diff sections**
+The default comparison remains available for degraded, unfinished, and legacy
+histories. In JSON, `quality.old` and `quality.new` use the report quality schema:
+`state`, session counts, final SQLite persistence counters, and observation counters.
+`degraded` means at least one final receipt records a failure; `unknown` means final
+accounting is unavailable. An absent `end_ts` column in an older archive is unknown
+finalization evidence, not proof that its session is unfinished. A session with an
+explicit NULL end timestamp is unfinished, and imported receipts for it are not
+treated as final.
 
-- **New domains**: domains present in new session but not old
-- **Removed domains**: domains present in old session but not new
-- **Changed domains**: domains whose counts change above threshold
-- **New processes**: process names that appear only in new session
-- **Removed processes**: process names that appear only in old session
-- **Provider changes**: significant per-provider count shifts
+`--strict` requires both sessions to have finalized, validated observation and SQLite
+receipts with no recorded failures. Unknown or degraded quality returns a nonzero
+status before any stdout, with the affected side, run ID, accounting details, and
+guidance to select a finalized session, rerun monitoring, or omit `--strict` for
+inspection. Corrupt or inconsistent receipts are errors in either mode. Passing
+strict mode means no failures were recorded; polling still cannot prove that every
+short-lived connection was observed.
+
+**Stored observation differences**
+
+- **Domains observed only in new/old history**: set differences between retained
+  endpoint observations (`new_domains` and `removed_domains` in JSON).
+- **Domain count changes**: changes in retained endpoint event counts at or above
+  `--threshold` (`changed_domains`).
+- **Processes observed only in new/old history**: process-name set differences in
+  retained event rows (`new_processes` and `removed_processes`).
+- **Stored provider event counts**: all per-provider count changes in retained
+  event rows (`provider_changes`); the domain threshold does not filter these.
+
+When no differences meet those rules, the result describes the stored observations
+at the selected threshold. Equal stored history does not establish unchanged behavior.
 
 ### `rano status`
 
@@ -768,7 +887,7 @@ Masking preserves `/proc` argument boundaries, including empty arguments and val
 | Mode | Behavior |
 |------|----------|
 | `off` *(default)* | Store cmdlines verbatim |
-| `secrets` | Mask `KEY=value` assignments whose key mentions key/token/secret/password/credential, named credential flags, HTTP authentication options and headers, URLs containing userinfo, known token prefixes (`sk-`, `ghp_`, `xox`, `AKIA`), JWT-shaped blobs, and high-entropy arguments |
+| `secrets` | Mask `KEY=value` assignments whose key mentions key/token/secret/password/credential, named credential flags, HTTP authentication options and headers, URLs containing userinfo or named credential parameters, known token prefixes (`sk-`, `ghp_`, `xox`, `AKIA`), JWT-shaped blobs, and high-entropy arguments |
 | `all` | Replace the whole cmdline with `<redacted:N args>` |
 
 For HTTP headers, `secrets` recognizes `Authorization`, `Proxy-Authorization`,
@@ -794,6 +913,15 @@ are replaced in full, preserving any option or assignment prefix. An `@` in
 the URL's path, query or fragment alone does not trigger this rule.
 Git authorization and cookie headers supplied through `-c http.extraHeader=…`
 or `-chttp.extraHeader=…`, including URL-scoped keys, are also masked.
+
+Named credentials in URL queries and fragments also mask the complete URL,
+including when ordinary parameters precede them. This covers credential names
+containing key/token/secret/password/credential, authentication fields, OAuth
+`code`, and signed-URL `sig`, `signature`, `x-amz-signature` and
+`x-goog-signature` fields. Parameter names are percent-decoded once; values are
+not decoded or treated as extra parameters. For example,
+`--url=https://example.test/?page=one&access_token=…` becomes
+`--url=<redacted>`. URLs containing only ordinary parameters remain unchanged.
 
 ```bash
 # Audit preset enables this by default; equivalently:
@@ -1006,6 +1134,14 @@ observation error instead of fabricating a close; reused root/provider identitie
 are never retained. This monotonic comparison is Linux-specific because macOS
 process identities use wall-clock time.
 
+When monitoring explicit PIDs without name patterns, descendant discovery keeps
+compact process topology for the host and reads full command lines only for the
+selected trees and their ancestors. This preserves provider inheritance,
+exclusions and ancestry without retaining unrelated argv on every poll.
+Selected identities are rechecked after argument reads; inconsistent observations
+follow the same visibility-error handling. Pattern-based discovery still reads
+host process arguments, and compact topology still scales with process count.
+
 Exclusions prune the matching process and its descendants, including explicitly selected PIDs and nested pattern matches. The nearest selected ancestor defines each monitored root. For a socket shared by multiple monitored processes, the lowest PID is the primary owner. `ownership_json` in JSON events, SQLite and exports contains the socket inode, owner/root PID and kernel start time, and all observed monitored holders; decode this field as JSON to inspect shared ownership. PID reuse, inode replacement or a change of monitored root starts a new observation episode rather than reusing stale metadata. These records describe sampled ownership; they do not prove which holder initiated a shared socket.
 
 Provider matching uses original comm/argv before redaction. A unique direct match wins even when the monitored ancestor belongs to another provider. An unmarked or ambiguous process inherits the nearest uniquely matched ancestor within the monitored tree; an unclassifiable root stays `unknown`. Nested roots and simultaneous providers are resolved per process. `ownership_json.provider_origin` identifies the supplying PID/start time and whether the match was `direct` or inherited from an `ancestor`; the owner and monitored root remain separate identities. Changes of provider or origin start a new observation episode.
@@ -1062,6 +1198,20 @@ File exports protect the input SQLite database and its WAL, shared-memory, and
 rollback-journal files, including symbolic-link and hard-link aliases. Choose a
 separate destination for shell redirection too: the shell opens `>` targets before
 rano starts.
+
+SIGINT or SIGTERM interrupts an export with a nonzero exit and an
+`Export interrupted; output may be partial` diagnostic. This includes stdout
+and named-pipe destinations whose readers remain open but stop consuming data.
+Cancellation releases the SQLite read snapshot so a stalled consumer cannot
+keep it pinned after shutdown. Diagnostics are best effort if stderr is also
+blocked. Ordinary backpressure remains in effect while the export is running.
+
+On Unix, a named-pipe output must already have a reader; otherwise opening it
+fails promptly with an actionable error. Already formatted records are flushed
+when the destination remains writable. A cancelled stream can end partway
+through a large record that exceeds the pipe's atomic-write size. Treat every
+interrupted export as an incomplete archive, even when its retained records
+parse successfully.
 
 ### Output Fields
 
@@ -1375,6 +1525,15 @@ SQLite records still follow the normal current-poll accounting, and the run
 reports `stdout_failed` with a nonzero exit status. While monitoring continues,
 slow readers retain ordinary backpressure without an unbounded output queue.
 
+On Unix, a requested `--log-file` that names a FIFO requires a reader to be open
+before startup. Without one, monitoring fails promptly with an actionable error.
+If that reader later stops consuming data, SIGINT or SIGTERM cancels a blocked
+log write. The failed sink stops receiving records, the summary reports
+`log_failed`, and the run exits unsuccessfully. Already observed events still
+finish their SQLite accounting and session finalization; writable stdout still
+receives the final summary. A cancelled file-log write can leave a partial
+record in the failed stream.
+
 ### Provider Configuration (`rano.toml`)
 
 Customize provider pattern matching without recompiling. rano searches for config at:
@@ -1677,7 +1836,11 @@ rano --json --log-file /tmp/rano.jsonl
 
 ### Where are logs stored?
 
-`--log-file` writes a single file; `--log-dir` creates per-run files. SQLite logs default to `observer.sqlite`.
+`--log-file` appends to the selected file. `--log-dir` creates a separate file
+whose name includes the monitoring run ID stored with its events. Generated
+files use exclusive creation and retry occupied names, so concurrent starts do
+not merge sessions or overwrite earlier logs. SQLite logs default to
+`observer.sqlite`.
 
 ---
 

@@ -13,7 +13,7 @@ One Go binary and Postgres. Ollama or any OpenAI-compatible model, knowledge sea
 [![Postgres](docs/images/badge-postgres.svg)](https://github.com/pgvector/pgvector)
 [![Docker image](docs/images/badge-docker.svg)](https://github.com/cdmx-in/kera/pkgs/container/kera)
 
-[🚀 Quick start](#quick-start) · [💡 Why Kera](#why-kera) · [⚖️ Comparison](docs/comparison.md) · [✨ Features](#features) · [📸 Screenshots](#screenshots) · [🧩 Architecture](#architecture) · [🔎 How it answers](#how-it-answers) · [📚 Docs](docs/README.md) · [💬 Discussions](https://github.com/cdmx-in/kera/discussions)
+[🚀 Quick start](#quick-start) · [💡 Why Kera](#why-kera) · [⚖️ Comparison](docs/comparison.md) · [✨ Features](#features) · [📸 Screenshots](#screenshots) · [🧩 Architecture](#architecture) · [🔎 How it answers](#how-it-answers) · [🔍 Source check](#source-check) · [📚 Docs](docs/README.md) · [💬 Discussions](https://github.com/cdmx-in/kera/discussions)
 
 </div>
 
@@ -34,7 +34,7 @@ Restart the server in the middle of a task and the task carries on from where it
 - **No blind repeats.** A clean stop first gives open tool calls up to 20 seconds to finish. If a call was still in flight: one that only reads is made again; one that may have changed something is not repeated, and the assistant is told the outcome is unknown.
 - **Questions survive restarts.** When the assistant asks you something in a saved chat, the question waits in the database, with nothing held in memory.
 
-Durable runs are in v1.3.0 and later.
+Durable runs are in v1.4.0 and later.
 
 <p align="center">
   <img src="docs/images/durable-restart.gif" alt="Animated recording: a Cowork task is creating a release ticket when the Kera server gets a stop signal. The open call finishes, the server exits and the page says Kera is temporarily unavailable. After the server starts again the task goes on, checks the build, posts an announcement and finishes. The tool server's count stays at one ticket and one announcement." width="860">
@@ -59,6 +59,8 @@ The compose file expects Ollama on the host at port 11434. No Ollama? Name the p
 
 The stack also runs the [extraction service](sidecars/extract/README.md) next to Kera and points Kera at it, so PDF, DOCX, PPTX and ODT uploads and OCR of scanned pages work with no further step. It costs about 33 MB of memory and an image download of about 113 MB; [docs/deploy.md](docs/deploy.md#document-extraction) says how to turn it off or add OCR languages.
 
+Compose pulls the Kera image from `ghcr.io/cdmx-in/kera`. From v1.4.0 the same multi-arch image is also on [Docker Hub](https://hub.docker.com/r/cdmx1/kera) as `docker.io/cdmx1/kera`: to pull it from there, add `KERA_IMAGE=docker.io/cdmx1/kera:latest` to `.env`. The `extract` and `runner` images are on GHCR only.
+
 What the quick start gives you, and what needs another service:
 
 | Works after the quick start | Needs a service you start yourself |
@@ -66,7 +68,7 @@ What the quick start gives you, and what needs another service:
 | Chat with Ollama or any OpenAI-compatible model, Markdown, citations, folders, temporary chats | Reranking: the [rerank sidecar](sidecars/rerank/README.md) |
 | Knowledge from PDF, DOCX, PPTX, ODT, text, HTML and spreadsheet files, OCR of scanned pages (English; more languages are an image rebuild), hybrid search, groups and access grants, guardrails, config as code | Code interpreter: a Jupyter server you run, set in `code_interpreter.url` |
 | Web search (DuckDuckGo by default; SearXNG with `./init.sh searxng`, or Brave, in settings), OpenAPI and MCP tool servers, pipelines, directory sync | Cowork tasks that drive a desktop: the [desktop sidecar](sidecars/desktop/README.md). Scheduled Cowork tasks are on for admins and off for other users until you turn on `features.cowork_schedule` |
-| Spend per user with `./init.sh litellm` | |
+| Spend per user with `./init.sh litellm` | A model check of citations: the [grounding sidecar](sidecars/grounding/README.md) |
 
 From source (Go 1.26, Node 24, pnpm):
 
@@ -105,6 +107,7 @@ How it differs from Open WebUI, LibreChat, AnythingLLM and Onyx, row by row and 
 - ♻️ **Durable runs.** A reply in a saved chat or a Cowork task goes on after a restart or a crash, and a question the assistant asked stays open. On by default (`runs.resume`); see [docs/durable-runs.md](docs/durable-runs.md).
 - 🧠 **Memory.** Automatic memory capture, which users manage in Settings.
 - 🛡️ **Guardrails.** Personal-data redaction or blocking, prompt-injection and blocklist checks, and optional moderation on every model call, with an audit trail (see below).
+- 🔍 **Source check (off by default).** Lists under a reply the statements whose numbers or codes are not in the passage they cite, with nothing to install. An optional sidecar asks a model whether the source supports a statement. Measured results and limits are in [Source check](#source-check).
 - 🧾 **Audit log.** Who did what and when: sign-ins, admin changes, stored secrets, pipelines and sharing, one plain sentence per event under Admin > Audit, with filters, a CSV export and a retention setting. Names of what changed are kept, values never are (see [docs/audit.md](docs/audit.md)).
 - 🔗 **Integrations.** Scheduled directory sync from Google Workspace: users come in, departments become groups, and suspended or deleted users are disabled (see [docs/integrations.md](docs/integrations.md)).
 - 🔄 **Pipelines.** Keep a knowledge collection in sync with a source on a schedule, from your own script or with one command. A flow view shows each run step by step, with its logs and errors (see [docs/pipelines.md](docs/pipelines.md)). Or let Kera run the script too: the Compose stack includes a runner, so a timetable, a notebook editor and checks work with no setup ([docs/kera-run-pipelines.md](docs/kera-run-pipelines.md)).
@@ -263,6 +266,57 @@ A run in a saved chat also outlives the server process. It saves checkpoints in 
   </picture>
 </p>
 
+<a id="source-check"></a>
+## 🔍 Source check
+
+A citation shows where a model says a statement comes from, not that the source says it. The source check compares a finished reply with **the passages it cites** and lists under it the statements to verify. It never blocks or rewrites a reply, and no note does not mean a reply was verified.
+
+| | Built into Kera | [Grounding sidecar](sidecars/grounding/README.md) |
+|---|---|---|
+| **Checks** | numbers, and codes such as `RATE_LIMITED` or `INV-204`, in statements that cite `[n]` should be in the cited passage (or in the conversation, the instructions or a tool result) | the same idea for codes and long numbers in every statement, and, with a model, whether the cited passage **supports** the statement |
+| **Needs** | nothing to install, no model: switch it on for an assistant | a container and a hook server in Kera; the model is optional, and needed only for the support check |
+| **Cost per reply** | plain code in the server: usually milliseconds; a reply waits at most half a second for it (what has not finished by then is dropped, and a caller that does not stream waits with it) | one short model request per cited statement |
+| **Sends data to** | nothing: it runs in Kera | the sidecar and its model, with the text before guardrail redaction ([privacy](sidecars/grounding/README.md#privacy)) |
+
+**Switch it on.** Workspace > Models > your assistant > Capabilities > Source check, for assistants that answer from knowledge. With a config file: `features: {source_check: true}` on the model, for `kera apply`. Settings > Chat > Source check (`chat.source_check`) forbids it for every assistant, whatever their editor says.
+
+**Why it is off by default.** Because of what we measured, on made-up documents and replies written by a 27B local model, with the rules fixed before the second test set was looked at:
+
+| On replies the check had never seen | Result |
+|---|---|
+| Correct replies that got a note | 5 of 117 (4%; 95% interval 2 to 10%) |
+| Mistakes the model **made by itself** that it found | **0 of 18**, in 12 replies; 11 of the 18 carry no citation, so there is nothing to compare; most are wrong reasoning, or something added that the source does not say |
+| Numbers changed on purpose that it found | 14 of 17 |
+| A right value attached to the wrong thing | 0 of 21 |
+| A statement turned around, or a detail added | 4 of 38 |
+
+So a note is a useful hint to look at a number, and the missing note means nothing. Most notes on correct replies were about values the model had worked out, such as a total or a time. Three independent reviews changed the check after this run (fewer ordinary wordings are flagged): the same set, no longer unseen, now gives 3 of 117 notes, finds the same 14 of the 17 changed numbers and still none of the 18 mistakes. The numbers in the table are from before, when the set was new. Your documents and models will differ, and the same author wrote the documents and the check.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/source-check-dark.svg">
+    <img src="docs/images/source-check-light.svg" alt="Animation of the sidecar with a model in four steps. A reply with four statements citing one source streams in. Kera sends the reply and the passages to a sidecar, which checks each statement: the ones about 14 days and 1,500 EUR pass, and the ones about a 250 EUR fee and a status code that is not in the source fail. A note under the reply then quotes those two statements and says why; the reply text is not changed" width="880">
+  </picture>
+</p>
+
+The animation above and the picture below show the **sidecar with a model**. The built-in note looks the same, and gives the value that is not in the passage as its reason.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/source-check-ui-dark.png">
+    <img src="docs/images/source-check-ui-light.png" alt="A Kera chat: a reply with four cited statements about refunds, and under it an amber note: Source check, 2 statements to verify. It quotes the statement about a 250 EUR fee and the one about the status REFUND_BLOCKED, each with the value that is not in the sources and the words the cited source may not support it" width="880">
+  </picture>
+</p>
+
+**Good to know**
+
+- It reads only statements that cite `[n]`, and compares numbers and codes with the passage. An assistant that answers without citations gets no notes. Numbers and codes written in another way (`1.5 million`, `03/05/2027`, section `4.2` for `4.2.1`, number words in other languages than English, or a value worked out by the model) may be flagged. A dotted date counts as its three numbers, so a swapped day and month passes, and shown arithmetic is left out.
+- Not compared: link targets, code blocks and headings, statements after the first 60, and anything the model read that Kera does not collect: images and a model provider's own web search.
+- Not checked at all: runs with more than 512 KB of text to compare with (a very long conversation or document), replies with guardrails that redact personal data (`pii: redact`) when the sources, the instructions or the conversation hold some, and replies that take more than half a second to check.
+- **Already using the sidecar?** It keeps working. Rebuilding it from this release changes its default threshold to `0.05`; set `GROUNDING_THRESHOLD=0.5` to keep the old one. For the assistants its hook applies to, the built-in check stays out of the way, also while the sidecar is down, so there is one note at most.
+- **The sidecar** finds far more planted errors, but almost as few of the model's own mistakes. With its new default threshold of `0.05` (it was `0.5`), its model check found 48 of 57 errors added on purpose (52 at `0.5`), but **1 of 21 mistakes the model made by itself**. Its exact-values check is the noisy part: on the 117 correct replies of the second test set it put a note on **21 (18%)**. The model check alone put one on none of the 51 that were tried, and on 1 of 27 in the first set. See [its README](sidecars/grounding/README.md#how-it-measured).
+- It can be **wrong both ways**: [what gets the sidecar wrong](sidecars/grounding/README.md#what-gets-it-wrong).
+
 <a id="configuration"></a>
 ## ⚙️ Configuration
 
@@ -331,7 +385,7 @@ Found a gap that is not listed here? [Open an issue](https://github.com/cdmx-in/
 | `cmd/kera` | the binary: `serve`, `db`, `apply`, `export`, `user`, `pipeline`, `health`, ... |
 | `internal/` | server packages, one per feature |
 | `web/` | React + Vite app, embedded into the binary |
-| `sidecars/` | helper services: document extraction (in the Compose stack), reranking, Cowork desktop |
+| `sidecars/` | helper services: document extraction (in the Compose stack), reranking, Cowork desktop, source check |
 | `deploy/` | Docker Compose example, with opt-in Ollama and LiteLLM profiles |
 | `docs/` | documentation |
 

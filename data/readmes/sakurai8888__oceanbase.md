@@ -12,6 +12,9 @@ This repository contains materials for **OceanBase database** related technical 
   nodes so Oracle-mode tenants can use DBLink to a remote Oracle
   database: ZIP extraction into the OceanBase home, the
   `libclntsh.so` symbolic link, and DBLink verification.
+- `oci_instant_client_installation_for_dblink_lib64.md` — Same as
+  above, but places the OCI libraries in the system directory `/lib64`
+  instead of the OceanBase home (requires root/sudo access).
 - `oracle_tenant_sql_diagnosis_views.md` — How to use
   `gv$ob_plan_cache_plan_stats`, `gv$ob_sql_audit`, and
   `gv$ob_sql_plan_monitor` in an Oracle tenant: column reference, view

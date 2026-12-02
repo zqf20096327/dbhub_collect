@@ -302,6 +302,7 @@ x-archive/
 ├── Your archive.html      # Browser viewer (open this to explore manually)
 ├── data/
 │   ├── tweets.js          # All your tweets
+│   ├── deleted-tweets.js  # Deleted posts retained in the export (if any)
 │   ├── like.js            # Tweets you've liked
 │   ├── direct-messages.js # DM conversations
 │   ├── follower.js        # Your followers
@@ -493,6 +494,10 @@ xf import ~/Downloads/twitter-archive.zip --no-index
 ### `xf index <archive_path>`
 
 Index an X data archive directory (or `.zip` file directly). Each database and search index pair belongs to one account. To keep another account searchable separately, pass a different pair of `--db` and `--index` paths when indexing and searching.
+
+When an existing database is paired with a missing or empty search index, `xf`
+restores every retained searchable record. `--only` and `--skip` still apply to
+the incoming archive records; previously indexed types remain searchable.
 
 ```bash
 xf index ~/Downloads/x-archive
@@ -1568,7 +1573,11 @@ Yes, if they're in your archive. X includes all your tweets in the data export.
 
 ### What about deleted tweets?
 
-X includes recently deleted tweets (within the last 30 days) in a separate file. `xf` can index these too.
+`xf` indexes deleted posts when their text is present in `deleted-tweets.js`,
+`deleted-tweet.js`, or their numbered `-partN.js` files. They use the same tweet
+search, export, and embedding paths as timeline and Community posts. If a live
+and deleted copy share an ID in one export, the live copy takes precedence.
+Header-only deletion records contain no post text and are not indexed.
 
 ### How do I update?
 

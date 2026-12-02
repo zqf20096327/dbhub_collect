@@ -765,8 +765,8 @@ Resumen de los endpoints principales (JSON; autenticación por cookie de sesión
 | `GET` | `/status/{slug}[?json=1]` | público | Página de estado pública |
 | `GET` | `/ping` | público | Health check (keep-alive Cloudflare) |
 | `GET` | `/api/version` | público | Nombre y versión del binario |
-| `GET` | `/ws` | sesión (cookie o `?token=`) | WebSocket de tiempo real |
-| `GET` | `/ws/ping` | sesión (cookie o `?token=`) | Herramienta de ping en tiempo real (mensajes JSON) |
+| `GET` | `/ws` | sesión (cookie) | WebSocket de tiempo real |
+| `GET` | `/ws/ping` | sesión (cookie) | Herramienta de ping en tiempo real (mensajes JSON) |
 | `GET` | `/api/whois?domain=...` | sesión | Registro WHOIS de un dominio o IP |
 | `GET` | `/api/dns?host=...&type=...` | sesión | Registros DNS (A, AAAA, CNAME, MX, NS, TXT, PTR) |
 | `POST` | `/api/httpcheck` | sesión | Inspección HTTP (tiempos, redirecciones, cabeceras, cuerpo) |
@@ -786,13 +786,33 @@ Resumen de los endpoints principales (JSON; autenticación por cookie de sesión
   misma máquina (el nginx de CloudPanel) se tiene en cuenta la IP real que este
   informa en `X-Real-IP` o `X-Forwarded-For`, y solo desde loopback. Los intentos
   fallidos quedan en el log con usuario e IP, nunca con la contraseña probada.
-- **CSRF**: las peticiones de estado con `Origin` de otro host se rechazan.
+  El login compara siempre contra bcrypt, también con usuarios inexistentes, así
+  que el tiempo de respuesta no revela si la cuenta existe.
+- **CSRF**: las peticiones de estado con `Origin` de otro host se rechazan y los
+  cuerpos JSON exigen `Content-Type: application/json`, que un formulario HTML no
+  puede enviar.
+- **WebSocket**: solo se abre desde el mismo origen y se autentica únicamente
+  por la cookie de sesión; no se admiten tokens en la URL.
+- **Comparticiones de solo lectura**: quien no puede editar un monitor no
+  recibe el cuerpo de la petición (tokens, claves) ni las credenciales
+  embebidas en la URL.
+- **Límite en las herramientas de red**: 30 peticiones por minuto y usuario;
+  los escaneos de puertos, además, 3 por minuto y como mucho 2 a la vez.
+- **Cabeceras de seguridad** en todas las respuestas (páginas, API, estáticos y
+  errores): CSP estricta (`default-src 'self'`, `script-src 'self'` sin
+  `'unsafe-inline'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`
+  y `frame-ancestors 'none'`; `style-src` mantiene `'unsafe-inline'` por los
+  atributos `style` de la interfaz), además de `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`,
+  `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy` y
+  `Strict-Transport-Security` (surte efecto al servir por HTTPS).
 - **Política de red**: las direcciones link-local (incluidos los metadatos del
   cloud, `169.254.169.254`), no especificadas y multicast se rechazan siempre, en
   monitores, herramientas y canales. Con `AKENA_SOLO_PUBLICO=1` —o en modo demo—
   tampoco se permite loopback, rangos privados ni CGNAT. La comprobación se hace
   al conectar, con la IP ya resuelta, así que una redirección o un DNS cambiante
-  tampoco se cuelan.
+  tampoco se cuelan. El ping ICMP revalida la IP de cada paquete y el correo
+  SMTP usa el mismo dialer.
 - Validación estricta de entradas en el servidor (longitudes, tipos, rangos).
 - No se puede eliminar ni degradar al **último administrador**.
 - En CloudPanel se recomienda `AKENA_BIND=127.0.0.1` (el nginx del panel

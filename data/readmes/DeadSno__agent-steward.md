@@ -7,6 +7,9 @@
 [![npm downloads](https://img.shields.io/npm/dm/agent-steward.svg)](https://www.npmjs.com/package/agent-steward)
 [![license](https://img.shields.io/npm/l/agent-steward.svg)](LICENSE)
 [![node](https://img.shields.io/node/v/agent-steward.svg)](package.json)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-v0.0.11-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=agent-steward)
+
+> Published version: **0.0.11** (npm and MCP Registry at the last release). Version **0.0.12** is released by tag `v0.0.12`: this commit bumps the package version; the release workflow publishes npm and updates the MCP Registry entry.
 
 Translations: [Russian](docs/README.ru.md) · [中文](docs/README.zh.md).
 
@@ -86,6 +89,28 @@ originals.
 ## Install
 
 Requires OpenCode V1 ≥ 1.18.29 or V2, and Node.js 26.4+ (the `@opentui/core` 0.9.0 dev dependency requires Node.js 26.4+; node:sqlite and chokidar 6 need 22.22+). See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) for version support and the V1/V2 surface (GUI and RPC are V2-only; TUI works on both).
+
+### One command (recommended)
+
+```bash
+npx -y agent-steward@latest install
+```
+
+This single command checks that Node.js is 26.4+, installs the package with
+`npm install --engine-strict agent-steward` (and `npm_config_engine_strict=true`, so a user
+`.npmrc` cannot weaken the engine check), and adds `"agent-steward"` to the correct key in
+`opencode.jsonc` — `plugins` on V2, `plugin` on V1. Comments are preserved and repeated runs
+do not duplicate the entry. The line is auto-detected from the config or defaults to V2;
+override it with `--line 1` / `--line 2`, or point to another file with `--config <path>`.
+
+Preview the plan without network calls or writes:
+
+```bash
+npx -y agent-steward@latest install --dry-run --json
+```
+
+Exit codes: `0` — success, `1` — Node.js below 26.4, npm failure or config error, `2` — invalid arguments.
+On V2 the config reloads automatically (`/reload` if needed); on V1 restart OpenCode. The manual steps below remain as a fallback.
 
 The config key differs between lines:
 
@@ -315,12 +340,12 @@ Tasks are **interactive only** by default: Task Scheduler starts them only while
 npm install
 npm run build        # tsc
 npm run build:gui    # vite
-npm test             # 131 test suites, 600+ checks
+npm test             # 138 test suites, 600+ checks
 npm run test:en      # same suites with the English locale
 ```
 
 `npm run test:chaos` runs `test-chaos-dag.mjs` separately; `test-prod-install.mjs`
-is likewise invoked through its own script. The **121** in `npm test` counts
+is likewise invoked through its own script. The **138** in `npm test` counts
 exactly the suites listed in that script; every `test-*.mjs` file on disk is
 reachable through at least one npm script.
 
@@ -333,15 +358,20 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — process model, modules, backends, data model.
 - [docs/CONCEPT.md](docs/CONCEPT.md) — north-star concept: verifiable local-first orchestration (in Russian).
+- [docs/BASELINE-METRICS.md](docs/BASELINE-METRICS.md) — dated baseline for waves 4–6 with sources and measurement method.
 - [docs/FEATURES.md](docs/FEATURES.md) — full feature catalog with examples.
 - [docs/FAQ.md](docs/FAQ.md) — recovery scenarios, webhook replay, operational answers.
 - [docs/MIGRATION.md](docs/MIGRATION.md) — moving from cron, systemd, launchd or Task Scheduler.
+- [docs/migrate-from-cron.md](docs/migrate-from-cron.md) — standalone migration walkthrough with verification steps.
+- [docs/opencode-scheduler.md](docs/opencode-scheduler.md) — OpenCode built-in scheduler vs native OS scheduling.
+- [docs/agent-steward-vs-dagu.md](docs/agent-steward-vs-dagu.md) — honest comparison with Dagu, with sources.
 - [docs/PIPELINE.md](docs/PIPELINE.md) — pipeline-as-code: file format, CLI, idempotent apply.
 - [docs/SAVINGS.md](docs/SAVINGS.md) — how the "Saved $" estimate is calculated.
 - [docs/RELIABILITY.md](docs/RELIABILITY.md) — public scorecard of objective gates and saved tokens (S-3).
 - [docs/RECIPES.md](docs/RECIPES.md) — gate-passed recipe library with verifiable evidence (S-4).
 - [docs/VERIFIED-CHAT.md](docs/VERIFIED-CHAT.md) — answers only with objective gate/source proof (S-5).
 - [docs/SCAFFOLD.md](docs/SCAFFOLD.md) — one-command scaffolding from gate-passed recipes (S-6).
+- [docs/CROSS-RUN-MEMORY.md](docs/CROSS-RUN-MEMORY.md) — durable structured memory with TTL, decay and prompt-injection guards (ST-46).
 - [CROSS_PLATFORM.md](CROSS_PLATFORM.md) — Windows / macOS / Linux differences and backends.
 - [docs/mcp-setup.md](docs/mcp-setup.md) — MCP stdio adapter, 34 tools plus `batch_call`.
 - [docs/ROUTER.md](docs/ROUTER.md) — routing, escalation and capability map.
@@ -398,7 +428,7 @@ Use `manage_secrets` (or the **🔐 Secrets** panel in the sidebar) to create an
 Yes. The audit log (`get_audit_log` tool, **Audit log** panel, `GET /api/audit`) records every mutation — task create/update/delete/run, settings, templates, profiles, workspaces, secrets, import, history cleanup — with actor (mcp/gui/http), source, timestamp and redacted details. Retention defaults to 90 days / 10 000 records.
 
 **How is this different from `experimental.schedules`?**
-The built-in scheduler runs jobs while OpenCode is open. This plugin uses the native OS scheduler and adds DAG pipelines, matrix builds, quality gates, webhooks and observability.
+OpenCode's built-in scheduler is opt-in and runs automations while its server is running. This plugin registers `cron` and `once` tasks with the native OS scheduler, so they also run when OpenCode is closed, and adds DAG pipelines, matrix builds, quality gates, webhooks and a SQLite run history. See [the full comparison](docs/opencode-scheduler.md).
 
 **Can jobs run in other repositories?**
 Yes. Workspaces point at project paths, and a matrix build runs one template across several workspaces at once.

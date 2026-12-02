@@ -31,6 +31,8 @@ Each feature domain ships in pairs, keeping **R3** and **System.Reactive** depen
 
 During in-solution development and testing, reference the generator project directly (for example `Observables.Events.R3.SourceGenerators`) via `ProjectReference` with `OutputItemType="Analyzer"`.
 
+Starting with 1.0.0, SemVer covers public runtime APIs, documented proxy interfaces, package IDs and the meaning of published diagnostics. The MQTTnet 4 adapter receives security and correctness fixes. [Compatibility policy](./CONTRIBUTING.md#compatibility-from-100)
+
 ## Quick Start
 
 Install the desired domain package from [NuGet](https://www.nuget.org/profiles/Skym) (see [CONTRIBUTING.md](./CONTRIBUTING.md#releases-and-versioning) for the current stable version), and add the reactive backend package separately:
@@ -275,7 +277,7 @@ var feed = SseService.For<IPriceFeed>(new SseConnection(httpClient, endpoint));
 using var d = feed.Prices.Subscribe(tick => Console.WriteLine(tick));
 ```
 
-Each `Subscribe` opens an SSE connection; `string` passes through directly, while other types are deserialized with `System.Text.Json`.
+Each subscription opens its own SSE connection by default. Set `AutoReconnect` in `SseConnectionOptions` to resume with `Last-Event-ID` after a disconnect. The server can set the retry delay. Set `ShareConnection` to route several event subscriptions over the same connection, and use `RequestHeaders` for custom headers. Strings pass through directly. Other payload types use `System.Text.Json` on .NET 8 and later.
 
 ## Nats (Core NATS)
 

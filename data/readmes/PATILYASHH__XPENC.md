@@ -40,7 +40,7 @@ Income, expenses, transfers, budgets and dues — all on-device. Nothing is ever
 - 📩 **Share it in** — bank SMS or a payment screenshot, parsed on-device (no `READ_SMS`, no network)
 - 👥 **Persons** — dues/loans with running balances, group splits, UPI Pay/Request
 - 📊 **Insights** — pie/trend charts, per-account reports, downloadable PDF
-- ✨ **Local AI** (optional) — ask about your money offline; llama.cpp + whisper.cpp built from source, models imported from [xpenc.in/local-ai](https://xpenc.in/local-ai), read-only
+- 📨 **Auto money tracking** (BETA, test builds) — reads bank SMS only from the senders you pick, using the [bank templates](../../issues/new?template=bank_support.yml) people share
 - 💾 **Backup & export** — JSON backup + Tally-ready CSV, with auto-backup and retention
 - 🎨 **Seven themes**, 📱 **home screen widget**, ➕ customizable bottom nav
 
@@ -62,9 +62,9 @@ Everything lives in the app's private on-device SQLite database. No SMS permissi
 
 ## CONECTR — backup & sync
 
-**CONECTR** is XPENC's optional companion app for Android. It saves the backup file XPENC already makes to a **private repo in your own GitHub account**, and brings it back on your other phones. XPENC itself still uploads nothing — CONECTR only moves the backup you already have, to a place you own.
+**CONECTR** is XPENC's optional, open-source companion app for Android. It takes the backup file XPENC already makes to **Google Drive**, **ExoCloud** (end-to-end encrypted) or a **private repo in your own GitHub account**, and brings it back on your other phones. XPENC itself still uploads nothing — CONECTR only moves the backup you already have. XPENC web has the same sync built in (Settings → Connector, through GitHub).
 
-**[⬇️ Get CONECTR](https://exosynk.com/exosynk-labs#conectr)**
+**[⬇️ Get CONECTR](https://github.com/PATILYASHH/CONECTR/releases/latest)** · [Source](https://github.com/PATILYASHH/CONECTR)
 
 ## Contributing
 

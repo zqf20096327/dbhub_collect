@@ -16,8 +16,8 @@ The GPU acts as a **candidate generator**: it returns the top-K TID candidates a
 
 ![How pg_cuvs connects PostgreSQL backends to a GPU sidecar daemon](docs/assets/pg-cuvs-overview.svg)
 
-> **Release status.** Current extension version: **0.9.3** (in development on `main`). The latest
-> release is [v0.9.2](https://github.com/pg-cuvs/pg_cuvs/releases/tag/v0.9.2). This overview is not
+> **Release status.** Current extension version: **0.9.4** (in development on `main`). The latest
+> release is [v0.9.3](https://github.com/pg-cuvs/pg_cuvs/releases/tag/v0.9.3). This overview is not
 > re-verified against every commit: for current behavior, the code, [`docs/reference.md`](docs/reference.md)
 > and [`ARCHITECTURE.md`](ARCHITECTURE.md) take precedence. Historical GPU measurements below retain
 > their original versions and are not a validation run of this HEAD.
@@ -119,12 +119,26 @@ created by the development bootstrap, not by `make install`; for a persistent
 service and a separate daemon user, follow [deployment operations](design/ops-gpu-playbook.md),
 including socket/directory access and `cuvs.daemon_uid`.
 
+For page-format indexes, `--page-overlay-host-bytes N` caps the daemon's shared
+host-memory budget for overlays. If omitted, startup uses one eighth of
+`MemAvailable` bounded by the daemon's cgroup headroom, capped at 8 GiB.
+An unavailable memory reading yields a zero budget. Explicit `0` disables
+overlay allocation, and an explicit positive value sets the byte limit.
+Startup does not reserve memory for this budget.
+
+In a native A100 test, the daemon chose about 114 MiB under a 1 GiB cgroup
+limit and 498 MiB under a 4 GiB limit, with a successful GPU query and no
+OOM events in either case. In a two-graph pressure test, the daemon refused
+the request that exceeded the shared budget. The affected SQL search used
+the exact heap path, and both graphs stayed resident. See the
+[daemon flag reference](docs/reference.md).
+
 In the target database, as an extension-installing role:
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE EXTENSION pg_cuvs;
-SELECT extversion FROM pg_extension WHERE extname = 'pg_cuvs'; -- 0.9.3
+SELECT extversion FROM pg_extension WHERE extname = 'pg_cuvs'; -- 0.9.4
 ```
 
 Existing installations use the [upgrade playbook](docs/playbooks/release-upgrade.md)
@@ -263,6 +277,14 @@ over the visible heap rows, including rows the approximate graph cannot reach. I
 default, reads the whole heap and stops with an error instead of returning approximate rows.
 See [docs/reference.md](docs/reference.md#explicit-exact-scans-for-pg_cuvs_hnsw-203).
 
+#### Cover guarantee for `pg_cuvs_hnsw` (0.9.3)
+
+New `pg_cuvs_hnsw` indexes keep a ledger of rows the graph may miss. A search merges the graph's answers with the ledger and ranks them
+exactly, so rows the graph could not reach at the last certification, and every row inserted after it, are always candidates. A row that a later
+insert cuts off from the graph is outside the guarantee until the next recertification, which runs in the background when the keys written since
+the last one pass 5 percent of the rows it covered (how many rows that is depends on the graph and the data; the measured ranges are in the reference). This bounds the loss of rows in #203; it does not make the approximate graph exact, and
+GPU-built indexes over existing rows are not yet verified. See [docs/reference.md](docs/reference.md#cover-guarantee-for-pg_cuvs_hnsw-203-extension-093).
+
 ### 3. On-prem RAG with a GPU pool you already have
 
 On-prem and private RAG deployments often already run GPU servers for embedding models, rerankers, or batch embedding jobs.
@@ -350,7 +372,8 @@ The capabilities below are implemented. Original VM checks used GCP
 |------------|-------------------------|
 | GPU scans can fail after planning | Daemon loss, OOM, and stale replies raise errors; retry after rollback and verify the new plan. `enable_cuvs=off` disables the GPU planner path. |
 | Stale delivery remains best-effort (#202) | A daemon outage can lose the stale marker. Delta and tombstone files share the `cuvs.max_delta_rows` limit. A normal VACUUM can hit it; increasing the limit does not clear an existing stale marker. See [write-path recovery](docs/playbooks/drop-and-write-path-diagnosis.md). |
-| IVF-PQ inserts are not indexed incrementally | `ivfpq_aminsert` is a no-op. Rebuild after loading or changing vectors; ordinary REINDEX can leave an old tombstone sidecar, so verify recovery. |
+| Sharded CAGRA indexes are read-only | INSERT, COPY and non-HOT UPDATE stop with `0A000` while a sharded index exists on the table. To write to the table, rebuild the index as a single-GPU CAGRA index (`SET cuvs.shard_count = 1; REINDEX INDEX ...`). See [sharding](docs/reference.md#sharding-multi-gpu). |
+| IVF-PQ indexes are read-only | INSERT, COPY and non-HOT UPDATE that reach the index stop with `0A000`. Load rows before creating the IVF-PQ index, or replace it with a single-GPU CAGRA index to keep writing. See [index access methods](docs/reference.md#1-index-access-methods). |
 | GPU sidecars are outside PostgreSQL WAL | Validate backup/restore and physical-replica procedures; do not infer artifact replication from catalog replication. |
 | Memory admission is a preflight check | RMM quota, build estimates, and physical-free checks do not reserve memory against other processes or bound every SDK allocation. See [memory accounting](docs/reference.md#rmm-quota-and-memory-accounting). |
 | HNSW layout and build resources | Export must fit PostgreSQL pages; disk space, host budget, SDK patches, and the selected build route matter. See [build options](docs/hnsw-build-options.md). |

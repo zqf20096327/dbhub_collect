@@ -1,0 +1,160 @@
+# itemize
+
+[![CI](https://github.com/eshaffer321/itemize/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/eshaffer321/itemize/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/eshaffer321/itemize/branch/main/graph/badge.svg)](https://codecov.io/gh/eshaffer321/itemize)
+[![Release](https://img.shields.io/github/v/release/eshaffer321/itemize)](https://github.com/eshaffer321/itemize/releases)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/eshaffer321/itemize)](https://github.com/eshaffer321/itemize/blob/main/go.mod)
+[![License: MIT](https://img.shields.io/github/license/eshaffer321/itemize)](LICENSE)
+
+`itemize` is a local CLI tool that fetches **Walmart, Costco, Amazon, and Target** orders, categorizes line items into your [Monarch](https://www.monarch.com) (formerly Monarch Money) budget categories using local rules, a SQLite cache, and OpenAI or Anthropic Claude, and splits matching transactions with proportional tax. Unlike Monarch's Retail Sync browser extension (which covers Amazon and Target inside an open browser), `itemize` runs from a terminal or cron job across all four retailers, including Costco warehouse and Target Circle in-store receipts.
+
+```text
+$ itemize costco -dry-run
+itemize: Costco (DRY-RUN) · 14d lookback
+Fetched 2 orders · 38/41 Monarch categories eligible
+
+2026-11-28 · Order 21104839201948372610492 ($150.31) → matched -$150.31
+  Groceries                   -$104.57  (4 items: 1 llm, 3 cache)
+    - Kirkland Organic Eggs (x2) $15.98 [cache]
+    - Kerrygold Butter $14.49 [cache]
+    - Wild Sockeye Salmon $38.27 [cache]
+    - Prime NY Strip Steak $28.99 [llm]
+  Household                    -$28.42  (1 item: 1 rule)
+    - KS Bath Tissue $26.56 [rule]
+  Pets                         -$17.32  (1 item: 1 cache)
+    - Kirkland Dental Chews $16.19 [cache]
+```
+
+## Supported retailers
+
+| Retailer | Purchases synced | Multi-charge & refunds | Multi-account (`-account`) | Setup |
+| :--- | :--- | :--- | :--- | :--- |
+| **Walmart** | Online, pickup/delivery (incl. driver tips), and linked in-store purchases | Consolidates multi-delivery charges; matches refunds | Single login | [Setup guide](docs/providers.md#walmart) |
+| **Costco** | Warehouse in-store receipts (incl. fuel and instant rebates) and online orders | Single receipt/order match | Single login | [Setup guide](docs/providers.md#costco) |
+| **Amazon** | Online orders | Consolidates multi-shipment charges; matches returns and refunds | Multiple named accounts | [Setup guide](docs/providers.md#amazon) |
+| **Target** | Online orders and Target Circle in-store receipts | Matches multi-shipment charges per invoice (`<order>`, `<order>-2`) | Multiple named accounts | [Setup guide](docs/providers.md#target) |
+
+All four providers also support assigning Monarch household transaction owners per provider or per account via [`itemize owners`](docs/configuration.md#transaction-owners).
+
+## How it works
+
+- Matches retail orders to posted Monarch transactions within `±$0.01` and `±5 days`.
+- Distributes tax proportionally across categories (`category_subtotal / total_subtotal * total_tax`) so splits add up to the exact posted bank charge, and attaches itemized line notes to each split.
+- Evaluates deterministic `categorizer.rules` in `config.yaml` first, then checks the local SQLite item cache (`monarch_sync.db`), calling OpenAI or Anthropic Claude only for unseen items.
+- Lets you inspect, edit, or skip splits inline before Monarch is modified (`-interactive`, `-review-low`), or run `itemize learn` to import category edits you make later in Monarch.
+- Records processed order IDs in SQLite so repeated runs and scheduled cron jobs skip already-split orders unless `-force` is passed.
+
+## Install
+
+### Homebrew (macOS and Linux)
+
+```bash
+brew install eshaffer321/tap/itemize
+```
+
+### Prebuilt binaries
+
+Download the latest `darwin` or `linux` (`amd64` / `arm64`) archive from [GitHub Releases](https://github.com/eshaffer321/itemize/releases), extract the `itemize` binary onto your `PATH`, and verify with `itemize version`. No Go toolchain is required.
+
+### With Go
+
+```bash
+go install github.com/eshaffer321/itemize/cmd/itemize@latest
+```
+
+Go 1.21+ downloads the Go toolchain version pinned in `go.mod` automatically when `GOTOOLCHAIN=auto` (the default). To build from a local checkout or contribute changes, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Quickstart
+
+### 1. Set Monarch and LLM credentials
+
+Sign in at `https://app.monarch.com`, open **DevTools -> Network**, select any request to `api.monarch.com/graphql`, and copy the full `Cookie` request header (`sessionid=...; csrftoken=...`):
+
+```bash
+export MONARCH_COOKIE="sessionid=...; csrftoken=..."
+
+# Configure one LLM backend (auto-detected from whichever key is set):
+export OPENAI_API_KEY="sk-..."
+# or
+export ANTHROPIC_API_KEY="sk-ant-..."
+```
+
+### 2. Connect at least one retailer
+
+Configure whichever stores you shop at (full walkthroughs in [docs/providers.md](docs/providers.md)):
+
+- **Target** (no extra dependencies): sign in inside an Incognito window, copy the `history` request on `target.com/orders` as cURL, and run `pbpaste | itemize target set-session -account default` ([details](docs/providers.md#target)).
+- **Amazon** (requires Node + Playwright Chromium once): run `npm install playwright && npx playwright install chromium`, then `itemize amazon setup -account default` ([details](docs/providers.md#amazon)).
+- **Costco & Walmart**: save local session credentials under `~/.costco/` or `~/.walmart-api/cookies.json` ([Costco setup](docs/providers.md#costco) · [Walmart setup](docs/providers.md#walmart)).
+
+### 3. Verify, preview, and sync
+
+```bash
+# Check SQLite, MONARCH_COOKIE, LLM key, rules, and discovered retailer logins
+itemize doctor
+
+# Preview splits across all configured providers & accounts (no Monarch writes)
+itemize sync -dry-run
+
+# Apply splits to Monarch
+itemize sync
+```
+
+## Common commands
+
+```bash
+# Sync a single retailer or specific saved account
+itemize walmart -days 14
+itemize costco -days 7
+itemize amazon -account wife -dry-run
+itemize target -account default -days 14
+
+# Filter or exclude targets on multi-provider runs
+itemize sync -providers costco,amazon:wife -dry-run
+itemize sync -exclude walmart
+
+# Review splits interactively before writing (or only when LLM confidence < 0.75)
+itemize costco -interactive -days 7
+itemize walmart -review-low -days 14
+
+# Learn from manual category corrections you made in Monarch (needs MONARCH_COOKIE only)
+itemize learn -dry-run
+itemize learn -days 14
+
+# Inspect or prune the local SQLite item -> category cache
+itemize cache list
+itemize cache list milk
+itemize cache delete "dog food"
+
+# Assign Monarch household transaction owners per provider or account
+itemize owners
+itemize owners set amazon:wife "Jane"
+```
+
+Create an optional `./config.yaml` in your working directory to add deterministic item rules (`exact`, `contains`, `regex`), LLM prompt hints, excluded categories, or a Monarch `sync_tag` — see [Configuration & CLI Reference](docs/configuration.md).
+
+## Documentation
+
+| Guide | Contents |
+| :--- | :--- |
+| [Retailer Setup](docs/providers.md) | Step-by-step login setup for Amazon, Target, Costco, and Walmart, multi-account usage, and credential paths |
+| [Configuration & CLI Reference](docs/configuration.md) | `config.yaml` schema, [CLI flags](docs/configuration.md#cli-reference), [environment variables](docs/configuration.md#environment-variables), [transaction owners](docs/configuration.md#transaction-owners), and [API server](docs/configuration.md#api-server) |
+| [Categorization Feedback & Cache](docs/categorization-feedback.md) | Managing `itemize cache`, interactive review (`-interactive` / `-review-low`), and `itemize learn` |
+| [Troubleshooting](docs/troubleshooting.md) | `itemize doctor`, matching tolerances (`±$0.01` / `±5 days`), `-force` deduplication, and cron setup |
+| [Docs Index](docs/README.md) & [Contributing](CONTRIBUTING.md) | Architecture overview, adding providers, local hooks, and test suite |
+
+## Telemetry
+
+`itemize` collects anonymous usage and error data via Sentry (release version, build environment, commands run, provider, LLM backend, boolean feature flags, outcome/categorization-source counts, classified redacted errors, and OS/Go version) to understand feature usage and surface regressions. Credentials, machine hostnames, email addresses, account/owner/tag/rule/item names, file paths, order/transaction IDs, and dollar amounts are never sent, and offline/local utility and credential setup commands emit nothing. See [full telemetry details](docs/configuration.md#telemetry).
+
+Opt out at any time:
+
+```bash
+export ITEMIZE_NO_TELEMETRY=1
+# or
+export DO_NOT_TRACK=1
+```
+
+## License
+
+[MIT](LICENSE)

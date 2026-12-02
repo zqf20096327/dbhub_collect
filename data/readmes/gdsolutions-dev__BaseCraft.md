@@ -28,7 +28,7 @@ Windows · macOS · Linux</p>
 
 BaseCraft brings back the Access way of building small data applications — tables, queries, forms, reports, macros and code — with a modern interface, and without being tied to Windows. Everything a database contains lives in **a single file**, which is a plain SQLite database that any SQLite tool can still open.
 
-> **Status: early development.** Stages A to F are complete in preview 0.6.0, Access import included. Expect breaking changes before 1.0.
+> **Status: early development.** Stages A to F are complete in preview 0.7.0, Access import included. Expect breaking changes before 1.0.
 
 ## Screenshots
 
@@ -99,14 +99,15 @@ The goal: a good Excel user, without writing code, builds a small data-entry app
 | **B — Automate and distribute** ✅ | Events, macros, AutoExec, BaseCraft Runtime (run a database without design access) |
 | **C — Work together** ✅ | Linked tables on PostgreSQL, SQL Server, SQLite and Access; split database and shared data file with optimistic locking; pass-through queries; migration wizard to a server |
 | **D — Python** ✅ | Python code (Pyodide) in place of VBA, with BaseCraft objects: modules, Immediate window, events, Python functions in expressions, Convert Macros to Python |
-| **E — Access import** ✅ | Tables, data, relationships, queries, forms, reports and macros from `.mdb` / `.accdb`, linked tables relinked, VBA kept as commented Python, with an import report |
+| **E — Access import** ✅ | Tables, data, relationships, queries, forms, reports and macros from `.mdb` / `.accdb`, linked tables relinked, VBA kept as commented Python, with an import report; forms, reports, macros and modules are read by Microsoft Access itself (Windows with Access installed), or from an export folder made on such a PC |
 | **F — Last form and report features** ✅ | Tab order, themes, images, charts (ECharts) |
+| **G — Browser runtime** (0.9.0) | Forms and reports used in a web browser (no design), on a PostgreSQL or SQL Server back end, with accounts and rights |
 
-Not planned: VBA compatibility, concurrent design by several people, a web or mobile version.
+Not planned: running VBA (it is translated to Python at import from 0.8.0), concurrent design by several people, design in a web browser, a mobile version.
 
 ## Download
 
-Preview builds for Windows, macOS and Linux are on the [Releases page](https://github.com/gdsolutions-dev/BaseCraft/releases). They are early previews: keep backups of important data.
+BaseCraft is free and open source ([AGPL-3.0](LICENSE)). Preview builds for Windows, macOS and Linux are on the [Releases page](https://github.com/gdsolutions-dev/BaseCraft/releases). They are early previews: keep backups of important data.
 
 - **Windows:** `BaseCraft-x.y.z-win-x64.exe` (installer) or `.zip` (portable). The builds are signed by SARL IN SET. As the certificate is new, Windows SmartScreen may still warn you for a while: choose *More info*, then *Run anyway*.
 - **macOS (Apple silicon):** `BaseCraft-x.y.z-mac-arm64.dmg` or `.zip`. **Not tested on a Mac yet:** these builds are produced by CI but nobody has run them; please report any problem in the issues. They are not notarized either: after copying BaseCraft to Applications, run `xattr -dr com.apple.quarantine /Applications/BaseCraft.app` once, or macOS reports the app as damaged.
@@ -114,11 +115,11 @@ Preview builds for Windows, macOS and Linux are on the [Releases page](https://g
 
 ### BaseCraft Runtime
 
-BaseCraft Runtime runs a database without design access: no Design view, no design tools. You can give it to the people who only use your bases. It is a separate product with its own installer, `BaseCraft-Runtime-x.y.z-<os>-<arch>`, for Windows (`.exe` or `.zip`) and Linux (`.deb`, `.AppImage` or `.tar.gz`). The two products can be installed side by side.
+BaseCraft Runtime runs a database without design access: no Design view, no design tools. You can give it to the people who only use your bases. It is free, like the full application. It is a separate product with its own installer, `BaseCraft-Runtime-x.y.z-<os>-<arch>`, for Windows (`.exe` or `.zip`), Linux (`.deb`, `.AppImage` or `.tar.gz`) and macOS on Apple silicon (`.dmg` or `.zip`). The two products can be installed side by side.
 
 - **Windows:** the full application keeps `.basecraft`: when both products are installed, a double-click opens the full application, whatever the install order, with one exception: if the Runtime was installed for the current user only and the full application for all users, the Runtime opens the file. BaseCraft Runtime is listed under *Open with* (« Ouvrir avec »). It opens `.basecraft` files on a double-click only when it is installed alone. If you uninstall the full application and keep the Runtime, Windows asks which application to use at the next double-click: choose BaseCraft Runtime.
 - **Linux:** both products declare `application/x-basecraft`. The desktop chooses the default; to see it, or to change it, run `xdg-mime query default application/x-basecraft` or `xdg-mime default basecraft.desktop application/x-basecraft` (`basecraft-runtime.desktop` for the Runtime).
-- **macOS:** no Runtime build yet. The macOS builds of the full application are not signed or notarized (see above).
+- **macOS:** like the full application, the Runtime is not signed, not notarized and not tested on a Mac yet; after copying it, run `xattr -dr com.apple.quarantine "/Applications/BaseCraft Runtime.app"` once. It is declared as an alternate application for `.basecraft` files: the full application stays the default, and *Get Info › Open with* changes it.
 
 #### Distributing a base with BaseCraft Runtime
 
@@ -160,7 +161,7 @@ Database Tools › Split Database (« Fractionner la base de données ») moves 
 
   This support matrix comes from a concurrent-write spike run on one PC over a virtual network; the validation on two real machines is pending.
 
-- **Not supported:** Samba shares (a NAS, a Linux server). Linux workstations (and macOS ones, while macOS is on hold) open a data file on a network share **read-only**: their SMB client cannot take SQLite's write lock.
+- **Not supported:** Samba shares (a NAS, a Linux server). Linux and macOS workstations open a data file on a network share **read-only**: their SMB client cannot take SQLite's write lock.
 - **Size:** 10 to 20 workstations on a local network. Every workstation must run a BaseCraft release that has the shared data file, or a later one: an older release does not know the shared mode and gets no write-conflict check.
 - **Paths:** use UNC paths (`\\server\share\Ventes_donnees.basecraft`) rather than mapped drive letters, which differ from one PC to another.
 - **No synchronized folder** (OneDrive, Dropbox, Google Drive…): sync tools copy half-written files, so a data file there opens read-only.

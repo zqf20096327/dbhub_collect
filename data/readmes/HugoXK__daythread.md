@@ -81,7 +81,10 @@ coverage, 75% gate), not feature breadth.
 - **Privacy/DSAR**: per-subject export, soft/hard forget, tombstone purge, and
   audit records.
 - **Dashboard**: `dt ui` serves a loopback dashboard for briefs, approvals,
-  runs, and memory search.
+  runs, and memory search. The API bearer token is **not** embedded by default
+  (`api.ui_embed_token=0`); opt in with `dt ui --embed-token` or
+  `dt config set api.ui_embed_token 1`, accepting that the token then appears
+  in the page and may be retained in browser history or caches.
 - **Native shell**: `desktop/` is a SwiftUI macOS app that drives `dt` (Today,
   runs, approve/reject/undo, memory search) and builds an ad-hoc signed `.app`.
 - **Cross-platform shell**: `desktop-tauri/` is a Tauri v2 app (Rust command +
@@ -292,8 +295,11 @@ make tauri        # Tauri release build
 make tauri-bundle # Tauri .app + .dmg
 open dist/Daythread.app
 
-# Local dashboard.
+# Local dashboard (token embedding is off by default).
 dt ui
+
+# Opt in to embedding the token in the page for this process only.
+dt ui --embed-token
 
 # Encrypted secrets and E2EE file sync.
 dt secret set OPENAI_KEY            # prompts on a TTY, or pipe stdin
@@ -408,10 +414,18 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
 - **Taint**: `taint=untrusted` (external agent content, webhooks, email) forces
   approval for every non-read step even if the policy would auto-allow.
 - **Runtime leases**: only one executor can claim a run; leases expire and are
-  released on completion/failure. External/MCP/connector/shell steps run in a
-  subprocess and are killed by process group on timeout, including server
-  worker threads. Local steps use a main-thread signal timeout; cancellation is
-  checked between steps.
+  released on completion/failure. Every claim bumps `runs.fencing_token`, every
+  ledger and idempotency write is conditional on the token this executor holds,
+  so an executor that wakes up after a takeover cannot commit anything. A
+  heartbeat renews the lease at a third of its TTL and stops the executor before
+  its next step if renewal fails. On `serve`/`ui`/`daemon` startup the recovery
+  sweep moves `running` runs whose lease expired to `paused` (or `failed` with a
+  `needs_review:` error when a non-idempotent step may have run) and marks them
+  `recovered=1`; `dt run recover` does the same by hand, `dt runs --stale`
+  lists the candidates, and `dt run show` prints owner, expiry and token.
+  External/MCP/connector/shell steps run in a subprocess and are killed by
+  process group on timeout, including server worker threads. Local steps use a
+  main-thread signal timeout; cancellation is checked between steps.
 - **Retention**: old events, steps, audit, usage, messages, and connector items
   can be pruned; pending runs are always kept.
 - **Sensitivity**: `secret`/`health` facts are hidden from list/search/export/
@@ -452,8 +466,12 @@ The API includes request IDs (`X-Request-Id`), per-token rate limiting
   `sandbox.backend=docker` runs isolated tools in a read-only container with a
   home mount and configurable network; `sandbox.backend=bwrap` uses Linux
   namespaces with `--unshare-net` for shell tools.
-- **Dashboard**: loopback-only and CSP-protected; the bearer token is never embedded
-  in the page — the approval form carries a CSRF token derived from it. Disable with
+- **Dashboard**: loopback-only and CSP-protected. By default the bearer token is
+  not embedded in the page (`api.ui_embed_token=0`); the approval form carries a
+  CSRF token derived from it instead. An operator can opt in for a process with
+  `dt ui --embed-token` or persistently with
+  `dt config set api.ui_embed_token 1`; the page then states that the token is
+  in the page and may remain in browser history or caches. Disable the shell with
   `api.ui_enabled=0`, which closes both pages and the approval route.
 - **Release**: SHA256SUMS + SBOM; the manifest includes the SBOM SHA256 and is
   HMAC- or Ed25519-signed. The DSSE/in-toto attestation is verifiable with

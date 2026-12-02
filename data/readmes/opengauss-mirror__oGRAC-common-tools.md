@@ -27,11 +27,15 @@ cp -r skills/ograc-deploy-two-node ~/.codex/skills/
 | [`skills/ograc-deploy-two-node/`](skills/ograc-deploy-two-node/SKILL.md) | 两节点集群构建、安装、启动、验证 | zhangzq131 |
 | [`skills/ograc-restore-cold-backup/`](skills/ograc-restore-cold-backup/SKILL.md) | `dsscmd cp` 冷备与整实例恢复 | zhangzq131 |
 | [`skills/ograc-prepare-tpcc-data/`](skills/ograc-prepare-tpcc-data/SKILL.md) | TPC-C 数据准备（默认 100 仓） | zhangzq131 |
+| [`skills/ograc-check-long-stability/`](skills/ograc-check-long-stability/SKILL.md) | 长稳状态、容量监控与实例现场采集 | jyn88 |
+| [`skills/ograc-check-tpcc-consistency/`](skills/ograc-check-tpcc-consistency/SKILL.md) | TPCC 业务一致性检查与逐项证据 | jyn88 |
 | [`skills/ograc-run-process-fault-longrun/`](skills/ograc-run-process-fault-longrun/SKILL.md) | 进程故障长稳流水线 | zhangzq131 |
 | [`skills/ograc-develop-from-design/`](skills/ograc-develop-from-design/SKILL.md) | 设计文档驱动开发（GBP/UB） | shirley_zhengx |
 | [`skills/ograc-review-pr/`](skills/ograc-review-pr/SKILL.md) | GitCode PR 行级检视 | shirley_zhengx |
 | [`skills/ograc-review-docs/`](skills/ograc-review-docs/SKILL.md) | 中文文档低级错误检视与修复 | luodongxu |
+| [`skills/ograc-test-yat-single/`](skills/ograc-test-yat-single/SKILL.md) | 单节点 YAT 全量周测、归档报告重建与 SCHD 计数 | Nerifish |
 | [`tools/`](tools/README.md) | 会话外工具（单机 LUN 模拟环境） | zhangzq131 |
+| [`tools/ograc-yat-single/`](tools/ograc-yat-single/README.md) | 单文件单节点 YAT 周测脚本 | Nerifish |
 | [`vendor/benchmarksql_ograc/`](vendor/benchmarksql_ograc/README.md) | BenchmarkSQL 5.0 的 oGRAC 分支，只保留源码 + [`BUILD.md`](vendor/benchmarksql_ograc/BUILD.md) | hwworkholic |
 | [`docs/ub-installation/`](docs/ub-installation/安装UB流程.md) | 整机 OS 安装 + 固件升级手册；固件包已拆出 | huan |
 | [`docs/`](docs/README.md) | 跨工具文档；skill 规范见 [`docs/skill-spec.md`](docs/skill-spec.md) | huan |

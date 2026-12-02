@@ -55,9 +55,9 @@ SQLite, Core Data, SwiftData, Realm, and similar tools all have valid use cases.
 
 ## Installation
 
-Use Duck 1.1.0 or later within the 1.x release series. Upgrading from 1.0? See the [release notes](RELEASE_NOTES.md#migration-from-10-important-behavior-changes) for changes to explicit Connection and Pool ownership.
+Use Duck 1.2.0 or later within the 1.x release series. Upgrading from 1.0? See the [Duck 1.1 migration notes](RELEASE_NOTES_1_1.md#migration-from-10-important-behavior-changes) for the explicit Connection and Pool ownership changes introduced in 1.1.
 
-Duck uses release tags without a version prefix, such as `1.1.0`.
+Duck uses release tags without a version prefix, such as `1.2.0`.
 
 ### Xcode
 
@@ -65,7 +65,7 @@ For an iOS or macOS app, add Duck directly from Xcode:
 
 1. Choose `File -> Add Package Dependencies`.
 2. Enter `https://github.com/SwiftStream/Duck`.
-3. Use `Up to Next Major Version` starting from `1.1.0`.
+3. Use `Up to Next Major Version` starting from `1.2.0`.
 4. Add the `Duck` product to your app target.
 
 Then:
@@ -85,7 +85,7 @@ If your project is itself a Swift package, add Duck in the usual Swift Package M
 ```swift
 .package(
     url: "https://github.com/SwiftStream/Duck",
-    from: "1.1.0"
+    from: "1.2.0"
 )
 ```
 
@@ -1172,9 +1172,20 @@ Refreshes use the normal prepared/bound execution path and run in a native READ 
 
 Invalidation is local to the canonical runtime behind the identifier.
 
-Mutations through equivalent `Database` values, their Connections, reusable Statements, transactions, and Appenders participate in the same observation invalidation system. Successful ordinary non-read-only execution and Appender writes conservatively invalidate the whole database. An unrelated table write can therefore cause a refresh; equal-result suppression happens after the query runs. Duck does not promise table-, column-, predicate-, or row-level mutation filtering. A declared target alone cannot describe all effects of a write, including writes performed by triggers.
+Mutations through equivalent `Database` values, their Connections, reusable Statements, transactions, and Appenders participate in the same observation invalidation system.
 
-Transaction mutations publish only after definitive COMMIT or ROLLBACK finalization.
+For ordinary successful non-read-only execution, Duck uses the actual native result as mutation truth, then narrows invalidation only when the same prepared SQL render and current catalog metadata prove that doing so is safe:
+
+- an exact fully-qualified `catalog.schema.table` effect may route only to observations that depend on that relation;
+- supported exact UUID and integer equality domains may narrow further, so a same-table write to a provably disjoint key can skip a refresh;
+- reusable Statements re-evaluate their current argument values on every execution rather than reusing first-execution precision;
+- incomplete, unqualified, unsupported, ambiguous, stale, type-mismatched, or over-cap proof falls back conservatively to Database-wide invalidation.
+
+Duck does not parse rendered SQL text to invent mutation semantics, and it does not promise a general arbitrary column/predicate/changed-row solver. Precision is intentionally bounded to the independently accepted relation and exact-key cases; everything else broadens rather than risking a missed refresh.
+
+Transaction mutations accumulate that same conservative-or-precise impact while the transaction is live and publish only after definitive finalization. If the captured catalog proof becomes unavailable or stale, the transaction broadens; once transaction impact becomes Database-wide it never narrows again. ROLLBACK and cancellation never expose transaction-local rows.
+
+Appender remains deliberately Database-wide, including inside a transaction. A declared Appender target cannot prove trigger-transitive effects safely.
 
 Ordinary Appender rows follow native visibility, so rows DuckDB already made durable may become observable before the Appender body returns. Transaction Appender rows remain transaction-local until outer finalization.
 
@@ -1786,7 +1797,7 @@ The package manifest declares:
 - iOS 15 or newer;
 - macOS 12 or newer.
 
-The package depends on SQL `3.1.0..<4.0.0`.
+Duck 1.2.0 depends on SQL `3.2.0..<4.0.0`.
 
 Duck embeds DuckDB 2.0.0.
 
@@ -1881,7 +1892,8 @@ The checked-in demos and run instructions are here:
 ## Release notes
 
 - [Changelog](CHANGELOG.md)
-- [Duck 1.1.0 release notes](RELEASE_NOTES.md)
+- [Duck 1.2.0 release notes](RELEASE_NOTES.md)
+- [Duck 1.1.0 release notes](RELEASE_NOTES_1_1.md)
 - [Duck 1.0.0 release notes](RELEASE_NOTES_1_0.md)
 
 ## Community

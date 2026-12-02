@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://loop-now.app/">Website</a> ·
   <a href="#quick-start">Install</a> ·
   <a href="#install-with-your-agent">Install with your agent</a> ·
   <a href="#use-cases">Use cases</a> ·
@@ -33,21 +34,23 @@
 
 Loop Now is a local, open-source workspace where your coding agents work as a team. Each Agent keeps its own folder,
 conversation and tools; a Manager hands out tasks that run step by step — or in parallel — with review loops you can watch.
-Agents run on the CLIs you already use with your own logins, or on the bundled Pi with your API keys. Everything stays on your
+Agents run on the CLIs you already use — Claude Code, Codex, Pi and more — with your own logins. Everything stays on your
 computer, and you can pick it up from your phone.
 
-- 🤝 **Bring the agents you already pay for.** Claude Code, Codex, Antigravity, Grok, any ACP command — or the bundled Pi.
+- 🤝 **Bring the agents you already pay for.** Claude Code, Codex, Pi, Antigravity, Grok, any ACP command.
 - 🧭 **Tasks you can watch.** A Manager writes the workflow; every step runs in its own git worktree, then opens a PR.
 - 📱 **From anywhere.** Pair your phone with a QR code; your computer gets its own `https://<id>.loop-now.app`.
 - 🧩 **Built to extend.** Plugins hook into the platform: events, approvals, accounts, notifications — one versioned package.
 
 ### Download the desktop app
 
-macOS on Apple silicon. One DMG holds the server, the console, Node and Pi — nothing else to install.
+macOS on Apple silicon. One DMG holds the server and the console; install the agent CLIs you want to use (Claude Code,
+Codex, Pi…) as you would for your terminal.
 
 **[Download the latest Loop Now for Mac →](https://github.com/AI-for-anyone/loop-now/releases/latest)** (`loop-now-desktop-<version>-mac-arm64.dmg`)
 
-The app is not notarized yet: on first launch open **System Settings › Privacy & Security** and click **Open Anyway**.
+The app is signed and notarized by Apple: double-click it like any downloaded Mac app. (Up to v0.3.9 it was not notarized;
+on the first launch of those versions open **System Settings › Privacy & Security** and click **Open Anyway**.)
 
 <a id="install-with-your-agent"></a>
 
@@ -77,7 +80,7 @@ LOOP_NOW_WORK_ROOT=/var/lib/loop-now ./loop-server
 # then open http://127.0.0.1:8780/
 ```
 
-The bundle carries its own Node and Pi; the machine needs only Git. Details: [Setup](#docs).
+The bundle carries its own Node; the machine needs Git and the agent CLIs you want to use. Details: [Setup](#docs).
 
 <a id="use-cases"></a>
 
@@ -130,9 +133,8 @@ An Agent runs on one of these, and you can switch at any message — the convers
 
 | Runtime | How it runs |
 | --- | --- |
-| **Claude Code, Codex** | The CLI installed on your computer, with your own login and subscription. Loop Now never reads or stores the login. |
+| **Claude Code, Codex, Pi** | The CLI installed on your computer, with your own login, subscription and configuration (Pi's providers and models are the ones your Pi has). Loop Now never reads or stores the login. |
 | **Antigravity, Grok, any ACP command** | Through the Agent Client Protocol, with the CLI's own login. |
-| **Pi** (bundled) | Loop Now's built-in engine, with the model accounts and API keys you add per project. |
 
 <p align="center"><img src="docs/readme/runtimes.png" width="100%" alt="The 'who runs it' picker in the message box, after a hand-over from Claude Code to Codex"></p>
 
@@ -140,6 +142,9 @@ An Agent runs on one of these, and you can switch at any message — the convers
   `CLAUDE.md`, plugins, skills and MCP servers, exactly as in your terminal; off, it gets only what Loop Now gives it.
 - **Permission modes.** *Supervised*, *Auto-accept edits*, *Auto* or *Full access*. Requests to approve show as cards in the
   conversation, on any device.
+- **Your own Chrome.** With **Can use Chrome**, Agents of every CLI open pages, read, click and type in your Chrome through
+  Loop Now's extension, which finds the desktop app by itself, in one "Loop Now" tab group, asking you before each action
+  ([guide](docs/guide/browser.md)).
 - **Background work, visible.** Long commands and sub-agents an Agent starts in the background are listed, can be stopped,
   and the Agent follows up when they end.
 - **Write with AI.** Draft an Agent's Prompt with the CLI of your choice.
@@ -186,26 +191,26 @@ extends the platform itself:
 
 Install once, then enable per project. Official plugins include a webhook that POSTs Inbox events to your URL. Tools for
 Agents come from the Skills library and from each CLI's own configuration, not from plugins.
-Read the [plugin guide](https://ai-for-anyone.github.io/loop-now/plugins/) and the [specification](plugins/SPEC.md).
+Read the [plugin guide](https://loop-now.app/plugins/) and the [specification](plugins/SPEC.md).
 
 <a id="docs"></a>
 
 ## 🛠 Setup and technical documentation
 
-Full guides: **[ai-for-anyone.github.io/loop-now](https://ai-for-anyone.github.io/loop-now/)** —
-[getting started](https://ai-for-anyone.github.io/loop-now/guide/getting-started),
-[concepts](https://ai-for-anyone.github.io/loop-now/guide/concepts),
-[architecture](https://ai-for-anyone.github.io/loop-now/guide/architecture),
-[configuration](https://ai-for-anyone.github.io/loop-now/reference/configuration).
+Full guides: **[loop-now.app](https://loop-now.app/)** —
+[getting started](https://loop-now.app/guide/getting-started),
+[concepts](https://loop-now.app/guide/concepts),
+[architecture](https://loop-now.app/guide/architecture),
+[configuration](https://loop-now.app/reference/configuration).
 
 ### Desktop app
 
-- **Install:** open the DMG, drag Loop Now into Applications. First launch: **System Settings › Privacy & Security › Open
-  Anyway** (the app is ad-hoc signed, not notarized).
+- **Install:** open the DMG, drag Loop Now into Applications and open it. The app is signed and notarized by Apple (up to
+  v0.3.9 the first launch needs **System Settings › Privacy & Security › Open Anyway**).
 - **Running:** a Loop Now icon sits in the menu bar. Closing the window keeps the server and the Agents running; **Quit** in
   the menu stops everything.
-- **Command line:** on first launch Loop Now offers to install `loopctl` (asks for your password once); you can also do it
-  from the menu bar icon or **Global settings**. External identities connect through a local TLS port: menu bar icon ›
+- **Command line:** install `loopctl` from the menu bar icon › **Install Command Line Tool…** or **Global settings ›
+  Command line tool** (asks for your password once). External identities connect through a local TLS port: menu bar icon ›
   **External Identity Connection…**.
 - **Data:** database and daily backups in `~/Library/Application Support/Loop Now/default/data`, Agent folders in
   `/Users/Shared/loop-now-desktop/default`, logs in `~/Library/Logs/Loop Now/default`.
@@ -215,7 +220,7 @@ Full guides: **[ai-for-anyone.github.io/loop-now](https://ai-for-anyone.github.i
 ### Server bundle (macOS, Linux)
 
 Each release has `loop-now-<version>-<platform>.tar.gz` for `darwin-arm64`, `darwin-amd64`, `linux-amd64`, `linux-arm64`,
-with `loop-server` (console built in), `loopctl`, the plugin host, the official plugins, Node 24.21 and Pi 1.4.0.
+with `loop-server` (console built in), `loopctl`, the plugin host, the official plugins and Node 24.21.
 
 ```sh
 # check the download (Linux: sha256sum -c --ignore-missing SHA256SUMS)
@@ -241,7 +246,8 @@ Ports are published on `127.0.0.1` only. The `loopdata` volume holds the databas
 
 ### From source
 
-Go 1.27+, Node.js 24.21.0 / npm 11.19.0, Pi 1.4.0, Git. Build the server with its matching `loopctl`, then the console:
+Go 1.27+, Node.js 24.21.0 / npm 11.19.0, Git, and the agent CLIs you want to use. Build the server with its matching
+`loopctl`, then the console:
 
 ```sh
 git clone --depth 1 https://github.com/AI-for-anyone/loop-now.git && cd loop-now
@@ -253,8 +259,8 @@ LOOP_NOW_LOOPCTL_DIST_DIR="$PWD/.local-build/loopctl-dist" bin/loop-server
 cd web && ./bin/npm24 ci && ./bin/npm24 run dev
 ```
 
-The [getting started guide](https://ai-for-anyone.github.io/loop-now/guide/getting-started) covers the work root, Pi, models
-and every variable.
+The [getting started guide](https://loop-now.app/guide/getting-started) covers the work root, the agent
+CLIs and every variable.
 
 ### How it fits together
 
@@ -292,12 +298,12 @@ Loop Now is an early-stage personal edition: one person, one computer.
 
 Issues and pull requests are welcome. Read [AGENTS.md](AGENTS.md) for the working rules (English first, the API is defined in
 `api/*.yaml`, a change's notes go in its pull request description) and the
-[contributing guide](https://ai-for-anyone.github.io/loop-now/reference/contributing).
+[contributing guide](https://loop-now.app/reference/contributing).
 Loop Now is built with Loop Now: its own Agents plan, build, verify and merge most changes.
 
 ### License
 
-Loop Now is licensed under [Apache-2.0](LICENSE). Bundled third-party components such as Node.js and Pi keep their own licenses.
+Loop Now is licensed under [Apache-2.0](LICENSE). Bundled third-party components such as Node.js keep their own licenses.
 
 ## Star History
 

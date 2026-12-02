@@ -67,7 +67,7 @@ This liquibase extension supports the following changeset formats:
 
 ## Liquibase version(s) tested against
 
-* Liquibase 5.0.4 (liquibase-percona 5.0.4). Percona Toolkit 3.7.1-4.
+* Liquibase 5.0.4.1 (liquibase-percona 5.0.4). Percona Toolkit 3.7.1-4.
 
 <details>
 <summary>Old Versions</summary>
@@ -107,6 +107,7 @@ This liquibase extension supports the following changeset formats:
 * Liquibase 4.33.0 (liquibase-percona 4.33.0). Percona Toolkit 3.7.0-2.
 * Liquibase 5.0.1 (liquibase-percona 5.0.1). Percona Toolkit 3.7.0-2.
 * Liquibase 5.0.2 (liquibase-percona 5.0.2). Percona Toolkit 3.7.1.
+* Liquibase 5.0.4 (liquibase-percona 5.0.4). Percona Toolkit 3.7.1-4.
 
 </details>
 
@@ -406,6 +407,10 @@ Since liquibase-percona 4.19.1, you can use it in SQL changeset as follows:
 ALTER TABLE person ADD address VARCHAR(255) NULL;
 ```
 
+The `--liquibasePercona:` lines are read by the extension and are not sent to the database, also when the comments of
+the changeset are kept (`stripComments:false`). They don't appear in the output of `update-sql` either. They are still
+part of the checksum of the changeset.
+
 ### PerconaOptions flag
 
 Each change allows to specify options that are used when executing pt-osc. If specified, this option
@@ -573,7 +578,7 @@ The jar files can be downloaded manually from maven:
 
 ### Command line liquibase
 
-After extracting the zip file of liquibase, place `liquibase-percona-5.0.4.jar` file in the sub directory `lib`.
+After extracting the zip file of liquibase, place `liquibase-percona-5.0.4.1.jar` file in the sub directory `lib`.
 The shell script `liquibase` / `liquibase.bat` will automatically pick this up and the extension is available.
 
 ### Via Maven
@@ -584,7 +589,7 @@ Add the following dependency to the liquibase plugin:
 <dependency>
     <groupId>org.liquibase.ext</groupId>
     <artifactId>liquibase-percona</artifactId>
-    <version>5.0.4</version>
+    <version>5.0.4.1</version>
 </dependency>
 ```
 
@@ -708,3 +713,4 @@ a highly flexible & unified billing platform.
 * [Liquibase on GitHub](https://github.com/liquibase/liquibase)
 * [Liquibase Percona Extension](https://liquibase.jira.com/wiki/display/CONTRIB/Percona+Online+Schema+Change)
 * [DZone: Avoiding MySQL ALTER Table Downtime](http://java.dzone.com/articles/avoiding-mysql-alter-table)
+* [GitHub's online schema migration for MySQL](https://github.com/github/gh-ost)

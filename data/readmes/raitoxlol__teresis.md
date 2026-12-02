@@ -20,7 +20,8 @@ hermes --profile default memory status
 Look for `Provider:  teresis` and `Status:    available`. Start a new session. To check memory
 across sessions, ask Hermes to use `memory_remember` to save a test fact, then use `memory_recall`
 in a fresh session to find it. No embedding model or API key is required by Teresis. See
-[Hermes Agent](#hermes-agent) for named profiles and storage options.
+[Hermes Agent](#hermes-agent) for named profiles and storage options, or
+[docs/tester-guide.md](docs/tester-guide.md) for an isolated 5-minute walkthrough and known limits.
 
 ## Why it is built this way
 
@@ -142,14 +143,17 @@ and `python bench/report.py bench/results`.
 ingested one turn at a time, scored on whether the retrieved turns contain the exact evidence
 `dia_id`s. It covers 1,536 QA pairs across multi-hop, temporal, open-domain and single-hop
 categories. The adversarial category is excluded because it has no evidence to retrieve. The
-retrieval weights are the same ones from the LongMemEval dev split. Nothing was re-tuned on LoCoMo.
+retrieval weights are the ones from the LongMemEval dev split, with one exception: the
+reply-after-a-question setting (v0.3.0) was chosen on conversations 0-4. On conversations 5-9
+alone, held out and run once, it took no-model recall_any@10 from 0.705 to 0.753. The three
+Teresis rows were re-measured at v0.3.0; the other systems' rows are from the earlier run.
 Everything ran on nucbox (CPU only).
 
 | System | recall_any@5 | recall_any@10 | recall_all@10 | NDCG@10 | ingest turns/s | query p50 |
 | --- | --- | --- | --- | --- | --- | --- |
-| **teresis + all-minilm + MiniLM reranker** | **0.718** | **0.758** | **0.624** | **0.589** | cached* | 738 ms** |
-| **teresis + all-minilm** | 0.664 | 0.732 | 0.594 | 0.520 | 22** | 37 ms** |
-| **teresis (no model)** | 0.641 | 0.716 | 0.587 | 0.516 | 297 | 17 ms** |
+| **teresis + all-minilm + MiniLM reranker** | **0.730** | **0.772** | **0.632** | **0.595** | cached* | 274 ms** |
+| **teresis + all-minilm** | 0.689 | 0.760 | 0.624 | 0.536 | 61** | 56 ms** |
+| **teresis (no model)** | 0.684 | 0.760 | 0.625 | 0.540 | 274 | 17 ms** |
 | total-agent-memory 14.10 (FastEmbed + FTS + RRF, no reranker) | 0.612 | 0.696 | 0.572 | 0.488 | 12.5 | 45 ms |
 | SQLite FTS5 (BM25, porter) | 0.606 | 0.689 | 0.566 | 0.485 | 147,213 | 0.5 ms |
 | LanceDB hybrid (BM25 + all-minilm, RRF) | 0.589 | 0.686 | 0.555 | 0.457 | 63 | 19 ms |
@@ -165,9 +169,9 @@ recall_any@5 by category:
 
 | System | multi-hop (282) | temporal (321) | open-domain (92) | single-hop (841) |
 | --- | --- | --- | --- | --- |
-| teresis + all-minilm + MiniLM reranker | **0.674** | **0.763** | **0.413** | **0.749** |
-| teresis + all-minilm | 0.610 | 0.723 | 0.359 | 0.693 |
-| teresis (no model) | 0.543 | 0.692 | 0.380 | 0.684 |
+| teresis + all-minilm + MiniLM reranker | **0.684** | **0.766** | **0.424** | **0.765** |
+| teresis + all-minilm | 0.610 | 0.726 | 0.370 | 0.736 |
+| teresis (no model) | 0.560 | 0.692 | 0.391 | 0.754 |
 | total-agent-memory (no reranker) | 0.443 | 0.685 | 0.380 | 0.666 |
 | SQLite FTS5 (BM25) | 0.457 | 0.682 | 0.359 | 0.653 |
 | LanceDB hybrid | 0.560 | 0.654 | 0.348 | 0.601 |
@@ -178,10 +182,11 @@ recall_any@5 by category:
 
 How to read it:
 - Turns are short and full of names and dates, which is where exact-term matching earns its keep.
-  Teresis with no model at all beats mem0 with embeddings by 18.8 points of recall_any@5. With the
-  same embedding model it leads by 20.5 points and queries 5.6 times faster.
-- The embedding model mainly helps multi-hop (`0.539 → 0.603`). It does not help open-domain, where
-  the no-model run is slightly ahead (`0.380` vs `0.359`, 92 questions, so within noise).
+  Teresis with no model at all beats mem0 with embeddings by 23.5 points of recall_any@5 (`0.684`
+  vs `0.449`). With the same embedding model it leads by 24.0 points and queries 2.2 times faster.
+- Since v0.3.0 the embedding model no longer raises recall in the top 10 (`0.760` with and
+  without). It still helps multi-hop in the top 5 (`0.560 → 0.610`), and the reranker improves
+  ranking quality (NDCG@10 `0.540 → 0.595`). Open-domain differences are within noise (92 questions).
 - This is retrieval only. It does not test answer generation or abstention. `mem0` ran with
   `infer=False` (no LLM) in both vector-only and v3 hybrid (`fastembed` BM25 + spaCy) modes;
   `total-agent-memory` ran with its default FastEmbed MiniLM and `defer_cross_rerank=True`.
@@ -196,20 +201,28 @@ For the separate, opt-in experiment on speaker and neighboring-turn context, see
 ![LoCoMo answer accuracy](docs/img/locomo-answers.svg)
 
 gpt-4o-mini answers from the top 20 results and gpt-4o-mini judges, on LoCoMo categories 1-4
-(1,540 questions). Script: `bench/locomo_qa.py`. One run per Teresis row. Rows marked (paper) are
-quoted from the mem0 paper (Chhikara et al., 2025, Table 2) and were not re-run here.
+(1,540 questions). Script: `bench/locomo_qa.py`. One run per Teresis row, at v0.3.0. Rows marked
+(paper) are quoted from the mem0 paper (Chhikara et al., 2025, Table 2) and were not re-run here.
 
 | System | J score | Search p50 |
 |---|---|---|
 | Full conversation in context (paper) | 72.90 | |
-| Teresis + all-minilm + reranker | 70.32 | 1,070 ms |
-| Teresis + all-minilm | 69.94 | 82 ms |
+| Teresis + all-minilm | 71.69 | 73 ms |
+| Teresis, no model | 71.36 | 33 ms |
+| Teresis + all-minilm + reranker | 71.30 | 267 ms |
 | Mem0 graph (paper) | 68.44 | |
-| Teresis, no model | 67.92 | 36 ms |
 | Mem0 (paper) | 66.88 | |
 | Zep (paper) | 65.99 | |
 | LangMem (paper) | 58.10 | |
 | OpenAI memory (paper) | 52.90 | |
+
+The three Teresis rows are within noise of each other: on this benchmark the embedding model and
+the reranker no longer change the answers. v0.2.0 with no model scores 67.14 in the same pipeline,
+so v0.3.0 is 4.2 points higher (95% interval 2.9 to 5.6; 91 answers fixed, 26 broken). On
+conversations 5-9, which were not used to choose the reply setting, the gain is 3.7 points (1.8 to
+5.7). This run sent each prompt as a user message through an OpenAI-compatible gateway and gave
+memories ids in insertion order so retrieval is repeatable; the v0.2.0 release measured 67.92 with
+a system message.
 
 Results: `bench/results/locomo-qa-teresis*.json`.
 
@@ -365,8 +378,11 @@ exits nonzero if any selected client failed or is partial. Use `--only claude-co
 for desktop MCP wiring alone.
 
 `doctor` performs a write/recall/forget probe, checks the graph and optional embedder, and verifies
-the saved desktop launcher targets that DB. It does not verify a running desktop session or an
-active Hermes profile; a detected Hermes profile is reported as unverified. For an end-to-end
+the saved desktop launcher targets that DB. For Hermes it reads `$HERMES_HOME` (or `~/.hermes`) and
+each profile under it: a profile that selects Teresis passes when its plugin files are not older
+than the CLI and its database opens at a supported schema, and a stale copy fails with the
+command that refreshes it. A profile with the plugin installed but not selected fails only when no
+profile uses Teresis. It does not verify a running desktop or Hermes session. For an end-to-end
 check, write a disposable fact in one agent and recall the same ID and scope in another, then
 remove the test fact.
 
@@ -414,10 +430,15 @@ teresis hermes install --activate --profile default --db "$HOME/.local/share/ter
 hermes --profile default memory status
 ```
 
-Use `--profile work` for a named profile, or add `--dry-run` to preview. The command uses the
-Hermes CLI on PATH (tested with Hermes 0.23.3), installs the local plugin, and shows the database
-it will use. It refuses to replace another external provider, a different Teresis DB pin, or a
-deliberately disabled plugin. Use the same path you gave `teresis setup --db` for other agents.
+Add `--capture-turns` to store each conversation turn for 30 days so recall and prefetch can use
+past conversation. Use `--profile work` for a named profile, or add `--dry-run` to preview. The
+command uses the Hermes CLI on PATH (tested with Hermes 0.23.3), installs the local plugin, and
+shows the database it will use. Run the same command again after upgrading the CLI: it refreshes
+the profile's plugin files. When the old copy is from before 0.2.0, which captured turns and
+auto-extracted rules by default, it names the settings the profile relied on and the commands that
+keep them on. It refuses to replace another external provider, a different
+Teresis DB pin, or a deliberately disabled plugin. Use the same path you gave `teresis setup --db`
+for other agents.
 Without `--db`, activation reuses the profile's configured database or chooses the standard shared
 Teresis path for a new pin. Start a new Hermes session after this change. No built-in memory files
 are moved, and Hermes's built-in memory remains active. Keep other Hermes settings edits closed
@@ -439,7 +460,7 @@ What the provider does on each Hermes hook:
 | Hook | Behavior |
 | --- | --- |
 | `prefetch` | Hybrid recall over `hermes/<profile>` + `user` + `global`, injected before each turn. Trivial prompts ("ok", "thanks", slash commands) skip recall. |
-| `sync_turn` | Off by default. Opt-in `capture_turns` saves episodes; opt-in `auto_extract` extracts stated preferences, rules and decisions from qualifying human turns. |
+| `sync_turn` | Off by default. Opt-in `capture_turns` saves episodes; opt-in `auto_extract` extracts stated preferences, rules and decisions from qualifying human turns. `teresis hermes install --activate --capture-turns` turns capture on at install. |
 | `on_memory_write` | Mirrors Hermes' built-in `memory` tool. `add` → remember, `replace` → new version of the matching memory, `remove` → forget. |
 | `on_pre_compress` | Off by default. `pre_compress_checkpoint` opts into a metadata-only episode; extraction is separately opt-in. |
 | `on_delegation` | Off by default; `capture_delegations` opts into recording task and result as an episode. |
@@ -455,7 +476,7 @@ Config goes under `plugins.teresis` in `config.yaml`:
 | `embed` / `embed_model` / `embed_url` | `""` | Embedder settings are per-profile, e.g. `ollama` / `all-minilm`. |
 | `embed_auth` / `embed_timeout` | `profile` / `120` | OpenAI-compatible auth uses an optional Hermes-scoped `TERESIS_EMBED_KEY`; `none` sends no bearer. Timeout is seconds. |
 | `rerank` / `rerank_model` | `""` | Optional local ONNX cross-encoder (`fastembed` / `Xenova/ms-marco-MiniLM-L-6-v2`). |
-| `capture_turns` | `false` | Save turns as episodes |
+| `capture_turns` | `false` | Save turns as episodes for `episode_ttl_days`. Needed for recall and prefetch of past conversation, including the reply after a question. Turn on with `teresis hermes install --activate --profile <name> --capture-turns`. |
 | `capture_delegations` | `false` | Save delegation tasks and results as episodes |
 | `pre_compress_checkpoint` | `false` | Save metadata-only compaction checkpoints |
 | `episode_ttl_days` | `30` | `0` keeps them forever |
@@ -667,7 +688,7 @@ left intact. The separate CLI review commands above remain available to operator
 optimizes the FTS indexes. `teresis export > backup.jsonl` and `teresis import < backup.jsonl` round-trip
 the full history.
 
-`teresis scrub` finds auto-extracted rows that are one-off wants or system/compaction text, any non-episode row with source `hermes:pre-compress`, expired candidates, and unreviewed `auto-candidate` rows older than `--expiry-days` (14). It skips rows you promoted with `teresis review`. It is dry-run unless you pass `--apply`, `--apply` only soft-deletes, and nothing calls it automatically.
+`teresis scrub` finds auto-extracted rows that are one-off wants, system/compaction text or that the current extractor would not keep (for example a sentence that merely contains "never"), any non-episode row with source `hermes:pre-compress`, expired candidates, and unreviewed `auto-candidate` rows older than `--expiry-days` (14). It skips rows you promoted with `teresis review`. It is dry-run unless you pass `--apply`, `--apply` only soft-deletes, and nothing calls it automatically.
 
 ```bash
 teresis scrub --db "${TERESIS_DB:-$HOME/.local/share/teresis/memory.db}"

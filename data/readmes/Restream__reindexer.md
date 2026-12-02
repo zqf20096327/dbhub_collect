@@ -26,6 +26,7 @@ This document describes the Go connector and its API. For information about the 
   - [Sharding](#sharding)
 - [Usage](#usage)
   - [SQL compatible interface](#sql-compatible-interface)
+    - [Escaping in strings and names](#escaping-in-strings-and-names)
 - [Installation](#installation)
   - [Installation for server mode](#installation-for-server-mode)
     - [Official docker image](#official-docker-image)
@@ -44,6 +45,10 @@ This document describes the Go connector and its API. For information about the 
   - [Functions](#functions)
     - [flat_array_len(field_name)](#flat_array_lenfield_name)
     - [now(unit)](#nowunit)
+  - [Arithmetic expressions in WHERE](#arithmetic-expressions-in-where)
+    - [Values on the left side](#values-on-the-left-side)
+    - [Comparison with a subquery](#comparison-with-a-subquery)
+    - [Names and quotes](#names-and-quotes)
   - [Counting](#counting)
   - [Text pattern search with LIKE condition](#text-pattern-search-with-like-condition)
   - [Update queries](#update-queries)
@@ -69,15 +74,15 @@ This document describes the Go connector and its API. For information about the 
     - [Anti-join](#anti-join)
     - [Joinable interface](#joinable-interface)
   - [Subqueries (nested queries)](#subqueries-nested-queries)
-  - [Complex Primary Keys and Composite Indexes](#complex-primary-keys-and-composite-indexes)
-  - [Aggregations](#aggregations)
-  - [Search in array fields](#search-in-array-fields)
-    - [Search in array fields with matching indexes](#search-in-array-fields-with-matching-indexes)
-    - [Search in array fields with matching indexes using grouping](#sear
+  - [Complex Primary Keys and Composite Indexes
 
 [...截断...]
 
-ch-in-array-fields-with-matching-indexes-using-grouping)
+](#complex-primary-keys-and-composite-indexes)
+  - [Aggregations](#aggregations)
+  - [Search in array fields](#search-in-array-fields)
+    - [Search in array fields with matching indexes](#search-in-array-fields-with-matching-indexes)
+    - [Search in array fields with matching indexes using grouping](#search-in-array-fields-with-matching-indexes-using-grouping)
       - [Query Execution Examples](#query-execution-examples)
     - [Grouped values extraction examples for more complex cases](#grouped-values-extraction-examples-for-more-complex-cases)
   - [Atomic on update functions](#atomic-on-update-functions)
@@ -154,12 +159,4 @@ To achieve that, several optimizations are employed, both on the C++ and Go leve
 - There is an object cache on the Go level for deserialized documents produced after query execution. Future queries use pre-deserialized documents, which cuts repeated deserialization and allocation costs
 
 - The Query interface uses `sync.Pool` for reusing internal structures and buffers.
-  The combination of these technologies allows Reindexer to handle most queries without any allocations.
-
-### Full text search
-
-Reindexer has internal full text search engine. Full text search usage documentation and examples are [here](fulltext.md)
-
-### Vector indexes (ANN/KNN)
-
-Reindexer has internal k-nearest ne
+  The co

@@ -2,23 +2,23 @@
 
 [![CI](https://github.com/tony-stark-eth/news-aggregator/actions/workflows/ci.yml/badge.svg)](https://github.com/tony-stark-eth/news-aggregator/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PHP 8.4](https://img.shields.io/badge/PHP-8.4-blue.svg)](https://php.net)
+[![PHP 8.5](https://img.shields.io/badge/PHP-8.5-blue.svg)](https://php.net)
 
 Self-hosted, AI-enhanced RSS/Atom news aggregator built with Symfony 8 + FrankenPHP.
 
-![Dashboard](docs/screenshots/dashboard.png)
+![News Aggregator: self-hosted, AI-enhanced RSS and Atom reader](docs/social-preview.png)
 
-| ![Alerts](docs/screenshots/alerts.png) | ![Mobile](docs/screenshots/dashboard-mobile.png) |
+| ![Feed with the reader pane, light theme](docs/screenshots/readme-reader-light.png) | <img src="docs/screenshots/readme-mobile.png" alt="Feed on a phone with the bottom tab bar" width="220"> |
 |---|---|
-| Alert rules with portfolio monitoring | Mobile-responsive layout |
+| Feed with tone and score chips, reader pane from 1280px (light theme) | Phone: bottom tab bar, dark theme |
 
-| ![Sentiment positive](docs/screenshots/sentiment-slider-positive.png) | ![Sentiment negative](docs/screenshots/sentiment-slider-negative.png) |
+| ![Pipeline status](docs/screenshots/readme-pipeline.png) | ![Feed discovery](docs/screenshots/feed-discovery-found.png) |
 |---|---|
-| Sentiment slider at +10 (optimistic) | Sentiment slider at -10 (critical) |
+| Pipeline status per source | Feed discovery: paste a website, pick its feed |
 
-| ![Chat](docs/screenshots/chat-working-with-sources.png) | ![Pipeline status](docs/screenshots/pipeline-sentiment-section.png) |
+| ![Keyboard shortcuts](docs/screenshots/shortcuts-dialog-dark.png) | ![Offline copy](docs/screenshots/pwa-offline-cached-page.png) |
 |---|---|
-| RAG chat assistant with article sources | Pipeline status with sentiment scoring |
+| Keyboard shortcuts (`?`) | Installable app: read pages stay available offline |
 
 ## Features
 
@@ -33,28 +33,32 @@ Self-hosted, AI-enhanced RSS/Atom news aggregator built with Symfony 8 + Franken
 - **Full-text search** via SEAL + Loupe (zero infrastructure, SQLite-based) with auto-reindexing
 - **Inline article filter** — client-side search-as-you-type on the dashboard
 - **Sentiment scoring** — AI-extracted sentiment (-1.0 to +1.0) at zero extra cost, with rule-based keyword fallback
-- **Sentiment slider** — navbar range control (-10 to +10) re-ranks articles by mood; extreme values filter opposite sentiment; chat tone adapts
+- **Mood control** — labelled range (-10 to +10) in the feed toolbar re-ranks articles by tone; extreme values filter the opposite tone; chat tone adapts
+- **Reader** — article cards with tone and score chips; full text in a reader pane next to the feed from 1280px (inline below), keys `j` / `k` / `o` / `Esc`
+- **Keyboard shortcuts** — `?` lists them all; `/` search, `g` then `f` / `u` / `s` / `a` / `o` / `p` for Feed, Unread, Saved, Ask, Sources, Pipeline; `b` bookmarks and `v` opens the original of the current article
 - **Article scoring & ranking** based on recency, source reliability, and category weights
 - **Score explanation tooltip** — hover to see scoring breakdown
 - **Article bookmarks** — save for later, persist per-user, filter dashboard
 - **Deduplication** across sources (URL, title similarity, content fingerprint)
+- **Feed discovery** — paste the address of a website into the source form; "Check feed" lists the RSS and Atom feeds it links to (or finds at common addresses such as `/feed`)
 - **OPML import and export** — bulk source management with duplicate detection
 - **Full-text article fetch (Readability)** — Phase 1.5 pipeline with per-domain rate limiting and per-source toggle
 - **Real-time updates via Mercure SSE** — new articles banner, in-place enrichment updates
+- **Installable app (PWA)** — install from the browser, shortcuts to Unread, Saved, Ask and Search; pages and articles read before stay readable when the server cannot be reached
 - **htmx** — declarative partial page updates, no-reload filtering, inline actions
 - **Health check endpoint** (`/health`) — container orchestration, no auth required
-- **Settings UI** — runtime configuration of display languages, fetch interval, retention periods
+- **Settings UI** — sections for account (theme, reading language), reading, AI & privacy (models in use, what is sent to OpenRouter), notifications and system; runtime configuration of display languages, fetch interval, retention periods
 - **Dynamic paid model routing** — automatic acceleration when enrichment queue is deep
 - **Data retention** with configurable cleanup intervals
-- **Scheduled maintenance** — daily search reindex + cleanup via Symfony Scheduler
+- **Scheduled maintenance** — daily cleanup + search reindex, embedding and sentiment backfills as a trickle, via Symfony Scheduler, with schedule state that survives worker restarts
 - Single-user auth, multi-user ready architecture
 
 ## Tech Stack
 
-- **Backend**: Symfony 8.0, PHP 8.4, Doctrine ORM
-- **Server**: FrankenPHP + Caddy (automatic HTTPS, HTTP/3)
+- **Backend**: Symfony 8.2, PHP 8.5, Doctrine ORM
+- **Server**: FrankenPHP 1.14 + Caddy (automatic HTTPS, HTTP/3)
 - **Database**: PostgreSQL 17 + PgBouncer (connection pooling)
-- **Frontend**: Twig + DaisyUI + plain TypeScript (via Bun + AssetMapper)
+- **Frontend**: Twig + Tailwind CSS/daisyUI (built locally, no CDN; light and dark theme following the system setting, IBM Plex fonts self-hosted, grouped sidebar with pipeline status chips in the top bar; on phones a bottom tab bar and tables shown as cards; article reader pane from 1280px) + plain TypeScript (via Bun + AssetMapper)
 - **AI**: Symfony AI Bundle + OpenRouter (free models, ModelFailoverPlatform)
 - **Search**: SEAL + Loupe (SQLite-based, swap to Meilisearch later)
 - **Async**: Symfony Messenger (Doctrine transport)
@@ -67,28 +71,41 @@ Self-hosted, AI-enhanced RSS/Atom news aggregator built with Symfony 8 + Franken
 
 ## Quick Start
 
-### Option A: Pull from GHCR (recommended)
+### Option A: Run the published image
 
 ```bash
-# Pull the latest image
-docker pull ghcr.io/tony-stark-eth/news-aggregator:latest
+mkdir news-aggregator && cd news-aggregator
 
-# Download the compose files
+# Compose files and the settings template
 curl -O https://raw.githubusercontent.com/tony-stark-eth/news-aggregator/main/compose.yaml
 curl -O https://raw.githubusercontent.com/tony-stark-eth/news-aggregator/main/compose.prod.yaml
+curl -o .env.local https://raw.githubusercontent.com/tony-stark-eth/news-aggregator/main/.env.example
 
-# Copy and edit env
-curl -O https://raw.githubusercontent.com/tony-stark-eth/news-aggregator/main/.env.example
-cp .env.example .env.local
-# Edit .env.local: set ADMIN_EMAIL, ADMIN_PASSWORD_HASH, and optionally OPENROUTER_API_KEY
+# Edit .env.local:
+#   APP_SECRET and CADDY_MERCURE_JWT_SECRET   two random values, e.g. from "openssl rand -hex 32"
+#   APP_IMAGE=ghcr.io/tony-stark-eth/news-aggregator:latest   (uncomment the line; amd64 and arm64)
+#   POSTGRES_PASSWORD and optionally OPENROUTER_API_KEY
+#   ADMIN_EMAIL: the account you sign in with
 
-# Start
-docker compose -f compose.yaml -f compose.prod.yaml up -d
+# Tell Compose which files to use (or pass them with -f and --env-file on every call)
+export COMPOSE_FILE=compose.yaml:compose.prod.yaml COMPOSE_ENV_FILES=.env.local
 
-# Access at https://localhost:8443
+docker compose pull
+docker compose up -d --wait --no-build
+
+# First start only: create your account (asks for a password, at least 12 characters),
+# then optionally load the demo categories, sources and digests; their first fetch starts at once
+docker compose exec php php bin/console app:create-admin
+docker compose exec php php bin/console app:seed-data
+
+# Access at https://localhost:8443 (accept the self-signed certificate)
 ```
 
-### Option B: Build from source
+`.env.local` is used twice: Compose reads it for ports, database credentials and secrets, and every application container receives it as its environment. Change a value, then run `docker compose up -d` again. The stack refuses to start without `APP_SECRET` and `CADDY_MERCURE_JWT_SECRET`.
+
+The same stack built from a checkout: `make prod-build`, then the commands above without `APP_IMAGE` and `docker compose pull`. `make prod-smoke` builds the image, starts it in a Compose project of its own, checks health, assets, login, the Mercure hub and the workers, and removes it again — CI runs the same test on every pull request.
+
+### Option B: Development stack from source
 
 ```bash
 git clone https://github.com/tony-stark-eth/news-aggregator.git
@@ -96,6 +113,7 @@ cd news-aggregator
 cp .env.example .env.local
 # Edit .env.local
 make start
+make sf c="app:seed-data --with-demo-user"   # first start only: demo data and the account demo@localhost / demo
 
 # Access at https://localhost:8443
 # (Accept the self-signed certificate on first visit)
@@ -107,16 +125,16 @@ Copy `.env.example` to `.env.local` and adjust:
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `ADMIN_EMAIL` | Admin login email | `admin@example.com` |
-| `ADMIN_PASSWORD_HASH` | Bcrypt hash of admin password | `$2y$13$...` |
+| `ADMIN_EMAIL` | Default account of `app:create-admin` | `admin@example.com` |
 | `OPENROUTER_API_KEY` | OpenRouter API key (optional) | `sk-or-...` |
 | `OPENROUTER_PAID_FALLBACK_MODEL` | Paid model added to end of failover chain | `google/gemini-2.5-flash-lite` |
 | `OPENROUTER_BLOCKED_MODELS` | Comma-separated blocked model IDs | (empty) |
+| `OPENROUTER_EMBEDDING_MODEL` | Embedding model for semantic search (must return 2048 dimensions; changing it requires `app:embed-articles`) | `nvidia/nemotron-3.5-embed-1b:free` |
 | `NOTIFIER_CHATTER_DSN` | Notification transport DSN | see below |
 | `FETCH_DEFAULT_INTERVAL_MINUTES` | How often to fetch feeds | `60` |
 | `DISPLAY_LANGUAGES` | Comma-separated display languages | `en` |
-| `MERCURE_URL` | Internal Mercure hub URL (for publishing) | `https://php/.well-known/mercure` |
-| `MERCURE_PUBLIC_URL` | Public Mercure hub URL (for browser SSE) | `https://localhost:8443/.well-known/mercure` |
+| `MERCURE_URL` | Internal Mercure hub URL (for publishing) | `http://php/.well-known/mercure` |
+| `MERCURE_PUBLIC_URL` | Hub URL for browser SSE; a path is resolved against the page origin | `/.well-known/mercure` |
 | `MERCURE_JWT_SECRET` | JWT secret for Mercure publishing | `!ChangeThisMercureHubJWTSecretKey!` |
 | `QUEUE_ACCELERATE_THRESHOLD` | Queue depth to start using paid model | `20` |
 | `QUEUE_SKIP_FREE_THRESHOLD` | Queue depth to skip free models entirely | `50` |
@@ -127,10 +145,15 @@ Copy `.env.example` to `.env.local` and adjust:
 | `RETENTION_ARTICLES` | Article retention period | `90` |
 | `RETENTION_LOGS` | Notification/digest log retention | `30` |
 
-Generate `ADMIN_PASSWORD_HASH`:
+### Accounts
+
+`app:create-admin [email]` creates an account. It asks for the password twice; in scripts, pass `--password-stdin` and write the password to standard input. A forgotten password is replaced with `--reset-password`:
+
 ```bash
-docker compose exec php php bin/console security:hash-password
+docker compose exec php php bin/console app:create-admin --reset-password
 ```
+
+`app:seed-data --with-demo-user` also creates `ADMIN_EMAIL` with the password `demo`, for development only: the production environment refuses it.
 
 ## Notification Setup
 
@@ -203,15 +226,16 @@ Navigate to **Alerts** in the sidebar. Each rule has a **type**:
 
 ### Creating an alert rule
 
-Navigate to **Alerts** in the sidebar, then:
+Navigate to **Alerts** in the sidebar, then **New rule**. The form has three sections:
 
-1. Enter a **name** (e.g. "AI funding news")
-2. Choose **type**: `keyword`, `ai`, or `both`
-3. **Keywords** (for `keyword`/`both`): comma-separated terms, e.g. `OpenAI, Anthropic, funding round`
-4. **Categories**: optionally restrict to specific categories
-5. **Context prompt** (for `ai`/`both`): describe what to match, e.g.:
+1. **Rule**: a **name** (e.g. "AI funding news") and comma-separated **keywords**, e.g. `OpenAI, Anthropic, funding round`. An article matches when its title, summary or text contains one of them; a rule without keywords never matches.
+2. **AI check**: notify on **every keyword match**, or only on **matches the AI rates as severe**. The AI rates each match from 1 to 10 against the **minimum severity**; **what matters to you** gives it context, e.g.:
    > "Alert me when there is news about AI startup funding rounds over $10M. Ignore incremental product updates."
-6. **Urgency**: `normal` or `high` (high = immediate notification)
+3. **Delivery**: **urgency** (`low`, `medium`, `high`, shown in the subject) and the **quiet time** in minutes before the rule may send again.
+
+Categories can be set per rule in the YAML fixtures (`app:load-alert-rules`).
+
+![New alert rule](docs/screenshots/redesign-3c-after-alert-new.png)
 
 ## Digest Configuration
 
@@ -221,14 +245,14 @@ Digests are periodic AI-generated editorial summaries. Navigate to **Digests** t
 
 | Setting | Description |
 |---------|-------------|
-| **Cron expression** | When to generate, e.g. `0 8 * * *` (daily 8am) |
-| **Categories** | Which categories to include (leave empty for all) |
-| **Max articles** | How many articles to summarize (default: 10) |
+| **Schedule** | A preset (every day 08:00, weekdays 07:00, Mondays 09:00, every 6 hours) or a cron expression; the form reads it back in plain language ("Weekdays at 07:00") with the next three runs, and the list shows the same sentence |
+| **Categories** | Which categories to include (none ticked = all) |
+| **Articles per digest** | How many of the highest-scored articles since the last digest (default: 10) |
 | **Enabled** | Toggle digest on/off without deleting it |
 
 Full CRUD: create, edit, and delete digest configurations from the UI. Use the **Run Now** button to trigger a digest on demand without waiting for the schedule. View past digest content and included articles from the history section.
 
-The digest processor runs every 5 minutes and checks which schedules are due.
+The maintenance schedule runs `app:process-digests` every 5 minutes; it dispatches the digests whose schedule is due. Times are server time (UTC by default). An invalid cron expression is rejected when you save.
 
 ## AI Integration
 
@@ -264,10 +288,13 @@ Add a language when creating a source in the UI, or set it in the seed data.
 
 Articles are indexed via SEAL + Loupe (SQLite-based, zero infrastructure). Search covers title, content, summary, source name, category, and extracted keywords.
 
-- **Navbar search** — full-text search via `/search?q=...`
+- **Search page** — full-text search via `/search?q=...` (top-bar field on every other page), category chips (`&category=tech`), result count (best 50) and suggestions when nothing matches
 - **Inline filter** — type in the filter input above the dashboard article list for instant client-side filtering
 - **Auto-reindex** — new articles are indexed automatically via a Doctrine event listener. A daily full reindex runs as a safety net via the maintenance scheduler.
-- **Manual reindex**: `make sf c="app:search-reindex"`
+- **One shared index** — the web container and all workers mount the `loupe_data` volume at `/app/var/loupe`, so an article is searchable as soon as a worker has stored it. Keep that mount on every service that runs application code if you write your own compose file.
+- **Memory** — Loupe keeps its vocabulary in memory while indexing (about 100 MB for 16,000 full-text articles), so the workers run with `memory_limit=512M` and stop gracefully at 256 MB.
+- **Reindex on start** — the web container brings the index up to date in the background when it starts. Unchanged articles are skipped, so this takes seconds unless the index is empty.
+- **Manual reindex**: `make sf c="app:search-reindex"` (add `-v` for progress and memory per batch). Building an empty index needs memory in proportion to the vocabulary — about 250 MB and 7 minutes for 16,000 full-text articles — so raise the limit for that case: `docker compose exec php php -d memory_limit=512M bin/console app:search-reindex`
 
 ## Article Bookmarking
 
@@ -277,9 +304,9 @@ Save articles for later reading with a single click. Bookmarks are persisted per
 
 ## OPML Import & Export
 
-Manage sources in bulk via standard OPML files. Import feeds from other readers (Miniflux, FreshRSS, Feedly exports) — duplicate URLs are detected and skipped. Export your current sources as OPML to back up or migrate to another reader.
+Manage sources in bulk via standard OPML files. Import feeds from other readers (Miniflux, FreshRSS, Feedly exports): every outline with an `xmlUrl` becomes a source, a top-level folder becomes a category (created when missing), feeds outside a folder go to "Uncategorized", and feeds already added or listed twice are skipped. **Check file** is a dry run: it lists every feed with its category and result (new, already added, listed twice) and the categories it would create, and saves nothing. **Import** then adds the new feeds and queues their first fetch. Export your current sources as OPML to back up or migrate to another reader.
 
-![OPML import](docs/screenshots/opml-import.png)
+![OPML import check](docs/screenshots/redesign-3c-after-source-import-check.png)
 
 Navigate to **Sources** and use the Import/Export buttons.
 
@@ -289,16 +316,45 @@ New articles and enrichment completions are pushed to the browser in real time v
 
 - **New articles banner** — appears when new articles arrive while you are reading
 - **In-place enrichment** — article cards update live when AI enrichment completes (category, summary, keywords appear without page reload)
+- **Alert notifications** — when one of your alert rules matches, the page shows a system notification ("Desktop notifications" in the account menu asks for the permission). It works while a tab, the installed PWA or the desktop app is open; matches are published per user (`/alerts/{id}`)
 
-The browser connects via the native `EventSource` API. No WebSocket server or polling required.
+The browser connects via the native `EventSource` API. No WebSocket server or polling required. Hub, app and browser speak Mercure protocol 1.0.
+
+The web container and all three workers publish to the hub at `MERCURE_URL` (plain HTTP inside the compose network) and sign with `MERCURE_JWT_SECRET`; both must be the same for every service (`CADDY_MERCURE_URL` and `CADDY_MERCURE_JWT_SECRET` set them for all at once). The browser subscribes on the page's own origin, so the hub works under any host name or port without further configuration.
+
+## Install as an App (PWA)
+
+The web app can be installed from the browser (Chrome, Edge, Safari "Add to Home Screen"); once the browser offers it, the account menu shows **Install app**. The installed app opens in its own window, and its icon has shortcuts to Unread, Saved, Ask and Search.
+
+A service worker (`public/sw.js`) keeps the pages and articles you open, so they stay readable when the server cannot be reached, for example away from home without a VPN. A kept copy says so in a notice at the top; a page you never opened shows a "No connection" page instead. Logging out deletes the kept pages.
+
+Browsers only run service workers on HTTPS with a certificate they trust (or on `http://localhost`). With Caddy's own local certificate, trust its root certificate on each device, or serve the app under a real certificate (for example through Tailscale). Without that, the app still works, only without offline copies.
+
+### Desktop app (experimental)
+
+`desktop/` holds a thin [Tauri 2](https://tauri.app) shell: a window with the system web view that asks once for the server address and then shows the server's own pages (**Server → Change server…**, Ctrl/Cmd+Shift+S, to switch). Alert notifications appear as native notifications, and links to other sites open in the system browser.
+
+A second spike in `desktop/standalone/` runs the whole app without a server: PHP 8.5 compiled to WebAssembly with SQLite, rendered in the web view. A service worker answers the app's requests from PHP, so htmx, the fonts and full page loads work as on the server (`cd desktop/standalone && bun run bundle && bun run web:build && bun run web:serve`, then http://localhost:8791/web/). `desktop/standalone/tauri/` packs it as a Tauri app that runs on Linux without any server (a custom-scheme handler relays the requests, `tauri/run-xvfb.sh` checks it) and as an Android APK (`tauri/android.Dockerfile`; `tauri/android-emulator.sh` runs it in an emulator, about 0.5 GB of memory). Plan and findings: `docs/todo/package-8-tauri.md`.
+
+<img src="docs/screenshots/standalone-bridge-bookmarked.png" width="420" alt="Dashboard with the Bookmarked filter, served by PHP in WebAssembly without a server"> The `.deb` is about 1.5 MB. It is a spike to compare with the PWA (epic #230), not a release; pull requests that touch `desktop/` build it for Linux, Windows and macOS (`.github/workflows/desktop.yml`, unsigned artifacts).
+
+```bash
+make desktop-build        # Linux .deb and AppImage in desktop/build/, built in Docker (no Rust needed)
+desktop/run-xvfb.sh       # run it on a virtual display against the dev stack and take screenshots
+```
+
+The system web view checks certificates like a browser: with Caddy's local certificate, trust its root certificate in the operating system first (`docker compose exec php cat /data/caddy/pki/authorities/local/root.crt`).
+
+<img src="docs/screenshots/desktop-start-page.png" width="420" alt="Desktop app: start page asking for the server address"> <img src="docs/screenshots/desktop-dashboard.png" width="420" alt="Desktop app showing the dashboard">
 
 ## Full-text Article Fetch
 
 Articles are fetched in full text during Phase 1.5 of the enrichment pipeline using Mozilla Readability. This runs between feed parsing and AI enrichment, so the AI receives the complete article text rather than a truncated RSS snippet.
 
 - **Per-source toggle** — enable or disable full-text fetch on each source
+- **Automatic switch-off** — after 10 failed fetches in a row (paywall, bot protection), full text switches off for the source; the sources page shows "off (failing)", and ticking the box in the edit form again tries anew
 - **Per-domain rate limiting** — configurable sliding window to respect publisher limits
-- **Graceful fallback** — if full-text fetch fails, the original feed content is used
+- **Graceful fallback** — if full-text fetch fails, the original feed content is used; the full-text status chip in the top bar counts the failures of the last 24 hours
 
 ## Health Check
 
@@ -317,13 +373,13 @@ Runtime configuration is available at **Settings** in the sidebar. Settings use 
 
 Configurable values include display languages, fetch interval, article retention period, and log retention period.
 
-## Sentiment Slider
+## Mood (sentiment)
 
 Every article receives a sentiment score from -1.0 (negative) to +1.0 (positive) during AI enrichment -- extracted in the same API call at zero extra cost. Articles without AI enrichment use a rule-based fallback with ~30 positive/negative keyword lists (title weighted 2x, capped at +/-0.8).
 
-The navbar slider controls how sentiment affects your reading experience:
+The "Mood" menu in the feed toolbar controls how sentiment affects your reading experience; article cards show a clear tone as a chip ("Upbeat +0.6", "Tense −0.7"):
 
-| Slider Value | Behavior |
+| Mood value | Behavior |
 |-------------|----------|
 | 0 (center) | No sentiment influence -- default ranking |
 | +/-1 to +/-5 | Boost articles matching your preferred sentiment |
@@ -333,26 +389,58 @@ The navbar slider controls how sentiment affects your reading experience:
 
 The chat assistant also adapts its tone: hopeful and solution-focused at +4 and above, critical and risk-focused at -4 and below.
 
-Backfill existing articles:
+Existing articles are scored by the sentiment backfill on the maintenance schedule (see [Backfills](#backfills)); to score them all at once:
 ```bash
-make sf c="app:backfill-sentiment"
+make sf c="app:backfill-sentiment --limit=0"
 ```
 
 Monitor progress on the Pipeline Status page (`/settings/pipelines`).
 
 ## Data Retention
 
-Old articles and logs are pruned automatically by the `app:cleanup` command (run daily via the maintenance scheduler).
+Old articles and logs are pruned by the `app:cleanup` command, which the maintenance schedule runs once a day.
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `RETENTION_ARTICLES` | `90` | Articles older than this are deleted |
+| `RETENTION_ARTICLES` | `90` | Articles fetched longer ago than this are deleted, together with their read states and notification logs. Bookmarked articles are kept regardless of age |
 | `RETENTION_LOGS` | `30` | Notification and digest logs older than this are deleted |
+
+Both values can be changed on the Settings page (1 to 3650 days). Deleted articles are also removed from the search index.
+
+> **Upgrading:** before this was fixed (#250) the cleanup never ran, so an existing installation holds every article it ever fetched. The first run, one day after the worker starts with this version, deletes everything older than the retention period. Raise the retention on the Settings page first if you want to keep those articles.
 
 Run manually:
 ```bash
 make sf c="app:cleanup"
 ```
+
+## Scheduled Tasks
+
+Two Symfony Scheduler schedules drive all recurring work. A schedule only runs while a worker consumes its transport; the `worker` service does that for both.
+
+| Schedule | Transport | Tasks |
+|----------|-----------|-------|
+| `fetch` | `scheduler_fetch` | Every minute: queue a fetch for each enabled source whose interval (source, else category, else default) has passed |
+| `maintenance` | `scheduler_maintenance` | Daily `app:cleanup`, then daily `app:search-reindex`; every two minutes the embedding and sentiment backfills |
+
+The fetch schedule reads the sources and intervals at each run, so new sources and changed intervals count from the next minute; a source created or imported in the UI is fetched at once. The schedules keep their state in PostgreSQL (table `cache_items`), so intervals keep counting across the hourly worker restarts, container rebuilds and `cache:clear`. After downtime each task runs once, not once per missed interval. Keep exactly one consumer per schedule if you write your own compose file.
+
+```bash
+make sf c="debug:scheduler"   # next run of every task
+```
+
+### Backfills
+
+Articles without a vector of the configured embedding model, and articles without a sentiment score, are filled in by two backfills on the maintenance schedule:
+
+| Command | Every two minutes | Notes |
+|---------|-------------------|-------|
+| `app:embed-articles --limit=10 --max-queue-depth=10` | up to 10 embedding jobs | skipped while the embedding model is paused after repeated failures; an article is queued again after an hour at the earliest |
+| `app:backfill-sentiment --limit=100 --max-queue-depth=100` | up to 100 sentiment jobs | rule-based, so each article is queued once; one without sentiment words stays unscored |
+
+Embedding and sentiment jobs travel on their own transport, `async_background`, which the enrichment worker consumes before `async_enrich` (the backfills keep it short, so it never holds up enrichment for long, and behind a busy enrichment queue it would never get a turn). They never count towards the enrichment queue depth, so a backfill does not push enrichment onto the paid model (`QUEUE_ACCELERATE_THRESHOLD`, `QUEUE_SKIP_FREE_THRESHOLD`). `--max-queue-depth` keeps the background queue short, so embeddings of new articles come first.
+
+On the free embedding model a full re-embed is slow: about 300 articles an hour, so roughly two days for 17,000 articles, and it shares the free model's rate limit with new articles. A paid embedding model does the whole archive (about 2 million tokens) for a few cents, but it must return 2048 dimensions, or the `article.embedding` column has to change. Run a backfill by hand with a larger limit when you want it faster: `make sf c="app:embed-articles --limit=500"`. The Pipeline Status page shows both backlogs and the background queue.
 
 ## Architecture
 
@@ -384,7 +472,10 @@ make infection       # Run mutation testing
 make coverage        # Generate coverage report
 make hooks           # Install git hooks
 make ts-build        # Compile TypeScript
+make css-build       # Build the Tailwind + daisyUI stylesheet (assets/styles/tailwind.css)
 ```
+
+Start the stack with `make up`: it passes `.env.local` to Compose (`docker compose --env-file .env.local`), so values that Compose itself needs (`SERVER_NAME`, `HTTP_PORT`, `HTTPS_PORT`, `POSTGRES_*`) take effect. Application settings such as `OPENROUTER_API_KEY` are read from `.env.local` by Symfony in every container, with or without that flag.
 
 ## Contributing
 

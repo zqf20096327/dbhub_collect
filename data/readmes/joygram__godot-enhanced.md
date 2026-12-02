@@ -1,4 +1,4 @@
-# godot-enhanced — Godot 4.7.2 with smaller web downloads, Web (WASM) memory patch, C# web export, Korean IME fix and verified Japanese input
+# godot-enhanced — Godot 4.7.2 with a live boot screen (no frozen splash), smaller web downloads, Web (WASM) memory patch, C# web export, Korean IME fix and verified Japanese input
 
 Patched build of [Godot Engine](https://github.com/godotengine/godot) `4.7.2-stable`. Upstream history kept intact; patches on top.
 
@@ -29,9 +29,10 @@ curl -fsSL https://raw.githubusercontent.com/joygram/godot-enhanced/main/install
 ```
 
 - Update = same command again → latest release, installed releases skipped
+- Latest = newest release that has a file for your OS and arch (a platform still building stays on its previous release)
 - Run: `godot-enhanced` (added to PATH)
 - Location: `~/.godot-enhanced/<release>`, templates in `export_templates/4.7.2.stable.enhanced-<version>`
-- Pin: `GODOT_ENHANCED_TAG=editor-4.7.2-0.3.3` (or `dotnet-web-…`) before the command
+- Pin: `GODOT_ENHANCED_TAG=editor-4.7.2-0.3.6` (or `dotnet-web-…`) before the command
 - C#: [.NET 11 SDK](https://dotnet.microsoft.com/download) first; project `net11.0` + kit `Program.cs`
 - Project shortcut: `package.json` `"engine:update": "curl -fsSL <install.sh URL> | bash"` → `npm run engine:update`
 
@@ -86,6 +87,42 @@ Same game, two engines. YangVil (cat-raising RPG) ported from Unity to godot-enh
 - AOT gives no startup gain: startup = wasm compile + engine init; AOT helps C# run time
 - Reproduce: `node scripts/web/compare.mjs 3` in yangvil-godot-csharp
 
+## ⛔ 0.3.7 — withdrawn (GDScript prebuilt cache for source runs)
+
+- Withdrawn, releases removed. Latest release = 0.3.6
+- Defects: one changed script invalidated every script depending on it, no debug / release distinction in the stored result
+- What it tried, kept here for the record:
+
+- Running a project from `.gd` sources compiled every script at each start. `debug/gdscript/prebuilt_cache=true` keeps the compiled result on disk and applies it next time
+- rpg2d (722 scripts), unchanged rerun: autoloads + main scene 17.7 s → 13.2 s; script work 10.4 s → 1.5 s
+- A stored result is used only while the script and every script it was compiled against are unchanged
+- Prebuilt format now stores engine singleton constants (`Time`, `OS`, ...), arrays and dictionaries holding objects, empty callables. rpg2d: 495 → all 722 scripts storable, also in exports
+- Limits and design: [patches/gdscript-dev-cache.md](patches/gdscript-dev-cache.md)
+
+## 🔧 0.3.6 — Boot fixes: test runs keep a live window and no longer change the remembered window
+
+- `--script` and command-line window runs (tests, tools) saved their window as the game's remembered window → the game opened at a test size, then changed. They no longer use or overwrite it
+- `--script` runs skipped the boot screen and sat on a frozen window. Now the splash shows a progress bar and the window stays responsive (rpg2d check run: 17 s → 0.5 s)
+
+## 🚪 0.3.5 — Boot improved: no frozen splash, live loading screen, window opens where it was
+
+| Improved | Before | 0.3.5 |
+|---|---|---|
+| Window while loading | Frozen splash, not responding (17 s) | Live boot screen, stall about 1 s |
+| Progress | None | Bar + the item being loaded |
+| Window icon | Engine icon until the game is in | Project icon from the first frame |
+| Window place and size | Default, then jumps after load | Created where it was |
+| Aspect | Bars around the kept aspect | Window takes the game's aspect |
+| Game code needed | Loader scene, window restore script | Project settings only |
+
+- Measured on rpg2d (Windows): 17.4 s load, 16.5 s of it autoloads, all of it on a frozen window before
+- Faster to feel, same load: autoloads and the main scene load on a loader thread while the screen keeps running
+- Works with no code: `application/boot_splash/show_progress=true` → engine default boot screen
+- Make it yours: `application/boot_splash/scene` → your own scene replaces the default
+- Your scene hears what is loading (`_boot_progress(fraction, step, name)`) and when the game is in (`_boot_finished()`)
+- Window: `display/window/size/remember`, `display/window/size/follow_content_aspect`
+- 0.3.4 was withdrawn (editor crashed on exit): its features are in 0.3.5
+- Guide: [patches/boot-startup-guide.md](patches/boot-startup-guide.md), design: [boot scene](patches/boot-scene.md), [window geometry](patches/window-geometry.md)
 ## 🔧 0.3.3 — Fix: static web templates expose `Module.FS` and `Module.GL`
 
 - 0.3.2 static templates: `Module.FS` undefined → custom loaders mounting lazy files crash (`Cannot read properties of undefined (reading 'cwd')`)
@@ -333,8 +370,8 @@ Same game, two engines. YangVil (cat-raising RPG) ported from Unity to godot-enh
 
 - Measured: Windows, headless Chrome, debug = release
 - Reference: official Godot empty GDScript web = 55.4 MB WASM heap
-- Version `<godot>-<enhanced>` → `4.7.2-0.3.3`, source [`ENHANCED_VERSION`](ENHANCED_VERSION)
-- Engine build name: `enhanced-0.3.3`
+- Version `<godot>-<enhanced>` → `4.7.2-0.3.6`, source [`ENHANCED_VERSION`](ENHANCED_VERSION)
+- Engine build name: `enhanced-0.3.6`
 
 **Keywords:**
 - Godot 4 C# web export, Godot 4.7 C# HTML5, "C# projects cannot be exported to the web" fix
@@ -367,7 +404,10 @@ Same game, two engines. YangVil (cat-raising RPG) ported from Unity to godot-enh
 | [Linux Japanese input check](patches/linux-ime-japanese.md) | Linux X11 + Wayland | Mozc via fcitx5 verified, automated tests |
 | Web pre-compression | Web | Big `.pck` / `.wasm` downloads, no server gzip |
 | [GDScript prebuild](patches/gdscript-prebuild.md) | All, aimed at Web / WASM | Ships compiled bytecode, no compile at boot (0.2.0) |
+| [GDScript prebuilt cache](patches/gdscript-dev-cache.md) | Desktop, source runs | Compiled scripts kept between runs, opt-in (0.3.7) |
 | [SQLite engine module](patches/sqlite-module.md) | Web static templates | SQLite without dlink side module (0.3.2) |
+| [Boot scene](patches/boot-scene.md) | All | Project's first screen runs while autoloads and the main scene load on a loader thread; project icon from the first splash frame (0.3.5). [Guide](patches/boot-startup-guide.md) |
+| [Window geometry](patches/window-geometry.md) | Desktop | Engine remembers window size, position, mode and follows the kept content aspect (0.3.5) |
 | [Windows IME queued key](patches/windows-ime-queued-key.md) | Windows editor + game | Korean (Hangul) typing loses caret advance after a syllable is committed |
 | [GDScript parser release](patches/gdscript-parser-release.md) | All, aimed at Web / WASM | Syntax trees of mutually dependent scripts stay alive after compile → high peak memory at boot |
 | [C# (.NET) web export](patches/dotnet-web-export.md) | Web + C# editor | Export C# projects to the web (Mono on WebAssembly). Experimental. Taken from upstream PR #106125 and ComplexRobot's rebase |
@@ -449,7 +489,44 @@ git cherry-pick 4.7.2-stable..origin/main
 
 Godot 4.7.2 공식 소스에 패치를 더한 빌드입니다. 업스트림 커밋 이력은 그대로 유지합니다.
 
-바로가기: [0.3.3](#-033--수정-정적-웹-템플릿이-modulefsmodulegl-내보냄) · [0.3.2 SQLite 내장](#️-032--sqlite-를-웹-템플릿에-내장-dlink-사이드-모듈-없이) · [0.3.1](#-031--수정-웹-gdscript-사전-빌드-시작-오류-64비트에서-만든-바이트코드를-wasm32-가-읽음) · [0.3.0 사전 빌드](#-030--gdscript-사전-빌드-전-릴리스-탑재-웹-전부-emscripten-700-c-포함) · [패치 목록](#patches) · [English](#godot-enhanced--godot-472-with-smaller-web-downloads-web-wasm-memory-patch-c-web-export-korean-ime-fix-and-verified-japanese-input)
+바로가기: [0.3.5 부팅 개선](#-035--부팅-개선-멈춘-스플래시-없음-살아-있는-로딩-화면-창은-있던-자리에서-열림) · [0.3.3](#-033--수정-정적-웹-템플릿이-modulefsmodulegl-내보냄) · [0.3.2 SQLite 내장](#️-032--sqlite-를-웹-템플릿에-내장-dlink-사이드-모듈-없이) · [0.3.1](#-031--수정-웹-gdscript-사전-빌드-시작-오류-64비트에서-만든-바이트코드를-wasm32-가-읽음) · [0.3.0 사전 빌드](#-030--gdscript-사전-빌드-전-릴리스-탑재-웹-전부-emscripten-700-c-포함) · [패치 목록](#patches) · [English](#godot-enhanced--godot-472-with-a-live-boot-screen-no-frozen-splash-smaller-web-downloads-web-wasm-memory-patch-c-web-export-korean-ime-fix-and-verified-japanese-input)
+
+### ⛔ 0.3.7 — 회수 (소스 실행용 GDScript 사전 컴파일 캐시)
+
+- 회수, 릴리스 삭제. 최신 릴리스 = 0.3.6
+- 결함: 스크립트 하나가 바뀌면 그에 기댄 스크립트가 전부 무효, 저장분에 디버그와 릴리스 구분 없음
+- 시도한 내용 (기록용):
+
+- 소스(.gd) 실행은 뜰 때마다 전 스크립트를 컴파일. `debug/gdscript/prebuilt_cache=true` = 컴파일 결과를 디스크에 두고 다음 실행에 그대로 적용
+- rpg2d (722개), 변경 없는 재실행: autoload + 메인 씬 17.7초 → 13.2초, 스크립트 작업 10.4초 → 1.5초
+- 저장분은 그 스크립트와 컴파일이 기댄 모든 스크립트가 그대로일 때만 사용
+- 사전 컴파일 형식 확장: 엔진 싱글턴 상수(`Time`, `OS` 등), 객체를 담은 배열과 딕셔너리, 빈 Callable. rpg2d 저장 가능 495개 → 722개 전부, 내보내기에도 적용
+- 한계와 설계: [patches/gdscript-dev-cache.md](patches/gdscript-dev-cache.md)
+
+### 🔧 0.3.6 — 부팅 수정: 검사 실행도 창이 살아 있고, 기억된 창을 바꾸지 않음
+
+- `--script` 실행과 명령줄 창 옵션 실행(검사, 도구)이 자기 창을 게임의 기억된 창으로 저장 → 게임이 검사 크기로 떴다가 바뀜. 이제 쓰지도 덮어쓰지도 않음
+- `--script` 실행은 부트 화면을 건너뛰어 정지 창. 이제 스플래시에 진행 막대, 창 응답 유지 (rpg2d 검사 실행 17초 → 0.5초)
+
+### 🚪 0.3.5 — 부팅 개선: 멈춘 스플래시 없음, 살아 있는 로딩 화면, 창은 있던 자리에서 열림
+
+| 개선 | 전 | 0.3.5 |
+|---|---|---|
+| 로드 중 창 | 정지 스플래시, 응답 없음 (17초) | 살아 있는 부트 화면, 멈춤 약 1초 |
+| 진행 표시 | 없음 | 진행 막대 + 지금 읽는 항목 |
+| 창 아이콘 | 게임이 뜰 때까지 엔진 아이콘 | 첫 프레임부터 프로젝트 아이콘 |
+| 창 위치와 크기 | 기본값으로 뜬 뒤 로드 후 튐 | 있던 자리, 있던 크기로 생성 |
+| 화면 비율 | 고정 비율 둘레에 띠 | 창이 게임 비율을 따름 |
+| 필요한 게임 코드 | 로더 씬, 창 복원 스크립트 | 프로젝트 설정만 |
+
+- 실측 (rpg2d, Windows): 로드 17.4초, 그중 autoload 16.5초, 전에는 그 내내 정지 창
+- 로드량은 같고 체감이 달라짐: autoload 와 메인 씬을 로더 스레드에서 읽는 동안 화면은 계속 돎
+- 코드 없이: `application/boot_splash/show_progress=true` → 엔진 기본 부트 화면
+- 내 화면으로: `application/boot_splash/scene` → 앱 씬이 기본 화면을 덮어씀
+- 앱 씬이 받는 것: 지금 읽는 항목 (`_boot_progress(fraction, step, name)`), 게임 진입 (`_boot_finished()`)
+- 창: `display/window/size/remember`, `display/window/size/follow_content_aspect`
+- 0.3.4 = 회수 (편집기 종료 시 충돌), 기능은 0.3.5 에 포함
+- 설치 명령 = OS 와 아키텍처용 파일이 있는 가장 최신 릴리스 (빌드 중인 플랫폼은 이전 릴리스 유지)- 가이드: [patches/boot-startup-guide.md](patches/boot-startup-guide.md), 설계: [부트 씬](patches/boot-scene.md), [창 기억](patches/window-geometry.md)
 
 ### 🔧 0.3.3 — 수정: 정적 웹 템플릿이 `Module.FS`·`Module.GL` 내보냄
 

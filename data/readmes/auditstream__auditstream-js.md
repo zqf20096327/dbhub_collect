@@ -15,7 +15,7 @@ TypeScript adapters and query helpers for [Auditstream](https://github.com/audit
 
 Application code never writes audit rows directly. These packages propagate the active actor through `AsyncLocalStorage` and attach it to outgoing SQL queries so database capture triggers record who acted — including delegated AI agents (`onBehalfOf`).
 
-**Status:** v0.7.0 (pre-1.0), targeting [Auditstream Specification 0.2.1 (`spec-v0.2.1`)](https://github.com/auditstream/auditstream/tree/spec-v0.2.1/spec).
+**Status:** v0.7.1 (pre-1.0), targeting [Auditstream Specification 0.2.1 (`spec-v0.2.1`)](https://github.com/auditstream/auditstream/tree/spec-v0.2.1/spec).
 
 ## Packages
 
@@ -84,7 +84,7 @@ Runnable end-to-end apps with real engine-generated migrations and live PostgreS
 | --- | --- |
 | Node.js | `22.12` or newer (CI tests `22.12.0` and the newest `22`, `24`, and `26`) |
 | Engine ([`auditstream` CLI](https://auditstream.dev/docs/getting-started/)) | `0.2.0` or newer within `0.2.x` (tested with `0.2.4`) |
-| PostgreSQL | `15` to `19` (only supported engine; MySQL is under evaluation) |
+| PostgreSQL | `15` to `19` (only supported engine; MySQL is [demand-gated](https://auditstream.dev/docs/roadmap/#out-of-scope-and-demand-gated)) |
 | Prisma | `@prisma/client` `7.1` or newer within `7.x` (CI tests `7.1.0` and `7.10.1`; Prisma 6 is unsupported; Prisma 8 follows its stable release; the `prisma` CLI is never a peer dependency) |
 | Drizzle | `0.45` from `0.45.2` and `1.x` from `1.0.0-rc.1` (CI tests `0.45.2`, `0.45.4`, `1.0.0-rc.1` and `1.0.0-rc.6`) |
 | Kysely, TypeORM, Knex | With a wrapped `pg.Pool` (`@auditstream/node/pg`); CI tests Kysely `0.28.20` and `0.29.9`, TypeORM `0.3.31` and `1.1.3`, and Knex `3.3.0` (the oldest that works) |

@@ -26,10 +26,10 @@
  "simonw/datasette": {
   "commit_7d": 217,
   "commit_90d": 637,
-  "rel_ver": "1.0a45",
+  "rel_ver": "1.0a46",
   "rel_pub": "2026-12-01",
-  "rel_days": 0,
-  "rel_n90": 10,
+  "rel_days": 1,
+  "rel_n90": 11,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 7,
@@ -45,7 +45,7 @@
    "GHSA-q6j3-c4wc-63vw(-,low)"
   ],
   "contrib_n": 101,
-  "enriched_at": "20261201",
+  "enriched_at": "20261202",
   "lang": {
    "Python": 82,
    "JavaScript": 10,
@@ -56,7 +56,7 @@
   "dim_ts": {
    "lang": "20260929",
    "commit": "20261201",
-   "release": "20261201",
+   "release": "20261202",
    "security": "20261128"
   },
   "rel_notes": [
@@ -64,6 +64,11 @@
     "t": "1.0a45",
     "d": "2026-12-01",
     "n": "- The [foreign key targets endpoint](https://docs.datasette.io/en/latest/json_api.html#databaseforeignkeytargetsview) used by the create and alter table dialogs no longer fails for a database with a table or view named `pragma_table_info`.\n- Long breadcrumbs in the header now wrap at word boundaries, including after each underscore in a database or table name, instead of breaking in the middle of a word. ([#3128](https://github.com/simonw/datasette/pull/3128))\n- New APIs: `POST /<database>/<table>/<row-pks>"
+   },
+   {
+    "t": "1.0a46",
+    "d": "2026-12-01",
+    "n": "- **Backwards incompatible:** the `pks` of `update-row` and `delete-row` [events](https://docs.datasette.io/en/latest/plugin_hooks.html#plugin-hook-track-event) sent by the row update and row delete APIs now hold the primary key values as SQLite stores them, such as `[1]` for an integer primary key, instead of the strings from the row's URL, such as `[\"1\"]`. This matches the events sent for rows changed by many-to-many edits and `clear_references`. The `ResolvedRow`returned by [datasette.resolve\\_row()](htt"
    },
    {
     "t": "1.0a44",
@@ -104,18 +109,14 @@
     "t": "1.0a39",
     "d": "2026-09-11",
     "n": "- Table and view permission checks now take SQLite's case-insensitive names into account. See [How permissions are resolved](https://docs.datasette.io/en/latest/authentication.html#authentication-permissions-explained).\n- Viewing SQLite statistics tables (`sqlite_stat1` through `sqlite_stat4`) is now denied by a default.\n- Fixed SQL identifier escaping for column names from untrusted database schemas.\n- Fixed HTML escaping for column names from untrusted database schemas.\n- SQLite extension loading is disab"
-   },
-   {
-    "t": "0.65.4",
-    "d": "2026-09-11",
-    "n": "- Table and view permission checks now take SQLite's case-insensitive names into account. See [Controlling access to specific tables and views](https://docs.datasette.io/en/stable/authentication.html#authentication-permissions-table).\n- Fixed SQL identifier escaping for primary-key column names from untrusted database schemas, including row lookups and pagination.\n- SQLite extension loading is disabled after extensions supplied using `--load-extension` have been loaded."
    }
   ],
   "etag": {
-   "release": "W/\"0fb8ee9d478fff7bb828b65177c939e954c650ddef82860e7957897bb25be07a\"",
+   "release": "W/\"9a92238a80993bbe01b332604dada834801491a31ade0f39a73b61ebfcc34b25\"",
    "security": "W/\"17ab1622438fdb1ff93f875a2a96ededf37e7dcfe1dc2edaeb4bba0f00033c64\""
   },
   "rel_dates": [
+   "2026-12-01",
    "2026-12-01",
    "2026-11-23",
    "2026-11-15",
@@ -169,7 +170,7 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 12,
-  "enriched_at": "20261102",
+  "enriched_at": "20261202",
   "lang": {
    "JavaScript": 92,
    "C": 3,
@@ -179,16 +180,19 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "security": "20261102"
+   "security": "20261202"
+  },
+  "etag": {
+   "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   }
  },
  "thevahidal/soul": {
   "commit_90d": 46,
   "commit_7d": 18,
-  "rel_ver": "soul-cli-v0.13.0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 1,
-  "rel_n90": 7,
+  "rel_ver": "soul-cli-v0.14.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 0,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -202,17 +206,19 @@
    "Bru": 0,
    "SCSS": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261202",
   "dim_ts": {
    "security": "20261126",
    "commit": "20261201",
-   "release": "20261201"
+   "release": "20261202"
   },
   "etag": {
-   "release": "W/\"b828b17991dfb74ef6f54a51f1804c85217a5441d01e98c604d06ef84824fd7a\"",
+   "release": "W/\"eb18617270c5ff3a84c3235d3320200ef6b50a2e122ca201eccaebe45d7d01b1\"",
    "security": "\"ce67373f957f03a279d5edf7222119911d714536c38d028c60cdb25f0cac3220\""
   },
   "rel_dates": [
+   "2026-12-02",
+   "2026-12-01",
    "2026-11-30",
    "2026-11-28",
    "2026-11-22",
@@ -222,6 +228,16 @@
    "2026-11-14"
   ],
   "rel_notes": [
+   {
+    "t": "soul-cli-v0.14.1",
+    "d": "2026-12-02",
+    "n": "## [0.14.1](https://github.com/thevahidal/soul/compare/soul-cli-v0.14.0...soul-cli-v0.14.1) (2026-12-02)\n\n\n### Bug Fixes\n\n* use plain version for Docker image tags ([#301](https://github.com/thevahidal/soul/issues/301)) ([357df25](https://github.com/thevahidal/soul/commit/357df2533c050a38ea1293523494fa908e2d4f08))"
+   },
+   {
+    "t": "soul-cli-v0.14.0",
+    "d": "2026-12-01",
+    "n": "## [0.14.0](https://github.com/thevahidal/soul/compare/soul-cli-v0.13.0...soul-cli-v0.14.0) (2026-12-01)\n\n\n### Features\n\n* publish Docker image to GHCR on release ([#298](https://github.com/thevahidal/soul/issues/298)) ([dca6ea9](https://github.com/thevahidal/soul/commit/dca6ea91aa921a9ad86985a74d697c1edad9727e))"
+   },
    {
     "t": "soul-cli-v0.13.0",
     "d": "2026-11-30",
@@ -298,8 +314,8 @@
   "commit_7d": 0,
   "rel_ver": "app-13.0.3",
   "rel_pub": "2026-09-02",
-  "rel_days": 90,
-  "rel_n90": 1,
+  "rel_days": 91,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -360,7 +376,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.4",
   "rel_pub": "2026-07-27",
-  "rel_days": 127,
+  "rel_days": 128,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -391,7 +407,7 @@
   "commit_7d": 0,
   "rel_ver": "v6.0.0-rc",
   "rel_pub": "2026-11-13",
-  "rel_days": 18,
+  "rel_days": 19,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -468,7 +484,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.1",
   "rel_pub": "2019-05-05",
-  "rel_days": 2767,
+  "rel_days": 2768,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -547,7 +563,7 @@
    "release": "W/\"c1c7ec97f05d9e02c41c951c99840e4874f33895b793872d301392d85d405750\""
   },
   "rel_pub": "2026-11-07",
-  "rel_days": 24,
+  "rel_days": 25,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_dates": [
@@ -588,7 +604,7 @@
   "commit_7d": 0,
   "rel_ver": "2.7.7",
   "rel_pub": "2025-09-15",
-  "rel_days": 442,
+  "rel_days": 443,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -611,7 +627,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.25.0",
   "rel_pub": "2026-10-29",
-  "rel_days": 33,
+  "rel_days": 34,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -664,7 +680,7 @@
  "clement-tourriere/dbcrust": {
   "rel_ver": "v0.37.2",
   "rel_pub": "2026-09-08",
-  "rel_days": 84,
+  "rel_days": 85,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -719,7 +735,7 @@
  "TheAngryByrd/Marten.FSharp": {
   "rel_ver": "v0.6.2",
   "rel_pub": "2023-06-11",
-  "rel_days": 1269,
+  "rel_days": 1270,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -738,7 +754,7 @@
  "david-pfx/Andl": {
   "rel_ver": "v0-16f06-alpha",
   "rel_pub": "2016-06-02",
-  "rel_days": 3834,
+  "rel_days": 3835,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -759,7 +775,7 @@
  "oracle/soda-for-java": {
   "rel_ver": "v.1.1.29",
   "rel_pub": "2024-11-05",
-  "rel_days": 756,
+  "rel_days": 757,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -825,7 +841,7 @@
  "blind-oracle/psql-streamer": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2020-03-07",
-  "rel_days": 2460,
+  "rel_days": 2461,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -843,7 +859,7 @@
  "wenj91/gobatis": {
   "rel_ver": "v0.1.8",
   "rel_pub": "2022-06-10",
-  "rel_days": 1635,
+  "rel_days": 1636,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -873,7 +889,7 @@
  "SirWaithaka/simple-mpesa": {
   "rel_ver": "v0.1-alpha",
   "rel_pub": "2020-11-15",
-  "rel_days": 2207,
+  "rel_days": 2208,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -891,7 +907,7 @@
  "babelouest/hoel": {
   "rel_ver": "v1.4.29",
   "rel_pub": "2023-11-14",
-  "rel_days": 1113,
+  "rel_days": 1114,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -911,7 +927,7 @@
  "pigoz/effect-sql": {
   "rel_ver": "v0.0.34",
   "rel_pub": "2023-08-28",
-  "rel_days": 1191,
+  "rel_days": 1192,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1004,7 +1020,7 @@
  "oracle/nosql-java-sdk": {
   "rel_ver": "v5.4.24",
   "rel_pub": "2026-08-28",
-  "rel_days": 95,
+  "rel_days": 96,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1022,7 +1038,7 @@
  "LutrisEng/datom-rs": {
   "rel_ver": "v0.1.1-pre4",
   "rel_pub": "2021-08-26",
-  "rel_days": 1923,
+  "rel_days": 1924,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1069,7 +1085,7 @@
  "MartMbithi/Digital_Library": {
   "rel_ver": "v1.0",
   "rel_pub": "2020-06-24",
-  "rel_days": 2351,
+  "rel_days": 2352,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1090,7 +1106,7 @@
  "spences10/ccrecall": {
   "rel_ver": "v0.0.16",
   "rel_pub": "2026-09-23",
-  "rel_days": 69,
+  "rel_days": 70,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1123,7 +1139,7 @@
  "OmkarPathak/A-Simple-Note-Taking-Terminal-App": {
   "rel_ver": "v1.0",
   "rel_pub": "2017-07-30",
-  "rel_days": 3411,
+  "rel_days": 3412,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1155,7 +1171,7 @@
  "giulio-leone/harness-os": {
   "rel_ver": "v2.0.5",
   "rel_pub": "2026-04-02",
-  "rel_days": 243,
+  "rel_days": 244,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1269,7 +1285,7 @@
  "Michael-A-Kuykendall/botanica": {
   "rel_ver": "data-v0.2.0",
   "rel_pub": "2026-07-09",
-  "rel_days": 145,
+  "rel_days": 146,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1289,7 +1305,7 @@
  "akarindt/UmatoMusume": {
   "rel_ver": "v2.0-beta",
   "rel_pub": "2025-10-04",
-  "rel_days": 423,
+  "rel_days": 424,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1340,7 +1356,7 @@
  "oceanbase/obkv-table-client-go": {
   "rel_ver": "v0.1.7",
   "rel_pub": "2023-10-27",
-  "rel_days": 1131,
+  "rel_days": 1132,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1424,7 +1440,7 @@
  "WilliamRagstad/LavaStore.js": {
   "rel_ver": "v1.2.4",
   "rel_pub": "2020-12-13",
-  "rel_days": 2179,
+  "rel_days": 2180,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1499,7 +1515,7 @@
  "turbot/steampipe-plugin-alicloud": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-09-11",
-  "rel_days": 81,
+  "rel_days": 82,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1520,7 +1536,7 @@
  "Magi-Labs/Magio": {
   "rel_ver": "ext-v0.2.0",
   "rel_pub": "2026-08-10",
-  "rel_days": 113,
+  "rel_days": 114,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1540,7 +1556,7 @@
  "KGG-Dev-Course/taskmaster-api": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2023-12-11",
-  "rel_days": 1086,
+  "rel_days": 1087,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1557,7 +1573,7 @@
  "arhuman/mnemos": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-06-30",
-  "rel_days": 154,
+  "rel_days": 155,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1607,7 +1623,7 @@
  "shakfu/chimera": {
   "rel_ver": "0.4.1",
   "rel_pub": "2026-09-28",
-  "rel_days": 64,
+  "rel_days": 65,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1645,7 +1661,7 @@
  "trickle-labs/pg-ripple": {
   "rel_ver": "v0.136.0",
   "rel_pub": "2026-08-30",
-  "rel_days": 93,
+  "rel_days": 94,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1712,7 +1728,7 @@
  "soft9000/PyDAO": {
   "rel_ver": "soft9000",
   "rel_pub": "2025-03-22",
-  "rel_days": 619,
+  "rel_days": 620,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1742,7 +1758,7 @@
  "Dylan-DPC-zz/Importer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2017-04-18",
-  "rel_days": 3514,
+  "rel_days": 3515,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1861,7 +1877,7 @@
  "UzJu/CodeOrion": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-07-01",
-  "rel_days": 153,
+  "rel_days": 154,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2171,7 +2187,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-09-19",
-  "rel_days": 438,
+  "rel_days": 439,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2759,7 +2775,7 @@
  "GDguzi/GD-DentOS": {
   "rel_ver": "v0.1.5",
   "rel_pub": "2026-08-04",
-  "rel_days": 119,
+  "rel_days": 120,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2786,7 +2802,7 @@
  "zukovlabs/enterprise-java-saas-starter-kit": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-10-12",
-  "rel_days": 50,
+  "rel_days": 51,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2836,7 +2852,7 @@
  "Nishchalpr4/alembic-head-fixer": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-19",
-  "rel_days": 43,
+  "rel_days": 44,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2886,7 +2902,7 @@
  "VEST-Tokamak/vaft": {
   "rel_ver": "v0.9.0",
   "rel_pub": "2026-10-24",
-  "rel_days": 38,
+  "rel_days": 39,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2913,7 +2929,7 @@
  "solariumdb/solariumdb": {
   "rel_ver": "v0.1.3",
   "rel_pub": "2026-10-28",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3118,8 +3134,8 @@
   },
   "rel_ver": "v0.9.3-beta.1",
   "rel_pub": "2026-11-20",
-  "rel_days": 11,
-  "rel_n90": 17,
+  "rel_days": 12,
+  "rel_n90": 16,
   "rel_pre": true,
   "rel_none": false,
   "rel_dates": [
@@ -3221,7 +3237,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 18,
+  "rel_days": 19,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3283,5 +3299,46 @@
    "lang": "20261127"
   },
   "rel_n90": 0
+ },
+ "ttadev24/VNeGov": {
+  "etag": {
+   "release": "W/\"c9b8cd22807fcbd998145c468b04ed82c89dd2330b8c00e3aca8e3ea0790f5c6\"",
+   "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
+  },
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-05",
+  "rel_days": 27,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "rel_dates": [
+   "2026-11-05"
+  ],
+  "rel_notes": [
+   {
+    "t": "v1.0.0",
+    "d": "2026-11-05",
+    "n": "- Tầng 1 chạy bằng một lệnh `./scripts/init-env.sh && docker compose up -d`: Keycloak, APISIX, PostgreSQL 17 + pgvector + PostgREST, SeaweedFS, Flowable; mọi image có bản `linux/amd64` và `linux/arm64` (ADR 0011). Cổng APISIX bắt buộc access token Keycloak cho `/data` và `/workflow`."
+   }
+  ],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 86,
+   "CSS": 6,
+   "PLpgSQL": 3,
+   "Python": 2,
+   "MDX": 2
+  },
+  "enriched_at": "20261202",
+  "dim_ts": {
+   "release": "20261202",
+   "security": "20261202",
+   "contrib": "20261202",
+   "lang": "20261202"
+  }
  }
 }

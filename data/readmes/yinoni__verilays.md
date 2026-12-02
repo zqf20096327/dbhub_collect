@@ -57,7 +57,7 @@ Or by hand:
 **1. Install it**, and start the action store (Verilays' own table, in a Postgres you run):
 
 ```
-pip install git+https://github.com/yinoni/verilays
+pip install verilays
 docker compose up -d postgres        # in this repo; the store is on localhost:55432
 ```
 
@@ -123,7 +123,7 @@ The state can be a dict, a `TypedDict`, a dataclass or a Pydantic model. Only th
 When a tool runs inside a Langfuse trace, its action is linked to that trace and tool call. Install the extra and give the worker your Langfuse keys:
 
 ```
-pip install "verilays[langfuse] @ git+https://github.com/yinoni/verilays"
+pip install "verilays[langfuse]"
 export LANGFUSE_PUBLIC_KEY=pk-lf-... LANGFUSE_SECRET_KEY=sk-lf-... LANGFUSE_BASE_URL=https://cloud.langfuse.com
 ```
 
@@ -142,6 +142,44 @@ export VERILAYS_WEBHOOK_URL=https://your-app.example.com/verilays-alerts
 It sends `missing`, `mismatch`, `ambiguous` and `expired`, once each, only when the status is final. A `mismatch` is sent when its deadline passes, since a later check could still make it `verified`. So with a 1 hour deadline, a mismatch alert arrives up to 1 hour after the tool ran.
 
 The body's `text` explains what happened in plain sentences, so a Slack incoming webhook shows it as the message. The other fields are for code: `action_id`, `tool_name`, `status`, `evidence`, `error`, the saved `params` and `result`, and `run_id` and `span_id` (`null` when the tool ran outside a trace). If the webhook is down, the worker logs a warning and tries again on its next pass. An alert can arrive twice, so use `action_id` to skip one you've already seen.
+
+### Ask from an agent (MCP)
+
+`verilays mcp` is a read-only MCP server over the action store, so an agent can ask "what failed?". It runs with [`uv`](https://docs.astral.sh/uv/), which downloads `verilays` from PyPI the first time it starts:
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Add it to Claude Code:
+
+```
+claude mcp add verilays -e VERILAYS_DSN=postgresql://... -- uvx --from "verilays[mcp]" verilays mcp
+```
+
+Or to Claude Desktop: open Settings → Developer → Edit Config, add this to `claude_desktop_config.json`, and restart Claude Desktop:
+
+```json
+{
+  "mcpServers": {
+    "verilays": {
+      "command": "/Users/you/.local/bin/uvx",
+      "args": ["--from", "verilays[mcp]", "verilays", "mcp"],
+      "env": {
+        "VERILAYS_DSN": "postgresql://user:password@host:5432/dbname"
+      }
+    }
+  }
+}
+```
+
+`command` is the full path that `which uvx` prints, because Claude Desktop doesn't use your shell's `PATH`. `VERILAYS_DSN` is the action store, the database you pass to `verilays.init`.
+
+For any other MCP client, `pip install "verilays[mcp]"` and point it at the command `verilays mcp`, with `VERILAYS_DSN` set.
+
+Its tool `list_actions` returns the same actions `verilays report` lists under "Needs attention", newest first, at most 50. It leaves out verdicts that can still change, such as a `mismatch` before its deadline. Each action has a `reason` (the report's line), the `diff`, the saved `params`, and the `run_id` and `span_id` of the trace.
+
+The server runs on your machine over stdio, with no port, and opens the action store read-only. A read-only database user is still a good idea.
 
 ### Running it on your servers
 

@@ -120,6 +120,13 @@ agent. AIPermission provides a third path:
 Connector credentials are used only inside the gateway. They are not returned
 through MCP or the normal REST API.
 
+The [Mail connector](docs/setup/mail.md) supports personal Outlook.com/Hotmail
+and Gmail browser-based OAuth, as well as account-supported app passwords and
+custom IMAP/SMTP servers. Provider application registration is required for
+OAuth; mailbox passwords and renewable tokens remain local to the encrypted gateway.
+Mail approvals show sender, recipients, subject and the requested effect before
+technical details, with read-only header verification for existing messages.
+
 ## Screenshots
 
 ![AIPermission demo: AI operates through approval-based connector access](docs/assets/demo/aipermission-demo.gif)
@@ -289,7 +296,9 @@ Important boundaries:
   tabs. Focus and bounded status checks reconcile other clients; browser
   notifications cannot unlock a database or grant authorization.
 - Connector outputs, command text, mail content, paths, and notes are untrusted
-  data and may contain secrets.
+  data and may contain secrets. Use a scoped reader token for
+  [mail monitoring](docs/setup/mail.md#scheduling); content warnings do not
+  replace action permissions or isolate an AI client's other tools.
 - Gateway-held credentials and correctly declared sensitive fields use a
   mandatory boundary; pattern matching for arbitrary output remains
   best-effort. Disabling optional pattern rules does not disable the mandatory

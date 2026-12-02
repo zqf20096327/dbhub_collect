@@ -76,7 +76,7 @@ WhatsApp sends history to a linked device while it pairs, and by default the pho
 
 - **New pairings only.** The request travels in the pairing handshake, so an already-linked device gets nothing more; unlink it and pair again.
 - **The phone decides** how much it sends, and delivery and completeness are controlled by WhatsApp. A sync can run for a long while after pairing: keep the phone online and `serve` running.
-- **Storage.** `messages.db` can grow substantially (media is still fetched only on demand).
+- **Storage.** `messages.db` can grow substantially. By default, media downloads happen on demand.
 
 ### Connect your MCP client
 
@@ -107,6 +107,45 @@ Restart the client after changing its configuration.
 ### First queries
 
 Ask the client to call `get_status` (connection and pairing state) and `list_chats`. An empty chat list straight after pairing can mean initial history has not arrived yet. Keep the phone online and the daemon running to receive history and new messages. You can then explicitly request more history with `request_sync`: it needs a connected client and at least one cached message in the target chat, runs asynchronously and cannot bootstrap an empty cache.
+
+### Remote media transfer (opt-in)
+
+Use `whatsapp-mcp transfer` when an MCP client can handle HTTPS links but cannot access the daemon's files. It serves its own bearer-authenticated MCP endpoint and talks to a separate loopback listener on `serve`. Connect existing MCP clients to their usual endpoint.
+
+Generate two distinct tokens with `openssl rand -hex 32`. Put the backend token in the environment of both processes as `WHATSAPP_MCP_TRANSFER_BACKEND_TOKEN`. Put the public token in the adapter environment as `WHATSAPP_MCP_TRANSFER_TOKEN` and configure it as the MCP client's bearer token.
+
+```bash
+./bin/whatsapp-mcp serve -transfer-addr 127.0.0.1:8766
+./bin/whatsapp-mcp transfer -origin https://whatsapp-transfer.example.org \
+  -source-hosts downloads.example.org
+```
+
+Start `serve` first. The adapter listens on `127.0.0.1:8767` by default. Terminate TLS at a reverse proxy and route only `/mcp` and `/media/` to that port. Connect the client to `https://whatsapp-transfer.example.org/mcp`. Keep the private listener on loopback. Run the adapter without permissions to read the daemon's store or media root.
+
+For Nginx, use the following locations in the HTTPS virtual host. Keep the upstream Host on the loopback address for MCP's localhost protection. Disable proxy buffering and ensure load balancers, proxies and request tracing omit media tokens and authorisation headers.
+
+```nginx
+location = /mcp {
+    proxy_pass http://127.0.0.1:8767;
+    proxy_set_header Host 127.0.0.1:8767;
+    proxy_read_timeout 245s;
+    access_log off;
+    error_log /dev/null;
+}
+
+location /media/ {
+    proxy_pass http://127.0.0.1:8767;
+    proxy_set_header Host 127.0.0.1:8767;
+    proxy_read_timeout 245s;
+    proxy_buffering off;
+    proxy_cache off;
+    access_log off;
+    error_log /dev/null;
+}
+```
+
+- **Export.** Call `create_media_link(chat_jid, message_id)` using IDs from `list_messages`. It returns `url`, `expires_at`, `filename` and `size` in bytes. Give the URL to the HTTP importer. Anyone holding it can check metadata with `HEAD` and redeem it with one full `GET` without a bearer header. Range requests receive the full attachment. A GET that starts sending bytes spends the link even if the recipient disconnects. Links expire in five minutes and become invalid after deletion, logout or a restart of either process. The adapter holds up to 128 pending links and serves up to two downloads at a time. Prepare a new link if the previous one expired or was spent. Preparation can ask your phone to recover an expired WhatsApp CDN URL.
+- **Import.** Call `send_file_from_url(recipient, source_url, caption?, view_once?, mark_chat_read?)` with a direct HTTPS download URL. Use exact approved DNS hosts on port 443. Every redirect must meet the same rules and resolve only to public addresses. The limit is three redirects, 30 seconds for the fetch, 32 MiB per attachment and two concurrent imports. The daemon reserves each send through the normal rate limiter before any source request. It stages files privately under its media root and clears any interrupted uploads for that store on restart. If a send is interrupted, check the chat before trying again. The tool is available when a source-host list is configured and `serve` permits sends. If you start the adapter in read-only mode, restart it after enabling sends. Omit `-source-hosts` for an export-only adapter.
 
 ## Tools
 
@@ -278,6 +317,28 @@ Paths outside the root, including symlinks that resolve outside it, are rejected
 **Sandboxed clients (Claude Cowork and similar)** cannot read the daemon's cache. Point `WHATSAPP_MCP_MEDIA_ROOT` at a directory the sandbox can read and give the client this instruction:
 
 > When calling the WhatsApp MCP's `download_media`, always pass `output_path` set to a path under your shared workspace. Without it the decrypted file lands only in the daemon's local cache, which is outside your sandbox and unreadable. `output_path` must live under `WHATSAPP_MCP_MEDIA_ROOT` on the daemon side; the basename is yours to pick.
+
+### Archive selected media
+
+Enable automatic archiving on the daemon with a comma-separated list of media types.
+
+```bash
+./bin/whatsapp-mcp serve -archive-media image,audio,video,document
+```
+
+The worker uses the same verified cache as `download_media`. It queues eligible live and history-sync deliveries, including deliveries received in read-only mode. It skips view-once, disappearing, revoked and delete-for-me media. Cached messages from before opt-in become eligible if WhatsApp delivers them again. Existing downloaded files stay in the cache when you disable archiving or change the list.
+
+The default limits are 64 MiB per file and 1 GiB for the archive. Override them in bytes with `-archive-file-limit` (up to 512 MiB) and `-archive-budget`. The budget counts files added by the worker and its in-flight reservations. Manual downloads are outside the budget. The worker pauses work that exceeds available space and checks for freed space every 30 seconds. The worker publishes files in `<store>/<chat_jid>/<hex(message_id)>/<safe_filename>`, where `download_media` returns their verified paths. To see which files count against the budget, list the worker's recorded paths relative to the store directory. Substitute your own store path if needed.
+
+```bash
+sqlite3 -readonly ./store/messages.db "
+  SELECT replace(chat_jid, ':', '_') || '/' || lower(hex(message_id)) || '/' || filename
+  FROM media_archive_jobs WHERE state = 'archived';"
+```
+
+Remove unwanted files from this list to free space, or restart with the same `-store` and a larger budget.
+
+Keep the same `-store` when restarting to preserve the queue and quota accounting. If the daemon stops part-way through a history batch, WhatsApp must deliver that batch again before its incomplete jobs can run. The worker logs aggregate backlog, quota pauses and expired links. It records an expired locator once and retries transient download failures once after five minutes. Use `download_media` to try phone-assisted recovery for a particular expired attachment.
 
 ### Edits and deletions
 
