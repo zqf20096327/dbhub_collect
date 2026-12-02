@@ -3719,15 +3719,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:32:45Z",
+  "collected_at": "2026-12-02T06:13:57Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-12-01",
   "stars": 0,
   "tree": {
-   "sha": "8ec1626be443609aeb0fe1415492d84141fa4efd",
-   "etag": "W/\"0fb089d738e43a95fe423b75bf237cddf16d9c1e4f786e9497d7c9dd2617c618\"",
+   "sha": "1e7fb2d1ebcb198d0b5ae227a5cffad6804a9f7b",
+   "etag": "W/\"724f3e24c0460d34aa552d048f729d27abbfbf665cbb56a87a47922c5e32ea1f\"",
    "truncated": false,
-   "path_count": 1850,
+   "path_count": 1936,
    "matched": [
     "Cargo.toml",
     "crates/base/Cargo.toml",
@@ -3798,9 +3798,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "98953f9952a9a55c1147487c4e2a31fed586963b",
+    "blob_sha": "3c3b9f4c6aefbc5bed7db74823011be1fdcdef4c",
     "ecosystem": "cargo",
-    "bytes": 11063
+    "bytes": 13054
    },
    {
     "path": "crates/base/Cargo.toml",
@@ -3896,9 +3896,9 @@
    {
     "path": "crates/domain/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "ff37c1d4689096e0d9edb845c8ece6372db80b3d",
+    "blob_sha": "e804a66f8cd695b614245cabc57136a4d3e6a426",
     "ecosystem": "cargo",
-    "bytes": 2223,
+    "bytes": 3003,
     "names": [
      "tidb-base",
      "tidb-log",
@@ -3906,6 +3906,11 @@
      "tidb-kv",
      "tidb-model",
      "tidb-infoschema",
+     "tidb-tablecodec",
+     "tidb-codec",
+     "tidb-types",
+     "tidb-statistics",
+     "async-trait",
      "tidb-sessionctx",
      "tidb-systable",
      "tokio",
@@ -3918,6 +3923,9 @@
      "uuid"
     ],
     "dev": [
+     "protobuf",
+     "tidb-runtime",
+     "tipb",
      "tokio"
     ]
    },
@@ -4033,11 +4041,12 @@
    {
     "path": "crates/infoschema/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "62a7fe9f7b60c60c1ab46b4317f0cef26c78a2de",
+    "blob_sha": "a4288efcd6c4ecca67c935bb61b9dabac79db15b",
     "ecosystem": "cargo",
-    "bytes": 2514,
+    "bytes": 2604,
     "names": [
      "tidb-base",
+     "tidb-metrics",
      "tidb-parser",
      "tidb-types",
      "tidb-model",
@@ -4347,9 +4356,9 @@
    {
     "path": "crates/server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "c748429efb970fb4e01a4c4b654cdcd4ca65519e",
+    "blob_sha": "4becbf729c63695e8d823a89080c40d78cede873",
     "ecosystem": "cargo",
-    "bytes": 2781,
+    "bytes": 2962,
     "names": [
      "tidb-base",
      "tidb-parser",
@@ -4372,23 +4381,26 @@
      "arc-swap",
      "async-trait",
      "bytes",
+     "flate2",
      "getrandom",
      "nix",
      "parking_lot",
      "rcgen",
      "rustls",
+     "socket2",
      "time",
      "tokio",
      "tokio-rustls",
      "tokio-util",
-     "x509-parser"
+     "x509-parser",
+     "zstd"
     ],
     "dev": [
      "base64",
+     "mysql_async",
      "ring",
      "serde_json",
      "sha1",
-     "flate2",
      "futures",
      "tidb-model",
      "tokio"
@@ -4502,26 +4514,40 @@
    {
     "path": "crates/statistics/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "bc39c80716a6879eaaea69936207c6b0ad31f8f4",
+    "blob_sha": "ec6b1d983826e30b39a4ab729599398cd6b41d91",
     "ecosystem": "cargo",
-    "bytes": 1203,
+    "bytes": 2528,
     "names": [
      "tidb-base",
+     "tidb-metrics",
+     "tidb-memory",
      "tidb-parser",
      "tidb-types",
      "tidb-model",
      "tidb-chunk",
+     "tidb-kv",
      "tidb-codec",
+     "tidb-tablecodec",
      "tidb-expression",
-     "tidb-sessionctx"
+     "tidb-sessionctx",
+     "tidb-infoschema",
+     "tipb",
+     "protobuf",
+     "async-trait",
+     "futures",
+     "serde_json",
+     "tokio"
+    ],
+    "dev": [
+     "tokio"
     ]
    },
    {
     "path": "crates/store/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "44270c5b7a864d345d35acf67f0a9962a9b607c8",
+    "blob_sha": "549e1bd2972fb8feeec4799677034b1708cead86",
     "ecosystem": "cargo",
-    "bytes": 2621,
+    "bytes": 3396,
     "names": [
      "tidb-base",
      "tidb-kv",
@@ -4547,11 +4573,16 @@
      "tidb-codec",
      "tidb-sessionctx",
      "tidb-expression",
-     "tidb-infoschema"
+     "tidb-infoschema",
+     "tonic",
+     "etcd-client"
     ],
     "dev": [
      "tidb-log",
      "tokio",
+     "http-body-util",
+     "hyper",
+     "hyper-util",
      "flate2"
     ]
    },
@@ -4670,9 +4701,9 @@
    {
     "path": "crates/poc/domain/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "288dfcf3ee3fdb42ce5130eef5eaa7943ed1ee4b",
+    "blob_sha": "06b302fe29bc9c7eb9f0a7b478b9d399f1f669b0",
     "ecosystem": "cargo",
-    "bytes": 2130,
+    "bytes": 2589,
     "names": [
      "etcd-client",
      "futures",
@@ -4695,6 +4726,7 @@
      "tidb-tablecodec",
      "tidb-types",
      "tidb-domain",
+     "tidb-store",
      "tidb-metrics",
      "tidb-kv",
      "tikv-client",
@@ -4707,7 +4739,12 @@
      "tidb-tablecodec",
      "tidb-types",
      "tidb-memory",
-     "tidb-runtime"
+     "tidb-runtime",
+     "bytes",
+     "http-body-util",
+     "hyper",
+     "hyper-util",
+     "prost"
     ]
    },
    {
@@ -4732,9 +4769,9 @@
    {
     "path": "crates/poc/kv/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "27df1cf06c099c9aa9d3ec8d7a158734e651a4f1",
+    "blob_sha": "d39af8c6c1eca4f5c1c4bd989e153c9c36c25060",
     "ecosystem": "cargo",
-    "bytes": 796,
+    "bytes": 851,
     "names": [
      "etcd-client",
      "futures",
@@ -4750,9 +4787,9 @@
    {
     "path": "crates/poc/server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "15508a153bce0a7e3b87af9894457108e44c798f",
+    "blob_sha": "405cee61f8b9e21245ddc9c0afb79b705ecfe279",
     "ecosystem": "cargo",
-    "bytes": 2571,
+    "bytes": 2789,
     "names": [
      "bytes",
      "clap",
@@ -4768,6 +4805,7 @@
      "tidb-session",
      "tidb-sessionctx",
      "tidb-domain",
+     "tidb-store",
      "tidb-kv",
      "tidb-distsql",
      "poc-domain",
@@ -4784,24 +4822,25 @@
      "tikv-jemallocator",
      "tokio",
      "tokio-util",
+     "rustls",
+     "tokio-rustls",
+     "x509-parser",
      "log_wrappers"
     ],
     "dev": [
      "async-trait",
-     "rustls",
+     "rcgen",
      "sha1",
      "tidb-infoschema",
-     "tidb-privilege",
-     "tokio",
-     "tokio-rustls"
+     "tidb-privilege"
     ]
    },
    {
     "path": "crates/poc/session/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "889e511049726714734caf3000fb53ecb021a7e2",
+    "blob_sha": "f9ba67c7adf54542ed2843b64881d0cc8b8ffffa",
     "ecosystem": "cargo",
-    "bytes": 2558,
+    "bytes": 2572,
     "names": [
      "arc-swap",
      "async-trait",
@@ -4832,12 +4871,13 @@
      "tidb-types",
      "tidb-systable",
      "tidb-runtime",
+     "tidb-kv",
      "tidb-sessiontxn"
     ],
     "dev": [
      "etcd-client",
+     "sha1",
      "tidb-distsql",
-     "tidb-kv",
      "tokio",
      "tidb-infoschema",
      "tidb-model"
@@ -5194,7 +5234,9 @@
     "crates/poc/session/src/server_driver.rs",
     "crates/store/src/driver/backoff.rs",
     "crates/store/src/driver/error.rs",
+    "crates/store/src/driver/helper.rs",
     "crates/store/src/driver/mod.rs",
+    "crates/store/src/driver/options.rs",
     "crates/store/src/driver/safepoint.rs",
     "tools/ab/workloads/connect/connector-j-5.1.sql",
     "tools/ab/workloads/connect/connector-j-8.sql",
@@ -5203,8 +5245,10 @@
     "crates/store/src/driver/txn/batch_getter.rs",
     "crates/store/src/driver/txn/error.rs",
     "crates/store/src/driver/txn/mod.rs",
+    "crates/store/src/driver/txn/scanner.rs",
     "crates/store/src/driver/txn/snapshot.rs",
     "crates/store/src/driver/txn/txn_driver.rs",
+    "crates/store/src/driver/txn/union_iter.rs",
     "crates/planner/tests/vectors/v8.5.8/amd64/optdriver.jsonl.gz",
     "crates/planner/tests/vectors/v8.5.8/arm64/optdriver.jsonl.gz"
    ]
@@ -7304,15 +7348,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-02T20:33:00Z",
+  "collected_at": "2026-12-02T05:22:17Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-01",
-  "stars": 469,
+  "pushed_at": "2026-11-30",
+  "stars": 471,
   "tree": {
-   "sha": "e28ec142e3bfc83344c1c38f4e9e0d5f7ebb0b91",
-   "etag": "W/\"bf499bb185f90d5b29066f322744091ea09d3b53b98b4bea5c907c8cd1b65bd1\"",
+   "sha": "35e861faf9dbecbf604f3612717272b48d9ba5c7",
+   "etag": "W/\"ba4bc4a4d00b8a0147ccdb5d5d11e468615e053f183ac3c19228f2a01fc920cd\"",
    "truncated": false,
-   "path_count": 7600,
+   "path_count": 4650,
    "matched": [
     "composer.json",
     "assets/bower_components/Flot/package.json",
@@ -7320,19 +7364,18 @@
     "assets/bower_components/bootstrap-datepicker/composer.json",
     "assets/bower_components/bootstrap-datepicker/package.json",
     "assets/bower_components/bootstrap-daterangepicker/package.json",
-    "assets/bower_components/bootstrap/Gemfile",
     "assets/bower_components/bootstrap/package.json",
     "assets/bower_components/chart.js/package.json",
-    "assets/bower_components/ckeditor/composer.json",
-    "assets/bower_components/ckeditor/package.json",
+    "assets/bower_components/datatables.net-bs/package.json",
+    "assets/bower_components/datatables.net/package.json",
     "assets/bower_components/eve-raphael/package.json",
     "assets/bower_components/ion.rangeSlider/package.json",
     "assets/bower_components/jquery-knob/package.json",
     "assets/bower_components/jquery-slimscroll/package.json",
-    "assets/bower_components/jquery-ui/composer.json",
     "assets/bower_components/jquery-ui/package.json",
+    "assets/bower_components/jquery/package.json",
+    "assets/bower_components/moment/package.json",
     "assets/bower_components/morris.js/package.json",
-    "assets/bower_components/select2/composer.json",
     "assets/bower_components/select2/package.json",
     "assets/bower_components/bootstrap-datepicker/docs/requirements.txt"
    ]
@@ -7424,51 +7467,49 @@
     ]
    },
    {
-    "path": "assets/bower_components/bootstrap/Gemfile",
-    "kind": "dep",
-    "blob_sha": "feb162291c38f456f05a6bb97e45bcb2298f6d33",
-    "ecosystem": "gem",
-    "bytes": 127,
-    "names": [
-     "jekyll",
-     "jekyll-sitemap"
-    ]
-   },
-   {
     "path": "assets/bower_components/bootstrap/package.json",
     "kind": "dep",
-    "blob_sha": "fe4b31dea364a3f58a99fe32456730e538182569",
+    "blob_sha": "94910dca5ba9e9a5e440c21833b33003d787ae30",
     "ecosystem": "npm",
-    "bytes": 2200,
+    "bytes": 2773,
     "dev": [
+     "autoprefixer",
      "btoa",
+     "cross-env",
      "glob",
      "grunt",
-     "grunt-autoprefixer",
      "grunt-contrib-clean",
-     "grunt-contrib-compress",
      "grunt-contrib-concat",
      "grunt-contrib-connect",
      "grunt-contrib-copy",
-     "grunt-contrib-csslint",
      "grunt-contrib-cssmin",
-     "grunt-contrib-htmlmin",
      "grunt-contrib-jshint",
      "grunt-contrib-less",
      "grunt-contrib-pug",
-     "grunt-contrib-qunit",
      "grunt-contrib-uglify",
      "grunt-contrib-watch",
-     "grunt-csscomb",
      "grunt-exec",
      "grunt-html",
      "grunt-jekyll",
      "grunt-jscs",
-     "grunt-saucelabs",
+     "grunt-postcss",
+     "grunt-stylelint",
+     "ip",
+     "karma",
+     "karma-browserstack-launcher",
+     "karma-chrome-launcher",
+     "karma-detect-browsers",
+     "karma-firefox-launcher",
+     "karma-qunit",
      "load-grunt-tasks",
      "markdown-it",
+     "qunitjs",
+     "replace-in-file",
      "shelljs",
      "shx",
+     "stylelint",
+     "stylelint-config-standard",
+     "stylelint-order",
      "time-grunt"
     ]
    },
@@ -7493,18 +7534,25 @@
     ]
    },
    {
-    "path": "assets/bower_components/ckeditor/composer.json",
+    "path": "assets/bower_components/datatables.net-bs/package.json",
     "kind": "dep",
-    "blob_sha": "dc3a40d173395483ddf7f605ef96d49c079e5bd3",
-    "ecosystem": "composer",
-    "bytes": 578
+    "blob_sha": "42a184a3a4495562d33293439756641eefc56ec8",
+    "ecosystem": "npm",
+    "bytes": 1225,
+    "names": [
+     "datatables.net",
+     "jquery"
+    ]
    },
    {
-    "path": "assets/bower_components/ckeditor/package.json",
+    "path": "assets/bower_components/datatables.net/package.json",
     "kind": "dep",
-    "blob_sha": "bfa62302b5cc5a202d23daefc6a44eec7caac793",
+    "blob_sha": "fe0a5ea5d0e7458fcaffca710271c5c882cb3c45",
     "ecosystem": "npm",
-    "bytes": 564
+    "bytes": 975,
+    "names": [
+     "jquery"
+    ]
    },
    {
     "path": "assets/bower_components/eve-raphael/package.json",
@@ -7541,30 +7589,133 @@
     ]
    },
    {
-    "path": "assets/bower_components/jquery-ui/composer.json",
+    "path": "assets/bower_components/jquery-ui/package.json",
     "kind": "dep",
-    "blob_sha": "cea9ab65822e8a6941f76c1f0cca4dcb14e8d290",
-    "ecosystem": "composer",
-    "bytes": 2083,
+    "blob_sha": "1109359d9a7d4a54c89a6efff55e8097f5db65f0",
+    "ecosystem": "npm",
+    "bytes": 2169,
     "names": [
-     "components/jquery"
+     "jquery"
+    ],
+    "dev": [
+     "body-parser",
+     "browserstack-local",
+     "commitplease",
+     "diff",
+     "eslint-config-jquery",
+     "exit-hook",
+     "express",
+     "express-body-parser-error-handler",
+     "grunt",
+     "grunt-bowercopy",
+     "grunt-cli",
+     "grunt-compare-size",
+     "grunt-contrib-concat",
+     "grunt-contrib-csslint",
+     "grunt-contrib-requirejs",
+     "grunt-contrib-uglify",
+     "grunt-eslint",
+     "grunt-git-authors",
+     "grunt-html",
+     "load-grunt-tasks",
+     "rimraf",
+     "selenium-webdriver",
+     "testswarm",
+     "yargs"
     ]
    },
    {
-    "path": "assets/bower_components/jquery-ui/package.json",
+    "path": "assets/bower_components/jquery/package.json",
     "kind": "dep",
-    "blob_sha": "dac539fed091d5f23785830f193a7d64fc4b4352",
+    "blob_sha": "944c39b82d2733833aef3a32820215262ecbac4f",
     "ecosystem": "npm",
-    "bytes": 1689,
+    "bytes": 3782,
     "dev": [
+     "@babel/core",
+     "@babel/plugin-transform-for-of",
+     "bootstrap",
+     "colors",
+     "commitplease",
+     "core-js",
+     "eslint-config-jquery",
      "grunt",
-     "grunt-css",
+     "grunt-babel",
+     "grunt-cli",
      "grunt-compare-size",
-     "grunt-html",
-     "grunt-junit",
+     "grunt-contrib-uglify",
+     "grunt-contrib-watch",
+     "grunt-eslint",
      "grunt-git-authors",
-     "rimraf",
-     "testswarm"
+     "grunt-jsonlint",
+     "grunt-karma",
+     "grunt-newer",
+     "grunt-npmcopy",
+     "gzip-js",
+     "husky",
+     "jsdom",
+     "karma",
+     "karma-browserstack-launcher",
+     "karma-chrome-launcher",
+     "karma-firefox-launcher",
+     "karma-ie-launcher",
+     "karma-jsdom-launcher",
+     "karma-qunit",
+     "karma-webkit-launcher",
+     "load-grunt-tasks",
+     "native-promise-only",
+     "playwright-webkit",
+     "promises-aplus-tests",
+     "q",
+     "qunit",
+     "raw-body",
+     "requirejs",
+     "sinon",
+     "strip-json-comments",
+     "testswarm",
+     "uglify-js"
+    ]
+   },
+   {
+    "path": "assets/bower_components/moment/package.json",
+    "kind": "dep",
+    "blob_sha": "77a48e6ef80740f16c252ffe60cba2278a8f9956",
+    "ecosystem": "npm",
+    "bytes": 3556,
+    "dev": [
+     "benchmark",
+     "coveralls",
+     "cross-env",
+     "es6-promise",
+     "eslint",
+     "grunt",
+     "grunt-benchmark",
+     "grunt-cli",
+     "grunt-contrib-clean",
+     "grunt-contrib-concat",
+     "grunt-contrib-copy",
+     "grunt-contrib-uglify",
+     "grunt-contrib-watch",
+     "grunt-env",
+     "grunt-exec",
+     "grunt-karma",
+     "grunt-nuget",
+     "grunt-string-replace",
+     "karma",
+     "karma-chrome-launcher",
+     "karma-firefox-launcher",
+     "karma-qunit",
+     "karma-sauce-launcher",
+     "load-grunt-tasks",
+     "lodash",
+     "node-qunit",
+     "nyc",
+     "prettier",
+     "qunit",
+     "rollup",
+     "typescript",
+     "typescript3",
+     "uglify-js",
+     "@types/node"
     ]
    },
    {
@@ -7587,45 +7738,25 @@
     ]
    },
    {
-    "path": "assets/bower_components/select2/composer.json",
-    "kind": "dep",
-    "blob_sha": "141f4e1415505e8ef7e9e4ad1a28f2c89f86a769",
-    "ecosystem": "composer",
-    "bytes": 522,
-    "names": [
-     "robloach/component-installer"
-    ]
-   },
-   {
     "path": "assets/bower_components/select2/package.json",
     "kind": "dep",
-    "blob_sha": "69423b397dd0ce31574ca8c17603b44da81ff4be",
+    "blob_sha": "30135ba94ee92ac14d43c2b5a7f7ca782d7f5ff9",
     "ecosystem": "npm",
-    "bytes": 1758,
-    "names": [
-     "almond",
-     "jquery-mousewheel"
-    ],
+    "bytes": 1525,
     "dev": [
+     "almond",
      "grunt",
      "grunt-cli",
-     "grunt-contrib-clean",
      "grunt-contrib-concat",
      "grunt-contrib-connect",
      "grunt-contrib-jshint",
-     "grunt-contrib-nodeunit",
      "grunt-contrib-qunit",
      "grunt-contrib-requirejs",
-     "grunt-contrib-symlink",
      "grunt-contrib-uglify",
      "grunt-contrib-watch",
-     "grunt-gh-pages",
-     "grunt-jekyll",
      "grunt-sass",
-     "grunt-saucelabs",
-     "node-sass",
-     "request",
-     "shrinkwrap"
+     "jquery-mousewheel",
+     "node-sass"
     ]
    },
    {
@@ -7645,7 +7776,6 @@
     "assets/bower_components/bootstrap-timepicker/CHANGELOG.md"
    ],
    "readme_i18n": [
-    "assets/bower_components/ckeditor/plugins/codesnippet/lib/highlight/README.ru.md",
     "assets/bower_components/ion.rangeSlider/readme.ru.md"
    ],
    "docs_matrix": [],
@@ -7692,8 +7822,6 @@
     "assets/plugins/input-mask/jquery.inputmask.numeric.extensions.js",
     "assets/plugins/input-mask/jquery.inputmask.phone.extensions.js",
     "assets/plugins/input-mask/jquery.inputmask.regex.extensions.js",
-    "assets/plugins/jQueryUI/jquery-ui.js",
-    "assets/plugins/jQueryUI/jquery-ui.min.js",
     "assets/plugins/jvectormap/jquery-jvectormap-1.2.2.css",
     "assets/plugins/jvectormap/jquery-jvectormap-1.2.2.min.js",
     "assets/plugins/jvectormap/jquery-jvectormap-usa-en.js",
@@ -7707,12 +7835,11 @@
     "assets/plugins/timepicker/bootstrap-timepicker.min.css",
     "assets/plugins/timepicker/bootstrap-timepicker.min.js",
     "system/database/drivers/index.html",
+    "system/libraries/Session/CI_Session_driver_interface.php",
     "system/libraries/Session/Session_driver.php",
     "__MACOSX/assets/plugins/fileinput/._fileinput.min.css",
     "__MACOSX/assets/plugins/fileinput/._fileinput.min.js",
-    "assets/bower_components/ckeditor/adapters/jquery.js",
-    "assets/bower_components/ckeditor/plugins/icons.png",
-    "assets/bower_components/ckeditor/plugins/icons_hidpi.png",
+    "assets/bower_components/jquery-ui/ui/plugin.js",
     "assets/dist/css/alt/AdminLTE-without-plugins.css",
     "assets/dist/css/alt/AdminLTE-without-plugins.min.css",
     "assets/plugins/iCheck/flat/_all.css",
@@ -7849,7 +7976,10 @@
     "system/database/drivers/oci8/oci8_driver.php",
     "system/database/drivers/oci8/oci8_forge.php",
     "system/database/drivers/oci8/oci8_result.php",
-    "system/database/drivers/oci8/oci8_utility.php"
+    "system/database/drivers/oci8/oci8_utility.php",
+    "system/database/drivers/odbc/index.html",
+    "system/database/drivers/odbc/odbc_driver.php",
+    "system/database/drivers/odbc/odbc_forge.php"
    ]
   },
   "fail_count": 0
@@ -10844,13 +10974,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:08:38Z",
+  "collected_at": "2026-12-02T05:41:46Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-12-01",
   "stars": 58,
   "tree": {
    "sha": "27caabcf4b8f7f619777ac037fbb29960522f2a2",
-   "etag": "W/\"c5b4b9092a2370f17f8e451458c19e654e3743989e5c95b467241d5f02588b01\"",
+   "etag": "W/\"3eb703c487e199971aeda913187c99c5830f389a426cd875c0811fcb4e42f437\"",
    "truncated": false,
    "path_count": 3597,
    "matched": [
@@ -11836,22 +11966,20 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T05:23:06Z",
+  "collected_at": "2026-12-02T05:55:06Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-12-01",
   "stars": 21,
   "tree": {
-   "sha": "827799482dabefead374042962f97a560e612382",
-   "etag": "W/\"19d030ca7d902f89c8190e8831745f75be67210a15589dc3f6795f297ab2dc68\"",
+   "sha": "2f2828313e8ee2702bddafcedd25081cfabd266f",
+   "etag": "W/\"5c05c1bd98448c5a84e4b67fa476f3441a4edcd17dbb0bd979f9c95de8bd0faf\"",
    "truncated": false,
-   "path_count": 93,
+   "path_count": 111,
    "matched": []
   },
   "files": [],
   "clues": {
-   "changelog": [
-    "config/nginx/pagespeed/wily/changelog"
-   ],
+   "changelog": [],
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": []
@@ -12738,13 +12866,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:52:01Z",
+  "collected_at": "2026-12-02T05:56:59Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-11-30",
   "stars": 19,
   "tree": {
    "sha": "3ba1590131b322535e132bc9dc081b0d9c49e242",
-   "etag": "W/\"8601c86a1b04ad26fa89e28cd3b053dbc86557ab15093d43a56463c9845676ef\"",
+   "etag": "W/\"2d56ed50ced4e09002cc40514ab1edfcefe250f5fd9dffcf36b77d827893efa6\"",
    "truncated": false,
    "path_count": 19,
    "matched": [
@@ -16653,15 +16781,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-13T04:07:50Z",
+  "collected_at": "2026-12-02T06:12:41Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-12",
+  "pushed_at": "2026-11-30",
   "stars": 3,
   "tree": {
-   "sha": "54d6e9118eb40b27410f2c5a400b189ffe8d35e8",
-   "etag": "W/\"06d7b0ac78fbafa3450d2386e4ad27cff614c8e3957d64653fd887ba1dc5a972\"",
+   "sha": "e6c601590950fd0e1e4ccbc8f16085498ff3b57e",
+   "etag": "W/\"9feffedc1b9605564a1452439eaee6f4b67be5aeb8ee99572eb3bd1cbfea6e04\"",
    "truncated": false,
-   "path_count": 155,
+   "path_count": 156,
    "matched": [
     "server/Cargo.toml",
     "Apps/Android/build.gradle.kts",
@@ -16716,7 +16844,7 @@
    {
     "path": "Apps/Android/app/build.gradle.kts",
     "kind": "dep",
-    "blob_sha": "7ebad7c82b3389e27a7df81e756688eb5a29c567",
+    "blob_sha": "f9c031ea7ffd56c112387db18475bb4d5db78794",
     "ecosystem": "gradle",
     "bytes": 5143
    }

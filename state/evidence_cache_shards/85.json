@@ -4925,13 +4925,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:45:52Z",
+  "collected_at": "2026-12-02T05:08:41Z",
   "default_branch": "dev",
-  "pushed_at": "2026-11-29",
-  "stars": 3871,
+  "pushed_at": "2026-12-01",
+  "stars": 3880,
   "tree": {
    "sha": "437a93240aa09eec4d0e3c31f6fbd6359462e92b",
-   "etag": "W/\"0a95762899331c57142bfac57b5b2b7a1e3540dbbc2987602851c1f871ceaad2\"",
+   "etag": "W/\"aa6ee471cdb69482e08bbfc0e04d3d6729fc723a69e4d3ee12e353b1c249069b\"",
    "truncated": false,
    "path_count": 580,
    "matched": [
@@ -5323,15 +5323,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:16:09Z",
+  "collected_at": "2026-12-02T05:21:09Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-27",
-  "stars": 529,
+  "pushed_at": "2026-11-30",
+  "stars": 530,
   "tree": {
-   "sha": "3f9bdb592e5f60bb10229eba66a94ec9ce7f8f9d",
-   "etag": "W/\"75c85a4e9051e2ab5bef7c8e77fdbd55d74a641b95b2ba43e52e75e872ff11d1\"",
+   "sha": "f25a653bb655d40b73c73fc51de07b046f70595c",
+   "etag": "W/\"b9cfc9f24299e7c13c417c3df1f35a3cd04ac81d8eaae8349ccd8275ade79b01\"",
    "truncated": false,
-   "path_count": 1683,
+   "path_count": 1688,
    "matched": [
     "package.json",
     "capture/package.json",
@@ -5342,11 +5342,13 @@
     "docker/cln/Dockerfile",
     "docker/db/Dockerfile",
     "docker/eclair/Dockerfile",
+    "docker/egress/Dockerfile",
     "docker/litd/Dockerfile",
     "docker/lnbits-v1/Dockerfile",
     "docker/lnbits/Dockerfile",
     "docker/lnd/Dockerfile",
     "docker/lndk/Dockerfile",
+    "docker/privoxy/Dockerfile",
     "docker/tor/Dockerfile",
     ".github/workflows/extend-awards.yml",
     ".github/workflows/lint.yml",
@@ -5358,9 +5360,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "0338f81b85b4b2088e5dfc20efb418db5078275f",
+    "blob_sha": "408fb9cf9493310e2f36d744a61cdabc613db013",
     "ecosystem": "npm",
-    "bytes": 5753,
+    "bytes": 5965,
     "names": [
      "@apollo/client",
      "@apollo/server",
@@ -5393,6 +5395,7 @@
      "@nostr-dev-kit/ndk-wallet",
      "@opensearch-project/opensearch",
      "@prisma/client",
+     "@scure/base",
      "@scure/bip39",
      "@shocknet/clink-sdk",
      "@svgr/webpack",
@@ -5416,8 +5419,7 @@
      "graphql-scalar",
      "graphql-tag",
      "graphql-type-json",
-     "ipaddr.js",
-     "isomorphic-ws",
+     "https-proxy-agent",
      "katex",
      "lexical",
      "light-bolt11-decoder",
@@ -5454,7 +5456,7 @@
    {
     "path": "capture/package.json",
     "kind": "dep",
-    "blob_sha": "452a6ee4f93737ee5cac90aa98e8d3354c2111fe",
+    "blob_sha": "95cf89a740d41a78e208cfbc81e0f9181a73de27",
     "ecosystem": "npm",
     "bytes": 454,
     "names": [
@@ -5476,9 +5478,10 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "b2690569ffb6bf07e93314fa26c94420f28ff61a",
-    "bytes": 30209,
+    "blob_sha": "4027d31e727e8ff9d17c55e98b2c089081dca839",
+    "bytes": 33132,
     "images": [
+     "alpine/socat:1.8.0.3",
      "darthsim/imgproxy:v3.23.0",
      "localstack/localstack:4.12",
      "opensearchproject/opensearch:3.3.0",
@@ -5541,6 +5544,16 @@
     ]
    },
    {
+    "path": "docker/egress/Dockerfile",
+    "kind": "image",
+    "blob_sha": "18aa52cdc69b7931d4589096d6a846715a5b2f31",
+    "bytes": 833,
+    "images": [
+     "golang:1.26-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473",
+     "debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc"
+    ]
+   },
+   {
     "path": "docker/litd/Dockerfile",
     "kind": "image",
     "blob_sha": "6a0be4725ba411c093d783115e7966d637c9bbc9",
@@ -5586,10 +5599,19 @@
     ]
    },
    {
+    "path": "docker/privoxy/Dockerfile",
+    "kind": "image",
+    "blob_sha": "cb196b59c654ff2bd5a5a55c45e63bbe8a6e32d8",
+    "bytes": 404,
+    "images": [
+     "debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc"
+    ]
+   },
+   {
     "path": "docker/tor/Dockerfile",
     "kind": "image",
-    "blob_sha": "13e3094deec05a78e29c149eca759ccfd7f3319f",
-    "bytes": 464,
+    "blob_sha": "fa1dd198847fa18a40afd992f18bb84f54e6746e",
+    "bytes": 459,
     "images": [
      "debian:bookworm"
     ]
@@ -6535,13 +6557,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:09:05Z",
+  "collected_at": "2026-12-02T05:42:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-11-30",
   "stars": 55,
   "tree": {
-   "sha": "15ac0a97f4e7bda909542326a9a7346fa9d15ad6",
-   "etag": "W/\"b2ca7bf95a9cb79d252df6d7fe8c465c4b295edb2a673e626a299adef89be25d\"",
+   "sha": "1589bbf8b3f9bdf048e0e563a8f8c7db4f00248a",
+   "etag": "W/\"65676b119a5a6fe448a812b1f1e80b761c4b4ea45b08b07146a8a5cd4cbe26dd\"",
    "truncated": false,
    "path_count": 6,
    "matched": [
@@ -7771,13 +7793,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T10:44:33Z",
+  "collected_at": "2026-12-02T05:45:55Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-25",
+  "pushed_at": "2026-11-30",
   "stars": 42,
   "tree": {
    "sha": "d798f73a26110773630d0bccb5d36665aec9a679",
-   "etag": "W/\"ba56f2341afedef8191e262bf8324997c28b29cd705d0997822386770bac4863\"",
+   "etag": "W/\"5289252340c924c56d890617ffb778853bd61ebd447f6360faa7b2c85559a6b1\"",
    "truncated": false,
    "path_count": 34,
    "matched": [
@@ -8874,15 +8896,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-15T00:10:31Z",
+  "collected_at": "2026-12-02T05:56:24Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-14",
+  "pushed_at": "2026-11-30",
   "stars": 19,
   "tree": {
-   "sha": "a9ef2463a33d02fbb8a7cd2e4e560bd60a7a7f38",
-   "etag": "W/\"a879b6a9e5f06e32a065c6a096cc0a5505b19f5ad5630d7d0a4e7f43e0d0a1c7\"",
+   "sha": "8443a45e56d3398bd61fa4947050267401e4e274",
+   "etag": "W/\"e1dbdb818eadea2738c01a0870673d6dc230c0d0b9c4b5fe85c20da54f328806\"",
    "truncated": false,
-   "path_count": 92,
+   "path_count": 96,
    "matched": [
     "pyproject.toml",
     "requirements.txt",
@@ -9045,7 +9067,10 @@
    "changelog": [],
    "readme_i18n": [],
    "docs_matrix": [],
-   "paths": []
+   "paths": [],
+   "matrix_urls": [
+    "https://download.samba.org/pub/rsync/rsync.1"
+   ]
   },
   "fail_count": 0
  },
@@ -9952,13 +9977,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:29:48Z",
+  "collected_at": "2026-12-02T06:03:13Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-23",
+  "pushed_at": "2026-11-30",
   "stars": 13,
   "tree": {
    "sha": "6a1d308686ede1c8683a252f825952de3d3d27e4",
-   "etag": "W/\"27a2a386e18a8fee116787272adce5f9a2c322b190aefcb700d4f5ab58ab748d\"",
+   "etag": "W/\"7add6c2a509cd3cf3fce60e72d33692e74cedcc8a5031db425be055f01c1528b\"",
    "truncated": false,
    "path_count": 1415,
    "matched": [
@@ -12942,13 +12967,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:14:12Z",
+  "collected_at": "2026-12-02T05:49:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 33,
+  "pushed_at": "2026-11-30",
+  "stars": 34,
   "tree": {
    "sha": "ce58b617a873e460fd52b447a4fd2cca4ec88b30",
-   "etag": "W/\"7f5f478198b5a2c7c1cf1e7296eceee37ed03ffb6fa3b1bc216afc9a43565107\"",
+   "etag": "W/\"a95401209a071f53f11ba835b0e1df3bbf3da1f44909dd8598a9f9f17343149b\"",
    "truncated": false,
    "path_count": 4039,
    "matched": [

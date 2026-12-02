@@ -2484,13 +2484,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-19T04:15:06Z",
+  "collected_at": "2026-12-02T05:17:59Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-18",
-  "stars": 845,
+  "pushed_at": "2026-12-01",
+  "stars": 843,
   "tree": {
    "sha": "d98dacfddabbbaf30a4b6ec37b5183161024dad0",
-   "etag": "W/\"a57fbd3d64f6b38e68c7f30034c808211e42b8791471ff7bf46f46967954d7dd\"",
+   "etag": "W/\"e020069afae2bccabcaa6dbcb2cf6898132a328643a75f26b36293932ca85921\"",
    "truncated": false,
    "path_count": 410,
    "matched": [
@@ -7761,15 +7761,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:46:41Z",
+  "collected_at": "2026-12-02T05:09:32Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 3263,
+  "pushed_at": "2026-12-01",
+  "stars": 3264,
   "tree": {
-   "sha": "2dd0772f02c58af2057dc88831a54f530a80c4e2",
-   "etag": "W/\"de8ad1d12d995ee206b192f7d61eb69f26c1c74aca9c0052428c3b862344bb68\"",
+   "sha": "c3785e7d416bee5ea8a2970cb676b291931007b6",
+   "etag": "W/\"8af7011039249b17150428349073078e5955028eb776ce9b09b1d48a5b9911ef\"",
    "truncated": false,
-   "path_count": 2420,
+   "path_count": 2521,
    "matched": [
     "Cargo.toml",
     "pom.xml",
@@ -7802,11 +7802,15 @@
     "rust/postgres-lakesoul/Cargo.toml",
     "rust/postgres-pgcompat-visitors/Cargo.toml",
     "script/weknora-es-harness/go.mod",
+    "integrations/dbt/dbt-lakesoul/pyproject.toml",
     "integrations/native-io/lakesoul-io-java/pom.xml",
     "rust/lakesoul-vector/benchmark16/Cargo.toml",
     "rust/postgres-lakesoul/client-compat/requirements.txt",
     "rust/third_party/sqllogictest/Cargo.toml",
     "rust/postgres-lakesoul/client-compat/jdbc/pom.xml",
+    "rust/postgres-lakesoul/client-compat/integrations/adbc/requirements.txt",
+    "rust/postgres-lakesoul/client-compat/integrations/dlt/requirements.txt",
+    "rust/postgres-lakesoul/client-compat/integrations/flink-jdbc/pom.xml",
     "docker/lakesoul-python-wheel-build-env/Dockerfile",
     "script/build-env/Dockerfile",
     "docker/dockerfiles/presto-server/Dockerfile",
@@ -7816,6 +7820,7 @@
     ".github/workflows/compaction-clean-e2e.yml",
     ".github/workflows/compatibility-ci.yml",
     ".github/workflows/consistency-ci.yml",
+    ".github/workflows/dbt-lakesoul-ci.yml",
     ".github/workflows/deployment.yml",
     ".github/workflows/flink-cdc-hdfs-test.yml",
     ".github/workflows/flink-cdc-test.yml",
@@ -7838,9 +7843,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "7f9058fc82c6daffda50680e8675c66cc7f05459",
+    "blob_sha": "abc91b36f4d4be653719f6aa494c457a70bcb1de",
     "ecosystem": "cargo",
-    "bytes": 7607
+    "bytes": 8113
    },
    {
     "path": "pom.xml",
@@ -8699,9 +8704,9 @@
    {
     "path": "rust/postgres-lakesoul/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "71d3e5a25aeb107272a6e27940acf5200c443693",
+    "blob_sha": "7694358b0b1616757b5ff45d7f050af84ab22653",
     "ecosystem": "cargo",
-    "bytes": 3298,
+    "bytes": 3456,
     "names": [
      "lakesoul-build-info",
      "lakesoul-common",
@@ -8754,7 +8759,8 @@
      "pgvector",
      "metrics-exporter-prometheus",
      "rustls-pki-types",
-     "lakesoul-vector"
+     "lakesoul-vector",
+     "tokio"
     ]
    },
    {
@@ -8788,9 +8794,22 @@
     ]
    },
    {
+    "path": "integrations/dbt/dbt-lakesoul/pyproject.toml",
+    "kind": "dep",
+    "blob_sha": "951909e96dd9ec8056f6acbaf01d1b11e97bba3d",
+    "ecosystem": "pyproject",
+    "bytes": 1457,
+    "names": [
+     "dbt-core",
+     "dbt-adapters",
+     "dbt-postgres",
+     "psycopg2-binary"
+    ]
+   },
+   {
     "path": "integrations/native-io/lakesoul-io-java/pom.xml",
     "kind": "dep",
-    "blob_sha": "09adf3efa4a3bc17ff9d19b0c5a17b130ee5dcb1",
+    "blob_sha": "555e81806f985f3581fda7d0ea7bfc1c22df9e06",
     "ecosystem": "maven",
     "bytes": 36601,
     "names": [
@@ -8856,6 +8875,48 @@
     ]
    },
    {
+    "path": "rust/postgres-lakesoul/client-compat/integrations/adbc/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "a4d09e2b6e8ed6b8455fe89e910b21ba95121069",
+    "ecosystem": "pypi",
+    "bytes": 113,
+    "names": [
+     "adbc-driver-postgresql",
+     "pyarrow",
+     "psycopg2-binary"
+    ]
+   },
+   {
+    "path": "rust/postgres-lakesoul/client-compat/integrations/dlt/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "b4d65063567add7c15ae8860af7a28b593bad7e2",
+    "ecosystem": "pypi",
+    "bytes": 163,
+    "names": [
+     "dlt",
+     "psycopg2-binary"
+    ]
+   },
+   {
+    "path": "rust/postgres-lakesoul/client-compat/integrations/flink-jdbc/pom.xml",
+    "kind": "dep",
+    "blob_sha": "2f6af2e9a6e0f3fdef9771c5986dbb79808b564c",
+    "ecosystem": "maven",
+    "bytes": 2912,
+    "names": [
+     "org.apache.flink:flink-streaming-java",
+     "org.apache.flink:flink-table-api-java",
+     "org.apache.flink:flink-table-api-java-bridge",
+     "org.apache.flink:flink-table-planner-loader",
+     "org.apache.flink:flink-table-runtime",
+     "org.apache.flink:flink-clients",
+     "org.apache.flink:flink-connector-jdbc",
+     "org.apache.flink:flink-connector-jdbc-postgres",
+     "org.postgresql:postgresql",
+     "org.slf4j:slf4j-simple"
+    ]
+   },
+   {
     "path": "docker/lakesoul-python-wheel-build-env/Dockerfile",
     "kind": "image",
     "blob_sha": "77f717a7cf759872e837c4714a04aea00384a9c9",
@@ -8912,14 +8973,14 @@
    {
     "path": ".github/workflows/compaction-clean-e2e.yml",
     "kind": "ci",
-    "blob_sha": "4ca5fbbd2719473ccdb2f155b3886e55dd3eb1c1",
-    "bytes": 7414
+    "blob_sha": "c54b2dc7d724d599700ea1b3ac61ab7c9833357f",
+    "bytes": 7920
    },
    {
     "path": ".github/workflows/compatibility-ci.yml",
     "kind": "ci",
-    "blob_sha": "518935ce6666fc8100475e22f438470b8febbf72",
-    "bytes": 12686,
+    "blob_sha": "7595965d0934b56926dba9b3128a57fecaa1eb41",
+    "bytes": 13154,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18",
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/rustfs:1.0.4"
@@ -8928,8 +8989,17 @@
    {
     "path": ".github/workflows/consistency-ci.yml",
     "kind": "ci",
-    "blob_sha": "c051de4fc2f8e9566d14d81ed132b78c2a01f3b4",
-    "bytes": 7252,
+    "blob_sha": "f6e50325df3ee1a97b55844d419d4b8049392088",
+    "bytes": 7720,
+    "images": [
+     "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18"
+    ]
+   },
+   {
+    "path": ".github/workflows/dbt-lakesoul-ci.yml",
+    "kind": "ci",
+    "blob_sha": "4a4a3d99ac0df5905e2f69d5aac31552930704ae",
+    "bytes": 3436,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18"
     ]
@@ -8937,38 +9007,38 @@
    {
     "path": ".github/workflows/deployment.yml",
     "kind": "ci",
-    "blob_sha": "b7d4d50738b77d379318e7dbaf14b5d61b4f9286",
-    "bytes": 892
+    "blob_sha": "551202ade46c58230cd5f7f50a62efc449707216",
+    "bytes": 1489
    },
    {
     "path": ".github/workflows/flink-cdc-hdfs-test.yml",
     "kind": "ci",
-    "blob_sha": "d9f241efa663fa10a89fd2ead16a91ade9686da9",
-    "bytes": 23743
+    "blob_sha": "f393e2d60cf337001e09fe0497f74d912a455476",
+    "bytes": 24211
    },
    {
     "path": ".github/workflows/flink-cdc-test.yml",
     "kind": "ci",
-    "blob_sha": "1966c020340eb2d8a270ee39a0b60b08aba4afbf",
-    "bytes": 30257
+    "blob_sha": "35079e84d837153e689ad5b4b026f1a927b5d463",
+    "bytes": 30725
    },
    {
     "path": ".github/workflows/format-check.yml",
     "kind": "ci",
-    "blob_sha": "2509433dcb842cfae9b808fc989964051d4ffd2d",
-    "bytes": 3399
+    "blob_sha": "4e199c348c05325b7aa8c231bf9577cffc3e499d",
+    "bytes": 3898
    },
    {
     "path": ".github/workflows/helm-lint.yml",
     "kind": "ci",
-    "blob_sha": "fd797d544ca6036add0fe91c3787cd1eb1fa4c3d",
-    "bytes": 2207
+    "blob_sha": "22d480ede279ad743257a22af11d1f5641eb3b72",
+    "bytes": 2804
    },
    {
     "path": ".github/workflows/ivm-bench.yml",
     "kind": "ci",
-    "blob_sha": "2fba97b8366caa2cd54b8d10b8ae93e141fbeede",
-    "bytes": 4881,
+    "blob_sha": "789112ce15c9f79192ed8dc17f1d67bb1e226db3",
+    "bytes": 5386,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18",
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/rustfs:1.0.4"
@@ -8977,8 +9047,8 @@
    {
     "path": ".github/workflows/maven-test.yml",
     "kind": "ci",
-    "blob_sha": "975c593c8b694ddd97fe69abefb7bf4528ca226f",
-    "bytes": 27728,
+    "blob_sha": "bea5e08d700f35e5088b0d26ebef72f7c4da68dd",
+    "bytes": 28388,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18"
     ]
@@ -8986,14 +9056,14 @@
    {
     "path": ".github/workflows/native-build.yml",
     "kind": "ci",
-    "blob_sha": "f605e12328a931605b549e5c18efa6292244a46d",
-    "bytes": 5867
+    "blob_sha": "5d553b5277b788266e3d01211d7b2f057ae10c24",
+    "bytes": 6335
    },
    {
     "path": ".github/workflows/pg-client-compat.yml",
     "kind": "ci",
-    "blob_sha": "54788363fdc742e91705c8e754e18ed0a650cbf9",
-    "bytes": 3675,
+    "blob_sha": "be103e3b9ecb007dd37769b812421485c4f33fdf",
+    "bytes": 4400,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18"
     ]
@@ -9001,14 +9071,14 @@
    {
     "path": ".github/workflows/presto-cdc-test.yml",
     "kind": "ci",
-    "blob_sha": "c7515219685d5c75afbc6511dc0ef76357d6bbc0",
-    "bytes": 19469
+    "blob_sha": "9ab275e388a531e6670da4580ff5424d8e785d41",
+    "bytes": 19937
    },
    {
     "path": ".github/workflows/python-ci.yml",
     "kind": "ci",
-    "blob_sha": "c0c24956b34cfab3fbce800816ff6f1158e1e390",
-    "bytes": 8739,
+    "blob_sha": "5651df4227e424ef47a3046c5c8bd4e7f830fad0",
+    "bytes": 9207,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18",
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/rustfs:1.0.4"
@@ -9027,8 +9097,8 @@
    {
     "path": ".github/workflows/rust-ci.yml",
     "kind": "ci",
-    "blob_sha": "14e609b64f2bd70d244513d1ce44ecc7caca4d45",
-    "bytes": 11611,
+    "blob_sha": "194cccd189de614385f777195969780b8af3bfff",
+    "bytes": 12079,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18",
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/rustfs:1.0.4"
@@ -9037,8 +9107,8 @@
    {
     "path": ".github/workflows/tpch-compat.yml",
     "kind": "ci",
-    "blob_sha": "e6d353040223497d314446123f8179451bd33b4b",
-    "bytes": 2725,
+    "blob_sha": "cf9bf94e9840ce083cfaf50a191b5aebc8c52166",
+    "bytes": 3230,
     "images": [
      "swr.ap-southeast-3.myhuaweicloud.com/dmetasoul-repo/postgres:18"
     ]
@@ -9046,8 +9116,8 @@
    {
     "path": ".github/workflows/website-build.yml",
     "kind": "ci",
-    "blob_sha": "970de3150dc02af0a942f207aa9608984645aae1",
-    "bytes": 746
+    "blob_sha": "fc2bad8f0376f27db8b1b3714ca574dbee544589",
+    "bytes": 1343
    },
    {
     "path": ".github/workflows/website-publish.yml",
@@ -9088,6 +9158,7 @@
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/authentication.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/compatibility.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/copy.md",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/dbt.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/ddl.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/delete-and-truncate.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/detached-queries.md",
@@ -9096,6 +9167,7 @@
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/insert-and-upsert.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/operations.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/overview.md",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/row-level-security.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/subscription.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/time-travel.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/transactions-and-catalog.md",
@@ -9104,6 +9176,14 @@
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/mysql-insert-new-1.png",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/mysql-read-after-delete.png",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/mysql-update-1.png",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/integrations/_category_.json",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/integrations/adbc.md",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/integrations/dlt.md",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/integrations/flink-jdbc.md",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/integrations/index.md",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/integrations/seatunnel.md",
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/engine/postgres/integrations/vector.md",
+    "dev/dbt-lakesoul-adapter-plan.md",
     "script/smoke_release_connectors.sh",
     "python/src/lakesoul/adapters.py",
     "website/docs/connectors/_category_.json",
@@ -9157,6 +9237,11 @@
     "website/i18n/zh-Hans/docusaurus-plugin-content-blog/2024-01-10-lakesoul-native-io/index.mdx",
     "website/i18n/zh-Hans/docusaurus-plugin-content-blog/2025-09-05-lakesoul-3.0.0-release/index.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-blog/2026-11-23-lakesoul-4.0-agent-lakehouse/index.md",
+    "integrations/dbt/dbt-lakesoul/dbt/adapters/lakesoul/__init__.py",
+    "integrations/dbt/dbt-lakesoul/dbt/adapters/lakesoul/__version__.py",
+    "integrations/dbt/dbt-lakesoul/dbt/adapters/lakesoul/connections.py",
+    "integrations/dbt/dbt-lakesoul/dbt/adapters/lakesoul/impl.py",
+    "integrations/dbt/dbt-lakesoul/dbt/adapters/lakesoul/relation.py",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/_category_.json",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/doris.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/elasticsearch-gateway.md",
@@ -9200,6 +9285,7 @@
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/configuration.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/data-types.md",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/reference/sql-errors.md",
+    "integrations/dbt/dbt-lakesoul/dbt/include/lakesoul/macros/adapters.sql",
     "integrations/lakesoul-presto/src/main/resources/META-INF/services/com.facebook.presto.spi.Plugin",
     "integrations/lakesoul-presto/src/test/resources/META-INF/services/java.sql.Driver",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/_category_.json",
@@ -9249,23 +9335,7 @@
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/spark-read-after-delete.png",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/spark-read-after-new-table.png",
     "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/spark-show-after-new-table.png",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/spark-sql-show-db-empty.png",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/spark/gluten/index.md",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/spark/gluten/lakesoul-gluten.png",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/python/multimodal/embodied-quickstart/camera-cam-high.png",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/python/multimodal/embodied-quickstart/camera-cam-left-wrist.png",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/python/multimodal/embodied-quickstart/camera-cam-low.png",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/python/multimodal/embodied-quickstart/camera-cam-right-wrist.png",
-    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/python/multimodal/embodied-quickstart/index.mdx",
-    "integrations/lakesoul-common/src/main/java/com/dmetasoul/lakesoul/meta/DBConnector.java",
-    "integrations/lakesoul-presto/src/main/java/com/facebook/presto/lakesoul/LakeSoulConnector.java",
-    "integrations/lakesoul-presto/src/main/java/com/facebook/presto/lakesoul/LakeSoulConnectorFactory.java",
-    "integrations/lakesoul-presto/src/main/java/com/facebook/presto/lakesoul/LakeSoulPlugin.java",
-    "integrations/lakesoul-flink/src/main/java/com/dmetasoul/lakesoul/meta/external/DBConnector.java",
-    "integrations/lakesoul-flink/src/main/java/org/apache/flink/lakesoul/connector/LakeSoulPartition.java",
-    "integrations/lakesoul-flink/src/main/java/org/apache/flink/lakesoul/connector/LakeSoulPartitionFetcherContextBase.java",
-    "integrations/lakesoul-flink/src/test/java/org/apache/flink/lakesoul/test/connector/CHBenchmark.java",
-    "integrations/lakesoul-flink/src/test/java/org/apache/flink/lakesoul/test/connector/LakeSoulArrowConnectorCase.java"
+    "website/i18n/zh-Hans/docusaurus-plugin-content-docs/current/connectors/flink/cdc-whole-database/spark-sql-show-db-empty.png"
    ],
    "matrix_urls": [
     "https://img.shields.io/badge/pgvector-compatible%20SQL-purple.svg",
@@ -11497,13 +11567,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-17T05:33:41Z",
+  "collected_at": "2026-12-02T05:39:43Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-16",
+  "pushed_at": "2026-11-30",
   "stars": 71,
   "tree": {
    "sha": "d2bab46be1d6a38c8fbc644cc998e81425dbdedf",
-   "etag": "W/\"9992a6573f68d1d05e3a3d59d38a5ba2de806530d6d35349897f640c0ccdb8b7\"",
+   "etag": "W/\"753e93ecbf3fbf2be78810397380f3ae68719a0be3dca65da334aa46b525ae07\"",
    "truncated": false,
    "path_count": 118,
    "matched": [
@@ -12717,13 +12787,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-22T00:37:56Z",
+  "collected_at": "2026-12-02T05:48:21Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-21",
+  "pushed_at": "2026-12-01",
   "stars": 36,
   "tree": {
-   "sha": "af11bed7e433cf1b12fa51a19c68f61d7dfec913",
-   "etag": "W/\"ab9b27956b2f1e9c7505dac8bd42c1fdcdca42dffedc0c8e7b30d9f15abec573\"",
+   "sha": "fee291f4cd4150a3f3ccbccddc5f6d5c4d4d980a",
+   "etag": "W/\"6387de28e0af78e0d6700e51187410ba1d128c3ec62b18ba413b19c8fbc7b1b9\"",
    "truncated": false,
    "path_count": 54,
    "matched": [
@@ -12744,7 +12814,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "55700214f614c004b71a791e8a77a4fdcdd0072d",
+    "blob_sha": "f989082358817eaab63a19d960ddb232199fb548",
     "ecosystem": "npm",
     "bytes": 1484,
     "names": [
@@ -12773,7 +12843,7 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "c57c74bc3d261823533d3c6b35baf2fed9ea477c",
+    "blob_sha": "0db9cc725a7e6e59e822668aebb76bd47eb83cb9",
     "bytes": 3304,
     "images": [
      "paradedb/paradedb:0.27.0-pg${{"
@@ -12818,7 +12888,7 @@
    {
     "path": ".github/workflows/schema-compat.yml",
     "kind": "ci",
-    "blob_sha": "a0ca42c1741481c7fd2006200c70dc2c7b363dd6",
+    "blob_sha": "4b61242737907bb7978ea76a3264d026fdaf7116",
     "bytes": 3599,
     "images": [
      "paradedb/paradedb:${{"
@@ -14752,13 +14822,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-06T03:42:32Z",
+  "collected_at": "2026-12-02T06:02:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-05",
+  "pushed_at": "2026-12-01",
   "stars": 13,
   "tree": {
    "sha": "f643b1b96ec7460ac22dd85d918b2214a577439a",
-   "etag": "W/\"3ae3aa3abc4379b78f032f3c72738b81ec0ae6006000e60558767bdc5c8d39e4\"",
+   "etag": "W/\"a4d946a89f05414a33dbe8d3f17a8700b8cf372169ca421692c45ae5d6982a88\"",
    "truncated": false,
    "path_count": 415,
    "matched": [
@@ -17198,13 +17268,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:24:46Z",
+  "collected_at": "2026-12-02T05:30:30Z",
   "default_branch": "trunk",
-  "pushed_at": "2026-11-27",
+  "pushed_at": "2026-12-01",
   "stars": 179,
   "tree": {
-   "sha": "3614d4a61745b0abccca5221ec8d9902e33b1f71",
-   "etag": "W/\"8a43bb61a997c83245ffe3473219c53b9b8b5d52e2cdf7ad0769a4c00983baee\"",
+   "sha": "1827d5aae9b298e0903556a3f4ca405b95815258",
+   "etag": "W/\"cf1ea90a175b4bb132cad48eb2acc3b12f7851fc45332816e06190af2aba1f3f\"",
    "truncated": false,
    "path_count": 638,
    "matched": [
@@ -17266,14 +17336,14 @@
    {
     "path": "secretshub/build.gradle",
     "kind": "dep",
-    "blob_sha": "34ef18fe263c6907e7f3b84e5a30b86e7a1515da",
+    "blob_sha": "c8b4a545ece410e0ee1313a2775cb6338c73d264",
     "ecosystem": "gradle",
-    "bytes": 3637
+    "bytes": 3639
    },
    {
     "path": "example/vite-react-app/package.json",
     "kind": "dep",
-    "blob_sha": "76e153609433bfbd0d75f5463e55ce7aacf379c7",
+    "blob_sha": "b17034a05190bc875c27c6bbb47578ef52719f5b",
     "ecosystem": "npm",
     "bytes": 589,
     "names": [
@@ -19999,19 +20069,20 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:18:35Z",
+  "collected_at": "2026-12-02T05:55:05Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-11-30",
   "stars": 21,
   "tree": {
-   "sha": "a083acd4cc4574b6f68a8f25090de615ef53d379",
-   "etag": "W/\"223befcdea6cb6a3f623f942fac66b603c4abca4336e02c9a381e5c85923fa74\"",
+   "sha": "2598d4fb3009eed18c5b2595915c442c2bd0d473",
+   "etag": "W/\"63c7343a41fefa7fce13d359aa6e3cd8b376d425d2e6ff37fe6959955c66e94e\"",
    "truncated": false,
-   "path_count": 441,
+   "path_count": 445,
    "matched": [
     "pyproject.toml",
     ".github/workflows/ci.yml",
     ".github/workflows/lint.yml",
+    ".github/workflows/macos-arm64-weekly.yml",
     ".github/workflows/publish.yml"
    ]
   },
@@ -20019,9 +20090,9 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "39ceec62e7868f9b0f6e42ffdfc9bc4b6e864e92",
+    "blob_sha": "a56663f9c7d10c11f6c23081dabb26d274183df3",
     "ecosystem": "pyproject",
-    "bytes": 4075,
+    "bytes": 4157,
     "names": [
      "httpx",
      "tomli"
@@ -20030,14 +20101,20 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "74a4ee8aaa4b893580a01851c4682985668c5d28",
-    "bytes": 4087
+    "blob_sha": "98a62fa98ff25a9dcd940cced0fdc465b5405e00",
+    "bytes": 4781
    },
    {
     "path": ".github/workflows/lint.yml",
     "kind": "ci",
     "blob_sha": "ce5bece9a3f261e9d6caa03fc0a6289585648414",
     "bytes": 1200
+   },
+   {
+    "path": ".github/workflows/macos-arm64-weekly.yml",
+    "kind": "ci",
+    "blob_sha": "3f9b179b55e5f0e17d72a51f8878d8149774db73",
+    "bytes": 1113
    },
    {
     "path": ".github/workflows/publish.yml",
@@ -20223,15 +20300,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:15:14Z",
+  "collected_at": "2026-12-02T05:50:21Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 30,
+  "pushed_at": "2026-12-01",
+  "stars": 31,
   "tree": {
-   "sha": "65fd9a94c77eb8a3d9420fa6fe452527e31b7b2b",
-   "etag": "W/\"751351915bf2c85bf1b32d5de055a5a830a194a18903ba6d270be7045cce3d2d\"",
+   "sha": "1a7b4125845f42e49187edf608286ae251b57b97",
+   "etag": "W/\"1c10500ab4ae975ac022b19d0b2a1f6051ebd24981f573399f9d5e7ce1674188\"",
    "truncated": false,
-   "path_count": 7016,
+   "path_count": 7250,
    "matched": [
     "Cargo.toml",
     "app/package.json",
@@ -20245,9 +20322,12 @@
     "crates/culprit-engine/Cargo.toml",
     "crates/culprit-evidence/Cargo.toml",
     "crates/culprit-mcp/Cargo.toml",
+    "crates/culprit-pgwire/Cargo.toml",
     "crates/culprit-plans/Cargo.toml",
     "crates/culprit-querylog/Cargo.toml",
     "crates/culprit-read/Cargo.toml",
+    "crates/culprit-synthesis/Cargo.toml",
+    "crates/culprit-warehouse/Cargo.toml",
     "crates/culprit-wasm/Cargo.toml",
     "dev/mssql_census_mars_actor/MarsActor.csproj",
     "packages/culprit-archive-client/package.json",
@@ -20286,9 +20366,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "532d8c864f9d9dbc8d3c478c60a4e037255e96d2",
+    "blob_sha": "d60ec223945835ec250494ff769f52fe675500f5",
     "ecosystem": "cargo",
-    "bytes": 5534
+    "bytes": 5709
    },
    {
     "path": "app/package.json",
@@ -20347,17 +20427,20 @@
    {
     "path": "crates/culprit-archive-web/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "6cb2929f166ad880e3142fa074350ca757d9e8e1",
+    "blob_sha": "ba7a3293e0328be0bbfcbe899a50af652484d37a",
     "ecosystem": "cargo",
-    "bytes": 1032,
+    "bytes": 1190,
     "names": [
      "culprit-core.workspace",
      "culprit-plans.workspace",
      "culprit-read.workspace",
      "culprit-evidence.workspace",
      "culprit-auth.workspace",
-     "culprit-engine",
+     "culprit-warehouse",
+     "async-trait",
+     "chrono.workspace",
      "clap.workspace",
+     "process-wrap",
      "serde.workspace",
      "serde_json.workspace",
      "tokio"
@@ -20469,14 +20552,13 @@
    {
     "path": "crates/culprit-core/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "88404857871fcfdeea47bcc317095863df94bcd9",
+    "blob_sha": "36ad8f530d4cea0713f56971d870ed64db040a1e",
     "ecosystem": "cargo",
-    "bytes": 728,
+    "bytes": 729,
     "names": [
      "async-trait.workspace",
      "chrono.workspace",
      "icu_locale_core.workspace",
-     "roxmltree.workspace",
      "serde.workspace",
      "serde_json.workspace",
      "sha2.workspace",
@@ -20491,9 +20573,9 @@
    {
     "path": "crates/culprit-engine/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "c45b42e0601455c0f869906ed795d504f9cea8f1",
+    "blob_sha": "eb800539b186c995f2eab20f3d8f1322296c3d55",
     "ecosystem": "cargo",
-    "bytes": 4837,
+    "bytes": 5482,
     "names": [
      "culprit-plans.workspace",
      "culprit-cloud.workspace",
@@ -20506,6 +20588,8 @@
      "culprit-core.workspace",
      "culprit-collector",
      "culprit-evidence",
+     "culprit-synthesis",
+     "culprit-warehouse",
      "culprit-store-adx",
      "culprit-blob-azure",
      "culprit-blob-s3",
@@ -20541,6 +20625,7 @@
     ],
     "dev": [
      "culprit-evidence",
+     "culprit-synthesis",
      "culprit-collector",
      "culprit-checks.workspace",
      "proptest.workspace",
@@ -20572,12 +20657,13 @@
    {
     "path": "crates/culprit-mcp/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "1df684fb2905c491422557accc1edb6800243232",
+    "blob_sha": "a55de7e61ad9bed1ec59857607d6bc968013b9e3",
     "ecosystem": "cargo",
-    "bytes": 956,
+    "bytes": 987,
     "names": [
      "culprit-read.workspace",
      "culprit-core.workspace",
+     "culprit-plans.workspace",
      "culprit-engine.workspace",
      "chrono.workspace",
      "rmcp",
@@ -20595,16 +20681,39 @@
     ]
    },
    {
+    "path": "crates/culprit-pgwire/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "95d2981af746886ace004c60a225ed63f47ad6ef",
+    "ecosystem": "cargo",
+    "bytes": 647,
+    "names": [
+     "culprit-plans.workspace",
+     "culprit-core.workspace",
+     "culprit-read.workspace",
+     "async-trait.workspace",
+     "futures-util.workspace",
+     "rustls.workspace",
+     "rustls-pki-types.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "tokio.workspace",
+     "tokio-postgres.workspace",
+     "tokio-postgres-rustls.workspace",
+     "webpki-roots.workspace"
+    ]
+   },
+   {
     "path": "crates/culprit-plans/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "6e9103b7846dc04b23aa5ef8d6c4caeb4700bc0b",
+    "blob_sha": "974b71912855120ada75cb9532678a00687bab1c",
     "ecosystem": "cargo",
-    "bytes": 621,
+    "bytes": 707,
     "names": [
      "culprit-core",
      "roxmltree.workspace",
      "serde_json.workspace",
-     "serde.workspace"
+     "serde.workspace",
+     "ts-rs.workspace"
     ]
    },
    {
@@ -20621,13 +20730,13 @@
    {
     "path": "crates/culprit-read/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "4e75cac3bccf462d302241b647dbbdec4b1bf53f",
+    "blob_sha": "416b53610c7b8b40d9f5c527df8fcf9eda5aacd7",
     "ecosystem": "cargo",
-    "bytes": 536,
+    "bytes": 675,
     "names": [
      "serde.workspace",
      "ring.workspace",
-     "culprit-core.workspace",
+     "culprit-core",
      "async-trait.workspace",
      "tokio.workspace",
      "serde_json.workspace"
@@ -20636,6 +20745,59 @@
      "tempfile.workspace",
      "tokio",
      "futures-util.workspace"
+    ]
+   },
+   {
+    "path": "crates/culprit-synthesis/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "0662df16c96779baedbee689ca38fa31b019263c",
+    "ecosystem": "cargo",
+    "bytes": 729,
+    "names": [
+     "culprit-core.workspace",
+     "culprit-plans.workspace",
+     "culprit-checks.workspace",
+     "culprit-evidence.workspace",
+     "chrono.workspace",
+     "serde.workspace",
+     "serde_json.workspace"
+    ],
+    "dev": [
+     "culprit-evidence",
+     "tokio"
+    ]
+   },
+   {
+    "path": "crates/culprit-warehouse/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "420faba06b79f7e44f465f427661636e2eb76349",
+    "ecosystem": "cargo",
+    "bytes": 1615,
+    "names": [
+     "culprit-core.workspace",
+     "culprit-plans.workspace",
+     "culprit-read.workspace",
+     "culprit-evidence.workspace",
+     "culprit-synthesis.workspace",
+     "culprit-checks.workspace",
+     "culprit-auth.workspace",
+     "culprit-auth-azure",
+     "culprit-auth-aws",
+     "culprit-store-adx",
+     "culprit-store-clickhouse",
+     "culprit-blob-azure",
+     "culprit-blob-s3",
+     "async-trait.workspace",
+     "chrono.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "tokio",
+     "zeroize.workspace"
+    ],
+    "dev": [
+     "culprit-evidence",
+     "culprit-synthesis",
+     "tokio"
     ]
    },
    {
@@ -20690,16 +20852,16 @@
    {
     "path": "crates/authentication/culprit-auth-aws/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "0774ebe39a7570200a89b6254bbbe63fb4a2b902",
+    "blob_sha": "32d6235351f2a9aff843ab5658492d8f7819c3b1",
     "ecosystem": "cargo",
-    "bytes": 486,
+    "bytes": 553,
     "names": [
      "tokio.workspace",
      "serde.workspace",
      "serde_json.workspace",
      "chrono.workspace",
      "culprit-auth.workspace",
-     "culprit-core.workspace",
+     "culprit-core",
      "async-trait.workspace",
      "zeroize.workspace"
     ],
@@ -20710,11 +20872,11 @@
    {
     "path": "crates/authentication/culprit-auth-azure/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "ccee967e5943703cf5c40953f2bccadee7e3e9e3",
+    "blob_sha": "4ef75800c471a103c8837fddaa5ef62f8a37845e",
     "ecosystem": "cargo",
-    "bytes": 585,
+    "bytes": 652,
     "names": [
-     "culprit-core.workspace",
+     "culprit-core",
      "culprit-auth.workspace",
      "base64.workspace",
      "async-trait.workspace",
@@ -20732,11 +20894,11 @@
    {
     "path": "crates/authentication/culprit-auth/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "53da449693ddc416a27de628b625a3dd1872ad2b",
+    "blob_sha": "a65d9fbb5897435211f2149a61b1a2163a47aac6",
     "ecosystem": "cargo",
-    "bytes": 391,
+    "bytes": 458,
     "names": [
-     "culprit-core.workspace",
+     "culprit-core",
      "async-trait.workspace",
      "zeroize.workspace",
      "serde.workspace",
@@ -20746,15 +20908,15 @@
    {
     "path": "crates/notify/culprit-notify-github/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "751115ebcf5ffa7fc536e33be67eefb5cfb349e6",
+    "blob_sha": "3400d86a31132682bf5c24de8cbb59b8792a1abd",
     "ecosystem": "cargo",
-    "bytes": 563,
+    "bytes": 673,
     "names": [
      "async-trait.workspace",
      "culprit-auth.workspace",
-     "culprit-core.workspace",
+     "culprit-core",
      "culprit-notify.workspace",
-     "culprit-read.workspace",
+     "culprit-read",
      "serde.workspace",
      "serde_json.workspace",
      "zeroize.workspace"
@@ -20766,15 +20928,15 @@
    {
     "path": "crates/notify/culprit-notify-pagerduty/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "4f102ed33b393c046c66ae961c2e64c5d3ec2c88",
+    "blob_sha": "e94112c4537e6d218b70196d02b4a19debe0a470",
     "ecosystem": "cargo",
-    "bytes": 587,
+    "bytes": 697,
     "names": [
      "async-trait.workspace",
      "culprit-auth.workspace",
-     "culprit-core.workspace",
+     "culprit-core",
      "culprit-notify.workspace",
-     "culprit-read.workspace",
+     "culprit-read",
      "serde.workspace",
      "serde_json.workspace",
      "zeroize.workspace"
@@ -20786,15 +20948,15 @@
    {
     "path": "crates/notify/culprit-notify-slack/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "6b26bef253c16c09db53fa4e2f96f0435459bbef",
+    "blob_sha": "641239f50ec73908921cd083a90e757ef39d2ec3",
     "ecosystem": "cargo",
-    "bytes": 551,
+    "bytes": 661,
     "names": [
      "async-trait.workspace",
      "culprit-auth.workspace",
-     "culprit-core.workspace",
+     "culprit-core",
      "culprit-notify.workspace",
-     "culprit-read.workspace",
+     "culprit-read",
      "serde.workspace",
      "serde_json.workspace",
      "zeroize.workspace"
@@ -20806,15 +20968,15 @@
    {
     "path": "crates/notify/culprit-notify-teams/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "bd89903d0cb7386e1bfdbe01e4ed3e707f5fe9a0",
+    "blob_sha": "cb08abfb4f8f888c8c6e7f25501120c65cc63806",
     "ecosystem": "cargo",
-    "bytes": 565,
+    "bytes": 675,
     "names": [
      "async-trait.workspace",
      "culprit-auth.workspace",
-     "culprit-core.workspace",
+     "culprit-core",
      "culprit-notify.workspace",
-     "culprit-read.workspace",
+     "culprit-read",
      "serde.workspace",
      "serde_json.workspace",
      "zeroize.workspace"
@@ -20826,15 +20988,15 @@
    {
     "path": "crates/notify/culprit-notify-webhook/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "226231adf48abe982ca12e08d696dec8111de22a",
+    "blob_sha": "a6ec0661ebf16609d2979eec1b8d16bbb7f16e37",
     "ecosystem": "cargo",
-    "bytes": 591,
+    "bytes": 701,
     "names": [
      "async-trait.workspace",
      "culprit-auth.workspace",
-     "culprit-core.workspace",
+     "culprit-core",
      "culprit-notify.workspace",
-     "culprit-read.workspace",
+     "culprit-read",
      "ring.workspace",
      "serde.workspace",
      "serde_json.workspace",
@@ -20847,15 +21009,15 @@
    {
     "path": "crates/notify/culprit-notify/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "289716c7b617b411c4c3f87fef7c0efc09a8d461",
+    "blob_sha": "2172bf157fdd8910b51e28207c8bbfe005e91ff0",
     "ecosystem": "cargo",
-    "bytes": 617,
+    "bytes": 727,
     "names": [
      "async-trait.workspace",
      "chrono.workspace",
      "culprit-auth.workspace",
-     "culprit-core.workspace",
-     "culprit-read.workspace",
+     "culprit-core",
+     "culprit-read",
      "serde.workspace",
      "serde_json.workspace",
      "sha2.workspace",
@@ -20944,24 +21106,21 @@
    {
     "path": "crates/providers/culprit-postgres/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "1e2b46d2078da3caae96c09433eadc4fdf06ed37",
+    "blob_sha": "b2a777711669b30cf5218946da58c8146cb62d6e",
     "ecosystem": "cargo",
-    "bytes": 1130,
+    "bytes": 1035,
     "names": [
+     "culprit-pgwire.workspace",
      "culprit-plans.workspace",
      "culprit-collector",
      "culprit-core.workspace",
      "culprit-read.workspace",
      "async-trait.workspace",
      "futures-util.workspace",
-     "rustls.workspace",
-     "rustls-pki-types.workspace",
      "serde.workspace",
      "serde_json.workspace",
      "tokio.workspace",
-     "tokio-postgres.workspace",
-     "tokio-postgres-rustls.workspace",
-     "webpki-roots.workspace"
+     "tokio-postgres.workspace"
     ],
     "dev": [
      "culprit-evidence",
@@ -20990,13 +21149,13 @@
    {
     "path": "crates/providers/culprit-yugabyte/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "e417b09770acdfba27abdd0c29c42f2946e0611c",
+    "blob_sha": "31ab2d01af7b1bf141b1ee8b45f7764315918549",
     "ecosystem": "cargo",
-    "bytes": 551,
+    "bytes": 549,
     "names": [
+     "culprit-pgwire.workspace",
      "culprit-plans.workspace",
      "culprit-core.workspace",
-     "culprit-postgres.workspace",
      "culprit-read.workspace",
      "async-trait.workspace",
      "serde_json.workspace",
@@ -21229,15 +21388,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:25:28Z",
+  "collected_at": "2026-12-02T06:04:20Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-12-01",
   "stars": 12,
   "tree": {
-   "sha": "edc2946f9c2763b755a698310667ccf1c48b95b1",
-   "etag": "W/\"07ff44d5c66a00626e058b45ce1f3c70583e27c9035069baa62c73a642ec8950\"",
+   "sha": "0b0a2a8c72adef42cb54452d557afe986ca25a33",
+   "etag": "W/\"adb7198ff4e15238159e56670b2c1deed322a8705de03c5352604b009035ad6a\"",
    "truncated": false,
-   "path_count": 427,
+   "path_count": 433,
    "matched": [
     "package.json",
     "website/package.json",
@@ -21248,7 +21407,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "36222d15d9981c4119eb3bc8c357469c3b40e34f",
+    "blob_sha": "568a5613308e0b277fbc29186596be25fafc368f",
     "ecosystem": "npm",
     "bytes": 3082,
     "names": [
@@ -21286,7 +21445,7 @@
    {
     "path": "website/package.json",
     "kind": "dep",
-    "blob_sha": "c51990cce0bc2136a0a7711e9bb2a22f01135631",
+    "blob_sha": "0db37b1f9e5b45ca68b74aba1b145605c55c9add",
     "ecosystem": "npm",
     "bytes": 665,
     "names": [
@@ -21316,6 +21475,75 @@
    "docs_matrix": [
     "docs/migration-matrix.md"
    ],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "Sovvkvk/OracleDraft": {
+  "fn": "Sovvkvk/OracleDraft",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-02T04:56:39Z",
+  "default_branch": "master",
+  "pushed_at": "2026-11-30",
+  "stars": 21,
+  "tree": {
+   "sha": "ddc2cd5ec94ca3ec82ac7e5ae7f073cb86f90723",
+   "etag": "W/\"014215bde41eb92d3964553494f7d4eee1533f44e06c2bb200151434cf8fb055\"",
+   "truncated": false,
+   "path_count": 66,
+   "matched": [
+    "oracle-draft-desktop/package.json",
+    "oracle-draft-desktop/src-tauri/Cargo.toml"
+   ]
+  },
+  "files": [
+   {
+    "path": "oracle-draft-desktop/package.json",
+    "kind": "dep",
+    "blob_sha": "885299024604c1948371ea150dc5a3655a6414ac",
+    "ecosystem": "npm",
+    "bytes": 589,
+    "names": [
+     "react",
+     "react-dom",
+     "@tauri-apps/api",
+     "@tauri-apps/plugin-opener"
+    ],
+    "dev": [
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "typescript",
+     "vite",
+     "@tauri-apps/cli"
+    ]
+   },
+   {
+    "path": "oracle-draft-desktop/src-tauri/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "8f814022d14f6a08ac2995304fd788c459f94415",
+    "ecosystem": "cargo",
+    "bytes": 935,
+    "names": [
+     "tauri",
+     "tauri-plugin-opener",
+     "serde",
+     "serde_json",
+     "reqwest",
+     "rusqlite"
+    ],
+    "dev": [
+     "tauri-build"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
    "paths": []
   },
   "fail_count": 0

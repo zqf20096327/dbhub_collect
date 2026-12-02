@@ -2414,15 +2414,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:38:14Z",
+  "collected_at": "2026-12-02T04:58:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 78333,
+  "pushed_at": "2026-12-01",
+  "stars": 78363,
   "tree": {
-   "sha": "e09ef249c60d25e6f2786122ec5cd606f9c9c44b",
-   "etag": "W/\"eb2f32009d558124b7728500305aa1021dadb817e678722355f05f95c164d4b4\"",
+   "sha": "868cb509b7c60f40fda33278f328cfe99786c7b7",
+   "etag": "W/\"d0b31c8d2f94b198d5fb5287d8183fd684ba66d861fadfea2422231d3586c0bb\"",
    "truncated": false,
-   "path_count": 25265,
+   "path_count": 25350,
    "matched": [
     "go.mod",
     "package.json",
@@ -2491,6 +2491,7 @@
     "devenv/docker/debtest/Dockerfile",
     "devenv/docker/ha-test-unified-alerting/Dockerfile",
     "packaging/docker/custom/Dockerfile",
+    "pkg/cmd/search-engine-adapter/Dockerfile",
     "devenv/docker/blocks/alert_webhook_listener/Dockerfile",
     "devenv/docker/blocks/collectd/Dockerfile",
     "devenv/docker/blocks/mysql_opendata/Dockerfile",
@@ -2507,7 +2508,6 @@
     "devenv/docker/blocks/auth/apache_proxy/Dockerfile",
     "devenv/docker/blocks/auth/apache_proxy_mac/Dockerfile",
     "devenv/docker/blocks/auth/nginx_proxy_mac/Dockerfile",
-    "devenv/docker/blocks/auth/prometheus_basic_auth_proxy/Dockerfile",
     ".github/workflows/actionlint.yml",
     ".github/workflows/add-to-whats-new.yml",
     ".github/workflows/alerting-swagger-gen.yml",
@@ -2520,6 +2520,7 @@
     ".github/workflows/backport-workflow.yml",
     ".github/workflows/build-docker-variants.yml",
     ".github/workflows/build-go-matrix.yml",
+    ".github/workflows/build-search-engine-adapter-dev.yml",
     ".github/workflows/bump-version.yml",
     ".github/workflows/changelog.yml",
     ".github/workflows/cleanup-branches.yml",
@@ -2546,17 +2547,16 @@
     ".github/workflows/external-issue-champion-labeler.yml",
     ".github/workflows/external-issue-notify.yml",
     ".github/workflows/external-issue-status.yml",
-    ".github/workflows/external-issue-weekly-digest.yml",
-    ".github/workflows/external-pr-notify-handler.yml"
+    ".github/workflows/external-issue-weekly-digest.yml"
    ]
   },
   "files": [
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "4508586254b622818d298c4860c610fdb80e1f29",
+    "blob_sha": "39ed8fe9f859d4800c5b88c43bfd655c47810d03",
     "ecosystem": "go",
-    "bytes": 47555,
+    "bytes": 47538,
     "names": [
      "cloud.google.com/go/aiplatform",
      "cloud.google.com/go/discoveryengine",
@@ -2640,6 +2640,7 @@
      "github.com/google/wire"
     ],
     "dev": [
+     "cel.dev/cel-go",
      "cel.dev/expr",
      "cloud.google.com/go",
      "cloud.google.com/go/auth",
@@ -2718,16 +2719,15 @@
      "github.com/blevesearch/zapx/v11",
      "github.com/blevesearch/zapx/v12",
      "github.com/blevesearch/zapx/v13",
-     "github.com/blevesearch/zapx/v14",
-     "github.com/blevesearch/zapx/v15"
+     "github.com/blevesearch/zapx/v14"
     ]
    },
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "11a484b72c481d71ee78f433c1c147c195bdc925",
+    "blob_sha": "b5b74eaca9170a63d68130e9d3c5d7cf099a942b",
     "ecosystem": "npm",
-    "bytes": 19385,
+    "bytes": 19386,
     "names": [
      "@codemirror/lang-markdown",
      "@codemirror/language",
@@ -2934,9 +2934,9 @@
    {
     "path": "apps/advisor/go.mod",
     "kind": "dep",
-    "blob_sha": "f65d55a307b1131a3788aaf0f2b27c772324856d",
+    "blob_sha": "985f39c73c4d593ad3e081810b6acf876e0f7e38",
     "ecosystem": "go",
-    "bytes": 20129,
+    "bytes": 20100,
     "names": [
      "github.com/Masterminds/semver/v3",
      "github.com/google/go-cmp",
@@ -3043,7 +3043,7 @@
    {
     "path": "apps/annotation/go.mod",
     "kind": "dep",
-    "blob_sha": "39eea358fdfaacc7a4771c9859cf54ddbb8ed735",
+    "blob_sha": "90d13045ed5a33eed3c8b9bcec7de359924177b0",
     "ecosystem": "go",
     "bytes": 5280,
     "names": [
@@ -3138,7 +3138,7 @@
    {
     "path": "apps/collections/go.mod",
     "kind": "dep",
-    "blob_sha": "e3037d311d2cfe864ea219e16cf3231df3427ee2",
+    "blob_sha": "e3182576cbb568af304efb4b00c3db64f9a4c1bf",
     "ecosystem": "go",
     "bytes": 5455,
     "names": [
@@ -3234,7 +3234,7 @@
    {
     "path": "apps/correlations/go.mod",
     "kind": "dep",
-    "blob_sha": "fa08b2278be4ec1c0ae9585b036e13f2328e9112",
+    "blob_sha": "c349b6de5e3fbff7a79e937f5c67287c6e9a0905",
     "ecosystem": "go",
     "bytes": 5294,
     "names": [
@@ -3328,7 +3328,7 @@
    {
     "path": "apps/dashboard/go.mod",
     "kind": "dep",
-    "blob_sha": "cc1ea707ef119b87d465fe48e862bd5fd398dce9",
+    "blob_sha": "289d58a3c321359e8777227f0c6db4d5630048f0",
     "ecosystem": "go",
     "bytes": 7244,
     "names": [
@@ -3435,9 +3435,9 @@
    {
     "path": "apps/dashvalidator/go.mod",
     "kind": "dep",
-    "blob_sha": "ba73ebef2191b61d481a9d3d1be8aa01f934eb65",
+    "blob_sha": "3bf4c3185591f7bf2d5e16fbc563252e19afb695",
     "ecosystem": "go",
-    "bytes": 6277,
+    "bytes": 6357,
     "names": [
      "github.com/grafana/authlib/types",
      "github.com/grafana/grafana-app-sdk",
@@ -3452,6 +3452,7 @@
     "dev": [
      "github.com/Azure/azure-sdk-for-go/sdk/azcore",
      "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+     "github.com/AzureAD/microsoft-authentication-library-for-go",
      "github.com/aws/aws-sdk-go-v2",
      "github.com/aws/aws-sdk-go-v2/config",
      "github.com/aws/aws-sdk-go-v2/credentials",
@@ -3528,14 +3529,13 @@
      "go.yaml.in/yaml/v3",
      "go.yaml.in/yaml/v4",
      "golang.org/x/net",
-     "golang.org/x/oauth2",
-     "golang.org/x/sys"
+     "golang.org/x/oauth2"
     ]
    },
    {
     "path": "apps/example/go.mod",
     "kind": "dep",
-    "blob_sha": "8fd38c19e3f5ef69fc1462c2c95707c521d82848",
+    "blob_sha": "727115ca32315008aaba43a7735f5700052872f3",
     "ecosystem": "go",
     "bytes": 5429,
     "names": [
@@ -3632,7 +3632,7 @@
    {
     "path": "apps/folder/go.mod",
     "kind": "dep",
-    "blob_sha": "4313e12420d6a2877b676dac9debe14b7423ab3e",
+    "blob_sha": "192e733ee87ce89ce7aedfa4e69e2d428146a9fd",
     "ecosystem": "go",
     "bytes": 3524,
     "names": [
@@ -3710,7 +3710,7 @@
    {
     "path": "apps/iam/go.mod",
     "kind": "dep",
-    "blob_sha": "a185fb3fd35f5474319fb39bbd0e7f3d8ec1dc93",
+    "blob_sha": "c768f18414d1a0a909f788963171e66e9e5ae284",
     "ecosystem": "go",
     "bytes": 7979,
     "names": [
@@ -3807,9 +3807,9 @@
    {
     "path": "apps/live/go.mod",
     "kind": "dep",
-    "blob_sha": "7ac830247a8e8445b0a1666bd93c8d5ab77b47c9",
+    "blob_sha": "ca280aeed62b0a2e462a9dcd1d039bc21357bd87",
     "ecosystem": "go",
-    "bytes": 8391,
+    "bytes": 8441,
     "names": [
      "github.com/centrifugal/centrifuge",
      "github.com/go-jose/go-jose/v4",
@@ -3919,7 +3919,7 @@
    {
     "path": "apps/logsdrilldown/go.mod",
     "kind": "dep",
-    "blob_sha": "ad43888c530d8c503cbde580ad31919fe9ab90c0",
+    "blob_sha": "6178e58524b931c15bf5942c694954a85af2981b",
     "ecosystem": "go",
     "bytes": 5295,
     "names": [
@@ -4013,7 +4013,7 @@
    {
     "path": "apps/playlist/go.mod",
     "kind": "dep",
-    "blob_sha": "f231088a4b9493a61a21f75032e601784949c102",
+    "blob_sha": "25616b6d76eb7a38fb2f479428cdc2bd653f52c5",
     "ecosystem": "go",
     "bytes": 5290,
     "names": [
@@ -4107,7 +4107,7 @@
    {
     "path": "apps/plugins/go.mod",
     "kind": "dep",
-    "blob_sha": "03c56affa0bed457bb9f21946e48324d7928de98",
+    "blob_sha": "51a86bb14860c938a8c444c0faad061eab4f21f6",
     "ecosystem": "go",
     "bytes": 14872,
     "names": [
@@ -4216,7 +4216,7 @@
    {
     "path": "apps/preferences/go.mod",
     "kind": "dep",
-    "blob_sha": "e8414449f19f6fb6c35cbe2e72a5cc138929c98f",
+    "blob_sha": "40b2628c6aaad6089d030a587e99d0fa18be0764",
     "ecosystem": "go",
     "bytes": 5479,
     "names": [
@@ -4313,7 +4313,7 @@
    {
     "path": "apps/provisioning/go.mod",
     "kind": "dep",
-    "blob_sha": "0bc17bc83c268f7295b345e78828c0e71a007447",
+    "blob_sha": "c82705c2c0ac8e188d3f64c7661f948aff311108",
     "ecosystem": "go",
     "bytes": 6006,
     "names": [
@@ -4429,7 +4429,7 @@
    {
     "path": "apps/quotas/go.mod",
     "kind": "dep",
-    "blob_sha": "ea8651ef9c142eb72d356fb598f717964ec85a8d",
+    "blob_sha": "a93beda83e6906ec1d0b39e9a37af2cfdafec955",
     "ecosystem": "go",
     "bytes": 5667,
     "names": [
@@ -4528,7 +4528,7 @@
    {
     "path": "apps/scope/go.mod",
     "kind": "dep",
-    "blob_sha": "f2b194ed395d4a7767461c7791814bc0e45b60a1",
+    "blob_sha": "25d5de4382b97e7f08a7ebf661edd1815110c896",
     "ecosystem": "go",
     "bytes": 2198,
     "names": [
@@ -4579,7 +4579,7 @@
    {
     "path": "apps/secret/go.mod",
     "kind": "dep",
-    "blob_sha": "9015c306ed5c21602efbb539e89d5d3f80015612",
+    "blob_sha": "d800e866a2f0247f1fe4a3ed574276603fba70af",
     "ecosystem": "go",
     "bytes": 3622,
     "names": [
@@ -4659,7 +4659,7 @@
    {
     "path": "apps/shorturl/go.mod",
     "kind": "dep",
-    "blob_sha": "5cfa754eccf6947f6645d24fb4384abaf661239e",
+    "blob_sha": "b6d5e1ac3597ada344b35eb90e5a8f09ffaa0665",
     "ecosystem": "go",
     "bytes": 5443,
     "names": [
@@ -4759,7 +4759,7 @@
    {
     "path": "apps/userstorage/go.mod",
     "kind": "dep",
-    "blob_sha": "db8f36bb9f4a80f24a9588a76b0e63d64639bfbf",
+    "blob_sha": "6edd667e98b98b1b497f6466d6c9b1244e3d1d48",
     "ecosystem": "go",
     "bytes": 5467,
     "names": [
@@ -4861,7 +4861,7 @@
    {
     "path": "packages/grafana-alerting/package.json",
     "kind": "dep",
-    "blob_sha": "0cfa61cfdbb48f10eacfd112a112da2ff81c8844",
+    "blob_sha": "303c2bd009ca3e7e2ca0668164f78228427b537c",
     "ecosystem": "npm",
     "bytes": 3585,
     "names": [
@@ -4906,7 +4906,7 @@
    {
     "path": "packages/grafana-api-clients/package.json",
     "kind": "dep",
-    "blob_sha": "e0e6b69bed9526843cf6ba650a5f13cd66a5d56d",
+    "blob_sha": "fb8c9256efec6d613c6c0bdad921dfe7b00a3215",
     "ecosystem": "npm",
     "bytes": 14324,
     "names": [
@@ -4926,9 +4926,9 @@
    {
     "path": "packages/grafana-data/package.json",
     "kind": "dep",
-    "blob_sha": "b06ec38cc2e7f66febab765f282ca0c01ae0f8c3",
+    "blob_sha": "1c711b9517e06f55a3d52971224cf995a32ac4f2",
     "ecosystem": "npm",
-    "bytes": 3496,
+    "bytes": 3497,
     "names": [
      "@braintree/sanitize-url",
      "@grafana/i18n",
@@ -4982,9 +4982,9 @@
    {
     "path": "packages/grafana-e2e-selectors/package.json",
     "kind": "dep",
-    "blob_sha": "048266e9118c511b97df54a89b966e494054d8a0",
+    "blob_sha": "9a142a1de87593d55b4fd4c54f6c06be9ef0cef2",
     "ecosystem": "npm",
-    "bytes": 1622,
+    "bytes": 1623,
     "names": [
      "semver"
     ],
@@ -5021,9 +5021,9 @@
    {
     "path": "packages/grafana-flamegraph/package.json",
     "kind": "dep",
-    "blob_sha": "fdfbcac46ae28411d654113e03360d2b84e7bc9e",
+    "blob_sha": "a50b8321648303c83bf4f1316a955864366afbbb",
     "ecosystem": "npm",
-    "bytes": 2668,
+    "bytes": 2669,
     "names": [
      "@emotion/css",
      "@grafana/data",
@@ -5069,7 +5069,7 @@
    {
     "path": "packages/grafana-i18n/package.json",
     "kind": "dep",
-    "blob_sha": "e83ece8d3feeb627aac5d09db3a2d71dfc6f66ef",
+    "blob_sha": "7cf6f22b11c94d1b6760861b69f07aaac5befe89",
     "ecosystem": "npm",
     "bytes": 1939,
     "names": [
@@ -5093,9 +5093,9 @@
    {
     "path": "packages/grafana-o11y-ds-frontend/package.json",
     "kind": "dep",
-    "blob_sha": "d60c9d30d301f4f432280633cda0c085d4addb75",
+    "blob_sha": "a30bfaba8c1a27670f509835851684a60a399c30",
     "ecosystem": "npm",
-    "bytes": 2071,
+    "bytes": 2072,
     "names": [
      "@emotion/css",
      "@grafana/data",
@@ -5138,7 +5138,7 @@
    {
     "path": "packages/grafana-plugin-compat/package.json",
     "kind": "dep",
-    "blob_sha": "96d8a63bd2da444da1d51c08d82ed8f50827b64a",
+    "blob_sha": "a1afd92cda6d9d5517b4e8b1e4d34796c0e0f2b2",
     "ecosystem": "npm",
     "bytes": 2241,
     "names": [
@@ -5205,7 +5205,7 @@
    {
     "path": "packages/grafana-runtime/package.json",
     "kind": "dep",
-    "blob_sha": "82b1de4a1c73257488684ff98064c711feb3b553",
+    "blob_sha": "f4fba702d499f05f3c622057c3dc807fad3d6e76",
     "ecosystem": "npm",
     "bytes": 2787,
     "names": [
@@ -5249,7 +5249,7 @@
    {
     "path": "packages/grafana-schema/package.json",
     "kind": "dep",
-    "blob_sha": "0e5a0cb08796014728f5c65496570a5cd62bdc1b",
+    "blob_sha": "1825dd167cf8e70dfee742c2006b699115e72587",
     "ecosystem": "npm",
     "bytes": 18805,
     "dev": [
@@ -5262,9 +5262,9 @@
    {
     "path": "packages/grafana-sql/package.json",
     "kind": "dep",
-    "blob_sha": "b5706c51b3663d70ec380f9a26195337cbc7d8e8",
+    "blob_sha": "3af36bd4f074860bd8b1254e45e9a59f5ecae919",
     "ecosystem": "npm",
-    "bytes": 2435,
+    "bytes": 2436,
     "names": [
      "@emotion/css",
      "@grafana/assistant",
@@ -5304,9 +5304,9 @@
    {
     "path": "packages/grafana-test-utils/package.json",
     "kind": "dep",
-    "blob_sha": "e036af6b75f88d155c616cc44cd0ba029b093083",
+    "blob_sha": "b4f2f5faa88c8d99ee506abc0f4a38b13999e948",
     "ecosystem": "npm",
-    "bytes": 2362,
+    "bytes": 2363,
     "names": [
      "@grafana/api-clients",
      "@openfeature/react-sdk",
@@ -5335,9 +5335,9 @@
    {
     "path": "packages/grafana-ui/package.json",
     "kind": "dep",
-    "blob_sha": "a57bd4d0f5d28128554b73fa4276379b1e16db47",
+    "blob_sha": "14253632fe39e3cf1d85a13d45eb79a70d6a7242",
     "ecosystem": "npm",
-    "bytes": 6597,
+    "bytes": 6598,
     "names": [
      "@codemirror/autocomplete",
      "@codemirror/lang-go",
@@ -5477,7 +5477,7 @@
    {
     "path": "pkg/apimachinery/go.mod",
     "kind": "dep",
-    "blob_sha": "8bc2e3a4c4b6ae78cc20f3e206b61a1aedca29ea",
+    "blob_sha": "4c1c762a540446d095768fb374c2773fb75ac297",
     "ecosystem": "go",
     "bytes": 3351,
     "names": [
@@ -5549,7 +5549,7 @@
    {
     "path": "pkg/apiserver/go.mod",
     "kind": "dep",
-    "blob_sha": "76b1b2dc0cb97f236a8b44c999351c7c3c51cc11",
+    "blob_sha": "f4cfae39b84e63fc0c397bed2bc727e6d6b4f508",
     "ecosystem": "go",
     "bytes": 6885,
     "names": [
@@ -5660,9 +5660,9 @@
    {
     "path": "pkg/codegen/go.mod",
     "kind": "dep",
-    "blob_sha": "62f6877ca79e3a6e955e774601d613cd619d639c",
+    "blob_sha": "4f6ddc503cb8922251fb34833cc3968b85642759",
     "ecosystem": "go",
-    "bytes": 2520,
+    "bytes": 2490,
     "names": [
      "cuelang.org/go",
      "github.com/dave/dst",
@@ -5719,9 +5719,9 @@
    {
     "path": "pkg/legacyapi/go.mod",
     "kind": "dep",
-    "blob_sha": "0a1e3d77fe7f3a9efdc585f9ee8211fcc5ea22f9",
+    "blob_sha": "b7566faffdedf83dc543a3e2fc5eee5cc94ccc7d",
     "ecosystem": "go",
-    "bytes": 6652,
+    "bytes": 6952,
     "names": [
      "github.com/grafana/grafana/apps/dashboard",
      "github.com/grafana/grafana/pkg/apimachinery",
@@ -5743,6 +5743,7 @@
      "github.com/emicklei/proto",
      "github.com/fatih/color",
      "github.com/fxamacker/cbor/v2",
+     "github.com/go-jose/go-jose/v4",
      "github.com/go-logr/logr",
      "github.com/go-logr/stdr",
      "github.com/go-openapi/jsonpointer",
@@ -5767,7 +5768,9 @@
      "github.com/google/gnostic-models",
      "github.com/google/go-cmp",
      "github.com/google/uuid",
+     "github.com/grafana/authlib",
      "github.com/grafana/authlib/types",
+     "github.com/grafana/dskit",
      "github.com/grafana/grafana-app-sdk",
      "github.com/grafana/grafana-app-sdk/logging",
      "github.com/grafana/grafana-plugin-sdk-go",
@@ -5799,23 +5802,20 @@
      "github.com/olekukonko/ll",
      "github.com/olekukonko/tablewriter",
      "github.com/pandatix/go-abnf",
+     "github.com/patrickmn/go-cache",
      "github.com/pelletier/go-toml/v2",
      "github.com/pierrec/lz4/v4",
      "github.com/prometheus/client_golang",
      "github.com/prometheus/client_model",
      "github.com/prometheus/common",
      "github.com/prometheus/procfs",
-     "github.com/protocolbuffers/txtpbfmt",
-     "github.com/stretchr/objx",
-     "github.com/x448/float16",
-     "github.com/zeebo/xxh3",
-     "go.opentelemetry.io/auto/sdk"
+     "github.com/protocolbuffers/txtpbfmt"
     ]
    },
    {
     "path": "pkg/plugins/go.mod",
     "kind": "dep",
-    "blob_sha": "200d329023a1312b55fce8def523f8c0f0386804",
+    "blob_sha": "f6b0c767cd8c7bda39584f858d8e17ea9995ef43",
     "ecosystem": "go",
     "bytes": 7425,
     "names": [
@@ -6267,7 +6267,7 @@
    {
     "path": "apps/alerting/alertenrichment/go.mod",
     "kind": "dep",
-    "blob_sha": "9ba066dc1bbb5635604e4e0a597c163dbce6ea3c",
+    "blob_sha": "a9159b674bbeee2d6d465074283269bfb37b5c13",
     "ecosystem": "go",
     "bytes": 3460,
     "names": [
@@ -6343,7 +6343,7 @@
    {
     "path": "apps/alerting/alertrulequality/go.mod",
     "kind": "dep",
-    "blob_sha": "ab61271597087f6c55bf2e820cb384c2974ca0d3",
+    "blob_sha": "256436ba7a8f8e4537c296f45bb2e3fb16da2229",
     "ecosystem": "go",
     "bytes": 2081,
     "names": [
@@ -6462,6 +6462,15 @@
     "bytes": 887,
     "images": [
      "grafana/grafana:${GRAFANA_VERSION}"
+    ]
+   },
+   {
+    "path": "pkg/cmd/search-engine-adapter/Dockerfile",
+    "kind": "image",
+    "blob_sha": "14a21517c4580f01b404cf98952c7ee4b5e635fb",
+    "bytes": 248,
+    "images": [
+     "gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5"
     ]
    },
    {
@@ -6609,15 +6618,6 @@
     ]
    },
    {
-    "path": "devenv/docker/blocks/auth/prometheus_basic_auth_proxy/Dockerfile",
-    "kind": "image",
-    "blob_sha": "d781d286364adea0c6f0215cb9a432183e14f7dc",
-    "bytes": 98,
-    "images": [
-     "nginx:1.19.3-alpine"
-    ]
-   },
-   {
     "path": ".github/workflows/actionlint.yml",
     "kind": "ci",
     "blob_sha": "a535ebd0c02794349cd58d4e38781875a772c6f2",
@@ -6691,6 +6691,12 @@
     "kind": "ci",
     "blob_sha": "95781cf5e97e0170b40fa2fb9f48010fe811dc0d",
     "bytes": 6415
+   },
+   {
+    "path": ".github/workflows/build-search-engine-adapter-dev.yml",
+    "kind": "ci",
+    "blob_sha": "bb034e6e37007abcff3218d716c3d91082af98f5",
+    "bytes": 1715
    },
    {
     "path": ".github/workflows/bump-version.yml",
@@ -6773,8 +6779,8 @@
    {
     "path": ".github/workflows/deploy-frontend-preview.yml",
     "kind": "ci",
-    "blob_sha": "b4130997309e8f7b001146684e74d3357bf50f8e",
-    "bytes": 12955
+    "blob_sha": "5458ca345d1ac127b9b1e5eb5843cdf1a91acf5c",
+    "bytes": 15215
    },
    {
     "path": ".github/workflows/deploy-pr-preview.yml",
@@ -6856,12 +6862,6 @@
     "kind": "ci",
     "blob_sha": "2df3306850e5bc5cd21a887b99d9cbe5387d9972",
     "bytes": 9605
-   },
-   {
-    "path": ".github/workflows/external-pr-notify-handler.yml",
-    "kind": "ci",
-    "blob_sha": "680bef33af084a81e4e3e0ebcbeacab2754740a5",
-    "bytes": 22879
    }
   ],
   "clues": {
@@ -6880,6 +6880,7 @@
     "devenv/plugins.yaml",
     "scripts/catalog-plugins-defaults",
     "scripts/download-catalog-plugins.sh",
+    ".github/workflows/build-search-engine-adapter-dev.yml",
     "apps/plugins/Makefile",
     "apps/plugins/README.md",
     "apps/plugins/go.mod",
@@ -7039,6 +7040,9 @@
     "pkg/api/pluginproxy/utils_test.go",
     "pkg/apiserver/appsdk/connector.go",
     "pkg/apiserver/appsdk/connector_test.go",
+    "pkg/cmd/search-engine-adapter/Dockerfile",
+    "pkg/cmd/search-engine-adapter/README.md",
+    "pkg/cmd/search-engine-adapter/main.go",
     "pkg/plugins/auth/models.go",
     "pkg/plugins/backendplugin/backendplugin.go",
     "pkg/plugins/backendplugin/ifaces.go",
@@ -7067,11 +7071,7 @@
     "pkg/plugins/httpresponsesender/http_response_sender.go",
     "pkg/plugins/httpresponsesender/http_response_sender_test.go",
     "pkg/plugins/instrumentationutils/request_status.go",
-    "pkg/plugins/instrumentationutils/request_status_test.go",
-    "pkg/plugins/log/fake.go",
-    "pkg/plugins/log/ifaces.go",
-    "pkg/plugins/log/infra_wrapper.go",
-    "pkg/plugins/log/logger.go"
+    "pkg/plugins/instrumentationutils/request_status_test.go"
    ]
   },
   "fail_count": 0
@@ -8058,13 +8058,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:26:27Z",
+  "collected_at": "2026-12-02T05:32:14Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-12-01",
   "stars": 149,
   "tree": {
-   "sha": "63ef5ef3e8e641af0a024cdf854892cbc10152e5",
-   "etag": "W/\"b361d8e5ae8a24ceeb9501a5fa76f0a03e8572630bdaef31d96ffd2d429d3f43\"",
+   "sha": "5eed96091a797cea36326b72a67e4c9868f75888",
+   "etag": "W/\"dd65e0ba820100aa1efa1e2cf742744749db00b48dc260c2ac3b02144d7bcd4c\"",
    "truncated": false,
    "path_count": 690,
    "matched": [
@@ -8078,7 +8078,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "0b07974f3849233ea6adb2c979c2e0636a984b6f",
+    "blob_sha": "2f5bc48f3f851fae2c680229df699b9ae1a37309",
     "ecosystem": "npm",
     "bytes": 2521,
     "names": [
@@ -10193,13 +10193,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:29:46Z",
+  "collected_at": "2026-12-02T06:03:11Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-23",
+  "pushed_at": "2026-11-30",
   "stars": 13,
   "tree": {
-   "sha": "3a81aed18f0d0db3d7d205faf02345ef5bca69cc",
-   "etag": "W/\"d2d3990d6672414cc9247649d5aaf0f6cbe7733bf52fedcd4bd7f8e46731c13b\"",
+   "sha": "40f72ce2a36d58d3bf240d65bc6d06bd4270b26d",
+   "etag": "W/\"215b6a3f744cdd5920c2e77bde6aed02a0d4349f89cabae874cd0dd8d7eb1936\"",
    "truncated": false,
    "path_count": 89,
    "matched": [
@@ -10265,8 +10265,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "269f3e7449b07124ebada84720ecb8ee589dba5b",
-    "bytes": 1160
+    "blob_sha": "b41cd15657793ff623f3dbb0d34fba3a3ac5591a",
+    "bytes": 1167
    },
    {
     "path": ".github/workflows/docker.yml",
@@ -13552,13 +13552,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:58:21Z",
+  "collected_at": "2026-12-02T05:25:55Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-12-01",
   "stars": 295,
   "tree": {
    "sha": "cb6bea3df30026562e0754039594f1b1c5f2ee3c",
-   "etag": "W/\"363b9917d0da2fbf9e71f76361c5fd1fa7bcb4a6fc49646c68990b4a21751f18\"",
+   "etag": "W/\"a937abc0e9feecd1505c0e7c7a940af0f2d48013604908b345a53928b968eee1\"",
    "truncated": false,
    "path_count": 205,
    "matched": [
@@ -17247,13 +17247,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:12:18Z",
+  "collected_at": "2026-12-02T05:46:51Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-24",
+  "pushed_at": "2026-12-01",
   "stars": 39,
   "tree": {
    "sha": "12fb6b803301ae398449b79cb08e42922a4d3e6d",
-   "etag": "W/\"dfac349b23ada42de53ef5c1e1ceded59cb50c84231a08e0a1e9dd9a8f928c3a\"",
+   "etag": "W/\"9dae4ba2a13dcba42e7ad99e0ab7520750e5591120c3718e421dec23cd2ff1ac\"",
    "truncated": false,
    "path_count": 36,
    "matched": [
@@ -17319,13 +17319,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T06:48:20Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-02T05:47:32Z",
   "default_branch": "master",
-  "pushed_at": "2026-01-28",
+  "pushed_at": "2026-11-30",
   "stars": 37,
   "tree": {
-   "sha": "0e9f8b60b7366d8556eb62ecf31d5539a8066da9",
-   "etag": "W/\"1cf8d539a3883c0c85c49d2604e40badf0ec4961efd3ddad9d27384bf38ad76d\"",
+   "sha": "d593cf9476d68cbefe5682b819aebd329b2ff9fe",
+   "etag": "W/\"9b8e26ac2c8eeaae1fa88159072f447a30b41bf48942865c1b334530a85c4968\"",
    "truncated": false,
    "path_count": 19,
    "matched": [
@@ -17351,8 +17352,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "ef5d19755c11bd45a12e94e6806b5099e913aa90",
-    "bytes": 671
+    "blob_sha": "4a2382bd95a903353fdba98bbfeba8574d379505",
+    "bytes": 672
    }
   ],
   "clues": {
@@ -17360,12 +17361,12 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": [
+    "src/Drivers/MySql.php",
+    "src/Drivers/SQLite.php",
     "src/Drivers/Cookie.php",
     "src/Drivers/File.php",
     "src/Drivers/Memcached.php",
-    "src/Drivers/MySql.php",
     "src/Drivers/Redis.php",
-    "src/Drivers/SQLite.php",
     "src/Drivers/SetGet.php"
    ]
   },
@@ -23148,13 +23149,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:10:34Z",
+  "collected_at": "2026-12-02T05:44:31Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-12-01",
   "stars": 47,
   "tree": {
-   "sha": "b3b4f78d535180e7824f0e0acb15bdcff78c0e7c",
-   "etag": "W/\"e50385d6e8bea1663db522dcab12fab53d0929419b0b16b12108871b269a595f\"",
+   "sha": "814e95e7a10fe3a24e923354f32506eca5561d18",
+   "etag": "W/\"d1fe1b08e387e18b8bd2b349b3297d12c9a514c4597dfa440594c255d3100bfe\"",
    "truncated": false,
    "path_count": 50,
    "matched": [
@@ -23171,7 +23172,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "90c587e25012d734fdfb54a2005f7b01941c5ed8",
+    "blob_sha": "00a1cd2aacb7e5475ef63ad942db799d8f591ceb",
     "ecosystem": "npm",
     "bytes": 1481,
     "dev": [

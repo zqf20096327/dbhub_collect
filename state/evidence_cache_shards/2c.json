@@ -689,13 +689,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:52:25Z",
+  "collected_at": "2026-12-02T05:17:55Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-11-30",
   "stars": 844,
   "tree": {
    "sha": "9c11bf2209cd036974d7afc965d21b219e947e0e",
-   "etag": "W/\"4bf860335b870de05e9d68179118907d13283b835f5a13453b71738c82806334\"",
+   "etag": "W/\"953ac414a0635831c3f84979444f8647f90cf17664d3ddc53a42622dae31626e\"",
    "truncated": false,
    "path_count": 1509,
    "matched": [
@@ -4744,15 +4744,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:39:35Z",
+  "collected_at": "2026-12-02T04:59:42Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-12-01",
   "stars": 39665,
   "tree": {
-   "sha": "263fd504b6b21b5fb4ee3c05d409ead8385416c6",
-   "etag": "W/\"857f7285c0c78f2e64eb0000665a01ed6f8f662bfcc856d732f7dbc415917b80\"",
+   "sha": "a398daf380f840d575f1acef6a12323c4948c0ef",
+   "etag": "W/\"39c2044f806fd30c467b471111b92ede9f86dbebb3ed6764b88df1fc32b3d215\"",
    "truncated": false,
-   "path_count": 3027,
+   "path_count": 3356,
    "matched": [
     "go.mod",
     "conformance/requirements.txt",
@@ -4768,6 +4768,7 @@
     "plugins/image-metadata/go.mod",
     "plugins/jev-rerank/pyproject.toml",
     "plugins/m365-mail/go.mod",
+    "plugins/multimodal-embed/go.mod",
     "plugins/newsml-g2/pyproject.toml",
     "plugins/newsroom-retrieve/go.mod",
     "plugins/object-storage-archive/go.mod",
@@ -4775,7 +4776,6 @@
     "plugins/pdf-text/pyproject.toml",
     "plugins/push-source/pyproject.toml",
     "plugins/rss/go.mod",
-    "plugins/text-embed/go.mod",
     "plugins/x-list/go.mod",
     "quivr-search/journeys/package.json",
     "scripts/eval/requirements.txt",
@@ -4784,6 +4784,7 @@
     "tests/fakes/go.mod",
     "third_party/query-encoder/requirements.txt",
     "tools/cosign/go.mod",
+    "tools/diagrams/package.json",
     "tests/fakes/load-plugin/go.mod",
     "contracts/http/v0/checks/go.mod",
     "contracts/http/v0/checks/requirements.txt",
@@ -4928,9 +4929,9 @@
    {
     "path": "deploy/plugins/go.mod",
     "kind": "dep",
-    "blob_sha": "b87920093205287e06ed58610d370695f71c6049",
+    "blob_sha": "42669b10bad53d6f24a4c724dab45e8700c5aff4",
     "ecosystem": "go",
-    "bytes": 3318,
+    "bytes": 3336,
     "names": [
      "github.com/The-Vibe-Company/quivr/plugins/core-ingest",
      "github.com/The-Vibe-Company/quivr/plugins/core-retrieve",
@@ -4940,7 +4941,7 @@
      "github.com/The-Vibe-Company/quivr/plugins/object-storage-archive",
      "github.com/The-Vibe-Company/quivr/plugins/object-storage-prefix",
      "github.com/The-Vibe-Company/quivr/plugins/rss",
-     "github.com/The-Vibe-Company/quivr/plugins/text-embed",
+     "github.com/The-Vibe-Company/quivr/plugins/multimodal-embed",
      "github.com/The-Vibe-Company/quivr/plugins/x-list"
     ],
     "dev": [
@@ -5144,9 +5145,34 @@
     ]
    },
    {
+    "path": "plugins/multimodal-embed/go.mod",
+    "kind": "dep",
+    "blob_sha": "ea90d130ebaf118337e29637f0b3e41aae997c46",
+    "ecosystem": "go",
+    "bytes": 915,
+    "names": [
+     "github.com/The-Vibe-Company/quivr/sdks/go",
+     "github.com/The-Vibe-Company/quivr/tests/fakes"
+    ],
+    "dev": [
+     "github.com/cespare/xxhash/v2",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/santhosh-tekuri/jsonschema/v6",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/otel",
+     "go.opentelemetry.io/otel/log",
+     "go.opentelemetry.io/otel/metric",
+     "go.opentelemetry.io/otel/trace",
+     "golang.org/x/image",
+     "golang.org/x/text",
+     "gopkg.in/yaml.v3"
+    ]
+   },
+   {
     "path": "plugins/newsml-g2/pyproject.toml",
     "kind": "dep",
-    "blob_sha": "c53ff23526350534dbd36581b3fcffd1e4e3896a",
+    "blob_sha": "00799789efa73d59564a73c07a8c8697300f2c7b",
     "ecosystem": "pyproject",
     "bytes": 356,
     "names": [
@@ -5285,30 +5311,6 @@
      "github.com/go-logr/logr",
      "github.com/go-logr/stdr",
      "github.com/mmcdole/goxpp/v2",
-     "github.com/santhosh-tekuri/jsonschema/v6",
-     "go.opentelemetry.io/auto/sdk",
-     "go.opentelemetry.io/otel",
-     "go.opentelemetry.io/otel/log",
-     "go.opentelemetry.io/otel/metric",
-     "go.opentelemetry.io/otel/trace",
-     "golang.org/x/text",
-     "gopkg.in/yaml.v3"
-    ]
-   },
-   {
-    "path": "plugins/text-embed/go.mod",
-    "kind": "dep",
-    "blob_sha": "07637fa3cdcd25d1db8acaab4b62c9dc7762596f",
-    "ecosystem": "go",
-    "bytes": 869,
-    "names": [
-     "github.com/The-Vibe-Company/quivr/sdks/go",
-     "github.com/The-Vibe-Company/quivr/tests/fakes"
-    ],
-    "dev": [
-     "github.com/cespare/xxhash/v2",
-     "github.com/go-logr/logr",
-     "github.com/go-logr/stdr",
      "github.com/santhosh-tekuri/jsonschema/v6",
      "go.opentelemetry.io/auto/sdk",
      "go.opentelemetry.io/otel",
@@ -5533,6 +5535,20 @@
     ]
    },
    {
+    "path": "tools/diagrams/package.json",
+    "kind": "dep",
+    "blob_sha": "7a31f53f74c4fabb8528c0ec52f1056825966bb6",
+    "ecosystem": "npm",
+    "bytes": 428,
+    "names": [
+     "@excalidraw/excalidraw",
+     "esbuild",
+     "playwright",
+     "react",
+     "react-dom"
+    ]
+   },
+   {
     "path": "tests/fakes/load-plugin/go.mod",
     "kind": "dep",
     "blob_sha": "baa225f4444cf5384137c65fb0ff1e69ac60da80",
@@ -5642,8 +5658,8 @@
    {
     "path": "cmd/quivr-autoscaler/Dockerfile",
     "kind": "image",
-    "blob_sha": "49468afad1594f5a1b557fc33cba19cf6f7e7e76",
-    "bytes": 686,
+    "blob_sha": "00b466b99759c0b5d66c62076157c1ad2036cc68",
+    "bytes": 706,
     "images": [
      "golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
      "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab"
@@ -5673,8 +5689,8 @@
    {
     "path": ".github/workflows/release-images.yml",
     "kind": "ci",
-    "blob_sha": "759a4b6757e54035e08850718cf9b8d244c00e73",
-    "bytes": 10735,
+    "blob_sha": "4a97224c74db8333836b7a3e420fe479aadb5ddc",
+    "bytes": 10741,
     "images": [
      "${{"
     ]
@@ -5718,8 +5734,8 @@
    {
     "path": ".github/workflows/verify.yml",
     "kind": "ci",
-    "blob_sha": "92bdb82cf5876aa61c5f9cd09e1812edff5560e2",
-    "bytes": 23091,
+    "blob_sha": "9c87566b77ca3fe6a55c0b7063bb60dfb7046302",
+    "bytes": 23986,
     "images": [
      "${{",
      "postgres:17.12-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
@@ -5744,6 +5760,7 @@
     "internal/adapters/postgres/backfill.go",
     "internal/adapters/postgres/backfill_test.go",
     "internal/adapters/postgres/batch_test.go",
+    "internal/adapters/postgres/bulk_load_bench_test.go",
     "internal/adapters/postgres/catalog_access_test.go",
     "internal/adapters/postgres/catalog_order_test.go",
     "internal/adapters/postgres/catalog_test.go",
@@ -5758,6 +5775,7 @@
     "internal/adapters/postgres/compact_relations.go",
     "internal/adapters/postgres/compact_relations_test.go",
     "internal/adapters/postgres/compact_storage.go",
+    "internal/adapters/postgres/companions_test.go",
     "internal/adapters/postgres/connector_push.go",
     "internal/adapters/postgres/connector_push_protection_test.go",
     "internal/adapters/postgres/connector_push_test.go",
@@ -5772,6 +5790,7 @@
     "internal/adapters/postgres/content_test.go",
     "internal/adapters/postgres/control_plane_sql_test.go",
     "internal/adapters/postgres/corpora.go",
+    "internal/adapters/postgres/corpus_create_test.go",
     "internal/adapters/postgres/corpus_lifecycle.go",
     "internal/adapters/postgres/corpus_lifecycle_test.go",
     "internal/adapters/postgres/corpus_record_observations.go",
@@ -5805,6 +5824,7 @@
     "internal/adapters/postgres/export_test.go",
     "internal/adapters/postgres/facet_snapshots.go",
     "internal/adapters/postgres/facets.go",
+    "internal/adapters/postgres/facets_merge_test.go",
     "internal/adapters/postgres/facets_sql_test.go",
     "internal/adapters/postgres/facets_test.go",
     "internal/adapters/postgres/first_revision.go",
@@ -5929,11 +5949,7 @@
     "internal/adapters/postgres/space_descriptions.go",
     "internal/adapters/postgres/space_descriptions_test.go",
     "internal/adapters/postgres/spaces.go",
-    "internal/adapters/postgres/spaces_test.go",
-    "internal/adapters/postgres/steps_test.go",
-    "internal/adapters/postgres/submissions.go",
-    "internal/adapters/postgres/subscription_vectors.go",
-    "internal/adapters/postgres/telemetry.go"
+    "internal/adapters/postgres/spaces_test.go"
    ],
    "matrix_urls": [
     "https://docs.quivr.thevibecompany.co/reference/compatibility"
@@ -5947,15 +5963,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-13T03:04:36Z",
+  "collected_at": "2026-12-02T05:06:45Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-12",
-  "stars": 5936,
+  "pushed_at": "2026-11-30",
+  "stars": 5986,
   "tree": {
-   "sha": "d71d9de86bf63aa4aa2886baeb542af66dbdfba6",
-   "etag": "W/\"55c712b699882ae2723665891f76169cf60e9ed0d9094ab3d1f0e50a3e1e9d86\"",
+   "sha": "181f4facf385266f20847bc483838ec66bcffd4b",
+   "etag": "W/\"a0081dbafaf225e05fb977e26f887a88cec0aae86c795885c9bcb6c14691ad3b\"",
    "truncated": false,
-   "path_count": 903,
+   "path_count": 901,
    "matched": [
     "docker/Dockerfile",
     ".github/workflows/codeql.yml",
@@ -7201,13 +7217,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:08:47Z",
+  "collected_at": "2026-12-02T05:43:12Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-23",
+  "pushed_at": "2026-11-30",
   "stars": 53,
   "tree": {
    "sha": "38fe92d5a93ef172dcd6ebe3ecb2a22c01f75705",
-   "etag": "W/\"044f18032bc69731880a2a2f4c30480472284caedd68986cfd5a07be5311751a\"",
+   "etag": "W/\"fdc3d1b2adc43756cbbcb3fbd42107a53137e82b233d3141c95806bda812e819\"",
    "truncated": false,
    "path_count": 595,
    "matched": [
@@ -7499,13 +7515,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-20T19:46:23Z",
+  "collected_at": "2026-12-02T05:45:31Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-19",
+  "pushed_at": "2026-12-01",
   "stars": 43,
   "tree": {
    "sha": "8c157f01f56ca467aef2665c14dd31c9637a98c2",
-   "etag": "W/\"d4eb7eef80fa3cb335ad7e019280d1bed10ef6231f543936bbab311b44191e0c\"",
+   "etag": "W/\"734e110deb4128a300be32d380c230c50f58ddda68180c038f6dfae09ae46b58\"",
    "truncated": false,
    "path_count": 4750,
    "matched": [
@@ -7690,15 +7706,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:09:17Z",
+  "collected_at": "2026-12-02T05:42:37Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-29",
-  "stars": 54,
+  "pushed_at": "2026-12-01",
+  "stars": 55,
   "tree": {
-   "sha": "fa6489cf52a035b6e9d0de5bdd7e9283f026245f",
-   "etag": "W/\"4ca49ad698253adde379432a0a561debcb78c26aee1f1b99f7a35b2541ce8262\"",
+   "sha": "aa031617e31903bd88faa9f390c7c7827bbfb267",
+   "etag": "W/\"5cd7e48c3b48d39bb40371184212e7abb84c4d3f1fdc172fc8aaa7f669afc81d\"",
    "truncated": false,
-   "path_count": 8717,
+   "path_count": 8718,
    "matched": [
     "package.json",
     "src-tauri/Cargo.toml",
@@ -9991,15 +10007,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:09:09Z",
+  "collected_at": "2026-12-02T05:42:50Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-23",
-  "stars": 51,
+  "pushed_at": "2026-11-30",
+  "stars": 54,
   "tree": {
-   "sha": "4e7d200c803d7c6edc39e7c4d3cbbbb91c17fc57",
-   "etag": "W/\"3ce79affaa1e4d0f1582ed36646aaf626e3e4580ccab8cbea660bc1615c15621\"",
+   "sha": "b3fb958a277a210af107531fb8b636007c92fd92",
+   "etag": "W/\"86219e9c37cb6e3e813753e43cffad27a1833fcf9751a40749fe7bc19e9e9b6e\"",
    "truncated": false,
-   "path_count": 879,
+   "path_count": 887,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -10016,9 +10032,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "b0fadc89d50782a973be6f491aa0d846d155b80d",
+    "blob_sha": "5f5144fdb01d2844c0b8a8305cc50c44440eef7b",
     "ecosystem": "npm",
-    "bytes": 5233,
+    "bytes": 5235,
     "names": [
      "@anthropic-ai/bedrock-sdk",
      "@anthropic-ai/sdk",
@@ -11185,15 +11201,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:18:36Z",
+  "collected_at": "2026-12-02T05:52:12Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-24",
-  "stars": 26,
+  "pushed_at": "2026-11-30",
+  "stars": 27,
   "tree": {
-   "sha": "4c4688c042e876a41f677b8b0e7d1c2bfd294fa4",
-   "etag": "W/\"94671846bbe6ba691578d807fa592f6dad74b148603ed31c6c60d2a385ce38cc\"",
+   "sha": "e3a7ca9db572409a82e2894b03d58ffa370d5e33",
+   "etag": "W/\"fca8d73218547b5fdd6c75468ad19219fce0facbf9d64e4cb23fb48e8a06e684\"",
    "truncated": false,
-   "path_count": 163,
+   "path_count": 192,
    "matched": [
     "go.mod",
     "Dockerfile",
@@ -11205,7 +11221,7 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "2f5f66731ad069536bb32e764fc4a05a6a0fb0d7",
+    "blob_sha": "9706f2ed46382c9f89b27dca14f2f4dc7af59f68",
     "ecosystem": "go",
     "bytes": 1414,
     "names": [
@@ -11274,7 +11290,9 @@
    "docs_matrix": [],
    "paths": [
     "cmd/whatsapp-mcp/production_driver.go",
-    "cmd/whatsapp-mcp/production_driver_pairing_test.go"
+    "cmd/whatsapp-mcp/production_driver_pairing_test.go",
+    "internal/transfer/adapter.go",
+    "internal/transfer/adapter_test.go"
    ],
    "matrix_urls": [
     "https://modelcontextprotocol.io/docs/2026-07-28/develop/connect-local-servers",
@@ -12267,15 +12285,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:18:10Z",
+  "collected_at": "2026-12-02T05:54:24Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-11-30",
   "stars": 23,
   "tree": {
-   "sha": "abd1064390bb690d13be9fb6c6d77e0fcc761af8",
-   "etag": "W/\"614bc009b5ba88aad2364a803e965c3a6e4a7f8032028ac5069c7f007749a319\"",
+   "sha": "2bac132127df4231b56eb155d456bfd8de0125a2",
+   "etag": "W/\"a2cd264344a8fa8a876d86137cdaaed86d02fd26acd8631b1f56217f552f59ac\"",
    "truncated": false,
-   "path_count": 1581,
+   "path_count": 1582,
    "matched": [
     "go.mod",
     "package.json",
@@ -12295,9 +12313,9 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "09bd3a774fe0bdccec8a50d5740b147732ceeb60",
+    "blob_sha": "cb89634d32e8e31534c63dbd000646dcb90194e7",
     "ecosystem": "go",
-    "bytes": 13201,
+    "bytes": 13203,
     "names": [
      "github.com/ClickHouse/clickhouse-go/v2",
      "github.com/KimMachineGun/automemlimit",
@@ -12712,13 +12730,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:09:03Z",
+  "collected_at": "2026-12-02T05:42:39Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-11-30",
   "stars": 55,
   "tree": {
-   "sha": "0b959492c638e459660bbf980f7445001c9659f1",
-   "etag": "W/\"b1367f9170a549d198dd51e970758f81c093169d60f5a60863f0697d41ca59d2\"",
+   "sha": "0db3bff5c2880da88c6e8aac886aebd61ebe5bc4",
+   "etag": "W/\"60b7cdf83ec1e732bf59b4a558fa65a9a785fe6c40801991c3efaa662b089eaa\"",
    "truncated": false,
    "path_count": 228,
    "matched": [
@@ -13351,13 +13369,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:29:42Z",
+  "collected_at": "2026-12-02T06:10:15Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-11-30",
   "stars": 5,
   "tree": {
    "sha": "bc67e9ebd9fe24116199149186136d6897d437d1",
-   "etag": "W/\"526ab48a721ce193450001be0ec5b084a426b0762cf9163f600bc44dc15ca7d7\"",
+   "etag": "W/\"8311f1671410fbbdeb8e1472d403631c2dc1c801e7d21e1f7e6fffaf55bc9bd8\"",
    "truncated": false,
    "path_count": 752,
    "matched": [
@@ -14631,15 +14649,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:37:40Z",
+  "collected_at": "2026-12-02T06:10:59Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 3,
+  "pushed_at": "2026-12-01",
+  "stars": 4,
   "tree": {
-   "sha": "be7c7cc06e0a2c663ea6227aad6d0c6137dd57a9",
-   "etag": "W/\"ddace66f84c8e17ed632490a46d1346304795a732fcd9a7988acd2e6518ece76\"",
+   "sha": "3adcdb326bd11972c57f51e06c6c4aa39851eeff",
+   "etag": "W/\"ea85883add39b410a3cff06a3b7551ec70d70592616e2a32064eff5fe108292e\"",
    "truncated": false,
-   "path_count": 141,
+   "path_count": 142,
    "matched": [
     "pyproject.toml",
     ".github/workflows/release.yml"
@@ -14649,7 +14667,7 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "55d62131ee623a65fd7f67bd65c5bbc7507d959f",
+    "blob_sha": "7818555fc9723c059adc5ee2b6224d6fa5882254",
     "ecosystem": "pyproject",
     "bytes": 837,
     "names": [

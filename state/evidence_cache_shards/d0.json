@@ -4120,13 +4120,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:43:24Z",
+  "collected_at": "2026-12-02T05:09:30Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
-  "stars": 3283,
+  "pushed_at": "2026-11-30",
+  "stars": 3282,
   "tree": {
    "sha": "88a428f3d710e9fc47e8261957e49a74de3c3b59",
-   "etag": "W/\"9a528357357cc0c10dc2551368e615dcd1e0b36af391c792a226febb4c175082\"",
+   "etag": "W/\"1e2c8ed063537465286419d694faf7f6f67ee4bbf233aa35af6c1863e9fb0fbd\"",
    "truncated": false,
    "path_count": 153,
    "matched": [
@@ -5633,15 +5633,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:02:25Z",
+  "collected_at": "2026-12-02T05:32:12Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 147,
+  "pushed_at": "2026-12-01",
+  "stars": 149,
   "tree": {
-   "sha": "e9f113cf09e53bc34fc9d2c6eb6157f5bb0b6133",
-   "etag": "W/\"b0358cbeed3611a0022787fffa74828b672ac93b7aabcc27d06e0165fc5f241b\"",
+   "sha": "e24c37cdb4eff12cdf56ba8c5e0df57ccd5373da",
+   "etag": "W/\"a5d73cf5fd11e3f56ac6ae474f21ac59e72b95d98adc79b0c01872d070aef9f8\"",
    "truncated": false,
-   "path_count": 719,
+   "path_count": 854,
    "matched": [
     "pom.xml",
     "docs/requirements.txt",
@@ -5660,6 +5660,7 @@
     "compatibility-tests/sdk-test-go/Dockerfile",
     "compatibility-tests/sdk-test-java/Dockerfile",
     "compatibility-tests/sdk-test-python/Dockerfile",
+    "src/test/resources/fn-gateway/Dockerfile",
     "src/test/resources/fn-hello/Dockerfile",
     ".github/workflows/changelog-guard.yml",
     ".github/workflows/ci.yml",
@@ -5678,14 +5679,15 @@
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "3371dadc80b43f1f502eb1cf48e8f15647488867",
+    "blob_sha": "599341369f85511dac3c31aa4ab483f14ed3d792",
     "ecosystem": "maven",
-    "bytes": 11244,
+    "bytes": 12480,
     "names": [
      "com.fasterxml.jackson:jackson-bom",
      "io.quarkus.platform:quarkus-bom",
      "io.quarkus:quarkus-rest-jackson",
      "io.quarkus:quarkus-config-yaml",
+     "org.yaml:snakeyaml",
      "com.fasterxml.jackson.core:jackson-databind",
      "com.fasterxml.jackson.core:jackson-annotations",
      "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
@@ -5706,7 +5708,10 @@
      "io.rest-assured:rest-assured",
      "org.awaitility:awaitility",
      "org.postgresql:postgresql",
+     "org.apache.kafka:kafka-clients",
+     "com.oracle.nosql.sdk:nosqldriver",
      "com.mysql:mysql-connector-j",
+     "redis.clients:jedis",
      "com.oracle.database.jdbc:ojdbc11",
      "com.oracle.database.security:oraclepki"
     ]
@@ -5759,9 +5764,9 @@
    {
     "path": "compatibility-tests/sdk-test-java/pom.xml",
     "kind": "dep",
-    "blob_sha": "c2227275bf51abf964c56c735af5ebf96405c45c",
+    "blob_sha": "16f001fd305533c22e8a1aa0cb7a37223cf19686",
     "ecosystem": "maven",
-    "bytes": 6698,
+    "bytes": 7489,
     "names": [
      "com.oracle.oci.sdk:oci-java-sdk-common-httpclient-jersey3",
      "com.oracle.oci.sdk:oci-java-sdk-identity",
@@ -5773,13 +5778,17 @@
      "com.oracle.oci.sdk:oci-java-sdk-streaming",
      "com.oracle.oci.sdk:oci-java-sdk-psql",
      "com.oracle.oci.sdk:oci-java-sdk-mysql",
+     "com.oracle.oci.sdk:oci-java-sdk-redis",
+     "com.oracle.oci.sdk:oci-java-sdk-loadbalancer",
      "com.oracle.oci.sdk:oci-java-sdk-database",
      "com.oracle.oci.sdk:oci-java-sdk-workrequests",
      "org.postgresql:postgresql",
+     "com.oracle.oci.sdk:oci-java-sdk-apigateway",
      "com.oracle.oci.sdk:oci-java-sdk-functions",
      "com.oracle.oci.sdk:oci-java-sdk-ons",
      "com.oracle.oci.sdk:oci-java-sdk-monitoring",
      "com.oracle.oci.sdk:oci-java-sdk-nosql",
+     "com.oracle.nosql.sdk:nosqldriver",
      "com.oracle.oci.sdk:oci-java-sdk-logging",
      "com.oracle.oci.sdk:oci-java-sdk-loggingingestion",
      "com.oracle.oci.sdk:oci-java-sdk-loggingsearch",
@@ -5906,6 +5915,15 @@
     ]
    },
    {
+    "path": "src/test/resources/fn-gateway/Dockerfile",
+    "kind": "image",
+    "blob_sha": "3593cffc6a5ab0d01be0470ab8d6820c4ceffee4",
+    "bytes": 125,
+    "images": [
+     "python:3.11-slim"
+    ]
+   },
+   {
     "path": "src/test/resources/fn-hello/Dockerfile",
     "kind": "image",
     "blob_sha": "3593cffc6a5ab0d01be0470ab8d6820c4ceffee4",
@@ -5923,13 +5941,13 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "2c4b084988d029f9d1c4ef020069e5230c5a46fe",
+    "blob_sha": "0dd35137cee66dc5bc28a495451816ffc9109e76",
     "bytes": 2216
    },
    {
     "path": ".github/workflows/compatibility.yml",
     "kind": "ci",
-    "blob_sha": "e88f2cdb97b2ccd04fa5ec23fa353ba709f6152d",
+    "blob_sha": "68e097f3b282b3436632a9dce864e9b0a7aefa5b",
     "bytes": 6221
    },
    {
@@ -5947,7 +5965,7 @@
    {
     "path": ".github/workflows/nightly.yml",
     "kind": "ci",
-    "blob_sha": "574d67060a95b93c104b1e80d538c973c206477b",
+    "blob_sha": "507d1dfb8c538353cd8d61cd2cfdf313c09a5f7e",
     "bytes": 8843
    },
    {
@@ -5959,13 +5977,13 @@
    {
     "path": ".github/workflows/release-cut.yml",
     "kind": "ci",
-    "blob_sha": "c5929a541c75d74261e385bc5b10e0aa92853ce1",
+    "blob_sha": "69f6ba76900755a4788bb3ef534552226a38b69e",
     "bytes": 4001
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "f9c2d2aba947b3cea94490445a7c60702fd9ac7d",
+    "blob_sha": "bb816d275c7b8bb43c12ddafe56c288a2e1178f6",
     "bytes": 6255
    },
    {
@@ -5989,7 +6007,18 @@
    "docs_matrix": [
     "docs/services/autonomous-database.md"
    ],
-   "paths": [],
+   "paths": [
+    "src/test/java/io/floci/oci/services/nosql/NosqlDriverIntegrationTest.java",
+    "compatibility-tests/sdk-test-java/src/test/java/io/floci/oci/compat/NosqlDriverCompatibilityTest.java",
+    "src/main/java/io/floci/oci/services/nosql/driver/DriverException.java",
+    "src/main/java/io/floci/oci/services/nosql/driver/DriverProtocol.java",
+    "src/main/java/io/floci/oci/services/nosql/driver/DriverValues.java",
+    "src/main/java/io/floci/oci/services/nosql/driver/NosqlDriverController.java",
+    "src/main/java/io/floci/oci/services/nosql/driver/NosqlDriverHandler.java",
+    "src/main/java/io/floci/oci/services/nosql/driver/Nson.java",
+    "src/test/java/io/floci/oci/services/nosql/driver/NosqlDriverHandlerTest.java",
+    "src/test/java/io/floci/oci/services/nosql/driver/NsonTest.java"
+   ],
    "matrix_urls": [
     "https://floci.io/floci-oci/services/",
     "https://floci.io/slack",
@@ -6943,13 +6972,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:37:42Z",
+  "collected_at": "2026-12-02T05:43:49Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
+  "pushed_at": "2026-11-30",
   "stars": 51,
   "tree": {
-   "sha": "f53148a48f06aebd966d3bf99aaa2b49b4ab686b",
-   "etag": "W/\"bf8de087bbc43a31fefc9e6f160881c2ecf22a3d2480a78cae8d7d62539c9fe4\"",
+   "sha": "097b59a65ceb8fec65ed95499201c0915903c25c",
+   "etag": "W/\"49e206e2e44a62ce751ed79ee3fbc31f54b6d89ab293e492229d74f944d8f5f2\"",
    "truncated": false,
    "path_count": 357,
    "matched": [
@@ -6994,14 +7023,14 @@
    {
     "path": ".github/workflows/forked-go-driver.yml",
     "kind": "ci",
-    "blob_sha": "3c3b83c2c5dd592c0a02e12a7bdf114f007a1674",
-    "bytes": 4918
+    "blob_sha": "8b6b828fb241e61ee76f15edc5ada502911ed967",
+    "bytes": 5413
    },
    {
     "path": ".github/workflows/go-driver.yml",
     "kind": "ci",
-    "blob_sha": "6318be9baadee7d27542ff00716cb3d7ad0d9240",
-    "bytes": 6319
+    "blob_sha": "3c8484a58184e8c3b1efc7ea7fcea3c244477099",
+    "bytes": 6252
    },
    {
     "path": ".github/workflows/oci-provider.yml",
@@ -8252,13 +8281,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:16:33Z",
+  "collected_at": "2026-12-02T05:52:26Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-11-30",
   "stars": 27,
   "tree": {
-   "sha": "a4f6e4c0a7216c2c168acb427fc4c4eac348324a",
-   "etag": "W/\"f35f1f1bc7c9d8ddab38716dc6e0b34a7c01c8449067d964d1f80aa1bca95071\"",
+   "sha": "a0df4853f81d32085d620187a9d6ea087429ff79",
+   "etag": "W/\"e508ec47146ce00051eec52ec26c6080e5acbc4c45e06f9b831c5d02acd0189a\"",
    "truncated": false,
    "path_count": 173,
    "matched": [
@@ -8542,13 +8571,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:48:53Z",
+  "collected_at": "2026-12-02T05:53:59Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-12-01",
   "stars": 23,
   "tree": {
    "sha": "42c775df9d1964bb7e254f1fd06418794823a203",
-   "etag": "W/\"69a7ba9b0b5253cb1579babe878c4b091ef70368d5a566d3a61b8b681c386c3f\"",
+   "etag": "W/\"742b8ece0b8ff87e9c82c2bb7eb5769821f531f882bf2c63f10a335fcf33fedb\"",
    "truncated": false,
    "path_count": 162,
    "matched": [
@@ -11203,13 +11232,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:04:19Z",
+  "collected_at": "2026-12-02T05:35:00Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
-  "stars": 114,
+  "pushed_at": "2026-11-30",
+  "stars": 115,
   "tree": {
    "sha": "347c752a764135bf86ad34bb78501afc5d6e4a42",
-   "etag": "W/\"6ffd22c56a4e5af6e278d1a38b2df0130a056a6117d43130b05ce3a9f5d0648b\"",
+   "etag": "W/\"53d6ebbb3e8d7ef2ca29d46a8d005978ddadbdd740e07537feae66e6426892dc\"",
    "truncated": false,
    "path_count": 414,
    "matched": [
@@ -11410,13 +11439,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:03:17Z",
+  "collected_at": "2026-12-02T05:37:40Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-23",
+  "pushed_at": "2026-11-30",
   "stars": 86,
   "tree": {
    "sha": "8dfd123b0c1a85866b0025a0898952a75275311e",
-   "etag": "W/\"8c1c5aaee5ba88b2809fefcb63a5ce11c4fbe34c14e03e7f20a2cecdcf45c078\"",
+   "etag": "W/\"7326fa7e9b0b1c486d27e4f2f17896a96fb5e0682073c8cdd72d073e2cff2c3c\"",
    "truncated": false,
    "path_count": 75,
    "matched": [
@@ -15714,13 +15743,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:06:40Z",
+  "collected_at": "2026-12-02T05:38:23Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 78,
+  "pushed_at": "2026-11-30",
+  "stars": 80,
   "tree": {
    "sha": "65e29425eb05c2d085ffcc5a2c0e7aa5b165e9bf",
-   "etag": "W/\"c5de3c0bfa1817c2c79457ba055cb7a095ac715753062be55921177f6be54f4f\"",
+   "etag": "W/\"d145176ef28f8548ee03fc842d9121b66ad5a06fbfea969cb31d0be98c1727da\"",
    "truncated": false,
    "path_count": 2508,
    "matched": [
@@ -16436,13 +16465,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T02:04:14Z",
+  "collected_at": "2026-12-02T06:09:06Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
+  "pushed_at": "2026-12-01",
   "stars": 9,
   "tree": {
    "sha": "1adbddc51c0514f443d5bd5edd292069991e57af",
-   "etag": "W/\"ffbb77b3e019759fee79ea5a958d24ad97dbc5810cb5d7038ec5c274c0fff88b\"",
+   "etag": "W/\"745f4ef6bed916196aa2ffc67e44e39f9c794a4b32e90ecd29341d999e249551\"",
    "truncated": false,
    "path_count": 342,
    "matched": [
@@ -16671,13 +16700,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T10:01:21Z",
+  "collected_at": "2026-12-02T05:56:25Z",
   "default_branch": "dev",
-  "pushed_at": "2026-11-25",
+  "pushed_at": "2026-11-30",
   "stars": 19,
   "tree": {
-   "sha": "b33c79db5163c6f8071c1a36d709309ab99aa17a",
-   "etag": "W/\"08f0fd76fbe1d1f632837839fe19a177991b046b5403053d38752a04c266efe7\"",
+   "sha": "7f0148317c96f76e81cfa090ceb14d6d5723b799",
+   "etag": "W/\"08534cbadbbfbfcf0f8e716d8764072630f16de71e68d0c7b6e62387d421feef\"",
    "truncated": false,
    "path_count": 481,
    "matched": [
@@ -16948,22 +16977,28 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:37:46Z",
+  "collected_at": "2026-12-02T06:12:33Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-12-01",
   "stars": 3,
   "tree": {
-   "sha": "dab37d3a052a0e208caf48a2993766bf9c1134b1",
-   "etag": "W/\"93d927f9a34de34575a9384b63ae593d508ddeb365fd0794335808c1fc35cbc8\"",
+   "sha": "edbcc9f835eda7e6b176ade9cf9c44db647500c9",
+   "etag": "W/\"692f6c5c131bcf9484cdb675ba39f8cf034da62f40fa7eff4f495e116381097f\"",
    "truncated": false,
-   "path_count": 389,
+   "path_count": 891,
    "matched": [
     "package.json",
+    ".analysis/build-lab/package.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/package.json",
     "packages/macro-memory/package.json",
-    "vendor/cosmokit/package.json",
     "vendor/dsh-memory-nebula/package.json",
     "vendor/meow-memory/package.json",
-    "vendor/schemastery/package.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/packages/macro-memory/package.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/cosmokit/package.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/package.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/meow-memory/package.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/schemastery/package.json",
+    ".analysis/build-lab/stub/@deepseek-ai/dsh-llm/package.json",
     ".github/workflows/ci.yml",
     ".github/workflows/release.yml"
    ]
@@ -16972,7 +17007,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "5195f857d000c979aaca1858e9fccca19a5108f0",
+    "blob_sha": "aab1733eccbd849c5f8c6051f33e44570fd4f0aa",
     "ecosystem": "npm",
     "bytes": 2523,
     "names": [
@@ -16981,18 +17016,29 @@
     ]
    },
    {
+    "path": ".analysis/build-lab/package.json",
+    "kind": "dep",
+    "blob_sha": "156ffcaf64f4f8101692417248ba87cf080ec980",
+    "ecosystem": "npm",
+    "bytes": 131,
+    "names": [
+     "@deepseek-ai/schemastery",
+     "esbuild"
+    ]
+   },
+   {
+    "path": "macro memory 0.4mac适配改版/dsh-macro-memory-main/package.json",
+    "kind": "dep",
+    "blob_sha": "0145f1e722b094624edf2dc68e8b483250259956",
+    "ecosystem": "npm",
+    "bytes": 2412
+   },
+   {
     "path": "packages/macro-memory/package.json",
     "kind": "dep",
     "blob_sha": "a5bd5629f6c02c95334c2b729a26e039018cd53a",
     "ecosystem": "npm",
     "bytes": 2027
-   },
-   {
-    "path": "vendor/cosmokit/package.json",
-    "kind": "dep",
-    "blob_sha": "96029fafa0f6d4e66048b0eae3cb0350f7c3a7d8",
-    "ecosystem": "npm",
-    "bytes": 739
    },
    {
     "path": "vendor/dsh-memory-nebula/package.json",
@@ -17018,7 +17064,44 @@
     ]
    },
    {
-    "path": "vendor/schemastery/package.json",
+    "path": "macro memory 0.4mac适配改版/dsh-macro-memory-main/packages/macro-memory/package.json",
+    "kind": "dep",
+    "blob_sha": "a5bd5629f6c02c95334c2b729a26e039018cd53a",
+    "ecosystem": "npm",
+    "bytes": 2027
+   },
+   {
+    "path": "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/cosmokit/package.json",
+    "kind": "dep",
+    "blob_sha": "96029fafa0f6d4e66048b0eae3cb0350f7c3a7d8",
+    "ecosystem": "npm",
+    "bytes": 739
+   },
+   {
+    "path": "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/package.json",
+    "kind": "dep",
+    "blob_sha": "77be4505b2541e00e7e20ca72dcc9156195bd72b",
+    "ecosystem": "npm",
+    "bytes": 2253
+   },
+   {
+    "path": "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/meow-memory/package.json",
+    "kind": "dep",
+    "blob_sha": "a6e8344e7b0bb6df7faab76e711446edcf65eabb",
+    "ecosystem": "npm",
+    "bytes": 2131,
+    "names": [
+     "@deepseek-ai/schemastery",
+     "@deepseek-ai/dsh-llm"
+    ],
+    "dev": [
+     "@deepseek-ai/schemastery",
+     "esbuild",
+     "jsdom"
+    ]
+   },
+   {
+    "path": "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/schemastery/package.json",
     "kind": "dep",
     "blob_sha": "2152bdd7a86d45678721ae77c5281ac8ab575ce5",
     "ecosystem": "npm",
@@ -17027,6 +17110,13 @@
      "@standard-schema/spec",
      "@deepseek-ai/cosmokit"
     ]
+   },
+   {
+    "path": ".analysis/build-lab/stub/@deepseek-ai/dsh-llm/package.json",
+    "kind": "dep",
+    "blob_sha": "b5a2be80cbb172678dfbcfe1fba8256466771e67",
+    "ecosystem": "npm",
+    "bytes": 69
    },
    {
     "path": ".github/workflows/ci.yml",
@@ -17043,28 +17133,166 @@
   ],
   "clues": {
    "changelog": [
-    "docs/CHANGELOG.md"
+    "docs/CHANGELOG.md",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/docs/CHANGELOG.md"
    ],
    "readme_i18n": [
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/README.en.md",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/meow-memory/README.en.md",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/meow-memory/README.pt-br.md",
     "vendor/dsh-memory-nebula/README.en.md",
-    "vendor/meow-memory/README.en.md",
-    "vendor/meow-memory/README.pt-br.md"
+    "vendor/meow-memory/README.en.md"
    ],
    "docs_matrix": [
     "docs/CLAIMS-MATRIX.md"
    ],
    "paths": [
     "vendor/dsh-memory-nebula/lib/host/adapters/sqlite.js",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/lib/host/adapters/sqlite.js",
     "plugin-market/icon.png",
     "plugin-market/icon.svg",
     "plugin-market/index.cn.json",
     "plugin-market/index.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/plugin-market/icon.png",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/plugin-market/icon.svg",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/plugin-market/index.cn.json",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/plugin-market/index.json",
     "vendor/dsh-memory-nebula/lib/host/adapters/index.js",
     "vendor/dsh-memory-nebula/lib/host/adapters/ingest.js",
     "vendor/dsh-memory-nebula/lib/host/adapters/meow.js",
     "vendor/dsh-memory-nebula/lib/host/adapters/notes.js",
-    "vendor/dsh-memory-nebula/lib/host/adapters/util.js"
+    "vendor/dsh-memory-nebula/lib/host/adapters/util.js",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/lib/host/adapters/index.js",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/lib/host/adapters/ingest.js",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/lib/host/adapters/meow.js",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/lib/host/adapters/notes.js",
+    "macro memory 0.4mac适配改版/dsh-macro-memory-main/vendor/dsh-memory-nebula/lib/host/adapters/util.js"
    ]
+  },
+  "fail_count": 0
+ },
+ "EduNovaTeam/DeckRush": {
+  "fn": "EduNovaTeam/DeckRush",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-02T04:57:26Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-01",
+  "stars": 3,
+  "tree": {
+   "sha": "2104b951933a9ff084b3752917995cf8ec655546",
+   "etag": "W/\"c43d710aa1e5b2055635ef4a4d77e4979039e57682452a8e28c0716e85464fe4\"",
+   "truncated": false,
+   "path_count": 269,
+   "matched": [
+    "package.json",
+    "frontend/package.json",
+    ".github/workflows/check.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/test.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "cf4a264889ea322ecd753c221b3c1f3d30e6f0e4",
+    "ecosystem": "npm",
+    "bytes": 1724,
+    "dev": [
+     "@ai-sdk/openai-compatible",
+     "@eslint/js",
+     "@hono/node-server",
+     "@playwright/test",
+     "@types/node",
+     "ai",
+     "electron",
+     "electron-builder",
+     "esbuild",
+     "eslint",
+     "hono",
+     "pdf-lib",
+     "tsx",
+     "typescript",
+     "typescript-eslint",
+     "vitest",
+     "zod"
+    ]
+   },
+   {
+    "path": "frontend/package.json",
+    "kind": "dep",
+    "blob_sha": "9eebb4ca8d282d925b154e70c49f7ff397fd0395",
+    "ecosystem": "npm",
+    "bytes": 1427,
+    "names": [
+     "@vicons/ionicons5",
+     "@vscode/markdown-it-katex",
+     "@vue-office/docx",
+     "@vue-office/pptx",
+     "ai",
+     "axios",
+     "dompurify",
+     "highlight.js",
+     "katex",
+     "markdown-it",
+     "markdown-it-abbr",
+     "markdown-it-cjk-friendly",
+     "markdown-it-container",
+     "markdown-it-deflist",
+     "markdown-it-emoji",
+     "markdown-it-footnote",
+     "markdown-it-front-matter",
+     "markdown-it-ins",
+     "markdown-it-mark",
+     "markdown-it-sub",
+     "markdown-it-sup",
+     "markdown-it-task-lists",
+     "mermaid",
+     "modern-screenshot",
+     "naive-ui",
+     "pdfjs-dist",
+     "vfonts",
+     "vue",
+     "vue-i18n",
+     "vue-router"
+    ],
+    "dev": [
+     "@vitejs/plugin-vue",
+     "@vue/test-utils",
+     "jsdom",
+     "vite",
+     "vitest"
+    ]
+   },
+   {
+    "path": ".github/workflows/check.yml",
+    "kind": "ci",
+    "blob_sha": "9b3002b805ba6e9dbb46d8cef81cd64d491b0bd8",
+    "bytes": 1979
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "43ce1e6df8894f9d5e9bfd94b5fd1d313c6426f8",
+    "bytes": 4995
+   },
+   {
+    "path": ".github/workflows/test.yml",
+    "kind": "ci",
+    "blob_sha": "9693569c46465cd90c182349100498c565b5efe0",
+    "bytes": 2388
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [
+    "README_zh.md"
+   ],
+   "docs_matrix": [],
+   "paths": []
   },
   "fail_count": 0
  }
