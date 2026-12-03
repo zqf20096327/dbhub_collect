@@ -36607,5 +36607,2647 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "9b7908b65a60+2": {
+  "fn": "screentinker/screentinker",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " ScreenTinker dashboard showing online displays with playlist assignments"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    13,
+    4,
+    9,
+    [
+     " Live demo ·",
+     " API reference ·",
+     " Self-hosting guide ·",
+     " Discord ·",
+     " What's new in 2.1 (video)"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    20,
+    9,
+    16
+   ],
+   [
+    "replace",
+    20,
+    24,
+    16,
+    20,
+    [
+     "**Hosted version:** screentinker.com — free tier available, no credit card required.",
+     "**Guides:** What is digital signage? · Open-source digital signage · Self-hosting guide",
+     "**Community:** Discord",
+     "**What's new in 2.1:** watch the release video — every scene in it is a real ScreenTinker slide, played on a real ScreenTinker screen."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    28,
+    20,
+    24
+   ],
+   [
+    "replace",
+    28,
+    29,
+    24,
+    25,
+    [
+     "- **Slides** — a built-in slide editor: build decks of slides with templates, fields, and per-element entrance animations, an optional voiceover per slide and a music bed across the deck, then publish a deck straight to a playlist. (The 2.1 launch video is itself a ScreenTinker deck.)"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    33,
+    25,
+    29
+   ],
+   [
+    "replace",
+    33,
+    35,
+    29,
+    31,
+    [
+     "- **Live video & Talk** — optional WebRTC path via a go2rtc sidecar: sub-second live video of what a screen is actually playing (one screen watched by many dashboards without re-encoding), plus **Talk** — one-way announce or two-way intercom to a single screen, and one-way PA broadcast to a whole group or workspace, with an optional operator webcam shown fullscreen. Off by default and enabled per organization; an org can bring its own TURN/STUN. See `docs/live-video.md`",
+     "- **Live TV / IPTV & camera feeds** — play a **live stream on a screen** as an ordinary playlist item: an IPTV/TV channel over **HLS** (`.m3u8`, every player type), or an **RTSP** camera/NVR on native Android (lowest latency). On an Android TV box with an HDMI input (Fire TV Cube), the box's own **HDMI IN** plays as an item too: full screen or in a zone, with logos and lower-thirds layered on top. The screen opens the URL itself, so it can be a LAN address and the server never ingests or restreams it — a channel on 40 screens is 40 pulls from your source, not 40 through ScreenTinker. Capability-gated per transport, so a player only receives a stream it can decode. See `docs/live-playback.md`"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    31,
+    33
+   ],
+   [
+    "replace",
+    37,
+    40,
+    33,
+    36,
+    [
+     "- **Device-side REST** — make a **screen** perform an HTTP request from **its own network**, so a LAN target is reachable at all: a PLC, a sensor, a local Home Assistant on the shop's `192.168.x.x` that the ScreenTinker server has no route to. Nothing is proxied through the server. Up to 64 KiB of the response comes back for the dashboard to show. ⚠️ Only `http://`/`https://` — `file://` and `content://` are refused, because the boundary worth defending is not \"which host\" but \"is this still an HTTP fetch or has it become a local file read\". Cloud metadata addresses are refused too, a hostname that resolves to one is caught by re-checking and pinning the resolved address, and redirects are not followed. ⚠️ Deliberately **not** a mesh command: a hub must not be able to aim someone else's panel at addresses inside their private network. See `docs/android-troubleshooting.md`",
+     "- **Display power schedules** — blank the **screen** on a weekly clock (\"off 22:00–06:00, Mon–Fri\") to save backlight hours, per device or per group, with device-level overriding group-level as everywhere else. The panel keeps running the whole time — playlists, downloads, heartbeats and remote control all continue, and waking it is instant — so this is **not** the same as switching the device off, which ScreenTinker deliberately does not schedule (see `docs/android-troubleshooting.md`). Windows are evaluated **on the player** against its own timezone, so a screen sleeps and wakes on time with the network down. Android today; other players accept and store the schedule and report it as unsupported until their local evaluator lands",
+     "- **Widgets** — clocks, weather, RSS tickers, text/HTML, webpages, **social walls** (moderated posts from Instagram, Facebook, YouTube, X, Bluesky and Mastodon — see `docs/social-feeds.md`), and Directory Board (scrolling lobby tenant/room/staff directories with dark/light themes, category management, and anti-burn-in motion)"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    54,
+    36,
+    50
+   ],
+   [
+    "replace",
+    54,
+    55,
+    50,
+    51,
+    [
+     "- **Storage backends** — keep media on local disk (the default, unchanged), **Amazon S3 or any S3-compatible store** (MinIO, Garage, Ceph RGW, SeaweedFS, Cloudflare R2, Backblaze B2, Wasabi, DigitalOcean Spaces), or **Azure Blob** — instance-wide from env, or per organization so an MSP customer's media stays in their own account. Attach an existing bucket and import from it by reference or copy. Moving media between backends is live: files are copied and verified, both copies serve until you switch, and old copies are removed only when you say so — screens keep playing throughout. Players still just fetch a URL: a presigned link when the screen can reach the bucket, otherwise the server streams it, so air-gapped screens keep working. See `docs/storage.md`"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    61,
+    51,
+    57
+   ],
+   [
+    "replace",
+    61,
+    63,
+    57,
+    59,
+    [
+     "- **Public REST API** — scoped personal access tokens (`read` / `write` / `full`) over the same resources the dashboard uses, workspace-confined by construction. Documented as an OpenAPI 3.1 contract (`docs/openapi.yaml`) and browsable on any instance at `/docs` (served locally, no CDN, so it works air-gapped)",
+     "- **Node Mesh** — link ScreenTinker servers together so one dashboard can watch many. A site server reports upward to a hub over a consent-scoped link; a hub can relay content back down to a customer's server. Data flows up by default and nothing flows down uninvited: every write is a *request* the receiving server decides on against its own grant. See Node Mesh below"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    59,
+    60
+   ],
+   [
+    "replace",
+    64,
+    65,
+    60,
+    61,
+    [
+     "- **Embedded, E-Paper, Smart LED & RGB LCD Displays** — server-side renderer for low-power MCUs (ESP32-S3/C6/C3, Seeed Studio reTerminal Sticky & E-Series E1001–E1004, Seeed Studio XIAO Smart RGB LED strip & matrix controllers, Elecrow CrowPanel 4.3\" RGB LCD, Waveshare e-paper, SPI TFTs). Delivers pre-dithered 1-bit bitstreams, 4-level grayscale (`x-epd-gray4`), 6-color Spectra 6 (`x-epd-spectra6`), 16-level grayscale (`x-epd-gray16`), unquantized 24-bit RGB888 (`raw` for WS2812B/SK6812 LED matrices with dynamic parametric dimensions), 16-bit RGB565 (`raw` for high-color parallel/SPI LCDs), BMP, JPEG, or PNG over HTTP with ETag/304 caching, panel-stated orientation/rotation (`0°`/`90°`/`180°`/`270°`), battery & environmental telemetry (`SHT40` temp/humidity, USB/battery power source), diagnostic log uploads, and operator-started OTA firmware updates for Seeed panels from binaries this server hosts (SHA-256-verified). See `docs/embedded-renderer.md`"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    85,
+    61,
+    81
+   ],
+   [
+    "replace",
+    85,
+    86,
+    81,
+    82,
+    [
+     "|Role|Scope|Cap|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    82,
+    83
+   ],
+   [
+    "replace",
+    87,
+    93,
+    83,
+    89,
+    [
+     "|`platform_admin`|every workspace in the system|full read/write (via acting-as on workspaces they're not a direct member of)|",
+     "|`org_owner`|one organization|billing + delete + admin within all workspaces in the org|",
+     "|`org_admin`|one organization|admin within all workspaces in the org (no billing)|",
+     "|`workspace_admin`|one workspace|manage members, rename, full read/write|",
+     "|`workspace_editor`|one workspace|create/edit content, devices, playlists, schedules; no member changes|",
+     "|`workspace_viewer`|one workspace|read-only|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    111,
+    89,
+    107
+   ],
+   [
+    "replace",
+    111,
+    116,
+    107,
+    112,
+    [
+     "|Variable|Meaning|",
+     "|---|---|",
+     "|`MESH_ACCEPT_ENROLLMENT`|This server may host others (it can hand out pairing codes)|",
+     "|`MESH_ALLOW_UPLINK`|This server may report to another one|",
+     "|`MESH_MAX_DEPTH`|How deep a chain may be (default `2`)|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    139,
+    112,
+    135
+   ],
+   [
+    "replace",
+    139,
+    140,
+    135,
+    136,
+    [
+     "docs/scale-out.md."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    155,
+    136,
+    151
+   ],
+   [
+    "replace",
+    155,
+    156,
+    151,
+    152,
+    [
+     "the Roku guide."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    163,
+    152,
+    159
+   ],
+   [
+    "replace",
+    163,
+    164,
+    159,
+    160,
+    [
+     "signature, and it does self-update; see docs/webos-player.md. The"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    166,
+    160,
+    162
+   ],
+   [
+    "replace",
+    166,
+    167,
+    162,
+    163,
+    [
+     "a kiosk and it has not been certified on hardware; see docs/vega-player.md."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    178,
+    163,
+    174
+   ],
+   [
+    "replace",
+    178,
+    179,
+    174,
+    175,
+    [
+     " rather than crash-looping; see Upgrading to 3.0. `.nvmrc` pins the major."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    175,
+    178
+   ],
+   [
+    "replace",
+    182,
+    186,
+    178,
+    182,
+    [
+     " (`sudo apt-get install ffmpeg` / `brew install ffmpeg`). Without it, videos upload and",
+     " play fine but show no thumbnail in the content library. The Docker image includes it.",
+     " The server logs a `[MEDIA]` line at startup telling you whether it was found, and",
+     " backfills missing thumbnails automatically once ffmpeg appears after a restart."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    187,
+    182,
+    183
+   ],
+   [
+    "replace",
+    187,
+    189,
+    183,
+    185,
+    [
+     " The Docker image does not include them; see Broadcast streaming in Docker",
+     " for the small \"-av\" image that adds them, or install them on the host for a systemd install."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    192,
+    185,
+    188
+   ],
+   [
+    "replace",
+    192,
+    193,
+    188,
+    189,
+    [
+     "**Docker** is the simplest way to run it: see Running ScreenTinker with Docker for compose, HTTPS, the Android APK, backups and upgrades. From source:"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    211,
+    189,
+    207
+   ],
+   [
+    "replace",
+    211,
+    212,
+    207,
+    208,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    208,
+    209
+   ],
+   [
+    "replace",
+    213,
+    254,
+    209,
+    250,
+    [
+     "|`PORT`|HTTP port|`3001`|",
+     "|`HTTPS_PORT`|HTTPS port (used when SSL certs are present)|`3443`|",
+     "|`NODE_ENV`|Runtime env (`production` enables Express production optimizations + stricter error handling)|_(none)_|",
+     "|`SELF_HOSTED`|First user gets all features unlocked|`false`|",
+     "|`OUTBOUND_ALLOW_HOSTS`|Hosts, `*.suffixes`, IPs or CIDRs that calendars, data sources, webhooks, OIDC and AI may reach on a private network (refused by default). Cloud metadata stays blocked. See Outbound requests.|_(none)_|",
+     "|`OUTBOUND_ALLOW_PRIVATE`|Open every private-network range at once (single-tenant installs)|`false`|",
+     "|`HIDE_BILLING`|Hide the Subscription nav item + billing view; `#/billing` redirects to the dashboard (UI-only, opt-in)|`false`|",
+     "|`DISABLE_REGISTRATION`|Block new account creation (including OAuth auto-signup). First-user setup on an empty DB is still allowed.|`false`|",
+     "|`DISABLE_HOMEPAGE`|Redirect `/` to `/app` instead of serving the marketing landing page. For internal-only self-hosted deployments.|`false`|",
+     "|`VIEW_ONLY_ENABLED`|View-only display links (`/view/<token>`). Each display is still off until a workspace admin turns it on. `false` removes the feature from the instance — see View-only display access.|`true` when `SELF_HOSTED=true`, else `false`|",
+     "|`VIEW_TRUSTED_PROXIES`|Comma-separated proxy addresses/CIDRs whose `X-Forwarded-For` the view-only **network** check and the trusted networks fence believe. `cloudflare` stands for Cloudflare's published ranges. Unset = only the TCP peer counts.|unset|",
+     "|`LAN_FENCE`|Self-hosted only: accept login-free writes (triggers, inbound hooks, room displays, staff links) only from these networks. Comma-separated CIDRs, addresses, `private` or `loopback`. Ignored on a hosted server, where each workspace sets its own. See Trusted networks.|unset (off)|",
+     "|`LAN_FENCE_SCOPES`|Which families `LAN_FENCE` covers: any of `screens`, `automation`, `staff`, `visitors`.|`screens,automation,staff`|",
+     "|`WIFI_ALLOW_INSECURE`|Send screens their Wi-Fi passwords over a connection that is **not** HTTPS. ⚠️ Only for an install on a LAN you trust end to end; logged at every start. See Wi-Fi networks of a screen.|`false`|",
+     "|`APP_URL`|Your public URL (used for Stripe callbacks and invite-accept URLs in emailed invites)|_(none)_|",
+     "|`JWT_SECRET`|JWT signing key, also the source of the key that encrypts saved secrets. Auto-generated into `certs/.jwt_secret` if not set. ⚠️ Changing it later signs everyone out and makes saved secrets unreadable; the server warns at boot if it changed.|_(auto)_|",
+     "|`SSL_CERT`|Path to SSL certificate|`server/certs/cert.pem`|",
+     "|`SSL_KEY`|Path to SSL private key|`server/certs/key.pem`|",
+     "|`PING_INTERVAL`|Socket.IO Engine.IO ping interval (ms). Raise for slow TV WebKits that miss pongs under decode load.|`30000`|",
+     "|`PING_TIMEOUT`|Socket.IO Engine.IO pong wait (ms). Lower = faster dead-socket detection; higher = more forgiving of laggy clients.|`30000`|",
+     "|`HEARTBEAT_INTERVAL`|App-level offline-checker frequency (ms). How often the server sweeps the device list looking for stale heartbeats.|`10000`|",
+     "|`HEARTBEAT_TIMEOUT`|How long without an app-level heartbeat (ms) before marking a device offline. Raise for slow/jittery networks.|`45000`|",
+     "|`RATE_LIMIT_BACKSTOP`|Global abuse backstop: requests per minute allowed for ONE credential (dashboard session, API token, device token), wherever it connects from. Sits above the per-endpoint limits (login, uploads, MCP...), which are unchanged. Static assets, content downloads, `/download/*` and socket.io are never counted. `0` turns the backstop off entirely.|`6000`|",
+     "|`RATE_LIMIT_BACKSTOP_ANON`|The same backstop for requests with no credential: per minute, per client IP, or per IP + device for player requests that name their device (`?device=`, `?device_id=`). Many panels behind one NAT do not share a bucket once they carry a token or device id. `0` stops limiting anonymous requests (credentialed ones still use `RATE_LIMIT_BACKSTOP`). A 429 carries `Retry-After` and `RateLimit` headers.|`6000`|",
+     "|`RATE_LIMIT_CONTENT`|Content-library writes per minute, per client IP and endpoint: moving, renaming, tagging, deleting and starting an upload. Reads and the chunks of an upload already in progress are not counted. Raise it if several people behind one NAT do bulk library work and see \"Too many requests, try again later\". `0` turns this limit off (`RATE_LIMIT_BACKSTOP` still applies).|`30`|",
+     "|`RATE_LIMIT_UPLOAD_CHUNKS`|Requests per minute, per client IP, for uploads already in progress (each 1 MB chunk is one request, sent one after another). The default is about 20 MB/s per IP, which a fast LAN upload can exceed: raise it, or `0` to turn this limit off (`RATE_LIMIT_BACKSTOP` still applies). Starting an upload counts against `RATE_LIMIT_CONTENT`, not this.|`1200`|",
+     "|`MAX_FILE_SIZE`|Largest upload the server will accept. Bytes, or a suffix (`2GB`, `1500MB`). **A reverse proxy caps this independently** — see below.|`500MB`|",
+     "|`COMMAND_QUEUE_TTL_MS`|How long the server holds commands and playlist-updates for a device that's offline at emit time (ms). Flushed in order on reconnect within this window; dropped past TTL.|`30000`|",
+     "|`OTA_ALLOW_MANAGED_DEVICES`|Let Android players self-update even when an MDM/DPC owns the device. Off by default — see below before enabling.|`0`|",
+     "|`MESH_ACCEPT_ENROLLMENT`|Let other ScreenTinker servers report to this one. Off means the hub API is not mounted at all — see Node Mesh.|`false`|",
+     "|`MESH_ALLOW_UPLINK`|Let this server report to another one.|`false`|",
+     "|`MESH_MAX_DEPTH`|Longest chain of linked servers.|`2`|",
+     "|`MESH_MIN_NODE_VERSION`|Oldest peer version this server will pair with.|`2.0.0-0`|",
+     "|`PRIMARY_URL`|On a replica: where writes for copied workspaces are forwarded. No default — unset, a replica is read-only. See Scale-out.|unset|",
+     "|`PRIMARY_REDIRECT`|Answer those writes with a `307` to `PRIMARY_URL` instead of proxying. Only behind one load balancer.|`false`|",
+     "|`MCP_CORS_ORIGINS`|Browser origins allowed to call `/mcp` cross-origin, comma-separated (e.g. `http://localhost:6274` for the MCP Inspector in direct mode). Unset means no CORS on `/mcp`; native and server-side MCP clients need none.|unset|",
+     "|`SERVER_FOLDER_ROOTS`|On-premises only: folders on this server's disk (typically a mounted Windows/SMB share) that can be synced into a library, comma-separated, optionally labelled (`Signage=/mnt/signage`). ⚠️ Every workspace on the server can pick folders under them: leave unset on a multi-tenant server. Each must be a mount point unless `SERVER_FOLDER_REQUIRE_MOUNT=false`. See Media from an SMB share.|unset|",
+     "|`PLUGINS_ENABLED`|Load the plugin system (widget types, data-source resolvers, optional routes). Off by default and invisible — see Plugins.|unset|",
+     "|`PLUGINS_DIR`|Operator-installed plugins. Survives `git pull`.|`$DATA_DIR/plugins`|",
+     "|`PLUGIN_INBOX_DIR`|Quarantine for uploaded plugin zips. Not a plugin root.|`$DATA_DIR/plugin-inbox`|",
+     "|`BUNDLED_PLUGINS_DIR`|Read-only sample plugins shipped with the app.|`plugins/` in the repo|"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    270,
+    250,
+    266
+   ],
+   [
+    "replace",
+    270,
+    273,
+    266,
+    269,
+    [
+     " the MDM has delegated `DELEGATION_PACKAGE_INSTALLATION` to it, Android still raises a confirm",
+     " dialog that somebody (or an accessibility service) has to accept. If installs are failing *with*",
+     " an MDM present, delegating that scope is usually the real fix — not this flag."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    269,
+    270
+   ],
+   [
+    "replace",
+    274,
+    275,
+    270,
+    271,
+    [
+     " `allow_managed` honour it. Older players keep standing down regardless."
+    ]
+   ],
+   [
+    "equal",
+    275,
+    282,
+    271,
+    278
+   ],
+   [
+    "replace",
+    282,
+    283,
+    278,
+    279,
+    [
+     " self-update, by design."
+    ]
+   ],
+   [
+    "equal",
+    283,
+    285,
+    279,
+    281
+   ],
+   [
+    "replace",
+    285,
+    286,
+    281,
+    282,
+    [
+     " things, on purpose:"
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    282,
+    283
+   ],
+   [
+    "replace",
+    287,
+    295,
+    283,
+    291,
+    [
+     " - After **3** failed installs the display **flags itself as needing attention** in the dashboard.",
+     " A human is demonstrably required by then, so it says so early rather than at the end.",
+     " - It **keeps retrying anyway**, up to 40 attempts. Attempts after the first are close to free —",
+     " the APK is downloaded and signature-checked once and then reused from cache, so retry number",
+     " twelve pulls no bytes.",
+     " - Past that it settles to about **one attempt a day**, indefinitely. It never gives up for good,",
+     " and a new version clears the count — so a display stuck for a week still picks up the next",
+     " release on its own."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    291,
+    292
+   ],
+   [
+    "replace",
+    296,
+    297,
+    292,
+    293,
+    [
+     " The flag is what to watch for. Silence is not the signal."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    310,
+    293,
+    306
+   ],
+   [
+    "replace",
+    310,
+    311,
+    306,
+    307,
+    [
+     " `ScreenTinker.apk` — `/data/` in a container, or the install root)."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    307,
+    308
+   ],
+   [
+    "replace",
+    312,
+    316,
+    308,
+    312,
+    [
+     " the version — e.g. `1.9.27-rc1`. This is required. The server cannot read the version out of an",
+     " APK cheaply, and advertising a version that does not match the bytes it serves is how update",
+     " loops start, so **a beta with no declared version is ignored entirely** and opted-in displays",
+     " keep getting the stable build."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    338,
+    312,
+    334
+   ],
+   [
+    "replace",
+    338,
+    339,
+    334,
+    335,
+    [
+     " in order to *clear* it, change the playlist after re-pairing rather than before."
+    ]
+   ],
+   [
+    "equal",
+    339,
+    340,
+    335,
+    336
+   ],
+   [
+    "replace",
+    340,
+    344,
+    336,
+    340,
+    [
+     " be defeatable by deleting the display and pairing again. Use **Unblock** — that clears the stored",
+     " block as well as the live one. (Before 1.9.25, Unblock only cleared the live one and the block came",
+     " back on the next re-pair; if you have a display that refuses to pair for no visible reason, unblock",
+     " it once on this version.)"
+    ]
+   ],
+   [
+    "equal",
+    344,
+    352,
+    340,
+    348
+   ],
+   [
+    "replace",
+    352,
+    353,
+    348,
+    349,
+    [
+     " default is 1MB, and a typical signage deployment sets 500M. Raise it to match:"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    359,
+    349,
+    355
+   ],
+   [
+    "replace",
+    359,
+    361,
+    355,
+    357,
+    [
+     " 413 at the edge, before your server is involved. Large uploads need a plan that allows them,",
+     " or a route that bypasses the proxy."
+    ]
+   ],
+   [
+    "equal",
+    361,
+    375,
+    357,
+    371
+   ],
+   [
+    "replace",
+    375,
+    376,
+    371,
+    372,
+    [
+     "enable + restart still required. See **docs/plugins.md**. Bundled samples:"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    384,
+    372,
+    380
+   ],
+   [
+    "replace",
+    384,
+    385,
+    380,
+    381,
+    [
+     "**docs/local-ai-setup.md**."
+    ]
+   ],
+   [
+    "equal",
+    385,
+    388,
+    381,
+    384
+   ],
+   [
+    "replace",
+    388,
+    389,
+    384,
+    385,
+    [
+     "Off by default. With a go2rtc sidecar and a"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    402,
+    385,
+    398
+   ],
+   [
+    "replace",
+    402,
+    403,
+    398,
+    399,
+    [
+     "**docs/live-video.md**."
+    ]
+   ],
+   [
+    "equal",
+    403,
+    404,
+    399,
+    400
+   ],
+   [
+    "replace",
+    404,
+    405,
+    400,
+    401,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    405,
+    406,
+    401,
+    402
+   ],
+   [
+    "replace",
+    406,
+    412,
+    402,
+    408,
+    [
+     "|`LIVE_VIDEO_ENABLED`|Master switch for live video. Also enable per workspace + per device.|`false`|",
+     "|`TALK_ENABLED`|Master switch for Talk (voice intercom / PA). Then enable per organization under Admin → Organizations.|`false`|",
+     "|`GO2RTC_URL`|The sidecar's API, reached over the compose network only (never exposed to the browser).|`http://go2rtc:1984`|",
+     "|`GO2RTC_API_TOKEN`|Shared secret if you protect go2rtc's API; must match `go2rtc.yaml`.|_(none)_|",
+     "|`GO2RTC_STUN_URLS`|Comma-separated STUN servers; a public STUN helps most NATs.|`stun:stun.l.google.com:19302`|",
+     "|`GO2RTC_TURN_URL` / `_USER` / `_PASS`|TURN relay, only needed when UDP 8555 and host candidates are both unreachable.|_(none)_|"
+    ]
+   ],
+   [
+    "equal",
+    412,
+    421,
+    408,
+    417
+   ],
+   [
+    "replace",
+    421,
+    422,
+    417,
+    418,
+    [
+     "VP8/VP9-capable image in `docker/go2rtc-vp8/` (a"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    429,
+    418,
+    425
+   ],
+   [
+    "replace",
+    429,
+    430,
+    425,
+    426,
+    [
+     "1. Create a Stripe account"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    432,
+    426,
+    428
+   ],
+   [
+    "replace",
+    432,
+    436,
+    428,
+    432,
+    [
+     " - `checkout.session.completed`",
+     " - `customer.subscription.updated`",
+     " - `customer.subscription.deleted`",
+     " - `invoice.payment_failed`"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    442,
+    432,
+    438
+   ],
+   [
+    "replace",
+    442,
+    443,
+    438,
+    439,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    439,
+    440
+   ],
+   [
+    "replace",
+    444,
+    447,
+    440,
+    443,
+    [
+     "|`STRIPE_SECRET_KEY`|Your Stripe secret key (`sk_live_...` or `sk_test_...`)|",
+     "|`STRIPE_WEBHOOK_SECRET`|Webhook signing secret (`whsec_...`)|",
+     "|`APP_URL`|Your public URL (e.g. `https://signage.yourcompany.com`)|"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    465,
+    443,
+    461
+   ],
+   [
+    "replace",
+    465,
+    466,
+    461,
+    462,
+    [
+     "> **Setting it up?** **docs/sso-setup.md** is the step-by-step guide — Google and"
+    ]
+   ],
+   [
+    "equal",
+    466,
+    490,
+    462,
+    486
+   ],
+   [
+    "replace",
+    490,
+    491,
+    486,
+    487,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    491,
+    492,
+    487,
+    488
+   ],
+   [
+    "replace",
+    492,
+    497,
+    488,
+    493,
+    [
+     "|`GOOGLE_CLIENT_ID`|OAuth 2.0 client ID from Google Cloud Console|",
+     "|`GOOGLE_CLIENT_SECRET`|Optional — PKCE means a public client works|",
+     "|`MICROSOFT_CLIENT_ID`|Application (client) ID from the Azure portal|",
+     "|`MICROSOFT_TENANT_ID`|**Your tenant GUID — required.** `common`/`organizations` are refused|",
+     "|`MICROSOFT_CLIENT_SECRET`|Required in practice — register the redirect URI under the **Web** platform, which Entra treats as a confidential client. A **SPA** registration is rejected at the token endpoint, because this exchange runs server-side and sends no browser `Origin`|"
+    ]
+   ],
+   [
+    "equal",
+    497,
+    509,
+    493,
+    505
+   ],
+   [
+    "replace",
+    509,
+    510,
+    505,
+    506,
+    [
+     "nOAuth: any tenant admin can set an arbitrary, unverified"
+    ]
+   ],
+   [
+    "equal",
+    510,
+    520,
+    506,
+    516
+   ],
+   [
+    "replace",
+    520,
+    524,
+    516,
+    517,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    524,
+    655,
+    517,
+    648
+   ],
+   [
+    "replace",
+    655,
+    656,
+    648,
+    649,
+    [
+     " password that is going to be refused and then send them to reset it;"
+    ]
+   ],
+   [
+    "equal",
+    656,
+    657,
+    649,
+    650
+   ],
+   [
+    "replace",
+    657,
+    658,
+    650,
+    651,
+    [
+     " because the page must not tell a user to fix a credential that is not the problem;"
+    ]
+   ],
+   [
+    "equal",
+    658,
+    659,
+    651,
+    652
+   ],
+   [
+    "replace",
+    659,
+    662,
+    652,
+    655,
+    [
+     " Microsoft. Those belong to the operator and are not domain-restricted, so leaving them available",
+     " would be a side door straight past the customer's MFA — blocking passwords while leaving",
+     " \"Continue with Google\" is not requiring single sign-on, it is renaming the bypass."
+    ]
+   ],
+   [
+    "equal",
+    662,
+    696,
+    655,
+    689
+   ],
+   [
+    "replace",
+    696,
+    697,
+    689,
+    690,
+    [
+     " are rolling back because something is already wrong;"
+    ]
+   ],
+   [
+    "equal",
+    697,
+    698,
+    690,
+    691
+   ],
+   [
+    "replace",
+    698,
+    700,
+    691,
+    693,
+    [
+     " uses the built-in `node:sqlite` where the Node has it, and otherwise stops with \"upgrade Node\"",
+     " instead of letting the module crash the process."
+    ]
+   ],
+   [
+    "equal",
+    700,
+    701,
+    693,
+    694
+   ],
+   [
+    "replace",
+    701,
+    705,
+    694,
+    698,
+    [
+     " new release's lockfile arrives but its packages do not. Without the version check the server ran",
+     " on the old ones, and with them the old security bugs; now it updates them on that first restart.",
+     " It runs `npm install --omit=dev` on a production tree and leaves a developer's dev packages",
+     " alone. If the service user has no writable home, npm's cache goes in `.npm-cache` beside `server/`."
+    ]
+   ],
+   [
+    "equal",
+    705,
+    713,
+    698,
+    706
+   ],
+   [
+    "replace",
+    713,
+    714,
+    706,
+    707,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    714,
+    715,
+    707,
+    708
+   ],
+   [
+    "replace",
+    715,
+    716,
+    708,
+    709,
+    [
+     "|`EMAIL_TRANSPORT`|`graph` (Microsoft Graph) or `smtp` (any mail server)|`graph`|"
+    ]
+   ],
+   [
+    "equal",
+    716,
+    723,
+    709,
+    716
+   ],
+   [
+    "replace",
+    723,
+    724,
+    716,
+    717,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    724,
+    725,
+    717,
+    718
+   ],
+   [
+    "replace",
+    725,
+    730,
+    718,
+    723,
+    [
+     "|`GRAPH_TENANT_ID`|Microsoft Azure AD tenant ID|",
+     "|`GRAPH_CLIENT_ID`|Azure AD app registration client ID|",
+     "|`GRAPH_CLIENT_SECRET`|Azure AD app registration client secret|",
+     "|`GRAPH_SENDER_EMAIL`|Mailbox to send from (must be a valid mailbox or alias in the tenant)|",
+     "|`GRAPH_SENDER_NAME`|Display name shown in the email `From` field (defaults to `ScreenTinker`)|"
+    ]
+   ],
+   [
+    "equal",
+    730,
+    742,
+    723,
+    735
+   ],
+   [
+    "replace",
+    742,
+    743,
+    735,
+    736,
+    [
+     "Send via any standard mail server (Postfix, Gmail, Mailgun, SendGrid, a corporate relay, …) using nodemailer. Ideal for self-hosters without an Azure/M365 setup."
+    ]
+   ],
+   [
+    "equal",
+    743,
+    744,
+    736,
+    737
+   ],
+   [
+    "replace",
+    744,
+    745,
+    737,
+    738,
+    [
+     "|Variable|Description|Default|"
+    ]
+   ],
+   [
+    "equal",
+    745,
+    746,
+    738,
+    739
+   ],
+   [
+    "replace",
+    746,
+    752,
+    739,
+    745,
+    [
+     "|`SMTP_HOST`|Mail server hostname (e.g. `mail.example.com`)|_(required)_|",
+     "|`SMTP_PORT`|Port — `587` for STARTTLS, `465` for implicit TLS|_(required)_|",
+     "|`SMTP_SECURE`|`true` = implicit TLS (465); `false` = STARTTLS (587)|`false`|",
+     "|`SMTP_USER`|Auth username. Omit (with `SMTP_PASSWORD`) for an unauthenticated relay|_(none)_|",
+     "|`SMTP_PASSWORD`|Auth password. Required **if** `SMTP_USER` is set|_(none)_|",
+     "|`SMTP_FROM`|From address — `Name <addr@example.com>` or `addr@example.com`|_(required; falls back to `SMTP_USER`)_|"
+    ]
+   ],
+   [
+    "equal",
+    752,
+    759,
+    745,
+    752
+   ],
+   [
+    "replace",
+    759,
+    763,
+    752,
+    753,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    763,
+    771,
+    753,
+    761
+   ],
+   [
+    "replace",
+    771,
+    772,
+    761,
+    762,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    772,
+    773,
+    762,
+    763
+   ],
+   [
+    "replace",
+    773,
+    774,
+    763,
+    764,
+    [
+     "|`GRAPH_DEV_RESTRICT_TO`|Comma-separated allow-list of recipient emails (applies to **both** transports). When set, sends to addresses **not** in the list are suppressed (logged but never delivered).|"
+    ]
+   ],
+   [
+    "equal",
+    774,
+    783,
+    764,
+    773
+   ],
+   [
+    "replace",
+    783,
+    784,
+    773,
+    774,
+    [
+     "> **Running one day to day?** **docs/operations.md** is the runbook —"
+    ]
+   ],
+   [
+    "equal",
+    784,
+    796,
+    774,
+    786
+   ],
+   [
+    "replace",
+    796,
+    856,
+    786,
+    787,
+    [
+     "…（60 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    856,
+    868,
+    787,
+    799
+   ],
+   [
+    "replace",
+    868,
+    892,
+    799,
+    800,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    892,
+    897,
+    800,
+    805
+   ],
+   [
+    "replace",
+    897,
+    898,
+    805,
+    806,
+    [
+     "`X-Content-Type-Options`, etc. via helmet, and manages them"
+    ]
+   ],
+   [
+    "equal",
+    898,
+    924,
+    806,
+    832
+   ],
+   [
+    "replace",
+    924,
+    930,
+    832,
+    833,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    930,
+    940,
+    833,
+    843
+   ],
+   [
+    "replace",
+    940,
+    944,
+    843,
+    844,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    944,
+    1016,
+    844,
+    916
+   ],
+   [
+    "replace",
+    1016,
+    1022,
+    916,
+    917,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1022,
+    1050,
+    917,
+    945
+   ],
+   [
+    "replace",
+    1050,
+    1056,
+    945,
+    951,
+    [
+     " - **Android TV / tablets**: Download the APK from your instance (`/download/apk`) or build it from source (see above)",
+     " - **Raspberry Pi**: `curl -sSL https://your-instance/scripts/raspberry-pi-setup.sh | sudo bash` (see Raspberry Pi notes)",
+     " - **Debian 13 (headless)**: `curl -sSL https://your-instance/scripts/debian-13-setup.sh | sudo bash`",
+     " - **Windows**: Run the setup script from `scripts/windows-setup.bat`",
+     " - **Samsung Tizen TV / signage**: point the TV's URL Launcher (or browser) at `https://your-instance/player` - no signing needed. For an installed native app, see tizen/README.md",
+     " - **Any browser**: Open `https://your-instance/player` in kiosk/fullscreen mode"
+    ]
+   ],
+   [
+    "equal",
+    1056,
+    1093,
+    951,
+    988
+   ],
+   [
+    "replace",
+    1093,
+    1097,
+    988,
+    992,
+    [
+     " `<openbox_config/>`, and labwc ignores *every* keybinding while that root is there",
+     " (labwc#3190) — with no error to say so. The",
+     " installer replaces that stub (keeping a `.screentinker-bak`) and merges into a real",
+     " `<labwc_config>` rather than overwriting it."
+    ]
+   ],
+   [
+    "equal",
+    1097,
+    1098,
+    992,
+    993
+   ],
+   [
+    "replace",
+    1098,
+    1100,
+    993,
+    995,
+    [
+     " writing the file while a session is running does nothing until one or the other happens. The",
+     " installer attempts `--reconfigure` and the reboot it asks for at the end covers the rest."
+    ]
+   ],
+   [
+    "equal",
+    1100,
+    1136,
+    995,
+    1031
+   ],
+   [
+    "replace",
+    1136,
+    1137,
+    1031,
+    1032,
+    [
+     "> docs/android-troubleshooting.md."
+    ]
+   ],
+   [
+    "equal",
+    1137,
+    1157,
+    1032,
+    1052
+   ],
+   [
+    "replace",
+    1157,
+    1163,
+    1052,
+    1053,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1163,
+    1169,
+    1053,
+    1059
+   ],
+   [
+    "replace",
+    1169,
+    1170,
+    1059,
+    1060,
+    [
+     "**Reporting issues:** GitHub Issues for bugs and feature requests, or drop into Discord for quick questions and feedback."
+    ]
+   ],
+   [
+    "equal",
+    1170,
+    1179,
+    1060,
+    1069
+   ],
+   [
+    "replace",
+    1179,
+    1194,
+    1069,
+    1070,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1194,
+    1207,
+    1070,
+    1083
+   ],
+   [
+    "replace",
+    1207,
+    1216,
+    1083,
+    1084,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1216,
+    1217,
+    1084,
+    1085
+   ],
+   [
+    "replace",
+    1217,
+    1219,
+    1085,
+    1086,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "d52e860a5133+2": {
+  "fn": "Simon-He95/foreman",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Foreman — control plane for coding-agent fleets"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "English · 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    13,
+    6,
+    11,
+    [
+     "CI",
+     "npm",
+     "License: MIT",
+     "Node",
+     "Status: 1.9"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    22,
+    11,
+    20
+   ],
+   [
+    "replace",
+    22,
+    23,
+    20,
+    21,
+    [
+     "Foreman dashboard"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    29,
+    21,
+    27
+   ],
+   [
+    "replace",
+    29,
+    30,
+    27,
+    28,
+    [
+     " They do not create a task or a review thread."
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    28,
+    29
+   ],
+   [
+    "replace",
+    31,
+    33,
+    29,
+    31,
+    [
+     " conclusion-first delivery report. When delivery reporting is active, the",
+     " terminal status receipt is suppressed instead of competing with the answer."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    31,
+    32
+   ],
+   [
+    "replace",
+    34,
+    37,
+    32,
+    35,
+    [
+     " operations, and explicit `--review` requests get an independent acceptance",
+     " pass. Simple lookups, messages, and Q&A do not. Review is an internal/admin",
+     " thread; users see the verdict and evidence in the report, not raw JSON."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    35,
+    36
+   ],
+   [
+    "replace",
+    38,
+    39,
+    36,
+    37,
+    [
+     " verdict, reused/run/skipped check counts, and the next step."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    43,
+    37,
+    41
+   ],
+   [
+    "replace",
+    43,
+    45,
+    41,
+    43,
+    [
+     " new requests, keeps the queue moving, and summarizes the whole fleet in one",
+     " conversation."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    43,
+    44
+   ],
+   [
+    "replace",
+    46,
+    49,
+    44,
+    47,
+    [
+     " compiler, not a worker. Workspace, routing, contracts, and review are",
+     " deterministic control-plane work; use a strong worker where depth is needed.",
+     " See the Main Run contract."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    47,
+    48
+   ],
+   [
+    "replace",
+    50,
+    52,
+    48,
+    50,
+    [
+     " artifacts, and event trails live in the ledger. The master looks up details on",
+     " demand; users do not need to open each task thread."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    53,
+    50,
+    51
+   ],
+   [
+    "replace",
+    53,
+    54,
+    51,
+    52,
+    [
+     " can create/bind the master in one click instead of making you wire it by hand."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    52,
+    53
+   ],
+   [
+    "replace",
+    55,
+    56,
+    53,
+    54,
+    [
+     " the process does not forget what was running."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    54,
+    55
+   ],
+   [
+    "replace",
+    57,
+    58,
+    55,
+    56,
+    [
+     " `POST /api/tasks`) makes retries/double-clicks return the existing task."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    56,
+    57
+   ],
+   [
+    "replace",
+    59,
+    61,
+    57,
+    59,
+    [
+     " T3 threads are reconciled and marked `lost` rather than silently restarted;",
+     " terminal history is kept unless explicitly pruned."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    59,
+    60
+   ],
+   [
+    "replace",
+    62,
+    64,
+    60,
+    62,
+    [
+     " you get one start message and one conclusion-first delivery report, not a",
+     " terminal status receipt plus a thread to babysit."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    62,
+    63
+   ],
+   [
+    "replace",
+    65,
+    67,
+    63,
+    65,
+    [
+     " claim without an `add_task` confirmation is surfaced as a warning. Recurring",
+     " checks are registered as durable watches, not long-lived worker loops."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    65,
+    66
+   ],
+   [
+    "replace",
+    68,
+    69,
+    66,
+    67,
+    [
+     " task-aware update path; no silent hot replacement of running work."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    67,
+    68
+   ],
+   [
+    "replace",
+    70,
+    74,
+    68,
+    72,
+    [
+     " conclusion-first report in the main conversation, including evidence and",
+     " review state; the terminal receipt is folded into that report rather than",
+     " becoming a competing status message. The user does not have to ask a second",
+     " time. See delivery."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    72,
+    73
+   ],
+   [
+    "replace",
+    75,
+    77,
+    73,
+    75,
+    [
+     " and dashboard use the full state card, while the leader gets a compact,",
+     " budgeted version."
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    75,
+    76
+   ],
+   [
+    "replace",
+    78,
+    79,
+    76,
+    77,
+    [
+     " artifact, an artifact marker, or a git diff."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    77,
+    78
+   ],
+   [
+    "replace",
+    80,
+    82,
+    78,
+    80,
+    [
+     " changes are snapshotted without touching your checkout; read-only tasks stay",
+     " visible in the main checkout. See workspace isolation."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    80,
+    81
+   ],
+   [
+    "replace",
+    83,
+    92,
+    81,
+    90,
+    [
+     " high-risk operations, or explicit `--review`) get an independent acceptance",
+     " review by default. Simple issue creation, messages, read-only lookups, and",
+     " Q&A skip it; an external action is not promoted to review just because",
+     " workspace isolation created a worktree for it. Acceptance criteria alone do",
+     " not create a second thread. A pass becomes `done`; a fail or subjective",
+     " outcome becomes one `blocked` task with a summary and findings. Review",
+     " threads are internal/admin views and are not linked from user notifications;",
+     " the delivery report contains the verdict and evidence. See",
+     " the review gate."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    90,
+    91
+   ],
+   [
+    "replace",
+    93,
+    97,
+    91,
+    95,
+    [
+     " fresh one-shot tasks, never a worker that sleeps for 24 hours. Create, change",
+     " cadence (10m → 20m), pause, resume, or cancel in one master sentence; the",
+     " `foreman watch` CLI is optional administration. See",
+     " watches."
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    95,
+    96
+   ],
+   [
+    "replace",
+    98,
+    101,
+    96,
+    99,
+    [
+     " a compact result, acceptance verdict, workspace, and review evidence; full",
+     " review detail stays queryable in the ledger. The complete path from request to",
+     " notification is in the delivery flow."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    99,
+    100
+   ],
+   [
+    "replace",
+    102,
+    105,
+    100,
+    103,
+    [
+     " policy (`AGENTS.md`), and test gates into one criterion map. Fresh focused",
+     " evidence is reused, and the full suite is not re-run by default. See",
+     " acceptance deduplication."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    103,
+    104
+   ],
+   [
+    "replace",
+    106,
+    107,
+    104,
+    105,
+    [
+     " debugging, but the one-session experience does not depend on navigating them."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    105,
+    108
+   ],
+   [
+    "replace",
+    110,
+    111,
+    108,
+    109,
+    [
+     "Foreman is not another agent runtime. T3 Code is the"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    127,
+    109,
+    125
+   ],
+   [
+    "replace",
+    127,
+    128,
+    125,
+    126,
+    [
+     " parent run is active."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    126,
+    127
+   ],
+   [
+    "replace",
+    129,
+    131,
+    127,
+    129,
+    [
+     " approvals, checkpointed steps, retries, and concurrency pools. Depending on the",
+     " T3 build they may be lab-gated; enable them in Settings → Labs → Workflows."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    136,
+    129,
+    134
+   ],
+   [
+    "replace",
+    136,
+    150,
+    134,
+    148,
+    [
+     "|Question|T3 native|Foreman|",
+     "|---|---|---|",
+     "|How do I spawn an agent?|Start a thread or `delegate_task` inside a parent run|Same T3 execution, behind a durable queue with priorities|",
+     "|How do I run a known multi-step pipeline?|Native Workflows|Defers to T3 Workflows; not a workflow engine|",
+     "|How do I check a PR every ten minutes?|Native Workflows (if enabled)|`create_watch` → one-shot task per tick, with normal receipts|",
+     "|Where do I see one fleet-wide conversation?|Each thread has its own conversation|One long-lived master session is the interface|",
+     "|Where is an earlier discussion?|Read that thread's history|Ask the master; it can search the durable SQLite chat history|",
+     "|Where do I track ad-hoc work over time?|Thread list and run state|SQLite ledger: queued/running/blocked/done/failed/lost, attempts, leases|",
+     "|What happens after a crash or silence?|T3 thread state remains|Heartbeats, leases, retries, lost detection, thread reconciliation, reattach|",
+     "|How do I ask “what exactly happened in task X?”|Open the child thread and read it|Ask the master; it performs a bounded ledger lookup and answers in the same session|",
+     "|How do I choose models for a batch of work?|Per-thread model selection|Central routes by difficulty/category, with explicit per-task overrides|",
+     "|How do I know the worker actually finished?|Inspect the thread/run|Optional completion contracts: token, artifact, artifact marker, or git diff|",
+     "|How do I know it delivered the right thing?|Read the diff/thread and judge|Independent acceptance review with `pass` / `fail` / `needs_human`, plus the evidence trail|",
+     "|What is the UI?|The thread/worker UI|The master session; the dashboard is a secondary ops surface, and worker threads are debug details|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    157,
+    148,
+    155
+   ],
+   [
+    "replace",
+    157,
+    158,
+    155,
+    156,
+    [
+     " recovery, and “what happened?” answers → **Foreman**."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    166,
+    156,
+    164
+   ],
+   [
+    "replace",
+    166,
+    167,
+    164,
+    165,
+    [
+     " interface; child threads are execution details and never required navigation."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    165,
+    166
+   ],
+   [
+    "replace",
+    168,
+    169,
+    166,
+    167,
+    [
+     " SQLite, not model memory or a reconstructed thread list."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    167,
+    168
+   ],
+   [
+    "replace",
+    170,
+    172,
+    168,
+    170,
+    [
+     " asks the ledger for a bounded task record or a `chat:` conversation search and answers",
+     " in the same conversation."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    170,
+    171
+   ],
+   [
+    "replace",
+    173,
+    174,
+    171,
+    172,
+    [
+     " leases, retries, recovery, and routing. T3 owns the agent runtime and native workflows."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    172,
+    173
+   ],
+   [
+    "replace",
+    175,
+    176,
+    173,
+    174,
+    [
+     " or diff; the verified-delivery gate adds independent semantic acceptance on top."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    181,
+    174,
+    179
+   ],
+   [
+    "replace",
+    181,
+    183,
+    179,
+    181,
+    [
+     "docs/why-foreman.md; full rationale, module map, and non-goals:",
+     "DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    215,
+    181,
+    213
+   ],
+   [
+    "replace",
+    215,
+    226,
+    213,
+    214,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    226,
+    231,
+    214,
+    219
+   ],
+   [
+    "replace",
+    231,
+    232,
+    219,
+    220,
+    [
+     "DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    235,
+    220,
+    223
+   ],
+   [
+    "replace",
+    235,
+    241,
+    223,
+    229,
+    [
+     "|Goal|Needs|First-run time|Start|",
+     "|---|---|---|---|",
+     "|See the ledger and dashboard|Node.js >= 22.13|~2 min|`npm install -g foreman-ops` then `foreman demo --duration 20`|",
+     "|Run a mock control plane|Node.js >= 22.13|~3 min|`foreman init --yes --adapter mock` then `foreman up`|",
+     "|Run real coding agents|Node.js + T3 Code + an authenticated ACP provider|10–20 min|T3 setup|",
+     "|Chat with Foreman inside T3|the real path + a registered provider|+5 min|`foreman master create`|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    254,
+    229,
+    242
+   ],
+   [
+    "replace",
+    254,
+    262,
+    242,
+    250,
+    [
+     "|Dependency|Required for|Notes|",
+     "|---|---|---|",
+     "|Node.js >= 22.13|everything|uses `node:sqlite`|",
+     "|T3 Code 0.1.x|real agents, T3 master|separate app/server; tested with `0.1.11`|",
+     "|ACP provider + auth|real agents|DimAgent is the reference path; Codex/Claude work through T3|",
+     "|Git project directory|real agents|native lineage needs the master and task in the same T3 project|",
+     "|macOS / Linux / Windows|tested platforms|full CI suite on macOS/Linux; Windows has a backend/CLI smoke job; launchd service is macOS-only|",
+     "|Ports `3773` / `3777`|T3 / Foreman dashboard|change them if occupied|"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    358,
+    250,
+    346
+   ],
+   [
+    "replace",
+    358,
+    371,
+    346,
+    347,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    371,
+    376,
+    347,
+    352
+   ],
+   [
+    "replace",
+    376,
+    377,
+    352,
+    353,
+    [
+     "First-run master binding"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    394,
+    353,
+    370
+   ],
+   [
+    "replace",
+    394,
+    395,
+    370,
+    371,
+    [
+     "top-level worker thread. See Native lineage. The Rust"
+    ]
+   ],
+   [
+    "equal",
+    395,
+    396,
+    371,
+    372
+   ],
+   [
+    "replace",
+    396,
+    397,
+    372,
+    373,
+    [
+     "DimAgent Rust."
+    ]
+   ],
+   [
+    "equal",
+    397,
+    403,
+    373,
+    379
+   ],
+   [
+    "replace",
+    403,
+    404,
+    379,
+    380,
+    [
+     " Keep it running; worker threads live inside T3."
+    ]
+   ],
+   [
+    "equal",
+    404,
+    410,
+    380,
+    386
+   ],
+   [
+    "replace",
+    410,
+    413,
+    386,
+    389,
+    [
+     " Use `foreman init --local` when this repository needs a config that differs",
+     " from the global default; `foreman up --cwd /path/to/your/repo` selects a",
+     " specific config directory."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    414,
+    389,
+    390
+   ],
+   [
+    "replace",
+    414,
+    416,
+    390,
+    392,
+    [
+     " `foreman up` is a blocking process. It runs the daemon, leader loop, API, and",
+     " dashboard, so keep that terminal open (or use tmux / `foreman service`)."
+    ]
+   ],
+   [
+    "equal",
+    416,
+    420,
+    392,
+    396
+   ],
+   [
+    "replace",
+    420,
+    422,
+    396,
+    398,
+    [
+     " Create it once with `foreman master create --title \"Foreman\"`; the provider is",
+     " **Foreman (control plane)**."
+    ]
+   ],
+   [
+    "equal",
+    422,
+    423,
+    398,
+    399
+   ],
+   [
+    "replace",
+    423,
+    424,
+    399,
+    400,
+    [
+     " `foreman add ...` / `foreman status` from another terminal."
+    ]
+   ],
+   [
+    "equal",
+    424,
+    440,
+    400,
+    416
+   ],
+   [
+    "replace",
+    440,
+    441,
+    416,
+    417,
+    [
+     "docs/concepts.md and DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    441,
+    445,
+    417,
+    421
+   ],
+   [
+    "replace",
+    445,
+    446,
+    421,
+    422,
+    [
+     "Full command/flag reference: docs/commands.md."
+    ]
+   ],
+   [
+    "equal",
+    446,
+    466,
+    422,
+    442
+   ],
+   [
+    "replace",
+    466,
+    467,
+    442,
+    443,
+    [
+     "the verified delivery gate."
+    ]
+   ],
+   [
+    "equal",
+    467,
+    505,
+    443,
+    481
+   ],
+   [
+    "replace",
+    505,
+    506,
+    481,
+    482,
+    [
+     "Models and effort. The dashboard also has a"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    514,
+    482,
+    490
+   ],
+   [
+    "replace",
+    514,
+    531,
+    490,
+    507,
+    [
+     "- Docs index",
+     "- Quickstart",
+     "- Concepts",
+     "- Main Run",
+     "- Delivery flow",
+     "- Verified delivery gate",
+     "- Workspace isolation",
+     "- Configuration",
+     "- Native lineage",
+     "- Models and effort",
+     "- Workers",
+     "- Security",
+     "- Troubleshooting",
+     "- Recipes: research ·",
+     " code fix ·",
+     " review ·",
+     " current info"
+    ]
+   ],
+   [
+    "equal",
+    531,
+    543,
+    507,
+    519
+   ],
+   [
+    "replace",
+    543,
+    544,
+    519,
+    520,
+    [
+     "See SECURITY.md and docs/security.md."
+    ]
+   ],
+   [
+    "equal",
+    544,
+    552,
+    520,
+    528
+   ],
+   [
+    "replace",
+    552,
+    553,
+    528,
+    529,
+    [
+     "end-to-end against T3 `0.1.11`; see docs/verification.md."
+    ]
+   ],
+   [
+    "equal",
+    553,
+    555,
+    529,
+    531
+   ],
+   [
+    "replace",
+    555,
+    558,
+    531,
+    534,
+    [
+     "docs/README.md and",
+     "issues. Release notes live in",
+     "CHANGELOG.md. In particular:"
+    ]
+   ],
+   [
+    "equal",
+    558,
+    568,
+    534,
+    544
+   ],
+   [
+    "replace",
+    568,
+    572,
+    544,
+    545,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    572,
+    573,
+    545,
+    546
+   ],
+   [
+    "replace",
+    573,
+    575,
+    546,
+    547,
+    [
+     "MIT © 2026 Simon He"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

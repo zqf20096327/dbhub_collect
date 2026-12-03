@@ -3731,5 +3731,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3af2f494b74a": {
+  "identity": {
+   "one_liner": "基于内容寻址存储的文件系统层，为 AI 代理提供可写临时工作区与共享提交历史",
+   "review": "LayerFS 是一个面向 AI 代理的文件系统项目：每个代理通过 FUSE 或 NFS 挂载一个完整可写的工作区，写入进入私有覆盖层，提交后成为分支上的去重快照，支持分叉、回退与合并。存储端为单个 SQLite 文件或共享的 PostgreSQL 数据库，无需独立服务器。当前为 2.0.0-rc.2 预发布版，SQLite Store 未声明断电持久性，README 明确不建议作为不可重建数据的唯一副本。用 Rust 编写，支持 Linux、macOS 及 WSL2。",
+   "highlights": [
+    "工作区以挂载方式绑定已提交树而不复制基础数据，写入进入私有覆盖层，提交后成为分支上的不可变快照",
+    "内容分块去重存储，README 记录 157 个快照占 100.1 MB（1.0.0 版基准，未在 2.0 重跑）",
+    "提供命令行、Node 包与 MCP 服务器共 85 个调用，支持 SQLite 与 PostgreSQL 两种 Store 后端及到 R2/MinIO 的备份"
+   ],
+   "use_cases": [
+    "多个代理并行工作：各自分叉分支、在沙箱中挂载工作区测试、提交并合并到 main",
+    "递归分叉提交并对各分支评分保留最优，用于搜索类多分支探索流程",
+    "挂载即带依赖的即时引导环境，避免代理重复安装依赖"
+   ]
+  },
+  "sha": "3af2f494b74a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da2bb2113d70": {
+  "identity": {
+   "one_liner": "面向外贸业务员的本地 AI 助手，基于 Hermes Agent 提供客户开发与贸易工作流技能。",
+   "review": "Smart Trade AI 是运行在本地的外贸 AI 助手，以 Hermes Agent 为底层引擎，包含 45 个 B2B 技能，覆盖客户背调、开发信生成、B2B 平台检查、文档生成等环节。安装需 Python 3.14 与大模型 API Key（README 推荐 DeepSeek），通过一键脚本或手动方式部署，服务在浏览器本地界面运行。项目采用 AGPL v3 许可，含 30 天试用期，部分功能需激活码付费使用。",
+   "highlights": [
+    "本地运行，聊天界面通过 127.0.0.1:9119 访问；支持中英双语界面",
+    "提供 45 个技能，包括 6 层客户背调（WHOIS、制裁名单、技术栈等）、询盘回复、报价单/PI/合同生成、海关数据分析与定时任务",
+    "内置 DeepSeek Search 联网搜索后端，可选配置 Tavily；支持 OpenAI 接口兼容模型"
+   ],
+   "use_cases": [
+    "外贸业务员撰写开发信、回复询盘并管理客户分级与跟进",
+    "客户背景调查：邮箱验证、WHOIS 查询与制裁名单筛查",
+    "生成报价单、合同等商务文档及 B2B 平台、LinkedIn 内容日历"
+   ]
+  },
+  "sha": "da2bb2113d70",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b234938fbac1": {
+  "identity": {
+   "one_liner": "自托管租房管理系统，Go+Vue3+SQLite，Web 服务形式运行",
+   "review": "这是一个面向个人房东、小型公寓运营者和工厂宿舍管理员的自托管租房管理系统，以网页服务形式运行于浏览器。功能包含房源管理、租户管理、月度抄表账单（水电气费用自动计算）、收款与欠缴跟踪、收费单据打印及 CSV 模板导入导出。技术栈为 Go/Gin/GORM/SQLite 后端与 Vue 3/TS/Vite/Pinia/Tailwind 前端，默认端口 8910，数据集中存于 data 目录，支持应用内备份恢复。提供 Windows、macOS、Linux 二进制、Docker 镜像及飞牛 fnOS 安装包五种部署方式，首个注册账号自动成为管理员。需注意 Go 1.21 起不再支持 Windows 7/8 系统。",
+   "highlights": [
+    "提供结构化房源、租户、月度抄表账单（水电气自动计算）、收款欠缴跟踪与收费单据打印功能",
+    "支持 CSV 模板导入导出、电脑端表格与手机端卡片双布局、应用内备份与本地 .db 文件恢复",
+    "提供 Windows/macOS/Linux/Docker/飞牛 fnOS 五种部署方式，默认端口 8910，含限流、日志保留天数等启动参数"
+   ],
+   "use_cases": [
+    "个人房东在本地或 NAS 上自托管管理房源与租户",
+    "小型公寓运营者进行月度抄表、账单生成与收款跟踪",
+    "工厂宿舍管理员记录租约到期提醒与收费单据打印"
+   ]
+  },
+  "sha": "b234938fbac1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1828d6160480": {
+  "identity": {
+   "one_liner": "自托管的 AI 原生 ERP，核心从底层支持希伯来语与英语",
+   "review": "ERP4 是一个部署在自有服务器上的 ERP 系统，源码可得但非开源许可：核心在 Sustainable Use License 下可免费自用，少数 `.custom` 模块需付费。功能涵盖会计总账（含多币种）、销售采购、库存银行、项目看板，可通过描述生成界面，全部功能经 REST API、MCP、TypeScript SDK 与 CLI 暴露。技术栈为 TypeScript + Fastify + PostgreSQL（按公司行级安全）。适合需要自托管、以色列本地化报表的中小企业。",
+   "highlights": [
+    "提供会计（总账、试算平衡表、多币种）、销售采购、库存银行、项目看板等模块",
+    "每个功能均可通过 REST API、MCP 服务器、TypeScript SDK 和 CLI 访问",
+    "通过描述即可添加字段、表和界面；AI 提供商可自选（Claude/OpenAI/Gemini 等），也可不用 AI 运行"
+   ],
+   "use_cases": [
+    "自有服务器上运行、数据自控的中小企业 ERP 使用场景",
+    "以色列本地业务：统一申报文件（מבנה אחיד）、VAT 报告 PCN874 等付费模块",
+    "从 Priority 或 NetSuite 迁移数据（付费迁移模块，支持演练与防重复）"
+   ]
+  },
+  "sha": "1828d6160480",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9472d1abf17": {
+  "identity": {
+   "one_liner": "本地文档库与编码代理会话历史检索工具，通过 CLI 与只读 stdio MCP 服务器提供查询",
+   "review": "agent-whisker 是运行在本机的文档库与会话存储，索引 Markdown、纯文本、PDF、DOCX 及本地代理会话记录，供编码代理和运维人员检索段落、PDF 页面与会话轮次。数据分两层存放：truth/ 目录保存只追加的日志与版本化文档，derived/ 中的 SQLite FTS5 索引可通过 index repair 重建。当前版本 0.2.2，运行时要求 Node 24 或 26 特定区间，PDF 导入依赖 Poppler，DOCX 依赖 Pandoc，且不含自动 OCR。",
+   "highlights": [
+    "提供 7 个只读 stdio MCP 工具（library_search、session_search 等），配置提取端点后另含 library_extract",
+    "基于 node:sqlite 与 FTS5 的本地词法检索，使用 jieba-wasm 做中日韩分词，npm 包可离线安装",
+    "文档重导入写入新版本，read --version <hash> 可固定搜索返回的确切版本；会话留存并按已知密钥模式脱敏"
+   ],
+   "use_cases": [
+    "将 runbook、论文、标准文档导入本地库，用 search 排序段落、grep -F 扫描字面字符串、read 打开匹配章节或 PDF 页",
+    "同步并搜索多个本地编码代理的会话记录，或在主机程序删除自身日志后仍检索留存副本",
+    "通过 taskstate 分类记录期望、命令运行与完成声明，供合并后由另一模型审查验证"
+   ]
+  },
+  "sha": "a9472d1abf17",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "408ac361408c": {
+  "identity": {
+   "one_liner": "AI 卡片笔记桌面应用，用 DeepSeek 拆问答卡片并按间隔重复排复习队列",
+   "review": "Cardbox 是基于 Electron 的桌面单机笔记应用，调用 DeepSeek API 把粘贴文本或导入的 .txt/.md/.docx/.pdf 文件（≤10MB）拆成问答卡片，按 again/hard/good/easy 四档打分与记忆曲线安排复习。数据存本地 SQLite 单文件并含 FTS5 全文索引，API Key 不上传。开发需 Node.js 20+，打包产物为 Windows 安装包。",
+   "highlights": [
+    "笔记拆卡支持设置分析要求与思考程度，显示读取→分析→归类→写入四步进度，同一卡片不重复生成",
+    "复习记录存于后端 review_log 表，支持按分类限定复习范围及单卡加练",
+    "全文搜索采用 SQLite FTS5 索引，中文两字词自动回退 LIKE 匹配；界面支持简繁中文与英文切换"
+   ],
+   "use_cases": [
+    "把随手笔记或长文档批量整理成问答卡片并按记忆曲线复习",
+    "在本地管理个人知识库，同时记录待办事项与重要事项",
+    "无网络依赖的离线复习（拆卡需 DeepSeek API Key）"
+   ]
+  },
+  "sha": "408ac361408c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

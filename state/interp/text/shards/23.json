@@ -3636,5 +3636,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb6bda8fd537": {
+  "identity": {
+   "one_liner": "自托管的剪贴板与文件中转服务，以时间线形式在私有网络设备间同步内容",
+   "review": "Ferry 是一个用 Go 编写的自托管服务，在同一私有网络内的设备之间传递剪贴板文本、链接、图片和文件。所有发送内容进入一个各设备共享的持久时间线，消息与设备身份存储于 SQLite，上传文件保存为本地 blob。部署方式为 Docker Compose 单进程运行，任何浏览器打开服务地址即可作为客户端使用，iOS 与 Android 原生应用为可选。默认仅监听回环地址，LAN 监听需显式配置，无需创建账户。",
+   "highlights": [
+    "单 Go 进程提供 Web 应用与 API，消息与设备身份存于 SQLite，上传文件存于本地 blob 目录",
+    "任意设备通过浏览器加入即可收发文本、链接、图片和文件（单文件上限 64 MB，不重新编码），支持图片内联预览与文件下载",
+    "支持可选共享密码与可撤销设备令牌、消息删除与批量选择删除、备份与恢复脚本"
+   ],
+   "use_cases": [
+    "在同一 Wi-Fi 或私有网络内于手机、平板与电脑之间互传链接、文本、截图和文件",
+    "Homelab 环境中部署私有内容中转服务，数据保留在自有硬件上",
+    "需要保留历史记录、可随时回溯查看已发送内容的设备间传输场景"
+   ]
+  },
+  "sha": "eb6bda8fd537",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9707e099bf68": {
+  "identity": {
+   "one_liner": "一个自托管的 Web 界面，用于浏览和编辑 PostgreSQL、Redis、Kafka 三类数据源。",
+   "review": "Kizuna 是一个自托管的单容器 Web 工具，用 Go 编写、前端为内嵌的 React 应用，用于连接 PostgreSQL、Redis 和 Kafka。用户可在同一界面浏览与编辑表、键和消息，并配置跨源跳转链接。它是面向工程师、分析师与支持团队的工具，支持 Docker、GHCR 镜像和源码构建，连接配置存于本地卷且密码用 AES-256-GCM 加密。",
+   "highlights": [
+    "单容器部署，前端嵌入 Go 二进制，监听 9090 端口，支持 amd64 与 arm64 镜像，无需联网即可运行",
+    "提供 PostgreSQL（SQL 控制台、外键导航、DDL 查看、统计概览）、Redis（分类型编辑器、CLI、集群槽位图）、Kafka（消息搜索、Multi/Loop 生产模式、protobuf 支持、消费组偏移重置）三类源的完整浏览与编辑能力",
+    "支持跨源链接：通过右键配置字段到键/列的映射，可在 Kafka 事件、Redis 键和 PostgreSQL 记录间互相跳转"
+   ],
+   "use_cases": [
+    "开发和排查场景中跨三种数据源追踪同一实体（如 user_id 贯穿 Kafka 消息、Redis 键、PostgreSQL 订单）",
+    "本地或内网单机使用的数据浏览与编辑：查看表数据、Redis 键、Kafka 消息，执行 SQL，导出 CSV/JSON",
+    "运维检查任务：查看 PostgreSQL 会话与锁、Redis 内存与淘汰情况、Kafka 主题配置与消费组滞后"
+   ]
+  },
+  "sha": "9707e099bf68",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f84d1f410104": {
+  "identity": {
+   "one_liner": "将多设备闲置算力聚合成容错执行网格的分布式计算平台，附带P2P桌面流与AI控制。",
+   "review": "Sharedots 是一个把笔记本、工作站和云节点的闲置 CPU、RAM、GPU 汇聚为容错执行网格的系统，提供 Web 控制台、CLI、Ink 终端界面与 Python @remote SDK。其 Rust 与 Wasmtime 运行时负责任务执行，并配套基于 WebRTC/Tailscale 的桌面串流与 Android 控制端。当前版本 v0.1.0，采用 Apache-2.0 许可证，采用 monorepo 组织代码。",
+   "highlights": [
+    "提供 Rust + Wasmtime 的 worker 运行时，通过 Python @remote SDK 提交任务",
+    "支持 WebRTC 与 Tailscale 组网的 P2P 桌面串流，含 Windows 桌面流与 Android 虚拟摇杆控制",
+    "包含 JWT + TOTP 2FA 登录、Google/Apple OAuth，以及 Next.js 仪表盘、Ink v5 终端 UI 和 3D 拓扑视图"
+   ],
+   "use_cases": [
+    "将局域网或 Tailscale 覆盖网络内多台设备的闲置算力用于分布式任务执行",
+    "通过 Web、终端 UI 或 Android 端远程查看与控制桌面",
+    "借由会话时间线与工具调用明细审计 AI 代理的 GUI、CLI、屏幕与文件操作记录"
+   ]
+  },
+  "sha": "f84d1f410104",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

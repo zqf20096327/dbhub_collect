@@ -3373,5 +3373,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8c738344415b": {
+  "identity": {
+   "one_liner": "本地运行的 AI 编码代理检索层，索引多格式文档并通过 MCP 提供搜索。",
+   "review": "RTFM（Retrieve The Forgotten Memory）是一个面向 AI 编码代理的本地检索工具，将代码、文档、PDF、法律文本、研究资料等索引进单个 SQLite 文件，支持全文（FTS5）、语义和混合搜索，通过 MCP 向 Claude Code 等客户端返回带排名的片段指针。纯 Python，MIT 许可，无需 API 密钥；语义搜索与 PDF 解析为可选组件，需额外安装。",
+   "highlights": [
+    "提供 24 种格式解析器（含 EPUB、DOCX、ODT、MIDI、音频），索引代码、文档、法律与研究内容",
+    "支持 FTS5 全文、语义（FastEmbed ONNX，可选安装）与混合搜索，返回约数百 token 的片段指针",
+    "构建文件与代码级知识图谱，对 Claude Code 记忆文件提供跨项目索引与无上限版本快照"
+   ],
+   "use_cases": [
+    "为 Claude Code 项目接入本地知识库检索，减少逐文件 grep 与全文读取",
+    "在法律、研究等多格式文档语料中定位段落，供代理引用",
+    "用 rtfm vault 命令为 Obsidian 库解析 wikilinks 并生成索引、图谱与孤立文档导航页"
+   ]
+  },
+  "sha": "8c738344415b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ae24f9ab8ef": {
+  "identity": {
+   "one_liner": "Quarkus 扩展，基于 zonky 内嵌库运行 PostgreSQL 用于测试与部署",
+   "review": "quarkus-embedded-postgresql 是一个 Quarkiverse 扩展，使用 zonky 内嵌库替代实例化独立 PostgreSQL 服务器，面向单 pod Kubernetes 部署或集成测试场景。通过 Maven 依赖引入后，可直接注入 DataSource（JDBC）或 Vert.x 响应式 Pool，无需额外配置属性。支持通过属性配置数据目录、端口和监听地址，并支持按名称定义多数据源自动建库。1.x 版本要求 Quarkus 4 与 JDK 21。",
+   "highlights": [
+    "基于 zonky 内嵌库运行 PostgreSQL，无需用户安装配置数据库集群",
+    "支持注入 JDBC DataSource 或 Vert.x 响应式 sqlclient.Pool，零额外属性配置",
+    "支持多命名数据源，按 db-kind 自动在内嵌实例中创建对应数据库并注入连接配置"
+   ],
+   "use_cases": [
+    "单元测试与集成测试中使用 PostgreSQL 数据库",
+    "单 pod Kubernetes 部署中内嵌运行数据库",
+    "需要多个命名数据源的应用开发与测试环境"
+   ]
+  },
+  "sha": "1ae24f9ab8ef",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b852d3542baf": {
+  "identity": {
+   "one_liner": "面向 Plex/Jellyfin 的轻量自托管媒体服务遥测与库统计引擎",
+   "review": "Miru 是一个用 Kotlin 2.4/Ktor 3 编写、基于 Arrow-kt 的自托管媒体服务遥测工具，连接 Plex 和 Jellyfin，提供实时直播流监控、播放历史追踪与媒体库统计，支持 SQLite 和 PostgreSQL 双持久化，前端为 Svelte 5 PWA，通过 Distroless 容器分发，并兼容 Tautulli API 供 Kometa、Seerr 等工具读取。README 附带在 10,000 次播放数据集上与 Tautulli 的对比基准数据及方法论文档。",
+   "highlights": [
+    "通过订阅 Plex/Jellyfin WebSocket 流并用 SSE 推送浏览器，实现实时活动更新，另有 20 秒默认轮询的回退协调器",
+    "内置安全机制：Argon2id 认证、OIDC (PKCE)、RBAC、AES-256-GCM 凭据静态加密、CSP/SSRF 防护、只读 Tautulli 数据导入",
+    "发布多架构 (amd64/arm64) Distroless 镜像，提供 Docker Compose、Helm Chart、Prometheus /metrics、OpenAPI 3.1 与 /healthz、/readyz 端点"
+   ],
+   "use_cases": [
+    "自托管 Plex/Jellyfin 服务器，需要实时查看活动流、播放历史与媒体库统计",
+    "从 Tautulli 迁移数据或让 Kometa、Seerr 等工具改读 Miru 的兼容 API",
+    "在 Kubernetes 中部署并接入 Prometheus/Grafana 监控的媒体服务遥测面板"
+   ]
+  },
+  "sha": "b852d3542baf",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

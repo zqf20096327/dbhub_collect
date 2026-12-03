@@ -3687,5 +3687,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "346d94686d2e": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理技能管理平台，基于 SQLite+Git 双持久化与混合检索",
+   "review": "ms 是用 Rust 编写的 CLI 工具，将运维知识存为可检索、可复用的技能工件，供使用 AI 编码代理的开发者使用。数据同时写入 SQLite（查询）与 Git（审计历史），搜索融合 BM25 与本地哈希嵌入（RRF），建议排序由 Thompson sampling bandit 根据反馈调整，并通过 MCP 服务器向 Claude、Codex 等代理暴露六个工具。需注意其要求固定的 nightly-2026-08-31 工具链。",
+   "highlights": [
+    "提供 SQLite 与 Git 双持久化，数据库损坏时可从 Git 历史重建技能",
+    "支持 BM25 与 384 维 FNV-1a 哈希嵌入的混合检索，经 RRF 融合排序，无外部模型依赖",
+    "内置 MCP 服务器（stdio 与 HTTP 传输），暴露 search/load/evidence/list/show/doctor 六个工具"
+   ],
+   "use_cases": [
+    "将手写 SKILL.md 或从 CASS 会话中挖掘的模式集中存储并在多机间经 Git 同步",
+    "让支持 MCP 的 AI 编码代理原生调用技能搜索与加载",
+    "通过依赖图分析（PageRank、环路检测、关键路径）梳理技能间关系"
+   ]
+  },
+  "sha": "346d94686d2e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd72f8a2e5c7": {
+  "identity": {
+   "one_liner": "面向自主 Agent 的身份基础设施，签发可验证凭证并管理委派链。",
+   "review": "ZeroID 是一个面向自主 AI Agent 的身份管理系统，基于 OAuth 2.1、WIMSE/SPIFFE 与 RFC 8693 实现，使用 Go 编写。它为每个 Agent 分配唯一身份 URI，签发短生命周期凭证，记录 on-behalf-of 委派链并支持实时撤销。适用于需要为 Agent 建立独立于用户的身份与授权审计的团队，可与现有 IAM/NHI 系统联合使用。",
+   "highlights": [
+    "支持 OAuth 2.1 多种授权方式，包括 client_credentials、jwt_bearer、RFC 8693 token_exchange、CIBA 后通道授权等",
+    "身份注册表支持注册 Agent、MCP 服务器、服务与应用，并按角色分类、附加元数据、管理生命周期",
+    "委派时自动进行 scope 收缩，令牌携带完整 on-behalf-of 链，并支持级联式实时撤销与 DPoP 发送方约束令牌"
+   ],
+   "use_cases": [
+    "为多 Agent 工作流中的子 Agent 建立带授权链的可审计凭证",
+    "MCP 服务器的零预注册接入，通过 CIMD 以 URL 作为 client_id 完成动态客户端注册",
+    "需要人工带外审批（CIBA）或细粒度授权（RFC 9396）的 Agent 调用授权场景"
+   ]
+  },
+  "sha": "bd72f8a2e5c7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27bf581d92c7": {
+  "identity": {
+   "one_liner": "无框架 PHP 编写的加密投资基金门户，支持 USDT 申购赎回与 NAV 管理",
+   "review": "crypto-fund-portal 是 2022 年生产使用、2026 年重构的一个加密基金投资平台，用原生 PHP 8.1+ 与 MySQL/MariaDB 实现。投资者通过邮箱 6 位一次性代码登录，以 USDT（TRC20/ERC20/BEP20）申购、赎回基金份额；管理员录入每日 NAV、审批订单并按 FIFO 计算赎回费。界面为波斯语 RTL，日期采用 Jalali 历。金额使用 bcmath 与 DECIMAL 列做精确运算，资金操作在带行锁的数据库事务中执行。",
+   "highlights": [
+    "无密码登录：邮箱发送一次性 6 位代码，HMAC 哈希存储、10 分钟过期、5 次错误锁定并按 IP 限速",
+    "赎回按 FIFO 消耗最早的 lot，每个 lot 按买入时生效的赎回费计费；资金操作在数据库事务与行锁中完成",
+    "提供按基金的持有人对账单（cardex）、带交互式 NAV 图表和 1 天至 12 个月收益率的基金页面（可公开访问）"
+   ],
+   "use_cases": [
+    "运营 USDT 计价加密基金，需要投资者申购、赎回和管理员逐日审批记账的平台",
+    "面向波斯语（RTL）用户、使用 Jalali 历日期的投资门户",
+    "需要无框架、可自托管 PHP 项目作为参考或二次开发基础"
+   ]
+  },
+  "sha": "27bf581d92c7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

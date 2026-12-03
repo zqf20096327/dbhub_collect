@@ -3384,5 +3384,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a157703e8306": {
+  "identity": {
+   "one_liner": "为 Atlas 数据库迁移工具提供的一组 GitHub Actions 集成",
+   "review": "该仓库提供一系列 GitHub Actions，用于在 CI/CD 流水线中运行 Atlas CLI 完成数据库迁移管理，包括迁移生成、lint、应用、回滚、schema 漂移检测及安全扫描等。面向使用 GitHub 托管代码并需要管理数据库 schema 变更的团队。多数示例依赖 Atlas Cloud 账号与 API token；安装通过 setup-atlas 完成，配置读取 atlas.hcl 文件。",
+   "highlights": [
+    "提供 migrate 与 schema 两组动作，覆盖迁移目录的 diff、lint、apply、down、push 等操作",
+    "migrate/lint 在 pull request 上以评论形式输出 lint 结果及变更对象的 diff 与语句",
+    "支持通过 atlas.hcl 配置文件指定环境、变量与 dev-database，输入项均可由配置文件提供"
+   ],
+   "use_cases": [
+    "在 pull request 中对数据库迁移变更执行 lint 检查",
+    "合并到主分支后自动向目标数据库应用迁移",
+    "检测目标数据库与迁移历史之间的 schema 漂移"
+   ]
+  },
+  "sha": "a157703e8306",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0ec67ce8f58": {
+  "identity": {
+   "one_liner": "本地代码智能工具：tree-sitter 构建调用图，SQLite 内融合 BM25 与图搜索",
+   "review": "code-graph 是一个本地运行的代码索引与检索工具，用 tree-sitter 解析 PHP、Python、JavaScript/TypeScript、Go、Dart、Java、Swift 及 SQLite SQL 共 8 种语言的声明、调用与引用，存入单个 SQLite 文件。供在大型或不熟悉的代码库中工作的开发者与编码代理使用，回答改哪里、影响什么、跑哪些测试。分析不导入模块、不联网调用模型。每次改动后需重新执行 index 命令刷新缓存。",
+   "highlights": [
+    "提供 cg 命令行、本地 dashboard、15 个工具的 MCP 服务器及 Codex/Claude Code skill 四种使用方式",
+    "混合检索在 SQLite 内完成：FTS5/BM25 文本排序 + 调用图双向扩展（默认深度 2，上限 500 节点/1000 边），经 RRF 融合，不使用嵌入或模型",
+    "静态分析完全离线：语法打包于 tree-sitter-language-pack，源码窗口带 SHA-256 哈希，引用前校验文件哈希以防过期证据"
+   ],
+   "use_cases": [
+    "在数百文件以上的代码库中定位修改点，获取文件与行号引用及可达该符号的测试",
+    "变更前查询调用方链路（可指定深度）与影响范围，制定测试计划",
+    "为编码代理会话提供 where is X / who calls Y 类反复查询的索引支撑"
+   ]
+  },
+  "sha": "b0ec67ce8f58",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d356cf86066d": {
+  "identity": {
+   "one_liner": "本地优先的 macOS 资产面板，集中管理域名、服务器、AI 订阅额度与续期提醒",
+   "review": "Assetboard 是一款 GPL-3.0 开源的 macOS 原生应用，将域名、VPS、仓库、订阅、AI 订阅额度等 14 类资产集中到一块面板上，面向同时维护副项目、VPS/homelab 和多份 AI 订阅的开发者。数据以 SQLite + JSON 存于本地，令牌存于 macOS Keychain，支持双 Mac 通过 LAN/Tailscale 加密同步。要求 macOS 15+ 且为 Apple Silicon。",
+   "highlights": [
+    "读取 Claude Code、Codex、Cursor、GitHub Copilot 等本地用量文件与额度接口，展示 5 小时/周/月额度条与重置倒计时",
+    "内置 MCP Server 与 CLI，可通过一条命令接入 Claude Code/Cursor 等客户端；IP、SSH 主机、邮箱默认脱敏且每次调用记录日志",
+    "支持 12+ 种数据导入方式（RDAP、Cloudflare、GitHub、~/.ssh/config、Tailscale、OCR 截图、CSV/JSON Inbox 等），并通过本地通知提前 30/7/1 天提醒续期"
+   ],
+   "use_cases": [
+    "集中查看域名到期、价格涨幅、宽限/赎回期等续期状态并接收本地提醒",
+    "追踪 AI 订阅（Claude Max、ChatGPT Plus 等）的额度消耗与各仓库正在运行的编码会话",
+    "通过按 P 键的全景视图查看每台服务器上运行的服务、挂载域名、数据库与离线状态"
+   ]
+  },
+  "sha": "d356cf86066d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab3726062566": {
+  "identity": {
+   "one_liner": "本地优先的葡语软件工程学习平台，基于 Next.js、Prisma 与 PostgreSQL",
+   "review": "这是一个单机运行的软件工程学习应用，内容为葡萄牙语，包含 Java 学习路线、练习、间隔复习、作品集项目与'从零构建 X'挑战。进度、笔记和代码存储在用户自己的 PostgreSQL 中，不向外部服务发送数据，无登录系统。安装需 Node.js 20+、Docker（或自备 PostgreSQL 16），运行 Java 挑战需 Java 21 + Maven。备份目前仅支持导出，尚无自动导入。",
+   "highlights": [
+    "包含 13 条学习路线、70 个模块、235 篇 Markdown 课程、36 个带 JUnit 5 测试的 Java 练习、13 个作品集 capstone 项目及 12 个共 425 个阶段的本地构建挑战（HTTP Server、Git、Redis 等）",
+    "内置间隔复习队列、每日目标、计时器、活动热力图与周计划；支持 Ctrl+K / ⌘K 全局搜索",
+    "基于 Next.js 15.5 + React 19 + TypeScript + Prisma 6 + PostgreSQL 16，Redis 7 为可选缓存，缺失时应用仍可运行"
+   ],
+   "use_cases": [
+    "个人本地学习 Java 及软件工程主题（从入门程序到分布式系统、性能与架构）",
+    "通过本地构建挑战（如 SQLite、Kafka、Shell、Interpreter）在真实 runner 中分阶段实现工具",
+    "需要数据完全保留在本机 PostgreSQL、可导出 JSON 备份的自托管学习环境"
+   ]
+  },
+  "sha": "ab3726062566",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

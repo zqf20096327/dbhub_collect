@@ -3040,5 +3040,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7f496ec7e8fc": {
+  "identity": {
+   "one_liner": "带WAL持久化与快照压缩的状态机数据库，使用TCP二进制JSON协议通信",
+   "review": "rstmdb 是用 Rust 编写的状态机数据库，供需要管理实例状态流转的服务使用。用户以 JSON 定义状态、转换与守卫表达式，通过 TCP 协议和 CLI 操作；写入依赖 WAL 保证崩溃后可恢复，达到事件数或大小阈值后自动快照压缩 WAL。默认绑定 127.0.0.1:7401，可通过 YAML 配置文件或环境变量设置认证、TLS 与压缩参数。",
+   "highlights": [
+    "提供 WAL 写前日志持久化与自动快照压缩（默认 10000 事件或 WAL 超 100MB 触发）",
+    "支持守卫表达式条件转换、幂等键重试与原子批量操作",
+    "内置 WATCH_INSTANCE/WATCH_ALL 实时事件订阅，以及 Prometheus 指标端口（默认 9090）"
+   ],
+   "use_cases": [
+    "订单等工作流状态管理，通过 WATCH_INSTANCE/WATCH_ALL 订阅状态变化触发通知",
+    "将事件流写入外部文件构建审计日志",
+    "消费状态机事件并跟踪 wal_offset 构建 CQRS 读模型"
+   ]
+  },
+  "sha": "7f496ec7e8fc",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

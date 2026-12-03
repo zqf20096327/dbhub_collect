@@ -3468,5 +3468,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3c99ce069fbd": {
+  "identity": {
+   "one_liner": "DataX 的活跃维护分支，基于 JSON 配置的多数据源离线 ETL 同步工具",
+   "review": "Addax 是阿里开源 DataX 的继任项目，通过 reader/writer 插件在 30+ 种数据源之间做离线数据同步，任务以 JSON（部分支持 YAML）描述，job/ 目录内置 30+ 样例。运行需 JDK 17，Windows 另需 Python 2.7+/3.7+；可用 Docker、一键脚本或 Maven 编译部署，采用 Apache 协议，约每月发布维护版本。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、Oracle、Hive、HDFS、ClickHouse、MongoDB、Kafka、Excel、DuckDB 等 30+ 种数据源的读写插件",
+    "提供 Docker 镜像、一键安装脚本和 Maven 源码编译三种部署方式，发行版内置 30+ 作业配置样例",
+    "配套 Addax Admin Web 控制台，用于采集表管理、调度执行、历史补数、数据对账与告警"
+   ],
+   "use_cases": [
+    "在关系型数据库、NoSQL 与 Hadoop 生态组件之间进行批量离线数据同步",
+    "T+1 ODS 数据采集场景下配合 Addax Admin 进行调度与对账管理",
+    "读取 Excel、SQLite 等文件类数据源并写入数据库或对象存储"
+   ]
+  },
+  "sha": "3c99ce069fbd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4568e1bc596e": {
+  "identity": {
+   "one_liner": "PostgreSQL 19 向量化查询规划器与执行器，以扩展钩子实现，按列式批次处理数据。",
+   "review": "pg_vexec 是面向 PostgreSQL 19 的扩展，通过数据库已有钩子实现向量化扫描、过滤、聚合、哈希连接与排序节点，支持 PostgreSQL 与 Arrow 两种列式批次格式，向量算子在规划器中与行算子按成本竞争，未覆盖的表达式回退到 PostgreSQL 自身求值。面向需要在 PostgreSQL 上运行列式批次查询的用户，用 PGXS 构建。",
+   "highlights": [
+    "以扩展形式运行于 PostgreSQL 19，无需 fork 或修改内核代码",
+    "提供 VecScan、VecAgg、VecHashJoin、VecSort 等向量节点，处理 PostgreSQL 或 Apache Arrow 格式的列式批次",
+    "配套扩展提供 Arrow Flight SQL 端点，以及使 pgvector 和 PostGIS 函数按批次运行的 kernel pack"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 19 上以列式批次方式执行扫描、聚合、连接等查询",
+    "通过 Arrow Flight SQL 端点以 Arrow 格式收发查询结果与参数数据",
+    "在 Apache Cloudberry MPP 环境中读写 PAX 和 ao_column 列式表"
+   ]
+  },
+  "sha": "4568e1bc596e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f96b5a69c28": {
+  "identity": {
+   "one_liner": "本地运行的任务看板与调度器，用 Claude Code 代理执行任务",
+   "review": "VibeTrack 是在 macOS 本地运行的任务看板与调度器，通过 Claude Code 会话执行一次性任务和按计划执行的周期性任务。用户在 Web 界面创建任务，后台调度器把任务分发给配置的代理（backend/frontend/designer/QA 等），代理在 git worktree 中工作，完成后进入 Review 面板由人审阅并合并。依赖 Claude Code 登录与 uv 安装，运行消耗用户订阅额度。适用于希望在本地仓库中用代理批量处理任务的开发者。",
+   "highlights": [
+    "后台调度器自动执行周期性任务，一次性任务经队列按优先级（P0-P3）与并行限制分发给代理",
+    "每次运行在独立 git worktree 的分支上进行，Review 面板展示 diff，支持合并队列、退回代理或丢弃",
+    "任务触及订阅用量限制时标记为 limited 并在重置后自动从同一会话与 worktree 继续"
+   ],
+   "use_cases": [
+    "在个人 Mac 上安排每日定时运行的仓库维护任务（如 daily 09:00）",
+    "将一次性开发任务写入看板，由多个代理在各分支并行完成后再人工审阅合并",
+    "需要跟踪 Claude Code 运行结果、日志与用量限制重置的开发工作流"
+   ]
+  },
+  "sha": "8f96b5a69c28",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

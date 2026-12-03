@@ -3978,5 +3978,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e7548b878c85": {
+  "identity": {
+   "one_liner": "自托管的亲友聊天服务端，一人运行服务器，含文字/语音房间与好友列表",
+   "review": "Linger 是一个面向熟人小群体的自托管通讯应用，由 Rust、Tauri 和 React 构建，数据存储为单个 SQLite 文件加上传文件夹。一人运行服务器，朋友通过邀请链接安装客户端连接，支持 Windows、Linux、Android 和 iPhone。通信经 TLS 加密到主机服务器，但非端到端加密，服务器管理者可读取数据；语音经服务器转发最多支持 60 人同时通话。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持文字房间、语音房间、私信、屏幕共享（30/60 帧）与文件分享（单文件上限 500 MB）",
+    "服务端为单一二进制加一个 SQLite 文件和上传文件夹，可备份迁移；无遥测、无崩溃报告",
+    "语音经服务器转发支持最多 60 人同时通话，屏幕共享可附带系统声音，语音和共享内容不做录制"
+   ],
+   "use_cases": [
+    "一小群相互认识的朋友想要一个自己人运行的文字与语音聊天场所",
+    "需要自托管、数据可自行备份与导出的轻量通讯部署",
+    "已在 Windows/Linux 桌面与 Android/iOS 手机间跨设备使用的熟人群组"
+   ]
+  },
+  "sha": "e7548b878c85",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54110576f551": {
+  "identity": {
+   "one_liner": "Lurp 是用 Roslyn 将 .NET 解决方案索引到 SQLite 的代码语义地图工具，供 AI 代理查询。",
+   "review": "Lurp 是一个 .NET 命令行工具和 MCP 服务，通过 Roslyn 编译器把 C# 解决方案索引进 SQLite 数据库，存储符号、类型化关系、源码范围及证据等级，供 AI 代理一次性索引后反复查询上下文胶囊、影响可达性与语义 diff。支持 Windows 与 Linux，运行需要 .NET 10 运行时，索引还需能构建目标解决方案的 .NET SDK，macOS 未测试。",
+   "highlights": [
+    "通过 Roslyn 将解决方案编译加载，把符号、类型化关系、源码范围和 provenance（证据等级从 compiler_proved 到 runtime_unknown）持久化到单个 SQLite 数据库",
+    "提供 context、impact、diff、search、grep、find-symbol、dead-candidates 等多种 CLI/MCP 查询模式，context 模式按 token 预算组装代码胶囊并命名被省略的层级",
+    "通过框架适配器将 DI、路由、EF Core 等框架中介关系以带证据等级的类型化事实纳入模型，支持快照固定与用户注释的增删"
+   ],
+   "use_cases": [
+    "为 AI 代理或 MCP 客户端提供已索引的 C# 代码语义查询，避免每轮对话重新搜索和解析整个解决方案",
+    "变更前的影响分析：沿类型化关系追踪上游/下游依赖符号并给出 witness 路径",
+    "比较两个索引快照间的语义差异，或按 CS8019 等诊断 ID 列出未使用的 using 指令与死代码候选"
+   ]
+  },
+  "sha": "54110576f551",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

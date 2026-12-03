@@ -3817,5 +3817,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1fc6ad8909be": {
+  "identity": {
+   "one_liner": "面向 Bun 的作业队列库，默认内存/SQLite 存储，无需 Redis。",
+   "review": "bunqueue 是一个在 Bun 运行时中使用的作业队列库，支持内嵌模式（内存或单文件 SQLite）与服务器模式（Docker 或独立二进制），并提供 PostgreSQL 16–18 多 broker 模式。客户端覆盖 Node.js、Deno、Python 等多种语言。仅服务器和内嵌模式依赖 Bun（≥1.4.0），不支持 MySQL。",
+   "highlights": [
+    "提供内嵌、服务器与 PostgreSQL 多 broker 三种部署形态，默认无需 Redis 等外部基础设施",
+    "支持死信队列、cron 调度、限流、重试退避、任务依赖（FlowProducer）及 SQLite S3 备份",
+    "内置 MCP 服务器，提供 79 个主工具供 AI 代理直接操作队列"
+   ],
+   "use_cases": [
+    "在 Bun 应用中以内嵌方式运行后台任务队列，使用单文件 SQLite 持久化",
+    "多 broker 集群部署：基于 PostgreSQL 16–18 运行多个 broker 实例",
+    "为 AI 代理或自动化流程提供调度与任务处理能力"
+   ]
+  },
+  "sha": "1fc6ad8909be",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3963390b2850": {
+  "identity": {
+   "one_liner": "单二进制 Go MCP 服务器，通过 whatsmeow 将个人 WhatsApp 账户暴露为 MCP 工具。",
+   "review": "该项目是一个本地运行的 WhatsApp MCP 服务器，将个人 WhatsApp 账户以 MCP 工具形式暴露给 AI 助手。默认提供 43 个工具（只读模式 15 个，可加 4 个商业标签工具），涵盖消息收发、群组管理、媒体传输等。基于 whatsmeow 库实现，使用 SQLite 缓存消息，支持多种 MCP 客户端接入。",
+   "highlights": [
+    "单二进制 Go 实现，运行于本地 HTTP 守护进程（默认 127.0.0.1:8765），多 MCP 客户端可共享连接与本地 SQLite 缓存",
+    "默认提供 43 个工具，覆盖消息收发、群组管理、媒体下载与轮询，支持 -read-only 模式排除发送类工具",
+    "支持二维码/手机号配对，可选语音转写（需自配 speech-to-text 端点）及远程媒体传输（带令牌认证的 HTTPS 导出/导入）"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor、Claude Desktop 等 MCP 客户端读取缓存聊天记录并代发 WhatsApp 消息",
+    "在只读模式下搜索和查询历史消息、联系人及消息上下文（含编辑与删除）",
+    "需要远程媒体导出/导入的场景，如 MCP 客户端无法直接访问守护进程文件时通过 HTTPS 链接传输附件"
+   ]
+  },
+  "sha": "3963390b2850",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

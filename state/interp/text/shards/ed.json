@@ -3244,5 +3244,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "51e4597d47f9": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的多引擎原生数据库客户端",
+   "review": "DBDelve 是用 Rust 和 GPUI 编写的跨平台桌面数据库客户端，覆盖 macOS、Linux、Windows，可通过 Homebrew、AUR、AppImage、Nix flake 等方式安装。它支持 Postgres、MySQL、MongoDB、Redis、ClickHouse 等引擎，并提供 ODBC 桥接访问装有对应驱动的外部数据库；连接可导入自 DBeaver 或 TablePlus，数据文件可用 DuckDB 在内存中打开查询。README 未注明具体开源许可证条目。",
+   "highlights": [
+    "支持 Postgres、MySQL/MariaDB、SQLite、MongoDB、Redis、ClickHouse、Snowflake 等引擎，并通过 ODBC 桥接访问 IBM Db2、Oracle、BigQuery、Databricks 等带驱动的数据库",
+    "内置 SSH 隧道（调用本机 ssh 与其配置）、AWS SSM 端口转发，以及支持 IAM 短期令牌的密码命令机制",
+    "提供表格编辑前预览生成 UPDATE 语句、CSV/TSV/JSON 导入预览、查询计划面板、基于 schema 的补全，以及可重绑快捷键的命令面板"
+   ],
+   "use_cases": [
+    "需要在同一客户端中连接多种 SQL 与 NoSQL 引擎并管理多项目连接的开发者",
+    "需要通过 SSH 隧道或 AWS SSM 访问内网/私有数据库的场景",
+    "直接拖入 CSV、Excel、Parquet、JSON 文件用 DuckDB 进行内存查询的分析工作流"
+   ]
+  },
+  "sha": "51e4597d47f9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f7a39f93f9f": {
+  "identity": {
+   "one_liner": "面向个人与 AI 代理的桌面/Web 数据库客户端，内置 MCP 服务器。",
+   "review": "Tamery 是一个桌面与网页版数据库客户端，支持 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle、ClickHouse、MongoDB、SQLite、DuckDB 等。用户粘贴连接字符串、.env 文件或 JDBC URL 即可建立连接。内置 AI 助手生成与解释 SQL，数据修改需用户批准；MCP 服务器允许 Claude Code、Cursor 等代理按连接权限查询数据库。项目不接受 PR，仅接受 issue。",
+   "highlights": [
+    "支持多种数据库连接，粘贴连接字符串、.env、JDBC URL 或 psql 命令即可识别",
+    "内置 MCP 服务器，可为代理设置不共享、只读、写前询问或读写权限",
+    "提供表格编辑、带模式补全的查询编辑器、架构可视化、SSH 隧道与 SSL"
+   ],
+   "use_cases": [
+    "浏览、筛选并直接在单元格中编辑数据表",
+    "让 Claude Code、Cursor 等代理通过 MCP 查询数据库",
+    "使用 SSH 隧道与加密连接串管理本地或私有网络数据库"
+   ]
+  },
+  "sha": "1f7a39f93f9f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "013c44c1d593": {
+  "identity": {
+   "one_liner": "面向 Kotlin 2.0+/Java 21 的 SQL-first ORM，基于 SQL 模板引擎与编译期元数据。",
+   "review": "Storm 是一个面向 Kotlin 2.0+ 和 Java 21 的 ORM，实体以不可变 data class/record 定义，元模型（如 User_）在编译期生成，查询通过类型安全 DSL 或 SQL 模板编写。无代理、无持久化上下文，提供 Ktor/Spring Boot 集成、七种数据库方言及供编码代理使用的 CLI 与可选 MCP 服务器。安装可通过 Gradle 插件或手动引入 BOM 与模块完成。",
+   "highlights": [
+    "实体为不可变 data class/record，元模型类在编译期由 KSP 或注解处理器生成",
+    "提供 Kotlin 类型安全 DSL（含协程与 Flow 流式）、SQL 模板及 Java string templates 查询方式",
+    "模块化设计，含 Spring Boot/Ktor starter、多种数据库方言、JSON 列、Micrometer 指标与 JUnit 5 测试集成"
+   ],
+   "use_cases": [
+    "使用 Kotlin 2.0+ 或 Java 21 访问关系型数据库的应用开发",
+    "基于 Spring Boot 或 Ktor 的后端项目，需类型安全查询与事务管理",
+    "在 AI 编码代理辅助开发中，通过 npx @storm-orm/cli init 配置代理规则、技能与只读 schema 访问"
+   ]
+  },
+  "sha": "013c44c1d593",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bf39733ef30": {
+  "identity": {
+   "one_liner": ".NET 管理代码编写的嵌入式键值存储，API 与磁盘行为参照 RocksDB。",
+   "review": "Solarium 是用托管代码实现的 .NET 嵌入式键值存储，每库一个目录，提供列族、跨列族原子写批次、WAL、memtable/SSTable、压缩合并与有序迭代器。项目定位为 Raft 库 Kommander 的日志存储，覆盖其用到的 RocksDB 功能子集，无需原生库。README 标明磁盘格式可能变化，WAL/flush/compaction 失败后需重新打开。",
+   "highlights": [
+    "支持列族、跨列族原子写批次、DeleteRange、checkpoint、带上界的迭代器与分级压缩",
+    "memtable 与缓存数据块使用 GC 堆外的原生内存，提供 group commit、无锁读取与线程安全 API",
+    "提供 SolariumWAL（Kommander IWAL 后端）与 Kahuna 存储引擎包，均通过对应 RocksDB 后端的行为测试"
+   ],
+   "use_cases": [
+    "为 Kommander 等 .NET Raft 应用提供 WAL / 日志存储，替代原生 RocksDB",
+    "Kahuna 服务器的持久化后端与 Raft WAL（通过 --extension-assembly 加载）",
+    "需要避免原生依赖、以 NuGet 包分发的 .NET 嵌入式键值存储场景"
+   ]
+  },
+  "sha": "7bf39733ef30",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

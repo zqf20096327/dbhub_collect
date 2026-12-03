@@ -4078,5 +4078,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3fd61a644f9d": {
+  "identity": {
+   "one_liner": "基于 Protocol Buffers 的对象数据库，以字段选项定义主键并支持对象间引用。",
+   "review": "ProfaneDB 是一个存储 Protocol Buffer 对象的数据库，键在 .proto 文件中通过字段选项定义，每条消息仅允许一个键。对象间引用不复制数据，Put 以原子批处理写入，Get 自动解析引用，底层使用 RocksDB 存储。可作为 C++ 库嵌入，也可通过 gRPC 服务访问；gRPC 服务器不带认证或 TLS。适合需要在 C++ 项目中按 proto 模式持久化对象的开发者。",
+   "highlights": [
+    "在 .proto 文件中用字段选项定义键，每条消息恰好一个键，不符的 schema 启动时被拒绝",
+    "引用类型字段单独存储，Get 时解析回完整消息，循环引用或指向已删除消息的引用仅返回键字段",
+    "Put 将消息及其嵌入内容写入单个原子批次，可用作 gRPC 服务（profanedb/protobuf/db.proto）或 C++ 库（profanedb/db.hpp）"
+   ],
+   "use_cases": [
+    "以 Protocol Buffer 消息为数据模型的 C++ 应用持久化存储",
+    "需要对象间引用且避免数据重复的场景",
+    "通过 gRPC 访问 proto 对象存储的本地服务部署"
+   ]
+  },
+  "sha": "3fd61a644f9d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3173,5 +3173,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8a7829624223": {
+  "identity": {
+   "one_liner": "独立命令行数据库迁移工具，用时间戳版本化的纯 SQL 管理多数据库 schema 同步",
+   "review": "dbmate 是一个不依赖特定语言或框架的独立数据库迁移工具，供需要在多语言服务间保持一致迁移流程的团队使用。它以纯 SQL 编写迁移文件，按时间戳版本避免冲突，迁移在事务内原子执行，并可自动导出 schema.sql 供 git diff。安装方式包括 NPM、Homebrew、二进制下载、Scoop 和 Docker。",
+   "highlights": [
+    "支持 MySQL、MariaDB、PostgreSQL、SQLite 和 ClickHouse",
+    "迁移以时间戳版本化，并在事务内原子运行；支持创建/删除数据库及导出 schema.sql",
+    "单个自包含二进制，提供 NPM、Homebrew、Scoop、Docker 等安装方式，配置项可通过命令行、环境变量或 .env 文件设置"
+   ],
+   "use_cases": [
+    "多语言微服务团队需要统一跨语言、跨框架的数据库迁移工具",
+    "开发/测试环境中快速创建、删除并重建数据库，通过 schema.sql 在 git 中审查 schema 变更",
+    "twelve-factor 风格部署中通过 DATABASE_URL 等环境变量管理数据库连接"
+   ]
+  },
+  "sha": "8a7829624223",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4aa0d3ad13fd": {
+  "identity": {
+   "one_liner": "基于 SQLite 数据库自动生成 REST 与 WebSocket 实时 API 的命令行服务器",
+   "review": "Soul 是一个 Node.js 命令行工具，运行后读取指定 SQLite 文件，自动在指定端口生成 REST API 和 WebSocket 服务，无需编写后端代码。支持通过 -a 参数启用认证模式，提供基于 JWT 的登录、注册和表级授权，并可通过扩展机制添加自定义 API。可通过 Docker 或 npm 安装，API 文档在运行时于 /api/docs 提供。",
+   "highlights": [
+    "自动为 SQLite 数据库生成 REST API 和 WebSocket 实时服务",
+    "提供认证模式，包含登录/注册功能及基于 JWT 的访问/刷新令牌机制",
+    "支持通过扩展机制添加自定义 API，并可托管静态内容"
+   ],
+   "use_cases": [
+    "为现有 SQLite 数据库快速提供 CRUD REST 接口",
+    "需要实时数据推送的应用场景（通过 WebSocket 服务）",
+    "在原型或小型应用中为前端提供带认证的数据库 API 服务"
+   ]
+  },
+  "sha": "4aa0d3ad13fd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "623e4f508db9": {
+  "identity": {
+   "one_liner": "chDB 的 Node.js 原生绑定，进程内嵌入式 ClickHouse SQL OLAP 引擎。",
+   "review": "chdb-node 为 Node、Bun 和 Deno 提供进程内 ClickHouse 引擎 chDB 的原生绑定，通过 npm 安装并以各平台预编译二进制子包分发，无需本地编译。支持无状态查询、Session、参数绑定、插入、流式结果、Arrow IPC 输出，以及用 JavaScript 编写标量函数。libchdb 每进程绑定单一数据目录，Windows 需使用 WSL2。",
+   "highlights": [
+    "提供同步/异步查询、Session 持久化、服务端参数绑定、插入与 AsyncIterable 流式结果",
+    "支持 Arrow IPC 输出，以及通过 registerScalarFunction 用 JavaScript 编写 SQL 可调用的标量函数",
+    "以 optionalDependencies 方式分发 Linux x64/arm64 与 macOS x64/arm64 预编译二进制，无需 node-gyp 或 Python"
+   ],
+   "use_cases": [
+    "在 Node.js/Bun/Deno 应用中嵌入进程内 SQL OLAP 查询能力",
+    "需要用 JavaScript 定义自定义标量函数并在 SQL 中调用的数据处理流程",
+    "结合 Session 数据目录与 Arrow 输出进行本地分析型查询"
+   ]
+  },
+  "sha": "623e4f508db9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "862c651308bc": {
+  "identity": {
+   "one_liner": "本地优先的 SQL 分析工作台，连接 ClickHouse 与 Trino 并在画板上生成图表与演示",
+   "review": "Miracle 是运行在本机、通过浏览器访问的个人 SQL 工作区，用于连接 ClickHouse 和 Trino 执行查询，并将结果快照整理为表格、图表、白板和演示幻灯片。每个项目文件夹独立存储于 .miracle/，使用 SQLite 与 DuckDB，无需账号、注册或 Docker 运行。它面向需要在本地完成查询与结果整理的个人用户，界面为俄语，仅支持桌面浏览器。",
+   "highlights": [
+    "支持多 SQL 标签页、自动补全、格式化与片段执行，连接 ClickHouse 和 Trino 数据源",
+    "提供白板、8 种内置图表类型、16:9 演示幻灯片，表格支持公式计算、过滤与透视",
+    "内置与本地 Codex CLI / Claude CLI 的对话代理，以及 Git 分支、diff 与提交面板"
+   ],
+   "use_cases": [
+    "对 ClickHouse 或 Trino 执行 SQL 查询并将结果整理为图表和白板",
+    "将查询结果组装为演示幻灯片进行展示",
+    "在单个项目文件夹内管理 SQL 文档、画板与代理对话并备份到 .miracle/ 目录"
+   ]
+  },
+  "sha": "862c651308bc",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

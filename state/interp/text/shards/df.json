@@ -3661,5 +3661,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de8b89daef89": {
+  "identity": {
+   "one_liner": "开源自托管 PostgreSQL 发行版，以 IaC 方式部署 HA 集群与监控。",
+   "review": "Pigsty 是一个基于 Ansible Playbook 的 PostgreSQL 发行版，通过声明式配置文件在裸 Linux 上部署高可用集群，内置 Patroni、pgBackRest、HAProxy、pgbouncer 及 Victoria/Grafana 监控栈，打包 626 个扩展和 12 种 PG 内核分支，支持 EL 8/9/10、Debian 12/13 与 Ubuntu 22/24/26。采用模块化架构，可附加 MinIO、Redis、Etcd 等 6 个可选模块。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "提供 626 个 PG 扩展与 12 种内核分支（含 Citus、Babelfish、IvorySQL 等），打包适配 16 种 Linux 平台",
+    "通过 Ansible Playbook 和单一配置文件（300+ 参数）以 IaC 方式部署 HA 集群，包含 PITR、ACL、CA/SSL 预配置",
+    "模块化设计包含 PGSQL、INFRA、NODE、ETCD 四个核心模块及 MinIO、Redis、Docker 等可选模块"
+   ],
+   "use_cases": [
+    "在自有服务器或云主机上以单节点或多节点方式部署带监控与备份的 PostgreSQL 服务",
+    "使用 Citus、Citus/Cloudberry 等内核部署水平分片或 MPP 数据仓库集群",
+    "自托管 Supabase、Odoo、Dify、GitLab 等 PostgreSQL 中心化应用"
+   ]
+  },
+  "sha": "de8b89daef89",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3ff08cccb94": {
+  "identity": {
+   "one_liner": "运行于 Hermes Agent 本地的多源社区与社交信息采集插件，基于 SQLite WAL 与 FTS5 存储。",
+   "review": "hermes-pulse 是 Hermes Agent 的本地插件，用于追踪 Reddit、Hacker News、GitHub、YouTube 及可选 X API v2 上的项目、产品或话题讨论。它以 SQLite WAL + FTS5 存储数据，内存占用约 25-40 MB，无第三方依赖；通过 ctx.llm 做主题标注，提供去重、机器人账号排除和原文引用保留机制。安装方式为 hermes plugins install/enable，可选 API 密钥经 Hermes 密钥存储配置。X 数据源按推文计费且默认关闭，需用户自行设置预算上限。",
+   "highlights": [
+    "支持 Reddit、Hacker News、GitHub、YouTube 五类数据源，可选接入官方 X API v2，Reddit/HN/公开 GitHub 无需 API 密钥即可使用",
+    "提供独立用户数与 user-week 指标、规范化去重、可配置的机器人与内部账号排除，raw_text 原文不被翻译覆盖",
+    "注册了 8 个工具（pulse_configure、pulse_sync、pulse_search 等）、/pulse 斜杠命令、CLI 命令及 Web Dashboard 的 /pulse 标签页"
+   ],
+   "use_cases": [
+    "追踪开源项目在 Reddit 子版、Hacker News 和 GitHub 上的社区讨论与主题变化",
+    "监测产品或品牌在多平台的提及情况，查看发布前后的影响对比（release impact）",
+    "搜索保留原文的用户引语，检查热门帖子与突增话题"
+   ]
+  },
+  "sha": "e3ff08cccb94",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de24697a0975": {
+  "identity": {
+   "one_liner": "本地 Rust 守护进程，存储 AI 代理经 MCP 发布的无限画布",
+   "review": "overthinking-canvas 是运行在本地的守护进程：代理（如 Claude Code）通过 MCP 发送 canvas.json，服务端校验后按版本存入 SQLite，并在浏览器中渲染，用户可针对具体画布元素提问。面向使用 MCP 代理并希望审阅其输出画布的开发者。目前仅支持 Linux，依赖 cargo、npm、systemd 与 Chromium，通过 scripts/install.sh 安装为 systemd 用户服务，监听 8090 端口。",
+   "highlights": [
+    "提供 canvas_publish、canvas_validate、canvas_questions、canvas_check 等 10 个 MCP 工具",
+    "画布以版本化方式存入 SQLite，含 25 种块类型（时间线、图表、便签、转录等）",
+    "提供 questions 功能，问题可固定到画布上具体元素"
+   ],
+   "use_cases": [
+    "审阅 AI 代理生成的无限画布并就具体元素提问",
+    "对代理发布的 canvas.json 做校验与版本管理",
+    "本地运行画布服务并导出 HTML"
+   ]
+  },
+  "sha": "de24697a0975",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb2fc01a154d": {
+  "identity": {
+   "one_liner": "基于 Python 标准库与 SQLite 的诊所预约网站，含面板、REST API 与 MCP 接口。",
+   "review": "agenda-clinica 是一个用 AGPL-3.0 许可的开源诊所预约网站项目，仅依赖 Python 3.12 标准库和 SQLite（WAL 模式）。患者无需注册即可预约，通过代码查看、取消或改期；诊所通过登录面板管理地点、员工、服务和周时刻表。操作在 ops.py 中声明一次，REST、MCP、OpenAPI、llms.txt 由同一表生成。前端 HTML 无 JavaScript，支持 Docker 部署与备份命令。",
+   "highlights": [
+    "预约、取消、改期的读写在同一事务（BEGIN IMMEDIATE）内完成，附带 8 个并发请求同一时段的测试",
+    "每项操作在 ops.py 声明一次，REST（/api/v1）、MCP（POST /mcp，JSON-RPC 2.0）、OpenAPI 与 llms.txt 由同一表生成",
+    "无账号预约：患者填写姓名与电话后获得代码，可在 /m/<代码> 查看、取消或改期"
+   ],
+   "use_cases": [
+    "小型诊所或多位营业场所的在线预约与日程管理",
+    "通过 API 密钥让 AI 代理（MCP）代为查询空闲时段并预约",
+    "自托管部署：Docker 运行、DATA_DIR 存库、前置 HTTPS 代理"
+   ]
+  },
+  "sha": "eb2fc01a154d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

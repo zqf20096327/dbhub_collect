@@ -30105,5 +30105,2263 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "bf3cc005e6b3+2": {
+  "fn": "redbase-app/redb",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    16,
+    10,
+    16,
+    [
+     "NuGet",
+     "Downloads",
+     "License: Apache 2.0",
+     ".NET",
+     "Website",
+     "Website RU"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    20,
+    17,
+    20,
+    [
+     "**Contents:** Why RedBase · Quick Start · Packages ·",
+     "Installation · Capabilities · Architecture ·",
+     "How It Compares · Pro · Documentation · License"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    24,
+    21,
+    22,
+    [
+     "Upgrading from an earlier version: see UPGRADING.md and CHANGELOG.md."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    27,
+    22,
+    25
+   ],
+   [
+    "replace",
+    27,
+    28,
+    25,
+    26,
+    [
+     "|Problem|EF Core / Dapper|RedBase|"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    26,
+    27
+   ],
+   [
+    "replace",
+    29,
+    35,
+    27,
+    33,
+    [
+     "|28 related tables|40+ Include/ThenInclude, 200 lines of config|`LoadAsync<T>(id)` — 1 line, full object graph|",
+     "|Add a field|Create migration, update DbContext, deploy|Add property to C# class, done|",
+     "|Tree structures|Manual recursive CTEs, no reusable API|Built-in `TreeQuery<T>()` with CTE, depth, ancestors|",
+     "|Dynamic schema|Pain. EF doesn't support it|Native. Schema = C# class. `SyncSchemeAsync()`|",
+     "|Learn curve|DbContext, Fluent API, migrations, conventions|One interface: `IRedbService`. One attribute: `[RedbScheme]`|",
+     "|Forgot Include?|Runtime crash or silent null|Impossible — Props are always loaded|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    40,
+    33,
+    38
+   ],
+   [
+    "replace",
+    40,
+    41,
+    38,
+    39,
+    [
+     "The examples project runs each task through redb and through an EF Core 10 twin that reads the same data from ordinary relational tables: the Employee class unfolded into 41 tables by `redb flat`, standard EF Core API, split queries, whole objects returned on both sides. Over the 98 tasks EF Core can do without raw SQL, redb Pro on PostgreSQL took 189 ms on average (median 114 ms), 160 ms on a repeated call and 154 ms with its built-in cache; EF Core took 703 ms (median 910 ms) and 730 ms on a repeated call. Both ran from the same client against the same PostgreSQL 18 server (Ryzen 5 5500U, 38 GB RAM, NVMe) over Wi-Fi; SQLite is a local file on the client (Ryzen 7 260, 32 GB RAM). In the load-by-id example EF Core sends 62 statements where redb sends 9, and every statement is a round trip to the database server. The figures show the order of magnitude, not a guarantee. Every example with its time and statement count is on the results page; the code and the steps to repeat the run are in redb.Examples."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    39,
+    40
+   ],
+   [
+    "replace",
+    42,
+    43,
+    40,
+    41,
+    [
+     "Average and median time per example"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    46,
+    41,
+    44
+   ],
+   [
+    "replace",
+    46,
+    47,
+    44,
+    45,
+    [
+     "Seeding 100 000 objects"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    49,
+    45,
+    47
+   ],
+   [
+    "delete",
+    49,
+    51,
+    47,
+    47
+   ],
+   [
+    "equal",
+    51,
+    58,
+    47,
+    54
+   ],
+   [
+    "replace",
+    58,
+    107,
+    54,
+    55,
+    [
+     "…（49 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    118,
+    55,
+    66
+   ],
+   [
+    "replace",
+    118,
+    121,
+    66,
+    67,
+    [
+     "Other templates: `redb-app`, `redb-worker`, `redb-razor`, `redb-blazor`, `redb-bff`, `redb-chat` (see redb.Templates)."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    124,
+    67,
+    70
+   ],
+   [
+    "replace",
+    124,
+    125,
+    70,
+    71,
+    [
+     "|Package|NuGet|Description|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    71,
+    72
+   ],
+   [
+    "replace",
+    126,
+    139,
+    72,
+    83,
+    [
+     "|`redb.Core`|NuGet|Core abstractions, query builder, LINQ provider|",
+     "|`redb.Postgres`|NuGet|PostgreSQL provider (free, Apache 2.0)|",
+     "|`redb.MSSql`|NuGet|Microsoft SQL Server provider (free, Apache 2.0)|",
+     "|`redb.SQLite`|NuGet|SQLite provider (free, Apache 2.0) — embedded/offline, native loadable extension|",
+     "|`redb.Core.Pro`|NuGet|Pro engine: SQL built in C#, parallel materialization, change tracking, data migrations|",
+     "|`redb.Postgres.Pro`|NuGet|PostgreSQL Pro provider with optimized query generation|",
+     "|`redb.MSSql.Pro`|NuGet|MSSQL Pro provider with optimized query generation|",
+     "|`redb.SQLite.Pro`|NuGet|SQLite Pro provider — pure C# (no native extension): Blazor WebAssembly & mobile|",
+     "|`redb.Export`|NuGet|Database export/import: `.redb` files (JSONL/ZIP) for backup and moves between PostgreSQL, SQL Server and SQLite|",
+     "|`redb.CLI`|NuGet|`redb` command line tool: `init`, `schema`, `export`, `import`, `flat`|",
+     "|`redb.Templates`|NuGet|`dotnet new` project templates|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    146,
+    83,
+    90
+   ],
+   [
+    "replace",
+    146,
+    154,
+    90,
+    91,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    164,
+    91,
+    101
+   ],
+   [
+    "replace",
+    164,
+    185,
+    101,
+    102,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    242,
+    102,
+    159
+   ],
+   [
+    "replace",
+    242,
+    246,
+    159,
+    160,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    315,
+    160,
+    229
+   ],
+   [
+    "replace",
+    315,
+    322,
+    229,
+    236,
+    [
+     "- PostgreSQL: `redb.Postgres/sql/maintenance/free_value_indexes.sql`,",
+     " `psql -d <database> -f free_value_indexes.sql`, outside a transaction (it builds `CONCURRENTLY`, reads and writes go on).",
+     "- SQL Server: `redb.MSSql/sql/maintenance/free_value_indexes.sql`,",
+     " `sqlcmd -S <server> -d <database> -i free_value_indexes.sql`. Writes to `_values` wait while an index is built; on",
+     " Enterprise, Developer and Azure SQL add `WITH (ONLINE = ON)` to each `CREATE`.",
+     "- SQLite: `redb.SQLite/sql/maintenance/free_value_indexes.sql`,",
+     " `sqlite3 <file> < free_value_indexes.sql`, with the application stopped or idle."
+    ]
+   ],
+   [
+    "equal",
+    322,
+    335,
+    236,
+    249
+   ],
+   [
+    "replace",
+    335,
+    341,
+    249,
+    255,
+    [
+     " `_values` are built while every object id of the load sits in one block; objects saved later get ids beyond the",
+     " block of value ids that follows it. `_objects` refreshes its statistics by itself long before `_values` reaches its",
+     " own threshold, the two then disagree, and queries over a whole scheme can take a nested-loops plan that runs five to",
+     " ten times slower. In our test a grouping went from 89 ms to 840 ms once a few hundred new objects were saved and the",
+     " statistics of `_objects` were refreshed, and back to 109 ms after `UPDATE STATISTICS _values`, which took 3 seconds on",
+     " 8.4 million rows."
+    ]
+   ],
+   [
+    "equal",
+    341,
+    342,
+    255,
+    256
+   ],
+   [
+    "replace",
+    342,
+    345,
+    256,
+    259,
+    [
+     " limit from `MaintenanceAnalysisLimit` (default 1000): a bounded sample that is fast but gives rough counts per field.",
+     " For a full pass set `MaintenanceAnalysisLimit = 0` before the call, or run `PRAGMA analysis_limit = 0; ANALYZE;`",
+     " yourself; in our test that took 6 seconds on a 2.45 GB file."
+    ]
+   ],
+   [
+    "equal",
+    345,
+    346,
+    259,
+    260
+   ],
+   [
+    "replace",
+    346,
+    351,
+    260,
+    265,
+    [
+     " time. After a bulk load run `ANALYZE` (or `AnalyzeAsync`) right away rather than wait for it.",
+     " A new database is the other case: its small tables stay below autovacuum's threshold (50 rows plus 10 %) for a long",
+     " time and have no statistics at all. While `_objects` or `_values` has none, Pro runs each query with nested loops off",
+     " and checks the state every 30 seconds, which costs two extra round trips per query; a lookup by object id is exempt.",
+     " Run `AnalyzeAsync()` once after the first data is in, and the extra round trips stop."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    367,
+    265,
+    281
+   ],
+   [
+    "replace",
+    367,
+    369,
+    281,
+    283,
+    [
+     " a shared library, so it must be linked into the runtime at build time. Install the workload and, for",
+     " Debug runs, enable the relink explicitly:"
+    ]
+   ],
+   [
+    "equal",
+    369,
+    376,
+    283,
+    290
+   ],
+   [
+    "replace",
+    376,
+    377,
+    290,
+    291,
+    [
+     " Without it the app builds against the stock runtime and fails in the browser, not at compile time."
+    ]
+   ],
+   [
+    "equal",
+    377,
+    379,
+    291,
+    293
+   ],
+   [
+    "replace",
+    379,
+    380,
+    293,
+    294,
+    [
+     " initialization never runs:"
+    ]
+   ],
+   [
+    "equal",
+    380,
+    390,
+    294,
+    304
+   ],
+   [
+    "replace",
+    390,
+    394,
+    304,
+    306,
+    [
+     " is gone on reload. Persisting it (IDBFS + `syncfs`, a copy into IndexedDB/Cache API, or OPFS) is",
+     " application-level work — RedBase does not provide it."
+    ]
+   ],
+   [
+    "equal",
+    394,
+    399,
+    306,
+    311
+   ],
+   [
+    "replace",
+    399,
+    400,
+    311,
+    312,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    400,
+    401,
+    312,
+    313
+   ],
+   [
+    "replace",
+    401,
+    409,
+    313,
+    321,
+    [
+     "|Save single object|`SaveAsync(obj)`|Create or update|",
+     "|Load by ID|`LoadAsync<T>(id)`|Returns `RedbObject<T>` with Props|",
+     "|Bulk insert|`AddNewObjectsAsync(objects)`|New objects in bulk (COPY on PostgreSQL) instead of one INSERT each; a nested new object keeps the `ParentId` it carries, as in `SaveAsync`|",
+     "|Batch save|`SaveAsync(IEnumerable<IRedbObject>)`|Save multiple objects at once|",
+     "|Delete|`DeleteAsync(obj or id)`, `DeleteAsync(ids)`|Single or batch delete|",
+     "|Delete in the background|`SoftDeleteAsync(...)`, `DeleteWithPurgeAsync(ids)`|Move to trash, purge in batches|",
+     "|Unique keys|`ValueUnique`, `[RedbUnique]`|Enforced by the database, see UNIQUE_KEYS.md|",
+     "|Load-modify-save|`LoadAsync` → modify → `SaveAsync`|Standard update pattern|"
+    ]
+   ],
+   [
+    "equal",
+    409,
+    418,
+    321,
+    330
+   ],
+   [
+    "replace",
+    418,
+    453,
+    330,
+    331,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    453,
+    465,
+    331,
+    343
+   ],
+   [
+    "replace",
+    465,
+    511,
+    343,
+    344,
+    [
+     "…（46 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    511,
+    517,
+    344,
+    350
+   ],
+   [
+    "replace",
+    517,
+    518,
+    350,
+    351,
+    [
+     "|Feature|Example|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    519,
+    351,
+    352
+   ],
+   [
+    "replace",
+    519,
+    526,
+    352,
+    359,
+    [
+     "|Comparison|`.Where(e => e.Salary > 75000)`|`>`, `<`, `>=`, `<=`, `==`, `!=`|",
+     "|AND / OR / NOT|`.Where(e => e.Age >= 30 && e.Salary > 70000)`|SQL logic: see Fields without a value|",
+     "|Chained Where|`.Where(...).Where(...)`|Multiple calls = AND|",
+     "|WhereIn|`.WhereIn(e => e.Department, values)`|SQL `IN (...)` clause|",
+     "|Nullable fields|`.Where(e => e.Code == null)`|IS NULL / IS NOT NULL|",
+     "|Base field filters|`.WhereRedb(o => o.DateCreate.Year == 2025)`|Filter on `_objects` table fields directly|",
+     "|WhereInRedb|`.WhereInRedb(x => x.Id, ids)`|IN on base fields — direct|"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    534,
+    359,
+    367
+   ],
+   [
+    "replace",
+    534,
+    535,
+    367,
+    368,
+    [
+     " `!list.Contains(p.F)`."
+    ]
+   ],
+   [
+    "equal",
+    535,
+    536,
+    368,
+    369
+   ],
+   [
+    "replace",
+    536,
+    537,
+    369,
+    370,
+    [
+     " `!list.Contains(p.F) || p.F == null`."
+    ]
+   ],
+   [
+    "equal",
+    537,
+    538,
+    370,
+    371
+   ],
+   [
+    "replace",
+    538,
+    539,
+    371,
+    372,
+    [
+     " add `|| p.F == null`."
+    ]
+   ],
+   [
+    "equal",
+    539,
+    541,
+    372,
+    374
+   ],
+   [
+    "replace",
+    541,
+    542,
+    374,
+    375,
+    [
+     " `!(p.Status.Id == id)` or `!ids.Contains(p.Status.Id)`, also returns the objects without a list item."
+    ]
+   ],
+   [
+    "equal",
+    542,
+    560,
+    375,
+    393
+   ],
+   [
+    "replace",
+    560,
+    561,
+    393,
+    394,
+    [
+     "See **DATETIME.md** for the full type table, the precision differences between"
+    ]
+   ],
+   [
+    "equal",
+    561,
+    563,
+    394,
+    396
+   ],
+   [
+    "replace",
+    563,
+    564,
+    396,
+    397,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    564,
+    565,
+    397,
+    398
+   ],
+   [
+    "replace",
+    565,
+    570,
+    398,
+    403,
+    [
+     "|Comparison|`.Where(e => e.HireDate >= cutoffDate)`|",
+     "|Range|`.Where(e => e.HireDate >= start && e.HireDate < end)`|",
+     "|Extract parts|`.WhereRedb(o => o.DateCreate.Year == 2025)`|",
+     "|Ordering|`.OrderBy(e => e.HireDate)`|",
+     "|`DateOnly` / `TimeOnly` / `TimeSpan`|comparison, range and ordering on all three (`TimeOnly` and `TimeSpan` as their `Ticks`)|"
+    ]
+   ],
+   [
+    "equal",
+    570,
+    573,
+    403,
+    406
+   ],
+   [
+    "replace",
+    573,
+    574,
+    406,
+    407,
+    [
+     "|Feature|Example|SQL|"
+    ]
+   ],
+   [
+    "equal",
+    574,
+    575,
+    407,
+    408
+   ],
+   [
+    "replace",
+    575,
+    581,
+    408,
+    414,
+    [
+     "|Contains|`.Where(e => e.Name.Contains(\"Smith\"))`|`LIKE '%Smith%'`|",
+     "|StartsWith|`.Where(e => e.Name.StartsWith(\"John\"))`|`LIKE 'John%'`|",
+     "|Case-insensitive|`.Contains(\"smith\", StringComparison.OrdinalIgnoreCase)`|`ILIKE`|",
+     "|Case-insensitive, **non-English text**|needs `c.StringCollation = \"und-x-icu\"` — see below|`(col COLLATE \"und-x-icu\") ILIKE`|",
+     "|ToLower / ToUpper|`.Where(e => e.Name.ToLower().Contains(\"s\"))`|`LOWER()`|",
+     "|Trim + Length|`.Where(e => e.Name.Trim().Length > 3)`|`TRIM()`, `LENGTH()`|"
+    ]
+   ],
+   [
+    "equal",
+    581,
+    591,
+    414,
+    424
+   ],
+   [
+    "replace",
+    591,
+    592,
+    424,
+    425,
+    [
+     "> Read **COLLATION.md** before switching it on."
+    ]
+   ],
+   [
+    "equal",
+    592,
+    605,
+    425,
+    438
+   ],
+   [
+    "replace",
+    605,
+    606,
+    438,
+    439,
+    [
+     "> ON _values USING gin ((_String COLLATE \"und-x-icu\") gin_trgm_ops) WHERE _String IS NOT NULL;"
+    ]
+   ],
+   [
+    "equal",
+    606,
+    608,
+    439,
+    441
+   ],
+   [
+    "replace",
+    608,
+    609,
+    441,
+    442,
+    [
+     "> `redb.Postgres/sql/maintenance/string_collation_index.sql`"
+    ]
+   ],
+   [
+    "equal",
+    609,
+    615,
+    442,
+    448
+   ],
+   [
+    "replace",
+    615,
+    616,
+    448,
+    449,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    616,
+    617,
+    449,
+    450
+   ],
+   [
+    "replace",
+    617,
+    619,
+    450,
+    452,
+    [
+     "|Nested class field|`.Where(e => e.HomeAddress!.City == \"London\")`|",
+     "|Deep nesting (3+ levels)|`.Where(e => e.HomeAddress!.Building!.Floor > 10)`|"
+    ]
+   ],
+   [
+    "equal",
+    619,
+    622,
+    452,
+    455
+   ],
+   [
+    "replace",
+    622,
+    623,
+    455,
+    456,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    623,
+    624,
+    456,
+    457
+   ],
+   [
+    "replace",
+    624,
+    631,
+    457,
+    464,
+    [
+     "|Contains element|`.Where(e => e.Skills.Contains(\"C#\"))`|",
+     "|Contains any (OR)|`.Where(e => e.Skills.Contains(\"C#\") \\|\\|e.Skills.Contains(\"Python\"))`|",
+     "|Contains all (AND)|`.Where(e => e.Skills.Contains(\"C#\") && e.Skills.Contains(\"SQL\"))`|",
+     "|Exclude element|`.Where(e => e.Skills.Contains(\"C#\") && !e.Skills.Contains(\"intern\"))`|",
+     "|Mixed with scalars|`.Where(e => e.Age > 30 && e.Skills.Contains(\"C#\"))`|",
+     "|Condition on an element of a class array (Pro)|`.Where(e => e.Contacts!.Any(c => c.Type == \"email\" && c.IsVerified))`|",
+     "|Element by index (Pro)|`.Where(e => e.SkillLevels![0] == 5)`, `.Where(e => e.Contacts![0].Value == email)`|"
+    ]
+   ],
+   [
+    "equal",
+    631,
+    634,
+    464,
+    467
+   ],
+   [
+    "replace",
+    634,
+    635,
+    467,
+    468,
+    [
+     "without a value (see Fields without a value). Refused with `NotSupportedException`: an"
+    ]
+   ],
+   [
+    "equal",
+    635,
+    644,
+    468,
+    477
+   ],
+   [
+    "replace",
+    644,
+    645,
+    477,
+    478,
+    [
+     "|Feature|Example|"
+    ]
+   ],
+   [
+    "equal",
+    645,
+    646,
+    478,
+    479
+   ],
+   [
+    "replace",
+    646,
+    650,
+    479,
+    483,
+    [
+     "|ContainsKey|`.Where(e => e.PhoneDirectory!.ContainsKey(\"desk\"))`|",
+     "|Indexer filter|`.Where(e => e.BonusByYear![2023] > 6000)`|",
+     "|Nested class in value|`.Where(e => e.OfficeLocations![\"HQ\"].City == \"NY\")`|",
+     "|Tuple key|`.Where(e => e.PerformanceReviews![reviewKey] == \"Excellent\")`|"
+    ]
+   ],
+   [
+    "equal",
+    650,
+    656,
+    483,
+    489
+   ],
+   [
+    "replace",
+    656,
+    657,
+    489,
+    490,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    657,
+    658,
+    490,
+    491
+   ],
+   [
+    "replace",
+    658,
+    665,
+    491,
+    498,
+    [
+     "|Select fields|`.Select(x => new { x.Props.FirstName, x.Props.Salary })`|Server-side projection, fetches only selected columns|",
+     "|Distinct|`.Distinct()`|Pro: one object per Props hash|",
+     "|DistinctBy|`.DistinctBy(x => x.Field)`, `.DistinctByRedb(x => x.Name)`|One object per key; in Pro with `OrderBy` (the key first), `Skip`/`Take`, and `CountAsync` counting the keys|",
+     "|OrderBy|`.OrderBy(e => e.Salary)`, `.OrderByDescending(...)`|Ascending / descending|",
+     "|ThenBy|`.ThenBy(...)`, `.ThenByDescending(...)`|Multi-field sorting|",
+     "|Skip / Take|`.Skip(10).Take(10)`|Pagination|",
+     "|FirstOrDefault|`.FirstOrDefaultAsync()`|Single result or null|"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    668,
+    498,
+    501
+   ],
+   [
+    "replace",
+    668,
+    669,
+    501,
+    502,
+    [
+     "|Feature|API|"
+    ]
+   ],
+   [
+    "equal",
+    669,
+    670,
+    502,
+    503
+   ],
+   [
+    "replace",
+    670,
+    673,
+    503,
+    506,
+    [
+     "|Count|`.CountAsync()`|",
+     "|Any|`.AnyAsync()`, `.AnyAsync(predicate)`|",
+     "|All|`.AllAsync(predicate)`|"
+    ]
+   ],
+   [
+    "equal",
+    673,
+    676,
+    506,
+    509
+   ],
+   [
+    "replace",
+    676,
+    677,
+    509,
+    510,
+    [
+     "|Feature|Example|SQL|"
+    ]
+   ],
+   [
+    "equal",
+    677,
+    678,
+    510,
+    511
+   ],
+   [
+    "replace",
+    678,
+    682,
+    511,
+    515,
+    [
+     "|Arithmetic in Where|`.Where(e => e.Salary * 12 > 1_000_000)`|Inline `*`, `/`, `+`, `-`|",
+     "|Multi-field formulas|`.Where(e => e.Age * 1000 + e.Salary > 120_000)`|Combined expressions|",
+     "|Math.Abs|`.Where(e => Math.Abs(e.Age - 35) <= 5)`|`ABS()`|",
+     "|Arbitrary SQL function|`Sql.Function<T>(\"COALESCE\", e.Age, 0)`|Any SQL function by name|"
+    ]
+   ],
+   [
+    "equal",
+    682,
+    685,
+    515,
+    518
+   ],
+   [
+    "replace",
+    685,
+    686,
+    518,
+    519,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    686,
+    687,
+    519,
+    520
+   ],
+   [
+    "replace",
+    687,
+    694,
+    520,
+    527,
+    [
+     "|Sum|`.SumAsync(e => e.Salary)`|Server-side `SUM`|",
+     "|Average|`.AverageAsync(e => e.Age)`|Server-side `AVG`|",
+     "|Min / Max|`.MinAsync(e => e.Salary)`, `.MaxAsync(...)`|Server-side `MIN` / `MAX`|",
+     "|Batch aggregation|`.AggregateAsync(x => new { Agg.Sum(...), Agg.Average(...), Agg.Count() })`|Multiple aggregations in one query|",
+     "|Filtered aggregation|`.Where(...).SumAsync(...)`|Filter before aggregating|",
+     "|Base-field aggregation|`.SumRedbAsync(x => x.Id)`, `.MinRedbAsync(x => x.DateCreate)`|Aggregate on `_objects` fields — direct|",
+     "|Array element aggregation|`Agg.Sum(x.Props.SkillLevels.Select(s => s))`|Sum all array elements|"
+    ]
+   ],
+   [
+    "equal",
+    694,
+    697,
+    527,
+    530
+   ],
+   [
+    "replace",
+    697,
+    698,
+    530,
+    531,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    698,
+    699,
+    531,
+    532
+   ],
+   [
+    "replace",
+    699,
+    710,
+    532,
+    543,
+    [
+     "|Group by field|`.GroupBy(x => x.Department).SelectAsync(g => new { g.Key, Agg.Sum(g, x => x.Salary) })`|Server-side GROUP BY|",
+     "|Filter + group|`.Where(...).GroupBy(...)`|WHERE before GROUP BY|",
+     "|Composite key|`.GroupBy(x => new { x.Department, x.Position })`|Multi-field grouping|",
+     "|Group by base field|`.GroupByRedb(x => x.OwnerId)`|GROUP BY on `_objects` — direct|",
+     "|Group by array element|`.GroupByArray(e => e.Contacts!, c => c.Type)`|Expands arrays into groups|",
+     "|Inner array|`.GroupByArray(e => e.Contacts!.SelectMany(c => c.Metadata!), m => m.Label)`|Groups the elements of an array inside an element|",
+     "|Array of simple values|`.GroupByArray(e => e.Skills!, s => s)`, `.GroupByArray(e => e.Address!.Building!.Amenities!, a => a)`|The element itself is the key; `Agg.Sum(g, x => x)` sums it|",
+     "|Field of a class in the element|`.GroupByArray(e => e.Items!, i => i.Place!.City)`|Nested classes of the element|",
+     "|Conditional count|`Agg.Count(g, c => c.IsVerified && c.Type == \"email\")`|In `SelectAsync` and `Having`, for `GroupBy` and `GroupByArray`|",
+     "|Window over array groups|`.GroupByArray(...).WithWindow(w => w.OrderBy(g => g.Key))`|Same windows as `GroupBy(...).WithWindow(...)`|",
+     "|SQL of an array grouping|`.GroupByArray(...).ToSqlStringAsync(g => ...)`|The statement that runs|"
+    ]
+   ],
+   [
+    "equal",
+    710,
+    720,
+    543,
+    553
+   ],
+   [
+    "replace",
+    720,
+    721,
+    553,
+    554,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    721,
+    722,
+    554,
+    555
+   ],
+   [
+    "replace",
+    722,
+    733,
+    555,
+    566,
+    [
+     "|ROW_NUMBER|`Win.RowNumber()`|Rank within partition|",
+     "|RANK / DENSE_RANK|`Win.Rank()`, `Win.DenseRank()`|Ranking with/without gaps|",
+     "|Running sum|`Win.Sum(x.Props.Salary)`|Cumulative aggregation|",
+     "|LAG / LEAD|`Win.Lag(x.Props.Salary)`, `Win.Lead(...)`|Previous / next row values|",
+     "|FIRST_VALUE / LAST_VALUE|`Win.FirstValue(...)`, `Win.LastValue(...)`|Boundary values in partition|",
+     "|NTILE|`Win.Ntile(4)`|Divide into equal buckets|",
+     "|Custom frame|`.Frame(Frame.Rows(3))`|Sliding window: `ROWS BETWEEN N PRECEDING AND CURRENT ROW`|",
+     "|Partition by base field|`.PartitionByRedb(x => x.SchemeId)`|Direct, no Props join|",
+     "|Filter + window|`.Where(...).WithWindow(...)`|Pre-filter before windowing|",
+     "|Page of a window|`.OrderBy(...).Skip(20).Take(10).WithWindow(...)`|Pro, flat and tree queries: the window over the whole filtered set, the page returned|",
+     "|GroupBy + window|`.GroupBy(...).WithWindow(...).SelectAsync(...)`|Rank aggregated groups|"
+    ]
+   ],
+   [
+    "equal",
+    733,
+    744,
+    566,
+    577
+   ],
+   [
+    "replace",
+    744,
+    745,
+    577,
+    578,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    745,
+    746,
+    578,
+    579
+   ],
+   [
+    "replace",
+    746,
+    768,
+    579,
+    601,
+    [
+     "|Create child|`CreateChildAsync(child, parent)`|`child` is a `TreeRedbObject<T>`|",
+     "|Bulk create|`AddNewObjectsAsync(treeObjects)`|Batch insert with pre-assigned IDs|",
+     "|Load tree|`LoadTreeAsync<T>(root, maxDepth)`|Full hierarchy with depth limit|",
+     "|Get children|`GetChildrenAsync<T>(parent)`|Direct children only|",
+     "|Get descendants|`GetDescendantsAsync<T>(node)`|All descendants recursively|",
+     "|Path to root|`GetPathToRootAsync<T>(node)`|Breadcrumb trail|",
+     "|Move subtree|`MoveObjectAsync(node, newParent)`|Reparent node and its subtree|",
+     "|Tree LINQ queries|`TreeQuery<T>().Where(...).OrderBy(...)`|Full LINQ on tree|",
+     "|Filter roots|`.WhereRoots()`|Root nodes only|",
+     "|Filter leaves|`.WhereLeaves()`|Leaf nodes only|",
+     "|Filter by level|`.WhereLevel(2)`|Nodes at specific depth|",
+     "|Children / descendants of a node|`.WhereChildrenOf(node)`, `.WhereDescendantsOf(node, maxDepth)`|Several tree filters in one query all apply|",
+     "|Scoped subtree query|`TreeQuery<T>(rootId, maxDepth)`|Query within a subtree|",
+     "|Multiple roots|`TreeQuery<T>(rootIds, maxDepth)`|Query across subtrees|",
+     "|Ancestor filter|`.WhereHasAncestor<T>(a => a.Budget > 500000)`|Filter by ancestor properties|",
+     "|Descendant filter|`.WhereHasDescendant<T>(d => d.Budget > 100000)`|Filter by descendant properties|",
+     "|Relationship check|`node.IsDescendantOfAsync<T>(ancestor, redb)`|Extension method, without loading the tree|",
+     "|DFS / BFS traversal|`.DepthFirstTraversal()`, `.BreadthFirstTraversal()`|In-memory traversal|",
+     "|Tree materialization|`.ToTreeListAsync()`, `.ToRootListAsync()`, `.ToFlatListAsync()`|Parent chains, recursive children, or flat|",
+     "|Tree stats|`TreeCollection<T>.GetStats()`|Depth, leaf count, max width|",
+     "|Aggregation on trees|`TreeQuery<T>().GroupBy(...)`, `.WithWindow(...)`|GroupBy and window functions in tree context|",
+     "|Existence|`TreeQuery<T>(root).AnyAsync(...)`|Pro stops at the first matching node|"
+    ]
+   ],
+   [
+    "equal",
+    768,
+    773,
+    601,
+    606
+   ],
+   [
+    "replace",
+    773,
+    774,
+    606,
+    607,
+    [
+     "|Feature|API|"
+    ]
+   ],
+   [
+    "equal",
+    774,
+    775,
+    607,
+    608
+   ],
+   [
+    "replace",
+    775,
+    785,
+    608,
+    618,
+    [
+     "|Create list|`RedbList.Create(name, alias)`|",
+     "|Add items|`ListProvider.AddItemsAsync(list, values, aliases)`|",
+     "|Get by name|`ListProvider.GetListByNameAsync(name)`|",
+     "|Item with linked object|`RedbListItem(list, value, alias, linkedObject)`|",
+     "|Store in Props|`Props.Status = listItem` (single), `Props.Roles = listItems` (array)|",
+     "|Filter by item value|`.Where(p => p.Status!.Value == \"Active\")`|",
+     "|Filter by item identity|`.Where(p => p.Status == activeItem)`|",
+     "|WhereIn on item values|`.WhereIn(p => p.Status!.Value, values)`|",
+     "|Any in item array|`.Where(p => p.Roles!.Any(r => r.Value == \"Admin\"))`|",
+     "|No item with a value|`.Where(p => !p.Roles!.Any(r => r.Value == \"Admin\"))` (an empty or missing list included)|"
+    ]
+   ],
+   [
+    "equal",
+    785,
+    793,
+    618,
+    626
+   ],
+   [
+    "replace",
+    793,
+    794,
+    626,
+    627,
+    [
+     "|Feature|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    794,
+    795,
+    627,
+    628
+   ],
+   [
+    "replace",
+    795,
+    802,
+    628,
+    635,
+    [
+     "|Export entire DB|`ExportService` — streams all schemes, objects, values, users, roles, permissions|",
+     "|Export filtered|Export only selected schemes by ID|",
+     "|Import|`ImportService` — streaming JSONL, bulk-insert batches|",
+     "|Compression|Optional ZIP wrapping (auto-detected on import)|",
+     "|Cross-platform|Export from PostgreSQL → Import to MSSQL (and vice versa)|",
+     "|Dry run|Preview statistics without writing|",
+     "|CLI|`redb export` / `redb import` commands|"
+    ]
+   ],
+   [
+    "equal",
+    802,
+    815,
+    635,
+    648
+   ],
+   [
+    "replace",
+    815,
+    816,
+    648,
+    649,
+    [
+     "|Feature|API|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    816,
+    817,
+    649,
+    650
+   ],
+   [
+    "replace",
+    817,
+    828,
+    650,
+    661,
+    [
+     "|Create user|`UserProvider.CreateUserAsync(request)`|Login, password, name, email, phone|",
+     "|Authenticate|`UserProvider.ValidateUserAsync(login, password)`|Returns `IRedbUser?`, bcrypt by default (`IPasswordHasher`); legacy SHA256 + salt hashes keep verifying and rehash on the next password change|",
+     "|Change password|`UserProvider.ChangePasswordAsync(user, current, new)`|Verifies the current password first|",
+     "|Enable / disable|`UserProvider.EnableUserAsync(user)`, `DisableUserAsync(user)`|Soft disable|",
+     "|Search users|`UserProvider.GetUsersAsync(criteria)`|Filter by login, email, role, date range|",
+     "|Create role|`RoleProvider.CreateRoleAsync(request)`|Named role with optional description|",
+     "|Assign role|`RoleProvider.AssignUserToRoleAsync(user, role)`|Many-to-many|",
+     "|Grant permission|`GrantPermissionAsync(user or role, obj, actions)`, `CreatePermissionAsync(request)`|Per-object or per-scheme, CRUD flags|",
+     "|Check permission|`CanUserSelectObject(obj)`|Select / Insert / Update / Delete|",
+     "|Effective permissions|`GetEffectivePermissionsAsync(user, obj)`|Resolved from user + role inheritance|",
+     "|Security context|`SetCurrentUser(user)`, `CreateSystemContext()`|Ambient via `AsyncLocal`, disposable elevation|"
+    ]
+   ],
+   [
+    "equal",
+    828,
+    833,
+    661,
+    666
+   ],
+   [
+    "replace",
+    833,
+    843,
+    666,
+    667,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    843,
+    849,
+    667,
+    673
+   ],
+   [
+    "replace",
+    849,
+    850,
+    673,
+    674,
+    [
+     "|Source|How|Order|"
+    ]
+   ],
+   [
+    "equal",
+    850,
+    851,
+    674,
+    675
+   ],
+   [
+    "replace",
+    851,
+    853,
+    675,
+    677,
+    [
+     "|DI|`services.AddSingleton<IRedbSaveInterceptor, MyAudit>()`|first, in registration order|",
+     "|Run time|`IRedbSaveInterceptorRegistry.Add(interceptor)` returns an `IDisposable`|after DI, in subscription order|"
+    ]
+   ],
+   [
+    "equal",
+    853,
+    878,
+    677,
+    702
+   ],
+   [
+    "delete",
+    878,
+    880,
+    702,
+    702
+   ],
+   [
+    "equal",
+    880,
+    886,
+    702,
+    708
+   ],
+   [
+    "replace",
+    886,
+    900,
+    708,
+    709,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    900,
+    906,
+    709,
+    715
+   ],
+   [
+    "replace",
+    906,
+    913,
+    715,
+    716,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    913,
+    938,
+    716,
+    741
+   ],
+   [
+    "replace",
+    938,
+    939,
+    741,
+    742,
+    [
+     "|Class version against the database|The sync|A save|"
+    ]
+   ],
+   [
+    "equal",
+    939,
+    940,
+    742,
+    743
+   ],
+   [
+    "replace",
+    940,
+    943,
+    743,
+    746,
+    [
+     "|higher|deletes the structures the class no longer declares, converts changed types, records the version|as usual|",
+     "|equal (also: no `Version`, which is 0)|adds what the class lacks; keeps removed fields and old types, with a warning|keeps the fields it does not know|",
+     "|lower (an older build next to a newer one)|changes nothing, with a warning|refused with `RedbPropsClassOlderException`|"
+    ]
+   ],
+   [
+    "equal",
+    943,
+    963,
+    746,
+    766
+   ],
+   [
+    "replace",
+    963,
+    965,
+    766,
+    768,
+    [
+     " under a nested class or a collection the old class knows cannot be kept when the old build replaces that part: that",
+     " save is refused with `RedbPropsClassOlderException`, naming the fields."
+    ]
+   ],
+   [
+    "equal",
+    965,
+    966,
+    768,
+    769
+   ],
+   [
+    "replace",
+    966,
+    968,
+    769,
+    771,
+    [
+     " changes nothing and its saves of that scheme are refused, so it cannot write the old shape over the new one. Upgrade",
+     " the old nodes, or route the writes of that scheme to the new ones, until the rollout ends."
+    ]
+   ],
+   [
+    "equal",
+    968,
+    979,
+    771,
+    782
+   ],
+   [
+    "replace",
+    979,
+    989,
+    782,
+    783,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    989,
+    993,
+    783,
+    787
+   ],
+   [
+    "replace",
+    993,
+    994,
+    787,
+    788,
+    [
+     " renames a database at any point of the chain."
+    ]
+   ],
+   [
+    "equal",
+    994,
+    995,
+    788,
+    789
+   ],
+   [
+    "replace",
+    995,
+    996,
+    789,
+    790,
+    [
+     " nothing: each may hold values, and picking one would lose the other."
+    ]
+   ],
+   [
+    "equal",
+    996,
+    998,
+    790,
+    792
+   ],
+   [
+    "replace",
+    998,
+    1001,
+    792,
+    795,
+    [
+     " its sync with `RedbRenameConflictException`, instead of adding `Title` again and deleting `Heading`. Nodes of",
+     " packages older than this feature do not know the column: upgrade the packages first, or roll out the rename with",
+     " `DefaultStrictDeleteExtra = false`."
+    ]
+   ],
+   [
+    "equal",
+    1001,
+    1002,
+    795,
+    796
+   ],
+   [
+    "replace",
+    1002,
+    1006,
+    796,
+    800,
+    [
+     " property in the object hash, so the hashes stored before the rename stay valid after it. A start whose class lost",
+     " the attribute, or declares another first name than the history in `_renamed_from`, stops with",
+     " `RedbRenameConflictException`. The one case the check cannot see: a database created directly with the renamed",
+     " class has no history yet."
+    ]
+   ],
+   [
+    "equal",
+    1006,
+    1007,
+    800,
+    801
+   ],
+   [
+    "replace",
+    1007,
+    1009,
+    801,
+    803,
+    [
+     " a new `Title` is allowed. While the database still stores `Title` and not `Heading`, such a class is refused at",
+     " start, since the stored `Title` could belong to either property; apply the rename first."
+    ]
+   ],
+   [
+    "equal",
+    1009,
+    1010,
+    803,
+    804
+   ],
+   [
+    "replace",
+    1010,
+    1011,
+    804,
+    805,
+    [
+     " `Right`): the start refuses it. Swap through a temporary name, one deployment per rename."
+    ]
+   ],
+   [
+    "equal",
+    1011,
+    1024,
+    805,
+    818
+   ],
+   [
+    "replace",
+    1024,
+    1025,
+    818,
+    819,
+    [
+     "The .NET libraries keep caches of their own over the types they handled; System.Text.Json does not support unloadable assemblies otherwise (dotnet/runtime#65323). On every unload redb therefore calls `ClearCache` of the hot reload handlers (`MetadataUpdateHandler`) of all loaded assemblies, as `dotnet watch` does: System.Text.Json, TypeDescriptor and the others. A failing handler is logged as a warning and the rest still run. The price is cold caches in those libraries once per unload."
+    ]
+   ],
+   [
+    "equal",
+    1025,
+    1027,
+    819,
+    821
+   ],
+   [
+    "delete",
+    1027,
+    1029,
+    821,
+    821
+   ],
+   [
+    "equal",
+    1029,
+    1038,
+    821,
+    830
+   ],
+   [
+    "replace",
+    1038,
+    1048,
+    830,
+    831,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1048,
+    1052,
+    831,
+    835
+   ],
+   [
+    "replace",
+    1052,
+    1053,
+    835,
+    836,
+    [
+     "|Aspect|MongoDB/CosmosDB|RedBase|"
+    ]
+   ],
+   [
+    "equal",
+    1053,
+    1054,
+    836,
+    837
+   ],
+   [
+    "replace",
+    1054,
+    1061,
+    837,
+    842,
+    [
+     "|Type safety|`dynamic`, `BsonDocument`|`RedbObject<T>` — full IntelliSense|",
+     "|LINQ support|Partial|Full (Where, GroupBy, Window, Aggregation)|",
+     "|Transactions|Limited|Full ACID|",
+     "|Referential integrity|None|Built-in|",
+     "|Vendor lock-in|Yes|No (PostgreSQL / SQL Server / SQLite)|"
+    ]
+   ],
+   [
+    "equal",
+    1061,
+    1069,
+    842,
+    850
+   ],
+   [
+    "replace",
+    1069,
+    1072,
+    850,
+    853,
+    [
+     " aggregate without pivoting every object of the scheme; `using (redb.WithQueryPlanner(false)) { ... }` switches it",
+     " for one block of code without touching concurrent requests (it holds for the queries run inside the block, tasks",
+     " started there included; on Free it changes nothing);"
+    ]
+   ],
+   [
+    "equal",
+    1072,
+    1076,
+    853,
+    857
+   ],
+   [
+    "replace",
+    1076,
+    1077,
+    857,
+    858,
+    [
+     " faster `DistinctBy` over trees."
+    ]
+   ],
+   [
+    "equal",
+    1077,
+    1078,
+    858,
+    859
+   ],
+   [
+    "replace",
+    1078,
+    1079,
+    859,
+    860,
+    [
+     "See README-PRO.md."
+    ]
+   ],
+   [
+    "equal",
+    1079,
+    1082,
+    860,
+    863
+   ],
+   [
+    "replace",
+    1082,
+    1085,
+    863,
+    864,
+    [
+     "**Need the Pro sources?** Larger companies that require them — for a security audit, source escrow, or to build in-house — can ask, and we hand them over. Write to redbase.app."
+    ]
+   ],
+   [
+    "equal",
+    1085,
+    1088,
+    864,
+    867
+   ],
+   [
+    "replace",
+    1088,
+    1089,
+    867,
+    868,
+    [
+     "|Resource|Link|"
+    ]
+   ],
+   [
+    "equal",
+    1089,
+    1090,
+    868,
+    869
+   ],
+   [
+    "replace",
+    1090,
+    1106,
+    869,
+    883,
+    [
+     "|Website & Docs (EN)|redbase.app|",
+     "|Website & Docs (RU)|redb.ru|",
+     "|API Reference|redbase-app.github.io/redb|",
+     "|Architecture|redbase.app/architecture|",
+     "|Quick Start|redbase.app/quickstart|",
+     "|Examples|redb.Examples|",
+     "|Pro edition|README-PRO.md|",
+     "|Upgrading|UPGRADING.md: what to check and change for a new version|",
+     "|Changelog|CHANGELOG.md|",
+     "|Dates and times|DATETIME.md|",
+     "|Case-insensitive search|COLLATION.md|",
+     "|Unique keys|UNIQUE_KEYS.md|",
+     "|Command line tool|redb.CLI|",
+     "|NuGet|nuget.org/packages/redb.Core|"
+    ]
+   ],
+   [
+    "equal",
+    1106,
+    1108,
+    883,
+    885
+   ],
+   [
+    "delete",
+    1108,
+    1109,
+    885,
+    885
+   ],
+   [
+    "equal",
+    1109,
+    1110,
+    885,
+    886
+   ],
+   [
+    "delete",
+    1110,
+    1115,
+    886,
+    886
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "a9472d1abf17+2": {
+  "fn": "Tomatamatom1/agent-whisker",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "English · 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "On Linux, follow the manual setup instead of running the installer commands below."
+    ]
+   ],
+   [
+    "equal",
+    9,
+    20,
+    9,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "From npm (or from a locally packed tarball with `npm install -g <tarball>`):"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    31,
+    21,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "CI runs checks on macOS, Ubuntu, and Windows. `agent-whisker install` configures launchers, background sync, and agent programs on macOS and Windows; on Linux, the CLI, stdio MCP server, and foreground `service run` work directly. See Windows setup."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    49,
+    32,
+    49
+   ],
+   [
+    "replace",
+    49,
+    50,
+    49,
+    50,
+    [
+     "The architecture guide states where each of these mechanisms stops."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    50,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "A coding agent queries the read-only MCP server over stdio and runs hooks against agent-whisker and standalone taskstate. agent-whisker appends to truth/ and maintains FTS5 indexes in derived/, while taskstate writes its own ledger outside the store."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    54,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     "Runtime data flow across a coding agent, `~/.agent-whisker`, optional read-time HTTP endpoints, and standalone `taskstate`. See the architecture guide."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    61,
+    56,
+    61
+   ],
+   [
+    "replace",
+    61,
+    68,
+    61,
+    68,
+    [
+     "|Program|Install steps|Hooks, skills, and subagents|",
+     "|---|---|---|",
+     "|Claude Code|`mcp-claude`, `claude-plugin`|`SessionStart` and `UserPromptSubmit` pointers, `taskstate` hooks/skill, `review` and `recall` subagents (guide)|",
+     "|Codex|`mcp-codex`, `codex-plugin`|`SessionStart` and `UserPromptSubmit` pointers and `taskstate` hooks once trusted via `/hooks` (guide)|",
+     "|`pi`|`mcp-pi`, `pi-package`|System-prompt guidance and start pointer, `/agent-whisker`, `agent_whisker_wait`, `taskstate` hooks/skill (guide)|",
+     "|Antigravity|`mcp-antigravity`, `antigravity-plugin`|Always-on rule, `SessionStart` and `PreInvocation` hooks, `taskstate` skill, `review` subagent (guide)|",
+     "|DeepSeek Harness|`mcp-dsh`, `dsh-plugin`, `dsh-skill`|Root-session start pointer and `taskstate` context/skill (guide)|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    68,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     "Optional host integrations route MCP entries through Magpie (`install --apply mcp --via magpie`) and connect Herdr (`install --apply herdr-plugin,herdr-mod`; see Herdr guide)."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    79,
+    70,
+    79
+   ],
+   [
+    "replace",
+    79,
+    83,
+    79,
+    80,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    85,
+    80,
+    82
+   ],
+   [
+    "replace",
+    85,
+    86,
+    82,
+    83,
+    [
+     "Use `taskstate hold` to carry an active task across directories or `taskstate park` to set an umbrella task aside. After changes merge, invoke the `review` subagent (preferably on a different model than the implementer) to inspect recorded logs and diffs before running `taskstate close <T>`. See Task state and review."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    99,
+    83,
+    96
+   ],
+   [
+    "replace",
+    99,
+    100,
+    96,
+    97,
+    [
+     "Browse tasks, the library, sessions, agent setup and `doctor` in one terminal screen (an interactive terminal is required; every write asks first and shows the exact command it runs, see Terminal interface):"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    131,
+    97,
+    128
+   ],
+   [
+    "replace",
+    131,
+    137,
+    128,
+    134,
+    [
+     "|Benchmark|Read path|Result|",
+     "|---|---|---|",
+     "|LongMemEval-S|Lexical session search (`store.searchSessions`)|82.3% `strict@5` (387/470); 95.3% `hit@5`; p50 ≈6–11 ms|",
+     "|ADEBENCH `sets/quick`|Lexical only (`rerank=off`)|38.7 / 55 Core|",
+     "|ADEBENCH `sets/quick`|Lexical + System One: Decide on read|42.1 / 55 Core|",
+     "|ADEBENCH `sets/public2` (36 questions)|Lexical + System One: Decide on read|43.5 / 55 Core|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    147,
+    134,
+    144
+   ],
+   [
+    "replace",
+    147,
+    148,
+    144,
+    145,
+    [
+     "- **Host plugins (`claude-plugin`, `pi-extension`, `antigravity-plugin`, `dsh-plugin`, `herdr-plugin`).** None depends on a workspace package; each invokes `agent-whisker` and standalone `taskstate` as subprocesses. See the package topology."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    151,
+    145,
+    148
+   ],
+   [
+    "replace",
+    151,
+    157,
+    148,
+    154,
+    [
+     "- Connecting agent programs: CLI guide, then Agent programs",
+     "- Importing folders and excluding paths: Ingest, then Core guide",
+     "- Registering an MCP client manually: MCP guide",
+     "- Recording checks for post-merge review: Task state and review",
+     "- Operating and repairing the store: Architecture, then Background service",
+     "- Contributing changes: Documentation map, Roadmap, and AGENTS.md"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    160,
+    154,
+    157
+   ],
+   [
+    "replace",
+    160,
+    161,
+    157,
+    158,
+    [
+     "`main` is the development branch. `node scripts/package.ts pack <directory>` builds a self-contained npm tarball from tracked files, and `v*.*.*` release tags publish to npm through GitHub Actions. The first release, `0.1.0` (tag `v0.1.0`), is on npm as `agent-whisker`."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    163,
+    158,
+    160
+   ],
+   [
+    "replace",
+    163,
+    165,
+    160,
+    161,
+    [
+     "`agent-whisker` is licensed under the MIT License. The npm package bundles `jieba-wasm` (MIT) and `yaml` (ISC) and retains their upstream license notices."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "17e6bdc480c3+2": {
+  "fn": "taesikwoo268/nhom7-tidb-indexing",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Đề tài đo chi phí của chỉ mục phụ trên TiDB v8.5.5 so với MySQL 8.4.11 InnoDB, trên bảng vận đơn `shipments`, ở ba mặt: dung lượng (B.1, RQ3), đọc (RQ1, RQ2) và ghi (RQ4). Phạm vi lấy từ đề cương nhóm; tên module và các bước triển khai nằm trong kế hoạch kỹ thuật. Báo cáo LaTeX đã nộp và được giữ ngoài repo."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    17,
+    10,
+    11,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    76,
+    11,
+    70
+   ],
+   [
+    "replace",
+    76,
+    80,
+    70,
+    71,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    97,
+    71,
+    88
+   ],
+   [
+    "replace",
+    97,
+    102,
+    88,
+    89,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    153,
+    89,
+    140
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

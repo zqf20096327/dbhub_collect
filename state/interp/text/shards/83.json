@@ -3490,5 +3490,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0c1a667da7fe": {
+  "identity": {
+   "one_liner": "按请求路径加载命名空间控制器的轻量 PHP 框架",
+   "review": "SlightPHP 是一个轻量级 PHP 框架，通过请求路径映射到命名空间控制器并调用公开方法，响应、状态码、权限与输入校验由应用负责。核心要求 PHP 8.0+，Db、Redis、Session、Csrf 等插件按需经 Composer 安装；6.x 引入 Route 注解限制 HTTP 方法、Session CSRF 防护及模板上下文自动转义。",
+   "highlights": [
+    "按请求路径加载命名空间控制器并调用公开方法，默认路径最多 10 段且可通过 setMaxDepth 调整",
+    "提供 Route 注解限制 HTTP 方法（不匹配返回 405）及 csrf: true 的 CSRF 校验，支持表单字段与 X-CSRF-Token 请求头",
+    "Tpl 模板默认启用上下文自动转义，可信 HTML 可用 |raw 输出；核心依赖 PHP 8.0+，插件通过 Composer 按需安装"
+   ],
+   "use_cases": [
+    "需要按路径约定映射控制器的 PHP Web 应用开发",
+    "包含表单写操作、需要 CSRF 防护的 Web 项目",
+    "希望按需引入数据库、Redis、Session 等插件的轻量后端应用"
+   ]
+  },
+  "sha": "0c1a667da7fe",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb23b799ec04": {
+  "identity": {
+   "one_liner": "单容器 Rust 实现的自托管 WhatsApp Web 网关，内嵌 Web 控制台与本地 MCP 服务器",
+   "review": "Softagon Relay 是一个自托管的 WhatsApp Web 网关，以单个约 55 MB 的 Rust Docker 容器运行，内嵌 SQLite（WAL）存储，不依赖 Chromium、Node.js、PostgreSQL、Redis 或外部转录 API。它提供 /v1 版本化 REST API、HMAC-SHA256 签名 webhooks、STDIO 与 Streamable HTTP 两种本地 MCP 服务器接入，以及离线语音转写（symphonia + whisper.cpp）。适合需要将应用或本地 AI 代理接入 WhatsApp 的自托管使用者。镜像目前仅发布 linux/amd64 预构建版本，默认仅绑定 127.0.0.1。",
+   "highlights": [
+    "提供版本化 HTTP API（/v1）与 OpenAPI 3.2.1 文档（/openapi.json、/docs），及带 HMAC-SHA256 签名、SQLite outbox 指数退避重试的 webhooks",
+    "内嵌本地 MCP 服务器（STDIO 与 Streamable HTTP 模式），暴露 29 个工具（会话管理、消息收发、联系人、语音转写等），含 Origin 校验、Bearer 认证与 SQLite 审计日志",
+    "支持离线多语言语音转写（纯 Rust OGG/Opus 解码 + whisper.cpp 按需加载）与可插拔媒体存储（本地文件系统或 S3 兼容存储）"
+   ],
+   "use_cases": [
+    "将后端应用或 n8n/Make 等工作流工具通过 REST API 与签名 webhooks 接入 WhatsApp 消息收发",
+    "让 Claude Desktop、Cursor 等本地 AI 代理通过 MCP 服务器读取会话、搜索消息或发送消息",
+    "在单台服务器或本地环境中自托管运行，通过 Web 控制台扫码配对个人号或 WhatsApp Business 账号"
+   ]
+  },
+  "sha": "cb23b799ec04",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -2901,5 +2901,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fda389fae964": {
+  "identity": {
+   "one_liner": "PostgreSQL 及数据库技术个人博客文章库，按月归档 Markdown 文档",
+   "review": "该仓库以 Markdown 文件形式汇集作者多年撰写的数据库技术文章、系列课程与学习资料，内容涵盖 PostgreSQL、Greenplum、PolarDB 及 DuckDB、pgvector 等项目的源码学习笔记，并按应用开发、内核原理、数据库选型等 36 个主题分类。文档按月份目录归档，读者可通过 git clone 获取全部内容，适合 DBA、架构师与开发者查阅。",
+   "highlights": [
+    "以按月目录组织的 Markdown 文章库，另提供 36 个主题的分类索引",
+    "包含 PostgreSQL 管理开发、Oracle 迁移、PolarDB 及多个向量/分析数据库源码学习的系列课程与实验手册",
+    "提供 PostgreSQL Docker 镜像学习环境（ARM64/AMD64 版）及视频课程下载链接"
+   ],
+   "use_cases": [
+    "DBA 与开发者查阅 PostgreSQL/Greenplum 管理、优化与开发实践文章",
+    "需要 Oracle 迁移 PostgreSQL 或数据库选型参考资料的读者",
+    "学习 PolarDB、DuckDB、pgvector 等数据库源码的入门路径"
+   ]
+  },
+  "sha": "fda389fae964",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34615745184d": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的嵌入式 SQL 数据库，内置 MVCC 事务与冷热分层存储。",
+   "review": "Stoolap 是一个纯 Rust 实现的嵌入式 SQL 数据库，通过 crate 引入，无需外部服务器进程。它支持 ACID 与 MVCC 事务、AS OF 时间旅行查询、CTE/窗口函数等 SQL 特性，并提供 B-tree、Hash、Bitmap 与 HNSW 向量索引。存储采用内存热缓冲加不可变列式冷卷的分层架构，可通过 DSN 参数调整 fsync、压缩与 checkpoint 行为。",
+   "highlights": [
+    "支持 MVCC 事务、AS OF 时间旅行查询与 EXPLAIN 查看执行计划",
+    "提供 VECTOR(N) 类型与 HNSW 近似最近邻检索，semantic feature 可生成文本嵌入",
+    "冷热分层存储：内存热缓冲加 WAL、不可变列式冷卷（zone maps、bloom 过滤器、LZ4 压缩）与后台自适应压缩"
+   ],
+   "use_cases": [
+    "在 Rust 应用内嵌入运行、面向低延迟事务型工作负载的本地数据存储",
+    "需要在 SQL 中存储向量并执行相似度检索的应用",
+    "需要时间旅行查询或实时分析型查询的场景"
+   ]
+  },
+  "sha": "34615745184d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "73cf30c8e201": {
+  "identity": {
+   "one_liner": "dbt 的 ClickHouse 适配器插件，实现 dbt 功能向 ClickHouse 的移植。",
+   "review": "dbt-clickhouse 是 dbt（数据构建工具）的 ClickHouse 适配器，通过 pip 安装后可在 ClickHouse 上运行 dbt 模型与测试。支持表、视图、增量及微批增量物化，以及 Codec、TTL、索引、投影等 ClickHouse 特有配置。适配 ClickHouse Cloud 与自托管部署；dbt 1.8 起需同时安装 dbt-core 与本适配器。Catalog 集成（如 Iceberg）暂无原生支持，需用变通方案。",
+   "highlights": [
+    "支持表、视图、增量、微批增量及实验性物化视图与分布式表物化",
+    "支持 ClickHouse 特有列配置（Codec、TTL）与表设置（索引、投影）",
+    "兼容 ClickHouse Cloud 与自托管 ClickHouse，支持至 dbt-core 1.12 的功能"
+   ],
+   "use_cases": [
+    "在 ClickHouse 上运行 dbt 数据转换与建模流程",
+    "需要使用增量/微批增量物化处理持续更新数据的团队",
+    "为 ClickHouse 表配置 Codec、TTL、投影等特性的 dbt 项目"
+   ]
+  },
+  "sha": "73cf30c8e201",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af58a538bf68": {
+  "identity": {
+   "one_liner": "ClickHouse 数据库的备份恢复工具，将 MergeTree 表备份至 S3 兼容存储",
+   "review": "ch-backup 是 Yandex 开源的 Python 命令行工具，用于对 ClickHouse 的 MergeTree 系列表执行备份并在数据损坏时恢复，支持 S3 兼容存储与 part 级去重。它提供备份校验、云存储跳过恢复、复刻表加速恢复等功能，通过 make build 构建后以 pip 或 uv 安装运行。",
+   "highlights": [
+    "仅备份 MergeTree 引擎家族表，可在不停服情况下获得一致性快照",
+    "支持 part 级去重（默认启用），可设定起始时间排除较早备份",
+    "提供 ch-backup check 命令校验备份可恢复性，支持浅层与深度检查"
+   ],
+   "use_cases": [
+    "将 ClickHouse MergeTree 表定期备份到 S3 兼容对象存储",
+    "原始数据损坏后从备份恢复本地或云端数据",
+    "复刻集群中在单个副本上恢复数据，其余副本用 --schema-only 加速恢复"
+   ]
+  },
+  "sha": "af58a538bf68",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00b10922e999": {
+  "identity": {
+   "one_liner": "自托管的阅读写作一体化平台，集中管理书籍、笔记、摘录与写作",
+   "review": "Nostos 是一个开源、自托管的应用，将实体书、EPUB、PDF 和有声书集中在同一书库中，高亮和笔记附属于其来源位置，并通过 Writing Studio 以 @ 引用方式将摘录带出处插入文稿。前端为 Angular，后端为 .NET，数据存于 SQLite，以单个 Docker 容器运行，数据可导出为 Markdown 或 .nostos 备份。TXT 和 MOBI 可存储但暂不能阅读。",
+   "highlights": [
+    "支持 EPUB/PDF 阅读与有声书播放（MP3/M4A/M4B），多文件有声书作为一本书播放",
+    "笔记用 [[Topic]] 链接形成主题网络；写作时输入 @ 可插入带出处的摘录，导出支持 Word/PDF/Markdown",
+    "以单个 Docker 容器运行，含 SQLite、本地备份、OPDS、Kobo/Kindle/KOReader/Readwise 高亮导入"
+   ],
+   "use_cases": [
+    "集中管理电子书、PDF 与有声书并做批注的个人书库",
+    "将读书摘录整理为主题笔记并写成带脚注的文章",
+    "用 Docker/Raspberry Pi/NAS 自托管，或从 Calibre 导入现有书库"
+   ]
+  },
+  "sha": "00b10922e999",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

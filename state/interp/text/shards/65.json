@@ -3469,5 +3469,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ca11cd4d0d12": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的自改进上下文框架，通过记录查询意图循环生成工具与例程",
+   "review": "Skardi 是一个开源上下文框架：Agent 通过单一 SQL 入口联合查询多数据源，并用 ai_context 声明查询目的；所有查询写入 SQLite 或 Postgres 审计账本，周期性意图可被提升为命名 pipeline 和例程。提供 shell、REST、MCP 双传输多种绑定，附带 auto-context、retrieval、graph-source、graph-rag 四个 Agent Skills。项目处于 Beta 阶段，API 可能变动。",
+   "highlights": [
+    "通过 /query 接口执行联邦 SQL，ai_context 中的 purpose/session_id/task 字段被记录但不执行",
+    "审计账本为 SQLite 文件或 Postgres 数据库，按 (session_id, created_at) 索引；access_mode 按 DML 门控，DDL 一律拒绝",
+    "单个 pipeline 定义自动提供 shell、REST、MCP stdio 与 streamable HTTP 四种绑定"
+   ],
+   "use_cases": [
+    "为跨 Postgres、Parquet、SaaS API 等多源的 Agent 查询提供统一入口并留存意图记录",
+    "将 Agent 重复出现的查询或意图转化为可读、可编辑、可回滚的 pipeline YAML 与定时例程",
+    "在 Claude Code、Cursor、Codex、OpenClaw、Hermes 等 Agent Skills 宿主中提供文档检索与图数据问答能力"
+   ]
+  },
+  "sha": "ca11cd4d0d12",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18d0d29b3292": {
+  "identity": {
+   "one_liner": "基于 SawBot-MD 定制的 WhatsApp 群聊机器人",
+   "review": "这是一个基于 SawBot-MD 修改的 WhatsApp 机器人，为乌拉圭某 WhatsApp 群组定制，使用 JavaScript/Node.js 和 Baileys 库运行。它提供 AI 对话（多模型级联）、语音回复、游戏、经济系统（UruCoins）、赌场、群组管理与审核等功能，命令通过 .menu 查看，完整列表由 docs/comandos.md 生成。",
+   "highlights": [
+    "集成 Gemini、Groq、OpenRouter、NVIDIA、Cerebras 等多个 AI 服务商，按级联顺序提供回复",
+    "包含 UruCoins 经济系统：职业、企业、银行、贷款、村庄治理、选举等模块",
+    "提供群组管理功能：警告、黑名单、防刷屏、反链接、单向消息删除等"
+   ],
+   "use_cases": [
+    "朋友群组的娱乐与互动场景，含游戏、赌场与经济模拟玩法",
+    "需要对 AI 对话、游戏开关、娱乐命令进行按组管控的 WhatsApp 群",
+    "以西班牙语（rioplatense 口吻）交流的社区群组"
+   ]
+  },
+  "sha": "18d0d29b3292",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2bf8a657672e": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的数据库分支，通过扩展实现分表、防篡改账本与节点控制台",
+   "review": "KingresDB 由 PostgreSQL 源码派生，新增代码主要位于 contrib/kingres_* 扩展与 kingres/ 目录。它提供跨服务器表分片、带独立校验器的防篡改账本、含 REST API 的控制平面与 Web 控制台，并捆绑 analytics 扩展及 pgvector、pg_cron、pgaudit。基于 PostgreSQL 18 与 19 分支构建，自有代码采用 AGPL-3.0-only 许可。当前版本 0.2.2，分布式事务原子可见性与多节点账本仍在设计中，failover 为本版新增功能。",
+   "highlights": [
+    "提供跨服务器分表、查询下推、表生命周期管理与弹性伸缩，并保留防篡改账本及独立校验器、签名与锚定",
+    "每个节点包含 REST API 控制平面、Web 控制台与命令行客户端 kingres-cli，配置可通过控制台完成",
+    "发布物包含 Debian/RPM 包、容器镜像与签名校验和，捆绑 pgvector、pg_cron、pgaudit 第三方扩展"
+   ],
+   "use_cases": [
+    "需要将表分片分布到多台服务器并使用多主复制的 PostgreSQL 18/19 应用环境",
+    "需要防篡改账本表并通过独立校验器、签名与锚定进行审计验证的场景",
+    "需要近似聚合、时间分区、列式存储等分析扩展并从 Web 控制台管理集群的部署"
+   ]
+  },
+  "sha": "2bf8a657672e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b178e333838": {
+  "identity": {
+   "one_liner": "基于 Rust RushWind 框架的企业级后台管理平台，以 Protobuf 契约构建期生成全部路由。",
+   "review": "运行在 axum + SeaORM + PostgreSQL/Redis 之上的单应用管理后台，通过 Protobuf 契约在构建期生成路由、错误状态表与前端 TypeScript 客户端，仓库内不含手写路由。内置多租户 RBAC、TOTP MFA、六类审计日志（默认留存 180 天）等安全措施，并随仓提供 Vue3 Vben / Vue3 Element Plus / React 19 三套前端。适合需要多前端选择与私有化部署的企业管理系统场景；README 注明等保相关能力仅覆盖技术措施部分。",
+   "highlights": [
+    "Protobuf 作为唯一 API 契约，构建期生成 291 条路由与三份 TypeScript 客户端，零手写路由",
+    "内置多租户 RBAC（角色/部门/菜单/按钮/字段级权限）、TOTP MFA 与六类审计日志，留存归档策略默认 180 天，参照等保 2.0 技术要求设计",
+    "单进程提供 REST :7788、SSE :7789、任务 worker 与 cron 四个 transport，随仓包含三套前端并提供在线演示"
+   ],
+   "use_cases": [
+    "需要多租户与组织权限体系的企业内部管理系统开发底座",
+    "面向等保 2.0 二级/三级私有化部署的技术措施准备场景",
+    "以 Protobuf 契约驱动后端与多套前端（Vue3/React）协同开发的团队"
+   ]
+  },
+  "sha": "1b178e333838",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "429a99f0fcd5": {
+  "identity": {
+   "one_liner": "本地优先的 agent 编排框架，以 OpenCode 插件为入口，支持 cron/DAG/矩阵构建与质量门。",
+   "review": "agent-steward 是一个本地优先的 agent 任务编排框架，主要面向使用 OpenCode 的开发者，将 agent 任务按工作流管理：支持 cron 与一次性运行、DAG 依赖管道、矩阵扇出、质量门命令、文件/git/webhook 等触发器，并把 cron 任务注册到原生系统调度器以在重启后存活。核心同时以 MCP stdio 服务器、CLI 和独立模式暴露，共 34 个 agent 工具。运行需 Node.js 26.4+ 与 OpenCode V1 ≥1.18.29 或 V2；历史记录存于 SQLite，通过本地仪表盘查看，MIT 许可、无遥测。",
+   "highlights": [
+    "以 OpenCode 插件、MCP stdio 服务器、CLI 和独立模式提供同一核心，共暴露 34 个 agent 工具",
+    "支持 cron 表达式、一次性运行、DAG 依赖链、矩阵构建（并行/顺序、并发限制）、质量门命令及文件/git/MCP 事件/带 HMAC 的 webhook 触发",
+    "提供 SQLite 运行历史、指标（时长/tokens/成本）、JSONL 日志、Prometheus /metrics、OTLP 导出及 14 天分析的本地 Web 仪表盘，支持 CSV/JSON 导出"
+   ],
+   "use_cases": [
+    "需要 agent 在 OpenCode 未运行时按计划执行任务（借助 Windows Task Scheduler、launchd、crontab）",
+    "多仓库批量执行同一模板任务，并按并发限制与 per-workspace 覆盖运行",
+    "依赖命令（如 npm test）通过才标记成功的质量管控流水线场景"
+   ]
+  },
+  "sha": "429a99f0fcd5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

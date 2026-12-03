@@ -3495,5 +3495,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c089dc4fdb0d": {
+  "identity": {
+   "one_liner": "自托管 AI 代理管理系统，以版本化 JSON 配置运行、限制、审批并审计代理。",
+   "review": "EDDI（Enhanced Dialog Driven Interface）是一个部署在自有基础设施上的 AI 代理管理服务，面向需要在代理执行前控制权限、引入人工审批并留存审计记录的团队。代理以版本化 JSON 配置定义，支持 19 家模型提供商，通过单个 Docker 镜像提供 REST API、管理界面与聊天 UI。它不作为库嵌入应用，而是独立服务，需配置 MongoDB 或 PostgreSQL，并支持 MCP、A2A 与 OpenAI 兼容接口。",
+   "highlights": [
+    "代理以版本化 JSON 配置定义，可差异对比、导出 ZIP 并同步到其他实例，修改无需重建或重启服务",
+    "内置审批门控（按轮次、工具调用或群组阶段）与仅追加式 HMAC 签名审计账本，支持 GDPR/CCPA 数据删除与导出",
+    "作为 MCP 服务器（提供 120 个工具）与 MCP 客户端运行，支持 A2A 协议及 OpenAI 兼容 /v1 API（默认关闭）"
+   ],
+   "use_cases": [
+    "在自有服务器上运行多代理团队，对关键决策配置人工审批流程",
+    "通过 Claude、Cursor 等 MCP 客户端创建、测试和管理代理，凭证保存在服务端密钥库中",
+    "为需要审计记录与合规指引（HIPAA、EU AI Act 部署指南）的场景部署对话代理"
+   ]
+  },
+  "sha": "c089dc4fdb0d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65686027758b": {
+  "identity": {
+   "one_liner": "位于编码代理与 Git 之间的零 token Go 执行层，用确定性 AST 门禁拦截违规提交",
+   "review": "Nomos 是一个约 20MB 的静态 Go 单二进制文件（Apache 2.0），安装后置于编码代理（如 Claude Code、Cursor 等）与 Git 之间，不消耗 LLM token。它通过 nomos xray 只读扫描生成代码健康评分，nomos init 启动基线棘轮机制锁定存量债务，并在 feat/* 分支的 git commit 时运行 42 个确定性 AST 门禁，拦截测试削弱、空壳桩函数、密钥泄漏等行为，将修复建议回传给代理。支持 11 种语言，可按需启用 CI 变异证明与隔离 worktrees。",
+   "highlights": [
+    "在 feat/* 分支上以约 24ms（单文件）至 460ms 的耗时运行 42 个确定性 AST 质量门禁，覆盖 Go、TypeScript、Python、Rust、Ruby、C/C++、Java、Kotlin、C# 等 11 种语言，检测被跳过/删除的测试、空壳桩、超长函数与架构边界违规",
+    "提供 pre-tool 安全钩子，阻止代理读取 ~/.ssh、~/.aws 等敏感路径，拦截云元数据 SSRF，并在连续 3 次无进展的工具失败后中止；仅经验证通过的提交才会将 trap→fix 经验写入 SQLite 记忆（mneme.db），并通过 nomos mcp 提供只读 stdio MCP 接口",
+    "支持三阶段渐进启用：只读 xray 扫描（零写入）、nomos init 本地棘轮模式（可用 --local 使 git status 保持干净）、以及 nomos init --ci（SARIF 输出与 PR 变异证明）与 --worktrees（多代理并行隔离沙箱）"
+   ],
+   "use_cases": [
+    "存量代码库接入 AI 编码代理时锁定 Day-0 遗留债务，防止代理在 feat/* 分支上削弱测试或绕过质量门禁",
+    "需要阻止代理工具读取本机敏感凭据文件、拦截未验证的\"测试通过\"声明或避免循环失败消耗上下文的代理会话",
+    "团队场景下需要 PR 变异测试证明、SARIF 报告，或多个代理并行工作时的 git worktree 隔离沙箱"
+   ]
+  },
+  "sha": "65686027758b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e54a2384e374": {
+  "identity": {
+   "one_liner": "基于事件溯源的 AI 原生工作流引擎，支持崩溃恢复与自愈。",
+   "review": "FlowLab 是一个运行于 PostgreSQL、Kafka 与 Redis 之上的工作流引擎，采用事件溯源实现持久化执行：写入预写事件日志、崩溃后重放，并以 workflow:step:attempt 幂等键保证幂等。内置 Planner/Exec/Critic 代理，破坏性操作需人工审批。需配置 PG_PASSWORD、FIELD_KEY_HEX、GROQ_API_KEY 及 MobileNet ONNX 模型文件，通过 docker compose 启动。",
+   "highlights": [
+    "支持预写事件日志、崩溃后重放、幂等键 workflow:step:attempt，以及带退避的重试、熔断器和死信队列",
+    "包含 Planner/Exec/Critic 代理与人工审批、ONNX 的 CNN 图像检查和 pgvector 的 RAG 上下文获取活动",
+    "提供 OIDC + RBAC、TLS 1.3、AES-256-GCM 字段加密和非 root 加固容器；运行前需设置环境变量并放置 ONNX 模型文件"
+   ],
+   "use_cases": [
+    "需要崩溃恢复与重放能力的持久化工作流执行场景",
+    "需要人工审批破坏性操作的代理（agent）工作流场景",
+    "需要结合 CNN 图像检查与 RAG 上下文获取的工作流任务"
+   ]
+  },
+  "sha": "e54a2384e374",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7e050a1e950": {
+  "identity": {
+   "one_liner": "OceanBase PoC 测试资料库：文档与 SQL 脚本集合",
+   "review": "该仓库收录 OceanBase 数据库 PoC 验证所需的文档与脚本，内容覆盖功能、性能、高可用与 Oracle 兼容性验证。包含 OCI Instant Client 安装文档、Oracle 租户 SQL 诊断视图说明，以及分区、PL/SQL、TDE、演示 schema 等 SQL 脚本。面向需要进行 OceanBase PoC 测试的技术人员，需自备 OceanBase 环境、obclient 客户端等工具。",
+   "highlights": [
+    "提供 PoC 测试用例索引与分类脚本（分区、PL/SQL、TDE、Oracle 演示 schema）",
+    "包含 OCI Instant Client 两种安装方式的配置文档，支持 Oracle 模式租户使用 DBLink",
+    "说明 gv$ob_plan_cache_plan_stats 等 Oracle 租户 SQL 诊断视图的用法"
+   ],
+   "use_cases": [
+    "OceanBase PoC 测试用例的编写与执行",
+    "Oracle 模式租户的 SQL 故障排查与 DBLink 配置",
+    "分区表、TDE、PL/SQL 等 Oracle 兼容功能验证"
+   ]
+  },
+  "sha": "a7e050a1e950",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

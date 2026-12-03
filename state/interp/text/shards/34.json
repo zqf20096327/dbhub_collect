@@ -3459,5 +3459,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e10ef19533bf": {
+  "identity": {
+   "one_liner": "终端数据库客户端与 SQL 编辑器（TUI），支持浏览、查询、编辑与监控。",
+   "review": "datarig 是一个基于 Rust 与 Ratatui 的终端数据库客户端和 SQL 编辑器，面向使用 PostgreSQL、MySQL、SQLite 与 SQL Server 的开发者和 DBA。它提供 schema 浏览、带补全的 SQL 编辑、网格内数据编辑（Changes 标签页先展示待执行 SQL，Apply 在单事务中运行）、多种视图的查询计划、结果图表以及服务器监控。编辑修改在用户确认前保持挂起状态；项目处于 pre-1.0 阶段，配置格式和键位仍可能变动。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL（部分）、SQLite 文件与 SQL Server 2017+ 连接，可同时管理多个连接标签页",
+    "网格编辑生成的 SQL 先在 Changes 标签页展示并确认后在单事务中执行；提供只读配置文件，在 PostgreSQL 上由服务器强制执行",
+    "SQL 编辑器支持 vim 按键与补全，EXPLAIN/EXPLAIN ANALYZE 以树、火焰图、treemap 等多种视图呈现"
+   ],
+   "use_cases": [
+    "在终端中浏览、筛选、排序并直接编辑数据库表数据",
+    "阅读和分析查询执行计划以定位耗时节点",
+    "监控 PostgreSQL/MySQL 服务器的会话、锁等待与复制状态，并在确认后取消语句或结束会话"
+   ]
+  },
+  "sha": "e10ef19533bf",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "002b6fac54d6": {
+  "identity": {
+   "one_liner": "基于 Rust、Tauri v2 与 SQLite 的 Windows 下载管理器",
+   "review": "Zing 是一个 MIT 协议的开源 Windows 10/11（x64）下载管理器，采用 Rust 与 Tauri v2 构建。它提供多连接分块下载、暂停恢复、浏览器接管（Chrome/Edge/Brave/Firefox）、yt-dlp 视频下载、队列调度与 CLI。安装包内置裁剪版 FFmpeg 与 QuickJS-NG，yt-dlp 则在首次使用时按需下载。当前为未签名发布，首次启动可能触发 SmartScreen 提示。",
+   "highlights": [
+    "将文件下载拆分为最多 32 个并行连接，支持暂停、重启后恢复及刷新过期链接",
+    "通过原生消息与浏览器扩展接管 Chrome/Edge/Brave/Firefox 下载，支持私有窗口，并基于 yt-dlp 与捆绑 FFmpeg 下载 YouTube 视频播放列表、字幕及 MP3/M4A 音频",
+    "提供 HTTP Range 远程 ZIP 预览、站点抓取、批量编号链接下载、定时队列及命令行工具（zing.exe、idmctl.exe）"
+   ],
+   "use_cases": [
+    "在 Windows 10/11 上管理大文件的多连接下载、断点续传与定时队列",
+    "配合浏览器扩展捕获网页下载链接，或直接下载 YouTube 视频、播放列表与音频",
+    "通过 portable ZIP 版本进行免安装使用，或通过 MSI 包进行企业静默部署"
+   ]
+  },
+  "sha": "002b6fac54d6",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3cab537e0048": {
+  "identity": {
+   "one_liner": "本地共享记忆库：多 AI 代理经 MCP/REST 读写同一 SQLite 笔记，含写检查与回滚",
+   "review": "Monomem 是一个自托管的 AI 编码代理共享记忆工具：多个代理（Claude Code、Cursor、Codex、Gemini CLI 等）通过 MCP 或 REST 读写同一个本地 SQLite 文件，每条笔记记录写入者、历史版本和隐私标签。匹配已知攻击模式的写入会被挂起等待人工批准，支持按写入者回滚。README 明确标注其处于 Beta、未经第三方安全审计，写检查为模式匹配而非过滤墙。适合在同一台机器上使用多个 AI 代理并希望集中管理记忆的用户。",
+   "highlights": [
+    "写入检查会拒绝密钥并挂起匹配已知攻击模式的写入，等待人工批准；`monomem rollback --writer <name>` 可撤销单个代理的全部写入",
+    "数据存储在单个本地 SQLite 文件中，包含写入者、历史、隐私标签与签名变更账本；默认无出站连接，密钥在捕获前脱敏",
+    "提供 `setup` 自动配置多个应用（保留备份、可 `--undo` 撤销）、`demo` 一次性演示、`bench` 离线确定性基准（五个套件、可扩展场景）、`import` 支持从 Claude Code 等多种来源导入"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理（Claude Code、Cursor、Codex、Gemini CLI 等）需要读取和共享同一份工作记忆",
+    "需要审计每条笔记的来源并按代理回滚写入",
+    "本地优先、离线运行、不愿将记忆数据存到云端的开发环境"
+   ]
+  },
+  "sha": "3cab537e0048",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f84e47590116": {
+  "identity": {
+   "one_liner": "越南胡志明市开源政务手续助手，基于法规数据生成带条款依据的办事准备单",
+   "review": "VNeGov 是面向胡志明市居民的开源政务准备助手，用于在提交至公共服务门户前查询行政手续、核对所需证件并生成带法规依据的准备单。系统分两层：Tier 1 为 Keycloak、APISIX、PostgreSQL/pgvector、Flowable 等基础组件，Tier 2 为 Next.js/Fastify 应用及本地运行的语音、OCR 服务。数字与依据由服务器从已审数据提取，AI 不生成数字。数据仅含胡志明市 4 个样本手续，未含法律专业人士审核；OCR 结果基于模拟样张测试。",
+   "highlights": [
+    "提供带条款依据的问答，回答按费用、时限、材料等分块展示并附法条链接，无法规依据的问题会转给部门答复流程",
+    "支持拍摄或上传最多 4 份证件读取文字并在图片上标注，影像仅在单次调用内存中留存；生成带编号 PCB-XXXX-XX 和二维码的准备单及预填申报表",
+    "手续、行政区划、法条以稳定 URI 发布，按 Accept 头返回 HTML 或 JSON-LD，可通过 /id/graph.jsonld 下载全图；提供 5 个只读 MCP 工具（默认关闭）"
+   ],
+   "use_cases": [
+    "居民查询旧乡坊并入新区划后的归属、手续办理地点、所需材料和费用",
+    "办事前拍照核对手头证件是否齐全，生成纸质或邮件发送的准备清单",
+    "部门人员通过无代码手续工作台编制手续、规则和 BPMN 流程，并在 Flowable 上试运行"
+   ]
+  },
+  "sha": "f84e47590116",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

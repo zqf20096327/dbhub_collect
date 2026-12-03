@@ -3666,5 +3666,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c68ea57d36cd": {
+  "identity": {
+   "one_liner": "面向 AI CLI 进程的网络观察器，实时追踪出站连接并归属到提供商",
+   "review": "rano 通过轮询 Linux /proc 或 macOS libproc，将 Claude Code、Codex CLI、Gemini CLI 及其子进程持有的 socket 映射到进程，实时输出带提供商标签（anthropic/openai/google/unknown）的观察事件，并可写入 SQLite 留存历史。支持 pretty/JSON 输出、线程级描述符扫描、原子安装与自检。不使用 ptrace，仅支持 Linux/macOS/WSL2，轮询间隔内开关的连接可能被漏掉。",
+   "highlights": [
+    "将观察到的 socket 归属到 anthropic、openai、google 或 unknown 标签，并自动跟随子进程与工作线程",
+    "轮询 /proc（Linux）或 libproc（macOS）实现低开销观察，不依赖 ptrace；支持 pretty/JSON 输出与 SQLite 持久化日志及内置聚合视图",
+    "安装器执行 SHA256 校验、原子重命名替换和自检；后端不可用或读取不完整时显式报错而非静默漏报"
+   ],
+   "use_cases": [
+    "开发过程中观察 AI CLI 工具及其子进程的网络行为",
+    "审计场景中留存 AI CLI 出站连接历史并按提供商、IP/域名汇总查询",
+    "在终端实时查看目标进程的活跃连接与提供商统计"
+   ]
+  },
+  "sha": "c68ea57d36cd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e8420ff3f05": {
+  "identity": {
+   "one_liner": "独立维护的非官方达梦数据库 EF Core 关系数据库提供程序",
+   "review": "该项目为达梦 DM8 数据库提供 Entity Framework Core 提供程序，面向 .NET 10/EF Core 10 LTS 及 .NET 11/EF Core 11 预览两条版本线，供在 EF Core 中访问达梦数据库的 .NET 开发者使用。默认依赖官方 DM.DmProvider ADO.NET 驱动，可通过扩展包切换到 W.DamengProvider 驱动。支持查询、CRUD、键生成、迁移、反向工程等能力，但不声明完整 EF Core 兼容性，且不负责创建或删除物理数据库。",
+   "highlights": [
+    "支持常规查询与 CRUD、键生成与回读、乐观并发、事务、迁移、Unicode/CJK 及反向工程，并有真实数据库回归测试",
+    "达梦专用 API 带提供程序前缀（如 UseDamengIdentityColumn），可与模型中的其他 EF 提供程序共存而不产生扩展方法歧义",
+    "可通过扩展包 W.EntityFrameworkCore.Dameng.WDriver 在 W.DamengProvider 驱动上运行同一提供程序"
+   ],
+   "use_cases": [
+    "在 .NET 10/11 应用中通过 EF Core 访问现有达梦 DM8 数据库和用户模式",
+    "需要为达梦执行 EF Core 迁移（含幂等脚本生成）的场景",
+    "从现有达梦数据库模式反向工程生成 EF Core 模型"
+   ]
+  },
+  "sha": "7e8420ff3f05",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3319,5 +3319,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7074ef5f21ef": {
+  "identity": {
+   "one_liner": "为 LLM 代理提供长期记忆的 MCP 服务器，数据存于单个 SQLite 文件",
+   "review": "rekal 是一个 MCP 服务器，在代理工作中存储偏好、项目决策等持久事实，并在后续会话中按当前任务召回。数据全部存于本地单个 SQLite 文件，嵌入在本地用 fastembed（BAAI/bge-small-en-v1.5）计算，无云端调用。混合检索需要 Python 3.11+，自动注入钩子目前仅支持 Claude Code。",
+   "highlights": [
+    "召回得分由 BM25 关键词匹配、向量相似度和时间衰减三部分混合而成，权重可通过项目内 .rekal/config.yml 调整",
+    "嵌入在本地计算（ONNX，bge-small-en-v1.5，约 67 MB 模型一次性下载），运行时不依赖云服务或 API key",
+    "MCP 接口仅含 memory_build_context、memory_store、memory_delete 三个工具，管理任务由 rekal recall/health/export/prune 等 CLI 命令承担"
+   ],
+   "use_cases": [
+    "在 Claude Code 中配合官方插件，实现每轮提示自动注入匹配记忆、压缩前和会话结束前自动保存持久事实",
+    "在 Codex CLI、OpenCode、Cursor 等 MCP 客户端中注册使用，通过 AGENTS.md 指令让代理主动调用记忆工具",
+    "以 REKAL_PROJECT 或 REKAL_DB_PATH 按项目划分记忆库，并用 rekal prune 按项目或时间批量清理"
+   ]
+  },
+  "sha": "7074ef5f21ef",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55c8379d78a9": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源自托管后端服务，含 REST、认证与 schema 驱动管理面板",
+   "review": "Corabase 是一个构建在自托管 PostgreSQL 之上的开源后端服务，通过 TypeScript 的 defineTable 声明表后生成 Drizzle ORM schema 并自动迁移，提供 REST API、认证、S3 兼容存储、实时订阅与备份。它支持三种采用模式（BaaS/CMS/Full），无 row-level security 的表不会被提供服务。项目处于公开 beta，API 可能在 minor 版本变更。",
+   "highlights": [
+    "通过 defineTable 声明表并要求 RLS 策略，自动生成 Drizzle schema、执行迁移并生成类型化 TypeScript SDK",
+    "提供认证（邮箱、OAuth、魔法链接、MFA）、S3 兼容存储、WebSocket 实时订阅、离线本地优先同步，以及基于 pg_dump/pg_restore 的备份与定时备份",
+    "内置 Studio 工具集（SQL 编辑器、schema 可视化、RLS 编辑、日志）和 MCP 服务器，管理面板可用自定义 React 组件扩展"
+   ],
+   "use_cases": [
+    "需要自托管后端且希望数据与代码由自己掌控的 Node.js/React 项目",
+    "从既有 PostgreSQL 数据库快速生成 API 并获得管理界面的团队",
+    "需要离线可用、本地优先同步的客户端应用或实时协作功能开发"
+   ]
+  },
+  "sha": "55c8379d78a9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7097f5c0ac2d": {
+  "identity": {
+   "one_liner": "本地优先的 npm 供应链扫描器，静态规则加可选深度与 LLM 分析",
+   "review": "npm-safe 是一款面向命令行、CI、桌面端与 AI 代理的 npm 供应链扫描工具。默认检查已发布的元数据与 README 信号，通过 --deep 可选验证并内存解析 tarball，检测安装脚本、混淆、typosquatting 等风险，输出 0-100 分。分析在本地运行，无需账号；LLM 分析默认关闭。要求 Node.js 20.12+，通过 npx @npm-safe/core 使用或以库形式导入。",
+   "highlights": [
+    "提供 check/install/ci/diff 子命令，支持 lockfile 传递依赖扫描、版本对比与 JSON/CSV 报告导出",
+    "深度扫描在内存中解析 tarball（压缩包上限 20 MiB），不提取不执行包文件，并校验 npm SRI/shasum",
+    "包含 10 条元数据规则与 19 条深度扫描规则，支持 ~/.npm-safe/rules/ 下的 ES module 插件及严重级别配置"
+   ],
+   "use_cases": [
+    "npm install 前检查包的安全信号与评分",
+    "CI 流水线中按安全等级门禁依赖（含 GitHub Actions 工作流示例）",
+    "为 Codex、Claude Code、Gemini CLI 等 AI 代理安装安全技能，或通过桌面端查看风险卡片"
+   ]
+  },
+  "sha": "7097f5c0ac2d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

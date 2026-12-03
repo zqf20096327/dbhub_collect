@@ -4012,5 +4012,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1c172b5d20d5": {
+  "identity": {
+   "one_liner": "面向编码代理的分布式应用语言与运行时，全后端单程序化",
+   "review": "Cambra 是一个用 Rust 编写的语言与运行时项目，旨在把事务处理、流式、分析、服务等后端写成单个程序，编译为数据流算子图执行。类型系统基于精化类型并调用 z3 求解器做检查。项目处于 research preview 阶段：无发布版和二进制，需从源码构建，仅接受 issue 不接受 PR，不支持生产使用。",
+   "highlights": [
+    "程序编译为数据流算子图，流水线、增量计算、并行化和向量化属于执行模型属性；当前运行时为单节点",
+    "类型系统基于精化类型（如 {Int where _ >= 0}），由 z3 子进程求解精化子类型问题",
+    "提供 Inspector 查看 IR 树与算子图，支持 --inspect 流式查看算子数据流和 --control 在线替换运行中程序"
+   ],
+   "use_cases": [
+    "阅读和研究语言设计：README 提供从设计文档、CHL 规范、操作语义到示例程序的阅读路径",
+    "从源码构建运行 tests/programs 下的示例程序并运行测试套件",
+    "通过 Inspector 浏览编译各阶段的 IR 与算子间数据流"
+   ]
+  },
+  "sha": "1c172b5d20d5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a2267e9181a": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL 数据库审计轨迹引擎，通过触发器与应用适配器捕获变更",
+   "review": "Auditstream 是一个面向 PostgreSQL 的数据库审计轨迹引擎：应用代码不直接写审计行，由 SQL 适配器附带 actor 信息，数据库内生成的触发器将变更记录到 `auditstream.changes` 表，CLI 负责读取与导出历史。适用于需要为数据库写入留痕的应用开发与合规场景。捕获在写入事务内执行，README 的基准数据显示有约 41%-81% 的写入吞吐开销；另需定时任务预建月度分区，超级用户与表属主仍可绕过历史。",
+   "highlights": [
+    "无守护进程架构：由触发器在写入事务内捕获变更，CLI 支持 export 与 history --record-id 查询导出",
+    "支持 PostgreSQL 15-19，提供 TypeScript SDK（Node/Prisma/Drizzle）及任意语言经 SQL 注释或 set_config 接入",
+    "发布产物附带 SLSA 构建证明，安装器校验 SHA-256，`verify` 可检测触发器漂移并给出修复 SQL"
+   ],
+   "use_cases": [
+    "为应用（含人类用户与 AI 代理）的数据库写入记录带 actor 的变更历史",
+    "合规与审计场景下的变更留痕与历史导出（JSON Lines 格式）",
+    "通过 PgBouncer 等连接池代理安全传递 actor 信息的应用架构"
+   ]
+  },
+  "sha": "6a2267e9181a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

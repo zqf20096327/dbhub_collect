@@ -3504,5 +3504,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ab2e79f2f8f6": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 部署 Nextcloud、ONLYOFFICE 文档服务、Traefik 与 Let's Encrypt 的一体化编排仓库",
+   "review": "该仓库提供一套 Docker Compose 编排，用于部署 Nextcloud（含 cron、PostgreSQL 16、Redis）、ONLYOFFICE Docs 社区版文档服务器、Traefik 反向代理与自动 Let's Encrypt TLS 证书，并附带定时备份容器和恢复脚本。面向自托管私有云的用户。部署前需准备两条 DNS 记录；镜像以 tag@sha256 摘要固定，更新通过 update.sh 执行且拒绝跨大版本无人值守升级。",
+   "highlights": [
+    "通过 Docker Compose 同时编排 Nextcloud、ONLYOFFICE Docs、Traefik、PostgreSQL、Redis 与备份容器六个服务",
+    "镜像固定为 tag@sha256 摘要，v2.0.7 起的发布附带 Sigstore 签名与 SLSA 构建来源文件，可用 cosign/slsa-verifier 校验",
+    "备份容器按默认 24 小时间隔执行 pg_dump 与数据归档、7 天保留，配套交互式恢复脚本并纳入 CI 测试"
+   ],
+   "use_cases": [
+    "在自有服务器上搭建带在线协同编辑 Office 文档能力的私有云盘",
+    "需要自动 HTTPS 证书和多容器一键部署的自托管场景",
+    "对部署内容有供应链校验、备份恢复与容器加固需求的运行环境"
+   ]
+  },
+  "sha": "ab2e79f2f8f6",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b561021f9eba": {
+  "identity": {
+   "one_liner": "面向AI代理的本地优先记忆控制平面，含治理检索与可审计执行证据",
+   "review": "AtMem 是一个 host 无关的 AI 代理记忆控制平面，为 OpenClaw、Pydantic AI、LangChain/LangGraph 等框架提供长期记忆。其核心机制包括：仅按策略返回上下文的治理检索、记录模型与工具事件的 Agent Black Box、影子模式及记忆候选的授权准入。本地记忆运行于自有 SQLite/可选 SQLCipher 存储，无需外部 API。安装通过 pip，AtBot 随附自动安装。",
+   "highlights": [
+    "提供治理检索与上下文注入，并记录模型与工具事件到 Agent Black Box",
+    "支持本地 Ollama、OpenAI 兼容模型、托管提供方或确定性回退，API 密钥仅存于环境变量",
+    "内置离线基准测试（24 个提取、矛盾、召回、注入、隐私等隔离用例）与可选 SQLCipher 加密迁移"
+   ],
+   "use_cases": [
+    "为 OpenClaw、Pydantic AI、LangChain/LangGraph 代理接入长期记忆与可审计上下文",
+    "需要本地优先、可审计记忆存储及来源关联测试证据的代理项目",
+    "跨代理记忆交接与受治理任务状态跟踪（启用 Governed Task State）"
+   ]
+  },
+  "sha": "b561021f9eba",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b451eaff9c3": {
+  "identity": {
+   "one_liner": "自托管文档归档系统，以哈希链和保留期限机制保持文档在法定期限内不可更改。",
+   "review": "Belegt 是一个自托管文档归档应用，用于集中保存邮件、电子发票（ZUGFeRD、XRechnung）、OCR 扫描件及任意文件，面向德国个体经营者和小型企业等有法定保留义务的用户。其机制包括：印章与哈希链存于 PostgreSQL，按 § 147 AO 计算保留期限，到期后需第二人确认方可删除。项目处于 Beta 阶段，升级前需备份且迁移不可回滚，界面支持德英双语。",
+   "highlights": [
+    "支持多种邮件来源（IMAP、JMAP、Microsoft 365、Google、SMTP journal、PST）及电子发票识别，可选用 KoSIT Validator 校验",
+    "提供印章与哈希链存储于 PostgreSQL，可选 S3 Object Lock 与每日 RFC 3161 时间戳",
+    "提供审计员访问、index.xml 数据载体导出、REST API、Webhooks、MCP 接口及 OpenID Connect 登录"
+   ],
+   "use_cases": [
+    "按德国 § 147 AO 保留期限归档发票、对账单和商业信函，并生成审计报告与审计数据载体",
+    "整合多邮箱、扫描仪（FTP）和手机拍照等多渠道文件入口，进行全文检索与分类管理",
+    "通过 Paperless-ngx 迁移或让税务顾问、审计员以受限账户参与文档确认与查阅"
+   ]
+  },
+  "sha": "8b451eaff9c3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ecbc45f06cc": {
+  "identity": {
+   "one_liner": "基于PHP与Docker的用户注册系统，含CRUD与邮件确认",
+   "review": "这是一个用户注册Web应用，实现创建、列表、编辑、删除用户的CRUD操作，并通过PHPMailer发送确认邮件。前端为HTML+Materialize CSS页面，通过fetch以JSON与PHP脚本通信，全部运行于Docker容器。本地使用MySQL 8.0，生产环境支持连接TiDB Cloud（需启用SSL）。凭据通过.env与getenv()管理，不写入代码。适合学习PHP全栈部署流程的开发者。",
+   "highlights": [
+    "提供5个PHP端点，覆盖用户增删改查与确认邮件发送，前后端以JSON通过fetch通信",
+    "支持本地MySQL与TiDB Cloud双数据库配置，含SSL连接选项",
+    "通过Docker Compose一键构建，首次启动自动执行init.sql建库建表，凭据经.env与getenv()读取"
+   ],
+   "use_cases": [
+    "需要用户注册、信息管理与邮件确认的表单类Web应用",
+    "本地Docker开发并在Render+TiDB Cloud上部署PHP应用的场景",
+    "学习PHP 8.2、Docker Compose与环境变量配置的入门实践项目"
+   ]
+  },
+  "sha": "3ecbc45f06cc",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

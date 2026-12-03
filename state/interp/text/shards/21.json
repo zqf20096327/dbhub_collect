@@ -3782,5 +3782,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "837b141ce98a": {
+  "identity": {
+   "one_liner": "运行于 Emacs 的交互式数据库客户端，支持多后端连接、结果网格与暂存式 SQL 行编辑",
+   "review": "Clutch 是一个 Emacs Lisp 编写的数据库客户端，用于在 Emacs 内查询和浏览 MySQL、PostgreSQL、SQLite、MongoDB、Redis 等数据库，JDBC 数据库（Oracle、SQL Server、ClickHouse 等）通过 Java sidecar 连接。它提供结果网格、暂存 SQL 行编辑、对象浏览与查询计划查看，面向在 Emacs 中工作的数据库使用者。需 Emacs 29.1+，采用 GPL-3.0-or-later 许可，经 MELPA 安装。",
+   "highlights": [
+    "支持在可编辑缓冲区中异步执行 SQL，结果以交互式网格展示，可分页、过滤、排序，并查看 JSON/XML/BLOB 值",
+    "支持本地暂存插入、单元格编辑和删除，提交前预览生成的 SQL，可在事务或 savepoint 中提交",
+    "提供表/列补全、DDL 跳转、外键跟随、ER 视图，以及 PostgreSQL/MySQL/SQLite 查询计划的树状展示"
+   ],
+   "use_cases": [
+    "在 Emacs 中通过 SQLite 文件快速打开连接的 SQL 控制台进行查询（Emacs 29.1+ 内置支持，无需额外依赖）",
+    "对 MySQL、PostgreSQL 等核心 SQL 后端浏览表结构、查看执行计划并暂存行编辑",
+    "通过 Java 17+ 的 clutch-jdbc-agent 连接 Oracle、SQL Server、DuckDB、ClickHouse、Snowflake 等 JDBC 数据库"
+   ]
+  },
+  "sha": "837b141ce98a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "167c275fa4d1": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理协作与记忆层",
+   "review": "MeMesh 为 AI 编码代理（Claude Code、Codex、Hermes Agent 等）提供本地记忆与协作层：将偏好、决策、教训存入 ~/.memesh/knowledge-graph.db，跨会话复用；同机代理间可用 discover/send/read/status 四种消息动作交换任务与评审。提供 12 个 MCP/CLI 工具，支持自动更新与损坏修复。需 Node.js 22.x–26.x，采用 MIT 许可。",
+   "highlights": [
+    "提供 12 个记忆与协作工具：remember、recall、forget、briefing、task_state、message、export/import 等",
+    "代理消息使用 discover/send/read/status 四个动作，消息保留 14 天，离线接收方消息排队",
+    "数据库损坏时可用 memesh repair 抢救记忆，export/import 带签名校验"
+   ],
+   "use_cases": [
+    "在多个 AI 代理会话间保留项目决策与交接信息",
+    "同机多个代理会话间发送任务、提问与评审请求",
+    "备份、导入和抢救跨项目的代理记忆数据"
+   ]
+  },
+  "sha": "167c275fa4d1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c7003934543": {
+  "identity": {
+   "one_liner": "自托管的净资产与现金流跟踪工具，月末手工记账，支持家庭多成员。",
+   "review": "Monido 是一个自托管的财务面板，用于手工录入各账户的月末余额与收支，由应用计算净资产、储蓄率、应急基金等指标，并记录计算公式。支持多币种、按成员归属、贷款与房产、目标预测及可选的 Claude 顾问。数据存于本地 SQLite，不连接银行。适合能在家庭服务器、NAS 或 VPS 上运行容器的家庭用户；不是逐笔记账或实时行情工具。",
+   "highlights": [
+    "提供净资产时间序列、现金流分组、储蓄率、应急基金月数等指标，每个公式在 Finance rules 中记录说明",
+    "支持多币种、按家庭成员归属账户、贷款计划与提前还款对比、房产估值，数据可导出 CSV 并支持撤销",
+    "通过 Docker Compose 单容器部署（Node 与 SQLite），提供 amd64/arm64 镜像，界面含七种语言"
+   ],
+   "use_cases": [
+    "家庭在多个银行、多种货币和房产之间分散持有资产，想汇总为一个净资产数字",
+    "在家庭服务器、NAS 或树莓派上自托管，按月手工录入余额而不连接银行",
+    "通过 Telegram 进行成员登录、提醒与家庭提案投票，或接入自己的 Claude 账户作为可选顾问"
+   ]
+  },
+  "sha": "9c7003934543",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d31c85da51b2": {
+  "identity": {
+   "one_liner": "PDS 是一个控制平面，用于在用户自有 Kubernetes 集群上运行 MySQL 和 PostgreSQL。",
+   "review": "Percona Database Service 提供一个 UI 控制台，用于在用户自有 Kubernetes 集群上创建、连接、扩缩容、备份、恢复和监控 MySQL（Percona XtraDB Cluster）与 PostgreSQL（Percona Operator for PostgreSQL，经 PgBouncer）。采用 hub 与多个连接环境的架构：hub 不运行数据库，环境内通过 Flux 应用 Instance 文件、OpenEverest 调谐，agent 每 15 秒向 hub 心跳，hub 不主动连接用户集群。项目处于 alpha 阶段，尚无向后兼容保证。支持本地 kind 实验室与自托管 hub 部署，适用对象为需要在自己 AWS 账户或自有集群中运行数据库的平台工程师。",
+   "highlights": [
+    "提供 Dev/Staging/Prod 三种预置配置（Profile），可在固定边界内覆盖 CPU、内存、存储和成员数，备份策略分别为按需、每日、每日",
+    "hub 与连接环境分离：hub 不运行数据库、不主动拨入用户集群；创建数据库时提交 Instance 文件，由环境内 Flux 应用、OpenEverest 调谐；agent 每 15 秒向 hub 心跳并取回任务",
+    "提供本地实验室（两个 kind 集群加 Gitea）实现单机完整运行，并包含 MCP 桥接与 Claude Code/Cursor 插件，可使用用户自己的 Anthropic 或 Cursor 密钥进行对话"
+   ],
+   "use_cases": [
+    "平台工程师在自有 AWS 账户中创建 EKS 环境或接入自建 Kubernetes 集群，统一管理 MySQL 与 PostgreSQL 实例",
+    "开发者在本地用 scripts/up.sh 拉起 hub 与连接环境实验室，进行开发与验证",
+    "通过同一控制台提交 Percona 支持工单（ServiceNow），并借助 PMM 查看数据库监控指标"
+   ]
+  },
+  "sha": "d31c85da51b2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

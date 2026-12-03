@@ -3735,5 +3735,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2dcc4bb42008": {
+  "identity": {
+   "one_liner": "基于 psql 交互模型的多数据库通用 SQL 命令行客户端",
+   "review": "usql 是用 Go 编写的通用数据库命令行工具，交互模型仿照 PostgreSQL 的 psql，支持变量、反斜杠命令等核心特性，并可连接 PostgreSQL、MySQL、Oracle、SQL Server、SQLite3 等多种 SQL/NoSQL 数据库。面向习惯 psql 工作方式的 DBA 和开发者；驱动可通过构建标签增减，部分驱动为 opt-in 不随发布版附带。",
+   "highlights": [
+    "支持变量、反引号、反斜杠命令等 psql 核心特性，并额外提供多数据库间复制、上下文补全、终端图形等功能",
+    "可通过构建标签（no_<tag>、no_drivers 等）自定义包含或排除特定驱动",
+    "提供 Release 二进制、Homebrew、AUR、Go install、Docker 等多种安装方式，附三份 man 页文档"
+   ],
+   "use_cases": [
+    "需要在命令行连接多种不同类型数据库并使用统一交互方式的场景",
+    "习惯 psql 语法但需操作非 PostgreSQL 数据库的 DBA/开发者",
+    "需要在两个数据库之间执行数据复制的运维任务"
+   ]
+  },
+  "sha": "2dcc4bb42008",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da17a2e5ac73": {
+  "identity": {
+   "one_liner": "一个把 Trino 视图定义存储到本地文件系统或 Postgres 的 Trino 连接器",
+   "review": "ViewZoo 是一个 Trino 连接器，用于在没有 Hive metastore 或对象存储的情况下存储视图定义，支持本地目录（每个视图一个 JSON 文件，可用于 git 托管）或 Postgres JDBC 表两种方式。视图可跨 catalog 查询，仅支持普通视图，不支持表和物化视图，且外部修改需重启 Trino 才能生效。仅经 Trino 483 测试。",
+   "highlights": [
+    "支持文件系统存储（每视图一个 JSON 文件）和 JDBC 存储（Postgres 表中一行一视图）两种后端",
+    "创建的视图行为与常规 Trino 视图一致，可查询任意 catalog，支持 create/replace/rename/drop 等 SQL 操作",
+    "无需 Hive metastore 或对象存储服务，文件系统存储仅依赖一个本地目录"
+   ],
+   "use_cases": [
+    "希望以 git 管理视图定义并通过 PR 审核流程部署视图的团队",
+    "没有 Hive metastore 或对象存储、仅需持久化 Trino 视图的环境",
+    "需要将视图存入 Postgres 以便纳入常规数据库备份并用 SQL 列举的场景"
+   ]
+  },
+  "sha": "da17a2e5ac73",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b622d640ca9a": {
+  "identity": {
+   "one_liner": "自托管电动汽车数据记录器，以 Cloudflare Worker 或 Docker 运行",
+   "review": "EVBook 是一个开源电动汽车日志应用，通过 Tesla Owner API、Volvo、Škoda 及现代/起亚/捷尼赛思（欧洲）等厂商 API 记录行驶、充电、电池健康与成本。部署方式为一个 Cloudflare Worker 加 D1 数据库，或单个 Docker 容器；每辆车对应一个状态机 actor，通过退避轮询策略保留车辆睡眠状态。支持历史数据导入与 CSV 导出。许可证为 Apache-2.0。",
+   "highlights": [
+    "记录行驶（按速度着色的路线图、GPX 导出）、充电（成本、AC/DC 曲线、分时电价）、电池健康（容量衰减、空闲损耗）与统计数据",
+    "以纯状态机 actor 驱动数据采集，同一架构可在 Cloudflare（Durable Objects + D1）或自托管服务器（node:sqlite）上运行",
+    "支持从 Tessie 等其他记录器导入历史数据，所有数据表可下载为 CSV，车辆令牌经 ENCRYPTION_KEY 加密存储"
+   ],
+   "use_cases": [
+    "拥有 Tesla、Volvo、Škoda 或欧洲现代/起亚/捷尼赛思车辆、希望自行保存行驶与充电历史的车主",
+    "希望部署在 Cloudflare 免费套餐上、无需维护服务器或数据库的 self-hosted 用户",
+    "从其他记录服务（如 Tessie 或 PostgreSQL 备份）迁移历史数据的用户"
+   ]
+  },
+  "sha": "b622d640ca9a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d64ddfe9de82": {
+  "identity": {
+   "one_liner": "Rust 编写的原生数据库客户端，含 GPU 渲染桌面应用、CLI 与默认只读的 MCP 服务器",
+   "review": "Dbento 是一个开源数据库客户端，用 Rust 编写，桌面应用基于 GPUI 经 GPU 渲染，不依赖 Electron 或 webview。它以 SQL 或各库自身语言连接 Postgres、SQLite、libSQL、MySQL、SQL Server、DuckDB、MongoDB、SurrealDB、Redis、DynamoDB，并只读浏览 S3；面向需要统一入口管理多类数据库及向 AI 客户端开放只读查询的开发者。连接配置存于 dbento.toml，保存查询为纯文本文件；MCP 的写操作需在桌面应用中逐次人工批准。",
+   "highlights": [
+    "支持 PostgreSQL、SQLite、libSQL、MySQL/MariaDB、SQL Server、DuckDB、MongoDB、SurrealDB、Redis/Valkey、DynamoDB 连接，并只读浏览 S3 及兼容对象存储",
+    "提供 MCP 服务器（dbento mcp），默认只读，写操作需在桌面应用中人工批准，连接经数据库自身以只读方式打开",
+    "结果以流式方式载入虚拟化表格，可复制为 TSV/CSV/JSON/Markdown/INSERT，导出 CSV/TSV/JSON；提供基于活跃目录的补全、EXPLAIN 计划树、SSH 隧道"
+   ],
+   "use_cases": [
+    "在桌面端统一查询和管理多种 SQL 与 NoSQL 数据库，并浏览 S3 对象",
+    "通过 SSH 隧道访问服务器上的数据库",
+    "将 AI 客户端通过 MCP 接入数据库，限定只读查询并对写操作逐条审批"
+   ]
+  },
+  "sha": "d64ddfe9de82",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ad81bc261ed": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 3 与 PostgreSQL 的功能开关 REST API，支持百分比发布与定向规则。",
+   "review": "FlagBox 提供功能开关管理 REST API，可在不重新部署的情况下开启/关闭应用功能，支持按百分比灰度发布和按用户 ID、属性（如 country）的定向规则。评估采用固定顺序：规则优先于灰度桶，桶值由 flagKey:userId 的 MurmurHash3 取模 100 计算，保证同一用户结果一致。使用 Docker 单容器运行，需 PostgreSQL 16、Java 21，通过 admin/client 两类 API Key 管理，文档说明仅支持布尔型开关、无 UI。",
+   "highlights": [
+    "支持确定性百分比灰度发布与用户/属性定向规则，评估顺序为规则→灰度桶，同一用户结果稳定",
+    "提供 admin/client 两类 API Key、按 Key 限流、变更审计历史、RFC 7807 错误格式与 Swagger 文档",
+    "通过 docker compose 单容器部署，Flyway 管理数据库迁移，配置仅 4 个环境变量"
+   ],
+   "use_cases": [
+    "在不重新部署应用的前提下按用户比例逐步开启新功能",
+    "对特定用户 ID 或属性（如国家）启用/禁用功能",
+    "需要开关变更审计记录与多环境（开发/生产）独立配置的团队"
+   ]
+  },
+  "sha": "1ad81bc261ed",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

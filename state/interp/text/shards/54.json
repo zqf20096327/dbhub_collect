@@ -3458,5 +3458,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f9783344ecd9": {
+  "identity": {
+   "one_liner": "智利公共数据整理库，提供经规范化校验的多主题数据层，可通过一行代码消费。",
+   "review": "chile-hub 是一个 Python 包，将智利公共数据（地理、人口、经济、卫生、教育、选区）整理为 22 个可发布数据层，以 Parquet/JSON 打包并通过 GitHub Releases 分发。首次运行会下载 bundle 并校验 SHA256 后缓存。面向需要在 Python、SQL 或 Excel 中使用智利官方数据的分析者和工程师；项目位于 datos.gob.cl 下游，非官方来源，软件与数据快照采用独立版本号。",
+   "highlights": [
+    "提供 Polars、DuckDB、SQLite、Excel 及 JSON 多格式消费方式，pip 安装后一行代码读取",
+    "包含数据来源、提取时间、许可证元数据，以及每次构建自动重新生成的 provenance、health、quality 报告",
+    "CUT 行政区码以定长 VARCHAR 存储并提供 nombre_comuna_clean 规范化列，含 26 个 JSON Schema 架构契约与 drift 检测"
+   ],
+   "use_cases": [
+    "将客户、学校或医疗机构等业务数据与官方 comuna/region 码进行关联匹配",
+    "在 CI 或数据管道中以固定数据快照（data-* 版本）方式引用智利公共数据集",
+    "通过浏览器内 DuckDB-WASM SQL 探索器直接查询 Parquet 数据而无需安装"
+   ]
+  },
+  "sha": "f9783344ecd9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae8e074485bd": {
+  "identity": {
+   "one_liner": "基于 Sub2API 的非官方衍生版 AI API 网关，提供路由与配额策略扩展",
+   "review": "这是 Wei-Shaw/sub2api 的非官方 fork，面向需要自建 AI API 网关的用户。在上游基础上增加了按用户/组的并发上限、API 密钥备用分组回退、单机多窗口 Codex 指纹等扩展。技术栈为 Go、Vue、PostgreSQL、Redis，通过 Docker 部署，需从源码构建（上游镜像不含这些扩展），采用 LGPL-3.0 许可。",
+   "highlights": [
+    "为每个分组提供可选的按用户并发上限，用户与分组独立计数，保留原有用户级和账号级并发控制",
+    "API 密钥可选同平台备用分组，主分组无可用账号时回退，并适用备用分组的计价倍率与用量归属",
+    "提供单机多窗口 Codex 指纹，账号具有稳定设备身份，溢出请求渲染为 subagents"
+   ],
+   "use_cases": [
+    "需要部署含扩展功能的 Sub2API 网关并从源码构建",
+    "需要对不同用户在分组维度施加独立并发限制",
+    "需要为 API 密钥配置主分组不可用时的同平台备用分组回退"
+   ]
+  },
+  "sha": "ae8e074485bd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1951ae1d2981": {
+  "identity": {
+   "one_liner": "基于 SQLite 和 C HTTP 服务器的个人日志应用，带网页控制台与 3D 飞船界面。",
+   "review": "LCARS 是面向个人使用的自托管日志程序，由 C 语言编写的静态二进制服务器提供服务，数据存储在单个 SQLite 文件中。它包含网页控制台和一个可用行走浏览的 three.js 3D 飞船甲板界面。项目还内置了供 Claude Code 工程师角色使用的规则与脚本。服务器仅支持纯 HTTP，远程访问需自行前置 TLS 代理。",
+   "highlights": [
+    "服务器、网页控制台、3D 甲板与 CLI 打包为单个静态二进制，数据写入单个 SQLite 文件（lcars.db）",
+    "功能按需开启：媒体文件、CalDAV 提醒、Prometheus 指标、语义搜索、语音转录、Mapy/OpenStreetMap 地图、Strava、Logseq 导入等，各有明确的环境变量依赖，可通过 GET /features 查看状态",
+    "lcars init 不会覆盖已有内容；配置通过 <data dir>/lcars.env 的 KEY=value 行读取，认证使用 HTTP Basic"
+   ],
+   "use_cases": [
+    "在个人服务器或 VPS 上自托管私人日志，通过 systemd user 服务常驻运行",
+    "以网页控制台或 3D 甲板界面记录和查看条目，可附照片、录音等媒体文件",
+    "从 Logseq 等笔记应用导入既有笔记"
+   ]
+  },
+  "sha": "1951ae1d2981",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

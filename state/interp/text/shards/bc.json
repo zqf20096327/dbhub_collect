@@ -3234,5 +3234,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e108351122d7": {
+  "identity": {
+   "one_liner": "基于 Slim 4 微框架的 PHP REST API 示例项目，管理用户、任务与笔记资源。",
+   "review": "这是一个使用 Slim 4、PHP 与 MySQL 构建的 RESTful API 示例项目，用于管理用户、任务和笔记等资源，提供完整的 CRUD 端点。项目集成 JWT 认证与 Redis 缓存（可选），支持 Composer、Git 与 Docker 三种安装方式，含 PHPUnit 测试与 Swagger 文档。适合作为学习 Slim 框架和搭建 API 的起点模板使用。",
+   "highlights": [
+    "提供 users、tasks、notes 三类资源的完整 RESTful CRUD 端点（/api/v1/ 路径），并提供登录（POST /login）端点",
+    "使用 JWT（firebase/php-jwt）实现认证，支持可选的 Redis 缓存（predis），并集成 CORS 中间件",
+    "支持 Composer create-project、Git 克隆和 Docker Compose 三种安装方式，提供 Heroku 部署说明、PHPUnit 测试与 Postman 集合格式文档"
+   ],
+   "use_cases": [
+    "作为学习 Slim 4 微框架和 PHP REST API 开发的示例项目",
+    "作为新 API 项目的起始模板，通过 composer create-project 快速创建项目骨架",
+    "配合 Redis 缓存、JWT 认证和 Docker 环境，用于构建和管理任务、笔记类资源的后端服务"
+   ]
+  },
+  "sha": "e108351122d7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1f22c913c84": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的事件可靠发布示例：事务性 Outbox 投递 Kafka，Inbox 幂等消费。",
+   "review": "该项目由 order-service 与 notification-service 两个 Spring Boot 服务组成，基于 oncebox starter 演示事务性 Outbox/Inbox 模式：订单与事件在同一事务写入，轮询器（FOR UPDATE SKIP LOCKED、自适应间隔）投递至 Kafka；消费端将事件 id 与通知同事务落库去重。支持按事件类型配置轮询间隔、重试与退避，失败事件进入 DLQ 表并可通过 REST API 检查和重发，过期数据按计划清理。",
+   "highlights": [
+    "订单写入与事件写入在同一数据库事务提交，支持显式 publish 调用和 @OutboxPublish 声明式两种发布方式",
+    "每个事件类型有独立轮询器，可分别配置批大小、轮询模式、重试次数与退避策略，多实例通过 FOR UPDATE SKIP LOCKED 避免重复发送",
+    "消费端以 inbox 表在同一事务中记录事件 id 实现去重，瞬时失败与永久失败分别处理，最终失败进入 DLQ/死信主题并提供 REST API 检查、重试、批量操作"
+   ],
+   "use_cases": [
+    "需要在数据库事务提交后可靠发布事件到 Kafka 或 RabbitMQ 的 Spring Boot 服务",
+    "需要消费端按事件 id 去重、避免重复处理消息的场景",
+    "需要事件投递失败后的死信存储、检查与人工重试机制的场景"
+   ]
+  },
+  "sha": "f1f22c913c84",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c7b4efcc7ac": {
+  "identity": {
+   "one_liner": "本地优先、可审计的个人 agent 参考实现，含记忆、计划审批与防篡改账本。",
+   "review": "Daythread 是一个 local-first 个人 agent 参考实现，用 Python 3.9+ 标准库编写，零第三方依赖，数据存于本地 SQLite。核心机制包括：带来源与置信度的活记忆、DAG 计划运行时、审批门、SHA-256 哈希链账本、模型网关与 MCP 客户端/服务端。提供 CLI、仅绑定 127.0.0.1 的 HTTP API、SwiftUI 与 Tauri 两种桌面外壳。外部或破坏性步骤默认需审批，无遥测。",
+   "highlights": [
+    "提供带来源、置信度、编辑历史的结构化记忆，支持 FTS5 排序搜索与 Markdown/Obsidian 导入",
+    "计划运行时支持 DAG 校验、审批门、幂等键、检查点/恢复、多步撤销与执行预算",
+    "所有运行步骤经 SHA-256 哈希链形成防篡改账本，可用 dt ledger --verify 重算校验"
+   ],
+   "use_cases": [
+    "需要本地运行、可审计执行记录的个人日程/邮件/任务管理代理",
+    "作为设计文档对应的参考实现，供研究 agent 记忆、审批与安全机制并移植到 Rust/Tauri",
+    "通过自托管 relay 与桌面应用进行多设备加密同步的隐私敏感场景"
+   ]
+  },
+  "sha": "7c7b4efcc7ac",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3947,5 +3947,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8cd45437f9bc": {
+  "identity": {
+   "one_liner": "本地 CLI，抓取四零售商订单并按比例分税拆分同步至 Monarch 预算",
+   "review": "itemize 是一个用 Go 编写的本地命令行工具，读取 Walmart、Costco、Amazon、Target 四个零售商的订单记录，将其匹配到 Monarch 预算应用中已入账的交易，并按类别子项拆分、按比例分摊税额。它面向使用 Monarch 记账且在这些零售商消费的用户。分类先执行 config.yaml 中的确定性规则和本地 SQLite 缓存，仅对未见过的条目调用 OpenAI 或 Anthropic Claude API，因此需要 Monarch 会话 Cookie 和至少一个 LLM 密钥；运行于终端或 cron，遥测可通过环境变量关闭。",
+   "highlights": [
+    "支持 Walmart、Costco、Amazon、Target 四个零售商，包括 Costco 门店收据和 Target Circle 到店小票，Amazon 与 Target 支持多命名账户",
+    "在 ±$0.01 与 ±5 天容差内匹配订单与 Monarch 交易，按 category_subtotal/total_subtotal 比例分摊税额，拆分总额对齐银行入账金额",
+    "分类顺序为确定性规则→本地 SQLite 缓存→LLM（OpenAI 或 Anthropic），支持 -interactive 内联审核及 itemize learn 回导 Monarch 中的类别修改"
+   ],
+   "use_cases": [
+    "将四零售商的订单明细按行项目拆分写入 Monarch 预算类别，并附上条目备注",
+    "通过 cron 定时同步，SQLite 记录已处理订单 ID 以跳过重复拆分",
+    "需要多账户（如多个 Amazon 账号）或按账户指定 Monarch household 交易归属人的场景"
+   ]
+  },
+  "sha": "8cd45437f9bc",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e84fcc0e3057": {
+  "identity": {
+   "one_liner": "面向旅行社的开源 ERP，基于 Python/CustomTkinter，支持 SQLite 本地或 Supabase 远程双数据库模式。",
+   "review": "OpenTrip ERP 是一个用 Python 与 CustomTkinter 编写的旅行社管理系统，采用 MIT 许可证发布。它提供客户与个人预订、团队房源锁定、财务收支、催收提醒等模块，数据库可在本地 SQLite 与 Supabase/PostgreSQL 之间切换，通过 .env 或登录界面配置。生成 PDF 收据依赖 wkhtmltopdf。默认创建 admin 及两个顾问账号，README 明确要求使用者自行修改初始密码。",
+   "highlights": [
+    "提供双数据库架构：本地 SQLite 模式无需外部配置，服务器模式连接 Supabase/PostgreSQL 支持多用户操作",
+    "包含客户忠诚度积分与推荐机制：按消费金额累积积分并划分 Bronze 至 Diamond 五个等级，推荐佣金分内部折扣与外部余额钱包两种方式",
+    "实现 RBAC 权限控制，管理员与顾问两种角色，密码使用 PBKDF2-HMAC-SHA256（600,000 次迭代）哈希存储"
+   ],
+   "use_cases": [
+    "旅行社管理团队出行、按年龄段定价的团体房源锁定及对批发运营商的付款跟踪",
+    "个人顾问或离线环境使用本地 SQLite 模式运行客户、预订与收支记录",
+    "需要出具带二维码的 PDF 收据、生成顾问业绩报表并导出 Excel 的财务流程"
+   ]
+  },
+  "sha": "e84fcc0e3057",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46398d71fd62": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源上下文服务，以修订版 Artifact 持久化工作上下文。",
+   "review": "PowerContext 是一个面向 AI Agent 的开源上下文服务（Apache 2.0，当前版本 1.4.1），将会话中的决策、约束、进展等持久化为可检查的修订版 Artifact，跨会话、跨 Agent、跨人员延续工作状态。它包含 Memory、Handoff、Experience、Skill 四类服务，提供 HTTP/MCP、Python Client、CLI 与 Dashboard 接口。需 Python 3.11+、Git 和 uv，通过 uv tool 安装后运行交互式配置向导；Basic memory 模式无需模型 API，Full memory 需 Generation 与 Embedding 凭证。macOS 与 Linux 受支持，Windows 为实验性。",
+   "highlights": [
+    "提供 Memory、Handoff、Experience、Skill 四类服务，Artifact 以 FAMILY/ARTIFACT_ID@REVISION 定址，历史 Revision 可读取",
+    "支持 HTTP、MCP、Python Client、CLI、Dashboard 多种接口，以及可嵌入其他应用的核心协议（Source/Artifact/Trigger 契约）",
+    "PreparedContext 按配置选取 Memory 与已批准 Experience 内容并施加共享字节预算，返回 ready 或 empty"
+   ],
+   "use_cases": [
+    "需要将任务决策与约束跨会话保留、供后续会话或 Agent 接续的项目工作流",
+    "通过 Review Inbox 审批 Experience/Skill 候选、复用经验与流程的团队场景",
+    "以 Handoff 循环（Work Contract→Prepared Handoff→Acknowledgement→Task Outcome）在人与 Agent 之间交接任务"
+   ]
+  },
+  "sha": "46398d71fd62",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "316b70c92cb4": {
+  "identity": {
+   "one_liner": "Flow Steward 的 OceanBase 独立连接器，基于 MySQL 兼容接口读写数据",
+   "review": "该仓库是 Flow Steward 的 OceanBase 数据连接扩展，通过 MySQL 兼容端点提供数据集查询与工作流写入。数据集读取走只读路径，单次最多 100 行、480 KiB；execute_write 动作执行带命名参数的单条 INSERT/UPDATE/DELETE。不提供 Oracle 模式接口，SQL 支持受限子集，不含触发器。参数与 SQL 分离并由原生驱动绑定，版本 1.3.20 提供 Linux AMD64 与 ARM64 两个安装包。",
+   "highlights": [
+    "数据集连接器支持连接测试、类型化表结构内省、保存 SQL、资源范围校验、结果预览与保存查询执行",
+    "execute_write 动作执行一条带命名 :parameters 的 INSERT/UPDATE/DELETE，参数与 SQL 分离并使用原生驱动绑定",
+    "读取上限 100 行和 480 KiB，每语句执行截止时间为最多五秒，并提供语句级并发限制"
+   ],
+   "use_cases": [
+    "在工作流中以只读数据集查询 OceanBase 应用数据，供后续步骤使用或生成报表提取",
+    "通过工作流动作以参数化语句保存工作流输出或修改 OceanBase 中已有的应用记录",
+    "在 Linux AMD64 或 ARM64 环境安装独立的 OceanBase 扩展包，无需下载其他驱动"
+   ]
+  },
+  "sha": "316b70c92cb4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

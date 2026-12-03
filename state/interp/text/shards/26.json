@@ -3538,5 +3538,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7bb6235435a5": {
+  "identity": {
+   "one_liner": "将 PostgreSQL 线协议转换为 Spanner PostgreSQL 接口的代理",
+   "review": "PGAdapter 是一个代理服务，把 PostgreSQL 线协议翻译为 Spanner PostgreSQL 接口的等价协议，使标准 PostgreSQL 驱动和工具（psql、JDBC、psycopg2/3 等）可直接连接 Cloud Spanner。支持 Docker、独立进程、JVM 进程内三种运行方式，并提供含模拟器的镜像用于本地测试。目标是低延迟，部分驱动和 ORM 为实验性支持。",
+   "highlights": [
+    "支持 psql、JDBC、psycopg2/3、pgx、node-postgres 等多种 PostgreSQL 驱动，以及对 Hibernate、Liquibase、SQLAlchemy 等框架的支持",
+    "可通过 Docker 容器、预构建 jar、本地构建或 JVM 进程内依赖方式运行，也可作为 Kubernetes sidecar 运行",
+    "提供内置 Spanner Emulator 的 Docker 镜像，连接时自动在模拟器中创建实例和数据库"
+   ],
+   "use_cases": [
+    "使用现有 PostgreSQL 驱动、CLI 工具或 ORM 访问 Cloud Spanner PostgreSQL 接口数据库",
+    "在 Kubernetes 中以 sidecar 代理形式为应用提供 PostgreSQL 协议连接入口",
+    "通过 PGAdapter + Emulator 镜像在本地启动和测试，无需预建 Spanner 实例"
+   ]
+  },
+  "sha": "7bb6235435a5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55a963b90abe": {
+  "identity": {
+   "one_liner": "纯 JavaScript 的流式异步 SQL 查询引擎，基于单元格级惰性求值",
+   "review": "Squirreling 是运行于浏览器环境的纯 JavaScript SQL 引擎，提供只读查询。其核心机制是将行表示为 AsyncGenerator、单元格表示为异步 thunk，实现惰性求值：未出现在结果中的昂贵操作（如调用 API 或模型的 UDF）不执行。查询结果支持逐行流式消费或用 collect 收集为数组；排序等阻塞操作符仍会占用额外内存。可通过 npm 安装，MIT 许可。",
+   "highlights": [
+    "支持标准 SQL 只读查询，含 JOIN、CTE、子查询、窗口函数、聚合函数及 JSON、数组、正则、空间等函数类别",
+    "行以 AsyncGenerator 流式输出，单元格采用异步 thunk 惰性求值，未物化的单元格不执行",
+    "支持同步或异步 UDF，可调用 API 或模型；数据源实现 AsyncDataSource 接口即可接入，并可下推过滤、LIMIT/OFFSET"
+   ],
+   "use_cases": [
+    "在浏览器中对 API、网络数据源或 LLM 输出执行 SQL 查询，配合 LIMIT/WHERE 减少昂贵单元格的实际执行次数",
+    "通过自定义 UDF 在 SQL 中调用外部服务或模型（如 AI_SCORE 类评分函数）",
+    "逐批流式处理查询结果（streamRowBatches 默认每批最多 1024 行），避免将全部数据载入内存"
+   ]
+  },
+  "sha": "55a963b90abe",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9cbd6b1f58b9": {
+  "identity": {
+   "one_liner": "基于 Flask 的物联网作物栽培与监测系统，含在线/离线双数据库",
+   "review": "ICuCrops 是为菲律宾圣巴勃罗 Sarate 农场开发的毕业设计项目，含网页前端与 Flask 后端（不含传感器固件）。系统按行读取土壤湿度、pH、EC 及温室温湿度、光照，按作物阈值自动控制灌溉、排风扇和补光灯；数据经 MQTT 由 ESP32 汇集到 Raspberry Pi 4，离线用 SQLite，联网时与 Supabase 同步，前端托管于 Vercel。",
+   "highlights": [
+    "每行独立灌溉，支持自动、手动、定时三种模式，以湿度阈值启停",
+    "双数据库架构：SQLite 本地离线运行，Supabase (PostgreSQL) 在线同步",
+    "按作物（pechay、bok choy、mustasa、green ice lettuce）设定参数范围，超出时告警，并支持 Excel/PDF 报告导出"
+   ],
+   "use_cases": [
+    "温室多行作物的土壤与空气环境自动监测",
+    "依据传感器读数自动灌溉与温室气候控制（风扇、补光、喷雾）",
+    "农场本地触屏面板操作，离线时仍可监控与浇水"
+   ]
+  },
+  "sha": "9cbd6b1f58b9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

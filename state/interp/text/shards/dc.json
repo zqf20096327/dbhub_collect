@@ -3089,5 +3089,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "26af438d51db": {
+  "identity": {
+   "one_liner": "基于 Node/Express/GraphQL/Postgres/Docker 的企业级应用模板项目",
+   "review": "这是一个使用 Node.js、Express、PostgreSQL 构建的 GraphQL 模板项目，通过 Docker 实现容器化部署。它面向需要快速搭建 GraphQL 后端服务的开发者，内置 graphql-sequelize ORM 集成、数据库迁移与填充脚本，并支持 GraphQL Relay 规范与聚合查询。项目提供本地脚本与 docker-compose 两种运行方式，依赖 PostgreSQL 环境或容器编排。README 中提及 CI 流水线与 ECS 部署配置路径，但未包含 API 文档或示例截图说明。",
+   "highlights": [
+    "提供基于 GQL 模型自动生成查询与变更的能力，集成 graphql-sequelize 作为 ORM，支持数据库迁移与数据填充",
+    "支持 GraphQL Relay 规范、聚合查询及基于 Redis 的聚合数据缓存，包含 RBAC 认证中间件与 opossum 熔断机制",
+    "提供 Docker 容器化、多层镜像构建及 docker-compose 编排，可在无需额外安装数据库与缓存基础设施的情况下运行"
+   ],
+   "use_cases": [
+    "需要以 Express + GraphQL + Postgres 技术栈快速启动后端服务开发的团队",
+    "需要在容器化环境中运行并包含数据库迁移、缓存与任务队列的项目",
+    "需要遵循 GraphQL Relay 规范并使用 ORM 管理数据访问的应用开发"
+   ]
+  },
+  "sha": "26af438d51db",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf9b84843869": {
+  "identity": {
+   "one_liner": "本地离线AI代理记忆层：Observer/Content双流架构，RAM优先运行，经SQLite WAL持久化。",
+   "review": "Mnemostroma 是运行在本机的 AI 代理记忆层，自动捕获会话中的决策与约束、压缩存储并在后续会话中检索注入。核心为双流异步管道（Observer 负责写入，代理只读），含 5 个记忆层与随时间衰减的记忆模型，默认驻留内存，异步写入 SQLite WAL。要求 Python 3.12+，提供 pipx、systemd、macOS/Windows 安装脚本，含 MCP Server、SSE/HTTP 适配器与 MITM 代理。",
+   "highlights": [
+    "双流异步架构：Observer 侧车负责写入记忆，代理端仅读取；核心默认仅驻内存，由 PersistenceLayer 异步写入 SQLite WAL",
+    "分层记忆模型：内容按使用频率随时间衰减，从完整细节到仅存 embedding；原则与决策持久保留",
+    "多种接入方式：MCP Server（stdio + SSE）、HTTP 读取端点（:8762）、HTTPS 透传/MITM 代理（:8764/:8767）、浏览器扩展及 Cloudflare 远程隧道"
+   ],
+   "use_cases": [
+    "为 CLI AI 代理（如 Claude Code）提供跨会话的本地上下文记忆，免去重复粘贴背景信息",
+    "需要数据完全留存在本机、不依赖云服务的代理与机器人记忆方案",
+    "通过作用域受限的 MITM 代理捕获已注册 LLM API 主机的会话内容写入记忆"
+   ]
+  },
+  "sha": "cf9b84843869",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4249a77a9c23": {
+  "identity": {
+   "one_liner": "基于 SQLite/redb 的嵌入式双时态陈述图数据库，用于代理记忆存储。",
+   "review": "Tiramemsu 是一个以 Rust 编写、运行于 SQLite（或实验性 redb）的嵌入式图数据库，将每条事实作为带 id 的行存储，使事实可携带来源、置信度与信念层。它记录事务时间与有效时间，提供 SPARQL 1.1 与 openCypher 查询、向量与文本检索、路径搜索，以及 N3、Datalog、ELPI 三种可选推理引擎。面向需要可追溯、可回溯记忆的 AI 代理场景，通过 PyPI、npm、crates.io 发布，并提供 MCP 服务器与 tm 命令行工具。",
+   "highlights": [
+    "每条事实拥有独立 id，可嵌套携带来源、置信度与信念层；撤回事实时层随同撤回，纠正时层自动重放",
+    "双时态模型记录事务时间与有效时间，支持 now、as_of、history、valid_at 视图查询",
+    "SQLite 触发器拒绝 DELETE 与二次修改，遗忘通过撤回（retract）实现，所有变更保留在文件内"
+   ],
+   "use_cases": [
+    "为 AI 代理构建可追溯的持久记忆，记录事实的来源、置信度与随时间的变化",
+    "需要按时间点查询历史状态或按有效时间过滤结果的场景",
+    "通过 MCP 服务器向 Claude Code、Claude Desktop 等 MCP 客户端提供单一记忆文件的读写服务"
+   ]
+  },
+  "sha": "4249a77a9c23",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d064db951ef1": {
+  "identity": {
+   "one_liner": "基于 Roslyn 源生成器，将 .NET 事件与多种 IO 边界桥接为 R3/System.Reactive 的 Observable。",
+   "review": "Observables 是一套面向 .NET 响应式编程的 Roslyn 源生成器套件，通过声明式接口代理将 .NET 事件及 HTTP、SignalR、MQTT、WebSocket、gRPC、SSE、NATS、PostgreSQL LISTEN/NOTIFY、Redis Pub/Sub 边界转换为 Observable 流。每个功能域提供 R3 与 System.Reactive 双后端包，依赖相互隔离；使用者按需安装 NuGet 包并在接口成员上标注特性即可生成代理代码。MQTT 适配器需匹配 MQTTnet 4/5 版本，PostgreSQL 侦听要求专用非池化连接并建议配置 Keepalive。",
+   "highlights": [
+    "提供十个功能域，每个域包含 R3 与 System.Reactive 双后端源生成器及测试",
+    "事件域支持 .Events()/.EventHandlers() 两种投影方式，路由事件可通过属性开关启用",
+    "RestAPI、MQTT、Redis 域在 .NET 8 及以上支持源生成的 JSON 元数据"
+   ],
+   "use_cases": [
+    "将 WPF/Avalonia 事件或 INotifyPropertyChanged 事件转换为 Observable 流进行组合处理",
+    "以声明式接口方式生成类型安全的 HTTP、gRPC、SignalR 客户端代理",
+    "订阅 MQTT、NATS、Redis Pub/Sub、PostgreSQL NOTIFY 或 SSE 推送并作为响应式数据流消费"
+   ]
+  },
+  "sha": "d064db951ef1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

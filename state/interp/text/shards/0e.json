@@ -3624,5 +3624,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a3f9635d0073": {
+  "identity": {
+   "one_liner": "微软官方 Python 驱动，基于 DDBC 直连 SQL Server 与 Azure SQL 家族数据库",
+   "review": "mssql-python 是微软发布的 Python 数据库驱动，用于连接 SQL Server 与 Azure SQL 系列数据库。它通过 DDBC 实现直连，无需外部驱动管理器，符合 DB API 2.0 规范，支持 Python 3.10 及以上版本。安装依赖随包分发的 mssql-python-odbc 组件，ODBC 驱动在首次建连时才加载。",
+   "highlights": [
+    "支持连接管理、查询执行与事务处理等数据库操作，并提供内置连接池（默认启用）",
+    "支持 Microsoft Entra ID 多种认证方式：密码、托管标识、服务主体、交互式、设备码流等",
+    "兼容 Windows、macOS 与 Linux（manylinux/musllinux，SUSE 仅支持 x64）"
+   ],
+   "use_cases": [
+    "Python 应用连接 SQL Server、Azure SQL Database 或 Azure SQL Managed Instance",
+    "Azure 环境（VM/容器）中使用托管标识进行无密码认证",
+    "多用户进程需注意交互式/设备码认证共享同一凭据缓存，需自行提供每用户 token"
+   ]
+  },
+  "sha": "a3f9635d0073",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97aadd273ab7": {
+  "identity": {
+   "one_liner": "Tempo 链数据索引器，采用 PostgreSQL + ClickHouse 混合存储。",
+   "review": "tidx 从 Tempo 节点摄取区块、交易和日志，通过 SQL、HTTP API 和 CLI 提供查询。热点数据存 PostgreSQL（OLTP），全量归档存 ClickHouse（OLAP），并支持基于 retention 的分层存储与回填。适用于需要结构化链上数据但不自建索引管道的 Tempo 应用开发者，如区块浏览器和数据分析服务。",
+   "highlights": [
+    "分层存储：PostgreSQL 热窗口（如 pg_keep=30d）+ ClickHouse 全量归档，历史数据从 RPC 仅解码一次",
+    "按 ABI 签名解码事件与函数 calldata，无需预先注册",
+    "提供 REST、SQL、CLI 三种查询入口；sync 与 serve 可分离部署，serve 无状态可多副本"
+   ],
+   "use_cases": [
+    "Tempo 链区块浏览器与数据服务（tempo-apps 浏览器使用同类索引数据）",
+    "链上分析看板与代币 / DEX 活动统计",
+    "钱包余额与交易记录点查"
+   ]
+  },
+  "sha": "97aadd273ab7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4e422aad52d": {
+  "identity": {
+   "one_liner": "面向生产排障的只读 MCP 服务，通过 Web 控制台注册目标供 AI 按名查询",
+   "review": "DrPanda MCP 是一个只读 MCP 服务：在 Web 控制台注册 MySQL、MongoDB、Elasticsearch、Redis、Kafka 等 10 类组件的地址、凭据与允许范围，MCP 客户端（如 Cursor、Codex）通过 Bearer token 经 /mcp 按环境与目标名调用只读工具。模型自身不提供主机、账号或密码。服务默认监听 127.0.0.1:8111，提供 39 个工具，配置存储支持 SQLite/MySQL/PostgreSQL，需 Python 3.11+ 和 uv。",
+   "highlights": [
+    "支持 10 类组件（MySQL、MongoDB、Elasticsearch、Redis、GitLab、RabbitMQ、Kafka、CLS、Nacos、Jenkins），共提供 39 个只读工具",
+    "凭据由服务端保管，仅存 token 哈希，调用按 environment + target 名称路由并记录审计",
+    "通过 uv tool install 从 PyPI 安装，配置存储支持 SQLite（默认）、MySQL 和 PostgreSQL，附 setup.sh 部署脚本与 systemd 用户支持"
+   ],
+   "use_cases": [
+    "AI 编码客户端在排障时按目标名查询已注册的生产数据库、日志、消息队列与代码仓库",
+    "通过连接、操作、身份三重边界限制模型可查询范围，管理员调用均在真实身份下审计",
+    "使用仓库自带的 agent skill（含十条事故处理流程与连接器规则）引导模型按步骤排查"
+   ]
+  },
+  "sha": "e4e422aad52d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62f22afd5ad4": {
+  "identity": {
+   "one_liner": "本地私有聊天室，通过 MCP/A2A 协议连接多种 AI 工具协同对话",
+   "review": "Agent Hub 在本地 127.0.0.1:18790 运行一个聊天室，供 Claude Desktop、Cursor、ChatGPT Codex、Gemini 等 34 个外部 MCP 客户端接入，共用 28 组模型预设。提供 Simple/Full 两种模式、提案审批门、glob 文件租约、密钥保险库等 26 个 MCP 工具；存储基于 SQLite WAL + FTS5，零 npm 依赖，需 Node.js >=22.13。支持桌面安装包、Homebrew、源码和 Docker 运行。",
+   "highlights": [
+    "提供 26 个 MCP 工具，覆盖消息、审批、范围租约、账本、记忆等类别，支持 MCP 2025-03-26 至 2026-07-28 多个协议版本及 A2A v1.0",
+    "包含提案审批门（hub_propose 阻塞等待人工决定）、glob 独占/共享文件租约与 Git worktree 隔离、OS 密钥链密钥共享机制",
+    "通过 SQLite 记录每轮 token 用量与美元支出，支持 maxBudgetUsd/dailyBudgetUsd 上限自动暂停托管运行器"
+   ],
+   "use_cases": [
+    "在本地一处同时接入已安装的多个 AI 工具，比较各模型回答或共享笔记",
+    "多个 AI 代理协同编辑代码时，用文件租约和审批门避免冲突并保留人工决策环节",
+    "团队需要共享发现账本、作用域记忆及 token 支出遥测的开发者工作流"
+   ]
+  },
+  "sha": "62f22afd5ad4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

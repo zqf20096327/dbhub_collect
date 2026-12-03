@@ -3461,5 +3461,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "98554a9be688": {
+  "identity": {
+   "one_liner": "基于 ScyllaDB Rust Driver 的 Rust ORM，在编译期生成 CQL 语句",
+   "review": "Charybdis 是构建在 scylla rust driver 之上的 ORM 层，面向使用 ScyllaDB 或 Apache Cassandra 的 Rust 开发者。通过 charybdis_model 等宏定义表、UDT 和物化视图，在编译期生成 CQL 字符串常量并以 prepared statement 执行；配套 charybdis-migrate 工具可根据模型定义与数据库的差异自动执行迁移。操作要求传入 CachingSession；模型删除不自动 drop 表，UDT 字段顺序需与数据库一致。",
+   "highlights": [
+    "在编译期生成 CQL 作为 &'static str 常量，以 prepared statement（shard/token aware）执行，运行时不做字符串拼接",
+    "自动生成 partial_<model>! 和 find_<model>! 宏，支持按模型字段子集操作及按分区键、主键、二级索引组合的查询，含分页查询",
+    "charybdis-migrate 遍历项目文件，依据模型定义与数据库差异生成并执行迁移，支持建表、增删列、建删二级索引、创建 UDT 和物化视图"
+   ],
+   "use_cases": [
+    "Rust 项目中以模型结构体方式读写 ScyllaDB 或 Cassandra 数据",
+    "需要根据代码中的模型定义自动同步数据库 schema 的场景",
+    "需要按分区键/聚簇键/二级索引生成类型化查询并支持分页读取的场景"
+   ]
+  },
+  "sha": "98554a9be688",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

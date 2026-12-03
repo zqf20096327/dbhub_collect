@@ -3475,5 +3475,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a2196233078e": {
+  "identity": {
+   "one_liner": "基于SpringCloud Alibaba微服务的智能制造多模块企业管理平台",
+   "review": "SkyEye云是Dromara组织下的企业级管理平台，内置CRM、ERP进销存、MES、WMS、OA、EHR、工作流等业务模块，含AI知识库、智能填单、流程配置等AI功能。后端采用Spring Cloud Alibaba、Nacos、RocketMQ、Activiti，前端为Vue3+Ant Design Vue，移动端用uni-app。需注意开源仓库不含全量代码，完整业务源码需付费会员获取。",
+   "highlights": [
+    "后端基于Spring Cloud Alibaba微服务架构，组件包含Nacos、RocketMQ、Sentinel、XXL-Job、Activiti 6.8.0；前端Vue3+Ant Design Vue，移动端uni-app一套代码编译App/小程序/H5",
+    "内置CRM、ERP、MES、WMS、OA、EHR、工作流、商城等多个业务模块，提供表单、布局、工作流、编码、打印等可视化设计器",
+    "包含AI应用场景：知识库同步与问答、智能填单、一句话拟稿与流程配置草案、审批意见摘要等，支持通义、豆包、讯飞等多模型接入"
+   ],
+   "use_cases": [
+    "制造型企业搭建覆盖进销存、生产执行、仓储、财务的一体化管理系统",
+    "需要多端（PC/小程序/H5/App）同源发布的企业内部办公与审批场景",
+    "基于低代码设计器进行业务表单与流程定制的二次开发项目（完整源码需会员授权）"
+   ]
+  },
+  "sha": "a2196233078e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f0a7fba13226": {
+  "identity": {
+   "one_liner": "在 PostgreSQL 内实现冷热数据分层，旧数据透明存为 Apache Iceberg 表的扩展。",
+   "review": "pgEdge ColdFront 是一个 PostgreSQL 扩展，运行在数据库内部并对 SQL 语句进行改写，使一张逻辑表同时覆盖 PostgreSQL 分区中的近期数据与对象存储中 Iceberg 格式的旧数据，应用通过同一关系进行读写。它依赖 pg_duckdb 与打过补丁的 duckdb-iceberg，配合 Lakekeeper 目录及 S3 兼容存储、GCS 或 Azure ADLS Gen2 使用，并提供 archiver、partitioner、compactor 命令行工具。README 明确标注为 Beta 版，不用于生产环境；分布式模式需要带 Spock 的 pgEdge PostgreSQL 构建。",
+   "highlights": [
+    "在服务端改写 SQL 语句，将 SELECT/INSERT/UPDATE/DELETE 路由到热层（PostgreSQL 分区）或冷层（Iceberg），应用只见单一关系",
+    "冷层支持 AWS S3、S3 兼容存储（如 MinIO、SeaweedFS）、Google Cloud Storage 与 Azure ADLS Gen2，通过 Lakekeeper 目录管理 Iceberg 仓库",
+    "提供 archiver、partitioner、compactor 三个命令行工具；配置存于 postgresql.conf 与 coldfront schema 内的表，无独立配置文件"
+   ],
+   "use_cases": [
+    "需要将 PostgreSQL 中较旧分区数据归档到对象存储上的 Iceberg 表，同时保持表结构不变的应用",
+    "在 pgEdge Spock 多节点环境下对大表做分区生命周期管理",
+    "使用 MinIO、SeaweedFS 等 S3 兼容存储搭建湖仓分层存储的评估或开发环境"
+   ]
+  },
+  "sha": "f0a7fba13226",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bc876695696": {
+  "identity": {
+   "one_liner": "面向 DeepAgents 的后端能力实验仓库，验证虚拟文件、SQLite 持久化与沙箱隔离执行。",
+   "review": "该仓库将 Agent 后端基础能力拆为多个小型实验模块：StateBackend 对话示例、基于 SQLite 的虚拟文件后端、接入 OpenSandbox BaseSandbox 接口的适配器及端到端冒烟脚本。面向需要在受控环境中实现文件读写、命令执行与状态保存的 Agent 开发者。其宿主文件传输强制限定导入/导出目录并拒绝路径穿越与敏感文件，README 注明测试使用模拟传输，未覆盖真实虚拟机网络集成。",
+   "highlights": [
+    "提供 StateBackend、SQLiteBackend 与 OpenSandbox 三种后端实现，共同验证读取、分页、编辑、列表、glob 和 grep 契约",
+    "SQLite 后端使用 WAL 与 BEGIN IMMEDIATE 保护线程安全的读取—修改—写入，列表与 glob 查询仅读取元数据并支持分批游标",
+    "宿主文件传输由宿主程序强制限定目录边界，拒绝路径穿越、符号链接及敏感文件名，默认单文件上限 5 MiB 且不覆盖已有导出"
+   ],
+   "use_cases": [
+    "在接入业务系统前验证 DeepAgents 文件读写与命令执行的后端方案",
+    "通过 opensandbox_vm_check.py 对真实沙箱进行分页读取、命令限时与资源回收验收",
+    "将 SQLiteBackend 导入测试或其他 DeepAgents 应用以持久化虚拟文件"
+   ]
+  },
+  "sha": "6bc876695696",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20741484cf12": {
+  "identity": {
+   "one_liner": "自托管开源家政服务市场平台，采用 Go 模块化单体架构",
+   "review": "AI Service Marketplace 是一个可自托管的开源家政服务市场平台，面向客户、专业人士、运营方、物业管理和 B2B 组织等角色。项目按十四个业务域规划，当前仓库包含 Go/PostgreSQL 模块化单体 API、Next.js 客户端、Flutter 移动端等基础，通过配置加适配器实现多市场定制，许可证为 MIT。",
+   "highlights": [
+    "提供 Go/PostgreSQL 模块化单体 API、Next.js 客户端 Web、Flutter 移动端与 React 运营界面",
+    "支付采用整数最小货币单位与不可变幂等双分录账本，更正通过冲销完成",
+    "支持 Docker Compose 容器化自托管部署，OpenAPI 与 JSON Schema 定义接口契约"
+   ],
+   "use_cases": [
+    "搭建家政服务类多角色交易市场平台",
+    "按市场配置与适配器机制做多国家/多区域部署",
+    "通过模块与适配器契约集成外部系统或扩展 B2B 物业管理场景"
+   ]
+  },
+  "sha": "20741484cf12",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d7333a20c66": {
+  "identity": {
+   "one_liner": "自托管影视库：Flask+SQLite 本地网页，直连云盘列目录并调用本地播放器播放",
+   "review": "MovieDB 是一个面向 Windows 与 macOS 用户、管理存于云盘影视文件的自托管网页应用。它内置只读网盘层（夸克、UC、阿里云盘、115、OneDrive、WebDAV 等）用于列目录与流式播放，从 TMDB 获取海报与演职员信息，对杂乱发布文件名做清洗与剧集匹配，不确定的名称可交由 OpenAI 兼容 API 识别，最终调用 mpv/MPC-HC/IINA 等本地播放器并记录续播进度。界面为简体中文，许可证为 AGPL-3.0 或更高版本。",
+   "highlights": [
+    "内置只读网盘层，直接支持夸克、UC、阿里云盘、百度网盘、115、123 云盘、WebDAV、OneDrive、Google Drive、本地文件夹及 AList/OpenList 透传，不上传或删除文件",
+    "通过 TMDB 获取海报、标题 logo、演职员与概览，整合 IMDb、豆瓣、烂番茄、Metacritic、Letterboxd、Trakt 评分，并用 ffprobe 读取 4K、HDR10/杜比视界、编解码器等文件信息",
+    "支持智能识别分组（Ready/Review/Unrecognized）批量确认、可视化文件名规则编辑器，以及 mpv/MPC-HC/IINA 的观看进度记录与续播"
+   ],
+   "use_cases": [
+    "将存放在云盘或本地文件夹中的电影与剧集整理为带海报、评分、文件信息的影视库",
+    "在本地播放器中直接播放云盘视频并保留观看进度与续播",
+    "通过 Cloudflare Tunnel 远程访问库内容，并在电脑离线时以 Cloudflare Workers 上的只读快照查看"
+   ]
+  },
+  "sha": "0d7333a20c66",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

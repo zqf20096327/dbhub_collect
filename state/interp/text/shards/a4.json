@@ -3098,5 +3098,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ea303bd4db32": {
+  "identity": {
+   "one_liner": "开源 Node.js CLI 与 MCP 服务器，通过格式化诱饵提升 JS/TS 等产物的逆向分析成本",
+   "review": "BLA 是面向将业务逻辑发布到用户可控设备上的开发者的防御工具，以 npm CLI 与 MCP 服务器形式运行。它对 26 种产物格式（含 JS/TS、Electron ASAR、WASM、SQLite、GGUF/Safetensors、Android DEX 等）注入种子化、格式有效的诱饵结构，通过诱骗、预算耗尽、自密封绑定与运行时检查四类机制提高 AI 逆向代理的分析开销。README 明确其不提供加密或白盒保密性，且会增大产物体积并引入构建/启动开销。",
+   "highlights": [
+    "支持 26 种产物格式，提供 31 个 MCP 工具，可用 npx 运行 harden/setup/doctor/benchmark 等命令",
+    "提供 Vite 等 bundler 插件处理 JS chunk 与 source map，支持 --dry-run/--apply/--restore 的预览、写入与恢复流程",
+    "四类防御机制：植入格式有效诱饵（Poison）、针对分析器预算上限（Exhaust）、SHA-256 自密封绑定（Entangle）、Electron Fuses 与调试器附加检测（Runtime checks）"
+   ],
+   "use_cases": [
+    "发布含专有逻辑的客户端产物（Electron、WASM、DEX 等）且可接受产物增大与构建开销的场景",
+    "通过 setup 命令注册到 Claude Code、Cursor 等编码代理，由代理执行加固、验证与测试流程",
+    "在 CI 或构建管线中结合 bundler 插件对 JavaScript 产物做加固处理"
+   ]
+  },
+  "sha": "ea303bd4db32",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a577df5d13e": {
+  "identity": {
+   "one_liner": "基于 PHP/Laravel 的开源自托管无代码 Web 数据库，用于搭建业务应用。",
+   "review": "Exment 是由 Kajitori 开发的 GPL 开源 Web 数据库，用户通过屏幕配置即可创建表、列、表单和视图，无需编程。适用于需要在自有服务器上集中管理客户、任务等业务数据的团队。运行需 PHP 8.2+ 与 MySQL/MariaDB/SQL Server，通过 composer 安装，新功能默认关闭、由管理员启用。",
+   "highlights": [
+    "支持在界面上配置自定义表、列、表单及列表/汇总/日历/看板/甘特图等多种视图",
+    "提供可视化设计的审批工作流、公开表单、通知（邮件/Slack/Teams/LINE 等）与 API、MCP 服务",
+    "内置 SSO（SAML/LDAP/OAuth）、双因素认证、权限与组织管理，及 PDF/Excel 文档输出与备份恢复"
+   ],
+   "use_cases": [
+    "将分散在 Excel 等文件中的客户、交易、请求等业务信息集中到统一数据库管理",
+    "需要审批流程、任务看板或甘特图排期等场景的业务应用搭建",
+    "在自有服务器或共享主机上自托管部署，通过 REST API 或 MCP 与其他系统及 AI 工具集成"
+   ]
+  },
+  "sha": "4a577df5d13e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee7e5b6a6e47": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 GTDB 命令行查询工具，封装 GTDB REST API 并带本地缓存与跨版本比对",
+   "review": "xgt 是一个查询基因组分类数据库 GTDB 的命令行工具，覆盖其核心 REST API，提供基因组检索、genome card、元数据、分类历史、分类单元谱系查询及跨版本分类比对。面向需要在终端或脚本中批量访问 GTDB 的研究人员。它支持从文件或 stdin 批量输入、并行自动分页、重试逻辑、JSON/CSV/TSV/SQLite 输出与逐条目文件拆分，并内置基于 SQLite 的透明本地响应缓存（各端点按 TTL 缓存，可用 --no-cache 绕过）。单二进制文件运行，除捆绑的 SQLite 外无运行时依赖；预编译二进制仅提供 Linux/Windows x86_64，macOS 及 Linux aarch64 需通过 cargo 安装或源码构建（需 Rust 1.95.0+）。",
+   "highlights": [
+    "覆盖 GTDB 核心 REST API，支持 search/genome/taxon/diff 四个子命令，输出格式含 JSON、CSV、TSV，genome 与 diff 另支持 SQLite",
+    "内置 SQLite 本地响应缓存并默认启用，各端点按不同 TTL（7 天至 1 年）过期，提供 --no-cache/--cache-info/--clear-cache 全局缓存标志",
+    "支持从文件或 stdin 批量输入查询，自动并行分页（可调最大并发数）、重试逻辑，以及 --split 逐查询/逐 accession 输出文件"
+   ],
+   "use_cases": [
+    "批量检索某分类单元（属/种）下的基因组并导出 CSV/JSON 供 R、Python 或电子表格分析",
+    "追踪一批 accession 在两个 GTDB 版本间的逐级分类变化（diff）",
+    "在流水线中组合命令，如筛选代表基因组 accession 后批量获取 genome card"
+   ]
+  },
+  "sha": "ee7e5b6a6e47",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

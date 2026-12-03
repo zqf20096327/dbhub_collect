@@ -36153,5 +36153,1055 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "1c172b5d20d5+2": {
+  "fn": "cambra-dev/cambra",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "in Composition Shouldn't be this Hard."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    15,
+    11,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     " whole-program tooling. A feature that would touch several services is one change to one program."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    25,
+    17,
+    25,
+    [
+     " types carry predicates (`{Int where _ >= 0}`), and because the whole application lives in one",
+     " model, those predicates compose across what would otherwise be component boundaries. This is",
+     " end-to-end, low-overhead checking of application invariants, not full formal verification of",
+     " the program. A running program can also be replaced in place: the control port's `/reload`",
+     " keeps every unchanged computation running and carries state across the change (see",
+     " Control port). **Program branching**, which forks the running application,",
+     " logic and state together, to exercise a candidate version before it ships, is the direction",
+     " that builds on this."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    29,
+    26,
+    29,
+    [
+     " pipelining, incremental computation, parallelization and vectorization are properties of the",
+     " execution model. The planner sees every query and every handler at once. The aim is the",
+     " performance of a hand-tuned system without hand-tuning it; today's runtime is single-node."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    36,
+    29,
+    36
+   ],
+   [
+    "replace",
+    36,
+    37,
+    36,
+    37,
+    [
+     "demo program library tracks exactly what runs today."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    44,
+    37,
+    44
+   ],
+   [
+    "replace",
+    44,
+    46,
+    44,
+    46,
+    [
+     "- **Not for production.** The interpreter is a single-node runtime under active development; substantial parts of the language are decided but not yet implemented. docs/demo-programs.md is an honest ledger of what runs today and what doesn't.",
+     "- **Closed contribution, open discussion.** We aren't accepting pull requests at this stage, but issues — bug reports, questions, design discussion — are welcome. See CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    60,
+    46,
+    60
+   ],
+   [
+    "replace",
+    60,
+    79,
+    60,
+    61,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    83,
+    61,
+    65
+   ],
+   [
+    "replace",
+    83,
+    84,
+    65,
+    66,
+    [
+     "The ingest half of this program runs today, and so does the batch form of the query — swap the endpoint for an order list and the join-plus-`sum` runs end to end (`[\"> \" + line for line in stdin()]` is likewise a complete streaming program). The `/revenue` handler is written in the decided-but-still-landing part of the language — transactional reads over feeds with time-pinned aggregates; the program ledger pins this exact shape (`txn_kv`) and tracks its blockers. The direction (spec) is the full storefront this example is trimmed from: concurrent handlers over transactional state, promotion budgets as time-pinned views just like this one, and invariants like non-negative inventory discharged by the refinement type system (deleting the guard that maintains them is a type error) — decided and specified, not yet running."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    89,
+    66,
+    71
+   ],
+   [
+    "replace",
+    89,
+    94,
+    71,
+    76,
+    [
+     "1. docs/design.md — the guided tour: the language feature by feature, the compilation pipeline, and the execution model — with explicit markers for what runs today versus decided direction.",
+     "2. docs/chl-spec.md — the surface-language specification. Status markers separate implemented behaviour from decided-but-unimplemented direction.",
+     "3. docs/operational-semantics/summary.md — the runtime's formal model: **tilings** (progress algebras of monotonically-growing partial results), **guards** (structural decomposition of a computation), and **operators** (the producer/consumer counterpart of a function). Full definitions in semantics.md, a worked end-to-end example in example.md.",
+     "4. docs/demo-programs.md — runnable programs mapped to their status: what works, what's blocked, and on what.",
+     "5. src/design.md — source layout and the index of per-module design docs."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    97,
+    76,
+    79
+   ],
+   [
+    "replace",
+    97,
+    99,
+    79,
+    81,
+    [
+     "Requires a recent Rust toolchain (pinned in rust-toolchain.toml) and",
+     "z3 on `PATH`. The type checker decides a refinement"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    101,
+    81,
+    83
+   ],
+   [
+    "replace",
+    101,
+    102,
+    83,
+    84,
+    [
+     "release pinned in .github/workflows/ci.yml."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    118,
+    84,
+    100
+   ],
+   [
+    "replace",
+    118,
+    119,
+    100,
+    101,
+    [
+     "`~/.cargo/config.toml`. CLAUDE.md has the details."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    146,
+    101,
+    128
+   ],
+   [
+    "replace",
+    146,
+    147,
+    128,
+    129,
+    [
+     "Both default to port 8080 (`--inspect=9090` to change it; `--inspect=0` lets the OS pick a free one, and the startup line on stderr names the port it picked). Under `--inspect` values are recorded only while a client holds `/api/live` open, and the process stays alive after the program finishes, so a client connected through the run can still read them; Ctrl+C to exit. `--dump-snapshot` prints the static payload as JSON and exits. See docs/inspector.md."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    162,
+    129,
+    144
+   ],
+   [
+    "replace",
+    162,
+    163,
+    144,
+    145,
+    [
+     "A reload may change the program's logic freely, add endpoints, and stop serving ones it no longer wants (their addresses then answer 404). A variable may even move to another loop: it keeps its value and starts counting positions in whatever it now iterates. The one thing a reload may not do is break continuity of state: a variable the running program is holding a value for must be one the new version declares, or one it loads under another name with `@LoadFrom`, at a type the value fits, and one the source names well enough to tell from its siblings — or the reload is refused and the running program is left serving. See program-evolution.md."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    167,
+    145,
+    149
+   ],
+   [
+    "replace",
+    167,
+    169,
+    149,
+    150,
+    [
+     "Apache 2.0 — see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "c647a1d5d754+2": {
+  "fn": "nghqqa/tizhou",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "题舟（Tizhou）：本地优先的开源考公学习工作台：从题本 PDF 直导入库，到训练、模考、错题复习与学习报告的完整学习闭环"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    10,
+    2,
+    6,
+    [
+     " 最新版本",
+     " MIT License",
+     " Windows 10/11",
+     " 869 项单元测试与 28 项 E2E"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    19,
+    6,
+    15
+   ],
+   [
+    "replace",
+    19,
+    22,
+    15,
+    18,
+    [
+     "|今日工作台|真题模考逐题复盘|",
+     "|-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------|",
+     "|今日工作台：学习日历热力图、到期复习与科目掌握|真题模考成绩单、模块正确率分布与逐题复盘|"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    18,
+    19
+   ],
+   [
+    "replace",
+    23,
+    26,
+    19,
+    22,
+    [
+     "|知识库工坊（PDF OCR 导入与人工门禁）|申论作答与本地规则评分|",
+     "|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------|",
+     "|知识库工坊：OCR 导入任务、来源页预览与人工确认门禁|申论作答：给定资料、草稿与本地规则评分结果|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    22,
+    23
+   ],
+   [
+    "replace",
+    27,
+    30,
+    23,
+    24,
+    [
+     "更多界面（专项练习图形推理图片选项直显等）见 assets/readme/，或访问官网 tizhou.nghqqa.cn。"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    33,
+    24,
+    27
+   ],
+   [
+    "replace",
+    33,
+    41,
+    27,
+    35,
+    [
+     "|备考中的常见困扰|题舟的做法|",
+     "|---------------------------|-------------------------------------------------------------------------------------------------------------|",
+     "|刷题 App 广告多、数据在云端|完全本地运行，数据存本机 SQLite，随时备份迁移|",
+     "|买的题本 PDF 躺着吃灰|题本 + 解析册同批导入：本地 OCR → 自动切题 → 按题号配答案 → 去重 → 抽查入库|",
+     "|真题只能纸质翻着做|导入你的真题卷后按原题号整卷组卷、限时模考、自动评分（应用内置的是示例体验库，不带真题内容）|",
+     "|错题散落各处没人管|错题自动归类，错因记录 + 间隔复习，可追问 AI 讲解|",
+     "|申论写完没人改|草稿自动保存不丢失，AI 评估 + 本地规则评分兜底|",
+     "|复盘规划靠人工翻记录|备考规划 Agent 自主查库诊断错因与模考耗时，结合本机长期记忆生成待确认行动提案，确认后一键开练、入复习或改计划|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    35,
+    39
+   ],
+   [
+    "replace",
+    45,
+    47,
+    39,
+    41,
+    [
+     " - 发布门禁：图形推理、图片题、配对待确认等高风险产物必须勾选「我已查看原始页面并确认内容正确」后才能入库，批量批准不会绕过确认；每道题可回跳来源 PDF 页对照核对",
+     " - 适用性提示：文字为主模块（言语 / 判断 / 片段阅读）导入效果最佳；资料分析等**图表密集型材料依赖图表数字还原，OCR 后务必逐项核对材料数字**（识别置信度高不等于数字层级关系正确），或配合「AI 变式训练」生成替代练习"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    62,
+    41,
+    56
+   ],
+   [
+    "replace",
+    62,
+    69,
+    56,
+    63,
+    [
+     "|项目|要求|",
+     "|--------|-------------------------------------------------------------|",
+     "|操作系统|Windows 10 1809+ / Windows 11（64 位）|",
+     "|内存|4 GB（推荐 8 GB）|",
+     "|硬盘|500 MB（应用）+ 200 MB（OCR 引擎）+ 题库空间|",
+     "|Python|可选；仅\"扫描 PDF 导入\"需要，未安装时应用会自动下载独立运行时|",
+     "|网络|仅下载引擎、检查更新、使用 AI 功能时需要；日常刷题完全离线|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    73,
+    63,
+    67
+   ],
+   [
+    "replace",
+    73,
+    76,
+    67,
+    70,
+    [
+     " - **国内镜像（高速）**：cnb.cool/nghqqa/tizhou 的 Releases 页",
+     " - **GitHub Releases**：github.com/nghqqa/tizhou/releases/latest",
+     " - 下载后可用同页 `SHA256SUMS.txt` 校验完整性"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    93,
+    70,
+    87
+   ],
+   [
+    "replace",
+    93,
+    94,
+    87,
+    88,
+    [
+     "📖 **完整用户手册**：安装更新、各功能模块用法、数据备份迁移、隐私说明、常见问题"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    88,
+    89
+   ],
+   [
+    "replace",
+    95,
+    96,
+    89,
+    90,
+    [
+     "📚 **题库导入指南**：三种导入渠道与题库格式说明"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    108,
+    90,
+    102
+   ],
+   [
+    "replace",
+    108,
+    110,
+    102,
+    103,
+    [
+     " 技术栈 / 项目结构 / 命令 "
+    ]
+   ],
+   [
+    "equal",
+    110,
+    113,
+    103,
+    106
+   ],
+   [
+    "replace",
+    113,
+    120,
+    106,
+    113,
+    [
+     "|层|技术|",
+     "|--------|------------------------------------------------------|",
+     "|桌面框架|Electron 43（electron-vite 构建）|",
+     "|界面|React 19 + Fluent UI 9，宣纸白 / 墨黑双主题|",
+     "|数据|SQLite（学习记录）+ Markdown（题库与知识文档）|",
+     "|OCR|RapidOCR（PP-OCR 同源 ONNX 模型，本地离线）+ pypdfium2|",
+     "|更新|electron-updater + GitHub Releases|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    127,
+    113,
+    120
+   ],
+   [
+    "replace",
+    127,
+    132,
+    120,
+    121,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    140,
+    121,
+    129
+   ],
+   [
+    "replace",
+    140,
+    146,
+    129,
+    130,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    148,
+    130,
+    132
+   ],
+   [
+    "replace",
+    148,
+    151,
+    132,
+    133,
+    [
+     "欢迎通过 Issues 反馈问题、Pull Requests 贡献代码（先读 CONTRIBUTING.md）。发布前验证方式见 UAT 清单。"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    154,
+    133,
+    136
+   ],
+   [
+    "replace",
+    154,
+    155,
+    136,
+    137,
+    [
+     "MIT"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    137,
+    138
+   ],
+   [
+    "replace",
+    156,
+    159,
+    138,
+    141,
+    [
+     "- RapidAI/RapidOCR：本地 OCR 识别",
+     "- Microsoft MarkItDown：文档格式转换",
+     "- Electron / React / Fluent UI：应用框架与界面"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    162,
+    141,
+    144
+   ],
+   [
+    "replace",
+    162,
+    163,
+    144,
+    145,
+    [
+     "- 答岸 · 考公助手：在线公考题库、错题拆解与全真模考，支持 Web 与微信小程序"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    145,
+    146
+   ],
+   [
+    "replace",
+    164,
+    167,
+    146,
+    147,
+    [
+     " 题海行舟，终将上岸。"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "b4cd75a054db+2": {
+  "fn": "Blandskron/KronFlow",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "KronFlow — Intelligent CRM by BLANDSKRON"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    1,
+    2
+   ],
+   [
+    "replace",
+    8,
+    9,
+    2,
+    3,
+    [
+     " KronFlow — Intelligent CRM "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    3,
+    4
+   ],
+   [
+    "replace",
+    10,
+    16,
+    4,
+    6,
+    [
+     " Smart conversations. Seamless automation. ",
+     " Open Source · By BLANDSKRON · Apache License 2.0 "
+    ]
+   ],
+   [
+    "equal",
+    16,
+    23,
+    6,
+    13
+   ],
+   [
+    "replace",
+    23,
+    24,
+    13,
+    14,
+    [
+     "KronFlow es un proyecto independiente y no tiene afiliación ni respaldo de Meta o WhatsApp. Se distribuye bajo Apache License 2.0. Consulta la revisión de release y la guía de despliegue y seguridad antes de exponer una instancia."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    29,
+    14,
+    19
+   ],
+   [
+    "replace",
+    29,
+    44,
+    19,
+    34,
+    [
+     "|Landing Pública · Modo Oscuro|Cambio de Tema · Modo Claro|",
+     "|:---:|:---:|",
+     "|Landing Pública de KronFlow en modo oscuro|Landing Pública de KronFlow en modo claro|",
+     "|**Inicio de Sesión · Auth IAM (JWT RS256)**|**Workspace Home · Shell CRM**|",
+     "|Inicio de sesión de KronFlow CRM|Inicio del workspace de KronFlow CRM|",
+     "|**Directorio de Contactos y Consentimiento**|**Pipeline de Oportunidades**|",
+     "|Directorio de contactos en KronFlow CRM|Pipeline de oportunidades en KronFlow CRM|",
+     "|**Contexto Empresarial (RAG)**|**Simulador IA + Trazas de Fuentes**|",
+     "|Contexto empresarial RAG en KronFlow CRM|Simulador IA e inspector RAG en KronFlow CRM|",
+     "|**Campañas y Canales Delegados**|**Métricas Comerciales y KPIs**|",
+     "|Campañas y canales en KronFlow CRM|Métricas comerciales y KPIs en KronFlow CRM|",
+     "|**Plataforma Multi-Agente IA**|**Workflows Declarativos DAG**|",
+     "|Plataforma multi-agente en KronFlow CRM|Workflows declarativos DAG en KronFlow CRM|",
+     "|**Tool Hub, Webchat y MCP**|**Bandeja HITL y Conversaciones**|",
+     "|Tool Hub, Webchat y MCP en KronFlow CRM|Bandeja HITL y conversaciones en KronFlow CRM|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    51,
+    34,
+    41
+   ],
+   [
+    "replace",
+    51,
+    63,
+    41,
+    42,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    73,
+    42,
+    52
+   ],
+   [
+    "replace",
+    73,
+    74,
+    52,
+    53,
+    [
+     "Un checkout limpio arranca sin `.env`: el servicio `init` genera credenciales persistentes en volúmenes Docker. Agrega un `.env` privado a partir de la plantilla únicamente para sobreescribir puertos o configurar proveedores externos. En Windows, clona en una ruta corta para evitar límites de longitud de ruta al construir las fuentes Angular."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    53,
+    54
+   ],
+   [
+    "replace",
+    75,
+    83,
+    54,
+    62,
+    [
+     "|Superficie|Dirección local|",
+     "|---|---|",
+     "|Landing pública y contacto|http://localhost:8080|",
+     "|KronFlow CRM|http://localhost:8081|",
+     "|IAM health|http://localhost:8000/healthz/|",
+     "|Operational readiness|http://localhost:8001/readyz|",
+     "|Agent Core readiness|http://localhost:8002/ready|",
+     "|Email gateway|Dirección interna en `http://mail-service:8000`|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    96,
+    62,
+    75
+   ],
+   [
+    "replace",
+    96,
+    97,
+    75,
+    76,
+    [
+     "En el primer inicio, la demo crea el superusuario verificado `admin@example.com` como propietario de **BLANDSKRON** y carga un contexto empresarial genérico para el agente. Inicia sesión en KronFlow CRM o Django admin y consulta la contraseña generada desde tu terminal privada:"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    102,
+    76,
+    81
+   ],
+   [
+    "replace",
+    102,
+    103,
+    81,
+    82,
+    [
+     "El correo de consola en desarrollo, las respuestas locales del agente y el conector de WhatsApp operan sin credenciales externas. Consulta la guía de despliegue para puertos, persistencia y diagnóstico."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    115,
+    82,
+    94
+   ],
+   [
+    "replace",
+    115,
+    116,
+    94,
+    95,
+    [
+     "El servicio incluido KronFlow Mail Service envía mediante la API HTTPS de Resend. Configura tu `.env` privado con:"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    121,
+    95,
+    100
+   ],
+   [
+    "replace",
+    121,
+    126,
+    100,
+    101,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    126,
+    132,
+    101,
+    107
+   ],
+   [
+    "replace",
+    132,
+    134,
+    107,
+    109,
+    [
+     "- **WhatsApp:** empareja una cuenta por empresa escaneando el QR desde el CRM. El conector Baileys registra consentimientos (`ACEPTO` / `BAJA`), ingesta texto con durabilidad y reenvía respuestas del agente.",
+     "- **IA / RAG:** configura `GROQ_API_KEY` en tu `.env` privado y recrea `agent-core` para usar Groq con `CHAT_PROVIDER=auto`. Revisa backend/agent-core/README.md para seleccionar modelo u operar en modo local."
+    ]
+   ],
+   [
+    "equal",
+    134,
+    137,
+    109,
+    112
+   ],
+   [
+    "replace",
+    137,
+    151,
+    112,
+    126,
+    [
+     "|Documento|Contenido|",
+     "|---|---|",
+     "|Protocolo Agents-First|Mapa operativo del monorepo, invariantes, comandos de validación y skills (`.agents/skills/`)|",
+     "|Arquitectura e integración|Topología de servicios, diagrama de flujo y fronteras de contratos HTTP/eventos|",
+     "|Despliegue y operaciones|Stacks Compose modulares, volúmenes persistentes, seguridad y validación smoke|",
+     "|Microservicios backend|Guías por servicio: auth · operational · agent-core · mail · baileys|",
+     "|Frontends Angular 21|Guías por SPA: CRM App · Landing Pública|",
+     "|Contribución y pruebas|Comandos locales para Angular 21, Python 3.12, Node 24 y Compose|",
+     "|Release readiness|Criterios de liberación RC/producción y checklist operativo|",
+     "|Historial de cambios|Registro cronológico de evolución y notas de migración|",
+     "|Política de seguridad|Canal privado de divulgación, superficie crítica y runbook de incidentes (3h CSIRT / 72h GDPR)|",
+     "|Privacidad y cumplimiento|Inventario PII validado en CI y plantilla DPIA ISO/IEC 29134 / PIMS ISO/IEC 27701|",
+     "|Terceros y licencias|Dependencias clave, SBOM CycloneDX automatizado y obligaciones de redistribución|",
+     "|Kit de marca SVG|Logotipos, paleta Teal/Esmeralda/Cyan y reglas de uso|"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "bef8d34c0e18+2": {
+  "fn": "recursive-ai-oss/onelite-csharp",
+  "clean_ver": "2",
+  "raw_lines": 15,
+  "ops": [
+   [
+    "equal",
+    0,
+    15,
+    0,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "Version 1.0.0. The storage layer, the SQL engine, `RecursiveAI.OneLite.Data`, the happy-path API, FTS3/4/5, R*Tree, `vec0` (OneLite's own vector table: it follows sqlite-vec's SQL API but its files are not interchangeable with sqlite-vec's, see docs/vec.md), the backup API, SQLCipher-4-compatible encryption, opt-in `BEGIN CONCURRENT` (row-level concurrent writers on standard WAL files, serializable by default; see docs/concurrency.md), the `Microsoft.Data.Sqlite`/EF Core adapter and the `onelite` command-line tool all ship. Measured compatibility with SQLite 3.53.4, including every known difference, is in docs/compatibility.md. Benchmarks against the native library are in docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     "**Known gaps.** A few benchmark rows are slower than the native library by more than the project's targets (engine 1.5x, app 1.25x): `prepare_cold`, the first prepare of new statement text (x64 engine 2.69x, app 1.80x); `fts5_top10` (app 1.71x x64, 2.13x arm64; engine 1.94x arm64); and on arm64 `prepare_cold` (app 1.51x), `lookup_index` (engine 1.52x, app 1.35x) and `insert_tx_100k` (engine 1.50x). The geometric means are below native on both machines (x64 engine 0.73x, app 0.74x; arm64 0.89x, 0.93x; `open_time`, a report-only row, excluded). See docs/benchmarks.md."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    23,
+    18,
+    23
+   ],
+   [
+    "replace",
+    23,
+    25,
+    23,
+    25,
+    [
+     "- **0.2.0-preview.1** can silently drop a write in a rollback-journal mode and can keep the old key after `PRAGMA rekey`. Fixed in 0.2.0-preview.2 (details in CHANGELOG.md).",
+     "- **0.6.0-preview.1** turned `ConcurrentWrites` on by default in `Database.HappyPathOptions()`, so `WriteAsync` ran `BEGIN CONCURRENT`, whose rowids are not in commit order: a poller reading `WHERE id > :last` can miss rows. Fixed in 0.6.0-preview.2, where it is off by default (see docs/concurrency.md)."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    32,
+    25,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "|Package|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    33,
+    34
+   ],
+   [
+    "replace",
+    34,
+    38,
+    34,
+    38,
+    [
+     "|`RecursiveAI.OneLite`|The core: storage layer, engine layer and the happy path. No third-party dependencies.|",
+     "|`RecursiveAI.OneLite.Data`|ADO.NET provider with real async. Depends on the core only.|",
+     "|`RecursiveAI.OneLite.SQLitePCLRaw`|An `ISQLite3Provider` so `Microsoft.Data.Sqlite` and EF Core can run on OneLite. Depends on the core and `SQLitePCLRaw.core`.|",
+     "|`RecursiveAI.OneLite.Cli`|The `onelite` command-line tool (`dotnet tool install`): a shell used like `sqlite3`, with `.dump`, `.import` and a read-only `.recover` (docs/cli.md).|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    61,
+    38,
+    61
+   ],
+   [
+    "delete",
+    61,
+    62,
+    61,
+    61
+   ],
+   [
+    "equal",
+    62,
+    63,
+    61,
+    62
+   ],
+   [
+    "delete",
+    63,
+    65,
+    62,
+    62
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

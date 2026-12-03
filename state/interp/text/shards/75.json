@@ -3635,5 +3635,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0c7fe10e15a2": {
+  "identity": {
+   "one_liner": "将 OpenStreetMap PBF 数据导入 PostgreSQL/PostGIS 的 Go 语言导入工具",
+   "review": "Imposm 读取 OSM PBF 文件并写入 PostgreSQL/PostGIS 数据库，可按 JSON 映射文件筛选标签、按数据类型分表，并支持通过 diff 文件自动更新数据库。它面向地图渲染场景设计，新表先写入 import schema 再发布。作者声明仅维护兼容性，不提供最终用户支持和新功能开发。",
+   "highlights": [
+    "并行利用全部 CPU 核心，通过 COPY FROM 批量写入 PostgreSQL",
+    "支持 diff 增量更新，内置后台服务自动下载并导入 OSM 变更",
+    "支持自定义数据库 schema、标签过滤、几何简化表及 GeoJSON 多边形范围限定"
+   ],
+   "use_cases": [
+    "为瓦片服务或 WMS 构建用于渲染的 PostGIS 数据库",
+    "需要保持与 OSM 最新数据同步的地图数据库运维",
+    "按城市/州/国家等范围限定导入区域 OSM 数据"
+   ]
+  },
+  "sha": "0c7fe10e15a2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69dd5456964a": {
+  "identity": {
+   "one_liner": "在 Neovim 中重新实现 Org mode 与 org-roam，基于 Tree-sitter 语法与 SQLite 索引。",
+   "review": "organ.nvim 是一个在 Neovim 0.11+ 上重新实现 Org mode 与 org-roam 工作流的 Lua 插件，使用 Tree-sitter 语法解析、经 LuaJIT FFI 调用 libsqlite3 做进程内索引，无后台守护进程。支持 Emacs 读写同一 org 文件、agenda、capture、refile、双向链接、Babel、导出等功能。需 SQLite 3 及编译工具构建语法解析器，不依赖 nvim-treesitter 与 Emacs。",
+   "highlights": [
+    "使用 Tree-sitter 语法与进程内 SQLite 索引，无需后台守护进程或外部索引进程",
+    "提供 agenda、capture、refile、roam 双链笔记、Babel 代码块执行、9 种导出后端（markdown/html/latex/pdf/ics 等）",
+    "依赖 tablature.nvim、narrow.nvim、tree-sitter-organ 等仓库，构建需 SQLite 3 与 C 编译器，不需要 Node/npm"
+   ],
+   "use_cases": [
+    "在 Neovim 中使用 org-roam 式的 id 链接笔记、daily note 与反链工作流",
+    "在 Emacs 与 Neovim 之间共享同一套 org 文件（标准语法保持兼容）",
+    "在编辑器内进行 TODO 管理、agenda 视图、clock 计时与文档导出"
+   ]
+  },
+  "sha": "69dd5456964a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3554,5 +3554,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5c4856673757": {
+  "identity": {
+   "one_liner": "从 macOS 本地 SQLite 数据库读取 WhatsApp Desktop 聊天记录的只读 CLI 与 Python 库",
+   "review": "whatsmac-reader 直接读取 WhatsApp Desktop 在 macOS 上的 Core Data SQLite 数据库，提供聊天列表、消息读取与增量拉取等 CLI 命令及 Python API。每次读取先复制数据库（含 -wal/-shm）到临时目录再查询并删除，不打开原文件。仅限 macOS 且依赖 WhatsApp Desktop 已同步的数据；不导出媒体文件、不解码 reactions/编辑等，且数据库结构未获官方文档化，可能随更新变化。通过 pipx/uv 安装或直接从克隆运行，需 Full Disk Access。",
+   "highlights": [
+    "只读设计：复制数据库到 0700 权限的私有临时目录后查询，用完即删，不打开 WhatsApp 原始文件",
+    "零第三方依赖，仅需 Python 3.9+（macOS 自带的 /usr/bin/python3 即可运行）",
+    "提供 JSON Lines 输出、状态文件增量拉取（whatsmac new）及 snapshot 上下文管理器形式的 Python API"
+   ],
+   "use_cases": [
+    "用 cron/launchd 定时增量拉取新消息并追加到日志或触发通知/转发脚本",
+    "将新消息送入 LLM CLI 生成摘要（示例脚本 examples/llm_digest.sh）",
+    "通过 Python API 或自定义 SQL 查询本地聊天数据做进一步处理"
+   ]
+  },
+  "sha": "5c4856673757",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f95928760599": {
+  "identity": {
+   "one_liner": "自托管小型群聊服务器，Rust 实现，含频道、私信与语音房间",
+   "review": "Porch 是面向十几个到几十个熟人小组的自托管聊天服务，提供频道、私信、在线状态和语音房间。服务端为 Rust（tokio + axum WebSocket）加 SQLite 存储，客户端为 Svelte 编写，可打包成 Windows 桌面应用、Android 应用或网页使用。注册需邀请码，语音依赖 Cloudflare Realtime SFU 且需配置应用 ID 与 token，公网使用需自备 TLS 代理。",
+   "highlights": [
+    "服务端基于 Rust 的 tokio 与 axum 实现 WebSocket 通信（/ws），使用 SQLite 存储，空闲内存占用数 MB",
+    "单一客户端代码可通过 Tauri 2 打包为 Windows 安装包、Android 应用或由服务器以 --web-dir 直接提供的网页",
+    "支持邀请码注册、Argon2id 密码哈希、passwd/users 管理子命令，语音房间通过 Cloudflare Realtime SFU 转发"
+   ],
+   "use_cases": [
+    "由熟悉服务器运维的成员自建，供十余人至数十人的熟人小组日常文字聊天",
+    "需要频道与私信功能，但希望数据存放在自己控制的单台小型 VPS（1 GB 内存即可）上的场景",
+    "需要浏览器、Windows 桌面与 Android 多端使用同一聊天服务的自托管部署"
+   ]
+  },
+  "sha": "f95928760599",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

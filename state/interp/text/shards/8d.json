@@ -3214,5 +3214,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b4f8d600f9ab": {
+  "identity": {
+   "one_liner": "LMDB 的 NodeJS/Bun/Deno 封装，提供键值存取接口",
+   "review": "lmdb-js 是 LMDB 数据库的 JavaScript 接口库，发布于 NPM 包 lmdb，可在 Node.js、Bun 和 Deno 中运行。它基于 Node-API 实现，将 JS 值（对象、数组等）与 LMDB 二进制键值数据互转，读取为同步操作，写入则经异步批处理后返回 Promise，支持事务、游标、记录版本与乐观锁。键最大默认 1978 字节。",
+   "highlights": [
+    "支持 msgpack、cbor、json、string、binary、ordered-binary 等多种编码，默认使用 MessagePack 存储值",
+    "提供条件写入、记录版本与乐观锁，写入经异步批处理在独立线程执行",
+    "支持可选 LZ4 压缩，压缩在与写入相同的非主线程中执行"
+   ],
+   "use_cases": [
+    "在 NodeJS、Bun 或 Deno 应用中以键值方式持久化结构化 JS 数据",
+    "需要事务、游标范围查询及跨多进程/线程并发访问的存储场景",
+    "作为缓存层或存储层，集成到应用中（README 提及 Parcel、Kibana、HarperDB、Gatsby 等使用）"
+   ]
+  },
+  "sha": "b4f8d600f9ab",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae56e834ecf0": {
+  "identity": {
+   "one_liner": "单容器自托管监控工具，自动发现 Docker/K8s 并内置告警与 MCP",
+   "review": "maintenant 是一个以单个 Go 二进制运行的自托管基础设施监控工具，覆盖 Docker、Docker Swarm、Kubernetes 及无容器运行时的裸 Linux。部署方式为 docker compose、kubectl apply 或安装脚本，启动后自动发现容器并展示健康状态、资源与实时日志。检测基于固定规则，告警经 webhook 推送，内置 MCP 服务器（51 个工具）供 AI 助手查询诊断；多主机通过轻量只读 agent 经 gRPC 流接入。Personal 版限制 20 台远程主机。",
+   "highlights": [
+    "自动发现 Docker/Swarm/Kubernetes 容器，提供实时日志流、健康检查、重启循环与资源指标",
+    "内置 51 个工具的 MCP 服务器，支持 stdio 与 HTTP 传输、OAuth2，告警经 webhook 推送并可路由至 Discord/邮件/Telegram 等",
+    "多主机架构：远程 agent 经一次性令牌与 Ed25519 密钥注册，gRPC 双向认证流，断线重连并回放历史"
+   ],
+   "use_cases": [
+    "自托管 homelab 或小型集群的容器与端点监控",
+    "对 cron 任务、TLS 证书过期、镜像更新与 CVE 的集中跟踪",
+    "让 AI 代理通过 MCP 对告警进行只读调查并生成诊断报告"
+   ]
+  },
+  "sha": "ae56e834ecf0",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b7225c6b76c": {
+  "identity": {
+   "one_liner": "自托管 Agent 工作台，用 SQLite 台账与权限卡为个人 Agent 提供主动跟进机制",
+   "review": "APA（Awesome Personal Agent）是一个开源自托管工作台，部署在 Hermes、Claude Code、Codex CLI 等命令行 Agent 之后，以单个 Go 二进制运行于 127.0.0.1:7777。它将项目、条目、决策存入 SQLite 台账，监控到期事项与消息，通过每个 Agent 的权限卡（十组操作）限制其行为，决策以队列形式逐条向用户提问。支持 macOS/Linux amd64/arm64，需常驻主机以维持定时运行。",
+   "highlights": [
+    "单 Go 二进制包含内核、CLI、Web 控制台与内置能力包，监听 127.0.0.1:7777，支持 macOS/Linux（amd64/arm64）",
+    "以 SQLite 台账保存项目、条目、讨论、决策与规则，Agent 通过 apa search、apa item show 等命令检索上下文",
+    "每个 Agent 配有权限卡，十组操作可逐项设为允许/禁止；变更权限卡、签发密钥等操作永久保留给用户"
+   ],
+   "use_cases": [
+    "为多个 CLI Agent 提供统一台账与决策队列，避免在每个会话间人工传递消息与上下文",
+    "追踪到期事项、待回复消息与委派任务的进展，到期时向用户提议跟进、继续等待或放弃",
+    "通过观察模式（Trial）先预览规则将执行的操作，再启用自动化的重复性分诊工作"
+   ]
+  },
+  "sha": "0b7225c6b76c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c521de6eeca4": {
+  "identity": {
+   "one_liner": "基于 mysql2 的 Node.js TiDB 驱动",
+   "review": "node-tidb 是面向 Node.js 22+ 的 TiDB 驱动，构建于 mysql2 之上，提供 Promise 与回调两种 API。针对 TiDB 特性封装了事务自动重试、Stale Read 快照读、TiKV/TiFlash 读引擎路由、向量搜索辅助及批量 DML，连接 TiDB Cloud 时自动配置端口与 TLS。安装为 pnpm add tidb，MIT 许可。",
+   "highlights": [
+    "支持事务自动重试（乐观/悲观模式，含指数退避）与 AS OF TIMESTAMP 快照读",
+    "提供读引擎与副本读路由、类型化会话变量及集群诊断接口",
+    "包含向量搜索辅助函数与非事务性批量 DML 支持"
+   ],
+   "use_cases": [
+    "在 Node.js 服务中连接自建 TiDB 或 TiDB Cloud",
+    "需要事务重试、Stale Read 或 HTAP 读引擎路由的查询场景",
+    "向量数据写入/查询及大批量 DELETE/UPDATE/INSERT 作业"
+   ]
+  },
+  "sha": "c521de6eeca4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

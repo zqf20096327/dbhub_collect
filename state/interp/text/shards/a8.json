@@ -3806,5 +3806,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7cd6b12af7c4": {
+  "identity": {
+   "one_liner": "本地优先的桌面媒体库，扫描视频、图片与音频并提供缩略图与检索播放",
+   "review": "Meguri 是一款桌面端本地媒体库应用，递归扫描用户指定的文件夹，为视频、图片和音频生成缩略图、标签和元数据，支持浏览、搜索与播放。基于 Electron + React + TypeScript 构建，数据存于 SQLite，ffmpeg/ffprobe 以静态二进制内置，无需系统安装；数据全程留在本地，无需账号与云服务。支持 Windows、macOS 与 Linux。",
+   "highlights": [
+    "支持多工作区管理媒体目录，基于 mtime/size 增量扫描并通过内容哈希追踪移动/重命名",
+    "基于 SQLite（FTS5）提供全文搜索，可按标签、类型、评分和日期范围过滤排序",
+    "内置 ffmpeg 生成 WebP 缩略图，播放经本地 HTTP 服务器流式传输，不支持的编解码器转交系统播放器"
+   ],
+   "use_cases": [
+    "在本地磁盘整理和检索大量视频、照片、音频文件",
+    "为个人媒体库添加标签、评分与播放历史管理",
+    "无需账号或云服务的离线媒体浏览与连续播放场景"
+   ]
+  },
+  "sha": "7cd6b12af7c4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50063a8ea95e": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 GraphRAG，用 LLM 抽取实体关系并结合 pgvector、图遍历与全文检索",
+   "review": "post-graph-rag 是一个运行在 PostgreSQL 16+（需 pgvector）上的 Python 库（3.11+），用 LLM 从文档抽取实体与三元组构建属性图，融合向量相似度、图遍历和全文检索回答问题，支持后到文档关闭先前事实的时间性机制，并提供 MCP 包供 Claude Code、Gemini CLI、Cursor 等客户端调用。其依赖 PostgreSQL 16 或 18，许可证为 Apache 2.0。",
+   "highlights": [
+    "用 LLM 抽取实体与关系，以 pgvector 向量、知识图谱三元组和文档元数据三种表示存储在同一 PostgreSQL 数据库中",
+    "支持双时间轴查询（as_of 有效时间 / as_believed_at 信念时间）、追加式历史与触发器审计日志",
+    "提供 7 个 MCP 工具（remember、recall、recall_as_of、trace_history、ingest_documents 等），支持内嵌 PostgreSQL 与本地 ONNX 嵌入运行"
+   ],
+   "use_cases": [
+    "需要时间敏感记忆的对话系统与 agent 长期记忆存储",
+    "架构决策记录（ADR）等文档目录的增量同步与历史追溯查询",
+    "已在运行 PostgreSQL 且希望将图数据与应用表放在同一事务和备份体系下的 RAG 应用"
+   ]
+  },
+  "sha": "50063a8ea95e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

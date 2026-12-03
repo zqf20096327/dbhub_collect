@@ -3895,5 +3895,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cfde8fa6ede9": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 SQLite database/sql 驱动，无需 cgo",
+   "review": "liustack/sqlite 是一个兼容 Go database/sql 的 SQLite 驱动，可在 CGO_ENABLED=0 下构建，无需 C 编译器，支持生成静态二进制与 scratch 容器镜像。驱动默认启用 WAL 模式，进程内写入按顺序排队并合并提交；内置基于 S3/R2/MinIO 的复制功能，可在新机器上恢复数据库。当前版本 v0.3，API 在 v1 前可能变更，MIT 许可。",
+   "highlights": [
+    "在 CGO_ENABLED=0 下构建，兼容 Go database/sql 接口，无需 C 编译器",
+    "进程内写入按顺序排队并合并提交，事务以 BEGIN IMMEDIATE 开始，默认启用 WAL 模式",
+    "内置复制器，每次提交约一秒后写入 S3、Cloudflare R2 或 MinIO，写入不等待上传完成，支持按时间点恢复"
+   ],
+   "use_cases": [
+    "需要纯 Go 构建（交叉编译、scratch 镜像）且数据存于 SQLite 的 Go 程序",
+    "部署在单台 VPS 上、需要异地备份或按时间点恢复的应用",
+    "用 SQLite 队列表实现后台任务、希望每条消息在调用返回前落盘的场景"
+   ]
+  },
+  "sha": "cfde8fa6ede9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5607fe3726f5": {
+  "identity": {
+   "one_liner": "基于 Flutter 客户端与 Node.js/PostgreSQL 后端的多平台零售与餐饮 ERP/POS 套件",
+   "review": "Famalth Lynx 是面向零售、餐饮与多门店运营的 ERP 与 POS 系统，采用 Flutter 客户端和 Node.js/Express + PostgreSQL 后端。它包含餐厅桌台与厨房显示、库存与批次管理、复式记账财务、HR 薪酬等模块，并提供管理端、骑手端、顾客自助点餐端与供应商门户四个应用入口。README 提供了 Windows 安装器、Render 云部署指引及完整的环境变量配置表。",
+   "highlights": [
+    "包含餐厅 POS（桌台/KDS/KOT）、零售库存（批次/效期/FEFO/FIFO）、复式记账财务与 HR 薪酬等模块",
+    "提供管理端、骑手端、顾客自助点餐端、供应商门户四个 Flutter 应用入口",
+    "支持本地离线运行与 PostgreSQL 云端同步，集成 WhatsApp、Google Drive 备份、Google Sheets 同步"
+   ],
+   "use_cases": [
+    "零售门店条码收银、多门店与仓库间的库存调拨与补货管理",
+    "餐厅堂食、外卖与配送场景下的桌台、厨房订单与骑手调度管理",
+    "需要采购（PO/GRN）、复式记账财务报表与员工考勤薪酬一体化记录的企业"
+   ]
+  },
+  "sha": "5607fe3726f5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dde0fc0da3da": {
+  "identity": {
+   "one_liner": "基于 Rust/Tauri/SQLite 的波斯语/英语双语 Windows 任务管理器",
+   "review": "Nikayar 是一款面向 Windows 桌面的本地任务与项目管理器，使用 Rust、Tauri 2、React 与 SQLite 构建。它提供项目卡片、统一截止列表、日历与 Windows 通知提醒，波斯语/英语界面可切换（含 RTL/LTR 与 Jalali/公历切换），数据存于本地 SQLite，支持可选的自托管同步服务器。安装包与便携版均面向 Windows x64。",
+   "highlights": [
+    "支持波斯语 RTL/英语 LTR 双语界面，默认波斯语配 Jalali 历、英语配公历",
+    "数据以事务性 SQLite 存储，含恢复修订版、每日 JSON 备份、JSON 导入导出与回收站",
+    "支持循环任务（日/周/月/年）、模板复用、25 分钟专注计时与可选自托管多设备同步"
+   ],
+   "use_cases": [
+    "需要在 Windows 上离线管理项目、任务与提醒的桌面用户",
+    "使用 Jalali（波斯）历进行日程规划的双语用户",
+    "希望通过自托管服务器在多台设备间同步工作区的个人用户"
+   ]
+  },
+  "sha": "dde0fc0da3da",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3716,5 +3716,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c7ab3d133fd7": {
+  "identity": {
+   "one_liner": "面向 DuckDB 1.5.6 兼容契约的 Rust 进程内分析型 SQL 引擎",
+   "review": "roastedDuck 是用 Rust 编写的进程内分析型 SQL 引擎，目标是兼容 DuckDB 1.5.6 的 SQL、存储及部分客户端契约，提供 CLI、Python、Go、Swift、C API 和 ADBC 接口，并以 MIT 许可独立维护、非 DuckDB 官方发行版。项目处于公开预览阶段；README 记录了与基准实现相比内存峰值更低但部分执行耗时更长的测量结果，并注明 Windows、Intel Mac 及物理 iOS 设备不在支持范围内，HNSW 向量索引仅存于内存。",
+   "highlights": [
+    "进程内引擎，提供 CLI、Python、Go、Swift、C API 与 ADBC 接口，Python 包 `roastedduck` 保持 `duckdb` 导入命名空间",
+    "内置 Avro、Excel、httpfs、aws、azure、icu、postgres_scanner、FTS、VSS 扩展，通过 `LOAD` 启用；FTS 提供 Snowball 词干与 BM25 排序，VSS 提供内存版 HNSW 向量索引",
+    "基于 TPC-H SF10 与 ClickBench 的记录性测量：几何平均峰值 RSS 较锁定的 C++ 参考实现低 60–76%，几何平均最佳执行时间延长 7–16%"
+   ],
+   "use_cases": [
+    "需要读取 DuckDB 存储格式并执行兼容 SQL 分析查询的 Rust 或 Python 应用",
+    "需要通过 httpfs/aws/azure 扩展直接查询 S3、GCS、Azure Blob 等对象存储文件的场景",
+    "需要在持久化表上进行 BM25 全文检索或内存中 HNSW 向量检索的嵌入式分析场景"
+   ]
+  },
+  "sha": "c7ab3d133fd7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

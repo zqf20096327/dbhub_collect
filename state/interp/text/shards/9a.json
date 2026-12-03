@@ -4172,5 +4172,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "642ed353c8fb": {
+  "identity": {
+   "one_liner": "基于 Rust 和 Ratatui 的终端数据库管理工具",
+   "review": "Rainfrog 是一款在终端中与数据库交互的工具，使用 Ratatui 构建，面向需要命令行环境的数据库使用者。它通过 CLI 参数、连接 URL、DATABASE_URL 环境变量或 TOML 配置文件连接数据库，提供 vim 风格按键导航和鼠标操作。README 注明项目处于活跃开发期，可能出现破坏性变更，不建议对生产数据库使用写权限。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、Redshift、DuckDB、Oracle，并按测试频率分为四个支持层级",
+    "提供带关键字高亮、会话历史和收藏功能的查询编辑器，支持 vim 类快捷键与鼠标操作",
+    "可跨平台运行于 macOS、Linux、Windows 及 Android（Termux），支持 cargo、homebrew、pacman、conda、Docker 等多种安装方式"
+   ],
+   "use_cases": [
+    "在终端或 SSH 会话中查询和浏览数据库表数据与元数据",
+    "在多种发行版或 Termux 环境下通过包管理器安装的本地数据库管理",
+    "通过 Docker 容器临时连接 Postgres/MySQL 实例，或以只读方式查看 SQLite 文件"
+   ]
+  },
+  "sha": "642ed353c8fb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f29fac0bc79": {
+  "identity": {
+   "one_liner": "开源地理空间数据管理平台，基于 C++ 核心库与 SQLite/SpatiaLite 索引存储、可视化并共享无人机数据",
+   "review": "DroneDB 是一个开源地理空间数据管理平台，由 C++ 核心库和 ddb 命令行工具组成，用于存储、索引和共享正射影像、点云、3D 模型、带地理标签的文件等数据。它通过 EXIF/GDAL 自动提取元数据，可生成瓦片、COG、COPC、3D Tiles 等衍生产品，并支持与 DroneDB Hub 同步协作。运行于 Windows 与 Linux，可通过 .deb 包、安装程序或 Docker 使用，从源码构建需 C++17、CMake、vcpkg，Gaussian Splat 构建还需 Rust 工具链。",
+   "highlights": [
+    "提供命令行工具 ddb，包含 init/add/search/build/cog/copc/3dtiles/stac/push 等子命令，支持索引管理与衍生产品生成",
+    "支持多种格式：GeoTIFF/COG、LAS/LAZ/E57、OBJ/glTF、GeoJSON/DXF/SHP 等，并可导出 STAC 目录",
+    "提供 Web 端查看器，支持正射影像、点云、带纹理模型与 360° 全景的可视化，以及 TMS 瓦片、COG、COPC 等分享方式"
+   ],
+   "use_cases": [
+    "无人机影像、点云与 3D 模型数据集的本地索引和管理",
+    "需要生成地图瓦片、COG/COPC 或 OGC 3D Tiles 以便在线发布的地理空间数据处理",
+    "通过 DroneDB Hub 进行 push/pull 同步的团队协作数据共享"
+   ]
+  },
+  "sha": "4f29fac0bc79",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54b964962123": {
+  "identity": {
+   "one_liner": "本地优先的求职自动化应用，每份申请需用户批准",
+   "review": "JobCtrl 是一款运行在本机的求职应用：搜索职位、基于保存的证据评估匹配度（1–10 分）、用已批准的措辞组装简历，并准备申请材料供人工审查。数据存于 ~/.jobctrl/，无账号和托管后端。需连接用户自己的 LLM 账号；浏览器表单由用户自行填写提交，仅 Gmail 邮件申请可自动发送且需事先批准。",
+   "highlights": [
+    "发现与准备流程运行于 DBOS 持久化工作流引擎，中断后保留持久身份",
+    "自动投递默认关闭，同一职位确认投递后阻止重复提交；每日 LLM 预算默认 25 美元",
+    "本地 API 默认绑定 127.0.0.1，数据存储在本机 ~/.jobctrl/ 目录"
+   ],
+   "use_cases": [
+    "在本地集中管理职位、匹配评分、简历定制和申请记录",
+    "面试准备：从案例或题单构建私人练习册，按时间戳回顾反馈",
+    "查看含证据来源的薪资与市场估算，管理联系人并起草外联邮件"
+   ]
+  },
+  "sha": "54b964962123",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86c78c7c3f77": {
+  "identity": {
+   "one_liner": "Scythe 是将带注解的 .sql 文件编译为多语言类型安全数据库访问代码的 CLI 工具。",
+   "review": "Scythe 读取带注解的 .sql 文件，静态编译生成行类型、查询函数与类型映射，支持 Rust、Python、TypeScript、Go 等 10 种语言和 PostgreSQL、MySQL 等 10 种数据库。因是纯静态分析，生成无需数据库连接，可运行于 pre-commit 钩子；`scythe check` 借助来源头检测生成代码与 SQL 的漂移。README 说明每个配置块面向单一数据库引擎，不做运行时方言抽象。",
+   "highlights": [
+    "包含 59 条内置规则：24 条 lint 规则（如无 WHERE 的 UPDATE、前导通配符 LIKE）和 35 条审计规则，audit 输出支持人类可读、SARIF 或 JSON 格式",
+    "通过 JOIN、CTE、窗口函数、COALESCE、CASE WHEN 等推断可空性，枚举、复合类型、数组、JSON 映射为语言原生类型，提供 56 个后端",
+    "提供 generate、check、lint、audit、inspect、fmt、migrate 等子命令，check/audit 以退出码 2/1 区分错误发现与运行失败；Windows 上 `audit --cluster-scope` 因缺少解析器助手不可用"
+   ],
+   "use_cases": [
+    "以 SQL 为主要查询方式、希望生成类型安全数据访问层而非使用 ORM 的项目",
+    "在 pre-commit 钩子或 GitHub Actions 中对 .sql 文件做格式化、lint 和安全审计",
+    "从 sqlc 迁移（`scythe migrate` 可将 sqlc.yaml 转换为 scythe.toml）"
+   ]
+  },
+  "sha": "86c78c7c3f77",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d11b006a63e9": {
+  "identity": {
+   "one_liner": "基于 deepagents 与 DeepSeek 的中文课程式学习项目",
+   "review": "该项目以课程目录组织 LangChain Deep Agents 框架的学习内容：基础课（第 0–11 课）覆盖最小智能体、工具、多轮对话、记忆、多智能体到生产化，进阶课分原理讲解与详细示例两条轨道，并包含个人助手综合实战。每课为独立目录，自带 requirements.txt 与虚拟环境，示例附中文注释。面向使用 Python 3.11+ 并持有 DeepSeek 或 OpenAI 兼容 API Key 的学习者。",
+   "highlights": [
+    "基础课程 12 课与进阶课程（8 篇原理 + 45 个示例）均标注为已完成，每课提供可运行代码与中文注释",
+    "支持 DeepSeek API，也可通过修改 model 参数接入任意 OpenAI 兼容模型",
+    "每门课程为独立子目录，自带 README、LEARNING_ROADMAP、requirements.txt 与独立 .venv，互不共享环境"
+   ],
+   "use_cases": [
+    "按课程路线系统学习 deepagents 框架的智能体开发",
+    "查阅中间件、Backend 持久化、多智能体编排等组件的可运行示例",
+    "参考生产化章节（如 SaaS 多租户场景示例）搭建个人助手项目"
+   ]
+  },
+  "sha": "d11b006a63e9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49e2c6c391f0": {
+  "identity": {
+   "one_liner": "自托管开源工时记录与排班应用，内置德国劳动法合规检查与审计链。",
+   "review": "Soll 是一个可自托管的工时记录与排班 Web 应用，面向 2–50 人的小型企业，可部署在自有服务器或 NAS 上。它提供网页、手机 PWA 和平板终端打卡，按 ArbZG、MiLoG 等法规输出具体条款的检查结果，并以哈希审计链实现 GoBD 月度锁定和 DATEV 工资导出。各模块（考勤、排班、项目工时、终端）可单独启停；项目尚未正式发布，需自行从源码构建。",
+   "highlights": [
+    "按 ArbZG、MiLoG、JArbSchG、MuSchG、BUrlG 等规范进行检查，每条结果标注具体条款",
+    "每次写操作追加到审计哈希链，月度结账后生成带校验值的时间单 PDF",
+    "以单容器运行，使用 SQLite 无需数据库服务器，支持 amd64 与 arm64"
+   ],
+   "use_cases": [
+    "需要按 BAG 2022 年裁定记录上下班时间的小型企业",
+    "通过共享 Android 平板（PIN、QR 码或 NFC 卡）在入口处打卡",
+    "从 Clockodo、Kimai、Personio 等工具迁移历史数据"
+   ]
+  },
+  "sha": "49e2c6c391f0",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "56a2f38d5d63": {
+  "identity": {
+   "one_liner": "基于SQLite FTS5/BM25的本地Markdown与Office文档搜索及知识图谱工具",
+   "review": "LLM-Wikitila将项目文件夹（文档库、Markdown vault）构建为可检索的本地知识库：用SQLite FTS5/BM25建立单文件索引，直接解析Word/Excel/PowerPoint、LibreOffice、CSV/TSV、RTF等格式，返回含原文段落、权威登记与时效状态的证据式答案。运行路径不含LLM与向量库，需Python ≥3.11；知识图谱与PDF提取为可选依赖。",
+   "highlights": [
+    "使用SQLite FTS5/BM25全文检索，索引为单个SQLite文件，无需向量库、云服务或运行时模型",
+    "以纯Python标准库直接索引docx/xlsx/pptx、ODF、CSV/TSV、RTF，PDF经可选pypdf支持",
+    "每个答案附带answer_status状态、原文passages、权威/过时标记、词覆盖率与trace"
+   ],
+   "use_cases": [
+    "将文档文件夹或Markdown笔记库变为本地可搜索的second brain",
+    "为AI代理提供带证据引用和覆盖度评级的问答接口",
+    "在多来源文档中通过authority register维护规范来源与过时标记"
+   ]
+  },
+  "sha": "56a2f38d5d63",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7c6e84a5082": {
+  "identity": {
+   "one_liner": "为多个编码代理提供共享消息总线与在线名册的 MCP 工具",
+   "review": "peer-bus 是一个 MCP 协议工具，让 omp、Claude Code、Codex、Antigravity、OpenCode 等编码代理会话互相查看在线状态、当前任务并直接收发消息。支持 SQLite、Markdown、Postgres 三种存储后端，零运行时 npm 依赖，运行于 Node 22.13+ 或 Bun。面向个人/受信任的单用户环境，节点间无会话级认证，设计上不在网络开放监听端口。",
+   "highlights": [
+    "提供 peer_sessions、peer_send、peer_ask、peer_receive、peer_label 等 MCP 工具，用于列出会话、发送/接收消息、问答与设置任务标签",
+    "支持 SQLite（默认，node:sqlite/bun:sqlite WAL 模式）、Markdown 文件（配合协作锁文件与原子重命名）、Postgres/Neon（Bun.SQL，跨机器共享）三种后端",
+    "提供 peer-bus setup 自动检测并写入各 harness 的 MCP 配置，附带 doctor 检查与 uninstall 清理命令"
+   ],
+   "use_cases": [
+    "同一台机器上多个编码代理会话需要互相查看状态并直接提问、回复",
+    "通过 Postgres/Neon 后端让多台机器上的代理共享同一个消息日志",
+    "需要将代理间消息以 git/Obsidian 友好的 Markdown 文件形式留存"
+   ]
+  },
+  "sha": "f7c6e84a5082",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

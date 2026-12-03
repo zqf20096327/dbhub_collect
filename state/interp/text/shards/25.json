@@ -3876,5 +3876,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "34c80bc99c6f": {
+  "identity": {
+   "one_liner": "基于 JSONL 与 JSON Patch 的 Node.js 零依赖 JSON 数据库",
+   "review": "lowdb 是面向 Node.js 的嵌入式 JSON 数据库，v8 采用 JSONL 存储：首行存数据，每次更新追加一条 JSON Patch，进程退出或调用 db.close() 时压缩回纯数据。API 仅有 open/read/update/close，支持 TypeScript 类型与 `:memory:` 模式。限制为单进程访问单文件、数据全量驻留内存；README 建议查询、大数据或多进程场景使用 SQLite。",
+   "highlights": [
+    "写入采用追加单行 JSON Patch 方式，更新在微秒级完成，与数据量大小无关",
+    "update 函数抛出异常时数据不做任何变更，未走 update 的修改会抛出错误提示",
+    "无依赖，支持 `:memory:` 内存模式用于测试，数据文件可用 cat/tail/jq 直接查看"
+   ],
+   "use_cases": [
+    "Node.js 或 Electron 应用中需要本地 JSON 存储的小型数据场景",
+    "AI 代理（agent）生成代码时需要单一写入路径与明确错误提示的场景",
+    "脚本或测试中需要临时、易读的本地数据文件（含 `:memory:` 模式）"
+   ]
+  },
+  "sha": "34c80bc99c6f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad3fe8e9b8d5": {
+  "identity": {
+   "one_liner": "开源ETRM系统：面向电力、天然气、LNG与原油的商品交易及风险管理，基于标准PostgreSQL。",
+   "review": "LeanETRM是一个开源能源交易与风险管理系统（ETRM），覆盖电力、天然气、原油、LNG和NGL的多币种交易捕获、实物运营、估值风险、结算等流程，但当前实现仅覆盖部分工作流：NGL运营、货物核算、ISO费用对账、组合保证金等方法仍在规划中。系统运行在未经修改的标准PostgreSQL上，强调精确的数量与现金运算、可审计的计算过程和保留历史的修正机制，供交易、调度、风控、结算和会计团队使用。",
+   "highlights": [
+    "支持期货、上市期权、金融掉期、因子掉期和PPA的交易捕获，所有修正保留历史记录而不覆盖",
+    "掉期结算支持不可变确定、修正、跨交易净额结算和交叉商品因子掉期（如热率掉期）",
+    "涵盖实物天然气全流程：多月交付、行权与swing权利、账单支付、交付调度、Park and Loan服务"
+   ],
+   "use_cases": [
+    "电力、天然气、LNG、原油交易团队的交易捕获与全生命周期管理",
+    "需要可审计数量/现金计算与保留历史修正机制的结算与会计场景",
+    "本地使用合成数据进行PPA预订、盈亏平衡定价和结算预览的验证与培训"
+   ]
+  },
+  "sha": "ad3fe8e9b8d5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d403f66a06b": {
+  "identity": {
+   "one_liner": "数据库/API/部署访问治理平台，SQL与NoSQL代理内置审批与审计",
+   "review": "AccessFlow 是一个以代理形式部署的访问治理平台，位于用户与生产数据库、外部 API 及 CI/CD 发布之间。它支持 PostgreSQL、MySQL、Oracle、MongoDB、Redis、Cassandra、Elasticsearch、Snowflake 等多类引擎及 REST/gRPC 等协议，查询需经解析、AI 分析与可配置审批流后执行；凭据由代理以 AES-256-GCM 加密持有，用户不接触。采用 Apache 2.0 许可，设计为部署在自有基础设施内，适合需要审批与审计流程的团队。",
+   "highlights": [
+    "作为 SQL/NoSQL/API 代理运行，支持关系型、文档、键值、宽列、搜索、图引擎及云数仓连接器，凭据加密保管、用户不持有生产凭据",
+    "查询经解析、AI 分析与可配置多级审批流后才执行，路由策略支持按查询类型、表、风险分、时间、客户端上下文等属性条件自动批准/拒绝/升级",
+    "所有请求、决策与执行记录于防篡改审计日志，支持 SAML/OIDC/SCIM 身份集成、SELECT 结果缓存、多副本读负载均衡及 Terraform 管理"
+   ],
+   "use_cases": [
+    "需要为生产数据库查询引入审批流程与审计记录的工程团队",
+    "对出站 REST/SOAP/GraphQL/gRPC 调用实施审批、响应脱敏与快照存档",
+    "在 CI/CD 流水线中设置部署门禁并按客户端来源条件路由审批"
+   ]
+  },
+  "sha": "5d403f66a06b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d18ca6569c14": {
+  "identity": {
+   "one_liner": "开源桌面应用，将区域分块逐格扫描 Google Maps 采集商户线索并导出 CSV。",
+   "review": "这是一款运行于本地的 Electron 桌面应用（MIT 协议），用于采集 Google Maps 商户信息：它将选定区域拆成网格逐格搜索以突破单次搜索约 100 条的上限，并访问商户网站提取邮箱和电话。数据存储在本地 ~/.gmaps-scraper/ 目录。适用于 B2B 线索收集人员；需注意构建未做代码签名，首次启动会触发系统安全警告。",
+   "highlights": [
+    "提供 Quick/Standard/Detailed/Deep 四种扫描策略，在速度与覆盖密度之间取舍",
+    "支持城市级行动（campaign），可按 OpenStreetMap 轮廓或 GeoJSON 文件划分区块依次扫描，并导出去重后的单个 CSV",
+    "内置 MCP 服务，可供 AI 代理启动、暂停扫描及导出结果，默认关闭需手动开启"
+   ],
+   "use_cases": [
+    "按关键词与半径扫描指定区域，收集咖啡馆、商铺等本地商户名单",
+    "以城市为单位开展多区块扫描，汇总为一个去重的线索 CSV 文件",
+    "通过本地 MCP 接口让 AI 代理自动执行扫描与线索筛选导出"
+   ]
+  },
+  "sha": "d18ca6569c14",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

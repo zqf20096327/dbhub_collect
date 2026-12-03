@@ -3522,5 +3522,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b1a5693cc9b0": {
+  "identity": {
+   "one_liner": "基于 Nitro Modules 的 SQLite 库，共享 React Native 与 NitroUI 数据库实现",
+   "review": "Nitro SQLite 是一个用 Nitro Modules 构建的 SQLite 库，在 React Native 与 NitroUI 间共享同一套数据库实现和 TypeScript API。它提供同步/异步查询、事务、预编译语句与批量操作，并通过可选伴生包对接 Drizzle、TypeORM、MikroORM、Kysely 及向量搜索。React Native 侧由 react-native-quick-sqlite 8.x 演进而来，11.0.0 alpha 要求 RN 0.88+、iOS 16.0+ 与 Swift 6.4+；Expo Go 无法加载该原生模块。",
+   "highlights": [
+    "提供同步与异步查询、事务、预编译语句和批量操作",
+    "通过可选伴生包支持 Drizzle ORM、TypeORM、MikroORM、Kysely 及向量搜索",
+    "默认启用 R*Tree 索引（可配置），支持 FTS5、App Groups 等 Expo 插件配置"
+   ],
+   "use_cases": [
+    "React Native 或 NitroUI 应用中的本地结构化数据存储",
+    "需要搭配 ORM/查询构建器（Drizzle、TypeORM、MikroORM、Kysely）的移动端数据库访问",
+    "需要向量搜索能力的本地数据库场景"
+   ]
+  },
+  "sha": "b1a5693cc9b0",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2396e39e0f83": {
+  "identity": {
+   "one_liner": "异步多代理 Python 框架，内置 SQLite 持久化与 WhatsApp/Telegram 渠道适配",
+   "review": "chatflow-agent 是一个 async-first 的 Python 多代理对话框架，用于在 WhatsApp、Telegram、自定义 Webhook 和 CLI 渠道上编排代理工作流。核心依赖仅 pydantic 与 httpx，LLM 引擎通过原生 httpx REST 调用，支持 Gemini、OpenAI、Claude、Grok、DeepSeek、Groq、Ollama、vLLM。要求 Python 3.10-3.13，同步场景须用 runner.run() 且不能在已运行的事件循环中调用。MIT 许可，发布于 PyPI。",
+   "highlights": [
+    "核心运行时仅 2 个依赖（pydantic>=2.6.0、httpx>=0.27.0,<1.0），所有 LLM 引擎内置，无需额外供应商 SDK",
+    "内置 WhatsApp（Meta Cloud API）、Telegram、CLI 渠道适配器，支持基于用户意图的代理间自主移交，会话状态经 SQLite 跨轮次与重启持久化",
+    "提供每会话 asyncio.Lock 串行化、回合失败/超时时的历史回滚、HMAC webhook 安全与自动重试机制"
+   ],
+   "use_cases": [
+    "为 WhatsApp 或 Telegram 构建多代理对话机器人",
+    "通过 Starlette 示例应用接入自定义 webhook 应用",
+    "在 CLI 脚本或定时任务中同步运行代理，或用 Ollama/vLLM 搭配本地模型"
+   ]
+  },
+  "sha": "2396e39e0f83",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd23605e9178": {
+  "identity": {
+   "one_liner": "自托管诊所预约与收款系统，含 Midtrans 订金支付与 rupiah 收入报表",
+   "review": "NexCal 是一个自托管的诊所预约与支付记录系统，界面为印尼语。患者通过公开预约页选时段并支付 50% 订金（Midtrans Snap），收银员记录余款结清，管理者查看以印尼盾计的收入报表。技术栈为 Next.js + Prisma + PostgreSQL，用 Docker Compose 在自有服务器运行，每个诊所一套安装，采用 MIT 许可。",
+   "highlights": [
+    "支持 Midtrans Snap 在线支付订金（比例可按服务设置），服务端验证回调签名与订单状态；未配置密钥时禁用支付、预约仍可用",
+    "支持 Google Calendar OAuth 连接与自动生成 Google Meet 链接的线上咨询，按服务开关",
+    "提供收入仪表盘（当月收款、30 天趋势条形图、服务排名、员工绩效）与每日 CSV 导出，数据访问按 Owner/Staff 角色区分"
+   ],
+   "use_cases": [
+    "诊所需要患者在线选时段、付订金并在前台结清余款",
+    "需要以印尼盾记录收入、退款并做每日对账的诊所管理",
+    "有相似工作流的其他服务型团队使用同一预约流程"
+   ]
+  },
+  "sha": "fd23605e9178",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f0be0f96d18": {
+  "identity": {
+   "one_liner": "自托管的文字与音视频聊天服务，单个 Go 二进制加 SQLite 文件即可运行",
+   "review": "irvc 是一个面向小群体朋友的自托管文字、语音和视频聊天服务器，定位介于 IRC 和 Discord 之间。后端为单个 Go 二进制和 SQLite 文件，前端使用 React 与 TypeScript 构建；语音和视频通过 LiveKit（WebRTC 服务器）实现，irvc 负责签发令牌。账户采用仅邀请制，不支持消息搜索、邮件和联邦，视频通话仅限一对一。",
+   "highlights": [
+    "提供频道、私信、私人群聊三种文字形态，支持 Markdown、代码块、链接预览、表情回应、置顶、编辑与删除，滚动加载历史并跨设备同步未读计数",
+    "支持一键加入的语音频道、带响铃的一对一视频通话和带音频的屏幕共享，含静音、降噪、按人音量等控制",
+    "账户仅限邀请，每个邀请链接只能使用一次且 14 天过期；数据仅有 irvc.db 与 media 目录"
+   ],
+   "use_cases": [
+    "小群体朋友在自有的小型服务器上搭建文字与音视频聊天",
+    "通过 Podman 容器栈快速本地试用或开发调试",
+    "在 Linux 主机上用 systemd、Caddy TLS 与 LiveKit 组合长期部署"
+   ]
+  },
+  "sha": "5f0be0f96d18",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3622,5 +3622,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d253fde1cfcd": {
+  "identity": {
+   "one_liner": "基于 Svelte 的可在页面上直接编辑的网站框架，内容存储于代码库与 SQLite",
+   "review": "Editable 是一个 Svelte 网站项目模板，无需单独 CMS，编辑者登录后可直接在页面上编辑内容，而内容模型、组件与样式保留在用户拥有的代码库中。站点以模板形式克隆部署，每个站点一个 Git 仓库，通过 upstream 远程拉取上游更新；编辑引擎为 Svedit，通过 Node、TextProperty、MediaProperty、NodeArrayProperty 等原语使组件可编辑。需要 Git、pnpm 与 Node.js 26，内容变更可能需手动合并上游更新。",
+   "highlights": [
+    "编辑者通过快捷键（⌘/Ctrl+E）登录后直接在页面上编辑内容，无需单独 CMS",
+    "使用 Svedit 编辑引擎，通过 path 寻址与 Node、TextProperty、MediaProperty、NodeArrayProperty 等原语使 Svelte 组件可编辑",
+    "每个站点对应独立 Git 仓库，可通过 upstream 远程合并上游 stable 分支的更新"
+   ],
+   "use_cases": [
+    "开发者在自有代码库中构建可由非技术人员直接在页面上编辑内容的网站",
+    "需要自定义内容模型、组件与样式的中小型站点项目",
+    "希望在模板基础上快速启动并通过 Git 管理站点代码与内容的应用场景"
+   ]
+  },
+  "sha": "d253fde1cfcd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63fcba6949eb": {
+  "identity": {
+   "one_liner": "自托管的求职流水线：夜间拉取并评分职位，自动生成定制求职材料",
+   "review": "findajob 是一个自托管求职助理，夜间从 LinkedIn、Greenhouse、Gmail 等来源拉取职位，按 1–10 分打分筛选，并为选定职位生成定制简历、求职信和公司简报。面向使用浏览器的求职者和用 Docker 部署的运维者，技术栈为 Python/FastAPI/HTMX/SQLite，AI 调用经 OpenRouter 计费，数据存于 state/ 目录。项目处于活跃开发期，README 提示升级前需查看变更日志。",
+   "highlights": [
+    "支持 LinkedIn（经 RapidAPI）、Greenhouse、Ashby、Lever、Gmail 职位邮件等多种职位来源，并有粘贴任意职位的功能",
+    "夜间调度器按 1–10 分对职位打分，固定规则先过滤明显不符项，标记后生成定制简历、求职信、公司简报及面试准备材料",
+    "以单个 Docker 容器运行（Linux 主机），个人数据全部保存在 stack 的 state/ 目录，不进入镜像或仓库"
+   ],
+   "use_cases": [
+    "求职者每日筛看评分 7 分以上的职位清单，并准备完整申请材料",
+    "为他人在浏览器中运行求职流程的实例运维者",
+    "记录拒信原因并按周生成过滤规则提案的长期求职过程管理"
+   ]
+  },
+  "sha": "63fcba6949eb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "213d1e31c832": {
+  "identity": {
+   "one_liner": "面向 Microsoft SQL Server 的 MCP 服务器，通过工具目录提供查询、模式与存储过程访问",
+   "review": "该项目是基于 TypeScript 的 MCP 服务器（npm 包 mssql-mcp），为 Claude Desktop、Cursor、Windsurf 和 VS Code 提供 SQL Server 访问工具，包括连接管理、SQL 执行、模式浏览、行读取和存储过程调用。连接凭据仅从服务端环境变量读取，支持 stdio 和 HTTP 两种传输模式。README 明确指出 run_sql_query 可执行 DDL/DML，建议使用最小权限登录。需 Node.js >= 20，采用 MIT 许可证。",
+   "highlights": [
+    "提供 9 个主工具，涵盖连接管理、任意 SQL 执行、分页模式对象列表、表列描述、安全 WHERE 行读取、存储过程执行与数据库列表",
+    "安全模型包含凭据仅从环境变量读取、标识符模式校验、@paramName 参数化查询及 HTTP 传输的 Origin/Host 白名单验证",
+    "支持 stdio（本地 IDE）与 http（远程部署）传输模式，列表工具默认分页 20 行、最大 200 行，载荷超 100KB 时截断并附提示"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor、Windsurf 或 VS Code 中通过 MCP 工具连接并操作 SQL Server 数据库",
+    "以 HTTP 传输进行远程/托管部署或配合 MCP Inspector 测试",
+    "通过只读工具浏览表结构、分页读取数据，并以参数化方式执行存储过程"
+   ]
+  },
+  "sha": "213d1e31c832",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "96d369bab6e7": {
+  "identity": {
+   "one_liner": "SQL Server 备份与日志传送编排器，以容器运行并提供 Web 界面。",
+   "review": "Mostly-On 是一个以容器镜像发布的 SQL Server 备份与日志传送编排工具，面向使用 Express 版等无 SQL Server Agent 环境的数据库管理员。它通过 Web 界面调度 FULL/DIFF/LOG 备份、日志传送、手动故障转移、定时测试还原和 Pushover 告警，所有服务器读写同一共享备份文件夹。项目自述处于早期 beta，明确声明它不是高可用方案，不支持自动故障转移、登录同步和客户端重定向。",
+   "highlights": [
+    "提供 Web 仪表盘，支持按调度执行 FULL、DIFF、LOG 备份，覆盖系统数据库和 SIMPLE 恢复模式数据库",
+    "支持将数据库日志传送到一个或多个辅助服务器，并可通过仪表盘手动执行故障转移",
+    "支持定时测试还原最新备份并计时、可选检查损坏，以及通过 Pushover 发送告警"
+   ],
+   "use_cases": [
+    "SQL Server Express 等无 SQL Server Agent 的实例需要定时备份",
+    "需要手动维护辅助副本并执行日志传送或手动故障转移的环境",
+    "希望按调度在另一服务器上还原备份以验证备份可用的团队"
+   ]
+  },
+  "sha": "96d369bab6e7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f40c876e3bd8": {
+  "identity": {
+   "one_liner": "基于DSH与MCP的长周期自主科学发现多智能体实验基座",
+   "review": "GreatWall Agent 是一个面向长周期自主科研场景的开源多智能体框架，采用 Python 单写者控制面加 SQLite 事实源、JSON 严进与 Markdown 雅出的读写分离设计，划分为设施、仪器科学、后勤谱系、图书馆评审四大子系统，含 8 个隔离角色与 46 个窄工具。适用于希望通过 DSH 插件挂载进行数学证明、形式化验证等长程科研实验的研究者；README 明确其尚非开箱即用的生产工具，沙箱仅应用层软隔离。",
+   "highlights": [
+    "以 Python 标准库实现控制面内核，SQLite 作为事实源（含 33 业务表、FTS5 索引与防篡改触发器），Node 薄插件接入 DSH",
+    "提供 8 个物理最小权限隔离角色与 46 个内核窄工具，支持四出口盲审、NGT 背靠背研讨会与类 GitHub 节点微仓库",
+    "运行依赖 DSH >= 0.2.2-rc.5、Python 3.11+ 与 Node.js >= 22.19.0，提供一键全栈验证脚本与 doctor 体检命令"
+   ],
+   "use_cases": [
+    "基于大模型开展长周期、多路线并发的自主数学证明或形式化验证实验",
+    "研究多智能体科研协作制度与受控基线对照实验",
+    "作为可拆改的开源底座，扩展新学科 MCP/Skill 插件"
+   ]
+  },
+  "sha": "f40c876e3bd8",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9afcd21eb20a": {
+  "identity": {
+   "one_liner": "Harness CD 流水线可靠性测试教程：混沌实验加持续验证构成部署后可靠性门禁",
+   "review": "这是 Harness 官方的 Tidbit 教程仓库，演示在 CD 流水线中集成混沌工程（HCE）与持续验证（CV）模块：向 Kubernetes 集群注入 pod delete 故障，用 HTTP 探测确认应用可达性，随后 CV 查询 Prometheus 五分钟对比错误率与 P95 响应时间的基线，未恢复则自动回滚。面向已具备 Harness 账号、Kubernetes 集群和 Prometheus 的用户，README 给出约三十分钟的分步配置流程。",
+   "highlights": [
+    "提供包含 Build、Deploy to Staging、Reliability Validation 三个阶段的完整流水线 YAML",
+    "演示 50% 与 100% 两种 pod delete 故障比例对应的通过路径与失败回滚路径",
+    "CV 步骤以 Prometheus 查询对比 HTTP 错误率与响应时间 P95 相对部署前基线"
+   ],
+   "use_cases": [
+    "验证 Kubernetes 应用在单副本被删除后仍能维持服务",
+    "在 CD 流水线中以韧性评分和指标基线作为部署门禁",
+    "学习 Harness 中连接器、混沌基础设施与 CV 健康源的配置步骤"
+   ]
+  },
+  "sha": "9afcd21eb20a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de8f8655180c": {
+  "identity": {
+   "one_liner": "openGauss 的纯 Go database/sql 驱动，实现 3.51 线协议",
+   "review": "go-opengauss 是一个纯 Go 实现的 openGauss database/sql 驱动，不依赖 cgo、外部客户端库或 C 编译器，直接实现 openGauss 3.51 线协议。面向需要在 Go 程序中连接 openGauss 的开发者。支持 libpq 风格 DSN 与 URL 配置、多种认证方式（SHA256、SM3、MD5 等）、TLS 配置注册、自定义 Dialer、数组值绑定。最新发布版为 v0.1.2；README 注明 5.x/6.x 构建、HA 与 TLS 部分仍在待办中。",
+   "highlights": [
+    "纯 Go 实现 openGauss 3.51 线协议，构建时无需 cgo 或 C 编译器",
+    "支持 libpq 关键字/值 DSN、PostgreSQL URL、环境变量、service 文件与 passfile 配置，优先级与 libpq 一致",
+    "提供 Array/GenericArray 数组编解码，支持自定义 tls.Config 注册与 NewConnectorWithDialer 自定义网络路径"
+   ],
+   "use_cases": [
+    "Go 应用通过 database/sql 接口连接 openGauss 数据库",
+    "从 lib/pq 或 pgx 迁移 DSN 配置到 openGauss，未知参数作为启动运行时参数传给服务器",
+    "需要 Unix 域套接字、多主机列表、target_session_attrs 或自定义 TLS 策略的连接场景"
+   ]
+  },
+  "sha": "de8f8655180c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

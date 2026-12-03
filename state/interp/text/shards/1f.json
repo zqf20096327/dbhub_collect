@@ -4096,5 +4096,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "721c24e43204": {
+  "identity": {
+   "one_liner": "基于 Web 的 WireGuard 与 AmneziaWG 集中管理面板，依赖 PostgreSQL 存储",
+   "review": "WG_Panel 是一个用于集中管理 WireGuard 和 AmneziaWG 的 Web 面板，提供多服务器（Node）、Peer、流量与订阅管理，并支持 Telegram Bot 与经销商工作区。面向需要在 Linux 服务器上运行 VPN 的管理员。基于 Flask 与 PostgreSQL，通过签名 Release 与 SHA-256 校验安装，支持 AES-256-GCM 加密备份，并含从 SQLite 迁移的流程；AmneziaWG 需先安装并 Verify Runtime 后才能建接口。",
+   "highlights": [
+    "支持 WireGuard 与 AmneziaWG 2.0/3.1 双协议接口，可在本地服务器与远程 Node 上统一管理 Peer",
+    "提供 Peer 批量创建、容量与时间限制、QR Code、订阅链接、加密备份（AES-256-GCM）及签名 Release 更新",
+    "包含 Modern 与 Legacy 两种界面布局、Dashboard 资源监控以及 Telegram Bot 与经销商工作区功能"
+   ],
+   "use_cases": [
+    "在多台 Linux 服务器上集中管理 WireGuard/AmneziaWG 接口与 Peer 用户",
+    "为 VPN 用户提供订阅链接、QR 配置分发及 Telegram Bot 通知管理",
+    "以经销商（Reseller）工作区方式分配管理权限与流量额度"
+   ]
+  },
+  "sha": "721c24e43204",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04f9d8dd216a": {
+  "identity": {
+   "one_liner": "基于 TypeScript 从零实现 PostgreSQL 线协议的 Node.js/Bun 客户端驱动",
+   "review": "PostgreJS 是面向 Node.js 和 Bun 的 PostgreSQL 驱动，纯 TypeScript 实现，不依赖 libpq 或原生绑定，直接与服务器通信线协议。README 称其基准数据与功能对比均为项目自测结果。安装为 npm install postgrejs，以 ESM 发布并附带类型声明，兼容 Cloudflare Workers，浏览器经 WebSocket 中继连接。可通过适配器接入 Kysely、Drizzle、TypeORM、Prisma 等。",
+   "highlights": [
+    "支持连接池、预编译语句、服务端游标、LISTEN/NOTIFY、COPY 流、逻辑复制、大对象、两阶段提交与多主机故障转移",
+    "内置 125 种文本解码器与 121 种二进制编码器，支持按列选择线格式",
+    "通过 diagnostics_channel 发布事件，配套 postgrejs-otel 提供 OpenTelemetry 跟踪与数据库客户端指标"
+   ],
+   "use_cases": [
+    "在 Node.js 或 Bun 服务端应用中直接执行参数化 SQL 查询与事务",
+    "为 Kysely、Drizzle、TypeORM、Prisma、MikroORM 等上层库替换连接驱动",
+    "需要逻辑复制、大对象或二进制 COPY 等协议级功能的工具开发"
+   ]
+  },
+  "sha": "04f9d8dd216a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4d8ed1fa026": {
+  "identity": {
+   "one_liner": "Rust 编写的键值/文档/图数据库 CRUD 基准测试套件",
+   "review": "CrudEval 用统一的 runner 对键值、文档和图负载执行增删改查基准测试，覆盖 RocksDB、SQLite、Redis、MongoDB、PostgreSQL、Neo4j 等嵌入式引擎与服务器。它使用种子数据并校验返回值，将延迟分布、吞吐和资源占用写入 JSON 报告。各引擎通过独立 Cargo feature 编译，服务端依赖 Docker 运行固定版本镜像。",
+   "highlights": [
+    "统一的 runner 驱动嵌入式引擎与服务器，支持键值、文档和图三种负载，负载混合用完整名称表示并支持 uniform/zipf/latest 分布",
+    "每次运行写入 JSON 报告，包含延迟分布、吞吐量、资源占用、实际持久化级别与各操作的批量/流水线方式",
+    "支持多数据目录配置，仅 RocksDB 和 UStore NVMe 引擎可将文件分布到多块磁盘并记录磁盘布局"
+   ],
+   "use_cases": [
+    "对比嵌入式键值引擎（RocksDB、LMDB、SQLite 等）在相同 CRUD 链路上的表现",
+    "在大规模 NVMe 存储上执行数百 GB 数据的负载与多阶段读写字测试",
+    "为特定引擎选择文档或图负载并验证其能力边界与持久化配置"
+   ]
+  },
+  "sha": "a4d8ed1fa026",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

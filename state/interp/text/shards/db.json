@@ -3187,5 +3187,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "332f817b6d0d": {
+  "identity": {
+   "one_liner": "面向 SQL 数据库的隐私优先 MCP 服务器，在服务端脱敏查询结果",
+   "review": "dbmcp 是一个面向 AI 客户端的 SQL 数据库 MCP 服务器，默认开启只读模式，并在结果返回客户端前对敏感数据脱敏。它内置 48 种数据类型检测（含校验和验证），支持按列名配置改写规则，规则在别名、视图、CTE、联接等场景下生效；无法证明安全的语句会被拒绝执行。支持 MySQL、MariaDB、PostgreSQL、SQLite，提供 objects/read/write/explain 四个工具，通过 stdio 或 HTTP 传输接入 MCP 客户端，可用脚本、npm、YAML 配置或环境变量安装部署。",
+   "highlights": [
+    "内置 48 种数据类型的模式检测（含校验和验证），检测在服务端运行，可选用本地模型识别姓名、地名、公司名",
+    "列规则跟随数据改写值，覆盖别名、表达式、视图、CTE、联接、联合查询，并保留相等值的一致标记以支持计数、分组和联接",
+    "提供 objects、read、write、explain 四个 MCP 工具，默认只读，错误信息与被规则命中的值被拦截，结果被标记为不可信数据"
+   ],
+   "use_cases": [
+    "让 Claude Desktop、Cursor 等 MCP 客户端查询含敏感数据的生产或业务数据库",
+    "需要将查询结果中的个人信息、卡号、密钥等脱敏后再交给 AI 处理的场景",
+    "通过 SSH 隧道访问内网 MySQL/MariaDB/PostgreSQL 并以只读方式进行数据分析或 SQL 调试"
+   ]
+  },
+  "sha": "332f817b6d0d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0d103baa60f": {
+  "identity": {
+   "one_liner": "达梦数据库的 Rust 插件管理器，负责插件的安装、升级、回退与离线分发",
+   "review": "dm 是一个命令行工具，用于管理独立编译的 Rust 插件程序，插件 ID 统一为 @作者/插件名，支持从 GitHub Release、GitHub 源码或本地可执行文件三种来源安装。程序用 DuckDB 存储插件索引，插件通过 --dameng-plugin-info 接口声明元数据和生命周期钩子。命令用法参照 Homebrew 手册，面向需要在达梦数据库环境中分发 Rust 插件的用户。",
+   "highlights": [
+    "支持三种安装来源：GitHub Release（校验 SHA-256）、GitHub 源码（调用 cargo install --git 编译）、本地可执行文件",
+    "使用 DuckDB 数据库（plugins.duckdb）记录插件来源、版本、Git 提交和构建选项，可被外部只读查询",
+    "提供 export/restore 清单和 --bundle 离线包功能，可在无网络和 Rust 工具链的同平台机器上安装；rollback 可回退到上一版本"
+   ],
+   "use_cases": [
+    "为达梦数据库环境批量分发 Rust 插件，包括离线服务器场景（export --bundle 后复制目录安装）",
+    "插件开发者在本地构建可执行文件后用 dm install 验证安装、升级、回退全流程",
+    "通过 zsh 补全、dm search 本地目录按用途查找插件，并用 dm upgrade 批量检查更新"
+   ]
+  },
+  "sha": "b0d103baa60f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

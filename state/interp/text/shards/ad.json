@@ -3416,5 +3416,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6db02ece0713": {
+  "identity": {
+   "one_liner": "源码可得（BSL 1.1）的牙科诊所管理软件，内置可执行多步任务的 AI Copilot。",
+   "review": "DentalPin 是面向牙科诊所的管理系统，涵盖患者档案、牙齿图表（odontogram）、预约排班、治疗预算、发票与付款等模块，并内置可调用真实操作执行多步任务的 AI 助手。技术栈为 FastAPI、Nuxt 4 与 PostgreSQL 15，采用 JWT 认证。许可证为 BSL 1.1，发布四年后转为 Apache 2.0。部署依赖 Docker，可通过预构建镜像或源码构建运行；注意 PHI 默认脱敏后才发送给 LLM 提供商。",
+   "highlights": [
+    "内置 AI Copilot：可规划并执行跨患者、排班、预算、付款、报告的多步任务，写入操作需用户中途确认，且每次工具调用按用户 RBAC 权限复检",
+    "提供患者档案、交互式牙齿图表、拖拽排班（含冲突检测）、预算审批流、发票与部分付款跟踪、五种角色的权限控制",
+    "接口支持十二种语言（含 CI 强制的键位一致性检查），采用模块化插件架构、事件总线、REST API（OpenAPI 文档），LLM 提供商与每诊所 token 预算可配置"
+   ],
+   "use_cases": [
+    "牙科诊所自托管部署患者管理、排班、治疗计划与计费流程",
+    "希望通过对话式助手完成查找患者、改约、催收预算等日常多步操作的诊所团队",
+    "开发者基于其插件式模块架构与 REST API 进行扩展或本地化定制"
+   ]
+  },
+  "sha": "6db02ece0713",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5422048ac4e7": {
+  "identity": {
+   "one_liner": "SQL超集查询层，提供实时查询、关系遍历、版本化与数据联邦",
+   "review": "LinkedQL 是一个 SQL 超集查询客户端库，面向应用程序与智能体，通过 PGClient、MySQLClient、FlashQL 等统一接口连接 PostgreSQL、MySQL/MariaDB 或内嵌的 FlashQL 本地引擎。它在标准 SQL 之上提供 JSON 字面量结果塑形、`~>`/`<~` 外键遍历语法、`{ live: true }` 实时查询，以及基于 REALTIME VIEW 的本地/远程数据同步。项目仍处于活跃开发阶段，MySQL/MariaDB 的实时查询支持尚未完成。",
+   "highlights": [
+    "提供 JSON 字面量语法，可在 SELECT 中直接定义结果的嵌套结构",
+    "支持 DeepRefs 箭头语法（~>/<~）在 SQL 中沿外键做正向与反向遍历",
+    "提供 { live: true } 模式使 result.rows 随底层数据变化自动更新"
+   ],
+   "use_cases": [
+    "以统一客户端接口访问 PostgreSQL、MySQL/MariaDB 等多种 SQL 方言",
+    "前端或边缘环境通过 EdgeClient 在浏览器/worker 中运行 SQL 查询",
+    "构建本地优先或离线优先架构，在本地 FlashQL 与上游数据库间同步数据"
+   ]
+  },
+  "sha": "5422048ac4e7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f5813d1f5d2": {
+  "identity": {
+   "one_liner": "面向 Node.js 的 C++ 原生插件集合，提供虚拟文件系统及网络、SQL、解析等接口",
+   "review": "sack.vfs 是一个 Node 原生插件，除虚拟/物理文件系统接口外，还包含 WebSocket/HTTP 服务、JSON6/JSOX 流式解析、SQLite/ODBC 驱动、TLS 证书生成、UDP/TCP/ICMP、COM 口、进程控制等子系统。通过 require 或 import 引入后使用 SACK 命名空间，支持 .json6/.jsox loader 钩子。构建依赖 node-gyp 与本地编译环境，ODBC/uuid 库可选。",
+   "highlights": [
+    "提供虚拟文件系统接口，并包含 SQLite/ODBC 数据库驱动，SQL 接口仅含 open 与 do",
+    "支持 JSON/JSON6/JSOX 流式解析，并可通过 --experimental-loader 加载 .json6 与 .jsox 文件",
+    "包含 WebSocket/HTTP(S)、UDP、TCP、ICMP、SSH、COM 口网络与设备接口，以及进程启动控制功能"
+   ],
+   "use_cases": [
+    "需要在 Node 中以自定义虚拟卷方式读写文件的应用",
+    "使用 SQLite 或通过 ODBC 连接既有数据库的脚本",
+    "需要解析 JSON6/JSOX 文件或搭建 WebSocket/HTTP 端点的服务"
+   ]
+  },
+  "sha": "6f5813d1f5d2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "01b988f45225": {
+  "identity": {
+   "one_liner": "自托管业务 AI 智能体平台，通过技能包与扩展包注入能力",
+   "review": "BizAgent 是一个 MIT 协议的开源 AI 智能体平台，面向企业业务场景，平台本身不硬编码业务能力，而是在运行时由技能包（Markdown 提示词+资源引用）和扩展包（工具实现+前端渲染器）注入。后端为 Spring Boot 3.3（需 JDK 22+），前端 React 19，依赖 PostgreSQL 15+，支持 Docker Compose 或单 fat jar 运行。部署时需自行提升管理员账号，主密钥丢失将导致加密凭据不可恢复。",
+   "highlights": [
+    "单一 Agent Loop 推理循环（计划→工具调用→回填→继续，可配置最大轮数），通过 STOMP WebSocket 以 SSE 流式输出",
+    "扩展包支持四种声明式工具：只读 SQL（命名参数、行数与超时限制）、HTTP（凭据由平台注入）、render、export；jar 代码插件以隔离 ClassLoader 加载",
+    "内置安全基线：JWT 认证与角色/所有权检查、AES 加密凭据、SSRF 防护、SQL/HTTP 调用审计，并支持通过 script 标签将智能体嵌入外部网站"
+   ],
+   "use_cases": [
+    "将通用智能体改造为连接 PostgreSQL/MySQL/Oracle 业务数据库的数据分析或报表助手",
+    "注册业务 API 后构建可调用企业内部接口的工作流助手",
+    "通过匿名分享链接或聊天挂件（widget）将智能体嵌入其他系统或网站"
+   ]
+  },
+  "sha": "01b988f45225",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

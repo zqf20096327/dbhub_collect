@@ -24875,5 +24875,3621 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "97aadd273ab7+2": {
+  "fn": "tempoxyz/tidx",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    1,
+    [
+     "tidx"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    1,
+    2
+   ],
+   [
+    "replace",
+    8,
+    16,
+    2,
+    8,
+    [
+     " Quickstart •",
+     " Installation •",
+     " Configuration •",
+     " CLI •",
+     " API •",
+     " Queries"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    8,
+    9
+   ],
+   [
+    "replace",
+    17,
+    20,
+    9,
+    10,
+    [
+     "**tidx** is Tempo's chain indexer. It ingests blocks, transactions, and logs from a Tempo node, then makes them queryable through SQL, an HTTP API, and a CLI. Its hybrid PostgreSQL and ClickHouse architecture supports fast point lookups (OLTP) and large analytical queries (OLAP)."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    30,
+    10,
+    20
+   ],
+   [
+    "replace",
+    30,
+    43,
+    20,
+    21,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    59,
+    21,
+    37
+   ],
+   [
+    "replace",
+    59,
+    84,
+    37,
+    38,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    88,
+    38,
+    42
+   ],
+   [
+    "replace",
+    88,
+    89,
+    42,
+    43,
+    [
+     "|`engine`|`source`|Route|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    43,
+    44
+   ],
+   [
+    "replace",
+    90,
+    94,
+    44,
+    48,
+    [
+     "|`postgres`*|`postgres-clickhouse`*|**Tiered:** hot reads on PostgreSQL, cold/analytical reads on native ClickHouse; provably-safe shapes split at the prune boundary, everything else falls back to `pg_clickhouse` (FDW)|",
+     "|`postgres`*|`postgres`|Plain PostgreSQL (hot window only when retention is enabled)|",
+     "|`postgres`*|`clickhouse`|PostgreSQL planner over the full ClickHouse archive via `pg_clickhouse` foreign tables|",
+     "|`clickhouse`|`clickhouse`*|Native ClickHouse (full archive + materialized views)|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    98,
+    48,
+    52
+   ],
+   [
+    "replace",
+    98,
+    99,
+    52,
+    53,
+    [
+     "> FDW routes require a `pg_clickhouse` build with ClickHouse/pg_clickhouse#296 (unreleased 0.4): 0.3.2 crashes PostgreSQL on LATERAL / correlated subqueries over foreign tables. `ghcr.io/tempoxyz/pg_clickhouse:16-02505c4` ships a pinned build (see `.github/workflows/pg-clickhouse.yml`). Aggregates pushed to ClickHouse (e.g. `avg`) compute in Float64 and can differ from PostgreSQL `numeric` in the last decimal."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    104,
+    53,
+    58
+   ],
+   [
+    "replace",
+    104,
+    123,
+    58,
+    59,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    127,
+    59,
+    63
+   ],
+   [
+    "replace",
+    127,
+    130,
+    63,
+    66,
+    [
+     "- Tempo developer documentation: guides for building on Tempo",
+     "- tempoxyz/tempo: Tempo node and protocol implementation",
+     "- tempoxyz/tempo-apps: Tempo applications, including the block explorer"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    158,
+    66,
+    94
+   ],
+   [
+    "replace",
+    158,
+    197,
+    94,
+    95,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    205,
+    95,
+    103
+   ],
+   [
+    "replace",
+    205,
+    232,
+    103,
+    104,
+    [
+     "…（27 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    240,
+    104,
+    112
+   ],
+   [
+    "replace",
+    240,
+    254,
+    112,
+    113,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    262,
+    113,
+    121
+   ],
+   [
+    "replace",
+    262,
+    267,
+    121,
+    122,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    275,
+    122,
+    130
+   ],
+   [
+    "replace",
+    275,
+    279,
+    130,
+    131,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    292,
+    131,
+    144
+   ],
+   [
+    "replace",
+    292,
+    293,
+    144,
+    145,
+    [
+     "|Setting|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    145,
+    146
+   ],
+   [
+    "replace",
+    294,
+    300,
+    146,
+    152,
+    [
+     "|`http.max_concurrent_queries`|32|API statements that may run at once in one process|",
+     "|`http.max_live_connections`|20|Live query streams one process accepts|",
+     "|`chains.postgres.api_pool_size`|16|Connections in the API's own pool (`api_url` and `serve`)|",
+     "|`chains.postgres.api_pool_wait_ms`|none|`serve` only: fail a request that waits this long for a connection|",
+     "|`chains.clickhouse.api_user` / `api_password_env`|`user` / `password_env`|`serve` only: ClickHouse user for queries. Use `readonly = 2` or SELECT-only grants: tidx sets query settings on every request, which `readonly = 1` refuses|",
+     "|`chains.clickhouse.api_url` / `api_failover_urls`|`url` / `failover_urls`|`serve` only: ClickHouse URL for queries, such as a replica that serves only API reads, and the URLs to fail over to (such as the writers). Serve returns to `api_url` within 30 seconds of its `/replicas_status` reporting healthy (up and caught up). Tiered-storage queries that PostgreSQL runs through pg_clickhouse use `fdw_url` instead|"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    307,
+    152,
+    159
+   ],
+   [
+    "replace",
+    307,
+    312,
+    159,
+    160,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    320,
+    160,
+    168
+   ],
+   [
+    "replace",
+    320,
+    326,
+    168,
+    169,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    326,
+    334,
+    169,
+    177
+   ],
+   [
+    "replace",
+    334,
+    349,
+    177,
+    178,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    349,
+    375,
+    178,
+    204
+   ],
+   [
+    "replace",
+    375,
+    385,
+    204,
+    205,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    403,
+    205,
+    223
+   ],
+   [
+    "replace",
+    403,
+    426,
+    223,
+    224,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    459,
+    224,
+    257
+   ],
+   [
+    "replace",
+    459,
+    467,
+    257,
+    258,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    467,
+    475,
+    258,
+    266
+   ],
+   [
+    "replace",
+    475,
+    488,
+    266,
+    267,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    506,
+    267,
+    285
+   ],
+   [
+    "replace",
+    506,
+    518,
+    285,
+    286,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    518,
+    526,
+    286,
+    294
+   ],
+   [
+    "replace",
+    526,
+    532,
+    294,
+    295,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    532,
+    534,
+    295,
+    297
+   ],
+   [
+    "replace",
+    534,
+    535,
+    297,
+    298,
+    [
+     "|Field|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    535,
+    536,
+    298,
+    299
+   ],
+   [
+    "replace",
+    536,
+    541,
+    299,
+    304,
+    [
+     "|`chainId`|yes|Target chain ID|",
+     "|`name`|yes|View name (alphanumeric + underscore)|",
+     "|`sql`|yes|SELECT statement for the view|",
+     "|`orderBy`|yes|Primary key columns for table sorting|",
+     "|`engine`|no|ClickHouse engine (default: `SummingMergeTree()`)|"
+    ]
+   ],
+   [
+    "equal",
+    541,
+    589,
+    304,
+    352
+   ],
+   [
+    "replace",
+    589,
+    592,
+    352,
+    355,
+    [
+     "- **Base Tables:** raw chain data written by the sync engine, available in both PostgreSQL and ClickHouse.",
+     "- **Event Tables:** virtual, decoded-at-query-time tables generated from `?signature=Event(...)`. Available in both engines.",
+     "- **Materialized Tables:** precomputed token, holder, and DEX analytics maintained by ClickHouse. Available only with `engine=clickhouse`, alongside user-defined views registered through the `/views` API."
+    ]
+   ],
+   [
+    "equal",
+    592,
+    599,
+    355,
+    362
+   ],
+   [
+    "replace",
+    599,
+    600,
+    362,
+    363,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    600,
+    601,
+    363,
+    364
+   ],
+   [
+    "replace",
+    601,
+    611,
+    364,
+    374,
+    [
+     "|`num`|`INT8`|Block number|",
+     "|`hash`|`BYTEA`|Block hash|",
+     "|`parent_hash`|`BYTEA`|Parent block hash|",
+     "|`timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`timestamp_ms`|`INT8`|Block timestamp (milliseconds)|",
+     "|`gas_limit`|`INT8`|Gas limit|",
+     "|`gas_used`|`INT8`|Gas used|",
+     "|`miner`|`BYTEA`|Block producer|",
+     "|`extra_data`|`BYTEA`|Extra data field|",
+     "|`consensus_proposer`|`BYTEA`|Ed25519 consensus proposer pubkey (TIP-1031, NULL pre-fork)|"
+    ]
+   ],
+   [
+    "equal",
+    611,
+    614,
+    374,
+    377
+   ],
+   [
+    "replace",
+    614,
+    615,
+    377,
+    378,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    615,
+    616,
+    378,
+    379
+   ],
+   [
+    "replace",
+    616,
+    637,
+    379,
+    400,
+    [
+     "|`block_num`|`INT8`|Block number|",
+     "|`block_timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`idx`|`INT4`|Transaction index|",
+     "|`hash`|`BYTEA`|Transaction hash|",
+     "|`type`|`INT2`|Transaction type|",
+     "|`from`|`BYTEA`|Sender address|",
+     "|`to`|`BYTEA`|Recipient address|",
+     "|`value`|`TEXT`|Transfer value (wei)|",
+     "|`input`|`BYTEA`|Calldata|",
+     "|`gas_limit`|`INT8`|Gas limit|",
+     "|`max_fee_per_gas`|`TEXT`|Max fee per gas|",
+     "|`max_priority_fee_per_gas`|`TEXT`|Max priority fee|",
+     "|`gas_used`|`INT8`|Gas consumed|",
+     "|`nonce_key`|`BYTEA`|Nonce key (2D nonces)|",
+     "|`nonce`|`INT8`|Nonce value|",
+     "|`fee_token`|`BYTEA`|Fee token address|",
+     "|`calls`|`JSONB`|Batch call data|",
+     "|`call_count`|`INT2`|Number of calls|",
+     "|`valid_before`|`INT8`|Validity window start|",
+     "|`valid_after`|`INT8`|Validity window end|",
+     "|`signature_type`|`INT2`|Signature type: 0 = secp256k1, 1 = P256, 2 = WebAuthn, 3 = configurable account (keychain transactions use the access key's type)|"
+    ]
+   ],
+   [
+    "equal",
+    637,
+    640,
+    400,
+    403
+   ],
+   [
+    "replace",
+    640,
+    641,
+    403,
+    404,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    641,
+    642,
+    404,
+    405
+   ],
+   [
+    "replace",
+    642,
+    651,
+    405,
+    414,
+    [
+     "|`block_num`|`INT8`|Block number|",
+     "|`block_timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`log_idx`|`INT4`|Log index|",
+     "|`tx_idx`|`INT4`|Transaction index|",
+     "|`tx_hash`|`BYTEA`|Transaction hash|",
+     "|`address`|`BYTEA`|Emitting contract|",
+     "|`selector`|`BYTEA`|Event selector (topic0)|",
+     "|`topics`|`BYTEA[]`|All topics|",
+     "|`data`|`BYTEA`|Event data|"
+    ]
+   ],
+   [
+    "equal",
+    651,
+    654,
+    414,
+    417
+   ],
+   [
+    "replace",
+    654,
+    655,
+    417,
+    418,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    655,
+    656,
+    418,
+    419
+   ],
+   [
+    "replace",
+    656,
+    668,
+    419,
+    431,
+    [
+     "|`block_num`|`INT8`|Block number|",
+     "|`block_timestamp`|`TIMESTAMPTZ`|Block timestamp|",
+     "|`tx_idx`|`INT4`|Transaction index|",
+     "|`tx_hash`|`BYTEA`|Transaction hash|",
+     "|`from`|`BYTEA`|Sender address|",
+     "|`to`|`BYTEA`|Recipient address|",
+     "|`contract_address`|`BYTEA`|Created contract (if deploy)|",
+     "|`gas_used`|`INT8`|Gas consumed|",
+     "|`cumulative_gas_used`|`INT8`|Cumulative gas in block|",
+     "|`effective_gas_price`|`TEXT`|Actual gas price paid|",
+     "|`status`|`INT2`|Success (1) or failure (0)|",
+     "|`fee_payer`|`BYTEA`|Tempo fee payer (if sponsored)|"
+    ]
+   ],
+   [
+    "equal",
+    668,
+    673,
+    431,
+    436
+   ],
+   [
+    "replace",
+    673,
+    674,
+    436,
+    437,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    674,
+    675,
+    437,
+    438
+   ],
+   [
+    "replace",
+    675,
+    686,
+    438,
+    449,
+    [
+     "|`chain_id`|`INT8`|Chain identifier|",
+     "|`head_num`|`INT8`|Remote chain head from RPC|",
+     "|`synced_num`|`INT8`|Highest contiguous block (no gaps from backfill_num to here)|",
+     "|`tip_num`|`INT8`|Highest block near chain head (realtime follows this)|",
+     "|`backfill_num`|`INT8`|Lowest synced block going backwards (NULL=not started, 0=complete)|",
+     "|`archive_tip_num`|`INT8`|Highest block in the contiguous ClickHouse archive interval|",
+     "|`archive_backfill_num`|`INT8`|Lowest block in the contiguous ClickHouse archive interval (NULL=not started)|",
+     "|`pruned_below`|`INT8`|Current PostgreSQL hot-tier boundary; rows at or below it route to ClickHouse|",
+     "|`pruned_below_ts`|`TIMESTAMPTZ`|Timestamp boundary used for tiered constraint exclusion|",
+     "|`started_at`|`TIMESTAMPTZ`|Sync start time|",
+     "|`updated_at`|`TIMESTAMPTZ`|Last update time|"
+    ]
+   ],
+   [
+    "equal",
+    686,
+    695,
+    449,
+    458
+   ],
+   [
+    "replace",
+    695,
+    700,
+    458,
+    459,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    700,
+    702,
+    459,
+    461
+   ],
+   [
+    "replace",
+    702,
+    703,
+    461,
+    462,
+    [
+     "For Transfer logs specifically, `token_transfers` is pre-decoded and cheaper."
+    ]
+   ],
+   [
+    "equal",
+    703,
+    715,
+    462,
+    474
+   ],
+   [
+    "replace",
+    715,
+    716,
+    474,
+    475,
+    [
+     "|Name|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    716,
+    717,
+    475,
+    476
+   ],
+   [
+    "replace",
+    717,
+    733,
+    476,
+    492,
+    [
+     "|`address_balances`|Current positive balance per `(holder, token)`.|",
+     "|`address_balances_snapshot`|Pre-aggregated `address_balances`, refreshed on a schedule.|",
+     "|`address_holder_deltas`|Holder-first mirror of `token_holder_deltas`.|",
+     "|`dex_fills`|Decoded stablecoin-DEX `OrderFilled` events.|",
+     "|`dex_ohlc_1m`|1-minute OHLC candles per pair, refreshed on a schedule.|",
+     "|`dex_orders`|Decoded stablecoin-DEX `OrderPlaced` events.|",
+     "|`dex_pair_liquidity`|Pairs joined to their on-DEX base liquidity.|",
+     "|`dex_pairs`|Decoded stablecoin-DEX `PairCreated` events.|",
+     "|`token_balances`|Current positive balance per `(token, holder)`.|",
+     "|`token_balances_snapshot`|Pre-aggregated `token_balances`, refreshed on a schedule.|",
+     "|`token_holder_counts`|Holder count per token, refreshed on a schedule.|",
+     "|`token_holder_deltas`|Per-event ± balance change, two rows per transfer.|",
+     "|`token_metadata`|Per-token first/last seen + lifetime transfer count.|",
+     "|`token_supply`|Per-token mints − burns (zero-address legs).|",
+     "|`token_transfer_stats`|Per-`(day, token)` count, volume, unique senders/recipients.|",
+     "|`token_transfers`|Decoded `Transfer` events.|"
+    ]
+   ],
+   [
+    "equal",
+    733,
+    734,
+    492,
+    493
+   ],
+   [
+    "replace",
+    734,
+    735,
+    493,
+    494,
+    [
+     "User-defined views registered through the `/views` API live alongside these in `analytics_{chainId}` and are queryable the same way."
+    ]
+   ],
+   [
+    "equal",
+    735,
+    743,
+    494,
+    502
+   ],
+   [
+    "replace",
+    743,
+    744,
+    502,
+    503,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    744,
+    745,
+    503,
+    504
+   ],
+   [
+    "replace",
+    745,
+    748,
+    504,
+    507,
+    [
+     "|`holder`|`String`|Holder address|",
+     "|`token`|`String`|Token contract|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    748,
+    753,
+    507,
+    512
+   ],
+   [
+    "replace",
+    753,
+    757,
+    512,
+    513,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    757,
+    764,
+    513,
+    520
+   ],
+   [
+    "replace",
+    764,
+    765,
+    520,
+    521,
+    [
+     "Same `(holder, token, balance)` rollup as `address_balances`, but stored in its own `MergeTree` ordered by `(holder, balance, token)` so account balance pages and counts resolve via a holder-keyed range instead of re-aggregating the full delta history on every read. Use this for hot addresses where the live `address_balances` view would time out; results are up to one refresh interval stale."
+    ]
+   ],
+   [
+    "equal",
+    765,
+    766,
+    521,
+    522
+   ],
+   [
+    "replace",
+    766,
+    767,
+    522,
+    523,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    767,
+    768,
+    523,
+    524
+   ],
+   [
+    "replace",
+    768,
+    771,
+    524,
+    527,
+    [
+     "|`holder`|`String`|Holder address|",
+     "|`token`|`String`|Token contract|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    771,
+    776,
+    527,
+    532
+   ],
+   [
+    "replace",
+    776,
+    781,
+    532,
+    533,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    781,
+    790,
+    533,
+    542
+   ],
+   [
+    "replace",
+    790,
+    791,
+    542,
+    543,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    791,
+    792,
+    543,
+    544
+   ],
+   [
+    "replace",
+    792,
+    801,
+    544,
+    552,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`holder`|`String`|Holder address|",
+     "|`token`|`String`|Token contract|",
+     "|`leg`|`Int8`|`+1` for credit, `-1` for debit|",
+     "|`balance_delta`|`Int256`|Signed delta applied to `(holder, token)`|"
+    ]
+   ],
+   [
+    "equal",
+    801,
+    809,
+    552,
+    560
+   ],
+   [
+    "replace",
+    809,
+    810,
+    560,
+    561,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    810,
+    811,
+    561,
+    562
+   ],
+   [
+    "replace",
+    811,
+    820,
+    562,
+    571,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`address`|`String`|Emitting contract (the DEX precompile)|",
+     "|`key`|`String`|Pair key (`bytes32`)|",
+     "|`base`|`String`|Base token address|",
+     "|`quote`|`String`|Quote token address|"
+    ]
+   ],
+   [
+    "equal",
+    820,
+    828,
+    571,
+    579
+   ],
+   [
+    "replace",
+    828,
+    829,
+    579,
+    580,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    829,
+    830,
+    580,
+    581
+   ],
+   [
+    "replace",
+    830,
+    844,
+    581,
+    595,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`address`|`String`|Emitting contract (the DEX precompile)|",
+     "|`orderId`|`UInt256`|Order id|",
+     "|`maker`|`String`|Order maker|",
+     "|`token`|`String`|Pair base token|",
+     "|`amount`|`UInt256`|Order amount|",
+     "|`isBid`|`UInt8`|1 = bid, 0 = ask|",
+     "|`tick`|`Int16`|Order price tick|",
+     "|`isFlipOrder`|`UInt8`|1 = flip order|",
+     "|`flipTick`|`Int16`|Flip order price tick|"
+    ]
+   ],
+   [
+    "equal",
+    844,
+    850,
+    595,
+    601
+   ],
+   [
+    "replace",
+    850,
+    851,
+    601,
+    602,
+    [
+     "Decoded `OrderFilled(uint128 indexed orderId, address indexed maker, address indexed taker, uint128 amountFilled, bool partialFill)` events. The pair (`token`/`isBid`/`tick`) is not on this event. Join `orderId` to `dex_orders`. `ReplacingMergeTree` ordered by `(orderId, block_num, log_idx)` so the join probes by sort key, with bloom indexes on `maker`/`taker`/`tx_hash`."
+    ]
+   ],
+   [
+    "equal",
+    851,
+    852,
+    602,
+    603
+   ],
+   [
+    "replace",
+    852,
+    853,
+    603,
+    604,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    853,
+    854,
+    604,
+    605
+   ],
+   [
+    "replace",
+    854,
+    865,
+    605,
+    616,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`address`|`String`|Emitting contract (the DEX precompile)|",
+     "|`orderId`|`UInt256`|Order id (join key to `dex_orders`)|",
+     "|`maker`|`String`|Fill maker|",
+     "|`taker`|`String`|Fill taker|",
+     "|`amountFilled`|`UInt256`|Amount filled|",
+     "|`partialFill`|`UInt8`|1 = partial fill|"
+    ]
+   ],
+   [
+    "equal",
+    865,
+    870,
+    616,
+    621
+   ],
+   [
+    "replace",
+    870,
+    876,
+    621,
+    622,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    876,
+    887,
+    622,
+    633
+   ],
+   [
+    "replace",
+    887,
+    888,
+    633,
+    634,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    888,
+    889,
+    634,
+    635
+   ],
+   [
+    "replace",
+    889,
+    898,
+    635,
+    644,
+    [
+     "|`bucket`|`DateTime('UTC')`|Start of the 1-minute bucket|",
+     "|`token`|`String`|Pair base token|",
+     "|`open`|`Float64`|Rate of the first fill in the bucket|",
+     "|`high`|`Float64`|Highest fill rate in the bucket|",
+     "|`low`|`Float64`|Lowest fill rate in the bucket|",
+     "|`close`|`Float64`|Rate of the last fill in the bucket|",
+     "|`base_volume`|`UInt256`|Sum of base-token amounts filled|",
+     "|`quote_volume`|`UInt256`|Sum of quote-token amounts|",
+     "|`fill_count`|`UInt64`|Number of fills in the bucket|"
+    ]
+   ],
+   [
+    "equal",
+    898,
+    903,
+    644,
+    649
+   ],
+   [
+    "replace",
+    903,
+    908,
+    649,
+    650,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    908,
+    917,
+    650,
+    659
+   ],
+   [
+    "replace",
+    917,
+    918,
+    659,
+    660,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    918,
+    919,
+    660,
+    661
+   ],
+   [
+    "replace",
+    919,
+    927,
+    661,
+    669,
+    [
+     "|`key`|`String`|Pair key (`bytes32`)|",
+     "|`base`|`String`|Base token address|",
+     "|`quote`|`String`|Quote token address|",
+     "|`block_num`|`Int64`|Pair creation block|",
+     "|`log_idx`|`Int32`|Pair creation log index|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Pair creation timestamp|",
+     "|`tx_hash`|`String`|Pair creation tx hash|",
+     "|`liquidity`|`Int256`|Base-token balance escrowed on the DEX|"
+    ]
+   ],
+   [
+    "equal",
+    927,
+    932,
+    669,
+    674
+   ],
+   [
+    "replace",
+    932,
+    936,
+    674,
+    675,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    936,
+    937,
+    675,
+    676
+   ],
+   [
+    "delete",
+    937,
+    938,
+    676,
+    676
+   ],
+   [
+    "equal",
+    938,
+    946,
+    676,
+    684
+   ],
+   [
+    "replace",
+    946,
+    947,
+    684,
+    685,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    947,
+    948,
+    685,
+    686
+   ],
+   [
+    "replace",
+    948,
+    951,
+    686,
+    689,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`holder`|`String`|Holder address|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    951,
+    956,
+    689,
+    694
+   ],
+   [
+    "replace",
+    956,
+    961,
+    694,
+    695,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    961,
+    967,
+    695,
+    701
+   ],
+   [
+    "replace",
+    967,
+    971,
+    701,
+    702,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    971,
+    978,
+    702,
+    709
+   ],
+   [
+    "replace",
+    978,
+    979,
+    709,
+    710,
+    [
+     "Same `(token, holder, balance)` rollup as `token_balances`, but stored in its own `MergeTree` ordered by `(token, balance)` so holder counts and \"top holders by balance\" resolve via a sort-key seek instead of re-aggregating the full delta history on every read. Use this for high-cardinality tokens where the live `token_balances` view would time out; results are up to one refresh interval stale."
+    ]
+   ],
+   [
+    "equal",
+    979,
+    980,
+    710,
+    711
+   ],
+   [
+    "replace",
+    980,
+    981,
+    711,
+    712,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    981,
+    982,
+    712,
+    713
+   ],
+   [
+    "replace",
+    982,
+    985,
+    713,
+    716,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`holder`|`String`|Holder address|",
+     "|`balance`|`Int256`|Current balance (positive only)|"
+    ]
+   ],
+   [
+    "equal",
+    985,
+    998,
+    716,
+    729
+   ],
+   [
+    "replace",
+    998,
+    999,
+    729,
+    730,
+    [
+     "> Refreshable materialized view over `token_balances_snapshot`, recomputed on a schedule (every 15 minutes) rather than on insert."
+    ]
+   ],
+   [
+    "equal",
+    999,
+    1002,
+    730,
+    733
+   ],
+   [
+    "replace",
+    1002,
+    1003,
+    733,
+    734,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1003,
+    1004,
+    734,
+    735
+   ],
+   [
+    "replace",
+    1004,
+    1006,
+    735,
+    737,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`holder_count`|`UInt64`|Number of holders with a positive balance|"
+    ]
+   ],
+   [
+    "equal",
+    1006,
+    1023,
+    737,
+    754
+   ],
+   [
+    "replace",
+    1023,
+    1024,
+    754,
+    755,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1024,
+    1025,
+    755,
+    756
+   ],
+   [
+    "replace",
+    1025,
+    1033,
+    756,
+    764,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`token`|`String`|Token contract|",
+     "|`holder`|`String`|Holder address (sender or recipient)|",
+     "|`leg`|`Int8`|`+1` for recipient credit, `-1` for sender debit|",
+     "|`balance_delta`|`Int256`|Signed delta applied to `holder` for `token` at this block|"
+    ]
+   ],
+   [
+    "equal",
+    1033,
+    1038,
+    764,
+    769
+   ],
+   [
+    "replace",
+    1038,
+    1044,
+    769,
+    770,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1044,
+    1050,
+    770,
+    776
+   ],
+   [
+    "replace",
+    1050,
+    1054,
+    776,
+    777,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1054,
+    1071,
+    777,
+    794
+   ],
+   [
+    "replace",
+    1071,
+    1072,
+    794,
+    795,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1072,
+    1073,
+    795,
+    796
+   ],
+   [
+    "replace",
+    1073,
+    1079,
+    796,
+    802,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`first_seen_block`|`Int64`|Block of the first observed `Transfer`|",
+     "|`last_seen_block`|`Int64`|Block of the most recent `Transfer`|",
+     "|`first_seen_timestamp`|`DateTime64(3, 'UTC')`|Timestamp of the first `Transfer`|",
+     "|`last_seen_timestamp`|`DateTime64(3, 'UTC')`|Timestamp of the most recent `Transfer`|",
+     "|`transfer_count`|`UInt64`|Total `Transfer` events ever emitted by this token|"
+    ]
+   ],
+   [
+    "equal",
+    1079,
+    1084,
+    802,
+    807
+   ],
+   [
+    "replace",
+    1084,
+    1088,
+    807,
+    808,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1088,
+    1097,
+    808,
+    817
+   ],
+   [
+    "replace",
+    1097,
+    1098,
+    817,
+    818,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1098,
+    1099,
+    818,
+    819
+   ],
+   [
+    "replace",
+    1099,
+    1101,
+    819,
+    821,
+    [
+     "|`token`|`String`|Token contract|",
+     "|`supply`|`Int256`|Cumulative mints − cumulative burns|"
+    ]
+   ],
+   [
+    "equal",
+    1101,
+    1106,
+    821,
+    826
+   ],
+   [
+    "replace",
+    1106,
+    1110,
+    826,
+    827,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1110,
+    1126,
+    827,
+    843
+   ],
+   [
+    "replace",
+    1126,
+    1127,
+    843,
+    844,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1127,
+    1128,
+    844,
+    845
+   ],
+   [
+    "replace",
+    1128,
+    1134,
+    845,
+    851,
+    [
+     "|`day`|`Date`|Day (UTC) bucket from `block_timestamp`|",
+     "|`token`|`String`|Token contract|",
+     "|`transfer_count`|`UInt64`|Number of `Transfer` events on that day|",
+     "|`volume`|`UInt256`|Sum of `amount` across all transfers on that day|",
+     "|`unique_senders`|`UInt64`|Distinct `from` addresses on that day|",
+     "|`unique_recipients`|`UInt64`|Distinct `to` addresses on that day|"
+    ]
+   ],
+   [
+    "equal",
+    1134,
+    1139,
+    851,
+    856
+   ],
+   [
+    "replace",
+    1139,
+    1144,
+    856,
+    857,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1144,
+    1161,
+    857,
+    874
+   ],
+   [
+    "replace",
+    1161,
+    1162,
+    874,
+    875,
+    [
+     "|Column|Type|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1162,
+    1163,
+    875,
+    876
+   ],
+   [
+    "replace",
+    1163,
+    1173,
+    876,
+    886,
+    [
+     "|`block_num`|`Int64`|Block number|",
+     "|`block_timestamp`|`DateTime64(3, 'UTC')`|Block timestamp|",
+     "|`tx_idx`|`Int32`|Transaction index|",
+     "|`log_idx`|`Int32`|Log index|",
+     "|`tx_hash`|`String`|Transaction hash|",
+     "|`token`|`String`|Emitting token contract|",
+     "|`from`|`String`|Sender address|",
+     "|`to`|`String`|Recipient address|",
+     "|`amount`|`UInt256`|Transfer amount|",
+     "|`is_virtual_forward`|`UInt8`|1 if this transfer was inserted via a virtual-forward path|"
+    ]
+   ],
+   [
+    "equal",
+    1173,
+    1178,
+    886,
+    891
+   ],
+   [
+    "replace",
+    1178,
+    1183,
+    891,
+    892,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1183,
+    1201,
+    892,
+    910
+   ],
+   [
+    "replace",
+    1201,
+    1220,
+    910,
+    911,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1220,
+    1222,
+    911,
+    913
+   ],
+   [
+    "replace",
+    1222,
+    1223,
+    913,
+    914,
+    [
+     "|Operation|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1223,
+    1224,
+    914,
+    915
+   ],
+   [
+    "replace",
+    1224,
+    1226,
+    915,
+    917,
+    [
+     "|**Realtime**|Follows chain head immediately, maintains ~0 lag|",
+     "|**Gap Sync**|Detects all gaps, fills from most recent to earliest|"
+    ]
+   ],
+   [
+    "equal",
+    1226,
+    1233,
+    917,
+    924
+   ],
+   [
+    "replace",
+    1233,
+    1237,
+    924,
+    928,
+    [
+     "- Rust 1.75+",
+     "- Docker",
+     "- PostgreSQL",
+     "- ClickHouse 25.11+ when ClickHouse OLAP is enabled"
+    ]
+   ],
+   [
+    "equal",
+    1237,
+    1244,
+    928,
+    935
+   ],
+   [
+    "replace",
+    1244,
+    1252,
+    935,
+    936,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1252,
+    1255,
+    936,
+    939
+   ],
+   [
+    "replace",
+    1255,
+    1258,
+    939,
+    940,
+    [
+     "LICENSE"
+    ]
+   ],
+   [
+    "equal",
+    1258,
+    1259,
+    940,
+    941
+   ],
+   [
+    "replace",
+    1259,
+    1261,
+    941,
+    942,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "669bc2f35a68+2": {
+  "fn": "MaribelHearm/sgcc-home-assistant-bridg",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "License",
+     "Release",
+     "CI and Docker Image",
+     "Home Assistant"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    6,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "> 非官方项目。基于 `ARC-MX/sgcc_electricity_new` 二次开发，保留 Apache-2.0 License、NOTICE 和上游来源说明。"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    49,
+    12,
+    49
+   ],
+   [
+    "replace",
+    49,
+    58,
+    49,
+    50,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    86,
+    50,
+    78
+   ],
+   [
+    "replace",
+    86,
+    87,
+    78,
+    79,
+    [
+     "完整部署说明见 DOCS.md。"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    107,
+    79,
+    99
+   ],
+   [
+    "replace",
+    107,
+    108,
+    99,
+    100,
+    [
+     "进展和测试反馈见 Issue #19。"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    117,
+    100,
+    109
+   ],
+   [
+    "replace",
+    117,
+    118,
+    109,
+    110,
+    [
+     "等待账号冷却后再运行，并先确认 app/browser 使用相同版本。相关调查和已完成的改进见 Issue #23。"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    123,
+    110,
+    115
+   ],
+   [
+    "replace",
+    123,
+    124,
+    115,
+    116,
+    [
+     "完成实体迁移后，可以按照实体身份迁移说明清理旧实体。"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    135,
+    116,
+    127
+   ],
+   [
+    "replace",
+    135,
+    136,
+    127,
+    128,
+    [
+     "不要在仪表盘、自动化、脚本等消费者全部迁移前启用 `cleanup`。`PUBLISHER=rest|mqtt|both` 均继续支持；HA UI/API 重命名 canonical 实体是可选的高级迁移路径，不是升级前提。完整的验证、迁移与回滚步骤见 实体身份迁移说明。"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    141,
+    128,
+    133
+   ],
+   [
+    "replace",
+    141,
+    149,
+    133,
+    141,
+    [
+     "|数据|说明|",
+     "|---|---|",
+     "|余额 / 欠费|电费余额、预付费余额、应交金额。|",
+     "|日用电|最近日用电和独立 `daily_YYYYMMDD` 历史实体。|",
+     "|月度用电|月度用电、月度电费和独立 `monthly_YYYYMM` 历史实体。|",
+     "|年度用电|年度用电、年度电费和独立 `year_YYYY` 历史实体。|",
+     "|峰平谷尖|当前月已抓到日读数汇总后的分时电量。|",
+     "|曲线数据|`history` 实体属性里的 `daily` / `monthly` 数组。|"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    150,
+    141,
+    142
+   ],
+   [
+    "replace",
+    150,
+    151,
+    142,
+    143,
+    [
+     "HA REST states API 发布仍可用，并与 MQTT 共用防碰撞账户身份。详细实体说明见 DOCS.md#5-home-assistant-实体。"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    152,
+    143,
+    144
+   ],
+   [
+    "replace",
+    152,
+    153,
+    144,
+    145,
+    [
+     "数据缺失、登录异常、发布异常或金额口径不一致时，按 DOCS.md#debug-模式与-issue-反馈 开启 `SGCC_DEBUG=true`，运行一次后附上脱敏 Debug bundle。"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    188,
+    145,
+    180
+   ],
+   [
+    "replace",
+    188,
+    192,
+    180,
+    184,
+    [
+     "- examples/README.md：示例目录索引。",
+     "- examples/lovelace-cards/：三套内置卡片示例。",
+     "- docs/entity-identity-migration.md：v0.1.5 旧实体兼容、canonical 迁移、验证和回滚。",
+     "- docs/state-grid-lovelace-migration.md：`state_grid` 仪表盘字段替换说明。"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    197,
+    184,
+    189
+   ],
+   [
+    "replace",
+    197,
+    204,
+    189,
+    196,
+    [
+     "- DOCS.md：完整配置、部署、实体、浏览器模式和排障。",
+     "- example.env：环境变量示例。",
+     "- docs/development.md：仓库结构和本地开发。",
+     "- docs/release.md：版本、镜像和发布流程。",
+     "- examples/README.md：示例目录索引。",
+     "- CHANGELOG.md：版本记录。",
+     "- NOTICE：上游来源与版权说明。"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    215,
+    196,
+    207
+   ],
+   [
+    "replace",
+    215,
+    216,
+    207,
+    208,
+    [
+     "更多说明见 CONTRIBUTING.md 和 docs/development.md。"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    218,
+    208,
+    210
+   ],
+   [
+    "replace",
+    218,
+    220,
+    210,
+    211,
+    [
+     "Apache-2.0。详见 LICENSE。"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "b0ec67ce8f58+2": {
+  "fn": "dagoSte/code-graph",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "code-graph"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    9,
+    1,
+    4
+   ],
+   [
+    "replace",
+    9,
+    10,
+    4,
+    5,
+    [
+     "Sponsor on Ko-fi"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    5,
+    6
+   ],
+   [
+    "replace",
+    11,
+    12,
+    6,
+    7,
+    [
+     "**Local code intelligence for 8 languages and SQLite SQL.** "
+    ]
+   ],
+   [
+    "equal",
+    12,
+    14,
+    7,
+    9
+   ],
+   [
+    "replace",
+    14,
+    15,
+    9,
+    10,
+    [
+     "Latest release License: FSL-1.1-MIT Python 3.10+ MCP server Claude Code skill Codex skill"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    10,
+    11
+   ],
+   [
+    "replace",
+    16,
+    17,
+    11,
+    12,
+    [
+     "**English** · Italiano · Privacy"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    12,
+    13
+   ],
+   [
+    "replace",
+    18,
+    19,
+    13,
+    14,
+    [
+     "Install · Use with your coding agent · Guide · When to use it · How it works · Hybrid search · Benchmarks · Dashboard · Two maps · Change with an agent · CLI · MCP · Languages · Limits · What's new · Sponsor"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    14,
+    15
+   ],
+   [
+    "delete",
+    20,
+    23,
+    15,
+    15
+   ],
+   [
+    "equal",
+    23,
+    33,
+    15,
+    25
+   ],
+   [
+    "replace",
+    33,
+    34,
+    25,
+    26,
+    [
+     "Connect an MCP client if you prefer to use code-graph through MCP."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    26,
+    27
+   ],
+   [
+    "replace",
+    35,
+    37,
+    27,
+    28,
+    [
+     " Manual installation and updating "
+    ]
+   ],
+   [
+    "equal",
+    37,
+    47,
+    28,
+    38
+   ],
+   [
+    "replace",
+    47,
+    48,
+    38,
+    39,
+    [
+     "`setup.sh` creates `.venv` inside the skill folder, installs the pinned dependencies from requirements.txt (binary wheels only) and runs `cg selftest`. Nothing is installed in the system Python. If no wheel exists for your interpreter, choose another one with `CG_PYTHON`."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    63,
+    39,
+    54
+   ],
+   [
+    "delete",
+    63,
+    66,
+    54,
+    54
+   ],
+   [
+    "equal",
+    66,
+    79,
+    54,
+    67
+   ],
+   [
+    "replace",
+    79,
+    80,
+    67,
+    68,
+    [
+     "The agent guide has more prompts and setup options. The dashboard and command line are also available for direct use."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    68,
+    69
+   ],
+   [
+    "replace",
+    81,
+    82,
+    69,
+    70,
+    [
+     "code-graph in 30 seconds: where do I change, what breaks, which tests; real answers from Prometheus, then the dashboard and the numbers"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    70,
+    71
+   ],
+   [
+    "replace",
+    83,
+    84,
+    71,
+    72,
+    [
+     "Watch the 30-second film with sound · MP4"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    72,
+    73
+   ],
+   [
+    "replace",
+    85,
+    86,
+    73,
+    74,
+    [
+     "**Benchmark.** With the same 4,000-character answer budget, the historical fix file appeared in the first five candidates for **28 of 44** scorable bugs, up from **17 of 44**. Benchmark methods and results"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    74,
+    75
+   ],
+   [
+    "replace",
+    87,
+    88,
+    75,
+    76,
+    [
+     "The code-graph dashboard analysing its own repository: indexed files, definitions, resolved callsites, registered references and areas found with evidence"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    93,
+    76,
+    81
+   ],
+   [
+    "replace",
+    93,
+    94,
+    81,
+    82,
+    [
+     "- **Where is the code for this request?** Hybrid search ranks declarations by text relevance (SQLite FTS5/BM25) and then follows calls and references to bring in the functions that matter but never mention your words. → Hybrid search"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    98,
+    82,
+    86
+   ],
+   [
+    "replace",
+    98,
+    99,
+    86,
+    87,
+    [
+     "Indexing and search run on your machine: analysis never imports your modules, never runs your code, never calls a model and never sends source anywhere. What your agent then reads goes to that agent's provider, as with any agent session; see PRIVACY.md. The graph is a guide for reading, not a proof of behaviour: the agent still reads the source, and your tests still decide."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    87,
+    88
+   ],
+   [
+    "replace",
+    100,
+    101,
+    88,
+    89,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    89,
+    90
+   ],
+   [
+    "replace",
+    102,
+    106,
+    90,
+    94,
+    [
+     "|**8 languages + SQL**|PHP, Python, JavaScript/TypeScript, Go, Dart, Java, Swift, and SQLite SQL resource maps — each with a written coverage contract|",
+     "|**4 ways in**|`cg` command line, local dashboard, MCP server (15 tools), Claude Code / Codex skill|",
+     "|**Scale**|The real Go SDK (2.2 million lines, 7,035 files) indexes in 52 s; a one-file change re-indexes in 9 s (measurements)|",
+     "|**Zero services**|Free to use (FSL-1.1-MIT), no account, pinned dependencies, works offline once installed|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    94,
+    95
+   ],
+   [
+    "delete",
+    107,
+    108,
+    95,
+    95
+   ],
+   [
+    "equal",
+    108,
+    110,
+    95,
+    97
+   ],
+   [
+    "replace",
+    110,
+    111,
+    97,
+    98,
+    [
+     "|Use it|Skip it|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    98,
+    99
+   ],
+   [
+    "replace",
+    112,
+    116,
+    99,
+    103,
+    [
+     "|Hundreds of files or more, or code you did not write|Small projects: about ten files are as quick to read directly|",
+     "|A change whose reach you are unsure of: shared helpers, public functions|A one-line fix in a file you already know|",
+     "|You need to know which tests to run before and after|Code driven mostly by reflection, string-registered routes or dependency injection, where static edges are missing|",
+     "|An agent session with repeated *where is X / who calls Y* lookups|Questions a single `grep` answers|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    103,
+    104
+   ],
+   [
+    "replace",
+    117,
+    118,
+    104,
+    105,
+    [
+     "The graph helps you go from a request to file and line references, see who calls the code, and choose which tests to run. In the synthetic retrieval benchmark, the graph surfaced relevant functions that text search missed. Hybrid search results"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    105,
+    106
+   ],
+   [
+    "delete",
+    119,
+    120,
+    106,
+    106
+   ],
+   [
+    "equal",
+    120,
+    126,
+    106,
+    112
+   ],
+   [
+    "replace",
+    126,
+    130,
+    112,
+    113,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    137,
+    113,
+    120
+   ],
+   [
+    "delete",
+    137,
+    138,
+    120,
+    120
+   ],
+   [
+    "equal",
+    138,
+    153,
+    120,
+    135
+   ],
+   [
+    "replace",
+    153,
+    154,
+    135,
+    136,
+    [
+     "3. **Fusion.** Reciprocal Rank Fusion merges the two rankings using positions only, so a BM25 score and a graph distance never have to be put on the same scale. Each symbol counts once per channel; ties break on path and line, so results are deterministic."
+    ]
+   ],
+   [
+    "equal",
+    154,
+    158,
+    136,
+    140
+   ],
+   [
+    "replace",
+    158,
+    159,
+    140,
+    141,
+    [
+     "|Result|Why it was returned|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    141,
+    142
+   ],
+   [
+    "replace",
+    160,
+    164,
+    142,
+    146,
+    [
+     "|`checkout.py: void_purchase`|text match: its docstring says *Cancel order* (BM25 rank 2)|",
+     "|`preview.py: obsolete_cancel_order`|text match on the name (BM25 rank 1) — a decoy that does nothing|",
+     "|`ledger.py: record_adjustment`|**graph:** called by `void_purchase` at `checkout.py:4`, confidence high|",
+     "|`tests/test_checkout.py: test_reversal`|**graph:** calls `void_purchase` at line 2, confidence high|"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    167,
+    146,
+    149
+   ],
+   [
+    "replace",
+    167,
+    168,
+    149,
+    150,
+    [
+     "**Measured on the retrieval benchmark.** Seven synthetic queries across Python, TypeScript and PHP, each with declared relevant symbols (cases, results):"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    150,
+    151
+   ],
+   [
+    "replace",
+    169,
+    173,
+    151,
+    152,
+    [
+     " Per-query chart: text matching alone finds 9 of 15 relevant symbols in the top five; hybrid search finds 15 of 15"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    152,
+    153
+   ],
+   [
+    "replace",
+    174,
+    175,
+    153,
+    154,
+    [
+     "|Mode|Relevant symbols in the top 5|Mean reciprocal rank|Median query time¹|"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    154,
+    155
+   ],
+   [
+    "replace",
+    176,
+    178,
+    155,
+    157,
+    [
+     "|Text only (`--mode lexical`)|9 of 15 (mean recall@5 0.62)|0.93|28 ms|",
+     "|Hybrid text + graph RRF (default)|**15 of 15 (mean recall@5 1.00)**|**1.00**|28 ms|"
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    157,
+    158
+   ],
+   [
+    "replace",
+    179,
+    180,
+    158,
+    159,
+    [
+     "¹ Median per query on one laptop, including opening the index. These cases are small and built by hand to exercise the mechanism; they are not a general accuracy claim. On real repositories, graph expansion is only as good as the resolved edges for each language (coverage). Rebuild the figures with `python3 -I benchmarks/search_retrieval.py --output …` and `python3 -I tools/readme_charts.py`."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    186,
+    159,
+    165
+   ],
+   [
+    "replace",
+    186,
+    187,
+    165,
+    166,
+    [
+     "The same engine is available as the MCP tool `cg_search` and in the dashboard search bar (**Text + graph**). Full contract: docs/SEARCH.md."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    166,
+    167
+   ],
+   [
+    "replace",
+    188,
+    189,
+    167,
+    168,
+    [
+     "Search evidence in the dashboard: hybrid results with text rank, BM25 score, graph rank, confidence, RRF score and a hashed source window"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    168,
+    169
+   ],
+   [
+    "delete",
+    190,
+    191,
+    169,
+    169
+   ],
+   [
+    "equal",
+    191,
+    193,
+    169,
+    171
+   ],
+   [
+    "replace",
+    193,
+    194,
+    171,
+    172,
+    [
+     "Every figure below comes from a receipt committed in `benchmarks/` and the charts are regenerated from those files by `tools/readme_charts.py`. Failures and negative results are published with the rest."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    172,
+    173
+   ],
+   [
+    "replace",
+    195,
+    196,
+    173,
+    174,
+    [
+     "**Indexing scales to real SDKs, and staying current is cheap.** After the first index, code-graph re-parses only files whose content changed: on the 2.2-million-line Go SDK a one-file change is re-indexed in 9 s and an unchanged project is re-checked in 3 s. The Go SDK used to hit the 600-second limit; indexing import candidates by package brought it to 52 s with identical facts on the comparison subset (details)."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    174,
+    175
+   ],
+   [
+    "replace",
+    197,
+    201,
+    175,
+    176,
+    [
+     " Indexing time: full index from 0.4 s for 10,000 lines to 52.3 s for the 2.2-million-line Go SDK; re-index after a one-file change from 0.13 s to 9.2 s"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    176,
+    177
+   ],
+   [
+    "replace",
+    202,
+    203,
+    177,
+    178,
+    [
+     "|Project|Lines|Files|Full index|Unchanged|One-file change|Peak memory|Query, text / hybrid|"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    178,
+    179
+   ],
+   [
+    "replace",
+    204,
+    209,
+    179,
+    184,
+    [
+     "|Generated, 8 languages|10,000|62|0.36 s|0.11 s|0.13 s|60 MiB|31 / 31 ms|",
+     "|Generated, 8 languages|100,110|623|2.49 s|0.21 s|0.42 s|118 MiB|50 / 51 ms|",
+     "|Dart SDK 3.6|208,759|433|4.33 s|0.19 s|0.48 s|143 MiB|70 / 77 ms|",
+     "|Generated, 8 languages|1,000,091|6,226|26.99 s|1.24 s|3.58 s|731 MiB|209 / 234 ms|",
+     "|Go SDK go1.27.4|2,233,479|7,035|52.31 s|3.15 s|9.16 s|1,038 MiB|814 / 1,037 ms|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    210,
+    184,
+    185
+   ],
+   [
+    "replace",
+    210,
+    211,
+    185,
+    186,
+    [
+     "Single observations on macOS ARM64 with Python 3.13 on a running desktop; queries are medians of three warm samples of one query. The Dart SDK has 29 and the Go SDK 65 files the parser cannot fully read; code-graph marks them partial and abstains on them (Dart, Go)."
+    ]
+   ],
+   [
+    "equal",
+    211,
+    212,
+    186,
+    187
+   ],
+   [
+    "replace",
+    212,
+    213,
+    187,
+    188,
+    [
+     "**The graph finds code that text search misses.** On the retrieval benchmark, hybrid search puts all 15 relevant symbols in the top five against 9 of 15 for text matching alone, at the same query time (chart and caveats). On ten paraphrased queries whose words differ from the code (*cancelling orders*, *free the mutex*), it now finds 22 of 22 relevant symbols, against 11 of 22 before word roots and synonyms were added (cases: development cases written by the implementer, not an independent test). The cases are small and synthetic: they show the mechanism, not a general accuracy figure."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    188,
+    189
+   ],
+   [
+    "replace",
+    214,
+    215,
+    189,
+    190,
+    [
+     "The improved `locate` was then frozen and measured once on 45 historical bugs from Django, typescript-eslint and Prometheus, chosen by a rule fixed before any run: a file of the historical fix is the first candidate in 23 of 44 cases (main before the change: 10) and among the first five in 30 (main: 17); the changed function is among the first five in 16 of 41 (main: 7). At the same 4,000-character budget it is 28 of 44, so most of the gain comes from ranking, not from the longer answer. A fix made after that freeze cost 7 first-place hits on the same cases; release 1.9.0 restores the evaluated order and scores 23 of 44, 30 of 44 and 18 of 41 there, a re-run made after seeing the results and therefore not blind. This measures localization only, not agents. benchmarks/locate-bench/RESULTS.md."
+    ]
+   ],
+   [
+    "equal",
+    215,
+    216,
+    190,
+    191
+   ],
+   [
+    "replace",
+    216,
+    217,
+    191,
+    192,
+    [
+     "The coding-agent studies report outcomes, token counts, costs and failed calls, with a breakdown by task."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    192,
+    193
+   ],
+   [
+    "delete",
+    218,
+    219,
+    193,
+    193
+   ],
+   [
+    "equal",
+    219,
+    230,
+    193,
+    204
+   ],
+   [
+    "replace",
+    230,
+    231,
+    204,
+    205,
+    [
+     "The run window over the dashboard: a read-only question and its formatted answer, with the agent's steps folded below (recorded with the test fixture client)"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    234,
+    205,
+    208
+   ],
+   [
+    "replace",
+    234,
+    235,
+    208,
+    209,
+    [
+     "prepare with its callers and callees on the map, the Ask your agent request folded to its title, and the Impact and tests tab listing the connected test cases"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    236,
+    209,
+    210
+   ],
+   [
+    "replace",
+    236,
+    238,
+    210,
+    211,
+    [
+     " More views: project guide, architecture and resources, efficiency "
+    ]
+   ],
+   [
+    "equal",
+    238,
+    241,
+    211,
+    214
+   ],
+   [
+    "replace",
+    241,
+    242,
+    214,
+    215,
+    [
+     "Project guide: the six steps the agent follows and where to start in this project"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    245,
+    215,
+    218
+   ],
+   [
+    "replace",
+    245,
+    246,
+    218,
+    219,
+    [
+     "Architecture and resources: SQLite declarations, reads and writes, and other resource observations"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    253,
+    219,
+    226
+   ],
+   [
+    "delete",
+    253,
+    256,
+    226,
+    226
+   ],
+   [
+    "equal",
+    256,
+    265,
+    226,
+    235
+   ],
+   [
+    "replace",
+    265,
+    266,
+    235,
+    236,
+    [
+     "just to choose one; this is not a measured claim of lower LLM token use. See the two-map guide"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    268,
+    236,
+    238
+   ],
+   [
+    "replace",
+    268,
+    269,
+    238,
+    239,
+    [
+     "Functional overview of a declared example shop: Orders, Payment, Inventory and Notifications, with direct-call witnesses and a planned Refunds feature"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    239,
+    240
+   ],
+   [
+    "delete",
+    270,
+    271,
+    240,
+    240
+   ],
+   [
+    "equal",
+    271,
+    277,
+    240,
+    246
+   ],
+   [
+    "replace",
+    277,
+    278,
+    246,
+    247,
+    [
+     "Change with an agent: the six steps, the impact map, the change description with author and reviewer, and the agent panel"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    285,
+    247,
+    254
+   ],
+   [
+    "replace",
+    285,
+    287,
+    254,
+    255,
+    [
+     " Safety boundaries, integration and terminal commands "
+    ]
+   ],
+   [
+    "equal",
+    287,
+    301,
+    255,
+    269
+   ],
+   [
+    "replace",
+    301,
+    305,
+    269,
+    270,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    309,
+    270,
+    274
+   ],
+   [
+    "delete",
+    309,
+    312,
+    274,
+    274
+   ],
+   [
+    "equal",
+    312,
+    328,
+    274,
+    290
+   ],
+   [
+    "replace",
+    328,
+    336,
+    290,
+    291,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    340,
+    291,
+    295
+   ],
+   [
+    "replace",
+    340,
+    341,
+    295,
+    296,
+    [
+     "|You want to know|Command|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    341,
+    342,
+    296,
+    297
+   ],
+   [
+    "replace",
+    342,
+    346,
+    297,
+    301,
+    [
+     "|Where to change for a request, in one answer|`locate \"request text\"`|The likely places to change with their code, callers and tests, plus how much reading it saved (no model call; it refreshes the index first)|",
+     "|What breaks if I change this, and which tests to run|`impact <symbol>` · `verify <symbol> --plan`|Callers up to the depth you choose, each with its callsite, and the tests reached through them (listed, never run)|",
+     "|Where the code for a request is, in a project you do not know|`search \"words\"`|Matching declarations plus the functions they call or are called by, with hashed source windows|",
+     "|Whether a change touched something unintended|`review --base HEAD`|Signatures, calls and findings compared with the last commit, and a test plan|"
+    ]
+   ],
+   [
+    "equal",
+    346,
+    358,
+    301,
+    313
+   ],
+   [
+    "replace",
+    358,
+    360,
+    313,
+    314,
+    [
+     " All commands "
+    ]
+   ],
+   [
+    "equal",
+    360,
+    361,
+    314,
+    315
+   ],
+   [
+    "replace",
+    361,
+    362,
+    315,
+    316,
+    [
+     "|Command|What you get|"
+    ]
+   ],
+   [
+    "equal",
+    362,
+    363,
+    316,
+    317
+   ],
+   [
+    "replace",
+    363,
+    385,
+    317,
+    339,
+    [
+     "|`start [--lang en\\|it] [--json]`|Indexes the project and shows three questions to ask it, with a real example and ready commands.|",
+     "|`index [--full]`|Builds or refreshes `.code-graph/graph.db`; reports exclusions and partial parsing.|",
+     "|`locate TEXT [--limit 5] [--max-chars 5000]`|From the text of a request to the places to change, with their code, callers and tests, and the reading it saved. No model calls.|",
+     "|`search QUERY [--mode hybrid\\|lexical] [--max-chars 9000]`|JSON evidence ranked by FTS5/BM25 and graph RRF.|",
+     "|`map [--depth 2] [--limit 25]`|Module sizes, dependencies, hotspots and likely entry points.|",
+     "|`find <pattern> [--kind class\\|method\\|function]`|Symbols by name or `*` pattern.|",
+     "|`show <sym>`|Signature, members, bases and neighbour counts.|",
+     "|`callers <sym>` / `callees <sym>`|Neighbours with confidence and a callsite each; `callees` also lists external and dynamic calls.|",
+     "|`impact <sym> [--depth 3] [--min-conf medium]`|Transitive callers and the tests found; callbacks and decorator registrations appear as references. `impact <file> --file` works on a whole file.|",
+     "|`path <A> `|The shortest call path found between two symbols.|",
+     "|`context <sym> [--max-chars 4000] [--profile understand\\|change\\|debug\\|review]`|Context for an agent within a character budget, with omissions stated.|",
+     "|`source <file> [--line N] [--max-chars 1200]`|A bounded source window with Unicode columns and a hash.|",
+     "|`features [--query words]` / `prepare [card] …`|Feature cards, entry points and a context packet for a feature change.|",
+     "|`verify <sym> --plan`|Readable test plan with per-test and aggregate argv; `--json` keeps structured evidence. A proposal: nothing is run.|",
+     "|`review [--base REF] [--staged]`|Readable baseline, findings and test summary; `--json` keeps the full structured diff analysis.|",
+     "|`check` / `dead [--all]`|Candidates: arity, missing methods, duplicates, cycles, security (hardcoded keys, secrets named for the browser, unverified Stripe webhooks); symbols without known callers.|",
+     "|`routes [--unlinked]`|HTTP routes (Express/Hono, Next.js, Flask, FastAPI, Django, Laravel, Go, Spring) and the requests that reach them (`fetch`, axios, `requests`/`httpx`, Go `net/http`, Dart `http`/dio); each match becomes a graph edge, so `impact` on a handler shows the frontend code that calls it.|",
+     "|`architecture` / `stats`|Resource observations kept apart from calls; index coverage.|",
+     "|`export [--symbol <sym>] [--depth 2]`|A self-contained offline HTML graph (no server, network or CDN).|",
+     "|`explore` / `mcp`|The dashboard; the MCP server on stdio.|",
+     "|`change …`|The change flow from the terminal.|",
+     "|`selftest`|25 checks on fixtures: `TRUST` or `DISTRUST`.|"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    386,
+    339,
+    340
+   ],
+   [
+    "replace",
+    386,
+    387,
+    340,
+    341,
+    [
+     "`<sym>` can be `name`, `Class.method`, `Class::method`, `path/file.php:name` or `path/file.php:123`; repeat an ambiguous name with its path or class. Most commands accept `--json`; the full syntax is in SKILL.md."
+    ]
+   ],
+   [
+    "equal",
+    387,
+    388,
+    341,
+    342
+   ],
+   [
+    "delete",
+    388,
+    391,
+    342,
+    342
+   ],
+   [
+    "equal",
+    391,
+    399,
+    342,
+    350
+   ],
+   [
+    "replace",
+    399,
+    401,
+    350,
+    351,
+    [
+     " Example prompts "
+    ]
+   ],
+   [
+    "equal",
+    401,
+    422,
+    351,
+    372
+   ],
+   [
+    "delete",
+    422,
+    425,
+    372,
+    372
+   ],
+   [
+    "equal",
+    425,
+    429,
+    372,
+    376
+   ],
+   [
+    "replace",
+    429,
+    430,
+    376,
+    377,
+    [
+     "|Language|What is resolved|Contract|"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    431,
+    377,
+    378
+   ],
+   [
+    "replace",
+    431,
+    439,
+    378,
+    386,
+    [
+     "|Python|Imports and re-exports, typed receivers, callbacks and decorators, modules loaded with `importlib`/`runpy`, FastAPI/Flask routes|LANGUAGES|",
+     "|JavaScript / TypeScript|ES and CommonJS modules, barrels, `tsconfig` paths, workspace packages, JSX components|LANGUAGES|",
+     "|PHP|Namespaces, function and class imports, callbacks, WordPress hooks|LANGUAGES|",
+     "|Go|Package/import calls and explicit concrete receivers; interfaces and build variants abstain|GO|",
+     "|Dart|Libraries, relative and local `package:` imports, static methods; instance dispatch abstains|DART|",
+     "|Java|Declared static/private/final subset; overloads and virtual dispatch abstain|JAVA|",
+     "|Swift|File-local private/static subset; overloads and imports abstain|SWIFT|",
+     "|SQLite SQL|Tables, views and queries with read/write observations, separate from calls|SQL|"
+    ]
+   ],
+   [
+    "equal",
+    439,
+    440,
+    386,
+    387
+   ],
+   [
+    "delete",
+    440,
+    441,
+    387,
+    387
+   ],
+   [
+    "equal",
+    441,
+    444,
+    387,
+    390
+   ],
+   [
+    "replace",
+    444,
+    445,
+    390,
+    391,
+    [
+     "- **Lexical, not semantic.** Search matches the words you use, their roots and a small list of common programming synonyms; it does not translate a question or use embeddings. Ask the agent to reformulate a request into code terms — the agent search guide does this."
+    ]
+   ],
+   [
+    "equal",
+    445,
+    448,
+    391,
+    394
+   ],
+   [
+    "replace",
+    448,
+    451,
+    394,
+    397,
+    [
+     "- **Local data.** `.code-graph/graph.db` contains metadata and source excerpts. It excludes itself from Git; do not publish it. See PRIVACY.md.",
+     "- **Measurements.** The scale results describe the tested repositories and hardware. The agent study covers 23 historical bugs from three repositories, with one run per variant.",
+     "- **Interface language.** The command line, the engine's messages and the guide are in English; the dashboard, `cg start` and this README are in English and Italian. JSON keys are in English."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    457,
+    397,
+    403
+   ],
+   [
+    "delete",
+    457,
+    458,
+    403,
+    403
+   ],
+   [
+    "equal",
+    458,
+    459,
+    403,
+    404
+   ],
+   [
+    "replace",
+    459,
+    488,
+    404,
+    405,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    492,
+    405,
+    409
+   ],
+   [
+    "delete",
+    492,
+    493,
+    409,
+    409
+   ],
+   [
+    "equal",
+    493,
+    495,
+    409,
+    411
+   ],
+   [
+    "replace",
+    495,
+    496,
+    411,
+    412,
+    [
+     "If code-graph helps you, leave a star on GitHub and support my work with a contribution on Ko-fi."
+    ]
+   ],
+   [
+    "equal",
+    496,
+    497,
+    412,
+    413
+   ],
+   [
+    "replace",
+    497,
+    498,
+    413,
+    414,
+    [
+     "ko-fi"
+    ]
+   ],
+   [
+    "equal",
+    498,
+    501,
+    414,
+    417
+   ],
+   [
+    "replace",
+    501,
+    502,
+    417,
+    418,
+    [
+     "Code contributors appear on GitHub's contributors page. I welcome sponsorships from individuals and organisations that want to support code-graph's development: contribute on Ko-fi or open an issue to discuss a collaboration."
+    ]
+   ],
+   [
+    "equal",
+    502,
+    505,
+    418,
+    421
+   ],
+   [
+    "replace",
+    505,
+    507,
+    421,
+    423,
+    [
+     "- **Report a problem or suggest an idea** in the issues. For a security problem, follow SECURITY.md.",
+     "- **Contribute** with a pull request; run `selftest` and the test suite first. Contributions are accepted under the project's license."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    510,
+    423,
+    426
+   ],
+   [
+    "replace",
+    510,
+    513,
+    426,
+    427,
+    [
+     "FSL-1.1-MIT: free to use, modify and share for any purpose except a competing product or service; each version becomes MIT two years after release · Developed by Stefano D'Agostino · GitHub"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

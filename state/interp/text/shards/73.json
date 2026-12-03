@@ -3753,5 +3753,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8c0ecb9a670a": {
+  "identity": {
+   "one_liner": "多渠道编码服务逆向聚合网关，封装为 OpenAI/Anthropic 兼容 API",
+   "review": "Coding2API 把 CodeBuddy、TRAE SOLO、OpenCode Zen、Kilo、Qoder、CodeArts、OfficeAce、小浣熊、灵犀等渠道封装为 OpenAI/Responses/Anthropic/Gemini 兼容 API，提供公共凭证池、健康度调度、会话粘性与按人用量统计，采用 FastAPI 与 SQLite，支持 Docker 部署和三角色管理。README 明确标注为逆向接口、未做安全审计，仅供学习研究，公网部署需自行配置反向代理与鉴权。",
+   "highlights": [
+    "提供 /v1/chat/completions、/v1/responses、/v1/messages、/v1/embeddings、/v1/models 等多协议出口，支持流式与非流式",
+    "公共凭证池按健康度、到期额度、权重调度，多轮对话粘同一凭证，模型列表按可用凭证加载",
+    "包含三角色权限（admin/operator/viewer）、审计日志、脱敏用量统计、月度账单导出与 Prometheus /metrics"
+   ],
+   "use_cases": [
+    "学习研究各渠道协议封装与 API 网关调度机制的参考实现",
+    "团队内部共享凭证池并按人统计用量、生成月度成本账单",
+    "为 OpenAI/Claude/Gemini 兼容客户端提供统一接入点，用于 RAG、检索与补全场景"
+   ]
+  },
+  "sha": "8c0ecb9a670a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4755a43fe7e3": {
+  "identity": {
+   "one_liner": "基于静态文件 HTTP Range 查询的 Rust/WASM 无服务器全球地理编码库",
+   "review": "texspace 用 Rust 实现地理编码，将约 4.5 亿条屋顶数据打包为 8.8 GB 静态 .txg 归档与 SQLite 分片，通过 HTTP 206 Range 请求在浏览器、Cloudflare Workers、离线移动端或本地环境中查询，不依赖后端服务。数据源自 OpenStreetMap、Overture Maps 等。提供 JS/TS、Python、CLI、DuckDB 扩展与 MCP 工具，支持自托管与离线城市包。",
+   "highlights": [
+    "支持从静态 .txg 文件通过 HTTP Range 请求查询约 4.5 亿全球屋顶点，可在浏览器、边缘（Cloudflare Workers）、离线移动端及 Rust/JS/Python/DuckDB 中运行",
+    "先做 S2 空间足迹交集再做地址解析，按 parcel→rooftop→building-snapped→interpolated 四级顺序解析门牌号，包含模糊拼写容错与非拉丁文字自动罗马化",
+    "提供 Pelias 兼容 HTTP 接口、CLI、Rust/Python SDK、离线 GeoIP 与时区端点、MCP 服务器及多架构 Docker 镜像"
+   ],
+   "use_cases": [
+    "电商结账地址校验与表单自动填充",
+    "地图应用中的地点搜索与反向地理编码（MapLibre 集成）",
+    "无服务器或离线环境下的批量 CSV/仓库 SQL 地理编码与 AI Agent 地址工具"
+   ]
+  },
+  "sha": "4755a43fe7e3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "508c88e6d431": {
+  "identity": {
+   "one_liner": "Java/Python 协同的企业客服后端，含多智能体编排与 LangGraph 工作流",
+   "review": "该系统提供浏览器工作台的企业客服后端，支持订单查询、售后政策检索、工单登记与人工交接草稿。Java 21/Spring Boot 3.4 端通过 Spring AI 接入 DeepSeek，实现 Planner/Executor/Critic 编排与 SSE 流式对话；Python/FastAPI 端以 LangGraph 分流咨询、自动建单与人工核对。含 Redis 会话记忆、Lua 限流、MySQL 事务建单与 Outbox 通知。无模型密钥时健康检查与知识检索仍可用，模型对话返回 503。",
+   "highlights": [
+    "提供 SSE 流式对话、Java 多智能体和 Python LangGraph 三种模式，返回执行计划、审查结果与工作流轨迹",
+    "工单审核记录与 Outbox 事件同事务提交，消费者按事件 ID 去重，失败进入死信队列；内部建单接口支持按 userId 隔离的 Idempotency-Key 防重",
+    "集成 RAG 售后政策检索（向量与关键词联合排序）、Redis 会话记忆（TTL 24 小时）、Redis Lua 滚动限流（每用户 60 秒 15 次）与提示词护栏"
+   ],
+   "use_cases": [
+    "需要订单查询、售后政策核对与待审核工单登记的企业客服场景",
+    "演示 Spring AI 多智能体编排与 LangGraph 跨语言服务间回调的集成方式",
+    "通过 Docker Compose 在本机运行包含 MySQL、Redis、RabbitMQ 的完整演示环境"
+   ]
+  },
+  "sha": "508c88e6d431",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

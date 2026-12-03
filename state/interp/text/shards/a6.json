@@ -3480,5 +3480,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "15910a99fe7d": {
+  "identity": {
+   "one_liner": "按调用者权限裁剪 schema 的 Text-to-SQL 表选择工具",
+   "review": "Schemagate 是一个 Python 库，用于 Text-to-SQL 场景下的 schema 表选择：先按调用者（principal/role）的授权过滤表，再将选中表的 DDL 送入提示词。支持 Postgres、Oracle、MySQL、SQL Server、SQLite，适配 LangChain、LlamaIndex、MCP 等 SQL agent。选择器本地运行（BM25 加哈希向量器），不调用模型，唯一依赖为 SQLAlchemy。README 注明该项技术有专利申请中。",
+   "highlights": [
+    "按调用者授权过滤表，无权读取的表不进入提示词，而非排序靠后",
+    "支持 Postgres、Oracle、MySQL、SQL Server 和 SQLite，适配 LangChain、LlamaIndex、MCP 等 SQL agent",
+    "选择器不调用模型，离线运行；默认使用哈希 n-gram 向量器，可选用 join graph 权重"
+   ],
+   "use_cases": [
+    "多角色共用数据库的问答系统，不同用户只能看到各自有权访问的表",
+    "大 schema（数百表以上）的 Text-to-SQL 应用需要缩减提示词中的 schema 部分以控制 token 用量",
+    "已有 SQL agent 需在模型看到 schema 之前执行身份过滤的场景"
+   ]
+  },
+  "sha": "15910a99fe7d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "780b2828ac79": {
+  "identity": {
+   "one_liner": "Access 风格的桌面数据库工作台，数据存于单个 SQLite 文件",
+   "review": "BaseCraft 是一款开源桌面数据库应用，采用 TypeScript 编写，运行于 Windows、macOS 与 Linux。它提供表、查询、窗体、报表、宏等对象，数据保存在单个 .basecraft 文件（即普通 SQLite 数据库），并支持链接 PostgreSQL、SQL Server、Access、Excel/CSV 等外部数据源。项目处于早期开发阶段（preview 0.7.0），1.0 前可能有不兼容变更，适合构建小型数据录入应用的桌面用户。",
+   "highlights": [
+    "在单个 SQLite 数据库文件中构建表、查询、窗体、报表，用户表为普通 SQLite 表",
+    "支持链接 PostgreSQL、SQL Server、Access（.accdb/.mdb）及 CSV/Excel 文件，并提供数据迁移到服务器的工具",
+    "内置离线 Python（Pyodide，含 numpy/pandas）、图表、11 种界面语言，无账户无遥测"
+   ],
+   "use_cases": [
+    "在 Windows/macOS/Linux 上无需服务器构建小型数据录入应用",
+    "读取现有 Access 数据库的表或从 Excel/CSV 导入数据",
+    "为仅需运行数据库的用户分发 BaseCraft Runtime（无设计视图）"
+   ]
+  },
+  "sha": "780b2828ac79",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1fb10691443": {
+  "identity": {
+   "one_liner": "Apache Cloudberry 的外部数据查询扩展框架，内置多源连接器",
+   "review": "PXF 是面向 Apache Cloudberry（孵化中）等分布式数据库的可扩展外部数据访问框架，用于查询元数据不受数据库管理的外部数据文件。它提供 HDFS、Hive、HBase 及 JDBC 数据源的内置连接器，支持自定义连接器，并通过外部表协议处理器和 FDW 两种扩展接入数据库。构建依赖 Cloudberry、JDK 17/21 和 Go，本地开发需运行中的 Cloudberry 集群。项目派生自 greenplum/pxf。",
+   "highlights": [
+    "内置 HDFS、Hive、HBase、JDBC 数据源的连接器，用户可自建连接器",
+    "提供外部表协议处理器与 Foreign Data Wrapper（FDW）两种 Cloudberry 扩展",
+    "提供含 Cloudberry、Hadoop、PXF 的 Docker 开发环境与 IntelliJ 调试配置"
+   ],
+   "use_cases": [
+    "在 Cloudberry/Greenplumb 中用 SQL 查询 HDFS 文件与 Hive/HBase 表",
+    "通过 JDBC 连接器访问外部关系型数据库数据",
+    "开发自定义连接器接入其他数据存储或处理引擎"
+   ]
+  },
+  "sha": "a1fb10691443",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a5b9383a30d": {
+  "identity": {
+   "one_liner": "本地优先的单用户 AI 学习材料生成与阅读工作台",
+   "review": "AI Edu 2.0 是一个本地优先、面向单用户的教程生成与阅读工作台，基于 Next.js 前端与 FastAPI 后端。用户用自然语言描述学习需求，系统生成教程、练习、试卷等材料，链路包含规划、生成、题答正确性检查与定向修复。任务支持暂停、恢复和调用记录审计；质检仅覆盖题答正确性，专业校准等保持未验证状态。",
+   "highlights": [
+    "通过自然语言描述需求，生成教程、练习、试卷等学习产出，题目与答案按题项配对保存",
+    "质量检查固定为 correctness-only（题答正确性），发现错误时生成修复指令并定向复检",
+    "任务链路记录每次模型调用的阶段、耗时、token 与费用，支持暂停、恢复与 unknown 隔离"
+   ],
+   "use_cases": [
+    "自学新主题：生成带例子、练习与答案的教程，在阅读页逐步学习",
+    "教师或教研准备练习与试卷：指定题型、题量、分值与难度后导出",
+    "把已有资料（txt/md/pdf/docx/epub 等）整理成学习路线与阅读指引"
+   ]
+  },
+  "sha": "5a5b9383a30d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

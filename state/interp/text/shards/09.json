@@ -3889,5 +3889,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c2dafa0df102": {
+  "identity": {
+   "one_liner": "通过 MCP 协议向 LLM 提供_exasol 数据库访问的服务器",
+   "review": "Exasol MCP Server 是一个 Python 实现的 MCP 服务器，为 LLM 客户端（如 Claude Desktop）提供对 Exasol 数据库的访问。其工具可枚举 schema、表、视图、函数和 UDF 脚本等元数据，支持对象描述与关键词搜索，并可执行数据读取类 SQL 查询。需 Python ≥3.11.5，通过 uv 运行，配置依赖环境变量（DSN、用户名、密码）。README 中的安全声明指出 LLM 行为不可完全预测，使用者需自行建立治理与授权控制。",
+   "highlights": [
+    "收集数据库元数据：枚举 schema、表、视图、函数和 UDF 脚本，提供过滤与关键词搜索",
+    "描述数据库对象：表返回列与约束，函数/脚本返回输入输出参数",
+    "执行给定的 SQL 数据读取查询，支持本地与远程 HTTP 两种部署模式"
+   ],
+   "use_cases": [
+    "在 Claude Desktop 等 MCP 客户端中连接 Exasol 数据库供 LLM 查询元数据",
+    "以远程 HTTP 服务器方式部署，供多客户端访问数据库工具",
+    "为构建 AI 数据工作流的开发者提供可包装的 MCP 服务器实现"
+   ]
+  },
+  "sha": "c2dafa0df102",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ca0ec177480": {
+  "identity": {
+   "one_liner": "自托管 AI 智能体平台，基于 Docker 与 MCP 协议运行多代理协作",
+   "review": "Ontheia 是一个以 Docker 部署的开源（AGPL v3/商业双许可）AI 智能体平台，面向需要在自有基础设施上运行 AI 的组织。它支持多模型供应商（Claude、GPT、Gemini、Grok、Ollama 等）、多用户角色控制、MCP 工具连接、pgvector 长期记忆、可视化 Chain 工作流、定时任务与 Webhook 触发。通过 PostgreSQL 行级安全实现用户数据隔离，需至少一个模型供应商 API 密钥方可使用。",
+   "highlights": [
+    "支持多模型供应商切换，包括 Claude、GPT、Gemini、Grok、Ollama 及 OpenAI 兼容接口",
+    "MCP 原生架构连接外部工具，基于 Agent Skills 标准的可复用技能模块，含内置 skill-creator",
+    "内置 pgvector RAG 长期记忆（分情景/语义/程序/工作/文档五类），支持代理间 delegate-to-agent 委派协作与 Mermaid 图表渲染"
+   ],
+   "use_cases": [
+    "组织内部多用户 AI 工作台，通过角色权限与行级安全隔离不同用户的数据与文件访问",
+    "通过 Webhook 触发器和定时任务实现无人值守的代理运行，结果与审批集中到 Inbox 处理",
+    "将多步骤业务流程以无代码 Chain 管线编排，由多个专职代理分工协调完成"
+   ]
+  },
+  "sha": "8ca0ec177480",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94f0884cbebf": {
+  "identity": {
+   "one_liner": "通过 MCP 为 AI 编码代理提供带来源追溯的自托管记忆服务",
+   "review": "Provena 是面向 Claude Code、Codex、Gemini CLI 等 MCP 客户端的开源自托管记忆系统。它将对话轮次存为仅追加事件，从中提取候选事实（claim），需人工在 Next.js 控制台审核晋升；memory_explain 可追溯每条记忆的来源、审核与冲突记录。基于 FastAPI + PostgreSQL/pgvector + Ollama 构建，需 Python 3.11+、pipx 与 Docker Compose（可选无 Docker 模式，控制台仍需 Docker）。",
+   "highlights": [
+    "对话以 append-only 事件存储，claim 始终链接回原始来源，agent 密钥无法晋升候选事实，仅人工审核可提升",
+    "提供 memory_explain 接口，追踪 claim 到源事件、抽取运行、审核操作、冲突及交付记录",
+    "默认全本地运行，抽取使用 Ollama 本地模型，模型未就绪时用关键词检索；MIT 许可"
+   ],
+   "use_cases": [
+    "需要跨会话检索上下文、且要核查代理记忆来源与可信度的编码代理工作流",
+    "需要审计日志与人工审核环节的记忆管理（如团队记忆_poisoning 风险较高的场景）",
+    "连接远程自托管实例：通过 API URL、agent 密钥与 scope ID 接入现有服务"
+   ]
+  },
+  "sha": "94f0884cbebf",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

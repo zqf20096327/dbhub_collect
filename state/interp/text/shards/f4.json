@@ -3767,5 +3767,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7781bd5bbdaf": {
+  "identity": {
+   "one_liner": "本地代码库上下文层，为 AI 代理提供持久记忆与 AST 检索。",
+   "review": "Infimium 是一个运行在本地的代码库上下文与记忆层，通过 MCP 协议向 Cursor、Claude Desktop 等 AI 编码代理提供语义代码搜索、依赖图查询和会话记忆。数据存于 SQLite，嵌入模型依赖本地 Ollama；采用 AST 签名先于完整代码的检索方式，并提供三层记忆模型（活动暂存、情节归档、语义账本）。需 Node.js 22.5 以上。",
+   "highlights": [
+    "作为 MCP 服务器提供 13 个工具，包括语义代码搜索、符号展开、依赖图查询和本地文档检索",
+    "三层记忆模型：Active Scratchpad（会话级）、Episodic Archive（SQLite 长期归档）、Semantic Ledger（持久键值账本）",
+    "采用 AST-first 检索策略，先返回轻量符号签名，按需展开完整实现；支持后台定时自动更新记忆"
+   ],
+   "use_cases": [
+    "让 AI 编码代理在多会话间保留任务进度与决策记录，减少会话重启后的上下文丢失",
+    "通过语义搜索和依赖图快速定位代码符号及其调用关系，替代大段文件转储",
+    "在本地离线环境下为代码库建立私有索引与文档检索，无需上传代码"
+   ]
+  },
+  "sha": "7781bd5bbdaf",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff8cab2b2ff8": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的本地权限网关，通过 MCP 连接器、审批流和加密凭据库控制操作",
+   "review": "AIPermission 是单用户的本地开发者网关，用于让 AI 助手经 MCP 执行受限的连接器操作而不直接接触凭据。开发者将凭据存入 SQLCipher 加密的本地 SQLite，按项目/目标/凭据/动作粒度授予 MCP token 权限，规则分为 blocked、approval_required、always_run 三种。它是 pre-1.0 软件，仅限本机运行，不支持远程多用户或团队 RBAC，且历史与审计记录受保留策略约束、删除本地数据库即丢失。",
+   "highlights": [
+    "内置 ClickHouse、Docker、Kafka/Redpanda、Kubernetes、Mail、Postgres、RabbitMQ、Redis/Valkey、S3、SQL Server、SSH 连接器，统一走同一权限、审批、历史与审计管线",
+    "每条 token/target/profile/action 权限解析为 blocked、approval_required 或 always_run 三种规则，审批请求携带上下文快照，相关变更会使请求失效",
+    "凭据存储在 SQLCipher 加密的本地 SQLite 中，不通过 MCP 或常规 REST API 返回；历史与审计为加密、可配置保留期的本地记录"
+   ],
+   "use_cases": [
+    "开发者希望 AI 助手操作本机的 Postgres、Kubernetes、SSH 等系统，但凭据不交给模型",
+    "对 AI 发起的连接器操作（如发邮件、执行 SQL 写入）需要人工审批的 human-in-the-loop 工作流",
+    "需要按 token、按动作粒度控制 AI 可见的连接器目标并留有本地历史记录的个人开发环境"
+   ]
+  },
+  "sha": "ff8cab2b2ff8",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17e6bdc480c3": {
+  "identity": {
+   "one_liner": "在TiDB与MySQL上测量二级索引成本的学生实验基准项目",
+   "review": "该项目用于在TiDB v8.5.5与MySQL 8.4.11 InnoDB上测量`shipments`表二级索引的容量、读、写三方面成本，包含B.1容量、RQ1覆盖索引读、RQ2选择率阈值、RQ3主键类型、RQ4 Sysbench写负载等实验脚本。使用PowerShell脚本驱动，前置检查会校验PROFILE、Docker内存/CPU、是否插电及配置与Git一致，跨机器不做绝对值对比。",
+   "highlights": [
+    "提供B.1、RQ1-RQ4五个实验的PowerShell脚本与汇总工具，结果输出到results/目录",
+    "包含TiDB 8.5.5（1 PD、1 TiDB、3 TiKV）与MySQL 8.4.11的Docker Compose配置（XS规格）",
+    "测量前执行检查命令，校验Docker资源、电源状态与配置文件与Git是否一致"
+   ],
+   "use_cases": [
+    "在TiDB与MySQL上对比二级索引对容量、读延迟、写吞吐的影响",
+    "复现固定seed、固定配置的跨数据库基准实验",
+    "演示TiDB集群容错（关闭一个TiKV）与在线扩容节点"
+   ]
+  },
+  "sha": "17e6bdc480c3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

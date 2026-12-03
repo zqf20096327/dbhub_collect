@@ -3235,5 +3235,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8739d924e2aa": {
+  "identity": {
+   "one_liner": "基于 Rust 的开源 Lakehouse 引擎，通过 PostgreSQL 协议访问对象存储上的数据",
+   "review": "LakeSoul 是 LF AI & Data 沙盒项目，实现一个 PostgreSQL wire 协议端点，使 psql、psycopg 等 PG 客户端直接对对象存储上的表执行 DDL、DML、事务块，并提供 ADBC 联邦查询、PostgreSQL/MySQL CDC 订阅、会话级增量 SQL、IVF+RaBitQ 向量索引与 Tantivy BM25 全文检索。Rust 实现，提供直接读元数据的 Python SDK。快速启动用 Docker 一键容器，Python 侧 pip install lakesoul，Apache 2.0 协议。",
+   "highlights": [
+    "实现 PostgreSQL wire 协议、扩展查询协议、pg_catalog 与 psql \\d，DDL/DML/显式事务在 lakehouse 引擎上执行",
+    "支持 ADBC 外部表联邦查询（PostgreSQL/MySQL/SQLite/DuckDB/BigQuery/Snowflake/Trino 及 S3 文件）与 PG/MySQL CDC 订阅",
+    "向量与结构化过滤在同一执行计划中，IVF+RaBitQ 与 BM25 索引随写入维护；Python SDK 经 Rust IO 层输出 Arrow，可转 Daft/Ray/PyTorch"
+   ],
+   "use_cases": [
+    "让现有 PostgreSQL 客户端和 BI 工具直接查询对象存储上的数据湖表",
+    "通过 SQL 订阅将 PostgreSQL/MySQL 源同步为 CDC 表并执行增量 INSERT...SELECT",
+    "为训练或 RAG 任务在 Python 中以 Arrow/Daft/Ray/PyTorch 数据集形式读取同一批表"
+   ]
+  },
+  "sha": "8739d924e2aa",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb8183e80685": {
+  "identity": {
+   "one_liner": "Python 库，为 text-to-SQL 按调用者权限和相关性裁剪提示中的数据库 schema。",
+   "review": "schemagate 是一个 Python 库（pip 安装），在 LLM 生成 SQL 之前对数据库 schema 做两件事：按调用者身份和角色过滤其无权读取的表，并用 BM25 加哈希向量的离线选择器保留问题所需表。支持 Postgres、Oracle、MySQL、SQL Server、SQLite，可接入 LangChain、LlamaIndex、MCP 等 SQL agent。README 注明一例目标表被遗漏的情形（86.7% 覆盖率），使用前需自行评估。",
+   "highlights": [
+    "按 Principal/角色先过滤再排序，无权表不进入提示文本",
+    "选择器不调用模型：BM25 加哈希 n-gram 向量化器，离线运行",
+    "提供 CLI（demo/select/studio）、Python API 及可选的 join graph 权重（Catalog.join_weight）"
+   ],
+   "use_cases": [
+    "多角色共享数据仓库上构建 text-to-SQL/NL2SQL agent，需要按调用者裁剪可见表",
+    "大 schema（数十至数百表）下减少每次提问携带的 schema 提示 token",
+    "配合行级安全（RLS/VPD）使用，避免模型对不可读表写出返回空结果的 SQL"
+   ]
+  },
+  "sha": "eb8183e80685",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6850b8bcb3f3": {
+  "identity": {
+   "one_liner": "校园图书馆管理系统，React + Spring Boot REST API + MySQL 实现",
+   "review": "这是一个面向校园图书馆的 Web 应用，包含读者与管理员工作台：前端用 React 18 + TypeScript + Vite，后端用 Java 17 的 Spring Boot 提供 REST API，数据存于 MySQL 8.4（描述中提到的 TiDB 在 README 中未出现）。覆盖注册登录、图书检索、借还、罚款、通知、审计日志等模块，通过 Docker Compose 部署，Flyway 管理数据库迁移，本地开发默认使用 H2 文件数据库。",
+   "highlights": [
+    "支持 JWT 认证、角色权限校验、事务化借还与罚款计算，罚款单日金额和宽限期可通过环境变量配置",
+    "提供图书检索/分页、管理员报表、逾期列表与交易 CSV 导出；审计端点只读且仅限管理员访问",
+    "Flyway 迁移（V1–V3）与 HikariCP 连接池；测试包含 H2 并发检查及基于 Testcontainers 的 MySQL 8.4 集成测试"
+   ],
+   "use_cases": [
+    "校园或小型图书馆的图书目录、会员、借阅与罚款管理",
+    "需要 Docker Compose 一键部署的前后端分离教学/学习项目",
+    "研究借阅行锁、事务性罚款评估、审计日志与 Flyway 基线迁移的参考实现"
+   ]
+  },
+  "sha": "6850b8bcb3f3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

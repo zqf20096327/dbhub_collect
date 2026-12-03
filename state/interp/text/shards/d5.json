@@ -3485,5 +3485,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5f44693da4aa": {
+  "identity": {
+   "one_liner": "为 EF Core 数据库错误提供强类型异常的分类库",
+   "review": "该库将 EF Core 统一包装的 DbUpdateException 按错误原因细分为 UniqueConstraintException、CannotInsertNullException 等具体异常类型，开发者通过在 DbContext 中调用 UseExceptionProcessor 即可使用。支持 SQLServer、PostgreSQL、SQLite、Oracle、MySQL 五种数据库，MySQL 区分官方驱动与 MySqlConnector 驱动提供两个包；另提供不含 EF Core 依赖的 DbExceptionClassifier 包用于纯 ADO.NET 场景。",
+   "highlights": [
+    "将 DbUpdateException 细分为 UniqueConstraintException、MaxLengthExceededException、ReferenceConstraintException 等类型，且这些异常继承自 DbUpdateException 以保持兼容",
+    "提供 UseExceptionProcessor 扩展方法，支持在 OnConfiguring 或 DbContextPool 配置中接入",
+    "无专用包的提供方（如 Devart dotConnect）可自行实现 IDbExceptionClassifier 接口接入分类逻辑"
+   ],
+   "use_cases": [
+    "需要按唯一约束冲突、必填列为空、超长、数值溢出、外键约束等具体原因分别处理 EF Core 保存错误的 .NET 应用",
+    "使用非内置 ADO.NET 提供方、需自行实现错误码分类的数据库项目",
+    "不使用 EF Core、需直接分类 ADO.NET DbException 的场景（DbExceptionClassifier 包）"
+   ]
+  },
+  "sha": "5f44693da4aa",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0dc8fa90a908": {
+  "identity": {
+   "one_liner": "在 PostgreSQL 中执行 chDB 查询并从外部源复制数据的扩展",
+   "review": "该项目为 PostgreSQL 提供 chdb 扩展和 chdb_hook 模块：前者通过 chdb_query() 函数执行 chDB 查询，后者挂接 COPY 命令及 CREATE TABLE，从 S3、GCS、Azure Blob、文件或 http URL 复制数据入库。查询由独立的 chdb_helper 进程执行，与主 Postgres 进程隔离；每次查询使用临时磁盘数据库，查询之间完全隔离。依赖 PostgreSQL 15+ 和 chDB 库 v26.7.3+，仅支持 Linux 和 macOS。",
+   "highlights": [
+    "提供 chdb_query() 函数在 Postgres 内执行 chDB 查询",
+    "chdb_hook 挂接 COPY 和 CREATE TABLE，支持从 S3、GCS、Azure Blob、file、http URL 导入数据",
+    "依赖独立的 chdb_helper 进程执行查询，崩溃不影响其他 Postgres 会话"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 中读取数据湖上的 CSV、JSON、Parquet 等格式文件并加载入表",
+    "通过单条 COPY 命令从对象存储的多个文件批量导入记录",
+    "由 URL 直接建表并载入远程数据文件"
+   ]
+  },
+  "sha": "0dc8fa90a908",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b01b7707581b": {
+  "identity": {
+   "one_liner": "Pi 终端编码代理的扩展，提供共享记忆、可选加密归档与侧边对话",
+   "review": "pi-noodle 是面向 Pi 终端编码代理的扩展（原名 pi-jarvis），为主会话与侧聊提供共享的本地明文记忆、可搜索的会话归档及可选的归档加密，并通过记忆编辑器管理笔记。共享记忆在受信项目中默认开启，归档、加密、仓库工具等均为独立开关。需 Pi 1.0.0+ 与 Node.js 22.19.0+，加密含原生依赖，本地运行时验证仅限 Linux。",
+   "highlights": [
+    "共享记忆支持项目级与全局级笔记，提供有界自动召回与本地关键词搜索，不使用嵌入或后台模型任务",
+    "可选归档加密覆盖活动归档数据库、搜索索引和 SQLite 日志，支持密码、会话授权、时限或 OS 凭证存储解锁",
+    "侧聊通过 /noodle 打开独立线程，可用 F2 选择物理模型、F3 调整思考级别，关闭面板后已分配任务可继续运行"
+   ],
+   "use_cases": [
+    "在多个会话间保存和检索项目决策、偏好与参考资料，避免重复说明",
+    "需要以可搜索归档记录会话历史并对磁盘上的归档数据加密的场景",
+    "在不打断主任务的前提下另开线程提问或查询细节"
+   ]
+  },
+  "sha": "b01b7707581b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3795016722d": {
+  "identity": {
+   "one_liner": "基于 Raft 与 SlateDB、将状态保存在 S3 的 etcd v3 兼容服务。",
+   "review": "slatedb-etcd 是用 Rust 实现的 etcd v3 兼容服务器，Raft 日志多数派确认后提交写入，由 leader 后台将状态写入 S3，各成员通过 checkpoint 加内存 overlay 读取。每个集群需要一个 S3 兼容存储。项目处于早期开发阶段，API、磁盘与 S3 格式均可能在任意版本变更且无迁移路径，README 提示勿存储无法重建的数据。",
+   "highlights": [
+    "兼容现有 etcd 客户端（etcdctl、Go client、Kubernetes），无需修改",
+    "实现 KV/Txn（MVCC、嵌套事务、ReadIndex）、Watch、Lease、Auth（bcrypt、RS256 JWT）、TLS、成员变更与 leader 转移等功能",
+    "状态在 S3 中保持单份共享副本，follower 通过打开共享 checkpoint 恢复"
+   ],
+   "use_cases": [
+    "需要 etcd v3 接口但希望状态存储于 S3 兼容对象存储的场景",
+    "以 k3s 为前端评估将其作为 Kubernetes 数据存储",
+    "通过 Rust API 嵌入到自有 Tokio 运行时的应用"
+   ]
+  },
+  "sha": "e3795016722d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d52e860a5133": {
+  "identity": {
+   "one_liner": "T3 Code 编码代理集群的控制平面，以 SQLite 账本管理队列与状态",
+   "review": "Foreman 是面向 T3 Code 编码代理集群的控制平面：用户通过一个长驻主会话下发任务，由其将工作分派到多个 worker 线程执行，执行层依赖 T3 原生委派与 ACP 提供方（DimAgent/Codex/Claude 等）。任务、租约、尝试、事件与聊天记录持久化于 SQLite 账本；提供租约检测、重试、幂等建任务、可选完成契约与独立验收评审。适合在 T3 Code 上持续处理临时性任务的团队。",
+   "highlights": [
+    "持久化 SQLite 账本记录任务、租约、尝试、事件与聊天，重启后状态可恢复",
+    "支持幂等任务创建、租约心跳与丢失检测、静默线程对账",
+    "风险类任务默认经独立验收评审，报告包含结论、证据与工件"
+   ],
+   "use_cases": [
+    "在 T3 Code 上用单一会话持续接收并分派大量临时编码任务",
+    "任务崩溃或 worker 静默后需恢复、重试与状态查询",
+    "需要周期性检查（如定时巡检 PR）并生成一次性任务"
+   ]
+  },
+  "sha": "d52e860a5133",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

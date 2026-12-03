@@ -3576,5 +3576,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e8320439d3f0": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Workers 的多租户 SaaS 起始套件，含 Hono API、React UI 与 CLI",
+   "review": "Rocketflare 是一个单仓库多租户 SaaS 起始套件，运行于 Cloudflare Workers 之上，配合 Postgres、React 19 UI 和共享 zod 契约包，内置租户隔离、登录认证、角色权限、后台任务、实时推送、文件存储与 AI 层。使用方式为复制仓库后独立演进，通过 /rf-start、/rf-setup、/rf-adapt 等技能配合编码代理完成搭建、改名的部署；首次本地运行无需外部凭据。适合以复制修改方式启动内部工具或 B2B 产品的团队。",
+   "highlights": [
+    "以单一 Worker 运行：Hono 4 API、Queues、Workflows、Durable Object 实时 hub、cron 触发器与 R2 存储",
+    "多租户隔离：每查询按 tenant 过滤，租户表附带 RLS 策略，可经 TENANT_SCOPE_MODE=enforce 启用并有目录测试保障",
+    "认证支持 magic link、OAuth（Google/Microsoft）、任意 OIDC issuer 与租户 API key；AI 层支持 Anthropic/OpenAI 兼容/Workers AI 聊天及 pgvector 检索"
+   ],
+   "use_cases": [
+    "需要组织/租户模型与角色权限的 B2B SaaS 产品起点",
+    "企业内部工具，由编码代理按 contract→schema→route→page 流程添加领域",
+    "需通过 MCP 接入代理平台并受权限约束的工具服务器"
+   ]
+  },
+  "sha": "e8320439d3f0",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "584a388e925a": {
+  "identity": {
+   "one_liner": "将细粒度授权规则编译为 SQL 的逻辑策略语言",
+   "review": "Verdict 是一个逻辑到 SQL 的编译器，供开发者用 `.vd` 文件编写授权策略，编译为参数化 SQL 后直接在 PostgreSQL 或 SQLite 上基于现有表和事务执行。策略通过 `@database`、`@table`、`@context` 声明事实来源，支持角色检查、关系、递归层级、属性和 deny 覆盖。可通过内联 test 块在内存中本地测试策略；也可作为通用逻辑语言运行脚本。",
+   "highlights": [
+    "将 `.vd` 策略编译为单条参数化 SQL 查询，在 PostgreSQL 或 SQLite 现有表和连接上执行",
+    "支持角色检查、关系、递归层级、属性及显式 deny 覆盖；可在活动事务中评估未提交写入",
+    "提供 CLI（validate/test/run/fmt/lsp/generate catalog）、本地内存测试块、表结构校验（verifyTables）及通用逻辑脚本运行方式"
+   ],
+   "use_cases": [
+    "在 Node.js 应用中基于现有数据库表实现 ABAC/RBAC/ReBAC 授权检查",
+    "需要在事务内对未提交写入执行授权判定",
+    "编写无数据库依赖的逻辑脚本或对自定义规则做查询与证明"
+   ]
+  },
+  "sha": "584a388e925a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02bdee54f2cb": {
+  "identity": {
+   "one_liner": "本地 MCP 服务器，用 Claude 搜索职位、定制简历并跟踪投递流程。",
+   "review": "这是一个运行在本地电脑上的 MCP 服务器，配合 Claude Desktop 或 Claude Code 使用，用于组织求职申请流程：按条件在 Gupy 和 LinkedIn 搜索职位、按简历匹配度排序、为每个职位生成 PDF 简历（拒绝编造简历外的信息）、通过 Chrome 扩展预填申请表单并在提交前暂停供用户确认，并用 SQLite 记录每个流程的阶段与历史。适合希望统一管理求职投递的个人用户。配置通过浏览器面板完成，敏感文档在本机加密存储。",
+   "highlights": [
+    "从 Gupy 和 LinkedIn 搜索职位，按与简历的匹配度排序",
+    "基于总简历为每个职位生成 PDF 简历，拒绝添加简历中不存在的信息",
+    "通过浏览器扩展预填表单，提交前暂停等待用户确认；表单提交自动发送默认关闭"
+   ],
+   "use_cases": [
+    "集中跟踪多个职位申请的状态、待办事项和回复历史",
+    "在自动填表申请职位的同时保留提交前的最终人工审核",
+    "导出申请数据以便在电子表格中进行进一步分析"
+   ]
+  },
+  "sha": "02bdee54f2cb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

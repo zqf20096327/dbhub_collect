@@ -3308,5 +3308,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ab6c34313ce1": {
+  "identity": {
+   "one_liner": "单 Go 进程集成的阿里云 CDT 流量监控与 ECS 自动化控制台",
+   "review": "CDT Monitor 是面向使用阿里云 CDT 多账号、多实例用户的单机控制台，实现流量聚合、费用观察和 ECS 开关机自动化。HTTP 服务、调度器、Worker 与 SQLite 集成于一个 Go 进程，无需 MySQL/Redis；支持 Docker 或二进制部署，可从原 PHP 版原地升级数据库，凭据经 AES-GCM 加密保存。",
+   "highlights": [
+    "支持多阿里云账号、地域和 ECS 实例集中管理，CDT 国内/海外流量分类聚合与用量历史图表",
+    "提供流量阈值动作（KeepCharging/StopCharging 停机）、每日定时开关机与短窗口补偿、抢占式实例保活",
+    "内置 SMTP、Telegram Bot、自定义 Webhook 通知，支持带 scope 的 API Key 及 WebDAV/S3 备份，可选 DDNS 扩展"
+   ],
+   "use_cases": [
+    "同一账号下多台 ECS 共享 CDT 流量池的用量统计与阈值停机通知",
+    "需要每日定时开关机或抢占式实例保活的 ECS 实例运维",
+    "通过 API Key 供 Android/iOS/桌面小组件读取流量摘要与状态"
+   ]
+  },
+  "sha": "ab6c34313ce1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "669bc2f35a68": {
+  "identity": {
+   "one_liner": "通过真实浏览器自动化抓取国家电网用电数据并接入 Home Assistant 的桥接服务",
+   "review": "该项目将国网电费余额、日/月/年用电量及峰平谷尖分时电量接入 Home Assistant，面向已有 HA 和国网账号的家庭用户。它基于 ARC-MX/sgcc_electricity_new 二次开发，使用 Selenium 驱动真实浏览器登录抓取，经 SQLite 缓存后通过 MQTT Discovery 或 HA REST API 发布实体。运行依赖 OpenAI 兼容多模态接口识别验证码，遇 RK001 风控会停止重试进入冷却。",
+   "highlights": [
+    "支持 MQTT Discovery、HA REST states API 或两者同时发布实体，数据经 SQLite 本地缓存",
+    "提供 Docker Compose、GHCR 镜像与 Home Assistant OS/Supervised Add-on 部署方式，v0.1.10 起支持 linux/amd64 与 linux/arm64",
+    "内置 SMS 验证码、二维码兜底、Telegram Bot 通知，验证码识别兼容 OpenAI 与火山方舟 ARK_* 多模态接口"
+   ],
+   "use_cases": [
+    "将国网电费余额与用电数据展示在 Home Assistant 仪表盘和能源看板",
+    "基于用电量实体构建 Home Assistant 自动化与长期历史统计",
+    "多户号家庭的用电数据定时抓取与本地事实库留存排障"
+   ]
+  },
+  "sha": "669bc2f35a68",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ad01d88d9c9": {
+  "identity": {
+   "one_liner": "自托管开源无界面核心平台，附符合越南ND 30/2020政令的电子公文应用",
+   "review": "Signet 是一个自托管的 open-source 平台，采用无界面核心层设计，通过 APISIX 网关、Keycloak 身份认证、哈希链审计日志、文件杀毒扫描与外部验证（二维码/SHA-256/数字签名）为上层应用提供身份、文件、流程与可信能力。首个应用为符合越南第30/2020/NĐ-CP号政令的电子公文办公系统，涵盖收文、发文、BPMN 流程、全文检索与本地化 AI 辅助。项目以 Apache 2.0 协议发布，源码安装仅需四条命令，并提供在线演示与文档站点。",
+   "highlights": [
+    "无界面核心通过 APISIX 网关对外暴露，内置 Keycloak SSO、ClamAV 文件扫描、基于哈希链的审计日志与公开验证端点 /api/verify",
+    "电子公文应用按 ND 30/2020 政令实现收文→登记→批示→办理→答复→签发→归档全流程，支持 JSON Schema 校验、按文件加密与多单位隔离",
+    "支持通过 moc app install 一条命令安装扩展应用，AI 助手可在无语言模型的环境下以规则模式运行"
+   ],
+   "use_cases": [
+    "越南学校与基层机构按 ND 30/2020 政令实现公文电子化流转",
+    "组织需要自托管、数据自主可控的办公平台核心",
+    "在核心平台上以单命令方式接入带独立数据库角色与流程的定制应用"
+   ]
+  },
+  "sha": "7ad01d88d9c9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2207ee15943": {
+  "identity": {
+   "one_liner": "自托管邮件导入器，将 IMAP/POP3 源邮箱整合进 Gmail 或其他目标邮箱",
+   "review": "InboxBridge 是一个自托管邮件导入器，读取 IMAP/POP3 源邮箱的消息并导入到 Gmail（Gmail API）或支持 IMAP APPEND 的目标邮箱。适合想把多个账户邮件集中到一处且自行掌控凭据与导入历史的用户。后端为 Quarkus，前端为 React，使用 PostgreSQL 加密存储 UI 管理的密钥，通过 Docker Compose 部署；.env 中的密钥不加密，且不包含生产级指标或外部密钥库集成。",
+   "highlights": [
+    "支持 IMAP/POP3（含密码/应用密码）及 Microsoft OAuth2、Google OAuth 源账户，支持定时轮询与实时 IMAP IDLE 两种抓取模式",
+    "目标邮箱支持 Gmail API、Outlook/Yahoo/Proton Mail Bridge 及通用 IMAP APPEND，导入消息在 PostgreSQL 中去重",
+    "提供 Web 管理界面、/remote 轻量控制页、Chromium 与 Firefox 浏览器扩展，支持 WebAuthn 登录、实时轮询控制（暂停/恢复/停止/重试）"
+   ],
+   "use_cases": [
+    "以自托管方式替代邮件转发规则，将旧账户或次要账户的邮件集中导入主邮箱",
+    "需要一份部署同时服务单人或多用户的多账户邮件汇聚场景",
+    "希望自行保管凭据、OAuth 令牌与导入历史存储位置的用户"
+   ]
+  },
+  "sha": "e2207ee15943",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

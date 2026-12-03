@@ -3482,5 +3482,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b27d8164a3e0": {
+  "identity": {
+   "one_liner": "自托管的开源团队协作平台，将任务、文档、聊天整合一处并支持 AI 代理经 MCP 接入。",
+   "review": "Tuff 是一个以 AGPL-3.0 许可发布的项目协作工具，包含任务看板、时间线、项目频道聊天和文件管理。README 面向希望在自己服务器上运行团队的部署者，提供 Docker 部署脚本、Railway 一键部署和服务器部署三种方式，依赖 Postgres，并通过 setup 链接完成初始化。AI 代理经 MCP 连接，在给定权限下与成员协作。注意 worker 服务需与 app 同跑，邮件未配置时密码重置不可用。",
+   "highlights": [
+    "提供任务列表/看板、时间线、项目频道与私信聊天、文件与版本历史四类工具，并支持从 Asana、Jira、Linear、Slack、GitHub Issues 导入",
+    "支持通过 MCP 连接 Claude Code、Codex、Cursor 等客户端作为 AI 代理，其操作记录在 Activity 中，需要决策时以待办提问方式等待用户",
+    "使用 Docker Compose 部署（app、worker、Postgres、Caddy），迁移前自动备份数据库至 db-backups 卷并保留 30 天，工作区隔离基于 Postgres 行级安全"
+   ],
+   "use_cases": [
+    "在自己服务器上自托管团队任务、文档与聊天协作环境，人数和项目数由自身服务器决定",
+    "让 AI 代理经 MCP 以可配置权限参与任务处理，由成员在 Needs you 中回应代理的决策请求",
+    "将 GitHub 仓库关联到项目，实现 issue 与任务双向同步、PR 在任务上展示并推动状态变化"
+   ]
+  },
+  "sha": "b27d8164a3e0",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9fa44d530ac": {
+  "identity": {
+   "one_liner": "基于 AT Protocol 的照片分享平台，含 Rust appview 与 SvelteKit 前端",
+   "review": "grain 是构建在 AT Protocol 上的照片分享应用，用户可创建相册、浏览信息流、评论和关注其他摄影师。项目包含 Rust 实现的 appview（grain-serve，含推送与回填）、SvelteKit 网页端、iOS/Android 客户端、MCP 审核服务器及 lexicon 模式定义。开发依赖 HUD 服务器渲染视图，通过 just 命令启动本地服务。",
+   "highlights": [
+    "用户可创建照片相册、浏览信息流、评论并关注其他摄影师",
+    "采用 AT Protocol，包含 lexicon 模式定义与 MCP 审核服务器",
+    "提供网页（SvelteKit）、iOS 和 Android 客户端，共用同一应用文件"
+   ],
+   "use_cases": [
+    "在 AT Protocol 生态中搭建照片分享社区",
+    "为 atproto 应用开发提供 appview 与 lexicon 参考实现",
+    "跨平台（Web/iOS/Android）客户端的开发与部署"
+   ]
+  },
+  "sha": "c9fa44d530ac",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3a4647498a2": {
+  "identity": {
+   "one_liner": "供多个 AI 代理共享的开源数据库，以追加日志存储时间线状态",
+   "review": "SaveSlot 是一个 MCP 服务器形式的数据库，供多个 AI 代理共享读写结构化记录。代理将用户输入转为结构化写入，saveslot 以追加日志为准执行确定性校验与记录，核心路径不调用模型。当前版本 0.2，1.0 前接口可能在次要版本间变动。运行需 macOS 或 glibc Linux 及 Node 24/26 指定版本。",
+   "highlights": [
+    "通过 MCP 协议连接 Claude Code、Codex、Cursor、Claude Desktop、VS Code 等宿主，支持本地与远程服务器模式",
+    "所有状态源自单一追加日志，每个值携带来源与版本历史，可回放至任意后端得到相同状态",
+    "提供 npm 全局安装、setup 自动接入已发现的代理，以及 query、connect、mcp 等 CLI 命令"
+   ],
+   "use_cases": [
+    "多个 AI 代理共享同一份结构化个人或业务数据记录",
+    "需要保留每条记录的时间线、来源证据与回滚能力的状态管理",
+    "本地或自托管/托管服务器部署，供代理、脚本经 MCP 或 HTTP 读写"
+   ]
+  },
+  "sha": "c3a4647498a2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

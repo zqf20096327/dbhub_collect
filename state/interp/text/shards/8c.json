@@ -3316,5 +3316,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "94d71b323fed": {
+  "identity": {
+   "one_liner": "开源预约排班与门店管理应用，Preact+Hono+SQLite 本地自托管运行。",
+   "review": "OpenSalon 是面向美发沙龙、SPA、纹身店、宠物美容等预约制业务的排班与管理系统，包含日历排班、客户档案、服务目录、商品库存和 blocked 时段。技术栈为 Preact、Tailwind v4、shadcn/ui、Hono 与 SQLite，数据存于本地 data.db。提供 REST API 与 ?agent 模式，可经 Clawnify connector 在 MCP 兼容 AI 聊天中使用。README 未涉及多租户、鉴权等说明。",
+   "highlights": [
+    "提供日历视图排班、多服务预约、改期、状态流转（booked→confirmed→in progress→completed/取消）与员工时段屏蔽",
+    "内置客户、员工、服务目录、商品库存管理与仪表盘 KPI，日数据可导出为 CSV",
+    "提供完整 REST API 与 AI-agent 优化界面（URL 加 ?agent），支持通过 REST 被 Claude Code 等工具操作"
+   ],
+   "use_cases": [
+    "预约制门店（美发、SPA、纹身、宠物美容、瑜伽、理疗、家教等）自托管管理预约与员工排班",
+    "需要自定义或嵌入 SaaS 产品的预约系统开发基础",
+    "通过 MCP/REST 让 AI 助手代为操作预约、客户与库存数据"
+   ]
+  },
+  "sha": "94d71b323fed",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6277f5e9c1aa": {
+  "identity": {
+   "one_liner": "Liquibase 扩展，将部分变更改为调用 pt-online-schema-change 执行",
+   "review": "该扩展是 Liquibase 的插件，用于 MySQL/MariaDB 数据库，将 addColumn、createIndex、modifyDataType 等变更类型改写为调用 Percona Toolkit 的 pt-online-schema-change 工具执行。非目标数据库时回退到 liquibase-core 默认实现。支持 XML、YAML 和 Formatted SQL 格式；部分变更类型不支持自动回滚，SQL 变更为多语句或非 alter table 时按原方式执行。",
+   "highlights": [
+    "支持 AddColumn、CreateIndex、AddPrimaryKey、ModifyDataType、Sql 等多种变更类型，将其转换为 pt-online-schema-change 命令",
+    "仅支持 MySQL 和 MariaDB，其他数据库回退到 liquibase-core 默认变更",
+    "支持 XML、YAML、Formatted SQL 三种 changeset 格式，可通过 usePercona 属性或系统属性 liquibase.percona.skipChanges 控制启用"
+   ],
+   "use_cases": [
+    "在 MySQL/MariaDB 上通过 Liquibase 执行变更时希望改用 pt-online-schema-change 生成 alter 语句",
+    "使用 XML/YAML/Formatted SQL changelog 管理 MySQL schema 迁移的团队",
+    "需要按 changeset 粒度启用或禁用 percona toolkit 的场景"
+   ]
+  },
+  "sha": "6277f5e9c1aa",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eaddd833db2b": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的本地优先 SQL 桌面客户端，支持多数据库引擎。",
+   "review": "BarSQL 是一个用 Rust 与 GPUI 构建的桌面 SQL 工作台，运行于 Windows、macOS 和 Linux，连接 PostgreSQL、MySQL/MariaDB、SQL Server、ClickHouse、SQLite 及 Turso/libSQL。数据与应用文件存储在本地 BarSQL-data 目录，README 声明无账户与遥测，采用 GPL-3.0-only 许可。",
+   "highlights": [
+    "通过各引擎原生驱动（tokio-postgres、mysql_async、tiberius 等）连接七类数据库，支持 SSL/TLS、只读模式与 SSH 隧道",
+    "提供 schema 感知补全、多语句脚本、结果网格编辑、ER 图、结构对比、CSV/JSON 导入与图表绘制等编辑器功能",
+    "内置 MCP 服务端，可允许 AI 助手按授权范围读取数据库；所有数据存于单个可移植的 BarSQL-data 目录"
+   ],
+   "use_cases": [
+    "在本地桌面管理多种数据库连接并编写、执行 SQL 脚本",
+    "通过 SSH 隧道访问堡垒机后的数据库，或以只读模式浏览生产库结构",
+    "导入 CSV/JSON 数据、导出查询结果，或通过 MCP 让 AI 应用访问授权数据库"
+   ]
+  },
+  "sha": "eaddd833db2b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b38cace8a9d3": {
+  "identity": {
+   "one_liner": "基于 Symfony 8 + FrankenPHP 的自托管 RSS/Atom 聚合器，集成 OpenRouter AI 分类摘要。",
+   "review": "该项目是一个可自行部署的 RSS/Atom 新闻聚合器，抓取配置的订阅源，通过 OpenRouter 免费模型执行分类、摘要、关键词提取、情感评分与翻译，模型不可用时回退到规则匹配；搜索基于 SEAL + Loupe（SQLite），含警报规则、定期摘要与 OPML 导入。面向希望在自己服务器上运行阅读器的个人用户；需要 Docker Compose，AI 功能可选。",
+   "highlights": [
+    "支持 RSS/Atom 聚合、按 URL/标题相似度/内容指纹跨源去重、OPML 导入导出与订阅源发现",
+    "AI 功能通过 OpenRouter 免费模型实现分类、摘要、实体关键词与 -1.0 至 +1.0 情感评分，队列深时可动态切换付费模型，并带基于规则的回退",
+    "全文搜索基于 SEAL + Loupe（SQLite 存储）并自动重建索引；实时更新经 Mercure SSE 推送，前端为 htmx + Tailwind/daisyUI，可安装为 PWA 并支持离线阅读"
+   ],
+   "use_cases": [
+    "在家庭服务器或 VPS 上以 Docker Compose 自托管个人新闻阅读器",
+    "通过 YAML 定义的警报规则（关键词/AI/混合三种类型）监控特定主题文章并经 Pushover 等通道接收通知",
+    "获取文章的 AI 生成摘要、翻译版本与实体标签，配合定期编辑摘要回顾订阅内容"
+   ]
+  },
+  "sha": "b38cace8a9d3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f9a215a46a8": {
+  "identity": {
+   "one_liner": "自托管家谱软件，以 SQLite 文件存档家谱、老照片与亲属口述录音",
+   "review": "Folkbranch 是一个开源（AGPL-3.0）的自托管家谱程序，用于在家用电脑或自有服务器上维护家族树、照片、传记和亲属语音故事。支持 GEDCOM 5.5.1/7.0 及 Gramps 等格式导入导出，数据存于单个 SQLite 文件加照片文件夹，每日自动备份。提供链接邀请、录音审核、在世成员隐私控制等机制，内存占用约 70 MB。",
+   "highlights": [
+    "支持 GEDCOM 5.5.1/7.0、Gramps、Excel、CSV、JSON 等格式导入，可导出 GEDCOM 或完整存档副本",
+    "通过链接邀请亲属录制语音故事，录音须经管理员审核后入库；无需安装应用",
+    "数据存储为单个 SQLite 文件加照片文件夹，服务器每日自动备份，服务端强制隐藏在世亲属隐私"
+   ],
+   "use_cases": [
+    "家庭中由一人自建服务器保管家谱与老照片，亲属通过浏览器链接访问",
+    "从 Gramps、webtrees 或其他 GEDCOM 软件迁移已有家谱数据",
+    "远程收集长辈口述历史并集中审核存档"
+   ]
+  },
+  "sha": "4f9a215a46a8",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "198dafc359f4": {
+  "identity": {
+   "one_liner": "将 Monarch Money 财务数据显示在 Tidbyt 64x32 点阵屏的自托管推送程序",
+   "review": "读取 Monarch Money 账户数据（净资产、预算、储蓄率、现金流、下一笔账单），用 PIL 在本地渲染 64x32 WebP 帧后推送到 Tidbyt 云设备或 Tronbyt 服务器。通过非官方客户端 monarchmoneycommunity 登录，需要邮箱密码及 MFA 种子，数据缓存默认三小时。以 Docker Compose 运行，凭据仅存于容器内。",
+   "highlights": [
+    "支持 dashboard 2x2 网格或多视图轮播，含净资产、预算进度、储蓄目标、现金流、下一笔账单等视图",
+    "数据按 CACHE_TTL 缓存以减少 API 调用，仅在像素变化时推送帧",
+    "渲染在本地完成，推送到 Tidbyt 仅传输图像；配合 Tronbyt 时数据不出本机网络"
+   ],
+   "use_cases": [
+    "在 Tidbyt 或 Tronbyt 点阵屏上展示 Monarch Money 个人财务摘要",
+    "需要自托管部署、凭据不经过第三方云应用的监控场景",
+    "通过 Gotify 接收抓取失败告警的家庭网络环境"
+   ]
+  },
+  "sha": "198dafc359f4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

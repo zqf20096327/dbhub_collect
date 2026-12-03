@@ -3723,5 +3723,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d37fa819c309": {
+  "identity": {
+   "one_liner": "基于 Bun、Astro 7 与 PostgreSQL RLS 的多租户 ERP 基础平台模板",
+   "review": "AWCMS 是 AhliWeb 的 ERP/后台管理模板，定位为系统记录仓库，用于在其上开发 ERP 与集成 SaaS 应用。仓库已从旧的 Node.js + Vite/React + Supabase 技术栈重建为 Bun + Astro 7 + PostgreSQL/RLS 的模块化单体，当前包含 21 个模块（10 个基础模块、10 个网站/内容模块及印尼行政区划数据模块）。基础层仅提供中立 ERP 就绪契约，ERP 领域逻辑需在使用时直接加入 src/modules/，模板本身不含完整 ERP 功能。",
+   "highlights": [
+    "基础模块包含租户、身份访问（RBAC/ABAC/RLS）、同步/发件箱、工作流、报表、可观测性等，供领域模块复用",
+    "运行模式为混合在线优先：在线为主路径，离线/LAN 通过 HMAC 发件箱/同步作为韧性模式，数据流幂等可对账",
+    "外部业务提供方（支付、税务、物流等）经发件箱/队列连接，不在数据库事务内调用；敏感数据经哈希/掩码处理，可删数据采用软删除并审计"
+   ],
+   "use_cases": [
+    "作为 ERP 或后台管理系统的多租户基础，在 src/modules/ 中直接添加财务、库存、采购等领域模块",
+    "构建需多分支同步、公共门户及支付/税务/物流等外部集成的 SaaS 应用",
+    "网络连接不稳定的部署场景，可启用离线/LAN 同步发件箱作为韧性模式"
+   ]
+  },
+  "sha": "d37fa819c309",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

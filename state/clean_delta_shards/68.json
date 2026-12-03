@@ -35985,5 +35985,2230 @@
    ]
   ],
   "at": "2026-11-30"
+ },
+ "a4c897810b2f+2": {
+  "fn": "youdie006/sessionwiki",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "sessionwiki — every AI coding session you"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "CI",
+     "crates.io",
+     "Latest release",
+     "MIT license"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    6,
+    7
+   ],
+   [
+    "replace",
+    7,
+    11,
+    7,
+    8,
+    [
+     " English &middot; 한국어"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    8,
+    9
+   ],
+   [
+    "replace",
+    12,
+    13,
+    9,
+    16,
+    [
+     "Install",
+     "Quick start",
+     "Commands",
+     "Trace",
+     "Archive",
+     "Resume",
+     "Add a tool"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    16,
+    17
+   ],
+   [
+    "replace",
+    14,
+    25,
+    17,
+    18,
+    [
+     "Terminal recording: sessionwiki scans 47 GB of sessions across three tools, searches every message at once, jumps to related sessions, tags them, and resumes one in its original tool"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    32,
+    18,
+    25
+   ],
+   [
+    "replace",
+    32,
+    36,
+    25,
+    26,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    42,
+    26,
+    32
+   ],
+   [
+    "replace",
+    42,
+    43,
+    32,
+    33,
+    [
+     "- **Trace** a file back to the conversations that wrote it &mdash; the link between your code and your sessions, across every tool, retroactively."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    33,
+    34
+   ],
+   [
+    "replace",
+    44,
+    45,
+    34,
+    35,
+    [
+     "- **Keep** every session &mdash; archived when a tool prunes it, so `search` and `trace` never go dark; delete the bulky originals and still search them."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    47,
+    35,
+    37
+   ],
+   [
+    "replace",
+    47,
+    48,
+    37,
+    38,
+    [
+     "- **Curate** &mdash; tag, note, jump to related sessions, and see where your agent time goes."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    38,
+    41
+   ],
+   [
+    "replace",
+    51,
+    52,
+    41,
+    42,
+    [
+     "The sessionwiki web UI: typing a partial word into the search and seeing matches from Codex and Claude Code at once"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    86,
+    42,
+    76
+   ],
+   [
+    "replace",
+    86,
+    87,
+    76,
+    77,
+    [
+     "latest release,"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    153,
+    77,
+    143
+   ],
+   [
+    "replace",
+    153,
+    154,
+    143,
+    144,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    144,
+    145
+   ],
+   [
+    "replace",
+    155,
+    168,
+    145,
+    158,
+    [
+     "|`scan`|Discover session stores on this machine. Pure filesystem walk, instant.|",
+     "|`list`|Recent sessions across all tools in one timeline. `--tool codex`, `--project api`, `--tag spike`, `-n 50`, `--all` (include subagent transcripts).|",
+     "|`search <query>`|Search every message across tools. Terms are ANDed within one message; double quotes mark a phrase. Use `--role user,assistant` to search only the conversation, excluding tool output. Matching depends on the configured tokenizer (see `tokenizer`).|",
+     "|`tokenizer [SPEC]`|Show the current FTS5 tokenizer, or set one and rebuild only the search index.|",
+     "|`tool-output [MODE]`|Show or change whether full tool results are retained in this index. `summary` is the default; use `sessionwiki tool-output full` to retain them.|",
+     "|`recall <query>`|Search, list the matches, and brief the top one in a single command &mdash; the fastest way back into a past session. `--tool`, `--project`, `-n`, `--json` (for agents).|",
+     "|`show <id>`|One session as a readable transcript with compact tool summaries. `--full` appends bounded tool output from the live file or index, `--json` emits the parsed session, `--outline` prints a digest: every question you asked plus how it ended.|",
+     "|`summarize [id]`|1&ndash;2 sentence synopses via **your own LLM CLI** (`claude -p` default; `--cmd` / `SESSIONWIKI_SUMMARIZER` to change), cached in the index and shown in `show`, `--outline`, and the web sidebar. Without an id, batches the `--recent N` newest.|",
+     "|`resume <id>`|Reopen the session in its original tool: `claude --resume` / `codex resume`, run in the right project directory. Subagent transcripts resume their parent. `--print` to just show the command.|",
+     "|`migrate <id> <dir>`|Make a session resumable from a different project directory: Claude Code copies the transcript into `<dir>`'s store, Codex resumes by id from anywhere, Gemini copies the chat over. The original is never touched. `--config-dir <DIR>` writes into a specific store instead of the default one - for a machine where each account has its own (`CLAUDE_CONFIG_DIR` is honoured when the flag is absent).|",
+     "|`brief <id>`|Emit the session as a markdown briefing (head and tail, middle omitted) with compact tool summaries. `--tools` appends bounded tool output from the live file or index; `--max-chars` sets the briefing budget.|",
+     "|`web`|Local viewer on `127.0.0.1:7575`: day-grouped sessions, live search with highlighted snippets, rendered transcripts with outlines/tags/related, resume commands, light/dark, UI auto-localized (en/ko/ja/zh). Reads the existing index; `web --sync` refreshes first. Never leaves localhost.|",
+     "|`sync [--tool]`|Build or refresh the index on demand. Pair with `--no-sync` (below) so queries skip the store walk. Handy from a cron to keep the index warm.|"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    204,
+    158,
+    194
+   ],
+   [
+    "replace",
+    204,
+    205,
+    194,
+    195,
+    [
+     "Filtering the session list down to a single tag in the web UI"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    195,
+    196
+   ],
+   [
+    "replace",
+    206,
+    207,
+    196,
+    197,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    197,
+    198
+   ],
+   [
+    "replace",
+    208,
+    218,
+    198,
+    208,
+    [
+     "|`related <id>`|Sessions about the same thing: same project first, then sessions that edited the same files, then anything sharing a tag. The \"see also\" for your work.|",
+     "|`files <id>`|The files a session edited or created &mdash; its side of the provenance link.|",
+     "|`trace <path>`|The AI sessions that touched a file, newest first. Matches a relative path against the absolute one on disk, so `trace src/auth.rs` just works. See below.|",
+     "|`blame <path>`|git blame for the AI era: attributes each line to the AI session most likely behind the commit that last changed it, by joining `git blame` with the index. `-L 40,80` for a range. Best-effort, not proof of authorship &mdash; `ambiguous`/`unattributed` are normal, and it falls back to file-level `trace`.|",
+     "|`tag <id> <tag>...`|Tag a session (`--rm` to remove). No id lists every tag in use. Filter with `list --tag`. Tags are stored in the index and survive reindexing &mdash; the original session files are never touched.|",
+     "|`note <id> \"text\"`|Pin a freeform note on a session; omit the text to read it back.|",
+     "|`forget <id>`|Permanently drop a session from the index and archive. The escape hatch for archive mode when you want a kept session gone.|",
+     "|`projects`|One row per project: session count, message volume, last activity. A page per codebase.|",
+     "|`stats`|Totals plus a breakdown by tool, by month, files linked to sessions, and how many sessions were kept after the tools deleted them.|",
+     "|`digest [--since 7d]`|A markdown rollup of recent sessions grouped by project &mdash; what you worked on, the files each touched, and any cached synopsis. `--since 2w`/`24h`/`90m`, `--project`, `--tool`, `--json`. The standup / PR-body / \"what did I ship this week\" view, assembled from the index.|"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    226,
+    208,
+    216
+   ],
+   [
+    "replace",
+    226,
+    227,
+    216,
+    217,
+    [
+     "A session"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    284,
+    217,
+    274
+   ],
+   [
+    "replace",
+    284,
+    285,
+    274,
+    275,
+    [
+     "Opening a session in the web UI: its tags, its files, the command that resumes it in the original tool, and the transcript rendered underneath"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    290,
+    275,
+    280
+   ],
+   [
+    "replace",
+    290,
+    297,
+    280,
+    281,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    297,
+    306,
+    281,
+    290
+   ],
+   [
+    "replace",
+    306,
+    307,
+    290,
+    291,
+    [
+     "If swapdex manages your Claude/Codex"
+    ]
+   ],
+   [
+    "equal",
+    307,
+    321,
+    291,
+    305
+   ],
+   [
+    "replace",
+    321,
+    328,
+    305,
+    306,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    328,
+    332,
+    306,
+    310
+   ],
+   [
+    "replace",
+    332,
+    334,
+    310,
+    312,
+    [
+     " `~/.local/share/sessionwiki/index.db` (platform equivalent; override with",
+     " `SESSIONWIKI_DATA`). Only files whose mtime or size changed are re-parsed."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    335,
+    312,
+    313
+   ],
+   [
+    "replace",
+    335,
+    337,
+    313,
+    315,
+    [
+     " cache. Cached summaries survive schema upgrades on purpose: rebuilding an",
+     " index is cheap, re-running an LLM over your history is not."
+    ]
+   ],
+   [
+    "equal",
+    337,
+    338,
+    315,
+    316
+   ],
+   [
+    "replace",
+    338,
+    339,
+    316,
+    317,
+    [
+     " outputs stay out of the index; compact tool summaries remain searchable."
+    ]
+   ],
+   [
+    "equal",
+    339,
+    340,
+    317,
+    318
+   ],
+   [
+    "replace",
+    340,
+    343,
+    318,
+    319,
+    [
+     " FAQ: why not just grep the session folders? "
+    ]
+   ],
+   [
+    "equal",
+    343,
+    349,
+    319,
+    325
+   ],
+   [
+    "delete",
+    349,
+    350,
+    325,
+    325
+   ],
+   [
+    "equal",
+    350,
+    361,
+    325,
+    336
+   ],
+   [
+    "replace",
+    361,
+    362,
+    336,
+    337,
+    [
+     "|Tool|Session store|Status|"
+    ]
+   ],
+   [
+    "equal",
+    362,
+    363,
+    337,
+    338
+   ],
+   [
+    "replace",
+    363,
+    375,
+    338,
+    350,
+    [
+     "|Claude Code|`~/.claude/projects/**/*.jsonl` (incl. nested subagent transcripts)|supported|",
+     "|Codex CLI|`~/.codex/sessions/**/rollout-*.jsonl[.zst]`, `~/.codex/archived_sessions/`, `~/.codex/thread_history_*.sqlite`|supported|",
+     "|Gemini CLI|`~/.gemini/tmp/*/chats/*.json[l]`|supported &mdash; Google retired Gemini CLI for personal accounts on 2026-06-18 in favour of Antigravity CLI; the chats it left on disk are still indexed|",
+     "|Antigravity CLI and IDE|`~/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl`, `~/.gemini/antigravity/brain/`|in review (#83)|",
+     "|OpenCode|`~/.local/share/opencode/opencode.db` (SQLite v1/v2; also the legacy `storage/**` JSON)|supported|",
+     "|Cline, Roo Code, Kilo Code|VS Code `globalStorage/<ext>/tasks/<id>/` (one parser, three tools)|supported|",
+     "|gajae-code (& Pi)|`~/.gjc/agent/sessions/**/*.jsonl`|supported|",
+     "|Continue|`~/.continue/sessions/*.json`|supported|",
+     "|gptme|`~/.local/share/gptme/logs/<session>/conversation.jsonl`|supported|",
+     "|prodex (ChatGPT Pro consults)|per-repo `.bridge/tasks|results` via the `~/.local/share/prodex/bridges.json` registry (prodex >=0.11.0); `resume` opens the ChatGPT thread|supported|",
+     "|aider|per-repo `.aider.chat.history.md` (markdown), found by a bounded walk of home; on macOS the walk skips Pictures, Movies, Music and the Trash (no code there, and each would raise a permission prompt) - set `SESSIONWIKI_AIDER_ROOTS` to search somewhere specific|supported|",
+     "|Cursor, Zed, ...||planned &mdash; PRs welcome|"
+    ]
+   ],
+   [
+    "equal",
+    375,
+    391,
+    350,
+    366
+   ],
+   [
+    "replace",
+    391,
+    392,
+    366,
+    367,
+    [
+     "||Great at|What sessionwiki adds|"
+    ]
+   ],
+   [
+    "equal",
+    392,
+    393,
+    367,
+    368
+   ],
+   [
+    "replace",
+    393,
+    398,
+    368,
+    373,
+    [
+     "|deja-vu|Fast cross-agent recall as an MCP memory layer (SSH sync, handoff, redaction)|A web UI to read and browse, not just query; and archive mode &mdash; history survives after the tool deletes the original|",
+     "|Claudia|A polished Claude Code GUI|Cross-tool, CLI *and* web, and `trace` links code back to its conversation|",
+     "|SpecStory|Capturing chat history as you work|Works retroactively over the sessions you already have &mdash; no capture step|",
+     "|claude-code-log|Rendering one tool's transcripts to HTML|Every tool at once, full-text search, and provenance|",
+     "|cass|Fast cross-tool + cross-machine search|File&rarr;conversation provenance, archived deleted sessions, curation, web UI|"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    407,
+    373,
+    382
+   ],
+   [
+    "replace",
+    407,
+    409,
+    382,
+    384,
+    [
+     "spine plus code provenance, over twelve tools today and",
+     "growing &mdash; adapters are the #1 thing PRs help with."
+    ]
+   ],
+   [
+    "equal",
+    409,
+    424,
+    384,
+    399
+   ],
+   [
+    "replace",
+    424,
+    426,
+    399,
+    401,
+    [
+     "Look at `src/adapters/gemini.rs` for the smallest",
+     "example (~100 lines), register your type in `src/adapters/mod.rs`,"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    430,
+    401,
+    405
+   ],
+   [
+    "replace",
+    430,
+    440,
+    405,
+    406,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    440,
+    441,
+    406,
+    407
+   ],
+   [
+    "replace",
+    441,
+    448,
+    407,
+    408,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    448,
+    449,
+    408,
+    409
+   ],
+   [
+    "replace",
+    449,
+    460,
+    409,
+    410,
+    [
+     "MIT. Free for any use, including commercial &mdash; just keep the license notice."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "8c738344415b+2": {
+  "fn": "roomi-fields/rtfm",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "delete",
+    0,
+    3,
+    0,
+    0
+   ],
+   [
+    "equal",
+    3,
+    15,
+    0,
+    12
+   ],
+   [
+    "replace",
+    15,
+    16,
+    12,
+    13,
+    [
+     "RTFM vs vanilla Claude Code — same task, same model, who pays the bill?"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    13,
+    14
+   ],
+   [
+    "replace",
+    17,
+    28,
+    14,
+    15,
+    [
+     "PyPI version License: MIT Python MCP Claude Code GitHub stars"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    59,
+    15,
+    46
+   ],
+   [
+    "replace",
+    59,
+    63,
+    46,
+    47,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    47,
+    50
+   ],
+   [
+    "delete",
+    66,
+    68,
+    50,
+    50
+   ],
+   [
+    "equal",
+    68,
+    80,
+    50,
+    62
+   ],
+   [
+    "replace",
+    80,
+    81,
+    62,
+    63,
+    [
+     "RTFM is distributed via the `roomi-fields/claude-plugins` marketplace, which also ships `notebooklm-mcp` for citation-backed Q&A. To grab both at once:"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    121,
+    63,
+    103
+   ],
+   [
+    "delete",
+    121,
+    125,
+    103,
+    103
+   ],
+   [
+    "equal",
+    125,
+    127,
+    103,
+    105
+   ],
+   [
+    "replace",
+    127,
+    140,
+    105,
+    118,
+    [
+     "||**RTFM**|Augment CE|Sourcegraph|Code-Index-MCP|MemPalace|",
+     "|---------------------|---------------------|-------------|-----------------|--------------|------------------------|",
+     "|Code indexing|✅ (AST-aware)|✅|✅|✅|Shallow (char-chunk)|",
+     "|Docs, specs, markdown|✅ (header-parsed)|Partial|❌|Limited|Verbatim chunks|",
+     "|Legal / regulatory|✅ (XML, BOFiP)|❌|❌|❌|❌|",
+     "|Research (LaTeX, PDF)|✅|❌|❌|❌|❌|",
+     "|Custom parsers|✅ (~50 lines)|❌|❌|❌|❌|",
+     "|Knowledge graph|✅ (file/code links)|❌|Partial|❌|Entity graph (people)|",
+     "|File version history|✅ (unlimited)|❌|❌|❌|❌ (purge-and-replace)|",
+     "|MCP native|✅|✅|✅|✅|✅|",
+     "|Runs locally|✅|Cloud|Enterprise|✅|✅|",
+     "|Open source|MIT|❌|Partial|✅|MIT|",
+     "|Price|**Free**|$20-200/mo|$$$/mo|Free|Free|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    145,
+    118,
+    123
+   ],
+   [
+    "replace",
+    145,
+    148,
+    123,
+    124,
+    [
+     "> For a deeper breakdown of the design choices behind any RAG (chunking, retrieval, augmentation, integration, freshness, storage), see **RAG Fundamentals — the 6 axes →**"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    163,
+    124,
+    139
+   ],
+   [
+    "delete",
+    163,
+    165,
+    139,
+    139
+   ],
+   [
+    "equal",
+    165,
+    167,
+    139,
+    141
+   ],
+   [
+    "replace",
+    167,
+    168,
+    141,
+    142,
+    [
+     "RTFM is the retrieval layer for the Karpathy LLM Wiki pattern. Karpathy himself wrote: *\"at small scale the index file is enough, but as the wiki grows you want proper search.\"* This is proper search."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    189,
+    142,
+    163
+   ],
+   [
+    "replace",
+    189,
+    192,
+    163,
+    164,
+    [
+     "**Full Obsidian guide →**"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    195,
+    164,
+    167
+   ],
+   [
+    "replace",
+    195,
+    196,
+    167,
+    168,
+    [
+     "RTFM pairs naturally with `notebooklm-mcp`. NotebookLM caps you at 50 queries/day per notebook; RTFM removes that ceiling by indexing answers locally — ask once, retrieve forever, offline, in milliseconds."
+    ]
+   ],
+   [
+    "equal",
+    196,
+    200,
+    168,
+    172
+   ],
+   [
+    "replace",
+    200,
+    201,
+    172,
+    173,
+    [
+     "- **Path B — JSON sidecar (typed metadata)**: drop a `nblm-answer.yaml` mapping into `.rtfm/mappings/`. Each `.json` answer file produces typed chunks with `notebook_id`, `source_name`, `citation_marker` queryable via SQL, plus `cites` edge candidates between answers and sources."
+    ]
+   ],
+   [
+    "equal",
+    201,
+    204,
+    173,
+    176
+   ],
+   [
+    "replace",
+    204,
+    207,
+    176,
+    177,
+    [
+     "**Full NotebookLM recipe →**"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    216,
+    177,
+    186
+   ],
+   [
+    "replace",
+    216,
+    220,
+    186,
+    190,
+    [
+     "|Configuration|Duration|Cost|Tokens|",
+     "|---------------------------|---------|-------|------|",
+     "|Baseline (no RTFM)|8m 16s|$22.61|8.21 M|",
+     "|**With RTFM (FTS default)**|**6m 58s**|**$11.14**|**3.22 M**|"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    224,
+    190,
+    194
+   ],
+   [
+    "replace",
+    224,
+    225,
+    194,
+    195,
+    [
+     "### Code task: FeatureBench (LiberCoders dataset)"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    228,
+    195,
+    198
+   ],
+   [
+    "replace",
+    228,
+    233,
+    198,
+    203,
+    [
+     "|Repo|Size|Where RTFM helps|",
+     "|--------|-----------|----------------------------------------------------|",
+     "|metaflow|620 files|Everyone resolves — RTFM adds no measurable gain|",
+     "|astropy|1,119 files|All conditions 25–30 % F2P pass; none fully resolve|",
+     "|mlflow|8,255 files|All conditions 0–5 % F2P pass; none fully resolve|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    246,
+    203,
+    216
+   ],
+   [
+    "delete",
+    246,
+    248,
+    216,
+    216
+   ],
+   [
+    "equal",
+    248,
+    259,
+    216,
+    227
+   ],
+   [
+    "delete",
+    259,
+    263,
+    227,
+    227
+   ],
+   [
+    "equal",
+    263,
+    289,
+    227,
+    253
+   ],
+   [
+    "delete",
+    289,
+    291,
+    253,
+    253
+   ],
+   [
+    "equal",
+    291,
+    299,
+    253,
+    261
+   ],
+   [
+    "replace",
+    299,
+    319,
+    261,
+    262,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    319,
+    327,
+    262,
+    270
+   ],
+   [
+    "replace",
+    327,
+    331,
+    270,
+    274,
+    [
+     "|Level|What you do|What you get|",
+     "|---|---|---|",
+     "|**1. Generic**|Nothing. Just index the file.|Each top-level key becomes a chunk. Full-text search works on values.|",
+     "|**2. Mapped**|Drop a YAML mapping in `.rtfm/mappings/` (~30 lines).|Typed chunks with declared metadata, custom titles, foreach extraction over arrays, edge candidates. The producing project (NotebookLM, Linear, Notion, OpenAPI…) ships the mapping; RTFM stays generic.|"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    332,
+    274,
+    275
+   ],
+   [
+    "replace",
+    332,
+    333,
+    275,
+    276,
+    [
+     "See JSON schema mappings for the full reference, and RTFM × NotebookLM for a concrete recipe."
+    ]
+   ],
+   [
+    "equal",
+    333,
+    336,
+    276,
+    279
+   ],
+   [
+    "replace",
+    336,
+    355,
+    279,
+    296,
+    [
+     "|Parser|Extensions|Strategy|",
+     "|--------------|-------------------------------|-----------------------------------------------------|",
+     "|Markdown|`.md`|Split by headers, YAML frontmatter extraction|",
+     "|Python|`.py`|AST-based: each class/function = 1 chunk|",
+     "|LaTeX|`.tex`|Split by `\\section`, `\\chapter`, etc.|",
+     "|YAML|`.yaml`, `.yml`|Split by top-level keys|",
+     "|JSON|`.json`|Split by top-level keys or array elements|",
+     "|TOML|`.toml`|Top-level tables; emits `depends_on` edges (PEP 621, Cargo, Poetry)|",
+     "|Shell|`.sh`, `.bash`, `.zsh`|Function-aware chunking|",
+     "|PDF|`.pdf`|Page-based (`pip install rtfm-ai[pdf]`)|",
+     "|Legifrance XML|`.xml`|French legal codes (LEGI format)|",
+     "|BOFiP HTML|`.html`|French tax doctrine|",
+     "|SQLite|`.sqlite`, `.sqlite3`, `.db`|Schema + sample rows per table; FK edges (read-only)|",
+     "|Jupyter|`.ipynb`|Group cells by markdown heading; outputs dropped|",
+     "|CSV / TSV|`.csv`, `.tsv`|Header + sample rows + lightweight type inference|",
+     "|XLSX|`.xlsx`|Per-sheet schema + sample (`pip install rtfm-ai[xlsx]`)|",
+     "|Plain text|`.js`, `.ts`, `.rs`, `.go`, ...|Line-boundary chunks (~500 chars)|"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    358,
+    296,
+    299
+   ],
+   [
+    "replace",
+    358,
+    377,
+    299,
+    316,
+    [
+     "|Tool|What it does|",
+     "|-----------------|-----------------------------------------------------|",
+     "|`rtfm_search`|Search the index (FTS, semantic, or hybrid)|",
+     "|`rtfm_context`|Get relevant context for a subject (metadata-only)|",
+     "|`rtfm_expand`|Show all chunks of a source with full content|",
+     "|`rtfm_discover`|Fast project structure scan (~1s, no indexing needed)|",
+     "|`rtfm_books`|List indexed documents|",
+     "|`rtfm_stats`|Library statistics|",
+     "|`rtfm_sync`|Sync a directory (incremental)|",
+     "|`rtfm_ingest`|Ingest a single file|",
+     "|`rtfm_tags`|List all tags|",
+     "|`rtfm_tag_chunks`|Add tags to specific chunks|",
+     "|`rtfm_remove`|Remove a file from the index|",
+     "|`rtfm_graph`|Show dependency graph for a source (imports, links)|",
+     "|`rtfm_verify`|Check a quotation stands word for word on its page|",
+     "|`rtfm_history`|File version history and memory snapshots|",
+     "|`rtfm_coverage`|What the index holds against what is on disk|"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    384,
+    316,
+    323
+   ],
+   [
+    "replace",
+    384,
+    417,
+    323,
+    324,
+    [
+     "…（33 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    324,
+    325
+   ],
+   [
+    "delete",
+    418,
+    420,
+    325,
+    325
+   ],
+   [
+    "equal",
+    420,
+    427,
+    325,
+    332
+   ],
+   [
+    "replace",
+    427,
+    440,
+    332,
+    333,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    440,
+    441,
+    333,
+    334
+   ],
+   [
+    "delete",
+    441,
+    443,
+    334,
+    334
+   ],
+   [
+    "equal",
+    443,
+    452,
+    334,
+    343
+   ],
+   [
+    "replace",
+    452,
+    456,
+    343,
+    344,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    456,
+    460,
+    344,
+    348
+   ],
+   [
+    "delete",
+    460,
+    462,
+    348,
+    348
+   ],
+   [
+    "equal",
+    462,
+    463,
+    348,
+    349
+   ],
+   [
+    "replace",
+    463,
+    468,
+    349,
+    350,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    468,
+    470,
+    350,
+    352
+   ],
+   [
+    "replace",
+    470,
+    471,
+    352,
+    353,
+    [
+     "**@AVeryTastyRaspberry** made RTFM"
+    ]
+   ],
+   [
+    "equal",
+    471,
+    473,
+    353,
+    355
+   ],
+   [
+    "replace",
+    473,
+    474,
+    355,
+    356,
+    [
+     "The report (#8) named the"
+    ]
+   ],
+   [
+    "equal",
+    474,
+    476,
+    356,
+    358
+   ],
+   [
+    "replace",
+    476,
+    477,
+    358,
+    359,
+    [
+     "defects behind it and confirmed each fix. #9"
+    ]
+   ],
+   [
+    "equal",
+    477,
+    481,
+    359,
+    363
+   ],
+   [
+    "delete",
+    481,
+    482,
+    363,
+    363
+   ],
+   [
+    "equal",
+    482,
+    483,
+    363,
+    364
+   ],
+   [
+    "delete",
+    483,
+    484,
+    364,
+    364
+   ],
+   [
+    "equal",
+    484,
+    486,
+    364,
+    366
+   ],
+   [
+    "replace",
+    486,
+    491,
+    366,
+    367,
+    [
+     "**Romain Peyrichou** — @roomi-fields"
+    ]
+   ],
+   [
+    "equal",
+    491,
+    494,
+    367,
+    370
+   ],
+   [
+    "replace",
+    494,
+    495,
+    370,
+    371,
+    [
+     "⭐ Star on GitHub if RTFM saves your agent from hallucinating."
+    ]
+   ],
+   [
+    "equal",
+    495,
+    496,
+    371,
+    372
+   ],
+   [
+    "replace",
+    496,
+    499,
+    372,
+    373,
+    [
+     "Curious how it works under the hood? See the Architecture — SQLite + FTS5, the parser registry, and the priority-queue worker (ingest → embed → OCR)."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "42dea3b03128+2": {
+  "fn": "AMDL-Web/apple-music-downloader",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    7,
+    [
+     " CI",
+     " Latest release",
+     " Container image on GHCR",
+     " Go version",
+     " AGPL-3.0"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     " 中文 "
+    ]
+   ],
+   [
+    "equal",
+    11,
+    26,
+    9,
+    24
+   ],
+   [
+    "replace",
+    26,
+    27,
+    24,
+    25,
+    [
+     "container image built from `deploy/server/`. Quick start runs it; the"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    33,
+    25,
+    31
+   ],
+   [
+    "replace",
+    33,
+    34,
+    31,
+    32,
+    [
+     "apps/console/DESIGN.md."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    45,
+    32,
+    43
+   ],
+   [
+    "replace",
+    45,
+    46,
+    43,
+    44,
+    [
+     "(docs/install.md). docs/cli.md"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    51,
+    44,
+    49
+   ],
+   [
+    "replace",
+    51,
+    52,
+    49,
+    50,
+    [
+     "by a zero-dependency Node script. apps/site/README.md explains how to"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    57,
+    50,
+    55
+   ],
+   [
+    "replace",
+    57,
+    58,
+    55,
+    56,
+    [
+     "MyGo's native UI. It runs either as a client of a remote"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    64,
+    56,
+    62
+   ],
+   [
+    "replace",
+    64,
+    65,
+    62,
+    63,
+    [
+     "macOS, Windows and Linux (docs/install.md), and"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    70,
+    63,
+    68
+   ],
+   [
+    "replace",
+    70,
+    78,
+    68,
+    76,
+    [
+     "|Path|What it holds|",
+     "|---|---|",
+     "|`apps/`|One directory per product: `amdl` (the server and the command line), `console`, `desktop` and `site` (the website). A non-Go app keeps its own build system in its directory.|",
+     "|`internal/`|The Go core every product shares: the HTTP API, jobs, the download pipeline, the Apple and wrapper clients, storage and config. Architecture lists each package.|",
+     "|`deploy/`|The Compose file and, under `deploy/server/`, the server's Dockerfile and entrypoint.|",
+     "|`configs/`|The example config and hooks template every install is seeded from.|",
+     "|`docs/`|Reference docs and runbooks (index).|",
+     "|`tools/`|Repository tooling: doc checks, the file splitter, the revert proof for regression tests, the Temari parity check, the README diagrams, the media replay proxy for benchmarks.|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    83,
+    76,
+    81
+   ],
+   [
+    "replace",
+    83,
+    89,
+    81,
+    87,
+    [
+     " desktop install on macOS arm64, Linux x86_64 or Windows x86_64, amdl runs a native",
+     " runtime itself (`amdl wrapper install`) with no QEMU or Docker; on other architectures",
+     " it runs wrapper-manager in a QEMU guest. For Docker/NAS, wrapper-manager v2 runs on",
+     " Linux x86_64 (with user namespaces) or via its QEMU variant on arm64/Synology DSM. See",
+     " Wrapper.",
+     "- Docker with Compose, or Go (version in `go.mod`) and `ffmpeg`."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    94,
+    87,
+    92
+   ],
+   [
+    "replace",
+    94,
+    102,
+    92,
+    100,
+    [
+     "||Binary|Docker|",
+     "|---|---|---|",
+     "|Suits|A desktop or laptop (macOS, Linux, Windows), no Docker|A NAS or server, next to the wrapper|",
+     "|Install|`curl -fsSL https://raw.githubusercontent.com/AMDL-Web/apple-music-downloader/main/deploy/install/install.sh \\|sh` (PowerShell: see the guide)|Copy `deploy/docker-compose.yml`|",
+     "|Runs as|A service that starts at login: `amdl service install --wrapper <url>`|`docker compose up -d`|",
+     "|ffmpeg|Install it yourself; `amdl doctor` prints the command|In the image|",
+     "|Wrapper|Elsewhere, or one amdl runs (natively on macOS arm64, Linux x86_64 and Windows x86_64, else in QEMU): `amdl wrapper install`; none to try it in simulate mode|A compose service on the same host|",
+     "|Guide|docs/install.md|Below and docs/deployment.md|"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    104,
+    100,
+    102
+   ],
+   [
+    "replace",
+    104,
+    105,
+    102,
+    103,
+    [
+     "`deploy/docker-compose.yml` runs amdl from the prebuilt"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    110,
+    103,
+    108
+   ],
+   [
+    "replace",
+    110,
+    111,
+    108,
+    109,
+    [
+     "wrapper-manager v2 runs"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    109,
+    112
+   ],
+   [
+    "replace",
+    114,
+    115,
+    112,
+    113,
+    [
+     " block at the end of the file."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    121,
+    113,
+    119
+   ],
+   [
+    "replace",
+    121,
+    123,
+    119,
+    121,
+    [
+     " Compose builds wrapper-manager from the fork's `amdl` branch, and its first start downloads",
+     " the wrapper-lite payload it pins, so the wrapper host needs internet access."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    121,
+    122
+   ],
+   [
+    "replace",
+    124,
+    126,
+    122,
+    124,
+    [
+     " to `http://wrapper-manager:8080`, save, and restart from the notice that appears. Then",
+     " log in with your Apple ID. If Apple asks for a two-step code, the console asks you for it."
+    ]
+   ],
+   [
+    "equal",
+    126,
+    130,
+    124,
+    128
+   ],
+   [
+    "replace",
+    130,
+    132,
+    128,
+    130,
+    [
+     "wrapper-lite, AMDL-Web's fork of upstream's (see",
+     "The wrapper), serves one account and logs in from its"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    135,
+    130,
+    133
+   ],
+   [
+    "replace",
+    135,
+    139,
+    133,
+    137,
+    [
+     " Account › Session service** to `http://wrapper-lite:12340` and restart, and put",
+     " `USERNAME` and `PASSWORD` in a `.env` file next to `docker-compose.yml` for the first start, which logs in. If",
+     " Apple asks for a two-step code, write it to `2fa.txt` in `./data/wrapper`. The image",
+     " build downloads the Android NDK and takes a while."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    140,
+    137,
+    138
+   ],
+   [
+    "replace",
+    140,
+    142,
+    138,
+    140,
+    [
+     " `http://host.docker.internal:12340`, then log in once and serve",
+     " (the README's commands):"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    158,
+    140,
+    156
+   ],
+   [
+    "replace",
+    158,
+    159,
+    156,
+    157,
+    [
+     "`configs/config.example.yaml` on first start, and listens on"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    162,
+    157,
+    160
+   ],
+   [
+    "replace",
+    162,
+    163,
+    160,
+    161,
+    [
+     "docs/deployment.md."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    171,
+    161,
+    169
+   ],
+   [
+    "replace",
+    171,
+    172,
+    169,
+    170,
+    [
+     "docs/upgrading-to-2.0.md before you upgrade."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    170,
+    173
+   ],
+   [
+    "replace",
+    175,
+    179,
+    173,
+    175,
+    [
+     " <img src=\"./docs/assets/architecture.svg\" width=\"100%\"",
+     " alt=\"Architecture: the web console calls amdl's REST and SSE API; amdl keeps jobs in SQLite, runs each track through its pipeline and writes files to downloads_dir; the wrapper supplies key templates and the Hi-Res manifest, and lyrics and licenses when amdl has no media-user-token; Apple's amp-api serves the catalog and lyrics, its play hosts the AAC-LC playlist and license, and its CDN the encrypted segments\">"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    183,
+    175,
+    179
+   ],
+   [
+    "replace",
+    183,
+    184,
+    179,
+    180,
+    [
+     "Temari. The wrapper also serves the"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    193,
+    180,
+    189
+   ],
+   [
+    "replace",
+    193,
+    197,
+    189,
+    191,
+    [
+     " <img src=\"./docs/assets/track-download.svg\" width=\"100%\"",
+     " alt=\"Statechart of one track: resolve, then per codec a fetch phase (choose a manifest, claim the output path, fetch cover and lyrics once, download) and a decrypt phase (decrypt, remux, verify, tag, save), falling back to the next codec when a phase runs out of attempts; ends completed, skipped_existing, failed or cancelled\">"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    215,
+    191,
+    209
+   ],
+   [
+    "replace",
+    215,
+    217,
+    209,
+    211,
+    [
+     "Stages, retries, pools and encrypted checkpoints: docs/download-pipeline.md.",
+     "Process lifecycle and package boundaries: docs/architecture.md."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    230,
+    211,
+    224
+   ],
+   [
+    "replace",
+    230,
+    232,
+    224,
+    226,
+    [
+     "`configs/config.example.yaml` and",
+     "docs/download-pipeline.md."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    235,
+    226,
+    229
+   ],
+   [
+    "replace",
+    235,
+    236,
+    229,
+    230,
+    [
+     "`internal/api/openapi.yaml` is the source of truth for every"
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    230,
+    233
+   ],
+   [
+    "replace",
+    239,
+    253,
+    233,
+    247,
+    [
+     "|||",
+     "|---|---|",
+     "|**Library**|`GET /library/albums` · `GET /library/playlists` · `GET /library/{kind}/{id}`: the records of what amdl downloaded, each track's quality slots · `GET /library/summary` · `POST /library/add` · `POST /library/{kind}/{id}/download` · `POST /library/{kind}/{id}/reset` · `POST /library/reset` · `POST /library/{kind}/{id}/pause` · `/resume` · `DELETE /library/{kind}/{id}` · `GET /library/pending` · `DELETE /library/pending/{id}` · `POST /library/pending/{id}/retry` · `POST /library/check` · `GET /library/check`: check the stored files on disk|",
+     "|**Downloads**|`POST /downloads` · `GET /downloads` · `GET/DELETE /downloads/{id}` · `POST /downloads/{id}/cancel` · `POST /downloads/{id}/retry` · `POST /downloads/{id}/move`: runs, one per download of a record|",
+     "|**Events**|`GET /downloads/{id}/events` per job · `GET /downloads/events` overview feed (SSE)|",
+     "|**Lookup**|`POST /lookup`: preview a link's title, artist and cover, and its record, without creating a job|",
+     "|**Search**|`GET /search`: search the catalog for songs, albums, playlists and artists · `GET /artists/{id}/albums`: an artist's albums, page by page · `GET /albums/{id}`: an album's songs, each with its state in the album's record · `GET /playlists/{id}`: a playlist's songs, the same way|",
+     "|**Quality**|`POST /quality`: probe a link's codecs and audio quality without creating a job|",
+     "|**Wrapper**|`GET /wrapper/status` · `POST /wrapper/login` · `POST /wrapper/login/{login_id}/2fa` · `POST /wrapper/logout`|",
+     "|**Accounts**|`GET /accounts` · `PATCH /accounts/{account_id}`: library switches and position · `DELETE /accounts/{account_id}`: log the account out and drop its rows|",
+     "|**Config**|`GET /config` · `PUT /config` · `POST /config/reload` · `GET /hooks` · `PUT /hooks` · `GET /hooks/presets` · `PUT /hooks/{name}` · `DELETE /hooks/{name}` · `POST /hooks/{name}/test`|",
+     "|**Library sync**|`GET /library-sync`: master switch and one entry per account · `POST /library-sync/reset`: one account's anchor|",
+     "|**Apple library**|`GET /apple-library/{kind}`: an account's Apple Music library from a local copy (`?account=`) · `GET /apple-library/playlists/{id}/tracks` · `POST /apple-library/sync` · `GET /apple-library/status`: one entry per account|",
+     "|**System**|`GET /health` · `GET /system` · `POST /system/restart` · `GET /stats` · `GET /logs` · `GET /logs/stream`|"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    265,
+    247,
+    259
+   ],
+   [
+    "replace",
+    265,
+    266,
+    259,
+    260,
+    [
+     "docs/api.md."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    270,
+    260,
+    264
+   ],
+   [
+    "replace",
+    270,
+    271,
+    264,
+    265,
+    [
+     "`configs/config.example.yaml` on first start. The example's"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    279,
+    265,
+    273
+   ],
+   [
+    "replace",
+    279,
+    280,
+    273,
+    274,
+    [
+     "Details: docs/configuration.md."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    283,
+    274,
+    277
+   ],
+   [
+    "replace",
+    283,
+    286,
+    277,
+    280,
+    [
+     "- **Job hooks** (`configs/hooks.example.yaml`) call a webhook or run a",
+     " command when a job is queued or ends, for example to refresh a media server or send a",
+     " notification. Webhooks can also be edited through the API; commands only in the file."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    287,
+    280,
+    281
+   ],
+   [
+    "replace",
+    287,
+    288,
+    281,
+    282,
+    [
+     " song you add. It needs the wrapper's subscription token."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    282,
+    283
+   ],
+   [
+    "replace",
+    289,
+    290,
+    283,
+    284,
+    [
+     "Both are off by default. See docs/automation.md."
+    ]
+   ],
+   [
+    "equal",
+    290,
+    294,
+    284,
+    288
+   ],
+   [
+    "replace",
+    294,
+    295,
+    288,
+    289,
+    [
+     " low-resolution video."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    289,
+    290
+   ],
+   [
+    "replace",
+    296,
+    297,
+    290,
+    291,
+    [
+     " in a reverse proxy or gateway in front of it."
+    ]
+   ],
+   [
+    "equal",
+    297,
+    298,
+    291,
+    292
+   ],
+   [
+    "replace",
+    298,
+    299,
+    292,
+    293,
+    [
+     " fixed tracklist. Live stations such as Apple Music 1 fail with an explicit error."
+    ]
+   ],
+   [
+    "equal",
+    299,
+    300,
+    293,
+    294
+   ],
+   [
+    "replace",
+    300,
+    301,
+    294,
+    295,
+    [
+     " and animated covers, and may change without warning."
+    ]
+   ],
+   [
+    "equal",
+    301,
+    304,
+    295,
+    298
+   ],
+   [
+    "replace",
+    304,
+    318,
+    298,
+    312,
+    [
+     "|||",
+     "|---|---|",
+     "|docs/deployment.md|Docker, the wrapper, mounts, `PUID`/`PGID`, reverse proxies, releases and image tags|",
+     "|docs/configuration.md|Config file, defaults, runtime, restart and file-only keys, reload, restart|",
+     "|docs/upgrading-to-2.0.md|Every breaking change from 1.x, with an upgrade checklist|",
+     "|docs/install.md|The `amdl` binary without Docker: install scripts, ffmpeg, a wrapper amdl runs, the background service|",
+     "|docs/cli.md|The `amdl` command line, its JSON output and exit statuses, the MCP server and the terminal interface|",
+     "|docs/api.md|Every endpoint with curl examples, job overrides, error codes, SSE semantics|",
+     "|docs/architecture.md|Process lifecycle, packages, API conventions, storage|",
+     "|docs/download-pipeline.md|Stages, retries, codec fallback, concurrency, encrypted checkpoints, lyrics, output paths|",
+     "|docs/automation.md|Job hooks and library sync|",
+     "|docs/benchmarks.md|Measured post-decrypt and end-to-end results|",
+     "|docs/references.md|Outside practices adopted, adapted or declined|",
+     "|docs/README.md|Index of every page in `docs/`|"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    324,
+    312,
+    318
+   ],
+   [
+    "replace",
+    324,
+    345,
+    318,
+    339,
+    [
+     "|Question|Start at|",
+     "|---|---|",
+     "|How is the process wired together?|`internal/server#Run`|",
+     "|Which HTTP routes exist?|`internal/api#Server.Routes`|",
+     "|What exactly does the API accept and return?|`internal/api/openapi.yaml`|",
+     "|How are jobs queued, run, cancelled and retried?|`internal/jobs#Manager`|",
+     "|How is one track downloaded, decrypted, remuxed and tagged?|`internal/media#Downloader`|",
+     "|Which Apple host answers a request?|`internal/applemusic#ampAPIBase`, `internal/applemusic#CatalogClient.doWithWebAuth`|",
+     "|How does amdl talk to the wrapper?|`internal/wrapper#Client`|",
+     "|How are samples decrypted?|`internal/fairplay#Template`|",
+     "|Where are jobs stored, and how does the schema migrate?|`internal/db#Store`|",
+     "|How is config loaded and validated?|`internal/config#Load`, `internal/config#Config.Validate`|",
+     "|What do job hooks send?|`internal/hooks#Dispatcher`|",
+     "|How does library sync pick albums?|`internal/librarysync#Watcher`|",
+     "|How is the web console served?|`apps/console#Handler`|",
+     "|Which commands and MCP tools exist?|`internal/capability#All`, `apps/amdl/internal/cli#Run`, `apps/amdl/internal/mcpserver#New`|",
+     "|How does the terminal interface work?|`apps/amdl/internal/tui#Run`|",
+     "|How do the clients call the API?|`internal/client#Client`|",
+     "|How does a client run the backend on this machine?|`internal/local#Backend`|",
+     "|How does amdl run a wrapper in QEMU or natively?|`internal/wrapperhost#Supervisor`|",
+     "|How is the website built?|`apps/site/build.mjs#renderPage`|"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    348,
+    339,
+    342
+   ],
+   [
+    "replace",
+    348,
+    349,
+    342,
+    343,
+    [
+     "You need Go (version in `go.mod`), `ffmpeg` on `PATH`, and Node.js 26 for the"
+    ]
+   ],
+   [
+    "equal",
+    349,
+    351,
+    343,
+    345
+   ],
+   [
+    "replace",
+    351,
+    364,
+    345,
+    358,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`make verify`|The quick gate before a commit: gofmt check, vet, staticcheck, Go tests, Node script tests|",
+     "|`make check`|The CI gate: gofmt check, build, vet, staticcheck, tests, race detector, `govulncheck`, Node script tests|",
+     "|`make test`|Every Go test: unit, integration, the `amdl` end-to-end scripts|",
+     "|`make race`|The Go tests under the race detector, but for the desktop ui and golden packages (single-threaded rendering)|",
+     "|`make test-short`|The Go tests without the slow integration ones|",
+     "|`make cover`|The Go tests with coverage counted across packages (`build/cover/`) and a summary; CI shows the summary on the run page|",
+     "|`make console-e2e`|The web console's browser tests (Playwright; see apps/console/e2e)|",
+     "|`make dev`|The API in simulate mode on `127.0.0.1:18080`, with a throwaway config and database under `data/dev/`|",
+     "|`make docker`|Build the container image locally|",
+     "|`node apps/site/build.mjs --serve 8080`|Build the website and preview it on `127.0.0.1:8080`|",
+     "|`make help`|Every target|"
+    ]
+   ],
+   [
+    "equal",
+    364,
+    372,
+    358,
+    366
+   ],
+   [
+    "replace",
+    372,
+    373,
+    366,
+    367,
+    [
+     "CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    373,
+    375,
+    367,
+    369
+   ],
+   [
+    "replace",
+    375,
+    380,
+    369,
+    370,
+    [
+     "AGPL-3.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

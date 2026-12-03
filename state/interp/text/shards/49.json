@@ -3533,5 +3533,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8b0d790d144d": {
+  "identity": {
+   "one_liner": "面向云端数据库的备份归档与恢复工具，用 Go 编写",
+   "review": "WAL-G 是一个归档与恢复工具，支持 PostgreSQL、MySQL/MariaDB、MS SQL Server，MongoDB 和 Redis 为 beta 支持，备份可存储到 S3、Azure 等云端存储。它源自 WAL-E，使用 LZ4/LZMA/ZSTD/Brotli 压缩，支持环境变量或 JSON/YAML 等配置文件配置，并提供 libsodium、OpenPGP 及 Yandex Cloud KMS 信封加密。安装方式为下载 Release 页的预编译二进制，命名格式区分数据库与操作系统。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、MS SQL Server，MongoDB 与 Redis 为 beta 支持",
+    "提供 lz4、lzma、zstd、brotli 压缩方法（默认 lz4），zstd 可配置压缩级别",
+    "支持 libsodium、OpenPGP 加密及基于 Yandex Cloud KMS 的信封 PGP 加密"
+   ],
+   "use_cases": [
+    "将 PostgreSQL、MySQL 等数据库的备份与 WAL 归档到 AWS S3、Azure Storage 等云端存储",
+    "通过 backup-list、delete（retain/before/everything/target 模式）管理备份的列举与清理",
+    "需要对备份进行客户端加密或在指标系统中收集备份任务监控数据的运维场景"
+   ]
+  },
+  "sha": "8b0d790d144d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2ce22d6efc2": {
+  "identity": {
+   "one_liner": "本地 AI API 网关，聚合多供应商订阅与密钥并按组路由",
+   "review": "Token Proxy 是基于 yetone/magpie 的分支，在本地运行网关（127.0.0.1:9208），支持 OpenAI Chat/Responses、Anthropic Messages 和 Gemini 四种协议及相互转换，把用户购买的多个订阅账号、API 密钥和本地模型汇入同一资源池，供 Claude Code、Codex、Gemini CLI 等代理调用，并通过 SQLite 记录 token 用量。适合同时使用多个 AI 代理或多个供应商账号的用户；需注意 macOS 包未经开发者签名公证，配置目录为 ~/.config/token-proxy-magpie，不自动迁移旧版数据。",
+   "highlights": [
+    "网关支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 与 Gemini 协议，并在流式、工具调用和推理内容上做格式互译",
+    "提供基于优先级的负载均衡：账号用尽后切换下一账号，路由组可转向其他模型或供应商",
+    "隐私遮蔽功能默认关闭，开启后在本地将提示词中的密钥、邮箱等值替换为占位符并在回复中还原，值仅存于内存"
+   ],
+   "use_cases": [
+    "同时使用多个 AI 编码代理（如 Claude Code、Codex、Gemini CLI），希望任一代理访问任一供应商模型",
+    "持有多个供应商订阅或付费账号，需要配额用尽后自动切换",
+    "希望提示词中的密钥、令牌等敏感值在发送前于本地遮蔽"
+   ]
+  },
+  "sha": "a2ce22d6efc2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4ba5d4fd33db": {
+  "identity": {
+   "one_liner": "本地优先的 AI 虚拟陪伴读书室，内置 MCP Server 与 SQLite 记忆隔离",
+   "review": "ClouDrift 是一个基于 Node.js 的本地优先 AI 虚拟陪伴读书室，面向希望与 AI 角色共读、自习的用户。它集成了番茄钟、小手机通讯、书架阅读器、手账本、桌宠与 2D 像素家园等功能；记忆采用一人一 SQLite 库的物理隔离加 200 轮上下文窗口。可独立运行（填入 OpenAI 兼容 API），也可通过 Streamable HTTP、SSE、Stdio 三种 MCP 协议接入外部 AI 框架。需 Node.js v22+，启动后访问 localhost:3000 配置。",
+   "highlights": [
+    "支持独立运行与标准 MCP 三协议外接（Streamable HTTP / SSE / Stdio）",
+    "每个角色使用独立 SQLite 数据库文件，记忆物理隔离，上下文窗口上限 200 轮",
+    "支持 PDF / TXT / DOCX 本地导入阅读，多模态图片语音消息，及 MiniMax TTS 语音"
+   ],
+   "use_cases": [
+    "个人自习与番茄钟专注，配合 AI 角色的监督与陪伴机制",
+    "导入本地 PDF / TXT / DOCX 文献，与 AI 角色共读及页内批注讨论",
+    "作为 MCP Server 接入 Claude Desktop、Cursor 等外部 AI 框架复用已有角色"
+   ]
+  },
+  "sha": "4ba5d4fd33db",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

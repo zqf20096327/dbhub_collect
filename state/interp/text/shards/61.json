@@ -3583,5 +3583,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a35bcb776c7": {
+  "identity": {
+   "one_liner": "基于 vim-dadbod 的 Vim/Neovim 数据库导航与查询管理界面插件。",
+   "review": "该插件为 vim-dadbod 提供抽屉式界面，用于浏览多个数据库及其表结构、执行查询并保存常用 SQL。它依赖 vim-dadbod，支持 Vim 8.1+ 和 Neovim（已在 Linux、Mac、Windows 上测试）。连接可通过环境变量、g:dbs 变量或 :DBUIAddConnection 三种方式定义；写文件即执行对应查询。查询默认写入临时目录，可通过 g:db_ui_save_location 持久保存。",
+   "highlights": [
+    "提供 dbui 抽屉界面，可浏览多个数据库的表与 schema，支持外键跳转和异步查询执行",
+    "支持三种连接定义方式：环境变量（含 dotenv 前缀）、g:dbs 全局变量、:DBUIAddConnection 命令",
+    "支持表帮助查询（table helpers）、绑定参数、查询保存及 nerd fonts 图标，可通过 g:db_ui_disable_mappings 等变量配置或禁用默认映射"
+   ],
+   "use_cases": [
+    "在 Vim/Neovim 中浏览数据库表结构并直接编写、执行 SQL 查询",
+    "将常用查询集中保存在单一位置，便于在多个项目中复用",
+    "通过 .env 文件或 g:dbs 管理开发、测试、生产等多套数据库连接"
+   ]
+  },
+  "sha": "2a35bcb776c7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54c220717981": {
+  "identity": {
+   "one_liner": "用于在 Kubernetes 上部署和管理 Qdrant 向量数据库集群的 Operator。",
+   "review": "该项目是一个 Kubernetes Operator，通过 QdrantCluster 和 QdrantCollection 两个 CRD 管理单节点与多节点 Qdrant 集群及向量集合，支持集群扩缩、API Key/JWT 认证、TLS 加密、集合快照备份到 S3 等。安装需 Kubernetes 1.26+，通过 kubectl 应用 CRD 与 operator.yaml 部署。README 注明项目仍在开发中，新版本可能包含破坏性变更，且与 Qdrant 官方无关联。",
+   "highlights": [
+    "支持创建和扩缩单节点及多节点 Qdrant 集群（测试至 Qdrant v1.20.3）",
+    "支持 API Key（读写/只读）与 JWT RBAC 认证，以及客户端和节点间 TLS 加密",
+    "支持集合的即时与定时快照，可存储于 S3 兼容存储；提供高可用 Operator 模式（基于 Lease leader election）"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中以声明式方式部署和管理 Qdrant 向量数据库",
+    "需要为 Qdrant 集群配置认证、TLS 加密或副本/分片集合的场景",
+    "需要对向量集合进行定时快照备份到 S3 兼容存储的场景"
+   ]
+  },
+  "sha": "54c220717981",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5dcc1282543": {
+  "identity": {
+   "one_liner": "Sesame 密码管理器的 Go 服务端，含账户门户与管理台，可自托管",
+   "review": "本仓库是 Sesame 的服务端，包含托管服务的 Go API、账户门户 web/account、管理门户 web/admin（运行于 PostgreSQL），以及自托管程序 sesame-server（SQLite 与浏览器控制台）。服务器设计上不接收密码库口令、加密密钥或未加密密码库，开启 Sync 时仅存储加密的同步快照。Compose 启动 PostgreSQL、迁移、API、门户与本地邮件收件箱；API 不自行迁移数据库，schema 过期即退出。",
+   "highlights": [
+    "包含共享数据隔离的两类服务器：usesesame.app 托管服务（Go API + 账户/管理门户，PostgreSQL）与自托管 sesame-server（单程序 + SQLite + web/console 浏览器控制台）",
+    "服务器不存储密码库口令、加密密钥、TOTP seed、恢复包或未加密密码库；开启 Sync 时仅存加密快照及带签名的版本历史与设备列表",
+    "数据库迁移由独立 migrate 服务执行，API 检测到 schema 过期时退出，避免多副本竞争迁移"
+   ],
+   "use_cases": [
+    "运行托管服务：npm run compose:up 启动 PostgreSQL、API（8787）、账户门户（4175）、管理门户（4174）与邮件收件箱（8025），npm run admin:bootstrap 创建首个管理员",
+    "自托管部署：运行 sesame-server 配对桌面端并可选开启加密密码库同步，部署步骤见 SELF-HOSTING.md",
+    "公开部署托管服务：按 DEPLOYMENT.md 配置，本地栈为纯 HTTP 的开发环境，TLS 需设置 SESAME_API_ORIGIN 与会话安全变量；注册默认仅限邀请，可在管理门户调整"
+   ]
+  },
+  "sha": "e5dcc1282543",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d16cf5b2f0c4": {
+  "identity": {
+   "one_liner": "零基信封预算法个人理财应用，本地 SQLite 存储，可选端到端加密同步。",
+   "review": "UrBudget 是一款开源信封预算法记账应用，实现 YNAB 推广的零基预算方法，支持 Windows、macOS、Linux、iOS 和 Android。预算以设备上的 SQLite 文件保存，离线可用且无需账户；核心记账由共享 Rust 引擎（urbudget-core）实现，各端用 Tauri、SwiftUI、Jetpack Compose 各自构建界面。同步为付费可选功能（每月 3 美元）。注意：无网页版、无多人共享预算、无自动后台银行同步。",
+   "highlights": [
+    "支持信封预算、目标设定与结转、信用卡还款类目、贷款规划器及十二种可导出 CSV/PDF/Excel 的报表",
+    "可粘贴 YNAB 个人访问令牌导入完整预算，并支持 CSV/OFX/QFX/QIF 银行文件导入与 SimpleFIN 同步",
+    "预算以本地 SQLite 文件存储并自动备份，同步数据在离开设备前用口令端到端加密"
+   ],
+   "use_cases": [
+    "在多设备（Windows/macOS/Linux/iOS/Android）间管理个人预算并按需同步",
+    "从 YNAB 迁移现有预算数据",
+    "在无网络、无账户、不连接银行的环境下离线记账与预算"
+   ]
+  },
+  "sha": "d16cf5b2f0c4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

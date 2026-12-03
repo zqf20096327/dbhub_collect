@@ -2861,5 +2861,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fba41b6b3b83": {
+  "identity": {
+   "one_liner": "ClickHouse 的 MCP 服务器，通过 run_query 等工具让 AI 助手执行 SQL 查询。",
+   "review": "该项目为 ClickHouse 提供符合 MCP 协议的服务器，供 AI 助手调用工具执行 SQL、列出数据库和分页查看表结构。查询默认只读，写权限需显式开启；支持 {name:Type} 参数绑定、结果字节上限与截断，并提供 DESCRIBE/EXPLAIN ESTIMATE 预检。查询不能以 FORMAT 结尾，工具会自动追加 FORMAT Native。",
+   "highlights": [
+    "提供 run_query、list_databases、list_tables 工具，查询默认只读运行，可配置开启写入",
+    "支持 ClickHouse {name:Type} 占位符参数绑定，以及 DESCRIBE/EXPLAIN ESTIMATE 预检查询",
+    "run_query 结果可按 CLICKHOUSE_MCP_MAX_RESULT_BYTES 截断并触发 KILL QUERY，超出安全范围的整数以十进制字符串返回"
+   ],
+   "use_cases": [
+    "让 AI 助手通过 MCP 协议在 ClickHouse 集群上执行只读分析查询",
+    "运行前用 DESCRIBE 和 EXPLAIN ESTIMATE 检查查询的输出结构与预估读取量",
+    "通过 chDB 附加功能直接查询文件、URL 等数据源而无需 ETL"
+   ]
+  },
+  "sha": "fba41b6b3b83",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aca1df9cf17a": {
+  "identity": {
+   "one_liner": "自托管的基于文件夹的图片视频画廊应用，浏览界面参考 Instagram 风格。",
+   "review": "Foldergram 是一个自托管照片与视频画廊应用，将 GALLERY_ROOT 下每个直接包含媒体的文件夹索引为一个 App Folder，用 SQLite 建立库索引，前端为 Vue 3，后端为 Node.js/Express，通过 Docker 镜像或源码方式部署运行。它不包含多用户账户、云上传、评论或通知功能，原媒体文件保留在原位置；可选以只读方式连接 Immich。适合想在本地按文件夹浏览媒体的用户。",
+   "highlights": [
+    "将 GALLERY_ROOT 下直接包含支持媒体的非隐藏文件夹索引为 App Folder，嵌套文件夹保持独立，可用 .nofoldergram 标记文件排除文件夹",
+    "支持 jpg/jpeg/png/webp/gif/avif 图像与 mp4/mov/m4v/webm/mkv 视频，本地视频默认流式播放；视频处理依赖 ffmpeg/ffprobe",
+    "点赞数据存于 SQLite（登录会话）或浏览器本地（公开模式），提供 PWA manifest 与生产环境 service worker 注册"
+   ],
+   "use_cases": [
+    "跨多个文件夹或硬盘集中浏览已有的照片和视频，且不移动原始文件",
+    "以 feed、reels 和文件夹页面的方式浏览本地媒体库，或只读接入已有的 Immich 实例",
+    "通过 Docker Compose 部署个人或家庭的自托管画廊，配合 admin/viewer/public 访问模式控制浏览权限"
+   ]
+  },
+  "sha": "aca1df9cf17a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "947979bac31f": {
+  "identity": {
+   "one_liner": "自托管的链接聚合页（link-in-bio）服务，基于 Next.js，一条 Docker 命令部署",
+   "review": "LinkBreeze 是一个用于搭建个人链接聚合页的自托管应用，基于 Next.js 与 SQLite 构建，面向需要在自己的服务器上托管链接页的创作者。支持多页面、11 套主题与 token 自定义、无 Cookie 的访问统计、二维码生成，并提供从 Linktree 等平台导入的迁移向导。页面零客户端 JavaScript，由服务端渲染；运行依赖 Docker 或 Node.js 18+，数据经卷持久化。",
+   "highlights": [
+    "支持多页面，每页可配置独立 slug、主题、链接与统计；内置 11 套主题预设和基于 token 的自定义器（可导入/导出）",
+    "提供无 Cookie 的统计功能，记录浏览量、点击、来源和设备，IP 哈希化并自动清理；支持从 Linktree、Bento 等平台或任意 HTML/JSON 导出文件导入",
+    "链接支持拖拽排序、定时上下线、/go/ 短链接、A/B 测试分流；页面可嵌入 YouTube、Spotify 等平台组件并自动生成二维码"
+   ],
+   "use_cases": [
+    "需要在自己的服务器或 NAS（群晖、Unraid、TrueNAS、Runtipi 等）上自托管个人链接主页",
+    "从 Linktree、Taplink 等 SaaS 平台迁移已有链接页数据",
+    "需要为不同项目或身份维护多个独立 slug 的链接页，并绑定自定义域名"
+   ]
+  },
+  "sha": "947979bac31f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd4d5d71631a": {
+  "identity": {
+   "one_liner": "为 AI 代理提供本地持久记忆的 MCP 服务器，支持语义检索与跨代理共享",
+   "review": "Mnemo Cortex 是一个以 MCP 服务器形式运行的 AI 代理记忆系统，数据保存在本地，无需云端。它将保存的记忆分为两层：经模型分类的提炼笔记（Tier 1）与排除在默认召回外的原始会话日志（Tier 2），并提供结构化事实键值库、防篡改账本校验。支持 Claude Code/Desktop、LM Studio 等任意 stdio MCP 客户端；ChatGPT 因无本地 MCP，通过 REST 网关接入。安装有 INSTALL.md 指南与面向代理的非交互式 robot.info 清单。",
+   "highlights": [
+    "以 MCP 服务器形式为多个 AI 客户端提供持久记忆与语义搜索，安装方式包括 .mcpb 包与 robot.install 非交互安装",
+    "保存时将记忆分类为两层：模型分类的八类提炼笔记与默认召回排除的会话日志，另含键值结构化事实与置信度追踪",
+    "支持跨代理消息总线、夜间整合、USB 离线同步（可选 AES-256），以及可校验篡改的记忆账本"
+   ],
+   "use_cases": [
+    "为 Claude Code、Claude Desktop、LM Studio、AnythingLLM 等本地 MCP 客户端提供跨会话持久记忆",
+    "在多代理环境中共享上下文与记忆，如 Agent Zero、Hermes 等容器化或终端代理",
+    "通过 Custom GPT Actions 网关为 ChatGPT 提供私有托管的记忆读写（需 Plus 或更高套餐）"
+   ]
+  },
+  "sha": "bd4d5d71631a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e3f47fe66c9": {
+  "identity": {
+   "one_liner": "从 PMU 公开 API 采集赛马赛事数据并存入 SQLite 的 Python 命令行工具",
+   "review": "该项目从 PMU 公开 API 抓取赛马会议、赛事、结果与参赛者数据，写入本地 SQLite（SQLAlchemy），用于构建赛事历史数据集与统计分析。支持按日期区间采集、重导入时更新结果、事务写入与外键约束。需 Python 3.11+，可在 Windows/Linux/macOS 命令行运行；预测建模为未来计划，且依赖公开 API 的可用性。",
+   "highlights": [
+    "按日期区间采集赛马会议、赛事、结果与参赛者（--participants 开关），存入带事务、外键与唯一索引的 SQLite 数据库",
+    "重导入时更新结果与时间且保留赛事身份；每场比赛以单事务写入，出错回滚该场全部写入",
+    "HTTP 调用含超时、限次重试、渐进等待与 Retry-After 处理；日志支持 5MB 轮转，含 pytest/Ruff 测试与 Linux/Windows CI"
+   ],
+   "use_cases": [
+    "按日期区间批量采集 PMU 赛事结果，构建本地赛事历史数据库",
+    "用 SQL/SQLite 工具直接查询赛马场、到达顺序及参赛者（JSON 原文存于 pmu_participants.data）",
+    "为后续统计分析或预测模型研究准备赛马数据集"
+   ]
+  },
+  "sha": "6e3f47fe66c9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fb77001414e": {
+  "identity": {
+   "one_liner": "将公开 Telegram 频道同步为自包含 Zola 静态网站的 Rust 工具",
+   "review": "tg2zola 用 Rust 编写，通过抓取 t.me/s 公开网页预览（无需 bot、token 或 API）将公开 Telegram 频道备份为自包含的 Zola 静态网站：本地化媒体、改写内部链接、生成 RSS 与播客 feed。可选 MTProto 后端可登录 API 凭据以补充音频/照片/视频与讨论内容。输出无 Telegram 依赖，适合需要长期归档公开频道的用户。评论附件仅保留链接不下載，这是其机制边界之一。",
+   "highlights": [
+    "仅读取公开网页预览即可完成抓取与分页，无需 bot、token 或 API；可选 MTProto 后端补充音频/照片/视频及讨论",
+    "媒体本地存储且按文件 id 内容寻址，站内链接改写为相对链接，支持导出单 HTML 离线副本与 SQLite",
+    "生成完整 RSS feed、iTunes 播客 feed、Open Graph 标签，支持 13 种界面语言与 j/k 键盘导航"
+   ],
+   "use_cases": [
+    "长期备份/归档公开 Telegram 频道并脱离 Telegram 依赖保留内容",
+    "将频道内容以 Zola 博客形式发布为静态网站，含标签、搜索与评论存档",
+    "配合 GitHub Actions 定时重建，或通过 Portage/OpenRC/systemd 服务每日自动同步"
+   ]
+  },
+  "sha": "2fb77001414e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

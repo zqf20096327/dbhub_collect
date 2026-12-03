@@ -3268,5 +3268,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "94a532463009": {
+  "identity": {
+   "one_liner": "本地 CLI 工具，用 Tantivy+SQLite 对 X 数据导出存档做全文检索。",
+   "review": "xf 解析 X/Twitter 数据导出中的 window.YTD.* JavaScript 格式文件（tweets.js、direct-messages.js 等），建立本地索引后支持命令行搜索推文、点赞、私信和 Grok 对话。检索基于 BM25 关键词加向量相似度混合（默认哈希向量，可用 --semantic 构建 MiniLM 嵌入），通过 RRF 融合。索引与数据库默认存于 ~/.local/share/xf/，搜索不联网，仅 --semantic 模式需下载模型。适用于已下载 X 数据存档并需本地检索的用户。",
+   "highlights": [
+    "提供 hybrid（BM25+向量）、lexical（纯关键词）、semantic（向量）三种检索模式，支持短语、通配符与 AND/OR/NOT 布尔语法",
+    "支持按数据类型（tweet/like/dm/grok 等 8 类）过滤，--context 可展示匹配私信的完整会话线程",
+    "输出 JSON/CSV/紧凑/着色四种格式，含 stats、tweet、list、doctor、shell REPL 等子命令，日期过滤支持自然语言"
+   ],
+   "use_cases": [
+    "在本地命令行检索个人 X 存档中的推文、点赞与私信内容",
+    "通过 --format json 管道配合 jq 或脚本对存档数据做自定义处理与导出",
+    "在 Agent/自动化流程中以结构化 JSON 输出接入工作流（stdout 为数据、stderr 为诊断信息）"
+   ]
+  },
+  "sha": "94a532463009",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a32d77e34f3f": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL LISTEN/NOTIFY 的 Node.js 发布订阅库，含进程间锁",
+   "review": "该库是对 node-postgres 的封装，用于在 Node.js 应用中使用 PostgreSQL 的 LISTEN/NOTIFY 实现异步消息机制。它提供自动重连、按频道订阅、JSON 消息自动解析，以及单监听者进程间锁（进程死亡后由其他进程接管监听）。支持通过环境变量配置锁 schema 名与关闭超时；基于单连接方案，不支持连接池。适用于已使用 PostgreSQL 的 Node.js 项目。",
+   "highlights": [
+    "支持自动重连，重试采用指数退避（初始 retryDelay 100ms，最大 retryDelayMax 10s）",
+    "实现基于 LISTEN/NOTIFY 的进程间锁，支持单监听者模式与执行锁（executionLock）选项",
+    "消息负载按 JSON 自动解析，支持全局 message 事件与按频道 channels 事件两种处理方式"
+   ],
+   "use_cases": [
+    "多进程/分布式部署中需要仅由单一进程接收数据库通知的场景",
+    "通过数据库触发器发送 NOTIFY，应用端按结构化频道（如 user:insert）处理数据变更事件",
+    "复用现有 PostgreSQL 实例作为应用级事件总线进行消息发布与订阅"
+   ]
+  },
+  "sha": "a32d77e34f3f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00e43a4fca93": {
+  "identity": {
+   "one_liner": "基于 idempify 的 Spring Boot 幂等键演示项目， PostgreSQL 原子占键+Redis 缓存重放",
+   "review": "本仓库是 ride-service 打车订票演示应用，展示 idempify 幂等启动器的集成方式：端点标注 @Idempotent，PostgreSQL 原子声明 Idempotency-Key 并在其行上记录首次响应，Redis 作前置缓存；同键异体请求返回 422，并发重复返回 409。依赖 PostgreSQL、Redis、Kafka 与 Stripe（本地以 stripe-mock 替代），收据经 oncebox outbox/inbox 投递，记录保留 24 小时。",
+   "highlights": [
+    "idempify 在 PostgreSQL 中以单条原子语句声明键，将首次响应的状态码、响应体和头记录在占位行上并重放",
+    "按路径、方法和键序排序后的 JSON 体生成请求指纹，指纹不符返回 422，占位被他人持有时返回 409",
+    "答案先经 Redis 缓存读取，缓存缺失时回退到 PostgreSQL；Stripe 调用在事务外进行并透传同一幂等键"
+   ],
+   "use_cases": [
+    "客户端在弱网环境下重试写操作（支付、订票、下单）需要拿到首次响应而非重复执行",
+    "需要拦截同一幂等键携带不同请求体的复用行为",
+    "演示 outbox/inbox 模式下 Kafka 任务的重投递去重与死信处理"
+   ]
+  },
+  "sha": "00e43a4fca93",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

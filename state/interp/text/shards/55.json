@@ -3961,5 +3961,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b30db4891e64": {
+  "identity": {
+   "one_liner": "开源内容流搜索引擎，通过插件将文档转成检索与告警。",
+   "review": "Quivr 是一个 MIT 协议的开源引擎，接收文档和图片并转为搜索与告警。内容可经 HTTP API 或源连接器持续注入，经插件读取格式、规范化并向量化后写入共享索引；搜索按需执行，告警则随内容可检索时检查规则。运行依赖 Docker Compose、Go 与 Python 3.12，可本地 make dev 启动，也提供云端部署文档。",
+   "highlights": [
+    "支持通过 HTTP API 或源连接器持续接收文档与图片内容",
+    "采用连接器—规范化—向量化到共享索引的流程，索引同时用于搜索与告警",
+    "插件机制可扩展文件格式解析、内容准备与业务规则检查"
+   ],
+   "use_cases": [
+    "对持续到来的文档流进行按需检索",
+    "按规则监控新增内容并触发告警",
+    "通过自建插件接入自定义文件格式与业务逻辑"
+   ]
+  },
+  "sha": "b30db4891e64",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "026843ebc019": {
+  "identity": {
+   "one_liner": "C++内核、Go API的嵌入式内存型文档数据库，提供高层查询构建器",
+   "review": "Reindexer是Restream开发的嵌入式、内存型文档数据库，核心用C++实现，应用层API为Go。它提供复杂查询搜索能力，支持Join、全文检索、复合索引与SQL查询。README描述了Go连接器及其API，服务器与HTTP API另见其文档。数据存于C++二进制结构，以降低GC负担并控制内存开销。",
+   "highlights": [
+    "支持全文检索、聚合查询、Join操作、复合索引与数组字段索引",
+    "每个命名空间最多支持256个索引，提供ORM式查询接口和SQL查询",
+    "文档与索引以C++二进制结构存储，附带Go层对象缓存与sync.Pool复用机制"
+   ],
+   "use_cases": [
+    "Go应用中嵌入运行的复杂条件搜索与查询场景",
+    "需要全文检索与聚合查询的内存数据处理",
+    "对查询吞吐有指标的点查、条件过滤和Join查询服务"
+   ]
+  },
+  "sha": "026843ebc019",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e64452aa4b46": {
+  "identity": {
+   "one_liner": "基于 SQLite/PostgreSQL 的属性图数据库，提供关系、向量与 MCP 接入",
+   "review": "LiteGraph 是一个面向 .NET 的属性图数据库，可将节点、边、标签、JSON 数据与向量存储在同一持久层。它可作为嵌入式库、独立 REST 服务或 MCP 服务器运行，提供 C#/Python/JavaScript SDK 和 Web 控制台。存储依赖 SQLite 或带 pgvector 的 PostgreSQL，v10 版本起支持无状态多节点集群。",
+   "highlights": [
+    "提供 SQLite 与 PostgreSQL（pgvector）两种存储后端，支持内嵌、单节点和多节点集群部署",
+    "内置原生图查询语言、向量检索（HNSW/pgvector）、图算法（PageRank、社区检测等）及 Data 字段全文检索",
+    "提供 REST/MCP（HTTP/TCP/WebSocket）接口、三种官方 SDK、Next.js 控制台及含 Prometheus/Grafana 的 Docker Compose 部署"
+   ],
+   "use_cases": [
+    "在 .NET 应用中嵌入图、向量与 JSON 数据的统一持久层",
+    "需要通过 MCP 协议让 AI 智能体读写图数据的环境",
+    "通过 Docker Compose 快速搭建带监控的可观测多节点图服务"
+   ]
+  },
+  "sha": "e64452aa4b46",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd34830120d4": {
+  "identity": {
+   "one_liner": "Lean 4 规格驱动的离线优先应急上报服务器，生成 C 代码，运行于 io_uring 与 SQLite",
+   "review": "MINA 是一个研究性应急上报服务器：应用的数据、规则与查询用 Lean 4 描述并证明，再生成 C 代码和数据库 schema，运行时使用 io_uring 网络与 SQLite。针对'有新事件吗'类高频读请求，经证明的快速路径直接读取 B-tree 索引以绕过 SQL 引擎，并用分批提交等手段在单 vCPU、2 GB 内存的服务器上承载 20 万模拟并发用户。适合研究离线优先架构与形式化方法结合的开发者。项目明确声明未经第三方审查、未做实地测试，且默认同步设置下断电可能丢失近期报告。",
+   "highlights": [
+    "用 Lean 4 编写数据模型与查询规则，通过证明（如 syncPlan_eq）验证快速读路径与 SQL 结果一致，构建时若生成代码与 gen/ 不符则中止",
+    "单进程架构：无 Redis、无消息队列、无独立数据库服务器，Web 应用内嵌于服务程序，直接从内存提供页面；支持 io_uring、直接描述符、共享接收缓冲区、组提交等技术",
+    "提供离线保存报告、响应者处理（需 token）、服务器观测页面（需 token）三类入口，并对请求大小、频率、未发送回复等设置硬性限额"
+   ],
+   "use_cases": [
+    "网络中断环境下由小型服务器接收居民应急报告、响应者答复的场景原型",
+    "研究形式化验证（Lean 4 定理证明）与生成式 C 系统代码结合的开发实践",
+    "单机高并发只读密集型服务的 io_uring 与 SQLite 工程参考案例"
+   ]
+  },
+  "sha": "cd34830120d4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "186fd59a6e11": {
+  "identity": {
+   "one_liner": "为仅支持有符号整数的 SQL 数据库提供无符号整数类型的 Rust 库",
+   "review": "naphta 提供 U15、U31、U63 三种类型，分别承载 i16、i32、i64 的非负范围，以 SMALLINT、INTEGER、BIGINT 形式存储。它面向 Rust 开发者，实现 sqlx 的 Type/Encode/Decode 与 diesel 的 FromSql/ToSql，并支持 serde 序列化。由于 Postgres 不阻止其他客户端写入负值，README 建议在列上加 CHECK (col >= 0) 约束；读到负值时返回解码错误而非错误数字。整数类型及部分实现复制自 benzina 0.5.6。",
+   "highlights": [
+    "提供 U15/U31/U63 类型，存储为 SMALLINT/INTEGER/BIGINT 且不损失范围",
+    "支持 sqlx（含 Option<T> 与数组）、diesel 和 serde 集成",
+    "读取负值时返回解码错误而非错误数字"
+   ],
+   "use_cases": [
+    "在 Rust 后端中以 Postgres 存储非负整数并需类型层面保证",
+    "使用 sqlx 或 diesel 访问含非负整数列的现有表结构",
+    "需以 serde 序列化包含非负整数类型的结构体"
+   ]
+  },
+  "sha": "186fd59a6e11",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4082,5 +4082,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8e120b315d87": {
+  "identity": {
+   "one_liner": "PostgreSQL 内的 PHP/Symfony 容错全文搜索层，无需外部搜索引擎",
+   "review": "Fuzzphony 是面向已运行 PostgreSQL 的 PHP/Symfony 应用的搜索库，提供容错、不区分重音、带排序的全文搜索、过滤与查询语法。索引存放在业务表旁的 sidecar 表中，不改动原表结构。支持 trigger 同事务或队列两种同步模式，内置多租户过滤与字段级授权，另含实验性的记录关联去重功能。要求 PHP 8.4+、PostgreSQL 15+ 及 pg_trgm/unaccent 扩展。",
+   "highlights": [
+    "支持拼写容错（trigram 回退）、重音折叠（unaccent）与 28 种语言的词干化排序检索，并提供短语、OR、排除、前缀等查询语法",
+    "索引写入业务表旁的 sidecar 表，不修改原有表结构；trigger 模式下数据与索引条目在同一事务内变更",
+    "内置多租户作用域索引、字段级角色授权与速率限制；通过 composer 安装，提供 Symfony bundle 与 schema/reindex/doctor 等命令"
+   ],
+   "use_cases": [
+    "在管理后台、CRM、支持工具中以数据库内搜索替换 LIKE '%…%' 查询",
+    "数据库 schema 不可改动或不愿新增独立搜索服务的既有 PostgreSQL 项目",
+    "共享 schema 的多租户 SaaS，需要对每个搜索强制租户过滤与字段级可见性控制"
+   ]
+  },
+  "sha": "8e120b315d87",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f1599de1246": {
+  "identity": {
+   "one_liner": "基于 Bun + SQLite 的自托管 AI 工程团队协调平台，含 PA 前台与多执行代理。",
+   "review": "CrewDesk 是一个自托管项目，通过 Web 或 Lark/飞书与个人助理（PA）对话，由其创建需求并派发给在隔离 git 工作副本中运行的专家代理。运行时基于 Bun + SQLite，支持 oma、Claude Code、pi、omp 四种 ACP 执行器。PA 无执行工具，代理仅能推送 agent/<runId> 分支，高危操作需人工批准。采用 MIT 许可，当前为 rc 版本。",
+   "highlights": [
+    "通过统一 ACP 边界支持 oma、Claude Code、pi、omp 四种编码执行器，可按代理分配",
+    "PA 无 bash/write/edit 等执行工具，代理仅推送 agent/<runId> 分支，主分支推送被拒绝",
+    "内置 11 个角色限定的斜杠技能与按运行授权的 Product MCP 工具，配置变更以提案卡形式呈现、需人工确认保存"
+   ],
+   "use_cases": [
+    "通过 Web 或 Lark/飞书以对话方式派发和管理多个编码代理任务",
+    "将决策、根因与经验以带引用方式沉淀到共享 Git Wiki 并与 Web/Lark 同步",
+    "通过回放运行生成评估用例，对模型/提示词/工具参数变更进行回归验证"
+   ]
+  },
+  "sha": "4f1599de1246",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6b81982f781": {
+  "identity": {
+   "one_liner": "开源自托管的面向 Agent 构建与运行 SaaS 的后端一体化栈",
+   "review": "BackAI 是一个 Apache 2.0 协议的开源后端栈，面向由编码代理（如 Codex、Claude Code）构建并运行的 SaaS 产品。它将身份认证、Postgres 数据、LLM 网关、Agent 执行、沙箱、浏览器自动化、持久任务、计费与观测整合为单一 Docker Compose 栈，支持 Helm、Fly.io 等部署方式。项目处于 pre-alpha 阶段，Python SDK 为完整实现，Go SDK 仅为版本占位，远程 Python/TypeScript 持久任务处理器尚未接通。",
+   "highlights": [
+    "提供身份、Postgres/pgvector、OpenAI 兼容 LLM 网关、Agent 执行、沙箱、计费与运维面板一体化集成",
+    "通过修改 OpenAI SDK base URL 即可调用网关，并提供 Python/TypeScript 的 Suite SDK 访问全部后端原语",
+    "内置行级租户隔离、作用域 API 密钥、预算与成本账本、沙箱资源限制及审计记录等安全控制"
+   ],
+   "use_cases": [
+    "构建带每客户身份、用量与预算的多租户 AI 副驾驶产品",
+    "运行需要审批流的长时编码代理与持久任务工作流",
+    "为已有 Web、移动或后端应用附加 AI 能力"
+   ]
+  },
+  "sha": "d6b81982f781",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca712545190c": {
+  "identity": {
+   "one_liner": "基于 Electron 的纯本地液态玻璃多 Agent AI 桌面工作台",
+   "review": "Prismux 是一款 Windows x64 桌面应用，用于在同一窗口内接入 Claude Code、Codex、Antigravity、dsh、OpenCode、Pi 六家 CLI 智能体，并常驻后台充当秘书系统。数据与记忆存于本地单文件 SQLite（WAL+FTS5+sqlite-vec），官方插件默认零预装、仅按需安装 qq 插件。安装通过 GitHub/Gitee 双源 Releases 提供的 exe 安装包。",
+   "highlights": [
+    "接入 6 家智能体（Claude Code、Codex、Antigravity、dsh、OpenCode、Pi），保持原生 CLI 身份，支持主秘书槽位接任",
+    "记忆收敛于单文件 ~/.prismux/data/memory.db（SQLite WAL + FTS5 + sqlite-vec），内置 4 个记忆 MCP 工具与首轮 KV 冻结召回",
+    "默认零遥测、零冷启动外联，远控仅支持局域网/Tailscale 二维码配对；8 分区液态玻璃视觉层对模型保持 0 Token 开销"
+   ],
+   "use_cases": [
+    "在同一桌面窗口内并行使用多家 Coding Agent CLI 的开发者",
+    "需要本地长期记忆、用量统计与跨会话历史保存的个人用户",
+    "通过 QQ 插件（OneBot v11）将消息桥接至主秘书的自动化场景"
+   ]
+  },
+  "sha": "ca712545190c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff337b34820e": {
+  "identity": {
+   "one_liner": "面向 Windows 的本地 PHP 开发环境，每个站点可独立指定 PHP 版本、扩展与 php.ini。",
+   "review": "OmniPHP 是一个用 Rust 与 gpui-kit 编写的 Windows 原生桌面应用，将 Apache、MySQL、Mailpit、Redis 整合在同一目录内，为 `www\\` 下的每个文件夹生成 `https://<名称>.test` 站点，站点可各自选择 PHP 版本、扩展和 php.ini 设置。运行无需管理员权限（仅首次信任本地证书与写入 hosts 时需要）。安装路径不能含空格，且默认占用 80、443、3306 端口，与其他本地环境同时运行需改端口。",
+   "highlights": [
+    "每个站点独立配置 PHP 版本、扩展、php.ini 与文档根目录，切换版本即时生效并由 Apache 自动重载",
+    "通过 windows.php.net 按需下载 PHP 版本，每个下载经已发布的 SHA-256 校验",
+    "内置新站向导，支持 WordPress、Laravel、CodeIgniter 4、Symfony、PrestaShop 模板并自动创建 MySQL 数据库"
+   ],
+   "use_cases": [
+    "在同一台 Windows 机器上并行维护不同 PHP 版本要求的多个项目",
+    "需要可信 HTTPS 与真实域名的本地 Laravel/WordPress 等框架开发",
+    "向客户或同事临时分享本地站点进行演示验收"
+   ]
+  },
+  "sha": "ff337b34820e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

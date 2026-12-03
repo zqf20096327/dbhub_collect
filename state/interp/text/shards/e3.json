@@ -3662,5 +3662,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "490ad786697e": {
+  "identity": {
+   "one_liner": "开源金融知识图谱平台，账本、投资组合与SEC公开数据统一在本体上供AI查询",
+   "review": "RoboSystems 是面向财务数据的开源知识图谱平台，支持三类图：公司实体图、共享公开数据仓库（目前为8,000+家SEC申报企业）与自定义通用图。基于 PostgreSQL、LadybugDB、DuckDB 等开源引擎构建，每个租户独享图数据库实例。内置 RoboLedger 总账与 RoboInvestor 投资组合扩展，通过 MCP 暴露图接口。需 Docker、8GB 内存运行，Apache 2.0 许可。",
+   "highlights": [
+    "三类图共用一个本体，XBRL 标准术语标注，SEC 共享仓库只读",
+    "每个租户独立图数据库实例与 PostgreSQL schema，隔离以 graph_id 为键",
+    "图 URL 即 MCP 服务器，支持 REST 写操作幂等键与 SSE 进度"
+   ],
+   "use_cases": [
+    "将公司账簿或基金持仓接入 AI 代理，与 SEC 公开申报数据逐行对比",
+    "以事件块记录交易并生成带勾稽校验的多期财务报告",
+    "用自有 schema 从 Parquet 加载构建自定义知识图谱"
+   ]
+  },
+  "sha": "490ad786697e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "846bd7c3cd34": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的类型安全异步 ORM，用 Pydantic 模型与 Rust 查询编译器。",
+   "review": "Sway ORM 是一个面向 PostgreSQL 的异步 ORM，源自 Oxyde ORM 的 PostgreSQL 专项分支。使用 Pydantic v2 模型定义数据结构，查询编译与迁移规划由 Rust 实现并经 PyO3 暴露给 Python，数据库驱动为 Psycopg 3 异步池。要求 PostgreSQL 18+ 与 Python 3.15+，连接时会校验服务器版本，采用 MIT 许可证。",
+   "highlights": [
+    "基于 Pydantic v2 模型，生成经 mypy、pyright、ty 检查的类型存根；支持 filter 查询、联接、关系预取、聚合与批量操作，以及 Q/F 表达式、原生 SQL、UNION 和 explain() 查询计划",
+    "使用 Rust 编译查询与迁移计划（PyO3 绑定）；异步事务支持嵌套保存点，Psycopg 原生连接池支持命名连接与 FastAPI db.lifespan() 生命周期集成",
+    "针对 PostgreSQL 的能力包括数组/JSONB/枚举/UUID/decimal 原生类型、RETURNING 与行级锁、复合主键、NULLS NOT DISTINCT 约束、TimescaleDB 声明式超表、LISTEN/NOTIFY 订阅，以及 sway makemigrations/migrate 迁移命令（支持乱序应用满足依赖的迁移）"
+   ],
+   "use_cases": [
+    "使用 FastAPI 构建异步 PostgreSQL 后端服务的 Python 项目",
+    "需要类型检查（mypy/pyright）与复杂查询能力（联接、JSON/数组查找、事务保存点）的应用",
+    "使用 TimescaleDB、PgBouncer 或需要 LISTEN/NOTIFY 订阅的 PostgreSQL 18+ 环境"
+   ]
+  },
+  "sha": "846bd7c3cd34",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "96d65b216482": {
+  "identity": {
+   "one_liner": "本地OCR读取收据并生成会计科目候选、导出CSV的Windows应用",
+   "review": "Ryoshu是一款面向日本个体经营者与自由职业者的Windows桌面应用，读取收据PDF/图片，通过Indra OCR提取日期金额，再由llama.cpp运行的本地Qwen3-4B模型生成会计科目候选，用户核对后导出freee、MFクラウド、弥生或通用格式CSV。全部处理在本地CPU完成，不向外部AI发送图片。数据以SQLCipher和AES-256-GCM加密保存。仅支持Windows 11 x64，不包含销售与申报等功能。",
+   "highlights": [
+    "支持PDF/JPG/PNG/WebP导入，单次最多2000个文件，OCR读取与科目候选生成均在本地CPU上运行，无需外部AI账号或API密钥",
+    "提供通用CSV、freee转账传票、MFクラウ道分录账、弥生桌面25项共4种CSV导出格式",
+    "账簿数据库使用SQLCipher加密，原始文件与备份采用AES-256-GCM保护，支持13分类69科目及自定义科目"
+   ],
+   "use_cases": [
+    "个体经营者或自由职业者记录和核对日常支出凭证",
+    "需要在不上传收据图片的前提下本地生成记账分录候选",
+    "将收据数据整理为freee、MFクラウド、弥生或通用格式的CSV以供会计软件导入"
+   ]
+  },
+  "sha": "96d65b216482",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

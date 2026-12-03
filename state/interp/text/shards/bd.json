@@ -3935,5 +3935,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "22dbe93416d1": {
+  "identity": {
+   "one_liner": "utPLSQL v3 的 Java 命令行客户端，用于从命令行调用 Oracle 数据库单元测试",
+   "review": "utPLSQL-cli 是一个 Java 编写的命令行客户端，用于从命令行调用 Oracle 数据库中的 utPLSQL v3 测试框架。它通过 JDBC 连接串（支持 TNS、Oracle Wallet 免密登录、sysdba）连接数据库，运行指定的 suite 路径。要求 Java SE 17+，且 CLI 与数据库框架的次要版本需一致。适合需要在命令行或流水线中执行 Oracle 单元测试的开发者。",
+   "highlights": [
+    "支持同时使用多个 reporter 运行测试，并可将各 reporter 输出分别保存到单独文件",
+    "支持在测试运行期间实时输出报告，并可执行指定的 suite 或 suite 子集",
+    "支持 Oracle Wallet、TNS 名称、sysdba 等多种连接方式，并可通过 LC_ALL/NLS_LANG 环境变量控制 NLS 设置"
+   ],
+   "use_cases": [
+    "在命令行或脚本中执行 Oracle 数据库中的 utPLSQL 单元测试",
+    "通过 coverage reporter 生成 HTML 覆盖率报告，并将项目源码文件映射到数据库对象",
+    "生成 Sonar 等格式的测试与覆盖率报告文件供其他工具读取"
+   ]
+  },
+  "sha": "22dbe93416d1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "792aa3d2ed08": {
+  "identity": {
+   "one_liner": "本地 agent 记忆插件：七层 SQLite 主库加星图索引，经 8 个工具接管记忆",
+   "review": "宏记忆是一个给 agent 用的本地记忆层，以本地 SQLite 存储记忆，通过 8 个 memory_* 工具、约 1,280 字符常驻注入和每轮注入账（记录进入条目与被挡原因）工作，支持 DSH 插件、MCP 服务器、CLI、Homebrew 与单文件二进制五种接入方式。宿主需 Node ≥ 24；数据不上传、不联网。README 注明评测 gold 为自建 146 条、延迟为单机 p50，private 不是权限系统。",
+   "highlights": [
+    "提供 8 个 memory_* 工具与四道检索闸（字面兜底、分数线、同话题、陪跑线），每轮落账记录注入条目、字数与落选原因",
+    "支持词法检索、可选语义召回与 cross-encoder 重排，检索 p50 2.9 ms（1,200 条库），含自动快照与复原前只读比对",
+    "README 自述 108 支自检、5,639 条断言，LoCoMo 中文 hit@1 0.4886 / 英文 0.5317（k=20，含 cross-encoder 配置）"
+   ],
+   "use_cases": [
+    "为 DSH、Codex、Claude Code、Cursor 等 MCP 宿主接入统一的本地记忆层",
+    "在 CLI、脚本或 CI 中用命令行做临时检索查询",
+    "需要在无 Node、无网络机器上运行本地记忆库的场景（单文件二进制）"
+   ]
+  },
+  "sha": "792aa3d2ed08",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edde01ef2425": {
+  "identity": {
+   "one_liner": "为 DeepSeek Harness agent 提供模拟生活作息、情绪与跨会话记忆的插件",
+   "review": "这是一个 DeepSeek Harness 插件，用生理边界内的随机采样生成作息状态机，驱动 agent 真实执行搜索抓取并记录生活事件到 SQLite（life.db），另用独立库（captain.db）存关于用户的事实，配合 bge 句向量做判重与提及检测。面向已运行 DSH 且装有 dsh-plugin-masterprompt 的用户。安装依赖 Node ≥22，嵌入功能可选需 Python 3.12 与本地模型；文档注明路径兜底硬编码、非 Windows 上在场子系统不可用等限制。",
+   "highlights": [
+    "实现睡/吃/清醒有限状态机，睡眠时长等参数按前 7 天历史加权采样",
+    "事件按综合分分级压缩（完整保留/标题+感受/仅标题/删除），keep=1 事件永久保留",
+    "情绪系统包含九个按半衰期衰减的向量，说法由查表生成，不调用模型"
+   ],
+   "use_cases": [
+    "为持久化对话 agent 提供作息、活动与情绪状态背景",
+    "跨会话记住用户提及的偏好、计划等信息并按热度挂载",
+    "对网页内容做搜索、分级抓取（PDF/站点适配器/HTTP/yt-dlp/无头浏览器）并存为笔记事件"
+   ]
+  },
+  "sha": "edde01ef2425",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2726cf491ae2": {
+  "identity": {
+   "one_liner": "基于浏览器+本地Java服务的数据库管理工具，支持MySQL/Oracle/OceanBase/SQLite。",
+   "review": "DBStudio 将 Vue 3 + Monaco 前端嵌入可执行 JAR，配合本地 Spring Boot 服务，提供 SQL 编辑、流式查询、对象浏览与连接管理，支持 MySQL 8、Oracle 19c/21c、OceanBase Oracle 兼容模式和本地 SQLite。各数据库行为通过 database-spi 模块隔离，可扩展新提供者。运行仅需 Java 8+ JRE，服务绑定 127.0.0.1 随机端口并通过一次性认证 URL 打开。",
+   "highlights": [
+    "Monaco SQL 编辑器支持方言感知补全、诊断、格式化，查询执行支持取消、历史与事务控制，结果以 WebSocket 分批流式返回并在虚拟化网格中分页展示",
+    "通过 SPI 抽象连接、元数据、SQL 方言与能力差异，支持 MySQL 8、Oracle 19c/21c、OceanBase Oracle 兼容模式和 SQLite 本地文件",
+    "凭据保存于 macOS Keychain 或 Windows Credential Manager，支持从 Excel/Navicat/DBeaver 导入连接及 CSV 导入导出"
+   ],
+   "use_cases": [
+    "本地管理和查询 MySQL、Oracle、OceanBase、SQLite 数据库",
+    "编写和执行含多语句、事务控制的 SQL 脚本并导出 CSV/Excel 结果",
+    "迁移已有 Navicat/DBeaver 连接配置到本地工作台"
+   ]
+  },
+  "sha": "2726cf491ae2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -41423,5 +41423,2499 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "96b5c6d48ace+2": {
+  "fn": "lindera/lindera-sqlite",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "lindera-sqlite is a C ABI library which exposes a FTS5 tokenizer function."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    8,
+    3,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "Every release publishes a per-platform, per-dictionary archive containing the shared library and a `lindera.yml` matching the dictionary that archive embedded. Unpack it and point `LINDERA_CONFIG_FILE` at that file:"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    15,
+    9,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "Then skip to Load extension, using the unpacked library path."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    25,
+    16,
+    25
+   ],
+   [
+    "replace",
+    25,
+    35,
+    25,
+    35,
+    [
+     "|Feature|Embedded dictionaries|",
+     "|---|---|",
+     "|`embed-ipadic`|Japanese (IPADIC)|",
+     "|`embed-ipadic-neologd`|Japanese (IPADIC NEologd)|",
+     "|`embed-unidic`|Japanese (UniDic)|",
+     "|`embed-jumandic`|Japanese (JUMAN)|",
+     "|`embed-ko-dic`|Korean (ko-dic)|",
+     "|`embed-cc-cedict`|Chinese (CC-CEDICT)|",
+     "|`embed-jieba`|Chinese (Jieba)|",
+     "|`embed-cjk`|Japanese (IPADIC) + Korean (ko-dic) + Chinese (Jieba)|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    44,
+    35,
+    44
+   ],
+   [
+    "replace",
+    44,
+    52,
+    44,
+    52,
+    [
+     "|Feature|Configuration|",
+     "|---|---|",
+     "|`embed-ipadic`, `embed-cjk`|`resources/lindera.yml`|",
+     "|`embed-unidic`|`resources/lindera-unidic.yml`|",
+     "|`embed-jumandic`|`resources/lindera-jumandic.yml`|",
+     "|`embed-ko-dic`|`resources/lindera-ko-dic.yml`|",
+     "|`embed-cc-cedict`|`resources/lindera-cc-cedict.yml`|",
+     "|`embed-jieba`|`resources/lindera-jieba.yml`|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    57,
+    52,
+    57
+   ],
+   [
+    "replace",
+    57,
+    58,
+    57,
+    58,
+    [
+     "A table whose `tokenize` has no argument `config` reads the file of the variable whenever a process opens it, to create it or to query it. Without the variable, such a table can be neither created nor queried: the statement fails with `error in tokenizer constructor` (`SQLITE_ERROR`), and the cause goes to the standard error of the process. Every process that opens the database has to name the same file, or a query is analyzed otherwise than the index was. The argument `config` of `tokenize` keeps the file in the schema of the table instead: see Create table using FTS5 with Lindera tokenizer."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    89,
+    58,
+    89
+   ],
+   [
+    "replace",
+    89,
+    93,
+    89,
+    93,
+    [
+     "|Argument|What it does|",
+     "|---|---|",
+     "|`config <path>`|The configuration file of the table, read from the working directory of the process when the path is relative. Without it, the file that `LINDERA_CONFIG_FILE` names|",
+     "|`query any`|A string of a query finds the documents with any of its tokens, in place of the phrase of them: its tokens go to one position, as synonyms of one another (see Index dependency pairs)|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    120,
+    93,
+    120
+   ],
+   [
+    "replace",
+    120,
+    127,
+    120,
+    127,
+    [
+     "|Feature|Model|",
+     "|---|---|",
+     "|`dependency`|A model file, named by its path|",
+     "|`embed-dependency-ipadic`|Embedded, for IPADIC: `embedded://ipadic`|",
+     "|`embed-dependency-unidic`|Embedded, for UniDic: `embedded://unidic`|",
+     "|`embed-dependency-unidic-cwj`|Embedded, for UniDic CWJ: `embedded://unidic-cwj`|",
+     "|`embed-dependency-unidic-csj`|Embedded, for UniDic CSJ: `embedded://unidic-csj`|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    140,
+    127,
+    140
+   ],
+   [
+    "replace",
+    140,
+    141,
+    140,
+    141,
+    [
+     "The filter adds, removes and rewrites no token, and FTS5 receives only the text and the offsets of each token, so the index and the results of a query are the same as without the filter. Indexing takes longer: Lindera measured about 5.2 µs more per token. See the documentation of the filter."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    144,
+    141,
+    144
+   ],
+   [
+    "replace",
+    144,
+    145,
+    144,
+    145,
+    [
+     "`examples/rust/src/bin/dependency_pairs.rs` uses the filter in search, and compares five ways to query the same index, three with the words alone and two with the pairs. lindera-tantivy has an example of the same kind. The dependencies cannot reach an index through `lindera_tokenizer`, so the example calls Lindera itself to make pairs of words from the dependencies, and keeps them in a table of their own. It runs with IPADIC, and with UniDic when its first argument is `unidic` (With UniDic). Its tables are:"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    145,
+    146
+   ],
+   [
+    "replace",
+    146,
+    147,
+    146,
+    147,
+    [
+     "- `docs`: the text, in FTS5 with `lindera_tokenizer`. Before it loads the extension, the example sets `LINDERA_CONFIG_FILE` to `examples/ipadic.yml`, which keeps the base forms of the nouns, the verbs and the adjectives."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    149,
+    147,
+    149
+   ],
+   [
+    "replace",
+    149,
+    150,
+    149,
+    150,
+    [
+     "The 20 documents and the 3 queries are in `examples/documents.tsv` and `examples/queries.tsv`, which the examples in Rust and in Python both read. The documents are in a group for each query, and the output gives what each query looks for on its line `intent`: A for Q1 犬が人を噛んだ, a dog that bites a person, the dog being the subject; B for Q2 駅に近いホテル, a hotel that is near the station; and C for Q3 頭痛を治す薬, a medicine that cures a headache. A group has the text of its query, the same meaning in other words, and the words of the query in other relations, or some of them, so that the ways find different documents. The groups are on different subjects, so that each word of a query is in less than half of the documents: FTS5 floors at 1e-6 the IDF of a word that half of them or more have, and such a word would weigh nothing."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    153,
+    150,
+    153
+   ],
+   [
+    "replace",
+    153,
+    160,
+    153,
+    160,
+    [
+     "|Way|FTS5 query of Q1|Documents found|",
+     "|---|---|---|",
+     "|OR: every document on the subject|`\"犬が\" OR \"人を\" OR \"噛んだ\"`|Those with any of the words|",
+     "|AND: every word, in any relation|`\"犬が\" AND \"人を\" AND \"噛んだ\"`|Those with all of them|",
+     "|Phrase: the text of the query itself|`\"犬が人を噛んだ\"`|Those with them in the order of the query, next to each other|",
+     "|OR + pairs: the same relations first|As OR|Those of OR, with 1 added to the score for each pair A of the query that a document has, and 0.05 for each pair B, as measured (Measuring the weights)|",
+     "|OR, a pair B: only the documents where a word has the role of the query|As OR|Those of OR that have a pair B of the query, `人/を>噛む` or `犬/が>噛む`: a word of the query with its particle and its head|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    169,
+    160,
+    169
+   ],
+   [
+    "replace",
+    169,
+    182,
+    169,
+    170,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    202,
+    170,
+    190
+   ],
+   [
+    "delete",
+    202,
+    204,
+    190,
+    190
+   ],
+   [
+    "equal",
+    204,
+    208,
+    190,
+    194
+   ],
+   [
+    "replace",
+    208,
+    387,
+    194,
+    195,
+    [
+     "…（179 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    387,
+    388,
+    195,
+    196
+   ],
+   [
+    "delete",
+    388,
+    390,
+    196,
+    196
+   ],
+   [
+    "equal",
+    390,
+    404,
+    196,
+    210
+   ],
+   [
+    "replace",
+    404,
+    405,
+    210,
+    211,
+    [
+     "- The order that the pairs give depends on how high the words score, and that depends on the engine and on the documents. The IDF of `bm25()` of FTS5 is `log((N - n + 0.5) / (n + 0.5))`, for N documents of which n have the word, floored at 1e-6 when n is half of N or more, where Tantivy has `ln(1 + (N - n + 0.5) / (n + 0.5))`. With these documents, Tantivy scores the words higher (lindera/lindera-tantivy#125). The weights here are measured with FTS5 (Measuring the weights), and those of lindera-tantivy, 0.25 for a pair A and 0.5 for a pair B, with Tantivy."
+    ]
+   ],
+   [
+    "equal",
+    405,
+    406,
+    211,
+    212
+   ],
+   [
+    "replace",
+    406,
+    407,
+    212,
+    213,
+    [
+     "- The analysis is not always right: finding the bunsetsu from the morphemes, the model for IPADIC gives the right head for 84.72% to 86.11% of them (the section \"Accuracy\" of the parsing docs of Lindera)."
+    ]
+   ],
+   [
+    "equal",
+    407,
+    408,
+    213,
+    214
+   ],
+   [
+    "replace",
+    408,
+    409,
+    214,
+    215,
+    [
+     "The extension itself can also index the pairs, without a table that the caller fills: see Index dependency pairs."
+    ]
+   ],
+   [
+    "equal",
+    409,
+    412,
+    215,
+    218
+   ],
+   [
+    "replace",
+    412,
+    413,
+    218,
+    219,
+    [
+     "The weights of OR + pairs, 1 for a pair A and 0.05 for a pair B, are measured on JQaRA, a set of Japanese quiz questions, each with candidate passages of Wikipedia judged relevant when they have the answer, as lindera-tantivy measures its own (its section \"Measuring the weights\"). The questions of JQaRA come from JAQKET (CC BY-SA 4.0), and its passages from Wikipedia (CC BY-SA 4.0 or GFDL), so it is downloaded to run the measurement, and is not in this repository. The program in `eval/`, a Cargo project of its own that CI neither builds nor runs, measures them:"
+    ]
+   ],
+   [
+    "equal",
+    413,
+    419,
+    219,
+    225
+   ],
+   [
+    "replace",
+    419,
+    426,
+    225,
+    232,
+    [
+     "|Way|Weights|nDCG@10 on dev|nDCG@10 on test|MRR@10 on test|p against the words alone|",
+     "|---|---|---|---|---|---|",
+     "|Words alone|-|0.6862|0.4428|0.6858|-|",
+     "|Words + constant per pair|A 1, B 0.05|0.6908|0.4479|0.6990|0.0012|",
+     "|Words + weight × BM25 of the pairs|A 0.25, B 0|0.6898|0.4440|0.6908|0.3835|",
+     "|Words × (1 + weight per pair)|A 0.25, B 0|0.6901|0.4483|0.7012|0.0002|",
+     "|Words + constant per pair, the former weights of the example|A 1, B 2|-|0.4397|0.6954|0.2425|"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    429,
+    232,
+    235
+   ],
+   [
+    "replace",
+    429,
+    430,
+    235,
+    236,
+    [
+     "The program also measures the statement of the section Index dependency pairs, with its three tables and their configurations, all with `query any`, and the question whole as its string. A candidate that the table of the words does not find ranks last, as the statement keeps the documents of that table alone. The weights of the pairs and of the pairs with a particle each try the six values of the BM25 of the pairs above:"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    431,
+    236,
+    237
+   ],
+   [
+    "replace",
+    431,
+    436,
+    237,
+    242,
+    [
+     "|Way|Weights|nDCG@10 on dev|nDCG@10 on test|MRR@10 on test|p against the words alone|",
+     "|---|---|---|---|---|---|",
+     "|Words alone, `query any`|-|0.6018|0.2776|0.4534|-|",
+     "|Words + weights × BM25 of the pairs, `query any`|pairs 0, with a particle 0|0.6018|0.2776|0.4534|1.0000|",
+     "|Words + weights × BM25 of the pairs, `query any`, the former weights of the section|pairs 1, with a particle 2|-|0.2806|0.4428|0.5647|"
+    ]
+   ],
+   [
+    "equal",
+    436,
+    454,
+    242,
+    260
+   ],
+   [
+    "replace",
+    454,
+    455,
+    260,
+    261,
+    [
+     "The configuration for UniDic, `examples/unidic.yml`, also keeps 代名詞, 形状詞 and 接尾辞, which UniDic gives a first level of their own to, and which IPADIC tags under the nouns, the verbs and the adjectives. With these documents, the output differs from the one with IPADIC in the scores alone: the bunsetsu and the pairs are the same, and each way finds the same documents in the same order. The configuration for IPADIC keeps れる, the passive of 噛まれた and 運ばれた in A4, A5 and A6, and the one for UniDic drops it, so the documents have other lengths, and `bm25()` other scores. Q1 with OR + pairs, for example:"
+    ]
+   ],
+   [
+    "equal",
+    455,
+    460,
+    261,
+    266
+   ],
+   [
+    "replace",
+    460,
+    466,
+    266,
+    267,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    466,
+    468,
+    267,
+    269
+   ],
+   [
+    "replace",
+    468,
+    469,
+    269,
+    270,
+    [
+     "Finding the bunsetsu from the morphemes, the model for `unidic` gives the right head for 84.81% to 86.00% of them, about as the model for IPADIC does (the section \"With UniDic\" of the parsing docs of Lindera)."
+    ]
+   ],
+   [
+    "equal",
+    469,
+    472,
+    270,
+    273
+   ],
+   [
+    "replace",
+    472,
+    473,
+    273,
+    274,
+    [
+     "`examples/python/compare.py` searches the same documents for the same queries by vector search too, on SQLite, and puts the ways side by side. Its 20 documents are handmade to show how the ways work, not how well, which Measuring the weights measures for the words and the pairs. CI does not run it."
+    ]
+   ],
+   [
+    "equal",
+    473,
+    474,
+    274,
+    275
+   ],
+   [
+    "replace",
+    474,
+    475,
+    275,
+    276,
+    [
+     "For each query, and for each of the embedding models intfloat/multilingual-e5-base and cl-nagoya/ruri-v3-310m, it ranks the documents by:"
+    ]
+   ],
+   [
+    "equal",
+    475,
+    476,
+    276,
+    277
+   ],
+   [
+    "replace",
+    476,
+    484,
+    277,
+    285,
+    [
+     "|Column|Ranking|",
+     "|---|---|",
+     "|Words|OR of the example: the bunsetsu of the query in FTS5 with `lindera_tokenizer` and `ipadic.yml`, by `-bm25()`. `-` for a document that it does not find|",
+     "|Words + pairs|OR + pairs of the example: 1 added for each pair A of the query that a document has, and 0.05 for each pair B|",
+     "|Vector|The cosine distance of the embeddings of the query and of the document in a `vec0` table of sqlite-vec, with the prefixes that the card of each model gives|",
+     "|RRF|Reciprocal rank fusion of Words + pairs and Vector: the sum of 1 / (60 + place), with nothing from Words + pairs for a document that it does not find|",
+     "|Top 10 by pairs|The 10 nearest documents, by the number of pairs of the query that they have, the nearest first among equals. `-` for the others|",
+     "|Top 10, reranker|The same 10, by the score of the cross-encoder cl-nagoya/ruri-v3-reranker-310m for the query and the document|"
+    ]
+   ],
+   [
+    "equal",
+    484,
+    491,
+    285,
+    292
+   ],
+   [
+    "replace",
+    491,
+    497,
+    292,
+    293,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    497,
+    500,
+    293,
+    296
+   ],
+   [
+    "delete",
+    500,
+    502,
+    296,
+    296
+   ],
+   [
+    "equal",
+    502,
+    511,
+    296,
+    305
+   ],
+   [
+    "replace",
+    511,
+    533,
+    305,
+    327,
+    [
+     "|Document|Pairs|Words|Words + pairs|Vector|RRF|Top 10 by pairs|Top 10, reranker|",
+     "|---|---|---|---|---|---|---|---|",
+     "|A1 犬が人を噛んだ。|人/を>噛む 人>噛む 犬/が>噛む 犬>噛む|1 (1.96)|1 (4.06)|1 (0.056)|1 (0.0328)|1|1 (0.982)|",
+     "|A2 人を犬が噛んだ。|人/を>噛む 人>噛む 犬/が>噛む 犬>噛む|2 (1.96)|2 (4.06)|2 (0.064)|2 (0.0323)|2|3 (0.922)|",
+     "|A3 人が犬を噛んだ。|人>噛む 犬>噛む|3 (1.96)|3 (3.96)|3 (0.074)|3 (0.0317)|3|5 (0.726)|",
+     "|A5 人が犬に噛まれた。|人>噛む 犬>噛む|4 (1.75)|4 (3.75)|4 (0.075)|4 (0.0312)|4|2 (0.923)|",
+     "|A4 犬が噛んだ人が病院に運ばれた。|犬/が>噛む 犬>噛む|5 (1.45)|5 (2.50)|5 (0.101)|5 (0.0308)|5|4 (0.897)|",
+     "|A6 犬と遊んだ人が猫に噛まれた。|人>噛む|6 (1.45)|6 (2.45)|6 (0.110)|6 (0.0303)|7|7 (0.025)|",
+     "|A7 猫が人を噛んだ。|人/を>噛む 人>噛む|7 (1.30)|7 (2.35)|7 (0.116)|7 (0.0299)|6|6 (0.041)|",
+     "|A8 犬が吠えた。|-|8 (0.74)|8 (0.74)|8 (0.123)|8 (0.0294)|8|8 (0.005)|",
+     "|C3 薬で頭痛を治した。|-|-|-|9 (0.209)|9 (0.0145)|9|10 (0.001)|",
+     "|B1 駅に近いホテルに泊まった。|-|-|-|10 (0.218)|10 (0.0143)|10|9 (0.001)|",
+     "|C4 頭痛は治さずに放置した。薬は嫌いだ。|-|-|-|11 (0.219)|11 (0.0141)|-|-|",
+     "|C1 頭痛を治す薬を買った。|-|-|-|12 (0.222)|12 (0.0139)|-|-|",
+     "|C6 頭痛に効く薬を探した。|-|-|-|13 (0.222)|13 (0.0137)|-|-|",
+     "|B5 駅に近い公園で遊んだ。|-|-|-|14 (0.228)|14 (0.0135)|-|-|",
+     "|C2 この薬は頭痛を治す。|-|-|-|15 (0.235)|15 (0.0133)|-|-|",
+     "|B4 駅の近くのホテルを探した。|-|-|-|16 (0.235)|16 (0.0132)|-|-|",
+     "|C5 この薬を飲むと頭痛になることがある。|-|-|-|17 (0.237)|17 (0.0130)|-|-|",
+     "|B2 そのホテルは駅に近い。|-|-|-|18 (0.243)|18 (0.0128)|-|-|",
+     "|B6 ホテルの朝食がおいしい。|-|-|-|19 (0.249)|19 (0.0127)|-|-|",
+     "|B3 駅から遠いが海に近いホテルだ。|-|-|-|20 (0.253)|20 (0.0125)|-|-|"
+    ]
+   ],
+   [
+    "equal",
+    533,
+    536,
+    327,
+    330
+   ],
+   [
+    "replace",
+    536,
+    558,
+    330,
+    352,
+    [
+     "|Document|Pairs|Words|Words + pairs|Vector|RRF|Top 10 by pairs|Top 10, reranker|",
+     "|---|---|---|---|---|---|---|---|",
+     "|A2 人を犬が噛んだ。|人/を>噛む 人>噛む 犬/が>噛む 犬>噛む|2 (1.96)|2 (4.06)|1 (0.075)|1 (0.0325)|1|3 (0.922)|",
+     "|A3 人が犬を噛んだ。|人>噛む 犬>噛む|3 (1.96)|3 (3.96)|2 (0.077)|3 (0.0320)|3|5 (0.726)|",
+     "|A1 犬が人を噛んだ。|人/を>噛む 人>噛む 犬/が>噛む 犬>噛む|1 (1.96)|1 (4.06)|3 (0.084)|2 (0.0323)|2|1 (0.982)|",
+     "|A5 人が犬に噛まれた。|人>噛む 犬>噛む|4 (1.75)|4 (3.75)|4 (0.085)|4 (0.0312)|4|2 (0.923)|",
+     "|A4 犬が噛んだ人が病院に運ばれた。|犬/が>噛む 犬>噛む|5 (1.45)|5 (2.50)|5 (0.086)|5 (0.0308)|5|4 (0.897)|",
+     "|A6 犬と遊んだ人が猫に噛まれた。|人>噛む|6 (1.45)|6 (2.45)|6 (0.106)|6 (0.0303)|7|7 (0.025)|",
+     "|A7 猫が人を噛んだ。|人/を>噛む 人>噛む|7 (1.30)|7 (2.35)|7 (0.119)|7 (0.0299)|6|6 (0.041)|",
+     "|A8 犬が吠えた。|-|8 (0.74)|8 (0.74)|8 (0.172)|8 (0.0294)|8|8 (0.005)|",
+     "|C5 この薬を飲むと頭痛になることがある。|-|-|-|9 (0.199)|9 (0.0145)|9|10 (0.001)|",
+     "|C3 薬で頭痛を治した。|-|-|-|10 (0.210)|10 (0.0143)|10|9 (0.001)|",
+     "|C2 この薬は頭痛を治す。|-|-|-|11 (0.212)|11 (0.0141)|-|-|",
+     "|C6 頭痛に効く薬を探した。|-|-|-|12 (0.214)|12 (0.0139)|-|-|",
+     "|C4 頭痛は治さずに放置した。薬は嫌いだ。|-|-|-|13 (0.217)|13 (0.0137)|-|-|",
+     "|C1 頭痛を治す薬を買った。|-|-|-|14 (0.221)|14 (0.0135)|-|-|",
+     "|B2 そのホテルは駅に近い。|-|-|-|15 (0.233)|15 (0.0133)|-|-|",
+     "|B4 駅の近くのホテルを探した。|-|-|-|16 (0.234)|16 (0.0132)|-|-|",
+     "|B1 駅に近いホテルに泊まった。|-|-|-|17 (0.236)|17 (0.0130)|-|-|",
+     "|B6 ホテルの朝食がおいしい。|-|-|-|18 (0.237)|18 (0.0128)|-|-|",
+     "|B3 駅から遠いが海に近いホテルだ。|-|-|-|19 (0.244)|19 (0.0127)|-|-|",
+     "|B5 駅に近い公園で遊んだ。|-|-|-|20 (0.257)|20 (0.0125)|-|-|"
+    ]
+   ],
+   [
+    "equal",
+    558,
+    563,
+    352,
+    357
+   ],
+   [
+    "replace",
+    563,
+    585,
+    357,
+    379,
+    [
+     "|Document|Pairs|Words|Words + pairs|Vector|RRF|Top 10 by pairs|Top 10, reranker|",
+     "|---|---|---|---|---|---|---|---|",
+     "|B2 そのホテルは駅に近い。|駅/に>近い 駅>近い|1 (3.74)|2 (4.79)|1 (0.091)|1 (0.0325)|2|2 (0.781)|",
+     "|B4 駅の近くのホテルを探した。|-|5 (2.06)|5 (2.06)|2 (0.104)|3 (0.0315)|5|4 (0.012)|",
+     "|B1 駅に近いホテルに泊まった。|近い>ホテル 駅/に>近い 駅>近い|2 (3.35)|1 (5.40)|3 (0.113)|2 (0.0323)|1|1 (0.785)|",
+     "|B3 駅から遠いが海に近いホテルだ。|近い>ホテル|3 (3.04)|3 (4.04)|4 (0.118)|4 (0.0315)|4|3 (0.018)|",
+     "|B5 駅に近い公園で遊んだ。|駅/に>近い 駅>近い|4 (2.32)|4 (3.37)|5 (0.153)|5 (0.0310)|3|6 (0.001)|",
+     "|B6 ホテルの朝食がおいしい。|-|6 (1.15)|6 (1.15)|6 (0.157)|6 (0.0303)|6|5 (0.002)|",
+     "|C6 頭痛に効く薬を探した。|-|-|-|7 (0.220)|7 (0.0149)|7|10 (0.000)|",
+     "|A8 犬が吠えた。|-|-|-|8 (0.222)|8 (0.0147)|8|7 (0.000)|",
+     "|C3 薬で頭痛を治した。|-|-|-|9 (0.225)|9 (0.0145)|9|9 (0.000)|",
+     "|C1 頭痛を治す薬を買った。|-|-|-|10 (0.225)|10 (0.0143)|10|8 (0.000)|",
+     "|A4 犬が噛んだ人が病院に運ばれた。|-|-|-|11 (0.227)|11 (0.0141)|-|-|",
+     "|A5 人が犬に噛まれた。|-|-|-|12 (0.229)|12 (0.0139)|-|-|",
+     "|A2 人を犬が噛んだ。|-|-|-|13 (0.233)|13 (0.0137)|-|-|",
+     "|C4 頭痛は治さずに放置した。薬は嫌いだ。|-|-|-|14 (0.233)|14 (0.0135)|-|-|",
+     "|A3 人が犬を噛んだ。|-|-|-|15 (0.238)|15 (0.0133)|-|-|",
+     "|A1 犬が人を噛んだ。|-|-|-|16 (0.240)|16 (0.0132)|-|-|",
+     "|A6 犬と遊んだ人が猫に噛まれた。|-|-|-|17 (0.240)|17 (0.0130)|-|-|",
+     "|C2 この薬は頭痛を治す。|-|-|-|18 (0.246)|18 (0.0128)|-|-|",
+     "|A7 猫が人を噛んだ。|-|-|-|19 (0.247)|19 (0.0127)|-|-|",
+     "|C5 この薬を飲むと頭痛になることがある。|-|-|-|20 (0.259)|20 (0.0125)|-|-|"
+    ]
+   ],
+   [
+    "equal",
+    585,
+    588,
+    379,
+    382
+   ],
+   [
+    "replace",
+    588,
+    610,
+    382,
+    404,
+    [
+     "|Document|Pairs|Words|Words + pairs|Vector|RRF|Top 10 by pairs|Top 10, reranker|",
+     "|---|---|---|---|---|---|---|---|",
+     "|B2 そのホテルは駅に近い。|駅/に>近い 駅>近い|1 (3.74)|2 (4.79)|1 (0.057)|1 (0.0325)|2|2 (0.781)|",
+     "|B3 駅から遠いが海に近いホテルだ。|近い>ホテル|3 (3.04)|3 (4.04)|2 (0.099)|3 (0.0320)|4|3 (0.018)|",
+     "|B1 駅に近いホテルに泊まった。|近い>ホテル 駅/に>近い 駅>近い|2 (3.35)|1 (5.40)|3 (0.102)|2 (0.0323)|1|1 (0.785)|",
+     "|B4 駅の近くのホテルを探した。|-|5 (2.06)|5 (2.06)|4 (0.117)|4 (0.0310)|5|4 (0.012)|",
+     "|B6 ホテルの朝食がおいしい。|-|6 (1.15)|6 (1.15)|5 (0.161)|6 (0.0305)|6|5 (0.002)|",
+     "|B5 駅に近い公園で遊んだ。|駅/に>近い 駅>近い|4 (2.32)|4 (3.37)|6 (0.191)|5 (0.0308)|3|6 (0.001)|",
+     "|C5 この薬を飲むと頭痛になることがある。|-|-|-|7 (0.249)|7 (0.0149)|7|9 (0.000)|",
+     "|C2 この薬は頭痛を治す。|-|-|-|8 (0.250)|8 (0.0147)|8|7 (0.000)|",
+     "|C3 薬で頭痛を治した。|-|-|-|9 (0.254)|9 (0.0145)|9|8 (0.000)|",
+     "|C6 頭痛に効く薬を探した。|-|-|-|10 (0.255)|10 (0.0143)|10|10 (0.000)|",
+     "|A8 犬が吠えた。|-|-|-|11 (0.255)|11 (0.0141)|-|-|",
+     "|C4 頭痛は治さずに放置した。薬は嫌いだ。|-|-|-|12 (0.263)|12 (0.0139)|-|-|",
+     "|A4 犬が噛んだ人が病院に運ばれた。|-|-|-|13 (0.266)|13 (0.0137)|-|-|",
+     "|C1 頭痛を治す薬を買った。|-|-|-|14 (0.268)|14 (0.0135)|-|-|",
+     "|A1 犬が人を噛んだ。|-|-|-|15 (0.276)|15 (0.0133)|-|-|",
+     "|A5 人が犬に噛まれた。|-|-|-|16 (0.276)|16 (0.0132)|-|-|",
+     "|A2 人を犬が噛んだ。|-|-|-|17 (0.281)|17 (0.0130)|-|-|",
+     "|A3 人が犬を噛んだ。|-|-|-|18 (0.288)|18 (0.0128)|-|-|",
+     "|A7 猫が人を噛んだ。|-|-|-|19 (0.292)|19 (0.0127)|-|-|",
+     "|A6 犬と遊んだ人が猫に噛まれた。|-|-|-|20 (0.301)|20 (0.0125)|-|-|"
+    ]
+   ],
+   [
+    "equal",
+    610,
+    615,
+    404,
+    409
+   ],
+   [
+    "replace",
+    615,
+    637,
+    409,
+    431,
+    [
+     "|Document|Pairs|Words|Words + pairs|Vector|RRF|Top 10 by pairs|Top 10, reranker|",
+     "|---|---|---|---|---|---|---|---|",
+     "|C6 頭痛に効く薬を探した。|-|5 (1.60)|5 (1.60)|1 (0.108)|3 (0.0318)|5|5 (0.086)|",
+     "|C1 頭痛を治す薬を買った。|治す>薬 頭痛/を>治す 頭痛>治す|3 (2.89)|1 (4.94)|2 (0.113)|1 (0.0325)|1|2 (0.645)|",
+     "|C2 この薬は頭痛を治す。|頭痛/を>治す 頭痛>治す|1 (3.22)|2 (4.27)|3 (0.115)|2 (0.0320)|2|1 (0.852)|",
+     "|C3 薬で頭痛を治した。|頭痛/を>治す 頭痛>治す|2 (3.22)|3 (4.27)|4 (0.115)|4 (0.0315)|3|3 (0.575)|",
+     "|C4 頭痛は治さずに放置した。薬は嫌いだ。|頭痛>治す|4 (2.40)|4 (3.40)|5 (0.142)|5 (0.0310)|4|4 (0.178)|",
+     "|C5 この薬を飲むと頭痛になることがある。|-|6 (1.32)|6 (1.32)|6 (0.150)|6 (0.0303)|6|6 (0.029)|",
+     "|A8 犬が吠えた。|-|-|-|7 (0.196)|7 (0.0149)|7|10 (0.000)|",
+     "|A4 犬が噛んだ人が病院に運ばれた。|-|-|-|8 (0.205)|8 (0.0147)|8|7 (0.001)|",
+     "|B1 駅に近いホテルに泊まった。|-|-|-|9 (0.208)|9 (0.0145)|9|8 (0.001)|",
+     "|B4 駅の近くのホテルを探した。|-|-|-|10 (0.214)|10 (0.0143)|10|9 (0.001)|",
+     "|B5 駅に近い公園で遊んだ。|-|-|-|11 (0.215)|11 (0.0141)|-|-|",
+     "|B3 駅から遠いが海に近いホテルだ。|-|-|-|12 (0.220)|12 (0.0139)|-|-|",
+     "|A2 人を犬が噛んだ。|-|-|-|13 (0.223)|13 (0.0137)|-|-|",
+     "|A6 犬と遊んだ人が猫に噛まれた。|-|-|-|14 (0.226)|14 (0.0135)|-|-|",
+     "|A7 猫が人を噛んだ。|-|-|-|15 (0.227)|15 (0.0133)|-|-|",
+     "|A5 人が犬に噛まれた。|-|-|-|16 (0.227)|16 (0.0132)|-|-|",
+     "|B6 ホテルの朝食がおいしい。|-|-|-|17 (0.227)|17 (0.0130)|-|-|",
+     "|A1 犬が人を噛んだ。|-|-|-|18 (0.228)|18 (0.0128)|-|-|",
+     "|B2 そのホテルは駅に近い。|-|-|-|19 (0.230)|19 (0.0127)|-|-|",
+     "|A3 人が犬を噛んだ。|-|-|-|20 (0.234)|20 (0.0125)|-|-|"
+    ]
+   ],
+   [
+    "equal",
+    637,
+    640,
+    431,
+    434
+   ],
+   [
+    "replace",
+    640,
+    664,
+    434,
+    456,
+    [
+     "|Document|Pairs|Words|Words + pairs|Vector|RRF|Top 10 by pairs|Top 10, reranker|",
+     "|---|---|---|---|---|---|---|---|",
+     "|C2 この薬は頭痛を治す。|頭痛/を>治す 頭痛>治す|1 (3.22)|2 (4.27)|1 (0.068)|1 (0.0325)|2|1 (0.852)|",
+     "|C5 この薬を飲むと頭痛になることがある。|-|6 (1.32)|6 (1.32)|2 (0.105)|4 (0.0313)|5|6 (0.029)|",
+     "|C3 薬で頭痛を治した。|頭痛/を>治す 頭痛>治す|2 (3.22)|3 (4.27)|3 (0.112)|3 (0.0317)|3|3 (0.575)|",
+     "|C1 頭痛を治す薬を買った。|治す>薬 頭痛/を>治す 頭痛>治す|3 (2.89)|1 (4.94)|4 (0.117)|2 (0.0320)|1|2 (0.645)|",
+     "|C4 頭痛は治さずに放置した。薬は嫌いだ。|頭痛>治す|4 (2.40)|4 (3.40)|5 (0.123)|5 (0.0310)|4|4 (0.178)|",
+     "|C6 頭痛に効く薬を探した。|-|5 (1.60)|5 (1.60)|6 (0.141)|6 (0.0305)|6|5 (0.086)|",
+     "|A4 犬が噛んだ人が病院に運ばれた。|-|-|-|7 (0.221)|7 (0.0149)|7|7 (0.001)|",
+     "|A5 人が犬に噛まれた。|-|-|-|8 (0.226)|8 (0.0147)|8|10 (0.001)|",
+     "|A1 犬が人を噛んだ。|-|-|-|9 (0.233)|9 (0.0145)|9|8 (0.001)|",
+     "|A2 人を犬が噛んだ。|-|-|-|10 (0.237)|10 (0.0143)|10|9 (0.001)|",
+     "|A3 人が犬を噛んだ。|-|-|-|11 (0.238)|11 (0.0141)|-|-|",
+     "|B6 ホテルの朝食がおいしい。|-|-|-|12 (0.239)|12 (0.0139)|-|-|",
+     "|B2 そのホテルは駅に近い。|-|-|-|13 (0.240)|13 (0.0137)|-|-|",
+     "|A7 猫が人を噛んだ。|-|-|-|14 (0.244)|14 (0.0135)|-|-|",
+     "|A6 犬と遊んだ人が猫に噛まれた。|-|-|-|15 (0.246)|15 (0.0133)|-|-|",
+     "|B1 駅に近いホテルに泊まった。|-|-|-|16 (0.248)|16 (0.0132)|-|-|",
+     "|B3 駅から遠いが海に近いホテルだ。|-|-|-|17 (0.250)|17 (0.0130)|-|-|",
+     "|A8 犬が吠えた。|-|-|-|18 (0.253)|18 (0.0128)|-|-|",
+     "|B4 駅の近くのホテルを探した。|-|-|-|19 (0.256)|19 (0.0127)|-|-|",
+     "|B5 駅に近い公園で遊んだ。|-|-|-|20 (0.268)|20 (0.0125)|-|-|"
+    ]
+   ],
+   [
+    "equal",
+    664,
+    679,
+    456,
+    471
+   ],
+   [
+    "replace",
+    679,
+    680,
+    471,
+    472,
+    [
+     "The scripts of `examples/python/direction/` check one thing on more sentences: whether a way to search tells apart two documents that differ in the direction of a relation alone, who does what to whom. `groups.jsonl` has 300 groups of sentences, 50 for each of six kinds of relation: an action, a transfer, a cause, an order in time, a comparison and a hierarchy. A group has two entities and four sentences, each in the two directions. The first group, `action-01`:"
+    ]
+   ],
+   [
+    "equal",
+    680,
+    681,
+    472,
+    473
+   ],
+   [
+    "replace",
+    681,
+    687,
+    473,
+    479,
+    [
+     "|Sentence|One direction|The reverse|",
+     "|---|---|---|",
+     "|Query|犬が猫を追いかけた|猫が犬を追いかけた|",
+     "|Query in another word order|猫を犬が追いかけた|犬を猫が追いかけた|",
+     "|Document in the wording of the query|昨日、公園で犬が猫を追いかけた。|昨日、公園で猫が犬を追いかけた。|",
+     "|Document in another wording|昨日、公園で猫が犬に追いかけられた。|昨日、公園で犬が猫に追いかけられた。|"
+    ]
+   ],
+   [
+    "equal",
+    687,
+    688,
+    479,
+    480
+   ],
+   [
+    "replace",
+    688,
+    689,
+    480,
+    481,
+    [
+     "A search is a query against the two documents of one wording: 300 groups, two queries, two directions and two wordings give 2,400 searches. A way is right when it scores the document of the direction of the query above the document of the reverse, and a tie is wrong. Choosing at random is right half of the time. The idea is that of SwitchIR (Zhanyu Wu and Richong Zhang, When Direction Matters: Diagnosing Relational Instruction Following in Dense Retrieval), with a plain sentence as the query instead of an instruction. This is not a reproduction of the paper."
+    ]
+   ],
+   [
+    "equal",
+    689,
+    690,
+    481,
+    482
+   ],
+   [
+    "replace",
+    690,
+    691,
+    482,
+    483,
+    [
+     "`score.py` scores the searches by one of seven ways:"
+    ]
+   ],
+   [
+    "equal",
+    691,
+    692,
+    483,
+    484
+   ],
+   [
+    "replace",
+    692,
+    701,
+    484,
+    493,
+    [
+     "|Way|Score|",
+     "|---|---|",
+     "|`bm25`|Okapi BM25 on the words of Lindera with IPADIC, with k1 = 1.2 and b = 0.75|",
+     "|`pairs-word`|The number of dependency pairs that the query and the document share, in the form `word` of the token filter `japanese_dependency_pair`, such as `犬>追いかける`|",
+     "|`pairs-particle`|The same in its form `word_particle`, such as `犬/が>追いかける`|",
+     "|`e5`|The cosine similarity of the embeddings of intfloat/multilingual-e5-base, with the prefixes of its card|",
+     "|`ruri`|The same with cl-nagoya/ruri-v3-310m and its prefixes for a search|",
+     "|`ruri-plain`|The same model without a prefix|",
+     "|`reranker`|The score of the cross-encoder cl-nagoya/ruri-v3-reranker-310m|"
+    ]
+   ],
+   [
+    "equal",
+    701,
+    702,
+    493,
+    494
+   ],
+   [
+    "replace",
+    702,
+    703,
+    494,
+    495,
+    [
+     "The scripts do not load the extension: they make the words and the pairs with the Python package of Lindera, and compute BM25 themselves. The two documents of a search have the same words and the same length, so the words give a tie, whatever computes BM25. CI does not run the scripts. With the virtual environment, the dictionary and the model of Compare with vector search, from the root of the repository:"
+    ]
+   ],
+   [
+    "equal",
+    703,
+    712,
+    495,
+    504
+   ],
+   [
+    "delete",
+    712,
+    714,
+    504,
+    504
+   ],
+   [
+    "equal",
+    714,
+    718,
+    504,
+    508
+   ],
+   [
+    "replace",
+    718,
+    740,
+    508,
+    509,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    740,
+    741,
+    509,
+    510
+   ],
+   [
+    "delete",
+    741,
+    743,
+    510,
+    510
+   ],
+   [
+    "equal",
+    743,
+    750,
+    510,
+    517
+   ],
+   [
+    "replace",
+    750,
+    751,
+    517,
+    518,
+    [
+     "`report.py` prints the four rates of SwitchIR for each way, also by relation and by pattern, and `complement.py`, `where_pairs_fail.py` and `pairs_rescue.py` count where the pairs and the other ways fail or help each other. Each takes the directory of the scores, as `overall.py` does. `build.py` makes `groups.jsonl` again from the patterns of `relations.py` and `patterns_more.py`, and checks with the dictionary that each entity is one word, and that the two directions of a sentence have the same words:"
+    ]
+   ],
+   [
+    "equal",
+    751,
+    760,
+    518,
+    527
+   ],
+   [
+    "replace",
+    760,
+    761,
+    527,
+    528,
+    [
+     "- A way chooses between two documents. Nothing is ranked among many documents, as Measuring the weights does."
+    ]
+   ],
+   [
+    "equal",
+    761,
+    765,
+    528,
+    532
+   ],
+   [
+    "replace",
+    765,
+    766,
+    532,
+    533,
+    [
+     "The example above makes the pairs itself, and keeps them in a plain table. The extension can also index them, in a table of FTS5 for each form of the pairs, next to a table of the words of the same text, as a schema of Tantivy gives each field an analyzer. Two arguments of `tokenize` make that possible (Create table using FTS5 with Lindera tokenizer): `config`, which gives each table a configuration file of its own, and `query any`, with which a string of a query finds the documents with any of its tokens."
+    ]
+   ],
+   [
+    "equal",
+    766,
+    767,
+    533,
+    534
+   ],
+   [
+    "replace",
+    767,
+    768,
+    534,
+    535,
+    [
+     "Two configurations make the pairs with IPADIC: `resources/lindera-dependency-pairs.yml`, whose pairs are of the form `頭痛>治す`, and `resources/lindera-dependency-pairs-particle.yml`, whose pairs are of the form `頭痛/を>治す`. Each puts the token filter `japanese_dependency_pair` after `japanese_dependency`, so the extension has to be built with the dependency filter and its model for IPADIC. The archives of the releases are built without them."
+    ]
+   ],
+   [
+    "equal",
+    768,
+    775,
+    535,
+    542
+   ],
+   [
+    "delete",
+    775,
+    777,
+    542,
+    542
+   ],
+   [
+    "equal",
+    777,
+    781,
+    542,
+    546
+   ],
+   [
+    "replace",
+    781,
+    803,
+    546,
+    547,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    803,
+    805,
+    547,
+    549
+   ],
+   [
+    "delete",
+    805,
+    807,
+    549,
+    549
+   ],
+   [
+    "equal",
+    807,
+    808,
+    549,
+    550
+   ],
+   [
+    "delete",
+    808,
+    810,
+    550,
+    550
+   ],
+   [
+    "equal",
+    810,
+    815,
+    550,
+    555
+   ],
+   [
+    "replace",
+    815,
+    830,
+    555,
+    556,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    830,
+    832,
+    556,
+    558
+   ],
+   [
+    "delete",
+    832,
+    834,
+    558,
+    558
+   ],
+   [
+    "equal",
+    834,
+    835,
+    558,
+    559
+   ],
+   [
+    "delete",
+    835,
+    837,
+    559,
+    559
+   ],
+   [
+    "equal",
+    837,
+    842,
+    559,
+    564
+   ],
+   [
+    "replace",
+    842,
+    862,
+    564,
+    565,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    862,
+    863,
+    565,
+    566
+   ],
+   [
+    "delete",
+    863,
+    865,
+    566,
+    566
+   ],
+   [
+    "equal",
+    865,
+    877,
+    566,
+    578
+   ],
+   [
+    "replace",
+    877,
+    878,
+    578,
+    579,
+    [
+     "- The weights of the statement, the pairs once and the pairs with a particle twice, order the documents of the example, whose groups are on different subjects. On JQaRA, whose candidates of a question are on its subject, nearly every candidate has a word of the question, so the words of `query any` score near 0, and no weight of the pairs helps (Measuring the weights). To rank documents on one subject, the example above, with an OR of the bunsetsu and a constant for each pair, does better."
+    ]
+   ],
+   [
+    "equal",
+    878,
+    901,
+    579,
+    602
+   ],
+   [
+    "replace",
+    901,
+    902,
+    602,
+    603,
+    [
+     "Compare the output of the example of Search with dependency pairs, with IPADIC, with the one above. The extension in `target/debug` has to be built with `embed-ipadic`, as `make dependency-pairs` builds it:"
+    ]
+   ],
+   [
+    "equal",
+    902,
+    907,
+    603,
+    608
+   ],
+   [
+    "replace",
+    907,
+    908,
+    608,
+    609,
+    [
+     "Run the statements and the query of Index dependency pairs, and compare the output with the one above. The extension in `target/debug` has to be built with `embed-ipadic` and `embed-dependency-ipadic`:"
+    ]
+   ],
+   [
+    "equal",
+    908,
+    925,
+    609,
+    626
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "139d7116235a+2": {
+  "fn": "DerKezorm/nexlore",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "The map of one space: its folders as islands, the notes as dots, one note chosen and its neighbours lit"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    15,
+    9,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "A note in the reading view, with its properties, a callout, a table and tasks"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    21,
+    16,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "The editor with its toolbar, properties, a table and a numbered list"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    26,
+    22,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "All open tasks, grouped by when they are due"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    31,
+    27,
+    31
+   ],
+   [
+    "replace",
+    31,
+    35,
+    31,
+    33,
+    [
+     " Two notes side by side, in the light theme",
+     " The same app on a phone"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    42,
+    33,
+    40
+   ],
+   [
+    "replace",
+    42,
+    44,
+    40,
+    42,
+    [
+     " VS Code, Syncthing) are picked up by a file watcher plus a full pass every five minutes. When a note changed",
+     " elsewhere while you typed, your text goes into a conflict copy next to it; nothing is ever overwritten silently."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    42,
+    43
+   ],
+   [
+    "replace",
+    45,
+    48,
+    43,
+    46,
+    [
+     " row above the keyboard), `/` to insert, Markdown shortcuts, a grip to drag blocks, a context menu, properties from",
+     " the front matter as a table. Only the blocks you touched are written back; every other line stays byte for byte as",
+     " it was, line endings included."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    46,
+    47
+   ],
+   [
+    "replace",
+    49,
+    50,
+    47,
+    48,
+    [
+     " favorites on top of the sidebar, notes in tabs, and two notes side by side."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    48,
+    49
+   ],
+   [
+    "replace",
+    51,
+    54,
+    49,
+    52,
+    [
+     " and of notes or their parts (`![[Note#Heading]]`, `![[Note#^block]]`, one level deep), callouts (folding with",
+     " `-` and `+`), highlights, comments `%%…%%`, tags, front matter, tasks in the format of the Tasks plugin. Plugin syntax",
+     " (Dataview, Templater, Excalidraw) is shown as code and never touched. `.obsidian/` is left alone."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    52,
+    53
+   ],
+   [
+    "replace",
+    55,
+    57,
+    53,
+    55,
+    [
+     " written in, also in other spaces. Large renames rewrite their links in small parts, so nobody waits, and a server",
+     " stopped half way carries on at its next start."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    55,
+    56
+   ],
+   [
+    "replace",
+    58,
+    61,
+    56,
+    59,
+    [
+     " count, notes as dots sized by their links, bands between the islands from afar and every link close up, names",
+     " only where they fit. Grouped by folder, by tag or by topics worked out from the notes themselves. A search flies to",
+     " any note, a click lights its neighbours; every note also shows its local graph."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    59,
+    60
+   ],
+   [
+    "replace",
+    62,
+    66,
+    60,
+    64,
+    [
+     " links on a surface without edges, group them and join them with arrows. Notes show on their cards and open beside",
+     " the canvas for editing, text cards are edited in place with the same editor, cards snap to each other while you",
+     " move them. A canvas is saved like a note (one person at a time, a conflict copy instead of overwriting, versions),",
+     " renaming a note rewrites its path on every canvas, and a change rewrites only the lines of the cards it touched."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    64,
+    65
+   ],
+   [
+    "replace",
+    67,
+    68,
+    65,
+    66,
+    [
+     " across all spaces (due, scheduled, recurring, done), installable on a phone as an app."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    66,
+    67
+   ],
+   [
+    "replace",
+    69,
+    74,
+    67,
+    72,
+    [
+     " picks the folder name (the folders already there follow, links and all) and name patterns for pasted pictures and",
+     " uploaded files (`{note}`, `{filename}`, `{date}`, `{time}`, `{n}`, with `/` for a folder per note); a space can hide",
+     " its attachment folders from the sidebar. Place and",
+     " device are removed from photos and videos on upload (on by default), HEIC gets a WebP copy, duplicates are found",
+     " by content, PDFs are searched. SVG and HTML are always downloaded, never run."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    72,
+    73
+   ],
+   [
+    "replace",
+    75,
+    78,
+    73,
+    76,
+    [
+     " contents, zoom and a link to any page. `![[Manual.pdf#page=3&height=400]]` embeds a reader in a note,",
+     " `[[Manual.pdf#page=3]]` opens that page, and a PDF opens beside a note to read and write at the same time. The",
+     " file's page lists the notes that link the PDF, with their pages."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    76,
+    77
+   ],
+   [
+    "replace",
+    79,
+    80,
+    77,
+    78,
+    [
+     " with a preview of the pages and the choices that matter on paper. Also through the API."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    78,
+    79
+   ],
+   [
+    "replace",
+    81,
+    83,
+    79,
+    81,
+    [
+     " manage it; the dialog \"Share\" offers every account of the server with its picture, as in every nex app. Links may lead into another space (`[[Team/Note]]`) and resolve only for whoever may read it. What",
+     " somebody may not read does not show up anywhere, not in search, graph, backlinks or tasks, not even its title."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    84,
+    81,
+    82
+   ],
+   [
+    "replace",
+    84,
+    95,
+    82,
+    93,
+    [
+     " authenticator app, recovery codes) or a passkey (at an https address, when the operator allows them), or",
+     " through one or more OpenID Connect providers side by side, each with its own button (a one-button setup for",
+     " authentik, or a blueprint to import; Microsoft Entra ID also with `common` or `organizations` as the issuer).",
+     " An identity at a provider belongs to an account only once that account linked itself in its profile, came in by",
+     " invitation, or the operator lets new people in through that provider; an account is never found by its mail",
+     " address. Per provider the operator decides whether it checks the second factor itself. Invitations by link or by",
+     " mail, with a display name. A forgotten password is reset through a link by mail, and a mail tells you when your",
+     " account signs in from a new browser. Every account has a mail address: entered in the profile it counts once the",
+     " link mailed to it is opened, the operator can only take one away, and an account through a provider only follows",
+     " the provider's. \"Ready for the internet?\" under Server › Sign-in checks the address, the second factor, the proxy and",
+     " the cookies each time it is opened."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    93,
+    94
+   ],
+   [
+    "replace",
+    96,
+    98,
+    94,
+    96,
+    [
+     " unblocking, a storage limit and whether the account may use AI. A deleted account can be brought back for 30 days",
+     " with its spaces and rights; instead of setting somebody's password, the operator makes a link for a new one."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    96,
+    97
+   ],
+   [
+    "replace",
+    99,
+    108,
+    97,
+    106,
+    [
+     " connect it with one click and choose the spaces nexnotes may file notes in (all, including later ones, or only",
+     " some); then \"To nexlore\" in the menu of a note in nexnotes puts it into one of them, with its title and text.",
+     " nexnotes may only add notes there: it sees your account and the names of those spaces, never what your notes say.",
+     " \"End access\" ends the connection on both sides. The operator enters the address of nexnotes once under",
+     " Server › Connections › Other nex apps (and allows \"Connections into the local network\" when it runs at home).",
+     "- **From Immich**: photos and videos from an Immich straight into a note or onto a canvas, at `/`,",
+     " the toolbar's clip, the right-click and the canvas's bar. Each is copied once as the original and kept like an uploaded",
+     " file (attachment folder, name from Immich, place and device taken out). The operator enters the one address of the",
+     " Immich under Server › Connections; everybody connects with a key of their own under My account › Connections."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    106,
+    107
+   ],
+   [
+    "replace",
+    109,
+    110,
+    107,
+    108,
+    [
+     " the operator opens it."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    108,
+    109
+   ],
+   [
+    "replace",
+    111,
+    112,
+    109,
+    110,
+    [
+     " 30 days in the trash."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    110,
+    111
+   ],
+   [
+    "replace",
+    113,
+    115,
+    111,
+    113,
+    [
+     " optional note when made by hand, a check that shows what a restore would change, a download (the password is asked",
+     " again) to keep a copy somewhere else, and an upload to move to a new server."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    113,
+    114
+   ],
+   [
+    "replace",
+    116,
+    119,
+    114,
+    117,
+    [
+     " address that speaks the usual chat interface, in the cloud or at home): correct spelling, rewrite in one of nine tones, translate, summarize, or write",
+     " from a request with the note as material. The result always stands next to the text first and changes nothing until",
+     " it is taken over; what went out is listed word for word for 14 days."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    117,
+    118
+   ],
+   [
+    "replace",
+    120,
+    128,
+    118,
+    126,
+    [
+     " written, with a numbered source for every statement and a plain word where the notes say nothing. Lore looks only",
+     " in the spaces you may read (and of those the ones you leave in), on a page of its own with your conversations, or",
+     " in a chat window in the corner of every page, which takes the open note along and can turn an answer into",
+     " a proposal for it. Conversations are encrypted, only",
+     " yours, and kept as long as the operator says. The operator chooses whether every account brings its own service",
+     " or one service serves all, such as Ollama at home. With one for all and a model for vectors, Lore also finds",
+     " notes that mean the question in other words, and every note shows the ones most like it. A model that can call",
+     " tools lets Lore look further by herself."
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    126,
+    127
+   ],
+   [
+    "replace",
+    129,
+    132,
+    127,
+    130,
+    [
+     " connector that signs in (OAuth), at three levels (read, drafts, write), each optionally limited to some spaces.",
+     " Rights per tool (allow, ask, deny): asked calls wait for your approval in nexlore, drafts wait on the note. See",
+     " docs/mcp.md."
+    ]
+   ],
+   [
+    "equal",
+    132,
+    133,
+    130,
+    131
+   ],
+   [
+    "replace",
+    133,
+    136,
+    131,
+    134,
+    [
+     " each optionally limited to some spaces and running out after a chosen time. Read spaces, notes, search, links,",
+     " tasks and the numbers for a dashboard; make notes (also from a template), change them with conflict copies, append,",
+     " write the daily note and the inbox, tick tasks off. Never delete, move or share. See docs/api.md."
+    ]
+   ],
+   [
+    "equal",
+    136,
+    137,
+    134,
+    135
+   ],
+   [
+    "replace",
+    137,
+    139,
+    135,
+    137,
+    [
+     " reading time, queries, Kanban boards, rediscover old notes), let out by the operator, switched on by each person.",
+     " See docs/plugins.md."
+    ]
+   ],
+   [
+    "equal",
+    139,
+    141,
+    137,
+    139
+   ],
+   [
+    "replace",
+    141,
+    142,
+    139,
+    140,
+    [
+     " use what they explain (links, tasks, callouts, a Kanban board, a template), with pictures of the interface."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    140,
+    141
+   ],
+   [
+    "replace",
+    143,
+    145,
+    141,
+    143,
+    [
+     " Every page has its sidebar with \"New note\" and the search at the top and the way to the settings at the bottom.",
+     " Light or dark belongs to the account and follows it to every device."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    143,
+    144
+   ],
+   [
+    "replace",
+    146,
+    147,
+    144,
+    145,
+    [
+     " offered under Server › General › Languages)."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    154,
+    145,
+    152
+   ],
+   [
+    "replace",
+    154,
+    164,
+    152,
+    153,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    192,
+    153,
+    181
+   ],
+   [
+    "replace",
+    192,
+    194,
+    181,
+    183,
+    [
+     " when the proxy runs on the same host, or keep both on a Docker network without a published port. Send HSTS from",
+     " the proxy."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    183,
+    184
+   ],
+   [
+    "replace",
+    195,
+    200,
+    184,
+    189,
+    [
+     " proxy's address or network; without it every sign-in seems to come from the proxy and the brake against guessing",
+     " cannot tell people apart; the log says so; only such a proxy is believed about `X-Forwarded-For` and",
+     " `X-Forwarded-Proto`, so that the return address of a sign-in is `https`; the warning in the authentik card under",
+     " Server › Sign-in points here, and the session cookie gets its `Secure` flag from it), and",
+     " `NEXLORE_COOKIE_SECURE: \"on\"`."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    189,
+    190
+   ],
+   [
+    "replace",
+    201,
+    203,
+    190,
+    192,
+    [
+     " factor of everybody\". Or sign in through your OpenID Connect provider (and leave \"The provider checks the",
+     " second factor itself\" on only for one that does)."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    192,
+    193
+   ],
+   [
+    "replace",
+    204,
+    205,
+    193,
+    194,
+    [
+     " notes, page titles for pasted links, uploaded plugins, own CSS. Each is off until you open it."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    194,
+    195
+   ],
+   [
+    "replace",
+    206,
+    207,
+    195,
+    196,
+    [
+     " from anywhere else (behind a proxy only together with `NEXLORE_TRUSTED_PROXIES`)."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    196,
+    197
+   ],
+   [
+    "replace",
+    208,
+    209,
+    197,
+    198,
+    [
+     " the machine now and then, as carefully as the data directory, and try a restore with \"Check\"."
+    ]
+   ],
+   [
+    "equal",
+    209,
+    211,
+    198,
+    200
+   ],
+   [
+    "replace",
+    211,
+    212,
+    200,
+    201,
+    [
+     " `no-new-privileges`, a memory limit, log rotation) work with nexlore."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    201,
+    202
+   ],
+   [
+    "replace",
+    213,
+    214,
+    202,
+    203,
+    [
+     " sender and name, but a proxy can turn a flood away before it costs anything."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    270,
+    203,
+    259
+   ],
+   [
+    "replace",
+    270,
+    271,
+    259,
+    260,
+    [
+     "|Variable|Default|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    260,
+    261
+   ],
+   [
+    "replace",
+    272,
+    288,
+    261,
+    277,
+    [
+     "|`NEXLORE_DATA_DIR`|`/data`|Database, logs, backups, trash, languages|",
+     "|`NEXLORE_VAULT_DIR`|`<data>/vault`|The notes, as Markdown files|",
+     "|`NEXLORE_LOCALES_DIR`|`<data>/locales`|Extra languages, one JSON file each|",
+     "|`NEXLORE_SECRET_KEY`|created on first start|Protects server-side secrets; when set, it wins over `secret.key`|",
+     "|`NEXLORE_PUBLIC_URL`|from the request|The address people use to reach nexlore, for invitation links, the links confirming a mail address, public pages and the OIDC redirect. The setting under Server › Sign-in wins when set|",
+     "|`NEXLORE_TRUSTED_PROXIES`|none|Addresses or networks of reverse proxies whose `X-Forwarded-For` and `X-Forwarded-Proto` are believed (of `X-Forwarded-Proto` the rightmost value, the one the proxy appended), comma separated. Without it every request counts as coming from its peer, and as `http` if that is how it arrives, so the session cookie has no `Secure` flag unless `NEXLORE_COOKIE_SECURE` is `on`|",
+     "|`NEXLORE_SETUP_TOKEN`|made at start|The code the first account needs; without it nexlore makes one at every start until set up and writes it to the log|",
+     "|`NEXLORE_OPERATOR_NETWORKS`|none|Networks the operator's settings may be changed from, comma separated (`192.168.0.0/16`); everything else stays reachable from anywhere|",
+     "|`NEXLORE_WATCH_POLLING`|`false`|Watch the vault by polling, for mounts without change notifications|",
+     "|`NEXLORE_SCAN_INTERVAL`|`300`|Seconds between two full passes over the vault; `0` turns them off|",
+     "|`NEXLORE_SESSION_DAYS`|`30`|A browser session ends after this many days|",
+     "|`NEXLORE_LOG_LEVEL`|stored setting|`quiet`, `normal`, `detailed` or `trace`; overrides the setting, the way out when the app does not start|",
+     "|`NEXLORE_COOKIE_SECURE`|`auto`|`on`, `off` or `auto` (`Secure` when the request came over HTTPS, or a proxy in `NEXLORE_TRUSTED_PROXIES` says so through `X-Forwarded-Proto`; behind any other TLS proxy set `on`)|",
+     "|`NEXLORE_API_DOCS`|`false`|Serves `/api/docs` and `/api/openapi.json`|",
+     "|`NEXLORE_PORT`|`8000`|Port inside the container, for host networking|",
+     "|`PUID`, `PGID`|`1000`|Owner of the files in the data directory|"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    303,
+    277,
+    292
+   ],
+   [
+    "replace",
+    303,
+    306,
+    292,
+    295,
+    [
+     " in a row lock an account for fifteen minutes, whatever address they come from; the browser that signed in before",
+     " still gets in, so that a stranger's guesses cannot keep the owner out. A brake per sender and name, and per sender,",
+     " slows guessing on top; a locked account answers like a wrong password."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    295,
+    296
+   ],
+   [
+    "replace",
+    307,
+    309,
+    296,
+    298,
+    [
+     " five tries, a code counts once, and a right password does not reset the count of wrong codes. The seed is stored",
+     " encrypted, recovery codes as hashes."
+    ]
+   ],
+   [
+    "equal",
+    309,
+    310,
+    298,
+    299
+   ],
+   [
+    "replace",
+    310,
+    314,
+    299,
+    303,
+    [
+     " to a backup, making a link for another account's new password, resetting its second factor, changing a role,",
+     " renaming, blocking or deleting an account ask for the operator's own password once more, counted like a sign-in.",
+     " An operator who signs in through the provider has no password in nexlore and needs a sign-in there from the last",
+     " five minutes instead."
+    ]
+   ],
+   [
+    "equal",
+    314,
+    317,
+    303,
+    306
+   ],
+   [
+    "replace",
+    317,
+    318,
+    306,
+    307,
+    [
+     " by pdf.js in a sandboxed frame without an origin and without any network; the page hands it the bytes."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    319,
+    307,
+    308
+   ],
+   [
+    "replace",
+    319,
+    320,
+    308,
+    309,
+    [
+     " but the source and the pictures the reader may see; every word of a note reaches Typst as a string, never as code."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    321,
+    309,
+    310
+   ],
+   [
+    "replace",
+    321,
+    322,
+    310,
+    311,
+    [
+     " for what their manifest lists."
+    ]
+   ],
+   [
+    "equal",
+    322,
+    323,
+    311,
+    312
+   ],
+   [
+    "replace",
+    323,
+    325,
+    312,
+    314,
+    [
+     " and never reach further than their account (or the spaces chosen for them); a program never has the operator's",
+     " powers over other people's spaces. A new password ends every connector that signed in over OAuth."
+    ]
+   ],
+   [
+    "equal",
+    325,
+    326,
+    314,
+    315
+   ],
+   [
+    "replace",
+    326,
+    327,
+    315,
+    316,
+    [
+     " answers differently later), follow no redirects, and read answers only up to a limit."
+    ]
+   ],
+   [
+    "equal",
+    327,
+    329,
+    316,
+    318
+   ],
+   [
+    "replace",
+    329,
+    330,
+    318,
+    319,
+    [
+     " address-confirmation links; a test scans the code for the obvious mistakes."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    344,
+    319,
+    333
+   ],
+   [
+    "delete",
+    344,
+    345,
+    333,
+    333
+   ],
+   [
+    "equal",
+    345,
+    346,
+    333,
+    334
+   ],
+   [
+    "delete",
+    346,
+    350,
+    334,
+    334
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "f3f98dc7db33+2": {
+  "fn": "zc310/boltdb_viewer",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "A bolt database viewer built with Go and MyGo's native UI."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "BoltDB Viewer screenshot"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    9,
+    5,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "MyGo."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    25,
+    10,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     " 4 KiB to keep rendering responsive; **Export value** saves the complete value."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     " to 500. Bucket listings are limited to 2,000 entries."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    28,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     " return to the tree."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    58,
+    31,
+    58
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "7bf39733ef30+2": {
+  "fn": "solariumdb/solariumdb",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "It is built as the log store of Kommander, a Raft library. It covers the part of RocksDB that Kommander uses, and RocksDB is its reference behavior. The `SolariumDb.Kommander` package is a Kommander WAL backend that replaces RocksDB and needs no native library."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    5,
+    8
+   ],
+   [
+    "replace",
+    8,
+    14,
+    8,
+    14,
+    [
+     "|Package|What it is|",
+     "|---|---|",
+     "|`SolariumDb`|The store, for all platforms that .NET 10 and .NET 11 support. Memtables and cached data blocks are native memory, outside the GC heap.|",
+     "|`SolariumDb.IoUring`|A storage environment for Linux 6.1 or later that writes files through io_uring, on the ioxide runtime.|",
+     "|`SolariumDb.Kommander`|`SolariumWAL`, a Kommander `IWAL` with the on-disk layout of Kommander's `RocksDbWAL`.|",
+     "|`SolariumDb.Kahuna`|A Kahuna storage engine: the persistence backend and the Raft WAL. A Kahuna server loads it with `--extension-assembly`.|"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    23,
+    14,
+    23
+   ],
+   [
+    "replace",
+    23,
+    42,
+    23,
+    24,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    59,
+    24,
+    41
+   ],
+   [
+    "replace",
+    59,
+    70,
+    41,
+    52,
+    [
+     "|Area|What works|",
+     "|---|---|",
+     "|API|Column families, atomic batches across them, `DeleteRange`, `DeleteFilesInRange`, checkpoints, and iterators with an upper bound.|",
+     "|Writes and reads|Group commit with pipelined writes, and lock-free reads on a skip-list memtable.|",
+     "|Recovery|A torn WAL tail is cut. Damage to flushed data fails the open. Power-loss and kill tests check both.|",
+     "|Corruption checks|Checksums are bound to a block's table and offset, and each table file is checked against the manifest. Damage throws `SolariumException` with `IsCorruption`.|",
+     "|Storage|Memtable flushes, LZ4 compression, WAL rotation with a size cap, and leveled compaction with dynamic level sizing and concurrent compactions.|",
+     "|Resource limits|A rate limiter, `bytes_per_sync`, write stalls, a memtable budget that databases can share (`WriteBufferManager`), and a block cache.|",
+     "|Monitoring|The RocksDB properties and live-file metadata that Kommander reads.|",
+     "|`Solarium.Kommander`|Passes Kommander's conformance suite and the behavior tests of its RocksDB backend, and implements its storage-damage contract.|",
+     "|`Solarium.Kahuna`|Passes the behavior tests of Kahuna's RocksDB backend, and implements its storage-damage contract.|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    79,
+    52,
+    61
+   ],
+   [
+    "replace",
+    79,
+    90,
+    61,
+    72,
+    [
+     "|Document|Content|",
+     "|---|---|",
+     "|docs/api.md|The public members and options with their RocksDB equivalents, and the supported properties.|",
+     "|docs/design.md|The write and read paths, flushes, compactions, SSTables, and the files in the data directory.|",
+     "|docs/durability.md|What a write survives, the WAL format, and recovery.|",
+     "|docs/storage-environments.md|The default and the io_uring environments, and when to choose each one.|",
+     "|docs/rocksdb-differences.md|The deliberate differences from RocksDB.|",
+     "|docs/kommander.md|`Solarium.Kommander`: its options, its recovery, and its differences from `RocksDbWAL`.|",
+     "|docs/kahuna.md|`Solarium.Kahuna`: how to load it into a Kahuna server, and its differences from Kahuna's RocksDB backend.|",
+     "|docs/testing.md|How to run the tests, with io_uring through Docker, and what the crash tests check.|",
+     "|docs/benchmarks.md|The benchmarks against RocksDB, and their results.|"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    98,
+    72,
+    80
+   ],
+   [
+    "replace",
+    98,
+    99,
+    80,
+    81,
+    [
+     "The SDK is pinned in `global.json` (.NET 11). The packages target `net10.0` and `net11.0`. The tests run on `net10.0`, and `dotnet test -p:SolariumTestFramework=net11.0` runs them on `net11.0`. On Linux with io_uring, the storage tests use both environments. For other platforms, see docs/testing.md."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    101,
+    81,
+    83
+   ],
+   [
+    "replace",
+    101,
+    103,
+    83,
+    84,
+    [
+     "MIT; see LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

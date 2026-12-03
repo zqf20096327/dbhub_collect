@@ -3651,5 +3651,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c478878c9d1e": {
+  "identity": {
+   "one_liner": "本地优先桌面 AI 编程工具管理器，灵动岛常驻显示额度并统一路由多工具",
+   "review": "Jolu 是一款面向同时使用 Claude Code、Codex、Gemini CLI 等多款 AI 编程工具的个人开发者与团队的桌面应用。它提供桌面灵动岛显示额度与会话、统一本机回环地址的模型路由、撞限流自动续跑的自动化、用量统计、Skills 与 MCP 同步以及一键签到。数据存本机 SQLite，基于 Tauri 2 + Rust + React 构建，以 Windows 为主要验收平台。",
+   "highlights": [
+    "提供桌面灵动岛常驻界面，支持经典卡片与胶囊双样式、智能跟随与最多 8 个分身，直读 5h/7d 额度进度",
+    "内置 14 款工具一键接线与统一本机模型路由，支持多账号轮替、路由分组、协议转换及配置快照无损还原",
+    "自动化模块在撞限流时保留改动、等待额度恢复后在原会话续跑；统计记录写入本机 SQLite，API Key 仅在 Rust 后端处理"
+   ],
+   "use_cases": [
+    "多工具、多账号高频编码场景下，统一查看各订阅与 API Key 的额度与用量明细",
+    "长耗时或夜间批处理任务，撞 5 小时或周限流时自动等待额度恢复并续跑",
+    "局域网内多设备共享额度的工作室或小团队，按设备签发带限额与白名单的客户端 Key"
+   ]
+  },
+  "sha": "c478878c9d1e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8463772ce81": {
+  "identity": {
+   "one_liner": "基于 mysqldump 与复制机制的 MySQL 服务器迁移命令行工具",
+   "review": "Aiven 开源的 mysql_migrate 工具用于在源与目标 MySQL 实例间迁移数据。它提供两种方式：满足前提条件（版本配对、InnoDB、GTID 开启等）时采用 mysqldump 加复制以保持源库同步；否则回退为仅 dump 方式。凭证通过环境变量传入以避免出现在进程列表中。系统库不迁移，需目标端预建用户。",
+   "highlights": [
+    "支持 mysqldump+复制（设置 GTID 追平增量）与仅 mysqldump 两种迁移方式，前提不满足时自动回退",
+    "提供 --validate-only 预检查、--filter-dbs 库过滤、--seconds-behind-master 与 --stop-replication 等参数",
+    "凭证经由 SOURCE_SERVICE_URI 等环境变量传入，dump 内容直接通过管道导入目标库，不做 SQL 解析过滤"
+   ],
+   "use_cases": [
+    "将 MySQL 5.7/8.0/8.4 实例迁移到同版本或更新版本的目标实例",
+    "需要在迁移期间通过复制保持源目标同步、随后停源切换的场景",
+    "迁移前用 --validate-only 检查版本、引擎与 GTID 等前提条件"
+   ]
+  },
+  "sha": "b8463772ce81",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e267d8ccb4d": {
+  "identity": {
+   "one_liner": "基于 Oxigraph 的 Rust 实现 RDF 三元组存储，内置空间索引、pgRouting 路由与 SHACL 校验。",
+   "review": "TripleTrail 是一个面向铁路、道路、公用设施等空间网络的 RDF 三元组存储，用 Rust 编写并构建于 Oxigraph crate 之上，拥有自研存储引擎与查询规划器。它回答 SPARQL 1.1/1.2 查询，内置 GeoSPARQL 1.1、PostGIS ST_* 函数与 pgRouting pgr_* 路由函数，并提供与 Apache Jena Fuseki 相同 URL 和 Graph Store Protocol 的服务端点。可通过二进制、Docker、pip 或 npm 安装使用，默认绑定 127.0.0.1 且未配置时无认证。",
+   "highlights": [
+    "支持 GeoSPARQL 1.1 与 PostGIS ST_* 函数集，空间过滤和连接通过 R-tree 空间索引重写回答；pgRouting pgr_* 函数以 SPARQL SERVICE 形式实现，可在任意数据模型上做最短路径、等时线、流分析等路由计算",
+    "实现 SHACL Core/SHACL-SPARQL 校验、SHACL-AF 规则、RDFS 与 OWL 2 RL 推理，并提供 Facade-X 文件查询和 R2RML/RML 映射将 CSV、JSON、XML、Excel 等文件转为 RDF；支持 OGC API Features、矢量瓦片与 GeoParquet 读写",
+    "兼容 Apache Jena Fuseki 的 URL、管理 API 与 Graph Store Protocol，附带 Web UI；CLI 提供 bulk load、ETL pipeline、entail、canon/diff 等子命令，支持 Linux/macOS/Windows 二进制、Docker 镜像、Python 包与 JS 客户端分发"
+   ],
+   "use_cases": [
+    "需要将 CSV/JSON/XML 等文件通过 SPARQL Anything 或 RML 映射转为知识图谱并进行 SHACL 校验与规则推理的数据管道场景",
+    "需要对铁路、道路等网络数据同时做空间查询（GeoSPARQL/PostGIS 函数）和路由分析（最短路径、等时线）的应用",
+    "已有 Fuseki 应用需要同 URL/Graph Store Protocol 端点的 RDF 服务端，或需以 OGC API Features 和矢量瓦片对外发布要素数据的场景"
+   ]
+  },
+  "sha": "6e267d8ccb4d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

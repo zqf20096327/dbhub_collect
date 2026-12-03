@@ -3831,5 +3831,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8b3932dc588f": {
+  "identity": {
+   "one_liner": "自托管的 Web 分析工具，读取服务器访问日志统计访客、AI 助手与爬虫流量",
+   "review": "Skald 是一个自托管的网站分析工具，以服务器访问日志（而非浏览器端脚本）为数据源，将每个请求归入访客、AI 助手、搜索引擎、机器人扫描器和自有流量五个分组。面向需要了解 AI 爬虫行为和真实访客来源的网站运营者。提供双重独立审计计数、无 Cookie 设计，并包含基于日志的扫描行为观察；不拦截流量，不读取请求体。基于 Python 3.11+，提供 Docker 镜像，采用 Elastic License 2.0 许可。",
+   "highlights": [
+    "支持读取服务器访问日志及 Vercel/Netlify log drains、Cloudflare Worker、CloudFront、Fastly 等多种日志来源",
+    "每个图表由独立解析器和规则二次审计，计数不一致时当日数据将被保留而不展示",
+    "将 AI 助手请求按用途分类（训练、实时回答、引用点击），并通过发布方地址或 DNS 验证爬虫身份"
+   ],
+   "use_cases": [
+    "统计 AI 助手（GPTBot、ClaudeBot 等）抓取页面的频率、用途和服务器成本",
+    "无 Cookie、无浏览器脚本的环境下跟踪访客、线索和转化来源",
+    "从访问日志观察针对 .env、wp-login 等路径的扫描和探测行为"
+   ]
+  },
+  "sha": "8b3932dc588f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86cfd4508b4f": {
+  "identity": {
+   "one_liner": "桌面版 PostgreSQL 客户端，提供模式感知 SQL 编辑器与可编辑数据网格",
+   "review": "Catabase 是一个面向 PostgreSQL 数据库用户的桌面客户端，基于 Rust 和 Tauri 构建。它提供具备模式感知自动补全和基于外键 JOIN 建议的 SQL 编辑器，以及可在应用变更前预览生成 SQL 的可编辑数据网格。安装支持 macOS、Windows、Linux 多平台安装包或脚本安装，从源码运行需要 Rust、Node.js 24+、pnpm 和 Tauri 环境。",
+   "highlights": [
+    "SQL 编辑器提供模式感知补全、基于外键的 JOIN 建议、格式化和查找替换",
+    "数据网格支持类型化值、JSON/数组、分页、CSV/TSV/JSON 导出及经过确认的单元格编辑",
+    "工作区包含保存的连接与标签页、全局搜索、事务历史和查询耗时记录"
+   ],
+   "use_cases": [
+    "通过桌面图形界面编写和执行 PostgreSQL 查询",
+    "在数据网格中编辑表数据并预览生成的 SQL 后再应用变更",
+    "导出查询结果为 CSV、TSV 或 JSON 格式"
+   ]
+  },
+  "sha": "86cfd4508b4f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dc17084cf07": {
+  "identity": {
+   "one_liner": "本地运行的可验证执行内核，为编码代理提供确定性执行与人工审批门。",
+   "review": "RPE-Harness 是一个面向编码代理的本地执行内核，以单个 SQLite 文件存储、仅依赖 openpyxl 与 cloudpickle，无需常驻进程或云服务。它通过 C2 SourceResolver 在本地解析授权来源、C4 HostAPI 提供七个人机确认方法，并由独立 Oracle 验证后原子发布输出。支持 Linux/macOS/Windows 三平台沙箱，可通过 stdio MCP 与通用适配器接入 Claude Code、Codex CLI、Hermes 及 Node.js 宿主。注意描述中的版本号（v1.19.0）与 README 标注（v2.3.2）不一致。",
+   "highlights": [
+    "提供 C2 SourceResolver（约 1 毫秒、0 token 解析授权字段，拦截 needs_user/conflict/stale/forbidden）与 C4 HostAPI 七个宿主中立方法（start/show/confirm/execute/cancel/reconcile/handoff）",
+    "内置 7 个已验证契约插件（tabular.deduplicate、json.normalize、sqlite.query_export、xlsx.inspect 等），并提供 rpe.contract/v1 契约插件 SDK",
+    "跨三平台实现原生 OS 沙箱（macOS sandbox-exec、Linux bwrap、Windows Job Object），输出经独立 Oracle 校验后以原子不覆盖方式发布"
+   ],
+   "use_cases": [
+    "让 AI 编码代理执行可重复的本地数据/文件处理流程（CSV 去重、JSON 规范化、SQLite 导出、XLSX 检查等）",
+    "在代理写入磁盘前强制人工审批门，输出经确定性 Oracle 校验后原子发布",
+    "跨多个代理宿主（Claude Code、Codex CLI、Hermes、Node.js 工具）复用同一套任务协议与审批记录"
+   ]
+  },
+  "sha": "2dc17084cf07",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "025eb0a1f75d": {
+  "identity": {
+   "one_liner": "本地单进程 SQLite 版 Langfuse 模拟器，用官方 SDK 做追踪与实验",
+   "review": "langfuse-lite 是一个本地运行的 Langfuse 模拟器，面向代码代理场景，提供追踪、评分、数据集和实验功能。无需 Docker、账号或外部数据库，单进程+单个 SQLite 文件即可运行，官方 Langfuse SDK（Python 5.x、JS 6.x）无需改动即可接入。它只实现 SDK 所需的部分公开 API，无鉴权且仅监听 127.0.0.1，状态为 beta，不面向生产或高负载场景。",
+   "highlights": [
+    "通过 npx 或 uvx 一条命令启动，数据写入单个 SQLite 文件，并提供本地查看器",
+    "复用 Langfuse 官方 worker 中的 span 转换与成本计算代码，支持 OTLP over HTTP（protobuf/JSON）接入",
+    "提供 observations/tree 等 CLI 读取命令，PyPI 包附带 pytest fixture 和 serve() 上下文管理器"
+   ],
+   "use_cases": [
+    "代码代理在本地沙箱中为项目添加 LLM 追踪与实验能力",
+    "pytest 中对 agent 行为做集成测试并断言追踪结果",
+    "本地开发后通过 push 将数据迁移到 Langfuse Cloud 或自托管实例"
+   ]
+  },
+  "sha": "025eb0a1f75d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc9bd61530b9": {
+  "identity": {
+   "one_liner": "Go 编写的 SQL 数据库迁移工具，支持多种数据库与迁移源",
+   "review": "migrate 是一个命令行数据库迁移工具，使用 Go 编写，可通过 go install 安装。它读取本地目录、GitHub 目录或 S3 前缀中的迁移文件，将版本应用到 PostgreSQL、MySQL、SQLite 等多种数据库并记录各自历史。支持 SQL 及 JS/TS/MJS 脚本迁移、up/down 生命周期钩子、多数据库并行执行；TiDB/Oracle 等方言的部分能力为实验性，脚本引擎内嵌运行。",
+   "highlights": [
+    "支持从本地目录、GitHub（tag/commit）、S3 发布前缀读取迁移文件，多数据库运行时各库独立记录版本历史",
+    "迁移文件可为 SQL 或 JavaScript/TypeScript/MJS 脚本，并提供 up/down 运行级与单迁移级生命周期钩子，支持 --dry-run 预览",
+    "提供多源配置与有界并发执行，单个源失败时按源报告错误并继续其余源"
+   ],
+   "use_cases": [
+    "需要将同一版本迁移文件部署到多个数据库实例的运维流程",
+    "需要在迁移前后插入校验 SQL、脚本或外部命令（如错误通知）的发布流水线",
+    "需要通过 SSH 隧道或 SOCKS5 代理访问数据库并并行执行迁移的场景"
+   ]
+  },
+  "sha": "cc9bd61530b9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

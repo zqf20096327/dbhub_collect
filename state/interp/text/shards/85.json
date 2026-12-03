@@ -3584,5 +3584,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9c35c539f055": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的搜索数据库，统一向量、全文与结构化数据的单引擎存储。",
+   "review": "seekdb 是 OceanBase 开源的数据库，将向量、全文、结构化与半结构化数据存入单一引擎，定位为 Agent 的状态存储。它基于 OceanBase SQL 引擎，兼容 MySQL 协议，支持以嵌入式库（Python/Node.js/Go SDK）、单机或分布式集群方式运行。核心机制包括：Change Stream 异步索引流水线配合两级 HNSW 使新写入向量可即时检索；FORK/MERGE 提供内核级写时复制沙箱；混合检索在单条 SQL 内完成。基准数据（1,523 QPS、并发 P99 21.7ms）来自项目自述，细节可参照其复现说明。",
+   "highlights": [
+    "通过 Change Stream 异步索引与增量+快照两级 HNSW，实现写入与索引构建解耦、新写入向量可即时检索",
+    "提供 FORK DATABASE / MERGE TABLE / DROP 的内核级写时复制沙箱，可秒级快照整库且不复制数据",
+    "支持向量、全文与标量过滤在同一 SQL 执行计划中完成；兼容 MySQL 协议，提供嵌入式、单机与集群部署形态"
+   ],
+   "use_cases": [
+    "Agent 记忆与状态存储：持续写入观察、毫秒级检索相关上下文，并用 FORK/MERGE/DROP 做分支探索与回滚",
+    "RAG 与知识检索：向量、全文与标量过滤在单条 SQL 中组合执行",
+    "嵌入式本地应用：通过 Python/Node.js/Go SDK 以本地目录方式运行数据库，无需自行部署服务"
+   ]
+  },
+  "sha": "9c35c539f055",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c36fb397d864": {
+  "identity": {
+   "one_liner": "基于 Supabase、Crawl4AI 与 RAG 的网页抓取语义搜索问答系统",
+   "review": "该项目将 Crawl4AI 网页抓取、pgvector 向量检索与多提供商 LLM 聊天整合为 Docker 一键部署的应用，面向需要抓取网站并对其内容做语义问答的用户。内容按语义边界切分为块并生成嵌入，混合检索用 HNSW 向量搜索与 Postgres 全文搜索经 RRF 融合，回答以 SSE 流式输出并附来源引用。要求至少一个 LLM 提供商的 API 密钥，嵌入维度需在首次抓取前确定。",
+   "highlights": [
+    "支持 Crawl4AI 0.9 抓取网站与 sitemap，含 JavaScript 渲染页面与 token 感知分块",
+    "混合语义搜索：pgvector HNSW 索引加 Postgres 全文搜索，经 Reciprocal Rank Fusion 融合",
+    "提供 REST API（OpenAPI 文档）、MCP 服务器与可选 Streamlit 数据浏览界面"
+   ],
+   "use_cases": [
+    "抓取指定网站或 sitemap 后对其内容进行带引用的语义问答",
+    "通过 MCP 客户端（如 Claude Desktop）搜索已抓取页面并发起抓取任务",
+    "需要以 Docker 部署并连接自托管或托管 Supabase/Postgres 的知识库检索场景"
+   ]
+  },
+  "sha": "c36fb397d864",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb5e8618121f": {
+  "identity": {
+   "one_liner": "Rust 实现的 DefraDB，基于内容寻址 CRDT 的 P2P 文档数据库",
+   "review": "DefraDB 的 Rust 实现，提供 P2P 文档数据库能力，包含 GraphQL 查询引擎、CRDT 复制、访问控制和全文检索，存储层为纯 Rust 的 LSM-tree 引擎 Regolith。面向嵌入式、边缘、浏览器（WASM）和服务器部署，可与 Go 版 DefraDB 互操作；当前兼容 Go DefraDB v1.0.0-rc1，P2P 复制使用 pinc 协议。",
+   "highlights": [
+    "提供 GraphQL 查询、变更、订阅、聚合与 explain，覆盖 defradb 测试套件",
+    "支持经 pinc 的 P2P 复制（QUIC 直连及 hub 主题）、本地 Zanzibar 访问控制、BM25 全文检索、WASM Lens 模式迁移和可搜索加密",
+    "提供 Postgres 协议连接（实验性）、WASM 浏览器客户端、C 兼容 FFI 静态库及多架构 Docker 镜像"
+   ],
+   "use_cases": [
+    "在嵌入式设备、浏览器（WASM）或服务器上嵌入运行文档数据库",
+    "需要 P2P 节点间数据复制与基于身份的访问控制的边缘应用",
+    "通过 FFI 将数据库嵌入 Go 等语言，或用 Postgres 客户端/ORM 连接"
+   ]
+  },
+  "sha": "fb5e8618121f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f3b049f54d67": {
+  "identity": {
+   "one_liner": "基于 SQLite 检索（BM25+向量 RRF 融合）的本地知识库桌面应用",
+   "review": "Langolier 是 Rust + Tauri 2 构建、React 前端的本地知识工具，索引文档、代码、音视频（经 whisper.cpp 转写）并以引用形式回答，语料不足以支撑答案时输出拒答。检索基于 SQLite FTS5 BM25 与稠密向量融合，支持 llama.cpp/Ollama/Apple 系统模型/云 API 多引擎，可将助手导出为独立聊天机器人部署于本地或 Docker。API 密钥在应用数据库中以明文存储。",
+   "highlights": [
+    "检索使用 SQLite FTS5 BM25 与稠密向量经 RRF 融合，可选用 LLM 重排序，带拒答阈值",
+    "摄取 PDF、DOCX、PPTX、Markdown、代码、字幕等格式，并通过 whisper.cpp 转写音视频",
+    "同一二进制可作为无头聊天服务器运行，导出的助手经 server.sh 或 Docker 部署，替换 .langolier 包即可在 30 秒内热更新"
+   ],
+   "use_cases": [
+    "在本地索引个人文档、代码库与语音备忘录，进行带引用的问答检索",
+    "将配置好的助手导出为独立聊天机器人，部署在 Docker、NAS 或 VPS 上服务多人访问",
+    "通过 Telegram 长轮询或本机回环 API（需令牌）从 Shortcuts、Siri 或本地代理查询知识库"
+   ]
+  },
+  "sha": "f3b049f54d67",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3319,5 +3319,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fdd64328acdd": {
+  "identity": {
+   "one_liner": "Godot 4 资源数据库插件，以 ID 索引资源集合并支持运行时查询。",
+   "review": "YARD（Yet Another Resource Database）是面向 Godot 4.4+ 的编辑器插件，用于以注册表形式管理资源集合。它基于 Godot 资源系统，注册表以 .tres 文件仅存储字符串 ID 而非资源本体，由用户控制资源加载时机；提供表格视图编辑条目，并在保存/运行/导出时将索引属性烘焙进注册表文件，运行时可按属性过滤且无需加载资源。限制方面：要求 Godot 4.4+，查询依赖预先配置的索引属性；README 还声明代码库可能含 AI 生成代码，介意者需自行回避。安装方式为将 addons/yard 复制到项目并在插件设置中启用，采用 MIT 许可证。",
+   "highlights": [
+    "在编辑器内以表格视图浏览和编辑资源条目，用稳定字符串 ID 引用资源，可限制条目为特定 Resource 子类，并支持注册表与目录文件同步",
+    "通过 @export_custom 在检视器中生成注册表条目下拉选择，适用于 String/StringName 属性及类型化 Array、Dictionary 的键或值",
+    "按索引属性在运行时过滤条目，支持谓词条件和点分隔的多层嵌套属性路径，查询过程不加载任何资源"
+   ],
+   "use_cases": [
+    "用字符串 ID 集中管理游戏数据资源（如敌人、武器、物品配置表），按需加载以控制资源加载时机",
+    "在脚本导出属性时通过下拉列表从指定注册表选取条目 ID，替代手填文件路径或 autoload 引用",
+    "在不加载资源的前提下按属性值筛选条目，例如按稀有度或等级等已索引属性查询符合条件的资源 ID"
+   ]
+  },
+  "sha": "fdd64328acdd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e30a0cb440a": {
+  "identity": {
+   "one_liner": "自托管家庭藏书编目系统，支持条码/照片AI识别与单容器部署",
+   "review": "Shelf 是一个用 FastAPI、SQLite 与 HTMX 构建的自托管家庭媒体编目应用，以单个 Docker 容器运行，用于管理图书、音乐、影视、视频游戏和桌游。它通过摄像头或 USB/蓝牙条码枪扫码、AI 视觉识别书架照片批量录入，并自动获取元数据与封面。支持多用户与多图书馆、借出追踪、盘点审计和重复项合并，采用 AGPL-3.0 许可证，数据存储在本地 data/ 目录。",
+   "highlights": [
+    "提供摄像头和 USB/蓝牙扫描枪两种扫码方式，包含 Add、Wishlist、Lend、Return、Move、Inventory、Lookup、Quick Rate 共 8 种扫描模式",
+    "支持 Shelf Photo 照片批量录入：用视觉模型（Anthropic API、OpenAI 兼容端点或本地 Ollama）读取书脊识别图书，并经 Open Library、TMDb、IGDB、BoardGameGeek 等来源自动获取元数据与封面",
+    "单 Docker 容器部署（docker compose up -d），使用 SQLite 数据库，数据保存在本地 bind 挂载的 ./data/ 目录"
+   ],
+   "use_cases": [
+    "用手机扫码或整架拍照批量录入家庭图书、CD、DVD、游戏等实体收藏",
+    "家庭成员间借出/归还登记、多图书馆共享与shelf盘点审计",
+    "生成按存放位置分组的估值报告，用于保险文档记录"
+   ]
+  },
+  "sha": "0e30a0cb440a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "573ba8dd9bcf": {
+  "identity": {
+   "one_liner": "本地优先多模型客户端，Windows桌面/Linux/Docker三形态，SQLite存储与沙盒工具执行",
+   "review": "RDP 是 RikkaHub Desktop 的社区增强分支，同一代码库提供 Windows 桌面（Tauri+WebView2）、Linux x64 服务端与 Docker 容器三种形态。功能涵盖消息树对话、文件夹/SSH 绑定工作区、MCP 工具、混合召回记忆；数据存本机 SQLite 与 pc-data/ 目录。AGPL v3 分段双许可，商用需另行授权，macOS 不发布产物。",
+   "highlights": [
+    "支持 21 个供应商预设与 OpenAI/Anthropic/Google 兼容端点，9 个场景模型槽",
+    "写入由审批档位、realpath 路径边界与系统沙盒（Windows 低完整性令牌、Linux Landlock+seccomp）三层约束",
+    "数据存本机 SQLite（WAL 模式），备份支持 12 项细粒度范围，可同步 WebDAV/S3/Kelivo"
+   ],
+   "use_cases": [
+    "Windows 本地运行多模型对话与文件工作区",
+    "Docker 部署到 Linux NAS 供局域网浏览器访问",
+    "通过 SSH 远程目录让模型在远端机器范围内执行读写与命令"
+   ]
+  },
+  "sha": "573ba8dd9bcf",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

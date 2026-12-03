@@ -3984,5 +3984,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4af9fd68b543": {
+  "identity": {
+   "one_liner": "开源无代码平台，以类电子表格数据库为基础构建 AI 代理、自动化、应用与仪表板",
+   "review": "Baserow 是一个开源无代码平台，团队与 AI 代理可在同一数据上协作。它包含数据库、AI 代理、自动化、应用和仪表板五个构建器，支持云端使用或自托管，采用 Django、Vue.js 和 PostgreSQL 实现，非高级功能以 MIT 许可开源。适合需要在线协作数据管理并自行部署的团队。",
+   "highlights": [
+    "提供数据库、AI 代理、自动化、应用、仪表板五个构建器",
+    "支持 Docker、Helm、Docker Compose 及 Heroku、AWS 等多种部署方式",
+    "内置 MCP 服务器，可连接 Claude、ChatGPT 等工具"
+   ],
+   "use_cases": [
+    "团队协作管理结构化数据",
+    "无代码构建内部应用与门户",
+    "基于数据搭建自动化工作流与仪表板"
+   ]
+  },
+  "sha": "4af9fd68b543",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1443ac91da4": {
+  "identity": {
+   "one_liner": "面向 MCP 与 AI Agent 的本地安全网关，拦截并审批每次工具调用。",
+   "review": "Foreman 是一个运行在本地的安全网关，用于拦截 Claude Code、Codex、Gemini CLI 等 Agent 及任意 MCP Agent 的工具调用：调用依次经过 policy.yaml 策略、风险评分和人工审批，并写入本地 SQLite 审计日志；无法判定时默认拒绝。它提供 MCP Hub 统一分发服务器、工具描述扫描与定义锁定、以及按组织架构分配权限的 Foreman Org。面向在本机同时运行多个 Agent 的开发者。需 Node 22.12+，Windows 须在 WSL2 中运行。",
+   "highlights": [
+    "每次 MCP 工具调用经统一管道处理：policy.yaml、风险规则、人工审批、审计日志，无法判定时拒绝执行",
+    "扫描工具描述中的隐藏指令，首次使用时锁定工具定义，定义变更后暂缓使用；审批可通过 TUI、Telegram、Slack 或 Discord 完成",
+    "审计记录存于本地 SQLite 并支持全文检索，密钥掩码、无云端遥测；提供含 19 个服务器的 MCP 目录与组织架构权限分配"
+   ],
+   "use_cases": [
+    "在本机同时运行多个 AI Agent（编码 Agent、Telegram 助手等）并统一管控其工具调用权限",
+    "需要对 Agent 的敏感操作（读 .env、执行 bash 等）进行事前人工审批与留痕审计",
+    "通过 MCP Hub 为多个 Agent 统一分发工具服务器，并把密钥保存在加密存储而非各 Agent 配置中"
+   ]
+  },
+  "sha": "c1443ac91da4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85077b9e6dfb": {
+  "identity": {
+   "one_liner": "开源员工排班后端，含进化算法排班、路线优化与内置 AI 助手",
+   "review": "Klacks 是一个面向轮班和外勤作业（如家庭护理、医院、安保、物流）的开源员工排班工具，可自托管于自有服务器或办公电脑。本仓库为其 .NET 后端，基于 PostgreSQL，采用 Clean Architecture 与 CQRS；内置 AI 助手 Klacksy 支持自然语言操作，模型可自选包括本地运行。采用 AGPL-3.0 许可，安装以 Klacks Store 的 Docker 包为主。",
+   "highlights": [
+    "自动排班采用进化算法，考虑工时限制、资质与可用性，并支持休息时间、资质、节假日等规则检查与阻断模式",
+    "面向外勤作业的路线/巡访优化采用蚁群算法，支持汽车、自行车与步行；节假日与规则可按国家、地区、市镇设置",
+    "提供 MCP 端点供外部 AI 代理操作，支持 25 种语言，云端模型请求默认对姓名、地址等信息做假名化处理"
+   ],
+   "use_cases": [
+    "需要自动生成轮班计划并进行规则校验的护理、医院、安保、清洁、物流、酒店等行业",
+    "需要自托管部署、数据存储在自有 PostgreSQL 数据库的排班场景",
+    "需要通过自然语言或外部 AI 代理（MCP）操作排班系统的团队"
+   ]
+  },
+  "sha": "85077b9e6dfb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a44d229e707": {
+  "identity": {
+   "one_liner": "为编码 Agent 提供本地可搜索的会话记忆服务。",
+   "review": "Memento 是一个用 Rust 编写的本地守护进程，为 OpenCode、Claude Code、Codex 和 Google Antigravity CLI 等编码 Agent 保存并索引会话内容，供后续会话搜索与接续使用。存储后端为 SQLite FTS5 加 Candle 嵌入，不依赖 Docker。README 说明其记忆并非完整转录，召回无保证；无原生 Windows 版本，Windows 需通过 WSL 运行。",
+   "highlights": [
+    "100% 本地运行，SQLite 为唯一存储后端，无需 Docker；README 列出空闲内存约 155 MB、搜索中位数约 20 ms",
+    "支持跨会话搜索决策、命令和变更文件，并为子 Agent 提供父级摘要",
+    "在 OpenCode 中支持模型切换时用摘要替代完整历史重放，以及可选的空闲恢复压缩（零模型 token，本地构建）"
+   ],
+   "use_cases": [
+    "在 OpenCode 中切换模型或长时间中断后恢复会话，减少重新发送完整历史的输入 token",
+    "跨多个会话检索此前的决策、命令和文件变更记录",
+    "为使用 Claude Code、Codex、agy 的用户提供会话记忆搜索、交接与转录导入"
+   ]
+  },
+  "sha": "4a44d229e707",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

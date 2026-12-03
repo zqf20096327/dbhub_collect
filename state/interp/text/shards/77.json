@@ -3938,5 +3938,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eab86eb00150": {
+  "identity": {
+   "one_liner": "PUC Minas软件工程课程实验仓库，提供课件、参考资料与实验项目。",
+   "review": "该仓库为巴西PUC Minas大学软件工程课程（2024至2026学年）的教学资料库，包含课程PDF、教学日历、实验任务、Spring Boot项目模板、Docker命令速查表和SWEBOK文档等内容。README汇集了软件工程、架构、UML、设计模式等方向的书籍与工具链接，并给出通过GitHub Student Developer Pack获取JetBrains授权的操作步骤。",
+   "highlights": [
+    "包含多个学期的课程PDF、时间表、实验任务与Spring Boot项目模板",
+    "汇集软件架构、C4模型、UML建模、设计模式等主题的书籍、博客与工具链接列表",
+    "提供GitHub Student Developer Pack申请与JetBrains工具授权的分步说明"
+   ],
+   "use_cases": [
+    "该课程学生查阅课件、教学计划与实验任务",
+    "按主题查找软件工程书籍、文章与建模工具链接",
+    "学生按步骤申请GitHub Student Pack开发工具权限"
+   ]
+  },
+  "sha": "eab86eb00150",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ff0ddf4bb14": {
+  "identity": {
+   "one_liner": "面向多 Agent 开发的本地优先任务与上下文管理器，桌面 UI、MCP、CLI 共写一个 SQLite。",
+   "review": "AyanamiTaskManager（ATM）是运行在 Windows 上的 Electron 桌面应用，用于为 Codex、Claude、Kimi 等多 Agent 开发流程管理任务、进度、阻塞、交接和共享知识。3.0 版将核心以 Rust 重写，窗口、托盘、本地服务、MCP 与 CLI 集中于同一进程，数据存储在本地 SQLite。Agent 经 MCP 的 atm_begin/atm_brief 等工具读取结构化 brief 接续工作，不保存整段对话。适用于 Windows 10/11 x64，提供安装版与便携版，AGPL-3.0-only 许可。",
+   "highlights": [
+    "桌面 UI、MCP、CLI 和本地 HTTP 读写同一 SQLite 数据库；MCP 面提供 13 个工具，按 core/memory 等 profile 划分",
+    "共享知识库支持跨项目知识检索，引用写成不可变的 id@revisionId",
+    "服务仅监听 loopback，每次启动生成新 Bearer token，Agent 凭证无法执行授权等用户专属操作"
+   ],
+   "use_cases": [
+    "多 Agent 开发中跨 Session 接续任务：开工读取 brief、领取任务、写进度与交接",
+    "管理多个受管项目的总览、任务视图（列表/看板/时间线/层级）与 Agent Session 状态",
+    "在手机上查看和下发任务（可选、默认关闭，需自建 atm-relay，内容端到端加密）"
+   ]
+  },
+  "sha": "7ff0ddf4bb14",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d70cfd69ffef": {
+  "identity": {
+   "one_liner": "基于 Playwright 的三层测试框架，用 MCP 协议接入 AI 代理做失败分诊与修复",
+   "review": "这是一个 JavaScript 编写的 Playwright 测试框架，针对 OrangeHRM 演示系统提供 UI、REST API 和 PostgreSQL 数据库三层测试，通过 Jenkinsfile 在每次 push 后运行 CI。核心机制是通过 MCP 服务器接入多个 AI 代理：先由只读的 triage 代理分类失败原因（flaky、环境问题或应用 bug），仅确认是测试代码缺陷时才走分支加 PR 加人工合并的修复流程；CI 每次运行前从 setup.sql 重建独立的 playwrightdb_ci 数据库。安装需本地 Postgres、npm 依赖、chromium 及 .env 配置。",
+   "highlights": [
+    "覆盖 UI（Page Object Model）、API（Zod 契约校验）、数据库（pg 参数化查询）三层测试",
+    "MCP 服务器包含 employee-db（CRUD 工具）、官方 playwright-test 和只读的 qa-rag 检索",
+    "分诊代理只读文件，写操作需经分支、PR 和人工确认；CI 每次运行前重建专用数据库"
+   ],
+   "use_cases": [
+    "需要将 UI、API、数据库测试整合进 Jenkins CI 的 QA 团队",
+    "希望在测试失败分诊和测试修复环节引入 AI 代理并保留人工审核的流程",
+    "以 OrangeHRM 演示系统为对象学习多层测试与 MCP 集成的实践"
+   ]
+  },
+  "sha": "d70cfd69ffef",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf9227fe5f4c": {
+  "identity": {
+   "one_liner": "基于 Electrobun 的本地优先跨平台间隔重复记忆卡片应用，内置 FSRS 调度",
+   "review": "BrainSpace 是一款面向 macOS、Windows 和 Linux 的桌面间隔重复闪卡应用，技术栈为 Electrobun、React、TypeScript 和 SQLite。调度采用 Anki v3，可选 FSRS-6 或 SM-2，答题数足够后 FSRS 会拟合用户数据。支持嵌套牌组、多种卡片题型、Markdown 笔记、卡片图、插件系统和可选 MCP 服务器。尚不支持筛选牌组、预览模式和负载均衡；数据备份不含卡片图片，需单独复制媒体目录。",
+   "highlights": [
+    "调度使用 Anki v3 的 FSRS-6 或 SM-2，答题记录足够时 FSRS 自动拟合用户数据（可在设置中关闭）",
+    "支持选择、判断、配对、填空、排序、输入答案、反向等多种卡片题型，可手动编写或由 AI 插件生成",
+    "支持 Anki .apkg 和 CSV/TSV 导入导出、自定义牌组文件 .bsdeck 与空间文件 .bsspace，可通过云文件夹或 WebDAV 跨设备同步"
+   ],
+   "use_cases": [
+    "在本地管理嵌套牌组与 Markdown 笔记，进行每日限额的间隔重复学习",
+    "从 Anki .apkg 或 CSV/TSV 文件导入卡片并导出牌组分享",
+    "通过插件或可选 MCP 服务器接入 AI 辅助生成卡片、语音测验等扩展功能"
+   ]
+  },
+  "sha": "cf9227fe5f4c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

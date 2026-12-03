@@ -3700,5 +3700,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4535551600a8": {
+  "identity": {
+   "one_liner": "自托管 DMARC 报告监控应用，从 rua= 邮箱拉取并解析聚合报告",
+   "review": "该项目是一个可自托管的开源 DMARC 监控应用，面向机构（agencies）：将其指向接收 rua= DMARC 报告的邮箱，即可自动收集、解析并以图表展示报告，支持不限数量的域名和多个客户端。技术栈为 ASP.NET Core + Carter 后端、React + Vite 前端、PostgreSQL 存储；邮箱凭据使用 DMARC_ENCRYPTION_KEY 加密存储，报告数据留在用户自己的基础设施内。单镜像支持 api/worker/all/migrate 四种运行模式，Docker Compose 一键启动，注册仅在首次引导时开放。",
+   "highlights": [
+    "自动从指定邮箱轮询拉取并解析 DMARC 聚合报告，域名数量与客户端数量不受限制",
+    "同一容器镜像支持 api/worker/all/migrate 四种 APP_MODE，可单机单进程运行或拆分部署",
+    "提供 /api/v1 下的域名、客户端、分析汇总、告警规则、邮箱同步等 REST 端点，支持 OIDC（如 Zitadel、Entra ID）登录配置"
+   ],
+   "use_cases": [
+    "需要为多个客户域名集中接收和分析 DMARC rua= 聚合报告、且要求报告数据不出自有基础设施的机构或 MSP",
+    "希望在自有服务器、Kubernetes 或 Render/Railway 等平台上自托管 DMARC 监控并按域名/来源维度查看 pass/fail 统计的运维团队",
+    "需要通过 /api/v1 端点将 DMARC 数据接入自有系统或配置告警规则的集成场景"
+   ]
+  },
+  "sha": "4535551600a8",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d32a747b069": {
+  "identity": {
+   "one_liner": "自托管的信用卡账单解析、交易明细与到期提醒工具，通过 IMAP 同步银行邮件",
+   "review": "这是一个面向个人用户的自托管 Web 应用，通过 IMAP 绑定邮箱自动读取国内多家银行的信用卡账单邮件，解析账期、应还金额与交易明细，并提供还款登记、年费提醒和多渠道推送。技术栈为 TypeScript、React、Prisma 与 MySQL，需部署在可信设备上，作者建议使用 HTTPS 且不将端口暴露公网。",
+   "highlights": [
+    "支持绑定多个 IMAP 邮箱，按发件人、标题和模板特征匹配银行解析器，覆盖 README 中列出的约 20 家国内银行邮件模板，支持账单摘要与交易明细两级解析",
+    "提供账单中心、统一交易明细、卡片中心、周期账单与提醒管理，支持还款登记、年费识别及 Bark、ntfy、Telegram、企业微信等多渠道推送",
+    "完整卡号、有效期和 CVV 使用「环境主密钥 + 用户 PIN」双密钥 AES-256-GCM 加密；支持官方 Docker 镜像、源码构建和 Node.js 部署，可选用内置或外置 MySQL"
+   ],
+   "use_cases": [
+    "持有国内多张信用卡、希望从邮箱自动汇总各银行账单并集中登记还款的个人用户",
+    "需要还款日、出账日、年费及证件续费等事项定时提醒并推送到手机的场景",
+    "具备自托管条件（可信设备、Docker 环境、MySQL）并希望数据保存在本地的使用者"
+   ]
+  },
+  "sha": "9d32a747b069",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

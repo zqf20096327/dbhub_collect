@@ -3584,5 +3584,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1aca64c495de": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 复制流维护内存聚合的物化视图替代品",
+   "review": "Straum 读取一次表数据，在内存中按分组维护聚合结果，并跟随 PostgreSQL 复制流应用每一次插入、更新和删除，应用通过 HTTP 提问而不直接查询数据库。它无需扩展或超级用户权限，要求 PostgreSQL 17 及以上、具备 SELECT 权限的角色和 publication，托管服务可用。它不在磁盘保存数据，重启需重新加载表，且目前尚未稳定。",
+   "highlights": [
+    "从 PostgreSQL 复制流跟随增删改，答案精确包含百分位数、众数、去重计数等聚合",
+    "视图规范使用 CREATE VIEW 的一个小子集，可保留小时/天/周多级时间桶并连接查找表",
+    "提供 HTTP /ask 查询和 /subscribe 的 Server-Sent Events 订阅，不向数据库添加扩展、表、触发器或索引"
+   ],
+   "use_cases": [
+    "仪表盘等需要持续执行相同 GROUP BY 汇总查询的场景",
+    "替代定时刷新的物化视图或触发器维护的汇总表",
+    "托管 PostgreSQL（RDS、Aurora、Cloud SQL 等）上的实时聚合查询，通过逻辑复制流工作"
+   ]
+  },
+  "sha": "1aca64c495de",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb003c90868e": {
+  "identity": {
+   "one_liner": "Rust 编写的嵌入式 MVCC 版本化长期记忆存储与多阶段检索引擎，提供 Python 绑定。",
+   "review": "MemoryH 是用 Rust 实现的嵌入式记忆引擎，以单目录形态运行，无外部数据库依赖，提供 Rust Crate memoryh 与 Python 扩展 memoryh_store。它包含零模型的 Store 存储检索内核，以及需本地模型栈（约 2.42 GiB）的 MemoryEngine 全链路引擎。核心机制包括 MVCC 版本管理（Put/Replace/Retract）、BM25 与 SQ8/ScaNN 混合召回、证据窗重排。适合为 AI Agent 构建长期多会话记忆与多跳问答的开发者，README 给出 LongMemEval-S 基准数据及复现脚本。",
+   "highlights": [
+    "提供 Store（零模型纯存储检索）与 MemoryEngine（含蒸馏、重排、多跳）两级接入方式",
+    "支持 MVCC 原子版本演进（Put/Replace/Retract），旧版本可按修订号审计",
+    "混合召回包含实体继承 BM25、SQ8/ScaNN 向量扫描与证据窗交叉重排，输出 4K token 预算的逐字证据块 DeliveryBlock"
+   ],
+   "use_cases": [
+    "为 AI Agent 添加长期多会话记忆与事实更正审计能力",
+    "需要时间推理与多跳证据检索的问答系统",
+    "在本机或服务器上以嵌入式方式运行、不依赖外部向量数据库的记忆存储"
+   ]
+  },
+  "sha": "bb003c90868e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4052,5 +4052,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "523bb54a5828": {
+  "identity": {
+   "one_liner": "基于 IPFS 存储与 Libp2p Pubsub 同步的无服务器分布式 P2P 数据库",
+   "review": "OrbitDB 是运行在浏览器与 Node.js 中的无服务器分布式点对点数据库，使用 IPFS 存储数据、Libp2p Pubsub 在节点间同步，采用 Merkle-CRDT 实现最终一致的冲突自由写入与合并，提供 events、documents、keyvalue 等数据模型，并可通过自定义数据模型扩展。安装方式为 npm install @orbitdb/core helia。",
+   "highlights": [
+    "提供 events（不可变追加日志）、documents（可按键索引的 JSON 文档）、keyvalue、keyvalue-indexed 多种数据库类型",
+    "所有数据库基于 OpLog 实现，这是一种密码学可验证、基于操作的 Merkle-CRDT 数据结构",
+    "支持通过实现自定义数据模型进行扩展，并提供浏览器 <script> 标签加载方式"
+   ],
+   "use_cases": [
+    "P2P 与去中心化应用开发",
+    "区块链相关应用的数据存储",
+    "本地优先（local-first）Web 应用"
+   ]
+  },
+  "sha": "523bb54a5828",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38097c66793d": {
+  "identity": {
+   "one_liner": "开源数据库版本迁移工具，提供 CLI、本机工作台与自托管团队服务。",
+   "review": "Flydb 是基于 Java 的数据库版本迁移工具，面向个人开发者、团队与 AI Agent 场景。核心机制是迁移文件按命名规范版本化（V/R/U），执行前提供 SQL 预览、checksum 校验、并发锁与失败阻断。支持 MySQL、PostgreSQL、Oracle 及达梦、金仓、openGauss 等国产数据库；注意它不做跨数据库 SQL 语法自动翻译。许可证为 Apache-2.0。",
+   "highlights": [
+    "提供三种入口：CLI、浏览器端本机工作台（Java 8+，无需 Node.js 与互联网）和自托管团队服务 flydb serve，复用同一迁移引擎",
+    "迁移前支持 SQL 预览、checksum 校验、并发锁与失败阻断，执行结果与核验分开显示，产出结构化 JSON 与 Plan Artifact",
+    "可经 Skill、JSON 与 MCP 接入 Agent，写入工具默认不注册，未知或中断的迁移不会自动重放"
+   ],
+   "use_cases": [
+    "个人在开发、测试、生产多套环境间核对并执行数据库升级",
+    "团队自托管服务，按环境权限共享发布流程，并通过 CLI remote 或流水线执行迁移",
+    "在 Spring Boot 应用启动期间自动执行 migrate，或在 CI 流水线中集成 validate/dry-run/migrate 命令"
+   ]
+  },
+  "sha": "38097c66793d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a8b011f2a14": {
+  "identity": {
+   "one_liner": "C++23 编写的零依赖嵌入式 ACID 关系数据库引擎，含 WAL 与 B+ 树索引",
+   "review": "TinyDB 是用 C++23 从零实现的嵌入式 SQLite 风格 CLI 数据库引擎，无外部运行时依赖。存储采用 4KB 槽位页，事务通过 CRC32 保护的 WAL 实现，启动时执行 ARIES 三阶段崩溃恢复；提供 Volcano 流水线 SQL 引擎和嵌入式 C++ API。构建需 CMake 3.24+ 与支持 C++23 的编译器。",
+   "highlights": [
+    "4KB 槽位页存储引擎，支持原地更新、墓碑删除与按需页压缩，缓冲池使用 Clock 淘汰和 RAII 页闩",
+    "CRC32 保护的 WAL 配合 Analysis/Redo/Undo 三阶段 ARIES 启动恢复，支持显式 BEGIN/COMMIT/ROLLBACK",
+    "磁盘持久化 B+ 树索引支持 INT64/DOUBLE/VARCHAR 键、唯一与非唯一索引及范围扫描，SQL 引擎可为等值和范围谓词自动选择索引扫描"
+   ],
+   "use_cases": [
+    "在 C++23 项目中通过嵌入式 API 执行 SQL 的应用场景",
+    "通过交互式 REPL（含 .tables/.schema/.checkpoint/.stats 等点命令）运行 SQL 的本地数据库使用场景",
+    "研究页式存储、WAL 恢复、B+ 树和 Volcano 执行器等引擎内部机制的场景"
+   ]
+  },
+  "sha": "4a8b011f2a14",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

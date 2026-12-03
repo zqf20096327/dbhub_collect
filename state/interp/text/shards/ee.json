@@ -3845,5 +3845,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "12c633317a60": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮应用：Docker 单容器加 SQLite，含配方、研磨换算与冲煮记录",
+   "review": "Brewlab 是面向家庭冲煮者的自托管咖啡应用，通过一个 Docker 容器和 SQLite 数据库运行，默认无账号。功能包括引导式冲煮计时器、粉水比计算、跨磨豆机研磨度换算、咖啡豆库存、水配方管理及基于冲煮日志的统计图表。README 提醒：登录功能默认关闭，部署时需置于家庭网络或反向代理认证之后。",
+   "highlights": [
+    "研磨换算基于研磨度在各磨豆机对应冲煮法区间内的位置映射，磨豆机区间数据来自器具库中注明出处的图表",
+    "支持水配方管理，可按摩尔质量或厂商公布数值计算硬度（GH）与碱度（KH），并可与冲煮记录关联比较",
+    "提供 Insights 图表：冲煮次数、评分与粉水比分布、按产地/烘焙商/烘焙度等维度的统计，支持 7 天到全部时间范围"
+   ],
+   "use_cases": [
+    "在家庭网络或内网（如 Tailscale/WireGuard）中为个人或同住者部署私有咖啡冲煮记录与配方管理工具",
+    "在多台磨豆机之间换算研磨度设置，或将配方模板套用到自己的器具上",
+    "通过冲煮日志、库存归档与图表追踪不同咖啡豆、水配方和器具的冲煮表现"
+   ]
+  },
+  "sha": "12c633317a60",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cbfce2740887": {
+  "identity": {
+   "one_liner": "基于 JDBC 与 DBMS_LOGMNR 的达梦数据库 Debezium CDC 连接器",
+   "review": "这是一个面向达梦数据库的 Debezium 连接器，通过 JDBC 和 DBMS_LOGMNR 捕获已提交的行变更，支持初始与增量快照、schema 历史及重启恢复，单连接器运行单任务。适配 Debezium 3.8.0.Alpha2，构建需 JDK 21+（字节码目标 Java 17），部署到 Kafka Connect worker 的 plugin.path。交付语义为至少一次，默认快照模式为 no_data。",
+   "highlights": [
+    "通过 JDBC 与 DBMS_LOGMNR 捕获达梦数据库已提交的行级变更，支持初始/增量快照、schema 历史与重启恢复",
+    "使用 Debezium AntlrDdlParser 做 DDL 模型解析，对达梦兼容模式 0/2/4/7 提供连接器级处理；构建针对 Debezium 3.8.0.Alpha2，可用 kafka2-compatible 配置对齐 Kafka 3.9.1 worker",
+    "以 Maven 依赖发布到 Maven Central，并提供含连接器、运行时依赖与 JDBC 驱动的 plugin 归档（zip/tar.gz）及 Docker 镜像构建脚本"
+   ],
+   "use_cases": [
+    "需要将达梦数据库的行级变更以 CDC 方式接入 Kafka Connect 流水线的场景",
+    "已有 Debezium 体系、需通过 signals、standby capture、schema 恢复等能力接入达梦源库的团队",
+    "需要对达梦 DDL 变更进行解析与 schema 历史跟踪的集成开发"
+   ]
+  },
+  "sha": "cbfce2740887",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

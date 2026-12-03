@@ -3878,5 +3878,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d6bc300ff971": {
+  "identity": {
+   "one_liner": "基于单 SQLite 文件的多智能体团队记忆引擎，含 ACL、联想召回与联邦同步",
+   "review": "Agent Memory OS 是一个 local-first 的 AI 智能体团队记忆系统，将私有、团队、项目三级作用域记忆存于单个 SQLite 文件（FTS5 索引），无需 LLM 即可运行。核心机制包括硬 ACL 门控（排名前强制执行）、memory_links 联想图召回、基于 last-writer-wins 加墓碑机制的跨节点联邦同步。通过 pip 安装，提供内置 MCP 服务器、FastAPI Web 控制台和可选 turbovec 向量检索，采用 Apache-2.0 协议，面向在本机或跨节点运行多智能体协作的开发者。",
+   "highlights": [
+    "核心零依赖，单 SQLite 文件存储，支持 FTS5 词汇索引与可选 turbovec 语义向量索引，无需 LLM",
+    "实现私有/智能体/团队/项目/全局五级记忆作用域，ACL 在排名前作为硬门控执行，候选索引仅返回 ID，内容经门控重读",
+    "支持跨节点联邦同步，记忆与组织结构（团队/项目/成员关系）收敛，撤回操作通过独立 ACL 时钟在 mesh 中传播"
+   ],
+   "use_cases": [
+    "多个智能体（如 Claude Code、Codex 等）在同一或跨机器协作时共享团队/项目知识并隔离私有记忆",
+    "需要在离线或无云端依赖环境下运行智能体记忆的场景",
+    "需要将记忆撤销、组织架构变更跨节点同步的多节点部署"
+   ]
+  },
+  "sha": "d6bc300ff971",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

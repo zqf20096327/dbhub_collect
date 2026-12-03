@@ -3253,5 +3253,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a41fccca1ee3": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 部署的 FreePBX 17 + Asterisk 22 SIP 话务系统",
+   "review": "该项目以 Docker Compose 打包 FreePBX 17、Asterisk 22、PHP 8.2 与独立 MariaDB 10.11，用于搭建 SIP 呼叫的 PBX 系统。启动脚本 run.sh 负责镜像构建与 iptables 上配置 RTP 端口段，以规避 Docker 暴露大端口范围的内存问题；数据通过卷持久化。不支持 DAHDI 通道，维护中的镜像为 17-nofail2ban。",
+   "highlights": [
+    "多容器部署：FreePBX 17.0.21、Asterisk 22.12、PHP 8.2、MariaDB 10.11、Apache 2.4、NodeJS 18，基础镜像为 debian:bookworm-slim",
+    "从源码构建时按 packages.tsv 固定安全更新包并校验 SHA-256，校验不匹配则构建终止；发布镜像附带 GitHub 签名 attestation，可用 gh attestation verify 验证",
+    "支持数据持久化、logrotate、邮件通知，Let's Encrypt DNS challenge 可为 Web 管理界面配置 TLS；RTP 端口范围可通过 run.sh --rtp 覆盖"
+   ],
+   "use_cases": [
+    "需要以容器方式部署 FreePBX/Asterisk PBX 并保留数据卷的 SIP 通话环境",
+    "希望固定软件包版本与校验和、并可验证镜像来源（attestation 签名）的部署流程",
+    "使用宿主机 iptables 暴露 RTP 端口段、配合 certbot 配置 HTTPS 管理界面的自托管场景"
+   ]
+  },
+  "sha": "a41fccca1ee3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da4e74549809": {
+  "identity": {
+   "one_liner": "可视化AI图像生成工作室，含合理布局画廊与节点式工作流编辑器",
+   "review": "OpenStudio 是 Clawnify v1 模板库中的一个开源 AI 图像生成工作室应用，基于 React 19 + Hono + SQLite 构建。它提供快速生成栏、节点式工作流编辑器（React Flow）、主体锁定与风格预设复用、生成历史与成本记录等能力，图像生成通过 OpenRouter API 完成，需自备 API Key。适合作为可自行部署和改造的业务应用模板使用。",
+   "highlights": [
+    "支持通过 React Flow 构建多步生成管线，节点标题可经 Gemini 自动命名并支持双击重命名",
+    "经 OpenRouter 提供 10+ 图像模型，模型列表在请求时动态获取，并按相对价格标注 $–$$$$$ 且记录每次生成的实际计费",
+    "保存主体锁定与风格预设（文字方向、色板、参考图），可在工作流节点或快速生成栏中复用"
+   ],
+   "use_cases": [
+    "批量生成保持同一角色或产品形象、仅变化场景的图像序列",
+    "用节点编辑器搭建可复用的多步图像生成工作流并保留每次运行的历史版本",
+    "作为 Clawnify 模板部署后按自身业务需求改造的内部应用"
+   ]
+  },
+  "sha": "da4e74549809",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bf3cc005e6b3": {
+  "identity": {
+   "one_liner": ".NET 类型化对象存储，以 C# 类为模式，经 LINQ API 访问。",
+   "review": "RedBase 是面向 .NET 的类型化对象存储库，把普通 C# 类作为数据模式，通过统一的 LINQ 风格 API 在 PostgreSQL、SQL Server 或 SQLite 中完成存储、索引、查询、树结构、列表、聚合与窗口函数等操作。开发者无需编写迁移代码，添加属性后调用 SyncSchemeAsync 即可同步模式。安装方式为 NuGet 包（redb.Postgres 等提供程序）加 AddRedb/AddRedbPro 注册，支持 InitializeAsync 自动建库或导出 SQL 脚本供 DBA 使用。 Props 属性以真实列存储并建立索引，而非 JSON 文本。",
+   "highlights": [
+    "模式即 C# 类：属性映射为按类型定义的数据库列并逐值建索引，数组和字典规范化为行",
+    "单一 LINQ 风格 API 覆盖树查询（CTE、深度、祖先）、列表、聚合与窗口函数",
+    "提供 PostgreSQL、MSSQL、SQLite 三种免费提供程序及 Pro 引擎（并行物化、变更跟踪、Props 缓存）"
+   ],
+   "use_cases": [
+    "需要以强类型 C# 对象图方式读写关系型数据库、避免手写迁移的 .NET 应用开发",
+    "使用 SQLite 提供程序的嵌入式/离线场景，包括 Blazor WebAssembly 与移动端",
+    "含层级结构（树、祖先/深度查询）或聚合、窗口函数需求的业务数据建模"
+   ]
+  },
+  "sha": "bf3cc005e6b3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

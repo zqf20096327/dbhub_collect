@@ -3574,5 +3574,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d6e1af622643": {
+  "identity": {
+   "one_liner": "Supabase 的 Dart/Flutter 客户端库，含类型生成与测试支持",
+   "review": "该仓库以 monorepo 形式（Melos 管理）承载 Supabase 的 Dart 与 Flutter 客户端库，主入口为 supabase_flutter，另含 supabase_typegen 生成类型化数据库 schema、supabase_test 提供基于 stub 与内存 realtime socket 的测试方案、supabase_flutter_web_auth 处理 OAuth/SSO 登录。README 明确本文描述 v3，v2 示例代码不再编译，升级需参考 MIGRATION.md。SDK 仅保证兼容各服务最新版本。",
+   "highlights": [
+    "提供 supabase_flutter、supabase、supabase_typegen、supabase_test、supabase_flutter_web_auth 等多个包，按 Flutter 应用、纯 Dart 服务端/CLI、开发依赖等用途划分",
+    "支持通过 Supabase CLI（3.0.0+）生成 Dart 类型化 schema，供查询时引用生成类型",
+    "附带可供 Claude Code、Cursor、Gemini、Copilot 等编码代理安装使用的 package skills，并需在升级包后重新安装更新"
+   ],
+   "use_cases": [
+    "Flutter 移动应用接入 Supabase 的数据库查询、认证、存储、Realtime 与 Edge Functions",
+    "为使用 Supabase 客户端的应用编写无需运行完整服务栈的测试",
+    "需要通过应用内浏览器会话完成 OAuth 或 SSO 登录的 Flutter 应用"
+   ]
+  },
+  "sha": "d6e1af622643",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c37074a4b569": {
+  "identity": {
+   "one_liner": "自托管 DuckDB 服务端，提供 REST API 与 Web UI 管理界面",
+   "review": "WebDuck 是面向网页托管服务商的自托管 DuckDB-as-a-Service 服务器，基于 FastAPI 与 NiceGUI 构建，用于向客户提供数据库管理和数据分析界面。它通过项目/数据库两级目录存储 DuckDB 文件，支持 JWT 管理认证、项目密钥访问、按库写保护与外部访问锁定、CSV/Parquet/JSON 导入导出，可通过 pip 或 Docker 部署。注意 Linux x86_64 需 CPU 支持 AVX2。",
+   "highlights": [
+    "提供 REST API（/admin/* JWT 认证管理项目与数据库，/db/* 项目密钥认证执行 SQL）与 NiceGUI Web UI，包含 SQL 编辑器、数据浏览、导入导出、回收站与仪表盘页面",
+    "支持按数据库设置写保护与外部访问锁（enable_external_access=false 时阻断 COPY、read_csv_auto 等文件操作），密码用 bcrypt 哈希，采用按文件的读写锁实现并行读、独占写",
+    "支持 pip 安装（pip install webduck）与 Docker Compose 部署，通过 webduck.yaml 配置，提供 webduck init/start/user 等 CLI 命令"
+   ],
+   "use_cases": [
+    "网页托管服务商向客户开箱提供 DuckDB 数据库管理与分析界面",
+    "团队或个人自托管 DuckDB，通过 REST API 或 Web UI 执行 SQL 查询",
+    "通过 REST 接口对数据库进行 CSV、Parquet、JSON 格式的导入导出与在线编辑"
+   ]
+  },
+  "sha": "c37074a4b569",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d59d6ccd4679": {
+  "identity": {
+   "one_liner": "libuv 的 C++11 封装库，提供面向对象的异步/同步网络与 HTTP/WebSocket 模块",
+   "review": "libuvcpp 将 libuv 的事件循环、句柄和请求封装为 C++11 类，提供 RAII 资源管理和 std::function 回调，并分层提供 Net、Web（HTTP/1.1、HTTP/2、WebSocket、可选 SSL/TLS）和 webapp 应用层模块。面向需要在 Windows/Linux/macOS 上使用 C++ 进行事件驱动网络开发的程序员。可通过 zip、deb/rpm 或 CMake/pkg-config 集成；部分可选特性（如 QUIC、HTTP/3）需较新 OpenSSL 等条件。",
+   "highlights": [
+    "封装 libuv 核心（loop、TCP/UDP/pipe/tty、定时器、文件系统、线程池等）为 RAII 风格 C++11 类，TCP/UDP/HTTP 客户端与服务端提供异步回调与带超时的同步 wait() 双模式 API",
+    "Web 模块实现 HTTP/1.1（默认，可开 HTTP/2）、RFC 6455 WebSocket、流式解析（llhttp），支持按构建开关启用 ZLIB、Brotli、OpenSSL、NGHTTP2、QUIC、HTTP/3、yyjson",
+    "提供 TCMalloc 风格内存池（expand 模块，默认关闭但预编译包内置）及 Windows 7 SP1 专用二进制，MSVC/MinGW 多工具链 CI 构建"
+   ],
+   "use_cases": [
+    "在 C++ 项目中构建 TCP/UDP 或 HTTP/WebSocket 客户端与服务端，需同时支持异步回调与同步等待两种调用方式",
+    "基于 webapp 模块快速搭建带路由、中间件、静态文件与 gzip/Brotli 压缩的 HTTP 应用",
+    "需要在 Windows 7（VS2015/MinGW）或 Windows/Linux/macOS 多平台部署的事件驱动 I/O 程序"
+   ]
+  },
+  "sha": "d59d6ccd4679",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

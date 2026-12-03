@@ -3462,5 +3462,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eef005983dde": {
+  "identity": {
+   "one_liner": "设备端文档问答应用，本地索引与混合检索，答案附页级引用",
+   "review": "OpenIntelligence 是一款原生 iOS/macOS 应用，用于对本地 PDF、Office 文件、图像、音视频等资料做文档问答。导入后构建本地索引，采用向量检索加 BM25 混合搜索，经 Reciprocal Rank Fusion 与交叉编码器重排后生成答案，每条答案带可点击的来源引用，并有验证环节标记 Verified/Unverified。检索、索引与验证均在设备端运行；在 iOS/macOS 27 上可选择性使用 Apple Private Cloud Compute 写最终答案。Pages/Numbers/Keynote 须先导出；构建需 Xcode 27 与 Apple 硬件。",
+   "highlights": [
+    "混合检索：稠密向量与 BM25 并行，经 RRF 融合、交叉编码器重排与 MMR 多样化",
+    "支持 PDF（含 Vision OCR 回退）、Office 文件、代码、图像、音频与视频导入，建立本地全文加向量索引",
+    "答案流式输出并经本地验证门检查，引用可定位到文档高亮段落；支持 Siri、快捷指令与 Spotlight"
+   ],
+   "use_cases": [
+    "对包含医疗、法律、财务等内容的本地 PDF 与扫描件进行带引用的问答",
+    "无网络或飞行模式环境下查阅个人文档库",
+    "通过文件夹监视让新增或变更文件自动导入并更新索引"
+   ]
+  },
+  "sha": "eef005983dde",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "11832b49f81a": {
+  "identity": {
+   "one_liner": "面向代理机构的一体化运营管理应用，Go API + React，单 Docker 镜像部署。",
+   "review": "Piilot 是 Plugiit 代理机构的内部运营管理工具，将项目、任务、工时、交付物、工单与 CRM 整合在一个应用中，并提供面向客户的门户。技术栈为 Go API、React 前端、PostgreSQL 数据库，以单个 Docker 镜像分发，采用 AGPL 许可、可自托管。三个角色空间（admin/team 后台、client 门户）按权限区分，界面为法语。项目规划阶段存在预算状态标记，门户 API 按请求做客户数据隔离并有对应 CI 测试。",
+   "highlights": [
+    "提供项目管理、任务看板、按日/按周工时填报、带版本历史的交付物验证、工单（支持邮件转工单）、CRM 客户流水线等模块",
+    "包含客户门户：移动端优先，支持交付物验证链接（签名链接 30 天有效）、工单双向邮件往来、站点状态展示（Umami 统计与 Uptime Kuma）",
+    "门户 API /api/v1/client/* 按调用客户隔离 SQL 查询，隔离测试随 CI 运行；实时通知通过 SSE 推送"
+   ],
+   "use_cases": [
+    "代理机构或服务团队的内部项目管理与工时追踪",
+    "向客户开放项目进度、交付物验证与工单提交的自助门户",
+    "客户关系管理：客户档案、联系人、跟进日志与销售流水线"
+   ]
+  },
+  "sha": "11832b49f81a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba64c3ab5085": {
+  "identity": {
+   "one_liner": "本地优先的 AI 长篇网文写作桌面应用，基于分层记忆引擎维护跨章一致性。",
+   "review": "这是一个基于 Next.js/Electron 的长篇网文写作工具，运行于本地 SQLite 单文件数据库，支持 AI 起草章纲与正文、分层记忆上下文装配（近章全文+摘要+远章压缩）、全书跨章一致性互审、角色卡与世界书自动抽取、五格式导出。用户需自填 API Key 使用 AI 生成功能；无账号、无云、无遥测，适用于希望在本地环境进行长篇小说创作的写作者。",
+   "highlights": [
+    "分层记忆引擎：近 4 章全文 + 近 3 章摘要 + 远楼层 AI 压缩，事件按 S/A/B/C 四级衰减",
+    "全书一致性互审：设定事实跨章 LLM 互审，矛盾带章号锚点",
+    "数据存储于本地单一 SQLite 文件，AI 生成需用户自填 API Key，支持 OpenAI 兼容服务"
+   ],
+   "use_cases": [
+    "在本地进行长篇网文的章纲与逐章正文起草",
+    "长篇写作中的设定建档与跨章一致性检查",
+    "将稿件导出为 TXT/Markdown/HTML/EPUB/DOCX 用于发布或交付"
+   ]
+  },
+  "sha": "ba64c3ab5085",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "92764dcf02cc": {
+  "identity": {
+   "one_liner": "基于 Gemini Vision 图像识别与公共农业数据的农作物病虫害诊断管理平台",
+   "review": "该平台面向农户与企业用户，提供作物照片上传后由 Gemini Vision 解析病虫害名称、置信度、严重度与防治建议的流程，并包含病虫害图鉴、发生趋势图表、农场诊断历史与 AI 咨询功能。技术栈为 FastAPI + React + TiDB，未配置 API 密钥时自动切换 Mock 模式，全部功能仍可运行，适合本地演示与测试。",
+   "highlights": [
+    "上传作物图像后由 Gemini Vision 返回病虫害名称、置信度、严重度、症状、成因、防治方法与相似病虫害对比，未配置密钥时自动降级为基于图鉴数据库的 Mock 响应并通过 mock 标志标注",
+    "包含病虫害图鉴筛选、发生趋势图表（Recharts）、农场诊断历史时间线、Markdown 格式 AI 咨询聊天与管理员控制台等功能模块",
+    "数据库层通过 DATABASE_URL 环境变量在 TiDB 与 Mock 之间切换，后端含 readonly_guard 中间件对只读管理员角色的写请求返回 403"
+   ],
+   "use_cases": [
+    "需要拍照识别作物病虫害并获取防治建议的农业生产场景",
+    "按地区、作物、月份查看病虫害发生统计与企业需求的趋势分析",
+    "无外部 API 密钥环境下运行完整功能的本地演示与测试账号体验"
+   ]
+  },
+  "sha": "92764dcf02cc",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

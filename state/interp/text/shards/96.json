@@ -3815,5 +3815,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "030915dfdcab": {
+  "identity": {
+   "one_liner": "Capacitor 键值字符串存储插件，数据以 SQLite 持久化并可选加密",
+   "review": "@capgo/capacitor-data-storage-sqlite 为 Capacitor 应用提供仅存字符串的键值持久化存储：iOS/Android 落地 SQLite，Web 用 IndexedDB（localforage），Electron 用 sqlite3。支持多 store/多表、经 SQLCipher 的可选加密（仅原生端）、JSON 导入导出与按键过滤。加密默认口令内置在插件中，需在 capacitor.config.ts 配置自定义 passphrase。插件大版本跟随 Capacitor 大版本，仅最新大版本维护。",
+   "highlights": [
+    "提供 set/get/remove/clear/iskey/keys/values/keysvalues 等键值 API 及 openStore/setTable/tables/deleteTable/deleteStore 多 store、多表管理",
+    "iOS 与 Android 通过 SQLCipher 支持可选加密存储，Web 与 Electron 端不支持加密 openStore",
+    "支持 importFromJson/exportToJson/isJsonValid 数据迁移及 filtervalues 按条件过滤取值"
+   ],
+   "use_cases": [
+    "Capacitor/Ionic 应用中替代 localStorage 的持久化字符串键值存储",
+    "需要多表组织数据或按 key 过滤读取的轻量本地数据场景",
+    "原生端需要加密本地数据库的 iOS/Android 应用"
+   ]
+  },
+  "sha": "030915dfdcab",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b69de71b2ec1": {
+  "identity": {
+   "one_liner": "基于 DeepExtractIDA 提取数据运行的 AI 智能体运行时，用于 Windows PE 二进制分析",
+   "review": "该运行时消费 DeepExtractIDA 通过 IDA Pro 生成的 SQLite 数据库、反编译 C++ 文件与 JSON 元数据，提供斜杠命令、子智能体、分析技能、生命周期钩子和共享辅助库，面向使用 Claude Code、Cursor、Codex 等 AI 编码环境进行二进制分析的用户。安装时需在提取阶段传入 -EnableAI 以生成引导文件，否则只能通过 --workspace-root 独立运行。",
+   "highlights": [
+    "提供确定性 Python 脚本直接查询提取数据库，技能脚本支持 --json 输出",
+    "采用工作区交接模式，大体积数据存于运行目录，智能体仅操作摘要并按需加载",
+    "支持 Claude Code、Cursor、Codex、oh-my-pi 等支持 AGENTS.md/CLAUDE.md 的环境"
+   ],
+   "use_cases": [
+    "对 DLL/PE 模块执行分类分诊与攻击面映射（/triage）",
+    "解释单个函数的目的、参数、调用 API 与交叉引用（/explain）",
+    "批量执行多阶段分析流水线，如安全扫描与类型重建（/pipeline）"
+   ]
+  },
+  "sha": "b69de71b2ec1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47303752d1a2": {
+  "identity": {
+   "one_liner": "基于 Tauri + React + Rust 的跨平台桌面数据库 GUI，支持 PostgreSQL、MySQL、MongoDB 和 Redis",
+   "review": "EasyDatabase 是一款桌面数据库图形客户端，用于连接和管理 PostgreSQL、MySQL、MongoDB 与 Redis，适合开发者与数据库管理员使用。核心机制包括虚拟化滚动数据表格与暂存式编辑、带 schema 补全的 SQL 控制台、ER 图与结构对比工具。注意：安装包尚未做 OS 代码签名，首次启动需手动放行；Redis 不支持 TLS rediss://。采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "支持四种数据库引擎连接，含 SSH 隧道、TLS/SSL 验证、只读模式和 OS 钥匙串密钥存储",
+    "提供虚拟化滚动数据表格、暂存编辑与变更前语句审查，以及带 schema 感知补全的 SQL 编辑器和 MongoDB 查询过滤器",
+    "包含 ER 图、结构对比、本地/S3 备份恢复、CSV/JSON/SQL 导出，以及内置 minisign 签名验证的应用内自动更新"
+   ],
+   "use_cases": [
+    "需要在一个桌面客户端中管理多种数据库（关系型与 NoSQL）连接的开发工作",
+    "需要通过 SSH 隧道或只读模式安全访问生产数据库的运维场景",
+    "需要查看 ER 图、对比 schema/数据差异或执行备份导出的数据库维护任务"
+   ]
+  },
+  "sha": "47303752d1a2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8820bdccb52": {
+  "identity": {
+   "one_liner": "达梦数据库版本升级参数评审工具，离线对比默认参数并生成 HTML/Markdown 报告",
+   "review": "该工具用 Rust 编写，内置达梦 DM8 两个构建的默认参数清单（分别含 830 和 846 个参数），支持比较两个版本间参数差异，或对照实例采集包与目标版本默认值，输出可离线打开的 HTML 或 Markdown 报告。运行时无需连接数据库，也可作为 dm-cli 插件安装。报告只列出差异与待核实项，供 DBA 选择升级验证项使用。",
+   "highlights": [
+    "版本默认参数随可执行文件发布，运行时无需连接数据库或下载数据",
+    "生成可搜索、可离线打开的 HTML 报告和 Markdown 报告，按四类差异汇总并支持复制对比链接分享",
+    "提供只读采集脚本读取实例 V$DM_INI，支持升级前后采集与 verify 验收清单流程，并可注册为 dm-cli 插件"
+   ],
+   "use_cases": [
+    "升级前对比源版本与目标版本的默认参数差异，生成评审报告",
+    "对同一实例在升级前后各采集一次，运行 verify 验收并记录回归用例清单",
+    "通过 SQL 直接查询仓库中的 DuckDB 参数库，选版本、查单个参数或汇总差异"
+   ]
+  },
+  "sha": "f8820bdccb52",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

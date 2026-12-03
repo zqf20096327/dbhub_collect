@@ -3323,5 +3323,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "65855a0236a3": {
+  "identity": {
+   "one_liner": "Rust+egui 编写的原生桌面数据库客户端，支持多数据库与本地数据文件。",
+   "review": "Tabletist 是用 Rust 和 egui 编写的桌面数据库客户端，支持 PostgreSQL、MySQL/MariaDB、SQLite、BigQuery，以及通过内嵌 DuckDB 打开的 CSV、Parquet、JSON、Excel 文件。面向需要图形界面浏览、编辑数据表的桌面用户。提供 TLS、SSH 隧道连接，保存采用单事务写入，遇到他人改动会中止并逐行比对。安装支持 macOS Homebrew cask、Linux AppImage 或源码编译。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQLite、BigQuery 连接，以及经 DuckDB 将 CSV/TSV/Parquet/JSON/NDJSON/Excel 文件作为表读取",
+    "提供 SSH 隧道（密码、密钥文件或 agent）、TLS 连接，密码存于系统 keyring；网格编辑以单事务保存，冲突行展示三方值供选择",
+    "SQL 编辑器支持语句级运行、行数上限与超时、补全与格式化，只读连接下每次运行都在回滚的只读事务中执行"
+   ],
+   "use_cases": [
+    "开发者日常浏览、筛选和编辑 PostgreSQL、MySQL、SQLite 等数据库中的表数据",
+    "将本地 CSV、Parquet、JSON 等数据文件作为表查询，或与数据库表在同一查询中连接（只读 attach）",
+    "对生产环境数据库做只读查询与 SELECT 操作，或在保存前通过 Review SQL 审查将执行的语句"
+   ]
+  },
+  "sha": "65855a0236a3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be5e3ae70898": {
+  "identity": {
+   "one_liner": "面向 C++20 的开源 AI 工具库，统一 API 接入 OpenAI、Anthropic、Gemini 等模型服务商。",
+   "review": "这是 ClickHouse 团队发布的 C++ 库，用于在 C++ 应用中调用 OpenAI、Anthropic、Google Gemini 及 Amazon Bedrock 等服务。它提供统一接口、流式响应、多轮对话、工具调用与异步工具、可配置重试和嵌入支持，通过 CMake 构建，需 C++20 编译器与 CMake 3.16+；Bedrock 支持需启用 AWS SDK 的 CMake 选项。Cohere 等更多服务商及图像生成尚在计划中，Google 服务商暂不支持嵌入。",
+   "highlights": [
+    "通过统一 API 访问 OpenAI、Anthropic、Google Gemini 与 Amazon Bedrock（Bedrock 需 CMake 选项 AI_SDK_ENABLE_BEDROCK=ON 并依赖 AWS SDK for C++）",
+    "支持流式输出、多轮对话、工具调用与多步工具循环、异步工具执行，以及可配置的指数退避重试",
+    "OpenAI 客户端可配置自定义 base URL 以接入 OpenRouter 等 OpenAI 兼容 API；模型名原样传给服务商，无需随 SDK 更新即可使用新模型"
+   ],
+   "use_cases": [
+    "在 C++ 应用中集成多家模型服务商的文本生成、流式对话与嵌入能力",
+    "构建带工具调用或多步工具工作流的 AI 代理，包括长耗时操作的异步工具执行",
+    "通过 OpenAI 兼容接口或 AWS Bedrock Converse API 接入额外模型来源"
+   ]
+  },
+  "sha": "be5e3ae70898",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "96042b37c622": {
+  "identity": {
+   "one_liner": "基于 Node.js/Express/SQLite 的多用户 IPTV 管理面板，聚合上游供应商生成自定义播放列表",
+   "review": "该项目是一个 IPTV 管理系统，通过 Xtream Codes API 连接多个上游供应商，支持按用户分配频道、EPG 节目指南、M3U 播放列表生成，并可模拟 HDHomeRun 设备供 Plex、Emby、Jellyfin 调用。面向自托管 IPTV 服务的用户，README 声明仅供教育用途、不提供任何内容或订阅。要求 Node.js 24.x+，内置 SQLite，推荐 Docker 部署，生产环境建议置于反向代理之后并设置 NODE_ENV=production。",
+   "highlights": [
+    "通过 Xtream Codes API 连接多个 IPTV 供应商，同一供应商可多次添加形成连接池并轮询/回退可用账号",
+    "支持多用户管理、EPG 集成与自动同步（可配置每小时/每天/每周）、生成自定义 M3U 播放列表",
+    "包含 SSRF 防护、JWT 认证、速率限制、IP 封锁等安全机制，支持 Node.js 集群与可选 Redis"
+   ],
+   "use_cases": [
+    "为家庭多成员各自分配频道配置并生成播放列表",
+    "将上游直播源以 HDHomeRun 模拟方式接入 Plex/Emby/Jellyfin",
+    "自托管管理已合法订阅的 IPTV 服务并自动同步频道与 EPG"
+   ]
+  },
+  "sha": "96042b37c622",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b89eb85f2d83": {
+  "identity": {
+   "one_liner": "本地运行的项目跟踪器，读取笔记、文档与 git 历史自动生成并更新任务",
+   "review": "Footnote 是一个本地运行的项目跟踪 CLI 工具，用 Python 3.9+ 编写且无运行时依赖。它读取笔记、文档和 git 历史，从检查清单和文档标题生成任务，并根据提交中提及任务 ID、勾选复选框等事件自动更新状态。任务数据可双向同步到 Obsidian、Notion、Google Sheets、Excel/CSV 或 SQLite。提供网页界面和报告生成功能，支持通过 footnote connect 接入多种 AI 工具。无需账号，数据留在本地，每次更改可撤销。",
+   "highlights": [
+    "读取 git 历史与文档检查清单，自动更新任务状态，所有自动更改记录在 Tracker/Changelog.md",
+    "支持将跟踪器同时存放在 Obsidian、Notion、Google Sheets、Excel/CSV 或 SQLite，编辑双向同步",
+    "提供网页 UI、HTML 报告、PowerPoint 幻灯片及邮件摘要生成，并通过 webhook/命令/文件供外部 AI 工具调用"
+   ],
+   "use_cases": [
+    "开发者希望提交信息（如提及 T-004）自动驱动任务状态流转",
+    "非代码类项目（作品集、电商、研究等）需要集中记录架构、决策、指标与时间线",
+    "团队需要从提交历史汇总成员分工、任务依赖与工作冲突信息"
+   ]
+  },
+  "sha": "b89eb85f2d83",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "908146069915": {
+  "identity": {
+   "one_liner": "自托管问题跟踪与敏捷项目管理工具，含看板、冲刺与可配置工作流。",
+   "review": "Kanbrix 是一个基于 Rust（Axum）API 与 React/Vite 前端的自托管问题跟踪和敏捷项目管理工具，面向软件团队。它提供看板、冲刺管理、项目文档，并内置 MCP 连接器，可通过 Docker Compose 部署到自有基础设施。许可为非商业许可，商业使用需联系作者获得授权；界面仅支持英文。",
+   "highlights": [
+    "支持拖拽看板、待办规划、冲刺生命周期、保存的过滤器，以及成员变更时的看板实时刷新",
+    "支持从 Jira、GitHub、Linear 或 CSV/JSON 导入数据，提供 Git PR 自动关联、Webhooks 和自动化规则",
+    "内置 OAuth 2.1 + DCR 的 MCP 连接器，可对接 ChatGPT、Claude、Cursor、Copilot 和 Claude Code；认证包含会话、2FA、个人访问令牌和可选 OIDC SSO"
+   ],
+   "use_cases": [
+    "团队需要在自有服务器上运行问题跟踪与 Kanban/Scrum 看板",
+    "从 Jira、GitHub、Linear 迁移或导入已有问题数据",
+    "让编码代理通过 MCP 连接器读取或操作工单"
+   ]
+  },
+  "sha": "908146069915",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

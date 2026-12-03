@@ -3604,5 +3604,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7902b86052e7": {
+  "identity": {
+   "one_liner": "在进程内真实 PostgreSQL 上枚举语句顺序、复现 Supabase 应用竞态条件的测试工具",
+   "review": "VibeRaven 将 Supabase migrations 加载进 Node 进程内的 PGlite（PostgreSQL 18.6 WebAssembly），以多会话真实锁枚举有界语句顺序，检测超卖、丢失写入等竞态，失败以可逐字节重放的轨迹返回；另可扫描 RLS 缺失、Data API grants 与 Stripe webhook 问题。面向 Supabase 应用开发者，通过 CLI、GitHub PR 检查、MCP 或浏览器使用。race 需 Node 24+，外部 I/O 与 Cloud Auth 不在测试范围。",
+   "highlights": [
+    "在单一 Node 进程内的 PGlite WebAssembly 实例中运行多个独立 PostgreSQL 会话，使用真实锁枚举有界语句顺序",
+    "失败场景生成逐字节可重放的轨迹，场景判定需连续失败两次才报告，未确定的项报告为 incomplete 而非 pass",
+    "提供 CLI（check/race）、GitHub PR Check 应用、Web 端与 MCP 服务器（远程 hosted 与本地 stdio）多种运行方式"
+   ],
+   "use_cases": [
+    "Supabase 项目在 PR 阶段检查竞态、缺失 RLS、Data API grants 与 Stripe webhook 问题",
+    "修复竞态后通过重放相同语句顺序验证修复（exit 0/1/2 区分通过/失败/未完成）",
+    "配合 Claude Code、Codex、Cursor、Gemini CLI 等编码代理审查 migration 文件"
+   ]
+  },
+  "sha": "7902b86052e7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d843aef8bacb": {
+  "identity": {
+   "one_liner": "自托管骑行数据分析平台，本地计算训练指标并配 Grafana 仪表盘",
+   "review": "VeloMate 是一个自托管骑行数据分析平台，面向使用功率计或心率带的骑行者。它每 10 分钟轮询 intervals.icu、Strava 或 Ride with GPS 拉取骑行记录，也可直接导入 FIT/GPX 文件，将每秒遥测数据存入 PostgreSQL，并在本地计算 CTL/ATL/TSB、TRIMP、NP、IF 等训练指标，通过五个 Grafana 仪表盘（共 139 个面板）展示。仅处理骑行类型活动，训练负荷类指标在无传感器时显示 N/A。部署依赖 Docker，路由规划基于 Valhalla 与 OpenStreetMap。",
+   "highlights": [
+    "支持从 intervals.icu、Strava、Ride with GPS 轮询同步，或从监控文件夹导入 FIT/GPX 文件，多来源自动去重",
+    "本地计算 CTL/ATL/TSB、TRIMP、NP/IF/VI/EF、W/kg 等指标，存储每秒心率、功率、踏频、速度、海拔、GPS 遥测",
+    "提供五个 Grafana 仪表盘共 139 个面板，包含 GPS 路线地图、爬坡段计时、路线对比与每小时评估的三条告警规则"
+   ],
+   "use_cases": [
+    "自托管管理 Strava/intervals.icu 骑行数据并查看训练负荷与体能趋势",
+    "分析单次骑行的功率区间、心率漂移、W'bal 与检测到的间歇段",
+    "基于 OpenStreetMap 生成避开高速公路的 GPX 骑行环线"
+   ]
+  },
+  "sha": "d843aef8bacb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a3aa3b49293": {
+  "identity": {
+   "one_liner": "本地 MCP 服务器，通过 Hey.com 网页端点让 MCP 客户端读写和整理邮件",
+   "review": "mcp-hey 是一个运行在本地的 MCP 服务器，为 Claude 等 MCP 客户端提供对 Hey.com 邮箱的 37 个工具，覆盖读取、发送、搜索和分拣。它由 Bun/TypeScript 服务器（stdio 传输）加一个 Python/pywebview 登录助手组成，仅在本地 SQLite 缓存会话 cookie（权限 600），不存储凭据、无遥测。由于 Hey.com 无公开 API，该项目调用其网页端点，属于非官方接口，更新后可能失效；仅支持英文界面 locale 和单账户。",
+   "highlights": [
+    "提供 37 个工具，涵盖邮件读取、标签与集合、发送与草稿、分拣、Screener 及搜索等类别",
+    "本地 SQLite 缓存消息、线程和全文搜索，工具返回的每条消息带有 sender_group 字段，可按 imbox/feed/paper_trail 等分组过滤",
+    "写入操作先获取新 CSRF token，客户端根据 x-ratelimit 响应头退避；会话 cookie 以 600 权限存储，无遥测和网络监听"
+   ],
+   "use_cases": [
+    "在 Claude Code、Claude Desktop 或 Cursor 中通过 MCP 工具读取、回复、转发 Hey.com 邮件",
+    "利用 set aside、reply later、screener、bubble up 等工具进行邮件分拣整理",
+    "通过本地缓存的全文搜索按发件人分组（如仅 imbox）检索邮件"
+   ]
+  },
+  "sha": "8a3aa3b49293",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

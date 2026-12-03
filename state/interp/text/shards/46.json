@@ -3111,5 +3111,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4076e9eeea93": {
+  "identity": {
+   "one_liner": "管理本地与在线媒体库的 CLI 工具集，用 SQLite 索引媒体文件",
+   "review": "library 是一套包含 145 个子命令的命令行工具，用于索引、浏览和播放本地与在线媒体。它通过 ffprobe 提取元数据存入 SQLite 数据库，支持 yt-dlp、gallery-dl 等抓取在线内容。初始扫描较大库耗时较长（30TB 约 4 小时），增量扫描只读取新文件。需安装 ffmpeg。",
+   "highlights": [
+    "通过 ffprobe 提取本地媒体元数据并存入 SQLite 数据库，增量扫描仅读取新文件",
+    "支持 yt-dlp（视频）、gallery-dl（图库）、Internet Archive、CDX 等在线来源的元数据抓取与跟踪",
+    "提供基于 mpv 的播放命令，可配置播放后的动作（如删除文件），并生成 Bash/zsh/fish/PowerShell 补全"
+   ],
+   "use_cases": [
+    "为大规模本地视频/音频文件建立可查询的索引库",
+    "跟踪 YouTube 等平台的播放列表与频道，获取新增视频元数据",
+    "备份和收录 Reddit、Hacker News、Substack 等网站内容"
+   ]
+  },
+  "sha": "4076e9eeea93",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c06c598ea9bb": {
+  "identity": {
+   "one_liner": "Go 微服务管理与业务平台：Gin 16 服务 + React 19 前端，Traefik 网关统一鉴权",
+   "review": "GopherForge（曾用名 go-admin-kit）是开源 Go 微服务中台，后端按域拆分 16 个 Gin 服务，前端 React 19 + Ant Design 6，Traefik 网关 ForwardAuth 统一验签，含 RBAC、多租户、审计、监控与代码生成器，MIT 协议。适合搭建企业内部管理平台的 Go 团队。处于 0.x 阶段，API 与表结构可能调整；支付仅 mock 渠道，IM/CRM 等 6 条业务线为实验状态。",
+   "highlights": [
+    "底座 + 业务域分层：认证/RBAC/审计/监控等基础服务之外内置 IM、呼叫中心、CRM 等业务域，可通过新增微服务 + Traefik 标签扩展或裁剪",
+    "微服务架构包含 Traefik 网关 ForwardAuth 统一鉴权、NATS JetStream 事件解耦、goose 版本化迁移与 OpenAPI 3.1 契约生成",
+    "通过 Docker Compose 启动，数据栈与应用栈分离，官方镜像支持 linux/amd64 与 linux/arm64"
+   ],
+   "use_cases": [
+    "搭建企业内部管理平台或 SaaS 管理后台",
+    "作为真微服务架构（非单体）的项目起点",
+    "需要 RBAC、多租户、审计日志与系统监控的中台底座"
+   ]
+  },
+  "sha": "c06c598ea9bb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8feab08fb2a": {
+  "identity": {
+   "one_liner": "本地优先的 macOS 思维导图应用，SwiftUI 自绘画布，数据存于单个 SQLite 文件",
+   "review": "Mindscape 是面向 macOS 14+ 用户的本地思维导图工具，所有导图保存在本机一个 SQLite 文件中，无账号与云同步。画布由自绘 NSView 实现，提供 8 种布局、8 套主题、大纲视图、演示模式、快照回滚，以及 PNG/PDF/Markdown/OPML/JSON 导入导出。内置 OpenAPI 服务可让 AI Agent 通过 CLI 或 HTTP 操作导图。当前版本 0.7.5，暂不支持直接读取 .xmind 文件，ad-hoc 签名。",
+   "highlights": [
+    "零第三方依赖，画布为自绘 NSView + Core Graphics，最低要求 macOS 14，Universal 架构（arm64 + x86_64）",
+    "8 种布局与 8 套主题，支持大纲视图、演示模式、专注模式、150 步撤销与自动快照回滚",
+    "内置 OpenAPI 服务与 CLI，供本地 AI Agent 创建目录、编辑节点和导出，默认关闭且仅监听 127.0.0.1"
+   ],
+   "use_cases": [
+    "在本地离线整理和绘制思维导图，数据存于本机 SQLite 文件",
+    "通过 OPML/Markdown 导入，从 XMind、FreeMind、Obsidian 等工具迁移大纲",
+    "让本地 AI Agent 通过 OpenAPI 接口或 CLI 批量创建和编辑导图"
+   ]
+  },
+  "sha": "d8feab08fb2a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71bd0a772d30": {
+  "identity": {
+   "one_liner": "用 Laravel for Rust 构建的教学向 CRUD 应用，含 SQLite 与 Bearer 认证 API",
+   "review": "该仓库是 Basic CRUD for Laravel PHP 的服务端渲染移植版，演示如何用 Laravel for Rust 框架构建应用：包含数据库模型、迁移、工厂、请求校验和认证 API 路由。数据存于 SQLite，API 使用 Bearer Token（数据库仅存 SHA-256 摘要）。面向想学习该框架的开发者。Web 路由允许匿名编辑，需部署在可信网关或内网。",
+   "highlights": [
+    "提供完整的 posts CRUD REST API，支持分页、搜索、排序过滤及 Accept-Language 多语言校验错误",
+    "实现图片上传的尺寸与解码限制、UUID 文件名，远程图片获取时拒绝非公开地址并验证每跳重定向",
+    "内置五个语言环境共享同一服务端渲染前端，阿拉伯语使用 RTL 布局"
+   ],
+   "use_cases": [
+    "学习 Laravel for Rust 框架的路由、模型、校验与测试机制",
+    "与 Laravel PHP 版本对照参考，了解两个实现的架构映射",
+    "作为带本地化与图片上传功能的 CRUD 示例项目模板"
+   ]
+  },
+  "sha": "71bd0a772d30",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

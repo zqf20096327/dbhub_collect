@@ -37988,5 +37988,677 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "459e08090e9f+2": {
+  "fn": "percona/pmm-qa",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    14,
+    8,
+    14,
+    [
+     "|Workspace|Purpose|",
+     "|-----------------------------------------------|---------------------------------------------------------------------------|",
+     "|`e2e_tests/`|End-to-End tests for PMM Web UI and API.|",
+     "|`cli/`|Automated tests for the CLI tool.|",
+     "|`package_tests/`|Validation of PMM Client package installation, configuration, and upgrades.|",
+     "|`qa-integration/`|Environment setup|"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    19,
+    14,
+    19
+   ],
+   [
+    "replace",
+    19,
+    23,
+    19,
+    23,
+    [
+     "- Playwright E2E Tests",
+     "- CLI Tests",
+     "- Package Tests",
+     "- QA Integration"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "00e43a4fca93+2": {
+  "fn": "dmitriy-iliyov/spring-idempotency",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    18,
+    4,
+    14,
+    [
+     "CI",
+     "codecov",
+     "Java",
+     "Spring Boot",
+     "PostgreSQL",
+     "Redis",
+     "Kafka",
+     "Built on idempify",
+     "Built on oncebox",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    30,
+    14,
+    26
+   ],
+   [
+    "replace",
+    30,
+    31,
+    26,
+    27,
+    [
+     "> 🧩 **Built on idempify `0.1.0`** - idempify is a Spring Boot Idempotency Starter that claims a key"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    27,
+    30
+   ],
+   [
+    "replace",
+    34,
+    36,
+    30,
+    32,
+    [
+     "> reference: idempify documentation. Receipts travel through",
+     "> the oncebox `2.0.0` - Spring Boot Outbox and Inbox Starter."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    32,
+    35
+   ],
+   [
+    "replace",
+    39,
+    51,
+    35,
+    36,
+    [
+     "（目录 12 行略）"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    55,
+    36,
+    40
+   ],
+   [
+    "replace",
+    55,
+    56,
+    40,
+    41,
+    [
+     " retries after a lost answer and repeats after a crash in the middle of a charge."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    41,
+    42
+   ],
+   [
+    "replace",
+    57,
+    58,
+    42,
+    43,
+    [
+     " from Redis in front of the record when it is there and from PostgreSQL when it is not."
+    ]
+   ],
+   [
+    "equal",
+    58,
+    60,
+    43,
+    45
+   ],
+   [
+    "replace",
+    60,
+    61,
+    45,
+    46,
+    [
+     " ride is found by its key on a repeat, and Stripe receives the same key, so neither side does its work twice."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    46,
+    47
+   ],
+   [
+    "replace",
+    62,
+    63,
+    47,
+    48,
+    [
+     " frees the key for a retry; a failure Stripe would repeat to every retry is final as well."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    48,
+    49
+   ],
+   [
+    "replace",
+    64,
+    66,
+    49,
+    51,
+    [
+     " transactional outbox of oncebox and consumed through its",
+     " inbox, so a redelivered job never sends a second receipt."
+    ]
+   ],
+   [
+    "equal",
+    66,
+    68,
+    51,
+    53
+   ],
+   [
+    "replace",
+    68,
+    69,
+    53,
+    54,
+    [
+     " idempotent outcome and of the response cache, Grafana dashboards."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    76,
+    54,
+    61
+   ],
+   [
+    "replace",
+    76,
+    77,
+    61,
+    62,
+    [
+     "|Approach|✅ Pros|⚠️ Cons|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    62,
+    63
+   ],
+   [
+    "replace",
+    78,
+    82,
+    63,
+    67,
+    [
+     "|**No retries**|✅ Nothing is ever done twice|❌ A lost answer is a lost booking; the client has to ask a human what happened|",
+     "|**Retries without a key**|✅ The client recovers from lost answers|❌ Every retry of a request that did go through books and charges again|",
+     "|**A unique constraint on the business data**|✅ No duplicate rows|❌ Needs a natural key the request may not have; a repeat gets an error instead of its answer; does nothing for the charge already made|",
+     "|**Idempotency-Key with a recorded answer** *(this project)*|✅ Retries are safe by construction ✅ A repeat gets the original answer ✅ A reused key with another body is caught|⚠️ A store of keys and answers to keep and clean up; the client has to send a new key per operation and the same key per retry|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    89,
+    67,
+    74
+   ],
+   [
+    "replace",
+    89,
+    90,
+    74,
+    75,
+    [
+     "Architecture: ride-service charges through Stripe once per key and stages receipt jobs; receipt-service consumes them once"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    75,
+    76
+   ],
+   [
+    "replace",
+    91,
+    92,
+    76,
+    77,
+    [
+     "|Service|Listens to|Does|Built on|"
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    77,
+    78
+   ],
+   [
+    "replace",
+    93,
+    96,
+    78,
+    81,
+    [
+     "|`ride-service`|HTTP `POST /api/v1/rides`|Books a ride, charges it through Stripe, stages the receipt job|idempify (`@Idempotent`, PostgreSQL store, Redis cache, metrics), oncebox outbox|",
+     "|`receipt-service`|Kafka `ride-receipts`|Keeps and sends the receipt of a charged ride, once per ride|oncebox inbox|",
+     "|`ride-simulator`|-|Books rides the way a mobile client on a bad network does|-|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    81,
+    83
+   ],
+   [
+    "replace",
+    98,
+    99,
+    83,
+    84,
+    [
+     "stripe-mock stands in for Stripe locally and in tests."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    126,
+    84,
+    111
+   ],
+   [
+    "replace",
+    126,
+    127,
+    111,
+    112,
+    [
+     "|Hop|Guarantee|How|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    112,
+    113
+   ],
+   [
+    "replace",
+    128,
+    134,
+    113,
+    119,
+    [
+     "|Client → `ride-service`|**effectively-once** per key|The booking may run again after a lost lease; its effects do not: ride found by key, Stripe idempotency key, charge recorded once|",
+     "|Repeat → answer|**the first answer, replayed** for 24 h|The answer is recorded on the claim's row, cached in Redis until the row expires|",
+     "|`ride-service` → Stripe|**at most one charge** per key|Stripe deduplicates by the forwarded Idempotency-Key; an uncharged ride older than 23 h is never charged again|",
+     "|Charge → receipt job|**atomic**|The job is staged in the transaction that records the charge|",
+     "|Outbox → Kafka|**at-least-once**|oncebox polls the outbox and marks a job sent only after Kafka acknowledged it from every in-sync replica|",
+     "|Kafka → `receipt-service`|**effectively-once**|The inbox records the event id in the transaction of the receipt, and a ride has at most one receipt|"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    139,
+    119,
+    124
+   ],
+   [
+    "replace",
+    139,
+    140,
+    124,
+    125,
+    [
+     "|What happened|Answer|What a repeat under the same key gets|"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    141,
+    125,
+    126
+   ],
+   [
+    "replace",
+    141,
+    150,
+    126,
+    135,
+    [
+     "|Missing or malformed `Idempotency-Key`|`400` `invalid-idempotency-key`|Nothing was claimed; send a valid key|",
+     "|Body that is not JSON, or fails validation|`400`, with the invalid fields|The key stays free; fix the body and send it again|",
+     "|Unknown rider|`401` `unauthorized`|The same, before any replay|",
+     "|Another request under the key is still running|`409` `operation-in-process`|Retry after a moment; it gets the first request's answer|",
+     "|Same key, different body|`422` `idempotency-key-reuse`|The same refusal; a new operation needs a new key|",
+     "|Card declined|`402` `payment-declined`|The same `402`, replayed; no second charge attempt|",
+     "|Stripe failed the charge for good|`502` `payment-failed`|The same `502`, replayed|",
+     "|Stripe unreachable, rate limited or still busy with the key|`503` `payment-provider-unavailable`|A new attempt, charged under the same Stripe key|",
+     "|A ride left uncharged for more than 23 hours|`409` `booking-expired`|The same; book again under a new key|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    158,
+    135,
+    143
+   ],
+   [
+    "replace",
+    158,
+    159,
+    143,
+    144,
+    [
+     "|Table|Service|Kept for|Cleaned by|"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    160,
+    144,
+    145
+   ],
+   [
+    "replace",
+    160,
+    163,
+    145,
+    148,
+    [
+     "|`idempotent_operations`|`ride-service`|24 h after the operation completed|The reaper, every 5 minutes, 1000 rows a batch|",
+     "|`outbox_events`|`ride-service`|24 h after the job was sent|oncebox|",
+     "|`inbox_events`|`receipt-service`|24 h after the job was consumed|oncebox|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    178,
+    148,
+    163
+   ],
+   [
+    "replace",
+    178,
+    179,
+    163,
+    164,
+    [
+     "||URL|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    164,
+    165
+   ],
+   [
+    "replace",
+    180,
+    183,
+    165,
+    168,
+    [
+     "|`ride-service`|http://localhost:8080|",
+     "|`receipt-service`|http://localhost:8081|",
+     "|Health|http://localhost:8080/actuator/health|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    193,
+    168,
+    178
+   ],
+   [
+    "replace",
+    193,
+    197,
+    178,
+    179,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    221,
+    179,
+    203
+   ],
+   [
+    "replace",
+    221,
+    227,
+    203,
+    204,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    235,
+    204,
+    212
+   ],
+   [
+    "replace",
+    235,
+    236,
+    212,
+    213,
+    [
+     "`requests.http` holds the same requests for the IntelliJ HTTP client and VS Code's REST Client."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    290,
+    213,
+    267
+   ],
+   [
+    "replace",
+    290,
+    291,
+    267,
+    268,
+    [
+     "|Module|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    268,
+    269
+   ],
+   [
+    "replace",
+    292,
+    299,
+    269,
+    276,
+    [
+     "|`rides-contract`|The receipt job event and the shared log field names|",
+     "|`ride-service`|The booking API, Stripe, the idempotency store, the outbox, the reaper|",
+     "|`tests/ride-service-e2e-tests`|End-to-end tests of ride-service|",
+     "|`receipt-service`|Receipts, consumed through the inbox|",
+     "|`tests/receipt-service-e2e-tests`|End-to-end tests of a booking through to its receipt|",
+     "|`ride-simulator`|Bookings with lost answers and retries under the same key|",
+     "|`tests/load-tests`|Gatling simulation of bookings with repeated keys|"
+    ]
+   ],
+   [
+    "equal",
+    299,
+    303,
+    276,
+    280
+   ],
+   [
+    "replace",
+    303,
+    305,
+    280,
+    282,
+    [
+     "`good first issue`",
+     "are self-contained and come with a clear definition of done. Start with CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    305,
+    308,
+    282,
+    285
+   ],
+   [
+    "replace",
+    308,
+    315,
+    285,
+    292,
+    [
+     "- idempify - idempotency keys for Spring Boot: atomic claims,",
+     " recorded answers, fingerprints, conflict handling",
+     "- oncebox - transactional outbox and inbox for Spring Boot",
+     "- spring-transactional-outbox - orders and",
+     " notifications delivered once through oncebox",
+     "- Implementing Stripe-like Idempotency Keys in Postgres - the design",
+     " this kind of service descends from"
+    ]
+   ],
+   [
+    "equal",
+    315,
+    319,
+    292,
+    296
+   ],
+   [
+    "replace",
+    319,
+    320,
+    296,
+    297,
+    [
+     "idempify and keeps the project growing."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    323,
+    297,
+    300
+   ],
+   [
+    "replace",
+    323,
+    324,
+    300,
+    301,
+    [
+     "Apache License 2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

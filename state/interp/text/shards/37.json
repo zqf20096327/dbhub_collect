@@ -3539,5 +3539,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7faefec249ff": {
+  "identity": {
+   "one_liner": "面向 Windows 的 GPU 渲染数据库客户端，Rust 编写，单文件可执行。",
+   "review": "Locus 是 Windows 平台的数据库客户端，用 Rust 与 GPUI 编写，支持 MySQL/MariaDB、PostgreSQL、SQLite、Redis、Oracle 和 SQL Server。查询结果以流式虚拟化网格呈现，可在查询运行中于服务端取消。生产环境连接默认只读，写入需定时解锁并逐条确认、记入审计日志。Oracle/SQL Server 通过内嵌 Go 助手连接，无需额外客户端。许可证为 AGPL-3.0。",
+   "highlights": [
+    "流式结果网格与服务器端查询取消；支持 SSH 隧道，密码存于 Windows 凭据管理器",
+    "生产保护机制：连接默认只读、定时解锁、逐条写入确认与审计日志",
+    "内置仅监听 127.0.0.1 的 MCP 服务器（默认关闭，需令牌），支持 CSV/Excel 导入与 CSV、xlsx、JSON、SQL INSERT 等导出"
+   ],
+   "use_cases": [
+    "在 Windows 上管理 MySQL、PostgreSQL、Oracle 等多种数据库并执行 SQL 查询",
+    "需要访问控制与审计日志的生产数据库运维操作",
+    "通过本地 MCP 服务器将数据库接入 Claude Code、Cursor 等 AI 工具"
+   ]
+  },
+  "sha": "7faefec249ff",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48b8c666de52": {
+  "identity": {
+   "one_liner": "单个 Rust 二进制承载后端与管理端，AI 生成草稿、由人发布的自托管应用环境",
+   "review": "CMS Harness 是一个约 13 MB 的单二进制自托管程序，为 Web 项目提供后端、数据库和管理端：AI 读取前端代码中请求的接口，在 _server/ 下生成路由、SQL 迁移和 JS 函数，所有变更以草稿运行于预览，需人工确认发布，发布前由 check_system 校验。数据存于 SQLite 文件，无 Node、Redis 或构建步骤，内置 MCP server。面向为客户交付系统的开发者/工作室及需要数据留在自有服务器的学校、小公司等组织。需 Rust 1.98+ 或 Docker 运行。",
+   "highlights": [
+    "前端原样导入（zip 上传或 wrap_project），AI 解析其 fetch/表单请求并在 _server/ 下生成 routes.json、SQL 迁移、JS 函数、interface.md 与 forms.json",
+    "发布流程含草稿预览（跑在一次性数据副本上）、发布前的 check_system 全量校验与自动数据备份，迁移在无法安全应用时不发布",
+    "内置 MCP server，支持每系统独立数据与子域名寻址，内置 Let's Encrypt 自动 HTTPS 或反向代理两种部署方式"
+   ],
+   "use_cases": [
+    "为客户端交付 Web 系统后，客户通过对话请求修改并由自己确认发布",
+    "学校、小公司、组织在自有服务器上运行数据不外移的应用",
+    "为小程序、App 及 Vite/Next/React/Vue 等前端补齐后端 API、登录权限与管理后台"
+   ]
+  },
+  "sha": "48b8c666de52",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b2082dab1834": {
+  "identity": {
+   "one_liner": "面向国产化替代的多数据库同步迁移平台，支持五种数据库互通",
+   "review": "该平台基于 Spring Boot 与原生 JDBC 实现，支持 MySQL、Oracle、PostgreSQL、DM8、DB2 间的存量迁移、增量同步、全量比对与灰度切流，附 Web 控制台。通过方言 SPI 隔离五种数据库差异；元数据默认存 H2 文件库，生产需显式切换到共享 MySQL 8。适合执行数据库国产化替代的团队。",
+   "highlights": [
+    "支持 MySQL / Oracle / PostgreSQL / DM8 / DB2 五种数据库两两互通，提供存量迁移、增量同步、全量比对、灰度切流四项能力",
+    "采用方言 SPI 架构隔离库专属 SQL，Oracle / DM8 / DB2 驱动经 lib/ 目录反射加载，迁移链路使用原生 JDBC",
+    "包含 75 个 REST 端点、737 次测试执行的后端测试基线，以及 SPA 前端控制台，支持 mock 演示模式与真实模式分离"
+   ],
+   "use_cases": [
+    "将源端 Oracle 11g/19c、DB2 LUW 11.5、MySQL 8.0 的存量数据迁移至达梦 DM8 或 PostgreSQL 12+",
+    "迁移期间的增量数据同步与全量数据比对校验",
+    "配合灰度切流计划逐步将业务流量切换到目标数据库"
+   ]
+  },
+  "sha": "b2082dab1834",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

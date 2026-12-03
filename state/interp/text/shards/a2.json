@@ -3694,5 +3694,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "29753a9767a8": {
+  "identity": {
+   "one_liner": "面向 LLM 的长期记忆后端，AI 自写记忆，网关在回复前注入相关内容",
+   "review": "Stiller Brain 是一个基于 Python/SQLite 的 LLM 长期记忆后端。AI 通过 MCP 工具主动保存、查询、修改记忆并写提醒；ST 网关在每轮回复前按话题相关性将记忆注入上下文。分自我定义、人物、情感、学习、工具、规划等模块存储，含版本历史。接入要求模型支持网关接口或 MCP 工具调用，提供 Windows/Linux 及 Android 实验性本地部署安装向导。",
+   "highlights": [
+    "提供网关与 MCP 两种接入方式，可连接同一份 SQLite 记忆数据",
+    "记忆按自我定义、人物、情感、学习、工具、规划、幻觉黑匣子等模块分类存储，保留原文与历史版本",
+    "支持自写提醒、主动整理、版本回看及按模块开关自动浮现"
+   ],
+   "use_cases": [
+    "为具备 MCP 或网关接入能力的 LLM 客户端添加跨对话的长期记忆",
+    "需要同一记忆身份在新窗口或新话题中接续此前内容的对话场景",
+    "Windows、Linux 电脑或 VPS，以及 Android ARM64（实验性）上的本地自托管部署"
+   ]
+  },
+  "sha": "29753a9767a8",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8cab6216e225": {
+  "identity": {
+   "one_liner": "Hermes Agent 的秘书式代理插件：主代理即时应答，子代理后台执行并核验结果。",
+   "review": "这是一个 Hermes Agent 插件，以纯 Python hooks 与 tool_execution 中间件形式运行于 Hermes 进程内，不产生额外 LLM 调用或外部守护进程。它通过 60/120 秒回合时间预算保持聊天响应、为子代理附加结构化简报（含用户最近 6 条消息与 USER.md/MEMORY.md 全文）、跟踪工具调用以拦截重复循环，并用本地 SQLite 账本（ledger.db）记录任务。面向通过微信等消息应用使用 Hermes 的用户；默认平台允许列表为 [\"weixin\"]，要求 Python 3.10+。",
+   "highlights": [
+    "在 Hermes 进程内以 hooks 和 tool_execution 中间件运行，无额外 LLM 调用、无外部守护进程，含平台允许列表（默认 [\"weixin\"]）",
+    "回合时间预算机制：60 秒提醒、120 秒暂停编辑和命令执行；超过 30 秒的前台命令经 Hermes yield 机制转入后台",
+    "为每个 delegate_task 附加结构化简报（用户消息、MEMORY.md/USER.md、运行中的其他子代理及其正在修改的文件），并按首尾行比对工具结果以检测重复循环"
+   ],
+   "use_cases": [
+    "通过微信等消息应用与 Hermes 交互，需要在等待长任务期间继续对话的场景",
+    "需要将长耗时构建、测试或调试任务交给后台子代理并回收核验过的结果的场景",
+    "由 proactive-agent 迁移升级，需保留 ledger.db 任务历史的环境"
+   ]
+  },
+  "sha": "8cab6216e225",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "493ce1dbb9af": {
+  "identity": {
+   "one_liner": "基于Baostock数据的本地A股技术形态选股与K线看盘Web终端",
+   "review": "KLineRadar是一个本地运行的A股技术形态选股与看盘终端，基于Python（Starlette+Uvicorn）与离线打包的TradingView Lightweight Charts v5构建。它将全市场日线行情落盘至本地SQLite缓存，内置20套选股策略用于形态扫描，面向做技术形态研究与复盘学习的个人用户。项目采用非商业署名许可，禁止商用；README声明筛选信号不构成投资建议。",
+   "highlights": [
+    "支持全市场历史日线缓存至本地SQLite（stock_cache.sqlite3），含线程安全LRU数组缓存与收盘后自动增量同步，选股接口通过NDJSON流式推送进度",
+    "内置20套选股策略，分趋势突破、涨停战法、均线共振、形态反转四类；支持多策略共振榜单、历史5日/10日胜率统计与CSV/.ebk/.txt导出",
+    "提供14项K线技术指标（6项主图叠加如MA/BOLL/SAR，8项副图如MACD/KDJ/RSI），支持日/周/月线重采样、暗色/亮色主题切换与键盘翻股"
+   ],
+   "use_cases": [
+    "本地离线复盘：首次联网同步全市场日线后，日常选股与看盘可完全离线运行",
+    "多策略形态扫描：按流派勾选策略并设置排除ST/双创、涨幅与成交额过滤，生成共振信号榜并导出到通达信板块",
+    "Linux服务器部署：支持nohup或systemd托管、Nginx反向代理与局域网访问，SQLite单文件可跨机迁移缓存"
+   ]
+  },
+  "sha": "493ce1dbb9af",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fdee167de4b9": {
+  "identity": {
+   "one_liner": "零依赖纯 Node.js 自托管 CMS，内置模板引擎与安装向导",
+   "review": "Basata CMS 是用纯 Node.js 编写的内容管理系统，无 npm 依赖、无构建步骤，支持 SQLite、PostgreSQL 和 JSON 文件存储。功能包含文章、页面、媒体库、主题（含子主题）、插件、角色权限及阿拉伯语/英语双语后台。要求 Node.js 22.13+，克隆后直接运行即可通过安装向导部署。需注意内容全部驻留内存，且同一数据库同时只允许一个进程使用，适用于中小型站点。",
+   "highlights": [
+    "零 npm 依赖、无构建步骤，克隆仓库后用 node server/index.js 直接运行",
+    "支持 SQLite（默认）、PostgreSQL 和 JSON 文件三种存储，自带安装向导",
+    "提供文章/页面/媒体库、主题与插件系统、四级角色、SEO（sitemap/RSS/Open Graph）及 scrypt 密码、TOTP 两步登录、CSRF 等安全机制"
+   ],
+   "use_cases": [
+    "自托管博客或中小型内容网站",
+    "需要阿拉伯语（RTL）与英语（LTR）双语后台的场景",
+    "希望避免 PHP 环境和 npm 依赖、用单一 Node.js 进程部署的站点"
+   ]
+  },
+  "sha": "fdee167de4b9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3658,5 +3658,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c9b6ba6be42f": {
+  "identity": {
+   "one_liner": "PostgreSQL 软件、库、工具与资源的策展清单",
+   "review": "这是一个受 awesome-mysql 启发的 PostgreSQL 资源列表，收录高可用、备份、GUI、发行版、CLI 等分类下的软件与工具，每条附简要说明并标注商业/开源属性。适合寻找 Postgres 周边工具的开发者和 DBA 检索参考；内容通过 pull request 或 issue 持续更新，条目描述以链接为主，需自行评估工具适用性。",
+   "highlights": [
+    "按高可用、备份、GUI、发行版、CLI 等类别组织 PostgreSQL 相关软件条目",
+    "收录 Patroni、pgBackRest、pgAdmin、pgcli 等工具的链接与简介",
+    "接受通过 pull request 或 issue 提交的贡献，附贡献指南"
+   ],
+   "use_cases": [
+    "为 PostgreSQL 集群选型高可用与故障转移工具时检索条目",
+    "寻找备份恢复、GUI 客户端或 CLI 工具时作为索引参考",
+    "向社区提交新的 PostgreSQL 工具收录建议"
+   ]
+  },
+  "sha": "c9b6ba6be42f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ddc1a7e2a74f": {
+  "identity": {
+   "one_liner": "面向 LLM 代理的本地持久化记忆引擎，以分层证据链实现可审计存储与跨会话召回。",
+   "review": "Octop Memory 是腾讯云开源的 MIT 许可 Python 记忆引擎，供使用 Claude Code、Cursor、Codex 等编码代理或自建 Python 应用的开发者使用。它将记忆分为 RawEvent、Candidate、AtomCard、Journal 四层，取代直接堆放聊天历史的方式；核心零依赖（标准库+SQLite/FTS5），可经 HTTP MCP 在多客户端间共享记忆空间，并支持 PostgreSQL 后端与 JSONL/.hmpkg 跨宿主迁移。注意向量索引目前为实验性、未经真实适配器验证，自动提取需另行注入 LLMClient。",
+   "highlights": [
+    "以 RawEvent/Candidate/AtomCard/Journal 分层结构存储记忆，保留原始证据与冲突替换审计日志",
+    "零核心依赖运行于 Python 标准库与 SQLite/FTS5，可切换 PostgreSQL 后端并支持命名空间隔离",
+    "通过 HTTP MCP 服务按客户端签发作用域令牌，跨 Claude Code、Codex、Cursor 等工具共享记忆，支持 JSONL/.hmpkg 导出迁移"
+   ],
+   "use_cases": [
+    "在多个编码代理终端间共享偏好、项目决策等长期记忆并跨会话延续上下文",
+    "作为 Python 库嵌入自定义代理应用，实现回合捕获、召回与事实提取",
+    "需要审计记忆来源与更新记录、或在不同宿主间打包迁移记忆数据的团队"
+   ]
+  },
+  "sha": "ddc1a7e2a74f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6e1b970dc76": {
+  "identity": {
+   "one_liner": "抓取 DLsite 同人音声作品信息并存入 SQLite 的命令行工具",
+   "review": "dojinvoice_db 是一个 Python CLI 工具，通过 Selenium 抓取 DLsite 的 Dojinvoice 音声作品数据，写入本地 SQLite 数据库。数据库包含 work、work_stat、work_stat_history 等 10 张表和 1 个视图，记录作品元数据、价格与下载/评价统计及其历史变化。提供 crawl、details 等子命令，可经 pipx 安装，schema 文档由 tbls 生成。",
+   "highlights": [
+    "提供 dvdb crawl（含 --full 选项）、dvdb details 等 CLI 子命令",
+    "数据库含 work、work_stat、work_stat_history 等 10 张表及 work_full 视图，外键级联删除",
+    "统计表记录价格、折扣率、下载/收藏/评价数，并以 fetched_at 时间戳保留历史快照"
+   ],
+   "use_cases": [
+    "批量收集 DLsite 音声作品的价格与销量统计数据",
+    "追踪作品统计指标随时间的变化（历史快照表）",
+    "按类型、社团、注册日期等索引字段进行本地 SQL 查询分析"
+   ]
+  },
+  "sha": "b6e1b970dc76",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "afc4f7e576f5": {
+  "identity": {
+   "one_liner": "基于 NVIDIA cuVS 的 PostgreSQL GPU 向量检索扩展，GPU 生成候选、Postgres 做控制面。",
+   "review": "pg_cuvs 是构建在 pgvector 与 RAPIDS cuVS 之上的 PostgreSQL 扩展，通过独立 sidecar 守护进程将 GPU 用作候选生成器：GPU 返回 top-K TID 与距离，堆访问、可见性检查、连接与过滤仍由 PostgreSQL 完成。面向已具备 GPU 资源的 PostgreSQL 用户。目标环境为 Linux 与 PostgreSQL 16，需 pgvector 0.7.0+，当前版本 0.9.x。",
+   "highlights": [
+    "兼容 pgvector 的 <->、<=>、<#> 操作符接口，SQL 查询语句无需修改即可被透明加速",
+    "支持两种模式：常驻 CAGRA/flat/IVF-PQ 索引的 GPU 检索层，以及 GPU 构建加速层（CAGRA 构建后导出为 pgvector HNSW，CPU 供查询）",
+    "sidecar 守护进程跨会话共享 GPU 资源，PostgreSQL 后端保持普通进程；GPU 路径不可用时计划可选择 CPU 索引或 SeqScan"
+   ],
+   "use_cases": [
+    "N 约 100K–10M 且索引可放入 VRAM 的向量检索，使用 CAGRA GPU 搜索",
+    "需要快速构建/重建索引但倾向 CPU 服务的部署，通过 GPU 构建加速生成 pgvector HNSW 索引",
+    "本地化 RAG 系统复用已有的 GPU 池（如嵌入模型所在服务器）进行批量索引构建"
+   ]
+  },
+  "sha": "afc4f7e576f5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f041eb2f2325": {
+  "identity": {
+   "one_liner": "基于 Flutter 与 Express + TiDB 的曼谷咖啡馆查找与收藏移动应用",
+   "review": "这是 CSC452 课程最终项目，用于浏览、筛选曼谷真实咖啡馆并将收藏按类别（如工作友好、夜间）保存并附个人备注，包含完整的收藏增删改查。应用分探索、我的收藏、个人资料三个标签页。后端部署在 Vercel，数据库为 TiDB Cloud 的 cafes 与 favorites 两张表。本地运行需配置 .env 中的 DATABASE_URL，登录接受含 @ 的邮箱和至少 6 位密码，并提供演示账号 demo@gmail.com/123456。",
+   "highlights": [
+    "探索功能提供咖啡馆列表，支持按区域和氛围筛选，数据来自 GET /cafes 接口",
+    "My Saves 实现完整 CRUD，通过 POST/GET/PUT/DELETE /favorites 接口操作，删除收藏不影响咖啡馆目录",
+    "后端为 Express REST API，使用 TiDB Cloud（MySQL 兼容）数据库，部署于 Vercel，本地运行需在 .env 配置 DATABASE_URL"
+   ],
+   "use_cases": [
+    "查找曼谷特定区域或氛围的咖啡馆并查看其 Wi-Fi 评分、招牌饮品、价格档位等信息",
+    "按类别（如适合学习、约会、夜间）收藏咖啡馆并添加个人备注，便于后续查阅",
+    "作为 Flutter + Express + TiDB 三层架构的课程项目参考实现"
+   ]
+  },
+  "sha": "f041eb2f2325",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

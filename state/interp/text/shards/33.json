@@ -3376,5 +3376,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7715bc7f24fa": {
+  "identity": {
+   "one_liner": "YDB 的模块化 JavaScript/TypeScript SDK，按功能拆分为多个 npm 包",
+   "review": "这是 YDB 数据库的 JavaScript/TypeScript SDK，面向在 Node.js、Deno、Bun 环境中接入 YDB 的开发者。采用多包模块化结构（core、query、value、retry 等），通过 tagged template 编写带参数绑定的 YQL 查询，并提供事务 API。当前 v6 分支维护兼容更新，v7 在 main 分支开发。",
+   "highlights": [
+    "提供基于 tagged template 的类型安全 YQL 查询，支持自动参数绑定和事务（sql.begin）",
+    "包含 8 个分包：core、query、coordination、value、api、error、auth、retry",
+    "提供 AI 助手配置示例文件，用于生成遵循 YDB 安全实践的 YQL 代码"
+   ],
+   "use_cases": [
+    "在 Node.js/Deno/Bun 应用中通过 YQL 查询和事务读写 YDB 数据",
+    "需要分布式信号量或协调节点时使用 @ydbjs/coordination",
+    "自定义认证方式或重试策略时使用 @ydbjs/auth 与 @ydbjs/retry"
+   ]
+  },
+  "sha": "7715bc7f24fa",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f46561d01bce": {
+  "identity": {
+   "one_liner": "校园体质/三餐/健身智能体，三Agent协同生成三餐方案并支持下单配送",
+   "review": "该项目是聊城大学课程作品，围绕校园场景提供体质检测、三餐搭配、下单配送与健身计划功能。核心机制为检索、搭配、评析三个Agent协同，逐餐做11项营养自检；数据存于本地SQLite，大模型通过BYOK以OpenAI兼容协议接入，未配置Key时回退规则引擎。数据为模拟教学数据，不构成医学诊断。",
+   "highlights": [
+    "三Agent（检索/搭配/评析）协同生成三餐，含11项营养自检与放宽留痕",
+    "纯Python标准库实现，依赖0个，运行python3 run.py即可启动，数据存储使用SQLite",
+    "BYOK接入OpenAI兼容大模型服务，未配置或调用失败时自动回退规则引擎"
+   ],
+   "use_cases": [
+    "课程演示或教学场景中展示智能体任务拆解、工具调用与过程trace",
+    "无网络环境下的本地演示：主链路走规则引擎与本地SQLite",
+    "需要自定义大模型接入的BYOK场景：通过界面、环境变量或配置文件填写Key"
+   ]
+  },
+  "sha": "f46561d01bce",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b32ff53a490": {
+  "identity": {
+   "one_liner": "面向 Stellar/Soroban 的合约事件浏览器，提供解码事件数据 UI 与只读 JSON API。",
+   "review": "SoroVista 是一个可自托管的 Stellar/Soroban 合约事件数据浏览器，以服务端渲染页面和 JSON API 展示解码后的合约事件主题与值，支持筛选与分页。它通过 SOURCE_MODE 提供两种运行模式：standalone 模式自行轮询 Stellar RPC 并写入自身 Postgres，仅能捕获运行期间的事件（RPC 仅保留约 24 小时至 7 天）；upstream 模式读取 SoroTrail 索引器的 HTTP API，可回溯更久远历史且无需自建数据库。安装支持 docker compose 一条命令启动，配置全部来自环境变量。",
+   "highlights": [
+    "提供两种数据源模式：SOURCE_MODE=rpc 独立轮询 Stellar RPC 并存入 Postgres；SOURCE_MODE=sorotrail 读取 SoroTrail 索引器 API，无需数据库",
+    "UI 展示的同一数据以只读 JSON API 提供，支持 ETag/If-None-Match 条件请求、每客户端限流与 CORS 配置",
+    "内置可观测性：/metrics 输出 Prometheus 指标，支持 OpenTelemetry OTLP/HTTP 追踪，/health、/livez、/readyz 探针，响应携带 X-Request-ID"
+   ],
+   "use_cases": [
+    "需要浏览 Soroban 合约解码后事件（人类可读主题与值）并进行筛选的场景",
+    "自托管部署：standalone 模式配合 RPC 端点监控指定合约（WATCHED_CONTRACTS）的新事件；upstream 模式接入已有 SoroTrail 索引器查询长期历史",
+    "将事件数据作为查询源：通过 JSON API 为脚本或其他服务提供合约事件读取"
+   ]
+  },
+  "sha": "0b32ff53a490",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

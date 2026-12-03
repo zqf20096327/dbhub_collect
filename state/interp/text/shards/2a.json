@@ -3212,5 +3212,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0eb34f1d61aa": {
+  "identity": {
+   "one_liner": "Rust 库，通过逻辑复制协议解析与流式传输 PostgreSQL WAL。",
+   "review": "pg-walstream 是一个用于消费 PostgreSQL WAL 流的 Rust 库，支持 pgoutput 逻辑复制协议（v1-4，含大事务流式、两阶段提交、并行流式）与物理复制（raw WAL、BASE_BACKUP）。提供 rustls 与 libpq 两种连接后端、serde 类型化反序列化、初始快照接流、按 LSN 截止回放等接口。安装通过 crates.io 引入依赖即可；no_std 构建仅覆盖解析器部分。",
+   "highlights": [
+    "支持 pgoutput 协议 v1-4，含大事务流式（v2+）、两阶段提交（v3+）与并行流式（v4+）",
+    "提供 rustls-tls 纯 Rust 后端与可选 libpq 后端，支持全部 SSL 模式及 cleartext/MD5/SCRAM-SHA-256 认证",
+    "支持初始快照接流、with_stop_at_lsn 有界回放、next_raw_event 原始载荷访问及 JSON/CBOR/MessagePack/postcard/bincode 序列化"
+   ],
+   "use_cases": [
+    "消费 PostgreSQL 逻辑复制流进行变更数据捕获",
+    "使用 BASE_BACKUP 执行物理备份与 WAL 流式接收",
+    "将 ChangeEvent 通过 serde 格式在进程、队列或文件间传递"
+   ]
+  },
+  "sha": "0eb34f1d61aa",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61ff4887ef0b": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Durable Objects 的会话级 agent 模板，日志存于对象自带 SQLite",
+   "review": "该项目是一个模板与在线演示，将 nanocode agent 部署在 Cloudflare Durable Objects 上：每个会话对应一个对象，模型调用与工具调用逐条写入对象自带的 SQLite 日志，对象中途重置后由 alarm 唤醒并从最近检查点恢复。代码执行单元与 agent 同对象运行，依赖账号的 AI Gateway 转发模型请求。适合需要在 Cloudflare Workers 上运行可恢复 agent 会话的开发者。",
+   "highlights": [
+    "每次模型调用与工具调用均写入 SQLite 日志，对象重置后由 alarm 恢复并从最后检查点继续",
+    "Code Mode 单元在同一对象内运行 bash、git、Python（wasm）与 WebAssembly，工作区保存在同一 SQLite",
+    "运行时为编译为 WebAssembly 的 nanocode-ts（Rust SDK），仓库含 Worker、工具与页面"
+   ],
+   "use_cases": [
+    "在 Cloudflare Workers 上部署按会话隔离的 agent 服务",
+    "需要回合中途崩溃后从检查点恢复的长时间 agent 任务",
+    "作为带决策记录（DECISIONS.md）的项目模板复用"
+   ]
+  },
+  "sha": "61ff4887ef0b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae5c13fafc42": {
+  "identity": {
+   "one_liner": "连接 LLM 与瑞典 Kolada 开放统计数据库的 MCP 服务器，只读查询市政与区域指标。",
+   "review": "Kolada MCP Server 是一个 MCP 服务器，将 Claude、ChatGPT、Codex 等 MCP 客户端接入 Kolada 开放数据库，该库包含约 5,900 项关键指标，覆盖瑞典 290 个市镇和 21 个地区，领域涉及学校、医疗、经济、人口等。用户可用瑞典语自然语言提问，服务器提供 21 个只读工具完成搜索与取数。支持远程托管 URL 直连或本地 npx 安装，需 Node.js 20+，无需 API 密钥。它是独立项目，与 Kolada/RKA 无隶属关系。",
+   "highlights": [
+    "提供 21 个只读工具，包含 search_kpis、get_kpi、search_municipalities、get_kpi_trend 等，用于检索指标定义与逐年数值",
+    "支持 MCP Streamable HTTP 传输（POST /mcp）的托管端点和基于 stdio 的本地安装（npx -y kolada-mcp-server），无需账户或 API 密钥",
+    "读取 Kolada 开放数据中约 5,900 项指标，覆盖 290 个市镇与 21 个地区"
+   ],
+   "use_cases": [
+    "在 MCP 客户端中用自然语言查询瑞典市镇/地区的教育、医疗、人口、财政等统计指标趋势",
+    "通过托管 URL 在 claude.ai、ChatGPT、Cursor、VS Code、Gemini CLI 等客户端中直接添加连接器",
+    "本地部署以获得独立于共享额度的 Kolada 访问速率（需 Node.js 20+）"
+   ]
+  },
+  "sha": "ae5c13fafc42",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

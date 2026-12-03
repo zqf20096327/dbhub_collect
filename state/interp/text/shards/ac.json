@@ -3635,5 +3635,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8fc027ed03d8": {
+  "identity": {
+   "one_liner": "基于VFS实现的SQLite加密扩展，支持多种加密算法",
+   "review": "SQLite3MultipleCiphers 为 SQLite 提供加密扩展，支持多种加密算法。它源自 wxSQLite3 的加密扩展，因 SQLite 3.32.0 移除 SQLITE_HAS_CODEC，改基于 SQLite VFS 特性实现，降低与 SQLite 内部耦合。项目以 MIT 许可分发，文档网站提供算法与 C/SQL 接口说明。",
+   "highlights": [
+    "支持多种加密算法，含新增的 AEAD 方案 aes256gcm",
+    "基于 SQLite VFS 特性实现，支持 SQLite 3.32.0 及以上版本",
+    "提供 C 和 SQL 接口，通过 PRAGMA 进行加密配置"
+   ],
+   "use_cases": [
+    "需要对 SQLite 数据库文件加密的场景",
+    "需运行于 SQLite 3.32.0 及以上版本的加密扩展使用",
+    "需兼容 SQLCipher 数据库格式的应用（v2.8 起含初步支持，暂不建议生产使用）"
+   ]
+  },
+  "sha": "8fc027ed03d8",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7255b8bad451": {
+  "identity": {
+   "one_liner": "开源 macOS 磁盘空间分析器，含扫描对比历史与本地 MCP 清理服务",
+   "review": "Cublet 是一款 MIT 开源的 macOS 13+ 桌面应用，用 Rust 扫描器与本地 SQLite 保存扫描历史，提供比例树图查看磁盘占用、对比两次扫描定位增长目录、经 stdio 本地 MCP 服务器（cublet-cleaner）让 Claude Code/Codex 清理 Rust/Go 构建缓存，并支持应用卸载审查。安装可用 Homebrew Cask 或签名 DMG。删除默认永久、连接 Agent 不等于授权删除；APFS 克隆与快照可能使数字与直觉不一致。",
+   "highlights": [
+    "Rust 原生扫描器结合本地 SQLite 索引，支持保存测量并对比同一范围两次扫描的增长差异",
+    "内置 stdio MCP 服务器，向兼容 Agent 暴露构建缓存识别、扫描、历史、预览与应用卸载等本地工具",
+    "分析全程本地运行，无遥测；操作回执区分已删除分配量与观测可用空间，并对活跃构建加以保护"
+   ],
+   "use_cases": [
+    "定位 macOS 磁盘空间增长来源并按需清理构建缓存",
+    "让 Claude Code/Codex 通过本地 MCP 在明确授权范围内执行清理任务",
+    "卸载应用前审查其 bundle、缓存、偏好与 App Support 相关文件"
+   ]
+  },
+  "sha": "7255b8bad451",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

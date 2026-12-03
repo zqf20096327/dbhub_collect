@@ -3149,5 +3149,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "51465e5c270e": {
+  "identity": {
+   "one_liner": "在 Oracle 数据库内运行 AI 代理与工作流的 Python SDK",
+   "review": "该 SDK 提供一组 Python API，用于定义代理行为、选择工具并编排步骤；工作流由 Oracle AI Database 中的 Agent Engine 执行，可复用已有 PL/SQL 过程作为工具。要求 Python 3.10–3.14、数据库具备 DBMS_AI_AGENT.EXECUTE_IMMEDIATE 权限及可从数据库访问的 LLM 端点。适合需要在数据库侧运行代理工作流的开发者。",
+   "highlights": [
+    "提供 Python API 定义代理与工作流，支持顺序、并行、分支和有界循环等编排模式",
+    "通过应用自身的数据库连接调用 execute()，在 Oracle Database 内执行工作流",
+    "可将现有 PL/SQL 过程作为工具用于检索与数据库操作"
+   ],
+   "use_cases": [
+    "构建需调用 PL/SQL 过程读取订单状态并由 LLM 生成客户说明的支持类流程",
+    "将医疗、政策、欺诈等多路审查提示组合为并行分支的审核场景",
+    "工单分类后按计费、安全或技术支持分支路由，含未匹配兜底分支的场景"
+   ]
+  },
+  "sha": "51465e5c270e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81d1e1272884": {
+  "identity": {
+   "one_liner": "基于 Telegram 机器人的 Standoff 2 游戏饰品 P2P 交易平台与管理后台",
+   "review": "该项目为 Standoff 2 游戏资产（皮肤、贴纸、收藏品）提供 P2P 交易服务，由 Aiogram 3 机器人与 FastAPI 管理后台组成，使用 async SQLAlchemy 2.0 + PostgreSQL。买卖双方通过匿名聊天代理沟通直至确认成交，公告通过 Telegram Stars 付费推广，管理端支持审核、封禁与广播管理。安装需克隆仓库、配置 .env、执行 Alembic 迁移后以 python -m src.main 同时启动机器人与后台。",
+   "highlights": [
+    "匿名聊天代理在买卖双方之间转发消息，确认成交前不暴露 Telegram 用户名",
+    "通过 Telegram Stars 实现公告推广付费，并提供分级推荐系统（含反欺诈检查）",
+    "包含 65 个自动化测试，覆盖推荐循环、交易生命周期、目录校验与速率限制"
+   ],
+   "use_cases": [
+    "运营 Standoff 2 饰品的玩家间交易频道与市场",
+    "需要 Web 后台对商品列表进行审核、封禁与广播管理的社区管理员",
+    "需要通过 Telegram Stars 进行公告付费推广与置顶展示的卖方"
+   ]
+  },
+  "sha": "81d1e1272884",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b65a29ec020": {
+  "identity": {
+   "one_liner": "基于 SQLancer 的黑盒测试框架，通过数据感知生成与两阶段代价-运行时 oracle 检测优化器性能缺陷。",
+   "review": "PUFFER 是构建在 SQLancer 上的自动化黑盒测试框架，面向 MySQL、MariaDB、TiDB、CockroachDB、OceanBase 等关系型与分布式数据库，检测查询优化器引发的性能问题。其核心机制包括数据感知测试用例生成（含 PDG-IR 中间表示支持确定性扩展）与两阶段性能 oracle：Stage I 基于 EXPLAIN 的代价-运行时筛选，Stage II 进行 L1/L2 去重聚类与 L3 规模放大验证。README 报告 58 个 issue、53 个已确认或修复。运行需 Java 11+/Maven（wetune worker 需 Java 17+）、Python 3.9+ 及目标 DBMS 实例，也提供预编译包和 Docker Compose 快速启动。",
+   "highlights": [
+    "提供数据感知测试用例生成，支持多种单列分布、表内依赖与表间关系的紧凑数据实例，并经 PDG-IR 实现 s=1 到 s=10 的确定性扩展",
+    "实现两阶段性能 oracle：Stage I 用 EXPLAIN 代价-运行时网格筛选候选，Stage II 完成 L1/L2 去重聚类与 L3 1×/10× 交错回放验证",
+    "内置 650 条 SMT 验证的 WeTune 静态等价改写规则与 DBMS 原生优化器 hint 两种等价查询变体生成方式"
+   ],
+   "use_cases": [
+    "对 MySQL、MariaDB、TiDB、CockroachDB、OceanBase 等目标 DBMS 开展优化器性能缺陷的自动化检测",
+    "数据库测试研究人员复现论文实验（提供 ARTIFACT_EVALUATION.md 与 paper_case_studies 案例数据）",
+    "无本地环境时通过 Docker Compose 快速启动对 mysql:9.7.1 的完整 Stage I/II 流水线演示"
+   ]
+  },
+  "sha": "6b65a29ec020",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a95e57314a5f": {
+  "identity": {
+   "one_liner": "GORM 的 openGauss 方言驱动，基于 go-opengauss 纯 Go wire 协议实现",
+   "review": "gorm-opengauss 为 GORM 提供 openGauss 方言（dialector），底层使用 go-opengauss 驱动，纯 Go 实现、无需 CGO。启动时读取服务器版本与兼容模式，B 模式下将 upsert 重写为 ON DUPLICATE KEY UPDATE。当前 M1 状态，验证限于 openGauss 7.x 与 B 兼容模式；6.x/5.x 及其他模式属 M2 待办。内置 Bytea 值类型处理二进制，标识符统一加双引号并限制 63 字节截断。",
+   "highlights": [
+    "提供 New/Open 两种构造方式，支持 DSN 或外部 gorm.ConnPool（不关闭、不改动既有连接池）",
+    "启动探测服务器版本与兼容模式；B 模式下将 clause.OnConflict 重写为 ON DUPLICATE KEY UPDATE，Where/TargetWhere 等不支持项返回 errUpsertUnsupported",
+    "标识符统一双引号，默认 NamingStrategy 设置 IdentifierMaxLength=63，长名在 Go 侧一致截断"
+   ],
+   "use_cases": [
+    "Go 项目需通过 GORM 访问 openGauss 7.x 数据库",
+    "在 B 兼容（dolphin/MySQL）模式数据库中使用 upsert 与迁移",
+    "复用已有 database/sql 连接池接入 GORM，或需向量列（vector）文本读写场景"
+   ]
+  },
+  "sha": "a95e57314a5f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

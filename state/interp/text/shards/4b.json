@@ -3241,5 +3241,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cf1a53e2afcf": {
+  "identity": {
+   "one_liner": "开放车辆数据集：覆盖6类车型的品牌与车款目录，含每国证据与热度",
+   "review": "VehiclesDB 是一份 CC-BY 4.0 开放数据集，收录 16,439 个车款、977 个品牌，覆盖轿车、摩托车、助力车、厢式车、卡车、客车六类，数据来自 18 个国家的官方车辆登记或型式认证来源，通过双独立来源核对合并。适用于零件目录、二手车市场、预约表单等场景。数据以 CSV、Parquet、JSON、SQLite 及 Ruby gem 分发，id 永久稳定，缺少本地车辆目录的市场亦可使用。",
+   "highlights": [
+    "提供 CSV、Parquet、JSON、SQLite 文件与 Ruby gem 多种分发格式，可载入 Postgres/MySQL/DuckDB/pandas",
+    "每个车款有稳定 id（kind/make_slug/model_slug），重命名通过 former_ids 别名保留，CSV 列自 2026.07.2 起只追加不重命名",
+    "收录 18 个国家官方来源的每国证据（registration 或 approval）及热度十分位数据，清单计数由 manifest.json 自动生成"
+   ],
+   "use_cases": [
+    "带兼容性筛选的零件目录，以 (kind, make_slug, model_slug) 作为外键",
+    "车辆交易市场、维修/预约表单、车队与车牌应用",
+    "无本地车辆目录的市场中做品牌-车款选择器（可经 jsDelivr CDN 运行时加载或 SQLite 内嵌）"
+   ]
+  },
+  "sha": "cf1a53e2afcf",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e4765811ab6": {
+  "identity": {
+   "one_liner": "基于纯 Markdown 与 SQLite FTS5 的本地可搜索知识库工具，面向 AI 编码代理与个人笔记",
+   "review": "skb 将 Markdown 笔记与决策记录索引进 SQLite FTS5，提供 BM25 关键词检索、[[wikilink]] 图与可选本地嵌入（Ollama）的混合搜索，结果精确到文件与行号，并支持 --json 输出供 Claude Code、Cursor 等编码代理跨会话记忆。零运行时依赖、完全离线，可直接指向已有 Obsidian vault 或 docs 目录且不重写原文件；删除 .kb/ 目录即可移除索引。仓库另含 gwi 质量门、evr 签名胶囊及 JEPA、训练等可选子系统。",
+   "highlights": [
+    "捕获带时间戳的决策记录到 04-episodic/，检索返回匹配文件路径与行号，支持 --json 供 AI 代理调用",
+    "混合检索：SQLite FTS5 BM25 + 1-hop wikilink 图传播 + 可选 768 维 Ollama 嵌入与 RRF 融合",
+    "零 Python 运行时依赖（3.10+ 标准库 + SQLite FTS5），本地 Web dashboard 可浏览 wikilink 知识图谱并导出单文件 HTML"
+   ],
+   "use_cases": [
+    "让 Claude Code、Cursor、OpenCode、Codex 等编码代理通过三行 AGENTS.md 片段跨会话读取与记录项目决策",
+    "为已有 Obsidian vault 或 docs/ 目录建立离线全文索引",
+    "通过本地 Ollama/OpenAI 兼容 LLM 对笔记库提问并附带文件引用（skb ask）"
+   ]
+  },
+  "sha": "6e4765811ab6",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8343040d2150": {
+  "identity": {
+   "one_liner": "本地 AI 会话日志与 MCP 流量的离线密钥扫描与拦截工具",
+   "review": "leaktap 用 Rust 编写，扫描本地 AI 编码工具（Claude Code、Codex、Cursor 等）的会话日志、SQLite -wal 文件、MCP 配置和插件中的 API 密钥、私钥、数据库连接串等敏感信息，也可包裹 claude/codex/agy 等实时会话，剥离无关 shell 密钥并检查 MCP 工具流量。默认离线零网络请求，支持 --ci、SARIF 输出和 .leaktap.toml 策略文件。用户态运行，不解密 TLS，无法拦截绕过代理的流量，密钥泄露后仍需轮换。",
+   "highlights": [
+    "离线扫描 ~/.claude、~/.codex、~/.cursor 等本地日志、SQLite -wal 页、MCP 配置和插件，识别 Base64/gzip/hex/UTF-16 编码的密钥",
+    "可包裹 claude、codex、agy 会话，剥离无关 shell 密钥，经本地回环代理检查提示词与 MCP tools/call 流量",
+    "提供 4 标签终端 UI、SARIF 输出、.leaktap.toml 策略与 allowlist；scan/clean 默认零网络请求，无遥测"
+   ],
+   "use_cases": [
+    "审计本机 AI 编码工具历史会话日志与 SQLite 状态文件中残留的密钥",
+    "CI 中以 --ci 与 --policy-git-ref 对 PR 分支强制执行密钥检测策略",
+    "包裹单个 MCP 服务器（leaktap tap）以剥离环境变量密钥并检查工具流量"
+   ]
+  },
+  "sha": "8343040d2150",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "643e22751135": {
+  "identity": {
+   "one_liner": "开源文档转报告平台：分析师定义工作流，生成带页码溯源的草稿报告",
+   "review": "Inia AI 将一组文档转换为书面报告：分析师用管理端工作流编辑器设计流程，用户在 Vue 前端上传文档并运行，产出数字可链接到原文页面的草稿报告。面向信贷风险、财务分析等文档分析场景。通过 Docker 一条命令启动三个组件（API/管理端、Vue 应用、沙箱 Agent 运行时）加一个 PostgreSQL 数据库，模型调用依赖 Anthropic API key 或 Amazon Bedrock。默认仅本机 HTTP，跨机器访问需自行加 TLS 代理。",
+   "highlights": [
+    "工作流由分析师一次性设计，每个新案例上传文档即可运行生成草稿报告，报告中的数字链接到陈述该数字的页面",
+    "一条 docker compose 命令构建并启动平台/Vue 应用/Agent 沙箱运行时三个组件与一个 PostgreSQL 数据库，支持 Anthropic API 或 Amazon Bedrock 调用 Claude",
+    "开放构建全部采用 Apache License 2.0；完整版额外提供报告验证与回归测试、文档预筛、匿名化及调优工作流模板库"
+   ],
+   "use_cases": [
+    "信贷风险与财务分析等需要从成套文档生成可溯源数字报告的重复性工作",
+    "需要自托管并让用户上传文档、运行工作流、阅读报告的团队",
+    "希望以托管服务方式按次付费运行工作流、免安装的用户（app.inia.ai，按 credits 计费）"
+   ]
+  },
+  "sha": "643e22751135",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06677104e3eb": {
+  "identity": {
+   "one_liner": "面向 GaussDB/openGauss C++ 内核的修复后同类 Bug 排查 AI Agent 技能",
+   "review": "这是一个供 AI Agent 使用的技能包，用于在 GaussDB/openGauss 内核中基于已修复 Bug 的根因（RCA）排查语义变体同类问题。输入为修复后 commit、pre-commit diff 或未修复的代码位置，经 5 阶段多 Agent 流水线分析，包含不变量漂移校验、SARIF 2.1.0 CI 导出。安装仅需复制目录到 Agent 技能路径，Stage 0 仅依赖 Python 3 标准库。适用于数据库内核开发与维护团队。",
+   "highlights": [
+    "输入支持三种形式：post-fix commit SHA、pre-commit --diff 补丁文件、未修复代码的 --location 位置加根因描述",
+    "五阶段多 Agent 流水线包含平衡多文件 diff 提取、1 跳跨模块对称族分析、verify-invariants 不变量漂移校验，以及 SARIF 2.1.0 导出",
+    "Stage 0 与单元测试仅依赖 Python 3 标准库，无第三方依赖；可选配置 clangd-mcp 与 SQL 沙箱实例（GAUSS_SANDBOX_* 环境变量）进行复现验证"
+   ],
+   "use_cases": [
+    "内核团队修复一个 Bug 后，在同一仓库中排查变量改名、并行引擎、多阶段 DDL 顺序等语义变体的同类缺陷",
+    "编写补丁前（仅有根因定位）先行排查同类问题与修复边界",
+    "将排查结果以 SARIF 2.1.0 接入 CI 流程，并对 SQL 可触发的 P1 发现通过沙箱实例复现升级为已验证结论"
+   ]
+  },
+  "sha": "06677104e3eb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3326,5 +3326,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "26c62f5adeb1": {
+  "identity": {
+   "one_liner": "Minion 是面向 Perl 的任务队列，基于 Mojolicious 与多后端",
+   "review": "Minion 是 Perl 语言的任务队列（另有 Node.js 版本），用于在 Web 应用请求/响应生命周期之外的后台进程中处理耗时或计算密集型任务。它以 Mojolicious 插件形式接入，依赖 PostgreSQL 等后端存储，通过启动独立的 worker 进程运行任务。管理界面为 Vue.js 应用，构建产物已提交至仓库，安装时不需要 Node.js。",
+   "highlights": [
+    "支持多命名队列、优先级、延迟任务、cron 式周期任务、任务依赖与重试退避",
+    "支持分布式 worker、并行处理、自动伸缩、速率限制与唯一任务",
+    "提供 Mojolicious 管理界面，后端支持 PostgreSQL 等多种存储"
+   ],
+   "use_cases": [
+    "在 Web 应用后台处理图片缩放、垃圾信息过滤、HTTP 下载、打包文件等耗时任务",
+    "使用 cron 式周期任务定时执行作业",
+    "以多个分布式/并行 worker 处理计算密集型任务并查看任务进度、结果与统计"
+   ]
+  },
+  "sha": "26c62f5adeb1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbcc7ac24430": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 Apache Flink 连接器，提供 DataStream 与 Table API 两种写入方式",
+   "review": "这是由 ClickHouse 团队维护的 Apache Flink 官方连接器，用于将 Flink 作业的数据写入 ClickHouse。支持 DataStream API 与 Table API / Flink SQL（仅 insert，不支持 update/delete）。它提供 Maven 依赖接入、批量与重试等 sink 参数配置，并在作业提交阶段对 Flink schema 与目标表列类型做校验。最新版本要求 Java 17+，旧线（Flink 1.17–1.20）要求 Java 11+。",
+   "highlights": [
+    "支持 DataStream API 与 Table API / Flink SQL 两种接入方式，SQL sink 为 insert-only",
+    "提供批量刷新（行数/字节/间隔）、in-flight 请求、重试与失败策略等 sink 配置项",
+    "在规划阶段读取目标表真实列类型并校验 Flink schema，类型错误在提交时报错"
+   ],
+   "use_cases": [
+    "将 Flink DataStream 或 Flink SQL 的计算结果持续写入 ClickHouse 表",
+    "需要按名称匹配列、支持 INSERT 列清单与服务器端 DEFAULT 填充的流式插入场景",
+    "借助 ReplacingMergeTree/AggregatingMergeTree 配合 FINAL/argMax 实现 upsert 风格写入的管道"
+   ]
+  },
+  "sha": "dbcc7ac24430",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88a88f3dfafe": {
+  "identity": {
+   "one_liner": "基于 Pi 引擎的自托管文件优先个人 AI 助手",
+   "review": "Memora 是一个自托管的个人 AI 助手，构建于 Pi 代理引擎之上，提供持久化会话、Markdown 第二大脑、需人工审批的记忆收件箱、项目、定时自动化、网络检索与 Telegram 集成。当前版本 v0.3.1，恢复/更新/回滚验证仍在进行，默认面向本地/LAN 部署，公开暴露需 HTTPS 与反向代理。安装需 Node.js 24 与 pnpm，经 git clone 后 pnpm install/dev 即可运行。",
+   "highlights": [
+    "以 Markdown 为权威数据源，配可重建的 SQLite/FTS5 索引，支持可选本地嵌入的语义与混合检索",
+    "记忆默认需显式审批，支持定时自动化（cron/时区、运行历史）及可选 MCP 访问",
+    "后台会话不随浏览器关闭而中断，自动化结果可在浏览器关闭时送达 Telegram；支持加密备份与一键更新"
+   ],
+   "use_cases": [
+    "Homelab/本地局域网部署的个人知识管理与 AI 对话场景",
+    "需要定时执行任务并将结果推送至 Telegram 的自动化场景",
+    "需要离线可读 Markdown 记忆与加密备份的个人数据自托管场景"
+   ]
+  },
+  "sha": "88a88f3dfafe",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3046,5 +3046,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "014f06a26f10": {
+  "identity": {
+   "one_liner": "基于 Preact+Hono+SQLite 的开源自托管任务与事项追踪器",
+   "review": "OpenTodo 是一个 MIT 协议下开源的 issue 追踪应用，属 Clawnify v1 库的内部应用模板。提供事项、项目、彩色标签、评论、状态工作流管理，前端 Preact+Vite，后端 Hono，数据存于本地 SQLite，首启自动建表。提供完整 REST API，支持浏览器自动化用的 ?agent 模式界面，也可经 Clawnify 连接器从 MCP 兼容 AI 聊天中访问。",
+   "highlights": [
+    "双模式 UI：人类界面支持点击编辑与折叠分组，?agent 模式提供显式按钮、大点击目标与 aria-label，用于浏览器自动化",
+    "数据模型含 issues、projects、labels、comments 多表，标识符如 TASK-1 经 _meta 表自增生成",
+    "提供覆盖事项、项目、标签的 REST API，支持分页、去抖搜索与按状态分组"
+   ],
+   "use_cases": [
+    "自托管搭建团队任务/缺陷追踪面板",
+    "作为项目管理类 SaaS 应用的二次开发基础",
+    "经 MCP 连接器让 AI 聊天客户端操作任务数据"
+   ]
+  },
+  "sha": "014f06a26f10",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fae4c7465063": {
+  "identity": {
+   "one_liner": "为 PostgreSQL 暴露 xxHash 0.8.4 全部四种变体的扩展",
+   "review": "pg_xxhash 是一个 PostgreSQL 扩展，将 xxHash 0.8.4 参考实现内联编译进扩展，提供 XXH32、XXH64、XXH3-64、XXH3-128 四种变体的 SQL 函数，接受 text 与 bytea 输入，支持 seed 与 XXH3 secret，函数标记为 IMMUTABLE STRICT PARALLEL SAFE。适用于需要在 SQL 中计算非加密哈希的 PostgreSQL 14–19 用户。注意 README 明确说明 xxHash 为非加密哈希，不可用于签名、密码存储等需要抗攻击性的用途。",
+   "highlights": [
+    "提供 XXH32、XXH64、XXH3-64、XXH3-128（别名 xxh128）四种变体，输入支持 text 和 bytea，部分函数支持 bigint seed 与至少 136 字节的 XXH3 secret",
+    "无 b 后缀的函数返回小写十六进制文本，带 b 后缀的返回大端序 bytea，在小端与大端系统上结果一致；使用 XXH_INLINE_ALL，无需外部 libxxhash",
+    "通过 PGXS 构建，支持 PostgreSQL 14–19，提供基于 postgres:19-alpine3.24 的 Dockerfile，代码采用 MIT 许可"
+   ],
+   "use_cases": [
+    "在 SQL 查询中对 text 或 bytea 数据计算 xxHash 摘要，包括需要自定义 seed 或 secret 的场景",
+    "对包含二进制数据或嵌入式 NUL 字节的 bytea 输入进行哈希",
+    "需要哈希函数具备 IMMUTABLE PARALLEL SAFE 属性的 PostgreSQL 查询环境（PostgreSQL 14–19）"
+   ]
+  },
+  "sha": "fae4c7465063",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3353,5 +3353,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0f1c108cc101": {
+  "identity": {
+   "one_liner": "基于 Git 规范与 MCP 协议的 AI 研发跨会话记忆管理服务",
+   "review": "该项目为使用 Claude Code、Codex、Cursor 等工具的团队提供本地/共享的记忆服务：项目规范经 AGENTS.md 随 Git 版本化，排障与设计笔记存入基于 Basic Memory 的 MCP 服务，每篇笔记绑定源码路径与方法名等代码锚点，并附 [probe]/[verify] 剧本。检索采用 SQLite FTS5 BM25 与本地 BGE 中文向量混合方式，笔记含 draft/verified/stale/promoted 四种状态。服务端需 Docker Compose 或 uv 运行三个组件，许可证为 MIT。",
+   "highlights": [
+    "通过 Streamable HTTP MCP 服务端（:8000/mcp）供多工具按需读写笔记，笔记按 repository 元数据隔离",
+    "提供 BM25 与 bge-small-zh-v1.5 本地向量混合检索，CLI 支持三级锚点漂移巡检（CLEAN/MODIFIED_SAFE/DRIFTED）",
+    "内置中英双语 CLI（anchored-memory/cmem），客户端命令仅依赖 Python 标准库，Docker Compose 一键启动含 MkDocs 知识站"
+   ],
+   "use_cases": [
+    "多微服务仓库团队需要在 AI 会话间沉淀与复用排障经验和设计笔记",
+    "代码重构后需批量校验 AI 记忆笔记中代码锚点是否漂移（含 CI 离线巡检）",
+    "需要将 MCP 笔记同步发布为 MkDocs 网页供成员浏览器查阅"
+   ]
+  },
+  "sha": "0f1c108cc101",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7376f66fd6ac": {
+  "identity": {
+   "one_liner": "基于 signal-cli 的 MCP 服务器与 CLI，将 Signal 消息存入本地 SQLite 并提供搜索与 80+ 工具。",
+   "review": "signal-mcp 是构建在非官方客户端 signal-cli 之上的 MCP 服务器和命令行工具，以链接设备方式接入已有 Signal 账户，将消息（含手机发出的消息）存入本地 SQLite，提供全文搜索、会话分页、群组/投票/@提及解析、定时发送、CSV 导出等能力，并支持导入 Signal Desktop 历史。数据仅存于本机，守护进程只监听 localhost。依赖 Python 3.12+ 与 signal-cli 0.13+（推荐 0.14.9+）。适合想让 MCP 客户端（如 Claude Code、Claude Desktop）读取和操作个人 Signal 消息的用户；作者说明 Signal 不支持非官方客户端，使用需自担风险。",
+   "highlights": [
+    "提供 80+ 工具，覆盖读取、搜索、发送、回复、反应、编辑、删除、群组管理、定时消息与 CSV 导出",
+    "基于 SQLite + FTS5 的本地全文搜索，可按发送者和日期范围过滤，并支持导入 Signal Desktop 完整历史",
+    "提供只读模式（SIGNAL_MCP_READONLY=1）、文件发送白名单限制、破坏性操作需 confirm，守护进程仅监听 localhost"
+   ],
+   "use_cases": [
+    "让 AI 助手总结群聊、检索历史消息中的具体信息（如会议时间、待办事项）",
+    "通过自然语言或 CLI 执行发送、回复、创建投票、定时提醒等消息操作",
+    "在不受信任的 MCP 客户端上以只读模式查看与导出消息，避免写操作"
+   ]
+  },
+  "sha": "7376f66fd6ac",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

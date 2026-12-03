@@ -3395,5 +3395,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a9a7199964c": {
+  "identity": {
+   "one_liner": "基于 DuckDB 列式存储的 Postgres 只读副本，用 Postgres 协议对外提供 SQL 查询。",
+   "review": "Mason 是一个运行于 Node.js 的进程，从 Postgres 选择性同步表与列到本地列式存储，并将收到的 Postgres 查询改写后在 DuckDB 引擎上执行，供 Postgres 客户端、BI 工具或 AI 代理连接。同步方式支持 off、poll（间隔 1 秒到 24 小时）和逻辑复制；逻辑复制要求 wal_level=logical 并需主键。对源库只读，通过 mason/roles.yml 按表、列、行做访问控制。安装需 Node 22.13+，通过 npm 提供的 CLI 使用。",
+   "highlights": [
+    "将 Postgres 查询改写后在 DuckDB 列式引擎上执行，支持 COUNT、SUM、GROUP BY 等分析型查询",
+    "提供三种表同步方式：off（手动 mason sync）、poll（可设 1s–24h 间隔）、logical replication（经复制槽读取变更日志）",
+    "通过 Postgres 协议对外服务，支持基于角色的访问控制（按表/列/行），每用户独立账号，原生支持 MCP"
+   ],
+   "use_cases": [
+    "为 BI 工具（如 Metabase）提供分析查询端点，将报表查询从生产 Postgres 分流到本地列式副本",
+    "为 AI 代理提供受 RBAC 限制的 SQL 或 MCP 数据访问，每查询记录日志",
+    "在无法或不想在源库建索引/副本的场景下，以轮询或逻辑复制方式维护可查询的数据快照"
+   ]
+  },
+  "sha": "7a9a7199964c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bef8d34c0e18": {
+  "identity": {
+   "one_liner": "纯 C# 实现的 SQLite 兼容嵌入式 SQL 数据库引擎",
+   "review": "OneLite 是一个用 C# 基于基类库（无原生代码）编写的 SQLite 兼容嵌入式 SQL 数据库，目标是在文件格式、SQL 语义、C API 语义和文件级扩展四层与 SQLite 保持一致。仓库说明其为净室实现，依据 SQLite 公开文档与 sqlite3 shell 行为编写，未读取 SQLite 源码。项目包含 ADO.NET provider、EF Core 适配器与 onelite CLI，版本 1.0.0，README 列出已知的性能差距和两个已撤下的缺陷版本。",
+   "highlights": [
+    "双向读写 SQLite 的数据库、回滚日志、WAL 和共享内存文件，可与 sqlite3 进程并行使用",
+    "支持 FTS3/4/5、R*Tree，提供 SQLCipher-4 兼容加密和可选的行级 BEGIN CONCURRENT 并发写入",
+    "无第三方依赖，可在裁剪、NativeAOT 和浏览器（WASM）环境运行，采用 MIT 或 Apache-2.0 双许可"
+   ],
+   "use_cases": [
+    "在 .NET（含 NativeAOT 或浏览器 WASM）应用中嵌入 SQL 数据库并读写标准 SQLite 文件",
+    "通过 Microsoft.Data.Sqlite/EF Core 适配器或 ADO.NET provider 接入现有 .NET 数据访问代码",
+    "需要 SQLCipher-4 兼容加密或基于标准 WAL 文件的并发写入（BEGIN CONCURRENT）的场景"
+   ]
+  },
+  "sha": "bef8d34c0e18",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

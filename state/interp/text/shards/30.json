@@ -3471,5 +3471,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "dc9dd797c4bc": {
+  "identity": {
+   "one_liner": "数据仓库分析工作区，人机协作查询数据库并生成报告",
+   "review": "Dory 是一个数据 SQL 工作区，供人与 AI Agent 共同分析数据库：内置 SQL 编辑器、模式关系图与结果图表导出，Agent 可基于项目知识库中的指标定义执行查询并撰写报告，通过 MCP 接口向 Codex CLI、Claude Code 等客户端开放已配置的数据库连接。支持 macOS（Homebrew/安装包）与 Windows 桌面版，也可用 Docker Compose 自托管；Agent 执行的 SQL 为只读。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持 ClickHouse（深度集成，含慢查询监控与用户/角色管理）、PostgreSQL、MySQL、SQLite、DuckDB、Snowflake 等 12 种数据库连接",
+    "提供 MCP 服务端，外部 Agent（Codex CLI、Claude Code 等）可探索模式、读取已保存查询并执行只读 SQL",
+    "桌面版本地存储工作区数据，支持 Docker Compose 自托管，可配置 OpenAI、Anthropic、Gemini、Qwen 等 AI 提供商"
+   ],
+   "use_cases": [
+    "团队需要将指标定义沉淀到知识库，让 Agent 按统一口径查询并生成可复用的分析报告",
+    "需要通过 MCP 让 Claude Code、Codex CLI 等客户端复用已有数据库连接执行查询",
+    "需对 ClickHouse 集群进行查询监控和权限管理，同时在 SQL 编辑器中日常写查询"
+   ]
+  },
+  "sha": "dc9dd797c4bc",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4ebedcb3f85b": {
+  "identity": {
+   "one_liner": "基于LLM的自然语言转SQL数据分析台，上传数据后问答并返回表格、图表与SQL",
+   "review": "SIFT 是一个 Web 应用，面向不熟悉 SQL 的业务团队：上传 CSV/Excel/SQL 文件后，用印尼语或英语提问，返回结果表格、自动图表和可复制的 SQL。后端 FastAPI + PostgreSQL（Supabase），前端 React + Vite；LLM 使用 Groq 并备 Gemini 兜底，LLM 仅接收表结构不接触数据内容。数据变更需二次确认执行，无 WHERE 的 UPDATE/DELETE 被拒绝，DDL 被屏蔽；每账号使用独立 schema 隔离，默认每日 15 次提问配额，查询超时 60 秒，Vercel 部署时单文件上传上限 4 MB。",
+   "highlights": [
+    "支持上传 CSV/Excel/SQL 文件，用自然语言提问并返回表格、图表与可复制的 SQL",
+    "数据变更采用两步确认机制，拒绝无 WHERE 的 UPDATE/DELETE，屏蔽 DROP/ALTER/TRUNCATE 等 DDL 命令",
+    "每账号一个独立 PostgreSQL schema（ws_<24 hex>）实现数据隔离，LLM 仅获取表结构而非数据内容"
+   ],
+   "use_cases": [
+    "业务分析人员对 Excel/CSV 数据提问，获取表格与图表而无需编写 SQL",
+    "IT 团队向业务方提供自助查询工具，同时通过配额、rate limit 与 schema 隔离管理数据访问",
+    "数据管理员执行更新类操作前先审阅系统生成的 SQL 草案再确认执行"
+   ]
+  },
+  "sha": "4ebedcb3f85b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a70626fe8ed": {
+  "identity": {
+   "one_liner": "Bash 脚本封装 TiDB BR 定时全量备份到 NAS 或 S3，含保留清理与日志",
+   "review": "这是一个用 Bash 调用 TiDB BR `backup full` 的定时备份脚本，面向自维护 TiDB 集群备份的运维人员。支持 NAS（local:// 共享卷）和 S3（含 MinIO 等兼容服务）两种存储目标，每次运行使用独立路径，按 RETENTION_DAYS 默认 7 天清理过期备份，仅在 backupmeta 校验通过后清理。依赖与集群版本匹配的 BR、AWS CLI v2，需自行配置 cron 调度。",
+   "highlights": [
+    "支持 NAS 与 S3（含 S3 兼容服务）两种备份目标，每次运行使用独立备份路径或 S3 前缀",
+    "备份成功校验 backupmeta 后按保留天数清理过期备份，失败时跳过清理并保留登记标记供后续重试",
+    "通过 flock 防止同一日志目录任务重叠执行，退出码区分成功（0）与重复运行（75），日志分 backup.log、br.log、console.log"
+   ],
+   "use_cases": [
+    "为 TiDB 集群配置每日 cron 定时全量备份",
+    "将备份写入挂载的 NAS 共享卷或 S3/MinIO 桶并自动化过期清理",
+    "集群启用 mTLS 或 BR/TiKV 使用 IAM 角色等需要自定义凭据配置的备份场景"
+   ]
+  },
+  "sha": "7a70626fe8ed",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

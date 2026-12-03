@@ -3850,5 +3850,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "838d9f82de97": {
+  "identity": {
+   "one_liner": "离线漏洞数据库与包搜索库，将多源公告转为 CVE 5.2 存入 SQLite",
+   "review": "vdb 从 AppThreat vuln-list、OSV、NVD 和 GitHub 下载公告，转换为 CVE 5.2 模式并存入 SQLite，建立 purl/vers 索引，支持按 purl、CPE 或 git URL 离线查询，查询全程无网络访问。主要供 owasp-dep-scan 作为库使用，CLI 用于直接测试与探索；v7 与 v6 数据库不兼容。可通过 pip 安装，用 vdb db 命令做分阶段、校验、原子替换的刷新。",
+   "highlights": [
+    "合并多上游数据源（vuln-list、OSV、NVD、GitHub），同一 CVE 的不同受影响范围取并集查询",
+    "数据以 CVE 5.2 记录和 purl/vers 定位符存储，.vdb7 文件为普通 SQLite 数据库，可脱离本库读取",
+    "覆盖约 18 种以上 Linux 发行版 feed，支持 NVD 起始年份、OSV feed 包含/排除等环境变量控制"
+   ],
+   "use_cases": [
+    "CI/CD 中依赖扫描（SCA）工具的离线漏洞数据源，如配合 owasp-dep-scan 使用",
+    "无网络环境下的漏洞批量查询，按 purl、CPE 或 git URL 检索受影响版本范围",
+    "自建漏洞数据库：通过自有 CI 构建并发布符合自身环境范围与保留窗口的分片镜像"
+   ]
+  },
+  "sha": "838d9f82de97",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "137d30020d98": {
+  "identity": {
+   "one_liner": "Oracle APEX 团队开源的图标字体库，基于 fa 前缀的线条图标集。",
+   "review": "Font APEX 是面向 Oracle APEX 与 Universal Theme 的图标字体库，包含 16x16 与 32x32 两套网格重绘的图标、41 种修饰符和 254 个旗帜图标。通过链接 CSS 并使用 fa 前缀类名即可显示图标，字体采用 WOFF2 格式，字体部分采用 SIL OFL 1.1 许可证发布。",
+   "highlights": [
+    "提供 16x16 小图标与 32x32 大图标两套字形，通过 fa-lg 修饰类切换",
+    "包含 41 个修饰符和 254 个国家/地区旗帜类，并支持 RTL 布局的方向镜像图标",
+    "沿用 fa 类名前缀，CSS 引入即可使用，字体以 WOFF2 格式分发"
+   ],
+   "use_cases": [
+    "Oracle APEX 应用及 Universal Theme 页面中的按钮、菜单、卡片等界面图标展示",
+    "需要国家/地区旗帜图标的界面，配合 role/aria-label 实现可访问性标注",
+    "包含右到左（RTL）文字方向的页面，需要方向类图标自动镜像"
+   ]
+  },
+  "sha": "137d30020d98",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3db9161f24f8": {
+  "identity": {
+   "one_liner": "单进程 Rust 守护进程的 JSON 文档数据库，面向小型虚拟机与边缘设备",
+   "review": "NonoDB 是一个用 Rust 编写的 JSON 文档数据库守护进程，基于 LMDB 存储，面向 512 MB–2 GB 内存的小型虚拟机和边缘设备。它在单个进程中提供文档 CRUD、SQL、BM25 全文/模糊/向量搜索、图遍历、时间序列和事件流等能力，支持 MongoDB 风格查询和可选的 MongoDB wire 协议端点，官方 PyMongo/Node/Go 驱动可直接连接，MIT 协议授权。SQL 不支持 join 与跨集合事务；流功能不含分区和 exactly-once 语义。",
+   "highlights": [
+    "单个 Rust 二进制提供文档、SQL、BM25/模糊/向量搜索、图遍历、时间序列与持久化事件流；README 实测约 5 MB 空闲内存（100 万文档加三个索引）",
+    "支持 MongoDB 风格过滤器与可选 wire 协议端点，兼容官方 PyMongo、Node.js、Go 驱动；内置浏览器 GUI 管理文档、SQL、备份与凭证",
+    "提供加密备份、主从复制与故障转移、数据库分支克隆、租户级加密、文档版本历史和 TTL 功能"
+   ],
+   "use_cases": [
+    "512 MB–2 GB 内存的虚拟机或边缘设备上运行需要 JSON 文档存储的小型应用",
+    "需要同时使用文档查询、全文搜索、向量搜索等能力但不想部署多个数据库服务的单机场景",
+    "用官方 MongoDB 驱动连接本地轻量数据库、或需要用 Redis Streams 风格事件队列的工作负载"
+   ]
+  },
+  "sha": "3db9161f24f8",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9bd6dea95ee9": {
+  "identity": {
+   "one_liner": "单二进制 Rust 控制面板，管理 Meshtastic 与 MeshCore 网状电台",
+   "review": "meshctl 是一个用 Rust 编写的网状电台控制面板，支持 Meshtastic 和 MeshCore。守护进程 meshctld 持续连接电台，将收到的数据存入 SQLite，并从同一二进制提供 Web 界面和 API。面向需要在服务器、容器、桌面或手机上运行电台管理的用户。支持网络、USB 串口和蓝牙连接电台，提供聊天记录、地图显示、路由追踪和自动回复等功能。README 明确警示 1.0 前接口、API 和数据库结构可能变更，且电台一次只能服务一个客户端。",
+   "highlights": [
+    "单个二进制同时提供 Web 界面、API 和命令行客户端 meshctl，数据存储于 SQLite，可在树莓派或路由器上运行",
+    "支持 Meshtastic 与 MeshCore 并行管理，电台可通过网络（TCP）、串口设备或蓝牙连接，可配置自动回复、通知和路由追踪",
+    "提供多种运行形态：Linux/macOS 静态二进制、Windows/Linux 桌面应用（含 Flatpak）、Android APK、容器镜像（amd64/arm64）以及手机浏览器 PWA"
+   ],
+   "use_cases": [
+    "在树莓派、服务器或容器中 24 小时持续监听多个网状电台，保存聊天历史和收听记录",
+    "通过 Web 面板或命令行管理电台配置（身份、角色、频道、LoRa 设置），在地图上查看网格节点和路由",
+    "通过 Android 应用或手机浏览器 PWA 远程聊天并接收通知，或通过 SSH 上的 CLI 从脚本查询电台数据（支持 JSON 输出）"
+   ]
+  },
+  "sha": "9bd6dea95ee9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d776c3ea7f9": {
+  "identity": {
+   "one_liner": "离线学习数据结构与算法的 Electron 桌面应用，内置本地 Python 评测器。",
+   "review": "该应用面向网络不稳定环境的学生，把数据结构与算法课程、题目列表和本地评测器装在本机运行：Electron 前端加载静态页面，Express 后端使用 SQLite 存储用户、题目与提交并通过 JWT 鉴权，评测器以测试用例对比 Python 输出。项目为 2023 年 4 月黑客松的四人团队作品，README 明确说明它是未完成的原型，36 节课程仅 6 节有内容，应用内提交功能不可用。",
+   "highlights": [
+    "提供学习路径、题目列表与本地评测器，全部可在无网络环境下运行",
+    "后端为 Express API 加 SQLite 数据库，注册时签发 JWT，前端通过 http://localhost:8000/v1 调用",
+    "评测器对指定题目运行 Python 文件，从 stdin 传入 input.in 并与 output.out 对比"
+   ],
+   "use_cases": [
+    "在网络不可靠或离线环境中学习和练习数据结构与算法",
+    "查看评测器实现方式：运行本地 Python 提交并按测试用例判题",
+    "学习 Electron 前端与 Express/SQLite 后端组合的桌面应用结构"
+   ]
+  },
+  "sha": "0d776c3ea7f9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

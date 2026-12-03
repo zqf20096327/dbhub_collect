@@ -3575,5 +3575,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ef3ade7efe6c": {
+  "identity": {
+   "one_liner": "Go 编写的基于 SQLite 的持久化任务队列库",
+   "review": "sqliteq 是一个 Go 库，用 SQLite 文件实现任务队列，支持 FIFO 与优先级两种模式，进程重启后任务仍在。它提供确认/拒绝、按 ID 去重入队、批量认领及跨进程的结果、取消、暂停控制，并可作为 VarMQ 的 SQLite 存储适配器。依赖 Go 1.27+ 与 cgo 编译环境；限定单机使用，投递语义为至少一次，无重试上限和死信队列。",
+   "highlights": [
+    "支持 FIFO 和优先级队列，可每队列一个文件或集中在一个文件",
+    "提供确认/拒绝机制，进程死亡后未确认任务按心跳超时返回队列",
+    "EnqueueOnce 按 job ID 去重，批量认领可在单条语句内完成"
+   ],
+   "use_cases": [
+    "单机上多个 Go 进程共享同一持久化任务队列",
+    "配合 VarMQ 构建重启后仍可恢复的工作流",
+    "需要任务结果、取消、暂停等跨进程控制的任务处理场景"
+   ]
+  },
+  "sha": "ef3ade7efe6c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d66d86a1463": {
+  "identity": {
+   "one_liner": "纯 Rust 实现的开源 Access 式数据库工具，通过统一命令总线驱动桌面、CLI 与 MCP。",
+   "review": "DataCraft 是对经典 Microsoft Access 工作流的 clean-room 重实现，用 Rust 编写，支持 ribbon、导航窗格、数据表/设计视图、QBE 查询构建器和窗体/报表画布。它读取 Jet3/Jet4 .mdb、ACE .accdb、SQLite、CSV 与 Excel，写入经验证的 Jet4/ACE 与 SQLite 路径，兼容性矩阵逐项列明覆盖范围。面向需要操作这些格式的人与 AI 代理，GUI、CLI 与 MCP/JSON-RPC 端点复用同一命令总线。项目处于 pre-1.0 阶段，README 明示可能有破坏性变更。",
+   "highlights": [
+    "读取 Jet3/Jet4 .mdb、ACE .accdb（2007/2010/2016）、SQLite、CSV 目录与 Excel 工作簿；写入经验证的 Jet4/ACE（表、行、架构、索引、关系）与 SQLite 路径",
+    "桌面 shell、CLI（datacraft-cli）与 MCP/JSON-RPC 端点（datacraft-mcp）通过同一命令总线提供相同操作，写入采用日志式批次并可生成可检视快照",
+    "包含 VBA 提取与静态分析（不执行）、原生保存查询、Jet4/ACE 与 SQLite 之间的整库转换、Compact 压缩与 Salvage 损坏文件行级恢复"
+   ],
+   "use_cases": [
+    "在 macOS、Windows 或 Linux 上以数据表视图查看和编辑 .mdb/.accdb/SQLite/CSV 数据，编辑分批在 Ctrl+S 时原子写回（支持的引擎）",
+    "通过 CLI 或 MCP/JSON-RPC 以无头方式检查数据库结构、执行 SQL 或运行只读的 AnalyzeApp 迁移工作量评估命令",
+    "评估 Access 数据库迁移就绪度：逐对象覆盖情况、VBA 转译估算、链接表清单，以及从 Access 向 SQLite 等格式的转换/导入"
+   ]
+  },
+  "sha": "0d66d86a1463",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ac9a59a0bfd": {
+  "identity": {
+   "one_liner": "自托管图集系统：图片存 Telegram 私有频道，Telegraph 发布，短码网关流式转发",
+   "review": "SeSeGraph 是一个自托管的私人图册发布与管理程序：通过用户自己的 Telegram Bot 将图片、动图、ZIP、短视频存入私有频道，经 /i/{short_code} 网关流式转发，并自动生成 Telegraph 图集页。前端 Vue 3 经 go:embed 打包为单二进制，内置 SQLite，无需外部数据库。适合想自建个人画廊且拥有 Telegram Bot 与 HTTPS 域名的用户；部署需 Bot Token、私有频道及对外域名。",
+   "highlights": [
+    "支持静态图、动图（GIF/APNG/动态 WebP）、MP4 短视频（单段上限 20MB）及 ZIP 包浏览器端解包预填上传",
+    "图片网关以短码转发，不暴露 Bot Token 与频道 ID，支持 MP4 Range 拖动播放，默认 25 路并发、100 请求排队",
+    "提供单二进制、Docker 单容器与 Compose（含 Caddy 自动 HTTPS）三种部署方式，支持月度流量阈值告警与 SQLite 定时备份推送"
+   ],
+   "use_cases": [
+    "自托管个人图集/画廊站点的搭建与发布",
+    "以 Telegram 私有频道作为图床存储、不长期占用服务器硬盘存原图的场景",
+    "需要 Telegraph 分享链接与 RSS 订阅对外分发图集的用途"
+   ]
+  },
+  "sha": "2ac9a59a0bfd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49020aa065cb": {
+  "identity": {
+   "one_liner": "面向记忆系统与Agent工作流的benchmark编排测试平台",
+   "review": "memory_bench_platform 是一个面向记忆系统和 Agent 工作流的 benchmark 测试底座，本身不重写各 benchmark，而是通过目录型 Skill 插件（benchmark/agent/memory 三类）统一编排、执行、资源采样与结果归档，生成 JSON/HTML 报告。适合需要用同一入口测试 LoCoMo、LongMemEval 等 benchmark 与不同记忆后端组合的工程与评测团队。",
+   "highlights": [
+    "提供目录型 Skill 插件机制，通过 manifest.yaml 与脚本接入新 benchmark、Agent 和 memory backend",
+    "支持平台原生 workflow（$ref/$template 步骤引用）和外部 runner 结果导入两类执行路径",
+    "每次 run 归档原始日志、结构化结果、CPU/内存/IO 资源采样、LLM Judge 评分与 HTML/timing 报告"
+   ],
+   "use_cases": [
+    "用统一入口运行 LoCoMo、LongMemEval 等 benchmark 并组合不同 Agent 与记忆后端",
+    "对记忆系统的写入、recall、usage 等能力边界做诊断与资源采样归档",
+    "正式评测前通过 smoke gate 验证 benchmark-Agent-memory 链路可用性"
+   ]
+  },
+  "sha": "49020aa065cb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

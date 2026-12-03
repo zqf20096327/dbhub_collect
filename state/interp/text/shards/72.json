@@ -3720,5 +3720,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ef84567c73e2": {
+  "identity": {
+   "one_liner": "Tauri+Rust 桌面小说创作软件，集成知识图谱、伏笔追踪与多代理 AI 创作工作流",
+   "review": "StoryMoss 是基于 Tauri、React 与 Rust 构建的桌面端小说写作应用，采用幕前沉浸写作、幕后资产管理的双界面设计。它为小说作者提供角色、世界观、知识图谱、伏笔看板等资产管理，并集成多模型接入（OpenAI/Anthropic/Ollama/本地 API）、多代理协作、Gate 质量门与续写检索机制。支持下载预构建安装包或从源码构建，源码运行需 Node.js 20 LTS 与 Rust 1.95.0。",
+   "highlights": [
+    "提供幕前沉浸写作与幕后工作室双界面，管理角色、世界观、场景、知识图谱、伏笔看板等故事资产",
+    "支持 OpenAI、Anthropic、Ollama 及本地 API 多模型接入，按角色×任务路由模型",
+    "包含多代理协作（主创/管理/编辑审计）、Gate v2 加权质量门与每章生成后自动回流资产的机制"
+   ],
+   "use_cases": [
+    "长篇小说创作中需要管理角色、世界观、伏笔与章节计划的作者",
+    "使用本地 Ollama 或多模型 API 进行 AI 辅助续写与改写的写作者",
+    "需要将既有作品导入并进行知识抽取与拆书分析的场景"
+   ]
+  },
+  "sha": "ef84567c73e2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eacfa8bfacf7": {
+  "identity": {
+   "one_liner": "多语言香水数据库，六个关联 CSV 与 Parquet UGC 数据集。",
+   "review": "FragDB 提供结构化香水数据：约 14.6 万条香水记录、品牌/调香师/香调/香型等六份以竖线分隔的 UTF-8 CSV，标签含 23 种语言翻译；另附含 500 余万条用户评论、2.6 万篇编辑文章及社区评论的 Parquet 伴随数据集。许可为 CC-BY-NC-4.0，完整数据需付费，仓库含 10-25 条记录的免费样本；支持 pandas、csv-parse、PostgreSQL COPY 导入及按条计费 HTTP API。",
+   "highlights": [
+    "六个 CSV 文件共 161,100+ 条结构化记录，通过唯一 ID 关联，标签、香调名称与香型含 23 种语言翻译",
+    "伴随 Parquet 数据集含 5,067,950 条用户评论、26,236 篇编辑文章（2008–2026）及 283,583 条线程化社区评论，均含外键可与 CSV 关联",
+    "提供按条计费的 HTTP API（/api/v1/fragrances/{id} 等），支持 list/basic/full 三级详情；仓库含免费样本 parquet 与字段文档 DATA_DICTIONARY.md、SPEC.md"
+   ],
+   "use_cases": [
+    "构建香水推荐系统或情感分析/多语言 NLP 语料训练",
+    "加载 CSV 至 PostgreSQL 或 pandas 做香水市场研究与知识图谱构建",
+    "通过计费 API 在应用中按需单条获取香水、品牌、香调记录"
+   ]
+  },
+  "sha": "eacfa8bfacf7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5fdcf96b4ec": {
+  "identity": {
+   "one_liner": "基于 Rust+Go 双栈、Linux cgroups/seccomp 沙箱的分布式代码执行评测引擎",
+   "review": "AetherCode Execution Engine 是一个本地部署的分布式代码执行与评测引擎，用于接收不可信代码提交并在 go-judge 沙箱内运行。它通过 HTTP 接收提交，用 cgroups v2、seccomp-bpf 等做隔离，借助 Redis 7 Streams 加权队列调度任务，用 PostgreSQL 存储状态，并以 SSE 实时推送评测事件。面向在线判题、竞赛与教学评测场景。注意其本地 compose 中沙箱容器以 privileged 运行，生产部署需另作配置。",
+   "highlights": [
+    "使用 cgroups v2、seccomp-bpf、网络命名空间与 tmpfs 覆盖实现执行隔离，支持 C/C++/Python/Java 等语言的编译产物 SHA-256 缓存",
+    "提供 SSE 实时事件流（QUEUED/COMPILING/RUNNING/TEST_RESULT/VERDICT）与 HMAC 签名 webhook 回调，Redis 7 Streams 三级加权公平队列区分交互运行与正式提交",
+    "Rust 与 Go 双引擎实现同一 HTTP API 与 Redis 流布局，Rust 以 shadow 模式并行比对，尚未完成切换"
+   ],
+   "use_cases": [
+    "编程竞赛或课程作业的在线判题系统后端",
+    "需要批量评测并区分交互/批量优先级的评估平台",
+    "需在本地或私有环境部署、对接 Kubernetes 的代码执行服务"
+   ]
+  },
+  "sha": "c5fdcf96b4ec",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c649d1612bf": {
+  "identity": {
+   "one_liner": "C++17 分布式 KV 存储，基于 Raft 复制与哈希区间分片路由",
+   "review": "AdvisKV 是用 C++17 编写的分布式 Key-Value 存储系统，数据按 db+table+key 组织，由 Meta 管理库表与集群路由、Storage 节点存储数据，客户端经 gRPC SDK 访问。支持 Raft 复制、ReadIndex 线性一致读、在线副本数调整及 WAL/Snapshot 持久化恢复。适合学习分布式存储实现或在 Linux 环境部署使用。当前 KV 引擎为内存 Map，Meta 为单进程，暂不支持分片分裂与负载均衡。",
+   "highlights": [
+    "支持 Put/Get/Delete，按哈希区间分片，SDK 缓存路由并将请求发往对应 Leader",
+    "Raft 复制、基于 ReadIndex 的线性一致读、PreVote 预选举，支持在线调整副本数与自动替换坏副本",
+    "WAL 与 Snapshot 持久化，Storage 与 Meta 支持重启恢复；SDK 提供自动重试与写请求去重"
+   ],
+   "use_cases": [
+    "学习 Raft 复制、分片路由、WAL/Snapshot 恢复等分布式存储机制的实现参考",
+    "在 Linux 环境部署本地多进程集群进行 KV 读写与故障恢复实验",
+    "基于 gRPC/Protobuf 接口（proto/ 与 SDK client.h）进行二次开发或测试验证"
+   ]
+  },
+  "sha": "8c649d1612bf",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5a63bdf69f2": {
+  "identity": {
+   "one_liner": "基于 SQL 语法树的策略防火墙，用于校验和改写 LLM 生成的 SQL。",
+   "review": "sqlguardllm 是一个面向 LLM 应用与代理的 SQL 校验工具：用 sqlglot 解析语句后在语法树上判定，仅放行只读查询、白名单表列，并按用户注入行级过滤和行数上限，执行的是重新生成的 SQL 而非原始字符串。面向 text-to-SQL、数据代理等场景。README 未列出安装要求之外的数据库依赖，1.x 版本承诺核心 API 与 15 个违规码遵循 semver。",
+   "highlights": [
+    "基于 sqlglot 解析的语法树判定，支持 30+ 方言，只读保证包括单条语句、全树无写操作、白名单表列、按方言拒绝函数、行数上限、解析失败即拒绝",
+    "行级安全通过将过滤表替换为派生表实现，在 join、子查询和 CTE 内保持过滤；支持列掩码（null/redact/hash/partial）与 k-匿名",
+    "提供 MCP 服务器（默认只读）、Python/Node.js/.NET 三端一致性测试，可选的受控写入流程含预览、人工审批（MCP elicitation）与 HMAC 签名的 undo 账本（实验性）"
+   ],
+   "use_cases": [
+    "为 text-to-SQL 或数据代理应用在执行前校验并改写模型生成的 SQL",
+    "通过 MCP 服务器接入 Claude Desktop、Cursor 或 VS Code，提供只读的数据库查询工具",
+    "多租户场景下按用户注入行级过滤（如 tenant_id），并将行数上限转换为各方言语法（LIMIT/TOP/FETCH FIRST）"
+   ]
+  },
+  "sha": "c5a63bdf69f2",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d68353579c91": {
+  "identity": {
+   "one_liner": "面向开发者的免费/免费额度工具目录，含自动在线状态检查",
+   "review": "该项目是一个收录 55 个开发工具的清单，覆盖 AI 编码代理、云托管、数据库、DevOps、支付、安全、自托管等 16 个分类。每条条目包含工具用途、定价模式（Free Tier/开源/BYOK 等）与可用状态，状态由 GitHub Actions 每晚自动检测并更新（状态<500 为在线）。面向寻找免费额度工具的开发者；条目按表格组织，接受社区通过 PR 贡献，采用 MIT 许可证。",
+   "highlights": [
+    "收录 55 个工具，分 16 个分类，标注用途、定价与在线状态",
+    "通过 GitHub Actions 每晚自动检测工具可用性",
+    "支持通过 Pull Request 和 Issue 贡献新工具"
+   ],
+   "use_cases": [
+    "查找提供免费额度或开源版本的云托管、数据库、AI 编码工具",
+    "检查已收录工具的在线状态",
+    "向清单提交或维护工具条目"
+   ]
+  },
+  "sha": "d68353579c91",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

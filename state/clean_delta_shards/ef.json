@@ -35068,5 +35068,121 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "2365adb84229+2": {
+  "fn": "cnmliky/course-booking-lab34",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    10,
+    7,
+    10,
+    [
+     " 为该角色设置独立强密码，并配置 pg_hba.conf 允许其通过回环地址访问 booking。",
+     " 在 booking 中以数据库管理角色执行：",
+     " gsql -d booking -f schema.sql"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    12,
+    10,
+    12
+   ],
+   [
+    "replace",
+    12,
+    16,
+    12,
+    16,
+    [
+     " 本包所用 openGauss JDBC 5.0.0 发布包采用 jdbc:postgresql URL 前缀。",
+     " export DB_URL='jdbc:postgresql://127.0.0.1:55440/booking?connectTimeout=4'",
+     " read -r -s DB_PASSWORD",
+     " export DB_PASSWORD"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    18,
+    16,
+    18
+   ],
+   [
+    "replace",
+    18,
+    28,
+    18,
+    28,
+    [
+     " 若从源码仓库取得代码，先下载并校验 JDBC 驱动：",
+     " curl -fL -o opengauss-jdbc-5.0.0.jar https://repo.maven.apache.org/maven2/org/opengauss/opengauss-jdbc/5.0.0/opengauss-jdbc-5.0.0.jar",
+     " echo '85160cf61b4ee8a62da6f341215241d521bac7c88745dd23851a4d539ecf170d opengauss-jdbc-5.0.0.jar' | sha256sum -c -",
+     " docker build --network=host -t course-booking:lab34 .",
+     " docker run -d --name course-booking-lab34 --network host \\",
+     " -e DB_URL -e DB_PASSWORD -e APP_HOST=127.0.0.1 -e APP_PORT=18080 \\",
+     " -e JAVA_TOOL_OPTIONS=-Djava.net.preferIPv4Stack=true course-booking:lab34",
+     " docker ps --filter name=course-booking-lab34",
+     " curl http://127.0.0.1:18080/health",
+     " 浏览器访问 http://127.0.0.1:18080/"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    28,
+    30
+   ],
+   [
+    "replace",
+    30,
+    33,
+    30,
+    33,
+    [
+     " curl -i -d 'course=1&student=TST001' http://127.0.0.1:18080/reserve",
+     " 可在 gsql 用以下语句核验写入只发生了一次：",
+     " SELECT course_id, student_no FROM booking.reservation ORDER BY course_id, student_no;"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    35,
+    33,
+    35
+   ],
+   [
+    "replace",
+    35,
+    36,
+    35,
+    36,
+    [
+     " docker stop course-booking-lab34"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    39,
+    36,
+    39
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

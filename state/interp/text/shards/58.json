@@ -4345,5 +4345,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7e03930f8e4d": {
+  "identity": {
+   "one_liner": "面向家庭和小型机构的轻量自托管文档管理，单容器含 OCR 与搜索。",
+   "review": "nexpaper 是一个自托管的文档管理系统，面向家庭用户或小型机构，通过 Docker 单容器运行，使用 SQLite 存储数据，文档以纯文件形式保留在 /data/dokumente 目录。它提供 OCR 识别、全文搜索（支持部分词和过滤器）、多保险库权限管理，并可从 Paperless-ngx 导入已有数据。默认面向家庭网络使用，外部访问建议通过 VPN。首次安装需要从容器日志获取 setup code 创建操作员账户。",
+   "highlights": [
+    "单容器部署，依赖 SQLite，无需 Redis、Celery 或 Postgres，文档以纯文件形式存于 /data/dokumente",
+    "提供 OCR 文本识别、支持部分词匹配与字段过滤（如 kind:invoice amount:>100）的搜索，以及按月归档和期限提醒",
+    "支持读取 ZUGFeRD、Factur-X、XRechnung 格式的电子发票，并提供 OpenAPI（/api/v1）与 MCP 接口"
+   ],
+   "use_cases": [
+    "家庭或小型机构在自有服务器上归档扫描件、照片和电子发票",
+    "从 Paperless-ngx 导入已有档案，或替代其部分使用场景",
+    "通过 nex 系列应用（nextime、nexmail、nextasks）连接日历、邮件附件收取与文档任务"
+   ]
+  },
+  "sha": "7e03930f8e4d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1591767d2579": {
+  "identity": {
+   "one_liner": "面向 Windows/Android 的 AI 伴侣工作台，支持从聊天记录建卡、人格版本化与长期记忆。",
+   "review": "PCAR 是一款开源 AI 伴侣工作台，提供 Windows 与 Android 1.6.0 正式版。用户导入微信（Moect 导出）或 DeepSeek 聊天记录 Markdown 后，工具提炼人设、表达风格等自动生成角色卡；支持多位角色管理、人格版本查看与恢复、跨会话长期记忆整理。角色资料、聊天记录与记忆保存在本机，在线聊天与建卡消耗用户自备的 DeepSeek API 额度。1.6.0 采用新数据目录结构，旧数据库不支持同步迁移；源码以 AGPL-3.0-only 发布。",
+   "highlights": [
+    "从双人聊天 Markdown 自动提炼人物特质、表达风格、价值观生成角色卡，缺依据的选填项留空",
+    "支持人格版本化（查看改动、恢复版本）、长期记忆自动整理与跨会话话题接续",
+    "角色资料、聊天记录和长期记忆保存在本机，聊天与建卡使用用户自配的 DeepSeek API Key"
+   ],
+   "use_cases": [
+    "将微信或 DeepSeek 中已有的角色导入并继续对话",
+    "在同一工作台管理多位角色及其历史会话与长期记忆",
+    "导出含聊天与记忆的完整角色包供他人续聊"
+   ]
+  },
+  "sha": "1591767d2579",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f976e7456cea": {
+  "identity": {
+   "one_liner": "基于 Kubernetes 的 GaussDB/openGauss 诊断智能体，每用户一个无状态 Agent Pod，状态存 NAS。",
+   "review": "该项目将 opencode 与 GaussDB/openGauss DBA 技能集容器化部署到 Kubernetes：按工号为每人生成 runtime Pod，全部状态存放在 NAS 的 RWX PVC 上，Pod 本身无状态；诊断与知识库导入分属不同镜像，官方文档集随第五个镜像自动装入知识库。提供 Web、CLI 与 Fuyao 沙箱三种运行方式，SQL 白名单限制可执行语句，面向行内实施、运维与 DBA 用户。",
+   "highlights": [
+    "包含 runtime、kb-import、frontend、kbstd、向量库五个镜像，支持 x86_64 与 aarch64 架构及离线包交付",
+    "SQLite 等状态全部落在 NAS 挂载，新 Pod 挂上用户目录后历史会话直接可用",
+    "支持固定池化槽位、SM2/SM3 请求签名凭据代理、SQL 白名单（133 条）与 M 兼容业务库诊断脚本"
+   ],
+   "use_cases": [
+    "为行内 DBA 按工号批量部署诊断智能体，接入网关按需创建与回收 Pod",
+    "知识库管理员通过网页剪藏、PDF/PPT 导入及 kb-init 标准化构建行内诊断知识库",
+    "在鲲鹏 + openFuyao 沙箱的测试环境以微型虚拟机方式运行诊断与导入容器"
+   ]
+  },
+  "sha": "f976e7456cea",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

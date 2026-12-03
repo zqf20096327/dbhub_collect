@@ -3482,5 +3482,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b2389bc12d4f": {
+  "identity": {
+   "one_liner": "基于 Node.js 的单进程内存平台，融合数据库、缓存、应用与消息层",
+   "review": "Harper 是一个开源 Node.js 平台，将数据库、缓存、应用逻辑和消息功能置于同一内存进程中运行。开发者可在数据模式上标注 @export 自动生成 REST API，并用 JavaScript 定义自定义端点。通过 npm 全局安装使用；企业特性（多节点复制、证书管理）在 pro/ 目录下按 Elastic License 2.0 单独授权。原名为 HarperDB，2025 年更名为 Harper。",
+   "highlights": [
+    "数据库、缓存、应用与消息在同一内存 Node.js 进程中运行，内置 WebSocket 和 MQTT 的发布/订阅消息",
+    "在数据模式上标注 @export 可生成 REST API，支持用 JavaScript 定义自定义端点",
+    "通过 npm i -g harper 安装；仓库同时包含开源核心与 pro/ 目录下的源码可用版 Harper Pro"
+   ],
+   "use_cases": [
+    "需要将数据存取与应用逻辑合并到单一进程的服务开发",
+    "使用 WebSocket/MQTT 的实时通信场景",
+    "跨多个节点分布工作负载的水平扩展部署"
+   ]
+  },
+  "sha": "b2389bc12d4f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f3830951e1b": {
+  "identity": {
+   "one_liner": "chDB 嵌入式 SQL 引擎的 Rust FFI 绑定库",
+   "review": "该 crate 通过 FFI 封装嵌入式 SQL 引擎 chDB，为 Rust 开发者提供无状态查询、持久化会话、流式读写与 Arrow 数据接口等能力。构建时自动下载 libchdb，也可经环境变量链接自备引擎；仅支持 Linux 与 macOS，官方标注为实验性、API 不稳定。",
+   "highlights": [
+    "支持无状态查询与带持久存储的有状态会话，参数化绑定在 chDB 库内完成而不拼接 SQL 文本",
+    "提供结果流式读取、流式 INSERT 及 Arrow RecordBatch 流（arrow feature），查询结果可分块常量内存处理",
+    "连接为 Send 非 Sync，支持每线程独立会话并发查询同一数据路径，并提供版本查询、备份恢复与运行时控制接口"
+   ],
+   "use_cases": [
+    "在 Rust 应用中嵌入 SQL 查询引擎，无需独立数据库进程",
+    "对大批量数据进行流式读取或流式插入，以及以 Arrow 格式做批量导入导出",
+    "在 SQL 中按行或按批调用 Rust 标量函数（需较新 chdb-core）"
+   ]
+  },
+  "sha": "9f3830951e1b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cfd7f16c034": {
+  "identity": {
+   "one_liner": "本地优先、供应商无关的桌面 Python agent 运行框架",
+   "review": "uh-harness 是一个以 Python 编写的本地优先 agent 框架，包含 CLI 聊天、可选 Web 界面、同步 run_turn 工具循环、MCP 客户端、SQLite 全文检索会话存储和分层配置。模型接入按 ollama→cloudflare→deepseek→omnirouter→router 链路回退，首次启动不强制 API key。运行时仅依赖 httpx，Web UI 需额外安装 fastapi 与 uvicorn。",
+   "highlights": [
+    "提供同步 agent 循环与带 JSON-schema 合约的工具集（file、terminal、memory、web_search），含 max_iterations 硬预算",
+    "支持通过 config.toml 的 [[mcp.servers]] 接入 stdio MCP 服务器，工具以 mcp__<server>__<tool> 形式进入循环，并附每服务器 allowlist 与消息大小上限",
+    "会话存储于 SQLite FTS5，支持 list/show/search/delete/resume；Web UI 由三个静态文件构成，无构建步骤"
+   ],
+   "use_cases": [
+    "在本地通过 Ollama 或本地 OpenAI 兼容路由器运行对话与工具调用 agent",
+    "将外部 MCP 服务器（如文件系统、S3、Google Drive）接入 agent 工具循环",
+    "需要本地会话检索、遥测、备份与定时任务（uh dream）的桌面 agent 环境"
+   ]
+  },
+  "sha": "4cfd7f16c034",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb2ba0b02bde": {
+  "identity": {
+   "one_liner": "AstrBot 拟人化 QQ 聊天插件：分句节奏、分级长期记忆与睡眠做梦机制",
+   "review": "这是一个运行于 AstrBot 的插件（平台 aiocqhttp/OneBot v11），为 QQ 机器人提供拟人化回复（打分决定回不回、分句与发送节奏）、五级衰减长期记忆（BM25+向量召回、SQLite 存储）、特殊消息解析、睡眠阶段与做梦、日记、主动找人和 QQ 空间扩展。它不自建对话主循环，作为可插拔增强层，检测到同类插件时让出对应模块。配置通过内置纯静态可视化面板和独立手机端页面管理。",
+   "highlights": [
+    "长期记忆分五级加 0 级永久档，按遗忘曲线每日衰减，用 BM25 加可选向量做 RRF 融合召回，仅从用户发言抽取事实",
+    "长夜如梦模块实现 90 分钟周期睡眠阶段（浅睡/深睡/REM），只在 REM 段做梦，深睡时精力恢复加倍且叫醒概率降低",
+    "特殊消息处理支持合并转发展开、引用分层、图片视觉描述、语音转写，全部增强带 6 秒总超时"
+   ],
+   "use_cases": [
+    "在 QQ 私聊或群聊中运行具备长期记忆与拟人化表达节奏的陪伴型机器人",
+    "需要机器人按作息睡眠、道别后安静、醒来后补读离线消息的长时间运行场景",
+    "与 private_companion、livingmemory 等现有 AstrBot 插件共存，只补齐拟人化、记忆或 QQ 空间能力中缺失的一环"
+   ]
+  },
+  "sha": "fb2ba0b02bde",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

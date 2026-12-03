@@ -3807,5 +3807,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b0926b113a5c": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的芯片供应链采购协同平台，覆盖物料到订单全流程。",
+   "review": "该平台使用 Java 17、Spring Boot 3.1、MyBatis-Plus 与 MySQL 8 实现芯片采购协同流程，覆盖物料、供应商、库存预警、采购订单与三单对账等模块，并配套原生 Web 工作台与 REST API。它可独立运行，也可作为 ChipChain-Procurement-Agent 的业务数据底座，Agent 通过独立 RBAC 角色与字段白名单接入，仅能读取数据和创建待审核订单。仓库内置脱敏种子数据用于联调验证。",
+   "highlights": [
+    "覆盖 MCU、存储、电源管理等六类芯片的物料中心，支持 MPN、MOQ 与交期管理，并提供逐日缺货预测与补货建议",
+    "通过 MySQL Transactional Outbox、RabbitMQ Publisher Confirm、幂等消费者与 DLQ 实现可靠事件投递，统一 Trace ID 串联各模块",
+    "订单写入采用纵深防御：接口级 RBAC、字段级白名单，新订单只能从待审核状态开始"
+   ],
+   "use_cases": [
+    "需要本地部署物料、供应商、库存与采购订单流程的供应链业务系统",
+    "作为多智能体项目的业务数据底座，通过版本化 REST API 支撑 Agent 查询与订单创建",
+    "使用内置种子数据（24 条物料、72 笔订单）进行接口联调与流程验证"
+   ]
+  },
+  "sha": "b0926b113a5c",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dda1dc4912cd": {
+  "identity": {
+   "one_liner": "自托管的稍后阅读收件箱，通过 Telegram 机器人收集链接并由 AI 总结归类",
+   "review": "SiftLater 是一个 AGPL-3.0 开源的稍后阅读应用：用户向自己的 Telegram 机器人发送链接或截图，系统用 AI 以原文语言总结并按主题归档到私有网页收件箱。技术栈为 Next.js，数据库用 Postgres（含 pgvector），部署在用户自己的 Vercel 账户，AI 提供商可自选。适合愿意自建服务、通过 Telegram 收集资料的个人使用者。",
+   "highlights": [
+    "支持发送链接或截图至 Telegram 机器人，链接旁的文字自动成为笔记，内容以原文语言总结",
+    "提供 Keep/Later/Done/Drop 聊天内决策按钮、每日 09:00 摘选、周日摘要及约三周未读项的归档机制",
+    "搜索基于 Postgres 全文检索，站点支持标签页、逐条公开分享链接，并可导出 JSON/CSV（不含图片）"
+   ],
+   "use_cases": [
+    "个人统一收集网页、视频、播客链接，替代分散的书签和自聊收藏",
+    "带明确目标（求职、学习、创业）的用户，让每条摘要附带相关性说明与下一步建议",
+    "已用 Obsidian 等 Markdown 笔记的用户，可用 npm run import-notes 导入已有笔记作补充参考"
+   ]
+  },
+  "sha": "dda1dc4912cd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a2062236d6d": {
+  "identity": {
+   "one_liner": "VS Code 系编辑器数据库客户端扩展，支持 34 种数据库的连接管理与 SQL 操作",
+   "review": "DMSQL 是一个 VS Code 扩展形式的数据库客户端，可在编辑器内管理连接、编写 SQL、设计表结构、导入导出数据、生成测试数据并监控会话。它声称支持 34 种数据库，包括 MySQL、Oracle、PostgreSQL、ClickHouse、达梦、Hive 等。面向需要在编辑器内直接操作多种数据库的开发者，需通过 Marketplace 安装后配置连接使用。",
+   "highlights": [
+    "支持 MySQL、Oracle、PostgreSQL、SQLite、ClickHouse、Doris、达梦、Hive 等 34 种数据库的连接与查询",
+    "提供表单式表结构设计、CSV/Excel/JSON/SQL 格式导入导出、基于 Faker 的本地测试数据生成",
+    "内置 MCP 集成，附带独立 CLI 与 MCP Server，可在 Cursor、Claude Code、Codex 等工具中读取 schema 并执行 SQL"
+   ],
+   "use_cases": [
+    "开发者在 VS Code、Cursor、Windsurf 等编辑器内直接浏览库表、编写并执行 SQL",
+    "通过可视化表设计器创建或修改表结构，并预览生成的 DDL",
+    "在 AI 编程工具中通过 MCP 让代理读取 schema、执行查询（默认只读）"
+   ]
+  },
+  "sha": "0a2062236d6d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

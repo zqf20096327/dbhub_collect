@@ -3478,5 +3478,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "969bb8897f5a": {
+  "identity": {
+   "one_liner": "嵌入式多模态事务数据库，经统一 C ABI 管理块、文档与图数据",
+   "review": "UStore 是一个链接进进程的嵌入式事务数据库引擎，以 128 位 UUID 键存储块、JSON 文档、有向多重图等数据，事务可跨集合提交。它提供自研的内存 ram 引擎和 NVMe 引擎，并封装 RocksDB 与 LevelDB，所有引擎共享同一套 C ABI 调用。适合需要在单进程内以无服务器方式管理多模态数据并保持事务性的开发者。",
+   "highlights": [
+    "支持 blobs、JSON 文档（基于 JSON Pointer/Patch/MergePatch）与有向多重图，事务可跨集合提交",
+    "NVMe 引擎通过 io_uring 或 SPDK 内核旁路访问磁盘，压缩合并可在 CPU 或 GPU 上经 GPUDirect Storage 执行",
+    "统一的 C ABI 覆盖 NVMe、内存 ram、RocksDB、LevelDB 四种引擎，另有 C++、Python、Rust、Go、Mojo 绑定"
+   ],
+   "use_cases": [
+    "需要将媒体文件与其元数据文档在同一事务中提交的应用",
+    "元数据超出内存规模、需要随机采样键来打乱训练数据集的场景",
+    "无独立服务器、嵌入应用进程内的文档与图混合存储"
+   ]
+  },
+  "sha": "969bb8897f5a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a08f2b85b88b": {
+  "identity": {
+   "one_liner": "面向 wasm32-unknown-unknown 目标的 libsqlite3 Rust 绑定库",
+   "review": "sqlite-wasm-rs 为 wasm32-unknown-unknown 目标提供 libsqlite3 的 Rust 绑定，面向在 Wasm 环境中运行 SQLite 的 Rust 开发者。库在构建时编译 SQLite，可选 sqlite3mc 或 SQLCipher 加密后端，通过 VFS 抽象存储位置（默认 memory，另有存于 OPFS 的 sahpool），并可自定义 SQLite 源码与编译参数。限制：不支持多线程，SQLite 以 -DSQLITE_THREADSAFE=0 编译。",
+   "highlights": [
+    "提供 libsqlite3 的 wasm32-unknown-unknown 绑定，支持 wasm-bindgen 特性或纯 C ABI 钩子方式使用",
+    "支持通过 SQLite3MultipleCiphers 与 SQLCipher 特性启用数据库加密",
+    "实现 memory 与 sahpool（基于 OPFS）两种 VFS，并允许用户自定义 VFS"
+   ],
+   "use_cases": [
+    "在 wasm32-unknown-unknown 目标（如浏览器环境）中通过 Rust 操作 SQLite 数据库",
+    "需要数据库加密能力时启用 sqlite3mc 或 SQLCipher 特性",
+    "需要将数据库存储于 OPFS 或内存等自定义存储层时实现对应 VFS"
+   ]
+  },
+  "sha": "a08f2b85b88b",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a78d59751c5": {
+  "identity": {
+   "one_liner": "封装 ADO.NET 连接、参数与行映射的数据访问工具库",
+   "review": "Open.Database.Extensions（ODX）是一个 .NET 数据访问工具与抽象库，负责连接管理、参数、读取循环、对象映射与资源释放等 ADO.NET 样板代码，兼容任意 ADO.NET 提供程序，并在查询期间才保持连接打开。提供 Core、Channel、Dataflow、MSSqlClient 四个包，支持依赖注入与连接工厂模式，v11 目前为发布候选版。适用于使用原生 SQL 的 .NET 开发者。",
+   "highlights": [
+    "支持任意 ADO.NET 提供程序，通过 IDbConnectionFactory 实现依赖注入兼容",
+    "提供 Map<T>() 行到对象映射，以及将行数据写入 System.Threading.Channels 或 TPL Dataflow 的扩展包",
+    "查询以不可变对象声明一次、按需执行；仅在查询期间打开连接，未提交的事务自动回滚"
+   ],
+   "use_cases": [
+    "需要手写 SQL 并减少 ADO.NET 样板代码的 .NET 应用",
+    "需要将数据库行以流式方式接入 Channels 或 Dataflow 管道的场景",
+    "基于 Microsoft.Data.SqlClient 的 SQL Server 存储过程调用"
+   ]
+  },
+  "sha": "1a78d59751c5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71fd31a5c9df": {
+  "identity": {
+   "one_liner": "收集 OceanBase 协议正确性证明与可执行规约的仓库",
+   "review": "该仓库收录 OceanBase 协议的形式化验证材料，包含正确性证明（PDF）、TLA+ 规约及 TLC 验证结果。目前已收录仲裁协议条目，研究无 redo 副本在成员变更下参与选主并保持已提交条目、故障后写入恢复时机等问题，面向需要审查协议正确性的工程师与研究者。",
+   "highlights": [
+    "提供仲裁协议的 TLA+ 可执行规约与 TLC 验证结果",
+    "包含协议正确性证明文档（PDF）",
+    "以表格形式按协议列出待验证的正确性问题与对应材料"
+   ],
+   "use_cases": [
+    "查阅 OceanBase 仲裁协议在成员变更与故障场景下的正确性论证材料",
+    "使用 TLA+ 规约和 TLC 结果复现或检验协议行为",
+    "为研究分布式协议形式化验证提供参考材料"
+   ]
+  },
+  "sha": "71fd31a5c9df",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

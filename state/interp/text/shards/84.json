@@ -3634,5 +3634,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4e64a7b4eeaa": {
+  "identity": {
+   "one_liner": "基于 Flask + LangChain/LangGraph 与 Vue 3 的全栈 AI 应用构建与发布平台。",
+   "review": "OpenAgent 是一个全栈 AI 应用平台，包含 Flask 后端、Celery 任务队列、Vue 3 前端、可视化工作流编辑器、数据集管理、公开应用发布与 OpenAPI 交付。面向构建 AI 应用的团队。检索依赖 Weaviate/FAISS，默认通过 Docker Compose 部署，需配置至少一个模型服务商 API Key；沙箱默认运行在 Baidu CFC。",
+   "highlights": [
+    "支持 Deep Research 模式，将复杂任务分解为多步执行并协调已绑定的插件、MCP、子 Agent、工作流等能力",
+    "提供可视化工作流编辑器，包含 LLM、工具调用、数据集检索、代码执行、HTTP 请求、分支、参数提取等节点",
+    "已发布应用可通过 POST /api/openapi/chat 以 REST 和 SSE 方式对外提供标准或流式响应"
+   ],
+   "use_cases": [
+    "在可视化工作台中构建、调试、版本管理与发布 AI 应用",
+    "上传文档构建数据集，为应用和工作流接入 RAG 检索能力",
+    "通过 OpenAPI 接口将已发布的 AI 应用集成到外部系统"
+   ]
+  },
+  "sha": "4e64a7b4eeaa",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0075c1924730": {
+  "identity": {
+   "one_liner": "面向AI代理的代码搜索MCP服务器，基于tree-sitter与SQLite索引",
+   "review": "这是一个MCP服务器，用tree-sitter解析源码并将符号、函数体、调用关系与元数据存入SQLite，供AI客户端按只读工具查询，以减少逐文件遍历带来的上下文消耗。支持HTTP与stdio两种接入方式，后台守护进程负责构建索引，服务端只读索引。包含1C:Enterprise（Конфигуратор/EDT）导出库的专用解析构建，提供对象结构、表单处理器、事件订阅等工具；另提供不含1C支持的核心构建。通过npm、安装脚本、预编译二进制或Rust源码编译安装。",
+   "highlights": [
+    "提供32个（含1C构建42个）只读MCP工具：全文搜索、精确取函数/类体、调用者/被调用者、调用路径、调用树、grep、文件读取与git历史查询等",
+    "以tree-sitter解析14种语言，BSL/OneScript与1C元数据对象（结构、表单、订阅）有专用索引，索引存SQLite，单个二进制文件运行",
+    "通过HTTP（默认仅127.0.0.1，可配置allowed_hosts）或stdio接入MCP客户端，一个服务器可用别名服务多个代码库"
+   ],
+   "use_cases": [
+    "为Claude Code、Cursor、VS Code等MCP客户端提供代码库的符号查找与调用图查询",
+    "索引与检索1C:Enterprise配置导出（Конфигуратор与EDT格式），包括对象结构、表单事件处理器和事件订阅",
+    "在团队Linux服务器上以Docker/systemd部署共享索引，配合Web管理面板增删数据库"
+   ]
+  },
+  "sha": "0075c1924730",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4910d72e86b0": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的审计追溯数据库，事件携带因果链接与哈希链。",
+   "review": "ZizkaDB 是基于 Postgres 的 AI Agent 审计追踪数据库，每个事件通过 parent_id 关联成因，附 SHA-256 校验和与逐事件哈希链，用于验证记录未被修改。它提供 Python/TypeScript SDK、MCP 服务与仪表盘，支持 Docker 单容器自托管、法兰克福云或自有 VPC 部署，许可证为 AGPL-3.0。自托管版仅支持单个 Agent。",
+   "highlights": [
+    "每个事件包含 parent_id 因果链接与 SHA-256 校验和，按 Agent 形成哈希链，可用 db.verify_chain 验证未被编辑或删除",
+    "提供 db.why、db.at、db.behavior_change、db.context_for 等接口，支持因果追溯、按时间重建上下文、行为变化对比与历史检索",
+    "提供 Python/TypeScript SDK、MCP 服务与 LangChain、LangGraph、CrewAI 等集成，可通过单条 Docker 命令自托管"
+   ],
+   "use_cases": [
+    "需要按 EU AI Act、DORA、GDPR 保存 AI 决策记录并接受审计的行业场景",
+    "排查 Agent 决策成因：从工具调用回溯至 LLM 响应和用户消息",
+    "重放会话以还原 Agent 在任一历史时刻所知的信息"
+   ]
+  },
+  "sha": "4910d72e86b0",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8bf45031439": {
+  "identity": {
+   "one_liner": "基于 Zod 契约先行的 TypeScript 全栈后台管理模板",
+   "review": "Verluma 是一个 monorepo 形式的 TypeScript 全栈模板，包含 Fastify 5 + Effect 4 后端和 React 19 管理台，运行依赖 PostgreSQL 18、Valkey、S3 兼容存储与 Hatchet Lite。前后端共用 Zod 契约，由其生成 oRPC 接口、OpenAPI 文档与前端类型；业务代码按四文件分层组织，依赖方向由 lint 规则约束。适用于快速搭建中后台系统。",
+   "highlights": [
+    "通过 @verluma/contract 以 Zod v4 统一定义接口与权限点，同时驱动 oRPC、OpenAPI 3.1 文档、MCP 工具与前端类型",
+    "后端切片按 logic/service/repo/router 四文件分层，导入越界由 oxlint 自定义规则检查",
+    "内置账号、角色、部门、审计、通知、导入导出等 15 个系统模块，提供 pnpm template 命令生成新项目"
+   ],
+   "use_cases": [
+    "以模板方式生成带管理后台的全栈业务系统初始代码",
+    "需要接口文档、前端调用类型与权限组件由同一份契约生成的中后台开发",
+    "基于 Playwright、变异测试与 DDL 检查命令搭建团队 CI 检查流程"
+   ]
+  },
+  "sha": "b8bf45031439",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

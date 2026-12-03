@@ -3477,5 +3477,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c6273c2e27fc": {
+  "identity": {
+   "one_liner": "Rust 编写的单文件嵌入式图数据库，以 Datalog 查询并支持双时态历史。",
+   "review": "Minigraf 是一个用 Rust 编写的嵌入式图数据库，将图数据及其历史存储在本地单个 .graph 文件中，使用 Datalog 作为查询语言。它支持双时态模型（有效时间与事务时间）、递归规则、窗口函数、预编译语句等，无需服务器与配置文件。提供 Rust、Python（Tier 1）及浏览器 WASM、Java、Swift 等多种绑定。适合需要在应用内嵌入、且需追溯事实修正历史的场景，如 AI 代理记忆与移动端离线存储。",
+   "highlights": [
+    "单文件存储，Minigraf::open(\"data.graph\") 即可打开，无需数据库服务器或配置文件",
+    "Datalog 查询支持递归规则、窗口函数（sum/count/min/max/avg/rank/lag/lead 等）、:limit/:order-by/:offset 分页排序及 $slot 参数的预编译语句",
+    "双时态模型：可按事实生效时间（valid time）和记录时间（transaction time）分别过滤查询"
+   ],
+   "use_cases": [
+    "AI 代理事实记忆：记录决策依据的事实，事后可按事务时间查询当时数据库记录、按有效时间查询事实描述的时间",
+    "移动端离线优先存储：通过 Kotlin/Swift 绑定在 Android/iOS 中本地存储，并支持追溯性修正且保留原始记录",
+    "浏览器端图数据存储：通过 @minigraf/browser 以 IndexedDB 或 OPFS 模式在网页中使用，并有时间旅行可视化工具打开 .graph 文件"
+   ]
+  },
+  "sha": "c6273c2e27fc",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

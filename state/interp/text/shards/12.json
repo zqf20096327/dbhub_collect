@@ -3321,5 +3321,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c04f50f8a890": {
+  "identity": {
+   "one_liner": "为 Django 提供 TiDB 数据库后端的方言适配包",
+   "review": "django-tidb 是 Django 的 TiDB 数据库方言，通过 ENGINE='django_tidb' 接入 Django ORM，为使用 TiDB（含 TiDB Cloud）的 Django 开发者服务。它提供 AUTO_RANDOM 主键字段、AUTO_ID_CACHE 表选项和 VectorField 向量字段（beta），需按 Django 版本匹配安装对应版本。要求 TiDB 6.2 及以上、Python 3.12+，并提供 TLS 连接配置。",
+   "highlights": [
+    "提供 BigAutoRandomField 字段，支持 AUTO_RANDOM 主键及 shard_bits/range 参数，并可从 AUTO_INCREMENT 迁移",
+    "支持通过 Meta.tidb_auto_id_cache 设置自增 ID 缓存大小，仅在建表时生效",
+    "提供 VectorField（beta）与 HNSW 向量索引，支持 L1/L2、Cosine、负内积距离函数；需安装 [vector] extra 且集群含 TiFlash 节点"
+   ],
+   "use_cases": [
+    "在 TiDB 或 TiDB Cloud 上运行 Django 应用并使用其 ORM",
+    "需要用 AUTO_RANDOM 避免连续 ID 写热点的场景",
+    "在 Django 中存储向量并按距离检索（需 TiDB v8.4.0+ 或 TiDB Cloud）"
+   ]
+  },
+  "sha": "c04f50f8a890",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3ea57c47e00": {
+  "identity": {
+   "one_liner": "面向中国公务员考试的开源全端刷题与错题本平台",
+   "review": "答岸是面向国考、省考、选调与事业单位考生的免费刷题与错题本平台，包含行测165,330题、609套行测真题整卷与49套申论真题。前端用 uni-app (Vue3) 编译为 PWA 网页版，另有 Flutter Android App；后端为 FastAPI + SQLite。支持 iPad/平板双栏布局、SM-2 错题复习排期、PDF 导出与 AI 批改。题目语料版权属原出卷方，仅供个人学习使用。",
+   "highlights": [
+    "包含 165,330 道行测题、609 套 2012–2026 年行测真题整卷与 49 套申论真题卷",
+    "错题本按 SM-2 遗忘曲线排期复习，支持导出带解析与答题卡的错题卷/真题卷 PDF",
+    "电脑与平板（≥900px）自动展开双栏布局，Android 原生 App 支持离线题包，全端账号云端同步"
+   ],
+   "use_cases": [
+    "备考国考、省考、选调或事业单位考试的刷题与模考练习",
+    "用 SM-2 排期管理错题并导出 PDF 打印或在 iPad 笔记软件中批注",
+    "申论真题练习并使用 AI 采分点逐条批改与面试陪练"
+   ]
+  },
+  "sha": "b3ea57c47e00",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bea2c7453b4a": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 Vue 3 前后端分离的企业内容管理系统课程项目",
+   "review": "这是一个 Java 框架技术课程的四人小组项目，实现企业级 CMS，包含文章内容管理、审核发布工作流、标签/分类、权限体系与操作审计。后端采用 Spring Boot + MyBatis-Plus + Redis 会话缓存，前端为 Vue 3 + Element Plus。系统不提供公开注册，账号由管理员创建；数据库需按顺序手动导入 SQL 脚本建表并导入权限基线数据。",
+   "highlights": [
+    "提供文章内容管理、审核发布工作流、标签/分类、权限体系（53 个权限码、95 条授权关系）与操作审计功能",
+    "包含 57 个接口的 API 清单与 OpenAPI 3.0 契约文件，可用于 Apifox 导入",
+    "使用 Redis 实现 Bearer Token 会话与门户业务缓存，数据库脚本含种子账号（管理员、编辑、审核员、普通员工四种角色）"
+   ],
+   "use_cases": [
+    "作为 Java 框架技术课程的团队项目设计与协作开发实践参考",
+    "需要学习 Spring Boot + MyBatis-Plus + Vue 3 前后端分离架构的开发者",
+    "用于演示基于角色的权限体系与内容审核发布流程的场景"
+   ]
+  },
+  "sha": "bea2c7453b4a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5432f7ccb11": {
+  "identity": {
+   "one_liner": "面向2026 OceanBase大赛加时轮的单进程向量数据库实现",
+   "review": "MiniVectorDB 是为2026 OceanBase数据库竞赛加时轮编写的独立实现，运行于单个自包含Python进程，通过stdin/stdout交换SQL语句。支持含VECTOR(n)类型的SQL子集、事务与持久化日志，向量检索采用精确扫描而非近似索引。数据保存在内存中，偏向语义正确性而非大规模数据集的性能。",
+   "highlights": [
+    "支持含 VECTOR(n) 类型、L2_DISTANCE TopK 查询与 CREATE VECTOR INDEX 的 SQL 子集，含事务（BEGIN/COMMIT/ROLLBACK）",
+    "每次自动提交变更以完整 JSON 记录追加至 /data/journal.ndjson 并 fsync，启动时回放日志并忽略损坏的末尾记录",
+    "exact 与 ann 两种模式均走精确扫描路径，Recall@10 保持 1.0"
+   ],
+   "use_cases": [
+    "参加 OceanBase 数据库竞赛的参赛实现",
+    "需要精确向量 TopK 检索与事务可见性保证的场景",
+    "按竞赛评测协议（stdin/stdout、/data 持久化）运行的离线基准测试"
+   ]
+  },
+  "sha": "e5432f7ccb11",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

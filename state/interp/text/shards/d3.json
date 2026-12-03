@@ -3437,5 +3437,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5253d6dd8109": {
+  "identity": {
+   "one_liner": "基于 .NET/C# 的分布式 SQL 数据库，SQL 接口叠加 Raft 复制的事务性 KV 存储层",
+   "review": "CamusDB 是用 C# 编写、运行在 .NET 上的分布式 SQL 数据库，通过 Raft 复制的事务性键值存储层提供 SQL 接口。事务默认串行化隔离并保证强一致性，采用两阶段锁与 wait-die 死锁避免，跨分区写入使用两阶段提交。数据库支持写时复制分支、删除对象恢复与时间点读取。README 注明项目已用于生产但部分功能较新，API 与存储格式可能在版本间变更。客户端通过 JSON/HTTP 或 gRPC 访问。",
+   "highlights": [
+    "支持串行化隔离（默认）、读已提交隔离、两阶段锁与跨分区两阶段提交，基于 Raft 共识复制",
+    "支持写时复制数据库分支（CREATE DATABASE … BRANCH FROM）、已删除对象恢复（RELINK）与 AS OF SYSTEM TIME 历史快照读取",
+    "提供 jsonb 列、GIN 索引、窗口函数、物化视图、行级 TTL、向量距离排序查询，以及用 C# 编写的扩展（函数、触发器、存储过程）"
+   ],
+   "use_cases": [
+    "需要默认串行化隔离与强一致事务的分布式 SQL 应用场景",
+    "通过数据库分支创建测试/暂存副本，或利用时间点读取排查误删/误改数据的场景",
+    "基于 .NET 平台部署，并使用 C# 扩展数据库函数与存储过程的团队"
+   ]
+  },
+  "sha": "5253d6dd8109",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9dcacf5dd7d3": {
+  "identity": {
+   "one_liner": "基于 SQLite 的本地优先多 Agent 长期记忆库，零依赖纯 Python 实现",
+   "review": "SynapseVault 是一个 Python 3.11+ 标准库实现的结构化长期记忆库，用于在 Cursor、Claude Code、Codex 等 MCP 客户端间共享记忆。它以 SQLite WAL + FTS5 存储，提供衰减/墓碑生命周期治理、CAS 版本链与召回审计表。适用规模为每库约一万条以内的原子事实，需 Python 3.11+ 环境。",
+   "highlights": [
+    "零第三方依赖，纯 Python 3.11+ 标准库实现，支持 Windows/Linux/macOS",
+    "三级检索引擎：Tier 0 本地词法检索（FTS5 + BM25 + CJK 2-gram），Tier 1A/1B 可选语义回退",
+    "提供版本链、CAS 乐观锁、supersedes/contradicts 关系、recall_traces 审计表与只读 Markdown 导出"
+   ],
+   "use_cases": [
+    "在多个编码 Agent 工具之间共享用户偏好、架构决策等长期记忆",
+    "无 GPU、需完全离线运行的本地环境",
+    "需要追溯记忆来源（trace_id、版本、客户端）的可审计工作流"
+   ]
+  },
+  "sha": "9dcacf5dd7d3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b72d1cf748ea": {
+  "identity": {
+   "one_liner": "OSME 是一个模块化、可独立安装各模块的开源 ERP 系统。",
+   "review": "OSME（Open Source Modular Enterprise）是面向企业的模块化开源 ERP，技术栈为 .NET + PostgreSQL + React/TypeScript。每个模块可独立安装并自带 API、webhook 与 Excel/CSV 导入导出；税务规则按国家打包，墨西哥优先。当前处于建设中状态，尚无可安装发布版：已实现账号与角色权限、初始设置向导、IT 工单模块和变更日志，界面目前仅支持西班牙语，文档也以西班牙语为主。",
+   "highlights": [
+    "每个模块独立安装，自带公共 API、webhook 事件通知及 Excel/CSV 导入导出",
+    "已运行功能包括账号与角色权限、逐步初始设置、IT 工单模块和记录谁/何时/改了什么的变更日志（可导出 CSV/Excel）",
+    "服务器仅通过 HTTPS 响应整个本地网络，本地运行需 .NET 10 SDK、Node 24 + pnpm 和 Docker 上的 PostgreSQL"
+   ],
+   "use_cases": [
+    "需要工单跟踪与设备库存的内部 IT 部门（现有 IT Desk 模块）",
+    "希望在公司办公室或自租服务器上自托管、不依赖云服务的部署场景",
+    "面向墨西哥及拉美本地化税务规则的企业场景（核心财政中立，按国家打包）"
+   ]
+  },
+  "sha": "b72d1cf748ea",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fba3ed5686cd": {
+  "identity": {
+   "one_liner": "面向SQL初学者的PostgreSQL分课练习集，含脚本与答案",
+   "review": "该仓库提供一套按顺序编号的PostgreSQL入门课程，以虚构大学的students、courses、registrations表为练习数据。内容以.sql脚本文件组织，通过psql的\\i命令逐个运行，覆盖建表、插入、查询过滤、更新删除、聚合、连接、改表、事务等主题，每个课程文件夹配有exercises.md练习和solutions/答案。角色权限课程标注为可选且需管理员权限。适合零基础学习者在本地PostgreSQL环境中动手练习。",
+   "highlights": [
+    "包含8个按序运行的.sql课程脚本及可选角色权限课程，涵盖建表、数据插入、查询过滤、更新删除、聚合、连接、ALTER TABLE与事务",
+    "每个课程文件夹包含exercises.md练习提示与solutions/答案文件",
+    "提供reset.sql可重建academic schema及示例数据，删除示例命令默认以注释形式关闭"
+   ],
+   "use_cases": [
+    "零基础学习者通过psql SQL Shell逐步练习SQL命令",
+    "教学场景中按文件顺序演示建库、建表、查询、事务等流程",
+    "需要重复练习时用reset.sql重置示例数据"
+   ]
+  },
+  "sha": "fba3ed5686cd",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

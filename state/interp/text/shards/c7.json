@@ -3782,5 +3782,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "341e19acc054": {
+  "identity": {
+   "one_liner": "开源现场服务调度与业务管理应用，本地运行，基于 Preact + Hono + SQLite。",
+   "review": "OpenFieldService 是一个面向服务型公司（虫害防治、暖通、管道、清洁、园林等）的现场服务调度与业务管理应用，支持作业排班、客户管理、开票、物料追踪和技术员派工。它以 SQLite 本地运行，无云端依赖，可自托管，也可通过 Clawnify 连接器在 MCP 兼容的 AI 聊天中使用。注意：旧数字 ID 数据库迁移到 UUID 前不可写入，所有权转移、维护计划、遥测等功能未包含。",
+   "highlights": [
+    "支持作业排程、周历视图、技术员派工、客户管理、从已完成作业生成发票及物料与库存追踪",
+    "所有记录使用 UUID 标识，提供可书签的 URL 路由与 AI 代理优化的双模式 UI（?agent 参数）",
+    "提供离线字段访问：当前排程与当日作业包保存在浏览器中只读使用，离线写入不被排队"
+   ],
+   "use_cases": [
+    "为虫害防治、暖通、管道、清洁、园林等垂直行业配置服务类型、定价与工作流",
+    "在无网络信号的现场通过离线缓存查看当日客户、地址、检查清单与物料信息",
+    "自托管管理从排班到开票的完整现场服务业务流程"
+   ]
+  },
+  "sha": "341e19acc054",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74c58f9f5850": {
+  "identity": {
+   "one_liner": "确定性应用运行时，记录历史日志以重放生产流量并验证变更",
+   "review": "Kronik 是一个 Rust 编写的单一二进制运行时，将每次输入、副作用结果和状态变化写入只追加日志，从而把系统变为其历史的确定性函数。它运行带 KV 状态和 SQLite 数据库的 Wasm actor（支持 TypeScript、Rust、Python、Go）及 OCI 镜像程序，变更可对录制流量重放并生成行为差异供审批。项目为 pre-alpha 阶段，集群能力尚不完整，不适合生产环境。",
+   "highlights": [
+    "提供只追加日志机制，在输入应用、交付或应答前记录全部输入与副作用结果，使重放结果确定",
+    "支持运行 Wasm 组件 actor（含 KV 状态与 SQLite 数据库，可用 TS/Rust/Python/Go 编写）及 OCI 镜像的 Linux 程序",
+    "通过 CLI、JSON API、MCP 服务器及内嵌管理界面（OIDC 登录）提供重放差异审阅与审批流程"
+   ],
+   "use_cases": [
+    "将提议的代码变更对已录制的生产流量进行重放，上线前以行为差异形式审阅",
+    "基于确定性重放进行回归测试与确定性模拟测试",
+    "通过 MCP 服务器供 AI 代理读取嵌入二进制的 agent 指南与 API 参考"
+   ]
+  },
+  "sha": "74c58f9f5850",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb2e6c74bd07": {
+  "identity": {
+   "one_liner": "chDB 的 Bun FFI 绑定，在 Bun 运行时中执行嵌入式 ClickHouse SQL 查询",
+   "review": "该项目为 bun 运行时提供 chDB（基于 ClickHouse 的嵌入式 SQL 引擎）的 FFI 绑定。提供 ephemeral query() 与带持久化路径的 Session 两种查询方式，并支持将 JavaScript 函数注册为 SQL 标量 UDF。处于实验阶段，需系统安装 libchdb 及 gcc 或 clang；标量函数需 libchdb v26.11.2-rc.3 及以上。",
+   "highlights": [
+    "提供 query()（临时查询）和 Session（指定目录的持久化会话）两种查询接口，支持 CSV 等输出格式",
+    "支持通过 registerScalarFunction 将 JavaScript 函数注册为 ClickHouse 标量 UDF，支持 rowFunction 与 batchFunction 两种形式及 volatile、specialHandling、binaryStrings 等选项",
+    "支持 Bool、整数、浮点、String、Date/DateTime、Nullable、LowCardinality 等 ClickHouse 类型与 JavaScript 类型的映射，Array、Tuple、Map、Decimal、UUID 等类型在注册时被拒绝"
+   ],
+   "use_cases": [
+    "在 Bun 应用中直接运行嵌入式 ClickHouse SQL 查询",
+    "在 SQL 查询中以标量 UDF 方式调用 JavaScript 函数处理数据",
+    "通过 Session 在指定目录中维护持久化的查询会话"
+   ]
+  },
+  "sha": "eb2e6c74bd07",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2152d3fa0dc5": {
+  "identity": {
+   "one_liner": "Rust/GPUI 编写的原生跨平台数据库客户端，驱动插件化并经 Arrow 传输结果。",
+   "review": "tablex 是用 Rust 与 GPUI 编写的桌面数据库客户端，支持 macOS、Linux 和 Windows。它通过运行时下载、校验并加载的驱动插件连接 PostgreSQL、MySQL、MongoDB、Redis 等数据库，查询结果以 Apache Arrow 格式传送到虚拟化表格。编辑器提供补全、历史记录、图表和 AI 助手，附带独立的 tablex-mcp 服务器。Linux 和 Windows 版本目前为预览状态，应用尚未公证或签名。",
+   "highlights": [
+    "驱动插件在运行时下载、校验并加载，覆盖 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、DuckDB、MongoDB、Redis 和 ClickHouse",
+    "查询结果以 Apache Arrow 格式从驱动传输到虚拟化数据网格，网格支持就地编辑与分阶段变更",
+    "内置 AI 助手（Anthropic、OpenAI、兼容服务、Ollama）可读取 schema 并执行查询，修改数据的语句需先确认"
+   ],
+   "use_cases": [
+    "需要在同一桌面应用中管理多种 SQL 与 NoSQL 数据库连接的日常开发与数据查询",
+    "通过 SSH 隧道访问远程数据库，并进行表格内编辑、筛选、复制与导出",
+    "将已保存的数据库连接接入 MCP 客户端，供 AI 工具经 tablex-mcp 查询"
+   ]
+  },
+  "sha": "2152d3fa0dc5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2365adb84229": {
+  "identity": {
+   "one_liner": "基于 Java 17 与 openGauss JDBC 的课程预约 Web 实验项目",
+   "review": "该项目是一个课程预约 Web 应用，使用 Java 17 与 openGauss JDBC 5.0.0 访问 openGauss Lite 5.0.0 数据库。CourseBooking.java 实现页面、预约接口和健康检查，schema.sql 初始化课程表与预约表，通过 Dockerfile 构建镜像并以 Docker 容器运行。数据库地址与密码经环境变量传入。README 包含从建库、配置 pg_hba.conf 到部署验证的完整步骤，适合课程实验环境使用。",
+   "highlights": [
+    "提供预约接口并含健康检查端点 /health",
+    "通过 schema.sql 初始化课程表与预约表",
+    "以环境变量 DB_URL、DB_PASSWORD 传入数据库连接信息，依赖带 SHA-256 校验的 JDBC 驱动"
+   ],
+   "use_cases": [
+    "课程实验中部署基于 openGauss 的预约 Web 应用",
+    "验证同一预约请求重复提交时的幂等/冲突行为（第二次返回 HTTP 409）",
+    "在 Docker 宿主网络环境下练习 openGauss 数据库配置与连接"
+   ]
+  },
+  "sha": "2365adb84229",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "320ea600e769": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的分享有趣知识点并辅助记忆的 Web 应用",
+   "review": "Tidbit Review 是一个用于分享有趣观点与知识片段（tidbit）的 Web 应用，用户可发布、评论、策展和点赞内容，站内展示热门条目，并提供间隔重复机制帮助用户记住收藏的条目。后端使用 Spring Boot，配合 Postgres 或 SQLite 及 Redis；前端采用服务端渲染 HTML 加 HTMX、Tailwind CSS。架构细节见 docs/ARCHITECTURE.md。",
+   "highlights": [
+    "支持用户发布 tidbit，并对内容进行评论、策展与点赞",
+    "内置间隔重复（spaced repetition）机制帮助用户记忆内容",
+    "使用 Redis 存储点赞分数等运行时瞬时数据，Postgres 或 SQLite 作为业务数据库"
+   ],
+   "use_cases": [
+    "分享和浏览有趣知识片段并参与社区讨论",
+    "需要以间隔重复方式记住自己收藏的知识点",
+    "作为 Spring Boot + HTMX 服务端渲染应用的参考开发项目"
+   ]
+  },
+  "sha": "320ea600e769",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3487,5 +3487,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5617922c46df": {
+  "identity": {
+   "one_liner": "面向电商售后的 Python Agent 全栈演示，基于 FastAPI 与 LangGraph 组织带租户边界的可评估工作流。",
+   "review": "这是一个从 Dify 原型迁移为代码实现的电商售后 Agent 工程演示，将订单查询、政策 RAG、模拟物流查询与退款审批编排为 LangGraph 工作流。面向学习 Agent 全栈工程的开发者，提供 Vue 3 工作台、固定演示令牌复现角色与租户隔离，配套 pytest、评估脚本、Docker Compose 与可选 Langfuse 追踪。当前聊天时间线不支持 token 流式输出。",
+   "highlights": [
+    "FastAPI + LangGraph 路由实现订单查询、政策 RAG、模拟物流与人工审批（中断/恢复）工作流",
+    "支持角色与租户隔离校验，包含固定演示令牌、审批任务分配与请求人自批拒绝",
+    "提供路由、安全与检索评估脚本、pytest 全量测试（243 passed 快照）、GitHub Actions 与 Docker Compose 部署，Langfuse 可记录请求、Graph 节点与模型调用"
+   ],
+   "use_cases": [
+    "学习 LangGraph/FastAPI 构建 Agent 工作流的工程结构参考",
+    "演示带租户与审批边界的企业客服系统流程",
+    "作为 RAG 检索、Agent 路由与安全评估口径的实验环境"
+   ]
+  },
+  "sha": "5617922c46df",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03ca430c27ce": {
+  "identity": {
+   "one_liner": "实时防撤回的 Telegram 归档系统，消息到达即写入本地 SQLite 与内容寻址存储",
+   "review": "tg-archive 是一个运行在用户自己设备上的 Telegram 归档工具，通过 MTProto（Go + gotd/td）在消息到达时即写入本地副本，撤回仅添加删除标记而不移除内容。数据存于 SQLite（WAL + FTS5）和 sha256 内容寻址文件库，配备可安装为 PWA 的内嵌 Web 控制台与 Android 客户端，采用 AGPL-3.0 许可并含 Ed25519 在线激活机制。命令行二进制名仍为 tdl，构建需 Go 1.26+。",
+   "highlights": [
+    "实时捕获：消息到达即落盘，撤回/删除仅添加标签，文本、媒体与时间戳保持字节一致（sha256 校验），编辑记录保留为版本",
+    "全文检索：SQLite FTS5 + 内嵌 gse 中文分词器，支持 from:/has:/before: 语法，可流式导出 CSV/JSON/JSONL 与 Telegram Desktop 格式",
+    "媒体三类抓取：原生媒体经 API 入 CAS 库，外部视频交给 yt-dlp，t.me 引用帖经 Telegram API 抓取；含每日 VACUUM INTO 备份与会话 AES-GCM 加密"
+   ],
+   "use_cases": [
+    "需要持续归档频道/群组消息并保留编辑与删除痕迹的个人账号",
+    "对已归档中文/英文消息做本地全文检索与导出",
+    "配置关键词规则后经 Webhook 或 Bot API 推送提醒"
+   ]
+  },
+  "sha": "03ca430c27ce",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

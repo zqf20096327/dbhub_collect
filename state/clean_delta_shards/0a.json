@@ -42607,5 +42607,2574 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "1347b6ffbc23+2": {
+  "fn": "redbase-app/redb-identity",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    4,
+    3,
+    4,
+    [
+     "> Built on OpenIddict and redb.Route. Every endpoint is a `direct-vm://` route — call it over HTTP, gRPC, RabbitMQ, SignalR, or **straight from another in-process module with zero network overhead**. Ships as `.tpkg` packages for redb.Tsak. REDB-backed, cluster-ready, standards-compliant."
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    4,
+    7
+   ],
+   [
+    "replace",
+    7,
+    26,
+    7,
+    24,
+    [
+     "License: Apache 2.0",
+     "Website",
+     ".NET",
+     "Providers",
+     "NuGet: redb.Identity.Core",
+     "NuGet: redb.Identity.Http",
+     "NuGet: redb.Identity.Client",
+     "OIDC",
+     "OAuth",
+     "DPoP",
+     "PAR",
+     "JAR",
+     "DCR",
+     "SCIM-2E7D32)",
+     "FIDO2",
+     "Engine",
+     "Runtime"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    24,
+    26
+   ],
+   [
+    "replace",
+    28,
+    41,
+    26,
+    27,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    43,
+    27,
+    29
+   ],
+   [
+    "replace",
+    43,
+    44,
+    29,
+    30,
+    [
+     "|If you want…|redb.Identity gives you…|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    30,
+    31
+   ],
+   [
+    "replace",
+    45,
+    46,
+    31,
+    32,
+    [
+     "|A full OIDC / OAuth 2.1 server without ASP.NET coupling|A `direct-vm://`-only core: `token`, `authorize`, `userinfo`, `introspect`, `revoke`, `jwks`, `.well-known/openid-configuration`, PAR, JAR (signed request objects), Device Code, Dynamic Registration.|"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    51,
+    32,
+    37
+   ],
+   [
+    "replace",
+    51,
+    61,
+    37,
+    47,
+    [
+     "|HTTP / gRPC / RabbitMQ / SignalR endpoints|Drop in the matching facade `.tpkg`. Each facade is a thin transport bridge — no business logic.|",
+     "|A drop-in user / group / scope / client / consent / audit / session store|Built-in storage via redb.Core typed `*Props` objects. Code-first schemes, no migrations.|",
+     "|Multi-instance / cluster deployment|DataProtection key-ring + signing keys shared through redb object store. Cleanup timers run leader-only via `.Cluster(true)`.|",
+     "|Modern MFA|TOTP (RFC 6238) + SMS/Email OTP + WebAuthn (FIDO2) + Recovery codes. E-mail codes go out through the SMTP channel (`Smtp.Enabled`) or the host's own e-mail channel; SMS OTP needs a delivery channel registered by the host, and none ships.|",
+     "|Self-service for end users|`/me/profile`, `/me/sessions`, `/me/mfa`, `/me/webauthn`, `/me/consents`, `/me/federated`.|",
+     "|Federation|OIDC / GitHub external providers, stored as redb props objects, admin CRUD.|",
+     "|Backchannel logout that works across replicas|RFC 8417-style revoked-SID list (`/revoked-sids/add` + `/since`) + push-and-poll fallback.|",
+     "|SCIM 2.0 provisioning|Users + Groups + Bulk endpoints (RFC 7644).|",
+     "|RFC compliance|OIDC Core, OAuth 2.1, RFC 7662 (Introspection), RFC 7591/7592 (DCR), RFC 8628 (Device Code), RFC 9126 (PAR), **RFC 9101 (JAR — JWT-Secured Authorization Request, opt-in)**, RFC 9068 (JWT access-token profile — `at+jwt`, full claim set, `aud` issued and verified), RFC 8707 (Resource Indicators), RFC 8693 (Token Exchange, opt-in), RFC 9449 (DPoP), RFC 8417 / OIDC Backchannel Logout.|",
+     "|Conformance you can check|Exercised against the **official OpenID Foundation conformance suite** (Config OP, Basic OP). Unsigned `alg:none` request objects are refused, as FAPI 2.0 requires. Per-module results: OPENID_CERTIFICATION.md.|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    72,
+    47,
+    58
+   ],
+   [
+    "replace",
+    72,
+    78,
+    58,
+    59,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    80,
+    59,
+    61
+   ],
+   [
+    "replace",
+    80,
+    81,
+    61,
+    62,
+    [
+     "|Package|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    62,
+    63
+   ],
+   [
+    "replace",
+    82,
+    89,
+    63,
+    70,
+    [
+     "|`redb.Identity.Core`|OAuth 2.1 / OIDC engine — OpenIddict pipeline, redb stores, MFA, WebAuthn, federation, signing keys|",
+     "|`redb.Identity.Http`|HTTP / HTTPS facade — discovery, token, authorize, userinfo, introspect, JWKS, PAR, DCR, SCIM, `/me`, management|",
+     "|`redb.Identity.Grpc`|gRPC facade — service-to-service surface (token, introspect, revoke, userinfo, discovery, JWKS) + the management services; `.proto` contracts ship in `redb.Identity.Contracts` under `Protos/`|",
+     "|`redb.Identity.Soap`|WS-Trust facade — `Issue`, `Validate`, `Cancel`, `Renew` over SOAP on the same core routes; WSDL published on GET; TLS required, and its absence is a refusal to start|",
+     "|`redb.Identity.Management`|Transport-neutral management + self-service controllers — thin adapters over `direct-vm://identity-manage-*`, shared by every facade|",
+     "|`redb.Identity.Contracts`|Wire DTOs + route-name constants (shared by Core, Http, Client)|",
+     "|`redb.Identity.Client`|Typed HTTP SDK (`IIdentityClient`) + backchannel OIDC client|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    70,
+    71
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "5f0be0f96d18+2": {
+  "fn": "sacenox/irvc",
+  "clean_ver": "2",
+  "raw_lines": 8,
+  "ops": [
+   [
+    "equal",
+    0,
+    8,
+    0,
+    8
+   ],
+   [
+    "replace",
+    8,
+    9,
+    8,
+    9,
+    [
+     "irvc in use: chat, mentions, a voice channel with a screen share, a group chat, a video call, and themes"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    9,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "The same 48 seconds as a video you can pause: docs/showcase.mp4."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    15,
+    11,
+    15
+   ],
+   [
+    "replace",
+    15,
+    17,
+    15,
+    17,
+    [
+     " blocks, link previews, reactions, pins, editing and deleting. History loads",
+     " as you scroll, and unread counts follow you across devices."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    19,
+    18,
+    19,
+    [
+     " You can mute `@everyone` and `@here` per channel."
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    19,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     " key, `/gif` searches for one."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    24,
+    22,
+    24,
+    [
+     " volume, a noise gate, and noise suppression. You see who is in a channel",
+     " before you join it."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     " ring. Share a screen, with its audio, into any call."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    26,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     " role, and three text sizes."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    31,
+    29,
+    31,
+    [
+     " days. An optional list of trusted users limits who creates and deletes",
+     " channels."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    42,
+    31,
+    42
+   ],
+   [
+    "replace",
+    42,
+    45,
+    42,
+    45,
+    [
+     " git clone https://github.com/sacenox/irvc.git",
+     " cd irvc",
+     " make"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    45,
+    48
+   ],
+   [
+    "replace",
+    48,
+    49,
+    48,
+    49,
+    [
+     " export IRVC_SESSION_SECRET=$(./irvc --gen-secret)"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    52,
+    49,
+    52
+   ],
+   [
+    "replace",
+    52,
+    53,
+    52,
+    53,
+    [
+     " ./irvc invite"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    53,
+    56
+   ],
+   [
+    "replace",
+    56,
+    57,
+    56,
+    57,
+    [
+     " ./irvc"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    59,
+    57,
+    59
+   ],
+   [
+    "replace",
+    59,
+    60,
+    59,
+    60,
+    [
+     " username and a password."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    69,
+    60,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     "Calls run through LiveKit, an open"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    73,
+    70,
+    73
+   ],
+   [
+    "replace",
+    73,
+    74,
+    73,
+    74,
+    [
+     " LiveKit releases."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    77,
+    74,
+    77
+   ],
+   [
+    "replace",
+    77,
+    84,
+    77,
+    84,
+    [
+     " port: 7880",
+     " rtc:",
+     " tcp_port: 7881",
+     " udp_port: 7882",
+     " use_external_ip: false",
+     " keys:",
+     " irvc: <a long random secret>"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    87,
+    84,
+    87
+   ],
+   [
+    "replace",
+    87,
+    88,
+    87,
+    88,
+    [
+     " livekit-server --config livekit.yaml"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    91,
+    88,
+    91
+   ],
+   [
+    "replace",
+    91,
+    95,
+    91,
+    95,
+    [
+     " export IRVC_LIVEKIT_URL=ws://localhost:7880",
+     " export IRVC_LIVEKIT_API_KEY=irvc",
+     " export IRVC_LIVEKIT_SECRET=<the same secret>",
+     " ./irvc"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    103,
+    95,
+    103
+   ],
+   [
+    "replace",
+    103,
+    105,
+    103,
+    105,
+    [
+     " cd deploy/dev",
+     " podman-compose up -d --build"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    107,
+    105,
+    107
+   ],
+   [
+    "replace",
+    107,
+    108,
+    107,
+    108,
+    [
+     "deploy/dev/README.md. This stack is for trying irvc"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    115,
+    108,
+    115
+   ],
+   [
+    "replace",
+    115,
+    116,
+    115,
+    116,
+    [
+     "LiveKit and Caddy on one Linux host, with systemd."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    118,
+    116,
+    118
+   ],
+   [
+    "replace",
+    118,
+    119,
+    118,
+    119,
+    [
+     " `livekit.example.com`."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    121,
+    119,
+    121
+   ],
+   [
+    "replace",
+    121,
+    122,
+    121,
+    122,
+    [
+     " The last two carry the call media, and nothing proxies them."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    125,
+    122,
+    125
+   ],
+   [
+    "replace",
+    125,
+    128,
+    125,
+    128,
+    [
+     " chat.example.com {",
+     " reverse_proxy 127.0.0.1:8080",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    128,
+    129
+   ],
+   [
+    "replace",
+    129,
+    132,
+    129,
+    132,
+    [
+     " livekit.example.com {",
+     " reverse_proxy 127.0.0.1:7880",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    135,
+    132,
+    135
+   ],
+   [
+    "replace",
+    135,
+    143,
+    135,
+    143,
+    [
+     " port: 7880",
+     " rtc:",
+     " tcp_port: 7881",
+     " port_range_start: 50000",
+     " port_range_end: 60000",
+     " use_external_ip: true",
+     " keys:",
+     " irvc: <a long random secret>"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    145,
+    143,
+    145
+   ],
+   [
+    "replace",
+    145,
+    146,
+    145,
+    146,
+    [
+     " `/etc/irvc.env`."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    146,
+    147
+   ],
+   [
+    "replace",
+    147,
+    152,
+    147,
+    152,
+    [
+     " IRVC_LISTEN_ADDR=127.0.0.1:8080",
+     " IRVC_SESSION_SECRET=<output of ./irvc --gen-secret>",
+     " IRVC_LIVEKIT_URL=wss://livekit.example.com",
+     " IRVC_LIVEKIT_API_KEY=irvc",
+     " IRVC_LIVEKIT_SECRET=<the secret from step 4>"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    154,
+    152,
+    154
+   ],
+   [
+    "replace",
+    154,
+    155,
+    154,
+    155,
+    [
+     " `media/` relative to its working directory, so point that at the checkout."
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    155,
+    156
+   ],
+   [
+    "replace",
+    156,
+    160,
+    156,
+    160,
+    [
+     " [Unit]",
+     " Description=irvc",
+     " After=network-online.target",
+     " Wants=network-online.target"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    160,
+    161
+   ],
+   [
+    "replace",
+    161,
+    167,
+    161,
+    167,
+    [
+     " [Service]",
+     " WorkingDirectory=/srv/irvc",
+     " ExecStart=/srv/irvc/irvc",
+     " EnvironmentFile=/etc/irvc.env",
+     " User=irvc",
+     " Restart=on-failure"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    167,
+    168
+   ],
+   [
+    "replace",
+    168,
+    170,
+    168,
+    170,
+    [
+     " [Install]",
+     " WantedBy=multi-user.target"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    170,
+    171
+   ],
+   [
+    "replace",
+    171,
+    172,
+    171,
+    172,
+    [
+     " Run `livekit-server --config /etc/livekit.yaml` the same way."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    179,
+    172,
+    179
+   ],
+   [
+    "replace",
+    179,
+    191,
+    179,
+    191,
+    [
+     "|Variable|Default|Meaning|",
+     "|---|---|---|",
+     "|`IRVC_SESSION_SECRET`|none|Required. Signs the session cookies.|",
+     "|`IRVC_LISTEN_ADDR`|`:8080`|Address to listen on.|",
+     "|`IRVC_DB_PATH`|`irvc.db`|The SQLite file.|",
+     "|`IRVC_MEDIA_DIR`|`media`|Where uploads are stored.|",
+     "|`IRVC_MAX_UPLOAD`|`8388608`|Largest upload, in bytes.|",
+     "|`IRVC_LIVEKIT_URL`|none|The LiveKit URL the browser connects to.|",
+     "|`IRVC_LIVEKIT_API_KEY`|none|Must match a key in `livekit.yaml`.|",
+     "|`IRVC_LIVEKIT_SECRET`|none|Must match that key's secret.|",
+     "|`IRVC_GIPHY_API_KEY`|none|Turns on `/gif` and the gif picker.|",
+     "|`IRVC_TRUSTED_USERS`|none|Comma-separated usernames. Only they create and delete channels. Unset means everyone can.|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    199,
+    191,
+    199
+   ],
+   [
+    "replace",
+    199,
+    202,
+    199,
+    202,
+    [
+     " make # build the server and the web app",
+     " make test # go test, and the npm tests if there are any",
+     " make fmt # goimports, oxfmt and oxlint"
+    ]
+   ],
+   [
+    "equal",
+    202,
+    207,
+    202,
+    207
+   ],
+   [
+    "replace",
+    207,
+    210,
+    207,
+    210,
+    [
+     "deploy/dev is a full local stack in containers, with",
+     "LiveKit and six test users. irvc.md is the design document.",
+     "fruit/README.md explains how to add color schemes."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    212,
+    210,
+    212
+   ],
+   [
+    "replace",
+    212,
+    214,
+    212,
+    213,
+    [
+     "MIT."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "1668fe6f14cf+2": {
+  "fn": "Akin01/wasche",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "Wasche Logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " Wasche "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    9,
+    4,
+    5,
+    [
+     " Native WhatsApp Model Context Protocol (MCP) Server, Background Scheduler Sidecar & Multi-Account Engine "
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    5,
+    6
+   ],
+   [
+    "replace",
+    10,
+    19,
+    6,
+    11,
+    [
+     " License",
+     " Model Context Protocol",
+     " Rust 2024",
+     " SolidJS v2 + Vite",
+     " M8ven Score"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    26,
+    11,
+    18
+   ],
+   [
+    "replace",
+    26,
+    27,
+    18,
+    19,
+    [
+     "- **48 Native MCP Tools Across 8 Domains**: Full programmatic control over multi-account lifecycles, 1:1 direct messaging, uncompressed document/media attachments, address book contact sync, contact groups and CSV/Excel import, anti-ban campaign automation, recipient queue manipulation, multi-sender account pooling, and historical run auditing. See the MCP Tools Reference."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    48,
+    19,
+    40
+   ],
+   [
+    "replace",
+    48,
+    56,
+    40,
+    41,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    66,
+    41,
+    51
+   ],
+   [
+    "replace",
+    66,
+    78,
+    51,
+    52,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    80,
+    52,
+    54
+   ],
+   [
+    "replace",
+    80,
+    81,
+    54,
+    55,
+    [
+     "The web dashboard will be available at **`http://127.0.0.1:3030`**. To try it with a dummy dataset, see Development."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    84,
+    55,
+    58
+   ],
+   [
+    "replace",
+    84,
+    89,
+    58,
+    63,
+    [
+     "|Command|What it does|",
+     "|---|---|",
+     "|`wasche`|MCP server over stdio. It forwards every tool call to the daemon on `WASCHE_WEB_PORT` (default `3030`), and starts the daemon in the background when none answers.|",
+     "|`wasche daemon`|Runs the WhatsApp connections, campaign scheduler and dashboard until stopped. Only one daemon runs per port; a second one exits.|",
+     "|`wasche stop`|Asks the daemon to shut down cleanly.|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    63,
+    64
+   ],
+   [
+    "replace",
+    90,
+    91,
+    64,
+    65,
+    [
+     "The daemon keeps running after the MCP client that started it exits, so the dashboard and scheduled campaigns keep working between agent sessions. A daemon started by an MCP client appends its log to `wasche.log` in the data directory (moved to `wasche.log.1` once it passes 10 MB). Give every MCP client the same binary, `WASCHE_DATA_DIR` and `WASCHE_WEB_PORT`: the first one to start the daemon decides where it keeps its data. See Daemon & MCP Clients for start-up, mixing binaries and versions, upgrading and troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    98,
+    65,
+    72
+   ],
+   [
+    "replace",
+    98,
+    104,
+    72,
+    78,
+    [
+     "- MCP Tools Reference: every tool and its parameters",
+     "- Daemon & MCP Clients: process model, sharing one daemon across agents, mixed versions, upgrades and troubleshooting",
+     "- Architecture Specification: system diagram, multi-account model, pacing and scheduler internals",
+     "- Development: demo data fixtures",
+     "- Broadcast Durability & Anti-Abuse Realities",
+     "- WhatsApp Media & Multi-Attachment Protocol Realities"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    106,
+    78,
+    80
+   ],
+   [
+    "replace",
+    106,
+    108,
+    80,
+    81,
+    [
+     "Licensed under the **Apache License, Version 2.0**. See LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "0baceb8c289c+2": {
+  "fn": "Galabavamsi/CSL559_CSD_Group_Project",
+  "clean_ver": "2",
+  "raw_lines": 11,
+  "ops": [
+   [
+    "equal",
+    0,
+    11,
+    0,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "**New to the project? Read `docs/HANDOVER.md` first.** It covers where things stand, where"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    18,
+    12,
+    18
+   ],
+   [
+    "replace",
+    18,
+    28,
+    18,
+    28,
+    [
+     "|What|Where|Sign-in|",
+     "|---|---|---|",
+     "|**Phone app** for Android (customer, farmer, delivery agent)|Release `app-staging-2026-11-24`|An email address; a six-digit code is sent to it|",
+     "|**Hub desk**: customer, picker and store side by side, with live events|https://staging.farm2home.galabavamsi.com/|Staff password|",
+     "|**Ops dashboard**: what needs action, then each figure beside its target|https://staging.farm2home.galabavamsi.com/ops.html|Staff password|",
+     "|**Intake**: weigh, grade and put away a farm lot|https://staging.farm2home.galabavamsi.com/intake.html?store=6|Staff password|",
+     "|**Picker**: claim an order, scan each unit, pack|https://staging.farm2home.galabavamsi.com/picker.html?store=6|Staff password|",
+     "|**Network map**: zones, demand, requests for delivery, where to open a hub|https://staging.farm2home.galabavamsi.com/network.html?city=bhilai|Staff password|",
+     "|**API**: every call, with a form to try it|https://staging.farm2home.galabavamsi.com/docs|None to read|",
+     "|**Report**: system design, the screens in pictures, measurements|`docs/handbook/JustInTimeFarm2Home-handbook.pdf`||"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    28,
+    30
+   ],
+   [
+    "replace",
+    30,
+    32,
+    30,
+    32,
+    [
+     " in Bhilai, and 1 DS-01 Central and 2 DS-02 North in Bangalore. On the hub desk and the dashboard, choose the hub",
+     " from the menu at the top."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    32,
+    33
+   ],
+   [
+    "replace",
+    33,
+    35,
+    33,
+    35,
+    [
+     " AWS Secrets Manager under `farm2home/staging/staff-password`, never in this repository. Any number of people can",
+     " be signed in at once, each on their own device."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    38,
+    36,
+    38,
+    [
+     " data works.",
+     "- **To show the whole flow from phones**, follow `docs/DEMO_ON_A_PHONE.md`."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    41,
+    38,
+    41
+   ],
+   [
+    "replace",
+    41,
+    49,
+    41,
+    49,
+    [
+     "|Who|What they can do|",
+     "|---|---|",
+     "|**Farmer** (phone)|Register a farm where they stand. List a lot: the nearest hub with room is chosen and a morning drop slot given. See the hub's grade and the kilograms accepted and rejected|",
+     "|**Hub receiver** (web)|See the lots on their way, with each farm's record. Weigh and grade a lot; it is packed into units. Put each portion in the bin the screen names; it is on sale from that moment|",
+     "|**Customer** (phone)|Choose where to deliver; the hub whose zone covers the address serves it, and an address nobody serves can ask for delivery. See only what that hub can deliver now, with each pack's grade, harvest date, use-by date and farm. Buy a batch in its last day 30% cheaper. Hold the cart for ten minutes and pay the hub's own bill. Follow the order to the door; cancel until it is packed|",
+     "|**Hub picker** (web)|Claim the next order, or three in one walk when it is busy. Lines come in walking order, oldest batch first, and every unit is checked by barcode. An empty shelf moves the line to another bin or drops it. Packing commits the sale|",
+     "|**Delivery agent** (phone)|Choose a hub and go on duty. Be given a trip of packed orders, with the stops in the shortest round. Check each bag out by its crate slot. At each door, type the customer's four-digit code, or report why the order could not be handed over|",
+     "|**Hub and city staff** (web)|Watch stock, orders and events live. Restock packaged goods from a warehouse, forecast, put fast sellers near the desk, count stock. See on a map the demand the hubs turned away and the requests for delivery, with suggested sites, and open a hub there in one step|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    54,
+    49,
+    54
+   ],
+   [
+    "replace",
+    54,
+    55,
+    54,
+    55,
+    [
+     "bag that comes back, and hubs asking farms for what they expect to sell. `docs/HANDOVER.md`"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    63,
+    55,
+    63
+   ],
+   [
+    "replace",
+    63,
+    86,
+    63,
+    64,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    91,
+    64,
+    69
+   ],
+   [
+    "replace",
+    91,
+    92,
+    69,
+    70,
+    [
+     " audit compares the totals, the bins and the ledger at any time."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    93,
+    70,
+    71
+   ],
+   [
+    "replace",
+    93,
+    94,
+    71,
+    72,
+    [
+     " `UPDATE ... WHERE state = <what it was>`, so two people doing it at once cannot both succeed."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    72,
+    73
+   ],
+   [
+    "replace",
+    95,
+    96,
+    73,
+    74,
+    [
+     " it; a trip is formed inside the packing that makes it due; an event is written with the change it describes."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    99,
+    74,
+    77
+   ],
+   [
+    "replace",
+    99,
+    100,
+    77,
+    78,
+    [
+     "`infra/README.md` has the details."
+    ]
+   ],
+   [
+    "equal",
+    100,
+    123,
+    78,
+    101
+   ],
+   [
+    "replace",
+    123,
+    124,
+    101,
+    102,
+    [
+     "**The phone app**, in `mobile/` (`mobile/README.md` has more):"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    145,
+    102,
+    123
+   ],
+   [
+    "replace",
+    145,
+    147,
+    123,
+    125,
+    [
+     " email address. There are no passwords. A session lasts 60 minutes and renews itself for up to 30 days. A delivery",
+     " agent's account is made by an admin, unless `AGENT_SELF_SIGNUP` is on, as it is on staging."
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    125,
+    126
+   ],
+   [
+    "replace",
+    148,
+    151,
+    126,
+    129,
+    [
+     " are `picker<n>`, `packer<n>`, `receiver<n>` and `manager<n>` for hub number `n`, and the city-wide `ops` and",
+     " `admin`. Staff may act only on their own hub; `ops` can read every hub; `/v1/admin/*` needs `admin`. Every call a",
+     " logged-in staff member makes, refused or not, is kept in an audit log (`GET /v1/audit`)."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    165,
+    129,
+    143
+   ],
+   [
+    "replace",
+    165,
+    166,
+    143,
+    144,
+    [
+     "`CONTRIBUTING.md` has the whole routine. In short: a branch and a pull request for every change;"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    144,
+    145
+   ],
+   [
+    "replace",
+    167,
+    169,
+    145,
+    147,
+    [
+     "one; a decision goes in `docs/DESIGN.md` with its reason; a journal entry in",
+     "`docs/journal/` says what was built and what went wrong. No secrets or account ids in any"
+    ]
+   ],
+   [
+    "equal",
+    169,
+    171,
+    147,
+    149
+   ],
+   [
+    "replace",
+    171,
+    172,
+    149,
+    150,
+    [
+     "To deploy, `infra\\deploy.ps1 -Env staging -Ref main` (about fifteen minutes; `infra/README.md`)."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    150,
+    153
+   ],
+   [
+    "replace",
+    175,
+    187,
+    153,
+    165,
+    [
+     "|Document|Read it to|",
+     "|---|---|",
+     "|`docs/HANDOVER.md`|Take the project on: status, where things are, how to, access, known faults, what next|",
+     "|`docs/DESIGN.md`|Know why each rule is the way it is, what else was considered and what it costs|",
+     "|`docs/ARCHITECTURE.md`|Find your way around the code and the rules it keeps|",
+     "|`docs/journal/`|See what was built each day, and what went wrong|",
+     "|`docs/handbook/`|Read the report|",
+     "|`docs/DEMO_ON_A_PHONE.md`, `docs/DEMO_SCRIPT.md`|Show it: from phones; on the hub desk|",
+     "|`sim3d/README.md`|Show the hub network as a 3D working model: every metric, and what hindering one does to the rest|",
+     "|`infra/README.md`, `mobile/README.md`|Run it on AWS; work on the phone app|",
+     "|`CONTRIBUTING.md`|Make a change|",
+     "|`docs/history/`|See the university group project this began as|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    193,
+    165,
+    171
+   ],
+   [
+    "replace",
+    193,
+    194,
+    171,
+    172,
+    [
+     "`darkstore-final`; their plan, guides and report are in `docs/history/`. From 23 November"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    172,
+    173
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "1780ea161383+2": {
+  "fn": "zfen0061-lang/job-gap-agent",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "License: PolyForm Noncommercial 1.0.0",
+     "Project quality"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "English README · V3.4 体验指南 · 系统架构与 LangGraph 流程图 · V2.1 正式发布 · 更新记录 · 产品截图"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    11,
+    6,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "使用虚构资料演示职业档案、岗位核对和简历定制"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "技术栈采用 Python、Flask、原生 JavaScript、LangGraph、Pydantic、SQLite，以及可选 DeepSeek 与 Playwright。项目采用源码可见的非商业授权。 许可证"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    14,
+    15
+   ],
+   [
+    "replace",
+    15,
+    16,
+    15,
+    16,
+    [
+     "CLI 还提供 Markdown 和 JSON 报告、逐句修改建议及简历前后对比。 离线样例报告"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    19,
+    16,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "启动网页后可选择虚构演示档案，也可以导入自己的资料。确认经历后，按方向发现岗位或粘贴官方 JD。岗位卡片会列出硬条件、档案证据及最后核验时间。审核岗位定制简历后，先打开最终版式预览，再下载 DOCX 或 PDF。 产品截图和流程图"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    23,
+    20,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "建议安装 64 位 Python 3.12 或 3.13。Windows 上使用 Python 官方安装程序，启用添加到 PATH 的选项，安装后重新打开 PowerShell。下面的克隆命令需要 Git，也可以在 GitHub 选择 **Code → Download ZIP**，解压后直接进入解压目录。先运行离线样例，确认环境可用。"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    29,
+    24,
+    29
+   ],
+   [
+    "replace",
+    29,
+    33,
+    29,
+    30,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    33,
+    53,
+    30,
+    50
+   ],
+   [
+    "replace",
+    53,
+    54,
+    50,
+    51,
+    [
+     "在浏览器打开 本机职业工作台。点击「导入职业资料」，上传简历或项目文档并确认事实。然后在「根据我的档案找工作」搜索，或进入「我已经有目标岗位」粘贴链接或 JD。打开岗位的「定制这个岗位的简历」，核对原文与事实引用，预览并下载。"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    51,
+    54
+   ],
+   [
+    "replace",
+    57,
+    58,
+    54,
+    55,
+    [
+     "第一次使用可以在首页点击「使用帮助」，按九步教程导入简历、核对经历、找岗位、诊断、定制并导出。尚未选岗位时，竞争力诊断会展示有依据的档案完整度。选定岗位后可查看可评分的岗位维度。简历管理支持保存原件副本、直接粘贴岗位要求和回看定制版本。 V3.4.1 使用与数据说明"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    73,
+    55,
+    70
+   ],
+   [
+    "replace",
+    73,
+    74,
+    70,
+    71,
+    [
+     "档案独立保存在本机的 `private/master-resume.sqlite3`，文件由 Git 忽略。导入和编辑无需网络或 API Key，档案保留相关原文片段，建议使用移除了账号凭据和无关个人资料的文件副本。可以移除一个来源及关联事实，或清空档案。请在自己的本机使用此入口。当前档案用于保存与核对经历，后续步骤见 P0-4 实施计划。"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    71,
+    72
+   ],
+   [
+    "replace",
+    75,
+    76,
+    72,
+    73,
+    [
+     "岗位、收藏、投递和反馈保存在 `private/career-opportunities.sqlite3`，定制简历版本及成长进度保存在 `private/career-resumes.sqlite3`。虚构演示在 `private/.v1-demo-master-resume/`，CLI 默认输出到 `reports/`。备份前先用 `Ctrl+C` 停止应用，再复制整个 `private/` 和需要保留的 `reports/`。恢复前先保留现有副本，在临时目录核对备份完整性。上述文件和备份可能含有个人资料，请保存在受控的本地目录。 备份和恢复步骤"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    81,
+    73,
+    78
+   ],
+   [
+    "replace",
+    81,
+    82,
+    78,
+    79,
+    [
+     "在「我的职业画像」核对系统从已确认事实提取的专业、项目和技能，选择或移除建议方向，也可在搜索设置里修正专业。支持 12 类专业和 29 个职业方向，一次最多搜索 6 个方向。自动查找最多显示 10 个已核验、有档案证据的结果。岗位原文、硬性条件、六维评分、可迁移能力和补强项目可展开查看。未核验和已失效的职位单独展示。也可以提交链接、JD 原文或岗位说明文档。公开搜索只发送固定方向与公开词汇，评分在本机执行。 V3.0 评分与兼容说明"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    79,
+    80
+   ],
+   [
+    "replace",
+    83,
+    84,
+    80,
+    81,
+    [
+     "企业资源库按行业、企业类别及招聘地区选择有限批次。入口来源分为 S、A、B，职位卡片另外显示职位核验状态。学历、院校、届次、专业和工作年限以具体 JD 为依据。资料缺失会显示待确认，JD 未披露会显示未说明。 V2.1 核验报告 · 数据来源说明"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    87,
+    81,
+    84
+   ],
+   [
+    "replace",
+    87,
+    88,
+    84,
+    85,
+    [
+     "岗位推荐会按方向挑选已核验企业，支持匹配、冲刺和拓展三类申请策略。硬条件冲突单列，搜索分数衡量现有证据。工作台汇总本地档案审核进度、岗位快照、企业资源、投递和能力提升入口。 V3.1 验收"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    104,
+    85,
+    101
+   ],
+   [
+    "replace",
+    104,
+    105,
+    101,
+    102,
+    [
+     "同页可分析技能和项目证据、检索有出处的学习资料、追踪实践步骤。完成实际项目后，可以提交本人证据到档案审核。 DE 运行与保真验收"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    126,
+    102,
+    123
+   ],
+   [
+    "replace",
+    126,
+    127,
+    123,
+    124,
+    [
+     "网页索引只接收预设岗位词、公开招聘站点范围和必要的职位类型。搜索结果仅用于发现链接，岗位内容及招聘状态从原始招聘来源核对。读取受限或页面只通过脚本加载时，可在浏览器核对原始链接并粘贴 JD。 Brave Search 官方配置说明"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    150,
+    124,
+    147
+   ],
+   [
+    "replace",
+    150,
+    151,
+    147,
+    148,
+    [
+     "在线模式默认从百度、字节跳动和腾讯的招聘官网筛选最多 10 个单岗详情页。程序利用搜索返回的正文，无有效正文时尝试 Fetch，再按链接和正文去重。搜索、网页读取和模型分析使用同一个 DeepSeek Key。检索数不足时按实际样本生成报告，并标明数量。筛选后的岗位保存为 `reports/jd_snapshot.json`，可用 `--jobs-file` 重新分析。职位是否继续招聘以官网为准。模型默认为 `deepseek-flash`，可以用 `DEEPSEEK_MODEL` 调整。 DeepSeek Search & Fetch 文档 · DeepSeek JSON Output 文档"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    171,
+    148,
+    168
+   ],
+   [
+    "replace",
+    171,
+    172,
+    168,
+    169,
+    [
+     "将 候选人资料模板 复制到 `private/profile.json` 并按自己情况填写。字段均可省略。学历值使用 `associate`、`bachelor`、`master` 或 `doctor`，毕业届次使用四位年份，地点使用城市名称数组，到岗天数和实习月数使用整数。如果填写的是至少能实习的月数，设置 `\"months_at_least\": true`。资料只在本地用于和 JD 硬条件比对。"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    195,
+    169,
+    192
+   ],
+   [
+    "replace",
+    195,
+    196,
+    192,
+    193,
+    [
+     "真实岗位可用 `--target` 或 `--job-url` 获取。已下载且允许在本地使用的 JD 可交给 `--jobs-file`。 数据来源与公开范围"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    239,
+    193,
+    236
+   ],
+   [
+    "replace",
+    239,
+    244,
+    236,
+    241,
+    [
+     "|用例|匹配度|判断|重试次数|",
+     "|---|---:|---|---:|",
+     "|完美匹配|100.0%|无技能缺口|0|",
+     "|技能缺口|33.3%|缺少 Agent Workflow、RAG 的简历证据|0|",
+     "|乱码后纠错|75.0%|pytest 仅部分覆盖|1|"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    279,
+    241,
+    276
+   ],
+   [
+    "replace",
+    279,
+    280,
+    276,
+    277,
+    [
+     "完整测试需要 Node.js 运行前端测试，以及 LibreOffice 和 Poppler 的 `pdftoppm` 运行保真验证。Windows 可用 `Get-Command node,pdftoppm` 检查路径，并用 `RESUME_SOFFICE` 指定 LibreOffice 可执行文件。 导出和验证"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    283,
+    277,
+    280
+   ],
+   [
+    "replace",
+    283,
+    284,
+    280,
+    281,
+    [
+     "岗位新鲜度根据最近一次成功核验计算。收藏可以重新核验并追踪 JD 变化，官方关闭和链接异常分开显示。求职偏好和岗位反馈保存在本机。最终预览沿用导出检查，保真模式需要 LibreOffice 和 Poppler。复杂或扫描 PDF 转换不通过时，可以改用 Word 原稿或明确选择标准排版。 发布说明与已知限制"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    287,
+    281,
+    284
+   ],
+   [
+    "replace",
+    287,
+    288,
+    284,
+    285,
+    [
+     "本项目是 Source Available，源码按 PolyForm Noncommercial License 1.0.0 提供。该许可证属于非商业源码许可。超出其许可范围的商业 SaaS、商业部署、集成及二次开发需要另行授权。第三方依赖继续适用各自的许可。 完整许可证 · 商业授权 · 第三方依赖 · 项目标识"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "6b65a29ec020+2": {
+  "fn": "ZhaoyungZhang/PUFFER",
+  "clean_ver": "2",
+  "raw_lines": 26,
+  "ops": [
+   [
+    "replace",
+    0,
+    26,
+    0,
+    1,
+    [
+     "PUFFER — Small Data, Big Slowdowns"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    1,
+    2
+   ],
+   [
+    "replace",
+    27,
+    28,
+    2,
+    21,
+    [
+     " CI",
+     " Release",
+     " License: MIT",
+     " Built on SQLancer",
+     " Java 11 | 17+",
+     " Python 3.9+",
+     " WeTune 650 Rules",
+     "",
+     " Target DBMSs",
+     " 58 Issues Reported",
+     " 53 Confirmed or Fixed",
+     " Max Slowdown 43,083x",
+     "",
+     " Overview •",
+     " Architecture •",
+     " Setup •",
+     " Running PUFFER •",
+     " Experiments Data •",
+     " Bug Catalog"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    21,
+    24
+   ],
+   [
+    "replace",
+    31,
+    32,
+    24,
+    25,
+    [
+     "**PUFFER** is an automated black-box testing framework built on SQLancer for **cost-effective detection of optimizer-induced performance issues** in relational and distributed DBMSs (*Small Data, Big Slowdowns*). It pairs **data-aware test-case generation** with a **two-stage cost–runtime oracle** bridged by a **Parameterized Database Generation Intermediate Representation (PDG-IR)** (`pdg_ir.yaml`)."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    25,
+    26
+   ],
+   [
+    "replace",
+    33,
+    42,
+    26,
+    33,
+    [
+     "|Highlight|Result|",
+     "|:---|:---|",
+     "|**Target Systems**|MySQL 9.7.1, MariaDB 12.3.2, TiDB v8.5.0, CockroachDB v26.2.2, OceanBase v4.5.0.0|",
+     "|**Real-World Issues**|**58** reported · **53** confirmed/fixed (**91.4%** confirmation rate: 51 confirmed, 2 fixed; 5 OceanBase submitted/pending, incl. 1 with community fix PR)|",
+     "|**Impact & Compactness**|Median **66.9×** slowdown (peak **43,083×**) · Median **6.7K** rows/largest table (**62.1%** ≤ 10K rows/table; median **17,500** total rows across 2–4 tables)|",
+     "|**Instant Stage II Dry-Run**|Bundled synthetic quickstart fixtures in `examples/stage2_quickstart/` run L1/L2/L3 out of the box|",
+     "|**Artifact & Case Studies**|`ARTIFACT_EVALUATION.md`, `examples/paper_case_studies/`, & `docker/` quickstart|"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    56,
+    33,
+    47
+   ],
+   [
+    "replace",
+    56,
+    61,
+    47,
+    50,
+    [
+     " - **L1**: Collapses exact relation-scoped normalized plan-pair differences per Stage I cell.",
+     " - **L2**: Clusters schema-agnostic plan deltas $\\Delta(P_{\\mathrm{d}}, P')$ via complete-linkage weighted Jaccard ($\\tau_{\\mathrm{sim}} = 0.70$) and selects top-ranked representatives.",
+     " - **L3**: Runs interleaved `1×` replay (1 warm-up + 5 rounds), then selectively rebuilds $D_{10}$ via PDG-IR ($T_{\\max} = 20\\;\\mathrm{s}$, $\\tau_{\\mathrm{val}} = 3$, $\\gamma = 2$, $\\delta_{\\min} = 5\\;\\mathrm{ms}$) to emit validated PPIs (`Amplified`, `Activated`, `Sustained`)."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    68,
+    50,
+    57
+   ],
+   [
+    "replace",
+    68,
+    108,
+    57,
+    58,
+    [
+     "…（40 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    58,
+    59
+   ],
+   [
+    "delete",
+    109,
+    111,
+    59,
+    59
+   ],
+   [
+    "equal",
+    111,
+    124,
+    59,
+    72
+   ],
+   [
+    "replace",
+    124,
+    125,
+    72,
+    73,
+    [
+     "If you prefer to skip local Maven and Gradle builds, download the latest `puffer-<tag>-prebuilt.tar.gz` archive from **GitHub Releases** (also accessible from the repository's **Releases** sidebar) and extract it into the repository root:"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    133,
+    73,
+    81
+   ],
+   [
+    "replace",
+    133,
+    134,
+    81,
+    82,
+    [
+     "This extracts `target/sqlancer-2.0.0.jar`, `target/lib/`, and the prebuilt `tools/wetune-static-worker/` distribution directly into the expected paths so you can jump straight to Running PUFFER. *(Note: `target/sqlancer-2.0.0.jar` loads runtime dependencies from the sibling `target/lib/` directory—keep them together if moving the JAR.)*"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    147,
+    82,
+    95
+   ],
+   [
+    "replace",
+    147,
+    148,
+    95,
+    96,
+    [
+     "Prebuilt WeTune core JARs (`~3.4 MB`) and the 650-rule bank are vendored in `third_party/wetune/` for offline builds (provenance & licenses). Build and verify the worker (**Java 17+**):"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    158,
+    96,
+    106
+   ],
+   [
+    "delete",
+    158,
+    160,
+    106,
+    106
+   ],
+   [
+    "equal",
+    160,
+    164,
+    106,
+    110
+   ],
+   [
+    "replace",
+    164,
+    165,
+    110,
+    111,
+    [
+     "The wrapper scripts under `scripts/` and YAML configs under `configs/` automatically manage DBMS connection settings, WeTune static-worker preflight checks, and Stage I candidate snapshots (with `DATA_ABLATION_PROFILE=full` enabled by default and QPG disabled):"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    170,
+    111,
+    116
+   ],
+   [
+    "replace",
+    170,
+    179,
+    116,
+    117,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    189,
+    117,
+    127
+   ],
+   [
+    "replace",
+    189,
+    208,
+    127,
+    128,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    212,
+    128,
+    132
+   ],
+   [
+    "replace",
+    212,
+    213,
+    132,
+    133,
+    [
+     "If you do not want to install Java, Maven, Python, or a local DBMS on your host, `docker/docker-compose.quickstart.yml` orchestrates a `mysql:9.7.1` database container together with a lightweight multi-stage PUFFER runtime container (`eclipse-temurin:17-jre-jammy`, ~807 MB):"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    221,
+    133,
+    141
+   ],
+   [
+    "replace",
+    221,
+    222,
+    141,
+    142,
+    [
+     "2. Feeds Stage I candidates (or falls back to `examples/stage2_quickstart/cases` if the short window yields none) into Stage II **L1 → L2 → L3** live `1x/10x` validation against the containerized MySQL instance."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    224,
+    142,
+    144
+   ],
+   [
+    "replace",
+    224,
+    225,
+    144,
+    145,
+    [
+     "**Common configuration overrides** (see `docker/README.md` for more):"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    231,
+    145,
+    151
+   ],
+   [
+    "replace",
+    231,
+    232,
+    151,
+    152,
+    [
+     "- Behind an HTTP/HTTPS proxy during `docker compose build`: `docker/Dockerfile` automatically honors standard `http_proxy` / `https_proxy` build args for Maven & Gradle without baking proxy settings into the final image (e.g., `docker compose -f docker-compose.quickstart.yml build --build-arg https_proxy=http://127.0.0.1:7890`)."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    239,
+    152,
+    159
+   ],
+   [
+    "replace",
+    239,
+    240,
+    159,
+    160,
+    [
+     "After Stage I outputs candidate cases (each containing `setup.sql`, `pdg_ir.yaml`, `original_query.sql`, `counterfactual_query.sql`, `default_explain.json`/`.txt`, `counterfactual_explain.json`/`.txt`, and `metrics.json`), run the Stage II consolidation and validation pipeline in `scripts/pdg_validation/`."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    160,
+    161
+   ],
+   [
+    "replace",
+    241,
+    242,
+    161,
+    162,
+    [
+     "You can test the Stage II pipeline immediately without a running DBMS using the bundled synthetic quickstart fixtures in `examples/stage2_quickstart/cases` (pass `--dry-run` on Step 3 when no live MySQL instance is attached, or omit `--dry-run` with `PUFFER_MYSQL_PASSWORD` set to execute live 1x/10x validation):"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    247,
+    162,
+    167
+   ],
+   [
+    "replace",
+    247,
+    277,
+    167,
+    168,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    168,
+    169
+   ],
+   [
+    "delete",
+    278,
+    280,
+    169,
+    169
+   ],
+   [
+    "equal",
+    280,
+    283,
+    169,
+    172
+   ],
+   [
+    "replace",
+    283,
+    284,
+    172,
+    173,
+    [
+     "All final paper tables and plotting datasets corresponding to Section 6 (RQ1–RQ4) are organized under `experiments_data/` and verified automatically by `scripts/reproduce_paper_claims.py`:"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    285,
+    173,
+    174
+   ],
+   [
+    "replace",
+    285,
+    293,
+    174,
+    180,
+    [
+     "1. **`experiments_data/baseline_comparison/` (Section 6.2, RQ1 — Table 2 & Figure 5)**:",
+     " Contains the 8-hour end-to-end comparison summary (`TABLE2_BASELINE_COMPARISON.csv`), slowdown-severity and cumulative-discovery timeline (`FIG5AB_DISCOVERY_TIMELINE.csv`), 71-issue cross-tool overlap breakdown (`FIG5C_ISSUE_OVERLAP.csv`), and optimizer/execution code-coverage trajectories (`RQ1_COVERAGE_SUMMARY.csv`, `RQ1_COVERAGE_8H.json`, `rq1_opt_exec_coverage_8h.png`) comparing PUFFER against AMOEBA, CERT, PUPPY, HULK, and SCor across MySQL, MariaDB, TiDB, and CockroachDB.",
+     "2. **`experiments_data/ablation_study/` (Sections 6.3–6.4, RQ2 & RQ3 — Tables 3–5 & Figures 6–7)**:",
+     " Contains the final datasets for multi-granularity database generation (`TABLE3_DATAGEN_ABLATION.csv`), predicate-binding probability sensitivity $p_{\\mathrm{bind}} \\in \\{0.0, 0.25, 0.5, 0.75, 1.0\\}$ (`FIG6_PBIND_ABLATION.csv`), Stage I–II filtering funnel (`SEC64_PIPELINE_FUNNEL.csv`), compact exploration vs. direct `10×` testing and single-signal oracle miss rates (`FIG7AB_ORACLE_BREAKDOWN.csv`), characteristics-preserving `10×` PDG-IR scale-up comparison (`FIG7C_SCALEUP_COMPARISON.csv`), Stage II oracle strategy ablation (`TABLE4_ORACLE_ABLATION.csv`), and Stage II transfer across external baselines (`TABLE5_EXTERNAL_TRANSFER.csv`).",
+     "3. **`experiments_data/bug_reports/` (Section 6.5, RQ4 — Table 6 & Figure 8)**:",
+     " Contains the summary tables (`issue_data_volumes.csv`, `issue_component_counts.csv`) and direct links to all **58 public official issue tracker reports** (53 confirmed or fixed, 91.4%) across MySQL, MariaDB, TiDB, CockroachDB, and OceanBase."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    300,
+    180,
+    187
+   ],
+   [
+    "replace",
+    300,
+    308,
+    187,
+    195,
+    [
+     "|DBMS|Tested Version|Reported|Confirmed / Fixed|Confirmed|Fixed|Submitted|LO|CE|CM|PO|Median Total Size (Rows)|Median Slowdown|",
+     "|:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|",
+     "|**MySQL**|9.7.1|15|15|15|0|0|3|3|2|7|3,164|**82.2×**|",
+     "|**MariaDB**|12.3.2|10|10|10|0|0|3|1|5|1|21,450|**36.1×**|",
+     "|**TiDB**|v8.5.0|18|18|16|2|0|8|1|5|4|14,570|**90.7×**|",
+     "|**CockroachDB**|v26.2.2|7|7|7|0|0|5|1|0|1|18,000|**67.8×**|",
+     "|**OceanBase**|v4.5.0.0|8|3|3|0|5|5|1|1|1|20,000|**63.4×**|",
+     "|**Total / Overall**|—|**58**|**53 (91.4%)**|**51**|**2**|**5**|**24**|**7**|**13**|**14**|**17,500**|**66.9×**|"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    311,
+    195,
+    198
+   ],
+   [
+    "delete",
+    311,
+    313,
+    198,
+    198
+   ],
+   [
+    "equal",
+    313,
+    315,
+    198,
+    200
+   ],
+   [
+    "replace",
+    315,
+    334,
+    200,
+    217,
+    [
+     "|#|Bug ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|MySQL #120772|UPDATE HISTOGRAM causes optimizer to use stale cardinalities and miss faster join order|Hint|338|**65.9×**|Confirmed|",
+     "|2|MySQL #120773|Hash join misses DISTINCT ORDER BY LIMIT early termination|Hint|157|**537.5×**|Confirmed|",
+     "|3|MySQL #120793|Default heuristic pruning misses join-connected prefix in 3-table query, causing ~40x slower plan|Hint|7,648|**2,907.0×**|Confirmed|",
+     "|4|MySQL #120797|Poor plan for DISTINCT Cartesian product: hash join materializes full product while NO_BNL is about 50x faster|Hint|321|**50.4×**|Confirmed|",
+     "|5|MySQL #120809|Optimizer misses DISTINCT early-out and chooses 40M-row hash join Cartesian product|Hint|22,000|**141.9×**|Confirmed|",
+     "|6|MySQL #120830|Optimizer chooses 2800x slower join order despite lower-cost JOIN_PREFIX plan|Hint|7,648|**2,879.8×**|Confirmed|",
+     "|7|MySQL #120850|Optimizer misses impossible INNER JOIN condition with IS NULL and normal equality|Hint|104,000|**5.8×**|Confirmed|",
+     "|8|MySQL #120861|SELECT DISTINCT inner join expands duplicate-insensitive fanout instead of using semijoin/existence semantics|Rewrite|410|**14.3×**|Confirmed|",
+     "|9|MySQL #120868|Optimizer misses ORDER BY LIMIT optimization when ordering key is equivalent through join equality|Rewrite|120,000|**20.9×**|Confirmed|",
+     "|10|MySQL #120869|Optimizer chooses 26x slower join order due to fanout misestimation despite histograms|Hint|1,320,015|**26.3×**|Confirmed|",
+     "|11|MySQL #120870|Hypergraph misses BETWEEN equality, causing 100x slowdown|Rewrite|18,000|**98.5×**|Confirmed|",
+     "|12|MySQL #120902|Hash join AccessPath double-applies probe-side condition filtering|Hint|234|*Plan/Cost*|Confirmed|",
+     "|13|MySQL #121266|Optimizer misses cheaper join order when range predicate is only available through join equality|Rewrite|3,164|**124.6×**|Confirmed|",
+     "|14|MySQL #121271|Equivalent range rewrite exposes ORDER BY cost inversion and slower access path|Rewrite|3,064|**2.85×**|Confirmed|",
+     "|15|MySQL #121401|Join-order enumeration and final AccessPath disagree on equality-derived filter cost, causing ~230x slowdown|Hint|3,000|**230.0×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    337,
+    217,
+    220
+   ],
+   [
+    "replace",
+    337,
+    351,
+    220,
+    232,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|MDEV-40238|SELECT DISTINCT inner join is not optimized as semijoin, causing duplicate-insensitive fanout expansion|Rewrite|7,640|**15.0×**|Confirmed|",
+     "|2|MDEV-40241|Optimizer misses impossible INNER JOIN condition with IS NULL and normal equality|Hint|104,000|**4.3×**|Confirmed|",
+     "|3|MDEV-40261|Cost model chooses much slower lower-cost join order over faster higher-cost plans when optimizer_prune_level=0|Hint|17,000|**2,193.0×**|Confirmed|",
+     "|4|MDEV-40262|Cost model chooses slower join order for GROUP BY/ORDER BY LIMIT query with highly selective predicate on joined table|Hint|400,000|**2.5×**|Confirmed|",
+     "|5|MDEV-40263|Default join_cache_level=2 misses ORDER BY LIMIT early-stop plan; range-checked plan does 8800 full scans|Hint|25,900|**8,007.1×**|Confirmed|",
+     "|6|MDEV-40264|ORDER BY LIMIT cost model misses faster join order when ordering key is equivalent through join equality|Hint|120,000|**40.0×**|Confirmed|",
+     "|7|MDEV-40269|Optimizer chooses 30x slower join order due to equality-join fanout misestimation|Hint|1,320,015|**32.1×**|Confirmed|",
+     "|8|MDEV-40273|Optimizer misses equality from x >= y AND x <= y join predicate|Rewrite|3,000|**3,642.6×**|Confirmed|",
+     "|9|MDEV-40370|optimizer_join_limit_pref_ratio applies shortcut cost to BNL plan that still requires full join and filesort|Hint|320|**212.7×**|Confirmed|",
+     "|10|MDEV-41159|ORDER BY join-order costing overcosts sort-before-join plan, causing ~8x slowdown|Rewrite|5,341|**8.1×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    354,
+    232,
+    235
+   ],
+   [
+    "replace",
+    354,
+    376,
+    235,
+    255,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|TiDB #69556|planner: HashJoin plan is estimated 325x more costly but runs 3x faster than the chosen MergeJoin under LIMIT|Hint|512|**3.0×**|Confirmed|",
+     "|2|TiDB #69564|planner: similar estimated cost but 3x runtime gap for HashJoin join orders under TopN|Hint|3,430|**3.4×**|Confirmed|",
+     "|3|TiDB #69915|planner: unreferenced Cartesian inputs prevent DISTINCT ORDER BY LIMIT early termination|Rewrite|100,020|**485.7×**|Confirmed|",
+     "|4|TiDB #69917|planner: plain DISTINCT materializes unreferenced Cartesian inputs instead of using existence checks|Rewrite|321|**90.7×**|Confirmed|",
+     "|5|TiDB #69918|planner: DISTINCT materializes all predicate matches instead of using per-row semijoin/FirstMatch|Rewrite|22,000|**1.6×**|Confirmed|",
+     "|6|TiDB #69922|planner: contradictory IS NULL and derived IS NOT NULL predicates are not folded to TableDual|Rewrite|1,200,000|**43,083.0×**|Confirmed|",
+     "|7|TiDB #69931|statistics: ANALYZE shortly after committed bulk INSERT can publish incomplete statistics as healthy|Hint|1,200,000|*Stats Bug*|Confirmed|",
+     "|8|TiDB #69932|planner: DISTINCT equality join expands duplicate matches instead of using an available Merge Semi Join|Rewrite|6,906|**12.9×**|Confirmed|",
+     "|9|TiDB #69933|planner: NOT (x <> y) is not normalized to an equi-join key, causing a Cartesian join and about 247x slowdown|Rewrite|18,000|**301.7×**|**Fixed**|",
+     "|10|TiDB #69935|planner: x BETWEEN y AND y and x >= y AND x <= y cause large performance regression due to missing equi-join extraction|Rewrite|18,000|**273.5×**|Confirmed|",
+     "|11|TiDB #69950|planner: ORDER BY on an equivalent join key misses LIMIT early stop and causes a ~120x slowdown|Rewrite|120,000|**120.5×**|Confirmed|",
+     "|12|TiDB #69963|planner: LIMIT cost model chooses a 42x slower HashJoin build side for a Cartesian join with a cross-table residual predicate|Hint|6,741|**41.9×**|Confirmed|",
+     "|13|TiDB #69989|planner: A MergeJoin estimated 13.7x more expensive runs 20.8x faster for LEFT JOIN with LIMIT 1|Hint|8,998|**20.8×**|Confirmed|",
+     "|14|TiDB #71319|planner: ORDER BY misses pre-join sort with order-preserving IndexJoins, causing ~7.2x slowdown|Rewrite|5,341|**7.2×**|Confirmed|",
+     "|15|TiDB #73610|planner: optimizer drops lower-cost ordered join plan under ORDER BY LIMIT|Hint|6,300|**95.4×**|Confirmed|",
+     "|16|TiDB #73755|planner: greedy join reorder expands 25.7M rows before a selective join; DP is 225x faster on three small tables|Hint|26,893|**314.7×**|**Fixed**|",
+     "|17|TiDB #73756|planner: TopN(1) has zero comparison CPU cost, favoring a 2.6M-row HashJoin over a faster MIN early-stop plan|Hint|11,140|**28.1×**|Confirmed|",
+     "|18|TiDB #73785|planner: impossible NULLIF(0, expr) filter is not folded to TableDual, executing a 12.5M-pair join|Rewrite|20,000|**1,294.1×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    379,
+    255,
+    258
+   ],
+   [
+    "replace",
+    379,
+    390,
+    258,
+    267,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|CRDB-65623 / #172387|sql/opt: optimizer misses early-stop plan for DISTINCT ORDER BY LIMIT over CROSS JOIN|Rewrite|1,600|**4,359.1×**|Confirmed|",
+     "|2|CRDB-65625 / #172389|sql/opt: optimizer materializes unused CROSS JOIN inputs under DISTINCT instead of using existence checks|Rewrite|321|**118.2×**|Confirmed|",
+     "|3|CRDB-65632 / #172396|sql/opt: Optimizer misses impossible condition for NULL-constrained equality join|Rewrite|104,000|**67.8×**|Confirmed|",
+     "|4|CRDB-65633 / #172397|opt/sql: DISTINCT inner join misses semi-join reduction when joined table contributes no output columns|Rewrite|6,700|**2,541.7×**|Confirmed|",
+     "|5|CRDB-65646 / #172410|sql/opt: Optimizer switches from sort-before-lookup early-stop to full join + top-k at LIMIT 80, causing ~25x slowdown|Hint|120,000|**32.5×**|Confirmed|",
+     "|6|CRDB-65647 / #172411|optimizer: equality-equivalent BETWEEN and >=/<= join predicates produce cross joins and ~31x slowdown|Rewrite|18,000|**31.5×**|Confirmed|",
+     "|7|CRDB-65648 / #172412|sql/opt: join cardinality overestimation for nearly disjoint skewed keys causes a ~26x slower full-scan hash-join plan|Rewrite|1,320,015|**25.7×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    390,
+    393,
+    267,
+    270
+   ],
+   [
+    "replace",
+    393,
+    405,
+    270,
+    280,
+    [
+     "|#|Issue ID & Link|Title|Variant|Instance Size (Rows)|Slowdown|Status|",
+     "|:-:|:---|:---|:---:|:---:|:---:|:---:|",
+     "|1|OceanBase #2423|[Performance Bug] DISTINCT prevents LIMIT pushdown to an unreferenced Cartesian input, causing a 381x slowdown|Rewrite|1,000,100|**381.2×**|Confirmed|",
+     "|2|OceanBase #2424|[Bug] Performance Bug: DISTINCT join misses correlated EXISTS early-out, causing a 202x slowdown|Rewrite|22,000|**202.2×**|Confirmed|",
+     "|3|OceanBase #2425|[Bug] Performance Bug: DISTINCT inner join expands duplicate matches before deduplication, causing a 72x slowdown|Rewrite|15,567|**72.0×**|Submitted|",
+     "|4|OceanBase #2436|[Performance Bug] Join cardinality overestimation makes a ~3.3x faster hybrid plan appear ~22x slower|Hint|350,015|**3.3×**|Submitted|",
+     "|5|OceanBase #2437|[Performance Bug] Paired `>=` and `<=` join predicates are not recognized as equality, causing a 54.8x slowdown|Rewrite|18,000|**54.8×**|Submitted|",
+     "|6|OceanBase #2438|[Performance Bug] `BETWEEN x AND x` join predicates are not recognized as equality, causing a 93.8x slowdown|Rewrite|18,000|**93.8×**|Submitted|",
+     "|7|OceanBase #2501|[Performance Bug]: Prefix-sort LIMIT costing uses average group size and underestimates a skewed leading group, choosing a ~17x slower NLJ|Hint|12,500|**16.7×**|Submitted (Community Fix PR #2503)|",
+     "|8|OceanBase #2502|[Performance Bug]: Normal NLJ candidates are skipped once a hash-join path exists, missing a much cheaper ordered DISTINCT/LIMIT plan|Hint|60,000|**6.7×**|Confirmed|"
+    ]
+   ],
+   [
+    "equal",
+    405,
+    408,
+    280,
+    283
+   ],
+   [
+    "replace",
+    408,
+    409,
+    283,
+    284,
+    [
+     "PUFFER is developed on top of SQLancer and incorporates static equivalence rules adapted from WeTune. This project is released under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

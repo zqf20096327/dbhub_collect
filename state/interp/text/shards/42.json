@@ -3213,5 +3213,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9b7908b65a60": {
+  "identity": {
+   "one_liner": "自托管的数字标牌 CMS，通过单一仪表盘集中管理电视、视频墙和自助终端的内容播放。",
+   "review": "ScreenTinker 是一个 MIT 许可的开源数字标牌 CMS，可通过 Node.js 后端自托管（配置 SELF_HOSTED=true）或使用官方托管云，面向零售、快餐菜单板、办公大堂、教育等需要集中控制远程屏幕的环境。支持播放列表、排期、多分区布局、视频墙、远程控制、设备遥测等功能；播放端覆盖 Android TV、Fire TV、Tizen、webOS、Raspberry Pi、Windows、浏览器等，无按设备许可费；内容在断网时由缓存维持播放。",
+   "highlights": [
+    "支持在自有服务器上自托管（SELF_HOSTED=true），使用 SQLite 存储，播放器覆盖 Android TV、Fire TV、Tizen、webOS、Roku、Raspberry Pi、Windows、ChromeOS 及浏览器",
+    "提供播放列表（草稿/发布工作流）、可视化周历排期、多分区布局、带边框补偿的视频墙、远程控制、离线缓存播放与播放证明统计",
+    "多租户工作区模型，含六级成员角色、审批与版本历史、可选 S3/Azure Blob 存储后端及设备令牌认证的 WebSocket 连接"
+   ],
+   "use_cases": [
+    "集中管理多门店、多地点的电视、菜单板和视频墙内容",
+    "在私有局域网或离线环境中运行标牌系统",
+    "大堂指示牌、会议室门牌、自助终端等交互式或信息展示场景"
+   ]
+  },
+  "sha": "9b7908b65a60",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "529119011ff0": {
+  "identity": {
+   "one_liner": "为 AI agent 提供可分支、可合并 MongoDB 数据库沙箱的命令行工具",
+   "review": "Argon 用 Go 实现了一套「Git 式」的 MongoDB 分支机制：每个 agent 运行可从源数据（本地副本集或 Atlas，含免费 M0）fork 出一个真实 mongod 数据库沙箱，agent 用任意驱动连接，写入被捕获为 diff，随后可审查、以 data PR 形式合并回源、撤销或丢弃。引擎要求副本集部署，不支持分片集群；MCP 服务器和 REST API 不提供写回功能。",
+   "highlights": [
+    "沙箱为真实 MongoDB 数据库，支持 pymongo、mongoose、mongosh、索引、聚合和事务",
+    "提供 diff、merge、undo、pin、time travel 等版本化操作，合并计划以带 approval digest 的 JSON 预览并校验 before/after image",
+    "支持在线导入并在用数据库、通过 MCP 服务器暴露 14 个工具、发布 Python SDK 与 LangGraph 适配器，可用 --read-only 或禁用工具实现人工介入"
+   ],
+   "use_cases": [
+    "给每次 agent 运行分配独立数据库沙箱，审查其数据变更后选择合并或丢弃",
+    "从 MongoDB Atlas（M0/M10）导入并跟随源库变更，经审查后写回",
+    "通过 argon console 本地 Web 控制台或 MCP 工具管理沙箱生命周期与过期回收"
+   ]
+  },
+  "sha": "529119011ff0",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4424333e0866": {
+  "identity": {
+   "one_liner": "极简周计划与待办应用，本地优先，可自托管",
+   "review": "Plain Week 是一个开源周视图计划与待办工具，将一周任务呈现在单屏上。默认无需账号，数据存于浏览器 IndexedDB 并支持离线使用；可选账号实现跨设备同步（托管版每周限 5 条新任务）。技术栈为 Laravel、Inertia.js、React 与 PWA，Docker 单容器部署并使用 SQLite。MIT 许可。",
+   "highlights": [
+    "支持本地优先与离线使用，数据存储在 IndexedDB，可作为 PWA 安装",
+    "提供重复任务、拖拽排序、颜色/备注/子任务、键盘快捷键等任务管理功能",
+    "Docker 单容器自托管，SQLite 存储，无需其他服务；支持 JSON 导出导入"
+   ],
+   "use_cases": [
+    "在浏览器或自建服务器上按周组织个人任务与日程",
+    "无账号、离线场景下管理待办事项",
+    "通过 Coolify 或 docker-compose 在自有服务器部署并多设备同步"
+   ]
+  },
+  "sha": "4424333e0866",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40d83cc624f3": {
+  "identity": {
+   "one_liner": "本地优先的持久记忆 MCP 服务器与自托管 AI 工作区",
+   "review": "SynaBun 是一个开源、自托管的持久记忆 MCP 服务器，将记忆存于本地单个 SQLite 文件，无需账户或云服务。它为 Claude Code、Codex CLI、Gemini CLI、OpenCode 等编码代理提供 remember/recall 等记忆工具，配套本地 Web 工作区 Neural Interface 供浏览与编辑记忆。需 Node.js 22.19+，通过 npm 全局安装运行。",
+   "highlights": [
+    "提供 remember、recall、reflect、forget、restore 等 MCP 记忆工具，支持关键词与基于本地嵌入模型的语义搜索",
+    "内置 Neural Interface 本地 Web 应用（端口 3344），包含 3D 记忆地图、终端、文件浏览器与代理侧边栏",
+    "记忆带修订历史、回收站与校验和验证的定期备份"
+   ],
+   "use_cases": [
+    "在多个会话和项目之间为 AI 编码工具保留决策、修复记录等上下文",
+    "并排运行 Claude Code、Codex、OpenCode 并由 Assistant 协调分派任务",
+    "本地管理、审查和编辑 AI 工具所存储的记忆内容"
+   ]
+  },
+  "sha": "40d83cc624f3",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adb6dd3014f7": {
+  "identity": {
+   "one_liner": "零依赖本地记忆引擎，用 SQLite FTS5 与 MCP 为小模型提供记忆存取。",
+   "review": "ZeroMem 是面向 Qwen3.5-4B-Memory-V2 的本地记忆引擎，仅用 Python 标准库实现，以单个 SQLite 文件加双轨 FTS5 做存储检索，由本地 4B 模型完成事实抽取与写前审校，入库前对常见密钥脱敏。它提供 CLI/SDK 单次预注与 MCP 四工具两种接入方式，可通过安装脚本一键接入 7 款 Agent 客户端。运行需 Python 3.9+ 与 Ollama，协议为 Apache-2.0。",
+   "highlights": [
+    "仅依赖 Python 3.9+ 标准库，无第三方依赖与外部向量库，数据存储于单个 SQLite 文件（FTS5 双轨索引）",
+    "MCP 服务端兼容 NDJSON 与 Content-Length 双帧协议，提供 memory_remember/recall/stats/delete 四个工具，脚本化管理 7 款 Agent 客户端配置（修改前自动 .bak 备份）",
+    "写入阶段由本地 4B 模型完成抽取与验收，不调用云端 API，入库前将常见密钥格式替换为 [REDACTED]"
+   ],
+   "use_cases": [
+    "需要本地存取事实记忆、避免将原文与凭据发送到云端 API 的单机问答场景",
+    "通过 MCP 将本地记忆接入 Claude Desktop、Cursor、Windsurf、Codex 等 Agent 客户端的跨文档检索场景",
+    "以 CLI 或 Python SDK 对 Markdown 笔记做单次事实抽取与检索预注的轻量自动化脚本场景"
+   ]
+  },
+  "sha": "adb6dd3014f7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5da69019dc83": {
+  "identity": {
+   "one_liner": "面向 Windows 的原生重编译游戏启动器，基于 Tauri+Rust+React+SQLite",
+   "review": "NATIVE HUB 是运行于 Windows 10/11 64 位系统的游戏重编译/移植项目启动器，用于发现、下载、安装和管理此类项目。其目录收录约 1,550 个项目、覆盖 40 个平台，新项目须经人工审核队列方可入库；下载仅取自项目官方 Release 并做 SHA-256 校验。程序本身不包含也不下载 ROM、ISO、BIOS 或密钥，只处理用户已拥有的文件。提供安装版与便携版。",
+   "highlights": [
+    "通过 GitHub/GitLab/Codeberg 官方 API 检查 Release，支持 ETag 缓存、配额控制与每 6/24 小时自动检查",
+    "仅从项目官方 Release 下载并验证 SHA-256，安装前展示计划，更新保留存档并可回滚",
+    "提供便携版（数据随执行文件存放）、自更新（签名校验）、IGDB 游戏封面及中英/西语界面"
+   ],
+   "use_cases": [
+    "集中管理多个游戏原生重编译/移植项目的下载、安装与更新",
+    "自动发现 GitHub/GitLab 上的新重编译项目并经审核队列筛选",
+    "在 USB 等移动介质上以便携方式运行并保持数据就地存放"
+   ]
+  },
+  "sha": "5da69019dc83",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57cabe5bee00": {
+  "identity": {
+   "one_liner": "单二进制 Rust 终端数据库浏览与查询 UI，基于 ratatui 实现",
+   "review": "tablecli 是一个用 Rust 编写的终端数据库客户端，提供目录浏览、带自动补全的 SQL 编辑器、结果表格、ER 图和命令面板。它以单个可执行文件分发（约 15 MB，无需 Python 或其他运行时），支持 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB 等数据库以及本地数据文件和 S3。结果以虚拟化网格流式呈现；DuckDB 引擎作为独立的可选程序 tablecli-duckdb 提供。当前版本 0.1.0，支持 macOS 和 Linux，Windows 为预览版。",
+   "highlights": [
+    "以单个可执行文件分发，无需安装 Python 或其他运行时；DuckDB 引擎作为独立可选程序 tablecli-duckdb 提供并可单独删除",
+    "提供目录浏览、模式感知自动补全编辑器、ER 图（:erd）、JSON 树形查看、结果导出（CSV/JSON/Markdown/INSERT/Parquet）等功能",
+    "支持 SSH 隧道、Docker 发现、只读模式、密码存于系统钥匙串，以及生产连接写入前确认"
+   ],
+   "use_cases": [
+    "通过 SSH 在服务器或最小容器中浏览和查询数据库，无需预先配置环境",
+    "用 SQL 直接查询本地 CSV、Parquet、JSON 文件、文件夹或 S3 存储桶中的数据",
+    "在终端中查看表结构、外键关系并绘制 ER 图，可导出 Mermaid erDiagram 文件"
+   ]
+  },
+  "sha": "57cabe5bee00",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

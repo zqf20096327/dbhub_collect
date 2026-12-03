@@ -3435,5 +3435,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5e8073657bb9": {
+  "identity": {
+   "one_liner": "Java 分布式任务调度器，以现有数据库为队列持久化运行后台任务与工作流",
+   "review": "Ratchet 是面向 Java 的分布式任务调度器，将任务、计划、批次和多步工作流持久化到 PostgreSQL、MySQL、Oracle、SQL Server 或 MongoDB，并以数据库作为队列在集群中执行。它通过 CDI 注入单个服务使用，支持 Jakarta EE 10/11 服务器、Quarkus、Spring Boot 3.5/4.1 与 Micronaut。当前版本为 0.6.2-SNAPSHOT，标注 @Incubating 的接口在版本间可能变更。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、Oracle、SQL Server 和 MongoDB 五种存储，并有可复用的存储一致性测试套件（TCK）",
+    "提供约二十多个 SPI 扩展点，可通过单个 CDI @Alternative bean 替换重试、熔断、轮询、线程池、加密、指标等实现",
+    "内置重试退避、熔断器和死信队列；集群协调可选 PostgreSQL LISTEN/NOTIFY、JMS、Infinispan 或 Hazelcast"
+   ],
+   "use_cases": [
+    "在 Jakarta EE、Quarkus、Spring Boot 或 Micronaut 应用中需要持久化后台任务与定时计划（cron）的场景",
+    "需要多步工作流链、按结果条件分支、批次执行，以及等待外部信号（审批、webhook）恢复的任务编排",
+    "已运行 PostgreSQL/MySQL/Oracle/SQL Server/MongoDB，希望复用现有数据库作为任务队列而无需额外守护进程的 Java 集群部署"
+   ]
+  },
+  "sha": "5e8073657bb9",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f72018f4902": {
+  "identity": {
+   "one_liner": "基于 Remnawave 的 VPN 订阅销售面板，含 Telegram 机器人、客户端面板与后台管理",
+   "review": "该项目是面向已部署 Remnawave 节点的运营者的 VPN 订阅销售面板，使用 Rust 和 PostgreSQL 构建，提供 Telegram 机器人、网页客户端面板、Telegram 小应用、落地页和后台管理。客户付款后系统自动在 Remnawave 中发放或续订订阅并推送链接。通过一条命令脚本在自有服务器部署，许可证为 AGPL-3.0，客户端界面支持俄语和英语，管理界面仅支持俄语。",
+   "highlights": [
+    "集成 20 余种支付系统（含 Crypto Pay、ЮKassa、Robokassa 等），并支持 Telegram Stars、GRAM（TON）支付与客户余额充值扣款",
+    "支持与 Remnawave 双向同步客户与订阅数据，可从 STEALTHNET 7.x、Remnawave Telegram Shop 等 6 类机器人迁移数据且保留原有订阅链接",
+    "提供模块扩展机制，外部模块以独立程序接入，可在后台从 zip 包安装为容器运行，并限制内存、CPU 及数据库访问权限"
+   ],
+   "use_cases": [
+    "已在自建服务器运行 Remnawave 并需要配套订阅销售、发放与续订系统的运营者",
+    "需要通过 Telegram 机器人、网页面板和小应用多渠道收款（卡、加密货币、Stars）销售订阅的团队",
+    "从其他 Remnawave 销售机器人迁移客户、订阅与支付历史而不更换订阅链接的场景"
+   ]
+  },
+  "sha": "3f72018f4902",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ea90668596a": {
+  "identity": {
+   "one_liner": "面向 coding agent 的本地持久化任务队列，跨崩溃与重启运行",
+   "review": "coordinate 是一个 CLI 工具，为编码代理（coding agents）和后台任务提供本地持久化队列，任务在崩溃或重启后仍保留，运行于用户自有硬件（笔记本或自建服务器）。macOS/Linux 上通过 install.sh 脚本安装，含 service install、enqueue、jobs 等子命令；可将 skill 添加到编码代理以交接工作。README 未详述内部实现与资源占用。",
+   "highlights": [
+    "提供持久化任务队列，任务在崩溃或重启后仍保留",
+    "提供 CLI 子命令：service install、enqueue、jobs",
+    "支持将 skill 添加到编码代理以交接工作"
+   ],
+   "use_cases": [
+    "在自己的笔记本或服务器上批量提交编码代理任务",
+    "管理需在系统重启后继续执行的后台作业",
+    "通过 shell 命令（如 pnpm test && pnpm build）入队作业并查看状态"
+   ]
+  },
+  "sha": "7ea90668596a",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d943d2f0a13f": {
+  "identity": {
+   "one_liner": "GaussDB/openGauss 诊断智能体的后端，基于 opencode 与 K8s 隔离环境，含网关与知识库镜像。",
+   "review": "该仓库是 GaussDB 数据库智能体项目的后端，将 opencode 与诊断技能包运行在 Kubernetes 中，按用户建立隔离 Pod 或固定池化槽位，状态存于 NAS，网关负责认证、环境分配与反向代理。仓库由后端与前端方联合维护，发布标签包含源码、镜像、离线交付包与诊断（diag）、知识库导入（kbimport）两个技能包分支。使用前需将技能包装入技能目录、导入 SQL 白名单增量并设置 GSDB_SKILLS_DIR 环境变量。",
+   "highlights": [
+    "提供网关（认证、环境分配、反向代理）与按需/池化两种 K8s 隔离环境模式，用户状态保存在 NAS",
+    "诊断技能包包含 17 个诊断技能与 135 条白名单 DML，支持从 v1.4.x 起各版本的增量升级 SQL 与对齐校验脚本 scripts-align.sql",
+    "提供部署自检脚本、发版台工具、离线交付包（含 sha256 校验）及从源码构建到 K8s 运行的完整手册与 OpenAPI 接口定义"
+   ],
+   "use_cases": [
+    "为应用/运维 DBA 提供 GaussDB/openGauss 的智能体诊断环境（指标异常追溯、锁堵塞、内存分析、SQL 与存储过程调优）",
+    "在 Kubernetes 或鲲鹏沙箱（Fuyao）环境部署数据库智能体后端，并配合前端接入网关",
+    "构建知识库导入环境，向数据库导入诊断与知识库相关技能包"
+   ]
+  },
+  "sha": "d943d2f0a13f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

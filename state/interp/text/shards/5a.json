@@ -3113,5 +3113,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "85c55798d94d": {
+  "identity": {
+   "one_liner": "本地优先的 YouTube 字幕研究工具，用 SQLite/FTS5 检索时间戳证据",
+   "review": "yt-insights 是一个 Python 3.11+ 命令行与本地 Web 工具，用于获取 YouTube VTT 字幕并在本地构建可检索语料库：提供 FTS5 全文搜索、带人工审核的累积研究流程、只读 MCP 查询和确定性档案导出。分析需配置至少一个 LLM 后端（Anthropic、Ollama 等），但目录导入与搜索不依赖 LLM。仅使用 YouTube 已暴露的字幕，不做音频转录；未发布到 PyPI，需从源码用 uv 安装。",
+   "highlights": [
+    "通过 SQLite/FTS5 索引 VTT 字幕段落，搜索结果带时间戳与 YouTube 直链",
+    "研究流程由状态机管理，发现新来源需单独批准 1-5 个精确视频 ID，每次最多展示 10 个候选",
+    "提供四个只读 MCP 工具供 Claude Code、Codex 等 LLM 客户端查询语料库，并导出确定性的 dossier.md 与 manifest.json"
+   ],
+   "use_cases": [
+    "将频道字幕保存为本地可搜索资料库，用于内容研究与编辑分析",
+    "多频道的竞争监测与跨频道检索",
+    "导出 VTT、文本或带时间戳的 Markdown，用于 RAG 管道或数据集构建"
+   ]
+  },
+  "sha": "85c55798d94d",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd466d2b1a43": {
+  "identity": {
+   "one_liner": "以浏览器模拟或移动 API 读取 EduVulcan 电子日志数据的 Home Assistant 附加组件。",
+   "review": "Vultron 是一个 Home Assistant 附加组件（也可 Docker 运行），用于从波兰电子日志系统 EduVulcan.pl 读取成绩、课表、消息、考勤等数据，为每位学生生成传感器并配套 Lovelace 卡片。它默认以 Headless Chromium 每 40-60 分钟登录抓取，也可选移动 API 每 15 分钟拉取；README 明确指出使用该项目违反 EduVulcan 服务条款，且需预先在网页端接受协议并切换子账户。",
+   "highlights": [
+    "支持多学生账户自动检测，含幼儿园账户的独立传感器集（出勤、餐单、会议、收费等）",
+    "提供浏览器抓取与移动 API 两种数据获取方式，内置时段调度（工作日 40-60 分钟随机间隔、周末定点、01:00-05:59 暂停）",
+    "登录被连续拒绝两次后自动停止以避免账户锁定，并提供实体大小接近 16384 字节上限的监控传感器"
+   ],
+   "use_cases": [
+    "家长在 Home Assistant 仪表盘中查看子女的成绩、课表、消息与考勤信息",
+    "需要配套 Lovelace 卡片展示课表、成绩、消息、出勤与获奖数据的场景",
+    "使用 GPE 格但斯克（GPE Gdańsk）账户的可选数据源接入"
+   ]
+  },
+  "sha": "bd466d2b1a43",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8890f25b897": {
+  "identity": {
+   "one_liner": "自建 Go 后端的流媒体平台，含 Android、Web 客户端与运营后台。",
+   "review": "Starveil 由 Android 客户端（Kotlin/Compose，18 个 Gradle 模块）、Go 服务端（MySQL/Redis）和 React Web/运营后台组成，可独立部署并按固定契约通信。项目不含任何影片数据、采集源与密钥，内容需部署者自行导入，采集模块仅提供源站配置、队列与解析能力。采用 PolyForm Noncommercial 许可，非 OSI 认证，商业用途需单独授权。",
+   "highlights": [
+    "后端包含采集模块：源站配置、Redis 队列、worker、XML/JSON 解析与幂等入库，出站请求带 SSRF 白名单",
+    "Android 端为 18 个 Gradle 模块结构，含 AI 找片助手、求片与评论互动功能",
+    "C 端与运营后台共用同一前端 package，一次 npm build 产出两个入口"
+   ],
+   "use_cases": [
+    "自建流媒体后端并配套 Android/Web 客户端进行二次开发",
+    "学习 Go + MySQL/Redis 服务端与 Compose 客户端的契约式架构",
+    "非商业场景下的影视类应用技术研究与实验"
+   ]
+  },
+  "sha": "f8890f25b897",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

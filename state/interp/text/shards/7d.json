@@ -3528,5 +3528,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f3f98dc7db33": {
+  "identity": {
+   "one_liner": "基于 Go 与 MyGo 原生 UI 的 BoltDB 数据库浏览器",
+   "review": "BoltDB Viewer 是一款查看 BoltDB 数据库文件的桌面与移动端工具，用 Go 和 MyGo 原生 UI 构建。支持按 bucket 展开浏览键值、以 Base64/文本/hex 查看、前缀搜索和全键分页，默认只读，可开启写入后删除键或 bucket。预览限 4 KiB，搜索限 500 条，删除不可撤销。",
+   "highlights": [
+    "支持以 Base64、原始文本或 hex 查看 key 值，完整值可通过 Export value 导出",
+    "支持跨嵌套 bucket 的按前缀搜索及跨 bucket 全键分页展示",
+    "提供只读默认模式与可选编辑模式，支持导出数据库一致性快照"
+   ],
+   "use_cases": [
+    "检查和排查 BoltDB 数据库文件内容",
+    "需要只读浏览或受控编辑（删除 key/bucket）的场景",
+    "在 Linux、Windows、macOS 及 Android、iOS 上运行数据库查看工具"
+   ]
+  },
+  "sha": "f3f98dc7db33",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db1e2e28518f": {
+  "identity": {
+   "one_liner": "按工程项目治理的后端与AI中文知识库，以生产代码回写维护",
+   "review": "MUYI 是一个包含 419 篇文章的个人知识库，覆盖 Java、MySQL、Redis、Kafka、分布式、DDD、金融信贷业务、K8s 排障与 AI 工程七个轨道。内容以生产代码复盘形式回写，引用真实类名与文件路径；通过 kb-upkeep 脚本检查空壳与死链，支持 VitePress 编译为电子书，面向面试备考与系统学习读者。",
+   "highlights": [
+    "提供 419 篇文章、7 个轨道、186 题自测清单，639 张配图全部本地化，克隆后可离线完整阅读",
+    "深度文附带「追问链 + 面试官视角小结」，自测清单为每题挂答案定位与掌握度标记",
+    "构建管线包含 kb-upkeep 巡检脚本与敏感词断言，push 到 master 自动重建并发布 VitePress 电子书"
+   ],
+   "use_cases": [
+    "按自测清单以题目为索引进行后端与 AI 方向的面试备考",
+    "按轨道导航系统学习某一领域，如分布式系统、RAG/Agent 工程或信贷业务建模",
+    "通过点击文中引用的真实类名与文件路径、查看 commit 记录来核验文章内容的来源"
+   ]
+  },
+  "sha": "db1e2e28518f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c116f0d03a25": {
+  "identity": {
+   "one_liner": "Auditstream 数据库审计引擎的 TypeScript SDK，经 SQL 注释传播操作者身份",
+   "review": "该仓库包含三个 ESM 包，为开源数据库审计引擎 Auditstream 提供 TypeScript 适配：应用代码不直接写审计行，而是通过 AsyncLocalStorage 传播当前操作者，并将其以 SQL 注释附到出站查询上，由数据库捕获触发器记录执行者，支持 onBehalfOf 委派的 AI 代理。配套 Rust 引擎负责迁移与捕获触发器，数据库仅支持 PostgreSQL 15–19，当前为 v0.7.1 pre-1.0。",
+   "highlights": [
+    "提供 @auditstream/node、@auditstream/prisma、@auditstream/drizzle 三个零运行时依赖的 ESM 包，覆盖 pg、postgres.js、Neon HTTP 驱动包装及 Prisma 7 SQL 注释插件与 Drizzle .comment() 助手",
+    "通过 audit.as() 作用域自动为每条 SQL 语句附加 auditstream 标签，活动作用域会替换其他操作者的标签，并支持 onBehalfOf 委派 AI 代理",
+    "提供 audit.log() 应用事件、audit.history() 记录查询、keyset 分页的 audit.query() 及 parseExportRecord() 导出解析，内置 spec-v0.2.1 一致性测试；尾部 SQL 注释为应用断言而非认证"
+   ],
+   "use_cases": [
+    "在 Prisma、Drizzle、Kysely、TypeORM、Knex 或裸 pg 应用中让数据库捕获触发器记录每条写入的实际操作者（用户、服务或 AI 代理）",
+    "在 Express、Hono 或 Next.js 中通过中间件包装请求处理，构建活动流（如带 allowlist DTO 投影与 keyset 分页的 /activity 接口）",
+    "在 PgBouncer 等连接池环境下传播操作者身份，需先经 auditstream CLI 生成并在非池化连接上应用捕获迁移"
+   ]
+  },
+  "sha": "c116f0d03a25",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1780ea161383": {
+  "identity": {
+   "one_liner": "本机运行的求职技能差距分析工具，对照 JD 生成带原文证据的匹配报告",
+   "review": "Job Gap Agent 是一个基于 Python、Flask、LangGraph 和 SQLite 的本机求职助手，可选接入 DeepSeek。用户导入简历并逐条确认事实后，可检索公开招聘 JD 或粘贴岗位原文，生成含硬条件核对、逐句修改建议和六维诊断的匹配度报告，并导出 DOCX/PDF 定制简历。采用 PolyForm 非商业授权，职业档案与投递记录存于本地 private/ 目录下的 SQLite 文件。",
+   "highlights": [
+    "提供 CLI 与本地网页两种使用方式，内置无需 API Key 的离线演示（agent.py --offline），输出 Markdown 和 JSON 报告并保存至 SQLite",
+    "基于 LangGraph 工作流实现岗位搜索、证据校验与纠错节点，支持 --thread-id 跨进程恢复检查点，整个任务最多发出三次模型请求",
+    "岗位匹配报告区分技能自述、实际实践与未找到证据，每条建议附 JD 编号原文片段，支持 --compare-resume 对比两版简历的技术覆盖率"
+   ],
+   "use_cases": [
+    "导入简历并确认经历事实后，检索或粘贴目标岗位 JD，生成带原文证据的匹配度报告和逐句简历修改建议",
+    "针对具体岗位定制简历版本，核对硬条件并导出 PDF/DOCX，同时用 SQLite 记录投递进度",
+    "在本地批量分析 JD 文件样本，对比改写前后两版简历的技能覆盖率差异"
+   ]
+  },
+  "sha": "1780ea161383",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

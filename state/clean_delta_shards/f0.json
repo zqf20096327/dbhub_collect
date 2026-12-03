@@ -38451,5 +38451,2002 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "6918b7266b38+2": {
+  "fn": "Max-Zit/backupzit",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    10,
+    2,
+    10,
+    [
+     "Latest release",
+     "License: AGPL v3",
+     "Downloads",
+     "Website",
+     "CI",
+     "Security scan",
+     "OpenSSF Scorecard",
+     "Go Report Card"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    16,
+    10,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "- **Free and open source** under the AGPLv3. MaxZit offers commercial support."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    19,
+    17,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "**Download:** latest release · **Install:** quick start · **Website:** backupzit.com (14 languages) · **Step-by-step guides:** backupzit.com/guides · **Questions:** Discussions"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "A backup job in the BackupZit console"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "||||"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    27,
+    25,
+    27,
+    [
+     "|A finished backup with restore options|Calendar of backup runs|The built-in guide, here for Proxmox VE|",
+     "|A finished backup: what was read, what was new, restore right from here|Calendar of runs|The built-in guide in 14 languages|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    27,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "- **VM image:** import backupzit-appliance.ova (VMware), .qcow2 (Proxmox/KVM) or .vhdx (Hyper-V) and start it; its screen shows the address and the initial password."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    37,
+    33,
+    37
+   ],
+   [
+    "replace",
+    37,
+    38,
+    37,
+    38,
+    [
+     "- **Docker:** see Docker."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    42,
+    39,
+    40,
+    [
+     "Then open `https://<address>:8443`, sign in as `admin`, add storage, enroll an agent and create a job — first steps. All five ways are described under Installation."
+    ]
+   ],
+   [
+    "equal",
+    42,
+    44,
+    40,
+    42
+   ],
+   [
+    "replace",
+    44,
+    62,
+    42,
+    43,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    64,
+    43,
+    45
+   ],
+   [
+    "replace",
+    64,
+    65,
+    45,
+    46,
+    [
+     "|What|How|Restore|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    46,
+    47
+   ],
+   [
+    "replace",
+    66,
+    76,
+    47,
+    57,
+    [
+     "|**Files and folders** (Windows, Linux, macOS)|incremental, from a VSS snapshot on Windows (per job: automatic, required or off); `{users}` paths (e.g. the Documents of every user) and wildcards; one job can cover several or all agents; files that are only in the cloud (OneDrive online-only, iCloud Drive) are never downloaded|single files from the browser (download), into a folder or to the original location|",
+     "|**Macs** (Apple silicon and Intel, macOS 13+)|files and folders from an APFS local snapshot, with owners, permissions, extended attributes, BSD file flags, creation times and sparse files; a menu bar app with a permission assistant for Full Disk Access|like other file backups, metadata included|",
+     "|**Whole disks** (Windows)|disk images of one, several or all disks, changed blocks only|bare metal from the recovery ISO (graphical, also without the console), onto different hardware or a smaller or larger disk, single partitions, GPT↔MBR, boot repair; single files from the image; a restore onto a disk that already holds the same data writes only the differing blocks (delta restore); one disk cloned straight onto another, without a backup, in the recovery environment|",
+     "|**Linux systems**|all file systems and the disk layout|bare metal from the Linux recovery ISO, or as a new Proxmox VM (P2V)|",
+     "|**Proxmox VE** VMs and containers|agentless, changed blocks only (containers on ZFS file by file, changed files only); the node's own configuration (`/etc/pve`, `config.db`) with a files job|new VM or in place, **instant recovery** (the VM runs from the backup in seconds), replication, automatic boot tests|",
+     "|**VMware ESXi** and **vCenter** VMs|agentless through a proxy agent (one per ESXi host under vCenter, all at once), changed block tracking, hot-add (no copy on the datastore); the console needs no route to the host when the proxy connects to it|new VM or in place, instant recovery over NFS|",
+     "|**Hyper-V** VMs, also **failover clusters**|agentless, resilient change tracking (also for VMs that are off); optionally application-consistent only (VSS in the guest, for AD and SQL Server); all VMs except chosen ones; data disks can be left out; a clustered VM keeps its history when it moves to another node, also during a backup|new VM on the same or another Hyper-V host, also onto a Cluster Shared Volume as a cluster role; restored over the existing VM, the vTPM (BitLocker) is kept|",
+     "|**Databases**|SQL Server, PostgreSQL, MySQL/MariaDB with native tools; log backups|a single database to any point in time, under a new name or in place|",
+     "|**NAS shares**|SMB or NFS share read by any agent, nothing installed on the NAS|into a folder or back onto the share|",
+     "|**Microsoft 365**|Exchange Online mail (.eml), calendars (.ics), contacts (.vcf), OneDrive and SharePoint through Microsoft Graph, read-only permissions|browse and download, or restore into a folder|"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    100,
+    57,
+    81
+   ],
+   [
+    "replace",
+    100,
+    101,
+    81,
+    82,
+    [
+     "- Two-factor sign-in and a REST API with an OpenAPI specification (openapi.json): status, agents, jobs, runs, restores (also starting a file restore), reports, storage and Prometheus metrics; webhooks for finished runs."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    110,
+    82,
+    91
+   ],
+   [
+    "replace",
+    110,
+    120,
+    91,
+    92,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    130,
+    92,
+    102
+   ],
+   [
+    "replace",
+    130,
+    131,
+    102,
+    103,
+    [
+     "|Way|Best for|Needs|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    132,
+    103,
+    104
+   ],
+   [
+    "replace",
+    132,
+    137,
+    104,
+    109,
+    [
+     "|**1. Ready-made VM image** (OVA, qcow2, VHDX)|import, start, sign in, in a few minutes|VMware, Proxmox/KVM or Hyper-V; no internet access|",
+     "|**2. Appliance ISO**|a new VM or a physical server, unattended|internet access during installation|",
+     "|**3. Install script**|an existing Debian, Ubuntu, AlmaLinux or Rocky Linux server|root and internet access|",
+     "|**4. Packages by hand**|your own PostgreSQL, configuration management, offline servers|the server package from the release|",
+     "|**5. Docker**|a Docker host, NAS or homelab you already run|Docker with the compose plugin|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    146,
+    109,
+    118
+   ],
+   [
+    "replace",
+    146,
+    147,
+    118,
+    119,
+    [
+     "|File|What|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    119,
+    120
+   ],
+   [
+    "replace",
+    148,
+    154,
+    120,
+    126,
+    [
+     "|backupzit-appliance.ova|VM image for VMware ESXi, Workstation, VirtualBox|",
+     "|backupzit-appliance.qcow2|VM image for Proxmox VE and KVM|",
+     "|backupzit-appliance-vhdx.zip|VM image for Hyper-V (generation 1)|",
+     "|backupzit-appliance.iso|appliance installer ISO|",
+     "|install.sh|install script for an existing Linux server|",
+     "|SHA256SUMS|checksums of the images and the ISO|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    126,
+    127
+   ],
+   [
+    "replace",
+    155,
+    156,
+    127,
+    128,
+    [
+     "The agent installers (MSI, deb, rpm), the server packages and the Linux recovery ISO are listed on the release page."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    160,
+    128,
+    132
+   ],
+   [
+    "replace",
+    160,
+    162,
+    132,
+    134,
+    [
+     " - **VMware ESXi:** in the Host Client choose *Create / Register VM → Deploy a virtual machine from an OVF or OVA file* and select `backupzit-appliance.ova`. On vSphere use *Deploy OVF Template*.",
+     " - **Proxmox VE:** create a VM without a disk (2 vCPU, 2–4 GB RAM, VirtIO network). Copy `backupzit-appliance.qcow2` to the node, then run:"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    165,
+    134,
+    137
+   ],
+   [
+    "replace",
+    165,
+    167,
+    137,
+    139,
+    [
+     " Attach the imported disk as SCSI, make it the boot disk and enable the QEMU guest agent.",
+     " - **Hyper-V:** unzip `backupzit-appliance-vhdx.zip`. Create a *generation 1* VM with 2–4 GB RAM and choose the VHDX as its disk."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    176,
+    139,
+    148
+   ],
+   [
+    "replace",
+    176,
+    177,
+    148,
+    149,
+    [
+     "The appliance is Debian with BackupZit and PostgreSQL, hardened SSH (no root sign-in, no forwarding, strong ciphers), hardened kernel settings and no answers to ICMP timestamp requests; each release image is checked with Trivy, Lynis, testssl.sh and Nuclei (see SECURITY.md)."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    182,
+    149,
+    154
+   ],
+   [
+    "replace",
+    182,
+    185,
+    154,
+    157,
+    [
+     " - it **erases the first disk**;",
+     " - it installs Debian, PostgreSQL and the console;",
+     " - it takes about 10–20 minutes and needs internet access."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    205,
+    157,
+    177
+   ],
+   [
+    "replace",
+    205,
+    206,
+    177,
+    178,
+    [
+     "|Option|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    206,
+    207,
+    178,
+    179
+   ],
+   [
+    "replace",
+    207,
+    212,
+    179,
+    184,
+    [
+     "|`--version 0.50.0`|install this release instead of the newest|",
+     "|`--source URL`|download from a mirror laid out like `https://github.com/Max-Zit/backupzit/releases` (the default), or from a local folder with the release files|",
+     "|`--db postgres://user:pw@host:5432/db`|use an existing PostgreSQL database|",
+     "|`--hosts backup.example.local,10.0.0.10`|names and addresses for the console's certificate|",
+     "|`--no-auto-updates`|leave automatic security updates as they are|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    273,
+    184,
+    245
+   ],
+   [
+    "replace",
+    273,
+    274,
+    245,
+    246,
+    [
+     "The console is also published as a container image, `ghcr.io/max-zit/backupzit`, built from the same signed server package. Put docker-compose.yml and .env.example into a folder, copy `.env.example` to `.env`, set the database password and the console's address, then:"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    286,
+    246,
+    258
+   ],
+   [
+    "replace",
+    286,
+    287,
+    258,
+    259,
+    [
+     "3. **Enroll agents:** on *Agents* click *Create enrollment token* and install the agent on each machine with the code (see Installing agents). Machines appear within a minute."
+    ]
+   ],
+   [
+    "equal",
+    287,
+    289,
+    259,
+    261
+   ],
+   [
+    "replace",
+    289,
+    292,
+    261,
+    264,
+    [
+     " - email notifications under *Settings → Email*;",
+     " - a trusted HTTPS certificate under *Settings → Certificate* (upload or Let's Encrypt);",
+     " - the time zone under *Settings → Network* (on the appliance; other servers use their own time zone, Docker the `TZ` in `.env`)."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    328,
+    264,
+    300
+   ],
+   [
+    "replace",
+    328,
+    329,
+    300,
+    301,
+    [
+     " A `backupzit-enroll.txt` next to the `.pkg` on the Mac's startup disk (e.g. in `/Users/Shared`; not on a USB stick or a network share, where any file can claim to belong to root) also works for a Mac that is not enrolled yet, if it belongs to root or an administrator and nobody else may change it."
+    ]
+   ],
+   [
+    "equal",
+    329,
+    352,
+    301,
+    324
+   ],
+   [
+    "replace",
+    352,
+    353,
+    324,
+    325,
+    [
+     "|Component|Systems|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    325,
+    326
+   ],
+   [
+    "replace",
+    354,
+    360,
+    326,
+    332,
+    [
+     "|Console|Debian 12+, Ubuntu 22.04+, AlmaLinux / Rocky Linux 9+ (x86-64), PostgreSQL 13+; or the ready-made appliance|",
+     "|Windows agent|Windows 10, 11, Server 2016 and newer (MSI); Windows 7 SP1, Server 2008 R2 SP1, 2012 R2 (legacy MSI)|",
+     "|Linux agent|Debian, Ubuntu, AlmaLinux, Rocky Linux (64-bit), Proxmox VE 7, 8 and 9|",
+     "|macOS agent|macOS 13 and newer on Apple silicon and Intel (one universal package): files and folders. Not on a Mac: system / bare-metal backups (the sealed system volume is reinstalled), disk images, hypervisor hosts and the VMware proxy, NAS share jobs|",
+     "|Hypervisors|Proxmox VE 7/8/9, Hyper-V (Windows Server 2016+ including failover clusters, Windows 10/11), VMware ESXi 6.7, 7, 8 (also with the free license), vCenter Server 7, 8|",
+     "|Microsoft 365|any tenant with an app registration (application permissions, read-only)|"
+    ]
+   ],
+   [
+    "equal",
+    360,
+    371,
+    332,
+    343
+   ],
+   [
+    "replace",
+    371,
+    377,
+    343,
+    344,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    414,
+    344,
+    381
+   ],
+   [
+    "replace",
+    414,
+    416,
+    381,
+    383,
+    [
+     " backupzit-agent snapshots --repo s3://... --as-of 2026-10-01T14:30",
+     " backupzit-agent restore --repo s3://... --as-of 2026-10-01T14:30 --target D:\\Restore latest"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    425,
+    383,
+    392
+   ],
+   [
+    "replace",
+    425,
+    430,
+    392,
+    397,
+    [
+     " apt install ./backupzit-repo_*.deb # or dnf install ./backupzit-repo-*.rpm",
+     " vi /etc/backupzit-repo/repo.env # immutability period, storage directory",
+     " systemctl start backupzit-repo",
+     " backupzit-repo add-key office-console # access key (shown once)",
+     " backupzit-repo fingerprint # certificate fingerprint"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    436,
+    397,
+    403
+   ],
+   [
+    "replace",
+    436,
+    439,
+    403,
+    406,
+    [
+     " period configured **on the repository server** (+1 day). Not even root can",
+     " delete or change it without removing the attribute first. The service runs as",
+     " an unprivileged user whose only capability is `CAP_LINUX_IMMUTABLE`."
+    ]
+   ],
+   [
+    "equal",
+    439,
+    440,
+    406,
+    407
+   ],
+   [
+    "replace",
+    440,
+    443,
+    407,
+    410,
+    [
+     " only **hide** files until their period ends; then they are removed.",
+     " `backupzit-repo status` shows hidden data, `backupzit-repo undelete --since TIME`",
+     " brings it back, and `--as-of TIME` on the agent CLI reads the state before."
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    410,
+    411
+   ],
+   [
+    "replace",
+    444,
+    448,
+    411,
+    415,
+    [
+     " compromised computer reaches only its own backups and cannot fill the disk:",
+     " `backupzit-repo add-key pc-anna --path office/pc-anna --quota 500G --daily 100G",
+     " --rate 600` (change with `set-key`). Limits only refuse new uploads; they never",
+     " delete anything and never slow down restores."
+    ]
+   ],
+   [
+    "equal",
+    448,
+    449,
+    415,
+    416
+   ],
+   [
+    "replace",
+    449,
+    451,
+    416,
+    418,
+    [
+     " Prometheus metrics per access key (new data, deletes, refused requests, used",
+     " space), measured by the server rather than reported by the agents."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    452,
+    418,
+    419
+   ],
+   [
+    "replace",
+    452,
+    454,
+    419,
+    421,
+    [
+     " console (iDRAC/iLO/hypervisor) — the immutability is only as strong as the",
+     " root account of that machine."
+    ]
+   ],
+   [
+    "equal",
+    454,
+    472,
+    421,
+    439
+   ],
+   [
+    "replace",
+    472,
+    475,
+    439,
+    442,
+    [
+     " ~1 MiB average). A chunk is identified by the SHA-256 of its content, so",
+     " identical data is stored once across all files, snapshots and machines that",
+     " share the repository."
+    ]
+   ],
+   [
+    "equal",
+    475,
+    476,
+    442,
+    443
+   ],
+   [
+    "replace",
+    476,
+    490,
+    443,
+    457,
+    [
+     " Windows attributes, chunk lists). On Unix each node also has a `unix`",
+     " object: owner (`uid`, `gid`, `user`, `group`), `rdev`/`char` of device",
+     " nodes, `xattrs` and the `link_key` of hard links. macOS agents add two",
+     " optional fields, absent everywhere else: `flags`, the BSD file flags as",
+     " read (`st_flags`: hidden, nodump, immutable, append-only, ...), and",
+     " `birthtime`, the creation time. A restore sets again only the flags a",
+     " user may set (and `SF_*` ones as root), after the times and, for",
+     " immutable or append-only files, after the file has its name; never",
+     " `UF_COMPRESSED`: the backup holds the decompressed content, and the",
+     " kernel hides the compressed data (`com.apple.decmpfs`) from the backup.",
+     " A later restore over locked files, folders (Finder's \"Locked\"), links",
+     " or named pipes clears their immutable and append-only flags first",
+     " (owner or root only; `SF_*` ones cannot be cleared outside single-user",
+     " mode) and sets the stored ones again."
+    ]
+   ],
+   [
+    "equal",
+    490,
+    491,
+    457,
+    458
+   ],
+   [
+    "replace",
+    491,
+    501,
+    458,
+    468,
+    [
+     " folders: other volumes (`/Volumes`), swap (`/System/Volumes/VM`,",
+     " `/private/var/vm`), the support volumes in `/System/Volumes`, `/dev`,",
+     " temporary files (`/private/tmp`, `/private/var/folders`), caches",
+     " (`/Library/Caches`, `/System/Library/Caches`, `~/Library/Caches`), the",
+     " Trash (`~/.Trash`, `.Trashes`), Spotlight, FSEvents, document versions,",
+     " local and HFS+ Time Machine backups, on `/`, on the data volume",
+     " `/System/Volumes/Data` and at the root of other volumes. With `/` as a",
+     " source, the data volume's folders that `/` already shows through their",
+     " firmlinks (`/Users`, `/Applications`, ...) are not read twice. A folder",
+     " named as a source of the job is always read (`/Volumes/USB`, `~/.Trash`)."
+    ]
+   ],
+   [
+    "equal",
+    501,
+    502,
+    468,
+    469
+   ],
+   [
+    "replace",
+    502,
+    504,
+    469,
+    471,
+    [
+     " ~16 MiB pack files. Each pack ends with a header listing its blobs, so the",
+     " index can always be rebuilt from the packs themselves."
+    ]
+   ],
+   [
+    "equal",
+    504,
+    506,
+    471,
+    473
+   ],
+   [
+    "replace",
+    506,
+    507,
+    473,
+    474,
+    [
+     " an interrupted backup never produces a snapshot that references missing data."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    508,
+    474,
+    475
+   ],
+   [
+    "replace",
+    508,
+    510,
+    475,
+    477,
+    [
+     " parent snapshot; changed files are re-read but only new chunks are uploaded.",
+     " Every snapshot is a full, independent restore point."
+    ]
+   ],
+   [
+    "equal",
+    510,
+    515,
+    477,
+    482
+   ],
+   [
+    "replace",
+    515,
+    516,
+    482,
+    483,
+    [
+     "||BackupZit|Veeam Backup & Replication, NAKIVO|Proxmox Backup Server|"
+    ]
+   ],
+   [
+    "equal",
+    516,
+    517,
+    483,
+    484
+   ],
+   [
+    "replace",
+    517,
+    520,
+    484,
+    487,
+    [
+     "|License|AGPLv3, free without limits on machines or storage|commercial; Veeam Community Edition is free for up to 10 workloads|AGPLv3, free|",
+     "|What it backs up|Windows, Linux and macOS (preview) machines, Proxmox VE, VMware ESXi, Hyper-V, SQL Server, PostgreSQL, MySQL, NAS shares, Microsoft 365|a very wide range of platforms and applications|Proxmox VE VMs and containers, Linux hosts|",
+     "|Maturity|young project (first release October 2026)|established for many years, certified support|established, backed by Proxmox|"
+    ]
+   ],
+   [
+    "equal",
+    520,
+    529,
+    487,
+    496
+   ],
+   [
+    "replace",
+    529,
+    530,
+    496,
+    497,
+    [
+     "Step-by-step guides on backupzit.com/guides, each in all 14 languages:"
+    ]
+   ],
+   [
+    "equal",
+    530,
+    531,
+    497,
+    498
+   ],
+   [
+    "replace",
+    531,
+    537,
+    498,
+    504,
+    [
+     "- Proxmox VE VM backup",
+     "- VMware ESXi backup, also with the free license",
+     "- Free Hyper-V backup",
+     "- Microsoft 365 backup on your own server",
+     "- Bare-metal restore of a Windows server",
+     "- 3-2-1 backup with immutable copies"
+    ]
+   ],
+   [
+    "equal",
+    537,
+    542,
+    504,
+    509
+   ],
+   [
+    "replace",
+    542,
+    543,
+    509,
+    510,
+    [
+     "BackupZit is a young project: the first public release was 4 October 2026, and new versions come out often. Every release is tested in a lab with Proxmox VE, VMware ESXi, Hyper-V, Windows and Linux machines (the macOS agent by its contributor on Macs and in our build pipeline on macOS) before it is published; release candidates are offered on a separate *testing* update channel first. Please report anything that does not work for you."
+    ]
+   ],
+   [
+    "equal",
+    543,
+    554,
+    510,
+    521
+   ],
+   [
+    "replace",
+    554,
+    555,
+    521,
+    522,
+    [
+     "Yes. It is free and open source under the GNU AGPLv3, with no limits on machines, VMs or storage. MaxZit offers optional commercial support."
+    ]
+   ],
+   [
+    "equal",
+    555,
+    579,
+    522,
+    546
+   ],
+   [
+    "replace",
+    579,
+    584,
+    546,
+    551,
+    [
+     "- **Questions and ideas:** GitHub Discussions.",
+     "- **Bugs:** open an issue — the console's *Report a bug* link fills in the version for you.",
+     "- **Security problems:** report them privately, see SECURITY.md.",
+     "- **Contributing:** see CONTRIBUTING.md.",
+     "- **Commercial support** (in English): plans on the MaxZit portal."
+    ]
+   ],
+   [
+    "equal",
+    584,
+    593,
+    551,
+    560
+   ],
+   [
+    "replace",
+    593,
+    599,
+    560,
+    561,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    599,
+    615,
+    561,
+    577
+   ],
+   [
+    "replace",
+    615,
+    625,
+    577,
+    578,
+    [
+     "GNU Affero General Public License v3.0 — see LICENSE. BackupZit is free to install and use; MaxZit offers commercial support."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "2a67cf23ac84+2": {
+  "fn": "joelnitta/taxastand",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "# taxastand "
+    ]
+   ],
+   [
+    "equal",
+    6,
+    10,
+    1,
+    5
+   ],
+   [
+    "replace",
+    10,
+    12,
+    5,
+    7,
+    [
+     "DOI",
+     "R-CMD-check"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    14,
+    7,
+    9
+   ],
+   [
+    "delete",
+    14,
+    15,
+    9,
+    9
+   ],
+   [
+    "equal",
+    15,
+    37,
+    9,
+    31
+   ],
+   [
+    "replace",
+    37,
+    39,
+    31,
+    33,
+    [
+     " online](https://joelnitta.github.io/taxastand/articles/resolve.html):",
+     " query names in your browser, no R needed"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    33,
+    34
+   ],
+   [
+    "replace",
+    40,
+    42,
+    34,
+    36,
+    [
+     " basics](https://joelnitta.github.io/taxastand/articles/basics.html):",
+     " the parse, match and resolve workflow"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    36,
+    37
+   ],
+   [
+    "replace",
+    43,
+    48,
+    37,
+    42,
+    [
+     " reference](https://joelnitta.github.io/taxastand/articles/setup-reference.html):",
+     " how to choose and prepare a reference for matching",
+     "- Benchmarks:",
+     " performance comparison with similar packages",
+     "- Function reference"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    52,
+    42,
+    46
+   ],
+   [
+    "replace",
+    52,
+    54,
+    46,
+    48,
+    [
+     "r-universe or",
+     "github."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    67,
+    48,
+    61
+   ],
+   [
+    "replace",
+    67,
+    69,
+    61,
+    63,
+    [
+     "nanoparquet or",
+     "duckdb package. Neither is installed with"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    85,
+    63,
+    79
+   ],
+   [
+    "replace",
+    85,
+    86,
+    79,
+    80,
+    [
+     "ITIS, [Catalogue of"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    80,
+    81
+   ],
+   [
+    "replace",
+    87,
+    88,
+    81,
+    82,
+    [
+     "GBIF backbone. It can also read your own file"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    91,
+    82,
+    85
+   ],
+   [
+    "replace",
+    91,
+    92,
+    85,
+    86,
+    [
+     "taxadb."
+    ]
+   ],
+   [
+    "equal",
+    92,
+    112,
+    86,
+    106
+   ],
+   [
+    "replace",
+    112,
+    151,
+    106,
+    107,
+    [
+     "…（39 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    162,
+    107,
+    118
+   ],
+   [
+    "replace",
+    162,
+    170,
+    118,
+    126,
+    [
+     "- taxon-tools by Cam Webb is a",
+     " command-line interface program that was the inspiration for",
+     " `taxastand`. `taxastand` originally required it as a dependency",
+     " (removed in v2.0), and its pure-R name parsing and matching code was",
+     " ported from taxon-tools. `taxastand` is now developed independently,",
+     " but because that code is derived from taxon-tools, which is licensed",
+     " under GPL-3, `taxastand` is also licensed under GPL-3 (see",
+     " License)."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    126,
+    127
+   ],
+   [
+    "replace",
+    171,
+    174,
+    127,
+    130,
+    [
+     "- taxize is the “granddaddy” of",
+     " taxonomy packages in R. It can search around 20 different taxonomic",
+     " databases for names and retrieve taxonomic information."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    130,
+    131
+   ],
+   [
+    "replace",
+    175,
+    178,
+    131,
+    134,
+    [
+     "- TNRS, the Taxonomic Name Resolution",
+     " Service, is a web application that resolves taxonomic names of plants",
+     " against several databases."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    134,
+    135
+   ],
+   [
+    "replace",
+    179,
+    181,
+    135,
+    137,
+    [
+     "- taxizedb downloads taxonomic",
+     " databases and provides tools to interface with them through SQL."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    137,
+    138
+   ],
+   [
+    "replace",
+    182,
+    185,
+    138,
+    141,
+    [
+     "- taxadb also downloads and",
+     " searches taxonomic databases. It can interface with them either",
+     " through SQL or in-memory in R."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    141,
+    142
+   ],
+   [
+    "replace",
+    186,
+    192,
+    142,
+    148,
+    [
+     "- taxonstand has a very",
+     " similar goal to `taxastand`, but only uses [The Plant List",
+     " (TPL)](https://web.archive.org/web/20260619054601/http://www.theplantlist.org/)",
+     " as its taxonomic standard and does not allow the user to provide their",
+     " own. Note that TPL is no longer being updated as of 2013, and its",
+     " website is no longer online (linked above via the Wayback Machine)."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    148,
+    149
+   ],
+   [
+    "replace",
+    193,
+    199,
+    149,
+    155,
+    [
+     "- taxify,",
+     " WorldFlora and",
+     " U.Taxonstand also match",
+     " names in R against a reference taxonomy. The",
+     " Benchmarks",
+     " article compares them with `taxastand`."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    155,
+    156
+   ],
+   [
+    "replace",
+    200,
+    203,
+    156,
+    159,
+    [
+     "- rOpenSci has a [task",
+     " view](https://github.com/ropensci/taxonomy) summarizing many tools",
+     " available for taxonomy."
+    ]
+   ],
+   [
+    "equal",
+    203,
+    216,
+    159,
+    172
+   ],
+   [
+    "replace",
+    216,
+    217,
+    172,
+    173,
+    [
+     "Several of the tools mentioned above match names"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    219,
+    173,
+    175
+   ],
+   [
+    "replace",
+    219,
+    220,
+    175,
+    176,
+    [
+     "Benchmarks"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    228,
+    176,
+    184
+   ],
+   [
+    "replace",
+    228,
+    237,
+    184,
+    185,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    242,
+    185,
+    190
+   ],
+   [
+    "replace",
+    242,
+    243,
+    190,
+    191,
+    [
+     " Nitta, JH (2026) taxastand: Taxonomic Name Standardization. https://doi.org/10.5281/zenodo.5726390"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    253,
+    191,
+    201
+   ],
+   [
+    "replace",
+    253,
+    254,
+    201,
+    202,
+    [
+     "DOI"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    259,
+    202,
+    207
+   ],
+   [
+    "delete",
+    259,
+    260,
+    207,
+    207
+   ],
+   [
+    "equal",
+    260,
+    261,
+    207,
+    208
+   ],
+   [
+    "delete",
+    261,
+    270,
+    208,
+    208
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "bccf56e70721+2": {
+  "fn": "mdjbn/video-sorter",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "backend",
+     "E2E",
+     "android",
+     "docker",
+     "release",
+     "license"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    16,
+    8,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "网页播放页：左边看视频，右边播放列表 / 整理两个页签，底部打标签"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    19,
+    17,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "> 交互与视觉稿在 `design/mobile/app.html`（可直接用浏览器打开看）。"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    23,
+    20,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     "Releases"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    36,
+    24,
+    36
+   ],
+   [
+    "replace",
+    36,
+    38,
+    36,
+    38,
+    [
+     " **扫描任务是串行队列**（同参数自动合并、可取消），所以连着点几次「扫描」不会再把数据库顶出 `UNIQUE constraint failed`；",
+     " 每个源文件夹和每个标签目录都会记下「最后扫描时间 + 最近一次结果」，网页端页头有常驻的扫描面板（进度、排队、最近 8 次记录）。"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     " 标签的目的文件夹是**必填**，留空默认落到 `<数据目录>/organized/<标签名>`。"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    42,
+    40,
+    42
+   ],
+   [
+    "replace",
+    42,
+    43,
+    42,
+    43,
+    [
+     " 排序可拖（网页端按住行、手机端长按行），顺序会存到后端，三端一致。"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    43,
+    44
+   ],
+   [
+    "replace",
+    44,
+    46,
+    44,
+    46,
+    [
+     " - **整理前先查可写性**：目标目录不存在或服务用户没有写权限，会在视频库顶部和整理页亮一条黄色提示条（写明哪个目录、什么原因），执行时自动跳过这些项并在结果里说明。",
+     " - **失败会如实报错**：如果一个都没搬成，任务状态直接是失败并写明原因（「N 个视频全部整理失败：…」），可以展开看每个文件的失败原因，不再假装「已完成」。"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    50,
+    46,
+    50
+   ],
+   [
+    "replace",
+    50,
+    51,
+    50,
+    51,
+    [
+     " 有显卡时优先 GPU 硬解/硬转码（NVENC / QSV / AMF / VideoToolbox），转码并发默认限 2 路，卡死有看门狗。"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    51,
+    52
+   ],
+   [
+    "replace",
+    52,
+    54,
+    52,
+    54,
+    [
+     " 从 HTTPS 域名打开飞牛桌面时窗口里能正常显示（以前是 HTTPS 页面里嵌 `http://IP:端口` 的 iframe，被浏览器当混合内容拦掉）。",
+     " 手机 App、Windows 桌面端、`http://IP:端口` 直连的用法完全不变。"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    55,
+    54,
+    55
+   ],
+   [
+    "replace",
+    55,
+    56,
+    55,
+    56,
+    [
+     " 整理页变左右两栏（左边选标签组、右边看这次要动哪些文件），播放页右下角有全屏按钮（只有播放页进横屏全屏）。"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    61,
+    56,
+    61
+   ],
+   [
+    "replace",
+    61,
+    66,
+    61,
+    66,
+    [
+     "|组件|版本|说明|",
+     "|---|---|---|",
+     "|Python|3.10+|后端，仅标准库 + fastapi/uvicorn|",
+     "|Node.js|18+|只在构建网页端时需要|",
+     "|ffmpeg / ffprobe|4.0+|抽封面 + 转码 + 时长探测（也可放进 `server/tools/`）|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    93,
+    66,
+    93
+   ],
+   [
+    "replace",
+    93,
+    94,
+    93,
+    94,
+    [
+     "compose、环境变量、目录权限等完整说明见 packaging/docker/README.md。"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    116,
+    94,
+    116
+   ],
+   [
+    "replace",
+    116,
+    117,
+    116,
+    117,
+    [
+     "fnpack（脚本按 `~/.cache/fnpack/fnpack` → `/tmp/fnpk/fnpack133` → `/tmp/fnpk/fnpack` 顺序找，也可用 `FNPACK=` 指过去；要签名必须 1.3.3+）。"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    124,
+    117,
+    124
+   ],
+   [
+    "replace",
+    124,
+    147,
+    124,
+    125,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    157,
+    125,
+    135
+   ],
+   [
+    "replace",
+    157,
+    172,
+    135,
+    136,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    183,
+    136,
+    147
+   ],
+   [
+    "replace",
+    183,
+    184,
+    147,
+    148,
+    [
+     " 网关相关两个：`--uds <socket 路径>`、`--url-prefix \"/app/com-videosorter-app,/app/com.videosorter.app\"`（逗号分隔可写多个前缀）。"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    192,
+    148,
+    156
+   ],
+   [
+    "replace",
+    192,
+    204,
+    156,
+    157,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    210,
+    157,
+    163
+   ],
+   [
+    "replace",
+    210,
+    213,
+    163,
+    166,
+    [
+     "|播放页|视频库|",
+     "|---|---|",
+     "|手机播放页|手机视频库|"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    166,
+    167
+   ],
+   [
+    "replace",
+    214,
+    217,
+    167,
+    170,
+    [
+     "|整理|设置|",
+     "|---|---|",
+     "|手机整理|手机设置|"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    220,
+    170,
+    173
+   ],
+   [
+    "replace",
+    220,
+    223,
+    173,
+    176,
+    [
+     "|视频库（多列网格）|设置（主从分栏）|",
+     "|---|---|",
+     "|平板视频库|平板设置|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    176,
+    177
+   ],
+   [
+    "replace",
+    224,
+    227,
+    177,
+    180,
+    [
+     "|整理（左右两栏）|上传下载（在设置右侧展开）|",
+     "|---|---|",
+     "|平板整理|平板上传下载|"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    230,
+    180,
+    183
+   ],
+   [
+    "replace",
+    230,
+    233,
+    183,
+    186,
+    [
+     "|播放页（深色）|播放页（浅色）|",
+     "|---|---|",
+     "|播放页深色|播放页浅色|"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    186,
+    187
+   ],
+   [
+    "replace",
+    234,
+    237,
+    187,
+    190,
+    [
+     "|整理页签|管理页概览（浅色）|",
+     "|---|---|",
+     "|整理|概览|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    190,
+    191
+   ],
+   [
+    "replace",
+    238,
+    241,
+    191,
+    194,
+    [
+     "|视频库|标签管理|",
+     "|---|---|",
+     "|视频库|标签|"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    243,
+    194,
+    196
+   ],
+   [
+    "replace",
+    243,
+    246,
+    196,
+    197,
+    [
+     "MIT © 2026 mdjbn"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    197,
+    198
+   ],
+   [
+    "replace",
+    247,
+    252,
+    198,
+    199,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

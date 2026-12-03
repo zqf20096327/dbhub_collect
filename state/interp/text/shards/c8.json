@@ -3494,5 +3494,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "17b1e974f76f": {
+  "identity": {
+   "one_liner": "本地插件，把编码代理的工具输出转入沙箱和 SQLite 索引以节省上下文窗口",
+   "review": "Context Mode 是一个运行在本地的插件，面向 Claude Code、Codex、Gemini CLI 等 11 种编码代理。它在沙箱中执行代理的文件读取、命令和网络抓取任务，完整输出存入本机 SQLite（FTS5 索引，位于 ~/.context-mode），代理按需检索所需片段。需 Node 24.15.0 及以上，Windows 需 Git Bash；许可证为 ELv2。",
+   "highlights": [
+    "在本地沙箱执行工具调用，完整输出存入本机 SQLite 索引，代理仅获取其请求的部分",
+    "支持 11 种编码代理，通过插件包、hook 文件或代理内插件三种方式接入 hooks、MCP 与 Skills",
+    "零遥测，安装后可离线运行；提供 ctx_execute、ctx_index、ctx_search 等 9 个 MCP 工具"
+   ],
+   "use_cases": [
+    "代理需抓取大网页或大量 JSON 数据、只保留摘要结论的场景",
+    "长会话调试中减少转录占用、压缩后恢复上下文",
+    "需要代理工具输出数据保留在本机的使用环境"
+   ]
+  },
+  "sha": "17b1e974f76f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9656f14bb2aa": {
+  "identity": {
+   "one_liner": "Rust 语言的 SQLite 封装库，提供 Rust 风格的 API 操作 SQLite 数据库",
+   "review": "Rusqlite 是一个用于在 Rust 中使用 SQLite 的封装库，提供 Connection、Statement 等接口执行查询和读写数据。底层依赖 libsqlite3-sys 提供 SQLite C API 的 Rust 声明，默认通过 pkg-config 或 vcpkg 查找系统已有的 SQLite，也可用 bundled 特性从源码编译内嵌的 SQLite。基础包要求 SQLite 3.45.3 或更新版本。适合需要在 Rust 程序中嵌入 SQLite 存储的开发者。",
+   "highlights": [
+    "提供从 Rust 调用 SQLite 的 API，基础包支持 SQLite 3.45.3 及更新版本",
+    "通过 Cargo 特性提供可选能力：备份、备份扩展、自定义函数、窗口函数、BLOB 流式读写、虚拟表、JSON/时间类型转换等",
+    "提供 bundled 特性从源码编译内嵌 SQLite（0.43.0 版本为 SQLite 3.54.1），并支持链接 SQLCipher 与 wasm32 目标"
+   ],
+   "use_cases": [
+    "在 Rust 应用中嵌入 SQLite 进行本地数据存取",
+    "需要通过 Cargo 特性按需启用扩展加载、在线备份、窗口函数或虚拟表等项目",
+    "Windows 等系统 SQLite 链接复杂的环境下使用 bundled 特性从源码编译 SQLite"
+   ]
+  },
+  "sha": "9656f14bb2aa",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eab6db9a9256": {
+  "identity": {
+   "one_liner": "Rust 工作区，将 Solana 账本数据摄入 ClickHouse 并提供兼容 JSON-RPC 服务",
+   "review": "Superbank 是一个 Rust 工作区，实现两条链路：将 Solana 账本数据从 Fumarole、gRPC、JSON-RPC 或 Bigtable 等来源写入 ClickHouse，并基于该数据提供 Solana 兼容的 JSON-RPC 端点。附带 Parquet 归档工具 solparq 和历史 PoH/Alpenglow 校验模块，适用于需要自建历史区块与签名查询服务的 Solana 节点运维方。依赖 ClickHouse，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "支持从 Yellowstone Fumarole、Yellowstone gRPC（DragonsMouth）、Solana JSON-RPC getBlock 或 Solana Bigtable 四类来源摄入数据",
+    "superbank-solparq 可将 ClickHouse 表打包为 Parquet 归档，从本地或 S3 读取并还原回 ClickHouse",
+    "superbank-verify 可基于可信 genesis 证书或离线 genesis 块对，校验存储数据的历史 Proof-of-History 及 Alpenglow 条目链"
+   ],
+   "use_cases": [
+    "搭建由 ClickHouse 支撑的 Solana 历史 RPC 查询服务",
+    "将 Solana 账本归档为 Parquet 并在本地/S3 间迁移与还原",
+    "对已存储的账本数据运行 PoH 与 Alpenglow 条目链历史校验"
+   ]
+  },
+  "sha": "eab6db9a9256",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55110a2d7df1": {
+  "identity": {
+   "one_liner": "sqlc 插件，从 SQL schema 与查询生成类型化 Python 数据库代码",
+   "review": "这是一个 sqlc 插件，读取 SQL schema 和带注释的查询，生成模型类、类型化查询函数和 enum.StrEnum 枚举。生成代码面向 Python 3.12+，需通过 sqlc 配置启用，支持 dataclass/attrs/msgspec/pydantic 四种模型类型。使用时需注意各驱动对查询命令的支持存在差异，其中 Turso 驱动为实验性。",
+   "highlights": [
+    "支持 dataclass、attrs、msgspec、pydantic 四种模型类型，以及 asyncpg、psycopg、aiosqlite、sqlite3、asyncmy、pymysql、Turso 等九种驱动",
+    "将 PostgreSQL enum 类型与 MySQL enum 列生成为 enum.StrEnum 类，支持类型覆盖、自定义编解码转换器及 msgspec 结构体的类型化 JSON 列",
+    "每个查询文件生成一个模块、每条查询生成一个带类型注解的异步函数，生成代码通过 pyright strict 和 ruff 检查"
+   ],
+   "use_cases": [
+    "在 Python 项目中以 SQL 为中心编写查询，自动生成模型与查询函数以替代手写行解包代码",
+    "同时使用 PostgreSQL、SQLite、MySQL 或 Turso 多种数据库并需要类型化数据库访问层的项目",
+    "已使用 sqlc 的团队希望产出 Python 3.12+ 代码并通过 pyright 严格检查"
+   ]
+  },
+  "sha": "55110a2d7df1",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b3fb03c9092": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 的本地桌面陪伴宠物，集成专注计时与 AI Agent 任务完成提醒。",
+   "review": "Lamby（羊小隅）是一款基于 Tauri 2 + Rust + React + SQLite 构建的桌面应用，提供桌角陪伴形象、任务级专注计时、全屏休息遮罩、待办与纪念日管理，并可监听 Codex、Gemini、Herdr 等 AI Agent 的任务状态以冒泡提醒。数据全部存于本机 SQLite，无需注册账号，支持 macOS 与 Windows。项目采用代码 GPL v3、美术素材保留版权的分层授权，目前处于早期迭代阶段。",
+   "highlights": [
+    "支持接入 Codex、Gemini (Antigravity)、Herdr 终端 Agent，并提供 lamby-notify 命令行脚本供任意工具触发气泡提醒",
+    "专注计时由 Rust 后端驱动，休眠中断后自动暂停保留进度，休息结束动作支持提醒、全屏遮罩与强制锁屏三种模式",
+    "数据存储于本地 SQLite（WAL 模式），支持 JSON 备份导出与跨设备幂等合并，跨应用打字联动仅传递敲击脉冲"
+   ],
+   "use_cases": [
+    "在后台运行 AI 编码工具（Codex / Gemini / Claude Code）时接收任务完成冒泡提醒",
+    "为单个待办任务设置独立专注与休息时长，配合全屏休息遮罩与喝水提醒管理日常节奏",
+    "记录待办、农历/阳历纪念日、固定习惯计划，以及英文词汇的间隔复习"
+   ]
+  },
+  "sha": "4b3fb03c9092",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

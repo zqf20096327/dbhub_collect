@@ -4189,5 +4189,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c91171e04d7f": {
+  "identity": {
+   "one_liner": "本地调试记忆工具：将命令、输出与修复记录存入 SQLite，经 MCP 供开发者与编码代理检索。",
+   "review": "MemoryWhale 记录调试过程中的命令、输出、失败与有效修复，存入本地 SQLite，并通过 stdio MCP 服务器 mw-mcp（六个工具）和 HTTP 接口供多个编码代理读写。面向在终端、SSH、多机器和代理会话间调试上下文分散的开发者。安装提供 Linux/macOS 预编译二进制、Cargo 与 Homebrew；Windows 需经 WSL 运行。自动捕获依赖客户端特定 hook，MCP 本身仅提供读写访问。",
+   "highlights": [
+    "将命令、输出、失败与修复存储于本地 SQLite，无需账号、不上传数据，非回环访问需令牌",
+    "通过 mw-mcp 暴露六个 MCP 工具，mw integrate 支持 Claude Code、Rho 等代理接入，mw doctor 可独立检查 MCP、hooks 与 skills",
+    "提供 CLI、TUI、Web 仪表盘与桌面应用等多种接口，mw remember 保存的经验可经 pre-run hook 在命令执行前拦截提示"
+   ],
+   "use_cases": [
+    "在 SSH 或多台开发机上保持构建、依赖、Git、环境等调试失败与修复可检索",
+    "在多个编码代理或跨会话使用同一份本地记忆",
+    "通过 mw context 为代理或聊天生成紧凑的最近错误上下文"
+   ]
+  },
+  "sha": "c91171e04d7f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b694c146f801": {
+  "identity": {
+   "one_liner": "基于 Clean Architecture 与 DDD 分层的 Python/FastAPI 项目模板",
+   "review": "这是一个 Python 项目模板，采用 Clean Architecture 分层与领域驱动设计组织代码，内置用户管理 CRUD、OAuth2 + JWT 认证、值对象、仓库与工作单元模式。技术栈为 FastAPI、Postgres、SQLModel、Alembic、uv 管理，推荐配合 Docker 运行；集成测试通过 Testcontainers 启动临时 Postgres 并由迁移构建 schema，迁移与模型不一致时会失败。适用于作为新服务工程的起点。",
+   "highlights": [
+    "内置用户 CRUD、OAuth2 + JWT 认证（PyJWT、Argon2 哈希）、值对象、仓库模式与工作单元事务管理",
+    "集成测试使用 Testcontainers 启动临时 Postgres，按 Alembic 迁移构建 schema 并检测迁移漂移",
+    "提供热重载、pytest-watcher 测试监听模式、prek pre-commit 钩子及 structlog/OpenTelemetry 日志与追踪"
+   ],
+   "use_cases": [
+    "作为新建 FastAPI 服务的工程结构起点模板",
+    "参考其 Clean Architecture 分层与 DDD 模式的代码组织方式",
+    "需要基于迁移构建真实数据库 schema 的集成测试流水线场景"
+   ]
+  },
+  "sha": "b694c146f801",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -31498,5 +31498,743 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "4249a77a9c23+2": {
+  "fn": "Volland/tiramemsu",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Tiramemsu: a brain taking a bite out of a tiramisu whose layers are a graph "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     " Tiramemsu "
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     " Your agent’s brain loves Tiramemsu. "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    8,
+    6,
+    8,
+    [
+     " Layered, never-forget memory for agents. ",
+     "An embedded graph database on SQLite. Every fact has an id, so facts can carry layers of provenance and belief, and every change is kept with when it was made and when it was true. "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     " Layered graphs, explained · Tiramemsu vs oxilite · Metagraphs · Design (lat.md) · Specs (OpenSpec) "
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    10,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "> **Status: new.** Designed and implemented in September and October 2026 as one Rust library, released as 0.13.0 on PyPI (`tiramemsu`), npm (`@tiramemsu/node`) and crates.io (every crate, from `tm-core` to the facade `tiramemsu`, the `tiramemsu-mcp` server and the `tm` command line). N3 reasoning comes with its reasoner eyeron from crates.io, and ELPI with lean-elpi's `leanelpi` binding from crates.io and its native library from a lean-elpi release. There is no network server; it runs on rusqlite natively, on SQLite compiled to WebAssembly in the browser, and (experimental) on redb. What is measured and what is not is listed under Status."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    17,
+    12,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     " Three layers: the fact alice worksAt acme with id e1, a confidence and a source about e1, and a belief supported by e1 "
+    ]
+   ],
+   [
+    "equal",
+    18,
+    30,
+    18,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "- **Vector recall.** Store the embeddings your model computes (`define_embedding_model`, `set_embedding`) beside the facts, in the same file and transaction, append-only. `View::vector_search`, SPARQL `?e tm:vectorMatch \"[…]\"` and Cypher `CALL tiramemsu.vector.search(...)` run one exact, view-aware search: as-of, history, valid time and graphs filter before ranking, so time travel never loses a hit to an index cut, and it works on every SQLite build including WASM. `View::recall` fuses text and vector recall by reciprocal rank and can expand each hit to its layers. Since 0.6 the query languages write too: Cypher `CREATE VECTOR INDEX` / `DROP INDEX` / `SHOW VECTOR INDEXES` and `CALL tiramemsu.vector.setEmbedding(...)`, SPARQL Update `tm:vectorEmbedding`. Samples: Vectors below and the vector cookbook. Design: `docs/vector-architecture.md`."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    35,
+    31,
+    35
+   ],
+   [
+    "replace",
+    35,
+    38,
+    35,
+    38,
+    [
+     "- **N3 reasoning (opt-in feature `n3`).** Notation3 rules run by eyeron over any view, aware of both clocks: facts that were never valid at the same time never combine, as-of views reason with the facts and the rules believed then, and every conclusion carries a proof of statement ids. `Db::materialize` stores conclusions as derived beliefs with the rule set among their supports, so they fall when a premise or a rule changes. Also as `tm reason` / `tm materialize`, MCP tools and the bridge. Read the N3 book;",
+     "- **Datalog (opt-in feature `datalog`).** A Soufflé-style Datalog in its own crate, `tm-datalog`, with no git dependency. A fact holds exactly when it follows from the facts valid at that instant, computed in one pass with interval sets, with DatalogMTL operators (`past`, `always_future`, `since`, ...), the 13 Allen relations, stratified negation and aggregates, and goal-directed evaluation (magic sets). `constraint ... error :- ...` rules are enforced at commit, seeded by what the transaction changed; `Db::materialize_program` stores conclusions as derived beliefs that fall with their premises and are reconciled when negation or aggregates are involved. A goal can be called from SPARQL (`SERVICE <urn:tiramemsu:dl:query>`) and Cypher (`CALL tiramemsu.datalog.query`). Also as `tm datalog`, `tm check`, `tm materialize-program`, MCP tools and the bridge. Read the guide and the article. Not built yet: incremental materialization.",
+     "- **ELPI (opt-in feature `elpi`).** λProlog programs run by lean-elpi, with higher-order clauses, hypothetical reasoning (`=>`, `pi`) and rules over rules. A program reads memory through host builtins (`tm.triple S P O E`, `tm.valid`), never a copy, on any view. `tm.violation-delta` validators run at commit, seeded by what the transaction changed. `tm.conclude` states the statements a conclusion rests on, and the run refuses support it never read. `Db::materialize_elpi` stores conclusions that fall with a premise, the program or a library it includes (`accumulate <iri>.`). A goal can be called from SPARQL (`SERVICE <urn:tiramemsu:elpi:query>`) and Cypher (`CALL tiramemsu.elpi.query`). Also as `tm elpi`, five MCP tools and the bridge. It links the native libleanelpi (macOS and Linux), so no package turns it on by default and Node, Python and wasm leave it out. Read the guide and the article. The library comes from a lean-elpi release, found through `LEANELPI_DIST`."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    39,
+    38,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     "- **Checkpoints (new in 0.13).** `tx.tag(\"before-sync\")` names a transaction, `Db::diff` reports the net change between two moments (added, removed with how, corrections as pairs) by reading only the rows with an event since the earlier moment, and `revert_to` returns the live memory to a tag in one transaction that retracts and re-asserts, with `sys:restoredFrom` links and nothing deleted. `preview_revert` dry-runs it and `tag_before` makes it revertible. Also as `tm tag|diff|revert`, the bridge, Node, Python and MCP tools (`revert` only with `--allow-revert`). Read Checkpoints for agent memory."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    42,
+    40,
+    42
+   ],
+   [
+    "replace",
+    42,
+    44,
+    42,
+    44,
+    [
+     "- **Two engines (experimental in 0.8).** A memory lives in SQLite (the default) or in redb, a pure-Rust key-value file with snapshot readers, chosen at creation (`tm create --backend redb`, `OpenOptions::backend`) and detected from the file header after that. Both hold the same ids, clocks and history, and `tm convert` moves a file between them. On redb, SPARQL and Cypher run on a native runner with hybrid and worst-case-optimal joins. It is faster than SQLite on cyclic queries, many concurrent readers, time-travel lookups and loading, and slower on probe-heavy star queries, Cypher paths and file size. Saved answers are SQLite-only for now. See the benchmark and Two engines, one memory.",
+     "- **Statement-graph export, proven.** `tm export --format sg-nt12` writes every statement with its id and both clocks as RDF 1.2 reification. It asserts what is live in the view you choose (`--as-of`, `--history`, `--valid-at`). The format is LeanRDF's, whose decoder is proven exact in Lean: `leanrdf-sg decode` checks a file, and LeanRDF's tests decode tiramemsu's recorded exports and reproduce them byte for byte. Read the guide."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    66,
+    44,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     "Every statement and every layer on it has an id, both clocks, a structural link to what it is about, and a row that is never deleted. Together those answer questions that usually need glue code, each in one query. All of these are tests; the queries are in `lat.md/recipes.md` and explained in the article."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    67,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "|Question|How|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    69,
+    70
+   ],
+   [
+    "replace",
+    70,
+    83,
+    70,
+    83,
+    [
+     "|What did this belief rest on, back then?|A path from the belief through statement ids, inside `SERVICE <tm:asOf/150>`|",
+     "|What breaks if I retract this?|`View::dependents(eid)` on any view, with no write lock; equal to the path `(^sys:subject\\|^sys:object)*`|",
+     "|Who wrote this, and why was that forgotten?|`?r tm:txAdded ?t . ?t sys:author ?who`, and `tm:txRetracted` → `sys:reason`|",
+     "|How was this fact corrected over time?|`?r sys:supersedes+ ?old`|",
+     "|Where do my sources disagree?|Same subject and predicate, different objects, overlapping valid time, different authors|",
+     "|How late did we learn it?|`tm:addedAt` / `r.addedAt` against `tm:validFrom` / `tm:validTo`|",
+     "|Which of my answers are stale?|`View::sparql_with(q, &SparqlOptions { provenance: true })` cites the statement ids behind every row|",
+     "|Can I hand this fact to another agent?|`View::bundle(eid)` exports it with its layers and evidence; `Tx::import_bundle` asserts it idempotently|",
+     "|Where does memory disagree with itself?|`View::conflicts` lists overlapping distinct values with their evidence; `Db::preview_bundle` shows what an import would change first|",
+     "|Can I stop layers from rotting?|`(v:confidence sys:subjectType sys:STMT)` rejects a confidence on anything but a statement|",
+     "|What can I reach inside one session?|Recursive paths under `GRAPH <g>` / `GRAPH ?g` only cross the graph's statements|",
+     "|What does this edge contain?|`GRAPH <urn:tiramemsu:stmt:n> { … }`: a statement names a graph, its contents follow a supersede and go with a retraction|",
+     "|Could this have reached B, and when?|Time-respecting paths: valid time never goes backwards along the walk, and each row carries its earliest arrival|"
+    ]
+   ],
+   [
+    "equal",
+    83,
+    90,
+    83,
+    90
+   ],
+   [
+    "replace",
+    90,
+    98,
+    90,
+    91,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    100,
+    91,
+    93
+   ],
+   [
+    "replace",
+    100,
+    101,
+    93,
+    94,
+    [
+     "|Crate|Role|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    94,
+    95
+   ],
+   [
+    "replace",
+    102,
+    113,
+    95,
+    106,
+    [
+     "|`tm-core`|ObjectId codec, term dictionary, format-1 schema and triggers, the transaction engine, views, the `Executor` trait. No SQLite dependency.|",
+     "|`tm-rusqlite`|The rusqlite host: bundled SQLite, functions, virtual tables.|",
+     "|`tm-ir`|Logical algebra, per-pattern views, semantic flags.|",
+     "|`tm-exec`|Planner, SQL codegen, path engine, result decoding.|",
+     "|`tm-sparql`|SPARQL front end.|",
+     "|`tm-cypher`|openCypher front end.|",
+     "|`tm-n3`|N3 reasoning with eyeron over facts the facade loads: pruning, the valid-time sweep, proofs (feature `n3`).|",
+     "|`tm-datalog`|Datalog over the storage traits: parser, analysis, interval sets with DatalogMTL, magic-set goals, semi-naive evaluation, constraint checks (feature `datalog`).|",
+     "|`tm-elpi`|ELPI (λProlog) over a view through lean-elpi: host builtins, terms, queries, checks, conclusions with stated support (feature `elpi`).|",
+     "|`tm-elpi-store`|ELPI persistence: program nodes with includes, enforcement at commit, materialization plans (feature `elpi`).|",
+     "|`tiramemsu`|The facade: `Db`, `View`, `Tx`. The only crate an application needs.|"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    106,
+    107
+   ],
+   [
+    "replace",
+    114,
+    115,
+    107,
+    108,
+    [
+     "Each layer depends only on the one below it, and time is resolved in exactly one place. The full design is in `lat.md/`, and every capability has a spec under `openspec/specs/`."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    118,
+    108,
+    111
+   ],
+   [
+    "replace",
+    118,
+    119,
+    111,
+    112,
+    [
+     "From `crates/tiramemsu/examples/quickstart.rs`. Run it with `cargo run -p tiramemsu --example quickstart`."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    124,
+    112,
+    117
+   ],
+   [
+    "replace",
+    124,
+    149,
+    117,
+    118,
+    [
+     "…（25 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    173,
+    118,
+    142
+   ],
+   [
+    "replace",
+    173,
+    174,
+    142,
+    143,
+    [
+     "See `crates/tiramemsu-cli` for every command."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    185,
+    143,
+    154
+   ],
+   [
+    "replace",
+    185,
+    199,
+    154,
+    155,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    207,
+    155,
+    163
+   ],
+   [
+    "replace",
+    207,
+    219,
+    163,
+    164,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    227,
+    164,
+    172
+   ],
+   [
+    "replace",
+    227,
+    233,
+    172,
+    173,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    248,
+    173,
+    188
+   ],
+   [
+    "replace",
+    248,
+    255,
+    188,
+    189,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    267,
+    189,
+    201
+   ],
+   [
+    "replace",
+    267,
+    272,
+    201,
+    202,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    276,
+    202,
+    206
+   ],
+   [
+    "replace",
+    276,
+    277,
+    206,
+    207,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    207,
+    208
+   ],
+   [
+    "replace",
+    278,
+    282,
+    208,
+    212,
+    [
+     "|Size|About 88 000 lines of Rust in 9 crates and 4 bindings, 1 311 tests, 48 capability specs|",
+     "|SPARQL|634 of 781 in-scope W3C tests pass (66 more are skipped: named-graph data and unsupported formats). Every failing one is listed with a reason in `crates/tm-sparql/tests/w3c/expected-deviations.toml`, and an unexpected result fails the build|",
+     "|Cypher|2 615 of 3 880 openCypher TCK scenarios (67 %). Temporal types, `CALL`, and a few dual-view cases are deferred and listed in `crates/tm-cypher/tests/tck/allowlist.txt`|",
+     "|Speed|Raw SQLite lookups on the schema take about 4 µs at 11 million statements; about 150 bytes per statement with all indexes. See `bench/`|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    287,
+    212,
+    217
+   ],
+   [
+    "replace",
+    287,
+    288,
+    217,
+    218,
+    [
+     "oxilite is a shipped, Oxigraph-compatible RDF database on SQLite by the same author. It stores quads and uses reifiers for annotations, keeps history in a change log, and runs on D1, WebAssembly and more. Tiramemsu stores statements with ids, keeps lifetime in the row and is bitemporal, but it is new, runs on rusqlite and in the browser on SQLite compiled to WebAssembly (not on D1), and has none of oxilite's SHACL or ShEx validation; it reasons with N3 rules through eyeron and with Datalog, both opt-in, rather than OWL. The article has the details and a benchmark."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    291,
+    218,
+    221
+   ],
+   [
+    "replace",
+    291,
+    292,
+    221,
+    222,
+    [
+     "|Path|Contents|"
+    ]
+   ],
+   [
+    "equal",
+    292,
+    293,
+    222,
+    223
+   ],
+   [
+    "replace",
+    293,
+    300,
+    223,
+    230,
+    [
+     "|`crates/`|The crates: core, hosts (`tm-rusqlite`, `tm-wasm`), query engine and front ends, facade, MCP server|",
+     "|`lat.md/`|The design as a cross-linked knowledge graph: architecture, data model, time model, storage, query, tests|",
+     "|`openspec/specs/`|Requirements with scenarios, one folder per capability; `openspec/changes/archive/` has the changes that built them|",
+     "|`bindings/`|The JSON bridge, and the Node.js (`@tiramemsu/node`), Python (`tiramemsu`) and WebAssembly (`tiramemsu-wasm`) packages built on it; publishing guides in `docs/`|",
+     "|`bench/`|SQLite versus DuckDB, and ids versus reifiers, benchmarks with results|",
+     "|`docs/design-options.md`|The option analysis behind the design decisions|",
+     "|`site/`|The static website (GitHub Pages) and its articles|"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    306,
+    230,
+    236
+   ],
+   [
+    "delete",
+    306,
+    307,
+    236,
+    236
+   ],
+   [
+    "equal",
+    307,
+    308,
+    236,
+    237
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "159cef984f91+2": {
+  "fn": "ValeriiZhyla/job-radar",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "**Job Radar** is a self-hosted job-search workspace built to save you from manually sifting through hundreds of repetitive postings. It collects vacancies via freehire, screens and summarizes them against your CV and personal criteria using your own OpenRouter API key (BYOK with hard USD limits), and organizes matches into a private inbox and application tracker. You can try the hosted instance at jobs.valeriizhyla.com or deploy your own in minutes with Docker Compose."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    32,
+    10,
+    11,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    52,
+    11,
+    31
+   ],
+   [
+    "replace",
+    52,
+    59,
+    31,
+    38,
+    [
+     "- Installation & configuration — Docker Compose, `.env` reference, Google OAuth, and SMTP",
+     "- User guide — Profile/CV, searches, AI evaluation, inbox, tracking, notes, and scheduling",
+     "- Notifications & Telegram — Email digests, Telegram linking, and private bot commands",
+     "- Operations & administration — Approval policy, backups, health alerts, and `job-radar diagnose`",
+     "- Standalone CLI & freehire API — Direct CLI ingestion and deterministic rules",
+     "- Security & privacy — Encryption, data boundaries, and reporting vulnerabilities",
+     "- Contributing & CI/CD — Scope, local tests, PR workflow, and releases"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    61,
+    38,
+    40
+   ],
+   [
+    "replace",
+    61,
+    66,
+    40,
+    45,
+    [
+     "- AGENTS.md — Project contract, commands, invariants, and subsystem routing",
+     "- Subsystem invariant guides — Auth/security, profile/search, evaluation/tracking, worker/notifications, web/UI, legacy CLI",
+     "- Documentation index — Full index of guides and Architecture Decision Records",
+     "- Database schema inventory — Live SQLite tables, ownership, and erasure boundaries",
+     "- Production deployment & releases & Development credentials"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    70,
+    45,
+    49
+   ],
+   [
+    "replace",
+    70,
+    71,
+    49,
+    50,
+    [
+     "Inbox — AI match"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    73,
+    50,
+    52
+   ],
+   [
+    "replace",
+    73,
+    74,
+    52,
+    53,
+    [
+     "Inbox — Needs human review"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    76,
+    53,
+    55
+   ],
+   [
+    "replace",
+    76,
+    77,
+    55,
+    56,
+    [
+     "Inbox — AI mismatch"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    79,
+    56,
+    58
+   ],
+   [
+    "replace",
+    79,
+    81,
+    58,
+    59,
+    [
+     "MIT · Created by Valerii Zhyla"
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

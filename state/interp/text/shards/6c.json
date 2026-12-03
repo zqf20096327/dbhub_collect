@@ -3701,5 +3701,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7ac6f43c91e5": {
+  "identity": {
+   "one_liner": "纯 PHP 实现的 MySQL 复制协议客户端库，从 binlog 流式读取增删改事件与 SQL。",
+   "review": "该库通过 MySQL 复制协议订阅 binlog，向 PHP 应用推送 insert/update/delete 行事件及原始 SQL。安装方式为 Composer 或独立 clone，要求 PHP 8.3+ 及 ext-bcmath、ext-json。消费方需在服务器开启 log_bin 并授予 REPLICATION 权限；支持 GTID/file+position 两种断点续传，检查点仅推进到事务边界，投递语义为 at-least-once。",
+   "highlights": [
+    "支持 MySQL 5.7–9.7 与 MariaDB 10.6/11.4，兼容 mysql_native_password 与 caching_sha2_password 认证",
+    "配置项支持 GTID 自动定位、事件/库表白名单与正则过滤、TLS 加密及半同步复制",
+    "可解析压缩事务（需 ext-zstd）与部分 JSON 更新，事件位置可作为恢复检查点"
+   ],
+   "use_cases": [
+    "在 PHP 应用中订阅数据库变更事件（数据同步、缓存失效等场景）",
+    "按表/库/事件类型过滤 binlog 事件流进行审计或监听",
+    "通过 GTID 或 file+position 记录检查点实现断点恢复的事件消费程序"
+   ]
+  },
+  "sha": "7ac6f43c91e5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45d484dc0f0e": {
+  "identity": {
+   "one_liner": "Rust 编写的 MySQL 兼容数据库，面向 HTAP 与 AI 智能体场景",
+   "review": "MyDB 是一个用 Rust 编写的通用数据库，提供 MySQL 协议兼容、混合事务与分析处理（HTAP），并内置全文与向量检索及 SQL 模型调用。应用可复用 MySQL 客户端与驱动，服务和智能体可通过 REST 或 MCP 接口访问。默认开启 Zone Maps 实现无手工索引的块跳过扫描。当前 1.0.5 为公开预览版，README 建议用于功能验证和受控环境评估。",
+   "highlights": [
+    "兼容 MySQL 协议，可使用 MySQL 客户端、JDBC 驱动，并支持 ROW/FULL binlog 集成",
+    "默认对持久化用户表启用自动 Zone Maps，扫描时跳过不匹配谓词的块；摘要缺失时回退常规扫描",
+    "提供原生 REST 与 MCP 接口，内置向量、全文检索与 SQL 模型调用"
+   ],
+   "use_cases": [
+    "同一业务数据上混合运行事务读写与分析查询的 HTAP 场景",
+    "为 AI 智能体提供向量检索、混合检索和模型调用的数据访问层",
+    "复用现有 MySQL 客户端/驱动接入的存量应用改造"
+   ]
+  },
+  "sha": "45d484dc0f0e",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4c897810b2f": {
+  "identity": {
+   "one_liner": "本地 Rust 单二进制工具，索引并检索磁盘上各 AI 编码工具的历史会话",
+   "review": "sessionwiki 扫描本机上 Claude Code、Codex、Cline、OpenCode、Gemini CLI 等工具已写入磁盘的会话记录，建立 SQLite FTS 索引，支持跨工具全文搜索（默认 trigram 分词器，支持 CJK 与子串匹配）、文件级 trace 和尽力而为的行级 blame，可将会话在原工具中 resume。无嵌入模型、无服务器、无需守护进程；首次建索引约每 GB 需数分钟，之后增量更新。索引默认只保留工具输出的摘要行，完整输出需用 tool-output full 命令另行保留。",
+   "highlights": [
+    "提供跨工具全文搜索，支持子串、CJK 与短语匹配，tokenizer 可切换并重建索引",
+    "可将任意文件 trace 回写出它的会话，blame 提供行级回溯并在失败时退回文件级 trace",
+    "提供 MCP server（stdio、只读、本地）与 Claude Code 插件，暴露 search/trace/brief/recent/related 等工具"
+   ],
+   "use_cases": [
+    "按关键词或文件查找历史上某次 AI 会话，例如找回几周前修复某 bug 的对话",
+    "被多个 AI 编码工具、多台机器使用，希望在一个时间线里浏览与检索全部会话",
+    "为 AI 代理接入 MCP 工具，使代理能检索同机其他会话的内容或项目历史"
+   ]
+  },
+  "sha": "a4c897810b2f",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3732,5 +3732,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "283f2220c0c7": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理控制平面，基于 SQLite 提供任务调度、运行审查与成本追踪仪表盘。",
+   "review": "Mission Control 是 Builderz Labs 开源的自托管控制平面，用于在本地仪表盘中调度任务、检查运行、审查失败并追踪代理花费，配合 OpenClaw、Claude Code、Codex 等运行时。技术栈为 Next.js 16 与 better-sqlite3（WAL 模式）。它不取代代理的推理或工具循环，仅治理其外围工作。项目为 alpha 状态，API 与 schema 可能在版本间变动。",
+   "highlights": [
+    "任务流水线包含收件箱、分配、执行、Aegis 质量门与完成回执",
+    "接口涵盖 Web UI、CLI、MCP server、OpenAPI REST API、WebSocket 与 SSE",
+    "适配器覆盖 OpenClaw、Claude Code、Codex、CrewAI、LangGraph、AutoGen 与 Claude SDK 工作流"
+   ],
+   "use_cases": [
+    "多个代理或运行时并行运行，需要统一查看任务归属、执行结果与花费累积",
+    "需要自托管的多代理任务调度、定时任务与审批审查流程",
+    "需要通过 REST API、CLI 或 MCP 以无头方式接入代理工作流"
+   ]
+  },
+  "sha": "283f2220c0c7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5514806129c5": {
+  "identity": {
+   "one_liner": "基于静态解析的 Django/SQLAlchemy ORM 分析工具，提供 ER 图、N+1 检测与迁移风险检查",
+   "review": "ORM Lens 通过静态解析 Django 模型/迁移与 SQLAlchemy 模型/Alembic 版本，无需数据库连接或启动应用即可生成 ER 图、检测 N+1 循环、发现 schema drift 并评估迁移风险。以 VS Code 扩展、CLI（17 个子命令）和 MCP server 三种形态分发，支持 SARIF 报告与 pre-commit 钩子。要求 Python 3.9+（MCP 需 3.10+），MIT 许可，前身为 django-orm-lens。",
+   "highlights": [
+    "静态解析模型文件，不连接数据库、不需要 DJANGO_SETTINGS_MODULE 或可运行的 venv",
+    "提供 18 条内联 lint 规则（DOL001..DOL041）、N+1 检测、schema drift 检测和 blast-radius 迁移风险评估",
+    "支持 VS Code 扩展、CLI 和 MCP server（14 个只读工具）三种使用方式，可输出 SARIF 与 PR 注解"
+   ],
+   "use_cases": [
+    "在 CI 中对 Django/Alembic 迁移做风险检查与 schema drift 检测",
+    "为新接手的 Django 项目生成模型关系 ER 图并快速定位模型归属",
+    "让 AI 编码代理通过 MCP 工具查询项目的 schema 信息"
+   ]
+  },
+  "sha": "5514806129c5",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

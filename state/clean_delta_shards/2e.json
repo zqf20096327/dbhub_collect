@@ -40338,5 +40338,536 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "0b32ff53a490+2": {
+  "fn": "sorotrail/SoroVista",
+  "clean_ver": "2",
+  "raw_lines": 9,
+  "ops": [
+   [
+    "equal",
+    0,
+    9,
+    0,
+    9
+   ],
+   [
+    "replace",
+    9,
+    12,
+    9,
+    12,
+    [
+     "Go Reference",
+     "CI",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    44,
+    12,
+    44
+   ],
+   [
+    "replace",
+    44,
+    45,
+    44,
+    45,
+    [
+     "SoroVista reads from an existing SoroTrail"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    53,
+    45,
+    53
+   ],
+   [
+    "replace",
+    53,
+    56,
+    53,
+    56,
+    [
+     " first, so it walks ledger windows backwards and reverses locally, narrowing",
+     " the window when a range turns out to be dense. A page view normally costs two",
+     " to four upstream requests."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    56,
+    57
+   ],
+   [
+    "replace",
+    57,
+    60,
+    57,
+    60,
+    [
+     " derived from a bounded scan of recent events, cached briefly, and reported as",
+     " approximate. Totals on `/api/stats` still come straight from SoroTrail and are",
+     " exact."
+    ]
+   ],
+   [
+    "equal",
+    60,
+    63,
+    60,
+    63
+   ],
+   [
+    "replace",
+    63,
+    64,
+    63,
+    64,
+    [
+     "CONTRIBUTING.md."
+    ]
+   ],
+   [
+    "equal",
+    64,
+    93,
+    64,
+    93
+   ],
+   [
+    "delete",
+    93,
+    94,
+    93,
+    93
+   ],
+   [
+    "equal",
+    94,
+    108,
+    93,
+    107
+   ],
+   [
+    "delete",
+    108,
+    109,
+    107,
+    107
+   ],
+   [
+    "equal",
+    109,
+    133,
+    107,
+    131
+   ],
+   [
+    "delete",
+    133,
+    134,
+    131,
+    131
+   ],
+   [
+    "equal",
+    134,
+    138,
+    131,
+    135
+   ],
+   [
+    "replace",
+    138,
+    160,
+    135,
+    157,
+    [
+     "|Variable|Default|Mode|Description|",
+     "|---|---|---|---|",
+     "|`SOURCE_MODE`|`rpc`|both|`rpc` (standalone) or `sorotrail` (upstream).|",
+     "|`HTTP_ADDR`|`:8080`|both|Listen address for the UI and API.|",
+     "|`LOG_LEVEL`|`info`|both|`debug` \\|`info` \\|`warn` \\|`error`.|",
+     "|`CORS_ALLOWED_ORIGINS`|empty|both|Browser Origins allowed to call the API cross-origin. Empty disables CORS.|",
+     "|`OTEL_ENABLED`|`false`|both|Enables OpenTelemetry tracing. Off means no exporter and no background work.|",
+     "|`OTEL_EXPORTER_OTLP_ENDPOINT`|`http://localhost:4318`|both|OTLP/HTTP collector endpoint; used only when tracing is enabled.|",
+     "|`OTEL_SAMPLE_RATE`|`0.1`|both|Head sampling ratio in `[0,1]`. Parent-based sampling honours inbound decisions.|",
+     "|`OTEL_SERVICE_NAME`|`sorovista`|both|Service name reported in traces.|",
+     "|`RATE_LIMIT_RPS`|empty (off)|both|Sustained per-client requests/second for `/api`. Must be set with `RATE_LIMIT_BURST`; both empty disables rate limiting.|",
+     "|`RATE_LIMIT_BURST`|empty (off)|both|Per-client instantaneous burst allowance. Must be set with `RATE_LIMIT_RPS`.|",
+     "|`RATE_LIMIT_TRUSTED_PROXY`|`false`|both|Key the limiter on the first `X-Forwarded-For` entry. Only safe behind a proxy that overwrites the header.|",
+     "|`NETWORK`|`testnet`|standalone|`testnet` \\|`mainnet` \\|`futurenet` \\|`custom`. Selects the network preset (passphrase + public RPC).|",
+     "|`RPC_URL`|per `NETWORK`|standalone|Stellar RPC endpoint; overrides the preset.|",
+     "|`NETWORK_PASSPHRASE`|per `NETWORK`|standalone|Overrides the preset passphrase. Required with `NETWORK=custom`.|",
+     "|`DATABASE_URL`|— (**required**)|standalone|Postgres connection string.|",
+     "|`POLL_INTERVAL`|`5s`|standalone|Sleep between polls once caught up. Minimum 1s.|",
+     "|`WATCHED_CONTRACTS`|empty|standalone|Comma-separated contract IDs. Empty ingests **all** contract events.|",
+     "|`START_LEDGER`|unset|standalone|Force cold-start ingestion from this ledger.|",
+     "|`RETENTION_LEDGERS`|`17280`|standalone|Cold-start reach-back in ledgers (~24h at 5s/ledger).|",
+     "|`SOROTRAIL_URL`|— (**required**)|upstream|Base URL of a SoroTrail indexer.|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    174,
+    157,
+    171
+   ],
+   [
+    "replace",
+    174,
+    176,
+    171,
+    172,
+    [
+     "`/metrics` serves Prometheus instrumentation; see the metrics reference for every metric, its labels and example queries. `/livez` and `/readyz` are orchestration probes: liveness checks nothing (a dead backend is a load-balancer concern, not a restart concern); readiness consults the event source's own health view — the database and RPC in standalone mode, the SoroTrail indexer in upstream mode — and reports each dependency separately with a `fatal` or `degraded` severity. `/api/version` reports the version, commit and build date baked in at compile time. Every response carries an `X-Request-ID` correlation header, echoed in error bodies and log lines."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    179,
+    172,
+    175
+   ],
+   [
+    "replace",
+    179,
+    180,
+    175,
+    176,
+    [
+     "If the UI is empty, `/health` returns `503`, or the logs carry a startup warning you do not recognise, see Troubleshooting. It starts with the empty explorer, which is the most common and least intuitive case."
+    ]
+   ],
+   [
+    "equal",
+    180,
+    187,
+    176,
+    183
+   ],
+   [
+    "replace",
+    187,
+    194,
+    183,
+    190,
+    [
+     "|Path|Page|",
+     "|---|---|",
+     "|`/`|Overview: totals, event-type breakdown, recent events.|",
+     "|`/contracts`|Every contract with events, searchable and paginated.|",
+     "|`/contracts/{id}`|One contract: stats, type breakdown, filterable event list.|",
+     "|`/events/{id}`|One event fully expanded, decoded plus raw.|",
+     "|`/search?q=`|Routes a contract ID or event TOID to the right page.|"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    190,
+    191
+   ],
+   [
+    "replace",
+    195,
+    196,
+    191,
+    192,
+    [
+     "The UI is Go `html/template` plus htmx — server-rendered,"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    217,
+    192,
+    213
+   ],
+   [
+    "replace",
+    217,
+    224,
+    213,
+    214,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    245,
+    214,
+    235
+   ],
+   [
+    "replace",
+    245,
+    254,
+    235,
+    236,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    263,
+    236,
+    245
+   ],
+   [
+    "replace",
+    263,
+    272,
+    245,
+    254,
+    [
+     "|Parameter|Description|",
+     "|---|---|",
+     "|`type`|`contract`, `system` or `diagnostic`.|",
+     "|`tx_hash`|Only events produced by this transaction.|",
+     "|`topic`|A bare word is treated as an event name, so `topic=transfer` means `{\"symbol\":\"transfer\"}`. Any JSON value also works, e.g. `topic={\"address\":\"G…\"}`. Matches at any topic position.|",
+     "|`from_ledger` / `to_ledger`|Inclusive ledger bounds.|",
+     "|`from_time` / `to_time`|Inclusive RFC 3339 bounds on `ledger_closed_at`, the on-chain close time. A date without a time is rejected. Combine with ledger bounds by intersection.|",
+     "|`cursor`|Opaque; pass back the `next_cursor` from the previous page.|",
+     "|`limit`|1–200, default 50.|"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    281,
+    254,
+    263
+   ],
+   [
+    "replace",
+    281,
+    300,
+    263,
+    264,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    329,
+    264,
+    293
+   ],
+   [
+    "replace",
+    329,
+    334,
+    293,
+    294,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    334,
+    359,
+    294,
+    319
+   ],
+   [
+    "replace",
+    359,
+    363,
+    319,
+    323,
+    [
+     " `tx_hash`, `tx_index`, `op_index`, `in_successful_call`, `topics` (jsonb),",
+     " `value` (jsonb), `ledger_closed_at`, `created_at`. Indexed on `contract_id`,",
+     " `ledger`, `(contract_id, ledger)`, descending `id` for paging, and a GIN index",
+     " on `topics` for the topic filter."
+    ]
+   ],
+   [
+    "equal",
+    363,
+    364,
+    323,
+    324
+   ],
+   [
+    "replace",
+    364,
+    365,
+    324,
+    325,
+    [
+     " continues instead of re-reading from the retention horizon."
+    ]
+   ],
+   [
+    "equal",
+    365,
+    392,
+    325,
+    352
+   ],
+   [
+    "replace",
+    392,
+    395,
+    352,
+    355,
+    [
+     "- **SoroTrail** — indexes contract",
+     " events durably, past the RPC's retention window. SoroVista reads from it in",
+     " upstream mode."
+    ]
+   ],
+   [
+    "equal",
+    395,
+    396,
+    355,
+    356
+   ],
+   [
+    "replace",
+    396,
+    397,
+    356,
+    357,
+    [
+     " rule."
+    ]
+   ],
+   [
+    "equal",
+    397,
+    400,
+    357,
+    360
+   ],
+   [
+    "replace",
+    400,
+    402,
+    360,
+    361,
+    [
+     "Apache-2.0. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
+ },
+ "06677104e3eb+2": {
+  "fn": "lilee-LI/gaussdb-bug-generalize",
+  "clean_ver": "2",
+  "raw_lines": 14,
+  "ops": [
+   [
+    "equal",
+    0,
+    14,
+    0,
+    14
+   ],
+   [
+    "replace",
+    14,
+    19,
+    14,
+    15,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    27,
+    15,
+    23
+   ],
+   [
+    "replace",
+    27,
+    50,
+    23,
+    24,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    68,
+    24,
+    42
+   ],
+   [
+    "replace",
+    68,
+    80,
+    42,
+    43,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    93,
+    43,
+    56
+   ],
+   [
+    "replace",
+    93,
+    94,
+    56,
+    57,
+    [
+     "1. **Compiler-Grade Navigation (`clangd-mcp`)**: Connect your CI `compile_commands.json` per `references/clangd-integration.md` to cut Hunter/Skeptic turn count on macro-heavy C++ code."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    100,
+    57,
+    63
+   ],
+   [
+    "replace",
+    100,
+    103,
+    63,
+    66,
+    [
+     " - **Round 1 (`v2.0 → v2.1`)**: Verified in-contract TPs `6 → 9` (`+50%`, `0` FPs), protocol compliance `2/3 → 3/3` (fixed Blind Holdout 1 `e48a0516c3` premature exit, recovering `OpFusion::checkLogStatement`, `OpFusion::auditRecord`, and `lightProxy::runMsg` UAF), deduplicated turns `498 → 252` (`-49.4%`), cost `$50.27 → $31.32` (`-37.7%`).",
+     " - **Round 2 (`v2.1 → v3.0`)**: Eliminated 1-line control-flow stall on `7a7c8e6d23` (`69` turns / `632s` / `0` FPs), uncovered 3 additional unfixed `pg_cbm_*` privilege bugs on `969a39a4d3` (`cbmfuncs.cpp`), surfaced `ATController` pass-ordering + `reloptions` `collate` bypasses on 35k-line `tablecmds.cpp` (`43e74880d6`), and improved Blind Holdout 2 (`bd61ee7e68`) compliance `MISS → OK` with `-34.5%` turns and `-28.7%` cost (`0` FPs).",
+     " - **Round 3 (`v3.0 → v4.0` Quality-First GA)**: Across 4 stress-test cases (`dev-1`, 7-file `dev-6`, security `dev-7`, and 650-line Blind Holdout 3 `53c15e87c0`), achieved **4/4 `comp=OK`, `0` tool errors, `0` timeouts, `0` FPs**, boosting total verified TPs `7 → 9` (`P1`: `1 → 2`): recovered `dev-1` recall **`1 → 5` TPs** (`DataRcvReceive` P1 OOB/underflow + `logicalrep_read_tuple` + brand-new HTAP `ParsePopulateImcsParam` pre-check `palloc` + WLM `get_computepool_state` over-read + logical `START_REPLICATION` regression), upgraded `dev-7` to a **P1 cross-user SQLi escalation chain** (`define_program_argument` + `run_procedure_job`), and independently caught the `pg_recvlogical.cpp` `'k'` keepalive 32-byte OOB patch bypass + `DataRcvReceive` on Blind Holdout 3."
+    ]
+   ]
+  ],
+  "at": "2026-12-03"
  }
 }

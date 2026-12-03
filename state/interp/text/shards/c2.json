@@ -3581,5 +3581,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b2671d536fee": {
+  "identity": {
+   "one_liner": "基于 SQLite/Postgres/Redis 的 Python 后台任务与 cron 库，无需独立 broker",
+   "review": "tinyjobs 是一个 Python 后台任务与定时任务（cron）库，队列存储于 SQLite、Postgres 或 Redis，无需单独的 broker 或守护进程。同步/异步任务均可排队执行，通过 tinyjobs worker 命令运行，也可集成进 Django 的 django.tasks API 或嵌入 FastAPI 服务器进程。提供重试、去重、限流、崩溃恢复等机制，交付语义为 at-least-once，任务需保证可安全重复执行。",
+   "highlights": [
+    "支持 SQLite、Postgres、Redis 三种存储后端，使用同一 API，SQLite 下无额外依赖",
+    "提供重试（指数退避）、按 key 去重、并发与速率限制、事务性入队、任务依赖（after=）与 step 步骤记录",
+    "包含租约与心跳的崩溃恢复、at-least-once 交付，附带 tinyjobs verify/ check 工具验证存储与投递，及可挂载于 WSGI/ASGI 应用的 dashboard"
+   ],
+   "use_cases": [
+    "为 Django 项目提供 django.tasks 标准任务 API 的 worker 执行层",
+    "在 FastAPI 服务器进程内运行后台任务，uvicorn 即完成部署",
+    "以 SQLite 文件为队列运行定时任务（cron），无需部署独立消息中间件"
+   ]
+  },
+  "sha": "b2671d536fee",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0bfe69cc8ea4": {
+  "identity": {
+   "one_liner": "可自托管的 AI 问数 Agent 与 MCP Server 数据库安全网关",
+   "review": "AgentSQL（智盾）是 Go 编写的可自托管工具，提供两种入口：自有 Web 页面自然语言问数，以及供外部 AI 客户端经 MCP 查询数据库的网关，两者共用授权、受控 SQL 执行、结果脱敏和审计。当前版本 v4.26.0 实测覆盖 PostgreSQL 与 MySQL 单表/关联场景，安装要求 Linux glibc ≥ 2.28 加 systemd，或使用多架构 Docker 镜像。",
+   "highlights": [
+    "提供独立问数页面与 MCP Server 两条入口，共用当前授权、受控 SQL 执行、结果脱敏与持久审计",
+    "支持 PostgreSQL 与 MySQL 8.4.13 InnoDB 数据源、Qwen3-4B 与 DeepSeek Flash 模型、CSV/XLSX 托管与图表导出",
+    "提供签名 Linux amd64/arm64 安装包与多架构镜像，支持断网 systemd 新装、升级与回滚；可按已验路径接入 SQLBot Community v1.10.4"
+   ],
+   "use_cases": [
+    "员工通过自有 Web 页面用自然语言查询已绑定数据源并核对生成的 SQL 与审计",
+    "为外部 AI Agent 配置 API Key，使其经 MCP 在授权范围内执行受控查询",
+    "内网离线环境按 systemd 或 Docker 方式部署，配合脱敏规则与审计记录管理数据库访问"
+   ]
+  },
+  "sha": "0bfe69cc8ea4",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "006016b3a826": {
+  "identity": {
+   "one_liner": "自托管开源 WhatsApp CRM，共享收件箱加基于知识库的 AI 客服台。",
+   "review": "DeskClerk AI Autopilot 是一个自托管的 WhatsApp CRM 与共享收件箱，基于官方 WhatsApp Cloud API，将公司 WhatsApp 号码转为可管理的客户运营渠道。面向 B2B/B2C 团队、本地服务商与会员运营团队，提供客户归属、分配、公海池、同意检查与带引用的 AI 应答。代码为 Python 与 JavaScript，数据存于 SQLite，以单 Docker 容器运行；本版本为单租户设计。",
+   "highlights": [
+    "提供共享收件箱、客户资料、联系人归属、公海池与团队级权限，基于官方 WhatsApp Cloud API",
+    "AI 应答基于知识库并附来源引用与置信度，硬性话题屏蔽与人工转接；知识库集成设计为连接 DeskClerk AI 托管服务",
+    "包含群发同意检查（opt-in/opt-out、模板审批、24 小时服务窗口）与 12 个分析看板，数据存储于 SQLite，Docker 部署"
+   ],
+   "use_cases": [
+    "多个客服共用一个 WhatsApp 号码的团队，需要分配、归属与仅属主回复模式",
+    "需要 AI 应答重复问题、但价格/发货/投诉类话题转人工的售前与售后运营",
+    "会员续费与私域复购运营，使用标签、阶段、生命周期分段与同意检查群发"
+   ]
+  },
+  "sha": "006016b3a826",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

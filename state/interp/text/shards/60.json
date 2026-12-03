@@ -3584,5 +3584,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1245d44684eb": {
+  "identity": {
+   "one_liner": "Python + SQLite 实现的单进程在线销售流程：Tracker、VSL、Pix 收款、会员区与 WhatsApp 机器人",
+   "review": "funil-aberto 是一个用 Python 3.10+ 编写的在线销售流程系统，将访问追踪、VSL 页面、Pix 直连收款、会员区、弃单挽回和 WhatsApp 机器人整合在同一数据库上。零第三方依赖，python3 app.py 即可运行，配置写入 config.json；无凭据时消息标记为 simulado 不外发。README 徽章标注许可证为 AGPL-3.0。",
+   "highlights": [
+    "Tracker 脚本记录 UTM/fbclid/gclid/ttclid，并服务端发送 Meta Conversions API 事件（邮箱和电话经 sha256）",
+    "直接按卖家 Pix 密钥生成 BR Code 复制粘贴码，付款确认经 HMAC 签名的 webhook，支持通过 link_pagamento 跳转外部支付链接",
+    "产品、挽回序列与机器人流程均以 config.json 数据定义，无需改代码；支持 Docker 部署及外部调度器调用 tick"
+   ],
+   "use_cases": [
+    "数字信息产品（infoproduto）销售：从广告点击到 Pix 付款后自动开通会员课程",
+    "弃单挽回：按数据配置的 WhatsApp/邮件时间序列自动跟进，付款后自动停止",
+    "营销归因分析：通过面板按来源和广告系列查看从访问到购买收入的漏斗数据"
+   ]
+  },
+  "sha": "1245d44684eb",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3cec3c3ea1c7": {
+  "identity": {
+   "one_liner": "Go 编写的 TiDB SQL 兼容性检查工具，从 MyBatis XML 提取 SQL 并执行 EXPLAIN 验证。",
+   "review": "该工具用 Go 编写，从 MyBatis Mapper XML 中提取 SQL，在 TiDB 上执行 EXPLAIN 检查兼容性，并按规则给出改写建议（覆盖 MySQL 和 Oracle 语法迁移场景），面向从 MySQL/Oracle 迁移到 TiDB 的团队。部署为单一静态二进制、零依赖、离线可用，仅执行 EXPLAIN 不改动业务数据。注意：每次运行仅支持一个系统，checker 核心判定路径的单测仍缺。",
+   "highlights": [
+    "覆盖 19 种 MyBatis 动态标签（含 iBATIS 2.x 遗留标签），内置 39 条 MySQL/Oracle 到 TiDB 的兼容性检测规则并生成改写建议",
+    "支持 HTML / JSON / CSV / Excel / 终端五种输出格式，结果写入 TiDB 结果表且兼容 Perl 版结构",
+    "编译为静态二进制，无动态链接依赖，运行时仅执行 EXPLAIN，不执行实际数据操作语句"
+   ],
+   "use_cases": [
+    "从 Oracle 或 MySQL 迁移应用到 TiDB 前，批量检查存量 MyBatis Mapper XML 中的 SQL 兼容性",
+    "获取每条不兼容 SQL 的分类改写建议与参考文档链接，辅助 SQL 改造",
+    "将终端输出接入 CI/CD 管道，自动化执行兼容性检查"
+   ]
+  },
+  "sha": "3cec3c3ea1c7",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

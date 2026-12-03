@@ -3702,5 +3702,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2a2aff1c2cce": {
+  "identity": {
+   "one_liner": "本地 SQLite 的 MCP 记忆服务器，按作用域存储记忆并支持会话交接",
+   "review": "Nexus Memory MCP 是一个 stdio MCP 服务器，将记忆以作用域（GLOBAL/PROJECT/SESSION/TASK）存入本地 SQLite 文件，并在写入前按模式掩码敏感信息。它改编自 Nexus 项目的记忆与会话交接模块，面向能启动本地 stdio 服务器的 MCP 客户端；跨客户端会话交接通过 8 字符句柄恢复最多 800 token 的压缩摘要。检索为关键词匹配而非语义搜索，需 Node.js 22+ 与 pnpm 10+，未发布至 npm。",
+   "highlights": [
+    "提供 GLOBAL/PROJECT/SESSION/TASK 四级作用域的 SQLite 本地存储，PROJECT 作用域按 MCP roots 或 cwd 自动确定",
+    "写入前按模式族掩码 API key、JWT、PEM 私钥、连接 URI 密码等敏感内容，并返回含 redacted 状态的写入回执",
+    "会话交接以 8 字符句柄打包最多 800 token 的确定性压缩摘要，可在同机其他 MCP 客户端恢复"
+   ],
+   "use_cases": [
+    "为 Claude Desktop、Cursor、VS Code 等 MCP 客户端按项目隔离保存偏好、项目规则与任务笔记",
+    "在同一台机器的不同 MCP 客户端或模型之间通过句柄交接压缩后的会话上下文",
+    "希望记忆数据保留在本地文件、且写入时自动掩码常见格式密钥的场景"
+   ]
+  },
+  "sha": "2a2aff1c2cce",
+  "source": "readme",
+  "generated_at": "2026-12-03",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
