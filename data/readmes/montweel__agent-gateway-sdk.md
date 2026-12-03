@@ -111,21 +111,21 @@ Licenses are offline Ed25519 keys and nothing phones home. Every new install get
 | **Industry compliance templates** (Fintech, Retail, Travel, Custom) | ✅ | ✅ | ✅ |
 | **Auditor Evidence Pack** (attestation report + checksummed JSON bundle) | — | ✅ | ✅ |
 | Hash-Chained Audit Ledger: one-click integrity **verification** | — | ✅ | ✅ |
-| **Zero-Tunnel Telegram / Slack buttons** & Telegram bot commands | — (alerts arrive; approve in the dashboard) | ✅ | ✅ |
-| **Edit & Approve** (change a payload before it runs) | — | ✅ | ✅ |
+| **Zero-Tunnel Telegram / Slack Approve & Reject** buttons & Telegram bot commands | ✅ 1 channel: Telegram bot/chat **or** Slack Socket Mode, on the single workspace | ✅ Telegram **and** Slack | ✅ Telegram **and** Slack |
+| **Edit & Approve** (change a payload before it runs; API and chat) | — (`403`) | ✅ | ✅ |
 | Compensating rollback webhook on Revoke | — | ✅ | ✅ |
 | Agent discovery manifest (`/.well-known/agent.json`), unknown-endpoint report, approval idempotency | ✅ | ✅ | ✅ |
 | Credential masking in the admin API & dashboard (Show / Copy for admins) | ✅ | ✅ | ✅ |
 | **Multi-Workspace** (one install, many client stores) | 1 workspace | 3 workspaces | 25 workspaces (or as licensed) |
 | **All-Clients Overview** dashboard | — | — | ✅ |
-| **Per-client Telegram chat / Slack channel** approval routing | — | — (all workspaces use the main chat) | ✅ |
+| **Multi-workspace / per-client Telegram chat / Slack channel** approval routing | — | — (all workspaces use the main chat) | ✅ |
 | Agent API keys | 2 | 500 | 500 |
 | Team accounts (Admin / Read-only auditor), SSO header trust, Prometheus metrics, 7-day analytics | — | ✅ | ✅ |
 | Price | $0 | $30/mo or $250/yr | [montweel.com](https://montweel.com) |
 
 Activate a key in **Gateway Setup → License & Plan** and it takes effect immediately. You can also set `MONT_LICENSE_KEY`, or pass `licenseKey` to `createAgentGateway()`. If a license lapses, paid features switch off cleanly. Workspaces beyond the plan are refused (`402`), and their traffic is never forwarded unguarded.
 
-A paid admin endpoint called without the right plan answers **`402 Payment Required`** with `proRequired: true` (plus `agencyRequired: true` for Agency-only features), the `feature` name and an `upgradeUrl`, so clients can show an upgrade prompt. An invalid or forged key never unlocks anything. Free 90-day trial keys are limited to one per machine and must be activated within 100 days of first install.
+A paid admin endpoint called without the right plan answers **`402 Payment Required`** with `proRequired: true` (plus `agencyRequired: true` for Agency-only features), the `feature` name and an `upgradeUrl`, so clients can show an upgrade prompt. The one exception is **Edit & Approve**: a Community `POST /approvals/:id/decide` that carries `modifiedBody` / `modifiedQuery` (or `decision: "EDIT_APPROVE"`) is refused with **`403 Forbidden`** (`feature: "payloadPatching"`, `proRequired: true`) and the pending approval is left untouched, so it can still be approved or rejected as is. Turning on both Telegram polling and Slack Socket Mode on Community is refused with `402` (`feature: "maxPhoneApprovalChannels"`). An invalid or forged key never unlocks anything. Free 90-day trial keys are limited to one per machine and must be activated within 100 days of first install.
 
 ---
 
@@ -166,11 +166,14 @@ Rule keys are `"/api/x"` (any method), `"POST /api/x"` (one method), or wildcard
 - **Approval queue with a payload inspector.** You see the redacted body and query, high-risk fields flagged (`amount`, `email`, `destination`…), the caller's key, IP and User-Agent, and the **Agent's Justification**: taken from the `x-mont-justification` header (or the older `x-agent-reason`), the MCP `params._meta["mont/justification"]`, or a `justification` / `reason` / `summary` field in the payload. Telegram and Slack show it directly above the Approve / Reject buttons.
 - **Zero-LLM daily digest.** `GET /api/agent-admin/audit/digest` (or **View Daily Digest** in the dashboard) gives one plain-English sentence for the last 24 hours: actions processed, risky calls blocked, the estimated dollars prevented (from `amount` / `price`), and how many approvals are waiting. It is computed by a local SQLite query; nothing is sent anywhere.
 - **Phone approvals:**
-  - *Zero-tunnel (Pro):* Telegram inline buttons via outbound long-polling, or Slack buttons via Socket Mode. No public URL, ngrok or open port.
+  - *Zero-tunnel (every plan):* Telegram inline Approve / Reject buttons via outbound long-polling, or Slack buttons via Socket Mode. No public URL, ngrok or open port. Community runs one of the two (a Telegram bot/chat **or** a Slack Socket Mode app) for its single workspace; Pro and Agency run both. Every alert also carries an **Edit & Approve** button; on Community, tapping it only shows the tapper a "requires Mont Pro" notice and changes nothing.
   - *Signed links:* Slack, Telegram or a custom webhook with HMAC-signed Approve / Reject links. Links open a confirmation page, so chat link previews can't approve anything.
-- **Edit & Approve (Pro).** Lower a hallucinated `"amount": 250` to `50`, fix an address, change a query parameter, or edit MCP tool arguments, then approve.
+- **Edit & Approve (Pro, Agency, Trial).** Lower a hallucinated `"amount": 250` to `50`, fix an address, change a query parameter, or edit MCP tool arguments, then approve. From the dashboard, or straight from your phone with no tunnel:
+  - *Slack (Socket Mode):* **Edit & Approve** opens a modal pre-filled with the JSON payload. Invalid JSON, or an edit a rule or spending budget refuses, is shown inline and the modal stays open. On success the request runs and the alert is updated to "Edited & Approved by …".
+  - *Telegram (polling):* **Edit & Approve** sends a `ForceReply` prompt with the JSON in a copyable block. Reply to it with the edited JSON (or `cancel`). Only the approver who tapped, in the authorized chat, can submit; the prompt expires after 10 minutes. On success the alert's buttons are removed and it is marked "Edited & Approved".
+  - Payloads too large for a Slack modal (~2,900 characters) or a Telegram message (4,096) get a notice to edit them in the dashboard instead.
   - Fields you didn't touch keep their *real* values, even the ones shown masked.
-  - The rule is re-checked against your edit.
+  - The rule is re-checked against your edit, and an edit can't push spend past a hard (`onExceed: "BLOCK"`) spending budget.
   - The edited body goes out with a fresh `Content-Length`.
   - The original and modified payloads are both audited (redacted).
 - **Exactly-once decisions.** Every approval is decided once. A second decision (or a simultaneous approve + reject from two phones) gets *"Action already taken"* and changes nothing. Past the 24 h window an action becomes `EXPIRED` and can no longer be approved.
@@ -288,29 +291,45 @@ Each **workspace** has its own rules, budgets, upstream URL, emergency switch, b
 
 ## Deploy with Docker
 
+The official image is **`ghcr.io/montweel/agent-gateway`** (`linux/amd64` and `linux/arm64`). Tags: `latest`, `2.1`, `2.1.0`.
+
+Copy [`docker-compose.yml`](docker-compose.yml) next to your other services, then:
+
 ```bash
 docker compose up -d
 ```
 
 `docker-compose.yml` runs the standalone proxy with these defaults:
-- the agent-facing proxy on **:8080**
-- the admin console on **127.0.0.1:3000** (local only by default)
-- data in a named volume mounted at **/data** (SQLite WAL, rules, config)
+- the agent-facing proxy on **:8080** (`8080:8080`)
+- the admin console on **127.0.0.1:3000** only (`127.0.0.1:3000:3000`)
+- data in the named volume `mont-data`, mounted at **/data**: the SQLite WAL database, rules, config and audit log. It survives restarts and upgrades.
+- the license install anchor in the named volume `mont-anchor`, mounted at `/home/node/.montweel`
 - a non-root user, a read-only root filesystem and no Linux capabilities
-- a health check
+- a health check on `GET /api/agent-admin/auth/status` (admin port), which returns 200 once the database is ready
 
 To run it next to existing containers:
 1. Join their network (see the commented `networks:` block).
-2. Point Mont at `http://your-api:4000` in Gateway Setup.
+2. Set your API with `UPSTREAM_URL: "http://your-api:4000"` in `environment:`, or in the console under Gateway Setup. If you set `UPSTREAM_URL`, it is applied on every start and overrides the console value.
 
 On first boot, `docker compose logs mont` shows the setup key, or you can set `SETUP_TOKEN`.
 
+**Upgrade:** `docker compose pull && docker compose up -d`. Your data stays in the volumes.
+
+Without Compose:
+
 ```bash
-docker build -t montweel/agent-gateway:2.0.0 .
-docker run -d -p 8080:8080 -p 127.0.0.1:3000:3000 -v mont-data:/data montweel/agent-gateway:2.0.0
+docker run -d --name mont --restart unless-stopped \
+  -p 8080:8080 -p 127.0.0.1:3000:3000 \
+  -v mont-data:/data -v mont-anchor:/home/node/.montweel \
+  -e UPSTREAM_URL=http://your-api:4000 \
+  ghcr.io/montweel/agent-gateway:latest
 ```
 
-The image is multi-stage on Node 20 Alpine. Slack Socket Mode's WebSocket client is enabled with `--experimental-websocket` (it is built in from Node 22).
+To build locally, uncomment `build: .` in `docker-compose.yml` and run `docker compose up -d --build`, or run `docker build -t agent-gateway:dev .`.
+
+The image is a multi-stage build on Node 22 (Debian bookworm-slim, glibc, for the native `sqlite3` driver). It runs `node /app/dist/cli.js start --data-dir /data` under `tini`. In the container these are set: `HOST=0.0.0.0`, `PORT=8080`, `ADMIN_HOST=0.0.0.0`, `ADMIN_PORT=3000`, `NODE_ENV=production`. Limit exposure with the published ports, not these variables.
+
+**Releases:** pushing a `v*` git tag (for example `v2.1.0`) runs `.github/workflows/docker.yml`. It publishes `2.1.0`, `2.1` and `latest` to GHCR using the built-in `GITHUB_TOKEN`. You can also start it by hand from the Actions tab (*Run workflow*).
 
 **Other hosts:** Mont runs anywhere Node does: AWS ECS/EC2, Render, Fly.io, Railway, Kubernetes or a VPS. Mount a persistent volume for the data folder.
 
@@ -327,6 +346,7 @@ The image is multi-stage on Node 20 Alpine. Slack Socket Mode's WebSocket client
 |---|---|---|
 | `PORT` / `HOST` | Agent-facing listen port / bind address (`0.0.0.0` in containers) | `8080` (CLI) / `127.0.0.1` |
 | `ADMIN_PORT` / `ADMIN_HOST` | Admin API + dashboard listener | `3000` / `127.0.0.1` |
+| `UPSTREAM_URL` | (`start`) upstream API to protect, same as `--target`; saved to `config.json` on every start | unset (Setup tab value) |
 | `TRUST_PROXY` | `true` behind exactly one reverse proxy (client IPs from `X-Forwarded-For`) | off |
 | `CORS_ORIGINS` | Browser origins allowed to call the admin API | dev: `http://localhost:5173` |
 | `SETUP_TOKEN` | First-boot setup key (create the owner from another machine) | random, printed at startup |

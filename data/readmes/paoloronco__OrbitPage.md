@@ -26,6 +26,7 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#dashboard-workspaces">Dashboard</a> ·
   <a href="./docs/README.md">Documentation</a> ·
+  <a href="https://github.com/paoloronco/orbitpage-chatgpt-app">ChatGPT app</a> ·
   <a href="./CONTRIBUTING.md">Contributing</a> ·
   <a href="./SECURITY.md">Security</a>
 </p>
@@ -45,6 +46,7 @@ Prefer managed hosting? Explore [orbitpage.com](https://orbitpage.com). This rep
 ## Contents
 
 - [Why OrbitPage](#why-orbitpage)
+- [Public repositories and packages](#public-repositories-and-packages)
 - [Docker](#docker)
 - [Linux installer](#linux-installer)
 - [Proxmox VE](#proxmox-ve)
@@ -62,6 +64,20 @@ Prefer managed hosting? Explore [orbitpage.com](https://orbitpage.com). This rep
 - **Visual editing.** Manage content, design, menus, subpages, and publishing from the dashboard.
 - **Flexible content.** Add images, video, links, contact details, events, maps, and venue menus.
 - **Sharing and discovery.** Generate QR codes, set search and social metadata, and track visits with consent-aware analytics.
+
+## Public repositories and packages
+
+Official OrbitPage source code, integrations, and published packages:
+
+| Project | Links | Purpose |
+| --- | --- | --- |
+| OrbitPage OSS | [GitHub](https://github.com/paoloronco/OrbitPage) | Self-hosted page builder, editor, and renderer. |
+| OrbitPage for n8n | [GitHub](https://github.com/paoloronco/n8n-nodes-orbitpage) · [npm](https://www.npmjs.com/package/n8n-nodes-orbitpage) | Community nodes for workflows and automation. |
+| OrbitPage for Cursor | [GitHub](https://github.com/paoloronco/orbitpage-cursor-plugin) | Agent plugin for page editing, publishing, and version restore. |
+| OrbitPage for ChatGPT | [GitHub](https://github.com/paoloronco/orbitpage-chatgpt-app) · [Open in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6a72f9db2440819182e2a20ea276ce9b?q=orbitpage) | Review and approve page edits in a conversation; includes the integration source and app promo. |
+
+The n8n, Cursor, and ChatGPT integrations connect to the [managed OrbitPage service](https://orbitpage.com).
+See their READMEs for account and access requirements.
 
 <a id="quick-start"></a>
 
@@ -363,3 +379,5 @@ Report suspected vulnerabilities privately through a [GitHub Security Advisory](
 Issues and focused pull requests are welcome. Read [CONTRIBUTING.md](./CONTRIBUTING.md) for setup, checks, compatibility expectations, and the contribution workflow. Participation follows the [Code of Conduct](./CODE_OF_CONDUCT.md).
 
 OrbitPage's open-source edition is available under the [MIT License](./LICENSE.txt).
+
+Created and maintained by [Paolo Ronco](https://paoloronco.it/), whose portfolio covers OrbitPage and related open-source projects.

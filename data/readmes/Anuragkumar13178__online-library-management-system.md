@@ -16,7 +16,7 @@ A campus library web app with member and librarian workspaces. The React interfa
 ## Architecture and technologies
 
 - Frontend: React 18, TypeScript, Vite, React Router, Axios, Tailwind CSS, Recharts, and Lucide.
-- Backend: Java 17, Spring Boot 3, Spring MVC, Spring Data JPA/Hibernate, Spring Security, Bean Validation, and JWT.
+- Backend: Java 17, Spring Boot 4.1.3, Spring MVC, Spring Data JPA/Hibernate, Spring Security, Bean Validation, and JWT.
 - Database: MySQL 8.4. HikariCP is Spring Boot's default connection pool.
 - Deployment: Docker Compose with MySQL, the API, and an Nginx-hosted frontend.
 
@@ -161,15 +161,37 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-Backend tests cover fine calculation and settlement rules, BCrypt and JWT behavior, API error mappings, and H2-backed concurrent borrowing, returns, borrowing limits, duplicate assessments, and fine payments. The frontend currently has no dedicated automated test script. MySQL-backed migration integration tests and end-to-end browser tests remain future work. The code review and verification matrix is in [`CODE_REVIEW.md`](CODE_REVIEW.md).
+The frontend has Vitest/React Testing Library checks for required sign-in fields, login failures, member/librarian navigation, catalog search and borrowing, and returning a loan. Run them with `pnpm test`. Backend tests include HTTP registration/login, role access, token revocation, API validation, fine rules, and H2-backed concurrency checks. `MySqlIntegrationTest` uses MySQL 8.4 Testcontainers to cover Flyway and database constraints/locking; it is skipped when Docker is unavailable. GitHub Actions is configured to run backend tests and frontend tests/build on pushes and pull requests. Browser-based end-to-end tests have not been added yet.
+
+### Latest verification (2026-12-02)
+
+| Check | Result |
+|---|---|
+| Java 17 backend `mvn --batch-mode clean verify` | **PASS** — 38 tests, no failures; six MySQL tests skipped because Docker is unavailable; WAR packaged. |
+| MySQL migrations and Testcontainers | **NOT RUN** — Docker is unavailable, so Flyway V1–V3 were not executed against MySQL in this verification. |
+| Docker Compose validation, image builds, and full-stack health checks | **NOT RUN** — Docker is unavailable. |
+| Frontend `pnpm test` and `pnpm build` | **PASS** — 5 UI tests passed and the production build completed. |
+| Frontend `pnpm audit` | **PASS** — no known vulnerabilities reported. |
+| Maven dependency security scan | **PASS** — OSV Scanner 2.7.1 final scan returned zero findings. Baseline was 23 affected package versions and 99 advisory records; details are in [`DEPENDENCY_SECURITY_BASELINE.md`](DEPENDENCY_SECURITY_BASELINE.md) and [`CODE_REVIEW.md`](CODE_REVIEW.md). |
+| GitHub Actions | **NOT RUN** — the workflow was inspected, and its commands were run locally where possible; no GitHub-hosted run was triggered. |
+
+The code review and verification matrix is in [`CODE_REVIEW.md`](CODE_REVIEW.md).
 
 ## Deployment and security notes
 
-Use unique production database credentials and a randomly generated JWT secret of at least 32 bytes. Restrict `CORS_ORIGIN` to the deployed frontend, use TLS for external database and browser connections, and keep SMTP and database credentials in the platform's secret store. Docker includes database/API health checks and persistent storage. The auth throttle is per-process memory, so it resets on restart and does not coordinate multiple API replicas. Logout and password changes increment the user's token version and invalidate all of that user's active JWTs. JWT storage in browser session storage means a successful script injection could access a token; continue to apply output encoding and input validation. This project has not had a formal penetration test or dependency vulnerability audit.
+Use unique production database credentials and a randomly generated JWT secret of at least 32 bytes. Restrict `CORS_ORIGIN` to the deployed frontend, use TLS for external database and browser connections, and keep SMTP and database credentials in the platform's secret store. Docker includes database/API health checks and persistent storage. The auth throttle is per-process memory, so it resets on restart and does not coordinate multiple API replicas. Logout and password changes increment the user's token version and invalidate all of that user's active JWTs. JWT storage in browser session storage means a successful script injection could access a token; continue to apply output encoding and input validation. `pnpm audit` reported no known frontend vulnerabilities and the final OSV Maven scan reported zero known dependency advisories on 2026-12-02. No formal penetration test has been done.
 
 PDF reports, payment gateway integration, password reset email, book availability waitlists/alerts, durable distributed login throttling, and full before/after audit diffs are not implemented. SMTP credentials and an external production account were not available for live-delivery verification.
 
-## Screenshots and next steps
+## Screenshots
 
-No screenshots are included yet. Useful next development work is integration testing against MySQL, frontend component/workflow tests, report filtering and export improvements, distributed rate limiting, and end-to-end verification in a deployed TLS environment.
+No screenshots are included yet. Add current application screenshots here after running the app locally.
+
+## Known limitations
+
+- The backend passed `mvn --batch-mode clean verify` on Temurin OpenJDK 17.0.21.1. Six MySQL/Testcontainers tests were skipped because Docker is not installed; MySQL migration and locking behavior remains unverified.
+- Docker Compose validation, image builds, health checks, Nginx behavior, and frontend-to-API operation were not executed because Docker is unavailable.
+- There are no browser-driven end-to-end tests. UI tests cover authentication, role-based navigation, catalog search/borrowing, and returns; fine, notification, and dashboard UI states still need broader coverage.
+- The in-memory authentication throttle does not coordinate across multiple backend instances. JWTs in `sessionStorage` remain readable by injected scripts.
+- `pnpm audit` and final OSV Scanner checks found no known frontend or backend dependency advisories on 2026-12-02. No formal penetration test has been performed. See [`CODE_REVIEW.md`](CODE_REVIEW.md) for the source review and verification limits.
 

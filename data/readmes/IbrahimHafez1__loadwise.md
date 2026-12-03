@@ -91,6 +91,7 @@ Use Node.js 22.13.0 or later. Install Loadwise in the project with `npm install 
 ```sh
 npx loadwise check                            # scan the project
 npx loadwise explain array-repeated-membership # understand a rule
+npx loadwise explain --list --checker perf    # browse rule IDs
 npx loadwise fix                              # preview automatic edits
 ```
 
@@ -99,6 +100,8 @@ See the [companion lint setup](docs/quickstart.mdx#use-loadwise-alongside-a-lint
 Run `npx loadwise fix --apply` to apply the automatic edits. To work on local changes only, use `npx loadwise check --uncommitted` and `npx loadwise fix --uncommitted`. Use `npx loadwise --version` to see the installed version.
 
 Use `npx loadwise fix --patch > preview.diff` to export edits without changing project files. Add `--record-reversal` to an applied fix to keep a private receipt, then use `npx loadwise fix --reverse <run-id>` to preview undoing that run.
+
+Use `npx loadwise fix --polyglot-preview <sha256> --id <finding-id>` to review a supported Python debugger edit without writing files. Save the ID from a maintainability scan and the SHA-256 of the original file.
 
 After your first scan, [share a useful finding or a false positive](https://github.com/IbrahimHafez1/loadwise/issues/203). One rule ID and a sentence about what you fixed or why the code was safe are enough. If Loadwise helped, [give it a star on GitHub](https://github.com/IbrahimHafez1/loadwise). To contribute code or docs, [pick a good first issue](https://github.com/IbrahimHafez1/loadwise/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22).
 
@@ -116,8 +119,4 @@ npx loadwise perf loadwise-demo.ts --fix --only FINDING_ID
 npx loadwise perf loadwise-demo.ts
 ```
 
-Replace `FINDING_ID` with the `#id` printed by the first scan, then remove `loadwise-demo.ts` when finished. In your own application, install dependencies and generate any ORM client (`npx prisma generate`) first, then check stderr coverage notes for any skipped inputs. Start with `--min-impact high` to triage large reports.
-
-## Commands
-
-Generate shell completion with `loadwise completion bash` or `loadwise completion powershell`. Save and source the script for the current session to complete commands, options, checker names and project paths. See the [shell completion exam
+Replace `FINDING_ID` with the `#id` printed by the first scan, then remove `loadwise-demo.ts` when finished. In your own application, install dependencies and generate any ORM client (`npx prisma generate`) first, then check stderr coverage notes for any skipped inputs. Start with `--min-impact high` t

@@ -14,6 +14,7 @@
 
 ---
 
+
 ## Features
 
 - **Core finance** — Accounts, transactions (splits, bulk edit, transfers), categories, payees, and financial institutions

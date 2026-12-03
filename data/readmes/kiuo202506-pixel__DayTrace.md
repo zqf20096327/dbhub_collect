@@ -1,49 +1,103 @@
-# DayTrace · 昼迹 (`v1.0.0`)
+<div align="center">
 
-**本地优先的随身音频记忆、192 维声纹分轨、多维教材引证与外部高阶 Agent 精修工作台。**
+# 🎙️ DayTrace · 昼迹
 
-![License: MIT](https://img.shields.io/badge/License-MIT-0071E3.svg)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)
-![React 19 + Tailwind v4](https://img.shields.io/badge/Frontend-React_19_%2B_Tailwind_v4-06B6D4.svg)
-![Local-First Privacy](https://img.shields.io/badge/Architecture-Local--First_SQLite-10B981.svg)
+**把随身录下的课堂与日常原声，在本地沉淀成可自学的硬核讲义、有原声出处的待办，以及 AI 随时可查的长期个人记忆库。**
 
-DayTrace 将随身领夹麦、平板/手机录音或桌面硬件录下的长音频，在本机离线完成**静音裁剪 → 远场多语种语音转写 → 毫秒级字词声纹分轨**，并默认通过 **MCP / CLI 双通道接口**交由外部高阶编码/推理 Agent（如 Claude Code、Antigravity、Cursor 等）结合跨日上下文与课程本地教材/参考笔记 PDF 完成精修定稿、靶向复习刷题与超前预习教案生成。
+*Local-first ambient audio workspace for STEM students & deep reflectors — Obsidian-like local ownership with high-ceiling Agent synthesis.*
 
-![DayTrace 今日概览与流光毛玻璃舞台](docs/showcase/01_today_hub_frosted.png)
+[![Release: v1.1.0](https://img.shields.io/badge/Release-v1.1.0-1D4ED8.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0071E3.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](requirements.txt)
+[![React 19 + Tailwind v4](https://img.shields.io/badge/Frontend-React_19_%2B_Tailwind_v4-06B6D4.svg)](frontend/package.json)
+[![Local-First SQLite](https://img.shields.io/badge/Storage-100%25_Local_SQLite_%2B_Markdown-10B981.svg)](SECURITY.md)
+[![MCP Ready](https://img.shields.io/badge/Agent-MCP_%2B_CLI_Ready-7C3AED.svg)](mcp.example.json)
 
----
+[**核心能力**](#-核心能力与界面一览) · [**查看单页超长讲义 PDF 样例**](examples/Sample_Long_Handout_Mechanics.pdf) · [**快速上手**](#-快速上手) · [**接入外部 Agent**](#-接入外部高阶-agentmcp--cli) · [**部署与打包**](docs/DEPLOYMENT.md) · [**设计初衷**](#-设计初衷为什么自己造这个轮子)
 
-## 核心亮点
+</div>
 
-### 1. 「本地声学底座 + 外部高阶 Agent 精修」协同架构
-- **告别廉价小模型幻觉**：录音入库默认仅运行本地声学转写与声纹分轨（`skip_llm=true`），不自动消耗云端 API，也不让低上下文小模型乱改专业公式；由你常用的高阶 Agent 一键拉取 `refine_context`（含声学信噪比诊断、低音量存疑句定位、前序课程脉络与个人主线），写回高质量 `V2` 精修版讲义或复盘纪要。
-- **同堂双机位录音对比与合并划一**：教室后排领夹麦 + 平板双录时，Agent 可交叉对比两份转写补全远场漏字，并一键将副机位录音安全归档并入主会话，保持时间轴干净唯一。
-- **开箱即用 MCP Server 与 CLI**：内置 `backend/dt_agent.py --mcp`（标准 stdio JSON-RPC），一键导出自动接入压缩包发给任意外部 Agent 即可完成挂载。
-
-### 2. 分科目教材外部引用、靶向刷题与预习教案
-- **分科外部资料书架**：每个科目可绑定本地课件、习题集与高分参考笔记目录，自动提取 PDF 页码与目录大纲供 Agent 多维引证；网页端点击资料卡片可直接预览原 PDF，所有考点、公式、例题均带 `source_ref` 出处角标。
-- **交互式「复习与刷题」训练场**：围绕已授课程串联知识脉络，生成带审题提示、折叠式分步 KaTeX 推导、防坑标签与「待刷 / 需二刷 / 已掌握」三态追踪的靶向题集。
-- **超前「预习导读教案」**：结合官方讲义与参考笔记，提前拆解下一章核心概念、外教符号体系、标准解题四步模板与课前 10 分钟热身题。
-
-| 双语理工 KaTeX 讲义与复习刷题 | 课程分科书架与预习导读教案 |
-| :---: | :---: |
-| ![复习与刷题工作台](docs/showcase/03_bilingual_mechanics_katex.png) | ![课程书架与预习教案](docs/showcase/04_study_hub_subjects.png) |
-
-### 3. 四大日常模块与长期声纹人物库
-- **今日概览 (`Today Hub`)**：整合 `6:00–23:00` 昼迹声波轴、智能过滤通识免录课的专业课表、单日联动健身打卡、简洁待办与课堂重要通知折叠捕手。
-- **通用复盘 (`General Review`)**：毫秒级波形对齐回放、说话人快捷键 `1–9` 批改归并、5 秒全站无损撤销与零依赖单文件 HTML 汇报看板导出。
-- **人物与声纹建档 (`People & Voiceprints`)**：将 192 维多原型声纹库与人物沟通档案深度融合，支持自定义新建/编辑/归档人物、查看关联原声承诺，并内置「工程记录转直白沟通话术」改写台。
-- **流光液态玻璃与声明式 Mod 工坊**：基于内联 SVG 光学折射滤镜与 `requestAnimationFrame` 零重绘鼠标镜面追光引擎，提供「流光玻璃 / 静谧磨砂 / 极简实色 / 温润宣纸」四档材质与 8 组 OKLab 主题色盘，支持通过 `plugins/<id>/manifest.json` 扩展小组件与行业核查台。
-
-| 人物声纹档案与直白话术转译 | 四档光学材质与深色流光模式 |
-| :---: | :---: |
-| ![人物与声纹档案](docs/showcase/05_people_translator.png) | ![深色模式与外观工坊](docs/showcase/06_dark_mode_today.png) |
+![DayTrace 今日概览与流光玻璃工作台](docs/showcase/01_today_hub_frosted.png)
 
 ---
 
-## 快速开始
+## 🎯 你是不是也常碰到这几件事？
 
-### 方式一：本地 Python + Node 标准部署（推荐，支持挂载本地 GPU 声学引擎）
+- **教室坐后排听不清，黑板拍了一堆照片**——课后既对不上当时老师讲到哪句，也没精力把零散草稿重新推成能复习的讲义。
+- **试过各种「妙记 / AI 会议总结」**——两小时硬核专业课或深度讨论，被压成干巴巴的三五条摘要废话，关键公式变号、易错提醒全丢了，考前根本指望不上。
+- **白天冒出的想法、随口答应的事**——当时不想打断节奏掏手机打字，结果到了晚上累趴下，早就忘得一干二净。
+
+**DayTrace 就是为这种「白天全情投入、晚上深度复盘与自学」的场景打磨的：**
+
+不需要购买昂贵的绑定会员硬件，直接配上手头现成的**录音设备或录音软件 + DayTrace**，就能低成本搭起「全天候记录 + 晚间复盘」流水线：
+- 🎒 **课堂 / 讲座搭配**：`百元领夹麦（或手机录音机）+ 平板备份录音 + 手机随手拍黑板` → 晚上拖进 DayTrace 自动对齐时间轴、洗掉底噪，联动本地教材产出**单页超长矢量复习讲义**；
+- 🚶 **日常做事 / 独处思考搭配**：`随身录音笔或手机后台录音软件` → 想到什么直接开口说句「记进待办 / 交给 AI」，晚上自动拎出**带原声出处的待办清单与全天言行复盘**，白天彻底告别边做事边解锁手机打字。
+
+---
+
+## 🔥 为什么不用现成的妙记 App，非要跑在本地？
+
+1. **上限远高于固定摘要模板**：妙记类工具只能就着单次转写跑内置小模型，既读不到你电脑里的 **70 页官方课件、习题册和往期笔记**，也不会写代码验算公式。DayTrace 默认不烧廉价云端小模型 API（`skip_llm=true`），而是把提纯后的课堂轨迹与**逐页索引好的本地教材 PDF** 通过 MCP 交给你手头最强的顶配 Agent——模型越强、资料越全，产出上限越高。
+2. **Obsidian 式的本地长期个人知识库**：所有录音原声、192 维声纹档案、逐字稿与双链 Markdown **100% 存在本机硬盘**，不锁在任何云端孤岛里。一个学期、一整年的课堂原话与日常思考沉淀下来，任何外部 Agent 接上就能跨月检索*「上个月老师怎么讲这个定理的」「上次讨论为什么否掉旧方案」*，真正成为懂你背景的长期外脑。
+3. **专为学生党与喜欢深度思考的人打磨**：最初就是作者为自己的双语理工课与每日复盘设计的——后排远场 `300%` 防破音放大、领夹麦+平板双机位录音合并、例题逐步遮挡手算、去套话直白汇报改写，每一项都冲着「每天真能高频用起来」而做。
+
+```mermaid
+flowchart LR
+    A["🎙️ 白天随身记录<br/>领夹麦 / 手机平板录音 + 板书拍照"] --> B["🔊 本地声学提纯<br/>远场均衡 · 静音剥离 · 192D 抗串音声纹"]
+    B --> C[("🗂️ 本地长期记忆底座<br/>SQLite + Markdown + 教材 PDF 索引")]
+    C --> D["🧠 顶配外部 Agent 接管<br/>Claude Code / Antigravity / Cursor"]
+    D --> E["📄 真正能用的产出<br/>单页超长矢量讲义 · 原声待办 · 深度复盘"]
+```
+
+---
+
+## ✨ 核心能力与界面一览
+
+### 📐 1. 教材级连续超长页讲义 + 单页全矢量 PDF 导出
+
+不再生成花花绿绿、卡片套卡片的「教师备课草稿」，而是严格按**学生自学顺序**编排连续超长页讲义（`v3`）：
+
+- **清晰自洽的学习路径**：按 `本讲核心问题与路线 → 公式速查表 → 概念推导与双色受力 SVG → 对称例题与变式 → 题答分离巩固自测 → 三列防错速查表 → 课堂板书档案` 展开；明确区分 `课堂原题 / 优化讲解 / 补充变式`，板书笔误单独以灰字「校对说明」订正。
+- **黑板实拍对齐 + 双机位合并**：上课拍的黑板照片按 `EXIF` 时间自动卡进录音对应毫秒位置；后排领夹麦 + 平板双录可交叉补全漏字并归档合一。
+- **严格 `1` 页连续全矢量长 PDF**：内置离线 KaTeX 字体包与 `PyMuPDF` 矢量合成器，无论单讲多长均导出为**单张连续不断裂的全矢量长页 PDF**——发给同学或导入平板手写批注，无限放大不糊、所有公式均可检索复制。
+
+> 📄 **眼见为实：直接点开仓库内置的单页超长矢量讲义样例**  
+> 👉 **[examples/Sample_Long_Handout_Mechanics.pdf](examples/Sample_Long_Handout_Mechanics.pdf)**（`1` 页连续全矢量 · `356 KB`，含双色受力矢量图、等号纵向对齐推导、题答分离练习与防错速查表）
+
+![单页连续超长矢量讲义导出实测展板](docs/showcase/03_vector_long_pdf_showcase.png)
+
+| 双栏讲义精读（左 64% 讲义 SVG/KaTeX + 右 36% 逐字稿与前级放大） | 分科外部资料书架（本地教材 PDF 逐页索引 + 靶向复习刷题） |
+| :---: | :---: |
+| ![课堂双栏讲义与逐字稿对照](docs/showcase/03_bilingual_mechanics_katex.png) | ![课程分科书架与靶向刷题](docs/showcase/04_study_hub_subjects.png) |
+
+---
+
+### ☑️ 2. 说一句话就入池的原声待办 + 全天候声波轴
+
+- **原话毫秒级溯源**：白天录音里随口说句「记进待办」「重点标记」或「交给 AI」，入库自动分流至**个人待办**与**夜间 Agent 工单**，并完整保留当时那句原话——点一下 `听原声` 立刻回到当时的上下文。
+- **全天节奏一目了然**：`6:00–23:00` 昼迹声波轴把排课与实际录音对齐，通识水课自动降噪标为 `免录通识`；全站删除、批改、归档均支持 **5 秒底部一键无损撤销**。
+
+| 独立待办中心（原话引用 + 交给 AI 工单 + 一键听原声） | 深色流光模式下的今日概览与昼迹声波轴 |
+| :---: | :---: |
+| ![原话溯源待办中心](docs/showcase/07_todos_verbatim_provenance.png) | ![深色流光今日概览](docs/showcase/06_dark_mode_today.png) |
+
+---
+
+### 🗣️ 3. 192 维抗串音声纹库 + 直白话术改写 + 外观/Mod 工坊
+
+- **邻座插话也不乱认的抗串音声纹 v2**：基于 `ERes2NetV2` 192 维声纹嵌入，专项加入**同场信道均值消偏、轮次交界 `180ms` 裁剪与负向排斥样本**；给老师或同伴建档后，同场录音自动分清是谁在说话。
+- **去套话直白汇报改写台**：按导师、负责人或合作方的沟通习惯绑定准则，把堆满专业缩写的工程草稿改写为「先摆现象与关键数字」的人话。
+- **四档光学材质与声明式 Mod 插件**：支持 `流光玻璃 / 静谧磨砂 / 实色 / 宣纸` 四档表面材质与 8 组 OKLab 主题色；放一个 `plugins/<id>/manifest.json` 就能扩展自定义桌面组件与复盘模板。
+
+| 人物多原型声纹档案与「按对方背景直白改写汇报」 | 外观定制（四档光学材质 / 8 色盘）与声明式 Mod 插件工坊 |
+| :---: | :---: |
+| ![人物声纹与直白话术转译](docs/showcase/05_people_translator.png) | ![外观定制与Mod插件工坊](docs/showcase/02_extension_studio_palette.png) |
+
+---
+
+## 🚀 快速上手
+
+### 方式一：本地标准启动（推荐，支持本地 GPU 离线转写与声纹）
 
 ```bash
 # 1. 复制本地配置模板（config.local.json 已被 Git 忽略，绝不上传）
@@ -52,39 +106,48 @@ cp config.example.json config.local.json
 # 2. 安装 Git 提交前隐私守卫钩子（推荐）
 python scripts/install_hooks.py
 
-# 3. 安装后端轻量核心依赖（Python 3.10+）
+# 3. 安装后端轻量核心依赖（Python 3.10+）并构建前端（Node.js 20+）
 pip install -r requirements.txt
+cd frontend && npm install && npm run build && cd ..
 
-# 4. 构建前端静态资源（Node.js 20+）
-cd frontend
-npm install
-npm run build
-cd ..
-
-# 5. 启动服务（Windows 可运行 ./start.ps1，macOS/Linux 可运行 ./start.sh）
+# 4. 启动服务（Windows 可直接运行 ./start.ps1，macOS/Linux 运行 ./start.sh）
 python cli.py serve --host 127.0.0.1 --port 8320
 ```
 
-启动后浏览器打开：
-- **本地工作台**：`http://127.0.0.1:8320/`（首次无录音时可点击顶部向导一键切入交互演示）
-- **交互演示沙箱**：`http://127.0.0.1:8320/?demo=1`（全链路读写空气隔离，适合体验全貌或录屏出镜）
-- **桌面迷你悬浮窗**：`http://127.0.0.1:8320/?widget=1`（Windows 可运行 `./start-widget.ps1` 唤起独立无框小窗）
+启动后支持 4 种打开方式：
+- 🖥️ **主工作台**：`http://127.0.0.1:8320/`（空库首次打开可一键切入演示数据体验）
+- 🧪 **空气隔离演示沙箱**：`http://127.0.0.1:8320/?demo=1`（只读沙箱，适合体验全功能或录屏）
+- 📌 **桌面迷你悬浮条**：`http://127.0.0.1:8320/?widget=1`（Windows 可运行 `./start-widget.ps1`）
+- 🪟 **无边框原生桌面窗**：运行 `python cli.py app` 直接作为独立桌面软件运行
 
-> **可选本地 GPU 语音加速**：未安装 PyTorch / FunASR / Qwen3-ASR 时，Web 工作台、待办课表、资料库与外部 Agent 读写功能均可 **100% 正常运行**。如需启用本机离线长音频转写与 192 维声纹提取，请安装 `ffmpeg` 并在独立虚拟环境中配置 `funasr` 或 `qwen-asr`，将路径填入 `config.local.json` 的 `engines` 字段。
+#### 一键体检与下载本地声学模型
 
-### 方式二：Docker Compose 一键体验（免配环境）
+```bash
+python cli.py doctor                          # 自检 Python、FFmpeg、显卡与长 PDF 渲染环境
+python cli.py setup-models --tier flagship    # 可选 lite | fast | flagship，自动断点续传并写入配置
+```
+
+| 档位 (`--tier`) | 适用设备 | 模型组合 | 适用场景 |
+| :--- | :--- | :--- | :--- |
+| `lite` | 轻薄本 / 免 GPU 体验 | Web 工作台 + 长 PDF 导出 + 外部 Agent 精修 | 零显存占用，适合浏览、整理与导出讲义 |
+| `fast` | `4 GB+` 显存或多核 CPU | `Paraformer-zh` + `FSMN-VAD` + `CAM++` | 中文课堂、日常讨论与晚间复盘快速转写 |
+| `flagship` | `8 GB+` N 卡（如 RTX 4060/5070） | `Qwen3-ASR-1.7B` + `ForcedAligner` + `ERes2NetV2` | 远场中英法混杂专业课、毫秒级字词对齐与抗串音声纹 |
+
+> 📦 **打包发给同学或朋友用**：运行 `python scripts/build_release_bundle.py` 可直接生成免 Node 绿色便携包或 Windows `Setup.exe` 安装程序，详见 **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**。
+
+### 方式二：Docker Compose 一键体验
 
 ```bash
 docker compose up -d --build
 ```
 
-容器默认在 `http://127.0.0.1:8320/` 提供完整 Web 与 MCP HTTP 服务，持久化数据保存在宿主机 `./user_data`。若需对局域网手机端暴露，设置环境变量 `DAYTRACE_API_TOKEN=your_secret_token`（未设置时非回环监听会自动生成随机令牌并打印在启动日志中）。
+默认监听 `http://127.0.0.1:8320/`，数据保存在宿主机 `./user_data`。如需局域网手机访问，设置环境变量 `DAYTRACE_API_TOKEN=你的密钥` 即可。
 
 ---
 
-## 接入外部 Agent（MCP / CLI）
+## 🔌 接入外部高阶 Agent（MCP / CLI）
 
-在 Claude Code、Antigravity、Cursor 等支持 MCP 的客户端中添加 `mcp.example.json` 配置（或在网页左下角 **设置 → API 与 Agent 接入** 一键下载自动接入包）：
+在 Claude Code、Antigravity、Cursor 等客户端中加入 [`mcp.example.json`](mcp.example.json)（或在网页左下角 **设置 → API 与 Agent 接入** 一键下载配置包）：
 
 ```json
 {
@@ -92,64 +155,66 @@ docker compose up -d --build
     "daytrace": {
       "command": "python",
       "args": ["./backend/dt_agent.py", "--mcp"],
-      "env": {
-        "PYTHONUTF8": "1",
-        "PYTHONIOENCODING": "utf-8"
-      }
+      "env": { "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8" }
     }
   }
 }
 ```
 
-常用 Agent 协同动作：
-- `briefing` / `search`：跨日期检索某句话是谁在几点几分说的，返回精确毫秒时间戳；
-- `refine_context` → `writeback_study` / `writeback_general`：拉取课堂或会议转写与声学诊断，写回带 KaTeX 括号平衡校验的 `V2` 精修讲义；
-- `merge_sessions`：将同堂副机位备份录音合并入主会话并安全归档；
-- `bind_resources` / `lesson_context` → `writeback_lesson_plan`：绑定科目教材目录，生成阶段「复习与刷题」或「预习导读教案」。
+- 🔍 `briefing` / `search`：跨日期检索某句话是谁在几点几分说的，直接定位原声毫秒时间戳；
+- 📝 `refine_context` → `writeback_study` / `writeback_general`：拉取课堂转写、板书清单与信噪比诊断，写回精修讲义或复盘纪要；
+- 📚 `rescan_resources` / `read_courseware`：刷新科目绑定的本地教材文件夹，按页码或关键词读取官方课件原文；
+- 🔗 `merge_sessions`：将同堂副机位备份录音合并进主会话并安全归档；
+- 🎯 `lesson_context` → `writeback_lesson_plan`：跨讲次生成「阶段复习刷题卷」或「超前预习导读」。
 
 ---
 
-## 目录结构
+## 💡 设计初衷：为什么自己造这个轮子？
+
+白天上课、做实验、跟人讨论时，人最怕「一心二用」——一边听一边慌张记笔记，往往记下了字句却漏掉了推导逻辑；可真等到了深夜想坐下来复盘，人已经很疲惫了，单凭脑子回忆，既想不起白天某处卡壳的原话，也很容易写成空洞的流水账。
+
+市面上的 AI 录音应用大多在扮演**「替你省事的速记秘书」**：把两小时的内容压成三百字摘要，看似几秒钟读完了，实际上硬核推导和真实语境全被抹平了；更麻烦的是所有数据都锁在各自的云端 App 里，过几周就成了再也不会点开的历史垃圾。
+
+所以 DayTrace 选择了另一条路子：
+- **白天把注意力还给当下**：随便用什么顺手的录音设备低负担留存原声，不打断心流；
+- **晚上用「本地底座 + 顶配 Agent」把厚度做出来**：本地声学引擎负责把几小时杂乱长音频洗成干净、分清说话人的结构化素材；顶配外部 Agent 结合你的本地教材与历史脉络，做出真正经得起推敲的超长讲义与自我审视；
+- **像打理 Obsidian 一样沉淀自己的长期记忆**：每一天的课堂、讨论与思考都实打实留在你自己的硬盘里，时间越久，这套懂你全部来龙去脉的个人数据底座就越有价值。
+
+---
+
+<details>
+<summary><b>📂 展开查看项目目录结构</b></summary>
 
 ```text
 DayTrace/
 ├── backend/
-│   ├── app.py                 # FastAPI 主服务、安全与演示沙箱中间件、REST 路由
-│   ├── agent_api.py           # 外部 Agent 上下文诊断、讲义/教案写回校验与双源合并接口
-│   ├── study_hub.py           # 分科讲义规范、外部教材 PDF 目录索引、教案导出与原声生词本
-│   ├── personal_os.py         # 今日概览、智能课表路由、本地 Markdown 增量同步与话术改写
-│   ├── plugin_engine.py       # 声明式 Mod 引擎、小组件编排与 ?demo=1 沙箱数据生成器
-│   ├── worker_asr.py          # 独立声学子进程（FSMN-VAD + Paraformer / SenseVoice + 192D 声纹）
-│   ├── qwen3_asr_runner.py    # Qwen3-ASR-1.7B + ForcedAligner-0.6B 远场多语种对齐器
-│   ├── voiceprint.py          # 192 维多原型声纹中心更新与时序分轨匹配
-│   └── dt_agent.py            # CLI 与 MCP Server 双通道入口
-├── frontend/                  # React 19 + TypeScript + Tailwind CSS v4 + KaTeX 前端工程
+│   ├── app.py                 # FastAPI 主服务、鉴权与 ?demo=1 沙箱隔离中间件
+│   ├── agent_api.py           # 外部 Agent 上下文诊断、课件按页读取、写回与双源合并接口
+│   ├── study_hub.py           # 连续超长页讲义 v3 规范、外部教材逐页索引、Markdown 与生词本
+│   ├── pdf_exporter.py        # 离线 KaTeX + Chromium/Edge + PyMuPDF 单页全矢量长 PDF 引擎
+│   ├── personal_os.py         # 今日概览、智能课表过滤、本地 Markdown 同步与直白话术改写
+│   ├── undo_manager.py        # 全站删除、说话人批改与待办归档 5 秒无损原子撤销管理器
+│   ├── plugin_engine.py       # 声明式 Mod 引擎、小组件编排与脱敏沙箱数据生成器
+│   ├── worker_asr.py          # 独立声学子进程（32-bit Float 远场均衡 + FSMN-VAD + 192D 声纹）
+│   ├── qwen3_asr_runner.py    # Qwen3-ASR-1.7B + ForcedAligner-0.6B 远场多语种字词对齐器
+│   ├── voiceprint.py          # 抗串音声纹引擎 v2（信道均值消偏投影、边界裁剪与多原型聚类）
+│   └── dt_agent.py            # CLI 与标准 stdio MCP Server 双通道入口
+├── frontend/                  # React 19 + TypeScript + Tailwind CSS v4 + 离线 KaTeX 前端工程
+├── docs/
+│   ├── DEPLOYMENT.md          # 硬件档位、模型一键下载与便携包 / Setup.exe 构建指南
+│   └── showcase/              # 基于 ?demo=1 脱敏沙箱实拍的 v1.1.0 界面与长 PDF 展板
+├── examples/
+│   ├── Sample_Long_Handout_Mechanics.pdf  # 实测导出的单页连续全矢量超长讲义样例
+│   └── demo_workspace/                    # 开箱即用的脱敏示例课表与本地档案模板
+├── installer/DayTrace.iss     # Windows Inno Setup 桌面安装程序脚本
 ├── plugins/                   # 内置开源 Mod 示例（生词速刷、专注计时、ESP32 底座、访谈核查台等）
-├── examples/demo_workspace/   # 零配置开箱即用的脱敏示例课表与本地档案模板
-├── scripts/
-│   ├── privacy_guard.py       # 提交前密钥、本机绝对路径、数据库音频与禁用词扫描守卫
-│   ├── smoke_test.py          # 空库冷启动、演示模式隔离与防 SSRF/CSRF 自动化冒烟测试
-│   └── install_hooks.py       # Git pre-commit 自动隐私钩子安装脚本
-├── Dockerfile                 # 多阶段轻量容器构建定义
-├── docker-compose.yml         # 一键容器编排配置
-└── config.example.json        # 本地配置示例模板
+└── scripts/                   # 模型下载、便携打包、隐私门禁 (privacy_guard) 与冒烟测试 (smoke_test)
 ```
 
----
+</details>
 
-## 隐私保护与发布前自检
+## 🔒 隐私保护与开源许可
 
-DayTrace 从架构层将**代码仓**与**个人数据仓**彻底分离：
-1. 个人真实配置写在 `config.local.json`，将 `data_dir` 与 `private_plugins_dir` 指向代码仓库外部目录；
-2. 提交或打包前运行双重自动化校验：
-
-```bash
-python scripts/privacy_guard.py
-python scripts/smoke_test.py
-```
-
-详情参阅 [SECURITY.md](SECURITY.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## 开源许可
+DayTrace 从架构层将**公开代码仓**与**个人数据仓**彻底分离：真实配置写在本地 `config.local.json`（Git 永久忽略），原声与数据库均存于仓库外部目录。每次提交前均执行 `python scripts/privacy_guard.py --strict-disk` 与 `python scripts/smoke_test.py` 双重校验（详见 [SECURITY.md](SECURITY.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)）。
 
 本项目基于 [MIT License](LICENSE) 开源。

@@ -63,7 +63,7 @@ Claude Code's built-in auto memory ([settings](https://code.claude.com/docs/en/s
 | `SessionStart` | Tells the agent that memory lives only in rekal. Injects no memories yet, because there is no prompt to match. |
 | `UserPromptSubmit` | Recalls memories that match your prompt and injects the best hits under `## rekal memory`. |
 | `PreCompact` | Before an automatic compaction, runs an agent hook that saves durable facts from the conversation. |
-| `SessionEnd` | Starts a detached, headless `claude -p` that saves durable facts from the transcript. It can read only the transcript's folder and call `memory_build_context` and `memory_store`, stops after 25 turns, and counts toward your Claude usage. |
+| `SessionEnd` | Starts a detached, headless `claude -p` that saves durable facts from the transcript. It runs with `--restricted` (no shell or web tools, file access limited to the project and the transcript folder, only `memory_build_context` and `memory_store` pre-approved), stops after 25 turns, and counts toward your Claude usage. |
 | `PreToolUse` | Denies reads and writes of `MEMORY.md`, `MEMORIES.md`, and their `.txt` variants, and points the agent to rekal instead. |
 
 The hooks run the released rekal from PyPI with `uvx --from rekal==<version>`, pinned to the version the plugin was released with. uvx caches that environment after the first fetch ([uv tools](https://docs.astral.sh/uv/concepts/tools/)), so later runs need no network. A failed fetch, for example when you are offline on first use, never blocks the session; the hook tries again on the next event. If the database is missing or no memory clears the relevance floor, the hook injects only the directive.
@@ -167,7 +167,7 @@ Cursor has no competing memory to turn off.
 
 | Tool | What it does |
 |------|--------------|
-| `memory_build_context` | Searches stored memories with hybrid ranking and drops results below `min_score` (default 0.0625). The floor ignores age, so an old memory that matches the query still comes back. |
+| `memory_build_context` | Searches stored memories with hybrid ranking and drops results below `min_score`; omitted, it uses the configured floor (`min_relevance`, default 0.0625). The floor ignores age, so an old memory that matches the query still comes back. |
 | `memory_store` | Stores one memory with optional tags, scoped to `REKAL_PROJECT` unless the agent passes `project`. Pass `replaces=<old_id>` to update a memory instead of adding a near-duplicate. |
 | `memory_delete` | Deletes a memory by ID. |
 
@@ -183,7 +183,7 @@ The server registers only `memory_build_context` when `REKAL_READONLY=1` is set 
 | `rekal export` | Dumps all memories as JSON. |
 | `rekal prune` | Deletes memories in bulk by project or age. |
 
-`rekal prune` needs at least one filter: `--project NAME`, `--older-than-days N`, or `--before "YYYY-MM-DD HH:MM:SS"` (UTC unless you give an offset). Without `--yes` it only reports how many memories match.
+`rekal prune` needs at least one filter: `--project NAME`, `--older-than-days N`, or `--before "YYYY-MM-DD HH:MM:SS"` (UTC unless you give an offset). `--before` and `--older-than-days` cannot be combined. Without `--yes` it only reports how many memories match.
 
 The commands read `$REKAL_DB_PATH`, falling back to `~/.rekal/memory.db`. To point `recall`, `health`, `export`, or `prune` at another file, run `rekal --db PATH <command>`.
 
@@ -196,7 +196,7 @@ The commands read `$REKAL_DB_PATH`, falling back to `~/.rekal/memory.db`. To poi
 | `REKAL_DB_PATH` | `~/.rekal/memory.db` | Database file. |
 | `REKAL_PROJECT` | unset | Default project scope for storing and recalling memories. |
 | `REKAL_READONLY` | unset | `1` registers only `memory_build_context`. |
-| `REKAL_MIN_RELEVANCE` | `0.0625` | Relevance floor for hook injection; `0` turns it off. Overrides `min_relevance` in `.rekal/config.yml`. |
+| `REKAL_MIN_RELEVANCE` | `0.0625` | Relevance floor for hook injection and the default for `memory_build_context`; `0` turns it off. Overrides `min_relevance` in `.rekal/config.yml`. |
 | `FASTEMBED_CACHE_PATH` | `~/.rekal/models` | Embedding model cache. |
 
 In Claude Code, set `REKAL_PROJECT` and `REKAL_DB_PATH` in your shell or in the `env` block of Claude Code's `settings.json`. Values in the MCP server's `env` block reach only the server process. The hooks run as separate processes, so they would read a different database or project than the tools.
@@ -211,7 +211,7 @@ scoring:
   w_vec: 0.4             # vector similarity weight
   w_recency: 0.2         # recency weight
   half_life: 30.0        # days until the recency signal halves; must be above 0
-  min_relevance: 0.0625  # floor for hook injection; 0 turns it off
+  min_relevance: 0.0625  # floor for hook injection and memory_build_context; 0 turns it off
 ```
 
 If the file does not parse or a value is invalid, rekal ignores the whole file and uses the defaults.
@@ -269,7 +269,7 @@ Check that `autoMemoryEnabled` is `false` in `~/.claude/settings.json`, and that
 
 ### No memories show up in Claude Code
 
-Memories arrive with your first prompt, not at session start, and only when one clears the relevance floor. Run `rekal recall --query "<your prompt>"` to see what the hook would inject. If that prints memories but the session gets none, check that `uv` is on the `PATH` that Claude Code's hooks see, and that `REKAL_PROJECT` and `REKAL_DB_PATH` are set where the hooks can read them (see [Environment variables](#environment-variables)).
+Memories arrive with your first prompt, not at session start, and only when one clears the relevance floor. Run `rekal recall --query "<your prompt>"` to see what the hook would inject; add `--project <name>` if `REKAL_PROJECT` is set in Claude Code's `settings.json` rather than in your shell, since without it the search misses project memories. If that prints memories but the session gets none, check that `uv` is on the `PATH` that Claude Code's hooks see, and that `REKAL_PROJECT` and `REKAL_DB_PATH` are set where the hooks can read them (see [Environment variables](#environment-variables)).
 
 ### Memories are not stored
 
