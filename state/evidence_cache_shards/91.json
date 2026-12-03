@@ -7089,13 +7089,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:11:57Z",
+  "collected_at": "2026-12-03T09:44:21Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-30",
+  "pushed_at": "2026-12-02",
   "stars": 2273,
   "tree": {
-   "sha": "4f076fd757c7a098e282f3a43c7736de650a6141",
-   "etag": "W/\"f94646639a3a2285fdb9e48c59c50c2ddb75ee7f5ebaeb03d69d4ed405361964\"",
+   "sha": "e4576548e967e0140b5852933e9f39c34c46a8d7",
+   "etag": "W/\"71f539eb65c0e07e0e7d35edfa90838f8fb96da7a05675591669bfabb562f7a3\"",
    "truncated": false,
    "path_count": 65,
    "matched": [
@@ -7519,15 +7519,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:16:43Z",
+  "collected_at": "2026-12-03T09:55:23Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-12-02",
   "stars": 504,
   "tree": {
-   "sha": "06d8ff1dd3471281f5753f06e59ce3c9cb85eee6",
-   "etag": "W/\"c09580e6d189a88a64c4a15f75cd4d912fec4a5c02366e2bb1b45b3f7730cadb\"",
+   "sha": "1920fbfe0643d748e156dd5ccc3ad82696202d22",
+   "etag": "W/\"3a8953ffee20c0f0c11a1772588fbddc952db38626e99e1e4ad5bf90e0b9ffbc\"",
    "truncated": false,
-   "path_count": 17,
+   "path_count": 19,
    "matched": [
     "Cargo.toml",
     "Dockerfile",
@@ -7539,7 +7539,7 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "de3805d5f4106438aedd50b3e11f5fef737f29a1",
+    "blob_sha": "f9a4313ecce698e4396fe82d9cc2efb085dae565",
     "ecosystem": "cargo",
     "bytes": 727,
     "names": [
@@ -9770,15 +9770,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:11:07Z",
+  "collected_at": "2026-12-03T10:21:40Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
+  "pushed_at": "2026-12-01",
   "stars": 43,
   "tree": {
-   "sha": "c25fcf7c39ccbbc06a941b79ee6fb9c8810ce500",
-   "etag": "W/\"3de589819a3898ca297cd368fc95ba091807defa3a9e5d79fae38d4744593b53\"",
+   "sha": "8b0b7eb13b30e04636b59a2b53cce1d07b0eee97",
+   "etag": "W/\"d4a65240ba0568c9b19c5639b2c85a169b35955aed2c99beac5b008555faf150\"",
    "truncated": false,
-   "path_count": 2588,
+   "path_count": 2702,
    "matched": [
     "microservices/package.json",
     "website/package.json",
@@ -9794,6 +9794,7 @@
     "freeswitch-cc/freeswitch/Dockerfile.fs111",
     "microservices/services/Dockerfile",
     "microservices/web/Dockerfile",
+    "microservices/infra/minio/Dockerfile",
     "microservices/services/ai/Dockerfile",
     "microservices/services/audit/Dockerfile",
     "microservices/services/auth/Dockerfile",
@@ -9812,6 +9813,7 @@
     "microservices/services/visibility/Dockerfile",
     ".github/workflows/ci.yml",
     ".github/workflows/deploy-demo.yml",
+    ".github/workflows/hermes-e2e.yml",
     ".github/workflows/release.yml",
     ".github/workflows/security-scan.yml"
    ]
@@ -10035,9 +10037,9 @@
    {
     "path": "microservices/web/package.json",
     "kind": "dep",
-    "blob_sha": "1290b94fb5c87c61700647572c3c80fa4c43ad79",
+    "blob_sha": "3a47c6d0ecc26a958a0c53f7b1508fc7ddf3add3",
     "ecosystem": "npm",
-    "bytes": 1787,
+    "bytes": 1901,
     "names": [
      "@ant-design/icons",
      "@capacitor/app",
@@ -10163,6 +10165,15 @@
      "alpine:3.24",
      "${MAIN_SRC}",
      "nginx:alpine"
+    ]
+   },
+   {
+    "path": "microservices/infra/minio/Dockerfile",
+    "kind": "image",
+    "blob_sha": "ae6377b9d39f1443f5f72df3af53c4c5f1ee2997",
+    "bytes": 2446,
+    "images": [
+     "alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf"
     ]
    },
    {
@@ -10344,14 +10355,23 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "05e7b95b4561ae9bc91a6c6002348e81230bc832",
-    "bytes": 22289
+    "blob_sha": "977d6680e8b8e9342b4c3b803ab373441ee5f2c1",
+    "bytes": 29891,
+    "images": [
+     "postgres:17.6-alpine"
+    ]
    },
    {
     "path": ".github/workflows/deploy-demo.yml",
     "kind": "ci",
     "blob_sha": "c1d67f9fcae3bbad71bdb313c35e4e12975fc828",
     "bytes": 2220
+   },
+   {
+    "path": ".github/workflows/hermes-e2e.yml",
+    "kind": "ci",
+    "blob_sha": "672ea62b4cc2761f9d897b58ec43b5727c5cb377",
+    "bytes": 1547
    },
    {
     "path": ".github/workflows/release.yml",
@@ -10383,8 +10403,11 @@
     "clients/hermes-manager/internal/adapter/download.go",
     "clients/hermes-manager/internal/adapter/install.go",
     "clients/hermes-manager/internal/adapter/install_e2e_test.go",
+    "clients/hermes-manager/internal/adapter/install_e2e_validation_test.go",
     "clients/hermes-manager/internal/adapter/install_test.go",
     "clients/hermes-manager/internal/adapter/kanban.go",
+    "clients/hermes-manager/internal/adapter/lifecycle_export_test.go",
+    "clients/hermes-manager/internal/adapter/lifecycle_test.go",
     "clients/hermes-manager/internal/adapter/mcp.go",
     "clients/hermes-manager/internal/adapter/pointer.go",
     "clients/hermes-manager/internal/adapter/process_darwin.go",
@@ -13131,15 +13154,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:50:57Z",
+  "collected_at": "2026-12-03T10:33:11Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
+  "pushed_at": "2026-12-02",
   "stars": 20,
   "tree": {
-   "sha": "55fd7a17df9329bb973f6db056009b04563c7655",
-   "etag": "W/\"c96242b35db692b51c8a7b7c9ea51c46ea97fd3e1cc51d1db07f511a86a9094c\"",
+   "sha": "12d9c78381786aff77e4fe4010767ad5d1801e2c",
+   "etag": "W/\"f99a778d6865df3efd7c69abb8ef8463b7c6656528e093fe499baa9e28f34186\"",
    "truncated": false,
-   "path_count": 478,
+   "path_count": 485,
    "matched": [
     "backend/pyproject.toml",
     "frontend/package.json",
@@ -15740,13 +15763,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:09:03Z",
+  "collected_at": "2026-12-03T09:41:11Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
-  "stars": 3569,
+  "pushed_at": "2026-12-01",
+  "stars": 3568,
   "tree": {
    "sha": "d9e7d78b9a7e6e8e9fe09ff6df45c3bcf9aa79be",
-   "etag": "W/\"b41e791de904d73661170d3dc08f1ee02a4e68bb0a7b6887e3fdad84119038d0\"",
+   "etag": "W/\"ec70fa1b2df3b84b7c2796990a5575c310dfedaa8108c53f4a36e5ba0f5c6fca\"",
    "truncated": false,
    "path_count": 52,
    "matched": [
@@ -16990,15 +17013,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:26:25Z",
+  "collected_at": "2026-12-03T10:34:48Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 11,
+  "pushed_at": "2026-12-01",
+  "stars": 18,
   "tree": {
-   "sha": "3c9211d1eef614ab339fbeee91497edf295b1ad0",
-   "etag": "W/\"0dcd6183253bae7167cda0677fd8afeac9bab0ada7dc9729dac6e1cf5df8a194\"",
+   "sha": "ec44575d06b8921a842e06f779fe2e0d7e73f6f7",
+   "etag": "W/\"814e610e98781325695ca67e9f06ec6a946e8e354648ed44bae30bb293d0c3c7\"",
    "truncated": false,
-   "path_count": 1333,
+   "path_count": 1385,
    "matched": [
     "package.json",
     ".github/workflows/ci.yml"
@@ -17008,9 +17031,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "b2835418a00d7ec1de6f22af87cfd55be09ec61c",
+    "blob_sha": "5221c4a2dc1fa79d7eeefa2d5533d0b88c0f641c",
     "ecosystem": "npm",
-    "bytes": 5051,
+    "bytes": 5120,
     "names": [
      "@codemirror/autocomplete",
      "@codemirror/lang-python",
@@ -17122,15 +17145,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-20T18:48:16Z",
+  "collected_at": "2026-12-03T10:12:47Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-20",
-  "stars": 88,
+  "pushed_at": "2026-12-02",
+  "stars": 89,
   "tree": {
-   "sha": "6952fcabf280c0c2120b212182a235db504c4487",
-   "etag": "W/\"79f0ab96f5286790969b12c4eab172d5eed7a64cb1223e6f3f302912cd694452\"",
+   "sha": "6602b3d0d0ef721695f2122b88a011401075d1db",
+   "etag": "W/\"9ad9f7482d70204b9b3bd3621e48fc335d785a94d2504258b0552ccd0572375c\"",
    "truncated": false,
-   "path_count": 258,
+   "path_count": 290,
    "matched": [
     "composer.json",
     "package.json",
@@ -17171,7 +17194,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "94c71cd92b9c1d771a73c094e9ad735c4ee8a7f2",
+    "blob_sha": "3d921543db94860cf00ca81366ce70148ce3257d",
     "ecosystem": "npm",
     "bytes": 916,
     "names": [
@@ -17255,13 +17278,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T06:07:07Z",
+  "collected_at": "2026-12-03T10:45:57Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-02",
   "stars": 10,
   "tree": {
    "sha": "f3363fe47d1a142e918715892b0ee88faadc402b",
-   "etag": "W/\"1888e321085693c041bfd85fae9660bf1559a2fd4e74df09e263e598867439c2\"",
+   "etag": "W/\"b240f4375e06df575a5d9993f041929b07f7c0168ebf928434b3724e68ce34e6\"",
    "truncated": false,
    "path_count": 1178,
    "matched": [

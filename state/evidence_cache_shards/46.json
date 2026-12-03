@@ -703,15 +703,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:36:18Z",
+  "collected_at": "2026-12-03T10:11:32Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
+  "pushed_at": "2026-12-02",
   "stars": 101,
   "tree": {
-   "sha": "59255d956d40d803c1bbf03fd215aefd1993095d",
-   "etag": "W/\"ad98d27ed1c1f7c8dd3c8b6b65dcd7767678bd56977fba4f1ac050bba2e91c5d\"",
+   "sha": "fc8d7ae4f7119e5a96b036eefcb9e1b5c55b9875",
+   "etag": "W/\"9d00a64cf55391d391d672ad880564be7842953be9c406b54c92767202ef832a\"",
    "truncated": false,
-   "path_count": 2364,
+   "path_count": 2436,
    "matched": [
     "Cargo.toml",
     "package.json",
@@ -729,6 +729,7 @@
     "packages/app-runtime/package.json",
     "packages/auth-proxy/package.json",
     "packages/contracts/package.json",
+    "packages/directory/package.json",
     "packages/service-docs/package.json",
     "packages/template-generator/package.json",
     "packages/ui/package.json",
@@ -749,6 +750,7 @@
     "templates/onedrive/package.json",
     "templates/outlook/package.json",
     "templates/qonto/package.json",
+    "templates/sharepoint/package.json",
     "templates/slack/package.json",
     "templates/strava/package.json",
     "templates/teams/package.json",
@@ -800,9 +802,9 @@
    {
     "path": "apps/control-plane/package.json",
     "kind": "dep",
-    "blob_sha": "3310f5cc3c9d69041f7aa6e8b2917d85135ca68c",
+    "blob_sha": "0aefdf847549834029258deb844bb94af86ba047",
     "ecosystem": "npm",
-    "bytes": 4233,
+    "bytes": 4275,
     "names": [
      "@aws-sdk/client-s3",
      "@azure/identity",
@@ -819,6 +821,7 @@
      "@platform/app-runtime",
      "@platform/auth-proxy",
      "@platform/contracts",
+     "@platform/directory",
      "@platform/ui",
      "better-auth",
      "better-result",
@@ -1025,9 +1028,9 @@
    {
     "path": "packages/app-runtime/package.json",
     "kind": "dep",
-    "blob_sha": "84233ab523bea94f2f2a3defefe9557248b60983",
+    "blob_sha": "00d992863fdecd319e1adc59198f3c7d6319c52c",
     "ecosystem": "npm",
-    "bytes": 1899,
+    "bytes": 1980,
     "names": [
      "@better-auth/core",
      "@cloudflare/workers-oauth-provider",
@@ -1036,6 +1039,7 @@
      "@opencode/codemode",
      "@platform/auth-proxy",
      "@platform/contracts",
+     "@platform/directory",
      "@platform/ui",
      "@posthog/mcp",
      "effect",
@@ -1057,9 +1061,9 @@
    {
     "path": "packages/auth-proxy/package.json",
     "kind": "dep",
-    "blob_sha": "768c90a8f544d6a0323194a688d5009cf1ab9603",
+    "blob_sha": "4f218270fdd2da826d3119c3c988a2390a090a22",
     "ecosystem": "npm",
-    "bytes": 787,
+    "bytes": 836,
     "names": [
      "@platform/contracts",
      "better-auth",
@@ -1074,6 +1078,18 @@
     "ecosystem": "npm",
     "bytes": 386,
     "names": [
+     "jose",
+     "zod"
+    ]
+   },
+   {
+    "path": "packages/directory/package.json",
+    "kind": "dep",
+    "blob_sha": "1be7c25c230b8c359b786551e06e1a1039c205ee",
+    "ecosystem": "npm",
+    "bytes": 323,
+    "names": [
+     "@platform/contracts",
      "jose",
      "zod"
     ]
@@ -1137,9 +1153,9 @@
    {
     "path": "starters/sveltekit/package.json",
     "kind": "dep",
-    "blob_sha": "4e15762ad1cbcae3d7f7ff98939be0290db8f62d",
+    "blob_sha": "4cb8e9e1eb007c375c52344f31810961c09c0650",
     "ecosystem": "npm",
-    "bytes": 1251,
+    "bytes": 1312,
     "names": [
      "@ui-sdk/core",
      "@ui-sdk/svelte",
@@ -1499,6 +1515,26 @@
     ]
    },
    {
+    "path": "templates/sharepoint/package.json",
+    "kind": "dep",
+    "blob_sha": "6fffd4b6d5efefb7a82958b6d54ae89f9faf891a",
+    "ecosystem": "npm",
+    "bytes": 554,
+    "names": [
+     "better-auth",
+     "zod"
+    ],
+    "dev": [
+     "@cloudflare/workers-types",
+     "@tsconfig/strictest",
+     "@types/node",
+     "esbuild",
+     "miniflare",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
     "path": "templates/slack/package.json",
     "kind": "dep",
     "blob_sha": "f0f4f294b53ae40dc74e65e8c433f7108e5d864a",
@@ -1581,8 +1617,8 @@
    {
     "path": "infra/agent/Dockerfile",
     "kind": "image",
-    "blob_sha": "a9e6be7e30b476e0563909abb619c01cde719796",
-    "bytes": 657,
+    "blob_sha": "452adb5519380c44ade27b7b9fd4412f22728a3e",
+    "bytes": 768,
     "images": [
      "rust:1.99.0-bookworm@sha256:59037199c44290f2befcdd58dcc540164763fc296950255aaefeef096a1866b0",
      "toolchain",
@@ -1636,8 +1672,8 @@
    {
     "path": ".github/workflows/check-release-images.yaml",
     "kind": "ci",
-    "blob_sha": "f61405baf729b000beeaf530ef21f931db3c467e",
-    "bytes": 1452
+    "blob_sha": "14e0583b7000d7ac8fa5551466ac5c6105fddcbd",
+    "bytes": 1410
    },
    {
     "path": ".github/workflows/check-suites.yaml",
@@ -6106,13 +6142,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:11:23Z",
+  "collected_at": "2026-12-03T09:43:43Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
-  "stars": 2447,
+  "pushed_at": "2026-12-02",
+  "stars": 2449,
   "tree": {
-   "sha": "3fdc6167821ce66d35ce2a892e31ba453f2870a6",
-   "etag": "W/\"022f227137221988e85826eb2151e72cd939b91804d8ffb08ce6455b81b1cb5d\"",
+   "sha": "f6f292316b43b11b164a22c0afc429d9cb502164",
+   "etag": "W/\"c582a7f691717f55b80d2a761ca9ce87636b05c3df9d0f8b7976a4f2c14ba8ee\"",
    "truncated": false,
    "path_count": 904,
    "matched": [
@@ -10324,13 +10360,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-23T01:06:32Z",
+  "collected_at": "2026-12-03T10:32:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-22",
+  "pushed_at": "2026-12-01",
   "stars": 22,
   "tree": {
    "sha": "31aa58def8a7e3fa47cb593e7a44a3d7268d3bcf",
-   "etag": "W/\"435bf06ec28f708a5d309c3ae27fdcb26feb5300f28728910c9680ad1e75cf0b\"",
+   "etag": "W/\"82762836256fcf276f2c23871646370765c839ace31cf037baaa7bcdce154aa6\"",
    "truncated": false,
    "path_count": 530,
    "matched": [
@@ -13737,13 +13773,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-02T21:07:01Z",
+  "collected_at": "2026-12-03T10:47:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-01",
+  "pushed_at": "2026-12-01",
   "stars": 10,
   "tree": {
    "sha": "74c5b55b2285ab2a51b796f5d5f8b8c82969ef2c",
-   "etag": "W/\"574eea0426b670109dc3f9e6f353b93f0ca1392a80b0ffd240ac98d63b00de1d\"",
+   "etag": "W/\"ffde4a4f3b7ae76df760c1df9b56783009f4edc3de515734e8dbe8627f7f0560\"",
    "truncated": false,
    "path_count": 155,
    "matched": [
@@ -15308,15 +15344,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-19T05:09:05Z",
+  "collected_at": "2026-12-03T10:42:46Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-18",
-  "stars": 11,
+  "pushed_at": "2026-12-02",
+  "stars": 12,
   "tree": {
-   "sha": "731d6707bb0d64fbd6b85ed6f77e585ab1457a0f",
-   "etag": "W/\"a4c1421348bf819942a824a9e4bf2726e0fd17b72d28bc1428e14868ed7e99a8\"",
+   "sha": "5bd2bca0675bcb654b404aed4df6a812ce1b264d",
+   "etag": "W/\"dd33c7bd6ac916d71816e5723b3437c5e8da066ab0e802c7c02995db21d01411\"",
    "truncated": false,
-   "path_count": 525,
+   "path_count": 543,
    "matched": [
     "server/package.json",
     "web/package.json",
@@ -15332,9 +15368,9 @@
    {
     "path": "server/package.json",
     "kind": "dep",
-    "blob_sha": "5c4fc6e091d71c430937d265137d8bbe64391a31",
+    "blob_sha": "fd9b576a28521e856f27ebb770d20e61eb1f55dd",
     "ecosystem": "npm",
-    "bytes": 1427,
+    "bytes": 1522,
     "names": [
      "@prisma/adapter-mariadb",
      "@prisma/client",
@@ -15372,9 +15408,9 @@
    {
     "path": "web/package.json",
     "kind": "dep",
-    "blob_sha": "334f159033786704891fce23e77fa1a287fc40c0",
+    "blob_sha": "c731ca6b3cb50da9368109c1f3522aae320d943b",
     "ecosystem": "npm",
-    "bytes": 1118,
+    "bytes": 1185,
     "names": [
      "@ant-design/icons",
      "@ant-design/plots",
@@ -15422,27 +15458,27 @@
    {
     "path": "docker-compose.external.yml",
     "kind": "image",
-    "blob_sha": "f5eeb83a123f57839bc34a0d2b53f59bb9d22f59",
+    "blob_sha": "3f21fa1257fa19085b28351574569a7dff268ff3",
     "bytes": 2067,
     "images": [
-     "ghcr.io/kukushouhou/card-bill-assistant:${APP_VERSION:-0.8.5}"
+     "ghcr.io/kukushouhou/card-bill-assistant:${APP_VERSION:-0.9.0}"
     ]
    },
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "c611f1992dd1075dca6bde46a0bc788e3e56141d",
+    "blob_sha": "c27ed165f005fe41235e850cd960a46c890c9e74",
     "bytes": 2384,
     "images": [
      "mysql:8.4",
-     "ghcr.io/kukushouhou/card-bill-assistant:${APP_VERSION:-0.8.5}"
+     "ghcr.io/kukushouhou/card-bill-assistant:${APP_VERSION:-0.9.0}"
     ]
    },
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "1dd7cf849c81029045f460c51459148e4ebaa593",
-    "bytes": 2448
+    "blob_sha": "1880c65ff20ac5bebef71958cfc481d324279950",
+    "bytes": 2515
    },
    {
     "path": ".github/workflows/container-release.yml",
@@ -15810,15 +15846,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T00:49:50Z",
+  "collected_at": "2026-12-03T10:44:05Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
+  "pushed_at": "2026-12-02",
   "stars": 11,
   "tree": {
-   "sha": "7ee89ad9ef288b6491623d3fe03a73a0358f74ba",
-   "etag": "W/\"ed4fce10e6b9af957d8817471f8c23defd7f0c3aa8b06b4fd3533be7f46ecded\"",
+   "sha": "c289829b48806b34b42968f0a6fd0d6c0cbc18e4",
+   "etag": "W/\"23e205b667378a1e59420803c531fe1910b4d5ac38cc55e99bbb7d611f08b2d2\"",
    "truncated": false,
-   "path_count": 1154,
+   "path_count": 1158,
    "matched": [
     "build/_build.csproj",
     "Observables.Events/Observables.Events.Package/Observables.Events.Package.csproj",
