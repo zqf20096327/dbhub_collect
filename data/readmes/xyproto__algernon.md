@@ -25,7 +25,7 @@ Pull requests are welcome.
 Quick installation
 ------------------
 
-Requires Go 1.26 or later.
+Requires Go 1.27 or later.
 
     go install github.com/xyproto/algernon@latest
 
@@ -1536,7 +1536,7 @@ And then just run it with `algernon server.lua`.
 General information
 -------------------
 
-* Version: 1.18.0
+* Version: 1.18.1
 * License: BSD-3
 * Alexander F. Rødseth &lt;xyproto@archlinux.org&gt;
 

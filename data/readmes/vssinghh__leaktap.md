@@ -4,37 +4,49 @@
 [![npm](https://img.shields.io/npm/v/leaktap)](https://www.npmjs.com/package/leaktap)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Find and scrub leaked secrets in local AI coding logs, SQLite state, MCP configs, and plugins, or wrap live CLI and MCP sessions to stop secrets from leaving your machine.
+**Stop AI coding agents from leaking your keys, on disk and on the wire.**
 
-Use Gitleaks or TruffleHog for your git history. Use `leaktap` for everything git never sees: local agent transcripts (`~/.claude`, `~/.codex`, `~/.cursor`, `~/.gemini`), SQLite `-wal` files, `.mcp.json` configs, installed hooks, and live agent traffic.
-
-Live wrapping supports Claude Code (`claude`), Codex CLI (`codex`), Antigravity CLI (`agy`), and local MCP servers. Offline `scan` also checks configs and state left by Cursor, Windsurf, Cline, Roo Code, Zed, Continue, Aider, and similar editors.
-
-I also used `leaktap` to check the [top 20 MCP servers on GitHub](docs/mcp-top-20-audit.md): 5 opened outbound internet connections on startup before any tool ran, 7 ship telemetry on by default, 2 put API keys in CLI flags visible in `ps aux`, and 0 of 470 live tools had hidden prompt injections.
+Use Gitleaks or TruffleHog for git history. `leaktap` is a single MIT-licensed Rust binary (no daemon, no root certificates) that finds and scrubs leaked secrets in local transcripts and SQLite `-wal` databases (`~/.claude`, `~/.codex`, `Cursor state.vscdb`, `~/.continue`), and wraps live `claude`, `codex`, or MCP sessions to strip shell env secrets, block outgoing keys, pin MCP tool schemas, and log startup network calls.
 
 ```bash
-# Try an offline scan on macOS, Linux, or Windows (0 network requests)
+# Read-only local scan on macOS, Linux, or Windows (offline after install, 0 telemetry)
 npx leaktap@0.4.3
 
 # Or install with Homebrew on macOS / Linux
 brew install vssinghh/tap/leaktap && leaktap
 ```
 
-![leaktap offline scan and live secret blocking](docs/assets/demo.svg)
+Single 6 to 8 MB Rust binary. 129 built-in rules (85 secret, 18 MCP, 14 plugin, 10 wiretap, 2 PII). Read-only by default, masks matched keys in output, and ships prebuilt binaries signed with npm Sigstore provenance and GitHub build attestations.
 
-## Install
+![leaktap scanning, scrubbing, and verifying local Claude and MCP configs](docs/assets/demo.gif)
 
-`npx` (prebuilt native binaries published with npm provenance):
+### Empirical Security Audits
 
-```bash
-npx leaktap@0.4.3
-```
+- [Where 10 Popular AI Coding Tools Store Your Pasted Secrets on Disk](docs/ai-coding-tools-disk-audit.md): 0 of 10 redact pasted secrets before writing to disk (Codex still carries a literal ``// TODO: check `text` for sensitive patterns``), 9 of 10 store plaintext history, and 8 of 9 plaintext tools keep transcripts or prompt history forever by default.
+- [Top 20 MCP Server Startup Audit](docs/mcp-top-20-audit.md): 5 of 20 opened outbound HTTPS calls on startup before any tool ran, 7 of 20 ship telemetry on by default (2 with no mention in their root README), 2 pass API keys in CLI flags visible in `ps aux`, and 0 of 470 live tools had prompt injections.
 
-Homebrew (macOS and Linux):
+## Supported Tools & Modes
 
-```bash
-brew install vssinghh/tap/leaktap
-```
+| Mode | Command | What It Covers |
+| :- | :- | :- |
+| Offline audit | `leaktap` / `leaktap scan --all` | Claude Code, Codex CLI, Cursor, Gemini CLI, Windsurf, Cline, Roo Code, Zed, Continue, Aider, `.mcp.json`, plugins, hooks, SQLite `-wal` |
+| Safe log scrubber | `leaktap clean --apply` | Scrubs leaked keys in place across transcripts, `~/.claude.json` prompt history, and lock-checked SQLite/`-wal` files |
+| Live session wiretap | `leaktap --block-secrets claude` | Wraps `claude`, `codex`, `agy`, or any MCP server (`leaktap tap`) to strip shell env secrets, block or redact outgoing keys, and log `HTTP CONNECT` hosts without root certs |
+| Interactive TUI | `leaktap ui` | 4-tab terminal dashboard to filter findings and scrub individual secrets across logs |
+
+## How leaktap Compares
+
+| Tool | Local Transcript & SQLite `-wal` Scrubbing | Live Secret Blocking / Env Stripping | Live MCP Startup Wiretap & Schema Pinning | Runtime Footprint |
+| :- | :- | :- | :- | :- |
+| **`leaktap`** (MIT, Rust) | **Yes** (JSONL, JSON, `~/.claude.json`, lock-checked SQLite/`-wal` `VACUUM`) | **Yes** (zero-cert loopback wrapper, `--block-secrets`, `--scrub-env`) | **Yes** (`HTTP CONNECT` hosts + SHA-256 `tools/list` rug-pull pins) | Single 6 to 8 MB binary, no daemon |
+| **`Gitleaks` / `TruffleHog`** | Git repos only (misses `~/.claude`, `state.vscdb`, `.mcp.json`) | No | No | Single binary |
+| **`whatileaked`** (MIT, Node) | Scans transcripts and wipes text/JSONL, **skips Cursor `state.vscdb` and does not wipe SQLite DBs** | No (live redaction sold separately) | No | `npx` (Node 20+, Node 22.13+ for SQLite read) |
+| **`Medusa`** (AGPL, Python) | Scans and purges text/JSONL and shell history, **does not purge SQLite/Cursor DBs** | No (static scanner) | Static repo/MCP checks only | Python package (`pip`) |
+| **`Pipelock`** (Apache/ELv2, Go) | No (egress firewall only) | **Yes** (full proxy firewall, optional TLS MITM and sandbox) | **Yes** (bidirectional MCP proxy + signed receipts) | Proxy daemon / Docker / Helm |
+
+## Other Install Options
+
+`npx leaktap@0.4.3` ships prebuilt binaries for macOS, Linux, and Windows, and `brew install vssinghh/tap/leaktap` covers macOS and Linux. You can also build from source or verify a release binary directly:
 
 Cargo:
 
@@ -42,7 +54,7 @@ Cargo:
 cargo install --git https://github.com/vssinghh/leaktap --tag v0.4.3 --locked
 ```
 
-Shell installer (macOS and Linux; inspect the script first):
+Shell installer (macOS and Linux, inspect the script first):
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/vssinghh/leaktap/v0.4.3/install.sh

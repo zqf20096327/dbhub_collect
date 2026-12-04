@@ -3,45 +3,49 @@
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo/wardroom-header-dark.svg">
     <img src="assets/logo/wardroom-header-light.svg" alt="Wardroom" width="624">
   </picture>
-  <h2 align="center">Newsgroups deserve a modern home.</h2>
+  <h1 align="center">Newsgroups deserve a modern home.</h1>
 </div>
 
-Newsgroups are among the oldest places for discussion on the internet, and they are still alive: open, decentralized and owned by no single company. But the software for reading them is fading. Many newsreaders are no longer maintained, and few feel at home on today's web.
+## What is Wardroom?
 
-Wardroom is built to keep newsgroups alive. It is a free, open-source, self-hosted newsreader with a modern reading experience: threads shown as conversations, a clean interface in your browser, and decades of discussions within reach. It runs as a single Docker container.
+Wardroom is a free, open-source newsreader for text newsgroups. It runs self-hosted, as one Docker container that you open in your browser, or as an app on Windows 11 in a window of its own. Threads are shown as conversations, and the articles you read are stored locally.
 
-Wardroom works with any server that speaks NNTP, the newsgroup protocol. That can be a Usenet provider, or a standalone news server that is not part of Usenet, such as one run by a project, a company or yourself.
+Wardroom works with any server that speaks NNTP, the newsgroup protocol. That can be a Usenet provider, or a standalone news server run by a project, a company or yourself. It does not download binaries or attachments.
 
-Wardroom is made for text discussions. It does not download binaries or attachments.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/thread-dark.webp">
+    <img src="docs/images/thread-light.webp" width="800" alt="A discussion in Wardroom, shown as a conversation">
+  </picture>
+</p>
 
-### Digital archaeology
+### Jump to a date
 
-Newsgroups hold decades of conversation. Pick any date and read a group as it was back then: the first debates about a new language, forgotten announcements, threads that shaped a community. Wardroom finds the right place on the server in seconds, without downloading everything in between, so a discussion from twenty years ago is as close as today's.
+Newsgroups hold decades of discussions. Pick any day, and Wardroom shows the group as it was then. It finds the right place on the server in seconds, without downloading everything in between.
 
-### Find the groups that are still alive
+### Sort groups by activity
 
-A server can offer tens of thousands of groups, and many of them went quiet long ago. Sort the groups by activity, and Wardroom shows how many articles each one gets per day. The lively ones come first, so you see at a glance where people still talk.
+A server can offer tens of thousands of groups, and many of them went quiet long ago. Wardroom shows how many articles each group gets per day and can sort the list by it, so you see where people still talk.
 
-### And everything else you need
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/discover-dark.webp">
+    <img src="docs/images/discover-light.webp" width="800" alt="The discover view: the groups of the server, sorted by activity">
+  </picture>
+</p>
 
-- **Threaded discussions:** articles are grouped into threads and shown as a conversation.
-- **Subscriptions:** search the groups your server offers, subscribe to the ones you like and see unread counts.
-- **Posting:** start new threads and reply to articles, in one group or in several.
-- **Local cache:** synchronized articles are stored locally, so reading is fast.
-- **Search:** find words and phrases in the articles Wardroom has stored, in one group or in all.
-- **Classic view:** read a group as a compact list of subjects with a reading pane, on the right or at the bottom.
-- **Ignoring:** hide authors, threads, groups and words in subjects you do not want to see.
-- **Light and dark theme, phone and keyboard:** Wardroom follows the theme of your system, works on a narrow screen and can be used with keyboard shortcuts.
+### Other features
+
+- **Threads:** articles are grouped into threads and shown as a conversation.
+- **Subscriptions:** search the groups of your server, subscribe to them and see unread counts.
+- **Posting:** start discussions and reply, in one group or in several.
+- **Search:** full-text search in the stored articles, in one group or in all.
+- **Classic view:** a compact list of subjects with a reading pane, beside the list or below it.
+- **Ignoring:** hide authors, threads, groups and words in subjects.
+- **Local cache:** synchronized articles are stored locally, with a size limit.
+- **Light and dark theme, phone and keyboard:** Wardroom follows the theme of your system, fits a narrow screen and has keyboard shortcuts.
 - **Two-factor authentication:** protect the login with a code from an authenticator app.
-- **Simple to run:** one container, one data directory, one owner account, one NNTP server.
-
-<p align="center">
-  <img src="docs/images/discover-groups.png" width="800" alt="The discover view: the groups of the server, sorted by activity">
-</p>
-
-<p align="center">
-  <img src="docs/images/discussion.png" width="800" alt="A discussion opened as a conversation">
-</p>
+- **Simple to run:** one container, one data directory, one owner account, one news server.
 
 ## Quick install
 
@@ -83,10 +87,23 @@ On the first start, a wizard asks for two things: a username and password for yo
 | `ports` | Wardroom listens on port 8119. To use another port on the host, change the left number, for example `"9000:8119"`. |
 | `./config:/config` | The data directory. It holds the database, the encryption key and automatic backups. |
 
+## Install on Windows
+
+On Windows 11, Wardroom also runs as an app, without Docker. It opens in a window of its own and keeps your groups up to date from the notification area.
+
+```
+winget install stekhub.Wardroom
+```
+
+Or download `Wardroom-….msi` from the [latest release](https://github.com/stekhub/wardroom/releases/latest) and open it. The installer needs no administrator rights. Then open Wardroom from the Start menu; the same wizard asks for your account and your NNTP server.
+
+The user guide has more: [Wardroom on Windows](docs/user-guide.md#wardroom-on-windows).
+
 ## Documentation
 
 The [user guide](docs/user-guide.md) covers everything beyond the quick install:
 
+- [Wardroom on Windows](docs/user-guide.md#wardroom-on-windows): installing, updating, where the data is
 - [Backups and updates](docs/user-guide.md#backups-and-updates)
 - [Troubleshooting](docs/user-guide.md#troubleshooting): forgotten password, lost key file, more detail in the log
 - [Advanced: keeping the encryption key outside the data directory](docs/user-guide.md#advanced-keeping-the-encryption-key-outside-the-data-directory)

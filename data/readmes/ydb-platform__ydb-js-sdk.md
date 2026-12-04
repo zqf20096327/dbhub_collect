@@ -2,12 +2,14 @@
 
 [![Docs](https://ydb.js.org/)](https://ydb.js.org/)
 
-Modern, modular SDK for YDB in TypeScript/JavaScript. This branch carries compatible updates to v6. Follow [main](https://github.com/ydb-platform/ydb-js-sdk/tree/main) for v7 development.
+Modern, modular SDK for YDB in TypeScript/JavaScript. The `main` branch contains v7 development. For the stable SDK and its examples, see the [v6 branch](https://github.com/ydb-platform/ydb-js-sdk/tree/v6).
 
 - Type‑safe YQL queries with tagged templates
 - Automatic parameter binding and transactions
 - Rich value/type system with `@ydbjs/value`
 - Clear errors, retries, and diagnostics
+
+The v6 packages target ES2022. Compatibility with Node.js 20 (20.19 and later) is best effort. CI tests Node.js 22, 24 and 26.
 
 ## Other versions
 

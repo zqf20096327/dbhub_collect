@@ -155,7 +155,7 @@ also needs it, put [tasticsplitter](https://github.com/ogarcia/tasticsplitter)
 ### In a container
 
 Each release, and every push to master, builds an image, for amd64 and arm64:
-`latest` is the last release (`0.14.0`, `0.14` name them too), `master` the
+`latest` is the last release (`0.16.0`, `0.16` name them too), `master` the
 last commit. To try it on your own machine:
 
 ```sh
@@ -274,6 +274,35 @@ location / {
 
 meshctl warns at startup when it listens beyond this machine without a token.
 
+### A radio's log
+
+A Meshtastic radio on Wi-Fi or Ethernet can send its own log, what its
+firmware tells of what it does, by syslog: turned on from its settings
+(Device, Log), meshctl sets the radio's syslog server to itself, and listens
+on a UDP port on every address, only while some radio sends it its log. A
+radio takes only one syslog server: the one it had, meshctl keeps, passes
+on to it whatever comes, and puts back once turned off.
+
+The port is `5514`, unless something else has it: then any free, and the
+one the radios were told, the next time, so that they need not be set
+again; should it change, meshctl sets them again, which restarts them.
+Given one, in `MESHCTL_SYSLOG_PORT`, meshctl keeps to it: while something
+else has it, the panel says so, and meshctl tries again every so often.
+
+meshctl tells the radio the address of its own on the way to it. Behind a
+container's or a router's NAT, that is not the one the radio reaches: give
+that one in `MESHCTL_SYSLOG_HOST`, the port too if it is not the same,
+`host:port`. Give the port, as the container's image does, `5514`, and
+publish it: `-p 5514:5514/udp`.
+
+A radio plugged in, by serial or USB, sends it on its cable instead: meshctl
+turns its debug logs on, in its security settings, and back as they were
+once turned off. By Bluetooth, in the apps, the same: it comes on a
+characteristic of its own. Either way for now only, without saving it,
+which the firmware restarts for: as the radio starts again, meshctl turns
+them on again. Plugged in, what it says as it starts, on its console until
+meshctl speaks to it, comes too.
+
 ## Using it
 
 The [guide](https://meshctl.ogarcia.me/guide.html) tells what the panel does
@@ -344,6 +373,6 @@ cargo run -p meshctl-fakes --bin fake-meshcore -- [--config <file>] [port] [api 
 Translations are in `locales/`, one JSON file per language in each of its
 catalogs: the interface's, the radios' codes and the settings, what the
 daemon and the desktop app say, and the command line's. English is the
-reference, with Spanish and Galician beside it, Galician a first draft that
-those who speak it are welcome to put right. `locales/README.md` says how to
-correct a text or add a language.
+reference, with Spanish, Galician and Portuguese (Portugal's) beside it,
+Galician and Portuguese first drafts that those who speak them are welcome to
+put right. `locales/README.md` says how to correct a text or add a language.

@@ -8,6 +8,7 @@
   <a href="https://hub.docker.com/r/richarvey/omnimem"><img src="https://img.shields.io/docker/pulls/richarvey/omnimem" alt="Docker pulls"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-green" alt="MIT licence"></a>
   <a href="https://code.squarecows.com/ric/omnimem/actions?workflow=checks.yml"><img src="https://code.squarecows.com/ric/omnimem/raw/branch/badges/coverage-v7.svg" alt="Test coverage"></a>
+  <a href="https://glama.ai/mcp/servers/richarvey/OmniMem"><img src="https://glama.ai/mcp/servers/richarvey/OmniMem/badges/score.svg" alt="OmniMem MCP server – quality and maintenance score on Glama"></a>
 </p>
 
 <p align="center"><sub><a href="https://omnimem.org">omnimem.org</a> · Developed on <a href="https://code.squarecows.com/ric/omnimem">Squarecows</a>, mirrored to <a href="https://github.com/richarvey/OmniMem">GitHub</a> · <a href="https://github.com/richarvey/OmniMem/issues">Issues on GitHub</a></sub></p>
@@ -30,6 +31,12 @@ claude> answer the settings form with a 303 redirect
 ```
 
 That warning came from memory, not luck. A mistake you've already paid for doesn't get to charge you twice.
+
+<p align="center">
+  <a href="https://omnimem.org/#results"><img src="docs/images/omnimem-dead-end-side-by-side.gif" alt="Claude Code doing the same task twice, side by side. On its own it follows the TODO onto a crate that fails its tests and starts again: 89 seconds and 721k tokens. With OmniMem the edit is stopped with what was tried before and what worked: 54 seconds and 482k tokens." width="820"></a>
+</p>
+
+One task, run twice: a recorded pair from the [dead-end benchmark](scripts/benchmarking/README.md), replayed at 3×. Both finish the job, and only one of them spends 32 seconds finding out the hard way.
 
 > [!NOTE]
 > OmniMem 7 is one app in place of the four containers 6.x ran. The installers for every platform are on the [releases page](https://github.com/richarvey/OmniMem/releases/latest). Upgrading from an earlier 7? See [Upgrading](docs/upgrading.md). Running 6.x? See [Coming from 6.x](#coming-from-6x): the 6.x Docker stack stays on the `v6.7.x` branch, and its one-line installer still works.
@@ -62,7 +69,7 @@ Everything is on the [releases page](https://github.com/richarvey/OmniMem/releas
 | Where | Download | What you get |
 |---|---|---|
 | Windows 10 and 11 (x64) | `OmniMem-<version>-x64.msi` | The tray app, installed for you alone with no administrator needed. Not signed yet, so SmartScreen asks first: **More info**, then **Run anyway** |
-| macOS 13.4 or later (Apple silicon) | `OmniMem-<version>-arm64.dmg` | The menu bar app: drag it to Applications. There's no Intel build. `omnimem-<version>-macos-arm64.tar.gz` is the bare binary |
+| macOS 13.4 or later (Apple silicon) | `OmniMem-<version>-arm64.dmg` | The menu bar app: drag it to Applications, or skip the download with `brew install --cask richarvey/tap/omnimem`. There's no Intel build. `omnimem-<version>-macos-arm64.tar.gz` is the bare binary |
 | Linux desktop (amd64, arm64) | `omnimem-desktop-<version>-linux-<arch>.flatpak` | The tray app with everything it needs: `flatpak install --user` the file. `omnimem-desktop-<version>-linux-<arch>.tar.gz` is the same app for systems without Flatpak, needing GTK 3 and libayatana-appindicator3 |
 | Linux server (amd64, arm64) | `omnimem_<version>_<arch>.deb`, `omnimem-<version>-1.<x86_64\|aarch64>.rpm` | The headless server as the `omnimem` systemd service, configured in `/etc/omnimem/omnimem.env`, with its data in `/var/lib/omnimem`. `omnimem-<version>-linux-<arch>.tar.gz` has an `install.sh` for other distributions |
 | Docker (amd64, arm64) | `richarvey/omnimem:<version>` | The same server as a container, with one `/data` volume. See [the Docker guide](guides/docker.md) |

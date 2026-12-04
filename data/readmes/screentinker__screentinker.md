@@ -217,6 +217,9 @@ Schema migrations run automatically on first boot — no manual migration comman
 | `SELF_HOSTED` | First user gets all features unlocked | `false` |
 | `OUTBOUND_ALLOW_HOSTS` | Hosts, `*.suffixes`, IPs or CIDRs that calendars, data sources, webhooks, OIDC and AI may reach on a private network (refused by default). Cloud metadata stays blocked. See [Outbound requests](docs/outbound-requests.md). | _(none)_ |
 | `OUTBOUND_ALLOW_PRIVATE` | Open every private-network range at once (single-tenant installs) | `false` |
+| `AI_TIMEOUT_SCALE` | Multiplies the AI timeouts (sign and image generation, Test, model discovery; speech-to-text can only be shortened, never lengthened past 10 minutes) for workspaces that have not chosen an **AI model speed** in Settings > AI. A number, clamped to `0.5`..`6`; `2` or `3` suits a model running on a CPU. Only this variable can go below 1. A reverse proxy's own read timeout still applies. See [AI timeouts](docs/ai-settings.md#timeouts). | `1` |
+| `AI_NODE_ID` | This server's identity for background AI jobs (a restart fails only its own unfinished jobs). Unset: an id generated once into `DATA_DIR/ai-jobs/node-id`. Set a distinct value per process only if several processes share one `DATA_DIR`. See [Background generation](docs/ai-settings.md#background-generation). | _(generated)_ |
+| `AI_JOBS_DIR` | Where background AI jobs keep the Designer's generated pictures (deleted an hour after each job) and the `node-id` file. Use a dedicated folder, not one under the uploads or content folders. Not served by any route. | `DATA_DIR/ai-jobs` |
 | `HIDE_BILLING` | Hide the Subscription nav item + billing view; `#/billing` redirects to the dashboard (UI-only, opt-in) | `false` |
 | `DISABLE_REGISTRATION` | Block new account creation (including OAuth auto-signup). First-user setup on an empty DB is still allowed. | `false` |
 | `DISABLE_HOMEPAGE` | Redirect `/` to `/app` instead of serving the marketing landing page. For internal-only self-hosted deployments. | `false` |
@@ -407,7 +410,8 @@ ports, and the WebRTC/TURN/Cloudflare gotchas are in
 | `LIVE_VIDEO_ENABLED` | Master switch for live video. Also enable per workspace + per device. | `false` |
 | `TALK_ENABLED` | Master switch for Talk (voice intercom / PA). Then enable per organization under Admin → Organizations. | `false` |
 | `GO2RTC_URL` | The sidecar's API, reached over the compose network only (never exposed to the browser). | `http://go2rtc:1984` |
-| `GO2RTC_API_TOKEN` | Shared secret if you protect go2rtc's API; must match `go2rtc.yaml`. | _(none)_ |
+| `GO2RTC_API_USERNAME` / `GO2RTC_API_PASSWORD` | go2rtc's API login (HTTP basic); must match `api.username` / `api.password` in `go2rtc.yaml`. ScreenTinker warns at boot if go2rtc answers without it. | _(none)_ |
+| `GO2RTC_API_TOKEN` | **Deprecated, protected nothing:** go2rtc has no token setting. Read as the password only when `GO2RTC_API_USERNAME` is set. | _(none)_ |
 | `GO2RTC_STUN_URLS` | Comma-separated STUN servers; a public STUN helps most NATs. | `stun:stun.l.google.com:19302` |
 | `GO2RTC_TURN_URL` / `_USER` / `_PASS` | TURN relay, only needed when UDP 8555 and host candidates are both unreachable. | _(none)_ |
 

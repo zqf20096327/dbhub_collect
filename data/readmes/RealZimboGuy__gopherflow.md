@@ -20,7 +20,7 @@
 Write workflows as plain Go structs. Every state transition is persisted to a database you already run — Postgres, MySQL or SQLite — so workflows survive restarts, crashes and deploys, and resume from where they stopped. The engine, the REST API and the web console are a library you import into your own binary: no control-plane cluster, no broker, no sidecar, no separate worker fleet to operate.
 
 ```
-go get github.com/RealZimboGuy/gopherflow@v1.10.1
+go get github.com/RealZimboGuy/gopherflow@v1.13.0
 ```
 
 ## Why GopherFlow
@@ -76,12 +76,21 @@ This starts the demo application with a SQLite database, there are two workflows
         -e GFLOW_DATABASE_TYPE=SQLLITE \
         -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \
         -v gflow-data:/data \
-        juliangpurse/gopherflow:1.10.1
+        juliangpurse/gopherflow:1.13.0
 
 Access the web console at http://localhost:8080/
 
     Username : admin
     Password : admin
+
+Change the password from **Change password** in the sidebar. Every user can
+change their own password there (it asks for the current one); an admin can
+also set any user's password on the Edit User page.
+
+The session cookie is marked `Secure` when the console is served over HTTPS or
+behind a proxy that sends `X-Forwarded-Proto: https`, and left off for plain
+HTTP such as localhost. Set `GFLOW_WEB_COOKIE_SECURE` to `true` or `false` to
+force it either way (default `auto`).
 
 The database lives in the named volume `gflow-data`, which survives `docker rm`
 and can be removed with `docker volume rm gflow-data`.
@@ -95,7 +104,7 @@ your account is not writable by the container unless you say who to run as:
         -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \
         -v "$(pwd):/data" \
         --user $(id -u):$(id -g) \
-        juliangpurse/gopherflow:1.10.1
+        juliangpurse/gopherflow:1.13.0
 
 ### Postgres quickstart (docker compose)
 
@@ -319,11 +328,67 @@ state variable from the console or the API, the `LOG` action added to that
 workflow names the user, for example `User admin manually changed state to
 Init`. A request made with an API key is named after the key's user.
 
+A manual state change is refused while a worker holds the workflow. If its
+status is `SCHEDULED` or `EXECUTING`, the API answers `409` with `workflow is
+executing, try again`; the worker would otherwise overwrite the change when it
+finished.
+
 **Upgrading.** The release adds migration 000006, which adds a `role` column to
 `users`. Every existing user, including the seeded `admin`, becomes an Admin, so
 nothing changes for them until you set someone to Read only. On Postgres the
 migration also moves the `users` id sequence past the seeded admin, which fixes
 a duplicate key error when creating the first user on a fresh database.
+
+### Recovery
+
+Two background checks put a stranded workflow back in the queue. Both mark it
+with a `REPAIRED` action, and both mean the state it was in runs again, so a
+state must tolerate being run twice.
+
+- **A node died.** Every node looks for workflows held by an executor that has
+  stopped heartbeating and re-queues them. Tune with
+  `GFLOW_ENGINE_STUCK_WORKFLOWS_INTERVAL` (default `60s`) and
+  `GFLOW_ENGINE_STUCK_WORKFLOWS_REPAIR_AFTER_MINUTES` (default `5`).
+- **A write failed on a live node.** If a database statement fails part-way
+  through a run, the row still names the node although nothing is running it.
+  Each node knows what it has in flight, so it releases any workflow it holds on
+  paper but is not running. Tune with `GFLOW_ENGINE_ORPHAN_WORKFLOWS_INTERVAL`
+  (default `60s`) and `GFLOW_ENGINE_ORPHAN_WORKFLOWS_RELEASE_AFTER` (default
+  `5m`, how long the row must be untouched). A long-running state is never
+  released by this check, however long it takes.
+
+**Stopping a node.** When the context passed to `app.Run` is cancelled, the node stops claiming work, lets each
+running workflow finish its current state and save the result, and hands back
+every workflow it had claimed but not started, so other nodes pick those up at
+once instead of after the repair delay. `Run` returns once that is done and the
+database is closed. A state still running after `GFLOW_ENGINE_SHUTDOWN_TIMEOUT`
+(default `30s`) is left for the repair service. Give your container a stop
+grace period a little longer than this timeout. Go does not cancel the context
+on `SIGTERM` by itself: create it with `signal.NotifyContext(ctx, os.Interrupt,
+syscall.SIGTERM)` as in the [main function](#main-function) example. The
+`gopherflow` binary and Docker image already do.
+
+A node skips workflows whose type it has not registered and leaves them for a
+node that has, so nodes running different versions can share a database during
+a rolling deploy.
+
+**Upgrading to 1.13.** Migrations `000007` and `000008` run on start-up.
+`000007` makes `external_id` unique: where two live workflows already share an
+external id, every one but the oldest is renamed `<id>#dup-<workflow id>`
+(nothing is deleted). On MySQL the column becomes `VARCHAR(512)` and the
+comparison follows the table collation, so ids that differ only in case or
+accents count as duplicates; the `ALTER` copies the table, so allow time on a
+large install. Two behaviours change: a `NextExecutionOffset` the engine cannot
+read now ends the workflow in `ERROR` instead of being guessed as minutes
+(every form 1.12 scheduled correctly, such as `"5 mins"`, `"1 hour, 30
+minutes"` or `"1h30m"`, still works); and `app.Run` now returns only after the
+node has drained (see "Stopping a node").
+
+**Upgrading to 1.11.** There is no migration. Three behaviours change: a state
+that returns `(nil, err)` is now retried like any other error (it used to end the
+workflow in `ERROR`); a manual state change on a running workflow answers `409`
+instead of being silently overwritten; and a lost claim between nodes no longer
+writes a `LOCK_FAILED` action.
 
 ## REST API
 
@@ -343,6 +408,7 @@ GopherFlow provides a REST API for programmatic interaction with workflows. A Po
 7. **Update State and Wait** - `POST /api/workflows/{id}/stateAndWait` - Update a workflow's state and wait for it to reach specific states (`{id}` may be the numeric ID or the external ID)
 8. **Get Executors** - `GET /api/executors` - The 20 most recently active nodes with their group, worker count, queue capacity, version and the busy workers and queue depth from their last heartbeat
 9. **Restore Archived Workflow** - `POST /api/workflows/{id}/restore` - Move an archived workflow (and any archived parent) back to the live tables
+10. **Signal Workflow** - `POST /api/workflows/{id}/signal` - Send a signal (`{"name": "approve", "payload": {"approved": "yes"}, "state": "Approved"}`) to a workflow; answers 202 with `{"signalId": ...}`. See [Signals](#signals)
 
 To use the Postman collection:
 1. Import the collection into Postman
@@ -416,7 +482,7 @@ refer to the example application:  https://github.com/RealZimboGuy/gopherflow-ex
 
 ### Specific details
 
-    go get github.com/RealZimboGuy/gopherflow@v1.10.1
+    go get github.com/RealZimboGuy/gopherflow@v1.13.0
 
 a struct that extends the base 
 ```go
@@ -559,6 +625,9 @@ package main
 import (
 	"context"
 	"log/slog"
+	"os"
+	"os/signal"
+	"syscall"
 
 	"github.com/RealZimboGuy/gopherflow/pkg/gopherflow"
 	"github.com/RealZimboGuy/gopherflow/pkg/gopherflow/core"
@@ -567,7 +636,10 @@ import (
 )
 
 func main() {
-	ctx := context.Background()
+	// Cancel on Ctrl-C or SIGTERM so a deploy stops the node gracefully
+	// (see "Stopping a node").
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
 	// Use your own logger setup, or this default one built on slog.
 	gopherflow.SetupLogger(slog.LevelInfo)
@@ -587,6 +659,74 @@ func main() {
 	}
 }
 ```
+
+### Starting a workflow from Go
+
+`app.StartWorkflow` creates a workflow the same way `POST /api/workflows` does,
+without going over HTTP, and wakes the engine so it runs straight away. It is
+idempotent on the external id: calling it again with the same `ExternalID`
+returns the existing workflow's id and creates nothing.
+
+```go
+id, err := app.StartWorkflow(ctx, models.CreateWorkflowRequest{
+	ExternalID:    "order-1234",
+	ExecutorGroup: "default",
+	WorkflowType:  "GetIpWorkflow",
+	BusinessKey:   "order-1234",
+	StateVars:     map[string]string{"customer": "42"},
+	// Optional: NextActivation (a time) or NextActivationOffset ("2 hours", "1 day").
+})
+var invalid *gopherflow.InvalidCreateError
+if errors.As(err, &invalid) {
+	// a missing field, an unknown workflow type or an unreadable offset
+}
+```
+
+Call it any time after `gopherflow.Setup`; the workflow runs once `app.Run` is
+running.
+
+### Signals
+
+A signal hands a waiting workflow some data, and optionally a new state,
+from outside: an approval, a webhook, a payment confirmation. Send one with
+`POST /api/workflows/{id}/signal` (admin; `{id}` may be the numeric or the
+external id) or from Go:
+
+```go
+signalID, err := app.Signal(ctx, workflowID, models.SignalRequest{
+	Name:    "approve",
+	Payload: map[string]string{"approved": "yes", "approver": "dana"},
+	State:   "", // optional: a state of the workflow to move to
+})
+```
+
+At the start of the workflow's next run the engine:
+
+- merges each pending signal's `payload` into the state variables, oldest
+  first, so a later signal wins over an earlier one;
+- sets the state variable `lastSignal` to the last signal's name;
+- moves the workflow to the last non-empty `state` given;
+- writes a `SIGNAL` entry per signal to the workflow's history.
+
+A waiting workflow is made due at once. A signal sent while the workflow is
+running is not lost: it is delivered as soon as that run ends, even if the
+run scheduled the next one hours away. So a state that waits for a signal can
+use a long offset as a safety net:
+
+```go
+func (w *OrderWorkflow) AwaitApproval(ctx context.Context) (*models.NextState, error) {
+	if w.StateVariables["approved"] == "yes" {
+		return &models.NextState{Name: "Ship"}, nil
+	}
+	return &models.NextState{Name: "AwaitApproval", NextExecutionOffset: "1 day"}, nil
+}
+```
+
+The API answers 400 for a signal without a name or with a state the workflow
+does not have, 404 for an unknown workflow and 409 for one that has ended
+(`FINISHED`, `FAILED` or `ERROR`). From Go these are an
+`*gopherflow.InvalidSignalError`, `gopherflow.ErrWorkflowNotFound` and
+`gopherflow.ErrWorkflowEnded`.
 
 ### Example: Spawning Children
 
@@ -615,29 +755,23 @@ func (w *MyParentWorkflow) SpawnChildren(ctx context.Context) (*models.NextState
 
 ### Example: Waiting for Children
 
+`WaitForChildren(onDone, onFailed, recheck)` on the embedded `core.BaseWorkflow`
+does the fan-in for you. While any child is still running it keeps the parent
+in its current state and runs it again after `recheck`. When every child has
+ended it moves to `onFailed` if any child ended `FAILED` or `ERROR` (and
+`onFailed` is not empty), otherwise to `onDone`.
+
 ```go
 func (w *MyParentWorkflow) WaitForChildren(ctx context.Context) (*models.NextState, error) {
-    children, err := w.GetChildWorkflows(ctx)
-    if err != nil {
-        return nil, err
-    }
-
-    allComplete := true
-    for _, child := range children {
-        if child.Status != models.WorkflowStatusFinished {
-            allComplete = false
-            break
-        }
-    }
-
-    if !allComplete {
-        // Wait and check again later
-        return &models.NextState{
-            Name:                "WaitForChildren",
-            NextExecutionOffset: "1 minute",
-        }, nil
-    }
-
-    return &models.NextState{Name: "Finish"}, nil
+    return w.BaseWorkflow.WaitForChildren("Finish", "HandleFailure", "10 minutes"), nil
 }
 ```
+
+The waiting state must list itself, `onDone` and `onFailed` in
+`StateTransitions` (for example `"WaitForChildren": {"WaitForChildren", "Finish", "HandleFailure"}`).
+
+The engine wakes the parent as soon as a child ends (`FINISHED`, `FAILED` or
+`ERROR`), including a child that ends while the parent is still running, so
+`recheck` is only a safety net and children do not need a state that sets
+`WakeParent`. `ChildrenStatus()` returns the counts (total, active, finished,
+failed and the failed ids) if you want to decide for yourself.

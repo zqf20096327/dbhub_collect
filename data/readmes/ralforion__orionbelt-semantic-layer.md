@@ -469,7 +469,7 @@ Also works with Copilot, Cursor, and Windsurf. See the [MCP repo](https://github
 | **Same answer on every engine** | Pinned and executed (`x/0`, rounding, NULLs, JSON) | Inherits engine semantics | Inherits engine semantics | Partly normalized: `greatest` / `least` NULL if any argument is, `round` half away from zero, `length` in characters; `x / 0` is left to the engine (`inf` on DuckDB), and "perfect compatibility across all dialects for all functions is not guaranteed" |
 | **Lineage** | Per artefact and per query, down to columns and the joins chosen | Catalog DAG of semantic models and metrics; no per-query lineage | Cube Cloud Metadata API: lineage from cubes and members to source tables, with database names and SQL expressions, for catalog integrations; no per-query lineage | None documented |
 | **Interchange** | Apache Ossie both ways; the model as RDF with SPARQL | No | Apache Ossie import and export through the Cube CLI and Platform API (Oct 2026; the CLI is in preview, access via Cube support) | No |
-| **Business meaning in the model** | Rules compiled to the query that reports their findings; SKOS links to an external ontology | Column-level data tests; free-form `meta` | Free-form `meta` (`ai_context`) | Annotations, uninterpreted |
+| **Business meaning in the model** | Rules compiled to the query that reports their findings; typed links to schema.org, FIBO or your own glossary (SKOS, with provenance), checked at load | Column-level data tests; free-form `meta` | Free-form `meta` (`ai_context`) | Annotations, uninterpreted |
 
 Full, two-sided comparisons, including where each of these tools is ahead: [dbt](https://ralforion.com/orionbelt-semantic-layer/comparison/dbt/), [Cube](https://ralforion.com/orionbelt-semantic-layer/comparison/cube/), [Malloy](https://ralforion.com/orionbelt-semantic-layer/comparison/malloy/), [LookML](https://ralforion.com/orionbelt-semantic-layer/comparison/lookml/), [AtScale](https://ralforion.com/orionbelt-semantic-layer/comparison/atscale/).
 
@@ -480,10 +480,11 @@ Full, two-sided comparisons, including where each of these tools is ahead: [dbt]
 ### Semantic Modeling
 
 - **OBML Format** — YAML-based semantic models with data objects, dimensions, measures, metrics, and joins
+- **[Ontology Links to schema.org, FIBO and your own glossary](https://ralforion.com/orionbelt-semantic-layer/guide/concept-mappings/)**: the model, data objects, dimensions, measures, metrics and rules link to the concepts your organisation already governs, each as a typed SKOS relation (`exact`, `close`, `broader`, `narrower`, `related`) with provenance (`justification`, `source`, `ontologyVersion`, `confidence`). Structured context rather than free-text notes: an undeclared prefix, a malformed IRI or two conflicting relations fail the model load with the YAML line. Agents look links up over REST (`/concept-mappings`, `/namespaces`, and the `/unmapped` gap list), MCP (`find_concept_mappings`) and SPARQL; the compiled SQL never changes
 - **Cross-Schema Queries** — model data objects across multiple databases and schemas in a single model
 - **Static Model Filters** — mandatory WHERE conditions baked into the model, auto-applied with join extension
 - **Business Rules** — declarative `rules` over dimensions, measures and metrics (classification, eligibility, validation, constraint) without SQL; compiled to the query that reports their findings, tested one at a time or all at once into a report, listed and evaluated from the UI's Business Rules tab
-- **OBSL Graph & SPARQL** — RDF graph export and read-only SPARQL querying for every loaded model; external concept mappings link data objects, dimensions, measures and metrics to a business ontology (FIBO, schema.org, a corporate glossary) as SKOS matches
+- **OBSL Graph & SPARQL**: RDF graph export and read-only SPARQL querying for every loaded model, ontology links included as `skos:*Match` triples
 - **OSI Interoperability** — bidirectional conversion between OBML and the Open Semantic Interchange format, now developed as [Apache Ossie (incubating)](https://github.com/apache/ossie)
 
 ### SQL Compilation
@@ -521,7 +522,7 @@ Full, two-sided comparisons, including where each of these tools is ahead: [dbt]
 
 - **Source-level freshness contracts** — declare `refresh:` blocks on `dataObject` entries (interval / heartbeat / static); the cache derives query TTLs from the contracts of the physical tables a query touched, not from caller guesses
 - **Heartbeat invalidation** — one `POST /v1/heartbeat` to a physical table invalidates every cached query that depends on it, across every dataObject and session
-- **DuckDB metadata + Parquet results** — file-backed cache with type-precise serialization, lazy expiration, LRU capacity sweep; opt-in via `CACHE_BACKEND=file`
+- **DuckDB metadata + Arrow IPC results** — file-backed cache with type-precise serialization, lazy expiration, LRU capacity sweep; opt-in via `CACHE_BACKEND=file`
 - **Inverts the Cube/dbt/Looker pattern** — contracts live on the source, not the semantic abstraction; one source of truth across every cube/explore/saved query reading the table
 
 ### Developer Experience
@@ -783,15 +784,15 @@ nothing about whether that action belongs in this repo at all.
 
 ## License
 
-Copyright © 2026 [RALFORION d.o.o.](https://ralforion.com)
+Copyright © 2025-2026 [RALFORION d.o.o.](https://ralforion.com)
 
 OrionBelt® is a registered trademark of RALFORION d.o.o.
 
-Licensed under the [Business Source License 1.1](LICENSE) (SPDX: `BUSL-1.1`). The Licensed Work will convert to Apache License 2.0 on 2030-03-16.
+Licensed under the [Business Source License 1.1](LICENSE) (SPDX: `BUSL-1.1`). Each version converts to the Apache License 2.0 four years after its first public release; versions up to 3.2.0, released with a fixed Change Date, convert on 2030-03-16 at the latest.
 
 Third-party works redistributed by OrionBelt, and their terms, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-By contributing to this project, you agree to the [Contributor License Agreement](CLA.md).
+By contributing to this project, you agree to the [Contributor License Agreement](CLA.md). See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
 For commercial licensing inquiries, contact: licensing@ralforion.com
 

@@ -3,13 +3,14 @@
 [![CI](https://github.com/pug-sh/pug/actions/workflows/ci.yaml/badge.svg)](https://github.com/pug-sh/pug/actions/workflows/ci.yaml)
 [![codecov](https://codecov.io/gh/pug-sh/pug/branch/main/graph/badge.svg)](https://codecov.io/gh/pug-sh/pug)
 [![Discord](https://img.shields.io/badge/Discord-Join%20chat-5865F2?logo=discord&logoColor=white)](https://discord.gg/kDNHDWcBHP)
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
 
 Pug is an open-source product analytics platform. Capture events, identify the
 people behind them, and explore behavior through funnels, retention, trends,
 segmentation, and user-flow analysis, all surfaced on customizable dashboards.
 
-Built in Go on PostgreSQL, ClickHouse, and NATS, with SDKs for web, mobile, and
-server:
+Built in Go on PostgreSQL, ClickHouse, NATS, and Dragonfly, with SDKs for web,
+mobile, and server:
 
 <table>
   <tr>
@@ -149,6 +150,7 @@ steps for each client are in the [MCP docs](https://docs.pug.sh/mcp/).
 - **PostgreSQL**: relational store (orgs, projects, dashboards, auth)
 - **ClickHouse**: analytical store for events, insights, and profiles
 - **NATS**: messaging backbone for the ingestion and worker pipelines
+- **Dragonfly** (or any Redis 7+): caches, the cookieless salt, and session stitching, kept off disk
 
 ## Self-hosting
 

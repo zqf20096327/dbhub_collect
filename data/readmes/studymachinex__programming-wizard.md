@@ -2,7 +2,7 @@
 
 **Plataforma local e open source de estudos de engenharia de software, em português.**
 
-Trilhas de Java, exercícios, revisão espaçada, capstones de portfólio e desafios
+Trilhas de Java, Python e IA aplicada, exercícios, revisão espaçada, capstones de portfólio e desafios
 “Build your own X” (“construa do zero”) — tudo rodando na sua máquina, com o seu
 PostgreSQL e sem login.
 
@@ -13,7 +13,7 @@ PostgreSQL e sem login.
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > **English:** Programming Wizard is a local-first, open-source study platform for
-> software engineering. It includes guided Java tracks, exercises, spaced repetition,
+> software engineering. It includes guided Java and applied AI tracks, exercises, spaced repetition,
 > portfolio capstones and a local build-your-own-X challenge runner. The learning
 > content is in Portuguese. See [Como rodar](#como-rodar) to run it locally.
 
@@ -53,22 +53,26 @@ aplicação não envia seus dados para nenhum serviço externo.
 
 | Conteúdo | Quantidade |
 |---|---:|
-| Trilhas | 13 |
-| Módulos | 70 |
-| Aulas em markdown | 235 |
-| Exercícios Java com JUnit 5 | 36 |
-| Problemas externos curados | 147 |
-| Capstones de portfólio | 13 |
+| Trilhas | 18 |
+| Módulos | 119 |
+| Aulas em markdown | 430 |
+| Exercícios corrigidos por testes | 446 (224 em Python, 142 em Java, 80 em SQL) |
+| Atividades de código dentro das aulas | 191 |
+| Laboratórios de IA com modelo local | 9 |
+| Problemas externos curados | 485 |
+| Capstones de portfólio | 16 |
 | Desafios de construção mapeados | 12 |
 | Stages de desafios | 425 |
 
 ## Destaques
 
-- **Trilhas guiadas** — 13 trilhas com ementa, aulas, quizzes, takeaways e notas pessoais.
-- **Exercícios Java** — editor com enunciado, dicas progressivas, testes JUnit 5 e solução comentada.
+- **Trilhas guiadas** — 18 trilhas com ementa, aulas, quizzes, takeaways e notas pessoais.
+- **Exercícios em Java, Python e SQL** — editor com enunciado, dicas progressivas, testes automáticos e solução comentada.
+- **AI Engineering** — trilha de 17 módulos (Python, matemática e ML, LLMs, agentes, RAG, avaliação, segurança, produção)
+  com 224 exercícios determinísticos e 9 laboratórios que rodam um modelo de verdade na sua máquina com o Ollama.
 - **Revisão espaçada** — fila de revisão com intervalos e qualidade de resposta.
 - **Dashboard e progresso** — sequência de dias, meta diária, timer, heatmap e plano semanal.
-- **Capstones** — 13 projetos de portfólio com requisitos, stack e critérios de conclusão.
+- **Capstones** — 16 projetos de portfólio com requisitos, stack e critérios de conclusão.
 - **Desafios de construção locais** — catálogo de 12 desafios (425 stages), starter repo, instruções,
   runner real, remote git local e hook de submissão. **HTTP Server**, **Git**,
   **DNS Server**, **Tokenizer**, **SQLite**, **Claude Code**, **BitTorrent**, **Kafka**,
@@ -255,6 +259,10 @@ cache.
 | `npm run db:studio` | Abre o Prisma Studio |
 | `npm run seed` | Importa todo o conteúdo (idempotente) |
 | `npm run setup` | Sobe banco, aplica schema + índices e semeia |
+| `npm run ambiente` | Mostra o que da trilha AI Engineering está pronto (`-- instalar`, `-- instalar treino`, `-- remover treino`, `-- cancelar`) |
+| `npm run lab` | Lista os laboratórios de IA; `npm run lab -- <slug>` cria a sua pasta de trabalho |
+| `npm run lab:avaliar -- <slug>` | Avalia a sua solução com o modelo local e grava a nota |
+| `npm run lab:selftest` | Testa os laboratórios contra um servidor falso, sem Ollama |
 | `npm run validate:content` | Valida o conteúdo com Zod antes do seed |
 | `npm run check:exercises` | Roda exercícios e atividades no runner: a solução passa e o starter falha |
 | `npm run challenge:http` | Compila e valida a referência dos 14 stages do HTTP Server |
@@ -271,11 +279,32 @@ cache.
 | `npm run challenge:redis` | Compila e valida a referência dos 124 stages do Redis |
 | `npm run cc -- <cmd>` | CLI dos desafios: `start`, `task`, `test`, `submit`, `status`, `list`, `reset` |
 
+## Ambiente da trilha AI Engineering
+
+A trilha AI Engineering tem, no topo da página, o painel **Configurar ambiente**: um botão que instala o que ela
+precisa, sem caçar instalador. As aulas já podem ser lidas sem nada disso. Nada começa sem clique: antes de instalar,
+o painel mostra a lista do que será feito, o tamanho de cada download, o espaço livre e as licenças, e pede confirmação.
+O terminal faz o mesmo: `npm run ambiente` (estado), `npm run ambiente -- instalar` (essenciais),
+`npm run ambiente -- instalar treino` e `npm run ambiente -- remover treino`.
+
+| Passo | O que é | Tamanho |
+|---|---|---|
+| Python dos exercícios (essencial) | venv em `.runner/py` | 365 MB no disco |
+| Ollama (essencial) | programa que roda os modelos no seu computador | cerca de 2 GB de download no Windows, 3,4 GB instalado |
+| Modelos padrão (essencial) | `qwen3.5:4b-q4_K_M` (3,3 GB) e `embeddinggemma` (0,6 GB) | cerca de 3,9 GB |
+| `qwen3.5:4b-q8_0` (opcional) | só para o laboratório de quantizações | 5,2 GB |
+| Ambiente de treino (opcional) | venv `.runner/treino` com PyTorch (CUDA), para o laboratório de QLoRA; exige GPU NVIDIA com 6 GB ou mais | cerca de 2,2 GB de download (2,1 GB só do PyTorch), 3,8 GB no disco |
+
+No Windows o Ollama é instalado com o `winget`; no macOS, com o Homebrew, se houver. No Linux (ou sem gerenciador) o
+painel não roda script baixado nem pede senha de administrador: mostra o link e o comando oficiais para você rodar. O
+painel só existe em `localhost` e some com `CODE_RUNNER=off` ou quando o projeto roda hospedado. Com `OLLAMA_URL`
+apontando para outra máquina, ele só confere o servidor.
+
 ## Como usar a plataforma
 
 1. **Dashboard** (`/`) — sequência de dias, meta diária, próxima aula, revisões e timer.
 2. **Trilhas** (`/trilhas`) — ementa completa por módulo, com progresso por aula e exercício.
-3. **Aula** (`/trilhas/<trilha>/aulas/<aula>`) — texto, código Java, quiz, takeaways, notas
+3. **Aula** (`/trilhas/<trilha>/aulas/<aula>`) — texto, código, quiz, takeaways, notas
    e botão de conclusão. Nas trilhas de algoritmos, cada aula tem um visualizador e termina numa
    seção **Atividades**, com exercícios validados pelo runner e itens de autoavaliação.
 4. **Exercícios** (`/exercicios`) — editor Java com dicas, solução de referência e botão

@@ -225,28 +225,53 @@ for try await chunk in response.body {
 
 ### Generate database types
 
-`supabase gen types --lang swift` writes `@Table` structs for your schema. It runs the
-`supabase-typegen` executable, which ships with each supabase-swift release. The CLI reads your
-supabase-swift version from `Package.resolved` and downloads the matching build itself. You need
-to install it by hand only when the CLI cannot do that, for example without network access. It then
-uses the `supabase-typegen` it finds on your `PATH`. Install the build that matches the
+`supabase gen types --lang swift` writes `@Table` structs for your schema:
+
+```bash
+supabase gen types --lang swift --local > Sources/App/Database.swift
+```
+
+It runs the `supabase-typegen` executable from this repository. Supabase CLI 3.3.0 and later build
+it from supabase-swift's source with your own `git` and Swift 6.2 (Xcode 26) or newer, and cache it
+per commit. By default, the CLI builds the supabase-swift version that your `Package.resolved`
+pins. To choose another source, pass `--swift-typegen-source` with a version, a branch, a full
+commit SHA, or a local checkout. Before the build, the CLI checks that the commit is supabase-swift's
+own: the version tag must point at it, or it must be on the upstream branch. It does not build a
+commit from a fork or a pull request. Windows is not supported.
+
+Supabase CLI 3.2.0 and earlier download the prebuilt `supabase-typegen` from the release and do not
+check its checksum. Upgrade the CLI. When those versions cannot download it, for example without
+network access, they use the `supabase-typegen` on your `PATH`. For that case, each release carries
+prebuilt binaries with checksums and build provenance. Install the build that matches the
 supabase-swift version your project uses:
 
 <!-- x-release-please-start-version -->
 ```bash
 VERSION=3.0.0-alpha.3 # your supabase-swift version
 ASSET=supabase-typegen-macos-universal.tar.gz # or supabase-typegen-linux-x86_64.tar.gz
+URL="https://github.com/supabase/supabase-swift/releases/download/v$VERSION"
+TMP=$(mktemp -d)
+curl -fsSL -o "$TMP/$ASSET" "$URL/$ASSET" -o "$TMP/SHA256SUMS" "$URL/SHA256SUMS"
 mkdir -p ~/.local/bin
-curl -fsSL "https://github.com/supabase/supabase-swift/releases/download/v$VERSION/$ASSET" | tar -xz -C ~/.local/bin
-supabase-typegen --version
+# Optional, with the GitHub CLI: uncomment to also check the build provenance before tar runs.
+# gh attestation verify "$TMP/$ASSET" --repo supabase/supabase-swift \
+#   --signer-workflow supabase/supabase-swift/.github/workflows/typegen-binaries.yml &&
+(cd "$TMP" && if command -v sha256sum >/dev/null; then sha256sum --ignore-missing -c SHA256SUMS
+  else shasum -a 256 --ignore-missing -c SHA256SUMS; fi) &&
+  tar -xzf "$TMP/$ASSET" -C ~/.local/bin &&
+  ~/.local/bin/supabase-typegen --version
 ```
 <!-- x-release-please-end -->
 
-Put `~/.local/bin` on your `PATH` if it is not there yet. Then generate the file:
+The checksum tool (`sha256sum`, or `shasum` on macOS) checks the archive against the release's
+`SHA256SUMS` before `tar` extracts it. That catches a damaged download, but `SHA256SUMS` comes from
+the same release, so it cannot catch someone who replaces both files. The build provenance can:
+uncomment the two `gh attestation verify` lines to check that this repository's typegen release
+workflow built the archive. The attestation does not name the release version, so check that the
+last line prints the version you asked for. Releases up to 3.0.0-alpha.3 have checksums but no
+attestation.
 
-```bash
-supabase gen types --lang swift --local > Sources/App/Database.swift
-```
+Put `~/.local/bin` on your `PATH` if it is not there yet.
 
 On macOS, a binary you download with a browser is quarantined, and Gatekeeper blocks it. `curl`
 does not set the quarantine flag. To clear it from a browser download, run

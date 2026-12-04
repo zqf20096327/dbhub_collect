@@ -19,7 +19,7 @@ bun apps/@mori-cli/src/main.ts demo "$demo_dir" --port 0 --no-discovery --print-
 
 Open the printed `web` link. The demo writes its examples to the temporary directory and serves them on loopback. `--no-discovery` keeps other locally discovered hosts out of the launcher. Keep the launch link private because it grants access to the demo hosts.
 
-Under **DuckDB + SQLite**, open **ecommerce_analytics.duckdb**. In **Database**, select **customer_ltv_segments** and choose **Preview rows** to see customer revenue and segments. **research_graph.sqlite** has a **venue_impact** view with paper counts and mean citations by venue. Follow the [data workspace walkthrough](apps/@mori-web/README.md#query-the-demo-data) to add a query, filter and export its results, or start a scratch notebook. Use [Inputs](apps/@mori-web/README.md#use-inputs) to adjust the forecast in **pricing.js**.
+Under **DuckDB + SQLite**, open **ecommerce_analytics.duckdb** and choose **Run notebook**. Its cells read three years of an online shop's orders, returns, and campaigns, and each query follows the parameters above it, such as `since` and `min_orders`. **city_bikes.duckdb** follows 100,000 bike-share trips through the day and the weather, and **research_graph.sqlite** ranks the topics, authors, and venues of an open research graph. Follow the [data workspace walkthrough](apps/@mori-web/README.md#query-the-demo-data) to add a query, filter and export its results, turn a filter into SQL, or start a scratch notebook. Use [Inputs](apps/@mori-web/README.md#use-inputs) to change the forecast in **pricing.js**, the orbit in **orbits.js**, and the rule in **automata.js** while they run. Under **Lua**, run **physics.lua** and drag `gravity` under **Inputs**: the balls replay their fall under the new gravity while the cell's source stays as it is. Under **Composite**, run **rides.mori** and drag `hour` and `rain`: DuckDB picks the matching day from the linked bike trips and Lua replays that hour's rides on a map. In **fireflies.mori**, JavaScript integrates coupled oscillators and Lua draws the meadow. Drag `coupling` past the value the sweep marks and the flashes lock together. Under **Malloy**, run **shop.malloynb**: it imports `models/orders.malloy`, which builds on `models/catalog.malloy`, and its queries follow the `region` and `min_orders` givens under **Inputs**. **coffee.mori** under **Composite** models a café's day in Malloy over a DuckDB menu and JavaScript orders, draws it in Lua, and links the shop's regulars.
 
 `bun setup` fetches the marimo revision pinned in [package.json](package.json) and builds the protocol and client used by mori. `bun apps/@mori-cli/src/main.ts` runs the [mori CLI](apps/@mori-cli/README.md).
 
@@ -31,25 +31,25 @@ Install [uv](https://docs.astral.sh/uv/), the Python package manager the demo ru
 bun apps/@mori-cli/src/main.ts demo "$demo_dir" --port 0 --no-discovery --print-launch-link --marimo ".cache/marimo/$(bun -p 'require("./package.json").marimo.revision')"
 ```
 
-The demo now also serves marimo's own host with `queueing.py` and `carbon_budget.py`, and the composite host gains a Python engine. Open **tier.mori** and run **threshold** to see the offer computed by DuckDB, Python, and JavaScript. The [composite guide](packages/@mori-compose/README.md#linked-notebooks) explains **revenue.mori** and **outlook.mori**, which link notebooks across hosts.
+The demo now also serves marimo's own host with `queueing.py`, `carbon_budget.py`, and `docstrings.py`, and the composite host gains a Python engine. Open **members.mori** and choose **Run notebook**: DuckDB picks the invited customers, Python simulates the membership, and Lua draws the outlook as you drag `fee`. Then run **checkout.mori**, which links `members.mori`, `queueing.py`, and the shop's orders. Its Python cell asks for the hourly cost of a till under **Inputs**, and dragging `tills` replays the busiest hour. Open **conference.mori** last. It asks what next year's conference costs if part of it moves online, with a cell in every engine and a link to a notebook on every host. DuckDB finds the community in `research_graph.sqlite`, Python weighs its flights against the budget in `carbon_budget.py`, Malloy orders coffee for the breaks from the shop's model, JavaScript adds up the bill, and Lua draws the journeys. Drag `in_person` under **Inputs** and the map, the coffee order, and the bill follow within a few hundred milliseconds. Without `--marimo`, the notebook runs everything except its Python cells and the marimo link. The [composite guide](packages/@mori-compose/README.md#linked-notebooks) explains the links and their grants.
 
 Set `MARIMO_CHECKOUT` to build the vendored packages from a marimo checkout of your own. [AGENTS.md](AGENTS.md#local-marimo-checkout) describes that workflow.
 
 ## Choose an integration
 
-| What you want to do                                                                           | Where it belongs                                                                                                                                                                  |
-| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Publish an interactive explanation that a reader can use offline                              | Put the calculation and controls in the page itself, for example with [vangle](https://koaning.github.io/vangle/docs/javascript.html) reactive HTML. A static page needs no host. |
-| Show a running notebook in a different way                                                    | Register a [view](#add-a-view). The app supplies the same live notebook and selection to each pane.                                                                               |
-| Drive an existing notebook from a terminal or an agent                                        | Use a [protocol client](packages/@mori-clients/README.md). It can follow state, submit an edit and run its accepted revision.                                                     |
-| Let independent clients operate the same database, language runtime, or mixed-engine notebook | Provide a [host](#write-a-custom-host). Its backend evaluates or persists the notebook and the host publishes the accepted state.                                                 |
+| What you want to do                                                                           | Where it belongs                                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Publish an interactive explanation that a reader can use offline                              | Put the calculation and controls in the page itself, for example with [vangle](https://koaning.github.io/vangle/docs/javascript.html) reactive HTML. A static page needs no host.                               |
+| Show a running notebook in a different way                                                    | Register a [view](#add-a-view). The app supplies the same live notebook and selection to each pane.                                                                                                             |
+| Drive an existing notebook from a terminal or an agent                                        | Use a [protocol client](packages/@mori-clients/README.md). It can follow state, submit an edit and run its accepted revision.                                                                                   |
+| Let independent clients operate the same database, language runtime, or mixed-engine notebook | Provide a [host](#write-a-custom-host). Its backend evaluates or persists the notebook and the host publishes the accepted state. [@mori/lua](packages/@mori-lua/README.md) serves a language runtime this way. |
 
 ## Add a view
 
-A view is an [Effect UI](https://github.com/Effect-TS/ui) component registered with `View.define` from [@mori/view](packages/@mori-view/README.md). It receives `View.Props`: the host's gateway id in `host`, the notebook's id in `notebook`, and the cell selected across panes in `selected`. It reads the notebook through the `Notebook.Live` query and changes the selection by emitting `View.Events.Selected`:
+A view is an [Effect UI](https://github.com/Effect-TS/effect/tree/main/ai-docs/src/90_ui) component registered with `View.define` from [@mori/view](packages/@mori-view/README.md). It receives `View.Props`: the host's gateway id in `host`, the notebook's id in `notebook`, and the cell selected across panes in `selected`. It reads the notebook through the `Notebook.Live` query and changes the selection by emitting `View.Events.Selected`:
 
 ```ts
-import { Html } from "@effect/ui/html";
+import { Html } from "effect/ui/html";
 import { Schema } from "effect";
 import { AsyncResult } from "effect/reactivity";
 import * as Notebook from "@mori/view/Notebook";
@@ -115,35 +115,38 @@ Core owns run ordering, cell versions and event streams. `serveHost` mounts the 
 
 ### Available hosts
 
-| Host                                           | Started with                   | A cell is                                                                    |
-| ---------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------- |
-| SQL                                            | `mori serve sql <path>`        | a table, view, or query in a `.duckdb` or `.sqlite` file                     |
-| JavaScript                                     | `mori serve js <dir>`          | JavaScript evaluated reactively in a worker thread                           |
-| Composite                                      | `mori serve compose <dir>`     | a `%%sql`, `%%python`, or `%%js` cell, and all three engines share one graph |
-| [Lua playground](examples/hosts/lua/README.md) | `bun examples/hosts/lua.ts`    | a live Lua scene with inputs shared across clients                           |
-| marimo                                         | `marimo edit <dir> --headless` | a Python cell in stock marimo                                                |
-| [Your own](#write-a-custom-host)               | `serveHost(...)`               | whatever your backend evaluates, such as `total = price + tax`               |
+| Host                                      | Started with                   | A cell is                                                                                      |
+| ----------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------- |
+| SQL                                       | `mori serve sql <path>`        | a table, view, or query in a `.duckdb` or `.sqlite` file                                       |
+| JavaScript                                | `mori serve js <dir>`          | JavaScript evaluated reactively in a worker thread                                             |
+| [Lua](packages/@mori-lua/README.md)       | `mori serve lua <dir>`         | Lua evaluated reactively in a worker, with live inputs and animated drawings                   |
+| [Malloy](packages/@mori-malloy/README.md) | `mori serve malloy <dir>`      | a Malloy cell in a `.malloynb` notebook or a statement of a `.malloy` model, queried on DuckDB |
+| Composite                                 | `mori serve compose <dir>`     | a `%%sql`, `%%python`, `%%js`, `%%lua`, or `%%malloy` cell, and every engine shares one graph  |
+| marimo                                    | `marimo edit <dir> --headless` | a Python cell in stock marimo                                                                  |
+| [Your own](#write-a-custom-host)          | `serveHost(...)`               | whatever your backend evaluates, such as `total = price + tax`                                 |
 
-The composite host coordinates one document and run history across SQL, JavaScript and Python. Use it when a cell in one engine depends on results from another. To inspect independent notebooks side by side, open their existing hosts in `mori web`. [Composite notebooks and links](packages/@mori-compose/README.md)
+The composite host coordinates one document and run history across SQL, JavaScript, Lua, Malloy, and Python. Use it when a cell in one engine depends on results from another. To inspect independent notebooks side by side, open their existing hosts in `mori web`. [Composite notebooks and links](packages/@mori-compose/README.md)
 
 ## Workspaces
 
-| Workspace                                          | Role                                                                                                                |
-| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [@mori/protocol](packages/@mori-protocol/)         | Host operation and stream schemas, mori's protocol features, the Effect client, and the OpenAPI document            |
-| [@mori/core](packages/@mori-core/)                 | The protocol engine every host shares. A host supplies a [Backend](packages/@mori-core/src/Backend.ts) per notebook |
-| [@mori/relations](packages/@mori-relations/)       | In-memory table captures and the relation queries over them, for hosts and views without a database                 |
-| [@mori/sql](packages/@mori-sql/)                   | Host for `.duckdb` and `.sqlite` files, with tables, views, and queries as cells                                    |
-| [@mori/sql-language](packages/@mori-sql-language/) | The SQL tokenizer and editor completion that SQL hosts and browser clients share                                    |
-| [@mori/js](packages/@mori-js/)                     | Host for JavaScript notebooks evaluated reactively in a worker thread                                               |
-| [@mori/compose](packages/@mori-compose/)           | Host for composite notebooks whose cells run in DuckDB, JavaScript, and a marimo Python process the host owns       |
-| [@mori/gateway](packages/@mori-gateway/)           | One browser origin for every host on the machine, holding host tokens on the server                                 |
-| [@mori/clients](packages/@mori-clients/)           | Client sessions, freshness, the dependency graph, and the auditor agent                                             |
-| [@mori/view](packages/@mori-view/)                 | The custom view contract and the live notebook models views read                                                    |
-| [@mori/design](packages/@mori-design/)             | Design tokens and styled primitives for views                                                                       |
-| [@mori/web](apps/@mori-web/)                       | The browser app: a launcher of hosts and side-by-side panes, each showing one notebook through a different view     |
-| [@mori/cli](apps/@mori-cli/)                       | The `mori` command                                                                                                  |
-| [examples/hosts](examples/hosts/)                  | The arithmetic and Lua hosts                                                                                        |
+| Workspace                                          | Role                                                                                                                       |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [@mori/protocol](packages/@mori-protocol/)         | Host operation and stream schemas, mori's protocol features, the Effect client, and the OpenAPI document                   |
+| [@mori/core](packages/@mori-core/)                 | The protocol engine every host shares. A host supplies a [Backend](packages/@mori-core/src/Backend.ts) per notebook        |
+| [@mori/relations](packages/@mori-relations/)       | In-memory table captures and the relation queries over them, for hosts and views without a database                        |
+| [@mori/sql](packages/@mori-sql/)                   | Host for `.duckdb` and `.sqlite` files, with tables, views, and queries as cells                                           |
+| [@mori/sql-language](packages/@mori-sql-language/) | The SQL tokenizer and editor completion that SQL hosts and browser clients share                                           |
+| [@mori/js](packages/@mori-js/)                     | Host for JavaScript notebooks evaluated reactively in a worker thread                                                      |
+| [@mori/lua](packages/@mori-lua/)                   | Host for Lua notebooks with live inputs and drawings, evaluated in one Lua state per runtime                               |
+| [@mori/malloy](packages/@mori-malloy/)             | Host for Malloy notebooks and models, whose imports compose and whose queries run on DuckDB                                |
+| [@mori/compose](packages/@mori-compose/)           | Host for composite notebooks whose cells run in DuckDB, JavaScript, Lua, Malloy, and a marimo Python process the host owns |
+| [@mori/gateway](packages/@mori-gateway/)           | One browser origin for every host on the machine, holding host tokens on the server                                        |
+| [@mori/clients](packages/@mori-clients/)           | Client sessions, freshness, the dependency graph, and the auditor agent                                                    |
+| [@mori/view](packages/@mori-view/)                 | The custom view contract and the live notebook models views read                                                           |
+| [@mori/design](packages/@mori-design/)             | Design tokens and styled primitives for views                                                                              |
+| [@mori/web](apps/@mori-web/)                       | The browser app: a launcher of hosts and side-by-side panes, each showing one notebook through a different view            |
+| [@mori/cli](apps/@mori-cli/)                       | The `mori` command                                                                                                         |
+| [examples/hosts](examples/hosts/)                  | The arithmetic host, a minimal custom backend                                                                              |
 
 ## Checks, tests, and conformance
 
@@ -161,9 +164,11 @@ The tests that start marimo run when `MARIMO_CHECKOUT` names a marimo checkout a
 python3 scripts/conformance.py sql       # 123 passed, 1 skipped
 python3 scripts/conformance.py compose   # 117 passed, 7 skipped
 python3 scripts/conformance.py js        # 124 passed
+python3 scripts/conformance.py lua       # 124 passed
+python3 scripts/conformance.py malloy    # 124 passed
 ```
 
-The suite writes its scratch programs in Python. The JavaScript and SQL profiles require `runtime.execute` and replace those programs with their own language through pytest plugins next to the script: [js_workloads.py](scripts/js_workloads.py) for the queue and interrupt cases, and [sql_workloads.py](scripts/sql_workloads.py) for the same cases plus the successful scratch run, whose text a SQL host reports as an output item. Each plugin names the upstream cases it rewrites and stops the run when the pinned suite no longer has them.
+The suite writes its scratch programs in Python. The JavaScript, Lua, SQL, and Malloy profiles require `runtime.execute` and replace those programs with their own language through pytest plugins next to the script: [js_workloads.py](scripts/js_workloads.py) and [lua_workloads.py](scripts/lua_workloads.py) for the queue and interrupt cases, [sql_workloads.py](scripts/sql_workloads.py) for the same cases plus the successful scratch run, whose text a SQL host reports as an output item, and [malloy_workloads.py](scripts/malloy_workloads.py) for the SQL profile's cases plus the cell case's `x = 1`, which Malloy writes as a given. Each plugin names the upstream cases it rewrites and stops the run when the pinned suite no longer has them.
 
 The composite host leaves out `runtime.execute`, so its seven scratch cases skip. The SQL host's skipped case needs `notebook.save`, which its scratch notebook leaves out.
 

@@ -1,7 +1,7 @@
 # APA
 
 [![CI](https://github.com/xiaohei-info/awesome-personal-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaohei-info/awesome-personal-agent/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-0.2.0-blue)](https://github.com/xiaohei-info/awesome-personal-agent/releases)
+[![Version](https://img.shields.io/badge/version-0.2.3-blue)](https://github.com/xiaohei-info/awesome-personal-agent/releases)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [Website](https://xiaohei-info.github.io/awesome-personal-agent/) | [Quickstart](#quickstart) | [Guides](https://xiaohei-info.github.io/awesome-personal-agent/#guides)
@@ -15,8 +15,7 @@ truly yours. Not another chat window — you keep your Agents, toolchain, and mo
 
 **Your Agent decides how the work gets done; APA tracks whether anyone is on it and when to ask you.**
 
-<!-- Hero media: replace with the 30–60s demo GIF/video once recorded (see docs/demo-storyboard.md). -->
-![The Today page: three things for you to decide, three new proposals, and today's plan grouped by project](docs/screenshots/web-today.png)
+![APA workbench walkthrough: Today overview, answering a decision with one keystroke, reviewing and accepting an overnight Agent fix, tracing original source messages and audit history, delegating with @, and kernel-enforced permission cards](docs/screenshots/demo-workbench.gif)
 
 ## Quickstart
 
@@ -43,13 +42,13 @@ The [install guide for Agents](docs/user/install-for-agents.md) downloads and ve
 
 ### Manual installation
 
-Download `apa-0.2.0-<os>-<arch>.tar.gz` and `SHA256SUMS` from
+Download `apa-0.2.3-<os>-<arch>.tar.gz` and `SHA256SUMS` from
 [Releases](https://github.com/xiaohei-info/awesome-personal-agent/releases) (Linux/macOS, `amd64`/`arm64`). Each archive
 contains `bin/apa`, source programs, the Telegram ext, Hermes and Alma plugins, deployment samples, and user docs:
 
 ```bash
-grep " apa-0.2.0-darwin-arm64.tar.gz\$" SHA256SUMS | shasum -a 256 -c -   # verify archive (Linux: sha256sum -c)
-tar -xzf apa-0.2.0-darwin-arm64.tar.gz && cd apa-0.2.0-darwin-arm64
+grep " apa-0.2.3-darwin-arm64.tar.gz\$" SHA256SUMS | shasum -a 256 -c -   # verify archive (Linux: sha256sum -c)
+tar -xzf apa-0.2.3-darwin-arm64.tar.gz && cd apa-0.2.3-darwin-arm64
 shasum -a 256 -c SHA256SUMS                                               # verify unpacked files
 export PATH="$PWD/bin:$PATH"                                              # or copy bin/apa onto your PATH
 apa version
@@ -455,7 +454,7 @@ sequenceDiagram
   [why cron & chat logs cannot replace a workbench](https://xiaohei-info.github.io/awesome-personal-agent/guides/why-cron-and-chat-logs-fail.html),
   [connecting Claude Code, Hermes, and Alma](https://xiaohei-info.github.io/awesome-personal-agent/guides/agent-harness-integration.html),
   and [llms.txt](https://xiaohei-info.github.io/awesome-personal-agent/llms.txt).
-- [Hermes plugins](plugins/hermes/README.md) & [Alma plugin](plugins/alma/README.md): native harness integrations.
+- [Hermes plugin](plugins/hermes/README.md) & [Alma plugin](plugins/alma/README.md): native harness integrations.
 - [Design documents](docs/README.md): the [solution design](docs/solution-design.md), its appendices, and the
   [hero demo storyboard](docs/demo-storyboard.md).
 - [`AGENTS.md`](AGENTS.md): rules for coding agents working in this repository.
@@ -469,7 +468,7 @@ The quickest way in is a plugin; none of these touch the kernel:
   session plugin to [Claude Code (#568)](https://github.com/xiaohei-info/awesome-personal-agent/issues/568),
   [Codex CLI (#569)](https://github.com/xiaohei-info/awesome-personal-agent/issues/569) or
   [Pi (#570)](https://github.com/xiaohei-info/awesome-personal-agent/issues/570). The interface and research notes are
-  in [Appendix A](docs/appendix-a-harness.md); the Hermes plugins are the reference.
+  in [Appendix A](docs/appendix-a-harness.md); the Hermes plugin is the reference.
 - **Data sources** ([`plugin:source`](https://github.com/xiaohei-info/awesome-personal-agent/labels/plugin%3Asource)): a
   program in any language that prints JSON lines, for example
   [Todoist (#564)](https://github.com/xiaohei-info/awesome-personal-agent/issues/564) or

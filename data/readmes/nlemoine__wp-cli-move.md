@@ -26,7 +26,7 @@ wp package install nlemoine/wp-cli-move:^0.1.0
 The requirements must be met on both stages.
 
 - SSH access
-- WP-CLI
+- WP-CLI 2.12 or 3.x
 - mysql/mysqldump
 - rsync
 - gzip (optional, can be disabled with the `--disable-compress` flag)
@@ -46,6 +46,28 @@ For more information about alias configuration, refer to the following WP-CLI do
 
 - https://make.wordpress.org/cli/handbook/guides/running-commands-remotely/#aliases
 - https://make.wordpress.org/cli/handbook/references/config/
+
+### SSH settings
+
+`wp-cli-move` runs its own `ssh` and `rsync` commands next to the `wp @alias` ones (to stream database dumps and sync uploads). They use the same alias SSH settings as WP-CLI:
+
+- `ssh`: user, host and port
+- `key`, `proxyjump` and `ssh_config`, set on the alias or, with WP-CLI 3, at the root of the configuration for all aliases
+- `ssh-args` (WP-CLI 3), written as a list, one argument per item. Like WP-CLI, `ssh-args` written as a single string are ignored.
+
+```yaml
+key: ~/.ssh/id_ed25519
+
+"@production":
+  ssh: deploy@example.org/var/www/example.org
+  ssh-args:
+    - -oControlMaster=auto
+    - -oControlPath=~/.ssh/cm-%r@%h:%p
+```
+
+Global parameters given to `wp move` (e.g. `--ssh-args`, `--debug`) are passed on to the `wp @alias` commands, except the ones that point to the local install (`--path`, `--url`, `--user`, `--ssh`, `--http`, `--require`, `--exec`, `--prompt`).
+
+Other schemes (`docker`, `docker-compose`, `vagrant`...) are left to WP-CLI for remote commands, uploads can only be synced over SSH.
 
 ## Usage
 
@@ -79,12 +101,36 @@ Both `pull` and `push` commands use the same options.
 > [!NOTE]
 > Each time you sync your database from one stage to another, `wp-cli-move` will locally backup the database of the synced stage (a local database dump when pulling, a remote database dump when pushing).
 
+### Syncing to a fresh install
+
+The destination does not need a working WordPress install, only its files and a `wp-config.php` with valid database credentials. If its database does not exist yet, it is created (`wp db create`) instead of backed up, and uploads are synced once the database is in place.
+
+Its home URL cannot be read from an empty database though, set it in the configuration:
+
+```yaml
+# Pulling into a fresh local install: wp-cli.yml (or --url)
+url: https://example.test
+
+# Pushing to a fresh remote install: the alias
+"@staging":
+  ssh: deploy@example.org/var/www/staging
+  url: https://staging.example.org
+```
+
+A `WP_HOME` constant works too, even when `wp-config.php` reads it from the environment (e.g. a `.env` file).
+
+### URL replacement
+
+After a database sync, the source home URL is replaced with the destination one (`wp search-replace`) in every table sharing the install prefix (`--all-tables-with-prefix`), not only the WordPress core tables. Plugin tables that are not registered on `$wpdb` (e.g. Yoast indexables) are covered too.
+
+If several installs share the same database, make sure one prefix does not start with another (e.g. `wp_` and `wp_staging_`): tables of the other install would match too.
+
 ### Multisite
 
 Multisite installations are supported. In addition to the home URL replacement, `wp-cli-move` will:
 
 - bootstrap WordPress with the source URL (`--url=...`): right after an import, the database does not match the configured `DOMAIN_CURRENT_SITE` anymore, WordPress could not load otherwise
-- scope replacements to all tables sharing the install prefix (`--all-tables-with-prefix`), so plugin tables that are not registered on `$wpdb` (e.g. Yoast indexables) are covered too
+- run every replacement on the tables of all the sites of the network, as they share the base prefix: a link to a site from another site's content is replaced too
 - on subdomain networks, run a dedicated replacement pair for each site (`https://en.example.org` → `https://en.example.test`)
 - replace the bare domain (e.g. `example.org` → `example.test`) in the `wp_site` and `wp_blogs` tables **only**: email addresses or domain mentions in content are left untouched
 

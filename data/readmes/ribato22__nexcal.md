@@ -67,13 +67,25 @@ The settings page shows whether a Midtrans Server Key or Signature Secret Key, M
 
 Set the **Payment Notification URL** in Midtrans to `https://YOUR-DOMAIN/api/payment/callback`. NexCal checks the notification signature with the signing secret, then uses the Server Key to confirm the order, IDR amount and payment state with the Get Status API. Replacing the stored signing secret takes effect immediately, so retries signed with the previous key will fail verification. The browser return page directs the patient to their private booking link. [Midtrans access keys](https://docs.midtrans.com/docs/access-keys) · [Midtrans notification setup](https://docs.midtrans.com/docs/https-notification-webhooks) · [Get transaction status](https://docs.midtrans.com/reference/get-transaction-status)
 
-For a Rp200,000 service with a 50% deposit, a successful checkout records Rp100,000. The cashier can then record the remaining Rp100,000. The dashboard reports gross receipts in the period received, including receipts on subsequently cancelled appointments. A current checkout without a provider timestamp uses the first verified observation. A payment received after cancellation stays on the cancelled booking for review. Check it, refunds, chargebacks, reversals and excess payments against the merchant statement. Fees and refunds are excluded from the gross-receipts calculation.
+**Recover a missing payment link.** If v2.13.0 saved a reservation but the patient never received a checkout link, sign in as the clinic owner. Open the reservation under **Reservasi → Detail reservasi → Pembayaran** and choose **Buat ulang tautan pembayaran**. NexCal checks the original Midtrans order and the amount due. If the payment hold has expired, it can reopen the same reservation only while its appointment is still available. Choose **Salin tautan pembayaran** and send the private link directly to the patient. To retrieve an active link later, reopen the details and choose **Tampilkan tautan pembayaran**.
 
-**Upgrading an existing installation.** Older releases stored a single paid flag without an auditable amount or payment time. During migration, previously paid bookings with a positive price are marked **Perlu rekonsiliasi**. They keep their appointment status and are excluded from collection while under review. For online payments, resend the notification from the Midtrans dashboard. If the verified payment covers only a deposit, use **Admin → Reservasi → Rekonsiliasi pembayaran lama** to confirm the remaining balance against the cash records. For offline payments, use the same action to confirm the amount supported by records. Historical amounts with unknown receipt dates count towards the booking balance and are excluded from period reports.
+<a id="check-a-midtrans-payment"></a>
+
+If a patient has paid and the receipt is missing, the clinic owner can open the patient's booking under **Reservasi** and choose **Cek status Midtrans** in the **Pembayaran** section. For a DANA payment, open **Bayar dengan DANA?**, enter the **Transaction ID** from the Midtrans dashboard, and check the status. NexCal records a verified payment once, even if the notification arrives later. If the payment deadline has passed and the slot has been released, the original booking stays cancelled. Review its receipt under **Pembayaran perlu ditinjau** and contact the patient to agree on the next step.
+
+For a Rp200,000 service with a 50% deposit, a successful checkout records Rp100,000. The cashier can then record the remaining Rp100,000. The dashboard reports gross receipts in the period received, including receipts on subsequently cancelled appointments. A current checkout without a provider timestamp uses the first verified observation. Check refunds, chargebacks, reversals and excess payments against the merchant statement. Fees and refunds are excluded from the gross-receipts calculation.
+
+**Upgrading an existing installation.** Older releases stored a single paid flag without an auditable amount or payment time. During migration, previously paid bookings with a positive price are marked **Perlu rekonsiliasi**. They keep their appointment status and are excluded from collection while under review. For online payments, use **Cek status Midtrans** or resend the notification from the Midtrans dashboard. If the verified payment covers only a deposit, use **Admin → Reservasi → Rekonsiliasi pembayaran lama** to confirm the remaining balance against the cash records. For offline payments, use the same action to confirm the amount supported by records. Historical amounts with unknown receipt dates count towards the booking balance and are excluded from period reports.
 
 Open **Dashboard → Tinjau pembayaran** to find bookings with a payment that needs review, including older or cancelled appointments. Search by patient or filter by appointment status to narrow the list. Staff see their own bookings and organization owners see their team's bookings.
 
-**Front desk (current source builds).** An owner can open **Tim Staf → Tambah Staf** and choose **Resepsionis**. The receptionist can search the clinic's practitioners' appointments under **Reservasi**, open the patient's visit, and save a new date and time. The patient keeps their own rescheduling allowance. Cash collection, financial reports and integration settings require a separate authorized account.
+**Front desk.** An owner can open **Tim Staf → Tambah Staf** and choose **Resepsionis**. Under **Reservasi**, the receptionist can choose **Hari ini** or **Besok** in the clinic's time zone and search appointments across practitioners. Results show up to 25 visits per page. Open a visit to save a new date and time. The patient keeps their own rescheduling allowance. Cash collection, financial reports and integration settings require a separate authorized account.
+
+Owners can also choose **Reservasi → Jadwalkan ulang** for an upcoming visit with an active practitioner. The booking keeps its original deposit and receipts.
+
+Choose **Tim Staf → Nonaktifkan staf** when a team member leaves. This ends account access and removes the practitioner from public booking. Owners and receptionists can open **Reservasi → Kunjungan praktisi nonaktif** to contact patients with upcoming appointments. Once the patient agrees, select **Alihkan kunjungan** and choose an available time with a practitioner who offers the same service, duration, price and visit format.
+
+The patient keeps their booking link, deposit and balance. Reports attribute each receipt to the practitioner assigned when the payment was recorded. The visit history shows who made the transfer and when. For a confirmed video visit, NexCal requests a new meeting from the replacement practitioner's calendar. If the history flags the former practitioner's calendar, check the old event there and remove it if needed.
 
 **Recording refunds.** After the clinic has returned money to a patient, select the booking in **Laporan penerimaan** and choose **Catat pengembalian dana**. Select the original receipt, enter the amount, the time the money was returned in the clinic’s time zone, and the reason. NexCal records the staff member and keeps the original receipt. A repeated Midtrans notification does not create a refund entry. For daily closing, compare the gross receipts and refund totals for that day. For example, two receipts of Rp175,000 on Monday produce Monday gross receipts of Rp350,000. Returning Rp175,000 on Tuesday appears in Tuesday’s refund column and leaves Rp175,000 across the booking before fees.
 
@@ -95,7 +107,7 @@ Complete consent in the browser where you started, within ten minutes. Starting 
 
 ### 📊 Business Intelligence Dashboard
 
-In builds from the current source, select **Tunai** or **Transfer bank** when recording a cashier settlement. In **Laporan penerimaan**, **Tunai masuk laci** sums dated cash receipts before refunds. Online deposits, transfers and older cashier receipts with an unknown method stay in their own categories. The daily CSV downloaded from this page includes the cashier method.
+Select **Tunai** or **Transfer bank** when recording a cashier settlement. In **Laporan penerimaan**, **Tunai masuk laci** sums dated cash receipts before refunds. Online deposits, transfers and older cashier receipts with an unknown method stay in their own categories. The daily CSV downloaded from this page includes the cashier method.
 
 Your admin dashboard is a **command center**, not just a schedule viewer.
 
@@ -144,6 +156,7 @@ Patients get a unique management link (`/booking/manage/[token]`) to:
 ### 🏥 Admin Dashboard & Operations
 - 📊 **Analytics Dashboard** — Revenue, trends, top services, staff performance
 - 📋 **Booking Management** — Filter, search, manage with payment status badges
+- **Reminder follow-up** — In **Reservasi**, select **Hari ini dan besok** and **Pengingat perlu diperiksa** to find failed WhatsApp reminders. Check the MultiWA history when delivery is uncertain. [Reminder guide](docs/reminder-pilot.md)
 - ✅ **Status Actions** — Confirm (with payment guard), Complete, Cancel, No-Show
 - 💰 **Mark as Paid** — Manual payment confirmation for cash/transfer payments
 - 🗓️ **Schedule Editor** — Operating hours with multiple sessions per day
@@ -209,7 +222,7 @@ Cancelled and no-show bookings are automatically excluded, freeing up slots for 
 Siapkan server Linux dengan Git, Docker Compose v2, dan OpenSSL. Di Windows, jalankan perintah di direktori home WSL dengan integrasi Docker Desktop. Langkah berikut memasang rilis stabil, membuat basis data kosong untuk klinik, lalu membuat akun pemilik. Setelah masuk, buka **Layanan** untuk menambah layanan pertama dan **Jadwal** untuk mengatur jam praktik. [Panduan instalasi Docker Compose](https://docs.docker.com/compose/install/)
 
 ```bash
-git clone --branch v2.9.0 --depth 1 https://github.com/ribato22/nexcal.git
+git clone --branch v2.13.2 --depth 1 https://github.com/ribato22/nexcal.git
 cd nexcal
 sh scripts/init-env.sh
 ```
@@ -218,14 +231,16 @@ The setup script creates a private `.env` with a new database password and sessi
 
 Before first startup, edit `NEXCAL_TIMEZONE` to match the practice. New configurations use `Asia/Jakarta` (WIB). Use `Asia/Makassar` for WITA or `Asia/Jayapura` for WIT. For patients accessing the site remotely, set `NEXT_PUBLIC_APP_URL` to the clinic’s public HTTPS address and configure a reverse proxy before sharing the booking page. For a local trial, the supplied URL works as written.
 
+Once the clinic is running, use the HTTPS checker from another network to verify database readiness and see the exact Google Calendar and Midtrans callback URLs. The v2.13.2 Docker image includes the checker. [Set up and verify public HTTPS](docs/public-https.md)
+
 On an x86-64 Linux host with Docker Compose 2.24.4 or later, start the versioned application image with the release override. Keep both Compose files in the same checkout. The override uses the same network, PostgreSQL volume and environment as the source build.
 
 ```bash
 nexcal() { docker compose -f docker-compose.prod.yml -f docker-compose.image.yml "$@"; }
-release=https://github.com/ribato22/nexcal/releases/download/v2.9.0
-curl -fLO "$release/nexcal-2.9.0-linux-amd64.tar.gz"
+release=https://github.com/ribato22/nexcal/releases/download/v2.13.2
+curl -fLO "$release/nexcal-2.13.2-linux-amd64.tar.gz"
 curl -fLO "$release/SHA256SUMS"
-sha256sum -c SHA256SUMS && docker load -i nexcal-2.9.0-linux-amd64.tar.gz
+sha256sum -c SHA256SUMS && docker load -i nexcal-2.13.2-linux-amd64.tar.gz
 docker pull postgres:16-alpine
 nexcal up -d --no-build --pull never --wait
 nexcal exec app node prisma/first-owner.mjs
@@ -233,13 +248,15 @@ nexcal exec app node prisma/first-owner.mjs
 
 To build locally, including on ARM64 hosts, run `docker compose -f docker-compose.prod.yml up -d --build --wait` in the tagged checkout. On a new installation, run `docker compose -f docker-compose.prod.yml exec app node prisma/first-owner.mjs` once the application is healthy. [Release notes](CHANGELOG.md) · [Upgrades and rollback](docs/upgrades.md)
 
-Hosts with registry access can use `nexcal pull app` to fetch the same image from GHCR. The release archive works without a registry account. [Release downloads](https://github.com/ribato22/nexcal/releases/tag/v2.9.0)
+Hosts with registry access can use `nexcal pull app` to fetch `ghcr.io/ribato22/nexcal:2.13.2`. The release archive works without a registry account. [Release downloads](https://github.com/ribato22/nexcal/releases/tag/v2.13.2)
 
 The app applies its database migrations on startup. The setup command prompts for the organization name, your name, email and password. Sign in at [localhost:3000/login](http://localhost:3000/login), create your first service under **Layanan** and set your hours under **Jadwal**. The public booking page will then offer your available times.
 
+If an existing owner loses access, the host operator can run `nexcal exec app node prisma/recover-owner.mjs` and follow the prompts. [Recover an owner account](docs/owner-recovery.md)
+
 For a first check, book a free test service from the public page in a private browser window. Open the patient’s management link and compare the appointment time with **Admin → Reservasi**. Before accepting real bookings, practice restoring the database on a separate instance. [Backup and restore guide](docs/backup-and-restore.md)
 
-Images built from the current source expose `GET /api/health/ready`. HTTP 200 means the app can query PostgreSQL using its configured database URL. An unavailable database returns HTTP 503. Docker Compose uses this endpoint for new images and keeps the login check for images through v2.9.0.
+The v2.13.2 image exposes `GET /api/health/ready`. HTTP 200 means the app can query PostgreSQL using its configured database URL. An unavailable database returns HTTP 503. Docker Compose uses this endpoint for new images and keeps the login check for images through v2.9.0.
 
 The booking migration uses PostgreSQL's `btree_gist` extension. For an existing deployment, ensure the migration role can install it or ask the database administrator to install it first. Resolve overlapping active bookings for the same provider before upgrading.
 
@@ -256,7 +273,7 @@ If an older installation still uses the credentials shipped in its example file,
 Jalankan NexCal di komputer sendiri untuk melihat jadwal dan reservasi pasien fiktif. Gunakan Bash di Linux x86-64 atau WSL dengan integrasi Docker Desktop. Siapkan Git, OpenSSL, dan Docker Compose 2.24.4 atau lebih baru. Mulai dari direktori baru.
 
 ```bash
-git clone --branch v2.9.0 --depth 1 https://github.com/ribato22/nexcal.git nexcal-demo &&
+git clone --branch v2.13.2 --depth 1 https://github.com/ribato22/nexcal.git nexcal-demo &&
 cd nexcal-demo &&
 sh scripts/init-env.sh
 ```
@@ -440,7 +457,8 @@ Menemukan masalah? Sertakan versi dan langkah untuk mengulanginya. Untuk ide fit
 
 ## 💡 Roadmap
 
-### Completed through v2.9.0
+### Completed through v2.13.2
+
 - [x] Multi-provider support (organizations with OWNER/STAFF roles)
 - [x] Staff management UI & provider-aware booking wizard
 - [x] WhatsApp booking status notifications via MultiWA
@@ -457,6 +475,10 @@ Menemukan masalah? Sertakan versi dan langkah untuk mengulanginya. Untuk ide fit
 - [x] Private calendar exports, signed booking webhooks and versioned Docker images (v2.7)
 - [x] Service price previews and daily receipt CSVs (v2.8)
 - [x] First-booking guide, opt-in WhatsApp reminders, refund reporting and a one-command restore drill (v2.9)
+- [x] Receptionist access, day filters and pagination, cashier payment methods, one-command backup, and database readiness checks (v2.10)
+- [x] Staff deactivation, audited visit transfers, and backup freshness checks (v2.11)
+- [x] Owner rescheduling, public HTTPS checks, and owner account recovery from the Docker host (v2.12)
+- [x] Owner checks for missing Midtrans receipts and a two-day WhatsApp reminder follow-up list (v2.13)
 
 The [roadmap](ROADMAP.md) lists workflows under consideration and the questions clinics can help answer.
 

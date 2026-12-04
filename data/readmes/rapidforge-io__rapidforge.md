@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://github.com/rapidforge-io/rapidforge/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg" alt="License"></a>
   <a href="https://golang.org/"><img src="https://img.shields.io/badge/Go-1.27.4+-00ADD8?logo=go" alt="Go Version"></a>
-  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-22.0+-339933?logo=node.js" alt="Node Version"></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-24.0+-339933?logo=node.js" alt="Node Version"></a>
 </p>
 
 <p align="center">
@@ -138,7 +138,16 @@ Our release process ensures stability by testing RapidForge **with** RapidForge.
 1.  **Code Merger**: Pull Requests are reviewed and merged into the `main` branch.
 2.  **Staging Deployment**: The main branch is deployed to our internal test server by maintainer.
 3.  **Dogfooding & Testing**: We use this internal rapidforge instance to run integration tests and perform manual testing. We verify changes by using RapidForge to test RapidForge.
-4.  **Release**: Once changes are verified and stable, we create a new release.
+4.  **Release**: Once changes are verified and stable, bump the version, commit it, tag it and push the tag:
+
+    ```bash
+    ./scripts/release.sh minor     # or major / patch; prompts before pushing
+    ```
+
+    The script takes the current version from the newest `vX.Y.Z` tag and refuses
+    to run if `main.go` disagrees with it. Pushing the tag triggers
+    `.github/workflows/release.yml`, which runs GoReleaser to build the binaries
+    and images.
 
 ## 📜 License
 

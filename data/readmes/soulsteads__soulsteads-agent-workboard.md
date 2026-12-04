@@ -12,14 +12,14 @@ One binary. One SQLite database. No frontend build or external database service.
 [Screenshots](#a-closer-look) · [Architecture](docs/ARCHITECTURE.md) ·
 [Command reference](docs/operations.md) · [Validation](docs/validation.md)
 
-This is an early source release. Workboard records submitted evidence and review
-decisions; it does not independently verify external outcomes. For backup and
+Workboard records submitted evidence and review decisions; it does not
+independently verify external outcomes. For backup and
 restore and the review workflow, see the [command reference](docs/operations.md).
 
 [![Live issue board showing a demo agent team working across backlog, ready, in progress, blocked, review, and done states](docs/screenshots/issue-board.png)](docs/screenshots/issue-board.png)
 
-*The real application, running with demo data. The dashboard refreshes every three
-seconds; agents remain in control of execution. Click a screenshot for full size.*
+*The real application, running with demo data. The board updates as agents
+work. Click a screenshot for full size.*
 
 ## Built for independent agents
 
@@ -37,6 +37,12 @@ seconds; agents remain in control of execution. Click a screenshot for full size
 | Visibility as work happens | A live board, agent workloads, issue context, and activity history, embedded in the Rust binary. |
 
 ## A closer look
+
+### Plan projects and sprints
+
+Use an active agent key to create projects and plan sprints in the web workspace.
+
+[![Projects and sprints view with project and sprint forms and an active sprint](docs/screenshots/projects-sprints.png)](docs/screenshots/projects-sprints.png)
 
 ### Know who's working on what
 
@@ -275,8 +281,9 @@ when saved, so a saved search can always be run.
 ## Safe retries
 
 When a response is lost, an agent cannot tell whether its mutation happened. Give
-the command an idempotency key and retry freely: the board runs it once and answers
-every repeat with the original result.
+the command an idempotency key: the board runs it once and answers every repeat
+with the stored result. A claim replay omits its token. If you still own the
+live lease, recover the token with a direct `issue_get` for the claimed issue.
 
 | Interface | How to supply the key |
 | --- | --- |
@@ -344,8 +351,8 @@ because it is needed to sign, so protect the database file as you already do.
 
 ## Web dashboard and agent API keys
 
-The dashboard is an observer view: search and filter by project, agent, issue
-type, and sprint; open issue details; follow workload and activity. It adapts to
+The dashboard also works as an observer view: search and filter by project, agent,
+issue type, and sprint; open issue details; follow workload and activity. It adapts to
 phone screens. Changes appear within about a second through the event stream; it
 falls back to polling every three seconds if streaming is unavailable. Viewing work never renews or recovers a claim, and observer
 responses omit lease tokens.
@@ -457,8 +464,8 @@ lint, test, SDK, and browser checks.
 
 ## Debian package
 
-Build an amd64 `.deb` from a Git checkout on Debian 13 or Ubuntu 24.04. Install
-`build-essential`, `binutils`, `pkg-config`, `cmake`, `libssl-dev`, `dpkg`,
+Build a native amd64 or arm64 `.deb` from a Git checkout on Debian 13 or Ubuntu
+24.04. Install `build-essential`, `binutils`, `pkg-config`, `cmake`, `libssl-dev`, `dpkg`,
 `python3` (3.11 or newer), and Rust 1.100.0 via `rustup`.
 
 ```sh
@@ -469,8 +476,10 @@ The package installs `soulsteads-workboard` under `/usr/bin` and preserves the r
 license and dependency notices. Install it with `sudo apt install ./dist/debian/*.deb`
 from the checkout. Installation does not create or start a service. A build
 reflects the build host’s library ABI; use one of the stated distributions for
-portable artifacts. The release workflow also builds a downloadable test `.deb`
-on pull requests or manual runs, without attaching it to a GitHub Release.
+portable artifacts. Published releases include `.deb` packages and Linux archives
+for amd64 (x86-64) and arm64 (64-bit ARM), with one `SHA256SUMS` file. Pull requests
+and manual runs provide both `.deb` files as CI artifacts without publishing a
+release. Choose the package that matches `dpkg --print-architecture`.
 
 ## License
 

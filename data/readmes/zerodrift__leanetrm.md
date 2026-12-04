@@ -23,12 +23,54 @@ same retained business facts and explicit capability boundaries.
 For a worked PPA example, follow the [PPA tester guide](docs/experimental-ppa-testing.md)
 for synthetic booking, graphical break-even pricing and settlement previews.
 
+Local implementation in progress: [P&L](docs/trading-pnl.md) supports original
+endpoint knowledge and common-cutoff restatement; the [FX baseline](docs/fx-reporting-design.md)
+has managed curve, cash and reporting consumers. FX report integration and full
+[lifecycle/population qualification](docs/pnl-lifecycle-qualification.md) remain
+open. This branch is not a deployed capability statement.
+
 The mandatory [instrument contract](docs/instrument-contracts.md) requires every
 financial product to derive from `Instrument`. Futures and exchange-traded options
 are the only Side-free products; all others must compose concrete Sides that own
 their schedules and PV. Independent signed memberships and trade quantities remain
 separate. Implemented composition and remaining qualification work are
 recorded in [the plan](docs/plan.md).
+
+## Core architecture
+
+Four foundational contracts govern storage, pricing and risk across every desk:
+
+1. **Bi-temporal ledger on stock PostgreSQL:** Every business fact and relationship
+   retains independent effective-time (`effective_from`/`effective_to`) and
+   commit-certified knowledge-time (`known_from`/`known_to`) coordinates on
+   unmodified PostgreSQL with `track_commit_timestamp=on`—never overwriting
+   history and never leaking later corrections or closes into earlier views
+   (D22–D26, D375). See [historical context and temporal data](docs/context.md)
+   and [architecture §7](docs/architecture.md#7-persistence-revisions-and-historical-replay).
+2. **Connected calculation graph:** Primitive quotes, basis spreads, rolling
+   contract selectors and custom curve recipes compile into one acyclic dependency
+   graph (`DependencyPlan` / `GraphSession<T>`) with lazy paged memoization,
+   reverse affected-closure traversal and copy-on-write frame advances. See
+   [connected curve calculation](docs/connected-calculation.md) and the
+   [graph kernel benchmark](docs/connected-graph-benchmark.md).
+3. **Immutable scenario layers and ephemeral runtime contexts:** Financial
+   contexts are constructed per authorized operation and released before commit
+   (no saved context stores, D434–D435). Price, clock and volatility shocks are
+   immutable sparse overlay layers (up to 64 levels deep) over admitted inputs;
+   risk applies shocks once to a shared scenario and asks the portfolio to value
+   through its normal `PV` contract. See [valuation context layers](docs/valuation-context-layers.md),
+   [runtime context cutover](docs/ephemeral-context-cutover.md) and
+   [nested scenarios](docs/risk-engine.md).
+4. **Unit instruments, reusable Sides and external quantity scaling:** Every
+   instrument values one normalized unit; signed quantities, books, parties and
+   lifecycle state stay outside on `Trade`. Economic parameters marked with
+   `[EconomicDefinition]` / `[IdentityField]` establish canonical equivalence so
+   identical instruments (and shared immutable `Side`s across instruments) are
+   evaluated once per affected scenario and scaled across applicable trades and
+   books (D11, D145–D147, D417, D516). See
+   [unit instruments and trade bindings](docs/instrument-contracts.md),
+   [architecture §3.1 & §5.2](docs/architecture.md#31-definition-identity-and-versions)
+   and the [shared scenario benchmark](docs/risk-benchmark.md).
 
 ## Feature inventory
 
@@ -117,8 +159,11 @@ are included in the implemented inventory.
   rows when successor economics are unchanged. Exercise and daily quantity rights
   carry across an amendment: each binding keeps and values its own exercise groups
   and swing days with their elections; an election from the effective day onward
-  refuses until its withdrawal is in force, and an exercise group or a coupled
-  swing period the effective day would cut refuses. Later operations and cuts
+  refuses until its withdrawal is in force, and an exercise group the effective
+  day would cut refuses. A swing month or term coupled by a per-period total or
+  a changed-day count that the effective day cuts is divided by each binding's
+  stated limits for its days, which its elections and valuation use, and the
+  ticket fills a pro rata suggestion of the totals for review (D503). Later operations and cuts
   inside charge rows also constrain amendments. See [gas contracts](docs/physical-gas-side.md) and
   [the deal ticket](docs/deal-ticket.md).
 - **Gas exercise and swing rights:** physical exercise elections and automatic
@@ -134,6 +179,13 @@ are included in the implemented inventory.
   keep their own schedules. See
   [daily billing](docs/gas-cash-billing.md), [monthly bills](docs/gas-monthly-bills.md)
   and [charge contracts](docs/physical-gas-side.md#independent-gas-charges-d450).
+- **Settlement terms and counterparty statements:** an explicit settlement
+  terms election per agreement (procedure, due grouping, tax treatment), and a
+  monthly statement per legal entity, counterparty and agreement over issued gas
+  trade bills, with receive/pay totals per due group, net only where elected, and
+  each blocking trade named, in a new **Settlements → Statements** page; terms are
+  recorded under Reference Data → Parties. No document is issued yet. See
+  [settlement statements](docs/settlement-statements.md).
 - **Gas delivery desk:** before-flow, intraday and retro nominations, separate
   counterparty/pipeline acknowledgments, reviewed schedule adoption, statement
   balances and after-flow imbalance transfers. Two-location confirmations and
@@ -350,6 +402,20 @@ statement reconciliation and financial-accounting work for each.
   and assisted external lookup remain separate work. See
   [reference data](docs/reference-data.md) and
   [workspace scope](docs/reference-data-workspace.md).
+- **Exchange connectors and margin adapters (managed interfaces & synthetic proxies, D519, local):**
+  unified managed interfaces, centralized contract-enforcement facades
+  (`ExchangeConnectors`, `MarginAssessment`) and clean-room wire adapters for CME
+  STP (FIXML), ICE Trade Capture (FIX 4.4), generic broker drop-copy, CME/ICE
+  settlements, unified ISO interval power and reference capture, and CME/ICE
+  clearing statement reconciliation, plus margin methodology adapters for native
+  `RiskEngine` futures PV scenario scans (`NativeScenarioScanMarginAdapter`),
+  legacy SPAN risk arrays, CME SPAN 2, ICE IRM 1/2, ISDA SIMM and BCBS–IOSCO
+  standardized schedule—each paired with explicitly labelled synthetic loopback
+  proxies (`SyntheticProxy`), an offline CLI demo (`tools/OpenEtrm.ExchangeDemo`),
+  and zero proprietary SDKs or parameter files. Database persistence, UI screens
+  and live exchange/clearing qualification remain planned. See
+  [exchange connectors](docs/exchange-connectors.md) and
+  [margin adapters](docs/margin-adapters.md).
 
 ### P&L, scenarios and portfolio risk
 
@@ -411,13 +477,36 @@ statement reconciliation and financial-accounting work for each.
   events never write actual settlements or payments; event-aware parametric risk
   remains open. See [economic horizon risk](docs/lifecycle-delivery.md#economic-horizon)
   and [projection contracts](docs/lifecycle-projection.md).
-- **Volatility fitting and option analytics:** calibrate each listed series to
-  its settlement; fit a quadratic log-moneyness smile per expiry, with fit residuals,
-  term structure, rich/cheap heat maps and linked 3D views. Background fit jobs
-  retain inputs, revisions and per-series delta/gamma/vega/theta. The option strategy
-  view combines legs on one expiry/underlying and accepts an explicit volatility
-  shift. Fitted surfaces are analytical, not the source for booked-option PV.
-  See [volatility surfaces](docs/vol-surfaces.md) and [listed options](docs/futures-options.md).
+- **Volatility fitting, surface definitions, product bindings, shocks and option analytics:**
+  calibrate each listed series to its settlement; fit a quadratic log-moneyness
+  smile per expiry, with fit residuals, term structure, rich/cheap heat maps and
+  linked 3D views. Background fit jobs retain inputs, revisions and per-series
+  delta/gamma/vega/relative-vega/theta. Under
+  [D513](docs/decisions.md#d513--volatility-surface-definitions-and-dated-absolute-default-shocks)
+  and
+  [D514](docs/decisions.md#d514--certified-per-product-volatility-surface-bindings-and-opt-in-surface-backed-option-valuation)
+  (merged on `master`, Increments 1 and 2 of
+  [D512](docs/decisions.md#d512--volatility-surfaces-as-priced-market-objects)),
+  **Reference Data → Curves → Surface definitions** governs versioned surface
+  definitions, dated default volatility shocks and certified per-product surface
+  bindings in `market_data` without requiring `ReadTrades`, D408 option analytics
+  consume each definition's pinned active default shock, and portfolio Risk offers
+  explicit opt-in surface-backed option valuation (`vol_surface_bound_v1` /
+  `surface-bound-v1`) with pinned worker replay and bit-for-bit parity against
+  default `option_implied_volatility_held_v1`. On the local branch
+  `vol-surface-portfolio-vega`
+  ([D518](docs/decisions.md#d518--parallel-volatility-surface-shocks-relative-defaults-dual-vega-analytics-and-volatility-layered-price-steps),
+  Increment 4, not yet merged or deployed), surface definitions also support
+  dated `relative` default shocks `(0, 0.5)` alongside `absolute`, D408 option
+  fits/positions/strategies compute both `vega` and `relativeVega` from one
+  parallel surface axis without doubling tree solves, and opt-in
+  `vol_surface_bound_v1` portfolio Risk admits parallel `absolute` (`vega`,
+  `CCY / vol pt`) and `relative` (`relativeVega`, `CCY / 1% vol`) surface shocks
+  and sequential additive/multiplicative volatility stress layers with
+  volatility-layered `PriceSteps` refresh. The option strategy view combines legs
+  on one expiry/underlying and accepts an explicit volatility shift. See
+  [volatility surfaces](docs/vol-surfaces.md) and
+  [listed options](docs/futures-options.md).
 - **Correlation and stochastic risk modeling:** aligned historical factors feed
   explicit sample covariance/correlation estimation, parametric risk, correlated
   Gaussian Monte Carlo and PCA/loadings/residual diagnostics. Separately authored
@@ -441,7 +530,9 @@ statement reconciliation and financial-accounting work for each.
 ### Workbench, history and access
 
 - **Blotter:** booked positions appear while initial valuation runs, with bounded
-  pricing memory and bounded parallel PPA, gas and swap calculations. Opening a
+  pricing memory and bounded parallel PPA, gas and swap calculations. A PPA
+  booking gives the page back once saved, its booked row pending until its
+  values arrive (D517). Opening a
   new future reads its current catalog without repricing the portfolio. PPA frame
   choices and discount receipts avoid repeating dense market inputs. The
   [automated journey benchmark](docs/hosted-journey-benchmark.md) measures fresh
@@ -521,15 +612,15 @@ statement reconciliation and financial-accounting work for each.
 Open PR scope checked on **2026-12-01**. These features are not yet claims about
 master or the hosted release.
 
-- **Swing periods cut by running amendments:** a swing month or term coupled by
-  a per-period total or a changed-day count no longer refuses an amendment that
-  cuts it. The amendment states each binding's own limits for its days of the
-  period, which its elections and valuation use, and the ticket fills a pro rata
-  suggestion of the totals for review. A per-day total needs no statement; a
-  budget shared across bindings and a term extended past its end remain future
-  work. See
-  [gas contracts](docs/physical-gas-side.md#running-amendments-d470) and D503 in
-  [decisions](docs/decisions.md).
+- **Shared swing budgets across running amendments:** instead of stating each
+  binding's limits for a cut swing period (D503), an amendment may keep it as
+  one budget of the right's own limits shared by the bindings; it chooses one
+  or the other explicitly. Elections on any binding draw on that budget, and
+  each binding values the period once over all its days and is attributed
+  exactly its share by gas days, in base, up and down risk. Turning a shared
+  budget into stated shares later is refused for now under the owner's policy.
+  See [gas contracts](docs/physical-gas-side.md#running-amendments-d470)
+  and D508 in [decisions](docs/decisions.md).
 
 ## In progress
 
@@ -586,9 +677,22 @@ contracts and independent examples; see [NGL coverage](docs/parcel-cargo-account
 **FX-linked products and fuller P&L attribution:** currency-specific yield curves
 are implemented, but FX translation, cross-currency commodity settlement and
 quanto/compo products are not. A CAD-linked index payable in USD needs explicit
-FX terms; a currency label alone selects no payoff. Skew/smile dynamics and
-separate volatility, correlation and rate effects in P&L explain remain open.
-See [currency scope](docs/currency-and-price-units.md) and
+FX terms; a currency label alone selects no payoff. Governed volatility surface
+definitions, dated default shocks driving D408 option analytics
+([D513](docs/decisions.md#d513--volatility-surface-definitions-and-dated-absolute-default-shocks))
+and certified per-product surface bindings with explicit opt-in surface-backed
+option valuation (`vol_surface_bound_v1` / `surface-bound-v1`,
+[D514](docs/decisions.md#d514--certified-per-product-volatility-surface-bindings-and-opt-in-surface-backed-option-valuation))
+are merged on `master`; parallel `absolute`/`relative` surface volatility shocks,
+`relative` defaults and dual `vega`/`relativeVega` analytics are implemented
+locally on branch `vol-surface-portfolio-vega`
+([D518](docs/decisions.md#d518--parallel-volatility-surface-shocks-relative-defaults-dual-vega-analytics-and-volatility-layered-price-steps),
+not yet merged or deployed). Scheduled close-triggered fitting, sticky-moneyness
+skew/smile dynamics, model-parameter/per-slice vegas and separate volatility,
+correlation and rate effects in P&L explain remain planned increments in
+[D512](docs/decisions.md#d512--volatility-surfaces-as-priced-market-objects).
+See [currency scope](docs/currency-and-price-units.md),
+[volatility surfaces](docs/vol-surfaces.md) and
 [P&L scope](docs/trading-pnl.md#current-explain-and-volatility-policy).
 
 **Cross-margining remains planned in separate bilateral and cleared phases.**
@@ -676,6 +780,14 @@ The preview builds the app, creates its own throwaway PostgreSQL cluster seeded 
 synthetic data, and deletes it when you stop it with Ctrl+C. It never connects to an
 existing database.
 
+With Docker instead of local toolchains, the [preview container](docs/preview-container.md)
+runs the same launcher; publish it on host loopback port 8080 exactly as shown:
+
+```sh
+docker build -f deploy/preview.Dockerfile -t leanetrm-preview .
+docker run --rm -it -p 127.0.0.1:8080:8081 leanetrm-preview
+```
+
 Add `--with-regional-seed` for [regional currency examples](docs/regional-seed.md):
 NYC and UK closes plus working GBP, EUR and CAD swaps with independent discount
 curves. The preset uses explicitly synthetic 2020 history and preserves the
@@ -705,8 +817,12 @@ automatically enrolled or ready to net.
 - [Architecture and domain contracts](docs/architecture.md)
 - [Delivery plan and acceptance criteria](docs/plan.md)
 - [Decisions, proposals and unresolved choices](docs/decisions.md)
-- [Events and lifecycle](docs/lifecycle.md)
 - [Historical context and temporal data](docs/context.md)
+- [Connected curve calculation, booked projections and scenarios](docs/connected-calculation.md)
+- [Valuation context and scenario layers](docs/valuation-context-layers.md)
+- [Runtime context cutover (ephemeral contexts)](docs/ephemeral-context-cutover.md)
+- [Unit instruments, reusable Sides and trade bindings](docs/instrument-contracts.md)
+- [Events and lifecycle](docs/lifecycle.md)
 - [Market model proposal and key linkages](docs/market-model.md)
 
 **Implementation**
@@ -770,6 +886,14 @@ The [hosted release baseline](docs/hosted-pilot.md#verified-release-baseline) re
 what was verified on leanetrm.com; committed features can be newer than that release.
 
 ## Development
+
+LeanETRM is built to be maintained primarily by AI, with human customization and
+contributions welcome. Explicit contracts, schema invariants and thorough behavior
+tests are the durable assets. We prioritize correct behavior, speed and exhaustive
+verification ahead of stylistic polish; internal code is meant to be improved or
+replaced, not treated as precious. Unit tests with independently derived
+expectations, backed by integration and end-to-end checks, let stronger models
+refactor or rewrite internals over time without breaking documented behavior.
 
 Read the [project instructions](AGENTS.md), [architecture](docs/architecture.md) and
 [delivery plan](docs/plan.md) before changing the application.

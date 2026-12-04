@@ -8,11 +8,11 @@
 
 **Private Documents. Structural Understanding. Verifiable Answers.**
 
-<img src="docs/assets/processing-loop.svg" alt="Animated flow from document upload to structure-aware parsing to cited answers" width="90%"/>
+<img src="docs/assets/processing-loop.svg" alt="Animated flow from document upload to structure-aware parsing to cited answers" width="90%" loading="lazy"/>
 
 *The self-hosted illustration uses a gentle loop, includes a static visual fallback, and honors reduced-motion preferences in viewers that support SVG motion preferences.*
 
-*An open-source workspace that turns complex documents into structured, searchable knowledge — with layout-aware parsing, local semantic vector search, and grounded answers backed by server-verified citations.*
+*An open-source document intelligence workspace for turning complex files into searchable knowledge. DocuMind combines layout-aware parsing, local semantic search, and grounded answers with citations assembled and checked by the server.*
 
 <br/>
 
@@ -28,7 +28,9 @@
 
 <br/>
 
-[Get Started](#quick-start) &middot; [Capabilities](#what-is-documind) &middot; [Architecture](#system-architecture) &middot; [Security](#trust--security-guarantees) &middot; [Deploy](#production-deployment) &middot; [Operations](#observability--recovery) &middot; [Docs](#documentation-index)
+[Get Started](#quick-start) &middot; [Explore capabilities](#what-is-documind) &middot; [Understand the architecture](#system-architecture) &middot; [Review security](#trust--security-guarantees) &middot; [Deploy](#production-deployment) &middot; [Operate](#observability--recovery) &middot; [Browse documentation](#documentation-index)
+
+<sub>Self-hosted document intelligence · Local embeddings · Source-grounded answers</sub>
 
 </div>
 
@@ -45,6 +47,8 @@
 | Integrate with the service | [API at a Glance](#api-at-a-glance) and [API Reference](docs/API.md) |
 | Operate a hosted instance | [Production Deployment](#production-deployment) and [Operations & Troubleshooting](#operations--troubleshooting) |
 | Assess current release readiness | [Project Status & Limitations](#project-status--limitations) |
+
+> **New here?** Start with the [quick start](#quick-start), then follow [your first document](#your-first-document) to upload a file and explore its grounded answers. The default setup runs locally with Docker Compose.
 
 <details>
 <summary><strong>Contents</strong></summary>
@@ -78,31 +82,33 @@
 
 ## What is DocuMind?
 
-Most document Q&A tools treat documents as unstructured blobs of text: they strip tables, ignore layout hierarchy, pass untrusted text straight to an LLM, and let the model hallucinate citations.
+Many document Q&A systems flatten files into plain text, losing tables and layout context. DocuMind keeps document structure available during retrieval and resolves citations from indexed source metadata.
 
 **DocuMind** is an open-source document intelligence platform designed for self-hosting and technical or structured documents. It preserves tables and headings during parsing, indexes content locally with open-source embeddings, and can synthesize answers using Google Gemini while constructing citations on the server from verified vector search metadata.
 
-### Core Capabilities
+### What you can do
 
-- **Structure-Preserving Parsing** — IBM Docling extracts layout hierarchy, multi-column reading order, and tabular data into clean Markdown.
+- **Structure-aware parsing** — IBM Docling extracts layout hierarchy, multi-column reading order, and tabular data into Markdown for downstream indexing.
 - **Local Semantic Retrieval** — Embeds document sections locally using `all-MiniLM-L6-v2` (384-d) via Sentence Transformers, without leaking embedding requests to external APIs.
 - **Grounded Conversational Q&A** — Generates answers with Gemini 3.8 Flash bounded by strict `<DOCUMENT_EVIDENCE>` delimiters.
 - **Server-Constructed Citations** — Chunk IDs, section titles, and relevance scores are assembled by the backend from Qdrant metadata; the LLM cannot invent citations.
-- **Strict Tenant & Document Isolation** — All vector search queries enforce mandatory `user_id` and `document_id` payload filters.
+- **Tenant and document isolation** — Vector search queries apply mandatory `user_id` and `document_id` payload filters.
 
-### At a Glance
+### Product snapshot
+
+The flow is simple: upload a file, let the worker extract and index its structure, then ask questions against retrieved passages.
 
 | Area | Current behavior |
 |---|---|
 | Supported uploads | PDF, DOCX, XLSX, PPTX, TXT, CSV, and Markdown; default maximum size is 25 MB |
 | Processing | Durable Celery jobs, lease-based recovery, and visible per-document processing state |
 | Search | Local 384-dimensional embeddings with Qdrant filtering by owner and document |
-| Answers | Gemini-backed document Q&A when `GEMINI_API_KEY` is configured; deterministic no-evidence response otherwise |
+| Answers | Gemini-backed document Q&A when `GEMINI_API_KEY` is configured; a clear no-evidence response otherwise |
 | Exports | Parsed content as Markdown, text, JSON, HTML, or original upload |
 | Deployment shape | Docker Compose on a single host, with a separate hardened production overlay |
 | Source of truth | PostgreSQL owns accounts, document metadata, and processing lifecycle; vectors are rebuildable |
 
-DocuMind is designed for private, single-host deployments and portfolio-scale use. Before treating it as a production service, complete the live qualification steps described in the deployment runbook and status section below.
+**Deployment scope:** DocuMind targets self-hosted, single-host deployments. Repository deployment tooling is provided, but a live environment must still pass the qualification gates in the [production runbook](docs/DEPLOYMENT-PRODUCTION.md) and [project status](#project-status--limitations) before production use.
 
 ### Who it is for
 
@@ -119,7 +125,7 @@ DocuMind is designed for private, single-host deployments and portfolio-scale us
 | Parsing should be recoverable | PostgreSQL job state, Celery delivery, leases, and scheduled reconciliation cooperate to recover stale work |
 | Derived search data should be replaceable | PostgreSQL and stored parsed artifacts can be used to rebuild the Qdrant index |
 
-These are implementation goals and controls, not a guarantee of perfect extraction, answer accuracy, or uninterrupted availability. Verify important source material directly in the document preview.
+These controls support inspectability and recovery; they do not guarantee perfect extraction, answer accuracy, or uninterrupted availability. Verify important source material in the document preview.
 
 <p align="right"><a href="#documind">↑ Back to top</a></p>
 
@@ -758,7 +764,7 @@ Detailed implementation guides, design records, and API contracts are available 
 
 ## Project Status & Limitations
 
-DocuMind is an actively developed open-source project with deployment and operations tooling in the repository. Tooling being present does not mean a production environment has been provisioned or qualified. The deployment status is:
+DocuMind is an actively developed open-source project with deployment and operations tooling in the repository. The repository state describes available tooling; live readiness depends on completing and recording the environment-specific qualification steps below.
 
 | Deployment phase | Repository status | Live environment status |
 |---|---|---|
@@ -782,7 +788,9 @@ A repository-wide code review addressed several security and reliability edge ca
 
 These changes improve repository behavior but do not replace live staging qualification, provider checks, a restore rehearsal, or the production launch gates listed above. Automated test suites were not run as part of this review.
 
-Operational and product limitations that remain relevant regardless of phase status:
+### Operational considerations
+
+The following constraints apply even after the deployment phases are complete:
 
 - **Resource profile** — Intensive Docling parsing needs at least 4 GB RAM allocated to the worker; size using representative workloads rather than a generic host recommendation.
 - **External model processing** — Embeddings run locally, while grounded chat sends the user question and retrieved evidence to Gemini. Review provider data-handling terms before processing sensitive documents.
@@ -813,7 +821,7 @@ Check the document status and backend/worker/scheduler logs, verify available me
 
 ## Contributing & Developer Workflow
 
-Contributions are welcome! Please follow these steps for local development:
+Contributions are welcome. Use the following commands to install the development dependencies and run the local quality checks:
 
 ```bash
 # Backend static checks and tests
@@ -831,7 +839,7 @@ npm test
 npm run build
 ```
 
-Please ensure all tests pass and code compiles before submitting a pull request. Refer to the [Architecture Decision Records](docs/ARCHITECTURE-DECISIONS.md) before proposing significant architectural changes.
+Before opening a pull request, run the checks relevant to your change and include their results in the description. Review the [Architecture Decision Records](docs/ARCHITECTURE-DECISIONS.md) before proposing significant architectural changes.
 
 ### Continuous integration
 

@@ -18,7 +18,7 @@ It works in [Claude Code](https://claude.ai/claude-code), [pi](https://pi.dev), 
 
 The goal is sessions that run for hours instead of hitting the context limit in minutes. [Results](#results) shows what is measured today, and the [quality benchmark](docs/benchmarks.md) what the summaries keep.
 
-**Status: the pipeline is settled and maintained; current work is adoption and visible effect.** Easier install, a way to see what it saves, and more coding agents ship on a weekly release, along with fixes. Beyond fixes, changes to what is summarized, stored or retrieved are not planned. Measured in small studies ([benchmarks](docs/benchmarks.md#task-success-benchmark)): fewer compactions where sessions were long enough to compact, and no change in solved tasks that can be told apart from chance. Why, and what it deliberately won't become: [ROADMAP.md](ROADMAP.md).
+**Status: the pipeline is settled and maintained; current work is fitting alongside what you already run.** Working beside other output-rewriting tools such as rtk, more coding agents, and download verification without `gh` ship on a weekly release, along with fixes. Beyond fixes, changes to what is summarized, stored or retrieved are not planned. Measured in small studies ([benchmarks](docs/benchmarks.md#task-success-benchmark)): fewer compactions where sessions were long enough to compact, and no change in solved tasks that can be told apart from chance. Why, and what it deliberately won't become: [ROADMAP.md](ROADMAP.md).
 
 ![mcp-recall demo](demo/demo.gif)
 
@@ -54,11 +54,11 @@ mcp-recall needs an agent that lets a hook rewrite a tool's result before the mo
 | [OpenCode](https://opencode.ai) | **Supported** | `mcp-recall install` adds a plugin ([details](docs/install.md#opencode)) |
 | xAI `grok` CLI | **Supported** in folders you trust in grok | Reads Claude Code's setup ([details](docs/install.md#grok)) |
 | GitHub Copilot CLI | **On request** | Its documented hooks should work, untested; ask in [#476](https://github.com/sakebomb/mcp-recall/issues/476) |
-| OpenAI Codex CLI | **Waiting on Codex** | A hook can't yet replace a result without an error ([openai/codex#38135](https://github.com/openai/codex/issues/38135)) |
+| OpenAI Codex CLI | **Waiting on Codex** | A hook can't yet replace a result without an error; followed in [#519](https://github.com/sakebomb/mcp-recall/issues/519) |
 | Gemini CLI, Qwen Code | **Not possible today** | A hook can replace a result only by reporting an error |
 | Cursor | **Not possible today** | Its hook doesn't say which MCP server a result came from |
 
-Using an agent that isn't listed? Say so in [#473](https://github.com/sakebomb/mcp-recall/issues/473).
+Using an agent that isn't listed? [Open an issue](https://github.com/sakebomb/mcp-recall/issues/new) naming it; the agents above were surveyed in [#473](https://github.com/sakebomb/mcp-recall/issues/473).
 
 ---
 
@@ -240,7 +240,7 @@ Each project gets its own SQLite database under `~/.local/share/mcp-recall/`. `m
 
 - **Credentials are never stored.** Password-manager MCPs (1Password, Bitwarden, Vault and others) are blocked by name, credential-like tool names (`*secret*`, `*token*`, `*api_key*`, …) by pattern, and every output is scanned for secrets (PEM headers, GitHub PATs, AWS keys) before any write. A tool blocked by mistake goes in `denylist.allowlist`. Full lists: [SECURITY.md](SECURITY.md).
 - **Everything stays on your machine**, in `~/.local/share/mcp-recall/`. Nothing is sent anywhere. The database holds full tool outputs, so treat it accordingly. `recall__forget(all: true, confirmed: true)` wipes the current project; deleting the directory wipes everything.
-- **Running alongside rtk:** its command-rewriting hook was measured with mcp-recall, and the [install guide](docs/install.md#running-alongside-rtk) says what changes. Its PostToolUse pipeline is untested.
+- **Running alongside rtk:** its command-rewriting hook works with mcp-recall as is. Its optional PostToolUse pipeline also rewrites some Bash output, and Claude gets whichever summary finishes last: the [install guide](docs/install.md#with-rtks-posttooluse-pipeline) gives the one-line rtk setting that leaves Bash to mcp-recall, and `mcp-recall status` warns until it is set.
 
 ### Error contract
 

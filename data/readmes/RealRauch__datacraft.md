@@ -10,7 +10,7 @@ navigation pane, tabbed documents, datasheet and design views, the QBE query
 builder and a form/report canvas. It reads Jet3/Jet4 `.mdb`, ACE `.accdb`,
 SQLite databases and CSV directories, and writes Jet4/ACE, SQLite and CSV
 directories on verified table/row paths (the
-[compatibility matrix](#compatibility-matrix-verified-2026-12-01) states
+[compatibility matrix](#compatibility-matrix-verified-2026-12-03) states
 exactly what is covered), runs natively on macOS, Windows and Linux, and is
 designed to be operated by humans **and** AI agents through the same command
 API.
@@ -38,7 +38,7 @@ macOS and Linux.*
 
 > [!NOTE]
 > **DataCraft is pre-1.0; expect breaking changes.** The verified
-> compatibility claims are in the [matrix below](#compatibility-matrix-verified-2026-12-01);
+> compatibility claims are in the [matrix below](#compatibility-matrix-verified-2026-12-03);
 > current work lives in [PROGRESS.md](PROGRESS.md) and
 > [BACKLOG.md](BACKLOG.md). DataCraft is an independent clean-room
 > project, not affiliated with Microsoft.
@@ -49,8 +49,22 @@ Prebuilt archives for Windows, macOS and Linux are on the
 [releases page](https://github.com/RealRauch/datacraft/releases/latest).
 Each archive carries the desktop shell (`datacraft`), the CLI
 (`datacraft-cli`), the MCP endpoint (`datacraft-mcp`), the sample
-databases and the third-party notices. Unpack it and run the binary — no
+databases and the third-party notices. Unpack it and run the binary - no
 Rust toolchain needed. The same page carries the `checksums-sha256.txt`.
+
+Linux also ships `datacraft-<version>-x86_64.AppImage`, a single-file
+artifact built on the Ubuntu 22.04 glibc baseline: make it executable and
+run it (it needs `libfuse2`; on systems without FUSE use
+`--appimage-extract-and-run` or extract it with `--appimage-extract`). The
+AppImage carries the same binaries, samples and notices as the archive.
+
+Windows also ships `datacraft-<version>-setup.exe`, a per-user installer (no
+administrator prompt): Start Menu shortcut, an Apps & Features entry, a clean
+uninstall and an optional task that puts the CLI and MCP endpoint on the user
+`PATH` (default off). It deliberately registers no file associations — the
+desktop binary reads no path arguments. The installer is **unsigned**, like
+every current DataCraft artifact: on first run Windows SmartScreen shows the
+"unrecognized app" warning — choose *More info* → *Run anyway*.
 
 From source (Rust 1.98+, pinned in `rust-toolchain.toml`; rustup installs
 it automatically on build):
@@ -79,7 +93,7 @@ The libmdb oracle cross-check additionally runs in CI (ubuntu and macOS, with
   canvas — in an original visual language of its own.
 - **Your files.** Verified read paths for Jet3/Jet4 `.mdb`, ACE `.accdb`,
   SQLite and CSV, verified Jet4/ACE and SQLite writes, pure Rust. The
-  [matrix](#compatibility-matrix-verified-2026-12-01) names every covered and
+  [matrix](#compatibility-matrix-verified-2026-12-03) names every covered and
   unsupported path — no blanket "bit-for-bit" claim.
 - **Clean-room.** Format knowledge comes from public specifications and our
   own black-box observation; MDB Tools is a test-time oracle, never linked
@@ -164,12 +178,12 @@ command bus.
 
 The full inventory — every capability with its phase provenance and known
 limits — is in [docs/FEATURES.md](docs/FEATURES.md). The format claims are
-in the [compatibility matrix](#compatibility-matrix-verified-2026-12-01);
+in the [compatibility matrix](#compatibility-matrix-verified-2026-12-03);
 the honest phase-by-phase picture is in
 [docs/ROADMAP.md](docs/ROADMAP.md), and the format facts are catalogued in
 [docs/FORMAT-JET.md](docs/FORMAT-JET.md).
 
-## Compatibility matrix (verified 2026-12-01)
+## Compatibility matrix (verified 2026-12-03)
 
 **Read** means decode through the `StoragePort`; **write** means the path
 is exercised against a real file. Writes are verified as Access-readable
@@ -181,7 +195,7 @@ lanes and CI runs — is in
 | Format / path | Read | Write | Known limits |
 | --- | --- | --- | --- |
 | **Jet3 `.mdb`** | ✅ tables, TDEF chains, jump-table rows, overflow/LVAL, embedded OLE, RC4 password | ⬜ | fixture-tested only (no libmdb oracle); no write path; Jet3 VBA/macro definitions stay name-only |
-| **Jet4 `.mdb`** | ✅ tables, catalog, rows, OLE/memo, relationships, native queries, index metadata, RC4 passwords | ✅ create/alter/drop table, table rename, insert/update/delete, indexes, relationships, journaled batches, AutoNumber; engine-accepted and user-verified in real Access (2026-11-07) | writer verified on Jet4 only; index B-trees are maintained incrementally and split at capacity at any depth (interior split, phase 113 - a 100k indexed compact was engine-accepted 2026-12-01 with `SELECT COUNT(*)` = 100 000); engine-refused files recover through the create-path re-encode (49.4, M67); unsupported `MSysQueries` constructs surface as `native_queries_error` |
+| **Jet4 `.mdb`** | ✅ tables, catalog, rows, OLE/memo, relationships, native queries, index metadata, RC4 passwords | ✅ create/alter/drop table, table rename, insert/update/delete, indexes, relationships, journaled batches, AutoNumber; engine-accepted and user-verified in real Access (2026-11-07) | writer verified on Jet4 only; index B-trees are maintained incrementally and split at capacity at any depth (interior split, phase 113 - a 100k indexed compact was engine-accepted 2026-12-01 with `SELECT COUNT(*)` = 100 000), and an emptied leaf of a deep interior leaves the book without unlinking the surviving interior (phase 117, DAO-accepted 2026-12-02); engine-refused files recover through the create-path re-encode (49.4, M67); unsupported `MSysQueries` constructs surface as `native_queries_error` |
 | **ACE `.accdb`** | ✅ 2007/2010/2016 tables, complex values, named macros, VBA project | ✅ create/alter/drop table, insert/update/delete, indexes, relationships on 2007/2010 | mdb-tools cross-checks the three template fixtures read-side in CI; the write reference is decode∘op∘decode against the pristine bytes; Office-encrypted files answer `Unsupported` |
 | **Access co-existence** | ✅ a sibling lock file (`.ldb`/`.laccdb`) opens the session read-only and is named in the snapshot, the status bar and the Info page | ⬜ read-only while the lock file exists | DataCraft never creates or deletes lock files; detection is existence-only (M59) |
 | **Linked-table inventory** | ✅ a Jet/ACE file's `MSysObjects` link records are listed read-only: ODBC (`Type` 4) and Access-file (`Type` 6) links with local name, external database or connect string, foreign name and flags; connect strings arrive with `PWD`/`PASSWORD` redacted, in the nav pane, the CLI and the MCP snapshot | ⬜ no resolution, no connection, nothing written — opening a link answers a precise refusal | the target is never dialled or checked, so a link whose target is gone still reports its record; the inventory is the whole of roadmap §9 stage 0 (server drivers are later stages) |
@@ -260,7 +274,7 @@ changelog. Compatibility is bought ring by ring — expression service →
 query engine → macros → forms runtime. DataCraft implements **no VBA
 interpreter or runtime**; VBA is extracted, displayed and statically
 analyzed only (ADR-2). The verified claim set is the
-[compatibility matrix](#compatibility-matrix-verified-2026-12-01).
+[compatibility matrix](#compatibility-matrix-verified-2026-12-03).
 ## Contributing
 
 The working agreement is [`AGENTS.md`](AGENTS.md); the practical entry —

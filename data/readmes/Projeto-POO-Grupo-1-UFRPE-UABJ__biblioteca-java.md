@@ -37,20 +37,18 @@ Sua estrutura foi planejada de forma modular e orientada a camadas (`modelos`, `
 | | Funcionalidade | Descrição |
 | :---: | :--- | :--- |
 | <sub> </sub> | <sub> </sub> | <sub> </sub> |
-| 💾 | **Persistência em SQLite** | Criação automática das tabelas (`usuario`, `livro` e `emprestimo`) com integridade referencial na inicialização e armazenamento contínuo dos dados via classes DAO (`LivroDAO`, `UsuarioDAO` e `EmprestimoDAO`). |
-| 📚 | **Gerenciamento de Livros (CRUD)** | Cadastro de títulos com ISBN único e total de exemplares, listagem completa, busca por título ou autor, edição (mantendo dados atuais ao pressionar Enter) e remoção segura do acervo. |
-| 👥 | **Gerenciamento de Usuários (CRUD)** | Cadastro diferenciado entre **Alunos** e **Professores** com matrícula única, listagem exibindo prazo, taxa de multa e empréstimos ativos, além de edição e remoção com confirmação. |
-| 🔄 | **Registro e Exclusão de Empréstimos** | Realização de retiradas por ID de usuário e livro, validando estoque e limite com atualização simultânea no banco e cálculo da data prevista, além da opção de apagar registros de empréstimos. |
-| 💸 | **Devolução e Cálculo de Multas** | Encerramento de empréstimos com data atual ou informada manualmente (`AAAA-MM-DD`), apurando automaticamente os dias de atraso, calculando a multa e atualizando saldo de exemplares e limite no banco. |
-| ⏰ | **Listagem e Filtros de Empréstimos** | Consulta detalhada dos empréstimos usando os filtros `TODOS`, `ATIVOS`, `ENCERRADOS` e `ATRASADOS`, exibindo status, datas, dias de atraso e multa acumulada ou total. |
-| 🛡️ | **Validação e Tratamento no Terminal** | Menu interativo com 13 operações no console, tratamento de entradas inválidas (campos vazios, números ou datas fora do padrão) e exibição amigável de erros de negócio e restrições do banco (`UNIQUE` e `FOREIGN KEY`). |
+| 🖥️ | **Interface Gráfica (Swing)** | Navegação pelo `TelaMenu` para as telas de `TelaLivros`, `TelaUsuarios` e `TelaEmprestimos`, com tabelas, menu de contexto (botão direito) e avisos em caixas de diálogo. |
+| 💾 | **Persistência em SQLite** | Criação automática das tabelas (`usuario`, `livro` e `emprestimo`) em `Conexao` e operações no banco via `LivroDAO`, `UsuarioDAO` e `EmprestimoDAO`. |
+| 📚 | **Livros (CRUD, Busca e Filtros)** | Cadastro, listagem ordenável, edição, remoção, busca combinada (ID, título, autor ou ISBN) e filtros de disponibilidade (`FiltroLivros`). |
+| 👥 | **Usuários (CRUD, Busca e Filtros)** | Cadastro de **Alunos** e **Professores**, edição, remoção, busca, histórico de empréstimos e filtros (`FiltroUsuarios`). |
+| 🔄 | **Empréstimos e Devoluções** | Registro com cálculo automático da data prevista, devolução na data atual ou em outra data (`dd/MM/yyyy`), cálculo de multa e exclusão de registros encerrados. |
+| ⏰ | **Acompanhamento de Atrasos** | Filtros de empréstimos (`FiltroEmprestimos`) com destaque em vermelho na tabela para os empréstimos atrasados. |
+| 📄 | **Relatórios em CSV** | Exportação via `Exportador` para livros, usuários e empréstimos (com opção de período e escolha de separador `;` ou `,`). |
 | <sub> </sub> | <sub> </sub> | <sub> </sub> |
 
 ---
 
 ## ⚖️ Regras de Negócio
-
-O domínio do sistema aplica políticas distintas conforme a categoria do usuário:
 
 | Perfil | Prazo de Devolução | Multa Diária por Atraso | Limite de Empréstimos Simultâneos |
 | :--- | :---: | :---: | :---: |
@@ -59,13 +57,13 @@ O domínio do sistema aplica políticas distintas conforme a categoria do usuár
 | **Professor** | 15 dias | R$ 0,50 / dia | 5 empréstimos |
 | <sub> </sub> | <sub> </sub> | <sub> </sub> | <sub> </sub> |
 
-**Restrições adicionais garantidas por exceções customizadas e pelo banco de dados:**
-- `LivroIndisponivelException`: Impede o empréstimo de títulos sem exemplares disponíveis no acervo.
-- `LimiteEmprestimosException`: Bloqueia novas retiradas caso o usuário já tenha atingido seu teto de empréstimos ativos.
-- `EmprestimoEncerradoException`: Impede o encerramento ou devolução de um empréstimo que já foi concluído anteriormente.
-- `OperacaoInvalidaException`: Valida campos obrigatórios e quantidade positiva de exemplares no cadastro/edição, impede duplicidade de ISBN ou matrícula nos gerenciadores, bloqueia a remoção de livros com exemplares emprestados ou usuários com empréstimos ativos e impede reduzir o total de exemplares abaixo dos disponíveis.
-- `RegistroNaoEncontradoException`: Sinaliza buscas ou operações sobre IDs inexistentes de usuário, livro ou empréstimo no banco de dados.
-- **Integridade de datas e banco (`IllegalArgumentException` e `SQLException`)**: Impede devoluções com data nula ou anterior à data do empréstimo, garante unicidade (`UNIQUE`) para `isbn` e `matricula` e protege o histórico contra exclusões indevidas por chave estrangeira (`FOREIGN KEY ... ON DELETE RESTRICT`).
+**Validações e exceções do sistema:**
+- `LivroIndisponivelException`: impede empréstimo quando não há exemplares disponíveis.
+- `LimiteEmprestimosException`: bloqueia novos empréstimos ao atingir o limite do usuário.
+- `EmprestimoEncerradoException`: impede devolver novamente um empréstimo já encerrado.
+- `OperacaoInvalidaException`: valida campos obrigatórios, impede ISBN ou matrícula duplicados, impede reduzir o estoque abaixo da quantidade emprestada e bloqueia a remoção de livros ou usuários com empréstimos em aberto.
+- `RegistroNaoEncontradoException`: indica que o ID informado não existe no banco.
+- **Integridade de datas e banco**: `IllegalArgumentException` para data de devolução anterior ao empréstimo e restrições no SQLite (`UNIQUE` em `isbn`/`matricula` e `FOREIGN KEY ... ON DELETE RESTRICT`).
 
 ---
 
@@ -74,13 +72,15 @@ O domínio do sistema aplica políticas distintas conforme a categoria do usuár
 | Conceito | Onde aparece | Aplicação no Projeto |
 | :--- | :--- | :--- |
 | <sub> </sub> | <sub> </sub> | <sub> </sub> |
-| **Classe Abstrata** | `Usuario` | Define a estrutura base dos leitores e obriga as subclasses a implementarem prazo, taxa, limite e tipo. |
-| **Herança e Liskov** | `Aluno` e `Professor` | Estendem `Usuario` sem duplicar código e são reconstruídos do banco e usados de forma intercambiável pelo sistema. |
-| **Polimorfismo** | `Emprestimo`, `UsuarioDAO` e `BibliotecaApp` | Chamam `getPrazo()`, `getTaxa()` e `getLimiteMaximo()` via `Usuario` sem usar condicionais nas regras de negócio, além de instanciarem dinamicamente o perfil correto a partir do banco. |
-| **Encapsulamento** | `Livro`, `Usuario`, `Emprestimo` e `Conexao` | Atributos privados alterados apenas por métodos controlados (`emprestarExemplar()`, `devolver()`, `somarLimite()`), e configuração da conexão/criação das tabelas isolada em `Conexao`. |
-| **Sobrecarga** | `Emprestimo`, `Livro`, `Usuario` e `Gerenciador*` | Múltiplas assinaturas nos construtores (novos registros vs. reconstrução do SQLite) e nos métodos `devolver()`, `encerrarEmprestimo()`, `listarLivros()` e `listarUsuarios()`. |
-| **Relacionamentos e Camadas** | `modelos`, `gerenciadores` e `dao` | Agregação de `Usuario` e `Livro` em `Emprestimo`, dependência do enum `FiltroEmprestimos` e separação da persistência JDBC nas classes `LivroDAO`, `UsuarioDAO` e `EmprestimoDAO`. |
+| **Classe Abstrata** | `Usuario` | Reúne os atributos comuns (`id`, `nome`, `matricula`, `limite`) e define os métodos abstratos de prazo, taxa, limite máximo e tipo. |
+| **Herança** | `Aluno` e `Professor` | Estendem `Usuario` e implementam as regras específicas de cada perfil sem duplicar código. |
+| **Polimorfismo** | `Emprestimo` e telas | Chamam `getPrazo()`, `getTaxa()`, `getLimiteMaximo()` e `getTipo()` via `Usuario` sem `if` para tratar o tipo nas regras de negócio. |
+| **Encapsulamento** | `Livro`, `Usuario` e `Emprestimo` | Atributos privados controlados por métodos como `emprestarExemplar()`, `devolverExemplar()`, `somarLimite()`, `subtrairLimite()` e `devolver()`. |
+| **Sobrecarga** | `modelos`, `gerenciadores` e `UtilidadesTelas` | Construtores para novo registro vs. leitura do banco, `encerrarEmprestimo()`, `buscarLivros()` e `ajustarTamanho()`. |
+| **Relacionamentos** | `Emprestimo`, `gerenciadores` e `dao` | Agregação entre `Emprestimo`, `Usuario` e `Livro`, além da separação entre interface (`telas`), regras (`gerenciadores`), domínio (`modelos`) e banco (`dao`). |
 | <sub> </sub> | <sub> </sub> | <sub> </sub> |
+
+---
 
 ## 🚀 Instalação e Execução
 
@@ -90,24 +90,20 @@ O domínio do sistema aplica políticas distintas conforme a categoria do usuár
 ### Opção 1: Clonando o Repositório
 
 1. Clone o projeto e acesse a pasta.
-2. Execute o arquivo **BibliotecaApp.java** localizado em `src/main/java/telas` em sua IDE de preferência ou através do terminal.
+2. Execute o arquivo **TelaMenu.java** localizado em `src/main/java/telas` na sua IDE de preferência.
 
 ### Opção 2: Pelo Executável
 
-1. Baixe o arquivo `biblioteca-ENTREGA-3.jar` [aqui](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/releases/tag/entrega3).
-2. Abra o terminal na pasta onde o arquivo foi salvo e execute o seguinte comando:
+1. Baixe o arquivo `biblioteca-ENTREGA-4.jar` [aqui](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/releases/tag/entrega4).
+2. Abra o arquivo baixado diretamente normalmente para iniciar o sistema.
 
-   ```bash
-   java -jar biblioteca-ENTREGA-3.jar
-   ```
+### Opção 3: Banco de Dados para Testes (Opcional)
 
-### Opção 3: Banco de Dados Pré-populado (Opcional)
+Caso queira testar o sistema imediatamente com registros de exemplo:
 
-Caso queira testar o sistema imediatamente com dados já cadastrados:
-
-1. Na mesma [página da release](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/releases/tag/entrega3), baixe o arquivo `biblioteca.db`, que já contém livros, usuários e empréstimos pré-cadastrados.
-2. Mova o arquivo `biblioteca.db` para a mesma pasta onde você salvou o `biblioteca-ENTREGA-3.jar` (ou para a pasta raiz do projeto, caso execute pelo código-fonte).
-3. Execute o programa normalmente, o sistema carregará os dados existentes automaticamente.
+1. Na mesma [página da release](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/releases/tag/entrega4), baixe o arquivo `biblioteca.db`, que já contém livros, usuários e empréstimos cadastrados.
+2. Coloque o arquivo `biblioteca.db` na mesma pasta onde você salvou o `biblioteca-ENTREGA-4.jar` (ou na pasta raiz do projeto, caso execute pelo código-fonte).
+3. Abra o arquivo baixado para iniciar o sistema.
 
 ---
 
@@ -116,4 +112,4 @@ Caso queira testar o sistema imediatamente com dados já cadastrados:
 - [x] **Entrega 1 (`06/11`) - Modelagem:** Diagrama UML e protótipos de tela. [<kbd>🏷️ entrega1</kbd>](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/tree/entrega1)
 - [X] **Entrega 2 (`26/11`) - Núcleo do Domínio:** Classes de modelo, regras de negócio aplicadas, exceções e main funcional no terminal. [<kbd>🏷️ entrega2</kbd>](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/tree/entrega2)
 - [X] **Entrega 3 (`26/11`) - Persistência:** Integração com banco SQLite, criação automática de tabelas e classes DAO. [<kbd>🏷️ entrega3</kbd>](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/tree/entrega3)
-- [ ] **Entrega 4 (`03/12`) - Versão Final:** Interface gráfica completa em Swing, tratamento visual de erros e exportação CSV. <kbd>🏷️ entrega4</kbd>
+- [X] **Entrega 4 (`03/12`) - Versão Final:** Interface gráfica completa em Swing, tratamento visual de erros e exportação CSV. [<kbd>🏷️ entrega4</kbd>](https://github.com/Projeto-POO-Grupo-1-UFRPE-UABJ/biblioteca-java/tree/entrega4)

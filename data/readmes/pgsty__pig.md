@@ -3,23 +3,23 @@
 [![Website: pig.pgsty.com](https://img.shields.io/badge/Website-pig.pgsty.com-slategray?style=flat&logo=cilium&logoColor=white)](https://pig.pgsty.com/)
 [![Doc: pig](https://img.shields.io/badge/Docs-pig-slategray?style=flat)](https://pig.pgsty.com/docs/)
 [![Version: v1.11.0](https://img.shields.io/badge/version-v1.11.0-slategray?style=flat)](https://github.com/pgsty/pig/releases/tag/v1.11.0)
-[![Pigsty: v4.6.0](https://img.shields.io/badge/Pigsty-v4.6.0-slategray?style=flat)](https://pigsty.io/docs/about/release)
+[![Pigsty: v4.7.0](https://img.shields.io/badge/Pigsty-v4.7.0-slategray?style=flat)](https://pigsty.io/docs/about/release)
 [![License: Apache-2.0](https://img.shields.io/github/license/pgsty/pig?logo=opensourceinitiative&logoColor=green&color=slategray)](https://github.com/pgsty/pig/blob/main/LICENSE)
-[![Extensions: 627](https://img.shields.io/badge/extensions-627-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pigsty.io/ext/list)
+[![Extensions: 632](https://img.shields.io/badge/extensions-632-%233E668F?style=flat&logo=postgresql&logoColor=white&labelColor=3E668F)](https://pigsty.io/ext/list)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/pgsty/pig)
 
 [**pig**](https://pig.pgsty.com/intro/) is an open-source PostgreSQL and extension package manager for [mainstream](https://pigsty.io/ext/os/) (EL/Debian/Ubuntu) Linux.
 
-Install PostgreSQL 15–19 and explore a catalog of [627 packaged entries](https://pigsty.io/ext/list) on `amd64` or `arm64` hosts through the native OS package manager.
+Install PostgreSQL 15–19 through the native package manager on `amd64` or `arm64` Linux. PIG's catalog lists [632 extensions](https://pigsty.io/ext/list).
 
 PIG-owned commands can emit self-describing structured results with `-o json` or `-o yaml`, making it an **Agent-Friendly** PostgreSQL CLI tool. Native passthrough commands retain their own interaction and output contract.
 Also explore the full [**PGEXT.CLOUD directory**](https://pgext.cloud/) of 2,818 catalogued PostgreSQL extensions.
 
 ## Current catalog snapshot
 
-The current public catalog metric is **627 packaged entries**. The entries map to **520** distinct package names when PostgreSQL contrib modules are included, and the package view used for availability reports covers **457** non-contrib package families. The full PGEXT.CLOUD directory contains **2,818** ecosystem entries, including packaged, source-only, and provider-specific extensions.
+The bundled extension catalog contains **632 entries**, including packaged SQL utilities. The entries map to **525** distinct package names when PostgreSQL contrib modules are included, and the package view used for availability reports covers **462** non-contrib package families. The full PGEXT.CLOUD directory contains **2,818** ecosystem entries, including packaged, source-only, and provider-specific extensions.
 
-The count follows the catalog directory-entry contract: it measures coverage, while package names, platform availability, PostgreSQL-major support, and database enablement remain separate properties. The bundled snapshot uses the **2026-11-23 627-entry** public metric; later catalog data can be loaded with `pig ext reload`.
+Use `pig ext avail` to check package availability for your platform and PostgreSQL major. Run `pig ext reload` to use a newer catalog in place of the bundled **632-entry** snapshot.
 
 [![PostgreSQL Extension Ecosystem](https://pigsty.io/img/pigsty/ecosystem.jpg)](https://medium.com/@fengruohang/postgres-is-eating-the-database-world-157c204dcfc4)
 
@@ -48,7 +48,7 @@ $ pig install pg18              # install PostgreSQL 18 kernel packages
 $ pig ext add pg_duckdb -v 18   # install the pg_duckdb extension (for current pg18)
 ```
 
-These commands install host packages. Creating or configuring an extension inside a database is a separate PostgreSQL operation. Check the [advanced usage](#advanced-usage) for details and the [full list of 627 catalog entries](https://pigsty.io/ext/list/).
+These commands install host packages. Creating or configuring an extension inside a database is a separate PostgreSQL operation. Check the [advanced usage](#advanced-usage) for details and the [full list of 632 catalog entries](https://pigsty.io/ext/list/).
 
 [![asciicast](https://asciinema.org/a/695902.svg)](https://asciinema.org/a/695902)
 
@@ -67,7 +67,7 @@ curl -fsSL https://repo.pigsty.cc/pig | bash   # mainland china mirror
 
 Or just download and extract the binary, or use the `apt/dnf` package manager:
 
-For Ubuntu 22.04 / 24.04 & Debian 12 / 13 or any compatible platforms:
+For Ubuntu 22.04 / 24.04 / 26.04 & Debian 12 / 13 or any compatible platforms:
 
 ```bash
 sudo tee /etc/apt/sources.list.d/pigsty.list > /dev/null <<EOF
@@ -226,10 +226,8 @@ pig ext link 17               # create /usr/pgsql -> /usr/pgsql-17 or /usr/lib/p
 
 **Using Alias**
 
-`pig install` and `pig ext add` support alias translation; `pig ext install` remains a compatibility alias. Alias resolution has two parts:
-
-1. Static aliases from [`cli/ext/catalog.go`](https://github.com/pgsty/pig/blob/main/cli/ext/catalog.go) (`LoadAliasMap`, with OS/arch overrides).
-2. Dynamic category aliases from [`cli/ext/alias_dynamic.go`](https://github.com/pgsty/pig/blob/main/cli/ext/alias_dynamic.go).
+`pig install` and `pig ext add` translate aliases. Static package groups follow the host OS and architecture.
+Category groups select packages from the current catalog for the requested PostgreSQL major. [Package aliases](https://pig.pgsty.com/ext/#package-aliases)
 
 Common PostgreSQL kernel aliases:
 
@@ -307,7 +305,8 @@ Take el for examples:
 "polardb":             "polardb-$v"
 "orioledb":            "orioledb_$v"
 "orioledb-server":     "orioledb-$v"
-"openhalodb":          "openhalodb-$v"
+"openhalodb":          "openhalodb-19"
+"openhalo-19":         "openhalodb-19"
 "percona-core":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg_tde18"
 "percona-main":        "percona-postgresql18,percona-postgresql18-server,percona-postgresql18-contrib,percona-postgresql18-plperl,percona-postgresql18-plpython3,percona-postgresql18-pltcl,percona-pg_tde18,percona-postgis35_18,percona-postgis35_18-client,percona-postgis35_18-utils,percona-pgvector_18,percona-wal2json18,percona-pg_repack18,percona-pgaudit18,percona-pgaudit18_set_user,percona-pg_stat_monitor18,percona-pg_gather"
 "ferretdb":            "ferretdb2"
@@ -399,10 +398,10 @@ $ pig ext avail                      # show all packages availability on current
 
 ```bash
 vagrant@meta:~$ pig ext avail
-✓ Found 449 packages available on u24.arm64
+✓ Found 455 packages available on u24.arm64
 
 Extension Availability on u24.aarch64 : https://pigsty.io/ext/os/u24.aarch64
-Showing 457 packages with 627 extensions  (green = PIGSTY, blue = PGDG)
+Showing 462 packages with 632 extensions  (green = PIGSTY, blue = PGDG)
 
 Pkg                     19          18          17          16          15
 timescaledb             -           2.32.1      2.32.1      2.32.1      2.28.3
@@ -449,7 +448,7 @@ $ pig ext info pg_duckdb
 │ Language     │ C++                                                                           │
 │ Website      │ https://github.com/duckdb/pg_duckdb                                           │
 │ Details      │ https://pigsty.io/ext/e/pg_duckdb                                             │
-│ Source       │ pg_duckdb-1.1.1.tar.gz                                                        │
+│ Source       │ pg_duckdb-1.2.2.tar.gz curl-8.23.0.tar.gz                                     │
 ├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
 │ Properties                                                                                   │
 ├──────────────┬────────────┬─────────────┬───────────┬────────────┬─────────────┬─────────────┤
@@ -466,23 +465,23 @@ $ pig ext info pg_duckdb
 │ EXT Summary                                                                                  │
 ├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
 │ Repository   │ PIGSTY                                                                        │
-│ Version      │ 1.1.1                                                                         │
-│ PG Version   │ 18, 17, 16, 15, 14                                                            │
-│ Schemas      │ public                                                                        │
+│ Version      │ 1.2.2                                                                         │
+│ PG Version   │ 19, 18, 17, 16, 15                                                            │
+│ Schemas      │ duckdb                                                                        │
 ├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
 │ RPM Package                                                                                  │
 ├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
 │ Package      │ pg_duckdb_$v                                                                  │
 │ Repository   │ PIGSTY                                                                        │
-│ Version      │ 1.1.1                                                                         │
-│ PG Version   │ 18, 17, 16, 15, 14                                                            │
+│ Version      │ 1.2.2                                                                         │
+│ PG Version   │ 19, 18, 17, 16, 15                                                            │
 ├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
 │ DEB Package                                                                                  │
 ├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
 │ Package      │ postgresql-$v-pg-duckdb                                                       │
 │ Repository   │ PIGSTY                                                                        │
-│ Version      │ 1.1.1                                                                         │
-│ PG Version   │ 18, 17, 16, 15, 14                                                            │
+│ Version      │ 1.2.2                                                                         │
+│ PG Version   │ 19, 18, 17, 16, 15                                                            │
 ├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
 │ Operation                                                                                    │
 ├──────────────┬───────────────────────────────────────────────────────────────────────────────┤
@@ -491,11 +490,11 @@ $ pig ext info pg_duckdb
 │ CREATE       │ CREATE EXTENSION pg_duckdb;                                                   │
 │ BUILD        │ pig build pkg pg_duckdb;  # build rpm / deb                                   │
 ├──────────────┴───────────────────────────────────────────────────────────────────────────────┤
-│ Comment: conflict with duckdb_fdw                                                            │
+│ Comment: Embeds DuckDB 2.0.1. Preload required. Conflicts with duckdb_fdw.                   │
 ╰──────────────────────────────────────────────────────────────────────────────────────────────╯
 # Print in JSON format
 $ pig ext info pg_duckdb -o json
-{"api":1,"success":true,"code":0,"message":"Extension: pg_duckdb","data":{"name":"pg_duckdb","pkg":"pg_duckdb","lead_ext":"pg_duckdb","category":"OLAP","license":"MIT","language":"C++","version":"1.1.1","url":"https://github.com/duckdb/pg_duckdb","source":"pg_duckdb-1.1.1.tar.gz","description":"DuckDB Embedded in Postgres","zh_desc":"在PostgreSQL中的嵌入式DuckDB扩展","properties":{"has_bin":false,"has_lib":true,"need_load":true,"need_ddl":true,"relocatable":"f","trusted":"f"},"required_by":["pg_mooncake"],"see_also":["pg_mooncake","pg_ducklake","duckdb_fdw","pg_parquet","pg_lake","pg_clickhouse","aws_s3","file_fdw","pg_bulkload","columnar"],"pg_ver":["18","17","16","15","14"],"schemas":["public"],"rpm_package":{"package":"pg_duckdb_$v","repository":"PIGSTY","version":"1.1.1","pg_ver":["18","17","16","15","14"]},"deb_package":{"package":"postgresql-$v-pg-duckdb","repository":"PIGSTY","version":"1.1.1","pg_ver":["18","17","16","15","14"]},"operations":{"install":"pig ext add pg_duckdb","config":"shared_preload_libraries = 'pg_duckdb'","create":"CREATE EXTENSION pg_duckdb;","build":"pig build pkg pg_duckdb;  # build rpm / deb"},"comment":"conflict with duckdb_fdw"}}
+{"api":1,"success":true,"code":0,"message":"Extension: pg_duckdb","data":{"name":"pg_duckdb","pkg":"pg_duckdb","lead_ext":"pg_duckdb","category":"OLAP","license":"MIT","language":"C++","version":"1.2.2","url":"https://github.com/duckdb/pg_duckdb","source":"pg_duckdb-1.2.2.tar.gz curl-8.23.0.tar.gz","description":"DuckDB Embedded in Postgres","zh_desc":"在PostgreSQL中的嵌入式DuckDB扩展","properties":{"has_bin":false,"has_lib":true,"need_load":true,"need_ddl":true,"relocatable":"f","trusted":"f"},"required_by":["pg_mooncake"],"see_also":["pg_mooncake","pg_ducklake","duckdb_fdw","pg_parquet","pg_lake","pg_clickhouse","aws_s3","file_fdw","pg_bulkload","columnar"],"pg_ver":["19","18","17","16","15"],"schemas":["duckdb"],"rpm_package":{"package":"pg_duckdb_$v","repository":"PIGSTY","version":"1.2.2","pg_ver":["19","18","17","16","15"]},"deb_package":{"package":"postgresql-$v-pg-duckdb","repository":"PIGSTY","version":"1.2.2","pg_ver":["19","18","17","16","15"]},"operations":{"install":"pig ext add pg_duckdb","config":"shared_preload_libraries = 'pg_duckdb'","create":"CREATE EXTENSION pg_duckdb;","build":"pig build pkg pg_duckdb;  # build rpm / deb"},"comment":"Embeds DuckDB 2.0.1. Preload required. Conflicts with duckdb_fdw."}}
 ```
 
 **Print Extension Availability**
@@ -505,46 +504,46 @@ You can get extension package availability with `pig ext avail` subcommand:
 ```bash
 $ pig ext avail postgis
 
-✓ Availability for postgis: 80/80 avail
+✓ Availability for postgis: 78/80 avail
 
 postgis (postgis) - PostGIS geometry and geography spatial types and functions
-Latest: 3.6.4 | 80/80 avail, PG14, PG15, PG16, PG17, PG18
+Latest: 3.7.0 | 78/80 avail, PG15, PG16, PG17, PG18, PG19
 Details: https://pigsty.io/ext/e/postgis  (green = PIGSTY, blue = PGDG)
 
 ╭──────────────┬──────────────┬──────────────┬──────────────┬──────────────┬──────────────╮
-│ OS \ PG      │      18      │      17      │      16      │      15      │      14      │
+│ OS \ PG      │      19      │      18      │      17      │      16      │      15      │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el8.x86_64   │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ el8.x86_64   │     n/a      │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el8.aarch64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ el8.aarch64  │     n/a      │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el9.x86_64   │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ el9.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el9.aarch64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ el9.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el10.x86_64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ el10.x86_64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ el10.aarch64 │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ el10.aarch64 │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d12.x86_64   │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ d12.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d12.aarch64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ d12.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d13.x86_64   │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ d13.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ d13.aarch64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ d13.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u22.x86_64   │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ u22.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u22.aarch64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ u22.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u24.x86_64   │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ u24.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u24.aarch64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ u24.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u26.x86_64   │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ u26.x86_64   │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ├──────────────┼──────────────┼──────────────┼──────────────┼──────────────┼──────────────┤
-│ u26.aarch64  │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │    3.6.4     │
+│ u26.aarch64  │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │    3.7.0     │
 ╰──────────────┴──────────────┴──────────────┴──────────────┴──────────────┴──────────────╯
 ```
 
