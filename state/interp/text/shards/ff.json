@@ -3961,5 +3961,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6be17895de2c": {
+  "identity": {
+   "one_liner": "位于编码代理与 Git 之间的 Go 单二进制，用确定性 AST 门禁拦截提交",
+   "review": "Nomos 是一个约 20MB 的静态 Go 二进制，运行在 Claude Code、Cursor 等编码代理与 Git 之间，不消耗 LLM token。它通过 nomos xray 扫描代码库健康度，nomos init 启用分支保护、基线棘轮和 42 个 AST 质量门禁，在 git commit 时约 24ms 内拦截弱化测试、空壳桩代码等行为。支持 11 种语言，可选 CI 变异证明与隔离 worktree。安装通过 curl 脚本完成。",
+   "highlights": [
+    "在 feat/* 分支上对 Go、TypeScript、Python、Rust、Java 等 11 种语言运行 42 个确定性 AST 门禁，单文件检查约 24ms，不消耗 LLM token",
+    "提供 nomos xray 只读扫描，生成 0-100 的 AI Hangover Score 及热点报告，零仓库写入",
+    "通过 nomos init --ci 生成 SARIF CI 工作流，nomos init --worktrees 启用隔离 git worktree 多代理并行"
+   ],
+   "use_cases": [
+    "使用 AI 编码代理的仓库需要防止测试削弱、跳过测试和空壳桩代码进入提交",
+    "存量代码库需要锁定既有债务基线，仅对新增代码施加质量规则",
+    "团队需要在 CI 中以变异测试证明测试有效性，或多代理并行开发需要 worktree 隔离"
+   ]
+  },
+  "sha": "6be17895de2c",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

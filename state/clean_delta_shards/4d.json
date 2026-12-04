@@ -41508,5 +41508,572 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "24173530bf7b+2": {
+  "fn": "werbot/werbot",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "Stable (1.x): the public API stays compatible within `1.x` (docs/api-stability.md); security fixes go to the current and the previous minor release (docs/security.md). Upgrades: docs/upgrading.md."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    16,
+    7,
+    16
+   ],
+   [
+    "replace",
+    16,
+    23,
+    16,
+    17,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    17,
+    19
+   ],
+   [
+    "replace",
+    25,
+    26,
+    19,
+    20,
+    [
+     "On a remote server the login over plain `http://<ip>:8080` does not work (the session cookie is `Secure`): use an SSH tunnel or a TLS proxy, see docs/install.md."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    20,
+    21
+   ],
+   [
+    "replace",
+    27,
+    28,
+    21,
+    22,
+    [
+     "Open http://localhost:8080 and create the first account. What runs, ports and volumes: docs/install.md."
+    ]
+   ],
+   [
+    "equal",
+    28,
+    31,
+    22,
+    25
+   ],
+   [
+    "replace",
+    31,
+    32,
+    25,
+    26,
+    [
+     "Set the SSH address of the pool (Gateways page, pool details; `localhost:2222` for the quick start above), add a resource and bind it to yourself. Then run `werbot login --server http://localhost:8080` on your computer and continue with docs/cli.md."
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    26,
+    27
+   ],
+   [
+    "replace",
+    33,
+    34,
+    27,
+    28,
+    [
+     "AI agents (Claude Code, Codex, Cursor) connect through `werbot mcp`: they run commands and SQL queries (`db_query`, through a verified read-only database credential) as a run of your account, under a read-only baseline, with no SSH key or password of their own (docs/agents.md)."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    39,
+    28,
+    33
+   ],
+   [
+    "replace",
+    39,
+    40,
+    33,
+    34,
+    [
+     "`postgres`, `mysql` (MySQL and MariaDB), `redis`, `mongodb` and `elasticsearch` resources: people use their own clients through `werbot connect`, and the gateway decides every query by its classes under the policy (command rules, approvals) and writes it to a query log with replay. AI agents log in only with a separate read-only credential (`agent_readonly`) whose rights the gateway verifies (docs/databases.md)."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    43,
+    34,
+    37
+   ],
+   [
+    "replace",
+    43,
+    44,
+    37,
+    38,
+    [
+     "MCP clients connect by URL to `<WERBOT_PUBLIC_URL>/mcp` with OAuth, and an agent can ask for one approval of all its steps with `propose_plan` (docs/mcp-remote.md). An `mcp` resource puts an MCP server (Jira, GitHub, an internal tool server) behind the gateway: people reach it with `werbot connect`, agents see its approved tools as `<resource>__<tool>`, and every tool call is checked, pinned and logged (docs/mcp-proxy.md)."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    47,
+    38,
+    41
+   ],
+   [
+    "replace",
+    47,
+    48,
+    41,
+    42,
+    [
+     "With the `ssh_ca` credential the gateway logs in to an SSH target with a certificate for one session: one principal, valid for 5 minutes, signed by a target CA separate from the user CA. `werbot host enroll` gives a host a host certificate, and resources with `host_cert_required` accept only that instead of trusting a key on first use (docs/ssh-ca.md)."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    51,
+    42,
+    45
+   ],
+   [
+    "replace",
+    51,
+    52,
+    45,
+    46,
+    [
+     "Audit, session and query events go to a SIEM through webhook, syslog over TLS or OTLP sinks, in OCSF 1.9.0, CEF or native format, at least once and in order (docs/audit-export.md)."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    55,
+    46,
+    49
+   ],
+   [
+    "replace",
+    55,
+    56,
+    49,
+    50,
+    [
+     "A resource credential can be a `vault://` reference to HashiCorp Vault or OpenBao. The gateway reads the value when a session opens and keeps it only in that session's memory (docs/vault.md)."
+    ]
+   ],
+   [
+    "equal",
+    56,
+    59,
+    50,
+    53
+   ],
+   [
+    "replace",
+    59,
+    63,
+    53,
+    57,
+    [
+     "- Binary and systemd: docs/install.md.",
+     "- Gateway on another host: docs/gateway.md.",
+     "- Web UI on its own host and domain: docs/web.md.",
+     "- Several server replicas and gateway pools: docs/scaling.md."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    57,
+    60
+   ],
+   [
+    "replace",
+    66,
+    67,
+    60,
+    61,
+    [
+     "Releases and images are signed with cosign (keyless) and ship SBOMs. Commands: docs/security.md."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    61,
+    64
+   ],
+   [
+    "replace",
+    70,
+    101,
+    64,
+    95,
+    [
+     "- install.md: Docker Compose, remote access, binary.",
+     "- gateway.md: pools, join tokens, instances, SSH address, firewall, connections.",
+     "- web.md: the web UI on its own host (`werbot web`).",
+     "- configuration.md: every environment variable.",
+     "- upgrading.md: versioning (1.x), backup, upgrade from the beta, upgrade order, gateways N-1, downgrade.",
+     "- api-stability.md: the stable API surface of 1.x, deprecation, version skew between server and gateways, what is not covered.",
+     "- security.md: reporting, supported versions, release verification, threat model (databases, MCP, target CA, export, Vault), local ports, join tokens, CLI sessions and user certificates.",
+     "- scaling.md: replicas, load balancing, MCP affinity and latency budgets, PostgreSQL, Kubernetes, metrics, cluster example.",
+     "- failure-modes.md: what happens when a part fails.",
+     "- audit-export.md: audit export to a SIEM: webhook, syslog over TLS and OTLP sinks, OCSF 1.9.0, CEF and native formats, delivery guarantees, record integrity, retention, `export.gap`, Reset, failing sinks.",
+     "- vault.md: Vault and OpenBao secret stores: `vault://` credential references, the `jwt`, `kubernetes`, `approle` and `token` logins, KV v1 and v2, namespaces, refusals, health, the `secret.fetch` audit.",
+     "- connectors.md: adding a target type.",
+     "- cli.md: `werbot login`, profiles, certificates, `ssh`, `ssh-config`, `proxy`, access requests.",
+     "- jit.md: just-in-time access: requests, approval policies, break-glass, grants, locks, lock mode.",
+     "- policies.md: command policies: risk classes, class overrides, command rules (also for SQL queries), folder rules, the command console, custom Cedar, command approvals, output masking.",
+     "- ssh-hardening.md: host permissions under the Werbot rules: accounts per access level, ACLs, SFTP-only accounts, narrow `sudo`.",
+     "- ssh-ca.md: certificates between the gateway and SSH targets: the `ssh_ca` credential, `host_cert_required`, `werbot host enroll`, renewal, CA rotation, host revocation.",
+     "- connect.md: the `werbot connect` client, also over WebSocket.",
+     "- sftp.md: SFTP and SCP through the gateway: each file operation checked by command rules, folder rules and custom Cedar on the paths the target resolves, approvals, the `file` query log with `sha256`, limits.",
+     "- databases.md: the `postgres` and `mysql` (MySQL and MariaDB) resource types (the Redis, MongoDB and Elasticsearch types follow below): fields, TLS to the database, credentials, `werbot connect` and `psql`, cancel, limits, SQL query checks and approvals, the agent credential and agent sessions, the query log and its replay.",
+     "- redis.md: the `redis` resource type: fields, TLS, `werbot connect` and `redis-cli`, command classes and their limits, pipelines and `MULTI`, approvals, the agent credential (`ACL`), the query log.",
+     "- mongodb.md: the `mongodb` resource type: fields, SCRAM and X.509 login, the standalone `hello` (no transactions or retryable writes), `allowed_databases`, command classes and their limits, approvals, the agent credential (role `read`), the query log.",
+     "- elasticsearch.md: the `elasticsearch` resource type: fields, password and API key credentials, the local HTTP port and its guards, request classes and their limits, `secret_tables`, approvals, the agent credential, the query log.",
+     "- vnet.md: `werbot connect --vnet`: an address and a DNS name per resource, TCP and UDP, on Linux and macOS.",
+     "- web-terminal.md: the web terminal, the live view of a running session, Terminate, close codes and limits.",
+     "- sso.md: single sign-on with OpenID Connect: IdP setup, claims mapping, provisioning and linking, the hourly check, IdP outages.",
+     "- mfa.md: TOTP, passkeys and recovery codes, `require_mfa`, MFA rules for SSH and the web terminal, fresh MFA for admin actions, rate limits.",
+     "- agents.md: AI agents: `werbot mcp` (`ssh_exec`, `db_query`), `werbot agent run`, sponsors, runs, the baseline, limits, the kill switch, agent profiles.",
+     "- mcp-remote.md: the remote MCP endpoint `<WERBOT_PUBLIC_URL>/mcp`: client setup, consent, CIMD and OAuth standards, limits and responses, `propose_plan`, reverse proxy settings.",
+     "- mcp-proxy.md: the `mcp` resource type: upstream credentials (headers, OAuth per member, Werbot assertion), `werbot connect` for people, `<resource>__<tool>` for agents, `mcp.call` policies on tools and arguments, tool pins, the query log.",
+     "- migrate-from-boundary.md: how HashiCorp Boundary objects map to Werbot, what you move by hand."
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    95,
+    96
+   ],
+   [
+    "replace",
+    102,
+    103,
+    96,
+    97,
+    [
+     "The same pages are on the documentation site: https://docs.werbot.com. A demo stack is in `deploy/demo/`. The MCP Registry entry is `server.json`."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    97,
+    98
+   ],
+   [
+    "replace",
+    104,
+    105,
+    98,
+    99,
+    [
+     "Release notes (the changelog): GitHub Releases."
+    ]
+   ],
+   [
+    "equal",
+    105,
+    108,
+    99,
+    102
+   ],
+   [
+    "replace",
+    108,
+    109,
+    102,
+    103,
+    [
+     "Report vulnerabilities privately: docs/security.md."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    124,
+    103,
+    118
+   ],
+   [
+    "replace",
+    124,
+    130,
+    118,
+    119,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    137,
+    119,
+    126
+   ],
+   [
+    "replace",
+    137,
+    138,
+    126,
+    127,
+    [
+     "- `server --with-gateway` also runs a gateway instance in the same process. Each replica joins the system pool `local` of the first organization (by creation time) with a system join token (max uses 1); before `Setup` it checks for an organization every 5s. It reaches its own server over loopback (`http://127.0.0.1:<WERBOT_HTTP_ADDR port>`, tunnel `https://127.0.0.1:<WERBOT_GATEWAY_ADDR port>`), so both addresses must accept connections on 127.0.0.1: leave the host empty (`:8080`) or use `0.0.0.0` or `127.0.0.1`, not a single non-loopback IP. It keeps its identity in `WERBOT_DATA_DIR/gateway` (or `WERBOT_GATEWAY_DATA_DIR`) and reads the other `WERBOT_GATEWAY_*` variables (docs/configuration.md); it refuses loopback, link-local (including cloud metadata), multicast and unspecified targets and the resolved addresses of the database host unless `WERBOT_LOCAL_POOL_ALLOW_LOOPBACK=true` (docs/configuration.md), so a same-host database needs that opt-in, while the host's LAN addresses stay reachable (this applies to `telnet`, `tcp` and `udp` sessions and to health probes; `ssh` resources keep their own dial, so a loopback `ssh` resource connects but its health shows `unhealthy`); its metrics go to the server's `/metrics`. Database and enrollment errors before the instance is enrolled are logged and retried (the wait doubles up to 5 minutes, a new system token each time); a busy SSH port or a failure after enrollment stops the server. On shutdown the gateway drains its sessions before the server closes the tunnel, so allow `WERBOT_GATEWAY_DRAIN_TIMEOUT` plus about 40s for the stop (compose: `stop_grace_period: 70s`)."
+    ]
+   ],
+   [
+    "equal",
+    138,
+    141,
+    127,
+    130
+   ],
+   [
+    "replace",
+    141,
+    142,
+    130,
+    131,
+    [
+     "- Web UI `/sessions` (every user; members see only their own): session list filtered by status and period (owners and admins also by user and resource) and, per session, its details, the recording integrity badge (`Recording verified` when `X-Werbot-Recording-Verified` is `true`, a failure banner otherwise, a notice while the recording is unfinished) and an asciinema player of `/api/recordings/{session_id}.cast`; `postgres` sessions show a filterable table of `/api/recordings/{session_id}.querylog` instead, see docs/databases.md. The list shows the command a session ran with its classes and bytes up and down; the details add kind, target and, for datagram sessions, datagram counts. The resource pages offer `telnet`, `tcp` and `udp` forms (port ranges like `22, 8000-8100`), idle timeout and max duration in minutes, a health dot, connect hints per session kind, and ports on bindings of `tcp` and `udp` resources."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    144,
+    131,
+    133
+   ],
+   [
+    "replace",
+    144,
+    149,
+    133,
+    138,
+    [
+     "- `connect` opens local ports that reach `tcp`, `udp` and other port resources through a gateway (docs/connect.md); `connect --vnet` gives each resource an address and a name `<resource>.<org>.werbot` instead (Linux and macOS, root or `CAP_NET_ADMIN`; docs/vnet.md).",
+     "- `request`, `requests`, `approve`, `deny` ask for just-in-time access to a resource, list requests and decide them (docs/cli.md); `ls` marks resources you can only request with `ACCESS` `request`.",
+     "- `login`, `logout`, `status`, `ls`, `ssh`, `ssh-config` sign the CLI in with a browser or device flow, keep a profile and a short-lived SSH certificate in `WERBOT_HOME`, and open sessions with the system `ssh` (docs/cli.md); `connect` uses the profile when there is one. `proxy` connects stdin and stdout to a gateway (over SSH or its WebSocket URL) for an OpenSSH `ProxyCommand`.",
+     "- `mcp`, `agent run`, `agents` run an AI agent as a run of your account (MCP on stdio, or a program with `ssh` set up) and manage your agents and agent profiles (docs/agents.md).",
+     "- `host enroll`, `host renew`, `host status` run on an SSH host (Linux, root): enroll it with a host join token, install the target CA and a host certificate into sshd, and renew the certificate daily (docs/ssh-ca.md)."
+    ]
+   ],
+   [
+    "equal",
+    149,
+    159,
+    138,
+    148
+   ],
+   [
+    "replace",
+    159,
+    163,
+    148,
+    152,
+    [
+     "- `ApprovalPolicyService` (owners and admins): approval policies that say who may request access to which resources, who approves and how (`manual` or `auto`, `max_duration`, `require_reason`, `four_eyes`, `break_glass`) (docs/jit.md).",
+     "- `AccessRequestService` (every member): access requests, approvals, grants and break-glass reviews. Nobody approves their own request, and a pending request that times out is `expired`, never approved (docs/jit.md).",
+     "- `LockService` (owners and admins): locks on a user, team, resource, grant, CLI session, agent, agent run, the agents of a user or all agents; a lock beats every binding and grant and ends matching sessions within 2 s (docs/jit.md).",
+     "- Organization settings (owners and admins, web UI `/settings`): CLI session lifetimes, grant and request lengths, `lock_mode` and `mask_output` (`agents` by default, `all` or `none`: whose exec output the gateway masks) (docs/jit.md)."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    152,
+    153
+   ],
+   [
+    "replace",
+    164,
+    167,
+    153,
+    156,
+    [
+     "- `PolicyService` command policies (owners and admins, web UI `/policies/commands` and `/policies/custom`): the gateway sorts each exec command and each SQL query into risk classes, and class overrides, command rules (`deny` or `approval`) and custom Cedar policies decide it; a command under `approval` waits until an approver decides on `/requests`. Details: docs/policies.md.",
+     "- `PolicyService` folder and terminal rules (owners and admins, web UI `/policies/paths` and `/policies/terminal`): folder rules limit the paths a command may touch, and terminal rules open interactive shells as a command console that checks every line, or refuse them (docs/policies.md).",
+     "- `AgentService`, `AgentProfileService` (web UI `/agents`): agents with their limits and status, runs with their timeline (tool calls, sessions, approvals, denials), resume and end, and agent profiles for another OS user or a container (docs/agents.md)."
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    156,
+    157
+   ],
+   [
+    "replace",
+    168,
+    172,
+    157,
+    161,
+    [
+     "- `IdentityProviderService` (owners and admins, web UI `/settings/sso`): OpenID Connect single sign-on with claims mapping to teams and roles, verified-email linking and an hourly IdP check that ends sessions of users the IdP refused (docs/sso.md).",
+     "- `AuditSinkService` (owners and admins, fresh MFA, web UI `/settings/audit-export`): audit export to a SIEM through webhook, syslog over TLS and OTLP sinks in native, CEF or OCSF 1.9.0 format, with a test delivery, a cursor reset and a failing-sink banner (docs/audit-export.md).",
+     "- `MFAService`, `MFAChallengeService` (web UI `/profile/mfa`, `/policies/mfa`): TOTP, passkeys and recovery codes; `require_mfa` off, admins or all; MFA rules that ask a second factor on SSH and in the web terminal; fresh MFA for admin actions; rate limits on login, password reset, MFA and the token endpoint (docs/mfa.md).",
+     "- Web terminal and live view (web UI buttons **Open terminal**, **Watch**, **Terminate**): WebSockets `GET /api/terminal?resource=<name>&cols=&rows=` and `GET /api/sessions/{id}/live`, only with a session (cookie or a person's CLI token) and the `Origin` of `WERBOT_WEB_URL`, never for agent tokens. The terminal goes through the gateway like SSH (same access rules, recording and audit, `front: web`); the live view is read-only and audited as `session.observe`. Server replicas bridge streams over the mTLS listener `WERBOT_INTERNAL_ADDR` (default `:8444`). Details, close codes and limits: docs/web-terminal.md."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    161,
+    164
+   ],
+   [
+    "replace",
+    175,
+    176,
+    164,
+    165,
+    [
+     "- `HostService` (web UI `/hosts`, `/hosts/tokens`): host join tokens, enrolled SSH hosts with their certificates, and revocation; `Enroll`, `BeginRenew` and `Renew` are public and authorized by the join token or the host key's signature. `CAService` (web UI `/settings/ca`): the target and host CAs of the organization and their rotation (docs/ssh-ca.md)."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    182,
+    165,
+    171
+   ],
+   [
+    "replace",
+    182,
+    183,
+    171,
+    172,
+    [
+     "- `geoip.refresh` (on start, then daily at 04:00 UTC) downloads the monthly country database from `WERBOT_GEOIP_URL`, by default DB-IP Country Lite from `download.db-ip.com`; MaxMind GeoLite2 and IPinfo Lite also work (configuration.md). The database is stored in Postgres (no files on disk), and every server loads it on start. Without it, country rules deny. IP geolocation by DB-IP (default database)."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    193,
+    172,
+    182
+   ],
+   [
+    "replace",
+    193,
+    194,
+    182,
+    183,
+    [
+     "Fill `.env` as in docs/install.md with `WERBOT_VERSION=dev`, then run `docker compose up -d --wait`."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    201,
+    183,
+    190
+   ],
+   [
+    "replace",
+    201,
+    219,
+    190,
+    191,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    231,
+    191,
+    203
+   ],
+   [
+    "replace",
+    231,
+    232,
+    203,
+    204,
+    [
+     "Stand description and the latest results: `test/load/README.md`. `make load` runs on Linux only (RSS and listening ports come from `/proc`; elsewhere it stops with `load tests need Linux (/proc)` before building anything) and needs docker, Go and `ulimit -n 65536`. Each test in `LOAD_TESTS` (default `L1 L2 L3 L4 L5 L6`) runs on a fresh `werbot-cluster` stand, removed after it; the stand logs of each failed test go to `test/cluster/compose.log`, under a `== <test>` line. L1: 5 000 SSH sessions through the pool, 1 KB/s each for 10 minutes, beside one `werbot connect` with 500 TCP connections at 1 KB/s (`-load.tcp`) and 100 UDP bindings on local ports `20000`+ at one datagram a second (`-load.udp`, one flow each); no errors (an echo missing for 10 s counts), connect p99 ≤ 1 s, spools empty and every session ended with its recording finished within 5 minutes, every recording verified. The mix ramps first and reaches steady state (every connection echoed once, bounded by mix size/`-load.rate` + 30 s; a timeout is a FAIL row) before the measured SSH ramp starts; the `mix ramp` row is a reference. The harness dials nginx on its bridge IP (`10.231.0.10`), not the docker-proxy published port. L2: 200 simulated gateway instances (tunnel stream only) enrolled by one join token in a pool of 10 000 resources, each bound to the user; a new binding reaches every instance within 30 s, p99 ≤ 5 s. L3: L1 with `server1` killed halfway; no session breaks. L4: 2 500 idle sessions per gateway for 5 minutes, each holding a gateway session slot; the gateways listen only on `2222` and `9090`. L5: agent `ssh_exec` calls through `werbot mcp` runs at 1 000 calls a minute, then web terminals relayed across the server replicas (criteria in `test/load/README.md`). L6: the phase-3 budgets of database sessions, the Vault connect, the warm remote `db_query` and the audit export on the stand with the phase-3 targets (criteria in `test/load/README.md`). Every 5 s (L1 also through the drain) the test samples RSS against the budgets of 200 MB + 256 kB per active session (gateway; for every session kind, though a UDP session with 32 flows takes about 512 KiB) and 300 MB + 64 kB per tunnel or relay stream (server), and Postgres connections per server replica (≤ `pool_max_conns` + 2). Each criterion prints a `RESULT | <load> | <metric> | <criterion> | <result> | PASS/FAIL` line. The SSH target and the TCP/UDP echo targets run in the test process and listen on the Docker bridge address (`host.docker.internal` of the gateways), so a host firewall must let the Docker networks reach it. A smaller run: `make load LOAD_ARGS='-load.sessions=100 -load.duration=1m -load.idle=1m -load.rate=50 -load.tcp=50 -load.udp=10 -load.instances=20 -load.resources=500'`. `go test -tags load -short ./test/load/` runs only the helper tests, on any OS; CI runs it with `-race` in the `go-tests (rest)` job."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    240,
+    204,
+    212
+   ],
+   [
+    "delete",
+    240,
+    241,
+    212,
+    212
+   ],
+   [
+    "equal",
+    241,
+    242,
+    212,
+    213
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

@@ -3671,5 +3671,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bfe3c16e9132": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的 MCP 服务器，附自然语言 Agent CLI 与 Web UI",
+   "review": "pgEdge Postgres MCP Server 是一个 Go 编写的 MCP 服务器，让 MCP 兼容客户端（如 Claude Desktop、Cursor、VS Code Copilot）对 PostgreSQL 14+ 数据库执行查询，并提供用自然语言生成 SQL 的 Agent CLI 与 React Web UI。默认以只读事务运行查询，支持用户和 API token 认证、TLS。README 明确说明其会让 LLM 读取全部库结构和数据，仅适合可信用户的内部环境，不面向公开应用。",
+   "highlights": [
+    "提供 MCP Tools、Resources、Prompts，支持查询执行、模式分析、BM25+MMR 混合搜索和向量嵌入生成",
+    "支持 Stdio/HTTP 两种传输方式，以及 CLI、Web UI、Claude Desktop、Cursor、Windsurf、VS Code Copilot 等多种客户端接入",
+    "安全机制包括默认只读事务、用户与带过期的 API token 认证、TLS、SHA256 token 哈希及认证文件热加载"
+   ],
+   "use_cases": [
+    "开发者本地通过 Stdio 客户端以自然语言探索和查询 PostgreSQL 数据库",
+    "团队内部通过 HTTP 模式与 Web UI 进行多用户数据库交互",
+    "为支持 MCP 的 AI 编辑器或桌面应用接入 PostgreSQL 读取能力"
+   ]
+  },
+  "sha": "bfe3c16e9132",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2abf62e1c213": {
+  "identity": {
+   "one_liner": "YDB 的 TypeScript/JavaScript 模块化 SDK，提供类型安全的 YQL 查询。",
+   "review": "这是 YDB 数据库的 JavaScript/TypeScript SDK，采用多包模块化结构，包含核心连接、YQL 查询、事务、类型系统、认证、重试等独立包。面向在 Node.js、Deno、Bun 环境中使用 YDB 的开发者。安装通过 npm 完成，README 注明 main 分支为 v7 开发版，稳定版在 v6 分支，v6 目标 ES2022，CI 测试 Node.js 22/24/26，对 Node.js 20.19+ 为尽力兼容。",
+   "highlights": [
+    "通过 tagged template 实现类型安全的 YQL 查询，支持自动参数绑定与事务（sql.begin）",
+    "按功能拆分为 @ydbjs/core、query、value、api、error、auth、retry、coordination 等 npm 包",
+    "提供 gRPC/Protobuf 服务定义（@ydbjs/api）与分布式信号量等协调功能"
+   ],
+   "use_cases": [
+    "在 Node.js/Deno/Bun 应用中通过参数化 YQL 查询读写 YDB 数据",
+    "需要事务操作的数据库写入场景",
+    "为使用该 SDK 的项目配置 AI 助手（Copilot、Cursor 等）生成遵循 YDB 安全实践的 YQL 代码"
+   ]
+  },
+  "sha": "2abf62e1c213",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1ff13edb681": {
+  "identity": {
+   "one_liner": "自托管轻量平台，用 Bash/Lua/mRuby 脚本构建 Webhook、定时任务和页面",
+   "review": "RapidForge 是一个自托管平台，用于创建 Webhook、API、定时任务和动态页面，脚本逻辑用 Bash、Lua（含 mRuby 支持）编写。采用 Go 编写、SQLite 存储并以单二进制发布，也提供 Docker 镜像；首次启动会向 stdout 打印管理员账号密码。适合需要在内部环境中部署自动化端点和页面、偏好脚本而非完整 API 框架的运维与开发者。",
+   "highlights": [
+    "支持创建自定义路径和方法的 HTTP 端点（Webhook/API），并记录所有执行与响应",
+    "支持 cron 式定时任务、拖拽编辑器构建页面，内置 OAuth2 与 Bearer Token 认证",
+    "以 Go 单二进制发布，使用 SQLite 存储，内置自更新机制；捆绑基于 Cosmopolitan libc 的可移植 Lua 二进制，也可自动检测使用系统安装的 Lua"
+   ],
+   "use_cases": [
+    "自托管 Webhook 接收与处理端点，用于内部系统间的事件回调",
+    "通过 cron 调度周期性运行 Bash/Lua 运维脚本，替代分散的 crontab",
+    "搭建内部工具页面和简单 API，配合 OAuth2/Bearer Token 做访问控制"
+   ]
+  },
+  "sha": "d1ff13edb681",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

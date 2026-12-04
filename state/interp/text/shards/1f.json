@@ -4162,5 +4162,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a9d54e97249b": {
+  "identity": {
+   "one_liner": "在 Nuxt 中简化 PGlite（嵌入式 Postgres）使用的模块",
+   "review": "nuxt-pglite 是一个 Nuxt 模块，为 Nitro 服务端路由提供惰性创建的 PGlite 实例，并支持开发期通过 Postgres wire 协议暴露 socket，使 pg、Drizzle、psql 等工具直接连接；生产环境可切换到真实 Postgres 而无需改动代码。客户端模式以 Web Worker 形式在浏览器运行，默认关闭。支持 Nuxt 4/5、Node、Bun、Deno。",
+   "highlights": [
+    "服务端通过 usePGlite() 提供惰性创建的 PGlite 实例，可在 server/pglite.config.ts 中配置扩展与 init",
+    "开发期以 Postgres wire 协议提供 socket，DATABASE_URL 兼容 pg、postgres.js、Drizzle、Kysely、psql 等工具",
+    "包含迁移（执行 SQL 文件夹并记录已运行文件）、测试工具（按测试分叉数据库）与 DevTools SQL 编辑器"
+   ],
+   "use_cases": [
+    "Nuxt 项目开发期使用嵌入式 Postgres，部署时切换到任意真实 Postgres、Netlify Database、Neon 等",
+    "需要为测试按用例分叉数据库构建的场景，通过 nuxt-pglite/testing 与 Vitest 集成",
+    "浏览器端需要嵌入式 Postgres 的应用（Web Worker 共享、跨标签页、live-query 组合式函数，默认关闭）"
+   ]
+  },
+  "sha": "a9d54e97249b",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "476232a937b4": {
+  "identity": {
+   "one_liner": "本地运行的 npm 供应链安全扫描器，提供静态与可选 LLM 深度分析",
+   "review": "npm-safe 是一个本地优先的 npm 供应链扫描器，通过检查发布元数据与 README 信号生成 0-100 可解释安全评分，opt-in 深度扫描在内存中解析 tarball（限制压缩包 20 MiB、条目 5000），不解压不执行包代码。支持 CLI、CI 门禁、桌面端与 AI agent 技能集成，需 Node.js 20.12+，LLM 分析默认关闭。",
+   "highlights": [
+    "提供 10 条元数据规则与 20 条深度扫描规则，支持本地插件扩展（~/.npm-safe/rules/ 目录加载 ScanRule）",
+    "深度扫描在内存中解析 tarball，验证 npm SRI/shasum 元数据，永不解压或执行包代码",
+    "提供 ci/install gate/diff/批量检查等子命令，扫描历史写入本地 SQLite 数据库"
+   ],
+   "use_cases": [
+    "安装前检查 npm 包：npm-safe check <package> 查看评分与发现",
+    "CI/CD 流水线中扫描直接与传递依赖并按失败级别退出（npm-safe ci --lockfile）",
+    "对比两个已发布版本的证据变化（npm-safe diff）"
+   ]
+  },
+  "sha": "476232a937b4",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

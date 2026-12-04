@@ -3903,5 +3903,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "66c39597da88": {
+  "identity": {
+   "one_liner": "单可执行文件运行的 PostgreSQL，数据库整库存于 .pgdb 文件夹",
+   "review": "minipg 是一个把 Docker Hub 的 postgres:18-alpine 镜像嵌入单个可执行文件的工具，通过 h9 hypervisor 库在宿主机上直接运行 Alpine 的 Postgres 二进制，无需 Linux 内核、VM 镜像或 Docker。数据库以 .pgdb 目录形式存在，可像普通目录一样复制；命令行提供 shell、url、serve、run、dump/restore 等子命令，适合本地开发、测试与 CI 场景。README 明确提示 h9 尚处早期研究原型阶段，建议不要用于无法重建的数据。",
+   "highlights": [
+    "嵌入 postgres:18-alpine 镜像，可经 fetch 下载其他大版本并按 sha256 digest 校验",
+    ".pgdb 目录包含数据、配置、凭据和 Postgres 版本，停止状态可整体复制",
+    "通过 .lock 保证每个 .pgdb 仅一个服务器进程，后台服务器空闲 60 秒后自动停止"
+   ],
+   "use_cases": [
+    "本地开发和测试需要真实 PostgreSQL 的场景",
+    "CI 流水线中运行集成测试（如 minipg run test.pgdb -- go test ./...）",
+    "需要可随项目目录一起拷贝、迁移的数据库存储"
+   ]
+  },
+  "sha": "66c39597da88",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b8e47e57f6a": {
+  "identity": {
+   "one_liner": "面向金融数据的开源知识图谱平台，基于图数据库与 MCP 提供可溯源财务数据",
+   "review": "RoboSystems 是面向金融场景的开源知识图谱平台，将公司账簿、投资组合与 SEC 公开申报数据组织为可溯源的图数据。面向需要为 AI 代理提供结构化财务数据的企业与基金。平台提供实体图、共享资料库与自定义图三种图类型，共享同一本体；每租户独享图数据库实例，通过 MCP、Cypher 与 REST API 访问。可本地 Docker 运行或部署至自有 AWS 账户，采用 Apache 2.0 许可。",
+   "highlights": [
+    "提供实体图、SEC 共享资料库（8,000+ 申报人）与自定义 Parquet 图三种图类型，共享同一本体并使用 XBRL 标准术语标注",
+    "每个租户获得独立 LadybugDB 图数据库实例与独立 PostgreSQL schema，支持 MCP、REST API（写入带 Idempotency-Key 与审计记录）及 AI Operators",
+    "包含 RoboLedger 总账与 RoboInvestor 组合管理两个扩展，报告可导出为 XBRL 2.1、RDF holon、Excel 等格式"
+   ],
+   "use_cases": [
+    "将公司账簿或基金持仓以结构化图数据接入 AI 代理，通过 MCP 进行查询与跨会话记忆",
+    "以 SEC 共享资料库对标上市公司同行数据，进行公司研究与申报文件比较",
+    "在自有服务器或 AWS 账户中自托管部署，保持代码与数据的自主可控"
+   ]
+  },
+  "sha": "1b8e47e57f6a",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

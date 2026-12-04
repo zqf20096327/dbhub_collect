@@ -3392,5 +3392,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ba651b7ef19e": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 Rust DynamoDB 模拟器，支持多种运行形态",
+   "review": "Dynoxide 是一个用 Rust 编写的 DynamoDB 模拟器，底层以 SQLite 存储，可作为 HTTP 服务器、MCP 服务器、嵌入式 Rust 库或浏览器 WebAssembly 构建（WASM）运行。通过 npm、pip、Homebrew、Cargo、Docker 和 GitHub Actions 安装，可将任何 AWS SDK 指向本地端口。它实现了 DynamoDB API，涵盖表、项、事务、PartiQL、Streams、TTL 以及 GSI/LSI；专为本地开发、测试和 CI 设计，明确不支持备份、全局表等仅限云端的操作。",
+   "highlights": [
+    "实现 DynamoDB API，包含表、项、查询与扫描、事务、PartiQL、Streams、TTL、GSI 和 LSI，以及兼容的验证和错误码",
+    "支持 HTTP 服务器、MCP 服务器、嵌入式 Rust 库和 WebAssembly 多种运行形态",
+    "提供 npm、pip、Docker、GitHub Actions 等多种安装方式，并提供导入 CLI 工具"
+   ],
+   "use_cases": [
+    "本地开发和集成测试中替代 DynamoDB 端点",
+    "CI 流水线中启动 DynamoDB 兼容服务",
+    "为编码智能体提供 MCP 服务器，或从 Rust/iOS 应用内嵌调用"
+   ]
+  },
+  "sha": "ba651b7ef19e",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8243e5b61e9f": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管 AI 代理任务看板，用 SQLite 存储，通过 MCP/CLI/HTTP 协调代理认领工作",
+   "review": "这是一个面向自主 AI 代理的自托管任务看板，用 Rust 实现为单一二进制加一个 SQLite 数据库，无前端构建和外部数据库服务。它提供项目、任务、依赖和认领机制：代理通过租约、心跳和修订号竞争认领工作，提交证据后由另一代理独立评审。支持 MCP、JSON CLI、HTTP API 三种接入方式及 Web 工作台。注意它只记录提交的证据与评审决定，不验证外部实际结果。",
+   "highlights": [
+    "提供原子认领、到期租约、心跳与令牌机制，过期或已撤销的认领不能提交工作",
+    "支持 36 种命令操作，通过 MCP、JSON CLI 或带密钥认证的 HTTP API 访问，HTTP 禁止密钥与 webhook 管理",
+    "包含全文搜索、SSE 事件流、签名 webhook、幂等键重试和不可变审计记录"
+   ],
+   "use_cases": [
+    "多个自主 AI 代理需要共享任务计划并认领互不冲突的工作",
+    "需要代理工作提交证据后由另一代理独立评审的流程",
+    "本地或远程代理统一接入同一看板，通过租约与修订号处理并发与中断恢复"
+   ]
+  },
+  "sha": "8243e5b61e9f",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3863,5 +3863,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "55c40820e4e6": {
+  "identity": {
+   "one_liner": "Rust 实现的 SPARQL 查询引擎与 RDF 流处理工具，支持神经符号流推理。",
+   "review": "Kolibrie 是 KU Leuven 流智能实验室开发的 Rust 库，用于解析、存储和查询 RDF 数据，并处理带时间戳三元组的流数据。它支持 RDF/XML、Turtle、N3、N-Triples 解析，SPARQL SELECT 与六种 Update 形式，内置 Volcano 优化器与基于规则的推理（ABox/TBox、向后链接），并通过 PyO3 提供 Python 绑定接入机器学习框架。需 Rust 1.85+，Python ML 功能需 Python 3.10+，部分 SPARQL 1.1 Update 形式（如 LOAD、WITH）未包含在此版本。",
+   "highlights": [
+    "支持 RDF/XML、Turtle、N3、N-Triples 格式解析，支持 SELECT 查询与 INSERT/DELETE 等 SPARQL Update 形式",
+    "实现基于 Volcano 模型的查询优化器，使用 Rayon/Crossbeam 并行处理与 SIMD 指令加速过滤和聚合",
+    "提供滑动窗口流处理、SPARQL 1.2 RL 规则推理，以及通过 PyO3 绑定集成 Python 机器学习框架"
+   ],
+   "use_cases": [
+    "知识图谱构建与规则推理（ABox/TBox 断言、动态推理、向后链接）",
+    "物联网与边缘场景下对带时间戳三元组流进行滑动窗口分析",
+    "在 Rust 或 Python 项目中嵌入 RDF 存储与 SPARQL 查询能力"
+   ]
+  },
+  "sha": "55c40820e4e6",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d977f441d999": {
+  "identity": {
+   "one_liner": "seekdb 的第三方依赖构建仓库，以配方和补丁固定源码并产出带清单的二进制包。",
+   "review": "该仓库为 seekdb 维护固定版本的第三方源码归档引用、各包构建配方（build.py）与补丁，提供打包脚本产出源码包或二进制包，归档含 manifest.json 记录修订、补丁摘要、构建环境与逐文件哈希。面向 seekdb 的依赖构建与复现场景。限制：部分平台配方（Linux aarch64、macOS、Windows、Android）尚未实际构建过，且 profiles 不描述所用编译器。",
+   "highlights": [
+    "按 packages/<name>/<version>/ 组织配方与补丁，scripts/ 提供下载源码、SHA256 校验、构建环境初始化与打包；支持 --kind source 产出可离线构建的源码束",
+    "提供 6 个目标 profile（Linux x86_64/aarch64、macOS arm64、Windows /MD 与 /MT、Android arm64-v8a），归档命名含版本、目标、UTC 时间戳与仓库提交前 12 字符，并附带 .sha256 文件",
+    "包含 zlib、jemalloc、VSAG、bison-flex、obshell 等具体包配方，以及用于 Windows GNU cargo check 的 MinGW/Rust CI Docker 镜像；仓库自身文件采用 Apache License 2.0"
+   ],
+   "use_cases": [
+    "为 seekdb 以固定版本、可溯源方式构建和分发第三方 C/C++ 依赖二进制包",
+    "在无网络环境提取源码束后重新构建二进制包",
+    "在 CI 中使用发布的 MinGW/Rust 镜像执行 seekdb 的 Windows GNU cargo check"
+   ]
+  },
+  "sha": "d977f441d999",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

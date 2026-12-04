@@ -3301,5 +3301,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "084e34d13168": {
+  "identity": {
+   "one_liner": "将 Pinecone 向量检索引入 PostgreSQL 的开源扩展，一列 pgvector 兼容三种检索引擎",
+   "review": "pg_pinecone 是 Pinecone 发布的 PostgreSQL 扩展（Apache 2.0），让应用沿用现有 pgvector SQL 与表结构，按表选择 pgvector、native（默认）或 remote 三种检索引擎，且切换后无需改写查询。要求 PostgreSQL 17/18、超级用户权限并预装 pgvector；remote 引擎需设置 shared_preload_libraries，并依赖 Pinecone 服务端索引与网络访问。可经预编译包、Docker、Postgres.app 或 PGXN（基于 pgrx 构建）安装。",
+   "highlights": [
+    "同一 pgvector 索引后端支持 pgvector、native、remote 三种引擎，按表切换且切换可逆，查询语句不变",
+    "native 引擎在 Postgres 本地执行检索，可在搜索中应用过滤条件（如租户 ID），无账户与网络调用",
+    "remote 引擎将表的检索同步至 Pinecone serverless 索引，行数据保留在 Postgres 中；另支持与表同步的 BM25、向量及混合全文检索"
+   ],
+   "use_cases": [
+    "已有 pgvector 表和查询、需在不改动 SQL 的前提下更换检索引擎的团队",
+    "检索需在查询时按租户 ID 等条件过滤、且希望本地完成、不调用外部服务的场景",
+    "单台 Postgres 承载的向量表规模增长后，需将检索外移到 Pinecone serverless 索引的部署"
+   ]
+  },
+  "sha": "084e34d13168",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95d70379bd9a": {
+  "identity": {
+   "one_liner": "拦截 MCP 与 Bash 工具输出的 Claude Code 插件，压缩后存入 SQLite 供全文检索",
+   "review": "mcp-recall 是一个 TypeScript/Bun 编写的 Claude Code 插件，通过 PostToolUse 钩子拦截大型 MCP 与 Bash 工具输出，将摘要交予模型、完整内容存入本地 SQLite 并建立全文索引，另提供 recall__* 检索工具。面向使用浏览器自动化、GitHub API 等返回大输出工具的长会话用户。它不处理内置 Read/Grep/Glob 输出，摘要缩幅不足四分之一的输出原样通过。",
+   "highlights": [
+    "通过 PostToolUse 钩子将 MCP 与 Bash 大输出压缩为含检索提示的摘要，完整内容写入本地 SQLite 并建立全文索引",
+    "提供 11 个 recall__* 工具用于搜索与检索存储内容，相同调用的重复输出返回缓存结果",
+    "通过安装脚本注册钩子与 MCP 服务器，支持 Claude Code、pi、OpenCode 与 grok CLI，支持独立二进制安装"
+   ],
+   "use_cases": [
+    "长时间依赖 MCP 工具（浏览器快照、GitHub API、搜索结果）的编码会话",
+    "需要此前会话的工具输出保持可检索",
+    "按 token 计费使用小模型的场景（README 报告 Haiku 研究中运行成本约降四分之一）"
+   ]
+  },
+  "sha": "95d70379bd9a",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "78f240c2f03c": {
+  "identity": {
+   "one_liner": "基于 Java Swing 和 SQLite 的图书馆管理系统，支持借阅、罚款和 CSV 导出。",
+   "review": "UABJoteca 是巴西伯南布哥联邦农村大学（UFRPE/UABJ）面向对象编程课程的期末项目，使用 Java 实现图书借阅管理，涵盖图书、读者（学生/教师）、借阅和罚款四个模块，通过 JDBC/DAO 实现数据的持久化。该项目采用分层架构（modelos/gerenciadores/excecoes/telas），结合抽象类继承和自定义异常来体现面向对象的核心概念，并配备示例数据库供运行验证。",
+   "highlights": [
+    "管理图书、读者（学生/教师）、借阅和罚款，并设置期限、数量上限和每日罚款规则",
+    "使用 JDBC/DAO 模式持久化到 SQLite，自动创建数据表",
+    "基于 Java Swing 的图形界面，包含筛选、上下文菜单和高亮显示逾期记录"
+   ],
+   "use_cases": [
+    "小型图书馆或收藏品的借阅记录与罚款管理",
+    "Java 面向对象编程教学案例（继承、多态、异常、DAO）",
+    "作为基于 Swing 的桌面系统，用于生成借阅/用户报告的参考"
+   ]
+  },
+  "sha": "78f240c2f03c",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

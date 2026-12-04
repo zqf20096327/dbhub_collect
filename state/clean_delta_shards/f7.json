@@ -38902,5 +38902,2077 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "6771d4851ce3+2": {
+  "fn": "shuaiZend/PingWAF",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    4,
+    0,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     "**A distributed, centrally-controlled Web Application Firewall built on `pingap` and Cloudflare `Pingora`.**"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    3,
+    6
+   ],
+   [
+    "replace",
+    8,
+    12,
+    6,
+    10,
+    [
+     "License",
+     "Rust",
+     "CI",
+     "Docker"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    14,
+    11,
+    12,
+    [
+     "**English | 简体中文 | Español | Français**"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    12,
+    13
+   ],
+   [
+    "replace",
+    15,
+    20,
+    13,
+    14,
+    [
+     "Quick Start · Architecture · Features · Documentation · Contributing"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    23,
+    14,
+    17
+   ],
+   [
+    "replace",
+    23,
+    24,
+    17,
+    18,
+    [
+     "**PingWAF** is a high-performance, open-source **Web Application Firewall (WAF)** that brings Cloudflare-class edge security to your own infrastructure. It is built on top of `pingap` — a production reverse proxy powered by Cloudflare's `Pingora` networking framework — and adds a **distributed, centrally-controlled** security layer over it."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    32,
+    18,
+    26
+   ],
+   [
+    "replace",
+    32,
+    35,
+    26,
+    27,
+    [
+     "> PingWAF is an independent project. It is not affiliated with, nor endorsed by, Cloudflare or the `pingap` maintainers. See Acknowledgements."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    38,
+    27,
+    30
+   ],
+   [
+    "replace",
+    38,
+    39,
+    30,
+    31,
+    [
+     "PingWAF architecture: clients reach edge agents over HTTP/HTTPS; each agent streams rules and telemetry with the control plane over a gRPC bidirectional stream; only clean traffic continues to the origin"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    31,
+    32
+   ],
+   [
+    "replace",
+    40,
+    41,
+    32,
+    33,
+    [
+     "The control plane and the data plane talk over the `ControlPlane` gRPC service (defined in `control_plane.proto`) with seven RPCs:"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    33,
+    34
+   ],
+   [
+    "replace",
+    42,
+    51,
+    34,
+    43,
+    [
+     "|RPC|Kind|Purpose|",
+     "|---|---|---|",
+     "|`RegisterAgent`|Unary|An agent joins the fleet and receives its ID + heartbeat interval|",
+     "|`Heartbeat`|Bidirectional stream|Liveness, stats and per-site certificate status upstream; live commands downstream|",
+     "|`SyncRules`|Server stream|Rule bundles pushed to agents whenever policy changes|",
+     "|`ShipLogs`|Client stream|Batched request/attack logs streamed to the control plane|",
+     "|`ShipCertEvents`|Client stream|ACME issuance events captured on the agent, streamed to the control plane|",
+     "|`ShipMetrics`|Client stream|Batched traffic metrics streamed to the control plane|",
+     "|`GetSiteConfig`|Unary|An agent pulls the full config for a single site|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    56,
+    43,
+    48
+   ],
+   [
+    "delete",
+    56,
+    58,
+    48,
+    48
+   ],
+   [
+    "equal",
+    58,
+    84,
+    48,
+    74
+   ],
+   [
+    "replace",
+    84,
+    85,
+    74,
+    75,
+    [
+     "- **Tunnels** — reach a service inside a private network with **no inbound port and no public IP**: a standalone `pingwaf-tunnel` connector dials out to an edge, and an origin pool bound to the tunnel is served through the normal request path (WAF, rate limiting, cache, logs, certificates). Pairing and management live in **Agents → Tunnels**; see user-guide.md."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    108,
+    75,
+    98
+   ],
+   [
+    "delete",
+    108,
+    110,
+    98,
+    98
+   ],
+   [
+    "equal",
+    110,
+    112,
+    98,
+    100
+   ],
+   [
+    "replace",
+    112,
+    113,
+    100,
+    101,
+    [
+     "Interception on the blazehttp corpus: PingWAF 93.8 % full-corpus (96.6 % effective, 0.06 % false positives) against ModSecurity PL4 94.61 %, SafeLine 76.17 %, ModSecurity PL1 69.74 % and Cloudflare 10.70 %"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    114,
+    101,
+    102
+   ],
+   [
+    "replace",
+    114,
+    115,
+    102,
+    103,
+    [
+     "Measured on the public blazehttp corpus"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    129,
+    103,
+    117
+   ],
+   [
+    "replace",
+    129,
+    135,
+    117,
+    123,
+    [
+     "|Tier|Attack interception (full corpus)|Benign affected|p95|",
+     "|---|---|---|---|",
+     "|Normal (default, no body inspection)|60.2 %|0.01 %|1 ms|",
+     "|Normal + body inspection|71.9 %|0.04 %|1 ms|",
+     "|Strict|76.0 %|0.01 %|1 ms|",
+     "|Strict + body inspection|**93.8 %**|**0.06 %**|2 ms|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    141,
+    123,
+    129
+   ],
+   [
+    "replace",
+    141,
+    142,
+    129,
+    130,
+    [
+     "|Product / mode|Malicious|Interception|Benign|False positives|Accuracy|"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    130,
+    131
+   ],
+   [
+    "replace",
+    143,
+    150,
+    131,
+    138,
+    [
+     "|**PingWAF 0.32.4 · Strict + body**|658|**93.8 %** (617)|33 219|**0.06 %** (19)|**99.82 %**|",
+     "|**PingWAF 0.32.4 · Normal**|658|**60.2 %** (396)|33 219|**0.01 %** (4)|**99.21 %**|",
+     "|SafeLine free · strict|575|76.17 % (438)|33 094|0.22 % (73)|99.38 %|",
+     "|SafeLine free · balanced|575|71.65 % (412)|33 094|0.07 % (23)|99.45 %|",
+     "|ModSecurity PL4|575|94.61 % (544)|33 094|52.46 % (17 362)|48.34 %|",
+     "|ModSecurity PL1|575|69.74 % (401)|33 094|17.58 % (5 819)|82.20 %|",
+     "|Cloudflare free|570|10.70 % (61)|32 780|0.07 % (23)|98.40 %|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    159,
+    138,
+    147
+   ],
+   [
+    "replace",
+    159,
+    162,
+    147,
+    150,
+    [
+     "raw metrics live in `tools/waf-bench/`. The",
+     "**test plan** documents the methodology and the",
+     "**test report** the conclusions, per-category"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    167,
+    150,
+    155
+   ],
+   [
+    "replace",
+    167,
+    175,
+    155,
+    163,
+    [
+     "|Layer|Technology|",
+     "|---|---|",
+     "|Data plane / proxy|Rust · `Pingora` · `pingap`|",
+     "|Control plane API|`Axum` (REST) · `tonic` (gRPC)|",
+     "|Persistence|`SeaORM` · PostgreSQL 14+ (16 recommended)|",
+     "|Log storage|Elasticsearch (optional)|",
+     "|Dashboard|React 19 · Vite · Tailwind CSS v4 (embedded with `rust-embed`)|",
+     "|WAF engine|`libinjection` · Aho-Corasick · expression evaluator|"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    178,
+    163,
+    166
+   ],
+   [
+    "replace",
+    178,
+    188,
+    166,
+    174,
+    [
+     "|Crate|Responsibility|",
+     "|---|---|",
+     "|`pingwaf-proto`|Control-plane gRPC protocol definitions (single source: `control_plane.proto`)|",
+     "|`pingwaf-server`|Control plane: Axum REST + tonic gRPC + SeaORM/PostgreSQL + ES logs + embedded frontend + agent health monitoring|",
+     "|`pingwaf-agent`|Data-plane agent: connects to the control plane, caches rules with disk persistence, ships logs/metrics, receives commands|",
+     "|`pingwaf-waf`|Detection engine: normalize → signatures → expression → anomaly score|",
+     "|`pingwaf-challenge`|Dynamic challenges: JS 5-second shield, interactive challenge, PoW, fingerprinting, HMAC clearance cookies|",
+     "|`pingwaf-profiler` / `pingwaf-system` (no README)|In-process CPU/memory attribution and snapshots served at `/api/v1/system/profile` and `/api/v1/system/metrics`|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    191,
+    174,
+    177
+   ],
+   [
+    "replace",
+    191,
+    192,
+    177,
+    178,
+    [
+     "Two typical paths: **Docker Compose** (one command, `all-in-one` mode with PostgreSQL; prebuilt binaries are published for Linux amd64/arm64 only — see the releases page), or **build from source** (Rust 1.96+, Node.js 26.12.1+, `protoc`)."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    197,
+    178,
+    183
+   ],
+   [
+    "replace",
+    197,
+    207,
+    183,
+    184,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    209,
+    184,
+    186
+   ],
+   [
+    "replace",
+    209,
+    210,
+    186,
+    187,
+    [
+     "Then open the dashboard at **https://localhost:9080** (HTTPS with a self-signed certificate generated on first boot) and sign in with `admin@pingwaf.local` / `pingwaf123` — the first sign-in forces a password change. Before any production use also **set `PINGWAF_JWT_SECRET`, keep the `PINGWAF_SECRET_KEY` you generated backed up, and leave `PINGWAF_ALLOW_REGISTRATION=false`** — see the hardening checklist."
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    187,
+    188
+   ],
+   [
+    "replace",
+    211,
+    214,
+    188,
+    189,
+    [
+     "👉 Full install wizard, the interactive installer and TLS / port options: **<https://www.pingwaf.com/install/>** · step-by-step guide: **<https://www.pingwaf.com/quickstart/>** · in-repo walkthrough (database setup, first site, distributed agents, systemd): **docs/quick-start.md**."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    219,
+    189,
+    194
+   ],
+   [
+    "replace",
+    219,
+    224,
+    194,
+    199,
+    [
+     "|Mode|Command|Role|",
+     "|---|---|---|",
+     "|**Control plane**|`pingwaf server`|REST API + gRPC server + dashboard + PostgreSQL. Does not proxy traffic.|",
+     "|**Data plane**|`pingwaf agent`|Connects to a remote control plane, enforces rules, proxies traffic on :80/:443.|",
+     "|**All-in-One**|`pingwaf all-in-one`|Both of the above in one process (agent talks to the local server over loopback).|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    229,
+    199,
+    204
+   ],
+   [
+    "delete",
+    229,
+    231,
+    204,
+    204
+   ],
+   [
+    "equal",
+    231,
+    242,
+    204,
+    215
+   ],
+   [
+    "replace",
+    242,
+    243,
+    215,
+    216,
+    [
+     "> ℹ️ The `pingwaf.toml` in the repository root is a working"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    250,
+    216,
+    223
+   ],
+   [
+    "replace",
+    250,
+    269,
+    223,
+    242,
+    [
+     "|Variable|Default|Description|",
+     "|---|---|---|",
+     "|`PINGWAF_CONFIG`|—|Path to the TOML configuration file|",
+     "|`PINGWAF_MODE`|—|`server`, `agent` or `all-in-one`|",
+     "|`PINGWAF_DB_URL`|`postgres://pingwaf:pingwaf@localhost:5432/pingwaf`|PostgreSQL DSN|",
+     "|`PINGWAF_ADMIN_ADDR`|`0.0.0.0:9080`|REST API + dashboard listen address|",
+     "|`PINGWAF_GRPC_ADDR`|`0.0.0.0:9090`|gRPC control-plane listen address|",
+     "|`PINGWAF_JWT_SECRET`|`change-me-in-production`|JWT signing secret (**32 random bytes**, `openssl rand -hex 32`; change in production)|",
+     "|`PINGWAF_ADMIN_EMAIL`|`admin@pingwaf.local`|Seeded administrator email|",
+     "|`PINGWAF_ADMIN_PASSWORD`|`pingwaf123`|Seeded administrator password (**change in production**; the compose file and installers have no default — they require it or generate a random one)|",
+     "|`PINGWAF_ALLOW_REGISTRATION`|`true`|Whether `POST /api/v1/auth/register` accepts signups (`docker-compose.yml` sets this to `false`)|",
+     "|`PINGWAF_HEARTBEAT_INTERVAL`|`15`|Heartbeat interval the control plane hands to agents at registration (seconds). The agent-side `--heartbeat-interval-secs` flag reads the same variable but falls back to `30`, and only applies when the control plane hands nothing down|",
+     "|`PINGWAF_TLS_ENABLED`|`true`|Serve the REST API + dashboard over HTTPS (self-signed until replaced); `false` behind a TLS-terminating proxy|",
+     "|`PINGWAF_TLS_SANS`|hostname, `localhost`, `127.0.0.1`|Comma-separated SANs of the generated self-signed certificate|",
+     "|`PINGWAF_SERVER_URL`|`http://localhost:9090`|*(agent)* control-plane gRPC URL|",
+     "|`PINGWAF_API_KEY`|*(empty)*|*(agent)* API key; empty = auto-register over loopback|",
+     "|`PINGWAF_CACHE_DIR`|`./data/cache`|*(agent)* local rule cache directory|",
+     "|`PINGWAF_ES_ENABLED`|`false`|Enable Elasticsearch log shipping|",
+     "|`PINGWAF_ES_URLS`|*(empty)*|Comma-separated Elasticsearch URLs|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    272,
+    242,
+    245
+   ],
+   [
+    "replace",
+    272,
+    277,
+    245,
+    250,
+    [
+     "|Port|Purpose|",
+     "|---|---|",
+     "|`9080`|REST API + embedded dashboard over HTTPS (health: `GET /healthz`, answered on HTTP too); restrict to admin/VPN sources|",
+     "|`9090`|gRPC control plane (agents connect here)|",
+     "|`80` / `443`|Proxied traffic (bound once the first site exists; `443` opens only after a certificate is issued or uploaded — until then only port `80` serves HTTP)|"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    250,
+    251
+   ],
+   [
+    "replace",
+    278,
+    281,
+    251,
+    252,
+    [
+     "👉 Full configuration reference: **docs/deployment.md** and **docs/api.md**."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    284,
+    252,
+    255
+   ],
+   [
+    "replace",
+    284,
+    302,
+    255,
+    271,
+    [
+     "|Document|What you'll find|",
+     "|---|---|",
+     "|docs/quick-start.md|From zero to your first protected site|",
+     "|docs/deployment.md|Docker, binary + systemd, distributed topologies|",
+     "|docs/cli.md|Administrator binary CLI — run modes, break-glass maintenance commands, incident runbooks|",
+     "|docs/user-guide.md|Dashboard walkthrough, sites, rules, policies|",
+     "|docs/http-lifecycle.md|Where every feature acts in the request pipeline (WAF check order, caching, error pages) and how to debug with it|",
+     "|docs/e2e-test-plan.md|Product E2E test plan — scenarios, environments, execution tiers, defect and regression flow, release gates (incl. UI/UE, accessibility)|",
+     "|docs/waf-test-plan.md|WAF test plan — layers, blazehttp suite selection, calibres and acceptance gates|",
+     "|docs/waf-test-report.md|Measured WAF effectiveness (0.32.4) — interception, false positives, attribution, limits|",
+     "|docs/waf-benchmark-report.md|Per-round benchmark appendix (P0 → P14 iteration history)|",
+     "|docs/api.md|REST API reference (`https://<host>:9080/api/v1`)|",
+     "|docs/README.md|Full documentation index|",
+     "|CONTRIBUTING.md|How to contribute|",
+     "|SECURITY.md|Vulnerability disclosure policy|",
+     "|CODE_OF_CONDUCT.md|Community guidelines|"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    305,
+    271,
+    274
+   ],
+   [
+    "replace",
+    305,
+    308,
+    274,
+    275,
+    [
+     "Contributions are welcome! Please read **CONTRIBUTING.md** before opening a pull request, and **SECURITY.md** for how to responsibly report a vulnerability — privately, via GitHub private vulnerability reporting or `security@pingwaf.com`. Never report a vulnerability in a public issue."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    313,
+    275,
+    280
+   ],
+   [
+    "replace",
+    313,
+    316,
+    280,
+    283,
+    [
+     "- **pingap** by Tree Xie — the reverse-proxy foundation (routing, plugins, ACME, caching, hot reload) that PingWAF's data plane is built on.",
+     "- **Pingora** by Cloudflare — the async networking framework that powers `pingap`.",
+     "- **libinjection** — SQLi/XSS detection heuristics used by the WAF engine."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    317,
+    283,
+    284
+   ],
+   [
+    "replace",
+    317,
+    320,
+    284,
+    285,
+    [
+     "PingWAF is a derivative work that adds the WAF control plane, data-plane agents and detection engine. It is distributed under the same **Apache License 2.0** as its upstream dependencies, and the original `pingap`/`Pingora` copyright notices are preserved. PingWAF is **not** affiliated with or endorsed by Cloudflare or the `pingap` project."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    323,
+    285,
+    288
+   ],
+   [
+    "replace",
+    323,
+    324,
+    288,
+    289,
+    [
+     "PingWAF is released under the **Apache License 2.0**."
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
+ },
+ "6034779102ac+2": {
+  "fn": "QiuXu-Tech/memex",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "CI",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    20,
+    4,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "**Context, not just memory.** DSH can archive eligible text spans and retain compaction source-event envelopes. Selected records can be paged back under a context budget; referenced external attachment bytes are not guaranteed to be captured. Read the concept: Extra context, not just memory. Next direction: Context materialization — exact window materialization and transformer context-specialist variants. Implemented: canonical events, materialized resident window (optional in the repository checkpoint; host profiles can enable it), trained transformer encoder reference, runnable paged-KV/prefix host, structural fidelity eval. **A-route validated on GPU:** vLLM 0.10.2 + Qwen2.5-0.5B reused a 2,498-token stable prefix via native paged-KV prefix cache (99.2% second-request prefix hit). A separate KV-tensor probe paged 720 blocks CPU↔GPU and reconstructed the cache **exactly** (paged-vs-direct logit diff 0.0). A **custom vLLM KV connector** now stores materialized prefixes externally; 8/8 second requests hit at 0.5B, **Qwen2.5-3B**, and **real Qwen2.5-7B-AWQ** (36 layers, 420MB KV, 91% GPU utilization; steady store 0.147s → hit 0.094s). End-to-end: a real materializer window was stored through the connector and hit on the second request (1,488 KV tokens, 0.018s hit)."
+    ]
+   ],
+   [
+    "equal",
+    21,
+    24,
+    21,
+    24
+   ],
+   [
+    "replace",
+    24,
+    25,
+    24,
+    25,
+    [
+     "|Agent|Integration|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    25,
+    26
+   ],
+   [
+    "replace",
+    26,
+    31,
+    26,
+    31,
+    [
+     "|**DeepSeek Harness**|native Cordis bundle (L1 eviction seam, Web panel, 9 HTTP routes, four core memory tools)|",
+     "|**Claude Code**|MCP server + `SessionStart` / `UserPromptSubmit` / `PreCompact` hooks + `CLAUDE.md` manual|",
+     "|**OpenAI Codex**|MCP server + `AGENTS.md` manual + `config.toml` snippet|",
+     "|**Gemini CLI, Cursor, Cline, Windsurf, Zed, …**|one stdio MCP server (`packages/memex-mcp`), 4 default tools, optional advanced tools + catalog resource|",
+     "|**Any HTTP agent**|the same core can be embedded (`@qiuxu/memex-core`)|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    33,
+    32,
+    33,
+    [
+     "> Status: **0.66.0 — source release**. Agent-agnostic core, MCP server, Claude Code/Codex adapters and DeepSeek Harness bundle. Use Node.js 24+ and the documented POSIX source-install workflow. Experimental evidence search remains opt-in. Release notes and upgrade guide · Validation receipt. Memex stores records locally and adds no telemetry; an agent can send recalled content to its model provider."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    38,
+    33,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "PR #10 reported reduced source-scoped search p95 on 10M, 100M and 200M synthetic archives. Those figures belong to the pre-release-ordering-fix candidate, not a remeasurement of v0.66.0. Read the measurement conditions and tradeoffs."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "The next research priorities are reliable abstention for unscoped misses and a qualified full-turn Raw-RAG comparison on independent workflows. Scaling toward 1B tokens and restarting KV-cache experiments have explicit entry conditions. 中文研究计划. The P1 methods manuscript remains on its separate research branch; this software release does not establish its formal scientific results."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    46,
+    41,
+    46
+   ],
+   [
+    "replace",
+    46,
+    52,
+    46,
+    52,
+    [
+     "|Evaluation|Reference|Memex|",
+     "|---|---:|---:|",
+     "|Complete source receipts recovered (1,200 estimated-token ceiling)|20/36 (rolling summaries)|**36/36**|",
+     "|Correctly cited Codex answers (paired synthetic questions)|6/12 (rolling summaries)|**12/12**|",
+     "|Warm local mixed MCP median latency|W47 baseline|**~40% lower**|",
+     "|Local unit and integration tests|—|**365 passed**|"
+    ]
+   ],
+   [
+    "equal",
+    52,
+    63,
+    52,
+    63
+   ],
+   [
+    "replace",
+    63,
+    68,
+    63,
+    68,
+    [
+     "- November 25 research report",
+     "- Repeated compaction evaluation",
+     "- Paired latency measurements",
+     "- Validation receipt",
+     "- Implementation and research PR #6"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    71,
+    68,
+    71
+   ],
+   [
+    "replace",
+    71,
+    72,
+    71,
+    72,
+    [
+     "**Archive and privacy repairs:** compaction records, canonical events and completion markers now commit together; incomplete sources remain retryable. Claude transcript copies are split into untrusted, session-private parts, and adapter level restrictions no longer inherit a previously enabled shared scope. Superseded and expired records are excluded from normal recall; new materializer traces record metadata rather than full text. Complete backups require both record files and the matching SQLite database. Behavior and remaining limits."
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    72,
+    73
+   ],
+   [
+    "replace",
+    73,
+    74,
+    73,
+    74,
+    [
+     "**Task-state follow-up (2026-11-02):** Memory records can carry caller-asserted source, version, observation time and expiry; normal recall hides superseded or explicitly expired entries. In a separately registered 30-issue, three-session historical replay, 28 paired tasks completed. The original blind review rated 13; after separately registered replacement reviews for 15 missing ratings, control scored higher on 4, 20 tied and Memex scored higher on 4. Eight of 28 final answers explicitly cited an earlier record that had been opened later. A later four-issue follow-up on the repaired bridge completed and was rated 4/4, with control higher on 1, two ties and Memex higher on 1. The cohorts use different commits and must be interpreted separately. These are AI-reviewed historical triage replays, not proof of production correctness gains or cost savings. Results, usage and limitations."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    74,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "Three-session issue replay results and observed memory activity"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    76,
+    77
+   ],
+   [
+    "replace",
+    77,
+    78,
+    77,
+    78,
+    [
+     "**Integrity follow-up (2026-11-02):** In a separate 25-issue long-discussion replay, 22 pairs completed and 21 had valid final AI ratings: control scored higher in 3, 15 tied, and Memex scored higher in 3. Only 4 further issues ran after the SQLite permissions repair. These are compressed historical triage replays, not evidence of a production correctness or cost benefit. Results, costs, charts and limits."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    83,
+    78,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "|strategy|first request|second request|notes|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    84,
+    85
+   ],
+   [
+    "replace",
+    85,
+    88,
+    85,
+    88,
+    [
+     "|no cache|0.0907s|0.0924s|recompute prefix|",
+     "|native vLLM prefix cache|0.0922s|**0.0187s**|fastest hot path|",
+     "|Memex external KV|0.1468s|0.0583s|8/8 external hits, 654MiB disk, ~91% GPU|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    144,
+    88,
+    144
+   ],
+   [
+    "replace",
+    144,
+    146,
+    144,
+    145,
+    [
+     "**Cross-session follow-up (2026-11-02; runs finished; gaps and post-hoc reviews shown below):** Real public issues were replayed in two separately registered, randomized Claude Code cohorts. At this snapshot, 10/30 original and 30/30 recovery-protocol pairs completed both sessions. In the supplemental primary AI ratings (28 pairs), control scored higher on 12, tied on 16, and Memex scored higher on 0. These are historical triage replays assessed by AI, not live production correctness or cost-saving evidence. Automatic and agent-initiated writes, failures and missing usage are reported separately. Results and limitations."
+    ]
+   ],
+   [
+    "equal",
+    146,
+    147,
+    145,
+    146
+   ],
+   [
+    "replace",
+    147,
+    149,
+    146,
+    147,
+    [
+     "Cross-session issue replay progress"
+    ]
+   ],
+   [
+    "equal",
+    149,
+    152,
+    147,
+    150
+   ],
+   [
+    "replace",
+    152,
+    153,
+    150,
+    151,
+    [
+     "**Three-session issue replay (2026-11-01):** An analysis of the previous study found 28/28 treatment first sessions searched empty stores. MCP now distinguishes an empty archive from a nonempty search miss and avoids suggesting unnecessary fallback calls. Three new public-issue coding replays had **0/3 complete original Codex pairs** after interrupted sessions. A separately registered Claude continuation on one reused issue wrote and later opened a memory, but its candidate failed an additional inherited-setter regression despite passing the original fixed checks. AI review disagreed on the candidate; the adjudicator scored control/Memex **2/1**. A fourth, new Chalk issue initially timed out in both arms. A separately registered longer-timeout retry on that same issue completed 3/3 sessions per arm and both passed the frozen check; Memex wrote no memory and used **18.7% more input tokens**, while its account-window solver charge candidate was lower for this single retry. A post-hoc reproduction of an existing upstream assertion failed on both patches, and both final explanations made inaccurate underline-color claims that the frozen-criteria AI scores did not flag. Claude and Qwen review failures were retained; GPT and post-hoc DeepSeek scored both 2/2, as did a Gemini adjudicator. Contradictory model-specific search/open hints were aligned with the shared manual, and guidance now labels unverified hypotheses. These historical replays do not establish production correctness or savings. Methods, failures, cost and results."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    154,
+    151,
+    152
+   ],
+   [
+    "replace",
+    154,
+    155,
+    152,
+    153,
+    [
+     "Agent replay coverage, prior token use and a supplemental compatibility check"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    156,
+    153,
+    154
+   ],
+   [
+    "replace",
+    156,
+    157,
+    154,
+    155,
+    [
+     "Post-hoc Chalk retry: session completion, token use, blinded scores and legacy assertion"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    158,
+    155,
+    156
+   ],
+   [
+    "replace",
+    158,
+    160,
+    156,
+    157,
+    [
+     "**Post-repair 30-issue study (completed with post-hoc retries):** 28/30 original public-issue attempts completed both two-session Codex arms; 25/30 have two blinded AI ratings and adjudication without recovery, plus 3 supplemental adjudications. 30/30 distinct tasks have an evaluable pair including post-hoc retries. 3 adjudication rationales are flagged. These are historical source investigations without project acceptance tests; full cost and production impact remain unknown. Results, usage and limits."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    157,
+    158
+   ],
+   [
+    "replace",
+    161,
+    162,
+    158,
+    159,
+    [
+     "Coverage, AI reviews and paired token use for the 30-issue study"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    166,
+    159,
+    163
+   ],
+   [
+    "delete",
+    166,
+    167,
+    163,
+    163
+   ],
+   [
+    "equal",
+    167,
+    168,
+    163,
+    164
+   ],
+   [
+    "replace",
+    168,
+    169,
+    164,
+    165,
+    [
+     "**Executable real-agent follow-up (2026-11-01):** Two more registered public-issue shadow tasks were run in three fresh Codex sessions per arm. Both arms passed the original issue checks; on a related extra Happy DOM check, control passed and Memex failed. In both Memex arms the agent wrote, later opened and cited the same record, while also having access to the ordinary handoff. The Memex arms reported more input tokens in these two trials; cached input and unknown subscription costs prevent a cost-savings conclusion. This brings the original cohort to **6/30** paired investigations, with one interrupted and 23 not started. Two `memory_grep` defects were fixed and regression-tested. These are historical replays with AI-only review; one task uses mocked ML dependencies. Results, usage, repairs and limitations."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    165,
+    166
+   ],
+   [
+    "replace",
+    170,
+    171,
+    166,
+    167,
+    [
+     "Executable checks and reported input for two paired tasks"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    167,
+    168
+   ],
+   [
+    "replace",
+    172,
+    173,
+    168,
+    169,
+    [
+     "**Earlier independent-issue checkpoint (2026-11-01):** Thirty public-issue investigations from different repositories and owners have frozen source snapshots and criteria. At this checkpoint, **4/30** completed randomized three-session Codex arms; one was interrupted and 25 had not started. All four Memex arms searched but did not write a record; the first two encountered a `memory_grep` defect that was fixed before the other two ran. These were source investigations with AI-only review, without project-specific executable acceptance tests. In a separate Krkn coding canary, both arms passed a frozen mocked sandbox test and one Memex record was written, opened and cited across sessions; overlapping archive access leaves its necessity unknown. Fourteen matched gateway-review rows total a candidate **$0.062814**; Codex subscription and other costs remain unknown. Results, task registration, review disagreements and limitations."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    174,
+    169,
+    170
+   ],
+   [
+    "replace",
+    174,
+    175,
+    170,
+    171,
+    [
+     "Earlier checkpoint across 30 registered public-issue investigations"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    171,
+    172
+   ],
+   [
+    "replace",
+    176,
+    177,
+    172,
+    173,
+    [
+     "**Real-agent follow-up (2026-11-01):** The isolated repository and test worker is now available through MCP to actual Codex and Claude Code clients. In two related paired Codex tasks, **4/4 candidates passed frozen tests**; both audit candidates also failed the original unadapted test fixture, which was updated for integration. In a separately registered, adaptive third session, Codex searched, opened and cited a record it had written in the previous process under the standard Memex manual. Two AI audits agreed on trace fidelity and cited use but disagreed on necessity; the adjudicated necessity is **unknown**. An earlier run with an unexpectedly loaded connector was interrupted and retained. Codex's reported usage and subscription cost gaps, AI-review disagreements, and the **$0.010644 candidate APIMaster subtotal** are documented in the report. This is not a completed independent production study or a demonstrated cost saving. Agent setup."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    173,
+    174
+   ],
+   [
+    "replace",
+    178,
+    179,
+    174,
+    175,
+    [
+     "Real-agent paired tests and an observed cross-session memory lifecycle"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    175,
+    176
+   ],
+   [
+    "replace",
+    180,
+    181,
+    176,
+    177,
+    [
+     "**Two-task shadow follow-up (2026-11-01):** An isolated Memex maintenance task and a public Axios issue were each tried with and without Memex. The four initial attempts made **0/4 requested edits**. An adaptive retry made four edits, but both Memex candidates failed the frozen ordering test; the Axios candidates received partial or conflicting AI assessments and remain unverified. A further Memex-only repeat with a sandbox test tool passed the frozen checks in both arms, but both candidates failed additional checks prompted by AI-review disagreement. A later fresh session did not use the available memory tools. An investigator fixed the audit-validator defect and added tests. Across the attempts and reviews, **124 successful requests** match a candidate **$0.065068** subtotal; 11 failed 503 attempts and non-model costs retain unknown charges. These repeated shadow tasks do not complete the 30–50-task production study. Results, review, billing and limitations."
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    177,
+    178
+   ],
+   [
+    "replace",
+    182,
+    183,
+    178,
+    179,
+    [
+     "Initial and retry results for the same two shadow tasks"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    179,
+    180
+   ],
+   [
+    "replace",
+    184,
+    185,
+    180,
+    181,
+    [
+     "**Integration readiness follow-up (2026-11-01, unreleased):** MCP record operations now respect workspace and session visibility, default L2 sessions no longer span MCP processes, new global Codex configuration does not pin the setup project, and long single-line bodies can be continued. Four synthetic Codex checks retained a denied write and an invalid fixture; a corrected read confirmed the project scope, and a scripted write-search-open cycle worked in a temporary writable workspace and was read back by a new MCP process. This is not a production A/B or evidence of autonomous memory management. Repairs, checks, usage and limitations."
+    ]
+   ],
+   [
+    "equal",
+    185,
+    186,
+    181,
+    182
+   ],
+   [
+    "replace",
+    186,
+    187,
+    182,
+    183,
+    [
+     "Four synthetic Codex integration checks, including the denied write and invalid fixture"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    183,
+    184
+   ],
+   [
+    "replace",
+    188,
+    189,
+    184,
+    185,
+    [
+     "**Earlier API-agent follow-up (separate cohort):** **30 distinct public-issue pairs** have both randomized arms completed, two format-valid AI ratings per arm and the necessary format-valid disagreement adjudications. This combines **18 earlier issues and 12 new follow-up issues**, includes separately registered post-hoc ratings and adjudications, and excludes two no-history controls. Among these selected pairs, the resolved AI correctness score was equal on 25, higher for Memex on three and higher for keyword retrieval on two. The adaptive batches, shared projects, public solution exposure and AI-only judging prevent a claim of independent production improvement, cost savings or autonomous memory management. Results, method and limits."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    185,
+    186
+   ],
+   [
+    "replace",
+    190,
+    191,
+    186,
+    187,
+    [
+     "The new follow-up registered 20 distinct issues; 24 of 40 consolidated arm slots passed partial checks, five had nonzero checks, four were incomplete, two were unknown after timeouts and five were not started. Successful provider rows for this follow-up match **$0.631912** by model and aggregate token counts; two timeout charges and full non-model costs remain **UNKNOWN**. Earlier 503s carried `system_cpu_overloaded`, but the issuing upstream and its CPU metrics were not verified. Gateway evidence and billing."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    187,
+    188
+   ],
+   [
+    "replace",
+    192,
+    193,
+    188,
+    189,
+    [
+     "Follow-up issue pairs, partial-check outcomes and AI review coverage"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    196,
+    189,
+    192
+   ],
+   [
+    "replace",
+    196,
+    197,
+    192,
+    193,
+    [
+     "An initial engineering canary and earlier separate instrumentation batches are followed by **30 additional open-source issues**, each with checks and a randomized paired order registered before its calls. Both arms completed and passed the partial checks for **21/30 issues**, including two explicitly marked no-history controls. Only **16/30** had complete final responses and two format-valid original AI ratings per arm; 14 remain after excluding the two no-history controls. Including separately registered supplementary ratings gives 20/30, or 18 without those controls, without requiring valid adjudications. Across 41 candidates with two valid original ratings, 28 had score disagreements, and 19 of those original adjudications were invalid. Separately registered post-hoc reviews and failures are retained in the ledger. These adaptive, correlated batches and short public issue discussions are **not a completed independent production study**; they do not establish a production gain, savings or autonomous memory management. Results, registrations and limitations."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    193,
+    194
+   ],
+   [
+    "replace",
+    198,
+    199,
+    194,
+    195,
+    [
+     "For the new gateway work, 637 requests reported **5,389,529 input / 160,684 output tokens** where available. Successful provider rows match a candidate subtotal of **$1.229982**; four failed requests lack usage and their final charges are **UNKNOWN**. Eight Qwen reviews reported output-token usage above the requested limit, whose gateway enforcement is unverified. Logged retries are limited to explicit 503 responses and tested with mocks; no live 503 occurred in the new trials, while timeouts and a transport error did occur. Billing evidence and gaps."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    195,
+    196
+   ],
+   [
+    "replace",
+    200,
+    201,
+    196,
+    197,
+    [
+     "Real-issue agent instrumentation outcomes by separate registration"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    202,
+    197,
+    198
+   ],
+   [
+    "replace",
+    202,
+    203,
+    198,
+    199,
+    [
+     "New issue pairs by retrieval arm and partial-check outcome"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    208,
+    199,
+    204
+   ],
+   [
+    "replace",
+    208,
+    209,
+    204,
+    205,
+    [
+     "In the replication, **24/24** unblinded AI autonomy audits passed the then-current citation/schema checks, while model opinions about memory fidelity diverged. A later stricter prior-write-use check has not been applied to those historical ratings. Blind answer reviews were valid in **92/120** calls; Astra returned **27 HTTP 403** errors and the two reviewers agreed on **15/29** comparable non-null correctness ratings. Both cohorts and connectivity probes generated **728 recorded calls** with **4,410,105 prompt / 316,373 completion tokens reported**; **77 calls lack prompt/completion usage**, and actual charges remain **UNKNOWN**. Results do not demonstrate production accuracy, savings or reliable autonomous memory. Results, methods, failure evidence and full cost gaps."
+    ]
+   ],
+   [
+    "equal",
+    209,
+    210,
+    205,
+    206
+   ],
+   [
+    "replace",
+    210,
+    211,
+    206,
+    207,
+    [
+     "Retrospective follow-up task usage and observed memory actions"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    216,
+    207,
+    212
+   ],
+   [
+    "replace",
+    216,
+    217,
+    212,
+    213,
+    [
+     "Two blinded AI reviewers produced **79/82** format- and source-ID-valid ratings; DeepSeek returned 41/41 valid ratings after its thinking mode was disabled. Their correctness scores agreed on **17/36** answers for which both gave a non-null rating. The separately planned unblinded autonomy audit had only **8/18** valid results. The gateway reported **2,409,708 prompt / 153,749 completion tokens** across this follow-up's trials, reviews, audits and six diagnostic calls; one failed call lacked usage and actual costs remain **UNKNOWN**. Sample reuse, clipped evidence and AI review preclude claims of a production accuracy gain or cost savings. Methods, full results, ledger and limitations."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    213,
+    214
+   ],
+   [
+    "replace",
+    218,
+    219,
+    214,
+    215,
+    [
+     "Expanded pilot reported usage and observed memory actions"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    224,
+    215,
+    220
+   ],
+   [
+    "replace",
+    224,
+    225,
+    220,
+    221,
+    [
+     "The user requested AI instead of human review. Only **29/51** blind machine-review responses passed format and historical-source-ID checks; the second useful model was added post hoc after repeated empty DeepSeek responses. The 0/1/2 rubric and clipped evidence limit interpretation. Across task runs, blind reviews, post-hoc audits and synthetic preflight, the gateway reported **1,110,947 prompt / 113,967 completion tokens**; invoices and total cost are **UNKNOWN**. The four questions are not a production benchmark or proof of improved correctness or savings. Methods, results, cost ledger and limits."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    226,
+    221,
+    222
+   ],
+   [
+    "replace",
+    226,
+    227,
+    222,
+    223,
+    [
+     "Pilot reported usage and observed memory actions"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    230,
+    223,
+    226
+   ],
+   [
+    "replace",
+    230,
+    231,
+    226,
+    227,
+    [
+     "The pager can optionally ask the configured model for search paraphrases (`materializerQueryExpansion: true`, **off by default**) and can extract a query-relevant excerpt from an oversized archive body before building its card. The option sends the question to that provider and adds model latency and cost. In ten seeded layouts of 12 handcrafted questions, rule included target facts **4/120 → 91/120** and hybrid **0/120 → 104/120** with rewriting enabled; the same 12 questions were reused across seeds. One English question failed across all layouts. A deep-archive probe now includes its fact, but complete recall is not guaranteed. Ten exact-cue 10M assigned-token stores retained **400/400** rule and hybrid fact availability without rewriting; none of the quiet-start gates passed. Results, charts and limitations."
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    227,
+    228
+   ],
+   [
+    "replace",
+    232,
+    233,
+    228,
+    229,
+    [
+     "A one-session replay compared the prior rule against the repaired rule with query rewriting: two-order machine judging favored the prior rule in 3/18 valid pairs, the expanded rule in 8/18, tied in 1/18, and changed with order in 6/18; two of 20 pairs were excluded for empty answers. Neither synthetic fact availability nor a single-session replay establishes production accuracy, cost savings or autonomous memory management. The production validation protocol specifies randomized controls, independent human review and complete cost accounting."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    229,
+    230
+   ],
+   [
+    "replace",
+    234,
+    235,
+    230,
+    231,
+    [
+     "Synthetic query expansion diagnostic across seeded layouts"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    238,
+    231,
+    234
+   ],
+   [
+    "replace",
+    238,
+    239,
+    234,
+    235,
+    [
+     "At repair commit `a0a33db`, the pager adds scoped search hits to its candidates, and hybrid ranking prioritizes query-term coverage before using learned scores as a tie-breaker. Query-aware rule selection now tries search hits within the budget; hybrid remains opt-in. On 400 **paired exact-cue synthetic** 10M assigned-token probes, rule fact availability changed **22/400 → 400/400** and hybrid **0/400 → 400/400**. With identical post-fix candidates, the hybrid ranking ablation was **0/400 → 400/400**. All ten quiet-start gates failed; this is not a production or low-load performance claim."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    235,
+    236
+   ],
+   [
+    "replace",
+    240,
+    241,
+    236,
+    237,
+    [
+     "A separate 20-question synthetic topic diagnostic found the target fact **16/16** when searchable vocabulary overlapped, but **0/4** for lexically disjoint synonym questions. The system therefore still needs broader, human-verified evaluation. Methods, raw data, replay and limitations."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    244,
+    237,
+    240
+   ],
+   [
+    "replace",
+    244,
+    245,
+    240,
+    241,
+    [
+     "Paired 10M synthetic pager results before and after repair"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    248,
+    241,
+    244
+   ],
+   [
+    "replace",
+    248,
+    249,
+    244,
+    245,
+    [
+     "The pager now loads stored bodies, forwards excerpt/tokenizer options and preserves source-marked excerpts. At v0.65.0 + pager fix `bfeee59`, two five-seed synthetic cohorts each yielded separate search hit@1 **200/200**. Rule/hybrid pager windows contained the target fact **12/200 / 0/200** on Node 25.9, and **10/200 / 0/200** on Node 24.21. Each cohort was deliberately split 50/50 between resident and nonresident targets; these are availability checks, not production answer accuracy. No quiet-start gate passed. Methods, raw data and limitations."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    252,
+    245,
+    248
+   ],
+   [
+    "replace",
+    252,
+    253,
+    248,
+    249,
+    [
+     "10M synthetic pager materializer comparison"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    258,
+    249,
+    254
+   ],
+   [
+    "replace",
+    258,
+    259,
+    254,
+    255,
+    [
+     "|condition|DeepSeek Flash|Claude Haiku|avg prompt tokens|"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    260,
+    255,
+    256
+   ],
+   [
+    "replace",
+    260,
+    263,
+    256,
+    259,
+    [
+     "|recent tail only|**0/40**|**0/40**|536 / 548|",
+     "|**memex retrieved evidence**|**40/40**|**40/40**|234 / 216|",
+     "|same-size distractor|**0/40**|**0/40**|234 / 216|"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    267,
+    259,
+    263
+   ],
+   [
+    "replace",
+    267,
+    268,
+    263,
+    264,
+    [
+     "- Exact FACT-id metric; synthetic, one stochastic run, 40 probes; the seed was not recorded. Full methods, limitations, and reproduction: docs/long-context-10m.md, raw aggregate: long-context-10m.json"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    273,
+    264,
+    269
+   ],
+   [
+    "replace",
+    273,
+    274,
+    269,
+    270,
+    [
+     "|Level|What it is|Capacity|Semantics|"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    275,
+    270,
+    271
+   ],
+   [
+    "replace",
+    275,
+    278,
+    271,
+    274,
+    [
+     "|**L1**|The model's native context window|model window|untouched; eviction removes the oldest balanced span|",
+     "|**L2**|Session-private archive|10M tokens / session|Memex filters reads by workspace and session id|",
+     "|**L3**|Workspace-shared archive|100M tokens / cwd|Memex sessions in the same workspace can read it|"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    285,
+    274,
+    281
+   ],
+   [
+    "replace",
+    285,
+    286,
+    281,
+    282,
+    [
+     "- **Model-specific adaptation**: profiles tuned per model family — context window, chars/token ratio, injection format (XML/Markdown/plain), catalog/recall budgets, digest prompt style, bilingual CJK guidance **and retrieval rerank weights** (title/tags/summary/useWhen/abstract/body/recency/bm25) passed into hybrid search. 13 family bases plus **dedicated GPT-6.1 Sol / Claude Opus 5.5 / Claude Sonnet 5.5 / DeepSeek Flash** profiles with vendor-current context limits and reasoning-mode guidance. See docs/model-profiles.md and the cold-start + long-horizon profile validation."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    307,
+    282,
+    303
+   ],
+   [
+    "replace",
+    307,
+    308,
+    303,
+    304,
+    [
+     "memex panel and compression flow"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    317,
+    304,
+    313
+   ],
+   [
+    "replace",
+    317,
+    329,
+    313,
+    314,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    331,
+    314,
+    316
+   ],
+   [
+    "replace",
+    331,
+    332,
+    316,
+    317,
+    [
+     "Full design: docs/architecture.md. Measured results: docs/evaluation.md. Hosted docs: <https://qiuxu-tech.github.io/memex/>. Security policy: SECURITY.md. Upstreaming plan: docs/upstream.md."
+    ]
+   ],
+   [
+    "equal",
+    332,
+    335,
+    317,
+    320
+   ],
+   [
+    "replace",
+    335,
+    336,
+    320,
+    321,
+    [
+     "|Path|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    337,
+    321,
+    322
+   ],
+   [
+    "replace",
+    337,
+    353,
+    322,
+    338,
+    [
+     "|`packages/memex`|installable DSH bundle (patch + exports; `modules/` is generated and git-ignored)|",
+     "|`packages/memex-core`|**agent-agnostic core**: vocabulary, query terms, store/retrieval/compression, model profiles, manual + engine facade|",
+     "|`packages/memex-mcp`|**universal MCP stdio server** (Claude Code, Codex, Gemini CLI, Cursor, Cline, …)|",
+     "|`packages/memex-claude`|Claude Code integration: `init` (MCP+hooks+CLAUDE.md) and hook handlers|",
+     "|`packages/memex-codex`|Codex integration: `AGENTS.md` manual + MCP config snippet/writer|",
+     "|`packages/memex-seam`|DSH `ctx.memory` service over the core (re-exports its vocabulary)|",
+     "|`packages/memex-local`|SQLite + markdown store: hot/cold tiers, FTS, compression history|",
+     "|`packages/memex-checkpoint`|checkpoint policy: archive/receipt/catalog/recall, capacity notice|",
+     "|`packages/memex-tool`|four core tools, optional maintenance tools and the stable memory manual prompt section|",
+     "|`packages/memex-command`|`/memory on|off|status|compress|restore|gc|search|remember|pin|…`|",
+     "|`packages/memex-evict`|L1 → L2/L3 eviction policy (sensitive-content aware)|",
+     "|`packages/memex-compress`|capacity compression (cold + digest) and compression history|",
+     "|`packages/memex-api`|nine `/api/memory.*` HTTP routes for the panel|",
+     "|`packages/memex-ui`|Web client half: panel + context-ring bridge|",
+     "|`test/`|offline harness (197 core tests; no `node_modules`; stubs for host packages)|",
+     "|`scripts/`|build/check bundle, scale & recall benchmarks, backup/verify/restore|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    367,
+    338,
+    352
+   ],
+   [
+    "replace",
+    367,
+    376,
+    352,
+    353,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    378,
+    353,
+    355
+   ],
+   [
+    "replace",
+    378,
+    379,
+    355,
+    356,
+    [
+     "Run these source-install commands with Node.js 24+ and npm on a POSIX shell. Keep the checkout at its installed path: generated client configurations refer to its absolute entry paths. MCP and the adapters use source packages and require `bootstrap`; building the DSH bundle alone does not install those links. No test loader or provider credential is needed. Verify this local installation contract with `node --test test/audit-install.mjs`; it creates temporary source, home, project and store directories and makes no model API calls. See the install guide for scope and limitations."
+    ]
+   ],
+   [
+    "equal",
+    379,
+    380,
+    356,
+    357
+   ],
+   [
+    "replace",
+    380,
+    381,
+    357,
+    358,
+    [
+     "See docs/integrations.md, Claude Code, Codex, generic MCP clients and model profiles."
+    ]
+   ],
+   [
+    "equal",
+    381,
+    396,
+    358,
+    373
+   ],
+   [
+    "replace",
+    396,
+    397,
+    373,
+    374,
+    [
+     "1. Register `packages/memex` as an installed bundle in your DSH profile (see docs/install.md for the profile/plugin-manager and manual-patch options)."
+    ]
+   ],
+   [
+    "equal",
+    397,
+    411,
+    374,
+    388
+   ],
+   [
+    "replace",
+    411,
+    412,
+    388,
+    389,
+    [
+     "|Row|Config fields|"
+    ]
+   ],
+   [
+    "equal",
+    412,
+    413,
+    389,
+    390
+   ],
+   [
+    "replace",
+    413,
+    417,
+    390,
+    394,
+    [
+     "|`memory` (backend)|`root`, `capacityTokens` (L3, 100M), `sessionCapacityTokens` (L2, 10M), `defaultLevels` (`none|l2|l3|both`), `settingsTtlDays` (90)|",
+     "|`memory-checkpoint`|`autoArchive`, `autoRecall`, `catalogMaxChars`, `recallMaxChars`, `cardModel`, `materializer`, `materializerMaxTokens`, `materializerPageTokenCap`, `materializerHybridRerank`, `materializerQueryExpansion`, `materializerLearnedTopK`, `materializerLearnedPageMaxTokens`, `capacityNoticeRatio` (0.8), `capacityNoticeCooldownMs` (10 min)|",
+     "|`memory-evict`|`evictAtRatio` (0.6), `retainRatio` (0.35), `maxChars` (250k), `captureLevel` (`deepest|l2`), `sensitivePolicy` (`auto|off`)|",
+     "|`memory-compress`|`batchRecords` (20), `batchChars` (120k), `maxBatches` (6), `minAgeMs` (1h), `minDigestTokens` (2000), `coldQuotaTokens` (0 = unlimited)|"
+    ]
+   ],
+   [
+    "equal",
+    417,
+    422,
+    394,
+    399
+   ],
+   [
+    "replace",
+    422,
+    423,
+    399,
+    400,
+    [
+     "The public benchmark below is the historical v0.30.0 run; later materializer/selection experiments are in `docs/context-materialization.md` and are not a rerun of the public benchmark suite. The November 25, 2026 follow-up passed **365 local unit and integration tests**: **197 core**, **39 SQLite consistency**, **50 integrity and isolation**, **36 materializer**, and **43 audit** tests, plus separate build, parity, recall, scale, and differential checks. See the final report and validation receipt."
+    ]
+   ],
+   [
+    "equal",
+    423,
+    424,
+    400,
+    401
+   ],
+   [
+    "replace",
+    424,
+    425,
+    401,
+    402,
+    [
+     "|Metric|Result|"
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    402,
+    403
+   ],
+   [
+    "replace",
+    426,
+    431,
+    403,
+    408,
+    [
+     "|Private archive re-check (40 curated questions; v0.5.1)|Reported hit@1 **68%** / hit@3 90% / hit@5 **93%**, cold recall 94%, p50 **1.5 ms**; this private archive cannot be independently reproduced from the public fixture|",
+     "|Synthetic recall suite (v0.30.0)|80/80 target-record hits at rank 1|",
+     "|Codex / GPT-6.1 Sol A/B (v0.30.0; 3 synthetic histories)|Exact answers: control with tail titles/summaries **3/60**, treatment with pre-retrieved evidence **60/60**; evicted subset **0/57 → 57/57**. Method and limits|",
+     "|10k records / 100M assigned tokens (v0.30.0, synthetic, quiet-start gate)|write 9.4 s; cold spill 5,000 records/50M tokens in 14.45 s; cold GC 2,500 records/25M tokens in 5.36 s. Timing context|",
+     "|SQLite index (synthetic v0.30.0 100M-token pool)|10.7 MiB after writing, 28.3 MiB after cold spill; x-only bodies do not measure identifier-bearing body index overhead|"
+    ]
+   ],
+   [
+    "equal",
+    431,
+    432,
+    408,
+    409
+   ],
+   [
+    "replace",
+    432,
+    433,
+    409,
+    410,
+    [
+     "**Synthetic 160K history / 80K window, on v0.30.0:** the retained tail made 20/40 target facts available; the previously supplied summary plus tail made 24/40 available. memex search returned the target record for 40/40 probes. These are availability and retrieval checks, not end-to-end answer accuracy. Full charts, timing conditions and methodology: **docs/benchmark.md**. Recent experiments and the optimization backlog: docs/optimization-findings.md. Post-rename verification and improvement points: docs/experiments-v040.md. Live endpoint A/B harness/status: docs/live-testing.md."
+    ]
+   ],
+   [
+    "equal",
+    433,
+    434,
+    410,
+    411
+   ],
+   [
+    "replace",
+    434,
+    435,
+    411,
+    412,
+    [
+     "**SQLite consistency:** the fix included since v0.15.0 serializes file-backed operations with SQLite and recovers process-interrupted transactions without overwriting existing records. Previously damaged legacy stores require inspection; process-crash recovery and its limits are described in SQLite and file consistency."
+    ]
+   ],
+   [
+    "equal",
+    435,
+    436,
+    412,
+    413
+   ],
+   [
+    "replace",
+    436,
+    437,
+    413,
+    414,
+    [
+     "Reproduction commands, including the required saved summary and cold target ratios, are in docs/benchmark.md. Additional context is in docs/evaluation.md."
+    ]
+   ],
+   [
+    "equal",
+    437,
+    454,
+    414,
+    431
+   ],
+   [
+    "replace",
+    454,
+    455,
+    431,
+    432,
+    [
+     "The test harness stubs the host packages (`@deepseek-ai/*`) with ESM loader hooks, so it needs no `node_modules` and no DSH install; it spawns the MCP server and adapter CLIs to test the universal path end-to-end. See test/README.md and CONTRIBUTING.md. Upstream package export: `node scripts/export-upstream.mjs` (see docs/upstream.md)."
+    ]
+   ],
+   [
+    "equal",
+    455,
+    457,
+    432,
+    434
+   ],
+   [
+    "replace",
+    457,
+    459,
+    434,
+    435,
+    [
+     "MIT © QiuXu-Tech. Not affiliated with or endorsed by DeepSeek; DeepSeek Harness is a separate project and is not bundled here."
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

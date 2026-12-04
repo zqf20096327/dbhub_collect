@@ -46220,5 +46220,340 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "da60aab79d2f+2": {
+  "fn": "surveyjs/surveyjs-php-laravel",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "This is the PHP code behind Integrate SurveyJS with PHP, as a Laravel application you can run step by step. Each step of that page has a page here that runs the real SurveyJS component against these routes, with a short \"Try this\" list, a live request log, a \"What the server stored\" panel and the code that just ran. SurveyJS has no backend of its own, so treat these as starting points for your own app."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    9,
+    4,
+    9,
+    [
+     "- Live catalog: surveyjs-php.demos.surveyjs.io",
+     "- The docs: surveyjs.io/documentation/backend-integration-php-laravel",
+     "- SurveyJS demos: app.demos.surveyjs.io",
+     "- Backend integration examples on the SurveyJS website: surveyjs.io/backend-integration/examples",
+     "- The same examples for other platforms: ASP.NET Core, Node.js (Express), Python (FastAPI), Next.js, Java (Spring Boot)"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "You need PHP 8.3 or later (with `pdo_sqlite` and `fileinfo`), Composer, and Node.js 22 or later (see Prerequisites)."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    25,
+    13,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     "- Everything in containers: `docker compose up --build` runs the app on port 8000, both relays, the scheduler and the service (see Docker)."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    38,
+    26,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "- PHP for Windows is a zip from windows.php.net (the x64 Non Thread Safe build). Unzip it to `C:\\php`, copy `php.ini-development` to `php.ini`, and in `php.ini` enable `extension_dir = \"ext\"` and the extensions `curl`, `fileinfo`, `mbstring`, `openssl`, `pdo_sqlite` and `zip` (Composer needs `openssl` and `zip`). Add `C:\\php` to your user `PATH`. Composer's Windows installer adds `composer` to `PATH` and finds PHP there."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    85,
+    39,
+    85
+   ],
+   [
+    "replace",
+    85,
+    95,
+    85,
+    86,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    105,
+    86,
+    96
+   ],
+   [
+    "replace",
+    105,
+    106,
+    96,
+    97,
+    [
+     "|Variable|Default|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    97,
+    98
+   ],
+   [
+    "replace",
+    107,
+    118,
+    98,
+    109,
+    [
+     "|`SURVEYJS_LICENSE_KEY`|empty|Calls `setLicenseKey()` on every page. Without it, the commercial components (Dashboard, Creator) show a licence banner.|",
+     "|`SURVEYJS_SERVICE_URL`|`http://localhost:3010`|The SurveyJS service for Run Server-Side Workflows. Docker Compose sets `http://surveyjs:3000`.|",
+     "|`VALIDATE_RESPONSES`|`false`|Validate Responses: `routes/examples/validate-response.php` replaces `save-response.php`.|",
+     "|`LINT_DEFINITIONS`|`false`|Lint JSON Schemas: `routes/examples/lint-definition.php` replaces the PUT in `creator-load-save.php`.|",
+     "|`SURVEYJS_AI_PROVIDER`, `SURVEYJS_AI_MODEL`, `SURVEYJS_OLLAMA_BASE_URL`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`|empty|Extract Responses from Documents: the AI provider the service extracts with (`openai`, `anthropic` or `ollama`). Docker Compose passes them to the service.|",
+     "|`AI_BASE_URL`, `AI_API_KEY`, `AI_MODEL`|OpenAI, empty, `gpt-4o-mini`|Translate with AI: any OpenAI-compatible `/chat/completions` endpoint for machine translation. Without a key, `/api/translate` answers `501`.|",
+     "|`APP_PORT`|`8000`|Where `composer start` and `composer dev` serve the app.|",
+     "|`RELAY_PORT`, `EDIT_RELAY_PORT`|`8081`, `8082`|Where the relays listen.|",
+     "|`RELAY_URL`, `EDIT_RELAY_URL`|empty|The relay origin the pages use when a proxy serves the relays, for example `wss://example.com`: the pages add `/ws/rooms/<id>` and `/ws/forms/<id>`. Empty means this host on the ports above.|",
+     "|`DEMO_MODE`|`false`|The hosted demo's visitor sandboxes (below).|",
+     "|`SURVEYJS_BUILD`|set by `surveyjs:serve`|The `<branch>@<commit>` the pages show as \"Running …\". Hosted demos set it at deploy; unset, the line is left out.|"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    123,
+    109,
+    114
+   ],
+   [
+    "replace",
+    123,
+    125,
+    114,
+    115,
+    [
+     "|Step|Run|Server|Client|Page|Licence|"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    115,
+    116
+   ],
+   [
+    "replace",
+    126,
+    148,
+    116,
+    137,
+    [
+     "|Save Responses|/examples/save-response|`routes/examples/save-response.php`|`shared/client/save-response.js`|`resources/views/examples/save-response.blade.php`|MIT|",
+     "|Load JSON Schemas, Variables, and Answers|/examples/load-definition-variables-data|`routes/examples/load-definition-variables-data.php`|`shared/client/load-definition-variables-data.js`|`resources/views/examples/load-definition-variables-data.blade.php`|MIT|",
+     "|Resume Progress|/examples/resume-progress|`routes/examples/resume-progress.php`|`shared/client/resume-progress.js`|`resources/views/examples/resume-progress.blade.php`|MIT|",
+     "|Store Files Separately|/examples/store-files|`routes/examples/store-files.php`|`shared/client/store-files.js`|`resources/views/examples/store-files.blade.php`|MIT|",
+     "|Load Choices from Web|/examples/choices-from-web|`routes/examples/choices-from-web.php`|`shared/client/choices-from-web.js`|`resources/views/examples/choices-from-web.blade.php`|MIT|",
+     "|Async Calculations and Validation|/examples/async-functions|`routes/examples/async-functions.php`|`shared/client/async-functions.js`|`resources/views/examples/async-functions.blade.php`|MIT|",
+     "|Use Relational Storage|/examples/relational-storage|`routes/examples/relational-storage.php`|`shared/client/relational-storage.js`|`resources/views/examples/relational-storage.blade.php`|MIT|",
+     "|Fill Forms Together|/examples/fill-together|`app/Relay/FillRelay.php`|`shared/client/fill-together.js`|`resources/views/examples/fill-together.blade.php`|MIT|",
+     "|Load Records|/examples/records-load|`routes/examples/records-load.php`|`shared/client/records-load.js`|`resources/views/examples/records-load.blade.php`|MIT|",
+     "|Page, Sort, and Filter on the Server|/examples/records-query|`routes/examples/records-query.php`|`shared/client/records-query.js`|`resources/views/examples/records-query.blade.php`|MIT|",
+     "|Add, Edit, and Delete Records|/examples/records-edit|`routes/examples/records-edit.php`|`shared/client/records-edit.js`|`resources/views/examples/records-edit.blade.php`|MIT|",
+     "|Analyze Results with Dashboard|/examples/dashboard|`routes/examples/dashboard.php`|`shared/client/dashboard.js`|`resources/views/examples/dashboard.blade.php`|Commercial client|",
+     "|Load and Save Form JSON Schemas|/examples/creator-load-save|`routes/examples/creator-load-save.php`|`shared/client/creator-load-save.js`|`resources/views/examples/creator-load-save.blade.php`|Commercial client|",
+     "|Upload Files|/examples/creator-uploads|`routes/examples/store-files.php`|`shared/client/creator-uploads.js`|`resources/views/examples/creator-uploads.blade.php`|Commercial client|",
+     "|Translate with AI|/examples/ai-translation|`routes/examples/ai-translation.php`|`shared/client/ai-translation.js`|`resources/views/examples/ai-translation.blade.php`|Commercial client, needs an AI provider|",
+     "|Variable Presets|/examples/variable-presets|`routes/examples/variable-presets.php`|`shared/client/variable-presets.js`|`resources/views/examples/variable-presets.blade.php`|Commercial client|",
+     "|Edit Forms Together|/examples/edit-together|`app/Relay/EditRelay.php`|`shared/client/edit-together.js`|`resources/views/examples/edit-together.blade.php`|Commercial client|",
+     "|Validate Responses|/examples/validate-response|`routes/examples/validate-response.php`|`shared/client/validate-response.js`|`resources/views/examples/validate-response.blade.php`|MIT|",
+     "|Lint JSON Schemas|/examples/lint-definition|`routes/examples/lint-definition.php`|`shared/client/lint-definition.js`|`resources/views/examples/lint-definition.blade.php`|MIT|",
+     "|Generate PDFs|/examples/server-pdf|`routes/examples/server-pdf.php`|`shared/client/server-pdf.js`|`resources/views/examples/server-pdf.blade.php`|Commercial|",
+     "|Extract Responses from Documents|/examples/extract-from-paper|`routes/examples/extract-from-paper.php`|`shared/client/extract-from-paper.js`|`resources/views/examples/extract-from-paper.blade.php`|MIT, needs an AI provider|"
+    ]
+   ],
+   [
+    "equal",
+    148,
+    155,
+    137,
+    144
+   ],
+   [
+    "replace",
+    155,
+    156,
+    144,
+    145,
+    [
+     "- `resources/views/examples/<slug>.blade.php`: the step page: its description, the \"Try this\" list and the component. The full explanation is in the docs."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    158,
+    145,
+    147
+   ],
+   [
+    "replace",
+    158,
+    163,
+    147,
+    152,
+    [
+     " - `StoredJson` (`save-response`, `load-definition-variables-data`, `resume-progress`, `relational-storage`, `creator-load-save`, `variable-presets`, `validate-response`, `lint-definition`): stores and returns JSON exactly as it arrived.",
+     " - `SurveyJsService` (Run Server-Side Workflows): calls the SurveyJS service and maps a refused connection or a timeout to `503` or `504`, and an answer it doesn't recognize to `502`.",
+     " - `AiTranslation` (Translate with AI): the call to your OpenAI-compatible provider.",
+     " - `FilterTree` and `ReadRequest` (`records-query`): check a read request and translate its filter tree (`toFilterTree()` from `survey-core`) into `where()` calls with bound values. `tests/Feature/RecordsQueryParityTest.php` runs the cases in `tests/Fixtures/records-parity.json`, which `node scripts/records-parity.mjs` writes from survey-core's own filter and sort, and lists the ones SQLite can't match.",
+     " - `Orders` (Work with Records): an order as the client reads it, and the checks of a write."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    164,
+    152,
+    153
+   ],
+   [
+    "replace",
+    164,
+    165,
+    153,
+    154,
+    [
+     " To copy one of those steps, copy its route file and the helpers it imports (`use App\\Integration\\…`)."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    189,
+    154,
+    178
+   ],
+   [
+    "replace",
+    189,
+    190,
+    178,
+    179,
+    [
+     "- The global `TrimStrings` and `ConvertEmptyStringsToNull` middleware skip `/api/*` (`bootstrap/app.php`), so `\" a \"` and `\"\"` survive."
+    ]
+   ],
+   [
+    "equal",
+    190,
+    210,
+    179,
+    199
+   ],
+   [
+    "replace",
+    210,
+    219,
+    199,
+    200,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    227,
+    200,
+    208
+   ],
+   [
+    "replace",
+    227,
+    232,
+    208,
+    209,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    232,
+    248,
+    209,
+    225
+   ],
+   [
+    "replace",
+    248,
+    252,
+    225,
+    226,
+    [
+     "The code in this repository is available under the MIT licence."
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

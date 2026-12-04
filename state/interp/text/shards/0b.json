@@ -3386,5 +3386,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6771d4851ce3": {
+  "identity": {
+   "one_liner": "基于 Pingora 的分布式中心管控型 Web 应用防火墙",
+   "review": "PingWAF 是构建在 pingap 与 Cloudflare Pingora 之上的开源 WAF，用 Rust 实现为单二进制，内嵌多语言管理面板。它采用控制面+数据面架构，通过 gRPC 双向流在控制面与多个边缘 agent 之间同步规则、日志与证书事件，策略变更无需重载即可下发。检测管线含 libinjection 语义检测、签名匹配、Cloudflare 风格表达式规则与异常评分；防护功能默认全部关闭，需按站点逐项启用。数据面亦支持 all-in-one 单进程模式用于本地评估。",
+   "highlights": [
+    "四阶段检测管线：请求规范化、libinjection/签名匹配、表达式规则、异常加权评分，输出 Pass/Monitor/Block/Challenge 四种判定",
+    "支持 all-in-one 与 server+agent 两种部署形态，控制面与数据面通过 ControlPlane gRPC 服务（含七个 RPC）同步规则、日志、指标与证书事件",
+    "提供自动 ACME/Let's Encrypt 证书签发、TLS 1.3 X25519MLKEM768 后量子密钥交换、mTLS 客户端证书签发与吊销，以及 IP/Geo/ASN/多维限流访问控制"
+   ],
+   "use_cases": [
+    "单节点或本地评估场景以 all-in-one 模式运行；多区域多节点场景以独立控制面加多个边缘 agent 集中管理站点策略",
+    "需要自动证书签发续期、后量子 TLS 或 mTLS 客户端认证的 HTTPS 反向代理接入层",
+    "需要请求日志入 Elasticsearch、原始请求响应可从控制台重放为 curl 命令进行攻击复现分析的流量审计场景"
+   ]
+  },
+  "sha": "6771d4851ce3",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8660b7c3dafd": {
+  "identity": {
+   "one_liner": "为 Claude Code 与 Codex 提供跨会话记忆的本地插件",
+   "review": "deja 是一个面向 Claude Code 和 OpenAI Codex 的本地记忆插件，记录错误与修复之间的变更，使相同错误再次出现时能检索到既往修复。它把记忆锚定到文件内容哈希以标记过期，用 SQLite FTS5 做 BM25 排序，零依赖、无后台进程、不调用额外模型，会话开销约 1350 tokens。要求 Node.js 22.13+，支持通过 /deja 命令、MCP 工具和终端命令操作，并可导出记忆供团队共享。",
+   "highlights": [
+    "记录命令失败到通过之间的错误签名、编辑文件与修复命令，错误经归一化后跨会话、跨仓库匹配",
+    "记忆锚定文件内容哈希，代码变更后标记为可能过期；用 SQLite FTS5 BM25 加种类权重、30 天时效曲线排序",
+    "提供 /deja 命令集、recall/get/remember/forget/lineage 等 MCP 工具与 terminal 命令，支持跨 Claude Code 和 Codex 共享 ~/.deja 记忆"
+   ],
+   "use_cases": [
+    "AI 编码代理重复排查相同构建、环境或测试错误的仓库",
+    "团队需要保存决策、待办与交接笔记并按文件检索的项目",
+    "包含 SQL、dbt、Spark、Airflow 等数据文件、需要数据血缘查询的仓库"
+   ]
+  },
+  "sha": "8660b7c3dafd",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

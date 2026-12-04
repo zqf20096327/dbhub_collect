@@ -3963,5 +3963,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a962e0dc671b": {
+  "identity": {
+   "one_liner": "自托管的持久化 AI 代理运行时，集成记忆、技能、MCP 工具与可选多代理协调",
+   "review": "KAOS 是一个自托管的 AI 代理运行时，提供本地代理循环及 CLI、Telegram、Discord、webhook、cron 等入口，包含会话历史、FTS5 检索、Mem0 向量的记忆系统，MCP 工具网关与定时任务。面向希望在本地运行持久化代理的用户，需 Python 3.11+，默认关闭动态工具与服务器操作等风险能力。支持导出/导入代理包，并提供代理行为的 eval 回放测试。",
+   "highlights": [
+    "提供 CLI、Telegram、Discord、webhook、cron 多种入口的本地代理运行循环",
+    "支持 MCP 工具网关、Markdown 技能包、SQLite 仲裁的子代理/swarm 协调，以及代理包导出导入（含 ChatGPT、Claude 等导入器）",
+    "内置代理行为 CI（eval 回放）、hash 链审计日志与 policy.yaml 治理配置"
+   ],
+   "use_cases": [
+    "在本地自托管一个带长期记忆和技能的持久化个人代理",
+    "通过 cron 与数据源插件生成日报/周报或竞品监测报告",
+    "以 agents.yaml 声明角色、上报与预算，运行多人格群聊或专家面板式多代理协作"
+   ]
+  },
+  "sha": "a962e0dc671b",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd115c7d55dc": {
+  "identity": {
+   "one_liner": "通过回读数据库校验代理工具自报结果的 Python 校验工具",
+   "review": "Verilays 是开源的代理行为校验工具：用装饰器包装代理工具并记录其声称的写入，由 worker 以只读连接回读你的 Postgres，比对后给出 verified/mismatch/missing 等状态。面向运行 LLM 代理并需要核对工具调用是否真实落库的团队，支持 LangGraph 装饰器、Langfuse 评分、webhook 告警与只读 MCP 查询；目前仅支持 Postgres，且只检查被包装工具的调用。",
+   "highlights": [
+    "提供 @verilays.action.postgres / @verilays.langgraph 装饰器，记录工具名称、截止时间与需比对字段，由 worker 以只读连接回读 Postgres 比对",
+    "输出九种状态（verified、verified_late、mismatch、missing、ambiguous、failed、expired、check_error、pending），每条判定记录 checker_version 以便复核",
+    "支持 Langfuse 评分集成、webhook JSON 告警，以及经 uv 运行的只读 MCP 服务器（list_actions、summary）；记录失败时工具仍正常运行"
+   ],
+   "use_cases": [
+    "核查代理声称完成的数据库写入（如预订、下单）是否真实落库、字段值是否一致、是否重复写入",
+    "将校验判定以 verilays score 关联到 Langfuse trace，或通过 webhook 推送 missing/mismatch 等最终状态告警",
+    "通过 MCP 让代理自身查询哪些动作需要关注及各工具的状态统计"
+   ]
+  },
+  "sha": "bd115c7d55dc",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7abd1699a9b6": {
+  "identity": {
+   "one_liner": "自托管 Usenet 文本新闻组阅读器，单容器运行，连接任意 NNTP 服务器",
+   "review": "Wardroom 是一个开源的自托管新闻组阅读器，用于浏览和发布文本新闻组。它以单个 Docker 容器运行（也支持 Windows 11 独立应用），连接任何支持 NNTP 协议的服务器，如 Usenet 提供商或自建新闻服务器。文章以会话线程形式展示并本地缓存，不下载二进制或附件。首次启动通过向导配置账户与 NNTP 服务器连接信息。",
+   "highlights": [
+    "支持任意 NNTP 服务器，可按日期跳转查看历史讨论，按每日文章数对组排序",
+    "提供线程会话视图、订阅、全文搜索、跨组发帖、屏蔽作者/线程/关键词等功能",
+    "单 Docker 容器部署，镜像支持 amd64 与 arm64（含树莓派），Windows 11 可用 winget 安装为独立应用"
+   ],
+   "use_cases": [
+    "在自托管环境中阅读和参与 Usenet 或项目/公司自建 NNTP 新闻组讨论",
+    "在树莓派等 arm64 设备或家用服务器上以容器方式运行个人新闻组客户端",
+    "在 Windows 11 上以桌面应用形式离线缓存并检索新闻组文章"
+   ]
+  },
+  "sha": "7abd1699a9b6",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "643a74398ce6": {
+  "identity": {
+   "one_liner": "A股宽基ETF主力资金追踪看板，Python标准库实现，零第三方依赖。",
+   "review": "invest-radar 包含两个看板模块：追踪A股宽基ETF主力资金净流入与份额申赎，以及海外QDII定投决策面板，另附回撤复盘页。数据每日定时抓取存入 SQLite，前端用 ECharts 展示并支持日期/类别/基金三维筛选。需要 Python 3.8+，可直接运行，也支持 GitHub Pages 静态部署或 Docker 自建。README 明确说明主力净流入是代理指标，不代表官方持仓披露。",
+   "highlights": [
+    "只用 Python 标准库（http.server、sqlite3、urllib），无需 pip 安装，支持服务端、静态站、Docker 三种部署形态",
+    "提供超大单/大单/中单/小单四档资金流拆解、一级市场申赎监控，以及盘中逐笔大单采样识别",
+    "每日定时同步并强制重刷最近三个交易日，空值不覆盖旧数据，接口缺失时明确标注而非显示为中性"
+   ],
+   "use_cases": [
+    "观察宽基ETF主力资金净流入与份额变动，作为机构资金动向的代理参考",
+    "本地看盘：单命令启动服务端模式，历史数据逐日自动累积",
+    "零成本公开访问：通过 GitHub Pages 托管静态看板，由定时任务自动更新数据"
+   ]
+  },
+  "sha": "643a74398ce6",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9b26ef6c879": {
+  "identity": {
+   "one_liner": "面向低成本与小型航空公司的开源模块化航空货运管理系统",
+   "review": "SkyCargo OSS 是一个开源模块化航空货运管理系统，面向低成本和小规模航空公司，覆盖代理订舱、e-AWB 签发（FWB/FHL）、仓库与 ULD 集装、航班配载、进口交付全流程，包含 M/N/Q 计价引擎、C-IMP 报文交换和 RBAC 管理。技术栈为 Bun + Next.js，附 344 个测试、OpenAPI 规范与 SSIM 样例文档，通过 setup.sh 一键初始化后运行于 localhost:3000。",
+   "highlights": [
+    "实现 IATA Resolution 600a 全要素 AWB（编号含 mod 7 校验位）、e-AWB 签发、CCA 及 House AWB/FHL 合并",
+    "提供 M/N/Q 计价引擎（含 rating-up、体积重、估值费）与 C-IMP 报文交换台（FSU/FWB/FHL/FFR/FMA）、SSIM 入站处理",
+    "包含 344 项测试（单元/集成/安全）及 14 类报表、NOTOC 生成、配载控制与多时区显示模式"
+   ],
+   "use_cases": [
+    "低成本或小型航空公司搭建端到端货运运营系统（订舱到交付）",
+    "货运代理与地面代理（GHA）按 RBAC 角色分别使用订舱与操作门户",
+    "需要接收 SSIM 航班计划并生成 C-IMP（FWB/FHL/FSU 等）报文的货运运营环境"
+   ]
+  },
+  "sha": "d9b26ef6c879",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

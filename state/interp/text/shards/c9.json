@@ -3176,5 +3176,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a0d030f09f8a": {
+  "identity": {
+   "one_liner": "在 AWS 上一键创建数据库测试实验环境的命令行工具",
+   "review": "easy-db-lab 是一款在 AWS 上创建数据库实验环境的 CLI 工具，面向测试、基准测试和学习场景。它通过 Packer 构建的通用 AMI 提供多版本 Cassandra、ClickHouse 等，节点运行 K3s，并预置 Prometheus/Grafana、async-profiler 等观测工具。需配置四个 IAM 策略，Homebrew 安装版目前仅支持 us-west-2 区域，且会实际创建和销毁 AWS 资源。",
+   "highlights": [
+    "支持 Apache Cassandra 2.2 至 trunk 版本、混合版本集群及自定义分支，可按需安装版本并自动配置对应 Python/Java 环境",
+    "支持 ClickHouse 分片集群（可配置副本、分布式表、S3 存储），任何兼容 K8s 的数据库可通过 Kubernetes manifests 部署",
+    "预配置 Prometheus/Grafana 仪表盘、OpenTelemetry 追踪、async-profiler 火焰图与 bcc-tools 内核指标采集"
+   ],
+   "use_cases": [
+    "需要多版本或混合版本 Cassandra 集群进行测试与基准测试的场景",
+    "在 AWS 上搭建 ClickHouse 分片集群或 Spark EMR 分析环境",
+    "数据库学习实验环境，用于压测和故障演练（需独立 AWS 账户隔离资源与成本）"
+   ]
+  },
+  "sha": "a0d030f09f8a",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ea6623dcbf6": {
+  "identity": {
+   "one_liner": "本地优先的个人健康数据 MCP 服务器，SQLite 存储，带溯源与数据质量说明",
+   "review": "Quantified Self MCP 是一个本地优先的 MCP 服务器，将 Apple Health、Oura、WHOOP、Health Connect、Google Fit、Garmin、Fitbit 及 CSV 等个人健康导出导入本地 SQLite 存储，通过 20 个工具供 AI 客户端查询。它以 Python 确定性检查为分析结果附加样本覆盖、缺口与设备来源说明，支持 HEALTH_PRIVATE_FIELDS 字段脱敏与 WAL 安全备份。适合想在本地掌控健康数据并接入 Claude Desktop、Cursor 或 LM Studio/Ollama 等模型的用户。",
+   "highlights": [
+    "支持 Apple Health、Health Auto Export、Garmin、Fitbit、Oura、Health Connect、Google Fit、WHOOP v2 JSON 与 CSV 导入，存储于本地 SQLite",
+    "内置 20 个 MCP 工具，覆盖步数、睡眠、HRV、静息心率、体重、锻炼、情绪、饮水等指标，含多源去重与溯源检查",
+    "每次分析附带确定性的数据质量检查（样本、缺口、来源），并提供字段级脱敏（HEALTH_PRIVATE_FIELDS）与 WAL 原子备份/恢复 CLI"
+   ],
+   "use_cases": [
+    "将可穿戴设备与手机健康导出汇总到本地数据库，通过 Claude Desktop、Cursor、LM Studio 或 Ollama 用自然语言查询趋势与相关性",
+    "需要为 AI 生成的健康分析附上数据来源与覆盖率说明，避免误读稀疏数据",
+    "使用 HEALTH_PRIVATE_FIELDS 屏蔽敏感指标后接入云端助手，或全本地推理实现零云端调用"
+   ]
+  },
+  "sha": "7ea6623dcbf6",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

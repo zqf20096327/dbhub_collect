@@ -3776,5 +3776,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "24173530bf7b": {
+  "identity": {
+   "one_liner": "开源访问网关，授权人与AI代理对服务器和数据库的每条命令并记录会话。",
+   "review": "Werbot 是一个自托管的开源访问网关，用 Go 编写，前端用 Bun 构建。它授权人与 AI 代理（通过 MCP，如 Claude Code、Cursor）向服务器和数据库发出的命令，记录全部会话与查询日志，不直接发放密码或 SSH 密钥。支持 PostgreSQL、MySQL、Redis、MongoDB、Elasticsearch 等资源，提供 SSO、MFA、即时访问、SSH CA 证书、Vault 凭据引用和审计导出。安装需 Docker Compose v2；远程 HTTP 登录不可用，需 SSH 隧道或 TLS 代理。",
+   "highlights": [
+    "AI 代理经 `werbot mcp` 执行命令与只读 SQL 查询，使用网关校验的 `agent_readonly` 凭据，自身不持有密码或 SSH 密钥",
+    "支持 SSO（OpenID Connect）、MFA（TOTP/通行密钥）、即时访问审批，SSH 凭据用 5 分钟有效的会话级证书签名",
+    "审计、会话与查询事件可经 webhook、syslog（TLS）或 OTLP 导出至 SIEM，格式含 OCSF 1.9.0、CEF 与原生格式"
+   ],
+   "use_cases": [
+    "需要为运维人员与 AI 编码代理提供可审计的服务器与数据库访问的团队",
+    "要求命令级策略、审批流程与查询日志回放的合规环境",
+    "需要将 MCP 服务器（Jira、GitHub、内部工具）纳入统一访问控制与调用日志的场景"
+   ]
+  },
+  "sha": "24173530bf7b",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5cf9604a8d51": {
+  "identity": {
+   "one_liner": "自托管的工单跟踪与敏捷项目管理工具，基于 Rust 与 React 构建。",
+   "review": "Kanbrix 是一个可自托管的问题跟踪与敏捷项目管理系统，提供看板、Scrum 冲刺、项目文档及 Jira/GitHub/Linear 数据导入，面向需要在自己基础设施上运行工具的软件团队。技术栈为 Rust/Axum API 加 React/Vite 前端，通过 Docker Compose 部署。注意：UI 仅支持英文，许可证为非商业许可，商业使用需获得作者许可。",
+   "highlights": [
+    "支持看板、列表、时间线、日历等五种视图、冲刺生命周期管理及 JQL 风格过滤，可从 Jira、GitHub、Linear 或 CSV/JSON 导入数据",
+    "内置 MCP 连接器（OAuth 2.1 + DCR），提供 kanbrix:// 资源与工具，可用于 ChatGPT、Claude、Cursor 等客户端；认证包含会话、2FA、个人访问令牌与可选 OIDC SSO",
+    "通过 Docker Compose 一键部署，支持 Caddy TLS、本地或 S3 兼容附件存储，提供 Swagger UI 与 webhook/自动化规则"
+   ],
+   "use_cases": [
+    "团队需要在自己服务器上运行问题跟踪与冲刺管理工具，且需要从 Jira 或 Linear 迁移数据",
+    "开发团队希望将工单系统接入编码代理（通过 MCP 连接器）或通过 webhooks 与既有工具联动",
+    "个人或非商业场景下自托管项目管理，配合 Git 与 Docker Compose 快速部署"
+   ]
+  },
+  "sha": "5cf9604a8d51",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6034779102ac": {
+  "identity": {
+   "one_liner": "面向长运行 AI 代理的开源 extra-context 层，本地分层存储与混合检索历史证据。",
+   "review": "Memex 是一个开源（MIT）的代理无关 extra-context 层，将代理工作历史归档为本地 SQLite 分层存储（会话私有 L2、工作区共享 L3、冷层压缩），在可配置 token 预算内检索并回填原始证据，而非仅依赖压缩摘要。经 DeepSeek Harness 原生捆绑及 MCP server 集成 Claude Code、OpenAI Codex 等代理；需 Node.js 24+ 的 POSIX 源码安装流程，数据本地存储且无遥测。",
+   "highlights": [
+    "支持 SQLite 混合搜索、词法排序与分层归档（L2 会话私有、L3 工作区共享、冷层无损压缩）",
+    "提供 stdio MCP server（4 个默认工具）及 DeepSeek Harness 原生捆绑、Claude Code/Codex 适配器，同一核心可嵌入任意 HTTP 代理",
+    "在受控合成实验中于 1,200 token 证据预算内恢复全部 36 条源回执，365 项单元与集成测试通过"
+   ],
+   "use_cases": [
+    "长周期开发会话中恢复早期需求、决策与工具输出等原始证据",
+    "多代理共享工作区记忆，经 MCP 接入 Claude Code、Codex、Cursor 等工具",
+    "需要在可配置 token 预算内物化上下文窗口、检索源材料的代理工作流"
+   ]
+  },
+  "sha": "6034779102ac",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

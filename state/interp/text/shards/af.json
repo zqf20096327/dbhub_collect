@@ -3845,5 +3845,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e630054ed169": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 3.4 与 Vue 2.6 的人力资源管理系统，集成 Flowable 审批流与 RAG 知识库问答。",
+   "review": "数智人事是一套前后端分离的人力资源管理系统，覆盖组织架构、员工档案、RBAC 权限、考勤打卡、加班与假期管理、薪资核算及五险一金配置，并基于 PostgreSQL/pgvector 与 Spring AI 实现企业知识库 RAG 问答。后端为 Java 17 + Spring Boot 3.4，业务表存 MySQL，Flowable 引擎表存同实例 hrm_flowable 库；采用 GPL-3.0 许可证，提供 Docker Compose 本地编排与数据库初始化脚本，需配置 LLM_API_KEY 等环境变量。",
+   "highlights": [
+    "集成 Flowable 8.0 工作流引擎，业务状态与流程推进共享同一本地事务，引擎表以 hrm_flowable. 库名前缀复用主数据源",
+    "RAG 问答链路包含向量召回与关键词召回、RRF 融合、DashScope 重排，回答带证据充分度评估、引用编号与流式输出，支持按 kb.enabled 开关",
+    "Excel 异步导入导出经 EasyExcel 流式读写，任务进度通过 SSE 推送，支持失败行明细与错误文件下载"
+   ],
+   "use_cases": [
+    "企业人事管理信息化：员工全生命周期档案、考勤、假期、薪资与五险一金的统一录入与核算",
+    "基于 RAG 知识库的人事政策制度咨询问答，结合员工部门、岗位等上下文生成回答",
+    "需要 Flowable 审批流转（如请假审批链路）与站内通知中心触达的内部管理场景"
+   ]
+  },
+  "sha": "e630054ed169",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "906037572362": {
+  "identity": {
+   "one_liner": "Rust 编写的状态机数据库，提供 WAL 持久化、快照压缩与 TCP 命令协议",
+   "review": "rstmdb 是一个用 Rust 编写的状态机数据库，用于定义带状态、转换和守卫条件的状态机并存储其实例。写入通过 WAL 日志持久化，达到阈值后自动快照压缩；客户端经 TCP 二进制 JSON 协议访问，支持 TLS/mTLS、令牌认证、幂等键与 WATCH 实时事件订阅。README 提及批量 atomic 模式在写门下顺序应用，但注明并非崩溃级原子。构建依赖 cargo。",
+   "highlights": [
+    "提供 WAL 持久化与自动快照压缩，WAL 文件被删除或替换时服务器拒绝写入",
+    "支持 WATCH_INSTANCE 与 WATCH_ALL 实时事件订阅，以及基于实例上下文的守卫布尔表达式",
+    "支持可选 TLS/mTLS、令牌认证、幂等键重试，并暴露 Prometheus 指标（默认端口 9090，附 Grafana 仪表盘 #24778）"
+   ],
+   "use_cases": [
+    "事件驱动架构：通过 watch-all 订阅状态变更实现通知服务或写入外部审计日志",
+    "CQRS 读模型：消费状态机事件流并跟踪 wal_offset 构建投影",
+    "需要条件转换守卫与幂等重试的状态实例管理（如订单状态流转）"
+   ]
+  },
+  "sha": "906037572362",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83c40eb65807": {
+  "identity": {
+   "one_liner": "基于 WP-CLI 别名在环境间同步 WordPress 数据库与上传目录的命令行工具",
+   "review": "这是一个 WP-CLI 包，通过 wp move pull/push 命令在本地与远程 WordPress 环境之间同步数据库和 uploads 目录，依赖 WP-CLI 别名配置 SSH 连接，底层调用 mysqldump 与 rsync 传输数据。面向需要在多环境间迁移内容的 WordPress 开发者。要求两端均具备 SSH、WP-CLI 2.12+/3.x、mysql/mysqldump 和 rsync；同步 uploads 使用 rsync --delete，README 提示需提前备份。同步数据库时会自动备份目标库并执行 URL 替换，支持 Multisite。",
+   "highlights": [
+    "提供 wp move pull/push 命令，支持 --db、--uploads、--dry-run、--disable-compress 等选项，默认同时同步数据库和 uploads",
+    "复用 WP-CLI 别名的 SSH 配置（user、host、port、key、proxyjump 等），数据库转储经 gzip 压缩传输，uploads 通过 rsync 同步",
+    "同步数据库后执行 wp search-replace 替换 URL，覆盖共享前缀的全部数据表，支持 Multisite 的子目录与子域名网络"
+   ],
+   "use_cases": [
+    "将生产环境的数据库与媒体文件拉取到本地开发环境",
+    "把本地内容推送到 staging 环境进行测试",
+    "向仅有文件和有效 wp-config.php 的新装 WordPress 实例灌入内容（数据库不存在时自动创建）"
+   ]
+  },
+  "sha": "83c40eb65807",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -33639,5 +33639,1038 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "8c1e98573e05+2": {
+  "fn": "ribato22/nexcal",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "🗓️ NexCal "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    4,
+    [
+     " Reservasi dan pencatatan pembayaran untuk klinik, di server sendiri. ",
+     " Pasien memilih jadwal, kasir mencatat pelunasan, dan pemilik klinik melihat penerimaan dalam rupiah."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    4,
+    5
+   ],
+   [
+    "replace",
+    7,
+    12,
+    5,
+    8,
+    [
+     " Coba demo di browser ·",
+     " Coba dengan data contoh ·",
+     " Pasang untuk klinik"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    8,
+    9
+   ],
+   [
+    "replace",
+    13,
+    24,
+    9,
+    16,
+    [
+     " Next.js 16",
+     " TypeScript",
+     " Prisma 7",
+     " PostgreSQL",
+     " Tailwind CSS 4",
+     " Docker",
+     " MIT License"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    33,
+    16,
+    25
+   ],
+   [
+    "replace",
+    33,
+    34,
+    25,
+    26,
+    [
+     "Di demo interaktif, pilih jadwal sebagai pasien, catat pelunasan sebagai kasir, lalu cocokkan kedua penerimaan di laporan. Demo berjalan di browser HP atau desktop dengan data fiktif, tanpa akun atau transaksi nyata. Mulai demo · Lihat rekaman pemilihan jadwal · Lihat rincian biaya di HP"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    26,
+    27
+   ],
+   [
+    "replace",
+    35,
+    36,
+    27,
+    28,
+    [
+     "|Tahap|Yang terlihat di NexCal|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    28,
+    29
+   ],
+   [
+    "replace",
+    37,
+    41,
+    29,
+    33,
+    [
+     "|Pasien memilih jadwal|Halaman reservasi menampilkan harga layanan, DP 50%, dan sisa yang dibayar di klinik.|",
+     "|DP melalui Midtrans Sandbox|Setelah Midtrans mengonfirmasi pembayaran, NexCal mencatat Rp175.000. Sisa tagihan Rp175.000.|",
+     "|Pelunasan di kasir|Staf membuka reservasi yang sama di **Reservasi** dan memilih **Catat pelunasan kasir**. Sisa tagihan menjadi Rp0.|",
+     "|Laporan penerimaan|Filter reservasi menampilkan dua penerimaan masing-masing Rp175.000 dengan total **Rp350.000**.|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    33,
+    34
+   ],
+   [
+    "replace",
+    42,
+    43,
+    34,
+    35,
+    [
+     "Dashboard dan laporan di HP. Laporan reservasi Sandbox berisi dua penerimaan Rp175.000."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    35,
+    36
+   ],
+   [
+    "replace",
+    44,
+    47,
+    36,
+    37,
+    [
+     "Dashboard contoh menampilkan Rp450.000 untuk seluruh reservasi bulan itu. Di laporan, reservasi yang dipilih menyumbang Rp350.000. Lihat dashboard dan laporan di desktop · Unduh contoh CSV penutupan kas dengan dua penerimaan"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    54,
+    37,
+    44
+   ],
+   [
+    "replace",
+    54,
+    55,
+    44,
+    45,
+    [
+     "|Feature|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    45,
+    46
+   ],
+   [
+    "replace",
+    56,
+    62,
+    46,
+    52,
+    [
+     "|**Clinic settings**|The owner configures Midtrans keys and environment under **Admin → Settings**.|",
+     "|**Gateway**|Midtrans Snap checkout with server-side verification|",
+     "|**DP (Down Payment) Support**|Set a deposit percentage per service. A verified deposit confirms the appointment and leaves the balance due.|",
+     "|**Cashier**|Record the outstanding balance once, including after the appointment. The portal and admin show how much has been received.|",
+     "|**Graceful Degradation**|No payment keys configured = payments disabled, booking works normally|",
+     "|**Patient Portal Payment**|\"💳 Bayar Sekarang\" button in patient self-service portal|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    52,
+    53
+   ],
+   [
+    "replace",
+    63,
+    64,
+    53,
+    54,
+    [
+     "In **Admin → Settings**, select Sandbox or Production. From **Settings → Access Keys** in the same Midtrans environment, copy the **Server Key** and **Signature Secret Key** into their matching fields. The Server Key needs **Snap Checkout** write access to create a checkout and access to read transaction status. The Client Key can be left empty for redirect checkout. Older integrations can leave the signing secret unset if Midtrans still uses their original Server Key to sign notifications. Midtrans access keys and permissions"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    67,
+    54,
+    57
+   ],
+   [
+    "replace",
+    67,
+    68,
+    57,
+    58,
+    [
+     "Set the **Payment Notification URL** in Midtrans to `https://YOUR-DOMAIN/api/payment/callback`. NexCal checks the notification signature with the signing secret, then uses the Server Key to confirm the order, IDR amount and payment state with the Get Status API. Replacing the stored signing secret takes effect immediately, so retries signed with the previous key will fail verification. The browser return page directs the patient to their private booking link. Midtrans access keys · Midtrans notification setup · Get transaction status"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    70,
+    58,
+    60
+   ],
+   [
+    "delete",
+    70,
+    72,
+    60,
+    60
+   ],
+   [
+    "equal",
+    72,
+    95,
+    60,
+    83
+   ],
+   [
+    "replace",
+    95,
+    96,
+    83,
+    84,
+    [
+     "**Connect a practitioner's calendar.** Enable the Google Calendar API for the clinic’s Google Cloud project and create an OAuth client of type **Web application**. Register the exact redirect URI `https://YOUR-DOMAIN/api/gcal/callback`, using the same public origin as `NEXT_PUBLIC_APP_URL`. The clinic owner saves the client ID and secret under **Pengaturan → Integrasi organisasi**. Each practitioner then signs into their own NexCal account and selects **Hubungkan Google Calendar**. Google’s web-server OAuth guide"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    99,
+    84,
+    87
+   ],
+   [
+    "replace",
+    99,
+    100,
+    87,
+    88,
+    [
+     "|Feature|Detail|"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    88,
+    89
+   ],
+   [
+    "replace",
+    101,
+    106,
+    89,
+    94,
+    [
+     "|**Per-Service Toggle**|Mark services as \"Konsultasi Online\" from the service editor|",
+     "|**Auto-Generated Meet Links**|Google Meet link created automatically when admin confirms booking|",
+     "|**Confirmation Guard**|A virtual appointment remains pending until its Meet link is ready. A verified deposit is recorded immediately.|",
+     "|**Patient Portal**|Meet link displayed in patient's self-service portal after confirmation|",
+     "|**Fallback UX**|Before confirmation, patients see \"Tautan sedang diproses\" placeholder|"
+    ]
+   ],
+   [
+    "equal",
+    106,
+    113,
+    94,
+    101
+   ],
+   [
+    "replace",
+    113,
+    114,
+    101,
+    102,
+    [
+     "|Component|What It Shows|"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    115,
+    102,
+    103
+   ],
+   [
+    "replace",
+    115,
+    120,
+    103,
+    108,
+    [
+     "|💰 **Cash received**|Dated gross receipts in rupiah for this month, with growth versus last month|",
+     "|📈 **30-Day Trend**|Pure CSS bar chart — hover for daily breakdown, zero external libraries|",
+     "|🏆 **Top Services**|Ranked with visual progress bars + revenue per service|",
+     "|👥 **Staff Performance**|Bookings, completions, revenue per practitioner (Owner-only)|",
+     "|⏳ **Operational Metrics**|Pending count, total completed, cancellation rate %|"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    158,
+    108,
+    146
+   ],
+   [
+    "replace",
+    158,
+    159,
+    146,
+    147,
+    [
+     "- **Reminder follow-up** — In **Reservasi**, select **Hari ini dan besok** and **Pengingat perlu diperiksa** to find failed WhatsApp reminders. Check the MultiWA history when delivery is uncertain. Reminder guide"
+    ]
+   ],
+   [
+    "equal",
+    159,
+    169,
+    147,
+    157
+   ],
+   [
+    "replace",
+    169,
+    170,
+    157,
+    158,
+    [
+     "|Integration|Configuration|"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    158,
+    159
+   ],
+   [
+    "replace",
+    171,
+    176,
+    159,
+    164,
+    [
+     "|💬 **WhatsApp**|MultiWA API URL, API Key, Session ID|",
+     "|📆 **Google Calendar**|OAuth Client ID & Secret|",
+     "|💳 **Midtrans**|Server Key, Signature Secret Key, optional Client Key, Production/Sandbox toggle|",
+     "|**Calendar subscriptions**|Each practitioner can publish a private, read-only schedule for Outlook or Apple Calendar|",
+     "|**Booking webhooks**|Each organization can configure an HTTPS receiver and signing key for booking events|"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    178,
+    164,
+    166
+   ],
+   [
+    "replace",
+    178,
+    179,
+    166,
+    167,
+    [
+     "- **WhatsApp notifications** follow booking creation, confirmation, rescheduling and cancellation. Google and WhatsApp jobs survive restarts. In **Reservasi**, staff can retry a failed job. If WhatsApp may already have accepted a message, check its delivery history before contacting the patient. MultiWA"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    167,
+    168
+   ],
+   [
+    "replace",
+    180,
+    181,
+    168,
+    169,
+    [
+     "- **Online payment deadlines** default to 30 minutes. Owners can change the window for new bookings under **Pengaturan → Midtrans**. The patient portal shows the deadline in the practice time zone. When it passes, the slot becomes available again. A verified payment received after release is recorded once and appears in **Reservasi → Pembayaran perlu ditinjau**. The clinic can contact the patient to arrange another appointment or resolve the payment. Existing bookings retain their previous terms. Midtrans Snap expiry"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    188,
+    169,
+    176
+   ],
+   [
+    "replace",
+    188,
+    189,
+    176,
+    177,
+    [
+     "|Layer|Mechanism|Where|"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    190,
+    177,
+    178
+   ],
+   [
+    "replace",
+    190,
+    192,
+    178,
+    180,
+    [
+     "|**Layer 1**|Zod schema validation — rejects invalid time ranges|Server Action|",
+     "|**Layer 2**|Real-time slot availability re-check with status filter `['PENDING', 'CONFIRMED']`|Server Action|"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    195,
+    180,
+    183
+   ],
+   [
+    "delete",
+    195,
+    197,
+    183,
+    183
+   ],
+   [
+    "equal",
+    197,
+    199,
+    183,
+    185
+   ],
+   [
+    "replace",
+    199,
+    200,
+    185,
+    186,
+    [
+     "|Category|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    186,
+    187
+   ],
+   [
+    "replace",
+    201,
+    214,
+    187,
+    198,
+    [
+     "|Framework|Next.js 16 (App Router, React Server Components)|",
+     "|Language|TypeScript 5 (Strict mode)|",
+     "|Database|PostgreSQL 16|",
+     "|ORM|Prisma 7 (with `@prisma/adapter-pg`)|",
+     "|Auth|Auth.js v5 (NextAuth)|",
+     "|Styling|Tailwind CSS v4|",
+     "|Payments|Gateway-agnostic factory (Midtrans plugin included)|",
+     "|Video|Google Meet (via Calendar API)|",
+     "|Charts|Pure CSS (zero chart library dependencies)|",
+     "|Notifications|WhatsApp via MultiWA, Google Calendar sync|",
+     "|Containerization|Docker (multi-stage Alpine build, standalone output)|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    217,
+    198,
+    201
+   ],
+   [
+    "delete",
+    217,
+    219,
+    201,
+    201
+   ],
+   [
+    "equal",
+    219,
+    221,
+    201,
+    203
+   ],
+   [
+    "replace",
+    221,
+    222,
+    203,
+    204,
+    [
+     "Siapkan server Linux dengan Git, Docker Compose v2, dan OpenSSL. Di Windows, jalankan perintah di direktori home WSL dengan integrasi Docker Desktop. Langkah berikut memasang rilis stabil, membuat basis data kosong untuk klinik, lalu membuat akun pemilik. Setelah masuk, buka **Layanan** untuk menambah layanan pertama dan **Jadwal** untuk mengatur jam praktik. Panduan instalasi Docker Compose"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    233,
+    204,
+    215
+   ],
+   [
+    "replace",
+    233,
+    234,
+    215,
+    216,
+    [
+     "Once the clinic is running, use the HTTPS checker from another network to verify database readiness and see the exact Google Calendar and Midtrans callback URLs. The v2.13.2 Docker image includes the checker. Set up and verify public HTTPS"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    241,
+    216,
+    223
+   ],
+   [
+    "replace",
+    241,
+    246,
+    223,
+    224,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    248,
+    224,
+    226
+   ],
+   [
+    "replace",
+    248,
+    249,
+    226,
+    227,
+    [
+     "To build locally, including on ARM64 hosts, run `docker compose -f docker-compose.prod.yml up -d --build --wait` in the tagged checkout. On a new installation, run `docker compose -f docker-compose.prod.yml exec app node prisma/first-owner.mjs` once the application is healthy. Release notes · Upgrades and rollback"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    227,
+    228
+   ],
+   [
+    "replace",
+    250,
+    251,
+    228,
+    229,
+    [
+     "Hosts with registry access can use `nexcal pull app` to fetch `ghcr.io/ribato22/nexcal:2.13.2`. The release archive works without a registry account. Release downloads"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    229,
+    230
+   ],
+   [
+    "replace",
+    252,
+    253,
+    230,
+    231,
+    [
+     "The app applies its database migrations on startup. The setup command prompts for the organization name, your name, email and password. Sign in at localhost:3000/login, create your first service under **Layanan** and set your hours under **Jadwal**. The public booking page will then offer your available times."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    254,
+    231,
+    232
+   ],
+   [
+    "replace",
+    254,
+    255,
+    232,
+    233,
+    [
+     "If an existing owner loses access, the host operator can run `nexcal exec app node prisma/recover-owner.mjs` and follow the prompts. Recover an owner account"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    233,
+    234
+   ],
+   [
+    "replace",
+    256,
+    257,
+    234,
+    235,
+    [
+     "For a first check, book a free test service from the public page in a private browser window. Open the patient’s management link and compare the appointment time with **Admin → Reservasi**. Before accepting real bookings, practice restoring the database on a separate instance. Backup and restore guide"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    267,
+    235,
+    245
+   ],
+   [
+    "delete",
+    267,
+    269,
+    245,
+    245
+   ],
+   [
+    "equal",
+    269,
+    286,
+    245,
+    262
+   ],
+   [
+    "replace",
+    286,
+    290,
+    262,
+    263,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    292,
+    263,
+    265
+   ],
+   [
+    "replace",
+    292,
+    293,
+    265,
+    266,
+    [
+     "Jika registry aplikasi tidak dapat dijangkau, unduh dan muat arsip image rilis dari panduan instalasi, lalu ulangi `demo up -d --wait`. Setelah aplikasi siap, muat data contoh sekali pada instalasi demo kosong. Ketik kata sandi pilihanmu saat diminta. Ketikan disembunyikan. Menjalankan seed lagi mengatur ulang jadwal praktisi contoh."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    303,
+    266,
+    276
+   ],
+   [
+    "replace",
+    303,
+    306,
+    276,
+    279,
+    [
+     "1. Buka halaman masuk staf. Masuk sebagai `admin@kliniku.com` dengan kata sandi yang baru kamu tentukan.",
+     "2. Buka **Reservasi** dan cari **Ahmad Fauzi**. Pada instalasi baru, pasien contoh ini memiliki janji **Konsultasi Umum** dengan **Dr. Budi Santoso** pukul **09.00 WIB**, sehari setelah data contoh dimuat. Buka reservasi contoh",
+     "3. Untuk mencoba dari sisi pasien, pilih praktisi, layanan dan jam di halaman pasien. Jika kamu mengganti port, gunakan port pilihanmu untuk semua tautan lokal."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    317,
+    279,
+    290
+   ],
+   [
+    "replace",
+    317,
+    326,
+    290,
+    291,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    326,
+    344,
+    291,
+    309
+   ],
+   [
+    "replace",
+    344,
+    345,
+    309,
+    310,
+    [
+     "Under **Pengaturan → Kalender pribadi**, activate the subscription and copy the private URL. In Outlook, choose **Add calendar → Subscribe from web**. On a Mac, choose **File → New Calendar Subscription**. Set `NEXT_PUBLIC_APP_URL` to the clinic's HTTPS address so the calendar service can reach it. Outlook subscriptions · Apple Calendar subscriptions"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    350,
+    310,
+    315
+   ],
+   [
+    "replace",
+    350,
+    351,
+    315,
+    316,
+    [
+     "1. Configure a receiver that accepts HTTPS POST requests. For n8n, choose the **Webhook** trigger, enable **Raw Body**, publish the workflow and copy its production URL. n8n Webhook trigger"
+    ]
+   ],
+   [
+    "equal",
+    351,
+    364,
+    316,
+    329
+   ],
+   [
+    "delete",
+    364,
+    366,
+    329,
+    329
+   ],
+   [
+    "equal",
+    366,
+    372,
+    329,
+    335
+   ],
+   [
+    "replace",
+    372,
+    398,
+    335,
+    336,
+    [
+     "…（26 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    399,
+    336,
+    337
+   ],
+   [
+    "delete",
+    399,
+    401,
+    337,
+    337
+   ],
+   [
+    "equal",
+    401,
+    410,
+    337,
+    346
+   ],
+   [
+    "replace",
+    410,
+    411,
+    346,
+    347,
+    [
+     "|Variable|Required|Description|"
+    ]
+   ],
+   [
+    "equal",
+    411,
+    412,
+    347,
+    348
+   ],
+   [
+    "replace",
+    412,
+    418,
+    348,
+    354,
+    [
+     "|`POSTGRES_PASSWORD`|✅|Generated password for the bundled database. Compose builds the app’s connection string from the PostgreSQL settings.|",
+     "|`AUTH_SECRET`|✅|Generated session secret. Preserve it across upgrades.|",
+     "|`NEXCAL_TIMEZONE`|❌|Practice’s IANA time zone for scheduling and receipt reporting.|",
+     "|`NEXT_PUBLIC_APP_URL`|✅|Public URL (e.g., `https://booking.yourdomain.com`)|",
+     "|`NEXT_PUBLIC_APP_NAME`|❌|Display name (default: \"NexCal\")|",
+     "|`SEED_PASSWORD`|❌|Custom password required when running the demo seed|"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    421,
+    354,
+    357
+   ],
+   [
+    "replace",
+    421,
+    422,
+    357,
+    358,
+    [
+     "|Integration|Fields|"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    423,
+    358,
+    359
+   ],
+   [
+    "replace",
+    423,
+    426,
+    359,
+    362,
+    [
+     "|💳 Midtrans|Server Key, Signature Secret Key, optional Client Key, Production/Sandbox mode|",
+     "|📆 Google Calendar|OAuth Client ID, Client Secret|",
+     "|💬 WhatsApp|MultiWA URL, API Key, Session ID|"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    427,
+    362,
+    363
+   ],
+   [
+    "replace",
+    427,
+    430,
+    363,
+    364,
+    [
+     "> See `.env.production.example` for the full server template."
+    ]
+   ],
+   [
+    "equal",
+    430,
+    435,
+    364,
+    369
+   ],
+   [
+    "replace",
+    435,
+    438,
+    369,
+    370,
+    [
+     "Agree who maintains HTTPS, installs updates, monitors backups and performs a recovery drill. The clinic owner manages practitioners, schedules and payment review in NexCal. Keep the domain and a recoverable copy of the database accessible to the clinic if its operator changes. Backup and restore guide"
+    ]
+   ],
+   [
+    "equal",
+    438,
+    441,
+    370,
+    373
+   ],
+   [
+    "replace",
+    441,
+    444,
+    373,
+    374,
+    [
+     "This project is licensed under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    444,
+    447,
+    374,
+    377
+   ],
+   [
+    "replace",
+    447,
+    448,
+    377,
+    378,
+    [
+     "Menemukan masalah? Sertakan versi dan langkah untuk mengulanginya. Untuk ide fitur, ceritakan pekerjaan klinik yang ingin dipermudah, cara staf melakukannya sekarang, dan contoh hasil yang diharapkan. Gunakan data fiktif. Laporkan masalah · Usulkan alur klinik"
+    ]
+   ],
+   [
+    "equal",
+    448,
+    454,
+    378,
+    384
+   ],
+   [
+    "delete",
+    454,
+    456,
+    384,
+    384
+   ],
+   [
+    "equal",
+    456,
+    482,
+    384,
+    410
+   ],
+   [
+    "replace",
+    482,
+    483,
+    410,
+    411,
+    [
+     "The roadmap lists workflows under consideration and the questions clinics can help answer."
+    ]
+   ],
+   [
+    "equal",
+    483,
+    484,
+    411,
+    412
+   ],
+   [
+    "replace",
+    484,
+    490,
+    412,
+    414,
+    [
+     " Made with ❤️ in Indonesia ",
+     " NexCal — Your schedule, your data, your rules."
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

@@ -3278,5 +3278,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "79aa230957c9": {
+  "identity": {
+   "one_liner": "Tyk Pump：将 Tyk 网关的分析数据从 Redis 抽取并写入多种后端的可插拔工具",
+   "review": "Tyk Pump 用于把 Tyk 节点产生的分析记录从 Redis 中清出并写入后端存储。README 给出了 tyk_analytics 记录的字段结构（方法、路径、响应码、延迟、地理信息等），支持同时配置多个 pump 指向不同后端。配置通过 pump.conf 或 TYK_PMP_ 前缀的环境变量完成，可设置 purge_delay、purge_chunk 等清理参数，并内置 HTTP 健康检查端点（默认 8083 端口）。",
+   "highlights": [
+    "以可插拔 pump 形式将 Redis 中的分析数据迁移到后端，支持同时写入多个后端",
+    "支持通过 JSON 配置文件或环境变量配置，包含 purge_delay、purge_chunk、storage_expiration_time 等清理控制参数",
+    "提供 HTTP 健康检查端点（默认路径 /health、端口 8083），运行时返回 {\"status\": \"ok\"}"
+   ],
+   "use_cases": [
+    "将 Tyk 网关的分析数据归档到 MongoDB、PostgreSQL、Elasticsearch、Kafka、Prometheus 等后端",
+    "在 Kubernetes 中通过 Stdout pump 输出日志供 Datadog logging agent 采集",
+    "推送 uptime 数据到 Mongo Uptime Pump 或 SQL Uptime Pump（postgres/mysql），供 Tyk Dashboard 读取"
+   ]
+  },
+  "sha": "79aa230957c9",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d97f24a10ae9": {
+  "identity": {
+   "one_liner": "面向以色列家庭的本地优先记账应用，同步银行流水并自动分类。",
+   "review": "Penny 是一款面向以色列家庭的开源（MIT）个人理财桌面应用，通过 israeli-bank-scrapers 每日同步 18 家银行和信用卡交易，自动识别本地商户并按用户规则分类。数据存储在本地单个文件，银行密码以 AES-256-GCM 加密，仅发送至银行站点。支持 Windows/Mac 安装包、Docker 部署及源码运行（需 Node.js 22+）。README 警告自动抓取可能违反银行服务条款，仅限个人使用，不应作为互联网服务运行。",
+   "highlights": [
+    "支持每日同步 18 家以色列银行与信用卡公司，不支持的可导入 Excel/CSV 文件",
+    "提供预算、预测、8 家养老金机构的余额查看，以及 25 个以上计算器（房贷、积分等）",
+    "以希伯来语 RTL 界面为主，同时提供英语界面；数据保存于本地，应用默认仅监听 127.0.0.1"
+   ],
+   "use_cases": [
+    "以色列家庭整合管理多个银行账户、信用卡和养老金账户的收支",
+    "在本地桌面或 Docker 环境中自托管运行、通过家庭网络或 Tailscale 从手机访问",
+    "通过 Telegram 机器人接收支出摘要与扣款提醒，或连接 AI 代理进行交易分类"
+   ]
+  },
+  "sha": "d97f24a10ae9",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

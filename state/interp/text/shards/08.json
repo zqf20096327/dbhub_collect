@@ -3520,5 +3520,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "03351c044bc4": {
+  "identity": {
+   "one_liner": "OCI Vault 的 Secrets Store CSI Driver Provider，以 gRPC 服务向 K8s Pod 挂载密钥",
+   "review": "该项目是 Oracle 提供的 Secrets Store CSI Driver Provider，用于从 OCI Vault 读取密钥并挂载到 Kubernetes Pod 中。实现方式为 Unix domain socket 上的 gRPC 服务器，接口由 Secrets Store CSI Driver 定义，由该驱动调用以完成密钥挂载。适用于在 OCI 上运行 Kubernetes 并使用 OCI Vault 管理密钥的团队；README 未详细说明部署参数，需参考官方 Getting Started 文档。",
+   "highlights": [
+    "通过 gRPC 服务器（Unix domain socket）实现 Secrets Store CSI Driver 定义的 Provider 接口",
+    "从 OCI Vault 读取密钥并挂载到 Kubernetes Pod",
+    "提供容器镜像 ghcr.io/oracle/oci-secrets-store-csi-driver-provider"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中将 OCI Vault 中的密钥挂载给 Pod 使用",
+    "配合 Secrets Store CSI Driver 统一管理密钥注入",
+    "在 OCI 云环境中替代向 Pod 内直接注入密钥配置的做法"
+   ]
+  },
+  "sha": "03351c044bc4",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a8b6026c945": {
+  "identity": {
+   "one_liner": "自托管求职工作台，用 BYOK OpenRouter 筛选职位并通过 Telegram 提醒",
+   "review": "Job Radar 是一个自托管求职工作空间，通过 freehire 收集职位，按用户简历和个人标准用自有 OpenRouter API 密钥进行筛选和摘要，结果组织到私有收件箱和申请跟踪器中。部署方式为三个非特权 Docker 容器加 SQLite，用户通过 create-user 命令创建账号后在 Connectors 中添加密钥（按账号加密存储）。支持邮件摘要与 Telegram 通知，并提供本地 stdio MCP 服务器供 AI 助手只读查看分类结果。",
+   "highlights": [
+    "通过 Docker Compose 部署三个非特权容器（web、worker、无网络的 cv-parser 沙箱），后端为 SQLite，FastAPI 实现服务",
+    "BYOK 模式：用户自带 OpenRouter API 密钥，按账号加密存储，AI 筛选费用受单次运行和每月美元限额约束",
+    "包含本地 stdio MCP 服务器，默认只读，加 --allow-writes 后可让 MCP 客户端更新分类、笔记和跟踪"
+   ],
+   "use_cases": [
+    "希望用自有 AI 密钥自动筛选职位并与简历匹配的求职者",
+    "需要私有收件箱和申请进度跟踪的自托管部署用户",
+    "想让 Claude Code 等 MCP 客户端查看或更新求职分类数据的开发者"
+   ]
+  },
+  "sha": "9a8b6026c945",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

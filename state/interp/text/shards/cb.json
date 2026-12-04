@@ -3452,5 +3452,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a6866aa2e73e": {
+  "identity": {
+   "one_liner": "基于 Ansible IaC 的开源 PostgreSQL 发行版，集成 HA、备份与监控。",
+   "review": "Pigsty 是一个开源 PostgreSQL 发行版（Apache-2.0），通过 Ansible 剧本将 Patroni、pgBackRest、pgBouncer、HAProxy 及 Victoria/Grafana 监控栈组合为数据库平台，支持在裸 Linux 上部署。提供 12 种 PG 内核分支与打包的扩展仓库，通过单一 YAML 配置文件声明集群，可自托管 Supabase、Odoo 等软件。",
+   "highlights": [
+    "通过 Patroni 与 Etcd 实现 HA 集群，配合 pgBackRest 支持基于 MinIO/S3 的时间点恢复（PITR）",
+    "打包 626 个 PG 扩展和 12 种 PG 内核分支，覆盖 EL 8/9/10、Debian 12/13、Ubuntu 22/24/26 等平台",
+    "提供 402 个配置参数和多个配置模板，以声明式 YAML 定义集群、用户、数据库与服务"
+   ],
+   "use_cases": [
+    "在自有 Linux 节点上部署带 HA 与监控的 PostgreSQL 集群",
+    "需要多内核分支（Citus、IvorySQL、Babelfish 等）或多版本 PG 并存的部署",
+    "自托管依赖 PostgreSQL 的应用软件（如 Supabase、Odoo、Dify）"
+   ]
+  },
+  "sha": "a6866aa2e73e",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e657fff32641": {
+  "identity": {
+   "one_liner": "基于 deepagents 封装的 Python 生产级 Agent 运行时",
+   "review": "octop-harness 是一个 Python 3.12+ 库，将 deepagents 的 create_deep_agent 封装为可部署的 Agent 运行时，最终代理调用 deepagents。核心机制包括 ChatModelFactory 多供应商模型路由（OpenAI/Anthropic/Bedrock 及 17 个可编辑预设）、L0→L3 分层持久记忆、多 Agent 注册表、可插拔存储后端（本地/S3/COS/PostgreSQL）及终端 CLI。注意：作为库而非应用使用；分类型记忆保存依赖尚未发布的配套 octop-memory 版本。",
+   "highlights": [
+    "基于 deepagents 的 create_deep_agent，提供模型路由、分层记忆、多 Agent 注册表、可插拔工作区后端（本地/S3/COS/PostgreSQL）等工程封装",
+    "通过 LangGraph AsyncSqliteSaver 实现检查点式可恢复会话，记忆采用 L0→L3 分层蒸馏（原始事件、AtomCard、实体页面）",
+    "提供 ACP stdio 服务器供 IDE/终端 AI 驱动 Agent，内置工具防护、文件系统权限与 PII 脱敏"
+   ],
+   "use_cases": [
+    "需要在一进程中管理多个隔离 Agent 并支持流式调用与取消的服务端部署",
+    "需要可切换模型供应商（OpenAI/Anthropic/Bedrock 及预设）同时保留记忆、存储、安全配置的 Agent 工程",
+    "需要持久分层记忆与可恢复会话的对话型 Agent 应用"
+   ]
+  },
+  "sha": "e657fff32641",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

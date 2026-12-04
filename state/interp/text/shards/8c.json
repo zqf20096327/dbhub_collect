@@ -3448,5 +3448,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "206f8431a951": {
+  "identity": {
+   "one_liner": "基于 NVIDIA cuVS 的 PostgreSQL GPU 向量检索扩展，GPU 生成候选、Postgres 做控制面",
+   "review": "pg_cuvs 是构建在 pgvector 与 RAPIDS cuVS 之上的 PostgreSQL 扩展，通过 sidecar 守护进程把查询下放 GPU 生成 top-K TID 候选，堆访问、可见性检查、连接与过滤仍由 PostgreSQL 完成，无需改写 SQL。支持 CAGRA/flat/IVF-PQ 搜索与 GPU 加速建索引转 pgvector HNSW 两种模式。目标 Linux + PG16，需 pgvector ≥0.7.0，扩展与守护进程需同版本部署，当前版本 0.9.5 处于开发阶段。",
+   "highlights": [
+    "支持驻留 CAGRA、flat 暴力检索与压缩 IVF-PQ 索引作为 GPU 候选生成器",
+    "提供 GPU 建索引加速模式：CAGRA 构建后导出为可用 pgvector HNSW 提供的 `USING pg_cuvs_hnsw` 索引，在线服务保留 CPU 路径",
+    "GPU 不可用时计划可回退 CPU 索引或 SeqScan；候选预算由 `cuvs.k`（默认 100）控制，与 SQL LIMIT 无关"
+   ],
+   "use_cases": [
+    "10 万至千万级向量、索引可放入 VRAM 的低延迟检索场景",
+    "已有 GPU 池（嵌入/重排任务）的本地化 RAG 部署，复用 GPU 批量建索引",
+    "需要快速构建或重建 HNSW 索引、在线服务仍走 CPU 的场景"
+   ]
+  },
+  "sha": "206f8431a951",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3620,5 +3620,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5bb8726aa58e": {
+  "identity": {
+   "one_liner": "面向小初高三学段的学科AI教学平台，配置驱动、支持离线部署",
+   "review": "SmartKBS 是基于 FastAPI + React 的中小学教学平台，覆盖教、学、练、评、管五条主线共 60+ 功能，包含题库组卷、考试作业、课堂互动、学情分析等模块。学科、年级、题型均由配置文件定义，不限定具体学科；数据存于本地 SQLite，接入 DashScope、DeepSeek 与本地 Ollama 三档 AI 引擎，可完全离线运行。内置小学至高中 12 个年级主数据，适合学校、教研组或任课教师使用；幼儿与高校场景需自行扩展年级配置。采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "学科、年级、班级、题型、称号与提示词模板均由配置驱动，切换课程体系不修改代码",
+    "AI 调用按百炼知识库 RAG、本地文库（Chroma 向量 + FTS 双索引）、直接调用大模型三级优先级自动降级，生成支持云端/混合/本地三档切换",
+    "数据全部落在本地 SQLite 与本地目录，提供 Windows 桌面版一键安装、源码包与 Git 克隆三种部署方式，支持在线增量升级"
+   ],
+   "use_cases": [
+    "中小学教师备课出题：智能题库、AI 生成/提取试题、规则与 AI 双引擎组卷并导出 Word",
+    "课堂互动教学：随堂测验、抢答、闯关、分组讨论、协作白板、点名考勤等场景",
+    "学校或教师本地化部署教学系统：学生数据存于本地，可在无外网环境下运行"
+   ]
+  },
+  "sha": "5bb8726aa58e",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2d0c1caa14a": {
+  "identity": {
+   "one_liner": "面向 AI Agent 流量的本地优先、fail-closed 网关与 SDK",
+   "review": "Mont 是一个用于 AI Agent 流量的 API 网关，支持 Express 中间件、独立反向代理和 MCP 代理（stdio/HTTP/SSE）三种运行方式。规则默认拒绝，按路由和 payload 匹配决定转发、人工审批或阻断，审计日志写入内嵌 SQLite（WAL），无需 Redis、Postgres 或云账户。要求 Node.js 20.17+ 或 Docker，采用开源核心加商业许可的分层授权（Community/Pro/Agency）。",
+   "highlights": [
+    "支持 Express 中间件、无代码反向代理和 MCP 代理（stdio、Streamable HTTP、legacy SSE）三种部署方式",
+    "提供按路由/通配符规则、payload 策略、速率限制、消费预算与重复操作防护，所有检查 fail-closed",
+    "包含哈希链审计日志、审批队列、Telegram/Slack 手机审批，以及 PII/密钥清洗与出站响应防护"
+   ],
+   "use_cases": [
+    "为调用生产 API 的 AI Agent 流量设置默认拒绝规则、速率限制和消费预算",
+    "对退款、删除等敏感操作（含 MCP 工具调用）执行人工审批流程",
+    "为争议处理或合规审计留存可验证的哈希链请求/响应审计记录"
+   ]
+  },
+  "sha": "f2d0c1caa14a",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02b7a1f42d87": {
+  "identity": {
+   "one_liner": "自托管的 AI 编码代理编排控制台，以 SQLite 账本调度多个原生 CLI 代理",
+   "review": "Tycho 是一个自托管控制平面，用于编排用户已有的原生 CLI 编码代理（Claude Code、OpenAI Codex、Gemini `agy`、DeepSeek `dsh`），覆盖工作站、Linux 服务器与移动设备。它以零后端运行时依赖的 SQLite 账本持久化任务意图，支持多机组池、配额故障转移、Git Markdown Wiki 知识库及 IM/Webhook 触发。运行需至少一个已登录的支持 CLI；安装无需 root、Docker 或预装 Node（自带 Node 24 运行时）。",
+   "highlights": [
+    "驱动原生 claude、codex、agy、dsh CLI，保留其工具、MCP 服务器与订阅，通过统一 ADAPTERS 契约实现跨执行器能力",
+    "基于单一 SQLite 账本持久化意图，执行前写入，唯一索引强制每任务一个活跃 Run，重启时对账",
+    "多机器机群通过 tycho node join 出站 HTTP/HTTPS 加入，无需入站 SSH；支持 VPS、Tailscale、NAT 反向隧道（SSH-over-WebSocket :443）"
+   ],
+   "use_cases": [
+    "在多台机器与多个登录账户间异步调度编码任务，并按 light/standard 计算层级管理预算与配额故障转移",
+    "通过内置企业微信、个人微信、飞书或自定义 IM 桥接从移动端或聊天工具下达与跟踪任务",
+    "为链接的 Git worktree 中的 PR 生成含 commit 回执的交付，启用跨执行器独立审查代码变更或报告"
+   ]
+  },
+  "sha": "02b7a1f42d87",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -42413,5 +42413,1059 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "206f8431a951+2": {
+  "fn": "pg-cuvs/pg_cuvs",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "Reference · Architecture · Benchmarks · Roadmap · Install"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    7,
+    5,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "It is **built on** pgvector and RAPIDS cuVS."
+    ]
+   ],
+   [
+    "equal",
+    8,
+    16,
+    8,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "How pg_cuvs connects PostgreSQL backends to a GPU sidecar daemon"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    19,
+    17,
+    19
+   ],
+   [
+    "replace",
+    19,
+    22,
+    19,
+    22,
+    [
+     "> release is v0.9.3. This overview is not",
+     "> re-verified against every commit: for current behavior, the code, `docs/reference.md`",
+     "> and `ARCHITECTURE.md` take precedence. Historical GPU measurements below retain"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    26,
+    22,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "> (see CI / testing)."
+    ]
+   ],
+   [
+    "equal",
+    27,
+    41,
+    27,
+    41
+   ],
+   [
+    "replace",
+    41,
+    44,
+    41,
+    44,
+    [
+     " If the daemon fails after a GPU scan has been planned, that statement raises an",
+     " error; it does not switch executor nodes in place. Roll back a failed transaction",
+     " before retrying. See failure and recovery."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    44,
+    45
+   ],
+   [
+    "replace",
+    45,
+    48,
+    45,
+    48,
+    [
+     " indexes, hardware profile, and freshness gates also matter. Check `EXPLAIN` for",
+     " the selected path. The index-scan candidate budget is `cuvs.k` (default 100),",
+     " independent of SQL `LIMIT`; size it for the requested result count and filtering."
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    48,
+    49
+   ],
+   [
+    "replace",
+    49,
+    50,
+    49,
+    50,
+    [
+     " Historical GPU checks do not certify every later change, and a CPU-reference CI pass is not a GPU verification."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    61,
+    50,
+    61
+   ],
+   [
+    "replace",
+    61,
+    62,
+    61,
+    62,
+    [
+     "|Scenario|Recommended path|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    63,
+    62,
+    63
+   ],
+   [
+    "replace",
+    63,
+    69,
+    63,
+    69,
+    [
+     "|N < 10K, any dim|pgvector HNSW|IPC + daemon round-trip overhead exceeds GPU search benefit|",
+     "|N 100K–10M, VRAM fits index|pg_cuvs CAGRA (GPU search)|Hot tier, low latency; crossover vs pgvector appears around N≈50K (synthetic clustered data; verify with your embedding distribution)|",
+     "|Fast build/rebuild needed, CPU serving preferred|CAGRA build + `USING pg_cuvs_hnsw`|~2× faster than pgvector native build on real embeddings (1M×1024, end-to-end); much higher on synthetic random data (1M×384, pgvector's HNSW worst case). Serves as standard pgvector HNSW afterward|",
+     "|On-prem RAG, embedding GPU pool already available|Reuse GPU for batch index build via the GPU Build Accelerator: the HNSW export path (GPU CAGRA build → pgvector-servable HNSW)|GPU pool not idle; online search stays on pgvector HNSW CPU path|",
+     "|Larger-than-VRAM / billion-scale / NVMe cold tier|pgvectorscale DiskANN or VectorChord|the pg_cuvs DiskANN path is a no-go in cuVS 26.04; revisit when demand is confirmed|",
+     "|Multi-GPU placement within one daemon|Legacy pg_cuvs CAGRA with `shard_count`|Measure recall and latency at the intended shard count; neither changes monotonically|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    75,
+    69,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "the bootstrap guide. It installs PostgreSQL, the extension,"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    89,
+    76,
+    89
+   ],
+   [
+    "replace",
+    89,
+    94,
+    89,
+    90,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    126,
+    90,
+    122
+   ],
+   [
+    "replace",
+    126,
+    127,
+    122,
+    123,
+    [
+     "service and a separate daemon user, follow deployment operations,"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    141,
+    123,
+    137
+   ],
+   [
+    "replace",
+    141,
+    142,
+    137,
+    138,
+    [
+     "daemon flag reference."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    151,
+    138,
+    147
+   ],
+   [
+    "replace",
+    151,
+    152,
+    147,
+    148,
+    [
+     "Existing installations use the upgrade playbook"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    159,
+    148,
+    155
+   ],
+   [
+    "replace",
+    159,
+    160,
+    155,
+    156,
+    [
+     "the bootstrap and its assumptions. These are recipe"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    163,
+    156,
+    159
+   ],
+   [
+    "replace",
+    163,
+    164,
+    159,
+    160,
+    [
+     " opclasses, so the type is required even when queries only use `vector`."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    165,
+    160,
+    161
+   ],
+   [
+    "replace",
+    165,
+    166,
+    161,
+    162,
+    [
+     " functions. Validate upgrades against the HNSW build contract."
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    162,
+    163
+   ],
+   [
+    "replace",
+    167,
+    177,
+    163,
+    173,
+    [
+     " patched cuVS recipe, including patches 0001–0004, 0006 and 0007.",
+     " That recipe requires CMake 3.30.4+, Ninja, and nvcc 12.9 or 13.1 with matching",
+     " RAPIDS dependencies. The CUDA 12.4 development bootstrap does not install that",
+     " patched SDK. Use the SDK's link settings.",
+     " `CUVS_SDK_SOURCE_INCLUDE` is optional and nothing in `infra/` sets it: pass the",
+     " `cpp/src` of the patched source tree (the one the recipe builds, or the output of",
+     " `scripts/prepare-patched-cuvs-source.sh`) and the ACE receipt records and verifies",
+     " the effective partition count. Without it ACE still builds on the patched SDK, the",
+     " receipt records the requested count and says the effective count is not guaranteed,",
+     " and `CREATE INDEX` raises a NOTICE; see HNSW build options."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    173,
+    174
+   ],
+   [
+    "replace",
+    178,
+    179,
+    174,
+    175,
+    [
+     " v7 and HNSW op-23 payload v6 are separate compatibility checks."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    191,
+    175,
+    187
+   ],
+   [
+    "replace",
+    191,
+    234,
+    187,
+    188,
+    [
+     "…（43 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    240,
+    188,
+    194
+   ],
+   [
+    "replace",
+    240,
+    241,
+    194,
+    195,
+    [
+     "listed in the reference."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    257,
+    195,
+    211
+   ],
+   [
+    "replace",
+    257,
+    271,
+    211,
+    212,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    273,
+    212,
+    214
+   ],
+   [
+    "replace",
+    273,
+    274,
+    214,
+    215,
+    [
+     "See HNSW build options for `build_algo`,"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    285,
+    215,
+    226
+   ],
+   [
+    "replace",
+    285,
+    286,
+    226,
+    227,
+    [
+     "See docs/reference.md."
+    ]
+   ],
+   [
+    "equal",
+    286,
+    293,
+    227,
+    234
+   ],
+   [
+    "replace",
+    293,
+    294,
+    234,
+    235,
+    [
+     "GPU-built indexes over existing rows are not yet verified. See docs/reference.md."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    303,
+    235,
+    244
+   ],
+   [
+    "replace",
+    303,
+    304,
+    244,
+    245,
+    [
+     "Choose sharding at CAGRA build time using the reference; changing `cuvs.shard_count`"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    316,
+    245,
+    257
+   ],
+   [
+    "replace",
+    316,
+    317,
+    257,
+    258,
+    [
+     "reduction scratch on the request stream. See memory accounting"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    326,
+    258,
+    267
+   ],
+   [
+    "replace",
+    326,
+    327,
+    267,
+    268,
+    [
+     "|Index|Storage|Use Case|"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    268,
+    269
+   ],
+   [
+    "replace",
+    328,
+    332,
+    269,
+    273,
+    [
+     "|`USING cagra`|GPU VRAM|Approximate NN, low latency (~2.9 ms p50 end-to-end at 1M×1024 real; ~1.5 ms at 384-dim), hot data, fits in GPU VRAM|",
+     "|`USING flat`|GPU VRAM (`.vectors` and TID map, no graph)|Exhaustive GPU brute-force for read-heavy corpora; float16 storage can change ranking relative to float32|",
+     "|`USING ivfpq`|GPU VRAM (compressed)|Approximate NN, 10–100x VRAM savings vs cagra via product quantization|",
+     "|`USING pg_cuvs_hnsw` (built from heap, or reuses a `USING cagra` source)|GPU build / CPU serve|Faster GPU-accelerated build (~2× vs pgvector on real embeddings, higher on synthetic), then served by pgvector HNSW on CPU|"
+    ]
+   ],
+   [
+    "equal",
+    332,
+    347,
+    273,
+    288
+   ],
+   [
+    "replace",
+    347,
+    348,
+    288,
+    289,
+    [
+     "|Feature|Status|Verified on|"
+    ]
+   ],
+   [
+    "equal",
+    348,
+    349,
+    289,
+    290
+   ],
+   [
+    "replace",
+    349,
+    357,
+    290,
+    298,
+    [
+     "|CAGRA GPU search|Implemented; historical GPU evidence|A100 VM, MIG, multi-GPU|",
+     "|Exhaustive GPU brute-force (`USING flat`)|Implemented; historical GPU evidence|A100 VM, installcheck 31/31 at introduction, restart test (ADR-073)|",
+     "|GPU Build Accelerator (`USING pg_cuvs_hnsw`)|Implemented; route-specific validation required|Historical 1M×384 export; current build options and SDK requirements|",
+     "|Multi-GPU sharding (`shard_count`)|Implemented; historical GPU evidence|2×A100, shard_count=1/2|",
+     "|MIG (Multi-Instance GPU)|Historical deployment evidence|`CUDA_VISIBLE_DEVICES=MIG-uuid`|",
+     "|GCS snapshot restore|Implemented; historical round-trip evidence|Snapshot operations|",
+     "|CPU HNSW sidecar (`cuvs.cpu_hnsw_fallback`)|Implemented; requires a live daemon and sidecar|Distinct from the daemon-independent `pg_cuvs_hnsw` index|",
+     "|DiskANN / NVMe cold tier|Deferred (no-go)|cuVS 26.04 PQFlash API unstable; see `design/spikes/3b-diskann-decision.md`|"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    362,
+    298,
+    303
+   ],
+   [
+    "replace",
+    362,
+    363,
+    303,
+    304,
+    [
+     "ROADMAP.md, and those old checks do not certify every later change:"
+    ]
+   ],
+   [
+    "equal",
+    363,
+    372,
+    304,
+    313
+   ],
+   [
+    "replace",
+    372,
+    373,
+    313,
+    314,
+    [
+     "- [x] Admission diagnostics and memory controls: `pg_cuvs_last_rejection()`, `pg_cuvs_memory_status()`, `pg_cuvs_build_status()`, and index load/unload/pin controls; see the reference"
+    ]
+   ],
+   [
+    "equal",
+    373,
+    378,
+    314,
+    319
+   ],
+   [
+    "replace",
+    378,
+    379,
+    319,
+    320,
+    [
+     "|Limitation|Operational consequence|"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    380,
+    320,
+    321
+   ],
+   [
+    "replace",
+    380,
+    389,
+    321,
+    330,
+    [
+     "|GPU scans can fail after planning|Daemon loss, OOM, and stale replies raise errors; retry after rollback and verify the new plan. `enable_cuvs=off` disables the GPU planner path.|",
+     "|Stale delivery remains best-effort (#202)|A daemon outage can lose the stale marker. Delta and tombstone files share the `cuvs.max_delta_rows` limit. A normal VACUUM can hit it; increasing the limit does not clear an existing stale marker. See write-path recovery.|",
+     "|Sharded CAGRA indexes are read-only|INSERT, COPY and non-HOT UPDATE stop with `0A000` while a sharded index exists on the table. To write to the table, rebuild the index as a single-GPU CAGRA index (`SET cuvs.shard_count = 1; REINDEX INDEX ...`). See sharding.|",
+     "|IVF-PQ indexes are read-only|INSERT, COPY and non-HOT UPDATE that reach the index stop with `0A000`. Load rows before creating the IVF-PQ index, or replace it with a single-GPU CAGRA index to keep writing. See index access methods.|",
+     "|GPU sidecars are outside PostgreSQL WAL|Validate backup/restore and physical-replica procedures; do not infer artifact replication from catalog replication.|",
+     "|Memory admission is a preflight check|RMM quota, build estimates, and physical-free checks do not reserve memory against other processes or bound every SDK allocation. See memory accounting.|",
+     "|HNSW layout and build resources|Export must fit PostgreSQL pages; disk space, host budget, SDK patches, and the selected build route matter. See build options.|",
+     "|DiskANN/NVMe cold tier|Deferred; the historical spike does not provide a shipping DiskANN AM.|",
+     "|Multi-GPU and replica coverage|Historical runs cover particular hardware and workloads; validate the intended deployment and shard count.|"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    397,
+    330,
+    338
+   ],
+   [
+    "replace",
+    397,
+    399,
+    338,
+    340,
+    [
+     "tested (see `BENCHMARK.md` §2.1c; raw:",
+     "`bench/results/pg_cuvsbench_98.csv`). The earlier"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    400,
+    340,
+    341
+   ],
+   [
+    "replace",
+    400,
+    401,
+    341,
+    342,
+    [
+     "(`pg_cuvsbench_wiki1m_brev.csv`, §2.1b);"
+    ]
+   ],
+   [
+    "equal",
+    401,
+    405,
+    342,
+    346
+   ],
+   [
+    "replace",
+    405,
+    406,
+    346,
+    347,
+    [
+     "`bench/results/pg_cuvsbench_1m_legacy.csv`)."
+    ]
+   ],
+   [
+    "equal",
+    406,
+    410,
+    347,
+    351
+   ],
+   [
+    "replace",
+    410,
+    412,
+    351,
+    353,
+    [
+     "benchmark caveat and",
+     "provenance ledger."
+    ]
+   ],
+   [
+    "equal",
+    412,
+    413,
+    353,
+    354
+   ],
+   [
+    "replace",
+    413,
+    414,
+    354,
+    355,
+    [
+     "|Path|Build|p50 @ recall≈0.99|QPS|vs pgvector|"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    415,
+    355,
+    356
+   ],
+   [
+    "replace",
+    415,
+    418,
+    356,
+    359,
+    [
+     "|pgvector HNSW (CPU, native)|237s|12.8ms|74|baseline|",
+     "|pg_cuvs CAGRA (GPU search)|62s†|2.9ms|340|**search ~4.5×**|",
+     "|CAGRA build → pgvector HNSW (GPU build, CPU serve)|120s|served as pgvector HNSW|—|**build ~2×**|"
+    ]
+   ],
+   [
+    "equal",
+    418,
+    421,
+    359,
+    362
+   ],
+   [
+    "replace",
+    421,
+    422,
+    362,
+    363,
+    [
+     " Synthetic worst-case (1M×384 random): pgvector's HNSW build stresses here; NOT representative of real embeddings "
+    ]
+   ],
+   [
+    "equal",
+    422,
+    423,
+    363,
+    364
+   ],
+   [
+    "replace",
+    423,
+    424,
+    364,
+    365,
+    [
+     "|Method|Build time|p50 latency|Recall@10|"
+    ]
+   ],
+   [
+    "equal",
+    424,
+    425,
+    365,
+    366
+   ],
+   [
+    "replace",
+    425,
+    428,
+    366,
+    369,
+    [
+     "|pgvector HNSW (native)|918s|—|baseline|",
+     "|CAGRA build + HNSW conversion|66s|1.65ms|1.0000*|",
+     "|pg_cuvs CAGRA search|27s build|1.65ms|0.978**|"
+    ]
+   ],
+   [
+    "equal",
+    428,
+    429,
+    369,
+    370
+   ],
+   [
+    "replace",
+    429,
+    431,
+    370,
+    372,
+    [
+     "\\* recall=1.0000 on synthetic random data (uniform distribution). ",
+     "\\*\\* 0.978 on synthetic clustered data (20 clusters, sigma=0.05). "
+    ]
+   ],
+   [
+    "equal",
+    431,
+    432,
+    372,
+    373
+   ],
+   [
+    "delete",
+    432,
+    433,
+    373,
+    373
+   ],
+   [
+    "equal",
+    433,
+    434,
+    373,
+    374
+   ],
+   [
+    "replace",
+    434,
+    435,
+    374,
+    375,
+    [
+     "See `BENCHMARK.md` for the latency decomposition and the current wiki_all_1M results, `docs/experiments/benchmark-archive.md` for the full Cohere 1M×1024 Pareto and the pre-#80 filtered-search selectivity sweep, and `design/benchmarks/crossover-methodology.md` for crossover methodology."
+    ]
+   ],
+   [
+    "equal",
+    435,
+    441,
+    375,
+    381
+   ],
+   [
+    "replace",
+    441,
+    446,
+    381,
+    386,
+    [
+     " (`src/cuvs_wrapper.h`) is replaced by an exact-kNN **CPU shim** (`make",
+     " PGCUVS_CPU_SHIM=1`, zero CUDA), and the daemon + IPC + fail-closed +",
+     " Tier-1 correctness regression subset runs against it. This catches the bug class that",
+     " actually bites (IPC/struct drift, `search_mode` labeling, fail-closed rejects,",
+     " manifest contract, recall) without a GPU."
+    ]
+   ],
+   [
+    "equal",
+    446,
+    447,
+    386,
+    387
+   ],
+   [
+    "replace",
+    447,
+    449,
+    387,
+    389,
+    [
+     " regression**, and real VRAM/mempool behavior, run when explicitly triggered",
+     " (not every PR)."
+    ]
+   ],
+   [
+    "equal",
+    449,
+    454,
+    389,
+    394
+   ],
+   [
+    "replace",
+    454,
+    469,
+    394,
+    395,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    469,
+    477,
+    395,
+    403
+   ],
+   [
+    "replace",
+    477,
+    489,
+    403,
+    404,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    489,
+    495,
+    404,
+    410
+   ],
+   [
+    "replace",
+    495,
+    499,
+    410,
+    414,
+    [
+     "The planner compares the available paths with the cost model described in Index types.",
+     "Full current-state architecture: ARCHITECTURE.md. User-facing surface",
+     "(GUCs, reloptions, functions, views): docs/reference.md. How all the docs",
+     "fit together (current vs historical): docs/doc-map.md."
+    ]
+   ],
+   [
+    "equal",
+    499,
+    502,
+    414,
+    417
+   ],
+   [
+    "replace",
+    502,
+    510,
+    417,
+    425,
+    [
+     "- **docs/reference.md**: current AM, GUC, SQL function, view and search-mode surface",
+     "- **ARCHITECTURE.md**: current process, IPC, lifecycle and failure boundaries",
+     "- **docs/doc-map.md**: how the documents fit together, current versus historical",
+     "- **BENCHMARK.md**: measured results only",
+     "- **ROADMAP.md**: remaining work and release readiness",
+     "- **docs/hnsw-build-options.md**: the HNSW build contract and SDK requirements",
+     "- **docs/playbooks/**: upgrade, failure recovery, snapshot and write-path runbooks",
+     "- **CONTRIBUTING.md**: how to contribute"
+    ]
+   ],
+   [
+    "equal",
+    510,
+    512,
+    425,
+    427
+   ],
+   [
+    "replace",
+    512,
+    515,
+    427,
+    428,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    515,
+    516,
+    428,
+    429
+   ],
+   [
+    "replace",
+    516,
+    519,
+    429,
+    430,
+    [
+     "PostgreSQL License. Copyright (c) 2026, JAESOL SHIN. See LICENSE for details."
+    ]
+   ],
+   [
+    "equal",
+    519,
+    521,
+    430,
+    432
+   ],
+   [
+    "replace",
+    521,
+    525,
+    432,
+    436,
+    [
+     "- pgvector: PostgreSQL vector type and CPU indexes (HNSW, IVFFlat)",
+     "- pgvectorscale: DiskANN for PostgreSQL (CPU/SSD; benchmark comparison baseline)",
+     "- RAPIDS cuVS: GPU ANN library (CAGRA, IVF-Flat, IVF-PQ, brute force)",
+     "- PG-Strom: GPU-accelerated SQL for PostgreSQL (architectural inspiration)"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    527,
+    436,
+    438
+   ],
+   [
+    "replace",
+    527,
+    529,
+    438,
+    439,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

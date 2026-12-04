@@ -29713,5 +29713,2336 @@
    ]
   ],
   "at": "2026-12-02"
+ },
+ "fba41b6b3b83+2": {
+  "fn": "ClickHouse/mcp-clickhouse",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     "PyPI - Version"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    8,
+    3,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "mcp-clickhouse MCP server"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    30,
+    7,
+    28
+   ],
+   [
+    "replace",
+    30,
+    37,
+    28,
+    35,
+    [
+     " * Execute SQL queries on your ClickHouse cluster.",
+     " * Input: `query` (string): The SQL query to execute.",
+     " * Optional input: `params` (object): Named values for ClickHouse `{name:Type}` placeholders. See Query parameters.",
+     " * Queries run in read-only mode by default (`CLICKHOUSE_ALLOW_WRITE_ACCESS=false`), but writes can be enabled explicitly if needed.",
+     " * Do not end a query with a `FORMAT` clause. The tool appends `FORMAT Native`, so a second one is a syntax error. With `readonly=1`, the default, a `SETTINGS` clause fails with code 164 (`Cannot modify '<setting>' setting in readonly mode`) or, in a subquery, has no effect.",
+     " * `DESCRIBE (<query>)` and `EXPLAIN ESTIMATE <query>` run here too and are optional ways to inspect a query's result schema or its estimated reads. See Checking a query before running it.",
+     " * Set `CLICKHOUSE_MCP_MAX_RESULT_BYTES` to cap the size of the returned JSON. See Query result byte limits."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    39,
+    35,
+    37
+   ],
+   [
+    "replace",
+    39,
+    40,
+    37,
+    38,
+    [
+     " * List all databases on your ClickHouse cluster."
+    ]
+   ],
+   [
+    "equal",
+    40,
+    42,
+    38,
+    40
+   ],
+   [
+    "replace",
+    42,
+    53,
+    40,
+    51,
+    [
+     " * List tables in a database with pagination.",
+     " * Required input: `database` (string).",
+     " * Optional inputs:",
+     " * `like` / `not_like` (string): Apply `LIKE` or `NOT LIKE` filters to table names.",
+     " * `page_token` (string): Single-use token returned by a previous call. It is retained for up to one hour.",
+     " * `page_size` (int, default `50`): Number of tables returned per page; must be greater than `0`.",
+     " * `include_detailed_columns` (bool, default `true`): When `false`, omits column metadata for lighter responses while keeping the full `create_table_query`.",
+     " * Response shape:",
+     " * `tables`: Array of table objects for the current page.",
+     " * `next_page_token`: Pass this single-use value back before it expires to fetch the next page, or `null` when there are no more tables.",
+     " * `total_tables`: Total count of tables that match the supplied filters."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    84,
+    51,
+    82
+   ],
+   [
+    "replace",
+    84,
+    85,
+    82,
+    83,
+    [
+     "The server instructions suggest reading Agents Schema's"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    116,
+    83,
+    114
+   ],
+   [
+    "replace",
+    116,
+    118,
+    114,
+    116,
+    [
+     " example `\"18446744073709551615\"` with `{id:UInt64}`. Dates, timestamps, and exact",
+     " decimals can also be passed as strings with the corresponding ClickHouse type."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    116,
+    117
+   ],
+   [
+    "replace",
+    119,
+    120,
+    117,
+    118,
+    [
+     " `\"params\": {\"vector\": [0.25, 0.5, 0.75]}`."
+    ]
+   ],
+   [
+    "equal",
+    120,
+    121,
+    118,
+    119
+   ],
+   [
+    "replace",
+    121,
+    122,
+    119,
+    120,
+    [
+     " clickhouse-connect 1.8.0 but fail with the supported minimum 1.0.0."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    171,
+    120,
+    169
+   ],
+   [
+    "replace",
+    171,
+    172,
+    169,
+    170,
+    [
+     "Those are estimated reads from MergeTree family tables, after primary key and partition pruning. They are not run time and not result size, and other table engines are not covered."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    173,
+    170,
+    171
+   ],
+   [
+    "replace",
+    173,
+    174,
+    171,
+    172,
+    [
+     "Neither statement runs the query body, but analysis is not always free: `DESCRIBE (SELECT (SELECT sleep(1)))` executes the scalar subquery while analyzing. Both are read-only and work under the default `CLICKHOUSE_ALLOW_WRITE_ACCESS=false`. See the ClickHouse documentation for EXPLAIN ESTIMATE and DESCRIBE."
+    ]
+   ],
+   [
+    "equal",
+    174,
+    178,
+    172,
+    176
+   ],
+   [
+    "replace",
+    178,
+    183,
+    176,
+    181,
+    [
+     " * Execute SQL queries using chDB's embedded ClickHouse engine.",
+     " * Input: `query` (string): The SQL query to execute.",
+     " * Integers outside `[-9007199254740991, 9007199254740991]` are returned as decimal strings.",
+     " * Query data directly from various sources (files, URLs, databases) without ETL processes.",
+     " * Requires the optional `chdb` extra: `pip install 'mcp-clickhouse[chdb]'`"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    208,
+    181,
+    206
+   ],
+   [
+    "replace",
+    208,
+    209,
+    206,
+    207,
+    [
+     "|Mode|When to use|Env var|"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    210,
+    207,
+    208
+   ],
+   [
+    "replace",
+    210,
+    213,
+    208,
+    211,
+    [
+     "|Static bearer token|Simple deployments, internal services|`CLICKHOUSE_MCP_AUTH_TOKEN`|",
+     "|OAuth / OIDC (via FastMCP)|Azure Entra, Google, GitHub, WorkOS, etc.|`FASTMCP_SERVER_AUTH=<provider-class-path>` (+ provider-specific `FASTMCP_SERVER_AUTH_*` vars)|",
+     "|Disabled|Local development only|`CLICKHOUSE_MCP_AUTH_DISABLED=true`|"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    234,
+    211,
+    232
+   ],
+   [
+    "replace",
+    234,
+    235,
+    232,
+    233,
+    [
+     " For Claude Desktop with HTTP/SSE transport:"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    239,
+    233,
+    237
+   ],
+   [
+    "replace",
+    239,
+    246,
+    237,
+    238,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    248,
+    238,
+    240
+   ],
+   [
+    "replace",
+    248,
+    249,
+    240,
+    241,
+    [
+     " Note: the `/health` endpoint is intentionally unauthenticated (see Health Check Endpoint above). To verify that bearer-token auth is actually rejecting unauthenticated requests, hit the MCP endpoint itself e.g. with the MCP Inspector, or by POSTing a JSON-RPC request to `/mcp` with and without the `Authorization` header and confirming the unauthenticated call returns `401`."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    252,
+    241,
+    244
+   ],
+   [
+    "replace",
+    252,
+    253,
+    244,
+    245,
+    [
+     "For production deployments with identity providers (Azure Entra, Google, GitHub, WorkOS, etc.), delegate authentication to FastMCP's built-in auth providers instead of using a static token. Set `FASTMCP_SERVER_AUTH` to the **full class path** of a FastMCP auth provider, along with the provider-specific `FASTMCP_SERVER_AUTH_*` variables, and leave `CLICKHOUSE_MCP_AUTH_TOKEN` unset."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    268,
+    245,
+    260
+   ],
+   [
+    "replace",
+    268,
+    269,
+    260,
+    261,
+    [
+     "|Provider class path|Provider variable prefix|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    270,
+    261,
+    262
+   ],
+   [
+    "replace",
+    270,
+    284,
+    262,
+    276,
+    [
+     "|`fastmcp.server.auth.providers.auth0.Auth0Provider`|`FASTMCP_SERVER_AUTH_AUTH0_`|",
+     "|`fastmcp.server.auth.providers.aws.AWSCognitoProvider`|`FASTMCP_SERVER_AUTH_AWS_COGNITO_`|",
+     "|`fastmcp.server.auth.providers.azure.AzureProvider`|`FASTMCP_SERVER_AUTH_AZURE_`|",
+     "|`fastmcp.server.auth.providers.descope.DescopeProvider`|`FASTMCP_SERVER_AUTH_DESCOPEPROVIDER_`|",
+     "|`fastmcp.server.auth.providers.discord.DiscordProvider`|`FASTMCP_SERVER_AUTH_DISCORD_`|",
+     "|`fastmcp.server.auth.providers.github.GitHubProvider`|`FASTMCP_SERVER_AUTH_GITHUB_`|",
+     "|`fastmcp.server.auth.providers.google.GoogleProvider`|`FASTMCP_SERVER_AUTH_GOOGLE_`|",
+     "|`fastmcp.server.auth.providers.introspection.IntrospectionTokenVerifier`|`FASTMCP_SERVER_AUTH_INTROSPECTION_`|",
+     "|`fastmcp.server.auth.providers.jwt.JWTVerifier`|`FASTMCP_SERVER_AUTH_JWT_`|",
+     "|`fastmcp.server.auth.providers.oci.OCIProvider`|`FASTMCP_SERVER_AUTH_OCI_`|",
+     "|`fastmcp.server.auth.providers.scalekit.ScalekitProvider`|`FASTMCP_SERVER_AUTH_SCALEKITPROVIDER_`|",
+     "|`fastmcp.server.auth.providers.supabase.SupabaseProvider`|`FASTMCP_SERVER_AUTH_SUPABASE_`|",
+     "|`fastmcp.server.auth.providers.workos.WorkOSProvider`|`FASTMCP_SERVER_AUTH_WORKOS_`|",
+     "|`fastmcp.server.auth.providers.workos.AuthKitProvider`|`FASTMCP_SERVER_AUTH_AUTHKITPROVIDER_`|"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    317,
+    276,
+    309
+   ],
+   [
+    "replace",
+    317,
+    318,
+    309,
+    310,
+    [
+     "FastMCP docs for each provider's configuration"
+    ]
+   ],
+   [
+    "equal",
+    318,
+    327,
+    310,
+    319
+   ],
+   [
+    "replace",
+    327,
+    328,
+    319,
+    320,
+    [
+     "`MultiAuth`."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    336,
+    320,
+    328
+   ],
+   [
+    "replace",
+    336,
+    344,
+    328,
+    329,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    344,
+    347,
+    329,
+    332
+   ],
+   [
+    "replace",
+    347,
+    349,
+    332,
+    334,
+    [
+     " order. The first one that accepts the token wins, so every entry is a trust source:",
+     " a token valid for any of them reaches the tools."
+    ]
+   ],
+   [
+    "equal",
+    349,
+    350,
+    334,
+    335
+   ],
+   [
+    "replace",
+    350,
+    353,
+    335,
+    338,
+    [
+     " source, whether the primary provider is an OAuth provider or a token verifier.",
+     " An OAuth primary keeps its routes and discovery metadata. A token-verifier primary",
+     " serves no OAuth routes."
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    338,
+    339
+   ],
+   [
+    "replace",
+    354,
+    356,
+    339,
+    341,
+    [
+     " exactly as it would be under `FASTMCP_SERVER_AUTH`. A class can therefore appear only",
+     " once across `FASTMCP_SERVER_AUTH` and `FASTMCP_SERVER_AUTH_VERIFIERS`."
+    ]
+   ],
+   [
+    "equal",
+    356,
+    357,
+    341,
+    342
+   ],
+   [
+    "replace",
+    357,
+    358,
+    342,
+    343,
+    [
+     " together with `CLICKHOUSE_MCP_AUTH_TOKEN` or `CLICKHOUSE_MCP_AUTH_DISABLED=true`."
+    ]
+   ],
+   [
+    "equal",
+    358,
+    408,
+    343,
+    393
+   ],
+   [
+    "replace",
+    408,
+    410,
+    393,
+    395,
+    [
+     " * On macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`",
+     " * On Windows: `%APPDATA%/Claude/claude_desktop_config.json`"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    417,
+    395,
+    402
+   ],
+   [
+    "replace",
+    417,
+    439,
+    402,
+    403,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    439,
+    443,
+    403,
+    407
+   ],
+   [
+    "replace",
+    443,
+    444,
+    407,
+    408,
+    [
+     "Or, if you'd like to try it out with the ClickHouse SQL Playground, you can use the following config:"
+    ]
+   ],
+   [
+    "equal",
+    444,
+    449,
+    408,
+    413
+   ],
+   [
+    "replace",
+    449,
+    470,
+    413,
+    414,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    470,
+    478,
+    414,
+    422
+   ],
+   [
+    "replace",
+    478,
+    495,
+    422,
+    423,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    495,
+    503,
+    423,
+    431
+   ],
+   [
+    "replace",
+    503,
+    526,
+    431,
+    432,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    577,
+    432,
+    483
+   ],
+   [
+    "replace",
+    577,
+    578,
+    483,
+    484,
+    [
+     " To install chDB support as well:"
+    ]
+   ],
+   [
+    "equal",
+    578,
+    582,
+    484,
+    488
+   ],
+   [
+    "replace",
+    582,
+    583,
+    488,
+    489,
+    [
+     " To upgrade to the latest version:"
+    ]
+   ],
+   [
+    "equal",
+    583,
+    593,
+    489,
+    499
+   ],
+   [
+    "replace",
+    593,
+    610,
+    499,
+    500,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    610,
+    618,
+    500,
+    508
+   ],
+   [
+    "replace",
+    618,
+    631,
+    508,
+    509,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    631,
+    649,
+    509,
+    527
+   ],
+   [
+    "replace",
+    649,
+    665,
+    527,
+    528,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    673,
+    528,
+    536
+   ],
+   [
+    "replace",
+    673,
+    684,
+    536,
+    537,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    684,
+    727,
+    537,
+    580
+   ],
+   [
+    "replace",
+    727,
+    741,
+    580,
+    581,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    741,
+    792,
+    581,
+    632
+   ],
+   [
+    "replace",
+    792,
+    793,
+    632,
+    633,
+    [
+     "3. Run `uv sync --locked --extra dev` to install the dependencies. On Python 3.10 through 3.14, add `--extra chdb` for chDB development. To install `uv` follow the instructions here. Then do `source .venv/bin/activate`."
+    ]
+   ],
+   [
+    "equal",
+    793,
+    801,
+    633,
+    641
+   ],
+   [
+    "replace",
+    801,
+    806,
+    641,
+    642,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    806,
+    810,
+    642,
+    646
+   ],
+   [
+    "replace",
+    810,
+    811,
+    646,
+    647,
+    [
+     "The package uses a flat module layout. Start with mcp_server.py"
+    ]
+   ],
+   [
+    "equal",
+    811,
+    813,
+    647,
+    649
+   ],
+   [
+    "replace",
+    813,
+    814,
+    649,
+    650,
+    [
+     "|Module|Responsibility|"
+    ]
+   ],
+   [
+    "equal",
+    814,
+    815,
+    650,
+    651
+   ],
+   [
+    "replace",
+    815,
+    824,
+    651,
+    660,
+    [
+     "|mcp_server.py, main.py|Startup assembly, tool and prompt registration, shutdown coordination, and CLI startup|",
+     "|clients.py|Request configuration, cached ClickHouse connections, and client leases|",
+     "|queries.py|Query execution, cancellation, and destructive-operation guards|",
+     "|metadata.py|Database and table discovery, metadata models, and pagination|",
+     "|chdb_backend.py, chdb_prompt.py|Optional chDB initialization, query execution, and prompt content|",
+     "|health.py, executors.py|Health probes and caching, and the worker pools used by server operations|",
+     "|auth.py, transport.py, http_security.py|Dotenv loading, authentication, HTTP/SSE app construction, and Host/Origin validation|",
+     "|mcp_env.py, serialization.py|Environment configuration and JSON result encoding|",
+     "|mcp_middleware_hook.py, skills_advisor.py|Custom middleware loading and server instructions|"
+    ]
+   ],
+   [
+    "equal",
+    824,
+    837,
+    660,
+    673
+   ],
+   [
+    "replace",
+    837,
+    838,
+    673,
+    674,
+    [
+     "|Group|Variables|Controls|"
+    ]
+   ],
+   [
+    "equal",
+    838,
+    839,
+    674,
+    675
+   ],
+   [
+    "replace",
+    839,
+    842,
+    675,
+    678,
+    [
+     "|**ClickHouse database connection**|`CLICKHOUSE_HOST`, `CLICKHOUSE_PORT`, `CLICKHOUSE_SECURE`, `CLICKHOUSE_VERIFY`, certificate variables|How **this MCP server** connects to your ClickHouse cluster over the **HTTP interface**|",
+     "|**MCP server / transport**|`CLICKHOUSE_MCP_*`, `FASTMCP_SERVER_AUTH`, `FASTMCP_SERVER_AUTH_*`, `FASTMCP_ENV_FILE`|MCP transport, authentication, and query-tool execution limits|",
+     "|**Middleware / chDB**|`MCP_MIDDLEWARE_MODULE`, `CHDB_*`|Optional extensions|"
+    ]
+   ],
+   [
+    "equal",
+    842,
+    850,
+    678,
+    686
+   ],
+   [
+    "replace",
+    850,
+    851,
+    686,
+    687,
+    [
+     "These variables configure the clickhouse-connect HTTP client and the behavior of ClickHouse-backed tools such as `run_query`, `list_databases`, and `list_tables`."
+    ]
+   ],
+   [
+    "equal",
+    851,
+    858,
+    687,
+    694
+   ],
+   [
+    "replace",
+    858,
+    860,
+    694,
+    696,
+    [
+     " * Required unless `CLICKHOUSE_CLIENT_CERT` uses the default or `\"mutual\"` TLS mode",
+     " * In default or `\"mutual\"` mode, certificate authentication is used and the password is not sent"
+    ]
+   ],
+   [
+    "equal",
+    860,
+    867,
+    696,
+    703
+   ],
+   [
+    "replace",
+    867,
+    874,
+    703,
+    710,
+    [
+     " * Default: `8443` if `CLICKHOUSE_SECURE=true`, `8123` if `CLICKHOUSE_SECURE=false`",
+     " * Usually doesn't need to be set unless using a non-standard port",
+     " * **Must be an HTTP interface port**, not the native TCP protocol port used by `clickhouse-client`",
+     " * Common values:",
+     " * HTTP: `8123` (plain) / `8443` (TLS) — used by this server and ClickHouse Cloud HTTPS",
+     " * Native TCP (not supported here): `9000` (plain) / `9440` (TLS) — used by `clickhouse-client`",
+     " * If the server responds with `Port 9000 is for clickhouse-client program`, you are pointed at the native protocol; switch to the HTTP port (`8123`/`8443` or your deployment's HTTP mapping)"
+    ]
+   ],
+   [
+    "equal",
+    874,
+    875,
+    710,
+    711
+   ],
+   [
+    "replace",
+    875,
+    877,
+    711,
+    713,
+    [
+     " * Default: None",
+     " * Set this if your user requires a specific role"
+    ]
+   ],
+   [
+    "equal",
+    877,
+    878,
+    713,
+    714
+   ],
+   [
+    "replace",
+    878,
+    882,
+    714,
+    718,
+    [
+     " * Default: `\"true\"`",
+     " * Set to `\"false\"` only when the MCP server reaches ClickHouse over plain HTTP (typical for local Docker Compose on port `8123`)",
+     " * Leave `\"true\"` for ClickHouse Cloud and any HTTPS database endpoint—even if the MCP server itself is exposed via HTTP, stdio, or an ingress that terminates TLS separately",
+     " * Mismatching this flag with the database port (e.g. `CLICKHOUSE_SECURE=false` against port `8443`) is a frequent setup mistake and usually surfaces as confusing HTTP client errors rather than a clear \"wrong scheme\" message"
+    ]
+   ],
+   [
+    "equal",
+    882,
+    883,
+    718,
+    719
+   ],
+   [
+    "replace",
+    883,
+    886,
+    719,
+    722,
+    [
+     " * Default: `\"true\"`",
+     " * Set to `\"false\"` to disable certificate verification (not recommended for production)",
+     " * TLS certificates: The package uses your operating system trust store via `truststore.inject_into_ssl()` at startup. Python's default SSL handling is used if injection is disabled with `MCP_CLICKHOUSE_TRUSTSTORE_DISABLE=1` or fails."
+    ]
+   ],
+   [
+    "equal",
+    886,
+    887,
+    722,
+    723
+   ],
+   [
+    "replace",
+    887,
+    890,
+    723,
+    726,
+    [
+     " * Default: unset (trust store integration is enabled)",
+     " * Set to exactly `\"1\"` before startup to skip `truststore.inject_into_ssl()` and use Python's default SSL certificate handling. Other values do not disable the integration.",
+     " * This does not disable certificate verification. `CLICKHOUSE_VERIFY` still controls verification for the ClickHouse HTTPS connection."
+    ]
+   ],
+   [
+    "equal",
+    890,
+    891,
+    726,
+    727
+   ],
+   [
+    "replace",
+    891,
+    894,
+    727,
+    730,
+    [
+     " * Default: None (uses the operating system trust store unless truststore injection is disabled or fails)",
+     " * Use this by itself when a ClickHouse server or private proxy presents a certificate signed by a private CA. This changes server certificate verification and does not enable client certificate authentication.",
+     " * Requires `CLICKHOUSE_SECURE=true` and `CLICKHOUSE_VERIFY=true`"
+    ]
+   ],
+   [
+    "equal",
+    894,
+    895,
+    730,
+    731
+   ],
+   [
+    "replace",
+    895,
+    898,
+    731,
+    734,
+    [
+     " * Default: None",
+     " * The file may also contain the private key. Otherwise set `CLICKHOUSE_CLIENT_CERT_KEY`.",
+     " * The ClickHouse user still comes from `CLICKHOUSE_USER`."
+    ]
+   ],
+   [
+    "equal",
+    898,
+    899,
+    734,
+    735
+   ],
+   [
+    "replace",
+    899,
+    902,
+    735,
+    738,
+    [
+     " * Default: None",
+     " * Optional when the private key is included in the client certificate file",
+     " * Cannot be used without `CLICKHOUSE_CLIENT_CERT`"
+    ]
+   ],
+   [
+    "equal",
+    902,
+    903,
+    738,
+    739
+   ],
+   [
+    "replace",
+    903,
+    910,
+    739,
+    746,
+    [
+     " * Default: None, which behaves as `\"mutual\"` when a client certificate is set",
+     " * `\"mutual\"`: Use the client certificate for ClickHouse X.509 user authentication. `CLICKHOUSE_PASSWORD` is optional and is not sent.",
+     " * `\"proxy\"`: Present the client certificate to a TLS-terminating proxy, then use ClickHouse Basic authentication. `CLICKHOUSE_PASSWORD` is required.",
+     " * `\"strict\"`: Present the client certificate because the ClickHouse server requires one at the TLS layer, then use ClickHouse Basic authentication. `CLICKHOUSE_PASSWORD` is required. This mode does not strengthen server certificate verification. `CLICKHOUSE_VERIFY` controls that verification.",
+     " * clickhouse-connect treats `\"proxy\"` and `\"strict\"` identically. The two names document intent.",
+     " * Values are trimmed and case-insensitive. A blank value is treated as unset. Other values are rejected before a ClickHouse client is created, on the first ClickHouse tool call or `/health` probe.",
+     " * Requires `CLICKHOUSE_CLIENT_CERT`. All client certificate options require `CLICKHOUSE_SECURE=true`."
+    ]
+   ],
+   [
+    "equal",
+    910,
+    911,
+    746,
+    747
+   ],
+   [
+    "replace",
+    911,
+    913,
+    747,
+    749,
+    [
+     " * Default: None (uses the connection hostname)",
+     " * This is useful when connecting through proxies or load balancers where the certificate hostname differs from the connection hostname. When set, this hostname will be used for both SNI (Server Name Indication) during the TLS handshake and for certificate hostname validation."
+    ]
+   ],
+   [
+    "equal",
+    913,
+    914,
+    749,
+    750
+   ],
+   [
+    "replace",
+    914,
+    916,
+    750,
+    752,
+    [
+     " * Default: None",
+     " * Set this when the ClickHouse HTTP interface is exposed behind a reverse proxy under a path prefix (for example, `/clickhouse`)"
+    ]
+   ],
+   [
+    "equal",
+    916,
+    917,
+    752,
+    753
+   ],
+   [
+    "replace",
+    917,
+    919,
+    753,
+    755,
+    [
+     " * Default: `\"30\"`",
+     " * Increase this value if you experience connection timeouts"
+    ]
+   ],
+   [
+    "equal",
+    919,
+    920,
+    755,
+    756
+   ],
+   [
+    "replace",
+    920,
+    922,
+    756,
+    758,
+    [
+     " * Default: the lower of `300` or `CLICKHOUSE_MCP_QUERY_TIMEOUT + 5`, so worker threads unblock shortly after a query timeout",
+     " * If explicitly set, the value is used as-is (e.g. `\"300\"` for long-running queries)"
+    ]
+   ],
+   [
+    "equal",
+    922,
+    923,
+    758,
+    759
+   ],
+   [
+    "replace",
+    923,
+    925,
+    759,
+    761,
+    [
+     " * Default: None (uses server default)",
+     " * Set this to automatically connect to a specific database"
+    ]
+   ],
+   [
+    "equal",
+    925,
+    926,
+    761,
+    762
+   ],
+   [
+    "replace",
+    926,
+    928,
+    762,
+    764,
+    [
+     " * Default: `\"true\"`",
+     " * Set to `\"false\"` to disable ClickHouse tools when using chDB only"
+    ]
+   ],
+   [
+    "equal",
+    928,
+    929,
+    764,
+    765
+   ],
+   [
+    "replace",
+    929,
+    932,
+    765,
+    768,
+    [
+     " * Default: `\"false\"`",
+     " * Set to `\"true\"` to allow non-destructive DDL and DML (CREATE, INSERT, ALTER ADD COLUMN). Destructive statements additionally need `CLICKHOUSE_ALLOW_DROP=true`",
+     " * When disabled (default), queries run with `readonly=1` setting to prevent data modifications"
+    ]
+   ],
+   [
+    "equal",
+    932,
+    933,
+    768,
+    769
+   ],
+   [
+    "replace",
+    933,
+    936,
+    769,
+    772,
+    [
+     " * Default: `\"false\"`",
+     " * Only takes effect when `CLICKHOUSE_ALLOW_WRITE_ACCESS=true` is also set",
+     " * This gate is a best-effort accident guard in the MCP server, not a security boundary. Restrict the ClickHouse user's grants for real enforcement (see Destructive Operation Protection)"
+    ]
+   ],
+   [
+    "equal",
+    936,
+    959,
+    772,
+    795
+   ],
+   [
+    "replace",
+    959,
+    960,
+    795,
+    796,
+    [
+     "These variables control the MCP process itself, including transport, authentication, and query-tool execution limits. They are independent of the ClickHouse database settings above. See also Authentication for HTTP/SSE Transports."
+    ]
+   ],
+   [
+    "equal",
+    960,
+    962,
+    796,
+    798
+   ],
+   [
+    "replace",
+    962,
+    966,
+    798,
+    802,
+    [
+     " * Default: `\"stdio\"`",
+     " * Valid options: `\"stdio\"`, `\"http\"`, `\"sse\"`. This is useful for local development with tools like MCP Inspector.",
+     " * `stdio` is typical for Claude Desktop; `http`/`sse` expose a network listener (bind host/port below)",
+     " * `\"sse\"` selects the deprecated standalone HTTP+SSE transport and logs a warning. Use `\"http\"` for Streamable HTTP in new deployments."
+    ]
+   ],
+   [
+    "equal",
+    966,
+    967,
+    802,
+    803
+   ],
+   [
+    "replace",
+    967,
+    970,
+    803,
+    806,
+    [
+     " * Default: `\"127.0.0.1\"`",
+     " * Set to `\"0.0.0.0\"` to bind to all network interfaces (useful for Docker or remote access)",
+     " * Only used when transport is `\"http\"` or `\"sse\"` — not related to `CLICKHOUSE_HOST`"
+    ]
+   ],
+   [
+    "equal",
+    970,
+    971,
+    806,
+    807
+   ],
+   [
+    "replace",
+    971,
+    973,
+    807,
+    809,
+    [
+     " * Default: `\"8000\"`",
+     " * Only used when transport is `\"http\"` or `\"sse\"` — not related to `CLICKHOUSE_PORT`"
+    ]
+   ],
+   [
+    "equal",
+    973,
+    974,
+    809,
+    810
+   ],
+   [
+    "replace",
+    974,
+    978,
+    810,
+    814,
+    [
+     " * Default: `\"30\"`",
+     " * Increase this if you see `Query timed out after ...` errors for heavy queries",
+     " * When a query times out, the server attempts to cancel it with `KILL QUERY`, which needs `SELECT ON system.processes`",
+     " * Unless `CLICKHOUSE_SEND_RECEIVE_TIMEOUT` is explicitly set, the HTTP read timeout is capped at this value plus five seconds"
+    ]
+   ],
+   [
+    "equal",
+    978,
+    979,
+    814,
+    815
+   ],
+   [
+    "replace",
+    979,
+    982,
+    815,
+    818,
+    [
+     " * Default: `\"10\"`",
+     " * Increase if your workload requires many concurrent tool calls",
+     " * Metadata tools use a separate pool with `min(4, CLICKHOUSE_MCP_MAX_WORKERS)` threads so schema discovery cannot delay queries"
+    ]
+   ],
+   [
+    "equal",
+    982,
+    983,
+    818,
+    819
+   ],
+   [
+    "replace",
+    983,
+    985,
+    819,
+    821,
+    [
+     " * Default: `\"0\"` (no limit)",
+     " * Larger results return leading complete rows with `\"truncated\": true`. See Query result byte limits"
+    ]
+   ],
+   [
+    "equal",
+    985,
+    986,
+    821,
+    822
+   ],
+   [
+    "replace",
+    986,
+    996,
+    822,
+    832,
+    [
+     " * Default: None",
+     " * One of `CLICKHOUSE_MCP_AUTH_TOKEN`, `FASTMCP_SERVER_AUTH`, or `CLICKHOUSE_MCP_AUTH_DISABLED=true` is **required** for HTTP/SSE transports",
+     " * Generate using `uuidgen` or `openssl rand -hex 32`",
+     " * Clients must send this token in the `Authorization: Bearer <token>` header",
+     "* `FASTMCP_SERVER_AUTH`: Delegate authentication to a FastMCP auth provider",
+     " * Default: None",
+     " * Value is the **full class path** of an AuthProvider subclass, e.g. `fastmcp.server.auth.providers.azure.AzureProvider` or `fastmcp.server.auth.providers.google.GoogleProvider`",
+     " * When set, mcp-clickhouse loads the provider from the existing `FASTMCP_SERVER_AUTH_*` environment variables; leave `CLICKHOUSE_MCP_AUTH_TOKEN` unset in this mode",
+     " * Custom providers receive no environment-derived constructor arguments and must support no-argument construction",
+     " * FastMCP 4 no longer supports Supabase HS256 verification. Supabase deployments must use RS256 or ES256."
+    ]
+   ],
+   [
+    "equal",
+    996,
+    997,
+    832,
+    833
+   ],
+   [
+    "replace",
+    997,
+    1002,
+    833,
+    838,
+    [
+     " * Default: None",
+     " * Value is a comma-separated list of **full class paths** of TokenVerifier subclasses, e.g. `fastmcp.server.auth.providers.azure.AzureJWTVerifier` or `fastmcp.server.auth.providers.jwt.JWTVerifier`",
+     " * Requires `FASTMCP_SERVER_AUTH`. The provider and the verifiers are combined with FastMCP's `MultiAuth`: the provider is tried first, then each verifier in order",
+     " * Each verifier loads from its own `FASTMCP_SERVER_AUTH_*` prefix, so a class can appear only once across both variables",
+     " * Like `FASTMCP_SERVER_AUTH`, it is not read from the working-directory `.env` fallback"
+    ]
+   ],
+   [
+    "equal",
+    1002,
+    1003,
+    838,
+    839
+   ],
+   [
+    "replace",
+    1003,
+    1009,
+    839,
+    845,
+    [
+     " * Default: None. When unset, the compatibility loader reads missing provider fields from `.env` in the working directory. It does not read `FASTMCP_SERVER_AUTH` from that fallback",
+     " * Set it in the process environment before startup. A value loaded from the default `.env` cannot redirect the compatibility loader",
+     " * If process-set, this file may provide both `FASTMCP_SERVER_AUTH` and provider fields and replaces the working-directory fallback",
+     " * Process environment values take precedence case-insensitively",
+     " * The mcp-clickhouse compatibility loader reads this file only when building HTTP/SSE authentication and reads only `FASTMCP_SERVER_AUTH` and `FASTMCP_SERVER_AUTH_*` entries. FastMCP 4 may read the same file for its broader settings",
+     " * The default `.env` load is separate. It starts at the installed `mcp_clickhouse` package directory, resolves symlinks, walks upward to the filesystem root, and loads the first `.env` found or nothing. It never reads the working directory, regardless of launch method. That file may provide `FASTMCP_SERVER_AUTH` and provider fields along with other server settings. A source checkout normally finds the repository root `.env`"
+    ]
+   ],
+   [
+    "equal",
+    1009,
+    1010,
+    845,
+    846
+   ],
+   [
+    "replace",
+    1010,
+    1013,
+    846,
+    849,
+    [
+     " * Default: `\"false\"` (authentication is enabled)",
+     " * Set to `\"true\"` to disable authentication for local development/testing only",
+     " * **WARNING:** Only use for local development. Do not disable when exposed to networks"
+    ]
+   ],
+   [
+    "equal",
+    1013,
+    1014,
+    849,
+    850
+   ],
+   [
+    "replace",
+    1014,
+    1023,
+    850,
+    859,
+    [
+     " * Default for a loopback bind: bare and any-port forms of `127.0.0.1`, `localhost`, and `[::1]`",
+     " * If set, the value must contain at least one Host entry.",
+     " * A concrete non-loopback bind address defaults to that address and the configured port. A wildcard bind such as `0.0.0.0` or `::` requires an explicit non-empty value because the public Host cannot be inferred.",
+     " * Host validation is a defense in depth against DNS rebinding. Origin validation below is required separately by MCP.",
+     " * Entries are exact (`localhost:8000`) or accept any port (`localhost:*`). Example: `CLICKHOUSE_MCP_ALLOWED_HOSTS=127.0.0.1:8000,localhost:8000`",
+     " * The `host:*` form matches only values that carry a port. A port-less Host (a standard-port deployment where the client omits `:80`/`:443`) must be listed as a bare exact entry (`example.com`) as well.",
+     " * Requests with a non-matching or missing `Host` header get `421 Misdirected Request`. GET and HEAD requests to `/health` are exempt from Host and Origin validation so orchestrator probes keep working.",
+     " * Behind a reverse proxy, prefer preserving the original `Host` header. You can instead list the upstream `Host` value the proxy sends. Set an explicit list when a launcher such as `fastmcp run` overrides the bind address for remote access.",
+     " * mcp-clickhouse forces FastMCP's separate Host and Origin guard off. `FASTMCP_HTTP_HOST_ORIGIN_PROTECTION`, `FASTMCP_HTTP_ALLOWED_HOSTS`, and `FASTMCP_HTTP_ALLOWED_ORIGINS` do not apply. `CLICKHOUSE_MCP_ALLOWED_HOSTS` and `CLICKHOUSE_MCP_ALLOWED_ORIGINS` are authoritative."
+    ]
+   ],
+   [
+    "equal",
+    1023,
+    1024,
+    859,
+    860
+   ],
+   [
+    "replace",
+    1024,
+    1031,
+    860,
+    867,
+    [
+     " * Default: None. `X-Forwarded-Host` is ignored. Existing Uvicorn handling of `X-Forwarded-For` and `X-Forwarded-Proto` is unchanged.",
+     " * Entries must be IP addresses or CIDR networks, such as `127.0.0.1,10.20.0.0/24,2001:db8::1`. CIDRs must use their network address, so `10.20.0.1/24` is rejected. Host names, scoped IPv6 addresses, `*`, `0.0.0.0/0`, and `::/0` are also rejected.",
+     " * Trust is based on the immediate raw socket peer. A request from any other peer, or a request without a client address, ignores `X-Forwarded-Host` and validates `Host`.",
+     " * A trusted peer may send exactly one `X-Forwarded-Host` header containing one non-empty value. Duplicate fields, empty values, and comma separated lists get `421 Misdirected Request`. If the header is absent, `Host` is validated.",
+     " * Use the narrowest possible address or network. The MCP server must only be reachable through proxies in the configured ranges. Every trusted proxy must strip and overwrite client supplied `X-Forwarded-Host` and `X-Forwarded-Proto` values, and construct `X-Forwarded-For` from the verified connection peer.",
+     " * The built-in server and `fastmcp run` disable Uvicorn's outer proxy-header handling, validate Host from the raw peer, then apply `X-Forwarded-For` and `X-Forwarded-Proto`. Explicitly enabling `uvicorn_config[\"proxy_headers\"]` fails startup in this mode.",
+     " * Direct ASGI embedding must disable proxy-header handling in the outer ASGI server and call `mcp.http_app(raw_client_address_preserved=True)`. Without that explicit assertion, app construction fails when trusted proxies are configured."
+    ]
+   ],
+   [
+    "equal",
+    1031,
+    1032,
+    867,
+    868
+   ],
+   [
+    "replace",
+    1032,
+    1035,
+    868,
+    871,
+    [
+     " * Default: None, which rejects every request that carries an `Origin` header",
+     " * MCP requires Origin validation for HTTP/SSE transport connections. Requests without an Origin are accepted because non-browser MCP clients normally omit it. A non-matching Origin gets `403 Forbidden`. The `/health` endpoint is exempt as described above.",
+     " * Entries are exact (`http://localhost:3000`) or accept any port (`http://localhost:*`). As with hosts, the any-port form matches only origins that carry a port; a standard-port origin (`https://app.example.com`) must be listed exactly."
+    ]
+   ],
+   [
+    "equal",
+    1035,
+    1044,
+    871,
+    880
+   ],
+   [
+    "replace",
+    1044,
+    1048,
+    880,
+    881,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1048,
+    1079,
+    881,
+    912
+   ],
+   [
+    "replace",
+    1079,
+    1083,
+    912,
+    916,
+    [
+     " * Default: None (no middleware loaded)",
+     " * Set to the module name (without `.py` extension) of your middleware module",
+     " * The module must provide a `setup_middleware(mcp)` function",
+     " * See Custom Middleware for details and examples"
+    ]
+   ],
+   [
+    "equal",
+    1083,
+    1087,
+    916,
+    920
+   ],
+   [
+    "replace",
+    1087,
+    1091,
+    920,
+    924,
+    [
+     " * Default: `\"false\"`",
+     " * Set to `\"true\"` to enable chDB tools",
+     " * Requires installing the optional extra: `mcp-clickhouse[chdb]`",
+     " * On Python 3.15, an independently installed chDB can terminate the process when `CHDB_ENABLED=true`."
+    ]
+   ],
+   [
+    "equal",
+    1091,
+    1092,
+    924,
+    925
+   ],
+   [
+    "replace",
+    1092,
+    1095,
+    925,
+    928,
+    [
+     " * Default: `\":memory:\"` (in-memory database)",
+     " * Use `:memory:` for in-memory database",
+     " * Use a file path for persistent storage (e.g., `/path/to/chdb/data`)"
+    ]
+   ],
+   [
+    "equal",
+    1095,
+    1110,
+    928,
+    943
+   ],
+   [
+    "replace",
+    1110,
+    1115,
+    943,
+    944,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1115,
+    1123,
+    944,
+    952
+   ],
+   [
+    "replace",
+    1123,
+    1128,
+    952,
+    953,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1128,
+    1156,
+    953,
+    981
+   ],
+   [
+    "replace",
+    1156,
+    1160,
+    981,
+    982,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1160,
+    1169,
+    982,
+    991
+   ],
+   [
+    "replace",
+    1169,
+    1173,
+    991,
+    992,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1173,
+    1202,
+    992,
+    1021
+   ],
+   [
+    "replace",
+    1202,
+    1207,
+    1021,
+    1022,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1207,
+    1230,
+    1022,
+    1045
+   ],
+   [
+    "replace",
+    1230,
+    1251,
+    1045,
+    1046,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1251,
+    1261,
+    1046,
+    1056
+   ],
+   [
+    "replace",
+    1261,
+    1266,
+    1056,
+    1057,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1266,
+    1270,
+    1057,
+    1061
+   ],
+   [
+    "replace",
+    1270,
+    1271,
+    1061,
+    1062,
+    [
+     "YouTube"
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
+ },
+ "1b1578054d41+2": {
+  "fn": "mindstellar/shopclass",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "replace",
+    0,
+    5,
+    0,
+    3,
+    [
+     "<a href=\"https://github.com/mindstellar/shopclass-brand\">",
+     " ShopClass",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " Open-source, self-hosted listing CMS, by Mindstellar. ",
+     " Run classifieds, a job board, a property portal, a directory: any site built on listings."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    18,
+    7,
+    12,
+    [
+     " License: GPL v3",
+     " Tests",
+     " Latest release",
+     " PHP 8.2+",
+     " Stars"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    12,
+    13
+   ],
+   [
+    "replace",
+    19,
+    26,
+    13,
+    14,
+    [
+     "Ask DeepWiki"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    42,
+    14,
+    30
+   ],
+   [
+    "replace",
+    42,
+    43,
+    30,
+    31,
+    [
+     "**Coming from Osclass?** What happened to Osclass, and how to upgrade"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    47,
+    31,
+    35
+   ],
+   [
+    "replace",
+    47,
+    48,
+    35,
+    36,
+    [
+     "|Site|Listings are|Custom fields, for example|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    49,
+    36,
+    37
+   ],
+   [
+    "replace",
+    49,
+    56,
+    37,
+    44,
+    [
+     "|Classifieds|items for sale|condition, price, brand|",
+     "|Job board|job openings|salary, job type, company|",
+     "|Property portal|homes and rentals|rooms, rent or buy, area|",
+     "|Vehicle marketplace|cars and bikes|make, model, year, mileage|",
+     "|Business directory|local businesses|phone, opening hours, website|",
+     "|Services marketplace|tutors, trades, cleaners|rate, service area|",
+     "|Product catalogue|products|size, colour, stock|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    76,
+    44,
+    64
+   ],
+   [
+    "replace",
+    76,
+    77,
+    64,
+    65,
+    [
+     " `ctype`, `fileinfo`, and `posix`"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    86,
+    65,
+    74
+   ],
+   [
+    "replace",
+    86,
+    87,
+    74,
+    75,
+    [
+     "1. Download the latest package from the **Releases** page and unpack it into your web root (e.g. `public_html`)."
+    ]
+   ],
+   [
+    "equal",
+    87,
+    95,
+    75,
+    83
+   ],
+   [
+    "replace",
+    95,
+    96,
+    83,
+    84,
+    [
+     "Installer step 1: server requirements check"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    99,
+    84,
+    87
+   ],
+   [
+    "replace",
+    99,
+    100,
+    87,
+    88,
+    [
+     "Installer step 2: connect the database with a test-connection check"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    103,
+    88,
+    91
+   ],
+   [
+    "replace",
+    103,
+    104,
+    91,
+    92,
+    [
+     "Installer step 3: classifieds or shop, and sample data"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    92,
+    95
+   ],
+   [
+    "replace",
+    107,
+    108,
+    95,
+    96,
+    [
+     "Installer step 4: admin account and site details"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    113,
+    96,
+    101
+   ],
+   [
+    "replace",
+    113,
+    114,
+    101,
+    102,
+    [
+     "Installer done step, with admin credentials"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    128,
+    102,
+    116
+   ],
+   [
+    "replace",
+    128,
+    129,
+    116,
+    117,
+    [
+     "|Command|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    117,
+    118
+   ],
+   [
+    "replace",
+    130,
+    153,
+    118,
+    141,
+    [
+     "|`cron [--type=due\\|hourly\\|daily\\|weekly\\|all]`|Run the scheduled tasks that are due (alerts, cleanup, sitemap warm). A named type, or `all`, forces it.|",
+     "|`db:upgrade`|Run pending migrations after an update.|",
+     "|`db:doctor [--strict]`|Report where the database differs from what ShopClass declares, and whether the site is ready for strict SQL mode. Changes nothing.|",
+     "|`db:repair [--dry-run]`|Add missing tables, columns, indexes and foreign keys, and correct column types and defaults. `--dry-run` only reports.|",
+     "|`package:reconcile`|Install/refresh bundled plugins, themes and language files onto a persistent `oc-content`. A no-op outside a container image.|",
+     "|`cache:flush`|Flush the object cache.|",
+     "|`sitemap:warm`|Pre-generate the XML sitemap into the cache.|",
+     "|`user:create-admin --user= --email= [--password=] [--name=]`|Create an admin account. A password is generated and printed when `--password` is omitted.|",
+     "|`user:reset-password --user=\\|--email= [--password=]`|Reset an admin's password: the way back in when you're locked out.|",
+     "|`user:2fa-off --user=`|Turn off an admin's two-step sign-in, for one who lost their phone and backup codes.|",
+     "|`plugin:list`|List plugins with their enabled/disabled status, version, and folder.|",
+     "|`plugin:install --plugin=<folder>`|Install and enable a plugin whose folder is already in `oc-content/plugins`.|",
+     "|`plugin:activate --plugin=<folder>`|Enable an installed plugin (accepts the folder name or `folder/index.php`).|",
+     "|`plugin:deactivate --plugin=<folder>`|Disable an active plugin.|",
+     "|`theme:list`|List installed public themes and mark the active one.|",
+     "|`theme:activate --theme=<name>`|Set the active public theme.|",
+     "|`market:refresh [--type=plugin\\|theme]`|Refresh the cached plugin/theme catalog from the registry.|",
+     "|`market:search <query> [--type=plugin\\|theme]`|Search the catalog.|",
+     "|`market:info <slug> [--type=plugin\\|theme]`|Show catalog details for a package.|",
+     "|`market:install <slug> [--type=plugin\\|theme]`|Install a package from the catalog.|",
+     "|`market:update <slug>\\|--all [--type=plugin\\|theme]`|Update installed packages from the catalog.|",
+     "|`doctor`|Report on PHP version, extensions, database, writability, cron freshness, and cache. Exits non-zero if any check fails.|",
+     "|`version`|Print the installed version.|"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    219,
+    141,
+    207
+   ],
+   [
+    "replace",
+    219,
+    220,
+    207,
+    208,
+    [
+     "|Field|Value|"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    208,
+    209
+   ],
+   [
+    "replace",
+    221,
+    225,
+    209,
+    213,
+    [
+     "|Host|`mariadb`|",
+     "|Database|`shopclass`|",
+     "|User|`shopclass`|",
+     "|Password|`shopclass`|"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    229,
+    213,
+    217
+   ],
+   [
+    "replace",
+    229,
+    230,
+    217,
+    218,
+    [
+     "|Service|Address|"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    231,
+    218,
+    219
+   ],
+   [
+    "replace",
+    231,
+    235,
+    219,
+    223,
+    [
+     "|Site|http://localhost:8000|",
+     "|Mailhog inbox|http://localhost:8025|",
+     "|phpMyAdmin|http://localhost:8081 (root / `root`)|",
+     "|MariaDB (from host)|`127.0.0.1:3307`|"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    263,
+    223,
+    251
+   ],
+   [
+    "replace",
+    263,
+    264,
+    251,
+    252,
+    [
+     "|Variable|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    265,
+    252,
+    253
+   ],
+   [
+    "replace",
+    265,
+    269,
+    253,
+    257,
+    [
+     "|`DB_HOST` / `DB_NAME` / `DB_USER` / `DB_PASSWORD`|Database connection|",
+     "|`WEB_PATH`|Public base URL of the site|",
+     "|`OSC_ADMIN_USER` / `OSC_ADMIN_EMAIL` / `OSC_ADMIN_PASSWORD`|First admin account. Leave the password unset to have one generated and printed to the logs|",
+     "|`OSC_DISABLE_PACKAGE_INSTALLS`|Set to `1` to turn off installing/updating plugins and themes from the admin market and `oc-cli.php market:*`. Unset (the default) leaves them on|"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    297,
+    257,
+    285
+   ],
+   [
+    "replace",
+    297,
+    298,
+    285,
+    286,
+    [
+     "**shopclass-brand** repository."
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    286,
+    287
+   ],
+   [
+    "replace",
+    299,
+    300,
+    287,
+    288,
+    [
+     "|Role|Color|Hex|"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    288,
+    289
+   ],
+   [
+    "replace",
+    301,
+    306,
+    289,
+    294,
+    [
+     "|Deep Navy|dark / headings|`#0F2742`|",
+     "|Teal|brand / identity|`#12A6A0`|",
+     "|Slate Gray|neutral|`#435466`|",
+     "|Warm Off-White|surface|`#F7F5F1`|",
+     "|Coral|accent|`#FF6B4A`|"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    312,
+    294,
+    300
+   ],
+   [
+    "replace",
+    312,
+    314,
+    300,
+    302,
+    [
+     "**mindstellar.com/docs**: installing, configuring",
+     "and extending ShopClass. The pages are written in `docs/site/` and"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    316,
+    302,
+    304
+   ],
+   [
+    "replace",
+    316,
+    318,
+    304,
+    306,
+    [
+     "- Changelog: what changed in each release; also the source for the admin upgrade screen.",
+     "- Security policy: supported versions and how to report a vulnerability."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    321,
+    306,
+    309
+   ],
+   [
+    "replace",
+    321,
+    326,
+    309,
+    314,
+    [
+     "- Caching contract: how ShopClass drives a reverse-proxy/CDN cache: the cookie allowlist, the `Cache-Control` it emits, and the reference nginx micro-cache config.",
+     "- Page builder: the page-template registry and the widget-based page composition model.",
+     "- Custom fields: field inheritance down the category tree, reusable groups, conditional logic, and the field-type registry.",
+     "- Market: the GitHub-native plugin & theme ecosystem: the `shopclass-plugins` / `shopclass-themes` registries, the static catalog they publish, and how core browses, installs, and updates from it.",
+     "- Package spec: the contract a plugin or theme must satisfy to be listed in the market: header fields, compatibility, versioning, artwork, and security requirements."
+    ]
+   ],
+   [
+    "equal",
+    326,
+    330,
+    314,
+    318
+   ],
+   [
+    "replace",
+    330,
+    339,
+    318,
+    319,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    339,
+    340,
+    319,
+    320
+   ],
+   [
+    "replace",
+    340,
+    345,
+    320,
+    321,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    346,
+    321,
+    322
+   ],
+   [
+    "delete",
+    346,
+    347,
+    322,
+    322
+   ],
+   [
+    "equal",
+    347,
+    348,
+    322,
+    323
+   ],
+   [
+    "delete",
+    348,
+    352,
+    323,
+    323
+   ],
+   [
+    "equal",
+    352,
+    354,
+    323,
+    325
+   ],
+   [
+    "replace",
+    354,
+    360,
+    325,
+    331,
+    [
+     "- 🏠 Website · Live demo",
+     "- 🧭 Coming from Osclass",
+     "- 📦 Releases",
+     "- 🐛 Issues",
+     "- 💬 Discussions",
+     "- 🎨 Brand kit"
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

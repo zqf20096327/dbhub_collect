@@ -42128,5 +42128,729 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "b03e388783f6+2": {
+  "fn": "RealZimboGuy/gopherflow",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    9,
+    [
+     "CI",
+     "Lint",
+     "codecov",
+     "Go Reference",
+     "Go Version",
+     "Docker Image",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    12,
+    9,
+    12
+   ],
+   [
+    "replace",
+    12,
+    16,
+    12,
+    14,
+    [
+     " GopherFlow",
+     " A workflow advancing through its states, with the executed path highlighted on the generated diagram"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    14,
+    15
+   ],
+   [
+    "replace",
+    17,
+    18,
+    15,
+    16,
+    [
+     " The diagram is generated from the workflow definition. Blue marks the path this run actually took. "
+    ]
+   ],
+   [
+    "equal",
+    18,
+    34,
+    16,
+    32
+   ],
+   [
+    "replace",
+    34,
+    43,
+    32,
+    41,
+    [
+     "||**GopherFlow**|**Temporal (self-hosted)**|**Dagu**|**Hand-rolled cron + DB**|",
+     "|---------------------------|---------------------------|-----------------------------------------------------------------------------|-----------------------------|-------------------------|",
+     "|What you operate|your binary + a DB|frontend / history / matching / worker services, a DB, often Elasticsearch, plus your own workers|one binary + files on disk|your binary + a DB|",
+     "|How workflows are defined|Go structs and methods|Go / Java / TS / Python SDK, replay-deterministic code|YAML DAGs of commands|however you write them|",
+     "|Durable state, retry, resume|built in|built in|per-step retry and run history|you build it|",
+     "|Web console|built in|built in (separate UI service)|built in|you build it|",
+     "|Parent / child, parallel fan-out|yes|yes, plus signals, queries, timers, sagas|DAG deps and nested DAGs|you build it|",
+     "|What you have to learn|one Go interface|determinism, versioning, task queues|the YAML schema|nothing, until it grows|",
+     "|Scale ceiling|~19k workflows/min on one laptop + SQLite (measured)|very high, multi-cluster|single-node scheduler|whatever you build|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    62,
+    41,
+    60
+   ],
+   [
+    "delete",
+    62,
+    63,
+    60,
+    60
+   ],
+   [
+    "equal",
+    63,
+    74,
+    60,
+    71
+   ],
+   [
+    "replace",
+    74,
+    79,
+    71,
+    76,
+    [
+     " docker run -p 8080:8080 \\",
+     " -e GFLOW_DATABASE_TYPE=SQLLITE \\",
+     " -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \\",
+     " -v gflow-data:/data \\",
+     " juliangpurse/gopherflow:1.13.0"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    82,
+    76,
+    79
+   ],
+   [
+    "replace",
+    82,
+    84,
+    79,
+    81,
+    [
+     " Username : admin",
+     " Password : admin"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    101,
+    81,
+    98
+   ],
+   [
+    "replace",
+    101,
+    107,
+    98,
+    104,
+    [
+     " docker run -p 8080:8080 \\",
+     " -e GFLOW_DATABASE_TYPE=SQLLITE \\",
+     " -e GFLOW_DATABASE_SQLLITE_FILE_NAME=/data/gflow.db \\",
+     " -v \"$(pwd):/data\" \\",
+     " --user $(id -u):$(id -g) \\",
+     " juliangpurse/gopherflow:1.13.0"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    114,
+    104,
+    111
+   ],
+   [
+    "replace",
+    114,
+    115,
+    111,
+    112,
+    [
+     " docker compose up"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    125,
+    112,
+    122
+   ],
+   [
+    "replace",
+    125,
+    130,
+    122,
+    125,
+    [
+     "Dashboard: workflow counts by type and status",
+     "A single workflow with its action history",
+     "A workflow definition rendered as a flow diagram"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    133,
+    125,
+    128
+   ],
+   [
+    "replace",
+    133,
+    136,
+    128,
+    129,
+    [
+     "Executors page: live nodes, busy workers, throughput and problems, a runs-per-minute chart and a card per node"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    141,
+    129,
+    134
+   ],
+   [
+    "replace",
+    141,
+    143,
+    134,
+    136,
+    [
+     " throughput (a 5-minute average), and errors, retries, repairs and overdue",
+     " workflows over the last 15 minutes."
+    ]
+   ],
+   [
+    "equal",
+    143,
+    144,
+    136,
+    137
+   ],
+   [
+    "replace",
+    144,
+    145,
+    137,
+    138,
+    [
+     " the last 60 minutes, ending at the last complete minute."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    138,
+    139
+   ],
+   [
+    "replace",
+    146,
+    150,
+    139,
+    143,
+    [
+     " busy workers and queue depth as of the last heartbeat (plus the peak over the",
+     " last 2 minutes, since short runs finish between heartbeats), its own",
+     " 60-minute graph, and the workflows it is running right now, each linking to",
+     " its details."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    151,
+    143,
+    144
+   ],
+   [
+    "replace",
+    151,
+    153,
+    144,
+    146,
+    [
+     " heartbeating, collapsed into an expandable section with how long each ran",
+     " and how many runs it recorded within the retention period."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    165,
+    146,
+    158
+   ],
+   [
+    "replace",
+    165,
+    171,
+    158,
+    164,
+    [
+     "|Setting|Default|Meaning|",
+     "|---|---|---|",
+     "|`GFLOW_ENGINE_STATS_FLUSH_INTERVAL`|`60s`|How often each node writes an `executor_stats` row (a Go duration, `1s` to `60s`)|",
+     "|`GFLOW_ENGINE_STATS_RETENTION_DAYS`|`7`|How many days of `executor_stats` rows to keep|",
+     "|`EXECUTOR_NAME`|hostname|The name this node registers under|",
+     "|`GFLOW_MAINTENANCE_ENABLED`|`true`|Create the maintenance instance on start. When `false` nothing is created; an instance that already exists is left alone, so stop it from the console|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    199,
+    164,
+    192
+   ],
+   [
+    "replace",
+    199,
+    200,
+    192,
+    193,
+    [
+     " archived more than `deleteArchivedAfterDays` ago."
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    193,
+    194
+   ],
+   [
+    "replace",
+    201,
+    207,
+    194,
+    200,
+    [
+     " modified more than `archiveAfterDays` ago, moving the workflow and its",
+     " actions to the `workflow_archive` and `workflow_actions_archive` tables in",
+     " one transaction. A workflow that is still live is never archived, a parent",
+     " waits until its children are archived, and a child is kept while its parent",
+     " is still running. A workflow parked in a Manual state has status FINISHED",
+     " and is archived like any other."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    200,
+    201
+   ],
+   [
+    "replace",
+    208,
+    211,
+    201,
+    204,
+    [
+     " `maxActionsPerWorkflow` action rows loses its oldest rows. Trimmed rows are",
+     " deleted permanently, not archived. The limit is not hard: a workflow can",
+     " pass it between runs."
+    ]
+   ],
+   [
+    "equal",
+    211,
+    224,
+    204,
+    217
+   ],
+   [
+    "replace",
+    224,
+    231,
+    217,
+    224,
+    [
+     "|State variable|Default|Meaning|",
+     "|---|---|---|",
+     "|`archiveAfterDays`|`30`|Days a finished workflow rests before it is archived (`0` = off)|",
+     "|`deleteArchivedAfterDays`|`365`|Days an archived workflow is kept, counted from when it was archived (`0` = off)|",
+     "|`runIntervalMinutes`|`60`|Minutes between runs|",
+     "|`batchSize`|`500`|Workflows moved or deleted per transaction (at most 500)|",
+     "|`maxActionsPerWorkflow`|`1000`|Newest action rows kept per live workflow (`0` = off)|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    298,
+    224,
+    291
+   ],
+   [
+    "replace",
+    298,
+    300,
+    291,
+    293,
+    [
+     " state variables, restore archived workflows, manage users, and see the",
+     " Settings page."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    293,
+    294
+   ],
+   [
+    "replace",
+    301,
+    307,
+    294,
+    300,
+    [
+     " search (live and archive), workflow details with their actions and state",
+     " variables, definitions and executors. They cannot create a workflow, update a",
+     " state or state variable, restore an archived workflow, or see the Users and",
+     " Settings tabs. The console hides those controls, and the server refuses the",
+     " request regardless: the answer is `403` with `Forbidden: read-only user`.",
+     " `POST /api/workflows/search` is a read and works for a read-only user."
+    ]
+   ],
+   [
+    "equal",
+    307,
+    348,
+    300,
+    341
+   ],
+   [
+    "replace",
+    348,
+    351,
+    341,
+    344,
+    [
+     " stopped heartbeating and re-queues them. Tune with",
+     " `GFLOW_ENGINE_STUCK_WORKFLOWS_INTERVAL` (default `60s`) and",
+     " `GFLOW_ENGINE_STUCK_WORKFLOWS_REPAIR_AFTER_MINUTES` (default `5`)."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    352,
+    344,
+    345
+   ],
+   [
+    "replace",
+    352,
+    358,
+    345,
+    351,
+    [
+     " through a run, the row still names the node although nothing is running it.",
+     " Each node knows what it has in flight, so it releases any workflow it holds on",
+     " paper but is not running. Tune with `GFLOW_ENGINE_ORPHAN_WORKFLOWS_INTERVAL`",
+     " (default `60s`) and `GFLOW_ENGINE_ORPHAN_WORKFLOWS_RELEASE_AFTER` (default",
+     " `5m`, how long the row must be untouched). A long-running state is never",
+     " released by this check, however long it takes."
+    ]
+   ],
+   [
+    "equal",
+    358,
+    367,
+    351,
+    360
+   ],
+   [
+    "replace",
+    367,
+    368,
+    360,
+    361,
+    [
+     "syscall.SIGTERM)` as in the main function example. The"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    397,
+    361,
+    390
+   ],
+   [
+    "replace",
+    397,
+    398,
+    390,
+    391,
+    [
+     "- **API Key Authentication**: All endpoints use an `X-API-Key` header for authentication, check users tab in the web ui for the api key. A key carries the role of its user: see Users and roles"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    410,
+    391,
+    403
+   ],
+   [
+    "replace",
+    410,
+    411,
+    403,
+    404,
+    [
+     "10. **Signal Workflow** - `POST /api/workflows/{id}/signal` - Send a signal (`{\"name\": \"approve\", \"payload\": {\"approved\": \"yes\"}, \"state\": \"Approved\"}`) to a workflow; answers 202 with `{\"signalId\": ...}`. See Signals"
+    ]
+   ],
+   [
+    "equal",
+    411,
+    437,
+    404,
+    430
+   ],
+   [
+    "delete",
+    437,
+    438,
+    430,
+    430
+   ],
+   [
+    "equal",
+    438,
+    444,
+    430,
+    436
+   ],
+   [
+    "replace",
+    444,
+    451,
+    436,
+    443,
+    [
+     "|||",
+     "|---|---|",
+     "|Workflows completed|20,000|",
+     "|State transitions|140,000|",
+     "|Wall time|63.3 s|",
+     "|**Throughput**|**~19,000 workflows/min** (316/sec)|",
+     "||**~2,200 state transitions/sec**|"
+    ]
+   ],
+   [
+    "equal",
+    451,
+    464,
+    443,
+    456
+   ],
+   [
+    "replace",
+    464,
+    465,
+    456,
+    457,
+    [
+     "The harness is `test/benchmark/throughput_test.go`."
+    ]
+   ],
+   [
+    "equal",
+    465,
+    480,
+    457,
+    472
+   ],
+   [
+    "replace",
+    480,
+    481,
+    472,
+    473,
+    [
+     "refer to the example application: https://github.com/RealZimboGuy/gopherflow-examples"
+    ]
+   ],
+   [
+    "equal",
+    481,
+    484,
+    473,
+    476
+   ],
+   [
+    "replace",
+    484,
+    485,
+    476,
+    477,
+    [
+     " go get github.com/RealZimboGuy/gopherflow@v1.13.0"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    498,
+    477,
+    490
+   ],
+   [
+    "replace",
+    498,
+    506,
+    490,
+    491,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    506,
+    517,
+    491,
+    502
+   ],
+   [
+    "replace",
+    517,
+    614,
+    502,
+    503,
+    [
+     "…（97 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    614,
+    625,
+    503,
+    514
+   ],
+   [
+    "replace",
+    625,
+    660,
+    514,
+    515,
+    [
+     "…（35 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    660,
+    673,
+    515,
+    528
+   ],
+   [
+    "replace",
+    673,
+    682,
+    528,
+    529,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    682,
+    705,
+    529,
+    552
+   ],
+   [
+    "replace",
+    705,
+    706,
+    552,
+    553,
+    [
+     " first, so a later signal wins over an earlier one;"
+    ]
+   ],
+   [
+    "equal",
+    706,
+    738,
+    553,
+    585
+   ],
+   [
+    "replace",
+    738,
+    753,
+    585,
+    586,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    753,
+    777,
+    586,
+    610
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

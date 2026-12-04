@@ -3665,5 +3665,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "df1408ecb902": {
+  "identity": {
+   "one_liner": "面向 Docker 部署 Vaultwarden 的交互式备份恢复工具，用 age 加密并支持 systemd 定时",
+   "review": "vaultwarden-backup-manager 是针对 Ubuntu/Debian 上 Docker 部署的 Vaultwarden（SQLite）实例的备份与恢复工具。它通过克隆仓库后运行 run.sh 启动交互式菜单，自动发现容器及其 /data 挂载路径，用 age 公钥加密完整数据目录，备份带 SHA256 校验和签名，可同步到独立 GitHub 私有仓库或 WebDAV 目录，并由 systemd timer 定时执行。恢复前会先加密保存回滚快照并验证 SQLite 完整性。限制：仅支持 SQLite 数据库、容器内 /data 布局和 systemd 系统，不支持 MySQL/PostgreSQL、Podman 或非 Docker 安装，GitHub 单文件默认限 90 MiB。",
+   "highlights": [
+    "使用 age 公钥加密完整 /data 目录，备份附 SHA256 校验文件与 .sha256.sig 签名，恢复前验签并执行 SQLite PRAGMA quick_check",
+    "支持 GitHub 私有仓库和 WebDAV 两种异地目标，共用一次快照，上传后进行远端核验（GitHub 比较提交 ID，WebDAV 回读比较 SHA256）",
+    "由 systemd timer 定时执行（默认每天 05:20，Persistent=true 补执行），支持 Telegram/ntfy/Webhook 通知、logrotate 日志轮转与阶段级耗时记录"
+   ],
+   "use_cases": [
+    "为 VPS 上 Docker 部署的 Vaultwarden（SQLite）实例建立定时加密备份并同步到 GitHub 私有仓库或 WebDAV",
+    "从本地、GitHub 或 WebDAV 恢复历史备份，或在 /dev/shm tmpfs 中解密演练验证备份可用性而不触碰生产数据",
+    "在升级 Vaultwarden 前自动执行备份并核验远端数据，作为灾难恢复流程的一部分"
+   ]
+  },
+  "sha": "df1408ecb902",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02487472ff9f": {
+  "identity": {
+   "one_liner": "扩展 SQLite 的 SQL 数据科学库，内置统计函数与 LightGBM 机器学习",
+   "review": "sqlmath 是一个基于 SQLite 的扩展发行版，在 SQL 中提供 20+ 内置函数（数学、统计、数组、日期、压缩、哈希）并嵌入 LightGBM，可在 SQL 语句内完成模型训练（LGBM_TRAINFROMTABLE 聚合函数）与预测。提供 Python（pip）、Node.js（npm）和浏览器 WebAssembly 三种运行方式，零外部依赖、单文件部署。注意部分窗口函数要求帧以 CURRENT ROW 结尾，Python 端需先调用 lgbm_dlopen()。",
+   "highlights": [
+    "提供 20+ 内置 SQL 函数，覆盖数学、统计聚合、数组、日期整数转换、gzip 压缩、SHA-256 哈希",
+    "嵌入 LightGBM，支持在 SQL 中以聚合函数训练模型并以窗口函数逐行预测",
+    "支持 Python、Node.js 与浏览器（WebAssembly）三种平台运行，无外部依赖"
+   ],
+   "use_cases": [
+    "数据已在 SQLite 中、需在库内完成统计与机器学习训练/推理的场景",
+    "金融数据分析与嵌入式 ML 流水线，避免数据在 SQL 与 Python 之间搬运",
+    "浏览器内数据分析（WASM 版本，可在网页中直接运行 SQL 统计与 ML）"
+   ]
+  },
+  "sha": "02487472ff9f",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

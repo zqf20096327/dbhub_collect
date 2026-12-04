@@ -3850,5 +3850,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "332f185b0a02": {
+  "identity": {
+   "one_liner": "用于 PostgreSQL 内部统计时序分析与可视化的扩展+工具组合",
+   "review": "pg_statviz 由 PostgreSQL 扩展和 Python 可视化工具两部分组成：扩展通过 pgstatviz.snapshot() 采集数据库累积与动态统计快照，工具基于 pandas 与 Matplotlib 对指定时间范围的快照生成图表，覆盖连接数、锁、WAL、I/O、等待事件等 17 个模块。需超级用户或 pg_monitor 角色权限，工具要求 Python 3.11+，支持 PostgreSQL 19 及更早版本，可用 cron 定时采集。",
+   "highlights": [
+    "扩展提供 pgstatviz.snapshot() 函数采集统计快照，快照可按时间条件删除或整体清空",
+    "可视化工具包含 blocking、conn、io、lock、repl、wait、wal、xact 等 17 个分析模块，支持 ISO 8601 日期范围参数，并借助 pandas 重采样绘制大量数据点",
+    "可选 --ai 模式支持 Claude、Gemini、OpenAI 兼容端点及 Ollama 本地模型，生成含图表解读的 HTML 报告"
+   ],
+   "use_cases": [
+    "对 PostgreSQL 实例的连接数、锁等待、WAL 生成、I/O 等指标进行随时间变化的追踪与可视化",
+    "通过 cron 等调度器周期性采集统计快照，留存历史数据供后续分析",
+    "配合性能调优与故障排查工作，查看选定时间范围内的统计图表"
+   ]
+  },
+  "sha": "332f185b0a02",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9834522b8f9": {
+  "identity": {
+   "one_liner": "面向 Ruby/Rails 的异步优先搜索抽象层，支持多后端适配",
+   "review": "Noiseless 是一个 Rails gem，为应用提供统一的搜索抽象层，支持 OpenSearch、Elasticsearch、Typesense 和 PostgreSQL 四种后端适配器。基于 Ruby 4.0+ 的 fiber 调度器实现非阻塞 I/O，所有 execute 调用返回 Async::Task。提供链式 DSL、HTTP/2 连接池、记录加载、分页和多搜索能力。要求 Ruby >= 4.0 且 Rails >= 8.1。",
+   "highlights": [
+    "提供链式 DSL 查询构建器，带运行时校验；搜索结果默认返回，也可通过 record_class 配置加载 ActiveRecord 记录",
+    "execute 调用返回 Async::Task，支持在单个 Async 块内并发执行多个独立搜索；提供 execute_sync 便捷方法",
+    "PostgreSQL 后端提供 Noiseless::TextMatch，可在已有 relation 上应用 match SQL，包含 contains/folded/fuzzy 三种匹配模式，支持配合 unaccent 包装函数和 gin 索引使用"
+   ],
+   "use_cases": [
+    "Rails 应用需要接入 OpenSearch、Elasticsearch、Typesense 或 PostgreSQL 作为全文搜索后端",
+    "需要在异步上下文中并发执行多个搜索查询，或对现有 ActiveRecord relation 做文本匹配过滤（含忽略大小写、重音和错拼容错）",
+    "需要通过 VCR cassette 录制方式对搜索功能进行测试的项目"
+   ]
+  },
+  "sha": "a9834522b8f9",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

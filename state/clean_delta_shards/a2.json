@@ -40947,5 +40947,226 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "85d3bd657fb5+2": {
+  "fn": "RobbsLuo/Coding2API",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    6,
+    2,
+    6,
+    [
+     "CI",
+     "Release",
+     "License: MIT",
+     "Image"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    28,
+    6,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "协议层（私有信封、签名、门禁伪装）见 `TECHNICAL.md`。"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    34,
+    29,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "|凭证管理：池概况与渠道分组|用量统计：请求 / token / 成本|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    35,
+    36
+   ],
+   [
+    "replace",
+    36,
+    43,
+    36,
+    43,
+    [
+     "|凭证管理|用量统计|",
+     "|**Playground：模型 × 渠道与倍率**|**模型列表：OpenRouter 刊例价与能力分**|",
+     "|Playground|模型列表|",
+     "|**上游状态：区分上游故障与本服务问题**|**API Key：客户端接入说明与配额**|",
+     "|上游状态|API Key|",
+     "|**用户管理：三角色与一次性激活**|**审计日志：登录成败都留痕**|",
+     "|用户管理|审计日志|"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    48,
+    43,
+    48
+   ],
+   [
+    "replace",
+    48,
+    49,
+    48,
+    49,
+    [
+     "前置：**Linux 或 macOS**（Windows 用 WSL2 / Docker，见「部署注意」）、Python 3.12+、uv、Node.js 24+、pnpm 10+（仅前端构建）。"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    78,
+    49,
+    78
+   ],
+   [
+    "replace",
+    78,
+    79,
+    78,
+    79,
+    [
+     "共享挂载上放 SQLite 会损坏库（反复 `database disk image is malformed`，最严重时主库头被清零）。详见「部署注意」。"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    79,
+    80
+   ],
+   [
+    "replace",
+    80,
+    81,
+    80,
+    81,
+    [
+     "拉镜像：`docker compose pull`（或 `docker pull ghcr.io/robbsluo/coding2api:v0.15.1`）。tag `v*` 推 main → `.github/workflows/publish.yml` → 发 `<tag>` + `:latest`。有公网 IP 的 VPS 要 https → 见「公网部署」。"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    86,
+    81,
+    86
+   ],
+   [
+    "replace",
+    86,
+    87,
+    86,
+    87,
+    [
+     "|角色|能做什么|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    87,
+    88
+   ],
+   [
+    "replace",
+    88,
+    91,
+    88,
+    91,
+    [
+     "|`admin`|用户管理、任务与配置、凭证读写、全部统计、审计日志、服务端日志、上游状态、模型列表|",
+     "|`operator`|凭证读写（导入 / 删除 / 启停 / 签到 / 成长 / 切换账号）、全部统计、上游状态、模型列表|",
+     "|`viewer`|只读：仪表盘、凭证列表、统计、Playground|"
+    ]
+   ],
+   [
+    "equal",
+    91,
+    115,
+    91,
+    115
+   ],
+   [
+    "replace",
+    115,
+    118,
+    115,
+    118,
+    [
+     " - **脱敏是硬前提**：每行发出前过白名单；命中 `token` / `secret` / `authorization` / `cookie` / `password` / `api_key`、`sk-…` 形状或 `Bearer <值>` → 整行丢弃。",
+     " - 内存缓冲 `LOG_BUFFER_LINES`（默认 500，可热更，`0` 关整页）；**落库** `LOG_PERSIST_LINES`（默认 2000，可热更）写 SQLite `log_events` 环形表，重启后可回看，支持 `?request_id=` / `?since=<epoch>` / `?level=ERROR`。容量按最近 N 行裁剪。写库失败只告警一次，不上抛。",
+     " - 单行 ≤4000 字符；带 `seq` / 时间 / 级别 / logger / `request_id`。点行尾 `#前8位` 即按该 request_id 过滤（一次请求的换号 / 冷却 / 降级都同 ID）；`X-Request-ID` 可直接粘进关键字框。订阅者上限 4，超出 429。"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    122,
+    118,
+    122
+   ],
+   [
+    "replace",
+    122,
+    129,
+    122,
+    129,
+    [
+     " - **CodeBuddy**（含国际）：设备码登录，或粘 `{\"token\":\"...\"}`。",
+     " - **TRAE**：粘凭证 JSON（`accessToken`/`uid`/`refreshToken`）或回调链接（`apiHost` 只收官方地址）。",
+     " - **Qoder / CodeArts**：设备码 / OAuth2 授权码登录（CodeArts 授权后把打不开的本地回调链接粘回页面）。",
+     " - **OfficeAce**：点「登录 OfficeAce」走华为云授权（回调由云端承接）。",
+     " - **小浣熊 / 灵犀**：无登录按钮，只能粘网页会话凭据（小浣熊 `{\"access_token\":\"<xhx_token>\"}`，灵犀整段 Cookie 或裸 `wps_sid`）。",
+     " - **通用粘法**：「JSON 导入」接受整段 Cookie，或 DevTools → Network → 右键请求 → **Copy as cURL (bash)**（HttpOnly cookie 也能拿到）；有明确特征（`wps_sid` / `xhx_token` / TRAE 字段 / AK·SK）时自动识别渠道并记住。",
+     " - **OpenCode Zen / Kilo**：无需添加，启动自动出虚拟凭证（删了可在同面板补回）；Zen 已充值时可在同面板粘贴 Console API Key 切付费档。"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    154,
+    129,
+    154
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

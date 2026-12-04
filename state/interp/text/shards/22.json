@@ -3628,5 +3628,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1edf67a08797": {
+  "identity": {
+   "one_liner": "Rust 编写的 schemafull 存储引擎，通过 PostgreSQL 线协议提供服务。",
+   "review": "RasterizedDB 是用 Rust 从零编写的 schema-full 数据库，实现 PostgreSQL v3 线协议，psql、驱动和 ORM 可直接连接。其事务采用 MVCC 并配合 WAL 保证崩溃安全，行扫描使用位切片 SIMD 过滤索引而非 B-tree。提供 Linux/Windows、x86-64/ARM64 的预编译包、Docker 镜像和 Arch 包，x86-64 版本要求支持 AVX2 的 CPU。",
+   "highlights": [
+    "实现 PostgreSQL、MySQL/MariaDB、SQL Server (TDS) 线协议和原生协议，多种协议可同时运行于同一数据库和角色目录",
+    "支持 MVCC 事务（READ COMMITTED / REPEATABLE READ、savepoint）、write-ahead log、后台 VACUUM 空间回收，以及多主复制、S3 备份/时间点恢复和数据库分支",
+    "支持 40 种 PostgreSQL 类型（含区间、几何、范围类型），提供 JSON 路径索引、按表的对象存储放置和 Redis 兼容 KV 存储；多数子系统为可选 Cargo feature"
+   ],
+   "use_cases": [
+    "使用现有 PostgreSQL 客户端、驱动或 ORM 的应用接入该存储引擎",
+    "需要通过 psql 之外的 MySQL 或 SQL Server 协议访问同一数据库的环境",
+    "需要分支、快照与时间点恢复等数据管理操作的场景"
+   ]
+  },
+  "sha": "1edf67a08797",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3583b47cc499": {
+  "identity": {
+   "one_liner": "分布式 AI 工作负载编排控制面，以限时租约保证任务单持有者",
+   "review": "AetherGrid 是一个开源的分布式 AI 工作负载编排控制面，用于将任务按资源需求调度到自有计算节点，并管理排队、运行、重试、取消等完整生命周期。技术栈为 Python、FastAPI、PostgreSQL、React 与 Docker，采用 DDD 架构并附有编号 ADR 记录设计决策。面向需要审计与多租户隔离的平台与基础设施团队；README 注明在线演示仍在开发中，尚未上线。",
+   "highlights": [
+    "通过限时租约实现任务独占持有，释放与结果上报按租约身份校验，过期持有者无法操作已易主的任务",
+    "租户隔离在数据库层强制执行，每条记录必须携带租户标识，读取按调用方租户限定范围",
+    "除根路径与健康探针外所有路由均需 API Key，部分权限需显式 scope；包含调解循环以恢复死掉的 worker 与过期租约留下的不一致状态"
+   ],
+   "use_cases": [
+    "单个集群服务多个团队或客户，各租户数据相互隔离",
+    "需要从节点掉线、worker 重启等故障中自动恢复任务归属的场景",
+    "以 ADR 决策记录与 CI 测试支撑风险审计与签核流程的团队"
+   ]
+  },
+  "sha": "3583b47cc499",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

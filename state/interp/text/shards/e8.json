@@ -3395,5 +3395,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ee6df8344926": {
+  "identity": {
+   "one_liner": "Rust 编写的 MySQL 兼容数据库，面向 HTAP 混合负载并内置向量与全文检索。",
+   "review": "MyDB 是用 Rust 实现的通用数据库，面向需要在同一业务数据上混合事务读写与分析查询的场景，通过 MySQL 协议兼容现有客户端与 JDBC 驱动，并提供 REST、MCP 接口、向量检索与 SQL 内模型调用。当前 1.0.6 为公开预览版，适用于功能验证与受控环境评估；默认端口 8738，初始 root 账户仅接受本地连接。",
+   "highlights": [
+    "兼容 MySQL 客户端、JDBC 驱动与 ROW/FULL binlog 集成，并原生提供 REST 和 MCP 接口",
+    "默认启用自动 Zone Maps，可在无手工索引的情况下跳过不匹配谓词的数据块",
+    "原生支持全文与向量检索、RRF 混合检索及 SQL 模型调用"
+   ],
+   "use_cases": [
+    "需要在同一数据集上同时运行事务读写与分析查询的应用",
+    "为 AI agent 提供向量检索、混合检索与 SQL 模型调用的数据接入层",
+    "复用现有 MySQL 客户端和驱动并接入 binlog 的数据管道集成"
+   ]
+  },
+  "sha": "ee6df8344926",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65ec0a5e86bc": {
+  "identity": {
+   "one_liner": "自托管的Škoda车辆行程追踪、充电记录与远程控制应用",
+   "review": "Škoda Mate 是一个自托管应用，用于 Škoda 车辆的行程追踪、充电记录和远程控制。它通过 MyŠkoda 应用生成的 API 密钥连接 Škoda 官方公开 API，无需输入账号密码，数据存储在本地 SQLite 数据库中。行程和充电记录由轮询读数推导而来（API 不提供历史数据），支持 Docker、Unraid、DDEV 和裸主机部署。仅限个人使用，因为 Škoda 的 API 授权不覆盖商业用途。",
+   "highlights": [
+    "使用 MyŠkoda 应用生成的 API 密钥认证官方公开 API，无需账号密码",
+    "行程、充电、电量、油耗、统计、地图、地点、远程控制等功能页面，按动力类型（纯电/插混/油车等）自动显示对应内容",
+    "支持 MQTT Discovery 接入 Home Assistant、签名 Webhook、JSON API、CSV 导出/导入、演示模式，界面含 15 种语言"
+   ],
+   "use_cases": [
+    "Škoda 车主想本地保存长期的行程、充电和成本历史记录",
+    "通过 Home Assistant/MQTT 集成车辆状态或远程控制充电与空调",
+    "将 MyŠkoda 应用的行程 CSV 导入并按日期保留电价/油价记录以核算成本"
+   ]
+  },
+  "sha": "65ec0a5e86bc",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fecfaf502219": {
+  "identity": {
+   "one_liner": "Rust 原生数据库客户端，含 GPU 渲染桌面应用、CLI 与默认只读的 MCP 服务器",
+   "review": "Dbento 是一个用 Rust 编写的开源数据库客户端，以 GPU 渲染、不含 webview，提供桌面应用、命令行和 MCP 服务器三种形态，连接 Postgres、SQLite、libSQL、MySQL、SQL Server、DuckDB、MongoDB、SurrealDB、Redis、DynamoDB 并只读浏览 S3。工作区为文件夹，连接写在 dbento.toml，保存查询为纯文本文件便于 git 审查；只读由数据库自身强制而非客户端判断；MCP 的写操作需在桌面应用中逐条人工批准。",
+   "highlights": [
+    "支持 10 类数据库引擎与 S3 兼容对象存储，各以其自身查询语言访问（SQL、mongosh 子集、SurrealQL、Redis 命令、PartiQL）",
+    "只读连接由数据库引擎自身打开为只读；MCP 服务器默认只读，写操作须在桌面应用中人工批准且批准随连接变更失效",
+    "结果流入虚拟化表格并流式加载，提供模式感知补全、EXPLAIN/EXPLAIN ANALYZE、表格单元格编辑（暂存后单事务提交或回滚）"
+   ],
+   "use_cases": [
+    "需要在同一工具中浏览 SQL 与 NoSQL 多种数据库及 S3 对象存储的开发团队",
+    "让 AI 客户端通过 MCP 只读查询数据库、写操作由人工逐条审批的接入场景",
+    "将连接配置与保存查询纳入 git 进行团队审查的工作流"
+   ]
+  },
+  "sha": "fecfaf502219",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

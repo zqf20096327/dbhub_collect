@@ -3393,5 +3393,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8000d63b6322": {
+  "identity": {
+   "one_liner": "面向 AI 代理的开源密钥保管库，网关在请求出口附加密钥",
+   "review": "OneCLI 是一个密钥保管与网关系统：用户把 API/LLM 密钥存入 vault，代理发出的无密钥请求经网关按条目权限附加密钥后转发，代理本身不接触密钥值。面向运行 AI 编码或自动化代理的团队与个人。部署方式包括 OneCLI Cloud（每月 5000 免费额度）与自托管（Docker、Helm/Kubernetes），核心组件由 Rust 网关、TypeScript API 服务与 Next.js 仪表盘构成，采用 Apache-2.0 许可。",
+   "highlights": [
+    "网关按条目权限在请求出口附加密钥，密钥值对代理不可见，写入后无任何 API 路由可读取（write-only），静态存储采用 AES-256-GCM",
+    "支持约 75 个应用的连接（多数经 OAuth 登录）、任意 API/LLM 密钥及 Postgres，并可按需从 Bitwarden 或 1Password 取密钥而不存入 OneCLI",
+    "条目级权限分三档：始终允许、需审批（等待最长 3 分钟，无人响应则不发送）、拒绝；新条目默认始终允许"
+   ],
+   "use_cases": [
+    "为团队中运行于 Docker 或 Linux 的 AI 代理统一托管 GitHub、Stripe、OpenAI 等凭证，避免密钥散落多个 .env 文件",
+    "对高风险操作（如创建 PR、删除分支）设置人工审批或阻止，网关在无法判定请求是否被允许时默认不发送",
+    "自托管部署（Docker 或 Helm/Kubernetes）或使用托管云版，按 vault 隔离代理可访问的密钥与工具范围"
+   ]
+  },
+  "sha": "8000d63b6322",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e11d6b101108": {
+  "identity": {
+   "one_liner": "ClickHouse 数据库备份工具，支持备份到 S3 兼容存储并恢复数据",
+   "review": "ch-backup 是一个用 Python 编写的 ClickHouse 备份工具，可将 MergeTree 系列表备份到 S3 兼容存储，并在原始数据损坏时恢复。它默认启用 part 级别的去重，支持失败部分的重试与断点恢复，并能将表 schema 适配到无云存储的目标服务器。通过 make build 生成 wheel 包后用 pip 或 uv tool install 安装。",
+   "highlights": [
+    "仅备份 MergeTree 引擎系列的表，可在不关闭服务器的情况下获得一致性数据快照",
+    "默认支持 part 级别去重，并可设置起始时间排除较早备份参与去重",
+    "恢复过程支持 --keep-going 继续处理其他 part、失败部分标记为 invalid 并在下次调用时重试"
+   ],
+   "use_cases": [
+    "需要将 ClickHouse 数据备份到 S3 兼容对象存储的运维场景",
+    "原始数据损坏后从备份恢复表数据的故障恢复场景",
+    "目标服务器无对应云存储时，通过 schema 适配将副本表恢复到本地磁盘的迁移场景"
+   ]
+  },
+  "sha": "e11d6b101108",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

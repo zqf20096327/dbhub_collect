@@ -3653,5 +3653,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6612d9bd8c08": {
+  "identity": {
+   "one_liner": "Rust 实现的 DefraDB，点对点文档数据库，基于内容寻址 CRDT 与 GraphQL。",
+   "review": "该项目用 Rust 重写 DefraDB，提供 CLI、HTTP API 与 GraphQL 查询引擎，兼容 Go DefraDB v1.0.0-rc1。底层统一使用纯 Rust 的 LSM-tree 存储引擎 Regolith，可运行在服务器、嵌入式设备和浏览器（WASM）。P2P 复制采用 pinc 协议，Go 节点无法互通，这是使用时需注意的限制。适合需要在边缘或浏览器环境嵌入文档数据库的开发者。",
+   "highlights": [
+    "提供 GraphQL 查询引擎，覆盖查询、变更、订阅、聚合与 explain，通过 defradb 测试套件",
+    "通过 pinc 进行 P2P 复制，支持 QUIC 直连和经由 hub 的主题（defradb hub）",
+    "存储引擎为纯 Rust ACID LSM-tree 的 Regolith，读取与扫描采用流式处理，内存受限于当前页"
+   ],
+   "use_cases": [
+    "在边缘设备、浏览器（WASM）或服务器上嵌入运行文档数据库",
+    "需要 P2P 复制、访问控制（Zanzibar/vera）或可搜索加密索引的应用",
+    "通过 FFI 静态库（defra.h）将数据库嵌入 Go 等其他语言，或用 Postgres 客户端连接（实验性）"
+   ]
+  },
+  "sha": "6612d9bd8c08",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e6b2aa3b000": {
+  "identity": {
+   "one_liner": "单二进制原生数据库 GUI，支持多种 SQL 引擎与 Redis、MongoDB 客户端",
+   "review": "DGopher 是用 Go 编写的开源数据库客户端，在 Linux、macOS 和 Windows 上运行，不依赖 Electron 或 webview。它连接 PostgreSQL、MySQL、SQL Server、Oracle、ClickHouse、SQLite、DuckDB、Redis 和 MongoDB，并提供查询编辑、执行计划、仪表盘、ER 图与数据导入导出。项目提供生产连接保护机制和审计日志，尚未发布 1.0，README 中列有已知限制。",
+   "highlights": [
+    "单个 Go 二进制文件，内置全部驱动和 DuckDB，支持 Linux（amd64/arm64）、macOS 和 Windows",
+    "提供生产连接安全模型：写入前确认、破坏性语句需输入连接名、事务手动提交，并记录防篡改审计日志",
+    "编辑器提供目录补全、执行计划（树形/火焰图）、图表仪表盘、Notebook 单元格、ER 图编辑及 CSV/JSON/Parquet/Excel/XML 等格式导入导出"
+   ],
+   "use_cases": [
+    "需要在同一应用中访问多种数据库引擎（含 Redis、MongoDB）的开发者或 DBA",
+    "需要生产库写入确认、只读连接和操作审计记录的团队环境",
+    "想用 DuckDB 直接查询本地 CSV、Parquet 或 JSON 文件的场景"
+   ]
+  },
+  "sha": "2e6b2aa3b000",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

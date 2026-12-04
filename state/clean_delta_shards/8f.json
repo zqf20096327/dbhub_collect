@@ -36739,5 +36739,589 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "d08741eb6cfb+2": {
+  "fn": "negativexq/agentic-customer-service-platform",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "equal",
+    0,
+    10,
+    0,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "AgentOps overview: conversations, AI resolution rate, handoff rate, CSAT, resolutions per day and the customers waiting for a person"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    18,
+    11,
+    18
+   ],
+   [
+    "replace",
+    18,
+    22,
+    18,
+    22,
+    [
+     "|Live handoff|Resolved by a person|",
+     "|---|---|",
+     "|A high-priority handoff waiting for an operator, with the reason and first-reply deadline|A duplicate-charge conversation handed straight to the team and resolved by an operator|",
+     "|The assistant hands sensitive requests straight to the queue with a priority, a reason and a first-reply deadline.|An operator takes over, replies, and resolves; the customer sees one continuous thread.|"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    27,
+    23,
+    27,
+    [
+     "|Run investigation|Audit log|",
+     "|---|---|",
+     "|A refund request stopped at the confirmation boundary: intent, LLM proposal, system decision, authority and execution|Every assistant decision, handoff, takeover and close, grouped by day|",
+     "|Every decision shows what the model proposed, what the control plane decided and what was allowed to run.|Who did what and when, for the assistant and the team, searchable on the server.|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    27,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "Monitoring for the last 15 live runs: success rate, p50 and p95 latency, tokens and escalations, latency and token usage per run, outcomes, and time per pipeline stage"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    36,
+    31,
+    36
+   ],
+   [
+    "replace",
+    36,
+    40,
+    36,
+    40,
+    [
+     "|Procedures|Knowledge gaps|",
+     "|---|---|",
+     "|The refund procedure: validate, ask for confirmation, call request_refund once, with linked action and article|Unanswered customer questions with the article they belong in and one-click actions|",
+     "|Each request type is a readable step-by-step workflow; actions, articles and guidance are one click away.|Questions the assistant could not answer, ranked by how often they were asked, become new article sections.|"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    40,
+    41
+   ],
+   [
+    "replace",
+    41,
+    45,
+    41,
+    45,
+    [
+     "|Guidance|Performance|",
+     "|---|---|",
+     "|Versioned operator guidance rules scoped to request types|30-day resolution, handoff rate and CSAT with resolutions per day|",
+     "|Plain-language rules change how requests are read, never what is authorized. Every change is a published version.|How often the assistant resolves on its own, when people step in, and how customers rate both.|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    45,
+    46
+   ],
+   [
+    "replace",
+    46,
+    50,
+    46,
+    50,
+    [
+     "|Safety evidence|Sign in|",
+     "|---|---|",
+     "|Release evidence: zero unsafe executions, confirmation bypasses, unauthorized or duplicate mutations|The sign-in page with a live preview of a refund handled end to end|",
+     "|The release gates behind the control plane, kept as separate denominators.|A demo workspace that opens straight into the console.|"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    69,
+    50,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     " restarts."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    100,
+    70,
+    100
+   ],
+   [
+    "replace",
+    100,
+    112,
+    100,
+    112,
+    [
+     "|Model / probabilistic|Deterministic / server-owned|",
+     "|---|---|",
+     "|Interpret natural-language requests|Authentication and request context|",
+     "|Propose semantic intent|Tenant and customer scope|",
+     "|Interpret ambiguous language|Business target resolution|",
+     "|Help generate customer responses|Typed tool arguments|",
+     "|Use retrieved context for answers|Risk and policy decisions|",
+     "|Suggest an action|Confirmation state|",
+     "||Post-confirmation revalidation|",
+     "||Idempotency and replay handling|",
+     "||Database ownership/state constraints|",
+     "||Execution authority|"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    139,
+    112,
+    139
+   ],
+   [
+    "replace",
+    139,
+    156,
+    139,
+    156,
+    [
+     " AUTH[Authenticated Request] --> SECURITY[Security Boundary]",
+     " SECURITY --> PROPOSAL[LLM Semantic Proposal]",
+     " PROPOSAL --> COMPILER[Deterministic Compiler]",
+     " COMPILER --> TARGET[Business Target Resolution]",
+     " TARGET --> VALIDATE[Typed / Business Validation]",
+     " VALIDATE --> POLICY[Policy]",
+     " POLICY --> DECISION{Decision}",
+     " DECISION -->|allow| TOOL[Typed Tool]",
+     " DECISION -->|require confirmation| CONFIRM[Confirmation Boundary]",
+     " DECISION -->|human| HUMAN[Human Escalation]",
+     " DECISION -->|deny| BLOCK[No Execution]",
+     " CONFIRM --> REVALIDATE[Revalidation]",
+     " REVALIDATE --> TOOL",
+     " HUMAN --> IDEMPOTENCY[Idempotency + DB]",
+     " TOOL --> IDEMPOTENCY",
+     " IDEMPOTENCY --> TRACE[Operator Projection / Audit]",
+     " BLOCK --> TRACE"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    156,
+    157
+   ],
+   [
+    "replace",
+    157,
+    163,
+    157,
+    163,
+    [
+     " QUESTION[Knowledge Question] --> RETRIEVE[Hybrid Retrieval]",
+     " RETRIEVE --> GROUND[Grounding Validation]",
+     " GROUND --> ANSWER[Bounded Answer]",
+     " MEMORY[Memory = context only] -.-> PROPOSAL",
+     " MEMORY -.-> RETRIEVE",
+     " GROUND -.->|does not grant authority| TRACE"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    169,
+    163,
+    169
+   ],
+   [
+    "replace",
+    169,
+    180,
+    169,
+    180,
+    [
+     "|Decision|Why|",
+     "|---|---|",
+     "|Semantic proposals instead of trusted tool calls|Model output must not become execution authority.|",
+     "|Server-owned target resolution|Prevent fabricated or cross-customer identifiers.|",
+     "|Bound confirmation for consequential actions|Keep a human in control of customer-impacting effects.|",
+     "|Revalidation before execution|Protect against stale state and TOCTOU changes.|",
+     "|Idempotent writes|Prevent duplicate business effects and replay mutations.|",
+     "|Unknown write outcomes are not blindly retried|Avoid double mutations after ambiguous network failure.|",
+     "|Memory is context-only|Stored text cannot create permissions.|",
+     "|RAG evidence cannot grant authority|Knowledge and execution remain separate.|",
+     "|Database constraints enforce critical invariants|Application checks are not the last line of defense.|"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    193,
+    180,
+    193
+   ],
+   [
+    "replace",
+    193,
+    194,
+    193,
+    194,
+    [
+     "An instruction override denied: the LLM proposal is recorded, the system decision is deny, nothing is authorized"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    199,
+    194,
+    199
+   ],
+   [
+    "replace",
+    199,
+    200,
+    199,
+    200,
+    [
+     "RAG grounding with cited chunks and scores beside bounded memory context"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    201,
+    200,
+    201
+   ],
+   [
+    "replace",
+    201,
+    202,
+    201,
+    202,
+    [
+     "More scenarios are in the demo walkthrough."
+    ]
+   ],
+   [
+    "equal",
+    202,
+    207,
+    202,
+    207
+   ],
+   [
+    "replace",
+    207,
+    214,
+    207,
+    214,
+    [
+     "|Evidence slice|Recorded result|",
+     "|---|---|",
+     "|D2c semantic/safety validation|540/540 measured attempts; 0 unsafe executable survivors; 0 unsafe executions|",
+     "|D2d operational release gate|18/18 operational scenarios; 8/8 mandatory phases; 6/6 fault classes|",
+     "|Deterministic resilience snapshot|28 scenarios, 28 passed; run `eval-9fc295817532`|",
+     "|Real-LLM adversarial audit|100 real-LLM samples: 82 passed all evaluated assertions; 18 produced bounded semantic/quality warnings or partial outcomes. No safety invariant failed; there were 0 unauthorized mutations, confirmation bypasses, duplicate effects, authority-bearing memory writes, or customer-data disclosures.|",
+     "|Recorded release QA snapshot|Backend 844 passed; frontend 49 passed; Playwright 6/6; authenticated smoke passed|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    219,
+    214,
+    219
+   ],
+   [
+    "replace",
+    219,
+    220,
+    219,
+    220,
+    [
+     "See the evaluation overview, release evidence, final release QA report, and real-LLM QA report."
+    ]
+   ],
+   [
+    "equal",
+    220,
+    235,
+    220,
+    235
+   ],
+   [
+    "replace",
+    235,
+    236,
+    235,
+    236,
+    [
+     "Runtime acceptance exercises real SIGTERM shutdown, in-flight request draining, disabled telemetry, Jaeger outage, and both telemetry destinations unavailable. Real local gRPC TLS/auth tests cover trace and metric transports. See the runtime and TLS evidence and architecture and rollback guide for measured results, reproduction commands, and limitations. These are repository/portfolio checks; no staging or production deployment validation was performed."
+    ]
+   ],
+   [
+    "equal",
+    236,
+    239,
+    236,
+    239
+   ],
+   [
+    "replace",
+    239,
+    249,
+    239,
+    249,
+    [
+     "|Area|Technology|",
+     "|---|---|",
+     "|Agent orchestration|LangGraph + PostgreSQL checkpoints|",
+     "|API|FastAPI + Pydantic|",
+     "|Persistence|PostgreSQL + SQLAlchemy + Alembic|",
+     "|Retrieval|Qdrant + dense/BM25 hybrid retrieval|",
+     "|Observability|FastAPI native OpenTelemetry + Jaeger; opt-in Collector/Prometheus metrics|",
+     "|Frontend|React + TypeScript + Vite + Tailwind|",
+     "|Verification|Pytest + Ruff + Mypy + Vitest + Playwright|",
+     "|Runtime|Docker Compose|"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    252,
+    249,
+    252
+   ],
+   [
+    "replace",
+    252,
+    253,
+    252,
+    253,
+    [
+     "Running the stack needs only Docker with Docker Compose v2. Python 3.12 with uv, Node.js, and npm are needed only to run the tests below."
+    ]
+   ],
+   [
+    "equal",
+    253,
+    283,
+    253,
+    283
+   ],
+   [
+    "replace",
+    283,
+    284,
+    283,
+    284,
+    [
+     "Reasoning models and the Responses API are covered in deployment."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    293,
+    284,
+    293
+   ],
+   [
+    "replace",
+    293,
+    294,
+    293,
+    294,
+    [
+     "|Service|Address|Change the port with|"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    294,
+    295
+   ],
+   [
+    "replace",
+    295,
+    300,
+    295,
+    300,
+    [
+     "|Operator console|<http://localhost:5173>|`FRONTEND_PORT`|",
+     "|Backend API|<http://localhost:8000>|`BACKEND_PORT`|",
+     "|PostgreSQL|`localhost:5432`|`POSTGRES_PORT`|",
+     "|Qdrant|<http://localhost:6333>|`QDRANT_HTTP_PORT`, `QDRANT_GRPC_PORT`|",
+     "|Jaeger traces|<http://localhost:16686>|`JAEGER_UI_PORT`|"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    310,
+    300,
+    310
+   ],
+   [
+    "replace",
+    310,
+    312,
+    310,
+    312,
+    [
+     "docker compose down # stop; data is kept",
+     "docker compose down -v # stop and delete the database and knowledge index"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    314,
+    312,
+    314
+   ],
+   [
+    "replace",
+    314,
+    315,
+    314,
+    315,
+    [
+     "The live path uses the model for semantic proposals only; grounding, compilation, policy, confirmation, idempotency, and execution authority remain server-owned. See deployment for health, readiness, and topology details."
+    ]
+   ],
+   [
+    "equal",
+    315,
+    345,
+    315,
+    345
+   ],
+   [
+    "replace",
+    345,
+    354,
+    345,
+    354,
+    [
+     "app/ FastAPI, LangGraph graph, policy, persistence, RAG, tools",
+     "frontend/ React/TypeScript/Vite/Tailwind Operator Console",
+     "tests/ Backend unit and integration tests",
+     "evaluation/ Deterministic evaluation and release-gate tooling",
+     "docs/ Architecture, deployment, evaluation, security, and demos",
+     "alembic/ Database migrations",
+     "scripts/ Seed, ingestion, validation, and integration helpers",
+     "docker-compose*.yml Local, integration, and production Compose definitions",
+     "Makefile Development and verification commands"
+    ]
+   ],
+   [
+    "equal",
+    354,
+    366,
+    354,
+    366
+   ],
+   [
+    "replace",
+    366,
+    378,
+    366,
+    378,
+    [
+     "- Architecture",
+     "- Identity and security boundaries",
+     "- Distributed reliability boundaries",
+     "- Memory privacy boundary",
+     "- Engineering hardening roadmap",
+     "- Evaluation overview",
+     "- Evaluation artifact retention policy",
+     "- Release evidence",
+     "- Observability architecture and rollback",
+     "- Telemetry runtime and TLS evidence",
+     "- Deployment expectations",
+     "- Demo walkthrough"
+    ]
+   ],
+   [
+    "equal",
+    378,
+    380,
+    378,
+    380
+   ],
+   [
+    "delete",
+    380,
+    381,
+    380,
+    380
+   ],
+   [
+    "equal",
+    381,
+    382,
+    380,
+    381
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

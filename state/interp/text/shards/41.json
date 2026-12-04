@@ -3162,5 +3162,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d0c01ed64da3": {
+  "identity": {
+   "one_liner": "为 SQLite 数据库自动生成 GraphQL API 的 Datasette 插件",
+   "review": "datasette-graphql 是一个 Datasette 插件，根据 SQLite 数据库的表结构自动生成 GraphQL 模式和接口，默认挂载在 /graphql 路径。它支持外键嵌套查询、过滤、排序、分页、全文搜索，并遵循 Datasette 权限体系。执行受时间（默认 1000ms）与查询次数（默认 100）双重限制。适合需要以 GraphQL 方式查询已有 SQLite 数据的开发者。",
+   "highlights": [
+    "根据表结构自动生成 GraphQL 模式，支持外键嵌套查询、filter/where 过滤、排序、游标分页和 SQLite 全文搜索",
+    "遵循 Datasette 权限系统，按登录 actor 执行表级查询校验，默认限制 SQL 执行总时长 1000ms、查询次数 100 次",
+    "提供 graphql() Jinja 模板函数和 graphql_extra_fields 插件钩子，可在模板中调用查询或扩展自定义字段"
+   ],
+   "use_cases": [
+    "为已有 SQLite 数据库快速提供 GraphQL 查询接口",
+    "在 Datasette 自定义模板中通过 GraphQL 语句读取数据并渲染页面",
+    "基于 Datasette 权限与 CORS 配置向前端或第三方页面暴露受控的数据查询 API"
+   ]
+  },
+  "sha": "d0c01ed64da3",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "135abc3c1871": {
+  "identity": {
+   "one_liner": "本地优先的桌面媒体库，扫描本地视频、图片与音频并生成缩略图与标签。",
+   "review": "Meguri 是一款 Electron + React + SQLite 构建的桌面应用，用于浏览、搜索和播放本地视频、图片和音频。它递归扫描指定文件夹，用内置的 ffmpeg/ffprobe 生成 WebP 缩略图和元数据，通过 better-sqlite3 存储索引，支持全文搜索（FTS5）、标签、评分和播放历史。macOS 版尚未公证，首次启动需在系统设置中手动放行。",
+   "highlights": [
+    "支持递归增量扫描，通过 mtime/size 检查和内容哈希跟踪文件的移动与重命名，可按文件夹、名称、文本或正则设置扫描排除项",
+    "通过内置 ffmpeg 为图片和视频生成 WebP 缩略图，播放基于本地 HTTP 服务器的 Range 流式传输，非 faststart 容器实时重封装为 fragmented MP4，不支持的编解码器交由系统默认播放器",
+    "提供远程访问功能，手机与电脑在同一 Wi-Fi 或通过 Tailscale 配对后可在浏览器中浏览共享的工作区，也支持多台电脑之间以只读方式互访媒体库"
+   ],
+   "use_cases": [
+    "整理和浏览本地分散在多个目录中的视频、照片和音频收藏，通过标签、评分和搜索快速定位文件",
+    "在电视或大屏上以全屏播放列表方式自动连播媒体文件，或通过 Discovery 随机回顾库中被遗忘的内容",
+    "在手机或平板上通过局域网或 Tailscale 远程浏览家中电脑的媒体库，或在多台电脑间以只读方式访问彼此的媒体库"
+   ]
+  },
+  "sha": "135abc3c1871",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

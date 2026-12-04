@@ -29243,5 +29243,592 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "1f1d6d23840f+2": {
+  "fn": "ralforion/orionbelt-analytics",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    1,
+    [
+     "OrionBelt Logo"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    1,
+    2
+   ],
+   [
+    "replace",
+    5,
+    6,
+    2,
+    3,
+    [
+     " OrionBelt® Analytics "
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    3,
+    4
+   ],
+   [
+    "replace",
+    7,
+    8,
+    4,
+    5,
+    [
+     " The Ontology-based MCP server for your Text-2-SQL convenience. "
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    5,
+    6
+   ],
+   [
+    "replace",
+    9,
+    14,
+    6,
+    11,
+    [
+     "Version 2.6.1",
+     "Python 3.13+",
+     "License: BUSL-1.1",
+     "FastMCP 4.0.5+",
+     "RDF/OWL"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    11,
+    12
+   ],
+   [
+    "replace",
+    15,
+    23,
+    12,
+    20,
+    [
+     "BigQuery",
+     "PostgreSQL",
+     "Snowflake",
+     "ClickHouse",
+     "Dremio",
+     "Databricks",
+     "DuckDB",
+     "MySQL"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    20,
+    21
+   ],
+   [
+    "replace",
+    24,
+    27,
+    21,
+    24,
+    [
+     "Docker Hub",
+     "Docker pulls",
+     "Image size"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    32,
+    24,
+    29
+   ],
+   [
+    "replace",
+    32,
+    38,
+    29,
+    35,
+    [
+     "|Project|Purpose|",
+     "|------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|",
+     "|**OrionBelt Analytics** (this)|Schema analysis, ontology generation, GraphRAG, Text-to-SQL|",
+     "|**OrionBelt Semantic Layer**|Declarative YAML models compiled into dialect-specific, fan-trap-free SQL|",
+     "|**OrionBelt Ontology Builder**|Visual OWL ontology editor with reasoning and graph visualization (live demo)|",
+     "|**OrionBelt Chat**|AI chat UI for Analytics + Semantic Layer (Chainlit, multiple LLM providers)|"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    43,
+    35,
+    40
+   ],
+   [
+    "replace",
+    43,
+    46,
+    40,
+    41,
+    [
+     " OrionBelt Analytics Architecture"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    41,
+    44
+   ],
+   [
+    "replace",
+    49,
+    50,
+    44,
+    45,
+    [
+     "- **GraphRAG** -- graph traversal (up to 12 hops) + ChromaDB vector embeddings for semantic schema discovery, run locally; a multilingual option lets questions in other languages find the schema (German *\"Umsatz\"* finds a column named *\"Net revenue\"*)"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    55,
+    45,
+    50
+   ],
+   [
+    "replace",
+    55,
+    56,
+    50,
+    51,
+    [
+     "- **MCP sampling** -- when the connected client supports sampling (e.g. OrionBelt Chat), `suggest_semantic_names` asks the host LLM to pre-fill rename suggestions for cryptic identifiers via `sampling/createMessage`, collapsing the previous review-then-apply flow into a single tool call. Clients without sampling support (e.g. Claude Desktop) silently fall back to the manual review path"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    63,
+    51,
+    58
+   ],
+   [
+    "replace",
+    63,
+    73,
+    58,
+    68,
+    [
+     "|Check|What it catches|",
+     "|---------------------------|-------------------------------------------------------------------------------------------------|",
+     "|**Table existence**|References to tables that don't exist in the schema|",
+     "|**Column existence**|References to columns not present in their table, ambiguous unqualified columns|",
+     "|**Join validity**|Missing join conditions (Cartesian products), join columns that don't match declared foreign keys|",
+     "|**Copies of a schema**|Joins from one prefixed copy of a schema into another (`OLD_ROOMS` to `NEW_BUILDING`)|",
+     "|**Type compatibility**|WHERE/ON comparisons between incompatible types (e.g. string vs. integer)|",
+     "|**Personal data**|Results that return columns whose names say they hold personal data (`email`, `date_of_birth`)|",
+     "|**Aggregation correctness**|SELECT columns missing from GROUP BY when aggregates are used|",
+     "|**Fan-trap detection**|Aggregations across one-to-many joins that silently multiply results, unless the GROUP BY keeps each row once (credits per student across a bridge table)|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    77,
+    68,
+    72
+   ],
+   [
+    "replace",
+    77,
+    78,
+    72,
+    73,
+    [
+     "2. When `execute_sql_query` is called, OBQC parses the SQL with sqlglot and validates every table, column, join, and aggregation against the ontology's schema model."
+    ]
+   ],
+   [
+    "equal",
+    78,
+    80,
+    73,
+    75
+   ],
+   [
+    "replace",
+    80,
+    81,
+    75,
+    76,
+    [
+     "OBQC is fully deterministic -- no LLM calls, no probabilistic reasoning. It acts as a safety net that complements the LLM's SQL generation with hard structural guarantees. Errors **block query execution**; warnings are attached to the response for the LLM to act on. See OBQC documentation for the full rule reference, severity behavior, and annotation requirements."
+    ]
+   ],
+   [
+    "equal",
+    81,
+    92,
+    76,
+    87
+   ],
+   [
+    "replace",
+    92,
+    93,
+    87,
+    88,
+    [
+     "> Requires **Python 3.13+** and **uv**."
+    ]
+   ],
+   [
+    "equal",
+    93,
+    102,
+    88,
+    97
+   ],
+   [
+    "replace",
+    102,
+    103,
+    97,
+    98,
+    [
+     "See docs/configuration.md for all environment variables, transport options, and troubleshooting."
+    ]
+   ],
+   [
+    "equal",
+    103,
+    122,
+    98,
+    117
+   ],
+   [
+    "replace",
+    122,
+    132,
+    117,
+    118,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    155,
+    118,
+    141
+   ],
+   [
+    "replace",
+    155,
+    156,
+    141,
+    142,
+    [
+     "OrionBelt works with LangChain, OpenAI Agents SDK, CrewAI, Google ADK, Vercel AI SDK, n8n, and ChatGPT Custom GPTs. See docs/integrations.md for setup examples."
+    ]
+   ],
+   [
+    "equal",
+    156,
+    163,
+    142,
+    149
+   ],
+   [
+    "replace",
+    163,
+    172,
+    149,
+    158,
+    [
+     "|Tool|Description|",
+     "|-------------------|----------------------------------------------------------------------|",
+     "|`connect_database`|Connect to any supported database using `.env` credentials|",
+     "|`list_databases`|List the databases configured on the server, by name and description|",
+     "|`list_schemas`|List available schemas in the connected database|",
+     "|`reset_cache`|Clear cached schema and ontology data for the current session|",
+     "|`discover_schema`|Analyze schema structure with automatic GraphRAG + ontology generation|",
+     "|`get_table_details`|Get detailed column, key, and constraint info for a specific table|",
+     "|`cleanup_workspace`|Delete all workspace files for the current connection and start fresh|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    158,
+    161
+   ],
+   [
+    "replace",
+    175,
+    185,
+    161,
+    171,
+    [
+     "|Tool|Description|",
+     "|------------------------|---------------------------------------------------------------------|",
+     "|`generate_ontology`|Generate RDF/OWL ontology from schema with SQL mapping annotations|",
+     "|`suggest_semantic_names`|Detect abbreviations and cryptic names for business-friendly renaming|",
+     "|`apply_semantic_names`|Apply LLM-suggested semantic names and descriptions to ontology|",
+     "|`load_my_ontology`|Load a custom `.ttl` ontology file from an import folder|",
+     "|`validate_relationship`|Check a relationship against the data and record the verdict in the ontology|",
+     "|`confirm_join`|Link a column to another table's key once the data confirms it on all rows|",
+     "|`review_ontology`|Mark tables, columns and relationships reviewed or rejected by a person|",
+     "|`download_artifact`|Download ontology or R2RML mapping as a Turtle file|"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    188,
+    171,
+    174
+   ],
+   [
+    "replace",
+    188,
+    193,
+    174,
+    179,
+    [
+     "|Tool|Description|",
+     "|-------------------|--------------------------------------------------------------------------|",
+     "|`sample_table_data`|Preview table data with row limit and injection protection|",
+     "|`execute_sql_query`|Execute SQL with OBQC validation, security checks, and fan-trap detection|",
+     "|`generate_chart`|Generate Plotly charts (bar, line, scatter, heatmap) with MCP-UI rendering|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    196,
+    179,
+    182
+   ],
+   [
+    "replace",
+    196,
+    204,
+    182,
+    190,
+    [
+     "|Tool|Description|",
+     "|-------------------------|-------------------------------------------------------------------------|",
+     "|`graphrag_search`|Semantic search + schema overview (auto-initialized by `discover_schema`)|",
+     "|`graphrag_query_context`|Get optimized context for SQL generation (85-95% token reduction)|",
+     "|`graphrag_find_join_path`|Discover join paths between tables via graph traversal|",
+     "|`reachable_from`|Dimension-capable tables for an anchor grain (many-to-one closure)|",
+     "|`measurable_from`|Measure-capable tables for an anchor grain (one-to-many closure)|",
+     "|`plan_composite_query`|Advise a fan-trap-safe Composite Fact Layer (UNION ALL) decomposition|"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    207,
+    190,
+    193
+   ],
+   [
+    "replace",
+    207,
+    212,
+    193,
+    198,
+    [
+     "|Tool|Description|",
+     "|-----------------------|---------------------------------------------------------------|",
+     "|`store_ontology_in_rdf`|Persist ontology in Oxigraph for SPARQL access|",
+     "|`query_sparql`|Execute SPARQL queries (SELECT, ASK, CONSTRUCT — auto-detected)|",
+     "|`add_rdf_knowledge`|Add custom metadata triples to the RDF store|"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    198,
+    201
+   ],
+   [
+    "replace",
+    215,
+    220,
+    201,
+    206,
+    [
+     "|Tool|Description|",
+     "|----------------------|----------------------------------------------------------|",
+     "|`save_semantic_model`|Save a semantic model (e.g., OBML YAML) to the workspace|",
+     "|`get_semantic_model`|Retrieve a stored semantic model by name|",
+     "|`list_semantic_models`|List all stored semantic models for the current connection|"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    206,
+    207
+   ],
+   [
+    "replace",
+    221,
+    222,
+    207,
+    208,
+    [
+     "For full parameter details, return values, and examples, see docs/tools-reference.md."
+    ]
+   ],
+   [
+    "equal",
+    222,
+    254,
+    208,
+    240
+   ],
+   [
+    "replace",
+    254,
+    255,
+    240,
+    241,
+    [
+     "`mypy` are the gates. The Development guide has the full"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    271,
+    241,
+    257
+   ],
+   [
+    "replace",
+    271,
+    282,
+    257,
+    268,
+    [
+     "|Document|Contents|",
+     "|--------------------------------------------------|-----------------------------------------------------------------------------|",
+     "|Tools Reference|Full parameter docs, return values, and usage examples|",
+     "|Configuration|Environment variables, transport setup, troubleshooting|",
+     "|Warehouse SSO|Running each user's queries as that user (Databricks, Snowflake, BigQuery)|",
+     "|GraphRAG|Graph-based schema intelligence and OBML workflow|",
+     "|OBQC Overview|Short explanation of how OBQC works inside OrionBelt Analytics|",
+     "|OBQC|Validation rules, severity levels, blocking behavior, annotation requirements|",
+     "|Fan-Trap Prevention|The fan-trap problem, detection, and safe SQL patterns|",
+     "|Integrations|LangChain, OpenAI, CrewAI, Google ADK, Vercel, n8n, ChatGPT|",
+     "|Development|Project structure, testing, contributing|"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    284,
+    268,
+    270
+   ],
+   [
+    "replace",
+    284,
+    293,
+    270,
+    271,
+    [
+     "Copyright 2025-2026 RALFORION d.o.o."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    295,
+    271,
+    273
+   ],
+   [
+    "replace",
+    295,
+    296,
+    273,
+    274,
+    [
+     "OrionBelt Analytics builds on open source. `THIRD_PARTY_NOTICES.md` lists every bundled dependency with its licence, and calls out the few that carry obligations beyond attribution (psycopg2's LGPL, wordfreq's CC-BY-SA data, the MPL-2.0 components)."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    299,
+    274,
+    277
+   ],
+   [
+    "replace",
+    299,
+    300,
+    277,
+    280,
+    [
+     " <a href=\"https://ralforion.com\">",
+     " RALFORION d.o.o.",
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    300,
+    301,
+    280,
+    281
+   ],
+   [
+    "replace",
+    301,
+    311,
+    281,
+    283,
+    [
+     " Copyright © 2026 RALFORION d.o.o. ",
+     " OrionBelt® is a registered trademark of RALFORION d.o.o."
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

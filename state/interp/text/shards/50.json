@@ -3696,5 +3696,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3c0aa2da70c6": {
+  "identity": {
+   "one_liner": "PostgreSQL PL/pgSQL 语言的静态分析 linter 扩展，基于内置解析器检查存储过程。",
+   "review": "plpgsql_check 是 PostgreSQL 扩展，用内部解析器对 PL/pgSQL 存储过程做静态检查，能在不执行函数的情况下发现嵌入 SQL 的语义错误、未用变量、死代码、缺失 RETURN、隐式类型转换和 EXECUTE 注入风险等。支持 PostgreSQL 14–20，检查 DML 触发器函数需提供目标表；输出可选 text/json/xml，并可通过注释内选项持久化配置。",
+   "highlights": [
+    "利用 PostgreSQL 内部解析器对函数体内嵌 SQL 做语义检查，输出含行号、sqlstate、上下文的错误报告",
+    "支持按参数分级控制警告类别（other/extra/performance/security/compatibility），并提供 fatal_errors、all_warnings 等开关",
+    "支持检查 DML 触发器函数（含 transition tables）以及 @plpgsql_check_options 注释内选项与 PRAGMA 标记"
+   ],
+   "use_cases": [
+    "在 CREATE FUNCTION 阶段之后、运行之前批量排查存储过程中的字段、类型与拼写错误",
+    "对 DML 触发器函数按指定关系表做静态校验",
+    "对含 EXECUTE 动态 SQL 的函数进行注入漏洞检查与 search_path/标识符限定级别的安全审查"
+   ]
+  },
+  "sha": "3c0aa2da70c6",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea9ff3e42d7f": {
+  "identity": {
+   "one_liner": "开源能源大宗商品交易与风险管理系统，构建于标准 PostgreSQL 双时态账本之上",
+   "review": "LeanETRM 是一个面向电力、天然气、原油、LNG 和 NGL 的开源 ETRM 系统，覆盖交易捕获、实物运营、估值风险、结算等环节。系统运行在未修改的 PostgreSQL 上，采用双时态账本保留全部历史事实，修正不覆盖历史。目前仅实现了工作流的有限部分，NGL 运营、组合保证金等仍在规划中；本地预览使用合成数据，生产环境资质验证尚未完成。",
+   "highlights": [
+    "基于未修改 PostgreSQL 的双时态账本，业务事实同时保留生效时间与知识时间坐标，历史不被覆盖",
+    "支持期货、上市期权、金融掉期、因子掉期（含热耗率掉期）和 PPA 的交易捕获，并包含协议、信用审查与确认管理",
+    "报价、基差、滚动合约选择器与曲线配方编译为无环依赖图，支持惰性记忆化与受影响闭包遍历"
+   ],
+   "use_cases": [
+    "需要审计追溯交易与估值历史的能源交易台运营",
+    "交易、调度、风险、结算与会计团队共享同一套业务事实的协作场景",
+    "天然气实物贸易的多月交付调度、月度失衡结算与修正管理"
+   ]
+  },
+  "sha": "ea9ff3e42d7f",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

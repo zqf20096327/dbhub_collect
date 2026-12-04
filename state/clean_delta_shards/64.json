@@ -35793,5 +35793,1623 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "1edf67a08797+2": {
+  "fn": "milen-denev/rasterizeddb",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "delete",
+    0,
+    1,
+    0,
+    0
+   ],
+   [
+    "equal",
+    1,
+    4,
+    0,
+    3
+   ],
+   [
+    "replace",
+    4,
+    5,
+    3,
+    4,
+    [
+     "rdb_studio connected to a RasterizedDB server"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    4,
+    5
+   ],
+   [
+    "replace",
+    6,
+    7,
+    5,
+    6,
+    [
+     "*rdb_studio, the desktop console, watching a"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    18,
+    6,
+    17
+   ],
+   [
+    "replace",
+    18,
+    19,
+    17,
+    18,
+    [
+     "|||"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    18,
+    19
+   ],
+   [
+    "replace",
+    20,
+    34,
+    19,
+    33,
+    [
+     "|**PostgreSQL wire protocol**|Simple and extended query protocols, bound parameters, SCRAM-SHA-256, TLS. Drivers and ORMs work as-is — see SQL surface|",
+     "|**Type system**|40 PostgreSQL types, including intervals, MAC and bit strings, the seven geometric types and the six ranges — each with its real wire OID|",
+     "|**Transactions**|MVCC snapshots, `READ COMMITTED` / `REPEATABLE READ`, savepoints, first-updater-wins conflicts|",
+     "|**Durability**|Write-ahead log with checkpoints, and a `synchronous_commit` knob with the trade stated exactly|",
+     "|**Filter index**|Bit-sliced fingerprints, 512 rows per SIMD register, plus zone maps for ranges. Adaptive and runtime-tunable|",
+     "|**Space reclamation**|Background vacuum publishing a free list the write path allocates from; `VACUUM` and `VACUUM FULL`|",
+     "|**JSON**|Documents stored as binary values, with path indexing|",
+     "|**Replication**|Multi-primary, statement-shipping, HLC-ordered, over TLS 1.3|",
+     "|**Backup**|Snapshot and point-in-time recovery to any S3-compatible store|",
+     "|**Branches**|A database copied live (or from a past point), then reset, promoted, diffed and three-way merged back|",
+     "|**Storage pools**|One database across several directories, with a placement policy and mirrored backups|",
+     "|**Key/value storage**|A database kept in an object store instead of files, per table, alongside file and in-memory tables|",
+     "|**PostgreSQL import**|One-shot migration of a live PostgreSQL database|",
+     "|**rdb_studio**|A desktop console that also speaks to PostgreSQL|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    33,
+    34
+   ],
+   [
+    "replace",
+    35,
+    36,
+    34,
+    35,
+    [
+     "Design notes for each subsystem live in docs/ — they cover the"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    41,
+    35,
+    40
+   ],
+   [
+    "replace",
+    41,
+    42,
+    40,
+    41,
+    [
+     "Download the archive for your platform from the releases (tags `v*`):"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    43,
+    41,
+    42
+   ],
+   [
+    "replace",
+    43,
+    44,
+    42,
+    43,
+    [
+     "|Platform|Archive|CPU|"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    45,
+    43,
+    44
+   ],
+   [
+    "replace",
+    45,
+    51,
+    44,
+    50,
+    [
+     "|Linux x86-64|`rasterizeddb-server-<version>-linux-x86_64.tar.gz`|x86-64-v3 (AVX2: Intel Haswell / AMD Excavator or later)|",
+     "|Linux ARM64|`rasterizeddb-server-<version>-linux-arm64.tar.gz`|any ARMv8-A (Graviton, Ampere, Raspberry Pi 4/5, ...)|",
+     "|Windows x86-64|`rasterizeddb-server-<version>-windows-x86_64.zip`|x86-64-v3 (AVX2)|",
+     "|Windows ARM64|`rasterizeddb-server-<version>-windows-arm64.zip`|any ARMv8-A (Snapdragon X, ...)|",
+     "|Linux x86-64, static (musl)|`rasterizeddb-server-<version>-linux-x86_64-musl.tar.gz`|x86-64-v3 (AVX2)|",
+     "|Linux ARM64, static (musl)|`rasterizeddb-server-<version>-linux-arm64-musl.tar.gz`|any ARMv8-A|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    54,
+    50,
+    53
+   ],
+   [
+    "replace",
+    54,
+    55,
+    53,
+    54,
+    [
+     "**Docker** (linux/amd64 and linux/arm64; Ubuntu 24.04 by default, also `-ubuntu26.04` and `-alpine` tags; docs/docker.md):"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    62,
+    54,
+    61
+   ],
+   [
+    "replace",
+    62,
+    63,
+    61,
+    62,
+    [
+     "The `rustfs` tag runs RustFS in the same container, with the server's backups and S3-backed tables already pointed at it (docs/docker.md)."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    95,
+    62,
+    94
+   ],
+   [
+    "replace",
+    95,
+    96,
+    94,
+    95,
+    [
+     "|Feature|Default|What it adds|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    95,
+    96
+   ],
+   [
+    "replace",
+    97,
+    111,
+    96,
+    110,
+    [
+     "|`s3_backup`|on|Backup, restore and PITR to an object store, and the `BACKUP`/`RESTORE` statements. Implies `storage_pools`|",
+     "|`pg_import`|on|The PostgreSQL frontend client and `IMPORT DATABASE FROM POSTGRES`|",
+     "|`storage_pools`|on|Multi-directory placement, mirroring, and the `STORAGE` statements|",
+     "|`kv_storage`|on|A table kept in a key/value store rather than in files, and the `kv:` placement spec. Implies `storage_pools`|",
+     "|`kv_storage_s3`|on|The S3 backing store for `kv_storage`. Implies `kv_storage` and `s3_backup`|",
+     "|`kv_cache`|on|A Redis-compatible key/value store: `KV …` statements, and the Redis protocol on `--kv-port`|",
+     "|`mysql_wire`|on|The MySQL / MariaDB client protocol on `--mysql-port` / `--mysql-socket`|",
+     "|`mssql_wire`|on|The SQL Server (TDS) client protocol on `--mssql-port` / `--mssql-socket`|",
+     "|`query_stats`|on|`SHOW QUERIES`, `SHOW QUERY STATS` and `pg_stat_statements`|",
+     "|`db_branching`|on|`CREATE BRANCH`, `RESET`/`PROMOTE`/`DROP BRANCH`, `SHOW BRANCH DIFF`, `MERGE BRANCH`, `AS OF`. Implies `s3_backup`|",
+     "|`replication_compression`|on|Zstd on replication links; a node without it still interoperates, uncompressed|",
+     "|`memory_pool_reuse`|on|Thread-local free lists in the buffer pool|",
+     "|`enable_long_row`|off|Rows above the standard width cap|",
+     "|`enable_data_verification`|off|Extra checksums on the read path|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    139,
+    110,
+    138
+   ],
+   [
+    "replace",
+    139,
+    142,
+    138,
+    141,
+    [
+     " location directory holds (`postgres` by default); others are created with",
+     " `CREATE DATABASE` and live in subdirectories of it. A name that does not exist",
+     " is refused rather than silently served the default."
+    ]
+   ],
+   [
+    "equal",
+    142,
+    143,
+    141,
+    142
+   ],
+   [
+    "replace",
+    143,
+    145,
+    142,
+    144,
+    [
+     " `require`, which refuses a cleartext connection instead of downgrading it. With",
+     " no certificate given, a self-signed one is generated at start-up."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    144,
+    145
+   ],
+   [
+    "replace",
+    146,
+    148,
+    145,
+    147,
+    [
+     " time a database's role catalogue is empty; after that, use `CREATE USER`.",
+     " Roles are per database."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    149,
+    147,
+    148
+   ],
+   [
+    "replace",
+    149,
+    150,
+    148,
+    149,
+    [
+     " host."
+    ]
+   ],
+   [
+    "equal",
+    150,
+    176,
+    149,
+    175
+   ],
+   [
+    "replace",
+    176,
+    180,
+    175,
+    176,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    186,
+    176,
+    182
+   ],
+   [
+    "replace",
+    186,
+    187,
+    182,
+    183,
+    [
+     "|Flag|Default||"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    183,
+    184
+   ],
+   [
+    "replace",
+    188,
+    198,
+    184,
+    194,
+    [
+     "|`--mysql-port`, `--mssql-port`|off|TCP port to serve on|",
+     "|`--mysql-addr`, `--mssql-addr`|`127.0.0.1`|Address to listen on|",
+     "|`--mysql-socket`, `--mssql-socket`|off|Unix socket (`--socket-mode`, `--socket-group` apply)|",
+     "|`--mysql-auth`, `--mssql-auth`|`password`|`password` or `trust`|",
+     "|`--mysql-socket-auth`, `--mssql-socket-auth`|the TCP method|Authentication on the socket|",
+     "|`--mysql-tls`, `--mssql-tls`|`prefer`|`disable`, `prefer` or `require`|",
+     "|`--mssql-collation`|`ci`|Text columns made over the SQL Server protocol: `ci` case-insensitive (SQL Server's default), `bin` by their bytes|",
+     "|`--mssql-guid-order`|`sqlserver`|`uniqueidentifier` columns made over the SQL Server protocol: `sqlserver` orders them as SQL Server (last six bytes first; a hidden key column each), `binary` by their bytes|",
+     "|`--mssql-unique-index-error`|`2601`|Error number for a duplicate in a unique index over the SQL Server protocol: `2601` (SQL Server's) or `2627` (what PRIMARY KEY/UNIQUE constraints report)|",
+     "|`--mysql-cert`/`--mysql-key`, `--mssql-cert`/`--mssql-key`|`--pg-cert`/`--pg-key`, else self-signed|TLS certificate|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    222,
+    194,
+    218
+   ],
+   [
+    "replace",
+    222,
+    223,
+    218,
+    219,
+    [
+     "docs/mysql-and-sql-server.md for what each"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    230,
+    219,
+    226
+   ],
+   [
+    "replace",
+    230,
+    231,
+    226,
+    227,
+    [
+     "See `docs/mysql-and-sql-server.md` for what is"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    238,
+    227,
+    234
+   ],
+   [
+    "replace",
+    238,
+    239,
+    234,
+    235,
+    [
+     " case-insensitive resolution, arithmetic, `SELECT DISTINCT`."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    235,
+    236
+   ],
+   [
+    "replace",
+    240,
+    243,
+    236,
+    239,
+    [
+     " with parentheses, `IN`, `NOT IN`, `BETWEEN`, `LIKE` and `ILIKE` with the full",
+     " pattern language, and `SIMILAR TO` with alternation, grouping, quantifiers",
+     " and bracket expressions."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    244,
+    239,
+    240
+   ],
+   [
+    "replace",
+    244,
+    247,
+    240,
+    243,
+    [
+     " and geometry; `<<`, `<<=`, `>>` and `>>=` over networks; `@@` for text search.",
+     " An operator with no meaning for its operands is an **error**, not `false` —",
+     " answering `false` would drop every row and look like an empty table."
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    243,
+    244
+   ],
+   [
+    "replace",
+    248,
+    252,
+    244,
+    248,
+    [
+     " **composite keys** (`ON a.x = b.x AND a.y = b.y`), which every junction table",
+     " needs. Executed as a hash join over materialised rows, each relation scanned",
+     " once with its own share of the `WHERE` pushed down, so filter pruning still",
+     " applies per relation."
+    ]
+   ],
+   [
+    "equal",
+    252,
+    253,
+    248,
+    249
+   ],
+   [
+    "replace",
+    253,
+    255,
+    249,
+    251,
+    [
+     " `HAVING`, over a single table or a join. `SUM` and `AVG` over an exact type",
+     " stay exact, so a money column keeps its cents."
+    ]
+   ],
+   [
+    "equal",
+    255,
+    256,
+    251,
+    252
+   ],
+   [
+    "replace",
+    256,
+    262,
+    252,
+    258,
+    [
+     " `PERCENT_RANK`, `CUME_DIST`), the value calls (`LAG`, `LEAD`, `FIRST_VALUE`,",
+     " `LAST_VALUE`, `NTH_VALUE`) and the aggregates over a window, with `ROWS` and",
+     " `RANGE` frames. Not an aggregate: every row survives and gains a column",
+     " computed from the rows around it. The default frame follows PostgreSQL's, so",
+     " `SUM(x) OVER (ORDER BY t)` is a running total and `SUM(x) OVER ()` is the",
+     " partition total."
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    258,
+    259
+   ],
+   [
+    "replace",
+    263,
+    268,
+    259,
+    264,
+    [
+     " `phraseto_tsquery`, `websearch_to_tsquery`, `ts_rank` and `@@`, with",
+     " PostgreSQL's `english` stop-word list and Snowball stemmer, so a query for",
+     " `runs` finds a document that said `running`. `CREATE INDEX … USING gin",
+     " (to_tsvector('english', title || ' ' || body))` indexes it: a match over",
+     " any of those columns in that configuration is answered from the index."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    264,
+    265
+   ],
+   [
+    "replace",
+    269,
+    271,
+    265,
+    267,
+    [
+     " pre-12 semantics: an optimisation fence, evaluated once however many times it",
+     " is referenced."
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    267,
+    268
+   ],
+   [
+    "replace",
+    272,
+    273,
+    268,
+    269,
+    [
+     " as a literal list so filter pruning still applies."
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    269,
+    270
+   ],
+   [
+    "replace",
+    274,
+    276,
+    270,
+    272,
+    [
+     " direction, including expressions and keys that are not selected; `LIMIT`,",
+     " `OFFSET`, and the `FETCH FIRST … ROWS ONLY` spellings."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    272,
+    273
+   ],
+   [
+    "replace",
+    277,
+    279,
+    273,
+    275,
+    [
+     " `DELETE`, `DELETE … USING`, `ON CONFLICT DO UPDATE`, and `RETURNING` on all of",
+     " them — where a returned item may be an expression, not only a column."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    275,
+    276
+   ],
+   [
+    "replace",
+    280,
+    282,
+    276,
+    278,
+    [
+     " `MOD`, `array_length`, `array_ndims`, and `::` casts — over a column as well",
+     " as a literal — in projections, predicates and `RETURNING`."
+    ]
+   ],
+   [
+    "equal",
+    282,
+    283,
+    278,
+    279
+   ],
+   [
+    "replace",
+    283,
+    285,
+    279,
+    281,
+    [
+     " `timestamp ± interval` moves the **calendar**: 31 January plus a month is",
+     " 28 February, not 3 March."
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    281,
+    282
+   ],
+   [
+    "replace",
+    286,
+    291,
+    282,
+    287,
+    [
+     " `DEFAULT CURRENT_TIMESTAMP` means the time of the insert, and likewise",
+     " `clock_timestamp()`, `CURRENT_DATE` and `CURRENT_TIME`), primary keys,",
+     " single- and multi-column `UNIQUE`, foreign keys, and `CHECK` — all",
+     " **enforced** rather than merely accepted. A `CHECK` that evaluates to NULL",
+     " passes, which is PostgreSQL's rule and the opposite of a `WHERE` clause."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    287,
+    288
+   ],
+   [
+    "replace",
+    292,
+    294,
+    288,
+    290,
+    [
+     " row as it will be stored, so it sees the values defaults filled in. A",
+     " client-supplied value for one is refused, as PostgreSQL refuses it."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    290,
+    291
+   ],
+   [
+    "replace",
+    295,
+    304,
+    291,
+    300,
+    [
+     " what PostgreSQL expands them to: an integer column, `NOT NULL`, defaulting to",
+     " the next value of a sequence made with the table. As in PostgreSQL, a value",
+     " written explicitly into the column does not advance the sequence, so a later",
+     " default can repeat it. After a restart a plain table's sequence resumes above",
+     " the largest value stored, while a hash-partitioned table's resumes from a",
+     " durable reservation: exactly after a clean shutdown, and up to 1,024 values",
+     " further after a crash (a gap, as PostgreSQL's sequences leave). Only the",
+     " table whose `SERIAL` made the sequence reserves it: a second table that shares",
+     " it through a hand-written `DEFAULT nextval('…')` does not."
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    300,
+    301
+   ],
+   [
+    "replace",
+    305,
+    306,
+    301,
+    302,
+    [
+     " `ADD`/`DROP`/`RENAME COLUMN` and `ALTER … TYPE … USING`."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    302,
+    303
+   ],
+   [
+    "replace",
+    307,
+    308,
+    303,
+    304,
+    [
+     " statement names one, so tools that introspect `pg_catalog` work."
+    ]
+   ],
+   [
+    "equal",
+    308,
+    309,
+    304,
+    305
+   ],
+   [
+    "replace",
+    309,
+    311,
+    305,
+    307,
+    [
+     " built from the engine's own statement log, plus a `rows_scanned` column",
+     " PostgreSQL has no counterpart for."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    317,
+    307,
+    313
+   ],
+   [
+    "replace",
+    317,
+    319,
+    313,
+    315,
+    [
+     " column bytes and literals and has nowhere to evaluate an expression per row —",
+     " which is why `to_tsvector(…)` works in a select list but not in a predicate."
+    ]
+   ],
+   [
+    "equal",
+    319,
+    324,
+    315,
+    320
+   ],
+   [
+    "replace",
+    324,
+    325,
+    320,
+    321,
+    [
+     "See docs/postgres-compatibility.md for the"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    350,
+    321,
+    346
+   ],
+   [
+    "replace",
+    350,
+    351,
+    346,
+    347,
+    [
+     "See docs/mvcc.md."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    392,
+    347,
+    388
+   ],
+   [
+    "replace",
+    392,
+    393,
+    388,
+    389,
+    [
+     "docs/indexes.md."
+    ]
+   ],
+   [
+    "equal",
+    393,
+    421,
+    389,
+    417
+   ],
+   [
+    "replace",
+    421,
+    422,
+    417,
+    418,
+    [
+     "See docs/bit-bloom-filter-design.md for the"
+    ]
+   ],
+   [
+    "equal",
+    422,
+    463,
+    418,
+    459
+   ],
+   [
+    "replace",
+    463,
+    464,
+    459,
+    460,
+    [
+     "See docs/space-reclamation.md."
+    ]
+   ],
+   [
+    "equal",
+    464,
+    484,
+    460,
+    480
+   ],
+   [
+    "replace",
+    484,
+    485,
+    480,
+    481,
+    [
+     "`rasterizeddb_client` crate, which does not compile the"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    496,
+    481,
+    492
+   ],
+   [
+    "replace",
+    496,
+    503,
+    492,
+    493,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    503,
+    540,
+    493,
+    530
+   ],
+   [
+    "replace",
+    540,
+    543,
+    530,
+    533,
+    [
+     " there is no legacy peer to accommodate and no reason to keep TLS 1.2's",
+     " negotiable ciphers and downgrade dances. 0-RTT early data is off, because a",
+     " replayed request here is a repeated write."
+    ]
+   ],
+   [
+    "equal",
+    543,
+    544,
+    533,
+    534
+   ],
+   [
+    "replace",
+    544,
+    546,
+    534,
+    536,
+    [
+     " for drivers that speak nothing else; `--rdb-auth` takes `scram-sha-256`",
+     " (default) or `trust` and refuses the other two."
+    ]
+   ],
+   [
+    "equal",
+    546,
+    547,
+    536,
+    537
+   ],
+   [
+    "replace",
+    547,
+    551,
+    537,
+    541,
+    [
+     " the exchange safe even though the client does not verify the server's",
+     " self-signed certificate by default: an attacker who intercepts the connection",
+     " cannot relay the exchange onto their own connection to the real server,",
+     " because the proof is bound to the connection it was made on."
+    ]
+   ],
+   [
+    "equal",
+    551,
+    552,
+    541,
+    542
+   ],
+   [
+    "replace",
+    552,
+    553,
+    542,
+    543,
+    [
+     " through without a challenge."
+    ]
+   ],
+   [
+    "equal",
+    553,
+    554,
+    543,
+    544
+   ],
+   [
+    "replace",
+    554,
+    555,
+    544,
+    545,
+    [
+     " to the log in full — their text contains a password."
+    ]
+   ],
+   [
+    "equal",
+    555,
+    568,
+    545,
+    558
+   ],
+   [
+    "replace",
+    568,
+    569,
+    558,
+    559,
+    [
+     "|Listener|Socket|Turn TCP off|How callers on the socket log in|"
+    ]
+   ],
+   [
+    "equal",
+    569,
+    570,
+    559,
+    560
+   ],
+   [
+    "replace",
+    570,
+    573,
+    560,
+    563,
+    [
+     "|Native (`rasterizeddb_client`)|`--rdb-socket PATH`|`--rdb-tcp off`|`--rdb-socket-auth` (defaults to `--rdb-auth`)|",
+     "|Redis protocol|`--kv-socket PATH`|leave out `--kv-port`|`--kv-auth`|",
+     "|PostgreSQL|`--pg-socket-dir DIR`|`--pg-tcp off`|`--pg-socket-auth` (defaults to `--pg-auth`)|"
+    ]
+   ],
+   [
+    "equal",
+    573,
+    586,
+    563,
+    576
+   ],
+   [
+    "replace",
+    586,
+    588,
+    576,
+    578,
+    [
+     " its name is the operating-system user connecting, which the kernel reports.",
+     " The role must exist and be allowed to log in."
+    ]
+   ],
+   [
+    "equal",
+    588,
+    589,
+    578,
+    579
+   ],
+   [
+    "replace",
+    589,
+    595,
+    579,
+    585,
+    [
+     " its owner and group (`660` yes, `666` no), as it is allowed on TCP only on",
+     " loopback. A trust connection runs as the role it names, with that role's",
+     " privileges (the native client's `Client::connect_as_role(addr, options, \"role\")`, checked to exist",
+     " and be allowed to log in). One that names none is never an administrator: in",
+     " a database with roles it reaches the tables it made itself and what PUBLIC is",
+     " granted, nothing else."
+    ]
+   ],
+   [
+    "equal",
+    595,
+    596,
+    585,
+    586
+   ],
+   [
+    "replace",
+    596,
+    598,
+    586,
+    588,
+    [
+     " start-up. One another server is listening on, or a path that is not a socket,",
+     " is refused rather than taken. The file is removed at shutdown."
+    ]
+   ],
+   [
+    "equal",
+    598,
+    608,
+    588,
+    598
+   ],
+   [
+    "replace",
+    608,
+    609,
+    598,
+    599,
+    [
+     "A pgAdmin-style console for RasterizedDB, written in iced."
+    ]
+   ],
+   [
+    "equal",
+    609,
+    621,
+    599,
+    611
+   ],
+   [
+    "replace",
+    621,
+    622,
+    611,
+    612,
+    [
+     "server can actually change. See rdb_studio/README.md."
+    ]
+   ],
+   [
+    "equal",
+    622,
+    631,
+    612,
+    621
+   ],
+   [
+    "replace",
+    631,
+    646,
+    621,
+    622,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    646,
+    648,
+    622,
+    624
+   ],
+   [
+    "replace",
+    648,
+    649,
+    624,
+    625,
+    [
+     "See docs/introspection.md for what each figure means"
+    ]
+   ],
+   [
+    "equal",
+    649,
+    661,
+    625,
+    637
+   ],
+   [
+    "replace",
+    661,
+    665,
+    637,
+    638,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    665,
+    687,
+    638,
+    660
+   ],
+   [
+    "replace",
+    687,
+    695,
+    660,
+    661,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    695,
+    701,
+    661,
+    667
+   ],
+   [
+    "replace",
+    701,
+    702,
+    667,
+    668,
+    [
+     "See docs/replication.md for the wire format, the"
+    ]
+   ],
+   [
+    "equal",
+    702,
+    731,
+    668,
+    697
+   ],
+   [
+    "replace",
+    731,
+    736,
+    697,
+    702,
+    [
+     "|policy|what it does|",
+     "|---|---|",
+     "|`primary` (default)|always the first enabled primary|",
+     "|`round-robin`|the enabled primary holding the fewest tables|",
+     "|`free-space`|the enabled primary with the most available bytes, weighted|"
+    ]
+   ],
+   [
+    "equal",
+    736,
+    748,
+    702,
+    714
+   ],
+   [
+    "replace",
+    748,
+    763,
+    714,
+    715,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    763,
+    772,
+    715,
+    724
+   ],
+   [
+    "replace",
+    772,
+    780,
+    724,
+    725,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    780,
+    785,
+    725,
+    730
+   ],
+   [
+    "replace",
+    785,
+    786,
+    730,
+    731,
+    [
+     "move says which. See docs/kv-storage.md."
+    ]
+   ],
+   [
+    "equal",
+    786,
+    798,
+    731,
+    743
+   ],
+   [
+    "replace",
+    798,
+    799,
+    743,
+    744,
+    [
+     "The STORAGE tab in rdb_studio is the same"
+    ]
+   ],
+   [
+    "equal",
+    799,
+    806,
+    744,
+    751
+   ],
+   [
+    "replace",
+    806,
+    807,
+    751,
+    752,
+    [
+     "See docs/storage-pools.md for the on-disk format, what"
+    ]
+   ],
+   [
+    "equal",
+    807,
+    832,
+    752,
+    777
+   ],
+   [
+    "replace",
+    832,
+    833,
+    777,
+    778,
+    [
+     "See docs/kv-storage.md for the object layout, the"
+    ]
+   ],
+   [
+    "equal",
+    833,
+    853,
+    778,
+    798
+   ],
+   [
+    "replace",
+    853,
+    854,
+    798,
+    799,
+    [
+     "`--kv-persist` snapshot it. See docs/kv-cache.md for the"
+    ]
+   ],
+   [
+    "equal",
+    854,
+    893,
+    799,
+    838
+   ],
+   [
+    "replace",
+    893,
+    894,
+    838,
+    839,
+    [
+     "it. See docs/s3-backup.md for the design, the full flag"
+    ]
+   ],
+   [
+    "equal",
+    894,
+    905,
+    839,
+    850
+   ],
+   [
+    "replace",
+    905,
+    910,
+    850,
+    851,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    910,
+    922,
+    851,
+    863
+   ],
+   [
+    "replace",
+    922,
+    923,
+    863,
+    864,
+    [
+     "for all of it. See docs/branching.md."
+    ]
+   ],
+   [
+    "equal",
+    923,
+    935,
+    864,
+    876
+   ],
+   [
+    "replace",
+    935,
+    940,
+    876,
+    877,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    940,
+    982,
+    877,
+    919
+   ],
+   [
+    "replace",
+    982,
+    983,
+    919,
+    920,
+    [
+     "See docs/postgres-import.md for the type mapping, the"
+    ]
+   ],
+   [
+    "equal",
+    983,
+    987,
+    920,
+    924
+   ],
+   [
+    "replace",
+    987,
+    988,
+    924,
+    925,
+    [
+     "The native-protocol client SDK is `rasterizeddb_client` on crates.io: typed queries, transactions, an ORM, migrations and the key/value API. Any PostgreSQL, MySQL or SQL Server driver works against the matching listener too."
+    ]
+   ],
+   [
+    "equal",
+    988,
+    992,
+    925,
+    929
+   ],
+   [
+    "replace",
+    992,
+    993,
+    929,
+    930,
+    [
+     "To make adoption easier, Rasterized DB aims for compatibility with the PostgreSQL SQL dialect, the most widely used and supported SQL standard in production environments. Not every PostgreSQL feature is implemented (docs/postgres-compatibility.md says which), but familiar syntax and tools work without learning a proprietary query language."
+    ]
+   ],
+   [
+    "equal",
+    993,
+    995,
+    930,
+    932
+   ],
+   [
+    "replace",
+    995,
+    996,
+    932,
+    933,
+    [
+     "Most work is avoided rather than done faster. The filter index rules out whole runs of rows before they are read, B-tree and hash indexes answer point and range lookups, and an opt-in query cache (`--enable-cache`, `--cache-size`) remembers where a repeated query's rows are, so it does not scan again. For data that should not touch the disk at all, the Redis-compatible key/value store runs in the same process and answers both Redis clients and SQL."
+    ]
+   ],
+   [
+    "equal",
+    996,
+    1003,
+    933,
+    940
+   ],
+   [
+    "replace",
+    1003,
+    1004,
+    940,
+    941,
+    [
+     "- Sharding across nodes. A design exists in docs/sharding.md; nothing of it is built."
+    ]
+   ],
+   [
+    "equal",
+    1004,
+    1009,
+    941,
+    946
+   ],
+   [
+    "replace",
+    1009,
+    1010,
+    946,
+    947,
+    [
+     "`rasterizeddb_client` is the Rust SDK for the native protocol, with an ORM and migrations built in. There is no dedicated client for other languages: they connect with any PostgreSQL, MySQL or SQL Server driver."
+    ]
+   ],
+   [
+    "equal",
+    1010,
+    1011,
+    947,
+    948
+   ],
+   [
+    "replace",
+    1011,
+    1012,
+    948,
+    949,
+    [
+     "`RasterizedDb.Data` and `RasterizedDb.EntityFrameworkCore` are the .NET driver and Entity Framework Core provider for it. What either client puts on the wire is in docs/native-protocol.md."
+    ]
+   ],
+   [
+    "equal",
+    1012,
+    1014,
+    949,
+    951
+   ],
+   [
+    "replace",
+    1014,
+    1015,
+    951,
+    952,
+    [
+     "Rasterized DB is at version 1.x. What is stable is the server: its command-line flags, its wire protocols and the SQL it answers, along with the `rasterizeddb_client` and `rasterizeddb_embedded` crates, which follow semver. The Rust API of `rasterizeddb_core` is the server's internals and may change in any release."
+    ]
+   ],
+   [
+    "equal",
+    1015,
+    1018,
+    952,
+    955
+   ],
+   [
+    "replace",
+    1018,
+    1019,
+    955,
+    956,
+    [
+     "`rasterizeddb_embedded` runs the whole engine in-process and hands you a `rasterizeddb_client::Client` for it:"
+    ]
+   ],
+   [
+    "equal",
+    1019,
+    1029,
+    956,
+    966
+   ],
+   [
+    "replace",
+    1029,
+    1030,
+    966,
+    967,
+    [
+     "How releases are cut (crates and executables): docs/releasing.md."
+    ]
+   ],
+   [
+    "equal",
+    1030,
+    1032,
+    967,
+    969
+   ],
+   [
+    "replace",
+    1032,
+    1035,
+    969,
+    970,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1035,
+    1037,
+    970,
+    972
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

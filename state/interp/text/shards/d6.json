@@ -3960,5 +3960,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1251999095d8": {
+  "identity": {
+   "one_liner": "面向 AI 智能体的嵌入式 Rust 记忆引擎，提供衰减、消歧与图检索",
+   "review": "YantrikDB 是一个可嵌入的记忆引擎，为 AI 智能体持久化记忆，提供时间衰减、矛盾检测、自主整合、知识图谱及基于 HNSW 的召回。它以 Rust 库、Python 包和 MCP 服务三种形式分发，底层使用自带 SQLite 的单文件存储。README 明确指出并发限制：同一进程内不可用其他 SQLite 连接打开同一文件，否则可能损坏存储；Linux 下会检测并拒绝写入。Apache-2.0 许可。",
+   "highlights": [
+    "提供 record_text()/recall_text() 等接口，默认使用 potion-base-8M（256 维）嵌入模型，离线时回退到内置 potion-base-2M（64 维），并支持 reembed() 就地更换模型",
+    "包含五类索引：HNSW 向量索引、知识图谱、时间索引、衰减堆等，并支持 record/recall/relate/think 等记忆操作接口",
+    "内置可复现的评测脚本（benchmark、graph_lift、competitors、LongMemEval-S），并在 CI 中以回归检查门控"
+   ],
+   "use_cases": [
+    "为支持 MCP 的客户端（如 Claude、Cursor、Windsurf、Copilot）接入自动记忆与矛盾检测",
+    "在 Python 或 Rust 应用中嵌入单文件本地记忆存储，离线可用、联网后同步",
+    "需要通过 yantrikdb-server 提供的 HTTP API / MCP / openraft 集群访问同一记忆引擎的场景"
+   ]
+  },
+  "sha": "1251999095d8",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93cdd61d35fa": {
+  "identity": {
+   "one_liner": "面向 Node.js 和浏览器的数据对象与应用访问框架，含 ORM、用户管理与 REST/PubSub 服务",
+   "review": "Nymph.js 是一个用于 Node.js 和浏览器的应用数据与访问框架，包含带嵌套原子事务的 ORM（Nymph）、查询语言、用户与组管理系统（Tilmeld）、REST 服务器和 PubSub 服务器。数据库后端支持 SQLite3、MySQL、PostgreSQL，可组合安装相应 npm 包使用，也适用于 Electron 应用。",
+   "highlights": [
+    "ORM 支持嵌套原子事务和查询语言，提供 MySQL、PostgreSQL、SQLite3 三种数据库驱动",
+    "Tilmeld 提供用户与组管理、访问控制、认证及 XSRF 防护，支持多域管理",
+    "REST 服务器以 Express 中间件形式提供端点，PubSub 服务器基于 WebSocket 支持订阅实体、查询和 UID 的变更"
+   ],
+   "use_cases": [
+    "Node.js 后端应用的数据库对象建模与查询",
+    "浏览器端通过 REST 客户端远程读写 Nymph 服务器数据并实时订阅变更",
+    "Electron 应用内嵌 SQLite 数据库的本地数据管理"
+   ]
+  },
+  "sha": "93cdd61d35fa",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a25572cb7a0d": {
+  "identity": {
+   "one_liner": "自托管的 AI Agent 平台，基于 Docker 部署，集成多模型与 MCP 工具",
+   "review": "Ontheia 是一个在自有基础设施上运行的 AI Agent 平台，采用 TypeScript 与 PostgreSQL 构建，以 Docker Compose 部署。它支持 Claude、GPT、Gemini、Grok、Ollama 等模型接入，提供基于 MCP 的工具连接、技能模块、带 pgvector 的长期记忆、可视化 Chain Engine 工作流、定时任务与 Webhook 触发器。数据通过 PostgreSQL Row Level Security 做多用户隔离。需 Docker 24+、约 2GB 内存及至少一个模型 API 密钥，可交互式脚本或手动安装。",
+   "highlights": [
+    "支持多模型接入：Claude、GPT、Gemini、Grok、Ollama 及 OpenAI 兼容接口，并可按 agent 配置所用模型",
+    "内置 RAG 长期记忆（pgvector），按情景、语义、程序、工作、文档五类记忆组织，按用户与命名空间隔离",
+    "提供 MCP 工具连接、可复用 Skills、多 Agent 委派协作、可视化 Chain Engine、定时任务、Webhook 触发器与待审批 Inbox"
+   ],
+   "use_cases": [
+    "需要将 AI 应用部署在自有服务器、控制数据边界的组织场景",
+    "通过 Webhook 或定时任务驱动无人值守的 agent 运行，并在 Inbox 中审批工具调用",
+    "将多步流程编排为无代码工作流，或让 agent 之间拆分并协调复杂任务"
+   ]
+  },
+  "sha": "a25572cb7a0d",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f07f3527f42f": {
+  "identity": {
+   "one_liner": "Qt6/C++ 桌面 booru 客户端，本地 SQLite 索引图库并保留原始标签",
+   "review": "B.LAIR_QT 是一款基于 Qt6 与 C++ 的桌面 booru 浏览客户端，提供多站搜索、原图下载与本地图库。下载文件存于普通文件夹，标签写入旁边的 SQLite 索引，并生成隐藏的 .txt sidecar 文件；删除数据库后文件仍可用其他工具访问。项目提供 Linux、Windows、macOS（Apple Silicon）与 FreeBSD 的安装包，并支持 Python 插件扩展站点引擎。README 注明程序不播放声音、不登录账户、不上传内容，插件不做沙箱隔离。",
+   "highlights": [
+    "通过 8 种通用解析引擎（Danbooru、Gelbooru/dapi、Moebooru、e621、Philomena、Szurubooru、Shimmie2 及无 API 的 HTML 抓取桥）搜索多个 booru 站点",
+    "下载文件写入真实嵌套文件夹，标签存入 SQLite 索引并为每个图片生成 .txt sidecar，支持库内按标签搜索与按文件夹过滤",
+    "支持 Python 插件添加新站点引擎，可粘贴 Cookie 与 User-Agent 访问 Cloudflare 等保护下的站点"
+   ],
+   "use_cases": [
+    "需要同时搜索并从多个 booru 站点批量下载原图的用户",
+    "希望本地图库文件保留原始标签、可用文件管理器和其他工具直接访问的用户",
+    "需要接入列表之外的自定义 booru 站点（自动探测引擎或编写 Python 插件）的用户"
+   ]
+  },
+  "sha": "f07f3527f42f",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

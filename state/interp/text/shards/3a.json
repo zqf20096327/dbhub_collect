@@ -3365,5 +3365,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "caf41fd5d4aa": {
+  "identity": {
+   "one_liner": "在 macOS/Linux 上用 Ansible 兼容 inventory 创建固定 IP QEMU 本地虚拟机的工具",
+   "review": "Barn 是一个 Go 编写的本地虚拟机管理工具，读取 Ansible 兼容的 YAML inventory，通过 QEMU（macOS 上用 HVF，Linux 上用 KVM）启动带固定 IP、SSH 访问和测试数据盘的 Linux 虚拟机，同一 inventory 可供 Pigsty 部署 PostgreSQL 等服务使用；在 Apple Silicon 上还能通过 Virtualization.framework 运行 macOS 27 虚拟机。命令行管理节点，支持热调整资源、跨架构软件模拟，每用户仅保留一个 Linux 部署。",
+   "highlights": [
+    "以 Ansible 兼容 YAML inventory 描述节点，启动带固定 IP、SSH 和 /data 测试盘（默认 64 GiB 根盘 + 128 GiB 数据盘）的 QEMU 虚拟机",
+    "支持跨架构 guest（如 Apple Silicon 上经 TCG 运行 amd64 Linux），macOS guest 使用 Apple Virtualization.framework，提供桌面、共享文件夹和剪贴板共享",
+    "支持运行中虚拟机的 CPU/内存/磁盘调整（resize）、镜像目录验证（1.5.0 用 ML-DSA-87）、以及 --json/--yaml 结构化输出供脚本调用"
+   ],
+   "use_cases": [
+    "在 macOS 或 Linux 本机搭建多节点 Linux 实验环境，供 PostgreSQL 及其他服务的开发测试",
+    "用与 Pigsty 相同的 inventory 文件先建虚拟机再部署服务",
+    "需要跨架构兼容性测试时通过 TCG 软件模拟运行非本机架构的 guest"
+   ]
+  },
+  "sha": "caf41fd5d4aa",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

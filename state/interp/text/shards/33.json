@@ -3442,5 +3442,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fda88aa6a22d": {
+  "identity": {
+   "one_liner": "GaussDB/openGauss 诊断智能体的 Kubernetes 容器化交付方案",
+   "review": "该项目将 opencode 与 GaussDB/openGauss DBA 技能集打包进 Kubernetes 运行：每个用户一个无状态 Agent Pod，会话与知识库状态全部存于 NAS（RWX PVC），诊断、知识库导入、前端、标准知识库等由多个镜像分别承载。交付面为行内实施、运维、DBA 与决策者，配套从快速搭建到上线检查的多份部署文档。SQLite 直接落在 NAS，依赖 NFS 锁配置与单 Pod 独占等约束。",
+   "highlights": [
+    "诊断、知识库导入、前端与标准知识库分离为多个镜像，支持 x86_64 与 aarch64 构建，可出离线交付包",
+    "每个用户一个无状态 runtime Pod，历史会话存于 NAS 上 users/<工号>/ 的 SQLite，新 Pod 挂载后自动可见",
+    "内置 SQL 白名单（133 条）与健康检查、Top SQL、WDR、死锁日志解析、存储过程诊断等技能；支持固定池化与凭据代理"
+   ],
+   "use_cases": [
+    "为行内 DBA / 应用 DBA 提供按工号隔离的容器化诊断环境",
+    "管理员通过 kb-import 镜像导入文档、网页剪藏、扫描件 PDF 等构建知识库",
+    "基于 openFuyao 沙箱平台在测试环境以微型虚拟机方式运行（预览模式）"
+   ]
+  },
+  "sha": "fda88aa6a22d",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3776,5 +3776,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4d6896b7bb05": {
+  "identity": {
+   "one_liner": "拦截AI编码代理shell命令的Rust门控，预览后果并支持回滚备份",
+   "review": "Termaxa是一个Rust二进制，插入Claude Code、Codex、Cursor、Copilot CLI、Hermes Agent等代理的hook路径，对每条shell命令执行策略判定、后果预览、执行前备份和审计记录。提供brew/cargo/winget/scoop安装，支持observe观察模式渐进启用enforce模式。README明确其无法理解用户意图，路径拼错时只如实报告该路径的波及范围。",
+   "highlights": [
+    "按仓库内策略文件对命令判定允许/询问/拒绝，复合命令按&&、||、;、|分段取最危险段",
+    "执行前预览后果并备份：文件删除计数、force push丢失的提交、DROP TABLE行数估计（来自pg_class.reltuples）、reset --hard丢弃的未提交修改，termaxa rollback可回滚",
+    "熔断器跨shell统计破坏性意图（阈值默认2），决策写入仅追加、哈希链式日志；doctor用must-deny负载探测hook是否真正触发；replay读取Claude Code与Codex历史transcript进行回放判定"
+   ],
+   "use_cases": [
+    "运行AI编码代理的开发者希望在命令执行前获知删除、强推、重置等操作的波及范围并获得备份",
+    "无人值守运行代理时依赖策略拒绝与熔断机制限制反复重试的破坏性命令",
+    "接入前先用termaxa replay与report评估已有代理历史命令的命中情况，再以observe模式过渡到enforce"
+   ]
+  },
+  "sha": "4d6896b7bb05",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7751fae55339": {
+  "identity": {
+   "one_liner": "本地音频采样浏览器，用SQLite目录索引与声学相似度检索既有采样文件",
+   "review": "SONICATOR 是一款运行于 macOS/Windows/Linux 的本地采样浏览器，用 C++20 与 JUCE 构建，内置 SQLite 索引扫描已有采样文件夹，记录名称、格式、测得的音频特征、标签与元数据，原始音频只读不改。它面向拥有大量采样文件、希望在本地离线检索的用户。Linux 版标注为预览状态，音频设备与拖放等尚未验证。",
+   "highlights": [
+    "单输入框支持路径文本、掩码、ext:/type:/tag:/key:/bpm: 等字段过滤、排除项、可选替代与数值范围查询，含 10 条搜索历史",
+    "提供按声学相似度排序的 Find similar 检索、标签/AutoTag/Favorites 管理，以及波形编辑、Split by silence 等批量处理",
+    "随附 VST3/AU 插件与主程序共享同一目录和设置，支持 Match BPM/Match Scale；可读取 REX2、SoundFont 2、EXS24/NKI/SFZ、MOD/XM/S3M 等格式"
+   ],
+   "use_cases": [
+    "将分散的采样包、硬盘或旧采样器合集建立统一可搜索目录，保持文件原位不动",
+    "在 DAW 内通过插件按 BPM/调性筛选循环并拖入工程",
+    "离线管理数十万级采样文件，进行去重（SHA-256）、批量格式转换与按静音切分"
+   ]
+  },
+  "sha": "7751fae55339",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

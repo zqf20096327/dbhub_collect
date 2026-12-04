@@ -3949,5 +3949,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ff68ac93982b": {
+  "identity": {
+   "one_liner": "面向 Oracle 全技术栈的可安装技能集合，按领域组织并以 npx 安装",
+   "review": "Oracle Skills 是一个按领域（db、oci、graal、fusion、apex 等）组织的技能仓库，供开发者、管理员和 AI 代理获取带来源引用的 Oracle 指南。通过 npx skills add 按需安装单个领域，或作为 Claude Code 插件市场注册使用。内容基于官方文档，含版本覆盖标准（以 19c 为基线）。部分领域（fusion、apex）尚为占位目录。",
+   "highlights": [
+    "提供按领域划分的可安装技能，每个领域含 SKILL.md 作为目录与路由入口",
+    "支持 npx skills add 安装，并可作为 Claude Code 插件市场发布各领域插件",
+    "要求版本特定技能包含 Oracle 版本说明章节，默认以 19c 为兼容基线"
+   ],
+   "use_cases": [
+    "为 AI 代理按需加载 Oracle Database、OCI、GraalVM 等特定领域的指导技能",
+    "开发者在 Claude Code 中通过插件市场按领域启用 Oracle 相关技能",
+    "Oracle 技术贡献者按 SKILL_AUTHORING_GUIDE.md 与目录规范编写新领域技能"
+   ]
+  },
+  "sha": "ff68ac93982b",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "217b0ba93dfd": {
+  "identity": {
+   "one_liner": "Rust 编写的终端数据库客户端，单二进制支持多种数据库并提供 MCP 只读接口",
+   "review": "tql 是运行于终端的数据库客户端，用 Rust 编写并发布为单个静态链接二进制文件。它连接 MySQL、MariaDB、PostgreSQL、SQL Server、SQLite、DuckDB、libSQL/Turso、ClickHouse、Snowflake、Redis/Valkey，以及遵循这些协议的托管数据库（Neon、Supabase、PlanetScale 等）。界面中的 SQL 面板始终显示生成当前视图的语句；MCP 服务器与界面共用同一代码路径，代理侧仅可读，所有语句写入共享历史。支持 TLS、SSH 隧道连接。",
+   "highlights": [
+    "SQL 面板显示生成屏幕内容的语句，排序/筛选操作会生成对应 order by/where 且值以绑定方式传入",
+    "通过 MCP 为 AI 代理提供只读访问，与界面和 tql query 命令共用同一代码路径与历史记录",
+    "单文件二进制内置全部数据库驱动，Linux 下静态链接，首次运行自动创建配置目录，无需初始配置"
+   ],
+   "use_cases": [
+    "在终端中浏览和编辑 MySQL/PostgreSQL/SQLite 等数据库，或通过 SSH 隧道访问托管数据库",
+    "让 AI 代理通过 MCP 以只读方式访问数据库，操作记录与人工操作共享同一历史",
+    "通过带颜色标签和只读模式区分生产环境连接，编辑需 :w 确认提交"
+   ]
+  },
+  "sha": "217b0ba93dfd",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5586281bff79": {
+  "identity": {
+   "one_liner": "自托管的 PHP 轻量级 CMS，核心内置页面、博客、商店与活动模块",
+   "review": "SwiftyEdit 是一个面向网站、博客、商店和活动场景的自托管 PHP CMS（PHP 8.3+，GPL-3.0）。默认使用 SQLite，无需数据库服务器，也支持 MySQL 5.6+；后端用 Twig 和 HTMX，前端主题用 Smarty。提供 REST API（只读，写入在路线图中），项目主要由一人开发维护。",
+   "highlights": [
+    "页面、博客、商店（含数字产品）和活动报名均包含在同一核心中，不依赖插件堆叠",
+    "默认运行于 SQLite，内容与订单存于本地文件；默认主题与核心不加载第三方 CDN 资源",
+    "插件为 plugins/ 目录下的文件夹，含 info.json 清单，可通过 se_add_global_hook 等 hook 响应前后端事件"
+   ],
+   "use_cases": [
+    "需要页面、新闻/博客、少量商品销售与活动报名的小型站点",
+    "无法或不便部署独立数据库服务器、希望数据保留在自己主机上的托管环境",
+    "面向欧洲 GDPR 合规要求、需避免跟踪与外部服务的网站运营"
+   ]
+  },
+  "sha": "5586281bff79",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e05072f24f17": {
+  "identity": {
+   "one_liner": "自托管 RSS/Atom 聚合器，Symfony 8 + FrankenPHP，AI 分类摘要，亦可作独立桌面/移动应用",
+   "review": "该项目是一个自托管的 RSS/Atom 新闻聚合器，支持 AI 分类、摘要、翻译、情感打分与全文检索，亦可将 PHP 编译为 WebAssembly 打包为 Tauri 2 独立应用（Android/桌面）离线运行。服务器版提供 Docker 部署，单用户认证但架构预留多用户；独立应用预览阶段摘要仅基于规则，不支持配置 AI 密钥。",
+   "highlights": [
+    "提供两种运行形态：Docker 服务器版（FrankenPHP + PostgreSQL）与内嵌 SQLite 的 Tauri 2 独立应用（Android APK、Windows MSI、macOS DMG、Linux AppImage/.deb）",
+    "通过 OpenRouter 免费模型实现文章分类、摘要、关键词提取、翻译（EN/DE/FR）与情感打分，带规则回退与模型故障转移链，也可指向 Ollama 等 OpenAI 兼容端点",
+    "支持全文检索（SEAL + Loupe）、故事聚类去重、按语气重排序、定期摘要、智能提醒，并通过 Fever/Google Reader API、Atom/JSON Feed 输出及 MCP 接口对接外部阅读器与助手"
+   ],
+   "use_cases": [
+    "在家庭服务器或 homeserver 上用 Docker 聚合多个 RSS/Atom 源并生成 AI 摘要与定期摘要",
+    "无服务器环境下在 Android 或桌面安装独立应用，本地抓取订阅源并离线阅读",
+    "通过 Fever/Google Reader API 在 NetNewsWire、Reeder 等阅读器中同步阅读状态与书签"
+   ]
+  },
+  "sha": "e05072f24f17",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3717,5 +3717,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "506f15231b7f": {
+  "identity": {
+   "one_liner": "Go 模块化单体 REST API 样板，分层架构由测试强制约束",
+   "review": "这是一个基于 net/http 的 Go REST API 起始模板，采用模块化单体结构，功能模块按 Clean Architecture 分层组织（领域、用例、REST 传输层、Postgres 网关），并内置一个 article 参考模块。数据层用 pgx 加 goose 迁移，错误响应遵循 RFC 9457，集成 OpenTelemetry。它面向需要从零搭建 Go HTTP 服务的开发者，附带 AGENTS.md 约定架构规则，并要求 Go 1.26+ 或 Docker 运行。",
+   "highlights": [
+    "模块内含领域、用例、REST 传输与 Postgres 网关四层，导入规则由架构测试强制执行",
+    "通过 pgx 访问 PostgreSQL，嵌入 goose 迁移；提供工作单元支持跨仓库事务提交或回滚",
+    "提供 log/slog 结构化日志与 OpenTelemetry 追踪、指标，经 OTLP/HTTP 推送到收集器"
+   ],
+   "use_cases": [
+    "作为新 Go REST API 服务的起始代码骨架",
+    "需要按 Clean Architecture 组织功能模块的模块化单体项目",
+    "需要 pgx/goose、OpenTelemetry、结构化日志等基础设施开箱即用的服务开发"
+   ]
+  },
+  "sha": "506f15231b7f",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

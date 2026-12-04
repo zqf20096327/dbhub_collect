@@ -38862,5 +38862,1623 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "506f15231b7f+2": {
+  "fn": "snykk/go-rest-boilerplate",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "authentication and in-process events. docs/extending.md shows where everything else plugs"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    14,
+    7,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     " Client IPs come from `X-Forwarded-For` only behind trusted proxies."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    17,
+    15,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     " ports belong to the use cases, and a test enforces the import rules."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    18,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     " commit or roll back together; updates hold the entity's row lock."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     " with bcrypt password hashing and random codes and tokens for a sign-in module."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     " does not wire it; a feature that sends mail does, as docs/extending.md shows."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     " formatted output."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    26,
+    28
+   ],
+   [
+    "replace",
+    28,
+    34,
+    28,
+    34,
+    [
+     " - the service, version and environment on every record;",
+     " - the request, trace and span IDs of the request, and the file and line of the logging call;",
+     " - one record per request with its query and body, redacted by key, the caller and, for an unexpected",
+     " error, the code path from the gateway that met it up through the use case;",
+     " - secrets redacted;",
+     " - a level that operators change while the service runs."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    34,
+    35
+   ],
+   [
+    "replace",
+    35,
+    41,
+    35,
+    41,
+    [
+     " - W3C trace context from callers;",
+     " - a span per request named after its route, and one per SQL query;",
+     " - request durations per route, query durations, connection pool statistics and Go runtime metrics;",
+     " - both pushed over OTLP/HTTP to a collector;",
+     " - request IDs equal to the trace ID;",
+     " - a compose profile with an OpenTelemetry Collector and Jaeger."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    41,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     " architecture's import rules as a test."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    46,
+    47
+   ],
+   [
+    "replace",
+    47,
+    49,
+    47,
+    49,
+    [
+     " generated code.",
+     "- Example lines that grow the core into fuller services, each a branch of its own: see Examples."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    75,
+    49,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "`make help` lists every target. AGENTS.md holds the rules for changing the code: architecture,"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    83,
+    76,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "|Variable|Default|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    84,
+    85
+   ],
+   [
+    "replace",
+    85,
+    109,
+    85,
+    109,
+    [
+     "|`APP_ENV`|`development`|`development` or `production`|",
+     "|`SERVICE_NAME`|`go-rest-boilerplate`|The service in log records and traces|",
+     "|`HTTP_ADDR`|`:8080`||",
+     "|`HTTP_READ_HEADER_TIMEOUT`|`5s`|Go duration syntax|",
+     "|`HTTP_READ_TIMEOUT`|`15s`||",
+     "|`HTTP_WRITE_TIMEOUT`|`15s`||",
+     "|`HTTP_IDLE_TIMEOUT`|`60s`||",
+     "|`HTTP_SHUTDOWN_TIMEOUT`|`10s`|How long requests in flight may run after SIGTERM; the components get a second more to stop, then the resources as long again to close, so a container's stop grace period must exceed twice this (`deployment/compose.yml` sets 25s)|",
+     "|`HTTP_BODY_LIMIT_BYTES`|`1048576`||",
+     "|`HTTP_TRUSTED_PROXIES`|none|Comma-separated CIDRs of reverse proxies whose `X-Forwarded-For` is trusted|",
+     "|`HTTP_CORS_ALLOWED_ORIGINS`|`*` in development|Comma-separated; required in production|",
+     "|`LOG_LEVEL`|`info`|`debug`, `info`, `warn`, `error`|",
+     "|`LOG_FORMAT`|`text` in development, `json` in production|`text` or `json`|",
+     "|`LOG_SOURCE`|`true`|Adds `source`, the file and line of each logging call|",
+     "|`LOG_REDACT_KEYS`|none|Key names, comma-separated, matched whole and in any case: their values in a request's body or query are written as `[REDACTED]`|",
+     "|`LOG_BODY_MAX_BYTES`|`4096`|The longest request body or query a record keeps, after redaction; `0` keeps none|",
+     "|`SWAGGER_ENABLED`|`true` in development, `false` in production||",
+     "|`OTEL_EXPORTER_OTLP_ENDPOINT`|none|OTLP/HTTP base URL of the collector traces and metrics are pushed to, such as `http://collector:4318`; the other `OTEL_EXPORTER_OTLP_*` variables of the process environment also apply, and `OTEL_RESOURCE_ATTRIBUTES` adds resource attributes|",
+     "|`TRACING_SAMPLE_RATIO`|`1`|Share of new traces recorded, 0 to 1; a trace the caller sampled is always recorded; metrics are never sampled|",
+     "|`METRICS_EXPORT_INTERVAL`|`60s`|How often metrics are pushed|",
+     "|`ADMIN_TOKEN`|none|Bearer token of the operator endpoints under `/admin`, at least 32 characters; unset, they do not exist|",
+     "|`DATABASE_URL`|required|pgx connection string; pool settings through URL parameters such as `pool_max_conns`|",
+     "|`ARTICLE_DEFAULT_PAGE_SIZE`|`20`|Articles in a list that asks for no `limit`|",
+     "|`ARTICLE_MAX_PAGE_SIZE`|`100`|The most articles a list returns; not below `ARTICLE_DEFAULT_PAGE_SIZE`|"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    115,
+    109,
+    115
+   ],
+   [
+    "replace",
+    115,
+    116,
+    115,
+    116,
+    [
+     "|Method|Path|Success|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    116,
+    117
+   ],
+   [
+    "replace",
+    117,
+    127,
+    117,
+    127,
+    [
+     "|GET|`/health`|200 while the process serves|",
+     "|GET|`/ready`|200 when the database answers, 503 otherwise|",
+     "|POST|`/v1/articles`|201 with `Location`|",
+     "|GET|`/v1/articles?limit=&offset=`|200, published articles, newest first|",
+     "|GET|`/v1/articles/{id}`|200 for a published article, 404 for a draft|",
+     "|GET|`/v1/articles/drafts?limit=&offset=`|200, drafts, newest first|",
+     "|GET|`/v1/articles/drafts/{id}`|200 for a draft|",
+     "|PATCH|`/v1/articles/{id}`|200|",
+     "|POST|`/v1/articles/{id}/publish`|200|",
+     "|DELETE|`/v1/articles/{id}`|204|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    134,
+    127,
+    134
+   ],
+   [
+    "replace",
+    134,
+    139,
+    134,
+    135,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    143,
+    135,
+    139
+   ],
+   [
+    "replace",
+    143,
+    144,
+    139,
+    140,
+    [
+     "module card, internal/modules/article/README.md, and in the OpenAPI"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    149,
+    140,
+    145
+   ],
+   [
+    "replace",
+    149,
+    168,
+    145,
+    164,
+    [
+     " - Every record carries `service`, `version` and `env`. Inside a request it also carries `request_id`,",
+     " `trace_id` and `span_id`, and with `LOG_SOURCE` it carries `source`, the file and line of the logging",
+     " call.",
+     " - Each request writes one access record, `http request`, with `method`, `route` (the route pattern, or",
+     " `unmatched`), `path` (as sent, escaped, cut at 2048 bytes), `status`, `bytes`, `duration_ms` and",
+     " `client_ip`, and, when they apply:",
+     " - `request.query`, the query's parameters as a JSON object, or a marker when the query does not parse;",
+     " - `request.body`, the body the handler read: when it is one JSON value, whatever its `Content-Type`, as",
+     " sent without the whitespace between its tokens; any other body, one the handler did not read to its",
+     " end, or one over 1 MiB, as a marker such as `[multipart/form-data, 5120 bytes]`;",
+     " - `code`, the problem's code, when the response is a problem;",
+     " - `errors`, when the problem lists invalid fields, as `validation_failed` does: the `field`, cut at 128",
+     " bytes, and `rule` of each, at most 20, with `errors_total`, their number, when there are more;",
+     " - `user_id`, when `auth.Authenticate` identified the caller;",
+     " - `error` and `error_stack`, for an unexpected error: its text and, when a gateway wrapped it with",
+     " `errstack`, the frames from that gateway up through the use case and the handler, without those of the",
+     " HTTP middleware (`httpserver`, `auth`), innermost first, at most 10;",
+     " - `panic` and `stack`, for a panic;",
+     " - the attributes that code on the request's path adds with `httpserver.AddLogAttrs`."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    173,
+    164,
+    169
+   ],
+   [
+    "replace",
+    173,
+    180,
+    169,
+    170,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    182,
+    170,
+    172
+   ],
+   [
+    "replace",
+    182,
+    199,
+    172,
+    189,
+    [
+     " - Levels: probes (`/health`, `/ready`) at `DEBUG`; a response with status 500 or more at `ERROR`, with 400",
+     " or more at `WARN`, and any other at `INFO`; a request that panicked at `ERROR`, whatever its status or",
+     " path. `LOG_LEVEL=warn` keeps refused requests and server errors only. A record the level filters out is",
+     " never built, so it costs no parsing or redaction.",
+     " - Redaction: in every record, the value of a key that contains `password`, `passwd`, `secret`, `token`,",
+     " `authorization`, `cookie`, `api_key`, `apikey` or `private_key`, in any case, is written as `[REDACTED]`.",
+     " In `request.query` and `request.body` that holds at any depth, inside arrays too, and also for the key",
+     " names `LOG_REDACT_KEYS` lists, matched whole and in any case. The query and a JSON body are then cut at",
+     " `LOG_BODY_MAX_BYTES` bytes, with `…[truncated, <n> bytes]` appended; `0` keeps neither. The access record",
+     " holds no header. Nothing else is redacted: `path` is written as sent, cut at 2048 bytes, whatever",
+     " `LOG_BODY_MAX_BYTES`, so a secret never goes in a path segment; `error`, `panic` and the attributes a",
+     " module adds are written as they are, so an error message never quotes a submitted value, and an",
+     " `errstack.Wrap` message names an operation, never a value.",
+     " - Logs hold personal data: `request.body` keeps what the client sent, such as a name or an email address,",
+     " unless its key is redacted. Limit who may read the logs and how long they are kept, list a project's",
+     " sensitive keys in `LOG_REDACT_KEYS`, or set `LOG_BODY_MAX_BYTES=0` where no body or query may be kept;",
+     " the path stays."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    189,
+    190
+   ],
+   [
+    "replace",
+    200,
+    207,
+    190,
+    197,
+    [
+     " - A request continues the caller's `traceparent`. Its span is named after its route, such as",
+     " `GET /v1/articles/{id}`.",
+     " - Each SQL query is a child span named after its operation, without its arguments.",
+     " - Without `OTEL_EXPORTER_OTLP_ENDPOINT`, the IDs still exist but no span is pushed.",
+     " - A request without `X-Request-ID` gets its trace ID as its request ID, so one ID finds it in the logs",
+     " and in the traces. Requests that continue one caller's trace therefore share a request ID; their span",
+     " IDs tell them apart."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    197,
+    198
+   ],
+   [
+    "replace",
+    208,
+    212,
+    198,
+    202,
+    [
+     " - `http.server.request.duration`, by method, status and `http.route`, never by raw path or `Host` header;",
+     " - `db.client.operation.duration`, by SQL operation;",
+     " - `pgxpool.*`, such as acquired, idle and maximum connections and the time spent waiting for one;",
+     " - `go.*`: goroutines, memory and garbage collection."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    202,
+    203
+   ],
+   [
+    "replace",
+    213,
+    217,
+    203,
+    207,
+    [
+     " `deployment.environment.name`, `host.name` and a `service.instance.id` of its own, so the series of two",
+     " replicas never merge. `OTEL_RESOURCE_ATTRIBUTES` adds attributes, such as the pod's, and may set the",
+     " instance ID; a malformed value stops the start-up. Errors of the telemetry itself, such as a failed export,",
+     " are logged at `WARN`."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    223,
+    207,
+    213
+   ],
+   [
+    "replace",
+    223,
+    226,
+    213,
+    216,
+    [
+     " Traces are at <http://localhost:16686>. The collector prints the metrics to its log, and",
+     " deployment/otel-collector.yaml is where a real metrics backend, such as",
+     " Prometheus or Grafana Mimir, would be configured."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    233,
+    216,
+    223
+   ],
+   [
+    "replace",
+    233,
+    234,
+    223,
+    224,
+    [
+     " for example `docker build --build-arg VERSION=v1.0.0 --build-arg COMMIT=$(git rev-parse HEAD) …`."
+    ]
+   ],
+   [
+    "equal",
+    234,
+    241,
+    224,
+    231
+   ],
+   [
+    "replace",
+    241,
+    251,
+    231,
+    232,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    255,
+    232,
+    236
+   ],
+   [
+    "replace",
+    255,
+    256,
+    236,
+    237,
+    [
+     "Follow internal/modules/README.md: the module anatomy, the steps, and the"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    260,
+    237,
+    241
+   ],
+   [
+    "replace",
+    260,
+    261,
+    241,
+    242,
+    [
+     "docs/extending.md names the place for each capability a growing service adds: units of"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    267,
+    242,
+    248
+   ],
+   [
+    "replace",
+    267,
+    268,
+    248,
+    249,
+    [
+     "release merges; RELEASING.md describes how a line is released and kept in"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    270,
+    249,
+    251
+   ],
+   [
+    "replace",
+    270,
+    271,
+    251,
+    252,
+    [
+     "|Line|Built on|Modules|What it shows|Start|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    252,
+    253
+   ],
+   [
+    "replace",
+    272,
+    273,
+    253,
+    254,
+    [
+     "|`examples/standard-blog`|`v0.4.1`|`article`, `identity`, `comment`|Sign-in with JWT and roles, modules calling each other through their APIs, an in-process event, email through Mailpit, seed data|`git clone --branch examples/standard-blog https://github.com/snykk/go-rest-boilerplate.git`|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    276,
+    254,
+    257
+   ],
+   [
+    "replace",
+    276,
+    279,
+    257,
+    260,
+    [
+     "1. On `master`, read AGENTS.md for the rules of the code, the",
+     " card of the `article` module for one module from its domain to its",
+     " endpoints, and docs/extending.md for where each capability plugs in."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    260,
+    261
+   ],
+   [
+    "replace",
+    280,
+    284,
+    261,
+    265,
+    [
+     " Examples: standard-blog,",
+     " for what the line adds and how to run it. Its",
+     " learning path",
+     " then walks the line's commits in order, one step per commit."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    295,
+    265,
+    276
+   ],
+   [
+    "replace",
+    295,
+    296,
+    276,
+    277,
+    [
+     " and each test gets a database of its own in it."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    303,
+    277,
+    284
+   ],
+   [
+    "replace",
+    303,
+    304,
+    284,
+    285,
+    [
+     "|Version|Release|Structure|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    285,
+    286
+   ],
+   [
+    "replace",
+    305,
+    312,
+    286,
+    293,
+    [
+     "|`v0.1.0`|go-rest-boilerplate initial release|Gin, layers versioned under `v1`, sqlx, JWT and OTP activation|",
+     "|`v0.2.0`|go-rest-boilerplate bounded contexts release|`users` and `auth` bounded contexts, refresh tokens, observability|",
+     "|`v0.3.0`|go-rest-boilerplate modular core release|A minimal modular monolith on `net/http`: one reference module, platform packages, architecture test|",
+     "|`v0.4.0`|go-rest-boilerplate platform packages release|JWT access tokens, password hashing, random codes and tokens, an SMTP mailer, and secret settings that never print|",
+     "|`v0.4.1`|go-rest-boilerplate example lines release|Release tooling for example lines; the problem code of a refused value|",
+     "|`v0.4.2`|go-rest-boilerplate examples hub release|The Examples section, guide links to the standard example, and a weekly merge check of the example lines|",
+     "|`v0.5.0`|go-rest-boilerplate request logging release|Request data, caller and the origin of errors in each request's record, with levels that decide what is written|"
+    ]
+   ],
+   [
+    "equal",
+    312,
+    313,
+    293,
+    294
+   ],
+   [
+    "replace",
+    313,
+    315,
+    294,
+    296,
+    [
+     "`git checkout v0.2.0` shows an earlier structure in full. CHANGELOG.md records what each",
+     "release changed, and RELEASING.md describes how a change becomes a release."
+    ]
+   ],
+   [
+    "equal",
+    315,
+    317,
+    296,
+    298
+   ],
+   [
+    "replace",
+    317,
+    321,
+    298,
+    299,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    299,
+    300
+   ],
+   [
+    "replace",
+    322,
+    324,
+    300,
+    301,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-04"
+ },
+ "f2d0c1caa14a+2": {
+  "fn": "montweel/agent-gateway-sdk",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "equal",
+    0,
+    1,
+    0,
+    1
+   ],
+   [
+    "replace",
+    1,
+    8,
+    1,
+    8,
+    [
+     "npm version",
+     "Website",
+     "Node.js",
+     "TypeScript",
+     "Database",
+     "Docker",
+     "License-64748b?style=flat-square)"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "Mont Gateway Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    21,
+    10,
+    21
+   ],
+   [
+    "replace",
+    21,
+    24,
+    21,
+    22,
+    [
+     "🌐 montweel.com · 🎁 Free 90-day Pro trial key · ⚖️ TERMS.md"
+    ]
+   ],
+   [
+    "equal",
+    24,
+    29,
+    22,
+    27
+   ],
+   [
+    "replace",
+    29,
+    30,
+    27,
+    28,
+    [
+     "|What goes wrong|What it costs you|How Mont stops it|"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    28,
+    29
+   ],
+   [
+    "replace",
+    31,
+    35,
+    29,
+    33,
+    [
+     "|**Runaway loops.** An agent retries the same refund or email 400 times.|Duplicate payouts, spam, burned API budget|Rate limits per route, **duplicate-action protection**, cumulative **spending budgets**|",
+     "|**Prompt-injected refunds.** A support ticket says \"refund every order\", and the agent obeys.|Real money leaves the store|**Payload policies** (`amount > 100` → needs a human), **phone approvals**, **Edit & Approve**, **Lockdown** switch|",
+     "|**Blind MCP tool calls.** The model calls `delete_customer` or `export_database` because a webpage told it to.|Data loss, data exfiltration|**Default-deny MCP tool rules**, per-argument policies, **outbound response guard**|",
+     "|**\"What did the agent actually do?\"**|No evidence for chargebacks or audits|**Hash-chained, tamper-evident audit log** with redacted request *and* response payloads, end-user & approver attribution, CSV export, money-protected reports|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    38,
+    33,
+    36
+   ],
+   [
+    "delete",
+    38,
+    40,
+    36,
+    36
+   ],
+   [
+    "equal",
+    40,
+    42,
+    36,
+    38
+   ],
+   [
+    "replace",
+    42,
+    43,
+    38,
+    39,
+    [
+     "Requires **Node.js 20.17+** (or Docker)."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    54,
+    39,
+    50
+   ],
+   [
+    "replace",
+    54,
+    65,
+    50,
+    51,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    93,
+    51,
+    79
+   ],
+   [
+    "delete",
+    93,
+    95,
+    79,
+    79
+   ],
+   [
+    "equal",
+    95,
+    97,
+    79,
+    81
+   ],
+   [
+    "replace",
+    97,
+    98,
+    81,
+    82,
+    [
+     "Licenses are offline Ed25519 keys and nothing phones home. Every new install gets an instant 7-day Pro trial, and a free 90-day Pro trial key needs no credit card."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    82,
+    83
+   ],
+   [
+    "replace",
+    99,
+    100,
+    83,
+    84,
+    [
+     "||**Community** (free forever)|**Pro**|**Agency**|"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    101,
+    84,
+    85
+   ],
+   [
+    "replace",
+    101,
+    124,
+    85,
+    108,
+    [
+     "|Fail-closed firewall, reverse proxy, MCP proxy (stdio, Streamable HTTP, legacy SSE)|✅|✅|✅|",
+     "|Route rules, wildcard rules, payload policies, rate limits|✅|✅|✅|",
+     "|**Spending Budgets** & duplicate-action protection|✅|✅|✅|",
+     "|Approval queue + dashboard approvals, signed approval links|✅|✅|✅|",
+     "|Lockdown / Approval-only switch, business hours, alerts & daily digest|✅|✅|✅|",
+     "|PII & secret scrubber, outbound response guard, CSV export|✅|✅|✅|",
+     "|Shadow (dry-run) rules & Policy Time-Machine replay|✅|✅|✅|",
+     "|**Hash-Chained Audit Ledger**: every row chained|✅|✅|✅|",
+     "|**Compliance audit trail**: response capture, custom redaction keys, end-user & approver attribution|✅|✅|✅|",
+     "|**Industry compliance templates** (Fintech, Retail, Travel, Custom)|✅|✅|✅|",
+     "|**Auditor Evidence Pack** (attestation report + checksummed JSON bundle)|—|✅|✅|",
+     "|Hash-Chained Audit Ledger: one-click integrity **verification**|—|✅|✅|",
+     "|**Zero-Tunnel Telegram / Slack Approve & Reject** buttons & Telegram bot commands|✅ 1 channel: Telegram bot/chat **or** Slack Socket Mode, on the single workspace|✅ Telegram **and** Slack|✅ Telegram **and** Slack|",
+     "|**Edit & Approve** (change a payload before it runs; API and chat)|— (`403`)|✅|✅|",
+     "|Compensating rollback webhook on Revoke|—|✅|✅|",
+     "|Agent discovery manifest (`/.well-known/agent.json`), unknown-endpoint report, approval idempotency|✅|✅|✅|",
+     "|Credential masking in the admin API & dashboard (Show / Copy for admins)|✅|✅|✅|",
+     "|**Multi-Workspace** (one install, many client stores)|1 workspace|3 workspaces|25 workspaces (or as licensed)|",
+     "|**All-Clients Overview** dashboard|—|—|✅|",
+     "|**Multi-workspace / per-client Telegram chat / Slack channel** approval routing|—|— (all workspaces use the main chat)|✅|",
+     "|Agent API keys|2|500|500|",
+     "|Team accounts (Admin / Read-only auditor), SSO header trust, Prometheus metrics, 7-day analytics|—|✅|✅|",
+     "|Price|$0|$30/mo or $250/yr|montweel.com|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    128,
+    108,
+    112
+   ],
+   [
+    "delete",
+    128,
+    130,
+    112,
+    112
+   ],
+   [
+    "equal",
+    130,
+    137,
+    112,
+    119
+   ],
+   [
+    "replace",
+    137,
+    138,
+    119,
+    120,
+    [
+     "|Mode|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    139,
+    120,
+    121
+   ],
+   [
+    "replace",
+    139,
+    143,
+    121,
+    125,
+    [
+     "|`ALLOW`|Forward to your API|",
+     "|`REQUIRE_APPROVAL`|Hold until a human approves (expires after 24 h)|",
+     "|`BLOCK`|Refuse with 403|",
+     "|`SHADOW_BLOCK` / `SHADOW_APPROVAL`|**Dry run:** forward, but log what the rule *would* have done|"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    150,
+    125,
+    132
+   ],
+   [
+    "replace",
+    150,
+    157,
+    132,
+    133,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    157,
+    168,
+    133,
+    144
+   ],
+   [
+    "replace",
+    168,
+    170,
+    144,
+    146,
+    [
+     " - *Zero-tunnel (every plan):* Telegram inline Approve / Reject buttons via outbound long-polling, or Slack buttons via Socket Mode. No public URL, ngrok or open port. Community runs one of the two (a Telegram bot/chat **or** a Slack Socket Mode app) for its single workspace; Pro and Agency run both. Every alert also carries an **Edit & Approve** button; on Community, tapping it only shows the tapper a \"requires Mont Pro\" notice and changes nothing.",
+     " - *Signed links:* Slack, Telegram or a custom webhook with HMAC-signed Approve / Reject links. Links open a confirmation page, so chat link previews can't approve anything."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    146,
+    147
+   ],
+   [
+    "replace",
+    171,
+    178,
+    147,
+    154,
+    [
+     " - *Slack (Socket Mode):* **Edit & Approve** opens a modal pre-filled with the JSON payload. Invalid JSON, or an edit a rule or spending budget refuses, is shown inline and the modal stays open. On success the request runs and the alert is updated to \"Edited & Approved by …\".",
+     " - *Telegram (polling):* **Edit & Approve** sends a `ForceReply` prompt with the JSON in a copyable block. Reply to it with the edited JSON (or `cancel`). Only the approver who tapped, in the authorized chat, can submit; the prompt expires after 10 minutes. On success the alert's buttons are removed and it is marked \"Edited & Approved\".",
+     " - Payloads too large for a Slack modal (~2,900 characters) or a Telegram message (4,096) get a notice to edit them in the dashboard instead.",
+     " - Fields you didn't touch keep their *real* values, even the ones shown masked.",
+     " - The rule is re-checked against your edit, and an edit can't push spend past a hard (`onExceed: \"BLOCK\"`) spending budget.",
+     " - The edited body goes out with a fresh `Content-Length`.",
+     " - The original and modified payloads are both audited (redacted)."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    181,
+    154,
+    157
+   ],
+   [
+    "replace",
+    181,
+    184,
+    157,
+    160,
+    [
+     " - **Lockdown** refuses every agent request (nothing waiting can be approved).",
+     " - **Approval-only** holds every write and lets reads through.",
+     " - Flip it from the dashboard, the API or Telegram (`/lockdown`, `/approvalonly`, `/resume`, `/status`, `/pending`). Every gateway process sharing the database follows within about 2 seconds."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    202,
+    160,
+    178
+   ],
+   [
+    "replace",
+    202,
+    205,
+    178,
+    181,
+    [
+     " - stdio: `mcp-stdio`",
+     " - Streamable HTTP: `mcp-http`",
+     " - legacy HTTP+SSE for older clients: `GET /mcp/sse` + `POST /mcp/messages?sessionId=…`"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    210,
+    181,
+    186
+   ],
+   [
+    "replace",
+    210,
+    214,
+    186,
+    190,
+    [
+     " - *Always removed:* auth headers, cookies, passwords, tokens, API keys (Stripe, GitHub, Slack, AWS, OpenAI/Anthropic, JWT…) and Luhn-valid card numbers.",
+     " - *Masked by default:* emails and phone numbers.",
+     " - *Your own keys:* add field names to `audit.redactKeys` (or **Settings → Audit & PII Redaction**). They match the whole key, ignoring case, `_`, `-` and `.`, so `credit_card` also catches `creditCard`, but `key` does not catch `monkey`.",
+     " - Rules still evaluate the real values, and approved requests replay from an AES-256-GCM encrypted original."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    190,
+    191
+   ],
+   [
+    "replace",
+    215,
+    218,
+    191,
+    194,
+    [
+     " - **Bulk dumps:** a JSON array longer than your limit (e.g. 1,000 customer rows) is withheld with `502 Response Policy Violation`, or truncated.",
+     " - **Secrets:** they are scrubbed in-flight, or the response is withheld.",
+     " - It works in proxy mode, middleware mode and on every MCP transport."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    222,
+    194,
+    198
+   ],
+   [
+    "replace",
+    222,
+    228,
+    198,
+    204,
+    [
+     " `row_hash = SHA-256(prev_hash + id, timestamp, caller, route, decision, redacted request, …, end user, approver, redacted response)`.",
+     " - **Verify Audit Ledger** (Pro; Audit Logs page, or `GET /audit/verify`) re-hashes the chain and pinpoints any edited, deleted, inserted or truncated row.",
+     " - Retention pruning keeps the chain verifiable.",
+     " - Several gateway processes can share one database safely.",
+     " - The daily digest carries the chain head, giving you an off-box copy.",
+     " - Ledgers sealed by older versions still verify after upgrading."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    204,
+    205
+   ],
+   [
+    "replace",
+    229,
+    233,
+    205,
+    209,
+    [
+     " - The response is sealed into the same hash chain. A row waits (up to 45 s) for its response before it is sealed.",
+     " - Bodies are redacted *before* they are truncated, so a large payload cannot leak a secret by being cut mid-object.",
+     " - Redaction runs after the response has gone out, so it adds no latency.",
+     " - Event streams, and binary or compressed bodies, are noted but not stored. So are responses over 1 MB."
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    209,
+    210
+   ],
+   [
+    "replace",
+    234,
+    237,
+    210,
+    213,
+    [
+     " - **Verified** when the request also carries the SSO shared secret (`x-gateway-sso-secret`, with *Trust identity proxy headers* on). This means your identity proxy vouched for the user.",
+     " - **Unverified (agent-claimed)** otherwise. The dashboard badges the two differently, the CSV marks them `verified` or `agent-claimed`, and the flag is part of the hash.",
+     " - It is recorded only; it never grants access."
+    ]
+   ],
+   [
+    "equal",
+    237,
+    242,
+    213,
+    218
+   ],
+   [
+    "replace",
+    242,
+    248,
+    218,
+    224,
+    [
+     "|Template|Frameworks|Adds redaction for|Suggested approval rules|",
+     "|---|---|---|---|",
+     "|Fintech & Banking|PCI-DSS, SOC2|`cvv`, `pan`, `iban`, `swift`, `routing_number`, `account_number`, `ifsc`, `tax_id`, `ssn`…|transfers, payouts, refunds, deletes|",
+     "|Retail & E-Commerce|GDPR, CCPA|`card_number`, `billing_address`, `shipping_address`, `phone_number`, `gift_card_code`, `dob`…|refunds, price changes, discounts, customer deletes|",
+     "|Travel & Hospitality|GDPR, PCI-DSS|`passport_number`, `pnr`, `ticket_number`, `visa_number`, `national_id`, `frequent_flyer_id`…|cancellations, booking changes, ticket issuance|",
+     "|Custom|your tags (SOC2, HIPAA, ISO 27001…)|your keys|none|"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    224,
+    225
+   ],
+   [
+    "replace",
+    249,
+    251,
+    225,
+    227,
+    [
+     " - Templates only ever *add*. Their keys are merged into `audit.redactKeys`, and nothing is removed.",
+     " - With `includeRules: true`, their `REQUIRE_APPROVAL` rules are added to the selected workspace, but never over a rule you already have. A route you explicitly block stays blocked."
+    ]
+   ],
+   [
+    "equal",
+    251,
+    252,
+    227,
+    228
+   ],
+   [
+    "replace",
+    252,
+    254,
+    228,
+    230,
+    [
+     " - **Attestation report (`.md`):** audit scope, a live ledger-integrity certificate (pass/fail, rows verified, genesis and latest hash), the policy and redaction snapshot (secrets omitted), summary metrics per agent and per verified vs agent-claimed end user, and the scoped transaction table.",
+     " - **JSON evidence bundle (`.json`):** the same data with every row and full hashes, plus `bundleSha256`. That is the SHA-256 of `JSON.stringify({ metadata, ledgerVerification, policySnapshot, summary, logs })`, so anyone can confirm the file was not changed after download. It is a checksum, not a signature. For proof against the gateway itself, compare the ledger head hash with the one in the daily digest."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    262,
+    230,
+    238
+   ],
+   [
+    "replace",
+    262,
+    263,
+    238,
+    239,
+    [
+     "|Agents select a workspace with|Example|"
+    ]
+   ],
+   [
+    "equal",
+    263,
+    264,
+    239,
+    240
+   ],
+   [
+    "replace",
+    264,
+    267,
+    240,
+    243,
+    [
+     "|Path prefix|`POST /api/w/acme/refund` (forwarded upstream as `/api/refund`)|",
+     "|Header|`x-mont-workspace: acme`|",
+     "|Bearer key|`Authorization: Bearer mws_…`|"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    279,
+    243,
+    255
+   ],
+   [
+    "replace",
+    279,
+    280,
+    255,
+    256,
+    [
+     "- **SSO (Pro).** Trust `x-forwarded-user` / `x-forwarded-role` from an identity proxy that also sends the shared `x-gateway-sso-secret` (see Behind an SSO / OAuth2 proxy)."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    289,
+    256,
+    265
+   ],
+   [
+    "delete",
+    289,
+    291,
+    265,
+    265
+   ],
+   [
+    "equal",
+    291,
+    295,
+    265,
+    269
+   ],
+   [
+    "replace",
+    295,
+    296,
+    269,
+    270,
+    [
+     "Copy `docker-compose.yml` next to your other services, then:"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    340,
+    270,
+    314
+   ],
+   [
+    "delete",
+    340,
+    342,
+    314,
+    314
+   ],
+   [
+    "equal",
+    342,
+    344,
+    314,
+    316
+   ],
+   [
+    "replace",
+    344,
+    345,
+    316,
+    317,
+    [
+     "|Variable|Purpose|Default|"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    346,
+    317,
+    318
+   ],
+   [
+    "replace",
+    346,
+    355,
+    318,
+    327,
+    [
+     "|`PORT` / `HOST`|Agent-facing listen port / bind address (`0.0.0.0` in containers)|`8080` (CLI) / `127.0.0.1`|",
+     "|`ADMIN_PORT` / `ADMIN_HOST`|Admin API + dashboard listener|`3000` / `127.0.0.1`|",
+     "|`UPSTREAM_URL`|(`start`) upstream API to protect, same as `--target`; saved to `config.json` on every start|unset (Setup tab value)|",
+     "|`TRUST_PROXY`|`true` behind exactly one reverse proxy (client IPs from `X-Forwarded-For`)|off|",
+     "|`CORS_ORIGINS`|Browser origins allowed to call the admin API|dev: `http://localhost:5173`|",
+     "|`SETUP_TOKEN`|First-boot setup key (create the owner from another machine)|random, printed at startup|",
+     "|`ADMIN_TOKEN` / `VIEWER_TOKEN`|Static tokens for CI/CD and read-only automation|unset|",
+     "|`MONT_LICENSE_KEY`|`MONT-V2.…` Pro / Agency key (or a v1 `MONT-…` Pro key)|unset|",
+     "|`MONT_AGENT_KEY`|(`mcp-stdio`) the local client's `agk_…` agent key or `mws_…` workspace key|unset|"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    378,
+    327,
+    350
+   ],
+   [
+    "replace",
+    378,
+    379,
+    350,
+    351,
+    [
+     "|Area|Endpoints|"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    380,
+    351,
+    352
+   ],
+   [
+    "replace",
+    380,
+    389,
+    352,
+    361,
+    [
+     "|Auth & team|`auth/status`, `auth/setup`, `auth/login`, `auth/logout`, `auth/change-password`, `users`, `users/:id`, `users/:id/reset-password`|",
+     "|Rules & approvals|`rules`, `approvals`, `approvals/counts`, `approvals/:id/decide`, `approvals/:id/revoke`, `blocked-callers`, `blocked-callers/:id`|",
+     "|Agent keys|`agent-keys`, `agent-keys/:id`|",
+     "|Logs & ledger|`logs`, `logs/:id`, `logs/analytics`, `logs/export.csv`, `audit/verify`, `audit/head`, `audit/digest`, `audit/export-pack`, `simulate/history`|",
+     "|Compliance|`compliance/templates`, `compliance/apply-template`|",
+     "|Protection & alerts|`protection/summary`, `emergency`, `guards/usage`, `alerts/digest`|",
+     "|Settings & setup|`config`, `setup`, `setup/presets`, `setup/presets/:id/apply`, `setup/test-notification`, `secrets/:field`|",
+     "|Workspaces|`workspaces`, `workspaces/overview`, `workspaces/:slug`, `workspaces/:slug/rotate-key`|",
+     "|License & metrics|`license`, `metrics`|"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    392,
+    361,
+    364
+   ],
+   [
+    "replace",
+    392,
+    393,
+    364,
+    365,
+    [
+     "|Command|Key options|"
+    ]
+   ],
+   [
+    "equal",
+    393,
+    394,
+    365,
+    366
+   ],
+   [
+    "replace",
+    394,
+    398,
+    366,
+    370,
+    [
+     "|`start`|`--target <url>`, `--port`, `--host`, `--admin-port`, `--admin-host`, `--data-dir`|",
+     "|`mcp-http`|`--upstream <url>` (required), `--port` (8090), `--host`, `--path` (`/mcp`), `--wait-seconds` (300), `--workspace <slug>`, `--admin-port`, `--admin-host`, `--data-dir`|",
+     "|`mcp-stdio`|`--wait-seconds`, `--admin-port` (skipped if busy), `--no-admin`, `--data-dir` (share it between sessions to share rules and approvals), `--workspace <slug>`, then `-- <server command>`|",
+     "|`--version`, `help`||"
+    ]
+   ],
+   [
+    "equal",
+    398,
+    405,
+    370,
+    377
+   ],
+   [
+    "delete",
+    405,
+    407,
+    377,
+    377
+   ],
+   [
+    "equal",
+    407,
+    421,
+    377,
+    391
+   ],
+   [
+    "delete",
+    421,
+    423,
+    391,
+    391
+   ],
+   [
+    "equal",
+    423,
+    427,
+    391,
+    395
+   ],
+   [
+    "delete",
+    427,
+    429,
+    395,
+    395
+   ],
+   [
+    "equal",
+    429,
+    431,
+    395,
+    397
+   ],
+   [
+    "replace",
+    431,
+    432,
+    397,
+    398,
+    [
+     "The Mont Agent Gateway SDK is provided strictly \"AS IS\" without warranty of any kind or SLA. By downloading, installing, deploying, or using this software, you agree to the complete terms, disclaimers, and liability limitations in TERMS.md."
+    ]
+   ],
+   [
+    "equal",
+    432,
+    434,
+    398,
+    400
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

@@ -3941,5 +3941,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "838f2f6f3edb": {
+  "identity": {
+   "one_liner": "基于 FastAPI + React 19 的单仓后台管理基础，含行级权限与审批流。",
+   "review": "这是一个 monorepo 组织的后台管理系统基础项目，后端 FastAPI + Celery，前端 React 19 + shadcn/ui，附带 Electron 桌面模板与 Expo 移动端模板，支持 PostgreSQL、SQL Server、MySQL 三种数据库。内置 RBAC、行级数据权限、审批工作流、文件上传、AI 助手等模块，适合在其上直接编写业务逻辑。移动端仅覆盖审批、通知等部分功能，Web 客户端的类型迁移尚未完成。",
+   "highlights": [
+    "提供菜单/按钮/行级数据范围三级权限控制，数据规则配置在模型列上",
+    "包含类飞书风格的审批表单设计器与流程树，支持或签/会签、退回、加签、超时处理",
+    "AI 助手权限绑定登录用户，写操作需预览确认并记录审计，提供 MCP 网关"
+   ],
+   "use_cases": [
+    "需要行级数据权限与审批流程的企业内部管理系统",
+    "以 monorepo 方式同时交付 Web、桌面端（Electron）和移动端的 AI 辅助开发项目",
+    "在 Java + Vue 2 等旧系统重写时复用的后台基础底座"
+   ]
+  },
+  "sha": "838f2f6f3edb",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85d3bd657fb5": {
+  "identity": {
+   "one_liner": "将十个编码类上游渠道封装为 OpenAI/Responses/Anthropic 兼容 API 的网关",
+   "review": "该项目把 CodeBuddy、TRAE SOLO、OpenCode Zen、Kilo、Qoder、CodeArts、OfficeAce、小浣熊、灵犀等渠道的凭证汇入公共池，提供 /v1/chat/completions、/v1/messages、/v1/responses 等多协议端点，支持健康度调度、会话粘性与按人用量统计。采用 FastAPI 与 SQLite 存储，README 标注其为逆向接口、仅供学习研究，未做安全审计。",
+   "highlights": [
+    "提供 /v1/chat/completions、/v1/messages、/v1/responses、/v1/embeddings 等多种协议端点，支持流式与非流式",
+    "公共凭证池由 admin 维护并以 APP_SECRET 加密入库，调度按健康度、到期额度与权重排序，多轮对话粘同一凭证",
+    "内置三角色权限（admin/operator/viewer）、审计日志、脱敏统计与 Prometheus /metrics"
+   ],
+   "use_cases": [
+    "团队内共用多个编码类渠道凭证、统一以 OpenAI 兼容客户端调用",
+    "需要按人/渠道/模型维度统计请求、token 与成本，并导出月度账单",
+    "本地部署管理凭证池并对接 Claude Code、Codex CLI 等工具"
+   ]
+  },
+  "sha": "85d3bd657fb5",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3679,5 +3679,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "115af803dfc6": {
+  "identity": {
+   "one_liner": "基于 Postgres 的 MCP 共享记忆服务器，跨 AI 编码客户端持久存储与检索记忆",
+   "review": "Ogham 是一个 MCP 记忆服务器，为 AI 编码代理（Claude Code、Cursor、OpenCode 等）提供跨会话、跨客户端的持久化共享记忆。机制上以 Postgres 为存储，用 pgvector 与全文检索的 RRF 混合搜索，配合带类型边的关系图（递归 CTE）做路径查询，不依赖独立图数据库。需要先准备 Supabase/Neon 等数据库，README 中的基准数字为项目自报数据。",
+   "highlights": [
+    "支持 stdio 与 Streamable HTTP 传输，HTTP 模式下多代理可共享同一服务器实例、数据库连接池与嵌入缓存",
+    "混合检索结合 pgvector 余弦相似度与 PostgreSQL 全文检索（RRF 融合），并提供 store_triple/query_join 类型边图查询与知识图谱自动链接",
+    "提供 ogham init 初始化向导、CLI（search/health）、Wiki 层缓存页生成，以及 markdown + 图查看器的 Open Knowledge Format (OKF v0.3) 可移植导出"
+   ],
+   "use_cases": [
+    "在 Claude Code、Cursor、OpenCode 等多个 MCP 客户端间共享同一份持久记忆，避免切换工具后重新解释项目上下文",
+    "需要回答涉及两条事实之间关联（路径/连接）的问题，利用类型边图与递归 CTE 做两事实连接查询",
+    "自托管部署：通过 uvx、Docker 或源码运行，连接 Supabase/Neon 或自建 Postgres，可选 FlashRank 重排序"
+   ]
+  },
+  "sha": "115af803dfc6",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "561300421449": {
+  "identity": {
+   "one_liner": "终端数据库 TUI 工具，Rust 编写，以单个可移植二进制分发",
+   "review": "tablecli 是用 Rust 和 ratatui 编写的终端数据库浏览界面，以约 15 MB 的单个二进制分发，无需 Python 或其他运行时。它连接 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB 等数据库，也可打开 CSV/Parquet/JSON 文件、文件夹和 S3 桶，提供目录浏览、带自动补全的编辑器、结果网格和 ER 图。当前版本为 0.1.0，支持 macOS 和 Linux，Windows 为预览版。",
+   "highlights": [
+    "以单个二进制分发（约 15 MB），支持通过 Homebrew、安装脚本、Nix 或 cargo 从源码安装",
+    "SQL 编辑器提供模式感知自动补全、vim 按键、历史和保存的查询；结果以虚拟化网格流式加载，可排序、筛选、编辑单元格、比较两组结果",
+    "支持 SSH 隧道、Docker 发现、git 共享的项目连接；密码存放在操作系统钥匙串，提供只读模式和针对生产连接的写入确认"
+   ],
+   "use_cases": [
+    "在终端中浏览和查询 SQLite、PostgreSQL、MySQL/MariaDB、DuckDB 数据库（包括通过 SSH 连接服务器或最小化容器环境）",
+    "用 SQL 直接查询本地文件夹或 S3 桶中的 CSV、Parquet、JSON 数据文件",
+    "在终端内绘制 schema 的 ER 图并导出 Mermaid erDiagram 文件"
+   ]
+  },
+  "sha": "561300421449",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

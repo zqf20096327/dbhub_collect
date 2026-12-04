@@ -3718,5 +3718,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "905734d5958d": {
+  "identity": {
+   "one_liner": "本地插件，将编码代理工具输出存入本地 SQLite 并按需检索",
+   "review": "Context Mode 是一个面向 11 个编码代理（Claude Code、Codex、Gemini CLI 等）的开源本地插件。它在本地沙箱中执行代理的工具调用，将完整输出存入本机 ~/.context-mode 下的 SQLite（含 FTS5）索引，代理通过 9 个 MCP 工具检索所需部分，还支持代理写脚本只返回打印结果。README 称其基准测试中上下文字节节省中位数达 99.4%。需 Node 24.15.0+，Windows 需 Git Bash；许可证为 ELv2，README 声明免费且无遥测。",
+   "highlights": [
+    "在本地沙箱运行工具调用，输出存入本机 SQLite 索引，通过 9 个 MCP 工具（ctx_execute、ctx_index、ctx_search 等）按需检索",
+    "通过 hooks、MCP 和 skills 集成到 11 个编码代理，安装后可离线运行，README 声明零遥测",
+    "提供 npm 通用安装（npm i -g context-mode && context-mode setup），setup 含配置备份与恢复，doctor 命令自检"
+   ],
+   "use_cases": [
+    "代理需抓取网页或处理大文件，希望工具输出不进入上下文窗口，仅检索所需片段",
+    "长时间调试会话中保留可检索的完整工具输出记录",
+    "在多代理环境（Claude Code、Codex、Gemini CLI 等）复用同一套本地索引工具"
+   ]
+  },
+  "sha": "905734d5958d",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fca0f7a61a9": {
+  "identity": {
+   "one_liner": "将服务器、数据库、任务队列与认证编译进单个 Rust 二进制的后端框架",
+   "review": "charpente 是一个 Rust 后端框架，应用编译为单个二进制，包含 HTTP 服务、嵌入式数据库、任务队列、实时与认证。路由以事务方式提交写入、任务和事件。其确定性模拟器可注入崩溃、丢包等故障并从种子重放。限制包括单主节点无分片、无 SQL 接口、无 blob 存储，目前为技术预览版。",
+   "highlights": [
+    "路由的写入、入队任务与事件在同一事务中提交至单一日志",
+    "模拟器按种子重放故障运行，注入崩溃、丢失应答与中断",
+    "提供 cargo-mutants 集成（test --mutants）与 TypeScript 客户端生成"
+   ],
+   "use_cases": [
+    "需要在注入故障下验证路由与任务正确性的 Rust 后端开发",
+    "由编码代理生成或修改代码、需可重放校验结论的团队",
+    "单机部署、写入吞吐受磁盘持久写速率约束的应用"
+   ]
+  },
+  "sha": "2fca0f7a61a9",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

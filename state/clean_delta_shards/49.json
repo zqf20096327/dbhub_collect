@@ -37933,5 +37933,678 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "4568e1bc596e+2": {
+  "fn": "igor-suhorukov/pg_vexec",
+  "clean_ver": "2",
+  "raw_lines": 19,
+  "ops": [
+   [
+    "equal",
+    0,
+    19,
+    0,
+    19
+   ],
+   [
+    "delete",
+    19,
+    20,
+    19,
+    19
+   ],
+   [
+    "equal",
+    20,
+    23,
+    19,
+    22
+   ],
+   [
+    "replace",
+    23,
+    25,
+    22,
+    24,
+    [
+     " ClickBench run on the servers as they are, without `vexec`, and kept for",
+     " every later phase to compare with."
+    ]
+   ],
+   [
+    "equal",
+    25,
+    26,
+    24,
+    25
+   ],
+   [
+    "replace",
+    26,
+    31,
+    25,
+    30,
+    [
+     " module and its settings, the vectorized planner's core in PostgreSQL's",
+     " planner (the capability oracle, the vector cost model, the reasons and",
+     " EXPLAIN's `vexec` option, the plan check), the batch layer with its two",
+     " in-memory formats and Arrow export, the batch-source contract, and the",
+     " test harness."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    30,
+    31
+   ],
+   [
+    "replace",
+    32,
+    37,
+    31,
+    36,
+    [
+     " `VecScan` and `VecResult` with both node interfaces, the expression",
+     " compiler with its kernels and fallback, PostgreSQL's front end and",
+     " ORCA's, and on a cluster the fragments' vector scans on every segment.",
+     " Its changes to the port -- gp_orca's API, gp_core's settings, gp_ao's and",
+     " PAX's batch readers -- are in a worktree of the port, under `pg19/` only."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    36,
+    37
+   ],
+   [
+    "replace",
+    38,
+    43,
+    37,
+    42,
+    [
+     " `VecAgg`, plain and hashed, with its spill and PostgreSQL's states at",
+     " stage boundaries; the aggregate kernels; PostgreSQL's grouping paths and",
+     " ORCA's Agg of every split; aggregates answered from a source's statistics",
+     " (the contract's `aggregate()`, PAX's in the port's worktree); and the tpc",
+     " suite timed."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    42,
+    43
+   ],
+   [
+    "replace",
+    44,
+    47,
+    43,
+    46,
+    [
+     " semi, anti and right, with its spill -- in place of PostgreSQL's HashJoin",
+     " and its Hash; PostgreSQL's join paths and ORCA's HashJoin; on a cluster,",
+     " a side with a receiving Motion drained where PostgreSQL leaves it unread."
+    ]
+   ],
+   [
+    "equal",
+    47,
+    48,
+    46,
+    47
+   ],
+   [
+    "replace",
+    48,
+    55,
+    47,
+    54,
+    [
+     " page reader; partial vector paths under PostgreSQL's Gather and Gather",
+     " Merge, and vector nodes under M8's Gathers in a segment; `VecSort` with",
+     " its top-N bound, from the ordered paths and ORCA's Sort; and VH's H1 for",
+     " heap, H5's `VecRepartition`, H6's late columns and running bound, and",
+     " H9's `VecBitmapHeapScan`. Its changes to the port -- gp_orca's API's",
+     " `describe_node`, M8's pass, the source contract's `set_keys` in PAX,",
+     " gp_core's settings -- are in a worktree of the port, under `pg19/` only."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    54,
+    55
+   ],
+   [
+    "replace",
+    56,
+    65,
+    55,
+    64,
+    [
+     " registry of the packs' declarations, `vexec/kernels_v1`, and its header,",
+     " `vexec_kernels.h`; a call of another extension's function bound to a",
+     " pack's declaration -- by the extension, its version, the function's name,",
+     " signature and C symbol -- and run through fmgr a batch's rows at a time:",
+     " the function itself where it never raises or where the pack's check",
+     " passes, the pack's prefilter's answer where it decides; and the test pack",
+     " `vexec_testpack`. The packs themselves, `vexec_pgvector` and",
+     " `vexec_postgis`, are extensions of their own, in `modules/`. Nothing",
+     " of the port changes."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    64,
+    65
+   ],
+   [
+    "replace",
+    66,
+    70,
+    65,
+    69,
+    [
+     " §5): the codec V7's frames and V10's egress share, which `vexec` writes",
+     " and reads with its own code for the flatbuffer tables of Arrow's",
+     " `Message.fbs` and `Schema.fbs` -- a message's body going out as pieces",
+     " where its arrays lie, a message coming in checked as a client's input."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    69,
+    70
+   ],
+   [
+    "replace",
+    71,
+    76,
+    70,
+    75,
+    [
+     " and §3.15): the egress API, `vexec/egress_v1`, by which an extension of",
+     " its own, `vexec_flight` (`modules/vexec_flight`), serves Arrow to clients",
+     " only while the vector executor is active -- a statement's result as IPC",
+     " messages, from a vector node's batches where one is at the top of the",
+     " plan, and a client's parameter batches read as values."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    75,
+    76
+   ],
+   [
+    "replace",
+    77,
+    84,
+    76,
+    83,
+    [
+     " contract, `vexec/device_v1`, and its headers; VecAgg's, VecHashJoin's and",
+     " VecSort's device strategies, each falling back to its CPU's; and the source",
+     " contract's units, which a device reads itself from Parquet and Arrow files.",
+     " The provider that runs them on a GPU, `vexec_gpu`, is on the branch",
+     " `gpu_acceleration` and not on this one: without a provider no node takes a",
+     " device, and nothing here needs CUDA or libcudf. V8's change to the port --",
+     " gp_core's settings -- is in a worktree of the port, under `pg19/` only."
+    ]
+   ],
+   [
+    "equal",
+    84,
+    87,
+    83,
+    86
+   ],
+   [
+    "replace",
+    87,
+    88,
+    86,
+    87,
+    [
+     "|Path|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    87,
+    88
+   ],
+   [
+    "replace",
+    89,
+    115,
+    88,
+    114,
+    [
+     "|`include/vexec_source.h`|the batch-source contract (§3.5.1): storage modules register batch readers by a rendezvous variable; installed with `vexec`|",
+     "|`include/vexec_kernels.h`|the kernel packs' registry (§3.17): a pack declares which of an extension's functions never raise, checks the rows on which the others may, or prefilters them, by a rendezvous variable, with no kernel ABI -- only fmgr's functions; installed with `vexec`|",
+     "|`include/vexec_egress.h`|the egress API (§3.15): a statement's result as Arrow IPC messages, and a client's parameter batches as values, for an extension that serves Arrow to clients; installed with `vexec`|",
+     "|`include/vexec_device.h`, `include/vexec_device_format.h`|the device contract (§3.11): a device provider's routine, by a rendezvous variable, and what a request and an answer say, in plain C99 that the provider's executor reads; installed with `vexec`|",
+     "|`modules/vexec/`|the module, built by PGXS against vanilla PostgreSQL 19 or the port's server|",
+     "|`modules/vexec/batch/`|the logical batch, its layouts, the PostgreSQL and Arrow formats, the conversions, rows in and out, scaled numerics, export through Arrow's C Data Interface|",
+     "|`modules/vexec/plan/`|the vectorized planner: the oracle, the cost model, the path hooks, the node builders, ORCA's front end through gp_orca's API, the reasons, EXPLAIN's option, the plan check|",
+     "|`modules/vexec/exec/`|the vector nodes, `VecScan` and `VecBitmapHeapScan`, `VecResult`, `VecAgg`, `VecHashJoin`, `VecSort` and `VecRepartition`, with their row and batch interfaces, the aggregates' transitions, and the device strategies' tasks and chunks (`device.c`, V8)|",
+     "|`modules/vexec/expr/`|the expression compiler and evaluator: kernels bound by function OID, the fallback, PostgreSQL's evaluator for what may raise; calls bound to kernel packs' declarations (`packs.c`), kept per backend and dropped by syscache callbacks|",
+     "|`modules/vexec/source/`|`vexec`'s side of the source registry, and heap's page reader|",
+     "|`modules/vexec/ipc/`|Arrow IPC messages, written and read by `vexec`'s own code (V7_0)|",
+     "|`modules/vexec/egress/`|the egress API: its routine, its receiver, the batches of a vector node at the top of a plan, a client's parameters (V10)|",
+     "|`modules/vexec/pgxs/include/`|copies of the port's headers the PGXS build compiles against, kept equal to the originals|",
+     "|`modules/vexec/sql`, `expected`|`vexec`'s own regression suite, and the layouts' semantics corpus|",
+     "|`modules/vexec_test/`|a module of the tests alone: round trips through every layout, the export check with nanoarrow, vendored there only, the IPC codec's checks, and a query through the egress's receiver|",
+     "|`modules/vexec_testpack/`|a kernel pack of the tests alone: an extension's functions and a pack's declarations of them in one library, preloaded before `vexec` by the suite (`vexec_packs`)|",
+     "|`modules/vexec_flight/`|Arrow Flight SQL while the vector executor is active (V10, VI): an extension of its own, with its own dependencies (nghttp2, protobuf-c, OpenSSL), dev image and legs (`test/run.sh`)|",
+     "|`modules/vexec_pgvector/`, `modules/vexec_postgis/`|the kernel packs for pgvector and PostGIS (VK): extensions of their own, each with its legs (`test/run.sh`)|",
+     "|`Makefile`|the four extensions built by PGXS from the top (below)|",
+     "|`test/vexec/`|`vexec`'s legs: `run.sh` on the host, the scripts each leg runs in a container, the differential runner, the checks|",
+     "|`test/tpc/`|the port's tpc suite, with `TPC_STORAGE` (heap, `ao_column`, PAX porc and porc_vec) and `vexec` preloaded|",
+     "|`docker/vexec.yml`, `docker/Dockerfile.vexec`|`vexec`'s images and containers: a server image with a C toolchain, vanilla or the port's|",
+     "|`docker/Dockerfile.arrow`|pyarrow on those images, against which the IPC codec and the egress are checked|",
+     "|`docker/simple/`|the extensions on Docker Hub's postgres, built from this repository on GitHub, and on that image `vexec_parquet` and mergetree (below)|",
+     "|`docker/compose.yml`, `docker/Dockerfile.clickbench`|ClickBench's images and containers (VB)|",
+     "|`test/clickbench/`|ClickBench's suite and its baseline (VB)|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    120,
+    114,
+    119
+   ],
+   [
+    "replace",
+    120,
+    122,
+    119,
+    121,
+    [
+     "`vexec_flight`. They build against an installed",
+     "PostgreSQL 19. The tests build and run them in containers, from images made"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    130,
+    121,
+    129
+   ],
+   [
+    "replace",
+    130,
+    133,
+    129,
+    132,
+    [
+     " `REL_19_STABLE`, or the Cloudberry port's server, the fork's",
+     " `REL_19_STABLE_CLOUDBERRY`",
+     " with the port's modules;"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    135,
+    132,
+    134
+   ],
+   [
+    "replace",
+    135,
+    137,
+    134,
+    136,
+    [
+     " protobuf's well-known `.proto` files, and OpenSSL; on Debian and Ubuntu,",
+     " `libnghttp2-dev libprotobuf-c-dev protobuf-c-compiler libprotobuf-dev libssl-dev`;"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    183,
+    136,
+    182
+   ],
+   [
+    "replace",
+    183,
+    184,
+    182,
+    183,
+    [
+     "`ch_table_engines` and"
+    ]
+   ],
+   [
+    "equal",
+    184,
+    208,
+    183,
+    207
+   ],
+   [
+    "replace",
+    208,
+    214,
+    207,
+    213,
+    [
+     " shows the vector alternatives the planner considered and why each was not",
+     " taken.",
+     "- `CREATE EXTENSION vexec` is not needed to plan and run queries. It adds",
+     " SQL functions that list the batch sources and sinks, the kernels and the",
+     " packs' declared calls, and `vexec.ingest_stream()`, which `vexec_flight`'s",
+     " bulk ingestion needs in the database it loads into."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    213,
+    214
+   ],
+   [
+    "replace",
+    215,
+    216,
+    214,
+    215,
+    [
+     " another version they bind nothing, and those calls run row by row."
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    215,
+    216
+   ],
+   [
+    "replace",
+    217,
+    219,
+    216,
+    218,
+    [
+     " address (port 32010), and runs a statement only while `vexec.mode` is",
+     " `auto` or `force` in its session."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    218,
+    219
+   ],
+   [
+    "replace",
+    220,
+    222,
+    219,
+    221,
+    [
+     " the rest of the port, with meson, ninja, g++, Xerces-C and zlib",
+     " (`test/vexec/orcabuild.sh`):"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    229,
+    221,
+    228
+   ],
+   [
+    "replace",
+    229,
+    230,
+    228,
+    229,
+    [
+     " and preloaded with `vexec`: `shared_preload_libraries = 'gp_orca,vexec'`."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    231,
+    229,
+    230
+   ],
+   [
+    "replace",
+    231,
+    232,
+    230,
+    231,
+    [
+     " every segment, beside the port's modules."
+    ]
+   ],
+   [
+    "equal",
+    232,
+    236,
+    231,
+    235
+   ],
+   [
+    "replace",
+    236,
+    238,
+    235,
+    237,
+    [
+     "makes; nothing is installed on the host. It needs Docker with Compose v2",
+     "and BuildKit, git and python3. On a clean machine, in this order:"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    243,
+    237,
+    242
+   ],
+   [
+    "replace",
+    243,
+    257,
+    242,
+    243,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    260,
+    243,
+    246
+   ],
+   [
+    "replace",
+    260,
+    261,
+    246,
+    247,
+    [
+     "`extension_postgresql_19`"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    264,
+    247,
+    250
+   ],
+   [
+    "replace",
+    264,
+    265,
+    250,
+    251,
+    [
+     "fast-forward). The port's images are built from it, and so are its modules"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    266,
+    251,
+    252
+   ],
+   [
+    "replace",
+    266,
+    267,
+    252,
+    253,
+    [
+     "port gives its worktree of the port as `VEXEC_PORT_SRC`. The port's fork of"
+    ]
+   ],
+   [
+    "equal",
+    267,
+    276,
+    253,
+    262
+   ],
+   [
+    "replace",
+    276,
+    277,
+    262,
+    263,
+    [
+     "and the legs take the newest `pg_accel/cb-ext`. Timed runs use the builds"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    278,
+    263,
+    264
+   ],
+   [
+    "replace",
+    278,
+    279,
+    264,
+    265,
+    [
+     "`VEXEC_NOASSERT=1 test/vexec/run.sh portbuild`. After a checkout is updated,"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    265,
+    266
+   ],
+   [
+    "replace",
+    280,
+    281,
+    266,
+    267,
+    [
+     "`orcabuild` rebuild only what changed. The legs are in the next section."
+    ]
+   ],
+   [
+    "equal",
+    281,
+    288,
+    267,
+    274
+   ],
+   [
+    "replace",
+    288,
+    298,
+    274,
+    275,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    318,
+    275,
+    295
+   ],
+   [
+    "replace",
+    318,
+    319,
+    295,
+    296,
+    [
+     "The suite preloads `vexec_testpack` before `vexec`. The packs' own legs are"
+    ]
+   ],
+   [
+    "equal",
+    319,
+    356,
+    296,
+    333
+   ],
+   [
+    "delete",
+    356,
+    357,
+    333,
+    333
+   ],
+   [
+    "equal",
+    357,
+    358,
+    333,
+    334
+   ],
+   [
+    "delete",
+    358,
+    365,
+    334,
+    334
+   ]
+  ],
+  "at": "2026-12-04"
  }
 }

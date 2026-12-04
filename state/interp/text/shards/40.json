@@ -3689,5 +3689,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "edcb90eae7da": {
+  "identity": {
+   "one_liner": "用 Rust 与 Raft、SlateDB 实现的 etcd v3 兼容服务器，状态保存在 S3",
+   "review": "该项目实现 etcd v3 协议，用 Raft 做共识、SlateDB 将状态共享存储于 S3，领导者后台写入 S3 检查点，成员在内存覆盖层上读取检查点，现有 etcd 客户端可直接使用。适用于需要 etcd 接口但希望状态集中存放于对象存储的场景；README 明确标注处于早期开发阶段，磁盘与备份格式可能变更，不可用于无法重建的数据。",
+   "highlights": [
+    "兼容 etcd v3 客户端协议，提供 KV/Txn、MVCC、Watch、Lease、认证与 TLS 等 etcd 接口能力",
+    "状态以单份共享副本写入 S3，写提交仅需 Raft 多数派本地日志持久化，不等待 S3 上传",
+    "配额按逻辑字节计算，无需碎片整理；新成员可从 S3 共享检查点恢复"
+   ],
+   "use_cases": [
+    "以现有 etcd 客户端（etcdctl、Go 客户端）访问状态存储于 S3 的键值服务",
+    "作为 k3s 等数据存储进行评估测试（Kubernetes 尚非受支持后端）",
+    "通过 Rust API 在 Tokio 运行时中嵌入集群成员"
+   ]
+  },
+  "sha": "edcb90eae7da",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

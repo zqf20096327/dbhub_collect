@@ -3385,5 +3385,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2e261b645d59": {
+  "identity": {
+   "one_liner": "Rust 单二进制离线审计器，扫描 AI 编码工具本地记录中的泄漏密钥并可包装活动会话。",
+   "review": "leaktap 是 MIT 许可的 Rust 单二进制工具，用于扫描 Claude Code、Codex、Cursor 等 AI 编码工具的本地记录、SQLite -wal 数据库和 MCP 配置中的泄漏密钥，并提供会话包装、日志清理和终端 UI。默认只读运行，输出中被匹配的密钥以掩码形式显示；CI 模式需加 --ci 才会在高危发现时失败。用户空间运行，不使用 root 证书，不解密 TLS 内容。",
+   "highlights": [
+    "内置 129 条检测规则（85 条密钥、18 条 MCP、14 条插件、10 条 wiretap、2 条 PII），支持 Base64、gzip+Base64、hex、UTF-16 编码内容及 SQLite -wal 页面扫描",
+    "支持四种模式：离线审计（scan）、日志清理（clean，默认 dry-run）、活动会话包装（--block-secrets/--scrub-env）、四标签终端 UI",
+    "通过回环代理检查 *_BASE_URL 流量、记录 HTTP CONNECT 主机名、对 MCP tools/list 做 SHA-256 schema 固定，输出写入权限为 0600 的 live.jsonl"
+   ],
+   "use_cases": [
+    "审计 ~/.claude、~/.codex、~/.cursor 等目录中 AI 会话记录与 SQLite 数据库内残留的 API 密钥、私钥、数据库连接串",
+    "包装 claude/codex 或单个 MCP 服务器启动，剥离无关 shell 环境密钥并记录启动时的网络调用",
+    "在 CI 中以 --ci 和 .leaktap.toml 策略文件、--policy-git-ref 固定策略对分支变更做密钥泄漏检查"
+   ]
+  },
+  "sha": "2e261b645d59",
+  "source": "readme",
+  "generated_at": "2026-12-04",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
