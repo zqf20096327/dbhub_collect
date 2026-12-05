@@ -4,7 +4,7 @@
   "commit_90d": 98,
   "rel_ver": "v4.2.2",
   "rel_pub": "2026-11-11",
-  "rel_days": 22,
+  "rel_days": 24,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -65,7 +65,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.1",
   "rel_pub": "2025-03-09",
-  "rel_days": 634,
+  "rel_days": 636,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -91,7 +91,7 @@
   "commit_7d": 0,
   "rel_ver": "0.0.4",
   "rel_pub": "2023-09-18",
-  "rel_days": 1172,
+  "rel_days": 1174,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -136,7 +136,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-05-22",
-  "rel_days": 195,
+  "rel_days": 197,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -159,7 +159,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.4.1",
   "rel_pub": "2017-05-05",
-  "rel_days": 3499,
+  "rel_days": 3501,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -241,7 +241,7 @@
   "commit_7d": 0,
   "rel_ver": "0.7",
   "rel_pub": "2018-06-12",
-  "rel_days": 3096,
+  "rel_days": 3098,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -279,7 +279,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.4.3",
   "rel_pub": "2025-09-18",
-  "rel_days": 441,
+  "rel_days": 443,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -315,7 +315,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.0.0.0",
   "rel_pub": "2025-01-15",
-  "rel_days": 687,
+  "rel_days": 689,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -334,12 +334,12 @@
   "enriched_at": "20260927"
  },
  "NpgsqlRest/NpgsqlRest": {
-  "commit_90d": 25,
-  "commit_7d": 25,
-  "rel_ver": "v4.0.0",
-  "rel_pub": "2026-11-20",
-  "rel_days": 13,
-  "rel_n90": 1,
+  "commit_90d": 37,
+  "commit_7d": 9,
+  "rel_ver": "v4.1.1",
+  "rel_pub": "2026-12-02",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -352,22 +352,40 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261120",
+  "enriched_at": "20261205",
   "dim_ts": {
-   "commit": "20261120",
-   "release": "20261120"
+   "commit": "20261205",
+   "release": "20261205"
   },
   "etag": {
-   "release": "W/\"e55ea9177cbec138707e0784d636733f58b6bf45720f6d342b68c12d2b1bff0d\""
+   "release": "W/\"04612aa121bdf9985bafb4fb8ddc685aec98ae7b4691d7a31ad8ff642765a141\""
   },
   "rel_dates": [
+   "2026-12-02",
+   "2026-11-21",
+   "2026-11-20",
    "2026-11-20"
   ],
   "rel_notes": [
    {
+    "t": "v4.1.1",
+    "d": "2026-12-02",
+    "n": "Patch release. What the generators say an endpoint answers with now matches what the endpoint answers with: the OpenAPI document, the generated TypeScript and Dart clients, and the MCP tool schemas. Reported in [#36](https://github.com/NpgsqlRest/NpgsqlRest/issues/36) for one case (`@single` in the OpenAPI document). The other cases were found by calling every endpoint of the test suite and comparing each answer with the document. Two responses were wrong themselves and are fixed: a `money` value made the r"
+   },
+   {
+    "t": "v4.1.0",
+    "d": "2026-11-21",
+    "n": "- **`npgsqlrest --parse` reads a comment the way the server does**, without a database: which lines are annotations, which are text, which are written as annotations and read by nothing."
+   },
+   {
     "t": "v4.0.0",
     "d": "2026-11-20",
     "n": "It is also a **performance release**. Compared with 3.21.0, NpgsqlRest serves 21–24% more row requests per second with 28–36% less CPU and a half to a quarter of the memory, because rows are written as UTF-8 bytes straight from the database through one pooled request state and sent in larger network writes. Endpoints with `user_context` now send their context together with the routine in one database round trip instead of two, so they serve 41–69% more requests per second and answer about 120 µs soon"
+   },
+   {
+    "t": "v4.0.1",
+    "d": "2026-11-20",
+    "n": "Patch release. It fixes one regression of 4.0.0 (**password login failed on endpoints that use user parameters**), one problem that 4.0.0 made visible (**role checks failed for JWT sign-ins**), and five older bugs. All of them were found by upgrading the [examples](https://github.com/NpgsqlRest/npgsqlrest-docs/tree/main/examples) to 4.0.0 and running every one of them. No configuration key was added, removed or renamed.\n\n**Who should upgrade:** everyone on 4.0.0 who uses `UseUserParameters` (or `user_params"
    }
   ]
  },
@@ -376,7 +394,7 @@
   "commit_7d": 4,
   "rel_ver": "v3.0.10",
   "rel_pub": "2026-11-30",
-  "rel_days": 3,
+  "rel_days": 5,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -420,7 +438,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-05-26",
-  "rel_days": 556,
+  "rel_days": 558,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -460,7 +478,7 @@
  "Spxg/sqlite-wasm-rs": {
   "rel_ver": "0.6.1",
   "rel_pub": "2026-09-20",
-  "rel_days": 74,
+  "rel_days": 76,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -480,7 +498,7 @@
  "cfeenstra67/sqlauthz": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-09-04",
-  "rel_days": 90,
+  "rel_days": 92,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -500,7 +518,7 @@
  "CrunchyData/postgresql-prometheus-adapter": {
   "rel_ver": "v1.1",
   "rel_pub": "2022-05-13",
-  "rel_days": 1665,
+  "rel_days": 1667,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -533,7 +551,7 @@
  "vitabaks/pgbackrest_auto": {
   "rel_ver": "v1.6.0",
   "rel_pub": "2023-11-30",
-  "rel_days": 1099,
+  "rel_days": 1101,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -550,7 +568,7 @@
  "heymi/aldus-palace": {
   "rel_ver": "@aldus-palace/mcp@0.7.7",
   "rel_pub": "2026-09-19",
-  "rel_days": 75,
+  "rel_days": 77,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -608,7 +626,7 @@
  "ikkez/f3-schema-builder": {
   "rel_ver": "v2.2.6",
   "rel_pub": "2023-05-04",
-  "rel_days": 1309,
+  "rel_days": 1311,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -625,7 +643,7 @@
  "debezium/debezium-platform": {
   "rel_ver": "v3.7.0.CR1",
   "rel_pub": "2026-09-22",
-  "rel_days": 72,
+  "rel_days": 74,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -646,7 +664,7 @@
  "spyrae/kronos-agent-os": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-05-26",
-  "rel_days": 191,
+  "rel_days": 193,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -667,7 +685,7 @@
  "oracle/oci-service-operator": {
   "rel_ver": "v2.1.0-alpha",
   "rel_pub": "2026-04-21",
-  "rel_days": 226,
+  "rel_days": 228,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -702,7 +720,7 @@
  "simonw/mbox-to-sqlite": {
   "rel_ver": "0.1a0",
   "rel_pub": "2022-05-31",
-  "rel_days": 1647,
+  "rel_days": 1649,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -732,7 +750,7 @@
  "ohhsodead/arisen-gsc-injector": {
   "rel_ver": "0.3.0.0",
   "rel_pub": "2024-06-29",
-  "rel_days": 887,
+  "rel_days": 889,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -749,7 +767,7 @@
  "TranHuuDat2004/Omacha-Shop": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2025-06-14",
-  "rel_days": 537,
+  "rel_days": 539,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -770,7 +788,7 @@
  "typeofweb-org/devfaq": {
   "rel_ver": "v7.1.1",
   "rel_pub": "2023-01-05",
-  "rel_days": 1428,
+  "rel_days": 1430,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -791,7 +809,7 @@
  "SetBased/php-audit": {
   "rel_ver": "1.11.0",
   "rel_pub": "2025-06-09",
-  "rel_days": 542,
+  "rel_days": 544,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -865,7 +883,7 @@
  "idrice24/School-Management-Software": {
   "rel_ver": "v1.0",
   "rel_pub": "2020-06-18",
-  "rel_days": 2359,
+  "rel_days": 2361,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -886,7 +904,7 @@
  "gmr/pgdumplib": {
   "rel_ver": "4.0.0",
   "rel_pub": "2025-11-19",
-  "rel_days": 379,
+  "rel_days": 381,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -905,7 +923,7 @@
  "rusinikita/acid": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2026-04-11",
-  "rel_days": 236,
+  "rel_days": 238,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -985,7 +1003,7 @@
  "kestra-io/plugin-jdbc": {
   "rel_ver": "v2.0.4",
   "rel_pub": "2026-09-22",
-  "rel_days": 72,
+  "rel_days": 74,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1055,7 +1073,7 @@
  "vincentmorneau/oracle-geo-data": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2017-03-16",
-  "rel_days": 3549,
+  "rel_days": 3551,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1073,7 +1091,7 @@
  "h-sphere/sql-seal-charts": {
   "rel_ver": "0.4.2",
   "rel_pub": "2025-08-14",
-  "rel_days": 476,
+  "rel_days": 478,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1093,7 +1111,7 @@
  "GaIsBAX/Webhix": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-05-28",
-  "rel_days": 189,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1175,7 +1193,7 @@
  "byte5ai/palaia": {
   "rel_ver": "v3.3.0.0-rc2",
   "rel_pub": "2026-09-20",
-  "rel_days": 74,
+  "rel_days": 76,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -1209,7 +1227,7 @@
  "dtm-labs/dtmcli-py": {
   "rel_ver": "v1.5.1.0",
   "rel_pub": "2021-11-08",
-  "rel_days": 1851,
+  "rel_days": 1853,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1241,7 +1259,7 @@
  "nocentino/sql-on-k8s-operator": {
   "rel_ver": "v0.46",
   "rel_pub": "2026-09-04",
-  "rel_days": 90,
+  "rel_days": 92,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1289,7 +1307,7 @@
  "PhilippSalvisberg/sqldev": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2020-12-01",
-  "rel_days": 2193,
+  "rel_days": 2195,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1304,7 +1322,7 @@
  "tusharad/sql2er": {
   "rel_ver": "v0.1.0.1",
   "rel_pub": "2024-11-10",
-  "rel_days": 753,
+  "rel_days": 755,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1340,7 +1358,7 @@
  "Mi-Bee-Studio/MiBeeSteward": {
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-09-20",
-  "rel_days": 74,
+  "rel_days": 76,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1437,7 +1455,7 @@
  "jmamda/OpenTrace": {
   "rel_ver": "v0.3.8",
   "rel_pub": "2026-03-01",
-  "rel_days": 277,
+  "rel_days": 279,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1481,7 +1499,7 @@
  "gothunder/thunder": {
   "rel_ver": "v1.3.2",
   "rel_pub": "2026-07-20",
-  "rel_days": 136,
+  "rel_days": 138,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1515,7 +1533,7 @@
  "skaiworldwide-oss/agensgraph-nodejs": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-09-11",
-  "rel_days": 448,
+  "rel_days": 450,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1533,7 +1551,7 @@
  "elh/bitempura": {
   "rel_ver": "v0.2.5",
   "rel_pub": "2022-02-07",
-  "rel_days": 1760,
+  "rel_days": 1762,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1565,7 +1583,7 @@
  "juliantjg/Ribbit": {
   "rel_ver": "v1.0",
   "rel_pub": "2023-03-09",
-  "rel_days": 1365,
+  "rel_days": 1367,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1586,7 +1604,7 @@
  "vendrinc/pg_parcel": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2023-09-28",
-  "rel_days": 1162,
+  "rel_days": 1164,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1647,7 +1665,7 @@
  "nearwood/msqur": {
   "rel_ver": "v1.63",
   "rel_pub": "2019-11-08",
-  "rel_days": 2582,
+  "rel_days": 2584,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1712,7 +1730,7 @@
  "sebastian-nunez/stock-pulse": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2023-11-15",
-  "rel_days": 1114,
+  "rel_days": 1116,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1751,7 +1769,7 @@
  "sharonchoong/budget-model": {
   "rel_ver": "v1.0",
   "rel_pub": "2019-10-01",
-  "rel_days": 2620,
+  "rel_days": 2622,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1768,7 +1786,7 @@
  "mrcrypster/clickhousy": {
   "rel_ver": "1.0",
   "rel_pub": "2022-07-19",
-  "rel_days": 1598,
+  "rel_days": 1600,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1900,7 +1918,7 @@
  "metka-ruby/metka": {
   "rel_ver": "v3.0.1",
   "rel_pub": "2026-08-19",
-  "rel_days": 106,
+  "rel_days": 108,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1964,7 +1982,7 @@
  "alalfymansour/vinet": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-02",
-  "rel_days": 92,
+  "rel_days": 94,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1989,7 +2007,7 @@
  "Kintoyyy/AZK-Manager": {
   "rel_ver": "v3.0.5",
   "rel_pub": "2023-02-19",
-  "rel_days": 1383,
+  "rel_days": 1385,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2060,7 +2078,7 @@
  "papakonnekt/nozzlenest": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-05-27",
-  "rel_days": 190,
+  "rel_days": 192,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2085,7 +2103,7 @@
  "chncaesar/opencode-db-clean": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-07-22",
-  "rel_days": 134,
+  "rel_days": 136,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2108,7 +2126,7 @@
  "Yide-Milo-Li/LeetCode-Tracker": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-09-22",
-  "rel_days": 72,
+  "rel_days": 74,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -2196,7 +2214,7 @@
   "commit_7d": 0,
   "rel_ver": "0.2.1",
   "rel_pub": "2020-08-28",
-  "rel_days": 2288,
+  "rel_days": 2290,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2267,7 +2285,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.15",
   "rel_pub": "2026-11-11",
-  "rel_days": 22,
+  "rel_days": 24,
   "rel_n90": 16,
   "rel_pre": false,
   "rel_none": false,
@@ -2427,7 +2445,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.5",
   "rel_pub": "2023-02-09",
-  "rel_days": 1393,
+  "rel_days": 1395,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2934,7 +2952,7 @@
  "gmkrxb/evidentfolio": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-10-06",
-  "rel_days": 58,
+  "rel_days": 60,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2961,7 +2979,7 @@
  "denvey/ai-todos": {
   "rel_ver": "v0.1.14",
   "rel_pub": "2026-10-14",
-  "rel_days": 50,
+  "rel_days": 52,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3051,7 +3069,7 @@
   "commit_7d": 33,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 22,
+  "rel_days": 24,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -3160,7 +3178,7 @@
  "genesisdb-io/genesisdb": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-10-29",
-  "rel_days": 35,
+  "rel_days": 37,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3263,7 +3281,7 @@
   },
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 8,
+  "rel_days": 10,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
