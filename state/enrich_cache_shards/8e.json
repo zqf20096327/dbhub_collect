@@ -4,7 +4,7 @@
   "commit_90d": 40,
   "rel_ver": "v4.4.7",
   "rel_pub": "2026-10-19",
-  "rel_days": 47,
+  "rel_days": 48,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -77,7 +77,7 @@
   "commit_90d": 0,
   "rel_ver": "4.0.0-dev.14",
   "rel_pub": "2023-08-21",
-  "rel_days": 1202,
+  "rel_days": 1203,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -107,7 +107,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.0.1",
   "rel_pub": "2018-05-03",
-  "rel_days": 3138,
+  "rel_days": 3139,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -136,7 +136,7 @@
   "commit_7d": 2,
   "rel_ver": "4.2.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 12,
+  "rel_days": 13,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -229,26 +229,26 @@
   "enriched_at": "20260927"
  },
  "orneryd/NornicDB": {
-  "commit_90d": 1691,
-  "commit_7d": 57,
-  "rel_ver": "v1.5.1",
-  "rel_pub": "2026-11-18",
-  "rel_days": 17,
-  "rel_n90": 10,
+  "commit_90d": 1640,
+  "commit_7d": 3,
+  "rel_ver": "v1.5.4",
+  "rel_pub": "2026-12-05",
+  "rel_days": 1,
+  "rel_n90": 15,
   "rel_pre": false,
   "rel_none": false,
-  "sec_n": 19,
+  "sec_n": 21,
   "sec_worst": "critical",
-  "sec_last": "2026-11-17",
+  "sec_last": "2026-11-30",
   "sec_ids": [
+   "GHSA-4rfm-hfh3-2x9g(-,medium)",
+   "GHSA-g8gc-r6r9-6c28(-,medium)",
    "GHSA-pfg6-ffjv-jhmp(-,high)",
    "GHSA-pw76-5gjm-v957(-,medium)",
    "GHSA-mjpw-6qrv-rj22(-,low)",
    "GHSA-586v-6cxv-g8q4(-,medium)",
    "GHSA-g7f5-ggj6-ghqj(-,medium)",
-   "GHSA-c3qg-5xvr-rc7x(-,high)",
-   "GHSA-g36v-8phm-jjmp(-,high)",
-   "GHSA-8v44-vw3h-7c9x(-,medium)"
+   "GHSA-c3qg-5xvr-rc7x(-,high)"
   ],
   "contrib_n": 11,
   "lang": {
@@ -258,12 +258,17 @@
    "Swift": 1,
    "C++": 1
   },
-  "enriched_at": "20261122",
+  "enriched_at": "20261206",
   "etag": {
-   "release": "W/\"008e8dbee1d82c0fdc96e4d9534299d3d7f2ffc8b87ddf95a547091d2bf43e07\"",
-   "security": "W/\"203fb9dd5fb756117a199fa6679f4ebdd8f02c4dc8c05bae7764640a8dc14c99\""
+   "release": "W/\"c444d439ebcc3f785a8b921e8fc2ee06641eec9dbdf63eabcde14dc21f61033f\"",
+   "security": "W/\"c00d4f5131c0ea1be854d7cd61dca24b5d8c3b5b841664e0db47e3e846011390\""
   },
   "rel_dates": [
+   "2026-12-05",
+   "2026-11-30",
+   "2026-11-24",
+   "2026-11-23",
+   "2026-11-23",
    "2026-11-18",
    "2026-11-17",
    "2026-10-16",
@@ -273,10 +278,34 @@
    "2026-09-28",
    "2026-09-15",
    "2026-09-11",
-   "2026-09-08",
-   "2026-09-05"
+   "2026-09-08"
   ],
   "rel_notes": [
+   {
+    "t": "v1.5.4",
+    "d": "2026-12-05",
+    "n": "- New persistent stores encrypt by default and require an external database key. Existing plaintext stores retain their format. AES-256 remains the default live-store cipher. New physical stores can select authenticated XChaCha20-Poly1305.\n- Provision the external database key before creating a fresh persistent data directory. Keep existing encrypted stores on their original live cipher. Changing the live cipher requires migrating into a new store.\n- Large vector commits process less transient data. CSV rou"
+   },
+   {
+    "t": "v1.5.3",
+    "d": "2026-11-30",
+    "n": "NornicDB 1.5.3 adds isolated database storage, staged CSV imports, and projected property reads.\nNew user-created databases on persistent standalone servers default to a dedicated Badger store and WAL. Existing databases keep their storage. Use `storage: 'shared'` to share a store.\nExperimental columnar compression and physical property projection are independent options for new isolated databases. The standard layout is the default. Physical projection lets eligible queries read selected property ranges fr"
+   },
+   {
+    "t": "v1.5.2-hotfix",
+    "d": "2026-11-24",
+    "n": "# v1.5.2-hotfix - [Silhouette](https://youtu.be/CkY-RMrkALU?is=DQdbJVvwnLYZDV3V) - 11/24/26\nNornicDB 1.5.2-hotfix closes fine-grained access-control gaps in graph reads and search, preserves authorized writes, and includes stability fixes for the 1.5.2 release. The application build version is `1.5.2-hotfix`.\n- Apply the caller's graph permissions to MCP related results and resolve scoped recall IDs in the selected database.\nThe Docker image's unauthenticated default remains intended for local testing. See "
+   },
+   {
+    "t": "v1.5.2",
+    "d": "2026-11-23",
+    "n": "- Embedded Go callers using the retired standalone Cypher detector or optimizer APIs should use `StorageExecutor.Execute`. [Cypher compatibility guide](https://github.com/orneryd/NornicDB/blob/v1.5.2/docs/neo4j-migration/cypher-compatibility.md)\nNornicDB 1.5.2 adds opt-in fine-grained access control, fixes Neo4j migrations that left relationships behind, and reduces the work needed for clean restarts and large relationship updates.\nUnder FGAC, unreadable properties appear absent in reads. Like Neo4j Enterpr"
+   },
+   {
+    "t": "v1.5.2-macos.1",
+    "d": "2026-11-23",
+    "n": "# v1.5.2 - [Silhouette](https://youtu.be/CkY-RMrkALU?is=DQdbJVvwnLYZDV3V) macOS downloads\nThis companion release provides the macOS installers and Homebrew archives built from the original v1.5.2 commit `61e015c2e21da15d908cbdbb600b94531b001eb7`. The binaries identify themselves as v1.5.2.\n[Original v1.5.2 release and notes](https://github.com/orneryd/NornicDB/releases/tag/v1.5.2) · [Build run](https://github.com/orneryd/NornicDB/actions/runs/45098540861)"
+   },
    {
     "t": "v1.5.1",
     "d": "2026-11-18",
@@ -301,37 +330,12 @@
     "t": "v1.4.1",
     "d": "2026-10-09",
     "n": "- **No breaking changes.** Existing Cypher 5 statements and NornicDB extensions continue to work unchanged.\nNornicDB previously rejected `CYPHER 25`. This release adds the first implemented slice of the Cypher 25 conformance plan.\n* fix(cypher): apoc.path.* and apoc.neighbors follow APOC 5.26 (start nodes, all settings, sequence, errors); add subgraphAll and expandConfig by @mm0nst3r in https://github.com/orneryd/NornicDB/pull/952\n* Add Browser logout and responsive header by @rezamohamed in https://github."
-   },
-   {
-    "t": "v1.4.0",
-    "d": "2026-10-06",
-    "n": "- Label scans no longer read other databases' nodes (a 190× slowdown, #851), range scans stay inside their key range (after `DROP DATABASE`, `DETACH DELETE` of 100,000 nodes had gone from 6 s to 36 minutes, #850), and snapshot reads are 4–40× faster (#703).\n- Statements of any size now commit atomically (#703), and `DROP DATABASE` completes for databases of any size (#819).\n## openCypher and Neo4j compatibility\n- canonical `SHOW PROCEDURES`/`SHOW FUNCTIONS` and `db.*`/`dbms.*` signatures, with real data"
-   },
-   {
-    "t": "v1.4.0-preview-1",
-    "d": "2026-09-28",
-    "n": "heads, and prune floors on database drop; count every Badger key family in\n- Remove the arbitrary global MessagePack decode ceiling from database-owned\n* chore: remove 12 unreachable functions (deadcode, tests included as roots) by @mm0nst3r in https://github.com/orneryd/NornicDB/pull/483\n* fix(cypher): a string literal ending in an escaped backslash no longer fails with 'unclosed quote' (#541) by @mm0nst3r in https://github.com/orneryd/NornicDB/pull/549\n* fix(cypher): db.index.vector.drop / db.index.fullte"
-   },
-   {
-    "t": "v1.3.3",
-    "d": "2026-09-15",
-    "n": "- Protocol support across HTTP, gRPC, Cypher `db.retrieve`, and Bolt metadata.\n- Signed qids bound to owner, database, graph revision, and continuation policy.\n- Bolt explicit transactions now preserve Neo4j-style qid streaming behavior.\n- Database-manager startup memory was reduced by narrowing system-record scans."
-   },
-   {
-    "t": "v1.3.2",
-    "d": "2026-09-11",
-    "n": "**Full Changelog**: https://github.com/orneryd/NornicDB/compare/v1.3.1...v1.3.2"
-   },
-   {
-    "t": "v1.3.1",
-    "d": "2026-09-08",
-    "n": "- Validates database aliases and `USE`/Fabric targets before storage routing.\n* fix(storage): reject post-validation peer writes to existing edges by @linuxdynasty in https://github.com/orneryd/NornicDB/pull/339\n* fix(storage): pin transaction reads across MVCC publication by @linuxdynasty in https://github.com/orneryd/NornicDB/pull/337\n**Full Changelog**: https://github.com/orneryd/NornicDB/compare/1.3.0...v1.3.1"
    }
   ],
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
-   "security": "20261122"
+   "commit": "20261206",
+   "release": "20261206",
+   "security": "20261206"
   }
  },
  "FW27623/qqwry": {
@@ -339,7 +343,7 @@
   "commit_7d": 0,
   "rel_ver": "2024-09-25",
   "rel_pub": "2024-09-25",
-  "rel_days": 801,
+  "rel_days": 802,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -358,7 +362,7 @@
   "commit_7d": 2,
   "rel_ver": "indigo-1.49.0",
   "rel_pub": "2026-11-18",
-  "rel_days": 17,
+  "rel_days": 18,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -415,7 +419,7 @@
   "commit_7d": 0,
   "rel_ver": "1.17",
   "rel_pub": "2024-03-03",
-  "rel_days": 1007,
+  "rel_days": 1008,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -624,7 +628,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.2",
   "rel_pub": "2024-06-20",
-  "rel_days": 898,
+  "rel_days": 899,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -660,7 +664,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-11-01",
-  "rel_days": 34,
+  "rel_days": 35,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -722,7 +726,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.0.16",
   "rel_pub": "2026-05-20",
-  "rel_days": 199,
+  "rel_days": 200,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -742,7 +746,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.0.2",
   "rel_pub": "2025-09-26",
-  "rel_days": 435,
+  "rel_days": 436,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -761,7 +765,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.118.0",
   "rel_pub": "2025-09-02",
-  "rel_days": 459,
+  "rel_days": 460,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -792,7 +796,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.7.3-pre",
   "rel_pub": "2022-11-16",
-  "rel_days": 1480,
+  "rel_days": 1481,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -859,7 +863,7 @@
  "mugli/go-kill-mysql-query": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2019-08-11",
-  "rel_days": 2673,
+  "rel_days": 2674,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -877,7 +881,7 @@
  "mgorabbani/askdb": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2026-04-20",
-  "rel_days": 229,
+  "rel_days": 230,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -898,7 +902,7 @@
  "CppComet/comet-server": {
   "rel_ver": "4.08",
   "rel_pub": "2019-01-14",
-  "rel_days": 2882,
+  "rel_days": 2883,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -919,7 +923,7 @@
  "electronfriends/wemp": {
   "rel_ver": "v0.12.8",
   "rel_pub": "2026-04-10",
-  "rel_days": 239,
+  "rel_days": 240,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -989,7 +993,7 @@
  "PureSwift/CoreModel": {
   "rel_ver": "2.11.1",
   "rel_pub": "2026-08-25",
-  "rel_days": 102,
+  "rel_days": 103,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1007,7 +1011,7 @@
  "phartenfeller/sveltekit-sqlite-offline-app": {
   "rel_ver": "part4",
   "rel_pub": "2023-05-08",
-  "rel_days": 1307,
+  "rel_days": 1308,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1041,7 +1045,7 @@
  "mhmmdq/database": {
   "rel_ver": "1.1.2",
   "rel_pub": "2021-12-01",
-  "rel_days": 1830,
+  "rel_days": 1831,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1115,7 +1119,7 @@
  "drbh/zedis": {
   "rel_ver": "v0.0001",
   "rel_pub": "2019-09-16",
-  "rel_days": 2637,
+  "rel_days": 2638,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1150,7 +1154,7 @@
  "yaooqinn/spark-postgres": {
   "rel_ver": "v1.0-SNAPSHOT",
   "rel_pub": "2019-05-13",
-  "rel_days": 2763,
+  "rel_days": 2764,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1347,7 +1351,7 @@
  "d4N-87/KSimply": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-06-02",
-  "rel_days": 186,
+  "rel_days": 187,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1428,7 +1432,7 @@
  "majidgolshadi/url-shortner": {
   "rel_ver": "0.2.1",
   "rel_pub": "2026-03-27",
-  "rel_days": 253,
+  "rel_days": 254,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1446,7 +1450,7 @@
  "JasperHG90/memex": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-08-04",
-  "rel_days": 123,
+  "rel_days": 124,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -1467,7 +1471,7 @@
  "orbitdb-archive/orbit-db-feedstore": {
   "rel_ver": "v1.9.0",
   "rel_pub": "2020-05-12",
-  "rel_days": 2398,
+  "rel_days": 2399,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1484,7 +1488,7 @@
  "video-db/videodb-node": {
   "rel_ver": "v0.3.2",
   "rel_pub": "2026-09-03",
-  "rel_days": 93,
+  "rel_days": 94,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1515,7 +1519,7 @@
  "gaureshpai/easpataal": {
   "rel_ver": "v1.0.0-release",
   "rel_pub": "2025-10-21",
-  "rel_days": 410,
+  "rel_days": 411,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1598,7 +1602,7 @@
  "TheSylvester/crispy-recall": {
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-09-11",
-  "rel_days": 85,
+  "rel_days": 86,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1655,7 +1659,7 @@
  "pgspider/griddb_fdw": {
   "rel_ver": "v2.4.0",
   "rel_pub": "2025-02-10",
-  "rel_days": 663,
+  "rel_days": 664,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1723,7 +1727,7 @@
  "schemacrawler/SchemaCrawler-AI": {
   "rel_ver": "v17.15.6-1",
   "rel_pub": "2026-09-25",
-  "rel_days": 71,
+  "rel_days": 72,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1969,7 +1973,7 @@
  "discordutilitybot/utilitybot": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2021-02-06",
-  "rel_days": 2128,
+  "rel_days": 2129,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2002,7 +2006,7 @@
  "Dynalon/Rainy": {
   "rel_ver": "0.5.1",
   "rel_pub": "2013-11-04",
-  "rel_days": 4779,
+  "rel_days": 4780,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2069,7 +2073,7 @@
  "jar-analyzer/jar-analyzer-engine": {
   "rel_ver": "1.2.0",
   "rel_pub": "2026-03-20",
-  "rel_days": 260,
+  "rel_days": 261,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2093,7 +2097,7 @@
  "slim-gears/slimrepo": {
   "rel_ver": "0.9.16",
   "rel_pub": "2016-02-28",
-  "rel_days": 3933,
+  "rel_days": 3934,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2136,7 +2140,7 @@
  "Flowpack/Flowpack.SimpleSearch": {
   "rel_ver": "5.1.0",
   "rel_pub": "2025-04-03",
-  "rel_days": 611,
+  "rel_days": 612,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2203,7 +2207,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.3.0",
   "rel_pub": "2025-12-22",
-  "rel_days": 348,
+  "rel_days": 349,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2761,7 +2765,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.2.0",
   "rel_pub": "2020-07-20",
-  "rel_days": 2329,
+  "rel_days": 2330,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2827,7 +2831,7 @@
  "TerseAI/durable-actors": {
   "rel_ver": "v0.22.1",
   "rel_pub": "2026-12-01",
-  "rel_days": 4,
+  "rel_days": 5,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -3108,7 +3112,7 @@
  "hakkiburakalks/pmm-mcp": {
   "rel_ver": "v0.3.2",
   "rel_pub": "2026-10-25",
-  "rel_days": 41,
+  "rel_days": 42,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3269,7 +3273,7 @@
   },
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 16,
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3336,7 +3340,7 @@
   },
   "rel_ver": "v1.0.8",
   "rel_pub": "2026-11-30",
-  "rel_days": 5,
+  "rel_days": 6,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
