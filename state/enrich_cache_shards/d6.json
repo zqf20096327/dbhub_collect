@@ -4,7 +4,7 @@
   "commit_90d": 2716,
   "rel_ver": "v2.1.52",
   "rel_pub": "2026-11-26",
-  "rel_days": 10,
+  "rel_days": 12,
   "rel_n90": 23,
   "rel_pre": false,
   "rel_none": false,
@@ -139,7 +139,7 @@
   "commit_7d": 0,
   "rel_ver": "V1.4.6",
   "rel_pub": "2024-03-19",
-  "rel_days": 992,
+  "rel_days": 994,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -165,7 +165,7 @@
   "commit_7d": 0,
   "rel_ver": "Release_7.0.3",
   "rel_pub": "2019-05-11",
-  "rel_days": 2766,
+  "rel_days": 2768,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -213,7 +213,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.10.1",
   "rel_pub": "2026-08-24",
-  "rel_days": 104,
+  "rel_days": 106,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -322,7 +322,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.3",
   "rel_pub": "2026-11-22",
-  "rel_days": 14,
+  "rel_days": 16,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -365,11 +365,11 @@
   ]
  },
  "syncular/syncular": {
-  "commit_90d": 924,
-  "commit_7d": 218,
-  "rel_ver": "v0.105.13",
-  "rel_pub": "2026-11-24",
-  "rel_days": 12,
+  "commit_90d": 1005,
+  "commit_7d": 33,
+  "rel_ver": "v0.112.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_none": false,
@@ -385,96 +385,96 @@
    "Swift": 1,
    "Astro": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"8431425044f58eba11e12da74dee46fc75882301ca7d471a158882be785bca30\""
+   "release": "W/\"e7d0f2211a9e6fd323568ed3fe3c8e96a49926646f56fb0458c88eef6027712b\""
   },
   "rel_dates": [
+   "2026-12-07",
+   "2026-12-06",
+   "2026-12-03",
+   "2026-12-03",
+   "2026-11-30",
+   "2026-11-29",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-26",
+   "2026-11-26",
+   "2026-11-26",
+   "2026-11-26",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-24",
    "2026-11-24",
    "2026-11-23",
    "2026-11-23",
    "2026-11-23",
    "2026-11-23",
    "2026-11-23",
-   "2026-11-23",
-   "2026-11-23",
-   "2026-11-23",
-   "2026-11-23",
-   "2026-11-23",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-22",
-   "2026-11-21",
-   "2026-11-21",
-   "2026-11-21",
-   "2026-11-20",
-   "2026-11-19",
-   "2026-11-19",
-   "2026-11-19",
-   "2026-11-19",
-   "2026-11-19",
-   "2026-11-19",
-   "2026-11-19"
+   "2026-11-23"
   ],
   "rel_notes": [
    {
-    "t": "v0.105.13",
-    "d": "2026-11-24",
-    "n": "`purgeLocalData` now moves every unit that held a purged row back to catching\nup with cursor `-1`, in the purge transaction, in both cores. Before, the\npurge deleted the rows and left the unit at its cursor, so the unit's query\ncoverage stayed `complete` over rows the replica no longer had, and after\nfresh authorization the server held the rows while the device had none and\nnever asked for them again. An app reported it after a key-loss purge of\none table during security preflight (SYNCULAR-PURGE-UNIT-REFIL"
+    "t": "v0.112.0",
+    "d": "2026-12-07",
+    "n": "server-owned outputs run through push admission checks. `PostgresFanout` wakes\ndecrypted `blob_ref` values against the canonical codec. SQLite adapters accept\n**Rust and Tauri dependency updates.** Bumped `rusqlite` to `0.43` across the"
    },
    {
-    "t": "v0.105.12",
-    "d": "2026-11-23",
-    "n": "0.105.11 counted a batch that changes conflicts, rejections or outcomes as a\nlocal write only when it also changed a table a query reads. When the restored\nrow arrived in a table-only batch during an import and the resolved outcome in\na later batch of its own, the query still deferred the row, the outcome batch\nmatched no query, and `useCommitOutcomes` dropped the conflict while the query\nshowed the local row. Such a local batch now ends the deferral of every\nobservation, like a batch that names a window va"
+    "t": "v0.111.2",
+    "d": "2026-12-06",
+    "n": "`syncular-client` 0.111.1 did not compile in a crate that depends on it with\nthe `native-transport` feature, with or without `e2ee`. In such a consumer,\nrustls resolves to aws-lc-rs, whose two `impl From<()>` made the error type of\na closure in the local scope predicate ambiguous (E0282, E0283). The closure\nnow names its return type. Syncular's own workspace never pulls aws-lc-rs in,\nso its CI compiled the crate; CI now also checks an isolated consumer of\n`syncular-client` with `native-transport` and `e2ee`"
    },
    {
-    "t": "v0.105.11",
-    "d": "2026-11-23",
-    "n": "A change batch that changes conflicts, rejections or commit outcomes now counts\nas a local write for the reactive store's import rule. While a sync attempt\nimports, a live query does not read again for batches without status, because\nthe import writes rows of units that are still bootstrapping. A keep-server\nresolution restores the server row in such a batch, so a query deferred it and\nkept the local row until the import ended, while `useCommitOutcomes` (ordered\nafter the query reads in flight since 0.105.1"
+    "t": "v0.111.1",
+    "d": "2026-12-03",
+    "n": "Browser import progress splits OPFS file time from the rest. A payload's\n`import` progress on the `opfs-sahpool` replica carries `importFile`:\n`writeMs`, `writeCalls`, `commitMs` and `commitCalls`, the milliseconds of\n`importWriteMs` and `importCommitMs` spent in\n`FileSystemSyncAccessHandle` `read`, `write`, `flush` and `truncate` calls,\nand the number of those calls. A first load whose `importWriteMs` is mostly\n`importFile.writeMs` waits on file writes; one with a small share spends its\ntime decoding and i"
    },
    {
-    "t": "v0.105.10",
-    "d": "2026-11-23",
-    "n": "Conflict and commit-outcome observers of the reactive store (`useConflicts`,\n`useCommitOutcomes`) now read after the query reads of the same change, the\norder window observers keep since 0.105.8. `resolveCommitOutcome` with\n`resolved_keep_server` restores the server row and resolves the outcome in one\nchange; the store read the journal at once, so an outcome list could drop the\nconflict while a subscribed query still showed the local row. A web app's\nplan showed its own 09:00 entry for 116 ms after the reso"
+    "t": "v0.111.0",
+    "d": "2026-12-03",
+    "n": "Header sources can attach a fixed cause code to a retryable\n`sync.auth_required` error. The error carries it in `details.cause`,\nincluding for a refused refresh or native realtime handshake. Failed round\nprogress and `lastRound` diagnostics expose the code as `cause`.\n\n**Upgrading.** In Rust and Tauri, return `Ok(headers)` for a successful\n`HeaderSource::new` callback and `Err(HeaderRefusal::unavailable())` where the\ncallback returned `None`. Use `HeaderRefusal::cause(code)` to construct a\nrefusal with a va"
    },
    {
-    "t": "v0.105.9",
-    "d": "2026-11-23",
-    "n": "Image import no longer shrinks its transactions to 1,024 rows when write time\ndoes not fall with the row count. In the rollback journal, a transaction copies\neach page it changes into the journal once, so a transaction into a table with\nsecondary indexes over spread keys journals most of their pages whatever its\nsize. A web app's production catalogue on 0.105.8, with every storage write\nheld 2 ms and every flush 50 ms longer, wrote for 3.1 to 3.3 s in chunks of\n3,860, 1,931 and 1,024 rows of its last 42,752"
+    "t": "v0.110.1",
+    "d": "2026-11-30",
+    "n": "(SYNCULAR-WINDOWS-SQLITE-IMPORT-001).** Under `DELETE` journaling a commit on\nheader on create and on delete and its flush when SQLite closed the journal.\nagainst 0.3 to 2.3 s of writing. `openPersistentWasmDatabase` now opens the\ncommit (21.2 s at 1 s) but writes every page twice and changes the database"
    },
    {
-    "t": "v0.105.8",
-    "d": "2026-11-23",
-    "n": "A window observer now also waits for query reads of rows that earlier changes\nwrote. 0.105.7 ordered the window read after the reads that the completing\nchange itself started. During an import the client writes rows in table\nchanges and defers the query reads behind the import, and the unit completes\nin a later change that names only the window. That change matched no query,\nso the window still read first: a web app rendered 160 of 162 relations for\nabout 120 ms (SYNCULAR-QUERY-WINDOW-HANDOFF-001, reopened)"
+    "t": "v0.110.0",
+    "d": "2026-11-29",
+    "n": "PostgreSQL spent a median of 266 ms and up to 2,559 ms per pull on these\npast a rows page (one statement for all tables of a pull on PostgreSQL). A\nlane, is counted as before. `UNIT_EXTENT` stays exact. On PostgreSQL 17 a\nthe release, and 16 in 21 ms on `PostgresServerStorage`, whose rows tail\ntable on the sqlite lane equals its scope-index count in every layout; a cold\n(SYNCULAR-WINDOWS-SQLITE-IMPORT-001).** The TypeScript client copied every\nSQLite image chunk through the version-guarded upsert, filled bu"
    },
    {
-    "t": "v0.105.7",
-    "d": "2026-11-23",
-    "n": "`useWindow` and every other window observer of the reactive store now report\na unit complete only after the queries that the same change made read again\nhave answered. The store read both at once, and the window read could answer\nfirst: a query without coverage still held its answer from before the unit's\nrows arrived while the window already said complete. A web app that took\nrelation rows from a server answer until the relation window completed\nrendered `ready` with zero rows in between (SYNCULAR-QUERY-WI"
+    "t": "v0.109.5",
+    "d": "2026-11-27",
+    "n": "The TypeScript client's `syncUntilIdle` round bound restarted when the round\napplied segment rows or received a socket chunk, and not when a segment\ndownload received bytes (SYNCULAR-IDLE-TIMEOUT-DOWNLOAD-PROGRESS-001). A\nbrowser on a link of about 270 KB/s downloading a 27 to 36 MB catalogue image\nreceived 16.4 MB in 60 s and was cut at 60,012 ms with `sync.idle_timeout`;\nthe next round downloaded the image again from the start. Every `onProgress`\nreport of a segment download, inline or prefetched, through"
    },
    {
-    "t": "v0.105.6",
-    "d": "2026-11-23",
-    "n": "An image import now commits less often when its commits are slow. Both cores\nsized each chunk from its write time alone, while the replica's page and\njournal writes happen inside `COMMIT` (the 64 MiB page cache holds them until\nthen). On storage with slow writes a chunk therefore stayed near 1,024 rows\nand the import paid for many slow commits: a web app's Windows browsers spent\n84.1 s and 33.6 s after the import callback against 4.2 s and 11.0 s of\nwriting on one 42,752-row image (SYNCULAR-BROWSER-IMPORT-T"
+    "t": "v0.109.4",
+    "d": "2026-11-27",
+    "n": "two cold pulls of a published image read no rows on PostgreSQL. The Rust"
    },
    {
-    "t": "v0.105.5",
-    "d": "2026-11-23",
-    "n": "A local data purge in the TypeScript core now removes a purged row's words\nfrom the full-text index of the replica file. FTS5 keeps a deleted document's\ntokens in its index segments until a merge, and `VACUUM` copies those\nsegments unchanged, so since 0.70.2 a purged row of a table with a full-text\nprojection left its words, lowercased and split, readable in the raw file of\nthe browser worker and of Bun and Node replicas. The 0.70.x marker tests missed\nit because they searched for the mixed-case marker, whi"
+    "t": "v0.109.3",
+    "d": "2026-11-27",
+    "n": "**The Rust client rebuilds only the overlay that intent names\n(SYNCULAR-SCHEMA-RESET-OVERLAY-001).** At a schema bump, and at a\nsame-version open with one pending, retained or acknowledged write, the Rust\nclient rebuilt the optimistic overlay of every table: it deleted each visible\ntable, copied it back from `_syncular_base_*` and refilled every FTS5\nprojection, inside `SyncClient::open_path`. On a 420 MiB replica with 67,372\ncatalogue codes, 67,372 FTS rows and 87,267 relation edges, a bump that kept\n140 o"
    },
    {
-    "t": "v0.105.4",
-    "d": "2026-11-23",
-    "n": "`useRetainedWindow` no longer commits a content-equal state after a claim\nreplacement that is ready at once (SYNCULAR-RETAINED-WINDOW-EQUAL-RENDER-001).\nOn a unit change the effect set a pending state and the resolved\n`retention.ready` set a fresh `{ isPending: false, error: undefined }` object.\nWhen the browser batched both updates, the component committed again with the\nsame content, which a render-trace budget counts as a redundant commit. The\nhook now holds one frozen object for pending and one for read"
+    "t": "v0.109.2",
+    "d": "2026-11-27",
+    "n": "A PostgreSQL transaction pinned by `prepareReadTransaction` read\nreads none. SQLite reads the cursor in process, and D1 sends it in the"
    }
   ]
  },
@@ -502,7 +502,7 @@
   "commit_7d": 0,
   "rel_ver": "v2.6.0",
   "rel_pub": "2026-10-02",
-  "rel_days": 65,
+  "rel_days": 67,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -542,7 +542,7 @@
   "commit_7d": 0,
   "rel_ver": "latest",
   "rel_pub": "2026-05-31",
-  "rel_days": 189,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -646,7 +646,7 @@
  "ahmedEid1/lumen": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-06-06",
-  "rel_days": 183,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -691,8 +691,8 @@
  "monbooru/monbooru": {
   "rel_ver": "dev-build",
   "rel_pub": "2026-11-22",
-  "rel_days": 14,
-  "rel_n90": 10,
+  "rel_days": 16,
+  "rel_n90": 9,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -787,7 +787,7 @@
  "marcominerva/DatabaseGPT": {
   "rel_ver": "v1.4",
   "rel_pub": "2024-01-23",
-  "rel_days": 1048,
+  "rel_days": 1050,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -804,7 +804,7 @@
  "PostHog/charts-clickhouse": {
   "rel_ver": "posthog-30.46.0-39f361eda55461643e1564474936e4e23c3db055",
   "rel_pub": "2025-01-09",
-  "rel_days": 696,
+  "rel_days": 698,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -825,7 +825,7 @@
  "geirolz/fly4s": {
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-08-04",
-  "rel_days": 124,
+  "rel_days": 126,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -843,7 +843,7 @@
  "christianhelle/sqlcequery": {
   "rel_ver": "1.3.4",
   "rel_pub": "2023-09-29",
-  "rel_days": 1164,
+  "rel_days": 1166,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -960,7 +960,7 @@
  "apache/doris-thirdparty": {
   "rel_ver": "lance-jni-12.0.0-glibc2.17-r1",
   "rel_pub": "2026-09-25",
-  "rel_days": 72,
+  "rel_days": 74,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -992,7 +992,7 @@
  "huangzhibiao/BGDB_OC": {
   "rel_ver": "2.0",
   "rel_pub": "2018-04-27",
-  "rel_days": 3145,
+  "rel_days": 3147,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1011,7 +1011,7 @@
  "CSCSoftware/AiDex": {
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-09-25",
-  "rel_days": 72,
+  "rel_days": 74,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1031,7 +1031,7 @@
  "huruji/HopeLibrarySystem": {
   "rel_ver": "0.1.0",
   "rel_pub": "2017-06-15",
-  "rel_days": 3461,
+  "rel_days": 3463,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1062,7 +1062,7 @@
  "IBMStreams/samples": {
   "rel_ver": "20170322_release",
   "rel_pub": "2017-03-15",
-  "rel_days": 3553,
+  "rel_days": 3555,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1083,7 +1083,7 @@
  "kawaiioverflow/arm": {
   "rel_ver": "v0.244.0",
   "rel_pub": "2026-09-23",
-  "rel_days": 74,
+  "rel_days": 76,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1100,7 +1100,7 @@
  "umalib/UmaLibDesktop": {
   "rel_ver": "v3.0.2-Final",
   "rel_pub": "2024-04-03",
-  "rel_days": 977,
+  "rel_days": 979,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1120,7 +1120,7 @@
  "kasteckis/symfony-docker-compose": {
   "rel_ver": "1.6.1",
   "rel_pub": "2025-10-11",
-  "rel_days": 421,
+  "rel_days": 423,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1139,7 +1139,7 @@
  "2nd1st/open-mcp-apps": {
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-09-05",
-  "rel_days": 92,
+  "rel_days": 94,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1160,7 +1160,7 @@
  "Silwings-git/one-click-launch": {
   "rel_ver": "v1.0.6",
   "rel_pub": "2026-07-04",
-  "rel_days": 155,
+  "rel_days": 157,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1227,7 +1227,7 @@
  "crystal-garage/lustra": {
   "rel_ver": "v0.18.3",
   "rel_pub": "2026-06-11",
-  "rel_days": 178,
+  "rel_days": 180,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1262,7 +1262,7 @@
  "huaweicloud/huaweicloud-sdk-nodejs-v3": {
   "rel_ver": "v3.1.223",
   "rel_pub": "2026-11-19",
-  "rel_days": 17,
+  "rel_days": 19,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -1403,7 +1403,7 @@
  "vstorm-co/database-pydantic-ai": {
   "rel_ver": "0.0.1",
   "rel_pub": "2026-02-07",
-  "rel_days": 302,
+  "rel_days": 304,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1421,7 +1421,7 @@
  "nc2U/ibs": {
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-07-02",
-  "rel_days": 157,
+  "rel_days": 159,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1442,7 +1442,7 @@
  "jay-johnson/restapi": {
   "rel_ver": "1.1.3",
   "rel_pub": "2022-03-23",
-  "rel_days": 1719,
+  "rel_days": 1721,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1479,7 +1479,7 @@
  "naomijub/translixir": {
   "rel_ver": "0.4.0",
   "rel_pub": "2021-01-24",
-  "rel_days": 2142,
+  "rel_days": 2144,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1526,7 +1526,7 @@
  "Zay-M3/NaturalSQL": {
   "rel_ver": "v1.2.5",
   "rel_pub": "2026-04-10",
-  "rel_days": 240,
+  "rel_days": 242,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1577,7 +1577,7 @@
  "Uricorn/base44-docs-tool": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-01-26",
-  "rel_days": 314,
+  "rel_days": 316,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1595,7 +1595,7 @@
  "FlorianBruniaux/youtube-video-insights": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-06-25",
-  "rel_days": 164,
+  "rel_days": 166,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1616,7 +1616,7 @@
  "AsYetUntitled/extDB2": {
   "rel_ver": "v71",
   "rel_pub": "2016-04-23",
-  "rel_days": 3879,
+  "rel_days": 3881,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1648,7 +1648,7 @@
  "kanboard/plugin-database-storage": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2020-06-13",
-  "rel_days": 2367,
+  "rel_days": 2369,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1820,7 +1820,7 @@
  "pshaddel/ts-express-prisma": {
   "rel_ver": "0.0.1",
   "rel_pub": "2023-03-22",
-  "rel_days": 1355,
+  "rel_days": 1357,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1878,7 +1878,7 @@
  "parevo/mergen": {
   "rel_ver": "v0.0.35",
   "rel_pub": "2025-12-25",
-  "rel_days": 346,
+  "rel_days": 348,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1912,7 +1912,7 @@
  "CryptoScamDB/legacy.cryptoscamdb.org": {
   "rel_ver": "0.5.0",
   "rel_pub": "2018-12-06",
-  "rel_days": 2922,
+  "rel_days": 2924,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1932,7 +1932,7 @@
  "0xnu/kikiola": {
   "rel_ver": "v1.0.23",
   "rel_pub": "2024-04-07",
-  "rel_days": 973,
+  "rel_days": 975,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2091,7 +2091,7 @@
  "Chatyx/backend": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2024-02-04",
-  "rel_days": 1036,
+  "rel_days": 1038,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2143,7 +2143,7 @@
  "usdagfhjkda/srcradar": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-13",
-  "rel_days": 84,
+  "rel_days": 86,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2182,7 +2182,7 @@
  "polardb/polardbx-backup": {
   "rel_ver": "2.5.0",
   "rel_pub": "2026-09-15",
-  "rel_days": 82,
+  "rel_days": 84,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2268,7 +2268,7 @@
  "neocl/speach": {
   "rel_ver": "0.1a15.post1",
   "rel_pub": "2022-03-17",
-  "rel_days": 1725,
+  "rel_days": 1727,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2311,7 +2311,7 @@
  "yurkinh/SQLiteNetExtensions.Modern": {
   "rel_ver": "3.0.0",
   "rel_pub": "2026-01-02",
-  "rel_days": 338,
+  "rel_days": 340,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2354,7 +2354,7 @@
  "liza-studio/skillmem": {
   "rel_ver": "v0.12.0",
   "rel_pub": "2026-09-27",
-  "rel_days": 70,
+  "rel_days": 72,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2459,7 +2459,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.2",
   "rel_pub": "2025-12-09",
-  "rel_days": 362,
+  "rel_days": 364,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2939,7 +2939,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.5.0",
   "rel_pub": "2023-02-18",
-  "rel_days": 1387,
+  "rel_days": 1389,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3038,7 +3038,7 @@
  "indigokarasu/chronicle-agent-context-and-memory": {
   "rel_ver": "v5.8.35",
   "rel_pub": "2026-09-20",
-  "rel_days": 77,
+  "rel_days": 79,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3086,7 +3086,7 @@
  "lxistired/ledger-reborn": {
   "rel_ver": "v2026.10.12-preview.1",
   "rel_pub": "2026-10-12",
-  "rel_days": 55,
+  "rel_days": 57,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -3110,7 +3110,7 @@
  "shellharbor/backfort": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-10-04",
-  "rel_days": 63,
+  "rel_days": 65,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3206,7 +3206,7 @@
  "tuzlu07x/foreman": {
   "rel_ver": "v2.3.2",
   "rel_pub": "2026-10-01",
-  "rel_days": 66,
+  "rel_days": 68,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3279,7 +3279,7 @@
  "tuvl-io/tuvl": {
   "rel_ver": "v2.0.3",
   "rel_pub": "2026-11-05",
-  "rel_days": 31,
+  "rel_days": 33,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3323,7 +3323,7 @@
  "maxib0n/NiceDB": {
   "rel_ver": "v0.2.2",
   "rel_pub": "2026-11-06",
-  "rel_days": 30,
+  "rel_days": 32,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -3398,7 +3398,7 @@
   },
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-11-16",
-  "rel_days": 20,
+  "rel_days": 22,
   "rel_n90": 26,
   "rel_pre": false,
   "rel_none": false,
@@ -3538,7 +3538,7 @@
   },
   "rel_ver": "v0.5.1",
   "rel_pub": "2026-11-23",
-  "rel_days": 13,
+  "rel_days": 15,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,

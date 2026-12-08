@@ -4,7 +4,7 @@
   "commit_90d": 2172,
   "rel_ver": "v4.8.0-rc.1",
   "rel_pub": "2026-11-29",
-  "rel_days": 7,
+  "rel_days": 9,
   "rel_n90": 30,
   "rel_pre": true,
   "rel_none": false,
@@ -130,7 +130,7 @@
   "commit_90d": 78,
   "rel_ver": "v14.3.0",
   "rel_pub": "2026-10-23",
-  "rel_days": 44,
+  "rel_days": 46,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -184,7 +184,7 @@
   "commit_90d": 2,
   "rel_ver": "v1.3.2",
   "rel_pub": "2025-12-07",
-  "rel_days": 364,
+  "rel_days": 366,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -257,8 +257,8 @@
   "commit_7d": 65,
   "rel_ver": "v2.128.0",
   "rel_pub": "2026-12-01",
-  "rel_days": 5,
-  "rel_n90": 29,
+  "rel_days": 7,
+  "rel_n90": 28,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -410,12 +410,12 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261108",
+  "enriched_at": "20261208",
   "etag": {
-   "security": "\"7fa22a6451e8957c336b717a87c2e81f3bf6c1db54faeb553e384e84161143bb\""
+   "security": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
   },
   "dim_ts": {
-   "security": "20261108"
+   "security": "20261208"
   }
  },
  "designDo/flutter-checkio": {
@@ -423,7 +423,7 @@
   "commit_7d": 0,
   "rel_ver": "1.0.0",
   "rel_pub": "2021-10-08",
-  "rel_days": 1885,
+  "rel_days": 1887,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -446,7 +446,7 @@
   "commit_7d": 0,
   "rel_ver": "2.0.0-rc.9",
   "rel_pub": "2026-06-18",
-  "rel_days": 171,
+  "rel_days": 173,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -471,11 +471,11 @@
  },
  "jeremiaa/magic-frame": {
   "commit_90d": 142,
-  "commit_7d": 20,
+  "commit_7d": 0,
   "rel_ver": "v1.5.15",
   "rel_pub": "2026-11-22",
-  "rel_days": 14,
-  "rel_n90": 12,
+  "rel_days": 16,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -567,12 +567,12 @@
   ]
  },
  "nao1215/filesql": {
-  "commit_90d": 721,
-  "commit_7d": 30,
-  "rel_ver": "v0.60.2",
-  "rel_pub": "2026-11-19",
-  "rel_days": 17,
-  "rel_n90": 7,
+  "commit_90d": 152,
+  "commit_7d": 9,
+  "rel_ver": "v0.60.6",
+  "rel_pub": "2026-12-02",
+  "rel_days": 6,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -585,35 +585,48 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"007933c5461db251b976e9a0f2a3a4b9ed0ea93a7c4c7226497902cdb702ff90\""
+   "release": "W/\"4b24d0a4b7c9f951ecf78be1621d46c73eaa49418adde3aa9e892f5f12ecbd6a\""
   },
   "rel_dates": [
+   "2026-12-02",
+   "2026-11-27",
+   "2026-11-27",
+   "2026-11-27",
    "2026-11-19",
    "2026-11-09",
    "2026-10-21",
    "2026-09-28",
    "2026-09-26",
    "2026-09-21",
-   "2026-09-12",
-   "2026-09-03",
-   "2026-09-02",
-   "2026-09-02",
-   "2026-09-01",
-   "2026-08-31",
-   "2026-08-29",
-   "2026-08-27",
-   "2026-08-27",
-   "2026-08-27",
-   "2026-08-27",
-   "2026-08-26"
+   "2026-09-12"
   ],
   "rel_notes": [
+   {
+    "t": "v0.60.6",
+    "d": "2026-12-02",
+    "n": "### Fixed\n\n- A JSONL reader that fails in the middle of a line is reported as the failure it is. `Open` judged the bytes read before the failure as a line, so a pipe closed with an error, a network body that was reset or a gzip stream cut short returned `ErrInvalidData` (\"invalid JSON on line N\") and `errors.Is(err, cause)` was false; the error now wraps the reader's own error under `ErrParsing`, as CSV, TSV, LTSV and JSON already did. A last line without a trailing newline still loads. ([#1235](https://git"
+   },
+   {
+    "t": "v0.60.5",
+    "d": "2026-11-27",
+    "n": "### Changed\n\n- Dumping to Parquet and to TSV allocates less. A Parquet dump built a new row of values for every row and threw it away once the writer had copied it; the values of each batch of 1,024 rows now live in one block that is reused: under `-tags benchmark` a dump of 100,000 rows allocates about a fifth fewer bytes and an overwrite of a typed Parquet file 5% fewer. A TSV record was joined into one string and copied again with its line ending before going to a buffered writer; its fields now go to th"
+   },
+   {
+    "t": "v0.60.4",
+    "d": "2026-11-27",
+    "n": "- A string of statements that failed partway left SQLite inside the transaction its earlier statements had begun while the connection stopped counting it: after `db.Exec(\"BEGIN; INSERT INTO missing ...\")` the connection went back to the pool with the transaction open, the writes made on it afterwards were discarded at close, and with auto-save the close returned nil. Whether a transaction is open after a statement that may end one, and after a failed string, is now asked of SQLite, so such a transaction is "
+   },
+   {
+    "t": "v0.60.3",
+    "d": "2026-11-27",
+    "n": "- Reject a PostgreSQL numeric literal written directly against identifier characters, such as `123abc` or `0xdeadbeefg`, instead of translating the trailing text as an implicit alias. PostgreSQL refuses the input as trailing junk after a numeric literal. ([#1199](https://github.com/nao1215/filesql/pull/1199))\n- Read PostgreSQL's digit separators, as in `1_000`, `0xFFFF_FFFF` and `1.618_034`, as part of the number and translate it without them, so SQLite gets the same value. The rejection of trailing junk ab"
+   },
    {
     "t": "v0.60.2",
     "d": "2026-11-19",
@@ -643,26 +656,6 @@
     "t": "v0.59.0",
     "d": "2026-09-21",
     "n": "- filesql now requires Go 1.26.6 or later (was 1.25.13, or 1.26.6 on the 1.26 line). The golang.org/x modules, moov-io/ach v1.63.5 and modernc.org/libc v1.77.0 that this update takes declare `go 1.26.0`, and 1.26.6 rather than 1.26.0 keeps the standard library fixes for GO-2026-6088 and GO-2026-5972 that the previous minimum existed for. Go 1.26 and 1.27 are the two releases the Go team still supports. Dependencies: modernc.org/sqlite v1.59.0, moov-io/ach v1.63.5, pierrec/lz4 v4.1.30, ulikunitz/xz v0.5.17, "
-   },
-   {
-    "t": "v0.58.0",
-    "d": "2026-09-12",
-    "n": "- A star is a select item rather than a value ([#1099](https://github.com/nao1215/filesql/issues/1099)). The parser read `*` as an ordinary primary, so an operator could take it as an operand and the lowering carried it into a helper call: `SELECT * # a` came back from PostgreSQL as `SELECT postgresql_bit_xor(*, a) AS \"*#a\"`, and the caller was handed SQLite's `near \",\": syntax error` about a bracket this package had written rather than about the query they had typed. The same hole was open on the other sid"
-   },
-   {
-    "t": "v0.57.0",
-    "d": "2026-09-03",
-    "n": "- Six code snippets in the package documentation, and six more in prep's, are code that compiles ([#1052](https://github.com/nao1215/filesql/issues/1052), [#1062](https://github.com/nao1215/filesql/issues/1062)). The first six called `Open` and `DumpDatabase` without the `context.Context` those took on in v0.55.0, either omitting the argument or passing `db` where the context goes; the other six built a processor with `prep.NewProcessor(parser.CSV)`, naming a package that moved under `internal/`, which no c"
-   },
-   {
-    "t": "v0.56.0",
-    "d": "2026-09-02",
-    "n": "- A test that holds this package to a rule its tables could not state: for every function name an engine defines, a query naming it is translated into something SQLite can run or refused here by name, and never handed to SQLite to fail as a name that does not exist. The names come from the engines -- `dialect/testdata/engine_functions_*.txt` hold what MySQL's help tables and PostgreSQL's `pg_proc` say each of them has, written by `scripts/dump-engine-functions.sh` -- so a name a later engine adds appears wh"
-   },
-   {
-    "t": "v0.55.0",
-    "d": "2026-09-02",
-    "n": "- The package says what a release promises to keep. CONTRIBUTING.md has a Compatibility section, and the dialect package's documentation a section of its own, drawing the line the changelog has been drawing in practice: the exported names of the three published packages, their signatures and the behavior their godoc states are the contract, and a change to any of them is a breaking change with a migration note; an answer that was wrong is not, so a dialect translation that moves toward what MySQL, PostgreSQ"
    }
   ]
  },
@@ -671,7 +664,7 @@
   "commit_7d": 0,
   "rel_ver": "v5.1.0",
   "rel_pub": "2026-10-28",
-  "rel_days": 39,
+  "rel_days": 41,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -718,7 +711,7 @@
   "commit_7d": 0,
   "rel_ver": "4.1.0",
   "rel_pub": "2023-04-19",
-  "rel_days": 1327,
+  "rel_days": 1329,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -776,7 +769,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.18.0",
   "rel_pub": "2026-08-16",
-  "rel_days": 112,
+  "rel_days": 114,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -834,7 +827,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.0",
   "rel_pub": "2025-05-19",
-  "rel_days": 566,
+  "rel_days": 568,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -853,9 +846,9 @@
   "enriched_at": "20260928"
  },
  "NewLifeX/NewLife.XCode": {
-  "commit_90d": 365,
-  "commit_7d": 133,
-  "rel_ver": "v12.3.2026.1024",
+  "commit_90d": 405,
+  "commit_7d": 7,
+  "rel_ver": "v12.4.2026.1201",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -867,22 +860,28 @@
    "HTML": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261124",
-  "rel_pub": "2026-10-24",
-  "rel_days": 43,
-  "rel_n90": 1,
+  "enriched_at": "20261208",
+  "rel_pub": "2026-12-01",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"6f0c48219e4a5d1336167abd7a2e7bee726cf32edd0aa033ac9929a752c5e494\""
+   "release": "W/\"43adfeb124485e4bf26e206b9f29627887747576ffd6652fdc5619f8c90fd5e1\""
   },
   "rel_dates": [
+   "2026-12-01",
    "2026-10-24"
   ],
   "rel_notes": [
+   {
+    "t": "v12.4.2026.1201",
+    "d": "2026-12-01",
+    "n": "- **质量门禁**：新增 db-compat 真机数据库测试工作流并校正容器镜像与启动参数；清理全部可空性告警\n- **新增数据库提供者**：新增 OpenTSDB、IoTDB、Prometheus 时序库与 SAP ASE、Vertica、Snowflake、Teradata、YashanDB、MonetDB、Google Cloud Spanner，恢复 Firebird；新增数据库产品目录与协议兼容别名（GreptimeDB/CrateDB 等），InfluxDB 自动适配 1.x/3.x\n- **数组读写**：PostgreSQL/VastBase 支持数组读写与 DDL；修正数"
+   },
    {
     "t": "v12.3.2026.1024",
     "d": "2026-10-24",
@@ -926,7 +925,7 @@
  "FgForrest/evitaDB": {
   "rel_ver": "v2026.2.17",
   "rel_pub": "2026-09-25",
-  "rel_days": 72,
+  "rel_days": 74,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -947,7 +946,7 @@
  "nhaarman/SQLiteBuilder": {
   "rel_ver": "0.1.0",
   "rel_pub": "2015-05-17",
-  "rel_days": 4221,
+  "rel_days": 4223,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -964,7 +963,7 @@
  "oceanbase/ocp-express": {
   "rel_ver": "v4.2.2-release-20240117173031",
   "rel_pub": "2024-07-23",
-  "rel_days": 866,
+  "rel_days": 868,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1007,7 +1006,7 @@
  "INotfound/Magic": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2021-01-19",
-  "rel_days": 2147,
+  "rel_days": 2149,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1043,7 +1042,7 @@
  "beiju-dev/beiju": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2026-09-02",
-  "rel_days": 95,
+  "rel_days": 97,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1075,7 +1074,7 @@
  "greencapk8s/greencap-k8s": {
   "rel_ver": "v0.7.9",
   "rel_pub": "2026-08-05",
-  "rel_days": 123,
+  "rel_days": 125,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -1123,7 +1122,7 @@
  "iamsauravsharma/sqlx_migrator": {
   "rel_ver": "v0.19.0",
   "rel_pub": "2026-06-02",
-  "rel_days": 187,
+  "rel_days": 189,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1169,7 +1168,7 @@
  "nellavio/nellavio-backend": {
   "rel_ver": "2.0.1",
   "rel_pub": "2026-04-12",
-  "rel_days": 238,
+  "rel_days": 240,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1189,7 +1188,7 @@
  "nickatnight/tag-youre-it-backend": {
   "rel_ver": "0.1.1",
   "rel_pub": "2023-03-11",
-  "rel_days": 1366,
+  "rel_days": 1368,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1348,7 +1347,7 @@
  "si3nloong/sqlgen": {
   "rel_ver": "v1.0.0-beta.0",
   "rel_pub": "2025-10-06",
-  "rel_days": 426,
+  "rel_days": 428,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1395,7 +1394,7 @@
  "marklogic/marklogic-docker": {
   "rel_ver": "2.3.0",
   "rel_pub": "2026-09-10",
-  "rel_days": 87,
+  "rel_days": 89,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -1432,7 +1431,7 @@
  "Dani3lSun/apex-plugin-clockpicker": {
   "rel_ver": "v1.7.0",
   "rel_pub": "2016-12-22",
-  "rel_days": 3636,
+  "rel_days": 3638,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1476,7 +1475,7 @@
  "vitingr/spotify-guess": {
   "rel_ver": "alpha",
   "rel_pub": "2024-06-15",
-  "rel_days": 904,
+  "rel_days": 906,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1496,7 +1495,7 @@
  "iguntur/administratif-indonesia": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2018-03-21",
-  "rel_days": 3182,
+  "rel_days": 3184,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1529,7 +1528,7 @@
  "RhetTbull/apple-news-to-sqlite": {
   "rel_ver": "v0.5.2",
   "rel_pub": "2023-03-16",
-  "rel_days": 1361,
+  "rel_days": 1363,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1546,7 +1545,7 @@
  "jalalmostafa/SciTS": {
   "rel_ver": "v2.0-rc1",
   "rel_pub": "2024-01-29",
-  "rel_days": 1042,
+  "rel_days": 1044,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1593,7 +1592,7 @@
  "uchebnick/unch": {
   "rel_ver": "v0.4.4",
   "rel_pub": "2026-04-26",
-  "rel_days": 224,
+  "rel_days": 226,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1614,7 +1613,7 @@
  "txthinking/denolib": {
   "rel_ver": "v20221108",
   "rel_pub": "2022-11-08",
-  "rel_days": 1489,
+  "rel_days": 1491,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1644,7 +1643,7 @@
  "romzes13/WorkOrderCMS": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2018-06-08",
-  "rel_days": 3103,
+  "rel_days": 3105,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1678,7 +1677,7 @@
  "turbot/steampipe-plugin-googledirectory": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2025-10-13",
-  "rel_days": 419,
+  "rel_days": 421,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1724,7 +1723,7 @@
  "FinnPL/Forum": {
   "rel_ver": "v0.0.1-alpha",
   "rel_pub": "2023-02-25",
-  "rel_days": 1380,
+  "rel_days": 1382,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1771,7 +1770,7 @@
  "DanielFGray/pg-sourcerer": {
   "rel_ver": "v0.5.2",
   "rel_pub": "2026-02-25",
-  "rel_days": 284,
+  "rel_days": 286,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1805,7 +1804,7 @@
  "OpenGovMail/raven": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-08-12",
-  "rel_days": 116,
+  "rel_days": 118,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1888,7 +1887,7 @@
  "Sharaal/sql-pg": {
   "rel_ver": "v10.4.1",
   "rel_pub": "2021-09-14",
-  "rel_days": 1909,
+  "rel_days": 1911,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1919,7 +1918,7 @@
  "AI3I/pyCluster": {
   "rel_ver": "v1.0.22",
   "rel_pub": "2026-09-07",
-  "rel_days": 90,
+  "rel_days": 92,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -2038,7 +2037,7 @@
  "wusterbuilds/habitat-cli": {
   "rel_ver": "v0.4.7",
   "rel_pub": "2026-08-28",
-  "rel_days": 100,
+  "rel_days": 102,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2138,7 +2137,7 @@
  "windily-cloud/obsidian-sqlite3": {
   "rel_ver": "0.0.1",
   "rel_pub": "2022-09-21",
-  "rel_days": 1537,
+  "rel_days": 1539,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2885,7 +2884,7 @@
   "commit_7d": 8,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-11-11",
-  "rel_days": 25,
+  "rel_days": 27,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -2968,7 +2967,7 @@
  "egggeeegg/quiz-app": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 46,
+  "rel_days": 48,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3146,7 +3145,7 @@
   },
   "rel_ver": "2.2.10",
   "rel_pub": "2024-09-19",
-  "rel_days": 808,
+  "rel_days": 810,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -3200,7 +3199,7 @@
   },
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 17,
+  "rel_days": 19,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3248,7 +3247,7 @@
   },
   "rel_ver": "v1.3.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 10,
+  "rel_days": 12,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,

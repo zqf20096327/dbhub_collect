@@ -35,7 +35,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.11.1",
   "rel_pub": "2024-02-20",
-  "rel_days": 1020,
+  "rel_days": 1022,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -84,7 +84,7 @@
   "commit_7d": 4,
   "rel_ver": "v22.5.1",
   "rel_pub": "2026-11-27",
-  "rel_days": 9,
+  "rel_days": 11,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -131,7 +131,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.1",
   "rel_pub": "2026-10-30",
-  "rel_days": 37,
+  "rel_days": 39,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -203,7 +203,7 @@
   "commit_7d": 2,
   "rel_ver": "0.20.0",
   "rel_pub": "2020-01-03",
-  "rel_days": 2529,
+  "rel_days": 2531,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -249,7 +249,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0-beta.1",
   "rel_pub": "2017-11-17",
-  "rel_days": 3306,
+  "rel_days": 3308,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -265,12 +265,12 @@
   "enriched_at": "20260927"
  },
  "gizmodata/gizmosql": {
-  "commit_90d": 110,
-  "commit_7d": 0,
-  "rel_ver": "v1.42.3",
-  "rel_pub": "2026-11-10",
-  "rel_days": 26,
-  "rel_n90": 11,
+  "commit_90d": 101,
+  "commit_7d": 2,
+  "rel_ver": "v1.42.5",
+  "rel_pub": "2026-12-01",
+  "rel_days": 7,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -285,15 +285,17 @@
    "Shell": 3,
    "CMake": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"a26fdbd901f8ba07b525169579231f50f13a705974927fd6e62e34efdeca773c\""
+   "release": "W/\"7e19cdcc4ef4041bf291008c0031e0ad49cf78e339c3d2afc9bf92d3553e9c4e\""
   },
   "rel_dates": [
+   "2026-12-01",
+   "2026-11-25",
    "2026-11-10",
    "2026-11-06",
    "2026-10-27",
@@ -303,12 +305,19 @@
    "2026-09-14",
    "2026-09-11",
    "2026-09-10",
-   "2026-09-09",
-   "2026-09-07",
-   "2026-09-02",
-   "2026-08-28"
+   "2026-09-09"
   ],
   "rel_notes": [
+   {
+    "t": "v1.42.5",
+    "d": "2026-12-01",
+    "n": "Hardcharger's ADBC images (DuckDB 2.0): dbc's ten drivers plus GizmoData's\nwhen it is prepared, so the JDBC driver treats it as an update and returns\n- **Edge channel `-adbc` images**: `gizmodata/gizmosql-edge:<version>-adbc` and\n`:<version>-slim-adbc`, plus `latest-adbc` and `latest-slim-adbc` (Docker Hub\nGizmoSQL 2.0.18, Oracle 1.1.0, Db2 0.3.0 and Quack 1.1.0, which speaks DuckDB\npublished. The v1.42.4 edge `-adbc` images were published from a temporary\n`ducklake_expire_snapshots()`, while DuckDB still c"
+   },
+   {
+    "t": "v1.42.4",
+    "d": "2026-11-25",
+    "n": "Flight SQL server the notable fix is that reading an invalid map array from\n- **Edge channel: DuckDB v2.0.1** (was v2.0.0), DuckDB's first bug-fix release of\n2.0 ([release notes](https://github.com/duckdb/duckdb/releases/tag/v2.0.1)).\nEdge images ship the v2.0.1 `duckdb` CLI, and runtime `INSTALL`/`LOAD` fetch\nextensions from `extensions.duckdb.org/v2.0.1/`. Edge remains experimental and\nnot for production. The stable (DuckDB v1.5.6) and LTS (v1.4.5) channels are"
+   },
    {
     "t": "v1.42.3",
     "d": "2026-11-10",
@@ -348,27 +357,17 @@
     "t": "v1.38.4",
     "d": "2026-09-10",
     "n": "because the restored Arrow/DuckDB cache trees predated the superbuild-skip\n`duckdb-v2`) so fresh trees with the hash stamp are saved and the skip\n- `-adbc` Docker image tags now bundle `gizmosql-adbc` v2.0.13 (was v2.0.10),\nbeing silently lost or interrupted (see the gizmosql-adbc 2.0.13 notes)."
-   },
-   {
-    "t": "v1.38.3",
-    "d": "2026-09-09",
-    "n": "### Fixed\n- Bind parameters of Arrow's canonical `arrow.uuid` extension type (what\n  pyarrow, pandas and polars send for UUID columns) now bind as native DuckDB\n  `UUID` values on both the prepared-query and prepared-update paths. They\n  previously fell into the generic `ToString()` fallback and failed with\n  `Conversion Error: Could not convert string '[ ... ]' to INT128`. Other\n  extension types are now unwrapped to their storage scalar instead of being\n  stringified."
-   },
-   {
-    "t": "v1.38.2",
-    "d": "2026-09-07",
-    "n": "figures, and spell out DuckDB's resulting default `memory_limit` (80% of\nevery DEBUG-level `DuckDBStatement::*` / `DuckDBFlightSqlServer::*` scope\n`third_party/duckdb_extensions.cmake` look newer than the DuckDB build\ntree restored from cache; DuckDB's generated `build.ninja` lists it as a\nconfigure input, so ninja re-ran CMake and rebuilt ~600 DuckDB objects on\nchannel's DuckDB 1.4 build does not track that input). Diagnosed with a\n- Build: the third-party superbuilds (Arrow, DuckDB, OpenTelemetry, jwt-cpp"
    }
   ]
  },
  "serilog-mssql/serilog-sinks-mssqlserver": {
-  "commit_90d": 63,
-  "commit_7d": 11,
-  "rel_ver": "v10.0.1",
-  "rel_pub": "2026-11-17",
-  "rel_days": 19,
-  "rel_n90": 1,
-  "rel_pre": false,
+  "commit_90d": 78,
+  "commit_7d": 18,
+  "rel_ver": "v11.0.0-dev-00212",
+  "rel_pub": "2026-12-08",
+  "rel_days": 0,
+  "rel_n90": 3,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -379,18 +378,30 @@
    "C#": 99,
    "PowerShell": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"ee46f50a3957544377e459c35650b01a4f3dedbf0fc2e09c584a6b2894d8ac54\""
+   "release": "W/\"4b1343e711a6f2255a5ea72aed876f4a7aecc90225918d6b59523ae835fcff1b\""
   },
   "rel_dates": [
+   "2026-12-08",
+   "2026-12-07",
    "2026-11-17"
   ],
   "rel_notes": [
+   {
+    "t": "v11.0.0-dev-00212",
+    "d": "2026-12-08",
+    "n": "- Remove deprecated legacy interfaces and options (59f6fa1)\r\n- Remove System.Security.Cryptography.Pkcs override (06af1d3)"
+   },
+   {
+    "t": "v11.0.0-dev-00211",
+    "d": "2026-12-07",
+    "n": "- Add GitHub Sponsors username to FUNDING.yml (89fe6db)"
+   },
    {
     "t": "v10.0.1",
     "d": "2026-11-17",
@@ -420,7 +431,7 @@
   "commit_7d": 0,
   "rel_ver": "@verdant-web/tiptap@12.0.7",
   "rel_pub": "2026-11-11",
-  "rel_days": 25,
+  "rel_days": 27,
   "rel_n90": 14,
   "rel_pre": false,
   "rel_none": false,
@@ -517,7 +528,7 @@
   "commit_7d": 0,
   "rel_ver": "3.1.6",
   "rel_pub": "2026-02-01",
-  "rel_days": 308,
+  "rel_days": 310,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -548,7 +559,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.3.3",
   "rel_pub": "2024-09-19",
-  "rel_days": 808,
+  "rel_days": 810,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -567,8 +578,8 @@
   "enriched_at": "20260927"
  },
  "ydddp/mail-hub": {
-  "commit_90d": 36,
-  "commit_7d": 2,
+  "commit_90d": 41,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -582,13 +593,13 @@
    "Dockerfile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "\"762e2c0051d46df55651d0a8007177f761482b4bae3f04f76016388eb8928fcb\""
+   "release": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -614,7 +625,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-03-19",
-  "rel_days": 262,
+  "rel_days": 264,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -650,7 +661,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.4.1",
   "rel_pub": "2026-09-04",
-  "rel_days": 93,
+  "rel_days": 95,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -722,7 +733,7 @@
  "litesql/ha": {
   "rel_ver": "v0.13.4",
   "rel_pub": "2026-09-26",
-  "rel_days": 71,
+  "rel_days": 73,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -743,7 +754,7 @@
  "Racum/uuinfo": {
   "rel_ver": "v0.7.5",
   "rel_pub": "2026-05-31",
-  "rel_days": 189,
+  "rel_days": 191,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -816,7 +827,7 @@
  "GeorgeLeePatterson/clickhouse-arrow": {
   "rel_ver": "v0.2.1",
   "rel_pub": "2025-12-14",
-  "rel_days": 357,
+  "rel_days": 359,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -897,7 +908,7 @@
  "freislot/kiri": {
   "rel_ver": "v0.1.1",
   "rel_pub": "2026-07-04",
-  "rel_days": 155,
+  "rel_days": 157,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -916,7 +927,7 @@
  "project-minigraf/minigraf": {
   "rel_ver": "v2.0.12",
   "rel_pub": "2026-11-18",
-  "rel_days": 18,
+  "rel_days": 20,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1009,7 +1020,7 @@
  "atlas-cli/nestjs-boilerplate": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2024-04-26",
-  "rel_days": 954,
+  "rel_days": 956,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1076,7 +1087,7 @@
  "longfellowone/field-services": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2019-05-20",
-  "rel_days": 2757,
+  "rel_days": 2759,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1096,7 +1107,7 @@
  "DrSaeedHub/Softether-Manager": {
   "rel_ver": "v1.0.5",
   "rel_pub": "2026-09-07",
-  "rel_days": 90,
+  "rel_days": 92,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1266,7 +1277,7 @@
  "usebondery/bondery": {
   "rel_ver": "v1.9.2",
   "rel_pub": "2026-09-24",
-  "rel_days": 73,
+  "rel_days": 75,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -1326,7 +1337,7 @@
  "oracle/coherence-go-client": {
   "rel_ver": "v2.3.1",
   "rel_pub": "2025-06-22",
-  "rel_days": 532,
+  "rel_days": 534,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1406,7 +1417,7 @@
  "Magnifico4625/locus": {
   "rel_ver": "v3.7.0",
   "rel_pub": "2026-06-10",
-  "rel_days": 179,
+  "rel_days": 181,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1498,7 +1509,7 @@
  "xiaogege6697/tcm-db": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-06-29",
-  "rel_days": 160,
+  "rel_days": 162,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1586,7 +1597,7 @@
  "claranet/ansible-role-mariadb": {
   "rel_ver": "3.2.1",
   "rel_pub": "2026-02-25",
-  "rel_days": 284,
+  "rel_days": 286,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1670,7 +1681,7 @@
  "true-async/php-clickhouse": {
   "rel_ver": "v0.1.5",
   "rel_pub": "2026-06-09",
-  "rel_days": 180,
+  "rel_days": 182,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1809,7 +1820,7 @@
  "code3-dev/FoxQL": {
   "rel_ver": "1.1.0",
   "rel_pub": "2025-08-09",
-  "rel_days": 484,
+  "rel_days": 486,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1832,7 +1843,7 @@
  "mridoni/gixsql": {
   "rel_ver": "v1.0.21dev",
   "rel_pub": "2023-09-13",
-  "rel_days": 1180,
+  "rel_days": 1182,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -2499,7 +2510,7 @@
   "commit_7d": 0,
   "rel_ver": "5.5.13",
   "rel_pub": "2024-04-13",
-  "rel_days": 967,
+  "rel_days": 969,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2527,7 +2538,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-04-10",
-  "rel_days": 240,
+  "rel_days": 242,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2617,7 +2628,7 @@
  "roian6/apple-health-ai-bridge": {
   "rel_ver": "receiver-v1.1.2",
   "rel_pub": "2026-10-01",
-  "rel_days": 66,
+  "rel_days": 68,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -2670,7 +2681,7 @@
  "akhil-dara/WebCache-Forensic-Analyzer": {
   "rel_ver": "v5.0.0",
   "rel_pub": "2026-10-17",
-  "rel_days": 50,
+  "rel_days": 52,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -3020,7 +3031,7 @@
   },
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-11-30",
-  "rel_days": 6,
+  "rel_days": 8,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,

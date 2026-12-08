@@ -1,10 +1,10 @@
 {
  "neondatabase/neon": {
   "commit_7d": 0,
-  "commit_90d": 1,
+  "commit_90d": 0,
   "rel_ver": "release-proxy-8853",
   "rel_pub": "2025-07-29",
-  "rel_days": 495,
+  "rel_days": 497,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -34,7 +34,7 @@
   "commit_90d": 47,
   "rel_ver": "v7.5.8",
   "rel_pub": "2026-09-17",
-  "rel_days": 80,
+  "rel_days": 82,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -114,7 +114,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.5.9",
   "rel_pub": "2026-01-02",
-  "rel_days": 338,
+  "rel_days": 340,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -167,11 +167,11 @@
   "rel_n90": 0
  },
  "obeli-sk/obelisk": {
-  "commit_90d": 1516,
-  "commit_7d": 87,
-  "rel_ver": "v0.43.0-rc.19",
-  "rel_pub": "2026-11-20",
-  "rel_days": 16,
+  "commit_90d": 1472,
+  "commit_7d": 30,
+  "rel_ver": "v0.43.0-rc.22",
+  "rel_pub": "2026-12-05",
+  "rel_days": 3,
   "rel_n90": 30,
   "rel_pre": true,
   "rel_none": false,
@@ -186,15 +186,18 @@
    "JavaScript": 0,
    "Nix": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"cf0c19baae9c7c52c74b14ab0925e59526f611d253fa24e691b7f322c7d61f99\""
+   "release": "W/\"9f1ff1acd2f1f9a9aa211e54f1aab14d08a107ad571d27b1d41c04550c16f0b4\""
   },
   "rel_dates": [
+   "2026-12-05",
+   "2026-11-30",
+   "2026-11-24",
    "2026-11-20",
    "2026-11-15",
    "2026-11-07",
@@ -221,12 +224,24 @@
    "2026-10-01",
    "2026-09-30",
    "2026-10-01",
-   "2026-09-26",
-   "2026-09-26",
-   "2026-09-26",
-   "2026-09-19"
+   "2026-09-26"
   ],
   "rel_notes": [
+   {
+    "t": "v0.43.0-rc.22",
+    "d": "2026-12-05",
+    "n": "- **Breaking:** *(sqlite)* `database.sqlite.fsync` defaults to `group`: commits share one WAL\nThis release candidate makes group fsync the SQLite default, lets `cloud token new` create"
+   },
+   {
+    "t": "v0.43.0-rc.21",
+    "d": "2026-11-30",
+    "n": "This release candidate can repair a workflow whose history no longer matches its code, filters\nexecutions left behind by a redeploy, and guarantees that webhook executions finish even after a\nclient disconnect or a server crash. Integrations receive the calling execution's ID, `cloud\nstatus` and `cloud events` report on the account, and `cloud app new` only creates a bare app.\n\n### Added\n\n- *(server)* `[integrations] origins` in `server.toml` lists platform origins that receive the\n  calling activity's or w"
+   },
+   {
+    "t": "v0.43.0-rc.20",
+    "d": "2026-11-24",
+    "n": "This release candidate lets cloud app owners read their app's logs and restore its database from\n- *(cloud)* `cloud app db pull` restores the app's database from its Litestream replica with the\nruns on it unchanged; an existing database is kept unless `--force` is given. `cloud app pull\n--db [DIR]` runs the same restore after pulling the files.\nthe database and records `server.startup.failed` with stage `runtime_values` and the names in\n- *(sqlite)* While Litestream sync fails, commits that only wait for th"
+   },
    {
     "t": "v0.43.0-rc.19",
     "d": "2026-11-20",
@@ -261,21 +276,6 @@
     "t": "v0.43.0-rc.13",
     "d": "2026-10-28",
     "n": "- *(db)* Backtrace source mappings are written in a single transaction during deployment"
-   },
-   {
-    "t": "v0.43.0-rc.12",
-    "d": "2026-10-28",
-    "n": "- *(sqlite)* Prepared statements with a bound `LIMIT` are no longer recompiled on every\n- *(sqlite)* Pool shutdown waits for connection cleanup and the final WAL checkpoint\nreclaims SQLite space during GC, and keeps cron registration independent of execution history.\n- *(sqlite)* Databases use incremental auto-vacuum, and periodic GC reclaims up to 100 free\npages per sweep. Existing databases are converted once at startup with a full `VACUUM`,"
-   },
-   {
-    "t": "v0.43.0-rc.11",
-    "d": "2026-10-27",
-    "n": "It is off by default as it costs a database write per such execution. The `Created` event's"
-   },
-   {
-    "t": "v0.43.0-rc.10",
-    "d": "2026-10-26",
-    "n": "This release candidate streams webhook response bodies from WASIp3 and JS webhooks, pools\noutbound HTTP connections, adds follow streams to the execution responses, logs and events\nendpoints, and fixes record parameters of JS activities and workflows.\n\n### Added\n\n- *(webhook)* WASIp3 webhooks send the response as soon as the guest produces headers and\n  stream the body, so SSE and other incremental responses arrive as they are written.\n  [#1209](https://github.com/obeli-sk/obelisk/pull/1209)\n- *(js)* JS web"
    }
   ]
  },
@@ -343,12 +343,12 @@
   "rel_n90": 0
  },
  "trimble-oss/dba-dash": {
-  "commit_90d": 436,
-  "commit_7d": 42,
-  "rel_ver": "4.26.1",
-  "rel_pub": "2026-11-20",
-  "rel_days": 16,
-  "rel_n90": 19,
+  "commit_90d": 425,
+  "commit_7d": 17,
+  "rel_ver": "4.27.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 7,
+  "rel_n90": 20,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -363,15 +363,16 @@
    "PowerShell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"58fd370e8883e60d8fc7c6c02a40c69ce06cf5f01186f12853aa6f05b14ae5ad\""
+   "release": "W/\"46674a310a65dcd524056fa1e53f90b3a9478d1009bc2adc55b1c6c9f43fd8e1\""
   },
   "rel_dates": [
+   "2026-12-01",
    "2026-11-20",
    "2026-11-18",
    "2026-11-12",
@@ -390,11 +391,14 @@
    "2026-09-17",
    "2026-09-16",
    "2026-09-15",
-   "2026-09-15",
-   "2026-09-02",
-   "2026-09-01"
+   "2026-09-15"
   ],
   "rel_notes": [
+   {
+    "t": "4.27.0",
+    "d": "2026-12-01",
+    "n": "| Add a monitoring client on another machine (installer, updates to match the repository) | [DBADash_GUI_Setup_4.27.0.exe](https://github.com/trimble-oss/dba-dash/releases/download/4.27.0/DBADash_GUI_Setup_4.27.0.exe) |\n| Add a monitoring client for all users of a machine (installer, needs admin)        | [DBADash_GUI_Setup_4.27.0.msi](https://github.com/trimble-oss/dba-dash/releases/download/4.27.0/DBADash_GUI_Setup_4.27.0.msi) |\n| Add a monitoring client on another machine (xcopy deployment, no install)  "
+   },
    {
     "t": "4.26.1",
     "d": "2026-11-20",
@@ -439,20 +443,15 @@
     "t": "4.22.0",
     "d": "2026-10-20",
     "n": "| Add a monitoring client on another machine (installer, updates to match the repository) | [DBADash_GUI_Setup_4.22.0.exe](https://github.com/trimble-oss/dba-dash/releases/download/4.22.0/DBADash_GUI_Setup_4.22.0.exe) |\n| Add a monitoring client for all users of a machine (installer, needs admin)        | [DBADash_GUI_Setup_4.22.0.msi](https://github.com/trimble-oss/dba-dash/releases/download/4.22.0/DBADash_GUI_Setup_4.22.0.msi) |\n| Add a monitoring client on another machine (xcopy deployment, no install)  "
-   },
-   {
-    "t": "4.21.0",
-    "d": "2026-10-07",
-    "n": "| Add a monitoring client on another machine (after monitoring is already set up)    | [DBADash_GUI_Only_4.21.0.zip](https://github.com/trimble-oss/dba-dash/releases/download/4.21.0/DBADash_GUI_Only_4.21.0.zip) |\n* Add Teams notification channel by @DavidWiseman in https://github.com/trimble-oss/dba-dash/pull/2149\n* Slow queries - Add EventFile and ExistingSession capture modes by @DavidWiseman in https://github.com/trimble-oss/dba-dash/pull/2154\n* AI - Add Ollama provider by @DavidWiseman in https://github"
    }
   ]
  },
  "Kobii-git/rackpad": {
-  "commit_90d": 238,
-  "commit_7d": 3,
+  "commit_90d": 191,
+  "commit_7d": 0,
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 13,
+  "rel_days": 15,
   "rel_n90": 23,
   "rel_pre": false,
   "rel_none": false,
@@ -468,13 +467,13 @@
    "CSS": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"731b0412ad0250a31c7164afc68e9439fa76e3d88915a540af2d69a7db1336e1\""
+   "release": "W/\"6ea2c8263210897c1a9369f0511ea31d4910c971ce71a7585f33f3c44d8b45df\""
   },
   "rel_dates": [
    "2026-11-23",
@@ -499,14 +498,7 @@
    "2026-09-16",
    "2026-09-11",
    "2026-09-09",
-   "2026-09-09",
-   "2026-09-05",
-   "2026-09-05",
-   "2026-09-04",
-   "2026-09-04",
-   "2026-09-03",
-   "2026-09-01",
-   "2026-08-30"
+   "2026-09-09"
   ],
   "rel_notes": [
    {
@@ -562,11 +554,11 @@
   ]
  },
  "mikemajesty/nestjs-microservice-boilerplate-api": {
-  "commit_90d": 103,
-  "commit_7d": 13,
+  "commit_90d": 95,
+  "commit_7d": 0,
   "rel_ver": "v1.1.19",
   "rel_pub": "2026-11-06",
-  "rel_days": 30,
+  "rel_days": 32,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -582,13 +574,13 @@
    "Makefile": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"2d9b481a0c47cf96ebe812639b138eabaa14120e12f6e24280030ed56d274b21\""
+   "release": "W/\"cdbfac0807410f6682e29720c94249929cc1ba939d6c3d94824b75a367d411e6\""
   },
   "rel_dates": [
    "2026-11-06",
@@ -668,7 +660,7 @@
   "commit_7d": 0,
   "rel_ver": "4.0.0",
   "rel_pub": "2025-08-30",
-  "rel_days": 463,
+  "rel_days": 465,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -737,7 +729,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.4",
   "rel_pub": "2025-07-21",
-  "rel_days": 503,
+  "rel_days": 505,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -760,7 +752,7 @@
   "commit_7d": 1,
   "rel_ver": "v0.3.12",
   "rel_pub": "2026-06-06",
-  "rel_days": 183,
+  "rel_days": 185,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -791,7 +783,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.1.2",
   "rel_pub": "2022-07-28",
-  "rel_days": 1592,
+  "rel_days": 1594,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -808,11 +800,11 @@
   "enriched_at": "20260927"
  },
  "percona/proxysql_exporter": {
-  "commit_90d": 7,
+  "commit_90d": 5,
   "commit_7d": 0,
   "rel_ver": "v1.1.2",
   "rel_pub": "2021-10-06",
-  "rel_days": 1887,
+  "rel_days": 1889,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -825,22 +817,22 @@
    "Go": 96,
    "Makefile": 4
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"b4eca7eb3fe4856a0417b5cc07501a7c6a1fbfc3abe31b6561bde645c9d75793\""
+   "release": "W/\"4d8856a68c9e73ff99cd1df97cc457f7f80ba4217575d73dbe540ecf73e63837\""
   },
   "rel_dates": []
  },
  "takapi327/ldbc": {
-  "commit_90d": 92,
-  "commit_7d": 3,
+  "commit_90d": 55,
+  "commit_7d": 0,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-09-01",
-  "rel_days": 96,
+  "rel_days": 98,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -856,17 +848,15 @@
    "Nix": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"1507f7909363ff2fbb242a259a2fa9d53aab014d74784e42c691140a48052389\""
+   "release": "W/\"5576cc74b90680591e5f4234f87b8475c2bcd8ab2d492cdac58803ee3419eafc\""
   },
-  "rel_dates": [
-   "2026-09-01"
-  ],
+  "rel_dates": [],
   "rel_notes": [
    {
     "t": "v0.8.0",
@@ -922,7 +912,7 @@
  "tidb-incubator/tide": {
   "rel_ver": "v0.3.5",
   "rel_pub": "2021-08-19",
-  "rel_days": 1935,
+  "rel_days": 1937,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -946,7 +936,7 @@
  "invm/noir": {
   "rel_ver": "v2.3.1",
   "rel_pub": "2026-05-08",
-  "rel_days": 212,
+  "rel_days": 214,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -967,7 +957,7 @@
  "bartventer/gorm-multitenancy": {
   "rel_ver": "v8.9.0",
   "rel_pub": "2025-07-11",
-  "rel_days": 513,
+  "rel_days": 515,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -987,7 +977,7 @@
  "RizkyRajitha/linkin": {
   "rel_ver": "v0.5.3",
   "rel_pub": "2024-06-10",
-  "rel_days": 909,
+  "rel_days": 911,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1038,7 +1028,7 @@
  "oslabs-beta/FluxQL": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2021-02-26",
-  "rel_days": 2109,
+  "rel_days": 2111,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1059,8 +1049,8 @@
  "huaweicloud/huaweicloud-devkit": {
   "rel_ver": "v1.1.15",
   "rel_pub": "2026-11-20",
-  "rel_days": 16,
-  "rel_n90": 15,
+  "rel_days": 18,
+  "rel_n90": 14,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1189,7 +1179,7 @@
  "liquibase/liquibase-percona": {
   "rel_ver": "v5.0.4",
   "rel_pub": "2026-08-21",
-  "rel_days": 107,
+  "rel_days": 109,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1278,7 +1268,7 @@
  "orhanayd/noneDB": {
   "rel_ver": "v3.1.0",
   "rel_pub": "2025-12-29",
-  "rel_days": 342,
+  "rel_days": 344,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1312,7 +1302,7 @@
  "dcgadmin/pg_sqltxplain": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2024-08-01",
-  "rel_days": 857,
+  "rel_days": 859,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1347,7 +1337,7 @@
  "SWM-SparkPlus/kr-address-db-updater": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2021-09-29",
-  "rel_days": 1894,
+  "rel_days": 1896,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1365,7 +1355,7 @@
  "Mineru98/mysql-mcp-server": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2025-03-19",
-  "rel_days": 627,
+  "rel_days": 629,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1428,7 +1418,7 @@
  "yizhao95/prov_ledger": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2026-09-17",
-  "rel_days": 80,
+  "rel_days": 82,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1466,7 +1456,7 @@
  "OraOpenSource/apex-plugin-clob-load": {
   "rel_ver": "2017.08.04",
   "rel_pub": "2017-08-04",
-  "rel_days": 3411,
+  "rel_days": 3413,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1502,7 +1492,7 @@
  "demasylabs/Point-Of-Sale": {
   "rel_ver": "v1.0",
   "rel_pub": "2021-02-11",
-  "rel_days": 2124,
+  "rel_days": 2126,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1545,7 +1535,7 @@
  "oracle-quickstart/oci-cloudera": {
   "rel_ver": "v3.3.7",
   "rel_pub": "2021-10-19",
-  "rel_days": 1874,
+  "rel_days": 1876,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1564,7 +1554,7 @@
  "pingcap/wordpress-tidb-plugin": {
   "rel_ver": "1.0",
   "rel_pub": "2024-01-29",
-  "rel_days": 1042,
+  "rel_days": 1044,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1603,7 +1593,7 @@
  "canyener/social-me-die": {
   "rel_ver": "v0.3.0",
   "rel_pub": "2020-12-13",
-  "rel_days": 2184,
+  "rel_days": 2186,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1633,7 +1623,7 @@
  "IAsDoubleYou/homeassistant-mysql_query": {
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-09-26",
-  "rel_days": 71,
+  "rel_days": 73,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -1680,7 +1670,7 @@
  "KazKozDev/cbt-assistant": {
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-08-28",
-  "rel_days": 100,
+  "rel_days": 102,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1755,7 +1745,7 @@
  "ThymonA/fivem-mysql": {
   "rel_ver": "v1.0.2",
   "rel_pub": "2021-02-12",
-  "rel_days": 2123,
+  "rel_days": 2125,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1774,7 +1764,7 @@
  "prplwtf/dbEdit": {
   "rel_ver": "1.2",
   "rel_pub": "2023-10-31",
-  "rel_days": 1132,
+  "rel_days": 1134,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1919,7 +1909,7 @@
  "huaweicloud/devcloud-go": {
   "rel_ver": "v1.0.4",
   "rel_pub": "2024-12-25",
-  "rel_days": 711,
+  "rel_days": 713,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1957,7 +1947,7 @@
  "pingcap/tidb-insight": {
   "rel_ver": "v0.2.5",
   "rel_pub": "2018-10-12",
-  "rel_days": 2977,
+  "rel_days": 2979,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -1995,7 +1985,7 @@
  "projectstorm/tornado": {
   "rel_ver": "v1.2.1",
   "rel_pub": "2023-07-10",
-  "rel_days": 1245,
+  "rel_days": 1247,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2032,7 +2022,7 @@
  "turbot/steampipe-plugin-linkedin": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2025-10-13",
-  "rel_days": 419,
+  "rel_days": 421,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2156,7 +2146,7 @@
  "huaweicloud/huaweicloud-sdk-java-dis": {
   "rel_ver": "v1.3.21",
   "rel_pub": "2025-05-11",
-  "rel_days": 574,
+  "rel_days": 576,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2179,7 +2169,7 @@
  "punteroo/TF2-Item-Plugins": {
   "rel_ver": "latest",
   "rel_pub": "2026-03-30",
-  "rel_days": 251,
+  "rel_days": 253,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2324,7 +2314,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.6",
   "rel_pub": "2023-11-15",
-  "rel_days": 1117,
+  "rel_days": 1119,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2349,7 +2339,7 @@
  "rocketflare-dev/rocketflare": {
   "rel_ver": "0.15.8",
   "rel_pub": "2026-09-29",
-  "rel_days": 68,
+  "rel_days": 70,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2827,7 +2817,7 @@
   "commit_7d": 0,
   "rel_ver": "v12.0.0",
   "rel_pub": "2025-07-11",
-  "rel_days": 513,
+  "rel_days": 515,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2918,7 +2908,7 @@
   "commit_7d": 0,
   "rel_ver": "v3.1.1",
   "rel_pub": "2026-08-17",
-  "rel_days": 111,
+  "rel_days": 113,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -3104,7 +3094,7 @@
  "make0-official/brain-oss": {
   "rel_ver": "v0.2.4",
   "rel_pub": "2026-10-31",
-  "rel_days": 36,
+  "rel_days": 38,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -3168,7 +3158,7 @@
  "opskest/opskest": {
   "rel_ver": "v1.0.3",
   "rel_pub": "2026-11-03",
-  "rel_days": 33,
+  "rel_days": 35,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -3226,7 +3216,7 @@
  "wolph/speedups": {
   "rel_ver": "v2.3.3",
   "rel_pub": "2026-08-14",
-  "rel_days": 114,
+  "rel_days": 116,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -3272,7 +3262,7 @@
   },
   "rel_ver": "0.0.5",
   "rel_pub": "2026-09-04",
-  "rel_days": 93,
+  "rel_days": 95,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,

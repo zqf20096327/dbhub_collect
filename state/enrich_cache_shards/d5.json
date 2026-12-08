@@ -4,7 +4,7 @@
   "commit_90d": 30,
   "rel_ver": "v1.31.1",
   "rel_pub": "2026-04-22",
-  "rel_days": 228,
+  "rel_days": 230,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -55,7 +55,7 @@
   "commit_90d": 183,
   "rel_ver": "v2.2.2",
   "rel_pub": "2026-11-13",
-  "rel_days": 23,
+  "rel_days": 25,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -213,11 +213,11 @@
   "enriched_at": "20260927"
  },
  "3dcitydb/3dcitydb": {
-  "commit_90d": 34,
-  "commit_7d": 3,
+  "commit_90d": 48,
+  "commit_7d": 6,
   "rel_ver": "v5.1.4",
   "rel_pub": "2026-08-25",
-  "rel_days": 103,
+  "rel_days": 105,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -232,13 +232,13 @@
    "Batchfile": 13,
    "Dockerfile": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"642bce0661f7691ed0f3ae660ed9fe7ab87770dd1532337ea2f74a7391403abe\""
+   "release": "W/\"e38850031ba4d5003f5c7cf61bb0f483f688b01692515d469a80116bef4523ce\""
   },
   "rel_dates": [],
   "rel_notes": [
@@ -299,12 +299,12 @@
   "enriched_at": "20260927"
  },
  "DroneDB/DroneDB": {
-  "commit_90d": 702,
-  "commit_7d": 53,
-  "rel_ver": "v2.11.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 12,
-  "rel_n90": 18,
+  "commit_90d": 770,
+  "commit_7d": 50,
+  "rel_ver": "v2.16.0",
+  "rel_pub": "2026-12-07",
+  "rel_days": 1,
+  "rel_n90": 27,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -319,15 +319,24 @@
    "CMake": 1,
    "C": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"8f13e867948223abe73eef5f79dd90321a82d8b67943e2670e9629356339020f\""
+   "release": "W/\"1b32ffedf1de9d875734a50a3622351256050f5b1756115486b4ec4da89d6686\""
   },
   "rel_dates": [
+   "2026-12-07",
+   "2026-12-02",
+   "2026-12-02",
+   "2026-12-02",
+   "2026-11-30",
+   "2026-11-29",
+   "2026-11-25",
+   "2026-11-25",
+   "2026-11-24",
    "2026-11-24",
    "2026-11-23",
    "2026-11-22",
@@ -345,69 +354,68 @@
    "2026-10-14",
    "2026-10-14",
    "2026-09-28",
-   "2026-09-23",
-   "2026-09-06"
+   "2026-09-23"
   ],
   "rel_notes": [
    {
-    "t": "v2.8.1",
-    "d": "2026-11-22",
-    "n": "- **Point-cloud map tiles** (every tile export, `DDBTile` to `DDBMemoryTileEx3`): the disc of each point grows with the distance to its 4th nearest point, up to 32 px. Neighbouring points join up after the zoom of the deepest level of the cloud. Before, every point was a disc of 2 px radius, and the points spread apart past that zoom. An ODM cloud with 0.45 m between points: 512 px tiles were 94 %, 69 %, 26 % and 7 % covered at z19 to z22. They are now 94 %, 100 %, 100 % and 100 % covered. Each tile reads t"
+    "t": "v2.16.0",
+    "d": "2026-12-07",
+    "n": "- Every statistic of a raster uses one rule: an alpha band of any type hides, from every other band, the pixels whose alpha is not its opaque value (the all-ones value that holds its largest sample: 255 for an alpha of 0 to 255 in any sample type); without an alpha band, a dataset mask hides the pixels where it is not 255. This is the rule of the band statistics (the statistics file of a COG build, its source statistics, `DDBBuildRasterStatistics`, the stretch of a render), of `DDBGetRasterValueInfo*` (`val"
    },
    {
-    "t": "v2.8.0",
-    "d": "2026-11-18",
-    "n": "- libddb ABI 2.8: no export added or removed (127 exports). A host that requires ABI 2.6 or 2.7 works unchanged.\n- Tiles of a COG (ddb-tilers 0.13): the corrected tiler mode is the default. A tile shows the pixel under the centre of each tile pixel, a palette band is drawn in its colours, NaN is transparent, two colour bands are drawn as red and green with the alpha of their alpha band or mask (as GDAL draws them), and a float band that is constant within rounding is drawn as constant. `DDBT_TILER_MODE=comp"
+    "t": "v2.15.1",
+    "d": "2026-12-02",
+    "n": "- **Windows: ddb and Obj2Tiles each load their own libktx.** Obj2Tiles' `ktx.dll` was in the same folder as the one ddb.dll is linked with, and the copy made last replaced the other.\n- **Windows: two libraries named `ktx.dll` in one folder.** ddb.dll, ddbcmd.exe and ddbtest.exe use the libktx of vcpkg, and Obj2Tiles ships its own libktx 5.0.0-rc2 with the same name.\n- The release zip installed Obj2Tiles' copy over ddb's, so ddb.dll ran with a library it was not built with.\n- Obj2Tiles' libktx is now in `obj"
    },
    {
-    "t": "v2.7.2",
-    "d": "2026-11-16",
-    "n": "- **Export of bands** (`DDBExportRaster3` without a formula):\n- ddb-tilers is 35a6b40:\n- `ddbtRasterRead` gives the internal mask of a raster that also has an alpha band.\n- gdal-util v2.7.2 and metadata-util v2.7.2: the v2.7.1 commits, tagged with the DroneDB version.\n**Full changelog**: https://github.com/DroneDB/DroneDB/compare/v2.7.1...v2.7.2"
+    "t": "v2.15.0",
+    "d": "2026-12-02",
+    "n": "- `DDBBuildEx2` reports the phase `model` for a model build, with a fraction that never goes down: 0 to 0.3 while bm3d writes the bm3d file, 0.3 to 1 while Obj2Tiles makes the 3D Tiles, then `publishing` and 1 as before. If the 3D Tiles are not made, the fraction stays at the last value.\n- bm3d and Obj2Tiles are started with `--progress`. The program of `DDB_BM3D_PATH` must be bm3d 1.2.0 or later, and the one of `DDB_OBJ2TILES_PATH` Obj2Tiles v1.10.0 or later.\n- A host that sets `DDB_BM3D_PATH` or `DDB_OBJ2"
    },
    {
-    "t": "v2.7.1",
-    "d": "2026-11-16",
-    "n": "A patch release of 2.7.0. The GeoTIFFs that libddb writes itself with ddb-tilers have again what 2.6.0 copied from the source raster. In 2.7.0 the pixels were the same, but band information was lost. Each output is now compared in tests with what GDAL's tools write from the same file with the arguments 2.6.0 gave them. Upgrade from 2.7.0 if you export bands or serve WCS GeoTIFFs.\n- **Export of bands** (`DDBExportRaster3` without a formula) has what gdal_translate copies:\n- **GeoTIFF of a region render** (`D"
+    "t": "v2.14.0",
+    "d": "2026-12-02",
+    "n": "- **`ddb pull` keeps what exists only on your disk**: a file that was edited and not added is a conflict, and is no longer overwritten or deleted.\n- `DDBRemove` and `DDBListEntries` include the files of a nested dataset: a host that deletes the files it lists deletes those too.\n- **`ddb mv`** moves files and folders with their metadata (#302).\n- `ddb mv`: moves a file or a folder on the disk and in the index, with its metadata and the same metadata ids. A failed index update moves the files back.\n- `ddb ls`"
    },
    {
-    "t": "v2.7.0",
-    "d": "2026-11-16",
-    "n": "- The operations on users' rasters run in the sandboxed raster helper (gdal-util) on the user's own file: border masks, the photos of the Gaussian-splat training export, multispectral merges with their previews and validations, and raster alignment. libddb no longer writes a normalized copy of each input into the artefact cache first. The outputs are byte-identical to 2.6.0. Measured on the release builds of 2.6.0 and 2.7.0, 30 threads, empty cache:\n- PDAL is no longer linked or packaged: point-cloud info a"
+    "t": "v2.13.3",
+    "d": "2026-11-30",
+    "n": "- A folder with files that are not in the index leaves the index and stays on the disk: `D path (kept on the disk: not in the index)`. So does a file removed with `ddb rm` and then edited. Only the pull does this.\n- `DDBApplyDelta` and `DDBApplyDeltaEx`, and so a push applied by a Registry: the rules for folders with an entry that is not removed, for an entry whose file is missing and for a file over a folder apply. The protection of files that are not in the index is only in the pull.\n- **Files that are no"
    },
    {
-    "t": "v2.6.0",
-    "d": "2026-11-14",
-    "n": "- libddb ABI 2.6: no export added or removed (127 exports). A host that sends `artefactCacheMb` to `DDBConfigure` checks `DDBGetAbiVersion()` for 2.6 (`0x00020006`) first: an older libddb refuses the setting.\n- The `DDBConfigure` setting `artefactCacheMb` (integer 0 to 10^13, environment variable `DDB_ARTEFACT_CACHE_MB`, default 4096). When a new file takes the artefact cache (`cacheDir/artefacts`) past the bound, the least recently used files are removed. A file used in the last 5 minutes is never removed."
+    "t": "v2.13.2",
+    "d": "2026-11-29",
+    "n": "- The CLI accepts a Hub address as a tag, also the address of a folder. `ddb clone https://hub.dronedb.app/r/odm/wietrznia/files/images` clones `odm/wietrznia` into `wietrznia`. Before, the same address was read as organization `files`, dataset `images`.\n- **A Hub address is a tag** (`ddb clone`, `pull`, `push`, `tag`, `share`, and `DDBSetTag`):\n- gdal-util v2.13.2 and metadata-util v2.13.2: the v2.13.1 commits, tagged with the DroneDB version.\n- Obj2Tiles v1.11.0. ddb-tilers 0.15.0 and bm3d 1.1.3 are the s"
    },
    {
-    "t": "v2.5.0",
-    "d": "2026-11-13",
-    "n": "- libddb ABI 2.5: 3 exports added, 0 removed (127 exports). A host checks `DDBGetAbiVersion()` for 2.5 (`0x00020005`) before it calls them.\n- New in libddb ABI 2.5: a host gets visualization tiles, region renders and index renders in their final format (PNG, JPEG, WebP, or raw RGBA pixels, optionally over a background colour) from one call, without decoding and encoding a PNG again.\n- Added `RenderOptions.*`, `RenderBackground.theCompositeRoundsAsSkia`, `RasterIndexLayer.theWarpHoldsTheBandsTheIndexReadsInM"
+    "t": "v2.13.1",
+    "d": "2026-11-25",
+    "n": "A patch release of 2.13.0 with one fix: `DDBCleanupCache` also removes the temporary COGs that earlier versions left behind. The temporary folder of a production server held 43 of them, 20 GB in total, and 2.13.0 did not recognise them as libddb's files.\n- **Cache cleanup, `temp` kind** (`tempDays`, default 2 days): when a COG build was stopped, the GDAL COG driver of earlier versions left its temporary file in the temporary folder. The file is named `cog.tif_<pid>_<counter>` and is about the size of the CO"
    },
    {
-    "t": "v2.4.1",
-    "d": "2026-11-10",
-    "n": "- libddb ABI stays 2.4 (a patch: no export is added or removed).\n- Fixed `DDBGetRasterAreaStats`, `DDBGetRasterAreaStatsEx` and `DDBGetRasterAreaStatsPixelEx` (and the area statistics of a raster in the band model) reading the whole rectangle and sorting its values: they read it 2^20 pixels at a time, with at most about 40 MB of pixel buffers. Up to 2^23 values the result is identical to 2.4.0; above that `count`, `min`, `max` and `median` are exact and `mean` and `std` are within a relative 2e-6 of the exa"
+    "t": "v2.13.0",
+    "d": "2026-11-25",
+    "n": "- `DDBCleanupCache` removes what the cache folder and the temporary folder kept past an age. Until now only the tile requests cleaned up, one in a thousand, and only the tiles folder: the temporary folder of a production server held 1,242 leftover 3D conversion folders of earlier versions (11.9 GB).\n- `DDBCleanupCache(optionsJson, output)` removes, by the last change of each entry (a folder counts as changed when anything below it changed):\n- `DDBRegisterProcess` removes `<cacheDir>/artefacts` left by an ea"
    },
    {
-    "t": "v2.4.0",
-    "d": "2026-11-10",
-    "n": "- Changed every `ddb` command that writes data files to refuse to replace an existing output unless `--overwrite` is given, and to refuse an output that is one of its inputs; scripts that overwrite on purpose must read Breaking changes.\n- The 11 commands above refuse to replace an existing output, and `ddb tile` no longer tiles into existing tiles, without `--overwrite`.\n- Added libddb ABI 2.4 (additive), the one ABI since 2.0: `DDBAlignRasterEx`, `DDBMergeMultispectralEx`, `DDBMaskBordersEx`, `DDBRasterOpt"
+    "t": "v2.12.0",
+    "d": "2026-11-24",
+    "n": "- `DDBBuildRasterStatistics` also writes the source statistics of an older build, through the new raster helper operation `statistics`.\n- libddb ABI 2.12: `DDBGetRasterValueInfoEx2` added (131 exports). A host that requires an earlier ABI 2.x works unchanged.\n- Builds made before 2.12 have `sourceStatistics: false`. `DDBBuildRasterStatistics` adds them; the Registry queues it from its completeness sweep.\n- The COG build asks ddb-tilers 0.15.0 for `sourceStatistics`: the exact statistics of the input pixels,"
    },
    {
-    "t": "v2.1.0",
-    "d": "2026-11-09",
-    "n": "- Changed every `ddb` command that writes data files to refuse to replace an existing output unless `--overwrite` is given, and to refuse an output that is one of its inputs; scripts that overwrite on purpose must read Breaking changes.\n- The 11 commands above refuse to replace an existing output, and `ddb tile` no longer tiles into existing tiles, without `--overwrite`.\n- Added libddb ABI 2.1 (additive): `DDBAlignRasterEx`, `DDBMergeMultispectralEx` and `DDBMaskBordersEx` take an options struct with `overw"
+    "t": "v2.11.0",
+    "d": "2026-11-24",
+    "n": "- Formulas no longer wait for statistics. A COG built before 2.4 has no statistics sidecar, so its first `DDBGetRasterMetadata` read every pixel, once per band on one thread, before it listed any formula: 161 s for a 124416 × 80640 RGB orthophoto (7.2 GB). Meanwhile the Hub's Plant Health panel said that the raster had no formula.\n- libddb ABI 2.11: `DDBBuildRasterStatistics` added (130 exports). A host that requires an earlier ABI 2.x works unchanged.\n- `DDBGetRasterInfo` has `algorithms`, `colormaps` and"
    }
   ]
  },
  "supabase/splinter": {
-  "commit_90d": 6,
+  "commit_90d": 3,
   "commit_7d": 0,
   "rel_ver": "2026.11.0",
   "rel_pub": "2026-11-17",
-  "rel_days": 19,
-  "rel_n90": 2,
+  "rel_days": 21,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -421,18 +429,16 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"deaf67977a2816c4d2aff7d97a3e0ed5d2fa83c0124d6992d51e525f118bbfe9\""
+   "release": "W/\"2d5deb77c2ddcfefcee211777b212830b5abac7697095d9e50197c6576a3e295\""
   },
   "rel_dates": [
-   "2026-11-17",
-   "2026-09-08",
-   "2026-09-04"
+   "2026-11-17"
   ],
   "rel_notes": [
    {
@@ -457,7 +463,7 @@
   "commit_7d": 0,
   "rel_ver": "v1",
   "rel_pub": "2023-12-31",
-  "rel_days": 1071,
+  "rel_days": 1073,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -486,7 +492,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.2.1",
   "rel_pub": "2019-11-26",
-  "rel_days": 2567,
+  "rel_days": 2569,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -502,7 +508,7 @@
   "enriched_at": "20260927"
  },
  "SphericalKat/katbin": {
-  "commit_90d": 115,
+  "commit_90d": 42,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -517,13 +523,13 @@
    "JavaScript": 2,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "\"762e2c0051d46df55651d0a8007177f761482b4bae3f04f76016388eb8928fcb\""
+   "release": "\"6c676c1c9567643c362ff6e337077f8ce92347c6e658c6497517c844c5d805b0\""
   },
   "rel_dates": [],
   "rel_n90": 0
@@ -573,12 +579,12 @@
   "enriched_at": "20260927"
  },
  "GoogleCloudPlatform/spanner-migration-tool": {
-  "commit_90d": 37,
-  "commit_7d": 3,
-  "rel_ver": "v4.0.9",
-  "rel_pub": "2026-11-12",
-  "rel_days": 24,
-  "rel_n90": 5,
+  "commit_90d": 48,
+  "commit_7d": 7,
+  "rel_ver": "v4.0.10",
+  "rel_pub": "2026-12-03",
+  "rel_days": 5,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -593,15 +599,16 @@
    "HTML": 2,
    "SCSS": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261208",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124"
+   "commit": "20261208",
+   "release": "20261208"
   },
   "etag": {
-   "release": "W/\"4a43c36b85ca828132509c7a04ed1e028997ba56b30cb63b34c2f219a4044c18\""
+   "release": "W/\"5eb62b4641289b38cac48766bd0f79ed7ac7bb14a9f87a3ceea3f979772708d6\""
   },
   "rel_dates": [
+   "2026-12-03",
    "2026-11-12",
    "2026-10-29",
    "2026-10-15",
@@ -609,6 +616,11 @@
    "2026-09-10"
   ],
   "rel_notes": [
+   {
+    "t": "v4.0.10",
+    "d": "2026-12-03",
+    "n": "- Migrated SQL Server current-time, expression, and bit column default values and mapped `rowversion` columns to `BYTES(8)`\n- Listed every affected column in batched migration report issues and warned on PostgreSQL `bytea` length constraints (#1567)\n- Improved Oracle schema migration: handled foreign key actions, deferrable foreign keys, and disabled/unusable objects (#1545), warned on `UROWID` widening and fixed `CHECK`/`UNIQUE` primary key reports (#1546), and skipped internal backing tables, non-permanen"
+   },
    {
     "t": "v4.0.9",
     "d": "2026-11-12",
@@ -674,7 +686,7 @@
  "PawelGerr/Thinktecture.EntityFrameworkCore": {
   "rel_ver": "10.4.0",
   "rel_pub": "2026-08-26",
-  "rel_days": 102,
+  "rel_days": 104,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -726,7 +738,7 @@
  "brick/db": {
   "rel_ver": "0.3.0",
   "rel_pub": "2025-02-05",
-  "rel_days": 669,
+  "rel_days": 671,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -743,7 +755,7 @@
  "svtslv/nestjs-knex": {
   "rel_ver": "v3.0.0-n1",
   "rel_pub": "2025-06-22",
-  "rel_days": 532,
+  "rel_days": 534,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -761,7 +773,7 @@
  "oracle/weblogic-remote-console": {
   "rel_ver": "v3.0.5",
   "rel_pub": "2026-07-21",
-  "rel_days": 138,
+  "rel_days": 140,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -867,7 +879,7 @@
  "alextselegidis/easyappointments-wordpress": {
   "rel_ver": "1.3.1",
   "rel_pub": "2020-12-11",
-  "rel_days": 2186,
+  "rel_days": 2188,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -887,7 +899,7 @@
  "DuckBoss/JJMumbleBot": {
   "rel_ver": "v5.3.1",
   "rel_pub": "2026-06-24",
-  "rel_days": 165,
+  "rel_days": 167,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -906,7 +918,7 @@
  "oliverjessner/sqlite-hub": {
   "rel_ver": "v2.7.1",
   "rel_pub": "2026-09-24",
-  "rel_days": 73,
+  "rel_days": 75,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -954,7 +966,7 @@
  "safesploitOrg/doogle": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-06-08",
-  "rel_days": 181,
+  "rel_days": 183,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -990,7 +1002,7 @@
  "rohansx/ctxgraph": {
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-03-29",
-  "rel_days": 252,
+  "rel_days": 254,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1022,7 +1034,7 @@
  "modeldba/antlr4ts-sql": {
   "rel_ver": "1.1.0",
   "rel_pub": "2021-03-07",
-  "rel_days": 2100,
+  "rel_days": 2102,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1041,7 +1053,7 @@
  "Neztore/save-server": {
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-03-27",
-  "rel_days": 254,
+  "rel_days": 256,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1058,18 +1070,18 @@
    "CSS": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261208",
   "etag": {
-   "security": "W/\"bf249decb879d25a13b455705781994e826208bc534b010660aa834b8f0544f7\""
+   "security": "W/\"d6e1901e171ff1d4ec8cbb4357a4b668abb109ad54608d2044ce7f1986361b5e\""
   },
   "dim_ts": {
-   "security": "20261107"
+   "security": "20261208"
   }
  },
  "Trendyol/PollingOutboxPublisher": {
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-02-05",
-  "rel_days": 304,
+  "rel_days": 306,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1120,7 +1132,7 @@
  "sc2-pulse/sc2-pulse": {
   "rel_ver": "v1.64.0",
   "rel_pub": "2025-11-12",
-  "rel_days": 389,
+  "rel_days": 391,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1213,12 +1225,12 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261107",
+  "enriched_at": "20261208",
   "etag": {
-   "security": "W/\"7d688fe85884c231ae12a1209d42cbc7ab2ddd36eed3a67317d75f0f90bb6c8e\""
+   "security": "W/\"e9064c34eff648ef78cf9efeda6980b2ab7586e6d492f1abe89805d6020900a6\""
   },
   "dim_ts": {
-   "security": "20261107"
+   "security": "20261208"
   }
  },
  "mogilevtsevdmitry/openclaw-virtual-office": {
@@ -1272,7 +1284,7 @@
  "styler/ian-db": {
   "rel_ver": "v1.0",
   "rel_pub": "2020-10-01",
-  "rel_days": 2257,
+  "rel_days": 2259,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1340,7 +1352,7 @@
  "diegovalle/hoyodecrimen.api": {
   "rel_ver": "v1.0.1",
   "rel_pub": "2025-09-10",
-  "rel_days": 452,
+  "rel_days": 454,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1400,7 +1412,7 @@
  "shashikdm/E-Library": {
   "rel_ver": "2.0",
   "rel_pub": "2019-01-07",
-  "rel_days": 2890,
+  "rel_days": 2892,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1493,7 +1505,7 @@
  "Project-Owl/dms-lite-docker": {
   "rel_ver": "1.0.0",
   "rel_pub": "2021-07-19",
-  "rel_days": 1966,
+  "rel_days": 1968,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1547,7 +1559,7 @@
  "ifct2017/ifct2017.github.io": {
   "rel_ver": "2.0.10",
   "rel_pub": "2022-09-17",
-  "rel_days": 1541,
+  "rel_days": 1543,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1597,7 +1609,7 @@
  "duyet/clickhouse-udf-rs": {
   "rel_ver": "v0.1.8",
   "rel_pub": "2024-04-16",
-  "rel_days": 964,
+  "rel_days": 966,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1616,7 +1628,7 @@
  "sommergeo/roadDB": {
   "rel_ver": "v.0.2.0",
   "rel_pub": "2026-09-22",
-  "rel_days": 75,
+  "rel_days": 77,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1713,7 +1725,7 @@
  "t8y2/dbx-agents": {
   "rel_ver": "v0.2.33",
   "rel_pub": "2026-06-20",
-  "rel_days": 169,
+  "rel_days": 171,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1796,7 +1808,7 @@
  "tidbcloud/terraform-provider-tidbcloud": {
   "rel_ver": "v0.4.11",
   "rel_pub": "2026-07-03",
-  "rel_days": 156,
+  "rel_days": 158,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1824,7 +1836,7 @@
  "wentaojin/tichecker": {
   "rel_ver": "v1.0.0",
   "rel_pub": "2021-03-11",
-  "rel_days": 2096,
+  "rel_days": 2098,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1846,7 +1858,7 @@
  "xiebinJava/pms-distribution": {
   "rel_ver": "v1.2.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 46,
+  "rel_days": 48,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -1973,7 +1985,7 @@
  "HydStAn/agy-memory-engine": {
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-09-29",
-  "rel_days": 68,
+  "rel_days": 70,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -2042,7 +2054,7 @@
   "commit_7d": 0,
   "rel_ver": "main",
   "rel_pub": "2026-05-11",
-  "rel_days": 209,
+  "rel_days": 211,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2207,7 +2219,7 @@
   "commit_7d": 0,
   "rel_ver": "3.0.0",
   "rel_pub": "2019-07-19",
-  "rel_days": 2697,
+  "rel_days": 2699,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2365,7 +2377,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.5",
   "rel_pub": "2026-07-15",
-  "rel_days": 144,
+  "rel_days": 146,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -2546,7 +2558,7 @@
  "hristo2612/aso-cli": {
   "rel_ver": "v0.4.4",
   "rel_pub": "2026-09-24",
-  "rel_days": 73,
+  "rel_days": 75,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -2775,7 +2787,7 @@
  },
  "cmalec/tidbyt-monarch": {
   "commit_90d": 7,
-  "commit_7d": 7,
+  "commit_7d": 0,
   "etag": {
    "release": "\"3a2c4e67f6c88377ddb7c3d10c1d941576cbc17f443d165c8d08f7860856e80f\"",
    "security": "\"3a2c4e67f6c88377ddb7c3d10c1d941576cbc17f443d165c8d08f7860856e80f\""
@@ -2809,7 +2821,7 @@
   },
   "rel_ver": "v2026.11.1",
   "rel_pub": "2026-11-22",
-  "rel_days": 14,
+  "rel_days": 16,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -2856,7 +2868,7 @@
   },
   "rel_ver": "v0.4.4",
   "rel_pub": "2026-11-19",
-  "rel_days": 17,
+  "rel_days": 19,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -2949,7 +2961,7 @@
   },
   "rel_ver": "installer",
   "rel_pub": "2026-11-30",
-  "rel_days": 6,
+  "rel_days": 8,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
