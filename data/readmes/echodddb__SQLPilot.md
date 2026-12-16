@@ -32,10 +32,26 @@
 ## 启动
 
 ```bash
-npm install    # 首次
-npm run dev    # 构建并启动（开发）
-# 之后日常启动：
-npm run build && npm start
+npm install                        # 首次
+npm start                          # 日常启动：产物是旧的会自动先构建，再拉起应用
+npm run dev                        # 开发：强制重新构建后启动
+node scripts/start.mjs --check     # 只问「要不要构建」（排查用）
+```
+
+**为什么 `npm start` 会先构建**：`dist/`（构建产物）和小而全的 `release/` 都不入库（见 `.gitignore`），
+`git pull` 只更新源码。以前直接 `electron .` 跑的是上一次构建的旧包，典型症状就是
+"代码明明拉下来了，界面上却没有新功能"。现在启动器比对源码与产物的时间戳，
+源码更新过就先 `npm run build`（约 25 秒）再启动；产物是新的就直接起，不浪费时间。
+
+Windows 上双击 `启动SQLPilot.bat` 更省事：它**不联网**，只按上面的逻辑构建并启动。
+
+**启动时不自动拉代码**（离线、弱网、有本地改动、远端被 force push 这几种情况都会变成「一声不响用旧代码启动」，
+很难判断自己跑的是不是最新版）。要更新代码请手动执行：
+
+```bash
+git pull --ff-only                                        # 正常情况
+git fetch --depth=1 origin main && git reset --hard origin/main   # 远端被改写 / 本地分叉时
+git fetch && git status -sb                               # 只想看有没有新提交（落后会显示 behind N）
 ```
 
 要求：Node.js 20+（本机已装 24）。依赖已全部安装完成。

@@ -41,6 +41,7 @@ To install django-tidb, you need to select the version that corresponds with you
 
 |django|django-tidb|install command|
 |:----:|:---------:|:-------------:|
+|v6.1.x|v6.1.x|`pip install 'django-tidb~=6.1.0'`|
 |v6.0.x|v6.0.x|`pip install 'django-tidb~=6.0.0'`|
 |v5.2.x|v5.2.x|`pip install 'django-tidb~=5.2.0'`|
 |v5.1.x|v5.1.x|`pip install 'django-tidb~=5.1.0'`|
@@ -126,6 +127,8 @@ To use `AUTO_RANDOM` in Django, you can do it in either of the following two way
 
 `BigAutoRandomField` is a subclass of `BigAutoField`, it can only be used for primary key and its behavior can be controlled by setting the parameters `shard_bits` and `range`. For detailed information, please refer to the [documentation](https://docs.pingcap.com/tidb/stable/auto-random#basic-concepts).
 
+`shard_bits` and `range` must be integers, such as `5`, not strings such as `"5"`. Django records the values in migration files as written, so if a migration file has them as strings, change them to integers there too.
+
 Migrate from `AUTO_INCREMENT` to `AUTO_RANDOM`:
 
 1. Check if the original column is `BigAutoField(bigint)`, if not, migrate it to `BigAutoField(bigint)` first.
@@ -169,6 +172,7 @@ But there are some limitations:
 
 - `tidb_auto_id_cache` can only affect the table creation, after that it will be ignored even if you change it.
 - `tidb_auto_id_cache` only affects the `AUTO_INCREMENT` column.
+- `tidb_auto_id_cache` must be an integer, such as `1`, not a string such as `"1"`. Django records the value in migration files as written, so if a migration file has it as a string, change it to an integer there too.
 
 ### Vector (Beta)
 
@@ -249,9 +253,10 @@ Test.objects.alias(distance=CosineDistance('embedding', [3, 1, 2])).filter(dista
     TiDB X kernel, which reports calendar-based versions such as
     `CLOUD.202603.22`. TiDB X `CLOUD.202603.1` and newer is supported.
     django-tidb warns when it connects to an older TiDB X kernel.
-- Django 6.0. For other Django versions, use the matching django-tidb release
-  (see [Installing django-tidb](#installing-django-tidb)).
-- Python 3.12 and newer, as required by Django 6.0.
+- The `main` branch is tested against Django's `main` branch (Django 6.2 in
+  development). For released Django versions, use the matching django-tidb
+  release (see [Installing django-tidb](#installing-django-tidb)).
+- Python 3.12 and newer, as required by Django's `main` branch.
 
 ## Test
 
@@ -291,15 +296,21 @@ $ pkill -f "tiup playground"
 Run all integration tests:
 
 ```bash
-$ DJANGO_VERSION=6.0.10 python run_testing_worker.py
+$ python run_testing_worker.py
 ```
 
-`DJANGO_VERSION` is a tag or branch of [django/django](https://github.com/django/django), which is cloned into `django_tests_dir`. Use the latest patch release of the Django series: `6.0` would check out 6.0.0.
+The tests run against the latest commit of Django's `main` branch, which is fetched into `django_tests_dir`. `django_test_suite.sh` prints the commit it tests. To test another branch, a tag or a full 40-character commit hash of [django/django](https://github.com/django/django), set `DJANGO_VERSION`, for example to a commit on Django's `main` branch:
+
+```bash
+$ DJANGO_VERSION=772fe0ac781c31cba6827337dcaeb7f08b7473b2 python run_testing_worker.py
+```
+
+On a `stable/X.Y.x` branch, the default is the Django release in `.github/django/requirements.txt`, the latest patch release of that Django series.
 
 `run_testing_worker.py` runs every test app listed in `django_test_apps.txt`, one at a time. To run only some of them, call `django_test_suite.sh` with `DJANGO_TEST_APPS`:
 
 ```bash
-$ DJANGO_TEST_APPS="basic delete" DJANGO_VERSION=6.0.10 bash django_test_suite.sh
+$ DJANGO_TEST_APPS="basic delete" bash django_test_suite.sh
 ```
 
 ## Migrate from previous versions

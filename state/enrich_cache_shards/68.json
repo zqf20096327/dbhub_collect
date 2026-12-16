@@ -1872,10 +1872,10 @@
   "enriched_at": "20260928"
  },
  "TencentCloud/octop-gateway": {
-  "rel_ver": "v1.0.4",
-  "rel_pub": "2026-11-17",
-  "rel_days": 29,
-  "rel_n90": 5,
+  "rel_ver": "v1.0.7",
+  "rel_pub": "2026-12-09",
+  "rel_days": 7,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1888,17 +1888,20 @@
    "Makefile": 1,
    "Shell": 0
   },
-  "enriched_at": "20261128",
-  "commit_90d": 71,
+  "enriched_at": "20261216",
+  "commit_90d": 85,
   "commit_7d": 0,
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261125"
+   "commit": "20261216",
+   "release": "20261216"
   },
   "etag": {
-   "release": "W/\"a29c8af418cd46540c1e8ee9df6733ba5f49cb18b38e5850ae1af288a04ea734\""
+   "release": "W/\"d7bcdc937b64902b0048011df5d516962d898f91cf1b0fd02e707fda7070d45e\""
   },
   "rel_dates": [
+   "2026-12-09",
+   "2026-12-03",
+   "2026-11-26",
    "2026-11-17",
    "2026-10-16",
    "2026-10-14",
@@ -1906,6 +1909,21 @@
    "2026-09-24"
   ],
   "rel_notes": [
+   {
+    "t": "v1.0.7",
+    "d": "2026-12-09",
+    "n": "### 新增\n\n- 多个渠道支持在聊天中直接处理审批请求，用户可在当前会话选择审批操作。\n- 飞书通道默认使用卡片实体流式更新（CardKit `streaming_mode`）。正文只更新 `answer` 组件，打字由客户端本地完成，模型输出不再等待整卡 PATCH；卡片实体不可用时回退到消息卡片 PATCH，再失败则回退到 `post`。回合结束关闭流式模式，并清除用户消息上的 `Typing` 表情回应。\n- 飞书流式卡片将工具状态"
+   },
+   {
+    "t": "v1.0.6",
+    "d": "2026-12-03",
+    "n": "### 修复\n\n- 修复多个飞书通道并发运行时共享 lark-oapi 事件循环，导致 WebSocket 接收循环报 `attached to a different loop` 退出的问题。\n- 入站媒体下载增加响应完整性校验，拒绝空响应体与长度不符的截断内容；下载失败或返回错误页时清空原始 URL，避免把失效链接透传给下游模型。\n- QQ 媒体下载改用校验后的读取流程，识别错误页 MIME 类型，访问令牌失效时自动刷新并重试，瞬时网络错误"
+   },
+   {
+    "t": "v1.0.5",
+    "d": "2026-11-26",
+    "n": "### 新增\n\n- 新增入站消息准入控制与受保护分发，支持群参与元数据、群消息过滤及安全默认策略。\n- QQ 支持群资料查询，并为查询操作增加独立频控。\n- 新增 Slack 通道，支持 Socket Mode 与 HTTP Events API。\n- 新增 WhatsApp 双模式通道，支持 Cloud API 与 WAHA/Evolution QR Bridge。\n\n### 修复\n\n- 修复群消息 subject 路由、LRU 去重、飞书域名及回复引用问题。\n- 加强 Slack 与 WhatsApp 的 webhook 鉴权、消息路由"
+   },
    {
     "t": "v1.0.4",
     "d": "2026-11-17",
@@ -3122,7 +3140,7 @@
  },
  "alibabacloud-automation/terraform-alicloud-polardb-mysql-mcp": {
   "commit_90d": 13,
-  "commit_7d": 0,
+  "commit_7d": 1,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-03-04",
   "rel_days": 287,
@@ -3139,10 +3157,10 @@
    "Go": 33,
    "Shell": 25
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261002",
    "contrib": "20261002",
    "lang": "20261002"
@@ -3155,7 +3173,7 @@
    }
   ],
   "etag": {
-   "release": "W/\"f5604bcd638808dde4879d57b978210a6dca0c741736d8a35211105ada345f5b\""
+   "release": "W/\"f751ff47b3e0bbfa5e4b1481ffff5d5350ef6486c04b4861d69a73adffbd2a20\""
   },
   "rel_dates": []
  },
@@ -3984,6 +4002,36 @@
    "security": "20261201",
    "contrib": "20261201",
    "lang": "20261201"
+  }
+ },
+ "meherabjim/Smart-Cloud-POS": {
+  "commit_90d": 13,
+  "commit_7d": 2,
+  "etag": {
+   "release": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\"",
+   "security": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 80,
+   "JavaScript": 14,
+   "CSS": 5,
+   "Python": 0
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

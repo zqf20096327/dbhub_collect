@@ -72,7 +72,7 @@ conn.query('SELECT tidb_version()', (err, results) => {
 
 ### Transactions with Automatic Retry
 
-`withTransaction` supports TiDB `optimistic` / `pessimistic` modes and automatically retries retryable TiDB/MySQL errors (`1205`, `1213`, `8005`, `8022`, `8028`, `9007`) with exponential backoff. Works with both `Connection` and `Pool`.
+`withTransaction` supports TiDB `optimistic` / `pessimistic` modes and automatically retries retryable TiDB/MySQL errors (`1205`, `1213`, `8002`, `8005`, `8022`, `8028`, `9007`) with exponential backoff. Works with both `Connection` and `Pool`.
 
 ```ts
 import { createPool, withTransaction } from 'tidb'
@@ -110,7 +110,9 @@ await withStaleRead(pool, { asOf: new Date('2026-12-01T00:00:00Z') }, async (tx)
 
 ### HTAP Read Engine & Replica Read Routing
 
-Temporarily route queries to TiKV or TiFlash (`withReadEngine`) or configure Follower/Closest-Replica reads (`withReplicaRead`), automatically restoring the previous session setting afterward:
+Temporarily route queries to TiKV or TiFlash (`withReadEngine`) or configure Follower/Closest-Replica reads (`withReplicaRead`), automatically restoring the previous session setting afterward.
+
+> **Note:** When passing a `Connection`, it must be used exclusively for the duration of the helper call (do not run concurrent `withReadEngine` / `withReplicaRead` calls on the same `Connection`). Pass a `Pool` for concurrent workloads.
 
 ```ts
 import { withReadEngine, withReplicaRead } from 'tidb'
@@ -129,6 +131,8 @@ const latest = await withReplicaRead(pool, 'closest-replicas', async (tx) => {
 ```
 
 ### Typed TiDB Session Variables
+
+Pass an individual `Connection` (or a `PoolConnection` borrowed via `pool.getConnection()`), not a `Pool`:
 
 ```ts
 import { setTiDBSessionVariables } from 'tidb'

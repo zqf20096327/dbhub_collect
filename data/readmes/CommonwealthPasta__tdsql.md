@@ -1,10 +1,10 @@
 # tdsql
 
-`tdsql` is an async Microsoft SQL Server client for Rust, built on the
-[tds-driver](https://github.com/CommonwealthPasta/tds-driver) TDS driver.
+An async Microsoft SQL Server client for Rust, built on
+[tds-driver](https://github.com/CommonwealthPasta/tds-driver).
 
-You connect once and run statements on that connection. Queries return rows,
-and you read values out of them as ordinary Rust types:
+Connect once, run statements on that connection, and read columns back as ordinary
+Rust types:
 
 ```rust,no_run
 use tdsql::{Client, Config};
@@ -39,28 +39,19 @@ async fn main() -> tdsql::Result<()> {
 
 ```toml
 [dependencies]
-tdsql = "0.8.0"
+tdsql = "1.0.0"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 ## Connecting
 
-Build a `Config` in code, or parse a connection string:
+Use the `Config` builder shown above, or pass an ADO.NET-style connection
+string:
 
 ```rust,no_run
-use tdsql::{Client, Config};
+use tdsql::Client;
 
 # async fn f() -> tdsql::Result<()> {
-let config = Config::new()
-    .host("localhost")
-    .port(1433)
-    .database("master")
-    .auth("sa", "YourStrong!Passw0rd")
-    .trust_cert();
-
-let mut client = Client::connect(&config).await?;
-
-// or, from an ADO.NET-style connection string:
 let mut client = Client::connect_str(
     "Server=tcp:localhost,1433;Database=master;User Id=sa;\
      Password=YourStrong!Passw0rd;TrustServerCertificate=true",
@@ -70,37 +61,37 @@ let mut client = Client::connect_str(
 # }
 ```
 
-[`Config::from_jdbc_string`] parses JDBC-style strings too. A named instance
-without a port, such as `Server=host\SQLEXPRESS`, is found through SQL Server
-Browser, and connecting gives up after 15 seconds unless
-`Config::connect_timeout` says otherwise.
-
-A `Client` is one connection, and it runs one statement at a time. For
-concurrency, use a pool such as [`bb8`](https://crates.io/crates/bb8) or
-[`deadpool`](https://crates.io/crates/deadpool) and give each task its own
-connection.
+- **Connection strings:** [`Config::from_jdbc_string`] parses JDBC strings too.
+  Named instances without a port (such as `Server=host\SQLEXPRESS`) are resolved
+  through SQL Server Browser.
+- **Timeouts:** Connecting times out after 15 seconds unless changed with
+  `Config::connect_timeout` (or `Connect Timeout` in a connection string).
+- **Concurrency:** A `Client` is a single connection running one statement at a
+  time. Use a pool such as [`bb8`](https://crates.io/crates/bb8) or
+  [`deadpool`](https://crates.io/crates/deadpool) to share connections across
+  tasks.
 
 ## Queries
 
-Parameters are positional: `@P1` is the first, `@P2` the second.
+Parameters are positional: `@P1` is the first argument, `@P2` the second.
 
 ```rust,no_run
 # use tdsql::Client;
 # async fn f(client: &mut Client) -> tdsql::Result<()> {
-// Every row.
+// Every row of the first result set.
 let rows = client.query("SELECT id, name FROM users", &[]).await?;
 
-// Exactly one row, or an error.
+// Exactly one row (errors on 0 or 2+).
 let row = client
     .query_one("SELECT name FROM users WHERE id = @P1", &[&7i32])
     .await?;
 
-// At most one row.
+// Zero or one row (errors on 2+).
 let maybe = client
     .query_opt("SELECT name FROM users WHERE id = @P1", &[&7i32])
     .await?;
 
-// One value.
+// First column of a single row.
 let count: i32 = client
     .query_scalar("SELECT COUNT(*) FROM users", &[])
     .await?;
@@ -115,8 +106,8 @@ let updated = client
 
 ## Reading values
 
-`get` takes a column name or a zero-based position, and converts the value to
-the type you ask for:
+`get` takes a column name or zero-based index and converts to the requested
+type:
 
 ```rust,no_run
 # use tdsql::Row;
@@ -127,85 +118,23 @@ let name: String = row.get(1);
 // `try_get` returns an error instead of panicking.
 let id: i32 = row.try_get("id")?;
 
-// A nullable column reads as `Option<T>`.
+// Nullable columns read as `Option<T>`.
 let note: Option<String> = row.try_get("note")?;
 # Ok(())
 # }
 ```
 
-A value is never silently truncated to fit the type you ask for, and reading a
-`NULL` into anything but an `Option` is an error. Which Rust types each SQL
-Server type reads as is listed in [Types](#types).
-
-## Streaming large results
-
-`query` gives you nothing until the last row has arrived. `query_stream` hands
-you each row as soon as the server sends it, so memory use stays flat however
-big the result is:
-
-```rust,no_run
-# use tdsql::Client;
-# async fn f(client: &mut Client) -> tdsql::Result<()> {
-let mut rows = client
-    .query_stream("SELECT id, name FROM events WHERE day = @P1", &[&"2024-06-01"])
-    .await?;
-
-// The columns are known before the first row arrives.
-for column in rows.columns() {
-    println!("{}: {:?}", column.name(), column.sql_type());
-}
-
-while let Some(row) = rows.try_next().await? {
-    let id: i64 = row.get("id");
-    println!("{id}");
-}
-# Ok(())
-# }
-```
-
-The stream borrows the client, so nothing else can run on the connection while
-you hold it. Drop it early and the query is cancelled on the server. `RowStream`
-is also a `futures::Stream`, if you'd rather use combinators.
-
-## Cancelling
-
-Stop waiting for a request and it's cancelled on the server too. Drop its
-future, let `tokio::time::timeout` or `select!` give up on it, or drop a stream
-early. The server stops working on it and lets go of any locks it took, and the
-connection stays usable:
-
-```rust,no_run
-# use std::time::Duration;
-# use tdsql::Client;
-# async fn f(client: &mut Client) -> tdsql::Result<()> {
-let report = tokio::time::timeout(
-    Duration::from_secs(5),
-    client.query("SELECT region, SUM(total) FROM orders GROUP BY region", &[]),
-)
-.await;
-
-if report.is_err() {
-    // Timed out and cancelled, so this runs straight away rather than
-    // queueing behind the abandoned query.
-    let count: i32 = client.query_scalar("SELECT COUNT(*) FROM orders", &[]).await?;
-    println!("{count} orders; the report timed out");
-}
-# Ok(())
-# }
-```
-
-Cancelling stops a statement, not the transaction around it, and commits and
-rollbacks always run. Put statements that must stand or fall together in a
-transaction.
+Values are never silently truncated, and reading `NULL` into a non-`Option` type
+returns an error. See [Types](#types) for the supported Rust types.
 
 ## Named parameters and stored procedures
 
-`Command` takes named parameters. Stored procedures are called over RPC, which
-sends each parameter by name, so nothing gets pasted into an `EXEC` string:
+Use `Command` for stored procedures or named parameters. Stored procedures run
+over RPC with parameters sent by name (not interpolated into an `EXEC` string):
 
 ```rust,no_run
+use tdsql::rust_decimal::Decimal;
 # use tdsql::{Client, Command};
-# use rust_decimal::Decimal;
 # async fn f(client: &mut Client) -> tdsql::Result<()> {
 let cmd = Command::stored_procedure("sp_upsert_order")
     .param("id", 1001)
@@ -217,9 +146,8 @@ let affected = client.execute_command(&cmd).await?;
 # }
 ```
 
-Text queries can use named parameters too. Names match whatever their case, so
-`@Id` in the SQL finds a parameter bound as `id`. To send SQL `NULL`, bind
-`None`:
+Text queries support named parameters too. Matching is case-insensitive (`@Id`
+matches `"id"`), and `None` binds SQL `NULL`:
 
 ```rust,no_run
 # use tdsql::{Client, Command};
@@ -235,10 +163,9 @@ let affected = client.execute_command(&cmd).await?;
 
 ## Transactions
 
-`client.transaction()` starts a transaction, and everything you run through the
-handle it returns is part of it. Call `commit()` to keep the work. If you drop
-the handle without committing, the transaction rolls back, so returning early
-with `?` is safe:
+Call `client.transaction()` to start a transaction and `commit()` to keep the
+work. Dropping a `Transaction` without committing rolls it back automatically,
+so early returns with `?` are safe:
 
 ```rust,no_run
 # use tdsql::Client;
@@ -248,34 +175,13 @@ let mut tx = client.transaction().await?;
 tx.execute("INSERT INTO orders (id) VALUES (@P1)", &[&1i32]).await?;
 tx.execute("UPDATE stock SET qty = qty - 1 WHERE id = @P1", &[&7i32]).await?;
 
-tx.commit().await?;   // or tx.rollback().await?
+tx.commit().await?; // or tx.rollback().await?
 # Ok(())
 # }
 ```
 
-You can pass a `&mut Transaction` to other functions, so one unit of work can
-span several of them:
-
-```rust,no_run
-use tdsql::{Client, Transaction};
-
-async fn add_order(tx: &mut Transaction<'_>, id: i32) -> tdsql::Result<()> {
-    tx.execute("INSERT INTO orders (id) VALUES (@P1)", &[&id]).await?;
-    Ok(())
-}
-
-# async fn f(client: &mut Client) -> tdsql::Result<()> {
-let mut tx = client.transaction().await?;
-add_order(&mut tx, 1).await?;
-add_order(&mut tx, 2).await?;
-tx.commit().await?;
-# Ok(())
-# }
-```
-
-You can also choose an isolation level, and use savepoints. A savepoint works
-like a nested transaction: rolling it back undoes its own work and leaves the
-outer transaction open.
+You can also pick an isolation level and create savepoints (nested scopes whose
+rollback leaves the outer transaction open):
 
 ```rust,no_run
 # use tdsql::{Client, IsolationLevel};
@@ -287,7 +193,7 @@ let mut tx = client
 {
     let mut sp = tx.savepoint("before_risky").await?;
     sp.execute("DELETE FROM audit WHERE id = @P1", &[&5i32]).await?;
-    sp.rollback().await?;      // undone; `tx` is still live
+    sp.rollback().await?; // undone; `tx` is still open
 }
 
 tx.commit().await?;
@@ -295,15 +201,14 @@ tx.commit().await?;
 # }
 ```
 
-If the server ends the transaction itself, after a deadlock for instance, any
-further statement on the handle fails with `Error::TransactionAborted` rather
-than running outside the transaction.
+If the server aborts the transaction on its own (for example, on a deadlock),
+further calls on that handle return `Error::TransactionAborted` instead of
+running outside the transaction.
 
-## Writing helpers that work either way
+## Sharing helpers with `Executor`
 
-A helper that takes `&mut Client` can't be called inside a transaction, and one
-that takes `&mut Transaction` can't be called outside one. Take
-`&mut impl Executor` instead, and it works with both:
+Take `&mut impl Executor` in helper functions so they work with both `&mut Client`
+and `&mut Transaction`:
 
 ```rust,no_run
 # use tdsql::{Client, Executor, Result, Row};
@@ -313,10 +218,10 @@ async fn load_user(db: &mut impl Executor, id: i32) -> Result<Row> {
 }
 
 # async fn f(client: &mut Client) -> Result<()> {
-// Straight to the connection...
+// Directly on a client...
 let user = load_user(client, 1).await?;
 
-// ...or inside a transaction, unchanged.
+// ...or inside a transaction.
 let mut tx = client.transaction().await?;
 let user = load_user(&mut tx, 1).await?;
 tx.commit().await?;
@@ -324,18 +229,73 @@ tx.commit().await?;
 # }
 ```
 
-`Executor` has the same statement methods as `Client`, so you can make an
-existing helper generic by changing nothing but its signature. Its
-`transaction()` starts a transaction on a `Client` and a savepoint on a
-`Transaction`, so a helper can open a scope of its own without knowing whether
-it's already inside one.
+`Executor` mirrors `Client`'s statement methods. Calling `db.transaction()`
+starts a transaction on a `Client` and a savepoint on a `Transaction`, so
+helpers can open their own atomic scope either way.
+
+## Streaming large results
+
+`query` buffers every row before returning. Use `query_stream` to process rows
+as they arrive with bounded memory:
+
+```rust,no_run
+# use tdsql::Client;
+# async fn f(client: &mut Client) -> tdsql::Result<()> {
+let mut rows = client
+    .query_stream("SELECT id, name FROM events WHERE day = @P1", &[&"2024-06-01"])
+    .await?;
+
+// Column metadata is available before the first row arrives.
+for column in rows.columns() {
+    println!("{}: {:?}", column.name(), column.sql_type());
+}
+
+while let Some(row) = rows.try_next().await? {
+    let id: i64 = row.get("id");
+    println!("{id}");
+}
+# Ok(())
+# }
+```
+
+`RowStream` borrows the client until dropped (preventing overlapping requests),
+implements `futures::Stream`, and cancels the query on the server if dropped
+early.
+
+## Cancelling
+
+Dropping a query's future—via `tokio::time::timeout`, `select!`, task abort, or
+dropping a `RowStream` early—cancels the query on the server. The server stops
+work, releases its locks, and the connection remains usable:
+
+```rust,no_run
+# use std::time::Duration;
+# use tdsql::Client;
+# async fn f(client: &mut Client) -> tdsql::Result<()> {
+let report = tokio::time::timeout(
+    Duration::from_secs(5),
+    client.query("SELECT region, SUM(total) FROM orders GROUP BY region", &[]),
+)
+.await;
+
+if report.is_err() {
+    // The timed-out query is cancelled, so the next statement runs cleanly.
+    let count: i32 = client.query_scalar("SELECT COUNT(*) FROM orders", &[]).await?;
+    println!("{count} orders; the report timed out");
+}
+# Ok(())
+# }
+```
+
+Cancelling stops the statement, not any surrounding transaction, and commits and
+rollbacks always run. Wrap statements that must succeed or fail together in a
+transaction.
 
 ## Raw batches
 
-A statement with parameters runs through `sp_executesql`. Some statements, like
-`CREATE PROCEDURE`, `CREATE VIEW` and `CREATE TRIGGER`, have to come first in a
-batch of their own, so they can't take parameters at all. `batch` sends SQL
-exactly as you wrote it and returns every row of every result set:
+Parameterized statements run through `sp_executesql`. DDL statements like
+`CREATE PROCEDURE`, `CREATE VIEW`, and `CREATE TRIGGER` must be the first
+statement in their own batch, so use `batch` to send raw SQL untouched:
 
 ```rust,no_run
 # use tdsql::Client;
@@ -347,14 +307,14 @@ client
 # }
 ```
 
-Since the SQL goes over untouched, never build it from untrusted input. Values
-belong in parameters.
+`batch` returns the rows of the first result set (use `batch_dataset` for all
+result sets). Never interpolate untrusted input into `batch`; use parameters
+instead.
 
 ## Multiple result sets
 
-Most statements return a single result set, which is why `query` returns a plain
-`Vec<Row>`. When a batch or procedure returns several, use `query_dataset`.
-They come back in the order the server sent them:
+When a batch or stored procedure returns more than one result set, use
+`query_dataset` (or `batch_dataset`). Result sets arrive in server order:
 
 ```rust,no_run
 # use tdsql::{Client, Command};
@@ -371,8 +331,10 @@ let second: i32 = ds[1][0].get("b");
 
 ## Errors
 
-Everything that can fail returns an [`Error`], so you can match on what went
-wrong:
+All fallible operations return [`Error`] (which is `Send + Sync + 'static`, so
+`?` works with `anyhow`, `eyre`, etc.). Printing an error includes the statement
+and SQL Server's message; structured accessors let you handle specific failures
+without parsing text:
 
 ```rust,no_run
 use tdsql::{Client, Error};
@@ -381,102 +343,77 @@ use tdsql::{Client, Error};
 match client.query_one("SELECT name FROM users WHERE id = @P1", &[&7i32]).await {
     Ok(row) => println!("{}", row.get::<String, _>("name")),
     Err(Error::UnexpectedRowCount { found }) => eprintln!("expected 1 row, got {found}"),
-    Err(Error::ColumnNotFound(col)) => eprintln!("no column {col}"),
-    Err(e) => eprintln!("query failed: {e}"),
-}
-# }
-```
-
-When the server rejects a statement, the error's message names the statement
-and repeats what the server said, so printing it is usually all you need. The
-same details are available as fields, for handling a specific server error
-without parsing the message:
-
-```rust,no_run
-# use tdsql::Client;
-# async fn f(client: &mut Client) {
-if let Err(e) = client.execute("INSERT INTO users (id) VALUES (@P1)", &[&7i32]).await {
-    eprintln!("{} failed", e.statement().unwrap_or("statement"));
-    if let (Some(code), Some(message)) = (e.code(), e.server_message()) {
-        eprintln!("  server said {code}: {message} (line {})", e.line().unwrap_or(0));
-    }
-    if e.is_deadlock() {
-        // Deadlock victim (error 1205): the transaction is gone, retry it.
-    }
-    if e.is_connection_lost() {
-        // The connection is gone: open a new one.
+    Err(e) if e.is_deadlock() => { /* error 1205: retry the transaction */ }
+    Err(e) if e.is_connection_lost() => { /* open a new connection */ }
+    Err(e) => {
+        if let (Some(code), Some(msg)) = (e.code(), e.server_message()) {
+            eprintln!("SQL Server error {code}: {msg}");
+        } else {
+            eprintln!("query failed: {e}");
+        }
     }
 }
 # }
 ```
-
-`Error` is `Send + Sync + 'static`, so `?` works with `anyhow`, `eyre` and
-similar crates.
 
 ## Blocking client
 
-If your program isn't async, turn on the `blocking` feature:
+For synchronous programs, enable the `blocking` feature:
 
 ```toml
 [dependencies]
-tdsql = { version = "0.8.0", features = ["blocking"] }
+tdsql = { version = "1.0.0", features = ["blocking"] }
 ```
 
-`tdsql::blocking::Client` is the async client without the `async` and `.await`.
-Typed rows, `Command`, transactions, savepoints and the `Executor` trait all work
-the same way, and `Row`, `DataSet` and `Error` are shared between the two.
+`tdsql::blocking::Client` has the same API without `async`/`.await` (and shares
+`Row`, `DataSet`, `Command`, and `Error`):
 
 ```rust,no_run
 use tdsql::blocking::Client;
-use tdsql::Config;
 
 fn main() -> tdsql::Result<()> {
-    let mut client = Client::connect(
-        &Config::new()
-            .host("localhost")
-            .database("master")
-            .auth("sa", "YourStrong!Passw0rd")
-            .trust_cert(),
+    let mut client = Client::connect_str(
+        "Server=localhost;Database=master;User Id=sa;\
+         Password=YourStrong!Passw0rd;TrustServerCertificate=true",
     )?;
 
-    let row = client.query_one("SELECT @P1 AS n", &[&42i32])?;
-    let n: i32 = row.get("n");
+    let n: i32 = client.query_scalar("SELECT @P1", &[&42i32])?;
 
     let mut tx = client.transaction()?;
-    tx.execute("INSERT INTO orders (id) VALUES (@P1)", &[&1i32])?;
+    tx.execute("INSERT INTO orders (id) VALUES (@P1)", &[&n])?;
     tx.commit()?;
 
     Ok(())
 }
 ```
 
-Each blocking client runs its own small runtime, so don't use one from async
-code. In async code, use `tdsql::Client`.
+Each blocking client owns a small Tokio runtime, so don't use it from async
+code—use `tdsql::Client` there instead.
 
 ## Types
 
-SQL Server types read as and bind from the Rust types you would expect: the
-integer types, `f64`, `bool`, `String`, `Vec<u8>`, `rust_decimal::Decimal`,
-`uuid::Uuid` and the `chrono` date and time types. Import those three crates
-through `tdsql` so the versions always match:
+SQL Server types map to standard Rust types (`u8`, `i16`, `i32`, `i64`, `f32`,
+`f64`, `bool`, `String`, `Vec<u8>`) plus `rust_decimal::Decimal`, `uuid::Uuid`,
+and `jiff` date/time types. Import those three crates through `tdsql` so
+versions always match:
 
 ```rust
-use tdsql::chrono::Utc;
-use tdsql::uuid::Uuid;
+use tdsql::jiff::Timestamp;
 use tdsql::rust_decimal::Decimal;
+use tdsql::uuid::Uuid;
 ```
 
-The full mapping, and how time zones, `datetime` columns and `NULL` parameters
-are handled, is in [docs/types.md].
+See [docs/types.md] for the full type table, time zones, legacy `datetime`
+columns, `NULL` binding, and query-plan tips.
 
 ## Learn more
 
-- [`examples/`] has runnable programs: a basic query, a stored procedure, a
-  transaction and the blocking client.
-- [docs/types.md] covers the type mapping in detail.
-- [docs/how-it-works.md] explains what happens on the connection: cancellation,
-  streaming, rollback on drop, batches and the blocking runtime.
-- [docs.rs/tdsql](https://docs.rs/tdsql) has the API reference.
+- [`examples/`] — runnable examples (basic queries, stored procedures,
+  transactions, blocking client)
+- [docs/types.md] — full type mapping and SQL Server type quirks
+- [docs/how-it-works.md] — connection lifecycle, streaming, cancellation,
+  rollback-on-drop, and blocking runtime rules
+- [docs.rs/tdsql](https://docs.rs/tdsql) — full API reference
 
 ## License
 

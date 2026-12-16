@@ -3046,10 +3046,10 @@
   }
  },
  "ostrium-labs/loams": {
-  "rel_ver": "v0.1.0-preview.1",
-  "rel_pub": "2026-10-12",
-  "rel_days": 65,
-  "rel_n90": 1,
+  "rel_ver": "v0.1.4",
+  "rel_pub": "2026-10-30",
+  "rel_days": 47,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -3064,13 +3064,65 @@
    "Python": 3,
    "Kotlin": 2
   },
-  "enriched_at": "20261013",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "release": "20261013",
+   "release": "20261216",
    "security": "20261013",
    "contrib": "20261013",
-   "lang": "20261013"
-  }
+   "lang": "20261013",
+   "commit": "20261216"
+  },
+  "commit_90d": 5677,
+  "commit_7d": 18,
+  "etag": {
+   "release": "W/\"5c0cca68106b1f295ade2cb807a94d39d4d0e6e163fa8e5eecbe4a30b2d0ce35\""
+  },
+  "rel_dates": [
+   "2026-10-30",
+   "2026-10-29",
+   "2026-10-26",
+   "2026-10-22",
+   "2026-10-19",
+   "2026-10-15",
+   "2026-10-12"
+  ],
+  "rel_notes": [
+   {
+    "t": "v0.1.4",
+    "d": "2026-10-30",
+    "n": "- **A Redis-gateway data fix (preview `--module resp`):** a collection emptied and re-created in one transaction reused the old version, sharing its members, and GC could later drop its data. Only `MULTI` could reach it (#1643).\n- **Postgres 18 is still beta, and still only gates.** New projects stay on 16 or 17. pg-control gains a majors API, and the `postgres-control` profile carries the pageserver's upcalls.\n- take `compose.yaml` and `loams-postgres-dev/` from the 0.1.4 bundle (they add the one-shot `pg-"
+   },
+   {
+    "t": "v0.1.3",
+    "d": "2026-10-29",
+    "n": "- **Postgres 18: the beta has started.** This covers gates and checks only. New projects still get 16 or 17.\nThere are no migrations and no third-party pin changes. PD, TiKV and TiDB stay on v8.5.8. Loams Postgres, chDB and Grafeo stay on 0.1.2's pins. `migrate` creates one reserved system stream, `_system/_meter`; this is idempotent. Expected downtime is about 5 minutes, excluding image pulls.\n- Airflow and DBOS run on Loams Postgres.\n- usage metering, with entitlement gates at House, Postgres and streams;"
+   },
+   {
+    "t": "v0.1.2",
+    "d": "2026-10-26",
+    "n": "No migrations and no third-party pin changes: PD, TiKV and TiDB stay on v8.5.8, and Loams Postgres, chDB and Grafeo stay on 0.1.1's pins. Expected downtime is about 5 minutes, excluding image pulls.\n- **Durable on TiKV** (`LOAMS_DURABLE_STORE=tikv://…`) runs the Resonate fork's TiKV store, with 0.1.1's keyspace layout unchanged. Durable on SQLite, the default, is unchanged.\n- **Loams House** (chDB) takes more of Langfuse's and SigNoz's schemas and queries on lake tables. The Rust House engine's crates are"
+   },
+   {
+    "t": "v0.1.1",
+    "d": "2026-10-22",
+    "n": "**0.1.1 changes the default stack; reinstall.** Start from `loams-compose-0.1.1.tar.gz` with a fresh `.env`. A 0.1.0 stack can keep its data instead: add `COMPOSE_PROFILES=tikv,rustfs` to its `.env`, then `loams upgrade --to 0.1.1` (a snapshot first; `loams upgrade rollback` restores it; `--keep-writes` back to 0.1.0 is refused, D1343). See [docs/release/upgrades.md](https://github.com/ostrium-labs/loams/blob/v0.1.1/docs/release/upgrades.md).\n- **Elasticsearch and Mastra compatibility:** `_cat/indices`, `_s"
+   },
+   {
+    "t": "v0.1.0",
+    "d": "2026-10-19",
+    "n": "> The server stack itself (Postgres, the images in this release) runs as Linux containers;"
+   },
+   {
+    "t": "v0.1.0-preview.2",
+    "d": "2026-10-15",
+    "n": "> The server stack itself (Postgres, the images in this release) runs as Linux containers;"
+   },
+   {
+    "t": "v0.1.0-preview.1",
+    "d": "2026-10-12",
+    "n": "Loams 0.1.0-preview.1 (preview). Run it yourself with Docker Compose: see deploy/release/README.md in the attached bundle.\n\nImages (linux/amd64, linux/arm64; provenance and SBOM attested, verify with `gh attestation verify oci://<image> -R ostrium-labs/loams`):\n- `ghcr.io/ostrium-labs/loams:0.1.0-preview.1` (also `:preview`)\n- `ghcr.io/ostrium-labs/loams-fabric:0.1.0-preview.1` (also `:preview`)\n- `ghcr.io/ostrium-labs/loams-agentd:0.1.0-preview.1` (also `:preview`)\n\n\n## Loams Desktop (Linux, preview)\n\nUnsi"
+   }
+  ]
  },
  "nevindra/nilo": {
   "rel_ver": "v0.8.0",
@@ -3730,10 +3782,10 @@
   "rel_n90": 0
  },
  "cobyerickson24/tidbyt-snow-report": {
-  "commit_90d": 21,
+  "commit_90d": 23,
   "commit_7d": 0,
   "etag": {
-   "release": "\"acec523abce1ac347e465cf752d80a74e9c490682534df54b0026a5574ced08d\"",
+   "release": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\"",
    "security": "\"acec523abce1ac347e465cf752d80a74e9c490682534df54b0026a5574ced08d\""
   },
   "rel_ver": null,
@@ -3748,10 +3800,10 @@
    "Starlark": 95,
    "Shell": 5
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"

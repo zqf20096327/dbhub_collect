@@ -27,6 +27,11 @@ ClickHouse tool responses are JSON-encoded strings. Integers outside
 values in JavaScript clients. This applies to query rows and integer table metadata. Safe-range
 integers and booleans keep their JSON types.
 
+MCP clients see `list_databases` and `list_tables` marked read-only. `run_query` also
+advertises read-only access unless `CLICKHOUSE_ALLOW_WRITE_ACCESS=true` at startup.
+With writes enabled, it advertises possible destructive changes even when
+`CLICKHOUSE_ALLOW_DROP` is false. These hints describe the tools. ClickHouse settings and grants enforce access.
+
 * `run_query`
   * Execute SQL queries on your ClickHouse cluster.
   * Input: `query` (string): The SQL query to execute.
@@ -118,8 +123,7 @@ they match the declared ClickHouse type:
   decimals can also be passed as strings with the corresponding ClickHouse type.
 - Bind vectors as one array, for example `{vector:Array(Float32)}` with
   `"params": {"vector": [0.25, 0.5, 0.75]}`.
-- Nulls inside arrays depend on the installed driver. They work with
-  clickhouse-connect 1.8.0 but fail with the supported minimum 1.0.0.
+- Arrays can contain `null` when the element type is nullable, for example `Array(Nullable(UInt32))`.
 - JSON lists and objects cannot bind to ClickHouse `Tuple` and `Map` types.
 
 Missing values and incompatible types return query errors. With non-empty `params`,
@@ -177,6 +181,7 @@ Neither statement runs the query body, but analysis is not always free: `DESCRIB
 
 * `run_chdb_select_query`
   * Execute SQL queries using [chDB](https://github.com/chdb-io/chdb)'s embedded ClickHouse engine.
+  * This tool accepts writes and advertises possible destructive changes regardless of the ClickHouse write and DROP flags.
   * Input: `query` (string): The SQL query to execute.
   * Integers outside `[-9007199254740991, 9007199254740991]` are returned as decimal strings.
   * Query data directly from various sources (files, URLs, databases) without ETL processes.
@@ -199,6 +204,20 @@ curl http://localhost:8000/health
 ```
 
 ## Security
+
+### ClickHouse tool errors
+
+By default, ClickHouse SQL errors keep the code, message, and symbolic name, such as
+`UNKNOWN_DATABASE`. The driver omits the backend URL and the trailing server version.
+The message itself can still contain query values, user names, or endpoints.
+
+Connection failures such as a refused connection or a TLS handshake failure return
+`Error executing HTTP request`. The cause and any connection hints are in the MCP server log.
+Server-side connection logs include the host, port, user, and server version.
+
+Trusted middleware can restore full SQL error text for a request by setting
+`{"show_clickhouse_errors": True}` in `CLIENT_CONFIG_OVERRIDES_KEY`. A forwarded DSN
+with `show_clickhouse_errors=true` in its query string also restores full text.
 
 ### Authentication for HTTP/SSE Transports
 
@@ -252,6 +271,13 @@ Startup fails if none of these are configured for HTTP/SSE transports.
 
 For production deployments with identity providers (Azure Entra, Google, GitHub, WorkOS, etc.), delegate authentication to [FastMCP's built-in auth providers](https://gofastmcp.com/servers/auth) instead of using a static token. Set `FASTMCP_SERVER_AUTH` to the **full class path** of a FastMCP auth provider, along with the provider-specific `FASTMCP_SERVER_AUTH_*` variables, and leave `CLICKHOUSE_MCP_AUTH_TOKEN` unset.
 
+FastMCP 4.2 requires Python 3.11 or later. On Python 3.11 and later, mcp-clickhouse
+requires FastMCP 4.2.4 or later, which has the OAuth proxy fix. Python 3.10 installs stay
+on FastMCP 4.1.x, which lacks it. If your HTTP or SSE server uses an OAuth proxy
+provider (`AzureProvider`, `GoogleProvider`, `GitHubProvider`, `DiscordProvider`,
+`WorkOSProvider`, `Auth0Provider`, `AWSCognitoProvider`, or `OCIProvider`), use Python
+3.11 or later. See [GHSA-78c8-3jhx-5mg7](https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-78c8-3jhx-5mg7).
+
 Example (Azure Entra):
 
 ```bash
@@ -287,6 +313,10 @@ mcp-clickhouse also configures `fastmcp.server.auth.providers.azure.AzureJWTVeri
 from the `FASTMCP_SERVER_AUTH_AZUREJWT_` prefix. FastMCP 2 had no environment contract
 for this verifier. A `TENANT_ID` of `common`, `organizations`, or `consumers` skips the
 issuer check, so tokens issued for the app by any Entra tenant are accepted.
+In FastMCP 4.2.5 and later, `AzureProvider` also skips the issuer check when
+`FASTMCP_SERVER_AUTH_AZURE_TENANT_ID` is `common`, `organizations`, or `consumers`.
+It still checks the signing key, app audience, and required scopes. Use a concrete
+tenant ID to restrict tokens to one tenant.
 
 mcp-clickhouse also configures `fastmcp.server.auth.providers.keycloak.KeycloakAuthProvider`
 from the `FASTMCP_SERVER_AUTH_KEYCLOAK_` prefix. FastMCP 2 had no Keycloak provider.
@@ -756,14 +786,14 @@ parameters cannot set these keys, and a DSN cannot select the chdb backend. Use 
 top-level `host`, `port`, `username`, `password`, `database`, and `secure` overrides to change
 the connection. A forwarded DSN does not replace populated base connection fields or select
 TLS. It can fill empty fields and supply supported query parameters such as `query_limit`.
-`secure` and `verify` overrides accept booleans or the strings `true` and `false`.
-`verify` also accepts `proxy`, which behaves as
-`tls_mode: proxy` when `tls_mode` is unset and therefore uses Basic authentication with the
-environment password. A `secure` override selects the matching `https` or `http` interface and
-does not change the port. An explicit `interface` override must be `http` or `https` and agree
-with `secure`. After merging overrides, default and `mutual` client certificate modes omit the
-password. `proxy` and `strict` modes use Basic authentication with the environment password
-unless the override supplies its own credentials.
+`secure` and `verify` overrides accept booleans or the same true and false spellings as
+`CLICKHOUSE_SECURE` and `CLICKHOUSE_VERIFY`. Strings are trimmed and case-insensitive.
+`verify` also accepts `proxy`, which keeps certificate verification enabled and selects
+`tls_mode: proxy` when `tls_mode` is unset. A `secure` override selects the matching
+`https` or `http` interface and does not change the port. An explicit `interface` override
+must be `http` or `https` and agree with `secure`. After merging overrides, mutual TLS mode
+with a client certificate omits the password. `proxy` and `strict` modes use Basic
+authentication with the environment password unless the override supplies its own credentials.
 
 Treat these overrides as trusted middleware input. Middleware must authenticate and authorize
 request-derived values before setting them. Use `serializable=False` so FastMCP keeps the
@@ -849,20 +879,21 @@ Configuration is split into **independent** groups. Mixing them up is a common c
 #### ClickHouse database connection
 
 These variables configure the [clickhouse-connect](https://clickhouse.com/docs/en/integrations/python) HTTP client and the behavior of ClickHouse-backed tools such as `run_query`, `list_databases`, and `list_tables`.
-mcp-clickhouse requires clickhouse-connect 1.x, starting with 1.0.0.
+mcp-clickhouse requires clickhouse-connect 1.x, starting with 1.7.0.
 
 ##### Required Variables
 
 * `CLICKHOUSE_HOST`: The hostname of your ClickHouse server (database endpoint, not the MCP server bind address)
 * `CLICKHOUSE_USER`: The username for **ClickHouse** authentication
 * `CLICKHOUSE_PASSWORD`: The password for **ClickHouse** authentication
-  * Required unless `CLICKHOUSE_CLIENT_CERT` uses the default or `"mutual"` TLS mode
-  * In default or `"mutual"` mode, certificate authentication is used and the password is not sent
+  * Required unless `CLICKHOUSE_CLIENT_CERT` uses `"mutual"` TLS mode. Mutual mode uses certificate authentication and omits the password.
 
 > [!CAUTION]
 > It is important to treat your MCP database user as you would any external client connecting to your database, granting only the minimum necessary privileges required for its operation. The use of default or administrative users should be strictly avoided at all times.
 
 ##### Optional Variables
+
+`CLICKHOUSE_SECURE` and `CLICKHOUSE_VERIFY` both accept `1`, `on`, `true`, `y`, and `yes` for true, and `0`, `off`, `false`, `n`, and `no` for false. Values are trimmed and case-insensitive. Blank values are treated as unset. `CLICKHOUSE_VERIFY` also accepts `proxy`. Invalid values cause a startup error when ClickHouse is enabled.
 
 * `CLICKHOUSE_PORT`: HTTP interface port of your ClickHouse server
   * Default: `8443` if `CLICKHOUSE_SECURE=true`, `8123` if `CLICKHOUSE_SECURE=false`
@@ -883,6 +914,7 @@ mcp-clickhouse requires clickhouse-connect 1.x, starting with 1.0.0.
 * `CLICKHOUSE_VERIFY`: Enable/disable SSL certificate verification for the **ClickHouse** HTTPS connection
   * Default: `"true"`
   * Set to `"false"` to disable certificate verification (not recommended for production)
+  * Set to `"proxy"` to keep certificate verification enabled and select proxy TLS mode when `CLICKHOUSE_TLS_MODE` is unset.
   * TLS certificates: The package uses your operating system trust store via `truststore.inject_into_ssl()` at startup. Python's default SSL handling is used if injection is disabled with `MCP_CLICKHOUSE_TRUSTSTORE_DISABLE=1` or fails.
 * `MCP_CLICKHOUSE_TRUSTSTORE_DISABLE`: Disable the process-wide operating system trust store integration for TLS
   * Default: unset (trust store integration is enabled)
@@ -891,7 +923,7 @@ mcp-clickhouse requires clickhouse-connect 1.x, starting with 1.0.0.
 * `CLICKHOUSE_CA_CERT`: Path to a PEM CA certificate bundle for the **ClickHouse** HTTPS connection
   * Default: None (uses the operating system trust store unless truststore injection is disabled or fails)
   * Use this by itself when a ClickHouse server or private proxy presents a certificate signed by a private CA. This changes server certificate verification and does not enable client certificate authentication.
-  * Requires `CLICKHOUSE_SECURE=true` and `CLICKHOUSE_VERIFY=true`
+  * Requires `CLICKHOUSE_SECURE=true` and either `CLICKHOUSE_VERIFY=true` or `CLICKHOUSE_VERIFY=proxy`.
 * `CLICKHOUSE_CLIENT_CERT`: Path to a PEM client certificate for the **ClickHouse** HTTPS connection
   * Default: None
   * The file may also contain the private key. Otherwise set `CLICKHOUSE_CLIENT_CERT_KEY`.
@@ -901,13 +933,13 @@ mcp-clickhouse requires clickhouse-connect 1.x, starting with 1.0.0.
   * Optional when the private key is included in the client certificate file
   * Cannot be used without `CLICKHOUSE_CLIENT_CERT`
 * `CLICKHOUSE_TLS_MODE`: How clickhouse-connect uses `CLICKHOUSE_CLIENT_CERT`
-  * Default: None, which behaves as `"mutual"` when a client certificate is set
+  * If unset with a client certificate, the mode defaults to `"mutual"`, or to `"proxy"` with `CLICKHOUSE_VERIFY=proxy`.
   * `"mutual"`: Use the client certificate for ClickHouse X.509 user authentication. `CLICKHOUSE_PASSWORD` is optional and is not sent.
   * `"proxy"`: Present the client certificate to a TLS-terminating proxy, then use ClickHouse Basic authentication. `CLICKHOUSE_PASSWORD` is required.
   * `"strict"`: Present the client certificate because the ClickHouse server requires one at the TLS layer, then use ClickHouse Basic authentication. `CLICKHOUSE_PASSWORD` is required. This mode does not strengthen server certificate verification. `CLICKHOUSE_VERIFY` controls that verification.
   * clickhouse-connect treats `"proxy"` and `"strict"` identically. The two names document intent.
   * Values are trimmed and case-insensitive. A blank value is treated as unset. Other values are rejected before a ClickHouse client is created, on the first ClickHouse tool call or `/health` probe.
-  * Requires `CLICKHOUSE_CLIENT_CERT`. All client certificate options require `CLICKHOUSE_SECURE=true`.
+  * Setting `CLICKHOUSE_TLS_MODE` explicitly requires `CLICKHOUSE_CLIENT_CERT`. All client certificate options require `CLICKHOUSE_SECURE=true`.
 * `CLICKHOUSE_SERVER_HOST_NAME`: Server hostname for SNI override and certificate validation on the **ClickHouse** connection
   * Default: None (uses the connection hostname)
   * This is useful when connecting through proxies or load balancers where the certificate hostname differs from the connection hostname. When set, this hostname will be used for both SNI (Server Name Indication) during the TLS handshake and for certificate hostname validation.
@@ -1157,7 +1189,7 @@ CLICKHOUSE_SECURE=true
 CLICKHOUSE_CLIENT_CERT=/run/secrets/clickhouse-client.pem
 CLICKHOUSE_CLIENT_CERT_KEY=/run/secrets/clickhouse-client-key.pem
 # CLICKHOUSE_CA_CERT=/run/secrets/clickhouse-ca.pem  # Only for a private server CA
-# CLICKHOUSE_TLS_MODE=mutual  # Optional. This is the default with a client certificate.
+# CLICKHOUSE_TLS_MODE=mutual  # Default with a client certificate unless CLICKHOUSE_VERIFY=proxy.
 ```
 
 For a client certificate required by a strict TLS server while ClickHouse uses Basic

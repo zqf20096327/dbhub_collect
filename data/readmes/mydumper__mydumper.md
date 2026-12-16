@@ -122,6 +122,14 @@ sync_binlog = 0
 innodb_flush_log_at_trx_commit = 0
 ```
 
+### Binary log during restore
+
+By default myloader runs `SET SESSION SQL_LOG_BIN = 0`, so the restore is not written to the binary log. `--enable-binlog` (or `enable-binlog` in the `[myloader]` section) changes this, and overrides any `SQL_LOG_BIN` in `[myloader_session_variables]`:
+
+- `--enable-binlog=0`: `SET SESSION SQL_LOG_BIN = 0`.
+- `--enable-binlog` or `--enable-binlog=1`: myloader leaves `SQL_LOG_BIN` as it is, so no privilege is needed to change it, as on RDS. It stops when `@@SESSION.SQL_LOG_BIN` is 0, because the restore would not be written to the binary log.
+- `--enable-binlog=2`: `SET SESSION SQL_LOG_BIN = 1`, whatever `@@SESSION.SQL_LOG_BIN` is. This needs the privilege to change `SQL_LOG_BIN`.
+
 For Aurora/MySQL 5.7 restores where `SET SESSION SQL_LOG_BIN = 0` is rejected, use:
 
 ```bash
@@ -225,6 +233,32 @@ limit = 10000
 [`myd_test`.`t`]
 columns_on_select=qty,price+20
 columns_on_insert=qty,price
+```
+
+`engine` sets the storage engine myloader creates the table with, replacing the
+one in the schema file (also on its partitions), or adding it when the schema
+file has none, as when the backup was taken with `ANSI` in `sql_mode`:
+```bash
+[`db`.`table`]
+engine = RocksDB
+```
+A table without an engine in its schema file and without `engine` is created
+with the `default_storage_engine` of `[myloader_session_variables]`, else of
+`[myloader_global_variables]`, else of the server. That engine decides, like
+the one in the schema file, whether `--optimize-keys` creates the indexes after
+loading the data (`--optimize-keys-engines`, compared case-insensitively).
+
+`split-partitions` dumps the partitions of the table in separate files, like
+`--split-partitions`, and `split-partitions = 0` turns the global option off
+for the table. `partition_regex` dumps only the partitions whose name matches
+it, with or without `split-partitions`. The global `--partition-regex` requires
+`--split-partitions`, and a table's `partition_regex` replaces it:
+```bash
+[`db`.``]
+split-partitions = 1
+
+[`db`.`table`]
+partition_regex = (p1|p3)
 ```
 
 IMPORTANT: when using options that don't require an argument like: --no-data or --events, you need to set any value to those variables which will always indicate: TRUE/ON/ENABLE. It is a MISCONCEPTION if you think that adding `--no-data=0` will export data:

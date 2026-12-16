@@ -1908,10 +1908,10 @@
   "enriched_at": "20260928"
  },
  "TencentCloud/octop-harness": {
-  "rel_ver": "v1.0.11",
-  "rel_pub": "2026-11-17",
-  "rel_days": 29,
-  "rel_n90": 12,
+  "rel_ver": "v1.0.15",
+  "rel_pub": "2026-12-09",
+  "rel_days": 7,
+  "rel_n90": 16,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1925,17 +1925,21 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261128",
-  "commit_90d": 208,
+  "enriched_at": "20261216",
+  "commit_90d": 233,
   "commit_7d": 0,
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261125"
+   "commit": "20261216",
+   "release": "20261216"
   },
   "etag": {
-   "release": "W/\"fe01ff0fbe5b88313eeae55055b63405a552940199a5731b9757f25854875977\""
+   "release": "W/\"16a8d579feaf6e49bbf8fd66483fa3a9caeef54a018b7879b93f62ad9d21a76f\""
   },
   "rel_dates": [
+   "2026-12-09",
+   "2026-12-02",
+   "2026-11-26",
+   "2026-11-26",
    "2026-11-17",
    "2026-11-15",
    "2026-11-10",
@@ -1950,6 +1954,26 @@
    "2026-09-24"
   ],
   "rel_notes": [
+   {
+    "t": "v1.0.15",
+    "d": "2026-12-09",
+    "n": "- CubeSandbox 将上传文件和命令生成的文件放入同一访客工作区，归档时可一并收集。\n* fix(cubesandbox): resolve BackendWorkspace paths under sandbox_workspace_dir by @liukewia in https://github.com/TencentCloud/octop-harness/pull/360\n* fix: keep CubeSandbox files and commands inside the guest workspace by @jubaoliang in https://github.com/TencentCloud/octop-harness/pull/363"
+   },
+   {
+    "t": "v1.0.14",
+    "d": "2026-12-02",
+    "n": "### 新增\n\n- 新增腾讯云 TokenHub 媒体生成服务，支持 3D 生成。\n- MCP 工具可按连接器分组，并支持通过连接器元数据设置工具描述前缀。\n\n### 修复\n\n- 修复 OpenAI SDK 3.x 下创建 OpenAI 兼容模型时出现的 `Invalid timeout` 错误，保留既有连接、读取、写入和连接池超时设置（#336）。\n- 更新 Kimi 搜索接口，支持显式选择服务区域。\n- 插件重载、卸载或加载失败时清理子模块缓存，避免继续使用旧代码"
+   },
+   {
+    "t": "v1.0.13",
+    "d": "2026-11-26",
+    "n": "- 修复事件循环退出时同步关闭 SQLite checkpointer 可能触发的后台线程异常。\n* fix: filter raw memory images and prevent SQLite shutdown races by @Bosheng0422 in https://github.com/TencentCloud/octop-harness/pull/291"
+   },
+   {
+    "t": "v1.0.12",
+    "d": "2026-11-26",
+    "n": "* feat: add CubeSandbox backend and workspace recovery by @liukewia in https://github.com/TencentCloud/octop-harness/pull/300\n- 新增 CubeSandbox 后端及工作区恢复能力，支持远程命令、虚拟文件系统和沙箱复用。\n- SQLite checkpoint 数据库损坏时，中止裁剪与 vacuum，避免继续破坏数据。\n* fix(memory): abort checkpoint pruning and vacuum when SQLite store is corrupted by @Bosheng0422 in https://github.com/TencentCloud/octop-harness/pull/306"
+   },
    {
     "t": "v1.0.11",
     "d": "2026-11-17",
@@ -1979,26 +2003,6 @@
     "t": "v1.0.6",
     "d": "2026-11-01",
     "n": "### 新增\n\n- 回复和可见思考固定使用配置的语言，并排在工作区记忆之后。\n\n### 修复\n\n- 经 `call_deferred_tool` 调用的可用核心工具会直接执行；已禁用的工具仍然不可用。\n- 记忆模型因 temperature 被拒绝时，省略 temperature 再试一次（TencentCloud/Octop#835）。\n- 压缩摘要只发送更短的历史；仍然放不下时才用占位内容。\n- 只有文件名的 glob 必须带路径。\n- LLM HTTP 调用带有显式超时，上游挂起不会"
-   },
-   {
-    "t": "v1.0.5",
-    "d": "2026-10-24",
-    "n": "### 新增\n\n- 可选网页搜索：you.com、腾讯元宝 SearchPro、DeepSeek Search。\n- 新增 `ManagedMCPClient`，支持持久 MCP 会话。\n- 刷新腾讯云 HAI 预设，DeepSeek Flash 标为多模态。\n\n### 修复\n\n- MCP 工具失败改为工具错误结果，本轮继续，并保留参数 schema。\n- HITL 恢复时保留请求身份、工具选择和语言。\n- 决策筛选保留发文件、浏览和截图工具。\n- 提前结束 agent 流时关闭内层生成器，避免 ContextVar 报错。\n- "
-   },
-   {
-    "t": "v1.0.4",
-    "d": "2026-10-16",
-    "n": "### 新增\n\n- 插件系统支持 channel 类型：插件可注册通道实现及展示元数据，宿主按注册所有权收集；同类型冲突时保留先注册的通道。\n- 可选决策模型在主模型开口前筛选技能、工具和队友；决策调用失败时保留完整目录。后续轮次打分时带上最近对话，状态预算溢出时仍保留最新消息。\n- `USER.md` 与 `MEMORY.md` 由用户手动维护，文件工具禁止 Agent 写入；首次引导只引导用户填写档案。两"
-   },
-   {
-    "t": "v1.0.3",
-    "d": "2026-10-14",
-    "n": "### 新增\n\n- `MemoryMiddleware.pause_background` 支持宿主按专家暂停并排空后台记忆任务，供备份恢复使用。\n- 记忆辅助调用使用独立 SDK 实例控制重试次数与退避；回退时重新计算目标模型参数，不携带首选模型的厂商扩展，避免影响主聊天（TencentCloud/Octop#1360）。\n- 记忆辅助调用可配置客户端兜底 `memory_aux_max_tokens`（提炼预算仍走 `memory_extract_max_tokens`），以及 OpenAI 兼容端点的 `memory_aux_extra_b"
-   },
-   {
-    "t": "v1.0.2",
-    "d": "2026-10-10",
-    "n": "* fix(backends): first-party S3 and Postgres 0.7 workspaces by @jubaoliang in https://github.com/TencentCloud/octop-harness/pull/39"
    }
   ]
  },
@@ -3330,6 +3334,59 @@
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"
+  }
+ },
+ "RknMgacEvmUm1125/tikv-percolator-async-6": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "etag": {
+   "release": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\"",
+   "security": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null,
+  "lang": {},
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
+ },
+ "sam-xp/tidb-render-api": {
+  "commit_90d": 14,
+  "commit_7d": 10,
+  "etag": {
+   "release": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\"",
+   "security": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 59,
+   "JavaScript": 41
+  },
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
   }
  }
 }

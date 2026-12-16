@@ -86,6 +86,7 @@ is covered under [Installation](#installation).
 | Vertical scaling (CPU / memory) | ✅ | Per-component `resources` |
 | Custom configuration | ✅ | Inline TOML `config` per component |
 | Scheduling policy | ✅ | Per-component `schedulingPolicy` (node selector, affinity, tolerations, topology spread, scheduler) |
+| Pod disruption budgets | ✅ | Multi-replica components allow one voluntary pod eviction at a time; single-replica components remain drainable |
 | Version upgrades | ✅ | Change the version bundle; the operator rolls PD → TiFlash → TiKV → TiDB. TiProxy has its own version line. Downgrades are rejected |
 | Monitoring | ✅ | Metrics of PD, TiKV, TiDB, TiFlash and TiProxy sent to the `MonitoringDestination`s in `spec.monitoring.destinations` (see [Monitoring](#monitoring)) |
 | TLS | ✅ | mTLS between components and TLS for MySQL clients (preferred or required), with certificates from cert-manager, your own CA or the provider (see [Security](#security)) |
@@ -194,6 +195,14 @@ The chart is self-contained:
   [Validation](#validation). The chart generates the webhook's serving certificate and keeps it
   across upgrades; set `admission.certManager.enabled=true` to have cert-manager issue it, or
   supply one through `admission.certs`.
+- **Its pods meet the restricted Pod Security Standard and OpenShift's `restricted-v2` SCC**: no
+  fixed UIDs or GIDs, and seccomp `RuntimeDefault`. The CRD hook's `kubectl` image runs as root,
+  so outside OpenShift the hook runs as UID 65534; on OpenShift the SCC picks the UID. The chart
+  detects OpenShift from the `security.openshift.io/v1` API, so pass
+  `--api-versions security.openshift.io/v1/SecurityContextConstraints` to `helm template`.
+  On OpenShift the provider also moves TiDB's slow log to an `emptyDir` with TiDB Operator's
+  `slowLog` sidecar, because TiDB can't write it to `/` as a non-root UID; TiDB then rejects
+  `log.slow-query-file` in the component `config`.
 
 Upgrade and uninstall:
 
@@ -549,6 +558,17 @@ one click in any namespace:
 | `tidb-dev` | 1 | 1 | 1 | — | — | A laptop or CI: the smallest cluster that runs (about 6 GiB) |
 | `tidb-standard` | 3 | 3 | 2 | — | 2 | A highly available transactional database |
 | `tidb-analytics` | 3 | 3 | 2 | 2 | 2 | Transactions plus analytics on the same data |
+
+The `standard` and `analytics` presets spread stateful replicas across nodes and prefer separate
+zones. New Instances enable PD's `region`, `zone` and `host` location labels; TiDB Operator copies
+the corresponding node labels onto TiKV stores, so PD can place Region replicas across failure
+domains. Existing Instances keep their prior PD configuration. Hand-written Instances can choose
+the same placement through `spec.components.<name>.schedulingPolicy`, and can override PD's
+`location-labels` config.
+
+When a component has more than one replica, the provider creates a `PodDisruptionBudget` allowing
+one voluntary eviction at a time. Removing the component or scaling it to one replica removes the
+budget so node drains can still progress.
 
 `tidb-dev` has no redundancy and sets PD's `max-replicas` to `1`, so PD stops trying to place
 three copies of the data on its single TiKV node. To try TiFlash on it, add a `tiflash`

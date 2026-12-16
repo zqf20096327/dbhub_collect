@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/Jevoel16/Hati/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Jevoel16/Hati/ci.yml?branch=main&label=CI&style=flat" alt="CI status"></a>
-  <img src="https://img.shields.io/badge/version-1.1.0-blue?style=flat" alt="Version 1.1.0">
+  <img src="https://img.shields.io/badge/version-1.2.0-blue?style=flat" alt="Version 1.2.0">
   <img src="https://img.shields.io/badge/platform-web-lightgrey?style=flat" alt="Platform: web">
   <img src="https://img.shields.io/badge/React-19-blue?style=flat" alt="React 19">
 </p>
@@ -56,9 +56,10 @@ Hati (Filipino for "to split") is for housemates, project groups and friends who
 - Recorded payments that adjust everyone's balance once the receiver confirms them: the payer gives the GCash, Maya or bank reference number, and cash is marked paid by the person who got it
 - Spending summary by category and by month, and any month downloaded as a CSV expense report
 - Sign-in with Google or GitHub; the first sign-in asks for a username and a password, and every password field has a Show button
+- Account deletion from the account page, which erases your personal data and leaves your past expenses in each group as Deleted user
 - A short guided tour for first-time users (start a group, add an expense, read balances, settle up) that can be skipped or replayed from the account page
 - A layout that uses the full width on desktop and phones, a system, light or dark theme switch and full keyboard access
-- Landing page with How it works, Features and Questions pages linked from its footer
+- Landing page with How it works, Features, Questions, Accessibility and Privacy pages linked from its footer
 
 ## Tech Stack
 

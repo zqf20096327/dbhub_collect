@@ -14,12 +14,14 @@
 
 Cada integrante es **dueño de un módulo independiente** (su propia app de Django). Integra2 califica tu módulo de forma individual con base en tus commits dentro de su carpeta.
 
+Escribe cada integrante como en la lista oficial: **apellido paterno, apellido materno y nombres**, en ese orden (ej. `PEREZ LOPEZ JUAN CARLOS`).
+
 | Integrante | GitHub | Módulo | Carpeta | Dispositivo |
 |---|---|---|---|---|
-| (nombre) | @usuario | QR · registro por escaneo | `mod_qr/` | Lector QR USB / cámara |
-| (nombre) | @usuario | Cámara · evidencia fotográfica | `mod_camara/` | Webcam / celular |
-| (nombre) | @usuario | Impresión · etiquetas y tickets | `mod_impresion/` | Impresora térmica o de hoja |
-| (nombre o «compartido») | @usuario | Análisis · instrumento y tablero | `mod_analisis/` | — |
+| APELLIDO PATERNO MATERNO NOMBRES | @usuario | QR · registro por escaneo | `mod_qr/` | Lector QR USB / cámara |
+| APELLIDO PATERNO MATERNO NOMBRES | @usuario | Cámara · evidencia fotográfica | `mod_camara/` | Webcam / celular |
+| APELLIDO PATERNO MATERNO NOMBRES | @usuario | Impresión · etiquetas y tickets | `mod_impresion/` | Impresora térmica o de hoja |
+| APELLIDO PATERNO MATERNO NOMBRES (o «compartido») | @usuario | Análisis · instrumento y tablero | `mod_analisis/` | — |
 
 El **núcleo** (`nucleo/`: modelo `Elemento` con su folio y la bitácora `EventoDispositivo`) es lo único compartido; cámbialo sólo de acuerdo con todo el equipo.
 

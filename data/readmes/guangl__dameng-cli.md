@@ -1,210 +1,211 @@
-# dameng-cli
+# 达梦数据库 Rust 插件管理器
 
-[![CI](https://github.com/guangl/dameng-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/guangl/dameng-cli/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[文档首页](https://guangl.github.io/dameng-cli/) · [更新日志](CHANGELOG.md) · [版本发布](https://github.com/guangl/dameng-cli/releases)
 
-面向达梦（Dameng）数据库工具的 **Rust 插件宿主**。命令名为 `dm`。
-
-宿主只负责插件安装、发现、执行和卸载；所有数据库功能由独立 Rust 插件提供，宿主自身不包含数据库驱动、连接配置或具体数据库操作。
-当前仓库通过 git submodule 固定两个独立插件仓库的提交：`plugins/ssh` 管理 SSH 服务器连接，`plugins/db` 管理达梦数据库连接配置（`test`/`exec` 的驱动实现待接入）。
-这是独立社区项目，与达梦官方无隶属关系。
-
-## 快速开始
-
-### 安装 `dm`
-
-Linux x86_64/ARM64/ARMv7、macOS（Apple Silicon 与 Intel）可以从最新 GitHub Release 远程安装：
+用 `dm` 可以按用途找到达梦数据库工具，安装后直接运行。在 Apple 芯片 Mac 或 x86_64、ARM64 的 GNU/Linux 上，运行以下命令下载、校验并安装管理器。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/guangl/dameng-cli/main/scripts/install.sh | sh
+installer=$(curl -fsSL https://guangl.github.io/dameng-cli/install.sh) && sh -c "$installer"
 ```
 
-指定版本或安装目录：
+安装成功后，在当前终端载入安装目录，再安装并运行 SQL 日志插件。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/guangl/dameng-cli/main/scripts/install.sh | DM_INSTALL_DIR="$HOME/bin" sh -s -- v0.3.0
-```
-
-已下载源码时，使用本地安装脚本（需要当前稳定版 Rust / Cargo）：
-
-```sh
-./scripts/install-local.sh
-```
-
-两个脚本默认安装到 `$HOME/.local/bin/dm`，可通过 `DM_INSTALL_DIR` 修改。远程脚本会下载与 Release 一起发布的 SHA-256 文件并在安装前校验。Windows 请下载 Release 中的 zip，或执行 `cargo install --path . --locked`。
-
-官方安装脚本会一并安装内置插件：远程脚本按 Release 插件清单安装并记录持久的发布来源，因此 `dm update ssh`、`dm update db` 可直接检查和升级；本地脚本从检出目录安装，也可直接更新。此前由旧脚本从临时目录安装的插件需重新运行新版安装脚本一次，以刷新更新来源。`dm self-update` 只更新宿主；`cargo install --path .` 或 Windows zip 安装的宿主不带插件。详见 [CLI 参考](docs/cli.md)。
-
-### 安装插件
-
-可安装的内置插件与外部兼容工具见 [插件列表](docs/plugin-catalog.md)，包含用途、来源、安装命令和兼容限制。
-
-远程安装插件需要 Git 和 curl；本地安装使用预编译插件目录，不需要 Rust/Cargo。用仓库自带的 hello 示例走一遍完整流程（示例 crate 要先构建，包目录里必须有编译好的 `dm-hello`）：
-
-```sh
-cargo build --release --locked -p dm-plugin-hello
-package=$(mktemp -d)
-cp examples/hello/dm-plugin.toml target/release/dm-hello "$package/"
-dm install "$package"
-dm list
-dm hello --help
-dm hello "hello dameng"
-dm doctor
-dm uninstall hello
-```
-
-`dm install` 只安装预编译插件：本地目录需包含 `dm-<name>` 二进制和 `dm-plugin.toml`；GitHub HTTPS 来源会下载该仓库 Release 中与本机 target 匹配的 `dm-<name>` 二进制。没有可用预编译产物时直接报错，不再回退源码编译。插件 Release 应同时发布 `dm-<name>-<target>` 和同名 `.sha256` 文件；缺少 SHA-256 侧车时宿主会提示并信任 HTTPS 传输。
-
-兼容 `guangl/dm-database-sqllog2db` 的 v3.0.1：优先下载标准插件文件；缺少时下载同平台的 `sqllog2db-<target>` 独立命令，安装后通过 `dm sqllog2db ...` 调用。此旧版本保留独立命令的帮助文本和配置行为，不提供 SDK 插件入口；其他仓库和版本仍要求标准插件产物。
-
-```sh
-dm install https://github.com/guangl/dm-database-sqllog2db.git
+export PATH="$HOME/.cargo/bin:$PATH"
+dm install sqllog2db
 dm sqllog2db --help
 ```
 
-## 命令
+在 **Windows x64 的 PowerShell 7** 中，选择包含 `dm-x86_64-pc-windows-msvc.exe` 的 Release。安装脚本会校验 SHA-256，并将 `dm.exe` 安装到当前用户的 `.cargo\bin` 目录。
 
-| 命令 | 作用 |
+```powershell
+$installer = Invoke-RestMethod https://guangl.github.io/dameng-cli/install.ps1
+& ([scriptblock]::Create($installer))
+dm.exe --version
+dm.exe list
+```
+
+v0.2.3 及更早的 Release 没有 Windows 发行文件。从当前源码安装见[安装指南](docs/install.md#windows-x64-powershell-7)，Tab 补全见[PowerShell 7 命令说明](docs/commands.md#powershell-7)。
+
+运行 `dm search` 可查看可安装的插件，`dm list` 可查看本机安装的插件 ID、版本和来源。使用 Cargo 的用户也可以运行 `cargo install dameng-cli --locked` 安装管理器。
+
+| 使用场景 | 文档 |
 | --- | --- |
-| `dm install ./path/to/plugin [--replace] [--check]` | 从包含预编译二进制和清单的本地目录安装；`--replace` 允许替换同名已安装插件；`--check`（别名 `--dry-run`）只报告将要安装的内容，不写入任何文件 |
-| `dm install https://github.com/OWNER/REPO.git --rev v1.2.0` | 从 GitHub Release 安装固定版本的预编译插件；加 `--check` 可先预演 |
-| `dm --version` / `dm -V` | 输出宿主版本，无需加载配置 |
-| `dm list [--json]` | 以带边框表格列出已安装插件的 Name、Version、Description、Source、Revision 与 Installed At；`--json` 输出机器可读 JSON |
-| `dm info <name> [--json]` | 查看来源、revision、校验和，以及该插件自己的 config/data/cache 目录 |
-| `dm <name> [args...]` | 执行插件，原样转发后续参数，包括 `--help` |
-| `dm update <name>` / `dm update --all` | 下载、校验并原子替换插件，失败时保留旧版本 |
-| `dm update [--json]` | 并行检查插件是否有新版本 |
-| `dm doctor [--repair]` | 检查或修复 SQLite、插件目录、残留事务与孤立配置/数据/缓存目录 |
-| `dm uninstall <name> [--purge] [--yes]` | 默认保留配置、连接与缓存；`--purge` 清空数据，需确认或显式 `--yes` |
-| `dm ssh add/edit/list/remove/test/connect` | 由 `plugins/ssh` 插件提供的 SSH 服务器管理；配置写入插件自身的 `data/ssh/servers.sqlite3`，`add` 在终端下省略任意字段时逐项交互式输入，密码/口令隐藏回显；`list [--json]` 输出带边框表格或 JSON，从不回显秘密；插件自己的默认值写在 `config/ssh/config.toml`（`[defaults]`、`[test]`）。SSH 使用内置 Rust 库，无需额外安装客户端；`add` 自动测试连通性与认证，失败不保存或覆盖配置 |
-| `dm ssh export/import` | 导出或迁移 SSH 服务器配置；普通导出不带密码与私钥口令，需要携带时使用口令加密导出 |
-| `dm db add/edit/list/remove/test/exec` | 由 `plugins/db` 插件提供的达梦数据库连接管理；连接写入插件自身的 `data/db/connections.sqlite3`，密码用本机 AES-GCM 密钥加密，`add` 在终端下省略任意字段时逐项交互式输入，`list [--json]` 输出带边框表格或 JSON；插件自己的默认值写在 `config/db/config.toml`（`[defaults]` 的 port/username/driver/schema 与 `[connect]` 的 timeout/probe）。`test`（探测语句）与 `exec`（输出制表符分隔的结果集）的命令与接口已就位，但驱动仍是占位实现，当前会明确报错 |
-| `dm db export/import` | 导出或迁移连接配置；普通导出不带密码，需要携带密码时使用口令加密导出 |
-| `dm self-update [--check] [--version X.Y.Z] [--force] [--target TARGET]` | 校验 GitHub Release SHA-256 后原子升级宿主；`--force` 允许重装或降级，`--target` 覆盖产物目标 |
-| `dm completions <shell>` | 动态补全宿主、已安装插件、插件子命令、选项、文件路径和连接名称 |
-| `dm config init/show/path` | 创建配置示例、查看有效值与来源、定位配置文件 |
-| `dm doctor <plugin> [--json]` | 检查插件环境；内置插件也支持 `dm ssh doctor`、`dm db doctor` |
-| `dm --help` / `dm --version` | 宿主帮助和版本 |
+| 下载、校验和安装 dm | [安装管理器](docs/install.md) |
+| 从零编写、验证和升级一个 Rust 插件 | [在线开发文档](https://guangl.github.io/dameng-cli/guide.html) · [仓库内阅读](docs/guide.md) |
+| 查找命令、参数、默认行为和退出码 | [dm 命令参考](docs/commands.md) |
+| 按退出码或终端报错查找解决步骤 | [退出码与报错排查](docs/errors.md) |
+| 为独立 Rust 插件编写使用说明 | [log-levels 命令与参数示例](examples/log-levels/README.md) |
+| 建立 GitHub 仓库、验证 PR、发布二进制和升级 | [GitHub 仓库与发布流程](docs/github.md) |
 
-`dm update` 默认只检查可用版本，`dm update --json` 输出机器可读结果；指定插件名或 `--all` 才执行升级。安装时自动完成清单、可执行文件和下载校验，无需单独运行校验命令。安装前可用 `dm install <source> --check` 预演：它按安装流程解析来源、校验清单、安装冲突与预编译产物（远程来源同样会下载并校验 SHA-256），但不运行 hook、不写插件目录和 SQLite，可在 CI 里判断某个包能否安装。
+## zsh 补全
 
-完整参数、JSON 输出、环境变量和退出行为见 [CLI 参考](docs/cli.md)。
+在 zsh 已运行 `compinit` 后加载补全。要在新终端中使用，可将这一行放进 `~/.zshrc` 的补全初始化之后。
 
-同名插件默认拒绝直接覆盖：`dm update <name>` 按已记录来源原子升级，`dm install <source> --replace` 用当前包替换同名插件，两者都保留插件的 config/data/cache。`dm uninstall` 默认保留这些目录并登记保留状态，`dm doctor --repair` 不会清除主动保留的数据；`dm uninstall <name> --purge` 才彻底清空。插件自己的 `add` 遇到同名连接也默认拒绝覆盖，修改使用 `edit`，重新录入使用 `add --replace`。
+```zsh
+source <(DM_COMPLETE=zsh dm)
+```
 
-插件可以在 `dm-plugin.toml` 的 `[hooks]` 中声明 `pre_install`、`post_install`、`pre_uninstall` 和 `post_uninstall`。hook 必须是插件根目录内的相对可执行文件，并以对应的包目录或安装目录作为工作目录运行；它们与插件进程一样拥有当前用户权限，只应安装可信来源的插件。异常中断留下的安装或卸载事务可由 `dm doctor --repair` 协调恢复。
+输入 `dm install ` 后按 Tab 可选目录中的完整插件 ID，输入短名前缀也可补全。输入 `dm `、`dm rollback ` 或 `dm rename ` 后按 Tab 可选本机执行名，包括自己设置的别名。
 
-## 数据目录
+## 安装插件
 
-按以下优先级选择目录：
+第一次使用可以运行 `dm search` 查看插件目录，或用 `dm search 日志`、`dm search 升级 参数` 按用途查找。搜索使用随管理器发布的本地目录，未安装的条目显示 Release 安装命令，已安装的条目显示本机执行名和帮助命令。直接输入 `dm` 也能看到首个插件的安装示例。源码安装示例见 `dm help install`。
 
-- `DM_PLUGIN_HOME`：自定义目录，相对路径按当前工作目录解析。
-- Windows：`%LOCALAPPDATA%\dm`。
-- Linux / macOS：`$HOME/.config/dm`。
-
-该目录内的 `store.sqlite3` 保存插件清单、来源、Git revision 和 SHA-256。可选的 `config.toml` 只保存**宿主**设置，按用途分成 `[log]`、`[update]`、`[output]`、`[plugin]` 四张表，分别对应日志级别、目录与每日大小上限，自更新仓库与产物目标、进度条开关、额外继承给插件的环境变量；优先级为 命令行 > 环境变量 > 配置文件 > 默认值。**插件由各自的目录配置**：`<name>/config/config.toml`（插件自定义格式，宿主不读写），路径可用 `dm info <name>` 查看。插件也不得在这个 `store.sqlite3` 中建表：需要 SQLite 的插件在自己的 `data/` 下新建数据库文件（内置 db 的 `connections.sqlite3`、ssh 的 `servers.sqlite3`），`dm doctor` 会把宿主库中的非宿主表报为问题。模板见 [examples/config.toml](examples/config.toml)，复制到该目录即可生效。`plugins/` 保存可执行文件；每个插件的数据按插件名分组放在 `<name>/{config,data,cache}`（早期版本的 `config/<name>` 等目录会在插件运行时自动迁移过去）。诊断日志按本机日期写入 `logs/dm-YYYY-MM-DD.log`，保留当天及前 29 天；每个文件默认不超过 5 MiB，满额时淘汰旧内容并保留新日志。`[log] directory` / `DM_LOG_DIR` 设置目录，`[log] max_size_mb` / `DM_LOG_MAX_SIZE_MB` 设置大小上限，可用 `DM_LOG` 调整级别（`off`/`error`/`warn`/`info`/`debug`/`trace`，默认 `info`；设为 `off` 时不创建日志文件）；写入失败时静默跳过诊断日志，不回退到终端。stdout 始终保留给命令结果与 JSON，stderr 只保留进度条、插件输出和用户可见的 `错误`/`详情`/`提示`。使用自己的真实插件仓库地址：
+**从 GitHub 源码安装**需要 GitHub 仓库包含可由 Cargo 安装的 Rust 二进制 crate，以及本机 Rust 工具链。把下面的 `OWNER/REPO` 换成插件仓库，也支持完整的 GitHub HTTPS 地址。
 
 ```sh
-dm install https://github.com/YOUR_ORG/dm-backup.git --rev v1.2.0
+dm install --github OWNER/REPO
+dm install --github OWNER/REPO --rev COMMIT --package PACKAGE --bin BINARY
 ```
 
-仓库根目录必须包含插件 crate、`Cargo.lock` 和 `dm-plugin.toml`；示例地址不是已发布的插件。生产环境推荐通过 `--rev` 固定 tag 或完整 commit。
+管理器调用 `cargo install --git` 编译，读取生成程序的插件信息，再将程序保存到插件目录。`--rev` 可固定提交。有多个包或程序目标时，用 `--package` 和 `--bin` 选择。
 
-宿主 Release 资产附带 SHA-256 校验文件。`dm self-update` 下载并校验 SHA-256 后原子替换宿主；`scripts/install.sh` 同样校验 SHA-256。安装脚本支持 `DM_INSTALL_TARGET` 覆盖产物目标（如 `x86_64-unknown-linux-musl`）。
+**从可执行文件安装**只需提供本平台的插件程序。管理器复制程序，安装后可以移动原始文件。以下示例从仓库根目录运行，可验证完整流程。
 
-## Rust 插件开发
-
-插件依赖本仓库的 `dm-plugin-sdk`，实现 `Plugin` trait，通过 `dm_plugin_sdk::run` 启动。宿主与插件使用独立进程和版本化能力协议通信，无 Rust 动态库 ABI 依赖。SDK Context 提供独立的配置、数据和缓存目录。宿主默认清理进程环境；插件必须在清单的 `environment` 中明确声明需要继承的变量。
-
-```rust
-use dm_plugin_sdk::{Context, Plugin, PluginResult};
-
-struct MyTool;
-impl Plugin for MyTool {
-    fn run(&self, context: Context) -> PluginResult {
-        println!("Received {} arguments", context.args.len());
-        Ok(0)
-    }
-}
-
-fn main() {
-    dm_plugin_sdk::run(MyTool);
-}
+```sh
+cargo build --release --manifest-path examples/log-levels/Cargo.toml
+dm install examples/log-levels/target/release/log-levels
+dm list
+dm show log-levels
+dm upgrade log-levels
+dm remove log-levels
 ```
 
-见 [插件开发网站](https://guangl.github.io/dameng-cli/)、[开发文档源码](docs/plugin-development/README.md)、[插件开发协议](docs/plugins.md)、[CLI 参考](docs/cli.md)、[架构说明](docs/architecture.md) 和可运行的 [hello 示例](examples/hello)。SDK 目前随仓库提供，尚未宣称发布到 crates.io。
+插件 ID 统一为 `@作者名/插件名`，由插件的 TOML 或 JSON 元数据声明。`show`、`upgrade`、`rollback`、`rename` 和 `remove` 都接受本机执行名，重名时可用完整 ID 选择插件。执行时用插件声明的命令，例如 `dm log-levels sample.log`。可选元数据字段 `command` 指定命令名，省略时取 ID 中斜杠后的部分。`dm list` 会列出命令名。多个插件使用同一个执行名时，每次调用都会列出冲突的完整 ID 并退出。例如两个插件都叫 `scan`，可以运行 `dm rename @bob/scanner scan-b`，再分别用 `dm scan` 和 `dm scan-b` 执行。安装时也可直接指定 `dm install @bob/scanner --as scan-b`。手动设置的别名受保护，其他插件不能占用该别名。`--github` 和 `--release` 的参数仍是 GitHub 仓库地址。
 
-## 开发与仓库维护
+旧安装记录和 v1 清单会自动补全 ID。GitHub 来源采用小写仓库所有者，本地来源采用 `@local`，插件名保留原 ID（包括已有的 `dm-`）。运行 `dm list` 可查看迁移结果。已有插件的钩子继续使用原数据目录。管理器兼容 v1 至 v3 清单。导出时保留本地执行名，离线包中每个插件的相对路径为 `plugins/@作者名/插件名`。
 
-从要修改的功能找到代码：
+安装时可加 `--replace` 替换同一 ID 的已有程序。编译或元数据校验失败时原版本仍可使用。安装期间会执行仓库的 Cargo 构建代码和插件的元数据命令，请选择信任的来源。
 
-| 任务 | 位置 |
+插件可通过现有的 `--dameng-plugin-info` 接口声明配置项和安装、升级、移除的前后钩子。`dm show <ID>` 显示配置说明、默认值和已声明的钩子。加 `--format json` 可供脚本读取。元数据探测也接受 JSON。插件可以把 `dm-plugin.toml` 编进程序，离线安装仍只需分发二进制。见[插件开发指南](docs/guide.md#声明配置和生命周期钩子)。
+
+## Release、迁移与离线安装
+
+将下面的 `@author/plugin` 换成已发布当前平台兼容程序的插件 ID。
+
+```sh
+dm install @author/plugin
+dm show @author/plugin
+dm export plugins.toml
+dm restore plugins.toml
+```
+
+Release 安装会选择当前平台的预编译程序并校验 SHA-256。支持 `--tag` 的管理器可用 `dm install sqllog2db --tag v4.0.0` 安装已验证的版本，再用 `dm show sqllog2db` 核对 `release_tag`。省略标签时安装最新 Release。后续 `dm upgrade` 仍会跟踪最新 Release。清单记录每个插件的来源、版本、已安装程序的摘要，以及 Git 提交和构建选项。恢复时按清单中记录的提交或标签安装。
+
+要在没有网络和 Rust 工具链的同平台机器上安装，先运行 `dm export --bundle dm-kit`，复制整个目录，在目标机器运行 `./dm-kit/dm install --offline dm-kit`。从 Mac 为 Linux 准备单个插件可用 `dm download --release OWNER/REPO --target x86_64-unknown-linux-gnu --output plugin-linux`。校验和管理器安装步骤见[离线安装指南](docs/install.md#离线安装)。
+
+在 Mac 上为离线 Linux 服务器准备管理器和多个 Release 插件，可运行：
+
+```sh
+dm export --bundle linux-kit --target x86_64-unknown-linux-gnu --plugin @example/log-lines
+```
+
+将示例 ID 换成实际发布的插件。把目录复制到服务器，进入目录，运行 `sha256sum -c SHA256SUMS` 和 `./dm install --offline .`。目标机保留 Release 来源，联网后仍可用 `dm update` 检查更新。
+
+## 检查和升级
+
+命令用法参照 [Homebrew 手册](https://docs.brew.sh/Manpage)。
+
+```sh
+dm upgrade -n              # 预览哪些插件可升级
+dm upgrade                 # 升级全部有更新的插件
+dm upgrade log-levels      # 仅升级指定插件
+```
+
+需要立即刷新所有来源时，运行 `dm update`。`update`（别名 `up`）将可用版本或 Git 提交号写入插件目录的 DuckDB 数据库。已安装的程序在 `upgrade` 时替换。直接执行 `upgrade` 时，缺少索引或索引已满 24 小时的来源会自动刷新。来源检查最多 8 个并发，等待远端响应期间释放目录锁。固定提交会跳过。管理器自身按[安装指南](docs/install.md)下载并替换新版，或用 Cargo 重新安装。
+
+| 安装来源 | 更新依据 |
 | --- | --- |
-| 宿主命令与提示 | `src/cli/` |
-| 插件安装、更新、恢复 | `src/infrastructure/store/` |
-| 宿主设置、自更新 | `src/infrastructure/config/`、`self_update/` |
-| 插件协议与清单 | `crates/dm-plugin-sdk/`、`src/plugin/` |
-| 数据库、SSH 功能 | `plugins/db/`、`plugins/ssh/` |
-| 宿主内部工具（编码、有界读取、子进程、并发、交互、补全） | `src/support/` |
+| GitHub Release | 跟踪仓库的 latest Release，升级下载索引中记录的标签。 |
+| GitHub 默认分支 | 比较已安装的提交与远端 HEAD。升级时用原来的包和二进制目标编译指定提交。 |
+| GitHub 固定提交 | 保留 `--rev` 固定的版本。要换提交，使用 `install --github OWNER/REPO --rev COMMIT --replace`。 |
+| 本地可执行文件 | 读取原安装路径的插件 ID 和版本，按语义化版本比较，包含 `1`、`1.2` 这样的简写。将新版程序放回该路径即可检查和升级。 |
 
-两个插件使用相同的源码目录：`cli/` 处理命令，`domain/` 放业务行为，`storage/` 保存设置与记录，`transfer/` 处理导入导出，`ui/` 管理提示和渲染。现有公开 Rust 接口、配置文件和数据格式保持兼容。详细边界见[架构说明](docs/architecture.md)。每个 `.rs` 文件不超过 200 行，测试全部放在各 crate 的 `tests/` 下。
+旧 GitHub 安装记录可能缺少提交号，首次升级会重新编译并记录当前提交。如果旧记录未保存多目标仓库的构建选项，可通过 `install --replace` 重新指定。批量升级会逐个处理，单个失败后继续处理其余插件。提交前失败会保留原安装，后置钩子失败时新版已经生效。
 
-```sh
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets --locked -- -D warnings
-cargo test --workspace --locked
-cargo doc --workspace --no-deps --locked
-cargo llvm-cov --workspace --locked --fail-under-lines 95
-```
+### 回退一个插件
 
-行覆盖率要求不低于 95%，CI 与本地使用同一条 `cargo llvm-cov` 命令把关（需要 `cargo install cargo-llvm-cov` 和 `llvm-tools-preview` 组件）。
+`dm rollback @alice/tool` 可在离线环境中恢复上一次 `upgrade`、覆盖安装或替换恢复之前的程序、版本和安装来源。当前本地执行名会保留，下次检查更新时重新读取该来源。管理器只为每个插件保留一次回退机会，重复安装完全相同的来源与程序会保留原有的回退机会。上一版程序缺失、没有执行权限或会占用其他插件的别名时，回退会中止，当前版本和回退记录都会保留。卸载插件会同时清理回退副本。
 
-GitHub CI 覆盖 Linux、macOS、Windows、覆盖率和 GNU Linux glibc 2.28 兼容性。版本标签触发测试与宿主二进制打包，产物同时供安装脚本和 `dm self-update` 使用，详见 [发布说明](docs/releasing.md)。
+回退直接切换可执行文件，跳过生命周期钩子。插件配置、数据库和业务数据保持回退时的内容。如果新版曾迁移数据，请先按该插件的说明确认旧版兼容性或恢复备份。导出的清单与离线包仅包含当前版本。
 
-- [贡献指南](CONTRIBUTING.md)
-- [行为准则](CODE_OF_CONDUCT.md)
-- [安全报告](SECURITY.md)
-- [更新记录](CHANGELOG.md)
+## 配置和日志
 
-## License
+与 Neovim 的目录习惯一致，配置、用户数据和运行状态分别使用 XDG 的 config、data、state 根目录。运行 `dm config` 可查看本机的生效路径。下表是没有设置覆盖项时的 macOS 和 Linux 路径。
 
-[MIT](LICENSE)。插件可以独立选择许可证；分发者需自行满足各自依赖的许可要求。
+| 内容 | 位置 |
+| --- | --- |
+| 管理器配置 | `~/.config/dm-cli/config.toml` |
+| 已安装插件的可执行文件 | `~/.local/share/dm-cli/plugins/` |
+| 插件数据库与锁文件 | `~/.local/share/dm-cli/data/` |
+| 管理器操作日志 | `~/.local/state/dm-cli/dm-cli.log` |
 
-## 日常使用与补全
+管理器默认安装在 `~/.cargo/bin/dm`。各根目录可通过 `XDG_CONFIG_HOME`、`XDG_DATA_HOME` 和 `XDG_STATE_HOME` 调整。插件可以用 `dm config --path data` 获取有效数据目录，在其下以插件 ID 建子目录。例如，新安装的 `@guangl/log-levels` 可将数据保存在 `data/@guangl/log-levels/`。
+
+配置文件允许单独指定 `plugins_dir`（可执行文件所在目录）、`data_dir`（数据库和锁所在目录）及 `log.file`。相对路径以配置文件所在目录为基准。`[log]` 下的 `level` 默认为 `info`，记录命令结果、耗时（`elapsed_ms`）和插件变更。`warn` 记录警告和错误，`error` 仅记录错误，`off` 关闭文件日志。排查升级慢或失败时，可以只对这次运行启用 `debug`，查看检查了哪些来源、是否下载或编译插件。`trace` 还会记录读取元数据的程序路径。
 
 ```sh
-dm ssh add prod                     # 逐项输入，保存前确认
-dm ssh edit prod --port 2222        # 仅改端口，保留认证秘密
-dm ssh connect                     # 一个连接直接使用；多个连接可搜索选择
-dm ssh doctor                      # 本机工具、配置和私钥诊断
-dm db edit prod --clear-schema      # 显式清除 schema
-dm db config init                   # 创建插件配置示例，不覆盖已有文件
-dm config show --json               # 有效设置及 config/default/env 来源
+dm --log-level debug update
+tail -n 30 "$(dm --log-level off config --path log)"
 ```
-
-安装脚本会自动安装补全（`dm completions bash --install` / `dm completions zsh --install`，写入 bash-completion 与 zsh site-functions 的标准位置）；手动启用时 Bash 用 `source <(dm completions bash)`，Zsh 先运行 `autoload -Uz compinit; compinit` 再 `source <(dm completions zsh)`。第三方插件补全协议见 [使用体验与自动补全](docs/usability.md)。补全查询不创建日志、连接存储或机器密钥，不访问网络；旧插件未启用补全时不会被执行。
-
-更新检查默认最多并发 4 个任务，可通过 `[update] check_concurrency` / `DM_UPDATE_CHECK_CONCURRENCY` 调整为 1..16。Release 校验使用固定缓冲，配置、导入与 SQL 输入有大小上限，Git/下载辅助进程有输出限制和超时。详细边界见 [CLI 文档](docs/cli.md#内存与运行开销)。
-
-Linux GNU x86_64/ARM64/ARMv7 发布产物要求 glibc 2.28 或更新版本；x86_64 与 ARM64 的 musl 产物不依赖 glibc。Windows 提供 x86_64 与 ARM64 归档。源码构建要求 Rust 1.99.0 或更新版本，发布时使用 stable 工具链，并通过 glibc 符号与 Debian 10 启动检查。
-
-## 独立组件仓库
-
-SDK、db、ssh 和 hello 模板以 git submodule 固定提交。宿主自己的工具代码留在 `src/support/`，不再是独立仓库；内置插件各自维护自己的 `src/support/`，两边不共享。
 
 ```sh
-git clone --recurse-submodules https://github.com/guangl/dameng-cli.git
-# 已有检出：
-git submodule update --init --recursive
+dm config --path config
+dm config --path plugins
+dm config --path data
+dm config --path log
 ```
 
-| 目录 | 仓库 | 版本与发布 |
-| --- | --- | --- |
-| crates/dm-plugin-sdk | [dm-plugin-sdk](https://github.com/guangl/dm-plugin-sdk) | 独立 SDK 版本，配置 crates.io 发布流程 |
-| plugins/db | [dm-plugin-db](https://github.com/guangl/dm-plugin-db) | 独立插件版本与 GitHub Release |
-| plugins/ssh | [dm-plugin-ssh](https://github.com/guangl/dm-plugin-ssh) | 独立插件版本与 GitHub Release |
-| examples/hello | [dm-plugin-template](https://github.com/guangl/dm-plugin-template) | 点击 Use this template 创建新插件 |
+**已有安装。** 如果新版默认配置尚未建立、旧 `~/.config/dameng_cli/config.toml` 仍存在，管理器会继续使用旧配置。旧键 `plugin_dir` 指向原存储根，其中 `bin/` 存插件，`plugins.duckdb` 存索引。显式指定 `--home DIR` 或 `DAMENG_CLI_HOME` 可继续使用这种独立布局。迁移已安装插件时，应在管理器停止写入后一起复制数据库、它引用的程序和自定义配置，核对 `list`、`show` 的结果后再处理旧副本。打开旧库时，管理器按当前模式迁移已安装插件；历史内置目录项会被移除。
 
-主仓库保留 Cargo workspace 和集成检查。组件修改在各自仓库经 PR 合入后，再通过宿主 PR 更新固定提交；宿主与插件都不再跨仓库共享内部工具代码。宿主 Release 继续附带已验证提交的插件安装包，插件后续更新来源由发布的 SHA-256 校验来源清单指向各自仓库。发布流程的存在不表示已发布对应版本。
+## 用 DuckDB 查询插件
 
-详细步骤见 [组件开发与 submodule 更新](docs/components.md)。
+`dm config` 显示插件数据库的绝对路径。首次列出或管理插件时，程序会创建 `plugins.duckdb`，在同一个事务中迁入已有的 `catalog-v2.toml`。迁移保留旧文件作为备份；之后增删、升级和刷新索引均写入 DuckDB。可执行文件保存在 `dm config --path plugins` 指向的目录。
+
+`plugins` 表每个插件一行，主键是 `id`。可直接用 DuckDB CLI 打开默认位置：
+
+```sh
+duckdb -readonly "$(dm config --path data)/plugins.duckdb"
+```
+
+```sql
+SELECT id, name, version, origin, source FROM plugins ORDER BY origin, id;
+
+SELECT id, revision AS installed_commit, latest AS indexed_commit,
+       to_timestamp(checked_at) AS last_checked
+FROM plugins
+WHERE origin = 'github'
+ORDER BY id;
+```
+
+`origin` 可取 `github`、`release` 或 `file`。`release_tag` 保存已安装的 Release 标签。`api_version`、`description` 来自插件协议，`executable` 为管理器保存的文件名。`revision`、`package`、`bin` 记录 GitHub 构建选项。`latest` 保存已探测的 Git 提交号、Release 标签或本地版本号，`checked_at` 是 Unix 秒。缺省字段为 SQL NULL。
+
+只读查询可以共存。运行安装、移除或刷新等写入命令前，请先退出外部 DuckDB 会话，释放数据库文件锁。管理器自身用文件锁协调进程，探测插件和编译期间会释放数据库连接。默认发布构建内嵌 DuckDB，引擎随管理器安装；上述交互式 SQL 示例使用单独的 DuckDB CLI。
+
+旧自定义 SQL 定义保存在原 `catalog.toml`，如需继续使用，请将逻辑移入 Rust 程序再安装。
+
+## 源码目录
+
+| 目录 | 职责 |
+| --- | --- |
+| `src/cli/` | 命令参数、补全和子命令处理。新增子命令时，在 `args.rs` 声明参数，在 `commands/` 接入处理逻辑。 |
+| `src/plugins/` | 插件发现、安装、调用、生命周期钩子和升级。 |
+| `src/sources/` | 从 Git 仓库构建插件、从 GitHub Release 获取预编译包。扩展远程安装来源时，在这里实现获取逻辑。 |
+| `src/catalog/` | 插件元数据、DuckDB 表结构、迁移及查询。建表脚本位于 `schema.sql`。 |
+| `src/transfer/` | 插件导出、离线包清单和恢复。 |
+| `src/runtime/` | 配置、日志、错误诊断、文件校验及阻塞任务执行。 |
+
+## 测试与覆盖率
+
+运行 `cargo test --locked` 测试默认内嵌 DuckDB 的构建。CI 还会在 macOS 上使用动态库运行全套 Rust 测试，项目行覆盖率低于 95% 时检查失败并阻止发布。使用 rustup 和 Homebrew 时可在本机复现。
+
+```sh
+rustup component add llvm-tools-preview
+cargo install cargo-llvm-cov --version 0.8.7 --locked
+brew install duckdb
+export DUCKDB_LIB_DIR="$(brew --prefix duckdb)/lib"
+cargo llvm-cov --locked --no-default-features --summary-only --fail-under-lines 95
+```
+
+统计范围为当前平台编译的 Rust 代码。Shell 和 PowerShell 安装脚本由各自的平台测试验证。

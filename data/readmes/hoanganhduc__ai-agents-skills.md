@@ -281,8 +281,10 @@ the wildcard `complete-restore` profile, the exhaustive `workflow-artifacts`
 profile, the full portable runtime, exact target enforcement, and complete
 action enforcement. The command fails before writing if any requested agent
 home is absent or any requested action has an unresolved conflict. Explicit
-manifest-declared platform-inapplicable support files and Antigravity alias collisions with the
-managed skill surface are recorded as declared neutral exclusions:
+manifest-declared platform-inapplicable support files, Antigravity alias collisions with the
+managed skill surface, and the `scope-consent` block on CodeWhale when CodeWhale does not
+load `~/.codewhale/AGENTS.md` (missing, empty or a symlink) or on Copilot when
+`~/.copilot/copilot-instructions.md` is a symlink are recorded as declared neutral exclusions:
 
 ```bash
 export AAS_RESTORE_AGENTS="codex,claude,deepseek,codewhale,copilot,opencode,antigravity,grok,kimi,chatgpt-local-coder"
@@ -437,7 +439,10 @@ plugin/config scaffolds. Vendor-migrated homes use `~/.gemini/config/skills`
 and `~/.gemini/config/plugins`; settings remain in the legacy CLI home. Explicit `symlink`, `reference`, and `copy`
 modes select a strategy only for supported targets: Copilot blocks symlink
 mode, and OpenClaw blocks symlink and reference modes. Use `--skill` or `--skills` for
-narrow installs.
+narrow installs. Installing `scope-consent` also writes host ask rules for its
+seven action groups on Claude, Antigravity, Codex, Grok and CodeWhale; Kimi and
+OpenCode get a snippet to paste instead, which the `scope-consent-runtime` skill
+prints.
 
 ```bash
 make plan ARGS="--skill zotero"

@@ -110,12 +110,12 @@
   ]
  },
  "TencentCloud/CubeSandbox": {
-  "commit_7d": 0,
-  "commit_90d": 481,
-  "rel_ver": "v0.8.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 34,
-  "rel_n90": 15,
+  "commit_7d": 49,
+  "commit_90d": 551,
+  "rel_ver": "kernel-release-20261216-1",
+  "rel_pub": "2026-12-16",
+  "rel_days": 0,
+  "rel_n90": 23,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
@@ -126,7 +126,7 @@
    "GHSA-8frp-jfpv-5vhv(CVE-2026-120699,high)"
   ],
   "contrib_n": 101,
-  "enriched_at": "20261212",
+  "enriched_at": "20261216",
   "lang": {
    "Go": 32,
    "Rust": 26,
@@ -136,11 +136,51 @@
   },
   "dim_ts": {
    "lang": "20260929",
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261212"
   },
   "rel_notes": [
+   {
+    "t": "kernel-release-20261216-1",
+    "d": "2026-12-16",
+    "n": "Dedicated kernel assets release (BM + PVM guest + PVM host)."
+   },
+   {
+    "t": "v0.9.0",
+    "d": "2026-12-11",
+    "n": "- **Live Volume hot-attach and direct S3 reads**: Dynamically attach volumes to running sandboxes without restarting, allow SDKs to read volume files directly from object storage bypassing the control plane, and add a new NFS shared volume plugin.\n- **New Rust-based sandbox daemon `cube-envd`**: Community-built and fully E2B-protocol-compatible, integrated into base images and template build pipelines as an opt-in option.\n- **Kubernetes compute-node batched canary upgrades & Pod Network**: Standard Helm wor"
+   },
+   {
+    "t": "v0.9.0-rc3",
+    "d": "2026-12-10",
+    "n": "0.9.0-rc3"
+   },
+   {
+    "t": "v0.9.0-rc2",
+    "d": "2026-12-09",
+    "n": "v0.9.0-rc2"
+   },
+   {
+    "t": "v0.9.0-rc1",
+    "d": "2026-12-08",
+    "n": "v0.9.0-rc1"
+   },
+   {
+    "t": "kernel-release-20261208-1",
+    "d": "2026-12-08",
+    "n": "Dedicated kernel assets release (BM + PVM guest + PVM host)."
+   },
+   {
+    "t": "kernel-release-261207-1",
+    "d": "2026-12-07",
+    "n": "Dedicated kernel assets release (BM + PVM guest + PVM host)."
+   },
+   {
+    "t": "kernel-release-test-2575",
+    "d": "2026-12-07",
+    "n": "Test release for PR #2575. Not for production."
+   },
    {
     "t": "kernel-release-261116-test1",
     "d": "2026-11-16",
@@ -150,53 +190,21 @@
     "t": "v0.8.0",
     "d": "2026-11-12",
     "n": "- **New JuiceFS COW storage backend (preview)**: built on JuiceFS, it enables sharing templates across nodes, resuming a paused sandbox on a different node, and booting from a snapshot on a different node.\n- **New FS-only snapshot capability**: snapshot only the sandbox filesystem to cut storage costs.\n- **New sandbox restart policies**: automatically restart a sandbox when the service inside it crashes.\n- Built on JuiceFS, it enables sharing templates across nodes, resuming a paused sandbox on a different "
-   },
-   {
-    "t": "v0.8.0-rc4",
-    "d": "2026-11-12",
-    "n": "v0.8.0-rc4"
-   },
-   {
-    "t": "v0.8.0-rc1",
-    "d": "2026-11-10",
-    "n": "v0.8.0-rc1"
-   },
-   {
-    "t": "v0.7.3",
-    "d": "2026-10-12",
-    "n": "- S3lvol hot upgrade: the sandbox I/O pause during an upgrade drops sharply, from about 40 s to about 8 s (#1822).\n- Cross-node restore no longer copies the whole disk to the node. A restored sandbox lazy-loads on demand, and repeated data can be accelerated by the local cache (#1898).\n- Fixed paused sandboxes losing metadata (labels, template, specs, volume mounts) in Info queries, introduced in v0.7.0 (#1861).\nSandboxes can now be created with an E2B-compatible `mcp` parameter, which starts an MCP (Model "
-   },
-   {
-    "t": "v0.7.3-rc2",
-    "d": "2026-10-12",
-    "n": "v0.7.3-rc2"
-   },
-   {
-    "t": "v0.7.3-rc1",
-    "d": "2026-10-12",
-    "n": "v0.7.3-rc1"
-   },
-   {
-    "t": "kernel-release-261012-1",
-    "d": "2026-10-12",
-    "n": "Dedicated kernel assets release (BM + PVM guest + PVM host)."
-   },
-   {
-    "t": "v0.7.2",
-    "d": "2026-09-24",
-    "n": "- cube-node now runs on the host network by default in K8s deployments (#1815): recreating the cube-node Pod no longer destroys the network namespace, so the network of every sandbox on the node stays up. Switching an existing cluster requires draining compute nodes and explicit confirmation (`hostNetworkChangeAck`); fresh installs are unaffected.\n- Fixed an explicit timeout passed to Connect not taking effect for already-running sandboxes; a shorter timeout no longer shortens an existing longer deadline, a"
-   },
-   {
-    "t": "v0.7.2-rc3",
-    "d": "2026-09-24",
-    "n": "v0.7.2-rc3"
    }
   ],
   "etag": {
-   "release": "W/\"802100f3a5e9ba59c675a2141225f1efc27acf8214f6d21be15ea4770e1bdfb9\"",
+   "release": "W/\"e0b1e98e75dfc001ee8a6e95c952b8228024c222a24bd1c104cb6cf8a2729f90\"",
    "security": "W/\"eddfc28dcd2774f46d8161b487cd5e97031af517929226136a43a46ad9471838\""
   },
   "rel_dates": [
+   "2026-12-16",
+   "2026-12-11",
+   "2026-12-10",
+   "2026-12-09",
+   "2026-12-08",
+   "2026-12-08",
+   "2026-12-07",
+   "2026-12-07",
    "2026-11-12",
    "2026-11-12",
    "2026-11-12",
@@ -211,10 +219,7 @@
    "2026-09-24",
    "2026-09-23",
    "2026-09-21",
-   "2026-09-21",
-   "2026-09-11",
-   "2026-09-11",
-   "2026-09-09"
+   "2026-09-21"
   ]
  },
  "Donkie/Spoolman": {
@@ -761,12 +766,12 @@
   "enriched_at": "20260927"
  },
  "huaweicloud/terraform-provider-huaweicloud": {
-  "commit_90d": 103,
-  "commit_7d": 0,
-  "rel_ver": "v1.101.0",
-  "rel_pub": "2026-11-27",
-  "rel_days": 19,
-  "rel_n90": 5,
+  "commit_90d": 78,
+  "commit_7d": 9,
+  "rel_ver": "v1.102.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 3,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -779,23 +784,21 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128"
+   "commit": "20261216",
+   "release": "20261216"
   },
   "etag": {
-   "release": "W/\"931d57f3d89966da5a1d6a5221d7fe1bde4be7247626e17a80be7ebdd760afe0\""
+   "release": "W/\"ea8de7dba23455739cff34303d82e9f8f8cc8bc88fb852f23c418ad5a6ec8475\""
   },
   "rel_dates": [
+   "2026-12-13",
    "2026-11-27",
    "2026-10-27",
    "2026-10-22",
    "2026-10-19",
-   "2026-10-14",
-   "2026-09-11",
-   "2026-09-09",
-   "2026-09-01"
+   "2026-10-14"
   ]
  },
  "HariSekhon/HAProxy-configs": {
@@ -3728,10 +3731,10 @@
   "rel_n90": 0
  },
  "lucianferoiu/tidbit-review": {
-  "commit_90d": 9,
-  "commit_7d": 9,
+  "commit_90d": 29,
+  "commit_7d": 6,
   "etag": {
-   "release": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\"",
+   "release": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\"",
    "security": "\"08e19fa32bd07e0e5adffe718fa34cbdd090b7dbe6c6c0ef6fbd7f87436b9bad\""
   },
   "rel_ver": null,
@@ -3748,14 +3751,39 @@
    "JavaScript": 15,
    "CSS": 5
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261202",
    "contrib": "20261202",
    "lang": "20261202"
   },
   "rel_n90": 0
+ },
+ "andrejzapivaha-cloud/tidb-uploader": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "etag": {
+   "release": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\"",
+   "security": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\""
+  },
+  "rel_ver": null,
+  "rel_none": true,
+  "rel_dates": [],
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null,
+  "lang": {},
+  "enriched_at": "20261216",
+  "dim_ts": {
+   "commit": "20261216",
+   "release": "20261216",
+   "security": "20261216",
+   "contrib": "20261216",
+   "lang": "20261216"
+  }
  }
 }

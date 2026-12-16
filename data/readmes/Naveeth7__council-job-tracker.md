@@ -105,7 +105,7 @@ Edit `config/councils.csv` in GitHub or Excel (save as UTF-8 CSV). Columns:
 | --- | --- |
 | `name` | Registered council name; keep stable to preserve history |
 | `url` | HTTPS careers listing URL |
-| `adapter` | `myjobscotland`, `talentsoft`, `jobtrain`, `hireserve`, `itrent`, `oracle`, `wmjobs`, `greater`, `tribepad`, `jgp`, `bucks`, `ceredigion`, `cardiff`, `engageats`, `oleeo`, `castlepoint`, or `manual` |
+| `adapter` | `myjobscotland`, `talentsoft`, `jobtrain`, `hireserve`, `itrent`, `oracle`, `wmjobs`, `greater`, `tribepad`, `jgp`, `bucks`, `ceredigion`, `cardiff`, `engageats`, `oleeo`, `castlepoint`, `eploy`, `sap`, `devon`, `workday`, `ealing`, `haringey`, `hackney`, `middevon`, or `manual` |
 | `confirmed` | `true` only after verifying the council/link association |
 | `notes` | Internal source-review notes; not published in dashboard output |
 | `routes` | Routes recorded in the sponsor register |
@@ -180,3 +180,20 @@ Additional connectors cover Greater Jobs (Blackpool employer only), TribePad, JG
 Collection checks up to four independent recruitment hosts concurrently, keeping councils on the same host sequential. Jobs and coverage enter the saved report in configuration order, and only the main collector writes the TiDB state.
 
 Carmarthenshire uses Oleeo’s public candidate Atom feed (`/candidate/jobboard/vacancy/3/feed`). This is partial coverage: titles, short summaries and published dates are available, but full descriptions and application deadlines are not. Contract end dates are never used as application deadlines. The checker respects the provider’s ten-second crawl delay. Castle Point remains an access failure when its application server cannot be reached; a manual observation of no vacancies is not treated as an automated successful check.
+
+
+## December 2026 council expansion
+
+The next 50 councils (Cheshire East through Lincolnshire, preserving registry order) now have career links in `config/councils.csv`. A link is not a successful vacancy check: manual, blocked and partial sources remain visible in Council coverage. The daily schedule remains disabled; source updates and manual workflow dispatch can still publish a one-time refresh.
+
+Additional connectors read public Eploy search pages (including ASP.NET paging), SAP adverts, Hull Workday and DevonJobs. Keyword matching uses complete available advert text before publishing short excerpts. DevonJobs listings are filtered by the advertised organisation being Devon County Council. Shared council portals may advertise partner/school jobs, so check each advert's employer. Missing dates remain unavailable. No CAPTCHA, robots or access restrictions are bypassed.
+
+Independent recruitment hosts use eight workers; sources on the same host remain sequential. Collection is capped at 100 pages/1,000 jobs per source; incomplete totals, failed details or limits retain partial status. Historical vacancies are not treated as withdrawn following an incomplete check.
+
+## December 2026 expansion
+
+The following 50 registry entries, Liverpool through Nottingham City, now have careers sources, bringing the total to 131 linked councils. The daily schedule remains disabled. Updates are published only on relevant pushes or manual workflow dispatch.
+
+Ealing reads all external adverts from the public server-rendered search state, including records beyond the first visible page. Hackney and Mid Devon read published vacancy directories and full advert bodies. Haringey has a directory connector, but an unreadable robots response prevents a complete scan where observed. Eploy supports the Tower Hamlets /apply prefix. iTrent supports the public ETREC105 search landing page used by Redbridge. The Cannock-only employer filter stays restricted to its shared Stafford/Cannock host; Bromley and North Yorkshire collect their own portal adverts.
+
+Richmond and Wandsworth use one shared recruitment portal. Identical configured sources are fetched once per run. Public adverts are deduplicated by portal and vacancy URL and retain both council names for filtering and CSV export. No job history is removed by this publication deduplication.

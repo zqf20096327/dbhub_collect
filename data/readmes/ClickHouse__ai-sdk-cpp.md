@@ -249,13 +249,17 @@ int main() {
 }
 ```
 
-Requests are stateless (`store: false`), and the whole conversation is sent
-with every request. When a reasoning model calls tools, the API requires its
-`reasoning` items to be sent back with the tool results. They are returned in
-`GenerateResult::response_messages` as `ai::ProviderContentPart`s, which the
-multi-step loop (`max_steps > 1`) replays automatically, as do the next
-requests when you append `response_messages` to your conversation. Other
-providers ignore these parts. `system` becomes the `instructions` of the
+Requests are stateless, and the whole conversation is sent with every request.
+A request says `store: false` unless you set `GenerateOptions::store`. (A Chat
+Completions request says nothing about storing unless you set it.) When a
+reasoning model calls tools, the API requires its `reasoning` items to be sent
+back with the tool results, and a message has to come back with the `phase`
+the model gave it: without it a preamble before tool calls can be taken for
+the final answer. Both are returned in `GenerateResult::response_messages` as
+`ai::ProviderContentPart`s, which the multi-step loop (`max_steps > 1`)
+replays automatically, as do the next requests when you append
+`response_messages` to your conversation. Other providers ignore these parts.
+`system` becomes the `instructions` of the
 request, `max_tokens` becomes `max_output_tokens` (it counts reasoning tokens
 too), and `response_format` becomes `text.format`. The Responses API has no
 `frequency_penalty`, `presence_penalty`, or `seed`; they are ignored with a
@@ -442,6 +446,31 @@ int main() {
     return 0;
 }
 ```
+
+##### Bedrock with the Credentials of the Application
+
+An application that already has its own way to find the credentials of AWS
+(a credential chain of its own, a vault) gives them to the provider. The
+provider then never looks for credentials itself, and the credential chain
+of the AWS SDK is not linked into an application that creates its clients
+only this way:
+
+```cpp
+ai::bedrock::BedrockConfig config;
+config.region = "us-east-1";
+
+auto client = ai::bedrock::create_client(config, [&] {
+    // Called when the client is created and for every request: cache the
+    // credentials and renew them before they expire
+    const auto current = my_credentials.get();
+    return ai::bedrock::AwsCredentials{
+        current.access_key_id, current.secret_access_key,
+        current.session_token};
+});
+```
+
+A request is never sent unsigned: when the source has no access key,
+creating the client throws `ai::ConfigurationError`.
 
 ##### Bedrock Security Configuration
 

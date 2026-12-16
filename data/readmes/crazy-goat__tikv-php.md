@@ -43,7 +43,7 @@ Then require the package, using the constraint from
 [Which version to require](#which-version-to-require):
 
 ```bash
-composer require crazy-goat/tikv-client:~0.14.0
+composer require crazy-goat/tikv-client:~0.15.0
 ```
 
 The client speaks gRPC through the **`ext-grpc`** PHP extension, so the
@@ -137,7 +137,7 @@ covers where each transactional exception originates.
 The library is **pre-1.0**. It follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html), but before `1.0.0`
 a breaking change bumps the **minor** version — so a `0.x` release may break
-your code, and `0.14.0 → 0.15.0` is not a safe upgrade on its own.
+your code, and `0.15.0 → 0.16.0` is not a safe upgrade on its own.
 
 [`CHANGELOG.md`](CHANGELOG.md) marks every breaking change of the public API
 below with a **BREAKING** prefix and a migration note. A change that breaks a
@@ -146,23 +146,23 @@ migration note and needs no version bump of its own.
 
 ### Which version to require
 
-The current release is **v0.14.0**. Allow patch releases inside the current
+The current release is **v0.15.0**. Allow patch releases inside the current
 minor line only:
 
 ```json
 {
     "require": {
-        "crazy-goat/tikv-client": "~0.14.0"
+        "crazy-goat/tikv-client": "~0.15.0"
     }
 }
 ```
 
-That constraint resolves to `>=0.14.0 <0.15.0`, so it never pulls `0.15.0` — and
-therefore never pulls a breaking change. Use `"0.14.0"` instead when you want a
+That constraint resolves to `>=0.15.0 <0.16.0`, so it never pulls `0.16.0` — and
+therefore never pulls a breaking change. Use `"0.15.0"` instead when you want a
 reproducible build.
 
 Avoid the constraints that *do* admit the next minor: `^0`, `0.*`, `*` and
-`~0.14` all resolve to a range that includes `0.15.0` and every later release.
+`~0.15` all resolve to a range that includes `0.16.0` and every later release.
 
 The versions above follow the releases: every one of them is updated in the
 same pull request as the changelog section of the release, because the guard
@@ -228,7 +228,9 @@ of the contract.
   `RawKv\RawKvRangeOps`, `RawKv\SstIngestor`, `TxnKv\TxnReader`,
   `TxnKv\TwoPhaseCommitter`, `TxnKv\LockResolver`, `TxnKv\TransactionState`,
   `TxnKv\RollbackRegroupSignal`, `TxnKv\ResolvedTxnStatusCache`,
-  `TxnKv\ResolvedLockTracker`;
+  `TxnKv\ResolvedLockTracker`, `TxnKv\KeyErrorMapper`,
+  `TxnKv\KeyErrorOutcome`, `TxnKv\KeyErrorOutcomeKind`,
+  `TxnKv\KeyErrorProfile`;
 - `Retry\` — except `Retry\RetryBudgetExhaustedException` and
   `Retry\ErrorKind`, which the table above covers: `Retry\Backoff`,
   `Retry\BackoffType`, `Retry\ErrorClassifier`, `Retry\RetryBudget`,
@@ -493,7 +495,9 @@ transaction's internal retry loop, default
 `TiKvException -> RetryVerdict` handed to every transaction's retry loop),
 `gcSafePointValidation`,
 `replicaRead`, `tsoPoolSize` and `lockWaitTimeMs` (the client-wide default
-for the pessimistic-lock wait). The per-transaction options (`pessimistic`,
+for the pessimistic-lock wait). It does not accept `slowLog`: that option is
+RawKV-only and is rejected with an `InvalidArgumentException` (issue #700).
+The per-transaction options (`pessimistic`,
 `priority`, `enable1Pc`, `enableAsyncCommit`, `eagerPessimisticLocks`,
 `lockWaitTimeMs` and `requestContext`) belong to `TxnKvClient::begin()`;
 `lockWaitTimeMs` is the one option accepted by both, where the `begin()`
@@ -568,7 +572,7 @@ pessimistic lock, so it never waits for one.
 |---|---|---|
 | Lock timing | physical lock during each `set()` / `delete()` | lock acquired during prewrite at `commit()` |
 | Where a conflict surfaces | the write call, or `commit()` for the deferred mode | `commit()` |
-| Lock TTL | default 30 s (`pessimisticLockTtlMs`), extended automatically | default `3000 ms + 10 ms` per write-set mutation, capped at `120000 ms` (`optimisticLockTtlMs`) |
+| Lock TTL | default 30 s (`pessimisticLockTtlMs`), extended automatically | default `10000 ms + 10 ms` per write-set mutation, capped at `120000 ms` (`optimisticLockTtlMs`) |
 | Fits | contended writes (transfers, counters) | low contention (config, caching) |
 
 The value stays buffered until `commit()` in both modes. In default eager
@@ -852,10 +856,9 @@ Closing is the mirror image of creating:
   `ownsGrpcClient` / `ownsPdClient` to `false`, so `close()` and the
   destructor leave both **given** connections open and you can share them
   with other clients — pass `ownsGrpcClient: true` / `ownsPdClient: true` to
-  transfer ownership. `TxnKvClient` still defaults `ownsGrpcClient` to `true`
-  and always closes its PD client; pass `ownsGrpcClient: false` there. #990
-  tracks aligning it with `RawKvClient`. Either way, the client still clears
-  its own region cache.
+  transfer ownership. `TxnKvClient` follows the same rule since #990:
+  `ownsGrpcClient` and the new `ownsPdClient` both default to `false` there.
+  Either way, the client still clears its own region cache.
 
 ```php
 use CrazyGoat\TiKV\Client\Grpc\GrpcClient;
@@ -1100,7 +1103,7 @@ The list is cross-checked against `CHANGELOG.md` at release time, see
 - ✅ **Tracing hooks** — `options['tracer']` accepts a `TraceEventInterface` callback; the client emits structured events for gRPC calls, 2PC phases and lock resolution, ready to bridge to OpenTelemetry (see [Tracing](docs/advanced.md#tracing))
 - ✅ **Health check** — `healthCheck()` probes PD with a lightweight `GetMembers` RPC and returns the cluster ID (with `options['expectedClusterId']` set, a response without a cluster-ID header is an error)
 - ✅ **Cluster ID** — `getClusterId()` returns the cluster ID learned from PD
-- ✅ **Slow log** — `options['slowLog']` logs the RawKV operations that are slower than their per-operation threshold
+- ✅ **Slow log** — `options['slowLog']` logs the RawKV operations that are slower than their per-operation threshold; the option is RawKV-only, and `TxnKvClient::create()` rejects it instead of ignoring it
 - ✅ **PSR-3 Logging** — Structured logging with any PSR-3 logger
 - ✅ **Idle channel reaping** — `reapIdleChannels()` on both clients drops cached gRPC channels idle longer than `idleTtlMs`, for a worker to call from its own tick
 - ✅ **Region cache refresh** — `refreshRegionCache()` on both clients re-queries PD for the cached regions at most once per `regionCacheRefreshMs`, for the same worker tick; `preloadRegions()` warms the cache at boot
@@ -1121,12 +1124,13 @@ reference, with the defaults, is in [Configuration](docs/configuration.md).
 | `tls` | Server or mutual TLS, from file paths or inline PEM |
 | `allowInsecure` | `false` refuses to open a channel without usable TLS credentials |
 | `timeout` | A gRPC deadline per operation class — read, write, batch, scan, delete-range, checksum, ingest, PD, TSO, lock resolution |
-| `slowLog` | Thresholds above which an operation is logged as slow |
+| `slowLog` | Thresholds above which a RawKV operation is logged as slow (RawKV only; `TxnKvClient::create()` rejects it) |
 | `metrics` | A `MetricsInterface` backend for the RPC, retry and region-cache counters |
 | `tracer` | A `TraceEventInterface` callback for structured trace events (gRPC calls, 2PC phases, lock resolution) |
 | `retryDeadlineMs` | Wall-clock bound on one retry loop |
 | `retryClassifier` | A callable `TiKvException -> RetryVerdict` consulted before the built-in classifier on every retry loop ([Custom Retry](docs/configuration.md#custom-retry-advanced)) |
-| `maxConcurrency` | Maximum number of in-flight requests in the batch and range fan-outs |
+| `keyRedactor` | A `KeyRedactorInterface` scoping this client's key redaction to an instance; omit it for the process-global `KeyRedactor::shared()` default ([Log Redaction](docs/configuration.md#log-redaction)) |
+| `maxConcurrency` | Maximum number of in-flight requests in the batch and range fan-outs; on TxnKV it caps the prewrite/commit sub-batch fan-out and is overridable per transaction on `begin()` |
 | `maxIngestSize` | Payload cap (keys plus values) for one `ingest()` call; `0` (default) = unlimited, exceeding it throws `IngestTooLargeException` |
 | `maxScanRows` | Row cap for an unbounded (`limit: 0`) scan; exceeding it throws `ScanLimitExceededException` |
 | `replicaRead` | A `ReplicaReadPolicy` object — `ReplicaReadMode::Leader`, `::Follower`, `::Mixed` or `::PreferLeader` ([Replica Reads](docs/configuration.md#replica-reads)) |
@@ -1134,8 +1138,8 @@ reference, with the defaults, is in [Configuration](docs/configuration.md).
 | `batchCommands` | RawKV experimental RPC multiplexing over the `BatchCommands` stream |
 | `resourceGroup` / `resourceGroupTag` | Resource-control attribution — the resource group and opaque tag sent on every request's `Context` ([Resource Control](docs/configuration.md#resource-control-resource-groups)) |
 | `apiVersion` / `keyspace` | API V2 with a named keyspace |
-| `grpc` | gRPC channel arguments — message sizes, keepalive, compression and the HTTP/2 window size |
-| `maxChannels` / `idleTtlMs` | The channel pool — how many gRPC channels the transport keeps open and after how long an unused one is evicted ([Channel Pool](docs/configuration.md#channel-pool-maxchannels-idlettlms)) |
+| `grpc` | gRPC channel arguments — message sizes, keepalive, compression, the HTTP/2 window size and the channel pool (`maxChannels` / `idleTtlMs` entries — how many channels the transport keeps open and after how long an unused one is evicted; [Channel Pool](docs/configuration.md#channel-pool-maxchannels-idlettlms)) |
+| `maxChannels` / `idleTtlMs` | Deprecated top-level aliases of the `grpc` channel-pool entries — accepted for one release; the `grpc` values win when both are given ([Channel Pool](docs/configuration.md#channel-pool-maxchannels-idlettlms)) |
 | `grpcClient` | A transport the application built — the client uses it as it is and never closes it ([Sharing One Transport](docs/configuration.md#sharing-one-transport-between-clients)) |
 | `tsoPoolSize` / `lowResTimestampMaxStalenessMs` | TSO batching and the low-resolution timestamp cache of the TxnKV timestamp oracle |
 | `expectedClusterId` | The PD cluster ID every PD/TSO response must report when set — a mismatch or a missing cluster-ID header throws instead of adopting the server's value ([Cluster Identity Verification](docs/configuration.md#cluster-identity-verification-issue-308-sec-05)) |
@@ -1143,6 +1147,7 @@ reference, with the defaults, is in [Configuration](docs/configuration.md).
 | `gcSafePointValidation` / `gcSafePointRefreshMs` | TxnKV GC safe-point validation and its refresh interval |
 | `lockWaitTimeMs` | TxnKV client-wide pessimistic-lock wait timeout; `begin()` overrides it per transaction ([Pessimistic Lock Wait Timeout](docs/configuration.md#pessimistic-lock-wait-timeout-txnkv)) |
 | `regionCacheRefreshMs` | Minimum interval between non-forced `refreshRegionCache()` ticks; `0` (default) disables the non-forced refresh, which is opt-in ([Region Cache Refresh and Preload](docs/configuration.md#region-cache-refresh-and-preload)) |
+| `storeHealthFailureThreshold` / `storeHealthCooldownMs` / `storeHealthFailureWindowMs` / `storeHealthSlowThresholdMs` | Store-health demotion tuning: failures against one store before it is marked unhealthy (default `3`), cooldown in milliseconds (default `1000`), failure window in milliseconds (default `60000`), slow-success threshold in milliseconds (default `0` = disabled) ([Store Health Tuning](docs/configuration.md#store-health-tuning)) |
 
 The transport options (`tls`, `allowInsecure`, `maxChannels`, `idleTtlMs`,
 `grpc`) cannot be combined with `grpcClient` — they configure a transport the
@@ -1154,7 +1159,7 @@ client does not build, so they are rejected instead of being ignored.
 locking at write time — the default — or at commit time), `lockWaitTimeMs`
 (how long TiKV may wait for a contended lock; overrides the client-wide
 `create()` value), `optimisticLockTtlMs`
-(optimistic lock TTL baseline, default 3000 ms), `pessimisticLockTtlMs`
+(optimistic lock TTL baseline, default 10000 ms), `pessimisticLockTtlMs`
 (pessimistic lock TTL, default 30000 ms), `maxTxnEntryCount` /
 `maxTxnEntrySize` / `maxTxnTotalSize` (write-set bounds, each 0 = unlimited),
 `trackReadSet` (read-set tracking, default false), `maxReadSetEntries` /
@@ -1303,8 +1308,10 @@ $options = [
         // Or inline PEM: caCertPem, clientCertPem, clientKeyPem
     ],
     'allowInsecure' => false,     // Fail closed: refuse a plaintext channel
-    'maxChannels' => 64,          // Open gRPC channels kept at the same time
-    'idleTtlMs' => 600000,        // Idle time before an unused channel is evicted
+    'grpc' => [
+        'maxChannels' => 64,      // Open gRPC channels kept at the same time
+        'idleTtlMs' => 600000,    // Idle time before an unused channel is evicted
+    ],
 
     // Slow-operation logging (opt-in): a PSR-3 warning is logged when an
     // operation takes longer than its threshold (milliseconds). Without this
@@ -1389,7 +1396,6 @@ Shipped in the released versions — `CHANGELOG.md` has the details of each one.
 - ✅ **Peer-role awareness** — `PeerInfo` carries the TiKV role and a learner or witness can never be adopted as the leader ([#258](https://github.com/crazy-goat/tikv-php/issues/258))
 - ✅ **Prometheus exporter and tracing hooks** — a dependency-free `PrometheusMetrics` backend, the optional `DetailedMetricsInterface` metric set (backoff, per-store outcomes, lock resolution, 2PC timings) and a `TraceEventInterface` callback for bridging to OpenTelemetry ([#434](https://github.com/crazy-goat/tikv-php/issues/434))
 - ✅ **`RawBatchScan` for multi-range scans** — `batchScan()` groups the ranges by region and sends one `RawBatchScan` per region, with the per-range result shape unchanged ([#433](https://github.com/crazy-goat/tikv-php/issues/433))
-- ✅ **Transactional reverse scan and range deletion** — `Transaction::reverseScan()` walks regions top-down with read-your-writes, and `deleteRange()` deletes a range inside the transaction ([#435](https://github.com/crazy-goat/tikv-php/issues/435))
 - ✅ **Read-through locks for snapshot reads** — locks resolved by a transaction are sent as `resolved_locks`/`committed_locks` on later requests, split by the snapshot's `start_ts` ([#432](https://github.com/crazy-goat/tikv-php/issues/432))
 
 ### Planned
@@ -1402,7 +1408,7 @@ are tracked in their own issues and are not part of the roadmap. A
 feature-gap issue whose work already shipped stays out of the list even while
 the issue is still open.
 
-Every roadmap feature gap has shipped as of v0.14.0; the list is empty.
+Every roadmap feature gap has shipped as of v0.15.0; the list is empty.
 
 ## Contributing
 

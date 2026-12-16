@@ -38,7 +38,7 @@ SQL audit for MySQL, TiDB, and PostgreSQL — works offline, or connect to the d
 
 ## Install
 
-The repository installer script is the generic portable installer. It resolves the same release archives CI publishes.
+The installer requires `sha256sum` or `shasum` and verifies the downloaded archive against the release's published SHA-256 checksum before extracting it.
 If GitHub API discovery is unavailable, it falls back to the public latest-release redirect; set `DELTASCOPE_VERSION=vX.Y.Z` to bypass discovery when needed.
 
 ```bash
@@ -55,9 +55,15 @@ brew install --cask deltascope
 Pin a specific release:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Fanduzi/DeltaScope/v0.514.0/install.sh | \
-  DELTASCOPE_VERSION=v0.514.0 sh
+curl -fsSL https://raw.githubusercontent.com/Fanduzi/DeltaScope/v1.0.3/install.sh | \
+  DELTASCOPE_VERSION=v1.0.3 sh
 ```
+
+For manual downloads on Linux amd64, use the [v1.0.3 archive](https://github.com/Fanduzi/DeltaScope/releases/download/v1.0.3/deltascope_1.0.3_linux_amd64.tar.gz) and its [`deltascope_1.0.3_linux_amd64_checksums.txt`](https://github.com/Fanduzi/DeltaScope/releases/download/v1.0.3/deltascope_1.0.3_linux_amd64_checksums.txt). All platforms are listed on the [v1.0.3 release page](https://github.com/Fanduzi/DeltaScope/releases/tag/v1.0.3).
+
+### Stability & Maintenance
+
+DeltaScope follows SemVer `v1.x` compatibility for its core audit engine and public contracts: `pkg/deltascope`, CLI flags and JSON output, YAML `preset` + `overrides`, Inline Suppression, and the HTTP and MCP interfaces. Ongoing maintenance focuses on fixes tracked in issues and updates for upstream database major versions. [PostgreSQL 18 tracking (#149)](https://github.com/Fanduzi/DeltaScope/issues/149)
 
 ## MCP
 
@@ -111,7 +117,7 @@ Statement 1: DELETE
 Audit a `CREATE TABLE` statement:
 
 ```bash
-deltascope audit --sql "create table tbl_users (id bigint unsigned not null auto_increment comment 'id', created_at datetime not null default current_timestamp comment 'created', updated_at datetime not null default current_timestamp on update current_timestamp comment 'updated', primary key (id)) comment='users' engine=InnoDB default charset=utf8mb4"
+deltascope audit --sql "create table tbl_users (id bigint unsigned not null auto_increment comment 'id', email varchar(255) not null comment 'email', created_at datetime not null default current_timestamp comment 'created', updated_at datetime not null default current_timestamp on update current_timestamp comment 'updated', primary key (id)) comment='users' engine=InnoDB default charset=utf8mb4"
 ```
 
 Example excerpt:
@@ -124,7 +130,7 @@ Warnings: 1
 Notices: 0
 
 Statement 1: CREATE TABLE
-- [warning] ddl.column.default.require: column "id" should define a default value
+- [warning] ddl.column.default.require: column "email" should define a default value
 ```
 
 Audit a file:
@@ -137,7 +143,7 @@ Use JSON output for CI or agents:
 
 ```bash
 deltascope audit \
-  --sql "create table tbl_users (id bigint unsigned not null auto_increment comment 'id', created_at datetime not null default current_timestamp comment 'created', updated_at datetime not null default current_timestamp on update current_timestamp comment 'updated', primary key (id)) comment='users' engine=InnoDB default charset=utf8mb4" \
+  --sql "create table tbl_users (id bigint unsigned not null auto_increment comment 'id', email varchar(255) not null comment 'email', created_at datetime not null default current_timestamp comment 'created', updated_at datetime not null default current_timestamp on update current_timestamp comment 'updated', primary key (id)) comment='users' engine=InnoDB default charset=utf8mb4" \
   --format json \
   --fail-on warning
 ```
@@ -165,13 +171,39 @@ Example JSON shape:
 }
 ```
 
-`coverage.status` reports whether every recognized statement aspect had audited semantics (`complete`, `unverified`, `incomplete`). Recognized-but-unsupported statements stay in `statements` with `coverage.status=incomplete` and bounded `unsupported` evidence, floor the verdict to at least `review`, and surface as `ErrUnsupportedStatement` (SDK), exit 1 (CLI), HTTP 400, or MCP `isError=true`. Enabled required rules that declare required metadata facts report per-statement `evidence_gaps` (`rule_id`, `reason_code`, `required_facts`) when those facts are unavailable: gaps are not findings, they mark the statement `unverified`, floor the verdict to `review`, and carry warning-equivalent `--fail-on` weight.
+### Policy Presets & Starter Config
 
-MySQL/TiDB requests have a fixed quota of **1024 top-level normalized statements** for ordered enrichment and subsequent rule evaluation. Statement 1024 is processed normally; statement 1025 and every later statement remain in the result with `coverage.status=incomplete` and one `unsupported` entry whose feature is `audit.resource_limit`. This is not a policy rule and cannot be disabled: the partial result has at least `review` (a prior `reject` stays), with the existing unsupported error channel (application/SDK `ErrUnsupportedStatement`, CLI exit 1 even with `--fail-on none`, HTTP 400, MCP `isError=true`). A genuine parser failure still takes precedence, including CLI exit 2. The check runs **after parsing/extraction**; it does not bound SQL size, parsing depth, elapsed time, memory, or OOM risk. Input parsing, normalization, and retained result storage can still grow with input. PostgreSQL is unchanged. Splitting a migration into requests is not automatically equivalent: earlier derived schema facts are not carried across requests. See the [ordered-audit quota contract](docs/reference/audit-capability-matrix.md#ordered-audit-statement-quota-mysqltidb).
+Pick a built-in baseline instead of hand-editing hundreds of rule blocks:
 
-Recognized MySQL/TiDB stored-object lifecycle statements (`PROCEDURE`, `FUNCTION`, `TRIGGER`, `EVENT` create/alter/drop) preserve outer migration table facts: defining a body does not execute its SQL, and dropping one does not drop a same-named table. This only skips outer table-state mutation — the statement itself still audits: MySQL bodies run through the shared static member analyzer (`routine.*`, `trigger.*`, `event.*` scoped evidence including bounded `*.body.*` members), triggers bind `OLD`/`NEW` legality to the declared event, and events model schedule shape with an enabled-execution warning; TiDB forms keep their vendor boundary. Earlier contamination and resource limits are not cleared, and each statement still consumes one statement slot. No body executes, no scheduler or trigger action is simulated, and TiDB gains no stored-object support. See [stored-object lifecycle and outer table state](docs/reference/audit-capability-matrix.md#stored-object-lifecycle-and-outer-table-state-mysqltidb).
+```bash
+deltascope audit --preset safety --file ./migrations/20260328_add_column.sql
+deltascope audit --preset standard --file ./migrations/20260328_add_column.sql
+```
 
-Version-dependent checks (currently `ddl.index.key_length.max_bytes.require`) resolve their bound from a canonical version fact plus known-bit instance facts. Supply it offline with `--target-version [v]MAJOR.MINOR.PATCH` — the result then carries a top-level `version` block (`product`, canonical `version`, `source`, `validated_range`). Online the observed server identity is authoritative and its product is read from the banner itself: a matching `--target-version` proceeds, a version or product mismatch is an input error (SDK typed error, CLI exit 2, HTTP 400, MCP `isError=true`), and the raw server banner is never projected into output. When a version or instance fact that could change the outcome is missing (e.g. an unobserved `innodb_page_size` or TiDB `max-index-length`), the rule reports a bounded `evidence_gaps` entry instead of assuming a default; validated series are MySQL 5.7.x/8.0.x/8.4.x and TiDB 8.5.x.
+Generate a starter config from a preset, then override only the fields you need:
+
+```bash
+deltascope config init --preset safety > deltascope.yaml
+```
+
+```yaml
+preset: safety
+overrides:
+  ddl.table.engine.allowlist:
+    enabled: true
+  ddl.index.key_length.max_bytes.require:
+    level: blocker
+```
+
+Omitting both `--preset` and `--config` keeps the shipped `strict` default policy (which in `v0.520.0` removes default false positives from `#152`). Offline audits without a database connection can report `coverage.status=unverified` and `verdict=review` with zero findings while still exiting `0` under `--fail-on blocker`; that is an evidence gap, not a clean bill of health. See [Configuration](docs/reference/config.md) for preset contents and `overrides:` merge rules.
+
+### Audit Contracts & Capabilities
+
+- **Coverage and errors**: `coverage.status` is `complete`, `unverified`, or `incomplete`. Recognized-but-unsupported statements stay in `statements` with `coverage.status=incomplete` and bounded `unsupported` evidence, floor the verdict to at least `review`, and surface through `ErrUnsupportedStatement` (SDK), CLI exit 1, HTTP 400, or MCP `isError=true`. Missing metadata facts produce separate `evidence_gaps` entries with `rule_id`, `reason_code`, and `required_facts`. These entries mark the statement `unverified`, floor the verdict to `review`, and carry warning-equivalent `--fail-on` weight. See [CLI reference](docs/reference/cli.md).
+- **Ordered audit quota (MySQL/TiDB)**: at most 1024 top-level normalized statements per request. Later statements stay in the result as `coverage.status=incomplete` with `audit.resource_limit` evidence; this is not a policy rule, and a genuine parser failure still takes precedence. See the [ordered-audit quota contract](docs/reference/audit-capability-matrix.md#ordered-audit-statement-quota-mysqltidb).
+- **PostgreSQL Minimal Prospective Schema State**: tracks exact case-sensitive table existence and batch-created ordinary table column names across single-batch and multi-file `--order ordered` audits (online and offline), while staying outside the MySQL/TiDB 1,024-statement quota and `unknown_table_state` gaps and never fabricating live PG17 catalog proof. See [PostgreSQL Minimal Prospective Schema State](docs/reference/audit-capability-matrix.md#postgresql-minimal-prospective-schema-state).
+- **Stored-object lifecycle (MySQL/TiDB)**: procedure, function, trigger, and event bodies are analyzed statically but never executed, and defining or dropping an object does not mutate a same-named outer table. See [stored-object lifecycle and outer table state](docs/reference/audit-capability-matrix.md#stored-object-lifecycle-and-outer-table-state-mysqltidb).
+- **Version and instance facts**: pass the offline version with `--target-version [v]MAJOR.MINOR.PATCH`; online the observed server identity is authoritative, and the raw banner is never emitted. Missing facts become bounded `evidence_gaps`, never assumed defaults. See [version identity and instance facts](docs/reference/audit-capability-matrix.md#version-identity-and-instance-facts).
 
 Audit a TiDB statement:
 
@@ -217,7 +249,23 @@ Write a short review summary to the GitHub Actions run page with `--format githu
 deltascope audit --file ./migrations.sql --format github-summary --fail-on none >> "$GITHUB_STEP_SUMMARY"
 ```
 
-For a complete GitHub Actions workflow that combines a `config lint --strict` gate, inline `github-actions` annotations, and a `github-summary` job summary, see [github-actions.yml](docs/examples/github-actions.yml). Output formats are documented in [cli.md](docs/reference/cli.md).
+Audit formats are `markdown` (default), `json`, `github-actions`, `github-summary`, `sarif`, and `gitlab-codequality`.
+
+### GitHub Actions Composite Action
+
+Use the composite action for a one-step audit with inline annotations and a job summary. Starting with v1.0.1, its install step verifies the release archive's SHA-256 checksum before extraction.
+
+```yaml
+- uses: Fanduzi/deltascope@v1.0.3
+  with:
+    dialect: postgresql
+    preset: safety
+    files: migrations/**/*.sql
+```
+
+For a read-only CLI workflow with `config lint --strict`, inline annotations, and a job summary without PR comments, see [docs/examples/github-actions.yml](docs/examples/github-actions.yml).
+
+To enable PR comments in the composite action, grant `pull-requests: write` to the job using the default `${{ github.token }}`. Set `token: ''` to disable comments. For the output formats, see the [CLI reference](docs/reference/cli.md).
 
 For GitLab CI, use `--format gitlab-codequality` and publish `gl-code-quality-report.json` as a Code Quality artifact; see [use-deltascope-in-gitlab-ci.md](docs/recipe/use-deltascope-in-gitlab-ci.md).
 

@@ -21,6 +21,7 @@ See [LICENSE](LICENSE) file for licensing information.
 - [Installation](#installation)
 - [Configuration](#configuration)
   - [URL query string](#url-query-string)
+  - [Connection pooling](#connection-pooling)
   - [Troubleshooting: driver manager tracing and driver logging](#troubleshooting-driver-manager-tracing-and-driver-logging)
 - [Building from sources](#building-from-sources)
 - [Appendices](#appendices)
@@ -127,6 +128,50 @@ The list of parameters in the query string of the URL that are also recognized b
 
 Note, that currently there is a difference in timezone handling between `ODBCDriver2` and `RowBinaryWithNamesAndTypes` formats: in `ODBCDriver2` date and time values are presented to the ODBC application in server's timezone, wherease in `RowBinaryWithNamesAndTypes` they are converted to local timezone. This behavior will be changed/parametrized in future. If server and ODBC application timezones are the same, date and time values handling will effectively be identical between these two formats.
 
+### Connection pooling
+
+Each ODBC connection keeps its HTTP connection to the server open between queries. This is HTTP keep-alive, and for HTTPS the TLS session also stays open. `SQLDisconnect` closes the HTTP connection. Thus an application that connects for each query opens a new HTTP connection each time, and for HTTPS it also makes a new TLS handshake each time.
+
+To reuse connections, turn on the connection pooling of the driver manager. The pool is in the process of the application. Thus pooling does not help a program that starts a new process for each query. The driver does not support driver-aware pooling (`SQL_CP_DRIVER_AWARE`, see [#745](https://github.com/ClickHouse/clickhouse-odbc/issues/745)).
+
+UnixODBC:
+
+- In `odbcinst.ini`, set `Pooling = Yes` in the `[ODBC]` section.
+- In the section of the driver, set `CPTimeout`. It is the number of seconds that an unused connection stays in the pool. Without `CPTimeout`, UnixODBC does not pool the connections of the driver.
+- The application must keep its environment handle between the connects. When the application frees its environment handle, UnixODBC closes the pooled connections of that environment.
+
+From UnixODBC 2.3.12, the application can also turn pooling on with `SQL_ATTR_CONNECTION_POOLING`, as on Windows. Then `Pooling = Yes` is not necessary.
+
+```ini
+[ODBC]
+Pooling = Yes
+
+[ClickHouse ODBC Driver (Unicode)]
+Driver    = /usr/local/lib64/libclickhouseodbcw.so
+CPTimeout = 60
+```
+
+Windows (the MDAC/WDAC driver manager):
+
+- The application turns pooling on before it allocates its environment handle. It calls `SQLSetEnvAttr` with a null environment handle, and sets `SQL_ATTR_CONNECTION_POOLING` to `SQL_CP_ONE_PER_DRIVER` or `SQL_CP_ONE_PER_HENV`.
+- The `CPTimeout` value of the driver is the time that an unused connection stays in the pool. To set it, open the **Connection Pooling** tab of the ODBC Data Source Administrator, and double-click the driver.
+
+See [Driver Manager Connection Pooling](https://learn.microsoft.com/en-us/sql/odbc/reference/develop-app/driver-manager-connection-pooling).
+
+Pooling with iODBC is not tested.
+
+In the list below, a user of a pooled connection is one connect of the application, from `SQLConnect` or `SQLDriverConnect` to `SQLDisconnect`. The next user gets the connection as the previous user left it, with these exceptions and limits:
+
+- Before the driver manager puts a connection into the pool, it can tell the driver to reset the connection (`SQL_ATTR_RESET_CONNECTION`). Then the driver sets the current catalog (`SQL_ATTR_CURRENT_CATALOG`) and `SQL_ATTR_METADATA_ID` back to their values at the connect. Driver versions 1.7.0-beta.1 and older do not do this reset ([#748](https://github.com/ClickHouse/clickhouse-odbc/issues/748)).
+- UnixODBC sends this reset only when both of these are true:
+  - The application set `SQL_ATTR_ODBC_VERSION` to `SQL_OV_ODBC3_80`.
+  - The driver is the ANSI driver, or UnixODBC is version 2.3.13 or later. Before 2.3.13, UnixODBC sends the reset only through `SQLSetConnectAttr`, and the Unicode driver has only `SQLSetConnectAttrW`.
+
+  With no reset, the next user gets the catalog and the `SQL_ATTR_METADATA_ID` value of the previous user. Thus an application that changes them must set them again after each connect.
+- UnixODBC selects a pooled connection only by the connection arguments. These are the data source, the user name and the password, or the connection string. The attributes that the application sets before the connect do not apply to a pooled connection. The ODBC version of its environment does not apply either. The pooled connection keeps the attributes and the ODBC version of the connect that opened it.
+- With `AutoSessionId`, a pooled connection keeps its server session. Thus the next user gets the temporary tables and the `SET` settings of the previous user ([#751](https://github.com/ClickHouse/clickhouse-odbc/issues/751)).
+- Sometimes a reused HTTP connection closes after the server ran a statement, but before the response arrives. Then libcurl sends the statement again, and the server runs it two times ([#655](https://github.com/ClickHouse/clickhouse-odbc/issues/655)). Pooling reuses HTTP connections more often, so this can happen more often with pooling.
+
 ### Troubleshooting: driver manager tracing and driver logging
 
 To debug issues with the driver, first things that need to be done are:
@@ -154,6 +199,10 @@ The general requirements for building the driver from sources are as follows:
   - Microsoft Visual Studio 2017 and later
 
 Additional requirements exist for each platform, which also depend on whether packaging and/or testing is performed.
+
+Clone the repo without `--recursive`, and initialize the submodules with `git submodule update --init`, as in the steps below. A recursive clone also clones the test submodules of the bundled OpenSSL, which the build does not use.
+
+A clone made before the bundled OpenSSL came from upstream still fetches `contrib/openssl` from the ClickHouse fork. Run `git submodule sync contrib/openssl` once in it, before `git submodule update --init`.
 
 See the exact steps for each platform in the corresponding section below:
 
@@ -342,7 +391,8 @@ All of the following commands have to be issued in Visual Studio Command Prompt:
 Clone the repo with submodules:
 
 ```sh
-git clone --recursive git@github.com:ClickHouse/clickhouse-odbc.git
+git clone git@github.com:ClickHouse/clickhouse-odbc.git
+git -C clickhouse-odbc submodule update --init
 ```
 
 Enter the cloned source tree, create a temporary build folder, and generate the solution and project files in it:
@@ -423,10 +473,11 @@ brew install git cmake make unixodbc
 
 #### Build steps <!-- omit in toc -->
 
-Clone the repo recursively with submodules:
+Clone the repo with submodules:
 
 ```sh
-git clone --recursive git@github.com:ClickHouse/clickhouse-odbc.git
+git clone git@github.com:ClickHouse/clickhouse-odbc.git
+git -C clickhouse-odbc submodule update --init
 ```
 
 Enter the cloned source tree, create a temporary build folder, and generate a Makefile for the project in it:
@@ -498,7 +549,8 @@ scl enable devtoolset-11 -- bash
 Clone the repo with submodules:
 
 ```sh
-git clone --recursive git@github.com:ClickHouse/clickhouse-odbc.git
+git clone git@github.com:ClickHouse/clickhouse-odbc.git
+(cd clickhouse-odbc && git submodule update --init)
 ```
 
 Enter the cloned source tree, create a temporary build folder, and generate a Makefile for the project in it:
@@ -558,7 +610,8 @@ On Ubuntu 22.04 and older, the system assembler and Clang are too old for the bu
 Clone the repo with submodules:
 
 ```sh
-git clone --recursive git@github.com:ClickHouse/clickhouse-odbc.git
+git clone git@github.com:ClickHouse/clickhouse-odbc.git
+git -C clickhouse-odbc submodule update --init
 ```
 
 Enter the cloned source tree, create a temporary build folder, and generate a Makefile for the project in it:

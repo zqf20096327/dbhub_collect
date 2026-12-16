@@ -908,9 +908,9 @@
   "rel_n90": 0
  },
  "ClickHouse/ClickStack": {
-  "commit_90d": 504,
-  "commit_7d": 38,
-  "rel_ver": "cli-v0.9.2",
+  "commit_90d": 531,
+  "commit_7d": 30,
+  "rel_ver": "cli-v0.9.3",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -920,17 +920,57 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261202",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261206"
   },
-  "rel_pub": "2026-11-23",
-  "rel_days": 23,
+  "rel_pub": "2026-12-14",
+  "rel_days": 2,
   "rel_n90": 30,
   "rel_pre": false,
   "rel_notes": [
+   {
+    "t": "cli-v0.9.3",
+    "d": "2026-12-14",
+    "n": "curl -L https://github.com/ClickHouse/ClickStack/releases/download/cli-v0.9.3/hdx-darwin-arm64 -o hdx\ncurl -L https://github.com/ClickHouse/ClickStack/releases/download/cli-v0.9.3/hdx-darwin-x64 -o hdx\ncurl -L https://github.com/ClickHouse/ClickStack/releases/download/cli-v0.9.3/hdx-linux-x64 -o hdx"
+   },
+   {
+    "t": "@hyperdx/common-utils@0.38.0",
+    "d": "2026-12-14",
+    "n": "- b61b04f05: fix: clickstack_describe_source returns column value samples (`lowCardinalityValues`) for sources with a KV rollup table, and reports `samplingWarnings` when sampling returns nothing instead of claiming the values are real. `tcFromSource` now rejects hydrated Mongoose documents at compile time."
+   },
+   {
+    "t": "@hyperdx/cli@0.9.3",
+    "d": "2026-12-14",
+    "n": "### Patch Changes\n\n- 934b0b62a: Quote table and field identifiers and escape filter values in generated queries"
+   },
+   {
+    "t": "@hyperdx/app@2.49.0",
+    "d": "2026-12-14",
+    "n": "- e4bd7fa19: fix: load careers page job listings from the ClickHouse Ashby job board instead of Greenhouse"
+   },
+   {
+    "t": "@hyperdx/api@2.49.0",
+    "d": "2026-12-14",
+    "n": "- b61b04f05: fix: clickstack_describe_source returns column value samples (`lowCardinalityValues`) for sources with a KV rollup table, and reports `samplingWarnings` when sampling returns nothing instead of claiming the values are real. `tcFromSource` now rejects hydrated Mongoose documents at compile time."
+   },
+   {
+    "t": "@hyperdx/common-utils@0.37.0",
+    "d": "2026-12-09",
+    "n": "query cost meter in the node ClickHouse client (`withQueryCost`) adds up the\n- 2c9d09ecf: fix: in local mode, keep ClickHouse credentials in the `Authorization` header\nwhen ClickHouse is on the same origin as the UI (as with the ClickStack UI\nserved by ClickHouse at `/clickstack`). Before, the username and password were\nSaved searches, dashboard tiles, and alerts on either that use the quoted form return different results after this change. They compared the field to an empty string: on number, `Date` and `"
+   },
+   {
+    "t": "@hyperdx/app@2.48.0",
+    "d": "2026-12-09",
+    "n": "- dd3e6de37: feat: include each connection's ClickHouse server version in the \"Copy debug info\" report\n- 96dedb14f: feat: double-click a column's resize handle in search results to fit the column\n- db34d7981: feat: let users reorder dashboard filters and variables. The edit filters modal\n(OpenSSL, zlib) released after the Node and ClickHouse base images were built,\n- 2c9d09ecf: fix: in local mode, keep ClickHouse credentials in the `Authorization` header\nwhen ClickHouse is on the same origin as the UI (as w"
+   },
+   {
+    "t": "@hyperdx/api@2.48.0",
+    "d": "2026-12-09",
+    "n": "- 3be2ea1ba: fix(mcp): `clickstack_describe_source` on a PromQL source over a ClickHouse TimeSeries table reads metric names from the tags table without a time window, so it no longer runs out of memory on large tables. Label names are listed per metric with the new `metricName` argument.\nquery cost meter in the node ClickHouse client (`withQueryCost`) adds up the\n- f874e3414: feat: record the ClickHouse server version on ClickHouse proxy spans, as\n`hyperdx.clickhouse_proxy.clickhouse.version`, so query err"
+   },
    {
     "t": "cli-v0.9.2",
     "d": "2026-11-23",
@@ -940,53 +980,23 @@
     "t": "@hyperdx/otel-collector@2.47.0",
     "d": "2026-11-23",
     "n": "- d945d7ea8: fix(security): bump `clickhouse-go/v2` to v2.51.0 in the migration tool\nOn ClickHouse 26.6 and later, the collector's schema migration now sets\n`HYPERDX_OTEL_EXPORTER_SET_TEXT_INDEX_BLOCK_SIZE=false`. ClickHouse 26.2–26.5"
-   },
-   {
-    "t": "@hyperdx/common-utils@0.36.1",
-    "d": "2026-11-23",
-    "n": "collector's migration now sets on ClickHouse 26.6+)\nIndexes with smaller blocks, including ClickHouse's default of 512, keep the"
-   },
-   {
-    "t": "@hyperdx/cli@0.9.2",
-    "d": "2026-11-23",
-    "n": "### Patch Changes\n\n- d99be7650: fix: MCP `event_patterns`, `emerging_signals` and search denoise, and the CLI,\n  no longer split the same log line by its date. Before mining, the Drain miner\n  masks the date of a timestamp (weekday, day, month, year) to `<DATE>`, so dated\n  lines from different days, months or years get the same template instead of one\n  \"new\" and one \"gone\". Times and ids are not masked. Within one day lines group\n  as before, except that klog lines with different severity letters are no l"
-   },
-   {
-    "t": "@hyperdx/app@2.47.0",
-    "d": "2026-11-23",
-    "n": "ClickHouse rejects (`Illegal type Dynamic of argument of function in`, or"
-   },
-   {
-    "t": "@hyperdx/api@2.47.0",
-    "d": "2026-11-23",
-    "n": "- b129ec1ac: feat: Classify failed ClickHouse proxy requests on the server span and the\n`clickhouse_proxy.query` SLI (`error_category`), including errors ClickHouse\nClickHouse error code and type, and the body of upstream errors that carry no\nClickHouse code.\n`@`, `:` or spaces, ClickHouse fails with \"Needle must not contain whitespace or"
-   },
-   {
-    "t": "cli-v0.9.1",
-    "d": "2026-11-18",
-    "n": "curl -L https://github.com/ClickHouse/ClickStack/releases/download/cli-v0.9.1/hdx-darwin-arm64 -o hdx\ncurl -L https://github.com/ClickHouse/ClickStack/releases/download/cli-v0.9.1/hdx-darwin-x64 -o hdx\ncurl -L https://github.com/ClickHouse/ClickStack/releases/download/cli-v0.9.1/hdx-linux-x64 -o hdx"
-   },
-   {
-    "t": "@hyperdx/otel-collector@2.46.0",
-    "d": "2026-11-18",
-    "n": "### Minor Changes\n\n- 4b66d1f9a: chore(otel-collector): bump base collector to v0.165.0\n\n  Upgrade the custom OTel Collector base from contrib v0.155.0 (core 1.61.0) to\n  v0.165.0 (core 1.71.0), picking up upstream Go and dependency CVE fixes in the\n  collector and OpAMP supervisor binaries.\n\n  A custom supervisor config that sets `reports_remote_config` must drop it: the\n  supervisor refuses to start with it from v0.163.0, and `accepts_remote_config`\n  now covers both.\n\n  `k8sattributes` now emits the stabl"
-   },
-   {
-    "t": "@hyperdx/common-utils@0.36.0",
-    "d": "2026-11-18",
-    "n": "Dashboard filters can now take their values from a ClickHouse SQL query. The filter editor offers a \"SQL query values\" type with a connection, a SQL editor, and a preview of the values. The dropdown lists the query's first column in the order it returns, up to 10,000 values, and the query can use the time macros and other filters' variables.\nA `SQL_QUERY` filter stores a ClickHouse connection and a SQL template whose first column fills the filter's dropdown. It is variable-only. Validation flags templates t"
-   },
-   {
-    "t": "@hyperdx/cli@0.9.1",
-    "d": "2026-11-18",
-    "n": "### Patch Changes\n\n- a25e945e7: feat(cli): `hdx mcp install` can keep several ClickStack servers side by side\n\n  `--name <server-name>` adds the MCP server under a name you choose, so a second\n  ClickStack instance no longer overwrites the first. When the key belongs to more\n  than one team, the installer asks which teams to add a server for and adds one\n  entry per team. When it finds more than one agent it asks which to set up."
    }
   ],
   "etag": {
-   "release": "W/\"e4c5a77834398e952360cb8107fc50816f1d78b5216c2786166e4ab580aad495\"",
+   "release": "W/\"4eaaec7a0b9da88c64aa64cfd439182c1d9ea231f0bb3f5a35b29d89c9703445\"",
    "security": "\"d65c4a42bdbe3209e78941a3d5a951e9a908857c4dbb93ddbf5498df9540dba9\""
   },
   "rel_dates": [
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-14",
+   "2026-12-09",
+   "2026-12-09",
+   "2026-12-09",
+   "2026-12-09",
    "2026-11-23",
    "2026-11-23",
    "2026-11-23",
@@ -1006,17 +1016,7 @@
    "2026-11-11",
    "2026-11-11",
    "2026-11-11",
-   "2026-11-11",
-   "2026-11-11",
-   "2026-11-11",
-   "2026-11-01",
-   "2026-11-01",
-   "2026-11-01",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-30",
-   "2026-10-23"
+   "2026-11-11"
   ]
  },
  "DB-GUI/vscode": {

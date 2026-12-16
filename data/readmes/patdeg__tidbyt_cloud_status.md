@@ -8,6 +8,24 @@ Displays AWS, GCP, and Azure status on a Tidbyt.
 
 Also includes a companion AI Status app for OpenAI, Anthropic, and Groq using their favicons (embedded as base64) and Status pages for health.
 
+## Cloud status dots
+
+| Dot | Meaning |
+|---|---|
+| Green | No current problem |
+| Red | An open incident that passes the provider's filter |
+| Grey | The status source answered with an error or unreadable content |
+
+A request that times out aborts the render instead; the device keeps its last frame.
+
+| Provider | Source (free, no key) | Red when |
+|---|---|---|
+| AWS | `health.aws.amazon.com/public/currentevents` | degraded or disrupted, US or global region, updated in the last 72 h |
+| GCP | `status.cloud.google.com/incidents.json` | not ended, not low or informational, US or global location, modified in the last 72 h |
+| Azure | `azure.status.microsoft/en-us/status/feed/` | the feed lists any incident (no region or age filter) |
+
+Open work is in [`docs/NEXT_STEPS.md`](docs/NEXT_STEPS.md).
+
 ## Requirements
 
 - Pixlet installed. Interactive auth is **not** required: `refresh_cloud.sh` and

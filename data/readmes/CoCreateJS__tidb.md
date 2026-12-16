@@ -70,7 +70,7 @@ When this operational payload is sent, CoCreate registers it, processes the nest
 
 ```json
 {
-  "method": "object.create",
+  "execute": "object.create",
   "storage": ["tidb", "mongodb", "qdrant"], // Array of storages to store in parallel!
   "database": "sales_analytics",
   "array": "order_events",
@@ -112,8 +112,8 @@ When this operational payload is sent, CoCreate registers it, processes the nest
       "estimated_delivery": "2026-07-20T12:00:00.000Z"
     }
   },
-  "organization_id": "org_enterprise_99x",
-  "user_id": "usr_sales_runner_402",
+  "organizationId": "org_enterprise_99x",
+  "userId": "usr_sales_runner_402",
   "timeStamp": "2026-07-18T18:40:43.000Z"
 }
 
@@ -125,7 +125,7 @@ Querying targets a single database engine via a string filter syntax. The query 
 
 ```json
 {
-  "method": "object.read",
+  "execute": "object.read",
   "storage": "tidb",
   "database": "sales_analytics",
   "array": "order_events",
@@ -140,7 +140,7 @@ Querying targets a single database engine via a string filter syntax. The query 
     "limit": 50,
     "index": 0
   },
-  "organization_id": "org_enterprise_99x"
+  "organizationId": "org_enterprise_99x"
 }
 
 ```

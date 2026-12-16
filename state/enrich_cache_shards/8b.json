@@ -2116,7 +2116,7 @@
   }
  },
  "g1eny0ung/node-tidb": {
-  "rel_ver": "v1.0.0",
+  "rel_ver": "v1.0.2",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -2126,28 +2126,40 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261202",
-  "commit_90d": 7,
-  "commit_7d": 7,
+  "enriched_at": "20261216",
+  "commit_90d": 15,
+  "commit_7d": 0,
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202"
+   "commit": "20261216",
+   "release": "20261216"
   },
   "etag": {
-   "release": "W/\"9ffabcfbb6d7dd1eaeef6b934af511aeca474124ddb526f14532b90622164092\""
+   "release": "W/\"b9e80b7e4fc66089e6151ac86dec38949313dcccdf0ce8dc69f3963e909d200d\""
   },
-  "rel_pub": "2026-12-02",
-  "rel_days": 14,
-  "rel_n90": 1,
+  "rel_pub": "2026-12-03",
+  "rel_days": 13,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_dates": [
+   "2026-12-03",
+   "2026-12-02",
    "2026-12-02"
   ],
   "rel_notes": [
    {
+    "t": "v1.0.2",
+    "d": "2026-12-03",
+    "n": "- Cloned `ssl` option objects in `normalizeConfig` so passing the frozen `DEFAULT_TIDB_CLOUD_SSL` export (or any frozen object) no longer throws inside `mysql2`'s `ConnectionConfig`.\n- Added TiDB error code `8002` (`can not retry select for update statement`) to `TIDB_RETRYABLE_ERROR_CODES`.\n- Normalized TiDB defaults (port `4000`, `tidb://` URIs, TiDB Cloud TLS) consistently across all public connection factories, including `createPoolCluster().add(...)` (with preserved fluent chaining types such as `.on(."
+   },
+   {
     "t": "v1.0.0",
     "d": "2026-12-02",
     "n": "- **Breaking:** Migrated underlying driver from `mysql` to `mysql2` and switched the default entry point to Promise-first (`tidb/callback` provides the callback API).\n- Support for `tidb://` and `mysql://` connection URIs via `normalizeConfig`.\n- `withTransaction` helper supporting TiDB `optimistic` / `pessimistic` modes and exponential-backoff retries on retryable conflict/deadlock/schema-change errors.\n- Promise-first entry point (`tidb`) powered by `mysql2/promise`, alongside callback entry point (`tidb/"
+   },
+   {
+    "t": "v1.0.1",
+    "d": "2026-12-02",
+    "n": "- Enabled `verifyIdentity: true` in `DEFAULT_TIDB_CLOUD_SSL` so `mysql2` verifies server certificate hostname identity when connecting to TiDB Cloud (`*.tidbcloud.com`).\n- Hardened `withTransaction` and `withStaleRead` to destroy pooled connections instead of releasing them when `rollback()` fails, and hardened `getTiDBVersion`, `getClusterInfo`, and `batchDml` to work safely under `rowsAsArray: true` and `nestTables`.\n- Upgraded CI and Release workflow TiDB service images from `pingcap/tidb:latest` (`v7.5."
    }
   ]
  },
@@ -3458,10 +3470,10 @@
   }
  },
  "Tahsin-Jawad/Campus-Maintenance": {
-  "commit_90d": 12,
+  "commit_90d": 13,
   "commit_7d": 0,
   "etag": {
-   "release": "\"3d7a2811ccf01dc15e3300f73eb934b5d4743e21a0d2d050c125dadf550233e6\"",
+   "release": "\"828391a8c8dc78e6e4f298b4681ad12da642803fec8919edef8dcfc09ecac58f\"",
    "security": "\"3d7a2811ccf01dc15e3300f73eb934b5d4743e21a0d2d050c125dadf550233e6\""
   },
   "rel_ver": null,
@@ -3476,10 +3488,10 @@
    "JavaScript": 86,
    "HTML": 14
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261216",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261216",
+   "release": "20261216",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119"

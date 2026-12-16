@@ -70,6 +70,7 @@
 | [database-crewai-gaussdb](https://github.com/huaweicloud-samples/database-crewai-gaussdb) | 开源工具CrewAI兼容GaussDB | gaussdb-drivers | incubating |
 | [database-dapper-orm-gaussdb](https://github.com/huaweicloud-samples/database-dapper-orm-gaussdb) | Dapper-orm兼容GaussDB | gaussdb-drivers | incubating |
 | [database-gaussdb-php-driver](https://github.com/huaweicloud-samples/database-gaussdb-php-driver) | 应客户要求，本项目为 PHP 提供 GaussDB M 模式和 Oracle 兼容模式接入能力 | gaussdb-drivers | incubating |
+| [database-gaussdb-xorm](https://github.com/huaweicloud-samples/database-gaussdb-xorm) | 为 Go 语言 XORM v1.4.3 提供华为云 GaussDB 数据库适配，覆盖集中式和分布式 ORA 模式。仓库包含适配源码、接入示例、使用文档和实库兼容性测试，帮助开发者在现有 XORM 应用中接入 GaussDB。 | gaussdb-drivers | incubating |
 | [database-langchain-gaussdb-sync](https://github.com/huaweicloud-samples/database-langchain-gaussdb-sync) | GaussDB生态建设：适配LangChain，提供同步VectorStore和ChatMessageHistory能力 | gaussdb-drivers | incubating |
 | [database-lightrag-gaussdb](https://github.com/huaweicloud-samples/database-lightrag-gaussdb) | 开源工具LightRAG兼容GaussDB | gaussdb-drivers | incubating |
 | [database-n8n-gaussdb](https://github.com/huaweicloud-samples/database-n8n-gaussdb) | gaussdb生态建设：n8n 兼容gaussdb | gaussdb-drivers | incubating |

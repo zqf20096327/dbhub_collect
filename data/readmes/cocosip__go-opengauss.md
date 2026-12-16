@@ -5,12 +5,17 @@ A pure-Go [`database/sql`](https://pkg.go.dev/database/sql) driver for
 protocol (3.51) with no cgo, no external client libraries and no C compiler at
 build time.
 
-The latest published release is `v0.1.2`. Implementation and offline protocol
-tests are complete for the features below; `master` adds the array helpers
-described under [Value mapping](#value-mapping) for the next release. Live
-acceptance covers openGauss 7.0.0 in the A and B compatibility modes
-(2026-11-27 and 2026-12-01; see the tracker). 5.x/6.x builds, HA and TLS remain
-open. See
+The latest published release is `v0.1.3`. Implementation and offline protocol
+tests are complete for the features below; `v0.1.3` adds the array helpers
+described under [Value mapping](#value-mapping). Live acceptance covers
+openGauss 7.0.0 in the PG, A and B compatibility modes (2026-11-27, 2026-12-01,
+2026-12-02, 2026-12-09 and 2026-12-14; see the tracker); the 2026-12-14 run
+added TLS `verify-full`, PG mode, logical decoding and COPY progress, on a
+server with the thread pool enabled. The 2026-12-09 run exercised MD5
+authentication. The 2026-12-16 run checked the `compatibilityMode` declaration
+in PG, A and B modes: auto detection, explicit match and mismatch rejection
+passed over TLS `sslmode=require`, together with quoted-identifier COPY.
+5.x/6.x builds and HA remain open; thread-pool mode rejects LISTEN/NOTIFY. See
 [docs/development-progress.md](docs/development-progress.md) for the exact
 acceptance state and [docs/feature-matrix.md](docs/feature-matrix.md) for the
 per-version evidence.
@@ -122,6 +127,7 @@ Precedence is DSN > service file > environment > `.pgpass`, as in libpq.
 | `connect_timeout` | Per-target connect and startup timeout in seconds. |
 | `target_session_attrs` | `any`, `read-write`, `read-only`, `primary`, `standby`, `prefer-standby`. |
 | `vector_types` | `off` (default) or `auto`; `auto` probes the vector family OIDs once per physical connection. |
+| `compatibilityMode` | `auto` (default), `A`, `B`, `C`, `PG` or `D`; declares the database SQL compatibility mode. `compatibility_mode` is accepted as an alias. |
 | `application_name`, `fallback_application_name` | Startup `application_name`. |
 | `options` | Startup `options` command-line string. |
 | `krbsrvname`, `krbspn` | GSSAPI service name (default `postgres`) and an explicit service principal. |
@@ -145,6 +151,40 @@ an explicit local error instead of being ignored: `sslcrl`, `sslcrldir`,
 `channel_binding`, `hostaddr`, `keepalives*`, `tcp_user_timeout`,
 `load_balance_hosts`, `replication` and `client_encoding`. `sslcert` material
 without its counterpart is rejected too.
+
+`compatibilityMode` describes the database's fixed SQL compatibility mode; it
+never changes the wire protocol or sets the server's mode. It is a driver
+setting and is not sent as a startup runtime parameter. Values are
+case-insensitive. An explicit concrete mode is validated against
+`SHOW sql_compatibility` when the physical connection opens; a mismatch fails
+with both values. A DSN declaration overrides a service-file declaration even
+when the two use different accepted spellings. Conflicting alias spellings in
+the DSN fail locally; conflicting aliases in a service section fail when the
+DSN does not override the mode. One connector rejects two different modes
+reported by its connections, and an empty, unknown or `auto` server report is
+refused rather than guessed.
+
+Under `auto`, the driver reads and caches the server mode per physical
+connection only when generated SQL needs it. `CopyIn`/`CopyInWithOptions` probe
+only when a table, schema or column name needs quoting, so simple lower-case
+names and ordinary `$n` queries skip the probe. `Listener` is a dedicated
+mode-aware session: auto resolves the mode once when that session opens (and
+again after reconnect), before any channel command, so a simple first channel
+still shares that one session-open probe. A quoted identifier uses backticks
+in B mode and standard double quotes in PG, A, C and D modes. When a quoted
+`CopyIn` is the first auto-mode need on an unresolved connection, its probe
+runs on the transaction's pinned session after `BEGIN`; a server-side probe
+failure aborts that transaction. Declare a concrete `compatibilityMode` to
+validate before any transaction starts.
+
+SQL placeholders are `$1`, `$2`, ... in every compatibility mode. The driver
+sends SQL unchanged and does **not** rewrite `?` or `:name`. Those are client
+API conventions, not wire-protocol requirements: `?` can also be a JSONB
+operator, and in B mode it becomes a parameter marker only when a session
+setting such as dolphin's compatibility switch is enabled. Choosing a
+different placeholder style by database mode would therefore change SQL
+meaning or depend on session state. Continue to emit numbered `$n`
+placeholders from application SQL and ORM dialects.
 
 `vector_types=auto` runs one `pg_catalog.pg_type` query after the session is
 ready and caches the result on that physical connection. A 5.x server, or a
@@ -232,13 +272,17 @@ Capabilities that differ are probed from the server:
   because `server_version` stays PostgreSQL-compatible (9.2.4 on 7.0);
 - the vector family OIDs come from `pg_catalog.pg_type` (`DetectVectorTypes`, or
   `vector_types=auto` for a probe at connect time);
+- the optional-feature state comes from `DetectCapabilities`: version, hstore,
+  vector types, logical decoding, LISTEN/NOTIFY and COPY progress each report
+  available, unavailable or unknown with evidence, cached per physical session;
 - new SQL is passed through, and the server decides whether it can run it.
 
-Live evidence currently covers 7.0.0 in A and B compatibility modes. The
-2026-12-02 B-mode pass on build 2397a86f also covers the Unreleased runtime
-parameters, a raw `[]byte` bytea round trip and an array round trip. 5.x and
-6.x runs still need their own endpoints; a 6.x dataVec build may use OIDs other
-than the 7.x kernel types, which the catalog probe handles.
+Live evidence currently covers 7.0.0 in PG, A and B compatibility modes,
+including a TLS `verify-full` pass, logical decoding and COPY progress on a
+thread-pool server. The 2026-12-02 B-mode pass on build 2397a86f covers the
+`v0.1.3` runtime parameters, a raw `[]byte` bytea round trip and an array round
+trip. 5.x and 6.x runs still need their own endpoints; a 6.x dataVec build may
+use OIDs other than the 7.x kernel types, which the catalog probe handles.
 
 ## Features
 
@@ -259,8 +303,10 @@ than the 7.x kernel types, which the catalog probe handles.
 - Endpoints: multiple hosts tried in order, per-target TLS name checks and
   passfile matching, Unix-domain sockets, custom dialers
   (`NewConnectorWithDialer`) and `target_session_attrs` role selection.
-- Values: text parameters and results. A `[]byte` parameter is a bytea value
-  and is sent in the hex form. The driver decodes bool, integers,
+- Values: text parameters and results by default, with opt-in binary results
+  for prepared statements (`Config.PreparedBinaryResults`). A `[]byte`
+  parameter is a bytea value and is sent in the hex form. The driver decodes
+  bool, integers,
   floats, bytea, date, timestamp and timestamptz; every other type, including
   numeric, JSON/JSONB, UUID, enums, domains and vectors, is returned
   as the exact server text. Arrays are returned as text too and decode through
@@ -293,39 +339,101 @@ than the 7.x kernel types, which the catalog probe handles.
   `ColumnTypeDatabaseTypeName` reports a 6.x dataVec type whose OIDs differ from
   the 7.x kernel types. `vector_types=auto` runs the same probe once at connect
   time; `off` (the default) leaves it to an explicit call.
+- `DetectCapabilities` returns a per-session report of version, hstore, vector
+  types, logical decoding, LISTEN/NOTIFY and COPY progress. Every capability is
+  `available`, `unavailable` or `unknown` with the evidence that produced it.
+  Missing catalog privileges leave the capability unknown instead of failing
+  the call; a transaction or open COPY stream is refused before any probe.
+  LogicalDecoding describes `wal_level` and `max_replication_slots`, not the
+  account's right to create a slot.
+- `Config.Logger *slog.Logger` receives lifecycle, prepare, query and command
+  diagnostics. A nil logger (the default) keeps the driver silent. Records carry
+  the driver name, backend connection id, stage, duration and SQLSTATE, and
+  never include the password or SQL text. A DSN cannot set it; assign it before
+  `NewConnectorFromConfig`.
 - `NewListener` keeps a dedicated LISTEN/NOTIFY session and reconnects with
   backoff. Because openGauss delivers a published notification with the next
   statement's response instead of waking an idle client, an idle listening
   session is probed once a second so notifications arrive promptly.
 - `ExecuteMultiSearch` runs a vector query per argument set on pinned sessions
   and restores scan parameters afterwards.
+- `Config.NoticeHandler` delivers NOTICE and WARNING messages on pooled
+  connections; a nil handler discards them. The callback runs on the
+  connection's reading goroutine, so it must return quickly and must not use
+  the same connection. `Listener.SetNoticeHandler` remains the listening
+  session's own hook.
+- `CreateLogicalSlot`, `DropLogicalSlot`, `ReadLogicalChanges` and
+  `PeekLogicalChanges` wrap the SQL logical decoding functions. They need
+  `wal_level=logical`, a free slot and an account with replication rights;
+  the change rows keep the output plugin's text in `LogicalChange.Data`.
+- `QuoteIdentifier` and `QuoteLiteral` are exported for callers that build SQL
+  by hand; the first returns a standard double-quoted identifier, because a
+  B-mode database reads that as a string and needs backticks.
+- `Config.PreparedBinaryResults` opts prepared statements into binary results
+  for int2/int4/int8, bytea and uuid; other types and one-shot queries stay
+  text, and the decoded Go values match the text path.
+- The `hstore` subpackage provides `hstore.Hstore` as a `sql.Scanner` and
+  `driver.Valuer` for the server's hstore text form; the extension is installed
+  on the 7.0.0 test databases and `TestLiveHstore` round-trips it.
+- `NullTime` is a nullable `time.Time` scanner/valuer. `EnableInfinityTs` maps
+  the server's infinity timestamps to Go times on decode and encode;
+  `FormatTimestamp` and `ParseTimestamp` expose the server timestamp text
+  format. Without `EnableInfinityTs`, infinity and BC text stays text.
+
+The logger is configured on `Config`, before the connector is built:
+
+```go
+cfg, err := opengauss.ParseDSN(dsn)
+if err != nil {
+    return err
+}
+cfg.Logger = slog.New(slog.NewTextHandler(os.Stderr,
+    &slog.HandlerOptions{Level: slog.LevelInfo}))
+connector, err := opengauss.NewConnectorFromConfig(*cfg)
+if err != nil {
+    return err
+}
+db := sql.OpenDB(connector)
+```
 
 ## Limits
 
-- Only one live server build (7.0.0) has been recorded, in A and B modes; 5.x,
-  6.x and the remaining compatibility modes still need live evidence.
-- TLS work and live TLS evidence are deferred (owner's decision, 2026-11-26),
-  and the next test environment does not include TLS. The six `sslmode` values,
-  client certificates and verification work offline; none has run against a real
-  certificate yet. See the
-  [deferred scope](docs/development-progress.md#deferred-scope).
-- Binary result format is not implemented; results are requested as text. Binary
-  `COPY` is supported in both directions with raw field values. The upstream
-  driver requests binary only for int2/int4/int8, bytea and uuid in the extended
-  protocol, and the decoded values are the same either way.
+- One live server build (7.0.0) has been recorded, in PG, A and B modes; 5.x,
+  6.x, the C and D modes, HA and a thread-pool-off restart still need live
+  evidence.
+- Live TLS now covers `sslmode=require`, `verify-full` against the server CA, a
+  `RegisterTLSConfig` policy, an unrelated-root-pool failure and a mismatched
+  host name (2026-12-14), plus inline PEM material and an encrypted
+  `sslkey`/`sslpassword` (2026-12-15). A mutually authenticated
+  client-certificate exchange remains unmeasured because the test server does
+  not request a client certificate. See the
+  [TLS status](docs/development-progress.md#deferred-scope).
+- `Config.PreparedBinaryResults` opts prepared statements into the server's
+  binary result format for int2/int4/int8, bytea and uuid; unsupported types
+  and one-shot queries stay text. The decoded Go values match the text path.
+  Binary `COPY` is supported in both directions with raw field values.
 - `target_session_attrs` other than `any` costs one role probe per connection,
-  as the upstream driver's validation does. `prefer-standby` follows libpq's
-  two-pass dial: it tries the whole target list first and then the first
-  standby, so a primary first in the list costs one extra connection attempt.
+  as the upstream driver's validation does. `prefer-standby` keeps the first
+  acceptable server as a fallback instead of re-dialing the list as libpq does,
+  so a primary first in the list is used only when no standby is among the
+  endpoints; the outcome is the same without a second pass.
 - `NewListener` targets 7.x: the 7.0.0 LTS release notes are the first that list
   LISTEN/NOTIFY, and no 5.x/6.x server has been tested. Because openGauss
   delivers a notification with the next response instead of waking an idle
   client, the listener sends an empty statement once a second; many listeners
   add that fixed per-second load, and the behaviour with the thread pool
-  enabled is not measured.
+  enabled is a server restriction: `LISTEN` fails with SQLSTATE 0A000, so a
+  listener needs `enable_thread_pool=off`; that path passed live on
+  2026-12-14.
 - Closing a `COPY ... TO STDOUT` reader before the end reads and discards the
   remaining data so the transaction stays usable; only a context cancel stops
   the server early.
+- A B (MySQL) database reads `"name"` as a string, not an identifier, so
+  `CopyIn` and the listener write simple lower-case names bare and quote names
+  that need quoting with B-mode backticks or PG/A/C/D double quotes. `CopyIn`
+  probes `sql_compatibility` only for a name that needs quoting; `Listener`
+  resolves auto mode once when its dedicated session opens, even if its first
+  channel is a simple name.
 - A vector is bound and read as text, which the official guide also does; a
   typed vector codec is not implemented. The OIDs of the vector family are
   resolved by `DetectVectorTypes` (or `vector_types=auto`), including a 6.x
@@ -354,13 +462,22 @@ golangci-lint run ./...
 ```
 
 The live acceptance suite runs against a disposable database when
-`OPENGAUSS_DSN` is set. TLS is not part of the live environment: run with
-`sslmode=disable` and record the TLS column as deferred. The recorded 7.0.0
-passes cover A and B compatibility modes; 5.x and 6.x still need their own
-endpoints.
+`OPENGAUSS_DSN` is set. The 2026-12-14 pass ran over `sslmode=verify-full` and
+needs `OPENGAUSS_SSLROOTCERT` for the server CA; the TLS cases run only when
+that variable is set. The recorded 7.0.0 passes cover PG, A and B compatibility
+modes; 5.x and 6.x still need their own endpoints. A thread-pool server rejects
+`LISTEN`, so `TestLiveNotifications` skips there and a test that skips is not a
+pass. The live account must be able to create tables (and, for the function
+example, functions) in `public`: an openGauss database owner may still lack
+`CREATE` on the `public` schema and function creation in `public` needs
+`sysadmin`. When the server is reachable only through a tunnel, forward a local
+port to it and point the DSN at the forward: the 2026-12-09 run reached its
+server that way.
 
 ```sh
-OPENGAUSS_DSN="host=... user=... password=... dbname=..." go test -run '^TestLive' -v ./...
+OPENGAUSS_DSN="host=... user=... password=... dbname=..." \
+OPENGAUSS_SSLROOTCERT=/path/to/ca.crt \
+go test -run '^TestLive' -v ./...
 ```
 
 ## Documentation

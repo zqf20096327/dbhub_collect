@@ -4,7 +4,7 @@
 
 <h1 align="center">Percona Database Service</h1>
 
-<h3 align="center">One control plane for MySQL and PostgreSQL on your own Kubernetes clusters.</h3>
+<h3 align="center">One control plane for MySQL and PostgreSQL on Amazon EKS in your own AWS account.</h3>
 
 <p align="center">
   Create, connect, scale, back up, restore and monitor databases from one UI.<br>
@@ -23,6 +23,7 @@
 </p>
 
 <p align="center">
+  <a href="https://pds.percona.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=pds">Website</a> ·
   <a href="#quick-start-on-local-kubernetes">Quick start</a> ·
   <a href="docs/architecture.md">Architecture</a> ·
   <a href="docs/deployment.md">Deployment</a> ·
@@ -30,11 +31,11 @@
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
-Percona Database Service (PDS) is a control plane for running MySQL and PostgreSQL on your
-own Kubernetes clusters. Platform engineers create, connect, scale, back up,
-restore, monitor and delete databases from one UI, and open Percona support
-cases from the same place. The data stays in your clusters and your backup
-buckets.
+Percona® Database Service (PDS) is an open source control plane for running MySQL and PostgreSQL
+on Amazon EKS in your own AWS account. It also connects Kubernetes clusters you run yourself.
+Platform engineers create, connect, scale, back up, restore, monitor and delete databases from one
+UI, and open Percona support cases from the same place. The data stays in your clusters and your
+backup buckets.
 
 PDS is in alpha. There is no backward compatibility yet. It provisions MySQL (Percona XtraDB Cluster) and
 PostgreSQL (Percona Operator for PostgreSQL, behind PgBouncer).
@@ -229,7 +230,7 @@ docs/             Architecture, deployment and the compatibility contract
 
 | To | You need |
 |----|----------|
-| Develop the UI or the adapter | Go 1.26.11+, Node.js 22.23.4, 24.22.1 or 26.12.1 or later, Docker |
+| Develop the UI or the adapter | Go 1.26.12+, Node.js 22.23.4, 24.22.1 or 26.12.1 or later, Docker |
 | Run the lab on a laptop | See [Quick start on local Kubernetes](#quick-start-on-local-kubernetes) |
 | Install a hub on a cluster | Kubernetes 1.27+ and a default StorageClass |
 | Join an environment | `kubectl` and `helm`, plus `aws` and `eksctl` unless you pass `--local` |

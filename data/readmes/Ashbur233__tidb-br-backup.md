@@ -15,7 +15,7 @@ cp backup.conf.example backup.conf
 chmod 600 backup.conf
 ```
 
-在 `backup.conf` 中填写 `PD_ENDPOINTS`、`BR_BIN` 和 `LOG_DIR`。用 `RETENTION_DAYS` 设置保留天数，单位为 24 小时，默认 `7`。每个集群和备份目标使用独立的备份目录或 S3 前缀，也各自使用一个本机日志目录。配置文件由 Bash 加载，使用自己管理的配置文件。
+在 `backup.conf` 中填写 `PD_ENDPOINTS`、`BR_BIN` 和 `LOG_DIR`。用 `RETENTION_DAYS` 设置保留天数，单位为 24 小时，默认 `7`。每个集群和备份目标使用独立的备份目录或 S3 前缀，也各自使用一个日志目录。NAS 模式下，`LOG_DIR` 可以与 `NAS_BACKUP_DIR` 相同。配置文件由 Bash 加载，使用自己管理的配置文件。
 
 ### NAS
 
@@ -52,10 +52,10 @@ AWS_BIN='/usr/local/bin/aws'
 /bin/bash /opt/tidb-br-backup/tidb-br-backup.sh /opt/tidb-br-backup/backup.conf
 ```
 
-省略参数时，脚本读取同目录下的 `backup.conf`。在同一账号的 `crontab -e` 中加入以下条目可每天凌晨 2 点执行。时间以 cron 所用时区为准。先确保 cron 账号能写入重定向使用的日志目录。每个备份目标安排在一台机器上调度。
+省略配置文件参数时，脚本读取同目录下的 `backup.conf`。以下示例每天凌晨 2 点按 cron 所用时区执行，脚本日志使用北京时间。请先创建 `cron.log` 的父目录并确认执行账号有写权限，再在该账号的 `crontab -e` 中添加以下一行。每个备份目标安排在一台机器上调度。
 
 ```cron
-0 2 * * * /bin/bash /opt/tidb-br-backup/tidb-br-backup.sh /opt/tidb-br-backup/backup.conf >> /var/log/tidb-br/cluster-a/cron.log 2>&1
+0 2 * * * TZ=Asia/Shanghai /bin/bash /opt/tidb-br-backup/tidb-br-backup.sh >> /var/log/tidb-br/cluster-a/cron.log 2>&1
 ```
 
 ## 清理与日志
@@ -63,5 +63,8 @@ AWS_BIN='/usr/local/bin/aws'
 - BR 返回成功且脚本检查 `backupmeta` 非空后，按备份开始时间清理过期数据。只处理当前目标下由脚本登记的备份。同一日志目录的任务通过 `flock` 防止重叠执行。
 - 备份失败时跳过本轮清理，之前的备份继续保留。失败留下的备份文件在过期后随下一次成功的备份清理。清理单个备份失败时会保留登记标记，后续成功运行可重试。
 - S3 清理针对当前对象。桶开启版本控制时，用 S3 Lifecycle 回收非当前版本和过期删除标记。未完成的分段上传也可通过 Lifecycle 回收。［[S3 Lifecycle 操作](https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html)］
-- `LOG_DIR/backup.log` 记录备份、验证、清理与错误。每次运行的 `full-*/br.log` 是 BR 日志，`full-*/console.log` 记录 BR 的标准输出和错误。上述 cron 示例另将配置读取等初始化错误记录到 `cron.log`。所有脚本日志的时间戳使用 UTC，备份保留期限只适用于备份数据。
+- `cron.log` 通过 `>> ... 2>&1` 追加脚本输出，包括初始化错误、备份开始与结果、清理结果和锁冲突。手动运行时可直接在终端查看进度。
+- `LOG_DIR/backup.log` 同时记录脚本运行状态和挂载检查、清理等命令的错误详情。
+- 脚本每次只调用一次 `br backup full`。`full-*` 存放全量备份数据，`br-logs-full-*` 存放该次运行的 `br.log` 和 `console.log`，分别记录 BR 详细日志和控制台输出。
+- 脚本日志默认使用运行环境的本地时区，并标明 UTC 偏移，例如 `2026-12-14T09:36:22+08:00`。可在 `backup.conf` 中加上 `export TZ=Asia/Shanghai` 固定使用北京时间。备份保留期限只适用于备份数据。
 - 退出码 `0` 表示备份与清理均成功，`75` 表示已有同一任务运行。备份或清理失败均返回非零，具体阶段和 BR 退出码可在 `backup.log` 查看。

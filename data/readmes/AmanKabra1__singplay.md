@@ -225,3 +225,12 @@ non-commercial use only; use a Pro plan if the app ever earns money.
    `<origin>/api/auth/google/callback` to the Google OAuth client's authorised
    redirect URIs. Add your R2 bucket's CORS rule to allow `PUT` from the origin so
    browser uploads work.
+
+## Current deployment
+
+- **Status:** deployed (2026-12-13) to Vercel (Hobby) at https://singplay.vercel.app, with TiDB Cloud Serverless as the database.
+- **How it was deployed:** `vercel link --project singplay`, production env vars added with `vercel env add`, then `vercel deploy --prod` from the CLI. The Vercel GitHub app is not installed on this repo, so pushes do **not** auto-deploy; redeploy with `vercel deploy --prod`.
+- **Production env vars set:** `NEXT_PUBLIC_APP_URL`, `AUTH_SECRET`, `DATABASE_URL`, `ADMIN_EMAIL`, `EMAIL_FROM`.
+- **Not configured yet:** Cloudflare R2 (admin uploads will not work on Vercel's read-only disk), Jamendo, Google OAuth, Resend (verification/reset emails only reach the function logs).
+- **Schema note:** the TiDB schema already exists. `npm run db:push` currently wants to add a unique index on `karaoke_progress` and asks to truncate that table, so skip it unless you accept that.
+- **To enable uploads:** create a Cloudflare R2 bucket and CORS rule, add the five `R2_*` variables in Vercel, and redeploy (see the Deploying section above).

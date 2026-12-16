@@ -30,15 +30,21 @@
   <img src="https://img.shields.io/badge/DATABASE-TIDB_%2F_MYSQL-F97316?style=for-the-badge&logo=mysql&logoColor=white&labelColor=18181B" alt="TiDB Cloud / MySQL">
 
   <p>
+    <strong>🌐 Bahasa:</strong> <strong>🇮🇩 Indonesia</strong> &nbsp;|&nbsp; <a href="README.en.md">🇺🇸 English</a>
+  </p>
+
+  <p>
     <a href="https://si-elearning-programming-production.up.railway.app"><strong>Buka Live Demo</strong></a>
+    &nbsp;&bull;&nbsp;
+    <a href="docs/SRS_E-FORVM.pdf"><strong>Dokumen SRS (PDF)</strong></a>
+    &nbsp;&bull;&nbsp;
+    <a href="#informasi-proyek-kuliah">Info Mata Kuliah</a>
     &nbsp;&bull;&nbsp;
     <a href="#fitur-utama">Fitur Utama</a>
     &nbsp;&bull;&nbsp;
     <a href="#arsitektur--perancangan-database">Arsitektur &amp; ERD</a>
     &nbsp;&bull;&nbsp;
     <a href="#instalasi-lokal">Instalasi Lokal</a>
-    &nbsp;&bull;&nbsp;
-    <a href="#deploy-produksi-railway--tidb-cloud">Deploy Produksi</a>
     &nbsp;&bull;&nbsp;
     <a href="#akun-demo-pengujian">Akun Demo</a>
   </p>
@@ -51,6 +57,20 @@
 **E-FORVM** (*SI E-Learning Programming*) adalah platform pembelajaran pemrograman **Full-Stack Laravel 12 (MVC)** yang menggabungkan **Learning Management System (LMS) multi-role**, **forum diskusi komunitas gaya Reddit**, **pembayaran langganan Pro terintegrasi Midtrans Snap**, serta pengalaman **Progressive Web App (PWA) mobile-first** dengan estetika **Neo-Brutalism** (mendukung Light &amp; Dark Mode tanpa FOUC).
 
 Aplikasi ini dirancang siap produksi untuk deployment container Docker di **Railway (Region SEA Singapore)** dengan database **TiDB Cloud / MySQL 8**, proteksi keamanan berlapis, serta cakupan **29 pengujian otomatis PHPUnit (367 assertions)**.
+
+---
+
+## INFORMASI PROYEK KULIAH
+
+Repositori ini dikembangkan sebagai **Tugas Ujian Akhir Semester (UAS)** pada mata kuliah **Proyek Perangkat Lunak**, Program Studi **Sistem Informasi**, **Universitas Lancang Kuning**.
+
+| Informasi | Detail |
+| :--- | :--- |
+| **Mata Kuliah** | Proyek Perangkat Lunak |
+| **Dosen Pengampu** | Edi Purwanto, M.Kom |
+| **Program Studi / Kampus** | Sistem Informasi — Universitas Lancang Kuning |
+| **Tim Pengembang (Kelompok 1)** | Muhamad Hilal Akram, Royharto Bonifasuis, Pardiansyah Putra, Reyhan Alfajri, Raihan Afif, Risky Saputra |
+| **Dokumen Spesifikasi (SRS)** | [`docs/SRS_E-FORVM.pdf`](docs/SRS_E-FORVM.pdf) (Standar IEEE 830, UML, ERD, &amp; RTM) |
 
 ---
 
@@ -265,7 +285,7 @@ SI_E-Learning_Programming/
 │   ├── migrations/          # Skema LMS, Forum, Langganan Midtrans, & indexes
 │   └── seeders/             # 34 pengguna, 30 kelas, materi, tugas, kuis, forum demo
 ├── docker/                  # Startup script produksi (render-start.sh)
-├── docs/                    # Banner repo, diagram arsitektur, & ERD
+├── docs/                    # Banner repo, diagram arsitektur, ERD, & SRS_E-FORVM.pdf
 ├── public/                  # CSS (style.css, forum.css), JS, manifest PWA, sw.js
 ├── resources/views/         # Blade layouts, partials, LMS, Forum, Profil, Admin
 ├── routes/                  # web.php & api.php (/api/midtrans/webhook)

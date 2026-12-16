@@ -11,8 +11,8 @@ Built from the ground up to work identically on standalone MySQL 8.0+ servers, M
 - **Pure client-driven SQL transactions** — no stored procedures, triggers, views, `RETURNING` clauses, or database advisory locks.
 - **No `FOR UPDATE SKIP LOCKED` required** — queue polling reads a bounded candidate window and claims items with compare-and-set updates, staying compatible with SQL proxies and strict query validators.
 - **Strict-DDL schema (`sql/0001_init.sql`)** — no `AUTO_INCREMENT`, `FOREIGN KEY`s, `CHECK` constraints, generated columns, or secondary `UNIQUE` indexes:
-  - Monotonic 64-bit `BIGINT` sequence IDs (`(micros << 12) | seq`) preserve deterministic FIFO ordering without `AUTO_INCREMENT` coordination.
-  - Binary UTF-8 collation (`utf8mb4_bin`) guarantees exact, case-sensitive matching for instance IDs, KV keys, session IDs, and tags across both MySQL and TiDB.
+  - `BIGINT` sequence IDs increase monotonically within each process. Each ID combines a millisecond timestamp, a sequence counter, and a random 13-bit process identifier. Worker polls sort eligible candidates by `visible_at`, then by ID.
+  - Text identifiers use the case-sensitive `utf8mb4_bin` collation. In MySQL 8, this collation treats trailing ASCII spaces as insignificant in comparisons. For portable KV keys, avoid distinguishing keys solely by trailing spaces.
   - All composite primary keys and secondary indexes stay under InnoDB's 3072-byte prefix ceiling.
 - **Lease lock ordering** — every orchestration mutation acquires locks in a fixed order (`instance_locks` → `orchestrator_queue` → `instances`/`executions`/`history`/`kv_*` → `worker_queue`), and worker session mutations lock `sessions` before `worker_queue`.
 - **Flexible schema lifecycle** — auto-migrates on startup by default (`CREATE TABLE IF NOT EXISTS`), or disables runtime DDL (`auto_migrate(false)`) when schemas are managed by external migration pipelines.
@@ -22,10 +22,13 @@ Built from the ground up to work identically on standalone MySQL 8.0+ servers, M
 
 ## Installation
 
+The provider requires Rust 1.94 or later.
+
 ```toml
 [dependencies]
 duroxide = "0.2.1"
 duroxide-mysql-tidb = "0.2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
 For Duroxide 0.1.32, use `duroxide-mysql-tidb = "0.1"` (0.1.2).
@@ -43,6 +46,8 @@ For Duroxide 0.1.32, use `duroxide-mysql-tidb = "0.1"` (0.1.2).
 ## Quick Start
 
 From a checkout, set `DATABASE_URL` to a MySQL or TiDB **test database** and run `cargo run --example basic`. The [example](examples/basic.rs) creates tables with the `example_` prefix, runs a greeting orchestration and prints `Hello, Duroxide!`. It uses a new instance ID on each run.
+
+The standalone example below uses the connection URL in the code and the fixed instance ID `order-42`. Use a fresh instance ID when repeating it against the same test database.
 
 ```rust
 use std::sync::Arc;
@@ -153,7 +158,8 @@ If the resolver returns `Err`, `MysqlProvider` surfaces a retryable `ProviderErr
 ### Pool and queue tuning
 
 - Provider-managed pools use `READ COMMITTED` by default to reduce InnoDB gap locking during queue claims. With `from_pool` or a resolver, the caller owns session setup. Apply the desired isolation level to **every new connection** and point all pools at the same logical database and table prefix.
-- The default pool limit is 16 connections per provider-managed pool. Size all replicas together against the database connection limit. A larger candidate window can help when dispatchers repeatedly contend for the same visible rows. The default is 8 and the supported range is 1–64. Use `MysqlProviderConfig::candidate_batch_size`, or on provider main call `with_candidate_batch_size` on a provider constructed from an external pool.
+- The default pool limit is 16 connections per provider-managed pool. Size all replicas together against the database connection limit. A larger candidate window can help when dispatchers repeatedly contend for the same visible rows. The default is 8 and the supported range is 1–64. Use `MysqlProviderConfig::candidate_batch_size` for a provider-managed pool or `MysqlProvider::with_candidate_batch_size` for an external pool.
+- If an orchestration poll cannot claim any instance in a full window, the next poll continues past that window and wraps around. This lets unrelated work proceed while events wait for their target workflows to start. A successful claim resets polling to the oldest visible message.
 - For externally managed schemas, apply `schema_ddl(prefix)` before starting workers with `auto_migrate(false)`. Use the same prefix on every pool that serves that workload. This mode skips startup DDL and allows a resolver to initialize before a pool is available.
 - Both SQL and memory fetches short-poll. The runtime dispatcher controls idle polling intervals. To inspect internal acknowledgement retries, enable the `duroxide_mysql_tidb::provider=debug` tracing filter in your application's subscriber.
 
