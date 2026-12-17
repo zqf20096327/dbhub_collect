@@ -3438,5 +3438,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "efe768f20739": {
+  "identity": {
+   "one_liner": "Harness STO 教程，展示带环境级 OPA 策略的多服务安全扫描流水线。",
+   "review": "这是 Harness Security Testing Orchestration 的一份实操教程仓库，演示如何将 Trivy 扫描步骤嵌入 CI/CD 流水线，并用 OPA 策略按环境分级门禁：Dev 告警、QA 阻断 Critical、Prod 阻断 High 及以上。面向拥有 Harness 账户（STO/CD/CI 模块）、Kubernetes 集群与 Docker Hub/GitHub 凭据的用户，约 30 分钟完成配置。示例应用为 Java Spring Boot 四服务电商应用，仓库要求先 fork 到自己账号。",
+   "highlights": [
+    "每个部署阶段对三个镜像（应用、postgres:16-alpine、nginx:1.27-alpine）并行运行 Trivy 扫描步骤",
+    "扫描步骤的 fail_on_severity 设为 none，门禁行为由附加的 OPA 策略集决定",
+    "策略动作按环境递进：Dev 对 Critical 警告，QA 对 Critical 阻断，Prod 对 High 和 Critical 阻断，结果可在 Policy Evaluations 标签页查看"
+   ],
+   "use_cases": [
+    "学习在 Harness 中配置 STO、CD、CI 模块的安全扫描与 OPA 门禁流水线",
+    "演示无策略时扫描仅提供可见性、带策略后可在 QA/Prod 阶段阻断部署的差异",
+    "为多服务多环境（dev/qa/prod Kubernetes 命名空间）交付流水线提供可复制的配置样例"
+   ]
+  },
+  "sha": "efe768f20739",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

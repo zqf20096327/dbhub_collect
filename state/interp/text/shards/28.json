@@ -3697,5 +3697,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c109a3795a45": {
+  "identity": {
+   "one_liner": "用 Rust 实现的 Raft 分布式共识算法核心模块库",
+   "review": "raft-rs 是 TiKV 项目维护的 Rust crate，实现 Raft 共识算法的核心 Consensus Module，不包含日志存储、状态机和网络传输组件，使用者需自行构建这三部分。支持 rust-protobuf 和 Prost 两种 gRPC 消息编解码方式，最低支持 Rust 1.44.0（prost-codec 特性要求 1.85+）。",
+   "highlights": [
+    "仅实现 Raft 四要素中的核心共识模块，Log、State Machine、Transport 需自行构建，支持定制化组合",
+    "可通过 prost-codec 特性切换 Prost 0.14 编解码，默认使用 rust-protobuf",
+    "使用 Criterion 进行基准测试，支持基于 baseline 的分支间性能对比"
+   ],
+   "use_cases": [
+    "为 Rust 编写的分布式系统提供 Raft 共识算法核心模块",
+    "需要自行实现日志存储、状态机和传输层并组装完整 Raft 系统的场景",
+    "作为学习或研究 Raft 算法 Rust 实现的代码参考"
+   ]
+  },
+  "sha": "c109a3795a45",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05283bb2a81e": {
+  "identity": {
+   "one_liner": "基于 FastAPI 和 TiDB Cloud 的只读房屋数据 API，用于课程演示",
+   "review": "这是一个面向 BSPJI 课程教学场景的演示项目，用 FastAPI 包装 TiDB Cloud 中的房屋数据表，提供按城市查询、按 ID 查询和区域列表三个 GET 端点。数据库用户仅有 SELECT 权限，API 无法写数据。README 记录了 VM 重启后需重新运行 run.sh 及隧道、公网隧道被代理阻断、密码只能通过环境变量传递等运维限制。",
+   "highlights": [
+    "提供 GET /rumah（支持 kota 与 limit 参数，默认 10、上限 100）、GET /rumah/{id}、GET /wilayah（398 条区域）三个只读端点",
+    "数据库连接使用 SELECT-only 的学生用户，API 不具备写数据能力",
+    "依赖 fastapi、uvicorn、mysql-connector-python，通过 run.sh 启动，密码经环境变量注入"
+   ],
+   "use_cases": [
+    "课程中配合 n8n HTTP Request 节点演示 API 集成流程",
+    "按城市或 ID 查询 TiDB Cloud 中存储的房屋与区域数据",
+    "作为教学示例展示只读 API 的部署与重启流程"
+   ]
+  },
+  "sha": "05283bb2a81e",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

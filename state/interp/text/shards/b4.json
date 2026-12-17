@@ -4207,5 +4207,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3449f5d48b4f": {
+  "identity": {
+   "one_liner": "将数据库只读查询封装为 Token 认证 HTTP 接口的代理平台",
+   "review": "该平台把 MySQL、PostgreSQL、达梦、Oracle 的只读 SELECT 查询代理为带 Bearer Token 的 HTTP 接口，调用方无需持有数据库凭据或安装驱动。面向单管理员、单实例场景，提供网页配置、多 Token 管理、调用统计与行数/超时限制，用 SQLite 持久化、AES-GCM 加密密码，单 Docker 容器部署。README 明确其不含多用户/RBAC、计费与集群功能，目标账号仍须只读。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、达梦 DM、Oracle 四类数据库的只读查询代理，输出 JSON/CSV/Markdown/HTML 四种格式",
+    "提供多 Token 分发、IP 白名单、最大返回行数与超时限制，并内置调用统计仪表盘",
+    "单 Docker 容器部署，SQLite 持久化配置，AES-GCM 加密数据库密码与 Token，提供 amd64/arm64 离线镜像包"
+   ],
+   "use_cases": [
+    "为业务系统、报表脚本或 AI 工具提供无需保存数据库凭据的只读查询接口",
+    "将查询结果以 CSV/Markdown/HTML 形式导出或用于文档与浏览器展示",
+    "需要按应用分发、轮换、撤销 Token 并统计调用情况的查询接入管理"
+   ]
+  },
+  "sha": "3449f5d48b4f",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f68be06903bd": {
+  "identity": {
+   "one_liner": "在 Tidbyt 设备上显示 AWS、GCP、Azure 云服务状态的 Pixlet 应用",
+   "review": "该项目提供两款 Pixlet 应用：一款以单行三列（logo + 状态点）形式展示 AWS、GCP、Azure 的服务健康状态，另一款展示 OpenAI、Anthropic、Groq 的 AI 服务状态。状态数据来自各家免密钥的公开 status 页面，图标以 base64 内嵌以保证离线渲染。适用于已拥有 Tidbyt 设备的用户，通过 .env 配置 API token 与设备 ID，用 refresh.sh 定时渲染并推送。注意 Azure 源不做区域与时效过滤，请求超时会中止渲染并保留设备最后一帧。",
+   "highlights": [
+    "从各提供商免密钥的公开状态源（AWS currentevents、GCP incidents.json、Azure status feed）读取数据",
+    "状态点分绿/红/灰三色：AWS 与 GCP 有区域和 72 小时时效过滤，Azure 仅检查是否列出事件；状态源出错时显示灰点",
+    "图标以 base64 内嵌支持离线渲染，refresh.sh 作为唯一入口可由 cron 调度，并附带 10 MB 就地日志轮转逻辑"
+   ],
+   "use_cases": [
+    "在 Tidbyt 屏幕上持续监控 AWS、GCP、Azure 是否有进行中的服务事件",
+    "监控 OpenAI、Anthropic、Groq 等 AI 服务商的公开状态页健康信息",
+    "通过 cron 定时任务（示例为每 5 分钟）自动渲染并推送到多台设备"
+   ]
+  },
+  "sha": "f68be06903bd",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4255,5 +4255,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ff96500c4ed1": {
+  "identity": {
+   "one_liner": "连接 ClickHouse 的 MCP 服务器，提供只读 SQL 查询与元数据浏览工具",
+   "review": "这是一个实现了 MCP 协议的服务器，用于让 AI 助手连接 ClickHouse 或内嵌的 chDB 引擎。提供 run_query、list_databases、list_tables 三个工具，默认以只读模式执行 SQL，支持命名参数绑定、结果字节上限截断、DESCRIBE/EXPLAIN ESTIMATE 预检查，可通过环境变量开启写权限。适合需要让大模型助手安全访问 ClickHouse 数据的分析场景。",
+   "highlights": [
+    "提供 run_query/list_databases/list_tables 工具，默认只读，可用 CLICKHOUSE_ALLOW_WRITE_ACCESS 开启写入",
+    "支持 ClickHouse {name:Type} 命名参数绑定、DESCRIBE 与 EXPLAIN ESTIMATE 查询预检查、结果 JSON 大小限制与截断",
+    "可选安装 chDB 扩展（pip install 'mcp-clickhouse[chdb]'）以使用内嵌引擎执行查询"
+   ],
+   "use_cases": [
+    "让 MCP 客户端（AI 助手）浏览 ClickHouse 数据库与表结构并执行只读分析查询",
+    "执行大查询前用 DESCRIBE/EXPLAIN ESTIMATE 检查结果 schema 与预估读取量",
+    "通过 chDB 直接对文件、URL 等数据源运行 SQL 而无需单独部署 ClickHouse 服务"
+   ]
+  },
+  "sha": "ff96500c4ed1",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3fcbe54c006": {
+  "identity": {
+   "one_liner": "Oracle JDBC 驱动 SPI 扩展，以 Provider 集成云平台认证与集中配置",
+   "review": "该项目实现 oracle.jdbc.spi 包中的 SPI 接口，为 Oracle JDBC 23.3+ 驱动提供两类 Provider：集中配置 Provider（通过 jdbc:oracle:thin:@config-{name}:// 形式 URL 提供完整连接信息）和资源 Provider（通过连接属性提供连接串、凭据、SSLContext 等单项资源）。涵盖 OCI、Azure、GCP、AWS、HashiCorp 等云平台及 OpenTelemetry、Spring、Jackson 集成模块，以独立 jar 发布于 Maven Central，需自备 ojdbc17 等驱动依赖，接入时无需修改应用代码。",
+   "highlights": [
+    "提供集中配置 Provider 与资源 Provider 两类 SPI 实现，通过 ServiceLoader 被 Oracle JDBC 驱动定位",
+    "模块覆盖 OCI、Azure、GCP、AWS、HashiCorp，及 OpenTelemetry/JFR 可观测性、Spring、Jackson OSON、Pkl 集成",
+    "以独立 jar 发布于 Maven Central，驱动声明为 provided 依赖，不随模块传递引入"
+   ],
+   "use_cases": [
+    "使用 Azure/GCP/AWS 等集中配置服务管理 Oracle 数据库连接信息的应用",
+    "通过 OAuth Token Provider 等资源 Provider 向驱动注入访问令牌或 TLS 凭据",
+    "为 Oracle JDBC 与 UCP 连接池接入 OpenTelemetry、Java Flight Recorder 监控"
+   ]
+  },
+  "sha": "d3fcbe54c006",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

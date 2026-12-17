@@ -3887,5 +3887,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "138f468bc6f4": {
+  "identity": {
+   "one_liner": "ClickHouse 官方纯 Rust 类型化客户端，基于 serde 与 HTTP RowBinary 传输",
+   "review": "clickhouse-rs 是 ClickHouse 官方维护的 Rust 客户端，通过 HTTP 传输使用 RowBinary 格式与 serde 完成行的编解码。提供查询、批量插入、基于阈值的持续插入（inserter）及单元测试 mock。默认开启 schema 校验，可用 with_validation(false) 关闭以换取性能。基于 tokio 异步运行时。适用于需要在 Rust 应用中访问 ClickHouse 的开发者。",
+   "highlights": [
+    "通过 HTTP 使用 RowBinaryWithNamesAndTypes/RowBinary 格式，基于 serde 进行行编解码，支持 skip_serializing、rename 等属性",
+    "提供查询、批量插入、inserter 持续插入（按 max_bytes/max_rows/period 阈值提交）API 与单元测试 mock（test-util）",
+    "支持 TLS（native-tls 与 rustls 系列 feature）、LZ4/LZ4HC/ZSTD 压缩，并可映射 ClickHouse 的整数、Decimal、UUID、IPv4/IPv6、Date、Enum、JSON 等数据类型"
+   ],
+   "use_cases": [
+    "Rust 服务中执行 ClickHouse 查询与 DDL",
+    "向 ClickHouse 批量或持续写入数据流",
+    "需要 schema 校验或关闭校验以调整查询性能的场景"
+   ]
+  },
+  "sha": "138f468bc6f4",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

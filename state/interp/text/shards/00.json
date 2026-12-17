@@ -3259,5 +3259,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e32eceafb93a": {
+  "identity": {
+   "one_liner": "TiDB 生态的独立监控服务，内置 VictoriaMetrics 引擎存储与查询指标。",
+   "review": "ng-monitoring 是一个监控服务器，通过 make 构建，以 TOML 配置文件运行，支持 SIGHUP 热重载配置。其核心功能 Top SQL 在内嵌的 VictoriaMetrics 引擎中按累计用量对 SQL digest 排名，并分阶段执行曲线查询与 Other 聚合，具备槽位并发控制、调用方超时传递与协作式取消机制。Dashboard bearer token 每 24 小时自动轮换。适用于需要按 SQL/计划维度观测 TiDB 实例指标的场景。",
+   "highlights": [
+    "内置 VictoriaMetrics 引擎，按累计用量对 SQL digest 排名并返回曲线与 Other 聚合",
+    "查询槽位并发控制在 1-6 之间，超时取 min(search.maxQueryDuration, search.maxQueueDuration)，均可在 [tsdb] 段配置",
+    "转发调用方取消与截止时间至 VM 查询；Dashboard token 每 24 小时自动轮换并提供 5 分钟重叠期"
+   ],
+   "use_cases": [
+    "按 SQL/执行计划维度查询实例级别的累计用量排名与历史曲线",
+    "需要通过 SIGHUP 热重载配置、长期运行的独立监控服务部署",
+    "对查询超时、队列与取消行为有明确预算控制的指标查询场景"
+   ]
+  },
+  "sha": "e32eceafb93a",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a8361b86f53": {
+  "identity": {
+   "one_liner": "基于达梦官方 JDBC 驱动的达梦数据库 MCP Server，以 stdio 接入智能体客户端",
+   "review": "该工具通过 java-bridge 动态加载达梦官方 JDBC 驱动，以 MCP stdio 协议对外提供 13 个工具，覆盖查询、DML、DDL、元数据、事务与诊断。面向需要在 Codex、Claude Code、Cursor 等客户端中操作达梦数据库的 Java 开发者。运行需本机 Java 9+，配置文件含密码须注意 .gitignore；声明了 connectionPool 但实现未启用。",
+   "highlights": [
+    "提供 13 个 MCP 工具：dm_query、dm_execute、dm_describe、dm_explain、dm_transaction、dm_admin_execute 等，覆盖查询/DML/DDL/元数据/事务/诊断",
+    "实现四级权限模型 readonly→readwrite→ddl→admin（递进继承），并支持 allowedSchemas 白名单、blockedTables 黑名单、maxResultRows 限制",
+    "支持配置文件（多级查找规则）与全命令行两种启动方式，jdbcParams 可传入 compatibleMode、useSSL 等任意 JDBC 连接参数"
+   ],
+   "use_cases": [
+    "在支持本地 stdio MCP 的智能体客户端（Codex、Claude Code、Cursor、VS Code 等）中连接并查询达梦数据库",
+    "以 readonly 权限模式供智能体执行 SELECT、查看表结构与执行计划，拦截 DML/DDL 操作",
+    "通过 jdbcParams 的 compatibleMode=mysql/oracle 处理兼容模式下的达梦数据库连接"
+   ]
+  },
+  "sha": "5a8361b86f53",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

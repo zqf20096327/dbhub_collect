@@ -3084,5 +3084,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5ded47155b81": {
+  "identity": {
+   "one_liner": "在同一内存预算下对比数据流 top-k 频繁项检测算法的实验项目",
+   "review": "该项目在 Lichess 国际象棋数据集构成的真实、按时间排序的数据流上，以相等字节内存预算对比计数器类算法（Misra–Gries、Space-Saving、蓄水池抽样）与 sketch 类算法（Count Sketch、Count-Min）及 DataSketches、pyprobables、Spark 内置近似算法，精确字典计数作为基线。所有算法实现统一 update/topk 接口，用固定字节模型将预算换算为参数，测量精度、吞吐和内存，并输出表格、图表与 JSONL 结果记录。面向需要复现流式频繁项实验的学习者与研究者；Spark 部分默认关闭，作者声明其计时方式不可公平比较。",
+   "highlights": [
+    "实现统一接口（update/topk/size_bytes）的多算法框架，包含自研的 Misra–Gries、Space-Saving、Count Sketch、蓄水池抽样及 DataSketches、pyprobables 库算法",
+    "用固定字节模型（如计数 8 B、sketch 单元 4 B）将内存预算转换为算法参数，超预算时抛出 BudgetError 并跳过",
+    "测量 precision@k、recall@k、相对计数误差、吞吐与内存（tracemalloc 和 RSS），结果连同配置与环境信息写入 JSONL，可复现"
+   ],
+   "use_cases": [
+    "在固定内存预算下对比流式 top-k 频繁项算法的精度与吞吐",
+    "研究数据流列（如棋局开局、ECO）的 Zipf 分布特性以判断 top-k 是否有意义",
+    "作为流式算法课程项目的实验框架，通过 pytest 测试与配置化运行复现实验"
+   ]
+  },
+  "sha": "5ded47155b81",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "964e55b2bae6": {
+  "identity": {
+   "one_liner": "基于 Laravel 12 的 LMS 与 Reddit 风格编程论坛平台，集成 Midtrans 订阅支付与 PWA。",
+   "review": "E-FORVM 是一个基于 Laravel 12（MVC）构建的编程学习平台，包含多角色 LMS、Reddit 风格论坛、Midtrans Snap 订阅支付和移动端 PWA 支持。该项目为印度尼西亚兰姜昆大学软件工程课程的期末作业，提供 Docker 部署方案（Railway + TiDB Cloud）、29 个 PHPUnit 测试用例及各角色演示账号。",
+   "highlights": [
+    "支持多角色（学生/教师/管理员/负责人）LMS，包含 30+ 课程、作业提交、限时测验引擎（服务端时长校验、自动评分）",
+    "Reddit 风格论坛：投票、话题标签筛选、Quill.js 富文本编辑器配 HTML 白名单清洗、最佳答案标记与贡献者排行",
+    "Midtrans Snap 支付集成：SHA-512 签名验证的 webhook、幂等金额校验、并行事务锁定与发票生成"
+   ],
+   "use_cases": [
+    "需要课程管理与社区讨论结合的编程教学平台",
+    "使用 Midtrans 支付渠道面向印尼市场的订阅制内容服务",
+    "作为 Laravel 12 全栈项目课程或期末作业的参考实现"
+   ]
+  },
+  "sha": "964e55b2bae6",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "039825e1ff94": {
+  "identity": {
+   "one_liner": "达梦 DM8 Linux 单机一键安装脚本，含预检、回退与卸载",
+   "review": "该项目提供 Bash/Zsh 单文件脚本，用于在 Linux 开发机上安装达梦 DM8 单机数据库。脚本读取 GitHub 每日同步的官方介质目录，按发行版与 CPU 自动选包并从达梦官网下载，也支持传入本地 ISO 或 BIN。安装前执行平台、资源与端口冲突预检，失败时回退服务、目录与账户；配套卸载脚本按安装记录清理实例。仅授权内部开发与联调使用，禁止生产部署。",
+   "highlights": [
+    "支持在线自动选包下载与本地 ISO/BIN 介质两种安装方式，覆盖 x86_64、aarch64、loongarch64 架构",
+    "内置 --check 预检、失败回退、多实例同机共存、初始密码生成与 OS 认证登录",
+    "配套卸载脚本，可按安装记录移除单个实例或清空整台开发机"
+   ],
+   "use_cases": [
+    "在 Linux 开发机上快速部署 DM8 数据库用于内部开发与联调",
+    "同机安装多个 DM8 实例或不同版本进行测试",
+    "需要可预检、可回退、可干净卸载的开发环境数据库安装流程"
+   ]
+  },
+  "sha": "039825e1ff94",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72495594e4b9": {
+  "identity": {
+   "one_liner": "基于 TiKV 与 TANGLE 结构的支付系统，转账需手机端签名确认。",
+   "review": "Trama 是一个以 TiKV 作为底层存储的支付系统，交易采用 Ethereum 风格的账户与 secp256k1 签名，并按 TANGLE 结构（每笔交易批准两笔前序交易）组织。技术栈包含 Rust/axum JSON-RPC API、Node WebSocket 中继、Next.js 网页与 Flutter 移动端应用。该项目在 README 中明确定位为练习项目，账户来自测试助记词，金额非真实货币；每笔转账在移动端批准后，还需发送方以 EIP-191 签名确认，且每账户仅允许一笔待处理交易。",
+   "highlights": [
+    "交易以 RLP 编码、keccak256 哈希并用 secp256k1 签名，提供 12 个 JSON-RPC 2.0 方法（支持最多 100 条的批量请求），数据全部存储在 TiKV 中",
+    "转账流程包含移动端批准环节：手机通过 WebSocket 房间发送批准/拒绝响应，网页随后以 EIP-191 签名 confirm/cancel 消息后调用确认接口",
+    "nonce 定义为账户最近一笔已确认交易的哈希，每个发送方同时只允许一笔待处理交易，待处理交易在发送方发出新交易后 10 分钟过期"
+   ],
+   "use_cases": [
+    "学习/实验场景：在 Docker 环境中运行完整的 TiKV + PD、API、WebSocket、网页与移动端组合，观察交易进入 TANGLE 的过程",
+    "需要了解基于 KV 存储实现账本数据结构（余额、交易、tip、历史、统计等键前缀设计）的参考实现",
+    "练习移动端审批流程：网页发起转账，手机扫码加入房间批准或拒绝交易，网页完成签名确认"
+   ]
+  },
+  "sha": "72495594e4b9",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

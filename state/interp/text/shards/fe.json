@@ -4007,5 +4007,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3bd9bfdb330c": {
+  "identity": {
+   "one_liner": "以 DuckDB 为输入、多驱动执行 SQL 的达梦日志回放 dameng-cli 插件",
+   "review": "playback 是 dameng-cli 的 Rust 插件，只读打开存有达梦 SQL 日志的 DuckDB，按排序顺序把 SQL 逐条发送给 JDBC、Python、Node.js、C#、Go、ODBC、DPI 七类执行器在目标达梦库上重放。适用于需在真实目标库重跑生产 SQL 日志的达梦运维与测试场景。每条 SQL 等执行器确认后才发下一条；支持 sqllog2db Parquet 参数绑定、会话/事务识别与 JSONL 报告。注意执行 DDL/DML 会产生真实变更，中断后不自动重试。",
+   "highlights": [
+    "提供七种执行器接口（JDBC、Python、Node.js、C#、Go、ODBC、DPI），通过 TOML 配置切换",
+    "提供 --check 离线预检，无需驱动与目标凭据即可检查排序键唯一性、参数关联并统计执行次数",
+    "支持 sqllog2db 原始 Parquet 字段、PARAMS 绑定参数、单/多源会话模式与 JSONL 回放报告"
+   ],
+   "use_cases": [
+    "把达梦 sqllog2db 导出的 SQL 日志在目标达梦库上按顺序重放",
+    "回放前用离线预检发现日志排序、参数关联和省略大字段等输入问题",
+    "在多语言驱动环境下以同一控制端对比不同驱动版本的回放执行结果"
+   ]
+  },
+  "sha": "3bd9bfdb330c",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

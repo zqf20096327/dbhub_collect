@@ -3833,5 +3833,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d0fc283eb3be": {
+  "identity": {
+   "one_liner": "基于 PHP 8.3 与 MySQL 的股票学习与自选股跟踪 Web 应用",
+   "review": "这是一个名为 SmartStock Vision 的 PHP 应用，用于股票市场学习和个人自选股（watchlist）跟踪。行情与日线历史来自 Alpha Vantage，服务端保存 API key；数据仅存自选股代码于 MySQL 的 users/watchlist 表。支持 PHP 会话登录、密码哈希、CSRF 辅助函数、Chart.js 图表，可本地运行或以 Docker 部署至 Render，数据库可接本地 MySQL 或 TiDB Cloud。采购订单等页面为演示模拟，不执行真实交易。",
+   "highlights": [
+    "基于 PHP 8.3 + Apache + MySQL（mysqli/mysqlnd），前端使用 JavaScript 与 Chart.js 绘制行情历史图表",
+    "提供用户注册/登录/登出（PHP 会话与密码哈希）、用户级自选股存储及经鉴权的 JSON API 端点",
+    "Alpha Vantage API key 仅存服务端；无 key 时页面显示数据不可用状态而非示例价格"
+   ],
+   "use_cases": [
+    "学习 PHP/MySQL Web 开发与股票市场知识的入门实践项目",
+    "搭建个人自选股跟踪面板，查看行情报价与日线历史图表",
+    "以 Docker/Render 配合 TiDB Cloud 或 MySQL 进行云端部署练习"
+   ]
+  },
+  "sha": "d0fc283eb3be",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e59ecb89190": {
+  "identity": {
+   "one_liner": "校园二手交易平台：Vue 3 前端 + FastAPI 四微服务 + openGauss 与 Redis 缓存限流。",
+   "review": "CampusTrade 是一个校园二手物品发布与沟通平台，提供商品发布、搜索分类、公开留言砍价、双方同意后的私聊与联系方式交换流程，并接入兼容 /chat/completions 的大模型辅助整理发布内容。后端拆为用户、商品、聊天、AI 四个服务，各自使用独立数据库账号，通过 HTTP 协作，以 Docker Compose 部署于华为云 ECS。当前无订单与在线支付，交易为线下交接；聊天使用每 4 秒短轮询而非 WebSocket，AI 仅在用户确认后应用草稿。",
+   "highlights": [
+    "四个后端服务独立运行，仅访问自身业务库，跨服务信息通过 HTTP 获取，共七个容器部署于单台 ECS",
+    "Redis 提供 60 秒 TTL 分类缓存与 Lua 原子计数限流，聊天正文、联系方式和已读游标保存于 openGauss",
+    "AI 发布助手采用生成→校验→预览→用户确认的受控流程，不直接写商品库或自动交易；未配置模型 API 时仍可手动发布"
+   ],
+   "use_cases": [
+    "校园内发布闲置物品，通过公开留言砍价和双方同意的私聊沟通后线下交接",
+    "软件体系结构课程的教学示例，展示微服务拆分、缓存、限流与容器化部署实践",
+    "需要本地开发环境的场景可使用原生脚本启动四个服务与 Vite，或用 Docker Compose 运行容器模式"
+   ]
+  },
+  "sha": "6e59ecb89190",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

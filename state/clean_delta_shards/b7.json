@@ -45557,5 +45557,1312 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "b23659de8428+2": {
+  "fn": "cocosip/gorm-opengauss",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "An openGauss dialector for GORM, built on",
+     "go-opengauss (the `database/sql` driver for the native openGauss"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    13,
+    4,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "> docs/development.md and docs/compatibility.md record"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    18,
+    14,
+    18
+   ],
+   [
+    "replace",
+    18,
+    25,
+    18,
+    25,
+    [
+     "|Item|Baseline|",
+     "|---|---|",
+     "|Go|module `go 1.26.0`|",
+     "|GORM|`gorm.io/gorm` v1.31.2|",
+     "|Driver|`github.com/cocosip/go-opengauss` v0.2.0|",
+     "|Server|openGauss 7.x verified; 6.x and 5.x are M2 acceptance targets|",
+     "|CGO|Not required; both the driver and this dialector are pure Go|"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    41,
+    25,
+    41
+   ],
+   [
+    "replace",
+    41,
+    73,
+    41,
+    42,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    90,
+    42,
+    59
+   ],
+   [
+    "replace",
+    90,
+    100,
+    59,
+    69,
+    [
+     "|Field|Meaning|",
+     "|---|---|",
+     "|`DSN`|Driver DSN (keyword/value or URL). Exactly one of `DSN` and `Conn` is required|",
+     "|`Conn`|Existing `gorm.ConnPool`. Never closed, wrapped or modified by the dialector|",
+     "|`CompatibilityMode`|`A`, `B`, `C`, `PG` or `D`. Empty means \"detect\" for an internal pool or an `*sql.DB`; for any other pool it means unknown|",
+     "|`DefaultStringSize`|Column length for strings without a `size` tag. `0` emits `text`|",
+     "|`DefaultDatetimePrecision`|Timestamp fractional precision; `nil` means microseconds (6)|",
+     "|`DisableDatetimePrecision`|Emit `timestamptz` without a precision|",
+     "|`SkipInitializeWithVersion`|Skip the startup probe entirely (no version, no compatibility-mode read)|",
+     "|`ServerVersion`|Supply the release (`\"7.0.0\"` or a full banner) instead of reading it|"
+    ]
+   ],
+   [
+    "equal",
+    100,
+    117,
+    69,
+    86
+   ],
+   [
+    "replace",
+    117,
+    118,
+    86,
+    87,
+    [
+     "In those modes the dialector emits MySQL's `ON DUPLICATE KEY UPDATE` instead (see Upsert)."
+    ]
+   ],
+   [
+    "equal",
+    118,
+    172,
+    87,
+    141
+   ],
+   [
+    "replace",
+    172,
+    181,
+    141,
+    142,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    188,
+    142,
+    149
+   ],
+   [
+    "replace",
+    188,
+    193,
+    149,
+    154,
+    [
+     "|Driver `Config` field|Effect|",
+     "|---|---|",
+     "|`Logger *slog.Logger`|Driver connection, prepare, query and command diagnostics; nil keeps the driver silent. This is separate from GORM's logger|",
+     "|`NoticeHandler func(*opengauss.Error)`|Receives NOTICE and WARNING messages on pooled connections; the callback runs on the connection's read goroutine, so keep it short|",
+     "|`PreparedBinaryResults bool`|Requests binary results for int2/int4/int8, bytea and uuid on prepared statements. Pair it with GORM's `PrepareStmt: true`; one-shot queries stay text|"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    199,
+    154,
+    160
+   ],
+   [
+    "replace",
+    199,
+    215,
+    160,
+    176,
+    [
+     "|Go type|Column|Notes|",
+     "|---|---|---|",
+     "|`bool`|`boolean`||",
+     "|`int8`/`int16`|`smallint`|widths follow the Go type, as in `gorm.io/driver/postgres`|",
+     "|`int32`|`integer`||",
+     "|`int`, `int64`|`bigint`||",
+     "|`uint8`|`smallint`|an unsigned width is one bit wider|",
+     "|`uint16`|`integer`||",
+     "|`uint32`|`bigint`||",
+     "|`uint64`|`numeric(20,0)`|exact; see the boundary note below|",
+     "|auto-increment key|`smallserial`/`serial`/`bigserial`|an auto-increment `uint64` is `bigserial` and caps at 2^63-1|",
+     "|`float32`, `float64`|`double precision`|a declared `precision` tag emits `numeric(p[,s])` instead|",
+     "|`string` with `size:n`|`varchar(n)`|`DefaultStringSize`, else `text`|",
+     "|`time.Time`|`timestamptz(6)`|`precision` tag, then `DefaultDatetimePrecision`, then 6|",
+     "|`[]byte`|`bytea`|written in the hex form; no wrapper needed on driver v0.1.3 (below)|",
+     "|custom tag|verbatim|`gorm:\"type:nvarchar2(20)\"` is passed through|"
+    ]
+   ],
+   [
+    "equal",
+    215,
+    218,
+    176,
+    179
+   ],
+   [
+    "replace",
+    218,
+    223,
+    179,
+    184,
+    [
+     "|Field|Column|Notes|",
+     "|---|---|---|",
+     "|`obdriver.NullTime`|`timestamptz(6)`|GORM infers `time.Time` from its first field; a nil value is SQL NULL|",
+     "|`hstore.Hstore`|`hstore`|Requires `gorm:\"type:hstore\"` and the server's `hstore` extension. The extension is not created by `AutoMigrate`|",
+     "|`time.Time` with infinity|`timestamptz`|Call `obdriver.EnableInfinityTs(negative, positive)` before scanning or binding `infinity`/`-infinity`; without it the server text stays text|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    231,
+    184,
+    192
+   ],
+   [
+    "replace",
+    231,
+    234,
+    192,
+    195,
+    [
+     " driver converts it to decimal text (since v0.1.2), which the server parses as `numeric`. Nothing is truncated",
+     " and the dialector does not rewrite parameters; the `18446744073709551615` boundary is covered by the live",
+     " suite."
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    195,
+    196
+   ],
+   [
+    "replace",
+    235,
+    237,
+    196,
+    198,
+    [
+     " or a caller scanner. A `float64` scan works but loses exactness. Arrays have their own typed values",
+     " (below)."
+    ]
+   ],
+   [
+    "equal",
+    237,
+    247,
+    198,
+    208
+   ],
+   [
+    "replace",
+    247,
+    251,
+    208,
+    209,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    297,
+    209,
+    255
+   ],
+   [
+    "replace",
+    297,
+    305,
+    255,
+    263,
+    [
+     "|Need|Expression|",
+     "|---|---|",
+     "|L2 distance|`ORDER BY embedding <-> $1`|",
+     "|Largest inner product|`ORDER BY embedding <#> $1` (negative inner product: 14 comes back as `-14`)|",
+     "|Cosine distance|`cosine_distance(embedding, $1)`|",
+     "|L2 distance (function)|`l2_distance(embedding, $1)`|",
+     "|Inner product|`inner_product(embedding, $1)`|",
+     "|Negative inner product|`vector_negative_inner_product(embedding, $1)`|"
+    ]
+   ],
+   [
+    "equal",
+    305,
+    347,
+    263,
+    305
+   ],
+   [
+    "replace",
+    347,
+    354,
+    305,
+    312,
+    [
+     "|`clause.OnConflict`|B/C/D-mode SQL|",
+     "|---|---|",
+     "|`DoUpdates` / `UpdateAll`|``ON DUPLICATE KEY UPDATE `col`=VALUES(`col`)``|",
+     "|`DoNothing`|``ON DUPLICATE KEY UPDATE `id`=`id` ``|",
+     "|`Columns`|accepted and ignored: the MySQL form has no conflict target|",
+     "|`Where`, `TargetWhere`, `OnConstraint`|**rejected** with `errUpsertUnsupported`, never half-rewritten|",
+     "|`DoUpdates` expression referencing `excluded`|**rejected** with `errUpsertExcludedReference`; a plain `excluded.<column>` (and `clause.AssignmentColumns`) becomes `VALUES(<column>)`, while expressions pass through only when they do not reference `excluded`|"
+    ]
+   ],
+   [
+    "equal",
+    354,
+    361,
+    312,
+    319
+   ],
+   [
+    "replace",
+    361,
+    366,
+    319,
+    324,
+    [
+     " `INSERT … ON DUPLICATE KEY UPDATE` (SQLSTATE `0A000`), and it rewrites the PostgreSQL `ON CONFLICT`",
+     " spelling into the same statement before rejecting it, so switching syntax does not help. The dialector",
+     " drops `RETURNING` in B; `Save` of rows that already carry their key works, and an upsert that relies",
+     " on a generated key leaves it unset. C and D keep `RETURNING` and return the key. Two correct B-mode",
+     " patterns exist:"
+    ]
+   ],
+   [
+    "equal",
+    366,
+    371,
+    324,
+    329
+   ],
+   [
+    "replace",
+    371,
+    377,
+    329,
+    330,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    377,
+    387,
+    330,
+    340
+   ],
+   [
+    "replace",
+    387,
+    389,
+    340,
+    342,
+    [
+     " `table_constraints`/`key_column_usage` — nullability, defaults, primary key, unique and comments are all",
+     " available;"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    390,
+    342,
+    343
+   ],
+   [
+    "replace",
+    390,
+    391,
+    343,
+    344,
+    [
+     " (`pg_index`), `DropIndex`, `RenameIndex` and `TableType` use openGauss catalogs;"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    392,
+    344,
+    345
+   ],
+   [
+    "replace",
+    392,
+    393,
+    345,
+    346,
+    [
+     " explicit schema; unqualified tables continue to resolve through the current schema;"
+    ]
+   ],
+   [
+    "equal",
+    393,
+    395,
+    346,
+    348
+   ],
+   [
+    "replace",
+    395,
+    399,
+    348,
+    352,
+    [
+     " only when the model declares one, treats type-tag aliases such as `int4`/`integer` and `decimal`/`numeric`",
+     " as equal, compares explicit length/precision/scale changes, and skips primary keys. `default:(-)` keeps",
+     " GORM's no-managed-default meaning, and `-:migration` fields emit no column comment. A `DryRun`",
+     " `AutoMigrate` still reads the catalog so it can log the `ALTER` it would run."
+    ]
+   ],
+   [
+    "equal",
+    399,
+    409,
+    352,
+    362
+   ],
+   [
+    "replace",
+    409,
+    414,
+    362,
+    367,
+    [
+     "|SQLSTATE|GORM error|",
+     "|---|---|",
+     "|`23505` unique violation|`gorm.ErrDuplicatedKey`|",
+     "|`23503` foreign-key violation|`gorm.ErrForeignKeyViolated`|",
+     "|`23514` check violation|`gorm.ErrCheckConstraintViolated`|"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    426,
+    367,
+    379
+   ],
+   [
+    "replace",
+    426,
+    435,
+    379,
+    380,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    435,
+    449,
+    380,
+    394
+   ],
+   [
+    "replace",
+    449,
+    450,
+    394,
+    395,
+    [
+     " unwrapped to the underlying pool;"
+    ]
+   ],
+   [
+    "equal",
+    450,
+    452,
+    395,
+    397
+   ],
+   [
+    "replace",
+    452,
+    454,
+    397,
+    399,
+    [
+     " that would escape it — pass the `*sql.Tx` to the driver helper yourself. `CopyIn` takes a `*sql.Tx`, so a",
+     " bulk load belongs in `db.Transaction`; a prepared transaction is refused the same way."
+    ]
+   ],
+   [
+    "equal",
+    454,
+    491,
+    399,
+    436
+   ],
+   [
+    "replace",
+    491,
+    499,
+    436,
+    437,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    504,
+    437,
+    442
+   ],
+   [
+    "replace",
+    504,
+    505,
+    442,
+    443,
+    [
+     "docs/development.md and docs/compatibility.md."
+    ]
+   ],
+   [
+    "equal",
+    505,
+    508,
+    443,
+    446
+   ],
+   [
+    "replace",
+    508,
+    513,
+    446,
+    451,
+    [
+     "- Design: driver capability boundaries, `Initialize`, SQL generation, type mapping,",
+     " Migrator, error translation, CI/CD, milestones, risks",
+     "- Development plan and progress: tasks, dependencies, acceptance status, and the",
+     " verification matrix of what has actually passed against a live server",
+     "- Compatibility matrix: feature × server version × compatibility mode matrix"
+    ]
+   ],
+   [
+    "equal",
+    513,
+    515,
+    451,
+    453
+   ],
+   [
+    "replace",
+    515,
+    517,
+    453,
+    454,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "dcd936647701+2": {
+  "fn": "AbelKeithsun/dm8-disql",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "> 姊妹项目：dm8-dmq —— 面向 **没有 disql 的机器**（尤其 macOS）的 JDBC 命令行客户端。"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    26,
+    6,
+    26
+   ],
+   [
+    "replace",
+    26,
+    27,
+    26,
+    27,
+    [
+     "- 仓库根目录的 `SKILL.md` 可直接作为 Agent Skill 加载"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    30,
+    27,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "|项|要求|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    36,
+    32,
+    36,
+    [
+     "|操作系统|Linux（装了达梦服务端/客户端，自带 disql）；macOS 请用容器模式或改用姊妹项目 dm8-dmq|",
+     "|disql|随达梦安装，常见路径 `/opt/dmdbms/bin/disql` 或 `/home/dmdba/dmdbms/bin/disql`|",
+     "|容器模式|本机有 Docker，且容器内有 disql|",
+     "|Shell|bash（macOS 自带 3.2 也兼容）|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    93,
+    36,
+    93
+   ],
+   [
+    "replace",
+    93,
+    99,
+    93,
+    94,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    113,
+    94,
+    108
+   ],
+   [
+    "replace",
+    113,
+    119,
+    108,
+    109,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    123,
+    109,
+    113
+   ],
+   [
+    "replace",
+    123,
+    124,
+    113,
+    114,
+    [
+     "|参数|环境变量|说明|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    125,
+    114,
+    115
+   ],
+   [
+    "replace",
+    125,
+    135,
+    115,
+    125,
+    [
+     "|`-u USER`|`DM_USER`|用户名（必填）|",
+     "|`-p PWD`|`DM_PASSWORD`|密码（必填；脚本自动加双引号）|",
+     "|`-d HOST:PORT`|`DM_DSN`|服务端地址（默认 `localhost:5236`）|",
+     "|`-c CONTAINER`|`DM_CONTAINER`|容器名；设置且容器在跑时走 `docker exec`|",
+     "|—|`DM_MODE`|`local` / `container` 强制运行位置|",
+     "|—|`DM_DISQL`|disql 路径（默认自动探测）|",
+     "|—|`DM_LOCALE`|默认 `en_US.UTF-8`|",
+     "|`-C \"...\"`|—|登录前施加 disql 设置（可重复）|",
+     "|`-f FILE`|—|执行 SQL 脚本|",
+     "|`-e \"SQL\"`|—|执行一次性 SQL（内部转 `-E`）|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    140,
+    125,
+    130
+   ],
+   [
+    "replace",
+    140,
+    141,
+    130,
+    131,
+    [
+     "|场景|结果|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    142,
+    131,
+    132
+   ],
+   [
+    "replace",
+    142,
+    147,
+    132,
+    137,
+    [
+     "|默认 `AUTOCOMMIT OFF`|会话内不自动提交|",
+     "|`-E \"insert ...;\"` 不写 commit，进程正常退出|**数据可见**（正常退出会提交）|",
+     "|脚本第一行 `set autocommit on`|后续语句立即落库|",
+     "|`-C \"set autocommit on\"`|**不生效**（登录时被重置）|",
+     "|`insert ...; rollback;`|回滚生效（未开 autocommit 时）|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    153,
+    137,
+    143
+   ],
+   [
+    "replace",
+    153,
+    154,
+    143,
+    144,
+    [
+     "|MySQL|达梦 DM8|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    144,
+    145
+   ],
+   [
+    "replace",
+    155,
+    160,
+    145,
+    150,
+    [
+     "|`GROUP_CONCAT(x)`|✗ → `LISTAGG(x,',') WITHIN GROUP(ORDER BY x)`|",
+     "|`SHOW TABLES`|✗ → `SELECT TABLE_NAME FROM USER_TABLES`|",
+     "|反引号标识符|✗ → 双引号或不加引号|",
+     "|`LIMIT n` / `IFNULL` / `DROP TABLE IF EXISTS`|✓ 可用|",
+     "|`varchar(N)` 长度|⚠️ `LENGTH_IN_CHAR=1` 时按 4N 字节卡上限，与 MySQL 严格 N 字符不等价|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    161,
+    150,
+    151
+   ],
+   [
+    "replace",
+    161,
+    162,
+    151,
+    152,
+    [
+     "完整对照与字典视图速查见 `references/disql-reference.md`。"
+    ]
+   ],
+   [
+    "equal",
+    162,
+    165,
+    152,
+    155
+   ],
+   [
+    "replace",
+    165,
+    166,
+    155,
+    156,
+    [
+     "|现象|处理|"
+    ]
+   ],
+   [
+    "equal",
+    166,
+    167,
+    156,
+    157
+   ],
+   [
+    "replace",
+    167,
+    174,
+    157,
+    164,
+    [
+     "|`[-70028] Create SOCKET connection failure`|密码含 `@`/`#` 且引号没传到位；用 `dm.sh`（argv 直传）或 `USER/\"PWD\"@HOST`|",
+     "|`[-2048]/[-2007]` 且脚本含中文|locale 不是 UTF-8；用 `dm.sh` 或显式 `LANG=en_US.UTF-8 LC_ALL=en_US.UTF-8`|",
+     "|`libdisql_dll.so: cannot open shared object file`|设置 `LD_LIBRARY_PATH=<disql 所在目录>`（dm.sh 已自动设置）|",
+     "|脚本报错但退出码 0|disql 脚本模式固有行为；用 `dm.sh -f`（扫错误输出）或改用 `-e`（转 `-E`）|",
+     "|找不到 disql|设 `DM_DISQL=/path/to/disql`，或用容器模式 `DM_CONTAINER=<容器名>`|",
+     "|容器模式连不上|`docker ps` 确认容器在跑；`DM_DSN` 用容器内可达的地址|",
+     "|`SPOOL` 文件找不到|文件写在容器内，`docker cp <容器>:/tmp/x.txt ./` 取回|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    181,
+    164,
+    171
+   ],
+   [
+    "replace",
+    181,
+    187,
+    171,
+    172,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    197,
+    172,
+    182
+   ],
+   [
+    "replace",
+    197,
+    201,
+    182,
+    183,
+    [
+     "MIT © 2026 AbelKeithsun"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "8f5e54314961+2": {
+  "fn": "JmPotato/tidb-lab",
+  "clean_ver": "2",
+  "raw_lines": 9,
+  "ops": [
+   [
+    "equal",
+    0,
+    9,
+    0,
+    9
+   ],
+   [
+    "replace",
+    9,
+    13,
+    9,
+    13,
+    [
+     " - Loopback-only fixed port blocks within `127.0.0.1:24000–25023` (16-port blocks for Classic, 32-port contiguous blocks for NextGen/MCS) that stay stable across stop/kill/start, disconnect/reconnect, and rolling reload.",
+     " - Per-cluster bridge network (`tidblab-<cluster_id>`) with stable internal aliases (`pd-0`, `tso-0`, `scheduling-0`, `router-0`, `tikv-0`, `tidb-0`).",
+     " - Per-Unix-user cross-home admission budget (`45%` of host `MemTotal`, max `8` clusters, `>= 20 GiB` Docker disk free), `--memory-swap == --memory`, optional per-role `--<role>-memory` overrides, `--ulimit nofile=1000000:1000000`, `--cap-drop ALL`.",
+     " - Optional top-level `tidblab.slice` and user-level systemd GC timer (`tidb-lab host install`). When running external load-generator containers (e.g. `sysbench`), attach `--cgroup-parent tidblab.slice` with explicit `--memory`/`--memory-swap` limits."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    16,
+    14,
+    16,
+    [
+     " - Built-in presets `nextgen-minimal` (`1/1/1/1/1/2`), `nextgen-mcs` (`3 pd-api + 2 tso + 2 scheduling + 2 router + 3 tikv + 4 tidb`), and `nextgen-mono` (NextGen monolithic PD `3/3/3`), plus composable `--nextgen`, `--pd-mode pd|mcs`, `--tso`/`--scheduling`/`--router`, `--keyspaces`, and `--tidb-keyspaces`.",
+     " - Automatic API V2 TiKV baseline (`storage.api-version = 2`, `storage.enable-ttl = true`), NextGen `Kernel Type: Next Generation` preflight guard, idempotent PD API v2 user keyspace provisioning, `SYSTEM`-first TiDB bootstrap ordering on both `up` and `reload`, dedicated `router-data` plane network (`--scope data`), and independent MCS service `reload` / `fault` / Prometheus scraping."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    17,
+    16,
+    17
+   ],
+   [
+    "replace",
+    17,
+    20,
+    17,
+    20,
+    [
+     " - Atomic `cluster.json` state machine (`creating`, `ready`, `reloading`, `deleting`) with monotonic `reload_roles`, pre-removal container log/exit-state archiving (`archived_logs`), and safe post-commit artifact cleanup.",
+     " - Layered readiness verification (Docker, PD members/leader/health, PD microservices `/pd/api/v2/ms/*`, TiKV store Up + fresh heartbeat + `/status`, TiDB `/status` + MySQL `SELECT 1`, strict HA region Voter check, and optional monitoring endpoints).",
+     " - Fault injection (`stop`, `kill`, `start`, `disconnect [--scope all|control|data]`, `reconnect [--scope all|control|data]`) and rolling `reload` with PD gate, primary-last ordering, `SYSTEM`-first TiDB ordering, and per-role stability gates."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    24,
+    21,
+    24,
+    [
+     " - Embedded TiDB Dashboard is always available on PD (`/dashboard/`, with `dashboard.internal-proxy = true`).",
+     " - Pass `--monitoring` on `up` to start Prometheus (`+14`) and Grafana (`+15`) in the same port block, wire PD's `metric-storage`, and provision Grafana with a built-in TiDB Lab overview plus official TiDB/PD/TiKV/Performance dashboards extracted read-only at runtime from `pingcap/tidb-monitor-initializer:<version>` (or exact-version local TiUP grafana bundles when using `--source tiup`; exact dashboard set follows the upstream bundle), automatically upgraded for Grafana 13+ compatibility.",
+     " - Optional external access via explicit non-wildcard `--expose-bind <HOST_IP>` (wildcards `0.0.0.0`/`::` are rejected) and/or unified reverse proxy in `tidb-lab ui` (`/proxy/<cluster_id>/{dashboard,prometheus,grafana}/`)."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    30,
+    24,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     " - Rootless Docker and SELinux-enforcing bind mounts are not verified/supported out of the box."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    31,
+    32
+   ],
+   [
+    "replace",
+    32,
+    38,
+    32,
+    38,
+    [
+     " - At least **20 GiB** free disk space on Docker's `DockerRootDir`.",
+     " - Admission memory budget is `45%` of host `MemTotal` (`/proc/meminfo`):",
+     " - `minimal` (`7 GiB`): requires `MemTotal >= 15.56 GiB` (on nominal 16 GiB hosts with lower usable `MemTotal`, pass e.g. `--tikv-memory 2GiB --tidb-memory 2GiB`).",
+     " - `minimal --monitoring` (`9 GiB`): requires `MemTotal >= 20 GiB`.",
+     " - `ha` / `nextgen-mono` (`18 GiB`): requires `MemTotal >= 40 GiB` (48 GiB+ host recommended).",
+     " - `nextgen-mcs` (`23 GiB`): requires `MemTotal >= 51.1 GiB` (64 GiB+ host recommended)."
+    ]
+   ],
+   [
+    "equal",
+    38,
+    40,
+    38,
+    40
+   ],
+   [
+    "replace",
+    40,
+    43,
+    40,
+    43,
+    [
+     " - `systemd` + `sudo` only for optional `tidb-lab host install` (`tidblab.slice` + user GC timer).",
+     " - `tiup` only if opting into `--source tiup` with pre-installed local binaries.",
+     " - Ubuntu or Debian host for `--source tiup` / `--*-bin` auto-detection; on other Linux distributions, either use `--source image` or set `TIDB_LAB_RUNTIME_BASE` to a Debian/Ubuntu base image (e.g. `ubuntu:24.04`) with compatible glibc."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    50,
+    43,
+    50
+   ],
+   [
+    "replace",
+    50,
+    60,
+    50,
+    51,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    70,
+    51,
+    61
+   ],
+   [
+    "replace",
+    70,
+    75,
+    61,
+    62,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    112,
+    62,
+    99
+   ],
+   [
+    "replace",
+    112,
+    118,
+    99,
+    100,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    126,
+    100,
+    108
+   ],
+   [
+    "replace",
+    126,
+    130,
+    108,
+    109,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    134,
+    109,
+    113
+   ],
+   [
+    "replace",
+    134,
+    135,
+    113,
+    114,
+    [
+     "|Preset|Topology|Mode / Arch|Default Memory|"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    136,
+    114,
+    115
+   ],
+   [
+    "replace",
+    136,
+    141,
+    115,
+    120,
+    [
+     "|`minimal` (default)|`1 PD, 1 TiKV, 1 TiDB`|Classic / Monolithic PD|`7 GiB` (`+2 GiB` with `--monitoring`)|",
+     "|`ha`|`3 PD, 3 TiKV, 2 TiDB`|Classic / Monolithic PD|`18 GiB`|",
+     "|`nextgen-minimal`|`1 PD, 1 TSO, 1 Scheduling, 1 Router, 1 TiKV, 2 TiDB`|NextGen / MCS (`SYSTEM`, `ks1`)|`11.5 GiB`|",
+     "|`nextgen-mono`|`3 PD, 3 TiKV, 3 TiDB`|NextGen / Monolithic PD (`SYSTEM`, `ks1`)|`18 GiB`|",
+     "|`nextgen-mcs`|`3 PD, 2 TSO, 2 Scheduling, 2 Router, 3 TiKV, 4 TiDB`|NextGen / MCS (`SYSTEM`, `ks1`, `ks2`)|`23 GiB`|"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    146,
+    120,
+    125
+   ],
+   [
+    "replace",
+    146,
+    147,
+    125,
+    126,
+    [
+     "|Command|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    147,
+    148,
+    126,
+    127
+   ],
+   [
+    "replace",
+    148,
+    163,
+    127,
+    142,
+    [
+     "|`up NAME`|Create or verify a cluster (`--preset`, `--nextgen`, `--pd-mode`, `--pd/--tso/--scheduling/--router/--tikv/--tidb`, `--keyspaces`, `--tidb-keyspaces`, `--source`, `--version`, `--pull`, `--<role>-{bin,image,config,memory}`, `--monitoring`, `--{prometheus,grafana}-image`, `--expose-bind`, `--ttl`, `--wait-timeout`, `--keep-failed`)|",
+     "|`down NAME \\|--all [--dry-run]`|Destroy cluster(s) and all owned Docker containers, volumes, networks, and state|",
+     "|`list`|List clusters in current home and cross-home budget usage|",
+     "|`info NAME`|Show endpoints, DSN, instances (including keyspace & MCS endpoints), and one-shot health status|",
+     "|`wait NAME [--timeout]`|Block until all readiness layers pass|",
+     "|`reload NAME [...] [--force]`|Rolling-replace changed components (`--source`, `--version`, `--pull`, `--{pd,tso,scheduling,router,tikv,tidb}-{bin,image,config}`, `--{prometheus,grafana}-image`, `--expose-bind`, `--wait-timeout`) preserving data and DSN|",
+     "|`fault stop\\|kill\\|start\\|disconnect\\|reconnect NAME (INSTANCE... \\|--all) [--scope all\\|control\\|data] [--wait-timeout]`|Inject or recover container (`stop`/`SIGKILL`) and network faults (`--scope data` severs only `TiDB ↔ router` while preserving `router ↔ PD/etcd` lease)|",
+     "|`renew NAME [--ttl 4h]`|Reset cluster TTL from now (max 72h)|",
+     "|`gc [--orphans] [--dry-run]`|Reap expired/deleting clusters in current home|",
+     "|`logs NAME INSTANCE [--tail 200] [--since D]`|Bounded container logs (max 5000 lines / 512 KiB)|",
+     "|`sql NAME -e STMT [--tidb I \\|--keyspace KS] [--timeout 30s]`|Execute single SQL statement (max 1000 rows, shared cluster lock)|",
+     "|`doctor`|Verify Docker daemon, slice, timer, budget, port range, disk, orphans, and state|",
+     "|`host install \\|uninstall`|Manage optional `/etc/systemd/system/tidblab.slice` and user GC timer|",
+     "|`ui [--listen 127.0.0.1:43137] [--interval 2s]`|Read-only live cluster observatory with built-in reverse proxy to TiDB Dashboard, Grafana, and Prometheus|",
+     "|`version`|Show version and JSON schema version|"
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    142,
+    145
+   ],
+   [
+    "replace",
+    166,
+    167,
+    145,
+    146,
+    [
+     "|Variable|Default|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    146,
+    147
+   ],
+   [
+    "replace",
+    168,
+    174,
+    147,
+    153,
+    [
+     "|`TIDB_LAB_HOME`|`$XDG_STATE_HOME/tidb-lab` or `~/.local/state/tidb-lab`|State, locks, and staged artifacts directory|",
+     "|`XDG_STATE_HOME`|`~/.local/state`|Fallback parent when `TIDB_LAB_HOME` is unset|",
+     "|`DOCKER_HOST`|Active local `docker context`|Must resolve to a local `unix://` Docker daemon|",
+     "|`TIUP_HOME`|`~/.tiup`|Local TiUP store read by `--source tiup`|",
+     "|`TIDB_LAB_RUNTIME_BASE`|Auto-detected from `/etc/os-release`|Override Debian/Ubuntu base image (e.g. `ubuntu:24.04`) for `--source tiup` / `--*-bin` on non-Debian/Ubuntu Linux hosts (host binaries must remain glibc-compatible)|",
+     "|`TIDB_LAB_DASHBOARDS_IMAGE`|`pingcap/tidb-monitor-initializer:<ver>` (fallback `:latest`)|Override official dashboard initializer image (e.g. private registry mirror) when `--monitoring` is enabled|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    190,
+    153,
+    169
+   ],
+   [
+    "replace",
+    190,
+    191,
+    169,
+    170,
+    [
+     "|Exit Code|Meaning|Typical `error.code`|"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    170,
+    171
+   ],
+   [
+    "replace",
+    192,
+    201,
+    171,
+    180,
+    [
+     "|0|Success|—|",
+     "|1|Internal / interrupted|`INTERNAL`, `INTERRUPTED`|",
+     "|2|Invalid input / config / preflight|`INVALID_ARGUMENT`, `CONFIG_INVALID`, `CONFIG_RESERVED_KEY`, `CONFIG_NOT_RELOADABLE`, `PREFLIGHT_FAILED`, `UNSUPPORTED_HOST`|",
+     "|3|Not found|`NOT_FOUND`|",
+     "|4|Conflict / busy / expired / state|`SPEC_CONFLICT`, `CLUSTER_BUSY`, `ADMISSION_BUSY`, `CLUSTER_EXPIRED`, `INVALID_STATE`, `RELOAD_INCOMPLETE`, `NAME_COLLISION`|",
+     "|5|Resource / capacity|`ADMISSION_DENIED`, `PORT_IN_USE`, `NETWORK_POOL_EXHAUSTED`|",
+     "|6|Not ready / reload failed|`READY_TIMEOUT`, `CLUSTER_DEGRADED`, `RELOAD_FAILED`|",
+     "|7|Environment|`DOCKER_UNAVAILABLE`, `DAEMON_UNSUPPORTED`, `DAEMON_MISMATCH`, `IMAGE_PULL_FAILED`, `SUDO_REQUIRED`|",
+     "|8|Integrity|`STATE_CORRUPT`, `DATA_VOLUME_MISSING`, `SOURCE_MISSING`, `SOURCE_CHANGED`|"
+    ]
+   ],
+   [
+    "equal",
+    201,
+    208,
+    180,
+    187
+   ],
+   [
+    "replace",
+    208,
+    214,
+    187,
+    188,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    217,
+    188,
+    191
+   ],
+   [
+    "replace",
+    217,
+    219,
+    191,
+    192,
+    [
+     "Licensed under the Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

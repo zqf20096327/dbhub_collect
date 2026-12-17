@@ -38876,5 +38876,380 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "276c362f20e6+2": {
+  "fn": "cocosip/go-oceanbase",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**Status: release candidate.** Direct-target acceptance is complete for OceanBase 4.4.2.2 in both compatibility modes. On 2026-12-15 a TLS-enabled direct 4.4.2.2 endpoint reached **114 pass / 0 fail / 3 skip / 27 not applicable** with the 72-scenario acceptance tool over TLS, and both-mode `ChangeUser` passed with second identities. Compression, OBProxy/multi-node, plugin/KDC, mTLS/certificate rotation and Linux-client combinations require deployments the current endpoint cannot provide and are recorded as unverified boundaries, not client gaps. See the release-readiness assessment and the compatibility matrix."
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "The live validation record records passing direct MySQL/Oracle 4.4.2.2 scenarios, TLS verification, official Connector/J 2.4.14 source alignment, and deployment validation boundaries. Licensed under MIT."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    12,
+    7,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "- The core driver builds without cgo. Optional system authentication and platform transports have additional requirements described in the architecture."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    28,
+    13,
+    28
+   ],
+   [
+    "replace",
+    28,
+    64,
+    28,
+    29,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    68,
+    29,
+    33
+   ],
+   [
+    "replace",
+    68,
+    69,
+    33,
+    34,
+    [
+     "Applications can also import `config`, `types`, `dberrors`, `metadata`, and `obproxy` directly for their public models and helpers. The root package retains aliases for those contracts, so existing `oceanbase.Config`, value, error, and metadata names remain usable. Driver registration and connection-bound operations stay in the root package; `internal` packages are implementation details."
+    ]
+   ],
+   [
+    "equal",
+    69,
+    81,
+    34,
+    46
+   ],
+   [
+    "replace",
+    81,
+    82,
+    46,
+    47,
+    [
+     "These are placeholders. URL-escape credentials (`%40` represents `@`), or use `Config` to avoid constructing credential-bearing URLs. Supported DSN option names ignore case; duplicate names after case folding are rejected, while `compatibilityMode` values are case-insensitive (`auto`, `mysql`, `oracle`). DSNs reject unknown options and option names borrowed from other drivers. See the usage guide for supported configuration."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    87,
+    47,
+    52
+   ],
+   [
+    "replace",
+    87,
+    96,
+    52,
+    61,
+    [
+     "|Area|APIs and behavior|",
+     "|---|---|",
+     "|Standard SQL|`database/sql` queries, prepared statements, transactions and multiple result sets|",
+     "|Parameters and types|Positional parameters in both modes, Oracle named parameters, OUT/INOUT, exact numeric and temporal types|",
+     "|Batch execution|`ExecBatch` with per-input status and the actual execution strategy|",
+     "|Large and complex values|Table BLOB access in both modes; Oracle native LOBs, objects and collections|",
+     "|Cursors and metadata|Explicit cursor resources and metadata queries through the public root package|",
+     "|Distributed transactions|XA branch operations on a pinned session; the application supplies the durable coordinator|",
+     "|Connectivity|TLS, caller-supplied credentials and logging, routing/discovery and platform-specific transports|"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    97,
+    61,
+    62
+   ],
+   [
+    "replace",
+    97,
+    98,
+    62,
+    63,
+    [
+     "Availability depends on compatibility mode, server version, negotiated capabilities and platform. The compatibility matrix records those boundaries. Resource APIs require a pinned `*sql.Conn` or `*sql.Tx`; close rows and resources before releasing their session."
+    ]
+   ],
+   [
+    "equal",
+    98,
+    101,
+    63,
+    66
+   ],
+   [
+    "replace",
+    101,
+    102,
+    66,
+    67,
+    [
+     "These are deployment boundaries, not missing Go features. The driver reports them explicitly instead of simulating success. The compatibility matrix §0 records the exact evidence."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    67,
+    68
+   ],
+   [
+    "replace",
+    103,
+    111,
+    68,
+    76,
+    [
+     "|Combination|Why it is unverified|Driver behavior|",
+     "|---|---|---|",
+     "|TLS / mTLS|TLS is enabled on `172.16.2.101:2881` and verified live with CA + hostname/IP SAN in both modes (admin and business accounts; wrong server name rejected). mTLS and certificate rotation remain unverified because no client certificate was issued. The endpoint also still accepts plaintext|Plaintext unless `TLSConfig` is set; configure trusted CAs and `ServerName`; certificate and mTLS logic also covered by local peer tests|",
+     "|Compression|The direct endpoint does not advertise `CLIENT_COMPRESS`|`compression=required` fails negotiation with an explicit unsupported-capability error|",
+     "|OBProxy, multi-node, OCP|Only a direct single-endpoint 2881 is available (2883 is not a usable protocol endpoint)|Direct-target behavior verified; proxy and topology paths unverified|",
+     "|Plugin / KDC|No vendor plugin runtime or KDC is deployed|No per-plugin support is claimed|",
+     "|B21 Oracle proxy reauthentication|4.4.2.2 does not apply the proxy target on `COM_CHANGE_USER`|The driver rejects the proxy target on this version instead of reporting a false success|",
+     "|Linux client transports|The local client host is Windows without WSL or Docker|Core driver builds without cgo; Unix socket/shared memory/VC/GSSAPI paths unverified|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    76,
+    79
+   ],
+   [
+    "replace",
+    114,
+    115,
+    79,
+    80,
+    [
+     "`BenchmarkDriver` covers 18 scenarios over one physical connection to an in-process `net.Pipe` protocol peer. It connects to no database, so **ns/op is not database latency**; timings include `database/sql`, the driver, peer response construction, protocol I/O and result assertions. The full methodology, all samples and resource checks are in the benchmark guide."
+    ]
+   ],
+   [
+    "equal",
+    115,
+    118,
+    80,
+    83
+   ],
+   [
+    "replace",
+    118,
+    128,
+    83,
+    93,
+    [
+     "|Scenario|MySQL ns/op|Oracle ns/op|",
+     "|---|---|---|",
+     "|crud|140,431|133,644|",
+     "|prepare-per-call|81,428|91,360|",
+     "|prepare-reuse|19,949|27,104|",
+     "|cache-hit|26,670|29,375|",
+     "|batch-multisend (8 rows)|208,289|216,202|",
+     "|batch-rewrite / array-binding (8 rows)|157,059|96,715|",
+     "|lob (16 KiB BLOB)|352,196|102,149|",
+     "|fetch (32 values)|278,709|319,728|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    139,
+    93,
+    104
+   ],
+   [
+    "replace",
+    139,
+    151,
+    104,
+    116,
+    [
+     "|Document|Contents|",
+     "|---|---|",
+     "|Usage guide|Configuration, TLS, queries, ownership, errors and examples|",
+     "|Capability matrix|Current Go driver capabilities and support boundaries|",
+     "|Feature gaps and limitations|Driver gaps separated from server, permission, environment and verification limits|",
+     "|Compatibility matrix|Feature support, conditions and verification status|",
+     "|Architecture|Public contracts, protocol design and package boundaries|",
+     "|Development plan|D01–D32 scope and delivery stages|",
+     "|Development progress|Implementation history and verification evidence|",
+     "|Benchmarks|Local protocol-peer scenarios, commands, samples and limitations|",
+     "|Live validation record|Merged live-database evidence, current baseline and dated results|",
+     "|Acceptance tool|Configure and run the standalone `obtest` database suite|"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    154,
+    116,
+    119
+   ],
+   [
+    "replace",
+    154,
+    157,
+    119,
+    122,
+    [
+     "- Comprehensive example: queries, transactions, prepared statements, batch execution, procedures, multiple results, LOBs, complex types and cursors.",
+     "- XA example: start, end and roll back a branch on a pinned session.",
+     "- Standalone acceptance tool: 72 configured scenarios with fixture creation, cleanup and JSON reporting. Build with `go build -o bin/obtest ./cmd/obtest` (use `bin/obtest.exe` on Windows)."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    166,
+    122,
+    131
+   ],
+   [
+    "replace",
+    166,
+    170,
+    131,
+    132,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    172,
+    132,
+    134
+   ],
+   [
+    "replace",
+    172,
+    173,
+    134,
+    135,
+    [
+     "The integration command compiles the database tests without running them. `obtest -list` lists scenarios without connecting. See the acceptance tool guide for live runs and the benchmark guide for offline performance measurements."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    176,
+    135,
+    138
+   ],
+   [
+    "replace",
+    176,
+    177,
+    138,
+    139,
+    [
+     "CI runs on pushes to `master`, `main` and `develop`, on `v*` tag pushes, on pull requests and on manual dispatch:"
+    ]
+   ],
+   [
+    "equal",
+    177,
+    183,
+    139,
+    145
+   ],
+   [
+    "replace",
+    183,
+    184,
+    145,
+    146,
+    [
+     "Coverage artifacts are retained for 14 days; benchmark artifacts for 30 days. Superseded automatic runs are canceled, while manual CI runs are not. CodeQL scans on push/PR, weekly and on manual dispatch; Dependabot checks Go modules and Actions weekly. Dependency updates must retain the Go 1.26 minimum."
+    ]
+   ],
+   [
+    "equal",
+    184,
+    185,
+    146,
+    147
+   ],
+   [
+    "replace",
+    185,
+    186,
+    147,
+    148,
+    [
+     "On a `v*` tag push, CI calls the reusable release workflow only after all platform tests and lint succeed. Publishing generates release notes and creates a source release without rerunning builds or tests. CodeQL remains an independent workflow and is not a release dependency."
+    ]
+   ],
+   [
+    "equal",
+    186,
+    190,
+    148,
+    152
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

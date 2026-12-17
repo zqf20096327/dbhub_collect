@@ -50055,5 +50055,266 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "42265472d14f+2": {
+  "fn": "dulao5/tidb-rs",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "**Start here**: docs/architecture/ (architecture, engineering"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "CONSTITUTION.md and CLAUDE.md."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    16,
+    10,
+    16
+   ],
+   [
+    "replace",
+    16,
+    22,
+    16,
+    22,
+    [
+     " v8.5.8, every function marked `// go: <Func> L1|L2`. Covers the read path: MySQL protocol,",
+     " session and system variables, parser, the logical and physical optimizer (cost model v2,",
+     " cardinality, ranger, join reorder), executors (point get, table/index readers, IndexLookUp,",
+     " hash, merge, index lookup and index hash joins, Apply, aggregation, sort/TopN, CTE, set operations, EXPLAIN ANALYZE),",
+     " instance plan cache, coprocessor cache, statistics and InfoSchema v2 caches. Anything not",
+     " ported yet is an explicit boundary that returns error 1235 naming the block it waits for."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     " correctness fixes. It still hosts the server entry point and the router."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    38,
+    24,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "docs/architecture/engineering.md §9):"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    39,
+    40
+   ],
+   [
+    "replace",
+    40,
+    41,
+    40,
+    41,
+    [
+     "|workload|result|"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    41,
+    42
+   ],
+   [
+    "replace",
+    42,
+    45,
+    42,
+    45,
+    [
+     "|TPC-H SF1, 22 queries|rows, plan digests and EXPLAIN identical to Go; total time 0.96× Go|",
+     "|prepared point get|throughput 1.08× (1 thread) / 1.06× (8 threads); CPU per statement 61 µs vs 75 µs; allocations per statement 302 vs 224 (not yet passing)|",
+     "|hash aggregation|process CPU 0.30–0.60× Go, peak memory 0.9 GB vs 2.8 GB|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    47,
+    45,
+    47
+   ],
+   [
+    "replace",
+    47,
+    54,
+    47,
+    48,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    48,
+    51
+   ],
+   [
+    "replace",
+    57,
+    60,
+    51,
+    54,
+    [
+     "structure. The rules are in CONSTITUTION.md (Chinese); the method and phases in",
+     "docs/porting/methodology.md; deliberate deviations from Go are listed in",
+     "specs/exceptions/. The Go source tree is pinned in `tidb-reference.lock` and"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    54,
+    55
+   ],
+   [
+    "replace",
+    61,
+    62,
+    55,
+    56,
+    [
+     "(`scripts/shared-target.sh`). See docs/porting/reference-tree.md."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    67,
+    56,
+    61
+   ],
+   [
+    "replace",
+    67,
+    68,
+    61,
+    62,
+    [
+     "|ID|Meaning|Defined in|"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    62,
+    63
+   ],
+   [
+    "replace",
+    69,
+    86,
+    63,
+    80,
+    [
+     "|**P0–P5**|Porting phases: P0 preparation (charter, roadmap, foundation designs); P1 foundations (types, encoding, expression framework, system variables); P2 read path; P3 optimizer; P4 executors and the session main flow; P5 periphery (string / time / misc functions, SHOW / EXPLAIN / SET, memory tables, privileges, bindings, observability, HTTP API)|specs/ROADMAP.md §1–2|",
+     "|**Dxx.y** (e.g. D06.4, D10.6)|A porting **block**: a group of Go functions, usually one package, ported as a whole. `Dxx` is the domain (D00 base, D01 types and encoding, D05 session, D06 metadata, D07 storage access, D08 expressions, D09 plan building and logical optimization, D10 physical optimization: ranger, cost, cardinality…, D11 statistics, D12 executors, D13 plan cache and hints, D14 execution stats, D15 memory…), `.y` the block within it. Each block has `specs/Dxx.y-<name>/`|specs/ROADMAP.md §4|",
+     "|**Layers L1–L4 in ROADMAP tables**|Dependency layers **within** a phase: L1 first, same layer in parallel. Not the porting levels below|specs/ROADMAP.md §4|",
+     "|**L1 / L2 / L3** (code markers `// go: Func L1`)|Porting **levels**: L1 faithful port (Go unit tests pass unchanged once carriers are mapped); L2 Rust-style rewrite with the same semantics; L3 replaced by a same-origin Rust implementation (e.g. client-rust), needs an ADR|CONSTITUTION.md art. 2|",
+     "|**M-xxx** (e.g. M-FT, M-SHARE, M-CH)|Global **mapping rules**: how a Go idiom is always rewritten in Rust (e.g. M-FT: an expression's `FieldType` is copy-on-write). Markers read `L1 [M-FT]`|docs/porting/mappings.md|",
+     "|**N0–N13**|**Foundation design** specs (plan representation, session context, concurrency, expression evaluation, chunk, system variables, observability, resource control, shared metadata…). They are exceptions; once approved, the N series and A1, A4 are irreversible (charter art. 3.5)|specs/exceptions/README.md|",
+     "|**A1–A6**|Implementation **exceptions** (memory model, execution model, caches, JSON, SIMD, zero-copy reads); A1 and A4 are irreversible like the N series|same|",
+     "|**B1–B5 / C1–C3 / D1**|Feature exceptions: B = features not ported, C = new features, D1 = out of scope (TiFlash / MPP). D1 is not a block ID|same|",
+     "|**X, EXC.\\*, DEF.\\***|Pseudo-blocks used in stubs and ROADMAP: X = not ported (DDL, write path, ANALYZE…; done by Go TiDB in the cluster); EXC.B = paths dropped by exceptions B1–B5 (cascades, cost model v1, static partition pruning); DEF.MPP = deferred (TiFlash / MPP)|pseudo-block table at the end of specs/ROADMAP.md, CONSTITUTION.md art. 4|",
+     "|`blocked-by:Dxx.y` / `blocked(\"Dxx.y\")`|Boundary stub: not ported yet, waits for that block; registered in the tracker's `data/stubs.tsv`|same|",
+     "|**Q1–Qn**|Settled methodology questions (baseline version, optimizer scope, types and encoding…)|docs/porting/methodology.md|",
+     "|**ADR nnnn**|Architecture decision record|docs/adr/|",
+     "|**VS1-nn**, **C2a / C2b**|Tasks of the VS1 vertical slice and its checkpoints (C2a: point queries end to end; C2b: scan-type queries)|specs/VS1-vertical-slice/|",
+     "|**T1–Tn**|Task numbers inside one block's spec|each block's `specs/Dxx.y-*/tasks.md`|",
+     "|**govec**|Differential tests against Go: vectors generated by Go v8.5.8, replayed by Rust|tidb-rs-tracker|",
+     "|**converge**|Block progress: functions ported / stubbed / not ported (`scripts/converge.py`)|docs/porting/methodology.md|",
+     "|Main labels|`block` needs the owner's decision; `upstream-pitfall` upstream Go TiDB issue; `depth` vertical work beyond the operator layer; `deferred` decided, done in a later block; `plan` plans and milestones; `arch-review` weekly architecture review and follow-ups; `showcase` engineering worth showing|all labels|"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    93,
+    80,
+    87
+   ],
+   [
+    "replace",
+    93,
+    105,
+    87,
+    88,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    119,
+    88,
+    102
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

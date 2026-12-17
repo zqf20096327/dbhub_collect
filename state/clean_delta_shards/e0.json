@@ -40100,5 +40100,201 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "79e4b0a53531+2": {
+  "fn": "BlackColourful/dm8-migration-toolkit",
+  "clean_ver": "2",
+  "raw_lines": 5,
+  "ops": [
+   [
+    "equal",
+    0,
+    5,
+    0,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "> **先读这一条：DM8 不是 PostgreSQL。** 大量\"国产数据库改造\"资料把达梦（DM8，Oracle 兼容系）和瀚高（HighGo，PG 系）混为一谈；按 PG 改 DM8 会踩引号策略、标识符大小写折叠、`IDENTITY`、`MERGE` 等一整套错。详见 SKILL.md 开头的对照表。"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    19,
+    6,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     "`0.2.2`（见 VERSION）—— 在 0.1.0 首个公开整理版基础上补齐工具包治理文档、特性边界总览与两份下游模板，并补 MIT 许可证、文档互链、发布前自检脚本与 CI。工具包内容在实测项目（MySQL → DM8 8.1.4.80，`CASE_SENSITIVE=1`）上完成闭环并通过独立文档审核。"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    27,
+    20,
+    27
+   ],
+   [
+    "replace",
+    27,
+    40,
+    27,
+    28,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    57,
+    28,
+    45
+   ],
+   [
+    "replace",
+    57,
+    58,
+    45,
+    46,
+    [
+     "|子技能|阶段|作用|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    46,
+    47
+   ],
+   [
+    "replace",
+    59,
+    69,
+    47,
+    57,
+    [
+     "|`db-migration-baseline`|0|目标库参数采集与前置调研三件套|",
+     "|`db-migration-sql-scan`|0|MySQL 特性依赖扫描，产出风险矩阵骨架（A–K 六类规则）|",
+     "|`db-migration-test-gap`|1|测试覆盖缺口评估；识别**语义绑定**（MySQL 能过但 DM8 会假失败的断言）|",
+     "|`db-migration-test-plan`|1|缺口拆成原子任务；验收标准含 DM8 专项|",
+     "|`db-migration-test-execute`|1|逐条补测；含无 Spring 容器装配、标记行数据、双轨可复用断言写法|",
+     "|`db-migration-schema-convert`|3|DDL 转换、引号策略、索引与统计信息、语句数/对象数双计数|",
+     "|`db-migration-dialect-rewrite`|4|按处置方式分组出 diff（只给建议，不自动改代码）|",
+     "|`db-migration-self-check`|5|交付前方言遗漏自检|",
+     "|`db-migration-verify`|5|双轨回归、Schema 三向对齐、配置生效验证、验收报告|",
+     "|`work-cycle-auto`|全程|全流程编排，每 Stage 有 GATE；commit/tag/push 需单独授权|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    81,
+    57,
+    69
+   ],
+   [
+    "replace",
+    81,
+    82,
+    69,
+    70,
+    [
+     "|脚本|作用|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    70,
+    71
+   ],
+   [
+    "replace",
+    83,
+    87,
+    71,
+    75,
+    [
+     "|`scripts/dm8_scan.py`|MySQL → DM8 改造点扫描（配置 / SQL / DDL / 制品），输出 md + json|",
+     "|`scripts/dm8_verify_schema.py`|实体字段 ↔ DDL 逐列对齐校验，报漂移列|",
+     "|`scripts/dm8_statement_count.py`|DDL 语句计数与对象计数|",
+     "|`scripts/toolkit_selfcheck.py`|发布前工具包自检（结构 / 链接 / 脱敏 / 脚本一致性 / 版本），CI 门禁|"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    103,
+    75,
+    91
+   ],
+   [
+    "replace",
+    103,
+    104,
+    91,
+    92,
+    [
+     "- 每轮修订记录进 CHANGELOG.md。"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    107,
+    92,
+    95
+   ],
+   [
+    "replace",
+    107,
+    114,
+    95,
+    102,
+    [
+     "- SKILL.md —— 总入口（**建议先读**）",
+     "- docs/2026-12-03-master-plan.md —— 母方案",
+     "- docs/references/dm8-compatibility.md —— DM8 特性边界总览（迁入视角）",
+     "- docs/references/dm8-error-codes.md —— 错误码 → 根因 → 处置",
+     "- docs/risks/known-risks-dm8.md —— 风险库",
+     "- fix-issue/README.md —— 踩坑库索引",
+     "- project-docs/README.md —— 工具包自身的元治理记录"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    116,
+    102,
+    104
+   ],
+   [
+    "replace",
+    116,
+    118,
+    104,
+    105,
+    [
+     "MIT License。"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

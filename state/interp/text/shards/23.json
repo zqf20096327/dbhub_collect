@@ -3702,5 +3702,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "420c203f1a52": {
+  "identity": {
+   "one_liner": "OceanBase 2026 初赛参赛实现的补丁集合，覆盖上下文工程、seekdb 内核优化与生态应用",
+   "review": "本仓库归档 OceanBase 2026 初赛的参赛实现，面向需要复现这些改动的开发者。内容包括基于上游 powercontext 基线的 10 道上下文工程题补丁、seekdb 全文检索/AI 函数与文件 SQL/AMD GPU CAGRA 向量索引三个方向的源码补丁，以及 Dify Chatflow 应用和高德步行推荐 Skill。所有改动以基于固定基线提交可 git apply 的补丁发布，性能与测试数据来自本地验证记录。",
+   "highlights": [
+    "PowerContext 部分提供 competition.patch（31 文件）与追加修订补丁，基于上游基线提交 dab24006，含 CSV/Pi/PDF 采集、HTTP 重排、增量上下文、证据选择等模块",
+    "seekdb 部分包含 fts 全文检索优化补丁（32 文件）、AI 函数与文件 SQL 补丁（68 文件，支持 CSV/JSONL/Parquet 查询）、AMD GPU CAGRA 向量索引补丁（25 文件，含 VSAG 回退）",
+    "生态应用包括基于 Dify 1.9.1 的 9 节点 Chatflow 与后端 Bridge，以及标准化 SKILL.md 格式的高德周边步行推荐 Skill"
+   ],
+   "use_cases": [
+    "需要基于固定基线提交通过 git apply 复现 OceanBase 2026 初赛各项实现的参赛者或研究者",
+    "需要在 seekdb 中查询 CSV/JSONL/Parquet 文件或使用 AMD GPU 向量索引的用户",
+    "需要构建带来源引用的知识问答应用或地理 POI 推荐 Agent Skill 的开发者"
+   ]
+  },
+  "sha": "420c203f1a52",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "276c362f20e6": {
+  "identity": {
+   "one_liner": "OceanBase 的 Go database/sql 驱动，支持 MySQL/Oracle 双兼容模式与 XA 事务",
+   "review": "go-oceanbase 是面向 OceanBase 的 Go database/sql 驱动，支持 MySQL 与 Oracle 兼容模式。除标准查询、预编译语句与事务外，还提供批量执行、LOB、游标和 XA 分支操作等扩展 API，XA 的持久化协调器由应用自行实现。核心驱动无需 cgo，可用 DSN 或 Config 配置，支持 TLS。当前为 release candidate，压缩、OBProxy、KDC 等路径在 README 中被记录为未验证边界。",
+   "highlights": [
+    "实现 database/sql 接口，支持双模式的查询、预编译语句与事务，另提供 ExecBatch、LOB、游标与 XA 分支 API",
+    "支持 URL 风格 DSN、TLSConfig 加密连接、Oracle 命名参数与 OUT/INOUT 参数，核心构建不依赖 cgo",
+    "附带 72 场景的独立验收工具 obtest 与 18 场景的协议对端基准测试"
+   ],
+   "use_cases": [
+    "Go 应用直连或经 OBProxy 访问 OceanBase 的 MySQL/Oracle 兼容模式端点",
+    "需要在 Go 中执行 LOB 读写、显式游标或 XA 分布式事务分支的场景",
+    "需要验证 OceanBase 驱动兼容性的测试与验收环境（可使用 obtest 套件）"
+   ]
+  },
+  "sha": "276c362f20e6",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2793a984693f": {
+  "identity": {
+   "one_liner": "基于 Git 分支与 MCP 的 GaussDB 开发会话经验共享工具",
+   "review": "该工具供开发团队在开发过程中把会话里有证据支撑的经验发布为知识卡片，存入知识仓的独立分支，并沿用既有 MR 审核流程。经验卡片可按源码路径、C++ 符号和数据库版本检索，通过 MCP 提供检索、内容校验与提交预览，写入或推送需在终端确认。安装需 Python 3.10+、Git 及构建依赖，工具代码与知识数据独立发布。",
+   "highlights": [
+    "支持按源码路径、C++ 符号和数据库版本查询经验卡片",
+    "提供 gauss-kb recover 命令用于提交中断后的恢复计划查看与执行",
+    "MCP 提供检索、内容校验和提交预览，写入或推送前需终端确认"
+   ],
+   "use_cases": [
+    "团队通过已有 MR 审核流程共享开发会话中提炼的经验卡片",
+    "开发者在 codeagent 中按路径、符号或版本检索已同步的团队经验",
+    "在 Linux 虚拟环境中通过验证脚本试用安装与审核合入流程"
+   ]
+  },
+  "sha": "2793a984693f",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

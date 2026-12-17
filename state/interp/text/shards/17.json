@@ -4102,5 +4102,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e876496de093": {
+  "identity": {
+   "one_liner": "面向 TiDB/TiKV 的独立 Rust 实现 CDC 服务，管理命名 changefeed",
+   "review": "ticdc-rs 是用 Rust 编写的独立变更数据捕获服务，订阅 TiKV 变更并复制到下游。面向使用 TiDB/TiKV 集群、需将数据变更分发到 MySQL、消息队列或对象存储的用户。它通过 capture 模块完成 TiKV 订阅、快照、事务组装和本地磁盘排序，经 TiUP 运行或以私有镜像安装，需 Linux、Rust 1.90+ 及 C/C++ 工具链；配置 TOML 过滤规则与 sink URI，支持有序事务交付但会降低并行吞吐。",
+   "highlights": [
+    "支持 MySQL/TiDB、Kafka、Pulsar、对象存储、Blackhole 等 sink，默认启用，并支持开发者注册自定义 sink 插件",
+    "默认 sorter-lsm 特性用 RocksDB 做本地事件排序，可切换到基于 redb 的 sorter-btree",
+    "提供 Prometheus /metrics 端点和 Grafana 仪表盘，展示 changefeed 健康、复制进度及 puller、dispatcher、sink 指标"
+   ],
+   "use_cases": [
+    "将 TiDB 集群的增量变更复制到另一个 MySQL/TiDB 实例，含异步初始快照与 checkpoint_tso 进度跟踪",
+    "通过 TOML 配置 transaction-atomicity=\"ordered\"，在新旧 changefeed 中保持跨表源事务的提交顺序",
+    "通过私有 TiUP 镜像分发定制版本，或在本地 Docker 中运行集成测试验证复制行为"
+   ]
+  },
+  "sha": "e876496de093",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

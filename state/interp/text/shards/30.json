@@ -3559,5 +3559,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bdde86681726": {
+  "identity": {
+   "one_liner": "用于在 Oracle AI Database Agent Engine 中运行 AI 代理与工作流的 Python SDK",
+   "review": "该 SDK 让开发者用 Python 定义 AI 代理与工作流，通过 AgentSpec 描述并调用 execute() 在 Oracle 数据库内的 Agent Engine 中执行，以既有 PL/SQL 过程作为工具读取和操作企业数据。要求 Python 3.10–3.14、Oracle Database 23.26.4.2 及以上，并需配置数据库支持的 LLM 端点与凭据。适合已有 Oracle 数据库并需让模型访问库内数据的应用开发者。",
+   "highlights": [
+    "支持以顺序、并行、分支和有界循环等内置模式组合工作流，可在数据库内执行",
+    "支持将现有 PL/SQL 过程作为工具调用，并可与配置的模型提供方交换消息",
+    "提供包含订单支持、工单路由、文档评审等在内的示例工作流"
+   ],
+   "use_cases": [
+    "基于数据库中订单状态等企业数据生成面向客户的说明",
+    "将工单分类并路由到计费、安全或技术支持等分支处理",
+    "对理赔等场景并行运行多项独立评审并将结果汇入工作流输出"
+   ]
+  },
+  "sha": "bdde86681726",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42265472d14f": {
+  "identity": {
+   "one_liner": "TiDB SQL 读路径的 Rust 移植版，与 Go TiDB 同集群逐语句对齐",
+   "review": "tidb-rs 按 Go TiDB v8.5.8 逐块移植 SQL 层读路径，作为只读节点与 Go TiDB 运行在同一集群，写入、DDL、ANALYZE 仍由 Go TiDB 执行，语句结果需与 Go 版一致。内置路由器按语句选择新栈或 PoC 栈（off/fallback/strict 三种模式）。适合参与移植工程、读路径基准对比的用户；构建需 C++ 编译器、CMake、protoc 与 OpenSSL。",
+   "highlights": [
+    "新栈覆盖 MySQL 协议、解析器、逻辑与物理优化器、各类执行器及计划缓存，未移植边界返回错误 1235 并注明所缺模块",
+    "通过 tools/ab 与 govec 差分测试逐语句与 Go 结果比对，TPC-H SF1 22 条查询的行数、计划摘要与 EXPLAIN 与 Go 相同",
+    "移植规则记录于 CONSTITUTION.md，代码以 // go: <Func> L1|L2 标记对应 Go 函数，偏差列于 specs/exceptions/"
+   ],
+   "use_cases": [
+    "在现有 TiDB 集群中以只读节点运行 Rust 版 SQL 读路径并做结果比对",
+    "按 strict 模式运行基准测试，评估读路径吞吐、CPU 与内存开销",
+    "参照 P0–P5 阶段、Dxx.y 移植块与 ADR 体系参与分块移植工作"
+   ]
+  },
+  "sha": "42265472d14f",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -42075,5 +42075,281 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "5ded47155b81+2": {
+  "fn": "michh16sdu/DM8106_T9_Frequent_Item_Detection",
+  "clean_ver": "2",
+  "raw_lines": 29,
+  "ops": [
+   [
+    "equal",
+    0,
+    29,
+    0,
+    29
+   ],
+   [
+    "replace",
+    29,
+    30,
+    29,
+    30,
+    [
+     "|Setting|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    30,
+    31,
+    30,
+    31
+   ],
+   [
+    "replace",
+    31,
+    48,
+    31,
+    48,
+    [
+     "|`csv_path`|Raw Lichess CSV. **Set this to your own path first.**|",
+     "|`prepare_columns`|Columns kept when building the stream file.|",
+     "|`stream_path`|Time-sorted parquet stream built by `prepare_stream.py`.|",
+     "|`column`|Column whose values form the stream: `Opening`, `ECO`, `Event`, `WhiteElo`, `White`, `Black`, or `Player` (White and Black of every game, in order).|",
+     "|`max_rows`|Use only this many stream items (0 = whole stream). Handy for quick tests.|",
+     "|`stream_mode`|`disk`: read the parquet file item by item, nothing is kept. `memory`: load the column into a list first (removes I/O from the timing).|",
+     "|`algorithm`|Algorithm for `run_experiment.py`: `exact`, `misra_gries`, `space_saving`, `count_sketch`, `reservoir`, `ds_frequent`, `ds_count_min`, `pp_heavy_hitters`.|",
+     "|`memory_limit_bytes`|Memory budget of the approximation algorithm (ignored by `exact`).|",
+     "|`algorithm_options`|Sketch settings: `depth` (rows) and `candidates` (size of the top-k candidate heap).|",
+     "|`algorithms`, `budgets_bytes`|The algorithms and budgets that `compare_algorithms.py` sweeps over.|",
+     "|`run_spark`|Also run Spark `freqItems` and `countMinSketch` (slow JVM start-up).|",
+     "|`profile`|Also write a cProfile report for each run.|",
+     "|`top_k`|k of the top-k task.|",
+     "|`repeats`|Number of timed passes.|",
+     "|`measure_memory`|Add an extra pass that measures memory (tracemalloc and process RSS).|",
+     "|`seed`|Seed for all randomness (hashes, sampling), so runs are reproducible.|",
+     "|`results_path`|Where `run_experiment.py` appends its results.|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    55,
+    48,
+    55
+   ],
+   [
+    "replace",
+    55,
+    67,
+    55,
+    56,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    76,
+    56,
+    65
+   ],
+   [
+    "replace",
+    76,
+    77,
+    65,
+    66,
+    [
+     "|Output|Produced by|Content|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    78,
+    66,
+    67
+   ],
+   [
+    "replace",
+    78,
+    89,
+    67,
+    78,
+    [
+     "|Console summary|`run_experiment.py`|Throughput, timing, memory and the reported top-k next to the exact top-k.|",
+     "|`results/runs.jsonl`|`run_experiment.py`|One record per run: config, environment info (Python, library and OS versions, CPU) and all measurements.|",
+     "|`results/profiles/*.txt`|`run_experiment.py` / `compare_algorithms.py` with `profile` on|cProfile report of the update loop, one file per run.|",
+     "|Console table|`compare_algorithms.py`|Markdown table of every algorithm × budget.|",
+     "|`results/compare.jsonl`|`compare_algorithms.py`|One run header (config, environment) followed by one row per algorithm × budget.|",
+     "|`results/report.md`|`report.py`|Per column: a full table and pivot tables of recall@k, relative count error and throughput by budget.|",
+     "|`results/figures/quality.png`|`report.py`|Grid with one panel per column: recall@k (top row) and count accuracy, 1 − relative error (bottom row), against memory budget. Up is better. A dotted vertical line marks the budget from which the exact counter fits in memory.|",
+     "|`results/figures/throughput.png`|`report.py`|Items per second against budget, one panel per column. The exact baseline is drawn as a dotted line only from the budget at which it fits in memory.|",
+     "|`results/column_analysis.md`|`analyze_columns.py`|Per column: number of distinct values, top-1 and top-k share, fitted Zipf exponent and normalised entropy.|",
+     "|`results/figures/column_panels.png`|`analyze_columns.py`|Rank (x) against occurrences (y) for every column, to show which have a meaningful top-k.|",
+     "|`results/column_counts.json`|`analyze_columns.py`|Cache of the value counts, so the 7 GB CSV is only scanned once.|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    102,
+    78,
+    91
+   ],
+   [
+    "replace",
+    102,
+    120,
+    91,
+    92,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    120,
+    127,
+    92,
+    99
+   ],
+   [
+    "replace",
+    127,
+    128,
+    99,
+    100,
+    [
+     "|Module|Algorithm|Origin|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    100,
+    101
+   ],
+   [
+    "replace",
+    129,
+    138,
+    101,
+    110,
+    [
+     "|`exact.py`|Exact dictionary count (baseline)|own|",
+     "|`misra_gries.py`|Misra–Gries counter summary|own|",
+     "|`space_saving.py`|Space-Saving (min-heap of counters)|own|",
+     "|`count_sketch.py`|Count Sketch + top-k candidate set|own|",
+     "|`reservoir.py`|Reservoir sampling|own|",
+     "|`candidates.py`|`CandidateSet`: bounded set of the best sketch estimates, since a sketch cannot list items|own|",
+     "|`library_algorithms.py`|`ds_frequent` (frequent-items sketch), `ds_count_min` (Count-Min + candidate set)|Apache DataSketches library|",
+     "|`library_algorithms.py`|`pp_heavy_hitters` (Count-Min + top-k list)|pyprobables library|",
+     "|`__init__.py`|`make_factory`: builds an algorithm from its name, a budget and the options||"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    159,
+    110,
+    131
+   ],
+   [
+    "replace",
+    159,
+    161,
+    131,
+    133,
+    [
+     " and process RSS sampling) and optionally cProfile, so one measurement never distorts another.",
+     " In disk mode it also times plain reading of the stream, as an I/O baseline."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    163,
+    133,
+    135
+   ],
+   [
+    "replace",
+    163,
+    164,
+    135,
+    136,
+    [
+     " environment, so results can be reproduced."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    168,
+    136,
+    140
+   ],
+   [
+    "replace",
+    168,
+    169,
+    140,
+    141,
+    [
+     " figures can be regenerated without repeating the experiments."
+    ]
+   ],
+   [
+    "equal",
+    169,
+    170,
+    141,
+    142
+   ],
+   [
+    "replace",
+    170,
+    171,
+    142,
+    143,
+    [
+     " curve, as for Zipf's law) as opposed to near-uniform ones."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    183,
+    143,
+    155
+   ],
+   [
+    "replace",
+    183,
+    189,
+    155,
+    161,
+    [
+     " Spark only adds `freqItems`. It is a batch job on a DataFrame (no per-item processing, no",
+     " counts, JVM start-up, and its time includes reading the parquet file), so it cannot be compared",
+     " fairly in speed with the per-update algorithms. Options to revisit: drop Spark entirely, or make",
+     " it fairer by caching the DataFrame and timing only the aggregation, plus feeding Spark's",
+     " mergeable Count-Min micro-batches. For now the Spark code stays in the project, switched off",
+     " by default (`run_spark: False`)."
+    ]
+   ],
+   [
+    "equal",
+    189,
+    197,
+    161,
+    169
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

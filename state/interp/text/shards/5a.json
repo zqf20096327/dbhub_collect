@@ -3179,5 +3179,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e39ccef72f11": {
+  "identity": {
+   "one_liner": "基于 Go 检查器与 GitHub Actions 的英国议会职位空缺只读仪表盘，支持 TiDB 历史存储",
+   "review": "该项目是一个只读的英国议会职位空缺跟踪仪表盘，用 Go 编写爬取连接器，通过 GitHub Actions 每日定时运行，结果发布到 GitHub Pages，可选接入 TiDB Cloud 做去重与历史存储，并可通过 Resend 发送新职位邮件摘要。面向追踪议会担保职位空缺的个人用户。注意当前仅覆盖 206 个议会中 31 个有招聘链接的议会，无 TiDB 时调度检查会被跳过。",
+   "highlights": [
+    "提供 MyJobScotland、Talentsoft、Jobtrain、Hireserve、iTrent、Oracle 等 Go 连接器，含分页、描述缺失检查与 robots.txt 遵守、请求间隔、超时控制",
+    "支持关键词组筛选（IT & Technology、Business & Administration）、CSV 导出、council/status 过滤与首次发现/截止日期排序",
+    "可选 TiDB 持久化去重历史及基于 Resend 的新职位邮件摘要，未配置密钥时不发送邮件"
+   ],
+   "use_cases": [
+    "个人定期追踪英国议会 IT 及商业行政类职位空缺并在网页仪表盘查看历史",
+    "通过修改 councils.csv 添加或更新议会招聘链接并自动化每日检查",
+    "导入新版赞助者名册 CSV 并生成需人工审核的差异清单"
+   ]
+  },
+  "sha": "e39ccef72f11",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e210afb8deb": {
+  "identity": {
+   "one_liner": "用 Bash 封装 TiDB BR 的定时全量备份脚本，支持 NAS 与 S3 目标及保留清理",
+   "review": "该项目是一个 Bash 脚本工具，调用 TiDB BR 的 backup full 命令为 TiDB 集群执行定时全量备份，备份目标可选 NAS 共享卷或 S3（含 MinIO 等 S3 兼容服务）。面向需要用 cron 调度 TiDB 备份的运维人员。脚本按备份开始时间清理过期备份（默认保留 7 天），用 flock 防止同一任务重叠执行，备份成功且 backupmeta 非空后才清理；要求运行机器能连接 PD 与 TiKV，且 BR 与集群版本匹配。",
+   "highlights": [
+    "支持 NAS 与 S3 两种备份目标，S3 模式兼容 MinIO 等服务并可配置 IAM 角色、profile 或环境变量凭据",
+    "按 RETENTION_DAYS（默认 7 天）清理过期备份，仅处理脚本登记的备份，失败时跳过清理并保留登记标记供重试",
+    "通过 flock 防止同日志目录任务重叠，提供 backup.log 与 console.log 分层日志，退出码区分成功、任务运行中与失败"
+   ],
+   "use_cases": [
+    "以 cron 定时对 TiDB 集群执行全量备份到 NAS 或 S3，并自动清理过期备份",
+    "集群启用 mTLS 时通过配置 CA、证书和私钥路径完成备份",
+    "运维需要独立日志、锁保护与明确退出码的备份调度方案时复用该脚本"
+   ]
+  },
+  "sha": "8e210afb8deb",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

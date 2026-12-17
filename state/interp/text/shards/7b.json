@@ -4057,5 +4057,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ce2f346f1864": {
+  "identity": {
+   "one_liner": "基于 hub-环境架构的开源控制平面，在自己的 AWS 账户中运行 Amazon EKS 上的 MySQL 和 PostgreSQL。",
+   "review": "Percona Database Service 是一个开源控制平面（Go 编写的 adapter、React UI、Helm chart），用于在用户自己的 AWS 账户中的 Amazon EKS 上运行 MySQL（Percona XtraDB Cluster）和 PostgreSQL（经 PgBouncer）。平台工程师可通过统一 UI 创建、连接、扩缩容、备份恢复和监控数据库，并提交 Percona 支持工单。数据留在用户集群和备份桶中；hub 不直接连入用户集群，靠 agent 每 15 秒心跳拉取任务。项目处于 alpha 阶段，尚无向后兼容；每个数据库使用一个计费的 LoadBalancer Service。",
+   "highlights": [
+    "提供 Dev/Staging/Prod 三个资源模板，可在固定边界内覆盖 CPU、内存、存储和成员数，按需或按计划备份并恢复到新数据库",
+    "采用 hub 与 connected environments 架构：Flux 从 Git 应用 Instance 清单，OpenEverest 调和为 Percona Operator 集群，agent 心跳上报并拉取任务，hub 不会主动连入已接入的集群",
+    "内置 MCP 桥接与 Claude Code/Cursor 插件，支持通过 PMM 查看监控指标，并从同一 UI 打开 ServiceNow 支持工单"
+   ],
+   "use_cases": [
+    "平台工程团队在自己的 AWS 账户中通过单一控制台创建和管理 EKS 上的 MySQL/PostgreSQL 实例",
+    "将自行运维的 Kubernetes 集群接入 hub 统一管理，或用 scripts/up.sh 在本地 kind 集群搭建完整实验环境",
+    "通过 AI 代理（MCP）以自备的 Claude 或 Cursor 密钥操作数据库生命周期"
+   ]
+  },
+  "sha": "ce2f346f1864",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "efcc4cc78ddc": {
+  "identity": {
+   "one_liner": "基于规则引擎生成投资组合配置的全栈Web平台",
+   "review": "Portfolio.AI 是一个全栈投资组合配置平台：用户提交风险承受度、投资金额、期限、流动性需求等投资者画像，后端用确定性规则引擎生成归一化的资产配置，前端以摘要指标、行业分布图和逐标的表格展示。技术栈为 React 18 + TypeScript + FastAPI + TiDB Cloud，含 JWT 认证与 Docker Compose 本地部署。README 明确说明输出仅为示意性软件结果，非投资建议，引擎不调用生成式 AI。",
+   "highlights": [
+    "规则化配置引擎：应用风险、期限、流动性、投资类型与现有持仓约束，权重归一化到 100%",
+    "账户安全：Argon2 密码哈希、短时 JWT 访问令牌、按所有者隔离的组合读取",
+    "工程化交付：Docker Compose、版本化 SQL 迁移、健康检查端点、pytest/Vitest/Playwright 测试与 CI 校验"
+   ],
+   "use_cases": [
+    "输入投资者画像生成配置并可视化组合构成",
+    "需注册登录与持久化保存/读取组合记录的应用",
+    "以 Docker Compose 本地运行 MySQL 8.4 进行开发与集成测试"
+   ]
+  },
+  "sha": "efcc4cc78ddc",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3565,5 +3565,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "adb339f9696a": {
+  "identity": {
+   "one_liner": "Sugarat ESP32-S3 徽章语音应用，通过中继与 GPT-Live 语音问答 TiDB 文档。",
+   "review": "该项目为 Sugarat ESP32-S3 圆形徽章提供固件与云端中继：用户点击即可用语音询问 TiDB 及 TiDB Cloud 问题，系统经 WebSocket 连接 Python aiohttp 中继，再调用 OpenAI GPT-Live 生成语音回答并附字幕，知识库由 pingcap/docs 构建并用 TiDB Cloud Starter 的 embedding 扩展存储。需要 OpenAI API 密钥与 TiDB 数据库；徽章以 UUID+MAC 注册并经 HMAC 签名认证，配有按日/按会话的通话时长限制。代码采用 Apache-2.0 许可证。",
+   "highlights": [
+    "中继以 Python aiohttp 实现，经 WebSocket 连接徽章并调用 OpenAI GPT-Live 语音；知识库由 pingcap/docs 构建并存入 TiDB Cloud Starter PostgreSQL（使用 tidbcloud_free/cohere/embed-multilingual-v3 免费托管嵌入模型）",
+    "徽章以工厂 UUID 和 MAC 注册获取密钥并存于 NVS，之后以 HMAC 挑战-响应方式登录；同一徽章禁止二次注册，并支持 admin.py 的 reset/block 管理",
+    "支持 Auto/English/中文/日本語语言切换、建议问题与后续追问、侧键暂停、音量调节，以及每日/每次会话通话时长限制（可按徽章豁免）"
+   ],
+   "use_cases": [
+    "在 Sugarat ESP32-S3 徽章上通过语音查询 TiDB 与 TiDB Cloud 官方文档内容",
+    "部署云端中继（Docker 或 Vercel）为多台徽章提供带用量统计与通话限额的问答服务",
+    "基于 pingcap/docs 构建含嵌入与全文检索的 TiDB 文档知识库"
+   ]
+  },
+  "sha": "adb339f9696a",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4bc3f46638c6": {
+  "identity": {
+   "one_liner": "在 TiDB 文件系统上运行 Resonate 持久化工作流，含审批面板与崩溃恢复测试",
+   "review": "该项目是一个演示程序，将 Resonate 工作流引擎的状态、定时器和审批回执存储在 TiDB Filesystem 上，附带实时审批面板。支持两种运行方式：连接已有工作区的直连模式，或本地启动 TiDB 与 Drive9 的完整栈模式。它为想以文件系统为存储后端运行持久化工作流的开发者提供参考，属单节点演示，无复制与高可用，启动时可通过崩溃恢复测试验证持久性。",
+   "highlights": [
+    "存储适配器基于 Drive9 的 HTTP API 实现 Resonate 的 Store trait，工作流状态、定时器与回执均以文件形式存储，引擎启动时重建定时器队列",
+    "创建要求修订号为零，更新通过条件写入校验文件身份与观测到的修订号；面板每五秒读取实时 promise、任务与文件元数据",
+    "包含 cargo test 并发竞态测试与 Node 恢复测试，后者杀死引擎与 worker 三次并验证等待、挂起、已决状态及回执内容"
+   ],
+   "use_cases": [
+    "已拥有 TiDB Filesystem 工作区，需在其上运行持久化审批类工作流并以面板跟踪状态",
+    "需要在停机重启后保留工作流决策与回执，并验证持久化与崩溃恢复行为",
+    "通过 Tailscale Serve 在私有网络内仅代理访问本地面板"
+   ]
+  },
+  "sha": "4bc3f46638c6",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

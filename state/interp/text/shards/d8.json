@@ -3744,5 +3744,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0257b4ec7b36": {
+  "identity": {
+   "one_liner": "PostgreSQL 到达梦 DM8 的迁移工具，含 Go 后端与 Vue 3 管理台",
+   "review": "pg2dm 用于将 PostgreSQL 普通非分区表迁移到 DM8，提供表结构类型转换、批量数据复制和 Web 管理台，适合需要在两类数据库间搬数据的开发或运维人员。机制上逐表串行执行、每 500 行提交一次，同名目标表跳过。需注意任务仅存内存、无认证、密码明文落盘，且未做真实库集成验证。",
+   "highlights": [
+    "提供表结构转换与批量数据复制，内置类型映射（如 boolean 转 SMALLINT、varchar 按 4n 预留 UTF-8 空间）",
+    "表名/字段名转大写可独立开启；每 500 行提交一次，批次失败回滚当前批次",
+    "支持单二进制、Docker、docker compose 部署，可用 PG2DM_BASE_PATH 配置路径前缀，并提供 JSON 格式 HTTP API"
+   ],
+   "use_cases": [
+    "将 PostgreSQL 中的普通非分区表（含数据与主键）迁移到达梦 DM8",
+    "通过 Web 界面或 HTTP API 测试连接、浏览源 schema/表并创建迁移任务",
+    "在内网或可信网络环境下以 Docker 方式运行一次性表级迁移"
+   ]
+  },
+  "sha": "0257b4ec7b36",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

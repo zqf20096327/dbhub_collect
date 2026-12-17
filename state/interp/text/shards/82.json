@@ -3710,5 +3710,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "10740e4e7f2b": {
+  "identity": {
+   "one_liner": "面向 OpenGauss/GaussDB 的 EXPLAIN 执行计划解析与诊断工具",
+   "review": "该工具解析 OpenGauss/GaussDB 的 EXPLAIN/EXPLAIN ANALYZE 文本输出，运行 25 条诊断规则并给出参数化优化建议，支持 SQL 复杂度评分、热力图与资源瀑布图。提供 CLI、TUI、MCP 服务器和 Rust 库四种使用方式，可通过 optimize 子命令执行闭环改写流程，改写经 QED/VeriEQL 验证语义等价。适用于使用 OpenGauss/GaussDB 并需要分析执行计划的开发者与 DBA。",
+   "highlights": [
+    "解析 TEXT 格式执行计划，运行 25 条诊断规则，覆盖扫描、连接、下推、向量化、隐式类型转换等类别",
+    "支持 EXPLAIN→诊断→改写→验证→重新 EXPLAIN 的闭环优化流程，含 Z3 形式化证明与有界检查两种验证引擎",
+    "提供 CLI、TUI、MCP 服务器与 Rust 库接口，输出支持 text/json/heatmap/waterfall 格式及中英文切换"
+   ],
+   "use_cases": [
+    "分析 OpenGauss/GaussDB 慢查询的 EXPLAIN 输出，定位估算偏差与资源瓶颈",
+    "批量解析含 SQL 与 EXPLAIN 交错的多语句文件并导出 CSV 汇总",
+    "作为 MCP 服务器接入 AI 助手进行执行计划诊断与 SQL 改写"
+   ]
+  },
+  "sha": "10740e4e7f2b",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aa6bcda1f706": {
+  "identity": {
+   "one_liner": "面向肯尼亚中学的多租户寄宿宿舍管理平台，基于 Next.js 14 与 Prisma。",
+   "review": "该项目是一个面向肯尼亚中学的多租户寄宿管理 Web 平台，覆盖学生档案、床位分配、值日排班、审计日志与报告导出等模块，供学校宿管人员和平台超级管理员使用。技术栈为 Next.js 14（App Router）、Prisma 与 TiDB Serverless，通过 tenantDb 代理和复合主键实现租户隔离，认证采用自定义 JWT + bcrypt。README 明确记载若干限制：无登录限流、密码重置令牌未哈希存储、订阅功能未实际拦截路由，以及批量上传文件内重复学号不会被检测。",
+   "highlights": [
+    "支持基于 RBAC 的三种角色（admin、dorm_master、unassigned）与宿舍级作用域，使用 HS256 JWT 会话（8 小时有效期）",
+    "提供批量自动床位分配器（stream 交错、提交前预览）、特殊需求单床标记，以及 7 类报表的打印布局与 .xlsx 导出",
+    "通过 Prisma tenantDb 代理注入 schoolId、复合主键 @@id([schoolId, stAdmNo]) 与 ESLint 规则阻止 unsafeDb 导入实现多租户隔离，并包含 133 个 Jest 测试用例"
+   ],
+   "use_cases": [
+    "中学寄宿制学校的宿舍与床位日常管理，替代 MS Access 或纸质记录流程",
+    "需要支持 8-4-4 与 CBC 两种学制班级体系、CSV/Excel 批量导入学生的场景",
+    "多学校 SaaS 运营方进行跨校账号、订阅与平台级数据导出管理"
+   ]
+  },
+  "sha": "aa6bcda1f706",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

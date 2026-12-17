@@ -31257,5 +31257,1227 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "a0cf1293d652+2": {
+  "fn": "ClickHouse/clickhouse-odbc",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "# ODBC Driver for ClickHouse "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    2,
+    1,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    5,
+    [
+     "Build and Test - Linux",
+     "Build and Test - macOS",
+     "Build and Test - Windows"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "## Introduction "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    11,
+    10,
+    11,
+    [
+     "For more information on ClickHouse go to ClickHouse home page."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "For more information on what ODBC is go to ODBC Overview."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    13,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     "The canonical repo for this driver is located at https://github.com/ClickHouse/clickhouse-odbc."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    15,
+    16
+   ],
+   [
+    "replace",
+    16,
+    17,
+    16,
+    17,
+    [
+     "See LICENSE file for licensing information."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    17,
+    18
+   ],
+   [
+    "replace",
+    18,
+    42,
+    18,
+    20,
+    [
+     "## Table of contents  ",
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    46,
+    20,
+    24
+   ],
+   [
+    "replace",
+    46,
+    47,
+    24,
+    25,
+    [
+     "- Releases"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    56,
+    25,
+    34
+   ],
+   [
+    "replace",
+    56,
+    57,
+    34,
+    35,
+    [
+     "If you have Homebrew installed (usually applicable to macOS only, but can also be available in Linux), just execute:"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    62,
+    35,
+    40
+   ],
+   [
+    "replace",
+    62,
+    63,
+    40,
+    41,
+    [
+     "If you don't see a package that matches your platforms under Releases, or the version of your system is significantly different than those of the available packages, or maybe you want to try a bleeding edge version of the code that hasn't been released yet, you can always build the driver manually from sources:"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    64,
+    41,
+    42
+   ],
+   [
+    "replace",
+    64,
+    65,
+    42,
+    43,
+    [
+     "- Building from sources"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    66,
+    43,
+    44
+   ],
+   [
+    "replace",
+    66,
+    67,
+    44,
+    45,
+    [
+     "Note, that it is always a good idea to install the driver from the corresponding **native** package (if one is supported for your platform, like `.msi`, etc., which you can also easily create if you are building from sources), than use the binaries that were manually copied to a destination folder."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    45,
+    48
+   ],
+   [
+    "replace",
+    70,
+    74,
+    48,
+    49,
+    [
+     "（目录 4 行略）"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    87,
+    49,
+    62
+   ],
+   [
+    "replace",
+    87,
+    90,
+    62,
+    65,
+    [
+     "- Configuration: MDAC/WDAC (Microsoft/Windows Data Access Components)",
+     "- Configuration: UnixODBC",
+     "- Configuration: iODBC"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    93,
+    65,
+    68
+   ],
+   [
+    "replace",
+    93,
+    116,
+    68,
+    91,
+    [
+     "|Parameter|Default value|Description|",
+     "|:---------------------:|:----------------------------------------------------------------------------------------------------------------------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`Url`|empty|URL that points to a running ClickHouse instance, may include username, password, port, database, etc. Also, see URL query string|",
+     "|`Proto`|deduced from `Url`, or from `Port` and `SSLMode`: `https` if `443` or `8443` or `SSLMode` is not empty, `http` otherwise|Protocol, one of: `http`, `https`|",
+     "|`Server` or `Host`|deduced from `Url`|IP or hostname of a server with a running ClickHouse instance on it|",
+     "|`Port`|deduced from `Url`, or from `Proto`: `8443` if `https`, `8123` otherwise|Port on which the ClickHouse instance is listening|",
+     "|`Path`|`/query`|Path portion of the URL|",
+     "|`UID` or `Username`|`default`|User name|",
+     "|`PWD` or `Password`|empty|Password|",
+     "|`Database`|`default`|Database name to connect to|",
+     "|`Timeout`|`30`|Connection timeout|",
+     "|`VerifyConnectionEarly`|`off`|Verify the connection and credentials during `SQLConnect` and similar calls (adds a typical overhead of one trivial remote query execution), otherwise, possible connection-related failures will be detected later, during `SQLExecute` and similar calls|",
+     "|`SSLMode`|empty|Certificate verification method (used by TLS/SSL connections), one of: `allow`, `prefer`, `require`. With `allow` the server certificate is not verified at all (neither the trust chain nor the host name); with any other value the connection fails if the certificate is not trusted or does not match the host name|",
+     "|`PrivateKeyFile`|empty|Client certificate for TLS/SSL connections. On Linux and macOS: path to the private key file (PEM). On Windows: the subject common name of a certificate in the `CurrentUser\\MY` (Personal) certificate store, or a store reference in the form `CurrentUser\\MY\\<SHA-1 thumbprint>`; PKCS#12 (`.pfx`/`.p12`) files are not supported, import them into the store instead|",
+     "|`CertificateFile`|empty|Path to the client certificate file (PEM), used by TLS/SSL connections on Linux and macOS, ignored on Windows (the certificate comes from the store, see `PrivateKeyFile`); if the private key and the certificate are stored in the same file, this can be empty if `PrivateKeyFile` is specified|",
+     "|`CALocation`|empty|Path to the file or directory containing the CA/root certificates, used by TLS/SSL connections on Linux and macOS, ignored on Windows (the system certificate store is used)|",
+     "|`HugeIntAsString`|`off`|Report integer column types that may underflow or overflow 64-bit signed integer (`SQL_BIGINT`) as a `String`/`SQL_VARCHAR`|",
+     "|`DriverLog`|`on` if `CMAKE_BUILD_TYPE` is `Debug`, `off` otherwise|Enable or disable the extended driver logging|",
+     "|`DriverLogFile`|`\\temp\\clickhouse-odbc-driver.log` on Windows, `/tmp/clickhouse-odbc-driver.log` otherwise|Path to the extended driver log file (used when `DriverLog` is `on`)|",
+     "|`AutoSessionId`|`off`|Auto generate session_id required to use some features of CH (e.g. TEMPORARY TABLE)|",
+     "|`ClientName`|empty|Sets additional information about the calling application. This string will be used as a prefix for the User-Agent header.|",
+     "|`Compression`|`off`|Enables compression for data sent from ClickHouse to the driver|",
+     "|SqlCompatibilitySetting|`off`|Enables query settings such as `cast_keep_nullable` and `prefer_column_name_to_alias` that make ClickHouse behave more like a traditional relational database.|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    123,
+    91,
+    98
+   ],
+   [
+    "replace",
+    123,
+    127,
+    98,
+    102,
+    [
+     "|Parameter|Default value|Description|",
+     "|:--------------:|:-----------:|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|`database`|`default`|Database name to connect to|",
+     "|`default_format`|`ODBCDriver2`|Default wire format of the resulting data that the server will send to the driver. Formats supported by the driver are: `ODBCDriver2` and `RowBinaryWithNamesAndTypes` (experimental)|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    134,
+    102,
+    109
+   ],
+   [
+    "replace",
+    134,
+    135,
+    109,
+    110,
+    [
+     "To reuse connections, turn on the connection pooling of the driver manager. The pool is in the process of the application. Thus pooling does not help a program that starts a new process for each query. The driver does not support driver-aware pooling (`SQL_CP_DRIVER_AWARE`, see #745)."
+    ]
+   ],
+   [
+    "equal",
+    135,
+    158,
+    110,
+    133
+   ],
+   [
+    "replace",
+    158,
+    159,
+    133,
+    134,
+    [
+     "See Driver Manager Connection Pooling."
+    ]
+   ],
+   [
+    "equal",
+    159,
+    164,
+    134,
+    139
+   ],
+   [
+    "replace",
+    164,
+    165,
+    139,
+    140,
+    [
+     "- Before the driver manager puts a connection into the pool, it can tell the driver to reset the connection (`SQL_ATTR_RESET_CONNECTION`). Then the driver sets the current catalog (`SQL_ATTR_CURRENT_CATALOG`) and `SQL_ATTR_METADATA_ID` back to their values at the connect. Driver versions 1.7.0-beta.1 and older do not do this reset (#748)."
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    140,
+    141
+   ],
+   [
+    "replace",
+    166,
+    168,
+    141,
+    143,
+    [
+     " - The application set `SQL_ATTR_ODBC_VERSION` to `SQL_OV_ODBC3_80`.",
+     " - The driver is the ANSI driver, or UnixODBC is version 2.3.13 or later. Before 2.3.13, UnixODBC sends the reset only through `SQLSetConnectAttr`, and the Unicode driver has only `SQLSetConnectAttrW`."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    143,
+    144
+   ],
+   [
+    "replace",
+    169,
+    170,
+    144,
+    145,
+    [
+     " With no reset, the next user gets the catalog and the `SQL_ATTR_METADATA_ID` value of the previous user. Thus an application that changes them must set them again after each connect."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    145,
+    146
+   ],
+   [
+    "replace",
+    171,
+    173,
+    146,
+    148,
+    [
+     "- With `AutoSessionId`, a pooled connection keeps its server session. Thus the next user gets the temporary tables and the `SET` settings of the previous user (#751).",
+     "- Sometimes a reused HTTP connection closes after the server ran a statement, but before the response arrives. Then libcurl sends the statement again, and the server runs it two times (#655). Pooling reuses HTTP connections more often, so this can happen more often with pooling."
+    ]
+   ],
+   [
+    "equal",
+    173,
+    179,
+    148,
+    154
+   ],
+   [
+    "replace",
+    179,
+    182,
+    154,
+    157,
+    [
+     " - Enabling driver manager tracing: MDAC/WDAC (Microsoft/Windows Data Access Components)",
+     " - Enabling driver manager tracing: UnixODBC",
+     " - Enabling driver manager tracing: iODBC"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    191,
+    157,
+    166
+   ],
+   [
+    "replace",
+    191,
+    194,
+    166,
+    169,
+    [
+     " Clang 16 and later, or GNU binutils 2.40 and later. With an older binutils (e.g. Ubuntu 22.04, RHEL 9),",
+     " GCC can still be used for C and C++ if a recent Clang is used as the assembler: `-DCMAKE_ASM_COMPILER=clang-18`.",
+     " The configuration step checks this and stops with an explanation if the assembler is too old."
+    ]
+   ],
+   [
+    "equal",
+    194,
+    195,
+    169,
+    170
+   ],
+   [
+    "replace",
+    195,
+    199,
+    170,
+    174,
+    [
+     " - Clang 4 and later",
+     " - GCC 7 and later",
+     " - Xcode 10 and later (on macOS 10.14 and later)",
+     " - Microsoft Visual Studio 2017 and later"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    208,
+    174,
+    183
+   ],
+   [
+    "replace",
+    208,
+    212,
+    183,
+    184,
+    [
+     "（目录 4 行略）"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    215,
+    184,
+    187
+   ],
+   [
+    "replace",
+    215,
+    224,
+    187,
+    196,
+    [
+     "|Option|Default value|Description|",
+     "|:------------------------------------:|:----------------------------------------------------------:|:---------------------------------------------------------------------------------------|",
+     "|`CMAKE_BUILD_TYPE`|`RelWithDebInfo`|Build type, one of: `Debug`, `Release`, `RelWithDebInfo`|",
+     "|`CH_ODBC_ALLOW_UNSAFE_DISPATCH`|`ON`|Allow unchecked handle dispatching (may slightly increase performance in some scenarios)|",
+     "|`CH_ODBC_ENABLE_INSTALL`|`ON`|Enable install targets (required for packaging)|",
+     "|`CH_ODBC_ENABLE_TESTING`|inherits value of `BUILD_TESTING`|Enable test targets|",
+     "|`CH_ODBC_DEFAULT_DSN_ANSI`|`ClickHouse DSN (ANSI)`|Default ANSI DSN name|",
+     "|`CH_ODBC_DEFAULT_DSN_UNICODE`|`ClickHouse DSN (Unicode)`|Default Unicode DSN name|",
+     "|`TEST_DSN_LIST`|`${CH_ODBC_DEFAULT_DSN_ANSI};${CH_ODBC_DEFAULT_DSN_UNICODE}`|`;`-separated list of DSNs, each test will be executed with each of these DSNs|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    237,
+    196,
+    209
+   ],
+   [
+    "replace",
+    237,
+    238,
+    209,
+    210,
+    [
+     "#### iODBC "
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    210,
+    211
+   ],
+   [
+    "replace",
+    239,
+    240,
+    211,
+    212,
+    [
+     "Execute the following in the terminal (assuming you have Homebrew installed):"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    246,
+    212,
+    218
+   ],
+   [
+    "replace",
+    246,
+    247,
+    218,
+    219,
+    [
+     "#### UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    219,
+    220
+   ],
+   [
+    "replace",
+    248,
+    249,
+    220,
+    221,
+    [
+     "Execute the following in the terminal (assuming you have Homebrew installed):"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    257,
+    221,
+    229
+   ],
+   [
+    "replace",
+    257,
+    258,
+    229,
+    230,
+    [
+     "#### UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    258,
+    265,
+    230,
+    237
+   ],
+   [
+    "replace",
+    265,
+    266,
+    237,
+    238,
+    [
+     "#### iODBC "
+    ]
+   ],
+   [
+    "equal",
+    266,
+    275,
+    238,
+    247
+   ],
+   [
+    "replace",
+    275,
+    276,
+    247,
+    248,
+    [
+     "#### UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    276,
+    283,
+    248,
+    255
+   ],
+   [
+    "replace",
+    283,
+    284,
+    255,
+    256,
+    [
+     "#### iODBC "
+    ]
+   ],
+   [
+    "equal",
+    284,
+    300,
+    256,
+    272
+   ],
+   [
+    "replace",
+    300,
+    301,
+    272,
+    273,
+    [
+     "- Installing and Configuring the ODBC Software"
+    ]
+   ],
+   [
+    "equal",
+    301,
+    302,
+    273,
+    274
+   ],
+   [
+    "replace",
+    302,
+    303,
+    274,
+    275,
+    [
+     "Note, that the keys are subject to \"Registry Redirection\" mechanism, with caveats."
+    ]
+   ],
+   [
+    "equal",
+    303,
+    306,
+    275,
+    278
+   ],
+   [
+    "replace",
+    306,
+    308,
+    278,
+    280,
+    [
+     "- odbcinst.ini.sample",
+     "- odbc.ini.sample"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    317,
+    280,
+    289
+   ],
+   [
+    "replace",
+    317,
+    320,
+    289,
+    292,
+    [
+     "- unixODBC without the GUI",
+     "- odbcinst - An unixODBC tool for manipulating configuration files",
+     "- unixODBC - An ODBC implementation for Unix - for description of recognized run-time environment variables"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    323,
+    292,
+    295
+   ],
+   [
+    "replace",
+    323,
+    325,
+    295,
+    297,
+    [
+     "- odbcinst.ini.sample",
+     "- odbc.ini.sample"
+    ]
+   ],
+   [
+    "equal",
+    325,
+    343,
+    297,
+    315
+   ],
+   [
+    "replace",
+    343,
+    345,
+    315,
+    317,
+    [
+     "- What's an odbc.ini and what do I put in it?",
+     "- What's a libiodbc and what goes in my Driver= lines in odbc.ini?"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    348,
+    317,
+    320
+   ],
+   [
+    "replace",
+    348,
+    350,
+    320,
+    322,
+    [
+     "- odbcinst.ini.sample",
+     "- odbc.ini.sample"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    355,
+    322,
+    327
+   ],
+   [
+    "replace",
+    355,
+    358,
+    327,
+    330,
+    [
+     "- 5.8.1 Enabling ODBC Tracing on Windows",
+     "- ODBC Troubleshooting: How to Enable Driver-manager Tracing",
+     "- Enabling Tracing"
+    ]
+   ],
+   [
+    "equal",
+    358,
+    363,
+    330,
+    335
+   ],
+   [
+    "replace",
+    363,
+    365,
+    335,
+    337,
+    [
+     "- ODBC Troubleshooting: How to Enable Driver-manager Tracing",
+     "- How do I turn unixODBC tracing on or off?"
+    ]
+   ],
+   [
+    "equal",
+    365,
+    370,
+    337,
+    342
+   ],
+   [
+    "replace",
+    370,
+    372,
+    342,
+    344,
+    [
+     "- ODBC Troubleshooting: How to Enable Driver-manager Tracing",
+     "- Tracing Application Behavior"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    375,
+    344,
+    347
+   ],
+   [
+    "replace",
+    375,
+    376,
+    347,
+    348,
+    [
+     "#### Build-time dependencies "
+    ]
+   ],
+   [
+    "equal",
+    376,
+    381,
+    348,
+    353
+   ],
+   [
+    "replace",
+    381,
+    382,
+    353,
+    354,
+    [
+     "You will need to install WiX toolset to be able to generate `.msi` packages. You can download and install it from WiX toolset home page."
+    ]
+   ],
+   [
+    "equal",
+    382,
+    383,
+    354,
+    355
+   ],
+   [
+    "replace",
+    383,
+    384,
+    355,
+    356,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    384,
+    403,
+    356,
+    375
+   ],
+   [
+    "replace",
+    403,
+    411,
+    375,
+    376,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    411,
+    434,
+    376,
+    399
+   ],
+   [
+    "replace",
+    434,
+    435,
+    399,
+    400,
+    [
+     "#### Build-time dependencies "
+    ]
+   ],
+   [
+    "equal",
+    435,
+    438,
+    400,
+    403
+   ],
+   [
+    "replace",
+    438,
+    439,
+    403,
+    404,
+    [
+     "Install Homebrew using the following command, and follow the printed instructions on any additional steps required to complete the installation:"
+    ]
+   ],
+   [
+    "equal",
+    439,
+    444,
+    404,
+    409
+   ],
+   [
+    "replace",
+    444,
+    445,
+    409,
+    410,
+    [
+     "Then, install the latest Xcode from App Store. Open it at least once to accept the end-user license agreement and automatically install the required components."
+    ]
+   ],
+   [
+    "equal",
+    445,
+    455,
+    410,
+    420
+   ],
+   [
+    "replace",
+    455,
+    456,
+    420,
+    421,
+    [
+     "#### Build-time dependencies: iODBC "
+    ]
+   ],
+   [
+    "equal",
+    456,
+    464,
+    421,
+    429
+   ],
+   [
+    "replace",
+    464,
+    465,
+    429,
+    430,
+    [
+     "#### Build-time dependencies: UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    465,
+    473,
+    430,
+    438
+   ],
+   [
+    "replace",
+    473,
+    474,
+    438,
+    439,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    474,
+    488,
+    439,
+    453
+   ],
+   [
+    "replace",
+    488,
+    493,
+    453,
+    454,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    493,
+    516,
+    454,
+    477
+   ],
+   [
+    "replace",
+    516,
+    517,
+    477,
+    478,
+    [
+     "#### Build-time dependencies: UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    517,
+    528,
+    478,
+    489
+   ],
+   [
+    "replace",
+    528,
+    529,
+    489,
+    490,
+    [
+     "#### Build-time dependencies: iODBC "
+    ]
+   ],
+   [
+    "equal",
+    529,
+    540,
+    490,
+    501
+   ],
+   [
+    "replace",
+    540,
+    541,
+    501,
+    502,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    541,
+    561,
+    502,
+    522
+   ],
+   [
+    "replace",
+    561,
+    565,
+    522,
+    523,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    565,
+    582,
+    523,
+    540
+   ],
+   [
+    "replace",
+    582,
+    583,
+    540,
+    541,
+    [
+     "#### Build-time dependencies: UnixODBC "
+    ]
+   ],
+   [
+    "equal",
+    583,
+    590,
+    541,
+    548
+   ],
+   [
+    "replace",
+    590,
+    591,
+    548,
+    549,
+    [
+     "#### Build-time dependencies: iODBC "
+    ]
+   ],
+   [
+    "equal",
+    591,
+    598,
+    549,
+    556
+   ],
+   [
+    "replace",
+    598,
+    599,
+    556,
+    557,
+    [
+     "#### Build steps "
+    ]
+   ],
+   [
+    "equal",
+    599,
+    600,
+    557,
+    558
+   ],
+   [
+    "replace",
+    600,
+    601,
+    558,
+    559,
+    [
+     "Assuming, that the system `cc` and `c++` are pointing to the compilers that satisfy the minimum requirements from Building from sources."
+    ]
+   ],
+   [
+    "equal",
+    601,
+    604,
+    559,
+    562
+   ],
+   [
+    "replace",
+    604,
+    606,
+    562,
+    564,
+    [
+     "- Kitware APT Repository",
+     "- Installing CMake"
+    ]
+   ],
+   [
+    "equal",
+    606,
+    607,
+    564,
+    565
+   ],
+   [
+    "replace",
+    607,
+    608,
+    565,
+    566,
+    [
+     "On Ubuntu 22.04 and older, the system assembler and Clang are too old for the bundled OpenSSL (see Building from sources). Install a recent Clang from apt.llvm.org and either use it as the compiler, or pass `-DCMAKE_ASM_COMPILER=clang-18` to the configuration step to keep GCC for C and C++."
+    ]
+   ],
+   [
+    "equal",
+    608,
+    622,
+    566,
+    580
+   ],
+   [
+    "replace",
+    622,
+    626,
+    580,
+    581,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    626,
+    640,
+    581,
+    595
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

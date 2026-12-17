@@ -4142,5 +4142,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b23659de8428": {
+  "identity": {
+   "one_liner": "GORM 的 openGauss 方言实现，基于 go-opengauss 驱动",
+   "review": "gorm-opengauss 为 GORM 提供 openGauss 方言，面向使用 Go 和 GORM 访问 openGauss 数据库的开发者。它在启动时探测服务器版本与兼容模式（PG/A/B/C/D），并按模式切换 Upsert 语句形态与引号风格（B 模式用反引号）；支持复用现有连接池、配置字符串长度与时间精度等默认值。当前在 openGauss 7.x 上通过验证，6.x/5.x 属于后续验收目标。",
+   "highlights": [
+    "按数据库兼容模式（PG/A/B/C/D）生成对应形态的 Upsert 语句与标识符引号",
+    "支持通过 Conn 字段复用已有 gorm.ConnPool，且不关闭、不改写该连接池",
+    "标识符统一加引号并默认设置 63 字节截断上限，截断发生在 Go 侧以保持一致"
+   ],
+   "use_cases": [
+    "在 GORM 应用中连接 openGauss 数据库进行增删改查与 AutoMigrate",
+    "在 B/C/D 兼容模式下需要 MySQL 风格 ON DUPLICATE KEY UPDATE 的 Upsert 写入",
+    "复用应用已有的 *sql.DB/连接池接入 GORM，或通过驱动 Config 传入日志、NOTICE 回调等结构化配置"
+   ]
+  },
+  "sha": "b23659de8428",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

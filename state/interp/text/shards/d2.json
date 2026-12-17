@@ -3738,5 +3738,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "37295a77846d": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的多协议分布式数据库，构建于 TiKV 之上",
+   "review": "AnyDB 是一个用 Rust 编写的分布式多协议数据库，基于 TiKV 键值存储实现，默认提供 PostgreSQL 与 Valkey 协议，MariaDB 与 Oracle 协议保留在仓库中但默认禁用、列入路线图。它将多种协议整合到同一分布式存储、多租户与计量基础之上，可作为独立主库运行，也可作为现有 PG 或 Redis 主库的副本用于异地备份、只读卸载与增量迁移。需自行编译并配置 TiKV PD 地址。",
+   "highlights": [
+    "默认启用 PostgreSQL 5432 与 Valkey 6379 协议，各自监听独立端口并通过可配置前缀隔离 Keyspace，可通过 Cargo feature 裁剪",
+    "支持摄入 PG pgoutput 逻辑复制流与 Valkey PSYNC2/AOF 流，以副本身份同步数据，并提供事务来源标识防止复制回环",
+    "实现多租户 org/database 隔离、四级超时治理（org/数据库/用户/会话取最小值）、按 org/库/用户的读写与计算存储用量计量"
+   ],
+   "use_cases": [
+    "在不改动现有 PostgreSQL 或 Valkey 主库及应用代码的前提下，搭建异地灾备副本或只读报表卸载节点",
+    "通过双写比对与分阶段切换演练，进行向 AnyDB 的增量迁移",
+    "需要多种数据库协议共享同一 TiKV 集群、并进行多组织计量计费的平台场景"
+   ]
+  },
+  "sha": "37295a77846d",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

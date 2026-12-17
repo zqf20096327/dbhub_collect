@@ -3559,5 +3559,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f28bf8708447": {
+  "identity": {
+   "one_liner": "基于 Operator SDK 在 Kubernetes 上自动化部署与管理 PostgreSQL 集群的控制器",
+   "review": "该 Operator 基于 Crunchy Data 开发的 Postgres Operator 构建，通过 Operator SDK 实现，用于在 Kubernetes 上自动部署和管理开源 PostgreSQL 集群，支持集群配置、高可用与容灾、同步/异步复制、自动用户管理与密码轮换、定时与手动备份，并集成 PMM 监控。可通过 kubectl 或 Percona Everest 的 Web 界面管理。",
+   "highlights": [
+    "提供 PostgreSQL 集群配置、高可用与容灾，支持异步和同步复制",
+    "支持定时与手动备份、自动更新、带密码轮换的用户管理",
+    "集成 Percona Monitoring and Management 监控，可通过 kubectl 或 Percona Everest Web 界面管理"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上部署和管理 PostgreSQL 集群",
+    "构建生产环境高可用、容错的 PostgreSQL 集群",
+    "自建数据库即服务（DBaaS）平台"
+   ]
+  },
+  "sha": "f28bf8708447",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6ffc2962728a": {
+  "identity": {
+   "one_liner": "Flow Steward 的 OceanBase 独立数据连接器，提供数据集只读查询与工作流参数化写入。",
+   "review": "这是 Flow Steward 平台的一个可安装扩展，通过 OceanBase 的 MySQL 兼容接口连接数据库。数据集连接器支持连接测试、类型化 schema 检查、保存 SQL、结果预览与只读查询执行；工作流动作用命名参数执行单条 INSERT/UPDATE/DELETE。使用 Google MCP Toolbox 固定版本构建，提供 Linux AMD64/ARM64 两个包，无触发器接口，读取上限 100 行/480 KiB。",
+   "highlights": [
+    "数据集读取走原生只读路径，返回上限为 100 行、480 KiB；写入动作用命名参数与可选参数 schema，参数值与 SQL 分离并通过原生驱动绑定",
+    "保存的读取限于单条 SELECT 子集：命名表、列表达式、显式连接、分组排序，最多三个表源，每语句执行时限最长五秒",
+    "拒绝读取/写入 SQL 中的原始美元符与反斜杠（需放入绑定参数）；不提供 Oracle 模式接口，不暴露触发器"
+   ],
+   "use_cases": [
+    "在 Flow Steward 工作流中对 OceanBase 中的应用数据执行查找与报表抽取，供后续步骤使用",
+    "通过工作流动作以参数化 SQL 保存输出或修改既有应用记录",
+    "需限制为只读查询与单语句写入、不需要 schema 管理或事务脚本的数据变更场景"
+   ]
+  },
+  "sha": "6ffc2962728a",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be588aa1f04d": {
+  "identity": {
+   "one_liner": "基于 Web 的 SQL 执行与审计控制台，支持 MySQL/OceanBase 与安全拦截",
+   "review": "SQL Workbench 是一个面向 MySQL 与 OceanBase 的 Web SQL 执行与审计控制台，面向需要集中管理 SQL 执行的开发与运维人员。它提供数据库树元数据浏览、Monaco 编辑器补全、手动事务、Explain 执行计划、基于 Druid AST 的 SQL 拦截、结果脱敏与流式导出，并通过 AOP 记录审计日志。采用 GPL-3.0 协议，支持 Docker 一键启动。",
+   "highlights": [
+    "支持 MySQL 及 OceanBase（MySQL/Oracle 兼容模式）多数据源，数据库树懒加载查看表、视图、索引、存储过程与 DDL",
+    "基于 Druid WallFilter 的 AST 级 SQL 拦截，可配置高危 DDL、无 WHERE 的 delete/update 及表白黑名单规则",
+    "内置 JWT + BCrypt 登录认证与 admin/write/read_only 三级角色，AOP 记录用户、IP、SQL、影响行数等审计信息"
+   ],
+   "use_cases": [
+    "开发/运维人员通过 Web 界面编写、执行 SQL 并查看执行计划",
+    "需要 SQL 高危操作拦截、结果脱敏与操作审计日志的团队场景",
+    "通过 CSV/Excel 导入数据并将查询结果导出为 Excel/CSV/INSERT 语句"
+   ]
+  },
+  "sha": "be588aa1f04d",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

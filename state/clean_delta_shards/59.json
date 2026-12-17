@@ -51867,5 +51867,221 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "9e2e17025fef+2": {
+  "fn": "kaisenzhein/travel-gallery-tracker",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "The community upgrade adds private destination requests with admin approval and up to three public memory photos per review. See Community features and code map for the workflow, file locations and database migration."
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    7,
+    10
+   ],
+   [
+    "replace",
+    10,
+    14,
+    10,
+    14,
+    [
+     "- **CODE_MAP.md:** exact files and function names for each feature, the CRUD API map, and a click-to-database walkthrough.",
+     "- **PRESENTATION_QA.md:** likely instructor questions with short answers and code references.",
+     "- **PROJECT_GUIDE.md:** project scope, a short presentation script, and demo order.",
+     "- **VERIFICATION.md:** completed checks and limits of what was verified."
+    ]
+   ],
+   [
+    "equal",
+    14,
+    68,
+    14,
+    68
+   ],
+   [
+    "replace",
+    68,
+    69,
+    68,
+    69,
+    [
+     "|Part|Language / tool|Where to find it|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    69,
+    70
+   ],
+   [
+    "replace",
+    70,
+    82,
+    70,
+    82,
+    [
+     "|Pages and routing|Next.js App Router, JavaScript|`app/page.js`, `app/my-trips/page.js`, `app/destinations/[id]/page.js`, `app/admin/page.js`|",
+     "|Interactive frontend|React, JSX, `useState`, `useEffect`|`components/Gallery.js`, `components/DestinationDetail.js`, `components/Admin.js`, `components/admin/`|",
+     "|Browser HTTP requests|JavaScript `fetch`|`lib/api-client.js`|",
+     "|Search, filtering, sorting|JavaScript arrays|`lib/gallery-filters.js`|",
+     "|Public experiences|React and Next.js API routes|`components/reviews/`, `app/api/destinations/[id]/reviews/route.js`, `app/api/reviews/[id]/route.js`|",
+     "|Design and mobile layouts|CSS|`app/globals.css`|",
+     "|Backend endpoints|Next.js route handlers|`app/api/`|",
+     "|MySQL connection pool|JavaScript, mysql2|`lib/db.js`|",
+     "|Input validation|JavaScript|`lib/validation.js`|",
+     "|Admin and visitor cookies|Node.js crypto, signed HTTP-only cookies|`lib/auth.js`|",
+     "|Database structure|SQL|`sql/schema.sql`|",
+     "|Sample destinations|JavaScript / SQL|`data/destinations.js`, `sql/seed.sql`|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    89,
+    82,
+    89
+   ],
+   [
+    "replace",
+    89,
+    90,
+    89,
+    90,
+    [
+     "|Table|Purpose|Important fields|"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    91,
+    90,
+    91
+   ],
+   [
+    "replace",
+    91,
+    95,
+    91,
+    95,
+    [
+     "|`categories`|Destination groups|`id`, `name`|",
+     "|`destinations`|Places and photo information|`id`, `category_id`, `name`, `province`, `region`, `description`, `image_url`|",
+     "|`travel_records`|Saved status, date, and notes for a visitor|`id`, `visitor_id`, `destination_id`, `status`, `visited_on`, `notes`|",
+     "|`destination_reviews`|Public experiences and optional ratings|`id`, `destination_id`, `visitor_id`, `display_name`, `rating`, `comment`|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    115,
+    95,
+    115
+   ],
+   [
+    "replace",
+    115,
+    116,
+    115,
+    116,
+    [
+     "|Method|Endpoint|Action|Access|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    116,
+    117
+   ],
+   [
+    "replace",
+    117,
+    131,
+    117,
+    131,
+    [
+     "|GET|`/api/destinations`|Read destinations and categories|Visitor|",
+     "|GET|`/api/destinations/:id`|Read one destination|Visitor|",
+     "|POST|`/api/destinations`|Create a destination|Admin|",
+     "|PUT|`/api/destinations/:id`|Update a destination|Admin|",
+     "|DELETE|`/api/destinations/:id`|Delete a destination|Admin|",
+     "|PUT|`/api/trips/:id`|Save status, date, and notes|Current visitor|",
+     "|DELETE|`/api/trips/:id`|Remove from current visitor’s list|Current visitor|",
+     "|GET|`/api/destinations/:id/reviews`|Read public experiences|Everyone|",
+     "|POST|`/api/destinations/:id/reviews`|Publish one experience|Current visitor|",
+     "|PUT|`/api/reviews/:id`|Edit an experience|Original visitor|",
+     "|DELETE|`/api/reviews/:id`|Remove a public experience|Original visitor or admin|",
+     "|POST|`/api/admin/session`|Admin sign-in|Password required|",
+     "|GET|`/api/admin/session`|Check admin session|Current session|",
+     "|DELETE|`/api/admin/session`|Sign out|Current session|"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    166,
+    131,
+    166
+   ],
+   [
+    "replace",
+    166,
+    167,
+    166,
+    167,
+    [
+     "|Problem|What to check|"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    168,
+    167,
+    168
+   ],
+   [
+    "replace",
+    168,
+    177,
+    168,
+    177,
+    [
+     "|Database unavailable / connection refused|Start MySQL in XAMPP. Check `DB_HOST` and `DB_PORT`.|",
+     "|Access denied for user|Correct `DB_USER` and `DB_PASSWORD` in `.env.local`.|",
+     "|Unknown database / table missing|Run `npm run db:setup`, or import both SQL files.|",
+     "|Admin sign-in fails|Use `ADMIN_PASSWORD` from `.env.local`. Restart Next.js after changing environment variables.|",
+     "|\"Please submit the form from this website\" in an older copy|Open `http://localhost:3000/admin` and sign in there. The updated `lib/http.js` fixes Next.js loopback-address normalization while retaining the origin check.|",
+     "|Photos are unavailable|Check internet access or use local photos in `public/images`.|",
+     "|Port 3000 is busy|Use the alternative Local URL printed by Next.js, or stop the other development server.|",
+     "|Cannot find Node.js/npm|Install Node.js, close VS Code, and open it again.|",
+     "|Local MySQL works but deployed app fails|A deployed site needs a reachable hosted database, correct credentials, and provider TLS settings.|"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

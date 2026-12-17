@@ -3106,5 +3106,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8f5e54314961": {
+  "identity": {
+   "one_liner": "单二进制 Docker 编排器，用于本地确定性部署 TiDB 验证集群",
+   "review": "tidb-lab 是一个以单个静态 Go 二进制分发的 Docker 编排工具，用于在本机 Linux 环境搭建由 PD、TiKV、TiDB 组成的验证集群，面向工程师和 AI 代理。它通过 docker CLI 直接驱动本地 cgroup v2 守护进程，使用 127.0.0.1 固定端口段、原子状态机和分层就绪检查保证生命周期可恢复。仅支持 Linux 与 rootful Docker，不支持 macOS/Windows 与 rootless Docker。",
+   "highlights": [
+    "提供 minimal、ha、nextgen-mono、nextgen-mcs 等预设拓扑，组件来源支持官方镜像、本地 TiUP 缓存或本地编译二进制，reload 可在保留数据和 DSN 的情况下热替换二进制",
+    "内置故障注入命令（stop/kill/start/disconnect/reconnect）与滚动 reload，所有非交互命令以 --json 输出单一 JSON 信封",
+    "端口固定于 127.0.0.1:24000–25023 回环段，按 Unix 用户实施跨 home 的内存准入预算、集群数上限和磁盘空间检查"
+   ],
+   "use_cases": [
+    "在本地验证自定义编译的 tidb-server/pd-server/tikv-server 二进制并热替换迭代",
+    "对 HA 拓扑执行节点停止、网络断连等故障注入以验证集群行为",
+    "部署含 TiDB Dashboard、Prometheus、Grafana 的本地监控环境，或搭建 NextGen/PD 微服务多 keyspace 拓扑"
+   ]
+  },
+  "sha": "8f5e54314961",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f56f623cf755": {
+  "identity": {
+   "one_liner": "云端多门店POS与库存系统，含浏览器端人脸识别考勤与JWT鉴权。",
+   "review": "该项目是基于React与Node.js/Express的多门店零售管理系统，覆盖销售开票、库存追踪、员工考勤与薪资、供应商欠款及客户积分等功能，数据库采用MySQL兼容的TiDB Cloud，前端部署于Vercel，后端部署于Render。数据按store_id隔离，设五种角色权限。需注意银行与移动钱包支付仅为演示记录，未接入真实支付网关；免费后端闲置时会休眠，唤醒需30-60秒。",
+   "highlights": [
+    "支持条码扫描开票、可打印发票、库存变动历史与破损商品追踪",
+    "人脸识别考勤在浏览器端运行，服务器仅存储数值化人脸向量，不存照片",
+    "多门店共享数据库并按store_id隔离，提供Admin/Manager/Cashier/Store Keeper/Viewer五种角色与JWT认证"
+   ],
+   "use_cases": [
+    "多门店零售业务的销售开票与库存管理",
+    "需要人脸打卡、自动薪资计算（含缺勤/迟到扣款）的员工管理",
+    "通过积分体系（每消费100塔卡积1分）运营忠诚客户"
+   ]
+  },
+  "sha": "f56f623cf755",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

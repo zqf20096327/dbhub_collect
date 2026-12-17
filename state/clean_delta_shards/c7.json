@@ -29377,5 +29377,2058 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "5647c6731ba5+2": {
+  "fn": "openeverest/provider-tidb",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "equal",
+    0,
+    7,
+    0,
+    7
+   ],
+   [
+    "replace",
+    7,
+    12,
+    7,
+    12,
+    [
+     "Status",
+     "CI",
+     "Release",
+     "Go Reference",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    16,
+    13,
+    16,
+    [
+     "Run **TiDB** — a distributed, MySQL-compatible SQL database —",
+     "on Kubernetes through OpenEverest, backed by",
+     "**TiDB Operator v2**."
+    ]
+   ],
+   [
+    "equal",
+    16,
+    27,
+    16,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "|Component|Role|Operator resource|"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    34,
+    29,
+    34,
+    [
+     "|`pd`|Placement Driver — metadata, timestamps (TSO), scheduling|`PDGroup`|",
+     "|`tikv`|Distributed key-value storage engine|`TiKVGroup`|",
+     "|`tidb`|Stateless SQL layer (MySQL protocol)|`TiDBGroup`|",
+     "|`tiflash` *(optional)*|Columnar replicas for analytical queries (HTAP)|`TiFlashGroup`|",
+     "|`tiproxy` *(optional)*|Connection proxy in front of TiDB: balances sessions and keeps them open while TiDB changes|`TiProxyGroup`|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    38,
+    34,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "> See Install OpenEverest."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    44,
+    39,
+    44
+   ],
+   [
+    "replace",
+    44,
+    48,
+    44,
+    45,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    57,
+    45,
+    54
+   ],
+   [
+    "replace",
+    57,
+    58,
+    54,
+    55,
+    [
+     "|provider-tidb|OpenEverest|TiDB Operator|Kubernetes|"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    55,
+    56
+   ],
+   [
+    "replace",
+    59,
+    62,
+    56,
+    59,
+    [
+     "|`0.3.x`|`2.0.0-alpha.1`|`v2.0.1`|`1.32` – `1.36`|",
+     "|`0.2.x`|`2.0.0-dev.4` and earlier previews|`v2.0.1`|`1.30` – `1.36`|",
+     "|`0.1.x`|`2.0.0-dev.4` and earlier previews|`v2.0.1`|`1.30` – `1.36`|"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    68,
+    59,
+    65
+   ],
+   [
+    "replace",
+    68,
+    69,
+    65,
+    66,
+    [
+     "|Feature|Requires|Tested with|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    66,
+    67
+   ],
+   [
+    "replace",
+    70,
+    73,
+    67,
+    70,
+    [
+     "|Monitoring|A monitoring extension, e.g. monitoring-victoriametrics or monitoring-prometheus|monitoring-victoriametrics|",
+     "|Certificates from cert-manager|cert-manager|`v1.20.2`|",
+     "|Backups and restores|S3-compatible object storage, as an `s3` `BackupStorage`|AWS S3 API, SeaweedFS, Linode Object Storage|"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    70,
+    71
+   ],
+   [
+    "replace",
+    74,
+    75,
+    71,
+    72,
+    [
+     "The bundled operator manages TiDB engine versions independently (see Versions)."
+    ]
+   ],
+   [
+    "equal",
+    75,
+    79,
+    72,
+    76
+   ],
+   [
+    "replace",
+    79,
+    80,
+    76,
+    77,
+    [
+     "is covered under Installation."
+    ]
+   ],
+   [
+    "equal",
+    80,
+    81,
+    77,
+    78
+   ],
+   [
+    "replace",
+    81,
+    82,
+    78,
+    79,
+    [
+     "|Capability|Status|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    79,
+    80
+   ],
+   [
+    "replace",
+    83,
+    95,
+    80,
+    92,
+    [
+     "|Provisioning|✅|PD + TiKV + TiDB, optionally TiFlash and TiProxy|",
+     "|Horizontal scaling|✅|Per-component `replicas`; TiKV can't be scaled in below PD's `max-replicas` (see below)|",
+     "|Vertical scaling (CPU / memory)|✅|Per-component `resources`|",
+     "|Custom configuration|✅|Inline TOML `config` per component|",
+     "|Scheduling policy|✅|Per-component `schedulingPolicy` (node selector, affinity, tolerations, topology spread, scheduler)|",
+     "|Pod disruption budgets|✅|Multi-replica components allow one voluntary pod eviction at a time; single-replica components remain drainable|",
+     "|Version upgrades|✅|Change the version bundle; the operator rolls PD → TiFlash → TiKV → TiDB. TiProxy has its own version line. Downgrades are rejected|",
+     "|Monitoring|✅|Metrics of PD, TiKV, TiDB, TiFlash and TiProxy sent to the `MonitoringDestination`s in `spec.monitoring.destinations` (see Monitoring)|",
+     "|TLS|✅|mTLS between components and TLS for MySQL clients (preferred or required), with certificates from cert-manager, your own CA or the provider (see Security)|",
+     "|Root password|✅|Generated, or your own from the Secret in `spec.userSecretRef`, applied when the cluster is created (see Your own root password)|",
+     "|Connection proxy|✅|Optional TiProxy: session balancing and connections that survive TiDB restarts and scaling (see TiProxy)|",
+     "|External access|✅|`service.serviceType` `LoadBalancer` or `NodePort` on `tidb` or `tiproxy` (see External access)|"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    98,
+    92,
+    95
+   ],
+   [
+    "replace",
+    98,
+    99,
+    95,
+    96,
+    [
+     "|Capability|Status|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    99,
+    100,
+    96,
+    97
+   ],
+   [
+    "replace",
+    100,
+    107,
+    97,
+    104,
+    [
+     "|Persistent storage|✅|Per-component size and storage class|",
+     "|Storage expansion|✅|Grow `storage.size`; shrinking is rejected. Needs an expandable StorageClass (see below)|",
+     "|Backups (on demand)|✅|Full snapshot to S3-compatible storage (BR)|",
+     "|Backups (scheduled)|✅|Cron schedules per storage with count or time retention (see below)|",
+     "|Point-in-time recovery|✅|Continuous log backup to one storage; restore a point of it into a new Instance (see Point-in-time recovery)|",
+     "|Restore|✅|Into an existing Instance, or seed a new one via `spec.dataSource`|",
+     "|Backup deletion|✅|Deleting a `Backup` removes its data from the storage, or keeps it with `deletionPolicy: Retain` (see below)|"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    108,
+    104,
+    105
+   ],
+   [
+    "replace",
+    108,
+    109,
+    105,
+    106,
+    [
+     "See ROADMAP.md for the planned work."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    116,
+    106,
+    113
+   ],
+   [
+    "replace",
+    116,
+    117,
+    113,
+    114,
+    [
+     "> Validation)."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    170,
+    114,
+    167
+   ],
+   [
+    "replace",
+    170,
+    171,
+    167,
+    168,
+    [
+     "> (openeverest/openeverest#3373)."
+    ]
+   ],
+   [
+    "equal",
+    171,
+    186,
+    168,
+    183
+   ],
+   [
+    "replace",
+    186,
+    187,
+    183,
+    184,
+    [
+     " with `--set operator.enabled=false` to run against an externally managed operator."
+    ]
+   ],
+   [
+    "equal",
+    187,
+    188,
+    184,
+    185
+   ],
+   [
+    "replace",
+    188,
+    192,
+    185,
+    189,
+    [
+     " inside the Helm release — so a `Job` applies the pinned CRD manifest from the operator's GitHub",
+     " release before the operator and provider start. This requires cluster egress to that URL; point",
+     " `--set crds.url=...` at a mirror for air-gapped clusters, or `--set crds.install=false` to manage",
+     " the CRDs yourself."
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    189,
+    190
+   ],
+   [
+    "replace",
+    193,
+    197,
+    190,
+    194,
+    [
+     " by `kubectl`, GitOps or the API, with every error and its field path; see",
+     " Validation. The chart generates the webhook's serving certificate and keeps it",
+     " across upgrades; set `admission.certManager.enabled=true` to have cert-manager issue it, or",
+     " supply one through `admission.certs`."
+    ]
+   ],
+   [
+    "equal",
+    197,
+    198,
+    194,
+    195
+   ],
+   [
+    "replace",
+    198,
+    205,
+    195,
+    202,
+    [
+     " fixed UIDs or GIDs, and seccomp `RuntimeDefault`. The CRD hook's `kubectl` image runs as root,",
+     " so outside OpenShift the hook runs as UID 65534; on OpenShift the SCC picks the UID. The chart",
+     " detects OpenShift from the `security.openshift.io/v1` API, so pass",
+     " `--api-versions security.openshift.io/v1/SecurityContextConstraints` to `helm template`.",
+     " On OpenShift the provider also moves TiDB's slow log to an `emptyDir` with TiDB Operator's",
+     " `slowLog` sidecar, because TiDB can't write it to `/` as a non-root UID; TiDB then rejects",
+     " `log.slow-query-file` in the component `config`."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    220,
+    202,
+    217
+   ],
+   [
+    "replace",
+    220,
+    223,
+    217,
+    220,
+    [
+     " `certManager`) to `spec.parameters.tls` (`mode`, `issuer`, `additionalNames`). Instances that",
+     " still carry the old fields fail validation, and the provider leaves their TiDB resources alone,",
+     " until you move them; see Migrating."
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    220,
+    221
+   ],
+   [
+    "replace",
+    224,
+    225,
+    221,
+    222,
+    [
+     " provider. Existing Instances keep their source."
+    ]
+   ],
+   [
+    "equal",
+    225,
+    232,
+    222,
+    229
+   ],
+   [
+    "replace",
+    232,
+    238,
+    229,
+    235,
+    [
+     " chart's `podMonitor.labels` and `vmPodScrape.labels` are gone, and the provider no longer",
+     " creates `PodMonitor`s or `VMPodScrape`s. List a `MonitoringDestination` in",
+     " `spec.monitoring.destinations` instead (see Monitoring). The scrape objects an",
+     " Instance already has (`<instance>-metrics`, `<instance>-vm-metrics`) are left in place until",
+     " the Instance is deleted; delete them by hand once a destination scrapes the Instance, or the",
+     " Instance is scraped twice."
+    ]
+   ],
+   [
+    "equal",
+    238,
+    239,
+    235,
+    236
+   ],
+   [
+    "replace",
+    239,
+    240,
+    236,
+    237,
+    [
+     " bindings and to namespaces, and drops its `PodMonitor` and `VMPodScrape` permissions."
+    ]
+   ],
+   [
+    "equal",
+    240,
+    241,
+    237,
+    238
+   ],
+   [
+    "replace",
+    241,
+    245,
+    238,
+    242,
+    [
+     " `location`, `parameters`, `authentication`, `tls`; see Backup storages).",
+     " New backups and the point-in-time recovery log move to a path per Instance. A backup taken",
+     " before the upgrade keeps the folder its BR backup wrote to, and restores read it from there;",
+     " the log backup starts a new stream, so take a full backup after the upgrade."
+    ]
+   ],
+   [
+    "equal",
+    245,
+    246,
+    242,
+    243
+   ],
+   [
+    "replace",
+    246,
+    248,
+    243,
+    245,
+    [
+     " storage class it writes to. The provider claims it, so the chart grants it `patch` on",
+     " `backupclasses/status` and read access to `backupstorageclasses`."
+    ]
+   ],
+   [
+    "equal",
+    248,
+    252,
+    245,
+    249
+   ],
+   [
+    "replace",
+    252,
+    254,
+    249,
+    251,
+    [
+     " their TiDB resources, and they stay plaintext. TLS (Security) can only be chosen",
+     " when an Instance is created; new Instances get it by default in the UI."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    251,
+    252
+   ],
+   [
+    "replace",
+    255,
+    257,
+    252,
+    254,
+    [
+     " account BR jobs run as) and cert-manager `Issuer`s and `Certificate`s.",
+     " `helm upgrade --reuse-values` works."
+    ]
+   ],
+   [
+    "equal",
+    257,
+    258,
+    254,
+    255
+   ],
+   [
+    "replace",
+    258,
+    261,
+    255,
+    258,
+    [
+     " (#63). A `Backup` or `Restore` still",
+     " `Running` from before the upgrade keeps waiting for a job that cannot start; delete it and",
+     " create it again."
+    ]
+   ],
+   [
+    "equal",
+    261,
+    293,
+    258,
+    290
+   ],
+   [
+    "replace",
+    293,
+    314,
+    290,
+    291,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    317,
+    291,
+    294
+   ],
+   [
+    "replace",
+    317,
+    318,
+    294,
+    295,
+    [
+     "TiDB 2, default version bundle). More examples live in examples/."
+    ]
+   ],
+   [
+    "equal",
+    318,
+    326,
+    295,
+    303
+   ],
+   [
+    "replace",
+    326,
+    327,
+    303,
+    304,
+    [
+     "The connection secret holds the MySQL `host`, `port` (4000, or 6000 through TiProxy),"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    328,
+    304,
+    305
+   ],
+   [
+    "replace",
+    328,
+    329,
+    305,
+    306,
+    [
+     "(`mysql://root:<password>@<host>:<port>/?tls=false`, with `tls=true` under TLS)."
+    ]
+   ],
+   [
+    "equal",
+    329,
+    345,
+    306,
+    322
+   ],
+   [
+    "replace",
+    345,
+    355,
+    322,
+    323,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    355,
+    362,
+    323,
+    330
+   ],
+   [
+    "replace",
+    362,
+    364,
+    330,
+    332,
+    [
+     " reads your Secret again: editing or deleting it later changes nothing. Change the password with",
+     " `ALTER USER` and update `<instance>-tidb-root` instead."
+    ]
+   ],
+   [
+    "equal",
+    364,
+    365,
+    332,
+    333
+   ],
+   [
+    "replace",
+    365,
+    366,
+    333,
+    334,
+    [
+     " cluster it was backed up from (see below)."
+    ]
+   ],
+   [
+    "equal",
+    366,
+    367,
+    334,
+    335
+   ],
+   [
+    "replace",
+    367,
+    368,
+    335,
+    336,
+    [
+     " exists and holds a valid password the provider waits, reporting it in the `Ready` condition."
+    ]
+   ],
+   [
+    "equal",
+    368,
+    384,
+    336,
+    352
+   ],
+   [
+    "replace",
+    384,
+    385,
+    352,
+    353,
+    [
+     "`service` on the component clients connect to: `tiproxy` while TiProxy runs, `tidb`"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    391,
+    353,
+    359
+   ],
+   [
+    "replace",
+    391,
+    397,
+    359,
+    360,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    397,
+    407,
+    360,
+    370
+   ],
+   [
+    "replace",
+    407,
+    408,
+    370,
+    371,
+    [
+     " assigned; until then it stays in-cluster."
+    ]
+   ],
+   [
+    "equal",
+    408,
+    409,
+    371,
+    372
+   ],
+   [
+    "replace",
+    409,
+    410,
+    372,
+    373,
+    [
+     " to use with any node's address."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    415,
+    373,
+    378
+   ],
+   [
+    "replace",
+    415,
+    416,
+    378,
+    379,
+    [
+     "With TLS, the certificates name only the in-cluster Services, so clients that verify"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    430,
+    379,
+    393
+   ],
+   [
+    "replace",
+    430,
+    447,
+    393,
+    394,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    447,
+    450,
+    394,
+    397
+   ],
+   [
+    "replace",
+    450,
+    454,
+    397,
+    401,
+    [
+     " `<prefix>/backups/<namespace>/<instance>/<uid>/<storage>`: a folder per full backup, named after",
+     " the `Backup`, and `_log` for the point-in-time recovery log. Every",
+     " `Backup` records the path in `status.path`, so a restore finds it after the source Instance is",
+     " gone."
+    ]
+   ],
+   [
+    "equal",
+    454,
+    455,
+    401,
+    402
+   ],
+   [
+    "replace",
+    455,
+    456,
+    402,
+    403,
+    [
+     " `amazonaws.com` endpoint; anything else is an S3-compatible store, whose region BR doesn't check."
+    ]
+   ],
+   [
+    "equal",
+    456,
+    457,
+    403,
+    404
+   ],
+   [
+    "replace",
+    457,
+    459,
+    404,
+    406,
+    [
+     " through its S3 client), and `spec.tls` (a BR job trusts the system CA store only, and can't skip",
+     " verification). Serve the store with a publicly trusted certificate, or over `http://`."
+    ]
+   ],
+   [
+    "equal",
+    459,
+    468,
+    406,
+    415
+   ],
+   [
+    "replace",
+    468,
+    472,
+    415,
+    416,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    472,
+    476,
+    416,
+    420
+   ],
+   [
+    "replace",
+    476,
+    477,
+    420,
+    421,
+    [
+     "log to `_log` under the Instance's path in the storage (see Backup storages). A point-in-time restore starts from a full"
+    ]
+   ],
+   [
+    "equal",
+    477,
+    481,
+    421,
+    425
+   ],
+   [
+    "replace",
+    481,
+    482,
+    425,
+    426,
+    [
+     "|`state` / `reason`|Meaning|"
+    ]
+   ],
+   [
+    "equal",
+    482,
+    483,
+    426,
+    427
+   ],
+   [
+    "replace",
+    483,
+    488,
+    427,
+    432,
+    [
+     "|`Available` / `WindowAvailable`|Every point from `earliestRestorableTime` (the oldest full backup the log covers) to `latestRestorableTime` (the log backup's checkpoint) is restorable|",
+     "|`Available` / `LogBackupLagging`|As above, but the checkpoint is over 15 minutes old: the log backup is stuck. Check the TiKV logs and `br log status`|",
+     "|`Unavailable` / `LogBackupStarting`|The log backup is waiting for the cluster, starting, or moving to another storage|",
+     "|`Unavailable` / `NoBaseBackup`|No full backup to that storage since the log backup started yet|",
+     "|`Unavailable` / `LogBackupFailed`|The log backup failed to start; the message carries BR's reason|"
+    ]
+   ],
+   [
+    "equal",
+    488,
+    496,
+    432,
+    440
+   ],
+   [
+    "replace",
+    496,
+    507,
+    440,
+    441,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    507,
+    537,
+    441,
+    471
+   ],
+   [
+    "replace",
+    537,
+    538,
+    471,
+    472,
+    [
+     " message lists what is waited for, e.g. `tikv (2/3 ready: <operator reason>)`."
+    ]
+   ],
+   [
+    "equal",
+    538,
+    539,
+    472,
+    473
+   ],
+   [
+    "replace",
+    539,
+    543,
+    473,
+    477,
+    [
+     " otherwise TiDB) has a ready pod, PD has a quorum of its members and at most one TiKV node that",
+     " holds data is down, so it stays `True` through a rolling restart and while new nodes join. With more TiKV nodes down it is `Unknown`: whether every Region",
+     " keeps a majority of its replicas depends on where PD placed them. The connection Secret is",
+     " published as soon as the Instance is available."
+    ]
+   ],
+   [
+    "equal",
+    543,
+    544,
+    477,
+    478
+   ],
+   [
+    "replace",
+    544,
+    546,
+    478,
+    480,
+    [
+     " `ImagePullBackOff`, `ErrImageNeverPull`, `InvalidImageName` or `CreateContainerConfigError`,",
+     " named by that reason."
+    ]
+   ],
+   [
+    "equal",
+    546,
+    547,
+    480,
+    481
+   ],
+   [
+    "replace",
+    547,
+    548,
+    481,
+    482,
+    [
+     " while a group rolls out a new version."
+    ]
+   ],
+   [
+    "equal",
+    548,
+    555,
+    482,
+    489
+   ],
+   [
+    "replace",
+    555,
+    556,
+    489,
+    490,
+    [
+     "|Preset|PD|TiKV|TiDB|TiFlash|TiProxy|Use it for|"
+    ]
+   ],
+   [
+    "equal",
+    556,
+    557,
+    490,
+    491
+   ],
+   [
+    "replace",
+    557,
+    560,
+    491,
+    494,
+    [
+     "|`tidb-dev`|1|1|1|—|—|A laptop or CI: the smallest cluster that runs (about 6 GiB)|",
+     "|`tidb-standard`|3|3|2|—|2|A highly available transactional database|",
+     "|`tidb-analytics`|3|3|2|2|2|Transactions plus analytics on the same data|"
+    ]
+   ],
+   [
+    "equal",
+    560,
+    577,
+    494,
+    511
+   ],
+   [
+    "replace",
+    577,
+    578,
+    511,
+    512,
+    [
+     "`presets:` in values.yaml; set `enabled: false` to hide one."
+    ]
+   ],
+   [
+    "equal",
+    578,
+    581,
+    512,
+    515
+   ],
+   [
+    "replace",
+    581,
+    582,
+    515,
+    516,
+    [
+     "TiProxy is a MySQL-protocol proxy in"
+    ]
+   ],
+   [
+    "equal",
+    582,
+    585,
+    516,
+    519
+   ],
+   [
+    "replace",
+    585,
+    586,
+    519,
+    520,
+    [
+     " migrates existing sessions to the new TiDB nodes, not just new connections;"
+    ]
+   ],
+   [
+    "equal",
+    586,
+    587,
+    520,
+    521
+   ],
+   [
+    "replace",
+    587,
+    588,
+    521,
+    522,
+    [
+     " changes) or removed by a scale-in, by migrating each session to another TiDB node first."
+    ]
+   ],
+   [
+    "equal",
+    588,
+    597,
+    522,
+    531
+   ],
+   [
+    "replace",
+    597,
+    601,
+    531,
+    532,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    601,
+    615,
+    532,
+    546
+   ],
+   [
+    "replace",
+    615,
+    616,
+    546,
+    547,
+    [
+     "definition/versions.yaml. It is not ordered against the TiDB"
+    ]
+   ],
+   [
+    "equal",
+    616,
+    618,
+    547,
+    549
+   ],
+   [
+    "replace",
+    618,
+    619,
+    549,
+    550,
+    [
+     "(TiProxy configuration)."
+    ]
+   ],
+   [
+    "equal",
+    619,
+    620,
+    550,
+    551
+   ],
+   [
+    "replace",
+    620,
+    621,
+    551,
+    552,
+    [
+     "With TLS on, TiProxy serves MySQL clients over TLS with a certificate for"
+    ]
+   ],
+   [
+    "equal",
+    621,
+    633,
+    552,
+    564
+   ],
+   [
+    "replace",
+    633,
+    634,
+    564,
+    565,
+    [
+     " `SessionTokenSigning`) from the start, and nothing restarts;"
+    ]
+   ],
+   [
+    "equal",
+    634,
+    635,
+    565,
+    566
+   ],
+   [
+    "replace",
+    635,
+    640,
+    566,
+    571,
+    [
+     " updates the operator's resources in place without restarting any pod. Once every TiDB node",
+     " carries it, the provider turns on `SessionTokenSigning`, and the operator **replaces the TiDB",
+     " pods one at a time** (a new pod starts before an old one stops). TiProxy balances connections",
+     " from the start, but sessions on the TiDB pods that predate the signing certificate cannot be",
+     " migrated, so this one roll closes them. Expect the Instance not to be `Ready`, while it stays `Available`, until it is done."
+    ]
+   ],
+   [
+    "equal",
+    640,
+    647,
+    571,
+    578
+   ],
+   [
+    "replace",
+    647,
+    648,
+    578,
+    579,
+    [
+     "`graceful-wait-before-shutdown`"
+    ]
+   ],
+   [
+    "equal",
+    648,
+    674,
+    579,
+    605
+   ],
+   [
+    "replace",
+    674,
+    675,
+    605,
+    606,
+    [
+     "definition/monitoring.yaml: PD, TiKV, TiDB, TiFlash and TiProxy"
+    ]
+   ],
+   [
+    "equal",
+    675,
+    679,
+    606,
+    610
+   ],
+   [
+    "replace",
+    679,
+    680,
+    610,
+    611,
+    [
+     "|Component|Kind|Port|Path|"
+    ]
+   ],
+   [
+    "equal",
+    680,
+    681,
+    611,
+    612
+   ],
+   [
+    "replace",
+    681,
+    686,
+    612,
+    617,
+    [
+     "|PD|`tidb.pd`|`client`|`/metrics`|",
+     "|TiKV|`tikv`|`status`|`/metrics`|",
+     "|TiDB|`tidb`|`status`|`/metrics`|",
+     "|TiFlash|`tidb.tiflash`|`metrics`, `proxy-metrics`|`/metrics`|",
+     "|TiProxy|`tidb.tiproxy`|`api`|`/api/metrics`|"
+    ]
+   ],
+   [
+    "equal",
+    686,
+    688,
+    617,
+    619
+   ],
+   [
+    "replace",
+    688,
+    691,
+    619,
+    622,
+    [
+     "monitoring-victoriametrics or",
+     "monitoring-prometheus) creates the scrape",
+     "resources from these endpoints. With mTLS every metrics port requires a client"
+    ]
+   ],
+   [
+    "equal",
+    691,
+    707,
+    622,
+    638
+   ],
+   [
+    "replace",
+    707,
+    713,
+    638,
+    639,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    713,
+    715,
+    639,
+    641
+   ],
+   [
+    "replace",
+    715,
+    716,
+    641,
+    642,
+    [
+     "|Mode|Effect|"
+    ]
+   ],
+   [
+    "equal",
+    716,
+    717,
+    642,
+    643
+   ],
+   [
+    "replace",
+    717,
+    720,
+    643,
+    646,
+    [
+     "|`disabled`|Plaintext everywhere|",
+     "|`preferTLS`|PD, TiKV, TiDB, TiFlash and TiProxy authenticate each other with mTLS; MySQL clients can connect over TLS|",
+     "|`requireTLS`|As `preferTLS`, and TiDB refuses plaintext clients (`require_secure_transport`), also through TiProxy|"
+    ]
+   ],
+   [
+    "equal",
+    720,
+    722,
+    646,
+    648
+   ],
+   [
+    "replace",
+    722,
+    725,
+    648,
+    651,
+    [
+     " running cluster between plaintext and TLS. `preferTLS` and `requireTLS` can be swapped anytime;",
+     " the provider sets TiDB's `require_secure_transport` global variable over SQL once TiDB serves TLS",
+     " (TiDB 8.5 ignores the config-file setting), without a restart."
+    ]
+   ],
+   [
+    "equal",
+    725,
+    727,
+    651,
+    653
+   ],
+   [
+    "replace",
+    727,
+    732,
+    653,
+    658,
+    [
+     " added to TiDB's and TiProxy's MySQL certificates, for clients that reach TiDB through your own",
+     " DNS or a LoadBalancer. Changing them on a running Instance reissues those certificates and",
+     " restarts TiDB, so it waits in `status.pendingMaintenance` until you approve its token",
+     " (`spec.maintenance.approved: tls-names-<hash>`, or `autoApproveUpTo: RollingRestart`);",
+     " TiProxy picks up its new certificate without a restart."
+    ]
+   ],
+   [
+    "equal",
+    732,
+    733,
+    658,
+    659
+   ],
+   [
+    "replace",
+    733,
+    734,
+    659,
+    660,
+    [
+     " Secret per component, so one user Secret can't serve them all. Use an `issuer` instead."
+    ]
+   ],
+   [
+    "equal",
+    734,
+    738,
+    660,
+    664
+   ],
+   [
+    "replace",
+    738,
+    740,
+    664,
+    666,
+    [
+     " into the Secrets (`ca.crt`), as CA and Vault issuers do; ACME issuers cannot be used.",
+     " An external issuer is referenced with `group` (for example `awspca.cert-manager.io`)."
+    ]
+   ],
+   [
+    "equal",
+    740,
+    741,
+    666,
+    667
+   ],
+   [
+    "replace",
+    741,
+    743,
+    667,
+    669,
+    [
+     " Instance (a self-signed `Issuer`, a CA `Certificate` `<instance>-tls-ca` and a CA `Issuer`) and",
+     " has cert-manager issue the rest."
+    ]
+   ],
+   [
+    "equal",
+    743,
+    744,
+    669,
+    670
+   ],
+   [
+    "replace",
+    744,
+    745,
+    670,
+    671,
+    [
+     " itself."
+    ]
+   ],
+   [
+    "equal",
+    745,
+    750,
+    671,
+    676
+   ],
+   [
+    "replace",
+    750,
+    751,
+    676,
+    677,
+    [
+     "certificate). While TiProxy is enabled there are also `<instance>-tiproxy-cluster-secret`,"
+    ]
+   ],
+   [
+    "equal",
+    751,
+    763,
+    677,
+    689
+   ],
+   [
+    "replace",
+    763,
+    764,
+    689,
+    690,
+    [
+     "With mTLS, monitoring scrapes over https with the cluster client certificate."
+    ]
+   ],
+   [
+    "equal",
+    764,
+    781,
+    690,
+    707
+   ],
+   [
+    "replace",
+    781,
+    804,
+    707,
+    708,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    804,
+    815,
+    708,
+    719
+   ],
+   [
+    "replace",
+    815,
+    816,
+    719,
+    720,
+    [
+     "|Old settings|New|"
+    ]
+   ],
+   [
+    "equal",
+    816,
+    817,
+    720,
+    721
+   ],
+   [
+    "replace",
+    817,
+    823,
+    721,
+    727,
+    [
+     "|`cluster: true, client: true`|`mode: preferTLS`|",
+     "|`cluster: true, client: false`|`mode: preferTLS` (TiDB restarts to serve MySQL TLS)|",
+     "|`cluster: false, client: true`|`mode: disabled` (TiDB restarts without MySQL TLS)|",
+     "|`cluster: false, client: false`, or no `tls`|`mode: disabled`, or leave it out|",
+     "|`certManager.issuerRef: {name, kind}`|`issuer: {name, kind}`|",
+     "|`certManager.enabled: true` without `issuerRef`|nothing: cert-manager is used while it is installed|"
+    ]
+   ],
+   [
+    "equal",
+    823,
+    837,
+    727,
+    741
+   ],
+   [
+    "replace",
+    837,
+    838,
+    741,
+    742,
+    [
+     "|Topology|Default|Description|"
+    ]
+   ],
+   [
+    "equal",
+    838,
+    839,
+    742,
+    743
+   ],
+   [
+    "replace",
+    839,
+    840,
+    743,
+    744,
+    [
+     "|`cluster`|✅|Standard distributed TiDB: PD + TiKV + TiDB, optionally TiFlash and TiProxy|"
+    ]
+   ],
+   [
+    "equal",
+    840,
+    843,
+    744,
+    747
+   ],
+   [
+    "replace",
+    843,
+    844,
+    747,
+    748,
+    [
+     "|Version bundle|Default|Components|"
+    ]
+   ],
+   [
+    "equal",
+    844,
+    845,
+    748,
+    749
+   ],
+   [
+    "replace",
+    845,
+    849,
+    749,
+    753,
+    [
+     "|`8.5.8`|✅|PD / TiKV / TiDB / TiFlash `v8.5.8`, TiProxy `v1.3.3`|",
+     "|`7.5.8`||PD / TiKV / TiDB / TiFlash `v7.5.8`, TiProxy `v1.3.3`|",
+     "|`8.5.2` *(deprecated)*||PD / TiKV / TiDB / TiFlash `v8.5.2`, TiProxy `v1.3.3`|",
+     "|`7.5.5` *(deprecated)*||PD / TiKV / TiDB / TiFlash `v7.5.5`, TiProxy `v1.3.3`|"
+    ]
+   ],
+   [
+    "equal",
+    849,
+    850,
+    753,
+    754
+   ],
+   [
+    "replace",
+    850,
+    851,
+    754,
+    755,
+    [
+     "Source of truth: definition/versions.yaml. Each bundle pins the TiDB"
+    ]
+   ],
+   [
+    "equal",
+    851,
+    861,
+    755,
+    765
+   ],
+   [
+    "replace",
+    861,
+    863,
+    765,
+    767,
+    [
+     "- **Chart values:** charts/provider-tidb/values.yaml — provider",
+     " deployment settings and the bundled `operator` subchart values."
+    ]
+   ],
+   [
+    "equal",
+    863,
+    864,
+    767,
+    768
+   ],
+   [
+    "replace",
+    864,
+    867,
+    768,
+    771,
+    [
+     " defined under definition/ and published on the `Provider` resource",
+     " (`kubectl get provider tidb -o yaml`). The provider rejects an Instance that does not match",
+     " them (see Validation), and the UI checks the form against them as you type."
+    ]
+   ],
+   [
+    "equal",
+    867,
+    879,
+    771,
+    783
+   ],
+   [
+    "replace",
+    879,
+    884,
+    783,
+    788,
+    [
+     " provider's rules about the Instance itself: the name length, the required components, an odd",
+     " PD count, valid component versions in TiDB's upgrade order and the TLS settings (mode,",
+     " issuer, DNS-only `additionalNames`; switching TLS on or off, or changing the issuer, of an",
+     " existing Instance) and where `spec.userSecretRef` may be set (only on a new Instance, not with",
+     " `spec.dataSource`)."
+    ]
+   ],
+   [
+    "equal",
+    884,
+    885,
+    788,
+    789
+   ],
+   [
+    "replace",
+    885,
+    892,
+    789,
+    796,
+    [
+     " downgrade, a TiKV scale-in below PD's `max-replicas`, a TiKV memory limit below the minimum, a",
+     " smaller volume, turning TLS on or off, a new issuer), cert-manager's CRDs when",
+     " `tls.issuer` asks for them, and the root password Secret of `spec.userSecretRef` until the",
+     " cluster has taken its password. These never block a write: at admission they are",
+     " warnings, which `kubectl` prints, and the provider then holds the change back, reporting it in",
+     " the `Instance`'s `Ready` condition with reason `InvalidReference` until it is reverted or the",
+     " CRD is installed."
+    ]
+   ],
+   [
+    "equal",
+    892,
+    893,
+    796,
+    797
+   ],
+   [
+    "replace",
+    893,
+    894,
+    797,
+    798,
+    [
+     " same errors and warnings without changing anything."
+    ]
+   ],
+   [
+    "equal",
+    894,
+    915,
+    798,
+    819
+   ],
+   [
+    "replace",
+    915,
+    917,
+    819,
+    821,
+    [
+     "Requires Go (see go.mod), Docker, Helm, kubectl, and a Kubernetes cluster you can",
+     "reach. dev/README.md covers the environment end to end: the recommended"
+    ]
+   ],
+   [
+    "equal",
+    917,
+    933,
+    821,
+    837
+   ],
+   [
+    "replace",
+    933,
+    934,
+    837,
+    838,
+    [
+     "PROVIDER_DEVELOPMENT.md."
+    ]
+   ],
+   [
+    "equal",
+    934,
+    937,
+    838,
+    841
+   ],
+   [
+    "replace",
+    937,
+    938,
+    841,
+    842,
+    [
+     "|Path|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    938,
+    939,
+    842,
+    843
+   ],
+   [
+    "replace",
+    939,
+    950,
+    843,
+    854,
+    [
+     "|`cmd/provider/`|Entry point|",
+     "|`internal/provider/`|`ProviderInterface` implementation (Sync/Validate/Status/Cleanup), RBAC markers|",
+     "|`internal/common/`|Component name constants|",
+     "|`definition/`|Provider identity, component types, versions, topologies|",
+     "|`charts/provider-tidb/`|Helm chart — bundles the operator subchart and TiDB `crds/`; `generated/` is produced by `make generate`|",
+     "|`config/rbac/role.yaml`|Generated `ClusterRole` — do not edit|",
+     "|`test/integration/`|Chainsaw suites (see its `README.md`)|",
+     "|`test/vars.sh`|Pinned operator and engine versions used by tests|",
+     "|`examples/`|Example `Instance` resources|",
+     "|`dev/`|Tilt dev environment, `.env` configuration, k3d cluster config|",
+     "|`.github/workflows/`|CI: lint, build, unit and integration tests, release|"
+    ]
+   ],
+   [
+    "equal",
+    950,
+    954,
+    854,
+    858
+   ],
+   [
+    "replace",
+    954,
+    955,
+    858,
+    859,
+    [
+     " which asserts every UI-schema field is reconciled by `Sync`)."
+    ]
+   ],
+   [
+    "equal",
+    955,
+    956,
+    859,
+    860
+   ],
+   [
+    "replace",
+    956,
+    960,
+    860,
+    864,
+    [
+     " the full lifecycle: create an `Instance`, assert the provider produces the `Cluster` and",
+     " component groups, simulate operator readiness, assert the `Instance` reports `Ready`, and delete.",
+     " The operator itself is disabled for these tests (readiness is simulated). See",
+     " test/integration/README.md."
+    ]
+   ],
+   [
+    "equal",
+    960,
+    961,
+    864,
+    865
+   ],
+   [
+    "replace",
+    961,
+    962,
+    865,
+    866,
+    [
+     " verification, Helm lint, and each integration suite on every pull request."
+    ]
+   ],
+   [
+    "equal",
+    962,
+    969,
+    866,
+    873
+   ],
+   [
+    "replace",
+    969,
+    970,
+    873,
+    874,
+    [
+     "|Symptom|Where to look|"
+    ]
+   ],
+   [
+    "equal",
+    970,
+    971,
+    874,
+    875
+   ],
+   [
+    "replace",
+    971,
+    984,
+    875,
+    888,
+    [
+     "|`Instance` stuck `Pending`, or `Ready` stays `False`|`kubectl describe instances.core.openeverest.io <name>`: the `Ready` condition's message names the components waited for; then the provider logs|",
+     "|No `Provider` resource in the cluster|Is the chart installed? Check the provider deployment logs|",
+     "|`Instance` ignored entirely|`spec.providerRef.name` must be `tidb`|",
+     "|Provider logs `no matches for kind \"TiKVGroup\"`|TiDB CRDs missing. The chart's pre-install hook installs them; check the `<release>-crd-installer` Job (and its egress to `crds.url`), or apply them manually: `kubectl apply --server-side -f <crds.url>`|",
+     "|Operator pod `CrashLoopBackOff` at startup|The TiDB CRDs must exist before the operator starts (see the row above)|",
+     "|Groups created but no pods|Inspect the group/instance status (`kubectl get tidbgroup,tikvgroup,pdgroup`) — the failure is upstream in the operator|",
+     "|Storage size raised but PVCs unchanged|The StorageClass must allow volume expansion; check `kubectl get pvc` and the operator logs|",
+     "|An edit is applied with a `Warning:` and nothing changes|The provider holds the change back; the `Instance`'s `Ready` condition (reason `InvalidReference`) says why. Typical causes: shrinking storage, a downgrade, scaling TiKV below PD's `max-replicas`, changing TLS after creation, or cert-manager's CRDs not being installed. Revert the change, or install the CRD; see Validation|",
+     "|`Backup` stays `Deleting`|The clean job failed to remove its data (the provider logs say why) and TiDB Operator doesn't retry it. Remove the backup's folder from the storage by hand, then `kubectl patch backups.br.pingcap.com <name> --type=json -p '[{\"op\":\"remove\",\"path\":\"/metadata/finalizers\"}]'`|",
+     "|`Backup` or `Restore` stays `Running`|`kubectl get jobs` in the Instance's namespace and the BR job's pod logs; the BR `Backup`/`Restore` (`backups.br.pingcap.com`) conditions carry the reason|",
+     "|TiProxy runs but does not migrate sessions|`kubectl get cluster.core.pingcap.com <instance> -o jsonpath='{.spec.featureGates}'` must list `SessionTokenSigning`. On an existing Instance the provider adds it only once every TiDB instance lists `FeatureModification` (`kubectl get tidb -o jsonpath='{.items[*].spec.features}'`); see TiProxy|",
+     "|TiKV pods restart with `OOMKilled`, or writes fail with `tikv disk full` early|The TiKV memory limit or volume is too small; see TiKV memory and disk|",
+     "|Clients cannot log in after a restore|The restored data carries the backed-up cluster's root password; see Usage. The Restore's message says when that password is unknown|"
+    ]
+   ],
+   [
+    "equal",
+    984,
+    987,
+    888,
+    891
+   ],
+   [
+    "replace",
+    987,
+    989,
+    891,
+    893,
+    [
+     "- **No certificate rotation** (#66).",
+     " Certificates are issued for ten years and not renewed (see Security)."
+    ]
+   ],
+   [
+    "equal",
+    989,
+    991,
+    893,
+    895
+   ],
+   [
+    "replace",
+    991,
+    996,
+    895,
+    896,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    996,
+    999,
+    896,
+    899
+   ],
+   [
+    "replace",
+    999,
+    1000,
+    899,
+    900,
+    [
+     "OpenEverest security policy."
+    ]
+   ],
+   [
+    "equal",
+    1000,
+    1003,
+    900,
+    903
+   ],
+   [
+    "replace",
+    1003,
+    1005,
+    903,
+    904,
+    [
+     "Apache License 2.0 — see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

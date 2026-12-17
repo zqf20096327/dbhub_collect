@@ -3672,5 +3672,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6025e31c37ef": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的 CLI，用一行 JSON 输出查询 MySQL/TiDB、Redis 与 gRPC 数据源",
+   "review": "TapRoot 是一个 TypeScript 编写的命令行工具，用于查询 MySQL/TiDB、Redis 和 gRPC 数据源，每条命令输出一行 JSON。安装需 Node.js 20+，通过 git clone 后 npm link 使用。它支持 OS 钥匙串或加密文件存凭据、Teleport 接入、按 schema 限定的 SQL 查询检查、行数截断控制，并公开 /core、/daemon、/cli 等入口供自建守护进程。适合给 AI Agent 或自动化脚本提供统一的数据查询接口。",
+   "highlights": [
+    "所有命令输出单行 JSON，便于 Agent 解析；支持 mysql/teleport-mysql/redis/grpc 等数据源类型",
+    "凭据经可选 keytar 写入 OS 钥匙串，否则回退到 ~/.taproot 下的加密文件；TAPROOT_CONFINE_TO_DATABASE=1 时解析 SQL 并拒绝跨 schema 语句",
+    "内置 daemon（taprootd）可经 mutual TLS 1.3 服务查询，每 30 秒重读证书；公开 /core、/daemon、/cli 与 /plugins/<kind> 入口用于自建 CLI 或守护进程"
+   ],
+   "use_cases": [
+    "为 Claude Code 等 AI Agent 提供通过 skills 规则查询数据库的命令行通道",
+    "通过 kubectl port-forward 或 Teleport（tsh）访问受限环境中的 MySQL/TiDB 数据源",
+    "基于公开入口组装带 mTLS 的自定义查询守护进程与精简 CLI"
+   ]
+  },
+  "sha": "6025e31c37ef",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

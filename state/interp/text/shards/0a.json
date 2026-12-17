@@ -3011,5 +3011,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e9ace298a047": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管搜索引擎，融合关键词、向量、过滤与图扩展检索。",
+   "review": "Loams 是 Rust 编写的自托管搜索/数据平台，集合基于本地目录或自有对象存储，底层用 Lance 与 Tantivy 支持向量与全文检索，通过倒数排名融合混合查询，图 API 运行在 Grafeo 上。提供原生 API 及 TypeScript/Python SDK，并含 Elasticsearch、Qdrant 适配器。项目标注为 Preview，0.1.4 版本早于 search cut；许可证为 Apache 2.0，无开放核心与付费版。",
+   "highlights": [
+    "集合使用 Lance 与 Tantivy 实现向量与全文检索，查询可通过倒数排名融合两种结果并按文档字段过滤",
+    "写入经共享日志返回令牌，后续读取可等待该令牌以获得一致读",
+    "提供原生 API、TypeScript/Python SDK、Elasticsearch 与 Qdrant 适配器，Arrow Flight SQL 可查询集合"
+   ],
+   "use_cases": [
+    "在自有对象存储或本地目录上部署自托管混合检索服务",
+    "通过 Elasticsearch 或 Qdrant 兼容子集接入既有客户端",
+    "从匹配文档出发探索关联图结构关系"
+   ]
+  },
+  "sha": "e9ace298a047",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8d34ed486b4": {
+  "identity": {
+   "one_liner": "TiDB日期分区表生命周期管理命令行工具，基于策略YAML生成并执行分区运维计划。",
+   "review": "该工具面向TiDB 8.5+（及特定企业版8.0.11）环境的数据库运维人员，用于管理单字段RANGE COLUMNS日期分区表，支持DAY到YEAR粒度的预建分区、空表交换下线、延迟物理删除与归档。以策略YAML为输入，生成带版本号和幂等约束的计划，经元数据库租约锁控制执行；运行依赖系统mysql客户端，密码支持SM4-GCM加密。一期不处理LIST/HASH分区、全局索引、TiCDC等场景。",
+   "highlights": [
+    "支持DAY/WEEK/MONTH/QUARTER/YEAR粒度且间隔大于1，覆盖DATE/DATETIME/DATETIME(6)/TIMESTAMP单字段分区",
+    "通过非分区空表EXCHANGE PARTITION下线历史数据，配合宽限期延迟删除，并提供预检查与审计记录",
+    "提供SDB多表策略转换工具，从SDB生命周期策略批量生成TiDB策略YAML及Excel映射汇总"
+   ],
+   "use_cases": [
+    "按日期持续滚动分区的时序类业务表的生命周期维护",
+    "历史分区需要经归档库延迟下线删除的合规场景",
+    "从SDB分区策略迁移到TiDB时的批量策略转换"
+   ]
+  },
+  "sha": "e8d34ed486b4",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

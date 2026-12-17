@@ -3352,5 +3352,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f1308b3b1d41": {
+  "identity": {
+   "one_liner": "Duroxide 持久执行运行时的 MySQL 8.0+/TiDB 存储提供器",
+   "review": "该 crate 为 Rust 持久执行运行时 Duroxide 实现 MySQL 8.0+ 与 TiDB 存储后端，基于 sqlx 0.9，通过全部 234 项官方 Provider 验证测试。全程使用客户端驱动 SQL 事务，不依赖存储过程、触发器或 SKIP LOCKED，采用租约锁固定顺序与比较更新领取队列项，适用于需将 Duroxide 编排状态落在 MySQL/TiDB 的 Rust 团队。部署于 TiDB 或复制 MySQL 时需单主 ACID 线性一致数据库。",
+   "highlights": [
+    "通过 MySQL 8.0 与 TiDB 8.5 上的 234 项 Duroxide 0.2.1 官方 Provider 验证测试",
+    "纯客户端驱动 SQL 事务：无存储过程、触发器、RETURNING，队列领取不依赖 FOR UPDATE SKIP LOCKED",
+    "支持表前缀隔离、启动自动迁移或外部 DDL 管理、DNS SRV/代理轮换下的动态连接池解析，并提供可选纯 Rust 内存实现（memory feature）"
+   ],
+   "use_cases": [
+    "为 Rust 持久执行工作负载提供 MySQL 8.0+ 或 TiDB 上的编排状态与队列存储",
+    "多应用/多租户共用一个 MySQL/TiDB 逻辑库时用表前缀隔离数据",
+    "无需外部数据库的单元/集成测试（memory feature）"
+   ]
+  },
+  "sha": "f1308b3b1d41",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "287556a10730": {
+  "identity": {
+   "one_liner": "面向 GaussDB/openGauss C++ 内核的修复后 Bug 变体分析 AI Agent Skill",
+   "review": "该项目为 GaussDB/openGauss 数据库内核提供一套 AI Agent Skill，包含错误知识库增量挖掘、PR 审查挂载和单 Bug 举一反三三个子技能。核心机制是从 DTS 修复记录提炼 4 行局部规则，再用 path+symbol 挂载或规则定向扫描查找同源缺陷，并支持 SARIF 导出。面向数据库内核开发与代码审查人员，通过 Python 脚本安装。",
+   "highlights": [
+    "提供增量错误知识库管道：过滤噪音单、拒收一次性笔误、按模块沉淀 4 行局部规则并自动去重合并",
+    "支持修后（--commit/--diff）、修前（--location）与按单条规则（--rule）三种 Bug 变体分析模式，可导出 SARIF 2.1.0 用于 CI",
+    "PR 审查采用 path+symbol 挂载，仅对命中规则执行 Mini-Skeptic 审查并输出 BLOCK/WARN/APPROVE"
+   ],
+   "use_cases": [
+    "批量导入历史 DTS 修复记录并增量沉淀内核模块避坑规则",
+    "Merge Request 合入前按命中规则对补丁进行定向审查",
+    "依据某条具体缺陷规则在源码中扫描同类未修复缺陷"
+   ]
+  },
+  "sha": "287556a10730",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4400,5 +4400,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a0cf1293d652": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 ODBC 驱动，将 ClickHouse 作为 ODBC 数据源接入应用程序。",
+   "review": "这是 ClickHouse 官方实现的 ODBC 驱动，用于让应用程序通过 ODBC 驱动管理器（MDAC、UnixODBC、iODBC）以 ClickHouse 为数据源进行访问。README 说明安装时需保证驱动与应用架构（32/64 位）及 ODBC provider 一致；驱动主要通过 ClickHouse server 21.3 测试。配置通过注册驱动和定义 DSN 完成，参数涵盖连接、TLS 客户端证书、日志、压缩、连接池等；驱动本身不支持 driver-aware 连接池，池化依赖驱动管理器实现。适合需要通过 ODBC 接口读取 ClickHouse 数据的应用与集成场景。",
+   "highlights": [
+    "支持 Windows（MDAC/WDAC）、UnixODBC、iODBC 三种 ODBC provider，需与应用同架构（32/64 位）",
+    "DSN 参数支持 URL/主机/端口/凭据/数据库配置，以及 TLS 客户端证书（PEM 文件或 Windows 证书存储）、SSLMode、压缩、驱动日志等选项",
+    "支持两种线格式 ODBCDriver2 与 RowBinaryWithNamesAndTypes（实验性），连接使用 HTTP keep-alive，可借助驱动管理器的连接池复用连接"
+   ],
+   "use_cases": [
+    "通过 ODBC 接口的应用程序或 BI/报表工具将 ClickHouse 作为数据源读取数据",
+    "在 Windows、macOS、Linux 上分别为 32/64 位应用安装对应架构的驱动并配置 DSN",
+    "需要 TLS/SSL 客户端证书认证或传输压缩的 ClickHouse 连接场景"
+   ]
+  },
+  "sha": "a0cf1293d652",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4eb44dbcf8d": {
+  "identity": {
+   "one_liner": "基于Spring Boot与React的学费账单分期缴纳模块，采用Google OAuth登录",
+   "review": "该项目实现了Academic ERP用例6.1（学生学费缴纳），面向学生与账务管理员两类角色：学生可查看账单、分期缴费并追踪余额；管理员可增删改查账单并标记逾期。技术栈为React 18/Vite前端、Spring Boot 3.3.4后端与TiDB/MariaDB数据库，认证采用Google OAuth 2.0加后端签发的JWT。需注意支付为模拟实现，未接入真实支付网关；插入脚本为演示种子数据，不可在已初始化数据库上重复执行。",
+   "highlights": [
+    "支持学生以Google账号登录，查看账单、已付金额、欠款余额与缴费状态，并可分一期或多期缴费",
+    "后端在记录支付前校验账单归属与欠款金额，角色由服务端Spring Security强制控制",
+    "提供完整REST API（学生查询/缴费、管理员账单增删改查），含本地与Render+TiDB Cloud部署配置说明"
+   ],
+   "use_cases": [
+    "教学演示企业级Java+React全栈开发流程，包括OAuth认证、JWT鉴权与数据库设计",
+    "需要MySQL兼容数据库（TiDB/MariaDB）搭配Spring Boot JPA的练习或参考实现",
+    "模拟学费分期缴纳与账务管理场景的软件工程课程作业演示"
+   ]
+  },
+  "sha": "a4eb44dbcf8d",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

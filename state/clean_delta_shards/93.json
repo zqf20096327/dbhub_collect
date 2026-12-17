@@ -26816,5 +26816,396 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "35bb7a8e7c54+2": {
+  "fn": "ShaddockNH3/fzu-2025-db-al-port-manager",
+  "clean_ver": "2",
+  "raw_lines": 33,
+  "ops": [
+   [
+    "equal",
+    0,
+    33,
+    0,
+    33
+   ],
+   [
+    "replace",
+    33,
+    38,
+    33,
+    38,
+    [
+     "1. **环境搭建**: 在华为云 ECS (鲲鹏 ARM 架构) 上，从零开始手动编译安装 openGauss 5.0.1 数据库，而非使用便捷的云数据库服务，以此深入理解数据库的部署与运维。",
+     "2. **网络攻坚**: 配置并排查了云服务器的**安全组**规则，解决了从本地开发环境到云端数据库的网络连接超时问题。",
+     "3. **权限配置**: 深入学习并修改了 openGauss 的核心认证文件 `pg_hba.conf`，从 `trust` 到 `md5` 再到最终的 `sha256`，理解了不同认证方式的安全性与适用场景。",
+     "4. **驱动适配**: 遭遇了标准 Go PostgreSQL 驱动与 openGauss `sha256` 认证协议的兼容性难题，表现为 `received unexpected message`、`empty password` 等多种深层错误。最终通过查阅官方资料，找到了并成功集成了 openGauss 官方 Go 驱动 **`openGauss-connector-go-pq`**，完美解决了兼容性问题。",
+     "5. **权限管理**: 在连接成功后，进一步解决了 GORM `AutoMigrate` 因数据库用户权限不足导致的 `permission denied for schema public` 问题，通过 `GRANT` 语句为应用用户授予了必要的 schema 权限。"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    43,
+    38,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "pq - A pure Go openGauss driver for Go's database/sql package"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    52,
+    44,
+    52
+   ],
+   [
+    "replace",
+    52,
+    53,
+    52,
+    53,
+    [
+     "|字段|类型|约束|说明|"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    53,
+    54
+   ],
+   [
+    "replace",
+    54,
+    64,
+    54,
+    64,
+    [
+     "|id|SERIAL|PRIMARY KEY|主键，自增|",
+     "|ship_name|VARCHAR(255)|NOT NULL, INDEX|舰船名称，建立索引以优化查询|",
+     "|rarity|VARCHAR(64)|NOT NULL|稀有度（普通/稀有/精锐/超稀有/海上传奇/最高方案/决战方案）|",
+     "|ship_type|VARCHAR(64)|NOT NULL, INDEX|舰种（驱逐/轻巡/重巡/战列/战巡/航母/轻航/潜艇/维修）|",
+     "|faction|VARCHAR(64)|NOT NULL, INDEX|阵营（白鹰/皇家/重樱/铁血/东煌/北方联合等）|",
+     "|level|INTEGER|DEFAULT 1|等级（1-125）|",
+     "|stars|INTEGER|DEFAULT 1|当前星级（满星后可装备兵装）|",
+     "|created_at|TIMESTAMP|NOT NULL|创建时间|",
+     "|updated_at|TIMESTAMP|NOT NULL|更新时间|",
+     "|deleted_at|TIMESTAMP|INDEX|软删除时间（GORM软删除支持）|"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    73,
+    64,
+    73
+   ],
+   [
+    "replace",
+    73,
+    74,
+    73,
+    74,
+    [
+     "|字段|类型|约束|说明|"
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    74,
+    75
+   ],
+   [
+    "replace",
+    75,
+    81,
+    75,
+    81,
+    [
+     "|id|SERIAL|PRIMARY KEY|主键，自增|",
+     "|name|VARCHAR(255)|UNIQUE, NOT NULL|装备名称，唯一索引|",
+     "|type|VARCHAR(64)|NOT NULL, INDEX|装备类型（见下方枚举）|",
+     "|created_at|TIMESTAMP|NOT NULL|创建时间|",
+     "|updated_at|TIMESTAMP|NOT NULL|更新时间|",
+     "|deleted_at|TIMESTAMP|INDEX|软删除时间|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    104,
+    81,
+    104
+   ],
+   [
+    "replace",
+    104,
+    105,
+    104,
+    105,
+    [
+     "|字段|类型|约束|说明|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    105,
+    106
+   ],
+   [
+    "replace",
+    106,
+    111,
+    106,
+    111,
+    [
+     "|ship_id|INTEGER|NOT NULL, FK|外键关联 ship_info.id|",
+     "|slot_index|INTEGER|NOT NULL|装备栏位索引（0-5，5为兵装栏）|",
+     "|equipment_id|INTEGER|NOT NULL, FK|外键关联 equipments.id|",
+     "|created_at|TIMESTAMP|NOT NULL|装备时间|",
+     "|PRIMARY KEY|(ship_id, slot_index)|-|复合主键|"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    130,
+    111,
+    130
+   ],
+   [
+    "replace",
+    130,
+    160,
+    130,
+    131,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    186,
+    131,
+    157
+   ],
+   [
+    "replace",
+    186,
+    188,
+    157,
+    159,
+    [
+     "1. **配置连接信息**",
+     " * 打开 `PortManagerBackend/pkg/constants/constants.go` 文件，将其中的数据库连接信息修改为您的**云端 openGauss 配置**。"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    189,
+    159,
+    160
+   ],
+   [
+    "replace",
+    189,
+    191,
+    160,
+    162,
+    [
+     "2. **启动后端服务 (openGauss 模式)**",
+     " * 执行以下命令启动后端。`-tags opengauss` 会告诉 Go 编译器选择使用 openGauss 专用驱动。"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    195,
+    162,
+    166
+   ],
+   [
+    "replace",
+    195,
+    196,
+    166,
+    167,
+    [
+     " 首次启动会自动在云端数据库中创建表结构并初始化数据。"
+    ]
+   ],
+   [
+    "equal",
+    196,
+    197,
+    167,
+    168
+   ],
+   [
+    "replace",
+    197,
+    198,
+    168,
+    169,
+    [
+     "3. **启动前端服务**"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    208,
+    169,
+    179
+   ],
+   [
+    "replace",
+    208,
+    210,
+    179,
+    181,
+    [
+     "1. **配置连接信息**",
+     " * 打开 `PortManagerBackend/pkg/constants/constants.go` 文件，将其中的数据库连接信息修改为**本地 PostgreSQL 配置**。"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    211,
+    181,
+    182
+   ],
+   [
+    "replace",
+    211,
+    212,
+    182,
+    183,
+    [
+     "2. **启动本地数据库**"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    216,
+    183,
+    187
+   ],
+   [
+    "replace",
+    216,
+    218,
+    187,
+    189,
+    [
+     "3. **启动后端服务 (PostgreSQL 模式)**",
+     " * 执行以下命令启动后端。`-tags postgres` 会告诉 Go 编译器选择使用标准的 PostgreSQL 驱动。"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    223,
+    189,
+    194
+   ],
+   [
+    "replace",
+    223,
+    224,
+    194,
+    195,
+    [
+     "4. **启动前端服务**"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    239,
+    195,
+    210
+   ],
+   [
+    "replace",
+    239,
+    245,
+    210,
+    211,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    245,
+    253,
+    211,
+    219
+   ],
+   [
+    "replace",
+    253,
+    259,
+    219,
+    220,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    259,
+    296,
+    220,
+    257
+   ],
+   [
+    "replace",
+    296,
+    298,
+    257,
+    258,
+    [
+     "MIT License"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    258,
+    259
+   ],
+   [
+    "replace",
+    299,
+    300,
+    259,
+    260,
+    [
+     "ShaddockNH3"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

@@ -3871,5 +3871,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d954cecc691e": {
+  "identity": {
+   "one_liner": "基于 Go+Wails 的零依赖数据库迁移与 SQL 方言转换桌面工具",
+   "review": "DBBridge 是用 Go 与 Vue（Wails 桌面框架）实现的数据库迁移与 SQL 转换工具，覆盖 23 种数据库（含达梦、金仓、OceanBase、TiDB 等）的两两互转，并提供 SQL 脚本转换、方言体检、数据校验、结构兼容性检查等配套工具。Windows/macOS 双击运行，Linux 以 --web 模式部署（默认端口 8989）并暴露 REST API。触发器/存储过程转换仅为语法层自动转换，复杂逻辑需人工调整；PG→PG 增量同步基于水位线轮询，源端 DELETE 不被同步。",
+   "highlights": [
+    "支持 23 种数据库任意组合互迁，含 MySQL、PostgreSQL、SQLite、Oracle、MSSQL 及达梦、金仓、OceanBase、TiDB 等国产与云原生库",
+    "单文件小于 30MB，不依赖 JDK/Python 等运行时；Linux 版用纯 Go SQLite 实现可 CGO_ENABLED=0 交叉编译",
+    "内置 SQL 脚本转换、SQL 方言体检、数据校验、结构兼容性检查等 6 个配套工具，检查类功能只读不动数据"
+   ],
+   "use_cases": [
+    "异构数据库之间的表结构和数据迁移，如 MySQL 迁往 PostgreSQL 或信创场景迁往达梦/金仓/openGauss",
+    "存量 .sql 备份文件的方言转换，或业务代码中 SQL 的跨库兼容性体检",
+    "Linux 服务器上通过 Web 界面或 REST API 集成到流程中执行迁移任务"
+   ]
+  },
+  "sha": "d954cecc691e",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37ecf1d622fc": {
+  "identity": {
+   "one_liner": "桌面端数据库 DBA AI 助手，支持多数据库与多厂商大模型本地运行",
+   "review": "SQLPilot 是一个基于 Electron 的桌面端数据库 AI 助手，支持 Oracle 11g/19c、OceanBase 4.x 与 MySQL。它以项目/会话为单位组织任务，提供 AI 对话、数据库控制台、SSH 终端、文本编辑、AWR 脱敏等模块；写操作通过五档权限模式管控，SQL 记录审计日志，密码与 API Key 经 Windows DPAPI 加密存本机。面向 DBA，通过 npm install/npm start 启动，需 Node.js 20+。",
+   "highlights": [
+    "支持 Oracle 11g/19c、OceanBase 4.x、MySQL 连接，大模型厂商可在 DeepSeek/GLM/千问/Kimi/OpenAI/Claude 及 WorkBuddy 本地桥间配置切换",
+    "写操作按只读/确认执行/会话放开/完全放开分级管控，SQL 记录 JSONL 结构化审计日志，支持按类型/来源/连接/时间筛选查询",
+    "包含数据库控制台（查询窗口、结果网格编辑、CSV 导出、KPI 诊断页）、SSH 多标签终端、大文件文本编辑器与 Oracle AWR 文件脱敏工具"
+   ],
+   "use_cases": [
+    "DBA 日常巡检、SQL 性能诊断、变更评审与建表索引设计（内置 5 个 Markdown 技能指令）",
+    "OceanBase 经 OCP REST 接口、Oracle 经 v$ 视图的多集群总览与监控",
+    "大日志文件查看编辑、AWR 报告本地脱敏、多服务器 SSH 终端与 SFTP 传输"
+   ]
+  },
+  "sha": "37ecf1d622fc",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58d57218b7c3": {
+  "identity": {
+   "one_liner": "基于Gemini Vision图像分析 diagnose 作物病虫害的B2B/B2C智能农场平台",
+   "review": "farmpick是一个作物病虫害诊断管理平台：用户上传作物生长照片，由Gemini Vision返回病害名、置信度、严重度与防治方法，并按地区、作物提供发生趋势图表与企业需求分析，附带病虫害图鉴、农场诊断历史（MyFarm）、AI咨询聊天及管理员控制台。面向农户、企业人员与运营管理员四类角色。技术栈为React/FastAPI/TiDB/Docker；未配置Gemini密钥或数据库时以Mock层运行全部功能。",
+   "highlights": [
+    "上传生长照片，Gemini Vision输出病害名、置信度、严重度、症状、原因、防治与相似病虫害的结构化JSON；密钥缺失时回退到基于图鉴数据库的Mock，返回相同结构并以mock标志标注",
+    "提供病虫害图鉴（类型/作物/关键词过滤）、Recharts发生趋势图表、农场CRUD与诊断历史时间线、Markdown AI咨询、双层权限体系（前端API层+后端readonly_guard中间件）、基于Admin Secret Key的管理员登录",
+    "支持Docker Compose一键运行；提供 farmer@farmpick.kr / Farm1234! 等测试账号与在线演示地址（Render、Netlify、/docs API文档）"
+   ],
+   "use_cases": [
+    "非专业农户需要从照片初步识别病虫害并获取防治指引",
+    "需要按地区、作物查看病虫害发生趋势与企业需求图表的场景",
+    "教学演示或评审环境：无外部API密钥时以Mock模式完整运行全部功能"
+   ]
+  },
+  "sha": "58d57218b7c3",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

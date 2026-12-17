@@ -3784,5 +3784,113 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a78484852e08": {
+  "identity": {
+   "one_liner": "面向宠物主与专业人士的社交网络加市场原型，基于 React 与 Laravel 构建。",
+   "review": "YaZoo 是源自摩洛哥的创业原型项目，包含宠物社交社区（动态、Stories、Reels、消息）与兽医服务预约、商品市场三大板块。技术栈为 React 19/Vite 前端、Laravel 12 API、MySQL 兼容数据库及 Expo Android 移动端，支持法/阿/英三语、RTL 和深浅色模式，提供 Docker Compose 一键部署。README 明确说明其处于试点筹备阶段，无真实交易、支付或公司注册信息，兽医活动暂被排除。",
+   "highlights": [
+    "提供社交社区功能：Feed、图文/视频帖子、Stories、Reels、点赞、评论、关注、社区与私信",
+    "宠物主可浏览兽医公开名录、预约挂号；专业人士可发布服务/商品/动物列表并管理档期",
+    "支持法语、阿拉伯语（含 RTL）、英语三语，以及深浅色模式和 Reduce Motion"
+   ],
+   "use_cases": [
+    "孵化/试点阶段的动物社区与服务市场产品原型验证",
+    "宠物主与兽医专业人士之间的展示、预约与消息沟通场景",
+    "需要三语（含阿拉伯语 RTL）支持的 Web 与 Android 移动端应用开发参考"
+   ]
+  },
+  "sha": "a78484852e08",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf3535287964": {
+  "identity": {
+   "one_liner": "Go 版达梦数据库驱动与 GORM V2 方言的接入辅助库",
+   "review": "dmhelper 是一个帮助 Go 项目接入达梦数据库的辅助库，基于达梦官方 Go 驱动（版本 8.1.4.200）封装连接参数配置等功能，并适配 GORM V2 方言。它不包含官方驱动源码，使用者须自行从达梦官网下载并放置到项目 third_party/dm 目录，再通过 go mod replace 或 go.work 引入。适用于使用达梦数据库的 Go/GORM 项目。",
+   "highlights": [
+    "提供 dmh.NewConnInfo 等接口用于设置达梦数据库连接参数（host:port 列表、用户名/密码）",
+    "支持 GORM V2 方言，可配合 gorm.io 的 ORM 使用",
+    "提供基于 go mod replace 或 go.work 的官方驱动源码本地接入方式，附 /examples 示例"
+   ],
+   "use_cases": [
+    "Go 项目需要通过达梦官方驱动连接达梦数据库",
+    "使用 GORM V2 的项目需要达梦数据库方言支持",
+    "团队或 CI 环境需要在同一路径统一准备指定版本的达梦驱动源码"
+   ]
+  },
+  "sha": "cf3535287964",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45fb8eed90e3": {
+  "identity": {
+   "one_liner": "Harness IaCM 教程：通过 Ansible Playbook 经 SSH 配置 Linux Pod",
+   "review": "该仓库是一份 Harness IaCM 配置管理教程（Tidbit），演示用 Ansible Playbook 对运行于 Kubernetes 的 Linux Pod 执行 SSH 配置。内容包含目标 Pod 与 ED25519 密钥的本地供给脚本、静态 inventory 创建、Git 托管 Playbook 注册，以及包含 IACMAnsiblePlugin 步骤的 pipeline YAML。读者需具备启用 IaCM 的 Harness 账号、Kubernetes 集群与 Harness Delegate；Playbook 使用 raw 模块故目标容器无需 Python，SSH 主机密钥采用 accept-new 策略，仅适用于一次性实验环境。",
+   "highlights": [
+    "提供 scripts/provision-target.sh 脚本，本地创建启用 SSH 的 Pod 与 ClusterIP 服务并生成 ED25519 密钥对",
+    "通过 Harness inventory、Git 托管 Playbook 与 IACMAnsiblePlugin 流水线步骤组合执行 Ansible 配置",
+    "SSH 私钥以 Harness File secret 存储，经 inventory 变量引用；Playbook 使用 ansible.builtin.raw，目标容器无需 Python"
+   ],
+   "use_cases": [
+    "在无云账号、无 Terraform workspace 的条件下学习 Harness IaCM 与 Ansible 集成流程",
+    "平台团队将存于 Git 的 Ansible 自动化经流水线统一配置 Linux 主机",
+    "将同一 Harness 模式适配到既有 Linux 机器，或与 Terraform/OpenTofu 供给流程组合使用"
+   ]
+  },
+  "sha": "45fb8eed90e3",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38deb2cfda90": {
+  "identity": {
+   "one_liner": "基于 Flask 与 MySQL 的学生任务与考勤管理后端应用",
+   "review": "Student Task Manager 是一个用 Python Flask 和 MySQL 构建的后端 Web 应用，用于管理学生档案、记录考勤、分配任务并跟踪提交与成绩。项目包含学生 CRUD、考勤、任务分配、报表和登录认证等模块，README 未提供安装运行说明，需自行配置数据库。该项目面向 IT 学生在职培训（OJT）计划开发，同时用于演示 SQL 查询、JOIN、Flask 路由与会话管理等概念。",
+   "highlights": [
+    "提供学生、考勤、任务、任务分配、报表与认证六个功能模块",
+    "登录认证与仪表盘分析，报表基于 SQL 的 JOIN、GROUP BY 与聚合函数实现",
+    "前端使用 Bootstrap、jQuery 和 DataTables"
+   ],
+   "use_cases": [
+    "IT 学生在职培训（OJT）项目中作为后端开发学习实践",
+    "培训机构或教师用于记录学生考勤、分配任务和查看成绩报表",
+    "作为学习 Flask 路由、会话管理和 SQL 查询概念的参考代码库"
+   ]
+  },
+  "sha": "38deb2cfda90",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef60a3128f11": {
+  "identity": {
+   "one_liner": "Superset 6.1.0 与 PolarDB-X 的独立数据挂载部署手册",
+   "review": "该仓库提供一份部署手册，内容为在独立数据挂载方式下部署 Superset 6.1.0 并接入 PolarDB-X。面向需要在生产或测试环境中搭建 BI 平台并连接 PolarDB-X 数据库的运维与数据人员。README 可见内容仅包含标题与副标题，具体部署步骤、依赖与环境要求需查阅手册正文。",
+   "highlights": [
+    "提供 Superset 6.1.0 与 PolarDB-X 的部署流程文档",
+    "采用独立数据挂载方式组织部署结构"
+   ],
+   "use_cases": [
+    "搭建连接 PolarDB-X 的 Superset 数据分析环境",
+    "需要在独立数据挂载模式下部署 Superset 6.1.0 的运维场景"
+   ]
+  },
+  "sha": "ef60a3128f11",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

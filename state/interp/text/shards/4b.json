@@ -3373,5 +3373,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec625150cda2": {
+  "identity": {
+   "one_liner": "监听 Node 异常状况并执行污点、驱逐与缓解 Job 的 Kubernetes 控制器",
+   "review": "该控制器监听 Node Problem Detector 等来源报告的节点状况，按配置依次执行污点、pre-mitigation Job、驱逐（尊重 PodDisruptionBudgets）和缓解 Job。默认不监听任何状况，需在 app.config.conditions 中配置；控制器本身无云凭证，需通过 ServiceAccount RBAC 或云身份绑定授权。提供 enabled 开关、dry-run、全局冷却与排除列表等安全机制，通过 Helm chart 安装。",
+   "highlights": [
+    "支持配置监听的 Node conditions 及各自的处理步骤，可为每项关闭污点、驱逐或 Job",
+    "提供 dry-run、enabled 开关、15 分钟默认全局冷却、for 持续失败等待与节点/命名空间排除等安全机制",
+    "通过 Helm OCI chart 安装，附带 AWS、GCP、Azure 的云实例终止示例"
+   ],
+   "use_cases": [
+    "配合 Node Problem Detector 自动处理异常节点：污点、驱逐并执行诊断或实例终止 Job",
+    "在不中断工作负载前先采集诊断信息的节点缓解流程",
+    "通过手动注解对指定节点执行缓解操作"
+   ]
+  },
+  "sha": "ec625150cda2",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45b66751278e": {
+  "identity": {
+   "one_liner": "基于 Next.js、Prisma 与 MySQL 的农牧场所数据管理全栈系统",
+   "review": "SIGA 是巴西联邦大杜拉多大学数据库课程项目，用于对农牧 establishments、生产者、市镇及法定条件做关系化管理。数据库含 9 张规范化至 3FN 的表，使用代理主键、ENUM 与级联删除规则，通过 API Routes 实现 4 表关联的完整 CRUD。本地运行需 Node.js 18+、MySQL 8.0 并先执行 database/script.sql，无登录认证机制。",
+   "highlights": [
+    "实现涉及 ESTABELECIMENTO_AGROPECUARIO、MUNICIPIO、CONDICAO_LEGAL_PRODUTOR、PRODUTOR 四张关联表的完整 CRUD API",
+    "数据库模型包含 9 张规范化至第三范式（3FN）的表，含 ENUM 域、二级索引及 ON DELETE CASCADE/RESTRICT 完整性规则",
+    "提供查询汇总指标（ establishments 总数、总面积、市镇数）与按名称或市镇的动态过滤"
+   ],
+   "use_cases": [
+    "课程场景下演示关系型数据库设计与规范化实践",
+    "对农村 establishments、生产者、市镇、法定条件数据进行录入与关联查询",
+    "参照 /database 目录中的 SQL 脚本搭建本地 MySQL 环境复现系统"
+   ]
+  },
+  "sha": "45b66751278e",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

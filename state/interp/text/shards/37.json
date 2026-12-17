@@ -3605,5 +3605,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eb1945c2d145": {
+  "identity": {
+   "one_liner": "基于 gRPC 扩展的 TiKV PHP 客户端，提供 RawKV 与 TxnKV 两套 API",
+   "review": "该库为 PHP 8.2+ 提供 TiKV 客户端，通过 PECL ext-grpc（≥1.57）以 gRPC 通信，支持 RawKV 的 CRUD、批量操作、扫描、TTL、原子操作与 TLS，以及 TxnKV 事务（乐观/悲观模式）。包未发布至 Packagist，需在 composer.json 中配置仓库地址后引入，当前版本为 v0.15.0，处于 pre-1.0 阶段，0.x 的次版本升级可能包含破坏性变更。",
+   "highlights": [
+    "提供 RawKV（CRUD、批量、扫描、TTL、compareAndSwap、checksum）与 TxnKV（乐观/悲观事务、异步提交等选项）两类客户端接口",
+    "依赖 PECL ext-grpc ≥1.57，Composer 在安装时校验该扩展，缺失则拒绝安装",
+    "公开 API 覆盖客户端入口、事务句柄、结果 DTO、异常体系及 Observability 指标与追踪接口；生成的 protobuf/gRPC 类不属稳定性承诺"
+   ],
+   "use_cases": [
+    "在 PHP 8.2+ 环境中读写部署的 TiKV 集群（RawKV 键值操作或 TxnKV 事务）",
+    "需要为 TiKV 客户端接入 Prometheus 指标或自定义追踪回调的可观测性场景",
+    "需要 RawKV TTL（集群需启用 enable-ttl）或 compareAndSwap 等原子操作的应用"
+   ]
+  },
+  "sha": "eb1945c2d145",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

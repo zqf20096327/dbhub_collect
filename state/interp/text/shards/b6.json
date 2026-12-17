@@ -3606,5 +3606,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ac5678487047": {
+  "identity": {
+   "one_liner": "基于 TiProxy 精简分支的单机 TiDB A/B 性能基准测试代理与统计框架",
+   "review": "该项目在单台工作站上运行完整的 1 PD + 1 TiKV + 2 TiDB（A/B）拓扑，通过 MySQL 协议层透明交错转发 A/B 流量，使 sysbench、go-tpc、YCSB 等基准测试无需修改即可运行。核心机制包括 cgroups v2 CPU/内存隔离、tmpfs 存储、微epoch时间复用路由、perf_event_open 硬件计数器采集，以及针对右偏延迟分布的配对统计推断管线。面向需要在非平稳噪声环境下比较 TiDB 版本或配置差异的开发者；需 Linux 环境及 cgroups v2 支持。",
+   "highlights": [
+    "在 MySQL wire protocol 层透明交错 A/B 流量，现有基准测试工具无需修改即可运行",
+    "提供 benchproxy serve/analyze/gencert/calibrate-aa 子命令，输出 JSONL 数据及 Markdown/JSON 报告",
+    "通过可逆 cgroups v2 隔离、tmpfs 存储、随机化微epoch时间复用与同步 perf_event_open 硬件计数器采集数据"
+   ],
+   "use_cases": [
+    "在同一台噪声较大的工作站上比较两个 TiDB 版本或配置的亚微秒级性能差异",
+    "在提交代码改动前对 TiDB 内部开关进行 A/A 校准与假阳性率测量",
+    "对已记录的运行结果目录执行离线统计分析并生成报告"
+   ]
+  },
+  "sha": "ac5678487047",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

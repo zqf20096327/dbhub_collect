@@ -3455,5 +3455,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5647c6731ba5": {
+  "identity": {
+   "one_liner": "OpenEverest 的 TiDB 提供者，将 Instance 资源翻译为 TiDB Operator v2 资源",
+   "review": "openeverest/provider-tidb 是 OpenEverest 生态中面向 TiDB 的 provider：它监听 providerRef 为 tidb 的 Instance 自定义资源，生成共享 Cluster 及 PD/TiKV/TiDB 等组件组资源，Pod 生命周期全部委托给打包的 TiDB Operator v2，并将健康状态与 MySQL 连接端点回写到 Instance.status。支持扩缩容、版本升级、TLS、备份与时间点恢复等能力。使用前需在集群中安装 OpenEverest 核心，目前处于 Pre-alpha 阶段，不适用于生产环境。",
+   "highlights": [
+    "将统一的 Instance 自定义资源转换为 TiDB Operator v2 的 PDGroup、TiKVGroup、TiDBGroup 等原生资源，自身不直接管理 Pod",
+    "通过 Instance API 提供水平/垂直扩缩容、版本升级（按 PD→TiFlash→TiKV→TiDB 顺序滚动）、mTLS、监控指标外发等能力",
+    "支持按 cron 计划的备份、保留策略及基于连续日志备份的时间点恢复到新 Instance"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上以统一的 OpenEverest Instance API 部署和管理 TiDB 集群（PD+TiKV+TiDB，可选 TiFlash、TiProxy）",
+    "需要对 S3 兼容存储进行全量备份、计划备份或时间点恢复的场景",
+    "需要可选 TiFlash 列存副本支持 HTAP 分析查询，或 TiProxy 连接代理维持会话的场景"
+   ]
+  },
+  "sha": "5647c6731ba5",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ef7f33ca10a": {
+  "identity": {
+   "one_liner": "自托管单二进制 Go 平台，集 CMDB、依赖拓扑与受治理的六引擎只读查询工作台于一体。",
+   "review": "ControlHub 是一个自托管 Go 平台（v1.0.0 起），提供 CMDB 资产与依赖拓扑、变更审批，以及对 MySQL、TiDB、PostgreSQL、ClickHouse、Redis、MongoDB 的受治理只读查询和审计。以单一静态二进制交付，内嵌 React 控制台与 Goose 迁移，生产环境不含 Node.js 运行时，凭据经 AES-256-GCM 加密保管，支持 Compose、Helm、systemd 三种部署方式。",
+   "highlights": [
+    "支持 MySQL、TiDB、PostgreSQL、ClickHouse、Redis、MongoDB 六类引擎的受治理只读查询、Explain 与列级脱敏",
+    "提供 AES-256-GCM 凭据保管库，支持零重启密钥轮换，明文 DSN 不返回、不入审计",
+    "内嵌 Vite + React 19 控制台与 Goose 迁移，单个纯 Go 静态二进制即可运行"
+   ],
+   "use_cases": [
+    "需要集中管理多类数据库只读查询权限、审计与临时访问审批的团队",
+    "构建和维护 CMDB 服务目录、依赖拓扑与变更审批流程",
+    "通过 MCP 服务器或本地代理桥接，为 AI 编码代理提供受治理的只读数据访问"
+   ]
+  },
+  "sha": "2ef7f33ca10a",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

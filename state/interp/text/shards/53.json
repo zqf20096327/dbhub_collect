@@ -3820,5 +3820,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eac31d846016": {
+  "identity": {
+   "one_liner": "自托管日志与分布式追踪平台，基于 MySQL/Redis/S3 存储",
+   "review": "goLogs 是面向 Go、Java、Python 服务的自托管日志与分布式追踪平台，存储层仅使用 MySQL/GoldenDB、Redis 和 S3 兼容对象存储。冷数据打包为 .glseg 列式段存于 S3，WARN 及以上日志和采样 span 写入按日分表的热表实现秒级检索。提供内嵌 React Web 控制台、各语言 SDK 及 OTLP/HTTP 接入端点，支持 Docker Compose 一键启动或源码构建。",
+   "highlights": [
+    "存储仅依赖 MySQL/GoldenDB、Redis 7 与 S3 兼容对象存储，单节点可用本地目录替代 S3",
+    "冷热分层：热表（默认保留 15 天）支持 WARN+ 日志秒级检索，冷段存 S3（默认保留 180 天）承载全量日志与 span",
+    "Collector 原生接收 OTLP/HTTP（/v1/logs、/v1/traces），传播 W3C traceparent/tracestate，日志自动携带 trace_id"
+   ],
+   "use_cases": [
+    "希望基于 MySQL/Redis/S3 等常规基础设施搭建自托管日志与链路追踪系统",
+    "混合部署 Go、Java（Spring Boot 2/3、Logback/Log4j）、Python（Flask/Django/FastAPI）服务并统一采集日志与 trace",
+    "通过 OTel Agent 等零代码 OTLP/HTTP 方式接入现有服务的可观测性数据"
+   ]
+  },
+  "sha": "eac31d846016",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

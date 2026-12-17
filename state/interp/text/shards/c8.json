@@ -3626,5 +3626,114 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4064e72429a6": {
+  "identity": {
+   "one_liner": "多数据库 CLI 与 MCP 服务器，支持 SQL 执行、跨库表对比与合成数据生成",
+   "review": "hepta_dbcli 是一个数据库客户端 CLI 与 MCP 服务器，支持 MySQL、PolarDB-X、Oracle、GaussDB 和 DuckDB（DuckDB 为可选特性）。提供一次性 SQL 执行、交互式 REPL、按方言只读的 MCP 模式、三层写入控制（破坏性 DDL 始终拒绝）、跨库表数据对比（delta-diff）及基于统计模型的合成数据生成。适用于需要在 AI 工具中安全接入多数据库的开发者。",
+   "highlights": [
+    "提供 MCP 服务器模式（stdio），按方言强制只读前缀白名单，CLI 数据变更需 --allow-write，破坏性 DDL 始终拒绝",
+    "支持跨数据库表对比（hashdiff/joindiff/bucketdiff/iblt/keyeddiff），CLI 与 MCP 均可用",
+    "密码自动迁移至 macOS Keychain / Linux Secret Service，所有执行语句写入独立 JSONL 审计日志"
+   ],
+   "use_cases": [
+    "将数据库接入 Claude、Cursor 等 MCP 客户端进行只读查询",
+    "跨两个数据库连接对比表数据差异",
+    "从真实表训练统计模型生成保持外键完整性的模拟数据"
+   ]
+  },
+  "sha": "4064e72429a6",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb15c352bc7f": {
+  "identity": {
+   "one_liner": "面向 Gladys Assistant 的 Tidbyt 像素显示屏外部集成插件",
+   "review": "该项目是基于 Gladys Assistant 官方集成 SDK（@gladysassistant/integration-sdk ^0.16.1）和 JavaScript 模板构建的外部集成，用于连接 Tidbyt 像素显示屏。用户可在 Gladys 的外部集成商店中直接安装。README 明确标注项目处于开发中状态，进度通过 issues 跟踪。Docker 镜像 ghcr.io/gboulvin/gladys-tidbyt 由 Release 工作流发布，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "基于官方 SDK @gladysassistant/integration-sdk（^0.16.1）与官方 JavaScript 模板构建",
+    "提供英/法/德/西多语言用户文档，可通过 GitHub Codespaces 在浏览器中开发",
+    "提供 npm install/test/lint/format:check 脚本，Release 工作流发布 Docker 镜像至 ghcr.io"
+   ],
+   "use_cases": [
+    "已在运行 Gladys Assistant 并希望接入 Tidbyt 像素显示屏的用户",
+    "基于官方模板进行 Gladys 外部集成开发的贡献者"
+   ]
+  },
+  "sha": "cb15c352bc7f",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d6f4185c1b5": {
+  "identity": {
+   "one_liner": "基于 Terraform 与 Ansible 在多云、虚拟机和 Docker 上部署 MongoDB 环境的工具，附带 Web UI",
+   "review": "psmdb-sandbox 是 Percona 提供的环境部署工具，用于在 AWS、GCP、Azure、CHAOS、Docker 及本地 Libvirt/KVM 上创建副本集或分片集群。发布包内置 Web UI 二进制及 Terraform、Ansible 文件，无需 Go 工具链；云目标需配置凭证与 SSH，Libvirt 目标需手动运行 Ansible。支持 MongoDB Community 与 Enterprise 包选项，功能可用性取决于部署目标与版本。",
+   "highlights": [
+    "支持副本集、分片集群及单环境多拓扑，可选集成 PBM 备份、PMM 监控、PCSM 集群同步",
+    "提供 Go 编写的 Web UI 编排 Terraform 与 Ansible，支持部署、停止/重启、销毁及拓扑扩展操作",
+    "支持 TLS、审计日志、LDAP 认证、Vault 加密存储及 plgm 负载生成实验"
+   ],
+   "use_cases": [
+    "在本地 Docker 或 Libvirt/KVM 上快速搭建 MongoDB 副本集或分片集群用于实验",
+    "通过 Terraform 与 Ansible 在 AWS、GCP、Azure 等云上以基础设施即代码方式部署 MongoDB 环境",
+    "搭建包含 PBM 备份、PMM 监控或 ClusterSync 同步的集成测试环境"
+   ]
+  },
+  "sha": "4d6f4185c1b5",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab00de1cdc7f": {
+  "identity": {
+   "one_liner": "面向 Makale 与 Rantepao 地区的多卖家牲畜饲料电商市场，前后端分离架构",
+   "review": "TernakFeed 是一个多卖家饲料交易市场 Web 应用，包含买家、卖家、管理员三种角色，服务于 Makale（Tana Toraja）和 Rantepao（Toraja Utara）两个区域。前端为 React+Vite+Tailwind 的 SPA，后端为 Express.js REST API，数据库使用 MySQL/TiDB Cloud，图片存储使用 Vercel Blob。本地运行需先配置 .env 数据库参数并执行 seed 脚本，仓库提供四种角色的演示账号。",
+   "highlights": [
+    "支持买家、卖家、管理员三种角色：买家可搜索筛选目录、按店铺分开结算、上传付款凭证并评价；卖家可管理店铺资料、商品 CRUD 和发货状态；管理员可审核店铺、管理类目与监控订单",
+    "运费按重量计算，提供自提（Ambil di Toko）、店铺快递 1,500 盾/公斤、本地货运 2,500 盾/公斤三种方式；支付采用每店铺静态银行转账和静态 QRIS 图片",
+    "技术栈为 React (Vite) + Express.js (ESM) + mysql2/promise + JWT 鉴权 + bcryptjs + multer + Vercel Blob，前后端均含 vercel.json 部署配置"
+   ],
+   "use_cases": [
+    "需要为 Makale/Rantepao 两个城市的饲料买家与卖家搭建多店铺交易平台的场景",
+    "学习前后端分离电商应用（React SPA + Express REST API + TiDB Cloud + Vercel Blob）的开发实践",
+    "基于仓库提供的 seed 脚本与演示账号，快速启动并测试三种角色的完整流程"
+   ]
+  },
+  "sha": "ab00de1cdc7f",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ae9e9dd1301": {
+  "identity": {
+   "one_liner": "C++17 单进程关系数据库原型，可沿一条 SQL 读完存储与执行代码",
+   "review": "MiniMaxDB 是一个用 C++17 编写的单进程关系数据库原型，包含 SQL 解析、绑定、计划器、执行算子、缓冲池与磁盘 B+ 树索引。项目附中文代码阅读指引、设计文档与验证记录，主要面向希望从语法树到磁盘页逐层阅读数据库实现的读者。当前不支持事务、崩溃恢复与并发写入，部分中间结果需放入内存。",
+   "highlights": [
+    "支持 CREATE TABLE、INSERT、UPDATE、DELETE、单列 INT B+ 树索引、两表 INNER JOIN、多列排序等 SQL 子集",
+    "提供 --ast、--plan、--stats、--no-opt 等选项，可查看语法树、查询计划及缓存命中统计",
+    "代码按解析、绑定、计划、算子、存储、缓冲池、B+ 树分模块组织，并附设计文档与验证记录"
+   ],
+   "use_cases": [
+    "阅读学习关系数据库从 SQL 解析到磁盘页的完整实现路径",
+    "演示和观察不同查询计划（全表扫描/索引范围）与缓冲池统计差异",
+    "在 Linux 或 WSL 环境中以单机原型运行小型 SQL 脚本与交互查询"
+   ]
+  },
+  "sha": "1ae9e9dd1301",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

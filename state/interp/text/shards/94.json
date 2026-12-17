@@ -3641,5 +3641,91 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bf73159250b3": {
+  "identity": {
+   "one_liner": "面向 MySQL/TiDB/PostgreSQL 的离线 SQL 审计引擎，提供 CLI、HTTP 与 MCP 接口。",
+   "review": "DeltaScope 是用 Go 编写的 SQL 审计工具，对 MySQL、TiDB、PostgreSQL 的 DDL/DML 语句输出 verdict、blocker 与规则 ID 等结构化结果。它可离线运行，也可连接数据库获取元数据；通过 --preset 与 YAML overrides 配置规则，提供 JSON/SARIF/GitHub Actions 等输出格式，并附带 GitHub Actions composite action 与 MCP server。README 注明单次请求 MySQL/TiDB 上限 1024 条语句，离线审计可能返回 coverage.status=unverified。",
+   "highlights": [
+    "支持 --dialect mysql|tidb|postgresql 三种方言的离线审计，也可连接数据库做元数据感知审查",
+    "提供 CLI、HTTP 与 MCP 三种接口，输出格式包含 markdown、json、github-actions、github-summary、sarif、gitlab-codequality",
+    "内置 policy preset 并支持 YAML overrides 覆盖规则；存储过程/触发器等对象仅做静态分析、不执行"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中审计迁移 SQL 文件，用 --fail-on 控制失败阈值并生成 GitHub/GitLab 报告",
+    "将 deltascope-mcp 接入 MCP 客户端，为 AI 工作流提供 SQL 审计能力",
+    "本地离线审查 MySQL/TiDB/PostgreSQL 的 DDL/DML 变更语句"
+   ]
+  },
+  "sha": "bf73159250b3",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4fc8ee4ecf40": {
+  "identity": {
+   "one_liner": "面向 TiDB Cloud 的只读慢 SQL 诊断 Agent Skill 集，输出优化建议报告",
+   "review": "AutoX 是一组用于 TiDB 慢 SQL 分析的 Agent Skill，面向 TiDB Cloud Dedicated 集群使用者。无输入时自动发现可访问集群，按近 24 小时慢查询延迟排序取 Top 10 逐条诊断；仅处理只读 SELECT，对集群只读，不创建绑定或修改索引。建议经本地版本匹配 TiDB 的 EXPLAIN 验证后输出报告。",
+   "highlights": [
+    "对目标集群只读，不创建生产绑定、修改索引或集群配置",
+    "支持零输入默认流程：发现 Dedicated 集群、按 24 小时滚动窗口全局排序并诊断 Top 10 慢查询 digest",
+    "可在本地按目标集群版本构建隔离 TiDB 实例，进行 schema/统计回放与静态 EXPLAIN 计划对比"
+   ],
+   "use_cases": [
+    "TiDB Cloud Dedicated 集群慢查询的批量排查与逐条诊断",
+    "针对特定 cluster_id 或 SQL digest 的聚焦式优化建议生成",
+    "在本地同版本 TiDB 上验证计划形状后，产出供人工评审的只读 SQL 建议"
+   ]
+  },
+  "sha": "4fc8ee4ecf40",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d333741ae8e7": {
+  "identity": {
+   "one_liner": "专为 TiDB 设计的纯 Rust 异步 SQL 工具包，运行于 tokio 与 rustls。",
+   "review": "tisqlx 是一个面向 TiDB 的纯 Rust 异步 SQL 工具包，采用 clean-room 重写方式实现 sqlx 风格的 API，由多个 crate 组成：core 驱动、macros 过程宏、CLI 和独立的 RawKV 客户端。它要求 TiDB 8.5 及以上版本，旧版本服务器在连接时会被拒绝（可用 require-tidb=false 绕过但未测试）。编译期查询检查依赖连接真实 TiDB 或仓库中提交的离线数据，无数据库环境下 cargo test 可通过忽略需要数据库的测试来运行。",
+   "highlights": [
+    "提供 query! 宏编译期查询检查，可对照真实 TiDB 或离线数据",
+    "支持 TiDB 原生事务（悲观/乐观、stale read、写冲突与死锁时整事务自动重试）、迁移 dirty 标记机制、多服务器连接池与批量插入",
+    "通过 #[tisqlx::test] 为每个测试提供一次性数据库，含迁移与 fixtures"
+   ],
+   "use_cases": [
+    "需要编译期 SQL 检查和迁移管理、针对 TiDB 8.5+ 开发 Rust 异步应用",
+    "需要 TiDB 原生事务语义（冲突重试、stale read）或跨多 TiDB 节点分摊连接池的场景",
+    "离线/CI 环境下基于已提交离线数据编译宏，或对 TiKV 进行 RawKV 层读写"
+   ]
+  },
+  "sha": "d333741ae8e7",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2eee63d6e3cf": {
+  "identity": {
+   "one_liner": "基于TiDB与FastAPI的示例项目，演示建库、后端连接与Railway部署",
+   "review": "该项目展示在TiDB上创建数据库、通过FastAPI后端进行连接，并支持前端渲染与Railway平台部署的完整流程。README仅有描述，未提供安装步骤、配置说明与代码结构文档，使用前需自行查阅仓库源码确认依赖与运行方式。",
+   "highlights": [
+    "提供TiDB数据库创建与FastAPI后端连接的实现",
+    "支持部署到Railway平台"
+   ],
+   "use_cases": [
+    "学习TiDB与FastAPI结合的接入流程",
+    "需要在Railway上部署FastAPI与数据库应用的开发者"
+   ]
+  },
+  "sha": "2eee63d6e3cf",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

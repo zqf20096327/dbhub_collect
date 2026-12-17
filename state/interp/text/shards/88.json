@@ -3396,5 +3396,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de5b0161815e": {
+  "identity": {
+   "one_liner": "以 jemalloc 为后端的 Rust 全局分配器实现库",
+   "review": "该项目链接 jemalloc 并提供实现 GlobalAlloc trait 的 Jemalloc 类型，可通过 #[global_allocator] 设为 Rust 程序的全局分配器，替代默认分配后端。生态含 tikv-jemalloc-sys（C 绑定）与 tikv-jemalloc-ctl（mallctl 控制接口封装）。适用于需要在 Rust 程序中更换内存分配器的开发者。限制：示例配置排除了 MSVC 目标环境。",
+   "highlights": [
+    "提供实现 GlobalAlloc trait 的 Jemalloc 类型，可通过 #[global_allocator] 用于整个程序",
+    "通过 alloc_trait feature 支持 core::alloc::Allocator trait（需 Rust 1.100+），可直接用于集合类型",
+    "配套 tikv-jemalloc-ctl 提供 jemalloc mallctl 系列控制与自省 API 的高级封装"
+   ],
+   "use_cases": [
+    "为 Linux/macOS/Windows GNU 目标的 Rust 程序配置 jemalloc 作为全局分配器",
+    "通过 jemalloc-ctl 的 mallctl 接口对程序内存分配行为进行运行时控制与查询",
+    "维护使用旧 jemallocator crate 的项目并迁移至 tikv-xxx 命名版本"
+   ]
+  },
+  "sha": "de5b0161815e",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c43b5cb8fed": {
+  "identity": {
+   "one_liner": "跨数据库模式与数据迁移工具，支持离线生成 DDL/SQL 与在线抽取导入。",
+   "review": "go-owl-migrate 是一个 Go 编写的数据库迁移命令行工具，用于在 Oracle、PostgreSQL、MySQL、GoldenDB、OceanBase、PanWeiDB、OpenGaussDB、SQLite3、DuckDB 等方言间迁移表结构与数据。它既可基于 CSV 元数据离线生成 DDL、SELECT 和 INSERT SQL，也可直连源库抽取元数据、导出数据并端到端迁移，另提供 Web 控制台（serve 命令）。方言支持在编译期通过 build tag 选择，发布版二进制含 ob/og/gdb；SQLite3 与 DuckDB 需本地 CGo 构建。适合需要在国产数据库与主流数据库之间做结构/数据搬迁与比对的工程人员。",
+   "highlights": [
+    "离线模式可从 CSV 元数据生成 DDL、SELECT、INSERT SQL，无需连接数据库；在线模式支持元数据抽取、数据导出（CSV/SQL/XLSX/TSV）与批量导入",
+    "各数据库的元数据查询与字段映射以 YAML profile 形式内置，可通过 profile 命令或 ~/.owl/migrate/profiles 覆盖，Web 控制台支持上传 JDBC jar 并免编译接入新数据库",
+    "提供断点续传、按表错误隔离与继续执行、数据比对与双向同步（owl-migrate diff）、PostgreSQL COPY 快速导入、编码转换（GBK/LATIN1 等转 UTF-8）等迁移控制能力"
+   ],
+   "use_cases": [
+    "在 Oracle/MySQL 与 PostgreSQL、OceanBase、GoldenDB、OpenGaussDB 等数据库之间迁移表结构与数据",
+    "无目标库连接时，先离线生成目标方言 DDL 与 INSERT SQL 供评审或后续执行",
+    "对同族数据库做逐行数据比对与双向校验同步，生成 JSON 迁移报告"
+   ]
+  },
+  "sha": "1c43b5cb8fed",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68059755de59": {
+  "identity": {
+   "one_liner": "基于 Flask 与 MySQL 的药房销售、库存与账单管理系统",
+   "review": "该系统是一个用于管理药房销售、库存与账单的 Web 应用，采用 Flask 后端、MySQL 数据库，前端为 HTML/CSS/JavaScript。它提供 schema.sql 建库脚本，配置经环境变量读取，并附有登录失败锁定机制和离线测试文件。项目由 B.Tech 学生团队开发，定位为学术用途，README 同时给出本地运行及 TiDB Cloud + Vercel 免费部署的完整步骤。",
+   "highlights": [
+    "提供 schema.sql，包含数据表和用于效期页面的 expiry_tracking 视图",
+    "配置通过 DB_HOST、DB_SECRET_KEY 等环境变量读取，代码中不含密钥",
+    "包含离线 pytest 测试文件，覆盖 ID 逻辑、CSRF/价格/请求头安全及登录失败锁定"
+   ],
+   "use_cases": [
+    "药房销售、库存与账单的日常记录管理",
+    "作为 Flask + MySQL 的课程项目或教学示例",
+    "参考其 TiDB Cloud Starter + Vercel 的免费无服务器部署流程"
+   ]
+  },
+  "sha": "68059755de59",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

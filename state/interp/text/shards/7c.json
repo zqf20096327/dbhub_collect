@@ -3428,5 +3428,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "acca87a173eb": {
+  "identity": {
+   "one_liner": "seekdb 的 Go 语言绑定库，通过 libseekdb C API 管理嵌入式 seekdb 服务器。",
+   "review": "seekdb-go 是 OceanBase seekdb 的 Go 绑定包，通过 libseekdb C API 在应用程序内管理嵌入式 seekdb 服务器，提供 Open、ConnectionOptions、Close 接口，SQL 查询由用户自选的 MySQL 协议驱动完成。原生可执行文件与共享库以四个按平台划分的 Go 模块分发，构建时按 build constraints 选择并嵌入目标平台 bundle，首次 Open 时解压到用户缓存目录并加载，不做网络下载。构建需 Go 1.22+、CGO_ENABLED=1 和对应平台 C 编译器；面向需要在 Go 程序中嵌入 seekdb 的开发者。",
+   "highlights": [
+    "提供 Open、ConnectionOptions、Close 接口，SQL 查询支持任意 MySQL 协议驱动，POSIX 平台返回 Unix socket，Windows 默认 TCP 并动态选择端口",
+    "四个平台（macOS arm64、Linux amd64/arm64、Windows amd64）的原生 bundle 以独立版本化的 Go 模块分发，内含预构建 seekdb 可执行文件、libseekdb 共享库及 BUILD-INFO.json 溯源信息，构建时按 build constraints 嵌入所选平台",
+    "CI 在四个平台运行 Open/Close/重开测试及覆盖 prepared statements、Unicode、CRUD、事务提交回滚、向量查询、共享句柄的 SQL 集成检查"
+   ],
+   "use_cases": [
+    "在 Go 应用中嵌入 seekdb 本地数据库，Open 自动创建目录并支持重开已有数据",
+    "需要通过 MySQL 协议驱动执行参数化 SQL、事务和向量查询的嵌入式场景",
+    "面向 macOS 15+/Linux（glibc 2.28+）/Windows 10+ x64 的跨平台 Go 应用打包部署"
+   ]
+  },
+  "sha": "acca87a173eb",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

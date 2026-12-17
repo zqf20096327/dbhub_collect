@@ -3442,5 +3442,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "58c56ddea8d3": {
+  "identity": {
+   "one_liner": "基于 openGauss 的教务选课 Web 系统，FastAPI + Docker Compose 部署",
+   "review": "这是一个运行于 openGauss 5.0.0 的高校教务选课系统，面向学生、教师、管理员三类角色，支持选退课、成绩录入与数据看板。后端为 FastAPI + psycopg2，前端采用 Jinja2 服务端渲染。选课容量、时间冲突等约束由数据库触发器保证；因 psycopg2 仅支持 md5 认证，compose 中需设置 md5 认证方式。通过 Docker Compose 一条命令部署，含 12 个环境变量配置与 20 项冒烟测试。",
+   "highlights": [
+    "使用触发器 trg_takes_before_insert 在数据库层校验课程容量、上课时间冲突与成绩状态，复合主键与唯一约束防止重复选课",
+    "包含 11 张表、3 个统计视图、2 个函数、1 个触发器与 5 个索引，fn_grade_point 实现成绩到 4.0 制绩点的换算",
+    "通过 Docker Compose 部署，配置经环境变量注入，附带 20 项端到端冒烟测试脚本与运维命令说明"
+   ],
+   "use_cases": [
+    "数据库系统课程实验或教学中演示 openGauss 与 Web 应用的集成部署",
+    "需要触发器、视图、函数等数据库对象示例的场景",
+    "以学生/教师/管理员三角色流程演示选课与成绩管理的环境"
+   ]
+  },
+  "sha": "58c56ddea8d3",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f131400f33d8": {
+  "identity": {
+   "one_liner": "GORM 插件，让 BATCH DML 在 PrepareStmt 下走文本协议以绕开 TiDB 1295 错误",
+   "review": "该插件解决开启 GORM PrepareStmt 后 TiDB 预编译 BATCH DELETE 报 1295 错误的问题：单条 BATCH 语句改走文本协议，普通 SQL 仍预编译复用。适用于已使用 GORM 与 TiDB 且需保留 PrepareStmt 的 Go 项目，接入时保留 PrepareStmt 并在 DSN 加 interpolateParams=true，注册插件后 db.Exec 调用无需修改。需注意在 autocommit、事务外执行 BATCH，出错时部分批次可能已提交且插件不会自动重试。",
+   "highlights": [
+    "注册插件后单条 BATCH 语句走文本协议，普通 SQL 继续预编译并复用",
+    "演示脚本在 Linux amd64 上下载并启动临时 TiDB 8.5.4，退出时自动清理",
+    "接入已有项目仅需 go get 后初始化时注册一次插件，原有 db.Exec 调用无需修改"
+   ],
+   "use_cases": [
+    "在 GORM 开启 PrepareStmt 的 Go 项目中执行 TiDB 的 BATCH DELETE / BATCH DML",
+    "复现与验证 TiDB 错误 1295 在预编译 BATCH 场景下的行为",
+    "评估插件的识别逻辑与性能表现"
+   ]
+  },
+  "sha": "f131400f33d8",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3407,5 +3407,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "39d62dec1a9a": {
+  "identity": {
+   "one_liner": "基于 Django 与 TiDB Cloud 的武术课管理应用，实现 CRUD、登录与会话",
+   "review": "这是一个用于管理中国武术学院课程（武术、太极、散打、体能训练）的 Django Web 应用，供学院前台与教练使用，访客可无需登录查看课表。核心机制为 Clase 主表的增删改查、@login_required 权限控制、基于 request.session 的最近操作历史，以及通过 django_tidb 引擎连接 TiDB Cloud；密码为 xxxx 时自动回退到 SQLite。",
+   "highlights": [
+    "提供课程列表、创建、编辑、删除等页面，列表支持关键词搜索与按学科筛选，创建/编辑共用一个 ModelForm 并校验报名人数不超过名额",
+    "使用 @login_required 保护写操作，POST 表单包含 CSRF token，登录/登出采用 Django LoginView/LogoutView，密码以哈希存储",
+    "通过 django_tidb 引擎以 TLS 加密连接 TiDB Cloud（PyMySQL 作为 MySQLdb 替代），未配置密码时自动切换为 SQLite 运行"
+   ],
+   "use_cases": [
+    "学院前台和教练发布课程并更新名额，访客免登录查看课表",
+    "Django 后端课程作业或教学演示：CRUD、认证、会话历史与云数据库接入的完整示例",
+    "需要在有/无 TiDB Cloud 凭据两种环境下运行的项目评审场景"
+   ]
+  },
+  "sha": "39d62dec1a9a",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4ecd3c0510d3": {
+  "identity": {
+   "one_liner": "基于线性回归与FastAPI的佩塔提克瓦明日最高气温预测服务",
+   "review": "该项目用线性回归模型，根据佩塔提克瓦当日的气温、湿度、风速、气压及季节特征预测明日最高气温。训练数据来自Open-Meteo的2017–2023年再分析资料，测试集为2024–2025年（MAE 1.65°、R² 0.85），并用2026年333天数据验证。模型通过FastAPI服务暴露/predict接口，附带希伯来语网页；仅覆盖该城市，无法预测剧烈天气突变。",
+   "highlights": [
+    "线性回归模型基于当日四项气象数据与日期计算的季节特征预测明日最高气温，训练数据为2017–2023年共3286天Open-Meteo再分析资料",
+    "提供FastAPI服务器，包含GET /predict、/today、/docs接口，参数带范围校验（如气温0–50°C），非法输入返回422错误",
+    "附希伯来语网页前端，可自动获取当日Open-Meteo数据并提交预测，另含train.ipynb/test.ipynb用于重新训练和测试"
+   ],
+   "use_cases": [
+    "需要通过HTTP API获取佩塔提克瓦次日最高气温预测值的场景",
+    "学习时间序列划分训练/测试、MAE与R²指标计算流程的实践参考",
+    "将Scikit-learn训练的模型（model.pkl）与FastAPI服务集成的示例项目"
+   ]
+  },
+  "sha": "4ecd3c0510d3",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "012acfe2cf00": {
+  "identity": {
+   "one_liner": "基于 TiDB SQL 视图与向量检索的终端 RAG 原型",
+   "review": "这是一个 Python 编写的 RAG 学习项目：用 schema.sql 在 TiDB Cloud 建 9 张电商表，通过 4 个多表 JOIN 视图以 BAAI/bge-m3 生成 1024 维向量并存入 documents 表；chat_bot.py 在终端接收问题，先对 ORD-/SKU-/CUST- 编码做精确查询，再用 vec_cosine_distance 向量检索补齐上下文，交由本地 Ollama（默认 llama3:latest）生成回答。适合想学习关系型数据与向量检索结合的开发者，需自备 TiDB Cloud 与本地 Ollama 环境。",
+   "highlights": [
+    "支持将 4 个多表 JOIN SQL 视图批量嵌入为 1024 维向量，并按 doc_id 与 source_view 记录来源、清理过期记录",
+    "chat_bot.py 结合编码精确查找（ORD-/SKU-/CUST-）与 TiDB vec_cosine_distance 向量检索两路取上下文",
+    "提供确定性示例数据（6 个月 200 笔交易、120 条评价），通过环境变量可配置模型、host 与 top_k"
+   ],
+   "use_cases": [
+    "学习 SQL 关系表与向量检索结合的 RAG 流水线搭建",
+    "在终端查询电商订单、库存、销售汇总、客户历史等结构化数据",
+    "基于自建 TiDB Cloud 与本地 Ollama 搭建离线问答原型"
+   ]
+  },
+  "sha": "012acfe2cf00",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f0e65e590a4": {
+  "identity": {
+   "one_liner": "基于 Spring Boot MVC 的动物领养登记管理系统",
+   "review": "Amigo de Patas 是巴西圣保罗天主教大学（PUC-SP）计算机科学课程的社会实践项目，提供动物领养目录展示、按物种/性别/体型/年龄筛选，以及无需注册账号的领养登记流程。技术上采用 Java 21 + Spring Boot 的服务端渲染 MVC 架构，持久层使用 Spring JdbcTemplate 和 MySQL（线上部署使用兼容 MySQL 协议的 TiDB Cloud），管理区域由 Spring Security 与 BCrypt 保护。项目明确声明仅为学术演示版本，不处理真实领养事务，建议测试时仅使用虚构数据。",
+   "highlights": [
+    "按名称搜索并按物种、性别、体型、最大年龄筛选动物目录，领养后自动更新动物状态",
+    "领养记录采用事务处理，领养登记与动物状态更新在同一事务中完成，CPF 字段在数据库层有唯一性约束",
+    "使用参数化查询和环境变量配置凭据，提供 Docker 多阶段构建的 Dockerfile"
+   ],
+   "use_cases": [
+    "作为 Java Spring Boot + MVC + JdbcTemplate 的数据库课程教学参考项目",
+    "学习 Docker 多阶段构建、环境变量配置与云数据库（TiDB Cloud）部署流程的实践案例",
+    "需要动物领养类 Web 系统原型时，可基于其数据模型（动物/领养人/领养三实体关系）进行演示或二次开发"
+   ]
+  },
+  "sha": "9f0e65e590a4",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

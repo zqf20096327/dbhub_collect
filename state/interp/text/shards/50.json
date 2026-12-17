@@ -3740,5 +3740,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1614c6ca1f79": {
+  "identity": {
+   "one_liner": "将 Tidbyt 64×32 LED 屏变为 Claude Code、Codex 与 DSH 编码代理的实时状态显示屏。",
+   "review": "该项目通过守护进程将 Tidbyt LED 屏用作编码代理的实时状态屏：代理侧 hook 每次以 1 秒超时 POST 事件，守护进程渲染 16 帧 WebP 推送至设备循环播放，仅在状态变化时推送。适用于使用 Claude Code、Codex 或 DSH 并持有 Tidbyt 设备的开发者；hub 仅支持 macOS（launchd），客户端可为任意机器。",
+   "highlights": [
+    "支持 Claude Code（hooks）、Codex（session rollouts）和 DeepSeek Harness（host 插件）三种代理事件来源，多台客户端可经 LAN 上报至一台 hub",
+    "显示 IDLE/THINK/TOOL/TOKENS/DONE/NEEDS OK 等状态画面，并展示 token 用量、成本及 5 小时/周配额条或 DeepSeek 余额",
+    "提供无设备预览模式、渲染所有画面的 contact sheet、HTTP API（/state、/ping 等）及端到端测试脚本"
+   ],
+   "use_cases": [
+    "在桌面 LED 屏上查看多个代理的状态、token 消耗和配额，无需紧盯终端",
+    "多台机器上的代理经 LAN 汇总到一台 hub 显示，并以短标签区分来源",
+    "无 Tidbyt 设备时用预览模式渲染 WebP 画面进行开发或测试"
+   ]
+  },
+  "sha": "1614c6ca1f79",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adad9453a898": {
+  "identity": {
+   "one_liner": "PostgreSQL 17/18 与 TiDB Cloud Starter PostgreSQL 兼容模式的行为差异测试报告库",
+   "review": "该仓库用同一套 SQL 和 Java 代码在 PostgreSQL 17.12/18.7 与 TiDB Cloud Starter（PostgreSQL 兼容，public preview）上运行，记录结果不一致之处，共列出 46 项差异并附原始日志与严重度分级。面向评估该兼容层的开发者与运维人员。需注意结果仅针对 2026-12 的单个 preview 构建，后续版本行为可能变化。",
+   "highlights": [
+    "包含 FINDINGS.md 汇总的 46 项差异（按自定严重度 S/A/B/C/D 分级），每项附官方文档引用与原始日志链接",
+    "提供 6 轮测试的并排结果页，覆盖时区处理、隔离级别降级、ENUM 比较、Spring Boot/JDBC 等场景",
+    "结果页由脚本从 results/ 原始日志自动生成并校验，附可复现的 harness 运行器与 Spring/JPA 测试应用"
+   ],
+   "use_cases": [
+    "评估将现有 PostgreSQL 应用迁移到 TiDB Cloud Starter PostgreSQL 兼容模式前的差异排查",
+    "核对 timestamptz、SERIALIZABLE、ENUM 等具体行为在目标数据库上的表现",
+    "借助 results/ 日志与 sql/、java/ 脚本自行复现或扩展兼容性测试"
+   ]
+  },
+  "sha": "adad9453a898",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87f2539d7735": {
+  "identity": {
+   "one_liner": "基于 Vue 3 + Spring Boot + openGauss 三层架构的学生课程成绩管理系统",
+   "review": "该项目是面向数据库系统课程实验的 Web 应用，管理学生、课程与成绩数据。前端 Vue 3 + Element Plus 由 Nginx 托管，后端 Spring Boot 3 分为 Controller/Service/Repository 三层，通过 JDBC 连接虚拟机中的 openGauss（数据库不纳入 Docker Compose）。数据库含三张满足 3NF 的核心表、唯一约束、CHECK 成绩范围约束、级联删除、索引与视图，并提供 Docker 一键部署脚本与 REST API。仅用于课程实验场景。",
+   "highlights": [
+    "数据库层包含三张核心表，设 (student_id, course_id) 唯一约束、成绩 CHECK 约束、外键级联删除、多个索引和两个统计视图",
+    "后端提供约 20 个 REST 接口，统一返回结构，含 /api/health 数据库健康检查与 /api/ping 容器存活探针",
+    "提供 docker compose 一键部署（Nginx 反向代理 /api，前后端同源）及本地开发、IDEA 运行、常见问题排查说明"
+   ],
+   "use_cases": [
+    "数据库系统课程的 openGauss 实验环境练习",
+    "学生学习学生-课程-成绩多对多关系建模与 3NF 设计",
+    "需要三层架构 + Docker 部署的完整 Web 应用示例参考"
+   ]
+  },
+  "sha": "87f2539d7735",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

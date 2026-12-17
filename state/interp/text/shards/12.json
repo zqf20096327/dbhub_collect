@@ -3409,5 +3409,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a3a05aba845b": {
+  "identity": {
+   "one_liner": "基于 JDBC 驱动连接 ClickHouse 的 Tableau 连接器扩展",
+   "review": "这是 ClickHouse 官方提供的 Tableau 连接器（.taco），供 Tableau Desktop、Tableau Server 和 Prep Builder 使用。安装需手动放置 JDBC 驱动 jar 与 taco 文件，支持用户名密码和通过自定义 OAuth 配置的 SSO 登录 ClickHouse Cloud。注意：0.9.7/0.9.8 驱动版本不兼容；UInt64 及以上整型默认以字符串显示，需用 STR() 包装才能做字符串函数运算；Tableau Cloud 不支持其自定义 OAuth 配置。",
+   "highlights": [
+    "提供 Tableau Desktop、Server 与 Prep Builder 的安装流程，以 jar 文件形式分发驱动，无需按平台编译",
+    "支持用户名密码和 OAuth SSO 两种认证模式，SSO 通过组织自注册的 OIDC 应用接入 ClickHouse Cloud",
+    "提供 Initial SQL 会话设置、自定义连接参数、类型映射（typeMappings）与 URL 参数等高级配置项"
+   ],
+   "use_cases": [
+    "在 Tableau Desktop/Server 中以 Live 或 Extract 方式连接 ClickHouse 数据源",
+    "需要通过 Okta、Microsoft Entra ID 等 OIDC 身份提供方单点登录 ClickHouse Cloud 的组织",
+    "分析含 UInt64/Int256 大整型字段的数据（如唯一值计数、作为维度使用）"
+   ]
+  },
+  "sha": "a3a05aba845b",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8dcfc99705d0": {
+  "identity": {
+   "one_liner": "Rust+GPUI 原生终端，集成 SSH/SFTP、数据库、Redis、Docker 与 AI Agent 管控",
+   "review": "ShellAX 是一个基于 Rust 和 GPUI 的跨平台桌面终端工具，面向运维与开发者，在同一窗口内提供 SSH 连接池、双栏 SFTP、12 种数据库客户端（含达梦）、Redis、Docker 管理及 50 个沙箱化 Wasm 工具。它还提供对 Claude Code、Codex 等四款 CLI Agent 的只读会话追踪（上下文占用、配额、令牌吞吐）与 P2P 跨设备连接，通过自托管 Docker 中继服务器或直连 QUIC 使用。Windows 与 macOS 提供安装包，Linux 需源码编译；安装包未经签名公证，首次启动需手动放行。",
+   "highlights": [
+    "支持 12 种数据库（含达梦）、Redis（单机/哨兵/集群）、Docker、端口转发，并内置本地 Database MCP 服务器",
+    "只读集成 Claude Code、Codex、Antigravity、OpenCode 四款 CLI Agent，追踪上下文占用、5h/周配额与令牌速率",
+    "通过 QUIC 直连或自托管 Docker 中继实现 P2P 跨设备操作，提供 headless shellax-daemon；密钥存于 OS 钥匙串并带 SHA-256 审计日志"
+   ],
+   "use_cases": [
+    "在同一应用中管理多台服务器 SSH、SFTP 传输、数据库与 Docker 容器",
+    "按项目分组运行多个并行 AI CLI Agent 并查看上下文与配额状态",
+    "无公网 IP 场景下通过 P2P 或自托管中继远程操作另一台机器的终端与 Agent 会话"
+   ]
+  },
+  "sha": "8dcfc99705d0",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

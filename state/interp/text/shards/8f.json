@@ -3610,5 +3610,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "565efbe04a53": {
+  "identity": {
+   "one_liner": "wal-g 的 Rust 移植版，用于 PostgreSQL WAL 归档与备份恢复",
+   "review": "wal-rus 是 wal-g 的 Rust 移植，面向 PostgreSQL 15 及以上版本的 WAL 归档与备份管理，针对无超售主机调优，采用流式 I/O、不缓冲完整段文件。支持 file/s3/gs 三种存储后端、六种压缩算法及 delta 备份，配置沿用 WALG_*/PG* 环境变量，与 wal-g 的兼容差异见 docs/WALG_COMPAT.md。",
+   "highlights": [
+    "提供 wal-push/wal-fetch/wal-restore、backup-push/fetch/list 等命令及 daemon 模式，配置沿用 wal-g 环境变量",
+    "支持 file、s3、gs 存储后端与 none/zstd/brotli/lz4/lzma/gzip 压缩，cargo feature 可按需裁剪，未构建的编解码器或后端会报错而非静默回退",
+    "附带 pg-walparser 库（no_std + alloc），仅用于解析 WAL 记录"
+   ],
+   "use_cases": [
+    "PostgreSQL 15+ 集群的 WAL 归档、恢复与基础/增量备份管理",
+    "需要与 wal-g 兼容配置迁移的部署场景",
+    "将库集成进 Rust 项目时按 feature 仅启用所需后端与压缩编解码器"
+   ]
+  },
+  "sha": "565efbe04a53",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

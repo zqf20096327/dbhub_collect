@@ -3889,5 +3889,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "48ab71cdb137": {
+  "identity": {
+   "one_liner": "跑在达梦 DM8 上的温州鞋服销售数据仓库，含 ODS→DWD→DWS→ADS 全链路与可视化",
+   "review": "该项目基于达梦 DM8 构建电商销售数仓，涵盖造数、ODS 贴源、DWD 明细宽表、DWS 汇总、ADS 指标四层，配套 FineBI 图表与 FineReport 大屏。数据为 Python 仿真生成的 4 家鞋店约 4.4 万条订单，需本机装有 DM8 方可跑通全链路，仓库附踩坑手册与指标口径表。",
+   "highlights": [
+    "ODS 层全 VARCHAR 贴源不清洗，DWD 层用 LEFT JOIN 关联维度并现算毛利，关联不上的行保留 NULL 以暴露脏数据",
+    "所有灌数脚本先 TRUNCATE 再 INSERT，可重复执行；Python 造数脚本仅用标准库且固定 seed=42 可复现",
+    "ADS 层针对跨月退货补「纯退货月」行，FineReport 大屏的 .fvs 源文件已归档可直接导入复现"
+   ],
+   "use_cases": [
+    "学习达梦 DM8 环境下分层建仓（ODS/DWD/DWS/ADS）的建表、装载与验收流程",
+    "复用其 SQL 模式与踩坑手册排查 ETL 中的锁超时、主键粒度、列顺序等问题",
+    "参考 FineBI/FineReport 连接达梦读取 ADS 层制作看板与大屏的做法"
+   ]
+  },
+  "sha": "48ab71cdb137",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d4c2d0bd87b": {
+  "identity": {
+   "one_liner": "基于 openGauss + FastAPI + Vue3 的镇/村两级基层政务平台，含 AI 助手。",
+   "review": "面向镇/村两级的智慧政务平台，提供档案管理、费用账单、党建就业、通知待办、文件版本、智能检索与数据看板/大屏功能。技术栈为 Vue3 + Element Plus 前端、Python FastAPI 后端、openGauss 数据库，并集成 OpenAI 兼容的在线大模型作为政务助手。整体通过 Docker Compose 部署，包含 openGauss、backend、agent、frontend 四个服务，仓库附带迁移方案、部署运维及验收文档，适合需要在华为全栈环境下落地基层政务系统的团队参考。",
+   "highlights": [
+    "提供 Docker Compose 一键部署（openGauss/backend/agent/frontend），含初始化、备份、健康检查与性能基线脚本",
+    "后端暴露 /api/health、/api/ready、/api/metrics 等健康与 Prometheus 文本格式指标接口",
+    "智能体服务通过 OpenAI 兼容接口调用在线大模型（Agnes AI agnes-3.0-flash），部署于独立 :8000 端口"
+   ],
+   "use_cases": [
+    "镇/村两级基层单位的档案、账单、党建就业与通知待办信息化管理",
+    "在 openGauss/GaussDB 环境下进行政务系统数据库迁移与部署验证",
+    "需要内置 AI 政务助手与数据看板/大屏的基层政务场景"
+   ]
+  },
+  "sha": "0d4c2d0bd87b",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

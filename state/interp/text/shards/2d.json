@@ -3581,5 +3581,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "253feca5ab1b": {
+  "identity": {
+   "one_liner": "Apple Silicon 上的容器化数据实验室，演示 Oracle 到 OceanBase 迁移与 Debezium CDC。",
+   "review": "这是一个配套 Medium 系列文章的本地实验环境，通过 Docker Compose 在 Apple Silicon Mac 上运行 Oracle 19c、OceanBase CE、Kafka 与 Debezium，组成自定义桥接网络 data-lab-net，用于演示零停机数据库迁移与实时 CDC 流程。包含分阶段 runbook：客户端工具安装、Oracle CDC 配置（ARCHIVELOG、LogMiner）、OMS 部署、Debezium 连接器配置，以及 Python 全量迁移脚本和回退反向同步守护进程。运行需 16GB 内存（Docker 分配至少 10GB）、启用 Rosetta 2，并需 Oracle Container Registry 账号。",
+   "highlights": [
+    "通过 docker-compose 编排 Oracle 19c、OceanBase CE、Kafka、Zookeeper 与 Debezium Connect，运行在自定义桥接网络 data-lab_net 并使用静态 IP 固定",
+    "Debezium 自定义镜像内置 Oracle OJDBC 驱动，基于 LogMiner 配置 Oracle Source Connector 和 OceanBase JDBC Sink Connector，支持动态 DDL/DML 复制",
+    "提供 Python 脚本实现 ROWID 分块并行全量迁移、SCN 捕获，以及用于回退的反向同步守护进程"
+   ],
+   "use_cases": [
+    "在本地 Apple Silicon 环境学习或演练 Oracle 到 OceanBase 的迁移与零停机切换流程",
+    "构建基于 Debezium + Kafka 的 Oracle LogMiner 实时变更数据捕获管道测试环境",
+    "配合 Medium 系列文章逐步执行各阶段的实验与验证命令"
+   ]
+  },
+  "sha": "253feca5ab1b",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

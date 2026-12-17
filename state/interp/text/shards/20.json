@@ -3313,5 +3313,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ae609175be6a": {
+  "identity": {
+   "one_liner": "基于 Terraform 在 AWS 三可用区部署 TiDB 测试环境的配置模板，强调无公网入口与 SSM 访问",
+   "review": "该项目是一套 Terraform 配置，用于在 AWS 上拉起 3 可用区的 TiDB/TiUP 测试环境（Amazon Linux 2023 ARM64，Graviton4 m8g 实例）。所有 EC2 无公网 IP、零 0.0.0.0/0 入站规则，Bastion 仅经 SSM 访问且不存任何 SSH 私钥，TiDB 节点仅接受用户本地公钥。需要 Terraform ≥1.5、AWS CLI v2、Session Manager 插件、Python 3 及本地 RSA-4096 密钥。",
+   "highlights": [
+    "三可用区部署 3 个 m8g.4xlarge TiDB 节点，各挂 500 GiB gp3 数据盘（8000 IOPS / 500 MB/s），Bastion 通过 SSH-over-SSM 访问且磁盘上不保存 SSH 私钥",
+    "SSM 登录角色按 aws:userid 与 Owner 标签限定 sts:AssumeRole 和 ssm:StartSession 权限",
+    "terraform apply 前执行本地 ssh-agent 预检脚本；自动生成 connect.sh、connect-grafana.sh、connect-tidash.sh 及 tiup-topology.yaml"
+   ],
+   "use_cases": [
+    "在 AWS 私有子网中搭建带 Grafana、Prometheus、TiDB Dashboard 的 TiDB 测试/评估环境",
+    "通过本地 ssh-agent 转发配合 tiup cluster --ssh=system 部署 TiDB 集群",
+    "经 SSM 端口转发与 SOCKS5 代理访问 VPC 内部的 Grafana、Prometheus 与 TiDB Dashboard"
+   ]
+  },
+  "sha": "ae609175be6a",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

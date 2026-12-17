@@ -35284,5 +35284,751 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "6df4eff4667b+2": {
+  "fn": "374857922/dameng-starrocks-cdc",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "delete",
+    4,
+    6,
+    4,
+    4
+   ],
+   [
+    "equal",
+    6,
+    8,
+    4,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "|功能|使用方式与能力|"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    20,
+    8,
+    18,
+    [
+     "|任务上线与批量启停|任务列表支持批量启停、全量启动排队和逐表进度；「更多操作」提供上线体检、启动预检与目标路由冲突检查，任务编辑时可预览配置变更。|",
+     "|表覆盖与批量配置|「表覆盖检查」可找出未同步和重复覆盖的表，预览新表独立接入；任务编辑器可批量配置目标库、表名前缀与主键。|",
+     "|按表分组与大表隔离|基于源库行数估计给出分组建议，可让大表独立运行。每组单独启停和管理采集状态，达梦与金仓直连采集支持快照批次间隔。|",
+     "|定时对账与单表修复|按全表、主键范围或业务时间比对；支持历史报告、选中差异直接补数、单表重同步和已验证批次续跑。StarRocks 支持可选的 Stream Load 批量补数。|",
+     "|写入死信与结构变化|在任务诊断中检索 JDBC 写入死信，对符合条件的记录按源表当前值重放；表结构历史可查看列增删、类型和主键变化。|",
+     "|同步监控与 SLA|观察复制槽、WAL、源端日志保留风险、探针延迟与同步趋势；按目标写入新鲜度、对账时效和探针延迟配置关键表 SLA。|",
+     "|API 拉取|支持接口认证、字段识别与建表、手动和定时执行、凭据轮换、时间增量与历史补拉、队列管理及脱敏模板迁移。|",
+     "|CSV / Excel 文件接入|支持 UTF-8 CSV、XLS 和 XLSX，可选工作表、预览字段映射、后台校验、分批插入或按目标物理主键更新。失败后可下载确认未写入的记录。|",
+     "|Flink 运行诊断|在任务详情查看算子吞吐、反压和检查点历史，以及平台可确认的恢复候选。|",
+     "|运维历史保留|可设置对账报告、已处理死信、已完成重同步和趋势数据的保留期限，并手动清理符合条件的历史记录。|"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    18,
+    19
+   ],
+   [
+    "replace",
+    21,
+    22,
+    19,
+    20,
+    [
+     "具体页面入口、适用范围和恢复步骤见近期新增功能操作手册。"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    25,
+    20,
+    23
+   ],
+   [
+    "replace",
+    25,
+    26,
+    23,
+    24,
+    [
+     "|数据库|作为源库 (Source)|作为目标库 (Sink)|CDC / 写入机制|"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    24,
+    25
+   ],
+   [
+    "replace",
+    27,
+    47,
+    25,
+    45,
+    [
+     "|**达梦 8 (DM8)**|✅ `type: dameng-debezium`（Debezium DM 连接器，隔离进程适配）|✅ `type: jdbc` (`dialect: dameng`)|Debezium（底层 `DBMS_LOGMNR`）/ `MERGE INTO`|",
+     "|**MySQL**|✅ `type: mysql`（Flink CDC 3.7.0 官方）|✅ `type: jdbc` (`dialect: mysql`)|Binlog ROW / `ON DUPLICATE KEY UPDATE`|",
+     "|**PostgreSQL**|✅ `type: postgres`（Flink CDC 3.7.0 官方）|✅ `type: jdbc` (`dialect: postgres`)|Logical Replication (`pgoutput`) / `ON CONFLICT DO UPDATE`|",
+     "|**SQL Server**|✅ `type: sqlserver`（Flink CDC 3.7.0 官方）|✅ `type: jdbc` (`dialect: sqlserver`)|`sp_cdc_enable_db` / `MERGE INTO`|",
+     "|**人大金仓 KingbaseES**|🧪 `type: kingbase-debezium`（Debezium 金仓连接器，已验证 V8R6）|✅ `type: jdbc` (`dialect: kingbase`)|逻辑复制槽 `syslogical_output` / `ON CONFLICT DO UPDATE`|",
+     "|**StarRocks**|—|✅ `type: starrocks`（Flink CDC 3.7.0 官方）|自动建主键表 + Stream Load 实时写入|",
+     "|**OceanBase（MySQL 租户）**|联调：MySQL CDC / Binlog Service|✅ `type: oceanbase`（Flink CDC 3.7.0 官方）|MySQL 协议写入|",
+     "|**TiDB**|✅ `type: tidb-cdc`（Flink CDC 3.7.0 官方，TiKV 直连）；或 TiCDC + Kafka 全量交接|✅ `type: jdbc` (`dialect: tidb`)|TiKV 快照 + 变更流 / MySQL 协议写入|",
+     "|**MariaDB 10.x**|✅ `type: mysql`|✅ `type: jdbc` (`dialect: mariadb`)|Binlog ROW / MySQL 协议写入|",
+     "|**IBM Db2**|✅ `type: db2-cdc`（Flink CDC 3.7.0 官方 Db2 Source）|—|Db2 SQL Replication（ASN 捕获表）|",
+     "|**Vitess**|✅ `type: vitess-cdc`（Flink CDC 3.7.0 官方 Vitess Source）|—|VTGate VStream|",
+     "|**Apache Doris**|—|联调：`type: doris`|Flink CDC Pipeline Sink / Unique Key 表|",
+     "|**Oracle**|✅ `type: oracle`|—|Flink CDC Oracle / LogMiner|",
+     "|**Kafka**|—|✅ `type: kafka`|CDC 事件发布为 Debezium JSON|",
+     "|**Apache Paimon**|—|✅ `type: paimon`（Flink CDC 3.7.0 官方）|文件系统或 Hive Metastore Catalog|",
+     "|**Apache Iceberg**|—|✅ `type: iceberg`（Flink CDC 3.7.0 官方）|Hadoop 或 Hive Catalog|",
+     "|**Apache Hudi**|—|✅ `type: hudi`（Flink CDC 3.7.0 官方）|MERGE_ON_READ 表|",
+     "|**Apache Fluss**|—|✅ `type: fluss`（Flink CDC 3.7.0 官方）|Fluss 主键表|",
+     "|**Elasticsearch 6/7/8**|—|✅ `type: elasticsearch`（Flink CDC 3.7.0 官方）|每张表写入一个索引|",
+     "|**阿里云 MaxCompute**|—|✅ `type: maxcompute`（Flink CDC 3.7.0 官方）|Tunnel 写入|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    58,
+    45,
+    56
+   ],
+   [
+    "replace",
+    58,
+    59,
+    56,
+    57,
+    [
+     "|类型|控制台字段|限制|"
+    ]
+   ],
+   [
+    "equal",
+    59,
+    60,
+    57,
+    58
+   ],
+   [
+    "replace",
+    60,
+    69,
+    58,
+    67,
+    [
+     "|Db2 源|主机、端口（默认 50000）、数据库名、账号密码|源表须启用 ASN 捕获，并有主键。启动模式为 `initial` 或 `latest-offset`。不同步 DDL。|",
+     "|Vitess 源|VTGate MySQL 主机和端口（用于选表）、Keyspace、VTGate gRPC 地址|只支持 `latest-offset`，并行度 1，表须属于该 Keyspace 并有主键。不同步 DDL。|",
+     "|TiDB 源（采集方式选「官方 TiDB CDC」）|SQL 主机和端口（用于选表）、PD 地址（多个用逗号分隔）|每个任务一张表，启动模式为 `initial` 或 `latest-offset`，表须有主键。不同步 DDL。|",
+     "|Paimon / Iceberg 目标|仓库路径；Hive Metastore 主机和端口可留空|主机留空时 Paimon 使用 `filesystem`，Iceberg 使用 `hadoop` Catalog；填写后使用 Hive Metastore。|",
+     "|Hudi 目标|表根路径|写入 MERGE_ON_READ 表。|",
+     "|Fluss 目标|主机和端口（默认 9123）|填写账号后使用 SASL/PLAIN。|",
+     "|Elasticsearch 目标|主机和端口（默认 9200）、主版本 6/7/8|当前生成 `http://` 地址。|",
+     "|MaxCompute 目标|Endpoint、项目名、AccessKey ID / Secret|AccessKey Secret 按数据源密码加密存储，导出的 YAML 中脱敏。|",
+     "|OceanBase 目标|主机、端口、租户数据库名、账号密码|使用官方 OceanBase Sink，不支持 JDBC 死信文件。|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    71,
+    67,
+    69
+   ],
+   [
+    "delete",
+    71,
+    73,
+    69,
+    69
+   ],
+   [
+    "equal",
+    73,
+    77,
+    69,
+    73
+   ],
+   [
+    "replace",
+    77,
+    79,
+    73,
+    75,
+    [
+     " - 全量一致快照、实时 `INSERT` / `UPDATE` / `DELETE`、自动建表、DDL 加删改列同步与 Checkpoint 断点续传。",
+     " - 打包产物 `target/flink-cdc-pipeline-connector-dameng-3.7.0-SNAPSHOT-connector.jar` 注册了 `dameng-debezium`、`kingbase-debezium`、`jdbc` 等标准 Flink CDC 3.7.0 SPI 工厂。`dameng` 标识仅为旧配置返回作废报错。"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    80,
+    75,
+    76
+   ],
+   [
+    "replace",
+    80,
+    86,
+    76,
+    80,
+    [
+     " - **用户认证与安全**：PBKDF2 加盐密码哈希 + Bearer Token 鉴权、修改密码、多用户角色管理（管理员 `admin`，首次启动必须设置 `CDC_ADMIN_INITIAL_PASSWORD`，至少 12 位）。",
+     " - **登录防护**：同一账号在同一来源 IP 5 分钟内连续失败 5 次，锁定该账号在该 IP 的登录 5 分钟，其他 IP 仍可登录；同一 IP 5 分钟内累计失败 20 次（不区分账号）锁定该 IP 5 分钟。验证码按 IP 限制为每分钟 30 个、同时有效 5 个，全局有效验证码达到 2000 个时拒绝新请求，不会作废他人的验证码。被限流时接口返回 HTTP 429。来源 IP 取 TCP 直连地址，经反向代理部署时所有请求共用代理 IP 的配额。",
+     " - **全库种 CDC/Binlog 参数体检**：一键体检达梦 `ARCH_MODE`/`RLOG_APPEND_LOGIC`/`DBMS_LOGMNR`、MySQL `log_bin`/`binlog_format=ROW`、PostgreSQL & 人大金仓 `wal_level=logical`/`max_replication_slots`、SQL Server `is_cdc_enabled`/Agent、StarRocks FE/BE 及 `8030 -> 127.0.0.1` 重定向陷阱，并给出精确修复 SQL。",
+     " - **动态选表 & 任意源→目标配置**：在线拉取源库表与主键信息、自由选择目标库与 Schema、实时预览/导出标准 Flink CDC 3.7.0 YAML、一键启停与目标表实时数据核验。"
+    ]
+   ],
+   [
+    "equal",
+    86,
+    95,
+    80,
+    89
+   ],
+   [
+    "replace",
+    95,
+    104,
+    89,
+    90,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    136,
+    90,
+    122
+   ],
+   [
+    "replace",
+    136,
+    137,
+    122,
+    123,
+    [
+     "|指标|含义|"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    138,
+    123,
+    124
+   ],
+   [
+    "replace",
+    138,
+    142,
+    124,
+    128,
+    [
+     "|`tidbNextOffset`|下一条待交付的 Kafka offset。整条消息交付后才更新。|",
+     "|`tidbCompletedCheckpointId` / `tidbCompletedCheckpointOffset`|当前读取器收到完成通知的最近 checkpoint 编号和其中保存的 offset。首次收到通知前为 `-1`。|",
+     "|`tidbDeliveryLag`|Kafka 最近观测到的末尾 offset 与已交付进度之差，包含已拉取但仍在读取器里的消息。未获取位点时为 `-1`。|",
+     "|`tidbResolvedTso`|已交付的 Resolved TSO。使用字符串保留无符号 64 位精度。|"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    170,
+    128,
+    156
+   ],
+   [
+    "replace",
+    170,
+    171,
+    156,
+    157,
+    [
+     "|连接器|文件|Git blob 哈希|"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    172,
+    157,
+    158
+   ],
+   [
+    "replace",
+    172,
+    174,
+    158,
+    160,
+    [
+     "|达梦|`debezium-connector-dm-1.9.7.Final.jar`|`8badea63fbe9cfd184e03f6b6ec7f83e16501422`|",
+     "|金仓|`debezium-connector-kingbase-1.9.7.Final.jar`|`9d2c1dd7f6b6b86ce25dca926212bca3fa97d801`|"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    191,
+    160,
+    177
+   ],
+   [
+    "replace",
+    191,
+    192,
+    177,
+    178,
+    [
+     "回查只能读取查询时可见的正文。并发更新和重放时，它可能读到更新版本，与同一事件中的其他字段属于不同提交。逐版本审计应保持回查关闭。达梦的实例级 `LOGMNR_PARSE_LOB` 可让 LogMiner 挖掘行外大字段逻辑日志，仍需采集器按事务组装日志片段。参见达梦 DBMS_LOGMNR 文档。"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    178,
+    179
+   ],
+   [
+    "replace",
+    193,
+    194,
+    179,
+    180,
+    [
+     "StarRocks 自动建表使用的 `VARCHAR(1048576)` 按 UTF-8 字节计量。控制台为 Debezium → StarRocks 任务生成严格导入配置，并在 `source` 中设置 `debezium.string-max-bytes: 1048576`：超过该字节数的字符串值在进入 StarRocks 前报错，错误信息给出表名、列名和主键值，不含正文。该选项默认 `0`，表示不检查；只检查插入和更新后的新值。自带 YAML 时，在 `sink` 中设置 `sink.properties.strict_mode: true` 和 `sink.properties.max_filter_ratio: 0`，并在 `source` 中设置上述选项。参见 StarRocks VARCHAR 文档和 Stream Load 文档。"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    236,
+    180,
+    222
+   ],
+   [
+    "replace",
+    236,
+    237,
+    222,
+    223,
+    [
+     "Kingbase/DM 的厂商 1.9.7 插件与同版本运行库一起隔离。官方 3.7.x 的连接器按单独运行时评估，不混用旧版插件的依赖或 checkpoint。Debezium 3.7 兼容矩阵 · TiDB 连接器发布说明"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    223,
+    224
+   ],
+   [
+    "replace",
+    238,
+    239,
+    224,
+    225,
+    [
+     "金仓默认使用嵌套 JSON 采集帧，并通过批次数、记录数和估算字节数限制待确认窗口。默认上限为 16 批、32,768 条和估算 128 MiB，字节数用于流量控制，实际 JVM 堆用量需单独观测。压测配置覆盖持续写入、千万行初始快照和中断恢复，压测配置与验收结果分别记录。见 金仓性能与压测 和 有界压力测试。"
+    ]
+   ],
+   [
+    "equal",
+    239,
+    240,
+    225,
+    226
+   ],
+   [
+    "replace",
+    240,
+    241,
+    226,
+    227,
+    [
+     "金仓任务停机后保留原复制槽，供同一任务从匹配的检查点续跑。废弃任务的槽目前需人工核查。合成心跳仅用于唤醒待确认批次处理，非采集表持续写入时仍可能出现 WAL 积压，可通过 压测监控脚本 观测槽状态与位点。"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    252,
+    227,
+    238
+   ],
+   [
+    "replace",
+    252,
+    254,
+    238,
+    240,
+    [
+     "- **对账与补数**：支持一对一路由、显式字段映射、1–4 列数值/字符串物理主键；按统一数值/UTF-8 二进制顺序流式比对，每 10,000 个主键生成 SHA-256 分段校验和，报告缺失、多余、内容差异及前 500 个主键。CLOB/TEXT/BLOB/二进制使用流式字段哈希。MySQL/PostgreSQL 显式二进制字符串排序；其他数据库若实际排序与统一顺序不一致会拒绝，不产生错误报告。管理员确认停写后，提交预览凭据，补数前逐项验证源/目标内容及配置未变化，插入或更新后重读验证；不删除目标多余行。事务型 JDBC 目标在锁定目标记录后重新核对预览凭据，再在同一事务中写入并验证。跨库读视图不保证同一时刻，StarRocks 补数可能部分提交，须在独立停写窗口验证。详见 对账与补数。",
+     "- **数据质量中心 V0.3.1**：在对账窗口设置 15 分钟至 7 天的定时只读检查，可选择全表或按业务时间字段滚动回看窗口。历史摘要持久化至 `data/quality.json`，默认最多 100 条。管理员可在对账后确认停写，直接对差异记录执行补数。系统保留执行记录。详情见 QUALITY_CENTER.md。"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    271,
+    240,
+    257
+   ],
+   [
+    "replace",
+    271,
+    272,
+    257,
+    258,
+    [
+     "默认仍为单机内置 Flink；也可在同一服务器启动多个独立 Worker JVM，或由中心管理多台服务器上的 Worker，按容量首次分配并固定检查点归属。保留直接远程 Flink 模式。Linux/Windows 启动脚本、systemd 示例、HTTPS 反向代理、离线部署及故障处理见 部署说明。未知状态不自动迁移。"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    275,
+    258,
+    261
+   ],
+   [
+    "replace",
+    275,
+    276,
+    261,
+    262,
+    [
+     "|数据|持久化位置或来源|"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    262,
+    263
+   ],
+   [
+    "replace",
+    277,
+    281,
+    263,
+    267,
+    [
+     "|平台配置、数据源和同步任务|Master 数据目录的 `platform-store.json`|",
+     "|任务归属、执行尝试 ID 和维护状态|Master 数据目录的 `worker-assignments.json`|",
+     "|Worker 执行记录|各 Worker 数据目录的 `worker-executions.json`|",
+     "|任务运行状态与恢复进度|向实际执行节点或远程 Flink 查询状态，通过本地或可选共享 checkpoint 恢复|"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    284,
+    267,
+    270
+   ],
+   [
+    "replace",
+    284,
+    285,
+    270,
+    271,
+    [
+     "V0.4.1 支持 Docker Compose 单机、多 Worker、跨服务器 Worker 部署模板；周期节点探测及 JVM/CPU/内存/磁盘指标，管理员可切换维护模式阻止新任务和重启，现有任务须手工停机排空。详见 容器部署。"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    286,
+    271,
+    272
+   ],
+   [
+    "replace",
+    286,
+    287,
+    272,
+    273,
+    [
+     "V0.4.2 新增可选共享检查点 URI 和可信节点文件热重载。默认本地存储不变；MinIO/HDFS 需要匹配 Flink 文件系统插件及真实环境验收，不允许自动跨节点迁移。详见 共享检查点配置。"
+    ]
+   ],
+   [
+    "equal",
+    287,
+    288,
+    273,
+    274
+   ],
+   [
+    "replace",
+    288,
+    289,
+    274,
+    275,
+    [
+     "V0.4.4 实验性 PostgreSQL 事务写入隔离：管理员可对预建主键表、关闭 DDL、并行度 1 的任务启用租约，执行 JVM 自动续租，失效请求取消；自研 JDBC Sink 每次写入事务检查 epoch。详见 共享存储与租约，暂不提供跨节点自动迁移。"
+    ]
+   ],
+   [
+    "equal",
+    289,
+    290,
+    275,
+    276
+   ],
+   [
+    "replace",
+    290,
+    291,
+    276,
+    277,
+    [
+     "V0.4.5 实验性受控任务迁移：仅限已停止的 PostgreSQL 隔离任务、AUTO Worker、同一共享存储。双端预检、源端封存、目标校验与持久化归属切换，失败只能重试原目标。见 迁移说明。"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    277,
+    278
+   ],
+   [
+    "replace",
+    292,
+    293,
+    278,
+    279,
+    [
+     "V0.4.6 大数据量稳定性：JDBC 按行数/字节数/时间多重刷写、单事件上限、写入指标；实库并发压力、宽字段、断线恢复、持续更新测试及可配置百万/千万级验收。见 压力测试与容量规划。"
+    ]
+   ],
+   [
+    "equal",
+    293,
+    294,
+    279,
+    280
+   ],
+   [
+    "replace",
+    294,
+    295,
+    280,
+    281,
+    [
+     "Docker 镜像发布、容器部署和从源码运行见 部署手册。"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "2459118442cd+2": {
+  "fn": "wenshao2077/xueqiu-dex",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "delete",
+    4,
+    6,
+    4,
+    4
+   ],
+   [
+    "equal",
+    6,
+    9,
+    4,
+    7
+   ],
+   [
+    "replace",
+    9,
+    12,
+    7,
+    10,
+    [
+     " - 赤红 / 黑曜双机壳、灰白嵌框（bezel）、可点十字方向键（D-pad）、CRT 扫描线右屏、8-bit WebAudio 音效、大师球像素标签页图标。",
+     " - **18 只 16×16 原创像素神兽 × 6 大像素栖息地 × 6 件像素圣物 × 25% 异色闪光**（UID 确定性铸造；触及含水预警自动切换为「泡沫水史莱姆」）。",
+     " - **标准 `63:88` 3D 全息实体闪卡**：8 种实体闪膜折射（斜碎冰闪、菱格碎钻、星云漩涡等）+ 零重绘 CSS 变量跟手倾斜 + 180° 翻背查看六维能力雷达、进化履历与 24h 发帖生物钟。"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    15,
+    11,
+    13,
+    [
+     " - 近期连续 4 页 + 跨年度分层锚点跳页采样（最高穿透历史第 200 页）+ 2 页原创专栏 + 最多 6 只跨年提及标的 `800` 日线客观走势对照。",
+     " - 严苛扣分反水军：纯观点无实盘组合标注「纯观点·未验盘」，高粉搬运水号触发警告并降维；真实 SP/ZH 组合拉取日度净值重算**真实最大回撤**（`UR ≥90 / SSR ≥80 / SR ≥65 / R ≥45 / N <45`）。"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    13,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     " - 默认第一优先级导出 **「纯享实体闪卡」**（支持 `正面单卡 63:88` 与 `正+背双面收藏卡`），另附 `体检长图` 与 `双人 PK 卡`，支持一键复制剪贴板或下载 PNG。"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    15,
+    16
+   ],
+   [
+    "replace",
+    18,
+    22,
+    16,
+    18,
+    [
+     " - 通过 `xueqiu-dex serve` 启动独立常驻 `127.0.0.1` 工作台守护进程（随机端口 + CSRF Token + Host 校验），脱离 AI 对话生命周期限制，点「大师球定向验身」永不断连。",
+     " - 所有卡片与缓存仅保存在本地 `~/.xueqiu-dex/`（可设 `XUEQIU_DEX_HOME`）。"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    29,
+    18,
+    25
+   ],
+   [
+    "replace",
+    29,
+    31,
+    25,
+    27,
+    [
+     "1. 在 Releases 页面 下载 `xueqiu-dex-skill-v0.5.0.zip`（或在 WorkBuddy 公共技能市场搜索 **「雪球股神图鉴 / xueqiu-dex」** 一键安装）。",
+     "2. 导入 WorkBuddy 技能后，对 WorkBuddy 说一句 **「帮我启用并打开雪球股神图鉴」**，技能内的 setup_mcp.py 会自动检查 `uvx` 并把本仓库 MCP 配好，随后调用 `open_web_workbench` 打开图鉴工作台。"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    42,
+    27,
+    38
+   ],
+   [
+    "replace",
+    42,
+    51,
+    38,
+    39,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    78,
+    39,
+    66
+   ],
+   [
+    "delete",
+    78,
+    80,
+    66,
+    66
+   ],
+   [
+    "equal",
+    80,
+    85,
+    66,
+    71
+   ],
+   [
+    "replace",
+    85,
+    90,
+    71,
+    74,
+    [
+     " - 使用 `uvx`：在参数前加入 `\"--refresh\"` 运行一次（或执行 `python skills/xueqiu-dex/scripts/setup_mcp.py --refresh`）；",
+     " - 使用本地克隆：`git pull && uv sync`；",
+     " - 下次调用 `open_web_workbench` 时，旧版本守护进程会自动检测到代码版本或前端构建时间戳变化并平滑重启到新版，不丢失 `~/.xueqiu-dex/dex.db` 内已收集的所有真实卡片。"
+    ]
+   ],
+   [
+    "equal",
+    90,
+    96,
+    74,
+    80
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

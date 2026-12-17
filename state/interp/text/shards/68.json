@@ -3625,5 +3625,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d08eb4c9438d": {
+  "identity": {
+   "one_liner": "基于 tds-driver 的 Rust 异步 Microsoft SQL Server 客户端库",
+   "review": "tdsql 是一个 Rust 语言的 Microsoft SQL Server 客户端，构建在 tds-driver 之上，面向需要在 Rust 程序中访问 SQL Server 的开发者。支持连接字符串/JDBC 解析、位置与命名参数、存储过程 RPC 调用、事务（含隔离级别与保存点）、流式读取、查询取消和 blocking 同步模式；MIT 许可。单个 Client 为单连接、同一时刻执行一条语句，并发场景需配合 bb8 或 deadpool 连接池。",
+   "highlights": [
+    "提供位置参数（@P1）、命名参数和存储过程 RPC 调用，事务支持隔离级别与保存点，未提交的 Transaction 在 drop 时自动回滚",
+    "支持 query_stream 流式处理行数据、通过 drop future 在服务器端取消查询，并提供 query_dataset 处理多结果集",
+    "提供 blocking feature 的同步客户端，SQL Server 类型映射到标准 Rust 类型及 rust_decimal、uuid、jiff 类型"
+   ],
+   "use_cases": [
+    "在 Tokio 异步 Rust 服务中通过参数化查询、存储过程和事务访问 Microsoft SQL Server",
+    "使用 query_stream 以有界内存处理大量查询结果，或通过取消机制实现查询超时控制",
+    "在同步程序中启用 blocking feature 使用同一套 API 访问 SQL Server"
+   ]
+  },
+  "sha": "d08eb4c9438d",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

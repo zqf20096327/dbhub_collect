@@ -51625,5 +51625,458 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "420c203f1a52+2": {
+  "fn": "longfan014-creator/power-context-and-seekdp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    12,
+    4,
+    10,
+    [
+     "Competition",
+     "PowerContext",
+     "seekdb FTS",
+     "seekdb Kernel",
+     "AMD GPU",
+     "Ecosystem"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    18,
+    11,
+    12,
+    [
+     "全景总览 · 系统架构 · PowerContext 十题 · seekdb 三大内核 · 生态应用 · 快速复现 · 目录结构"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    24,
+    12,
+    18
+   ],
+   [
+    "replace",
+    24,
+    34,
+    18,
+    26,
+    [
+     "|方向|核心工程范围|交付形态与规模|工作区验证与实测记录|详细文档|",
+     "|---|---|---|---|:---:|",
+     "|**PowerContext 十题**|CSV / Pi / PDF 多源采集、HTTP 重排、增量上下文、数量触发、Embedding 并发合并、来源生命周期、UTF-8 证据选择、seekdb 混合检索|2 份 Patch（`31 + 2` 文件，~241 KB）|交接版 **95/95 公开自测全部通过**；第 10 题追加修订额外通过 **129 项补充回归**|复现说明|",
+     "|**seekdb 全文检索**|IK 词典与索引构建优化、倒排合并、Top-K 搜索优化、线程内有界 `TOKENIZE` 结果缓存|`fts-cand26.patch`（32 文件）+ 增量对照补丁|**32 项 mysqltest + 15,197 IK + 2,731 FTS + 402 SQL 回归**；分词类较 cand24 **提速 10.3%**|FTS 详情|",
+     "|**seekdb 内核功能**|AI 函数增强（结构化 Prompt / Embed 分批 / Rerank）、原生 CSV/JSONL/Parquet 文件 SQL 与导出、事务内触发 + 后台异步 AI 列|`kernel-ai-and-file-sql.patch`（68 文件，~306 KB）|**8 项公开 mysqltest + 39 条 AI 函数检查 + 35 条文件 SQL 检查**全通过|内核详情|",
+     "|**seekdb AMD GPU 向量索引**|基于 AMD `gfx1100` / ROCm 7.2.4 与 `hipVS/cuVS` C ABI 桥接层接入 CAGRA 后端、`dbms_vector.batch_knn`、落盘重启与 VSAG 安全回退|`amd-gpu-cagra.patch`（25 文件，~127 KB）|提供完整 **GPU Smoke Test、DDL 持久化重启校验、CPU/VSAG 自动回退检查**|GPU 详情|",
+     "|**Dify 知识侦探社**|Dify 1.9.1 九节点 Chatflow + Python HTTP Bridge + PowerContext 1.2.0 持久记忆与版本化学习资料检索|Docker Compose + 完整后端与单测/集成测试|本地 DSL / 文本 / 集成回归全绿，曾在真实 Dify 完成 **9 节点端到端验证**|部署文档|",
+     "|**高德周边步行推荐**|真实 POI 召回 + 原始秒级步行路线核验 + 硬/软约束分离与确定性排序的防幻觉 Skill|标准化 `SKILL.md` 工作流规范|完整覆盖坐标保护、秒级时间门槛、失败降级与 Prompt 注入隔离|查看 Skill|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    41,
+    26,
+    33
+   ],
+   [
+    "replace",
+    41,
+    61,
+    33,
+    34,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    34,
+    35
+   ],
+   [
+    "delete",
+    62,
+    64,
+    35,
+    35
+   ],
+   [
+    "equal",
+    64,
+    67,
+    35,
+    38
+   ],
+   [
+    "replace",
+    67,
+    68,
+    38,
+    39,
+    [
+     "基于上游 `oceanbase/powercontext`（基线提交 `dab24006`），通过 `powercontext/competition.patch`（31 个文件）与 `powercontext/evidence-follow-up.patch`（第 10 题格式对齐与引用一致性追加修订）完整实现全部 10 道竞赛题目："
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    39,
+    40
+   ],
+   [
+    "replace",
+    69,
+    81,
+    40,
+    52,
+    [
+     "|题号|模块与核心能力|测试目标|交接版公开测试|",
+     "|:---:|---|---|:---:|",
+     "|**#2**|**CSV 行级采集与原始记录回查**（`sources/csv_rows.py`）|`test-csv`|`17 / 17`|",
+     "|**#3**|**Pi 会话分支采集与断点恢复**（`sources/pi_session.py`）|`test-pi`|`15 / 15`|",
+     "|**#4**|**PDF 全页解析、页码定位与引用检索**（`sources/pdf_pages.py`）|`test-pdf`|`6 / 6`|",
+     "|**#5**|**HTTP 重排服务对接与跨批次排序**（`memory/http_reranker.py`）|`test-rerank`|`10 / 10`|",
+     "|**#6**|**增量上下文打包与完整重建**（`runtime/context_pack.py`）|`test-incremental`|`14 / 14`|",
+     "|**#7**|**按新增来源条目数触发记忆处理**（`runtime/artifact_processing.py`）|`test-count-trigger`|`17 / 17`|",
+     "|**#8**|**Embedding 请求并发合并与向量缓存**（`inference/coalescing.py`）|`test-embedding`|`8 / 8`|",
+     "|**#9**|**来源撤回后的记忆停用与恢复**（`runtime/source_lifecycle.py`）|`test-lifecycle`|`4 / 4`|",
+     "|**#10**|**相关性 × UTF-8 字节预算证据选择**（`runtime/evidence_selection.py`）|`test-evidence`|`3 / 3`（+129 补充回归）|",
+     "|**#11**|**seekdb 混合检索单 SQL 融合召回**（`persistence/seekdb/memory_index.py`）|`test-hybrid`|`1 / 1`|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    82,
+    52,
+    53
+   ],
+   [
+    "replace",
+    82,
+    85,
+    53,
+    54,
+    [
+     "> 完整环境要求与分步测试说明见 `powercontext/README.md`。"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    54,
+    57
+   ],
+   [
+    "replace",
+    88,
+    89,
+    57,
+    58,
+    [
+     "三个独立源码方向各自对应干净可应用的 Git Patch，详细构建与基准步骤见 `seekdb/README.md`。"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    95,
+    58,
+    64
+   ],
+   [
+    "replace",
+    95,
+    101,
+    64,
+    70,
+    [
+     "|基准项|cand24 对照|cand26 优化版|性能提升|",
+     "|---|:---:|:---:|:---:|",
+     "|**分词类综合表现**|Baseline|**cand26**|**+10.3%**|",
+     "|**IK 分词单次平均耗时**|`0.1999 ms`|**`0.1694 ms`**|**-15.3% 延迟**|",
+     "|**BENG 分词单次平均耗时**|`0.1703 ms`|**`0.1612 ms`**|**-5.3% 延迟**|",
+     "|**回归覆盖**|—|15,197 IK + 2,731 FTS + 402 SQL + 32 mysqltest|**全部通过**|"
+    ]
+   ],
+   [
+    "equal",
+    101,
+    102,
+    70,
+    71
+   ],
+   [
+    "replace",
+    102,
+    103,
+    71,
+    72,
+    [
+     "> 仓库同时提供 `seekdb/fts-incremental-from-cand24.patch`，可通过 `git apply --reverse` 一键还原出 `cand24` 对照版本进行 A/B 复测。"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    106,
+    72,
+    75
+   ],
+   [
+    "replace",
+    106,
+    107,
+    75,
+    76,
+    [
+     "累计修改 **68 个内核文件**（附带 `COMPETITION_KERNEL_NOTES.md` 集成文档）："
+    ]
+   ],
+   [
+    "equal",
+    107,
+    123,
+    76,
+    92
+   ],
+   [
+    "replace",
+    123,
+    130,
+    92,
+    93,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    93,
+    94
+   ],
+   [
+    "delete",
+    131,
+    133,
+    94,
+    94
+   ],
+   [
+    "equal",
+    133,
+    136,
+    94,
+    97
+   ],
+   [
+    "replace",
+    136,
+    137,
+    97,
+    98,
+    [
+     "### 🔍 Dify 知识侦探社（`ecosystem/dify/`）"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    139,
+    98,
+    100
+   ],
+   [
+    "replace",
+    139,
+    140,
+    100,
+    101,
+    [
+     "- **架构设计**：Dify 9 节点 Chatflow DSL（`smart-knowledge-assistant.yml`）编排对话与闯关流转，Python Bridge（`backend/app.py`）通过 Bearer + HMAC 签名鉴权、请求幂等校验与乐观锁 `expected_revision` 对接 PowerContext HTTP API。"
+    ]
+   ],
+   [
+    "equal",
+    140,
+    142,
+    101,
+    103
+   ],
+   [
+    "replace",
+    142,
+    143,
+    103,
+    104,
+    [
+     "### 🚶 高德周边步行推荐 Skill（`ecosystem/gaode/SKILL.md`）"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    147,
+    104,
+    108
+   ],
+   [
+    "delete",
+    147,
+    149,
+    108,
+    108
+   ],
+   [
+    "equal",
+    149,
+    158,
+    108,
+    117
+   ],
+   [
+    "replace",
+    158,
+    167,
+    117,
+    118,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    167,
+    175,
+    118,
+    126
+   ],
+   [
+    "replace",
+    175,
+    185,
+    126,
+    127,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    197,
+    127,
+    139
+   ],
+   [
+    "delete",
+    197,
+    199,
+    139,
+    139
+   ],
+   [
+    "equal",
+    199,
+    201,
+    139,
+    141
+   ],
+   [
+    "replace",
+    201,
+    203,
+    141,
+    142,
+    [
+     " 点击展开 / 折叠完整目录树 "
+    ]
+   ],
+   [
+    "equal",
+    203,
+    208,
+    142,
+    147
+   ],
+   [
+    "replace",
+    208,
+    231,
+    147,
+    148,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    148,
+    149
+   ],
+   [
+    "delete",
+    232,
+    236,
+    149,
+    149
+   ],
+   [
+    "equal",
+    236,
+    243,
+    149,
+    156
+   ],
+   [
+    "replace",
+    243,
+    244,
+    156,
+    157,
+    [
+     " PowerContext LICENSE · seekdb LICENSE · seekdb NOTICE"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

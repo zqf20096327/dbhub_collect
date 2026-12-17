@@ -3323,5 +3323,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bb44598a2fae": {
+  "identity": {
+   "one_liner": "从 protobuf 规范生成 Rust 代码的工具函数库",
+   "review": "protobuf-build 提供 Rust 构建工具函数，从 protobuf 规范生成 Rust 代码，支持 rust-protobuf 与 Prost 两种后端。通过 Cargo feature 选择编码器：prost-codec 使用 Prost 0.14（需 Rust 1.85+），grpcio-prost-codec 使用 grpcio-compiler 生成器并仍针对 Prost 0.11。默认 protobuf-codec 与 Prost feature 互斥，需关闭默认特性。适用于在 Cargo 构建脚本中集成 protobuf 代码生成的 Rust 项目。",
+   "highlights": [
+    "支持 rust-protobuf 与 Prost 两种代码生成后端，通过 Cargo feature 切换",
+    "提供 Builder 接口，可搜索目录中的 proto 文件并生成代码",
+    "grpcio_prost_generator(false) 可在依赖图中其他 crate 启用 grpcio-prost-codec 时强制使用 prost-build 输出"
+   ],
+   "use_cases": [
+    "在 build.rs 构建脚本中从 proto 文件生成 Rust 代码",
+    "需要按 crate 选择 Prost 0.14 或 grpcio Prost 0.11 生成器的项目",
+    "使用 rust-protobuf 生成代码的构建流程"
+   ]
+  },
+  "sha": "bb44598a2fae",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f999bc0c3934": {
+  "identity": {
+   "one_liner": "自托管元数据治理平台，同步多数据库 Schema 并生成表级与列级血缘",
+   "review": "Metaxisdata 是一个以单个 Go 二进制运行、以 PostgreSQL 为唯一外部依赖的自托管数据治理与元数据平台。它将 MySQL、TiDB、PostgreSQL、ClickHouse、Hive 等实例的 Schema 同步为可搜索的注册表，并从视图/物化视图 SQL 及 OpenLineage 事件推导表级与列级血缘，附带数据质量规则、通知和 MCP 只读接口。部署需提供 PG_URL；容器默认仅 HTTP，HTTPS 需反向代理终止。",
+   "highlights": [
+    "支持同步 MySQL/TiDB/MariaDB/OceanBase/StarRocks/Doris、PostgreSQL、SQL Server、ClickHouse、Hive 的 Schema 到统一注册表，保留 DDL 与变更历史",
+    "从视图、物化视图与手动 SQL 及 OpenLineage 事件推导列级血缘，支持按深度展开图和追踪单列路径",
+    "提供数据质量规则（行数、空值、唯一性、正则、外键引用等）、收件箱与 Webhook/钉钉/企业微信/飞书/SMTP 通知渠道，以及经 OAuth 2.1 的 MCP 只读工具端点"
+   ],
+   "use_cases": [
+    "需要将多个 SQL 数据库实例的元数据集中为可搜索注册表的团队",
+    "需要基于 SQL 定义和 OpenLineage 事件追踪表级与列级数据血缘的环境",
+    "通过 mxd CLI 或 MCP 让 AI Agent 以 JSON 文档读取元数据注册表的场景"
+   ]
+  },
+  "sha": "f999bc0c3934",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cbcdaf731262": {
+  "identity": {
+   "one_liner": "基于 Python 与 OpenAI LLM 的自然语言转 SQL 查询代理，面向 MySQL/TiDB 虚构银行数据库。",
+   "review": "该项目为虚构银行 GrandBank 实现自然语言 SQL 查询代理：读取数据库 schema 与 prompt.json 中的指令生成并执行 SELECT 查询，提供 Streamlit 和终端两种界面，数据由 Faker(pt_BR) 生成（100–500 名客户），各表通过 cliente_id 关联。项目使用 Python 3.11.9，需在 .env 中配置 TiDB/MySQL 凭据及 TLS 证书（DB_SSL_CA），README 明确提示仅校验响应是否以 SELECT 开头，建议配合只读凭据使用。",
+   "highlights": [
+    "基于数据库 schema 与 prompt.json 指令，调用 OpenAI API 生成 MySQL/TiDB 兼容的 SELECT 查询",
+    "提供 Streamlit 与终端两种界面，Streamlit 中可查看问题、生成的 SQL 与表格化结果",
+    "内置 Faker(pt_BR) 数据生成脚本，自动建表并插入 100–500 名客户的虚构金融数据"
+   ],
+   "use_cases": [
+    "以自然语言查询虚构银行数据，如客户、地址、支付、交易、投资、贷款",
+    "演示或测试 LLM 生成 SQL 的流程，并通过 DBeaver 核对查询结果",
+    "学习 TiDB/MySQL 的 TLS 连接配置与 .env 凭据管理实践"
+   ]
+  },
+  "sha": "cbcdaf731262",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

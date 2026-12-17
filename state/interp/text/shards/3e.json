@@ -3985,5 +3985,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "97bf8cd64916": {
+  "identity": {
+   "one_liner": "openGauss 的纯 Go database/sql 驱动，直连原生 wire 协议 3.51。",
+   "review": "该项目为 openGauss 数据库提供标准 database/sql 接口驱动，通过原生 wire 协议 3.51 通信，构建时无需 cgo 或 C 编译器。面向使用 Go 操作 openGauss 的开发者。支持 SHA256、MD5-SHA256、SM3、MD5 等认证方式，兼容 PG/A/B 等多种 SQL 兼容模式，DSN 语法遵循 libpq 关键字/值风格。限制包括：要求 Go 1.26 以上，线程池模式下不支持 LISTEN/NOTIFY，占位符仅支持 $n 格式，不重写 ? 或 :name。",
+   "highlights": [
+    "纯 Go 实现，构建时无需 cgo、外部客户端库或 C 编译器，通过 go get 安装",
+    "支持 sslmode 从 disable 到 verify-full 的 TLS 配置，可注册自定义 *tls.Config，支持 PEM 内联证书",
+    "提供 compatibilityMode 声明与自动探测、COPY、逻辑解码、LISTEN/NOTIFY、数组辅助函数及 vector_types 探测"
+   ],
+   "use_cases": [
+    "Go 应用通过标准 database/sql 接口连接 openGauss 7.0.0（PG/A/B 兼容模式）",
+    "从 lib/pq 或 pgx 迁移连接串，未实现的 DSN 键作为启动参数发送给服务器",
+    "通过 Unix 域套接字、多主机列表或自定义 Dialer 接入数据库"
+   ]
+  },
+  "sha": "97bf8cd64916",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

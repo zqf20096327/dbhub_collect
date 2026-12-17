@@ -3535,5 +3535,71 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3b7a361799eb": {
+  "identity": {
+   "one_liner": "基于 deepagents 封装的生产级 Python Agent 运行时库",
+   "review": "octop-harness 是一个 Python 3.12+ 的 MIT 协议库，对 deepagents 的 create_deep_agent 做工程化封装，最终调用该原语运行 Agent。它提供多供应商模型路由、分层记忆中间件、浏览器/搜索等工具集、进程内多 Agent 注册表、可插拔工作区后端（本地/S3/COS/PostgreSQL）与终端 CLI。适用于想在自有应用中部署 deepagents 类 Agent 的 Python 开发者；记忆的 typed save 依赖尚未发布的 octop-memory 版本。",
+   "highlights": [
+    "通过 ChatModelFactory 支持 OpenAI、Anthropic、AWS Bedrock 及 17 个可编辑供应商预设（含混元、Kimi、GLM、DeepSeek 等）",
+    "内置 L0→L2→L3 分层记忆中间件，支持会话快照、召回注入与冲突处理，可按配置切换结构化/非结构化模式",
+    "提供 ACP stdio 服务器、工具护栏、文件系统权限与 PII 脱敏，工作区可配置 CubeSandbox 并支持对象存储备份"
+   ],
+   "use_cases": [
+    "在单个进程内运行多个隔离 Agent 并通过注册表管理其创建、列表与流式调用",
+    "为 IDE 或终端 AI 客户端通过 ACP 协议接入自建 Agent",
+    "需要可恢复对话（LangGraph SQLite checkpoint）与跨工作区持久记忆的 Agent 应用"
+   ]
+  },
+  "sha": "3b7a361799eb",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dce46b122170": {
+  "identity": {
+   "one_liner": "Node-RED 模块集：部署时打包的 React 门户与注入安全 SQL 节点",
+   "review": "该项目是一组 Node-RED 模块：核心包 fromcubes-react 提供 portal-react 节点，在编辑器中写 JSX、部署时打包，页面通过 WebSocket 与流程通信，无需构建步骤或浏览器端编译；fromcubes-db 提供 17 种数据库的 SQL 节点，使用注入安全的 :name 参数。面向 Node-RED 用户，安装后在 ~/.node-red 下 npm install 并重启 Node-RED，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "提供 portal-react 节点、deploy-time 打包、WebSocket 桥接与 React Editor，编辑器中写 JSX、部署后打开 URL 即可使用",
+    "fromcubes-db 包含 PostgreSQL、MySQL、Oracle、ClickHouse、SQLite 等 17 种数据库的 SQL 节点，支持注入安全的 :name 参数",
+    "提供 Tailwind CSS 4、基于反向代理 x-portal-user-* 头的门户用户、静态资源管理等基于核心公共插件 API 的附加插件"
+   ],
+   "use_cases": [
+    "在 Node-RED 流程基础上构建带前端界面的仪表板，无需独立前端构建流程",
+    "在同一流程中向多种数据库执行参数化 SQL 查询",
+    "基于核心插件 API 开发自定义身份提供程序或 CSS 引擎插件"
+   ]
+  },
+  "sha": "dce46b122170",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51473a593d5e": {
+  "identity": {
+   "one_liner": "按引擎独立启动的本地数据库 stdio MCP，内置语法树检查与事务管理",
+   "review": "该项目以单一源码仓库提供四个独立注册的 stdio MCP 入口，分别对应 DM8、MySQL、openGauss 与 PostgreSQL，供 MCP 客户端访问本地数据库。每个入口固定提供 6 个工具：db_query 在真实只读事务中执行经 sqlglot 全语法树检查的 SQL，db_execute 支持原子 DML 批次；配置要求口令存放于仓库外的 password_file，连接目标通过 connections.json 定义。安装需 Python 3.10–3.14 与 uv，dm 引擎另需外置 JDBC 驱动与 Java 17。",
+   "highlights": [
+    "提供按引擎独立注册的四个 stdio MCP 入口（dm/mysql/opengauss/postgresql），每入口包含 db_info、db_list_schemas、db_list_tables、db_describe_table、db_query、db_execute 六个工具",
+    "db_query 使用 sqlglot 检查整棵语法树（含 CTE、子查询、EXPLAIN 内部语句），并在真实只读事务中执行后回滚",
+    "口令须写入仓库外 password_file 并设 chmod 600，配置文件拒绝包含明文 password 或 dsn"
+   ],
+   "use_cases": [
+    "在 MCP 客户端中接入本地 DM8、MySQL、openGauss 或 PostgreSQL 数据库进行只读查询与表结构查看",
+    "需要通过 AST 检查与只读事务约束执行单条只读 SQL 的场景",
+    "需要以同连接原子批次执行多条 DML 写入语句的场景"
+   ]
+  },
+  "sha": "51473a593d5e",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

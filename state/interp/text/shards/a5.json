@@ -3458,5 +3458,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ea39d11bb13b": {
+  "identity": {
+   "one_liner": "TiDB 备份与迁移命令行工具，支持备份上传与 TiCDC 同步",
+   "review": "本仓库提供两个 Go 命令：tidb-backup 执行单次备份并将摘要上传至 MinIO/S3，可选发送飞书通知；tidb2tidb 在目标 TiDB 恢复全量备份，并按备份时间戳创建 TiCDC changefeed。数据库与 S3 凭据支持位置参数或环境变量提供，运行时可在后续参数中覆盖限速与 TiUP ctl 版本。适用于需要备份上传与 TiDB 间迁移的运维场景。",
+   "highlights": [
+    "提供 tidb-backup 与 tidb2tidb 两个命令，共用备份和 MinIO 实现",
+    "凭据支持环境变量（TIDB_USER_PWD、TIDB_S3_SECRET 等）或位置参数两种方式",
+    "支持限速设置与交叉编译 Linux amd64，tidb-backup 默认限速 512 MB/s，tidb2tidb 为 1024 MB/s"
+   ],
+   "use_cases": [
+    "对指定 TiDB 数据库执行单次备份并上传至 S3/MinIO 存储",
+    "在目标 TiDB 恢复全量备份后通过 TiCDC changefeed 建立持续同步",
+    "定时备份任务：运行日志与 backup_ts 写入本地 Logs/ 并上传摘要"
+   ]
+  },
+  "sha": "ea39d11bb13b",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b0fb449ad52": {
+  "identity": {
+   "one_liner": "Go 版 WebSocket 聊天閘道與訊息熱點查詢 API 服務",
+   "review": "本倉庫提供三類端點：WebSocket 即時串流閘道、多 NPC 場景導演引擎，以及與 laravel-api 共用同一 OpenAPI 3.1 契約的訊息查詢 API。最新訊息讀 Redis Sentinel 熱快取，歷史翻頁以 (room_id, id) 游標查詢 TiDB。呼叫 Gemini API 未設金鑰時自動降級為內建模擬串流器。適合需要即時聊天閘道與跨語言契約一致性的 Go 服務開發者。",
+   "highlights": [
+    "WebSocket 閘道無狀態設計，跨 Pod 廣播經 Redis Sentinel Pub/Sub 同步，支援逐字串流事件協議",
+    "訊息查詢 API 採 Redis 熱快取讀最新訊息、TiDB 游標分頁讀歷史，與 laravel-api 共用 OpenAPI 3.1 契約",
+    "透過 Docker Compose 與 air 熱重載開發，測試含 Race Detector，日誌為 slog JSON 格式"
+   ],
+   "use_cases": [
+    "需要無狀態水平擴充的 WebSocket 聊天室閘道部署",
+    "多 NPC 依序接話與場景切換的互動場景模擬",
+    "與 Laravel API 並行提供同一契約的 Go 版熱點查詢服務"
+   ]
+  },
+  "sha": "6b0fb449ad52",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

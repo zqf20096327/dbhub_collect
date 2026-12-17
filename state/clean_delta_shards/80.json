@@ -43482,5 +43482,1980 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "eb1945c2d145+2": {
+  "fn": "crazy-goat/tikv-php",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "CI"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    10,
+    3,
+    10
+   ],
+   [
+    "replace",
+    10,
+    12,
+    10,
+    12,
+    [
+     " requirement: Composer refuses to install the package without it. See",
+     " Installation for the per-platform instructions."
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    12,
+    13
+   ],
+   [
+    "replace",
+    13,
+    15,
+    13,
+    15,
+    [
+     " for RawKV TTL. The two are mutually exclusive; see",
+     " Transactions (TxnKV)."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    34,
+    15,
+    34
+   ],
+   [
+    "replace",
+    34,
+    39,
+    34,
+    35,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    35,
+    38
+   ],
+   [
+    "replace",
+    42,
+    43,
+    38,
+    39,
+    [
+     "Which version to require:"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    84,
+    39,
+    80
+   ],
+   [
+    "replace",
+    84,
+    85,
+    80,
+    81,
+    [
+     "sury.org PHP repository, which is not part"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    117,
+    81,
+    113
+   ],
+   [
+    "replace",
+    117,
+    119,
+    113,
+    115,
+    [
+     "The full documentation lives in `docs/` — the",
+     "documentation index links every guide."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    115,
+    116
+   ],
+   [
+    "replace",
+    120,
+    127,
+    116,
+    123,
+    [
+     "- **Getting Started** — Installation, setup, and your first TiKV operations",
+     "- **Configuration** — Client options, TLS, timeouts, retry budgets, logging",
+     "- **Operations** — Complete guide to all RawKV operations",
+     "- **Advanced Features** — Production-ready patterns and optimization",
+     "- **Architecture** — System architecture, design decisions, component details",
+     "- **Error Handling** — Exception hierarchy, per-operation exceptions and retryability",
+     "- **Troubleshooting** — Common issues and solutions"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    128,
+    123,
+    124
+   ],
+   [
+    "replace",
+    128,
+    129,
+    124,
+    125,
+    [
+     "For TxnKV, this README's Transactions section is the"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    131,
+    125,
+    127
+   ],
+   [
+    "replace",
+    131,
+    132,
+    127,
+    128,
+    [
+     "Transaction Operations"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    137,
+    128,
+    133
+   ],
+   [
+    "replace",
+    137,
+    138,
+    133,
+    134,
+    [
+     "Semantic Versioning, but before `1.0.0`"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    141,
+    134,
+    137
+   ],
+   [
+    "replace",
+    141,
+    142,
+    137,
+    138,
+    [
+     "`CHANGELOG.md` marks every breaking change of the public API"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    171,
+    138,
+    167
+   ],
+   [
+    "replace",
+    171,
+    172,
+    167,
+    168,
+    [
+     "release checklist."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    178,
+    168,
+    174
+   ],
+   [
+    "replace",
+    178,
+    179,
+    174,
+    175,
+    [
+     "|Surface|What it covers|"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    180,
+    175,
+    176
+   ],
+   [
+    "replace",
+    180,
+    199,
+    176,
+    195,
+    [
+     "|`RawKv\\RawKvClient`|every public method — the RawKV entry point|",
+     "|`TxnKv\\TxnKvClient`|every public method — `create()`, `begin()` (with its `pessimistic`, `priority`, `enable1Pc`, `enableAsyncCommit` and `eagerPessimisticLocks` options), `beginOptimistic()`, `beginPessimistic()`, `holdGcSafePoint()`, `releaseGcSafePoint()`, `getClusterId()`, `healthCheck()`, `getMetrics()`, `pdClient()`, `reapIdleChannels()`, `refreshRegionCache()`, `preloadRegions()`, `close()` — the TxnKV entry point|",
+     "|`TxnKv\\Transaction`|every public method — the transaction handle|",
+     "|`RawKv\\CasResult`, `RawKv\\ChecksumResult`, `RawKv\\KeyTtl`|the result DTOs of `compareAndSwap()`, `checksum()` and `getKeyTTLResult()`|",
+     "|`RawKv\\ScanIterator`|the iterator returned by `scanIterator()` and `scanPrefixIterator()`|",
+     "|`TxnKv\\TransactionStatus`|the enum returned by `Transaction::getStatus()`|",
+     "|`Exception\\*`|`TiKvException` and every subclass, `NotLeaderHint` (the value object behind `RegionException::$notLeader`), plus `InvalidArgumentException` (which extends PHP's `\\InvalidArgumentException`, not `TiKvException`)|",
+     "|`TxnKv\\Exception\\*`|the seven transaction exceptions: `DeadlockException`, `LockWaitTimeoutException`, `TransactionConflictException`, `TransactionTooLargeException`, `TxnAbortedByGcException`, `TxnRetryableException`, `UndeterminedCommitException`|",
+     "|`Retry\\RetryBudgetExhaustedException`|thrown when the internal retry budget is exhausted|",
+     "|`Retry\\ErrorKind`|the enum behind `RegionException::$errorKind` — the typed variant of a region error|",
+     "|`Observability\\MetricsInterface`|the metrics backend you implement and pass as `options['metrics']`|",
+     "|`Observability\\DetailedMetricsInterface`|the optional extension of `MetricsInterface` for backoff durations, per-store outcomes, lock-resolution results and 2PC phase timings|",
+     "|`Observability\\InMemoryMetrics`|the ready-made in-process backend, for tests and benchmarks|",
+     "|`Observability\\PrometheusMetrics`|the dependency-free Prometheus text-format exporter|",
+     "|`Observability\\TraceEventInterface`|the structured tracing callback you pass as `options['tracer']`|",
+     "|`Observability\\TraceCategory`|the category constants carried by trace events|",
+     "|`Observability\\InMemoryTracer`|the in-process trace-event recorder, for tests and diagnostics|",
+     "|`Region\\ReplicaReadMode`, `Region\\ReplicaReadPolicy`|the values you pass as `options['replicaRead']`|",
+     "|the documented `options[]` keys|every key documented in the configuration guide — `tls`, `timeout`, `metrics`, `tracer`, `apiVersion`, `keyspace`, `replicaRead`, `batchCommands`, `maxScanRows`, `maxConcurrency`, `tsoPoolSize`, …|"
+    ]
+   ],
+   [
+    "equal",
+    199,
+    212,
+    195,
+    208
+   ],
+   [
+    "replace",
+    212,
+    213,
+    208,
+    209,
+    [
+     " `Tls\\`, `Util\\`;"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    214,
+    209,
+    210
+   ],
+   [
+    "replace",
+    214,
+    215,
+    210,
+    211,
+    [
+     " which the table above covers;"
+    ]
+   ],
+   [
+    "equal",
+    215,
+    217,
+    211,
+    213
+   ],
+   [
+    "replace",
+    217,
+    219,
+    213,
+    215,
+    [
+     " `options['tracer']` is configured; write against",
+     " `Observability\\TraceEventInterface`, which is covered;"
+    ]
+   ],
+   [
+    "equal",
+    219,
+    220,
+    215,
+    216
+   ],
+   [
+    "replace",
+    220,
+    222,
+    216,
+    218,
+    [
+     " when no `options['metrics']` is configured; write against",
+     " `Observability\\MetricsInterface`, which is covered;"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    218,
+    219
+   ],
+   [
+    "replace",
+    223,
+    224,
+    219,
+    220,
+    [
+     " escaping the destructor;"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    226,
+    220,
+    222
+   ],
+   [
+    "replace",
+    226,
+    233,
+    222,
+    229,
+    [
+     " `RawKv\\RawKvAtomic`, `RawKv\\RawKvBatch`, `RawKv\\RawKvScanner`,",
+     " `RawKv\\RawKvRangeOps`, `RawKv\\SstIngestor`, `TxnKv\\TxnReader`,",
+     " `TxnKv\\TwoPhaseCommitter`, `TxnKv\\LockResolver`, `TxnKv\\TransactionState`,",
+     " `TxnKv\\RollbackRegroupSignal`, `TxnKv\\ResolvedTxnStatusCache`,",
+     " `TxnKv\\ResolvedLockTracker`, `TxnKv\\KeyErrorMapper`,",
+     " `TxnKv\\KeyErrorOutcome`, `TxnKv\\KeyErrorOutcomeKind`,",
+     " `TxnKv\\KeyErrorProfile`;"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    229,
+    230
+   ],
+   [
+    "replace",
+    234,
+    237,
+    230,
+    233,
+    [
+     " `Retry\\ErrorKind`, which the table above covers: `Retry\\Backoff`,",
+     " `Retry\\BackoffType`, `Retry\\ErrorClassifier`, `Retry\\RetryBudget`,",
+     " `Retry\\RetryExecutor` and `Retry\\RetryVerdict`;"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    238,
+    233,
+    234
+   ],
+   [
+    "replace",
+    238,
+    239,
+    234,
+    235,
+    [
+     " class is part of the promise."
+    ]
+   ],
+   [
+    "equal",
+    239,
+    242,
+    235,
+    238
+   ],
+   [
+    "replace",
+    242,
+    243,
+    238,
+    239,
+    [
+     "Custom Retry (Advanced), and"
+    ]
+   ],
+   [
+    "equal",
+    243,
+    253,
+    239,
+    249
+   ],
+   [
+    "replace",
+    253,
+    265,
+    249,
+    250,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    265,
+    273,
+    250,
+    258
+   ],
+   [
+    "replace",
+    273,
+    319,
+    258,
+    259,
+    [
+     "…（46 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    319,
+    354,
+    259,
+    294
+   ],
+   [
+    "replace",
+    354,
+    363,
+    294,
+    295,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    363,
+    380,
+    295,
+    312
+   ],
+   [
+    "replace",
+    380,
+    381,
+    312,
+    313,
+    [
+     "> writer of the same keys. See Atomic Mode."
+    ]
+   ],
+   [
+    "equal",
+    381,
+    395,
+    313,
+    327
+   ],
+   [
+    "replace",
+    395,
+    411,
+    327,
+    328,
+    [
+     "…（16 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    411,
+    441,
+    328,
+    358
+   ],
+   [
+    "replace",
+    441,
+    442,
+    358,
+    359,
+    [
+     "> Bulk Import (SST Ingest) in the"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    470,
+    359,
+    387
+   ],
+   [
+    "replace",
+    470,
+    485,
+    387,
+    388,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    511,
+    388,
+    414
+   ],
+   [
+    "replace",
+    511,
+    519,
+    414,
+    415,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    519,
+    570,
+    415,
+    466
+   ],
+   [
+    "replace",
+    570,
+    571,
+    466,
+    467,
+    [
+     "||Pessimistic (default)|Optimistic|"
+    ]
+   ],
+   [
+    "equal",
+    571,
+    572,
+    467,
+    468
+   ],
+   [
+    "replace",
+    572,
+    576,
+    468,
+    472,
+    [
+     "|Lock timing|physical lock during each `set()` / `delete()`|lock acquired during prewrite at `commit()`|",
+     "|Where a conflict surfaces|the write call, or `commit()` for the deferred mode|`commit()`|",
+     "|Lock TTL|default 30 s (`pessimisticLockTtlMs`), extended automatically|default `10000 ms + 10 ms` per write-set mutation, capped at `120000 ms` (`optimisticLockTtlMs`)|",
+     "|Fits|contended writes (transfers, counters)|low contention (config, caching)|"
+    ]
+   ],
+   [
+    "equal",
+    576,
+    594,
+    472,
+    490
+   ],
+   [
+    "replace",
+    594,
+    595,
+    490,
+    491,
+    [
+     "Configuration."
+    ]
+   ],
+   [
+    "equal",
+    595,
+    630,
+    491,
+    526
+   ],
+   [
+    "replace",
+    630,
+    636,
+    526,
+    527,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    644,
+    527,
+    535
+   ],
+   [
+    "replace",
+    644,
+    645,
+    535,
+    536,
+    [
+     "See `docs/helpers/faq.md`."
+    ]
+   ],
+   [
+    "equal",
+    645,
+    655,
+    536,
+    546
+   ],
+   [
+    "replace",
+    655,
+    656,
+    546,
+    547,
+    [
+     "|Exception|What to do|"
+    ]
+   ],
+   [
+    "equal",
+    656,
+    657,
+    547,
+    548
+   ],
+   [
+    "replace",
+    657,
+    666,
+    548,
+    557,
+    [
+     "|`TransactionConflictException`|discard, **new transaction**|",
+     "|`DeadlockException`|discard, **new transaction**|",
+     "|`LockWaitTimeoutException`|discard, **new transaction**|",
+     "|`TransactionTooLargeException`|the rejected write was not buffered and no RPC was sent; commit the smaller write set or begin a **new transaction** with larger `maxTxn*` limits|",
+     "|`TxnRetryableException`|escapes only when the internal retry budget ran out — **new transaction**|",
+     "|`TxnAbortedByGcException`|the `startTs` is behind the cluster's GC safe point. **New transaction**; for reads that must outlive `gc_life_time`, call `TxnKvClient::holdGcSafePoint()` first|",
+     "|`UndeterminedCommitException`|outcome unknown — do **not** roll back, resolve out of band|",
+     "|`RegionException`, `GrpcException`, `RetryBudgetExhaustedException`|already retried internally; retry only if the operation is idempotent|",
+     "|`InvalidStateException`, `InvalidArgumentException`|programming or lifecycle error — never retry|"
+    ]
+   ],
+   [
+    "equal",
+    666,
+    668,
+    557,
+    559
+   ],
+   [
+    "replace",
+    668,
+    669,
+    559,
+    560,
+    [
+     "Error Handling."
+    ]
+   ],
+   [
+    "equal",
+    669,
+    685,
+    560,
+    576
+   ],
+   [
+    "replace",
+    685,
+    691,
+    576,
+    577,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    691,
+    714,
+    577,
+    600
+   ],
+   [
+    "replace",
+    714,
+    763,
+    600,
+    601,
+    [
+     "…（49 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    763,
+    776,
+    601,
+    614
+   ],
+   [
+    "replace",
+    776,
+    808,
+    614,
+    615,
+    [
+     "…（32 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    808,
+    844,
+    615,
+    651
+   ],
+   [
+    "replace",
+    844,
+    845,
+    651,
+    652,
+    [
+     "Connection lifecycle and process model)."
+    ]
+   ],
+   [
+    "equal",
+    845,
+    849,
+    652,
+    656
+   ],
+   [
+    "replace",
+    849,
+    850,
+    656,
+    657,
+    [
+     " the transport it built and closes it in `close()`;"
+    ]
+   ],
+   [
+    "equal",
+    850,
+    851,
+    657,
+    658
+   ],
+   [
+    "replace",
+    851,
+    853,
+    658,
+    660,
+    [
+     " your application — the client never closes it, so the same transport can",
+     " serve a RawKV and a transactional client. Close it yourself;"
+    ]
+   ],
+   [
+    "equal",
+    853,
+    854,
+    660,
+    661
+   ],
+   [
+    "replace",
+    854,
+    861,
+    661,
+    668,
+    [
+     " the same rule through its ownership flags: `RawKvClient` defaults",
+     " `ownsGrpcClient` / `ownsPdClient` to `false`, so `close()` and the",
+     " destructor leave both **given** connections open and you can share them",
+     " with other clients — pass `ownsGrpcClient: true` / `ownsPdClient: true` to",
+     " transfer ownership. `TxnKvClient` follows the same rule since #990:",
+     " `ownsGrpcClient` and the new `ownsPdClient` both default to `false` there.",
+     " Either way, the client still clears its own region cache."
+    ]
+   ],
+   [
+    "equal",
+    861,
+    866,
+    668,
+    673
+   ],
+   [
+    "replace",
+    866,
+    877,
+    673,
+    674,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    877,
+    913,
+    674,
+    710
+   ],
+   [
+    "replace",
+    913,
+    915,
+    710,
+    712,
+    [
+     " the process (until the process ends or the per-target persist bound drops",
+     " the entry). It does not tear the connection down."
+    ]
+   ],
+   [
+    "equal",
+    915,
+    916,
+    712,
+    713
+   ],
+   [
+    "replace",
+    916,
+    924,
+    713,
+    721,
+    [
+     " replacement channel is built with `'force_new' => true` and",
+     " `'grpc.use_local_subchannel_pool' => 1`. The first keeps it out of",
+     " ext-grpc's persistent table; the second keeps its subchannel out of gRPC",
+     " core's global subchannel pool, which would otherwise hand the new channel",
+     " the existing subchannel — and with it the TCP connection that just failed",
+     " (issue #717). The retry path is its caller — it closes the channel after a",
+     " transport error. The idle and the LRU evictions are different: they keep",
+     " both pools, so a later call reuses the warm connection."
+    ]
+   ],
+   [
+    "equal",
+    924,
+    937,
+    721,
+    734
+   ],
+   [
+    "replace",
+    937,
+    950,
+    734,
+    735,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    950,
+    954,
+    735,
+    739
+   ],
+   [
+    "replace",
+    954,
+    955,
+    739,
+    740,
+    [
+     "`KeyRedactor` replaces each key with a"
+    ]
+   ],
+   [
+    "equal",
+    955,
+    969,
+    740,
+    754
+   ],
+   [
+    "replace",
+    969,
+    970,
+    754,
+    755,
+    [
+     "Log Redaction for the format, the"
+    ]
+   ],
+   [
+    "equal",
+    970,
+    979,
+    755,
+    764
+   ],
+   [
+    "replace",
+    979,
+    1040,
+    764,
+    765,
+    [
+     "…（61 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1040,
+    1049,
+    765,
+    774
+   ],
+   [
+    "replace",
+    1049,
+    1050,
+    774,
+    775,
+    [
+     "and `GrpcStatusCode` are not operations; the Internal section"
+    ]
+   ],
+   [
+    "equal",
+    1050,
+    1053,
+    775,
+    778
+   ],
+   [
+    "replace",
+    1053,
+    1054,
+    778,
+    779,
+    [
+     "docs/release-workflow.md."
+    ]
+   ],
+   [
+    "equal",
+    1054,
+    1102,
+    779,
+    827
+   ],
+   [
+    "replace",
+    1102,
+    1103,
+    827,
+    828,
+    [
+     "- ✅ **Tracing hooks** — `options['tracer']` accepts a `TraceEventInterface` callback; the client emits structured events for gRPC calls, 2PC phases and lock resolution, ready to bridge to OpenTelemetry (see Tracing)"
+    ]
+   ],
+   [
+    "equal",
+    1103,
+    1119,
+    828,
+    844
+   ],
+   [
+    "replace",
+    1119,
+    1120,
+    844,
+    845,
+    [
+     "reference, with the defaults, is in Configuration."
+    ]
+   ],
+   [
+    "equal",
+    1120,
+    1121,
+    845,
+    846
+   ],
+   [
+    "replace",
+    1121,
+    1122,
+    846,
+    847,
+    [
+     "|Option|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    1122,
+    1123,
+    847,
+    848
+   ],
+   [
+    "replace",
+    1123,
+    1150,
+    848,
+    875,
+    [
+     "|`tls`|Server or mutual TLS, from file paths or inline PEM|",
+     "|`allowInsecure`|`false` refuses to open a channel without usable TLS credentials|",
+     "|`timeout`|A gRPC deadline per operation class — read, write, batch, scan, delete-range, checksum, ingest, PD, TSO, lock resolution|",
+     "|`slowLog`|Thresholds above which a RawKV operation is logged as slow (RawKV only; `TxnKvClient::create()` rejects it)|",
+     "|`metrics`|A `MetricsInterface` backend for the RPC, retry and region-cache counters|",
+     "|`tracer`|A `TraceEventInterface` callback for structured trace events (gRPC calls, 2PC phases, lock resolution)|",
+     "|`retryDeadlineMs`|Wall-clock bound on one retry loop|",
+     "|`retryClassifier`|A callable `TiKvException -> RetryVerdict` consulted before the built-in classifier on every retry loop (Custom Retry)|",
+     "|`keyRedactor`|A `KeyRedactorInterface` scoping this client's key redaction to an instance; omit it for the process-global `KeyRedactor::shared()` default (Log Redaction)|",
+     "|`maxConcurrency`|Maximum number of in-flight requests in the batch and range fan-outs; on TxnKV it caps the prewrite/commit sub-batch fan-out and is overridable per transaction on `begin()`|",
+     "|`maxIngestSize`|Payload cap (keys plus values) for one `ingest()` call; `0` (default) = unlimited, exceeding it throws `IngestTooLargeException`|",
+     "|`maxScanRows`|Row cap for an unbounded (`limit: 0`) scan; exceeding it throws `ScanLimitExceededException`|",
+     "|`replicaRead`|A `ReplicaReadPolicy` object — `ReplicaReadMode::Leader`, `::Follower`, `::Mixed` or `::PreferLeader` (Replica Reads)|",
+     "|`requestContext`|A `RequestContextOptions` object — isolation level, not-fill-cache, max execution duration, request source, resource group tag/name and busy threshold applied to every request (Request Context Controls)|",
+     "|`batchCommands`|RawKV experimental RPC multiplexing over the `BatchCommands` stream|",
+     "|`resourceGroup` / `resourceGroupTag`|Resource-control attribution — the resource group and opaque tag sent on every request's `Context` (Resource Control)|",
+     "|`apiVersion` / `keyspace`|API V2 with a named keyspace|",
+     "|`grpc`|gRPC channel arguments — message sizes, keepalive, compression, the HTTP/2 window size and the channel pool (`maxChannels` / `idleTtlMs` entries — how many channels the transport keeps open and after how long an unused one is evicted; Channel Pool)|",
+     "|`maxChannels` / `idleTtlMs`|Deprecated top-level aliases of the `grpc` channel-pool entries — accepted for one release; the `grpc` values win when both are given (Channel Pool)|",
+     "|`grpcClient`|A transport the application built — the client uses it as it is and never closes it (Sharing One Transport)|",
+     "|`tsoPoolSize` / `lowResTimestampMaxStalenessMs`|TSO batching and the low-resolution timestamp cache of the TxnKV timestamp oracle|",
+     "|`expectedClusterId`|The PD cluster ID every PD/TSO response must report when set — a mismatch or a missing cluster-ID header throws instead of adopting the server's value (Cluster Identity Verification)|",
+     "|`allowedStoreHosts` / `storeHostPolicy` / `allowedStorePorts`|Which store addresses the client is allowed to talk to|",
+     "|`gcSafePointValidation` / `gcSafePointRefreshMs`|TxnKV GC safe-point validation and its refresh interval|",
+     "|`lockWaitTimeMs`|TxnKV client-wide pessimistic-lock wait timeout; `begin()` overrides it per transaction (Pessimistic Lock Wait Timeout)|",
+     "|`regionCacheRefreshMs`|Minimum interval between non-forced `refreshRegionCache()` ticks; `0` (default) disables the non-forced refresh, which is opt-in (Region Cache Refresh and Preload)|",
+     "|`storeHealthFailureThreshold` / `storeHealthCooldownMs` / `storeHealthFailureWindowMs` / `storeHealthSlowThresholdMs`|Store-health demotion tuning: failures against one store before it is marked unhealthy (default `3`), cooldown in milliseconds (default `1000`), failure window in milliseconds (default `60000`), slow-success threshold in milliseconds (default `0` = disabled) (Store Health Tuning)|"
+    ]
+   ],
+   [
+    "equal",
+    1150,
+    1173,
+    875,
+    898
+   ],
+   [
+    "replace",
+    1173,
+    1174,
+    898,
+    899,
+    [
+     "Atomic Operations) and `setColumnFamily()` /"
+    ]
+   ],
+   [
+    "equal",
+    1174,
+    1177,
+    899,
+    902
+   ],
+   [
+    "replace",
+    1177,
+    1178,
+    902,
+    903,
+    [
+     "- ✅ **Typed exceptions** — a dedicated exception class per failure mode; all of them but `InvalidArgumentException` (which extends PHP's `\\InvalidArgumentException`) extend `TiKvException`; the most common exceptions and their retryability verdict are listed in Error Handling"
+    ]
+   ],
+   [
+    "equal",
+    1178,
+    1183,
+    903,
+    908
+   ],
+   [
+    "replace",
+    1183,
+    1184,
+    908,
+    909,
+    [
+     "- ✅ **Region cache refresh and preload** — opt-in, PHP-process-model friendly (no timers): call `refreshRegionCache()` from a worker tick (throttled by `options['regionCacheRefreshMs']`, default `0` = disabled) and `preloadRegions([['start', 'end'], ...])` at boot to warm the keys the worker will touch without serving a read. Both keep the old entry and only log when PD fails, and are no-ops after `close()` (Region Cache Refresh and Preload)"
+    ]
+   ],
+   [
+    "equal",
+    1184,
+    1185,
+    909,
+    910
+   ],
+   [
+    "replace",
+    1185,
+    1186,
+    910,
+    911,
+    [
+     "- ✅ **Retry Logic** — Automatic retry with exponential backoff; the wall-clock bound of one retry loop is `options['retryDeadlineMs']` and `options['retryClassifier']` extends or overrides the built-in error classification per client (`RetryVerdict::pass()` keeps it) (see Retry System and Custom Retry)"
+    ]
+   ],
+   [
+    "equal",
+    1186,
+    1189,
+    911,
+    914
+   ],
+   [
+    "replace",
+    1189,
+    1190,
+    914,
+    915,
+    [
+     "- ✅ **Lifecycle** — `close()` clears the region cache and closes the PD connection; the gRPC transport is closed with it only when the client owns it — a transport passed in through `options['grpcClient']` belongs to the application and is never closed by the client (see Connection Lifetime and Transport Ownership)"
+    ]
+   ],
+   [
+    "equal",
+    1190,
+    1208,
+    915,
+    933
+   ],
+   [
+    "replace",
+    1208,
+    1244,
+    933,
+    934,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1244,
+    1252,
+    934,
+    942
+   ],
+   [
+    "replace",
+    1252,
+    1262,
+    942,
+    943,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1262,
+    1305,
+    943,
+    986
+   ],
+   [
+    "replace",
+    1305,
+    1335,
+    986,
+    987,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1335,
+    1337,
+    987,
+    989
+   ],
+   [
+    "replace",
+    1337,
+    1338,
+    989,
+    990,
+    [
+     "The full list of options lives in docs/configuration.md."
+    ]
+   ],
+   [
+    "equal",
+    1338,
+    1341,
+    990,
+    993
+   ],
+   [
+    "replace",
+    1341,
+    1342,
+    993,
+    994,
+    [
+     "Slow Operation Logging for the"
+    ]
+   ],
+   [
+    "equal",
+    1342,
+    1353,
+    994,
+    1005
+   ],
+   [
+    "replace",
+    1353,
+    1354,
+    1005,
+    1006,
+    [
+     "> TTL (Time-To-Live)."
+    ]
+   ],
+   [
+    "equal",
+    1354,
+    1356,
+    1006,
+    1008
+   ],
+   [
+    "replace",
+    1356,
+    1357,
+    1008,
+    1009,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1357,
+    1363,
+    1009,
+    1015
+   ],
+   [
+    "replace",
+    1363,
+    1364,
+    1015,
+    1016,
+    [
+     "- ✅ **Transactional reverse scan and range deletion** — `Transaction::reverseScan()` / `scan(..., reverse: true)` walk regions top-down and observe buffered writes; `deleteRange()` buffers atomic tombstones for a bounded range (#435)"
+    ]
+   ],
+   [
+    "equal",
+    1364,
+    1391,
+    1016,
+    1043
+   ],
+   [
+    "replace",
+    1391,
+    1399,
+    1043,
+    1051,
+    [
+     "- ✅ **Configurable gRPC channel parameters** — message sizes, keepalive, `keepalivePermitWithoutCalls`, compression and the HTTP/2 initial window size (#423)",
+     "- ✅ **Store health tracking and failover** — a per-store circuit breaker with cooldown, half-open probing, `StoreUnavailableException` and replica-read exclusion (#424)",
+     "- ✅ **PD connection reuse** — `TxnKvClient::pdClient()` exposes the client's own `PdClientInterface` for cluster inspection and tests (#515)",
+     "- ✅ **Explicit pessimistic key locking** — `Transaction::lockKeys()` and `getForUpdate()` acquire locks without writing, with the same conflict, deadlock and wait-timeout handling (#436)",
+     "- ✅ **Peer-role awareness** — `PeerInfo` carries the TiKV role and a learner or witness can never be adopted as the leader (#258)",
+     "- ✅ **Prometheus exporter and tracing hooks** — a dependency-free `PrometheusMetrics` backend, the optional `DetailedMetricsInterface` metric set (backoff, per-store outcomes, lock resolution, 2PC timings) and a `TraceEventInterface` callback for bridging to OpenTelemetry (#434)",
+     "- ✅ **`RawBatchScan` for multi-range scans** — `batchScan()` groups the ranges by region and sends one `RawBatchScan` per region, with the per-range result shape unchanged (#433)",
+     "- ✅ **Read-through locks for snapshot reads** — locks resolved by a transaction are sent as `resolved_locks`/`committed_locks` on later requests, split by the snapshot's `start_ts` (#432)"
+    ]
+   ],
+   [
+    "equal",
+    1399,
+    1413,
+    1051,
+    1065
+   ],
+   [
+    "replace",
+    1413,
+    1420,
+    1065,
+    1066,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    1420,
+    1421,
+    1066,
+    1067
+   ],
+   [
+    "delete",
+    1421,
+    1422,
+    1067,
+    1067
+   ],
+   [
+    "equal",
+    1422,
+    1423,
+    1067,
+    1068
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "4ecd3c0510d3+2": {
+  "fn": "Eitan19/petah-tikva-weather",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    6,
+    0,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "הדף עם תחזית לפי מזג האוויר של היום"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    5,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     "|קובץ|תפקיד|"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    23,
+    10,
+    21,
+    [
+     "|`collect_data.py`|איסוף הנתונים מהאינטרנט ושמירתם בקבצים|",
+     "|`data.csv`|הנתונים לאימון ולהערכת הדיוק: 3,286 ימים, 2017 עד 2025|",
+     "|`new_data.csv`|נתונים חדשים לבדיקת המודל השמור: 333 ימים מ־2026|",
+     "|`features.py`|הכנת הנתונים למודל, משותף למחברות ולשרת|",
+     "|`train.ipynb`|אימון המודל, הערכת דיוק, גרפים ושמירת המודל|",
+     "|`test.ipynb`|בדיקת המודל השמור על הנתונים החדשים|",
+     "|`model.pkl`|המודל המאומן|",
+     "|`server.py`|שרת FastAPI שמחזיר חיזוי ומציג את הדף|",
+     "|`index.html`|הדף המעוצב|",
+     "|`requirements.txt`|הספריות הנדרשות|",
+     "|`images/`|גרפים וצילומי מסך|"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    30,
+    21,
+    28
+   ],
+   [
+    "delete",
+    30,
+    32,
+    28,
+    28
+   ],
+   [
+    "equal",
+    32,
+    36,
+    28,
+    32
+   ],
+   [
+    "delete",
+    36,
+    38,
+    32,
+    32
+   ],
+   [
+    "equal",
+    38,
+    39,
+    32,
+    33
+   ],
+   [
+    "delete",
+    39,
+    41,
+    33,
+    33
+   ],
+   [
+    "equal",
+    41,
+    46,
+    33,
+    38
+   ],
+   [
+    "delete",
+    46,
+    48,
+    38,
+    38
+   ],
+   [
+    "equal",
+    48,
+    49,
+    38,
+    39
+   ],
+   [
+    "delete",
+    49,
+    51,
+    39,
+    39
+   ],
+   [
+    "equal",
+    51,
+    56,
+    39,
+    44
+   ],
+   [
+    "delete",
+    56,
+    58,
+    44,
+    44
+   ],
+   [
+    "equal",
+    58,
+    59,
+    44,
+    45
+   ],
+   [
+    "delete",
+    59,
+    61,
+    45,
+    45
+   ],
+   [
+    "equal",
+    61,
+    66,
+    45,
+    50
+   ],
+   [
+    "delete",
+    66,
+    68,
+    50,
+    50
+   ],
+   [
+    "equal",
+    68,
+    72,
+    50,
+    54
+   ],
+   [
+    "replace",
+    72,
+    73,
+    54,
+    55,
+    [
+     "הנתונים נאספו מ־Open-Meteo עבור פתח תקווה. כל שורה היא יום אחד:"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    55,
+    56
+   ],
+   [
+    "replace",
+    74,
+    75,
+    56,
+    57,
+    [
+     "|עמודה|משמעות|"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    76,
+    57,
+    58
+   ],
+   [
+    "replace",
+    76,
+    82,
+    58,
+    64,
+    [
+     "|`Date`|תאריך|",
+     "|`MaxTemp`|טמפרטורה מקסימלית (°C)|",
+     "|`Humidity`|לחות ממוצעת (%)|",
+     "|`WindSpeed`|מהירות רוח מקסימלית (קמ\"ש)|",
+     "|`Pressure`|לחץ אוויר ממוצע (hPa)|",
+     "|`TomorrowMaxTemp`|הטמפרטורה המקסימלית ביום שאחרי, אותה המודל חוזה|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    93,
+    64,
+    75
+   ],
+   [
+    "replace",
+    93,
+    94,
+    75,
+    76,
+    [
+     "|מדד|המודל|ניחוש \"מחר כמו היום\"|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    76,
+    77
+   ],
+   [
+    "replace",
+    95,
+    97,
+    77,
+    79,
+    [
+     "|MAE, הטעות הממוצעת|**1.65°**|1.80°|",
+     "|R²|**0.85**|0.80|"
+    ]
+   ],
+   [
+    "equal",
+    97,
+    102,
+    79,
+    84
+   ],
+   [
+    "replace",
+    102,
+    103,
+    84,
+    85,
+    [
+     "אמיתי מול חזוי"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    106,
+    85,
+    88
+   ],
+   [
+    "replace",
+    106,
+    107,
+    88,
+    89,
+    [
+     "חישוב הטעות"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    110,
+    89,
+    92
+   ],
+   [
+    "replace",
+    110,
+    111,
+    92,
+    93,
+    [
+     "התפלגות הטעויות"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    114,
+    93,
+    96
+   ],
+   [
+    "replace",
+    114,
+    115,
+    96,
+    97,
+    [
+     "טעות לפי חודש"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    120,
+    97,
+    102
+   ],
+   [
+    "replace",
+    120,
+    121,
+    102,
+    103,
+    [
+     "בדיקה על 2026"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    128,
+    103,
+    110
+   ],
+   [
+    "replace",
+    128,
+    129,
+    110,
+    111,
+    [
+     "מצב התחלתי"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    132,
+    111,
+    114
+   ],
+   [
+    "replace",
+    132,
+    133,
+    114,
+    115,
+    [
+     "תחזית ליום חורף"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    136,
+    115,
+    118
+   ],
+   [
+    "replace",
+    136,
+    137,
+    118,
+    119,
+    [
+     "תחזית ליום קיץ"
+    ]
+   ],
+   [
+    "equal",
+    137,
+    140,
+    119,
+    122
+   ],
+   [
+    "replace",
+    140,
+    141,
+    122,
+    123,
+    [
+     "קלט לא תקין בדף"
+    ]
+   ],
+   [
+    "equal",
+    141,
+    144,
+    123,
+    126
+   ],
+   [
+    "replace",
+    144,
+    145,
+    126,
+    127,
+    [
+     "|כתובת|מה מחזירה|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    127,
+    128
+   ],
+   [
+    "replace",
+    146,
+    150,
+    128,
+    132,
+    [
+     "|`GET /`|הדף המעוצב|",
+     "|`GET /today`|מזג האוויר של היום בפתח תקווה (דורש חיבור לאינטרנט)|",
+     "|`GET /predict`|חיזוי למחר|",
+     "|`GET /docs`|דף אינטראקטיבי לבדיקת השרת|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    153,
+    132,
+    135
+   ],
+   [
+    "replace",
+    153,
+    154,
+    135,
+    136,
+    [
+     "|פרמטר|משמעות|תחום|"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    155,
+    136,
+    137
+   ],
+   [
+    "replace",
+    155,
+    160,
+    137,
+    142,
+    [
+     "|`today`|התאריך של היום|`YYYY-MM-DD`|",
+     "|`max_temp`|טמפרטורה מקסימלית (°C)|0 עד 50|",
+     "|`humidity`|לחות ממוצעת (%)|0 עד 100|",
+     "|`wind_speed`|מהירות רוח מקסימלית (קמ\"ש)|0 עד 100|",
+     "|`pressure`|לחץ אוויר ממוצע בגובה הקרקע, ולא בגובה פני הים (hPa)|980 עד 1040|"
+    ]
+   ],
+   [
+    "equal",
+    160,
+    163,
+    142,
+    145
+   ],
+   [
+    "replace",
+    163,
+    164,
+    145,
+    146,
+    [
+     "חיזוי תקין"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    167,
+    146,
+    149
+   ],
+   [
+    "replace",
+    167,
+    168,
+    149,
+    150,
+    [
+     "קלט לא תקין"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    171,
+    150,
+    153
+   ],
+   [
+    "replace",
+    171,
+    172,
+    153,
+    154,
+    [
+     "דף התיעוד"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    181,
+    154,
+    163
+   ],
+   [
+    "replace",
+    181,
+    184,
+    163,
+    164,
+    [
+     "Weather data by Open-Meteo.com, ברישיון CC BY 4.0. שמות העמודות שונו, ונוספה העמודה `TomorrowMaxTemp`."
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

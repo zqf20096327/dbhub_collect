@@ -38595,5 +38595,170 @@
    ]
   ],
   "at": "2026-12-03"
+ },
+ "51473a593d5e+2": {
+  "fn": "Pjhhhhh/database-mcp",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "单一源码仓库承载四个按数据库类型独立注册的 stdio MCP 入口（`dm`、`mysql`、`opengauss`、`postgresql`）。各入口复用 local_db_mcp 中的配置校验、SQL 语法树检查、事务生命周期管理与驱动级取消；核心术语见 GLOSSARY.md。"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    3,
+    4
+   ],
+   [
+    "replace",
+    4,
+    10,
+    4,
+    10,
+    [
+     "|引擎参数|驱动栈|说明|",
+     "|---|---|---|",
+     "|`--engine dm`|JPype + 外置 `DmJdbcDriver8.jar` + Java 17|仅在 `dm` 请求时懒加载 JVM，支持 macOS、Linux 与 Windows|",
+     "|`--engine mysql`|`mysql-connector-python`|通过独立控制连接执行 `KILL QUERY` 取消慢查询|",
+     "|`--engine opengauss`|`psycopg2-binary`|本地分区表按普通表处理原子校验|",
+     "|`--engine postgresql`|`psycopg2-binary`|递归核验分区与继承链|"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    33,
+    10,
+    33
+   ],
+   [
+    "replace",
+    33,
+    34,
+    33,
+    34,
+    [
+     "默认读取 `~/.config/database-mcp/connections.json`，可通过 `DATABASE_MCP_CONFIG` 环境变量或 `--config` 参数覆盖。配置结构见 connections.example.json。"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    47,
+    34,
+    47
+   ],
+   [
+    "replace",
+    47,
+    53,
+    47,
+    48,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    61,
+    48,
+    56
+   ],
+   [
+    "replace",
+    61,
+    69,
+    56,
+    64,
+    [
+     "|工具|用途与返回值|",
+     "|---|---|",
+     "|`db_info`|数据库版本、当前身份与命名空间；达梦普通账号无 `SYS.V$DATABASE` 或 `SYS.SYSOBJECTS` 权限时自动降级查询 `DUAL` 与 `SYS.ALL_*` 视图|",
+     "|`db_list_schemas`|列出命名空间；MySQL 返回 database，其余引擎返回 schema 与 owner|",
+     "|`db_list_tables`|按原名列出指定命名空间的表与视图|",
+     "|`db_describe_table`|返回列定义与列注释，附带 `table_comment`、`constraints`（主键/唯一/外键/检查）与 `indexes`（索引名/是否唯一/列名）|",
+     "|`db_query`|在真实只读事务与 AST 检查下执行单条只读 SQL，支持 `params`、`limit`（默认 100）与 `timeout_seconds`|",
+     "|`db_execute`|通过 `sql` 执行单条原生 SQL，或通过 `statements` 执行同连接原子 DML 批次|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    85,
+    64,
+    80
+   ],
+   [
+    "replace",
+    85,
+    93,
+    80,
+    81,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    81,
+    82
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "18bf09b2b5cf+2": {
+  "fn": "foxy8632-ship-it/cinema-booking-website",
+  "clean_ver": "2",
+  "raw_lines": 99,
+  "ops": [
+   [
+    "equal",
+    0,
+    99,
+    0,
+    99
+   ],
+   [
+    "delete",
+    99,
+    101,
+    99,
+    99
+   ],
+   [
+    "equal",
+    101,
+    104,
+    99,
+    102
+   ],
+   [
+    "delete",
+    104,
+    105,
+    102,
+    102
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

@@ -3534,5 +3534,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c565c53cc404": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 Java 客户端与 JDBC 驱动，基于 HTTP 协议交互",
+   "review": "该仓库包含 ClickHouse 团队维护的 Java Client 与 JDBC 驱动。Java Client 是核心组件，通过 HTTP 协议提供与数据库交互的 API；JDBC 驱动基于该 API 实现 JDBC 规范，另提供 R2DBC 驱动。组件同时支持 ClickHouse Cloud 与自部署环境，经 Maven Central 发布。仓库存在 V1/V2 两代组件，V1 计划于 2025 年弃用，0.9.0 版本将调整部分 JDBC classifier。",
+   "highlights": [
+    "Java Client 通过 HTTP 协议访问数据库，支持 LZ4 请求/响应压缩、HTTPS、mTLS 客户端证书与带认证的 HTTP 代理",
+    "Client V2 支持 Java 对象序列化/反序列化、命名参数、失败重试，并对失败节点实施 30 秒隔离",
+    "兼容所有仍在维护期的 ClickHouse LTS 版本，Nightly 构建发布于 Sonatype 快照仓库"
+   ],
+   "use_cases": [
+    "Java 应用通过 JDBC 接口连接 ClickHouse Cloud 或自部署实例进行查询与写入",
+    "基于响应式编程栈的项目使用 R2DBC 驱动访问 ClickHouse",
+    "需要 LZ4 压缩传输、SSL 客户端认证或连接池等 HTTP 层能力的集成开发"
+   ]
+  },
+  "sha": "c565c53cc404",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58614849e444": {
+  "identity": {
+   "one_liner": "Go实现的MySQL协议兼容单机关系数据库，含InnoDB风格存储引擎",
+   "review": "XMySQL Server 是一个用 Go 编写的实验性单节点数据库服务器，实现 MySQL 线协议，可在协议层对接 mysql CLI、JDBC 等客户端。内部包含 SQL 解析器、Volcano 执行管线、B+Tree 页式存储、MVCC 与 redo/undo 日志。项目定位为研究、教学与工程实践用途，README 明确声明未达到生产可用，兼容性为部分实现，默认配置绑定 127.0.0.1:3309。",
+   "highlights": [
+    "实现 MySQL 握手协议与 COM_QUERY、预编译语句、服务端游标等协议命令，可用 MySQL 兼容客户端连接",
+    "存储层包含页式布局、LRU 缓冲池、B+Tree 索引、MVCC 可见性与锁，以及 redo/undo 日志和崩溃恢复、doublewrite",
+    "提供逻辑复制、备份工具、结构化日志与指标观测钩子，测试覆盖 Go 单元/集成测试及 Maven JDBC 兼容性套件"
+   ],
+   "use_cases": [
+    "数据库系统教学与研究：完整阅读源码以学习存储布局、并发控制、恢复与查询执行的实现",
+    "用 mysql CLI、JDBC 驱动或 DataGrip 等客户端对接 MySQL 线协议做开发调试",
+    "在支持的 SQL 子集（CRUD、预编译语句、事务、常见 DDL）上运行功能验证与集成测试"
+   ]
+  },
+  "sha": "58614849e444",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f3e848e91b58": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 TiDB 的摩托车/滑板车时租日租预订平台",
+   "review": "BikeRental 是一个前后端分离的租车组合项目：前端为原生 JavaScript，后端为 Java 17 Spring Boot API，数据存储于 TiDB Cloud。客户可浏览车辆、比对最多三辆车、提交预订并取消；管理员负责车队管理、审批预订、维护优惠券与导出 Excel 报表。注册需邮箱 OTP 验证，支付在取车时线下完成，系统未包含在线支付。新克隆的仓库为空目录，不含生产数据。",
+   "highlights": [
+    "支持 JWT 认证、BCrypt 加密与六位邮箱 OTP 验证，含过期、重发间隔与错误尝试次数限制",
+    "提供车辆对比（最多三辆）、收藏、评分评论、优惠券折扣及 PDF 预订摘要与支付收据生成",
+    "图片上传优先走 Cloudinary，服务不可用时回退存储至 TiDB 数据库"
+   ],
+   "use_cases": [
+    "摩托车/滑板车按时或按天出租的小型租车店铺管理车队与预订",
+    "需要邮箱验证、预订审批流程与线下收款流程的预订系统示例学习",
+    "Spring Boot + 原生 JavaScript + TiDB Cloud 技术栈的全栈开发参考项目"
+   ]
+  },
+  "sha": "f3e848e91b58",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "614ca9d88c25": {
+  "identity": {
+   "one_liner": "将 64×32 Tidbyt/Tronbyt 屏幕变成影音设备 Now Playing 显示的服务",
+   "review": "avr-tidbyt 是一个 Node.js 服务，轮询 Yamaha MusicCast、Sonos、Apple TV 4K 和 LG webOS 设备，将曲目、艺术家、音频格式（编解码器/采样率/位深）及 Dolby Vision/HDR/SDR 等信息渲染到 64×32 的 Tidbyt 或 Tronbyt 屏幕上。通过 .env 或 displays.json 配置单屏或多屏，提供 preview 和 push 命令；需 Node.js 22.9+，源码适配器位于 src/sources/。",
+   "highlights": [
+    "轮询 Yamaha MusicCast、Sonos S2、Apple TV 4K 和 LG webOS 设备获取播放状态",
+    "渲染音频编解码器、采样率、位深，以及 LG TV 报告的 Dolby Vision/HDR/SDR 模式",
+    "支持单屏与多屏配置，提供 npm run preview 本地预览和 npm run push 推送"
+   ],
+   "use_cases": [
+    "家庭影院中用 64×32 小屏显示当前播放的电影和音频信息",
+    "独立 Sonos 房间的 Now Playing 展示",
+    "多房间场景下按房间 ID 配置和预览多个显示屏"
+   ]
+  },
+  "sha": "614ca9d88c25",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

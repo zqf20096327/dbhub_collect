@@ -40798,5 +40798,877 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "ae609175be6a+2": {
+  "fn": "dulao5/tf-aws-tidb",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "delete",
+    3,
+    5,
+    3,
+    3
+   ],
+   [
+    "equal",
+    5,
+    12,
+    3,
+    10
+   ],
+   [
+    "replace",
+    12,
+    34,
+    10,
+    11,
+    [
+     "…（22 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    38,
+    11,
+    15
+   ],
+   [
+    "replace",
+    38,
+    39,
+    15,
+    16,
+    [
+     "|Component|Configuration|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    40,
+    16,
+    17
+   ],
+   [
+    "replace",
+    40,
+    48,
+    17,
+    23,
+    [
+     "|**Network**|3-AZ VPC (`172.20.0.0/16`), 1 shared NAT Gateway for outbound traffic (`single_nat_gateway = true`), **zero `0.0.0.0/0` inbound rules**, no API Gateways.|",
+     "|**Bastion (`m8g.xlarge`)**|Deployed in `private_subnets[0]` with **no public IP**, **no inbound SG rules (port 22 closed)**, **no EC2 KeyPair**, and **zero SSH keys on disk**. Accessed exclusively via AWS SSM (`AmazonSSMManagedInstanceCore`). Hosts `tiup`, `mariadb`, `sysbench`, Prometheus, and Grafana.|",
+     "|**3 TiDB Nodes (`m8g.4xlarge` x 3)**|Deployed across 3 AZs (`2a/2b/2c`) with 500 GiB `gp3` `/data` disks (8000 IOPS / 500 MB/s). **No SSM** (`iam_instance_profile` omitted). SSH accepts **only** your local public key (`var.private_vm_public_key_path`).|",
+     "|**Owner-Scoped SSM Role**|`ssm.tf` provisions `<prefix>-<region>-ssm-login-role`, restricting `sts:AssumeRole` by `aws:userid` (`*:<owner_email>`) and restricting `ssm:StartSession` / `ec2-instance-connect:SendSSHPublicKey` to EC2 instances tagged `Owner = <owner_email>`.|",
+     "|**Preflight `ssh-agent` Check**|`preflight.tf` verifies your local `ssh-agent` has the private key matching `var.private_vm_public_key_path` loaded before `terraform apply` (never blocks `terraform destroy`).|",
+     "|**VM Init Hygiene**|`user_data` automatically removes unused `python3-lxml`, `/root/.ssh/authorized_keys`, and cloud-init cached `/var/lib/cloud/instances/*/user-data*`.|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    63,
+    23,
+    38
+   ],
+   [
+    "delete",
+    63,
+    65,
+    38,
+    38
+   ],
+   [
+    "equal",
+    65,
+    112,
+    38,
+    85
+   ],
+   [
+    "delete",
+    112,
+    114,
+    85,
+    85
+   ],
+   [
+    "equal",
+    114,
+    122,
+    85,
+    93
+   ],
+   [
+    "replace",
+    122,
+    131,
+    93,
+    94,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    131,
+    158,
+    94,
+    121
+   ],
+   [
+    "delete",
+    158,
+    160,
+    121,
+    121
+   ],
+   [
+    "equal",
+    160,
+    168,
+    121,
+    129
+   ],
+   [
+    "replace",
+    168,
+    174,
+    129,
+    130,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    175,
+    130,
+    131
+   ],
+   [
+    "delete",
+    175,
+    177,
+    131,
+    131
+   ],
+   [
+    "equal",
+    177,
+    183,
+    131,
+    137
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "aa6bcda1f706+2": {
+  "fn": "FranNMK/dorm-master",
+  "clean_ver": "2",
+  "raw_lines": 7,
+  "ops": [
+   [
+    "replace",
+    0,
+    7,
+    0,
+    3,
+    [
+     "Dorm-Master emblem",
+     " Dorm-Master ",
+     " Multi-tenant web platform for boarding and dormitory management — built for Kenyan secondary schools. "
+    ]
+   ],
+   [
+    "equal",
+    7,
+    10,
+    3,
+    6
+   ],
+   [
+    "replace",
+    10,
+    11,
+    6,
+    7,
+    [
+     "|Required deliverable|Where to find it|"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    7,
+    8
+   ],
+   [
+    "replace",
+    12,
+    21,
+    8,
+    17,
+    [
+     "|Live application (frontend + backend)|https://dorm-master.vercel.app (one Next.js deployment; API routes in `src/app/api/`). Deployed commit: https://dorm-master.vercel.app/api/health|",
+     "|README|this file|",
+     "|DEPLOYMENT.md|DEPLOYMENT.md|",
+     "|CONTRIBUTIONS.md|CONTRIBUTIONS.md|",
+     "|Unit tests (`*.spec.ts`, `*.test.ts`)|`src/lib/__tests__/` and `src/lib/students/`|",
+     "|End-to-end / route tests (`*.e2e-spec.ts`)|`src/app/api/__tests__/`|",
+     "|Test results|docs/TEST_REPORT.md|",
+     "|Commit history|https://github.com/FranNMK/dorm-master/commits/main|",
+     "|System design and stack decision|ADRs, Phase 1 design|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    23,
+    17,
+    19
+   ],
+   [
+    "delete",
+    23,
+    25,
+    19,
+    19
+   ],
+   [
+    "equal",
+    25,
+    30,
+    19,
+    24
+   ],
+   [
+    "replace",
+    30,
+    31,
+    24,
+    25,
+    [
+     "|Phase|Folder|Description|"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    25,
+    26
+   ],
+   [
+    "replace",
+    32,
+    34,
+    26,
+    28,
+    [
+     "|**Phase 1**|`docs/phase-1-kbss/`|Single-school pilot built for **Kigumo Bendera Senior School** (`kbss-dorm-system`)|",
+     "|**Phase 2**|`docs/phase-2-dorm-master/`|Multi-tenant SaaS platform for any school (`dorm-master`)|"
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    28,
+    29
+   ],
+   [
+    "replace",
+    35,
+    39,
+    29,
+    31,
+    [
+     "> **Quick read:** `docs/phase-1-kbss/README.md` explains what Phase 1 built and why it had to change.",
+     "> `docs/phase-2-dorm-master/README.md` explains every change made in Phase 2 and why."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    43,
+    31,
+    35
+   ],
+   [
+    "delete",
+    43,
+    45,
+    35,
+    35
+   ],
+   [
+    "equal",
+    45,
+    51,
+    35,
+    41
+   ],
+   [
+    "delete",
+    51,
+    53,
+    41,
+    41
+   ],
+   [
+    "equal",
+    53,
+    62,
+    41,
+    50
+   ],
+   [
+    "delete",
+    62,
+    64,
+    50,
+    50
+   ],
+   [
+    "equal",
+    64,
+    66,
+    50,
+    52
+   ],
+   [
+    "replace",
+    66,
+    67,
+    52,
+    53,
+    [
+     "Screenshots are stored under `docs/screenshots/` using fictional data only."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    53,
+    54
+   ],
+   [
+    "replace",
+    68,
+    69,
+    54,
+    55,
+    [
+     "|Screen|File|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    55,
+    56
+   ],
+   [
+    "replace",
+    70,
+    78,
+    56,
+    62,
+    [
+     "|Login page|TODO(frank): `docs/screenshots/login.png`|",
+     "|Dashboard (KPI cards + charts)|TODO(frank): `docs/screenshots/dashboard.png`|",
+     "|Student bulk upload wizard|TODO(frank): `docs/screenshots/bulk-upload.png`|",
+     "|Allocation preview (auto-allocator)|TODO(frank): `docs/screenshots/allocation-preview.png`|",
+     "|Printed report (sample)|TODO(frank): `docs/screenshots/report-print.png`|",
+     "|School list (super-admin dashboard)|TODO(frank): `docs/screenshots/school-list.png` (add if the super-admin dashboard is live)|"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    103,
+    62,
+    87
+   ],
+   [
+    "delete",
+    103,
+    105,
+    87,
+    87
+   ],
+   [
+    "equal",
+    105,
+    107,
+    87,
+    89
+   ],
+   [
+    "replace",
+    107,
+    108,
+    89,
+    90,
+    [
+     "|Layer|Technology|"
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    90,
+    91
+   ],
+   [
+    "replace",
+    109,
+    122,
+    91,
+    102,
+    [
+     "|Framework|Next.js 14.2 (App Router), React 18, TypeScript 5|",
+     "|Styling|Tailwind CSS 3.4 (navy `#14213D` / amber `#E8A33D` / neutral `#FDFDFC` palette)|",
+     "|Charts|Recharts 3.11|",
+     "|Database|TiDB Serverless (MySQL-compatible)|",
+     "|ORM|Prisma 5.22 with `tenantDb(schoolId)` scoped proxy|",
+     "|Auth|Custom `jose` HS256 JWT + `bcryptjs` (not Auth0)|",
+     "|Email|Resend 6.26 (password reset)|",
+     "|Validation|Zod 4.6|",
+     "|Spreadsheets|`exceljs` 4.4, `papaparse` 5.7|",
+     "|Testing|Jest 30.5, `ts-jest` 29.4|",
+     "|Hosting|Vercel (`fra1` region)|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    129,
+    102,
+    109
+   ],
+   [
+    "replace",
+    129,
+    139,
+    109,
+    110,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    147,
+    110,
+    118
+   ],
+   [
+    "delete",
+    147,
+    149,
+    118,
+    118
+   ],
+   [
+    "equal",
+    149,
+    155,
+    118,
+    124
+   ],
+   [
+    "replace",
+    155,
+    175,
+    124,
+    125,
+    [
+     "…（20 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    125,
+    126
+   ],
+   [
+    "delete",
+    176,
+    178,
+    126,
+    126
+   ],
+   [
+    "equal",
+    178,
+    181,
+    126,
+    129
+   ],
+   [
+    "replace",
+    181,
+    182,
+    129,
+    130,
+    [
+     "|Variable|Required|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    130,
+    131
+   ],
+   [
+    "replace",
+    183,
+    188,
+    131,
+    136,
+    [
+     "|`DATABASE_URL`|Yes|TiDB/MySQL connection string (no local `sslcert=` paths — use `sslaccept=strict` only)|",
+     "|`SESSION_SECRET`|Yes|HS256 JWT signing secret (minimum 32 characters)|",
+     "|`APP_BASE_URL`|Yes|Base URL for password reset links (no trailing slash)|",
+     "|`RESEND_API_KEY`|For password reset|Resend API key|",
+     "|`RESEND_FROM`|For password reset|Verified sender address in Resend|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    193,
+    136,
+    141
+   ],
+   [
+    "delete",
+    193,
+    195,
+    141,
+    141
+   ],
+   [
+    "equal",
+    195,
+    197,
+    141,
+    143
+   ],
+   [
+    "replace",
+    197,
+    198,
+    143,
+    144,
+    [
+     "|Script|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    144,
+    145
+   ],
+   [
+    "replace",
+    199,
+    210,
+    145,
+    154,
+    [
+     "|`npm run dev`|Start local development server|",
+     "|`npm run build`|Production build|",
+     "|`npm start`|Run built production server|",
+     "|`npm run lint`|ESLint checks|",
+     "|`npm test`|Jest tests (no coverage)|",
+     "|`npm run test:cov`|Jest with coverage|",
+     "|`npm run db:seed`|Seed one generic demo school (requires `ALLOW_SEED=true`)|",
+     "|`npm run bootstrap:super-admin`|Create platform super-admin account (requires `ALLOW_WRITE=true`)|",
+     "|`npm run db:reset-user-password`|Reset an admin account password (requires `ALLOW_PASSWORD_RESET=true`)|"
+    ]
+   ],
+   [
+    "equal",
+    210,
+    232,
+    154,
+    176
+   ],
+   [
+    "replace",
+    232,
+    235,
+    176,
+    177,
+    [
+     "Full results: docs/TEST_REPORT.md"
+    ]
+   ],
+   [
+    "equal",
+    235,
+    242,
+    177,
+    184
+   ],
+   [
+    "replace",
+    242,
+    294,
+    184,
+    185,
+    [
+     "…（52 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    185,
+    186
+   ],
+   [
+    "delete",
+    295,
+    297,
+    186,
+    186
+   ],
+   [
+    "equal",
+    297,
+    303,
+    186,
+    192
+   ],
+   [
+    "replace",
+    303,
+    306,
+    192,
+    193,
+    [
+     "- **Within-file duplicate admission numbers:** the bulk upload route does not detect two rows with the same `stAdmNo` in a single upload — the first is inserted, the second is silently dropped by `createMany({ skipDuplicates: true })`. Documented in docs/TEST_REPORT.md."
+    ]
+   ],
+   [
+    "equal",
+    306,
+    317,
+    193,
+    204
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "a6fca04a2f48+2": {
+  "fn": "jhw66/opengauss-courseweb",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    7,
+    4,
+    5,
+    [
+     "> 完整的 openGauss 建库、迁移、存储过程/触发器补建、账号授权与常见问题排查，请查看详细部署文档：**doc/deployment.md**。"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    11,
+    5,
+    9
+   ],
+   [
+    "replace",
+    11,
+    15,
+    9,
+    13,
+    [
+     " - 登记选课（防重复选课冲突提示、外键有效性校验）",
+     " - 按学号、课程号、学期多条件组合筛选，支持点击表格标签一键筛选",
+     " - 行内录入/修改成绩（0~100，最多两位小数），通过数据库存储过程 `lab1.set_enrollment_grade` 更新",
+     " - 退课操作支持模态框二次确认，防止误删"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    13,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     " - 改分时由 openGauss 触发器 `trg_enrollment_grade_audit` 自动记录原成绩、新成绩、操作账号与时间，页面倒序展示完整审计日志"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    18,
+    15,
+    16
+   ],
+   [
+    "replace",
+    18,
+    19,
+    16,
+    17,
+    [
+     " - 支持按编号/姓名/课程名模糊查询，支持“全部 / 学生 / 课程”标签切换并一键跳转对应选课名单"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    20,
+    17,
+    18
+   ],
+   [
+    "replace",
+    20,
+    23,
+    18,
+    19,
+    [
+     " - 按学期汇总各课程的选课人数、已出分、待录入、平均分、最高分、最低分与及格率（60 分及以上），顶部展示学期总览 KPI"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    28,
+    19,
+    24
+   ],
+   [
+    "replace",
+    28,
+    31,
+    24,
+    27,
+    [
+     " - 启动期自动执行 `PingContext` 与 `store.Check`（核对表、视图、存储过程与触发器状态）",
+     " - 内置 `http.NewCrossOriginProtection()` 跨站请求防护与 64KB 请求体上限（`http.MaxBytesHandler`）",
+     " - 全链路 `context.Context` 透传与参数化 SQL 查询"
+    ]
+   ],
+   [
+    "equal",
+    31,
+    39,
+    27,
+    35
+   ],
+   [
+    "replace",
+    39,
+    45,
+    35,
+    36,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    46,
+    36,
+    37
+   ],
+   [
+    "delete",
+    46,
+    48,
+    37,
+    37
+   ],
+   [
+    "equal",
+    48,
+    54,
+    37,
+    43
+   ],
+   [
+    "replace",
+    54,
+    55,
+    43,
+    44,
+    [
+     "- 可访问的 openGauss 数据库（已准备 `lab1` 模式下的基础表、视图、改分存储过程与审计触发器，详见 doc/deployment.md）"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    76,
+    44,
+    65
+   ],
+   [
+    "delete",
+    76,
+    78,
+    65,
+    65
+   ],
+   [
+    "equal",
+    78,
+    93,
+    65,
+    80
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

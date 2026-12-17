@@ -37244,5 +37244,441 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "58614849e444+2": {
+  "fn": "zhukovaskychina/xmysql-server",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "replace",
+    0,
+    2,
+    0,
+    1,
+    [
+     "XMySQL Server logo"
+    ]
+   ],
+   [
+    "equal",
+    2,
+    3,
+    1,
+    2
+   ],
+   [
+    "replace",
+    3,
+    4,
+    2,
+    3,
+    [
+     " # XMySQL Server"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    3,
+    4
+   ],
+   [
+    "replace",
+    5,
+    6,
+    4,
+    5,
+    [
+     " **An experimental, single-node relational database written in Go** — MySQL-compatible wire protocol on top of an InnoDB-inspired storage and execution engine."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    7,
+    5,
+    6
+   ],
+   [
+    "replace",
+    7,
+    8,
+    6,
+    7,
+    [
+     " English · 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    7,
+    8
+   ],
+   [
+    "replace",
+    9,
+    14,
+    8,
+    12,
+    [
+     " Go CI",
+     " Go Version",
+     " License",
+     " Latest Release"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    16,
+    12,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     "> XMySQL Server is under active development and **not production-ready**. Do not use it for production workloads or for data you cannot afford to lose. Compatibility with MySQL and InnoDB is partial and tracked in the compatibility documents."
+    ]
+   ],
+   [
+    "equal",
+    17,
+    28,
+    15,
+    26
+   ],
+   [
+    "replace",
+    28,
+    37,
+    26,
+    35,
+    [
+     "|Capability|Status|Notes|",
+     "|---|---|---|",
+     "|**Client connections**|✅ Works|MySQL handshake; connect with the mysql CLI, a JDBC driver, DataGrip, or any MySQL-compatible client|",
+     "|**JDBC**|✅ Works|Maven suite covering connections, system variables, prepared statements, metadata, DML/DDL, and transactions|",
+     "|**CRUD**|✅ Works|`INSERT` / `SELECT` / `UPDATE` / `DELETE`, including batch inserts and prepared-statement binding|",
+     "|**Prepared statements**|✅ Works|`PREPARE` / `EXECUTE` / `FETCH` / `RESET` / `CLOSE`, server-side cursors, `SEND_LONG_DATA`|",
+     "|**Transactions**|✅ Works|Explicit transactions, commit, rollback, savepoints|",
+     "|**Common DDL**|✅ Works|Databases, tables, indexes, primary/foreign keys, `SHOW` metadata queries|",
+     "|**Replication / backup**|🚧 Partial|Logical replication and backup tooling exist; not yet aligned with every MySQL event/plugin semantic|"
+    ]
+   ],
+   [
+    "equal",
+    37,
+    38,
+    35,
+    36
+   ],
+   [
+    "replace",
+    38,
+    39,
+    36,
+    37,
+    [
+     "Per-command status is tracked in the MySQL 8.4 command support baseline."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    37,
+    40
+   ],
+   [
+    "replace",
+    42,
+    51,
+    40,
+    49,
+    [
+     "|Area|What is implemented|",
+     "|---|---|",
+     "|**Protocol**|MySQL handshake, `COM_QUERY`, `COM_INIT_DB`, `COM_PING`, prepared statements (`PREPARE`/`EXECUTE`/`FETCH`/`RESET`/`CLOSE`), server-side cursors, `COM_RESET_CONNECTION`, partial binlog dump|",
+     "|**SQL**|Parser and AST for DDL, DML and administrative statements; Volcano-model execution pipeline; query planning|",
+     "|**Storage**|InnoDB-inspired pages, buffer pool with LRU eviction, B+Tree indexes, records and table spaces|",
+     "|**Transactions**|Explicit transactions, commit/rollback, savepoints, MVCC visibility and locking|",
+     "|**Durability**|Redo/undo logs, crash recovery, doublewrite handling|",
+     "|**Operations**|Logical replication, backup tooling, structured logging, metrics and observability hooks|",
+     "|**Testing**|Go unit and integration tests plus a Maven-based JDBC compatibility suite|"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    52,
+    49,
+    50
+   ],
+   [
+    "replace",
+    52,
+    53,
+    50,
+    51,
+    [
+     "Exact support status per command is tracked in MySQL 8.4 command support."
+    ]
+   ],
+   [
+    "equal",
+    53,
+    58,
+    51,
+    56
+   ],
+   [
+    "replace",
+    58,
+    65,
+    56,
+    63,
+    [
+     "|Workload|Rows|Time|Throughput|",
+     "|---|---:|---:|---:|",
+     "|Prepared `INSERT` (batches of 100)|1,000|15.1–20.0 s|~50–66 rows/s|",
+     "|Full-table `SELECT`|5,000|43 ms|~116k rows/s|",
+     "|`SELECT` with `WHERE` (scan)|10,000|179 ms|~56k rows/s|",
+     "|`UPDATE` by primary key (batches of 100)|1,000|40.4 s|~25 rows/s|",
+     "|`DELETE`|1,000|1.86 s|~540 rows/s|"
+    ]
+   ],
+   [
+    "equal",
+    65,
+    84,
+    63,
+    82
+   ],
+   [
+    "replace",
+    84,
+    89,
+    82,
+    83,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    105,
+    83,
+    99
+   ],
+   [
+    "replace",
+    105,
+    106,
+    99,
+    100,
+    [
+     "The repository also ships `build.sh` / `build.bat`, which build the server and the CLI client into `dist/` and copy the default configuration files alongside them."
+    ]
+   ],
+   [
+    "equal",
+    106,
+    136,
+    100,
+    130
+   ],
+   [
+    "replace",
+    136,
+    137,
+    130,
+    131,
+    [
+     "Some JDBC connection tests are skipped when the server is unavailable or does not enforce password authentication; check the executed and skipped counts in the Surefire report. See the JDBC test guide for full-suite details."
+    ]
+   ],
+   [
+    "equal",
+    137,
+    146,
+    131,
+    140
+   ],
+   [
+    "replace",
+    146,
+    155,
+    140,
+    141,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    157,
+    141,
+    143
+   ],
+   [
+    "replace",
+    157,
+    170,
+    143,
+    156,
+    [
+     "|Package|Responsibility|",
+     "|---|---|",
+     "|`server/net`|Connection handling and MySQL wire protocol|",
+     "|`server/protocol`|Packet encoding/decoding and protocol primitives|",
+     "|`server/session`|Session state, variables, and transaction context|",
+     "|`server/dispatcher`|Statement dispatch and execution entry point|",
+     "|`server/innodb/sqlparser`|SQL lexer, parser, and AST|",
+     "|`server/innodb/plan`|Query planning|",
+     "|`server/innodb/engine`|Execution engine and statement handlers|",
+     "|`server/innodb/storage`|Pages, buffer pool, B+Tree, records, tablespaces|",
+     "|`server/replication`|Logical replication|",
+     "|`server/backup`|Backup and restore tooling|",
+     "|`server/observability`|Metrics, logging, compatibility instrumentation|"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    171,
+    156,
+    157
+   ],
+   [
+    "replace",
+    171,
+    172,
+    157,
+    158,
+    [
+     "Deeper architecture notes live in the docs center and the architecture diagram index."
+    ]
+   ],
+   [
+    "equal",
+    172,
+    179,
+    158,
+    165
+   ],
+   [
+    "replace",
+    179,
+    186,
+    165,
+    166,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    190,
+    166,
+    170
+   ],
+   [
+    "replace",
+    190,
+    191,
+    170,
+    171,
+    [
+     "Start with the documentation center, the single navigation entry point for the repository."
+    ]
+   ],
+   [
+    "equal",
+    191,
+    192,
+    171,
+    172
+   ],
+   [
+    "replace",
+    192,
+    200,
+    172,
+    180,
+    [
+     "|Topic|Entry point|",
+     "|---|---|",
+     "|Capability priorities and roadmap|Capability priority index|",
+     "|MySQL compatibility boundaries|Remaining boundaries|",
+     "|MySQL 8.4 compatibility matrix|Compatibility matrix|",
+     "|Command support baseline|Command support|",
+     "|Architecture and internals|Architecture notes|",
+     "|Coding standards|Coding standards · Review checklist|"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    207,
+    180,
+    187
+   ],
+   [
+    "replace",
+    207,
+    208,
+    187,
+    188,
+    [
+     "- **Known gaps:** tracked in remaining compatibility boundaries."
+    ]
+   ],
+   [
+    "equal",
+    208,
+    210,
+    188,
+    190
+   ],
+   [
+    "replace",
+    210,
+    220,
+    190,
+    191,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    220,
+    221,
+    191,
+    192
+   ],
+   [
+    "replace",
+    221,
+    223,
+    192,
+    193,
+    [
+     "Released under the Apache License 2.0."
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

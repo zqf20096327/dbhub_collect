@@ -38343,5 +38343,938 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "a3a05aba845b+2": {
+  "fn": "ClickHouse/clickhouse-tableau-connector-jdbc",
+  "clean_ver": "2",
+  "raw_lines": 18,
+  "ops": [
+   [
+    "equal",
+    0,
+    18,
+    0,
+    18
+   ],
+   [
+    "replace",
+    18,
+    25,
+    18,
+    25,
+    [
+     "1. Download the Clickhouse JDBC Driver (version 0.11.1 recommended; 0.9.7 and 0.9.8 do not work with this connector, see #106), and place the `clickhouse-jdbc-0.11.1-all-dependencies.jar` to:",
+     " - macOS: `~/Library/Tableau/Drivers`",
+     " - Windows: `C:\\Program Files\\Tableau\\Drivers`",
+     " - You need to create the folder if it doesn't already exist",
+     "2. Download the latest `clickhouse-jdbc.taco` from the Releases page, and place it to:",
+     " - macOS: `~/Documents/My Tableau Repository/Connectors`",
+     " - Windows: `C:\\Users\\[Windows User]\\Documents\\My Tableau Repository\\Connectors`"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    29,
+    25,
+    29
+   ],
+   [
+    "replace",
+    29,
+    36,
+    29,
+    36,
+    [
+     "1. Download the Clickhouse JDBC Driver (version 0.11.1 recommended; 0.9.7 and 0.9.8 do not work with this connector, see #106), and place the `clickhouse-jdbc-0.11.1-all-dependencies.jar` to:",
+     " - macOS: `~/Library/Tableau/Drivers`",
+     " - Windows: `C:\\Program Files\\Tableau\\Drivers`",
+     " - You need to create the folder if it doesn't already exist",
+     "2. Download the latest `clickhouse-jdbc.taco` from the Releases page and place it to:",
+     " - macOS: `~/Documents/My Tableau Prep Repository/Connectors`",
+     " - Windows: `C:\\Users\\[Windows User]\\Documents\\My Tableau Prep Repository\\Connectors`"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    40,
+    36,
+    40
+   ],
+   [
+    "replace",
+    40,
+    46,
+    40,
+    46,
+    [
+     "1. Download the Clickhouse JDBC Driver (version 0.11.1 recommended; 0.9.7 and 0.9.8 do not work with this connector, see #106), and place the `clickhouse-jdbc-0.11.1-all-dependencies.jar` to:",
+     " - Linux: `/opt/tableau/tableau_driver/jdbc`",
+     " - Windows: `C:\\Program Files\\Tableau\\Drivers`",
+     " - You need to create the directory if it doesn't already exist",
+     " - *For Linux:* make sure directory is readable by the \"tableau\" user. To do this:",
+     " - Create the directory:"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    46,
+    49
+   ],
+   [
+    "replace",
+    49,
+    50,
+    49,
+    50,
+    [
+     " - Copy the downloaded driver file to the location, replacing `[/path/to/file]` with the path and `[driver file name]` with the name of the driver you downloaded:"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    53,
+    50,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     " - Set permissions so the file is readable by the \"tableau\" user, replacing `[driver file name]` with the name of the driver you downloaded:"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    54,
+    57
+   ],
+   [
+    "replace",
+    57,
+    60,
+    57,
+    60,
+    [
+     "2. Download the latest `clickhouse-jdbc.taco` from the Releases page and place it into these folders on each node:",
+     " - Linux: `/opt/tableau/connectors`",
+     " - Windows: `C:\\Program Files\\Tableau\\Connectors`"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    64,
+    60,
+    64
+   ],
+   [
+    "replace",
+    64,
+    65,
+    64,
+    65,
+    [
+     " - Note that whenever you add, remove, or update a connector, you need to restart the server to see the changes."
+    ]
+   ],
+   [
+    "equal",
+    65,
+    69,
+    65,
+    69
+   ],
+   [
+    "replace",
+    69,
+    70,
+    69,
+    70,
+    [
+     "- **Sign in with SSO**. Users sign in to ClickHouse Cloud through your organisation's identity provider (Okta, Microsoft Entra ID, or another OIDC provider), with no password or token to enter. Needs a one-time setup, see below."
+    ]
+   ],
+   [
+    "equal",
+    70,
+    77,
+    70,
+    77
+   ],
+   [
+    "replace",
+    77,
+    83,
+    77,
+    83,
+    [
+     " - Tableau Server: a confidential (*Web*) app with the redirect URI `https://<your-tableau-server>/auth/add_oauth_token`.",
+     " - Tableau Desktop / Prep: a public app (Authorization Code with PKCE, no client secret) with the redirect URIs `http://localhost:55556/Callback` … `http://localhost:55559/Callback`. Desktop and Prep receive the sign-in on these local ports; they are not used by Tableau Server.",
+     "2. **ClickHouse Cloud:** add a JWT provider for the identity provider's issuer, see JWT authentication setup. Users created from tokens cannot be granted privileges directly: grant a role and put its name in the token's roles claim, otherwise the user sees no tables.",
+     "3. **Tableau:** fill the placeholders in `oauth/oauth-config-template.xml` (`YOUR_CLIENT_ID` is the Desktop / Prep app's client ID; for Tableau Server alone it can stay as is). Then:",
+     " - Tableau Server: Settings → OAuth Clients Registry → Add OAuth Client, choose *ClickHouse JDBC*, upload the file and enter the Web app's client ID, client secret and redirect URL, then click **Save** on the settings page.",
+     " - Tableau Desktop / Prep: copy the file to `My Tableau Repository/OAuthConfigs` (or `My Tableau Prep Repository/OAuthConfigs`) and restart Tableau."
+    ]
+   ],
+   [
+    "equal",
+    83,
+    87,
+    83,
+    87
+   ],
+   [
+    "replace",
+    87,
+    88,
+    87,
+    88,
+    [
+     "If the *Set Session ID* checkbox is activated on the Advanced tab (by default), feel free to set session level settings using"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    93,
+    88,
+    93
+   ],
+   [
+    "delete",
+    93,
+    94,
+    93,
+    93
+   ],
+   [
+    "equal",
+    94,
+    95,
+    93,
+    94
+   ],
+   [
+    "replace",
+    95,
+    98,
+    94,
+    97,
+    [
+     "- **Custom Connection Parameters (Unavailable for Tableau Exchange distribution)**. By default, `socket_timeout` is already specified, this parameter may need to be changed if some extracts are updated for a very long time. The value of this parameter is specified in milliseconds. The rest of the parameters can be found here, add them in this field separated by commas",
+     "- **JDBC Driver custom_http_params**. This field allows you to drop some parameters into the ClickHouse connection string by passing values to the `custom_http_params` parameter of the driver. For example, this is how `session_id` is specified when the *Set Session ID* checkbox is activated",
+     "- **JDBC Driver typeMappings**. This field allows you to pass a list of ClickHouse data type mappings to Java data types used by the JDBC driver. The connector automatically displays large Integers as strings thanks to this parameter, you can change this by passing your mapping set *(I do not know why)* using"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    101,
+    97,
+    100
+   ],
+   [
+    "replace",
+    101,
+    102,
+    100,
+    101,
+    [
+     " Read more about mapping in the corresponding section"
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    101,
+    102
+   ],
+   [
+    "replace",
+    103,
+    104,
+    102,
+    103,
+    [
+     "- **JDBC Driver URL Parameters**. You can pass the remaining driver parameters, for example `jdbcCompliance`, in this field. Be careful, the parameter values must be passed in the URL Encoded format, and in the case of passing `custom_http_params` or `typeMappings` in this field and in the previous fields of the Advanced tab, the values of the preceding two fields on the Advanced tab have a higher priority"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    121,
+    103,
+    120
+   ],
+   [
+    "replace",
+    121,
+    122,
+    120,
+    121,
+    [
+     "- In Live mode the MEDIAN() and PERCENTILE() functions (since connector v0.1.3 release) use the ClickHouse quantile()() function, which significantly speeds up the calculation, but uses sampling. If you want to get accurate calculation results, then use functions `MEDIAN_EXACT()` and `PERCENTILE_EXACT()` (based on quantileExact()())."
+    ]
+   ],
+   [
+    "equal",
+    122,
+    125,
+    121,
+    124
+   ],
+   [
+    "replace",
+    125,
+    127,
+    124,
+    126,
+    [
+     "- **`-If` Aggregation Combinator** *(added in v0.2.3)* - allows to have Row-Level Filters right in the Aggregate Calculation. `SUM_IF(), AVG_IF(), COUNT_IF(), MIN_IF() & MAX_IF()` functions have been added.",
+     "- **`BAR([my_int], [min_val_int], [max_val_int], [bar_string_length_int])`** *(added in v0.2.1)* — Forget about boring bar charts! Use `BAR()` function instead (equivalent of `bar()` in ClickHouse). For example, this calculated field returns nice bars as String:"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    136,
+    126,
+    135
+   ],
+   [
+    "replace",
+    136,
+    138,
+    135,
+    137,
+    [
+     "- **`COUNTD_UNIQ([my_field])`** *(added in v0.2.0)* — Calculates the approximate number of different values of the argument. Equivalent of uniq(). Much faster than COUNTD().",
+     "- **`DATE_BIN('day', 10, [my_datetime_or_date])`** *(added in v0.2.1)* — equivalent of `toStartOfInterval()` in ClickHouse. Rounds down a Date or Date & Time to the given interval, for example:"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    144,
+    137,
+    143
+   ],
+   [
+    "replace",
+    144,
+    153,
+    143,
+    152,
+    [
+     "- **`FORMAT_READABLE_QUANTITY([my_integer])`** *(added in v0.2.1)* — Returns a rounded number with a suffix (thousand, million, billion, etc.) as a string. It is useful for reading big numbers by human. Equivalent of `formatReadableQuantity()`.",
+     "- **`FORMAT_READABLE_TIMEDELTA([my_integer_timedelta_sec], [optional_max_unit])`** *(added in v0.2.1)* — Accepts the time delta in seconds. Returns a time delta with (year, month, day, hour, minute, second) as a string. `optional_max_unit` is maximum unit to show. Acceptable values: `seconds`, `minutes`, `hours`, `days`, `months`, `years`. Equivalent of `formatReadableTimeDelta()`.",
+     "- **`GET_SETTING([my_setting_name])`** *(added in v0.2.1)* — Returns the current value of a custom setting. Equivalent of `getSetting()`.",
+     "- **`HEX([my_string])`** *(added in v0.2.1)* — Returns a string containing the argument’s hexadecimal representation. Equivalent of `hex()`.",
+     "- **`KURTOSIS([my_number])`** — Computes the sample kurtosis of a sequence. Equivalent of `kurtSamp()`.",
+     "- **`KURTOSISP([my_number])`** — Computes the kurtosis of a sequence. The equivalent of `kurtPop()`.",
+     "- **`MEDIAN_EXACT([my_number])`** *(added in v0.1.3)* — Exactly computes the median of a numeric data sequence. Equivalent of `quantileExact(0.5)(...)`.",
+     "- **`MOD([my_number_1], [my_number_2])`** — Calculates the remainder after division. If arguments are floating-point numbers, they are pre-converted to integers by dropping the decimal portion. Equivalent of `modulo()`.",
+     "- **`PERCENTILE_EXACT([my_number], [level_float])`** *(added in v0.1.3)* — Exactly computes the percentile of a numeric data sequence. The recommended level range is [0.01, 0.99]. Equivalent of `quantileExact()()`."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    160,
+    152,
+    159
+   ],
+   [
+    "replace",
+    160,
+    170,
+    159,
+    169,
+    [
+     "- **`RAND()`** *(added in v0.2.1)* — returns integer (UInt32) number, for example `3446222955`. Equivalent of `rand()`.",
+     "- **`RANDOM()`** *(added in v0.2.1)* — unofficial `RANDOM()` Tableau function, which returns float between 0 and 1.",
+     "- **`RAND_CONSTANT([optional_field])`** *(added in v0.2.1)* — Produces a constant column with a random value. Something like `{RAND()}` Fixed LOD, but faster. Equivalent of `randConstant()`.",
+     "- **`REAL([my_number])`** — Casts field to float (Float64). Details `here`.",
+     "- **`SHA256([my_string])`** *(added in v0.2.1)* — Calculates SHA-256 hash from a string and returns the resulting set of bytes as a string (FixedString). Convenient to use with the `HEX()` function, for example, `HEX(SHA256([my_string]))`. Equivalent of `SHA256()`.",
+     "- **`SKEWNESS([my_number])`** — Computes the sample skewness of a sequence. Equivalent of `skewSamp()`.",
+     "- **`SKEWNESSP([my_number])`** — Computes the skewness of a sequence. Equivalent of `skewPop()`.",
+     "- **`TO_TYPE_NAME([field])`** *(added in v0.2.1)* — Returns a string containing the ClickHouse type name of the passed argument. Equivalent of `toTypeName()`.",
+     "- **`TRUNC([my_float])`** — It is the same as the `FLOOR([my_float])` function. Equivalent of `trunc()`.",
+     "- **`UNHEX([my_string])`** *(added in v0.2.1)* — Performs the opposite operation of `HEX()`. Equivalent of `unhex()`."
+    ]
+   ],
+   [
+    "equal",
+    170,
+    172,
+    169,
+    171
+   ],
+   [
+    "replace",
+    172,
+    173,
+    171,
+    172,
+    [
+     "- Publishing the connector at exchange.tableau.com"
+    ]
+   ],
+   [
+    "equal",
+    173,
+    175,
+    172,
+    174
+   ],
+   [
+    "replace",
+    175,
+    176,
+    174,
+    175,
+    [
+     "The connector is being tested with the TDVT framework and currently maintains a 97% coverage ratio."
+    ]
+   ],
+   [
+    "equal",
+    176,
+    177,
+    175,
+    176
+   ],
+   [
+    "replace",
+    177,
+    178,
+    176,
+    177,
+    [
+     "`node tests/auth/connection_properties.test.js` unit-tests the connection properties the connector builds for each authentication mode. It runs on every PR in the `Tests` workflow, together with packaging the connector with the Tableau SDK."
+    ]
+   ],
+   [
+    "equal",
+    178,
+    179,
+    177,
+    178
+   ],
+   [
+    "replace",
+    179,
+    180,
+    178,
+    179,
+    [
+     "Every PR runs TDVT through the `TDVT` workflow, which reports the result as"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    185,
+    179,
+    184
+   ],
+   [
+    "replace",
+    185,
+    186,
+    184,
+    185,
+    [
+     "Originally developed by ANALYTIKA PLUS"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
+ },
+ "45fb8eed90e3+2": {
+  "fn": "fjunior87/iacm-tidbits-ansible-playbook",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "delete",
+    3,
+    5,
+    3,
+    3
+   ],
+   [
+    "equal",
+    5,
+    17,
+    3,
+    15
+   ],
+   [
+    "delete",
+    17,
+    19,
+    15,
+    15
+   ],
+   [
+    "equal",
+    19,
+    34,
+    15,
+    30
+   ],
+   [
+    "delete",
+    34,
+    36,
+    30,
+    30
+   ],
+   [
+    "equal",
+    36,
+    54,
+    30,
+    48
+   ],
+   [
+    "delete",
+    54,
+    56,
+    48,
+    48
+   ],
+   [
+    "equal",
+    56,
+    62,
+    48,
+    54
+   ],
+   [
+    "replace",
+    62,
+    71,
+    54,
+    55,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    71,
+    76,
+    55,
+    60
+   ],
+   [
+    "delete",
+    76,
+    78,
+    60,
+    60
+   ],
+   [
+    "equal",
+    78,
+    94,
+    60,
+    76
+   ],
+   [
+    "delete",
+    94,
+    96,
+    76,
+    76
+   ],
+   [
+    "equal",
+    96,
+    102,
+    76,
+    82
+   ],
+   [
+    "replace",
+    102,
+    110,
+    82,
+    83,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    110,
+    111,
+    83,
+    84
+   ],
+   [
+    "delete",
+    111,
+    113,
+    84,
+    84
+   ],
+   [
+    "equal",
+    113,
+    125,
+    84,
+    96
+   ],
+   [
+    "delete",
+    125,
+    127,
+    96,
+    96
+   ],
+   [
+    "equal",
+    127,
+    146,
+    96,
+    115
+   ],
+   [
+    "delete",
+    146,
+    148,
+    115,
+    115
+   ],
+   [
+    "equal",
+    148,
+    180,
+    115,
+    147
+   ],
+   [
+    "replace",
+    180,
+    181,
+    147,
+    148,
+    [
+     "|Setting|Value|"
+    ]
+   ],
+   [
+    "equal",
+    181,
+    182,
+    148,
+    149
+   ],
+   [
+    "replace",
+    182,
+    186,
+    149,
+    153,
+    [
+     "|Host address|`iacm-ansible-target.iacm-ansible-tidbit.svc`|",
+     "|SSH user|`ansible`|",
+     "|SSH port|`2222`|",
+     "|Private key|`.secrets/iacm_ansible_target`|"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    190,
+    153,
+    157
+   ],
+   [
+    "delete",
+    190,
+    192,
+    157,
+    157
+   ],
+   [
+    "equal",
+    192,
+    202,
+    157,
+    167
+   ],
+   [
+    "delete",
+    202,
+    204,
+    167,
+    167
+   ],
+   [
+    "equal",
+    204,
+    213,
+    167,
+    176
+   ],
+   [
+    "replace",
+    213,
+    214,
+    176,
+    177,
+    [
+     " Leave **Select groups (optional)** empty; this field only assigns existing groups and cannot create one. Select **Apply Changes**."
+    ]
+   ],
+   [
+    "equal",
+    214,
+    217,
+    177,
+    180
+   ],
+   [
+    "replace",
+    217,
+    223,
+    180,
+    186,
+    [
+     "|Key|Type|Value|",
+     "|---|---|---|",
+     "|`ansible_user`|String|`ansible`|",
+     "|`ansible_port`|String|`2222`|",
+     "|`ansible_ssh_common_args`|String|`-o StrictHostKeyChecking=accept-new`|",
+     "|`ansible_ssh_private_key_file`|Secret|Select `IaCM Ansible Target Key`|"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    227,
+    186,
+    190
+   ],
+   [
+    "delete",
+    227,
+    229,
+    190,
+    190
+   ],
+   [
+    "equal",
+    229,
+    235,
+    190,
+    196
+   ],
+   [
+    "replace",
+    235,
+    241,
+    196,
+    202,
+    [
+     " - **Git Provider:** Third-party Git provider",
+     " - **Git Connector:** `iacm-ansible-github`",
+     " - **Repository:** your fork of `iacm-tidbits-ansible-playbook`",
+     " - **Git Fetch Type:** Latest from Branch",
+     " - **Git Branch:** `main`",
+     " - **File Path:** `playbooks/hello-world.yml`"
+    ]
+   ],
+   [
+    "equal",
+    241,
+    246,
+    202,
+    207
+   ],
+   [
+    "delete",
+    246,
+    248,
+    207,
+    207
+   ],
+   [
+    "equal",
+    248,
+    252,
+    207,
+    211
+   ],
+   [
+    "replace",
+    252,
+    260,
+    211,
+    219,
+    [
+     "|Placeholder|Replace with|",
+     "|---|---|",
+     "|`YOUR_ORG_ID`|Harness organization identifier|",
+     "|`YOUR_PROJECT_ID`|Harness project identifier|",
+     "|`YOUR_K8S_CONNECTOR`|Kubernetes connector identifier, such as `iacm_ansible_k8s`|",
+     "|`YOUR_K8S_NAMESPACE`|Namespace used in Step 3, such as `iacm-ansible-tidbit`|",
+     "|`YOUR_PLAYBOOK_ID`|Identifier of `IaCM Ansible Tidbit Playbook`|",
+     "|`YOUR_INVENTORY_ID`|Identifier of `IaCM Ansible Tidbit Inventory`|"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    268,
+    219,
+    227
+   ],
+   [
+    "delete",
+    268,
+    270,
+    227,
+    227
+   ],
+   [
+    "equal",
+    270,
+    275,
+    227,
+    232
+   ],
+   [
+    "replace",
+    275,
+    279,
+    232,
+    236,
+    [
+     " - **PLAY [Configure the Linux target]**",
+     " - The remote write/read task against the target host",
+     " - `Hello from Harness IaCM and Ansible!` in the debug output",
+     " - A successful play recap with `unreachable=0` and `failed=0`"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    282,
+    236,
+    239
+   ],
+   [
+    "delete",
+    282,
+    284,
+    239,
+    239
+   ],
+   [
+    "equal",
+    284,
+    289,
+    239,
+    244
+   ],
+   [
+    "replace",
+    289,
+    291,
+    244,
+    246,
+    [
+     " - **Key:** `tidbit_greeting`",
+     " - **Value:** `Hello from my inventory!`"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    301,
+    246,
+    256
+   ],
+   [
+    "delete",
+    301,
+    303,
+    256,
+    256
+   ],
+   [
+    "equal",
+    303,
+    326,
+    256,
+    279
+   ],
+   [
+    "delete",
+    326,
+    328,
+    279,
+    279
+   ],
+   [
+    "equal",
+    328,
+    356,
+    279,
+    307
+   ],
+   [
+    "delete",
+    356,
+    358,
+    307,
+    307
+   ],
+   [
+    "equal",
+    358,
+    360,
+    307,
+    309
+   ],
+   [
+    "replace",
+    360,
+    365,
+    309,
+    314,
+    [
+     "- Configuration Management with Ansible",
+     "- Get Started with Ansible in IaCM",
+     "- Create Ansible Inventories",
+     "- Create Ansible Playbooks",
+     "- Harness Secret Manager"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

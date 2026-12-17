@@ -54797,5 +54797,663 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "bf73159250b3+2": {
+  "fn": "Fanduzi/DeltaScope",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    4,
+    0,
+    2
+   ],
+   [
+    "replace",
+    4,
+    8,
+    2,
+    6,
+    [
+     "Release",
+     "Platform",
+     "Go Version",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    6,
+    7
+   ],
+   [
+    "replace",
+    9,
+    10,
+    7,
+    8,
+    [
+     "English 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    8,
+    9
+   ],
+   [
+    "replace",
+    11,
+    13,
+    9,
+    10,
+    [
+     "Changelog Security License Release Notes"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    16,
+    10,
+    13
+   ],
+   [
+    "replace",
+    16,
+    37,
+    13,
+    24,
+    [
+     " MySQL DML ",
+     " deltascope audit --sql &quot;delete from users&quot; returns Verdict reject and blocker dml.where.require",
+     " <code>delete from users</code> ",
+     "",
+     " MySQL DDL ",
+     " deltascope audit --sql &quot;alter table users drop column email&quot; returns Verdict pass and notice ddl.alter.drop_column.notice",
+     " <code>alter table users drop column email</code> ",
+     "",
+     " PostgreSQL ",
+     " deltascope audit --dialect postgresql --sql &quot;alter table users drop column email&quot; returns Verdict review and warning ddl.pg.alter.drop_column.advisory",
+     " <code>--dialect postgresql</code> <code>alter table users drop column email</code> "
+    ]
+   ],
+   [
+    "equal",
+    37,
+    61,
+    24,
+    48
+   ],
+   [
+    "replace",
+    61,
+    62,
+    48,
+    49,
+    [
+     "For manual downloads on Linux amd64, use the v1.0.3 archive and its `deltascope_1.0.3_linux_amd64_checksums.txt`. All platforms are listed on the v1.0.3 release page."
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    49,
+    52
+   ],
+   [
+    "replace",
+    65,
+    66,
+    52,
+    53,
+    [
+     "DeltaScope follows SemVer `v1.x` compatibility for its core audit engine and public contracts: `pkg/deltascope`, CLI flags and JSON output, YAML `preset` + `overrides`, Inline Suppression, and the HTTP and MCP interfaces. Ongoing maintenance focuses on fixes tracked in issues and updates for upstream database major versions. PostgreSQL 18 tracking (#149)"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    77,
+    53,
+    64
+   ],
+   [
+    "replace",
+    77,
+    82,
+    64,
+    65,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    84,
+    65,
+    67
+   ],
+   [
+    "replace",
+    84,
+    85,
+    67,
+    68,
+    [
+     "More install options: MCP Quick Start."
+    ]
+   ],
+   [
+    "equal",
+    85,
+    88,
+    68,
+    71
+   ],
+   [
+    "replace",
+    88,
+    89,
+    71,
+    72,
+    [
+     "|Project|What it is|"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    72,
+    73
+   ],
+   [
+    "replace",
+    90,
+    94,
+    73,
+    77,
+    [
+     "|Yearning / SQLE|Work-order / pre-approval platforms with a UI|",
+     "|sqlfluff|SQL linter and formatter|",
+     "|goInception|Chinese audit engine, often used behind Archery|",
+     "|**DeltaScope**|CLI + CI + MCP. No ticket UI. Works offline, or connect for live metadata.|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    109,
+    77,
+    92
+   ],
+   [
+    "replace",
+    109,
+    114,
+    92,
+    93,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    128,
+    93,
+    107
+   ],
+   [
+    "replace",
+    128,
+    133,
+    107,
+    108,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    133,
+    156,
+    108,
+    131
+   ],
+   [
+    "replace",
+    156,
+    171,
+    131,
+    132,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    197,
+    132,
+    158
+   ],
+   [
+    "replace",
+    197,
+    198,
+    158,
+    159,
+    [
+     "Omitting both `--preset` and `--config` keeps the shipped `strict` default policy (which in `v0.520.0` removes default false positives from `#152`). Offline audits without a database connection can report `coverage.status=unverified` and `verdict=review` with zero findings while still exiting `0` under `--fail-on blocker`; that is an evidence gap, not a clean bill of health. See Configuration for preset contents and `overrides:` merge rules."
+    ]
+   ],
+   [
+    "equal",
+    198,
+    201,
+    159,
+    162
+   ],
+   [
+    "replace",
+    201,
+    206,
+    162,
+    167,
+    [
+     "- **Coverage and errors**: `coverage.status` is `complete`, `unverified`, or `incomplete`. Recognized-but-unsupported statements stay in `statements` with `coverage.status=incomplete` and bounded `unsupported` evidence, floor the verdict to at least `review`, and surface through `ErrUnsupportedStatement` (SDK), CLI exit 1, HTTP 400, or MCP `isError=true`. Missing metadata facts produce separate `evidence_gaps` entries with `rule_id`, `reason_code`, and `required_facts`. These entries mark the statement `unverified`, floor the verdict to `review`, and carry warning-equivalent `--fail-on` weight. See CLI reference.",
+     "- **Ordered audit quota (MySQL/TiDB)**: at most 1024 top-level normalized statements per request. Later statements stay in the result as `coverage.status=incomplete` with `audit.resource_limit` evidence; this is not a policy rule, and a genuine parser failure still takes precedence. See the ordered-audit quota contract.",
+     "- **PostgreSQL Minimal Prospective Schema State**: tracks exact case-sensitive table existence and batch-created ordinary table column names across single-batch and multi-file `--order ordered` audits (online and offline), while staying outside the MySQL/TiDB 1,024-statement quota and `unknown_table_state` gaps and never fabricating live PG17 catalog proof. See PostgreSQL Minimal Prospective Schema State.",
+     "- **Stored-object lifecycle (MySQL/TiDB)**: procedure, function, trigger, and event bodies are analyzed statically but never executed, and defining or dropping an object does not mutate a same-named outer table. See stored-object lifecycle and outer table state.",
+     "- **Version and instance facts**: pass the offline version with `--target-version [v]MAJOR.MINOR.PATCH`; online the observed server identity is authoritative, and the raw banner is never emitted. Missing facts become bounded `evidence_gaps`, never assumed defaults. See version identity and instance facts."
+    ]
+   ],
+   [
+    "equal",
+    206,
+    265,
+    167,
+    226
+   ],
+   [
+    "replace",
+    265,
+    266,
+    226,
+    227,
+    [
+     "For a read-only CLI workflow with `config lint --strict`, inline annotations, and a job summary without PR comments, see docs/examples/github-actions.yml."
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    227,
+    228
+   ],
+   [
+    "replace",
+    267,
+    268,
+    228,
+    229,
+    [
+     "To enable PR comments in the composite action, grant `pull-requests: write` to the job using the default `${{ github.token }}`. Set `token: ''` to disable comments. For the output formats, see the CLI reference."
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    229,
+    230
+   ],
+   [
+    "replace",
+    269,
+    270,
+    230,
+    231,
+    [
+     "For GitLab CI, use `--format gitlab-codequality` and publish `gl-code-quality-report.json` as a Code Quality artifact; see use-deltascope-in-gitlab-ci.md."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    281,
+    231,
+    242
+   ],
+   [
+    "replace",
+    281,
+    284,
+    242,
+    245,
+    [
+     "- MySQL DDL audit tool — catch risky MySQL schema changes",
+     "- PostgreSQL DDL audit tool — review PostgreSQL schema changes and DCL",
+     "- SQL migration risk checker — CI and AI workflow integration"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    287,
+    245,
+    248
+   ],
+   [
+    "replace",
+    287,
+    288,
+    248,
+    249,
+    [
+     "Every tag publishes archives named `deltascope_<version>_<os>_<arch>.tar.gz` containing `deltascope`, `deltascope-server`, and `deltascope-mcp`. All archives support MySQL, TiDB, and PostgreSQL offline audit via `--dialect mysql|tidb|postgresql`. The installer script, Homebrew Cask, and npm MCP launcher all resolve platform-specific archives from GitHub Release assets. See the audit capability matrix for per-dialect coverage and release notes for version-by-version changes."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    297,
+    249,
+    258
+   ],
+   [
+    "replace",
+    297,
+    306,
+    258,
+    259,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    391,
+    259,
+    344
+   ],
+   [
+    "replace",
+    391,
+    392,
+    344,
+    345,
+    [
+     "For raw stdio TOML, native `deltascope-mcp`, direct connection, `connection_ref`, proxy setup, and common errors, see Use DeltaScope MCP."
+    ]
+   ],
+   [
+    "equal",
+    392,
+    409,
+    345,
+    362
+   ],
+   [
+    "replace",
+    409,
+    416,
+    362,
+    363,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    416,
+    450,
+    363,
+    397
+   ],
+   [
+    "replace",
+    450,
+    451,
+    397,
+    398,
+    [
+     "Paste a SQL snippet or point to a file — the agent audits it with DeltaScope and suggests fixes. See skills/README.md for full setup and usage."
+    ]
+   ],
+   [
+    "equal",
+    451,
+    454,
+    398,
+    401
+   ],
+   [
+    "replace",
+    454,
+    463,
+    401,
+    410,
+    [
+     "- Recipes",
+     "- Dev docs",
+     "- Reference docs",
+     "- Audit SQL with metadata",
+     "- Review DDL before migration",
+     "- Guard DML in CI",
+     "- Use with AI agents",
+     "- Inspect rules and config",
+     "- Troubleshoot metadata-aware audit"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    466,
+    410,
+    413
+   ],
+   [
+    "replace",
+    466,
+    471,
+    413,
+    418,
+    [
+     "- Admin docs",
+     "- Concept docs",
+     "- Dev docs",
+     "- Reference docs",
+     "- Audit capability matrix"
+    ]
+   ],
+   [
+    "equal",
+    471,
+    482,
+    418,
+    429
+   ],
+   [
+    "replace",
+    482,
+    483,
+    429,
+    430,
+    [
+     "- docs/dev/testing.md covers the full target set"
+    ]
+   ],
+   [
+    "equal",
+    483,
+    498,
+    430,
+    445
+   ],
+   [
+    "replace",
+    498,
+    499,
+    445,
+    446,
+    [
+     "See docs/examples/runtime-config.yaml for a complete runtime config example."
+    ]
+   ],
+   [
+    "equal",
+    499,
+    506,
+    446,
+    453
+   ],
+   [
+    "replace",
+    506,
+    507,
+    453,
+    454,
+    [
+     "`POST /v1/audit` supports both offline JSON audit requests and metadata-aware requests with a `connection_id` that references a named connection defined in the server's runtime config. HTTP requests cannot submit credentials directly. The HTTP response keeps the public audit result body and adds a `context` block. See the full contract in HTTP API reference."
+    ]
+   ],
+   [
+    "equal",
+    507,
+    520,
+    454,
+    467
+   ],
+   [
+    "replace",
+    520,
+    521,
+    467,
+    468,
+    [
+     "The `connection_id` references a named connection in the server's runtime config (see docs/examples/runtime-config.yaml). The named connection can define `connect_timeout` as a Go duration string (`500ms`, `5s`, `1m`). Empty or `0s` falls back to the runtime config default. Invalid or negative values return a `400` error. MySQL, TiDB, and PostgreSQL all support metadata connect timeout."
+    ]
+   ],
+   [
+    "equal",
+    521,
+    531,
+    468,
+    478
+   ],
+   [
+    "replace",
+    531,
+    532,
+    478,
+    479,
+    [
+     "The stable public API lives in pkg/deltascope."
+    ]
+   ],
+   [
+    "equal",
+    532,
+    535,
+    479,
+    482
+   ],
+   [
+    "replace",
+    535,
+    536,
+    482,
+    483,
+    [
+     "DeltaScope keeps one audit path and exposes it through multiple entrypoints. Product-level and implementation-level diagrams live in docs/concept/architecture.md and docs/dev/architecture.md."
+    ]
+   ],
+   [
+    "equal",
+    536,
+    539,
+    483,
+    486
+   ],
+   [
+    "replace",
+    539,
+    540,
+    486,
+    487,
+    [
+     "|Module|Description|Doc|"
+    ]
+   ],
+   [
+    "equal",
+    540,
+    541,
+    487,
+    488
+   ],
+   [
+    "replace",
+    541,
+    573,
+    488,
+    520,
+    [
+     "|`cmd/deltascope`|CLI process entrypoint|README|",
+     "|`cmd/deltascope-server`|HTTP service entrypoint|README|",
+     "|`cmd/deltascope-mcp`|MCP service entrypoint|README|",
+     "|`internal/interfaces`|Transport adapter namespace|README|",
+     "|`internal/interfaces/cli`|CLI adapter layer|README|",
+     "|`internal/interfaces/http`|HTTP adapter layer|README|",
+     "|`internal/interfaces/mcp`|MCP adapter layer|README|",
+     "|`internal/application`|Use-case orchestration layer|README|",
+     "|`internal/application/audit`|Application parse/audit orchestration|README|",
+     "|`internal/application/auditmeta`|Shared metadata-aware audit preparation|README|",
+     "|`internal/application/connresolve`|Shared Transport Connection Resolution path that stops before open|README|",
+     "|`internal/application/rulepresence`|Catalog vs Default Policy vs Loaded vs Suppression|README|",
+     "|`internal/application/online`|Shared online identity, session, and bounded error boundary|README|",
+     "|`internal/application/policy`|Application policy loader|README|",
+     "|`internal/domain`|Core domain types and rules|README|",
+     "|`internal/domain/spec`|Normalized statement specifications|README|",
+     "|`internal/domain/rule`|Rule findings and level model|README|",
+     "|`internal/domain/rule/catalog`|Explanation-oriented shipped rule catalog|README|",
+     "|`internal/domain/rule/ddl`|DDL rule catalog|README|",
+     "|`internal/domain/rule/dml`|DML rule catalog|README|",
+     "|`internal/domain/policy`|Policy configuration model|README|",
+     "|`internal/domain/report`|Audit result aggregation and verdicts|README|",
+     "|`internal/infrastructure`|Infrastructure adapter layer|README|",
+     "|`internal/infrastructure/parser`|Parser adapter namespace|README|",
+     "|`internal/infrastructure/parser/tidb`|TiDB parser adapter|README|",
+     "|`internal/infrastructure/config/viper`|YAML config adapter|README|",
+     "|`internal/infrastructure/metadata/mysql`|Metadata provider for MySQL/TiDB-compatible engines|README|",
+     "|`internal/infrastructure/output`|Output renderer namespace|README|",
+     "|`internal/infrastructure/output/markdown`|Markdown renderer|README|",
+     "|`internal/infrastructure/output/json`|JSON renderer|README|",
+     "|`configs`|Example configuration files|README|",
+     "|`pkg/deltascope`|Stable public package surface|README|"
+    ]
+   ]
+  ],
+  "at": "2026-12-17"
  }
 }

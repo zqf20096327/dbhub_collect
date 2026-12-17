@@ -3698,5 +3698,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2ac804967cb1": {
+  "identity": {
+   "one_liner": "DSH 可观测插件，将 GenAI trace 转为 5 层 span 模型直接上报腾讯云 CLS",
+   "review": "该插件面向使用 DeepSeek Harness 的开发者，观察 DSH 原生 session、agent loop、LLM stream 和 tool 生命周期，转换为腾讯云 AI Agent 可观测规范的 entry→agent→step→chat→tool 五层 span 层级，并通过 tencentcloud-cls-sdk-js 直接上报到 CLS，无需部署 OTLP 收集器或 sidecar。安装需 DSH >=0.1.0-rc.6 <0.2.0 与 Node.js >=18，支持环境变量或插件配置文件配置鉴权与批量上报参数；内容捕获默认开启，可按需关闭。",
+   "highlights": [
+    "观察 session、agent loop、LLM stream、tool 生命周期并转换为 entry→agent→step→chat→tool 五层 span 模型",
+    "通过 tencentcloud-cls-sdk-js 直接上报 CLS，无需额外部署 OTLP 收集器或 sidecar",
+    "提供批量上报（32 span/批、10MB/批）、队列上限、定时刷新与 3 次重试等可配置参数"
+   ],
+   "use_cases": [
+    "需要将 DSH 的 GenAI trace 数据上报到腾讯云 CLS 进行集中存储与查询",
+    "使用 web/headless/harness 三种 DSH profile 并希望统一接入 agent 可观测采集",
+    "需控制敏感内容上报，通过配置关闭 prompts/responses/tool 内容捕获"
+   ]
+  },
+  "sha": "2ac804967cb1",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e3c33b94b36": {
+  "identity": {
+   "one_liner": "大学选课管理实验，Java 服务以 Docker 容器部署并连接课程 openGauss 数据库。",
+   "review": "该项目为课程实验 34 的三层选课管理系统：浏览器表单经 Java 服务（运行于 Docker）通过 JDBC 写入 openGauss 6.0.2 虚拟机中的数据。面向课程学习者，提供 schema.sql 建表与演示数据、verify_web.py 验收脚本。README 以 PowerShell 命令为例，且依赖课程虚拟机的默认数据库地址，适用于对应课程环境。",
+   "highlights": [
+    "CourseWeb.java 单文件实现页面、表单处理和 JDBC 访问，使用支持 jdbc:opengauss: 的驱动",
+    "schema.sql 定义学生、课程与选课关系，服务首次启动时建表并写入演示数据",
+    "verify_web.py 通过 HTTP 和真实数据库复测健康检查、选课、约束、成绩、检索和退课"
+   ],
+   "use_cases": [
+    "课程实验环境中演示浏览器—应用—数据库三层选课流程",
+    "练习 openGauss 的建库、建角色及 JDBC 连接配置",
+    "运行 verify_web.py 对选课、退课等功能进行可重复的验收测试"
+   ]
+  },
+  "sha": "9e3c33b94b36",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

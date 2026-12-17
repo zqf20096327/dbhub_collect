@@ -3605,5 +3605,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d66f7d8f53b3": {
+  "identity": {
+   "one_liner": "基于 mysql2 的 TiDB Node.js 驱动",
+   "review": "node-tidb 是面向 Node.js 22+ 的 TiDB 数据库驱动，构建于 mysql2 之上，默认使用 Promise API，同时通过 tidb/callback 提供回调式 API。它封装了事务自动重试、Stale Read 快照读、TiKV/TiFlash 读引擎路由、类型化会话变量、向量搜索辅助及批量 DML 等 TiDB 特有能力。适用于在 Node.js 应用中直接操作 TiDB 或 TiDB Cloud 的开发者。连接 TiDB Cloud 时对 *.tidbcloud.com 主机自动配置端口 4000 与 TLS 1.2。",
+   "highlights": [
+    "提供 withTransaction 事务辅助，支持乐观/悲观模式，对指定的 TiDB/MySQL 错误码按指数退避自动重试",
+    "支持 Stale Read（AS OF TIMESTAMP）只读事务，以及通过 withReadEngine/withReplicaRead 将查询路由至 TiKV、TiFlash 或副本",
+    "提供向量搜索辅助函数，可编码 number[]/Float32Array 为 VECTOR 字面量并自动解码 VECTOR 列，另含 batchDml 非事务批量 DML"
+   ],
+   "use_cases": [
+    "连接自建 TiDB 集群或 TiDB Cloud，在 Node.js 服务中执行查询与事务",
+    "需要向 TiFlash 路由分析查询或使用副本读取的场景",
+    "大批量 DELETE/UPDATE/INSERT 操作需绕过单事务大小限制的场景"
+   ]
+  },
+  "sha": "d66f7d8f53b3",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcd936647701": {
+  "identity": {
+   "one_liner": "为达梦 DM8 disql 提供密码引号、locale、退出码修正的 Shell 包装脚本",
+   "review": "dm8-disql 是一个围绕达梦自带命令行客户端 disql 的 Shell 包装脚本，用于自动化场景。它通过 argv 直传登录串处理密码中 @/# 的解析问题，强制 UTF-8 locale，自动设置 LD_LIBRARY_PATH，并在脚本模式下扫描错误输出以返回真实的 0/1 退出码。支持本机与 docker exec 容器两种运行位置。依赖 Linux 本机装有 disql，或本机 Docker 且容器内含 disql；macOS 本机不支持。仓库另含 SKILL.md 可作为 Agent Skill 加载。",
+   "highlights": [
+    "支持 -e 一次性 SQL、-f 脚本、stdin 与交互式四种执行方式，脚本模式通过检测 [-xxxxx]/DISQL-xxxxx 错误输出返回非 0 退出码",
+    "自动探测 disql 路径（PATH、/opt/dmdbms/bin 等），支持 DM_DISQL、DM_CONTAINER、DM_MODE 等环境变量控制运行位置",
+    "以 SKILL.md + references + scripts 结构提供 Agent Skill，可复制到项目的 .agents/skills 目录加载"
+   ],
+   "use_cases": [
+    "在 CI 中运行达梦 SQL 脚本并依赖退出码作为门禁",
+    "密码含 @/# 或容器内 disql 遇到 GBK 解码中文脚本报错时的连接与执行",
+    "macOS 上通过 DM_CONTAINER 设置以 docker exec 方式操作容器内的 DM8"
+   ]
+  },
+  "sha": "dcd936647701",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82cea82689c4": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 MySQL 的婚宴厅预订管理系统",
+   "review": "该系统用于管理婚宴厅预订、客户信息、预订更新与取消，提供 Web 界面和 REST API。后端采用 Java 17 与 Spring Boot 3.4.2，经 Spring Data JPA 和 Hibernate 连接 MySQL 或 TiDB Cloud；内置五个预定义大厅，租金与容量由后端按所选大厅自动赋值，并强制活动日期为未来、阻止同厅同日重复预订。README 标明项目不含登录认证与支付集成，定位为教学用途演示。",
+   "highlights": [
+    "提供 /api/v1/hall-bookings 的完整 REST CRUD 接口，支持创建、查询、更新、取消与删除预订",
+    "内置五个预定义大厅，后端自动分配租金与容量，并实现同厅同日防重复预订、未来日期校验及取消状态管理",
+    "支持按日期范围、最小容量和预订状态筛选生成预订报告"
+   ],
+   "use_cases": [
+    "婚宴厅管理方通过 Web 界面登记、修改、取消和删除客户预订",
+    "通过 Postman 调用 REST API 进行预订管理操作或接口测试",
+    "作为 Spring Boot + JPA + MySQL 的 Java Web 学习与教学示例项目"
+   ]
+  },
+  "sha": "82cea82689c4",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e54a587eb744": {
+  "identity": {
+   "one_liner": "基于 Gemini API 的全栈 AI 学习辅助 Web 应用",
+   "review": "面向学生的多工具学习助手，提供概念解答、笔记摘要、MCQ 测验生成、Java 练习与简历反馈。前端为 HTML/CSS/原生 JavaScript，后端用 Java HttpServer 与 JDBC 实现，接入 Google Gemini API，数据存于 TiDB Cloud。部署依赖 Docker 与 Render，需配置 Gemini API 密钥及数据库连接等环境变量；免费托管下初始请求约需 50 秒唤醒后端容器。",
+   "highlights": [
+    "调用 Google Gemini API 实现解答、摘要、测验生成、Java 练习和简历反馈五类功能",
+    "支持用户注册登录，自动保存每个用户的历史提问与 AI 回答",
+    "包含学习活跃度热力图，按日记录学习连续性"
+   ],
+   "use_cases": [
+    "学生整理和理解课程讲义内容",
+    "生成选择题进行知识点自测",
+    "跟踪每日学习行为记录"
+   ]
+  },
+  "sha": "e54a587eb744",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1e34072254f": {
+  "identity": {
+   "one_liner": "基于 TiDB、FastAPI 与原生 HTML5 三层架构的高校图书管理系统",
+   "review": "该项目是面向高校图书馆场景的图书管理系统，包含用户权限、图书库存、借还办理与统计大屏四个模块。后端为 FastAPI，数据库支持本地模式与 TiDB Cloud Serverless（通过 .env 切换），前端使用原生 HTML5/CSS3/JavaScript 与 ECharts。数据库模型为 7 表 10 外键，并提供 pytest 端到端测试与演示种子账号。",
+   "highlights": [
+    "实现三角色 RBAC 权限隔离，密码采用 PBKDF2-HMAC-SHA256 加密存储，登录连续失败 5 次锁定 30 分钟",
+    "借还业务在显式事务中配合 FOR UPDATE 行锁更新库存并写入审计流水，含 8 本上限、60 天借期与逾期拦截规则",
+    "统计模块使用 6 路并发查询、版本化读缓存与本地化 ECharts 图表；定时任务基于 APScheduler 实现"
+   ],
+   "use_cases": [
+    "高校或小型图书馆的图书、读者与借还流程管理",
+    "数据库课程设计中三层架构与事务、窗口函数等特性的示例参考",
+    "TiDB Cloud Serverless 的连接与应用接入演示环境"
+   ]
+  },
+  "sha": "b1e34072254f",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

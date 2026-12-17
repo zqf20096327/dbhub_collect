@@ -4206,5 +4206,49 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5f8f9b2dbe4b": {
+  "identity": {
+   "one_liner": "单二进制 C++17 数据库迁移工具，支持五种数据库间批量迁移与验证。",
+   "review": "mini-migrator 是一个用 C++17 编写的异构数据库迁移工具，发布形式为免 Docker 的便携单二进制包。它在 MySQL、PostgreSQL、openGauss、SQL Server、Oracle 之间提供 13 种迁移方向，其他组合可通过 --source-type/--target-type 指定。迁移按主键区间并行读取，迁移后进行行数与校验和（FNV 或 mmv）验证，支持从 PK 水位断点续传及基于 MySQL binlog / PostgreSQL 逻辑复制的 CDC 增量同步。凭据支持 env/file 方式传入；Oracle 目标端为逐行写入，吞吐明显低于其他方向。",
+   "highlights": [
+    "提供 13 种内置迁移方向，其余数据库组合通过 --source-type/--target-type 参数指定",
+    "按主键区间并行读取大表，支持 PK 水位断点续传、行数与校验和验证（--verify-async 可异步执行）",
+    "支持 MySQL binlog 与 PostgreSQL 逻辑复制的 CDC 增量同步及可选 DDL 同步；内置只读面板输出吞吐、读写放大与峰值内存等指标"
+   ],
+   "use_cases": [
+    "在 MySQL、PostgreSQL、openGauss、SQL Server、Oracle 之间进行全量 schema 与数据迁移，并需行数与校验和验证",
+    "需要断点续传或通过 CDC（binlog / 逻辑复制）持续同步增量变更的场景",
+    "需要单机便携部署（免 Docker）并在迁移过程中观测吞吐、读写放大与内存占用的迁移任务"
+   ]
+  },
+  "sha": "5f8f9b2dbe4b",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77e03626ef28": {
+  "identity": {
+   "one_liner": "基于 Kubernetes 容器化交付的 GaussDB/openGauss 诊断智能体，按用户分 Pod 运行",
+   "review": "该仓库将 opencode 与 GaussDB/openGauss DBA 技能集打包为容器化方案：每个用户对应一个无状态 runtime Pod，会话与状态存于 NAS（RWX PVC），知识库导入与诊断分属两个镜像。面向行内 DBA 提供诊断、Top SQL、WDR、健康检查等技能，配套 K8s 清单、离线交付包与多份实施/运维文档。",
+   "highlights": [
+    "按工号创建 Pod，状态持久化在 NAS（RWX PVC），SQLite 经 NFS 锁与单 Pod 独占机制运行",
+    "包含诊断、知识库导入、前端、向量库、标准知识库等多个镜像，支持 x86_64 与 aarch64 双架构离线交付",
+    "诊断技能覆盖健康检查、Top SQL、WDR、死锁日志解析、存储过程源码兜底（ADM_SOURCE），并提供 A/M 兼容模式脚本"
+   ],
+   "use_cases": [
+    "行内 DBA 或应用运维人员通过 Web/CLI 对 GaussDB/openGauss 实例做慢 SQL 分析、健康体检、WDR 报告",
+    "管理员通过独立镜像导入知识库（文档、网页剪藏、扫描件 PDF、PPT），供诊断时检索引用",
+    "实施团队按部署手册在 Kubernetes 或 openFuyao 沙箱环境完成安装、升级与回滚"
+   ]
+  },
+  "sha": "77e03626ef28",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

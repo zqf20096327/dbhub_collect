@@ -3221,5 +3221,27 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "24482dab7ee7": {
+  "identity": {
+   "one_liner": "基于 TI DM8168 双核的语音信号处理系统，ARM 负责音频 I/O，DSP 执行 Q15 双耳卷积。",
+   "review": "该项目在 TI DM8168 平台上实现异构多核音频处理：ARM 端运行 Linux，处理 ALSA 采集播放与音频块管理；DSP 端运行 SYS/BIOS，执行 512 阶 HRIR 的 Q15 定点双耳卷积与两方向等功率交叉淡化。PCM 数据经 SharedRegion 零拷贝传递，TX/RX 各用共享 head/tail 环形索引同步，Notify 仅用于控制事件。适用于在 DM8168 开发板上复现该系统的嵌入式开发者。",
+   "highlights": [
+    "ARM（Cortex-A8/Linux）负责调度、ALSA I/O 与音频块管理，DSP（C674x/SYS/BIOS）执行 Q15 定点双耳 FIR 卷积与动态交叉淡化",
+    "PCM 数据位于 SharedRegion 实现零拷贝，TX/RX 各用共享 head/tail 环形索引无锁同步，Notify 仅传递控制事件",
+    "支持 44.1 kHz、S16_LE、每块 1024 帧的音频规格，双缓冲各 20 块（单向约 464 ms）并含抗撕裂拼装与播放预充水机制"
+   ],
+   "use_cases": [
+    "在 DM8168 开发板上运行基于 HRIR 卷积的动态空间音效演示（约 4 秒循环的两方向移动轨迹）",
+    "学习 ARM+DSP 异构多核系统中共享内存环形队列与无锁数据面的实现方式",
+    "作为含单元测试、压力测试、IPC 生命周期测试脚本及配套需求/设计/测试文档的嵌入式音频工程参考"
+   ]
+  },
+  "sha": "24482dab7ee7",
+  "source": "readme",
+  "generated_at": "2026-12-17",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
