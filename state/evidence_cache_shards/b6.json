@@ -3587,13 +3587,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T02:10:02Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:56:48Z",
   "default_branch": "main",
-  "pushed_at": "2026-03-06",
+  "pushed_at": "2026-12-09",
   "stars": 34,
   "tree": {
-   "sha": "541868e6e2f060b6d13aaffc369d4e66565d5676",
-   "etag": "W/\"80045093d2bafd76fc7678487eedb4f8fea76232c3dfbd222ba12c6f2dfb7cce\"",
+   "sha": "c7e16d1c63b6edee0600499a58df7058cdf86d43",
+   "etag": "W/\"83a19c117c1d2e30aeaacd32d85cc3aaa47f868ba598e77d43fb83785b232bba\"",
    "truncated": false,
    "path_count": 153,
    "matched": [
@@ -3610,9 +3611,9 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "0ee83333d8d224028f0d53d31e4c8dab0567f07b",
+    "blob_sha": "dc2ed7890cdb46220583ceff276c059f281c1fe0",
     "ecosystem": "pyproject",
-    "bytes": 1894,
+    "bytes": 2179,
     "names": [
      "sqlmodel",
      "pymysql",
@@ -3623,7 +3624,7 @@
    {
     "path": "docs/pyproject.toml",
     "kind": "dep",
-    "blob_sha": "574e214a0a3033056a0c61ecadb2be1c7bda946c",
+    "blob_sha": "b719de610c8b78bbeb00b6c91f1813bc9d556c9d",
     "ecosystem": "pyproject",
     "bytes": 279,
     "names": [
@@ -3664,14 +3665,14 @@
    {
     "path": ".github/workflows/docs.yml",
     "kind": "ci",
-    "blob_sha": "d25f7236479f5ee7f4b845df48b29c16ece0e2bb",
-    "bytes": 988
+    "blob_sha": "f77349423643df57ab9ce230adc5d75835d21e9e",
+    "bytes": 1102
    },
    {
     "path": ".github/workflows/test.yml",
     "kind": "ci",
-    "blob_sha": "6ec18284b302e1be03e4510f6d935cacd1bb9022",
-    "bytes": 1615
+    "blob_sha": "e5100347a63161f1a8a749ec5a9be81d535cb482",
+    "bytes": 2704
    }
   ],
   "clues": {
@@ -13957,38 +13958,46 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:34:02Z",
+  "collected_at": "2026-12-17T02:57:20Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-02",
-  "stars": 19,
+  "pushed_at": "2026-12-16",
+  "stars": 24,
   "tree": {
-   "sha": "725ed5e849daadfdb5fc08e40b1577d5714205e3",
-   "etag": "W/\"39dba53f2a9d1631bca2cb1ebe7ceb70c9f3521dd56b95f2eecb5061060bf4e6\"",
+   "sha": "4ba8f05cd2ad572505a41cabae9796d211a23c9c",
+   "etag": "W/\"36530b6aa5217845dd1bd0b19f5ac240a6d3c0823d93d24a887346eb9d271267\"",
    "truncated": false,
-   "path_count": 404,
+   "path_count": 498,
    "matched": [
     "Cargo.toml",
     "extensions/Cargo.toml",
+    "server/Cargo.toml",
+    "crates/shellax-daemon/Cargo.toml",
+    "crates/shellax-host/Cargo.toml",
+    "crates/shellax-p2p/Cargo.toml",
     "extensions/image/Cargo.toml",
     "extensions/lang-zh/Cargo.toml",
     "extensions/pdf-render/Cargo.toml",
     "extensions/pdf/Cargo.toml",
     "extensions/sdk/Cargo.toml",
+    "extensions/win-ops/Cargo.toml",
     "extensions/worldtime/Cargo.toml",
+    "server/proto/Cargo.toml",
     "vendor/gpui-pre-macos/Cargo.toml",
     "vendor/gpui-pre-windows/Cargo.toml",
+    "server/Dockerfile",
     ".github/workflows/ci.yml",
     ".github/workflows/ext-release.yml",
-    ".github/workflows/release.yml"
+    ".github/workflows/release.yml",
+    ".github/workflows/server-docker.yml"
    ]
   },
   "files": [
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "56fbc857343830f60dd4f71f2f54d365f413e357",
+    "blob_sha": "16eca3a21eaa9eb2613108b2cce5167b68c733ed",
     "ecosystem": "cargo",
-    "bytes": 5961,
+    "bytes": 6347,
     "names": [
      "tracing-subscriber",
      "sysinfo",
@@ -14055,7 +14064,10 @@
      "digest",
      "tokio-tungstenite",
      "wasmi",
-     "sqlparser"
+     "sqlparser",
+     "shellax-p2p-proto",
+     "shellax-p2p",
+     "shellax-host"
     ],
     "dev": [
      "wat",
@@ -14068,6 +14080,126 @@
     "blob_sha": "9bbd9aa17a1a3647e89f6199f8fb74dcc8bfcdb5",
     "ecosystem": "cargo",
     "bytes": 507
+   },
+   {
+    "path": "server/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "22798f7b976be0e8e092726e94a441a3316ebb37",
+    "ecosystem": "cargo",
+    "bytes": 1369,
+    "names": [
+     "anyhow",
+     "base64",
+     "bytes",
+     "futures-util",
+     "hex",
+     "http",
+     "http-body-util",
+     "hyper",
+     "hyper-util",
+     "iroh-relay",
+     "rand",
+     "rcgen",
+     "rustls",
+     "rustls-pki-types",
+     "serde",
+     "serde_json",
+     "sha2",
+     "shellax-p2p-proto",
+     "tokio",
+     "tokio-rustls",
+     "tokio-tungstenite",
+     "tracing",
+     "tracing-subscriber"
+    ],
+    "dev": [
+     "tokio-tungstenite"
+    ]
+   },
+   {
+    "path": "crates/shellax-daemon/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "fa34e991b3aeed2d8bcf1e70336f575d72d209bd",
+    "ecosystem": "cargo",
+    "bytes": 762,
+    "names": [
+     "shellax-p2p-proto",
+     "shellax-p2p",
+     "shellax-host",
+     "tokio",
+     "anyhow",
+     "serde",
+     "toml",
+     "tracing",
+     "tracing-subscriber",
+     "flume",
+     "rand",
+     "hex",
+     "rustls"
+    ],
+    "dev": [
+     "tempfile"
+    ]
+   },
+   {
+    "path": "crates/shellax-host/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "74d30211c0848cff0d1b3a77d4a1c1e460d7ff67",
+    "ecosystem": "cargo",
+    "bytes": 767,
+    "names": [
+     "shellax-p2p-proto",
+     "shellax-p2p",
+     "portable-pty",
+     "russh",
+     "russh-sftp",
+     "tokio",
+     "anyhow",
+     "serde",
+     "serde_json",
+     "bytes",
+     "chrono",
+     "uuid",
+     "tracing",
+     "rand",
+     "subtle"
+    ],
+    "dev": [
+     "tempfile"
+    ]
+   },
+   {
+    "path": "crates/shellax-p2p/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "cb336aad88f63446cefe82c2b80423a8168342f2",
+    "ecosystem": "cargo",
+    "bytes": 1110,
+    "names": [
+     "anyhow",
+     "base64",
+     "flume",
+     "futures-util",
+     "hex",
+     "hmac",
+     "iroh",
+     "iroh-relay",
+     "rand",
+     "rustls",
+     "serde",
+     "serde_json",
+     "sha2",
+     "shellax-p2p-proto",
+     "subtle",
+     "tokio",
+     "tokio-tungstenite",
+     "toml",
+     "tracing",
+     "url",
+     "webpki-roots"
+    ],
+    "dev": [
+     "shellax-server"
+    ]
    },
    {
     "path": "extensions/image/Cargo.toml",
@@ -14139,6 +14271,37 @@
     ]
    },
    {
+    "path": "extensions/win-ops/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "f3aaf8bddc96e95fbdc48857a7ced2aa5ecd8691",
+    "ecosystem": "cargo",
+    "bytes": 1357,
+    "names": [
+     "anyhow",
+     "base64",
+     "flate2",
+     "ironrdp-connector",
+     "ironrdp-core",
+     "ironrdp-displaycontrol",
+     "ironrdp-dvc",
+     "ironrdp-graphics",
+     "ironrdp-input",
+     "ironrdp-pdu",
+     "ironrdp-session",
+     "ironrdp-tls",
+     "ironrdp-tokio",
+     "quick-xml",
+     "serde",
+     "serde_json",
+     "sspi",
+     "tokio",
+     "tokio-rustls",
+     "tracing",
+     "tracing-subscriber",
+     "uuid"
+    ]
+   },
+   {
     "path": "extensions/worldtime/Cargo.toml",
     "kind": "dep",
     "blob_sha": "19e0dd3d13faff343484b08ee57fc06b786e9144",
@@ -14148,6 +14311,28 @@
      "shellax-ext-sdk.workspace",
      "chrono",
      "chrono-tz"
+    ]
+   },
+   {
+    "path": "server/proto/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "5f34c77039b8670337b63102d1b3393fbcae1278",
+    "ecosystem": "cargo",
+    "bytes": 427,
+    "names": [
+     "anyhow",
+     "base64",
+     "hex",
+     "hmac",
+     "rustls",
+     "rustls-pki-types",
+     "serde",
+     "serde_json",
+     "sha2",
+     "subtle"
+    ],
+    "dev": [
+     "rcgen"
     ]
    },
    {
@@ -14165,6 +14350,16 @@
     "bytes": 5447
    },
    {
+    "path": "server/Dockerfile",
+    "kind": "image",
+    "blob_sha": "636d5d9ab7119f4b8095f9c481cf2d7c16c76fc6",
+    "bytes": 1039,
+    "images": [
+     "rust:1-bookworm",
+     "gcr.io/distroless/cc-debian12:nonroot"
+    ]
+   },
+   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
     "blob_sha": "4cac0797f71a2e37d44d8565453ba04b50d9bedb",
@@ -14173,14 +14368,20 @@
    {
     "path": ".github/workflows/ext-release.yml",
     "kind": "ci",
-    "blob_sha": "77869e670a274a0df26239cf0b65e20989b216bc",
-    "bytes": 3626
+    "blob_sha": "718f320120a8734c8aee7c72e1ee0311a9a6e2ba",
+    "bytes": 21882
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "6e1b68d2710d2e3f29739bc5923877a21c6566c0",
-    "bytes": 7257
+    "blob_sha": "cdd443ceb93f6e124c28b20a4fa46b25ba1ae532",
+    "bytes": 15991
+   },
+   {
+    "path": ".github/workflows/server-docker.yml",
+    "kind": "ci",
+    "blob_sha": "c48c2da4b4cab632a17d1205fa6e382344328903",
+    "bytes": 2186
    }
   ],
   "clues": {
@@ -14188,7 +14389,7 @@
     "CHANGELOG.md"
    ],
    "readme_i18n": [
-    "README.en.md"
+    "README.zh-CN.md"
    ],
    "docs_matrix": [],
    "paths": [

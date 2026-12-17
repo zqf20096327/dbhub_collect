@@ -3902,15 +3902,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T07:11:00Z",
+  "collected_at": "2026-12-17T02:56:02Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-23",
-  "stars": 44,
+  "pushed_at": "2026-12-16",
+  "stars": 48,
   "tree": {
-   "sha": "83307fd367d4e0fe0eddbd744750a4b328728766",
-   "etag": "W/\"5383bd858f275946fbed59a5b07ec727a07a9526180cdc90e8bfb4fb89b18f43\"",
+   "sha": "b15c6fb1a925268179cfce0c609829d2cd232501",
+   "etag": "W/\"de49d693a7070bef44673fd7352e1cf119b485cf8745b5aaf2575be49ed19435\"",
    "truncated": false,
-   "path_count": 2156,
+   "path_count": 2208,
    "matched": [
     "package.json",
     "packages/core/package.json",
@@ -3926,6 +3926,7 @@
     "plugins/oracle/package.json",
     "plugins/postgres/package.json",
     "plugins/redis/package.json",
+    "plugins/snowflake/package.json",
     "plugins/sqlite/package.json",
     "test/db/etcd/Dockerfile",
     "test/db/ssh/Dockerfile",
@@ -3940,9 +3941,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "ad2bcc1397a45f1a630c99dfeb7887b9b2673bea",
+    "blob_sha": "84012040c5265ec4187ba9cad8cdc49cf902cf13",
     "ecosystem": "npm",
-    "bytes": 5239,
+    "bytes": 5315,
     "dev": [
      "@electron/asar",
      "@eslint/js",
@@ -3981,9 +3982,9 @@
    {
     "path": "packages/desktop/package.json",
     "kind": "dep",
-    "blob_sha": "db292c4cef2331789ab94fc01ac8190ff96745ef",
+    "blob_sha": "ce08379ef1fcf383fa44c2852ff79ae69a6a484c",
     "ecosystem": "npm",
-    "bytes": 2495,
+    "bytes": 2558,
     "names": [
      "simple-icons"
     ],
@@ -4158,6 +4159,17 @@
     "names": [
      "@table-craft/plugin-api",
      "redis"
+    ]
+   },
+   {
+    "path": "plugins/snowflake/package.json",
+    "kind": "dep",
+    "blob_sha": "871ca9828b36bea945aaac3254528e45fdbbd342",
+    "ecosystem": "npm",
+    "bytes": 748,
+    "names": [
+     "@table-craft/plugin-api",
+     "snowflake-sdk"
     ]
    },
    {
@@ -4394,6 +4406,7 @@
     "docs/decisions/165-tablecraft-is-gpl-3-and-its-plugin-api-is-mit.md",
     "docs/decisions/171-the-kafka-plugin-has-its-own-schema-registry-client.md",
     "docs/decisions/173-the-elasticsearch-plugin-speaks-rest-without-a-driver.md",
+    "docs/decisions/178-the-snowflake-plugin-bundles-the-official-driver-without-file-transfer.md",
     "docs/guide/plugins.md",
     "docs/guide/writing-plugins.md",
     "docs/media/plugins.gif",
@@ -4412,6 +4425,8 @@
     "plugins/kafka/table-craft-plugin.json",
     "plugins/redis/package.json",
     "plugins/redis/table-craft-plugin.json",
+    "plugins/snowflake/package.json",
+    "plugins/snowflake/table-craft-plugin.json",
     "scripts/plugins/baseline.ts",
     "scripts/plugins/check.ts",
     "scripts/plugins/fingerprint.ts",
@@ -4432,10 +4447,7 @@
     "test/plugin-api/completion.test.ts",
     "test/plugin-api/contractSql.test.ts",
     "test/plugin-api/explain.test.ts",
-    "test/plugin-api/format.aligned.test.ts",
-    "test/plugin-api/format.test.ts",
-    "test/plugin-api/generate.test.ts",
-    "test/plugin-api/inspect.test.ts"
+    "test/plugin-api/format.aligned.test.ts"
    ]
   },
   "fail_count": 0
@@ -8231,15 +8243,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-12T02:46:50Z",
+  "collected_at": "2026-12-17T02:54:17Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-11",
-  "stars": 142,
+  "pushed_at": "2026-12-16",
+  "stars": 145,
   "tree": {
-   "sha": "806ca743c66b090735d3e3c3830919f58f149c1f",
-   "etag": "W/\"1a8c4ddfe27865cd8f47aecbc53408db5743bdb4b4b441f51b62a4995180418d\"",
+   "sha": "06e9222c1371dab25294a8a43b58853fdddce227",
+   "etag": "W/\"d4e37be14d0338684febc62b2b42ed4f87351aed1cb58eec416b7ead33cdfdce\"",
    "truncated": false,
-   "path_count": 147,
+   "path_count": 155,
    "matched": [
     "Cargo.toml",
     "walparser/Cargo.toml",
@@ -8252,9 +8264,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "06ddfe52464bcc03d360e1c087b433875ab3da3b",
+    "blob_sha": "7461e8a3a9206baf481f77f6a7428f7e0a062488",
     "ecosystem": "cargo",
-    "bytes": 4968,
+    "bytes": 5125,
     "names": [
      "pg-walparser",
      "tokio",
@@ -8296,15 +8308,16 @@
      "tar",
      "hyper",
      "hyper-util",
-     "http-body-util"
+     "http-body-util",
+     "tracing-subscriber"
     ]
    },
    {
     "path": "walparser/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "a9491d0b334d530a1d39755f9a4c9e2e09a4da5d",
+    "blob_sha": "a02fa652db9c6c8670d704f4f5f75ae63d9f14c4",
     "ecosystem": "cargo",
-    "bytes": 610,
+    "bytes": 602,
     "names": [
      "thiserror"
     ]
@@ -8312,9 +8325,9 @@
    {
     "path": "bench/tools/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "614d18b796e0c74407557dc3be7d8ca15b211ea1",
+    "blob_sha": "1e3f48dceca0fc47f1c728492faa7c359a111ba1",
     "ecosystem": "cargo",
-    "bytes": 896,
+    "bytes": 934,
     "names": [
      "ab_glyph",
      "anyhow",
@@ -8322,7 +8335,6 @@
      "csv",
      "dejavu",
      "libc",
-     "serde",
      "serde_json",
      "signal-hook",
      "tiny-skia"
@@ -8331,14 +8343,14 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "3dc67ff06db85eae6ca22b475cd04eb607a5b24c",
-    "bytes": 2354
+    "blob_sha": "45f1c74c441caa12e39f62200672a3dd685cbe7e",
+    "bytes": 2536
    },
    {
     "path": ".github/workflows/pg-compat.yml",
     "kind": "ci",
-    "blob_sha": "ed878a6f58bb659db3975cc1d4fa6f8202f3c126",
-    "bytes": 23232
+    "blob_sha": "457c7ba36b1073ca2585a6f15e1108b2bcb5b196",
+    "bytes": 19703
    }
   ],
   "clues": {
@@ -13588,20 +13600,21 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:54:05Z",
+  "collected_at": "2026-12-17T03:02:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-16",
   "stars": 0,
   "tree": {
-   "sha": "a12e49b4976e7a82f0e80ab946ab3b735e21e810",
-   "etag": "W/\"13ff8c88ae1a341aa63194a7ed81e732b89b817588b07edad46dc2e63d046b1c\"",
+   "sha": "70d1901eba685cac4e4991e0cdf163ebbde6d690",
+   "etag": "W/\"01bf71fe440564941b765e7443736ffc917b2a9232e633025c3c7504a3df5a7f\"",
    "truncated": false,
-   "path_count": 413,
+   "path_count": 536,
    "matched": [
     "go.mod",
     "govec/go.mod",
     "cmd/refgraph/testdata/fixture/go.mod",
     "cmd/refgraph/testdata/fixture/pkg/sub/go.mod",
+    ".github/workflows/activity-metrics.yml",
     ".github/workflows/ci.yml",
     ".github/workflows/pages.yml",
     ".github/workflows/progress-map.yml"
@@ -13740,16 +13753,22 @@
     "bytes": 39
    },
    {
+    "path": ".github/workflows/activity-metrics.yml",
+    "kind": "ci",
+    "blob_sha": "47b76217cac655e9a3002a9866803aefd21cd4b4",
+    "bytes": 2867
+   },
+   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "e355745391c46ade06176912aa7258781734a62b",
-    "bytes": 8820
+    "blob_sha": "d1280957a350ca8da49c19cc585dd7920bc9a1de",
+    "bytes": 8905
    },
    {
     "path": ".github/workflows/pages.yml",
     "kind": "ci",
-    "blob_sha": "c4ad241d04edd6b07d3e32fcab7d02bbab37f0eb",
-    "bytes": 848
+    "blob_sha": "4f555fdccc3ddf5df7c8c4c401d3199e1863236a",
+    "bytes": 1126
    },
    {
     "path": ".github/workflows/progress-map.yml",

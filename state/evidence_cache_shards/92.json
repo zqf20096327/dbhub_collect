@@ -6747,15 +6747,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:20:43Z",
+  "collected_at": "2026-12-17T02:55:19Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 47,
+  "pushed_at": "2026-12-16",
+  "stars": 67,
   "tree": {
-   "sha": "c0a2549923a76e1fe2f08f0aa0a3c4f698059d7a",
-   "etag": "W/\"f16dc5f7f6c0106553d146ca52c3fdba6a8a49d2844db7adffa8854eae8665a0\"",
+   "sha": "9ddd61497e018341af0d43f5f663ad6d747a66ec",
+   "etag": "W/\"87d0e4232b45de9bd6fe2a79c3300f03308a3d843ac58f9a53f24b43284f54bf\"",
    "truncated": false,
-   "path_count": 1399,
+   "path_count": 1445,
    "matched": [
     "Cargo.toml",
     "apps/fluxdb-desktop/Cargo.toml",
@@ -6766,11 +6766,13 @@
     "crates/fluxdb-connectors/Cargo.toml",
     "crates/fluxdb-core/Cargo.toml",
     "crates/fluxdb-editor-core/Cargo.toml",
+    "crates/fluxdb-er-layout/Cargo.toml",
     "crates/fluxdb-i18n/Cargo.toml",
     "crates/fluxdb-storage/Cargo.toml",
     "crates/oracledb/Cargo.toml",
     "crates/tiberius/Cargo.toml",
     ".github/workflows/ci.yml",
+    ".github/workflows/package-repos.yml",
     ".github/workflows/release.yml"
    ]
   },
@@ -6778,16 +6780,16 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "fc5dc391a5e859a122a83f90c38ddedddd3066d0",
+    "blob_sha": "6ff00ca92a4b1ec2fa1661b31121cc83a4f68ae4",
     "ecosystem": "cargo",
-    "bytes": 1538
+    "bytes": 1569
    },
    {
     "path": "apps/fluxdb-desktop/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "e7caa84e20c289cbdeda6ea18752719a7ce8e5c6",
+    "blob_sha": "72dd9cde628fa5e81fb2d061533e5085f32326d2",
     "ecosystem": "cargo",
-    "bytes": 4833,
+    "bytes": 5733,
     "names": [
      "anyhow",
      "chrono",
@@ -6819,12 +6821,14 @@
      "tree-sitter-json",
      "tree-sitter-sequel",
      "streaming-iterator",
-     "gpui-fps"
+     "gpui-fps",
+     "rust_xlsxwriter"
     ],
     "dev": [
      "embed-resource",
      "gpui",
      "tempfile",
+     "calamine",
      "fluxdb-connectors"
     ]
    },
@@ -6855,14 +6859,15 @@
    {
     "path": "crates/fluxdb-app/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "8bf0dec36214e8115a22215a9331d304d8ba5f97",
+    "blob_sha": "be21f10d455b7c016de3cba1013a0e02cd262d5e",
     "ecosystem": "cargo",
-    "bytes": 2570,
+    "bytes": 2622,
     "names": [
      "fluxdb-completion",
      "fluxdb-connectors",
      "fluxdb-core",
      "fluxdb-editor-core",
+     "fluxdb-er-layout",
      "fluxdb-storage",
      "sqlformat",
      "sqlparser",
@@ -6905,9 +6910,9 @@
    {
     "path": "crates/fluxdb-connectors/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "010ecf45bc5268222cad084cf0de10fbc4fd0624",
+    "blob_sha": "5219a9543b4e5dfbd4773843e84a4e8bd559a8b2",
     "ecosystem": "cargo",
-    "bytes": 2051,
+    "bytes": 2533,
     "names": [
      "fluxdb-core",
      "sqlparser",
@@ -6932,12 +6937,17 @@
      "oracledb",
      "csv",
      "serde_json",
+     "ureq",
      "serde",
      "sha2",
      "roxmltree",
      "encoding_rs",
+     "calamine",
      "mongodb",
      "json5"
+    ],
+    "dev": [
+     "rust_xlsxwriter"
     ]
    },
    {
@@ -6961,6 +6971,13 @@
     "names": [
      "unicode-width"
     ]
+   },
+   {
+    "path": "crates/fluxdb-er-layout/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "2dbd148d6c9e40a5f3899bcb26432afe6378e5d7",
+    "ecosystem": "cargo",
+    "bytes": 87
    },
    {
     "path": "crates/fluxdb-i18n/Cargo.toml",
@@ -7017,10 +7034,16 @@
     "bytes": 3823
    },
    {
+    "path": ".github/workflows/package-repos.yml",
+    "kind": "ci",
+    "blob_sha": "0f738b9a9daa75a6f97e406362493d7290d7a1d4",
+    "bytes": 6416
+   },
+   {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "f8815dedf7c4eb845b4ea614c9774c358e8972cc",
-    "bytes": 9712
+    "blob_sha": "eecbe7eca7f358dfec147329bfff90f70dde8c45",
+    "bytes": 10899
    }
   ],
   "clues": {
@@ -7030,8 +7053,12 @@
    "readme_i18n": [
     "README.zh-CN.md"
    ],
-   "docs_matrix": [],
+   "docs_matrix": [
+    "docs/database-support.md",
+    "docs/database-support.zh-CN.md"
+   ],
    "paths": [
+    "crates/fluxdb-connectors/tests/clickhouse_live.rs",
     "crates/fluxdb-connectors/tests/dameng_live.rs",
     "crates/fluxdb-connectors/tests/mariadb_live.rs",
     "crates/fluxdb-connectors/tests/mysql_index_compat_live.rs",
@@ -7051,6 +7078,7 @@
     "crates/fluxdb-connectors/src/filter_dialects/postgres.rs",
     "crates/fluxdb-connectors/src/filter_dialects/sqlite.rs",
     "crates/fluxdb-connectors/src/filter_dialects/sqlserver.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse.rs",
     "crates/fluxdb-connectors/src/parts/dameng.rs",
     "crates/fluxdb-connectors/src/parts/mysql.rs",
     "crates/fluxdb-connectors/src/parts/oracle.rs",
@@ -7060,9 +7088,18 @@
     "crates/fluxdb-connectors/src/parts/sqlserver.rs",
     "crates/fluxdb-connectors/src/script_syntax/oracle.rs",
     "crates/fluxdb-connectors/src/script_syntax/sqlserver.rs",
+    "crates/fluxdb-connectors/src/parts/backup_restore/clickhouse.rs",
     "crates/fluxdb-connectors/src/parts/backup_restore/dameng.rs",
     "crates/fluxdb-connectors/src/parts/backup_restore/oracle.rs",
     "crates/fluxdb-connectors/src/parts/backup_restore/sqlserver.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/connector.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/data.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/objects.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/parameters.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/query.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/transport.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/tsv.rs",
+    "crates/fluxdb-connectors/src/parts/clickhouse/write.rs",
     "crates/fluxdb-connectors/src/parts/dameng/activity.rs",
     "crates/fluxdb-connectors/src/parts/dameng/apply_changes.rs",
     "crates/fluxdb-connectors/src/parts/dameng/connector.rs",
@@ -7224,13 +7261,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T02:14:48Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:59:04Z",
   "default_branch": "main",
-  "pushed_at": "2026-10-23",
-  "stars": 7,
+  "pushed_at": "2026-12-14",
+  "stars": 8,
   "tree": {
    "sha": "f1a34ef36ea8cc007d30f3b5dcd737b45784ff41",
-   "etag": "W/\"ac9cde052307f881792c370c6603511899f683c3ef0a21465ca5b3668bc06994\"",
+   "etag": "W/\"5307f476757b1a3b9f717a631dba1df4ae06f05c272919ae760cbfeab0a4c2fe\"",
    "truncated": false,
    "path_count": 8,
    "matched": []
@@ -21636,6 +21674,49 @@
    "paths": [
     "dialect.go"
    ]
+  },
+  "fail_count": 0
+ },
+ "lo0oseEr/tidbcloud": {
+  "fn": "lo0oseEr/tidbcloud",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:47:46Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-09",
+  "stars": 0,
+  "tree": {
+   "sha": "6f1a66007c36381dd6587e84dcd759a7ec1f30c0",
+   "etag": "W/\"df04e77453263ae9d699c6fb7288877bc83e75875b5a5a773bbbbb2040b6b4d1\"",
+   "truncated": false,
+   "path_count": 6,
+   "matched": [
+    "requirements.txt"
+   ]
+  },
+  "files": [
+   {
+    "path": "requirements.txt",
+    "kind": "dep",
+    "blob_sha": "311793b4c7a78482d35e324ff7271f446ab1a3ef",
+    "ecosystem": "pypi",
+    "bytes": 50,
+    "names": [
+     "fastapi",
+     "uvicorn",
+     "pymysql",
+     "python-dotenv",
+     "pydantic"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
   },
   "fail_count": 0
  }

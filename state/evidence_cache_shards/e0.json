@@ -5,15 +5,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:28:00Z",
+  "collected_at": "2026-12-17T02:54:26Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-26",
+  "pushed_at": "2026-12-10",
   "stars": 130,
   "tree": {
-   "sha": "231972af63c80384cb4265a73b4ef9d12a099880",
-   "etag": "W/\"995a969c4821fcd077aab5ea3f68e272c854ecf5dc944b1bd5ab4307dede7435\"",
+   "sha": "8d2f8c3a4f79b3aa3252825afd8e93f49606ed8d",
+   "etag": "W/\"b7a8a963b5392c6cf6604df57ac522a0362c3772bcd2fc73d81dcb6f43fcb7a3\"",
    "truncated": false,
-   "path_count": 55746,
+   "path_count": 56048,
    "matched": [
     "go.mod",
     ".github/workflows/go-ci.yml",
@@ -300,15 +300,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-17T06:08:24Z",
+  "collected_at": "2026-12-17T02:59:48Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-16",
+  "pushed_at": "2026-12-15",
   "stars": 2,
   "tree": {
-   "sha": "13d429cf6824277db8aac96940d965fb993be8bf",
-   "etag": "W/\"4f6a59ead783ee507c9934fd98fc52c9093186913382430a9814759ec3829749\"",
+   "sha": "8203ec752cd63ca27e6ab1a93280768349fcc04e",
+   "etag": "W/\"026bdc256e40f7b705cb13fc2c626406cedc3e5b6ec09433c5ae3e1c51a55209\"",
    "truncated": false,
-   "path_count": 1064,
+   "path_count": 1079,
    "matched": [
     "pyproject.toml",
     "docs/requirements.txt",
@@ -8944,26 +8944,28 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:59:00Z",
+  "collected_at": "2026-12-17T02:53:01Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 325,
+  "pushed_at": "2026-12-16",
+  "stars": 333,
   "tree": {
-   "sha": "393a116b7123dcf8ee70e24dd8a82d5c5190cad2",
-   "etag": "W/\"28d8cb767f7e77768569293463dfb2ee8a3f1150da6d4eadc43653d267f199fe\"",
+   "sha": "e33e98662c2992fcc1bb60046b051578bc56a27e",
+   "etag": "W/\"e36c7d54395bcda783118c819e98f0cf00c26aeeaf28d7495a97ff0915a6eac0\"",
    "truncated": false,
-   "path_count": 303,
+   "path_count": 309,
    "matched": [
     "go.mod",
     "Dockerfile",
     "dist/chart-cluster/values.yaml",
     "dist/chart/values.yaml",
     ".github/workflows/artifacthub.yaml",
+    ".github/workflows/auto-release.yaml",
     ".github/workflows/codeql.yaml",
     ".github/workflows/openshift-compat.yaml",
     ".github/workflows/openshift-runner-rebuild.yaml",
     ".github/workflows/release-main.yml",
     ".github/workflows/release.yaml",
+    ".github/workflows/tag-release.yaml",
     ".github/workflows/update-clickhouse-versions.yaml"
    ]
   },
@@ -8971,10 +8973,11 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "6cc78568e5f282ecff620bdc58bf6a72094f1384",
+    "blob_sha": "282aaf2049f18db56628b4ab490e0510325063c5",
     "ecosystem": "go",
-    "bytes": 7718,
+    "bytes": 7705,
     "names": [
+     "github.com/ClickHouse/ch-go",
      "github.com/ClickHouse/clickhouse-go/v2",
      "github.com/blang/semver/v4",
      "github.com/cert-manager/cert-manager",
@@ -9008,14 +9011,13 @@
      "dario.cat/mergo",
      "filippo.io/edwards25519",
      "github.com/Azure/go-ansiterm",
-     "github.com/ClickHouse/ch-go",
      "github.com/Masterminds/semver/v3",
      "github.com/Microsoft/go-winio",
      "github.com/andybalholm/brotli",
      "github.com/antlr4-go/antlr/v4",
      "github.com/beorn7/perks",
      "github.com/cenkalti/backoff/v4",
-     "github.com/cenkalti/backoff/v5",
+     "github.com/cenkalti/backoff/v7",
      "github.com/cespare/xxhash/v2",
      "github.com/containerd/errdefs",
      "github.com/containerd/errdefs/pkg",
@@ -9083,7 +9085,8 @@
      "github.com/prometheus/procfs",
      "github.com/segmentio/asm",
      "github.com/shirou/gopsutil/v4",
-     "github.com/shopspring/decimal"
+     "github.com/shopspring/decimal",
+     "github.com/sirupsen/logrus"
     ]
    },
    {
@@ -9099,8 +9102,8 @@
    {
     "path": "dist/chart-cluster/values.yaml",
     "kind": "image",
-    "blob_sha": "c0fabbb83047a3dcd9304c6dfa69ae40dc1c2e0d",
-    "bytes": 7540,
+    "blob_sha": "d210097db870848bae917e2148213430cc3a8bb3",
+    "bytes": 7735,
     "images": [
      "registry:"
     ]
@@ -9118,15 +9121,21 @@
     "bytes": 1305
    },
    {
+    "path": ".github/workflows/auto-release.yaml",
+    "kind": "ci",
+    "blob_sha": "9ce1dfc7968f1b076d710570852059ac726ef78f",
+    "bytes": 3875
+   },
+   {
     "path": ".github/workflows/codeql.yaml",
     "kind": "ci",
-    "blob_sha": "4695c94ebb9734e7ac1ab0d1c5fb923a881f7e9d",
+    "blob_sha": "6971818378258e9c615ec59ba97e790705b93e16",
     "bytes": 1208
    },
    {
     "path": ".github/workflows/openshift-compat.yaml",
     "kind": "ci",
-    "blob_sha": "a736b247696c37fdb18f0ddee873fc92e27b880b",
+    "blob_sha": "9d2ae4bed67b8928dbc11bd13db54f4cbfdae928",
     "bytes": 3675
    },
    {
@@ -9144,8 +9153,14 @@
    {
     "path": ".github/workflows/release.yaml",
     "kind": "ci",
-    "blob_sha": "a3ee6c130d28b1980c6e64ab70dd078f33290519",
+    "blob_sha": "3ba3b9aab575a6b0b4c50ab6192c3eb46c07edb3",
     "bytes": 11496
+   },
+   {
+    "path": ".github/workflows/tag-release.yaml",
+    "kind": "ci",
+    "blob_sha": "3fdbf71b6e6c70ebd670544f49e6fc9e376b7522",
+    "bytes": 2761
    },
    {
     "path": ".github/workflows/update-clickhouse-versions.yaml",

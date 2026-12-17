@@ -3022,15 +3022,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T01:47:06Z",
+  "collected_at": "2026-12-17T02:50:25Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 2987,
+  "pushed_at": "2026-12-05",
+  "stars": 2994,
   "tree": {
-   "sha": "15382be4225f050b5b786e3457ca471b1ef40a31",
-   "etag": "W/\"f88fec29c6f52ec9cfb92f64e2e17912ba3fa90757808047b240c08bb5de6f41\"",
+   "sha": "bea6675e8d4097df0a284e145a566768db6fbc48",
+   "etag": "W/\"cfaab4ff8f339cf4152042ec78ad1c80456bd424082fcec17ccc47f6ad53a142\"",
    "truncated": false,
-   "path_count": 1018,
+   "path_count": 1130,
    "matched": [
     "backend/pyproject.toml",
     "core/pyproject.toml",
@@ -3047,8 +3047,12 @@
     "backend/Dockerfile",
     "frontend/Dockerfile",
     "backend/local_embedding_reranker/Dockerfile",
+    ".github/workflows/backend-runtime.yml",
     ".github/workflows/backend-test.yml",
+    ".github/workflows/core-storage.yml",
     ".github/workflows/deploy.yml",
+    ".github/workflows/e2e-bootstrap.yml",
+    ".github/workflows/external-chat-stream.yml",
     ".github/workflows/regression.yml",
     ".github/workflows/release.yml",
     ".github/workflows/sidecar-security.yml",
@@ -3059,10 +3063,12 @@
    {
     "path": "backend/pyproject.toml",
     "kind": "dep",
-    "blob_sha": "025d242625f68892dc80ca381844c97547f3185a",
+    "blob_sha": "1f0eb2a2704060bb65a2b64b8ef4199e1ad1a21f",
     "ecosystem": "pyproject",
-    "bytes": 2733,
+    "bytes": 2844,
     "names": [
+     "anyio",
+     "httpx",
      "fastapi",
      "fastapi-cli",
      "fastapi-users",
@@ -3387,8 +3393,8 @@
    {
     "path": "docker-compose-cn.yml",
     "kind": "image",
-    "blob_sha": "5ef4dd5b407afdec19154ed27c73124747e4e5af",
-    "bytes": 2378,
+    "blob_sha": "a0be0f800c66882b7b076e3afb264b976940d940",
+    "bytes": 2483,
     "images": [
      "registry.cn-beijing.aliyuncs.com/pingcap-ee/redis:6.0.16",
      "registry.cn-beijing.aliyuncs.com/pingcap-ee/tidb.ai-backend:0.4.0",
@@ -3398,8 +3404,8 @@
    {
     "path": "docker-compose.dev.yml",
     "kind": "image",
-    "blob_sha": "0304452e0eb55437b90742d298cff353a30c558e",
-    "bytes": 1690,
+    "blob_sha": "1d092222b2e4e51398a6ac19691d99c7f657579b",
+    "bytes": 2136,
     "images": [
      "redis:6.0.16"
     ]
@@ -3407,8 +3413,8 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "3385bb11fe828ae87d221ebe1adad6f5e1ea7627",
-    "bytes": 2199,
+    "blob_sha": "2c6090d12cbf3db48cbfd2313fc6783c4443be3c",
+    "bytes": 2304,
     "images": [
      "redis:6.0.16",
      "tidbai/backend:0.4.0",
@@ -3418,17 +3424,19 @@
    {
     "path": "backend/Dockerfile",
     "kind": "image",
-    "blob_sha": "5668a033d6ef1a09c982537fa26ecba3708a4c49",
-    "bytes": 899,
+    "blob_sha": "7d14c2b7cf6f220c00240af121968499dafc1fb6",
+    "bytes": 1920,
     "images": [
-     "ghcr.io/astral-sh/uv:python3.11-bookworm-slim"
+     "python:3.11.18-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+     "python-base",
+     "runtime"
     ]
    },
    {
     "path": "frontend/Dockerfile",
     "kind": "image",
-    "blob_sha": "72d38c7397b3bd9635cdfe9e11c6f93705e27389",
-    "bytes": 2310,
+    "blob_sha": "aa54be803067f495d28367b0d62a9798f6a14e85",
+    "bytes": 2175,
     "images": [
      "node:22-alpine",
      "base"
@@ -3437,35 +3445,65 @@
    {
     "path": "backend/local_embedding_reranker/Dockerfile",
     "kind": "image",
-    "blob_sha": "1225174912568f61eddd06d404e5fa8111dbf9ea",
-    "bytes": 897,
+    "blob_sha": "c76927712417f9b8a00555a96abe452aa117ea44",
+    "bytes": 900,
     "images": [
      "python:3.11.18-slim@sha256:db20d8506e2f15b6db39b40b6015ca46bae855dec6dd326d462cfe79ae972893"
     ]
    },
    {
+    "path": ".github/workflows/backend-runtime.yml",
+    "kind": "ci",
+    "blob_sha": "1ace13fefa3124c873b99cbf35233509b2a0635d",
+    "bytes": 1045
+   },
+   {
     "path": ".github/workflows/backend-test.yml",
     "kind": "ci",
-    "blob_sha": "8bfda7826a1d5bf7c1062a7054abe8ce9dcf92ce",
-    "bytes": 664
+    "blob_sha": "749b3c08e3b935c812e680e1fd461fa1f976ee8f",
+    "bytes": 1927,
+    "images": [
+     "redis:6.0.16@sha256:e6362d235a4663c2db3b5a6e614ec3b13c9b67ed59d0286feeaa07400ac52153"
+    ]
+   },
+   {
+    "path": ".github/workflows/core-storage.yml",
+    "kind": "ci",
+    "blob_sha": "28cff6367a85eb4c226043042cbd92c730cffd98",
+    "bytes": 1407
    },
    {
     "path": ".github/workflows/deploy.yml",
     "kind": "ci",
-    "blob_sha": "4b8048ad9ccca18124e377df3097b0ab6f2a6652",
-    "bytes": 481
+    "blob_sha": "2e04d3cf2402339705d2fd586ca36870038d9070",
+    "bytes": 732
+   },
+   {
+    "path": ".github/workflows/e2e-bootstrap.yml",
+    "kind": "ci",
+    "blob_sha": "bfe7ec025fccc30e83ae19e9321feb5e70a34b3b",
+    "bytes": 3719
+   },
+   {
+    "path": ".github/workflows/external-chat-stream.yml",
+    "kind": "ci",
+    "blob_sha": "2655d556a4fa65d6569650e5b529b99742d17f09",
+    "bytes": 1704
    },
    {
     "path": ".github/workflows/regression.yml",
     "kind": "ci",
-    "blob_sha": "465a5ec0aacbbdbb25cf7ab268e07101a3069142",
-    "bytes": 2158
+    "blob_sha": "758710509345e702b710719cf86c456907f7b0f8",
+    "bytes": 2279
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "4ef4d48b8ce938390923e375c25b69f4cfb16ba2",
-    "bytes": 7661
+    "blob_sha": "e8766a2782f2acf62ddeffee975577d0ceb0faac",
+    "bytes": 8986,
+    "images": [
+     "tonistiigi/binfmt@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0"
+    ]
    },
    {
     "path": ".github/workflows/sidecar-security.yml",
@@ -3476,8 +3514,8 @@
    {
     "path": ".github/workflows/verify.yml",
     "kind": "ci",
-    "blob_sha": "83939e01c0817c4765600b39a93cc5d9c5a33419",
-    "bytes": 1080
+    "blob_sha": "0164d2d1e1dec24b15f39b840f3882b011118a40",
+    "bytes": 1708
    }
   ],
   "clues": {
@@ -3793,18 +3831,19 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T06:13:06Z",
+  "collected_at": "2026-12-17T02:59:39Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-15",
   "stars": 2,
   "tree": {
-   "sha": "4b41fe0083b4bb1ab7e70669c486d93f140ef28a",
-   "etag": "W/\"c071c49444cdccd85300f21d982eba543085f78fcd655c9f1ad4e38a4ff332fa\"",
+   "sha": "698a6522907e7eca1464835b96e81dcd104055a1",
+   "etag": "W/\"1c382174b25090539973a239e8d91afdf5abda19ecf176b57866a034d3cd956f\"",
    "truncated": false,
-   "path_count": 2490,
+   "path_count": 2708,
    "matched": [
     "go.mod",
     "frontend/package.json",
+    "test/e2e_etl/dbt/requirements.txt",
     "docker-compose.yml",
     "scripts/docker/Dockerfile.server",
     ".github/workflows/ci.yml",
@@ -3823,13 +3862,15 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "ded4c0b7f924bc6bc3649c4aefcdd6757a1e54c5",
+    "blob_sha": "f69dec62290c691db6f892505545e3e50bdd2c7d",
     "ecosystem": "go",
-    "bytes": 5692,
+    "bytes": 6012,
     "names": [
      "connectrpc.com/connect",
      "connectrpc.com/cors",
      "connectrpc.com/grpcreflect",
+     "github.com/ClickHouse/clickhouse-go/v2",
+     "github.com/beltran/gohive/v2",
      "github.com/blang/semver/v4",
      "github.com/bytebase/omni",
      "github.com/docker/go-connections",
@@ -3872,23 +3913,28 @@
      "dario.cat/mergo",
      "filippo.io/edwards25519",
      "github.com/Azure/go-ansiterm",
+     "github.com/ClickHouse/ch-go",
      "github.com/Microsoft/go-winio",
+     "github.com/andybalholm/brotli",
      "github.com/antlr4-go/antlr/v4",
+     "github.com/apache/thrift",
+     "github.com/beltran/gosasl",
+     "github.com/beltran/gssapi",
      "github.com/beorn7/perks",
      "github.com/cenkalti/backoff/v4",
-     "github.com/cenkalti/backoff/v5",
      "github.com/cespare/xxhash/v2",
      "github.com/containerd/errdefs",
      "github.com/containerd/errdefs/pkg",
      "github.com/containerd/log",
      "github.com/containerd/platforms",
      "github.com/cpuguy83/dockercfg",
-     "github.com/davecgh/go-spew",
      "github.com/distribution/reference",
      "github.com/docker/docker",
      "github.com/docker/go-units",
      "github.com/ebitengine/purego",
      "github.com/felixge/httpsnoop",
+     "github.com/go-faster/city",
+     "github.com/go-faster/errors",
      "github.com/go-logr/logr",
      "github.com/go-logr/stdr",
      "github.com/go-ole/go-ole",
@@ -3919,7 +3965,8 @@
      "github.com/munnerz/goautoneg",
      "github.com/opencontainers/go-digest",
      "github.com/opencontainers/image-spec",
-     "github.com/pmezard/go-difflib",
+     "github.com/paulmach/orb",
+     "github.com/pierrec/lz4/v4",
      "github.com/power-devops/perfstat",
      "github.com/prometheus/common",
      "github.com/prometheus/procfs",
@@ -3941,20 +3988,15 @@
      "go.opentelemetry.io/otel",
      "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
      "go.opentelemetry.io/otel/metric",
-     "go.opentelemetry.io/otel/sdk/metric",
-     "go.opentelemetry.io/otel/trace",
-     "go.opentelemetry.io/proto/otlp",
-     "golang.org/x/exp",
-     "golang.org/x/sync",
-     "google.golang.org/genproto/googleapis/rpc"
+     "go.opentelemetry.io/otel/trace"
     ]
    },
    {
     "path": "frontend/package.json",
     "kind": "dep",
-    "blob_sha": "2e0d6ab3eb2cec509775fbcf6bbf9b0d775b5c1a",
+    "blob_sha": "024ade5f8d07b9e0136c4f8d6c2ba29d1d1a011d",
     "ecosystem": "npm",
-    "bytes": 2967,
+    "bytes": 3034,
     "names": [
      "@bufbuild/protobuf",
      "@connectrpc/connect",
@@ -4012,6 +4054,19 @@
     ]
    },
    {
+    "path": "test/e2e_etl/dbt/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "b01d4c7682fe301c0226c8c8c9edbf828c974859",
+    "ecosystem": "pypi",
+    "bytes": 222,
+    "names": [
+     "dbt-core",
+     "dbt-postgres",
+     "openlineage-dbt",
+     "openlineage-python"
+    ]
+   },
+   {
     "path": "docker-compose.yml",
     "kind": "image",
     "blob_sha": "cf06a6d5591a581f159c4c61564db6f618d99239",
@@ -4024,19 +4079,19 @@
    {
     "path": "scripts/docker/Dockerfile.server",
     "kind": "image",
-    "blob_sha": "45e1df52895fc4c8400383ebce300f6afb701d2b",
-    "bytes": 6989,
+    "blob_sha": "4dd2d3b1788cf97f56e9507571f8103b889332d0",
+    "bytes": 7303,
     "images": [
      "node:24.21.0-slim",
-     "golang:1.26.5-alpine3.23",
+     "golang:1.27.4-alpine3.23",
      "alpine:3.23"
     ]
    },
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "2bd200a10bf06d65369201761edbb5c2c9417364",
-    "bytes": 4717
+    "blob_sha": "b1ea7d48b16c11ec43529af7672d5fa5148d5c98",
+    "bytes": 5197
    },
    {
     "path": ".github/workflows/docs.yml",
@@ -4075,8 +4130,8 @@
    {
     "path": ".github/workflows/nightly.yml",
     "kind": "ci",
-    "blob_sha": "da4cedf06f7a4628569ae4e5cd99ea8e9faeeda1",
-    "bytes": 4305
+    "blob_sha": "2c2af2d30cccbd03ade8986b1d719ed5f4bfdce5",
+    "bytes": 4517
    },
    {
     "path": ".github/workflows/release-binaries.yml",
@@ -4108,6 +4163,12 @@
    "docs_matrix": [],
    "paths": [
     "backend/plugin/sqlsanitize/mssql_token_test.go",
+    "backend/plugin/db/clickhouse/clickhouse.go",
+    "backend/plugin/db/clickhouse/clickhouse_test.go",
+    "backend/plugin/db/clickhouse/definition.go",
+    "backend/plugin/db/clickhouse/errors.go",
+    "backend/plugin/db/clickhouse/query.go",
+    "backend/plugin/db/clickhouse/sync.go",
     "backend/plugin/db/mssql/mssql.go",
     "backend/plugin/db/mssql/query.go",
     "backend/plugin/db/mssql/sync.go",
@@ -4123,11 +4184,19 @@
     "backend/plugin/db/mysql/query_test.go",
     "backend/plugin/db/mysql/sync.go",
     "backend/plugin/db/mysql/synonyms.go",
+    "backend/plugin/lineage/clickhouse/analyze_test.go",
+    "backend/plugin/lineage/clickhouse/dialect.go",
+    "backend/plugin/lineage/clickhouse/expr.go",
+    "backend/plugin/lineage/clickhouse/lineage_yaml_test.go",
+    "backend/plugin/lineage/clickhouse/query.go",
+    "backend/plugin/lineage/clickhouse/recover.go",
+    "backend/plugin/lineage/clickhouse/statement.go",
     "backend/plugin/lineage/mariadb/analyze_test.go",
     "backend/plugin/lineage/mariadb/analyze_test_helper_test.go",
     "backend/plugin/lineage/mariadb/analyzer_body_gen.go",
     "backend/plugin/lineage/mariadb/dialect.go",
     "backend/plugin/lineage/mariadb/hardfail_test.go",
+    "backend/plugin/lineage/mariadb/recover.go",
     "backend/plugin/lineage/mariadb/registration_test.go",
     "backend/plugin/lineage/mssql/analyze_test.go",
     "backend/plugin/lineage/mssql/analyze_test_helper_test.go",
@@ -4178,9 +4247,12 @@
     "backend/plugin/lineage/mysql/gen/generate.go",
     "backend/plugin/lineage/mysql/gen/generate_test.go",
     "backend/plugin/lineage/mysql/gen/main.go",
+    "backend/plugin/lineage/clickhouse/testdata/analyze/01_select.yaml",
+    "backend/plugin/lineage/clickhouse/testdata/analyze/02_view.yaml",
     "backend/plugin/lineage/mariadb/testdata/analyze/01_test_mariadb_features_table.yaml",
     "backend/plugin/lineage/mariadb/testdata/analyze/02_test_wildcard_target_table.yaml",
     "backend/plugin/lineage/mariadb/testdata/analyze/03_test_cte_exposure_table.yaml",
+    "backend/plugin/lineage/mariadb/testdata/analyze/04_test_leading_with_dml_table.yaml",
     "backend/plugin/lineage/mssql/testdata/analyze/01_test_select_lineage_table.yaml",
     "backend/plugin/lineage/mssql/testdata/analyze/02_test_join_lineage_table.yaml",
     "backend/plugin/lineage/mssql/testdata/analyze/03_test_subquery_lineage_table.yaml",
@@ -4223,6 +4295,8 @@
     "backend/plugin/lineage/mysql/testdata/analyze/24_test_query_local_name_lineage_table.yaml",
     "backend/plugin/lineage/mysql/testdata/analyze/25_test_wildcard_target_table.yaml",
     "backend/plugin/lineage/mysql/testdata/analyze/26_test_cte_exposure_table.yaml",
+    "backend/plugin/lineage/mysql/testdata/analyze/27_test_routine_body_table.yaml",
+    "backend/plugin/lineage/mysql/testdata/analyze/28_test_leading_with_dml_table.yaml",
     "backend/plugin/lineage/postgresql/testdata/analyze/01_test_select_lineage_table.yaml",
     "backend/plugin/lineage/postgresql/testdata/analyze/02_test_join_lineage_table.yaml",
     "backend/plugin/lineage/postgresql/testdata/analyze/03_test_subquery_lineage_table.yaml",
@@ -4265,11 +4339,11 @@
     "backend/plugin/lineage/postgresql/testdata/analyze/40_test_values_list_lineage_table.yaml",
     "backend/plugin/lineage/postgresql/testdata/analyze/41_test_wildcard_target_table.yaml",
     "backend/plugin/lineage/postgresql/testdata/analyze/42_test_cte_exposure_table.yaml",
+    "backend/plugin/lineage/postgresql/testdata/analyze/43_test_whole_row_reference_table.yaml",
     "backend/plugin/lineage/tidb/testdata/analyze/01_test_tidb_features_table.yaml",
     "backend/plugin/lineage/tidb/testdata/analyze/02_test_wildcard_target_table.yaml",
     "backend/plugin/lineage/tidb/testdata/analyze/03_test_cte_exposure_table.yaml",
-    ".agents/docs/lineage-dialects.md",
-    ".agents/docs/starrocks-doris-driver.md",
+    "backend/plugin/lineage/tidb/testdata/analyze/04_test_with_before_dml_table.yaml",
     "backend/component/dataquality/dialect.go",
     "backend/plugin/db/driver.go",
     "backend/plugin/db/query.go",
@@ -4287,26 +4361,7 @@
     "backend/plugin/lineage/lineage.go",
     "backend/plugin/lineage/lineage_test.go",
     "backend/plugin/lineage/shared_analysis_test.go",
-    "backend/plugin/lineage/wildcard_target_test.go",
-    "backend/plugin/openlineage/airflow_links.go",
-    "backend/plugin/openlineage/airflow_links_test.go",
-    "backend/plugin/openlineage/airflow_test.go",
-    "backend/plugin/openlineage/limits.go",
-    "backend/plugin/openlineage/limits_test.go",
-    "backend/plugin/openlineage/lineage_revalidation.go",
-    "backend/plugin/openlineage/lineage_revalidation_test.go",
-    "backend/plugin/openlineage/lineage_validation.go",
-    "backend/plugin/openlineage/lineage_validation_test.go",
-    "backend/plugin/openlineage/metadata.go",
-    "backend/plugin/openlineage/metadata_test.go",
-    "backend/plugin/openlineage/parse_test.go",
-    "backend/plugin/openlineage/processor.go",
-    "backend/plugin/openlineage/processor_test.go",
-    "backend/plugin/openlineage/resolver.go",
-    "backend/plugin/openlineage/resolver_store_test.go",
-    "backend/plugin/openlineage/resolver_test.go",
-    "backend/plugin/openlineage/sql_facet_lineage.go",
-    "backend/plugin/openlineage/sql_facet_lineage_test.go"
+    "backend/plugin/lineage/wildcard_target_test.go"
    ]
   },
   "fail_count": 0
@@ -6868,15 +6923,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:11:12Z",
+  "collected_at": "2026-12-17T02:54:40Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 102,
+  "pushed_at": "2026-12-16",
+  "stars": 106,
   "tree": {
-   "sha": "a0164a2f1bf6eaeb7e5794a02f1bcce9e73eab38",
-   "etag": "W/\"5dd18a8358e412eb040c74ceb7f3c2ab2e242818ceb604ca31c95a231642fa44\"",
+   "sha": "9d10a5a0e1866bb0f2059d6380ebfbc07b70ea78",
+   "etag": "W/\"0d87e5f35e4383f817a770024f849588a6a8891641ee6079d221cfb11a5c1da9\"",
    "truncated": false,
-   "path_count": 1303,
+   "path_count": 1285,
    "matched": [
     "ClickHouse.Driver.Benchmark/ClickHouse.Driver.Benchmark.csproj",
     "ClickHouse.Driver.Common/ClickHouse.Driver.Common.csproj",
@@ -6901,7 +6956,7 @@
     ".github/workflows/reusable-tcp.yml",
     ".github/workflows/reusable.yml",
     ".github/workflows/stresshouse-benchmark-compare.yml",
-    ".github/workflows/tests-cloud-tcp-label.yml",
+    ".github/workflows/tests-cloud-label.yml",
     ".github/workflows/tests-cloud-tcp.yml",
     ".github/workflows/tests-cloud.yml",
     ".github/workflows/tests-integration.yml",
@@ -7126,8 +7181,8 @@
    {
     "path": ".github/workflows/examples.yml",
     "kind": "ci",
-    "blob_sha": "3b7bb91da134ab7a11db99066327eec4729ceb06",
-    "bytes": 2463,
+    "blob_sha": "6ffc238919a84471bd98b4f16cde2cc052ce9e52",
+    "bytes": 2613,
     "images": [
      "clickhouse/clickhouse-server:latest"
     ]
@@ -7163,22 +7218,22 @@
     "bytes": 1618
    },
    {
-    "path": ".github/workflows/tests-cloud-tcp-label.yml",
+    "path": ".github/workflows/tests-cloud-label.yml",
     "kind": "ci",
-    "blob_sha": "218dc4a38ab3171cdcc4fef7f119815272074721",
-    "bytes": 2613
+    "blob_sha": "3ef88b856108abef847ec49f23637cf77b55202c",
+    "bytes": 2707
    },
    {
     "path": ".github/workflows/tests-cloud-tcp.yml",
     "kind": "ci",
-    "blob_sha": "5f83b3374f637ca686942630fdcf2243a9d98f34",
-    "bytes": 3994
+    "blob_sha": "3a38cb0fa8df84ba0e5e44d5ec682a8375501897",
+    "bytes": 8911
    },
    {
     "path": ".github/workflows/tests-cloud.yml",
     "kind": "ci",
-    "blob_sha": "2fe56f629d2ed4e490d695a5b2cefddb0c9b0eb1",
-    "bytes": 2195
+    "blob_sha": "bdb4228c386bce310e46bd26180a0b23fe12e153",
+    "bytes": 3857
    },
    {
     "path": ".github/workflows/tests-integration.yml",
@@ -7195,20 +7250,20 @@
    {
     "path": ".github/workflows/tests-tcp.yml",
     "kind": "ci",
-    "blob_sha": "4dabe9b82987cf3b36d1cf7b1832530bdd97f6a3",
-    "bytes": 5380
+    "blob_sha": "d06f617ed091ecaaf22fbbc4e9da92d831e89aea",
+    "bytes": 5170
    },
    {
     "path": ".github/workflows/tests-windows.yml",
     "kind": "ci",
-    "blob_sha": "e9d2ffbe36920ff38830b2d18a580230f95dec7e",
-    "bytes": 1607
+    "blob_sha": "c12043b712bac1f5a3b245e017e3253a7953fbe4",
+    "bytes": 1825
    },
    {
     "path": ".github/workflows/tests.yml",
     "kind": "ci",
-    "blob_sha": "d43005c18ce11142a0baa99f794eb562809e5f90",
-    "bytes": 3851
+    "blob_sha": "ac3798937740ed45661504c28e89fadc24acd635",
+    "bytes": 4659
    },
    {
     "path": ".github/workflows/upstream-sql-tests-label.yml",
@@ -17171,6 +17226,52 @@
     ".claude-plugin/marketplace.json",
     ".claude-plugin/plugin.json"
    ]
+  },
+  "fail_count": 0
+ },
+ "CarlosRojas-Miranda/academia_marcial": {
+  "fn": "CarlosRojas-Miranda/academia_marcial",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:45:47Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-16",
+  "stars": 0,
+  "tree": {
+   "sha": "b50789a0f6b72b2f72d0c54ba93fc075eb28723e",
+   "etag": "W/\"0d646c8d94d8dd75e6b4ff8118c19ae633939f02957f99fa38e7351bf5cd324c\"",
+   "truncated": false,
+   "path_count": 30,
+   "matched": [
+    "requirements.txt"
+   ]
+  },
+  "files": [
+   {
+    "path": "requirements.txt",
+    "kind": "dep",
+    "blob_sha": "1abeefb13b344f99e9f930540f1f7a5f56d37e6b",
+    "ecosystem": "pypi",
+    "bytes": 135,
+    "names": [
+     "django",
+     "django-tidb",
+     "mysqlclient",
+     "pymysql",
+     "certifi",
+     "asgiref",
+     "sqlparse",
+     "tzdata"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
   },
   "fail_count": 0
  }

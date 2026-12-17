@@ -5,15 +5,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T00:57:16Z",
+  "collected_at": "2026-12-17T02:49:43Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-28",
-  "stars": 13481,
+  "pushed_at": "2026-12-13",
+  "stars": 13621,
   "tree": {
-   "sha": "f99a9902241ebd7d1b1f9d6635487eef634b1906",
-   "etag": "W/\"25c1868a6118ac217b538c8ea71b71af12e233dc7383ca4c8323f4f5052daa6e\"",
+   "sha": "1161325d5dd20f6b1ce572d5a0bbe5d78d96ea3f",
+   "etag": "W/\"4505df439cd3ece0eb666ebd79297a74d5c6e15c600925e358d851d9672a44bd\"",
    "truncated": false,
-   "path_count": 4959,
+   "path_count": 5235,
    "matched": [
     "CubeAPI/Cargo.toml",
     "CubeMaster/go.mod",
@@ -21,10 +21,10 @@
     "CubeShim/Cargo.toml",
     "CubeTemplateCenter/go.mod",
     "Cubelet/go.mod",
+    "Cubestor/Cargo.toml",
     "OpsAgent/go.mod",
     "agent/Cargo.toml",
     "cube-envd/Cargo.toml",
-    "cube-lifecycle-manager/go.mod",
     "cubecow/Cargo.toml",
     "docs/package.json",
     "guest-init/Cargo.toml",
@@ -34,6 +34,7 @@
     "CubeNet/cubevs/go.mod",
     "CubeShim/cube-runtime/Cargo.toml",
     "CubeShim/protoc/Cargo.toml",
+    "CubeShim/shim-ext-cli/Cargo.toml",
     "CubeShim/shim/Cargo.toml",
     "agent/cube/Cargo.toml",
     "agent/libs/Cargo.toml",
@@ -74,7 +75,6 @@
     "hypervisor/option_parser/Cargo.toml",
     "hypervisor/pci/Cargo.toml",
     "hypervisor/performance-metrics/Cargo.toml",
-    "hypervisor/qcow/Cargo.toml",
     "CubeAPI/Dockerfile",
     "CubeEgress/Dockerfile",
     "CubeObservability/Dockerfile",
@@ -87,7 +87,6 @@
     "Cubelet/Dockerfile.dockerignore",
     "OpsAgent/Dockerfile",
     "OpsAgent/Dockerfile.dockerignore",
-    "cube-lifecycle-manager/Dockerfile",
     "docker/Dockerfile.builder",
     "docker/Dockerfile.cube-base",
     "CubeEgress/openresty/Dockerfile",
@@ -99,12 +98,13 @@
     "CubeTemplateCenter/docker/Dockerfile.dockerignore",
     "deploy/guest-image/Dockerfile",
     "examples/cubesandbox-base-nginx/Dockerfile",
+    "examples/langchain-integration/Dockerfile",
+    ".github/workflows/ai-attribution-check.yml",
     ".github/workflows/build-builder-image.yml",
     ".github/workflows/build-check.yml",
     ".github/workflows/build-envd-base-image.yml",
     ".github/workflows/claude-response.yml",
     ".github/workflows/code-review.yml",
-    ".github/workflows/cube-s3lvol-test.yml",
     ".github/workflows/dco-check.yml",
     ".github/workflows/deploy-pages.yml",
     ".github/workflows/docs-bilingual-check.yml",
@@ -114,6 +114,7 @@
     ".github/workflows/hypervisor-integration.yaml",
     ".github/workflows/issue-triage.yml",
     ".github/workflows/kubernetes-chart-check.yml",
+    ".github/workflows/memory-reclaim-e2e.yml",
     ".github/workflows/migration-check.yml",
     ".github/workflows/publish-go-sdk.yml",
     ".github/workflows/publish-node-sdk.yml",
@@ -136,9 +137,9 @@
    {
     "path": "CubeAPI/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "9582e8d7cc808a921bc9860e28f4962cac9494d7",
+    "blob_sha": "bdb22264f49994c1d4217d25fdb602da767c50e6",
     "ecosystem": "cargo",
-    "bytes": 5870,
+    "bytes": 5891,
     "names": [
      "axum",
      "axum-extra",
@@ -172,15 +173,16 @@
     "dev": [
      "tokio",
      "axum-test",
-     "opentelemetry_sdk"
+     "opentelemetry_sdk",
+     "serde_norway"
     ]
    },
    {
     "path": "CubeMaster/go.mod",
     "kind": "dep",
-    "blob_sha": "f0d1c58f7306b88dd78c7ab05d9ca8f84aab57e9",
+    "blob_sha": "61767347785adbc9d53c09821b872d17db2e4dc9",
     "ecosystem": "go",
-    "bytes": 9989,
+    "bytes": 10141,
     "names": [
      "github.com/agiledragon/gomonkey/v2",
      "github.com/alicebob/miniredis/v2",
@@ -212,6 +214,7 @@
      "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
      "github.com/tencentcloud/CubeSandbox/pkgs/blobstore",
      "github.com/tencentcloud/CubeSandbox/pkgs/cubedb",
+     "github.com/tencentcloud/CubeSandbox/pkgs/kernelcmdline",
      "github.com/tencentcloud/CubeSandbox/pkgs/proto",
      "github.com/tencentcloud/CubeSandbox/pkgs/redisx",
      "github.com/tencentcloud/CubeSandbox/pkgs/sandboxrestart",
@@ -321,12 +324,13 @@
    {
     "path": "CubeOps/go.mod",
     "kind": "dep",
-    "blob_sha": "fcd38ff49c746dd2b479add19c75dcd7cea70314",
+    "blob_sha": "8501f916772f3219bc8d97c679367a597eb5bd63",
     "ecosystem": "go",
-    "bytes": 5893,
+    "bytes": 6030,
     "names": [
      "github.com/tencentcloud/CubeSandbox/pkgs/redisx",
      "github.com/gin-gonic/gin",
+     "github.com/go-sql-driver/mysql",
      "github.com/goccy/go-yaml",
      "github.com/golang-jwt/jwt/v5",
      "github.com/gomodule/redigo",
@@ -338,6 +342,7 @@
      "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
      "github.com/tencentcloud/CubeSandbox/pkgs/blobstore",
      "github.com/tencentcloud/CubeSandbox/pkgs/cubedb",
+     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress",
      "github.com/urfave/cli",
      "golang.org/x/crypto",
      "gorm.io/gorm"
@@ -373,7 +378,6 @@
      "github.com/go-playground/locales",
      "github.com/go-playground/universal-translator",
      "github.com/go-playground/validator/v10",
-     "github.com/go-sql-driver/mysql",
      "github.com/go-viper/mapstructure/v2",
      "github.com/goccy/go-json",
      "github.com/google/shlex",
@@ -422,22 +426,23 @@
      "github.com/zeebo/xxh3",
      "go.mongodb.org/mongo-driver/v2",
      "go.opentelemetry.io/auto/sdk",
-     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
+     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+     "go.opentelemetry.io/otel"
     ]
    },
    {
     "path": "CubeShim/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "e6ec86b4988f58425a80127433ca017b0d12b6cf",
+    "blob_sha": "1a56521de0dfd02a3311bbc775471052d2ba457e",
     "ecosystem": "cargo",
-    "bytes": 247
+    "bytes": 267
    },
    {
     "path": "CubeTemplateCenter/go.mod",
     "kind": "dep",
-    "blob_sha": "deb88cf61b4adadb2077063ddc17d34332a293bb",
+    "blob_sha": "5177052afbfab5e93c62d276842d48b98260e7e7",
     "ecosystem": "go",
-    "bytes": 9247,
+    "bytes": 9438,
     "names": [
      "github.com/agiledragon/gomonkey/v2",
      "github.com/containerd/containerd",
@@ -452,6 +457,7 @@
      "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
      "github.com/tencentcloud/CubeSandbox/pkgs/blobstore",
      "github.com/tencentcloud/CubeSandbox/pkgs/cubedb",
+     "github.com/tencentcloud/CubeSandbox/pkgs/kernelcmdline",
      "go.opentelemetry.io/otel",
      "go.opentelemetry.io/otel/sdk",
      "go.opentelemetry.io/otel/trace",
@@ -547,9 +553,9 @@
    {
     "path": "Cubelet/go.mod",
     "kind": "dep",
-    "blob_sha": "d5b79df1f96ce3f493be512335c794159448fc7a",
+    "blob_sha": "b0f8bc5f917464ef43f022e25e2cfe0ee06bd3d5",
     "ecosystem": "go",
-    "bytes": 10901,
+    "bytes": 11186,
     "names": [
      "github.com/cilium/ebpf",
      "github.com/containerd/console",
@@ -581,6 +587,8 @@
      "github.com/tatsushid/go-fastping",
      "github.com/tchap/go-patricia/v2",
      "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
+     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress",
+     "github.com/tencentcloud/CubeSandbox/pkgs/kernelcmdline",
      "github.com/tencentcloud/CubeSandbox/pkgs/proto",
      "github.com/tencentcloud/CubeSandbox/pkgs/sandboxrestart",
      "github.com/tencentcloud/CubeSandbox/pkgs/snapshotmode",
@@ -628,9 +636,7 @@
      "golang.org/x/term",
      "golang.org/x/text",
      "k8s.io/api",
-     "k8s.io/cloud-provider",
-     "k8s.io/klog/v2",
-     "k8s.io/kubelet"
+     "k8s.io/cloud-provider"
     ],
     "dev": [
      "github.com/gogo/protobuf",
@@ -716,14 +722,27 @@
     ]
    },
    {
+    "path": "Cubestor/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "373e38749f6b0a45a0e223bd992aa76bb903e614",
+    "ecosystem": "cargo",
+    "bytes": 670,
+    "names": [
+     "cubestor-shared-fs-grpc",
+     "io-uring",
+     "libc"
+    ]
+   },
+   {
     "path": "OpsAgent/go.mod",
     "kind": "dep",
-    "blob_sha": "559125f401bd316f3d56f630fd99608edeeba5b6",
+    "blob_sha": "982db63577138a67cce1b5148a4b4943d41804f5",
     "ecosystem": "go",
-    "bytes": 466,
+    "bytes": 615,
     "names": [
      "github.com/goccy/go-yaml",
-     "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog"
+     "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
+     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress"
     ],
     "dev": [
      "github.com/json-iterator/go",
@@ -734,9 +753,9 @@
    {
     "path": "agent/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "bbe2490aeefc419abc53fa4c85c443daedbf9b00",
+    "blob_sha": "f190ab5aab09e254abdd177dd64f5728e90455ab",
     "ecosystem": "cargo",
-    "bytes": 2490,
+    "bytes": 2507,
     "names": [
      "moniclock",
      "oci",
@@ -775,6 +794,7 @@
      "prometheus",
      "procfs",
      "anyhow",
+     "sha2",
      "cgroups",
      "time",
      "tracing",
@@ -838,35 +858,11 @@
     ]
    },
    {
-    "path": "cube-lifecycle-manager/go.mod",
-    "kind": "dep",
-    "blob_sha": "c6db5bd9c8c5775c8dee3b996a060b6ac959df26",
-    "ecosystem": "go",
-    "bytes": 626,
-    "names": [
-     "github.com/alicebob/miniredis/v2",
-     "github.com/cenkalti/backoff/v7",
-     "github.com/google/uuid",
-     "github.com/redis/go-redis/v9",
-     "github.com/stretchr/testify",
-     "go.uber.org/zap"
-    ],
-    "dev": [
-     "github.com/cespare/xxhash/v2",
-     "github.com/davecgh/go-spew",
-     "github.com/pmezard/go-difflib",
-     "github.com/yuin/gopher-lua",
-     "go.uber.org/atomic",
-     "go.uber.org/multierr",
-     "gopkg.in/yaml.v3"
-    ]
-   },
-   {
     "path": "cubecow/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "d74c90a700faebe3f5643fd59fbc75710eaf453f",
+    "blob_sha": "adac71d6c6ec202a47b93de320d5ab5139f30a8f",
     "ecosystem": "cargo",
-    "bytes": 4318,
+    "bytes": 3904,
     "names": [
      "serde",
      "toml",
@@ -1042,13 +1038,14 @@
    {
     "path": "CubeNet/cubevs/go.mod",
     "kind": "dep",
-    "blob_sha": "3cbf94ad1d4e729853b3b2b4b4c2aa02449f81f8",
+    "blob_sha": "d52bde6396a0caca327653b093bf9fc0d8f46078",
     "ecosystem": "go",
-    "bytes": 611,
+    "bytes": 763,
     "names": [
      "github.com/cilium/ebpf",
      "github.com/florianl/go-tc",
      "github.com/miekg/dns",
+     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress",
      "golang.org/x/sys"
     ],
     "dev": [
@@ -1100,11 +1097,25 @@
     ]
    },
    {
+    "path": "CubeShim/shim-ext-cli/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "3d3f0ecc117e1ca969e1276f318aadadf9403e3b",
+    "ecosystem": "cargo",
+    "bytes": 382,
+    "names": [
+     "anyhow",
+     "clap",
+     "protoc",
+     "tokio",
+     "ttrpc"
+    ]
+   },
+   {
     "path": "CubeShim/shim/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "9737685b87fefdb2c1da796f5c404ab650be91c4",
+    "blob_sha": "92fe06199aaa3ae579bfa56804894ea8a04c0cbb",
     "ecosystem": "cargo",
-    "bytes": 1524,
+    "bytes": 1581,
     "names": [
      "containerd-shim",
      "clap",
@@ -1118,10 +1129,12 @@
      "ttrpc",
      "serde",
      "serde_json",
+     "sha2",
      "time",
      "anyhow",
      "async-trait",
      "cube-hypervisor",
+     "arch",
      "lazy_static",
      "libc",
      "protobuf",
@@ -1772,20 +1785,6 @@
     ]
    },
    {
-    "path": "hypervisor/qcow/Cargo.toml",
-    "kind": "dep",
-    "blob_sha": "f589ed6c3090675b5808d09cee9b26048905b5f7",
-    "ecosystem": "cargo",
-    "bytes": 259,
-    "names": [
-     "byteorder",
-     "libc",
-     "log",
-     "remain",
-     "vmm-sys-util"
-    ]
-   },
-   {
     "path": "CubeAPI/Dockerfile",
     "kind": "image",
     "blob_sha": "328a8c3e0e9fe0612140cd70079f2defd2358a43",
@@ -1807,8 +1806,8 @@
    {
     "path": "CubeObservability/Dockerfile",
     "kind": "image",
-    "blob_sha": "5538a229bd93a612593934397446b4737c46a70a",
-    "bytes": 662,
+    "blob_sha": "b082f746d7cdbf5690ac8e2888fbd0f9514f5e04",
+    "bytes": 817,
     "images": [
      "${GRAFANA_IMAGE}"
     ]
@@ -1816,8 +1815,8 @@
    {
     "path": "CubeOps/Dockerfile",
     "kind": "image",
-    "blob_sha": "06c1e45d18d31fa66c05a1e6fbed6e8ce93058f8",
-    "bytes": 1724,
+    "blob_sha": "fc0adb43a60c899f7bad0bea978a29d2fb7e57a1",
+    "bytes": 1772,
     "images": [
      "golang:1.25-alpine",
      "alpine:3.20"
@@ -1826,8 +1825,8 @@
    {
     "path": "CubeOps/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "e4587e55d348f6238ab57babd3a62ee0c2750625",
-    "bytes": 471
+    "blob_sha": "07c0fe226474463a3616c8e80fc71c774e9abead",
+    "bytes": 512
    },
    {
     "path": "CubeProxy/Dockerfile",
@@ -1857,8 +1856,8 @@
    {
     "path": "Cubelet/Dockerfile",
     "kind": "image",
-    "blob_sha": "f353165318b28ba99085c92dafb1343478387801",
-    "bytes": 6962,
+    "blob_sha": "afe24d1d37eeaadd0347e11ff6c1da212c1cccfb",
+    "bytes": 7600,
     "images": [
      "${CUBE_BUILDER_IMAGE}",
      "ubuntu:22.04"
@@ -1867,14 +1866,14 @@
    {
     "path": "Cubelet/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "99c264f4fd728c3289469b20b43355b6c8ddf198",
-    "bytes": 995
+    "blob_sha": "3b809ab121454208817454458b9ff5ed871cbbc7",
+    "bytes": 1147
    },
    {
     "path": "OpsAgent/Dockerfile",
     "kind": "image",
-    "blob_sha": "2c6d223aa8b71753b980885f8d83c9e2100526e4",
-    "bytes": 1975,
+    "blob_sha": "fc57010dbb3e49e9f2abcb72cb9c141184e4e55f",
+    "bytes": 2023,
     "images": [
      "golang:1.25-alpine",
      "ubuntu:24.04"
@@ -1883,24 +1882,14 @@
    {
     "path": "OpsAgent/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "d0807fddec2befe2f1403b225549c0042675605f",
-    "bytes": 382
-   },
-   {
-    "path": "cube-lifecycle-manager/Dockerfile",
-    "kind": "image",
-    "blob_sha": "967f42501ffd371f6f4683f753d1b3c01af4b5a9",
-    "bytes": 2376,
-    "images": [
-     "golang:1.25-alpine",
-     "gcr.io/distroless/static-debian12:nonroot"
-    ]
+    "blob_sha": "1debd5b8fe14af0bf943ec9ee91b30ceba23124c",
+    "bytes": 423
    },
    {
     "path": "docker/Dockerfile.builder",
     "kind": "image",
-    "blob_sha": "7dc88b1f976f76008b5ace8fd2d1cec64b2c7143",
-    "bytes": 11419,
+    "blob_sha": "caced1d0556d3e0479f0f388000516140cc6afbe",
+    "bytes": 9577,
     "images": [
      "ubuntu:20.04"
     ]
@@ -1928,8 +1917,8 @@
    {
     "path": "CubeMaster/docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "8a5b7de78403f59ffab32d11e24c5fe5b2323877",
-    "bytes": 5445,
+    "blob_sha": "57f657803918507a55576c56d6cdc2ed48135fcf",
+    "bytes": 5543,
     "images": [
      "golang:1.25-bookworm",
      "ubuntu:24.04"
@@ -1938,8 +1927,8 @@
    {
     "path": "CubeMaster/docker/Dockerfile.cubemastercli",
     "kind": "image",
-    "blob_sha": "21c7878dc1cf2c8bad8acaa1c14551be55a6a207",
-    "bytes": 7988,
+    "blob_sha": "49d187aa8c3fe424e70778d18bf47637e70995ea",
+    "bytes": 8180,
     "images": [
      "golang:1.25-bookworm",
      "ubuntu:24.04"
@@ -1948,30 +1937,30 @@
    {
     "path": "CubeMaster/docker/Dockerfile.cubemastercli.dockerignore",
     "kind": "image",
-    "blob_sha": "c880acbfd8a27e7ea870d4996a06908adb32a1ec",
-    "bytes": 522
+    "blob_sha": "5963fa6f0011f9f1b43052d0b7afb13a19d95e5f",
+    "bytes": 606
    },
    {
     "path": "CubeMaster/docker/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "cf411220c3fa9aa4fa20b0bff4ed064c6911cf99",
-    "bytes": 1154
+    "blob_sha": "1a48edbf4425e10381bc1dc72389a28a91f96550",
+    "bytes": 1197
    },
    {
     "path": "CubeTemplateCenter/docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "0a5dcde44156545091e0b0ec0986528c2323b407",
-    "bytes": 4813,
+    "blob_sha": "986e2cf547ac9bb9955187f9c1f1104cbe14c349",
+    "bytes": 5134,
     "images": [
      "golang:1.25-bookworm",
-     "ubuntu:24.04"
+     "ubuntu:26.04"
     ]
    },
    {
     "path": "CubeTemplateCenter/docker/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "632869d6368d39e15329de47b66366267d7290b4",
-    "bytes": 661
+    "blob_sha": "cc3436083103df028eef0569442facba95130e5b",
+    "bytes": 704
    },
    {
     "path": "deploy/guest-image/Dockerfile",
@@ -1992,16 +1981,31 @@
     ]
    },
    {
+    "path": "examples/langchain-integration/Dockerfile",
+    "kind": "image",
+    "blob_sha": "d1e9e176b66a77a67ccb6e0c1d26db7c6551f2d0",
+    "bytes": 1064,
+    "images": [
+     "${CUBE_BASE_IMAGE}"
+    ]
+   },
+   {
+    "path": ".github/workflows/ai-attribution-check.yml",
+    "kind": "ci",
+    "blob_sha": "d5fe6ede00bcefd44c3df6579dbd80347ccd1be9",
+    "bytes": 2817
+   },
+   {
     "path": ".github/workflows/build-builder-image.yml",
     "kind": "ci",
-    "blob_sha": "b8e54b48c8f45f3cc680bb25e9d01da49212d34d",
-    "bytes": 4642
+    "blob_sha": "be35a6ac1d35d7b066a0d9d153e9d870efb412f0",
+    "bytes": 4099
    },
    {
     "path": ".github/workflows/build-check.yml",
     "kind": "ci",
-    "blob_sha": "16a9513c7ce0b0e124d8992d2552096b736902ef",
-    "bytes": 10096
+    "blob_sha": "132ae342a388a61650b2fe4e165b465ab7772ce2",
+    "bytes": 10222
    },
    {
     "path": ".github/workflows/build-envd-base-image.yml",
@@ -2012,20 +2016,14 @@
    {
     "path": ".github/workflows/claude-response.yml",
     "kind": "ci",
-    "blob_sha": "28b945a4dd77b7bfe39557e256d0dc2080969c6e",
-    "bytes": 1969
+    "blob_sha": "d7223959bde81ec70937fb5557a27a3e3f2c411e",
+    "bytes": 1979
    },
    {
     "path": ".github/workflows/code-review.yml",
     "kind": "ci",
-    "blob_sha": "def33cfe701be86208d45d34b6ec8f163bb0af4c",
-    "bytes": 6204
-   },
-   {
-    "path": ".github/workflows/cube-s3lvol-test.yml",
-    "kind": "ci",
-    "blob_sha": "63e130b24d7c476e57d9aca698e8c6bf4962a745",
-    "bytes": 3103
+    "blob_sha": "3a877419f2ec41297d810086dc7f23f59227dcf1",
+    "bytes": 6214
    },
    {
     "path": ".github/workflows/dco-check.yml",
@@ -2054,14 +2052,14 @@
    {
     "path": ".github/workflows/duplicate-issues.yml",
     "kind": "ci",
-    "blob_sha": "30562e41652718c35a666e74a473ce82cef0b064",
-    "bytes": 1394
+    "blob_sha": "2928f1216a39d74b62c8d053f0153d5ce5797c31",
+    "bytes": 1404
    },
    {
     "path": ".github/workflows/fmt-check.yml",
     "kind": "ci",
-    "blob_sha": "abf1fc6f085ebe4e562c510d989f61af93269097",
-    "bytes": 5891
+    "blob_sha": "e24795590e09cd041cfc2356254cb50fa2fe7688",
+    "bytes": 5849
    },
    {
     "path": ".github/workflows/hypervisor-integration.yaml",
@@ -2072,14 +2070,20 @@
    {
     "path": ".github/workflows/issue-triage.yml",
     "kind": "ci",
-    "blob_sha": "12213cfd9c4fa128ab61ca4bcf0f0de6f06b5f10",
-    "bytes": 1377
+    "blob_sha": "ae9339bf004c437cdb6eb296b33c6bec49b2173d",
+    "bytes": 1387
    },
    {
     "path": ".github/workflows/kubernetes-chart-check.yml",
     "kind": "ci",
-    "blob_sha": "e3de5f6a7003a4e5f25980b147637b7fc3c712a9",
-    "bytes": 10582
+    "blob_sha": "68a900918199f65fb675599b12f00ca60d6d83d5",
+    "bytes": 11389
+   },
+   {
+    "path": ".github/workflows/memory-reclaim-e2e.yml",
+    "kind": "ci",
+    "blob_sha": "7fc5dc7cafa09e6803affa88038ce8c3d60588ed",
+    "bytes": 2042
    },
    {
     "path": ".github/workflows/migration-check.yml",
@@ -2108,8 +2112,8 @@
    {
     "path": ".github/workflows/release-docker-images.yml",
     "kind": "ci",
-    "blob_sha": "1fbc3f6b2374e8e2b9279a1e1b1e10a21c7dcf3c",
-    "bytes": 42610,
+    "blob_sha": "66a9c92689805e5cd480bce5320013abb32d8b3d",
+    "bytes": 43648,
     "images": [
      "ubuntu:24.04"
     ]
@@ -2123,8 +2127,8 @@
    {
     "path": ".github/workflows/release-kernel.yml",
     "kind": "ci",
-    "blob_sha": "9c84f05576033c2d741372a0b0325b7152ab2e02",
-    "bytes": 14736,
+    "blob_sha": "ffb24542c0a17aed0cb41e5a13fe44e0f7070298",
+    "bytes": 16888,
     "images": [
      "ubuntu:24.04",
      "opencloudos/opencloudos9-minimal:latest"
@@ -2133,8 +2137,8 @@
    {
     "path": ".github/workflows/release-one-click.yml",
     "kind": "ci",
-    "blob_sha": "526636be530fd112ee48eaea0776957810eaf317",
-    "bytes": 20371
+    "blob_sha": "46f894a1b1ec39a1be21f35a0a1a932ee7398c9d",
+    "bytes": 20897
    },
    {
     "path": ".github/workflows/release-sync-images-check.yml",
@@ -2178,8 +2182,8 @@
    {
     "path": ".github/workflows/unit-test-check.yml",
     "kind": "ci",
-    "blob_sha": "db8b7c0446e395f3d2decc40307077312965e834",
-    "bytes": 23583
+    "blob_sha": "f67a523e1c56022a7bef2e4c28a990e798e8aa4f",
+    "bytes": 14003
    },
    {
     "path": ".github/workflows/web-check.yml",
@@ -2194,8 +2198,8 @@
     "CubeMaster/pkg/webhook/README_zh.md",
     "CubeTemplateCenter/README_EN.md",
     "CubeTemplateCenter/README_zh.md",
-    "README_zh.md",
-    "cube-envd/README_zh.md"
+    "Cubestor/README_zh.md",
+    "Cubestor/tests/README_zh.md"
    ],
    "docs_matrix": [
     "docs/blog/posts/2026-07-08-cubesandbox-arm-support.md",
@@ -2219,9 +2223,12 @@
     "Cubelet/network/plugin_shim.go",
     "Cubelet/network/plugin_tap.go",
     "Cubelet/network/plugin_tap_create_test.go",
+    "Cubelet/network/plugin_tap_poolsize_test.go",
     "Cubelet/storage/plugin.go",
+    "Cubelet/storage/plugin_refcount_test.go",
     "Cubelet/storage/pluginvolume.go",
     "Cubelet/storage/pluginvolume_test.go",
+    "Cubestor/plugins/fd_reopen.rs",
     "docs/guide/scheduler-plugin.md",
     "docs/guide/volume-plugin.md",
     "examples/opencode-plugin-sandbox/.env.example",
@@ -2267,11 +2274,20 @@
     "Cubelet/plugins/workflow/request_param.go",
     "Cubelet/plugins/workflow/request_param_qos_test.go",
     "Cubelet/plugins/workflow/restart.go",
+    "Cubelet/plugins/workflow/rollback_scheduler_test.go",
     "Cubelet/plugins/workflow/telemetry_scope_test.go",
     "Cubelet/plugins/workflow/volume_rollback_test.go",
     "Cubelet/plugins/workflow/workflow_test.go",
     "Cubelet/services/images/volumeplugin.go",
     "Cubelet/services/server/plugins_compat.go",
+    "Cubestor/plugins/include/cubestor_shared_plugin.h",
+    "Cubestor/plugins/shared-fs-grpc/Cargo.toml",
+    "Cubestor/plugins/shared-fs-grpc/build.rs",
+    "Cubestor/plugins/shared-fs-so/Cargo.toml",
+    "Cubestor/src/plugins/mod.rs",
+    "Cubestor/src/plugins/shared_grpc.rs",
+    "Cubestor/src/plugins/shared_plugin.rs",
+    "docs/guide/cross-node-snapshot/cubestor-plugins.md",
     "docs/guide/integrations/opencode-plugin.md",
     "docs/zh/guide/scheduler-plugin.md",
     "docs/zh/guide/volume-plugin.md",
@@ -2293,10 +2309,12 @@
     "Cubelet/plugins/cbri/cubeboxcbri/coldboot_test.go",
     "Cubelet/plugins/cbri/cubeboxcbri/create_sandbox_annotation_passthrough_test.go",
     "Cubelet/plugins/cbri/cubeboxcbri/create_sandbox_kernel_test.go",
+    "Cubelet/plugins/cbri/cubeboxcbri/create_sandbox_shared_image_test.go",
     "Cubelet/plugins/cbri/cubeboxcbri/cubebox.go",
     "Cubelet/plugins/cbri/cubeboxcbri/snapshot_restore_test.go",
     "Cubelet/plugins/cbri/cubeboxcbri/virtiofs.go",
     "Cubelet/plugins/cbri/cubeboxcbri/virtiofs_test.go",
+    "Cubelet/plugins/cbri/cubeboxcbri/vm_resize_test.go",
     "Cubelet/plugins/chi/chics/factory.go",
     "Cubelet/plugins/chi/chics/host_forward_image.go",
     "Cubelet/plugins/chi/chics/host_image_reverse_client.go",
@@ -2320,9 +2338,20 @@
     "Cubelet/plugins/volume/binary/driver_test.go",
     "Cubelet/plugins/volume/builtin/base.go",
     "Cubelet/plugins/volume/refcount/store.go",
+    "Cubelet/plugins/volume/refcount/store_test.go",
     "Cubelet/plugins/volume/rpc/driver.go",
     "Cubelet/plugins/workflow/plugin/plugin.go",
     "Cubelet/plugins/workflow/provider/provider.go",
+    "Cubestor/docs/en/design/storage-plugin.md",
+    "Cubestor/docs/zh/design/storage-plugin.md",
+    "Cubestor/plugins/shared-fs-grpc/proto/shared_fs.proto",
+    "Cubestor/plugins/shared-fs-grpc/src/client.rs",
+    "Cubestor/plugins/shared-fs-grpc/src/lib.rs",
+    "Cubestor/plugins/shared-fs-grpc/src/main.rs",
+    "Cubestor/plugins/shared-fs-grpc/src/service.rs",
+    "Cubestor/plugins/shared-fs-so/src/lib.rs",
+    "deploy/kubernetes/chart/scripts/test-volume-plugin-paths.sh",
+    "docs/zh/guide/cross-node-snapshot/cubestor-plugins.md",
     "docs/zh/guide/integrations/opencode-plugin.md",
     "pkgs/blobstore/driver/fs/fs.go",
     "pkgs/blobstore/driver/fs/fs_test.go",
@@ -2350,60 +2379,35 @@
     "Cubelet/cmd/cubecli/commands/ctrcommands/adapter.go",
     "Cubelet/plugins/cube/internals/appsnapshot/appsnapshot_plugin.go",
     "Cubelet/plugins/cube/internals/appsnapshot/appsnapshot_plugin_test.go",
+    "Cubelet/plugins/cube/internals/cgroup/admission_test.go",
     "Cubelet/plugins/cube/internals/cgroup/cgroup.go",
     "Cubelet/plugins/cube/internals/cgroup/local.go",
     "Cubelet/plugins/cube/internals/cgroup/plugin.go",
+    "Cubelet/plugins/cube/internals/cgroup/plugin_poolsize_test.go",
     "Cubelet/plugins/cube/internals/cgroup/pool.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_baseline.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_baseline_test.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_cpuset_test.go",
+    "Cubelet/plugins/cube/internals/cgroup/pool_prewarm_test.go",
+    "Cubelet/plugins/cube/internals/cgroup/pool_shrink_test.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_test.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_v1.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_v2.go",
     "Cubelet/plugins/cube/internals/cgroup/pool_v2_disabled_test.go",
     "Cubelet/plugins/cube/internals/cgroup/usage_snapshot_test.go",
+    "Cubelet/plugins/cube/internals/cgroup/vm_resize_test.go",
     "Cubelet/plugins/cube/internals/createid/plugin.go",
     "Cubelet/plugins/cube/internals/cubes/delete_check.go",
+    "Cubelet/plugins/cube/internals/cubes/delete_check_test.go",
     "Cubelet/plugins/cube/internals/cubes/errors.go",
     "Cubelet/plugins/cube/internals/cubes/listener.go",
     "Cubelet/plugins/cube/internals/cubes/local.go",
+    "Cubelet/plugins/cube/internals/cubes/local_sync_test.go",
     "Cubelet/plugins/cube/internals/cubes/plugin.go",
     "Cubelet/plugins/cube/internals/cubes/restart.go",
     "Cubelet/plugins/cube/internals/cubes/restart_guest_metrics_epoch_test.go",
     "Cubelet/plugins/cube/internals/cubes/restart_test.go",
-    "Cubelet/plugins/cube/internals/metric/collector.go",
-    "Cubelet/plugins/cube/internals/metric/handler.go",
-    "Cubelet/plugins/cube/internals/metric/plugin.go",
-    "Cubelet/plugins/cube/internals/netfile/netfile_plugin.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/guest_workload.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/guest_workload_sampler.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/guest_workload_sampler_test.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/guest_workload_test.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/host_sandbox_sampler.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/host_sandbox_sampler_test.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/plugin.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/plugin_test.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/prometheus.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/prometheus_test.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/sampler_schedule.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/sampler_schedule_test.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/sandbox_resource_snapshot.go",
-    "Cubelet/plugins/cube/internals/resourcemetrics/sandbox_resource_snapshot_test.go",
-    "Cubelet/plugins/cube/internals/sandbox/cube_sandbox_manager.go",
-    "Cubelet/plugins/cube/internals/sandbox/cube_sandbox_store.go",
-    "Cubelet/plugins/cube/internals/sandbox/resource_metrics_transport_test.go",
-    "Cubelet/plugins/cube/internals/shimlog/buffer_pool.go",
-    "Cubelet/plugins/cube/internals/shimlog/local.go",
-    "Cubelet/plugins/cube/internals/shimlog/plugin.go",
-    "Cubelet/plugins/snapshots/overlay/patchoverlay/README.md",
-    "Cubelet/plugins/snapshots/overlay/patchoverlay/external_mount.go",
-    "Cubelet/plugins/snapshots/overlay/patchoverlay/external_mount_test.go",
-    "Cubelet/plugins/snapshots/overlay/patchoverlay/overlay.go",
-    "Cubelet/plugins/snapshots/overlay/patchoverlay/overlay_test.go",
-    "Cubelet/plugins/snapshots/overlay/plugin/plugin.go",
-    "docs/blog/posts/assets/2026-08-20-lenovo-cloud-agent/01-adapter-architecture.jpg",
-    "docs/blog/posts/assets/2026-09-30-openclaw-dsh/11-openclaw-plugin.jpg",
-    "docs/blog/posts/assets/2026-09-30-openclaw-dsh/12-dsh-plugin.jpg"
+    "Cubelet/plugins/cube/internals/metric/collector.go"
    ],
    "matrix_urls": [
     "https://img.shields.io/badge/🔌_API-E2B_Compatible-blueviolet"
@@ -2417,15 +2421,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:21:06Z",
+  "collected_at": "2026-12-17T02:53:15Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-27",
-  "stars": 275,
+  "pushed_at": "2026-12-13",
+  "stars": 274,
   "tree": {
-   "sha": "2fc1063db880b04a21316b43098f3fb5cc4ed8a7",
-   "etag": "W/\"0133fd0bb5bc0d8094abc64c40eb387df9374e41af25398e16e87b5957e448aa\"",
+   "sha": "29258e13eead924415319a669468f56fc0466173",
+   "etag": "W/\"6aecb8a8e52bf2909a1e9c382293317c599fcfb14a075476719f1fd9b1ab4f8a\"",
    "truncated": false,
-   "path_count": 27327,
+   "path_count": 27328,
    "matched": [
     "go.mod",
     "examples/dms/rabbitmq/message-producer-and-consumer/apps/requirements.txt",
@@ -8196,15 +8200,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-25T03:51:55Z",
+  "collected_at": "2026-12-17T02:56:19Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-24",
+  "pushed_at": "2026-12-15",
   "stars": 40,
   "tree": {
-   "sha": "8979f71cd2073292c30f2b5d5ed36735c6ddbe6c",
-   "etag": "W/\"e2557b127ae7b3ba01e27d76cb0d3830d75e523cddab85cf2d348a13451f21cb\"",
+   "sha": "fc930e602c48c3aa0d20ed16e332bc53edbc19d1",
+   "etag": "W/\"f1a22045b0d92a4ac9b494f0881fe6d28dfa0a50a3a125834ba7e4c3bedddbb4\"",
    "truncated": false,
-   "path_count": 9133,
+   "path_count": 9145,
    "matched": [
     "Accessgovernancecp/OCI.PSModules.Accessgovernancecp.csproj",
     "Adm/OCI.PSModules.Adm.csproj",
@@ -21204,15 +21208,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:23:38Z",
+  "collected_at": "2026-12-17T03:02:43Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-15",
   "stars": 0,
   "tree": {
-   "sha": "96995dd4799b6b9735895726104de28e7a510ebf",
-   "etag": "W/\"52f8e6712877827bca7691ae16e055cf7bd458a89860fb935574951012d710ee\"",
+   "sha": "53fb7992f6e322af5c1e0fb899f4f60c8af14a72",
+   "etag": "W/\"ef5b1c078ac8a0dd26892461397c097a84940bb9405cedef87c3913a4cc290f6\"",
    "truncated": false,
-   "path_count": 32,
+   "path_count": 46,
    "matched": [
     "package.json",
     "pom.xml"
@@ -21247,9 +21251,9 @@
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "17065cab04d215e8ebca204ce2b187562c08ce97",
+    "blob_sha": "085422a08dfc3af4b2559d11da0413c66910d0d9",
     "ecosystem": "maven",
-    "bytes": 6973,
+    "bytes": 7336,
     "names": [
      "org.springframework.boot:spring-boot-starter-webmvc",
      "org.springframework.boot:spring-boot-starter-thymeleaf",
@@ -21257,8 +21261,10 @@
      "org.springframework.boot:spring-boot-starter-thymeleaf-test",
      "nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect",
      "org.springframework.boot:spring-boot-starter-data-jpa",
-     "org.xerial:sqlite-jdbc",
-     "org.hibernate.orm:hibernate-community-dialects",
+     "org.springframework.boot:spring-boot-starter-flyway",
+     "org.flywaydb:flyway-database-postgresql",
+     "org.springframework.boot:spring-boot-starter-validation",
+     "org.springframework.boot:spring-boot-starter-data-jpa-test",
      "org.postgresql:postgresql",
      "org.webjars:webjars-locator-lite",
      "org.webjars.npm:alpinejs",
@@ -21275,6 +21281,21 @@
    ],
    "paths": []
   },
+  "fail_count": 0
+ },
+ "andrejzapivaha-cloud/tidb-uploader": {
+  "fn": "andrejzapivaha-cloud/tidb-uploader",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "empty_repo",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:46:42Z",
+  "default_branch": null,
+  "pushed_at": "2026-12-14",
+  "stars": 0,
+  "tree": {},
+  "files": [],
+  "clues": {},
   "fail_count": 0
  }
 }

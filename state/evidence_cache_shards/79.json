@@ -4819,15 +4819,15 @@
   "epoch": "sweep-1",
   "status": "partial",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:28:15Z",
+  "collected_at": "2026-12-17T02:49:07Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-02",
-  "stars": 51305,
+  "pushed_at": "2026-12-16",
+  "stars": 51563,
   "tree": {
-   "sha": "0fdad7b2fb8ad0ae5499480a0ae5eedf28ccd235",
-   "etag": "W/\"23a356c4ba457c5f8835b5dd8514c1c20d1d5a84da72b84df0daf441e461cba7\"",
+   "sha": "fd61fb1ccbb98ce1d25a905735c2e6a3876d8e62",
+   "etag": "W/\"e0540ff869c518aac76e712595efd562355653ff0a2065ce588295b7d3220870\"",
    "truncated": true,
-   "path_count": 55886,
+   "path_count": 55612,
    "matched": [
     "pyproject.toml",
     "ci/pyproject.toml",
@@ -4835,6 +4835,7 @@
     "contrib/Cargo.toml",
     "contrib/chdig-cmake/Cargo.toml",
     "contrib/delta-kernel-rs-cmake/Cargo.toml",
+    "contrib/dwarf-cmake/Cargo.toml",
     "contrib/pcodec-cmake/Cargo.toml",
     "contrib/polyglot-cmake/Cargo.toml",
     "contrib/prql-cmake/Cargo.toml",
@@ -4858,11 +4859,10 @@
     "docker/bare/Dockerfile",
     "docker/keeper/Dockerfile",
     "docker/keeper/Dockerfile.alpine",
-    "docker/keeper/Dockerfile.distroless",
+    "docker/keeper/Dockerfile.scratch",
     "docker/keeper/Dockerfile.ubuntu",
     "docker/server/Dockerfile",
     "docker/server/Dockerfile.alpine",
-    "docker/server/Dockerfile.distroless",
     "docker/server/Dockerfile.scratch",
     "docker/server/Dockerfile.ubuntu",
     "ci/docker/binary-builder/Dockerfile",
@@ -4879,14 +4879,13 @@
     "ci/docker/style-test/Dockerfile",
     "ci/docker/test-base/Dockerfile",
     "ci/docker/utils/Dockerfile",
+    "ci/docker/wasm-builder/Dockerfile",
     ".github/workflows/auto_releases.yml",
-    ".github/workflows/backfill_distroless.yml",
     ".github/workflows/backport_branches.yml",
     ".github/workflows/cherry_pick.yml",
     ".github/workflows/coverage_report.yml",
     ".github/workflows/create_release.yml",
     ".github/workflows/create_release_branch.yml",
-    ".github/workflows/distroless_auto_rebuild.yml",
     ".github/workflows/enqueue_reviewed_prs.yml",
     ".github/workflows/hourly.yml",
     ".github/workflows/master.yml",
@@ -4900,8 +4899,7 @@
     ".github/workflows/nightly_jepsen.yml",
     ".github/workflows/nightly_keeper.yml",
     ".github/workflows/nightly_keeper_faults.yml",
-    ".github/workflows/nightly_sqlancer.yml",
-    ".github/workflows/nightly_startup_symbol_order.yml",
+    ".github/workflows/nightly_reproducible_build.yml",
     ".github/workflows/nightly_statistics.yml",
     ".github/workflows/optimize_clickhouse.yml",
     ".github/workflows/optimize_toolchain.yml",
@@ -4944,9 +4942,9 @@
    {
     "path": "contrib/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "73581a3f3334b5ab0eaba635f84fa7307976fd09",
+    "blob_sha": "2469f36b70d3a51afbb460a7095c7c8cb7e401ce",
     "ecosystem": "cargo",
-    "bytes": 3163
+    "bytes": 3852
    },
    {
     "path": "contrib/chdig-cmake/Cargo.toml",
@@ -4966,6 +4964,17 @@
     "bytes": 419,
     "names": [
      "delta_kernel_ffi"
+    ]
+   },
+   {
+    "path": "contrib/dwarf-cmake/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "f85011b4d55a0eff9fd147c40f756e6639319ebe",
+    "ecosystem": "cargo",
+    "bytes": 315,
+    "names": [
+     "gimli",
+     "object"
     ]
    },
    {
@@ -5004,9 +5013,9 @@
    {
     "path": "contrib/rust-contrib-workspace/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "f61ce2f31c4034ef9c7bbb59932d324bcb7d57e2",
+    "blob_sha": "2b20ff7d9e73390b45aae6bdd07d04c7d2a03ed2",
     "ecosystem": "cargo",
-    "bytes": 1052,
+    "bytes": 1145,
     "names": [
      "_ch_rust_prql",
      "_ch_rust_polyglot",
@@ -5014,15 +5023,16 @@
      "_ch_rust_pco",
      "_ch_rust_wasmtime",
      "_ch_rust_delta_kernel",
-     "_ch_rust_chdig"
+     "_ch_rust_chdig",
+     "_ch_rust_dwarf"
     ]
    },
    {
     "path": "contrib/vortex-cmake/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "fd159384789d953c82c0a66deeef204323a55eb5",
+    "blob_sha": "b9a98092de1796c4395b495ecf3a932b98c8f104",
     "ecosystem": "cargo",
-    "bytes": 2165,
+    "bytes": 2164,
     "names": [
      "arrow-array",
      "arrow-schema",
@@ -5105,39 +5115,28 @@
    {
     "path": "ci/docker/performance-comparison/requirements.txt",
     "kind": "dep",
-    "blob_sha": "f18495f49469df3105885a6ab4d036b98858ecba",
+    "blob_sha": "c5e7a530deeddc296891be6e4bce0ecfc0a1ac11",
     "ecosystem": "pypi",
-    "bytes": 566,
+    "bytes": 366,
     "names": [
      "blinker",
      "clickhouse-driver",
      "clickhouse-connect",
-     "cryptography",
      "distro",
-     "httplib2",
      "importlib-metadata",
-     "jeepney",
-     "keyring",
-     "launchpadlib",
-     "lazr.restfulclient",
-     "lazr.uri",
      "more-itertools",
      "numpy",
-     "oauthlib",
      "packaging",
      "pip",
      "pipdeptree",
      "pygments",
-     "pyjwt",
      "pyparsing",
      "pytz",
      "pyyaml",
      "scipy",
-     "secretstorage",
      "setuptools",
      "six",
      "tzlocal",
-     "wadllib",
      "wheel",
      "zipp",
      "requests",
@@ -5171,13 +5170,12 @@
    {
     "path": "ci/docker/style-test/requirements.txt",
     "kind": "dep",
-    "blob_sha": "46a1329f7b46425c3ff7fa0bda8f81b2ebd72fa2",
+    "blob_sha": "73d52a8d9302ff96ffb644f87768ca91a94d9e42",
     "ecosystem": "pypi",
-    "bytes": 851,
+    "bytes": 746,
     "names": [
      "annotated-types",
      "anyio",
-     "astroid",
      "boto3",
      "botocore",
      "certifi",
@@ -5185,28 +5183,23 @@
      "charset-normalizer",
      "cryptography",
      "deprecated",
-     "dill",
      "distro",
      "exceptiongroup",
      "h11",
      "httpcore",
      "httpx",
      "idna",
-     "isort",
      "jiter",
      "jmespath",
-     "mccabe",
      "mypy",
      "mypy_extensions",
      "openai",
      "pathspec",
-     "platformdirs",
      "pycparser",
      "pydantic",
      "pydantic_core",
      "pygithub",
      "pyjwt",
-     "pylint",
      "pynacl",
      "python-dateutil",
      "pyyaml",
@@ -5218,7 +5211,6 @@
      "sniffio",
      "thefuzz",
      "tomli",
-     "tomlkit",
      "tqdm",
      "typing_extensions",
      "typing-inspection",
@@ -5301,9 +5293,9 @@
    {
     "path": "ci/docker/integration/runner/requirements.txt",
     "kind": "dep",
-    "blob_sha": "57e69c3ee9241f2d48a67b0f0b2d9721e73fdea0",
+    "blob_sha": "8e0592c60be19367bb130ba728f7d7087652e60c",
     "ecosystem": "pypi",
-    "bytes": 2144,
+    "bytes": 2163,
     "names": [
      "legacy-cgi",
      "jinja2",
@@ -5449,8 +5441,8 @@
    {
     "path": "docker/keeper/Dockerfile",
     "kind": "image",
-    "blob_sha": "2aeac2b0d9ebab4112dcaa397c9b733f384d4643",
-    "bytes": 4918,
+    "blob_sha": "911d6bc610c988becea37264d58008acf0b4813d",
+    "bytes": 4919,
     "images": [
      "alpine"
     ]
@@ -5462,14 +5454,12 @@
     "bytes": 10
    },
    {
-    "path": "docker/keeper/Dockerfile.distroless",
+    "path": "docker/keeper/Dockerfile.scratch",
     "kind": "image",
-    "blob_sha": "ab2b876efd1f773076ad7547fd9139a0bf8adce6",
-    "bytes": 11273,
+    "blob_sha": "fc22c88b1ef50fc7cfc36e34753ea7120eb5713e",
+    "bytes": 12726,
     "images": [
-     "ubuntu:22.04",
-     "gcr.io/distroless/base-nossl-debian13:debug-nonroot@sha256:12224264396c6637ae850ff7f82fb5c759115d9aa4c8b55f4aa7d40059c2e6f1",
-     "gcr.io/distroless/base-nossl-debian13:nonroot@sha256:5cab74e7f8a5e7c5f1c8a9e6268b1f352f053c36c656f493308340bcecbc636c"
+     "ubuntu:22.04"
     ]
    },
    {
@@ -5487,28 +5477,17 @@
    {
     "path": "docker/server/Dockerfile.alpine",
     "kind": "image",
-    "blob_sha": "f3ddf2e90d60af17324047972bf817f6b2388194",
-    "bytes": 4687,
+    "blob_sha": "a29310c2ea0ba15b203ea726a51e46b14c14a0de",
+    "bytes": 4688,
     "images": [
      "alpine"
     ]
    },
    {
-    "path": "docker/server/Dockerfile.distroless",
-    "kind": "image",
-    "blob_sha": "3782c0ba9dcab02dedaaba4377f7ffe040428a2b",
-    "bytes": 12485,
-    "images": [
-     "ubuntu:22.04",
-     "gcr.io/distroless/base-nossl-debian13:debug-nonroot@sha256:12224264396c6637ae850ff7f82fb5c759115d9aa4c8b55f4aa7d40059c2e6f1",
-     "gcr.io/distroless/base-nossl-debian13:nonroot@sha256:5cab74e7f8a5e7c5f1c8a9e6268b1f352f053c36c656f493308340bcecbc636c"
-    ]
-   },
-   {
     "path": "docker/server/Dockerfile.scratch",
     "kind": "image",
-    "blob_sha": "ea189b1815ed6769e1a5f5bc0d23781e6628fa1a",
-    "bytes": 13645,
+    "blob_sha": "d838113d8436d3e4a0455528889d9d5d91a83f5e",
+    "bytes": 13646,
     "images": [
      "ubuntu:22.04"
     ]
@@ -5516,8 +5495,8 @@
    {
     "path": "docker/server/Dockerfile.ubuntu",
     "kind": "image",
-    "blob_sha": "70ecc893a2edae53ea8c5a39f586ac78bcf8996b",
-    "bytes": 8504,
+    "blob_sha": "4d1722c7899dd0ab1eef79dc3bdb95ace3ce25a2",
+    "bytes": 8505,
     "images": [
      "ubuntu:22.04"
     ]
@@ -5525,8 +5504,8 @@
    {
     "path": "ci/docker/binary-builder/Dockerfile",
     "kind": "image",
-    "blob_sha": "d362a7fe22e9661c60fc1ff0224d722e33a68bd2",
-    "bytes": 7992,
+    "blob_sha": "7b936216249c80bc9aff835689689e4d2629d752",
+    "bytes": 11075,
     "images": [
      "clickhouse/cctools:${CCTOOLS_TAG}",
      "clickhouse/fasttest:$FROM_TAG"
@@ -5554,8 +5533,8 @@
    {
     "path": "ci/docker/fasttest/Dockerfile",
     "kind": "image",
-    "blob_sha": "d7b8759bb9c7922bfa0fcc382b9c2cd7b984c16a",
-    "bytes": 8823,
+    "blob_sha": "02a662c8944bbc9e4e43bbd58988ac8d2b230859",
+    "bytes": 8660,
     "images": [
      "clickhouse/cctools:${CCTOOLS_TAG}",
      "ubuntu:24.04"
@@ -5564,7 +5543,7 @@
    {
     "path": "ci/docker/fuzzer/Dockerfile",
     "kind": "image",
-    "blob_sha": "d6058f8681c8f3842db573d106ca3b32997118bb",
+    "blob_sha": "9bfe057d6a874fa150ef373d0693e178bbc31e08",
     "bytes": 2747,
     "images": [
      "clickhouse/test-base:$FROM_TAG"
@@ -5573,8 +5552,8 @@
    {
     "path": "ci/docker/keeper-jepsen-test/Dockerfile",
     "kind": "image",
-    "blob_sha": "f3f855c5c105e7eefeded6a9ffc375ccd20ea91a",
-    "bytes": 1137,
+    "blob_sha": "3666940a363d6b7c3a7dfbd2f78339d4a14dd4ff",
+    "bytes": 1340,
     "images": [
      "clickhouse/test-base:$FROM_TAG"
     ]
@@ -5592,8 +5571,8 @@
    {
     "path": "ci/docker/server-jepsen-test/Dockerfile",
     "kind": "image",
-    "blob_sha": "42faf6df00d738d123354deba038f2430aef9af4",
-    "bytes": 1237,
+    "blob_sha": "36aa3076cb64e1d66c970aa01062799f6b964f05",
+    "bytes": 1440,
     "images": [
      "clickhouse/test-base:$FROM_TAG"
     ]
@@ -5610,7 +5589,7 @@
    {
     "path": "ci/docker/stateless-test/Dockerfile",
     "kind": "image",
-    "blob_sha": "a7674b2fad0f001dff227d43ca1d9091b73d1c73",
+    "blob_sha": "b735d7b9891a6f24c681a73b208cd134f159b477",
     "bytes": 7437,
     "images": [
      "clickhouse/cctools:${CCTOOLS_TAG}",
@@ -5639,8 +5618,8 @@
    {
     "path": "ci/docker/test-base/Dockerfile",
     "kind": "image",
-    "blob_sha": "c161cfb677902111b1dc6668a8d8b193b2091663",
-    "bytes": 8620,
+    "blob_sha": "a8e73d422d8510545e033875e36ede25319027fd",
+    "bytes": 8605,
     "images": [
      "clickhouse/cctools:${CCTOOLS_TAG}",
      "ubuntu:24.04"
@@ -5656,22 +5635,25 @@
     ]
    },
    {
+    "path": "ci/docker/wasm-builder/Dockerfile",
+    "kind": "image",
+    "blob_sha": "72a0eab4d9344958862a4ca10107c66ce5614a9b",
+    "bytes": 3342,
+    "images": [
+     "node:22-bookworm-slim"
+    ]
+   },
+   {
     "path": ".github/workflows/auto_releases.yml",
     "kind": "ci",
     "blob_sha": "1336f737fb1b8831ea375a4e2e3e7f0f1f6e2b2f",
     "bytes": 2892
    },
    {
-    "path": ".github/workflows/backfill_distroless.yml",
-    "kind": "ci",
-    "blob_sha": "5c87d4f18144e1888b50def74300200bb15d8209",
-    "bytes": 13946
-   },
-   {
     "path": ".github/workflows/backport_branches.yml",
     "kind": "ci",
-    "blob_sha": "99966cf4392cff4173a07e38f46a0ef91e39229c",
-    "bytes": 79099
+    "blob_sha": "8bfa71d8927f92475d59e4ebee83e1f6d640f1af",
+    "bytes": 79147
    },
    {
     "path": ".github/workflows/cherry_pick.yml",
@@ -5682,8 +5664,8 @@
    {
     "path": ".github/workflows/coverage_report.yml",
     "kind": "ci",
-    "blob_sha": "7e379da12df600ab64f173fd4f2b357f68aafe25",
-    "bytes": 46195
+    "blob_sha": "4c6a925ca49affc89bc42f74d5f7a067712c52c2",
+    "bytes": 46219
    },
    {
     "path": ".github/workflows/create_release.yml",
@@ -5696,15 +5678,6 @@
     "kind": "ci",
     "blob_sha": "f8067daa376234b8a27f3d08db346f9de04abcf0",
     "bytes": 2074
-   },
-   {
-    "path": ".github/workflows/distroless_auto_rebuild.yml",
-    "kind": "ci",
-    "blob_sha": "cc8dcc370d177de852b07c3fa51911a780f01f6a",
-    "bytes": 3935,
-    "images": [
-     "clickhouse/clickhouse-server"
-    ]
    },
    {
     "path": ".github/workflows/enqueue_reviewed_prs.yml",
@@ -5721,14 +5694,14 @@
    {
     "path": ".github/workflows/master.yml",
     "kind": "ci",
-    "blob_sha": "b82464c636467e07b871eb6e6bf232ebb5d2b1ec",
-    "bytes": 259475
+    "blob_sha": "f3da94ec3cc09f7d1e7f35e0d8d1ceb4eaba79d0",
+    "bytes": 257578
    },
    {
     "path": ".github/workflows/merge_queue.yml",
     "kind": "ci",
-    "blob_sha": "293ef6cb1ee561dac241ed2818a9bf5f3d9d7478",
-    "bytes": 27062
+    "blob_sha": "1260d2edb11452af0726e2828bd8b37780e322ee",
+    "bytes": 30365
    },
    {
     "path": ".github/workflows/nightly.yml",
@@ -5739,62 +5712,56 @@
    {
     "path": ".github/workflows/nightly_cloud_api_docs.yml",
     "kind": "ci",
-    "blob_sha": "f9271399d55b76fde743dfe1be429b4a5bc74bbd",
+    "blob_sha": "4a4d85288e4a64233e0b95e243c97bcd086e7fb2",
     "bytes": 2263
    },
    {
     "path": ".github/workflows/nightly_coverage.yml",
     "kind": "ci",
-    "blob_sha": "3ea9f75dd7a6e08692faf424e275ffac67e58454",
-    "bytes": 66490
+    "blob_sha": "34c8fb48531f2e66e0ed5c416cdf491a4e549df3",
+    "bytes": 66514
    },
    {
     "path": ".github/workflows/nightly_docs_autogen.yml",
     "kind": "ci",
-    "blob_sha": "1e23e42b2e3396f945cc6f12ff25d8eb0df4a304",
-    "bytes": 5522
+    "blob_sha": "a7a5dbffa48d26e45dafaeda89a5308427fd967d",
+    "bytes": 5545
    },
    {
     "path": ".github/workflows/nightly_extended_performance.yml",
     "kind": "ci",
-    "blob_sha": "4ae598e7f8eaab2b4f06b745d0b7302483172ba4",
-    "bytes": 12704
+    "blob_sha": "9956f3ba5c0714d5e79db1a6fddcd71d5c2c481f",
+    "bytes": 12672
    },
    {
     "path": ".github/workflows/nightly_fuzzers.yml",
     "kind": "ci",
-    "blob_sha": "e66edd07d71cc8d0ca377b588e21ddbb9bf9a8e5",
-    "bytes": 10698
+    "blob_sha": "1f781bb5878ec21c981638ed3133f29d86079228",
+    "bytes": 25523
    },
    {
     "path": ".github/workflows/nightly_jepsen.yml",
     "kind": "ci",
-    "blob_sha": "ce67005d63f3f55c95b9eee5b978dd4bad5eca9b",
-    "bytes": 9177
+    "blob_sha": "400ae6adf59f43f11404939e30948a918203f080",
+    "bytes": 9206
    },
    {
     "path": ".github/workflows/nightly_keeper.yml",
     "kind": "ci",
-    "blob_sha": "5997c4ed2ad88473e20a1e1f749751c106041108",
-    "bytes": 7811
+    "blob_sha": "f819b9e74c94ced3c3c2786f731115adb500fe62",
+    "bytes": 7839
    },
    {
     "path": ".github/workflows/nightly_keeper_faults.yml",
     "kind": "ci",
-    "blob_sha": "b5cdd70a3318b6ec87ebdf6c41bba41e4278f86d",
-    "bytes": 7779
+    "blob_sha": "b5314a6f2e6be0d7e09398ec545a7b70060b0337",
+    "bytes": 7807
    },
    {
-    "path": ".github/workflows/nightly_sqlancer.yml",
+    "path": ".github/workflows/nightly_reproducible_build.yml",
     "kind": "ci",
-    "blob_sha": "d65d241afb9944e31a8934036b5bfff59c49e4fd",
-    "bytes": 19203
-   },
-   {
-    "path": ".github/workflows/nightly_startup_symbol_order.yml",
-    "kind": "ci",
-    "blob_sha": "85b038d14f24fc551defac6c3aadabc60f7c10f9",
-    "bytes": 5542
+    "blob_sha": "c0c749d72bafb0c81b449528f0ee37d8f30143b3",
+    "bytes": 7980
    },
    {
     "path": ".github/workflows/nightly_statistics.yml",
@@ -5805,14 +5772,14 @@
    {
     "path": ".github/workflows/optimize_clickhouse.yml",
     "kind": "ci",
-    "blob_sha": "15803def4fc14e7aded0d6315cbce2ffadcf17e5",
-    "bytes": 8743
+    "blob_sha": "e18059b750636904365236fa44237ec44325b8a9",
+    "bytes": 8767
    },
    {
     "path": ".github/workflows/optimize_toolchain.yml",
     "kind": "ci",
-    "blob_sha": "5f219b8112bf9d813d2dcae87ec5a4694908bb49",
-    "bytes": 10219
+    "blob_sha": "6115fdddd789f12166c44915a0f179ab5b146f16",
+    "bytes": 10243
    },
    {
     "path": ".github/workflows/pr_version_info.yml",
@@ -5823,7 +5790,7 @@
    {
     "path": ".github/workflows/pull_request.yml",
     "kind": "ci",
-    "blob_sha": "3df30517e6dfac2f8567bb1653f67f9dff88cce3",
+    "blob_sha": "0a255e06548ccd99a055876a508a8162f003f263",
     "bytes": 262144,
     "truncated": true,
     "sha_mismatch": true
@@ -5831,20 +5798,20 @@
    {
     "path": ".github/workflows/release_branches.yml",
     "kind": "ci",
-    "blob_sha": "db145d0fc75ecdebdcd186b1d95fa7d0e81554f1",
-    "bytes": 97235
+    "blob_sha": "e5dedb52f6cf5afe5218cc780a4fcddcaeecb583",
+    "bytes": 103623
    },
    {
     "path": ".github/workflows/rerun_on_review_threads.yml",
     "kind": "ci",
-    "blob_sha": "153b7f444ecd67a1737e7ac23a73de5c1861c6dc",
-    "bytes": 32621
+    "blob_sha": "49d59e840088ebe6b98cc2419384682ee124080c",
+    "bytes": 18916
    },
    {
     "path": ".github/workflows/retry_infra_failures.yml",
     "kind": "ci",
-    "blob_sha": "1ce43d7b5431aef8a6407da389c811ab67e95cfb",
-    "bytes": 27085
+    "blob_sha": "15efc041e33dfa00b04ac9ae45213c27a4acc581",
+    "bytes": 25690
    },
    {
     "path": ".github/workflows/revert_broken_prs.yml",
@@ -5867,20 +5834,20 @@
    {
     "path": ".github/workflows/vectorsearchstress.yml",
     "kind": "ci",
-    "blob_sha": "8111ffaf6cf5a28ebeecac5a4efb107901fc1d04",
-    "bytes": 5524
+    "blob_sha": "b0ccddf7529f865d748a0d3a9cc173f47429211b",
+    "bytes": 5548
    },
    {
     "path": ".github/workflows/weekly_cfi.yml",
     "kind": "ci",
-    "blob_sha": "6010583c130932ac103275721d27206e185d8080",
-    "bytes": 13496
+    "blob_sha": "fb954787c2dd054467a60bc7c66ac9a6244a9533",
+    "bytes": 13520
    },
    {
     "path": ".github/workflows/weekly_fuzzers_corpus.yml",
     "kind": "ci",
-    "blob_sha": "944b21beba58d6925bdab8f398374d2806569b2e",
-    "bytes": 7800
+    "blob_sha": "a54b24e8a93b4ef83fdb514b78fb65587edea942",
+    "bytes": 7824
    },
    {
     "path": ".github/workflows/weekly_official_docker.yml",
@@ -5899,7 +5866,6 @@
    ],
    "docs_matrix": [],
    "paths": [
-    "contrib/mariadb-connector-c-cmake/CMakeLists.txt",
     "docs/integrations/connectors/data-sources/mysql.mdx",
     "docs/integrations/connectors/data-sources/postgres.mdx",
     "docs/ar/integrations/connectors/data-sources/mysql.mdx",
@@ -5955,8 +5921,6 @@
     "src/Functions/UserDefined/UserDefinedExecutableFunctionDriverRegistry.h",
     "src/Functions/UserDefined/UserDefinedExecutableFunctionDriverUtils.cpp",
     "src/Functions/UserDefined/UserDefinedExecutableFunctionDriverUtils.h",
-    "tests/queries/0_stateless/00803_odbc_driver_2_format.reference",
-    "tests/queries/0_stateless/00803_odbc_driver_2_format.sql",
     "docs/ar/integrations/connectors/navigation.json",
     "docs/ar/reference/formats/ODBCDriver2.mdx",
     "docs/es/integrations/connectors/navigation.json",
@@ -6098,7 +6062,10 @@
     "docs/es/integrations/connectors/data-visualization/index.mdx",
     "docs/es/integrations/connectors/data-visualization/lightdash-and-clickhouse.mdx",
     "docs/es/integrations/connectors/data-visualization/looker-and-clickhouse.mdx",
-    "docs/es/integrations/connectors/data-visualization/looker-studio-and-clickhouse.mdx"
+    "docs/es/integrations/connectors/data-visualization/looker-studio-and-clickhouse.mdx",
+    "docs/es/integrations/connectors/data-visualization/metabase-and-clickhouse.mdx",
+    "docs/es/integrations/connectors/data-visualization/omni-and-clickhouse.mdx",
+    "docs/es/integrations/connectors/data-visualization/powerbi-and-clickhouse.mdx"
    ]
   },
   "fail_count": 0
@@ -11936,13 +11903,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-15T00:09:59Z",
+  "collected_at": "2026-12-17T02:57:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-14",
-  "stars": 20,
+  "pushed_at": "2026-12-12",
+  "stars": 21,
   "tree": {
    "sha": "3095f1c27feb6ed0f32bd15a1751b9fc1d39ce20",
-   "etag": "W/\"7333ca08ab860fbcc591bd3687747da4fa1afe6f394d999241a494b806f06a35\"",
+   "etag": "W/\"0d403a3c224a61fb4293af01e1a004ff865ac81de893a4c6186dd77cdab44f42\"",
    "truncated": false,
    "path_count": 101,
    "matched": [
@@ -18653,6 +18620,240 @@
    "docs_matrix": [],
    "paths": []
   },
+  "fail_count": 0
+ },
+ "Fanduzi/ControlHub-Backend": {
+  "fn": "Fanduzi/ControlHub-Backend",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:45:58Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-16",
+  "stars": 0,
+  "tree": {
+   "sha": "589c856e8b580894f15bd2fbc3abf80ccfc8c7c0",
+   "etag": "W/\"86388e6e0a539d99a269c898e033936eda1e70afe0e154d9c0a9a2e1afbcc8a4\"",
+   "truncated": false,
+   "path_count": 1791,
+   "matched": [
+    "go.mod",
+    "Dockerfile",
+    "Dockerfile.ddl-runner",
+    "docker-compose.yml",
+    "charts/controlhub/values.yaml",
+    ".github/workflows/backend-ci.yml",
+    ".github/workflows/release.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "go.mod",
+    "kind": "dep",
+    "blob_sha": "e396748f777bffabac0cf2ccf4750ef1eb695f84",
+    "ecosystem": "go",
+    "bytes": 5651,
+    "names": [
+     "github.com/AfterShip/clickhouse-sql-parser",
+     "github.com/ClickHouse/clickhouse-go/v2",
+     "github.com/DATA-DOG/go-sqlmock",
+     "github.com/getkin/kin-openapi",
+     "github.com/go-chi/chi/v5",
+     "github.com/go-sql-driver/mysql",
+     "github.com/gofrs/flock",
+     "github.com/google/uuid",
+     "github.com/jackc/pgx/v5",
+     "github.com/joho/godotenv",
+     "github.com/moby/moby/api",
+     "github.com/modelcontextprotocol/go-sdk",
+     "github.com/pganalyze/pg_query_go/v6",
+     "github.com/pressly/goose/v3",
+     "github.com/testcontainers/testcontainers-go",
+     "github.com/testcontainers/testcontainers-go/modules/mysql",
+     "github.com/testcontainers/testcontainers-go/modules/postgres",
+     "github.com/wasilibs/go-pgquery",
+     "go.mongodb.org/mongo-driver/v2",
+     "golang.org/x/crypto",
+     "golang.org/x/sync",
+     "google.golang.org/protobuf",
+     "vitess.io/vitess",
+     "github.com/oasdiff/yaml",
+     "github.com/santhosh-tekuri/jsonschema/v5"
+    ],
+    "dev": [
+     "dario.cat/mergo",
+     "filippo.io/edwards25519",
+     "github.com/Azure/go-ansiterm",
+     "github.com/ClickHouse/ch-go",
+     "github.com/Microsoft/go-winio",
+     "github.com/andybalholm/brotli",
+     "github.com/cenkalti/backoff/v4",
+     "github.com/cespare/xxhash/v2",
+     "github.com/containerd/errdefs",
+     "github.com/containerd/errdefs/pkg",
+     "github.com/containerd/log",
+     "github.com/containerd/platforms",
+     "github.com/cpuguy83/dockercfg",
+     "github.com/distribution/reference",
+     "github.com/docker/go-connections",
+     "github.com/docker/go-units",
+     "github.com/ebitengine/purego",
+     "github.com/felixge/httpsnoop",
+     "github.com/go-faster/city",
+     "github.com/go-faster/errors",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/go-ole/go-ole",
+     "github.com/go-openapi/jsonpointer",
+     "github.com/go-openapi/swag",
+     "github.com/golang/glog",
+     "github.com/google/jsonschema-go",
+     "github.com/jackc/pgpassfile",
+     "github.com/jackc/pgservicefile",
+     "github.com/jackc/puddle/v2",
+     "github.com/josharian/intern",
+     "github.com/klauspost/compress",
+     "github.com/lmittmann/tint",
+     "github.com/lufia/plan9stats",
+     "github.com/magiconair/properties",
+     "github.com/mailru/easyjson",
+     "github.com/mattn/go-isatty",
+     "github.com/mfridman/interpolate",
+     "github.com/moby/docker-image-spec",
+     "github.com/moby/go-archive",
+     "github.com/moby/moby/client",
+     "github.com/moby/patternmatcher",
+     "github.com/moby/sys/sequential",
+     "github.com/moby/sys/user",
+     "github.com/moby/sys/userns",
+     "github.com/moby/term",
+     "github.com/mohae/deepcopy",
+     "github.com/oasdiff/yaml3",
+     "github.com/opencontainers/go-digest",
+     "github.com/opencontainers/image-spec",
+     "github.com/paulmach/orb",
+     "github.com/perimeterx/marshmallow",
+     "github.com/pierrec/lz4/v4",
+     "github.com/planetscale/vtprotobuf",
+     "github.com/power-devops/perfstat",
+     "github.com/segmentio/asm",
+     "github.com/segmentio/encoding",
+     "github.com/sethvargo/go-retry",
+     "github.com/shirou/gopsutil/v4",
+     "github.com/shopspring/decimal",
+     "github.com/sirupsen/logrus",
+     "github.com/spf13/pflag",
+     "github.com/stretchr/testify",
+     "github.com/tetratelabs/wazero",
+     "github.com/tklauser/go-sysconf",
+     "github.com/tklauser/numcpus",
+     "github.com/wasilibs/wazero-helpers",
+     "github.com/woodsbury/decimal128",
+     "github.com/xdg-go/scram",
+     "github.com/xdg-go/stringprep",
+     "github.com/yosida95/uritemplate/v3",
+     "github.com/youmark/pkcs8",
+     "github.com/yusufpapurcu/wmi",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+     "go.opentelemetry.io/otel",
+     "go.opentelemetry.io/otel/log",
+     "go.opentelemetry.io/otel/metric",
+     "go.opentelemetry.io/otel/trace",
+     "go.uber.org/multierr"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "8320b95ef51f8183d555f2502e38fbe3a9282937",
+    "bytes": 1730,
+    "images": [
+     "golang:1.26-bookworm"
+    ]
+   },
+   {
+    "path": "Dockerfile.ddl-runner",
+    "kind": "image",
+    "blob_sha": "41069be7c6a9e8494af81706ea5fe983ab8649b7",
+    "bytes": 3443,
+    "images": [
+     "golang:${GO_VERSION}-bookworm",
+     "debian:bookworm-slim"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "23fcfddadfe736aa67ec6303d57a6fe81e0620fd",
+    "bytes": 3509,
+    "images": [
+     "mysql:8.4",
+     "${CONTROLHUB_IMAGE:-ghcr.io/fanduzi/controlhub:latest}"
+    ]
+   },
+   {
+    "path": "charts/controlhub/values.yaml",
+    "kind": "image",
+    "blob_sha": "e83bedd19e4c453f0f9e43d4b9bd16fe039aae83",
+    "bytes": 10456,
+    "images": [
+     "repository:"
+    ]
+   },
+   {
+    "path": ".github/workflows/backend-ci.yml",
+    "kind": "ci",
+    "blob_sha": "96136acd00fb8bdd02c03c2f9184291d35029a1f",
+    "bytes": 3338
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "0e1df3faaede84e45fcfb167b710833117da820c",
+    "bytes": 27775,
+    "images": [
+     "${{"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [
+    "docs/superpowers/evidence/2026-08-08-phase-38w-5-verification-matrix.md",
+    "docs/superpowers/evidence/2026-08-17-issue-39-operator-access-matrix-fixture-release-evidence.md",
+    "docs/superpowers/notes/2026-04-24-database-tree-six-agent-review.md",
+    "docs/superpowers/plans/2026-04-24-database-tree-table-fixes.md",
+    "docs/superpowers/plans/2026-04-27-phase-17-database-operator-drilldown.md"
+   ],
+   "paths": [
+    "internal/agentbridge/acp_adapter.go",
+    "internal/agentbridge/acp_adapter_test.go",
+    "internal/agentbridge/codex_adapter.go",
+    "internal/agentbridge/codex_adapter_events.go",
+    "internal/agentbridge/codex_adapter_test.go",
+    "internal/service/query_pg_http_adapter.go"
+   ]
+  },
+  "fail_count": 0
+ },
+ "Hillmichelle94135/tikv-percolator-async-6": {
+  "fn": "Hillmichelle94135/tikv-percolator-async-6",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "empty_repo",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:46:05Z",
+  "default_branch": null,
+  "pushed_at": "2026-12-04",
+  "stars": 0,
+  "tree": {},
+  "files": [],
+  "clues": {},
   "fail_count": 0
  }
 }

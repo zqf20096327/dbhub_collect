@@ -2531,15 +2531,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:48:42Z",
+  "collected_at": "2026-12-17T02:51:00Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 1177,
+  "pushed_at": "2026-12-16",
+  "stars": 1186,
   "tree": {
-   "sha": "23bd697e96c9768d428bba6a33298240daeb733c",
-   "etag": "W/\"d1310ff81316b35f1493ed6822bd86f393c40664662478c020919b7f1cb01fc3\"",
+   "sha": "05ec09489c601a5a21c605416244cc7483ab82e3",
+   "etag": "W/\"9df4c7c02e252394cfb3cf4dc44ea6df4a4e78a1e6fb07a78b08082a6a129023\"",
    "truncated": false,
-   "path_count": 52121,
+   "path_count": 55338,
    "matched": [
     "datafusion-iceberg/Cargo.toml",
     "duckflight-datalake-partitioned/pyproject.toml",
@@ -2553,6 +2553,7 @@
     "json/datafusion/Cargo.toml",
     "regolith/hits-regolith/Cargo.toml",
     "slatedb/hits-slatedb/Cargo.toml",
+    "timeseries/loadgen/go.mod",
     "eventql/Dockerfile",
     "hyrise/Dockerfile",
     "versions/build-from-source/Dockerfile.reconstruct",
@@ -2569,9 +2570,14 @@
     ".github/workflows/json-collect-results.yml",
     ".github/workflows/random-benchmark-report.yml",
     ".github/workflows/random-benchmark-trial.yml",
+    ".github/workflows/random-benchmark-whitepaper.yml",
     ".github/workflows/random-benchmark.yml",
     ".github/workflows/random-collect-results.yml",
     ".github/workflows/results-preview.yml",
+    ".github/workflows/timeseries-benchmark-automatic-clickhouse.yml",
+    ".github/workflows/timeseries-benchmark-automatic-etc.yml",
+    ".github/workflows/timeseries-benchmark-manual.yml",
+    ".github/workflows/timeseries-collect-results.yml",
     ".github/workflows/upload-history.yml",
     ".github/workflows/validate-results.yml",
     ".github/workflows/versions-benchmark.yml",
@@ -2819,6 +2825,26 @@
     ]
    },
    {
+    "path": "timeseries/loadgen/go.mod",
+    "kind": "dep",
+    "blob_sha": "64b9c2ee8ae49e1f337eb6c1b6726ed228b035d8",
+    "ecosystem": "go",
+    "bytes": 533,
+    "names": [
+     "github.com/golang/snappy",
+     "github.com/prometheus/prometheus"
+    ],
+    "dev": [
+     "github.com/cespare/xxhash/v2",
+     "github.com/gogo/protobuf",
+     "github.com/grafana/regexp",
+     "github.com/prometheus/client_model",
+     "github.com/prometheus/common",
+     "golang.org/x/text",
+     "google.golang.org/protobuf"
+    ]
+   },
+   {
     "path": "eventql/Dockerfile",
     "kind": "image",
     "blob_sha": "e5c2ef9ccd8f5337e8d242e50160ed8db5d87166",
@@ -2887,8 +2913,8 @@
    {
     "path": ".github/workflows/generate-results.yml",
     "kind": "ci",
-    "blob_sha": "90da24a402a925465348e0da0104ed0485d81a7b",
-    "bytes": 1469
+    "blob_sha": "40164971e5181d863cbd3ccdc0600877716fc4f8",
+    "bytes": 1626
    },
    {
     "path": ".github/workflows/hardware-benchmark.yml",
@@ -2927,10 +2953,16 @@
     "bytes": 1982
    },
    {
+    "path": ".github/workflows/random-benchmark-whitepaper.yml",
+    "kind": "ci",
+    "blob_sha": "1be26282d40f4f8d3eb0b48be39c19621be35734",
+    "bytes": 7600
+   },
+   {
     "path": ".github/workflows/random-benchmark.yml",
     "kind": "ci",
-    "blob_sha": "810d851d27bf71514cd3250375bf27c26fb749e3",
-    "bytes": 3433
+    "blob_sha": "c9acc9eb0152fe13c5e6d3efb2eed2bcba836155",
+    "bytes": 3894
    },
    {
     "path": ".github/workflows/random-collect-results.yml",
@@ -2943,6 +2975,30 @@
     "kind": "ci",
     "blob_sha": "cd18b97b3d2e05764d322f866b33b9e45c22c8df",
     "bytes": 1349
+   },
+   {
+    "path": ".github/workflows/timeseries-benchmark-automatic-clickhouse.yml",
+    "kind": "ci",
+    "blob_sha": "ab4c735c866efffe65b5e964b29de71e6932410b",
+    "bytes": 4370
+   },
+   {
+    "path": ".github/workflows/timeseries-benchmark-automatic-etc.yml",
+    "kind": "ci",
+    "blob_sha": "e88112e7420984337d33d57867c52d18c52424a2",
+    "bytes": 3865
+   },
+   {
+    "path": ".github/workflows/timeseries-benchmark-manual.yml",
+    "kind": "ci",
+    "blob_sha": "09baeb86d69d8f71ceb5df919d9c55036ef1c753",
+    "bytes": 4358
+   },
+   {
+    "path": ".github/workflows/timeseries-collect-results.yml",
+    "kind": "ci",
+    "blob_sha": "083bbe1f0c0a3fecbf0877545e86939a5ec03b74",
+    "bytes": 1881
    },
    {
     "path": ".github/workflows/upload-history.yml",
@@ -2978,7 +3034,12 @@
    ],
    "docs_matrix": [],
    "paths": [
-    "random/lib/driver.py"
+    "random/lib/driver.py",
+    "timeseries/lib/adapter_versions.py",
+    "timeseries/tools/bump-adapter-pins.py",
+    "timeseries/tools/plan-adapter-version-benchmarks.py",
+    "timeseries/tools/test_bump_adapter_pins.py",
+    "timeseries/tools/test_plan_adapter_version_benchmarks.py"
    ],
    "matrix_urls": [
     "https://datasets.clickhouse.com/hits_compatible/hits.csv.gz",
@@ -19348,6 +19409,498 @@
     "https://github.com/Volland/lean-elpi/releases",
     "https://github.com/Volland/oxilite"
    ]
+  },
+  "fail_count": 0
+ },
+ "coreyaero/freshshell": {
+  "fn": "coreyaero/freshshell",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:46:58Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-08",
+  "stars": 0,
+  "tree": {
+   "sha": "5e62fb9cc8198b5477d48177f257990a4f125821",
+   "etag": "W/\"023312b66ec9a154bdc822e0e56f68f21c32ed7ba55358455621553d2572d553\"",
+   "truncated": false,
+   "path_count": 14,
+   "matched": [
+    "backend/requirements.txt",
+    "docker-compose.yml",
+    "backend/Dockerfile",
+    "frontend/Dockerfile"
+   ]
+  },
+  "files": [
+   {
+    "path": "backend/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "f5c607e0e527a1d1572fdccec49d0380ed03e15d",
+    "ecosystem": "pypi",
+    "bytes": 72,
+    "names": [
+     "fastapi",
+     "uvicorn",
+     "psycopg2-binary",
+     "pydantic"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "994d20bbc6cf63bcb5cba447acc6121e859b94d6",
+    "bytes": 1800,
+    "images": [
+     "enmotech/opengauss-lite:5.1.0"
+    ]
+   },
+   {
+    "path": "backend/Dockerfile",
+    "kind": "image",
+    "blob_sha": "05bba3e0aba94e9de93f6fd8ec914eb05609ee88",
+    "bytes": 310,
+    "images": [
+     "python:3.11-slim"
+    ]
+   },
+   {
+    "path": "frontend/Dockerfile",
+    "kind": "image",
+    "blob_sha": "166a15e62d9e268841138c5f9c53d133ebf39667",
+    "bytes": 300,
+    "images": [
+     "nginx:1.27-alpine"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "elioyu-07/tidb4iceberg": {
+  "fn": "elioyu-07/tidb4iceberg",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:47:09Z",
+  "default_branch": "tilake",
+  "pushed_at": "2026-12-17",
+  "stars": 0,
+  "tree": {
+   "sha": "9489e9572ea60b32f4063eb6fac0092778ffe71a",
+   "etag": "W/\"fc02ac9f07bab11a6722286c2d8fa508f748d560f13ad49d0fc63105524dc981\"",
+   "truncated": false,
+   "path_count": 6551,
+   "matched": [
+    "go.mod",
+    "pkg/parser/go.mod",
+    "Dockerfile",
+    "Dockerfile.enterprise",
+    "br/docker/Dockerfile",
+    "tests/globalkilltest/Dockerfile",
+    "tools/patch-go/Dockerfile",
+    ".github/workflows/iceberg-regression.yml",
+    ".github/workflows/integration-test-compile-br.yml",
+    ".github/workflows/integration-test-dumpling.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "go.mod",
+    "kind": "dep",
+    "blob_sha": "3545aa5a8443f572ee7c312fd0dc2e5a73eedeb0",
+    "ecosystem": "go",
+    "bytes": 19448,
+    "names": [
+     "cloud.google.com/go/kms",
+     "cloud.google.com/go/storage",
+     "github.com/Azure/azure-sdk-for-go/sdk/azcore",
+     "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
+     "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob",
+     "github.com/BurntSushi/toml",
+     "github.com/DATA-DOG/go-sqlmock",
+     "github.com/Masterminds/semver",
+     "github.com/YangKeao/go-mysql-driver",
+     "github.com/aliyun/alibaba-cloud-sdk-go",
+     "github.com/apache/arrow-go/v18",
+     "github.com/apache/iceberg-go",
+     "github.com/apache/skywalking-eyes",
+     "github.com/asaskevich/govalidator",
+     "github.com/ashanbrown/makezero",
+     "github.com/aws/aws-sdk-go-v2",
+     "github.com/aws/aws-sdk-go-v2/config",
+     "github.com/aws/aws-sdk-go-v2/credentials",
+     "github.com/aws/aws-sdk-go-v2/feature/s3/manager",
+     "github.com/aws/aws-sdk-go-v2/service/cloudwatch",
+     "github.com/aws/aws-sdk-go-v2/service/ec2",
+     "github.com/aws/aws-sdk-go-v2/service/kms",
+     "github.com/aws/aws-sdk-go-v2/service/s3",
+     "github.com/aws/aws-sdk-go-v2/service/sts",
+     "github.com/aws/smithy-go",
+     "github.com/bazelbuild/buildtools",
+     "github.com/bazelbuild/rules_go",
+     "github.com/bits-and-blooms/bitset",
+     "github.com/blacktear23/go-proxyprotocol",
+     "github.com/butuzov/mirror",
+     "github.com/carlmjohnson/flagext",
+     "github.com/charithe/durationcheck",
+     "github.com/cheggaaa/pb/v3",
+     "github.com/cheynewallace/tabby",
+     "github.com/ckaznocha/intrange",
+     "github.com/cloudfoundry/gosigar",
+     "github.com/cockroachdb/errors",
+     "github.com/cockroachdb/pebble",
+     "github.com/coocood/freecache",
+     "github.com/coreos/go-semver",
+     "github.com/cznic/mathutil",
+     "github.com/daixiang0/gci",
+     "github.com/danjacques/gofslock",
+     "github.com/dgraph-io/ristretto",
+     "github.com/dgryski/go-farm",
+     "github.com/docker/go-units",
+     "github.com/dolthub/swiss",
+     "github.com/emirpasic/gods",
+     "github.com/fatih/color",
+     "github.com/felixge/fgprof",
+     "github.com/fsouza/fake-gcs-server",
+     "github.com/go-ldap/ldap/v3",
+     "github.com/go-resty/resty/v2",
+     "github.com/go-sql-driver/mysql",
+     "github.com/gobwas/glob",
+     "github.com/gogo/protobuf",
+     "github.com/golang/protobuf",
+     "github.com/golang/snappy",
+     "github.com/golangci/gofmt",
+     "github.com/golangci/golangci-lint",
+     "github.com/golangci/gosec",
+     "github.com/golangci/misspell",
+     "github.com/golangci/prealloc",
+     "github.com/google/btree",
+     "github.com/google/pprof",
+     "github.com/google/uuid",
+     "github.com/gordonklaus/ineffassign",
+     "github.com/gorilla/mux",
+     "github.com/gostaticanalysis/forcetypeassert",
+     "github.com/grpc-ecosystem/go-grpc-middleware",
+     "github.com/hashicorp/go-version",
+     "github.com/jedib0t/go-pretty/v6",
+     "github.com/jellydator/ttlcache/v3",
+     "github.com/jfcg/sorty/v2",
+     "github.com/jingyugao/rowserrcheck",
+     "github.com/johannesboyne/gofakes3",
+     "github.com/joho/sqltocsv",
+     "github.com/karamaru-alpha/copyloopvar",
+     "github.com/kisielk/errcheck",
+     "github.com/klauspost/compress"
+    ],
+    "dev": [
+     "cel.dev/expr",
+     "cloud.google.com/go/auth",
+     "cloud.google.com/go/auth/oauth2adapt",
+     "cloud.google.com/go/longrunning",
+     "cloud.google.com/go/monitoring",
+     "cloud.google.com/go/pubsub/v2",
+     "filippo.io/edwards25519",
+     "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+     "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric",
+     "github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping",
+     "github.com/RoaringBitmap/roaring/v2",
+     "github.com/andybalholm/brotli",
+     "github.com/antlr4-go/antlr/v4",
+     "github.com/aws/aws-sdk-go",
+     "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+     "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+     "github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager",
+     "github.com/aws/aws-sdk-go-v2/internal/configsources",
+     "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+     "github.com/aws/aws-sdk-go-v2/internal/ini",
+     "github.com/aws/aws-sdk-go-v2/internal/v4a",
+     "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+     "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
+     "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+     "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
+     "github.com/aws/aws-sdk-go-v2/service/signin",
+     "github.com/aws/aws-sdk-go-v2/service/sso",
+     "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+     "github.com/cenkalti/backoff/v5",
+     "github.com/clipperhouse/uax29/v2",
+     "github.com/cncf/xds/go",
+     "github.com/cockroachdb/apd/v3",
+     "github.com/cockroachdb/fifo",
+     "github.com/cockroachdb/tokenbucket",
+     "github.com/creasty/defaults",
+     "github.com/envoyproxy/go-control-plane/envoy",
+     "github.com/envoyproxy/protoc-gen-validate",
+     "github.com/fxamacker/cbor/v2",
+     "github.com/geoarrow/geoarrow-go",
+     "github.com/getsentry/sentry-go",
+     "github.com/go-jose/go-jose/v4",
+     "github.com/goccy/go-yaml",
+     "github.com/google/flatbuffers",
+     "github.com/google/wire",
+     "github.com/hashicorp/golang-lru/v2",
+     "github.com/jinzhu/inflection",
+     "github.com/jinzhu/now",
+     "github.com/klauspost/asmfmt",
+     "github.com/klauspost/cpuid/v2",
+     "github.com/minio/asm2plan9s",
+     "github.com/minio/c2goasm",
+     "github.com/munnerz/goautoneg",
+     "github.com/pierrec/lz4/v4",
+     "github.com/planetscale/vtprotobuf",
+     "github.com/qri-io/jsonpointer",
+     "github.com/spiffe/go-spiffe/v2",
+     "github.com/substrait-io/substrait",
+     "github.com/substrait-io/substrait-go/v8",
+     "github.com/substrait-io/substrait-protobuf/go",
+     "github.com/twmb/avro",
+     "github.com/twpayne/go-geom",
+     "github.com/x448/float16",
+     "github.com/zeebo/xxh3",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/contrib/detectors/gcp",
+     "go.opentelemetry.io/otel/sdk/metric",
+     "go.yaml.in/yaml/v2",
+     "go.yaml.in/yaml/v3",
+     "golang.org/x/telemetry",
+     "golang.org/x/tools/godoc",
+     "k8s.io/kube-openapi",
+     "sigs.k8s.io/randfill",
+     "sigs.k8s.io/structured-merge-diff/v6",
+     "cloud.google.com/go",
+     "cloud.google.com/go/compute/metadata",
+     "cloud.google.com/go/iam",
+     "cloud.google.com/go/pubsub",
+     "github.com/Azure/azure-sdk-for-go/sdk/internal",
+     "github.com/Azure/go-ntlmssp",
+     "github.com/AzureAD/microsoft-authentication-library-for-go"
+    ]
+   },
+   {
+    "path": "pkg/parser/go.mod",
+    "kind": "dep",
+    "blob_sha": "261df3248d796f859812b80e866023f61b40e352",
+    "ecosystem": "go",
+    "bytes": 1252,
+    "names": [
+     "github.com/cznic/mathutil",
+     "github.com/cznic/sortutil",
+     "github.com/cznic/strutil",
+     "github.com/go-sql-driver/mysql",
+     "github.com/pingcap/errors",
+     "github.com/pingcap/failpoint",
+     "github.com/pingcap/log",
+     "github.com/stretchr/testify",
+     "go.uber.org/goleak",
+     "go.uber.org/zap",
+     "golang.org/x/text",
+     "modernc.org/parser",
+     "modernc.org/y"
+    ],
+    "dev": [
+     "github.com/davecgh/go-spew",
+     "github.com/pmezard/go-difflib",
+     "github.com/remyoudompheng/bigfft",
+     "go.uber.org/atomic",
+     "go.uber.org/multierr",
+     "gopkg.in/natefinch/lumberjack.v2",
+     "gopkg.in/yaml.v3",
+     "modernc.org/golex",
+     "modernc.org/mathutil",
+     "modernc.org/sortutil",
+     "modernc.org/strutil"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "8d096de8a9b4ad6617ab0e32f87c252625bd2282",
+    "bytes": 1121,
+    "images": [
+     "golang:1.25.12@sha256:9006890ecba0a168034d99516084099ae3114d9f2b7d6572c77f2dde57ebc980",
+     "rockylinux:9-minimal"
+    ]
+   },
+   {
+    "path": "Dockerfile.enterprise",
+    "kind": "image",
+    "blob_sha": "635991e73ecaa18a761f18925f4a3cae54c4707b",
+    "bytes": 989,
+    "images": [
+     "golang:1.25.12@sha256:9006890ecba0a168034d99516084099ae3114d9f2b7d6572c77f2dde57ebc980",
+     "rockylinux:9-minimal"
+    ]
+   },
+   {
+    "path": "br/docker/Dockerfile",
+    "kind": "image",
+    "blob_sha": "eaf5d47551d3c0e1c380a2c5c565c997dfdc31fd",
+    "bytes": 620,
+    "images": [
+     "golang:1.18.9-alpine",
+     "minio/mc"
+    ]
+   },
+   {
+    "path": "tests/globalkilltest/Dockerfile",
+    "kind": "image",
+    "blob_sha": "3c44b37a091c0770b5052f0438bd69806117f5d4",
+    "bytes": 1292,
+    "images": [
+     "rockylinux:9"
+    ]
+   },
+   {
+    "path": "tools/patch-go/Dockerfile",
+    "kind": "image",
+    "blob_sha": "5c1068779145e8ca6dfbbbf4cd1438af9b99dbd4",
+    "bytes": 1681,
+    "images": [
+     "ubuntu:focal"
+    ]
+   },
+   {
+    "path": ".github/workflows/iceberg-regression.yml",
+    "kind": "ci",
+    "blob_sha": "3f2ae87a62b04698b6341fa829a2436761707caf",
+    "bytes": 2295
+   },
+   {
+    "path": ".github/workflows/integration-test-compile-br.yml",
+    "kind": "ci",
+    "blob_sha": "2ee3f3c6f1c739703a146a4891ede05750cf4d3d",
+    "bytes": 1728
+   },
+   {
+    "path": ".github/workflows/integration-test-dumpling.yml",
+    "kind": "ci",
+    "blob_sha": "a131a71abaec685cd2c47c0f81a3eb341566e2dc",
+    "bytes": 2519,
+    "images": [
+     "mysql:${{"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [
+    "docs/design/2018-10-24-view-support.md",
+    "docs/design/2022-10-13-mysql-compatible-auto-increment.md",
+    "docs/design/2022-12-06-support-late-materialization.md",
+    "docs/design/2024-07-12-support-vector-index.md"
+   ],
+   "paths": [
+    "pkg/store/driver/tikv_driver.go",
+    "cmd/pluginpkg/BUILD.bazel",
+    "cmd/pluginpkg/pluginpkg.go",
+    "docs/design/2018-12-10-plugin-framework.md",
+    "docs/design/2024-05-10-extension-authentication-plugin.md",
+    "pkg/executor/adapter.go",
+    "pkg/executor/adapter_internal_test.go",
+    "pkg/executor/adapter_slow_log.go",
+    "pkg/executor/adapter_test.go",
+    "pkg/executor/admin_plugins.go",
+    "pkg/plugin/BUILD.bazel",
+    "pkg/plugin/README.md",
+    "pkg/plugin/audit.go",
+    "pkg/plugin/const.go",
+    "pkg/plugin/const_test.go",
+    "pkg/plugin/errors.go",
+    "pkg/plugin/helper.go",
+    "pkg/plugin/helper_test.go",
+    "pkg/plugin/integration_test.go",
+    "pkg/plugin/main_test.go",
+    "pkg/plugin/plugin.go",
+    "pkg/plugin/plugin_test.go",
+    "pkg/plugin/spi.go",
+    "pkg/plugin/spi_test.go",
+    "pkg/server/driver.go",
+    "pkg/server/driver_tidb.go",
+    "pkg/server/driver_tidb_test.go",
+    "pkg/lightning/common/key_adapter.go",
+    "pkg/lightning/common/key_adapter_test.go",
+    "pkg/parser/test_driver/BUILD.bazel",
+    "pkg/parser/test_driver/test_driver.go",
+    "pkg/parser/test_driver/test_driver_datum.go",
+    "pkg/parser/test_driver/test_driver_helper.go",
+    "pkg/parser/test_driver/test_driver_mydecimal.go",
+    "pkg/plugin/conn_ip_example/BUILD.bazel",
+    "pkg/plugin/conn_ip_example/conn_ip_example.go",
+    "pkg/plugin/conn_ip_example/conn_ip_example_test.go",
+    "pkg/plugin/conn_ip_example/main_test.go",
+    "pkg/plugin/conn_ip_example/manifest.toml",
+    "pkg/store/driver/BUILD.bazel",
+    "pkg/store/driver/client_test.go",
+    "pkg/store/driver/config_test.go",
+    "pkg/store/driver/main_test.go",
+    "pkg/store/driver/snap_interceptor_test.go",
+    "pkg/store/driver/sql_fail_test.go",
+    "pkg/store/driver/txn_test.go",
+    "pkg/types/parser_driver/BUILD.bazel",
+    "pkg/types/parser_driver/main_test.go",
+    "pkg/types/parser_driver/value_expr.go",
+    "pkg/types/parser_driver/value_expr_test.go",
+    "pkg/store/driver/backoff/BUILD.bazel",
+    "pkg/store/driver/backoff/backoff.go",
+    "pkg/store/driver/error/BUILD.bazel",
+    "pkg/store/driver/error/error.go",
+    "pkg/store/driver/error/error_test.go",
+    "pkg/store/driver/options/BUILD.bazel",
+    "pkg/store/driver/options/options.go",
+    "pkg/store/driver/txn/BUILD.bazel",
+    "pkg/store/driver/txn/batch_getter.go",
+    "pkg/store/driver/txn/batch_getter_test.go",
+    "pkg/store/driver/txn/driver_test.go",
+    "pkg/store/driver/txn/error.go",
+    "pkg/store/driver/txn/main_test.go",
+    "pkg/store/driver/txn/scanner.go",
+    "pkg/store/driver/txn/snapshot.go",
+    "pkg/store/driver/txn/txn_driver.go",
+    "pkg/store/driver/txn/union_iter.go",
+    "pkg/store/driver/txn/union_iter_test.go",
+    "pkg/store/driver/txn/unionstore_driver.go",
+    "tests/integrationtest/r/executor/adapter.result",
+    "tests/integrationtest/t/executor/adapter.test"
+   ],
+   "matrix_urls": [
+    "https://docs.pingcap.com/tidb/stable/mysql-compatibility?utm_source=github&utm_medium=tidb",
+    "https://docs.pingcap.com/tidb/stable/ecosystem-tool-user-guide?utm_source=github&utm_medium=tidb"
+   ]
+  },
+  "fail_count": 0
+ },
+ "thehebrewhacker/tidbyt-pi-clone": {
+  "fn": "thehebrewhacker/tidbyt-pi-clone",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-17T02:48:36Z",
+  "default_branch": "main",
+  "pushed_at": "2025-10-20",
+  "stars": 0,
+  "tree": {
+   "sha": "9f6db5fe3e601f35fdefff3e231c13e613fa2e4a",
+   "etag": "W/\"4067b6511d9c04ff7ce1190516099b22eec5e9452fef38983f71af55f93ebe9c\"",
+   "truncated": false,
+   "path_count": 4,
+   "matched": []
+  },
+  "files": [],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
   },
   "fail_count": 0
  }

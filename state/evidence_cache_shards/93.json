@@ -3954,17 +3954,18 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:41:38Z",
+  "collected_at": "2026-12-17T02:57:52Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 13,
+  "pushed_at": "2026-12-15",
+  "stars": 17,
   "tree": {
-   "sha": "a418d64dbd9c70f1fb3428b3e0f5d9dec07cb819",
-   "etag": "W/\"6cd17dedc2807f4d3e08f2d4b68b25aad4139e3a49eaf15bc35b5d2b172d68aa\"",
+   "sha": "8f6a44c8e12e8cca22f00d36e2c9de22e498772a",
+   "etag": "W/\"4b311e60fcb931306e7f3ed0010b4ee413e60f985dddf3fa2ac879e9b308e3e1\"",
    "truncated": false,
-   "path_count": 949,
+   "path_count": 1410,
    "matched": [
     "go.mod",
+    "internal/db/testdata/quack/requirements.txt",
     "compose.yaml",
     ".github/workflows/ci.yml",
     ".github/workflows/release.yml"
@@ -3974,9 +3975,9 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "5ad1ce564e54e959528947ff2f74e43c3061a104",
+    "blob_sha": "44c48b911b1d4f7a221376e2de3a5079baf0c9b3",
     "ecosystem": "go",
-    "bytes": 4497,
+    "bytes": 4560,
     "names": [
      "github.com/ClickHouse/clickhouse-go/v2",
      "github.com/andybalholm/brotli",
@@ -3984,6 +3985,7 @@
      "github.com/egoist/mygo",
      "github.com/go-sql-driver/mysql",
      "github.com/jackc/pgx/v5",
+     "github.com/kevinburke/ssh_config",
      "github.com/klauspost/compress",
      "github.com/microsoft/go-mssqldb",
      "github.com/otan/gopgkrb5",
@@ -3993,7 +3995,9 @@
      "github.com/sijms/go-ora/v3",
      "github.com/zalando/go-keyring",
      "go.mongodb.org/mongo-driver/v2",
+     "go.yaml.in/yaml/v3",
      "golang.org/x/crypto",
+     "golang.org/x/sys",
      "modernc.org/sqlite"
     ],
     "dev": [
@@ -4060,7 +4064,6 @@
      "golang.org/x/image",
      "golang.org/x/net",
      "golang.org/x/sync",
-     "golang.org/x/sys",
      "golang.org/x/text",
      "modernc.org/libc",
      "modernc.org/mathutil",
@@ -4068,23 +4071,34 @@
     ]
    },
    {
+    "path": "internal/db/testdata/quack/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "8b02e19f15d3207b7dc18f2697799fe757260528",
+    "ecosystem": "pypi",
+    "bytes": 366,
+    "names": [
+     "duckdb"
+    ]
+   },
+   {
     "path": "compose.yaml",
     "kind": "image",
-    "blob_sha": "ee387be6b9f3c0bbc53d3bd9dcd3d38a1b95828f",
-    "bytes": 11905,
+    "blob_sha": "4a81581e8195fc79295df49794ebf088ca1259e4",
+    "bytes": 14467,
     "images": [
-     "docker.io/library/postgres:19",
-     "docker.io/library/mysql:9.7",
-     "docker.io/library/mariadb:12.3",
+     "docker.io/library/postgres:19.0@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e",
+     "docker.io/library/mysql:9.7.4.1@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0",
+     "docker.io/library/mariadb:12.3.4@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba",
      "docker.io/pingcap/tidb:v8.5.8",
-     "docker.io/cockroachdb/cockroach:latest-v26.4",
+     "docker.io/cockroachdb/cockroach:v26.4.2@sha256:ad63ef3bd0c6ff6bd85755200c21a17b0efad83ac063981172dd7865fbbc3ea7",
      "docker.io/yugabytedb/yugabyte:2025.2.9.0-b87",
-     "docker.io/timescale/timescaledb:latest-pg18",
-     "mcr.microsoft.com/mssql/server:2025-latest",
-     "docker.io/gvenzl/oracle-free:slim-faststart",
-     "docker.io/clickhouse/clickhouse-server:26.8",
-     "docker.io/library/redis:7",
-     "docker.io/library/redis:8",
+     "docker.io/timescale/timescaledb:2.32.3-pg18@sha256:4deb92527e98e7d694a5726f8a667d9ab40f04f8e38c3dc7f8c778f5cad430e9",
+     "docker.io/library/python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+     "mcr.microsoft.com/mssql/server:2025-CU11-GDR1-ubuntu-24.04@sha256:8b39805405ae65bd6342cc9e848ee8fe33f7af819b85899654610c368ebfb901",
+     "docker.io/gvenzl/oracle-free:23.26.4-slim-faststart@sha256:cebd977833411a42170777d8e9ccf616a028a2bb137ae96498354ab6c7510268",
+     "docker.io/clickhouse/clickhouse-server:26.8.65.19@sha256:eecff5f5565942683ac41ad0a897b8eaf1dbd9fd27c17aee2a755c6a2e1b45f5",
+     "docker.io/library/redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738",
+     "docker.io/library/redis:8.12.2@sha256:e490f9a6ba3361161b216cfd6f2fc4126c6e41d63b4c3611fb36dd3f14757030",
      "docker.io/valkey/valkey-bundle:9.2.0",
      "docker.io/valkey/valkey:9.2.1",
      "docker.io/library/mongo:8.3.13",
@@ -4095,14 +4109,14 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "58167797c7149fd527c3702cfd7e472e4428952b",
-    "bytes": 989
+    "blob_sha": "61b121157685b9ca70b953620ca52988d69ac810",
+    "bytes": 4499
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "34dd5f5ef45f3292b5866642529bc31f10942ada",
-    "bytes": 3595
+    "blob_sha": "c8d88c0f580227237da4c39fba720f0023409c08",
+    "bytes": 9289
    }
   ],
   "clues": {
@@ -4113,7 +4127,8 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": [
-    "internal/db/dialect.go"
+    "internal/db/dialect.go",
+    "internal/db/drivererrors.go"
    ]
   },
   "fail_count": 0
@@ -5648,15 +5663,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:00:22Z",
+  "collected_at": "2026-12-17T02:53:11Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 276,
+  "pushed_at": "2026-12-16",
+  "stars": 280,
   "tree": {
-   "sha": "0b7f3461f27cb1c45becc3af03cd5bd1f3852172",
-   "etag": "W/\"8601c2e1d87d7790e6a1f3004372941cd144c29ead8de0f1bbe73957bdc62d36\"",
+   "sha": "4b7f1e6c863be10f4d9c139f711128e1279202c2",
+   "etag": "W/\"7b10768f7984b981ffb4559c186cc879879bdd57c12c4c34b5add81653f46bd8\"",
    "truncated": false,
-   "path_count": 445,
+   "path_count": 447,
    "matched": [
     "Cargo.toml",
     "bench/Cargo.toml",
@@ -5671,9 +5686,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "2749b2170b6b128e1f116de4298e543070572bdf",
+    "blob_sha": "2b8e782a218e81df3db1944c31ec6c0ab1f805dd",
     "ecosystem": "cargo",
-    "bytes": 4386,
+    "bytes": 4371,
     "names": [
      "wal-rus",
      "clickhouse-c-rs",
@@ -5729,9 +5744,9 @@
    {
     "path": "bench/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "f38c64c17a0bbbe5c156243530b2746125894323",
+    "blob_sha": "e0afc7aaaa4af0eb2dc2bd138c572e199fa800ae",
     "ecosystem": "cargo",
-    "bytes": 1283,
+    "bytes": 1335,
     "names": [
      "ab_glyph",
      "anyhow",
@@ -5743,6 +5758,7 @@
      "tiny-skia",
      "tokio",
      "tokio-postgres",
+     "tokio-util",
      "url"
     ],
     "dev": [
@@ -5752,8 +5768,8 @@
    {
     "path": "docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "c95a23df781997341f16d364e6e6eecc071ec532",
-    "bytes": 4195,
+    "blob_sha": "62ea7c6547d156ebfbc835d85b24249731e0b89c",
+    "bytes": 4374,
     "images": [
      "rust:1-alpine",
      "postgres:${PG_MAJOR}-alpine"
@@ -5772,14 +5788,14 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "9755c1f0e2b0dc7b12d6112fe7c63c621c3782b8",
-    "bytes": 16849
+    "blob_sha": "ab3c95ed2fe054325e7bc80f353f33325fe568f5",
+    "bytes": 17767
    },
    {
     "path": ".github/workflows/docker.yml",
     "kind": "ci",
-    "blob_sha": "07d26432529a02ddaa70acb9e1cce49424ec4407",
-    "bytes": 2505,
+    "blob_sha": "056eec5c8bda8f366e84d54f9fbbdc37bf5dad74",
+    "bytes": 2548,
     "images": [
      "name:"
     ]
@@ -5787,8 +5803,8 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "6f069c63dfca33b7894a878921f5fbaa8481818a",
-    "bytes": 10787,
+    "blob_sha": "f6d2c7bd532c94e5f0bb1de2b70208951a5f61ef",
+    "bytes": 11131,
     "images": [
      "-"
     ]
@@ -6472,15 +6488,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:02:15Z",
+  "collected_at": "2026-12-17T02:53:35Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-16",
   "stars": 235,
   "tree": {
-   "sha": "a6793f4fe9ff195b22a60496734e73045f13b68d",
-   "etag": "W/\"97cb0bf57a894f701b77a332c577a868161e33c6a7c8e36031fbe49948ecdb35\"",
+   "sha": "5388b9f7f743d9d4cb5c6f1c3a43b02317f5547f",
+   "etag": "W/\"831df438eaa92cfce407cff282dd88a0e9118ed7bede8ee06c3670e4aa7a71f5\"",
    "truncated": false,
-   "path_count": 2808,
+   "path_count": 2812,
    "matched": [
     "LearnClickHouseWithMark/Streamlit-chDB/pyproject.toml",
     "LearnClickHouseWithMark/ingest-golang/go.mod",
@@ -6707,11 +6723,12 @@
    {
     "path": "applications/vercel-clickhouse/package.json",
     "kind": "dep",
-    "blob_sha": "c4db2e26a46f95f90c2cb8f14ef206decc4283ce",
+    "blob_sha": "ad63925c6817f082f981e4a8a38c45652121b224",
     "ecosystem": "npm",
-    "bytes": 682,
+    "bytes": 719,
     "names": [
      "@clickhouse/client",
+     "@vercel/integrations",
      "next",
      "react",
      "react-dom"
@@ -6727,11 +6744,12 @@
    {
     "path": "applications/vercel-postgres/package.json",
     "kind": "dep",
-    "blob_sha": "3521a802138762abafe3ef9d08dcfbf80e093d4a",
+    "blob_sha": "cce88d5845c43885fc8313ec55e8d65cd82062df",
     "ecosystem": "npm",
-    "bytes": 726,
+    "bytes": 763,
     "names": [
      "@vercel/functions",
+     "@vercel/integrations",
      "next",
      "pg",
      "react",
@@ -16390,15 +16408,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T04:56:07Z",
+  "collected_at": "2026-12-17T03:02:09Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
+  "pushed_at": "2026-12-04",
   "stars": 0,
   "tree": {
-   "sha": "53a3fdfac69b2b59b3396c4fe65e217417567de9",
-   "etag": "W/\"1fe61e44bcaaaf626b538f6b427c4f59ed2193c4c9432c72d9c6abbcbc363d2b\"",
+   "sha": "5631c0584576641279aee23bcbce92afd7452582",
+   "etag": "W/\"ea55ebb21cd583bdde378a716570412a48781c76b59ce93869778ce4f9c4ec8e\"",
    "truncated": false,
-   "path_count": 264,
+   "path_count": 272,
    "matched": [
     "requirements.txt",
     "ai/requirements.txt",
