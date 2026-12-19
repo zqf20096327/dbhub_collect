@@ -861,7 +861,7 @@
  "oracle/navarkos": {
   "rel_ver": "v0.1.0",
   "rel_pub": "2017-12-06",
-  "rel_days": 3299,
+  "rel_days": 3300,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1656,7 +1656,7 @@
  "huaweicloud-samples/database-gaussdb-hibernate-orm": {
   "rel_ver": "7.0.1",
   "rel_pub": "2025-07-09",
-  "rel_days": 527,
+  "rel_days": 528,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2570,7 +2570,7 @@
   "commit_7d": 0,
   "rel_ver": "1.8.2320",
   "rel_pub": "2025-10-17",
-  "rel_days": 427,
+  "rel_days": 428,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -2801,12 +2801,12 @@
   }
  },
  "Haiwen-Yin/AI-Agent-Infra-with-DB-Community-Edition": {
-  "commit_90d": 31,
-  "commit_7d": 6,
-  "rel_ver": "v5.0.6",
-  "rel_pub": "2026-12-04",
-  "rel_days": 14,
-  "rel_n90": 11,
+  "commit_90d": 32,
+  "commit_7d": 5,
+  "rel_ver": "v5.1.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 2,
+  "rel_n90": 15,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2821,19 +2821,23 @@
    "PLpgSQL": 9,
    "HTML": 4
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261219",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261219",
+   "release": "20261219",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
   },
   "etag": {
-   "release": "W/\"d77a8074b1a930f55a3c8f9665d77d91c1d8506288cb9d81eba38d4e57ee87c3\""
+   "release": "W/\"5091f3fdd151706c375ac55bbce3a8b450a8e0c865066ccb17bb1240c2251be6\""
   },
   "rel_dates": [
-   "2026-12-04",
+   "2026-12-17",
+   "2026-12-15",
+   "2026-12-13",
+   "2026-12-10",
+   "2026-12-08",
    "2026-11-15",
    "2026-11-05",
    "2026-11-03",
@@ -2843,17 +2847,33 @@
    "2026-10-06",
    "2026-10-06",
    "2026-09-27",
-   "2026-09-24",
-   "2026-09-16",
-   "2026-09-13",
-   "2026-09-09",
-   "2026-09-06"
+   "2026-09-24"
   ],
   "rel_notes": [
    {
+    "t": "v5.1.1",
+    "d": "2026-12-17",
+    "n": "This release requires YashanDB 23.5.8 or later. Platform runtime support in this release is limited to the natively checked Linux x86-64 target. Other operating system and architecture combinations require their own native builds and acceptance before support is claimed.\nDatabase schema remains compatible with v5.1.0. Upgrades verify the registered v5.1.0 schema and do not replay historical SQL.\n- Linux x86-64 platform packages include a relocatable Python 3.14 runtime and offline backend profiles. The sele"
+   },
+   {
+    "t": "v5.1.0",
+    "d": "2026-12-15",
+    "n": "Back up the database and configuration before upgrading from v5.0.8. Use the package's upgrade and verification instructions. The additive v5.1.0 migration adds versioned Agent-template records. Existing Agent configuration and historical records are retained. Review the package's deployment baseline and migration verification output before serving traffic."
+   },
+   {
+    "t": "v5.0.8",
+    "d": "2026-12-13",
+    "n": "- Fresh PostgreSQL deployments omit historical test rows and sequence positions. Migration 129 restores the intended runtime permissions for platform-managed tables without deleting existing work.\n- 接收 Agent 可以自己的 Gateway 身份为 DB4A2A 派发创建子分支。重放返回已有分支，操作仍需有效的参与身份、域和上下文读取权限。\n- A receiving Agent can create a DB4A2A child branch through Gateway. Replays return the existing branch after current participant, domain an"
+   },
+   {
+    "t": "v5.0.7",
+    "d": "2026-12-10",
+    "n": "- PostgreSQL Agent enrollment and re-enrollment preserve the internal context-grant table boundary and the authorized view's read-only permissions. Migration 128 repairs database privileges affected by legacy enrollment.\n- PostgreSQL 的 Agent 注册与重注册保持上下文授权表的内部访问边界和授权视图的只读权限。升级通过迁移 128 校正受旧版注册影响的数据库授权。"
+   },
+   {
     "t": "v5.0.6",
-    "d": "2026-12-04",
-    "n": "Revoking an Agent’s `knowledge.read` permission takes effect on the next Gateway knowledge read, including reads with an existing token. Oracle workspace handoff now persists the handoff context on the new branch. PostgreSQL provisions a separate login when a new Agent in a redeployed database would otherwise reuse an unmapped role from a previous installation.\nUnified Community supports Oracle, PostgreSQL and YashanDB. The three\nWorkspace SDK handoffs commit in one transaction. An interrupted handoff rol"
+    "d": "2026-12-08",
+    "n": "The packaged live database validator searches historical v5.0.x migration ledgers and still checks the matched row's status, SQL checksum and database objects. Migrations correctly applied under v5.0.0, v5.0.1 or v5.0.2 are no longer reported missing by a later v5.0.x release.\nRevoking an Agent’s `knowledge.read` permission takes effect on the next Gateway knowledge read, including reads with an existing token. Oracle workspace handoff now persists the handoff context on the new branch. PostgreSQL provisi"
    },
    {
     "t": "v5.0.5",
@@ -2879,26 +2899,6 @@
     "t": "v5.0.1",
     "d": "2026-10-23",
     "n": "a migration-105 change or automatic application privilege repair. PostgreSQL\nThe five v5.0.1 product packages share the database-backed runtime contract;\n- Keep the five-product, seven-database-target delivery model. Unified Community\n- Before Oracle/YashanDB fresh deployment or an existing-database upgrade,\napplication PDB. The narrow read-only status view grants only the configured\n- Oracle、YashanDB 新部署或已有数据库升级前，需由 SYS 在确切应用 PDB 中单独\nPostgreSQL 不需要该"
-   },
-   {
-    "t": "v5.0.0",
-    "d": "2026-10-18",
-    "n": "- Add database-backed IPv4/IPv6 allowlist and denylist configuration, individual IP/CIDR rules, atomic audit, direct 127.0.0.1 recovery and generic source rejection across web entry points.\nDB4A2A, authorization and audit behavior across the new delivery structure.\n- Validate product identity, database selection, selected-driver installation,\n- Deliver one Chuanxu Community package with an explicit choice of Oracle,\nPostgreSQL or YashanDB; shared business code remains a single implementation.\n- Deliver Open"
-   },
-   {
-    "t": "v4.5.2",
-    "d": "2026-10-06",
-    "n": "Migration 101 is additive for Oracle, PostgreSQL and YashanDB. Historical\n- Unify A2A and DB4A2A admission under the existing database Task Plan model;\n- Classify historical DB4A2A dispatches as exact matches or legacy-unmapped\nprotocol records, context authorization and database-owned scheduling remain\nPostgreSQL keeps the stable canonical-plan locator as a service-validated\noffers the composite `(PLAN_ID, STATUS)` key. Oracle and YashanDB use their"
-   },
-   {
-    "t": "v4.5.1",
-    "d": "2026-10-06",
-    "n": "checksums remain unchanged. Controlled capabilities require current database"
-   },
-   {
-    "t": "v4.5.0",
-    "d": "2026-09-27",
-    "n": "lease fencing, including natural lease expiry during PostgreSQL transactions.\n- Align effective capability checks with database-owned state and authorization.\nLocal Oracle, PostgreSQL and YashanDB COM/ENT validation includes fresh database\ndatabase high availability or external protocol interoperability."
    }
   ]
  },
@@ -3048,7 +3048,7 @@
   },
   "rel_ver": "v3.0.0-native-test",
   "rel_pub": "2026-11-16",
-  "rel_days": 32,
+  "rel_days": 33,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
