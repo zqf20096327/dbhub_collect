@@ -689,13 +689,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:17:55Z",
+  "collected_at": "2026-12-20T21:18:47Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
-  "stars": 844,
+  "pushed_at": "2026-12-20",
+  "stars": 847,
   "tree": {
    "sha": "9c11bf2209cd036974d7afc965d21b219e947e0e",
-   "etag": "W/\"953ac414a0635831c3f84979444f8647f90cf17664d3ddc53a42622dae31626e\"",
+   "etag": "W/\"5777772dc6756ecf159fff81bd7edc76f53d77c93fb034de876ee2cc5be9fc89\"",
    "truncated": false,
    "path_count": 1509,
    "matched": [
@@ -4744,15 +4744,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:28:58Z",
+  "collected_at": "2026-12-20T20:50:09Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 39665,
+  "pushed_at": "2026-12-14",
+  "stars": 39707,
   "tree": {
-   "sha": "9784aabdfcba32c76d83fea5d1c8353e3923e229",
-   "etag": "W/\"3fca9938ba757b0f8b26822132d00cd4050fed220f33a329ed72d197da296b6a\"",
+   "sha": "f3db6062445656c6353f635a9c1cdcd620dc6693",
+   "etag": "W/\"21e3a44f6e1dbb91948c56dd31063a559f0b51ded1cb1ffaf889f8417da4837b\"",
    "truncated": false,
-   "path_count": 3367,
+   "path_count": 3886,
    "matched": [
     "go.mod",
     "conformance/requirements.txt",
@@ -4761,6 +4761,7 @@
     "deploy/plugins/go.mod",
     "deploy/single-machine/setup.py",
     "plugins/alerts/pyproject.toml",
+    "plugins/audio-transcribe/go.mod",
     "plugins/core-ingest/go.mod",
     "plugins/core-retrieve/go.mod",
     "plugins/crossmodal-image/go.mod",
@@ -4811,9 +4812,9 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "28699b1254c4b88b99142b0985412a84d26ccd8a",
+    "blob_sha": "826b2c6cf37a6f92c8be01afa9c51904a80febd2",
     "ecosystem": "go",
-    "bytes": 4243,
+    "bytes": 4260,
     "names": [
      "github.com/Azure/azure-sdk-for-go/sdk/azcore",
      "github.com/Azure/azure-sdk-for-go/sdk/azidentity",
@@ -4822,6 +4823,7 @@
      "github.com/aws/aws-sdk-go-v2/credentials",
      "github.com/aws/aws-sdk-go-v2/service/s3",
      "github.com/aws/smithy-go",
+     "github.com/google/uuid",
      "github.com/jackc/pgx/v5",
      "github.com/modelcontextprotocol/go-sdk",
      "github.com/oapi-codegen/runtime",
@@ -4868,7 +4870,6 @@
      "github.com/golang-jwt/jwt/v5",
      "github.com/golang/mock",
      "github.com/google/jsonschema-go",
-     "github.com/google/uuid",
      "github.com/grpc-ecosystem/go-grpc-middleware/v2",
      "github.com/grpc-ecosystem/grpc-gateway/v2",
      "github.com/jackc/pgpassfile",
@@ -4907,13 +4908,24 @@
    {
     "path": "quivr-search/package.json",
     "kind": "dep",
-    "blob_sha": "51e147dcb8f311db8665ccbc9e79b1f8173d0719",
+    "blob_sha": "91cb259398e6c38d394dfa25c95a09f6548fc0c3",
     "ecosystem": "npm",
-    "bytes": 860,
+    "bytes": 1530,
     "names": [
+     "@ai-sdk/mcp",
+     "@ai-sdk/openai",
+     "@ai-sdk/openai-compatible",
+     "@ai-sdk/react",
+     "@json-render/core",
+     "@json-render/react",
      "@phosphor-icons/react",
+     "@ui-sdk/core",
+     "@ui-sdk/react",
+     "ai",
      "react",
-     "react-dom"
+     "react-dom",
+     "streamdown",
+     "zod"
     ],
     "dev": [
      "@playwright/test",
@@ -4938,19 +4950,20 @@
    {
     "path": "deploy/plugins/go.mod",
     "kind": "dep",
-    "blob_sha": "42669b10bad53d6f24a4c724dab45e8700c5aff4",
+    "blob_sha": "44bebd27b6e9c329e199dfebfa5951c6b353412d",
     "ecosystem": "go",
-    "bytes": 3336,
+    "bytes": 3497,
     "names": [
+     "github.com/The-Vibe-Company/quivr/plugins/audio-transcribe",
      "github.com/The-Vibe-Company/quivr/plugins/core-ingest",
      "github.com/The-Vibe-Company/quivr/plugins/core-retrieve",
      "github.com/The-Vibe-Company/quivr/plugins/image-metadata",
      "github.com/The-Vibe-Company/quivr/plugins/m365-mail",
+     "github.com/The-Vibe-Company/quivr/plugins/multimodal-embed",
      "github.com/The-Vibe-Company/quivr/plugins/newsroom-retrieve",
      "github.com/The-Vibe-Company/quivr/plugins/object-storage-archive",
      "github.com/The-Vibe-Company/quivr/plugins/object-storage-prefix",
      "github.com/The-Vibe-Company/quivr/plugins/rss",
-     "github.com/The-Vibe-Company/quivr/plugins/multimodal-embed",
      "github.com/The-Vibe-Company/quivr/plugins/x-list"
     ],
     "dev": [
@@ -5002,6 +5015,29 @@
     ]
    },
    {
+    "path": "plugins/audio-transcribe/go.mod",
+    "kind": "dep",
+    "blob_sha": "27554649b259af2354ded1f4d63f5b7bf62ad802",
+    "ecosystem": "go",
+    "bytes": 733,
+    "names": [
+     "github.com/The-Vibe-Company/quivr/sdks/go",
+     "golang.org/x/text"
+    ],
+    "dev": [
+     "github.com/cespare/xxhash/v2",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/santhosh-tekuri/jsonschema/v6",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/otel",
+     "go.opentelemetry.io/otel/log",
+     "go.opentelemetry.io/otel/metric",
+     "go.opentelemetry.io/otel/trace",
+     "gopkg.in/yaml.v3"
+    ]
+   },
+   {
     "path": "plugins/core-ingest/go.mod",
     "kind": "dep",
     "blob_sha": "1d04324799b5ecfb38ce9a054e9dbd3560920e53",
@@ -5050,7 +5086,7 @@
    {
     "path": "plugins/crossmodal-image/go.mod",
     "kind": "dep",
-    "blob_sha": "8ec91dd7d4c41f7f49a0cfa093033fdaf8aee925",
+    "blob_sha": "ba7988b50703f71eb563d9d2c6936e519ad43abf",
     "ecosystem": "go",
     "bytes": 740,
     "names": [
@@ -5096,7 +5132,7 @@
    {
     "path": "plugins/image-metadata/go.mod",
     "kind": "dep",
-    "blob_sha": "c4ae9206bef5fc38c71c75bb235304a7c7208489",
+    "blob_sha": "92fea2ead562e1c9664b69830853941e2df64fb4",
     "ecosystem": "go",
     "bytes": 747,
     "names": [
@@ -5131,7 +5167,7 @@
    {
     "path": "plugins/m365-mail/go.mod",
     "kind": "dep",
-    "blob_sha": "e24908f01a1ec85412339192a7bad05f2bc3b323",
+    "blob_sha": "f3072652305b0307e10d6a365c9d4d88c1b7804e",
     "ecosystem": "go",
     "bytes": 894,
     "names": [
@@ -5181,9 +5217,9 @@
    {
     "path": "plugins/newsml-g2/pyproject.toml",
     "kind": "dep",
-    "blob_sha": "00799789efa73d59564a73c07a8c8697300f2c7b",
+    "blob_sha": "c98fcb66b0a888d7e4cfac68b01b51211a32ca77",
     "ecosystem": "pyproject",
-    "bytes": 356,
+    "bytes": 358,
     "names": [
      "quivr-plugin-sdk",
      "defusedxml"
@@ -5215,7 +5251,7 @@
    {
     "path": "plugins/object-storage-archive/go.mod",
     "kind": "dep",
-    "blob_sha": "7946d4d54aa18a11a20c2e6f1f9b7a3f25d47fa7",
+    "blob_sha": "810e6f544b0d75413a47aa659480f54f23f55d6d",
     "ecosystem": "go",
     "bytes": 1521,
     "names": [
@@ -5250,7 +5286,7 @@
    {
     "path": "plugins/object-storage-prefix/go.mod",
     "kind": "dep",
-    "blob_sha": "d83c94674f43ebf93b36eeee320dda6621aebbe3",
+    "blob_sha": "36b065fc7e29a65c47c424ffc82545327e3dc376",
     "ecosystem": "go",
     "bytes": 1520,
     "names": [
@@ -5333,7 +5369,7 @@
    {
     "path": "plugins/x-list/go.mod",
     "kind": "dep",
-    "blob_sha": "3db47c7680e68d143f8d42195c75304f2b1353a1",
+    "blob_sha": "17ac8a355f132085572869275b42b34df7b2f3a8",
     "ecosystem": "go",
     "bytes": 865,
     "names": [
@@ -5404,7 +5440,7 @@
    {
     "path": "sdks/python/pyproject.toml",
     "kind": "dep",
-    "blob_sha": "a050e06d175bdc5834a654739e394aaa77c4671e",
+    "blob_sha": "e39e3fddc4381ebab300c427e972c9ad979a6bfe",
     "ecosystem": "pyproject",
     "bytes": 660,
     "names": [
@@ -5416,7 +5452,7 @@
    {
     "path": "tests/fakes/go.mod",
     "kind": "dep",
-    "blob_sha": "3b18e800c72831f534ac22f7c5ccb0c19b5aa5f7",
+    "blob_sha": "de22cd068f366cc619410ecf2c919417429165ce",
     "ecosystem": "go",
     "bytes": 569,
     "names": [
@@ -5451,7 +5487,7 @@
    {
     "path": "tools/cosign/go.mod",
     "kind": "dep",
-    "blob_sha": "1dc9d0a46b16341151f48124907b3b38feeed287",
+    "blob_sha": "bbcf9e6ade1526b6d39f4e5feeb52e9a3952ce1b",
     "ecosystem": "go",
     "bytes": 15419,
     "names": [
@@ -5583,7 +5619,7 @@
    {
     "path": "contracts/http/v0/checks/go.mod",
     "kind": "dep",
-    "blob_sha": "38e7afcbb99e7c59c2027c9275c1263906d08ec3",
+    "blob_sha": "6d0c24c39dd9c01b8f4cf1f34788b01f514cb1b0",
     "ecosystem": "go",
     "bytes": 308,
     "names": [
@@ -5667,10 +5703,10 @@
    {
     "path": "cmd/quivr-autoscaler/Dockerfile",
     "kind": "image",
-    "blob_sha": "00b466b99759c0b5d66c62076157c1ad2036cc68",
-    "bytes": 706,
+    "blob_sha": "ee9a979a18c51303b4d4b6e3b494568cd32e4040",
+    "bytes": 894,
     "images": [
-     "golang:1.27.4-bookworm@sha256:4fa7c968ba93f1635670522dbb01a2c78150443e1385746924566079f36570ea",
+     "golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f",
      "gcr.io/distroless/static-debian12:nonroot@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab"
     ]
    },
@@ -5686,8 +5722,8 @@
    {
     "path": ".github/workflows/demo-canary.yml",
     "kind": "ci",
-    "blob_sha": "9e3650c885a515040845ce3bf7283abca5c52720",
-    "bytes": 3451
+    "blob_sha": "27b4b6256ca0d7520939c9c08ba7d5c4090b0cbf",
+    "bytes": 4076
    },
    {
     "path": ".github/workflows/measure-upgrade.yml",
@@ -5698,8 +5734,8 @@
    {
     "path": ".github/workflows/release-images.yml",
     "kind": "ci",
-    "blob_sha": "4a97224c74db8333836b7a3e420fe479aadb5ddc",
-    "bytes": 10741,
+    "blob_sha": "91a6c914d0d0bd8ee0c3f9a71d2e63dcc0d8869a",
+    "bytes": 11574,
     "images": [
      "${{"
     ]
@@ -5713,11 +5749,8 @@
    {
     "path": ".github/workflows/security-nightly.yml",
     "kind": "ci",
-    "blob_sha": "ce27c653f3d582bee0195ec167239b7e7198e98f",
-    "bytes": 2884,
-    "images": [
-     "${{"
-    ]
+    "blob_sha": "b0cc176c370cf9061023d7b755afdbd042611d97",
+    "bytes": 5231
    },
    {
     "path": ".github/workflows/verify-metadata.yml",
@@ -5734,8 +5767,8 @@
    {
     "path": ".github/workflows/verify-single-machine.yml",
     "kind": "ci",
-    "blob_sha": "a228914606844a9de8cf7a4d4124a3273eb4f817",
-    "bytes": 4361,
+    "blob_sha": "5cc2ea77c3c929dc23d91ab07c9667ca6b5e32da",
+    "bytes": 7580,
     "images": [
      "registry:3.0.0@sha256:6c5666b861f3505b116bb9aa9b25175e71210414bd010d92035ff64018f9457e"
     ]
@@ -5743,8 +5776,8 @@
    {
     "path": ".github/workflows/verify.yml",
     "kind": "ci",
-    "blob_sha": "5520f620066ce27c3185464098d88f21d85597b6",
-    "bytes": 24401,
+    "blob_sha": "833ce82c64386c56902f3312cb01d6c26070bd04",
+    "bytes": 32039,
     "images": [
      "${{",
      "postgres:17.12-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7",
@@ -5765,19 +5798,26 @@
     "internal/adapters/postgres/activity.go",
     "internal/adapters/postgres/archive_acquisition_test.go",
     "internal/adapters/postgres/audit.go",
+    "internal/adapters/postgres/audit_perf_test.go",
     "internal/adapters/postgres/audit_test.go",
     "internal/adapters/postgres/backfill.go",
+    "internal/adapters/postgres/backfill_candidates_test.go",
     "internal/adapters/postgres/backfill_test.go",
     "internal/adapters/postgres/batch_test.go",
     "internal/adapters/postgres/bulk_load_bench_test.go",
+    "internal/adapters/postgres/catalog.go",
     "internal/adapters/postgres/catalog_access_test.go",
+    "internal/adapters/postgres/catalog_browse_bench_test.go",
+    "internal/adapters/postgres/catalog_modality_test.go",
     "internal/adapters/postgres/catalog_order_test.go",
+    "internal/adapters/postgres/catalog_routes_test.go",
     "internal/adapters/postgres/catalog_test.go",
     "internal/adapters/postgres/change_feed_starts_test.go",
     "internal/adapters/postgres/changes.go",
     "internal/adapters/postgres/changes_measurement_test.go",
     "internal/adapters/postgres/changes_test.go",
     "internal/adapters/postgres/compact_coverage.go",
+    "internal/adapters/postgres/compact_coverage_test.go",
     "internal/adapters/postgres/compact_embeddings.go",
     "internal/adapters/postgres/compact_embeddings_test.go",
     "internal/adapters/postgres/compact_receipts_test.go",
@@ -5802,25 +5842,35 @@
     "internal/adapters/postgres/corpus_create_test.go",
     "internal/adapters/postgres/corpus_lifecycle.go",
     "internal/adapters/postgres/corpus_lifecycle_test.go",
+    "internal/adapters/postgres/corpus_modalities.go",
+    "internal/adapters/postgres/corpus_modalities_test.go",
     "internal/adapters/postgres/corpus_record_observations.go",
     "internal/adapters/postgres/corpus_stats.go",
     "internal/adapters/postgres/corpus_stats_lifecycle_test.go",
+    "internal/adapters/postgres/corpus_stats_maintenance.go",
+    "internal/adapters/postgres/corpus_stats_maintenance_test.go",
     "internal/adapters/postgres/corpus_stats_test.go",
+    "internal/adapters/postgres/corpus_stats_upgrade_test.go",
     "internal/adapters/postgres/corrections_test.go",
+    "internal/adapters/postgres/database_fixture_test.go",
     "internal/adapters/postgres/default_generation_test.go",
     "internal/adapters/postgres/delivery.go",
     "internal/adapters/postgres/delivery_batch.go",
+    "internal/adapters/postgres/delivery_batch_perf_test.go",
     "internal/adapters/postgres/delivery_fixture_test.go",
     "internal/adapters/postgres/delivery_guard_test.go",
+    "internal/adapters/postgres/delivery_perf_test.go",
     "internal/adapters/postgres/delivery_retry_test.go",
     "internal/adapters/postgres/delivery_test.go",
     "internal/adapters/postgres/derivatives.go",
     "internal/adapters/postgres/derivatives_test.go",
+    "internal/adapters/postgres/dispatch_concurrency_test.go",
     "internal/adapters/postgres/dispatch_test.go",
     "internal/adapters/postgres/eligibility.go",
     "internal/adapters/postgres/eligibility_test.go",
     "internal/adapters/postgres/embeddings.go",
     "internal/adapters/postgres/embeddings_test.go",
+    "internal/adapters/postgres/enrichment_publication.go",
     "internal/adapters/postgres/enrichment_reason_test.go",
     "internal/adapters/postgres/evaluation.go",
     "internal/adapters/postgres/evaluation_batch.go",
@@ -5831,26 +5881,55 @@
     "internal/adapters/postgres/evaluation_test.go",
     "internal/adapters/postgres/evaluator_migration_test.go",
     "internal/adapters/postgres/export_test.go",
+    "internal/adapters/postgres/facet_http_bench_test.go",
+    "internal/adapters/postgres/facet_snapshot_counts.go",
+    "internal/adapters/postgres/facet_snapshot_merge_bench_test.go",
     "internal/adapters/postgres/facet_snapshots.go",
+    "internal/adapters/postgres/facet_snapshots_500m_perf_test.go",
+    "internal/adapters/postgres/facet_snapshots_cardinality_test.go",
+    "internal/adapters/postgres/facet_snapshots_sliced_test.go",
     "internal/adapters/postgres/facets.go",
     "internal/adapters/postgres/facets_merge_test.go",
     "internal/adapters/postgres/facets_sql_test.go",
     "internal/adapters/postgres/facets_test.go",
     "internal/adapters/postgres/first_revision.go",
+    "internal/adapters/postgres/first_revision_test.go",
+    "internal/adapters/postgres/generation_shards.go",
+    "internal/adapters/postgres/generation_shards_test.go",
     "internal/adapters/postgres/history_retention.go",
+    "internal/adapters/postgres/history_retention_perf_test.go",
     "internal/adapters/postgres/history_retention_test.go",
+    "internal/adapters/postgres/hybrid_lean_bench_test.go",
+    "internal/adapters/postgres/hydrate_replay_bench_test.go",
+    "internal/adapters/postgres/hydration_rows.go",
+    "internal/adapters/postgres/hydration_sql.go",
     "internal/adapters/postgres/indexes.go",
+    "internal/adapters/postgres/indexes_500m_perf_test.go",
+    "internal/adapters/postgres/indexes_test.go",
     "internal/adapters/postgres/ingestion_batch_commit_test.go",
     "internal/adapters/postgres/ingestion_batches.go",
+    "internal/adapters/postgres/ingestion_batches_bench_test.go",
+    "internal/adapters/postgres/ingestion_batches_perf_test.go",
+    "internal/adapters/postgres/ingestion_batches_test.go",
     "internal/adapters/postgres/ingestion_evaluation.go",
+    "internal/adapters/postgres/ingestion_evaluation_batch_test.go",
     "internal/adapters/postgres/ingestion_evaluation_test.go",
     "internal/adapters/postgres/ingestion_page_sweep.go",
     "internal/adapters/postgres/ingestion_pages.go",
     "internal/adapters/postgres/ingestion_pages_test.go",
     "internal/adapters/postgres/ingestion_pipeline.go",
+    "internal/adapters/postgres/ingestion_pipeline_reads.go",
+    "internal/adapters/postgres/ingestion_pipeline_test.go",
+    "internal/adapters/postgres/ingestion_pipeline_writes.go",
+    "internal/adapters/postgres/ingestion_preparation_batch.go",
+    "internal/adapters/postgres/ingestion_preparation_batch_test.go",
     "internal/adapters/postgres/ingestion_promotion.go",
     "internal/adapters/postgres/ingestion_promotion_test.go",
     "internal/adapters/postgres/ingestion_publication_batches.go",
+    "internal/adapters/postgres/ingestion_publication_batches_bench_test.go",
+    "internal/adapters/postgres/ingestion_publication_batches_test.go",
+    "internal/adapters/postgres/ingestion_stage_rtts_bench_test.go",
+    "internal/adapters/postgres/ingestion_work.go",
     "internal/adapters/postgres/item_generation_test.go",
     "internal/adapters/postgres/journal_concurrency_test.go",
     "internal/adapters/postgres/journal_mode_test.go",
@@ -5859,16 +5938,19 @@
     "internal/adapters/postgres/journal_publication_test.go",
     "internal/adapters/postgres/journal_retry.go",
     "internal/adapters/postgres/journal_round_trips_test.go",
+    "internal/adapters/postgres/lead_index_upgrade_test.go",
     "internal/adapters/postgres/lexical_enrichment.go",
     "internal/adapters/postgres/lexical_enrichment_test.go",
     "internal/adapters/postgres/main_test.go",
     "internal/adapters/postgres/match_batch.go",
+    "internal/adapters/postgres/match_batch_perf_test.go",
     "internal/adapters/postgres/match_groups_test.go",
     "internal/adapters/postgres/matches.go",
     "internal/adapters/postgres/metadata.go",
     "internal/adapters/postgres/metadata_catalog_index.go",
     "internal/adapters/postgres/metadata_catalog_index_test.go",
     "internal/adapters/postgres/metadata_catalog_sync.sql",
+    "internal/adapters/postgres/metadata_concurrency_test.go",
     "internal/adapters/postgres/metadata_filter_sync_test.go",
     "internal/adapters/postgres/metadata_test.go",
     "internal/adapters/postgres/migrate.go",
@@ -5890,6 +5972,8 @@
     "internal/adapters/postgres/parallel_queue.go",
     "internal/adapters/postgres/parallel_queue_test.go",
     "internal/adapters/postgres/parallel_requests_test.go",
+    "internal/adapters/postgres/persons_coverage.go",
+    "internal/adapters/postgres/persons_coverage_test.go",
     "internal/adapters/postgres/plugins.go",
     "internal/adapters/postgres/plugins_test.go",
     "internal/adapters/postgres/pool_metrics.go",
@@ -5898,67 +5982,16 @@
     "internal/adapters/postgres/prerequisites_test.go",
     "internal/adapters/postgres/preview.go",
     "internal/adapters/postgres/preview_test.go",
+    "internal/adapters/postgres/progress_queue_test.go",
+    "internal/adapters/postgres/projection_generation.go",
+    "internal/adapters/postgres/projection_generation_test.go",
+    "internal/adapters/postgres/projection_write.go",
     "internal/adapters/postgres/promote.go",
     "internal/adapters/postgres/promote_test.go",
+    "internal/adapters/postgres/prune_discovery_test.go",
     "internal/adapters/postgres/prune_test.go",
     "internal/adapters/postgres/pull_subscriptions_test.go",
-    "internal/adapters/postgres/purge.go",
-    "internal/adapters/postgres/purge_test.go",
-    "internal/adapters/postgres/quarantine.go",
-    "internal/adapters/postgres/quarantine_test.go",
-    "internal/adapters/postgres/queue_attempts.go",
-    "internal/adapters/postgres/queue_attempts_test.go",
-    "internal/adapters/postgres/queue_churn_test.go",
-    "internal/adapters/postgres/queue_maintenance.go",
-    "internal/adapters/postgres/queue_metric_observations.go",
-    "internal/adapters/postgres/queue_metric_totals.go",
-    "internal/adapters/postgres/queue_metrics_test.go",
-    "internal/adapters/postgres/queue_observations.go",
-    "internal/adapters/postgres/queue_operation_counts_test.go",
-    "internal/adapters/postgres/queue_operation_scopes.go",
-    "internal/adapters/postgres/queue_reconciliation_test.go",
-    "internal/adapters/postgres/queue_record_observations.go",
-    "internal/adapters/postgres/queue_scope_reconciliation.go",
-    "internal/adapters/postgres/queue_snapshot_refresh_test.go",
-    "internal/adapters/postgres/queue_snapshots.go",
-    "internal/adapters/postgres/queue_tracker_bench_test.go",
-    "internal/adapters/postgres/queue_work_test.go",
-    "internal/adapters/postgres/queue_write_observations.go",
-    "internal/adapters/postgres/queues.go",
-    "internal/adapters/postgres/queues_test.go",
-    "internal/adapters/postgres/rebuild.go",
-    "internal/adapters/postgres/rebuild_model_test.go",
-    "internal/adapters/postgres/rebuild_quarantine.go",
-    "internal/adapters/postgres/rebuild_test.go",
-    "internal/adapters/postgres/rebuild_validation.go",
-    "internal/adapters/postgres/receipts.go",
-    "internal/adapters/postgres/record_gone_test.go",
-    "internal/adapters/postgres/records.go",
-    "internal/adapters/postgres/relations_test.go",
-    "internal/adapters/postgres/retrieval_config_test.go",
-    "internal/adapters/postgres/routing_cleanup.go",
-    "internal/adapters/postgres/routing_cutover.go",
-    "internal/adapters/postgres/routing_delta.go",
-    "internal/adapters/postgres/routing_delta_test.go",
-    "internal/adapters/postgres/routing_lock_test.go",
-    "internal/adapters/postgres/routing_operations.go",
-    "internal/adapters/postgres/routing_operations_test.go",
-    "internal/adapters/postgres/routing_prepare.go",
-    "internal/adapters/postgres/routing_recovery.go",
-    "internal/adapters/postgres/routing_rollback_test.go",
-    "internal/adapters/postgres/routing_scan.go",
-    "internal/adapters/postgres/routing_settings.go",
-    "internal/adapters/postgres/routing_work_fences.go",
-    "internal/adapters/postgres/searchable.go",
-    "internal/adapters/postgres/searchable_hydrate_leads_test.go",
-    "internal/adapters/postgres/searchable_hydrate_test.go",
-    "internal/adapters/postgres/searchable_test.go",
-    "internal/adapters/postgres/segment_write_bench_test.go",
-    "internal/adapters/postgres/serving_projection.go",
-    "internal/adapters/postgres/space_descriptions.go",
-    "internal/adapters/postgres/space_descriptions_test.go",
-    "internal/adapters/postgres/spaces.go",
-    "internal/adapters/postgres/spaces_test.go"
+    "internal/adapters/postgres/purge.go"
    ]
   },
   "fail_count": 0
@@ -5969,15 +6002,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:37:57Z",
+  "collected_at": "2026-12-20T21:00:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 5989,
+  "pushed_at": "2026-12-16",
+  "stars": 6011,
   "tree": {
-   "sha": "181f4facf385266f20847bc483838ec66bcffd4b",
-   "etag": "W/\"2ffe0bb8bbd079476427237fbb907914277a741808ca3f9dcfefcf601656bde3\"",
+   "sha": "8164558ee863b87f77807469ea6eeafb20f2a6a5",
+   "etag": "W/\"061c9fa952ab6f3ab799b891b4a9ec9c3b7a05ccdee8a406796bdd6acbb1e9bb\"",
    "truncated": false,
-   "path_count": 901,
+   "path_count": 953,
    "matched": [
     "docker/Dockerfile",
     ".github/workflows/codeql.yml",
@@ -5990,22 +6023,22 @@
    {
     "path": "docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "6e69b16c73f63c277761bdcfbe43d5822c4aed1d",
-    "bytes": 5133,
+    "blob_sha": "d5f1d806d7d1e5c9b6bda2a8d14f2a7919a416d3",
+    "bytes": 5432,
     "images": [
-     "debian:13.7@sha256:9c6e381421d0f48d1b8133e573f33c185ee16cbf505eda9c4a8a4791b25ea8a6"
+     "debian:13.8@sha256:3cda3ca472ce45507a5109c6a3907093e24d9ae67d55954c9a07a45665dafba2"
     ]
    },
    {
     "path": ".github/workflows/codeql.yml",
     "kind": "ci",
-    "blob_sha": "7f6732aa3b94d44ae0fa74e4d647499b2c5673b5",
+    "blob_sha": "a49ec35c0109676ec964ae44d9300af3e72b6f4d",
     "bytes": 1307
    },
    {
     "path": ".github/workflows/docker.yml",
     "kind": "ci",
-    "blob_sha": "aeabeb22e7a9a06d29f95b97da7802335df4ced3",
+    "blob_sha": "1c4ffb0b550854f2b7b9ba34dca0a9c36f316dd9",
     "bytes": 7340
    },
    {
@@ -6017,7 +6050,7 @@
    {
     "path": ".github/workflows/release-sign.yml",
     "kind": "ci",
-    "blob_sha": "a1f7102189568516f724cbf315dbd462aedd333a",
+    "blob_sha": "0e6fd1aab382362a8e2e1691054e2e13eae82282",
     "bytes": 3268
    }
   ],
@@ -6025,13 +6058,15 @@
    "changelog": [],
    "readme_i18n": [],
    "docs_matrix": [],
-   "paths": [],
+   "paths": [
+    "roles/juice/filter_plugins/juice.py"
+   ],
    "matrix_urls": [
     "https://pigsty.io",
+    "https://doc.pigsty.io",
     "https://github.com/pgsty",
-    "https://pigsty.io/ext",
-    "https://pigsty.io/docs/piglet",
-    "https://demo.pigsty.io"
+    "https://pgsty.com",
+    "https://pgext.cloud"
    ]
   },
   "fail_count": 0
@@ -7712,19 +7747,21 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:17:48Z",
+  "collected_at": "2026-12-20T22:03:13Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-02",
-  "stars": 58,
+  "pushed_at": "2026-12-20",
+  "stars": 68,
   "tree": {
-   "sha": "aa031617e31903bd88faa9f390c7c7827bbfb267",
-   "etag": "W/\"f655784d4369efaee188fc7043a9bbc2dedc339c91cd1fadced7525840a89891\"",
+   "sha": "ecdfba80bf24d3d004d30306f2ed984b061d04d2",
+   "etag": "W/\"48588063c78f5f41c6e1cd1a18c2593561dfb779de421baa276a7552a2ec63c5\"",
    "truncated": false,
-   "path_count": 8718,
+   "path_count": 9026,
    "matched": [
     "package.json",
     "src-tauri/Cargo.toml",
+    "tools/react-doctor/package.json",
     "src-tauri/vendor/genai-0.7.1/Cargo.toml",
+    ".github/workflows/ci-runner-retry.yml",
     ".github/workflows/ci.yml",
     ".github/workflows/codeql.yml",
     ".github/workflows/download-stats.yml",
@@ -7743,9 +7780,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "1cde19929e22236b2b75cd6d094eef5be0129437",
+    "blob_sha": "d444e7225ac62165e99f2962275ced8543da2976",
     "ecosystem": "npm",
-    "bytes": 4218,
+    "bytes": 4383,
     "names": [
      "@codemirror/lang-json",
      "@openuidev/react-headless",
@@ -7832,9 +7869,9 @@
    {
     "path": "src-tauri/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "e77b9aea4fd7d731fa1f02094c43327b8b8711cc",
+    "blob_sha": "d050a0a77f84c60938216f40f3f12b670d6ba365",
     "ecosystem": "cargo",
-    "bytes": 12022,
+    "bytes": 12243,
     "names": [
      "tauri",
      "tauri-plugin-shell",
@@ -7921,6 +7958,16 @@
     ]
    },
    {
+    "path": "tools/react-doctor/package.json",
+    "kind": "dep",
+    "blob_sha": "ee9e9ab11e1b143ca433724868dd95a36be06898",
+    "ecosystem": "npm",
+    "bytes": 368,
+    "names": [
+     "react-doctor"
+    ]
+   },
+   {
     "path": "src-tauri/vendor/genai-0.7.1/Cargo.toml",
     "kind": "dep",
     "blob_sha": "dada1f7ac6a49a3f2b094a87442722a104880363",
@@ -7928,10 +7975,16 @@
     "bytes": 9840
    },
    {
+    "path": ".github/workflows/ci-runner-retry.yml",
+    "kind": "ci",
+    "blob_sha": "7e65555b24f94272b08f9de8b0406638e641d2e2",
+    "bytes": 4122
+   },
+   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "8bf02bbb52414838c0ac5bdc9c9541216f9b854a",
-    "bytes": 32440
+    "blob_sha": "83eaedd4686d3e277a63c19f244a93a4aea1219b",
+    "bytes": 40060
    },
    {
     "path": ".github/workflows/codeql.yml",
@@ -7954,20 +8007,20 @@
    {
     "path": ".github/workflows/install-smoke.yml",
     "kind": "ci",
-    "blob_sha": "f9c46ca22eb07f4318dc47cb2f7b9c051fda895d",
-    "bytes": 13995
+    "blob_sha": "a1c900bb0f7e966614ac5dd6933bf294dafd4005",
+    "bytes": 14935
    },
    {
     "path": ".github/workflows/lane-test.yml",
     "kind": "ci",
-    "blob_sha": "3689a6c310a13af6c3e969210ec270f0884a1b8c",
+    "blob_sha": "0b268088f7555847d3845f21565eae8835d663eb",
     "bytes": 2494
    },
    {
     "path": ".github/workflows/native-e2e-test-build.yml",
     "kind": "ci",
-    "blob_sha": "f9d6f76756a0ccb1b778d645bc034dceaa56b55e",
-    "bytes": 13697
+    "blob_sha": "005ebcb8cadca685e6904f26b7ec861af0e73e92",
+    "bytes": 13714
    },
    {
     "path": ".github/workflows/native-e2e.yml",
@@ -7984,14 +8037,14 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "a002f4e91a531118b12737e5c4055ff755d884a5",
-    "bytes": 49891
+    "blob_sha": "ad202e37052933de718a08919fb8d6d0e60f66f3",
+    "bytes": 52006
    },
    {
     "path": ".github/workflows/security.yml",
     "kind": "ci",
-    "blob_sha": "af9c664cf879c407f31c3274b71832293fae89d0",
-    "bytes": 8606
+    "blob_sha": "dec242fc84d086ecd30e968f8fbfea73782871ca",
+    "bytes": 8696
    },
    {
     "path": ".github/workflows/soak.yml",
@@ -10013,15 +10066,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:42:50Z",
+  "collected_at": "2026-12-20T22:04:59Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
-  "stars": 54,
+  "pushed_at": "2026-12-14",
+  "stars": 63,
   "tree": {
-   "sha": "b3fb958a277a210af107531fb8b636007c92fd92",
-   "etag": "W/\"86219e9c37cb6e3e813753e43cffad27a1833fcf9751a40749fe7bc19e9e9b6e\"",
+   "sha": "6fc4282059a74f42c7e78801133b2b5f8ce959fe",
+   "etag": "W/\"df41b485ce113ec3720a360bc89d0a7cc78099bacb2f9123effa5b7a579625e8\"",
    "truncated": false,
-   "path_count": 887,
+   "path_count": 890,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -10038,9 +10091,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "5f5144fdb01d2844c0b8a8305cc50c44440eef7b",
+    "blob_sha": "1d0e3fc22ba1553534989edb5015e20dd40b43ef",
     "ecosystem": "npm",
-    "bytes": 5235,
+    "bytes": 5205,
     "names": [
      "@anthropic-ai/bedrock-sdk",
      "@anthropic-ai/sdk",
@@ -10069,7 +10122,6 @@
      "@radix-ui/react-visually-hidden",
      "@tailwindcss/postcss",
      "@tanstack/react-query",
-     "@types/nodemailer",
      "bcryptjs",
      "better-auth",
      "bullmq",
@@ -13586,15 +13638,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-19T04:27:12Z",
+  "collected_at": "2026-12-20T21:39:30Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-17",
+  "pushed_at": "2026-12-16",
   "stars": 209,
   "tree": {
-   "sha": "62e56fea881305a5e6a648e1890b6518650e6aeb",
-   "etag": "W/\"5f7779b69563e92ee3583304b8bc5cdff522392733b22aaa8c81207dbc1e61bc\"",
+   "sha": "ef46ef057e8c640d7814223cf6f31c2c9631216f",
+   "etag": "W/\"5a3ee0bef78ef65611c4ec77ea5d29df24eca34c19eea599a1830ecc0d5472fb\"",
    "truncated": false,
-   "path_count": 717,
+   "path_count": 727,
    "matched": [
     "Snowflake.Data.Tests/Snowflake.Data.Tests.csproj",
     "Snowflake.Data/Snowflake.Data.csproj",
@@ -13642,7 +13694,7 @@
    {
     "path": "Snowflake.Data/Snowflake.Data.csproj",
     "kind": "dep",
-    "blob_sha": "46b19b67c421402d43237eb73bb93e2b6b981abe",
+    "blob_sha": "e1975ec8e35556811028ad8f5cb789cc98543c80",
     "ecosystem": "csproj",
     "bytes": 6682,
     "names": [
@@ -14760,6 +14812,625 @@
   ],
   "clues": {
    "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "PplCallMeSk-15/Grocery-Pos-Desktop": {
+  "fn": "PplCallMeSk-15/Grocery-Pos-Desktop",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:29:39Z",
+  "default_branch": "main",
+  "pushed_at": "2026-09-16",
+  "stars": 11,
+  "tree": {
+   "sha": "2d96705502f54ae299fafe4fceff841e474aa878",
+   "etag": "W/\"b2485fe7878daccedc4aef290d155e08859f0fbbf70d30c9aa267f32bdfd4d03\"",
+   "truncated": false,
+   "path_count": 64,
+   "matched": [
+    "package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "8cfb28a94203409e006dad7beb4afd1af30daaaa",
+    "ecosystem": "npm",
+    "bytes": 2283,
+    "names": [
+     "@google/genai",
+     "@tailwindcss/vite",
+     "@types/qrcode",
+     "@vitejs/plugin-react",
+     "@zxing/browser",
+     "@zxing/library",
+     "dotenv",
+     "express",
+     "html5-qrcode",
+     "jsbarcode",
+     "jspdf",
+     "lucide-react",
+     "motion",
+     "qrcode",
+     "react",
+     "react-dom",
+     "vite"
+    ],
+    "dev": [
+     "@types/express",
+     "@types/jsbarcode",
+     "@types/node",
+     "autoprefixer",
+     "electron",
+     "electron-builder",
+     "esbuild",
+     "tailwindcss",
+     "tsx",
+     "typescript",
+     "vite"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [
+    "electron/README_ELECTRON_WINDOWS_EXE.md"
+   ],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "djgoku/compilation-history": {
+  "fn": "djgoku/compilation-history",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:30:01Z",
+  "default_branch": "main",
+  "pushed_at": "2026-11-15",
+  "stars": 11,
+  "tree": {
+   "sha": "1b79c506872de004120f7d3f85da24c80a4e3b68",
+   "etag": "W/\"6ace6deff9332c68ead70d6ab01709b40d614b5c6a781b2d9f0c013ee5a65084\"",
+   "truncated": false,
+   "path_count": 25,
+   "matched": [
+    ".github/workflows/__lockfile__.yml",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": ".github/workflows/__lockfile__.yml",
+    "kind": "ci",
+    "blob_sha": "17fbf52bef8d81d7d4b660955de0a7190fdc89b5",
+    "bytes": 620
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "d83699eb205d6b4f07d9408710d38acc0f503486",
+    "bytes": 3536
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.org"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "hungga1711/workaio": {
+  "fn": "hungga1711/workaio",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:35:39Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-17",
+  "stars": 7,
+  "tree": {
+   "sha": "4cf2496353286ceedd20a7cbad7dc1ae000a6138",
+   "etag": "W/\"ce21f8671d4ab2ec572ecedffd2dae6d1cac61115996f554f15465d337ebfe7d\"",
+   "truncated": false,
+   "path_count": 1979,
+   "matched": [
+    "package.json",
+    "website/package.json",
+    "backend/server/package.json",
+    "frontend/desktop/package.json",
+    "frontend/web/package.json",
+    "tooling/tsconfig/package.json",
+    "backend/packages/contracts/package.json",
+    "backend/packages/service-kit/package.json",
+    "backend/packages/shared/package.json",
+    "backend/packages/testkit/package.json",
+    "frontend/desktop/src-tauri/Cargo.toml",
+    "infra/docker/Dockerfile",
+    ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/image.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/website.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "4e85e3fcefe1cd1cb4ddc008f60eb59f22bf83d4",
+    "ecosystem": "npm",
+    "bytes": 2372,
+    "dev": [
+     "@eslint/js",
+     "@types/node",
+     "@vercel/nft",
+     "esbuild",
+     "eslint",
+     "prettier",
+     "prettier-plugin-tailwindcss",
+     "tsx",
+     "typescript",
+     "typescript-eslint",
+     "vitest"
+    ]
+   },
+   {
+    "path": "website/package.json",
+    "kind": "dep",
+    "blob_sha": "8b63bfe48ac7738a9c08d8323cbe7b404804d4a2",
+    "ecosystem": "npm",
+    "bytes": 782,
+    "names": [
+     "fumadocs-core",
+     "fumadocs-mdx",
+     "fumadocs-ui",
+     "lucide-react",
+     "next",
+     "react",
+     "react-dom"
+    ],
+    "dev": [
+     "@tailwindcss/postcss",
+     "@types/mdx",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "postcss",
+     "serve",
+     "tailwindcss",
+     "typescript"
+    ]
+   },
+   {
+    "path": "backend/server/package.json",
+    "kind": "dep",
+    "blob_sha": "e0adbd45c0e92186575dd0d8c23460588ed0fa0d",
+    "ecosystem": "npm",
+    "bytes": 1787,
+    "names": [
+     "@anthropic-ai/sdk",
+     "@modelcontextprotocol/sdk",
+     "@nestjs/common",
+     "@nestjs/core",
+     "@nestjs/platform-express",
+     "@workspace/contracts",
+     "@workspace/service-kit",
+     "@workspace/shared",
+     "bcrypt",
+     "docx",
+     "express",
+     "jose",
+     "jszip",
+     "livekit-server-sdk",
+     "marked",
+     "pdfkit",
+     "pg",
+     "pptxgenjs",
+     "reflect-metadata",
+     "rxjs",
+     "sanitize-html",
+     "socket.io",
+     "unpdf",
+     "web-push",
+     "yjs",
+     "zod"
+    ],
+    "dev": [
+     "@types/bcrypt",
+     "@types/express",
+     "@types/pdfkit",
+     "@types/pg",
+     "@types/sanitize-html",
+     "@types/web-push",
+     "@workspace/testkit",
+     "@workspace/tsconfig",
+     "socket.io-client"
+    ]
+   },
+   {
+    "path": "frontend/desktop/package.json",
+    "kind": "dep",
+    "blob_sha": "d7eee6f4e55e49fb7d178412e4acba1ab45c4733",
+    "ecosystem": "npm",
+    "bytes": 283,
+    "dev": [
+     "@tauri-apps/cli"
+    ]
+   },
+   {
+    "path": "frontend/web/package.json",
+    "kind": "dep",
+    "blob_sha": "7b7527e750281343f1b67b4a85c42cde3ecb295b",
+    "ecosystem": "npm",
+    "bytes": 3080,
+    "names": [
+     "@assistant-ui/react",
+     "@dnd-kit/core",
+     "@dnd-kit/sortable",
+     "@excalidraw/excalidraw",
+     "@livekit/components-react",
+     "@tanstack/react-virtual",
+     "@tiptap/core",
+     "@tiptap/extension-collaboration",
+     "@tiptap/extension-collaboration-cursor",
+     "@tiptap/extension-highlight",
+     "@tiptap/extension-image",
+     "@tiptap/extension-link",
+     "@tiptap/extension-mention",
+     "@tiptap/extension-placeholder",
+     "@tiptap/extension-table",
+     "@tiptap/extension-table-cell",
+     "@tiptap/extension-table-header",
+     "@tiptap/extension-table-row",
+     "@tiptap/extension-task-item",
+     "@tiptap/extension-task-list",
+     "@tiptap/extension-underline",
+     "@tiptap/pm",
+     "@tiptap/react",
+     "@tiptap/starter-kit",
+     "@tiptap/suggestion",
+     "fflate",
+     "livekit-client",
+     "marked",
+     "motion",
+     "next",
+     "pg",
+     "qrcode",
+     "react",
+     "react-dom",
+     "server-only",
+     "socket.io-client",
+     "source-map-js",
+     "y-prosemirror",
+     "y-protocols",
+     "yjs"
+    ],
+    "dev": [
+     "@axe-core/playwright",
+     "@eslint/eslintrc",
+     "@next/bundle-analyzer",
+     "@playwright/test",
+     "@tailwindcss/postcss",
+     "@types/node",
+     "@types/pg",
+     "@types/qrcode",
+     "@types/react",
+     "@types/react-dom",
+     "eslint",
+     "eslint-config-next",
+     "playwright-core",
+     "postcss",
+     "tailwindcss",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
+    "path": "tooling/tsconfig/package.json",
+    "kind": "dep",
+    "blob_sha": "b5eb1da0475c9484b4b2f188bf02c769bc5615ee",
+    "ecosystem": "npm",
+    "bytes": 187
+   },
+   {
+    "path": "backend/packages/contracts/package.json",
+    "kind": "dep",
+    "blob_sha": "8f477635ef32f6db7e0765da168a3a3d7b704b12",
+    "ecosystem": "npm",
+    "bytes": 806,
+    "names": [
+     "zod",
+     "zod-to-json-schema"
+    ],
+    "dev": [
+     "@workspace/tsconfig"
+    ]
+   },
+   {
+    "path": "backend/packages/service-kit/package.json",
+    "kind": "dep",
+    "blob_sha": "8e1c5fe259675d9e0e8b1fa2de506430bd1bb0de",
+    "ecosystem": "npm",
+    "bytes": 1220,
+    "names": [
+     "@aws-sdk/client-s3",
+     "@aws-sdk/s3-request-presigner",
+     "@nestjs/common",
+     "@nestjs/core",
+     "@nestjs/platform-express",
+     "@workspace/contracts",
+     "@workspace/shared",
+     "jose",
+     "nodemailer",
+     "pg",
+     "pino",
+     "reflect-metadata",
+     "rxjs"
+    ],
+    "dev": [
+     "@types/express",
+     "@types/nodemailer",
+     "@types/pg",
+     "@workspace/tsconfig",
+     "express"
+    ]
+   },
+   {
+    "path": "backend/packages/shared/package.json",
+    "kind": "dep",
+    "blob_sha": "d59b2c55e27585e3f36d1d55ed93079ccc30132f",
+    "ecosystem": "npm",
+    "bytes": 746,
+    "names": [
+     "@workspace/contracts",
+     "pg",
+     "ulid"
+    ],
+    "dev": [
+     "@types/pg",
+     "@workspace/tsconfig"
+    ]
+   },
+   {
+    "path": "backend/packages/testkit/package.json",
+    "kind": "dep",
+    "blob_sha": "031e910a52a3bd39cd8875d247dce204498f38b3",
+    "ecosystem": "npm",
+    "bytes": 212
+   },
+   {
+    "path": "frontend/desktop/src-tauri/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "afa72425b97e7320c4bc8f34957dcd395898bc06",
+    "ecosystem": "cargo",
+    "bytes": 710,
+    "names": [
+     "tauri",
+     "tauri-plugin-deep-link",
+     "tauri-plugin-notification",
+     "tauri-plugin-opener",
+     "tauri-plugin-single-instance",
+     "tauri-plugin-window-state",
+     "serde",
+     "serde_json"
+    ],
+    "dev": [
+     "tauri-build"
+    ]
+   },
+   {
+    "path": "infra/docker/Dockerfile",
+    "kind": "image",
+    "blob_sha": "4ca6da58cf98a14a6790e744881ef5221e0d904d",
+    "bytes": 6201,
+    "images": [
+     "${BUILD_IMAGE}",
+     "${RUNTIME_IMAGE}"
+    ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "35c6c810aa7d2941e4ad884a483827b8b062a61b",
+    "bytes": 6680,
+    "images": [
+     "needs:"
+    ]
+   },
+   {
+    "path": ".github/workflows/codeql.yml",
+    "kind": "ci",
+    "blob_sha": "23e8dfc7fc9239af1ad8cf735b3887b53143ea5d",
+    "bytes": 800
+   },
+   {
+    "path": ".github/workflows/image.yml",
+    "kind": "ci",
+    "blob_sha": "34b7bf4482959308494436159c08bc6bc422737c",
+    "bytes": 6353,
+    "images": [
+     "runs-on:",
+     "${{"
+    ]
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "352e361705f28891ae9789c9d5cfcd2354ed6701",
+    "bytes": 3397,
+    "images": [
+     "needs:"
+    ]
+   },
+   {
+    "path": ".github/workflows/website.yml",
+    "kind": "ci",
+    "blob_sha": "11326b7c2987e5ed6bed2a4394aa085764c54ddb",
+    "bytes": 2042
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [
+    "README.es.md",
+    "README.vi.md",
+    "README.zh.md"
+   ],
+   "docs_matrix": [
+    "docs/adr/0001-database-per-service-rls.md",
+    "docs/adr/0015-single-database-schema-per-module.md"
+   ],
+   "paths": [
+    "backend/server/src/modules/work/task-sync/connectors.test.ts",
+    "backend/server/src/modules/work/task-sync/connectors/asana.ts",
+    "backend/server/src/modules/work/task-sync/connectors/clickup.ts",
+    "backend/server/src/modules/work/task-sync/connectors/index.ts",
+    "backend/server/src/modules/work/task-sync/connectors/jira.ts",
+    "backend/server/src/modules/work/task-sync/connectors/linear.ts"
+   ]
+  },
+  "fail_count": 0
+ },
+ "marco3079/sistema-mercado": {
+  "fn": "marco3079/sistema-mercado",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:46:11Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-07",
+  "stars": 3,
+  "tree": {
+   "sha": "63e9809bddd654039343ccead6ce667243a62f5e",
+   "etag": "W/\"47472edf26a9054c0aa13dab24ac6d33d4db9040fa0929a569631639ac3bf6ef\"",
+   "truncated": false,
+   "path_count": 459,
+   "matched": [
+    "client/package.json",
+    "server/package.json",
+    "docker-compose.yml",
+    "atualizador/Dockerfile",
+    "client/Dockerfile",
+    "server/Dockerfile",
+    ".github/workflows/testes.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "client/package.json",
+    "kind": "dep",
+    "blob_sha": "68cdd57a8332ea6c120b6201d5664569659345eb",
+    "ecosystem": "npm",
+    "bytes": 562,
+    "names": [
+     "qrcode",
+     "react",
+     "react-dom",
+     "react-router-dom"
+    ],
+    "dev": [
+     "@types/qrcode",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "typescript",
+     "vite"
+    ]
+   },
+   {
+    "path": "server/package.json",
+    "kind": "dep",
+    "blob_sha": "16dff5990d6eea731056a1268e3b8260784eb535",
+    "ecosystem": "npm",
+    "bytes": 936,
+    "names": [
+     "@prisma/client",
+     "@types/bcryptjs",
+     "@types/cors",
+     "@types/express",
+     "@types/jsonwebtoken",
+     "@types/node",
+     "@types/nodemailer",
+     "@types/web-push",
+     "bcryptjs",
+     "cors",
+     "express",
+     "jsonwebtoken",
+     "nodemailer",
+     "prisma",
+     "tsx",
+     "typescript",
+     "web-push",
+     "zod"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "c5209d24a34f56555ba8390360e91aebf3833308",
+    "bytes": 2085,
+    "images": [
+     "postgres:16-alpine"
+    ]
+   },
+   {
+    "path": "atualizador/Dockerfile",
+    "kind": "image",
+    "blob_sha": "f396960792f0449e8babe252e077d4cc5185a4e9",
+    "bytes": 237,
+    "images": [
+     "docker:28-cli"
+    ]
+   },
+   {
+    "path": "client/Dockerfile",
+    "kind": "image",
+    "blob_sha": "b61e6dfba788b1025154023eed19d9e926ae0256",
+    "bytes": 348,
+    "images": [
+     "node:26-slim",
+     "nginx:1.29-alpine"
+    ]
+   },
+   {
+    "path": "server/Dockerfile",
+    "kind": "image",
+    "blob_sha": "5b03096b10530aeb30037172d42bf8bd98127237",
+    "bytes": 339,
+    "images": [
+     "node:26-slim"
+    ]
+   },
+   {
+    "path": ".github/workflows/testes.yml",
+    "kind": "ci",
+    "blob_sha": "42ed4ea04b478990a3a54eb2c0eae1edf2a19150",
+    "bytes": 777
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": []

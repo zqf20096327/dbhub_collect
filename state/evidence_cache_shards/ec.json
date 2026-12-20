@@ -1335,15 +1335,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:30:48Z",
+  "collected_at": "2026-12-20T20:51:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 23326,
+  "pushed_at": "2026-12-20",
+  "stars": 27774,
   "tree": {
-   "sha": "95751de916636b00ea0ef36fd3658da82c8820f5",
-   "etag": "W/\"86d6bc38d9174d0b0d94294ef58143d06433270f6d06ca591265dfce6e0f7d6a\"",
+   "sha": "4206aa77642eb823dd0dcada40050191ffd403b6",
+   "etag": "W/\"affc9380700ddde9abdeeacc3ce2a2f1e6fc400ff06bc87eb374e2560dcc84c5\"",
    "truncated": false,
-   "path_count": 4071,
+   "path_count": 4376,
    "matched": [
     "dsh/package.json",
     "engine/Cargo.toml",
@@ -1370,6 +1370,9 @@
     "engine/crates/xerj-vector/Cargo.toml",
     "engine/crates/xerj-wasm/Cargo.toml",
     "engine/tests/es-compat-yaml/Cargo.toml",
+    "packaging/npm/xerj-cli/package.json",
+    "packaging/npm/xerj/package.json",
+    "packaging/pip/xerj-cli/pyproject.toml",
     "tools/benchmarks/batch-retrieval/requirements.txt",
     "engine/Dockerfile",
     "packaging/docker-mcp/Dockerfile",
@@ -1403,7 +1406,7 @@
    {
     "path": "engine/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "4feef8034a660426c0e7dcc4189921de3ecd8ec2",
+    "blob_sha": "12cc2fc4b60431401ca0518bd625184d1747d84b",
     "ecosystem": "cargo",
     "bytes": 11337
    },
@@ -1456,9 +1459,9 @@
    {
     "path": "engine/crates/xerj-ai/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "9880cde0aa766bea999c5c8589a3eb4c0dcdd65f",
+    "blob_sha": "69935ffeb3e0703cf14260ad3edf4e7fe8dd8f81",
     "ecosystem": "cargo",
-    "bytes": 3077,
+    "bytes": 4785,
     "names": [
      "xerj-common",
      "reqwest.workspace",
@@ -1472,6 +1475,7 @@
      "candle-core",
      "candle-nn",
      "candle-transformers",
+     "rayon",
      "tokenizers",
      "hf-hub",
      "ort",
@@ -1485,9 +1489,9 @@
    {
     "path": "engine/crates/xerj-api/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "982f97a3f7479862207be5cd10566c243f178dce",
+    "blob_sha": "38408ced6684b4beeb0024baea9a615ac51f6708",
     "ecosystem": "cargo",
-    "bytes": 3911,
+    "bytes": 4021,
     "names": [
      "xerj-common",
      "xerj-engine",
@@ -1519,7 +1523,8 @@
      "libc",
      "argon2",
      "rand",
-     "sha2"
+     "sha2",
+     "regex"
     ],
     "dev": [
      "tempfile",
@@ -1531,13 +1536,14 @@
    {
     "path": "engine/crates/xerj-autoindex/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "badf5ebdf735ff16f428c3e3e2473f45721c982a",
+    "blob_sha": "39a32b3fdcdc42140d5735e6bbc659e2ab310ac6",
     "ecosystem": "cargo",
-    "bytes": 11030,
+    "bytes": 11709,
     "names": [
      "xerj-common",
      "xerj-wasm",
      "xerj-ai",
+     "xerj-engine",
      "uuid.workspace",
      "anyhow.workspace",
      "serde.workspace",
@@ -1548,6 +1554,7 @@
      "toml.workspace",
      "walkdir",
      "ignore",
+     "globset",
      "encoding_rs",
      "unicode-width",
      "notify",
@@ -1559,6 +1566,7 @@
      "zstd.workspace",
      "fs2",
      "reqwest",
+     "xerj-sources",
      "sha2",
      "hmac",
      "ring.workspace",
@@ -1611,9 +1619,7 @@
      "serde_yaml",
      "rusqlite",
      "mail-parser",
-     "aws-sdk-s3",
-     "aws-smithy-http-client",
-     "tokio"
+     "aws-sdk-s3"
     ],
     "dev": [
      "base64",
@@ -1656,9 +1662,9 @@
    {
     "path": "engine/crates/xerj-common/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "cd26a9a32291cf4e3eb15d21a9e9f4d50b646c09",
+    "blob_sha": "94e8d7e1a6ea83ed7ea6fe3f71c94915aaca1ff4",
     "ecosystem": "cargo",
-    "bytes": 1643,
+    "bytes": 1980,
     "names": [
      "serde.workspace",
      "serde_json",
@@ -1675,7 +1681,10 @@
      "url",
      "sha2",
      "serde_json_canonicalizer",
-     "unicode-normalization"
+     "unicode-normalization",
+     "zstd.workspace",
+     "ring.workspace",
+     "tar"
     ],
     "dev": [
      "tempfile.workspace"
@@ -1744,9 +1753,9 @@
    {
     "path": "engine/crates/xerj-engine/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "8148d9806fadd66274edc9bf72ed805fe2679a8e",
+    "blob_sha": "ade0a302a1a5d547337484d344f5744571eec936",
     "ecosystem": "cargo",
-    "bytes": 4530,
+    "bytes": 4531,
     "names": [
      "xerj-common",
      "xerj-storage",
@@ -1780,6 +1789,7 @@
      "chrono-tz",
      "bytes",
      "regex",
+     "tempfile",
      "xxhash-rust",
      "rustc-hash",
      "tree-sitter",
@@ -1799,7 +1809,6 @@
     "dev": [
      "xerj-storage",
      "dashmap",
-     "tempfile",
      "tokio",
      "criterion",
      "tracing-subscriber"
@@ -1873,9 +1882,9 @@
    {
     "path": "engine/crates/xerj-logs/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "15d2e418dcae428731dad1d3ab287e1b8017eead",
+    "blob_sha": "78931aab5afeb688e868c813e0ec1c6a039295c5",
     "ecosystem": "cargo",
-    "bytes": 593,
+    "bytes": 748,
     "names": [
      "xerj-common",
      "xerj-compress",
@@ -1887,7 +1896,9 @@
      "tracing.workspace",
      "thiserror.workspace",
      "anyhow.workspace",
-     "rayon.workspace"
+     "rayon.workspace",
+     "xxhash-rust.workspace",
+     "crc32fast.workspace"
     ],
     "dev": [
      "tempfile.workspace"
@@ -1896,11 +1907,13 @@
    {
     "path": "engine/crates/xerj-mcp/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "95e19c8949ef9b6f233353a9cda9ce19649f60d2",
+    "blob_sha": "63a822220235660bc9706756aaa8b23f4a4574db",
     "ecosystem": "cargo",
-    "bytes": 3800,
+    "bytes": 4171,
     "names": [
      "tokio",
+     "chrono",
+     "futures-util",
      "reqwest",
      "hyper-util",
      "http",
@@ -1908,7 +1921,6 @@
      "anyhow",
      "xerj-common",
      "xerj-rerank",
-     "unicode-segmentation",
      "xerj-hub",
      "xerj-autoindex",
      "axum.workspace"
@@ -1916,7 +1928,8 @@
     "dev": [
      "tempfile",
      "xerj-api",
-     "xerj-engine"
+     "xerj-engine",
+     "unicode-segmentation"
     ]
    },
    {
@@ -1965,9 +1978,9 @@
    {
     "path": "engine/crates/xerj-server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "ca1123df39a7ed8bec138a18fd6255dadb8a1401",
+    "blob_sha": "598cb408cad7b47ee2585a2976ca51265e225343",
     "ecosystem": "cargo",
-    "bytes": 6286,
+    "bytes": 6378,
     "names": [
      "xerj-common",
      "xerj-engine",
@@ -2042,9 +2055,9 @@
    {
     "path": "engine/crates/xerj-storage/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "205cff00e13ca0e61ff1c2f6e21dee4bd7d8a170",
+    "blob_sha": "4111fc04e4228de9ab9beb130512fdaadb80568d",
     "ecosystem": "cargo",
-    "bytes": 2459,
+    "bytes": 2773,
     "names": [
      "xerj-common",
      "xerj-ai",
@@ -2075,7 +2088,15 @@
      "tempfile",
      "async-trait",
      "aws-sdk-s3",
-     "aws-smithy-http-client"
+     "aws-smithy-http-client",
+     "reqwest",
+     "hmac",
+     "sha1",
+     "md-5",
+     "base64",
+     "quick-xml",
+     "httpdate",
+     "chrono"
     ],
     "dev": [
      "tokio",
@@ -2146,6 +2167,27 @@
     ]
    },
    {
+    "path": "packaging/npm/xerj-cli/package.json",
+    "kind": "dep",
+    "blob_sha": "83c585ea47053e000ba1a895754d0926b1343911",
+    "ecosystem": "npm",
+    "bytes": 876
+   },
+   {
+    "path": "packaging/npm/xerj/package.json",
+    "kind": "dep",
+    "blob_sha": "befc48d4efd9037d9a56a8cf55523868495a24ee",
+    "ecosystem": "npm",
+    "bytes": 726
+   },
+   {
+    "path": "packaging/pip/xerj-cli/pyproject.toml",
+    "kind": "dep",
+    "blob_sha": "9d699df68d638d16ed2a060b489c9ce5c11cc15a",
+    "ecosystem": "pyproject",
+    "bytes": 1136
+   },
+   {
     "path": "tools/benchmarks/batch-retrieval/requirements.txt",
     "kind": "dep",
     "blob_sha": "f4432a2a77c349a7fbc15d96385729ba93e2ecd3",
@@ -2168,7 +2210,7 @@
    {
     "path": "packaging/docker-mcp/Dockerfile",
     "kind": "image",
-    "blob_sha": "9277feecb0f3eead4b35ed0500d92e61394b5e9d",
+    "blob_sha": "ab3439be0e16ccfb50c2a82287ca79242723a9c1",
     "bytes": 2024,
     "images": [
      "alpine:3.20"
@@ -2252,8 +2294,8 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "4ca77c7806ad30b11ba2dc5fccb3823b37dbd124",
-    "bytes": 19846
+    "blob_sha": "b724035fe9857fb4979f195d2ac034a56a2dfd12",
+    "bytes": 21267
    },
    {
     "path": ".github/workflows/seo.yml",
@@ -2331,13 +2373,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-30T20:18:59Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T21:21:08Z",
   "default_branch": "master",
-  "pushed_at": "2024-06-27",
-  "stars": 664,
+  "pushed_at": "2026-12-04",
+  "stars": 674,
   "tree": {
-   "sha": "7875602513fa745b19df8c03f4d31c00b61be6d4",
-   "etag": "W/\"1a3d00320911ca0c1bc7068897abb22db596d841f8445a6de0baa14d6586ad54\"",
+   "sha": "b65a3426bb806caca1f2d410f0004e33f555986c",
+   "etag": "W/\"fa4c772a7aada87288148365827f2b96aaafca0a554020fc6e1bd330469adc73\"",
    "truncated": false,
    "path_count": 28,
    "matched": [
@@ -2373,8 +2416,8 @@
    {
     "path": ".github/workflows/test.yml",
     "kind": "ci",
-    "blob_sha": "1be150838ca9520fac00c909b45b1f214c79735d",
-    "bytes": 1860,
+    "blob_sha": "bc4277ecedbca95bcaf106cd3687cc4717bdb3c7",
+    "bytes": 1881,
     "images": [
      "mysql",
      "postgres"
@@ -2400,13 +2443,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:52:13Z",
+  "collected_at": "2026-12-20T21:21:31Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
-  "stars": 655,
+  "pushed_at": "2026-12-15",
+  "stars": 654,
   "tree": {
    "sha": "26bbbae0a8cfbd50a28e226970737d5cd9d5fd62",
-   "etag": "W/\"3cc45d90baf31c5781d7cc0232565e0323a7a671348d72d783ac73da34506bb2\"",
+   "etag": "W/\"5789af09b5af3680d3ab0bf41f1d56c579bbb779fa3922b75e36cc9d78f859b0\"",
    "truncated": false,
    "path_count": 804,
    "matched": [
@@ -3420,13 +3463,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-26T10:39:26Z",
+  "collected_at": "2026-12-20T22:01:21Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-25",
+  "pushed_at": "2026-12-14",
   "stars": 73,
   "tree": {
    "sha": "2e22df00b90ffe216214b7bf4128fe2b41951371",
-   "etag": "W/\"b919465b0f57c719f53d8899089b9ff6aa7c6292e1700d0ba3f2ebddf53d4c8d\"",
+   "etag": "W/\"afd5568a34a95b406bc01fd355e14bfc5f271456f1b6971bda4d0928119520e9\"",
    "truncated": false,
    "path_count": 263,
    "matched": [
@@ -6124,13 +6167,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-20T19:05:26Z",
+  "collected_at": "2026-12-20T21:04:37Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-19",
-  "stars": 3481,
+  "pushed_at": "2026-12-09",
+  "stars": 3482,
   "tree": {
    "sha": "08ae72395ffd0670841bde3a4c13fba5c38ba331",
-   "etag": "W/\"8a802f1c03ad84eb12d7881a291a21e88e63cd94817683ae579e2ceee44a19f5\"",
+   "etag": "W/\"52cc75b4e6e3f22649364b323ced4d4ad64afa4ca92a4a3a65850ffd2f07c0c8\"",
    "truncated": false,
    "path_count": 41,
    "matched": [
@@ -6275,13 +6318,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-25T03:28:04Z",
+  "collected_at": "2026-12-20T21:17:09Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-24",
-  "stars": 980,
+  "pushed_at": "2026-12-19",
+  "stars": 978,
   "tree": {
    "sha": "a446e614f008a00482b49e07949fd3704dc661e4",
-   "etag": "W/\"0245766055e32eb9bd049c2df79282ca4023f637a81887824a419800aad09195\"",
+   "etag": "W/\"40c9a88274a60d46b559d735b7cf77fa2c8f89f3683cc88c8ca037239e2334dd\"",
    "truncated": false,
    "path_count": 192,
    "matched": [
@@ -6431,13 +6474,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:15:18Z",
+  "collected_at": "2026-12-20T21:23:05Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-28",
-  "stars": 600,
+  "pushed_at": "2026-12-07",
+  "stars": 602,
   "tree": {
-   "sha": "0eb0368f67fe843e147e89a2db950b581e3e88c3",
-   "etag": "W/\"99096458557b305ddee8a425c90bc34375432269dd8647b51e3fbabeda1a6f1a\"",
+   "sha": "6333f699207cbe2a5cf194e62ef6c12f879f3c59",
+   "etag": "W/\"c82bf6681d92c72409d705bf2d16dce514e70180388959f09c1f7b455cced581\"",
    "truncated": false,
    "path_count": 318,
    "matched": [
@@ -6558,13 +6601,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:20:41Z",
+  "collected_at": "2026-12-20T21:24:00Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-30",
-  "stars": 551,
+  "pushed_at": "2026-12-18",
+  "stars": 552,
   "tree": {
-   "sha": "c03eefe5fcfe59c4a5b564676be3ffb33e191e5d",
-   "etag": "W/\"5e3097b35b1bafd079921d7ea2f62a3ea2af8a01d3572b1853f002bcd971b40d\"",
+   "sha": "df1856ec5cf5fc8672a5793e751e943fa49b3b47",
+   "etag": "W/\"70086ac202730d0d88741c7d7d791fa03648e5e74d6c21b2e2aa5c54a2dbd1e4\"",
    "truncated": false,
    "path_count": 227,
    "matched": [
@@ -6630,15 +6673,16 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T03:59:12Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T21:32:57Z",
   "default_branch": "master",
-  "pushed_at": "2025-09-05",
-  "stars": 320,
+  "pushed_at": "2026-12-05",
+  "stars": 321,
   "tree": {
-   "sha": "a3115408f6797db08d162b1445e1d536dd9f5415",
-   "etag": "W/\"2ac8807f8346dc1e05ad75d39b17e709835de198ebbd78132e3e7241b80b5365\"",
+   "sha": "30d233fa152b9f0ba82373c5d8a2a00dfd762f25",
+   "etag": "W/\"c065d73cf6a49244bbbbe3dd2d807a7c75ad38c161ebf0467781904ae62a0453\"",
    "truncated": false,
-   "path_count": 418,
+   "path_count": 419,
    "matched": []
   },
   "files": [],
@@ -7750,13 +7794,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T05:53:58Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T22:05:36Z",
   "default_branch": "main",
-  "pushed_at": "2026-10-01",
+  "pushed_at": "2026-12-20",
   "stars": 61,
   "tree": {
-   "sha": "5fdc990efa9d094e13a0e13b28faa8c604be6cde",
-   "etag": "W/\"01611334ae7e165191820f8f0bb949f2bb2aff9f7377a206f328a1d7613e7917\"",
+   "sha": "e2943dd074780d0d6b659f2bbfa095749ccc3d9e",
+   "etag": "W/\"4f4b07081b3289082a4ce7ad671808d5778deda9162ec0ff5316bd3903ea136f\"",
    "truncated": false,
    "path_count": 56,
    "matched": [
@@ -18499,6 +18544,1105 @@
   "tree": {},
   "files": [],
   "clues": {},
+  "fail_count": 0
+ },
+ "TkTech/pgeye": {
+  "fn": "TkTech/pgeye",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:23:51Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-10",
+  "stars": 28,
+  "tree": {
+   "sha": "3af9009f7543bd4ca63df5a7c0e8c081b32b616a",
+   "etag": "W/\"bc59405cf641fd529be8b2ddbcb278d59bfe4f0c60d917649e167134ca3889cc\"",
+   "truncated": false,
+   "path_count": 949,
+   "matched": [
+    "pyproject.toml",
+    "agent/Cargo.toml",
+    "frontend/package.json",
+    "agent/crates/pgeye-agent/Cargo.toml",
+    "Dockerfile",
+    "docker-compose.screenshots.yml",
+    "docker-compose.test.yml",
+    "docker-compose.yml",
+    "agent/Dockerfile.aarch64-musl",
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "pyproject.toml",
+    "kind": "dep",
+    "blob_sha": "1c1165cf0fee0852222cd06c3c7f93ee47725aed",
+    "ecosystem": "pyproject",
+    "bytes": 2123,
+    "names": [
+     "django",
+     "psycopg",
+     "uvicorn",
+     "chancy",
+     "argon2-cffi",
+     "python-dotenv",
+     "pydantic",
+     "whitenoise",
+     "protobuf",
+     "croniter",
+     "django-ninja",
+     "zstandard",
+     "pydantic-settings",
+     "django-allauth",
+     "stripe",
+     "dnspython",
+     "httpx",
+     "sentry-sdk",
+     "django-ratelimit",
+     "redis",
+     "django-stubs-ext",
+     "pgwhatif"
+    ]
+   },
+   {
+    "path": "agent/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "8ca37b16521b9ae8354613acb10e089b6c3ba908",
+    "ecosystem": "cargo",
+    "bytes": 912
+   },
+   {
+    "path": "frontend/package.json",
+    "kind": "dep",
+    "blob_sha": "ee15c7757400da3885490b7bb79cd1b6febd2275",
+    "ecosystem": "npm",
+    "bytes": 1981,
+    "names": [
+     "@codemirror/autocomplete",
+     "@codemirror/commands",
+     "@codemirror/lang-sql",
+     "@codemirror/language",
+     "@codemirror/legacy-modes",
+     "@codemirror/state",
+     "@codemirror/view",
+     "@floating-ui/react",
+     "@lezer/highlight",
+     "@sentry/react",
+     "@tanstack/react-query",
+     "bootstrap",
+     "i18next",
+     "i18next-browser-languagedetector",
+     "lucide-react",
+     "pgwhatif",
+     "qrcode.react",
+     "react",
+     "react-dom",
+     "react-i18next",
+     "react-router-dom",
+     "recharts",
+     "uplot"
+    ],
+    "dev": [
+     "@eslint/js",
+     "@faker-js/faker",
+     "@types/debug",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "eslint",
+     "eslint-plugin-react-hooks",
+     "eslint-plugin-react-refresh",
+     "globals",
+     "i18next-cli",
+     "orval",
+     "sass",
+     "typescript",
+     "typescript-eslint",
+     "vite"
+    ]
+   },
+   {
+    "path": "agent/crates/pgeye-agent/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "9fc5c6e8ffe58eac2d144f5bf0a0f8fe7f8af9bc",
+    "ecosystem": "cargo",
+    "bytes": 998,
+    "names": [
+     "anyhow.workspace",
+     "async-trait",
+     "clap.workspace",
+     "deadpool-postgres",
+     "percent-encoding",
+     "pg_query",
+     "rustls",
+     "tokio-postgres-rustls",
+     "webpki-roots",
+     "prost.workspace",
+     "rand.workspace",
+     "reqwest.workspace",
+     "zstd",
+     "serde.workspace",
+     "serde_json.workspace",
+     "thiserror.workspace",
+     "tokio.workspace",
+     "tokio-postgres.workspace",
+     "toml.workspace",
+     "tracing.workspace",
+     "tracing-subscriber.workspace",
+     "uuid.workspace"
+    ],
+    "dev": [
+     "prost-build.workspace"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "a0ac3646b8b4823865975d1a0aecaaa59ee6da17",
+    "bytes": 1850,
+    "images": [
+     "node:22-alpine",
+     "python:3.12-slim",
+     "application"
+    ]
+   },
+   {
+    "path": "docker-compose.screenshots.yml",
+    "kind": "image",
+    "blob_sha": "d2e8cf4d9ae0f17744081f61bf805889d1ae3774",
+    "bytes": 537,
+    "images": [
+     "pgeye-screenshots-backend"
+    ]
+   },
+   {
+    "path": "docker-compose.test.yml",
+    "kind": "image",
+    "blob_sha": "35d6bf6de905116097365f9cd53f13dc8ac458a5",
+    "bytes": 589
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "8bec1e827702b30f1b43ff905b7ee9c863e56ea1",
+    "bytes": 3538,
+    "images": [
+     "docker.io/library/redis:8-alpine@sha256:5af80107c1eeecb484a2269b80a26d12bfa6521787da4663bd9f19f60a163483",
+     "timescale/timescaledb:latest-pg18",
+     "edoburu/pgbouncer:v1.26.1-p0"
+    ]
+   },
+   {
+    "path": "agent/Dockerfile.aarch64-musl",
+    "kind": "image",
+    "blob_sha": "5ed553b9c6e3701e3ca43088576136076b88f144",
+    "bytes": 872,
+    "images": [
+     "debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"
+    ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "b87ff1b56d2c2e10540d74c1b9dbef3995693e73",
+    "bytes": 18896
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "11ba02c06a48804b3366c40f1e3618692cba09ac",
+    "bytes": 3018
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "huanweide/storyloom-ai": {
+  "fn": "huanweide/storyloom-ai",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:27:41Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-12",
+  "stars": 14,
+  "tree": {
+   "sha": "b6bc020c37cf9578ad49c1aa04c629b082efd5b8",
+   "etag": "W/\"3ee5aa4c2b2d0c326a771a1e201152126835a19ee19fecfd391eb986c36e9cca\"",
+   "truncated": false,
+   "path_count": 1483,
+   "matched": [
+    "package.json",
+    "agent-forge/package.json",
+    ".github/workflows/check-no-ai-coauthor.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/pages.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/version-check.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "d2b4fd3ce1412facadddc999579ad3da99eac108",
+    "ecosystem": "npm",
+    "bytes": 2845,
+    "names": [
+     "@base-ui/react",
+     "@libsql/client",
+     "@prisma/adapter-better-sqlite3",
+     "@prisma/adapter-libsql",
+     "@prisma/client",
+     "@types/three",
+     "better-sqlite3",
+     "class-variance-authority",
+     "clsx",
+     "electron-updater",
+     "gpt-tokenizer",
+     "jszip",
+     "lucide-react",
+     "next",
+     "prisma",
+     "react",
+     "react-dom",
+     "react-markdown",
+     "rehype-raw",
+     "remark-gfm",
+     "shadcn",
+     "tailwind-merge",
+     "three",
+     "tw-animate-css",
+     "zustand"
+    ],
+    "dev": [
+     "@tailwindcss/postcss",
+     "@testing-library/jest-dom",
+     "@testing-library/react",
+     "@types/better-sqlite3",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@types/uuid",
+     "@vitest/coverage-v8",
+     "electron-builder",
+     "eslint",
+     "eslint-config-next",
+     "jsdom",
+     "tailwindcss",
+     "tsx",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
+    "path": "agent-forge/package.json",
+    "kind": "dep",
+    "blob_sha": "15ec771e35bf43fead7738ce1723593c5d098838",
+    "ecosystem": "npm",
+    "bytes": 233
+   },
+   {
+    "path": ".github/workflows/check-no-ai-coauthor.yml",
+    "kind": "ci",
+    "blob_sha": "2af847b3aad84b20d74e2cf20511cb315b759d62",
+    "bytes": 2222
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "c05adc1323b267840b0df2ec58b9435a701b097d",
+    "bytes": 2735
+   },
+   {
+    "path": ".github/workflows/pages.yml",
+    "kind": "ci",
+    "blob_sha": "1099f16221c551c09a7ad6490beb0098d5077018",
+    "bytes": 1865
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "dce5d48c5bcf5680b3b91dcec4998d2d3a5cff56",
+    "bytes": 5972
+   },
+   {
+    "path": ".github/workflows/version-check.yml",
+    "kind": "ci",
+    "blob_sha": "5022139f9379067e4f5e95ef5da7ccc778ad9ef6",
+    "bytes": 3923
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md",
+    "docs/site/screenshots/changelog.png"
+   ],
+   "readme_i18n": [
+    "README_EN.md"
+   ],
+   "docs_matrix": [],
+   "paths": [
+    "docs/plugin-api-draft.md",
+    "src/lib/prisma-adapter.test.ts",
+    "src/components/home/tilt-driver.test.ts",
+    "src/components/home/tilt-driver.ts"
+   ]
+  },
+  "fail_count": 0
+ },
+ "luo0629/agent-history-mcp": {
+  "fn": "luo0629/agent-history-mcp",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:27:42Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-19",
+  "stars": 14,
+  "tree": {
+   "sha": "12b0c0b948fee099008e5bd802d06d0430908f55",
+   "etag": "W/\"4e07f11643bdb1b44a1696be74c8192b2f1d69996cddb16ac35e1247bc805267\"",
+   "truncated": false,
+   "path_count": 72,
+   "matched": [
+    "package.json",
+    ".github/workflows/publish.yml",
+    ".github/workflows/update-downloads-chart.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "4a75c1f8e8d7c877870fcf60c94f75126658c22a",
+    "ecosystem": "npm",
+    "bytes": 1573,
+    "names": [
+     "@modelcontextprotocol/sdk",
+     "fzstd",
+     "zod"
+    ],
+    "dev": [
+     "@types/node",
+     "tsx",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
+    "path": ".github/workflows/publish.yml",
+    "kind": "ci",
+    "blob_sha": "002dbffcde84559415c1860a69624d766ba77d52",
+    "bytes": 2348
+   },
+   {
+    "path": ".github/workflows/update-downloads-chart.yml",
+    "kind": "ci",
+    "blob_sha": "fe1dfdb204a7188e7e00c38a0e64988869f87146",
+    "bytes": 2069
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [
+    "README.en.md"
+   ],
+   "docs_matrix": [
+    "docs/supported-agents.md"
+   ],
+   "paths": [
+    "src/adapters/archetypes/sqlite-readonly.ts",
+    "tests/adapters.test.ts",
+    "src/adapters/base.ts",
+    "src/adapters/agents/aider.ts",
+    "src/adapters/agents/antigravity.ts",
+    "src/adapters/agents/augment.ts",
+    "src/adapters/agents/claude.ts",
+    "src/adapters/agents/cline.ts",
+    "src/adapters/agents/codex.ts",
+    "src/adapters/agents/copilot-cli.ts",
+    "src/adapters/agents/cursor.ts",
+    "src/adapters/agents/deepseek-harness.ts",
+    "src/adapters/agents/gemini.ts",
+    "src/adapters/agents/kiro.ts",
+    "src/adapters/agents/opencode.ts",
+    "src/adapters/agents/pi.ts",
+    "src/adapters/agents/qoder.ts",
+    "src/adapters/agents/universal-import.ts",
+    "src/adapters/agents/vscode-copilot.ts",
+    "src/adapters/agents/windsurf.ts",
+    "src/adapters/archetypes/dialog-log.ts",
+    "src/adapters/archetypes/json-document.ts",
+    "src/adapters/archetypes/jsonl-stream.ts",
+    "src/adapters/archetypes/markdown-chat.ts"
+   ]
+  },
+  "fail_count": 0
+ },
+ "Mrhudson69/openv360": {
+  "fn": "Mrhudson69/openv360",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:39:13Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-14",
+  "stars": 4,
+  "tree": {
+   "sha": "6530a74a37333135c64e87fe4a6102fc379de003",
+   "etag": "W/\"167303b8492d89693c7c37f1105c0a90d5b6622ee6e581d354349821c1963b1e\"",
+   "truncated": false,
+   "path_count": 187,
+   "matched": [
+    "agent/package.json",
+    "dashboard/package.json",
+    "server/package.json",
+    "agent/src-tauri/Cargo.toml",
+    "Dockerfile",
+    "docker-compose.yml",
+    "agent/ci/Dockerfile.demo",
+    "agent/ci/Dockerfile.e2e",
+    "agent/ci/Dockerfile.ubuntu",
+    ".github/workflows/ci.yml",
+    ".github/workflows/release.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "agent/package.json",
+    "kind": "dep",
+    "blob_sha": "a7e4f0c7d5473c2eb66b85f75a520d0b00b064ba",
+    "ecosystem": "npm",
+    "bytes": 221,
+    "dev": [
+     "@tauri-apps/cli"
+    ]
+   },
+   {
+    "path": "dashboard/package.json",
+    "kind": "dep",
+    "blob_sha": "de4989444ae90c8039747aff66a80cae00b65598",
+    "ecosystem": "npm",
+    "bytes": 691,
+    "names": [
+     "@fontsource-variable/jetbrains-mono",
+     "@fontsource-variable/plus-jakarta-sans",
+     "react",
+     "react-dom"
+    ],
+    "dev": [
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "typescript",
+     "vite"
+    ]
+   },
+   {
+    "path": "server/package.json",
+    "kind": "dep",
+    "blob_sha": "00660a5c9ccf2fa9ba4e583e3e20c3c81bedd2bb",
+    "ecosystem": "npm",
+    "bytes": 770,
+    "names": [
+     "@fastify/cors",
+     "@fastify/multipart",
+     "@fastify/static",
+     "fastify",
+     "nodemailer",
+     "pg"
+    ],
+    "dev": [
+     "@types/node",
+     "@types/nodemailer",
+     "@types/pg",
+     "tsx",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
+    "path": "agent/src-tauri/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "8fe7135598d93a9835eddc27e49af853e295b7f4",
+    "ecosystem": "cargo",
+    "bytes": 2477,
+    "names": [
+     "active-win-pos-rs",
+     "anyhow",
+     "chrono",
+     "gethostname",
+     "hex",
+     "image",
+     "log",
+     "semver",
+     "sha2",
+     "os_info",
+     "reqwest",
+     "rusqlite",
+     "serde",
+     "serde_json",
+     "tauri",
+     "tauri-plugin-autostart",
+     "tauri-plugin-log",
+     "tauri-plugin-single-instance",
+     "tokio",
+     "uuid"
+    ],
+    "dev": [
+     "tauri-build"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "265205474dc9bee75ac8842c3e30eda9865ea0c3",
+    "bytes": 1471,
+    "images": [
+     "node:26-slim"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "685d15aad640d0f0fdb124088f3b098b5438a0a8",
+    "bytes": 1076,
+    "images": [
+     "postgres:17",
+     "worklens-server:latest"
+    ]
+   },
+   {
+    "path": "agent/ci/Dockerfile.demo",
+    "kind": "image",
+    "blob_sha": "7c49610d6104a8dd150fb91c49111adf320b7b1b",
+    "bytes": 291,
+    "images": [
+     "worklens-agent-build:${UBUNTU}"
+    ]
+   },
+   {
+    "path": "agent/ci/Dockerfile.e2e",
+    "kind": "image",
+    "blob_sha": "d56712732250210fadc96226b70f2ed902620453",
+    "bytes": 234,
+    "images": [
+     "worklens-agent-build:24.04"
+    ]
+   },
+   {
+    "path": "agent/ci/Dockerfile.ubuntu",
+    "kind": "image",
+    "blob_sha": "fc4a83847cecf1c3894a6f69d5ed82ed242c8a33",
+    "bytes": 655,
+    "images": [
+     "ubuntu:${UBUNTU}"
+    ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "de5624c1641b714928f351075a6a6b02b13d1c8c",
+    "bytes": 3780,
+    "images": [
+     "postgres:17"
+    ]
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "cfb75f6ae3b91c8c9ec35f7044b196237546bea7",
+    "bytes": 5160
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "ZoneTree/ZoneTree.Sql": {
+  "fn": "ZoneTree/ZoneTree.Sql",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:39:48Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-20",
+  "stars": 4,
+  "tree": {
+   "sha": "1953891379da8396c7b7435596cadcc0a608d475",
+   "etag": "W/\"5dbdfe7c04663d015402b8c468452eeda0b8304fb1f67ae244b76c6d458343b4\"",
+   "truncated": false,
+   "path_count": 354,
+   "matched": [
+    "benchmarks/ZoneTree.Sql.Apis/ZoneTree.Sql.Apis.csproj",
+    "benchmarks/ZoneTree.Sql.Benchmarks/ZoneTree.Sql.Benchmarks.csproj",
+    "benchmarks/ZoneTree.Sql.FirstQuery/ZoneTree.Sql.FirstQuery.csproj",
+    "benchmarks/ZoneTree.Sql.Floor/ZoneTree.Sql.Floor.csproj",
+    "benchmarks/ZoneTree.Sql.Query/ZoneTree.Sql.Query.csproj",
+    "src/ZoneTree.Sql.Mapper.Generator/ZoneTree.Sql.Mapper.Generator.csproj",
+    "src/ZoneTree.Sql.Mapper/ZoneTree.Sql.Mapper.csproj",
+    "src/ZoneTree.Sql/ZoneTree.Sql.csproj",
+    "tests/ZoneTree.Sql.Cli.Tests/ZoneTree.Sql.Cli.Tests.csproj",
+    "tests/ZoneTree.Sql.Mapper.Aot/ZoneTree.Sql.Mapper.Aot.csproj",
+    "tests/ZoneTree.Sql.Mapper.Tests/ZoneTree.Sql.Mapper.Tests.csproj",
+    "tests/ZoneTree.Sql.UnitTests/ZoneTree.Sql.UnitTests.csproj",
+    "tools/ZoneTree.Sql.Cli/ZoneTree.Sql.Cli.csproj",
+    "tools/ZoneTree.Sql.Slt/ZoneTree.Sql.Slt.csproj",
+    ".github/workflows/dotnet.yml",
+    ".github/workflows/publish-nuget.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "benchmarks/ZoneTree.Sql.Apis/ZoneTree.Sql.Apis.csproj",
+    "kind": "dep",
+    "blob_sha": "b44c8ce8292e1bdbec9bbe1f43fcc8f4fd065bba",
+    "ecosystem": "csproj",
+    "bytes": 823,
+    "names": [
+     "Dapper"
+    ]
+   },
+   {
+    "path": "benchmarks/ZoneTree.Sql.Benchmarks/ZoneTree.Sql.Benchmarks.csproj",
+    "kind": "dep",
+    "blob_sha": "de1a37ccffcfcaaff3461fbee8ee3e0a87bc5e10",
+    "ecosystem": "csproj",
+    "bytes": 563,
+    "names": [
+     "Microsoft.Data.Sqlite",
+     "Dapper",
+     "SQLitePCLRaw.bundle_e_sqlite3"
+    ]
+   },
+   {
+    "path": "benchmarks/ZoneTree.Sql.FirstQuery/ZoneTree.Sql.FirstQuery.csproj",
+    "kind": "dep",
+    "blob_sha": "4ac2c6758d8b2a6a73bd2d28fb9d1ec415a68eda",
+    "ecosystem": "csproj",
+    "bytes": 730,
+    "names": [
+     "SQLitePCLRaw.bundle_e_sqlite3"
+    ]
+   },
+   {
+    "path": "benchmarks/ZoneTree.Sql.Floor/ZoneTree.Sql.Floor.csproj",
+    "kind": "dep",
+    "blob_sha": "265760b161d32f879813f687398f5e72d9cd46ec",
+    "ecosystem": "csproj",
+    "bytes": 489,
+    "names": [
+     "ZoneTree",
+     "Microsoft.Data.Sqlite",
+     "SQLitePCLRaw.bundle_e_sqlite3"
+    ]
+   },
+   {
+    "path": "benchmarks/ZoneTree.Sql.Query/ZoneTree.Sql.Query.csproj",
+    "kind": "dep",
+    "blob_sha": "f7502adaf28f04e4fbec28cf01f0b40087db1318",
+    "ecosystem": "csproj",
+    "bytes": 578,
+    "names": [
+     "SQLitePCLRaw.bundle_e_sqlite3"
+    ]
+   },
+   {
+    "path": "src/ZoneTree.Sql.Mapper.Generator/ZoneTree.Sql.Mapper.Generator.csproj",
+    "kind": "dep",
+    "blob_sha": "6524eb534d1a26c249142b5e97ddb68ee90a02ff",
+    "ecosystem": "csproj",
+    "bytes": 972,
+    "names": [
+     "Microsoft.CodeAnalysis.CSharp"
+    ]
+   },
+   {
+    "path": "src/ZoneTree.Sql.Mapper/ZoneTree.Sql.Mapper.csproj",
+    "kind": "dep",
+    "blob_sha": "7c2841ea7874bbedb9245885a3beec8c2617b282",
+    "ecosystem": "csproj",
+    "bytes": 1365
+   },
+   {
+    "path": "src/ZoneTree.Sql/ZoneTree.Sql.csproj",
+    "kind": "dep",
+    "blob_sha": "310dd171b46dc0e4db704e1855e08770eb070867",
+    "ecosystem": "csproj",
+    "bytes": 1312,
+    "names": [
+     "ZoneTree"
+    ]
+   },
+   {
+    "path": "tests/ZoneTree.Sql.Cli.Tests/ZoneTree.Sql.Cli.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "bdfd3f830148b025ab7769a3e154237c9e3ca53d",
+    "ecosystem": "csproj",
+    "bytes": 1564,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "NUnit",
+     "NUnit3TestAdapter",
+     "NUnit.Analyzers",
+     "ZoneTree.Sql.Server"
+    ]
+   },
+   {
+    "path": "tests/ZoneTree.Sql.Mapper.Aot/ZoneTree.Sql.Mapper.Aot.csproj",
+    "kind": "dep",
+    "blob_sha": "2b12e8fedcec1bc0babe1321cf94247709d2174e",
+    "ecosystem": "csproj",
+    "bytes": 731,
+    "names": [
+     "ZoneTree.Sql.Mapper",
+     "ZoneTree.Sql.Client",
+     "ZoneTree.Sql.Server"
+    ]
+   },
+   {
+    "path": "tests/ZoneTree.Sql.Mapper.Tests/ZoneTree.Sql.Mapper.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "9c0b443d1df1f7fbe5f2dfc1c53870da9075170b",
+    "ecosystem": "csproj",
+    "bytes": 1513,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "NUnit",
+     "NUnit3TestAdapter",
+     "Microsoft.CodeAnalysis.CSharp",
+     "ZoneTree.Sql.Server",
+     "ZoneTree.Sql.Client"
+    ]
+   },
+   {
+    "path": "tests/ZoneTree.Sql.UnitTests/ZoneTree.Sql.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "119ee3852e5f4a5cd5e27cf5f1d6aa1de5cf9edd",
+    "ecosystem": "csproj",
+    "bytes": 1007,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "NUnit",
+     "NUnit3TestAdapter",
+     "NUnit.Analyzers",
+     "Microsoft.Data.Sqlite",
+     "Dapper"
+    ]
+   },
+   {
+    "path": "tools/ZoneTree.Sql.Cli/ZoneTree.Sql.Cli.csproj",
+    "kind": "dep",
+    "blob_sha": "287c1bc91c334f364d7ae954e3cdd8653d5a0ce5",
+    "ecosystem": "csproj",
+    "bytes": 3818,
+    "names": [
+     "ZoneTree.Sql.Client"
+    ]
+   },
+   {
+    "path": "tools/ZoneTree.Sql.Slt/ZoneTree.Sql.Slt.csproj",
+    "kind": "dep",
+    "blob_sha": "d69744fb60664e84bf2be4a3205388940194913f",
+    "ecosystem": "csproj",
+    "bytes": 370
+   },
+   {
+    "path": ".github/workflows/dotnet.yml",
+    "kind": "ci",
+    "blob_sha": "a579da945bde1be6eca0b725df1f5ebf1b578770",
+    "bytes": 4530
+   },
+   {
+    "path": ".github/workflows/publish-nuget.yml",
+    "kind": "ci",
+    "blob_sha": "2c4240e0743defd3dfb193cdbb171166ea02969a",
+    "bytes": 24349
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [
+    "docs/compatibility.md"
+   ],
+   "paths": [],
+   "matrix_urls": [
+    "https://github.com/ZoneTree/ZoneTree.Sql/blob/main/docs/compatibility.md"
+   ]
+  },
+  "fail_count": 0
+ },
+ "Eljakani/naruvi-app": {
+  "fn": "Eljakani/naruvi-app",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:42:16Z",
+  "default_branch": "main",
+  "pushed_at": "2026-11-22",
+  "stars": 3,
+  "tree": {
+   "sha": "a98eab7b137fb6d5540eb7c51132cf562414aa69",
+   "etag": "W/\"a644d2dd86297004be904d88ee197af9886fa73e97ef95f72acf7aff9935910d\"",
+   "truncated": false,
+   "path_count": 913,
+   "matched": [
+    "package.json",
+    "mcp-app/package.json",
+    "Dockerfile",
+    "compose.yaml",
+    "deploy/sandbox/Dockerfile",
+    ".github/workflows/checks.yml",
+    ".github/workflows/release.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "5a8f6e36afb535a4156307b5f62d73a5baa836ba",
+    "ecosystem": "npm",
+    "bytes": 3935,
+    "names": [
+     "@ai-sdk/anthropic",
+     "@ai-sdk/openai-compatible",
+     "@ai-sdk/react",
+     "@animate-ui/react",
+     "@base-ui/react",
+     "@fontsource/eb-garamond",
+     "@fontsource/ibm-plex-sans",
+     "@fontsource/ibm-plex-sans-arabic",
+     "@fontsource/inter",
+     "@fontsource/lato",
+     "@fontsource/merriweather",
+     "@fontsource/noto-sans",
+     "@fontsource/noto-sans-arabic",
+     "@fontsource/noto-sans-devanagari",
+     "@fontsource/noto-sans-hebrew",
+     "@fontsource/noto-sans-thai",
+     "@fontsource/roboto",
+     "@fontsource/source-serif-4",
+     "@huggingface/transformers",
+     "@modelcontextprotocol/sdk",
+     "@react-pdf/renderer",
+     "@shadcn/react",
+     "ai",
+     "class-variance-authority",
+     "cmdk",
+     "cn",
+     "date-fns",
+     "dotenv",
+     "drizzle-kit",
+     "drizzle-orm",
+     "fflate",
+     "geist",
+     "imapflow",
+     "jose",
+     "lucide-react",
+     "mailparser",
+     "motion",
+     "next",
+     "next-intl",
+     "next-themes",
+     "nodemailer",
+     "pdfjs-dist",
+     "pg-boss",
+     "playwright",
+     "postgres",
+     "react",
+     "react-day-picker",
+     "react-dom",
+     "read-excel-file",
+     "server-only",
+     "sharp",
+     "sonner",
+     "streamdown",
+     "tsx",
+     "tw-animate-css",
+     "zod"
+    ],
+    "dev": [
+     "@tailwindcss/turbopack",
+     "@types/mailparser",
+     "@types/node",
+     "@types/nodemailer",
+     "@types/react",
+     "@types/react-dom",
+     "eslint",
+     "eslint-config-next",
+     "shadcn",
+     "tailwindcss",
+     "typescript"
+    ]
+   },
+   {
+    "path": "mcp-app/package.json",
+    "kind": "dep",
+    "blob_sha": "16af18bc571aa8982ac3edebce87ff23eded254a",
+    "ecosystem": "npm",
+    "bytes": 1085,
+    "names": [
+     "react",
+     "react-dom",
+     "skybridge",
+     "vite",
+     "zod"
+    ],
+    "dev": [
+     "@skybridge/devtools",
+     "@skybridge/vite-plugin",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "tsx",
+     "typescript"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "59bf3680b5a69e082da3fd2c574fef1f58e46eb1",
+    "bytes": 1737,
+    "images": [
+     "node:24-bookworm-slim@sha256:01d566e8d94d8c619591d78652babfccd3c6992a3dffa9ed5ab39e11cf6c70e9",
+     "base",
+     "deps"
+    ]
+   },
+   {
+    "path": "compose.yaml",
+    "kind": "image",
+    "blob_sha": "82a1d2a23b943734a89d7a75302c4109b82c972b",
+    "bytes": 1774,
+    "images": [
+     "pgvector/pgvector:pg17"
+    ]
+   },
+   {
+    "path": "deploy/sandbox/Dockerfile",
+    "kind": "image",
+    "blob_sha": "124ef6237751ccfdc3bf367fefef828d5ee320f5",
+    "bytes": 295,
+    "images": [
+     "docker:29-dind"
+    ]
+   },
+   {
+    "path": ".github/workflows/checks.yml",
+    "kind": "ci",
+    "blob_sha": "95211bb29881d0f19bdcee6453a92b9b21e72fdd",
+    "bytes": 687
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "81639e9ccca450a87c9e98568947cf030709229b",
+    "bytes": 4378,
+    "images": [
+     "ghcr.io/eljakani/naruvi-app"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "Thyrsa-AI/thyrsa-gaming": {
+  "fn": "Thyrsa-AI/thyrsa-gaming",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:43:44Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-09",
+  "stars": 3,
+  "tree": {
+   "sha": "328703639b9dc13305ed7fd6929ee2e85f439578",
+   "etag": "W/\"362f73fb5774fb49c6a0c85fc7264e33544778f9a89605a22eb366393e683cfd\"",
+   "truncated": false,
+   "path_count": 142,
+   "matched": [
+    "journal/pyproject.toml",
+    "unity/com.thyrsa.gaming/package.json",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/leak-check.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "journal/pyproject.toml",
+    "kind": "dep",
+    "blob_sha": "b16a045d7d09b806f3aeee966a8e4773892d5964",
+    "ecosystem": "pyproject",
+    "bytes": 434
+   },
+   {
+    "path": "unity/com.thyrsa.gaming/package.json",
+    "kind": "dep",
+    "blob_sha": "ae48d55199841f83987e51313c228a18e1e41848",
+    "ecosystem": "npm",
+    "bytes": 678,
+    "names": [
+     "com.unity.modules.imageconversion",
+     "com.unity.modules.jsonserialize",
+     "com.unity.modules.unitywebrequest"
+    ]
+   },
+   {
+    "path": ".github/workflows/codeql.yml",
+    "kind": "ci",
+    "blob_sha": "3db40654233262425741411fd9008669a6950d60",
+    "bytes": 460
+   },
+   {
+    "path": ".github/workflows/leak-check.yml",
+    "kind": "ci",
+    "blob_sha": "767573eb216e4a1914f205abdd4d5d4d141d6ddb",
+    "bytes": 548
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [],
+   "matrix_urls": [
+    "https://donate.stripe.com/14A7sN4G82dv11LdZA4ow00",
+    "https://img.shields.io/badge/support-donate-d97757?style=flat-square&logo=stripe&logoColor=white",
+    "https://img.shields.io/badge/%E2%99%A5%20Support%20Thyrsa%20Gaming-donate-d97757?style=for-the-badge&logo=stripe&logoColor=white"
+   ]
+  },
   "fail_count": 0
  }
 }

@@ -9138,15 +9138,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:40:31Z",
+  "collected_at": "2026-12-20T21:03:29Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 3977,
+  "pushed_at": "2026-12-20",
+  "stars": 3991,
   "tree": {
-   "sha": "37aa9e3bed346575c03f87faec59afb0353cc87c",
-   "etag": "W/\"3a9daa2ad8ba4e8b500db87249e69bda9770e99aab532a2656da6732cb4ce104\"",
+   "sha": "105efcb99c0ddfdc5c1687ca1efbf456da37159f",
+   "etag": "W/\"583c4fe34b64819ebd3952a6cb8839915fde92d2344924bc70ff2cc6a41dca9d\"",
    "truncated": false,
-   "path_count": 6970,
+   "path_count": 7057,
    "matched": [
     "go.mod",
     "docs/requirements.txt",
@@ -9166,6 +9166,7 @@
     "containers/test-ssh-server/Dockerfile",
     "pkg/ddevapp/dotddev_assets/db-build/Dockerfile.example",
     "pkg/ddevapp/dotddev_assets/web-build/Dockerfile.example",
+    "vendor/github.com/creack/pty/Dockerfile.golang",
     "vendor/github.com/tonistiigi/fsutil/Dockerfile",
     "vendor/github.com/tonistiigi/go-csvvalue/Dockerfile",
     "pkg/ddevapp/testdata/TestStartOfflineWithBuiltImages/offline-build/Dockerfile",
@@ -9183,6 +9184,8 @@
     ".github/workflows/image-build-push.yml",
     ".github/workflows/image-push.yml",
     ".github/workflows/image-tag-cleanup.yml",
+    ".github/workflows/install-script.yml",
+    ".github/workflows/main-binaries-dispatch.yml",
     ".github/workflows/main-build.yml",
     ".github/workflows/perf-collect.yml",
     ".github/workflows/perf-linux.yml",
@@ -9208,6 +9211,7 @@
     ".github/workflows/test-wsl2-nat.yml",
     ".github/workflows/test-wsl2-reusable.yml",
     ".github/workflows/tests-not-run.yml",
+    ".github/workflows/upstream-check.yml",
     ".github/workflows/webui-e2e.yml"
    ]
   },
@@ -9215,9 +9219,9 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "50bce493056970036d18387a7301b1a4a92a1c62",
+    "blob_sha": "67af2787dd2a5d1d9e566e1bc35aca6b69396630",
     "ecosystem": "go",
-    "bytes": 8772,
+    "bytes": 8747,
     "names": [
      "charm.land/bubbles/v2",
      "charm.land/bubbletea/v2",
@@ -9235,6 +9239,7 @@
      "github.com/compose-spec/compose-go/v2",
      "github.com/containerd/errdefs",
      "github.com/containerd/platforms",
+     "github.com/creack/pty",
      "github.com/denisbrodbeck/machineid",
      "github.com/distribution/reference",
      "github.com/docker/cli",
@@ -9304,7 +9309,6 @@
      "github.com/docker/go-units",
      "github.com/docker/secrets-engine/client",
      "github.com/docker/secrets-engine/secrets",
-     "github.com/docker/secrets-engine/x",
      "github.com/fatih/color",
      "github.com/felixge/httpsnoop",
      "github.com/fsnotify/fsevents",
@@ -9351,7 +9355,8 @@
      "github.com/pkg/errors",
      "github.com/planetscale/vtprotobuf",
      "github.com/rivo/uniseg",
-     "github.com/sagikazarmark/locafero"
+     "github.com/sagikazarmark/locafero",
+     "github.com/santhosh-tekuri/jsonschema/v6"
     ]
    },
    {
@@ -9418,7 +9423,7 @@
    {
     "path": "pkg/ddevapp/testdata/TestMailpit/composer.json",
     "kind": "dep",
-    "blob_sha": "3c0c7d34ca198a0d91b5a5cb2f321ef99305c4fb",
+    "blob_sha": "4f6e8709fb00a634c10d7b29bb8c20c3905bc3c5",
     "ecosystem": "composer",
     "bytes": 65,
     "names": [
@@ -9488,8 +9493,8 @@
    {
     "path": "containers/ddev-webserver/Dockerfile",
     "kind": "image",
-    "blob_sha": "7097a89828ea35a9d3d4c707a18bac13c4c14702",
-    "bytes": 32663,
+    "blob_sha": "34b3fed5577b658e3c3e9baff0ed38026ad23829",
+    "bytes": 29389,
     "images": [
      "debian:trixie-slim",
      "base",
@@ -9500,10 +9505,10 @@
    {
     "path": "containers/ddev-xhgui/Dockerfile",
     "kind": "image",
-    "blob_sha": "fc44b69d3c4b04889f47cf5da633af9a6157df1e",
-    "bytes": 616,
+    "blob_sha": "ca031b8521f9f505dd24b47c7941e35d1af06d01",
+    "bytes": 535,
     "images": [
-     "xhgui/xhgui:0.23"
+     "ghcr.io/perftools/xhgui:0.26"
     ]
    },
    {
@@ -9526,6 +9531,15 @@
     "kind": "image",
     "blob_sha": "2d513c4650d6e20f08e55af03f696d777a279018",
     "bytes": 257
+   },
+   {
+    "path": "vendor/github.com/creack/pty/Dockerfile.golang",
+    "kind": "image",
+    "blob_sha": "b6153421c0a6373739c8997722713d8a9577526f",
+    "bytes": 329,
+    "images": [
+     "golang:${GOVERSION}"
+    ]
    },
    {
     "path": "vendor/github.com/tonistiigi/fsutil/Dockerfile",
@@ -9658,10 +9672,22 @@
     "bytes": 2690
    },
    {
+    "path": ".github/workflows/install-script.yml",
+    "kind": "ci",
+    "blob_sha": "1fa90c0d4574bebc377e9f98e671ed52d3ae2a1d",
+    "bytes": 2405
+   },
+   {
+    "path": ".github/workflows/main-binaries-dispatch.yml",
+    "kind": "ci",
+    "blob_sha": "373f15b7250fbace25be301dc80ff09cb1255797",
+    "bytes": 1805
+   },
+   {
     "path": ".github/workflows/main-build.yml",
     "kind": "ci",
-    "blob_sha": "f002a6f3cfc568c203fb765d2d755299aec40cf4",
-    "bytes": 27114
+    "blob_sha": "2bccfec54080e3be9ba0eedb0706a1aae537c316",
+    "bytes": 29776
    },
    {
     "path": ".github/workflows/perf-collect.yml",
@@ -9672,8 +9698,8 @@
    {
     "path": ".github/workflows/perf-linux.yml",
     "kind": "ci",
-    "blob_sha": "b206552e48123379a736217dd7c575e91782b69a",
-    "bytes": 3195
+    "blob_sha": "4aa6b029e7ab0eaae9346be9cbb8d7f172f4d3b4",
+    "bytes": 3402
    },
    {
     "path": ".github/workflows/perf-start-time.yml",
@@ -9684,14 +9710,14 @@
    {
     "path": ".github/workflows/pr-artifacts-comment.yml",
     "kind": "ci",
-    "blob_sha": "c37659fc37bfcf94988a2017fcc11907027e2480",
-    "bytes": 6969
+    "blob_sha": "2c5de1a36fb205d875ec655b93c8891eae36bdd7",
+    "bytes": 6847
    },
    {
     "path": ".github/workflows/pr-build.yml",
     "kind": "ci",
-    "blob_sha": "e4ea3c9e99b143048389229f60d1057800212252",
-    "bytes": 10569
+    "blob_sha": "a4e6442cb3c5f50f3055dde4c3bb70f2e2da6752",
+    "bytes": 10485
    },
    {
     "path": ".github/workflows/pr-check.yml",
@@ -9749,8 +9775,8 @@
    {
     "path": ".github/workflows/test-nginx-fpm.yml",
     "kind": "ci",
-    "blob_sha": "76d06e33738b534d48494270dd7b162c3bac7b6e",
-    "bytes": 2658
+    "blob_sha": "f69ff8e0c5af08eda982f849ef2e976f0ebf64e5",
+    "bytes": 2732
    },
    {
     "path": ".github/workflows/test-no-bind-mounts.yml",
@@ -9773,8 +9799,8 @@
    {
     "path": ".github/workflows/test-pull-push-providers.yml",
     "kind": "ci",
-    "blob_sha": "d38037ea806fac8807ed0735fa13aff5a83facbc",
-    "bytes": 2555
+    "blob_sha": "67f60a957c24ee590394ab4b8d2c4058e5f0fa59",
+    "bytes": 2930
    },
    {
     "path": ".github/workflows/test-race-detection.yml",
@@ -9785,8 +9811,8 @@
    {
     "path": ".github/workflows/test-reusable.yml",
     "kind": "ci",
-    "blob_sha": "9c2c72f17ff7665240f1eb81394d70ac840717a2",
-    "bytes": 9601
+    "blob_sha": "3604ee1bd796a0b85dce538eca2811b5bea4108c",
+    "bytes": 10032
    },
    {
     "path": ".github/workflows/test-skip-check.yml",
@@ -9803,14 +9829,20 @@
    {
     "path": ".github/workflows/test-wsl2-reusable.yml",
     "kind": "ci",
-    "blob_sha": "97c254ffde77fff803e7c0f000904e59736d57ce",
-    "bytes": 10765
+    "blob_sha": "ef1ce6d3d656d9765619abc2a748acc6a4cd6366",
+    "bytes": 11028
    },
    {
     "path": ".github/workflows/tests-not-run.yml",
     "kind": "ci",
     "blob_sha": "70219e531437c5bcca3bd1530c01d4e3691d0e66",
     "bytes": 5788
+   },
+   {
+    "path": ".github/workflows/upstream-check.yml",
+    "kind": "ci",
+    "blob_sha": "01caa5a83ed9d9dedecf1a27e4258536b3ed7abc",
+    "bytes": 1233
    },
    {
     "path": ".github/workflows/webui-e2e.yml",
@@ -10722,24 +10754,25 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:47:40Z",
+  "collected_at": "2026-12-20T21:14:12Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 1342,
+  "pushed_at": "2026-12-18",
+  "stars": 1361,
   "tree": {
-   "sha": "01e8c78d63477e5df91e8ce6fb43af8037e0c425",
-   "etag": "W/\"1aeb77a7a41bedd8199140b03ac03df8b6b7cee2bef61583f1b52dac77a80c27\"",
+   "sha": "6bb43393759449866cf92a39c2bfa45a7fb955d1",
+   "etag": "W/\"b27687fe3da5ae5cba2e1d38bc393b4e912bd6d11c3fce06a7f975bbbbccd5fd\"",
    "truncated": false,
-   "path_count": 1679,
+   "path_count": 1875,
    "matched": [
     "go.mod",
     "web/package.json",
     "Dockerfile",
-    ".github/workflows/binary-dev-release.yml",
-    ".github/workflows/binary-release.yml",
     ".github/workflows/ci.yml",
-    ".github/workflows/docker-dev-publish.yml",
-    ".github/workflows/docker-publish.yml",
+    ".github/workflows/demo.yml",
+    ".github/workflows/dev-binaries.yml",
+    ".github/workflows/dev-docker.yml",
+    ".github/workflows/release-binaries.yml",
+    ".github/workflows/release-docker.yml",
     ".github/workflows/release-policy.yml",
     ".github/workflows/release.yml"
    ]
@@ -10798,9 +10831,9 @@
    {
     "path": "web/package.json",
     "kind": "dep",
-    "blob_sha": "2136984046eb78a6d5ad29449dca66fcca6d870c",
+    "blob_sha": "d94511e45fabfbb16fca5b50c546b6672f425468",
     "ecosystem": "npm",
-    "bytes": 982,
+    "bytes": 1105,
     "names": [
      "@tanstack/react-virtual",
      "chart.js",
@@ -10840,46 +10873,52 @@
     ]
    },
    {
-    "path": ".github/workflows/binary-dev-release.yml",
-    "kind": "ci",
-    "blob_sha": "cebad8b551037424223e1da109875dcd8315109e",
-    "bytes": 10439
-   },
-   {
-    "path": ".github/workflows/binary-release.yml",
-    "kind": "ci",
-    "blob_sha": "4d8b601d205e60afb21db961820542468118e8bf",
-    "bytes": 13731
-   },
-   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "e6b21cc02ab5755005bc0450f0f11f037e5afabe",
-    "bytes": 6793
+    "blob_sha": "b1171183b0340e86c125f28dd6cca854ab18b352",
+    "bytes": 7322
    },
    {
-    "path": ".github/workflows/docker-dev-publish.yml",
+    "path": ".github/workflows/demo.yml",
     "kind": "ci",
-    "blob_sha": "948de801d1ed4af8c22839d5693e1bb1ef27f5c9",
-    "bytes": 2985
+    "blob_sha": "9ede6560d850f5ae7e1325772037977bb5f3fa2c",
+    "bytes": 4169
    },
    {
-    "path": ".github/workflows/docker-publish.yml",
+    "path": ".github/workflows/dev-binaries.yml",
     "kind": "ci",
-    "blob_sha": "b7bc932f0dc8c917dd7dfcc78b49d04507565637",
-    "bytes": 2070
+    "blob_sha": "46595feb7f5523c90308e451f0f09ab96496bfa2",
+    "bytes": 10442
+   },
+   {
+    "path": ".github/workflows/dev-docker.yml",
+    "kind": "ci",
+    "blob_sha": "7650e36e0c3f05ba511f508f4e57beca93c37ef2",
+    "bytes": 2988
+   },
+   {
+    "path": ".github/workflows/release-binaries.yml",
+    "kind": "ci",
+    "blob_sha": "7c09cee6a79484a37925bbe0cb3a040a386df302",
+    "bytes": 13734
+   },
+   {
+    "path": ".github/workflows/release-docker.yml",
+    "kind": "ci",
+    "blob_sha": "46734ed6b23e26ac6e8fbf23c6b2f05d8e3a5670",
+    "bytes": 2073
    },
    {
     "path": ".github/workflows/release-policy.yml",
     "kind": "ci",
-    "blob_sha": "297f1770878a4f8ad1ea76e3bb657b077dfc125e",
+    "blob_sha": "d5e3171b18b9caaaa56cc30cb22572199fa5ce64",
     "bytes": 2386
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "3b68a0bba67c55b58e2366398beaa4300cc15919",
-    "bytes": 636
+    "blob_sha": "1f312a2b11e05c720f7709da3a9b574143b87358",
+    "bytes": 1182
    }
   ],
   "clues": {
@@ -10892,15 +10931,22 @@
    ],
    "docs_matrix": [],
    "paths": [
+    "internal/cpa/plugin_quota.go",
     "internal/helper/plugin_api_key.go",
     "internal/poller/plugin_api_key_runner.go",
+    "internal/quota/plugin.go",
+    "internal/quota/plugin_balances.go",
     "internal/repository/plugin_api_key.go",
     "internal/api/test/plugin_api_keys_test.go",
+    "internal/cpa/test/plugin_quota_test.go",
     "internal/helper/test/plugin_api_key_test.go",
     "internal/poller/test/plugin_api_key_runner_test.go",
+    "internal/quota/test/plugin_quota_test.go",
     "internal/repository/migration/20261028_plugin_api_key_sources.go",
+    "internal/repository/migration/20261212_quota_plugin_id.go",
     "internal/repository/test/plugin_api_key_test.go",
     "internal/service/test/plugin_api_keys_test.go",
+    "internal/cpa/dto/pluginquota/quota.go",
     "internal/repository/migration/test/plugin_api_key_sources_test.go"
    ],
    "matrix_urls": [
@@ -11595,13 +11641,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:22:43Z",
+  "collected_at": "2026-12-20T21:27:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
-  "stars": 442,
+  "pushed_at": "2026-12-13",
+  "stars": 441,
   "tree": {
    "sha": "5367148e96141a9597b3e264a94066bbcda39a4e",
-   "etag": "W/\"de0615446d3187de969c3eac14ce325a28eb050f8152ff085045e17743420a17\"",
+   "etag": "W/\"c073bbdcbbe82176c133d598aa6148f901ee9ea9601fcc0f483494a19ca9b92c\"",
    "truncated": false,
    "path_count": 2798,
    "matched": [
@@ -12896,13 +12942,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T03:53:06Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T21:29:35Z",
   "default_branch": "main",
-  "pushed_at": "2026-10-28",
+  "pushed_at": "2026-12-11",
   "stars": 385,
   "tree": {
    "sha": "063e5b8844af735a52fde886217a5d26a0f13064",
-   "etag": "W/\"1556e336d9c4cfa26bdcb712b3d0b4f5b489eab499c976f0bc9fd9044a497ab6\"",
+   "etag": "W/\"420eac3f2740a28235c0dcd462f8a8a09175b4747155416da3daa85b46670c4d\"",
    "truncated": false,
    "path_count": 395,
    "matched": [
@@ -13097,13 +13144,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:58:08Z",
+  "collected_at": "2026-12-20T21:31:03Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-01",
+  "pushed_at": "2026-12-18",
   "stars": 354,
   "tree": {
    "sha": "78349ecca7a118c3d0236453df02cdf69079f771",
-   "etag": "W/\"2792fe484f08da7cfb7e83f07174b8b2184b303f505ade4dca2505a94b2bc884\"",
+   "etag": "W/\"865e4f88a76ee56b20e48c8cf67cdd67daf6bb71cc3b77f9c44e942da7bb1752\"",
    "truncated": false,
    "path_count": 175,
    "matched": [
@@ -13352,13 +13399,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:01:54Z",
+  "collected_at": "2026-12-20T21:36:26Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
-  "stars": 252,
+  "pushed_at": "2026-12-15",
+  "stars": 254,
   "tree": {
-   "sha": "d343a337ee6696b9cd7f0b49eb16e7aaced6b226",
-   "etag": "W/\"8492e92af0d1acaf8171d0c11dadcb91b62650e8a8dca84740348967fc1da8ac\"",
+   "sha": "278dd91f29ae3e69e299fa8b5e5f35cbaae12b8a",
+   "etag": "W/\"dc1a62b90838316292cb79710a54a6ccca377ad06e82e22e054bd2267f52be8d\"",
    "truncated": false,
    "path_count": 1112,
    "matched": [
@@ -13384,9 +13431,9 @@
    {
     "path": "graphql-server/package.json",
     "kind": "dep",
-    "blob_sha": "e0ee9c1a17f4d59128e3934a59bcc57e589d4b0f",
+    "blob_sha": "2cb01b99709e5139c9e82ee25ca1c0742cd6a8b4",
     "ecosystem": "npm",
-    "bytes": 3532,
+    "bytes": 3559,
     "names": [
      "@apollo/server",
      "@as-integrations/express5",
@@ -13441,9 +13488,9 @@
    {
     "path": "web/package.json",
     "kind": "dep",
-    "blob_sha": "7bf869580797cbb673c8c7625e7640bf721ab68c",
+    "blob_sha": "3ca6c80834f6d9988fe1a842b000bd9c6c336231",
     "ecosystem": "npm",
-    "bytes": 7351,
+    "bytes": 7381,
     "names": [
      "@apollo/client",
      "@dolthub/commit-graph",
@@ -13564,9 +13611,9 @@
    {
     "path": "workbench-cypress/package.json",
     "kind": "dep",
-    "blob_sha": "6dbe021298a363bc1c064b49337ece437a85d2ba",
+    "blob_sha": "671777c878cf624e1102880a1788829aa577ee41",
     "ecosystem": "npm",
-    "bytes": 1723,
+    "bytes": 1752,
     "names": [
      "cypress",
      "typescript"
@@ -14125,13 +14172,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:03:37Z",
+  "collected_at": "2026-12-20T21:39:15Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-01",
-  "stars": 209,
+  "pushed_at": "2026-12-15",
+  "stars": 213,
   "tree": {
-   "sha": "39fc134c10f9334feee39829ea5cb056deab274b",
-   "etag": "W/\"c1ce48a05f60b3e191d9e2c4a5a36756901f17c15a0e3e7126a72d56cabd3771\"",
+   "sha": "b75dbce02c6ed3c1b57e8245c2ff2bcfbe06a63f",
+   "etag": "W/\"b32e38597ff6bf2fcdd7c779814a98d9d9ed813498705f234b4ebcb7e856b076\"",
    "truncated": false,
    "path_count": 305,
    "matched": [
@@ -14734,24 +14781,27 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-24T06:59:23Z",
+  "collected_at": "2026-12-20T21:48:58Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-24",
-  "stars": 129,
+  "pushed_at": "2026-12-11",
+  "stars": 128,
   "tree": {
-   "sha": "d7d33b7e6eefaa36dbf059515b6a5ede738a3903",
-   "etag": "W/\"67cab12e0bb486becc0e3832eb82e2499e0a5bd50555b02c3d0545f7310908e6\"",
+   "sha": "35ae9067302e13fa815d9b563093d35665271615",
+   "etag": "W/\"dad77fd97d83f007a12190aac1d96b44b72f3e4e833b475443bd7ffe7a06deae\"",
    "truncated": false,
-   "path_count": 510,
+   "path_count": 587,
    "matched": [
     "go.mod",
+    "sdk/go/go.mod",
+    "sdk/ts/package.json",
     "Dockerfile",
     "Dockerfile.dev",
     "docker-compose.dev.yml",
     "docker-compose.yml",
     ".github/workflows/changelog.yml",
     ".github/workflows/ci.yml",
-    ".github/workflows/pages.yml"
+    ".github/workflows/pages.yml",
+    ".github/workflows/release.yml"
    ]
   },
   "files": [
@@ -14858,10 +14908,28 @@
     ]
    },
    {
+    "path": "sdk/go/go.mod",
+    "kind": "dep",
+    "blob_sha": "f9e5094f37bf6b111ca7a112370827a8f8bf4a8f",
+    "ecosystem": "go",
+    "bytes": 63
+   },
+   {
+    "path": "sdk/ts/package.json",
+    "kind": "dep",
+    "blob_sha": "4eec20e7bd4bb5473570b8cbe12a324c98876b2c",
+    "ecosystem": "npm",
+    "bytes": 1200,
+    "dev": [
+     "@types/node",
+     "typescript"
+    ]
+   },
+   {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "ef42f3242b1a3771c19fe8ef35baadef6a497bff",
-    "bytes": 893,
+    "blob_sha": "52a8028f4a8236dbfe18c5f3632ed980f10fc374",
+    "bytes": 1334,
     "images": [
      "golang:1.24-alpine",
      "alpine:latest"
@@ -14902,8 +14970,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "4add9c4214ae63745ba3a7d91ef2dd52f1371bce",
-    "bytes": 5032,
+    "blob_sha": "b839e80bfdf3485f6983d6a75a3136200727cb4f",
+    "bytes": 9150,
     "images": [
      "postgres:15",
      "redis:7"
@@ -14914,6 +14982,16 @@
     "kind": "ci",
     "blob_sha": "f84f851adf0d6c33d09791065f8ef7f93d52ace3",
     "bytes": 1244
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "a1101b55fd97f4b36e8c2818230ddc7a3704cfcf",
+    "bytes": 5482,
+    "images": [
+     "name:",
+     "ghcr.io/${{"
+    ]
    }
   ],
   "clues": {
@@ -22864,13 +22942,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-02T08:21:39Z",
+  "collected_at": "2026-12-20T21:27:56Z",
   "default_branch": "master",
-  "pushed_at": "2024-09-23",
-  "stars": 428,
+  "pushed_at": "2026-12-16",
+  "stars": 427,
   "tree": {
-   "sha": "ceb3cd57cee003bd5f6c035b7506ca63d77fef10",
-   "etag": "W/\"2e56e20a4741c08659f51889634ececf8d7bf082f09d39de703a1efe31ea8457\"",
+   "sha": "b7935af91f8595cb102de09b583f39bae3236a28",
+   "etag": "W/\"5786ae5bd35da3286e85825af8fe247b3cde05e88e49741969ea48b9c2c9c576\"",
    "truncated": false,
    "path_count": 14,
    "matched": [
@@ -25908,15 +25986,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:21:25Z",
+  "collected_at": "2026-12-20T21:49:19Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 44,
+  "pushed_at": "2026-12-20",
+  "stars": 127,
   "tree": {
-   "sha": "ba65034b8adb59333910a2fd04d5e3b4a0762286",
-   "etag": "W/\"a0244edc594baeeeec174a6d2ca90ca6ae6901e4a633241338eb19f0958b493c\"",
+   "sha": "d8e40f02fb8e4ffb798338d0167686b9c6f9ef7b",
+   "etag": "W/\"082ae4388e6412babe70dc045ed414dccda73c65fe2be033201d66cb0a14fdbd\"",
    "truncated": false,
-   "path_count": 374,
+   "path_count": 419,
    "matched": [
     "requirements.txt",
     "Dockerfile",
@@ -25925,6 +26003,7 @@
     "docker-compose.staging.yml",
     "docker-compose.yml",
     ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
     ".github/workflows/docker.yml",
     ".github/workflows/pages.yml",
     ".github/workflows/sync-main.yml"
@@ -25934,9 +26013,9 @@
    {
     "path": "requirements.txt",
     "kind": "dep",
-    "blob_sha": "dd9d1d6ffb85b0b2d5eab6fd65f7e7e0cb571907",
+    "blob_sha": "ffb5739ebc29eff4432bd84a64053c54d3432be6",
     "ecosystem": "pypi",
-    "bytes": 332,
+    "bytes": 348,
     "names": [
      "flask",
      "flask-sqlalchemy",
@@ -25951,6 +26030,7 @@
      "gunicorn",
      "weasyprint",
      "requests",
+     "authlib",
      "python-dateutil",
      "psycopg2-binary",
      "pytest",
@@ -25980,8 +26060,8 @@
    {
     "path": "docker-compose.portainer.yml",
     "kind": "image",
-    "blob_sha": "45b5cc9e51202d8451d30fc7829e4dfbf7051533",
-    "bytes": 810
+    "blob_sha": "569f7356f80be0fa1fd1db3d01953619663c322f",
+    "bytes": 1366
    },
    {
     "path": "docker-compose.staging.yml",
@@ -25996,8 +26076,8 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "61d9484f453df447f35d7ab1fd26a6b7187d4687",
-    "bytes": 987,
+    "blob_sha": "78e7cdf547dbc223bd980b8ef896a718d3031387",
+    "bytes": 1577,
     "images": [
      "ghcr.io/moshiur-hridoy/ododash:latest"
     ]
@@ -26007,6 +26087,12 @@
     "kind": "ci",
     "blob_sha": "19ddb58f2dac66418a63334dfbbf8ac1813e2715",
     "bytes": 955
+   },
+   {
+    "path": ".github/workflows/codeql.yml",
+    "kind": "ci",
+    "blob_sha": "b3dac426e68a19d9be9bb26b6feabf50f4a32220",
+    "bytes": 1345
    },
    {
     "path": ".github/workflows/docker.yml",
@@ -26422,6 +26508,2072 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": []
+  },
+  "fail_count": 0
+ },
+ "AlakhiarovSalekh/Inventory-App": {
+  "fn": "AlakhiarovSalekh/Inventory-App",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:23:51Z",
+  "default_branch": "main",
+  "pushed_at": "2026-10-05",
+  "stars": 28,
+  "tree": {
+   "sha": "75e042fafe29f026eec7641f232c7b1912d35df2",
+   "etag": "W/\"1e6ce0de34703c61e9aa0813dabaa777cfa3339cce96ae1024564144c67d75c2\"",
+   "truncated": false,
+   "path_count": 93,
+   "matched": []
+  },
+  "files": [],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "rabbicse/aspdotnetcore-ddd-cleanarchitecture-microservices": {
+  "fn": "rabbicse/aspdotnetcore-ddd-cleanarchitecture-microservices",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:25:10Z",
+  "default_branch": "master",
+  "pushed_at": "2026-12-19",
+  "stars": 22,
+  "tree": {
+   "sha": "864568c61e0bf30fa9c752b0e32786de697f4a1f",
+   "etag": "W/\"c099b087235d532338e66a38ae09ef040f848d99308f16751d4f2912d01e13c3\"",
+   "truncated": false,
+   "path_count": 2407,
+   "matched": [
+    "clients/web/package.json",
+    "microservices/Analytics/go.mod",
+    "microservices/Audit/go.mod",
+    "microservices/Realtime/go.mod",
+    "tests/Storyline.EndToEndTests/Storyline.EndToEndTests.csproj",
+    "tools/message-sandbox/go.mod",
+    ".claude/skills/archify/package.json",
+    "clients/mobile/android/build.gradle.kts",
+    "docs/manual/build/package.json",
+    "clients/mobile/android/app/build.gradle.kts",
+    "microservices/Accounting/tests/Accounting.API.Tests/Accounting.API.Tests.csproj",
+    "microservices/Accounting/tests/Accounting.Application.UnitTests/Accounting.Application.UnitTests.csproj",
+    "microservices/Accounting/tests/Accounting.Domain.UnitTests/Accounting.Domain.UnitTests.csproj",
+    "microservices/Accounting/tests/Accounting.Infrastructure.IntegrationTests/Accounting.Infrastructure.IntegrationTests.csproj",
+    "microservices/Accounting/tests/Accounting.Infrastructure.UnitTests/Accounting.Infrastructure.UnitTests.csproj",
+    "microservices/Accounting/tests/Accounting.Worker.Tests/Accounting.Worker.Tests.csproj",
+    "microservices/Gateway/src/Gateway.API/Gateway.API.csproj",
+    "microservices/Gateway/tests/Gateway.API.Tests/Gateway.API.Tests.csproj",
+    "microservices/KYC/tests/KYC.API.Tests/KYC.API.Tests.csproj",
+    "microservices/KYC/tests/KYC.Application.UnitTests/KYC.Application.UnitTests.csproj",
+    "microservices/KYC/tests/KYC.Domain.UnitTests/KYC.Domain.UnitTests.csproj",
+    "microservices/KYC/tests/KYC.EndToEndTests/KYC.EndToEndTests.csproj",
+    "microservices/KYC/tests/KYC.Infrastructure.IntegrationTests/KYC.Infrastructure.IntegrationTests.csproj",
+    "microservices/KYC/tests/KYC.Infrastructure.UnitTests/KYC.Infrastructure.UnitTests.csproj",
+    "microservices/Notification/tests/Notification.Application.UnitTests/Notification.Application.UnitTests.csproj",
+    "microservices/Notification/tests/Notification.Domain.UnitTests/Notification.Domain.UnitTests.csproj",
+    "microservices/Notification/tests/Notification.Infrastructure.IntegrationTests/Notification.Infrastructure.IntegrationTests.csproj",
+    "microservices/Notification/tests/Notification.Infrastructure.UnitTests/Notification.Infrastructure.UnitTests.csproj",
+    "microservices/Notification/tests/Notification.Worker.Tests/Notification.Worker.Tests.csproj",
+    "microservices/Partners/tests/Partners.Domain.UnitTests/Partners.Domain.UnitTests.csproj",
+    "microservices/Partners/tests/Partners.Infrastructure.IntegrationTests/Partners.Infrastructure.IntegrationTests.csproj",
+    "microservices/Partners/tests/Partners.Infrastructure.UnitTests/Partners.Infrastructure.UnitTests.csproj",
+    "microservices/Partners/tests/Partners.Worker.Tests/Partners.Worker.Tests.csproj",
+    "microservices/Payout/tests/Payout.API.Tests/Payout.API.Tests.csproj",
+    "microservices/Payout/tests/Payout.Domain.UnitTests/Payout.Domain.UnitTests.csproj",
+    "microservices/Payout/tests/Payout.Infrastructure.IntegrationTests/Payout.Infrastructure.IntegrationTests.csproj",
+    "microservices/Payout/tests/Payout.Infrastructure.UnitTests/Payout.Infrastructure.UnitTests.csproj",
+    "microservices/Payout/tests/Payout.Worker.Tests/Payout.Worker.Tests.csproj",
+    "microservices/Screening/tests/Screening.API.Tests/Screening.API.Tests.csproj",
+    "microservices/Screening/tests/Screening.Application.UnitTests/Screening.Application.UnitTests.csproj",
+    "microservices/Screening/tests/Screening.Domain.UnitTests/Screening.Domain.UnitTests.csproj",
+    "microservices/Screening/tests/Screening.Infrastructure.IntegrationTests/Screening.Infrastructure.IntegrationTests.csproj",
+    "microservices/Screening/tests/Screening.Infrastructure.UnitTests/Screening.Infrastructure.UnitTests.csproj",
+    "microservices/Screening/tests/Screening.Worker.Tests/Screening.Worker.Tests.csproj",
+    "microservices/Wallet/tests/Wallet.API.Tests/Wallet.API.Tests.csproj",
+    "microservices/Wallet/tests/Wallet.Application.UnitTests/Wallet.Application.UnitTests.csproj",
+    "microservices/Wallet/tests/Wallet.Domain.UnitTests/Wallet.Domain.UnitTests.csproj",
+    "microservices/Wallet/tests/Wallet.Infrastructure.IntegrationTests/Wallet.Infrastructure.IntegrationTests.csproj",
+    "microservices/Wallet/tests/Wallet.Infrastructure.UnitTests/Wallet.Infrastructure.UnitTests.csproj",
+    "microservices/Wallet/tests/Wallet.Worker.Tests/Wallet.Worker.Tests.csproj",
+    ".claude/skills/archify/modules/code-analysis/package.json",
+    "microservices/Accounting/src/Application/Accounting.Application/Accounting.Application.csproj",
+    "microservices/Accounting/src/Core/Accounting.Domain/Accounting.Domain.csproj",
+    "microservices/Accounting/src/Infrastructures/Accounting.Infrastructure/Accounting.Infrastructure.csproj",
+    "microservices/Accounting/src/Presentation/Accounting.API/Accounting.API.csproj",
+    "microservices/Accounting/src/Presentation/Accounting.Worker/Accounting.Worker.csproj",
+    "microservices/KYC/src/Application/KYC.Application/KYC.Application.csproj",
+    "microservices/KYC/src/Core/KYC.Domain/KYC.Domain.csproj",
+    "microservices/KYC/src/Infrastructures/KYC.Analytics.ClickHouse.Infrastructure/KYC.Analytics.ClickHouse.Infrastructure.csproj",
+    "microservices/KYC/src/Infrastructures/KYC.BackgroundJobs.Infrastructure/KYC.BackgroundJobs.Infrastructure.csproj",
+    "clients/web/Dockerfile",
+    "microservices/Accounting/Dockerfile",
+    "microservices/Analytics/Dockerfile",
+    "microservices/Audit/Dockerfile",
+    "microservices/Gateway/Dockerfile",
+    "microservices/KYC/Dockerfile",
+    "microservices/Notification/Dockerfile",
+    "microservices/Partners/Dockerfile",
+    "microservices/Payout/Dockerfile",
+    "microservices/Realtime/Dockerfile",
+    "microservices/Screening/Dockerfile",
+    "microservices/Wallet/Dockerfile",
+    "tools/message-sandbox/Dockerfile",
+    ".github/workflows/accounting-ci.yml",
+    ".github/workflows/analytics-ci.yml",
+    ".github/workflows/audit-ci.yml",
+    ".github/workflows/gateway-ci.yml",
+    ".github/workflows/kyc-ci.yml",
+    ".github/workflows/message-sandbox-ci.yml",
+    ".github/workflows/mobile-ci.yml",
+    ".github/workflows/notification-ci.yml",
+    ".github/workflows/partners-ci.yml",
+    ".github/workflows/payout-ci.yml",
+    ".github/workflows/realtime-ci.yml",
+    ".github/workflows/screening-ci.yml",
+    ".github/workflows/storyline-e2e.yml",
+    ".github/workflows/wallet-ci.yml",
+    ".github/workflows/web-ci.yml",
+    ".github/workflows/web-e2e.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "clients/web/package.json",
+    "kind": "dep",
+    "blob_sha": "bc9edf0677ba5b4f2655f9f17a3ae1c67ceee71a",
+    "ecosystem": "npm",
+    "bytes": 865,
+    "names": [
+     "next",
+     "qrcode",
+     "react",
+     "react-dom"
+    ],
+    "dev": [
+     "@playwright/test",
+     "@tailwindcss/turbopack",
+     "@types/node",
+     "@types/qrcode",
+     "@types/react",
+     "@types/react-dom",
+     "eslint",
+     "eslint-config-next",
+     "tailwindcss",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
+    "path": "microservices/Analytics/go.mod",
+    "kind": "dep",
+    "blob_sha": "44728da3877a961fe5f2225f260d7a30821e9e53",
+    "ecosystem": "go",
+    "bytes": 4314,
+    "names": [
+     "github.com/ClickHouse/clickhouse-go/v2",
+     "github.com/google/uuid",
+     "github.com/testcontainers/testcontainers-go",
+     "github.com/testcontainers/testcontainers-go/modules/clickhouse",
+     "github.com/testcontainers/testcontainers-go/modules/kafka",
+     "github.com/twmb/franz-go",
+     "github.com/twmb/franz-go/pkg/kadm",
+     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+     "go.opentelemetry.io/otel",
+     "go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc",
+     "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+     "go.opentelemetry.io/otel/metric",
+     "go.opentelemetry.io/otel/sdk",
+     "go.opentelemetry.io/otel/sdk/metric",
+     "go.opentelemetry.io/otel/trace",
+     "golang.org/x/sync"
+    ],
+    "dev": [
+     "dario.cat/mergo",
+     "github.com/Azure/go-ansiterm",
+     "github.com/ClickHouse/ch-go",
+     "github.com/Microsoft/go-winio",
+     "github.com/andybalholm/brotli",
+     "github.com/cenkalti/backoff/v4",
+     "github.com/cenkalti/backoff/v7",
+     "github.com/cespare/xxhash/v2",
+     "github.com/containerd/errdefs",
+     "github.com/containerd/errdefs/pkg",
+     "github.com/containerd/log",
+     "github.com/containerd/platforms",
+     "github.com/cpuguy83/dockercfg",
+     "github.com/distribution/reference",
+     "github.com/docker/go-connections",
+     "github.com/docker/go-units",
+     "github.com/ebitengine/purego",
+     "github.com/felixge/httpsnoop",
+     "github.com/go-faster/city",
+     "github.com/go-faster/errors",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/go-ole/go-ole",
+     "github.com/grpc-ecosystem/grpc-gateway/v2",
+     "github.com/klauspost/compress",
+     "github.com/lufia/plan9stats",
+     "github.com/magiconair/properties",
+     "github.com/mdelapenya/tlscert",
+     "github.com/moby/docker-image-spec",
+     "github.com/moby/go-archive",
+     "github.com/moby/moby/api",
+     "github.com/moby/moby/client",
+     "github.com/moby/patternmatcher",
+     "github.com/moby/sys/sequential",
+     "github.com/moby/sys/user",
+     "github.com/moby/sys/userns",
+     "github.com/moby/term",
+     "github.com/opencontainers/go-digest",
+     "github.com/opencontainers/image-spec",
+     "github.com/paulmach/orb",
+     "github.com/pierrec/lz4/v4",
+     "github.com/power-devops/perfstat",
+     "github.com/segmentio/asm",
+     "github.com/shirou/gopsutil/v4",
+     "github.com/shopspring/decimal",
+     "github.com/sirupsen/logrus",
+     "github.com/stretchr/testify",
+     "github.com/tklauser/go-sysconf",
+     "github.com/tklauser/numcpus",
+     "github.com/twmb/franz-go/pkg/kmsg",
+     "github.com/yusufpapurcu/wmi",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+     "go.opentelemetry.io/otel/log",
+     "go.opentelemetry.io/proto/otlp",
+     "go.yaml.in/yaml/v3",
+     "golang.org/x/crypto",
+     "golang.org/x/mod",
+     "golang.org/x/net",
+     "golang.org/x/sys",
+     "golang.org/x/text",
+     "google.golang.org/genproto/googleapis/api",
+     "google.golang.org/genproto/googleapis/rpc",
+     "google.golang.org/grpc",
+     "google.golang.org/protobuf",
+     "software.sslmate.com/src/go-pkcs12"
+    ]
+   },
+   {
+    "path": "microservices/Audit/go.mod",
+    "kind": "dep",
+    "blob_sha": "c5527e30a555995922fcf443d2be06059f849515",
+    "ecosystem": "go",
+    "bytes": 4202,
+    "names": [
+     "github.com/ClickHouse/clickhouse-go/v2",
+     "github.com/google/uuid",
+     "github.com/testcontainers/testcontainers-go",
+     "github.com/testcontainers/testcontainers-go/modules/clickhouse",
+     "github.com/testcontainers/testcontainers-go/modules/kafka",
+     "github.com/twmb/franz-go",
+     "github.com/twmb/franz-go/pkg/kadm",
+     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+     "go.opentelemetry.io/otel",
+     "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+     "go.opentelemetry.io/otel/sdk",
+     "go.opentelemetry.io/otel/trace",
+     "golang.org/x/sync"
+    ],
+    "dev": [
+     "dario.cat/mergo",
+     "github.com/Azure/go-ansiterm",
+     "github.com/ClickHouse/ch-go",
+     "github.com/Microsoft/go-winio",
+     "github.com/andybalholm/brotli",
+     "github.com/cenkalti/backoff/v4",
+     "github.com/cenkalti/backoff/v7",
+     "github.com/cespare/xxhash/v2",
+     "github.com/containerd/errdefs",
+     "github.com/containerd/errdefs/pkg",
+     "github.com/containerd/log",
+     "github.com/containerd/platforms",
+     "github.com/cpuguy83/dockercfg",
+     "github.com/distribution/reference",
+     "github.com/docker/go-connections",
+     "github.com/docker/go-units",
+     "github.com/ebitengine/purego",
+     "github.com/felixge/httpsnoop",
+     "github.com/go-faster/city",
+     "github.com/go-faster/errors",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/go-ole/go-ole",
+     "github.com/grpc-ecosystem/grpc-gateway/v2",
+     "github.com/klauspost/compress",
+     "github.com/lufia/plan9stats",
+     "github.com/magiconair/properties",
+     "github.com/mdelapenya/tlscert",
+     "github.com/moby/docker-image-spec",
+     "github.com/moby/go-archive",
+     "github.com/moby/moby/api",
+     "github.com/moby/moby/client",
+     "github.com/moby/patternmatcher",
+     "github.com/moby/sys/sequential",
+     "github.com/moby/sys/user",
+     "github.com/moby/sys/userns",
+     "github.com/moby/term",
+     "github.com/opencontainers/go-digest",
+     "github.com/opencontainers/image-spec",
+     "github.com/paulmach/orb",
+     "github.com/pierrec/lz4/v4",
+     "github.com/power-devops/perfstat",
+     "github.com/segmentio/asm",
+     "github.com/shirou/gopsutil/v4",
+     "github.com/shopspring/decimal",
+     "github.com/sirupsen/logrus",
+     "github.com/stretchr/testify",
+     "github.com/tklauser/go-sysconf",
+     "github.com/tklauser/numcpus",
+     "github.com/twmb/franz-go/pkg/kmsg",
+     "github.com/yusufpapurcu/wmi",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+     "go.opentelemetry.io/otel/log",
+     "go.opentelemetry.io/otel/metric",
+     "go.opentelemetry.io/proto/otlp",
+     "go.yaml.in/yaml/v3",
+     "golang.org/x/crypto",
+     "golang.org/x/mod",
+     "golang.org/x/net",
+     "golang.org/x/sys",
+     "golang.org/x/text",
+     "google.golang.org/genproto/googleapis/api",
+     "google.golang.org/genproto/googleapis/rpc",
+     "google.golang.org/grpc",
+     "google.golang.org/protobuf",
+     "software.sslmate.com/src/go-pkcs12"
+    ]
+   },
+   {
+    "path": "microservices/Realtime/go.mod",
+    "kind": "dep",
+    "blob_sha": "6b2923e34510701b2882f84de97d010457fb855c",
+    "ecosystem": "go",
+    "bytes": 3813,
+    "names": [
+     "github.com/testcontainers/testcontainers-go",
+     "github.com/testcontainers/testcontainers-go/modules/kafka",
+     "github.com/twmb/franz-go",
+     "github.com/twmb/franz-go/pkg/kadm",
+     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+     "go.opentelemetry.io/otel",
+     "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
+     "go.opentelemetry.io/otel/sdk",
+     "go.opentelemetry.io/otel/trace",
+     "golang.org/x/sync",
+     "github.com/coder/websocket"
+    ],
+    "dev": [
+     "dario.cat/mergo",
+     "github.com/Azure/go-ansiterm",
+     "github.com/Microsoft/go-winio",
+     "github.com/cenkalti/backoff/v4",
+     "github.com/containerd/errdefs",
+     "github.com/containerd/errdefs/pkg",
+     "github.com/containerd/log",
+     "github.com/containerd/platforms",
+     "github.com/cpuguy83/dockercfg",
+     "github.com/distribution/reference",
+     "github.com/docker/go-connections",
+     "github.com/docker/go-units",
+     "github.com/ebitengine/purego",
+     "github.com/go-ole/go-ole",
+     "github.com/lufia/plan9stats",
+     "github.com/magiconair/properties",
+     "github.com/mdelapenya/tlscert",
+     "github.com/moby/docker-image-spec",
+     "github.com/moby/go-archive",
+     "github.com/moby/moby/api",
+     "github.com/moby/moby/client",
+     "github.com/moby/patternmatcher",
+     "github.com/moby/sys/sequential",
+     "github.com/moby/sys/user",
+     "github.com/moby/sys/userns",
+     "github.com/moby/term",
+     "github.com/opencontainers/go-digest",
+     "github.com/opencontainers/image-spec",
+     "github.com/power-devops/perfstat",
+     "github.com/shirou/gopsutil/v4",
+     "github.com/sirupsen/logrus",
+     "github.com/stretchr/testify",
+     "github.com/tklauser/go-sysconf",
+     "github.com/tklauser/numcpus",
+     "github.com/yusufpapurcu/wmi",
+     "go.yaml.in/yaml/v3",
+     "golang.org/x/crypto",
+     "golang.org/x/mod",
+     "software.sslmate.com/src/go-pkcs12",
+     "github.com/cenkalti/backoff/v7",
+     "github.com/cespare/xxhash/v2",
+     "github.com/felixge/httpsnoop",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/google/uuid",
+     "github.com/grpc-ecosystem/grpc-gateway/v2",
+     "github.com/klauspost/compress",
+     "github.com/pierrec/lz4/v4",
+     "github.com/twmb/franz-go/pkg/kmsg",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/otel/exporters/otlp/otlptrace",
+     "go.opentelemetry.io/otel/log",
+     "go.opentelemetry.io/otel/metric",
+     "go.opentelemetry.io/proto/otlp",
+     "golang.org/x/net",
+     "golang.org/x/sys",
+     "golang.org/x/text",
+     "google.golang.org/genproto/googleapis/api",
+     "google.golang.org/genproto/googleapis/rpc",
+     "google.golang.org/grpc",
+     "google.golang.org/protobuf"
+    ]
+   },
+   {
+    "path": "tests/Storyline.EndToEndTests/Storyline.EndToEndTests.csproj",
+    "kind": "dep",
+    "blob_sha": "2259d0002b3cf431c27e7575cd44f2da72225a65",
+    "ecosystem": "csproj",
+    "bytes": 959,
+    "names": [
+     "Microsoft.NET.Test.Sdk",
+     "xunit",
+     "xunit.runner.visualstudio"
+    ]
+   },
+   {
+    "path": "tools/message-sandbox/go.mod",
+    "kind": "dep",
+    "blob_sha": "b4fe8d83075fd637ff32bc62911f77d11b6aa2ea",
+    "ecosystem": "go",
+    "bytes": 3079,
+    "names": [
+     "github.com/emersion/go-sasl",
+     "github.com/emersion/go-smtp",
+     "github.com/jackc/pgx/v5",
+     "github.com/testcontainers/testcontainers-go",
+     "github.com/testcontainers/testcontainers-go/modules/postgres",
+     "golang.org/x/sync"
+    ],
+    "dev": [
+     "dario.cat/mergo",
+     "github.com/Azure/go-ansiterm",
+     "github.com/Microsoft/go-winio",
+     "github.com/cenkalti/backoff/v4",
+     "github.com/cespare/xxhash/v2",
+     "github.com/containerd/errdefs",
+     "github.com/containerd/errdefs/pkg",
+     "github.com/containerd/log",
+     "github.com/containerd/platforms",
+     "github.com/cpuguy83/dockercfg",
+     "github.com/distribution/reference",
+     "github.com/docker/go-connections",
+     "github.com/docker/go-units",
+     "github.com/ebitengine/purego",
+     "github.com/felixge/httpsnoop",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/go-ole/go-ole",
+     "github.com/google/uuid",
+     "github.com/jackc/pgpassfile",
+     "github.com/jackc/pgservicefile",
+     "github.com/jackc/puddle/v2",
+     "github.com/klauspost/compress",
+     "github.com/lufia/plan9stats",
+     "github.com/magiconair/properties",
+     "github.com/moby/docker-image-spec",
+     "github.com/moby/go-archive",
+     "github.com/moby/moby/api",
+     "github.com/moby/moby/client",
+     "github.com/moby/patternmatcher",
+     "github.com/moby/sys/sequential",
+     "github.com/moby/sys/user",
+     "github.com/moby/sys/userns",
+     "github.com/moby/term",
+     "github.com/opencontainers/go-digest",
+     "github.com/opencontainers/image-spec",
+     "github.com/power-devops/perfstat",
+     "github.com/shirou/gopsutil/v4",
+     "github.com/sirupsen/logrus",
+     "github.com/stretchr/testify",
+     "github.com/tklauser/go-sysconf",
+     "github.com/tklauser/numcpus",
+     "github.com/yusufpapurcu/wmi",
+     "go.opentelemetry.io/auto/sdk",
+     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+     "go.opentelemetry.io/otel",
+     "go.opentelemetry.io/otel/metric",
+     "go.opentelemetry.io/otel/trace",
+     "go.yaml.in/yaml/v3",
+     "golang.org/x/crypto",
+     "golang.org/x/sys",
+     "golang.org/x/text"
+    ]
+   },
+   {
+    "path": ".claude/skills/archify/package.json",
+    "kind": "dep",
+    "blob_sha": "9fb02c8010fd158bee00b3406e0b58753c4794f5",
+    "ecosystem": "npm",
+    "bytes": 400
+   },
+   {
+    "path": "clients/mobile/android/build.gradle.kts",
+    "kind": "dep",
+    "blob_sha": "dbee657bb5b9158516486b3a1b47ef8b6fc72a2a",
+    "ecosystem": "gradle",
+    "bytes": 537
+   },
+   {
+    "path": "docs/manual/build/package.json",
+    "kind": "dep",
+    "blob_sha": "8700d8b4dbf49e3ef2cc69ed1d6186eef3d1d5d0",
+    "ecosystem": "npm",
+    "bytes": 402,
+    "names": [
+     "highlight.js",
+     "marked",
+     "pdf-lib",
+     "pdfjs-dist",
+     "puppeteer-core"
+    ]
+   },
+   {
+    "path": "clients/mobile/android/app/build.gradle.kts",
+    "kind": "dep",
+    "blob_sha": "643656f978daa0f66bbb29f63b25c1a9704a0451",
+    "ecosystem": "gradle",
+    "bytes": 1565
+   },
+   {
+    "path": "microservices/Accounting/tests/Accounting.API.Tests/Accounting.API.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "d8efda4d387cff6b0293a48e54a483d2ba677d84",
+    "ecosystem": "csproj",
+    "bytes": 499,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/tests/Accounting.Application.UnitTests/Accounting.Application.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "a3360071959e132b5b85dcd110772f07ae3428aa",
+    "ecosystem": "csproj",
+    "bytes": 465,
+    "names": [
+     "Microsoft.Extensions.TimeProvider.Testing",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/tests/Accounting.Domain.UnitTests/Accounting.Domain.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "0656cdb92d1d1d62acf79b12f7f56c2bbd9bedd0",
+    "ecosystem": "csproj",
+    "bytes": 169
+   },
+   {
+    "path": "microservices/Accounting/tests/Accounting.Infrastructure.IntegrationTests/Accounting.Infrastructure.IntegrationTests.csproj",
+    "kind": "dep",
+    "blob_sha": "624848c7d39fddab235f47bc2159a52c962733f5",
+    "ecosystem": "csproj",
+    "bytes": 576,
+    "names": [
+     "Microsoft.Extensions.TimeProvider.Testing",
+     "Testcontainers.PostgreSql"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/tests/Accounting.Infrastructure.UnitTests/Accounting.Infrastructure.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "23de01541c09a0833c54880ed6eda853ebfc7d4d",
+    "ecosystem": "csproj",
+    "bytes": 538,
+    "names": [
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "Microsoft.Extensions.TimeProvider.Testing",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/tests/Accounting.Worker.Tests/Accounting.Worker.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "c6828fe53396947c5c449de217796b92309124ec",
+    "ecosystem": "csproj",
+    "bytes": 508,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Gateway/src/Gateway.API/Gateway.API.csproj",
+    "kind": "dep",
+    "blob_sha": "16b273a3ce78444a707b74e4972a2ab694a53d3a",
+    "ecosystem": "csproj",
+    "bytes": 748,
+    "names": [
+     "Yarp.ReverseProxy",
+     "Microsoft.AspNetCore.Authentication.JwtBearer",
+     "OpenTelemetry.Exporter.OpenTelemetryProtocol",
+     "OpenTelemetry.Extensions.Hosting",
+     "OpenTelemetry.Instrumentation.AspNetCore",
+     "OpenTelemetry.Instrumentation.Http",
+     "OpenTelemetry.Instrumentation.Runtime"
+    ]
+   },
+   {
+    "path": "microservices/Gateway/tests/Gateway.API.Tests/Gateway.API.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "910638fd75e3e6469075947b4a1190eff7ec7a46",
+    "ecosystem": "csproj",
+    "bytes": 552,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing"
+    ]
+   },
+   {
+    "path": "microservices/KYC/tests/KYC.API.Tests/KYC.API.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "2d31b03552493e236c39ad563b9a22d691fa9b0f",
+    "ecosystem": "csproj",
+    "bytes": 429,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/KYC/tests/KYC.Application.UnitTests/KYC.Application.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "47a3956f1962c5d084d32b3db052d58e493c2be8",
+    "ecosystem": "csproj",
+    "bytes": 325,
+    "names": [
+     "Microsoft.Extensions.DependencyInjection",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/KYC/tests/KYC.Domain.UnitTests/KYC.Domain.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "99f0e011229475fd85c1606d37602b0c4f1d2d14",
+    "ecosystem": "csproj",
+    "bytes": 155
+   },
+   {
+    "path": "microservices/KYC/tests/KYC.EndToEndTests/KYC.EndToEndTests.csproj",
+    "kind": "dep",
+    "blob_sha": "43a1782f430156bc66264d8c2f594a81011822f4",
+    "ecosystem": "csproj",
+    "bytes": 346
+   },
+   {
+    "path": "microservices/KYC/tests/KYC.Infrastructure.IntegrationTests/KYC.Infrastructure.IntegrationTests.csproj",
+    "kind": "dep",
+    "blob_sha": "fd7c4a2e21710c1d81bdf4f6c8578baba25a9194",
+    "ecosystem": "csproj",
+    "bytes": 2149,
+    "names": [
+     "Microsoft.Extensions.Configuration",
+     "Microsoft.Extensions.DependencyInjection",
+     "Microsoft.Extensions.Logging",
+     "Testcontainers.Elasticsearch",
+     "Testcontainers.ClickHouse",
+     "Testcontainers.MongoDb",
+     "Testcontainers.MsSql",
+     "Testcontainers.PostgreSql",
+     "Testcontainers.Redis"
+    ]
+   },
+   {
+    "path": "microservices/KYC/tests/KYC.Infrastructure.UnitTests/KYC.Infrastructure.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "2b0136b3048fb4cabdfc77bbabe61a552b8029a9",
+    "ecosystem": "csproj",
+    "bytes": 1970,
+    "names": [
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "Microsoft.Extensions.Configuration",
+     "Microsoft.Extensions.DependencyInjection",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Notification/tests/Notification.Application.UnitTests/Notification.Application.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "f0636ffccd2f155b879b7a98e35f8db38c42737c",
+    "ecosystem": "csproj",
+    "bytes": 389,
+    "names": [
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Notification/tests/Notification.Domain.UnitTests/Notification.Domain.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "2b3227d87a459c420532fb200772f3ecc368bbb8",
+    "ecosystem": "csproj",
+    "bytes": 173
+   },
+   {
+    "path": "microservices/Notification/tests/Notification.Infrastructure.IntegrationTests/Notification.Infrastructure.IntegrationTests.csproj",
+    "kind": "dep",
+    "blob_sha": "b5ea98bd0456f81911fb7c3f1039f6b7ff92845e",
+    "ecosystem": "csproj",
+    "bytes": 689,
+    "names": [
+     "Testcontainers",
+     "Testcontainers.Kafka",
+     "Testcontainers.PostgreSql"
+    ]
+   },
+   {
+    "path": "microservices/Notification/tests/Notification.Infrastructure.UnitTests/Notification.Infrastructure.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "c305b1658d9fb3d88f633ac7a3d340e468983b1e",
+    "ecosystem": "csproj",
+    "bytes": 307
+   },
+   {
+    "path": "microservices/Notification/tests/Notification.Worker.Tests/Notification.Worker.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "59bb26d3c0fd9f11712518eca2e60526bf62bfb6",
+    "ecosystem": "csproj",
+    "bytes": 512,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Partners/tests/Partners.Domain.UnitTests/Partners.Domain.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "505b18f7621411357e2d18db45c53e73b270e0a1",
+    "ecosystem": "csproj",
+    "bytes": 165
+   },
+   {
+    "path": "microservices/Partners/tests/Partners.Infrastructure.IntegrationTests/Partners.Infrastructure.IntegrationTests.csproj",
+    "kind": "dep",
+    "blob_sha": "7eef9898a65988c2348a4e4e2a6e430b59c25239",
+    "ecosystem": "csproj",
+    "bytes": 572,
+    "names": [
+     "Microsoft.Extensions.TimeProvider.Testing",
+     "Testcontainers.PostgreSql"
+    ]
+   },
+   {
+    "path": "microservices/Partners/tests/Partners.Infrastructure.UnitTests/Partners.Infrastructure.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "61d3b7653ba647760c5e18409b13aea6d26bc807",
+    "ecosystem": "csproj",
+    "bytes": 572,
+    "names": [
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "Microsoft.Extensions.TimeProvider.Testing",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Partners/tests/Partners.Worker.Tests/Partners.Worker.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "0da8d5652382842bb35ff05781b9695b6e118ff3",
+    "ecosystem": "csproj",
+    "bytes": 504,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Payout/tests/Payout.API.Tests/Payout.API.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "10309866a7e2368638baa9d074be5bfcd991a473",
+    "ecosystem": "csproj",
+    "bytes": 491,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Payout/tests/Payout.Domain.UnitTests/Payout.Domain.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "4a8a95f771d22c6bb2bf3d734e372f5a7f57eee2",
+    "ecosystem": "csproj",
+    "bytes": 161
+   },
+   {
+    "path": "microservices/Payout/tests/Payout.Infrastructure.IntegrationTests/Payout.Infrastructure.IntegrationTests.csproj",
+    "kind": "dep",
+    "blob_sha": "af255370448f59d6df4a814f91d4585e835c567e",
+    "ecosystem": "csproj",
+    "bytes": 568,
+    "names": [
+     "Microsoft.Extensions.TimeProvider.Testing",
+     "Testcontainers.PostgreSql"
+    ]
+   },
+   {
+    "path": "microservices/Payout/tests/Payout.Infrastructure.UnitTests/Payout.Infrastructure.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "67198aa2da784053f1e71ff064e00179b3be0679",
+    "ecosystem": "csproj",
+    "bytes": 530,
+    "names": [
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "Microsoft.Extensions.TimeProvider.Testing",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Payout/tests/Payout.Worker.Tests/Payout.Worker.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "8ccbd953c2d8b997c07f1a2a62efce535232fdfd",
+    "ecosystem": "csproj",
+    "bytes": 500,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Screening/tests/Screening.API.Tests/Screening.API.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "66d2e7644f433e95b5d3fed32ea07ccfa9595968",
+    "ecosystem": "csproj",
+    "bytes": 625,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Screening/tests/Screening.Application.UnitTests/Screening.Application.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "9e62a369ce1803e3d0a95b1149d9352d33d960c9",
+    "ecosystem": "csproj",
+    "bytes": 377,
+    "names": [
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Screening/tests/Screening.Domain.UnitTests/Screening.Domain.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "886d9fe277655c12a47b305c377e14f1d71676c0",
+    "ecosystem": "csproj",
+    "bytes": 167
+   },
+   {
+    "path": "microservices/Screening/tests/Screening.Infrastructure.IntegrationTests/Screening.Infrastructure.IntegrationTests.csproj",
+    "kind": "dep",
+    "blob_sha": "52766690730a07d9b563a2814dcb935e61fa850f",
+    "ecosystem": "csproj",
+    "bytes": 1029,
+    "names": [
+     "Testcontainers.Elasticsearch",
+     "Testcontainers.PostgreSql"
+    ]
+   },
+   {
+    "path": "microservices/Screening/tests/Screening.Infrastructure.UnitTests/Screening.Infrastructure.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "49181230ecd3dd8a15958625f75f462d09a7507a",
+    "ecosystem": "csproj",
+    "bytes": 732,
+    "names": [
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Screening/tests/Screening.Worker.Tests/Screening.Worker.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "7e63eac1856701b55bc9b6854527b46460d309fb",
+    "ecosystem": "csproj",
+    "bytes": 634,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Wallet/tests/Wallet.API.Tests/Wallet.API.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "965c3314bef972d28993299890184c6ac8b82c41",
+    "ecosystem": "csproj",
+    "bytes": 491,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Wallet/tests/Wallet.Application.UnitTests/Wallet.Application.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "dabe6f0e9f54cc0080b463db59825a9ead338cd6",
+    "ecosystem": "csproj",
+    "bytes": 366,
+    "names": [
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Wallet/tests/Wallet.Domain.UnitTests/Wallet.Domain.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "1217f8a67f5eb1dc3fcc2b9268e0a904398d7592",
+    "ecosystem": "csproj",
+    "bytes": 161
+   },
+   {
+    "path": "microservices/Wallet/tests/Wallet.Infrastructure.IntegrationTests/Wallet.Infrastructure.IntegrationTests.csproj",
+    "kind": "dep",
+    "blob_sha": "3f15ecfab1f61cfa59c5a2f7b0a7060793150975",
+    "ecosystem": "csproj",
+    "bytes": 484,
+    "names": [
+     "Testcontainers.PostgreSql"
+    ]
+   },
+   {
+    "path": "microservices/Wallet/tests/Wallet.Infrastructure.UnitTests/Wallet.Infrastructure.UnitTests.csproj",
+    "kind": "dep",
+    "blob_sha": "edfd0e60af44e3553e50a8bb55ae814562d80f04",
+    "ecosystem": "csproj",
+    "bytes": 453,
+    "names": [
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": "microservices/Wallet/tests/Wallet.Worker.Tests/Wallet.Worker.Tests.csproj",
+    "kind": "dep",
+    "blob_sha": "5dd25e72926ff2933ed178ddf6574bb9663aaf6c",
+    "ecosystem": "csproj",
+    "bytes": 500,
+    "names": [
+     "Microsoft.AspNetCore.Mvc.Testing",
+     "Microsoft.EntityFrameworkCore.Sqlite",
+     "NSubstitute"
+    ]
+   },
+   {
+    "path": ".claude/skills/archify/modules/code-analysis/package.json",
+    "kind": "dep",
+    "blob_sha": "3d9720a63e7f4f63d36c349d8dace64c182a7144",
+    "ecosystem": "npm",
+    "bytes": 1184,
+    "dev": [
+     "@types/node",
+     "@xmldom/xmldom",
+     "ajv",
+     "ajv-draft-04",
+     "ajv-formats",
+     "esbuild",
+     "java-parser",
+     "typescript"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/src/Application/Accounting.Application/Accounting.Application.csproj",
+    "kind": "dep",
+    "blob_sha": "96c1652205ac46f5de24168e9a957ae52a87d2a1",
+    "ecosystem": "csproj",
+    "bytes": 914,
+    "names": [
+     "FluentValidation.DependencyInjectionExtensions",
+     "Mehedi.Application.SharedKernel",
+     "Mehedi.EventBus.Abstractions",
+     "Mehedi.Mediator",
+     "Microsoft.Extensions.DependencyInjection.Abstractions",
+     "Microsoft.Extensions.Logging.Abstractions",
+     "Microsoft.Extensions.Options"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/src/Core/Accounting.Domain/Accounting.Domain.csproj",
+    "kind": "dep",
+    "blob_sha": "d5eba43238881673da2c02ebf1ff4f5dac1db163",
+    "ecosystem": "csproj",
+    "bytes": 399,
+    "names": [
+     "Mehedi.Core.SharedKernel"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/src/Infrastructures/Accounting.Infrastructure/Accounting.Infrastructure.csproj",
+    "kind": "dep",
+    "blob_sha": "ac059b4e807d96f5b72f7ac4337d01e37a2041e5",
+    "ecosystem": "csproj",
+    "bytes": 1456,
+    "names": [
+     "Mehedi.EventBus.Kafka",
+     "Mehedi.EventBus.Outbox",
+     "Microsoft.EntityFrameworkCore.Relational",
+     "Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore",
+     "Npgsql.EntityFrameworkCore.PostgreSQL",
+     "Microsoft.AspNetCore.Authentication.JwtBearer",
+     "OpenTelemetry.Exporter.OpenTelemetryProtocol",
+     "OpenTelemetry.Extensions.Hosting",
+     "OpenTelemetry.Instrumentation.AspNetCore",
+     "OpenTelemetry.Instrumentation.Http",
+     "OpenTelemetry.Instrumentation.Runtime"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/src/Presentation/Accounting.API/Accounting.API.csproj",
+    "kind": "dep",
+    "blob_sha": "aa7d797193d3e43abc0ed11c19abf3bc92e3c106",
+    "ecosystem": "csproj",
+    "bytes": 867,
+    "names": [
+     "Microsoft.AspNetCore.OpenApi",
+     "Microsoft.EntityFrameworkCore.Design"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/src/Presentation/Accounting.Worker/Accounting.Worker.csproj",
+    "kind": "dep",
+    "blob_sha": "5ffc4ef35044f8f38bf433cae8568a6a90c327ba",
+    "ecosystem": "csproj",
+    "bytes": 767
+   },
+   {
+    "path": "microservices/KYC/src/Application/KYC.Application/KYC.Application.csproj",
+    "kind": "dep",
+    "blob_sha": "5507193aefea6136ed9d35879334813b9c93b858",
+    "ecosystem": "csproj",
+    "bytes": 611,
+    "names": [
+     "FluentValidation.DependencyInjectionExtensions",
+     "Mehedi.Mediator",
+     "Mehedi.Application.SharedKernel",
+     "Mehedi.EventBus.Abstractions",
+     "Microsoft.Extensions.DependencyInjection.Abstractions",
+     "Microsoft.Extensions.Logging.Abstractions"
+    ]
+   },
+   {
+    "path": "microservices/KYC/src/Core/KYC.Domain/KYC.Domain.csproj",
+    "kind": "dep",
+    "blob_sha": "365b04d5cf283cb4e060a884de7db3a9aa3feaca",
+    "ecosystem": "csproj",
+    "bytes": 158
+   },
+   {
+    "path": "microservices/KYC/src/Infrastructures/KYC.Analytics.ClickHouse.Infrastructure/KYC.Analytics.ClickHouse.Infrastructure.csproj",
+    "kind": "dep",
+    "blob_sha": "447b8be4d444714dd6c7990e408d9383eac15590",
+    "ecosystem": "csproj",
+    "bytes": 786,
+    "names": [
+     "ClickHouse.Client",
+     "Microsoft.Extensions.Hosting.Abstractions",
+     "Microsoft.Extensions.Options.ConfigurationExtensions",
+     "Microsoft.Extensions.Options.DataAnnotations"
+    ]
+   },
+   {
+    "path": "microservices/KYC/src/Infrastructures/KYC.BackgroundJobs.Infrastructure/KYC.BackgroundJobs.Infrastructure.csproj",
+    "kind": "dep",
+    "blob_sha": "62f45d31a230003e83b791072a65008b64793847",
+    "ecosystem": "csproj",
+    "bytes": 1293,
+    "names": [
+     "Microsoft.EntityFrameworkCore",
+     "Microsoft.EntityFrameworkCore.Relational",
+     "Microsoft.EntityFrameworkCore.Design",
+     "Microsoft.Extensions.Hosting.Abstractions",
+     "Microsoft.Extensions.Options.ConfigurationExtensions",
+     "Microsoft.Extensions.Options.DataAnnotations",
+     "Npgsql.EntityFrameworkCore.PostgreSQL"
+    ]
+   },
+   {
+    "path": "clients/web/Dockerfile",
+    "kind": "image",
+    "blob_sha": "02e843533a830a275f1986fc128d413453e02870",
+    "bytes": 1401,
+    "images": [
+     "${NODE_IMAGE}"
+    ]
+   },
+   {
+    "path": "microservices/Accounting/Dockerfile",
+    "kind": "image",
+    "blob_sha": "13fdea7d8f956f36bbaa2b6e109fc86513e49074",
+    "bytes": 3087,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "microservices/Analytics/Dockerfile",
+    "kind": "image",
+    "blob_sha": "5d61139aa1852d8fa8b82cd8937c8ac977b76469",
+    "bytes": 1323,
+    "images": [
+     "golang:1.27",
+     "gcr.io/distroless/static-debian12:nonroot"
+    ]
+   },
+   {
+    "path": "microservices/Audit/Dockerfile",
+    "kind": "image",
+    "blob_sha": "b8b4f745461b2a251c14ee61d8256b92f107d79c",
+    "bytes": 1261,
+    "images": [
+     "golang:1.27",
+     "gcr.io/distroless/static-debian12:nonroot"
+    ]
+   },
+   {
+    "path": "microservices/Gateway/Dockerfile",
+    "kind": "image",
+    "blob_sha": "f97e423b36fe5a7049a96e755b993d3f0c6cff68",
+    "bytes": 1447,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "microservices/KYC/Dockerfile",
+    "kind": "image",
+    "blob_sha": "7d3ae4d6a8fa6687b38f87c94f3c58d66bcbbbc2",
+    "bytes": 2658,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "microservices/Notification/Dockerfile",
+    "kind": "image",
+    "blob_sha": "e3c6f99f61ee2fd49bb9254a413e2597e7602186",
+    "bytes": 2158,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "microservices/Partners/Dockerfile",
+    "kind": "image",
+    "blob_sha": "384724d84773bbc7206a386238d9ea6edbea230f",
+    "bytes": 2092,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "microservices/Payout/Dockerfile",
+    "kind": "image",
+    "blob_sha": "3246cc2ac0a4b647cda5cfd9b878aa4ee85ebe58",
+    "bytes": 3027,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "microservices/Realtime/Dockerfile",
+    "kind": "image",
+    "blob_sha": "20aabde3ea3c8ef8e4efd05a21dc57fa4ca1baa7",
+    "bytes": 755,
+    "images": [
+     "golang:1.27",
+     "gcr.io/distroless/static-debian12:nonroot"
+    ]
+   },
+   {
+    "path": "microservices/Screening/Dockerfile",
+    "kind": "image",
+    "blob_sha": "ce4b5df6b9ba7eb32584c491ec066f8ee431435c",
+    "bytes": 3072,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "microservices/Wallet/Dockerfile",
+    "kind": "image",
+    "blob_sha": "3b09b221ad125a4e13a42cb3523b48e1203d5d29",
+    "bytes": 3027,
+    "images": [
+     "mcr.microsoft.com/dotnet/sdk:10.0",
+     "mcr.microsoft.com/dotnet/aspnet:10.0"
+    ]
+   },
+   {
+    "path": "tools/message-sandbox/Dockerfile",
+    "kind": "image",
+    "blob_sha": "e0f7185ff077fa8aba58dea699d4fab526dfb362",
+    "bytes": 899,
+    "images": [
+     "golang:1.27",
+     "gcr.io/distroless/static-debian12:nonroot"
+    ]
+   },
+   {
+    "path": ".github/workflows/accounting-ci.yml",
+    "kind": "ci",
+    "blob_sha": "221d6c5fc0c2d62a5b021effaf5414bbf1821560",
+    "bytes": 2872
+   },
+   {
+    "path": ".github/workflows/analytics-ci.yml",
+    "kind": "ci",
+    "blob_sha": "eb6502759d96e34ba27332ccbc06552a273346ee",
+    "bytes": 1673
+   },
+   {
+    "path": ".github/workflows/audit-ci.yml",
+    "kind": "ci",
+    "blob_sha": "9c6d1f463b839c42de638f8c9591acee3b66c57f",
+    "bytes": 1603
+   },
+   {
+    "path": ".github/workflows/gateway-ci.yml",
+    "kind": "ci",
+    "blob_sha": "4f696d3c0c8092b2387b4fee242c4d8fe58c143d",
+    "bytes": 2777
+   },
+   {
+    "path": ".github/workflows/kyc-ci.yml",
+    "kind": "ci",
+    "blob_sha": "47f849feab6ce59f51d39403e3bee23d72496ba1",
+    "bytes": 5494
+   },
+   {
+    "path": ".github/workflows/message-sandbox-ci.yml",
+    "kind": "ci",
+    "blob_sha": "ed84f41d2c4f142803a2352b5423e67e6a7b2194",
+    "bytes": 1442
+   },
+   {
+    "path": ".github/workflows/mobile-ci.yml",
+    "kind": "ci",
+    "blob_sha": "d51a93d4e42d0e791ff78d089d5c6e6c50fd7379",
+    "bytes": 3096
+   },
+   {
+    "path": ".github/workflows/notification-ci.yml",
+    "kind": "ci",
+    "blob_sha": "cb1f942016e2908cd554f42914dc97b1c6234573",
+    "bytes": 2709
+   },
+   {
+    "path": ".github/workflows/partners-ci.yml",
+    "kind": "ci",
+    "blob_sha": "1cd2929f9ba9e298ce2f7815df561834b9c0eb39",
+    "bytes": 2688
+   },
+   {
+    "path": ".github/workflows/payout-ci.yml",
+    "kind": "ci",
+    "blob_sha": "cac47843dce559634f6bf56dbf1145b64ea5620a",
+    "bytes": 2642
+   },
+   {
+    "path": ".github/workflows/realtime-ci.yml",
+    "kind": "ci",
+    "blob_sha": "d11738fa128bddc08b51126e8fc90452a7fbbab0",
+    "bytes": 1473
+   },
+   {
+    "path": ".github/workflows/screening-ci.yml",
+    "kind": "ci",
+    "blob_sha": "013d29f6ad7a0aa99c16f2fa95745b9de121904e",
+    "bytes": 2792
+   },
+   {
+    "path": ".github/workflows/storyline-e2e.yml",
+    "kind": "ci",
+    "blob_sha": "622694204635ff6e8f1e6744e72a345b9f1018ba",
+    "bytes": 4290
+   },
+   {
+    "path": ".github/workflows/wallet-ci.yml",
+    "kind": "ci",
+    "blob_sha": "b84c1ec22a6fab9ca86e0da5e15a787ed4d711d6",
+    "bytes": 2608
+   },
+   {
+    "path": ".github/workflows/web-ci.yml",
+    "kind": "ci",
+    "blob_sha": "ad1b3b2c9e1c185eec2f6ddc8b31c040df0b84a8",
+    "bytes": 1326
+   },
+   {
+    "path": ".github/workflows/web-e2e.yml",
+    "kind": "ci",
+    "blob_sha": "ca0f37a83c780e042d8a97d1fffa3d63f417b3c3",
+    "bytes": 3427
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [
+    "tools/message-sandbox/internal/adapters/store/postgres/postgres.go",
+    "tools/message-sandbox/internal/adapters/store/postgres/postgres_integration_test.go",
+    "tools/message-sandbox/internal/adapters/http/api.go",
+    "tools/message-sandbox/internal/adapters/http/api_test.go",
+    "tools/message-sandbox/internal/adapters/http/ui.go",
+    "tools/message-sandbox/internal/adapters/smtp/mime.go",
+    "tools/message-sandbox/internal/adapters/smtp/mime_test.go",
+    "tools/message-sandbox/internal/adapters/smtp/server.go",
+    "tools/message-sandbox/internal/adapters/smtp/server_test.go",
+    "tools/message-sandbox/internal/adapters/http/templates/inbox.html",
+    "tools/message-sandbox/internal/adapters/http/templates/layout.html",
+    "tools/message-sandbox/internal/adapters/http/templates/message.html",
+    "tools/message-sandbox/internal/adapters/store/memory/memory.go",
+    "tools/message-sandbox/internal/adapters/store/memory/memory_test.go"
+   ],
+   "matrix_urls": [
+    "https://github.com/rabbicse/distcache"
+   ]
+  },
+  "fail_count": 0
+ },
+ "fclairamb/dbbat": {
+  "fn": "fclairamb/dbbat",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:32:25Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-17",
+  "stars": 10,
+  "tree": {
+   "sha": "8f64595b6d14eb55c07618a8a17d9d17e338a3c9",
+   "etag": "W/\"f4d07bdda545f2e18c79f020673d1b18155859c71f2ad7ae358434de39ae5e46\"",
+   "truncated": false,
+   "path_count": 1822,
+   "matched": [
+    "go.mod",
+    "front/package.json",
+    "website/package.json",
+    "Dockerfile",
+    "docker-compose.yml",
+    "charts/dbbat/values.yaml",
+    ".github/workflows/auto-merge.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/image.yml",
+    ".github/workflows/integration.yml",
+    ".github/workflows/release-please.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/semantic-pr.yml",
+    ".github/workflows/showcase.yml",
+    ".github/workflows/website.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "go.mod",
+    "kind": "dep",
+    "blob_sha": "5c665cc4da700e42bbc31997d3c211055355a620",
+    "ecosystem": "go",
+    "bytes": 11615,
+    "names": [
+     "github.com/coreos/go-oidc/v3",
+     "github.com/docker/go-units",
+     "github.com/gin-gonic/gin",
+     "github.com/go-mysql-org/go-mysql",
+     "github.com/go-sql-driver/mysql",
+     "github.com/google/uuid",
+     "github.com/gopacket/gopacket",
+     "github.com/gorilla/websocket",
+     "github.com/jackc/pgx/v5",
+     "github.com/knadh/koanf/parsers/json",
+     "github.com/knadh/koanf/parsers/toml/v2",
+     "github.com/knadh/koanf/parsers/yaml",
+     "github.com/knadh/koanf/providers/env/v2",
+     "github.com/knadh/koanf/providers/file",
+     "github.com/knadh/koanf/providers/structs",
+     "github.com/knadh/koanf/v2",
+     "github.com/microsoft/go-mssqldb",
+     "github.com/moby/moby/api",
+     "github.com/modelcontextprotocol/go-sdk",
+     "github.com/parquet-go/parquet-go",
+     "github.com/sijms/go-ora/v3",
+     "github.com/slack-go/slack",
+     "github.com/stretchr/testify",
+     "github.com/testcontainers/testcontainers-go",
+     "github.com/testcontainers/testcontainers-go/modules/k3s",
+     "github.com/testcontainers/testcontainers-go/modules/mysql",
+     "github.com/testcontainers/testcontainers-go/modules/postgres",
+     "github.com/uptrace/bun",
+     "github.com/uptrace/bun/dialect/pgdialect",
+     "github.com/uptrace/bun/driver/pgdriver",
+     "github.com/urfave/cli/v3",
+     "github.com/xdg-go/scram",
+     "go.mongodb.org/mongo-driver/v2",
+     "gocloud.dev",
+     "golang.org/x/crypto",
+     "golang.org/x/oauth2",
+     "golang.org/x/text",
+     "gopkg.in/yaml.v3",
+     "k8s.io/api",
+     "k8s.io/apimachinery",
+     "k8s.io/client-go",
+     "k8s.io/streaming"
+    ],
+    "dev": [
+     "dario.cat/mergo",
+     "filippo.io/edwards25519",
+     "github.com/Azure/go-ansiterm",
+     "github.com/Microsoft/go-winio",
+     "github.com/andybalholm/brotli",
+     "github.com/aws/aws-sdk-go-v2",
+     "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
+     "github.com/aws/aws-sdk-go-v2/config",
+     "github.com/aws/aws-sdk-go-v2/credentials",
+     "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
+     "github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager",
+     "github.com/aws/aws-sdk-go-v2/internal/configsources",
+     "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
+     "github.com/aws/aws-sdk-go-v2/internal/v4a",
+     "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
+     "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
+     "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
+     "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
+     "github.com/aws/aws-sdk-go-v2/service/s3",
+     "github.com/aws/aws-sdk-go-v2/service/signin",
+     "github.com/aws/aws-sdk-go-v2/service/sso",
+     "github.com/aws/aws-sdk-go-v2/service/ssooidc",
+     "github.com/aws/aws-sdk-go-v2/service/sts",
+     "github.com/aws/smithy-go",
+     "github.com/bytedance/gopkg",
+     "github.com/bytedance/sonic",
+     "github.com/bytedance/sonic/loader",
+     "github.com/cenkalti/backoff/v4",
+     "github.com/cespare/xxhash/v2",
+     "github.com/cloudwego/base64x",
+     "github.com/containerd/errdefs",
+     "github.com/containerd/errdefs/pkg",
+     "github.com/containerd/log",
+     "github.com/containerd/platforms",
+     "github.com/coreos/go-semver",
+     "github.com/cpuguy83/dockercfg",
+     "github.com/davecgh/go-spew",
+     "github.com/distribution/reference",
+     "github.com/docker/go-connections",
+     "github.com/ebitengine/purego",
+     "github.com/emicklei/go-restful/v3",
+     "github.com/fatih/structs",
+     "github.com/felixge/httpsnoop",
+     "github.com/fsnotify/fsnotify",
+     "github.com/fxamacker/cbor/v2",
+     "github.com/gabriel-vasile/mimetype",
+     "github.com/gin-contrib/sse",
+     "github.com/go-jose/go-jose/v4",
+     "github.com/go-logr/logr",
+     "github.com/go-logr/stdr",
+     "github.com/go-ole/go-ole",
+     "github.com/go-openapi/jsonpointer",
+     "github.com/go-openapi/jsonreference",
+     "github.com/go-openapi/swag",
+     "github.com/go-openapi/swag/cmdutils",
+     "github.com/go-openapi/swag/conv",
+     "github.com/go-openapi/swag/fileutils",
+     "github.com/go-openapi/swag/jsonutils",
+     "github.com/go-openapi/swag/loading",
+     "github.com/go-openapi/swag/mangling",
+     "github.com/go-openapi/swag/netutils",
+     "github.com/go-openapi/swag/pools",
+     "github.com/go-openapi/swag/stringutils",
+     "github.com/go-openapi/swag/typeutils",
+     "github.com/go-openapi/swag/yamlutils",
+     "github.com/go-playground/locales",
+     "github.com/go-playground/universal-translator",
+     "github.com/go-playground/validator/v10",
+     "github.com/go-viper/mapstructure/v2",
+     "github.com/goccy/go-json",
+     "github.com/goccy/go-yaml",
+     "github.com/golang-sql/civil",
+     "github.com/golang-sql/sqlexp",
+     "github.com/google/gnostic-models",
+     "github.com/google/jsonschema-go",
+     "github.com/google/wire",
+     "github.com/googleapis/gax-go/v2",
+     "github.com/jackc/pgpassfile",
+     "github.com/jackc/pgservicefile",
+     "github.com/jinzhu/inflection"
+    ]
+   },
+   {
+    "path": "front/package.json",
+    "kind": "dep",
+    "blob_sha": "1a0d3d8700e2ee511ba7bd43cba580e10a27f0b6",
+    "ecosystem": "npm",
+    "bytes": 3005,
+    "names": [
+     "@hookform/resolvers",
+     "@radix-ui/react-alert-dialog",
+     "@radix-ui/react-checkbox",
+     "@radix-ui/react-collapsible",
+     "@radix-ui/react-dialog",
+     "@radix-ui/react-dropdown-menu",
+     "@radix-ui/react-label",
+     "@radix-ui/react-popover",
+     "@radix-ui/react-scroll-area",
+     "@radix-ui/react-select",
+     "@radix-ui/react-separator",
+     "@radix-ui/react-slot",
+     "@radix-ui/react-switch",
+     "@radix-ui/react-tooltip",
+     "@tailwindcss/vite",
+     "@tanstack/react-query",
+     "@tanstack/react-router",
+     "class-variance-authority",
+     "clsx",
+     "cmdk",
+     "date-fns",
+     "lucide-react",
+     "openapi-fetch",
+     "react",
+     "react-dom",
+     "react-hook-form",
+     "sonner",
+     "tailwind-merge",
+     "tailwindcss",
+     "zod"
+    ],
+    "dev": [
+     "@eslint/js",
+     "@playwright/test",
+     "@tanstack/react-router-devtools",
+     "@tanstack/router-plugin",
+     "@types/node",
+     "@types/pg",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react-swc",
+     "eslint",
+     "eslint-plugin-react-hooks",
+     "eslint-plugin-react-refresh",
+     "globals",
+     "openapi-typescript",
+     "pg",
+     "tw-animate-css",
+     "typescript",
+     "typescript-eslint",
+     "vite"
+    ]
+   },
+   {
+    "path": "website/package.json",
+    "kind": "dep",
+    "blob_sha": "69cdeab1f46f327b99f046bbc67681f9b2c35ad0",
+    "ecosystem": "npm",
+    "bytes": 1280,
+    "names": [
+     "@docusaurus/core",
+     "@docusaurus/faster",
+     "@docusaurus/plugin-client-redirects",
+     "@docusaurus/preset-classic",
+     "@mdx-js/react",
+     "clsx",
+     "prism-react-renderer",
+     "react",
+     "react-dom"
+    ],
+    "dev": [
+     "@docusaurus/module-type-aliases",
+     "@docusaurus/tsconfig",
+     "@docusaurus/types",
+     "typescript"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "dc5d627e81edea6b6d9cee01c177e90823a4e840",
+    "bytes": 3030,
+    "images": [
+     "oven/bun:1.4.5",
+     "golang:1.27.5-trixie",
+     "gcr.io/distroless/base-debian13:nonroot"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "9eb0dbcb5e932c2ebaac6b9f63192fcf5afb0efc",
+    "bytes": 1312,
+    "images": [
+     "postgres:15"
+    ]
+   },
+   {
+    "path": "charts/dbbat/values.yaml",
+    "kind": "image",
+    "blob_sha": "65dc7a30ce37d514bbbf404f9b82ab8ff38f86bb",
+    "bytes": 13222
+   },
+   {
+    "path": ".github/workflows/auto-merge.yml",
+    "kind": "ci",
+    "blob_sha": "0df9ee6a5d31eeb500c4f8eb241f47eb665326ae",
+    "bytes": 3610
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "fc8e755e36c0c121d0fd4783fc6b653b222b57ac",
+    "bytes": 13692
+   },
+   {
+    "path": ".github/workflows/image.yml",
+    "kind": "ci",
+    "blob_sha": "5718b7595de57be1dbc16dbef92f9b6ae2bb0775",
+    "bytes": 3294
+   },
+   {
+    "path": ".github/workflows/integration.yml",
+    "kind": "ci",
+    "blob_sha": "73b71b8adf01fea3b6fea662670525ec960fff1c",
+    "bytes": 12457,
+    "images": [
+     "gvenzl/oracle-xe:18.4.0-slim"
+    ]
+   },
+   {
+    "path": ".github/workflows/release-please.yml",
+    "kind": "ci",
+    "blob_sha": "d9d76eabf5da5da94fc4fbb2bab4215f3a36c95d",
+    "bytes": 2197
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "c54d04cff9893bae76a04a9bef84e02ad1ceb526",
+    "bytes": 9002
+   },
+   {
+    "path": ".github/workflows/semantic-pr.yml",
+    "kind": "ci",
+    "blob_sha": "b9dd4e7f65e97d8f47b56e2b4012e322628dabe3",
+    "bytes": 1014
+   },
+   {
+    "path": ".github/workflows/showcase.yml",
+    "kind": "ci",
+    "blob_sha": "760841f63965f681609fd0654b134b16ef06423d",
+    "bytes": 6938
+   },
+   {
+    "path": ".github/workflows/website.yml",
+    "kind": "ci",
+    "blob_sha": "4e3220e3f3098b1f5841933479d555b4e9f08e9e",
+    "bytes": 1184
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md",
+    "website/docs/changelog.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [
+    "internal/proxy/oracle/capture_dialect_guard_test.go",
+    "internal/proxy/oracle/lob_dialects_test.go",
+    "internal/proxy/oracle/long_dialects_test.go",
+    "internal/store/pgdriver_log.go",
+    "internal/store/pgdriver_log_test.go",
+    "website/plugins/llms-txt.ts",
+    "internal/proxy/shared/connector.go",
+    "internal/proxy/shared/connector_test.go",
+    "internal/proxy/shared/sqlcomments_dialect_test.go",
+    "specs/done/2026/08/2026-08-07-adopt-eslint-plugin-react-hooks-7-1.md",
+    "specs/done/2026/09/2026-09-21-03-oci-capture-harness-dialect-guard-gaps.md",
+    "specs/done/2026/09/2026-09-22-06-oracle-a-seven-column-fetch-loses-its-rows-on-both-non-64-bit-dialects.md",
+    "specs/done/2026/09/2026-09-22-07-oracle-lob-framing-is-measured-on-one-dialect-only.md",
+    "specs/done/2026/11/2026-11-30-07-per-dialect-sql-comment-lexer.md"
+   ]
+  },
+  "fail_count": 0
+ },
+ "kakaroto757/teo-lang": {
+  "fn": "kakaroto757/teo-lang",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:37:59Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-13",
+  "stars": 5,
+  "tree": {
+   "sha": "b513b10adb1d58f6bbc44ab0a80b2dc71b84a54c",
+   "etag": "W/\"057cb4ce7f780b02a284e9a11ff273e0a047a0b4d94b8bf14d26c4e0440fee3e\"",
+   "truncated": false,
+   "path_count": 105,
+   "matched": [
+    "requirements.txt",
+    "vscode-teo/package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "requirements.txt",
+    "kind": "dep",
+    "blob_sha": "fcf283a84be6f05bc49763ee4a27481ade8079e0",
+    "ecosystem": "pypi",
+    "bytes": 281,
+    "names": [
+     "pillow"
+    ]
+   },
+   {
+    "path": "vscode-teo/package.json",
+    "kind": "dep",
+    "blob_sha": "98225c9088cb672fbc8836d366b29970d3d1acc4",
+    "ecosystem": "npm",
+    "bytes": 3620
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "rimaa71/fortify": {
+  "fn": "rimaa71/fortify",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:47:01Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-05",
+  "stars": 3,
+  "tree": {
+   "sha": "64f9b45fa2c4bc40333ca0217ec541ce4bc6f763",
+   "etag": "W/\"9d322c7213c5a69ea33a3605b23a2b4c68755d8e50f83a42e84cbd0ebcbe81eb\"",
+   "truncated": false,
+   "path_count": 109,
+   "matched": [
+    "package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "e395a372c8968d940b286e5d24c3c1cc5e81db3f",
+    "ecosystem": "npm",
+    "bytes": 3888,
+    "names": [
+     "better-sqlite3"
+    ],
+    "dev": [
+     "@radix-ui/react-checkbox",
+     "@radix-ui/react-dialog",
+     "@radix-ui/react-label",
+     "@radix-ui/react-popover",
+     "@radix-ui/react-progress",
+     "@radix-ui/react-radio-group",
+     "@radix-ui/react-scroll-area",
+     "@radix-ui/react-select",
+     "@radix-ui/react-separator",
+     "@radix-ui/react-slider",
+     "@radix-ui/react-slot",
+     "@radix-ui/react-switch",
+     "@radix-ui/react-tabs",
+     "@radix-ui/react-tooltip",
+     "@tanstack/react-query",
+     "@types/better-sqlite3",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "autoprefixer",
+     "class-variance-authority",
+     "clsx",
+     "date-fns",
+     "electron",
+     "electron-builder",
+     "esbuild",
+     "framer-motion",
+     "lucide-react",
+     "postcss",
+     "qrcode",
+     "react",
+     "react-dom",
+     "recharts",
+     "sharp",
+     "tailwind-merge",
+     "tailwindcss",
+     "tailwindcss-animate",
+     "typescript",
+     "vite",
+     "vitest",
+     "zustand"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "tronyx/rollcall": {
+  "fn": "tronyx/rollcall",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:47:44Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-20",
+  "stars": 3,
+  "tree": {
+   "sha": "289dd9d16cef9ac3a9df2357cb77b5de7d0222b0",
+   "etag": "W/\"c06a15f93fb221f62e0ce31c555dd697f3af34399f2a1943baea9fd372d14c84\"",
+   "truncated": false,
+   "path_count": 1089,
+   "matched": [
+    "backend/Cargo.toml",
+    "frontend/package.json",
+    ".github/mkdocs/requirements.txt",
+    "Dockerfile",
+    "docker-compose.yml",
+    ".github/workflows/dockerhub-description.yml",
+    ".github/workflows/docs.yml",
+    ".github/workflows/preview-cleanup.yml",
+    ".github/workflows/scan.yml",
+    ".github/workflows/sync-develop.yml",
+    ".github/workflows/tests.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "backend/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "8160007fe275d1977c88f9dfc8aa3628410da6af",
+    "ecosystem": "cargo",
+    "bytes": 4056,
+    "names": [
+     "axum",
+     "tokio",
+     "tokio-util",
+     "http-body-util",
+     "http-body",
+     "tower-http",
+     "sqlx",
+     "serde",
+     "serde_json",
+     "uuid",
+     "csv",
+     "base64",
+     "flate2",
+     "md-5",
+     "futures-util",
+     "chrono",
+     "rust_decimal",
+     "reqwest",
+     "scraper",
+     "regex",
+     "url",
+     "ocrs",
+     "rten",
+     "image",
+     "utoipa",
+     "utoipa-axum",
+     "thiserror",
+     "anyhow",
+     "dotenvy",
+     "tracing",
+     "tracing-subscriber",
+     "argon2",
+     "rand_core",
+     "sha2",
+     "mime_guess",
+     "tower",
+     "zip",
+     "rustls",
+     "tokio-rustls",
+     "lettre",
+     "tracing-appender",
+     "ring",
+     "webpki-roots"
+    ],
+    "dev": [
+     "rust_decimal_macros",
+     "tokio",
+     "rcgen"
+    ]
+   },
+   {
+    "path": "frontend/package.json",
+    "kind": "dep",
+    "blob_sha": "ab0d3730818e4ede02d7be44a667e54b280db370",
+    "ecosystem": "npm",
+    "bytes": 1769,
+    "names": [
+     "jspdf"
+    ],
+    "dev": [
+     "@eslint/js",
+     "@fontsource-variable/inter",
+     "@fontsource-variable/jetbrains-mono",
+     "@playwright/test",
+     "@sveltejs/adapter-static",
+     "@sveltejs/kit",
+     "@sveltejs/vite-plugin-svelte",
+     "@tailwindcss/vite",
+     "@testing-library/svelte",
+     "@testing-library/user-event",
+     "@types/node",
+     "@types/three",
+     "@zxing/library",
+     "eslint",
+     "eslint-plugin-svelte",
+     "globals",
+     "jsdom",
+     "openapi-typescript",
+     "prettier",
+     "prettier-plugin-svelte",
+     "svelte",
+     "svelte-check",
+     "tailwindcss",
+     "three",
+     "typescript",
+     "typescript-eslint",
+     "uqr",
+     "vite",
+     "vitest"
+    ]
+   },
+   {
+    "path": ".github/mkdocs/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "4f1f30cfdf29b52a2cfd7c1fb54144e9912588d2",
+    "ecosystem": "pypi",
+    "bytes": 103,
+    "names": [
+     "mkdocs",
+     "mkdocs-material"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "eca95e62258a36611f5867a40ca79007152463e3",
+    "bytes": 4231,
+    "images": [
+     "node:26-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389",
+     "rust:1-trixie@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2",
+     "debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "946aa0c29ff9d1fbcbbc2efe9ef83ee74de5d4a4",
+    "bytes": 2365,
+    "images": [
+     "postgres:18",
+     "mariadb:11.4"
+    ]
+   },
+   {
+    "path": ".github/workflows/dockerhub-description.yml",
+    "kind": "ci",
+    "blob_sha": "75b9a4150f69c6af3140b075dc06e89ab5a6865a",
+    "bytes": 1742
+   },
+   {
+    "path": ".github/workflows/docs.yml",
+    "kind": "ci",
+    "blob_sha": "fcd2a8fea46182790fb034f0579fcd0ceba53e16",
+    "bytes": 2524
+   },
+   {
+    "path": ".github/workflows/preview-cleanup.yml",
+    "kind": "ci",
+    "blob_sha": "c6eee785264d5641810fbdd14fda393cd240ca0f",
+    "bytes": 5704
+   },
+   {
+    "path": ".github/workflows/scan.yml",
+    "kind": "ci",
+    "blob_sha": "b999532bee128f39f5db59e3a9967af24ceb5163",
+    "bytes": 2786,
+    "images": [
+     "docker.io/tronyx/rollcall:${{"
+    ]
+   },
+   {
+    "path": ".github/workflows/sync-develop.yml",
+    "kind": "ci",
+    "blob_sha": "ed5ea75db19551bfad1fe4516df89e4ae4725002",
+    "bytes": 1094
+   },
+   {
+    "path": ".github/workflows/tests.yml",
+    "kind": "ci",
+    "blob_sha": "2970093fa26431377f72e05759dead7487c50f8f",
+    "bytes": 43944,
+    "images": [
+     "postgres:18@sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
+     "mariadb:11.4@sha256:3142de550b6cd60c30636e2b260eb2f923fe10a5675e88dc86a8ea09eacda8c5",
+     "mysql:8.4@sha256:8c233bad33d520a7aae1c1e619c3a9775f4a1ba2d463d692fada04ec7f40be00",
+     "rollcall:ci"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md",
+    "frontend/src/lib/util/changelog.test.ts"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [],
+   "matrix_urls": [
+    "https://github.com/sponsors/tronyx",
+    "https://ko-fi.com/tronyx"
+   ]
   },
   "fail_count": 0
  }

@@ -5,15 +5,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-17T02:54:18Z",
+  "collected_at": "2026-12-20T21:47:04Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-10",
+  "pushed_at": "2026-12-17",
   "stars": 141,
   "tree": {
-   "sha": "a73dae3b84f32487b5941addf8677180735269b1",
-   "etag": "W/\"b2a56eccf4387efa7ee1df2f3aeb974259be492383d18fe3339a7e9afe56c662\"",
+   "sha": "899c8738ed7caf7118a12bc9309aa37c0804cc0c",
+   "etag": "W/\"c393cec3d5a5e7b942fed97e5a17fb7eb75db94eb6facb0277807859b57edd6c\"",
    "truncated": false,
-   "path_count": 20081,
+   "path_count": 20116,
    "matched": [
     "pyproject.toml",
     "setup.py",
@@ -25,7 +25,7 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "26f4607df35c60a522e38ddf7695e31449a3a6c2",
+    "blob_sha": "0bb82395dd4ff093c52f8ccd5bdc58209ba29263",
     "ecosystem": "pyproject",
     "bytes": 1062,
     "names": [
@@ -1204,19 +1204,21 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:02:29Z",
+  "collected_at": "2026-12-20T21:37:51Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 232,
+  "pushed_at": "2026-12-20",
+  "stars": 233,
   "tree": {
-   "sha": "ec22206a50ce9310161d8360f51657a6e5300333",
-   "etag": "W/\"dc1fd271bcab80a910f10e1d0415891c1122e05be94bb3ac7ab45ab204cfecfe\"",
+   "sha": "9937e0177e4803e5e3fbb6229355ea98d079ac6b",
+   "etag": "W/\"ca6ef739dc5ea06b006117f4d3bcf3b7e11053dd8627b0600adf7232902ed933\"",
    "truncated": false,
-   "path_count": 1581,
+   "path_count": 1816,
    "matched": [
     "Cargo.toml",
+    "js/package.json",
     "pgo_train/Cargo.toml",
     "rastcp/Cargo.toml",
+    "rasterizeddb_asm/Cargo.toml",
     "rasterizeddb_client/Cargo.toml",
     "rasterizeddb_client_derive/Cargo.toml",
     "rasterizeddb_client_enterprise/Cargo.toml",
@@ -1236,6 +1238,8 @@
     "rdb_studio_enterprise/Cargo.toml",
     "test_client/Cargo.toml",
     "test_db_web/Cargo.toml",
+    "tools/protocheck/Cargo.toml",
+    "tools/semantic_spike/Cargo.toml",
     "dotnet/src/RasterizedDb.Data/RasterizedDb.Data.csproj",
     "dotnet/src/RasterizedDb.EntityFrameworkCore/RasterizedDb.EntityFrameworkCore.csproj",
     "dotnet/src/RasterizedDb.Messaging/RasterizedDb.Messaging.csproj",
@@ -1251,6 +1255,7 @@
     ".github/workflows/correctness.yml",
     ".github/workflows/release-binaries.yml",
     ".github/workflows/release-client.yml",
+    ".github/workflows/release-js.yml",
     ".github/workflows/release-server.yml"
    ]
   },
@@ -1258,28 +1263,48 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "503e94847a6e93140fb70514e52d17fa17f7197d",
+    "blob_sha": "889565a7c033ab3b9a49a241f951c7b2325349d8",
     "ecosystem": "cargo",
-    "bytes": 1083
+    "bytes": 1103
+   },
+   {
+    "path": "js/package.json",
+    "kind": "dep",
+    "blob_sha": "9b43e28469ee56cc3be6c00cc5e857e2c3e87e21",
+    "ecosystem": "npm",
+    "bytes": 2315,
+    "names": [
+     "drizzle-orm",
+     "kysely"
+    ],
+    "dev": [
+     "@types/node",
+     "drizzle-orm",
+     "kysely",
+     "pg",
+     "typescript",
+     "ws"
+    ]
    },
    {
     "path": "pgo_train/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "f1b9b8f0da2d60eb8ae21e0f2ed03cf17f5d4366",
+    "blob_sha": "ff690b24c964084c7d9b242f7dd479d745f19ded",
     "ecosystem": "cargo",
-    "bytes": 511,
+    "bytes": 672,
     "names": [
      "rasterizeddb_client",
      "tokio",
-     "tokio-postgres"
+     "tokio-postgres",
+     "rcgen"
     ]
    },
    {
     "path": "rastcp/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "fc9eeea9e8e72e02640d0c354541f58c203f8d7e",
+    "blob_sha": "5e311855bef35ba12a01b68a599ceb3512ea9253",
     "ecosystem": "cargo",
-    "bytes": 1284,
+    "bytes": 1417,
     "names": [
      "tokio",
      "rustls",
@@ -1296,7 +1321,7 @@
      "cacheguard",
      "xutex",
      "libc",
-     "sha2",
+     "aws-lc-rs",
      "subtle"
     ],
     "dev": [
@@ -1307,19 +1332,26 @@
     ]
    },
    {
+    "path": "rasterizeddb_asm/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "323296545805429ac481b27f48575d742b2eeb04",
+    "ecosystem": "cargo",
+    "bytes": 393,
+    "dev": [
+     "fastrand"
+    ]
+   },
+   {
     "path": "rasterizeddb_client/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "cb783a62f25b69d1d67a6096c8d41851594750a1",
+    "blob_sha": "9ed1ca1c8498ca4b6199d3da0df1bcc37731c84d",
     "ecosystem": "cargo",
-    "bytes": 5671,
+    "bytes": 5336,
     "names": [
      "rastcp",
      "tokio",
      "libc",
-     "getrandom",
-     "sha2",
-     "hmac",
-     "pbkdf2",
+     "aws-lc-rs",
      "base64",
      "futures-core",
      "rasterizeddb_client_derive",
@@ -1329,8 +1361,7 @@
      "serde_json",
      "rasterizeddb_router",
      "rasterizeddb_mq",
-     "tokio-rustls",
-     "aws-lc-rs"
+     "tokio-rustls"
     ],
     "dev": [
      "tokio",
@@ -1340,7 +1371,7 @@
    {
     "path": "rasterizeddb_client_derive/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "966086e5a64c56a7396b8bcb7db9cb1ff56d3c08",
+    "blob_sha": "71e029750e5075e209aee685c5c3c3bda45e56de",
     "ecosystem": "cargo",
     "bytes": 544,
     "names": [
@@ -1352,13 +1383,13 @@
    {
     "path": "rasterizeddb_client_enterprise/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "76184d6178c321a34ad93f83219372e50d146b65",
+    "blob_sha": "8fedb421c818617a84c6187755b582963cdf1eee",
     "ecosystem": "cargo",
-    "bytes": 1067,
+    "bytes": 1133,
     "names": [
      "rasterizeddb_client",
      "zeroize",
-     "sha2"
+     "aws-lc-rs"
     ],
     "dev": [
      "tokio"
@@ -1367,9 +1398,9 @@
    {
     "path": "rasterizeddb_compat/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "3b1db9e1d2be6d1bcb00a1400b8786732676ed39",
+    "blob_sha": "8249f63734a739dca3570ac5dd67309bd9d35755",
     "ecosystem": "cargo",
-    "bytes": 2985,
+    "bytes": 3084,
     "names": [
      "rasterizeddb_core",
      "rclite",
@@ -1398,12 +1429,13 @@
    {
     "path": "rasterizeddb_core/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "afdf3bcde6247b6e5c581ee7b53220d70257224e",
+    "blob_sha": "847ff4df6347a62c921c7df3d79b35b98f788791",
     "ecosystem": "cargo",
-    "bytes": 18699,
+    "bytes": 20986,
     "names": [
      "encoding_rs",
      "rasterizeddb_router",
+     "rasterizeddb_asm",
      "rasterizeddb_mq",
      "flate2",
      "snap",
@@ -1425,7 +1457,6 @@
      "ryu",
      "regex",
      "once_cell",
-     "stopwatch",
      "futures",
      "async-lazy",
      "dashmap",
@@ -1443,6 +1474,7 @@
      "arc-swap",
      "fastrand",
      "parking_lot",
+     "crossbeam-utils",
      "libc",
      "clap",
      "kanal",
@@ -1454,15 +1486,13 @@
      "rustls",
      "tokio-rustls",
      "rustls-pemfile",
-     "sha2",
-     "hmac",
-     "pbkdf2",
      "md-5",
      "base64",
      "subtle",
      "serde",
      "serde_json",
      "zstd",
+     "rquickjs",
      "webpki-roots"
     ],
     "dev": [
@@ -1479,7 +1509,7 @@
    {
     "path": "rasterizeddb_embedded/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "7080abc9b106b2fcc7f474034882566cc7befed7",
+    "blob_sha": "7dbb6109af8224d4eaa21cce840f1980a0369674",
     "ecosystem": "cargo",
     "bytes": 1155,
     "names": [
@@ -1497,31 +1527,25 @@
    {
     "path": "rasterizeddb_enterprise/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "1701ac95f5b76a8167d2d9000bb53bf9cc1f2289",
+    "blob_sha": "7552557a03c522a54cf0b902a2a035fd6dfcc6f6",
     "ecosystem": "cargo",
-    "bytes": 5490,
+    "bytes": 4653,
     "names": [
      "rasterizeddb_core",
      "log",
      "parking_lot",
-     "sha2",
      "fastrand",
-     "aes-gcm",
-     "aes",
-     "ghash",
+     "aws-lc-rs",
      "zeroize",
      "libc",
-     "getrandom",
      "base64",
      "cryptoki",
      "ml-kem",
-     "x25519-dalek",
-     "ml-dsa",
-     "aws-lc-rs",
      "tss-esapi",
      "tokio"
     ],
     "dev": [
+     "ml-dsa",
      "rasterizeddb_embedded",
      "tokio",
      "tempfile"
@@ -1548,16 +1572,16 @@
    {
     "path": "rasterizeddb_gateway/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "7d50ec84c31ecdc7de4274ed53a166dd5a7e3557",
+    "blob_sha": "53a0d8c5be1f616b4a3e51548dcc5314b94746f0",
     "ecosystem": "cargo",
-    "bytes": 3339,
+    "bytes": 3632,
     "names": [
      "rastcp",
      "rasterizeddb_router",
      "tokio",
      "rustls",
      "tokio-rustls",
-     "sha2",
+     "aws-lc-rs",
      "socket2",
      "log",
      "env_logger",
@@ -1568,7 +1592,8 @@
      "serde_json"
     ],
     "dev": [
-     "rcgen"
+     "rcgen",
+     "tokio-postgres"
     ]
    },
    {
@@ -1595,20 +1620,20 @@
    {
     "path": "rasterizeddb_kms/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "b26f5e0e9c2bc489e7bb044c3ecd3d8a3bbe0907",
+    "blob_sha": "fcc5d83d527755e3402c576e22d4769d6cb90b26",
     "ecosystem": "cargo",
-    "bytes": 2849,
+    "bytes": 3014,
     "names": [
      "rasterizeddb_enterprise",
      "rasterizeddb_client",
      "tokio",
      "rustls",
+     "rastcp",
      "tokio-rustls",
      "rcgen",
      "x509-parser",
      "time",
      "socket2",
-     "sha2",
      "aws-lc-rs",
      "base64",
      "serde",
@@ -1629,7 +1654,7 @@
    {
     "path": "rasterizeddb_mq/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "a43862c45da99fe5d3317eebf45c0e39fc7629eb",
+    "blob_sha": "c0225a460b7d579566437348dcdd901a122337e4",
     "ecosystem": "cargo",
     "bytes": 607,
     "names": [
@@ -1639,23 +1664,23 @@
    {
     "path": "rasterizeddb_raft/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "a961afcebed791f16aa962e7a5597968071c7a07",
+    "blob_sha": "f7ee9b07f7c0437e0a41d6ae3fca2694df1fda2e",
     "ecosystem": "cargo",
     "bytes": 558
    },
    {
     "path": "rasterizeddb_router/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "8cfeb96e6e2df01034243eeccb738c787034b430",
+    "blob_sha": "939d5e6cd8d2fd5f75083ff42504473cf087f686",
     "ecosystem": "cargo",
     "bytes": 547
    },
    {
     "path": "rasterizeddb_server/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "4076b36fd83404e63f5a826cf8c127a9fea1c6d9",
+    "blob_sha": "dce9397293bddbb3921474791da67ccd5d6553e6",
     "ecosystem": "cargo",
-    "bytes": 3944,
+    "bytes": 4238,
     "names": [
      "rasterizeddb_core",
      "rasterizeddb_enterprise",
@@ -1678,9 +1703,9 @@
    {
     "path": "rdb_studio/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "ab7cc64ba26181f0779ea91a86174b2c868b0323",
+    "blob_sha": "012e778fc3413e40631573ad015e0e5164941851",
     "ecosystem": "cargo",
-    "bytes": 1945,
+    "bytes": 2208,
     "names": [
      "iced",
      "tokio",
@@ -1691,6 +1716,7 @@
      "tokio-postgres-rustls",
      "webpki-roots",
      "rustls",
+     "rastcp",
      "rustls-pki-types",
      "serde",
      "serde_json",
@@ -1715,14 +1741,13 @@
    {
     "path": "test_client/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "2fc8a2d54a0d74bdce444410327dce8b638371a9",
+    "blob_sha": "2ed797a5408b686ee4a9f670d4dee544df7ede81",
     "ecosystem": "cargo",
-    "bytes": 738,
+    "bytes": 717,
     "names": [
      "rasterizeddb_core",
      "rasterizeddb_client",
      "tokio",
-     "stopwatch",
      "env_logger",
      "log",
      "rand",
@@ -1743,6 +1768,39 @@
      "tower",
      "async-lazy",
      "rand"
+    ]
+   },
+   {
+    "path": "tools/protocheck/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "550ec45aee17455a31c727ebb4463e436c21f3e5",
+    "ecosystem": "cargo",
+    "bytes": 740,
+    "names": [
+     "rasterizeddb_client",
+     "tokio",
+     "tokio-postgres",
+     "sqlx",
+     "tiberius",
+     "tokio-util",
+     "futures-util",
+     "anyhow"
+    ]
+   },
+   {
+    "path": "tools/semantic_spike/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "c7dfd8ff1def4c5323ddd913c5268eb7a64b5f4a",
+    "ecosystem": "cargo",
+    "bytes": 337,
+    "names": [
+     "memmap2",
+     "libc",
+     "regex",
+     "serde",
+     "serde_json",
+     "ahash",
+     "hashbrown"
     ]
    },
    {
@@ -1814,10 +1872,11 @@
    {
     "path": "docker/Dockerfile.alpine",
     "kind": "image",
-    "blob_sha": "5f7fb4690f78b0d715f43fa8c94f7af627b409a0",
-    "bytes": 1094,
+    "blob_sha": "0549627d900edcf192ee29a61f3dce466a55a94a",
+    "bytes": 1676,
     "images": [
-     "${BASE}"
+     "${BASE}",
+     "server"
     ]
    },
    {
@@ -1832,10 +1891,11 @@
    {
     "path": "docker/Dockerfile.ubuntu",
     "kind": "image",
-    "blob_sha": "d2bb40ae36ce036f8addce447b44c9158184ea74",
-    "bytes": 2424,
+    "blob_sha": "892a09d55352a3af978085f406196353e4a2c1e3",
+    "bytes": 3198,
     "images": [
-     "${BASE}"
+     "${BASE}",
+     "server"
     ]
    },
    {
@@ -1860,8 +1920,8 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "2fde729856918af10578151ee8905e1c32170d15",
-    "bytes": 14988
+    "blob_sha": "3909dfeeaf5581fb090b84d324a24a55a2fc16cd",
+    "bytes": 17869
    },
    {
     "path": ".github/workflows/correctness.yml",
@@ -1872,8 +1932,8 @@
    {
     "path": ".github/workflows/release-binaries.yml",
     "kind": "ci",
-    "blob_sha": "dfcbc84621577e8e52c2e68e7c986199fa759c57",
-    "bytes": 27988
+    "blob_sha": "e71bc53a31620dadbb77bf45593e0dda9ae41020",
+    "bytes": 31954
    },
    {
     "path": ".github/workflows/release-client.yml",
@@ -1882,10 +1942,16 @@
     "bytes": 7915
    },
    {
+    "path": ".github/workflows/release-js.yml",
+    "kind": "ci",
+    "blob_sha": "6db54a06b2b7e2b159ee32d8a0648030c7f4bb49",
+    "bytes": 3738
+   },
+   {
     "path": ".github/workflows/release-server.yml",
     "kind": "ci",
-    "blob_sha": "772e9831086912cc6066de305921121558cf22bc",
-    "bytes": 4933
+    "blob_sha": "1593423a8ebf740baa04b41e5985c685a5500f9c",
+    "bytes": 5061
    }
   ],
   "clues": {
@@ -1895,6 +1961,9 @@
     "docs/postgres-compatibility.md"
    ],
    "paths": [
+    "js/test/adapters.test.mjs",
+    "js/test/driver.test.mjs",
+    "js/test/driver2.test.mjs",
     "rasterizeddb_compat/tests/driver_catalog_and_copy.rs",
     "rasterizeddb_compat/tests/driver_matrix.rs",
     "rasterizeddb_compat/tests/driver_notify_explain.rs",
@@ -1911,13 +1980,14 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-30T20:33:31Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T21:42:17Z",
   "default_branch": "master",
-  "pushed_at": "2026-10-16",
-  "stars": 180,
+  "pushed_at": "2026-12-07",
+  "stars": 181,
   "tree": {
    "sha": "5c0832fea6e181e88826f212bff8107fa0a6947e",
-   "etag": "W/\"9ec95459bd349262e0d0ab07ae4e156362d4d58ab13377889ad1908652b5367e\"",
+   "etag": "W/\"eb3e684875e1d3c33e1f067a34f723340a99a049c8d003ddf06b5d90a6eb527e\"",
    "truncated": false,
    "path_count": 18,
    "matched": [
@@ -6123,15 +6193,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:51:11Z",
+  "collected_at": "2026-12-20T21:19:27Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-10",
   "stars": 779,
   "tree": {
-   "sha": "76bcf8b25af0220abd4c71d0eb89f3db2198f5aa",
-   "etag": "W/\"693371da3a95fad3b31e4768d91238eb2a49172e218b1da0204410b808ed5516\"",
+   "sha": "09a5b5930c98f8412a90eb27083f67921209c26b",
+   "etag": "W/\"904ce0a6535b0aecaeede3e60e0ead4f5a81fc9b5f7ec6a80e08b91557ee6e64\"",
    "truncated": false,
-   "path_count": 3913,
+   "path_count": 3915,
    "matched": [
     "pom.xml",
     "sql-core/pom.xml",
@@ -6167,14 +6237,14 @@
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "61d0c400355dabab77d5c4070f9c0eefdc335fcb",
+    "blob_sha": "bbee3e11976ad2171978df011b6128d102c8a3b0",
     "ecosystem": "maven",
     "bytes": 7637
    },
    {
     "path": "sql-core/pom.xml",
     "kind": "dep",
-    "blob_sha": "dac8e53e956f6709000ee64fe19e9361cdd0f75f",
+    "blob_sha": "f2c1072cf0eebce4c72625ce8726d0f8196230e3",
     "ecosystem": "maven",
     "bytes": 998,
     "names": [
@@ -6184,21 +6254,21 @@
    {
     "path": "sql-db-support/pom.xml",
     "kind": "dep",
-    "blob_sha": "7be9bd976fe8454b8ab6738b57fbcbeadec33a7e",
+    "blob_sha": "ac36867dc07c7a66e7545ea7433e595986266a8f",
     "ecosystem": "maven",
     "bytes": 795
    },
    {
     "path": "sql-extension/pom.xml",
     "kind": "dep",
-    "blob_sha": "8f2d35ef9017a46ad7859cfd31fd53b20418c160",
+    "blob_sha": "ff70ad67ee9a3a97d488f31c40bea708429d262e",
     "ecosystem": "maven",
     "bytes": 792
    },
    {
     "path": "sql-ksp-processor/pom.xml",
     "kind": "dep",
-    "blob_sha": "ec53999fe407a5cb4f6f10c0eb3b38f074c26163",
+    "blob_sha": "75cdfcb7193bed5c04f28ac734c961851f0388ab",
     "ecosystem": "maven",
     "bytes": 2802,
     "names": [
@@ -6209,14 +6279,14 @@
    {
     "path": "sql-platform/pom.xml",
     "kind": "dep",
-    "blob_sha": "b44f153dfe098ff87cab1f3984a6bbd5dbc31733",
+    "blob_sha": "afe14d18ea5b53fb1321ae503fe6d2f027121a6c",
     "ecosystem": "maven",
     "bytes": 834
    },
    {
     "path": "sql-processor/pom.xml",
     "kind": "dep",
-    "blob_sha": "b8850278d0272d12a92fe3975325f262504054ac",
+    "blob_sha": "bd3d1bc9f13be135e91a985f2526babe369fca2d",
     "ecosystem": "maven",
     "bytes": 1926,
     "names": [
@@ -6226,9 +6296,9 @@
    {
     "path": "sql-test/pom.xml",
     "kind": "dep",
-    "blob_sha": "5552a26896883775bbbcd4954af527659c564383",
+    "blob_sha": "e05ab963a539c6928ebb4fc0ce9a49c56cc0e1d1",
     "ecosystem": "maven",
-    "bytes": 11002,
+    "bytes": 11623,
     "names": [
      "org.duckdb:duckdb_jdbc",
      "com.easy-query:sql-cache",
@@ -6281,7 +6351,7 @@
    {
     "path": "sql-db-support/sql-clickhouse/pom.xml",
     "kind": "dep",
-    "blob_sha": "a4606c81aef630025b251dc2cb29e2de3b4b71f3",
+    "blob_sha": "147a3f5f3a78d6456e337a3e273b1d9ad78d28f3",
     "ecosystem": "maven",
     "bytes": 1075,
     "names": [
@@ -6291,7 +6361,7 @@
    {
     "path": "sql-db-support/sql-dameng/pom.xml",
     "kind": "dep",
-    "blob_sha": "e6e363ed6b5220c2121d83ee23a77e77ecf8e5e2",
+    "blob_sha": "f7fccbf57e45176be13bc902514e7239a93d9981",
     "ecosystem": "maven",
     "bytes": 1067,
     "names": [
@@ -6301,7 +6371,7 @@
    {
     "path": "sql-db-support/sql-db2/pom.xml",
     "kind": "dep",
-    "blob_sha": "1629900e411b1224babe71fed443477fadff7b04",
+    "blob_sha": "0b0714ff47907d345c35c6c96a1d35d520b61700",
     "ecosystem": "maven",
     "bytes": 1061,
     "names": [
@@ -6311,7 +6381,7 @@
    {
     "path": "sql-db-support/sql-duckdb/pom.xml",
     "kind": "dep",
-    "blob_sha": "98fe60f787c9bf73d9ab512d9ee1a3bba6fb53f3",
+    "blob_sha": "caf1d3b3891a8cdd79c59cfd5fd30302eb2032e7",
     "ecosystem": "maven",
     "bytes": 1067,
     "names": [
@@ -6321,7 +6391,7 @@
    {
     "path": "sql-db-support/sql-gauss-db/pom.xml",
     "kind": "dep",
-    "blob_sha": "4fecbc37fcfb81e3a0f53a7dedbd8215714b2c37",
+    "blob_sha": "ced9f146be488b636985bcc30cb8db3f04d1445d",
     "ecosystem": "maven",
     "bytes": 1071,
     "names": [
@@ -6331,7 +6401,7 @@
    {
     "path": "sql-db-support/sql-h2/pom.xml",
     "kind": "dep",
-    "blob_sha": "c1493746e7bbb39eeb1211071091a7d2e9fb0153",
+    "blob_sha": "0dbd3d9b219d305c04292120cda2f1622f62208e",
     "ecosystem": "maven",
     "bytes": 1059,
     "names": [
@@ -6341,7 +6411,7 @@
    {
     "path": "sql-db-support/sql-kingbase-es/pom.xml",
     "kind": "dep",
-    "blob_sha": "c91337cdb1315bcb0c5d09b79a4a199c342ac1f1",
+    "blob_sha": "22b71d7fee66f2b35fbc52c11259d64d75c027f5",
     "ecosystem": "maven",
     "bytes": 1077,
     "names": [
@@ -6351,7 +6421,7 @@
    {
     "path": "sql-db-support/sql-mssql/pom.xml",
     "kind": "dep",
-    "blob_sha": "ad10e69f8fa8229561388884c96d43dbcf14c7c8",
+    "blob_sha": "6ccb16cc4eabbf56b2072df1730b7cc902fbcad4",
     "ecosystem": "maven",
     "bytes": 1065,
     "names": [
@@ -6361,7 +6431,7 @@
    {
     "path": "sql-db-support/sql-mysql/pom.xml",
     "kind": "dep",
-    "blob_sha": "b97b8da07bc0efc45d1f211dde779a7d2aa9740a",
+    "blob_sha": "5a346da8a802ae92fb27aff6a54c5031ea8683ec",
     "ecosystem": "maven",
     "bytes": 1065,
     "names": [
@@ -6371,7 +6441,7 @@
    {
     "path": "sql-db-support/sql-oracle/pom.xml",
     "kind": "dep",
-    "blob_sha": "60bf35859039fa190a5e2d30e19be336e188ed50",
+    "blob_sha": "a3d2d29f9caad985a083b649ca63c289c3ab5581",
     "ecosystem": "maven",
     "bytes": 1067,
     "names": [
@@ -6381,7 +6451,7 @@
    {
     "path": "sql-db-support/sql-pgsql/pom.xml",
     "kind": "dep",
-    "blob_sha": "784df73158fc7c87a4ac2bec819f26657882ea9a",
+    "blob_sha": "85ebc5426b57965e83b761e1da85e860e887cb74",
     "ecosystem": "maven",
     "bytes": 1065,
     "names": [
@@ -6391,7 +6461,7 @@
    {
     "path": "sql-db-support/sql-sqlite/pom.xml",
     "kind": "dep",
-    "blob_sha": "5d8695b8012a8a44a349df09e74cbb5ebc6b412a",
+    "blob_sha": "993c596314069b1095c21d205fa3a91086b108a5",
     "ecosystem": "maven",
     "bytes": 1067,
     "names": [
@@ -6401,7 +6471,7 @@
    {
     "path": "sql-db-support/sql-tsdb/pom.xml",
     "kind": "dep",
-    "blob_sha": "ec5e280c569ec61798ef2ddad8f8b7b85e38c8c0",
+    "blob_sha": "100e560027dff065885013680896e8f33bea5c1e",
     "ecosystem": "maven",
     "bytes": 1062,
     "names": [
@@ -6411,7 +6481,7 @@
    {
     "path": "sql-extension/sql-cache/pom.xml",
     "kind": "dep",
-    "blob_sha": "042c95979b52bddbdc5e8dcfd9766a13711409ac",
+    "blob_sha": "f7717825ce1384fb1897d94f230abedd5f0fcbf4",
     "ecosystem": "maven",
     "bytes": 1288,
     "names": [
@@ -6422,7 +6492,7 @@
    {
     "path": "sql-extension/sql-search/pom.xml",
     "kind": "dep",
-    "blob_sha": "1f7a8fb20f6aba5262eecf6c8de3c203b33a86ee",
+    "blob_sha": "5b2376dd5ec74dd0afd98985399d51838a231eb8",
     "ecosystem": "maven",
     "bytes": 1066,
     "names": [
@@ -6432,7 +6502,7 @@
    {
     "path": "sql-extension/sql-solon-plugin/pom.xml",
     "kind": "dep",
-    "blob_sha": "c5a3f2ecd2dbe1071ad228e0ea050427c6057997",
+    "blob_sha": "e9e32f5c39360f2728529a493d7a9421b97b4d60",
     "ecosystem": "maven",
     "bytes": 5690,
     "names": [
@@ -6463,7 +6533,7 @@
    {
     "path": "sql-extension/sql-springboot-starter/pom.xml",
     "kind": "dep",
-    "blob_sha": "931bb3173de3193365fe3768eed30495ad5f1ed2",
+    "blob_sha": "b7a594b6d25036934d4d57293c92a4893fc7cad6",
     "ecosystem": "maven",
     "bytes": 6433,
     "names": [
@@ -6494,7 +6564,7 @@
    {
     "path": "sql-extension/sql-springboot4-starter/pom.xml",
     "kind": "dep",
-    "blob_sha": "42d07dcc37a5b049e3f2ca5fc33504201bccf118",
+    "blob_sha": "5481bbc5ebb2dfe5b35bbe8c4ad39440876faca0",
     "ecosystem": "maven",
     "bytes": 2766,
     "names": [
@@ -6509,7 +6579,7 @@
    {
     "path": "sql-platform/sql-api-proxy/pom.xml",
     "kind": "dep",
-    "blob_sha": "d885b06c7a4ec9c9f019d2a0e91d8965642eb616",
+    "blob_sha": "ec1c1708cb5f283018435f7917aaf992c6019bbc",
     "ecosystem": "maven",
     "bytes": 1020,
     "names": [
@@ -6845,15 +6915,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:19:10Z",
+  "collected_at": "2026-12-20T21:19:31Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
-  "stars": 690,
+  "pushed_at": "2026-12-14",
+  "stars": 778,
   "tree": {
-   "sha": "c08d61fa46315cae33711016bbed194c213ba8f9",
-   "etag": "W/\"91556d26b2b3f78100f553be44a94f5ef5cbc89d4ff44e118e4ad5070ac4bd5b\"",
+   "sha": "0d55ea20354ccb913dfba9a8b854b37123856315",
+   "etag": "W/\"780e2ad8c92e451fa6fc8e003a7efdd1d086a188d54a07aca9a438cce7c01766\"",
    "truncated": false,
-   "path_count": 78,
+   "path_count": 79,
    "matched": [
     "Cargo.toml",
     "web-admin/package.json",
@@ -6867,9 +6937,9 @@
    {
     "path": "Cargo.toml",
     "kind": "dep",
-    "blob_sha": "edf371cf13d6f65ba72ffa21a7d5b83817eceb89",
+    "blob_sha": "551e0fe0947dcd9e03724ad0f1ad600c148e5459",
     "ecosystem": "cargo",
-    "bytes": 2969,
+    "bytes": 3085,
     "names": [
      "anyhow",
      "base64",
@@ -6948,20 +7018,20 @@
    {
     "path": ".github/workflows/audit.yml",
     "kind": "ci",
-    "blob_sha": "34a48565cfdb50cf9ff920f96c05758e49e2ea82",
-    "bytes": 1889
+    "blob_sha": "64ffb14c56c8a41fbb2f548dfc19d5a0b163a3c7",
+    "bytes": 2334
    },
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "a02e2e4b88bd3f84f62f45aaff90384a56ee4a93",
-    "bytes": 2118
+    "blob_sha": "6924d614685a00893d02db36ef45c1c1bdfb9c3c",
+    "bytes": 2132
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "8386194da58ef393a76fe0c076b0043088bf032d",
-    "bytes": 5376
+    "blob_sha": "30fce6441d334ee30d95e6581a5273950c20e80f",
+    "bytes": 5434
    }
   ],
   "clues": {
@@ -6978,15 +7048,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-12T02:37:34Z",
+  "collected_at": "2026-12-20T21:30:55Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-10",
-  "stars": 355,
+  "pushed_at": "2026-12-10",
+  "stars": 356,
   "tree": {
-   "sha": "9f2173c1da2e5ef27276408ad9efc1e9750d1720",
-   "etag": "W/\"40346decd49a785eda202f7e9bab482155b1171f4adcf0b17f855722ea35c0bd\"",
+   "sha": "9cb64b39667e250cf8deded8be450f55b33adb5c",
+   "etag": "W/\"5ba0063c5573ae2f32617cbeb6d21d008c031434add1ed8e7384ab89180abdd9\"",
    "truncated": false,
-   "path_count": 288,
+   "path_count": 289,
    "matched": [
     ".github/workflows/docs.yml"
    ]
@@ -7054,13 +7124,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:01:46Z",
+  "collected_at": "2026-12-20T21:36:23Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 254,
+  "pushed_at": "2026-12-14",
+  "stars": 255,
   "tree": {
-   "sha": "ac44aa206a00560a27e365b5e2df0f148142bc71",
-   "etag": "W/\"9701dc74cb27f6a933d25b4d794ca8bafe0a0c8eaa5f5fc838a5df3f081e763f\"",
+   "sha": "512d8406929b47fc3203e3a57b9b6fed0711339f",
+   "etag": "W/\"c989e667f71a50f19a1ac37b2e61e1858205ec9ab55cc326d3977dbee5c802e3\"",
    "truncated": false,
    "path_count": 1756,
    "matched": [
@@ -7109,7 +7179,7 @@
    {
     "path": "packages/js-assets/package.json",
     "kind": "dep",
-    "blob_sha": "32a8e7c7c5c7458cbeaf51ec1840844ed95bb53e",
+    "blob_sha": "e4200170b571242bdfd5af05f31d040b17dcae5e",
     "ecosystem": "npm",
     "bytes": 1031
    },
@@ -7386,13 +7456,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:03:34Z",
+  "collected_at": "2026-12-20T21:39:26Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-14",
   "stars": 210,
   "tree": {
    "sha": "a827df75fd61edad4c6008e1fec4e988be4c35eb",
-   "etag": "W/\"8a8220f4907b1181466f52aeb9ce0e99ba871d05f83ebaced2f7de1aff2a7193\"",
+   "etag": "W/\"dc67ad5fa782da38dfb0b74401ed70b75245b05529df416e586a1c14193a5b1e\"",
    "truncated": false,
    "path_count": 40,
    "matched": [
@@ -13173,15 +13243,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-19T04:10:36Z",
+  "collected_at": "2026-12-20T21:11:03Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-17",
-  "stars": 1677,
+  "pushed_at": "2026-12-13",
+  "stars": 1737,
   "tree": {
-   "sha": "c5884a985d5ff39268bd052541465b86a2bc2a4f",
-   "etag": "W/\"8d739c95dba2cefe181e1e5d017a5e0f2737046c1784faf1e44c49b66270bd26\"",
+   "sha": "04a4621ea0e04e7ceef72fa56ce795672831f64e",
+   "etag": "W/\"456f54c6291cbbf263f0105154b8b81d17d00f12dda056c541dd53a3658f2e67\"",
    "truncated": false,
-   "path_count": 544,
+   "path_count": 570,
    "matched": [
     "package.json"
    ]
@@ -13190,7 +13260,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "1fc5b25d6c3c6a52bdba156345495036b2b9b2d8",
+    "blob_sha": "cc11f78bc89fe11f96e882ac3ee3fc65f18aea38",
     "ecosystem": "npm",
     "bytes": 4312,
     "names": [
@@ -14251,13 +14321,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-08T10:59:10Z",
+  "collected_at": "2026-12-20T21:57:56Z",
   "default_branch": "main",
-  "pushed_at": "2026-10-26",
-  "stars": 82,
+  "pushed_at": "2026-12-14",
+  "stars": 84,
   "tree": {
-   "sha": "618185606abc4669d9dd05e1e1e1e1f91cefacdc",
-   "etag": "W/\"dc3bb17010a6506448e62dadd33c0c7cd1e749e9dfb7a913ff7722f9a7382c3d\"",
+   "sha": "b60a0ba1f160e927cfa34074d1aea09042be301f",
+   "etag": "W/\"c44581a30aaaf41c7e0b8c33beafd97cba3cc7629ea648a70728f8ba86be9574\"",
    "truncated": false,
    "path_count": 194,
    "matched": [
@@ -15533,6 +15603,253 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": []
+  },
+  "fail_count": 0
+ },
+ "sarasinha1207/SIH26239": {
+  "fn": "sarasinha1207/SIH26239",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:20:30Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-03",
+  "stars": 76,
+  "tree": {
+   "sha": "4cd7785f7105bedcad6860681d9e08cb07cb0089",
+   "etag": "W/\"36f13c1a76a08528999a78fb9926e875b57148cbe7fae90b2d5c2ab5b2e6c2ba\"",
+   "truncated": false,
+   "path_count": 62,
+   "matched": [
+    "package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "b686edb492eeeee20f63732dfe45b2af0b9f44f3",
+    "ecosystem": "npm",
+    "bytes": 619,
+    "names": [
+     "clsx",
+     "lucide-react",
+     "next",
+     "react",
+     "react-dom",
+     "tailwind-merge"
+    ],
+    "dev": [
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "autoprefixer",
+     "postcss",
+     "tailwindcss",
+     "typescript"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "QWAT/qwat-data-model": {
+  "fn": "QWAT/qwat-data-model",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:24:25Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-17",
+  "stars": 24,
+  "tree": {
+   "sha": "c76eb48b00adeed2646fa9842f911702657202c6",
+   "etag": "W/\"bd862d1b87ba2a16d2147890d2e268b3e3291f1e1417fb302900465abaef53a2\"",
+   "truncated": false,
+   "path_count": 996,
+   "matched": [
+    "datamodel/requirements.txt",
+    "docker-compose.yml",
+    "datamodel/.docker/Dockerfile",
+    ".github/workflows/datamodel-create-dumps.yml",
+    ".github/workflows/make_release.yaml",
+    ".github/workflows/run_tests.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "datamodel/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "e754499839ccfca6f3ecbbe3148b2b221ff908af",
+    "ecosystem": "pypi",
+    "bytes": 42,
+    "names": [
+     "pum",
+     "psycopg2-binary",
+     "pyyaml"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "7c13d8c4aec7ee0fe627272b8e2b261e5392ad5b",
+    "bytes": 990,
+    "images": [
+     "qwat/qwat-data-model:${DOCKER_TAG:-unstable}",
+     "schemaspy/schemaspy"
+    ]
+   },
+   {
+    "path": "datamodel/.docker/Dockerfile",
+    "kind": "image",
+    "blob_sha": "cbb0286404652b55e4b94d063c480426b004d788",
+    "bytes": 1711,
+    "images": [
+     "\"${POSTGIS_IMAGE}\"",
+     "base-$BUILDARCH"
+    ]
+   },
+   {
+    "path": ".github/workflows/datamodel-create-dumps.yml",
+    "kind": "ci",
+    "blob_sha": "b497c5e6650b1ead491bf16f17c4be6a48771f31",
+    "bytes": 1421
+   },
+   {
+    "path": ".github/workflows/make_release.yaml",
+    "kind": "ci",
+    "blob_sha": "b3d35089168b98763bb3ec34bcf622ff339da8d5",
+    "bytes": 2120,
+    "images": [
+     "postgis/postgis:16-3.5"
+    ]
+   },
+   {
+    "path": ".github/workflows/run_tests.yml",
+    "kind": "ci",
+    "blob_sha": "b2c8c8a2687d22c562452243dd70231be160d08a",
+    "bytes": 2108,
+    "images": [
+     "postgis/postgis:${{"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "davejansen-com/ghost-matomo-mariadb-traefik-ssl": {
+  "fn": "davejansen-com/ghost-matomo-mariadb-traefik-ssl",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:27:02Z",
+  "default_branch": "master",
+  "pushed_at": "2019-03-04",
+  "stars": 15,
+  "tree": {
+   "sha": "8b39f6b8599962d34c595e98e8aedecd647eb677",
+   "etag": "W/\"00c80003fb892d319aec57953e7ef616f0eed6e0f3de3e6032c6e8842c6758f7\"",
+   "truncated": false,
+   "path_count": 5,
+   "matched": [
+    "docker-compose.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "2f7d0de4fe2977704575a122ba15cbe82ff27431",
+    "bytes": 4288,
+    "images": [
+     "traefik:alpine",
+     "v2tec/watchtower:latest",
+     "mariadb:10.3",
+     "ghost:2-alpine",
+     "matomo:3",
+     "bytemark/smtp"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "Anarcadia/chuanban-antigravity-theme": {
+  "fn": "Anarcadia/chuanban-antigravity-theme",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:38:42Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-18",
+  "stars": 4,
+  "tree": {
+   "sha": "72f5cf77a19b506ca1be5c188d025f62bb993a08",
+   "etag": "W/\"a611b48d1f544ae3458b1b8bdee6564ebe5298da2da94f539112864b12a85d58\"",
+   "truncated": false,
+   "path_count": 37,
+   "matched": [
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "plugins/chuanban-token-analytics/sidecars/token_analytics/package.json",
+    "kind": "dep",
+    "blob_sha": "b77d4bb27a145918833c31d23d08bcedcb56e2c4",
+    "ecosystem": "npm",
+    "bytes": 195
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/sqlite_reader.mjs",
+    "plugins/chuanban-antigravity-themes/README.md",
+    "plugins/chuanban-antigravity-themes/plugin.json",
+    "plugins/chuanban-token-analytics/README.md",
+    "plugins/chuanban-token-analytics/plugin.json",
+    "plugins/chuanban-antigravity-themes/themes/absolutely-light.json",
+    "plugins/chuanban-antigravity-themes/themes/claude-purewhite-light.json",
+    "plugins/chuanban-antigravity-themes/themes/claude-warm-dark.json",
+    "plugins/chuanban-antigravity-themes/themes/forest-night-dark.json",
+    "plugins/chuanban-antigravity-themes/themes/meadow-light.json",
+    "plugins/chuanban-antigravity-themes/themes/morandi-light.json",
+    "plugins/chuanban-antigravity-themes/themes/onyx-dark.json",
+    "plugins/chuanban-antigravity-themes/themes/vintage-deep-light.json",
+    "plugins/chuanban-token-analytics/assets/logo.svg",
+    "plugins/chuanban-antigravity-themes/assets/wallpapers/meadow-limestone-wallpaper.webp",
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/app.js",
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/index.html",
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/main.mjs",
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/package.json",
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/quota_cli.mjs",
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/sidecar.json",
+    "plugins/chuanban-token-analytics/sidecars/token_analytics/styles.css"
+   ]
   },
   "fail_count": 0
  }

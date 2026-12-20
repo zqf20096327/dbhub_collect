@@ -5,15 +5,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-17T02:49:43Z",
+  "collected_at": "2026-12-20T20:54:51Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-13",
-  "stars": 13621,
+  "pushed_at": "2026-12-20",
+  "stars": 13687,
   "tree": {
-   "sha": "1161325d5dd20f6b1ce572d5a0bbe5d78d96ea3f",
-   "etag": "W/\"4505df439cd3ece0eb666ebd79297a74d5c6e15c600925e358d851d9672a44bd\"",
+   "sha": "99fcdb2cd5d909e22bbe09475a9b1b871c8067be",
+   "etag": "W/\"bf8d2765fc9da67281417e24b5b092b17874224d206cf807ec35460af5df1b95\"",
    "truncated": false,
-   "path_count": 5235,
+   "path_count": 5317,
    "matched": [
     "CubeAPI/Cargo.toml",
     "CubeMaster/go.mod",
@@ -116,6 +116,7 @@
     ".github/workflows/kubernetes-chart-check.yml",
     ".github/workflows/memory-reclaim-e2e.yml",
     ".github/workflows/migration-check.yml",
+    ".github/workflows/one-click-checks.yml",
     ".github/workflows/publish-go-sdk.yml",
     ".github/workflows/publish-node-sdk.yml",
     ".github/workflows/publish-python-sdk.yml",
@@ -127,7 +128,6 @@
     ".github/workflows/sdk-compat-test-check.yml",
     ".github/workflows/sdk-test-check.yml",
     ".github/workflows/sync-to-cnb.yml",
-    ".github/workflows/terraform-validate.yml",
     ".github/workflows/test-arc-runer.yml",
     ".github/workflows/unit-test-check.yml",
     ".github/workflows/web-check.yml"
@@ -180,9 +180,9 @@
    {
     "path": "CubeMaster/go.mod",
     "kind": "dep",
-    "blob_sha": "61767347785adbc9d53c09821b872d17db2e4dc9",
+    "blob_sha": "4db664b6ee662b4ec040b880928f35930c8dc701",
     "ecosystem": "go",
-    "bytes": 10141,
+    "bytes": 10321,
     "names": [
      "github.com/agiledragon/gomonkey/v2",
      "github.com/alicebob/miniredis/v2",
@@ -219,6 +219,7 @@
      "github.com/tencentcloud/CubeSandbox/pkgs/redisx",
      "github.com/tencentcloud/CubeSandbox/pkgs/sandboxrestart",
      "github.com/tencentcloud/CubeSandbox/pkgs/snapshotmode",
+     "github.com/tencentcloud/CubeSandbox/pkgs/telemetry",
      "github.com/urfave/cli",
      "golang.org/x/exp",
      "golang.org/x/sync",
@@ -233,7 +234,6 @@
      "k8s.io/apimachinery",
      "k8s.io/component-helpers",
      "go.opentelemetry.io/otel",
-     "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
      "go.opentelemetry.io/otel/sdk",
      "go.opentelemetry.io/otel/trace",
      "google.golang.org/protobuf"
@@ -324,11 +324,10 @@
    {
     "path": "CubeOps/go.mod",
     "kind": "dep",
-    "blob_sha": "8501f916772f3219bc8d97c679367a597eb5bd63",
+    "blob_sha": "a93ec33855d679c248e741b19a6afdfe83be384e",
     "ecosystem": "go",
-    "bytes": 6030,
+    "bytes": 6217,
     "names": [
-     "github.com/tencentcloud/CubeSandbox/pkgs/redisx",
      "github.com/gin-gonic/gin",
      "github.com/go-sql-driver/mysql",
      "github.com/goccy/go-yaml",
@@ -338,13 +337,16 @@
      "github.com/google/uuid",
      "github.com/jackc/pgx/v5",
      "github.com/ory/dockertest/v3",
+     "github.com/prometheus/client_golang",
      "github.com/stretchr/testify",
      "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
      "github.com/tencentcloud/CubeSandbox/pkgs/blobstore",
      "github.com/tencentcloud/CubeSandbox/pkgs/cubedb",
-     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress",
+     "github.com/tencentcloud/CubeSandbox/pkgs/redisx",
      "github.com/urfave/cli",
      "golang.org/x/crypto",
+     "gorm.io/driver/mysql",
+     "gorm.io/driver/postgres",
      "gorm.io/gorm"
     ],
     "dev": [
@@ -353,6 +355,7 @@
      "github.com/Azure/go-ansiterm",
      "github.com/Microsoft/go-winio",
      "github.com/Nvveen/Gotty",
+     "github.com/beorn7/perks",
      "github.com/bytedance/gopkg",
      "github.com/bytedance/sonic",
      "github.com/bytedance/sonic/loader",
@@ -404,6 +407,7 @@
      "github.com/moby/term",
      "github.com/modern-go/concurrent",
      "github.com/modern-go/reflect2",
+     "github.com/munnerz/goautoneg",
      "github.com/opencontainers/go-digest",
      "github.com/opencontainers/image-spec",
      "github.com/opencontainers/runc",
@@ -411,6 +415,9 @@
      "github.com/philhofer/fwd",
      "github.com/pmezard/go-difflib",
      "github.com/pressly/goose/v3",
+     "github.com/prometheus/client_model",
+     "github.com/prometheus/common",
+     "github.com/prometheus/procfs",
      "github.com/quic-go/qpack",
      "github.com/quic-go/quic-go",
      "github.com/rs/xid",
@@ -422,12 +429,7 @@
      "github.com/ugorji/go/codec",
      "github.com/xeipuuv/gojsonpointer",
      "github.com/xeipuuv/gojsonreference",
-     "github.com/xeipuuv/gojsonschema",
-     "github.com/zeebo/xxh3",
-     "go.mongodb.org/mongo-driver/v2",
-     "go.opentelemetry.io/auto/sdk",
-     "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
-     "go.opentelemetry.io/otel"
+     "github.com/xeipuuv/gojsonschema"
     ]
    },
    {
@@ -440,9 +442,9 @@
    {
     "path": "CubeTemplateCenter/go.mod",
     "kind": "dep",
-    "blob_sha": "5177052afbfab5e93c62d276842d48b98260e7e7",
+    "blob_sha": "5be85a01354ae2d2603e0b4b9c5e140155797035",
     "ecosystem": "go",
-    "bytes": 9438,
+    "bytes": 9550,
     "names": [
      "github.com/agiledragon/gomonkey/v2",
      "github.com/containerd/containerd",
@@ -453,11 +455,9 @@
      "github.com/pkg/errors",
      "github.com/prometheus/client_golang",
      "github.com/tencentcloud/CubeSandbox/CubeMaster",
-     "github.com/tencentcloud/CubeSandbox/cubelog",
      "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
      "github.com/tencentcloud/CubeSandbox/pkgs/blobstore",
      "github.com/tencentcloud/CubeSandbox/pkgs/cubedb",
-     "github.com/tencentcloud/CubeSandbox/pkgs/kernelcmdline",
      "go.opentelemetry.io/otel",
      "go.opentelemetry.io/otel/sdk",
      "go.opentelemetry.io/otel/trace",
@@ -553,9 +553,9 @@
    {
     "path": "Cubelet/go.mod",
     "kind": "dep",
-    "blob_sha": "b0f8bc5f917464ef43f022e25e2cfe0ee06bd3d5",
+    "blob_sha": "c4ad8b916043bbb5c9e1444cbde8c9086a08e50f",
     "ecosystem": "go",
-    "bytes": 11186,
+    "bytes": 11225,
     "names": [
      "github.com/cilium/ebpf",
      "github.com/containerd/console",
@@ -587,7 +587,6 @@
      "github.com/tatsushid/go-fastping",
      "github.com/tchap/go-patricia/v2",
      "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
-     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress",
      "github.com/tencentcloud/CubeSandbox/pkgs/kernelcmdline",
      "github.com/tencentcloud/CubeSandbox/pkgs/proto",
      "github.com/tencentcloud/CubeSandbox/pkgs/sandboxrestart",
@@ -607,7 +606,6 @@
      "k8s.io/cri-api",
      "k8s.io/utils",
      "go.opentelemetry.io/otel",
-     "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc",
      "go.opentelemetry.io/otel/sdk",
      "go.opentelemetry.io/otel/trace",
      "github.com/Microsoft/hcsshim",
@@ -631,12 +629,14 @@
      "github.com/pelletier/go-toml/v2",
      "github.com/prometheus/client_golang",
      "github.com/tencentcloud/CubeSandbox/CubeNet/cubevs",
+     "github.com/tencentcloud/CubeSandbox/pkgs/telemetry",
      "github.com/urfave/cli/v2",
      "go.uber.org/mock",
      "golang.org/x/term",
      "golang.org/x/text",
      "k8s.io/api",
-     "k8s.io/cloud-provider"
+     "k8s.io/cloud-provider",
+     "k8s.io/klog/v2"
     ],
     "dev": [
      "github.com/gogo/protobuf",
@@ -724,7 +724,7 @@
    {
     "path": "Cubestor/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "373e38749f6b0a45a0e223bd992aa76bb903e614",
+    "blob_sha": "df4a9a18b95317fa351c0ffa8bf227aea524c3aa",
     "ecosystem": "cargo",
     "bytes": 670,
     "names": [
@@ -736,18 +736,18 @@
    {
     "path": "OpsAgent/go.mod",
     "kind": "dep",
-    "blob_sha": "982db63577138a67cce1b5148a4b4943d41804f5",
+    "blob_sha": "7777d2fb207d56323a52915ea1352b05ed6599ed",
     "ecosystem": "go",
-    "bytes": 615,
+    "bytes": 504,
     "names": [
      "github.com/goccy/go-yaml",
-     "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog",
-     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress"
+     "github.com/tencentcloud/CubeSandbox/pkgs/CubeLog"
     ],
     "dev": [
      "github.com/json-iterator/go",
      "github.com/modern-go/concurrent",
-     "github.com/modern-go/reflect2"
+     "github.com/modern-go/reflect2",
+     "golang.org/x/sys"
     ]
    },
    {
@@ -1038,14 +1038,13 @@
    {
     "path": "CubeNet/cubevs/go.mod",
     "kind": "dep",
-    "blob_sha": "d52bde6396a0caca327653b093bf9fc0d8f46078",
+    "blob_sha": "3cbf94ad1d4e729853b3b2b4b4c2aa02449f81f8",
     "ecosystem": "go",
-    "bytes": 763,
+    "bytes": 611,
     "names": [
      "github.com/cilium/ebpf",
      "github.com/florianl/go-tc",
      "github.com/miekg/dns",
-     "github.com/tencentcloud/CubeSandbox/pkgs/globalegress",
      "golang.org/x/sys"
     ],
     "dev": [
@@ -1113,9 +1112,9 @@
    {
     "path": "CubeShim/shim/Cargo.toml",
     "kind": "dep",
-    "blob_sha": "92fe06199aaa3ae579bfa56804894ea8a04c0cbb",
+    "blob_sha": "7d9659e1dd3ea2abdbc231cbc0cb171b5e5dda3e",
     "ecosystem": "cargo",
-    "bytes": 1581,
+    "bytes": 1665,
     "names": [
      "containerd-shim",
      "clap",
@@ -1147,7 +1146,8 @@
      "http-body-util",
      "opentelemetry",
      "opentelemetry_sdk",
-     "opentelemetry-otlp"
+     "opentelemetry-otlp",
+     "tonic"
     ]
    },
    {
@@ -1806,8 +1806,8 @@
    {
     "path": "CubeObservability/Dockerfile",
     "kind": "image",
-    "blob_sha": "b082f746d7cdbf5690ac8e2888fbd0f9514f5e04",
-    "bytes": 817,
+    "blob_sha": "22f0fddd988025d6de7b3cbd22dcf8d5b00a8ad1",
+    "bytes": 892,
     "images": [
      "${GRAFANA_IMAGE}"
     ]
@@ -1815,8 +1815,8 @@
    {
     "path": "CubeOps/Dockerfile",
     "kind": "image",
-    "blob_sha": "fc0adb43a60c899f7bad0bea978a29d2fb7e57a1",
-    "bytes": 1772,
+    "blob_sha": "06c1e45d18d31fa66c05a1e6fbed6e8ce93058f8",
+    "bytes": 1724,
     "images": [
      "golang:1.25-alpine",
      "alpine:3.20"
@@ -1825,8 +1825,8 @@
    {
     "path": "CubeOps/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "07c0fe226474463a3616c8e80fc71c774e9abead",
-    "bytes": 512
+    "blob_sha": "e4587e55d348f6238ab57babd3a62ee0c2750625",
+    "bytes": 471
    },
    {
     "path": "CubeProxy/Dockerfile",
@@ -1856,8 +1856,8 @@
    {
     "path": "Cubelet/Dockerfile",
     "kind": "image",
-    "blob_sha": "afe24d1d37eeaadd0347e11ff6c1da212c1cccfb",
-    "bytes": 7600,
+    "blob_sha": "8cda95f9fb68964838a80daf708641b8d81ac3b8",
+    "bytes": 8179,
     "images": [
      "${CUBE_BUILDER_IMAGE}",
      "ubuntu:22.04"
@@ -1866,14 +1866,14 @@
    {
     "path": "Cubelet/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "3b809ab121454208817454458b9ff5ed871cbbc7",
-    "bytes": 1147
+    "blob_sha": "853250e2387d400f2630c0bd05393c59407d6c4e",
+    "bytes": 1456
    },
    {
     "path": "OpsAgent/Dockerfile",
     "kind": "image",
-    "blob_sha": "fc57010dbb3e49e9f2abcb72cb9c141184e4e55f",
-    "bytes": 2023,
+    "blob_sha": "2c6d223aa8b71753b980885f8d83c9e2100526e4",
+    "bytes": 1975,
     "images": [
      "golang:1.25-alpine",
      "ubuntu:24.04"
@@ -1882,8 +1882,8 @@
    {
     "path": "OpsAgent/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "1debd5b8fe14af0bf943ec9ee91b30ceba23124c",
-    "bytes": 423
+    "blob_sha": "d0807fddec2befe2f1403b225549c0042675605f",
+    "bytes": 382
    },
    {
     "path": "docker/Dockerfile.builder",
@@ -1917,8 +1917,8 @@
    {
     "path": "CubeMaster/docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "57f657803918507a55576c56d6cdc2ed48135fcf",
-    "bytes": 5543,
+    "blob_sha": "a23de03fe52a1ba1a69de9645552d37861a3419f",
+    "bytes": 5809,
     "images": [
      "golang:1.25-bookworm",
      "ubuntu:24.04"
@@ -1927,8 +1927,8 @@
    {
     "path": "CubeMaster/docker/Dockerfile.cubemastercli",
     "kind": "image",
-    "blob_sha": "49d187aa8c3fe424e70778d18bf47637e70995ea",
-    "bytes": 8180,
+    "blob_sha": "4f612c9f0f43acf8c6b1a3d8343a2923468f964e",
+    "bytes": 8190,
     "images": [
      "golang:1.25-bookworm",
      "ubuntu:24.04"
@@ -1937,20 +1937,20 @@
    {
     "path": "CubeMaster/docker/Dockerfile.cubemastercli.dockerignore",
     "kind": "image",
-    "blob_sha": "5963fa6f0011f9f1b43052d0b7afb13a19d95e5f",
-    "bytes": 606
+    "blob_sha": "b47076ca0bc11f8b539b4da795bcb08decabb1f5",
+    "bytes": 600
    },
    {
     "path": "CubeMaster/docker/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "1a48edbf4425e10381bc1dc72389a28a91f96550",
-    "bytes": 1197
+    "blob_sha": "b846db270b6c886b97c82b4bd3a12f56566049d1",
+    "bytes": 1232
    },
    {
     "path": "CubeTemplateCenter/docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "986e2cf547ac9bb9955187f9c1f1104cbe14c349",
-    "bytes": 5134,
+    "blob_sha": "2aa81f346a4f4f5434eb18a394701c861db1e893",
+    "bytes": 5238,
     "images": [
      "golang:1.25-bookworm",
      "ubuntu:26.04"
@@ -1959,8 +1959,8 @@
    {
     "path": "CubeTemplateCenter/docker/Dockerfile.dockerignore",
     "kind": "image",
-    "blob_sha": "cc3436083103df028eef0569442facba95130e5b",
-    "bytes": 704
+    "blob_sha": "e40958af4683c175f1e7eea48d939c9e064c2fdf",
+    "bytes": 739
    },
    {
     "path": "deploy/guest-image/Dockerfile",
@@ -2004,8 +2004,8 @@
    {
     "path": ".github/workflows/build-check.yml",
     "kind": "ci",
-    "blob_sha": "132ae342a388a61650b2fe4e165b465ab7772ce2",
-    "bytes": 10222
+    "blob_sha": "c922578f0ca84815c958f96f821525d8cc22a4c4",
+    "bytes": 11228
    },
    {
     "path": ".github/workflows/build-envd-base-image.yml",
@@ -2076,8 +2076,8 @@
    {
     "path": ".github/workflows/kubernetes-chart-check.yml",
     "kind": "ci",
-    "blob_sha": "68a900918199f65fb675599b12f00ca60d6d83d5",
-    "bytes": 11389
+    "blob_sha": "4272550966853c7da4dc7be7ac76faedc285b15d",
+    "bytes": 12922
    },
    {
     "path": ".github/workflows/memory-reclaim-e2e.yml",
@@ -2090,6 +2090,12 @@
     "kind": "ci",
     "blob_sha": "4d7452cad94e25863687ed0ae6c613142bd42457",
     "bytes": 9155
+   },
+   {
+    "path": ".github/workflows/one-click-checks.yml",
+    "kind": "ci",
+    "blob_sha": "b583c3e8f06e5676a6747a2cdcbc81da047f92cb",
+    "bytes": 5773
    },
    {
     "path": ".github/workflows/publish-go-sdk.yml",
@@ -2112,8 +2118,8 @@
    {
     "path": ".github/workflows/release-docker-images.yml",
     "kind": "ci",
-    "blob_sha": "66a9c92689805e5cd480bce5320013abb32d8b3d",
-    "bytes": 43648,
+    "blob_sha": "2d25529108aa5317a6f2c7dbf71d0142a7c42c56",
+    "bytes": 44162,
     "images": [
      "ubuntu:24.04"
     ]
@@ -2143,8 +2149,8 @@
    {
     "path": ".github/workflows/release-sync-images-check.yml",
     "kind": "ci",
-    "blob_sha": "37240320207f074fc02264281540156089c96b33",
-    "bytes": 2102
+    "blob_sha": "d6c6de2e7a328c24ef5c290ac3ffab1e35ed2d19",
+    "bytes": 2100
    },
    {
     "path": ".github/workflows/sdk-compat-test-check.yml",
@@ -2168,12 +2174,6 @@
     ]
    },
    {
-    "path": ".github/workflows/terraform-validate.yml",
-    "kind": "ci",
-    "blob_sha": "986aa027900a7f550a510c4634baaaf47281087b",
-    "bytes": 6527
-   },
-   {
     "path": ".github/workflows/test-arc-runer.yml",
     "kind": "ci",
     "blob_sha": "e11a425fa44c77e3a737e99f6e13285580efd05d",
@@ -2182,8 +2182,8 @@
    {
     "path": ".github/workflows/unit-test-check.yml",
     "kind": "ci",
-    "blob_sha": "f67a523e1c56022a7bef2e4c28a990e798e8aa4f",
-    "bytes": 14003
+    "blob_sha": "7fe8d31023f8e47b0b17f5725bdfd37a4cad0c77",
+    "bytes": 14210
    },
    {
     "path": ".github/workflows/web-check.yml",
@@ -2276,6 +2276,7 @@
     "Cubelet/plugins/workflow/restart.go",
     "Cubelet/plugins/workflow/rollback_scheduler_test.go",
     "Cubelet/plugins/workflow/telemetry_scope_test.go",
+    "Cubelet/plugins/workflow/trace.go",
     "Cubelet/plugins/workflow/volume_rollback_test.go",
     "Cubelet/plugins/workflow/workflow_test.go",
     "Cubelet/services/images/volumeplugin.go",
@@ -2287,6 +2288,7 @@
     "Cubestor/src/plugins/mod.rs",
     "Cubestor/src/plugins/shared_grpc.rs",
     "Cubestor/src/plugins/shared_plugin.rs",
+    "deploy/one-click/tests/test_volume_plugin_juicefs.sh",
     "docs/guide/cross-node-snapshot/cubestor-plugins.md",
     "docs/guide/integrations/opencode-plugin.md",
     "docs/zh/guide/scheduler-plugin.md",
@@ -2402,12 +2404,10 @@
     "Cubelet/plugins/cube/internals/cubes/errors.go",
     "Cubelet/plugins/cube/internals/cubes/listener.go",
     "Cubelet/plugins/cube/internals/cubes/local.go",
+    "Cubelet/plugins/cube/internals/cubes/local_init_test.go",
     "Cubelet/plugins/cube/internals/cubes/local_sync_test.go",
     "Cubelet/plugins/cube/internals/cubes/plugin.go",
-    "Cubelet/plugins/cube/internals/cubes/restart.go",
-    "Cubelet/plugins/cube/internals/cubes/restart_guest_metrics_epoch_test.go",
-    "Cubelet/plugins/cube/internals/cubes/restart_test.go",
-    "Cubelet/plugins/cube/internals/metric/collector.go"
+    "Cubelet/plugins/cube/internals/cubes/restart.go"
    ],
    "matrix_urls": [
     "https://img.shields.io/badge/🔌_API-E2B_Compatible-blueviolet"
@@ -6318,15 +6318,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:45:37Z",
+  "collected_at": "2026-12-20T21:10:30Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-20",
   "stars": 1842,
   "tree": {
-   "sha": "cb8dc0c6300b9a879246fa0c7372e3e089a38cb7",
-   "etag": "W/\"f9f5cc7c195304639895b998f5719d54e82acfd295a64488c7cad6487e8230f8\"",
+   "sha": "97314ac1253a31fc057f40c193c80af20ca04dc4",
+   "etag": "W/\"daed9f82477551218bf58bdec90f643196076b01f72661d189dd57eeba526d2f\"",
    "truncated": false,
-   "path_count": 1455,
+   "path_count": 1551,
    "matched": [
     "pom.xml",
     "schemacrawler-commandline/pom.xml",
@@ -6345,6 +6345,7 @@
     "schemacrawler-postgresql/pom.xml",
     "schemacrawler-scribe/pom.xml",
     "schemacrawler-scripting/pom.xml",
+    "schemacrawler-semantic/pom.xml",
     "schemacrawler-sqlite/pom.xml",
     "schemacrawler-sqlserver/pom.xml",
     "schemacrawler-text/pom.xml",
@@ -6357,6 +6358,7 @@
     ".github/workflows/database-integration-tests.yml",
     ".github/workflows/diff-output.yml",
     ".github/workflows/early-release.yml",
+    ".github/workflows/java-17-runtime-tests.yml",
     ".github/workflows/lint.yml",
     ".github/workflows/release.yml",
     ".github/workflows/single-threaded-tests.yml",
@@ -6367,14 +6369,14 @@
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "a2c0917272935404ac15ae384b132dbdc090c0a9",
+    "blob_sha": "c00286758a4dc34efc2d8656b42c2a1db3516d61",
     "ecosystem": "maven",
-    "bytes": 2230
+    "bytes": 3174
    },
    {
     "path": "schemacrawler-commandline/pom.xml",
     "kind": "dep",
-    "blob_sha": "3ccae7523052f9204c5c57617bfad518e327fbd8",
+    "blob_sha": "2c32fa11c98fd11e4053d81c7b7e44ad1790ef6e",
     "ecosystem": "maven",
     "bytes": 4659,
     "names": [
@@ -6395,7 +6397,7 @@
    {
     "path": "schemacrawler-db2/pom.xml",
     "kind": "dep",
-    "blob_sha": "925b7ad1f2ea7d6269f25c9e556021be4a538d84",
+    "blob_sha": "53a3b5292c26f69ade8844105a95c92f7aea3984",
     "ecosystem": "maven",
     "bytes": 3549,
     "names": [
@@ -6413,7 +6415,7 @@
    {
     "path": "schemacrawler-dbconnectors/pom.xml",
     "kind": "dep",
-    "blob_sha": "dd1a893e2d42f938049c63cf6dc324d6bbe3dc6d",
+    "blob_sha": "423e75cebc1c0704df70922c5dba07beb5939e81",
     "ecosystem": "maven",
     "bytes": 8647,
     "names": [
@@ -6450,7 +6452,7 @@
    {
     "path": "schemacrawler-diagram/pom.xml",
     "kind": "dep",
-    "blob_sha": "752d15c46dc2aaf9325d2ecd3d5e9867357f9c21",
+    "blob_sha": "f9f1ff492a6be93c44a4fb3d1664ffd78f4c7b84",
     "ecosystem": "maven",
     "bytes": 2987,
     "names": [
@@ -6464,10 +6466,14 @@
    {
     "path": "schemacrawler-distrib/pom.xml",
     "kind": "dep",
-    "blob_sha": "92698f8ddf4a66395bda8b084d3bd683b70b4088",
+    "blob_sha": "55faceab0a4e451fd90e9e215584813a8b97ebec",
     "ecosystem": "maven",
-    "bytes": 12722,
+    "bytes": 13909,
     "names": [
+     "commons-codec:commons-codec",
+     "commons-io:commons-io",
+     "org.apache.commons:commons-lang3",
+     "com.google.code.gson:gson",
      "us.fatehi:schemacrawler",
      "us.fatehi:schemacrawler-text",
      "us.fatehi:schemacrawler-diagram",
@@ -6477,6 +6483,7 @@
      "us.fatehi:schemacrawler-operations",
      "us.fatehi:schemacrawler-scripting",
      "us.fatehi:schemacrawler-scribe",
+     "us.fatehi:schemacrawler-semantic",
      "us.fatehi:schemacrawler-lint",
      "us.fatehi:schemacrawler-importance",
      "us.fatehi:schemacrawler-db2",
@@ -6506,14 +6513,14 @@
    {
     "path": "schemacrawler-docs/pom.xml",
     "kind": "dep",
-    "blob_sha": "fb1da66a8bcdcc5b2b2c4527efadce1da8fa4a0c",
+    "blob_sha": "de3b4f52e860a9827671f7707837d19484971ae3",
     "ecosystem": "maven",
     "bytes": 1275
    },
    {
     "path": "schemacrawler-hsqldb/pom.xml",
     "kind": "dep",
-    "blob_sha": "7ee438f49bed5a693f19fc6bd8b2c6e296f1eea8",
+    "blob_sha": "0c3be891a99ae3f358f99a85fc22b16a92bb3375",
     "ecosystem": "maven",
     "bytes": 3091,
     "names": [
@@ -6530,7 +6537,7 @@
    {
     "path": "schemacrawler-importance/pom.xml",
     "kind": "dep",
-    "blob_sha": "f5937aa01b5b0de66ff00a62f938bda2aeb33bd3",
+    "blob_sha": "6f6973913db12287a5ef2b9a992e14a5356f454a",
     "ecosystem": "maven",
     "bytes": 3335,
     "names": [
@@ -6549,9 +6556,9 @@
    {
     "path": "schemacrawler-library-bom/pom.xml",
     "kind": "dep",
-    "blob_sha": "80ce96266ce2a7b757d21b3b65ab45947d5f9071",
+    "blob_sha": "8627c559868d6b5d63af688c602cf87bf4ebe91d",
     "ecosystem": "maven",
-    "bytes": 6019,
+    "bytes": 6197,
     "names": [
      "us.fatehi:schemacrawler",
      "us.fatehi:schemacrawler-text",
@@ -6559,6 +6566,7 @@
      "us.fatehi:schemacrawler-commandline",
      "us.fatehi:schemacrawler-scripting",
      "us.fatehi:schemacrawler-scribe",
+     "us.fatehi:schemacrawler-semantic",
      "us.fatehi:schemacrawler-lint",
      "us.fatehi:schemacrawler-importance",
      "us.fatehi:schemacrawler-jdbc-drivers",
@@ -6579,7 +6587,7 @@
    {
     "path": "schemacrawler-lint/pom.xml",
     "kind": "dep",
-    "blob_sha": "6f79e8c7bffe10e6d77b429c656ba0f887b04bee",
+    "blob_sha": "9107ba3ff0a181df2934e9882a965962f61accc1",
     "ecosystem": "maven",
     "bytes": 3146,
     "names": [
@@ -6595,7 +6603,7 @@
    {
     "path": "schemacrawler-mysql/pom.xml",
     "kind": "dep",
-    "blob_sha": "ae04e7d991e0cde5de30c945af3fa8fe9991d775",
+    "blob_sha": "d18aedb34c99fa2208d1c9454d488448e63b9ac4",
     "ecosystem": "maven",
     "bytes": 3716,
     "names": [
@@ -6614,7 +6622,7 @@
    {
     "path": "schemacrawler-operations/pom.xml",
     "kind": "dep",
-    "blob_sha": "79d2914a9fd6530b5be5b2093a4c66681e42d5f0",
+    "blob_sha": "37fa03d4a1e83b5bab1848ec304248c61503f896",
     "ecosystem": "maven",
     "bytes": 2928,
     "names": [
@@ -6629,7 +6637,7 @@
    {
     "path": "schemacrawler-oracle/pom.xml",
     "kind": "dep",
-    "blob_sha": "3760871ccbe5027c1f01b0f4a72cc900313b716e",
+    "blob_sha": "e2eafeaaf2b8bdc08a71461854a9161a488729be",
     "ecosystem": "maven",
     "bytes": 3518,
     "names": [
@@ -6647,7 +6655,7 @@
    {
     "path": "schemacrawler-postgresql/pom.xml",
     "kind": "dep",
-    "blob_sha": "8b8df34643a5c0f9a3195b1290025e91d5d97f66",
+    "blob_sha": "e50c6f53487506dddc26ccb25a3f05b09af864b9",
     "ecosystem": "maven",
     "bytes": 3573,
     "names": [
@@ -6665,7 +6673,7 @@
    {
     "path": "schemacrawler-scribe/pom.xml",
     "kind": "dep",
-    "blob_sha": "1686b9f0166a7bc7613d27c8054beed0d67c77e1",
+    "blob_sha": "fcd2bc3fb93921126a8192563be9ce0ff9339719",
     "ecosystem": "maven",
     "bytes": 3683,
     "names": [
@@ -6684,9 +6692,9 @@
    {
     "path": "schemacrawler-scripting/pom.xml",
     "kind": "dep",
-    "blob_sha": "9c4bb9d2cc7d6c6b3f6689eb7ce7b7feb94abcf4",
+    "blob_sha": "50199f6feae56220753330fe4408f5354a86bc2f",
     "ecosystem": "maven",
-    "bytes": 4668,
+    "bytes": 4666,
     "names": [
      "us.fatehi:schemacrawler",
      "com.fasterxml.jackson.core:jackson-annotations",
@@ -6704,9 +6712,30 @@
     ]
    },
    {
+    "path": "schemacrawler-semantic/pom.xml",
+    "kind": "dep",
+    "blob_sha": "141686ab8bc030eccc8ad6119a19f1349086c9f2",
+    "ecosystem": "maven",
+    "bytes": 4532,
+    "names": [
+     "org.apache.jena:jena-bom",
+     "commons-codec:commons-codec",
+     "commons-io:commons-io",
+     "org.apache.commons:commons-lang3",
+     "us.fatehi:schemacrawler",
+     "us.fatehi:schemacrawler-commandline",
+     "us.fatehi:schemacrawler-lint",
+     "org.apache.jena:jena-arq",
+     "org.apache.jena:jena-shacl",
+     "us.fatehi:schemacrawler-testdb",
+     "us.fatehi:schemacrawler-test-utility",
+     "us.fatehi:schemacrawler-tests"
+    ]
+   },
+   {
     "path": "schemacrawler-sqlite/pom.xml",
     "kind": "dep",
-    "blob_sha": "19ebb8a5032a41748020935dc556053e342ccb27",
+    "blob_sha": "2823be135082d800ed19cec471d615df1aeab2bd",
     "ecosystem": "maven",
     "bytes": 3058,
     "names": [
@@ -6722,7 +6751,7 @@
    {
     "path": "schemacrawler-sqlserver/pom.xml",
     "kind": "dep",
-    "blob_sha": "f432720461aedb646d07706ccee349e56cd38763",
+    "blob_sha": "b90ef13bffd66a38daf67b09c6c57e113b258f98",
     "ecosystem": "maven",
     "bytes": 3538,
     "names": [
@@ -6740,7 +6769,7 @@
    {
     "path": "schemacrawler-text/pom.xml",
     "kind": "dep",
-    "blob_sha": "db47ec39e39ac374825b43cd30f43b811c9d18be",
+    "blob_sha": "dec3bf27ec93c1d969f029a85b1b0293937c172e",
     "ecosystem": "maven",
     "bytes": 2606,
     "names": [
@@ -6753,7 +6782,7 @@
    {
     "path": "schemacrawler-verify-module/pom.xml",
     "kind": "dep",
-    "blob_sha": "4dbaad2a04cef5f74f9214e677ff3b6bba2ea12b",
+    "blob_sha": "437d7a1a6ffc6fed63485c1145ae32db920d8afc",
     "ecosystem": "maven",
     "bytes": 2335,
     "names": [
@@ -6766,7 +6795,7 @@
    {
     "path": "schemacrawler-verify/pom.xml",
     "kind": "dep",
-    "blob_sha": "2b9718ad12ca173cb9ddbb181a0e1e458c7b894a",
+    "blob_sha": "822fead0ab3d41cc18245688251e054ff0efba0a",
     "ecosystem": "maven",
     "bytes": 2090,
     "names": [
@@ -6788,7 +6817,7 @@
    {
     "path": "schemacrawler-distrib/Dockerfile",
     "kind": "image",
-    "blob_sha": "f1c1c5dbf2f0b0d3b97c712fb448cd53458d811a",
+    "blob_sha": "e887b51ed005f370e41ce51d15ea73000e2aed55",
     "bytes": 2300,
     "images": [
      "eclipse-temurin:25-jdk-alpine"
@@ -6797,19 +6826,19 @@
    {
     "path": ".github/workflows/build-with-dependencies.yml",
     "kind": "ci",
-    "blob_sha": "dbea6a6a38badf83eacb68b33f02ca5241c91e05",
+    "blob_sha": "3c4ddcb65824a5ee8ef2331727e5cdce323c791c",
     "bytes": 1881
    },
    {
     "path": ".github/workflows/codeql-analysis.yml",
     "kind": "ci",
-    "blob_sha": "02684e0c788ce07a1e8ec2a9c445c76f5f02593d",
+    "blob_sha": "2055b271412592c2cea0b681bd74663eb496db48",
     "bytes": 1502
    },
    {
     "path": ".github/workflows/database-integration-tests.yml",
     "kind": "ci",
-    "blob_sha": "1fe774f284506c36349c6dbed14971faece6d9a1",
+    "blob_sha": "415bfeeac7c8c34577f5b3b4255dad81287cb879",
     "bytes": 7986
    },
    {
@@ -6821,8 +6850,14 @@
    {
     "path": ".github/workflows/early-release.yml",
     "kind": "ci",
-    "blob_sha": "35c7822a237628a09d90389e92648f2c4c8b6ff7",
-    "bytes": 6457
+    "blob_sha": "99dc1cee1c2b76029348eda687e7bc219726d661",
+    "bytes": 6744
+   },
+   {
+    "path": ".github/workflows/java-17-runtime-tests.yml",
+    "kind": "ci",
+    "blob_sha": "8c0aaa359c4a1f2ff2affd5b323636c6bfb9512c",
+    "bytes": 5309
    },
    {
     "path": ".github/workflows/lint.yml",
@@ -6833,19 +6868,19 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "2fc8150ff91f147c64c10468a6223036a2d6810d",
-    "bytes": 7785
+    "blob_sha": "f6f501b45cccee02e72231d38586c6f73ca73833",
+    "bytes": 9223
    },
    {
     "path": ".github/workflows/single-threaded-tests.yml",
     "kind": "ci",
-    "blob_sha": "5e82a7ab55438da83a5e069a546e7bb5029246af",
-    "bytes": 2165
+    "blob_sha": "165e393385aea669ece215c41c98b28de06bc56c",
+    "bytes": 2084
    },
    {
     "path": ".github/workflows/test-coverage.yml",
     "kind": "ci",
-    "blob_sha": "bd7797b681dce382bf503ac26473a1edefa3e325",
+    "blob_sha": "f08d43c0db6711c90ef9e2ac8e06b9cd61378808",
     "bytes": 2809
    }
   ],
@@ -7025,6 +7060,8 @@
     "schemacrawler-mysql/src/test/java/schemacrawler/integration/test/WithConnectorMariaDBTest.java",
     "schemacrawler-oracle/src/test/java/schemacrawler/integration/test/ParseOracleYamlConnectorTest.java",
     "schemacrawler-postgresql/src/test/java/schemacrawler/integration/test/ParsePostgreSQLYamlConnectorTest.java",
+    "schemacrawler-semantic/src/main/java/schemacrawler/semantic/generate/IdentifierAdapter.java",
+    "schemacrawler-semantic/src/test/java/schemacrawler/semantic/generate/IdentifierAdapterTest.java",
     "schemacrawler-sqlite/src/test/java/schemacrawler/integration/test/ParseSQLiteYamlConnectorTest.java",
     "schemacrawler-sqlserver/src/test/java/schemacrawler/integration/test/ParseSQLServerYamlConnectorTest.java",
     "schemacrawler-commandline/src/main/java/schemacrawler/tools/commandline/command/AvailableJDBCDrivers.java",
@@ -11053,13 +11090,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:09:59Z",
+  "collected_at": "2026-12-20T21:05:36Z",
   "default_branch": "master",
-  "pushed_at": "2026-11-30",
-  "stars": 3117,
+  "pushed_at": "2026-12-17",
+  "stars": 3202,
   "tree": {
-   "sha": "9fabf3d4f465ba201d3b3bd44e28454bfa4a7bdb",
-   "etag": "W/\"dc817d89bab98e3dcf9cc0232351b733889efc3b0b448bda5f2504ab0078ea34\"",
+   "sha": "5d05a4111c6dae5b45ced6d1aea551a1f3c05621",
+   "etag": "W/\"b8176e4743ff3cd7f84be7e4dddff9c4d428f82aaf6b3e3d68c97f4007528646\"",
    "truncated": false,
    "path_count": 599,
    "matched": [
@@ -11393,15 +11430,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-02T05:11:26Z",
+  "collected_at": "2026-12-20T21:08:11Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-30",
-  "stars": 2375,
+  "pushed_at": "2026-12-20",
+  "stars": 2385,
   "tree": {
-   "sha": "842075321dbd556d9b904671bb5e3692256e0593",
-   "etag": "W/\"c83511a000540a3dd11e25291a4b5655370fb3bce79397f03b85fe624ee26773\"",
+   "sha": "55c66adc129cdbb0eca60ce6d7f275e5a4dd229c",
+   "etag": "W/\"4c2b5f14cabb731652104c27477bedbe3584a6f41176714f3946989d1d383790\"",
    "truncated": false,
-   "path_count": 569,
+   "path_count": 577,
    "matched": [
     "pyproject.toml",
     "docs/Dockerfile"
@@ -11411,9 +11448,9 @@
    {
     "path": "pyproject.toml",
     "kind": "dep",
-    "blob_sha": "dd00335445c3a585d50fb78144b3a339aca2a0f5",
+    "blob_sha": "33ef8aa063f20bca6b119ef028fef66b6aa41459",
     "ecosystem": "pyproject",
-    "bytes": 4659,
+    "bytes": 4654,
     "names": [
      "jsonschema",
      "packaging",
@@ -11613,13 +11650,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-27T04:55:51Z",
+  "collected_at": "2026-12-20T21:27:36Z",
   "default_branch": "MARM-main",
-  "pushed_at": "2026-11-26",
-  "stars": 438,
+  "pushed_at": "2026-12-16",
+  "stars": 441,
   "tree": {
    "sha": "a8534dd2a3692947ba3089f810ff335f3f765f53",
-   "etag": "W/\"78f68e9ad82023d37196cb6fb7e10a82e8e7c048a4fa897ec01be9c0844cfb61\"",
+   "etag": "W/\"0d048a0194423689e1f130a1c609ab2176e3b4c49b2a4dde75363f86779b4f21\"",
    "truncated": false,
    "path_count": 659,
    "matched": [
@@ -12391,13 +12428,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-30T02:02:46Z",
+  "collected_at": "2026-12-20T21:45:32Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-29",
-  "stars": 141,
+  "pushed_at": "2026-12-20",
+  "stars": 153,
   "tree": {
-   "sha": "a34d9443ab78c32fb8005af15dc0b1793e5f39a8",
-   "etag": "W/\"74fa8b051786dd02cec053852902c2493fd4531f18e1ad196bbf78ecb39abb75\"",
+   "sha": "9601c23aec86858fceba87ca069fc16a173f3974",
+   "etag": "W/\"eb97721a136849874ea3b73b6de286564564164268da940573391910affd65f2\"",
    "truncated": false,
    "path_count": 570,
    "matched": [
@@ -12438,7 +12475,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "7695cb95d511884444f0c27a2fd01aab962abef1",
+    "blob_sha": "4958027e48af64f6e4b905ca6af33ead13e9c04c",
     "ecosystem": "npm",
     "bytes": 1245,
     "dev": [
@@ -12450,7 +12487,7 @@
    {
     "path": "domain-packs/aml/package.json",
     "kind": "dep",
-    "blob_sha": "7f95f8752ebec5456677d7adcc630a6cab4183e6",
+    "blob_sha": "cf518ab2fed5b63615f9157f41865fbb05887777",
     "ecosystem": "npm",
     "bytes": 449,
     "dev": [
@@ -12464,7 +12501,7 @@
    {
     "path": "domain-packs/core/package.json",
     "kind": "dep",
-    "blob_sha": "6c296a0bdb1dcdcc700bef38aa4bc94e7c5c400c",
+    "blob_sha": "aa62d24488b6e59c47013bfdaaaedcdea48bccff",
     "ecosystem": "npm",
     "bytes": 409,
     "dev": [
@@ -12476,7 +12513,7 @@
    {
     "path": "domain-packs/nhs-acute/package.json",
     "kind": "dep",
-    "blob_sha": "672efef8f24c5a4b4525e61348abf78d35d9b97c",
+    "blob_sha": "92356831edd1b41d3943549fc97388d463f5692c",
     "ecosystem": "npm",
     "bytes": 445,
     "dev": [
@@ -12490,7 +12527,7 @@
    {
     "path": "domain-packs/supply-chain/package.json",
     "kind": "dep",
-    "blob_sha": "15acc982c385e7bf72c520ddb7920c055d1a707c",
+    "blob_sha": "7f89631feaa4d03c412d8c43e11c372a206ec459",
     "ecosystem": "npm",
     "bytes": 438,
     "dev": [
@@ -12504,7 +12541,7 @@
    {
     "path": "packages/actions/package.json",
     "kind": "dep",
-    "blob_sha": "22c0eb686254fab811b67dfc188dd3e4ccf0bd3d",
+    "blob_sha": "cdbb205c123a24fd8c755a9f58bbff0ada39a8bf",
     "ecosystem": "npm",
     "bytes": 966,
     "names": [
@@ -12525,7 +12562,7 @@
    {
     "path": "packages/api/package.json",
     "kind": "dep",
-    "blob_sha": "7c8b3425b92924d07d846f58a06b1168f69371d4",
+    "blob_sha": "30412b6c6bd720c79e2f58d14b84c0f69dacbbc3",
     "ecosystem": "npm",
     "bytes": 1964,
     "names": [
@@ -12567,7 +12604,7 @@
    {
     "path": "packages/cel-evaluator/go.mod",
     "kind": "dep",
-    "blob_sha": "7cd0419db21b8d3edf4761cfbd99ee2f3edc9504",
+    "blob_sha": "c2c9f13365dc26b97eaf74c247f8a62a97dd0e7a",
     "ecosystem": "go",
     "bytes": 717,
     "names": [
@@ -12591,7 +12628,7 @@
    {
     "path": "packages/engine/package.json",
     "kind": "dep",
-    "blob_sha": "e6545dd638d71b86064ddcb4b04b3a9769adc2ca",
+    "blob_sha": "c48c55321b18229cea8c46415cc6b16c9f430d3b",
     "ecosystem": "npm",
     "bytes": 890,
     "names": [
@@ -12609,7 +12646,7 @@
    {
     "path": "packages/observability/package.json",
     "kind": "dep",
-    "blob_sha": "19e015ca3dbae3ed0eebec196f865f7cbf16dce0",
+    "blob_sha": "f569bb994b0056ed93aa694665fbeebce918a323",
     "ecosystem": "npm",
     "bytes": 944,
     "names": [
@@ -12629,9 +12666,9 @@
    {
     "path": "packages/odl/package.json",
     "kind": "dep",
-    "blob_sha": "7616f458ae3e3d85773573ddd09bdb6355676236",
+    "blob_sha": "fba2560f39763df7ed4698c6c706d85f96469ec7",
     "ecosystem": "npm",
-    "bytes": 781,
+    "bytes": 780,
     "names": [
      "commander",
      "graphql"
@@ -12652,9 +12689,9 @@
    {
     "path": "packages/security/package.json",
     "kind": "dep",
-    "blob_sha": "b1b0c0764b0862ad590280c26df1870d559a776a",
+    "blob_sha": "0a949ba76f865bf7b7192501fb3bb9d738354a7b",
     "ecosystem": "npm",
-    "bytes": 815,
+    "bytes": 814,
     "names": [
      "@openfga/sdk",
      "@openfoundry/observability",
@@ -12693,7 +12730,7 @@
    {
     "path": "packages/storage-postgres/package.json",
     "kind": "dep",
-    "blob_sha": "611ae8fcf058c118a3f0ab74b0c0e83de12b87f7",
+    "blob_sha": "f881cb5544f729730d00ec60dd8f7e5420df0e30",
     "ecosystem": "npm",
     "bytes": 819,
     "names": [
@@ -12711,7 +12748,7 @@
    {
     "path": "packages/sync/package.json",
     "kind": "dep",
-    "blob_sha": "9e4fb6b59cd83fed7ed6df6fcd76d1eb822cb946",
+    "blob_sha": "e9ffce521ce1bd7f29938512a2a853aff875d3f3",
     "ecosystem": "npm",
     "bytes": 859,
     "names": [
@@ -12730,7 +12767,7 @@
    {
     "path": "tests/integration/package.json",
     "kind": "dep",
-    "blob_sha": "30a84d78b1ef8336e6565963bf39d9e2bb14d4d3",
+    "blob_sha": "a2b9046950495f0dd9ed32b7eb165d095201193d",
     "ecosystem": "npm",
     "bytes": 730,
     "dev": [
@@ -12777,7 +12814,7 @@
    {
     "path": "tools/seed/package.json",
     "kind": "dep",
-    "blob_sha": "415f5d9ad06dac51bb8526d31d95f2feeeb2ce39",
+    "blob_sha": "e452647ad1c111d266d48fcaeeb6918d8169c222",
     "ecosystem": "npm",
     "bytes": 517,
     "dev": [
@@ -12790,8 +12827,8 @@
    {
     "path": "packages/actions/Dockerfile",
     "kind": "image",
-    "blob_sha": "b52745d2c8944a53d107083eabb9b83ccaf7c457",
-    "bytes": 1346,
+    "blob_sha": "1ea04513e9729044cb0013767078949e482490ef",
+    "bytes": 1847,
     "images": [
      "node:24-alpine"
     ]
@@ -12799,8 +12836,8 @@
    {
     "path": "packages/api/Dockerfile",
     "kind": "image",
-    "blob_sha": "1657c77485b7ca4c145ed279a54dcfd48b5351fb",
-    "bytes": 1362,
+    "blob_sha": "2fdd5b50c0596c116a8c6b2b63b454c56c9cbdaf",
+    "bytes": 1863,
     "images": [
      "node:24-alpine"
     ]
@@ -12808,18 +12845,18 @@
    {
     "path": "packages/cel-evaluator/Dockerfile",
     "kind": "image",
-    "blob_sha": "4f1ae6dfc5384c8115b9d537f704e61df197a805",
-    "bytes": 4260,
+    "blob_sha": "76b339f58ebf07905428f9b87ef2c87187decf0e",
+    "bytes": 4612,
     "images": [
-     "golang:1.27.4-alpine",
-     "alpine:3.24"
+     "golang:1.27.5-alpine",
+     "alpine:3.25"
     ]
    },
    {
     "path": "packages/engine/Dockerfile",
     "kind": "image",
-    "blob_sha": "c917c8ca0baf046bffb6ae2d9a5a940656371900",
-    "bytes": 1336,
+    "blob_sha": "139d169e0afcbfba08bce25315f5ebe01fac2bfb",
+    "bytes": 1837,
     "images": [
      "node:24-alpine"
     ]
@@ -12827,8 +12864,8 @@
    {
     "path": "packages/security/Dockerfile",
     "kind": "image",
-    "blob_sha": "d7f2742503eedad24645fefe34b3c2948123db05",
-    "bytes": 1353,
+    "blob_sha": "7a3efbd46ba5ba1ecfa1f322f3c38eb2a7348e43",
+    "bytes": 1854,
     "images": [
      "node:24-alpine"
     ]
@@ -12836,8 +12873,8 @@
    {
     "path": "packages/sync/Dockerfile",
     "kind": "image",
-    "blob_sha": "d78ecc2b7893b474660e3a86e775982ab0a1e5fc",
-    "bytes": 1335,
+    "blob_sha": "1e8dca6da6040cdcf4d012d74fa3121e7a885e26",
+    "bytes": 1836,
     "images": [
      "node:24-alpine"
     ]
@@ -12845,7 +12882,7 @@
    {
     "path": "deploy/helm/openfoundry/values.yaml",
     "kind": "image",
-    "blob_sha": "f11445e2e9aace56d94e833d04e6061246f88cfd",
+    "blob_sha": "ca6c3381e0ccd182b23b288f1e6223ae7bbdd1e0",
     "bytes": 9303,
     "images": [
      "repository:",
@@ -12855,7 +12892,7 @@
    {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "a5bcaeefcea11090ee87ddb74aad4fdb7af92291",
+    "blob_sha": "c2a94341d4ca6e81f26df3694a0ce7e92f46e404",
     "bytes": 14606,
     "images": [
      "apache/age:release_PG17_1.6.0"
@@ -12864,8 +12901,8 @@
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "c58c28a6123fe19c0fc332652590ecd63e816f6b",
-    "bytes": 12455
+    "blob_sha": "1c50c95236d7de3c3706989f719dd8231ab7c8b8",
+    "bytes": 13636
    },
    {
     "path": ".github/workflows/security-scan.yml",
@@ -12973,15 +13010,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-29T01:29:42Z",
+  "collected_at": "2026-12-20T21:51:52Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-27",
-  "stars": 110,
+  "pushed_at": "2026-12-17",
+  "stars": 113,
   "tree": {
-   "sha": "9759ca96de557a3621d277557f7be2bfc8fbc4f8",
-   "etag": "W/\"0adeaa98b778bb72a934e7dae6e276eb98b1d21142ab3c715c0628def05f11db\"",
+   "sha": "f6e464f03546948847f22bbad5fdaab599d9eddc",
+   "etag": "W/\"f8ce2ca33d6a75ac108721d41d847624be66b81a546cad6f7c90e4eda734b9ef\"",
    "truncated": false,
-   "path_count": 891,
+   "path_count": 910,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -12995,7 +13032,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "1d095aff873d0c44990f3bd8fd0533405530e326",
+    "blob_sha": "0efa884f9ec048faa9325c15b8aceb4b999f5b92",
     "ecosystem": "npm",
     "bytes": 1973,
     "names": [
@@ -13017,8 +13054,8 @@
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "8acf638ddb6a088f931d00bf6e35b757cf58d649",
-    "bytes": 2187,
+    "blob_sha": "d5de0b238a07269d6f679e08179aef08a1cd222b",
+    "bytes": 2562,
     "images": [
      "${NODE_IMAGE}"
     ]
@@ -13026,11 +13063,11 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "6e58ba500a5431bee18a419e4ee396de49f063f6",
-    "bytes": 6137,
+    "blob_sha": "0b8a19b8606574850f12d39f0b92e5a68a81b6ff",
+    "bytes": 6379,
     "images": [
      "${SNOWLUMA_IMAGE:-docker.m.daocloud.io/motricseven7/snowluma:v1.14.22}",
-     "${QQ_AGENT_IMAGE:-crpi-xejkraqtqkngfp11.cn-guangzhou.personal.cr.aliyuncs.com/wangxinhong/qq-agent-plus:1.0.1}"
+     "${QQ_AGENT_IMAGE:-crpi-xejkraqtqkngfp11.cn-guangzhou.personal.cr.aliyuncs.com/wangxinhong/qq-agent-plus:1.0.3}"
     ]
    },
    {
@@ -13042,14 +13079,14 @@
    {
     "path": ".github/workflows/docker.yml",
     "kind": "ci",
-    "blob_sha": "b5a097120785c584f90b33d4724171e6eacbd80c",
-    "bytes": 14679
+    "blob_sha": "ba2aaf0d956442f636cb56f3e80e9ab3816b68b2",
+    "bytes": 15960
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "97695ae1bbdf03810f9005e28f89d5e0a8412acc",
-    "bytes": 11864
+    "blob_sha": "9c120355a95dc3211c78c334638785399d5fbeef",
+    "bytes": 16163
    }
   ],
   "clues": {
@@ -19698,15 +19735,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:30:06Z",
+  "collected_at": "2026-12-20T20:51:26Z",
   "default_branch": "unstable",
-  "pushed_at": "2026-12-02",
-  "stars": 27964,
+  "pushed_at": "2026-12-20",
+  "stars": 28091,
   "tree": {
-   "sha": "864ec42c532a65c0c816b4524add8bc6d12df834",
-   "etag": "W/\"a410a41bc62fe8be55967d87f97041f7e62617031b2e7105f47f22d3cae1d9b8\"",
+   "sha": "6a3f40e843f4374a7d165c2a8dd1fb75590f04d1",
+   "etag": "W/\"003b38d8130434cfd3a394b049c1d22a065b7696247825c1f3fc7d4c27a9b6c5\"",
    "truncated": false,
-   "path_count": 2072,
+   "path_count": 2611,
    "matched": [
     "utils/reply-schema-linter/package.json",
     "utils/req-res-validator/requirements.txt",
@@ -19714,12 +19751,15 @@
     ".github/workflows/benchmark-on-demand.yml",
     ".github/workflows/benchmark-on-label.yml",
     ".github/workflows/benchmark-release.yml",
+    ".github/workflows/check-links.yml",
     ".github/workflows/ci.yml",
     ".github/workflows/clang-format.yml",
     ".github/workflows/codecov.yml",
     ".github/workflows/codeql-analysis.yml",
     ".github/workflows/coverity.yml",
     ".github/workflows/daily.yml",
+    ".github/workflows/docs-only-pr.yml",
+    ".github/workflows/docs-spellcheck.yml",
     ".github/workflows/external.yml",
     ".github/workflows/major-decision-auto-approve.yml",
     ".github/workflows/provenance-check.yml",
@@ -19729,6 +19769,7 @@
     ".github/workflows/scorecard.yml",
     ".github/workflows/spell-check.yml",
     ".github/workflows/trigger-build-release.yml",
+    ".github/workflows/trigger-website-deploy.yml",
     ".github/workflows/weekly.yml"
    ]
   },
@@ -19779,28 +19820,34 @@
     "bytes": 10883
    },
    {
+    "path": ".github/workflows/check-links.yml",
+    "kind": "ci",
+    "blob_sha": "e1a3bb0bc5cdb820c3c3120bde68326b31739884",
+    "bytes": 594
+   },
+   {
     "path": ".github/workflows/ci.yml",
     "kind": "ci",
-    "blob_sha": "3af741139fc13d84e12ea93660bedacebf1d5e5e",
-    "bytes": 14871
+    "blob_sha": "566c6f10241f35091ea074c0f42c1f2da827253a",
+    "bytes": 14907
    },
    {
     "path": ".github/workflows/clang-format.yml",
     "kind": "ci",
-    "blob_sha": "14e6026fb73f521fbde7de8524069fb86108ab0b",
-    "bytes": 1785
+    "blob_sha": "6eaa195f1b982c85d616563e6db6b879930d6bb2",
+    "bytes": 1821
    },
    {
     "path": ".github/workflows/codecov.yml",
     "kind": "ci",
-    "blob_sha": "b17e4007939d2932aec5cc87df8d0bdc25797ac5",
-    "bytes": 1664
+    "blob_sha": "1dc76774da7ed59af0127eb30e50262008a40049",
+    "bytes": 1700
    },
    {
     "path": ".github/workflows/codeql-analysis.yml",
     "kind": "ci",
-    "blob_sha": "11f9728ff01053dc5efb6b47b2ea00bb24c782d2",
-    "bytes": 1271
+    "blob_sha": "d7dbdb3e58831f2fc3a4ef814c51612a42c74631",
+    "bytes": 1307
    },
    {
     "path": ".github/workflows/coverity.yml",
@@ -19811,14 +19858,26 @@
    {
     "path": ".github/workflows/daily.yml",
     "kind": "ci",
-    "blob_sha": "2a0f8c840621d6ab079cf1f8e1aaa1114f64c267",
-    "bytes": 129563
+    "blob_sha": "22d0227295ef6b85ccd72b29bb785a4e8d654b7d",
+    "bytes": 129581
+   },
+   {
+    "path": ".github/workflows/docs-only-pr.yml",
+    "kind": "ci",
+    "blob_sha": "ab6660ffa30c88f5b74d6ebc7d2248d9b9610b9e",
+    "bytes": 2852
+   },
+   {
+    "path": ".github/workflows/docs-spellcheck.yml",
+    "kind": "ci",
+    "blob_sha": "2f8a952c01231bfd9c90b38e8c0d7ecb37a88697",
+    "bytes": 972
    },
    {
     "path": ".github/workflows/external.yml",
     "kind": "ci",
-    "blob_sha": "4d328f1f77dee9aa097c40adce08ef9f272ba3d5",
-    "bytes": 4894
+    "blob_sha": "055903dc3cae5e6d4c4db37cc371d859dfcb37e7",
+    "bytes": 4930
    },
    {
     "path": ".github/workflows/major-decision-auto-approve.yml",
@@ -19867,6 +19926,12 @@
     "kind": "ci",
     "blob_sha": "977d769db27551218ed9645aea33d4038e666d00",
     "bytes": 5186
+   },
+   {
+    "path": ".github/workflows/trigger-website-deploy.yml",
+    "kind": "ci",
+    "blob_sha": "c947f3d03beb46a818fb6c0c1acaad4b44204e0c",
+    "bytes": 1083
    },
    {
     "path": ".github/workflows/weekly.yml",
@@ -21296,6 +21361,449 @@
   "tree": {},
   "files": [],
   "clues": {},
+  "fail_count": 0
+ },
+ "Ai-Sasit/React-FastAPI-SQLite-Authentication": {
+  "fn": "Ai-Sasit/React-FastAPI-SQLite-Authentication",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:30:34Z",
+  "default_branch": "master",
+  "pushed_at": "2022-04-28",
+  "stars": 10,
+  "tree": {
+   "sha": "abbfcb565d41ad13d2194a4d238b9004b2f0dbe0",
+   "etag": "W/\"ebbcfdc8972feaa83c1f9ad12af199d510ee90eec764dbab3d4cb54a10ed6bcb\"",
+   "truncated": false,
+   "path_count": 46,
+   "matched": [
+    "backend/requirements.txt",
+    "frontend/package.json"
+   ]
+  },
+  "files": [
+   {
+    "path": "backend/requirements.txt",
+    "kind": "dep",
+    "blob_sha": "b83e47e2d68c4e8b4397e53e78db58cf1152d6aa",
+    "ecosystem": "pypi",
+    "bytes": 76,
+    "names": [
+     "cryptography",
+     "fastapi",
+     "sqlalchemy",
+     "pydantic",
+     "python-jose",
+     "passlib",
+     "uvicorn",
+     "pymysql"
+    ]
+   },
+   {
+    "path": "frontend/package.json",
+    "kind": "dep",
+    "blob_sha": "57cb162a3d1f8ba26b281655b36649ed2966030a",
+    "ecosystem": "npm",
+    "bytes": 1478,
+    "names": [
+     "@emotion/react",
+     "@emotion/styled",
+     "@mui/icons-material",
+     "@mui/material",
+     "@testing-library/jest-dom",
+     "@testing-library/react",
+     "@testing-library/user-event",
+     "@types/jest",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "axios",
+     "js-cookie",
+     "react",
+     "react-dom",
+     "react-redux",
+     "react-router-dom",
+     "react-scripts",
+     "redux",
+     "redux-devtools-extension",
+     "redux-form",
+     "redux-thunk",
+     "typescript",
+     "web-vitals"
+    ],
+    "dev": [
+     "@types/js-cookie",
+     "@types/react-router-dom",
+     "@types/redux-form"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "konradschrein-star/krwl": {
+  "fn": "konradschrein-star/krwl",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:36:39Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-04",
+  "stars": 6,
+  "tree": {
+   "sha": "2037f3da10262f657fc5a31a8886597793ec736e",
+   "etag": "W/\"4d6ac6d60eb2645c801b0a040155863c6c910c449b5e1b0696223c28c5db252d\"",
+   "truncated": false,
+   "path_count": 36,
+   "matched": [
+    "package.json",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "57d1b08a225f3d52af9e6341f64bd7a6490239d4",
+    "ecosystem": "npm",
+    "bytes": 1524,
+    "names": [
+     "playwright"
+    ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "c8a99345cbf7f29f8a2e9840dcf8f1aa0ff6e135",
+    "bytes": 449
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "Hasalawa/callisto-video-studio": {
+  "fn": "Hasalawa/callisto-video-studio",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:42:31Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-13",
+  "stars": 3,
+  "tree": {
+   "sha": "a8fab5c66a308f9f34363becc6f5d30f88fd0316",
+   "etag": "W/\"4661f4d1e59b64974adc5b59fc0fa75ebe33c062233329d1bde120f994f75422\"",
+   "truncated": false,
+   "path_count": 133,
+   "matched": [
+    "Cargo.toml",
+    "package.json",
+    "src-tauri/Cargo.toml",
+    "crates/callisto-core/Cargo.toml",
+    "crates/callisto-db/Cargo.toml",
+    ".github/workflows/auto-close-linked-issue.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/deploy-github-pages.yml",
+    ".github/workflows/deploy-release.yml",
+    ".github/workflows/issue-assignment.yml",
+    ".github/workflows/issue-pr-auto-labeler.yml",
+    ".github/workflows/security-audit.yml",
+    ".github/workflows/seed-contributor-issues.yml",
+    ".github/workflows/senior-code-review.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "903a0094e020669474b370b4883e9f950661240d",
+    "ecosystem": "cargo",
+    "bytes": 774
+   },
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "bc26a9360fcb028963d4de196d99cd0df873e833",
+    "ecosystem": "npm",
+    "bytes": 1443,
+    "names": [
+     "@tauri-apps/api",
+     "lucide-react",
+     "react",
+     "react-dom",
+     "zustand"
+    ],
+    "dev": [
+     "@tauri-apps/cli",
+     "@testing-library/jest-dom",
+     "@testing-library/react",
+     "@testing-library/user-event",
+     "@types/node",
+     "@types/react",
+     "@types/react-dom",
+     "@vitejs/plugin-react",
+     "autoprefixer",
+     "jsdom",
+     "postcss",
+     "tailwindcss",
+     "typescript",
+     "vite",
+     "vitest"
+    ]
+   },
+   {
+    "path": "src-tauri/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "a74b267eef181b928b995bcd8221ae1856065570",
+    "ecosystem": "cargo",
+    "bytes": 727,
+    "names": [
+     "callisto-core",
+     "callisto-db",
+     "tauri",
+     "serde.workspace",
+     "serde_json.workspace",
+     "chrono.workspace",
+     "uuid.workspace",
+     "tracing.workspace",
+     "tracing-subscriber.workspace"
+    ],
+    "dev": [
+     "tauri-build",
+     "tempfile.workspace"
+    ]
+   },
+   {
+    "path": "crates/callisto-core/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "688fdf50b2c8cfef0a81a1df363c1772041c26f1",
+    "ecosystem": "cargo",
+    "bytes": 362,
+    "names": [
+     "serde.workspace",
+     "serde_json.workspace",
+     "thiserror.workspace",
+     "uuid.workspace",
+     "chrono.workspace",
+     "sha2.workspace",
+     "png.workspace"
+    ],
+    "dev": [
+     "tempfile.workspace"
+    ]
+   },
+   {
+    "path": "crates/callisto-db/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "885bc8234ec961a33822d0b705bebb1d5f030f52",
+    "ecosystem": "cargo",
+    "bytes": 389,
+    "names": [
+     "callisto-core",
+     "rusqlite.workspace",
+     "serde.workspace",
+     "serde_json.workspace",
+     "thiserror.workspace",
+     "chrono.workspace",
+     "uuid.workspace"
+    ],
+    "dev": [
+     "tempfile.workspace"
+    ]
+   },
+   {
+    "path": ".github/workflows/auto-close-linked-issue.yml",
+    "kind": "ci",
+    "blob_sha": "e8a521489ec955c3ff740873cebe74d273eca7a8",
+    "bytes": 7258
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "f4e9a8c6dbbd5c8bae1324b3c560b4a5e999f621",
+    "bytes": 859
+   },
+   {
+    "path": ".github/workflows/deploy-github-pages.yml",
+    "kind": "ci",
+    "blob_sha": "6a369d9f5fec91b7b73102f3f18f80df2ca278bb",
+    "bytes": 1406
+   },
+   {
+    "path": ".github/workflows/deploy-release.yml",
+    "kind": "ci",
+    "blob_sha": "7b54b56a9baab39b062adb1a106fd8af30ec5397",
+    "bytes": 3968
+   },
+   {
+    "path": ".github/workflows/issue-assignment.yml",
+    "kind": "ci",
+    "blob_sha": "d4db61afaafcc6d6f5175dd5d1a0302d3602e061",
+    "bytes": 7589
+   },
+   {
+    "path": ".github/workflows/issue-pr-auto-labeler.yml",
+    "kind": "ci",
+    "blob_sha": "1acde6080e8c0d586cbbaf63a01f980d2e226025",
+    "bytes": 11175
+   },
+   {
+    "path": ".github/workflows/security-audit.yml",
+    "kind": "ci",
+    "blob_sha": "35534f76731d94f9e94793f6286fab382f0967d1",
+    "bytes": 2121
+   },
+   {
+    "path": ".github/workflows/seed-contributor-issues.yml",
+    "kind": "ci",
+    "blob_sha": "c812d2a50a56ff971499954be2b658e6c1493f24",
+    "bytes": 7037
+   },
+   {
+    "path": ".github/workflows/senior-code-review.yml",
+    "kind": "ci",
+    "blob_sha": "c169b0cc0b741aecd7ff0eb32cf146d8f09a27a4",
+    "bytes": 956
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [
+    "crates/callisto-core/src/plugin.rs"
+   ]
+  },
+  "fail_count": 0
+ },
+ "rsamwilson2323-cloud/DevCheatSheets": {
+  "fn": "rsamwilson2323-cloud/DevCheatSheets",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:47:10Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-14",
+  "stars": 3,
+  "tree": {
+   "sha": "eaf748412ddc49c19a3ce189b12fda17b826e3a9",
+   "etag": "W/\"844c656493e26346ab536ef3643600b3faf9c23c584d1354c437e1867fc0f53b\"",
+   "truncated": false,
+   "path_count": 126,
+   "matched": []
+  },
+  "files": [],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "siyavash-afeilyzadeh/BlackIncMegaStore": {
+  "fn": "siyavash-afeilyzadeh/BlackIncMegaStore",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:47:21Z",
+  "default_branch": "master",
+  "pushed_at": "2026-12-12",
+  "stars": 3,
+  "tree": {
+   "sha": "cf6870a5f8f1cf5309c1f41de8517ac147fb7254",
+   "etag": "W/\"b1c912e2251aa7ec8a6c11b1d40e1a1aa773e615767c1090c67b856f4a203831\"",
+   "truncated": false,
+   "path_count": 387,
+   "matched": [
+    "pom.xml",
+    "Dockerfile",
+    "compose.yaml"
+   ]
+  },
+  "files": [
+   {
+    "path": "pom.xml",
+    "kind": "dep",
+    "blob_sha": "2c11b4a0f8b65c66bf538c21d2a2b08e8e31b623",
+    "ecosystem": "maven",
+    "bytes": 12756,
+    "names": [
+     "org.apache.ws.xmlschema:xmlschema-core",
+     "org.objenesis:objenesis",
+     "ch.qos.logback:logback-core",
+     "ch.qos.logback:logback-classic",
+     "org.bouncycastle:bcprov-jdk18on",
+     "jakarta.platform:jakarta.jakartaee-api",
+     "org.hibernate.orm:hibernate-core",
+     "org.apache.tomee:openejb-core",
+     "org.postgresql:postgresql",
+     "redis.clients:jedis",
+     "org.mapstruct:mapstruct",
+     "org.projectlombok:lombok",
+     "org.projectlombok:lombok-mapstruct-binding",
+     "com.zaxxer:HikariCP",
+     "org.slf4j:slf4j-api",
+     "com.h2database:h2",
+     "org.apache.johnzon:johnzon-jsonb",
+     "org.apache.cxf:cxf-rt-frontend-jaxrs",
+     "org.junit.jupiter:junit-jupiter",
+     "org.mockito:mockito-core",
+     "org.mockito:mockito-junit-jupiter"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "7f5f8e6b0515276a85197b0b907f3a5356659b69",
+    "bytes": 614,
+    "images": [
+     "maven:3.10.2-eclipse-temurin-25-noble",
+     "tomee:jre25-ubuntu-webprofile@sha256:6d0f5da45679517a654f5b2c33e24980baa91de867061a583a72f79d1f80ddfc"
+    ]
+   },
+   {
+    "path": "compose.yaml",
+    "kind": "image",
+    "blob_sha": "66c64782961b428707df81b015ddedf6c55af3ab",
+    "bytes": 1698,
+    "images": [
+     "blackincmegastore:local",
+     "postgres:19.0-alpine",
+     "redis:7-alpine"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [
+    "docs/database.md"
+   ],
+   "paths": [
+    ".idea/sqldialects.xml"
+   ]
+  },
   "fail_count": 0
  }
 }

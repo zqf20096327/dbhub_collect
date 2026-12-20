@@ -1263,18 +1263,19 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:27:42Z",
+  "collected_at": "2026-12-20T20:48:47Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 67501,
+  "pushed_at": "2026-12-19",
+  "stars": 68484,
   "tree": {
-   "sha": "a1e8f0ec785395f5a29daf0cfd21a917cbf1c283",
-   "etag": "W/\"3c414e2c38290609660be64c785a5659026a619956c4be8823d9fb1fffa65bc0\"",
+   "sha": "19f2c79ef0721d009be0e516eb0140167f6e130c",
+   "etag": "W/\"3a6ea1d36d91d05d8ef8de1551f17ad86f6529ed1d3d4688c4efa7f84a16ff8f\"",
    "truncated": false,
-   "path_count": 5676,
+   "path_count": 5868,
    "matched": [
     "composer.json",
     "package.json",
+    "e2e/package.json",
     "docker/coolify-terminal/package.json",
     "docker-compose-maxio.dev.yml",
     "docker-compose.dev-multi.yml",
@@ -1292,6 +1293,7 @@
     "tests/Unit/ImageScan/DockerfileBaseImageTest.php",
     ".github/workflows/build.yaml",
     ".github/workflows/clean-manifests.yaml",
+    ".github/workflows/e2e.yaml",
     ".github/workflows/lock-threads.yaml",
     ".github/workflows/main.yaml",
     ".github/workflows/merge-forward.yaml",
@@ -1301,6 +1303,8 @@
     ".github/workflows/release.yaml",
     ".github/workflows/request-docs-update.yaml",
     ".github/workflows/stale.yaml",
+    ".github/workflows/test-suite.yaml",
+    ".github/workflows/tests-pgsql.yaml",
     ".github/workflows/tmp-remove-arch-tags.yaml"
    ]
   },
@@ -1308,9 +1312,9 @@
    {
     "path": "composer.json",
     "kind": "dep",
-    "blob_sha": "e5d56bf8ce0eb371d5882c6424658aeb3a951aba",
+    "blob_sha": "fe0cd78e21cdfa761dea47dadc3a77533f85b0b1",
     "ecosystem": "composer",
-    "bytes": 4067,
+    "bytes": 4020,
     "names": [
      "php",
      "danharrin/livewire-rate-limiting",
@@ -1330,7 +1334,6 @@
      "laravel/ui",
      "lcobucci/jwt",
      "league/flysystem-aws-s3-v3",
-     "league/flysystem-sftp-v3",
      "livewire/livewire",
      "log1x/laravel-webfonts",
      "lorisleiva/laravel-actions",
@@ -1377,9 +1380,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "5472ef2390303306abadca57e8d87c319fdb06d2",
+    "blob_sha": "af473ee2b850a9836ab4c990d261f7b4a49c4c53",
     "ecosystem": "npm",
-    "bytes": 1001,
+    "bytes": 1058,
     "names": [
      "@laravel/passkeys",
      "@tailwindcss/forms",
@@ -1400,6 +1403,21 @@
      "tailwind-scrollbar",
      "tailwindcss",
      "vite"
+    ]
+   },
+   {
+    "path": "e2e/package.json",
+    "kind": "dep",
+    "blob_sha": "4c48a3452f1a7d8e3366e77815612b603177245e",
+    "ecosystem": "npm",
+    "bytes": 617,
+    "dev": [
+     "@playwright/test",
+     "@types/node",
+     "ajv",
+     "ajv-formats",
+     "typescript",
+     "yaml"
     ]
    },
    {
@@ -1500,7 +1518,7 @@
    {
     "path": "docker/development/Dockerfile",
     "kind": "image",
-    "blob_sha": "319a18bdbd1844422b6a64882471764fc5f21896",
+    "blob_sha": "f9e7ccfb4a2edd55fb9f658a7963c046a3d48177",
     "bytes": 6955,
     "images": [
      "ghcr.io/coollabsio/mx:0.2.1",
@@ -1510,7 +1528,7 @@
    {
     "path": "docker/production/Dockerfile",
     "kind": "image",
-    "blob_sha": "b5cd9f49e5da84ff6299712a30747fd18cc865ca",
+    "blob_sha": "09d21b0c47215ce67c4cae5cc1c93fbd76e17a7d",
     "bytes": 11115,
     "images": [
      "serversideup/php:${SERVERSIDEUP_PHP_VERSION}",
@@ -1542,8 +1560,8 @@
    {
     "path": "tests/Feature/Api/DockerfileApplicationPortsApiTest.php",
     "kind": "image",
-    "blob_sha": "16a817babef6443fa296134fb76f7d763c9768da",
-    "bytes": 2260
+    "blob_sha": "d0c9857cb237578d945e2f13f5bca506a1ee971c",
+    "bytes": 2288
    },
    {
     "path": "tests/Unit/ImageScan/DockerfileBaseImageTest.php",
@@ -1562,6 +1580,12 @@
     "kind": "ci",
     "blob_sha": "70c301fbf986ca7f6744983961888803d12fd566",
     "bytes": 1562
+   },
+   {
+    "path": ".github/workflows/e2e.yaml",
+    "kind": "ci",
+    "blob_sha": "b1763e1d3e3256ac29475e2cd9fd338278c6527c",
+    "bytes": 6378
    },
    {
     "path": ".github/workflows/lock-threads.yaml",
@@ -1618,6 +1642,21 @@
     "bytes": 1706
    },
    {
+    "path": ".github/workflows/test-suite.yaml",
+    "kind": "ci",
+    "blob_sha": "4d746255b670372eb6c1e9590a87e4332cc0d314",
+    "bytes": 4911
+   },
+   {
+    "path": ".github/workflows/tests-pgsql.yaml",
+    "kind": "ci",
+    "blob_sha": "4a2b4be04e6cd4057240bc9ffd0ad9f869c43189",
+    "bytes": 5277,
+    "images": [
+     "postgres:15"
+    ]
+   },
+   {
     "path": ".github/workflows/tmp-remove-arch-tags.yaml",
     "kind": "ci",
     "blob_sha": "1d562db3f3e7d52d7bec64a189d67bf50e55dfda",
@@ -1638,7 +1677,6 @@
     "app/Support/WebdavFilesystemAdapter.php",
     "database/migrations/2026_09_30_115702_add_ignores_compose_driver_options_to_local_persistent_volumes_table.php",
     "tests/Feature/ComposeVolumeDriverOptionsTest.php",
-    "tests/Unit/DocmostMailDriverTemplateTest.php",
     "tests/Unit/FtpsFilesystemAdapterTest.php",
     "tests/Unit/WebdavFilesystemAdapterTest.php",
     "app/Actions/Development/InstallDevelopmentGpuDriver.php"
@@ -1703,15 +1741,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-23T00:44:48Z",
+  "collected_at": "2026-12-20T21:24:08Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-22",
-  "stars": 528,
+  "pushed_at": "2026-12-10",
+  "stars": 547,
   "tree": {
-   "sha": "6aec91e6e75f0c300de2cc6e3e731efd91b4abfb",
-   "etag": "W/\"7aa286998f55b91b841b9a31e916714a08b36dc45df0a3cb0e13c6047767573d\"",
+   "sha": "6aafc81ac28d784f93439950c59fac48d0ac7b7d",
+   "etag": "W/\"60d0ef29184040398b0b61193184c3a8fabdcac24333fb57aa7b2daf87324d9b\"",
    "truncated": false,
-   "path_count": 1881,
+   "path_count": 1898,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -1727,13 +1765,15 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "92e4e8fc66835d67920a5f4d375599f53817ce4d",
+    "blob_sha": "2f3c5222fcbc7a613706668922d06906ac4d17b1",
     "ecosystem": "npm",
-    "bytes": 1652,
+    "bytes": 1727,
     "names": [
      "@dnd-kit/core",
      "@dnd-kit/sortable",
      "@dnd-kit/utilities",
+     "@iconify-json/lucide",
+     "@iconify-json/mdi",
      "@iconify/react",
      "@modelcontextprotocol/server",
      "@prisma/adapter-pg",
@@ -1985,18 +2025,19 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:15:14Z",
+  "collected_at": "2026-12-20T22:01:36Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-02",
+  "pushed_at": "2026-12-20",
   "stars": 71,
   "tree": {
-   "sha": "42afaccc0d72234350798cd99f815821b5bafeda",
-   "etag": "W/\"456e20f91398d53b56ea5548e6399e83362143b6642e4678d8f9fa09215ce1a2\"",
+   "sha": "0f771a85fcfb82b642e92f97e0ce1f2d9ceb52ee",
+   "etag": "W/\"79c28a14e8fe8e824bdebbe3271878d977f3d29c59282a3f244418c7d28e14f4\"",
    "truncated": false,
-   "path_count": 9335,
+   "path_count": 10857,
    "matched": [
     "pom.xml",
     "evita_api/pom.xml",
+    "evita_bom/pom.xml",
     "evita_common/pom.xml",
     "evita_db/pom.xml",
     "evita_engine/pom.xml",
@@ -2023,8 +2064,8 @@
     "evita_test/evita_long_running_tests/pom.xml",
     "evita_test/evita_performance_tests/pom.xml",
     "evita_test/evita_test_support/pom.xml",
+    "recipes/evita_java_driver_all_in_one/pom.xml",
     "evita_external_api/evita_external_api_grpc/client/pom.xml",
-    "evita_external_api/evita_external_api_grpc/client_all_in_one/pom.xml",
     "evita_external_api/evita_external_api_grpc/client_observability/pom.xml",
     "evita_external_api/evita_external_api_grpc/server/pom.xml",
     "evita_external_api/evita_external_api_grpc/shared/pom.xml",
@@ -2036,11 +2077,13 @@
     ".github/workflows/benchmark-clean.yml",
     ".github/workflows/benchmark-hook.yml",
     ".github/workflows/benchmark.yml",
+    ".github/workflows/change-checks.yml",
     ".github/workflows/ci-dev-documentation.yml",
     ".github/workflows/ci-dev.yml",
     ".github/workflows/ci-master.yml",
     ".github/workflows/ci-performance.yml",
     ".github/workflows/ci-release.yml",
+    ".github/workflows/codeql.yml",
     ".github/workflows/docker-canary.yml",
     ".github/workflows/docker-latest.yml",
     ".github/workflows/documentation-tests.yml",
@@ -2053,15 +2096,11 @@
    {
     "path": "pom.xml",
     "kind": "dep",
-    "blob_sha": "0e7322506bd0257d9d4f16b4e2afb6a5cacf2ad8",
+    "blob_sha": "736a9a881f50a4c44f2caae214c403e408db8e62",
     "ecosystem": "maven",
-    "bytes": 33596,
+    "bytes": 41242,
     "names": [
-     "io.netty:netty-codec-http2",
-     "io.netty:netty-codec-http",
-     "io.netty:netty-codec-compression",
-     "io.netty:netty-codec-haproxy",
-     "io.netty:netty-codec-dns",
+     "com.github.ben-manes.caffeine:caffeine",
      "com.esotericsoftware:kryo",
      "com.carrotsearch:hppc",
      "net.openhft:zero-allocation-hashing",
@@ -2083,7 +2122,8 @@
      "org.slf4j:slf4j-api",
      "commons-io:commons-io",
      "com.linecorp.armeria:armeria",
-     "io.micrometer:micrometer-registry-prometheus",
+     "io.netty:netty-bom",
+     "io.micrometer:micrometer-bom",
      "com.google.guava:guava",
      "org.apache.commons:commons-text",
      "org.apache.commons:commons-lang3",
@@ -2091,20 +2131,24 @@
      "org.bouncycastle:bcprov-jdk18on",
      "org.bouncycastle:bcpkix-jdk18on",
      "org.bouncycastle:bcutil-jdk18on",
+     "org.xerial.snappy:snappy-java",
+     "org.openjdk.jol:jol-core",
+     "org.apache.httpcomponents.client5:httpclient5",
      "com.google.code.findbugs:jsr305",
      "org.projectlombok:lombok",
      "org.junit.jupiter:junit-jupiter-params",
      "org.mockito:mockito-junit-jupiter",
      "org.mockito:mockito-inline",
+     "org.codehaus.mojo:extra-enforcer-rules",
      "org.apache.maven.scm:maven-scm-provider-gitexe"
     ]
    },
    {
     "path": "evita_api/pom.xml",
     "kind": "dep",
-    "blob_sha": "459396ee1c7bfa5dae2b36b17f5bbed5c19e2116",
+    "blob_sha": "cfc8ef9fe4e0f36c28b9165c5115b53b94fc8a90",
     "ecosystem": "maven",
-    "bytes": 2229,
+    "bytes": 2441,
     "names": [
      "${project.parent.groupId}:evita_common",
      "${project.parent.groupId}:evita_query",
@@ -2114,11 +2158,44 @@
     ]
    },
    {
+    "path": "evita_bom/pom.xml",
+    "kind": "dep",
+    "blob_sha": "d97e223467c85158ab797c16b9046add7d37ddc0",
+    "ecosystem": "maven",
+    "bytes": 6585,
+    "names": [
+     "io.evitadb:evita_common",
+     "io.evitadb:evita_roaring_bitmap",
+     "io.evitadb:evita_api",
+     "io.evitadb:evita_query",
+     "io.evitadb:evita_engine",
+     "io.evitadb:evita_db",
+     "io.evitadb:evita_store_key_value",
+     "io.evitadb:evita_store_entity",
+     "io.evitadb:evita_store_server",
+     "io.evitadb:evita_traffic_engine",
+     "io.evitadb:evita_export_fs",
+     "io.evitadb:evita_export_s3",
+     "io.evitadb:evita_external_api_core",
+     "io.evitadb:evita_external_api_graphql",
+     "io.evitadb:evita_java_driver",
+     "io.evitadb:evita_java_driver_observability",
+     "io.evitadb:evita_external_api_grpc",
+     "io.evitadb:evita_external_api_grpc_shared",
+     "io.evitadb:evita_external_api_rest",
+     "io.evitadb:evita_external_api_system",
+     "io.evitadb:evita_external_api_lab",
+     "io.evitadb:evita_external_api_observability",
+     "io.evitadb:evita_server",
+     "io.evitadb:evita_test_support"
+    ]
+   },
+   {
     "path": "evita_common/pom.xml",
     "kind": "dep",
-    "blob_sha": "307166a467d9d71eb1e9a41ca98d51893985587f",
+    "blob_sha": "6319fa1adfb1631dcf86f1a2c075b8d399f53eef",
     "ecosystem": "maven",
-    "bytes": 2282,
+    "bytes": 2494,
     "names": [
      "org.slf4j:slf4j-api",
      "com.fasterxml.jackson.core:jackson-databind",
@@ -2130,7 +2207,7 @@
    {
     "path": "evita_db/pom.xml",
     "kind": "dep",
-    "blob_sha": "03d1c073d03ab5406cae6e2cb216d89b48fe02d1",
+    "blob_sha": "167e0f010b8663554a6de9caee91f0dc49a17889",
     "ecosystem": "maven",
     "bytes": 2564,
     "names": [
@@ -2145,10 +2222,11 @@
    {
     "path": "evita_engine/pom.xml",
     "kind": "dep",
-    "blob_sha": "f0c58c8b3ea41905e1fc08b601bdedaaf97072c2",
+    "blob_sha": "0a366f96c859b8e618c62780ead704dd3c90ed9f",
     "ecosystem": "maven",
-    "bytes": 3587,
+    "bytes": 3707,
     "names": [
+     "com.github.ben-manes.caffeine:caffeine",
      "${project.parent.groupId}:evita_common",
      "${project.parent.groupId}:evita_query",
      "${project.parent.groupId}:evita_api",
@@ -2164,9 +2242,9 @@
    {
     "path": "evita_external_api/pom.xml",
     "kind": "dep",
-    "blob_sha": "17c6e20f417d6a1fe8022cef20a5c118de59a009",
+    "blob_sha": "6919d9d2227f562bcea731e836b3080145785b91",
     "ecosystem": "maven",
-    "bytes": 3286,
+    "bytes": 3047,
     "names": [
      "${project.parent.groupId}:evita_api",
      "${project.parent.groupId}:evita_common",
@@ -2177,9 +2255,9 @@
    {
     "path": "evita_query/pom.xml",
     "kind": "dep",
-    "blob_sha": "6a93b8e330d70e2c098e0b235d89fb1adc0b6528",
+    "blob_sha": "ef8cb08633e76076ece1657cf209e1c89ed46d9a",
     "ecosystem": "maven",
-    "bytes": 5127,
+    "bytes": 5310,
     "names": [
      "${project.parent.groupId}:evita_common",
      "org.antlr:antlr4-runtime"
@@ -2188,9 +2266,9 @@
    {
     "path": "evita_roaring_bitmap/pom.xml",
     "kind": "dep",
-    "blob_sha": "6c57128599bab5c79e18877a8f982500ba09f46b",
+    "blob_sha": "ab589e74f59e2abc550b99ce962d9fc2b5154040",
     "ecosystem": "maven",
-    "bytes": 2002,
+    "bytes": 5045,
     "names": [
      "com.google.guava:guava",
      "org.apache.commons:commons-lang3",
@@ -2200,7 +2278,7 @@
    {
     "path": "evita_server/pom.xml",
     "kind": "dep",
-    "blob_sha": "38a51f2f09537278dae191626b5d43f97ee11cc0",
+    "blob_sha": "60fe2056a4d1f891166000660dbf7dace12993b2",
     "ecosystem": "maven",
     "bytes": 11354,
     "names": [
@@ -2230,7 +2308,7 @@
    {
     "path": "evita_store/pom.xml",
     "kind": "dep",
-    "blob_sha": "483e3a4db3317b51203df4d85d632171bbd09104",
+    "blob_sha": "2cf3716f5ad8c33ab63263b747943759cfdf1ecb",
     "ecosystem": "maven",
     "bytes": 2128,
     "names": [
@@ -2241,9 +2319,9 @@
    {
     "path": "jacoco/pom.xml",
     "kind": "dep",
-    "blob_sha": "59e0a6ff99beee91d1ecce64d1935ce9b1794d71",
+    "blob_sha": "64092a26f77d326a95cfc3b7e9d7d4fb30bd6133",
     "ecosystem": "maven",
-    "bytes": 6498,
+    "bytes": 6812,
     "names": [
      "${project.parent.groupId}:evita_api",
      "${project.parent.groupId}:evita_common",
@@ -2269,7 +2347,7 @@
    {
     "path": "evita_export/evita_export_fs/pom.xml",
     "kind": "dep",
-    "blob_sha": "9bae4eaac7751023d02f7d72598b9c4bbca4a547",
+    "blob_sha": "188e158a1288b9a3614d995dd1434c6e1e048569",
     "ecosystem": "maven",
     "bytes": 1980,
     "names": [
@@ -2280,7 +2358,7 @@
    {
     "path": "evita_export/evita_export_s3/pom.xml",
     "kind": "dep",
-    "blob_sha": "74dc1f9862cf649d17831fe2512b7ccb1a0660f8",
+    "blob_sha": "f59ba5686526da15a2175fae67a0ff93718118f2",
     "ecosystem": "maven",
     "bytes": 2217,
     "names": [
@@ -2293,7 +2371,7 @@
    {
     "path": "evita_external_api/evita_external_api_core/pom.xml",
     "kind": "dep",
-    "blob_sha": "e1ea15992aa71eb2e344f08927377e4488986b61",
+    "blob_sha": "8d93e12d95a54578912749982e5c4a6b55e25d01",
     "ecosystem": "maven",
     "bytes": 2523,
     "names": [
@@ -2309,15 +2387,16 @@
    {
     "path": "evita_external_api/evita_external_api_graphql/pom.xml",
     "kind": "dep",
-    "blob_sha": "fd8e652aa75da3de0077ef1b54012c3908c17b9a",
+    "blob_sha": "16bf5f43ac37f0666e24560706832413b1c1c651",
     "ecosystem": "maven",
-    "bytes": 4181,
+    "bytes": 4384,
     "names": [
      "${project.parent.groupId}:evita_external_api_core",
      "${project.parent.groupId}:evita_query",
      "${project.parent.groupId}:evita_engine",
      "${project.parent.groupId}:evita_store_server",
      "com.graphql-java:graphql-java",
+     "com.github.ben-manes.caffeine:caffeine",
      "net.bytebuddy:byte-buddy",
      "net.bytebuddy:byte-buddy-agent",
      "com.linecorp.armeria:armeria-graphql"
@@ -2326,9 +2405,9 @@
    {
     "path": "evita_external_api/evita_external_api_lab/pom.xml",
     "kind": "dep",
-    "blob_sha": "3c2b0c2c59d8aef45cd822d2533735e29ef0136c",
+    "blob_sha": "edf6678bb25d1145a070c43cbd18752831a49b1d",
     "ecosystem": "maven",
-    "bytes": 3118,
+    "bytes": 3359,
     "names": [
      "${project.parent.groupId}:evita_external_api_core",
      "${project.parent.groupId}:evita_external_api_graphql",
@@ -2341,7 +2420,7 @@
    {
     "path": "evita_external_api/evita_external_api_observability/pom.xml",
     "kind": "dep",
-    "blob_sha": "cdd7ca58ed672c7d7df690c1e9bb59486a7335de",
+    "blob_sha": "2d1b02abfffc06ed0d88afef8119080e94d17ea5",
     "ecosystem": "maven",
     "bytes": 4980,
     "names": [
@@ -2370,9 +2449,9 @@
    {
     "path": "evita_external_api/evita_external_api_rest/pom.xml",
     "kind": "dep",
-    "blob_sha": "3238594069ae3db8dc85193f353b70a97254d70b",
+    "blob_sha": "aaac81d22645b15271b0a5ab4dbd24d55bc8f191",
     "ecosystem": "maven",
-    "bytes": 3060,
+    "bytes": 3288,
     "names": [
      "${project.parent.groupId}:evita_common",
      "${project.parent.groupId}:evita_external_api_core",
@@ -2382,13 +2461,14 @@
      "com.fasterxml.jackson.core:jackson-annotations",
      "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
      "io.swagger.core.v3:swagger-models",
-     "io.swagger.core.v3:swagger-core"
+     "io.swagger.core.v3:swagger-core",
+     "tools.jackson.core:jackson-databind"
     ]
    },
    {
     "path": "evita_external_api/evita_external_api_system/pom.xml",
     "kind": "dep",
-    "blob_sha": "8a5a4a53a7fa6db69a7ae318d0ceb4acea5044c4",
+    "blob_sha": "76ef8f36b2201a9909c403bbebf26c6ac4bf4a42",
     "ecosystem": "maven",
     "bytes": 2150,
     "names": [
@@ -2401,7 +2481,7 @@
    {
     "path": "evita_store/evita_store_entity/pom.xml",
     "kind": "dep",
-    "blob_sha": "70e0848993dee235e69c01c31e81d056e38e32ad",
+    "blob_sha": "1e7f77262220a5fa60c5d726eed4221a4d6d48b2",
     "ecosystem": "maven",
     "bytes": 2106,
     "names": [
@@ -2413,7 +2493,7 @@
    {
     "path": "evita_store/evita_store_key_value/pom.xml",
     "kind": "dep",
-    "blob_sha": "b61a4e8a33ae1343194390b3cb8be413bf591ec3",
+    "blob_sha": "59b6bcd8567273cb3f0c7cbf7c438926f7292aa2",
     "ecosystem": "maven",
     "bytes": 1918,
     "names": [
@@ -2424,9 +2504,9 @@
    {
     "path": "evita_store/evita_store_server/pom.xml",
     "kind": "dep",
-    "blob_sha": "99efece3448717678002657e4cb84af3da67f624",
+    "blob_sha": "dfa04181cf7bd80cdf8b32d71fb123f7450ac3ba",
     "ecosystem": "maven",
-    "bytes": 2983,
+    "bytes": 2984,
     "names": [
      "${project.parent.groupId}:evita_store_entity",
      "${project.parent.groupId}:evita_engine",
@@ -2438,7 +2518,7 @@
    {
     "path": "evita_store/evita_traffic_engine/pom.xml",
     "kind": "dep",
-    "blob_sha": "c3ad978632824a74e27fe3b199b7c2db6bc548e4",
+    "blob_sha": "ec2dc9ee25e703738d59089ea3e924a64f4c6b0a",
     "ecosystem": "maven",
     "bytes": 2288,
     "names": [
@@ -2451,7 +2531,7 @@
    {
     "path": "evita_test/evita_documentation_tests/pom.xml",
     "kind": "dep",
-    "blob_sha": "aea9245a7e5cc15798aca6b3daf3cce55a8ca41b",
+    "blob_sha": "955ae96882be14717366fd6d7aa7844d2981bf19",
     "ecosystem": "maven",
     "bytes": 8797,
     "names": [
@@ -2488,9 +2568,9 @@
    {
     "path": "evita_test/evita_functional_tests/pom.xml",
     "kind": "dep",
-    "blob_sha": "a2daa14cf2a986975696cce8d14bc2820abb0dcc",
+    "blob_sha": "9d5912b5bb9e043865af1392b24aa9582d785b32",
     "ecosystem": "maven",
-    "bytes": 9152,
+    "bytes": 14130,
     "names": [
      "org.junit.jupiter:junit-jupiter",
      "org.assertj:assertj-core",
@@ -2522,15 +2602,16 @@
      "one.edee.oss:proxycian_bytebuddy",
      "io.opentelemetry:opentelemetry-sdk-testing",
      "net.javacrumbs.json-unit:json-unit",
-     "net.javacrumbs.json-unit:json-unit-assertj"
+     "net.javacrumbs.json-unit:json-unit-assertj",
+     "org.openjdk.jol:jol-core"
     ]
    },
    {
     "path": "evita_test/evita_long_running_tests/pom.xml",
     "kind": "dep",
-    "blob_sha": "353ae69b4766976895e536e3e381f17f49938714",
+    "blob_sha": "d0bfcb3012fefd11bae739b3ef3dad424f39a9c9",
     "ecosystem": "maven",
-    "bytes": 10497,
+    "bytes": 11560,
     "names": [
      "org.junit.jupiter:junit-jupiter",
      "org.assertj:assertj-core",
@@ -2563,9 +2644,9 @@
    {
     "path": "evita_test/evita_performance_tests/pom.xml",
     "kind": "dep",
-    "blob_sha": "5693556ea3642f2a069987d27f6f722780cf75ce",
+    "blob_sha": "e4edd218e46b48ca72a144da691b627133243caf",
     "ecosystem": "maven",
-    "bytes": 8687,
+    "bytes": 9169,
     "names": [
      "org.openjdk.jmh:jmh-core",
      "org.openjdk.jmh:jmh-generator-annprocess",
@@ -2592,9 +2673,9 @@
    {
     "path": "evita_test/evita_test_support/pom.xml",
     "kind": "dep",
-    "blob_sha": "174b218a4be0e1067ea44cdebfa8595dad3b7e9d",
+    "blob_sha": "58139bfb213d34523b4d2b7ef7fd5f8e57efdd03",
     "ecosystem": "maven",
-    "bytes": 5829,
+    "bytes": 6059,
     "names": [
      "${project.parent.groupId}:evita_engine",
      "${project.parent.groupId}:evita_query",
@@ -2617,16 +2698,28 @@
      "org.junit.platform:junit-platform-launcher",
      "org.junit.platform:junit-platform-engine",
      "io.rest-assured:rest-assured",
+     "io.rest-assured:json-path-gpath",
      "com.squareup.okhttp3:okhttp-jvm",
      "org.awaitility:awaitility"
     ]
    },
    {
+    "path": "recipes/evita_java_driver_all_in_one/pom.xml",
+    "kind": "dep",
+    "blob_sha": "2a1021de19cf84f2b5032df86eb9998de2cd69a3",
+    "ecosystem": "maven",
+    "bytes": 10152,
+    "names": [
+     "io.evitadb:evita_root",
+     "io.evitadb:evita_java_driver"
+    ]
+   },
+   {
     "path": "evita_external_api/evita_external_api_grpc/client/pom.xml",
     "kind": "dep",
-    "blob_sha": "bf40351d90d5aee234f718dca0ca736ea0f9a753",
+    "blob_sha": "12d15673ad6698986c4ac31392d9c71c0d2c9d41",
     "ecosystem": "maven",
-    "bytes": 5984,
+    "bytes": 6413,
     "names": [
      "${project.parent.groupId}:evita_api",
      "${project.parent.groupId}:evita_external_api_grpc_shared",
@@ -2636,21 +2729,11 @@
     ]
    },
    {
-    "path": "evita_external_api/evita_external_api_grpc/client_all_in_one/pom.xml",
-    "kind": "dep",
-    "blob_sha": "98fdf2e9ec46e12818acf0dd691bc82ec8044878",
-    "ecosystem": "maven",
-    "bytes": 7995,
-    "names": [
-     "${project.parent.groupId}:evita_java_driver"
-    ]
-   },
-   {
     "path": "evita_external_api/evita_external_api_grpc/client_observability/pom.xml",
     "kind": "dep",
-    "blob_sha": "a31f12facfe969a395e48fcffa3fa864ed44bdc3",
+    "blob_sha": "f64b04ee5a9b46fe853c2a7030d12fd5078e2f0f",
     "ecosystem": "maven",
-    "bytes": 2443,
+    "bytes": 2916,
     "names": [
      "io.opentelemetry:opentelemetry-bom",
      "${project.parent.groupId}:evita_api",
@@ -2661,7 +2744,7 @@
    {
     "path": "evita_external_api/evita_external_api_grpc/server/pom.xml",
     "kind": "dep",
-    "blob_sha": "00458d609a5e71eea0d8410b1189976a5afe9534",
+    "blob_sha": "f6a4901d2e3e482d6a98d9b1e1350cd3f2047af5",
     "ecosystem": "maven",
     "bytes": 2409,
     "names": [
@@ -2675,9 +2758,9 @@
    {
     "path": "evita_external_api/evita_external_api_grpc/shared/pom.xml",
     "kind": "dep",
-    "blob_sha": "027cd0a6953d6d87833661e1af09d48410cea605",
+    "blob_sha": "3904c1db55bcbcb1728a5b8acc2aed2dae550cb8",
     "ecosystem": "maven",
-    "bytes": 6590,
+    "bytes": 7001,
     "names": [
      "${project.parent.groupId}:evita_api",
      "${project.parent.groupId}:evita_query",
@@ -2685,13 +2768,14 @@
      "io.grpc:grpc-context",
      "io.grpc:grpc-protobuf",
      "io.grpc:grpc-stub",
-     "com.linecorp.armeria:armeria-grpc-protocol"
+     "com.linecorp.armeria:armeria-grpc-protocol",
+     "io.netty:netty-handler"
     ]
    },
    {
     "path": "documentation/research/en/nosql/spike_tests/pom.xml",
     "kind": "dep",
-    "blob_sha": "13d394aae0f2da4b0c101b1120a9129280036517",
+    "blob_sha": "2f6a2d4b550edcfb031207dfa1c1fa6100a283d1",
     "ecosystem": "maven",
     "bytes": 4273,
     "names": [
@@ -2726,10 +2810,10 @@
    {
     "path": "docker/Dockerfile",
     "kind": "image",
-    "blob_sha": "452e814f4d600857e2fea402d503525143cbb6d8",
-    "bytes": 2189,
+    "blob_sha": "618df9474476ad8ca667a25f491d2f45ce4697b0",
+    "bytes": 2094,
     "images": [
-     "index.docker.io/azul/zulu-openjdk:17.0.21.1"
+     "index.docker.io/azul/zulu-openjdk:21-latest"
     ]
    },
    {
@@ -2744,7 +2828,7 @@
    {
     "path": "evita_test/evita_performance_tests/src/automation/Dockerfile",
     "kind": "image",
-    "blob_sha": "2e8ff066df1760aa92f543c8c1d5ade6d123dbe4",
+    "blob_sha": "10de558d5f8da696f64875f27c4da08a602a53d0",
     "bytes": 810,
     "images": [
      "ubuntu:jammy"
@@ -2759,68 +2843,80 @@
    {
     "path": ".github/workflows/benchmark-hook.yml",
     "kind": "ci",
-    "blob_sha": "eeea92ec4a5ac9ccd74ca3a030967016348266e4",
+    "blob_sha": "5ede3c7300f7207b749cc841cda2027da222af2f",
     "bytes": 1932
    },
    {
     "path": ".github/workflows/benchmark.yml",
     "kind": "ci",
-    "blob_sha": "e5c4a555c4016d88560bb022ac8ea5ad31e5ce7c",
+    "blob_sha": "110f84e3d2d02baa0c64c5ff8d3419bf0b0dd2a9",
     "bytes": 2962
+   },
+   {
+    "path": ".github/workflows/change-checks.yml",
+    "kind": "ci",
+    "blob_sha": "336012aa3436e11ef896e4ea50790de3f55f5259",
+    "bytes": 861
    },
    {
     "path": ".github/workflows/ci-dev-documentation.yml",
     "kind": "ci",
-    "blob_sha": "3417c28e80d5ffba8485de03dfe4600a2638a02e",
+    "blob_sha": "fbdfe2e58be94cc58373e668f78390135c661bc5",
     "bytes": 1999
    },
    {
     "path": ".github/workflows/ci-dev.yml",
     "kind": "ci",
-    "blob_sha": "ea919e2308dceb19bc0f78ae4f1245c5eb5ef426",
-    "bytes": 6689
+    "blob_sha": "dea37f87c36c44f5c4d6bade74f36917d1d1d59c",
+    "bytes": 8930
    },
    {
     "path": ".github/workflows/ci-master.yml",
     "kind": "ci",
-    "blob_sha": "29fb14929745d3b3cc6dc0a1a35904790148aa94",
-    "bytes": 7443
+    "blob_sha": "2d4e4dd9aeb7d8f6ac6604802909daba6d354348",
+    "bytes": 7757
    },
    {
     "path": ".github/workflows/ci-performance.yml",
     "kind": "ci",
-    "blob_sha": "ea7d9b7f4326c0ba883ff88b755da1c3147ae4c2",
+    "blob_sha": "144c0a6c10b745efb241cac0c38d30ce3b5f275c",
     "bytes": 2742
    },
    {
     "path": ".github/workflows/ci-release.yml",
     "kind": "ci",
-    "blob_sha": "b37ab8e338682d8b8b47e638c011efa80876d728",
-    "bytes": 27606
+    "blob_sha": "d0b8f71bcb14f2cbae340a3a2c2d7e78ad77ef94",
+    "bytes": 28181
+   },
+   {
+    "path": ".github/workflows/codeql.yml",
+    "kind": "ci",
+    "blob_sha": "6834caa2c22280d162bf43b18d841c7bb2f3f7e6",
+    "bytes": 2322
    },
    {
     "path": ".github/workflows/docker-canary.yml",
     "kind": "ci",
-    "blob_sha": "4d793e214a39e0109156cc106ef047628f8b7e3a",
-    "bytes": 2584
+    "blob_sha": "465924f1d6de5723af4c57f7e06cec3b529e711d",
+    "bytes": 2679
    },
    {
     "path": ".github/workflows/docker-latest.yml",
     "kind": "ci",
-    "blob_sha": "8438100de31c465f2faab8bcf9d6262a94321e1c",
-    "bytes": 10124
+    "blob_sha": "2df74becb964fef523b961e3077d627411f8a2b4",
+    "bytes": 10314
    },
    {
     "path": ".github/workflows/documentation-tests.yml",
     "kind": "ci",
-    "blob_sha": "4ae8ad1aa8837ed55dc6a2cc848f00591753cb5e",
+    "blob_sha": "bc38528a29decc3cb64f1b58d1dfb5cf8e8cbfde",
     "bytes": 2225
    },
    {
     "path": ".github/workflows/long-running-tests.yml",
     "kind": "ci",
-    "blob_sha": "c217a42af0fce0295b65f09c497ca13d1a0ac66c",
-    "bytes": 2639
+    "blob_sha": "9142a7d8f0fabc87e8bd0b1cd154123dfbf88ec3",
+    "bytes": 3106
    },
    {
     "path": ".github/workflows/notify-release.yml",
@@ -2831,8 +2927,8 @@
    {
     "path": ".github/workflows/pr-review.yml",
     "kind": "ci",
-    "blob_sha": "ea43740825acd2d2a8f70c17eb8c58a83183f11e",
-    "bytes": 8353
+    "blob_sha": "1bcdadcf04025292068e2cb44dda7cb20f00977d",
+    "bytes": 15579
    }
   ],
   "clues": {
@@ -2840,7 +2936,12 @@
    "readme_i18n": [],
    "docs_matrix": [],
    "paths": [
+    "tools/verify-driver-on-jdk.sh",
     "documentation/adr/2026-08-03-driver-connection-resilience.md",
+    "recipes/evita_java_driver_all_in_one/README.md",
+    "recipes/evita_java_driver_all_in_one/pom.xml",
+    "tools/driver-smoke/DriverSmoke.java",
+    ".github/actions/verify-driver-on-jdk17/action.yml",
     "documentation/blog/cs/23-maven-comenius-plugin.md",
     "documentation/blog/cs/24-mcp-jdwp-java-plugin.md",
     "documentation/blog/en/23-maven-comenius-plugin.md",
@@ -2863,6 +2964,7 @@
     "documentation/user/en/use/connectors/rest-over-websocket-protocol.md",
     "documentation/user/en/use/connectors/rest.md",
     "documentation/user/en/use/connectors/assets/dynamic-api-query-language-syntax.md",
+    "documentation/user/en/use/connectors/examples/brand-collection-setup.java",
     "documentation/user/en/use/connectors/examples/custom-contract-reading.java",
     "documentation/user/en/use/connectors/examples/custom-contract-writing.java",
     "documentation/user/en/use/connectors/examples/grpc-client-query-call.java",
@@ -2878,16 +2980,18 @@
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/ClientSessionCancellationCascadeTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/ClientTaskTrackerTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientCdcChannelIsolationTest.java",
+    "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientChangeCaptureResumePositionTest.java",
+    "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientCommitBehaviorTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientErrorTransformationTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientHeadLabelPropagationTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientReadOnlyTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientReadWriteTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientRejectingExecutorHandlerTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientRetryRuleTest.java",
+    "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/EvitaClientSchemaRedefinitionTest.java",
     "evita_test/evita_long_running_tests/src/test/java/io/evitadb/driver/LongRunningCdcHeartbeatTest.java",
     "evita_test/evita_long_running_tests/src/test/java/io/evitadb/driver/LongRunningEvitaClientReadWriteTest.java",
     "evita_test/evita_long_running_tests/src/test/java/io/evitadb/driver/LongRunningEvitaClientUnaryTimeoutCapTest.java",
-    "evita_engine/src/main/java/io/evitadb/core/cache/payload/BinaryEntityComputationalObjectAdapter.java",
     "evita_engine/src/main/java/io/evitadb/core/cache/payload/EntityComputationalObjectAdapter.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/AsyncCallFunction.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/ClientTask.java",
@@ -2902,6 +3006,7 @@
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/Timeout.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/cdc/CdcCallbackDispatcherTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/cdc/ClientChangeCapturePublisherTest.java",
+    "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/cdc/ClientChangeCatalogCaptureSubscriberTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/cdc/SerialCdcExecutorTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/config/ClientConnectionOptionsTest.java",
     "evita_test/evita_functional_tests/src/test/java/io/evitadb/driver/config/ClientTimeoutOptionsTest.java",
@@ -2912,6 +3017,7 @@
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/cdc/ClientChangeCapturePublisher.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/cdc/ClientChangeCaptureSubscriber.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/cdc/ClientChangeCatalogCaptureProcessor.java",
+    "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/cdc/ClientChangeCatalogCaptureSubscriber.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/cdc/ClientChangeSystemCaptureProcessor.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/cdc/HeartBeatSensor.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/cdc/SerialCdcExecutor.java",
@@ -2930,9 +3036,8 @@
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/trace/ClientTracingContext.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/trace/ClientTracingContextProvider.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/trace/DefaultClientTracingContext.java",
-    "evita_external_api/evita_external_api_lab/src/main/resources/META-INF/lab/gui/dist/assets/DriverMainView--KWKa9tZ-55a21266b442481c.js",
+    "evita_external_api/evita_external_api_lab/src/main/resources/META-INF/lab/gui/dist/assets/DriverMainView-BK4p26wv-737a75c53b4612c9.js",
     "evita_external_api/evita_external_api_observability/src/main/java/io/evitadb/externalApi/observability/metric/ArmeriaPrometheusHttpExchangeAdapter.java",
-    "evita_external_api/evita_external_api_core/src/main/java/io/evitadb/externalApi/utils/path/routing/RoutingAssertAdapter.java",
     "evita_external_api/evita_external_api_grpc/client/src/main/java/io/evitadb/driver/requestResponse/schema/ClientCatalogSchemaDecorator.java",
     "evita_external_api/evita_external_api_grpc/client_observability/src/main/java/io/evitadb/driver/observability/trace/DriverTracingContext.java",
     "evita_external_api/evita_external_api_grpc/client_observability/src/main/java/io/evitadb/driver/observability/trace/OpenTelemetryClientTracerSetup.java",
@@ -4520,13 +4625,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-17T02:54:42Z",
+  "collected_at": "2026-12-20T21:53:11Z",
   "default_branch": "master",
-  "pushed_at": "2026-12-14",
+  "pushed_at": "2026-12-19",
   "stars": 106,
   "tree": {
-   "sha": "f92b5dc67ed30ed860440dfb0d018d5552acb6cd",
-   "etag": "W/\"4af1f8fc37c2cd6de087797b7603f1cdc651681b3d1582ba40bbd127b7d2e075\"",
+   "sha": "b314432efa71dfdf9461b11b0154ff2b3d239740",
+   "etag": "W/\"4c673d5d21eba12bcdea459239599900568ca0f31f4ed52292784cf9fb047c8a\"",
    "truncated": false,
    "path_count": 886,
    "matched": [
@@ -4564,9 +4669,9 @@
    {
     "path": "AotSmoke/AotSmoke.csproj",
     "kind": "dep",
-    "blob_sha": "fcf6d2f8216f6cc119574f8387fe411b7e52657e",
+    "blob_sha": "72c97e5d470fcb02c7b3d4786254691da0d73496",
     "ecosystem": "csproj",
-    "bytes": 2614,
+    "bytes": 2763,
     "names": [
      "NewLife.NovaDb",
      "NewLife.Remoting",
@@ -4780,9 +4885,9 @@
    {
     "path": "Samples/MobileSmoke/MobileSmoke.csproj",
     "kind": "dep",
-    "blob_sha": "2c32ad5c937ddc68cbcae191dade3edb1bb86d19",
+    "blob_sha": "02d93af98d441bec163411d0f4a6459ef1e3715b",
     "ecosystem": "csproj",
-    "bytes": 1973
+    "bytes": 2877
    },
    {
     "path": ".github/workflows/aot.yml",
@@ -4797,8 +4902,8 @@
    {
     "path": ".github/workflows/arch.yml",
     "kind": "ci",
-    "blob_sha": "973a91f0db8792a99962f1ab3863c3f9ffb514b7",
-    "bytes": 3028
+    "blob_sha": "185b6bfbf1b7bc0f1b6614d91543e46630a36caf",
+    "bytes": 2979
    },
    {
     "path": ".github/workflows/db-compat.yml",
@@ -4828,8 +4933,8 @@
    {
     "path": ".github/workflows/mobile.yml",
     "kind": "ci",
-    "blob_sha": "9fe0b136a39f092deb8ed9ba3ca2d3265555932e",
-    "bytes": 2767
+    "blob_sha": "a1f5075c1d6f47f367cbb4a8551522df03925a17",
+    "bytes": 3342
    },
    {
     "path": ".github/workflows/publish-beta.yml",
@@ -4852,8 +4957,8 @@
    {
     "path": ".github/workflows/test.yml",
     "kind": "ci",
-    "blob_sha": "ca4d8ee295cf530515fe994b2e6458eb8ddfba5d",
-    "bytes": 20172,
+    "blob_sha": "78f7f2f1ef3f564544b92c93b6ead34072e970fa",
+    "bytes": 20429,
     "images": [
      "mysql:8.0",
      "postgres:15",
@@ -6663,15 +6768,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:33:30Z",
+  "collected_at": "2026-12-20T20:55:24Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 12881,
+  "pushed_at": "2026-12-18",
+  "stars": 12892,
   "tree": {
-   "sha": "0151b1084783edc50a05ee383f26dc81654bdd3d",
-   "etag": "W/\"086f39fce5b31fd87d4db52371f3c6c3766948e79acb853071f72a0a6399802a\"",
+   "sha": "bc21072c48e472908467ee768173ec30cfd9a42c",
+   "etag": "W/\"92b0da7131bc1ac0f9b112a9aa3f945126c8773e80742b6496622a442db526b2\"",
    "truncated": false,
-   "path_count": 3249,
+   "path_count": 3253,
    "matched": [
     "pyproject.toml",
     ".devcontainer/requirements.txt",
@@ -6733,7 +6838,7 @@
    {
     "path": ".github/workflows/build_and_test.yml",
     "kind": "ci",
-    "blob_sha": "055a49ece60c69be7b0331dfd032754c5eeba78c",
+    "blob_sha": "7de2007425b2fb282937fe1f09aa02d957c16021",
     "bytes": 20330,
     "images": [
      "${{"
@@ -6818,15 +6923,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-25T03:17:25Z",
+  "collected_at": "2026-12-20T20:57:57Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-24",
-  "stars": 8707,
+  "pushed_at": "2026-12-10",
+  "stars": 8754,
   "tree": {
-   "sha": "d52f9f62d2a5fcbb78d67a95dc8763f9a34dbf9e",
-   "etag": "W/\"0bacb34722764f015b3cef6bb97a9f65e78f2dd3ba961e25977a7d9e43f1b308\"",
+   "sha": "960055dc09a25385f44f997374b2cfe43ac5261a",
+   "etag": "W/\"59219f67aa9c14eb7c538aade0f85b26db46b1d3f8a7fe3c922cf0866035ddb7\"",
    "truncated": false,
-   "path_count": 815,
+   "path_count": 833,
    "matched": [
     "package.json",
     "Dockerfile",
@@ -6842,9 +6947,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "6250e712968d1e38aaa1d418f83a947b3d5310a0",
+    "blob_sha": "ba71451b2b13d42c9d97fd3cdfc83ee0133d3449",
     "ecosystem": "npm",
-    "bytes": 5153,
+    "bytes": 5186,
     "names": [
      "@auth/prisma-adapter",
      "@better-auth/expo",
@@ -6900,6 +7005,7 @@
      "eslint-config-prettier",
      "framer-motion",
      "geist",
+     "html-to-image",
      "lodash.debounce",
      "lucide-react",
      "mathjax-react",
@@ -6924,8 +7030,7 @@
      "slugify",
      "sonner",
      "stripe",
-     "usehooks-ts",
-     "vaul"
+     "usehooks-ts"
     ],
     "dev": [
      "@eslint/compat",
@@ -6995,14 +7100,14 @@
    {
     "path": ".github/workflows/notify-discord-issues.yml",
     "kind": "ci",
-    "blob_sha": "5f055ecf802f48efd7bc97434376de7dca188fc2",
-    "bytes": 6698
+    "blob_sha": "0bcf8bbf1aa246c1c0d7e960935cc5c9e3f3a261",
+    "bytes": 3695
    },
    {
     "path": ".github/workflows/notify-discord-pr.yml",
     "kind": "ci",
-    "blob_sha": "cbf6c8281807dccd8acdf3193433873b718ca9ce",
-    "bytes": 9968
+    "blob_sha": "fca448e33e3f826b7753b8ce560d357f11c3aa71",
+    "bytes": 3972
    },
    {
     "path": ".github/workflows/notify-discord.yml",
@@ -7127,13 +7232,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-22T00:13:03Z",
+  "collected_at": "2026-12-20T21:16:35Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-20",
-  "stars": 1079,
+  "pushed_at": "2026-12-12",
+  "stars": 1077,
   "tree": {
-   "sha": "8cec09577106d28df3b60a8dbc1d7790b32e623c",
-   "etag": "W/\"b5282077ae3395a836f7f1e63c0971a98d9e0ed4b7c7e50b898d8b817d6345c8\"",
+   "sha": "a9ea6ed6a27c78168b9fb3d2e85609e69bc34262",
+   "etag": "W/\"9a6769673548d80946bc1ac728d3fbaf4e6923cd998680b81fe5859d5925dd07\"",
    "truncated": false,
    "path_count": 111,
    "matched": [
@@ -7203,11 +7308,11 @@
    {
     "path": "compose.yaml",
     "kind": "image",
-    "blob_sha": "9a7b06a1d9f3ae8553a3d234a980a8eea68b3f84",
+    "blob_sha": "91ae1a1204ea87d54019896173d036c61d740148",
     "bytes": 2969,
     "images": [
      "postgres:19.0-trixie",
-     "redis:8.10.3-trixie"
+     "redis:8.12.2-trixie"
     ]
    },
    {
@@ -7431,13 +7536,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:57:24Z",
+  "collected_at": "2026-12-20T21:29:13Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 387,
+  "pushed_at": "2026-12-13",
+  "stars": 391,
   "tree": {
-   "sha": "aa8a7357fee63f75d7a253c884b04c394ccf6ea0",
-   "etag": "W/\"66e8fb9f11c5e053632ef86444083895afedf060ba39083917575e57c4399b0b\"",
+   "sha": "69ea0f40b5edbcef789476986092445a36980365",
+   "etag": "W/\"6b3cdc331f4960ed786cfd88c500d68adf0a8752474110fdaa59de7b75bcf7ad\"",
    "truncated": false,
    "path_count": 551,
    "matched": [
@@ -7475,7 +7580,7 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "f7a742801d878f77ddf02ee8476fdeb55f1e55f2",
+    "blob_sha": "09dec2c97eb0946b42d8f2cc1732b675c0a61a86",
     "ecosystem": "go",
     "bytes": 1868,
     "names": [
@@ -7526,7 +7631,7 @@
    {
     "path": "examples/basic/go.mod",
     "kind": "dep",
-    "blob_sha": "142bfd53f579c4b4966971334b4300d4eff43461",
+    "blob_sha": "c4ce67f92e9dacd363ae6c81f24b29c6daa4f7fc",
     "ecosystem": "go",
     "bytes": 1919,
     "names": [
@@ -7575,7 +7680,7 @@
    {
     "path": "examples/bun/go.mod",
     "kind": "dep",
-    "blob_sha": "b507b8e271c577463fd8bde670d0eb6505070560",
+    "blob_sha": "25a28e7ad1317e6853a44aac902508e09aef7ed1",
     "ecosystem": "go",
     "bytes": 2289,
     "names": [
@@ -7631,7 +7736,7 @@
    {
     "path": "examples/ent/go.mod",
     "kind": "dep",
-    "blob_sha": "d3763eae29049f6bcd052dc457034441d850f775",
+    "blob_sha": "23b6836d98e5ea337428aae82b63b53c1cd451c3",
     "ecosystem": "go",
     "bytes": 2665,
     "names": [
@@ -7696,7 +7801,7 @@
    {
     "path": "examples/gorm/go.mod",
     "kind": "dep",
-    "blob_sha": "c8773ff687e2426c826f1d2a9e49f7a9e7508ca8",
+    "blob_sha": "10d611af0a7a6ca7e041bfef83a08d080bb11984",
     "ecosystem": "go",
     "bytes": 2116,
     "names": [
@@ -7750,7 +7855,7 @@
    {
     "path": "examples/multi-format/go.mod",
     "kind": "dep",
-    "blob_sha": "120a9aac795021448234764c4c170509707148c1",
+    "blob_sha": "17923f0e094cc05eac514a9dfc9e2f8a9c086e13",
     "ecosystem": "go",
     "bytes": 1926,
     "names": [
@@ -7799,7 +7904,7 @@
    {
     "path": "examples/sqlc/go.mod",
     "kind": "dep",
-    "blob_sha": "c69ccff15476fd2c9ee931c626445c9fb72ee640",
+    "blob_sha": "b77a0a37f122a4dbae41f571cdabbca7e61b7a53",
     "ecosystem": "go",
     "bytes": 1918,
     "names": [
@@ -7848,7 +7953,7 @@
    {
     "path": "examples/sqlx/go.mod",
     "kind": "dep",
-    "blob_sha": "a21a7bcb7bb91e5ca8bc8368ede425dae180395b",
+    "blob_sha": "4ea9683263be715e13d8f08c9fad556bacb5816f",
     "ecosystem": "go",
     "bytes": 1955,
     "names": [
@@ -7898,7 +8003,7 @@
    {
     "path": "examples/squirrel/go.mod",
     "kind": "dep",
-    "blob_sha": "1745a6195aa103e9f7febed03e23a3d60ae19ebc",
+    "blob_sha": "88435367bb09de5b3ab2edf3c032bce4c4d29667",
     "ecosystem": "go",
     "bytes": 2106,
     "names": [
@@ -7956,31 +8061,31 @@
    {
     "path": ".github/workflows/benchmark.yml",
     "kind": "ci",
-    "blob_sha": "dda2217e6e9e4f0f6dc04a51691b9ad6ee3cd3b3",
+    "blob_sha": "d87efe4924561f643960309ec462b73989f684fc",
     "bytes": 2465
    },
    {
     "path": ".github/workflows/codeql.yml",
     "kind": "ci",
-    "blob_sha": "bbe2171b90ef91894c1ce46df5c0a6cc9b43d307",
+    "blob_sha": "f368f86a921c0206e3441df63ee451f0e0403967",
     "bytes": 1453
    },
    {
     "path": ".github/workflows/coverage.yml",
     "kind": "ci",
-    "blob_sha": "9e55eee8dae020dd3ef688193d52e55c74bf0bc4",
-    "bytes": 1856
+    "blob_sha": "4bcaddabe1449c305bb8d3fdc24f23e4d9567ade",
+    "bytes": 1882
    },
    {
     "path": ".github/workflows/examples.yml",
     "kind": "ci",
-    "blob_sha": "2a2484e773f41e53395dc32acd6c52b2f114efe4",
+    "blob_sha": "d7f760ae0b19785aea7045abb05b001c8777e532",
     "bytes": 1758
    },
    {
     "path": ".github/workflows/fuzz.yml",
     "kind": "ci",
-    "blob_sha": "1572f914714a92929245720dae32bccf540a16e5",
+    "blob_sha": "e5cd6082bac22be003b21d17abca323b27418800",
     "bytes": 3277
    },
    {
@@ -7992,74 +8097,74 @@
    {
     "path": ".github/workflows/golangci-lint.yml",
     "kind": "ci",
-    "blob_sha": "fe9bdc25cf5d1bb4ad9643db92126c5bb47a2a56",
+    "blob_sha": "991d4414ef9f4374d52d0feebc7a3f87cb6453db",
     "bytes": 1870
    },
    {
     "path": ".github/workflows/gosec.yml",
     "kind": "ci",
-    "blob_sha": "7a8b93f0945397e487875e9785f4a8019c6647d1",
+    "blob_sha": "c5dcd03d5d619a81424231bd888fd72a53157c64",
     "bytes": 981
    },
    {
     "path": ".github/workflows/govulncheck.yml",
     "kind": "ci",
-    "blob_sha": "baf626aca5282383e1f11ab9ec0d881995d65521",
+    "blob_sha": "1122d76de52034bb291889103e5ac90ce4a0e7a9",
     "bytes": 4514
    },
    {
     "path": ".github/workflows/licenses.yml",
     "kind": "ci",
-    "blob_sha": "942ab7504f01907295addd5d7c894238764b1eef",
+    "blob_sha": "e2c6fd0440478d8a089dcbc61705e321db6ecf31",
     "bytes": 1467
    },
    {
     "path": ".github/workflows/mutation.yml",
     "kind": "ci",
-    "blob_sha": "8813ced68268d2f669fe4484234e0f425678d0a2",
+    "blob_sha": "113336b129c04c069855c9b158ff0cd1316eac8a",
     "bytes": 2320
    },
    {
     "path": ".github/workflows/property.yml",
     "kind": "ci",
-    "blob_sha": "62d97607f907f6af0c1d91f3b30aff74c5ac44b9",
+    "blob_sha": "4178327221cf55893ced2fbb8aad7646b1be2bfa",
     "bytes": 1420
    },
    {
     "path": ".github/workflows/release.yml",
     "kind": "ci",
-    "blob_sha": "ef9f995def85bbce30e7203946cd6243593c8e8e",
+    "blob_sha": "8fe0f85c7f86da22aadd219aff00f6eac94cfe05",
     "bytes": 5868
    },
    {
     "path": ".github/workflows/reviewdog.yml",
     "kind": "ci",
-    "blob_sha": "8b3b32c0699f91863f21e950a418a845631ea1ee",
+    "blob_sha": "e6d1ad9372095728562f565ba454dd32ac1841b9",
     "bytes": 2423
    },
    {
     "path": ".github/workflows/scorecard.yml",
     "kind": "ci",
-    "blob_sha": "7dcf224977af5f99bab88e58059da3af955e61e6",
+    "blob_sha": "270d6d1040294be5504491e3bba31990fbe08c0d",
     "bytes": 1599
    },
    {
     "path": ".github/workflows/staticcheck.yml",
     "kind": "ci",
-    "blob_sha": "8af2d614365a1ba495759f0a5d998484106bff4c",
+    "blob_sha": "96b76858a1fb98c82d6388b9d4cfabe5153da5d9",
     "bytes": 1239
    },
    {
     "path": ".github/workflows/trivy.yml",
     "kind": "ci",
-    "blob_sha": "583193a0f3dc4c52b963b553ad160058db891f27",
+    "blob_sha": "c4d92615402d8326759ad3d14862669c4b0a9960",
     "bytes": 1512
    },
    {
     "path": ".github/workflows/unit_test.yml",
     "kind": "ci",
-    "blob_sha": "a71ba4c3970427cc7e25231d302c1a993082db29",
-    "bytes": 7407
+    "blob_sha": "c5e403f850956c7beab90aa640a3fd99ef17bb6f",
+    "bytes": 7457
    }
   ],
   "clues": {
@@ -8256,15 +8361,16 @@
   "v": 1,
   "epoch": "sweep-1",
   "status": "ok",
-  "collected_at": "2026-10-31T04:34:22Z",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T21:45:35Z",
   "default_branch": "main",
-  "pushed_at": "2026-10-26",
-  "stars": 153,
+  "pushed_at": "2026-12-16",
+  "stars": 152,
   "tree": {
-   "sha": "b40612e7666b9ce7ad462e9dcaec9468e7431495",
-   "etag": "W/\"cbd9b3ed6c96ef41d3d6f9b882dcfe306b2efbe8a85504debbf4f099a946db03\"",
+   "sha": "603bedfca45254eba4e936cdce3170f696b9d8c9",
+   "etag": "W/\"e65a83a3de9a4c8066f77beb56e685a69993a25455913d2590e558b030be8418\"",
    "truncated": false,
-   "path_count": 421,
+   "path_count": 422,
    "matched": [
     "package.json",
     "examples/training/requirements.txt",
@@ -8275,9 +8381,9 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "de1a74923e236ac8e0ff814e764160fefbfa641d",
+    "blob_sha": "eb1395e4992824cbfee0ccca209f92c038bdaf74",
     "ecosystem": "npm",
-    "bytes": 3818,
+    "bytes": 3671,
     "names": [
      "better-sqlite3",
      "commander",
@@ -8651,13 +8757,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-11-13T03:35:33Z",
+  "collected_at": "2026-12-20T21:55:33Z",
   "default_branch": "main",
-  "pushed_at": "2026-11-12",
-  "stars": 84,
+  "pushed_at": "2026-12-15",
+  "stars": 95,
   "tree": {
-   "sha": "d595960cab89054a6a7ae277ec71f042c4d6975a",
-   "etag": "W/\"42ed8f72bcf25fef1effba42242e06c00408c1e929bac818522cd12e529f9b9b\"",
+   "sha": "437f356d794855641b156ac70b7836f93ae571f4",
+   "etag": "W/\"3aabbaf953a2221ebf19f662b6b259278dfaeebd7765ea4365ad573397252a7e\"",
    "truncated": false,
    "path_count": 16,
    "matched": []
@@ -12727,15 +12833,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:48:26Z",
+  "collected_at": "2026-12-20T21:15:02Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-02",
-  "stars": 1220,
+  "pushed_at": "2026-12-20",
+  "stars": 1234,
   "tree": {
-   "sha": "a8a1b0a71620ee4fd9d31bbf11c57c80f4d788d7",
-   "etag": "W/\"69870871733c65dcb33da4d423d0939c9fff33442c6aaff5d0863291d260d88b\"",
+   "sha": "e0e9688a7860efd23a30359b51593c8546d16b1b",
+   "etag": "W/\"af2b5f3ab4fd980525721214112802da47956d8a921fd0d0795f2c633079ca3e\"",
    "truncated": false,
-   "path_count": 8713,
+   "path_count": 8815,
    "matched": [
     "package.json",
     "scripts/packager-codes/requirements.txt",
@@ -12773,7 +12879,7 @@
    {
     "path": "package.json",
     "kind": "dep",
-    "blob_sha": "c76a5cf48237025c9577833e4ed1752a3bada8bd",
+    "blob_sha": "59d55ee1f51c5a26856eb3bfa4590e5ac6815437",
     "ecosystem": "npm",
     "bytes": 2425,
     "names": [
@@ -12859,10 +12965,10 @@
    {
     "path": "Dockerfile",
     "kind": "image",
-    "blob_sha": "868f99db0630d23996a04ff211189638de3f8df4",
-    "bytes": 12676,
+    "blob_sha": "1d4bc80fc5561d47a7c3b7c0eba9a3014c5e219a",
+    "bytes": 13297,
     "images": [
-     "debian:trixie-slim",
+     "debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
      "modperl",
      "backend-deps",
      "runnable"
@@ -12871,11 +12977,11 @@
    {
     "path": "Dockerfile.frontend",
     "kind": "image",
-    "blob_sha": "fa80cc148ec5fd7acbf85f28dac0c9d8b9d66ede",
-    "bytes": 2189,
+    "blob_sha": "429419ade9db4e71391dbff0d8fa0bac5f3786b4",
+    "bytes": 2333,
     "images": [
-     "node:26",
-     "nginx:stable"
+     "node:26@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff",
+     "nginx:stable@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442"
     ]
    },
    {
@@ -12887,8 +12993,8 @@
    {
     "path": "docker-compose.yml",
     "kind": "image",
-    "blob_sha": "ab95491200e29f93ae684979c5699e07bd7a7b90",
-    "bytes": 8709,
+    "blob_sha": "7ee16aff3760a3da5908d04e165d596dec4daaea",
+    "bytes": 8745,
     "images": [
      "ghcr.io/openfoodfacts/openfoodfacts-server/backend:${TAG}",
      "memcached:1.6-alpine",
@@ -12905,8 +13011,8 @@
    {
     "path": ".github/workflows/auto-assign-pr.yml",
     "kind": "ci",
-    "blob_sha": "0a3cd361a710c6682ac83f16e74b2c4a28b3def9",
-    "bytes": 508
+    "blob_sha": "76af7bf04436a4c1600a31fbd2bf5204c3758c02",
+    "bytes": 1275
    },
    {
     "path": ".github/workflows/check-links.yml",
@@ -12962,20 +13068,23 @@
    {
     "path": ".github/workflows/label.yml",
     "kind": "ci",
-    "blob_sha": "5fe4bdb00153280c7b3d322b0ad5f43c68133d26",
-    "bytes": 849
+    "blob_sha": "ac49b22d4a237aafe0088a8826b771bd1fed4cda",
+    "bytes": 1220
    },
    {
     "path": ".github/workflows/merge-conflict-autolabel.yml",
     "kind": "ci",
-    "blob_sha": "d3068a502822005617ff44c49ad62b23e6d8ec39",
-    "bytes": 802
+    "blob_sha": "14b40ff7107d9002b02857ebb9396f14c078534c",
+    "bytes": 793
    },
    {
     "path": ".github/workflows/packager-codes-refresh.yml",
     "kind": "ci",
-    "blob_sha": "5332bb68e665246bcfaf58eddb1579d8f93c7128",
-    "bytes": 1726
+    "blob_sha": "a61372b301144dc442c69b4b06226eab13b720c8",
+    "bytes": 4628,
+    "images": [
+     "${{"
+    ]
    },
    {
     "path": ".github/workflows/pr-precheck.yml",
@@ -13009,8 +13118,8 @@
    {
     "path": ".github/workflows/semantic-pr.yml",
     "kind": "ci",
-    "blob_sha": "f2422882427dd1497a184e909bc1fead475f6b56",
-    "bytes": 1032
+    "blob_sha": "01254598964c172721c9ff2b00a6d747c6335e5b",
+    "bytes": 1025
    },
    {
     "path": ".github/workflows/test-dynamic-grouping.yml",
@@ -13027,8 +13136,8 @@
    {
     "path": ".github/workflows/translation-check.yml",
     "kind": "ci",
-    "blob_sha": "214ab3a83716fadff00572f9c59eca8b2984c36f",
-    "bytes": 1670
+    "blob_sha": "58db45042153e74d94103885a958273f218f2a36",
+    "bytes": 1998
    },
    {
     "path": ".github/workflows/validate-docs-transpilation.yml",
@@ -13060,13 +13169,13 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T09:57:30Z",
+  "collected_at": "2026-12-20T21:29:16Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
-  "stars": 384,
+  "pushed_at": "2026-12-07",
+  "stars": 389,
   "tree": {
    "sha": "55eb68290df3d5678711bf8c11d2adde25e8ba5c",
-   "etag": "W/\"686a3af8d7843856a1e188c64bc78e0dacbd6a9a805f76accfe49fe1d90b8524\"",
+   "etag": "W/\"4638700bd58997e17f8eec5c1c9a1a16e8c20abd33692c6d6a3ca215831ba38e\"",
    "truncated": false,
    "path_count": 786,
    "matched": [
@@ -14031,15 +14140,15 @@
   "epoch": "sweep-1",
   "status": "ok",
   "caps_v": 2,
-  "collected_at": "2026-12-03T10:02:04Z",
+  "collected_at": "2026-12-20T21:38:26Z",
   "default_branch": "main",
-  "pushed_at": "2026-12-01",
-  "stars": 251,
+  "pushed_at": "2026-12-14",
+  "stars": 224,
   "tree": {
-   "sha": "12e115581a31837d425bd9d369330a96d7610887",
-   "etag": "W/\"bf57eb1af6aff1825dad218b1be310649848931a34baee08e08c7ce869be4b6d\"",
+   "sha": "889df22379127ba7cf98f40ad00b4723b9c5ed49",
+   "etag": "W/\"f8c4a80d4b8b24d56b2f195bfb3d030ec6724b56196ee1ab3b39798c3bfb2a84\"",
    "truncated": false,
-   "path_count": 97,
+   "path_count": 99,
    "matched": [
     "go.mod",
     "deploy/cloudflare/package.json",
@@ -14053,7 +14162,7 @@
    {
     "path": "go.mod",
     "kind": "dep",
-    "blob_sha": "1c0b69cc2ef59a96d746551b8c897d13e87b7d9c",
+    "blob_sha": "ed82ae902c4e7cec8d2e76cd1e595e594aaa9888",
     "ecosystem": "go",
     "bytes": 641,
     "names": [
@@ -14272,6 +14381,412 @@
     "dialect_mysql.go",
     "dialect_sqlserver.go"
    ]
+  },
+  "fail_count": 0
+ },
+ "Ajimati/Vitest-Environment-Prisma-Postgres": {
+  "fn": "Ajimati/Vitest-Environment-Prisma-Postgres",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:23:57Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-19",
+  "stars": 27,
+  "tree": {
+   "sha": "e8b549d113109098f3aba5f44253f033347ef0b2",
+   "etag": "W/\"321bbbeb5aa21fe16b586ce11e55bd20127fc8a92095c527a1e6ddf9c7001d4a\"",
+   "truncated": false,
+   "path_count": 46,
+   "matched": [
+    "package.json",
+    "test/package/clients/cjs-spread/package.json",
+    "test/package/clients/legacy-cjs/package.json",
+    ".github/workflows/ci.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "0d14b3d326e6e3552f0a0213c83adae189ad7525",
+    "ecosystem": "npm",
+    "bytes": 2062,
+    "names": [
+     "@prisma/adapter-pg",
+     "prisma",
+     "vitest"
+    ],
+    "dev": [
+     "@biomejs/biome",
+     "@prisma/adapter-pg",
+     "@release-it/conventional-changelog",
+     "@types/node",
+     "@vitest/coverage-v8",
+     "dotenv-cli",
+     "husky",
+     "prisma",
+     "release-it",
+     "tsup",
+     "typescript",
+     "vitest"
+    ]
+   },
+   {
+    "path": "test/package/clients/cjs-spread/package.json",
+    "kind": "dep",
+    "blob_sha": "0967ef424bce6791893e9a57bb952f80fd536e93",
+    "ecosystem": "npm",
+    "bytes": 3
+   },
+   {
+    "path": "test/package/clients/legacy-cjs/package.json",
+    "kind": "dep",
+    "blob_sha": "14ab704d8f639546ed71fdd00cd74d0bc3c58354",
+    "ecosystem": "npm",
+    "bytes": 25
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "1cb7f35692db36b4ea26e687657c46794c5fcd7d",
+    "bytes": 1354
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": [],
+   "matrix_urls": [
+    "https://vitest.dev/config/pool.html#pool"
+   ]
+  },
+  "fail_count": 0
+ },
+ "guanxi660-crypto/SubPilot": {
+  "fn": "guanxi660-crypto/SubPilot",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:24:43Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-08",
+  "stars": 23,
+  "tree": {
+   "sha": "2715961ba3df4a5b793228817c457d701f888344",
+   "etag": "W/\"83dd511db729bc5999cdb5767d4690ee3141c9690e98f1943e67c6287536ed05\"",
+   "truncated": false,
+   "path_count": 108,
+   "matched": [
+    "package.json",
+    "apps/server/package.json",
+    "apps/web/package.json",
+    "Dockerfile",
+    "docker-compose.yml",
+    ".github/workflows/docker-build.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "package.json",
+    "kind": "dep",
+    "blob_sha": "e1db2175ed7573d2dae972f307c8dd0db1935b63",
+    "ecosystem": "npm",
+    "bytes": 841
+   },
+   {
+    "path": "apps/server/package.json",
+    "kind": "dep",
+    "blob_sha": "4dc54906145fd145cec68d778689b2a292f0551b",
+    "ecosystem": "npm",
+    "bytes": 746,
+    "names": [
+     "@jitl/quickjs-wasmfile-release-sync",
+     "quickjs-emscripten",
+     "yaml",
+     "@cloudflare/workerd-windows-64"
+    ],
+    "dev": [
+     "wrangler"
+    ]
+   },
+   {
+    "path": "apps/web/package.json",
+    "kind": "dep",
+    "blob_sha": "188161839b022f4fe5860259eb01d4d0e321df57",
+    "ecosystem": "npm",
+    "bytes": 682,
+    "names": [
+     "@codemirror/commands",
+     "@codemirror/state",
+     "@codemirror/view",
+     "@vitejs/plugin-vue",
+     "autoprefixer",
+     "naive-ui",
+     "postcss",
+     "tailwindcss",
+     "vue",
+     "vue-router",
+     "vuedraggable",
+     "vite"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "ba04aa456d48b34de3c6bb38d89925842418914f",
+    "bytes": 2426,
+    "images": [
+     "node:22-alpine"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "7027100a74e89d4447d271acdd8a2b02dfde2789",
+    "bytes": 3340,
+    "images": [
+     "subpilot:latest"
+    ]
+   },
+   {
+    "path": ".github/workflows/docker-build.yml",
+    "kind": "ci",
+    "blob_sha": "f3c61db66d1e55c1cc9b1861e1fde14a16df6c6a",
+    "bytes": 4012,
+    "images": [
+     "ghcr.io/${{"
+    ]
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
+  },
+  "fail_count": 0
+ },
+ "Parsa-Emami/backend-failure-atlas": {
+  "fn": "Parsa-Emami/backend-failure-atlas",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:39:20Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-16",
+  "stars": 4,
+  "tree": {
+   "sha": "d86c71b11b0b48940eb78bc58d9c000ac17f1490",
+   "etag": "W/\"d3ece1c6d4216630c62bd2a377ebef617839089c5d2ca79fec28cb56d21cbb44\"",
+   "truncated": false,
+   "path_count": 69,
+   "matched": [
+    "pyproject.toml",
+    ".github/workflows/verify.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "pyproject.toml",
+    "kind": "dep",
+    "blob_sha": "06ce6e5c8c6dc400197188511701af3c466ccceb",
+    "ecosystem": "pyproject",
+    "bytes": 613,
+    "names": [
+     "jsonschema",
+     "PyYAML"
+    ]
+   },
+   {
+    "path": ".github/workflows/verify.yml",
+    "kind": "ci",
+    "blob_sha": "580e37fadb7bcdb54394a36e3b606356acf78cbf",
+    "bytes": 4271
+   }
+  ],
+  "clues": {
+   "changelog": [],
+   "readme_i18n": [],
+   "docs_matrix": [
+    "docs/SUPPORT.md"
+   ],
+   "paths": [],
+   "matrix_urls": [
+    "https://github.com/Parsa-Emami/backend-failure-atlas/issues/7",
+    "https://github.com/Parsa-Emami/backend-failure-atlas/issues/10",
+    "https://github.com/Parsa-Emami/backend-failure-atlas/discussions/9"
+   ]
+  },
+  "fail_count": 0
+ },
+ "websanya/slovobot-pro": {
+  "fn": "websanya/slovobot-pro",
+  "v": 1,
+  "epoch": "sweep-1",
+  "status": "ok",
+  "caps_v": 2,
+  "collected_at": "2026-12-20T20:41:35Z",
+  "default_branch": "main",
+  "pushed_at": "2026-12-20",
+  "stars": 4,
+  "tree": {
+   "sha": "4c1694c31af28493543cb86356c9f1d4b6d27785",
+   "etag": "W/\"98414150f7ce803b83f020809afbbbe98fd8f5f54a5941430f66ebe6cefac8fc\"",
+   "truncated": false,
+   "path_count": 243,
+   "matched": [
+    "Cargo.toml",
+    "bench/loadgen/Cargo.toml",
+    "Dockerfile",
+    "docker-compose.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/deploy.yml",
+    ".github/workflows/docker-build.yml",
+    ".github/workflows/pages.yml",
+    ".github/workflows/release.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/site-checks.yml"
+   ]
+  },
+  "files": [
+   {
+    "path": "Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "6f49677e242687da9eba8f1a0962c9671ee6d9f6",
+    "ecosystem": "cargo",
+    "bytes": 2852,
+    "names": [
+     "teloxide",
+     "tg-raw",
+     "tokio",
+     "tokio-util",
+     "futures-util",
+     "dashmap",
+     "moka",
+     "mimalloc",
+     "sqlx",
+     "rustls",
+     "reqwest",
+     "axum",
+     "scraper",
+     "url",
+     "serde",
+     "serde_json",
+     "toml",
+     "regex",
+     "unicode-segmentation",
+     "chrono",
+     "rand",
+     "sha2",
+     "hex",
+     "tiny-skia",
+     "cosmic-text",
+     "image",
+     "fast_image_resize",
+     "webp",
+     "tracing",
+     "tracing-subscriber",
+     "anyhow",
+     "thiserror"
+    ],
+    "dev": [
+     "proptest"
+    ]
+   },
+   {
+    "path": "bench/loadgen/Cargo.toml",
+    "kind": "dep",
+    "blob_sha": "ee3df50d4b4b07f7d5885db680d317e39fa0a6ad",
+    "ecosystem": "cargo",
+    "bytes": 232,
+    "names": [
+     "serde_json",
+     "tokio"
+    ]
+   },
+   {
+    "path": "Dockerfile",
+    "kind": "image",
+    "blob_sha": "8f11c7a4e20288aa692d33cdb29b83234b0aa9fe",
+    "bytes": 4503,
+    "images": [
+     "rust:1-trixie@sha256:df62ac7989cb1de3fe91497ed50fdb5148534baafcb75bdabef0a5f7b965f7a2",
+     "gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5"
+    ]
+   },
+   {
+    "path": "docker-compose.yml",
+    "kind": "image",
+    "blob_sha": "93dc5ba1eb9003102a512173dd5f99986dc0be72",
+    "bytes": 3409,
+    "images": [
+     "postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8",
+     "slovobot-pro:local"
+    ]
+   },
+   {
+    "path": ".github/workflows/ci.yml",
+    "kind": "ci",
+    "blob_sha": "75b775f25bd5594418b4623db3d3d3af895399cb",
+    "bytes": 5646,
+    "images": [
+     "postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8"
+    ]
+   },
+   {
+    "path": ".github/workflows/deploy.yml",
+    "kind": "ci",
+    "blob_sha": "948678ee1a0f0d55d6f58e90d85520e0f2da58e7",
+    "bytes": 13113
+   },
+   {
+    "path": ".github/workflows/docker-build.yml",
+    "kind": "ci",
+    "blob_sha": "df2ca4992ee67ba0fa78ebca0f4ee427e61ef007",
+    "bytes": 10074
+   },
+   {
+    "path": ".github/workflows/pages.yml",
+    "kind": "ci",
+    "blob_sha": "420e1d09c16403c1e68b842df680215f245c72e5",
+    "bytes": 1406
+   },
+   {
+    "path": ".github/workflows/release.yml",
+    "kind": "ci",
+    "blob_sha": "10e7a81810ab3228903b52cd705132ab01ba70cf",
+    "bytes": 6628,
+    "images": [
+     "postgres:19-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8"
+    ]
+   },
+   {
+    "path": ".github/workflows/security.yml",
+    "kind": "ci",
+    "blob_sha": "71b190627b1769144942fe1b88c1877507be7af6",
+    "bytes": 17231
+   },
+   {
+    "path": ".github/workflows/site-checks.yml",
+    "kind": "ci",
+    "blob_sha": "a62d9e3d3d8174ddd14581b3b6e0f58e5edfd0bc",
+    "bytes": 2951
+   }
+  ],
+  "clues": {
+   "changelog": [
+    "CHANGELOG.md"
+   ],
+   "readme_i18n": [],
+   "docs_matrix": [],
+   "paths": []
   },
   "fail_count": 0
  }
