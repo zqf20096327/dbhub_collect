@@ -642,7 +642,12 @@ def _merge_step(snap: Path, section: str) -> None:
         merged_list = sorted(_merge_parts(parts).values(),
                              key=lambda x: -(x.get("stars") or 0))
         if merged_list:                                   # 空结果不覆盖既有好池
-            pool_store.write_live(merged_list, f"pool_{section}")
+            try:
+                pool_store.write_live(merged_list, f"pool_{section}")
+            except pool_store.PoolShrinkError as e:      # 12-16 事故防线
+                log.error("缩水守卫拦下 pool_%s 活文件写入：%s——保留昨池，"
+                          "本日该 section 不写标记不进并集", section, e)
+                return
         else:
             log.warning("parts_%s 合并结果为空，保留既有侧活文件", section)
         atomic_write_json(own_pool, {
@@ -662,7 +667,11 @@ def _merge_step(snap: Path, section: str) -> None:
     if not union:                                         # 09-29 防线：空并集不写池
         log.warning("union 为空（两侧活文件皆缺失？），保留昨池")
         return
-    pool_store.write_live(list(union.values()), "pool")
+    try:                                                  # 12-16 事故防线：并集同样过守卫
+        pool_store.write_live(list(union.values()), "pool")
+    except pool_store.PoolShrinkError as e:
+        log.error("缩水守卫拦下 pool 并集写入：%s——保留昨池", e)
+        return
     # 旧格式桥文件（gitignored）：CI 内 enrich/readme_sweep 的唯一池接口，零改造
     atomic_write_json(HERE / "data" / "snapshot_latest" / "pool.json",
                       sorted(union.values(), key=lambda x: -(x.get("stars") or 0)))

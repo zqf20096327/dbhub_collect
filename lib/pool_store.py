@@ -23,6 +23,7 @@ git delta 极小（与 interp_cache 256 桶同一思想）。
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +31,17 @@ LIVE_DIR = ROOT / "data" / "live"
 DATA_DIR = ROOT / "data"
 
 NAMES = ("pool", "pool_intl", "pool_cn")   # 三件套共用本层
+
+# 2026-12-16 事故防线：搜索接口整晚空返回，merge 全量替换把 3.4 万仓的
+# pool_intl 一夜写成 442（联池 36,272→8,381）。write_live 是全量替换、
+# 源码自警「一晚清掉」，故在写入层设闸：现池足够大而新结果异常缩水时
+# 拒写保池。人工清池等确要缩水时 POOL_ALLOW_SHRINK=1 放行。
+SHRINK_MIN_ROWS = 1000        # 现池低于此行数不拦（年轻池正常起伏）
+SHRINK_RATIO = 0.5            # 新结果 < 现池×此比例即拦
+
+
+class PoolShrinkError(RuntimeError):
+    """合并结果比现池异常缩水（疑似上游空返回/断供）——拒写保池。"""
 
 
 def live_path(name: str = "pool") -> Path:
@@ -41,9 +53,28 @@ def _sort_key(rec: dict) -> tuple[str, str]:
     return (fn.casefold(), fn)
 
 
+def _live_rows(p: Path) -> int:
+    """现池行数（裸计数不解析，27MB 级文件只为数行不值得全量 json.loads）。"""
+    with open(p, encoding="utf-8") as f:
+        return sum(1 for line in f if line.strip())
+
+
 def write_live(records: list, name: str = "pool") -> Path:
-    """排序 + 逐行原子写活文件。返回路径。记录缺 full_name 按 "" 排（排最前，便于发现）。"""
+    """排序 + 逐行原子写活文件。返回路径。记录缺 full_name 按 "" 排（排最前，便于发现）。
+
+    缩水守卫（12-16 事故防线）：现池 ≥SHRINK_MIN_ROWS 行且新结果 < 现池×
+    SHRINK_RATIO 时抛 PoolShrinkError 拒写——宁保留昨池也不被空返回清掉；
+    POOL_ALLOW_SHRINK=1 放行（人工清池等确认场景）。
+    """
     p = live_path(name)
+    if p.is_file():
+        old_n = _live_rows(p)
+        if old_n >= SHRINK_MIN_ROWS and len(records) < old_n * SHRINK_RATIO:
+            if os.environ.get("POOL_ALLOW_SHRINK") != "1":
+                raise PoolShrinkError(
+                    f"pool_{name} 现池 {old_n} 行，新结果仅 {len(records)} 行"
+                    f"（< {old_n * SHRINK_RATIO:.0f}）——疑似上游空返回/断供，拒写保池；"
+                    f"确认要缩水用 POOL_ALLOW_SHRINK=1")
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(".ndjson.tmp")
     with open(tmp, "w", encoding="utf-8", newline="\n") as f:
