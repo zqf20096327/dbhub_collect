@@ -3592,5 +3592,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bd01cff2931e": {
+  "identity": {
+   "one_liner": "开源 GEO 内容生产与多站点分发平台，含 AI 质检门禁",
+   "review": "GEOFlow 是一个面向企业官网的 GEO 智能运营系统，将知识库导入（TXT/Markdown/DOCX/PDF/PPTX）、AI 文章与专题生产、AI 质检门禁、人工审核、多站点分发和 AI 可见性分析接入同一后台。基于 Laravel 与 PostgreSQL（建议 pgvector）、Redis 运行，提供 Docker Compose 部署、CLI、API v1 与 Chrome 运营助手，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "支持知识导入（含 PDF/PPTX 文本提取）、向量检索、智能配图与提示词实时测试",
+    "提供 AI 质检评分、按分数放行、人工审核与结果追踪",
+    "支持托管站点、目标站点 Agent、WordPress REST、通用 HTTP API 等多渠道分发，自动生成 robots.txt、sitemap 与 llms.txt"
+   ],
+   "use_cases": [
+    "企业官网与 GEO 子频道的内容持续建设与发布",
+    "行业信源站维护需引用友好输出的长期内容资产",
+    "多品牌多站点场景下从统一后台管理多个内容出口"
+   ]
+  },
+  "sha": "bd01cff2931e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8cb6fdd1f4de": {
+  "identity": {
+   "one_liner": "开源技术职位搜索引擎，从公司 ATS 职业页面爬取职位数据",
+   "review": "freehire 是一个 MIT 许可的开源职位搜索引擎，通过爬取 Workday、Greenhouse、Lever、Ashby、iCIMS 等公司 ATS 平台的招聘页面收集职位，归一化为统一模式并按键去重，支持地区、工作形式、资历等分面检索。技术栈为 Go+Fiber、PostgreSQL+pgvector、Meilisearch、SvelteKit。爬取、富化、索引等以独立 worker 运行，适合 cron 调度；服务端仅提供 API。个人非商用 API 免密钥。",
+   "highlights": [
+    "从公司自有 ATS 平台（Workday、Greenhouse、Lever、Ashby、iCIMS 等）爬取职位并链接到原始发布页，按稳定键去重合并跨板重发职位",
+    "提供分面全文检索（地区、工作模式、资历、技能、薪资），并有公开 HTTP API、CLI、MCP 服务器（托管与本地 npx freehire-mcp）、浏览器扩展",
+    "架构上服务端仅提供 API，爬取、富化、索引、通知均为独立的 run-once worker，职位只做软关闭不做硬删除"
+   ],
+   "use_cases": [
+    "求职者按地区、远程/办公室、专业方向和资历分面筛选来自公司官网的职位",
+    "开发者基于公开 API 或 MCP 服务器构建职位搜索脚本、代理或自托管实例",
+    "需要 crawl→enrich→index 流水线参考实现的 Go 数据工程场景"
+   ]
+  },
+  "sha": "8cb6fdd1f4de",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1502f7ce7688": {
+  "identity": {
+   "one_liner": "Crystal 语言的 ORM 库，Amber 1.x 框架的模型层组件，现已硬弃用",
+   "review": "Granite 是为 Crystal 语言提供 ORM 功能的库，曾作为 Amber 1.x Web 框架的 ORM 使用，最终版本为 v0.23.4。项目已硬弃用且不再接受更改，Amber V2 改用 Grant。测试套件通过 docker-compose 或本地环境针对 PostgreSQL、MySQL、SQLite 三种数据库运行，以验证各适配器。",
+   "highlights": [
+    "提供 Crystal 语言的 ORM 实现，包含 PostgreSQL、MySQL、SQLite 适配器",
+    "使用 Crystal 内置测试框架，测试需连接 PostgreSQL、MySQL 和 SQLite 数据库",
+    "仓库提供 docker-compose 文件，支持按 mysql/pg/sqlite 类型分别构建并运行测试"
+   ],
+   "use_cases": [
+    "仍在运行 Amber 1.x 应用且使用 Granite 作为 ORM 的存量项目的维护参考",
+    "从 Amber 1.x 迁移到 V2 并转向 Grant 的应用的来源项目",
+    "研究 Crystal ORM 适配器与多数据库测试环境搭建的参考实现"
+   ]
+  },
+  "sha": "1502f7ce7688",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17619988a54e": {
+  "identity": {
+   "one_liner": "基于MyBatis的ORM框架，提供流式DSL与多表联查等数据库操作能力",
+   "review": "Xbatis是在MyBatis之上封装的ORM框架，面向Java开发者，支持Spring Boot与Solon集成。它提供QueryChain等流式查询API、单Mapper模式、逻辑删除、多租户、乐观锁等注解，并包含代码生成模块与跨数据库函数库。使用时需通过Maven引入依赖并配置数据源与Mapper扫描。",
+   "highlights": [
+    "提供QueryChain、InsertChain、UpdateChain、DeleteChain流式DSL，支持多表联查、子查询与批量操作",
+    "包含@Table、@TableId、@LogicDelete、@TenantId、@Version等注解，覆盖实体映射、逻辑删除、多租户与乐观锁",
+    "支持动态数据源路由、分页处理定制及实体、Mapper、Service骨架的代码生成"
+   ],
+   "use_cases": [
+    "Spring Boot或Solon项目中需要以注解方式管理逻辑删除、多租户、乐观锁的Java数据库应用",
+    "需要单Mapper覆盖多实体CRUD、减少SQL编写的MyBatis项目",
+    "需要生成实体、Mapper、Service骨架代码的工程初始化场景"
+   ]
+  },
+  "sha": "17619988a54e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd121958c7c0": {
+  "identity": {
+   "one_liner": "自托管 AI 代理工作区，以工作区为边界整合代理、任务、工具与人工审批。",
+   "review": "Manor AI 是一个 source-available 的自托管 AI 代理工作区，面向小型企业和精简团队。它围绕工作区组织聊天、文档、目标、任务、工具与治理规则，代理通过工具调用循环执行任务，敏感操作需经人工审批门控。技术栈包含 FastAPI、Celery、PostgreSQL/pgvector、Redis、MinIO，采用 BYOK 模式，模型密钥配置在用户自己的部署中；许可证为 Sustainable Use License 1.0，托管云服务不在本仓库范围内。",
+   "highlights": [
+    "提供工作区级的代理运行时，包含工具调用循环、技能绑定、任务执行与证据日志",
+    "内置 HITL 治理机制：审批门控、限定范围工具、工作区权限与审计友好的任务历史",
+    "知识检索基于 PostgreSQL + pgvector，文件存储使用 MinIO，支持 Docker Compose 一键部署"
+   ],
+   "use_cases": [
+    "需要在自有基础设施中运行代理并保留操作数据的团队",
+    "涉及敏感操作、需要人工审批环节的业务自动化流程",
+    "通过 MCP 目录、Webhook、OAuth/Nango 连接器接入既有系统"
+   ]
+  },
+  "sha": "fd121958c7c0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c61c50aa8fb5": {
+  "identity": {
+   "one_liner": "Rust 实现的嵌入式多模态数据库，在单个 SQL 引擎中支持向量、全文、时序与二进制数据。",
+   "review": "MoteDB 是以库形式嵌入应用的列式存储数据库，面向具身智能与机器人场景，在同一引擎内提供 B-tree、DiskANN 向量索引、倒排全文索引和 i-Octree 空间索引。写路径经 WAL 后落为不可变 SSTable，事务采用 MVCC 快照隔离。项目处于 pre-1.0 阶段：Rust 嵌入 API 与存储引擎标记为稳定，SQL 面与多语言 FFI 仍在演进，Node.js 与 Go 绑定为 preview 状态。",
+   "highlights": [
+    "提供混合检索：单条 SQL 内用 RRF 融合 BM25 全文与向量结果，支持 ASOF JOIN 做帧与状态的时间对齐",
+    "提供 MCAP 机器人数据导入，每 topic 生成一张表并支持 Python 解码钩子，基于 _uid 去重实现可断点续导",
+    "支持数据集快照（COMMIT/EXPORT DATASET），通过固定不可变 segment 列表实现；提供 motedb-cli doctor 自检报告与磁盘 zstd 压缩"
+   ],
+   "use_cases": [
+    "机器人数据记录的本地落库与检索：导入 MCAP 后按 topic 表查询消息、关节状态与向量嵌入",
+    "需要将 BM25 全文与向量召回融合的嵌入式检索应用",
+    "边缘或机器人设备上的嵌入式数据存储，使用 for_edge 等预设控制内存、fsync 频率与段数量"
+   ]
+  },
+  "sha": "c61c50aa8fb5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd7199c8db30": {
+  "identity": {
+   "one_liner": "单二进制 SQLite 自托管日志与指标服务器，用 SQL 查询",
+   "review": "pooml（Poor Man's Logger）是一个自托管、单二进制的日志与指标服务器，底层用 SQLite 存储，面向为副项目和 VPS 部署做观测的独立开发者和小团队。日志经 FluentBit 或 HTTP 摄入（每行自动检测格式），指标支持 OTLP 推送和 Prometheus 抓取，仅存储 counter 和 gauge 两类。限制：histogram/summary 会被降为 _sum/_count 序列；源码构建需 Go 1.27+ 和 CGO，且必须启用 sqlite_fts5 构建标签。",
+   "highlights": [
+    "日志支持 JSON、Common Log Format、纯文本逐行自动检测，基于 SQLite FTS5 全文检索，并提供实时 tail 和 SQL 查询",
+    "指标接受 OTLP/HTTP 推送与 Prometheus 抓取，快速查询构建器编译为 SQL；告警基于 SQL 规则，可经 Pushover、Campfire 或自定义 webhook 发送",
+    "配置全部通过环境变量完成，支持 S3 兼容存储的定时备份和小时级批量保留清理，并提供 @pooml/mcp 服务器供 MCP 客户端以只读 SQL 访问数据"
+   ],
+   "use_cases": [
+    "在 VPS 或小云实例上为副项目、个人服务集中收集日志与指标",
+    "事故排查时在同一时间线上对照查看指标与日志（War Room），并按 firing 时刻分享链接",
+    "为 SQL 驱动的告警规则接入手机通知（Pushover/Campfire/webhook），或让 MCP 客户端用自然语言背后的 SQL 查询日志数据"
+   ]
+  },
+  "sha": "dd7199c8db30",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b22c1ed13a1": {
+  "identity": {
+   "one_liner": "Rust 编写的开源 AI Agent 运行时与 SDK，含 11 个分层 crate、编译式策略护栏与 SQLite 崩溃恢复。",
+   "review": "Allen 是 National Compute 发布的 Rust Agent 运行时和 SDK（MIT OR Apache-2.0 双许可，MSRV 1.94）。它面向生产 AI 工作流，包含 11 个分层 crate：纯策略核心、SQLite 持久化、多协议模型传输到高层 Agent SDK。关键机制包括原子 StepCommit 崩溃恢复、整数 MicroUsd 预算记账、五方言 SSE 流式传输，并提供 allen-bench 工具供用户在本地复现基准数据。",
+   "highlights": [
+    "支持五方言 LLM 流式传输（AnthropicMessages、OpenAiResponses、OpenAiCompletions、OpenAiCodexResponses、GoogleGenerativeAi），基于 hyper 池化 HTTP/1.1 与 HTTP/2 连接",
+    "每个消息、模型轮次、工具调用与花费条目以单个原子 StepCommit 提交，worker 崩溃后启动恢复将中断的效果标记为 Unknown 并暂停恢复，直至宿主端对账",
+    "采用精确整数 MicroUsd 记账（$1 = 1,000,000），含保守回退定价与 BudgetLimits 花费上限控制；all 类核心 crate 禁用 unsafe 代码并可在 wasm32 下编译"
+   ],
+   "use_cases": [
+    "需要会话崩溃恢复与持久化执行记录的生产环境 Rust Agent 服务",
+    "需要对工具调用进行角色分离、花费上限与 SSRF 防护策略约束的多 Agent 工作流",
+    "需要接入多种 LLM 提供商流式接口并统一凭证管理的应用开发"
+   ]
+  },
+  "sha": "1b22c1ed13a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7db4c3b26a5": {
+  "identity": {
+   "one_liner": "为 AI 编码代理提供上下文隔离的多人格专家团队编排，本地 SQLite 记忆，零依赖",
+   "review": "24 Billys 是一个运行于 Python 3.9+ 的零依赖 CLI 工具，通过默认协调者人格 Billy 在项目中按需拆分专家人格（设计、架构、QA 等），各人格在隔离的 Subagent 上下文中运行，以结构化交接包与摘要记忆协作。人格卡片存于 .billy/roles/ 的 Markdown 文件，记忆与交接数据写入单个 SQLite 文件（WAL+FTS5），三层数据库权限（RBAC）区分记忆可见性，通过同一 .billy/ 目录供多个代理工具共享。安装方式包括 npx skills add 一行安装、Claude Code/Codex 原生插件市场、以及 install.py 项目安装器。适用于在多 AI 编码工具间切换、希望按专业拆分任务上下文的开发者。",
+   "highlights": [
+    "支持 Antigravity、Claude Code、Codex、Cursor、Trae、OpenCode、Kimi、Gemini CLI 等多个代理工具共享同一 .billy/ 团队数据，并标记来源 (host, session_id)",
+    "记忆存储于单文件 SQLite（WAL + FTS5），提供 private/shared/public 三层 RBAC、supersede 链、consolidate 与 session skip 回滚",
+    "纯 Python 标准库实现，无需 pip 安装、Docker、MCP 服务器或额外 API 密钥；提供 billy ui 基于内置 http.server 的可视化面板"
+   ],
+   "use_cases": [
+    "在同一仓库中跨多个 AI 编码工具切换时，保留共享的团队人格、记忆与交接记录",
+    "将 UI 设计、数据库迁移、QA 检查、增长文案等不同领域任务拆分到各自隔离的 Subagent 上下文中执行",
+    "通过 billy scan 静态分析或按需拆分方式，为项目生成定制专家团队并沉淀可复用的项目技能"
+   ]
+  },
+  "sha": "f7db4c3b26a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b42b411a696": {
+  "identity": {
+   "one_liner": "基于 NestJS 与 TypeScript 的在线学习平台后端 REST API",
+   "review": "该项目是一个智能在线学习平台的后端 API，采用 NestJS 框架与 TypeScript 实现，通过 TypeORM 连接 PostgreSQL，提供 Docker Compose 本地运行方式。README 覆盖环境变量配置、迁移生成与回滚、角色与课程等种子数据插入及生产部署流程。代码按 common、filters 等目录组织，迁移文件存放于 src/schema/migrations。",
+   "highlights": [
+    "使用 NestJS + TypeScript + TypeORM + PostgreSQL 技术栈构建 REST API",
+    "支持 Docker Compose 一键本地启动，并提供迁移生成、执行与回滚命令",
+    "包含角色、系统参数、课程与用户等种子数据脚本"
+   ],
+   "use_cases": [
+    "作为在线教育平台的后端服务开发基础",
+    "需要 Docker 环境下快速启动并管理数据库迁移的项目",
+    "学习 NestJS 模块化结构与 TypeORM 迁移实践的参考项目"
+   ]
+  },
+  "sha": "4b42b411a696",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b36f68224404": {
+  "identity": {
+   "one_liner": "面向独立执业律师的自托管案件管理系统，含确定性期限引擎与可选AI助理",
+   "review": "案齐（ANQI）是一个面向独立执业律师的单账号、自托管案件管理系统，用 Node.js + SQLite 实现，提供案件台账、法定期限推算、待办、律师费台账、案件文件入口等功能。期限由可编辑的 JSON 规则表按触发事件推算并按节假日顺延，人工指定的日期不参与重算；可选的案件 AI 助理以进程外 DSH sidecar 运行，其写入带标记、期限仅生成待核草稿。支持 macOS 桌面版、Android 客户端与 Docker 服务器部署，采用 AGPL-3.0-only 许可，由单一维护者维护且不接收外部 PR。",
+   "highlights": [
+    "确定性期限引擎：按程序类型（民事/刑事/行政/复议）独立规则表推算死线，节假日按国务院表顺延，人工指定日期不被重算覆盖",
+    "可选 AI 助理（beta）：默认关闭，绑定单一案件夹，写入带服务端归属戳、期限强制待核，敏感操作需逐动作审批",
+    "支持 macOS 桌面版（Electron）、Android 客户端、Docker 服务器版（amd64/arm64），数据存储于用户自有目录或服务器挂载目录"
+   ],
+   "use_cases": [
+    "独立执业律师集中管理个人案件的期限、待办、程序阶段与律师费台账",
+    "单用户多设备使用：在 Linux 主机或 NAS 部署服务器版后，通过浏览器和 Android 客户端访问同一套数据",
+    "需在本地保存案件文件原文件的项目：案件夹指向已有文件夹，网页端提供浏览与预览入口"
+   ]
+  },
+  "sha": "b36f68224404",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b5ebe8c0b98": {
+  "identity": {
+   "one_liner": "DSH 的本地分层记忆插件，用 SQLite 账本跨会话存取记忆",
+   "review": "这是一个面向 DeepSeek Harness（DSH）的插件，把记忆分为核心记忆、归档笔记、踩坑记录、编码规范、会话图谱等层分开存储，各层有独立预算。需 Node.js ≥24 与 DSH ≥0.2.1-rc.2，本地运行、不联网。检索为关键词加图谱扩散而非语义匹配，并提供只读 MCP 服务供 Claude Code、Cursor 等工具读取。",
+   "highlights": [
+    "分五类存储（核心记忆/归档笔记/踩坑/编码规范/会话图谱），各自独立预算；核心记忆每轮注入系统提示，3000 字上限",
+    "提供 memory_core、memory_write、soul_recall、soul_grep、soul_expand、memory_handoff、memory_checklist、memory_question 等工具；检索结果标注原文副本/图谱摘要/关联推断",
+    "隐私分级处理：凭据直接拒收落盘，敏感内容不进系统提示，个人信息注入与检索时遮蔽；<private> 段落盘前摘除"
+   ],
+   "use_cases": [
+    "跨会话保持项目约定，如工具链选择、编码规范，避免每次重复说明",
+    "保存结论及其出处（材料名、页码、摘录），用于交付核对与溯源",
+    "在 Claude Code、Cursor 等工具中通过 MCP 只读查询 DSH 会话记忆"
+   ]
+  },
+  "sha": "0b5ebe8c0b98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "799fdc1572ef": {
+  "identity": {
+   "one_liner": "自托管的 Claude Code 与 Codex 协调看板，按工单流程管理多仓库交付",
+   "review": "Code Factory 是一个自托管交付看板，用于跟踪 Claude Code 与 Codex 代理在多个仓库间的工单流转，提供 Spec/Build/Review/Merged/Released 五阶段流程、合并审批、自动修复（默认每工单最多三轮）、共享记忆与运行历史。面向在自有机器上运行代理的个人或团队，通过 Docker Compose 部署，面板默认仅绑定回环地址供单人使用。",
+   "highlights": [
+    "提供 Spec、Build、Review、Merged、Released 五阶段工单流转，合并默认需要人工审批",
+    "支持 CI 失败或合并冲突时将工单退回代理自动修复，默认每工单最多三轮",
+    "提供跨代理的共享记忆（经批准的规则与决策可供其他代理使用）与每次运行的日志、时间线和成本记录"
+   ],
+   "use_cases": [
+    "在同一看板上跟踪多个仓库的编码代理工单与交付历史",
+    "需要人工审批合并的开发流程",
+    "团队通过共享 PostgreSQL 共享工单，各自在本机运行代理"
+   ]
+  },
+  "sha": "799fdc1572ef",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc503d869329": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 索引的 MCP 服务器，从 Tenable 产品文档检索答案并附章节链接。",
+   "review": "该项目是一个 Model Context Protocol 服务器，用于回答来自 Tenable 产品文档的问题。它索引 docs.tenable.com 及七个翻译站点（约 21,200 页），按产品、版本和语言检索，并返回精确到标题锚点的引用链接。程序以纯 Go 单二进制运行，内嵌 SQLite（FTS5）索引，覆盖 Claude Desktop、VS Code、Cursor 等 MCP 客户端。索引每日自动更新，无遥测；API 参考问题需使用另一开发者门户 MCP 服务器。",
+   "highlights": [
+    "覆盖 8 个文档站点，SQLite FTS5 按语言分词（英语词干化、法语等变音折叠、日中韩三字符切分）",
+    "提供版本与语言回退、章节级引用链接检查（verify_citations），以及设置表、需求表、必需角色、发布说明等结构化读取工具",
+    "单静态二进制（CGO_ENABLED=0，amd64/arm64），本地运行，预构建索引约 12 MB 下载、约 380 MB 本地存储，每日增量更新"
+   ],
+   "use_cases": [
+    "在支持 MCP 的 AI 客户端中回答 Tenable 产品配置、端口、必需角色等具体文档问题，并附可核验的文档章节链接",
+    "以日文、中文、韩文等多种语言查询对应翻译文档，翻译缺失时回退英文并作出说明",
+    "通过 report_gap 记录文档未覆盖的问题，并可选择向 Tenable 文档团队提交"
+   ]
+  },
+  "sha": "bc503d869329",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b80f1ecc926": {
+  "identity": {
+   "one_liner": "单文件 PHP 多智能体管线，逐块改写并校验政治纲领文本",
+   "review": "该项目是一个包含后端、前端和智能体管线的单文件 PHP 应用，读取 programme.txt 中的长文本并将其切分为文本块。每个文本块由 4 个并行工作的 AI agent（curl_multi）进行处理，随后进行合并、评分，必要时进行二次处理。状态保存在嵌入式 SQLite 数据库中，密钥存储在 PHP session 中。需要 PHP 8.0+（pdo_sqlite、curl 扩展）以及 Agnes AI 或兼容 OpenAI 的 API。配置通过 index.php 文件头部的常量完成；管道通过 ？action= 端点暴露。",
+   "highlights": [
+    "通过 PHP curl_multi 将每个文本块并行分发给 4 个 agent，并通过多达 10 个 API 密钥轮换以及失败时的重试机制进行支撑",
+    "嵌入式 SQLite 存储，无需外部数据库服务器；支持在每个文本块中进行原文、改写和验证对比",
+    "每个 AJAX 批次有时间/Token 预算，可将卡住的文本块重置为 pending 状态，并有一套基于 ？action= 的 JSON API（set_keys, init, step, status, logs 等）"
+   ],
+   "use_cases": [
+    "使用兼容 OpenAI 的 API，分块自动改写长篇纲领或纲领性文档",
+    "在浏览器中跟进多 agent 流水线的进度（日志、按块的对比）",
+    "在本地试验密钥轮换和 PHP 中的并行 LLM 调用"
+   ]
+  },
+  "sha": "9b80f1ecc926",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

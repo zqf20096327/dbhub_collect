@@ -3367,5 +3367,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bdbcb1ae1d21": {
+  "identity": {
+   "one_liner": "LMDB 的 Java 绑定，提供嵌入式、事务型、有序键值存储",
+   "review": "LmdbJava 是 LMDB 嵌入式键值数据库的 Java 封装，通过内存映射文件和零拷贝设计实现 ACID 事务与有序键遍历。JAR 内嵌各平台原生库，无需额外安装，最低要求 Java 8，可从 Maven Central 获取。注意 LMDB 1.x 使用新文件格式，0.9 旧库需先用 LMDB 命令行工具迁移。",
+   "highlights": [
+    "提供完整 ACID 事务、有序键遍历、多线程与同主机多进程访问支持",
+    "JAR 内嵌 LMDB 原生库，支持 ByteBuffer、Agrona DirectBuffer、Netty ByteBuf 等缓冲类型",
+    "支持原子热备份；可经 org.lmdbjava:native 依赖或 lmdbjava.native.lib 系统属性更换 LMDB 库版本"
+   ],
+   "use_cases": [
+    "Java 应用内嵌的低延迟键值存储场景",
+    "需要 ACID 事务与多进程并发读取的本地数据管理",
+    "HFT 等大规模数据落盘场景（README 提及 >500 TB 数据的生产使用）"
+   ]
+  },
+  "sha": "bdbcb1ae1d21",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e1d710b2699": {
+  "identity": {
+   "one_liner": "基于 Bash 的免服务器、零配置 JSON 文档存储，数据落在当前目录",
+   "review": "JSONlite 是一个用 Bash 脚本实现的 JSON 文档存储工具，无需服务器，数据目录默认为当前工作目录下的 jsonlite.data，每份文档经格式化校验后以 UUID 命名保存。适合需要在本地以命令行方式存取 JSON 文档的场景。依赖 bash、uuidgen 及 json 格式化工具，选用 yajl 或 jq 可提升写入性能。",
+   "highlights": [
+    "提供 set/get/count/delete/drop/version 等命令，set 支持直接传参、管道输入和从文件读取",
+    "零配置、免服务器，数据目录可通过 JSONLITE_DATA_DIR 环境变量自定义，文档保存为格式化校验后的 UUID 命名文件",
+    "兼容 python -m json.tool、json_reformat、jq 三种格式化工具，README 附带写入性能基准数据"
+   ],
+   "use_cases": [
+    "本地命令行环境下存取 JSON 文档",
+    "无需数据库服务器的轻量文档持久化",
+    "脚本或管道流程中写入 JSON 数据"
+   ]
+  },
+  "sha": "0e1d710b2699",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c35cc41d412c": {
+  "identity": {
+   "one_liner": "单二进制 Go 编写的自托管在线率监控与状态页系统",
+   "review": "Asura 是一个自托管的服务可用性监控系统，以单个 Go 二进制或 Docker 容器运行，内置状态页与 REST API。它支持 19 种检查类型和 13 种告警渠道，数据可存于 SQLite 或 PostgreSQL，无需其他依赖服务。适用于需要团队角色控制与分布式探针的运维场景。",
+   "highlights": [
+    "支持 19 种检查类型，涵盖 HTTP、DNS、TLS、数据库、容器与心跳，并支持断言和远程探针",
+    "提供 13 种告警渠道，支持按监控项路由、升级策略和值班轮换",
+    "支持按操作、监控项和组限定范围的角色访问、双因素登录，以及可无界面运行的 REST API"
+   ],
+   "use_cases": [
+    "团队场景下需要按角色限定管理权限的服务可用性监控",
+    "通过分布式探针监控多地点服务状态并发布自定义状态页",
+    "以 API 驱动方式将监控集成到自有脚本或管理界面"
+   ]
+  },
+  "sha": "c35cc41d412c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7a45e4a7af2": {
+  "identity": {
+   "one_liner": "乐队自托管歌本与演出准备应用，基于 ChordPro 格式管理歌曲与排练。",
+   "review": "Gigboy 是一个面向乐队和乐手的自托管 Web 应用，用于编写、组织和排练歌曲。歌曲采用开放的 ChordPro 格式存储，和弦以方括号内嵌于歌词中渲染，支持实时移调。数据存于自有的 Postgres 数据库，通过 Docker Compose 一条命令部署，无订阅与按席位收费；用户通过管理员生成的邀请链接加入，不开放自助注册。",
+   "highlights": [
+    "支持 ChordPro 渲染、实时移调、打印/PDF 导出，并可从 ChordPro、OnSong、SongbookPro 及粘贴的多个网站和弦谱导入",
+    "内置排练工具：浏览器音频录制、带时间戳的评论、可视化节拍器、调音器和自定义和弦指法",
+    "提供共享歌本、演出/排练日历、Concert Mode 演出视图、新闻资料包与整库 ZIP 导入导出"
+   ],
+   "use_cases": [
+    "乐队维护共享歌库并按成员角色管理各场演出与排练",
+    "演出时在手机或平板上运行 Concert Mode 配合踏板翻页",
+    "自托管场景（NAS、VPS）下希望数据与录音、新闻资料包存放在自有数据库中的乐队"
+   ]
+  },
+  "sha": "c7a45e4a7af2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07adf94904e5": {
+  "identity": {
+   "one_liner": "基于 asyncio 的轻量多智能体会话框架，含 SQLite 持久化与消息渠道适配器",
+   "review": "Chatflow-agent 是一个 Python 3.10+ 的异步多智能体会话框架，用于在 WhatsApp（Meta Cloud API）、Telegram、Webhook 和 CLI 上编排智能体对话，支持智能体间基于意图的自动移交（handoff）。核心依赖仅 pydantic 与 httpx，各 LLM 引擎经原生 REST 调用。运行边界：一个完整回合在一个进程内完成，无 token 流式输出，无语音/音频 API，SQLite 写入在回合末一次性提交。",
+   "highlights": [
+    "支持 Gemini、OpenAI、Claude、Grok、DeepSeek、Groq、Ollama、vLLM 多种 LLM 引擎，可在同一多智能体系统中混用不同提供商",
+    "内置 WhatsApp、Telegram、CLI 渠道适配器，提供 HMAC webhook 安全、自动重试与回合失败时的历史回滚",
+    "同一会话回合通过 asyncio.Lock 串行化，会话历史、活跃智能体与元数据经 SQLite 持久化并跨重启保留"
+   ],
+   "use_cases": [
+    "在 WhatsApp 或 Telegram 上部署多智能体客服或问答机器人",
+    "通过 Webhook 将智能体会话流程接入自定义 HTTP 服务",
+    "使用 Ollama/vLLM 本地模型在 CLI 脚本或定时任务中运行同步智能体流程"
+   ]
+  },
+  "sha": "07adf94904e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8592470953e4": {
+  "identity": {
+   "one_liner": "Delphi 下的 Windows ESE (Jet Blue) 数据库封装库，含 API 与对象层。",
+   "review": "这是一个面向 Delphi 开发者的 Microsoft 可扩展存储引擎（ESE/esent.dll）支持库，提供常量、原始 API 声明和面向对象三层封装（实例→会话→数据库→表→列/索引）。对象层支持事务、光标导航、Seek/范围过滤、DDL 操作（DbCreate/DbUpdate 等待变更应用）与表连接。依赖系统自带 esent.dll，无需分发额外文件；要求 Delphi 2009+（Unicode 字符串、泛型），支持 Win32/Win64。限制包括：实例 Open 不暴露系统/日志路径等参数设置，文本列最长 255 字节，对象需按创建逆序释放且实例须存活于所有会话。",
+   "highlights": [
+    "三层结构：MSJet.Consts 常量、MSJet.API 原始 esent.dll 函数声明与 JetError、MSJet 面向对象层（TMSJetInstance→Session→Database→Table→Column/Index/Join）",
+    "支持事务（BeginTransaction/Commit/Rollback）、光标导航与过滤移动、Seek 键定位与范围设置、书签、同步连接子光标（Join）",
+    "元对象列表通过 ItemState 跟踪待定变更并以 Apply 应用，Table 提供 DbCreate/DbUpdate/DbDelete/DbRename 等 DDL 操作，含 ReadTableList 读取系统目录与 Defragment 碎片整理"
+   ],
+   "use_cases": [
+    "在 Delphi 2009+ 应用中直接使用 Windows 自带的 esent.dll 嵌入式存储，无需分发数据库文件或额外库",
+    "需要本地嵌入式键/表存储并进行事务写入、索引 Seek 与表连接的 Win32/Win64 桌面或服务程序",
+    "维护已有 .edb 数据库文件：打开表列表、增删改记录、修改列/索引模式及执行碎片整理"
+   ]
+  },
+  "sha": "8592470953e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec5800b48249": {
+  "identity": {
+   "one_liner": "Rust 编写的 PostgreSQL 数据库审计追踪引擎，通过 SQL 注释附加 actor 与触发器捕获变更。",
+   "review": "Auditstream 是面向 PostgreSQL 的审计追踪引擎：应用代码不直接写审计行，适配器以 SQL 注释把 actor 附加到查询，生成的触发器将变更写入 auditstream.changes 表，CLI 负责读取和导出历史。无守护进程，适合需要在数据库层记录变更历史的团队；仅支持 PostgreSQL 15–19，Aurora DSQL 因无触发器不可用。",
+   "highlights": [
+    "无守护进程设计，触发器在写入事务内捕获变更到 auditstream.changes；CLI 提供 init、verify、export、history 等命令",
+    "支持多种 actor 传输方式：SQL 注释、set_config，提供 TypeScript（Node/Prisma/Drizzle）、Python（psycopg/SQLAlchemy/Flask）SDK 及纯 SQL 接入",
+    "发布产物附 SLSA 构建证明，CI 启用 cargo-deny、CodeQL、zizmor；历史表按月分区，verify --fix 可处理分区缺失"
+   ],
+   "use_cases": [
+    "需要记录数据库变更的执行者（人工或委托 AI 代理）及变更内容以用于合规留痕的 PostgreSQL 应用",
+    "通过 PgBouncer 等连接池使用数据库、需在连接池场景下正确标识 actor 的服务",
+    "通过 CLI 导出 JSON Lines 历史或将审计数据接入下游分析流程"
+   ]
+  },
+  "sha": "ec5800b48249",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edc72ba2d630": {
+  "identity": {
+   "one_liner": "跨平台 CLI 与 Agent Skill，供 AI 代理通过本地 Shell 调用 OpenAI Skydive 桌面任务。",
+   "review": "这是一个供 Codex、Claude Code、Antigravity 等 AI 代理调用的命令行工具，向 ChatGPT 桌面应用中的 OpenAI Skydive 提交桌面任务，并以只读方式打开本地 SQLite 结果库匹配返回 JSON 回复。支持 macOS 14+（Universal）与 Windows 10 22H2+ x64，可通过 npm、uv、cargo、brew 安装，也可让代理根据一句话提示安装。项目为独立项目，与 OpenAI 无关联，采用 MIT 许可证。Windows 仅支持文本回复，不支持 Linux、WSL 与原生 Windows ARM。匹配依赖未公开的客户端格式，可能随版本变化。",
+   "highlights": [
+    "提供 status/run/send/prepare/wait/result 等子命令，run 最长约 90 秒等待匹配回复，输出含 state 与 request_matched 的 JSON",
+    "macOS 上可使用 frame 命令对指定 bundle ID 应用生成 PNG 桌面快照；Windows 仅支持文本回复",
+    "以只读方式打开 Skydive schema 4 数据库，通过任务 ID、请求摘要与随机结束标记匹配回复，无法匹配时 fail closed"
+   ],
+   "use_cases": [
+    "让具备本地 Shell 访问权限的 AI 代理提交并读取 Skydive 桌面任务的文本结果",
+    "在 macOS 上对桌面操作过程进行 PNG 快照以便视觉核对",
+    "在 Windows 自动提交受限（access_denied）时，通过 prepare/wait 流程手动提交请求并等待结果记录"
+   ]
+  },
+  "sha": "edc72ba2d630",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89aa744123ea": {
+  "identity": {
+   "one_liner": "单节点多模型数据库，将文档、向量、图与二进制文件存为一条原子记录",
+   "review": "4allDB 是用 Rust 编写的单节点数据库服务器，面向构建 RAG、GraphRAG、agent 记忆和可审计知识系统的开发者。每条记录由 JSON 文档、语义向量、属性图和可选二进制文件四部分组成，通过 4QL 语言经 TCP 或 HTTP 查询，内置离线 CPU 嵌入模型。版本 0.5.1 为单节点，无复制、分片、静态加密和多语句事务。AGPL-3.0 许可，支持 Linux x86_64 与 aarch64。",
+   "highlights": [
+    "每条记录以原子方式提交 JSON 文档、向量、属性图和二进制文件四部分",
+    "内置多语言嵌入模型在 CPU 上离线运行，向量携带模型版本并支持 REINDEX 迁移",
+    "4QL 单语言组合结构过滤、NOTE NEAR 混合检索、GRAPH MATCH 遍历与二进制条件"
+   ],
+   "use_cases": [
+    "构建需要混合检索、图关系与源文件引用的 RAG/GraphRAG 应用",
+    "需要确定性 JSON API、幂等摄取和可取消查询的 agent 与自动化开发",
+    "本地 PDF、Markdown 与二进制文件的全文可检索知识库管理"
+   ]
+  },
+  "sha": "89aa744123ea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e28939aacb04": {
+  "identity": {
+   "one_liner": "阿拉伯语/英语双语的多行业 B2B CRM 系统",
+   "review": "这是一个面向 B2B 销售与运营团队的双语（阿拉伯语 RTL / 英语 LTR）CRM，用于管理公司、联系人、商机、活动跟进及表格数据导入。前端为 React 19 + Vite，数据经带 Firebase ID 令牌校验的服务端 PostgreSQL API 读写，浏览器不直连数据库；SQL 全参数化并通过白名单解析表列名。需自备 PostgreSQL、Firebase 项目及 Node 20+ 环境。",
+   "highlights": [
+    "支持 CSV、多工作表 XLSX 及经服务端代理的公开 Google Sheets 导入，含映射模板、去重处理、错误报告与撤销",
+    "阿拉伯语感知搜索：归一化 alef 变体、taa marbuta、yaa、变音符号、tatweel 及阿拉伯-印度数字",
+    "提供 Express 与 Vercel Serverless 两种运行适配器，API 含速率限制、审计记录及 /api/v1/openapi.json 契约"
+   ],
+   "use_cases": [
+    "需要阿拉伯语 RTL 界面与阿语归一化搜索的 B2B 客户与商机管理",
+    "通过电子表格批量导入公司/联系人并处理重复数据",
+    "搭建包含竞争对手目录、社媒内容规划与 AI 助手工作流的 CRM 平台"
+   ]
+  },
+  "sha": "e28939aacb04",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f3613f63dec9": {
+  "identity": {
+   "one_liner": "以六种语言重新实现芋道管理后台后端的多语言项目，沿用芋道前端管理端。",
+   "review": "该项目用 Rust、Go、Node.js、Python、.NET、PHP 在仓库根下六个独立目录实现芋道（yudao-boot-mini）的系统功能与基础设施模块，各目录自行管理依赖、构建与发布，可独立运行。接口契约沿用 Java 版指定 commit，已实现功能附单元测试与 HTTP E2E。工作流程、支付等业务模块不在范围内，仅 Java 版提供。",
+   "highlights": [
+    "提供 Rust、Go、Node.js、Python、.NET、PHP 六种后端实现，数据库默认使用 MySQL，Rust 另支持 PostgreSQL",
+    "已实现登录认证、用户/角色/菜单/部门管理、多租户、代码生成、文件服务、WebSocket 与 SSE 等系统功能与基础设施模块",
+    "权限认证使用 Token 与 Redis，支持 SSO 单点登录与按钮级权限控制，采用 MIT 协议开源"
+   ],
+   "use_cases": [
+    "需要以非 Java 语言技术栈对接芋道管理端（Vue2/Vue3、uni-app）的后端开发",
+    "需要系统管理与多租户基础设施、并按各语言社区惯例组织代码的项目",
+    "作为参照芋道 Java 版接口契约进行二次开发或迁移的起点"
+   ]
+  },
+  "sha": "f3613f63dec9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

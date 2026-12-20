@@ -43347,5 +43347,1182 @@
    ]
   ],
   "at": "2026-12-04"
+ },
+ "45bf4eea7b8f+2": {
+  "fn": "muchuanhung/dawnline",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "曉行 Dawnline：出發前，先看清每一段路"
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    8,
+    4,
+    8,
+    [
+     "CI",
+     "Backend CI",
+     "Backend deploy",
+     "Backend monitor"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    17,
+    8,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     "今日判讀（桌機）與我的路線（手機 375 px）"
+    ]
+   ],
+   [
+    "equal",
+    18,
+    21,
+    18,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "路線偵察：公開路線與私人路線共用同一套畫面"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    27,
+    22,
+    27
+   ],
+   [
+    "replace",
+    27,
+    28,
+    27,
+    28,
+    [
+     "|頁面|說明|"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    29,
+    28,
+    29
+   ],
+   [
+    "replace",
+    29,
+    36,
+    29,
+    36,
+    [
+     "|`/` 首頁|精選公開路線的即時判定；已登入轉今日判讀|",
+     "|`/dashboard` 今日判讀|未登入也能看。目前路線的判定、示警時間軸、建議出發時段；登入後切換列是「我的路線」（收藏＋自己上傳），可拖曳排序並跨裝置同步|",
+     "|`/routes` 探索|公開路線清單（搜尋、類型、收藏篩選）＋路線偵察：CCTV／雷達回放、4 色路況條、高程圖、途中模式（GPS 換算里程，只判讀前方）|",
+     "|`/routes/private` 我的路線|上傳私人 GPX（進度條、每人 10 條）、改名、刪除；詳情與公開路線同一套偵察畫面|",
+     "|`/profile` 個人資料|頭像上傳、登出|",
+     "|管理員|在探索頁上傳、覆寫、下架公開路線|",
+     "|PWA|可安裝到主畫面；看過的路線離線也打得開，過期的「安全」自動降為未判定|"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    43,
+    36,
+    43
+   ],
+   [
+    "replace",
+    43,
+    50,
+    43,
+    44,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    52,
+    44,
+    46
+   ],
+   [
+    "replace",
+    52,
+    53,
+    46,
+    47,
+    [
+     "完整說明見 雲端系統架構。"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    47,
+    48
+   ],
+   [
+    "replace",
+    54,
+    55,
+    48,
+    49,
+    [
+     "|範疇|實際使用|為什麼|"
+    ]
+   ],
+   [
+    "equal",
+    55,
+    56,
+    49,
+    50
+   ],
+   [
+    "replace",
+    56,
+    66,
+    50,
+    60,
+    [
+     "|前端|Next.js 16（App Router、Server Components、Route Handlers）、React 19、TypeScript、Tailwind CSS v4、shadcn/ui、framer-motion|判讀在伺服器算好再送 HTML，手機不必等第二次請求|",
+     "|後端|FastAPI、SQLAlchemy 2、Alembic、MySQL 8.4|使用者資料需要權限、配額與外鍵|",
+     "|認證|Firebase Authentication；Next.js 與 FastAPI 各換一份 HttpOnly session|不重寫登入，後端只驗 ID token|",
+     "|儲存|S3（GPX、頭像、每日 DB 備份）、Firestore（判讀輸入、CCTV 清單）|原始 GPX 保留可重算；短命的外部資料放無伺服器資料庫|",
+     "|排程|Inngest（判讀輸入每 10 分鐘、CCTV 每日）|TDX 限流嚴，統一由排程抓|",
+     "|雲端|Vercel（東京）＋ AWS EC2 東京、ECR、SSM、S3|單機＋容器，不用 ALB、RDS（成本）|",
+     "|部署|GitHub Actions：OIDC → ECR → SSM，健康檢查失敗自動回滾|沒有長期金鑰，部署不經過 SSH|",
+     "|外部資料|氣象署 F-D0047 鄉鎮預報、O-A0002-001 雨量站、F-B0046-001 雷達降雨預報；TDX 路況事件、CCTV|—|",
+     "|地理運算|內建台灣鄉鎮 TopoJSON point-in-polygon、polyline 垂足投影|不依賴付費地圖 API|",
+     "|測試|Playwright（unit＋E2E 桌機／手機）、pytest、ruff；CI 另跑真實 MySQL|—|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    69,
+    60,
+    63
+   ],
+   [
+    "replace",
+    69,
+    70,
+    63,
+    64,
+    [
+     "|文件|內容|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    71,
+    64,
+    65
+   ],
+   [
+    "replace",
+    71,
+    82,
+    65,
+    76,
+    [
+     "|資料表關係（ERD）|8 張表、外鍵、索引、設計決定|",
+     "|雲端系統架構|每條連線的協定與認證、Security Group、部署與監控、技術選擇理由|",
+     "|前端架構與狀態|組件樹、狀態放在哪裡、Context 與 Custom Hooks 的用法|",
+     "|資料管線（ETL／ELT）|判讀輸入、CCTV、雷達、GPX、備份五條管線|",
+     "|技術重點|離線 PWA 與「安全會過期」、地理運算、凍結前 review|",
+     "|RWD|斷點規則、各頁在 375／768／1024／1440 的截圖|",
+     "|Lighthouse 檢查|效能、無障礙分數，已修正項目與手機版探索頁的已知限制|",
+     "|Demo 腳本|期末報告的 Demo 流程、彩排清單與出狀況備案|",
+     "|資料庫索引調校|6 萬條路線假資料下的 EXPLAIN 前後對照|",
+     "|AWS 部署紀錄|EC2、Nginx、MySQL、S3、IAM、備份的重建步驟|",
+     "|降雨信心規則|降雨機率高但雨勢小時的降級規則與門檻依據|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    89,
+    76,
+    83
+   ],
+   [
+    "replace",
+    89,
+    104,
+    83,
+    84,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    125,
+    84,
+    105
+   ],
+   [
+    "replace",
+    125,
+    144,
+    105,
+    106,
+    [
+     "…（19 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    157,
+    106,
+    119
+   ],
+   [
+    "replace",
+    157,
+    158,
+    119,
+    120,
+    [
+     "詳見 `backend/README.md`。"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    165,
+    120,
+    127
+   ],
+   [
+    "replace",
+    165,
+    172,
+    127,
+    128,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    178,
+    128,
+    134
+   ],
+   [
+    "replace",
+    178,
+    179,
+    134,
+    135,
+    [
+     "主要使用 Claude Code 協作開發，規則寫在 `AGENTS.md`：判讀規則必須是純函式並有測試、測試沒過不准改測試硬湊、一律開 draft PR 由本人審查合併。`.githooks/` 擋下錯誤的 commit 身分與 AI 署名。"
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    135,
+    138
+   ],
+   [
+    "replace",
+    182,
+    183,
+    138,
+    139,
+    [
+     "|開發人員|負責範圍|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    184,
+    139,
+    140
+   ],
+   [
+    "replace",
+    184,
+    185,
+    140,
+    141,
+    [
+     "|MuChuan Hung（@muchuanhung）|產品、全端開發、雲端部署|"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "3de123096da4+2": {
+  "fn": "847850277/shrimp-memory",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "delete",
+    0,
+    2,
+    0,
+    0
+   ],
+   [
+    "equal",
+    2,
+    8,
+    0,
+    6
+   ],
+   [
+    "replace",
+    8,
+    12,
+    6,
+    10,
+    [
+     "Rust",
+     "MCP",
+     "Storage",
+     "License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    13,
+    10,
+    11
+   ],
+   [
+    "replace",
+    13,
+    14,
+    11,
+    12,
+    [
+     "**简体中文** | English"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    15,
+    12,
+    13
+   ],
+   [
+    "replace",
+    15,
+    25,
+    13,
+    19,
+    [
+     "为什么做 Shrimp Memory ·",
+     "核心架构 ·",
+     "30 秒启动 ·",
+     "记忆控制台 ·",
+     "MCP 与自动采集 ·",
+     "模型后端"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    36,
+    19,
+    30
+   ],
+   [
+    "delete",
+    36,
+    40,
+    30,
+    30
+   ],
+   [
+    "equal",
+    40,
+    46,
+    30,
+    36
+   ],
+   [
+    "replace",
+    46,
+    53,
+    36,
+    37,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    57,
+    37,
+    41
+   ],
+   [
+    "replace",
+    57,
+    58,
+    41,
+    42,
+    [
+     "**v1.0.0 的两条独立流水线**：第一条只从 runs + tags 提炼完整 `PromptMemory`，通过 `create` 新建、`merge` 追加证据、`update_memory` 沿用 ID 原地融合更新。`revision_no` 用于乐观锁，`metadata.history` 最多保留 20 份完整旧快照，默认召回使用当前正文。第二条由独立 Topic Worker 提示词 对未归类的完整卡片提炼少量稳定的高层业务域，不修改正文、`updated_at` 或 `revision_no`。"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    61,
+    42,
+    45
+   ],
+   [
+    "replace",
+    61,
+    62,
+    45,
+    46,
+    [
+     "Topic 层由两个独立 Worker 持续维护：Worker 1 使用 初始归类提示词，默认每 30 秒仅处理 `topic_id IS NULL` 的活跃卡片。Worker 2 使用 二次提炼提示词，默认每 120 秒按项目公平轮询，将已有提炼 Topic 与新增 Topic 及其全部活跃卡片共同审视；产物仍是普通 Topic。`PROMPT_MEMORY_TOPIC_CONSOLIDATE_JOB_ENABLED=true`、`PROMPT_MEMORY_TOPIC_CONSOLIDATE_JOB_INTERVAL_SECONDS=120`、`PROMPT_MEMORY_TOPIC_CONSOLIDATE_JOB_MIN_TOPICS=2` 独立控制二次提炼。少于最小话题数或状态指纹未变时不调用 LLM；no-op 也把审视指纹存入 `memory_topics.metadata`，重启后仍可跳过。新增话题、卡片或归属变化会自动触发下一轮。"
+    ]
+   ],
+   [
+    "equal",
+    62,
+    65,
+    46,
+    49
+   ],
+   [
+    "replace",
+    65,
+    70,
+    49,
+    54,
+    [
+     "|资产层级|保存的内容|解决什么问题|",
+     "|---|---|---|",
+     "|**Topic 话题**|项目内按 `topic_key` 标识的模块、架构或长期议题|避免零散记忆无处归档，支持跨话题合并与归档追溯|",
+     "|**Memory 完整卡片**|独立完整正文、rationale/remark/scope_key、revision_no 与 updated_at|沿用 ID 原地更新，保存有限审计历史|",
+     "|**Source Runs 证据链**|支撑知识点的原始请求、响应、一句话摘要、结果与标签（多对多关联）|每条抽象结论都能一键钻取回真实代码现场与完整对话|"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    75,
+    54,
+    59
+   ],
+   [
+    "delete",
+    75,
+    77,
+    59,
+    59
+   ],
+   [
+    "equal",
+    77,
+    81,
+    59,
+    63
+   ],
+   [
+    "replace",
+    81,
+    88,
+    63,
+    70,
+    [
+     "|JSON 接口|用途|",
+     "|---|---|",
+     "|`GET /api/v1/projects`|各项目的激活话题数、激活记忆数、总运行数与待提取运行数|",
+     "|`GET /api/v1/projects/{project}/tree?include_inactive=true&q=...`|完整项目话题和记忆卡片，支持当前正文搜索|",
+     "|`GET /api/v1/runs/{run_id}`|查看单条原始请求、响应、摘要与标签|",
+     "|`POST /api/v1/memories/{memory_id}/curate`|校准单条记忆（状态、备注、迁移话题）|",
+     "|`POST /api/v1/topics/merge`|合并同项目多个话题及其全部关联记忆，归档来源并保留原因|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    91,
+    70,
+    73
+   ],
+   [
+    "delete",
+    91,
+    93,
+    73,
+    73
+   ],
+   [
+    "equal",
+    93,
+    115,
+    73,
+    95
+   ],
+   [
+    "replace",
+    115,
+    116,
+    95,
+    96,
+    [
+     "需要多台设备共享同一份工程记忆树时，使用根目录 compose.yaml 一键拉起 MySQL 8.4 + Rust 服务（需 Docker Compose v2.23.1+）："
+    ]
+   ],
+   [
+    "equal",
+    116,
+    128,
+    96,
+    108
+   ],
+   [
+    "replace",
+    128,
+    129,
+    108,
+    109,
+    [
+     " 随后各设备的 MCP 客户端统一指向 `http://127.0.0.1:7879/mcp` 即可。"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    145,
+    109,
+    125
+   ],
+   [
+    "replace",
+    145,
+    146,
+    125,
+    126,
+    [
+     "- MySQL 启动和手动建表共用编译进服务的 docs/schema.mysql.sql。启动时先检查 7 张业务表。表已齐全时只读查询表名，不执行 DDL。缺表时，服务在独立连接上加锁并复查，只对仍缺失的表执行 `CREATE TABLE IF NOT EXISTS`。仅在需要建表时，服务账号才需要 `CREATE` 权限，无需 `ALTER` 权限。"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    150,
+    126,
+    130
+   ],
+   [
+    "replace",
+    150,
+    151,
+    130,
+    131,
+    [
+     "- SQLite 启动时执行 schema.sql，用 `CREATE TABLE IF NOT EXISTS` 和 `CREATE [UNIQUE] INDEX IF NOT EXISTS` 创建缺失的表和索引。"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    162,
+    131,
+    142
+   ],
+   [
+    "delete",
+    162,
+    164,
+    142,
+    142
+   ],
+   [
+    "equal",
+    164,
+    180,
+    142,
+    158
+   ],
+   [
+    "replace",
+    180,
+    188,
+    158,
+    166,
+    [
+     "|供应商 / 引擎|`OPENAI_BASE_URL`|`OPENAI_MODEL` 示例|说明|",
+     "|---|---|---|---|",
+     "|**DeepSeek 官方**|`https://api.deepseek.com/chat/completions`|`deepseek-flash`|DeepSeek Docs|",
+     "|**OpenAI**|`https://api.openai.com/v1`（默认）|`gpt-4o-mini`|OpenAI Docs|",
+     "|**OpenRouter**|`https://openrouter.ai/api/v1`|`openai/gpt-4o-mini`|OpenRouter Docs|",
+     "|**硅基流动**|`https://api.siliconflow.cn/v1`|平台对话模型 ID|SiliconFlow Docs|",
+     "|**本地 Ollama**|`http://127.0.0.1:11434/v1`|`llama3.2` 等本地模型|`OPENAI_API_KEY=` 可留空；Docker 内用 `host.docker.internal`|",
+     "|**本地 vLLM**|`http://127.0.0.1:8000/v1`|vLLM 服务模型名|`OPENAI_API_KEY=` 可留空|"
+    ]
+   ],
+   [
+    "equal",
+    188,
+    191,
+    166,
+    169
+   ],
+   [
+    "replace",
+    191,
+    192,
+    169,
+    170,
+    [
+     "记忆提炼和融合共用所选 provider 的现有 `*_MAX_TOKENS` 配置，默认输出预算为 32768，不另设记忆专用配置。已有 `.env` 的显式值仍优先，升级时请同步调整原来的 8192。每轮最多可选择本批全部有效来源，先核对同一具体中心点再归纳；不要求逐句引文。来源编号、项目边界与正文预算由程序检查，完整流程见 MEMORY_PROTOCOL。输出截断会记录 `finish_reason` 和可用的 token 用量，在原有重试中处理，未完成结果不会入库。"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    193,
+    170,
+    171
+   ],
+   [
+    "replace",
+    193,
+    195,
+    171,
+    172,
+    [
+     " 展开查看：Vertex AI（DeepSeek MaaS / Gemini）与 AI Ping 后端配置 "
+    ]
+   ],
+   [
+    "equal",
+    195,
+    204,
+    172,
+    181
+   ],
+   [
+    "replace",
+    204,
+    209,
+    181,
+    182,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    219,
+    182,
+    192
+   ],
+   [
+    "replace",
+    219,
+    223,
+    192,
+    193,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    223,
+    224,
+    193,
+    194
+   ],
+   [
+    "delete",
+    224,
+    228,
+    194,
+    194
+   ],
+   [
+    "equal",
+    228,
+    233,
+    194,
+    199
+   ],
+   [
+    "replace",
+    233,
+    234,
+    199,
+    200,
+    [
+     "服务实现标准 Streamable HTTP MCP，支持 `initialize` / `ping` / `resources/list` / `resources/read`（`memory://protocol`）/ `tools/list` / `tools/call`，并在握手 `initialize.instructions` 中自动下发完整 MEMORY_PROTOCOL.md。"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    200,
+    201
+   ],
+   [
+    "replace",
+    235,
+    246,
+    201,
+    212,
+    [
+     "|工具名|作用|",
+     "|---|---|",
+     "|`memory_record_prompt_run`|记录一轮真实交互（同步落库，后台异步补写摘要与标签）|",
+     "|`memory_get_current_project_context`|汇总当前项目活跃记忆、近期运行与高频标签|",
+     "|`memory_find_similar_work`|按 `query` 召回记忆与相似历史 run；**省略 `project` 即跨全部项目全历史检索**|",
+     "|`memory_get_topic_knowledge`|浏览话题与完整知识卡片，支持按 `topic_id` / `topic_key` 下钻，**`project` 可选**|",
+     "|`memory_summarize_project_activity`|按主题簇与类型压缩输出近期项目活动摘要|",
+     "|`memory_get_ingest_health`|检查近期 run 的摄入完整性、摘要/标签覆盖率与记忆绑定率|",
+     "|`memory_list_project_prompt_runs` / `memory_get_prompt_run_detail`|分页列出流水；按 run ID 查看完整已存储请求/回复、metadata、工具调用与耗时详情|",
+     "|`memory_tag_prompt_run` / `memory_list_prompt_run_tags`|人工校准、查询或覆写结构化标签|",
+     "|`memory_curate_prompt_memory` / `memory_merge_topics`|校准单条记忆生命周期与合并话题（受 `ADMIN_TOKEN` 保护）|"
+    ]
+   ],
+   [
+    "equal",
+    246,
+    264,
+    212,
+    230
+   ],
+   [
+    "replace",
+    264,
+    268,
+    230,
+    231,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    276,
+    231,
+    239
+   ],
+   [
+    "replace",
+    276,
+    284,
+    239,
+    240,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    284,
+    288,
+    240,
+    244
+   ],
+   [
+    "replace",
+    288,
+    290,
+    244,
+    245,
+    [
+     " 展开查看：Hook 采集细节、耗时精度与后台任务机制 "
+    ]
+   ],
+   [
+    "equal",
+    290,
+    295,
+    245,
+    250
+   ],
+   [
+    "replace",
+    295,
+    296,
+    250,
+    251,
+    [
+     "- **提示词热定制**：摘要分类提示词位于 prompts/prompt_run_digest.md，记忆提取与去重提示词位于 prompts/prompt_memory_extract.md 与 prompts/prompt_memory_dedup.md，调整标准无需改 Rust 代码。"
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    251,
+    252
+   ],
+   [
+    "replace",
+    297,
+    304,
+    252,
+    255,
+    [
+     " - `PROMPT_RUN_DIGEST_JOB_*`：定期扫描漏打标的 `prompt_runs` 并通过租约与重试状态机补齐。",
+     " - `PROMPT_MEMORY_EXTRACT_JOB_*`：默认每 10 分钟轮转扫描已达归纳门槛（默认 ≥ 3 条未绑定且已打标 run）的项目；开启 `PROMPT_MEMORY_EXTRACT_JOB_FULL_SWEEP=true` 可连续追平历史存量，扫空后零 LLM 调用。",
+     " - `PROMPT_RUN_LOG_MODE`：`compact`（默认常态精简日志）或 `full`（临时排查打印完整 payload）。"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    311,
+    255,
+    262
+   ],
+   [
+    "replace",
+    311,
+    317,
+    262,
+    263,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    317,
+    321,
+    263,
+    267
+   ],
+   [
+    "replace",
+    321,
+    322,
+    267,
+    268,
+    [
+     "本项目基于 MIT License 开源。"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "08aa987d3cad+2": {
+  "fn": "thibthib18/mongo-nvim",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    4,
+    3,
+    4,
+    [
+     " mongo-nvim thumbnail "
+    ]
+   ],
+   [
+    "equal",
+    4,
+    7,
+    4,
+    7
+   ],
+   [
+    "replace",
+    7,
+    8,
+    7,
+    8,
+    [
+     "mongonvim_compressed"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    18,
+    8,
+    18
+   ],
+   [
+    "replace",
+    18,
+    20,
+    18,
+    20,
+    [
+     "- telescope.nvim",
+     "- lua-mongo"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     "Note: instructions to install `lua-mongo` here."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    38,
+    22,
+    38
+   ],
+   [
+    "replace",
+    38,
+    39,
+    38,
+    39,
+    [
+     "## ⚙️ Setup"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    45,
+    39,
+    45
+   ],
+   [
+    "replace",
+    45,
+    51,
+    45,
+    46,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    51,
+    58,
+    46,
+    53
+   ],
+   [
+    "replace",
+    58,
+    66,
+    53,
+    54,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    54,
+    55
+   ],
+   [
+    "replace",
+    67,
+    68,
+    55,
+    56,
+    [
+     "Note: instructions to install `lua-mongo` here."
+    ]
+   ],
+   [
+    "equal",
+    68,
+    69,
+    56,
+    57
+   ],
+   [
+    "replace",
+    69,
+    70,
+    57,
+    58,
+    [
+     "## ⚙️ Config"
+    ]
+   ],
+   [
+    "equal",
+    70,
+    96,
+    58,
+    84
+   ],
+   [
+    "replace",
+    96,
+    104,
+    84,
+    85,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    118,
+    85,
+    99
+   ],
+   [
+    "replace",
+    118,
+    122,
+    99,
+    100,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    129,
+    100,
+    107
+   ],
+   [
+    "delete",
+    129,
+    130,
+    107,
+    107
+   ],
+   [
+    "equal",
+    130,
+    131,
+    107,
+    108
+   ],
+   [
+    "replace",
+    131,
+    138,
+    108,
+    109,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    160,
+    109,
+    131
+   ],
+   [
+    "replace",
+    160,
+    164,
+    131,
+    132,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    164,
+    166,
+    132,
+    134
+   ],
+   [
+    "replace",
+    166,
+    167,
+    134,
+    135,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
  }
 }

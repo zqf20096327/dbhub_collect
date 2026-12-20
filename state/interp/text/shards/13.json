@@ -4088,5 +4088,267 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "99fa1eba4c5d": {
+  "identity": {
+   "one_liner": "对 MyBatis-Plus 的多表查询扩展，以 Wrapper 风格实现连表操作",
+   "review": "该库为 MyBatis-Plus 提供多表查询扩展，通过 mapper 继承 MPJBaseMapper 并使用 MPJLambdaWrapper 以 Lambda 形式编写 left join 等连表查询。安装方式为引入 mybatis-plus-join-boot-starter 依赖，需按版本对应关系与 MyBatis-Plus 版本匹配，如 1.5.11 对应 MyBatis-Plus 3.5.17+。",
+   "highlights": [
+    "提供 MPJLambdaWrapper，以 Lambda 形式编写连表查询并生成对应 SQL",
+    "mapper 继承 MPJBaseMapper 即可启用连表操作",
+    "通过 Maven/Gradle 引入 boot-starter 依赖安装"
+   ],
+   "use_cases": [
+    "使用 MyBatis-Plus 且需要以 Wrapper/Lambda 风格编写 left join、right join 查询的 Java 项目",
+    "希望避免手写连表 SQL 的 MyBatis-Plus 开发场景"
+   ]
+  },
+  "sha": "99fa1eba4c5d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a72e251c90c8": {
+  "identity": {
+   "one_liner": "开源数据处理管道，将美国能源数据整合为统一分析资源",
+   "review": "PUDL 是一个开源 ETL 管道，处理美国政府机构发布的数据（如 EIA 860/923、EPA CEMS、FERC Form 1 等），清洗整合后写入 Parquet、DuckDB（SQLite 输出 2027 年起停止生成）。面向无力承担商业数据服务的研究者、活动者、记者、政策制定者和小企业。原始输入在 Zenodo 归档并分配 DOI，输出表含元数据以便复现。",
+   "highlights": [
+    "处理 EIA、EPA、FERC、PHMSA、USDA 等机构的多项数据源，原始输入在 Zenodo 归档并获得版本化 DOI",
+    "输出为 Apache Parquet 文件加 JSON 元数据，并打包为单一 DuckDB 数据库，输出包含数百张表",
+    "产出数据由自动构建过程每晚更新并定期归档，用户无需安装运行管道即可访问"
+   ],
+   "use_cases": [
+    "需要程序化访问美国能源与电力数据的分析工作",
+    "获取经清洗整合的电力排放监测（CEMS）与 FERC 财务报表数据",
+    "在不运行数据处理管道的情况下通过归档输出直接使用数据"
+   ]
+  },
+  "sha": "a72e251c90c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c942beb3b5f6": {
+  "identity": {
+   "one_liner": "自托管任务与缺陷跟踪系统，基于 ASP.NET Core MVC 和 SQL Server 构建，Docker 部署。",
+   "review": "Taskist 是一个采用 MIT 许可、可自行托管的任务、变更请求与缺陷跟踪系统，面向软件团队。它提供 backlog、看板、发布版本、内置 Wiki，并支持 GitHub/GitLab 分支与合并请求集成、导入 Jira 等工具数据。部署依赖 Docker Compose 与 SQL Server，默认示例栈为 HTTP，暴露前需配置 TLS，并须在首次登录后修改种子管理员密码。",
+   "highlights": [
+    "提供 backlog、看板与时间线视图，支持按项目格式自动生成发布版本号及关闭检查清单",
+    "集成 GitHub 与 GitLab（云或自托管），支持从任务创建分支与合并请求、webhook 联动任务状态及双向 issue 同步",
+    "支持 OpenID Connect 单点登录、认证器两步验证，并可从 Jira、Redmine、Azure DevOps、Trello 或 CSV/Excel 导入数据"
+   ],
+   "use_cases": [
+    "团队需要将任务、缺陷与代码审查数据保存在自有 SQL Server 中的自托管场景",
+    "从 Jira、Redmine、Azure DevOps 等现有工具迁移工作项数据的场景",
+    "使用 GitHub 或 GitLab 并希望任务与合并请求状态联动的开发流程"
+   ]
+  },
+  "sha": "c942beb3b5f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3812a3da1dda": {
+  "identity": {
+   "one_liner": "面向 iOS/macOS 的 Swift AI agent SDK，经 ChatGPT 账号登录调用模型",
+   "review": "CodexKit 是一个原生 Swift agent SDK，用于在 iOS 17+/macOS 14+ 应用中构建 AI 功能：用户通过自己的 ChatGPT 账号登录，应用无需管理 API key。SDK 在应用内运行编排逻辑，支持流式输出、应用自定义工具及审批、结构化输出、图像输入与生成，并提供 SQLite（GRDB）或 Realm 两种持久化适配器保存会话。要求 Swift 6.1+/Xcode 16.3+，核心运行不依赖 Node 后端；需网络访问 Codex 服务，功能与用量受用户账号限制。",
+   "highlights": [
+    "提供 ChatGPT 登录（设备码与浏览器流程，macOS 可复用本地 Codex 会话），无需 API key",
+    "支持流式响应、结构化输出、应用自定义工具及审批控制、图像输入/生成/编辑",
+    "提供 SQLite（GRDB）或 Realm 持久化适配器，保存会话、恢复线程并进行上下文压缩"
+   ],
+   "use_cases": [
+    "在 SwiftUI 应用中集成基于用户 ChatGPT 账号的流式对话功能",
+    "构建可读取应用数据或执行授权操作、带审批流程的 agent 工具",
+    "跨应用启动保存和恢复会话，配合本地记忆实现上下文延续"
+   ]
+  },
+  "sha": "3812a3da1dda",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d0f8941f3fe": {
+  "identity": {
+   "one_liner": "基于 MCP 协议的 AI 研发记忆服务，用代码锚点绑定笔记与源码实现跨会话记忆",
+   "review": "该项目为 Claude Code、Codex、Cursor 等多工具协同开发提供记忆与上下文管理服务。项目规范经 Git 版本化共享，排障与设计笔记存入 MCP 服务，每篇笔记绑定源码路径与方法名锚点，通过 BM25 与本地 BGE 向量混合检索读取，并经 CLI 巡检锚点漂移。服务端可用 Docker Compose 部署，含 MkDocs 知识站，采用 MIT 许可证。",
+   "highlights": [
+    "提供 MCP Streamable HTTP 服务，支持 Claude Code / Codex / Cursor 按需检索、读取、写入笔记，多仓库通过 repository 元数据逻辑隔离",
+    "笔记绑定 code_paths 与 code_symbols 代码锚点，CLI 提供 drift 命令离线巡检 CLEAN / MODIFIED_SAFE / DRIFTED 三级漂移状态",
+    "实现 SQLite FTS5 (BM25) + 本地 BGE 中文/英文向量混合检索，笔记按 draft / verified / stale / promoted 四态流转"
+   ],
+   "use_cases": [
+    "多微服务仓库团队共享同一记忆库，跨会话沉淀与复用排障经验和设计笔记",
+    "CI 或离线场景批量校验笔记中的代码锚点与 Playbook 契约是否随重构漂移",
+    "通过 MkDocs 知识站在浏览器端实时查阅团队 Markdown 笔记"
+   ]
+  },
+  "sha": "6d0f8941f3fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23e0dcc5e2ae": {
+  "identity": {
+   "one_liner": "Rust 编写的文档管理系统，兼容 paperless-ngx 的数据库、文件与 REST API",
+   "review": "PaperRust 是 paperless-ngx 3.4.2 的 Rust 重实现，提供文档扫描、OCR 识别、归档与全文检索，使用与原版相同的数据库、文件和 REST API，可作为单程序与 PostgreSQL 一起运行，无需 Python、Redis、Celery、Tika 或 Gotenberg。支持从 paperless-ngx 2.20/3.0–3.4.2 迁移。当前版本 0.1.4，README 建议先在数据副本上试用，迁移前需完整备份。",
+   "highlights": [
+    "单个进程（paperrust serve --worker）同时充当 Web 服务器、worker、调度器和消费文件夹，队列与缓存存于 PostgreSQL",
+    "支持从消费文件夹、上传、邮箱、扫描仪（AirScan/eSCL）和 REST API 添加文档，格式含 PDF、图像（含 HEIC、多页 TIFF）、Office 文件和邮件，用 Tesseract 做文本识别并生成 PDF/A",
+    "提供迁移命令 paperrust migrate --from（支持文件夹/数据库 URL/导出），带 --dry-run 检查、迁移前备份和比较报告，SQLite 与 MariaDB/MySQL 数据会复制进 PostgreSQL"
+   ],
+   "use_cases": [
+    "已使用 paperless-ngx、希望换用 Rust 实现并保留原有数据库、文件和客户端应用的用户",
+    "在 ARM 设备（如 Raspberry Pi 5）或 NAS 上以 Docker 运行文档归档服务",
+    "需要本地文档 OCR 归档、标签/自定义字段/全文检索，以及可选本地 AI（Ollama 或 OpenAI 兼容服务）的个人或小团队"
+   ]
+  },
+  "sha": "23e0dcc5e2ae",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ef27d843477": {
+  "identity": {
+   "one_liner": "类 htop/btop 的终端数据库监控 TUI，单静态二进制支持多种数据库引擎",
+   "review": "dbtop 是一个运行于 Linux 和 BSD 的终端数据库监控工具，以单一静态 Go 二进制（CGO_ENABLED=0，零运行时依赖）分发，内建原生驱动，支持 MySQL/MariaDB/Percona、PostgreSQL、SQLite、SQL Server、Oracle、ClickHouse 与 Redis/Valkey。程序自动检测本机运行的引擎并以标签页仪表盘展示，仅轮询当前活动标签。可通过 curl、apt/rpm/zypper/pacman/pkg 仓库安装，支持按 U 键自更新（含 SHA-256 校验）。",
+   "highlights": [
+    "单一静态二进制内建纯 Go 驱动，支持 9 种数据库引擎并可自动检测、按标签页懒连接",
+    "直接读取 Linux /proc 或 BSD sysctl/ps，将系统级 CPU/RAM/Swap/Load 与数据库进程自身资源并排显示",
+    "响应式 TUI：宽屏多窗格网格布局，窄于 80 列时切换为移动竖屏标签卡片布局，支持鼠标拖拽边框与独立滚动"
+   ],
+   "use_cases": [
+    "在 Linux/BSD 生产服务器上通过 SSH 查看数据库进程列表、QPS、慢查询、复制延迟等运行指标",
+    "同一主机运行多个数据库引擎时，用一个工具按标签页切换监控",
+    "通过移动端竖屏 SSH 客户端查看数据库状态，或用 SQLite 文件检查器追踪 .db/-wal 文件与占用进程"
+   ]
+  },
+  "sha": "0ef27d843477",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f7c3eea6117": {
+  "identity": {
+   "one_liner": "基于 Bacen 基础设施（DICT/SPI）模拟环境的 Pix 数字钱包",
+   "review": "pix_fake 是一个针对 Bacen 模拟基础设施构建的 Pix 数字钱包，包含 DICT 模拟、SPI 模拟、钱包本体和 Web 模拟器四个模块，采用 Go + gRPC + PostgreSQL 实现，消息遵循 ISO 20022 规范。面向需要开发 Pix 相关支付功能的开发者，可在本地 Docker 环境运行并配合 Grafana 观测。未实现 ICP-Brasil 证书、XML 签名和真实清算。",
+   "highlights": [
+    "钱包使用 Go + gRPC 实现，支持密钥、MED、QR 码、Pix Agendado、Cobrança、Saque/Troco 和 Automático（收付双方角色）",
+    "DICT 模拟实现 API v2.13.0（密钥、对账、MED），SPI 模拟处理 ISO 20022 报文（pacs.008/pacs.004/pacs.002 等）",
+    "通过 OpenTelemetry 收集追踪、指标和日志，提供 Grafana 仪表盘查看支付状态与延迟"
+   ],
+   "use_cases": [
+    "在无法接入真实 Pix 网络的环境下开发与测试 Pix 参与者应用",
+    "按 Bacen 文档的契约模拟支付结算流程，观察 ISO 20022 报文交互",
+    "通过模拟器驱动各种响应场景（成功、AC07、超时、429/503 等）进行端到端验证"
+   ]
+  },
+  "sha": "8f7c3eea6117",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ce4d6a46d1a": {
+  "identity": {
+   "one_liner": "AGPL-3.0 协议下开源的 CRM 核心版本，可自托管运行。",
+   "review": "AutomateNexus CRM Community 版是开源核心 CRM，设计为运行在用户自己的服务器与数据库上，提供联系人、商机管道、收件箱、邮件营销、表单、报价发票、工作流等功能。代码尚未公开，官方声明正在整理后发布首个版本；自托管安装指南将随首个版本一起提供。",
+   "highlights": [
+    "包含联系人/公司、商机管道、收件箱、呼叫与短信、邮件活动、日历预约、表单与网站、报价发票、工作流、报表、客户端门户等模块",
+    "提供 REST API、webhooks 与集成，数据以开放格式导出",
+    "技术栈为 TypeScript/React（Vite、Tailwind CSS、shadcn/ui）、自托管 Supabase（PostgreSQL、认证、文件存储、realtime、Deno 函数），通过 Docker Compose 部署"
+   ],
+   "use_cases": [
+    "希望将客户数据保存在自有数据库中运行 CRM 的团队",
+    "需要商机看板、报价发票、预约、工作流等销售流程管理的企业",
+    "愿意自行部署和维护（Docker Compose、Supabase、PostgreSQL）的技术团队"
+   ]
+  },
+  "sha": "3ce4d6a46d1a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "246a154cb0f5": {
+  "identity": {
+   "one_liner": "自托管网络配置备份与监控门户，含SNMP监控、DCIM机架图与FreeRADIUS AAA",
+   "review": "BdREN VAULT 是基于 Django、PostgreSQL 与 Netmiko 构建的自托管网络自动化与配置管理平台，面向网络运维团队。它通过 SSH 定时或按需备份多厂商设备配置并做逐行 diff，用只读 SNMPv2c 监控电源、CPU 与端口，绘制机架 U 位图，并集成 FreeRADIUS 独立响应设备登录。部署脚本支持 Ubuntu/Debian。README 标注测试规模基于生成数据。",
+   "highlights": [
+    "通过 SSH 对 Cisco、Huawei、Juniper、MikroTik、Fortinet 等十余厂商设备做定时与按需配置备份，保留各版本及 SHA-256 校验和，支持任意两版本逐行对比与 CSV/PDF 变更报告",
+    "以纯 Python 标准库实现只读 SNMPv2c 的 Get/GetNext/GetBulk，监控 PSU 状态、CPU 利用率、物理端口 Up/Down 与异常重启，不发送 SNMP SET",
+    "包含 FreeRADIUS AAA（用户访问级别与允许设备控制）、会话日志、机架正反面 U 位 DCIM 图与 PDF 导出，配置备份中对非管理员屏蔽密钥类字段"
+   ],
+   "use_cases": [
+    "需要对交换机、路由器、防火墙、OLT 进行集中配置备份与变更审计的网络团队",
+    "需要基于 FreeRADIUS 管理设备登录权限并留存会话命令记录的环境",
+    "需要记录机柜 U 位、资产与空间/电力预算的数据中心机架管理场景"
+   ]
+  },
+  "sha": "246a154cb0f5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "401a42c39164": {
+  "identity": {
+   "one_liner": "基于 NATS 在 Postgres 与边缘 SQLite/PGLITE/DuckDB 客户端间双向同步的本地优先引擎",
+   "review": "ZeBridge 是一个本地优先的双向同步引擎，用 Zig 编写，通过 NATS 在中心 PostgreSQL 与边缘端 SQLite、PGLITE、Postgres、DuckDB 之间同步数据。服务端包含桥接、变更准入、墓碑清理等组件，支持多租户隔离、离线写入队列和写序控制。后端只需实现登录并签发一次性邀请码，写入合法性由 Postgres 规则判定。提供 Docker Compose、Ansible 部署及 TypeScript、Python 客户端库。",
+   "highlights": [
+    "支持 PostgreSQL 与 SQLite/PGLITE/Postgres/DuckDB 边缘客户端间经 NATS 的双向同步",
+    "提供多租户隔离、离线 outbox 写入队列、last-writer-wins 冲突处理及写顺序控制（after/independent）",
+    "提供 Docker Compose 快速启动、Ansible 部署，以及 TypeScript 与 Python 客户端库"
+   ],
+   "use_cases": [
+    "边缘设备或浏览器应用需离线读写并在恢复联网后同步到中心 PostgreSQL",
+    "多租户应用需要按租户隔离数据副本",
+    "需要跨设备协作编辑同一记录并保留本地副本的应用"
+   ]
+  },
+  "sha": "401a42c39164",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af7d3d4e3c65": {
+  "identity": {
+   "one_liner": "为 Pulse 仪表盘提供 CSV 导出功能的异步 worker 服务",
+   "review": "这是一个面向 Pulse 仪表盘的 CSV 导出 worker 服务，基于 Python/FastAPI 与 PostgreSQL 构建。除导出外，README 还描述了审计数据接收机制：通过 config/audit.yaml 接收自动审计报告，按任务字符串和扫描器构建版本分组；缺失这两个字段或 task 字段被改写而无法与队列条目匹配的报告会被丢弃。部署采用 docker compose，配置从 .env 读取。",
+   "highlights": [
+    "提供 CSV 导出能力，作为 Pulse 仪表盘的 worker 服务运行",
+    "接收自动审计报告，按 task 字符串和 scanner 构建版本分组",
+    "通过 docker compose 部署，配置从 .env 读取，仓库包含数据库迁移、单元测试和部署文档"
+   ],
+   "use_cases": [
+    "需要为 Pulse 仪表盘生成 CSV 导出数据的环境",
+    "需要以规范化 JSON 格式上报自动扫描审计结果、并按任务与扫描器版本归类的场景"
+   ]
+  },
+  "sha": "af7d3d4e3c65",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

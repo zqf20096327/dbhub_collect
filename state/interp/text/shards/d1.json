@@ -3161,5 +3161,467 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "36f5a7766cba": {
+  "identity": {
+   "one_liner": "调用 Perl 版 pgFormatter 格式化 PostgreSQL SQL 的 VS Code 扩展",
+   "review": "这是一个 VS Code 扩展，通过封装 Perl 编写的 pgFormatter 工具对 SQL 文件执行文档格式化。运行前提是系统安装 Perl 并可通过 PATH 或 perlBinPath 配置访问；支持 SQL-92 至 SQL-2011 及 PostgreSQL 特有关键字识别，可针对函数名、关键字、类型名分别设置大小写规则。适合在 VS Code 中编写 PostgreSQL SQL、希望格式化动作集成进编辑器保存流程的用户。",
+   "highlights": [
+    "支持 SQL-92、SQL-99、SQL-2003、SQL-2008、SQL-2011 关键字及 PostgreSQL 特有关键字",
+    "提供缩进、逗号风格、大小写、换行保留等约二十项格式化配置项",
+    "支持 formatOnSave 自动格式化，并可通过首行注释 pgFormatter-ignore 跳过指定文件"
+   ],
+   "use_cases": [
+    "在 VS Code 中对 .sql 或通过 files.associations 关联的文件执行格式化",
+    "保存 SQL 文件时自动统一缩进与关键字大小写风格",
+    "通过 pg_format 配置文件在团队内共享统一格式化规则"
+   ]
+  },
+  "sha": "36f5a7766cba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34528cc346ed": {
+  "identity": {
+   "one_liner": "多语言香水数据库，含16万条CSV结构化记录与530万行UGC Parquet配套数据集",
+   "review": "FragDB 提供香水行业结构化数据：六个管道符分隔的 UTF-8 CSV 文件（香水、品牌、调香师、香调、香调组合、翻译词表）通过唯一 ID 关联，含23种语言翻译；另有三个 Apache Parquet 配套数据集存放用户评论、编辑文章与社区讨论。README 提供 Python、JavaScript 与 PostgreSQL 导入示例，字段文档见 DATA_DICTIONARY.md 与 SPEC.md。数据为 CC-BY-NC-40 许可，完整文件与 API 按付费分层提供，仓库内附免费10-25条样本。",
+   "highlights": [
+    "六个关联 CSV 文件共 161,700+ 条记录，所有标签、香调名与香调组合含23种语言翻译",
+    "三个 Parquet 配套数据集共 530 万行：5,102,074 条多语言用户评论、26,298 篇文章（2008–2026）、284,466 条带线程的新闻评论",
+    "提供计量 HTTP API（按记录付费，list/basic/full 三级明细）及免费样本 parquet 文件"
+   ],
+   "use_cases": [
+    "多语言 NLP 语料构建、情感分析与香水推荐系统训练",
+    "品牌、调香师、香调关系数据的知识图谱与实体关联研究",
+    "香水行业市场研究与趋势分析"
+   ]
+  },
+  "sha": "34528cc346ed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1d7f0eb4cee": {
+  "identity": {
+   "one_liner": "本地 SQLite 驱动的 MCP 记忆服务器，为编码代理提供持久记忆与语义搜索。",
+   "review": "这是一个以 MCP 协议运行的本地服务器，为编码类 AI 代理提供长期记忆与项目文档检索，底层用 SQLite 存储。搜索结果带有可信度元信息，并支持记忆去重、漂移检测等生命周期管理。Claude Code 可通过插件安装，其他客户端需独立部署并提供一个嵌入服务。所有数据默认保存在本地，也可用 HTTP 模式共享。",
+   "highlights": [
+    "支持在 Claude Code、Codex、Cursor、Gemini CLI、OpenCode、VS Code、Windsurf 等客户端中以 MCP 服务器方式接入",
+    "提供记忆与文档联合语义搜索，每条命中附带 relevance、confidence、freshness 等信任元信息",
+    "内置 steward_run 记忆清理、drift_scan 漂移检测和 promote_to_canonical 人工确认机制"
+   ],
+   "use_cases": [
+    "为编码代理持久化项目决策与操作流程，供后续会话查询",
+    "团队文档、ADR 与 runbook 的语义检索",
+    "需要本地化数据存储或团队共享记忆实例的开发场景"
+   ]
+  },
+  "sha": "e1d7f0eb4cee",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7786380075c1": {
+  "identity": {
+   "one_liner": "本地运行的桌面数据浏览器，可打开、编辑、查询多种数据格式并内建 DuckDB SQL 与 MCP 服务器",
+   "review": "Octa 是一个用于打开、清洗和查询数据的桌面应用，覆盖 Parquet、CSV、Excel、SQLite 等多种文件格式，并可连接 Postgres、Snowflake、BigQuery、S3 等数据源。它以 Rust 编写，支持 Linux、macOS 和 Windows，本地运行且无需账号。其引擎同时提供命令行工具和 MCP 服务器两种使用方式，可用于 AI 代理查询同一份数据。注意 macOS 的 app 包未经公证，Windows 的 zip 未做代码签名，首次启动会出现安全提示。",
+   "highlights": [
+    "读取多种数据格式（包括 Parquet、Excel、PDF 表格、邮件存档、Jupyter notebooks 等）并可互相转换",
+    "支持 DuckDB SQL 查询、图表、schema diff，并提供命令行工具与 MCP 服务器",
+    "支持连接 S3、Azure、GCS、SFTP、WebDAV 等多种数据源，支持大于内存的文件"
+   ],
+   "use_cases": [
+    "在本地查看、搜索、编辑多种格式的数据文件并进行格式转换",
+    "通过 MCP 服务器让 AI 代理（如 Claude）查询同一份数据",
+    "在服务器或容器环境中以命令行方式检查数据（如查看 Parquet schema）"
+   ]
+  },
+  "sha": "7786380075c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71c2ea6c341c": {
+  "identity": {
+   "one_liner": "TMS Data Modeler：基于ER图的桌面数据库设计与建模工具",
+   "review": "TMS Data Modeler 是一款 Delphi 编写的 Windows 桌面工具，用于以实体-关系图设计、版本化并维护数据库模式，可为 SQL Server、Firebird、Oracle、PostgreSQL、MySQL、SQLite 等生成 DDL/变更脚本，并支持逆向工程现有库及为 TMS Aurelius 生成实体映射类。源码可见但非开源，商业使用需付费授权，需自行安装对应数据库客户端库。",
+   "highlights": [
+    "支持从现有数据库逆向建模并与后续库端变更重新同步",
+    "生成建库 DDL 脚本与版本间变更（alter）脚本，支持版本归档、跨库转换与项目校验",
+    "可从模型生成 TMS Aurelius 实体映射类，适配 database-first 工作流"
+   ],
+   "use_cases": [
+    "可视化为多数据库系统设计表、视图、触发器、约束等对象并导出建库脚本",
+    "对已有数据库做逆向工程与模式版本对比、升级脚本生成",
+    "TMS Aurelius 用户采用 database-first 流程生成实体类"
+   ]
+  },
+  "sha": "71c2ea6c341c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c3f295d748e": {
+  "identity": {
+   "one_liner": "借鉴 Microsoft Access 的开源桌面数据库应用，数据存于单一 SQLite 文件",
+   "review": "BaseCraft 是用 TypeScript 编写的桌面数据库应用（Electron），运行于 Windows、macOS 和 Linux，提供表、查询、窗体、报表、宏与代码等 Access 式对象，数据保存为普通 SQLite 文件。支持导入 Access 数据库、链接 PostgreSQL/SQL Server 表、内置离线 Python（Pyodide）。项目处于早期开发阶段（preview 0.9.7），1.0 前可能存在破坏性变更。",
+   "highlights": [
+    "支持创建表、QBE/SQL 查询、窗体、报表、宏，全部数据存放于单一 SQLite 文件，可被其他 SQLite 工具打开",
+    "可导入 Access 数据库（含密码保护文件）并导出回 .accdb，支持链接 PostgreSQL、SQL Server、CSV、Excel 等数据源",
+    "内置离线 Python 环境（Pyodide，含 numpy 和 pandas），界面支持 11 种语言，无需账号与遥测"
+   ],
+   "use_cases": [
+    "在非 Windows 系统上使用 Access 式工作流（表/查询/窗体/报表）管理结构化数据",
+    "将现有 Access 数据库及 VBA 模块迁移为跨平台应用",
+    "多人通过共享数据文件或 PostgreSQL/SQL Server 链接表协同录入数据"
+   ]
+  },
+  "sha": "4c3f295d748e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40d63aa62897": {
+  "identity": {
+   "one_liner": "面向 Rust 的类型安全异步 ORM，采用 Prisma 风格 schema DSL 与流式查询构建器。",
+   "review": "Prax ORM 是一个受 Prisma 启发的 Rust ORM，基于 tokio-postgres、sqlx 等异步客户端构建，通过 proc-macro 在编译期生成模型代码，提供链式查询、迁移、多租户与 pgvector 向量检索能力。项目仍处于积极开发中的未完成状态（Work in Progress），README 中的对比表格为项目自述，采用时需自行验证。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、MSSQL、MongoDB、DuckDB、redb、ScyllaDB 等多种数据库后端",
+    "提供 schema diffing、SQL 生成与迁移追踪，并附 CLI 工具（cargo install prax-orm-cli）",
+    "支持 include/select 关联加载、offset 与 cursor 分页、聚合查询，以及通过 pgvector 做向量相似度检索"
+   ],
+   "use_cases": [
+    "需要在 Rust 异步服务（Axum、Actix-web、Armature）中进行类型安全数据库访问的项目",
+    "需要从 Prisma、Diesel 或 SeaORM schema 导入迁移的团队",
+    "涉及 TimescaleDB 时序表或 pgvector 嵌入相似度检索的应用"
+   ]
+  },
+  "sha": "40d63aa62897",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89f7e4f587b2": {
+  "identity": {
+   "one_liner": "Rust 编写的本地优先 AI 代理平台，含守护进程、CLI 与 MCP 接口",
+   "review": "OpenMyBot 是一个仍在开发中的本地优先 AI 代理平台，核心用 Rust 编写，桌面端基于 Tauri，数据存储于本地 PostgreSQL。它将用户电脑上运行的代理接入 CLI 与 MCP 插件，支持定时任务、通知免打扰时段和权限审批前审阅。项目与 Wrok Bot 共享同一 Rust 引擎；远端部署需自行配置 TLS 反向代理，首个发布目标为 macOS。",
+   "highlights": [
+    "提供本地守护进程、CLI（openmybot 命令）与 MCP 插件接口，支持一次性与周期性定时任务、免打扰时段及权限请求审批",
+    "核心由 Rust 实现，桌面端使用 Tauri，数据存储于本地 PostgreSQL 17，包含运行历史管理与数据库恢复流程",
+    "服务器默认监听 127.0.0.1，远端部署要求同机 TLS 反向代理及 64 位十六进制共享密钥，未验证请求仅返回健康诊断"
+   ],
+   "use_cases": [
+    "在 macOS 本地运行代理并通过 CLI 调度、监控任务与审批权限请求",
+    "通过 Telegram、飞书等渠道插件接收代理消息摘要或通知",
+    "需要 MCP 连接管理（含凭证撤销与恢复流程）的本地开发与集成场景"
+   ]
+  },
+  "sha": "89f7e4f587b2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8f61305815f": {
+  "identity": {
+   "one_liner": "Supabase 官方 Go SDK，多模块 Monorepo，包含 auth 与 PostgREST 客户端",
+   "review": "这是 Supabase 的官方 Go SDK，处于 Alpha 预发布阶段，v1.0.0 前公开接口可能发生破坏性变更。仓库拆分为 root、core、auth、postgrest 四个模块，各模块独立版本管理，支持最近两个 Go 大版本，发布模块无第三方运行时依赖且不使用 Cgo。适合需要在后端进程中通过 Go 访问 Supabase 认证与数据库服务的开发者，目前不接收外部代码贡献。",
+   "highlights": [
+    "按 domain 拆分为 core、auth、postgrest 等模块，各自携带独立版本号与 changelog",
+    "发布模块零外部运行时依赖，纯 Go 实现（无 Cgo），凭据不写入日志",
+    "auth 模块支持本地优先的 JWT 验证、用户注册登录、会话管理与项目管理"
+   ],
+   "use_cases": [
+    "在 Go 后端服务中通过项目 URL 与 API key 构建客户端，访问 Supabase 数据库（PostgREST）",
+    "服务端验证用户 JWT 并配合 Row Level Security 按用户返回数据",
+    "每次请求校验用户会话状态，使套餐变更或登出立即生效"
+   ]
+  },
+  "sha": "b8f61305815f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0cd609f2d6be": {
+  "identity": {
+   "one_liner": "Python 编写的 DX cluster 核心，提供 telnet 接入、双 Web 界面与 DXSpider 兼容节点互联",
+   "review": "pyCluster 是用 Python 实现的业余无线电 DX cluster 核心，面向运行集群节点的电台管理员。它提供 DX 风格 telnet 命令接口、公共 Web UI 和系统操作员控制台，用 SQLite 持久化 spot、消息与用户偏好，支持与 DXSpider 系节点的互联及 PY/PC 协议协商。部署模型要求独占一台 Linux 主机（VPS、树莓派等），以 systemd 服务运行，从 release tag 安装而非 main 分支。",
+   "highlights": [
+    "提供 telnet、公共 Web UI 与 System Operator Web 控制台三种访问界面",
+    "以 SQLite 存储 spots、消息和用户偏好，支持按年龄清理与 CTY/wpxloc 数据刷新",
+    "支持 PY 协议协商与 PC 回退的节点互联，兼容 DXSpider 族集群"
+   ],
+   "use_cases": [
+    "在 VPS、树莓派或独立服务器上部署单节点 DX cluster",
+    "与 DXSpider 等传统集群节点建立多链路互联",
+    "需要 Web 界面供用户查看/发布 spot、Sysop 通过控制台管理节点与用户的场景"
+   ]
+  },
+  "sha": "0cd609f2d6be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a67dd3d6773": {
+  "identity": {
+   "one_liner": "四家沙箱供应商的文件系统 I/O 基准测试报告与运行脚本集",
+   "review": "该仓库包含对 Tensorlake、Daytona、Modal、E2B 四家沙箱供应商运行 SQLite 文件系统 I/O 基准的脚本与结果数据。benchmark.py 以固定随机种子运行 11 种 SQLite 操作，覆盖 Default/Fsync/Large 三种模式；所有沙箱统一配置 2 vCPU 与 4 GiB 内存，每模式重复 3 次取均值与标准差。适用对象为需要自行验证沙箱 I/O 表现的开发者；README 注明各供应商 CPU 型号与软件版本不同，结果基于每供应商单台 VM 的三次重复。",
+   "highlights": [
+    "benchmark.py 以 random.seed(42) 生成确定性数据，运行 11 种 SQLite 操作，覆盖 Default（WAL/60k 行）、Fsync（FULL/25k 行）、Large（WAL/250k 行）三种模式",
+    "统一 2 vCPU、4 GiB RAM 配置，每种模式在每供应商一台全新 VM 中运行 3 次，报告均值±标准差，结果与 36 次迭代原始数据提交于 results 目录",
+    "提供 run_vm_benchmarks.py 统一驱动四家供应商，支持指定输出目录、E2B 模板与 Daytona 凭证文件，并可用 render_chart.py 重新生成图表"
+   ],
+   "use_cases": [
+    "在 Tensorlake、Daytona、Modal、E2B 沙箱间对比 SQLite 文件系统 I/O 表现时复现基准",
+    "以相同脚本和确定性数据在自己的供应商配置或新模板上运行基准测试",
+    "基于仓库中提交的 results JSON 数据重新生成结果图表或进行后续分析"
+   ]
+  },
+  "sha": "5a67dd3d6773",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be87e5f9d512": {
+  "identity": {
+   "one_liner": "以 Rust crate 形式内嵌运行的变更数据捕获工具，统一四种数据库源",
+   "review": "rustcdc 从 PostgreSQL、MySQL、MariaDB 和 SQL Server 读取行级变更，通过统一的 Source trait、事件信封和检查点模型交付到 Kafka、Iceberg、Snowflake、Databricks、HTTP 或文件。提供服务器（容器发行，TOML 配置）和库（crates.io crate，运行于用户 Tokio 运行时）两种形态。项目处于 Pre-1.0，API 可能含破坏性变更。",
+   "highlights": [
+    "提供 at_least_once 与 effectively_once 两种投递保证，后者将记录与检查点在 Kafka 事务或目标端 offset token 中一并提交",
+    "内置 doctor 命令可在启动前检查源配置、复制权限、Kafka topic 写权限与远程 offset",
+    "支持 PostgreSQL 17+ 故障转移槽（failover_slot）及 PostgreSQL/Redis 远程检查点初始化"
+   ],
+   "use_cases": [
+    "以库形式嵌入 Rust 二进制，在自身 Tokio 运行时中捕获数据库变更并写入自定义 sink",
+    "以服务器（容器或 Homebrew 二进制）方式将数据库变更流式投递到 Kafka、Apache Iceberg、Snowflake、Databricks、HTTP 或文件",
+    "通过服务器 /ui 操作台查看管道健康状态、吞吐量与停滞批次"
+   ]
+  },
+  "sha": "be87e5f9d512",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e396e87005f": {
+  "identity": {
+   "one_liner": "面向 Orca 的多引擎数据库客户端与 SQL Studio 插件，内置 12 种数据库引擎。",
+   "review": "Datanoa Studio 是一个以 Orca 插件形式安装的数据库客户端，内置 SQLite、PostgreSQL、MySQL、ClickHouse、MongoDB 等 12 种引擎，并通过 BYOD 机制安装 DuckDB、Snowflake 等 7 种本地驱动。它提供 SQL 标签页、可分阶段编辑的数据网格、表设计器、ER 图与可选的本地 MCP 服务器。凭据存于操作系统密钥环，AI 功能与遥测默认关闭。适用于在 Orca 环境中管理多数据库连接的开发者。",
+   "highlights": [
+    "内置 12 种数据库引擎，并提供 7 个本地 BYOD 驱动槽位，支持从 .env、Docker Compose 和本地 SQLite 文件自动检测连接",
+    "提供最多 20 个持久 SQL 标签页、schema 感知自动补全、手动事务、保存查询库、虚拟滚动数据网格与 CSV/JSON/SQL 等格式导入导出",
+    "包含可视化表设计器、可导出 SVG/PNG/Mermaid/DOT 的 ER 图、Visual EXPLAIN 树，以及可选的本地 MCP 服务器（13 个工具，按连接设置 Blocked/Read-Only/Read & Write 策略）"
+   ],
+   "use_cases": [
+    "在 Orca 中通过单一插件连接和查询多种数据库引擎",
+    "通过数据网格进行分阶段行编辑并预览生成的 SQL",
+    "让本地 AI 编码代理经 MCP 服务器在权限策略下浏览 schema 与执行查询"
+   ]
+  },
+  "sha": "7e396e87005f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "083e8a6d1aaa": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源链路追踪存储库，基于 Tantivy 的 Rust 引擎",
+   "review": "Magpie 是一个用 Rust 编写、基于 Tantivy 的 AI Agent 追踪数据存储，支持全文检索、整条链路查询和 token/成本汇总。可作为库嵌入应用（Python/Node.js/Rust 包），也可作为兼容 OpenTelemetry 的独立服务器运行。限制包括每个存储仅一个写入者、无自动故障转移。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持词、短语、前缀及词片段的全文检索，以及跨整条链路（whole-run）的查询",
+    "可按模型、用户或时间对 token、成本和分数求和；支持 OpenTelemetry over HTTP 与 gRPC（含 GenAI 约定）",
+    "提供 Python（pip）、Node.js（npm）、Rust（cargo）三种库形态，以及单文件夹文件存储、无需额外数据库"
+   ],
+   "use_cases": [
+    "存储并检索 AI Agent 运行产生的 prompt 与回复等追踪数据",
+    "按模型、用户或时间维度统计 token 用量与成本",
+    "在应用内以库形式嵌入追踪存储，或在本地以 OpenTelemetry 标准端口接收应用数据"
+   ]
+  },
+  "sha": "083e8a6d1aaa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c864771cb92": {
+  "identity": {
+   "one_liner": "证据驱动的多模态营销决策 AI 代理，用 LLM 工具调用与 SQLite 做预算分配",
+   "review": "该项目是基于 LLM 工具调用构建的营销活动分析代理，输入活动目标、预算、证据截止时间与安全约束后，输出广告变体资金分配建议并引用来源记录，另设独立评估通道复核生成的方案。架构上通过本地 SQLite 工具查询证据、Pillow/PyAV/whisper 等处理图文音视频多模态素材，并用语义评审器给出 PASS/FAIL 等判定。适用于需要带审计记录的实验评估与预算优化场景；适配器针对该赛事数据模型设计，OCR 仅用英文训练数据，产出供人工复核。",
+   "highlights": [
+    "通过 LLM 工具调用决定检查哪些证据，用 Python 与 SQLite 计算并验证结果，并由独立评估通道给出语义判定",
+    "支持多模态证据分离（文案、CTA、受众语言、图片文字、音频、视频）与含不可拆分预订、互斥、共享上限等约束的优化",
+    "保留可观察输入、证据、检查、用量与选择历史以支持本地审计；180 个畸形调用均返回受控错误"
+   ],
+   "use_cases": [
+    "给定活动目标、预算与安全约束，生成广告变体资金分配建议并附引用来源",
+    "重建实验对照组、标记重叠/混杂/未决结果，评估实验分配是否支持结论",
+    "需要保留检查、用量与选择历史记录的本地审计场景"
+   ]
+  },
+  "sha": "3c864771cb92",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99db176de4eb": {
+  "identity": {
+   "one_liner": "本地 AI 对话记忆归档，以书/章/页结构组织对话并支持全文检索",
+   "review": "AI-Memory-Book 是一个本地 AI 对话记忆工具，用 Python + SQLite FTS5 实现，将项目组织为“书”、任务组织为“章”，检索结果附带页码引用可回溯到原始对话。通过 MCP 连接供 Codex、Claude Code、Gemini CLI 等客户端共享同一归档，默认摄取与词法检索不调用模型。数据库未加密，README 中基准结果部分为自评或待主办方确认。",
+   "highlights": [
+    "支持英文与中文全文检索，检索结果通过页 ID 引用回原始终对话",
+    "通过 MCP 绑定项目，一个 SQLite 归档可被 Codex、Claude Code、Gemini CLI 等客户端共享",
+    "默认摄取与词法检索在本地运行、不调用模型，提供 macOS/Linux/Windows 安装脚本"
+   ],
+   "use_cases": [
+    "在多客户端间共享并检索历史 AI 对话记录",
+    "需要引用原始对话出处（页码/页 ID）的上下文召回",
+    "本地保存项目级决策、修正及原始消息的归档查询"
+   ]
+  },
+  "sha": "99db176de4eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3ba1ad28666": {
+  "identity": {
+   "one_liner": "基于 ProseMirror 与 CodeMirror 双模编辑的 Web DITA 1.3 结构化写作工作台",
+   "review": "DITAEditor 是面向技术文档团队的 Web 端 DITA 1.3 写作工作台，提供可视化编辑、XML 源码编辑与文档大纲视图，包含 keyspace/conref/DITAVAL 单一信息源、本地 Git 检出锁、DITA-OT 4.x HTML5 与中文 PDF 发布及 AI 片段级辅助。项目要求 Node 环境运行，提供在线体验站与离线浏览器版本；任务与草稿数据存于 SQLite，AI 补丁需经差异确认后写入。",
+   "highlights": [
+    "ProseMirror 可视化编辑与 CodeMirror 6 XML 源码双模切换，声称 XML 往返零丢失并保留 DOCTYPE、注释、PI 与属性顺序",
+    "支持 keydef/keyref 键空间、conref/conkeyref 复用、.ditaval 三态投影与 DITA-OT 4.x 严格校验及 HTML5/中文 PDF 异步发布",
+    "内置本地 Git 版本管理、按（项目、分支、文件）维度的检出独占锁、可视化 Diff 与任务面板"
+   ],
+   "use_cases": [
+    "技术文档团队按 DITA 1.3 标准协作编写、审阅与发布多语言手册",
+    "需要 conref/keyref 复用与 DITAVAL 条件过滤的单一信息源内容管理",
+    "中文技术文档的 HTML5 与 PDF 发布及成对翻译、双语审校流程"
+   ]
+  },
+  "sha": "a3ba1ad28666",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68d278f3a2b2": {
+  "identity": {
+   "one_liner": "单二进制 Go 自托管在线状态监控，含状态页与沙箱 JS 插件。",
+   "review": "Bangzi 是一个自托管在线状态监控工具，以单个静态 Go 二进制发布，内建 HTTP(S)/TLS/TCP/ping/DNS 探测与推送心跳，数据持久化到 SQLite，无外部运行时依赖。通知与检查类型可通过网页 UI 安装沙箱化 JavaScript 插件扩展。设计上限定单管理员、无内建 TLS，HTTPS 需由反向代理终结。支持 Docker Compose、容器或裸二进制部署，并可部署自有探针实现多地点监测。",
+   "highlights": [
+    "支持 HTTP(S) 断言、TLS 证书到期、TCP、ping、DNS、推送心跳等检查类型，最小间隔 10 秒",
+    "插件以沙箱化 JavaScript 实现，每个插件有独立 worker，无文件系统访问，仅可访问声明的外部主机",
+    "状态页由服务端渲染，可在禁用 JavaScript 下工作，支持密码保护与 RSS、徽章"
+   ],
+   "use_cases": [
+    "对个人服务器、家庭实验室（homelab）服务进行自托管可用性监控",
+    "部署自有探针到多个机房或云主机，获取按地点拆分的可用性数据",
+    "需要公开或受密码保护的服务状态页展示"
+   ]
+  },
+  "sha": "68d278f3a2b2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6ea069776aaa": {
+  "identity": {
+   "one_liner": "开源自托管 PRM：伙伴门户、线索登记、佣金结算与本地 AI 助手",
+   "review": "PartnerType 是面向通过伙伴销售的公司设计的伙伴关系管理（PRM）软件，采用 AGPL-3.0 许可。供应商运营伙伴计划，伙伴登记线索并按阶段推进至成交、佣金与打款。后端为 Python/Flask + PostgreSQL 17（行级安全隔离），前端无构建步骤，通过 Docker Compose 每实例独立部署，AI 助手基于本地 Ollama，所有写入需人工确认。",
+   "highlights": [
+    "提供伙伴门户与供应商仪表盘，支持自定义成交阶段、伙伴分级与佣金规则，包含线索查重、现金与比例奖金及带历史的打款记录",
+    "本地 AI 助手运行于 Ollama（127.0.0.1），仅提出建议，每次写入需用户单独点击确认；提供只读 MCP 端点（OAuth 2.1）和带密钥、字段范围、限流与调用日志的 REST API",
+    "通过 PostgreSQL 行级安全隔离伙伴数据，备份使用 age 加密；支持 Blocks 插件、签名 Webhooks、英/波双语界面，新增语言只需两个 JSON 文件"
+   ],
+   "use_cases": [
+    "需要自行托管、将伙伴与客户数据保留在自己数据库中的公司",
+    "运营伙伴计划，需管理线索登记、成交确认、佣金与打款流程",
+    "希望通过本地 AI 助手起草线索与阶段变更，或通过 MCP/REST API 以只读方式接入 Claude 等客户端"
+   ]
+  },
+  "sha": "6ea069776aaa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b3e7044ec81": {
+  "identity": {
+   "one_liner": "轻量级自托管云盘，Go 编写，支持本地磁盘与 S3 存储",
+   "review": "Orrby 是一个自托管的网盘与文件管理服务，用 Docker 部署，文件可存于本地磁盘或 S3。面向个人与团队：支持可续传上传、浏览器预览图片/视频/3D 模型、免账号分享链接与投放链接、团队空间与按文件夹的权限、配额、LDAP/Entra ID/_oidc 登录、加密备份与 WebDAV/CalDAV。内置笔记、日历、提醒等组件，由管理员按需启用。README 未提供安装命令与配置细节。",
+   "highlights": [
+    "支持文件上传（可断点续传、整文件夹上传）、免账号分享链接（可设过期时间、密码、下载次数上限）与投放链接",
+    "支持本地磁盘或 S3 存储，可接入 LDAP/Active Directory、Microsoft Entra ID 与 OpenID Connect 单点登录",
+    "提供团队空间、按文件夹的细粒度权限、配额、180 天操作日志、加密备份与 WebDAV/CalDAV 访问"
+   ],
+   "use_cases": [
+    "个人或家庭服务器（homelab）上自托管文件存储与分享",
+    "团队/部门文件协作，需要按文件夹分配权限与配额",
+    "对接企业目录服务（Active Directory、Entra ID）或 OIDC 单点登录的场景"
+   ]
+  },
+  "sha": "8b3e7044ec81",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03e939e88c90": {
+  "identity": {
+   "one_liner": "把中文按信达雅译入人工语言梦天语的 Claude 翻译 skill。",
+   "review": "这是一个 Claude skill，把文本（主要是中文）翻译为构造语言梦天语（Nakthu）。它内置约 6.5 MB 的语言档案快照（语法手册、8677 条词典、汉字词典、文学库等 50 个文件），供 Claude 查词与核对而非猜测；附带纯标准库 Python 脚本做查词、词形校验、新铸词登记与缺词记录。适用于 Claude Code（CLI/桌面/IDE）及 Claude Chat（zip 上传），需 Python 3.8+。",
+   "highlights": [
+    "提供三种输出模式：默认逐节给出梦天语·逐字译·落点读，-only 仅译文，-doc 生成含逐词直译、译解、临时词表与校记的 Markdown 文档",
+    "内置 2026-12-19 档案快照（50 个文件），含 8677 条词典、6763 字汉字词典、22 种文体的文体手册与 34 篇译文示例，支持 NAKTHU_ROOT 覆盖为实时档案",
+    "附带 nakthu_lex.py（lookup/check/coin/gap），校验音节结构、复合长度、载调小词次序与临时词占比 ≤20%，新词登记拦截撞形与同形两义"
+   ],
+   "use_cases": [
+    "把中文句子、诗文或整篇文本译为梦天语，并需要逐词直译与校验记录",
+    "为梦天语词典贡献新铸词与缺词候选清单",
+    "在 Claude Chat 沙箱中离线运行翻译（档案随 skill 打包，无需本地文件）"
+   ]
+  },
+  "sha": "03e939e88c90",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

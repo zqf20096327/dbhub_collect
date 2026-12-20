@@ -3636,5 +3636,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "04575eca6f8c": {
+  "identity": {
+   "one_liner": "本地 MCP 服务器，将代码、文档与基础设施索引为持久知识图谱",
+   "review": "codebase-memory-mcp 是一个 MCP 服务器，用 C 编写后端，把代码、文档、配置和基础设施（Docker、Kubernetes、Terraform 等）索引为本地持久知识图，供开发者和 AI 编码代理查询符号、调用链与变更影响。包含 17 个 MCP 工具、支持 Hybrid LSP 类型解析，索引与查询无需托管服务或 API 密钥，配套 CBM Lens 可视化组件目前为 v0.0.1 开放测试版。",
+   "highlights": [
+    "提供 17 个 MCP 工具和 CLI 查询，支持 Hybrid LSP 类型解析，索引与图查询本地运行、无需托管服务或 API 密钥",
+    "安装器支持 47 个客户端的自动或条件集成配置，包括 skills、agent profiles 和 hooks",
+    "Smart CI（实验性）结合静态关系与逐测试覆盖数据，为支持的 C/C++ 测试框架选择相关测试，证据不足时回退为更广范围运行"
+   ],
+   "use_cases": [
+    "让编码代理（Cursor、Claude Code、Aider 等）通过 MCP 获取符号、调用方与依赖等结构化上下文",
+    "跨服务追踪调用路径，或评估一次代码改动会影响项目哪些部分",
+    "将文档、PDF、架构决策与代码索引关联，查看解释与符号的对应关系"
+   ]
+  },
+  "sha": "04575eca6f8c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e871d6d6672d": {
+  "identity": {
+   "one_liner": "基于 ES6 标签模板字符串的无依赖 PostgreSQL 客户端库",
+   "review": "Postgres.js 是一个运行于 Node.js 18+、Bun、Cloudflare Workers（Deno 经其 Node 兼容层）的 PostgreSQL 客户端，纯 ES 模块且无依赖。核心机制是标签模板字符串：插值参数被替换为 $1、$2 占位符并单独发送，由数据库处理转义与类型转换；查询在 await 或 .execute() 时才执行。安装为 npm install postgres，支持动态列选择、批量插入、游标分批读取等。",
+   "highlights": [
+    "通过标签模板字符串将插值替换为 PostgreSQL 协议占位符，参数单独发送并由服务端决定类型",
+    "支持动态查询构建：动态列选择、插入、更新、where in、排序、表/列名标识符及 SQL 片段拼接",
+    "提供游标（.cursor）分批读取结果，支持回调与 for await...of 两种方式，可提前关闭"
+   ],
+   "use_cases": [
+    "Node.js 或 Bun、Cloudflare Workers 中需要连接 PostgreSQL 的服务端应用",
+    "需要以安全方式动态拼接查询条件、列名、排序或批量插入/更新的场景",
+    "需要分批处理大量查询结果（游标）或使用命名参数调用 SQL 函数的场景"
+   ]
+  },
+  "sha": "e871d6d6672d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a59d2fdee63": {
+  "identity": {
+   "one_liner": "Node.js 事件计数与速率限制库，支持多种存储后端的原子递增",
+   "review": "rate-limiter-flexible 是一个 Node.js 包，用于对事件进行计数并限制频率，可按 IP、用户 ID、令牌等任意字符串作为 key 消耗配额点数。它将计数数据存入 Redis/Valkey、MongoDB、MySQL、PostgreSQL、SQLite、DynamoDB、Memcached、Prisma 等多种存储，或在进程内存/Cluster/PM2 中运行，内存模式还可在浏览器中使用。API 统一，提供 consume、get、set、block、penalty、reward 等方法，并带有保险策略与内存内阻断等可选配置。通过 npm 或 yarn 安装，文档位于 Wiki。",
+   "highlights": [
+    "支持 Redis/Valkey、MongoDB、MySQL、PostgreSQL、SQLite、DynamoDB、Memcached、Prisma 等多种存储后端，分布式环境下使用原子递增操作",
+    "提供 consume、get、set、block、delete、penalty、reward 等 API，并支持 RateLimiterUnion 组合、黑白名单包装、FIFO 队列限流等组件",
+    "内存限流器支持 dump/restore 以配合平滑重启，并提供 Insurance Strategy 作为存储不可用时的备用方案"
+   ],
+   "use_cases": [
+    "为 Express、Koa、Hapi、NestJS 等框架的接口添加访问频率限制中间件",
+    "防止登录接口遭受密码暴力破解或 Websocket 连接洪水",
+    "对第三方 API、爬虫、机器人调用设置限流，或为授权用户设置差异化限额"
+   ]
+  },
+  "sha": "7a59d2fdee63",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06517ea482d4": {
+  "identity": {
+   "one_liner": "Go 单进程个人博客系统，前端内嵌二进制，SQLite 存储，一个可执行文件即可运行。",
+   "review": "izone 是一个包含 Vue 3 公共前台和 React 18 管理后台的博客系统，后端为 Go + Gin，数据库使用 SQLite（纯 Go 实现，无 CGO），并通过 FTS5 trigram 提供全文搜索。部署时提供 Docker 镜像与 docker-compose 文件，数据与媒体通过命名卷持久化；本地开发需要 Go 1.27.5+ 和 Node.js 20+。",
+   "highlights": [
+    "后端基于 Go 1.27 + Gin，SQLite 使用 WAL 模式，包含 FTS5 trigram 全文搜索",
+    "提供 REST API /api/v1、OpenAPI /openapi.json 及 MCP 服务（HTTP JSON-RPC 2.0，55 个工具），访问令牌支持过期、轮换与吊销",
+    "前台 Markdown 渲染支持代码高亮、提示块、Mermaid、TOC 与图片灯箱，站点提供 RSS、Sitemap 与 robots.txt"
+   ],
+   "use_cases": [
+    "通过 Docker 镜像或 docker compose 快速部署个人博客站点",
+    "需要博客内容通过 REST API 或 MCP 工具供外部程序读取与管理的场景",
+    "从既有 MySQL 数据迁移搭建博客（仓库提供 tools/import_legacy_mysql.py 迁移脚本）"
+   ]
+  },
+  "sha": "06517ea482d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9e6fd7f2dc2": {
+  "identity": {
+   "one_liner": "通过 SSH 从远程机器拉取日志、解析入 SQLite 并以 Datasette 发布的日志收集分析工具。",
+   "review": "该工具面向 AWS 及 Ansible inventory 中列出的 Linux 主机，经 SSH 下载指定日志文件，解析为包含时间戳、日志级别和消息的条目，用 SQLAlchemy 写入 SQLite，并提供错误条目查找与聚合视图功能，最终可通过 Datasette 以网页形式发布。它最初为 Pastel Network 的日志格式编写，需修改解析函数和数据模型以适配其他格式。注意：每次运行会删除已下载文件和数据库，且依赖 Redis，面向 Ubuntu 22.04+。",
+   "highlights": [
+    "通过 boto3 连接 AWS 实例、通过 Ansible inventory 文件连接非 AWS 主机下载日志",
+    "使用 SQLAlchemy 将解析后的日志条目插入 SQLite 数据库，支持查找错误条目和生成聚合数据视图",
+    "通过 Datasette 将生成的数据库发布为 Web 应用，README 称在数十台机器、数 GB 日志规模下可在数分钟内处理完成"
+   ],
+   "use_cases": [
+    "集中收集 AWS 云主机上的日志文件并标记错误条目",
+    "以 cron 定时任务（如每 30 分钟）批量拉取 Ansible 管理的多台 Linux 服务器日志",
+    "将日志分析结果通过 Datasette 以网页形式共享给团队成员查阅"
+   ]
+  },
+  "sha": "b9e6fd7f2dc2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7cd9c14f5bc": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理调度环境，内置基于 SQLite 的 MCP 持久记忆服务",
+   "review": "SynaBun 是一个运行在本地的编码代理调度环境（agent harness），为 Claude Code、Codex、OpenCode 和 Antigravity 提供统一的规划与分发入口：由 Assistant 对任务分类并生成路由卡片选择模型，多个 worker 并行运行在各自侧栏，团队任务在隔离的 git worktree 中执行并通过测试门禁后合入。内置基于 SQLite 和本地 embedding 的 MCP 记忆服务器，供任意 MCP 客户端接入。安装需 npm 全局安装 synabun，运行环境要求 Node.js 22.5+，数据存放于 ~/.synabun，默认端口 3344，采用 Apache 2.0 许可证，各模型提供商保留各自的登录与计费。",
+   "highlights": [
+    "提供 Assistant 规划与路由机制：分类任务后经路由卡片选择提供商和模型，worker 以真实会话形式在侧栏并行运行",
+    "支持团队模式（Solo/Pair/Team/Swarm 密度），每个切片使用独立 git worktree 和分支，集成时在固定 commit 上运行测试命令，通过后才合入",
+    "内置基于本地 SQLite 与本地 embedding（Transformers.js all-MiniLM-L6-v2）的 MCP 记忆服务，支持 Cursor、Windsurf 等任意 MCP 客户端接入"
+   ],
+   "use_cases": [
+    "需要在多个编码代理（Claude Code、Codex、OpenCode、Antigravity）之间统一规划、分发和监督任务的开发者",
+    "需要跨会话持久化项目记忆的 MCP 客户端用户",
+    "包含多个文件不相关部分的任务需要多 worker 在隔离 worktree 中并行处理并经测试门禁合入的团队工作流"
+   ]
+  },
+  "sha": "b7cd9c14f5bc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38e7721d2b87": {
+  "identity": {
+   "one_liner": "自托管的 AI 角色陪伴应用，具备后台自动提取的长期记忆系统",
+   "review": "LumiMuse 是一个自托管的 AI 角色陪伴应用，用户可创建角色并接入任意兼容 OpenAI Chat Completions 格式的模型进行聊天。核心机制是长期记忆系统：后台任务从对话自动提取记忆，按 full/local/vector/hybrid 四种模式注入上下文；内置 Agent 可整理数据，但所有修改需逐条批准并可撤销。数据为单个 SQLite 文件加三个媒体目录，支持本机运行或 Docker 部署，采用 PolyForm Noncommercial 许可，禁止商业用途。",
+   "highlights": [
+    "长期记忆自动提取，支持关键词、向量、混合三种按相关性召回模式及分层装箱预算，记忆判定新增/合并/取代以避免矛盾条目并存",
+    "内置 Agent 读取角色、对话、记忆和日志，所有改动以差异对比的提案形式呈现，批准后写入修订历史并可撤销",
+    "数据存储于单个 SQLite 文件（WAL 模式）和三个媒体目录，支持 JSON 导出迁移、访问密码、SSRF 防护，支持导入 SillyTavern 角色卡与预设"
+   ],
+   "use_cases": [
+    "想与 AI 角色进行长期对话并保留记忆的用户，可本机运行或 Docker 部署到自己的服务器",
+    "需要整理大量记忆条目的场景，可让内置 Agent 提案合并、归档旧记忆，配合 hybrid/vector 模式控制上下文预算",
+    "已有 SillyTavern 角色卡和预设的用户，可导入 JSON 继续使用，并接入多种兼容 OpenAI 格式的模型接口"
+   ]
+  },
+  "sha": "38e7721d2b87",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ae55341440b": {
+  "identity": {
+   "one_liner": "数据库索引推荐方法的统一评测基准（VLDB 2024 论文配套测试床）",
+   "review": "该项目是 VLDB 2024 论文《Breaking It Down: An In-depth Study of Index Advisors》的官方代码库，用于评测索引推荐方法。它包含配置加载、负载生成和索引推荐器选择三个模块，实现了 7 个启发式与 10 个学习型索引推荐器，并已发布为 PyPI 包 index-eab。运行需自建数据库实例并安装 HypoPG 扩展，支持存储预算、索引数量与宽度等约束配置。",
+   "highlights": [
+    "实现 7 个启发式索引推荐器和 10 个学习型索引推荐器，统一在同一测试床下评测",
+    "Workload Generator 支持基于模板、扰动和随机三类负载，提供三种扰动方式模拟负载变化",
+    "提供 pip 包 index-eab==0.1.0，并公开 TPC-H 等基准的 schema 与负载数据"
+   ],
+   "use_cases": [
+    "在统一配置（存储预算、索引数量/宽度约束、候选生成与收益估计组件）下对比索引推荐方法",
+    "评估索引推荐器在负载漂移（值扰动、列一致扰动、共享表扰动）场景下的表现",
+    "复现论文实验，或按指定 JSON 格式生成自有负载进行评测"
+   ]
+  },
+  "sha": "8ae55341440b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64d22c8ae4ed": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL + pgvector 的双时态图 RAG 与智能体记忆库",
+   "review": "post-graph-rag 是一个 Python 包（Apache 2.0，需 Python 3.11+ 与 PostgreSQL 16+），在单一 PostgreSQL 数据库中实现双时态知识图谱、衰减信号、价值学习、因子图信念传播和贝叶斯决策层，并附 31 个工具的 MCP 服务器，供 Claude Code、Cursor 等 IDE 与智能体接入。文档提供 arXiv 论文与 LongMemEval、LoCoMo 等基准评测数据及复现脚本。",
+   "highlights": [
+    "提供双时态记忆机制，保留 as_of（有效时间）与 as_believed_at（审计时间）历史，并通过确定性 supersession 关闭被矛盾的事实",
+    "包含连续时间衰减信号、纯 Python 因子图与 Loopy Belief Propagation、以及 rag.decide()/rag.plan_verifications() 等贝叶斯决策接口",
+    "提供 post-graph-rag-mcp MCP 服务器（31 个工具、6 个资源），本地 Postgres + ONNX 运行，无需额外 LLM API key；采用零 DELETE 的 tombstoning 与 realm/space 多租户隔离"
+   ],
+   "use_cases": [
+    "为 IDE 编码助手（Claude Code、Cursor、Windsurf、VS Code 等）接入长期双时态记忆",
+    "需要在单库 ACID 事务中同时管理知识图谱与应用表、并支持点时查询（as_of）的场景",
+    "多租户环境下需要来源溯源、事实撤回与主动验证排队的检索增强生成系统"
+   ]
+  },
+  "sha": "64d22c8ae4ed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

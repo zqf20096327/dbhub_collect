@@ -3486,5 +3486,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f1cb1e1c0550": {
+  "identity": {
+   "one_liner": "自托管的多智能体自主渗透测试平台，用双图架构绑定证据链",
+   "review": "ARTEX 是一个自托管的 LLM 驱动渗透测试平台：planner 拆解目标为 intent，worker 调用真实工具执行，结果写回资产图与任务探索图两个关联图结构。每个 finding 可绑定捕获的 HTTP 请求/响应作为证据，自主动作受范围规则、审批门与预算约束。适合希望在自己环境内运行自动化攻击性安全测试的安全团队。使用 Docker Compose 部署，需配置 PostgreSQL 与 LLM 端点，遵循 AGPL-3.0。",
+   "highlights": [
+    "提供双图架构：跨任务共享的资产图（root_domain/ip/service/endpoint 等）与每任务的探索图，通过锚点关联并生成资产测试覆盖图",
+    "通过录制型 MITM 代理（端口 8788）与浏览器扩展捕获请求/响应流量，证据可绑定到具体 finding",
+    "内置人工审批门、argv-prefix 规则、scope/deny 门、token 与轮次预算，worker 以 Docker 容器隔离运行；支持 Anthropic/OpenAI 兼容端点及本地 Ollama，并提供多 LLM 配置的 worker 轮换"
+   ],
+   "use_cases": [
+    "授权范围内的自主漏洞测试与 bug bounty 目标探索",
+    "需要每个发现附带原始请求/响应证据、可复测的渗透测试记录场景",
+    "需要在自托管环境使用自有或本地 LLM 端点运行多智能体安全任务"
+   ]
+  },
+  "sha": "f1cb1e1c0550",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad1f3819c877": {
+  "identity": {
+   "one_liner": "以计算列声明 AI/ML 数据管道的数据库与编排系统",
+   "review": "Pixeltable 是一个面向生成式 AI 与机器学习的数据库及编排系统：用 Python/TypeScript 类声明表，模型调用与媒体转换作为计算列，数据到达时自动运行并存结果，经 FastAPI 端点提供 API。基于自有 PostgreSQL 实例运行，支持视频/音频/图像/文档列类型与物化视图同步索引。需 Python 3.11+ 与 ffmpeg。适用于需要媒体处理与编排逻辑的应用后端及数据集管理。",
+   "highlights": [
+    "支持以 Python 或 TypeScript 类声明表结构，模型推理与媒体转换作为计算列在数据写入时自动执行",
+    "内置视频、音频、图像、文档等列类型，提供文档分块、音视频分段、帧提取及嵌入索引，物化视图自动与基表同步",
+    "集成 Anthropic、OpenAI、Together.ai、FAL 等 21 家以上推理供应商与 Hugging Face 模型，支持自定义 UDF 扩展，可经 FastAPIRouter 生成 API 路由"
+   ],
+   "use_cases": [
+    "构建处理媒体文件与文档的生成式 AI 应用后端，如视频检索、PDF 搜索、带工具与记忆的 agents",
+    "ML 数据集管理与评估，包括 LLM 评审的模型与提示词评估、生产轨迹生成黄金集、PyTorch 版本化训练集",
+    "从 PDF/扫描件提取结构化数据，或搭建涉及媒体与文档的编排流水线"
+   ]
+  },
+  "sha": "ad1f3819c877",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66fdb088c379": {
+  "identity": {
+   "one_liner": "自托管 AI 长期记忆网关，以 OpenAI 兼容代理转发并注入记忆",
+   "review": "kiwi-mem 是架在聊天客户端与大模型服务之间的转发网关，为对话注入长期记忆：记忆带热度衰减、夜间 Dream 整合碎片、日历系统按日/周/月/季/年级压缩摘要，并支持记忆冲突更新与手动锁定。支持 OpenAI 与 Anthropic 原生格式供应商，用 Docker 部署，配置在网页面板完成。README 注明无内建鉴权，公网部署需自行加保护；项目自 2026 年 12 月起暂停维护。适合生活助理、长期陪伴等场景。",
+   "highlights": [
+    "记忆机制包含热度衰减、夜间 Dream 整合（清理碎片、合成记忆场景、推断隐含信息）和日/周/月/季/年层级日历摘要",
+    "同时支持 OpenAI 兼容格式与 Anthropic 原生格式的供应商接入，流式输出与工具调用格式差异由网关处理",
+    "支持全局与项目两级记忆隔离、记忆冲突自动失效、手动锁定记忆，内置 20 多个工具并提供可选的工具分类下发"
+   ],
+   "use_cases": [
+    "自托管 AI 伴侣或生活助理，需记住用户习惯、偏好与经历并跨会话延续",
+    "连载创作、世界观管理或学习辅导等需要长期追踪话题与进度的对话场景",
+    "在自有服务器上集中管理 API Key 与记忆数据，更换模型或服务商时保留已积累的记忆"
+   ]
+  },
+  "sha": "66fdb088c379",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aac59b930095": {
+  "identity": {
+   "one_liner": "扫描 SQLite 数据库文件以恢复已删除记录的取证工具",
+   "review": "FQLite 是用 Java 编写的 SQLite 取证数据恢复工具，用于查找并还原数据库中标记为删除的记录。它提供 JavaFX 图形界面，也以无 GUI 的 Java 库（Maven Central 可获取）和命令行工具形式提供恢复引擎，另含供 AI 代理调用的 MCP 服务器。支持运行于服务器与容器环境。",
+   "highlights": [
+    "扫描数据库文件（含未分配空间、空闲块、freelist 页）及 WAL 归档与回滚日志，恢复活跃、已删除和历史版本记录",
+    "提供无 GUI 的 headless 库与命令行工具，输出 JSON/CSV，以 io.github.pawlaszczyk:fqlite-headless 发布于 Maven Central",
+    "包含 fqlite-mcp MCP 服务器，供 MCP 客户端以只读方式调用恢复、搜索与导出功能，并记录 SHA-256 哈希与审计日志"
+   ],
+   "use_cases": [
+    "对 SQLite 数据库文件副本进行取证检查，查找并导出已删除记录",
+    "在服务器或容器中通过命令行工具批量分析数据库并输出 JSON/CSV 结果",
+    "在支持 MCP 的 AI 助手（如 Claude Desktop、Claude Code）中以自然语言驱动数据库分析流程"
+   ]
+  },
+  "sha": "aac59b930095",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "045dbfb57155": {
+  "identity": {
+   "one_liner": "跨数据源的阈值检测告警框架，以 runner.yml 配置驱动规则与通知。",
+   "review": "ClickDetect 是一个与厂商无关的阈值检测告警框架，通过 runner.yml 集中配置数据源、规则、webhook 和插件。规则查询用 YAML 定义，可写 DQL、SQL、LogQL 等数据源方言，并以 0-100 的 level 统一严重级。默认单进程运行、检测窗口保存在内存中，配置 redis 块后可转为多副本主备模式并自动故障转移。适合需要在多种日志/数据库后端上统一跑阈值告警的团队。",
+   "highlights": [
+    "支持 ClickHouse、Loki、VictoriaLogs、PostgreSQL、Elastic、OpenSearch（含 PPL）、Databricks、DuckDB 等数据源集成",
+    "支持 Generic、DFIR Iris、Email、Teams、Slack、Telegram、Discord、TheHive、Opsgenie、AlertManager 等 webhook 通知，且严重级 band 可按 webhook 用 severity_map 配置",
+    "提供 REST API（--api）、规则热重载（--reload）、Sigma 规则加载（--sigma）及插件机制（如 on_rule_triggered 拦截）；配置 redis 后实现分布式锁与检测窗口持久化的主备高可用"
+   ],
+   "use_cases": [
+    "在 ClickHouse、Elastic/OpenSearch、PostgreSQL 等多种数据源上统一执行阈值检测规则并推送告警",
+    "通过 webhook 将告警接入 Slack、Teams、TheHive、Opsgenie 等现有协作或响应平台",
+    "以多副本加 Redis 的方式部署需要故障转移能力的持续检测服务"
+   ]
+  },
+  "sha": "045dbfb57155",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22548b15cdac": {
+  "identity": {
+   "one_liner": "基于 Alpine、从源码静态编译的 SQLite3 Docker 镜像",
+   "review": "该仓库提供 keinos/sqlite3 Docker 镜像，基于 alpine:latest 并从 SQLite 官方源码构建。sqlite3 CLI 自 3.50.4-20250730-static 起为全静态二进制，体积从约 7.0 MiB 减至约 977 KiB（x86_64, stripped）。支持 Arm64/Armv6/Armv7/AMD64 及 Apple Silicon，含 Tini init、Cosign 签名与 SBOM。镜像每周检查更新，Dockerfile 采用 MIT 许可证。",
+   "highlights": [
+    "sqlite3 二进制为静态链接，可复制到 Debian/Ubuntu 等非 Alpine 镜像而无需额外运行时依赖",
+    "支持多架构：Arm64、Armv6、Armv7、AMD64 及 Apple Silicon（M 系列）",
+    "内置 Tini 作为默认 init 进程，并通过 Cosign 签名、提供 SBOM 与每周一次的漏洞扫描"
+   ],
+   "use_cases": [
+    "在容器中交互式运行 sqlite3 命令或对挂载的数据库执行 SQL 查询",
+    "在多阶段构建中从该镜像复制静态 sqlite3 二进制到其他基础镜像",
+    "在 ARM 设备（如 Raspberry Pi）或 Apple Silicon 上运行 SQLite3"
+   ]
+  },
+  "sha": "22548b15cdac",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43ba79b56c09": {
+  "identity": {
+   "one_liner": "Pharo Smalltalk 对象关系数据库持久化框架",
+   "review": "ReStore 是一个将 Pharo 对象持久化到关系数据库（SQLite、PostgreSQL、MySQL）的框架。使用者通过类方法 reStoreDefinition 声明对象结构，框架自动创建并同步数据库表结构，通过 store 消息写入对象，storedInstances 虚拟集合配合 select:/detect: 等消息查询，块代码会被转换为 SQL 在数据库端执行。适合在 Pharo 镜像中开发需要关系数据库存储的应用的开发者，Pharo 11 及更早版本需使用 pharo11 分支。",
+   "highlights": [
+    "通过 reStoreDefinition 定义类结构，synchronizeAllClasses 自动创建和更新数据库表",
+    "storedInstances 虚拟集合将 select:/detect: 块转换为 SQL 查询，无需读取全部对象",
+    "支持事务与自动变更跟踪、多用户更新冲突检测、持久化类层次结构"
+   ],
+   "use_cases": [
+    "Pharo Smalltalk 应用需要将对象存储到 SQLite、PostgreSQL 或 MySQL",
+    "类定义变更后需要同步更新数据库表结构",
+    "使用 Smalltalk 集合消息语法进行数据库查询的场景"
+   ]
+  },
+  "sha": "43ba79b56c09",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3543404e8fd": {
+  "identity": {
+   "one_liner": "自托管 MCP 服务器，让 AI 客户端连接并操作 Couchbase 集群数据",
+   "review": "该项目以 PyPI 包和 Docker 镜像分发，提供 operational、operational-insights、agent-memory 三个子命令对应的 MCP 服务器，供 Claude Desktop、Cursor、VS Code 等客户端调用。operational 服务器包含 52 个工具，覆盖集群健康、schema、KV、SQL++、索引和搜索；默认只读模式，写操作需设置 CB_MCP_READ_ONLY_MODE=false；认证支持用户名密码、mTLS 客户端证书或 JWT，JWT 要求 couchbases:// 连接且需 Enterprise Edition。运行需 Python 3.11+。",
+   "highlights": [
+    "提供三个 MCP 服务器子命令：operational（52 个工具）、operational-insights（13 个工具）、agent-memory（预览，暂无数据工具）",
+    "默认只读：写工具不加载、修改数据的查询被拦截，可单独禁用工具或设置用户确认",
+    "支持 STDIO 与 Streamable HTTP 传输，HTTP 模式可选 OAuth 2.1，具备健康检查与审计日志"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor、Windsurf、VS Code 或 JetBrains AI Assistant 中通过自然语言查询 Couchbase 的 bucket、schema、文档和慢查询",
+    "连接 Capella 或自管 Couchbase Server 集群执行只读诊断（集群健康、索引检查、查询性能）",
+    "共享部署场景下通过 HTTP + OAuth 2.1（支持 Auth0、Okta、Keycloak 等 JWKS IdP）实现按调用者身份的 token exchange 访问"
+   ]
+  },
+  "sha": "d3543404e8fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e334a4fa52e6": {
+  "identity": {
+   "one_liner": "Rust 编写的对象图数据库，通过点号引用路径查询关系，免写 join。",
+   "review": "Owl 是用 Rust 实现的对象图数据库，数据以相互引用的对象组织，查询语言 OQL 用点号路径（如 orders.customer.name）遍历引用，无需编写 join。面向希望以对象图方式操作数据的开发者。它内置 Rust 实现的存储引擎（WAL、检查点、压缩、索引），通过 HTTP 服务或 Rust 嵌入方式使用。项目处于开发中，README 明确说明尚不适合生产数据。",
+   "highlights": [
+    "OQL 查询语言统一支持读取、写入、规则、函数和事务，引用路径可正向或反向遍历，反向引用由 schema 声明自动生成索引",
+    "存储引擎完全由 Rust 实现，包含对象身份（ObjRef）、schema 编译记录、WAL、全量/增量检查点、压缩与恢复机制",
+    "支持标量索引（有序、唯一、复合）与向量索引（暴力 top-k 与 HNSW），提供 HTTP 服务、Go 驱动和 Rust 嵌入接口"
+   ],
+   "use_cases": [
+    "以对象间引用为主、希望用路径遍历代替 join 的应用数据建模与查询",
+    "在 Rust 程序中嵌入数据库，或通过 owl-server 的 HTTP JSON 接口访问数据",
+    "包含校验约束、事务写入和反向引用遍历的单节点应用场景（项目尚不适合生产数据）"
+   ]
+  },
+  "sha": "e334a4fa52e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c2a19d661ef": {
+  "identity": {
+   "one_liner": "面向 CSV 与多种数据库的本地 SQL 工作台应用",
+   "review": "Superintendent 是一个用于处理 CSV 和数据库的 SQL 工作台，支持导入 CSV/Parquet 文件并连接 PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Snowflake。查询在本地运行，数据不上传。导入时会清理列名、去重列名并自动检测数据类型，可在网格中逐行编辑数据（仅限有主键的表），并内置 MCP 服务器供 AI 代理访问工作区。提供 Mac、Windows、Linux 版本，MIT 许可。",
+   "highlights": [
+    "支持导入 CSV 和 Parquet 文件，可连接 PostgreSQL、MySQL、SQL Server、SQLite、ClickHouse、Snowflake",
+    "导入 CSV 时自动清理列名、使重复列名唯一并检测数据类型",
+    "内置 MCP 服务器，支持在应用内与 Claude Code、Codex 等 AI 代理协作"
+   ],
+   "use_cases": [
+    "将 CSV 与多个数据库的查询结果拉入同一工作区并用 SQL 进行联接，无需 ETL",
+    "数据校验：保存验证查询并在数据迁移或回填后重新运行",
+    "在网格中浏览大量行并逐单元格修正值，编辑需逐次确认且仅限有主键的表"
+   ]
+  },
+  "sha": "4c2a19d661ef",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9e8e41d92d1": {
+  "identity": {
+   "one_liner": "面向 Laravel 的 PostgreSQL/MySQL 迁移与数据库安全审计工具包",
+   "review": "SQLens for Laravel 是一个 Composer 包，读取 Laravel 迁移实际发出的 SQL 并进行锁与停机风险检查，同时审计现存 schema、检测漂移与安全问题，结果输出 pass/fail/undetermined 三态。适用于 PostgreSQL 18+/MySQL 8.4+ 的 Laravel 12/13 项目。它只读 catalog，不写入数据库，无 superuser 需求；默认 SQLite 连接不受支持，需显式指定连接。",
+   "highlights": [
+    "通过 sqlens:lint/sqlens:audit 等 Artisan 命令对迁移 SQL 与现存 schema 执行检查，结果为 pass、fail 或带原因的 undetermined 三值",
+    "只读运行：仅读取 catalog 与状态视图，不写入、不加自身锁、不访问用户数据表，写保护由运行时探针验证",
+    "包含 lint、audit、security、deploy、analyse、format、guard、agent 八个套件，并提供 MCP server 与可导出的规则文件"
+   ],
+   "use_cases": [
+    "CI 中对即将执行的 Laravel 迁移做锁与停机风险门禁",
+    "对 PostgreSQL/MySQL 生产或目标库做只读 schema 审计、安全检查与漂移检测",
+    "部署前分类变更风险（online/blocking/rewrite），判断是否需要维护窗口"
+   ]
+  },
+  "sha": "b9e8e41d92d1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53a98541b5bc": {
+  "identity": {
+   "one_liner": "面向 TiDB/MySQL 的 Python 工具集，将大批量 SQL 拆分为分批任务执行",
+   "review": "tidb-toolkit 提供 tiDB/MySQL 大表 DML 操作工具，通过 rowid、主键 id 或时间列将 delete/update/insert-select 语句自动拆分为批次任务执行，并支持断点续跑。包含 tk_chunk_update、tk_dml_by_id、tk_dml_by_time 三个执行器及集群 Store/Region 查看工具。适用于 DBA 和运维人员对亿级记录表做批量处理。注意：基于 rowid 的工具要求单列 int/bigint 主键或可用的 _tidb_rowid；集群表需用按时间拆分方式；by_time 模式不写 savepoint。",
+   "highlights": [
+    "tk_chunk_update 支持 sharded rowids 与 auto_random，按 rowid 用 order by limit 生成 chunk",
+    "tk_dml_by_id 使用单列 int/bigint 主键或 _tidb_rowid 拆分批次，多个批次并发运行",
+    "tk_dml_by_id 与 tk_chunk_update 运行时写入 savepoint，进程失败或中断后可续跑"
+   ],
+   "use_cases": [
+    "对含数十亿条记录的 TiDB/MySQL 大表执行批量 delete/update/insert-select",
+    "查看 TiDB 集群的 Store/Region/label 分布及部分核心配置与告警",
+    "将整张 TiDB 表回闪到 gc_safe_point 之后的时间点（已标记 Deprecated）"
+   ]
+  },
+  "sha": "53a98541b5bc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3eafe9733b23": {
+  "identity": {
+   "one_liner": "本地代理会话与文档检索库，经 CLI 和只读 MCP 服务提供查询",
+   "review": "agent-whisker 是一个独立于具体代理程序之外、运行在本机的存储工具：同步 Claude Code、Codex、pi、Antigravity、DeepSeek Harness 等程序的会话到同一记录，导入 Markdown/文本/PDF/DOCX 文档，并用 SQLite FTS5（含 jieba-wasm 中文分词）建立可重建的检索索引。MCP 工具全部只读；truth/ 目录保存 append-only 日志。运行需 Node 24.x 或 26.x，PDF 依赖 pdftotext，DOCX 依赖 Pandoc。",
+   "highlights": [
+    "提供七个只读 MCP 工具（stdio），含 session_search/session_read/session_grep 与 library_search/library_read/library_grep/library_catalog",
+    "可同步多个代理程序的会话记录，保留原程序删除后仍可读的条目，并按已知模式脱敏密钥 token",
+    "文档按版本管理，重导入生成新版本，检索结果固定在所搜版本上"
+   ],
+   "use_cases": [
+    "在多个代理程序之间查询彼此的历史会话与决策记录",
+    "为代理提供本地文档（如 runbook）的段落检索与原文定位",
+    "以跨模型 review 子代理审计已完成任务的实际命令输出与 diff"
+   ]
+  },
+  "sha": "3eafe9733b23",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ec303d1cace": {
+  "identity": {
+   "one_liner": "自托管无头 CMS，以 TypeScript 定义内容模式，内置 Studio 与 MCP 服务器",
+   "review": "Separe 是一个自托管的 Node.js 无头 CMS，运行方式参照 Sanity：开发者在代码库中用 defineType/defineField 定义内容模式并通过 npx separe schema deploy 部署，编辑者在 Studio 中写作发布，网站用 GROQ-lite 查询内容，AI 代理通过内置 MCP 服务器访问。服务器运行于单一 Node 进程，支持 SQLite 或 Postgres，采用 AGPL-3.0（服务端）/MIT（客户端）许可。当前为 0.x 公测版，API 与模式格式在小版本间可能变更。",
+   "highlights": [
+    "以 TypeScript 在代码中定义内容模式，支持 Portable Text、图像、音视频等字段类型，模式部署前提供 diff 与影响检查",
+    "内置 MCP 服务器（/mcp 端点），提供约 30 个核心工具及 call_api，支持代理策略与人工审批流程，代理只写草稿、由人发布",
+    "提供 Next.js、Astro、SvelteKit、Nuxt 等框架的客户端 SDK 与辅助函数，读取已发布内容无需令牌，草稿预览使用读取令牌"
+   ],
+   "use_cases": [
+    "团队需要自托管内容后台，编辑者使用 Studio 写作，开发者以代码管理内容模式并从前端框架查询内容",
+    "让 AI 编码代理（Claude Code、Cursor 等）通过 MCP 或客户端技能参与内容建模、草稿撰写等流程",
+    "单一项目支持多语言、多站点、页面构建器与表单的网站内容管理场景"
+   ]
+  },
+  "sha": "1ec303d1cace",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3768,5 +3768,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8a78bddd33d2": {
+  "identity": {
+   "one_liner": "腾讯云 CloudBase 的 AI 工具集成层，通过 Plugin/Skills/MCP 让 AI 操作后端",
+   "review": "该项目将腾讯云 CloudBase 一体化后端（数据库、认证、云函数、Cloud Run、存储、托管）接入 AI 编程工具。它包含三部分：Plugin 一键安装全套组件，Agent Skills 提供各场景的知识约束，MCP Server 使 AI 能在对话中登录环境、增查数据、管理函数与部署。发布为 npm 包 @cloudbase/cloudbase-mcp。使用者需自备 CloudBase 环境与支持 Plugin/Skills/MCP 的 AI 工具，敏感操作需自行确认。",
+   "highlights": [
+    "提供数据库（PostgreSQL 与文档数据库）、云函数/Cloud Run、认证与存储、静态托管与小程序发布的会话内操作能力",
+    "支持 Plugin、Agent Skills、MCP 三种接入方式，兼容 Cursor、Claude Code、CodeBuddy 等 20 余种 AI 工具",
+    "MCP 支持远程 HTTP 端点、OAuth 交互授权和静态密钥（CI/CD）三种连接模式"
+   ],
+   "use_cases": [
+    "在 AI IDE 中通过对话完成 Web 应用或微信小程序的后端搭建、数据管理与部署",
+    "已有 CloudBase 环境的团队希望让 AI 代理执行云函数调试、日志查看与重新部署等运维操作",
+    "CI/CD 流程中以静态密钥方式接入 MCP，实现自动化环境管理"
+   ]
+  },
+  "sha": "8a78bddd33d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed59cfa31547": {
+  "identity": {
+   "one_liner": "ParadeDB 官方的 Rails ActiveRecord 集成 gem",
+   "review": "这是 ParadeDB 官方发布的 Ruby gem，用于在 Rails 的 ActiveRecord 中接入 ParadeDB。README 提供安装指引链接，并明确兼容性要求：Ruby 3.4+、Rails 7.2+、PostgreSQL 15+、ParadeDB/pg_search 0.28.1+。项目采用 MIT 许可证，由 ParadeDB 官方维护。",
+   "highlights": [
+    "提供 ActiveRecord 与 ParadeDB 的官方集成",
+    "支持 Ruby 3.4+、Rails 7.2+、PostgreSQL 15+、ParadeDB/pg_search 0.28.1+",
+    "采用 MIT 许可证开源"
+   ],
+   "use_cases": [
+    "在 Rails 应用中通过 ActiveRecord 使用 ParadeDB 的全文检索",
+    "在使用 ParadeDB 的 Ruby 项目中统一数据访问层",
+    "基于 PostgreSQL 15+ 的 Rails 项目接入 ParadeDB"
+   ]
+  },
+  "sha": "ed59cfa31547",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9bea4afc1291": {
+  "identity": {
+   "one_liner": "面向 Kotlin Multiplatform、iOS 与 Flutter 应用的调试器，支持设备端、远程调试及 MCP 接入",
+   "review": "Axer 是嵌入应用的调试工具库，支持 Kotlin Multiplatform、Android、iOS、JVM 与 Flutter。它记录 HTTP/WebSocket 请求、崩溃、日志，提供数据库和键值存储查看，并支持请求 mock。可通过设备端界面、桌面/浏览器远程调试器（端口 53214）或 MCP 服务器（端口 53215）访问数据。iOS 端不记录 WKWebView 等非 URLSession 流量，Xcode 调试器附加时无法捕获崩溃。",
+   "highlights": [
+    "支持 HTTP 请求与 WebSocket 帧记录，提供 HAR 导出、按方法/URL/请求体的 mock 规则、固定或随机延迟",
+    "提供数据库表实时查看、SQL 查询、键值存储编辑与变更历史，支持 Room、Core Data、SwiftData、GRDB、SQLite 等多种存储",
+    "内置 MCP 服务器（Streamable HTTP），AI 代理可读取请求/日志/数据库/存储并执行修改、SQL、mock 管理等操作"
+   ],
+   "use_cases": [
+    "移动与桌面应用开发中在设备内或远程查看 HTTP/WebSocket 流量、崩溃堆栈与日志",
+    "调试期间通过 mock 规则模拟接口响应、错误与延迟",
+    "将应用运行时数据通过 MCP 暴露给 AI 代理进行查询与修改"
+   ]
+  },
+  "sha": "9bea4afc1291",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a30b2a65198": {
+  "identity": {
+   "one_liner": "面向 SQL 数据库的 MCP 服务器，在服务器内对查询结果做脱敏后再返回 AI 客户端。",
+   "review": "dbmcp 是一个面向 SQL 数据库的 MCP 服务器，供 Claude Desktop、Cursor 等 AI 客户端访问 MySQL、MariaDB、PostgreSQL 和 SQLite。核心机制是在服务器内部对查询结果脱敏：默认替换邮箱、电话、银行卡号等 51 类模式检测到的值，相同值映射为相同的 keyed token 以保留聚合与连接能力，并支持按列名重写、拒绝无法证明安全的语句。默认只读，可通过 stdio 或 HTTP 传输运行。",
+   "highlights": [
+    "内置 51 类数据类型识别（含校验和验证），检测在服务器内运行；可选本地模型补充人名、地名、公司名识别",
+    "按列名配置的规则覆盖别名、表达式、视图、CTE、连接、联合等所有取数路径，无法证明安全的语句在执行前被拒绝",
+    "提供 objects、read、write、explain 四个 MCP 工具，默认只读模式隐藏 write 工具；支持 stdio 与 HTTP 传输及 SSH 隧道、多数据源"
+   ],
+   "use_cases": [
+    "让 AI 编码助手（Claude Code、Cursor 等）查询含敏感信息的生产或业务数据库，同时避免明文敏感值进入模型上下文",
+    "需遵守 GDPR 或内部数据保护要求时，为 AI 客户端提供默认只读、自动脱敏的数据库访问通道",
+    "通过一个进程同时接入多个数据库，为每个数据源分别设置只读模式与隐私规则"
+   ]
+  },
+  "sha": "6a30b2a65198",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c830ad33a87": {
+  "identity": {
+   "one_liner": "监控 Codex/Claude 订阅额度并在闲置容量时调度执行排队智能体任务的本机调度器",
+   "review": "Redline 读取 Codex/Claude 订阅的 5 小时与每周额度窗口，按 pace gap 策略在 RUN/WAIT/UNKNOWN 之间决策并给出理由，将排队任务在 Git worktree 或 DevX 隔离环境中交给 Codex CLI、Claude Code、Pi 等 harness 执行。面向持有订阅配额的开发者；以菜单栏应用（macOS 13+）或 CLI 服务（Linux/Windows 亦可）运行，本地存储于 SQLite，Apache 2.0 许可。",
+   "highlights": [
+    "监控 5 小时与每周额度窗口，每轮记录带推理的 RUN/WAIT/UNKNOWN 决策，配置的预留额始终保留、陈旧遥测时选择等待",
+    "在 Git worktree 或 DevX 会话中隔离运行任务，完成后保留结果、交付物与日志；自动派发默认关闭",
+    "内置 MCP 服务器，允许编码智能体查询额度、查看队列、添加任务并提供只读默认与变异标注"
+   ],
+   "use_cases": [
+    "重置窗口临近时自动消耗剩余订阅额度跑积压任务（补测试、重构、依赖升级、文档整理）",
+    "消耗订阅赠送的、将过期的 API 额度（高于设定下限时），配合受限项目键作硬上限",
+    "在 Linux 服务器上以无头服务方式夜间派发任务，或通过 MCP 让会话中的智能体查询调度状态"
+   ]
+  },
+  "sha": "2c830ad33a87",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "934d1550ba80": {
+  "identity": {
+   "one_liner": "Go+SQLite 单二进制 CMS，内置 HTMX 管理界面、REST API 与主题/模块系统",
+   "review": "ocms-go 是一个用 Go 编写、默认使用 SQLite 的内容管理系统，编译为单个二进制文件运行，无需外部数据库或 Node 构建链。它面向需要自托管网站的运营者，提供页面版本管理、定时发布、多语言内容（含 RTL）、表单构建、媒体库和 SEO 元数据等功能。管理后台由 HTMX 和 Alpine.js 服务端渲染实现，同时提供基于 API Key 的 REST 接口和 MCP 端点供无头模式使用。安全机制包括 Argon2id 哈希、生产环境强制 TOTP 双因素认证和 HMAC 签名的 webhook。项目采用 GPL v3 许可证，支持源码构建和 Docker 部署。",
+   "highlights": [
+    "单个 Go 二进制文件运行，默认使用 SQLite 数据库，无需额外配置；支持 Docker Compose 部署",
+    "提供页面/媒体/标签/分类的 REST API，采用 Bearer Token 认证、按 Key 的权限与限速控制；内置 MCP 端点供 AI 代理读取内容",
+    "支持多语言内容管理（2-10 字符语言码、URL 前缀、RTL）、主题导入/切换与模块生命周期钩子"
+   ],
+   "use_cases": [
+    "在单个服务器上自托管多语言内容网站，无需维护 PHP/Node 运行环境",
+    "通过 REST API 或 MCP 端点以无头模式向前端或 AI 代理提供内容",
+    "需要内置表单收集、媒体库管理和 SEO 元数据配置的中小型站点"
+   ]
+  },
+  "sha": "934d1550ba80",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fd696f5fa2d": {
+  "identity": {
+   "one_liner": "本地代理，在发送云 LLM 前打码密钥/PII，并维护无冲突的开发记忆",
+   "review": "CogniVM 是一个用 Go 标准库实现的本地代理，运行于编码 AI 工具（Cursor、Codex、Claude Code 等）与云 LLM 之间，发送前对密钥、连接串、PII 等进行打码，返回时本地还原，并提供分层记忆管理。支持 OpenAI、Anthropic、Codex 三种 API 协议，可路由到本地 Ollama。单二进制包含代理、MCP 服务器与 Web 界面，零外部依赖，MIT 协议。",
+   "highlights": [
+    "语法感知打码 .env、YAML/JSON 配置、HTTP 认证头、数据库 URI、PEM 私钥、webhook、邮箱电话等，放行 127.0.0.1 等回环地址，支持 gzip 与跨分块 SSE 流还原",
+    "提供分层本地记忆与写入时覆盖机制，通过 2-gram 重叠淘汰过期技术栈记忆，附 Memory Blame、Memory Linter 与回归断言",
+    "纯 Go 标准库单二进制（0 外部依赖），包含代理、stdio MCP 服务器与本地 Web 界面，支持 PBKDF2 + AES-256-GCM 端到端加密同步"
+   ],
+   "use_cases": [
+    "在 IDE 编码助手需要粘贴 .env、日志或含敏感信息的调试内容时，希望发送云端前先本地脱敏",
+    "需要长期维护个人 AI 编程记忆，并自动淘汰过期的技术栈/偏好约束，避免上下文冲突",
+    "需要将高敏感对话路由到本地 Ollama，或通过 --offline-audit 模式先行验证零外发流量"
+   ]
+  },
+  "sha": "2fd696f5fa2d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9fe9c394de64": {
+  "identity": {
+   "one_liner": "面向 Hermes 等代理的本地优先 SQLite 语义记忆提供程序与 MCP 服务器",
+   "review": "mnemosyne-hermes 提供两个组件：面向 Hermes 的引擎级记忆 provider（id 为 mnemosyne，经 install.sh/install.ps1 安装）与独立的 mnemosyne-lite SQLite 关键词存储（带 CLI 和 MCP stdio server，pip 安装）。两者均无需云 API key。安装器含 doctor 校验、失败回滚与七项定时维护作业；自动上下文有 8000 字符上限，审查流程不自动应用修改。适用于已部署 Hermes 并需本地持久记忆的环境。",
+   "highlights": [
+    "提供 Hermes provider（engine-backed 关键词/向量搜索）与独立 mnemosyne-lite SQLite 关键词存储（含 CLI 与 MCP stdio server）两条安装路径",
+    "记忆运行无需云 API key，LLM 工作复用 Hermes 已配置的模型",
+    "安装器具备 --dry-run 预检、doctor 验收门（退出码 0）、失败回滚与 PROVENANCE.json 哈希清单；注册七项 --no-agent 定时维护作业（备份/分层整合/完整性校验/噪声审计/压缩/更新检查/doctor 检查）"
+   ],
+   "use_cases": [
+    "为运行 Hermes 的个人 AI 代理接入本地持久语义记忆（provider 模式）",
+    "在不依赖 Hermes 的脚本、测试或 MCP 客户端中使用无 key 的 SQLite 关键词存储（lite 模式）",
+    "需要带定时维护、完整性校验与人工审查流程的长期记忆管理场景"
+   ]
+  },
+  "sha": "9fe9c394de64",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfc2bab6fbc9": {
+  "identity": {
+   "one_liner": "Robinhood Chain 的 TypeScript 工具包：流、缓存、批量调用、SQLite 索引与策略原语",
+   "review": "hoodkit 是面向 Robinhood Chain（chain ID 4663）的 TypeScript 工具包，在 hoodchain SDK 之上提供断线重连的实时流、读穿缓存、multicall 批量、本地 SQLite 索引器、TWAP/PnL 策略原语和 React hooks。面向构建交易机器人、仪表盘和数据分析服务的开发者。依赖 hoodchain 与 viem 为必选 peer，React 与 better-sqlite3 为可选；要求 Node ^22.20.0 || >=24.5.0。",
+   "highlights": [
+    "提供带断线补块（gap-fill）的 Stream<T> 流，覆盖 Chainlink 价格、Uniswap v3 swaps、代币发行与钱包组合变化，支持 drop-oldest/latest/block 溢出策略",
+    "提供读穿缓存（请求合并、按类型 TTL、可插拔 CacheStore）与 Multicall3 批量调用（plan/createBatcher，单条读取失败隔离）",
+    "内置增量 SQLite 索引器，从 Transfer/Swap 事件计算 holders、OHLCV 与 24h 滚动成交量，查询时零 RPC 调用"
+   ],
+   "use_cases": [
+    "构建 Robinhood Chain 上的交易机器人或 agent（含 TWAP 执行器、PnL 跟踪、支出上限）",
+    "搭建实时行情/组合仪表盘（React hooks 支持 SSR 渲染）",
+    "本地索引代币持仓与成交量数据用于链上分析服务"
+   ]
+  },
+  "sha": "dfc2bab6fbc9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab1395bea0b8": {
+  "identity": {
+   "one_liner": "基于 Axum 的 Django 风格 Rust Web 框架，含类型化 ORM、迁移与原生 Admin。",
+   "review": "Fexu 是一个以 16 个 crate 组成的 workspace 发布的实验性 Rust Web 框架，构建于 Axum、Tera、SeaQuery、rusqlite 与 SQLx 之上。开发者通过 `#[derive(FexuModel)]` 定义类型化模型，运行带校验和的 JSON 迁移计划，获得生成的 CRUD API、OpenAPI 文档及服务端渲染的 Tera Admin 界面。它面向想在 Rust 中构建模型驱动 Web 应用的开发者；项目明确标注为实验性、非生产就绪，MSRV 为 1.89，当前已发布版本为 0.2.0，下一里程碑 0.3.0 尚未发布。",
+   "highlights": [
+    "提供 `#[derive(FexuModel)]` 类型化 ORM，基于 SeaQuery 生成 SQL，支持 SQLite（rusqlite）与 PostgreSQL（SQLx）",
+    "支持 JSON 迁移计划、校验和检查及 `migrate plan/up/down` 命令，提供 `fexu new/generate/migrate/admin/dev/worker` 等 CLI",
+    "内置 Argon2id 密码认证、服务端会话、登录 CSRF 防护、角色权限表，以及可选 MFA 与密码重置流程"
+   ],
+   "use_cases": [
+    "构建需要服务端渲染管理后台的模型驱动 Web 应用",
+    "需要版本化数据库迁移的 SQLite 或 PostgreSQL 项目",
+    "生成带 OpenAPI/Swagger UI 文档的 REST API 服务"
+   ]
+  },
+  "sha": "ab1395bea0b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80e2b71172f4": {
+  "identity": {
+   "one_liner": "自托管单站 ADS-B 平台，采集 DFW 空域遥测并提供地图、分析仪表盘与 API",
+   "review": "基于树莓派 Zero + readsb 的 1090 MHz SDR 接收站，每分钟经 cron 采集 aircraft.json 写入 SQLite WAL 归档，自 2025-12-15 起持续记录 DFW 空域数据。提供暗色雷达地图、多图表分析页、FastAPI 只读 API，以及每两周自动更新的开放数据集。面向航空爱好者与研究者，README 明确声明不适用于安全关键或航空导航用途，服务无 SLA 保证。",
+   "highlights": [
+    "通过 FastAPI 提供 14 个只读 REST 端点（live/aircraft/daily/insights/winds 等），限速 5 请求/秒，无需 API key",
+    "data/ 目录含 8 份 CSV/JSON 导出，由 GitHub Actions 每 2 周自动更新，采用 CC BY 4.0 许可",
+    "支持接入自建 readsb/dump1090-fa/tar1090 台站，通过 .env 配置坐标与时区，附带 systemd、cron、nginx 部署文件及 Home Assistant 示例"
+   ],
+   "use_cases": [
+    "本地运行 ADS-B 接收站并自托管空域可视化与长期统计",
+    "通过 REST API 或 data/ 开放数据集做飞行数据分析与研究",
+    "构建首页挂件、Home Assistant 传感器等实时头顶航班提示工具"
+   ]
+  },
+  "sha": "80e2b71172f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2bdbfa59116f": {
+  "identity": {
+   "one_liner": "双击 Ctrl 唤起的 Windows 本地搜索工具，Rust + SQLite FTS5 实现",
+   "review": "OmniSearch 是一个 Windows 本地搜索工具，双击 Ctrl 唤起搜索框，支持启动应用、按文件名（含拼音首字母）检索文件与文件夹、全文搜索文档正文。图片检索为可选插件，含 OCR 与 Chinese-CLIP 画面搜索，后两者需 Python 3.12 并额外下载模型。使用 Rust、egui 和 SQLite FTS5 构建，提供 x64 ZIP 发行包，采用 MIT 许可。",
+   "highlights": [
+    "支持应用启动、文件/文件夹名匹配（含拼音首字母）与正文全文搜索，可用 app:/f:/img: 等前缀限定搜索范围",
+    "可选插件提供 Windows OCR、RapidOCR 文字识别与 Chinese-CLIP 图片画面搜索，识别在本机处理",
+    "提供多种键盘操作（Ctrl+数字、Tab 子目录搜索、Alt+P 预览、Ctrl+Enter 定位）及 7 种预设主题色和自定义色号"
+   ],
+   "use_cases": [
+    "快速启动已安装的常用应用，可通过拼音首字母或自定义别名查找",
+    "查找忘记位置的文件名或文档中的特定文字，并支持限定扩展名检索",
+    "在开启图片插件后，按截图中的文字或画面内容描述查找本地图片"
+   ]
+  },
+  "sha": "2bdbfa59116f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7bb5065b254": {
+  "identity": {
+   "one_liner": "本地优先的 Windows 桌面应用，用于戒断成瘾习惯的自我管理",
+   "review": "Fortify 是一款 Windows 桌面应用，面向尝试戒除色情与自慰强迫行为的青少年和成人，提供连续天数记录、冲动应对工具、加密日志与科学课程。数据全部本地存储于 SQLite，日志以 AES-256-GCM 加密，无账号、无遥测、无网络请求。技术栈为 Electron + React + TypeScript，README 声明其非医疗设备，且安装包未签名，首次运行会触发 SmartScreen 提示。",
+   "highlights": [
+    "完全离线运行：无账号、无分析统计、无出站网络请求，渲染进程无网络访问",
+    "日志、重置笔记等内容在写入前以 AES-256-GCM 加密，密钥由 PIN（scrypt）或 Windows DPAPI 保护",
+    "提供冲动应对全屏模式（60秒箱式呼吸、延迟计时器、专注点击游戏）、10 个科学模块与测验，青少年模式含适龄内容"
+   ],
+   "use_cases": [
+    "希望以连续天数记录（streak）、日历热力图和统计数据追踪戒断进度的个人",
+    "需要在冲动来临时使用呼吸练习、延迟计时等工具进行应对的用户",
+    "需要在共享电脑上使用窗口伪装、PIN 锁定和紧急擦除功能的注重隐私的用户"
+   ]
+  },
+  "sha": "a7bb5065b254",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2d22388a325": {
+  "identity": {
+   "one_liner": "Apollo 配置中心的达梦 DM8 数据库适配发行版",
+   "review": "Wepollo 基于 Apollo 官方 2.1.0~2.5.3 版本构建，将存储层从 MySQL 适配为达梦 DM8 数据库，包含自定义 Hibernate 方言、内置达梦 JDBC 驱动和建表/启停脚本。源码包名、Maven 坐标与官方一致，面向需要在信创环境使用 Apollo 的 Java/Spring Boot 团队，要求 JDK 8+，现有客户端无需改代码即可接入。",
+   "highlights": [
+    "包名、Maven 坐标、库表结构与官方 Apollo 保持一致，现有客户端无需修改业务代码",
+    "内置达梦驱动与自定义 Hibernate 方言，提供对应版本建表 SQL 及打包、启停脚本",
+    "按官方版本维护独立分支，覆盖 2.1.0 至 2.5.3"
+   ],
+   "use_cases": [
+    "在达梦 DM8 数据库环境部署 Apollo 配置中心",
+    "存量 Apollo 客户端业务向达梦存储后端迁移",
+    "单机或集群方式部署配置中心（含 Nginx 反向代理等部署场景）"
+   ]
+  },
+  "sha": "e2d22388a325",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

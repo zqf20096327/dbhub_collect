@@ -3701,5 +3701,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d8f0ddd7585e": {
+  "identity": {
+   "one_liner": "Oracle 出品的 Unbreakable Enterprise Kernel（UEK）Linux 内核源码仓库",
+   "review": "该仓库托管 Oracle 为 Oracle Linux 构建的 UEK 内核源码，包含少量尚未进入主线 Linux 的 Oracle 补丁（可在 ueknext/latest 分支预览，并持续合入上游）。面向 Oracle Linux 用户与内核开发者，需 libdtrace-ctf 才能构建。仓库每周刷新，源码按原样发布、不含支持，且不接受 GitHub PR。",
+   "highlights": [
+    "托管 UEK 各在开发、生产与归档版本的源码，覆盖 v5.4、v5.15、v6.12 及最新版本，目标架构为 x86_64 与 aarch64",
+    "ueknext/latest 分支包含尚未合入主线 Linux 的 Oracle 补丁，仓库每周随新开发版本刷新",
+    "源码以完整 git 历史公开；编译二进制与受支持的发行版可从 linux.oracle.com 与 yum.oracle.com 获取"
+   ],
+   "use_cases": [
+    "需要查看或构建 UEK 内核源码的 Oracle Linux 用户",
+    "希望预览 Oracle 尚未进入主线 Linux 内核补丁的开发者",
+    "与 Oracle Linux 团队协作的合作伙伴公司及 Linux 社区开发者"
+   ]
+  },
+  "sha": "d8f0ddd7585e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d589f6d9476": {
+  "identity": {
+   "one_liner": "基于 SDL3 GPU API、用 C 与 HLSL 编写的微型 Minecraft 克隆",
+   "review": "Blocks 是一个用 C 和 HLSL 编写的 Minecraft 类体素游戏示例，基于 SDL3 GPU API 构建，支持桌面、Web 和 Android 三类平台。它实现程序化世界生成、异步区块加载、持久化世界、物理、方块与精灵、基础光照以及昼夜循环。README 提供各平台的构建步骤，着色器为预编译产物；适合希望阅读或运行 SDL3 GPU 示例项目的开发者。",
+   "highlights": [
+    "支持桌面、Web 与 Android 平台，并提供键盘鼠标、手柄与触屏三种操控方式",
+    "包含程序化世界生成、异步区块加载、持久化世界与物理功能",
+    "着色器已预编译，可运行于 Windows、Linux、macOS/Metal、Web 与 Android"
+   ],
+   "use_cases": [
+    "作为 SDL3 GPU API 的示例项目进行学习与参考",
+    "在桌面、浏览器或 Android 设备上运行体素风格游戏",
+    "研究 C 与 HLSL 实现的区块加载、光照与昼夜循环机制"
+   ]
+  },
+  "sha": "1d589f6d9476",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3bb56800d56b": {
+  "identity": {
+   "one_liner": "基于 .NET 10 的模块化单体 Web API 模板，通过环境变量切换单进程或分进程部署。",
+   "review": "这是一个面向 .NET 10 后端开发的模块化单体模板项目，包含 IAM、Products、Inventory、Notifications、Outbox、BackgroundJobs 六个模块。模块间不直接引用，通过 RabbitMQ 上的集成事件和模块间请求通信，用 modules.json 配置决定各模块运行在同一进程或独立进程。写侧采用 DDD 聚合，读侧用垂直切片投影为 DTO，附事务性 outbox/inbox、Keycloak 身份认证。所有模块共享一个连接字符串，独立数据库需改代码。",
+   "highlights": [
+    "模块间零项目引用，经 RabbitMQ 上的集成事件与 MassTransit 请求/响应通信，模块归属由 modules.json 配置决定",
+    "写路径：端点→聚合→领域事件→保存，状态变更、outbox 行与审计行同一事务提交；读路径用 AsNoTracking 直接投影 DTO",
+    "含事务性 outbox（FOR UPDATE SKIP LOCKED 批量认领、指数退避重试）、FusionCache 预过滤加数据库 inbox 去重、事件合并与跨进程 trace context"
+   ],
+   "use_cases": [
+    "需要以单体起步、后续按模块拆分为独立进程部署的 Web API 项目",
+    "需要事务性 outbox/inbox 保证事件不丢失、不重复消费的事件驱动后端",
+    "以 Keycloak 为身份源、需要 OTP 或密码双登录方案的应用脚手架"
+   ]
+  },
+  "sha": "3bb56800d56b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38033d6f5399": {
+  "identity": {
+   "one_liner": "基于分层 Merkle-CRDT 的 Rust 去中心化数据库库，支持 P2P 同步",
+   "review": "Eidetica 是一个用 Rust 编写的去中心化数据库，供开发者构建 local-first、点对点应用。它基于分层 Merkle-CRDT 实现最终一致性，管理存储、认证、同步与冲突解决，包含可嵌入的库和可托管的多用户同步节点二进制。项目标注为实验性，1.0 前存储格式不保证向后兼容或迁移路径，P2P 连接目前仅处于最小实现阶段。",
+   "highlights": [
+    "提供 Database/Store/Transaction 数据模型，事务可跨多个 Store 原子操作",
+    "内置 Doc 嵌套文档、Table 表、PasswordStore 密码加密存储，feature flag 下支持 Y-Doc CRDT 包装",
+    "提供自定义 CRDT、Backend 与传输层的模块化扩展点，计划支持 iroh 直连与 HTTP+P2P 多传输同步"
+   ],
+   "use_cases": [
+    "构建需要本地优先存储与点对点同步的去中心化应用",
+    "在两个对等节点间同步数据库数据（README 提供 SQLite 示例与双节点连接示例）",
+    "需要对存储内容做透明密码加密的场景"
+   ]
+  },
+  "sha": "38033d6f5399",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b148c1d386dc": {
+  "identity": {
+   "one_liner": "将 ONNX Runtime 集成到 PostgreSQL 的扩展，在数据库内执行机器学习推理。",
+   "review": "pg_onnx 是一个 PostgreSQL 扩展，通过 SQL 函数导入 ONNX 模型并执行推理，适用于需要在数据库内对数据运行 ML 模型的场景。它以后台 worker 方式运行 onnxruntime-server，为每个 ONNX 文件创建和回收会话，避免每个客户端连接进程重复加载模型；可选支持 CUDA GPU。需 PostgreSQL 13+、ONNX Runtime、Boost、CMake 构建，README 提示在触发器中使用推理可能带来性能影响。",
+   "highlights": [
+    "提供模型导入/删除/列出与检查、会话创建/描述/执行/销毁/列出等 SQL 函数",
+    "以后台 worker 运行 onnxruntime-server，按 ONNX 文件管理会话的创建与回收",
+    "通过模型选项支持 CUDA GPU 与 onnxruntime-extensions 自定义算子库加载"
+   ],
+   "use_cases": [
+    "用 SQL 直接对库内数据执行 ONNX 模型推理",
+    "在 BEFORE INSERT 触发器中用推理结果填充表列",
+    "加载依赖 onnxruntime-extensions 自定义算子的模型"
+   ]
+  },
+  "sha": "b148c1d386dc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e47c323767c0": {
+  "identity": {
+   "one_liner": "Kotlin 多平台数据建模与存储库，一次定义模型即可验证、序列化、存储、查询与同步。",
+   "review": "Maryk 是 Kotlin Multiplatform 库，开发者可定义强类型数据模型一次，复用于验证、序列化、查询、存储与同步。存储引擎含内存、IndexedDB、RocksDB、FoundationDB 及 HTTP 远程存储；数据带版本，支持历史读取与增量同步。源码开发需 JDK 21。模块平台支持各异，如 FoundationDB 仅限有 libfdb_c 的 JVM/Linux/macOS。",
+   "highlights": [
+    "提供内存、IndexedDB、RocksDB、FoundationDB 与远程存储五种存储引擎，统一请求 API 访问",
+    "数据带版本存储，支持历史读取、变更查询、更新流与增量同步，并提供原子变更集与可序列化事务",
+    "同一模型定义生成 JSON、YAML、ProtoBuf 序列化，并提供 SQL 查询、CLI 与桌面 App 工具"
+   ],
+   "use_cases": [
+    "local-first 应用与跨平台产品中共享同一 schema 于客户端、服务端与工具",
+    "需要 schema 演进、历史版本读取与增量同步的系统",
+    "Kotlin 为主的后端或需要类型化数据文件（JSON/YAML/ProtoBuf）的工具链"
+   ]
+  },
+  "sha": "e47c323767c0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7069db38fa5": {
+  "identity": {
+   "one_liner": "Laravel 包，双向同步 MongoDB 内嵌反范式副本的关联关系",
+   "review": "该包扩展 mongodb/laravel-mongodb，用于在 Laravel 项目中自动同步 MongoDB 文档间反范式化嵌入副本：开发者声明关系及其反向关系后，包在创建、更新、移动、删除时维护双方副本一致，可同步执行或通过队列后台执行。写入需使用 storeWithSync/updateWithSync/destroyWithSync 方法；要求 PHP ^8.4、Laravel 12/13，不支持嵌套二级目标同步。",
+   "highlights": [
+    "提供 storeWithSync/updateWithSync/destroyWithSync 方法，在创建、更新、移动、删除时同步双方嵌入副本",
+    "支持同步写入或通过 SyncTargetJob 队列后台传播，并可配置队列连接与队列名",
+    "包含检查配置、查找损坏副本与重新同步集合的 console 命令，以及支持多租户的 SyncContext 解析器"
+   ],
+   "use_cases": [
+    "读多写少的 MongoDB 页面，如目录、博客、仪表盘、移动应用 API",
+    "在 Laravel 中维护双向嵌入关系且需避免手工维护 $push/$pull/$set 代码",
+    "需要按租户运行时选择数据库的多租户 MongoDB 应用"
+   ]
+  },
+  "sha": "c7069db38fa5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "56ef0b3fd1e2": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的 AI 编码代理跨会话持久记忆技能。",
+   "review": "mneme 通过 hook 记录用户在 Claude Code、Codex、Cursor、agy 中输入的提示词及代理间指令（不含代理回复），写入本地 SQLite 存储，按项目汇总为决策、需求与已解决问题，并在会话启动时注入 Core 上下文。安装需 Python 3.11+ 与 uv，首次会话会导入历史提示词，可通过环境变量关闭采集或导入。",
+   "highlights": [
+    "记录提示词与代理间指令并脱敏已知密钥模式后写入本地 SQLite，无自建服务器",
+    "会话启动时自动注入 Core 上下文，未压缩记录超过 400,000 token 时分批摘要并保留原文",
+    "提供 CLI 与 MCP 工具（context/search/timeline/get_records/record），支持 forget 隐藏、undo 恢复及从原始收件箱重建数据库"
+   ],
+   "use_cases": [
+    "多代理（Claude Code、Codex 等）共享同一记忆库，切换工具时延续项目上下文",
+    "导入既有工具的历史提示词，并按会话或日期用 timeline/search 回溯细节",
+    "通过 MNEME_CAPTURE=off、#nomneme、MNEME_EXCLUDED_SESSIONS 等方式按范围控制采集"
+   ]
+  },
+  "sha": "56ef0b3fd1e2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3726d9ad5c04": {
+  "identity": {
+   "one_liner": "基于单 SQLite 文件的 AI 代理长期记忆库，词法检索加状态账本",
+   "review": "该工具为 AI 代理提供跨会话长期记忆，以单个 SQLite 文件存储原始历史（append-only），通过 BM25 与词频稀有度融合的词法检索生成记忆账本，无需 LLM 调用或嵌入模型，零 npm 依赖。以 MCP 服务器或 CLI 运行，需 Node.js 22.13+。状态条目区分 confirmed 与 inferred，历史可重建。适合使用支持 MCP 的编码代理的开发者。",
+   "highlights": [
+    "存储消息时不调用 LLM、不生成嵌入，约 490 条消息可在 0.36 秒内写入",
+    "在 LongMemEval-S 全部 500 题上使用 Claude Haiku 5.5 达到 92.6% 准确率，每题回答成本 $0.0065",
+    "以 stdio MCP 服务器或 CLI 运行，基于 Node 22 内置 node:sqlite，零依赖，每库一个 SQLite 文件"
+   ],
+   "use_cases": [
+    "为编码代理（如 Claude Code）提供跨会话记忆存储与自动召回",
+    "需要处理超出模型上下文窗口的历史对话的场景",
+    "需要区分用户确认的指令与代理推断内容的记忆管理"
+   ]
+  },
+  "sha": "3726d9ad5c04",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c8ceb05a0f1": {
+  "identity": {
+   "one_liner": "用 V 语言编写的编码智能体，通过终端界面连接 OpenAI 兼容 API 并执行文件与 shell 操作",
+   "review": "vale 是一个用 V 语言实现的终端编码智能体，调用任意 OpenAI 兼容的 chat completions API，提供 read、write、edit、bash 四个工具，由 SQLite 支持的常驻守护进程提供记忆、定时任务与审批机制，bobatea TUI 作为无状态客户端连接守护进程。构建需要 V 0.5 以上和 C 编译器，通过环境变量或 TOML 配置模型与密钥。",
+   "highlights": [
+    "提供 read/write/edit/bash 工具及 plan（只读）和 build（全工具）两种模式，模式切换保留对话记录",
+    "守护进程对 write 和 bash 工具调用实行逐次 y/n 审批，审批 24 小时后过期；API 需要 bearer token",
+    "支持流式输出、思考块、运行中转向（steering）、@ 文件引用预加载、/ 命令模糊搜索及 /resume 会话恢复"
+   ],
+   "use_cases": [
+    "在终端中对本地项目执行 AI 辅助的代码读写、编辑和 shell 命令操作",
+    "通过守护进程与 cron 定时任务运行周期性的智能体作业",
+    "需要审批控制工具执行、带文件日志与诊断记录的本地 LLM 代理场景"
+   ]
+  },
+  "sha": "1c8ceb05a0f1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

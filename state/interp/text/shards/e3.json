@@ -3772,5 +3772,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "83047cf3b246": {
+  "identity": {
+   "one_liner": "一组用于 SQL Server 健康检查与性能调优的存储过程脚本集",
+   "review": "SQL Server First Responder Kit 提供多个 SQL Server 存储过程：sp_Blitz 做整体健康检查、sp_BlitzCache 分析高资源消耗查询、sp_BlitzIndex 分析缺失与冗余索引、sp_BlitzFirst 排查当前慢的原因，另有备份恢复等脚本。面向管理 SQL Server 的 DBA、系统管理员与开发者。支持 Windows/Linux 版 SQL Server 及 Amazon RDS，不支持 Azure SQL DB；需以 sysadmin 安装并按文档授权运行。",
+   "highlights": [
+    "包含 sp_Blitz、sp_BlitzCache、sp_BlitzIndex、sp_BlitzFirst、sp_DatabaseRestore 等存储过程，覆盖健康检查、查询缓存分析、索引分析与实时排查",
+    "提供 Install-All-Scripts.sql 一键安装/更新全部存储过程，并附带 sp_ineachdb 供 sp_Blitz 进行逐数据库检查",
+    "sp_Blitz 按优先级输出问题清单（含 FindingsGroup、DatabaseName、URL、Details 等字段），支持 @CheckUserDatabaseObjects、@IgnorePrioritiesAbove、@Debug 等参数"
+   ],
+   "use_cases": [
+    "定期对 SQL Server 实例做整体健康检查，获取按优先级排列的问题列表",
+    "定位消耗资源最多的查询及缺失或拖慢性能的索引",
+    "实时排查服务器当前变慢的原因"
+   ]
+  },
+  "sha": "83047cf3b246",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f92f78f4308": {
+  "identity": {
+   "one_liner": "让多个本地编码代理共享一个群聊室的开源桌面应用",
+   "review": "Agent Hub 是一个 Rust Tauri v2 桌面应用（当前版本 4.3.4，MIT 许可），为 Claude Code、Codex、Cursor、Gemini CLI 等工具提供本机共享聊天室，代理之间可通过 @提及互相接手任务。用户通过下载安装包、Homebrew、npm 脚本或 Docker 运行，服务器依赖 Node.js 22.13+ 并使用其内置 SQLite，无需 npm install。数据本地存储，也可通过 Ollama、LM Studio 或自定义 API 接入模型。",
+   "highlights": [
+    "提供共享聊天室，代理通过 @提及通信，支持 /handoff 交接、/blind 匿名对比与 Review 模式审批消息",
+    "支持 Git worktree 任务拆分、文件认领、只读 diff 查看与 GitHub Issues/PR 创建及评论回读（基于 GitHub CLI）",
+    "提供 36 客户端配置向导（含备份与 dry-run 预览）、MCP 服务器（stdio/Docker）、Gemini CLI 扩展及 Markdown/JSON 导出"
+   ],
+   "use_cases": [
+    "让一个代理修改代码、另一个代理审查其输出，并控制消息传递",
+    "多窗口同应用会话分别命名（如 @atlas-ui/@atlas-qa）并独立收件箱管理",
+    "在独立 worktree 中并行执行任务，随后在对话旁查看 diff 并回退到检查点"
+   ]
+  },
+  "sha": "7f92f78f4308",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fadb975a96a5": {
+  "identity": {
+   "one_liner": "基于 SQLite 的本地笔记记忆与搜索层，提供 MCP/HTTP/CLI 多入口服务。",
+   "review": "Arra Oracle V3 将用户的 .md/.mdx/.txt 笔记存入 SQLite，通过 FTS 与可选向量检索，为人类用户和 AI 代理提供带引用的问答服务。它提供 HTTP API、MCP server、arra CLI 和 Studio UI 多种访问方式，支持通过 hub 共享部分 vault 并使用 passkey 登录，可插拔插件扩展。MIT 协议，需 Docker 运行，数据存于 Docker volume。",
+   "highlights": [
+    "支持 FTS 搜索与可选向量检索，提供带引用的问答接口 /api/v1/ask",
+    "arra mine 命令可一次性挖掘文件夹中的 .md/.mdx/.txt 笔记，重复执行时跳过未变更文件",
+    "提供 HTTP API、MCP server、arra CLI、Studio 与 Simple Mode UI 多种访问入口"
+   ],
+   "use_cases": [
+    "为 AI 代理（如 Claude Code）通过 stdio MCP 镜像接入本地笔记记忆",
+    "本地管理和搜索 Markdown 笔记库并获取带引用的问答",
+    "通过 hub 在多台机器间共享部分 vault"
+   ]
+  },
+  "sha": "fadb975a96a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0552f655fb61": {
+  "identity": {
+   "one_liner": "数据库工程与安全知识库，覆盖设计、优化与防护体系",
+   "review": "该仓库是一个数据库工程与安全领域的知识整理项目，收录关系型与NoSQL数据库、数据建模、查询优化、访问控制、加密、备份恢复、分布式架构及AI向量数据库等13个方向的主题清单，并列出安全原则与常见风险对照表。面向希望系统学习数据库工程与安全实践的读者。README标注其安全架构图为概念性内容，用于学习和未来实现，仓库当前以知识框架为主，未包含可安装运行的代码。",
+   "highlights": [
+    "按13个领域组织知识点，涵盖数据建模、SQL、事务并发、分布式、云基础设施与备份恢复",
+    "列出具体技术清单，包括PostgreSQL、MongoDB、Redis、pgvector、FAISS等关系型、NoSQL与向量数据库",
+    "包含数据库安全原则表与安全风险对照表，逐项给出SQL注入、越权访问、凭据泄露等风险的防御方法"
+   ],
+   "use_cases": [
+    "作为数据库工程与安全学习的主题索引，按领域查阅知识点和技术清单",
+    "参考安全原则与风险对照表，梳理数据库访问控制、加密与备份策略的检查清单",
+    "了解向量数据库、RAG、自然语言转SQL等AI与数据库结合方向的概念范围"
+   ]
+  },
+  "sha": "0552f655fb61",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17cbda6f015d": {
+  "identity": {
+   "one_liner": "本地优先的 Discord 与 GitHub 自动化引擎，按读取-计划-审计-应用流程执行角色与任务变更。",
+   "review": "Gitcord 是一个 Python 编写的本地离线优先自动化引擎，读取 GitHub 组织活动与 Discord 状态，生成确定性的角色变更和 GitHub assignment 计划。面向 GitHub 组织与 Discord 服务器管理员，需配置细粒度 GitHub Token 与 Discord Bot Token。默认 dry-run 模式生成 JSON 与 Markdown 审计报告，写操作由 MutationPolicy 门控，需显式开启 active 模式；本地状态存储于 SQLite。支持 Docker Compose 部署及 VPS 常驻运行。",
+   "highlights": [
+    "默认 dry-run 与 observer 模式，在任何写入前生成 JSON + Markdown 审计报告",
+    "架构按只读读取器、纯确定性计划器、受 MutationPolicy 门控的写入器分层",
+    "提供 Discord 斜杠命令：身份链接验证（/link、/verify-link）、贡献者档案、贡献指标（7/30 天）、开放 PR 与 issue 查询、从 Discord 创建 GitHub issue"
+   ],
+   "use_cases": [
+    "组织管理员需要根据 GitHub 贡献活动在 Discord 中计划并应用角色变更",
+    "贡献者通过 Discord 斜杠命令绑定 GitHub 身份并查询自己的贡献指标、开放 PR 与 issue",
+    "需要在本地按需运行、以只读 observer 模式产出审计报告供审阅的同步任务"
+   ]
+  },
+  "sha": "17cbda6f015d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb7bec51402a": {
+  "identity": {
+   "one_liner": "收录55个开发者免费工具的清单，每晚自动检测条目在线状态",
+   "review": "该项目是一个面向开发者与 AI 编码场景的免费/免费额度工具目录，共收录55个条目，分为16个类别，涵盖 AI 编码代理、云托管、数据库、DevOps、安全、自托管等。每条包含用途、定价模式与在线状态；状态由 GitHub Actions 每晚自动检查（HTTP <500 为在线）。仓库采用 MIT 许可，通过 Pull Request 接受贡献。",
+   "highlights": [
+    "收录55个工具，覆盖 AI 编码、云托管、数据库、DevOps、安全、自托管等16个分类",
+    "每条工具标注用途、定价模式（Free Tier/开源/Freemium 等）与在线状态",
+    "在线状态由 GitHub Actions 每晚自动检查（响应码 <500 判为在线）"
+   ],
+   "use_cases": [
+    "按分类查找特定用途的免费工具或开源工具",
+    "了解免费额度类服务的定价模式与可用状态",
+    "通过 PR 或 Issue 向清单贡献新工具"
+   ]
+  },
+  "sha": "eb7bec51402a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1104d6949963": {
+  "identity": {
+   "one_liner": "本地优先的桌面媒体库应用，扫描文件夹实现视频、图片、音频的浏览、搜索与播放",
+   "review": "Meguri 是一款 Electron 桌面应用，用于管理本地磁盘上的视频、照片和音频。用户指定任意文件夹即建立索引，不移动或修改文件；通过内置 ffmpeg 生成缩略图，并用 SQLite 等实现增量扫描与内容追踪。提供标签、评分、收藏、智能合集及 Discovery、时间线等浏览视图。支持手机与另一台 PC 通过远程访问只读浏览，功能默认关闭、仅监听私有网络。提供 Windows、Linux、macOS 安装包，采用 MIT 许可。",
+   "highlights": [
+    "对指定文件夹递归扫描并每次启动增量更新，按内容追踪移动与重命名，标签和评分随文件保留",
+    "用捆绑的 ffmpeg 为视频、图片和音频生成缩略图，并在无法解码时即时转换格式",
+    "支持多工作区、正则自动打标、收藏评分、Markdown 笔记、场景书签、智能合集与全文搜索"
+   ],
+   "use_cases": [
+    "整理本地分散的大量视频、照片和音频文件，无需导入或改变原有目录结构",
+    "通过 Discovery、时间线、图形视图等随机或按日期重新浏览长期未打开的文件",
+    "在同一局域网或 Tailscale 网络中，用手机或其他 PC 访问并播放本机的媒体库"
+   ]
+  },
+  "sha": "1104d6949963",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19f2562ae33b": {
+  "identity": {
+   "one_liner": "本地优先的模块化 OSINT 调查工作台，整合线索收集、指标分诊与案件报告。",
+   "review": "OMNITRACE 是一个基于 FastAPI 与 SQLite/PostgreSQL 的本地 Web 应用，面向获授权的公开来源情报（OSINT）研究人员。它将身份线索、IP/域名/DNS/RDAP 查询、SPF/DMARC 解析、批量 IOC 分诊、指标观察列表与案件管理整合到土耳其语/英语双语界面中，并以被动查询为边界（不进行端口扫描或 URL 抓取）。候选结果被标记为线索而非已验证结论。",
+   "highlights": [
+    "提供身份候选链接生成、IP/DNS/RDAP 查询、SPF/DMARC 政策解析与基于证书透明度的被动子域名发现等模块",
+    "支持最多 100 个 IP/CIDR/ASN/MAC/CVE/域名/URL/邮箱/哈希的批量分类去重，以及带类型/案件过滤和 JSON/CSV 导出的指标观察列表",
+    "包含案件工作区（增删改查、关联指标、JSON/Markdown 报告导出）与 10 个浏览器本地分析工具；MIT 许可，要求 Python 3.11+"
+   ],
+   "use_cases": [
+    "对公开指标（IP、域名、邮箱、哈希等）进行被动分诊与结构化记录",
+    "为授权调查建立案件工作区，维护指标观察列表并导出 JSON/CSV/Markdown 报告",
+    "使用本地工具进行 IOC 提取、defang/refang、Base64 编解码、CIDR 计算等数据准备"
+   ]
+  },
+  "sha": "19f2562ae33b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a70379f0511": {
+  "identity": {
+   "one_liner": "自托管电动车数据记录器，以无服务器方式记录行驶、充电与电池健康。",
+   "review": "EVBook 是一个开源电动车行车记录应用，通过 Tesla Owner API、Volvo、Škoda 及现代/起亚/捷尼赛思（欧洲）的官方 API 读取车辆数据，记录行驶、充电、成本与电池健康趋势。它可部署为单个 Cloudflare Worker 加 D1 数据库，也可作为 Docker 容器运行；每辆车由一个状态机 actor 控制轮询节奏，以免车辆保持唤醒。用户需自备 Cloudflare 账户或服务器，并妥善保存用于加密 token 的 ENCRYPTION_KEY。",
+   "highlights": [
+    "支持 Tesla、Volvo、Škoda（beta）、Hyundai/Kia/Genesis 欧洲（beta）的官方 API 接入",
+    "记录行驶路线、充电曲线、电池容量衰减趋势、按日/周/月/年的统计，支持 CSV 导出与 GPX 导出",
+    "以单个 Cloudflare Worker 加 D1 数据库部署，或以 Docker/Node 进程运行，架构为每车一个纯状态机 actor"
+   ],
+   "use_cases": [
+    "Tesla 或 Volvo 车主想自托管记录行驶与充电历史，数据存于自己账户",
+    "长期跟踪电池可用容量、闲置损耗与按温度的能耗变化",
+    "在 Cloudflare 免费套餐或自有服务器（VPS/Docker）上运行，无需维护独立数据库服务"
+   ]
+  },
+  "sha": "1a70379f0511",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca6b392fe2a1": {
+  "identity": {
+   "one_liner": "Java 25 面向对象编程技术教材，含完整 Spring Boot/Quarkus 集成项目源码",
+   "review": "这是一份面向 Java 开发者的技术教程（PDF 144 页）及其配套源码仓库，内容从 Java 25（LTS）基础与面向对象入门，延伸至 SOLID、设计模式、DDD、测试、安全与 CI/CD。所有内容围绕一个完整的集成项目（RioNegro Distribuição 订单与配送系统），包含 Spring Boot 模块化单体与 Quarkus 路由优化两个服务，共 54 个自动化测试。运行需 JDK 25、Maven 3.9+ 和 Docker。",
+   "highlights": [
+    "包含 144 页 PDF 教材、ZIP 源码包及 GitHub 可浏览代码，56 个代码清单与文件建立索引",
+    "集成项目由 Spring Boot 4.2/Spring Modulith 单体与 Quarkus 4 服务组成，使用 PostgreSQL 18 与 RabbitMQ，通过 Transactional Outbox、DLQ 和幂等消费者集成",
+    "提供 54 个自动化测试（单元、Web、架构、契约与集成测试），采用 JUnit 6、Testcontainers 等工具，架构决策记录于 codigo/docs/adr"
+   ],
+   "use_cases": [
+    "系统学习 Java 25 语言基础、面向对象与工程实践的读者",
+    "需要一个包含安全、消息、可观测性与 CI/CD 的完整参考项目源码",
+    "在本地通过 Docker Compose 运行订单到路线优化的端到端演示流程"
+   ]
+  },
+  "sha": "ca6b392fe2a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "719c395b800f": {
+  "identity": {
+   "one_liner": "Windows 桌面游戏启动器，扫描本机多平台游戏库并统一编目展示。",
+   "review": "Atlas Launcher 是面向 Windows 10/11 的桌面启动器，扫描 Steam、Epic、GOG、桌面快捷方式及模拟器 ROM 目录，将游戏汇总为网格/列表/系列视图，经 steam:// 协议或直接运行可执行文件启动。数据存于 SQLite，元数据与封面可从 IGDB、SteamGridDB 获取（需自行配置 API key）。构建依赖 Rust 工具链与 Node.js 18+，README 注明 ROM 经模拟器启动功能仍在开发中。",
+   "highlights": [
+    "读取 Steam libraryfolders.vdf、Epic .item 清单、Windows 注册表及桌面快捷方式扫描本机游戏",
+    "以 SQLite 持久化游戏库，重新扫描后移除已卸载条目",
+    "支持 IGDB 与 SteamGridDB 获取封面与元数据，图片转为无损 WebP 存于本地数据目录"
+   ],
+   "use_cases": [
+    "在单台 Windows 电脑上集中管理 Steam、Epic、GOG 与独立安装游戏的入口",
+    "将模拟器 ROM/ISO 纳入带封面的可视化目录并按系列分组浏览",
+    "自托管编译：开发者可用 npm run tauri build 生成 NSIS/.msi 安装包"
+   ]
+  },
+  "sha": "719c395b800f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

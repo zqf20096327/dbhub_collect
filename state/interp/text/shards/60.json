@@ -3672,5 +3672,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "410529b523c3": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的 trace 原生 CI/CD 平台，将生产失败固化为可回放的回归测试。",
+   "review": "Tracely 是一个面向 AI Agent 的自托管平台，通过 OTLP 接收 trace，用 LLM 评审与结构检查进行评分，将失败聚类为 issue，并支持把失败 trace 一键固化为带 fail-to-pass 契约的封闭测试用例，在 CI 中以离线 fixture 回放并可阻断 PR。技术栈包含 ClickHouse、Postgres、Redis、MinIO，需 Docker Compose 运行，MIT 许可。",
+   "highlights": [
+    "提供 LLM-as-judge 评估器（会话/运行/span 三级）与无需模型的结构检查，评分作为 trace 表列写入",
+    "支持将失败 trace 固化为封闭 fixture 用例，CI 中离线回放，`tracely gate` 输出非零退出码、commit status 与 PR 评论",
+    "内置可视化告警流构建器（条件、Slack、邮件、webhook、LLM 步骤、Python 表达式）与 judge 校准界面"
+   ],
+   "use_cases": [
+    "在 CI 中通过生产失败固化的用例对 AI Agent 代码变更做回归拦截",
+    "对多轮对话 Agent 做失败聚类分诊与多 agent 会话回放查看",
+    "对 LLM judge 的判定结果做人工标注校准，再用于门禁发布"
+   ]
+  },
+  "sha": "410529b523c3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f227916be4e5": {
+  "identity": {
+   "one_liner": "为 Convex 开发者提供的一套编码代理工作流、安全与写作技能包",
+   "review": "builder-skills 是由 Wayne Sutton 维护的技能集合，包含 13 个以 SKILL.md 形式提供的技能，覆盖工作流（PRD、task.md、git 安全）、编码、安全检查（sec-check 含密钥扫描）、写作与分享（pr-evidence、wrap）等类别，用于配合 Threadbear、Claude Code、Codex、Cursor、OpenCode 等代理使用。Convex API 知识本身依赖官方 Convex skills，本包负责其周边流程。通过 npx builder-skills 交互式安装，写入项目内普通文件。",
+   "highlights": [
+    "提供 13 个技能，覆盖工作流、编码、安全、写作、分享五类，兼容读取 SKILL.md 的任意代理",
+    "sec-check 内置密钥扫描脚本与逐函数清单，要求代理证明攻击路径后才标记问题",
+    "wrap 读取本地日志生成 PNG/Markdown/HTML 统计卡片，仅本地读取、无网络调用"
+   ],
+   "use_cases": [
+    "使用 Convex 并由编码代理协作开发的应用项目",
+    "AI 生成代码部署前或仓库公开前的安全检查",
+    "为 issue/PR 生成截图证据或生成 AI 编码会话总结卡片"
+   ]
+  },
+  "sha": "f227916be4e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0d88738f0594": {
+  "identity": {
+   "one_liner": "为 Claude Code 与 Codex 提供跨会话任务、记忆与消息记录的多智能体共享层",
+   "review": "AI Team OS 是基于 FastAPI 与 React 构建的共享操作层，为 Claude Code 和 Codex 会话提供任务墙、项目记忆、报告与跨主机消息的持久化记录。它包含 126 个 MCP 工具、275 个 REST 端点、26 个仪表盘页面与 8 个 agent 模板；执行仍由各主机原生 agent 完成，OS 只负责记录与展示。",
+   "highlights": [
+    "提供跨会话共享的任务墙、记忆系统（含 BM25 中文检索的 task_memos 账本）与 channel_send/read/wait 跨主机消息工具",
+    "支持 AITEAM_TOOLSETS 工具集分组、按 7 天调用频率动态生成热工具白名单，以及 AITEAM_READONLY 只读配置",
+    "自动追踪 Claude Code Workflow/ultracode 运行，在仪表盘 /workflows 展示阶段泳道与逐 agent 遥测数据"
+   ],
+   "use_cases": [
+    "多个 Claude Code / Codex 会话接续同一项目时恢复任务与决策上下文",
+    "以只读配置运行审计或观察会话，仅读取任务与记忆记录",
+    "在仪表盘中查看 Workflow 运行的阶段时间线与各 agent 的 token/耗时/工具调用遥测"
+   ]
+  },
+  "sha": "0d88738f0594",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8825480ea062": {
+  "identity": {
+   "one_liner": "基于 PHP 与 MySQL/MariaDB/PostgreSQL/SQLite 的轻量级自托管博客引擎，采用 Feathers 内容类型扩展机制。",
+   "review": "Chyrp 是一个运行于 PHP 8.3+ 的自托管博客引擎，支持 MySQL/MariaDB、PostgreSQL 和 SQLite 三种数据库，通过 zip 包上传后运行 install.php 完成安装。核心是 Feathers 系统定义帖子类型，配套模块、主题和多语言本地化四类扩展。内置 Sitemap、评论、Markdown、WordPress 导入等模块，提供 DDEV 开发环境和单元与 HTTP 两类测试。",
+   "highlights": [
+    "Feathers 系统支持 Text、Photo、Quote、Link、Video、Audio、Chat、File 八种帖子类型，并可通过上传扩展包添加更多类型",
+    "提供 feathers、modules、themes、localizations 四类扩展机制，内置 Cacher、Sitemap、reCAPTCHA、WordPress Post Types Importer 等模块",
+    "包含 DDEV 本地开发配置，支持通过 chyrp-db 命令在 MySQL/MariaDB、PostgreSQL 和 SQLite 之间切换数据库"
+   ],
+   "use_cases": [
+    "在自有服务器上部署支持多种数据库后端的博客站点",
+    "需要以不同内容类型（文字、照片、链接、音视频等）发文的轻量内容站点",
+    "从 WordPress 导入既有文章类型并继续写作的迁移场景"
+   ]
+  },
+  "sha": "8825480ea062",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d10ed68947ca": {
+  "identity": {
+   "one_liner": "将传统表单转为 AI 对话式数据收集体验的开源项目",
+   "review": "ConvoForm 把静态表单改造成聊天式交互，用户以对话形式回答问题，AI 实时校验回答并按需追问，创建者也可用自然语言描述让 AI 生成表单。技术栈为 Next.js、tRPC、Drizzle ORM、PostgreSQL，支持 Docker 自托管；本地运行需 Node.js v22+、pnpm、Bun，启动后含 Web、文档、实时服务器与 Telegram 渠道四个服务。",
+   "highlights": [
+    "支持用自然语言描述需求由 AI 生成表单，并提供实时编辑预览",
+    "以聊天界面收集数据，AI 实时校验回答并生成追问",
+    "支持 Docker 自托管，集成 Telegram webhook 渠道服务器"
+   ],
+   "use_cases": [
+    "需要以对话形式进行用户调研或数据收集",
+    "为品牌定制提交页面的表单场景",
+    "本地开发或自托管部署的表单服务搭建"
+   ]
+  },
+  "sha": "d10ed68947ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20f4ea28725b": {
+  "identity": {
+   "one_liner": "分布式自托管在线状态监控系统，单个 Go 二进制运行，支持 49 种检查类型。",
+   "review": "SolidPing 是一个自托管的分布式在线状态监控工具，用于检测服务可用性并生成状态页、事件时间线和值班升级流程。它面向需要多地区监控节点和 NAT 后私有探针的运维团队。默认使用 SQLite，可切换 PostgreSQL；存储的机密在首次启动时生成主密钥并加密。提供 REST API、Terraform/Ansible 配置工具、内置 MCP 服务器，并支持从 Uptime Kuma 等工具导入监控项。",
+   "highlights": [
+    "支持 49 种检查类型，覆盖 HTTP、TCP、ICMP、DNS、数据库连接、消息队列、SSL 证书、systemd 单元等对象",
+    "支持多地区 worker 与 NAT 后的私有 agent，REST API 与 OpenAPI 文档，事件、值班升级、维护窗口和自定义域名状态页",
+    "默认 SQLite、可选 PostgreSQL，无 Node/Redis/sidecar 依赖；内置 MCP 服务器供 AI agent 创建检查、读取事件"
+   ],
+   "use_cases": [
+    "需从多个地理区域或内网私有节点探测服务可用性的运维监控",
+    "需要自托管状态页、事件时间线与值班升级流程的团队",
+    "计划从 Uptime Kuma、Gatus 等工具迁移监控配置的用户"
+   ]
+  },
+  "sha": "20f4ea28725b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69c778ad9e0a": {
+  "identity": {
+   "one_liner": "基于 GitHub stars 的整理工具，提供年度回顾、README 卡片和卡牌对战。",
+   "review": "Stard 是一个围绕 GitHub stars 的工具集，无需登录输入用户名即可生成年度 Wrapped、profile README 卡片和卡牌对战游戏；核心的 stars 整理功能可将仓库归入 GitHub Lists 并加标签、备注和评分，支持 npx 本地运行或 Docker 自托管，令牌保存在本机或自有服务器。适合想重新利用已收藏 stars 的 GitHub 用户。",
+   "highlights": [
+    "支持将 stars 排序进 GitHub Lists，变更同步回 GitHub，并可附加标签、备注和 1–5 评分",
+    "为每个仓库计算 0–10 的健康分数，标记已废弃仓库并给出活跃替代项目",
+    "可通过 npx、Docker（含三合一 aio 镜像）或自托管应用商店安装，支持密码与 OIDC 认证，并提供 /api/* 供 AI agent 调用"
+   ],
+   "use_cases": [
+    "批量整理数百个 stars 到 GitHub Lists 并筛出已停止维护的仓库",
+    "用 Markdown 卡片在 GitHub profile README 中展示 top 仓库、评价和 Lists",
+    "基于 stars 生成年度回顾页面或在浏览器中以仓库为卡牌进行对战"
+   ]
+  },
+  "sha": "69c778ad9e0a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27d1e860b41c": {
+  "identity": {
+   "one_liner": "维护 ProxySQL 与 Galera/PXC 集群集成的调度管理工具",
+   "review": "PXC Scheduler Handler 是一个可独立运行或由 ProxySQL scheduler 调用的应用，用于维护 ProxySQL 的 mysql_servers 表，应对 PXC/Galera 节点故障、服务降级和维护场景。它基于 HostGroup 机制运作：管理读写 HG，以 8XXX HG 作为持久化配置模板，用 9XXX HG 隔离非活跃节点，并支持 ProxySQL 集群级锁。需从 mysql_galera_hostgroups 表移除受管 HG 条目以避免冲突。",
+   "highlights": [
+    "管理 pxc_maint_mode、read_only、wsrep_status 等多种节点与集群状态，并按配置执行重试循环",
+    "支持读写分离下将 Primary Writer 从读流量隔离，以及基于 8XXX HG 权重的 failover；failback 默认关闭、可在配置中启用",
+    "支持 ProxySQL 集群模式，通过集群级锁（lockfiletimeout/lockclustertimeout）避免多实例相互干扰"
+   ],
+   "use_cases": [
+    "使用 ProxySQL 接入 PXC/Galera 集群并启用读写分离的场景",
+    "运行多节点 ProxySQL 集群、需要协调节点故障转移操作的环境",
+    "区分主站点与 DR 站点（声明 MAIN segment）的 Galera 部署"
+   ]
+  },
+  "sha": "27d1e860b41c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08783cdf4be5": {
+  "identity": {
+   "one_liner": "用于管理计算机实验室预约的移动端与 Web 系统",
+   "review": "LabControl 是一个用于管理 Etec de Peruíbe 学校计算机实验室（及礼堂）预约的移动/Web 应用，采用 React Native（Expo）与 NodeJS/MySQL/TypeScript 构建，面向教师、协调员和教学助理三类角色。系统包含 JWT 认证、预约冲突校验（实验室+日期+时段唯一）、固定周课时段与临时预约共存、每日/每周使用量通知等机制；教师预约上限 14 天，预约需填写必填理由，且教师预约课程须关联教师-课程绑定关系。",
+   "highlights": [
+    "提供 JWT 认证与角色权限区分，支持教师、教学助理、协调员三种身份的差异化操作权限",
+    "实现预约冲突校验（实验室+日期+时段唯一）与固定周课时段机制，固定时段可由已有预约转换生成",
+    "内置使用量通知规则：单日 3 次及以上预约触发教学助理通知，7 天内 7 次及以上预约触发教师通知"
+   ],
+   "use_cases": [
+    "学校计算机实验室或类似场所的时段预约与使用管理",
+    "需要区分教师/管理员权限并跟踪重复性课程时段的排班场景",
+    "对使用频率设置通知提醒的资源共享管理场景"
+   ]
+  },
+  "sha": "08783cdf4be5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a95ac8e5fe0": {
+  "identity": {
+   "one_liner": "本地优先的长篇小说 AI 写作工坊，以 SQLite 管理故事状态与一致性检查",
+   "review": "面向网文和连载作者的本地写作应用，将章节编辑器与故事圣经、角色状态、伏笔台账、剧情线健康检查结合，稿件存储于本地 SQLite 文件。AI 功能可选，需自行配置 OpenAI 兼容端点；自动检查不保证发现所有矛盾，作者需人工审校。运行需 Node.js 22.13+，无需 npm install。",
+   "highlights": [
+    "提供伏笔追踪台账，区分已埋设与已回收线索，供后续章节检索",
+    "从 18 层上下文（14 基础 + 4 按作品门控）按预算组装章节相关 AI 上下文",
+    "零第三方 npm 依赖，使用 Node 内置 node:sqlite，服务默认绑定 127.0.0.1"
+   ],
+   "use_cases": [
+    "多卷多角色长篇连载小说的章节写作与设定维护",
+    "需要稿件保留在本地、AI 仅作为可选辅助的离线写作",
+    "开发者通过本地 HTTP API 探索结构化故事状态与自动化流程"
+   ]
+  },
+  "sha": "3a95ac8e5fe0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b35163f390d4": {
+  "identity": {
+   "one_liner": "本地优先的桌面看板应用，用于向 CLI 编码代理发送卡片并接收回复",
+   "review": "Toko 是一个桌面卡片看板，用于记录想法、笔记和提示词，并将卡片发送给 CLI 编码代理（如 Claude Code、pi），代理的答复以关联卡片形式返回。数据存储在本地 SQLite 数据库中，支持离线使用。基于 Tauri 2 构建，提供 Linux、macOS、Windows 安装包，另有 Emacs 移植版 toko.el。开发测试主要在 Linux 上进行，macOS 与 Windows 包未签名。",
+   "highlights": [
+    "支持富文本卡片（Markdown 进出）、图片、带标签的链接和自动网格框架，并提供全文搜索、版本历史、撤销重做",
+    "可通过直接运行或 Herdr 方式与多个 CLI 编码代理协作，支持定时发送、队列、实时输出和线程式对话",
+    "数据保存在本地 SQLite 数据库，支持每日自动备份（保留 7 份）和 JSON 导出，可离线运行"
+   ],
+   "use_cases": [
+    "需要将笔记和提示词整理为卡片，并直接交给 CLI 编码代理处理的开发者工作流",
+    "在本地离线环境中管理想法、提示词与代理对话记录",
+    "在终端或 SSH 主机上通过 Herdr 调度多个编码代理任务"
+   ]
+  },
+  "sha": "b35163f390d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c2a19a05d093": {
+  "identity": {
+   "one_liner": "Java/Spring Boot+Next.js支付平台，含多渠道路由、复式记账账本与ISO 8583/20022多轨道。",
+   "review": "MasonXPay 是一个基于 Java 25/Spring Boot 与 Next.js 15 的支付平台，覆盖多渠道支付编排、复式记账虚拟账户与发卡、ISO 8583/ISO 20022 多轨通道及高吞吐支付核心。通过 Docker Compose 即可运行，默认仅启动核心栈，轨道、虚拟账户、Kafka/Redis 与可观测组件按 profile 可选启用。README 未说明生产部署验证情况。",
+   "highlights": [
+    "连接 Stripe、Square、Braintree、Mollie、Flutterwave 等渠道，支持路由策略、能力感知路由与基于结果的回退重试",
+    "包含复式记账虚拟账户账本（CASH/WALLET/应收账户）、对账单视图及 BIN 999999 的虚拟信用卡产品",
+    "提供 ISO 8583 卡轨道（Netty+jPOS）与 ISO 20022 银行轨道（HTTP+JAXB）、Kafka 驱动的账本清算及 64 分片支付核心"
+   ],
+   "use_cases": [
+    "本地搭建多渠道支付编排与商户运营演示环境",
+    "研究和复现 ISO 8583/ISO 20022 多轨交易与账本清算流程",
+    "通过 k6 基准配置与 Grafana 仪表盘进行支付核心的负载与观测实验"
+   ]
+  },
+  "sha": "c2a19a05d093",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae7fabea3b55": {
+  "identity": {
+   "one_liner": "基于 Java Servlet 与 JSP 的 MVC 架构在线餐饮订餐系统",
+   "review": "这是一个 SLIIT 大学二年级课程项目，实现网上点餐系统的完整流程。前端使用 HTML、CSS、Bootstrap 5 与 JSP，后端由 Java Bean、Servlet 和 JDBC 组成，数据存储于 MySQL。客户可浏览菜单、管理账户与查看订单；管理员端提供用户、订单、配送和商品的 CRUD 管理。项目依赖 Eclipse IDE、Tomcat 9 服务器与 MySQL Workbench 部署运行。",
+   "highlights": [
+    "客户端提供菜单浏览选择、账户注册登录、个人资料 CRUD 及订单列表页面",
+    "管理员端包含用户、配送、订单、商品四类 CRUD 操作及独立登录入口",
+    "技术栈为 Java Servlet/JSP/JDBC + MySQL，采用 MVC 架构，运行于 Tomcat 9"
+   ],
+   "use_cases": [
+    "Java Web 开发初学者学习 Servlet + JSP + JDBC 的 MVC 实现",
+    "需要参考在线点餐业务流程（下单、配送、管理）的教学示例",
+    "在 Eclipse + Tomcat + MySQL 环境中搭建课程或练习项目"
+   ]
+  },
+  "sha": "ae7fabea3b55",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec345b586e4f": {
+  "identity": {
+   "one_liner": "本地优先的 AI 求职选岗、企业背调与多平台投递协同桌面应用",
+   "review": "OfferRouter 是基于 Pure Rust 与 Tauri 2 构建的桌面求职工作台，提供岗位匹配打分、企业公开信息背调、AI 助聊与多平台投递台账。数据全部存于本地 SQLite，通过 Tauri 进程内 IPC 通信、不开启本地 HTTP 端口。当前 Boss 直聘支持完整闭环，智联、51job、牛客等处于同步台账 Beta 阶段；浏览器自动化依赖本机 ego-browser 会话，无 API Key 时可用本地规则引擎离线运行。",
+   "highlights": [
+    "本地 SQLite 存储，前端与 Rust 后端通过 Tauri 2 进程内 IPC 通信，不开启本地 HTTP 监听端口",
+    "内置 8+ 大模型接口预设（含 Ollama 本地模型），无 API Key 时可使用本地规则引擎与沟通模板",
+    "提供 Rust 无头 CLI 模式（--self-test、--cli health/precheck/dispatch），支持无 GUI 环境验证与脚本集成"
+   ],
+   "use_cases": [
+    "求职者集中管理多平台投递进展与沟通记录",
+    "投递前基于公开信息生成企业背调卡片并核验",
+    "在无图形界面的服务器上运行 CLI 巡检与本地脚本编排"
+   ]
+  },
+  "sha": "ec345b586e4f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3e7ce7244b4": {
+  "identity": {
+   "one_liner": "面向 IDC 与云服务商的 Go 单二进制业务与财务系统，支持 Proxmox VE 开通与 WASM 插件",
+   "review": "Violet IDC 是供 IDC 与云服务商自行部署的开源业务与财务系统，覆盖商品、订单、账单、工单与资源开通流程。后端为 Go，仅支持 PostgreSQL 14+，官网与控制台经 go:embed 嵌入单可执行文件，空库首次启动自动迁移并生成管理员账号。核心功能全部开源（AGPL-3.0），微信支付等官方闭源插件需单独购买，商业主题亦不在开源范围。",
+   "highlights": [
+    "交付单个 Go 可执行文件，前端控制台、官网与商店模板编译嵌入，空库首次启动自动执行数据库迁移并输出初始管理员凭据",
+    "支持 Proxmox VE 直连、PVE 云、HTTP 驱动与手动开通，提供平台代理的 noVNC 远程控制台",
+    "插件体系基于 wazero 运行时支持第三方 WASM 插件及 HTTP 签名契约的进程外外部插件"
+   ],
+   "use_cases": [
+    "云服务器、物理机、SSL 证书等产品的销售、续费与自动化开通",
+    "多租户环境下的账单、电子发票、优惠券与对账等财务管理",
+    "代理分销、推广返佣与上游（魔方财务等）对接的业务迁移场景"
+   ]
+  },
+  "sha": "c3e7ce7244b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eec7a54725cd": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮应用，单容器加SQLite，提供配方、研磨换算与库存管理",
+   "review": "Brewlab 是面向家庭冲煮者的自托管咖啡应用，通过 Docker Compose 部署单个容器，数据存于 SQLite，默认无登录。功能涵盖引导式冲煮计时器、研磨度换算、咖啡豆库存、冲煮日志与 Insights 图表，并可导入 CoffeeJSON 格式的配方与咖啡信息。安全方面需注意：登录默认关闭，官方建议部署于家庭网络或反向代理之后。",
+   "highlights": [
+    "提供研磨度换算，基于研磨度区间内的位置映射，并可为不同粉量与烘焙度微调设定",
+    "支持 CoffeeJSON 开放格式，可从链接、二维码或文件导入配方与咖啡信息",
+    "包含水质配方管理，可按盐的摩尔质量计算硬度与碱度（ppm CaCO₃），并支持浓缩液换算"
+   ],
+   "use_cases": [
+    "家庭冲煮者记录配方、器具、冲煮日志并以图表查看自己的冲煮数据",
+    "在多台磨豆机之间换算研磨设定，或按粉量、烘焙度调整研磨度",
+    "通过 Docker 在家庭网络或 Tailscale/WireGuard 后自托管部署"
+   ]
+  },
+  "sha": "eec7a54725cd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6631958db8b": {
+  "identity": {
+   "one_liner": "基于Grafana MCP的自然语言可观测性助手，整合Prometheus与Loki数据源",
+   "review": "该项目是一个可观测性AI助手平台，通过Grafana MCP以只读方式查询Prometheus指标和Loki日志，用户用自然语言排查性能、服务健康和慢SQL问题。面向需要运维监控的团队，提供Angular聊天界面和管理面板。后端为Kotlin/Spring AI，部署依赖Docker Compose，需自备本地Ollama或云LLM密钥；令牌配额为软限制，不构成费用上限。",
+   "highlights": [
+    "支持Ollama、OpenAI、Anthropic Claude和Google Gemini多种LLM，模型可按请求动态选择",
+    "提供每用户每模型的日/月令牌配额管理、持久化用量跟踪和按日期过滤的用量报告",
+    "MCP工具启动时自动发现、每周同步，管理员可逐个启用或禁用，Grafana MCP以只读模式运行"
+   ],
+   "use_cases": [
+    "通过自然语言调查应用性能下降、服务健康异常等运维问题",
+    "结合Loki日志追踪慢SQL：设置log_min_duration_statement后由助手分析数据库查询延迟",
+    "需要按用户和模型控制LLM令牌消耗并生成用量报表的团队内部部署"
+   ]
+  },
+  "sha": "f6631958db8b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

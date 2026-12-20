@@ -3929,5 +3929,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71c965581cac": {
+  "identity": {
+   "one_liner": "面向诊所的开源管理系统，本地 SQLite 存储，集成 Pix 支付与 SUS 报表。",
+   "review": "Pulso 是一个面向巴西私人诊所及 SUS 医疗机构的诊所管理系统，采用 MIT 许可证，运行于本地 PC 或 VPS，数据存储在本地 SQLite 中。该系统提供自助预约网站、带预付款的预约、带收银的接待、带有 3D 身体/心脏/牙弓模型的病历、BPA 文件生成、WhatsApp 通讯、财务和 CRM 模块。项目目前处于 beta 阶段，README 中明确建议在验证完成前使用演示数据，不要录入真实患者信息。",
+   "highlights": [
+    "提供日程安排、预约确认、接待收银（Pix/现金/刷卡）、带 CID-10 和 SIGTAP 编码的病历以及 3D 身体/心脏/牙齿模型的功能",
+    "根据医疗就诊记录生成 BPA Magnético 格式的文件（每个市镇一个），并对疑似拒绝（glosa）情况进行审核",
+    "使用本地 SQLite 进行存储，集成 Meta 签名验证的 WhatsApp、Pix EMVCo QR 码、API/webhook，支持 Docker/Dokploy 运行"
+   ],
+   "use_cases": [
+    "患者需要通过带有 Pix 预付款的诊所网站自行预约",
+    "参与 SUS 的诊所需要生成 BPA 发送，并审核 SIGTAP 生产情况",
+    "需要在本地 PC 或 VPS 上集中管理收银、财务、CRM 和 WhatsApp 的诊所"
+   ]
+  },
+  "sha": "71c965581cac",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4d2852bf375": {
+  "identity": {
+   "one_liner": "Rust 编写的内存多模型数据库，兼容 Redis RESP2 协议并支持 PostgreSQL 缓存代理。",
+   "review": "FyroDB 是用 Rust 实现的内存数据库，兼容 Redis RESP2 协议（仅限其支持的命令集），可在受支持命令范围内配合 redis-cli、redis-py、ioredis 等客户端使用。除键值操作外，还提供 HNSW 向量搜索、JSON 文档操作，并可部署为 PostgreSQL 缓存代理，通过 FYRODB_PROXY_* 环境变量或 CLI 配置。采用 thread-per-core 架构，支持 RDB/AOF 持久化。",
+   "highlights": [
+    "实现 Redis 主要数据结构命令（String、List、Hash、Set、Sorted Set、Bitmap、Stream、HyperLogLog、Geo、Pub/Sub、事务与 Lua 5.4），通过 RESP2 协议与标准客户端通信",
+    "提供 HNSW 向量搜索（支持余弦、L2、内积距离及 SQ8 标量量化）、RFC-8259 JSON 文档操作与全文/标签/数值搜索命令",
+    "支持 PostgreSQL 协议缓存代理模式，提供表感知缓存失效，并具备 RDB 快照与 AOF 持久化及 16384 槽位的集群复制机制"
+   ],
+   "use_cases": [
+    "已有 Redis 客户端应用需要在支持的命令范围内使用内存键值存储，且需多线程并发处理",
+    "应用需要向量相似度搜索或 JSON 文档查询，并希望在同一服务中提供这些能力",
+    "需要为 PostgreSQL 读取查询添加内存缓存层的场景"
+   ]
+  },
+  "sha": "d4d2852bf375",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a2a76971e98": {
+  "identity": {
+   "one_liner": "将 Apple Health 导出解析为本地 SQLite 数据库，供 CLI、HTTP 与 AI 代理查询。",
+   "review": "healthsync 用 Go 编写，读取 iPhone 健康应用导出的 zip/XML 文件，解析为本地 SQLite 数据库（默认存于 ~/.healthsync/healthsync.db）。它提供 CLI 查询、HTTP 上传与查询接口，并可将数据库 schema 与 SQL 示例写入 Claude Code、Codex CLI 等 AI 代理的 skills 目录。采用流式 XML 解析（约 10MB 恒定内存处理 950MB+ 文件），支持 macOS/Linux/Windows，免 CGO。当前不支持音频暴露、洗手、经期等类型。",
+   "highlights": [
+    "支持解析约 40 类 HealthKit 指标（心率、HRV、血氧、睡眠分阶、跑步动力学等），含 steps/sleep 等的去重日汇总",
+    "提供 CLI 查询（table/json/csv 输出）、HTTP 上传与查询端点，以及 `skills install` 为 Claude Code/Codex CLI/OpenClaw 安装代理技能",
+    "流式 XML 解析实现恒定内存（约 10MB）处理大文件，INSERT OR IGNORE 去重支持幂等重复导入，纯 Go SQLite 无 CGO 依赖"
+   ],
+   "use_cases": [
+    "将 Apple Health 数据导入本地 SQLite 后用 SQL 自由分析",
+    "通过 iPhone 快捷指令经 Tailscale 向自托管 HTTP 服务上传健康导出",
+    "让本地 AI 编码代理根据自然语言问题查询个人健康数据"
+   ]
+  },
+  "sha": "1a2a76971e98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2c779a84a45": {
+  "identity": {
+   "one_liner": "自托管家庭事务组织应用，集成日历、清单、家务、餐食与墙显，AI 建议需人工批准。",
+   "review": "FamilyOS 是一个自托管的家庭组织 Web 应用，将日历、任务、购物清单、家务、食谱和家庭文档整合在一个界面中，可运行在 Raspberry Pi 等自有硬件上。其特点是 AI 助手（Hermes Agent、Claude 或任意 MCP 应用）只能提出建议，所有变更需家庭成员批准后才生效。项目处于 Beta 阶段，0.x 版本间不保证向后兼容，且尚未经过独立安全审计，README 建议通过 VPN 而非直接暴露在公网使用。",
+   "highlights": [
+    "提供共享日历（每人一色、支持重复事件与提醒）、购物清单、家务、食谱、家庭文档等模块，并支持厨房墙显（Wall 模式）展示当日信息",
+    "支持连接 Hermes Agent、Claude 或任意 MCP 应用，AI 产生的变更需经人工批准（Reject/Edit/Add），墙显设备只读、无法修改数据",
+    "提供 Docker Compose 部署（ghcr.io 镜像支持 amd64/arm64），数据存于 famos-data 卷，支持离线使用、角色、备份、Telegram、邮件、Home Assistant 集成，无付费层、无托管服务、无遥测"
+   ],
+   "use_cases": [
+    "家庭日常事务协调：共享日程、家务分配、购物与备餐规划",
+    "在厨房墙面平板或旧电视上展示当日时钟、天气、日程与购物清单（只读显示）",
+    "在自有硬件（如 Raspberry Pi）上自托管家庭数据，配合 VPN 在内网或远程使用"
+   ]
+  },
+  "sha": "d2c779a84a45",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e297a1485c7": {
+  "identity": {
+   "one_liner": "约2.5 MB的离线本地优先Android Markdown笔记本，数据存SQLite",
+   "review": "LightNotes 是一款本地优先的 Android Markdown 笔记应用，APK 约 2.54 MiB，数据存于本地 SQLite 数据库，README 声明无遥测。面向需要在手机上离线记录技术笔记和 Markdown 的用户，提供 Markwon 原生预览（不使用 WebView）、交互式复选框、ZIP/PDF/PNG/Markdown 导出，以及默认关闭的 BYOK AI 助手。README 提示日常使用应从 Releases 页下载稳定版 APK，main 分支处于开发中。",
+   "highlights": [
+    "本地 SQLite 存储，支持 Markdown 编辑与 Markwon 原生预览，不使用 WebView",
+    "支持批量多选操作及导出为 ZIP、多页 PDF（含 OLED 黑底模式）、PNG 图片、Markdown 或纯文本",
+    "图片通过 PickVisualMedia 选取并存入内部存储，解码时按屏幕宽度降采样；AI 助手默认关闭，采用 BYOK 方式"
+   ],
+   "use_cases": [
+    "在 Android 设备上离线记录和阅读 Markdown 技术笔记",
+    "将笔记导出为 PDF/PNG/Markdown 等格式用于分享或导入其他工具",
+    "需要批量整理大量笔记（README 测试集约 2,400 条）并通过文件夹和标签筛选管理"
+   ]
+  },
+  "sha": "3e297a1485c7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe4f12edc5bc": {
+  "identity": {
+   "one_liner": "面向科技园区/联合办公空间的全栈空间与考勤管理系统",
+   "review": "ManageHub 是一套面向科技园区和联合办公空间的全栈管理系统，用于成员账户、角色权限、工位使用与出勤记录的管理，支持生物识别打卡。后端为 NestJS，前端为 Next.js，数据库为 PostgreSQL，contracts 目录包含基于 Rust/Soroban 的支付托管智能合约脚手架。本地运行需 Node.js ≥18、PostgreSQL 及 Rust 工具链，前后端分别启动，需要配置 DATABASE_URL、JWT_SECRET 等环境变量。",
+   "highlights": [
+    "支持用户与员工的生物识别签到/签退，并提供账户、角色与权限管理",
+    "技术栈包含 NestJS 后端、Next.js 前端、PostgreSQL 数据库，以及 Rust/Soroban 智能合约（contracts 目录内含 payment_escrow 脚手架）",
+    "提供出席与活动日志查看，并通过 X-Service-Key 头的专用 API 密钥认证 /credits/usage 与 /credits/charge 接口"
+   ],
+   "use_cases": [
+    "科技园区或联合办公空间的成员、工位与出勤日常管理",
+    "需要基于 cookie/JWT 的前后端分离认证架构并支持跨域或代理部署的团队",
+    "探索 Stellar Soroban 智能合约与后端集成流程的开发场景"
+   ]
+  },
+  "sha": "fe4f12edc5bc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c80b397822f": {
+  "identity": {
+   "one_liner": "基于 Docker 与 FastAPI 的钓鱼框架，含 8 套登录页模板与 SQLite 凭据捕获",
+   "review": "ghostphish 是面向授权红队演练与安全研究的钓鱼框架，提供 Instagram、Facebook、Netflix、Microsoft 等 8 套登录页模板，通过 Cloudflare quick-tunnel 生成公网 HTTPS 链接，提交的凭据以结构化形式存入 SQLite。支持 Docker、裸机 Python 及 Android Termux 运行，含蜜罐字段检测与后台守护进程自动重启。README 明确要求仅限持有书面授权的测试使用。",
+   "highlights": [
+    "包含 8 个登录页模板，页面资源 base64 内嵌、提交后模拟目标站跳转，Microsoft 与 Gmail 模板实现两步式登录流程",
+    "通过 cloudflared quick-tunnel 提供公网 HTTPS 隧道，持久化 supervisor 以 setsid 后台进程运行并每 10 秒健康检查、失败自动重启",
+    "凭据写入 SQLite 的 captures 表，字段含时间戳、服务、邮箱、密码、OTP、蜜罐标记、IP、User-Agent 等；运行环境自动检测 Docker/Python，支持 Termux"
+   ],
+   "use_cases": [
+    "授权红队演练中的凭据钓鱼测试",
+    "安全研究中的钓鱼页面行为与捕获数据分析",
+    "授权范围内对蜜罐/反钓鱼检测机制的验证测试"
+   ]
+  },
+  "sha": "5c80b397822f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3f3d461809a": {
+  "identity": {
+   "one_liner": "Rust 服务多租户库：在连接层实现库/模式/行级隔离",
+   "review": "tenantry 是面向 Rust 服务的多租户库，在连接层而非 ORM 层实现租户隔离，支持三种策略：每租户一个数据库、每租户一个 schema、PostgreSQL 行级安全。租户上下文为任务作用域且不可变，无租户时操作失败而非回退默认库。提供 sqlx、SeaORM、Diesel、Laravel 集成，当前版本 0.2，API 在 1.0 前可能变动，依赖 Tokio。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite 三种数据库，三种隔离策略由启动时一行配置选择",
+    "连接预算管理：全局连接上限内按需开池，LRU 淘汰空闲池，共享池可限制单租户连接数",
+    "无租户上下文的代码返回 NoTenant 错误；行级模式下拒绝可绕过 RLS 的角色启动，并提供 rls::audit 审计"
+   ],
+   "use_cases": [
+    "需要按域名或 JWT 令牌解析租户的 Axum/Tower 多租户 SaaS 服务",
+    "已有 sqlx/SeaORM/Diesel/Laravel 代码需接入多租户且不想为每租户维护租户列和过滤器",
+    "需要批量执行全租户迁移或携带租户上下文的后台任务的运维场景"
+   ]
+  },
+  "sha": "e3f3d461809a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d89911eeecea": {
+  "identity": {
+   "one_liner": "本地优先的 9×9 原田方法曼陀罗图与习惯执行桌面应用",
+   "review": "YOU 是一款 GPLv3 开源桌面应用，实现 9×9 原田方法曼陀罗图、每日习惯打卡、三行微日志与 365 天热力图。数据存于单文件 .mmb SQLite 库（支持 AES-256-GCM 加密备份），内置 MCP 服务器供外部 AI 读写。支持 macOS、Windows 与 Linux，通过 GitHub Releases 获取安装包；构建需 Node.js 22+。安装包未签名，macOS/Windows 首次启动需手动放行。",
+   "highlights": [
+    "单文件 .mmb SQLite 存储全部图表、习惯、日志与快照，可导出 AES-256-GCM 加密备份",
+    "内置本地 MCP 服务器，提供 25 个读写工具、4 个资源与 3 个提示，支持 HTTP 与 stdio 两种接入方式",
+    "语音代理支持接入 NVIDIA NIM、OpenAI、Claude、Gemini、Ollama 等多种 AI API，含双语音引擎"
+   ],
+   "use_cases": [
+    "用 9×9 曼陀罗图进行目标拆解与每日习惯执行追踪",
+    "在无云服务依赖的本地环境中管理日志、提醒与年度热力图数据",
+    "通过 MCP 让 Claude、Cursor 等外部 AI 工具本地读写个人规划数据"
+   ]
+  },
+  "sha": "d89911eeecea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

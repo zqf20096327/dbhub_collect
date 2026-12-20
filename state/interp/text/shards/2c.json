@@ -3966,5 +3966,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ec2565d00aaf": {
+  "identity": {
+   "one_liner": "自托管、离线优先的开源餐厅 POS 与管理系统",
+   "review": "OrderRestro 是一个基于 NestJS 和 Next.js 构建的开源餐厅管理系统，包含账单、桌台、厨房显示、预订、库存、员工薪资、会计报表等 20 个模块，通过 Docker Compose 部署在用户自己的本地服务器或 NAS 上运行。断网时计费、厨房显示和打印仍可在局域网内工作；价格、税费、折扣和积分由服务端计算，并支持 UPI 二维码收款。面向餐厅、咖啡馆等餐饮经营者。",
+   "highlights": [
+    "单套 Docker Compose 栈在本地服务器运行，断网时保留计费、厨房显示和打印功能",
+    "支持 UPI 二维码支付、QR/NFC 桌台点餐、多站点税务（GST、US Sales Tax、EU VAT、西班牙 IVA）",
+    "提供 REST API、Swagger、MCP server、签署 webhook，以及 Android 应用与多平台安装脚本"
+   ],
+   "use_cases": [
+    "网络不稳定环境下需要本地网络运行的堂食、外带、外卖餐厅运营",
+    "需在自有服务器上管理多分店库存、采购、员工考勤薪资与会计的餐饮经营者",
+    "通过 CasaOS/ZimaOS、TrueNAS 等家庭或小型 NAS 平台自托管部署的场景"
+   ]
+  },
+  "sha": "ec2565d00aaf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "215533fbab63": {
+  "identity": {
+   "one_liner": "自托管的空间数据目录平台，整合分散数据并支持地图、故事与仪表盘发布。",
+   "review": "GeoLens 是一个开源自托管的空间数据目录系统，面向空间数据分散在文件、数据库与网络服务中的团队。它将 Shapefile、GeoPackage、GeoTIFF 等上传数据、PostGIS 表和远程服务导入统一目录，记录来源并追踪刷新状态；支持浏览器内建图、故事与仪表盘，并通过 OGC API、STAC、DCAT 等标准接口供 QGIS、脚本与 AI 代理读取。部署依赖 Docker Compose（建议 8 GB 内存），Apache-2.0 许可，无遥测。",
+   "highlights": [
+    "支持上传多格式文件（GeoTIFF 转为 COG）、原位提供 PostGIS 表、导入 ArcGIS/WFS/OGC API 服务并按需刷新，可引用远程 STAC 资产",
+    "以 OGC API Features/Records、STAC 1.0、DCAT、矢量与 COG 瓦片等标准暴露数据，附 CLI、Python/TypeScript SDK 和 MCP 服务器",
+    "每个数据集记录来源、刷新时间与更新节奏，检查上游服务可用性与 schema 变更，支持版本恢复"
+   ],
+   "use_cases": [
+    "将分散在文件共享、数据库与网络服务中的空间数据整合为统一目录并追踪来源",
+    "在浏览器中构建地图、故事与仪表盘，按组或公开共享并可嵌入外部站点",
+    "为 QGIS、脚本和 AI 代理提供 OGC API 与 STAC 标准的数据访问接口"
+   ]
+  },
+  "sha": "215533fbab63",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9152ab4d219": {
+  "identity": {
+   "one_liner": "基于 Effect v4 的 monorepo，构建面向 solo IP 律师事务所的引证溯源工作台",
+   "review": "该项目是一个公开的 Effect v4 monorepo，用于构建 Prose-to-Proof——面向 solo 知识产权执业律师的引证溯源工作台。文档输入后由模型提出候选主张，只有当引用原文精确复现且律师批准后才写入实践记忆。仓库由人类操作、AI 编码代理在 CI 门禁与哈希链执行记录下编写代码。运行需 Bun 与 Docker，依赖 PostgreSQL、Tauri、MCP 等技术栈。",
+   "highlights": [
+    "引用跨度必须在原文中精确复现才能跨过证据边界，机器输出本身不具引用权威",
+    "代理工具调用默认拒绝，每次裁决（含拒绝）写入哈希链的追加式执行记录",
+    "全部变更须通过覆盖回归、安全扫描、SAST 等门禁，且评审发现阻止合并"
+   ],
+   "use_cases": [
+    "知识产权律师在本地管理办公行动、事项、发明人、权利要求与期限的文档与证据",
+    "通过只读 MCP 服务器让 Claude Desktop 查询本地实践图谱而不上传语料库",
+    "研究 AI 代理协同编码流程：目标包驱动、门禁准入与可审计执行记录"
+   ]
+  },
+  "sha": "c9152ab4d219",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33c62435bbc6": {
+  "identity": {
+   "one_liner": "本地优先的微信 4.x MCP 服务器与 SQLCipher 4 解密器，支持 macOS/Windows。",
+   "review": "wechat-mcp 是面向微信 4.x 的本地优先工具集，包含纯 Python 实现的 SQLCipher 4 解密器、FastMCP 服务器（48/38 个工具）、REST API 与受控的 iLink 发送桥。它读取本地解密后的聊天、联系人、朋友圈、收藏等数据，提供 FTS5 加本地向量的混合搜索、kqueue 增量同步、多账号隔离与防撤回归档。面向希望在 Claude Desktop、Cursor 等客户端中访问本地微信数据的用户，需授予完全磁盘访问权限并配置密钥；所有数据留在本地，不做云端上传。",
+   "highlights": [
+    "提供 48 个 FastMCP 工具（--core-only 为 38 个），以及端口 8300 的 bearer 认证 REST API 和 8301 的 SSE 推送",
+    "支持 SQLite FTS5 与本地 Ollama/OpenAI 向量的 RRF 混合搜索、kqueue 增量同步与 LaunchAgent 后台守护",
+    "支持多账号运行时隔离：独立配置、快照目录与 MCP 服务器，通过 isolation 检查阻断重叠存储路径"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor 等客户端中通过 MCP 查询本地微信聊天记录与联系人",
+    "对聊天、收藏、朋友圈数据做本地混合搜索及导出为 Obsidian/HTML/CSV/JSONL",
+    "双微信账号并行使用时为每个账号运行隔离的同步与 MCP 服务"
+   ]
+  },
+  "sha": "33c62435bbc6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6cd91add970b": {
+  "identity": {
+   "one_liner": "面向 Trellis 的 Ansible 剧本，实现 WordPress 数据库与上传文件的推拉同步。",
+   "review": "该项目提供 database.yml、uploads.yml 两个 Ansible 剧本和 sync.sh 脚本，用于在 Trellis 管理的 WordPress（Bedrock）站点的开发环境与 staging/production 之间推送或拉取数据库和上传文件。使用前需把文件复制到 Trellis 根目录，依赖 Trellis 自带的 Ansible（含 ansible.posix 集合）；数据库同步前会自动生成带时间戳的备份，开发环境运行需启动 Vagrant 虚拟机。",
+   "highlights": [
+    "通过 sync.sh 一条命令按环境、站点、类型（database/uploads/all）和模式（push/pull）执行同步",
+    "每次数据库同步导入前自动保存 db-backup-YYYYMMDDTHHMMSS.sql.gz 备份",
+    "上传文件同步为非破坏性操作，只新增或更新文件，不删除缺失文件；数据库同步时执行 URL 替换并支持 skip_guids=true 跳过 GUID 列"
+   ],
+   "use_cases": [
+    "在 Trellis/Bedrock 架构的 WordPress 项目中把开发环境数据推送到 staging 或 production，或反向拉取",
+    "需要在数据库同步前自动备份、并可跳过生产环境 GUID 替换的迁移流程",
+    "同步媒体库上传文件，且保留目标环境中已有但不存在于源端的文件"
+   ]
+  },
+  "sha": "6cd91add970b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e65e8880af3b": {
+  "identity": {
+   "one_liner": "自托管 DMARC 监控服务，收取并解析 rua= 邮箱报告并图表化展示。",
+   "review": "面向机构的开源自托管 DMARC 聚合报告监控系统：指向接收 rua= 报告的邮箱，后台轮询收集、解析并生成图表，支持多域名与多客户端，数据留存于自身基础设施。基于 ASP.NET Core + React + PostgreSQL 构建，提供 Docker Compose、Render/Railway/Coolify 等部署方式；首次启动后注册锁定，需自行生成加密密钥且更换后已存邮箱凭据不可解密。",
+   "highlights": [
+    "支持无限域名与多客户端，后台循环轮询邮箱自动摄取 DMARC 报告",
+    "同一镜像提供 api/worker/all/migrate 四种 APP_MODE，支持外部 PostgreSQL 与 worker 分离部署",
+    "提供 /api/v1 下的域名、客户端、分析汇总、告警规则与邮箱同步等 REST 端点，支持 OIDC（含 Zitadel、Microsoft Entra ID）与 AWS RDS IAM 认证"
+   ],
+   "use_cases": [
+    "需要自托管 DMARC 监控且报告数据不出基础设施的机构",
+    "管理多个客户域名的代理服务商",
+    "通过 Kubernetes/Helm 或 Render/Railway/Coolify 部署邮件安全报告平台"
+   ]
+  },
+  "sha": "e65e8880af3b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ac613a2b0f2": {
+  "identity": {
+   "one_liner": "MCP 方式为编码代理提供只读 Postgres 访问，并附带本地 PostgreSQL 管理 GUI。",
+   "review": "pglens 通过 `pglens mcp` 以 stdio 方式向 Claude Code、Cursor、Codex 提供单连接的只读 Postgres 访问，写入需经 Agent requests 页面人工批准后以事务执行；同时提供本地 Web 界面，支持浏览、无代码编辑、CSV/JSON 导入导出、ER 图与 schema diff。默认绑定 127.0.0.1，无遥测。适合需要在代理工作流中管控数据库写入的团队与个人开发者。",
+   "highlights": [
+    "MCP 工具包含 list_tables、describe_table、query（READ ONLY 事务、15 秒超时、默认 100 行）与 propose_write，写入需人工批准",
+    "无代码操作的每个动作提供 Show SQL，服务端将结构化规格转为参数化查询",
+    "支持 schema diff 生成正反向迁移、ER 图导出 SVG/Mermaid、AI 模式生成 SQL 前先 EXPLAIN 校验并计数行数"
+   ],
+   "use_cases": [
+    "让编码代理安全读取生产/开发库，写入走审批流程",
+    "需要本地运行的 Postgres 数据浏览、编辑与备份工具",
+    "通过 schema diff 比对两个连接并生成迁移 SQL"
+   ]
+  },
+  "sha": "8ac613a2b0f2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e9ef1fa3fa2": {
+  "identity": {
+   "one_liner": "Windows 玻璃态桌面任务管理工具，以截止时间倒计时与多级提醒为核心机制",
+   "review": "CheckIt 是面向 Windows 10/11 用户的桌面任务管理应用，基于 Tauri 2（Rust 后端 + React 19 前端）构建，数据以 SQLite 存储于本地。它围绕截止时间提供悬浮倒计时小组件和可配置的多级提醒，由 Rust 后台调度器独立执行并支持重启、休眠后补查。普通用户通过安装包即可使用，无需开发环境。",
+   "highlights": [
+    "桌面悬浮小组件支持拖动、缩放、置顶、收起，位置与大小自动记忆，关闭窗口可驻留系统托盘",
+    "每个任务可配置多个提醒时间点（提前 1 天至截止时刻及自定义），支持屏幕居中弹窗与 Windows 系统通知两种方式",
+    "数据本地 SQLite 持久化（WAL 模式），提供手动备份恢复与每 24 小时自动备份轮换，完全离线可用"
+   ],
+   "use_cases": [
+    "记录带截止时间的任务，通过桌面悬浮倒计时组件持续查看剩余时长与逾期标记",
+    "为重要截止时间配置多级提醒，防止遗忘，提醒在应用重启或休眠恢复后可补查恢复",
+    "需要本地离线数据存储与定期自动备份的个人任务管理"
+   ]
+  },
+  "sha": "1e9ef1fa3fa2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68776e1306d7": {
+  "identity": {
+   "one_liner": "在宿主程序内运行 LLM agent 的 Rust 框架，含工具、记忆、RAG 与可恢复工作流",
+   "review": "Troupekit 是开源 Rust 框架，用于在自有程序内定义和运行 LLM agent：以 #[agent] 宏或 persona TOML 定义，通过 Workflow::parse 与 GraphRun 执行可检查点的图工作流。模型支持 Anthropic/OpenAI/Gemini、OpenAI 兼容服务及经 llama.cpp 的本地 GGUF。当前版本 0.4，1.0 前 API 可能在小版本间变更；llama 特性需 CMake 和 llama.cpp 源码。",
+   "highlights": [
+    "提供 #[agent]/#[tool] 宏与 persona TOML 两种 agent 定义方式，支持 Troupe::builder().sqlite(path) 将检查点、记忆、队列写入单个 SQLite 文件，进程被杀死后可恢复运行",
+    "支持 Anthropic、OpenAI、Gemini、OpenAI 兼容服务器调用及本地 GGUF 模型（llama.cpp），可用 route policy 在模型间按调用选择",
+    "内置关键词、向量与混合检索（HNSW、f16/i8 量化索引），并通过 UniFFI/PyO3 提供 Swift、Kotlin、Python 绑定"
+   ],
+   "use_cases": [
+    "需要崩溃后从 SQLite 检查点恢复的长流程 agent 工作流",
+    "在 iOS/Android/macOS 应用中内嵌本地 GGUF 或云端模型驱动的 agent（经 Swift/Kotlin 绑定）",
+    "从本地 Markdown 文档构建索引并做关键词/向量/混合检索的问答程序"
+   ]
+  },
+  "sha": "68776e1306d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48309d3bc031": {
+  "identity": {
+   "one_liner": "自托管的一体化工作应用，集成任务、聊天、文档与可选 AI。",
+   "review": "Workaio 是一个 MIT 许可的自托管应用，将任务看板、频道聊天、审批与考勤、协作文档与白板整合到一次 Docker 安装中，供公司团队在自己的服务器上运行。AI 功能可选，可接入 API 密钥、OpenAI 兼容服务或本机模型，所有 AI 修改需人工确认。最低要求 2 核 CPU、2GB 内存；通过安装脚本部署，支持 Docker Compose 与多平台模板，界面提供英文、越南语、中文和西班牙语。",
+   "highlights": [
+    "任务模块包含看板、列表、时间线、子任务、依赖、循环任务与目标",
+    "支持频道聊天、带议程/纪要/行动项的会议、按国家配置的假期与考勤审批",
+    "AI 连接支持 API 密钥、OpenAI 兼容服务器或本机模型（Ollama、LM Studio 等），可生成 Word/Excel/PowerPoint 文件"
+   ],
+   "use_cases": [
+    "公司在自有服务器或云 VPS 上运行内部项目管理、聊天与文档协作",
+    "需要审批流（请假、采购、支付、差旅）与打卡考勤的团队管理",
+    "在本地大模型或自有 API 密钥上使用 AI 问答与任务自动化的自托管环境"
+   ]
+  },
+  "sha": "48309d3bc031",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "231920defb38": {
+  "identity": {
+   "one_liner": "基于 Flutter 的本地离线记账与预算应用，数据存于 SQLite。",
+   "review": "Pocketly 是用 Flutter 构建的开源记账与预算应用，支持 Android 与 iOS。数据全部存储在本地 SQLite，应用不申请网络权限，提供账户管理、预算、周期性支付、统计分析、CSV/JSON 导出及应用锁等功能。构建需 Flutter 3.47/Dart 3.13 以上，采用 MIT 许可证发布。",
+   "highlights": [
+    "支持多账户、预算、周期性收支、分类分析、日历视图与账户间转账，资金以整数分存储",
+    "本地 SQLite 存储且不请求网络权限，提供 CSV 导出与 JSON 备份恢复",
+    "支持 14 种语言（含阿拉伯语 RTL）、43 种货币、6 种日期格式及指纹/Face ID 应用锁"
+   ],
+   "use_cases": [
+    "需要在无网络环境下记录个人收支与预算的用户",
+    "希望以 CSV/JSON 形式自行导出和备份财务数据的场景",
+    "面向多语言、多货币使用者的个人记账需求"
+   ]
+  },
+  "sha": "231920defb38",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e1211e983d6": {
+  "identity": {
+   "one_liner": "闭卷备考 Agent Skill，分轮出题、逐问评阅并追踪考点掌握进度",
+   "review": "exam-prep 是一个以技能目录形式分发的 Agent Skill，用于闭卷考试前的集中练习。用户把课件、作业、历年试题放入课程目录的 raw/ 子目录，Agent 核对考试范围、生成考点表、分轮发卷，逐问对照标答与采分点评阅，并按判定更新考点状态。引擎为纯 Python 标准库实现，需要 Python 3.11 及以上版本和能读写本地文件的宿主 Agent；数据明文保存在课程目录的 _agent/prep/ 下。",
+   "highlights": [
+    "零第三方依赖：引擎基于 Python 3.11+ 标准库实现，复制 skills/exam-prep/ 目录即可安装",
+    "逐问评阅机制：按发卷时的原题、标答与采分点给出 6 档判定（全对/粗心/有错/非独立/未做/废题），支持争议改判与标答勘误",
+    "考点状态机：按主测/辅测与粗心、非独立等规则维护未测/待复测/初步过/已过四态进度，每轮 15–25 分钟并控制复测名额"
+   ],
+   "use_cases": [
+    "期末复习等闭卷考试前，需要按课程材料确定范围并集中刷题的备考",
+    "涉及理解、推导和计算类课程的分轮渐进练习与滚动复测",
+    "考试结束后结合真题回忆做覆盖盲区复盘，并将改进经验用于下一门课"
+   ]
+  },
+  "sha": "1e1211e983d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

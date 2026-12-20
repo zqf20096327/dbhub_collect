@@ -38441,5 +38441,6249 @@
    ]
   ],
   "at": "2026-12-17"
+ },
+ "3105dbf6bb23+2": {
+  "fn": "buqiyuan/nest-admin",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "OpenRepos commit activity license repo size top language"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "- 前端项目地址：传送门"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    20,
+    7,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "- sql 文件：/deploy/sql/nest_admin.sql 用于数据库初始化"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    21,
+    22
+   ],
+   [
+    "replace",
+    22,
+    25,
+    22,
+    25,
+    [
+     " - 公共配置: .env",
+     " - 开发环境模板: .env.development.example",
+     " - 生产环境模板: .env.production.example"
+    ]
+   ],
+   [
+    "equal",
+    25,
+    43,
+    25,
+    43
+   ],
+   [
+    "replace",
+    43,
+    45,
+    43,
+    45,
+    [
+     "- `mysql` `8.x`+ 或 `PostgreSQL` `13`+（二选一，见切换到 PostgreSQL），`redis` `6.2`+（验证码使用 `GETDEL`）",
+     "- 使用 `pnpm` `12` 安装项目依赖（版本由 `packageManager` 字段锁定，执行 `corepack enable` 即可）"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    45,
+    48
+   ],
+   [
+    "replace",
+    48,
+    61,
+    48,
+    61,
+    [
+     "|分类|选型|",
+     "|---|---|",
+     "|框架|NestJS 12，HTTP 层使用官方 `@nestjs/platform-node`|",
+     "|ORM|TypeORM 1，MySQL（`mysql2`）/ PostgreSQL（`pg`）通过 `DB_TYPE` 切换，迁移按驱动分别维护|",
+     "|模块协作|跨模块副作用（权限缓存刷新、SSE 通知）通过 `@nestjs/event-emitter` 领域事件解耦，Service 之间无循环依赖|",
+     "|缓存 / 限流|Redis（`ioredis`），接口缓存基于 cache-manager 7，限流计数存放在 Redis，多实例共享|",
+     "|队列 / 定时任务|BullMQ Job Scheduler，系统定时任务与用户任务均为分布式调度，多实例只执行一次|",
+     "|认证|`@nestjs/jwt` 自定义守卫（无 passport），scrypt 密码哈希，旧 md5 密码登录时自动升级|",
+     "|日志|`nestjs-pino`，开发环境 `pino-pretty`，生产输出 JSON 到 stdout，可选按天滚动文件|",
+     "|配置|`@nestjs/config` + Zod 启动时校验全部环境变量|",
+     "|实时通信|Socket.IO Redis adapter；SSE 通过 Redis Pub/Sub 跨实例推送|",
+     "|健康检查|`@nestjs/terminus`，`/api/health/live` 存活探针、`/api/health/ready` 就绪探针（数据库 + Redis）|",
+     "|测试 / 规范|Vitest、ESLint（`@antfu/eslint-config`）、TypeScript 6 `strict`；PR 上跑 lint / 类型检查 / 测试，并在 MySQL 与 PostgreSQL 上各跑一遍迁移|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    64,
+    61,
+    64
+   ],
+   [
+    "replace",
+    64,
+    67,
+    64,
+    67,
+    [
+     "|账号|密码|权限|",
+     "|:-------:|:----:|:--------:|",
+     "|admin|a123456|超级管理员|"
+    ]
+   ],
+   [
+    "equal",
+    67,
+    74,
+    67,
+    74
+   ],
+   [
+    "replace",
+    74,
+    77,
+    74,
+    77,
+    [
+     "|账号|密码|权限|",
+     "|:-------:|:----:|:--------:|",
+     "|admin|a123456|超级管理员|"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    152,
+    77,
+    152
+   ],
+   [
+    "replace",
+    152,
+    153,
+    152,
+    153,
+    [
+     " 启动成功后，通过 <http://localhost:7001/api-docs/> 访问。"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    188,
+    153,
+    188
+   ],
+   [
+    "replace",
+    188,
+    189,
+    188,
+    189,
+    [
+     "更多细节，请移步至官方文档"
+    ]
+   ],
+   [
+    "equal",
+    189,
+    254,
+    189,
+    254
+   ],
+   [
+    "replace",
+    254,
+    260,
+    254,
+    260,
+    [
+     "- 接口动词调整（前端 vue3-antdv-admin 已同步）：",
+     " - 字典类型、字典项、参数配置的更新由 `POST /:id` 改为 `PUT /:id`",
+     " - 退出登录由 `GET /account/logout` 改为 `POST`",
+     " - 修改资料由 `PUT /account/update` 改为 `PUT /account/profile`",
+     " - 修改密码 `/account/password`、`/system/users/:id/password` 由 `POST` 改为 `PUT`",
+     " - 任务的 `once` / `start` / `stop` 由 `PUT` 改为 `POST`"
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    260,
+    261
+   ],
+   [
+    "replace",
+    261,
+    266,
+    261,
+    266,
+    [
+     " - 用户的 `roles` / `dept` 只包含 `{ id, name }`",
+     " - 部门用 `parentId` 代替 `parent` 对象",
+     " - 任务日志的 `task` 只包含 `{ id, name }`",
+     " - `/account/profile` 新增 `id`，不再返回 `roles`",
+     " - 没有下级的菜单 / 部门不返回 `children`"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    268,
+    266,
+    268
+   ],
+   [
+    "replace",
+    268,
+    273,
+    268,
+    273,
+    [
+     " - 上传凭证接口由 `GET /netdisk/manage/token` 改为按文件申请的 `POST /netdisk/manage/upload-ticket`。",
+     " - 新增 `GET /netdisk/manage/preview` 获取图片缩略图地址。",
+     " - 文件详情去掉七牛特有的 `type`、`md5` 字段。",
+     " - 修复：重命名文件夹 `a` 时会误改 `ab/` 下的文件；把文件夹复制 / 移动到自身子目录会无限递归，现在返回 `1407`；对不存在的文件操作返回 `1406` 而不是 500。",
+     " - 网盘概览的缓存时间原本误按秒写成 `3600`（cache-manager 7 的单位是毫秒，实际只缓存 3.6 秒），已改为 1 小时。"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    278,
+    273,
+    278
+   ],
+   [
+    "replace",
+    278,
+    279,
+    278,
+    279,
+    [
+     "系统截图 1"
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    279,
+    280
+   ],
+   [
+    "replace",
+    280,
+    281,
+    280,
+    281,
+    [
+     "系统截图 2"
+    ]
+   ],
+   [
+    "equal",
+    281,
+    282,
+    281,
+    282
+   ],
+   [
+    "replace",
+    282,
+    283,
+    282,
+    283,
+    [
+     "系统截图 3"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    283,
+    284
+   ],
+   [
+    "replace",
+    284,
+    285,
+    284,
+    285,
+    [
+     "系统截图 4"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    291,
+    285,
+    291
+   ],
+   [
+    "replace",
+    291,
+    294,
+    291,
+    292,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    292,
+    293
+   ],
+   [
+    "replace",
+    295,
+    297,
+    293,
+    294,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "0e03253eecc4+2": {
+  "fn": "Dicklesworthstone/beads_rust",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    5,
+    2,
+    3,
+    [
+     " br - Fast, non-invasive issue tracker for git repositories"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    7,
+    [
+     "License: MIT",
+     "Rust",
+     "SQLite"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    9,
+    [
+     "A Rust port of Steve Yegge's beads, frozen at the \"classic\" SQLite + JSONL architecture I built my Agent Flywheel tooling around."
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "Quick Start | Commands | Configuration | VCS Integration | FAQ"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    20,
+    12,
+    13,
+    [
+     " Quick Install "
+    ]
+   ],
+   [
+    "equal",
+    20,
+    25,
+    13,
+    18
+   ],
+   [
+    "replace",
+    25,
+    26,
+    18,
+    19,
+    [
+     " Works on Linux, macOS, and Windows (WSL). Auto-detects your platform and downloads the right binary. "
+    ]
+   ],
+   [
+    "equal",
+    26,
+    27,
+    19,
+    20
+   ],
+   [
+    "replace",
+    27,
+    31,
+    20,
+    21,
+    [
+     " Useful install flags: <code>--skip-skills</code> to skip all Claude Code / Codex skills, or <code>--with-migration-skill</code> to also install the bd-to-br-migration skill (skipped by default; only needed when moving off classic <code>bd</code>). "
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    21,
+    24
+   ],
+   [
+    "replace",
+    34,
+    35,
+    24,
+    25,
+    [
+     "I (Jeffrey Emanuel) LOVE Steve Yegge's Beads project. Discovering it and seeing how well it worked together with my MCP Agent Mail was a truly transformative moment in my development workflows and professional life. This quickly also led to beads_viewer (bv), which added another layer of analysis to beads that gives swarms of agents the insight into what beads they should work on next to de-bottleneck the development process and increase velocity. I'm very grateful for finding beads when I did and to Steve for making it."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    25,
+    26
+   ],
+   [
+    "replace",
+    36,
+    37,
+    26,
+    27,
+    [
+     "At this point, my Agent Flywheel System is built around beads operating in a specific way. As Steve continues evolving beads toward GasTown and beyond, our use cases have naturally diverged. The hybrid SQLite + JSONL-git architecture that I built my tooling around (and independently mirrored in MCP Agent Mail) is being replaced with approaches better suited to Steve's vision."
+    ]
+   ],
+   [
+    "equal",
+    37,
+    41,
+    27,
+    31
+   ],
+   [
+    "delete",
+    41,
+    43,
+    31,
+    31
+   ],
+   [
+    "equal",
+    43,
+    68,
+    31,
+    56
+   ],
+   [
+    "replace",
+    68,
+    69,
+    56,
+    57,
+    [
+     "|Feature|br|GitHub Issues|Jira|TODO comments|"
+    ]
+   ],
+   [
+    "equal",
+    69,
+    70,
+    57,
+    58
+   ],
+   [
+    "replace",
+    70,
+    81,
+    58,
+    67,
+    [
+     "|Works offline|**Yes**|No|No|Yes|",
+     "|Lives in repo|**Yes**|No|No|Yes|",
+     "|Tracks dependencies|**Yes**|Limited|Yes|No|",
+     "|Zero cost|**Yes**|Free tier|No|Yes|",
+     "|No account required|**Yes**|No|No|Yes|",
+     "|Machine-readable|**Yes** (`--json`)|API only|API only|No|",
+     "|Git-friendly sync|**Yes** (JSONL)|N/A|N/A|N/A|",
+     "|Non-invasive|**Yes**|N/A|N/A|Yes|",
+     "|AI agent integration|**Yes**|Limited|Limited|No|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    88,
+    67,
+    74
+   ],
+   [
+    "replace",
+    88,
+    117,
+    74,
+    75,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    75,
+    76
+   ],
+   [
+    "delete",
+    118,
+    120,
+    76,
+    76
+   ],
+   [
+    "equal",
+    120,
+    173,
+    76,
+    129
+   ],
+   [
+    "replace",
+    173,
+    197,
+    129,
+    130,
+    [
+     "…（24 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    197,
+    207,
+    130,
+    140
+   ],
+   [
+    "replace",
+    207,
+    212,
+    140,
+    141,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    212,
+    229,
+    141,
+    158
+   ],
+   [
+    "replace",
+    229,
+    238,
+    158,
+    159,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    238,
+    266,
+    159,
+    187
+   ],
+   [
+    "delete",
+    266,
+    268,
+    187,
+    187
+   ],
+   [
+    "equal",
+    268,
+    272,
+    187,
+    191
+   ],
+   [
+    "replace",
+    272,
+    273,
+    191,
+    192,
+    [
+     "|Aspect|br (Rust)|beads (Go)|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    274,
+    192,
+    193
+   ],
+   [
+    "replace",
+    274,
+    280,
+    193,
+    199,
+    [
+     "|Git operations|**No automatic commits/pushes/pulls**; reporting commands can inspect git history|Auto-commit, hooks|",
+     "|Storage|SQLite + JSONL|Dolt/SQLite|",
+     "|Background daemon|**No**|Yes|",
+     "|Hook installation|**Manual**|Automatic|",
+     "|Binary size|~26 MiB stripped executable, ~11 MiB compressed (v0.6.0, x86_64 Linux GNU; dynamically linked)|~30+ MB|",
+     "|Scope|Local CLI, sync, recovery, and agent workflows|Feature-rich ecosystem|"
+    ]
+   ],
+   [
+    "equal",
+    280,
+    294,
+    199,
+    213
+   ],
+   [
+    "replace",
+    294,
+    295,
+    213,
+    214,
+    [
+     "|Aspect|br|GitHub Issues|"
+    ]
+   ],
+   [
+    "equal",
+    295,
+    296,
+    214,
+    215
+   ],
+   [
+    "replace",
+    296,
+    302,
+    215,
+    221,
+    [
+     "|Works offline|**Yes**|No|",
+     "|Lives in repo|**Yes**|Separate|",
+     "|Dependencies|**Yes**|Workarounds|",
+     "|Custom fields|Via labels|Limited|",
+     "|Machine API|`--json` flag|REST API|",
+     "|Cost|Free|Free (limits)|"
+    ]
+   ],
+   [
+    "equal",
+    302,
+    305,
+    221,
+    224
+   ],
+   [
+    "replace",
+    305,
+    306,
+    224,
+    225,
+    [
+     "|Aspect|br|Linear/Jira|"
+    ]
+   ],
+   [
+    "equal",
+    306,
+    307,
+    225,
+    226
+   ],
+   [
+    "replace",
+    307,
+    314,
+    226,
+    231,
+    [
+     "|Setup time|1 command|Account + config|",
+     "|Cost|Free|$8-15/user/mo|",
+     "|Works offline|**Yes**|Limited|",
+     "|Learning curve|CLI|GUI + workflows|",
+     "|Git integration|Native|Webhooks|"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    345,
+    231,
+    262
+   ],
+   [
+    "replace",
+    345,
+    350,
+    262,
+    263,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    481,
+    263,
+    394
+   ],
+   [
+    "delete",
+    481,
+    483,
+    394,
+    394
+   ],
+   [
+    "equal",
+    483,
+    557,
+    394,
+    468
+   ],
+   [
+    "delete",
+    557,
+    559,
+    468,
+    468
+   ],
+   [
+    "equal",
+    559,
+    563,
+    468,
+    472
+   ],
+   [
+    "replace",
+    563,
+    564,
+    472,
+    473,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    564,
+    565,
+    473,
+    474
+   ],
+   [
+    "replace",
+    565,
+    575,
+    474,
+    484,
+    [
+     "|`init`|Initialize workspace|`br init`|",
+     "|`create`|Create issue|`br create \"Title\" -p 1 --type bug`|",
+     "|`q`|Quick capture (ID only)|`br q \"Fix typo\"`|",
+     "|`show`|Show issue details|`br show br-abc123`|",
+     "|`update`|Update issue|`br update br-abc123 --priority 0`|",
+     "|`close`|Close issue|`br close br-abc123 --reason \"Done\"`|",
+     "|`reopen`|Reopen closed issue|`br reopen br-abc123`|",
+     "|`delete`|Delete issue (tombstone)|`br delete br-abc123`|",
+     "|`defer`|Schedule issue for later|`br defer br-abc123 --until tomorrow`|",
+     "|`undefer`|Make deferred issue ready again|`br undefer br-abc123`|"
+    ]
+   ],
+   [
+    "equal",
+    575,
+    578,
+    484,
+    487
+   ],
+   [
+    "replace",
+    578,
+    579,
+    487,
+    488,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    579,
+    580,
+    488,
+    489
+   ],
+   [
+    "replace",
+    580,
+    593,
+    489,
+    502,
+    [
+     "|`list`|List issues|`br list --status open --priority 0-1`|",
+     "|`list --tree`|Group children under their parents with tree connectors|`br list --tree`|",
+     "|`list --fields`|Select which keys appear in each JSON/TOON row (columns only, never rows)|`br list --json --fields id,title,priority`|",
+     "|`ready`|Actionable work|`br ready`|",
+     "|`ready --brief`|Actionable work without long free-text fields (for agents selecting work)|`br ready --brief --json`|",
+     "|`blocked`|Blocked issues|`br blocked --json \\|jq '.issues[]'`|",
+     "|`search`|Full-text search|`br search \"authentication\"`|",
+     "|`stale`|Stale issues|`br stale --days 30`|",
+     "|`coordination status`|Hidden in-progress claim diagnosis|`br coordination status --json`|",
+     "|`count`|Count with grouping|`br count --by status`|",
+     "|`query save`|Save the current filter set under a name|`br query save mine --status open --assignee alice`|",
+     "|`query run`|Run a saved query (extra filters override the saved ones)|`br query run mine --priority 0-1`|",
+     "|`query list` / `query delete`|List or delete saved queries|`br query delete mine`|"
+    ]
+   ],
+   [
+    "equal",
+    593,
+    596,
+    502,
+    505
+   ],
+   [
+    "replace",
+    596,
+    597,
+    505,
+    506,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    597,
+    598,
+    506,
+    507
+   ],
+   [
+    "replace",
+    598,
+    604,
+    507,
+    513,
+    [
+     "|`dep add`|Add dependency|`br dep add br-child br-parent`|",
+     "|`dep import`|Bulk import dependency JSONL|`br dep import edges.jsonl --robot`|",
+     "|`dep remove`|Remove one dependency type|`br dep remove br-child br-parent --type blocks`|",
+     "|`dep list`|List dependencies|`br dep list br-abc123`|",
+     "|`dep tree`|Dependency tree|`br dep tree br-abc123`|",
+     "|`dep cycles`|Find cycles|`br dep cycles`|"
+    ]
+   ],
+   [
+    "equal",
+    604,
+    625,
+    513,
+    534
+   ],
+   [
+    "replace",
+    625,
+    626,
+    534,
+    535,
+    [
+     "See the migration reference for eligibility and undo."
+    ]
+   ],
+   [
+    "equal",
+    626,
+    629,
+    535,
+    538
+   ],
+   [
+    "replace",
+    629,
+    630,
+    538,
+    539,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    630,
+    631,
+    539,
+    540
+   ],
+   [
+    "replace",
+    631,
+    636,
+    540,
+    545,
+    [
+     "|`label add`|Add labels|`br label add br-abc123 backend urgent`|",
+     "|`label remove`|Remove label|`br label remove br-abc123 urgent`|",
+     "|`label list`|List issue labels|`br label list br-abc123`|",
+     "|`label list-all`|All labels in project|`br label list-all`|",
+     "|`label rename`|Rename a label on every issue that carries it|`br label rename backend platform`|"
+    ]
+   ],
+   [
+    "equal",
+    636,
+    639,
+    545,
+    548
+   ],
+   [
+    "replace",
+    639,
+    640,
+    548,
+    549,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    640,
+    641,
+    549,
+    550
+   ],
+   [
+    "replace",
+    641,
+    646,
+    550,
+    555,
+    [
+     "|`comments add`|Add comment|`br comments add br-abc123 \"Found root cause\"`|",
+     "|`comments list`|List comments|`br comments list br-abc123`|",
+     "|`comments edit`|Replace an active comment's text|`br comments edit br-abc123 7 \"Corrected summary\"`|",
+     "|`comments redact`|Remove text, keeping a visible marker|`br comments redact br-abc123 7`|",
+     "|`comments delete`|Logically delete, keeping a sync marker|`br comments delete br-abc123 7`|"
+    ]
+   ],
+   [
+    "equal",
+    646,
+    652,
+    555,
+    561
+   ],
+   [
+    "replace",
+    652,
+    653,
+    561,
+    562,
+    [
+     "existing Git history or backups. See the comment command reference"
+    ]
+   ],
+   [
+    "equal",
+    653,
+    657,
+    562,
+    566
+   ],
+   [
+    "replace",
+    657,
+    658,
+    566,
+    567,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    658,
+    659,
+    567,
+    568
+   ],
+   [
+    "replace",
+    659,
+    670,
+    568,
+    579,
+    [
+     "|`epic`|Manage epic rollups|`br epic status --eligible-only`|",
+     "|`graph`|Show what an issue unblocks (its dependents)|`br graph br-abc123`|",
+     "|`graph --dependencies`|Show what is blocking an issue|`br graph br-abc123 --dependencies`|",
+     "|`lint`|Check issues for missing template sections|`br lint --status all`|",
+     "|`orphans`|List open issues referenced in commits|`br orphans`|",
+     "|`changelog`|Generate changelog from closed issues|`br changelog --since-tag v0.1.44`|",
+     "|`history list`|List bounded local JSONL history backups|`br history list`|",
+     "|`history diff`|Diff a backup against the current JSONL|`br history diff issues.2026-09-01T12-00-00.jsonl`|",
+     "|`history restore`|Restore a backup (`--force` when issues.jsonl exists)|`br history restore issues.2026-09-01T12-00-00.jsonl --force`|",
+     "|`history prune`|Prune old backups|`br history prune --max-bytes 1073741824`|",
+     "|`status`|Alias for project statistics|`br status`|"
+    ]
+   ],
+   [
+    "equal",
+    670,
+    673,
+    579,
+    582
+   ],
+   [
+    "replace",
+    673,
+    674,
+    582,
+    583,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    674,
+    675,
+    583,
+    584
+   ],
+   [
+    "replace",
+    675,
+    689,
+    584,
+    598,
+    [
+     "|`agents`|Manage AGENTS.md workflow instructions|`br agents --add --force`|",
+     "|`audit`|Record and label agent interactions|`br audit record --kind note`|",
+     "|`capabilities`|Describe machine-readable contracts and safety guarantees|`br capabilities --format json`|",
+     "|`gate report`|Record a workflow gate verdict for an issue|`br gate report br-abc123 --gate ci_green --provider ci --status pass`|",
+     "|`gate list`|Show an issue's recorded gate results|`br gate list br-abc123 --robot`|",
+     "|`capacity exempt`|Grant an audited exemption from a status capacity|`br capacity exempt br-abc123 --status blocked --provider lead --reason \"hotfix\"`|",
+     "|`scheduler`|Rank ready work for agent swarms with explainable evidence|`br scheduler --limit 5 --robot`|",
+     "|`serve`|Run the MCP server over stdio (binaries built with `--features mcp`)|`br serve --actor mcp`|",
+     "|`completions`|Generate shell completions|`br completions zsh`|",
+     "|`info`|Show workspace diagnostics|`br info`|",
+     "|`robot-docs`|Print concise docs for automation agents|`br robot-docs guide`|",
+     "|`schema`|Emit JSON Schemas for outputs|`br schema all --format json`|",
+     "|`vcs-status`|Explicit bounded JSONL Git visibility|`br vcs-status --json`|",
+     "|`where`|Show active `.beads` directory|`br where`|"
+    ]
+   ],
+   [
+    "equal",
+    689,
+    692,
+    598,
+    601
+   ],
+   [
+    "replace",
+    692,
+    693,
+    601,
+    602,
+    [
+     "|Command|Description|Example|"
+    ]
+   ],
+   [
+    "equal",
+    693,
+    694,
+    602,
+    603
+   ],
+   [
+    "replace",
+    694,
+    712,
+    603,
+    621,
+    [
+     "|`sync`|Explicit DB ↔ JSONL modes|`br sync --flush-only`|",
+     "|`sync --stage`|Stage selected exported issues and their history|`br sync --stage br-a1b2c3 br-d4e5f6`|",
+     "|`sync --check`|Validate the staged or committed export pair|`br sync --check HEAD`|",
+     "|`sync --witness`|Read-only deterministic JSONL witness|`br sync --witness --robot`|",
+     "|`sync --reconcile-additive`|Lossless exact-ID recovery plan/apply|`br sync --reconcile-additive --robot`|",
+     "|`sync --migrate-source-repo-path`|Reconcile rows and normalize machine-specific source paths|`br sync --migrate-source-repo-path --robot`|",
+     "|`doctor`|Run diagnostics|`br doctor`|",
+     "|`doctor migrate-schema`|Plan/apply/undo an explicit receipt-bound schema upgrade|`br doctor migrate-schema plan --json`|",
+     "|`doctor health`|Cheap one-line liveness summary; exit code is the verdict|`br doctor health`|",
+     "|`doctor --selftest`|Run this binary through a full lifecycle in a throwaway workspace; prints a platform/filesystem receipt|`br doctor --selftest --json`|",
+     "|`doctor --bundle`|Write a redacted incident-evidence archive (doctor/health/sync/where captures, listings, database-family hashes, table dumps); `--include-db` / `--include-jsonl` attach payloads|`br doctor --bundle incident.tar.gz --json`|",
+     "|`doctor explain`|Expand one finding: registry entry, live observation, fixers, next commands|`br doctor explain fm-configs-unknown-keys`|",
+     "|`doctor ls` / `doctor undo`|List repair runs; restore a run's backups|`br doctor undo latest --dry-run`|",
+     "|`doctor capabilities`|Machine-readable doctor contract (detectors, fixers, exit codes)|`br doctor capabilities --format json`|",
+     "|`stats`|Project statistics|`br stats`|",
+     "|`config`|Manage config (`list`, `get`, `set`, `schema`, `delete`, `path`, `edit`)|`br config schema`|",
+     "|`upgrade`|Self-update|`br upgrade`|",
+     "|`version`|Show version|`br version`|"
+    ]
+   ],
+   [
+    "equal",
+    712,
+    715,
+    621,
+    624
+   ],
+   [
+    "replace",
+    715,
+    716,
+    624,
+    625,
+    [
+     "|Flag|Description|"
+    ]
+   ],
+   [
+    "equal",
+    716,
+    717,
+    625,
+    626
+   ],
+   [
+    "replace",
+    717,
+    731,
+    626,
+    638,
+    [
+     "|`--json`|JSON output (machine-readable)|",
+     "|`--quiet` / `-q`|Suppress output|",
+     "|`--verbose` / `-v`|Increase verbosity (-vv for debug)|",
+     "|`--no-color`|Disable colored output|",
+     "|`--db <path>`|Override database path|",
+     "|`--actor <name>`|Actor name recorded in the audit trail|",
+     "|`--no-auto-flush`|Skip the automatic JSONL export after a mutation|",
+     "|`--no-auto-import`|Skip the automatic import check for a newer JSONL|",
+     "|`--allow-stale`|Bypass the stale-database freshness warning|",
+     "|`--lock-timeout <ms>`|SQLite busy / write-lock wait in milliseconds|",
+     "|`--no-db`|JSONL-only mode: never open the SQLite database|",
+     "|`--no-daemon`|Accepted for classic `bd` compatibility; br never runs a daemon|"
+    ]
+   ],
+   [
+    "equal",
+    731,
+    748,
+    638,
+    655
+   ],
+   [
+    "replace",
+    748,
+    771,
+    655,
+    656,
+    [
+     "…（23 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    771,
+    779,
+    656,
+    664
+   ],
+   [
+    "replace",
+    779,
+    792,
+    664,
+    665,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    792,
+    814,
+    665,
+    687
+   ],
+   [
+    "replace",
+    814,
+    815,
+    687,
+    688,
+    [
+     " `--include-deferred` additionally surfaces `deferred` work and drops the gate."
+    ]
+   ],
+   [
+    "equal",
+    815,
+    816,
+    688,
+    689
+   ],
+   [
+    "replace",
+    816,
+    817,
+    689,
+    690,
+    [
+     " `workflow.statuses` or `br ready` rejects it with a clear error."
+    ]
+   ],
+   [
+    "equal",
+    817,
+    830,
+    690,
+    703
+   ],
+   [
+    "replace",
+    830,
+    845,
+    703,
+    704,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    845,
+    874,
+    704,
+    733
+   ],
+   [
+    "replace",
+    874,
+    878,
+    733,
+    734,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    878,
+    930,
+    734,
+    786
+   ],
+   [
+    "replace",
+    930,
+    936,
+    786,
+    787,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    936,
+    960,
+    787,
+    811
+   ],
+   [
+    "replace",
+    960,
+    968,
+    811,
+    812,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    968,
+    984,
+    812,
+    828
+   ],
+   [
+    "replace",
+    984,
+    985,
+    828,
+    829,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    985,
+    986,
+    829,
+    830
+   ],
+   [
+    "replace",
+    986,
+    1008,
+    830,
+    852,
+    [
+     "|`BEADS_DIR`|Use this `.beads` directory instead of discovering one from the working directory|",
+     "|`BD_DB`|Open this database file, like `--db` (`--db` wins). A path inside a `.beads/` directory also selects that workspace|",
+     "|`BD_DATABASE` / `BEADS_DB`|Select a workspace only: `br` uses the `.beads/` directory that contains this path and opens the database that workspace uses anyway (default `.beads/beads.db`), not the file named here. Ignored when `BD_DB` is set, or when the path has no `.beads/` directory in it. To choose the file, use `--db` or `BD_DB`|",
+     "|`BEADS_JSONL`|Override JSONL path (requires `--allow-external-jsonl`)|",
+     "|`BR_OUTPUT_FORMAT`|Force `json` or `toon` output for every command|",
+     "|`TOON_DEFAULT_FORMAT`|Fallback for `BR_OUTPUT_FORMAT`|",
+     "|`TOON_STATS`|Show TOON token-savings stats|",
+     "|`NO_COLOR`, `TERM=dumb`|Plain output without ANSI codes|",
+     "|`COLUMNS`|Width used for text wrapping when the terminal size is unavailable|",
+     "|`BR_AGENT_NAME`, `BR_HARNESS`, `BR_MODEL`|Default agent attribution (`--agent-name`, `--harness`, `--model`) recorded on close|",
+     "|`BR_SESSION`|Harness session identity recorded with audit attribution|",
+     "|`BR_INHERITED_CONTEXT`|Override `inherited_context.enabled` from config|",
+     "|`BR_HISTORY_MAX_BYTES`, `BR_HISTORY_MIN_INTERVAL_SECS`|Size budget and minimum spacing of JSONL history snapshots|",
+     "|`BR_DISABLE_PARALLEL_JSONL_EXPORT`|Force the single-threaded JSONL export path|",
+     "|`BR_DOCTOR_STALE_LOCK_THRESHOLD_SECS`|Age after which `br doctor` reports `.write.lock` as stale (default 300)|",
+     "|`BR_DOCTOR_PATH_WRAPPERS`|`PATH`-style list of intentional `br` wrappers or version-manager shims (the file, or the directory holding it); `br doctor` leaves them out of its duplicate-`br` check|",
+     "|`BR_READ_ONLY`|Any value other than empty, `0`, `false`, `no` or `off` makes `br` run only read-only commands (reads, `--dry-run` previews, `sync --status`, `--witness` and `--check`, `doctor` checks without `--repair`, `--bundle` or `--selftest`) with `--no-auto-import --no-auto-flush` implied; every other command is refused before the workspace is opened|",
+     "|`EDITOR` / `VISUAL`|Editor for `br config edit`|",
+     "|`GITHUB_TOKEN` / `GH_TOKEN`|Authenticate the GitHub API calls made by `br upgrade`|",
+     "|`XDG_CACHE_HOME`|Base directory for br's cache (default `~/.cache`)|",
+     "|`BEADS_IDENTITY`, `BEADS_FLUSH_DEBOUNCE`, `BEADS_REMOTE_SYNC_INTERVAL`, `BEADS_AUTO_START_DAEMON`|Classic `bd` startup keys, read for compatibility and shown by `br config list`|",
+     "|`RUST_LOG`|Logging level (debug, info, warn, error)|"
+    ]
+   ],
+   [
+    "equal",
+    1008,
+    1017,
+    852,
+    861
+   ],
+   [
+    "delete",
+    1017,
+    1019,
+    861,
+    861
+   ],
+   [
+    "equal",
+    1019,
+    1025,
+    861,
+    867
+   ],
+   [
+    "replace",
+    1025,
+    1042,
+    867,
+    868,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1042,
+    1050,
+    868,
+    876
+   ],
+   [
+    "replace",
+    1050,
+    1063,
+    876,
+    877,
+    [
+     "…（13 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1063,
+    1076,
+    877,
+    890
+   ],
+   [
+    "replace",
+    1076,
+    1077,
+    890,
+    891,
+    [
+     "|Guard|Implementation|"
+    ]
+   ],
+   [
+    "equal",
+    1077,
+    1078,
+    891,
+    892
+   ],
+   [
+    "replace",
+    1078,
+    1082,
+    892,
+    896,
+    [
+     "|Ordinary DB/JSONL sync operates independently of Git|Git access for `--stage` and `--check` requires an explicit request|",
+     "|Scoped writes|DB/JSONL modes default to `.beads/`; selective staging publishes two export entries in one Git index update|",
+     "|Checked publication and transactions|JSONL/base/manifest publication uses checked temporary replacement; database mutations use transactions and operation-specific rollback|",
+     "|Refuse accidental issue loss on export|An empty or stale DB cannot overwrite JSONL rows it lacks unless they were explicitly purged or the operator uses `--force`|"
+    ]
+   ],
+   [
+    "equal",
+    1082,
+    1088,
+    896,
+    902
+   ],
+   [
+    "replace",
+    1088,
+    1089,
+    902,
+    903,
+    [
+     "publication contract for these"
+    ]
+   ],
+   [
+    "equal",
+    1089,
+    1094,
+    903,
+    908
+   ],
+   [
+    "replace",
+    1094,
+    1097,
+    908,
+    909,
+    [
+     "docs/reliability/ENGINE_OPERATING_MODEL.md."
+    ]
+   ],
+   [
+    "equal",
+    1097,
+    1164,
+    909,
+    976
+   ],
+   [
+    "replace",
+    1164,
+    1174,
+    976,
+    977,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1174,
+    1238,
+    977,
+    1041
+   ],
+   [
+    "replace",
+    1238,
+    1246,
+    1041,
+    1042,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1246,
+    1285,
+    1042,
+    1081
+   ],
+   [
+    "replace",
+    1285,
+    1286,
+    1081,
+    1082,
+    [
+     "flags. See comment revision safety."
+    ]
+   ],
+   [
+    "equal",
+    1286,
+    1333,
+    1082,
+    1129
+   ],
+   [
+    "replace",
+    1333,
+    1334,
+    1129,
+    1130,
+    [
+     "Explicit trusted Unix group sharing."
+    ]
+   ],
+   [
+    "equal",
+    1334,
+    1345,
+    1130,
+    1141
+   ],
+   [
+    "delete",
+    1345,
+    1347,
+    1141,
+    1141
+   ],
+   [
+    "equal",
+    1347,
+    1351,
+    1141,
+    1145
+   ],
+   [
+    "replace",
+    1351,
+    1352,
+    1145,
+    1146,
+    [
+     "|Feature|Reason|"
+    ]
+   ],
+   [
+    "equal",
+    1352,
+    1353,
+    1146,
+    1147
+   ],
+   [
+    "replace",
+    1353,
+    1363,
+    1147,
+    1155,
+    [
+     "|**Automatic git commits**|Non-invasive philosophy|",
+     "|**Git hook installation**|User-controlled, add manually if desired|",
+     "|**Background daemon**|Simple CLI, no processes to manage|",
+     "|**Dolt backend**|SQLite + JSONL only|",
+     "|**Linear/Jira sync**|Focused scope|",
+     "|**Web UI**|CLI-first (see beads_viewer for TUI)|",
+     "|**Automatic multi-repo sync**|Route-aware commands can target configured workspaces, but git/VCS sync remains explicit per repo|",
+     "|**Real-time collaboration**|Git-based async collaboration|"
+    ]
+   ],
+   [
+    "equal",
+    1363,
+    1368,
+    1155,
+    1160
+   ],
+   [
+    "replace",
+    1368,
+    1369,
+    1160,
+    1161,
+    [
+     "br works seamlessly with beads_viewer:"
+    ]
+   ],
+   [
+    "equal",
+    1369,
+    1386,
+    1161,
+    1178
+   ],
+   [
+    "replace",
+    1386,
+    1394,
+    1178,
+    1179,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1394,
+    1401,
+    1179,
+    1186
+   ],
+   [
+    "replace",
+    1401,
+    1402,
+    1186,
+    1187,
+    [
+     "See AGENTS.md for the complete agent integration guide."
+    ]
+   ],
+   [
+    "equal",
+    1402,
+    1410,
+    1187,
+    1195
+   ],
+   [
+    "replace",
+    1410,
+    1411,
+    1195,
+    1196,
+    [
+     "documented conformance differences."
+    ]
+   ],
+   [
+    "equal",
+    1411,
+    1433,
+    1196,
+    1218
+   ],
+   [
+    "replace",
+    1433,
+    1441,
+    1218,
+    1219,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1441,
+    1451,
+    1219,
+    1229
+   ],
+   [
+    "replace",
+    1451,
+    1457,
+    1229,
+    1230,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1457,
+    1526,
+    1230,
+    1299
+   ],
+   [
+    "delete",
+    1526,
+    1528,
+    1299,
+    1299
+   ],
+   [
+    "equal",
+    1528,
+    1530,
+    1299,
+    1301
+   ],
+   [
+    "replace",
+    1530,
+    1531,
+    1301,
+    1302,
+    [
+     "br is designed for AI coding agents. See AGENTS.md for:"
+    ]
+   ],
+   [
+    "equal",
+    1531,
+    1540,
+    1302,
+    1311
+   ],
+   [
+    "replace",
+    1540,
+    1541,
+    1311,
+    1312,
+    [
+     "CI_SUPPLY_CHAIN.md as the canonical maintenance"
+    ]
+   ],
+   [
+    "equal",
+    1541,
+    1551,
+    1312,
+    1322
+   ],
+   [
+    "delete",
+    1551,
+    1553,
+    1322,
+    1322
+   ],
+   [
+    "equal",
+    1553,
+    1555,
+    1322,
+    1324
+   ],
+   [
+    "replace",
+    1555,
+    1556,
+    1324,
+    1325,
+    [
+     "Using non-git version control? See VCS_INTEGRATION.md for"
+    ]
+   ],
+   [
+    "equal",
+    1556,
+    1569,
+    1325,
+    1338
+   ],
+   [
+    "delete",
+    1569,
+    1571,
+    1338,
+    1338
+   ],
+   [
+    "equal",
+    1571,
+    1573,
+    1338,
+    1340
+   ],
+   [
+    "replace",
+    1573,
+    1576,
+    1340,
+    1341,
+    [
+     "- **Beads Task-Issue Tracker** — A desktop GUI for `br`, built with Tauri + Nuxt. Reads the same SQLite + JSONL files that `br` produces, providing a graphical interface for browsing and managing issues."
+    ]
+   ],
+   [
+    "equal",
+    1576,
+    1581,
+    1341,
+    1346
+   ],
+   [
+    "delete",
+    1581,
+    1583,
+    1346,
+    1346
+   ],
+   [
+    "equal",
+    1583,
+    1584,
+    1346,
+    1347
+   ],
+   [
+    "replace",
+    1584,
+    1592,
+    1347,
+    1348,
+    [
+     "MIT License (with OpenAI/Anthropic Rider) — see LICENSE for details."
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "43385a063131+2": {
+  "fn": "litestar-org/advanced-alchemy",
+  "clean_ver": "2",
+  "raw_lines": 9,
+  "ops": [
+   [
+    "replace",
+    0,
+    9,
+    0,
+    1,
+    [
+     "Advanced Alchemy"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    1,
+    2
+   ],
+   [
+    "replace",
+    10,
+    11,
+    2,
+    3,
+    [
+     " A carefully crafted, thoroughly tested, optimized companion library for SQLAlchemy. "
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    3,
+    4
+   ],
+   [
+    "replace",
+    12,
+    20,
+    4,
+    11,
+    [
+     "CI",
+     "Coverage",
+     "PyPI",
+     "Python",
+     "License",
+     "Docs",
+     "CodSpeed"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    11,
+    12
+   ],
+   [
+    "replace",
+    21,
+    26,
+    12,
+    13,
+    [
+     "Documentation · Getting Started · Data Modeling · Repositories · Services · Frameworks · API Reference"
+    ]
+   ],
+   [
+    "equal",
+    26,
+    31,
+    13,
+    18
+   ],
+   [
+    "replace",
+    31,
+    39,
+    18,
+    26,
+    [
+     "|Area|Overview|",
+     "|---|---|",
+     "|**Declarative Bases & Mixins**|Ready-to-use `UUIDBase`, `UUIDv6Base`, `UUIDv7Base`, `NanoIDBase`, and `BigIntBase` models (plus `*AuditBase` variants with `created_at` and `updated_at`), `SlugKey`, `UniqueMixin`, sentinel columns, and `SQLModel` compatibility.|",
+     "|**Repositories & Services**|Sync and `asyncio` repositories with `get_many_and_count`, statement and relationship filters, `FilterSet`, cursor pagination, `ServiceGroup`, and native bulk upserts (`ON CONFLICT` and `MERGE`), paired with services hydrating `Pydantic`, `msgspec`, `dataclass`, `attrs`, and `SQLModel` schemas.|",
+     "|**Custom Column Types**|Dialect-adaptive `GUID`, `DateTimeUTC`, `JsonB` (including Oracle `ORA_JSONB`), `BigIntIdentity`, `Vector`, `EncryptedString` (`pgcrypto` and Fernet), `PasswordHash` (`Argon2`, `Bcrypt`, `Pwdlib`, `Passlib`), `TOTPSecret`, `OneTimeCode`, and `StoredObject` (`fsspec` and `obstore`).|",
+     "|**Database Backends**|Tested across PostgreSQL (`asyncpg`, `psycopg`), CockroachDB, SQLite (`sqlite3`, `aiosqlite`), MySQL & MariaDB (`asyncmy`), Oracle `18c`, `23ai`, and `26ai` (`oracledb`), Google Cloud Spanner, DuckDB (`duckdb_engine`), and SQL Server (`pyodbc`, `aioodbc`).|",
+     "|**Migrations, CLI & Seeding**|Programmatic Alembic commands and the `alchemy` CLI, read/write replica routing with primary pinning after writes, Dogpile L2 query caching, and streaming `JSON`, `JSONL`, and `CSV` fixture seeding.|",
+     "|**Web Frameworks**|First-party plugins, per-request session lifecycle management, dependency injection providers, file-storage lifecycle hooks, and CLI integration for Litestar, FastAPI, Starlette, Flask, and Sanic.|"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    56,
+    26,
+    43
+   ],
+   [
+    "replace",
+    56,
+    60,
+    43,
+    45,
+    [
+     "",
+     " Sync repository CRUD example "
+    ]
+   ],
+   [
+    "equal",
+    60,
+    65,
+    45,
+    50
+   ],
+   [
+    "replace",
+    65,
+    112,
+    50,
+    51,
+    [
+     "…（47 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    51,
+    52
+   ],
+   [
+    "delete",
+    113,
+    115,
+    52,
+    52
+   ],
+   [
+    "equal",
+    115,
+    121,
+    52,
+    58
+   ],
+   [
+    "replace",
+    121,
+    125,
+    58,
+    60,
+    [
+     "",
+     " Sync service CRUD example "
+    ]
+   ],
+   [
+    "equal",
+    125,
+    130,
+    60,
+    65
+   ],
+   [
+    "replace",
+    130,
+    182,
+    65,
+    66,
+    [
+     "…（52 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    66,
+    67
+   ],
+   [
+    "delete",
+    183,
+    185,
+    67,
+    67
+   ],
+   [
+    "equal",
+    185,
+    194,
+    67,
+    76
+   ],
+   [
+    "replace",
+    194,
+    198,
+    76,
+    77,
+    [
+     " Litestar example "
+    ]
+   ],
+   [
+    "equal",
+    198,
+    203,
+    77,
+    82
+   ],
+   [
+    "replace",
+    203,
+    207,
+    82,
+    83,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    83,
+    84
+   ],
+   [
+    "delete",
+    208,
+    210,
+    84,
+    84
+   ],
+   [
+    "equal",
+    210,
+    215,
+    84,
+    89
+   ],
+   [
+    "replace",
+    215,
+    219,
+    89,
+    90,
+    [
+     " Flask example "
+    ]
+   ],
+   [
+    "equal",
+    219,
+    224,
+    90,
+    95
+   ],
+   [
+    "replace",
+    224,
+    230,
+    95,
+    96,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    230,
+    231,
+    96,
+    97
+   ],
+   [
+    "delete",
+    231,
+    233,
+    97,
+    97
+   ],
+   [
+    "equal",
+    233,
+    238,
+    97,
+    102
+   ],
+   [
+    "replace",
+    238,
+    242,
+    102,
+    103,
+    [
+     " FastAPI example "
+    ]
+   ],
+   [
+    "equal",
+    242,
+    247,
+    103,
+    108
+   ],
+   [
+    "replace",
+    247,
+    253,
+    108,
+    109,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    253,
+    254,
+    109,
+    110
+   ],
+   [
+    "delete",
+    254,
+    256,
+    110,
+    110
+   ],
+   [
+    "equal",
+    256,
+    261,
+    110,
+    115
+   ],
+   [
+    "replace",
+    261,
+    265,
+    115,
+    116,
+    [
+     " Starlette example "
+    ]
+   ],
+   [
+    "equal",
+    265,
+    270,
+    116,
+    121
+   ],
+   [
+    "replace",
+    270,
+    276,
+    121,
+    122,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    277,
+    122,
+    123
+   ],
+   [
+    "delete",
+    277,
+    279,
+    123,
+    123
+   ],
+   [
+    "equal",
+    279,
+    282,
+    123,
+    126
+   ],
+   [
+    "replace",
+    282,
+    286,
+    126,
+    127,
+    [
+     " Sanic example "
+    ]
+   ],
+   [
+    "equal",
+    286,
+    291,
+    127,
+    132
+   ],
+   [
+    "replace",
+    291,
+    298,
+    132,
+    133,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    298,
+    299,
+    133,
+    134
+   ],
+   [
+    "delete",
+    299,
+    301,
+    134,
+    134
+   ],
+   [
+    "equal",
+    301,
+    305,
+    134,
+    138
+   ],
+   [
+    "replace",
+    305,
+    338,
+    138,
+    139,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "6a07f1f1da7d+2": {
+  "fn": "liliang-cn/cortexdb",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    3,
+    2,
+    3,
+    [
+     "Go Reference CI codecov License: MIT"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    3,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "The CortexDB live view: two recalls light up the graph, then the Recalls and Ontology pages and the Library view"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    43,
+    7,
+    43
+   ],
+   [
+    "replace",
+    43,
+    44,
+    43,
+    44,
+    [
+     "Also for DeepSeek Harness, Obsidian, and Rust, Python and Node clients (`cortexdb-client`)."
+    ]
+   ],
+   [
+    "equal",
+    44,
+    72,
+    44,
+    72
+   ],
+   [
+    "replace",
+    72,
+    73,
+    72,
+    73,
+    [
+     "Every MCP tool is callable from a shell; see Command line."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    76,
+    73,
+    76
+   ],
+   [
+    "replace",
+    76,
+    77,
+    76,
+    77,
+    [
+     "Guide · Plugin · Live view · Claude Code mod · Environment variables · Integrating your agent · Examples · Changelog · 中文"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    79,
+    77,
+    79
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "831cb082e9d2+2": {
+  "fn": "Cranot/roam-code",
+  "clean_ver": "2",
+  "raw_lines": 12,
+  "ops": [
+   [
+    "equal",
+    0,
+    12,
+    0,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "Try the two payment cases."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    17,
+    13,
+    17
+   ],
+   [
+    "replace",
+    17,
+    22,
+    17,
+    22,
+    [
+     "PyPI version",
+     "GitHub stars",
+     "CI",
+     "Python 3.11+",
+     "License: Apache 2.0"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    27,
+    23,
+    27,
+    [
+     "**Connect your agent** · **Try the CLI** ·",
+     "See a result without installing ·",
+     "Compare a rewrite ·",
+     "Review a change · Docs"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    27,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     " Free under Apache 2.0 · No account or API key for local analysis · Static checks run without model calls "
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    29,
+    30
+   ],
+   [
+    "replace",
+    30,
+    33,
+    30,
+    31,
+    [
+     " 290 commands · 261 MCP tools (17 in the default `core` preset) · 28 languages "
+    ]
+   ],
+   [
+    "equal",
+    33,
+    39,
+    31,
+    37
+   ],
+   [
+    "replace",
+    39,
+    45,
+    37,
+    43,
+    [
+     "|Start with|What Roam can give your agent|What you still need|",
+     "|---|---|---|",
+     "|A function you plan to edit|Indexed callers with source locations|Check which callers actually use the behavior|",
+     "|A repeated search|A candidate lookup and cases to try|Decide which duplicate should win and measure the cost|",
+     "|Two versions of a rule|Differences by case ID in saved results|State the expected outcome and run both versions|",
+     "|A field that changed during migration|Possible links between storage, application code and an export|Check the value where the user sees it|"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    55,
+    43,
+    53
+   ],
+   [
+    "replace",
+    55,
+    60,
+    53,
+    58,
+    [
+     "|Indexed caller|Question for the reviewer|",
+     "|---|---|",
+     "|`checkout/orders.py` → `place_order`|Will the amount charged still match the amount stored?|",
+     "|`checkout/preview.py` → `preview_order`|Will the preview agree with checkout for the same basket?|",
+     "|`checkout/discounts.py` → `apply_discount`|If the discount creates a fraction of a cent, which step rounds it?|"
+    ]
+   ],
+   [
+    "equal",
+    60,
+    61,
+    58,
+    59
+   ],
+   [
+    "replace",
+    61,
+    63,
+    59,
+    61,
+    [
+     "**Inspect the JSON**",
+     "· Walk through the example"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    69,
+    61,
+    67
+   ],
+   [
+    "replace",
+    69,
+    71,
+    67,
+    68,
+    [
+     " Reproduce the three callers in a temporary repository "
+    ]
+   ],
+   [
+    "equal",
+    71,
+    72,
+    68,
+    69
+   ],
+   [
+    "replace",
+    72,
+    73,
+    69,
+    70,
+    [
+     "After installing the CLI, run this Python example"
+    ]
+   ],
+   [
+    "equal",
+    73,
+    83,
+    70,
+    80
+   ],
+   [
+    "replace",
+    83,
+    104,
+    80,
+    81,
+    [
+     "…（21 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    109,
+    81,
+    86
+   ],
+   [
+    "delete",
+    109,
+    113,
+    86,
+    86
+   ],
+   [
+    "equal",
+    113,
+    120,
+    86,
+    93
+   ],
+   [
+    "replace",
+    120,
+    121,
+    93,
+    94,
+    [
+     "provider, whose usage charges still apply. Network details"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    133,
+    94,
+    106
+   ],
+   [
+    "replace",
+    133,
+    134,
+    106,
+    107,
+    [
+     "repository, trace a function you know. Refresh with"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    150,
+    107,
+    123
+   ],
+   [
+    "replace",
+    150,
+    151,
+    123,
+    124,
+    [
+     "in your home directory. Follow the client setup guide,"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    169,
+    124,
+    142
+   ],
+   [
+    "replace",
+    169,
+    171,
+    142,
+    144,
+    [
+     "Container setup · MCP tools and presets",
+     "· Instructions for agents"
+    ]
+   ],
+   [
+    "equal",
+    171,
+    182,
+    144,
+    155
+   ],
+   [
+    "replace",
+    182,
+    187,
+    155,
+    160,
+    [
+     "|Question|CLI|Default MCP tools|",
+     "|---|---|---|",
+     "|Which definition?|`roam search calculate_total`|`roam_search_symbol`|",
+     "|Where is it used?|`roam --json impact calculate_total`|`roam_uses` for references|",
+     "|What should I inspect before an edit?|`roam preflight calculate_total`|`roam_prepare_change`|"
+    ]
+   ],
+   [
+    "equal",
+    187,
+    190,
+    160,
+    163
+   ],
+   [
+    "replace",
+    190,
+    192,
+    163,
+    165,
+    [
+     "Use `roam health` for a project overview. Check your connection",
+     "· Fresh-install transcript"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    208,
+    165,
+    181
+   ],
+   [
+    "replace",
+    208,
+    214,
+    181,
+    187,
+    [
+     "|Rates for `SAVE` in order|Order code|Required result|`dict(rows)` lookup|",
+     "|---|---|---|---|",
+     "|10%|`SAVE`|10%|10%|",
+     "|10%, 25%|`SAVE`|10%|**25%**|",
+     "|25%, 10%|`SAVE`|25%|**10%**|",
+     "|10%, 25%|`NONE`|0%|0%|"
+    ]
+   ],
+   [
+    "equal",
+    214,
+    215,
+    187,
+    188
+   ],
+   [
+    "replace",
+    215,
+    217,
+    188,
+    189,
+    [
+     " Run all four cases with Python and test a first-match table "
+    ]
+   ],
+   [
+    "equal",
+    217,
+    222,
+    189,
+    194
+   ],
+   [
+    "replace",
+    222,
+    234,
+    194,
+    195,
+    [
+     "…（12 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    240,
+    195,
+    201
+   ],
+   [
+    "replace",
+    240,
+    243,
+    201,
+    202,
+    [
+     "Explore the example."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    248,
+    202,
+    207
+   ],
+   [
+    "replace",
+    248,
+    249,
+    207,
+    208,
+    [
+     "For `roam_algo` over MCP, choose the `review` preset and"
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    208,
+    209
+   ],
+   [
+    "replace",
+    250,
+    252,
+    209,
+    211,
+    [
+     "Algorithm checks",
+     "· Detector limits"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    259,
+    211,
+    218
+   ],
+   [
+    "replace",
+    259,
+    264,
+    218,
+    223,
+    [
+     "|Account|Original|Rewrite|",
+     "|---|---|---|",
+     "|A|Refund|Keep payment|",
+     "|B|Keep payment|Refund|",
+     "|**Refunds**|**1**|**1**|"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    270,
+    223,
+    229
+   ],
+   [
+    "replace",
+    270,
+    272,
+    229,
+    231,
+    [
+     "Run the example with two local commits",
+     "· Give the task to an agent"
+    ]
+   ],
+   [
+    "equal",
+    272,
+    273,
+    231,
+    232
+   ],
+   [
+    "replace",
+    273,
+    278,
+    232,
+    237,
+    [
+     "|What you have|What to run|What to inspect|",
+     "|---|---|---|",
+     "|Source ranges cited in earlier reviews|`roam --json evidence-diff --claims ../claims.json`|Group claims that lead to the same change. Check unresolved dependencies before reusing a result.|",
+     "|Observations keyed by account ID|`roam --json --budget 0 case-table refunds.py:refund --cases ../cases.json --emit-test`|Inspect the changed IDs and the generated Python test. Run it on a fresh capture after the fix.|",
+     "|An expensive operation on a rarely used path|`roam algo --avoidable-work src/report.py`|Check whether the work can move behind a decision without changing effects. Measure the whole operation.|"
+    ]
+   ],
+   [
+    "equal",
+    278,
+    280,
+    237,
+    239
+   ],
+   [
+    "replace",
+    280,
+    282,
+    239,
+    241,
+    [
+     "The claim format",
+     "uses local Git objects. The case comparison"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    290,
+    241,
+    249
+   ],
+   [
+    "replace",
+    290,
+    291,
+    249,
+    250,
+    [
+     "a tested route back. Both review the observations you supply"
+    ]
+   ],
+   [
+    "equal",
+    291,
+    303,
+    250,
+    262
+   ],
+   [
+    "replace",
+    303,
+    304,
+    262,
+    263,
+    [
+     "Follow the field across FoxPro, PHP, SQL and Vue."
+    ]
+   ],
+   [
+    "equal",
+    304,
+    321,
+    263,
+    280
+   ],
+   [
+    "replace",
+    321,
+    323,
+    280,
+    282,
+    [
+     " with the index. Inspect any related code it flags. High-severity findings",
+     " exit with status 5."
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    282,
+    283
+   ],
+   [
+    "replace",
+    324,
+    326,
+    283,
+    285,
+    [
+     " `summary.checks_run` and the individual results for skips and failures.",
+     " Run your project's required tests and check the assertions yourself."
+    ]
+   ],
+   [
+    "equal",
+    326,
+    327,
+    285,
+    286
+   ],
+   [
+    "replace",
+    327,
+    330,
+    286,
+    289,
+    [
+     " the command that reproduced it. In the example, `SAVE` at 10% then 25%",
+     " should give 10%. The direct dictionary lookup returned 25%. A reviewer",
+     " can now challenge the rule or test the replacement."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    289,
+    290
+   ],
+   [
+    "replace",
+    331,
+    333,
+    290,
+    292,
+    [
+     "Agent change packet ·",
+     "Verification workflow"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    336,
+    292,
+    295
+   ],
+   [
+    "replace",
+    336,
+    343,
+    295,
+    302,
+    [
+     "|Ask|Run|",
+     "|---|---|",
+     "|Where should I start reading?|`roam understand`|",
+     "|What calls this function and what does it call?|`roam context calculate_total`|",
+     "|Which files are relevant to my task?|`roam retrieve \"trace checkout discounts\"`|",
+     "|Which dependencies and tests should I inspect first?|`roam preflight calculate_total`|",
+     "|What might this patch have missed?|`roam critique --working-tree`|"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    344,
+    302,
+    303
+   ],
+   [
+    "replace",
+    344,
+    346,
+    303,
+    304,
+    [
+     " Explore all commands, aliases and output formats "
+    ]
+   ],
+   [
+    "equal",
+    346,
+    347,
+    304,
+    305
+   ],
+   [
+    "delete",
+    347,
+    348,
+    305,
+    305
+   ],
+   [
+    "equal",
+    348,
+    349,
+    305,
+    306
+   ],
+   [
+    "delete",
+    349,
+    350,
+    306,
+    306
+   ],
+   [
+    "equal",
+    350,
+    351,
+    306,
+    307
+   ],
+   [
+    "delete",
+    351,
+    352,
+    307,
+    307
+   ],
+   [
+    "equal",
+    352,
+    353,
+    307,
+    308
+   ],
+   [
+    "delete",
+    353,
+    354,
+    308,
+    308
+   ],
+   [
+    "equal",
+    354,
+    355,
+    308,
+    309
+   ],
+   [
+    "replace",
+    355,
+    356,
+    309,
+    310,
+    [
+     " Full command reference — canonical command list (all 283) "
+    ]
+   ],
+   [
+    "equal",
+    356,
+    357,
+    310,
+    311
+   ],
+   [
+    "replace",
+    357,
+    366,
+    311,
+    313,
+    [
+     "Use the complete command index or the",
+     "command reference with examples."
+    ]
+   ],
+   [
+    "equal",
+    366,
+    369,
+    313,
+    316
+   ],
+   [
+    "replace",
+    369,
+    370,
+    316,
+    317,
+    [
+     "After connecting a client, let it start `roam mcp` in the"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    371,
+    317,
+    318
+   ],
+   [
+    "replace",
+    371,
+    372,
+    318,
+    319,
+    [
+     "Client-specific instructions"
+    ]
+   ],
+   [
+    "equal",
+    372,
+    373,
+    319,
+    320
+   ],
+   [
+    "delete",
+    373,
+    374,
+    320,
+    320
+   ],
+   [
+    "equal",
+    374,
+    375,
+    320,
+    321
+   ],
+   [
+    "delete",
+    375,
+    376,
+    321,
+    321
+   ],
+   [
+    "equal",
+    376,
+    385,
+    321,
+    330
+   ],
+   [
+    "replace",
+    385,
+    386,
+    330,
+    331,
+    [
+     " and say which checks or inputs are missing."
+    ]
+   ],
+   [
+    "equal",
+    386,
+    387,
+    331,
+    332
+   ],
+   [
+    "replace",
+    387,
+    388,
+    332,
+    333,
+    [
+     " `roam_fetch_handle` before drawing conclusions."
+    ]
+   ],
+   [
+    "equal",
+    388,
+    389,
+    333,
+    334
+   ],
+   [
+    "replace",
+    389,
+    391,
+    334,
+    336,
+    [
+     "Tool schemas · MCP usage",
+     "· CLI evidence handling"
+    ]
+   ],
+   [
+    "equal",
+    391,
+    392,
+    336,
+    337
+   ],
+   [
+    "replace",
+    392,
+    394,
+    337,
+    338,
+    [
+     " Default tools and package configuration "
+    ]
+   ],
+   [
+    "equal",
+    394,
+    399,
+    338,
+    343
+   ],
+   [
+    "delete",
+    399,
+    400,
+    343,
+    343
+   ],
+   [
+    "equal",
+    400,
+    401,
+    343,
+    344
+   ],
+   [
+    "delete",
+    401,
+    402,
+    344,
+    344
+   ],
+   [
+    "equal",
+    402,
+    406,
+    344,
+    348
+   ],
+   [
+    "replace",
+    406,
+    409,
+    348,
+    349,
+    [
+     "The full 261-tool table with descriptions lives in `docs/mcp-tools.md`."
+    ]
+   ],
+   [
+    "equal",
+    409,
+    413,
+    349,
+    353
+   ],
+   [
+    "delete",
+    413,
+    418,
+    353,
+    353
+   ],
+   [
+    "equal",
+    418,
+    426,
+    353,
+    361
+   ],
+   [
+    "replace",
+    426,
+    430,
+    361,
+    363,
+    [
+     "Integration guides",
+     "· Agent CLI guide"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    437,
+    363,
+    370
+   ],
+   [
+    "replace",
+    437,
+    439,
+    370,
+    371,
+    [
+     " Optional Claude Code hooks and the compile-code driver "
+    ]
+   ],
+   [
+    "equal",
+    439,
+    441,
+    371,
+    373
+   ],
+   [
+    "replace",
+    441,
+    442,
+    373,
+    374,
+    [
+     "hooks. Review compatibility for your installed version"
+    ]
+   ],
+   [
+    "equal",
+    442,
+    453,
+    374,
+    385
+   ],
+   [
+    "replace",
+    453,
+    454,
+    385,
+    386,
+    [
+     "compile-code provides a dedicated"
+    ]
+   ],
+   [
+    "equal",
+    454,
+    455,
+    386,
+    387
+   ],
+   [
+    "replace",
+    455,
+    456,
+    387,
+    388,
+    [
+     "Historical comparisons and losses"
+    ]
+   ],
+   [
+    "equal",
+    456,
+    457,
+    388,
+    389
+   ],
+   [
+    "delete",
+    457,
+    459,
+    389,
+    389
+   ],
+   [
+    "equal",
+    459,
+    462,
+    389,
+    392
+   ],
+   [
+    "replace",
+    462,
+    463,
+    392,
+    393,
+    [
+     "Use the CI integration guide for GitHub, GitLab,"
+    ]
+   ],
+   [
+    "equal",
+    463,
+    467,
+    393,
+    397
+   ],
+   [
+    "replace",
+    467,
+    469,
+    397,
+    398,
+    [
+     " GitHub Actions example and SARIF upload "
+    ]
+   ],
+   [
+    "equal",
+    469,
+    474,
+    398,
+    403
+   ],
+   [
+    "replace",
+    474,
+    492,
+    403,
+    404,
+    [
+     "…（18 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    492,
+    498,
+    404,
+    410
+   ],
+   [
+    "delete",
+    498,
+    499,
+    410,
+    410
+   ],
+   [
+    "equal",
+    499,
+    500,
+    410,
+    411
+   ],
+   [
+    "delete",
+    500,
+    501,
+    411,
+    411
+   ],
+   [
+    "equal",
+    501,
+    508,
+    411,
+    418
+   ],
+   [
+    "delete",
+    508,
+    510,
+    418,
+    418
+   ],
+   [
+    "equal",
+    510,
+    521,
+    418,
+    429
+   ],
+   [
+    "replace",
+    521,
+    522,
+    429,
+    430,
+    [
+     "The adoption guide covers"
+    ]
+   ],
+   [
+    "equal",
+    522,
+    524,
+    430,
+    432
+   ],
+   [
+    "replace",
+    524,
+    525,
+    432,
+    433,
+    [
+     "How to interpret verification evidence"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    541,
+    433,
+    449
+   ],
+   [
+    "replace",
+    541,
+    542,
+    449,
+    450,
+    [
+     "The measurement record covers historical agent"
+    ]
+   ],
+   [
+    "equal",
+    542,
+    546,
+    450,
+    454
+   ],
+   [
+    "delete",
+    546,
+    548,
+    454,
+    454
+   ],
+   [
+    "equal",
+    548,
+    551,
+    454,
+    457
+   ],
+   [
+    "replace",
+    551,
+    552,
+    457,
+    458,
+    [
+     "Salesforce and more. Check language coverage"
+    ]
+   ],
+   [
+    "equal",
+    552,
+    559,
+    458,
+    465
+   ],
+   [
+    "replace",
+    559,
+    560,
+    465,
+    466,
+    [
+     "reuse unchanged source. See historical timings and benchmark conditions."
+    ]
+   ],
+   [
+    "equal",
+    560,
+    564,
+    466,
+    470
+   ],
+   [
+    "replace",
+    564,
+    566,
+    470,
+    472,
+    [
+     " symbols and resolved references in a local SQLite database. Exclude paths",
+     " with `.roamignore` or `roam config --exclude \"*.proto\"`."
+    ]
+   ],
+   [
+    "equal",
+    566,
+    567,
+    472,
+    473
+   ],
+   [
+    "replace",
+    567,
+    568,
+    473,
+    474,
+    [
+     " history can help explain which files tend to change together."
+    ]
+   ],
+   [
+    "equal",
+    568,
+    569,
+    474,
+    475
+   ],
+   [
+    "replace",
+    569,
+    571,
+    475,
+    477,
+    [
+     " The agent can test a suggested alternative and report the scope of the",
+     " checks that ran."
+    ]
+   ],
+   [
+    "equal",
+    571,
+    572,
+    477,
+    478
+   ],
+   [
+    "replace",
+    572,
+    574,
+    478,
+    480,
+    [
+     "Architecture ·",
+     "Illustrative code atlas"
+    ]
+   ],
+   [
+    "equal",
+    574,
+    577,
+    480,
+    483
+   ],
+   [
+    "replace",
+    577,
+    578,
+    483,
+    484,
+    [
+     "Try the saved-field exercise."
+    ]
+   ],
+   [
+    "equal",
+    578,
+    589,
+    484,
+    495
+   ],
+   [
+    "replace",
+    589,
+    590,
+    495,
+    507,
+    [
+     "- **PR Replay — free local sample.** Run `roam pr-replay --tier sample` to see",
+     " which structural findings in recent commits deserve a closer look. Paid Team",
+     " and Deep reports are paused for new requests while we fix defects in the",
+     " reports; existing orders keep their agreed terms.",
+     " Its default range is `HEAD~5..HEAD`, not necessarily five PRs; your checkout",
+     " needs that history. A replay does not prove that an incident would have been prevented.",
+     "- **Roam Review — planned, not available to subscribe to.** A proposed hosted",
+     " pull-request check using Roam's local analysis. The hosted app, installation",
+     " flow, and billing are not built yet.",
+     "- **Roam Cloud — planned, not available to subscribe to.** A proposed shared",
+     " history of codebase measurements. The local `roam metrics-push` command exists;",
+     " that does not establish a hosted dashboard. Inspect its payload with `--dry-run`."
+    ]
+   ],
+   [
+    "equal",
+    590,
+    591,
+    507,
+    508
+   ],
+   [
+    "replace",
+    591,
+    609,
+    508,
+    511,
+    [
+     "See pricing and availability and the",
+     "PR Replay sample and scope. For questions,",
+     "email hello@roam-code.com with the task you want"
+    ]
+   ],
+   [
+    "equal",
+    609,
+    613,
+    511,
+    515
+   ],
+   [
+    "replace",
+    613,
+    615,
+    515,
+    516,
+    [
+     " Does Roam send any data externally? "
+    ]
+   ],
+   [
+    "equal",
+    615,
+    621,
+    516,
+    522
+   ],
+   [
+    "replace",
+    621,
+    622,
+    522,
+    523,
+    [
+     "Review the network boundary before enabling"
+    ]
+   ],
+   [
+    "equal",
+    622,
+    624,
+    523,
+    525
+   ],
+   [
+    "replace",
+    624,
+    628,
+    525,
+    526,
+    [
+     " Can Roam run in air-gapped environments? "
+    ]
+   ],
+   [
+    "equal",
+    628,
+    631,
+    526,
+    529
+   ],
+   [
+    "replace",
+    631,
+    632,
+    529,
+    530,
+    [
+     "air-gapped workflow."
+    ]
+   ],
+   [
+    "equal",
+    632,
+    635,
+    530,
+    533
+   ],
+   [
+    "replace",
+    635,
+    639,
+    533,
+    534,
+    [
+     " Does Roam modify my source code? "
+    ]
+   ],
+   [
+    "equal",
+    639,
+    644,
+    534,
+    539
+   ],
+   [
+    "replace",
+    644,
+    648,
+    539,
+    540,
+    [
+     " Can I control where and when the index is built? "
+    ]
+   ],
+   [
+    "equal",
+    648,
+    659,
+    540,
+    551
+   ],
+   [
+    "replace",
+    659,
+    663,
+    551,
+    552,
+    [
+     " How does Roam handle monorepos and multi-repo projects? "
+    ]
+   ],
+   [
+    "equal",
+    663,
+    670,
+    552,
+    559
+   ],
+   [
+    "replace",
+    670,
+    674,
+    559,
+    560,
+    [
+     " Is Roam compatible with SonarQube / CodeScene? "
+    ]
+   ],
+   [
+    "equal",
+    674,
+    677,
+    560,
+    563
+   ],
+   [
+    "replace",
+    677,
+    678,
+    563,
+    564,
+    [
+     "SARIF upload."
+    ]
+   ],
+   [
+    "equal",
+    678,
+    679,
+    564,
+    565
+   ],
+   [
+    "replace",
+    679,
+    683,
+    565,
+    566,
+    [
+     " Does Roam satisfy SOC 2 / ISO 42001 / EU AI Act on its own? "
+    ]
+   ],
+   [
+    "equal",
+    683,
+    690,
+    566,
+    573
+   ],
+   [
+    "replace",
+    690,
+    694,
+    573,
+    574,
+    [
+     " What's the difference between the free CLI and Roam Review / Cloud / PR Replay? "
+    ]
+   ],
+   [
+    "equal",
+    694,
+    696,
+    574,
+    576
+   ],
+   [
+    "replace",
+    696,
+    698,
+    576,
+    578,
+    [
+     "run locally without model calls. Your agent's model usage is separate. PR Replay offers a",
+     "free local sample; see PR Replay for report availability. "
+    ]
+   ],
+   [
+    "equal",
+    698,
+    699,
+    578,
+    579
+   ],
+   [
+    "replace",
+    699,
+    702,
+    579,
+    580,
+    [
+     "subscribe to. See pricing and availability."
+    ]
+   ],
+   [
+    "equal",
+    702,
+    706,
+    580,
+    584
+   ],
+   [
+    "replace",
+    706,
+    708,
+    584,
+    586,
+    [
+     " dispatch and generated code. `roam ingest-trace` can add observations from",
+     " a trace you export separately."
+    ]
+   ],
+   [
+    "equal",
+    708,
+    709,
+    586,
+    587
+   ],
+   [
+    "replace",
+    709,
+    711,
+    587,
+    589,
+    [
+     " runtime registration can hide connections. Check the source when you",
+     " expect a relationship that the index omits."
+    ]
+   ],
+   [
+    "equal",
+    711,
+    712,
+    589,
+    590
+   ],
+   [
+    "replace",
+    712,
+    715,
+    590,
+    593,
+    [
+     " REST API and multi-repository relationships. Other crossings, including",
+     " arbitrary foreign function calls, can be missing. See",
+     " language-specific coverage."
+    ]
+   ],
+   [
+    "equal",
+    715,
+    716,
+    593,
+    594
+   ],
+   [
+    "replace",
+    716,
+    717,
+    594,
+    595,
+    [
+     " initial build and subsequent refreshes separately."
+    ]
+   ],
+   [
+    "equal",
+    717,
+    720,
+    595,
+    598
+   ],
+   [
+    "replace",
+    720,
+    730,
+    598,
+    608,
+    [
+     "|Symptom|Next step|",
+     "|---|---|",
+     "|`roam: command not found`|Check the install location is on `PATH`. For `uv`, use `uv tool update-shell`.|",
+     "|`Another indexing process owns the workspace`|Wait for the active writer, then run `roam doctor`. Preserve `.roam/index.lock` and the lifecycle marker until you can establish ownership.|",
+     "|`database is locked`|Finish active indexers or watchers, close other writers and check for cloud-sync interference. Retry `roam index` once the lock is free.|",
+     "|`ROAM_NO_AUTO_INDEX` refusal (exit 3)|Check the project and index location. Run `roam index` explicitly or unset the opt-out.|",
+     "|Unicode errors on Windows|Switch the terminal to UTF-8 with `chcp 65001`.|",
+     "|Wrong definition|Check `roam search MyFunction --full` and narrow with `roam symbol src/model.py:MyFunction`. Verify the declaration.|",
+     "|Unexpected health score|Use `roam health --explain` to inspect the architectural score. Check tests and environment health separately.|",
+     "|Stale results after a pull or commit|Run `roam index` to refresh source and Git metadata. Use `roam index --force` to rebuild derived data.|"
+    ]
+   ],
+   [
+    "equal",
+    730,
+    731,
+    608,
+    609
+   ],
+   [
+    "replace",
+    731,
+    733,
+    609,
+    611,
+    [
+     "See the troubleshooting guide and",
+     "repository maintenance guide for environment"
+    ]
+   ],
+   [
+    "equal",
+    733,
+    737,
+    611,
+    615
+   ],
+   [
+    "replace",
+    737,
+    741,
+    615,
+    619,
+    [
+     "- Documentation map — maintained guides and their owners.",
+     "- Understanding Roam — product model and evidence boundaries.",
+     "- Network boundary — downloads, online features and payloads.",
+     "- MCP security posture — gateway integration and receipt limits."
+    ]
+   ],
+   [
+    "equal",
+    741,
+    744,
+    619,
+    622
+   ],
+   [
+    "replace",
+    744,
+    745,
+    622,
+    623,
+    [
+     "Follow the worked example from a"
+    ]
+   ],
+   [
+    "equal",
+    745,
+    746,
+    623,
+    624
+   ],
+   [
+    "replace",
+    746,
+    747,
+    624,
+    625,
+    [
+     "illustrative changes."
+    ]
+   ],
+   [
+    "equal",
+    747,
+    748,
+    625,
+    626
+   ],
+   [
+    "replace",
+    748,
+    750,
+    626,
+    627,
+    [
+     " Watch a recorded terminal demo "
+    ]
+   ],
+   [
+    "equal",
+    750,
+    751,
+    627,
+    628
+   ],
+   [
+    "replace",
+    751,
+    752,
+    628,
+    629,
+    [
+     "roam terminal demo"
+    ]
+   ],
+   [
+    "equal",
+    752,
+    756,
+    629,
+    633
+   ],
+   [
+    "delete",
+    756,
+    758,
+    633,
+    633
+   ],
+   [
+    "equal",
+    758,
+    759,
+    633,
+    634
+   ],
+   [
+    "replace",
+    759,
+    774,
+    634,
+    635,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    774,
+    790,
+    635,
+    651
+   ],
+   [
+    "replace",
+    790,
+    807,
+    651,
+    652,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    807,
+    808,
+    652,
+    653
+   ],
+   [
+    "replace",
+    808,
+    810,
+    653,
+    654,
+    [
+     "Apache 2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "2b883e0c41bc+2": {
+  "fn": "xic17/akena-watch",
+  "clean_ver": "2",
+  "raw_lines": 11,
+  "ops": [
+   [
+    "equal",
+    0,
+    11,
+    0,
+    11
+   ],
+   [
+    "replace",
+    11,
+    12,
+    11,
+    12,
+    [
+     "> 📋 **Novedades**: consulta el CHANGELOG para ver los cambios"
+    ]
+   ],
+   [
+    "equal",
+    12,
+    19,
+    12,
+    19
+   ],
+   [
+    "delete",
+    19,
+    21,
+    19,
+    19
+   ],
+   [
+    "equal",
+    21,
+    44,
+    19,
+    42
+   ],
+   [
+    "replace",
+    44,
+    47,
+    42,
+    43,
+    [
+     "contenedor? → Despliegue · Sitio y binarios: <https://akenawatch.com>"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    50,
+    43,
+    46
+   ],
+   [
+    "replace",
+    50,
+    84,
+    46,
+    69,
+    [
+     "1. Características",
+     "2. Arquitectura",
+     "3. Requisitos",
+     "4. Inicio rápido",
+     "5. Primer arranque: crear el administrador",
+     "6. Usuarios y roles",
+     "7. Monitores",
+     "8. Canales de alerta",
+     "9. Página de estado pública",
+     "10. Herramientas",
+     "（目录 7 行略）",
+     "11. Configuración",
+     " - Ejemplos al ejecutar",
+     " - Modo demostración",
+     "12. Despliegue",
+     "（目录 4 行略）",
+     "13. API",
+     "14. Seguridad",
+     "15. Limitaciones conocidas",
+     "16. Desarrollo",
+     "17. Roadmap",
+     "18. Licencia",
+     "19. Autor"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    88,
+    69,
+    73
+   ],
+   [
+    "replace",
+    88,
+    89,
+    73,
+    74,
+    [
+     " contraseña del **administrador**; hasta entonces todo redirige a `/setup`."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    74,
+    75
+   ],
+   [
+    "replace",
+    90,
+    91,
+    75,
+    76,
+    [
+     " Cada usuario tiene sus **propios monitores** y canales de alerta."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    93,
+    76,
+    78
+   ],
+   [
+    "replace",
+    93,
+    94,
+    78,
+    79,
+    [
+     " TCP (host:puerto) y DNS."
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    79,
+    80
+   ],
+   [
+    "replace",
+    95,
+    96,
+    80,
+    81,
+    [
+     " goroutines y reintentos antes de alertar (evita falsos positivos)."
+    ]
+   ],
+   [
+    "equal",
+    96,
+    98,
+    81,
+    83
+   ],
+   [
+    "replace",
+    98,
+    99,
+    83,
+    84,
+    [
+     " uptime medio de 24 h."
+    ]
+   ],
+   [
+    "equal",
+    99,
+    101,
+    84,
+    86
+   ],
+   [
+    "replace",
+    101,
+    102,
+    86,
+    87,
+    [
+     " (estado, latencia, gráfica y resumen)."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    103,
+    87,
+    88
+   ],
+   [
+    "replace",
+    103,
+    104,
+    88,
+    89,
+    [
+     " **prueba por canal** para validar la configuración."
+    ]
+   ],
+   [
+    "equal",
+    104,
+    105,
+    89,
+    90
+   ],
+   [
+    "replace",
+    105,
+    106,
+    90,
+    91,
+    [
+     " alerta única tras N checks consecutivos por encima del umbral."
+    ]
+   ],
+   [
+    "equal",
+    106,
+    107,
+    91,
+    92
+   ],
+   [
+    "replace",
+    107,
+    108,
+    92,
+    93,
+    [
+     " certificado le quedan menos días que el umbral configurado (comprobación diaria)."
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    93,
+    94
+   ],
+   [
+    "replace",
+    109,
+    111,
+    94,
+    96,
+    [
+     " monitor le quedan menos días que el umbral configurado (consulta diaria por RDAP",
+     " y WHOIS)."
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    96,
+    97
+   ],
+   [
+    "replace",
+    112,
+    113,
+    97,
+    98,
+    [
+     " de medianoche) en las que los checks y el historial se conservan."
+    ]
+   ],
+   [
+    "equal",
+    113,
+    115,
+    98,
+    100
+   ],
+   [
+    "replace",
+    115,
+    123,
+    100,
+    108,
+    [
+     " - **Ping en tiempo real** por WebSocket (TCP o ICMP, con estadísticas y gráfica).",
+     " - **Inspección HTTP**: tiempos desglosados (DNS, conexión, TLS, TTFB), cadena de",
+     " redirecciones, cabeceras, certificado y vista previa del cuerpo.",
+     " - **Certificado TLS**: validez, emisor, SANs, serie, algoritmos y días restantes.",
+     " - **Vencimiento del dominio**: cuándo caduca el registro y cuántos días quedan",
+     " (RDAP y WHOIS).",
+     " - **Escaneo de puertos** TCP con perfiles o rango personalizado, servicio y latencia.",
+     " - **Whois** y **DNS Lookup** (A, AAAA, CNAME, MX, NS, TXT, PTR)."
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    108,
+    109
+   ],
+   [
+    "replace",
+    124,
+    125,
+    109,
+    110,
+    [
+     " visual de las últimas 24 horas** por monitor."
+    ]
+   ],
+   [
+    "equal",
+    125,
+    126,
+    110,
+    111
+   ],
+   [
+    "replace",
+    126,
+    127,
+    111,
+    112,
+    [
+     " `node_modules`, ni pasos de build del frontend, ni dependencias de runtime."
+    ]
+   ],
+   [
+    "equal",
+    127,
+    135,
+    112,
+    120
+   ],
+   [
+    "replace",
+    135,
+    142,
+    120,
+    121,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    142,
+    144,
+    121,
+    123
+   ],
+   [
+    "replace",
+    144,
+    145,
+    123,
+    124,
+    [
+     "|Capa|Tecnología|"
+    ]
+   ],
+   [
+    "equal",
+    145,
+    146,
+    124,
+    125
+   ],
+   [
+    "replace",
+    146,
+    152,
+    125,
+    131,
+    [
+     "|Lenguaje|Go 1.23 (binario estático, sin cgo)|",
+     "|Persistencia|SQLite embebida (`modernc.org/sqlite`, pure Go)|",
+     "|HTTP|`net/http` estándar (Go 1.22+ routing)|",
+     "|Tiempo real|`gorilla/websocket`|",
+     "|Frontend|HTML + CSS + vanilla JS embebidos (sin toolchain)|",
+     "|Contraseñas|bcrypt (`golang.org/x/crypto`)|"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    156,
+    131,
+    135
+   ],
+   [
+    "replace",
+    156,
+    157,
+    135,
+    136,
+    [
+     " publicados en Releases no necesitan nada)."
+    ]
+   ],
+   [
+    "equal",
+    157,
+    181,
+    136,
+    160
+   ],
+   [
+    "replace",
+    181,
+    186,
+    160,
+    161,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    186,
+    197,
+    161,
+    172
+   ],
+   [
+    "replace",
+    197,
+    205,
+    172,
+    173,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    205,
+    230,
+    173,
+    198
+   ],
+   [
+    "replace",
+    230,
+    231,
+    198,
+    199,
+    [
+     "|Rol|Gestiona usuarios|Monitores|"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    232,
+    199,
+    200
+   ],
+   [
+    "replace",
+    232,
+    234,
+    200,
+    202,
+    [
+     "|**Administrador**|✅ crear, editar (rol, correo, Telegram y **accesos**), eliminar|Ve todos los monitores del sistema y posee los suyos|",
+     "|**Colaborador**|❌|Sus monitores, los que le compartan y los de sus **grupos/accesos**|"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    249,
+    202,
+    217
+   ],
+   [
+    "replace",
+    249,
+    250,
+    217,
+    218,
+    [
+     " comparticiones."
+    ]
+   ],
+   [
+    "equal",
+    250,
+    259,
+    218,
+    227
+   ],
+   [
+    "replace",
+    259,
+    260,
+    227,
+    228,
+    [
+     " grupo, presentes y futuros)."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    275,
+    228,
+    243
+   ],
+   [
+    "replace",
+    275,
+    278,
+    243,
+    246,
+    [
+     " (buscar en el cuerpo, o alertar si *aparece* con \"invertir keyword\") y",
+     " **cuerpo JSON opcional** que se envía en cada check (para APIs con",
+     " POST/PUT/PATCH; se manda con `Content-Type: application/json`)."
+    ]
+   ],
+   [
+    "equal",
+    278,
+    282,
+    246,
+    250
+   ],
+   [
+    "replace",
+    282,
+    283,
+    250,
+    251,
+    [
+     " canales de notificación asociados."
+    ]
+   ],
+   [
+    "equal",
+    283,
+    290,
+    251,
+    258
+   ],
+   [
+    "replace",
+    290,
+    291,
+    258,
+    259,
+    [
+     " considera lento. `0` lo desactiva."
+    ]
+   ],
+   [
+    "equal",
+    291,
+    292,
+    259,
+    260
+   ],
+   [
+    "replace",
+    292,
+    293,
+    260,
+    261,
+    [
+     " producirse antes de avisar (default 3)."
+    ]
+   ],
+   [
+    "equal",
+    293,
+    306,
+    261,
+    274
+   ],
+   [
+    "replace",
+    306,
+    307,
+    274,
+    275,
+    [
+     " lenta, no tiene sentido consultarla en cada check)."
+    ]
+   ],
+   [
+    "equal",
+    307,
+    308,
+    275,
+    276
+   ],
+   [
+    "replace",
+    308,
+    309,
+    276,
+    277,
+    [
+     " indicando si expira hoy, en N días o si ya ha expirado."
+    ]
+   ],
+   [
+    "equal",
+    309,
+    310,
+    277,
+    278
+   ],
+   [
+    "replace",
+    310,
+    311,
+    278,
+    279,
+    [
+     " rearma para el siguiente ciclo."
+    ]
+   ],
+   [
+    "equal",
+    311,
+    312,
+    279,
+    280
+   ],
+   [
+    "replace",
+    312,
+    313,
+    280,
+    281,
+    [
+     " generan falsas alertas."
+    ]
+   ],
+   [
+    "equal",
+    313,
+    322,
+    281,
+    290
+   ],
+   [
+    "replace",
+    322,
+    323,
+    290,
+    291,
+    [
+     " `ejemplo.com`), así que vale para monitores HTTP, TCP y DNS."
+    ]
+   ],
+   [
+    "equal",
+    323,
+    324,
+    291,
+    292
+   ],
+   [
+    "replace",
+    324,
+    326,
+    292,
+    294,
+    [
+     " que la ficha del monitor la muestra sin repetir la consulta (que puede tardar",
+     " varios segundos)."
+    ]
+   ],
+   [
+    "equal",
+    326,
+    327,
+    294,
+    295
+   ],
+   [
+    "replace",
+    327,
+    328,
+    295,
+    296,
+    [
+     " indicando la fecha y si vence hoy, en N días o si ya ha vencido."
+    ]
+   ],
+   [
+    "equal",
+    328,
+    329,
+    296,
+    297
+   ],
+   [
+    "replace",
+    329,
+    330,
+    297,
+    298,
+    [
+     " rearma para el siguiente ciclo."
+    ]
+   ],
+   [
+    "equal",
+    330,
+    331,
+    298,
+    299
+   ],
+   [
+    "replace",
+    331,
+    333,
+    299,
+    301,
+    [
+     " por esa vía, por **WHOIS**. Hay registros que sencillamente no publican la",
+     " fecha —`.de`, por ejemplo—: en ese caso no se inventa nada y no se alerta."
+    ]
+   ],
+   [
+    "equal",
+    333,
+    334,
+    301,
+    302
+   ],
+   [
+    "replace",
+    334,
+    335,
+    302,
+    303,
+    [
+     " envía."
+    ]
+   ],
+   [
+    "equal",
+    335,
+    343,
+    303,
+    311
+   ],
+   [
+    "replace",
+    343,
+    344,
+    311,
+    312,
+    [
+     " 01:00)."
+    ]
+   ],
+   [
+    "equal",
+    344,
+    345,
+    312,
+    313
+   ],
+   [
+    "replace",
+    345,
+    347,
+    313,
+    315,
+    [
+     " certificado), pero los **checks y el historial siguen intactos**: el uptime y",
+     " las gráficas no mienten."
+    ]
+   ],
+   [
+    "equal",
+    347,
+    348,
+    315,
+    316
+   ],
+   [
+    "replace",
+    348,
+    349,
+    316,
+    317,
+    [
+     " **siguiente check** (los reintentos se cuentan durante la ventana)."
+    ]
+   ],
+   [
+    "equal",
+    349,
+    350,
+    317,
+    318
+   ],
+   [
+    "replace",
+    350,
+    351,
+    318,
+    319,
+    [
+     " dashboard y en la página de estado pública."
+    ]
+   ],
+   [
+    "equal",
+    351,
+    374,
+    319,
+    342
+   ],
+   [
+    "replace",
+    374,
+    376,
+    342,
+    344,
+    [
+     " puedes definir un **cuerpo JSON personalizado** con variables (estilo Uptime",
+     " Kuma) para alimentar sistemas como Slack, Discord, n8n o tu propia API:"
+    ]
+   ],
+   [
+    "equal",
+    376,
+    386,
+    344,
+    354
+   ],
+   [
+    "replace",
+    386,
+    396,
+    354,
+    364,
+    [
+     "|Variable|Contenido|",
+     "|---|---|",
+     "|`{{monitorName}}`|Nombre del monitor|",
+     "|`{{monitorUrl}}`|Destino monitorizado|",
+     "|`{{monitorType}}`|`http`, `tcp` o `dns`|",
+     "|`{{status}}`|`up` o `down`|",
+     "|`{{msg}}`|Detalle del error (o \"sin error reportado\")|",
+     "|`{{latency}}`|Latencia en ms (vacío si no aplica)|",
+     "|`{{time}}`|Fecha/hora en UTC (ISO 8601)|",
+     "|`{{localtime}}`|Fecha/hora local `DD/MM/AAAA HH:MM:SS`|"
+    ]
+   ],
+   [
+    "equal",
+    396,
+    397,
+    364,
+    365
+   ],
+   [
+    "replace",
+    397,
+    399,
+    365,
+    367,
+    [
+     " Los valores se insertan escapados como JSON; si la plantilla no produce",
+     " JSON válido, el envío falla con un mensaje claro."
+    ]
+   ],
+   [
+    "equal",
+    399,
+    412,
+    367,
+    380
+   ],
+   [
+    "replace",
+    412,
+    413,
+    380,
+    381,
+    [
+     " últimas 24 h y último check."
+    ]
+   ],
+   [
+    "equal",
+    413,
+    423,
+    381,
+    391
+   ],
+   [
+    "replace",
+    423,
+    425,
+    391,
+    393,
+    [
+     " Funciona en cualquier entorno sin privilegios (también en Cloudflare",
+     " Containers)."
+    ]
+   ],
+   [
+    "equal",
+    425,
+    426,
+    393,
+    394
+   ],
+   [
+    "replace",
+    426,
+    429,
+    394,
+    397,
+    [
+     " `install.sh` (concede `cap_net_raw` automáticamente) o con el servicio",
+     " systemd incluido (`AmbientCapabilities`), y también en Docker/Cloudflare",
+     " Containers (el contenedor corre como root)."
+    ]
+   ],
+   [
+    "equal",
+    429,
+    430,
+    397,
+    398
+   ],
+   [
+    "replace",
+    430,
+    433,
+    398,
+    401,
+    [
+     " (enviados/recibidos/perdidos, mín/media/máx, % de pérdida), gráfica y log.",
+     " Si el error es permanente (p. ej. ICMP sin permisos), la sesión se detiene",
+     " con un único aviso claro en lugar de repetir el fallo."
+    ]
+   ],
+   [
+    "equal",
+    433,
+    441,
+    401,
+    409
+   ],
+   [
+    "replace",
+    441,
+    446,
+    409,
+    410,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    446,
+    455,
+    410,
+    419
+   ],
+   [
+    "replace",
+    455,
+    457,
+    419,
+    421,
+    [
+     " OPTIONS), cabeceras adicionales (una por línea, `Nombre: valor`) y cuerpo JSON",
+     " (se envía con `Content-Type: application/json` si no indicas otro)."
+    ]
+   ],
+   [
+    "equal",
+    457,
+    458,
+    421,
+    422
+   ],
+   [
+    "replace",
+    458,
+    459,
+    422,
+    423,
+    [
+     " total."
+    ]
+   ],
+   [
+    "equal",
+    459,
+    462,
+    423,
+    426
+   ],
+   [
+    "replace",
+    462,
+    463,
+    426,
+    427,
+    [
+     " leídos, 4 KB mostrados)."
+    ]
+   ],
+   [
+    "equal",
+    463,
+    473,
+    427,
+    437
+   ],
+   [
+    "replace",
+    473,
+    475,
+    437,
+    439,
+    [
+     " (desde/hasta), número de serie, algoritmo de firma y tipo de clave (por",
+     " ejemplo `ECDSA P-256` o `RSA 2048 bits`)."
+    ]
+   ],
+   [
+    "equal",
+    475,
+    476,
+    439,
+    440
+   ],
+   [
+    "replace",
+    476,
+    477,
+    440,
+    441,
+    [
+     " caducados, autofirmados o que no coinciden con el host."
+    ]
+   ],
+   [
+    "equal",
+    477,
+    485,
+    441,
+    449
+   ],
+   [
+    "replace",
+    485,
+    487,
+    449,
+    451,
+    [
+     " no publica la fecha por esa vía, **WHOIS** (puerto 43), reconociendo los",
+     " formatos habituales de gTLD, `.uk`, `.mx`, `.cl`, `.br`, `.es`…"
+    ]
+   ],
+   [
+    "equal",
+    487,
+    488,
+    451,
+    452
+   ],
+   [
+    "replace",
+    488,
+    489,
+    452,
+    453,
+    [
+     " restantes y la fuente usada."
+    ]
+   ],
+   [
+    "equal",
+    489,
+    490,
+    453,
+    454
+   ],
+   [
+    "replace",
+    490,
+    491,
+    454,
+    455,
+    [
+     " se avisa con un mensaje claro en vez de inventar una fecha."
+    ]
+   ],
+   [
+    "equal",
+    491,
+    492,
+    455,
+    456
+   ],
+   [
+    "replace",
+    492,
+    493,
+    456,
+    457,
+    [
+     " que sirve para comprobarlo a mano antes de configurar el umbral."
+    ]
+   ],
+   [
+    "equal",
+    493,
+    503,
+    457,
+    467
+   ],
+   [
+    "replace",
+    503,
+    504,
+    467,
+    468,
+    [
+     " puerto abierto, con el total escaneado y el tiempo empleado."
+    ]
+   ],
+   [
+    "equal",
+    504,
+    518,
+    468,
+    482
+   ],
+   [
+    "replace",
+    518,
+    519,
+    482,
+    483,
+    [
+     "|Tipo|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    519,
+    520,
+    483,
+    484
+   ],
+   [
+    "replace",
+    520,
+    526,
+    484,
+    490,
+    [
+     "|`A` / `AAAA`|Direcciones IPv4 / IPv6|",
+     "|`CNAME`|Nombre canónico|",
+     "|`MX`|Servidores de correo (preferencia incluida)|",
+     "|`NS`|Servidores de nombres|",
+     "|`TXT`|Texto (SPF, verificaciones, …)|",
+     "|`PTR`|Resolución inversa (indica una IP)|"
+    ]
+   ],
+   [
+    "equal",
+    526,
+    534,
+    490,
+    498
+   ],
+   [
+    "replace",
+    534,
+    535,
+    498,
+    499,
+    [
+     "|Variable|Default|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    535,
+    536,
+    499,
+    500
+   ],
+   [
+    "replace",
+    536,
+    547,
+    500,
+    511,
+    [
+     "|`AKENA_DATA_DIR`|`./data`|Directorio donde vive `akena.db` (persistencia)|",
+     "|`AKENA_BIND`|`0.0.0.0`|Interfaz de escucha (`127.0.0.1` detrás de un proxy)|",
+     "|`AKENA_PORT`|`PORT` o `8080`|Puerto HTTP|",
+     "|`PORT`|—|Convención PaaS, usado si `AKENA_PORT` no está definido|",
+     "|`AKENA_LOGIN_INTENTOS`|`5`|Fallos de acceso permitidos antes de bloquear|",
+     "|`AKENA_LOGIN_BLOQUEO_SEG`|`30`|Segundos de bloqueo inicial (se dobla con cada fallo extra, tope 10 min)|",
+     "|`AKENA_LOGIN_MEMORIA_MIN`|`15`|Minutos que se recuerda un fallo sin más actividad|",
+     "|`AKENA_SOLO_PUBLICO`|—|`1` = bloquea destinos internos (loopback, rangos privados y metadatos del cloud) en monitores y herramientas|",
+     "|`AKENA_DEMO_MIN`|—|Reinicia los datos cada N minutos (implica lo anterior y silencia las alertas)|",
+     "|`AKENA_DEMO_USER`|`akena`|Administrador de la demo|",
+     "|`AKENA_DEMO_PASS`|`Demo2026!Secure`|Contraseña del administrador de la demo|"
+    ]
+   ],
+   [
+    "equal",
+    547,
+    557,
+    511,
+    521
+   ],
+   [
+    "replace",
+    557,
+    562,
+    521,
+    522,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    562,
+    576,
+    522,
+    536
+   ],
+   [
+    "replace",
+    576,
+    579,
+    536,
+    539,
+    [
+     " historial y sesiones, y vuelve a crear el administrador y tres monitores de",
+     " ejemplo. No hace falta cron ni reiniciar el proceso: también se descarta el",
+     " estado del planificador, así que no quedan monitores zombis corriendo."
+    ]
+   ],
+   [
+    "equal",
+    579,
+    580,
+    539,
+    540
+   ],
+   [
+    "replace",
+    580,
+    582,
+    540,
+    542,
+    [
+     " instancia no envía nada (el botón «Probar» responde que las notificaciones",
+     " están desactivadas). Nadie usa tu infraestructura para mandar mensajes."
+    ]
+   ],
+   [
+    "equal",
+    582,
+    583,
+    542,
+    543
+   ],
+   [
+    "replace",
+    583,
+    585,
+    543,
+    545,
+    [
+     " herramientas no pueden alcanzar loopback, rangos privados ni los metadatos del",
+     " cloud. Los destinos públicos siguen funcionando con normalidad."
+    ]
+   ],
+   [
+    "equal",
+    585,
+    587,
+    545,
+    547
+   ],
+   [
+    "replace",
+    587,
+    588,
+    547,
+    548,
+    [
+     " (por defecto `Demo2026!Secure`), configurables."
+    ]
+   ],
+   [
+    "equal",
+    588,
+    595,
+    548,
+    555
+   ],
+   [
+    "delete",
+    595,
+    597,
+    555,
+    555
+   ],
+   [
+    "equal",
+    597,
+    606,
+    555,
+    564
+   ],
+   [
+    "replace",
+    606,
+    617,
+    564,
+    565,
+    [
+     "…（11 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    617,
+    655,
+    565,
+    603
+   ],
+   [
+    "replace",
+    655,
+    657,
+    603,
+    605,
+    [
+     " (CloudPanel 2 también permite crear el servicio desde el panel:",
+     " *Settings → Systemd Services*.)"
+    ]
+   ],
+   [
+    "equal",
+    657,
+    660,
+    605,
+    608
+   ],
+   [
+    "replace",
+    660,
+    664,
+    608,
+    612,
+    [
+     " - **Sites → Add Site → Reverse Proxy**",
+     " - **Domain Name**: `monitor.tudominio.com`",
+     " - **Reverse Proxy URL**: `http://127.0.0.1:8080`",
+     " - **SSL/TLS**: Let's Encrypt (renovación automática)."
+    ]
+   ],
+   [
+    "equal",
+    664,
+    666,
+    612,
+    614
+   ],
+   [
+    "replace",
+    666,
+    668,
+    614,
+    616,
+    [
+     " incluye el reenvío de WebSockets (headers `Upgrade`/`Connection` y timeouts",
+     " largos), por lo que el dashboard en tiempo real funciona sin tocar nada."
+    ]
+   ],
+   [
+    "equal",
+    668,
+    672,
+    616,
+    620
+   ],
+   [
+    "replace",
+    672,
+    673,
+    620,
+    621,
+    [
+     " patrón correcto."
+    ]
+   ],
+   [
+    "equal",
+    673,
+    674,
+    621,
+    622
+   ],
+   [
+    "replace",
+    674,
+    676,
+    622,
+    624,
+    [
+     " inclúyelo en el backup del VPS, o muévelo bajo el home del site si prefieres",
+     " que el backup manager del panel lo capture."
+    ]
+   ],
+   [
+    "equal",
+    676,
+    694,
+    624,
+    642
+   ],
+   [
+    "replace",
+    694,
+    695,
+    642,
+    643,
+    [
+     "|Reto|Solución|"
+    ]
+   ],
+   [
+    "equal",
+    695,
+    696,
+    643,
+    644
+   ],
+   [
+    "replace",
+    696,
+    699,
+    644,
+    647,
+    [
+     "|El disco del contenedor es **efímero**|`deploy/startup.sh` monta el bucket **R2 con FUSE** (tigrisfs) en `/data`; la SQLite sobrevive reinicios e instancias. Sin credenciales R2, `/data` es un directorio normal|",
+     "|El contenedor **duerme** tras inactividad|Un **Cron Trigger** (`* * * * *`) hace ping a `/ping` cada minuto (`worker/index.ts`): el scheduler interno corre 24/7. `sleepAfter = \"30m\"` como red de seguridad|",
+     "|Tiempo real|El Worker reenvía el WebSocket; la cookie viaja en el handshake (misma origen)|"
+    ]
+   ],
+   [
+    "equal",
+    699,
+    704,
+    647,
+    652
+   ],
+   [
+    "replace",
+    704,
+    708,
+    652,
+    656,
+    [
+     " - `R2_BUCKET_NAME` y `R2_ACCOUNT_ID`.",
+     " - Guarda `AWS_ACCESS_KEY_ID` y `AWS_SECRET_ACCESS_KEY` como secrets del Worker",
+     " y pásalos al contenedor vía `envVars` (sección *Environment Variables* de",
+     " Containers)."
+    ]
+   ],
+   [
+    "equal",
+    708,
+    723,
+    656,
+    671
+   ],
+   [
+    "replace",
+    723,
+    724,
+    671,
+    672,
+    [
+     " (~$5–15/mes según uso; facturación por uso real)."
+    ]
+   ],
+   [
+    "equal",
+    724,
+    735,
+    672,
+    683
+   ],
+   [
+    "delete",
+    735,
+    737,
+    683,
+    683
+   ],
+   [
+    "equal",
+    737,
+    741,
+    683,
+    687
+   ],
+   [
+    "replace",
+    741,
+    742,
+    687,
+    688,
+    [
+     "|Método|Ruta|Acceso|Descripción|"
+    ]
+   ],
+   [
+    "equal",
+    742,
+    743,
+    688,
+    689
+   ],
+   [
+    "replace",
+    743,
+    775,
+    689,
+    721,
+    [
+     "|`POST`|`/api/setup`|público (1 vez)|Crea el primer administrador|",
+     "|`POST`|`/api/login` / `/api/logout`|público|Sesión|",
+     "|`GET`|`/api/me`|sesión|Usuario actual|",
+     "|`PUT`|`/api/me`|sesión|Editar mi perfil (correo e ID de Telegram)|",
+     "|`GET/POST`|`/api/monitors`|sesión|Listar / crear|",
+     "|`GET/PUT/DELETE`|`/api/monitors/{id}`|sesión + permiso|Consultar / editar / borrar|",
+     "|`POST`|`/api/monitors/{id}/test`|sesión + ver|Check manual (sin guardar)|",
+     "|`PUT`|`/api/monitors/{id}/active`|sesión + editar|Pausar (`false`) o reanudar (`true`)|",
+     "|`POST`|`/api/monitors/{id}/duplicate`|sesión + editar|Duplicar monitor (config + canales)|",
+     "|`GET`|`/api/monitors/{id}/heartbeats?hours=24`|sesión + ver|Historial de un monitor|",
+     "|`GET`|`/api/monitors/{id}/stats`|sesión + ver|Estadísticas detalladas (uptime 24 h/7 d/30 d, latencia mín/avg/p95/máx, últimos eventos)|",
+     "|`GET`|`/api/heartbeats?hours=24`|sesión|Heartbeats recientes de todos los monitores visibles (gráficas)|",
+     "|`PUT/DELETE`|`/api/monitors/{id}/share/{uid}`|propietario/admin|Compartir / quitar|",
+     "|`GET/POST/PUT/DELETE`|`/api/notifications`|sesión (propias)|Canales de alerta|",
+     "|`POST`|`/api/notifications/{id}/test`|sesión (propias)|Enviar mensaje de prueba por el canal|",
+     "|`GET`|`/api/users`|sesión|Lista de usuarios (para compartir y gestionar)|",
+     "|`GET`|`/api/groups`|sesión|Grupos de monitores con su cantidad|",
+     "|`POST/PUT/DELETE`|`/api/users[/{id}]`|**admin**|Gestionar usuarios|",
+     "|`PUT`|`/api/users/{id}/groups`|**admin**|Acceso del colaborador por grupos|",
+     "|`PUT`|`/api/users/{id}/access`|**admin**|Acceso del colaborador a monitores específicos|",
+     "|`GET/PUT`|`/api/statuspage`|sesión|Página de estado propia|",
+     "|`GET`|`/status/{slug}[?json=1]`|público|Página de estado pública|",
+     "|`GET`|`/ping`|público|Health check (keep-alive Cloudflare)|",
+     "|`GET`|`/api/version`|público|Nombre y versión del binario|",
+     "|`GET`|`/ws`|sesión (cookie)|WebSocket de tiempo real|",
+     "|`GET`|`/ws/ping`|sesión (cookie)|Herramienta de ping en tiempo real (mensajes JSON)|",
+     "|`GET`|`/api/whois?domain=...`|sesión|Registro WHOIS de un dominio o IP|",
+     "|`GET`|`/api/dns?host=...&type=...`|sesión|Registros DNS (A, AAAA, CNAME, MX, NS, TXT, PTR)|",
+     "|`POST`|`/api/httpcheck`|sesión|Inspección HTTP (tiempos, redirecciones, cabeceras, cuerpo)|",
+     "|`POST`|`/api/tlscheck`|sesión|Certificado TLS de un host:puerto|",
+     "|`POST`|`/api/portscan`|sesión|Escaneo de puertos TCP|",
+     "|`GET`|`/api/domain?domain=...`|sesión|Vencimiento del registro de un dominio (RDAP y WHOIS)|"
+    ]
+   ],
+   [
+    "equal",
+    775,
+    779,
+    721,
+    725
+   ],
+   [
+    "replace",
+    779,
+    780,
+    725,
+    726,
+    [
+     " `HttpOnly` + `SameSite=Lax`, expiración de 30 días."
+    ]
+   ],
+   [
+    "equal",
+    780,
+    781,
+    726,
+    727
+   ],
+   [
+    "replace",
+    781,
+    790,
+    727,
+    736,
+    [
+     " defecto) el acceso queda bloqueado para esa cuenta y esa IP; cada fallo",
+     " adicional dobla la espera hasta un tope de 10 minutos y un acierto borra el",
+     " historial (reiniciar el proceso también perdona los bloqueos). El contador por",
+     " usuario no se puede esquivar con cabeceras falsas; detrás de un proxy en la",
+     " misma máquina (el nginx de CloudPanel) se tiene en cuenta la IP real que este",
+     " informa en `X-Real-IP` o `X-Forwarded-For`, y solo desde loopback. Los intentos",
+     " fallidos quedan en el log con usuario e IP, nunca con la contraseña probada.",
+     " El login compara siempre contra bcrypt, también con usuarios inexistentes, así",
+     " que el tiempo de respuesta no revela si la cuenta existe."
+    ]
+   ],
+   [
+    "equal",
+    790,
+    791,
+    736,
+    737
+   ],
+   [
+    "replace",
+    791,
+    793,
+    737,
+    739,
+    [
+     " cuerpos JSON exigen `Content-Type: application/json`, que un formulario HTML no",
+     " puede enviar."
+    ]
+   ],
+   [
+    "equal",
+    793,
+    794,
+    739,
+    740
+   ],
+   [
+    "replace",
+    794,
+    795,
+    740,
+    741,
+    [
+     " por la cookie de sesión; no se admiten tokens en la URL."
+    ]
+   ],
+   [
+    "equal",
+    795,
+    796,
+    741,
+    742
+   ],
+   [
+    "replace",
+    796,
+    798,
+    742,
+    744,
+    [
+     " recibe el cuerpo de la petición (tokens, claves) ni las credenciales",
+     " embebidas en la URL."
+    ]
+   ],
+   [
+    "equal",
+    798,
+    799,
+    744,
+    745
+   ],
+   [
+    "replace",
+    799,
+    801,
+    745,
+    747,
+    [
+     " los escaneos de puertos, además, 3 por minuto y como mucho 2 a la vez. El",
+     " WHOIS valida el dominio antes de consultarlo y admite 4 consultas a la vez."
+    ]
+   ],
+   [
+    "equal",
+    801,
+    802,
+    747,
+    748
+   ],
+   [
+    "replace",
+    802,
+    809,
+    748,
+    755,
+    [
+     " errores): CSP estricta (`default-src 'self'`, `script-src 'self'` sin",
+     " `'unsafe-inline'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`",
+     " y `frame-ancestors 'none'`; `style-src` mantiene `'unsafe-inline'` por los",
+     " atributos `style` de la interfaz), además de `X-Content-Type-Options: nosniff`,",
+     " `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`,",
+     " `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy` y",
+     " `Strict-Transport-Security` (surte efecto al servir por HTTPS)."
+    ]
+   ],
+   [
+    "equal",
+    809,
+    810,
+    755,
+    756
+   ],
+   [
+    "replace",
+    810,
+    816,
+    756,
+    762,
+    [
+     " cloud, `169.254.169.254`), no especificadas y multicast se rechazan siempre, en",
+     " monitores, herramientas y canales. Con `AKENA_SOLO_PUBLICO=1` —o en modo demo—",
+     " tampoco se permite loopback, rangos privados ni CGNAT. La comprobación se hace",
+     " al conectar, con la IP ya resuelta, así que una redirección o un DNS cambiante",
+     " tampoco se cuelan. El ping ICMP revalida la IP de cada paquete y el correo",
+     " SMTP usa el mismo dialer."
+    ]
+   ],
+   [
+    "equal",
+    816,
+    819,
+    762,
+    765
+   ],
+   [
+    "replace",
+    819,
+    820,
+    765,
+    766,
+    [
+     " expone solo 80/443)."
+    ]
+   ],
+   [
+    "equal",
+    820,
+    821,
+    766,
+    767
+   ],
+   [
+    "replace",
+    821,
+    822,
+    767,
+    768,
+    [
+     " (la página de estado pública queda fuera del proxy por diseño)."
+    ]
+   ],
+   [
+    "equal",
+    822,
+    826,
+    768,
+    772
+   ],
+   [
+    "replace",
+    826,
+    828,
+    772,
+    774,
+    [
+     " permisos). La herramienta de ping sí soporta ICMP cuando el sistema lo",
+     " permite — ver Herramientas para habilitar permisos."
+    ]
+   ],
+   [
+    "equal",
+    828,
+    830,
+    774,
+    776
+   ],
+   [
+    "replace",
+    830,
+    831,
+    776,
+    777,
+    [
+     " la persistencia vía R2 hace que eso sea transparente."
+    ]
+   ],
+   [
+    "equal",
+    831,
+    874,
+    777,
+    820
+   ],
+   [
+    "replace",
+    874,
+    891,
+    820,
+    821,
+    [
+     "…（17 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    891,
+    894,
+    821,
+    824
+   ],
+   [
+    "replace",
+    894,
+    901,
+    824,
+    825,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    901,
+    903,
+    825,
+    827
+   ],
+   [
+    "replace",
+    903,
+    904,
+    827,
+    828,
+    [
+     "MIT. Proyecto original inspirado en el concepto de Uptime Kuma"
+    ]
+   ],
+   [
+    "equal",
+    904,
+    911,
+    828,
+    835
+   ]
+  ],
+  "at": "2026-12-20"
  }
 }

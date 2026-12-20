@@ -3059,5 +3059,359 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ef0c5e6f6100": {
+  "identity": {
+   "one_liner": "面向日本企业的PHP/MySQL开源CRM，基于Vtiger，提供Web端客户管理",
+   "review": "F-RevoCRM 是面向日本企业开发的 CRM Web 应用，管理从营销活动、线索到客户、商机、销售、支持及项目的客户接触点，采用 Vtiger Public License 1.2。技术栈为 Apache、PHP 8.3–8.5、MySQL 8.4 与 Node.js（用于构建 WebComponents），安装需经 composer install、npm 构建及浏览器初始化向导，也可用 Docker 部署；README 对内存、php.ini 参数及 MySQL sql_mode 等有具体配置要求。",
+   "highlights": [
+    "提供营销活动、线索、客户、商机、销售、支持与项目管理等模块的 Web 界面",
+    "提供 /healthcheck.php 端点，返回 HTTP 200/503 与 JSON 结果，用于 ALB/ELB 等死活监控，无需认证",
+    "支持 Docker 开发环境与 xdebug3 调试，提供从 6.5/7.4 升级到 8.x 的迁移工具"
+   ],
+   "use_cases": [
+    "需要以自建 PHP/MySQL 环境或 Docker 部署 CRM 的日本企业内部系统",
+    "结合负载均衡器或外部监控工具对 Web 与 MySQL 做健康检查的生产环境",
+    "需要从 6.5 或 7.4 版本升级数据与配置的既有部署"
+   ]
+  },
+  "sha": "ef0c5e6f6100",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f716175b0cdf": {
+  "identity": {
+   "one_liner": "基于 Elixir 与 PostgreSQL/PGMQ 的工作流引擎",
+   "review": "PgFlow 是 pgflow 的 Elixir 原生实现，在 PostgreSQL 上借助 pgmq 提供多步骤 DAG 工作流、一次性后台任务和定时调度，支持重试、可见性超时、并行步骤与条件步骤。它不依赖 Redis 等外部队列服务，状态存于 SQL 表可查询。使用前需 Elixir 1.18+、PostgreSQL 17+ 及 pgmq 扩展，通过 mix 任务生成迁移并配置 Ecto 仓库后启动受监督的 worker。",
+   "highlights": [
+    "支持多步骤 DAG 流程、单步后台任务与 cron 定时调度，均构建在同一 pgmq 队列之上",
+    "失败的步骤以指数退避自动重试，依赖允许时步骤并行执行，支持 map 扇出和条件步骤（if/if_not/when_unmet/when_exhausted）",
+    "可选 LISTEN/NOTIFY 降低任务分发延迟；提供 scale_worker/check_worker 在本节点运行时调整 worker 并发"
+   ],
+   "use_cases": [
+    "在 Elixir/Phoenix 应用中处理订单处理、导入等多步骤异步流程",
+    "发送邮件、处理 webhook 等一次性后台任务",
+    "每日报告、每小时清理等定时任务，宿主不支持 pg_cron 时可回退到 Elixir 进程调度"
+   ]
+  },
+  "sha": "f716175b0cdf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52da8b869ffe": {
+  "identity": {
+   "one_liner": "基于 T3 Stack 与 Socket.io 的多人在线纸牌游戏 Nerts 实现",
+   "review": "Squeak 是纸牌游戏 Nerts 的多人在线实现，支持 2-8 名玩家对局，单局约 20-40 分钟。实时游戏与好友逻辑通过 Socket.io 传输，认证由 Clerk 处理，数据库与服务器托管于 Railway。仓库提供回归测试、浏览器测试与水合测试等开发检查命令。",
+   "highlights": [
+    "支持 2-8 人多人对局，实时游戏与好友逻辑通过 Socket.io 传输",
+    "认证使用 Clerk，Postgres 数据库与服务器托管在 Railway",
+    "提供 `npm test` 回归测试覆盖卡牌移动、计时器、投票、房间成员与计分，测试不使用项目数据库"
+   ],
+   "use_cases": [
+    "线上与 2-8 位玩家一起游玩 Nerts 纸牌游戏",
+    "作为基于 T3 Stack（Next.js、tRPC、Prisma、Socket.io）构建实时多人游戏的参考实现",
+    "使用仓库提供的测试与 lint 命令进行本地开发与构建验证"
+   ]
+  },
+  "sha": "52da8b869ffe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a97e37e6e0be": {
+  "identity": {
+   "one_liner": "本地优先的 X/Twitter 媒体批量下载归档工具，内置 Web 界面与后台任务队列",
+   "review": "open-Xdownload 是一个本地优先的 X/Twitter 归档工具，用 Go 和 React 实现，以 Docker 或二进制方式运行，数据存于本地 SQLite 与下载目录。它支持用户、列表、关注、书签等多种来源批量归档，通过 Cookie 账号池调用登录态接口，任务队列默认串行执行以降低触发限流的概率。当前版本为单实例、单本地账号设计，适合个人或家庭自用。",
+   "highlights": [
+    "支持单条推文、用户、列表、关注关系、书签、点赞和搜索结果等多种归档来源，单次批量最多创建 200 个任务",
+    "支持定时自动归档计划（固定间隔或 Cron 表达式），并可配置多账号 Cookie 池轮换请求",
+    "支持本地目录、NAS 挂载路径及 S3/R2/MinIO 多目标存储，任务失败可自动或手动重试，已下载内容按 SHA-256 去重"
+   ],
+   "use_cases": [
+    "需要长期保留特定 X 用户、列表或关注流中的图片与视频的个人归档",
+    "部署在 NAS 或家庭服务器上，通过定时计划自动同步新增媒体内容",
+    "在内网或离线环境中浏览已归档的推文与媒体（支持离线优先缩略图）"
+   ]
+  },
+  "sha": "a97e37e6e0be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ebac5b1968e": {
+  "identity": {
+   "one_liner": "基于 SQL 查询的 Go 编写 MySQL 表导入工具",
+   "review": "Swoof 是一个用 Go 编写的 MySQL 表导入工具，通过 SQL 查询读取源表并写入临时表，完成后删除并重命名替换原表，从而避免长导入干扰现有表。面向需要在本地开发库与远程库之间同步表数据的开发者。安装依赖 Golang（go install 一条命令），也提供 .deb/.rpm/.apk 包与 Docker 方式；支持 connections.yaml 预设连接和 aliases.yaml 表集合，并提供 -w 行过滤、-diff/-drifted 模式。",
+   "highlights": [
+    "写入临时表后经 drop/rename 替换原表，导入期间不影响目标库中同名表的使用",
+    "支持多个目标并行导入（源数据只读一次）、glob 通配表名、-w WHERE 子句行过滤、-mask SQL 表达式脱敏",
+    "提供 -diff/-missing/-drifted 检查并同步表结构差异，可附带导入函数、视图、存储过程"
+   ],
+   "use_cases": [
+    "从生产库向本地开发环境拉取指定表数据用于开发调试",
+    "用 -w 过滤只同步大表的近期数据子集",
+    "检测并修复开发库与生产库之间的表结构漂移"
+   ]
+  },
+  "sha": "5ebac5b1968e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3af446055be": {
+  "identity": {
+   "one_liner": "本地运行的 AI 会话归档系统，将多个 AI 工具历史统一为可检索的档案",
+   "review": "Polylogue 是一个本地优先的 AI 会话归档工具，通过读取 Claude Code、Codex、Gemini CLI 等工具自身文件与 hooks，以及导入 ChatGPT、claude.ai 等网页聊天导出，捕获会话并保留原始字节，解析为统一的会话及谱系模型。用户和代理可通过命令行、MCP 或 Web UI 检索、阅读、测量和标注历史。以 SQLite 和自有字节存储独立运行，支持 Nix/Cargo 安装。",
+   "highlights": [
+    "读取各工具自身写入位置的数据，守护进程无需配置即可开始收集，支持 polylogue import 导入数据导出",
+    "提供 CLI、MCP 三工具和 Web UI 三种访问方式，代理与用户使用同一命令语法",
+    "保留原始字节，构建全文搜索索引，支持查询过滤器（如 repo:、since:）与会话标注（note --as）"
+   ],
+   "use_cases": [
+    "统一归档和检索多个 AI 编码代理与网页聊天的会话历史",
+    "为代理会话提供开场的档案摘要（brief）",
+    "对会话历史进行审计、测量与决策标注"
+   ]
+  },
+  "sha": "e3af446055be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "564ab684093b": {
+  "identity": {
+   "one_liner": "面向 SlateDB 的只读 Web 仪表盘，直接读取对象存储中的数据库状态",
+   "review": "Outcrop 是一个针对 SlateDB（0.18.x）的只读 Web 仪表盘，用于查看存储在 S3、GCS、Azure 或本地路径等对象存储中的数据库。由于 SlateDB 的全部状态（manifest、WAL、SST、checkpoint）都在对象存储中，它无需运行中的写入端配合即可自动发现数据库，仅执行读取操作、零写入。无内置认证，需自行置于反向代理之后；其他版本的 manifest 格式可能无法解码。",
+   "highlights": [
+    "零写入只读访问：仅执行 manifest 读取、SST 元数据读取和对象列举，无需 agent 或写入端配合",
+    "可视化 LSM 树结构，包含层级大小、键区间覆盖（读放大）、SST 下钻、压缩任务时间线与健康告警",
+    "提供 OpenAPI 3.1 规范的 REST API（/api/docs）、Prometheus 指标（/metrics），单二进制内嵌 SPA，支持 --api-only/--ui-only 拆分部署"
+   ],
+   "use_cases": [
+    "运维巡检 SlateDB 集群：查看 LSM 树、压缩任务、垃圾回收与 checkpoint 状态",
+    "排查与观测：通过 narrated activity feed、manifest 语义 diff 和健康告警追踪 WAL 写入与变更",
+    "本地开发与教学演示：用 outcrop traffic 生成模拟流量数据，在本地对象存储上浏览仪表盘"
+   ]
+  },
+  "sha": "564ab684093b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97251257090f": {
+  "identity": {
+   "one_liner": "为 Plex/Emby 容器构建静态链接 SQLite CLI 与定制共享库",
+   "review": "该项目为 Linux 媒体服务器容器构建 SQLite 产物：静态链接的 sqlite3 命令行工具、面向 Emby 的通用 libsqlite3.so、面向 Plex 的 ICU 69 变体库，以及 LSIO Docker mod 镜像，附 SHA256SUMS。使用 Docker 编译，产物输出到本地 release 目录；预编译版本以 CalVer 标签发布。构建基于 pins/versions.env 管理的版本 pin，SQLITE_SOURCE_ID 校验失败会中断构建。",
+   "highlights": [
+    "CI 构建覆盖 x86-64-v2、x86-64-v3 与 arm64 三种架构目标",
+    "提供 Plex 专用 libsqlite3.so（链接 Plex 重命名的 ICU 69）及发布于 LSIO 容器的 Docker mod 镜像",
+    "构建采用版本 pin 机制，通过运行 SELECT sqlite_source_id() 校验源 ID，陈旧 pin 导致构建失败"
+   ],
+   "use_cases": [
+    "为运行 Plex 或 Emby 的 Linux 容器替换容器内 SQLite 库",
+    "在 amd64/arm64 主机上通过 Docker 本地编译 SQLite CLI 与库",
+    "在容器停止期间对 Plex/Emby 数据库执行重建、备份与统计行清理等维护操作"
+   ]
+  },
+  "sha": "97251257090f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfbaa53213a1": {
+  "identity": {
+   "one_liner": "自托管多用户 RSS 阅读器，支持 PWA、Google Reader API 与 MCP。",
+   "review": "FeedFerret 是一个基于 Next.js + Prisma 的自托管多用户 RSS 阅读器，供自行部署的个人或团队使用。提供 REST API v1、MCP 端点（39 个工具）及 Google Reader/Fever API 兼容层，可配合 Reeder、NetNewsWire 等客户端。需 Docker Compose 部署，默认使用 PostgreSQL，minimal 变体使用 SQLite；AGPL-3.0 许可，商业闭源使用需另行授权。",
+   "highlights": [
+    "提供 REST API v1 与 MCP 端点（39 个工具），支持 Claude、n8n、LangChain 等 AI 代理调用",
+    "兼容 Google Reader API 和 Fever API，支持 Reeder、NetNewsWire、FeedMe 等原生客户端",
+    "支持自动全文提取（Defuddle→Readability 及 AI 回退）与无 RSS 页面转 feed 的构建器"
+   ],
+   "use_cases": [
+    "自托管个人/团队 RSS 订阅与阅读管理",
+    "通过 AI 代理或 REST API 自动化文章筛选、摘要与标记",
+    "接入 RSSHub、changedetection.io 将任意网页转为订阅源"
+   ]
+  },
+  "sha": "dfbaa53213a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ff2f27cf0d4": {
+  "identity": {
+   "one_liner": "离线 Android 记账应用，自动解析银行交易短信生成本地分类账本。",
+   "review": "TU Expense Tracker 是一款 Flutter 构建的 Android 个人记账应用，通过读取设备上收到的银行交易短信（支持 HDFC、SBI、ICICI、Axis 等多家印度银行及 UPI 格式）自动生成分录。数据存储于本地 SQLite，无网络请求；可选自托管同步与离线设备端 AI 解析（llama.cpp + Qwen 2.5 0.5B，模型约 469 MB 需另行下载）。适用对象是使用印度银行短信提醒的用户。",
+   "highlights": [
+    "实时解析多家印度银行与 UPI 网关的交易短信，捕获金额、日期时间、商户及 RRN/UTR/Ref no 参考号",
+    "本地 SQLite 存储，可选通过自托管服务器同步；内置多层去重防止重复导入",
+    "支持交易多类别拆分、商户默认类别记忆与追溯回填，以及手动现金记账与完整交易编辑"
+   ],
+   "use_cases": [
+    "希望不手动录入、基于银行短信自动记账的印度银行用户",
+    "需要数据留在本地设备、不接受云上传的隐私敏感场景",
+    "记录并拆分多类别消费（如超市或电商平台的一次多类购买）"
+   ]
+  },
+  "sha": "5ff2f27cf0d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c18fca618aaf": {
+  "identity": {
+   "one_liner": "基于 Redis+Lua 的分布式并发许可服务，按全局/产品/租户三级限额决定放行",
+   "review": "Gatekeeper 是一个 Go 编写的内部服务，供产品后端在启动昂贵操作前调用，返回 ALLOW/WAIT/REJECT。策略存于 PostgreSQL，活跃许可计数存于 Redis，由单个 Lua 脚本原子完成三级限额检查与占位。注意其限制：租约过期暂不释放容量、无认证与监控指标、Redis 单点，且 Redis 不可用时按设计拒绝所有请求。",
+   "highlights": [
+    "提供 acquire/renew/release 三类操作，单个 Lua 脚本原子检查 global→product→tenant 三级限额并预留槽位",
+    "支持幂等获取与释放、带取消的有界等待（受 max_waiters 上限约束）以及带 TTL 上限的租约续期"
+   ],
+   "use_cases": [
+    "多个服务实例共享有限的数据库连接、worker 或外部 API 配额，需要跨实例统一并发上限",
+    "需要限制单个租户或单个产品占用的运行中昂贵任务数量，而速率限制无法约束长时间运行的任务堆积",
+    "调用方只需获取“现在能否启动”的判定，不希望为每个产品各自实现进程内信号量"
+   ],
+   "softened": [
+    "highlights:『优雅』删条x1"
+   ]
+  },
+  "sha": "c18fca618aaf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba52a1ca76be": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 编排的互助合住 Web 平台，含 AI 兼容性匹配与人工监督流程",
+   "review": "I-Need 是意大利萨莱诺大学 C17 团队开发的互助合住平台 MVP，用于连接提供住房的 Host 与寻找住房的 Guest，由 Operator 监督匹配决策。系统通过问卷与 NLP 模型计算兼容性排名，发起新提案须由 Operator 操作，Host 与 Guest 决定是否接受。目前仅支持本地 Docker Compose 部署，面向学术演示与验收，未提供生产环境服务；认证基于预配置的演示账号并区分角色权限。",
+   "highlights": [
+    "采用 React 18 前端、Spring Boot 3.4.5 后端与 PostgreSQL 15 持久化，Docker Compose 编排四个服务，仅 Nginx 暴露本地 HTTPS 访问",
+    "AI 模块基于 FastAPI 和 Sentence Transformers 多语言模型对自由文本问卷答案做语义处理，不直接访问数据库；匹配提案的发送由 Operator 决定，接受由 Host 与 Guest 完成",
+    "包含 5 个用例，提供含 11 个演示账号的示例数据集、安装/使用/开发手册及 RAD、SDD、测试报告等版本文档；CI 通过 GitHub Actions 与 SonarQube Cloud 执行构建、测试与覆盖率分析"
+   ],
+   "use_cases": [
+    "需要在本地环境部署并演示 Host/Guest/Operator 三角色合住匹配流程的教学或验收场景",
+    "用于软件工程课程中展示需求分析、系统设计、测试与 CI 质量实践的参考项目",
+    "需要通过问卷数据与 NLP 语义计算生成匹配排名的合住或类似匹配类系统原型"
+   ]
+  },
+  "sha": "ba52a1ca76be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f92cf95d2615": {
+  "identity": {
+   "one_liner": "基于 Flutter 与 Rust 的离线优先音乐播放器，支持 Android 与 Windows。",
+   "review": "Lirvelo 是一个运行于 Android 8.0+ 与 Windows 10/11 的本地音乐播放器，采用 Flutter 与 Rust 代码库实现，不含遥测组件。它读取本地音频库，提供五段均衡器、ReplayGain、无间隙播放、时间同步歌词与播放列表导入等功能。安装方式包括 APK、F-Droid 仓库、Windows 安装包，也可从源码构建，需 Flutter 3.50 与 Rust 工具链。",
+   "highlights": [
+    "提供五段均衡器、Loudness Enhancer 与支持 Opus 的 ReplayGain，播放包含无间隙模式与淡出睡眠定时器",
+    "离线读取嵌入式歌词及本地 .lrc 文件，支持在线歌词查询；可导入 CSV、M3U、XSPF、JSPF 播放列表",
+    "无广告、账号、分析组件、Google Mobile Services 或 Firebase；支持 Android Auto 浏览与五个桌面小部件"
+   ],
+   "use_cases": [
+    "在 Android 或 Windows 上离线播放本地音频文件库",
+    "需要卡拉OK式时间同步歌词与本地 .lrc 文件支持的听歌场景",
+    "管理本地播放列表（CSV/M3U/XSPF/JSPF 导入）并按曲目、专辑、艺术家或文件夹浏览"
+   ]
+  },
+  "sha": "f92cf95d2615",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d60172cc016d": {
+  "identity": {
+   "one_liner": "为 PostgreSQL 存储管理器添加 I/O 转换钩子的补丁集及原型扩展",
+   "review": "该项目为 PostgreSQL 17/18/19 提供存储管理器层的 8 个钩子补丁，使扩展无需分叉服务器即可读取或修改共享缓冲区与关系文件之间传输的数据块。附带两个原型扩展：pg_page_crypt（AES-256-XTS 页面透明加密）和 pg_io_audit（I/O 计数与 SQL 视图追踪）。README 明确说明这是研究原型，pg_page_crypt 不加密 WAL 和系统目录、密钥存于文件，不适用于生产环境。",
+   "highlights": [
+    "提供 8 个存储管理器钩子，包括可修改数据块的转换钩子和通知型钩子，在 PostgreSQL 17/18/19 上 API 一致",
+    "支持 PostgreSQL 18/19 的异步 I/O（sync、worker、io_uring 三种 io_method 均经测试），读钩子在读取完成时运行且不得抛出错误",
+    "未加载扩展时钩子无可测量开销；pg_page_crypt 在数据超出共享缓冲区的只读场景约有 10% 吞吐量开销（pgbench 测量）"
+   ],
+   "use_cases": [
+    "需要在不分叉 PostgreSQL 服务器的情况下对数据文件做透明加密或 I/O 审计的存储层扩展开发",
+    "研究存储管理器钩子 API 的行为与契约，或基于示例扩展开发自定义 I/O 转换功能",
+    "通过 pg_io_audit 的 SQL 视图统计与追踪关系文件 I/O 操作，用于 I/O 行为分析"
+   ]
+  },
+  "sha": "d60172cc016d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5a41c1597dd": {
+  "identity": {
+   "one_liner": "Rust 离线优先的航天员生理监测与任务控制双节点软件套件",
+   "review": "AEGIS-BIO 是面向 NASA Space Apps 2026 的开源项目，包含航天员腕载/平板生物监测器（biomon-mobile）与地面任务控制台（hub-desktop）两个 Rust 节点，经 LAN TCP 以 JSON 通信，各自用 WAL 模式 SQLite 本地存储。内置心率能耗、Haldane 减压、SANS/骨质疏松风险等生理模型，并集成 JPL Horizons 与 NASA OSDR 数据集。适合太空任务健康监测场景的开发者与参赛者。",
+   "highlights": [
+    "双节点 Cargo workspace 架构：biomon-mobile HUD 支持 Android（minSdk 26）与桌面模拟，hub-desktop 监听 0.0.0.0:7878 并持久化至 SQLite（WAL 模式）",
+    "实现 Keytel 能耗估算、NASA-STD-3001 分阶段心率安全区间、Haldane 减压模型及 SpO₂/休克指数/SANS/骨质疏松风险计算",
+    "集成 NASA 开放数据集：JPL Horizons 星历、OSDR RadLab 辐射序列、RR-1 环境遥测及 OSD-569/575/656 血液生物标志物数据"
+   ],
+   "use_cases": [
+    "深空或近地轨道任务中通信中断条件下的航天员生理数据本地记录与对策协议执行",
+    "飞行军医端实时查看乘组生命体征、切换任务阶段并注入应力场景进行演练",
+    "基于 ISS 食品目录记录航天员饮食摄入并生成营养与 SANS/骨质疏松日报"
+   ]
+  },
+  "sha": "b5a41c1597dd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a616ef002729": {
+  "identity": {
+   "one_liner": "AI 游戏开发后端：项目大脑 + 带检索的 SQLite 日志 + Unity 构建循环",
+   "review": "这是 Thyrsa 开源的 AI 游戏开发后端，面向独立开发者与小型工作室。核心包含三部分：以 Markdown 组织的项目大脑供 AI 每次会话优先读取；基于单个 SQLite 文件的日志（全文本检索、只增不删），经 MCP 服务器与 HTTP API 供 AI 和脚本读写；以及 Unity 构建循环，含截图检查、逐帧 pop 测试与恢复点。运行需 Python 3.9+，Unity 部分为 Unity 6 URP 包，通过 pip 安装 thyrsa-journal 命令并克隆仓库使用。",
+   "highlights": [
+    "提供 MCP 服务器与令牌保护的 HTTP API，支持 Claude Code、Cursor 等 MCP 客户端搜索和写入日志，写入限定为添加并标记、无 DELETE 路由",
+    "构建循环包含恢复点、按镜头计划的检查截图、日循环延时与 pop 测试（python3 tools/pop_test.py frames/，突变帧时以退出码 1 失败）",
+    "内置 studio 后端模式：构建行、检查运行、地图快照与资产目录由构建流水线末尾逐行推送，含玩家存档修订检查、Live Ops 配置与 ETag 缓存"
+   ],
+   "use_cases": [
+    "独立开发者或小型工作室用 AI（Claude 等）进行游戏开发时，跨会话保存状态、决策与已排除的修复原因",
+    "为 Unity 项目搭建带验证环节的自动化构建流程，区分已亲眼验证与仅被报告的改动",
+    "为运行中的游戏接入后端：构建记录、资产目录、玩家存档、Live Ops 开关与监控数据"
+   ]
+  },
+  "sha": "a616ef002729",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3632,5 +3632,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6cc697c5b1c1": {
+  "identity": {
+   "one_liner": "Rust 编写的 Postgres 逻辑复制引擎，可将变更流式同步到分析型数据库",
+   "review": "Supabase ETL 通过 Postgres 逻辑复制保持分析数据库与源库同步：先复制所选表的既有行，再流式转发插入、更新和删除。提供独立二进制和可嵌入的 Rust 库两种运行方式，无需 Supabase 账号。要求 PostgreSQL 15–19 且启用逻辑复制；项目尚在开发中，首个版本化发布前 API 可能调整。",
+   "highlights": [
+    "支持 ClickHouse、BigQuery、DuckLake、Snowflake 四种目标端，并可用 Rust 编写自定义目标",
+    "先复制存量行再流式传输后续增删改，ClickHouse 默认引擎要求 23.5+ 和不可延迟主键",
+    "可嵌入 Rust 应用或作为独立二进制运行，Apache 2.0 许可"
+   ],
+   "use_cases": [
+    "需要把 Postgres 数据同步到 ClickHouse 等分析库并保持增量更新",
+    "需要以 Parquet 形式（DuckLake）在本地磁盘、S3 或 GCS 上归档 Postgres 表数据",
+    "需要在 Rust 应用内嵌 Postgres 复制能力，或需要自定义目标端"
+   ]
+  },
+  "sha": "6cc697c5b1c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e50ec25211b0": {
+  "identity": {
+   "one_liner": "面向 Node.js、Bun、Deno 的对象关系映射库，支持 TypeScript 与 JavaScript",
+   "review": "Orange ORM 是一个运行于 Node.js、Bun、Deno 及 Cloudflare Workers 等环境的对象关系映射库。开发者通过 map() 方法将表和列映射为对象属性，支持 hasOne/hasMany/references 定义表关系，采用 Active Record 模式操作数据，无需代码生成。支持 Postgres、MySQL、SQLite、MS SQL、Oracle 等多种数据库，可通过 Express/Hono 插件在浏览器端调用。安装方式为 npm install orange-orm，各数据库需另装对应驱动（如 pg、mysql2）。",
+   "highlights": [
+    "支持 TypeScript 与 JavaScript，兼容 CommonJS 和 ECMAScript，无需代码生成即可获得 IntelliSense",
+    "支持 Postgres、PGlite、MySQL、MariaDB、Oracle、MS SQL、SAP ASE、SQLite、Cloudflare D1 等多种数据库",
+    "提供 Express/Hono 插件以支持浏览器端调用，凭证保留在服务端，并支持连接池与 SQLite 自定义函数注册"
+   ],
+   "use_cases": [
+    "需要用 TypeScript 以对象方式读写多种关系型数据库的 Node.js/Bun/Deno 后端服务",
+    "在 Cloudflare Workers 等无服务器环境访问 SQLite 或 Cloudflare D1",
+    "前端通过 Express/Hono 插件经服务端中转执行数据库操作的项目"
+   ]
+  },
+  "sha": "e50ec25211b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1695334d8c8c": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 4.2 的后端启动模板，内置 JWT 认证与 PostgreSQL。",
+   "review": "该项目是一个 Spring Boot 启动模板，集成 Spring Data JPA、Spring Validation、Spring Security 加 JWT 令牌、PostgreSQL、MapStruct、Lombok 与 Swagger。适合需要快速获得带认证和数据层的 Java 后端骨架的开发者。令牌密钥、数据库连接、Swagger 信息等均可在 application.yml 中配置，构建依赖 Maven。README 标注版本为 4.2.1（描述中写 4.2.0），并附带 Postman 集合便于调用接口。",
+   "highlights": [
+    "集成 Spring Security + JWT 令牌认证，可配置密钥、签发者与过期时间，并通过 SecurityConfiguration.java 指定免令牌端点",
+    "通过 docker compose up -d 启动 PostgreSQL 数据库，Maven 构建（mvn clean install）后以 java -jar 运行",
+    "内置 Swagger (Open API) 文档，配置信息可在 application.yml 中修改"
+   ],
+   "use_cases": [
+    "搭建基于 Spring Boot 4.x + PostgreSQL + JWT 认证的后端项目起点",
+    "需要带 Open API 文档和验证层的 REST 服务骨架",
+    "配合附带的 Postman 集合进行接口调试与联调"
+   ]
+  },
+  "sha": "1695334d8c8c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ca36f6a95c0": {
+  "identity": {
+   "one_liner": "在 Rust 中复用 Rails 约定的 Web 框架，含生成器、Active Record 风格模型与迁移",
+   "review": "Nails 是一个 Rust Web 框架，按 Rails 的命名与目录结构组织应用，提供脚手架生成器、`#[nails::model]` 宏实现的 Active Record 风格模型、迁移、任务队列、邮件和浏览器测试；模型与控制器为同步 Rust 代码，底层使用 axum、tokio 与 minijinja，支持 SQLite（默认）和 PostgreSQL。README 标注项目状态为 experimental，由单人开发，作者建议用于副项目而非生产环境。适合熟悉 Rails 约定的开发者。",
+   "highlights": [
+    "提供 scaffold、model、migration、controller、job、mailer、authentication 等生成器，模型、控制器为同步代码，无 .await",
+    "Active Record 层支持校验、回调、事务、has_many/has_one/through/多态关联，测试含 fixtures、集成测试与 headless Chrome 系统测试",
+    "默认使用 SQLite，可通过 -d postgresql 使用 Postgres；HTTP 基于 axum 与 tokio，视图使用 minijinja"
+   ],
+   "use_cases": [
+    "熟悉 Rails 命名与目录结构、希望以 Rust 编写同步 MVC 应用的项目",
+    "生成 CRUD 脚手架并使用迁移管理 SQLite 或 PostgreSQL 数据库的副项目开发",
+    "需要后台任务队列、邮件投递（含 /nails/mails 预览）及 Action Cable 风格 WebSocket 通道的应用"
+   ]
+  },
+  "sha": "5ca36f6a95c0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1121fec89da": {
+  "identity": {
+   "one_liner": "含销售、采购、库存、会计等模块的ERP业务软件系统",
+   "review": "这是一个覆盖销售、采购、库存、财务、HR薪资等模块的ERP业务软件，README列出了从报价、订单到凭单、报表的详细功能清单。技术栈为ASP.NET Web API、C#、ReactJS、Mobx与SQL Server 2008 R2，报表使用Crystal Report。README提供在线演示账号，并列出阿联酋汽车配件商户作为使用客户。",
+   "highlights": [
+    "包含采购申请、报价比较、采购订单、销售报价、库存批次跟踪与财务报表等业务功能模块",
+    "技术栈使用ASP.NET Web API、C#、ReactJS、Mobx、Dapper ORM与MS SQL 2008 R2数据库，报表通过Crystal Report生成",
+    "提供在线演示环境（用户名与密码见README）及YouTube频道说明文档"
+   ],
+   "use_cases": [
+    "需要进销存与会计一体化记录的贸易类业务场景",
+    "涉及采购询价比较、销售报价、发货与出口单据的业务流程管理",
+    "需要库存批次（生产与有效期）跟踪、库存调拨与调整的场景"
+   ]
+  },
+  "sha": "e1121fec89da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50300c7b899d": {
+  "identity": {
+   "one_liner": "Windows 单文件加密记事本，SQLite FTS5 全文搜索加 SQLCipher 数据库加密。",
+   "review": "KillerNotes 是面向技术人员的 Windows 富文本笔记应用，将多条笔记收纳于标签页并用 SQLite FTS5 实现即时全文搜索，数据库可选 SQLCipher 加密。支持 wikilinks 反向链接、笔记关系图、Markdown/HTML 预览、版本历史与已验证备份，可导入 Obsidian 或 Markdown 目录。运行于 Windows 10/11 x64，基于 .NET Framework 4.8，以单个 exe 发布，可通过 WinGet、Chocolatey 或直接下载二进制安装。",
+   "highlights": [
+    "富文本编辑支持图片、表格、清单、拼写检查，并可经同一格式栏切换 Markdown 笔记",
+    "输入即搜的全文检索，带 tag:、group:、after: 等过滤器，支持保存搜索与跨笔记查找替换",
+    "多数据库可选 SQLCipher 加密，提供立即锁定、自动锁定及密码保护的 .knote/.kndb 分享"
+   ],
+   "use_cases": [
+    "需要本地全文检索大量零散笔记的开发或运维人员",
+    "希望对笔记数据库做 AES-256 整库加密的隐私敏感场景",
+    "从 Obsidian 或 Markdown 目录迁移导入笔记并导出 Markdown"
+   ]
+  },
+  "sha": "50300c7b899d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe840cfc5db6": {
+  "identity": {
+   "one_liner": "针对 Valkey/Redis 生态的 RESP2/RESP3 兼容性测试套件与每日基准平台",
+   "review": "该项目是一套自动化 RESP2/RESP3 兼容性测试套件（CTS），包含 1,775 条测试用例、20 个分类，验证线级命令语义、协议编码、集群路由与错误不变量，覆盖 Valkey 7.2–9.2 与 Redis 1.0–8.12。面向开源引擎（Dragonfly、Garnet、Kvrocks 等）及云托管服务的维护者与使用者，通过 GitHub Actions 每日运行并发布交互式仪表盘。需要 Python 3.9+，支持单机、直连/代理集群模式。",
+   "highlights": [
+    "包含 1,775 条测试用例，覆盖 20 个分类，含 64 条 RESP3 类型检查用例，支持 Valkey 7.2–9.2 与 Redis 4.0–8.12 版本范围",
+    "每日通过 GitHub Actions 自动运行，覆盖 6 个单机引擎、2 个三节点集群及多家云托管服务，端到端约 3–4 分钟",
+    "提供静态 HTML 仪表盘，包含热力图、产品对比、90 天趋势历史（history.json）、JSON API（data.json）与 Shields.io 徽章"
+   ],
+   "use_cases": [
+    "验证自研或第三方 Redis 兼容数据库对 RESP 协议命令语义的实现程度",
+    "在私有 VPC 中本地测试自有数据库并生成 JSON 报告，与 Valkey/Redis 基线做差异对比",
+    "作为 CI 门禁运行兼容性测试（--fail-on-error 支持非零退出码）"
+   ]
+  },
+  "sha": "fe840cfc5db6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "beeff0c652e9": {
+  "identity": {
+   "one_liner": "基于 AI 句子语义相似度判定的韩语每日猜句网页游戏",
+   "review": "gakkaweo 是一款受 Semantle 等猜词游戏启发的每日网页游戏：每天 KST 午夜发布新句子，玩家提交猜测，后端通过 FastAPI 上的 ko-sbert-sts 模型计算语义相似度，达到 95% 即通过。项目包含实时排名 (SSE + Redis Sorted Set)、Kakao/Google/Naver OAuth 登录以及管理后台。前端 React/TypeScript，后端 Spring Boot，使用 Docker Compose 部署，仅支持韩语句子，需要配置 OAuth/JWT 密钥。",
+   "highlights": [
+    "使用 sentence-transformers (jhgan/ko-sbert-sts) 模型通过独立 FastAPI 服务计算句子语义相似度；达到 95% 相似度即算完成，并可挑战 100%",
+    "基于 SSE 的实时排名，使用 Redis Sorted Set 存储分数，并每 60 秒从 DB 恢复排名",
+    "提供管理仪表板，包括句子注册/CSV 上传/调度/紧急替换、用户管理、审计日志和缓存重置功能"
+   ],
+   "use_cases": [
+    "运营针对韩语句子进行每日语义猜谜挑战的网页游戏服务",
+    "参考句子嵌入模型 (ko-sbert-sts) + Spring Boot + Redis 排名的服务架构",
+    "使用 Docker Compose 运行包含 React、Spring Boot、FastAPI、PostgreSQL 和 Redis 的多服务技术栈的开发/部署环境"
+   ]
+  },
+  "sha": "beeff0c652e9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fccff7e64aa": {
+  "identity": {
+   "one_liner": "Trickster Online KR 2014 客户端的服务端模拟器，含控制面板与内容编辑器",
+   "review": "tPoseidon 在本机运行 Trickster Online 韩国 2014 客户端所需的登录、频道、主控、系统、游戏等服务器，面向想自建私服的用户。它依赖 PostgreSQL 14+ 存储账号与角色，要求用户自备未修改的 KR 2014 客户端，不随附游戏文件。启动时会以字节校验方式修改客户端的服务器地址等内容，并保留原始备份可恢复。采用 GPLv3 或更高许可，支持 Windows 与 Linux，提供安装器与多语言控制面板。",
+   "highlights": [
+    "运行游戏所需的全部服务器进程（登录、频道、主控、系统、游戏），支持 Windows 与 Linux，内置 .NET 运行时",
+    "提供控制面板与无需编码的编辑器：地图、NPC 对话、任务、商店、掉落、季节活动与服装，可保存为可分享的内容包",
+    "包含 GM 工具、玩家账号管理、自定义启动器生成、数据库自动备份与带签名校验的自更新流程"
+   ],
+   "use_cases": [
+    "个人或小型玩家群体自建并运行 Trickster Online 游戏服务器",
+    "通过面板编辑器定制地图、任务、活动与服装并作为内容包分发",
+    "搭建面向朋友的局域网或互联网服务器，配合自定义启动器分发"
+   ]
+  },
+  "sha": "2fccff7e64aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fff4fdf23f6b": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 + Rust + SQLite + React 的本地优先桌面学习工作台。",
+   "review": "StudyNexus 是一个本地优先的桌面学习工作区，提供专注计时、课程路线图、Markdown/KaTeX 笔记、.ics 日程同步、连续打卡统计与双路自动备份。数据存于本地 SQLite（WAL 模式），核心逻辑由独立的 Rust crate studynexus-core 实现计时状态机与 RRULE 重复日程引擎，采用 GPL-3.0 协议。适合需要在离线环境统一管理学习计划与记录的学生或自学者。",
+   "highlights": [
+    "支持专注、番茄、连续三种计时模式，含崩溃恢复检查点与系统托盘浮动小组件",
+    "提供 .ics 订阅源同步（RRULE 展开与后台自动刷新）、每周课表编辑及本地 CSV/MD/MD 导出",
+    "内置双路自动备份（本地同步文件夹 7 快照轮换、Google Drive OAuth 2.0 PKCE）与 GitHub Releases 签名应用内更新"
+   ],
+   "use_cases": [
+    "在离线或本地优先环境下管理学习计划、专注计时与会话日志",
+    "导入学校 .ics 课程表并设置上课、任务与连续打卡提醒",
+    "按课程路线图追踪里程碑，并为各主题编写含数学公式的离线 Markdown/KaTeX 笔记"
+   ]
+  },
+  "sha": "fff4fdf23f6b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9faf9e151d3d": {
+  "identity": {
+   "one_liner": "单进程自托管文档归档系统，带 OCR 与 SQLite FTS5 全文搜索",
+   "review": "Papiro 是一个用 Rust 编写的自托管文档归档系统，MIT 许可，提供 OCR 识别与基于 SQLite FTS5 的即时全文搜索。整个系统为单个二进制/容器加一个 SQLite 数据库，idle 内存约 5 MB，提供 amd64 与 arm64 镜像，支持英文与西语界面。适合需要本地保存、检索扫描件与电子文档的个人或小团队。注意：不生成 PDF/A，不做页面去斜等清理。",
+   "highlights": [
+    "提供手机拍照扫描、IMAP 邮件、监视文件夹、REST API、MCP 等多种文档导入方式，支持 PDF、图片及 DOCX/XLSX/PPTX/ODT 等格式",
+    "基于 SQLite FTS5 的全文搜索，支持标签、通信人、类型、文件夹与日期过滤",
+    "包含按 SHA-256 校验的原子写入、每日增量备份与 `papiro restore` 恢复命令，以及带 OpenAPI 3.1 规范的 REST API 和 MCP 服务器"
+   ],
+   "use_cases": [
+    "自托管保存收据、证件、保单、合同等文档并按到期日追踪提醒",
+    "从 Paperless-ngx 导出目录迁移现有归档，保留已提取文本并校验 SHA-256",
+    "通过 REST API、webhook 或 MCP 客户端让脚本与 AI 助手检索、上传和归档文档"
+   ]
+  },
+  "sha": "9faf9e151d3d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b44756d85de8": {
+  "identity": {
+   "one_liner": "自托管 Cloudflare 多账号控制平面，本地缓存加 MCP 网关",
+   "review": "FlareHub 是一个自托管的 Cloudflare 控制平面，将多个账号的 zone 与 DNS 记录缓存到本地 SQLite（FTS5 全文索引），支持跨账号搜索、批量替换、漂移检测、Terraform 导出及约 70 项 zone 设置管理。写入经快照、审计日志与撤销/回滚路径；AI 代理通过 MCP 以作用域令牌接入，高风险写入需人工审批。面向管理多个 Cloudflare 账号与大量域名的团队。单容器、单端口、单 SQLite 文件，依赖 Docker Compose v2 运行。",
+   "highlights": [
+    "跨账号缓存 zone 与 DNS 记录到 SQLite FTS5，支持反向查找、批量替换及预写快照回滚",
+    "提供混合 MCP 网关（/mcp 端点），工具按 L0/L1/L2 风险分级，高风险写入等待人工审批",
+    "支持漂移检测、Blueprint 基线批量下发、Terraform 导出，以及多用户 RBAC（Argon2id、TOTP、Passkey、OIDC/Cloudflare Access SSO）"
+   ],
+   "use_cases": [
+    "管理多个 Cloudflare 账号与大量域名，需要统一搜索与批量更换 DNS 记录（如旧 IP 下线）",
+    "让 AI 代理以受限令牌执行读取与低风险写入，高风险操作由人在 Web、Telegram 或飞书审批",
+    "通过 Blueprint 与定时检测发现 zone 配置漂移，或将现有配置导出为 Terraform 文件"
+   ]
+  },
+  "sha": "b44756d85de8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8eb3eca26106": {
+  "identity": {
+   "one_liner": "本地优先的 Gmail 桌面客户端，按发件人归档邮件、文件与笔记",
+   "review": "ZSortMail 是一款开源 Gmail 桌面应用，将邮件复制到本机数据库后按发件人组织对话、附件与私人笔记，支持离线读写、规则、等待提醒与多账户，数据仅在本地与 Google 之间流转。目前为预发布版本，Linux 版经日常使用，Windows/macOS 构建未经实机验证，安装包尚未签名。",
+   "highlights": [
+    "将 Gmail 邮件复制到本地数据库，支持离线读取，本地修改在后台同步回 Gmail；无中间服务器、无遥测",
+    "按人归档：每人的对话、历史发送文件（含图片/PDF/xlsx/csv/docx 预览）与笔记标签页集中呈现，支持合并/拆分地址、vCard 导入",
+    "提供统一搜索语言（规则与保存的搜索共用，带预览与撤销）、Waiting for 等待提醒、定时/循环邮件 Routine，以及四套快捷键配置与主题编辑器"
+   ],
+   "use_cases": [
+    "需要以联系人为中心浏览 Gmail 历史往来、附件与笔记的用户",
+    "需要在无网络环境下读取和处理 Gmail 邮件，且不希望经由第三方服务器的场景",
+    "需要管理多个 Gmail 账户，并按账户使用不同主题、快捷键与界面配置"
+   ]
+  },
+  "sha": "8eb3eca26106",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "977185ceb9e0": {
+  "identity": {
+   "one_liner": "毕业设计单体仓库：用FastAPI+机器学习预测剩余食物并公平分配给慈善机构",
+   "review": "这是一个Final Year Project形态的决策支持系统monorepo，包含FastAPI+PostgreSQL后端、React管理面板和React Native (Expo)移动端三部分，目标场景是剩余食物预测、受赠机构筛选排名与收集规划。README明确当前已实现的是用户认证、角色管理、数据库schema等基础模块，预测与分配功能仍列在后续计划中，部署依赖Docker并内置默认管理员账号。",
+   "highlights": [
+    "后端基于FastAPI、SQLAlchemy 2、Alembic和PostgreSQL，集成scikit-learn与OR-Tools用于预测与规划",
+    "通过docker compose一键启动数据库与后端，支持热重载，提供Swagger文档与健康检查端点",
+    "已实现OAuth2密码流+JWT认证、argon2密码哈希、服务端角色校验、审计日志及14个后端测试"
+   ],
+   "use_cases": [
+    "剩余食物捐赠分配相关的学习与开发实践项目",
+    "需要FastAPI+React+Expo三端联调的开发教学场景",
+    "基于Docker的本地全栈开发与测试环境搭建"
+   ]
+  },
+  "sha": "977185ceb9e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c8ad8ae4c8b": {
+  "identity": {
+   "one_liner": "基于 Electron 的桌面开发者工具箱，集成终端、数据库客户端、API 调试与消息队列。",
+   "review": "YoLen 是一个面向开发者的桌面应用，将 SSH/SFTP 终端、15 类数据库客户端、API 调试与消息队列管理整合在一起。基于 Electron 43 + React 19，安装包约 97MB，DB/MQ 驱动首次使用时从 npm 按需下载并做 sha512 校验。跨模块联动为：终端日志可提取参数复现 API 请求、日志中的 ID 可带入 SQL 控制台。",
+   "highlights": [
+    "终端模块支持 SSH 多标签会话、SFTP 文件管理、-L/-R/-D 端口转发、跳板机与断线自动重连",
+    "数据库模块支持 MySQL、PostgreSQL、Oracle、达梦 DM8、ClickHouse、Redis、MongoDB、InfluxDB 等 15 种类型，可经 SSH 隧道连接，支持 SQL/Flux 控制台与 CSV/Excel 导入导出",
+    "API 客户端支持 HTTP/WebSocket/SSE/Socket.IO/GraphQL，含前后置脚本、断言、压测与 OpenAPI 导入；MQ 模块支持 RabbitMQ、Kafka、ActiveMQ、RocketMQ 的连接与消息收发"
+   ],
+   "use_cases": [
+    "开发调试中需要在 SSH 终端查看日志后复现 API 请求或查询数据库的场景",
+    "需要通过 SSH 隧道访问内网数据库或 RocketMQ 的环境",
+    "希望在同一桌面应用内管理多种数据库连接与消息队列的日常开发工作"
+   ]
+  },
+  "sha": "7c8ad8ae4c8b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

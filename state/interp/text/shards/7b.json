@@ -4101,5 +4101,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "74c1432de0ad": {
+  "identity": {
+   "one_liner": "在应用代码中声明基础设施的开源后端平台，可本地运行并部署到自有云",
+   "review": "Encore 是一个用于构建分布式系统的 agentic 开发平台，提供开源 Cloud SDK 与 CLI，支持在应用代码中以模块级声明声明 Postgres、Pub/Sub、对象存储、Redis 等资源，并通过静态应用图在本地启动对应基础设施（encore run/test/check），或在部署时由可选付费的 Encore Platform 在用户自有 AWS/GCP 账户中按图差异配置资源并发布。支持 TypeScript、Python、Go、Rust 混合开发，保留既有 HTTP 框架，通过 skills、指令文件和 MCP 服务器对接 AI 编码代理。Platform 为可选付费服务，另需承担云厂商费用。",
+   "highlights": [
+    "提供 TypeScript、Python、Go、Rust 四种语言的 SDK，可在同一应用中混合编写服务",
+    "encore run 在本地启动应用声明的 Postgres、Pub/Sub、对象存储、Redis 等资源，无需 Docker 配置",
+    "通过 skills 安装（npx skills add encoredev/skills）、encore llm-rules init 与 encore mcp（stdio）对接任意 AI 编码代理"
+   ],
+   "use_cases": [
+    "开发者或 AI 代理在本地验证含数据库、队列、后台任务的后端服务行为",
+    "将后端服务部署到自有 AWS 或 GCP 账户，按环境配置计算、网络与数据库规格",
+    "在现有 ECS/Cloud Run 后端上以单服务方式增量接入，共享数据库与队列保留在原属主管理下"
+   ]
+  },
+  "sha": "74c1432de0ad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f4eb969fe6d": {
+  "identity": {
+   "one_liner": "基于 Django 的 SQL 审核查询平台，支持多数据库的查询、审核与执行",
+   "review": "Archery 是一个 SQL 审核查询平台，基于 archer 二次开发，采用 Django 框架构建。它为 MySQL、Oracle、MongoDB、ClickHouse 等多种数据库提供查询、审核、执行、备份、慢日志分析、会话与账号管理等功能。MySQL 的审核与执行依赖 goInception/inception，大表 DDL 支持 gh-ost。可通过 Docker 或手动安装部署，并提供在线体验环境。",
+   "highlights": [
+    "支持 MySQL、MariaDB、Oracle、MongoDB、ClickHouse、Redis、PgSQL 等 20 余种数据源的查询与审核，功能覆盖程度因数据库而异",
+    "集成 goInception/inception 实现 MySQL 的 SQL 审核、执行、备份及回滚语句生成，并支持 gh-ost 等工具进行大表 DDL",
+    "内置数据脱敏、慢日志解析（pt-query-digest/aquila_v2）、SQL 优化（SOAR/SQLAdvisor）、表结构同步等功能模块"
+   ],
+   "use_cases": [
+    "需要集中管理和审批 SQL 上线流程的 MySQL/MariaDB 运维场景",
+    "对多种异构数据源（Oracle、MongoDB、ClickHouse 等）进行统一查询与数据脱敏的环境",
+    "需要慢日志分析和会话、账号、参数管理能力的数据库管理团队"
+   ]
+  },
+  "sha": "4f4eb969fe6d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c5a18c5856e": {
+  "identity": {
+   "one_liner": "自托管的局域网监控仪表盘，用 Go 单二进制加 PWA 前端实时呈现多路由器网络状态",
+   "review": "NetPulse 是一个自托管的家庭网络监控面板，由 Go 后端、React 19 前端与 SQLite 组成，面向在局域网内运行 OpenWrt/GL.iNet 路由器并希望本地查看网络状态的用户。它通过部署在各路由器上的 agent（.ipk/.apk 包或外部 pusher）采集数据，提供路由器健康分数、设备列表、WireGuard 对等端、AdGuard Home 统计与告警，更新经 SSE 推送。服务器为单个静态二进制，通过脚本安装为 systemd 服务，首启可经 LAN 发现网关；数据保留在本地 SQLite。MCP 服务器与 MQTT 集成默认关闭，需通过环境变量或设置界面启用。",
+   "highlights": [
+    "实时仪表盘：0-100 健康分数（延迟、丢包、在线时长、温度）、WAN 流量、告警流经 SSE 每 5 秒更新；设备按主机名模式与 OUI 分类，拓扑图由 bridge FDB 与 LLDP 推断",
+    "平台集成：OpenWrt/GL.iNet 原生 agent 包与 luci-app；MikroTik、Asuswrt/Merlin、OPNsense、UniFi、SNMP 管理交换机经 netpulse-integrations 外部 pusher 接入；速度测试支持 M-Lab/Ookla/Cloudflare/LibreSpeed 及自定义端点",
+    "多用户与扩展：bcrypt 密码、admin/viewer 角色、ES/EN/ZH/RU 四语言；可选 Web Push/ntfy/Telegram/webhook 告警通道、MQTT+Home Assistant、内嵌只读 MCP 服务器（token 认证，默认禁用）"
+   ],
+   "use_cases": [
+    "在同一界面监控多台 OpenWrt/GL.iNet 路由器的健康状态、设备接入与 WAN 流量",
+    "查看 WireGuard 对等端流量、AdGuard Home 拦截统计及 Wi-Fi 漫游与信道占用情况",
+    "按计划或按需运行 WAN 测速，并在速度低于套餐阈值时接收告警"
+   ]
+  },
+  "sha": "8c5a18c5856e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d62a2e1843a": {
+  "identity": {
+   "one_liner": "自托管的 OpenAI 兼容 API，基于 Qoder/WorkBuddy 等 CLI 登录态转发请求",
+   "review": "CLI2API 用 Qoder、WorkBuddy、Trae 等工具的登录态在本机提供 OpenAI 兼容 API，默认监听 127.0.0.1:3010，客户端只见本机端口。带 Web 控制台管理多账号、签到与调度策略（轮询/最早到期/剩余额度），使用 SQLite 存储并支持 Docker 部署。项目仅接入用户自己的账号，不提供账号或额度。",
+   "highlights": [
+    "提供 OpenAI 兼容 API，支持多账号轮询、最早到期优先与按剩余额度比例的调度策略",
+    "包含 Web 控制台，可查看账号登录方式、就绪状态与额度，并按账号开启自动签到",
+    "默认只监听 127.0.0.1:3010，区分管理员密钥与客户端密钥，请求日志默认不存提示词和回复正文"
+   ],
+   "use_cases": [
+    "将自有 CLI 工具登录态转为本机 OpenAI 兼容接口供支持该协议的客户端调用",
+    "在同一供应商内管理多个账号并按到期日或剩余额度进行请求路由",
+    "通过 Docker 自托管部署并配合控制台做账号状态与额度巡检"
+   ]
+  },
+  "sha": "3d62a2e1843a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d00254332bca": {
+  "identity": {
+   "one_liner": "抓取暴雪页面并提供守望先锋英雄、模式、地图与玩家数据的非官方 REST API",
+   "review": "OverFast API 是一个非官方守望先锋数据 API，通过解析暴雪官方页面获取英雄、游戏模式、地图和玩家生涯数据，面向需要此类数据的开发者。技术栈为 FastAPI、Selectolax、PostgreSQL、Valkey 缓存和 taskiq 后台任务，采用 DDD 分层。注意其数据依赖暴雪页面结构，页面变更可能影响解析。可通过 Docker Compose 自部署。",
+   "highlights": [
+    "提供英雄、角色、游戏模式、地图列表及玩家生涯数据接口，并统一转换时长为秒、百分比为整数等数据格式",
+    "采用 nginx(OpenResty) + Valkey 实现 Stale-While-Revalidate 缓存，玩家档案持久化于 PostgreSQL，taskiq worker 负责后台刷新",
+    "对暴雪请求实现 TCP Slow Start + AIMD 节流，状态持久化于 Valkey 并跨进程共享；可选 Prometheus/Grafana 监控栈"
+   ],
+   "use_cases": [
+    "需要守望先锋英雄、地图、游戏模式静态数据的开发项目",
+    "查询玩家搜索结果与生涯统计数据的应用",
+    "需要自部署实例以获得更高请求吞吐的用户（文档给出 Docker Compose 部署流程）"
+   ]
+  },
+  "sha": "d00254332bca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6ee6ed2dfbb7": {
+  "identity": {
+   "one_liner": "本地优先的 AI 生图桌面资产库，用 SQLite 索引统一解析多格式生成元数据",
+   "review": "一款面向 AI 图像生成用户的桌面资产管理工具，打包 Java 21/Spring Boot 后端与 Vue 3 前端，经 Electron 分发于 Windows/Linux/macOS。它解析 ComfyUI、A1111、InvokeAI 等多种嵌入元数据，提供 FTS5 全文检索、智能收藏夹、AI 自动打标（WD14 ONNX，CPU 运行）与元数据清除功能。全程离线运行，数据存于可执行文件旁的 data/ 目录；macOS 版未签名，需用 xattr 命令解除隔离。许可证为 MIT 加 Commons Clause，限制商业出售。",
+   "highlights": [
+    "统一解析 ComfyUI、Automatic1111/Forge、InvokeAI、SwarmUI、NovelAI 的嵌入元数据（依赖 EXIF/PNG text chunks）",
+    "基于 SQLite FTS5 的本地检索，配合虚拟滚动浏览大量图片；后台实时监控文件夹新增图片",
+    "内置 WD14 ONNX 模型本地自动打标，无需 GPU 或外部 API；提供 Scrubber 清除 EXIF/提示词/工作流数据"
+   ],
+   "use_cases": [
+    "整理与检索本地大量 AI 生成图片，按模型、采样器、LoRA、评分等元数据过滤",
+    "批量分拣生成结果：快捷键快速归类、重复图检测、双图滑块对比",
+    "分享图片前清除隐藏的提示词、种子与工作流元数据"
+   ]
+  },
+  "sha": "6ee6ed2dfbb7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "216d25bd9958": {
+  "identity": {
+   "one_liner": "面向 Agent 的任务型工程技能集，含 Bazel、架构、前端、Postgres 等多个可独立安装的技能",
+   "review": "这是一个为 AI Agent 提供工程技能的仓库，覆盖 Bazel 构建、DDD/六边形架构、FSD、JavaScript/CSS、PostgreSQL/Drizzle、Mermaid 图、搜索查询构造及 Slack/Teams 消息格式化等 12 个技能。每个技能有简短入口说明并按需链接技术参考，可通过 npx skills add 单独安装。仓库还附带本地评估套件（122 个制品任务、247 个路由请求）和元数据校验脚本；版本说明提示示例为研究快照，需匹配项目实际工具版本。",
+   "highlights": [
+    "包含 12 个技能，覆盖 Bazel、后端/前端架构、JavaScript、CSS、PostgreSQL/Drizzle、Mermaid、搜索查询构造、Slack 与 Teams 消息格式化",
+    "支持通过 npx skills add 按名称单独安装技能，技能名称与安装选择器在 v4 中保持不变",
+    "附带本地评估套件（122 个制品任务、247 个路由请求、确定性评分器）及校验元数据与资源链接的 Python 脚本"
+   ],
+   "use_cases": [
+    "为 Agent 配置 Bazel 构建、DDD/六边形架构设计、FSD 代码组织或 Postgres/Drizzle 开发等特定工程任务",
+    "调试或生成 Mermaid 图、Slack mrkdwn/Block Kit、Teams Adaptive Cards 等格式化输出",
+    "在修改技能时运行本地评估与校验脚本，检查元数据、资源链接与路由覆盖"
+   ]
+  },
+  "sha": "216d25bd9958",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24d37818318e": {
+  "identity": {
+   "one_liner": "本地优先的 SQLite 数据库管理应用，支持查询、编辑、备份与导出",
+   "review": "SQLite Hub 是一个本地优先的 SQLite 管理工具，用于浏览、编辑、查询、备份和导出 SQLite 数据库，数据在本地处理不上传云端。功能涵盖结构图、行编辑、SQL 编辑器、类型生成（TS/Rust/Kotlin/Swift/Go）、本地表健康分析及 CSV/JSON/Parquet 等多格式导出，并通过 CLI 与 HTTP API 提供访问。可通过 Homebrew 或 npm 安装。",
+   "highlights": [
+    "提供结构视图、关系图、Sheets 表格视图、行编辑器和带事务回滚的 SQL 编辑器",
+    "支持从表模式生成 TypeScript、Rust、Kotlin、Swift、Go 类型，并可通过 CLI 与本地 API 调用",
+    "支持将表和查询结果导出为 CSV、TSV、Markdown、JSON、Parquet 等格式，并生成本地备份"
+   ],
+   "use_cases": [
+    "在本地查看和编辑 SQLite 文件中的表数据与模式",
+    "通过 SQL 编辑器或 CLI/API 执行查询并导出结果",
+    "为应用层从数据库模式生成多语言类型定义"
+   ]
+  },
+  "sha": "24d37818318e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "031bdc1fca7e": {
+  "identity": {
+   "one_liner": "基于 AT Protocol 的照片分享应用，用户创建图库、浏览信息流、评论与互相关注。",
+   "review": "grain.social 是一个基于 AT Protocol 的照片分享平台，用户可创建照片图库、浏览信息流、发表评论并关注其他摄影师。架构上由 Rust 编写的 grain-serve 作为 appview（含推送与回填），SvelteKit 网页端从 HUD 服务的视图渲染，并提供 iOS/Android 应用、审核用 MCP 服务器及 AT Protocol lexicon 模式定义。",
+   "highlights": [
+    "提供照片图库、信息流浏览、评论和关注功能",
+    "后端为 Rust 服务 grain-serve，充当 appview、推送与回填",
+    "包含 lexicon 模式定义、审核 MCP 服务器及 iOS/Android 客户端"
+   ],
+   "use_cases": [
+    "在 AT Protocol 网络上搭建照片分享社区",
+    "摄影师创建图库并关注其他摄影师的作品",
+    "研究或开发 AT Protocol lexicon 与 appview 架构的参考实现"
+   ]
+  },
+  "sha": "031bdc1fca7e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9018d454fdf": {
+  "identity": {
+   "one_liner": "基于Spring JdbcTemplate的注解配置式轻量ORM",
+   "review": "nimble-orm是构建在Spring JdbcTemplate之上的Java ORM工具，通过@Table/@Column注解将POJO映射到数据库表，提供增删改查、分页、软删除、乐观锁等接口，支持MySQL、PostgreSQL、ClickHouse、TiDB。面向使用Spring的Java开发者，最低JDK 21，可通过Maven引入或spring-boot-starter接入，数据源需自行配置。限制包括Join仅支持两表关联，参数列表不能出现null。",
+   "highlights": [
+    "通过@Table/@Column注解配置映射，DO为不含继承要求的纯POJO，支持软删除标记自动处理与@OneToOne关联查询、两表Join查询",
+    "提供分页、数据库乐观锁CAS写法、事务手动回滚及拦截器机制，支持SOA方式的跨数据库关联查询",
+    "insert/update默认只写入非null值，另提供insertWithNull/updateWithNull方法；依赖JdbcTemplate和NamedParameterJdbcTemplate"
+   ],
+   "use_cases": [
+    "使用Spring且表结构频繁变动的Java业务系统增删改查开发",
+    "需要软删除、乐观锁、分页等常见数据库操作的项目",
+    "基于MySQL、PostgreSQL、ClickHouse或TiDB的数据访问层实现"
+   ]
+  },
+  "sha": "d9018d454fdf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "465f21a97f1a": {
+  "identity": {
+   "one_liner": "基于 Rust、Tauri v2 与 SQLite 的 Windows 开源下载管理器",
+   "review": "Zing 是一个面向 Windows 10/11 x64 的开源下载管理器，使用 Rust、Tauri v2 和 SQLite 构建，以 MIT 协议发布。它支持 HTTP 多段下载、BitTorrent/磁力链接（静态链接 librqbit）、通过 yt-dlp 获取视频，以及 FTP/FTPS 和多种代理；提供 .exe/.msi/.zip 三种安装形态，并可从发布页获取浏览器扩展与 SHA256SUMS.txt。",
+   "highlights": [
+    "支持 HTTP 多段下载（最多 32 段）、BitTorrent 与磁力链接（DHT/PEX/UPnP、选择性文件）、FTP/FTPS，以及 HTTP/HTTPS/SOCKS4/SOCKS5 代理与备用代理切换",
+    "通过 yt-dlp、QuickJS-NG 与精简 FFmpeg 支持下载 YouTube、Instagram、HLS 与 DASH 视频、播放列表、字幕和 MP3/M4A 音频",
+    "段偏移每秒写入 SQLite WAL 检查点以支持断点续传，并通过 If-Range/ETag 校验刷新过期链接；提供 Chrome/Edge/Brave/Firefox 扩展与 idmctl CLI"
+   ],
+   "use_cases": [
+    "在 Windows 10/11 上管理 HTTP、FTP 与 BitTorrent/磁力下载",
+    "下载视频站点流媒体、播放列表、字幕或提取音频",
+    "通过队列、调度器、批量通配符与 CLI 实现定时或批量下载自动化"
+   ]
+  },
+  "sha": "465f21a97f1a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f94ae4de7d0": {
+  "identity": {
+   "one_liner": "Rust 单二进制控制面板，用于管理 Meshtastic 与 MeshCore 网状电台",
+   "review": "meshctl 是一个常驻运行的守护进程（meshctld），连接 Meshtastic 和 MeshCore 电台，把收到的节点与消息存入 SQLite，并从同一二进制提供 Web 面板和 API。支持聊天、地图、路由追踪、自动回复，可部署于服务器、容器、桌面应用或手机。README 警告 1.0 之前接口和数据库格式可能变化。",
+   "highlights": [
+    "单二进制同时提供 Web 界面、API 和命令行客户端，数据保存在 SQLite",
+    "电台可通过网络、USB 串口或蓝牙连接，支持 Meshtastic 与 MeshCore 并行管理",
+    "发行形态包含 Linux/macOS 守护进程、Windows/Linux 桌面应用、Android APK、容器镜像（amd64/arm64）及 PWA 安装"
+   ],
+   "use_cases": [
+    "在树莓派或路由器上 7x24 小时监听电台、记录消息历史",
+    "通过浏览器或手机 PWA 在地图上查看网状网络节点与路由",
+    "用 CLI 脚本或 --json 输出对接自动化流程查询电台状态"
+   ]
+  },
+  "sha": "2f94ae4de7d0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5bdfcdf4f175": {
+  "identity": {
+   "one_liner": "基于数据库字典元数据将 Oracle PL/SQL 包映射为强类型 Java 接口的调用库",
+   "review": "Penitent 让开发者以 Java 接口描述 Oracle PL/SQL 包，从数据库字典读取例程签名并按参数逐个匹配类型，生成类型安全的调用，无需手写 registerOutParameter 或 Oracle 类型名。提供 core、spring、spring-boot-starter 与 penitent-test 四个模块，支持 OBJECT/RECORD/集合/游标到 Java record 与 List 的映射，当前版本 0.37.0，公开 API 在小版本间仍可能变化。",
+   "highlights": [
+    "从 Oracle 数据字典读取例程签名，按参数和类型逐一匹配接口方法，生成调用绑定",
+    "支持 OBJECT、RECORD、%ROWTYPE、嵌套表、VARRAY、SYS_REFCURSOR 与 Java record/List 的映射，提供 @PlsqlJson、转换器与枚举按代码存储",
+    "penitent-test 模块可按 Mockito 风格以真实 PL/SQL 编译的存根替换例程，存根仅在测试会话内可见；Spring Boot 启动时可开启接口与数据库的校验"
+   ],
+   "use_cases": [
+    "Java 应用需调用 Oracle PL/SQL 包或存储过程，希望避免手写 JDBC 注册与类型转换代码",
+    "Spring Boot 项目中需将 PL/SQL 接口注册为可注入 Bean 并参与 @Transactional 事务",
+    "需要为调用 PL/SQL 的 Java 代码编写单元测试，在不依赖真实例程逻辑的情况下存根其返回值"
+   ]
+  },
+  "sha": "5bdfcdf4f175",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5311d0e98be6": {
+  "identity": {
+   "one_liner": "本地优先的桌面算法刷题记录工具，Tauri 打包，自带题库导入与复习计划",
+   "review": "LeetCode Tracker 是一款本地优先的桌面应用，用于记录和管理算法题练习。用户导入自己的 JSONL 题目目录，制定每周练习计划，配合计时器、Markdown 笔记和进度统计使用。应用以 Tauri 打包为 Windows 与 macOS 原生程序，内置 SQLite 存储，无需安装 Node.js 等依赖；AI 辅助（Gemini/OpenAI/DeepSeek）为可选项。README 注明安装包未签名，Windows 安装器会触发 SmartScreen 警告，macOS 版为 ad-hoc 签名。",
+   "highlights": [
+    "支持导入用户自备的 JSONL 题目目录，不内置题目数据集或爬虫",
+    "以 Tauri 打包为 Windows 11 x64 与 macOS Apple Silicon 原生应用，内含 React 界面、Fastify API 与 SQLite 引擎，终端用户无需安装 Node.js、npm、Git 或 Rust",
+    "提供每日计划、计时练习记录、目标清单、收藏夹、365 天活动热力图与主题洞察统计，支持 Markdown 笔记及 Markdown/ZIP/CSV 导出，并生成跨设备迁移包"
+   ],
+   "use_cases": [
+    "需要本地记录算法练习进度、按周计划与间隔复习刷题的开发者",
+    "在 Windows 与 macOS 之间迁移练习数据的用户（通过 Snapshot Bundle 迁移文件）",
+    "希望结合自己的题目目录并可选接入 AI 对话辅助解题的使用者"
+   ]
+  },
+  "sha": "5311d0e98be6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9b84efc15c4": {
+  "identity": {
+   "one_liner": "基于 Pokemon Showdown 使用率统计数据构建 MySQL 数据库的 Python 工具",
+   "review": "Uxie 是一个 Python 命令行工具，用于下载、解析 Pokemon Showdown 的使用率统计文件并将数据写入 MySQL 数据库。通过命令行参数提供数据库连接信息（dbms、host、用户、密码、库名）运行 uxie.py。支持按年、月、对战格式、GXE 和文件类型过滤数据，可通过 -1/-2/-3 跳过下载、解析或索引阶段，-a 用于向已有表追加数据。当前仅支持 MySQL。",
+   "highlights": [
+    "支持过滤处理指定年份（≥2014）、月份、对战格式、最低 GXE 及数据类型（usage/moveset/metagame/leads/chaos）的统计文件",
+    "提供 -1/-2/-3 标志分别跳过下载、解析入库、索引阶段，并支持 -a 追加模式与自定义文件目录",
+    "包含 -h/--help、-V/--version、-v/--verbose 等信息标志，遵循 MIT 许可证发布"
+   ],
+   "use_cases": [
+    "需要将 Pokemon Showdown 历史使用率统计批量导入 MySQL 数据库供查询分析",
+    "只处理特定年份、月份或对战格式（如 ou、vgc2016）的统计数据",
+    "向已有数据表中增量追加新的统计数据而不重建表"
+   ]
+  },
+  "sha": "a9b84efc15c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09702acd2827": {
+  "identity": {
+   "one_liner": "受 DataWorks 能力体系启发的本地数据平台与本体语义 NL2SQL 问数 Agent。",
+   "review": "面向需要在本地验证数据平台与语义取数流程的开发者，提供数据接入、数仓建模、SQL 开发、调度、质量与血缘功能，并通过本体语义资产、指标物理映射、版本化召回与受控 NL2SQL 连接业务口径与查询执行。技术栈为 React 18、FastAPI、PostgreSQL，部署于 Windows + Docker 环境；当前定位为本地技术验证工作台，阿里云 OpenAPI/MaxCompute 接口尚未接入，完整模型模式需本机安装并认证 Codex CLI。",
+   "highlights": [
+    "提供数据集成、数仓建模、SQL 开发、调度运行、质量治理、目录血缘与数据服务模块，v1.2 新增表级/字段级血缘与数据地图表工作页",
+    "支持两种运行模式：仅平台模式无需模型认证，完整模型模式通过桥接脚本接入 Codex CLI 并兼容 CC Switch 配置切换",
+    "本地 HTTPS 入口监听 127.0.0.1:443，提供免账号访客入口（隔离电商验证空间与模拟问数）、登录连续五次失败锁定三十分钟、自动评测任务与日志重放"
+   ],
+   "use_cases": [
+    "在本地环境验证含语义层与 NL2SQL 取数链路的数据平台流程",
+    "搭建含血缘、质量治理与自动评测的数据工程验证工作台",
+    "为访客演示隔离空间中的数据建模与模拟智能问数"
+   ]
+  },
+  "sha": "09702acd2827",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49ce1147fda9": {
+  "identity": {
+   "one_liner": "基于 marimo host 协议的本地数据工作区，多运行时作为 host 服务响应式文档",
+   "review": "mori 是一个实验性的本地数据工作区，通过 marimo host 协议将 DuckDB、SQLite、JavaScript、Lua、Malloy、Hurl、R、Python 等运行时作为 host 提供服务。响应式文档支持多引擎单元格共存于一个依赖图，浏览器视图与 headless 工具均可打开同一文档。项目为实验性阶段，需通过 pixi 安装 Bun、Node.js、uv 等固定版本工具链运行。",
+   "highlights": [
+    "通过 marimo host 协议提供 DuckDB、SQLite、JavaScript、Lua、Malloy、Hurl、R、Python 等多种引擎的 host，复合 `.mori` 文档中多类单元格共享一个依赖图，跨运行时传递标量与 Apache Arrow 表",
+    "Web 应用支持在最多三个并排面板（Notebook、Canvas、Graph、Database 等）中查看同一文档，面板跟随同一事件流；结果可分页、过滤、导出为 CSV/TSV/JSON/Parquet",
+    "`mori mcp` 通过 MCP（stdio 或 Streamable HTTP）暴露 12 个工具及 MCP 资源、工作流提示，供编码代理读取指南、编辑并运行单元格、渲染 PNG；`mori agent` 提供命令行 JSON 输入输出方式调用同样工具"
+   ],
+   "use_cases": [
+    "在单一依赖图中混合 SQL、JavaScript、Lua、R、Python 等引擎编写和运行响应式文档",
+    "让编码代理通过 MCP 附加到运行中的文档，读取、编辑、执行单元格并渲染输出",
+    "在浏览器中以 Notebook/Canvas/Graph 等联动视图检查文档单元格输出与跨引擎依赖"
+   ]
+  },
+  "sha": "49ce1147fda9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

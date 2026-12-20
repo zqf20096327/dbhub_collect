@@ -3371,5 +3371,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1bb3176c4de5": {
+  "identity": {
+   "one_liner": "纯 Go 编写的嵌入式持久化键值存储，支持事务与多种数据结构",
+   "review": "NutsDB 是纯 Go 实现的嵌入式持久化键值存储，供 Go 开发者在应用内直接使用，需 Go 1.24+，通过 go get 引入并以 nutsdb.Open() 打开，客户端须指定 Dir、EntryIdxMode、SegmentSize 选项。所有操作在 Tx 事务内进行，事务分只读和读写两类。注意 v1.0.0 起底层存储协议变更，旧版本数据不兼容，Bucket 需手动创建。",
+   "highlights": [
+    "支持完全可串行化事务，所有操作在 Tx 内执行，事务分为只读与读写两类",
+    "内置 List、Set、Sorted Set 等数据结构，支持 bucket、键值对和迭代器操作",
+    "提供 Merge V2 合并算法与 HintFile 索引持久化功能，HintFile 缺失或损坏时自动回退到扫描数据文件"
+   ],
+   "use_cases": [
+    "需要将键值存储嵌入 Go 应用进程内运行、数据持久化到本地磁盘的场景",
+    "需要事务保证及 List、Set、Sorted Set 等结构化数据操作的键值存储场景",
+    "数据量大、重启频繁的应用，可启用 HintFile 加速启动并配合 Merge V2 进行数据合并"
+   ]
+  },
+  "sha": "1bb3176c4de5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43385a063131": {
+  "identity": {
+   "one_liner": "SQLAlchemy 配套库，提供仓库/服务层、迁移 CLI 与多框架集成",
+   "review": "Advanced Alchemy 构建在 SQLAlchemy 2.0+ 与 Alembic 1.12+ 之上，提供同步/异步 repository、类型化 service 层、声明式基类与 mixin、方言自适应列类型，以及 Alembic 迁移与 alchemy CLI。模型保持标准 SQLAlchemy 声明式类。面向需要在 Python Web 应用中组织数据访问层的开发者，通过 pip 或 uv 安装。",
+   "highlights": [
+    "提供同步与 asyncio 仓库类，支持 CRUD、FilterSet 过滤、游标分页及 ON CONFLICT/MERGE 方言原生批量 upsert",
+    "包含 UUID、NanoID、BigInt 等声明式基类与审计变体，及 GUID、DateTimeUTC、EncryptedString、PasswordHash 等自定义列类型",
+    "为 Litestar、FastAPI、Flask、Starlette、Sanic 提供官方扩展，含请求级会话管理与依赖注入；测试覆盖 PostgreSQL、MySQL、Oracle、SQL Server、DuckDB 等后端"
+   ],
+   "use_cases": [
+    "在 Litestar 或 FastAPI 等框架中管理 SQLAlchemy 会话生命周期与依赖注入",
+    "为 SQLAlchemy 模型构建统一的 CRUD、过滤、分页数据访问层",
+    "使用 Alembic 程序化迁移与 JSON/JSONL/CSV 流式种子数据填充"
+   ]
+  },
+  "sha": "43385a063131",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "044a2a85420a": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的 Flask 应用示例项目，可作新项目起点",
+   "review": "这是一个 Flask + Docker 的示例应用，可作为新项目基础或用于将现有 Flask 应用容器化的参考。后端集成 PostgreSQL、SQLAlchemy、Redis 和 Celery，前端用 esbuild 和 TailwindCSS 管理静态资源，并通过 .env 环境变量和 run 脚本组织配置与常用命令。运行依赖 Docker 及 Docker Compose v2（2.20.2+），Windows 用户需在 WSL 下执行命令。",
+   "highlights": [
+    "使用 Docker Compose v2 编排，包含 PostgreSQL、Redis、Celery、gunicorn 等组件，配置集中于 .env 文件",
+    "提供 run 脚本封装 lint、format、test、数据库初始化等常用命令，附带 ruff 与 pytest/pytest-cov",
+    "包含 bin/rename-project 零依赖脚本，用于批量替换项目名并清理重建 Docker 资源"
+   ],
+   "use_cases": [
+    "作为新 Flask 项目的起始模板，复制后用改名脚本定制项目名",
+    "参考其 Dockerfile 与 Compose 配置，将现有 Flask 应用容器化",
+    "学习 Docker Compose v2 特性（如 optional depends_on）与 Flask 生产配置的组织方式"
+   ]
+  },
+  "sha": "044a2a85420a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "774de6878831": {
+  "identity": {
+   "one_liner": "纯 V 编写的单文件嵌入式事务型 SQL 数据库，兼容 PostgreSQL 客户端协议",
+   "review": "vsql 是一个用纯 V 实现的嵌入式 SQL 数据库，整个数据库存于单个文件或内存中，支持事务（默认 SERIALIZABLE、基于 MVCC）、严格类型和 SQL:2023 标准。可通过 V、C、Go、Python、Java、Rust、Node.js、Swift 等语言的库嵌入程序，也可启动兼容 PostgreSQL 协议的服务器供任意 PostgreSQL 客户端连接，并提供浏览器管理界面。安装为单一二进制文件，无需其他依赖，采用 MIT 许可证。",
+   "highlights": [
+    "遵循 SQL:2023 标准，支持 Join、子查询、聚合、索引、主键/外键/UNIQUE/CHECK 约束、序列、游标、ALTER TABLE 与 INFORMATION_SCHEMA 视图",
+    "支持全部四种标准隔离级别，默认 SERIALIZABLE，基于 MVCC，配 WAL 日志用于崩溃恢复；多进程可共享同一数据库文件",
+    "提供 CLI、PostgreSQL 兼容服务器和浏览器应用三种使用方式，并有八种语言的嵌入库"
+   ],
+   "use_cases": [
+    "测试使用 PostgreSQL 等 SQL 数据库的生产应用",
+    "多连接场景，如带连接池的 Web 服务器或共享同一文件的多个进程",
+    "处理金额、库存等需要严格类型与事务的应用，以及 SQL 学习教学"
+   ]
+  },
+  "sha": "774de6878831",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "569b599c28f0": {
+  "identity": {
+   "one_liner": "在内存 SQLite 上对 CSV/JSON/Parquet 等文件执行 SQL 的命令行工具",
+   "review": "sqly 是 Go 编写的命令行工具，将 CSV、TSV、LTSV、JSON、JSONL、Parquet、Excel、ACH、Fedwire 文件加载为内存 SQLite3 表后执行 SQL，支持跨格式 JOIN、CTE 和窗口函数。安装可用 go install 或 brew 等，运行于 Windows/macOS/Linux。会话仅在内存中，写回需用 .save 命令；不支持事务控制、VACUUM、ATTACH 等语句。",
+   "highlights": [
+    "支持读取 CSV、TSV、LTSV、JSON、JSONL、Parquet、Excel、ACH、Fedwire 格式，并透明读取 .gz、.bz2、.xz、.lz4 等压缩文件",
+    "提供交互式 shell，含 tab 补全、跨会话历史和 .import、.save、.edit 等 dot-command",
+    "--dialect 选项可将 MySQL、PostgreSQL、GoogleSQL 语法转换为 SQLite 执行，--inspect 以 JSON 输出表结构"
+   ],
+   "use_cases": [
+    "用一条 SQL 联接和聚合多种格式的本地文件数据",
+    "在 JSON/JSONL 文件上用 json_extract() 提取字段并转换为 CSV、xlsx 等其他格式",
+    "通过管道将查询结果以 jsonl/tsv 输出，供 jq、cut、awk 等工具继续处理"
+   ]
+  },
+  "sha": "569b599c28f0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d3cdf609ae0": {
+  "identity": {
+   "one_liner": "本地运行的 Rust 代码图引擎，为 AI 编码代理提供符号图查询与 MCP 服务",
+   "review": "RemGraph 是一个面向 AI 编码代理和开发者的本地代码图引擎，将源码符号存为节点、调用/导入/继承解析为边，存于捆绑的 SQLite/FTS5 中。它提供 CLI、stdio/HTTP MCP 服务器、共享 daemon、Layer-Lens worktree 层隔离索引、terms 术语表、flows 业务流及本地 Viewer UI，支持 38 种语言提取器。安装可用脚本或 cargo 构建，内置可选 32 MB 离线嵌入模型用于语义搜索。",
+   "highlights": [
+    "单个原生 Rust 二进制，捆绑 SQLite，包含 38 种语言/模板提取器和可选离线嵌入模型",
+    "提供 stdio/HTTP MCP 服务器，支持 15+ 编码代理，并含 CLI 命令（init/search/explore/callers/impact/flows 等）",
+    "基于 git worktree 的 Layer-Lens 分支隔离索引与共享 daemon，flows 存于 Git 并可由 flows check 在 CI 中校验"
+   ],
+   "use_cases": [
+    "为编码代理提供紧凑的符号骨架、调用者与业务流，替代大段文件读取",
+    "本地或 CI 中查看改动的影响范围（callers/impact/flows touched）用于代码审查",
+    "在隔离 worktree 层上并行运行多个代理或 IDE 会话"
+   ]
+  },
+  "sha": "3d3cdf609ae0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5bb53618c850": {
+  "identity": {
+   "one_liner": "数据库根因诊断的桌面应用与 CLI，支持 MCP 服务",
+   "review": "Culprit SQL Studio 是一款在 macOS、Linux 和 Windows 上运行的数据库性能分析工具，以桌面应用、独立 CLI 和 MCP 服务器形式提供。它将查询统计、执行计划、等待事件与 schema 上下文整合到同一工作流中，为发现的问题附上证据、建议修改和验证步骤。支持 SQL Server、PostgreSQL、MySQL、ClickHouse 等 8 种数据库，MIT 许可，可通过 `culprit collect` 以只读采集器模式持续监控，并将结果发布到 ADX 或 ClickHouse。",
+   "highlights": [
+    "支持 SQL Server、PostgreSQL、TimescaleDB、YugabyteDB、MySQL、MariaDB、ClickHouse 与 SQLite 的连接和分析，按引擎读取 Query Store、pg_stat_statements、performance_schema、system.query_log 等数据源",
+    "生成带证据的发现列表，包含受影响查询、测量窗口、建议修改、可复制 SQL 与验证步骤；`culprit checks` 可列出完整检查清单",
+    "提供执行计划图/树/表格视图、双计划对比、部署前后时间段比较、阻塞链分析、死锁记录，以及可离线查看的保存报告；采集器支持以 Helm 部署多架构镜像并发布到 Azure Data Explorer 或 ClickHouse"
+   ],
+   "use_cases": [
+    "定位数据库慢查询、缺失/重复索引、计划回退等性能问题的证据与修复步骤",
+    "在部署后对比两个时间段，查看变慢、新增或改进的查询以及计划切换、配置变更",
+    "通过后台采集器与 Fleet 仓库对多实例做 7×24 只读监控，不将用户或代理直接连到生产库"
+   ]
+  },
+  "sha": "5bb53618c850",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "feb1b189285f": {
+  "identity": {
+   "one_liner": "基于 YOLO11 检测与大语言模型问答的智慧农业病虫害监测系统",
+   "review": "该项目面向智慧农业场景，整合病虫害识别、环境监测、温室管理、农资采购库存与大模型问答，采用 Vue 3 + Spring Boot + Flask 三层架构。内置 9 种作物权重、数据库脚本与演示账号，可按文档五步本地运行；需注意 YOLO11 为 AGPL-3.0 协议，商用需自行评估，天气接口需单独申请 Key。",
+   "highlights": [
+    "支持图片、视频、摄像头三种识别方式，YOLO11 检测结果经大语言模型生成病因与防治建议",
+    "内置玉米、水稻、番茄等 9 种作物的模型权重与 56 类病虫害知识库",
+    "包含环境监测、温室设备控制、农事记录、采购库存管理及 ECharts 数据大屏模块"
+   ],
+   "use_cases": [
+    "农业信息化教学或课程设计中的全栈项目实践",
+    "温室种植场景下的病虫害识别与农事、物资记录管理",
+    "基于自有 YOLO 数据集训练权重并接入系统的二次开发"
+   ]
+  },
+  "sha": "feb1b189285f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c808c6186c4": {
+  "identity": {
+   "one_liner": "Go 语言受 Laravel 启发的流式数据库迁移与种子数据管理库",
+   "review": "Olympian 是一个 Go 数据库迁移与种子数据管理库，通过链式流式 API 在 Go 代码中定义表结构，支持 PostgreSQL、MySQL、SQLite 三种数据库（基于标准 database/sql）。提供迁移执行追踪、批量回滚、外键约束、枚举列、Dry-Run SQL 预览与并发迁移加锁等机制。适合希望在 Go 代码而非 SQL 文件中管理 schema 变更的开发者；SQLite 不支持修改已有列类型。",
+   "highlights": [
+    "提供链式流式 API 定义表结构，支持 UUID、ULID、Enum、JSON 等列类型与列修饰符",
+    "支持迁移执行追踪、单条与批量回滚，Postgres/MySQL 上通过数据库锁防止并发重复迁移",
+    "内置数据库种子器（struct 或 map 填充数据）与 CLI 工具，支持 Dry-Run SQL 预览"
+   ],
+   "use_cases": [
+    "在 Go 代码中定义和管理数据库 schema 变更的团队",
+    "需要初始化或测试数据填充的数据库项目",
+    "多数据库（PostgreSQL/MySQL/SQLite）部署且需统一迁移工具的应用"
+   ]
+  },
+  "sha": "5c808c6186c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84e944351d4f": {
+  "identity": {
+   "one_liner": "基于 Go 微服务的多租户外卖订餐市场后端，采用事件驱动架构与事务性 Outbox 模式",
+   "review": "这是一个连接顾客与餐厅的披萨订餐平台后端单体仓库，由七个 Go (Gin) 微服务组成，每个服务独立拥有自己的 PostgreSQL 数据库，服务间通过 RabbitMQ 异步通信并使用事务性 outbox 保证至少一次投递；结账流程经 gRPC 同步调用支付服务（带熔断器），支付由 Mollie 处理，Traefik 网关统一入口并做 JWT 认证。面向需要学习或搭建分布式订餐系统的开发者；本地经 Docker Compose 一键启动，可观测性栈与业务栈分文件编排，Kubernetes 部署尚在路线图中。",
+   "highlights": [
+    "七个独立微服务各自拥有数据库，通过 RabbitMQ 异步事件通信，全部采用事务性 outbox 模式实现至少一次投递；结账链路走 gRPC 同步调用并带熔断器",
+    "每个服务附带 cmd/worker 进程负责 outbox 中继与事件消费，order-worker 另含未支付订单清扫器；支付结果经 Mollie webhook 异步回传后确认订单",
+    "通过 OpenTelemetry 将 traces/metrics/logs 导出到 Collector，经 Tempo、Prometheus、Loki 汇聚，Grafana 提供预置仪表盘与告警规则，同一请求及其事件共享同一 trace ID"
+   ],
+   "use_cases": [
+    "学习 Go 微服务中 DDD、Clean Architecture、事件驱动与 outbox 模式的实际工程落地",
+    "作为多租户外卖/订餐类系统的后端起点，包含身份认证、餐厅菜单、购物车结账、支付、通知等完整领域划分",
+    "研究跨 outbox 与 RabbitMQ 的分布式链路追踪，或按 compose profile 单独启动部分服务组进行本地调试"
+   ]
+  },
+  "sha": "84e944351d4f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a4c481129a3": {
+  "identity": {
+   "one_liner": "开源自托管 AI 高管助理系统，用 YAML 定义多智能体并强制分层安全治理。",
+   "review": "Curia 是一个自托管的数字办公助理系统，面向知识型公司的管理者，用于处理通信、日程、调研与知识工作。它由一个协调者和一组专家智能体组成，通过消息总线连接五个层级，层间禁止直接调用；智能体用 YAML 定义，可用 TypeScript 处理器扩展。运行依赖 Docker、一个模型服务密钥（Anthropic、OpenRouter 或 AWS Bedrock）和域名；数据存储于 Postgres，支持 append-only 审计追踪。当前版本 0.46.0，MIT 协议。",
+   "highlights": [
+    "五层架构经消息总线连接，通道适配层无法调用工具层，智能体不可自我修改，新技能需人工批准",
+    "支持 Email、Signal、SMS、Slack、语音、网页聊天、CLI、HTTP API 等多通道，共享同一安全模型与审计记录",
+    "以知识图谱与实体记忆保存跨重启的机构记忆，提供五档可配置自治级别与意图漂移检测"
+   ],
+   "use_cases": [
+    "为管理者自托管一个处理邮件、日程与调研的持续运行的智能体助理",
+    "需要 append-only 审计日志与分层安全边界的智能体部署环境",
+    "通过 YAML 与 TypeScript 钩子定义和扩展定制智能体与技能"
+   ]
+  },
+  "sha": "4a4c481129a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de11d33a6b08": {
+  "identity": {
+   "one_liner": "AEL 规范示例库：为知名开源项目提供绑定源码的意图/架构/行为描述",
+   "review": "该仓库包含 SQLite、Redis、Tokio、Preact 四个项目的 AEL（Agentic Engineering Language）规范，将各系统的意图、架构、行为、推理以 .ael/ 目录形式绑定到固定的上游提交。每个规范通过 ael check --strict 校验，支持 npm 安装 AEL 后本地检视或经 ael.sh Workbench 在浏览器查看。规范本身采用 Apache-2.0 许可，上游代码许可各自保留。",
+   "highlights": [
+    "提供四个项目（SQLite/Redis/Tokio/Preact）的 AEL 规范，每个规范包含系统地图、依赖图、编辑契约及与上游源码的链接",
+    "所有规范经 ael check --strict --depth 校验，声称公开符号覆盖 100% 且校验器全部通过",
+    "每个项目在 .ael/ext/*.k 中扩展 13 种核心 AEL kind，并绑定上游测试套件（Tcl、Loom、C 自测、Karma/Vitest）作为验证器"
+   ],
+   "use_cases": [
+    "在浏览器中查看 ael.sh/w/<name> 的系统地图、禁止边界与编辑契约",
+    "本地检出固定上游提交并复制 .ael/ 目录后，用 ael check/map/contract/serve 命令检视源码契约",
+    "为编码代理提供编辑前的契约信息（如 ael contract src/ae.c 的输出）"
+   ]
+  },
+  "sha": "de11d33a6b08",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "437951eb5526": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的共享话题板，通过 MCP 与 CLI 在多个 AI 编码代理间交接任务。",
+   "review": "TopicBoard 是一个零依赖的本地 MCP 服务器加 CLI 工具，数据存于本地 SQLite，供 Codex、Claude Code、Cursor、Antigravity、WorkBuddy 等应用读取和写入同一话题。用户手动启动每个应用的回合，聊天记录不共享，代码保留在工作目录；话题带版本号用于并发写入检测，另有盲审模式需从 CLI 揭示各应用的评审。运行于 macOS 和 Linux，需 Python 3.9+。",
+   "highlights": [
+    "通过 stdio MCP 进程提供 topic_list、topic_read、topic_handoff 等工具，并支持 topicboard create/handoff/export/render 等 CLI 命令",
+    "话题保存版本号供并发写入前检查，盲审模式下各应用评审内容在 MCP 上互相隐藏，需从 CLI 揭示",
+    "支持 --lang zh 生成中文 Markdown 视图，数据目录和视图目录可通过环境变量或命令行标志覆盖"
+   ],
+   "use_cases": [
+    "多个 AI 应用先后处理同一任务，依次读取和写入同一话题以传递失败命令、错误信息和修改结果",
+    "两个应用同时更新任务或需要互相不可见的独立评审",
+    "在同一台电脑上通过 CLI 生成交接提示词并导出话题为 Markdown 日志"
+   ]
+  },
+  "sha": "437951eb5526",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0386295c578": {
+  "identity": {
+   "one_liner": "基于 React 19 与 NestJS 11 的 AI 办公平台，整合任务工作流、协作 Agent 与看板。",
+   "review": "FlowMate 是一个将任务流转、Agent 协作和看板展示建立在同一套数据与权限模型上的开源办公平台。它面向 2–3 人的局域网团队，任务按四段式流程流转，Agent 写入正式文件需多人共同确认，看板数据实时取自任务与会话表。项目不依赖 Docker、PostgreSQL 或 Redis，使用 Node 内置 SQLite（FTS5），仅需 Node.js ≥ 24 即可通过 pnpm 一条命令启动。无模型密钥时可由内置确定性规划器驱动，需要模型能力的请求返回 503。该项目为 2026 千问办公 AI 管理实践挑战赛参赛作品的开源版本。",
+   "highlights": [
+    "任务工作流包含 14 个状态动作，服务端校验前置状态与操作人权限；负责阶段支持按预估时长、优先级与期限的容量感知自动排期",
+    "Agent 工具分为 7 个只读与 6 个写入，写入正式文件需 N 人共同确认，审批期间文件字节不变，未表态 1 小时提醒、72 小时转已搁置",
+    "看板指标卡与趋势数据从任务与会话表实时计算；运行仅需 Node.js ≥ 24 与 pnpm start，支持配置外部模型接口"
+   ],
+   "use_cases": [
+    "2–3 人局域网团队需要任务流转、AI 助手与看板共用同一套数据时的协作场景",
+    "需要对 AI 写入正式文件进行多人审批留痕的文档协作流程",
+    "本地学习与研究 Agent 工具分级、提案闸门、租约与幂等机制的场景"
+   ]
+  },
+  "sha": "b0386295c578",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8690e8047338": {
+  "identity": {
+   "one_liner": "自托管的 AI 编码代理会话本地分析应用，读取历史文件入 ClickHouse 供检索与图表分析",
+   "review": "intellagents 是一个自托管应用，读取 Claude Code、Codex、Antigravity 和 Pi 等编码代理已写入的历史文件，将消息、思考和工具调用存入本地 ClickHouse 数据库，提供搜索、会话回放、趋势图表和 SQL 查询界面。通过 Docker 运行三个容器加一个每 60 秒采集新行的收集器，所有端口仅监听 127.0.0.1，数据不离开本机。适用于希望在本地汇总、检索和统计多个代理会话记录的开发者。README 注明项目处于预览阶段，多机导入功能在代码中但未启用。",
+   "highlights": [
+    "读取本地历史文件（~/.claude/projects、~/.codex/sessions 等）存入 ClickHouse，支持全文搜索提示、回复、思考和工具输入输出",
+    "提供 Transcript、Run trace、Hooks、Media 四种会话视图，以及子代理/工作流的树与时间线展示",
+    "支持按天或周的 17 项指标图表、16 个维度的分组对比、40+ 保存查询与 SQL 编辑器"
+   ],
+   "use_cases": [
+    "检索和回放跨项目的代理会话记录，定位某个提示、命令或工具调用",
+    "统计各项目、模型、机器的 token、成本、请求与工具错误趋势",
+    "在本地对会话数据编写 ClickHouse SQL 查询并保存为仪表盘"
+   ]
+  },
+  "sha": "8690e8047338",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ced6f805a9e": {
+  "identity": {
+   "one_liner": "面向舞蹈学校的在线报名与缴费系统，基于 Next.js + Prisma + Stripe 分期付款",
+   "review": "这是魁北克梅宗纳夫学院课程的学生团队项目，为舞蹈工作室 Studio Pirouette 开发在线报名与支付应用。技术栈为 Next.js 16、TypeScript、Prisma、Neon 托管的 PostgreSQL，认证用 Clerk，支付走 Stripe，支持 3 期月付、多子女折扣，并遵循魁北克第 25 号法案（仅用虚构数据）。项目处于交付客户阶段，部署于 Vercel。",
+   "highlights": [
+    "支持 Stripe 支付，含 3 期月度分期、退款与失败重试场景，且不存储任何银行卡号",
+    "基于 Clerk 的三种角色认证（家长、教师、管理），环境变量通过 Zod 校验，密钥不入库",
+    "Webhook 驱动报名状态流转：仅在收到签名验证的 checkout.session.completed 后确认报名，并处理重复事件与过期会话"
+   ],
+   "use_cases": [
+    "舞蹈/艺术类学校需要在线报名、课程管理并支持分期缴费的场景",
+    "需要遵循魁北克 Loi 25 数据合规要求、仅使用虚构数据的加拿大本地机构项目",
+    "软件工程课程中模拟真实客户委托的团队协作开发教学项目"
+   ]
+  },
+  "sha": "3ced6f805a9e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

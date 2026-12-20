@@ -3579,5 +3579,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "87b42ab1fcc3": {
+  "identity": {
+   "one_liner": "自托管的社交媒体图形设计编辑器，基于 Fabric.js 画布与 SQLite 存储。",
+   "review": "OpenDesign 是一个用于制作 LinkedIn、Instagram 等社交媒体图形的网页设计编辑器，可自托管并嵌入 SaaS 产品。前端采用 Preact 与 Fabric.js，后端为 Hono 加 SQLite，数据持久在本地。它提供模板字段填充 API 与 `?agent=true` 的智能体友好界面，AI 助手可通过 REST API 创建和填充设计；限制是无服务端光栅化，`save: true` 只生成可编辑设计而非渲染图片。",
+   "highlights": [
+    "提供 Fabric.js 画布编辑，支持 2x 分辨率 PNG 导出、多页轮播 PDF 导出及撤销/重做历史",
+    "提供模板字段 API：命名文本/图像对象后通过 `/api/designs/:id/fill` 填充，支持句内 `{{变量}}` 与按行数缩排的文本",
+    "包含 6 个 LinkedIn 预置模板、5 种画布尺寸、10 种 Google 字体、自定义字体导入（TTF/OTF/WOFF/WOFF2，≤10MB）与品牌套件 JSON 导入导出"
+   ],
+   "use_cases": [
+    "制作 LinkedIn 帖子、引言卡、公告等社交媒体图形并导出轮播 PDF",
+    "通过 REST API 或 MCP 兼容 AI 聊天让智能体批量填充模板字段生成设计变体",
+    "自托管场景下嵌入 SaaS 产品供用户进行图形设计与品牌套件管理"
+   ]
+  },
+  "sha": "87b42ab1fcc3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d97df84d890": {
+  "identity": {
+   "one_liner": "基于 CodeIgniter 4 的图书管理系统，含二维码借阅与罚款机制",
+   "review": "BukuHub 是一个用 PHP 编写的图书馆管理系统，包含图书目录、会员二维码、借阅二维码、罚款和仪表盘功能，面向学校或学术场景的图书馆使用。它基于 CodeIgniter 4 与 CodeIgniter Shield 构建认证，前端使用 Bootstrap，通过 Composer 安装依赖、spark 命令执行数据库迁移和种子数据，支持手动部署或 Docker（Nginx + PHP-FPM + MySQL）运行。",
+   "highlights": [
+    "支持登录、注册、邮件魔法链接登录及管理员仪表盘",
+    "会员与借阅环节使用二维码生成与扫码功能（Endroid 生成、Html5-QRCode 扫描）",
+    "内置罚款系统，提供数据库迁移脚本与多种种子数据填充命令"
+   ],
+   "use_cases": [
+    "学校或学术机构图书馆的图书借阅管理",
+    "需要二维码会员卡和扫码借还书的场景",
+    "作为基于 CodeIgniter 4 学习或二次开发的参考项目"
+   ]
+  },
+  "sha": "8d97df84d890",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c529ef6167be": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 的纯本地 SQLite 跨会话长期记忆插件",
+   "review": "dsh-engram 为 DeepSeek Harness 提供 Local-first 跨会话长期记忆：单条 npm 命令安装，无需外部服务与 API Key，数据存于本地 SQLite。包含 23 个窄参数工具、FTS5+本地向量混合检索、SM-2 复习、来源审计与 Web 管理面板；嵌入模型首次使用需联网下载，失败时降级为纯关键词检索。适合使用该宿主的开发者维护跨会话记忆。",
+   "highlights": [
+    "纯本地 SQLite 存储，零外部服务、零 API Key、零 Docker，一条命令安装即用",
+    "提供 23 个窄参数工具，覆盖保存、检索、证据判定、时间线、审计、导出、蒸馏、信念、复习等环节",
+    "混合检索：FTS5（中文 2-gram）与本地向量（384 维 q8）经 RRF 融合，嵌入离线运行，失败自动降级纯关键词并显式标记"
+   ],
+   "use_cases": [
+    "为基于 DeepSeek Harness 的编码 agent 提供跨会话的长期记忆与用户画像注入",
+    "个人偏好与项目约定分层管理：跨项目记忆与按 git origin 隔离的项目记忆分库存储",
+    "需要可审计、可导出（Markdown/JSON、Obsidian/Logseq 镜像）的本地记忆知识库管理"
+   ]
+  },
+  "sha": "c529ef6167be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a94be7ef444": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地持久化记忆服务器，经 MCP 协议供客户端调用",
+   "review": "total-agent-memory（TAM）是运行在本地的开源记忆服务器，为 Claude Code、Codex CLI、Cursor 等 MCP 客户端存储决策、方案、事实与会话摘要。存储基于 SQLite，检索融合 BM25、本地稠密向量、模糊匹配与知识图谱，并经重排序融合；事实可带有效期，新值可替代旧值。安装需 Python 3.11+，pip 或 Docker 部署，首次运行下载约 370MB 模型，默认档位读写均不调用 LLM。",
+   "highlights": [
+    "每个存储为一个围绕 SQLite 数据库的目录，检索组合 BM25、本地嵌入、模糊匹配与知识图谱，用倒数排名融合并经本地交叉编码器重排序（可关闭）",
+    "事实支持有效期区间（kg_add_fact / kg_at），单值事实的新值可取代旧值",
+    "提供 74 个 MCP 工具，支持团队服务器模式（个人/部门/公司分区、角色与审计），完全本地运行"
+   ],
+   "use_cases": [
+    "为每日使用编码代理的开发者保留跨会话的项目决策、修复与约定",
+    "作为研究者可本地运行、检查和修改的记忆检索基线",
+    "团队服务器场景：多人共享记忆，按个人/部门/公司分区并记录审计轨迹"
+   ]
+  },
+  "sha": "5a94be7ef444",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3fd3ede0b085": {
+  "identity": {
+   "one_liner": "Rust+Go 双栈分布式代码执行评测引擎，基于 Linux 沙箱与 Redis 流队列",
+   "review": "该引擎通过 HTTP 接收不可信代码提交，在基于 cgroups v2、seccomp-bpf、网络命名空间的 go-judge 沙箱中执行，并经 SSE 流式回传生命周期事件与测试判定。面向竞赛评测、教学判题等场景。依赖 PostgreSQL 18、Redis 7+ 与 go-judge v1.13.0；支持 Docker Compose、Kubernetes、systemd 等部署方式，提供 Rust 与 Go 两个实现同一 HTTP API 的引擎，当前生产流量由 Go 引擎承担。",
+   "highlights": [
+    "沙箱执行基于 Linux cgroups v2、seccomp-bpf、网络命名空间与 tmpfs overlay，并附带 PID 限制、墙钟看门狗与只读根文件系统",
+    "客户端通过 SSE 订阅 QUEUED/COMPILING/RUNNING/TEST_RESULT/VERDICT 等状态事件，支持自动重连与事件回放",
+    "提供 Rust 与 Go 双引擎，HTTP API、Redis 流布局与 Prometheus 指标名一致；Rust 侧含影子对比模式且不写入 Postgres"
+   ],
+   "use_cases": [
+    "程序设计竞赛或教学场景的在线判题后端",
+    "需要批量评测代码提交并接收 HMAC 签名 webhook 回调的服务集成",
+    "以 Docker Compose、Podman 或 Kubernetes 在本地或私有环境部署的自托管执行引擎"
+   ]
+  },
+  "sha": "3fd3ede0b085",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35cf6173acf1": {
+  "identity": {
+   "one_liner": "自托管的 AI 原生 ERP，支持希伯来语与英语，含 REST API 与 MCP",
+   "review": "ERP4 是运行在自有服务器上的 ERP，覆盖会计总账、销售采购、库存银行、项目看板等模块，核心采用 Sustainable Use License，部分 .custom 模块（如以色列税务申报、迁移）需付费许可。面向自建业务的团队，所有功能可经 REST API、MCP、TypeScript SDK 与 CLI 调用，支持接入自有 AI 提供商，也可在无 AI 环境下运行。",
+   "highlights": [
+    "会计模块提供总账、试算平衡表、资产负债表、损益表及多币种 FX 重估；每条写入经统一 command bus 并记录审计日志",
+    "Prompt 构建界面：通过描述即可添加字段、表与屏幕；所有功能经 REST API、MCP 服务器、TypeScript SDK 和 CLI 开放",
+    "技术栈为 TypeScript 全栈：Fastify、PostgreSQL（按公司行级安全）、React、Zod，金额使用精确小数"
+   ],
+   "use_cases": [
+    "需要数据完全留在自有 PostgreSQL 与服务器上的企业记账与库存管理",
+    "面向以色列业务：统一文件（מבנה אחיד）、VAT 申报（PCN874）等通过付费模块支持",
+    "通过 Engini 连接外部应用、在 ERP4 事件上运行工作流，或经 MCP 在 Claude Code/Cursor 中调用 ERP 功能"
+   ]
+  },
+  "sha": "35cf6173acf1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d47e4a123c8": {
+  "identity": {
+   "one_liner": "自托管的主机商账单与自动化系统，含客户端门户、管理面板与API。",
+   "review": "HostPanel 是面向销售主机与域名的公司设计的自托管账单自动化平台，提供发票、支付、域名注册、服务器自动开通与工单支持等功能。基于 ASP.NET Core 9、Vue 3 和 PostgreSQL 构建，采用 AGPL-3.0 许可证，通过 Docker 部署。支付网关、注册商和控制面板均以插件形式接入，扩展需通过 SDK 开发，无内置税额自动计算与欺诈检测。",
+   "highlights": [
+    "提供客户端门户、管理面板与 API，涵盖发票、多币种、域名注册、自动开通与工单功能",
+    "支付网关、域名注册商与控制面板通过插件接入，提供 MIT 许可的 Hostpanel.Sdk 插件 SDK 和插件市场",
+    "提供 WHMCS 数据导入工具，支持逐页拉取客户、订单、发票等数据"
+   ],
+   "use_cases": [
+    "需要自托管账单、客户门户与服务器自动开通流程的虚拟主机/域名销售公司",
+    "计划从 WHMCS 迁移数据并搭建自托管替代方案的主机商",
+    "需要通过插件 SDK 接入自有支付网关、注册商或控制面板的开发团队"
+   ]
+  },
+  "sha": "9d47e4a123c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb90621b3625": {
+  "identity": {
+   "one_liner": "从 284 场 Rails 大会演讲提炼 159 条按证据分级的编码代理技能",
+   "review": "这是一个兼容 Agent Skills 格式的技能项目，将 RailsConf 2019-2025 与 Rails World 2023-2026 的 284 场演讲转录并综合为 159 条经验，每条标注 Strong/Moderate/Weak 证据等级、适用范围和演讲来源链接，覆盖架构、数据库、性能、安全等九大主题。面向使用 Claude Code、Codex 等编码代理的 Rails 开发者。构建流程含 AI 生成并由人工复核；README 自述摘要可能存在细节错误，且覆盖截至 Rails World 2026。",
+   "highlights": [
+    "包含 159 条来自 284 场演讲的经验，按 Strong/Moderate/Weak 三级证据标准分级，并标注适用与不适用范围",
+    "每条经验附有指向 RubyEvents 演讲页面的链接，按九大主题组织在 references/ 参考文件中",
+    "支持通过 Claude Code 插件市场、skills CLI 或手动复制/软链接安装，按 Agent Skills 开放格式实现按需加载"
+   ],
+   "use_cases": [
+    "让编码代理在设计和评审迁移、后台任务、缓存、部署、安全、测试或升级任务时加载相关生产经验",
+    "查询某条实践（如 fixtures over factories）的证据强度及其来源演讲",
+    "评估架构决策（如单体拆分服务）时参考演讲中报告的实际场景与不适用条件"
+   ]
+  },
+  "sha": "cb90621b3625",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "123969200bed": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 学习模式插件，将工作内容转为本地间隔复习循环",
+   "review": "dsh-explain 是 DeepSeek Harness（DSH）的学习模式插件，把已完成的回答或选中文本转为可编辑的解释草稿，并用本地 SQLite 数据库安排间隔复习。它通过辅助模型评估答案，用户可检查并修正模型对偏好和主题熟悉度的推断。数据存储在 $DSH_HOME 本地，但解释请求会发送给所配置的云端辅助模型，并非离线推理。安装需通过 npx 指定 DSH 版本并使用 Node.js ^24.22.3 或 >=26.13.1。",
+   "highlights": [
+    "支持将完成的回答或选中文本转为可编辑的 /explain 草稿，不自动提交",
+    "本地 SQLite 存储学习线程，提供导出备份和类型化 CLEAR 确认清除",
+    "通过 Settings 可修正、遗忘或显式设定解释偏好，优先级为显式偏好→用户修正→模型推断"
+   ],
+   "use_cases": [
+    "希望对工作中出现的概念进行间隔复习的开发者",
+    "需要检查并更正模型对自身学习偏好的记录的用户",
+    "使用 DSH Web 并希望学习数据保留在本地的环境"
+   ]
+  },
+  "sha": "123969200bed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c074f0af6be": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 SQLite 的 Agent 自动化渗透测试平台，对话驱动漏洞验证",
+   "review": "K7so 是一个 Agent 自动化渗透测试平台：输入域名后由模型抓取页面、整理接口，按勾选的能力项逐项验证，输出带请求/响应报文的漏洞清单。技术栈为 FastAPI、原生前端与 SQLite，数据存于本机 data/ 目录，运行时依赖 4 个 Python 包。平台提供多模型协同、能力台账、WAF 限速退避、审计日志等机制，README 声明仅供已授权的安全测试使用。",
+   "highlights": [
+    "支持多模型分组协同：按 P/L/M 三组组织模型，同组共享工作目录与发现，双栏可各自独立跑工具循环",
+    "提供 64 项能力清单（分 7 组，可设权重），通过台账机制要求勾选项全部验证完毕后才允许收口",
+    "内置请求限速与退避机制：同目标 0.6 秒间隔、被拦按 2→4→8 倍阶梯退避、敏感路径间隔为普通请求 4 倍，并清洗出口请求中的平台标识"
+   ],
+   "use_cases": [
+    "对已授权域名进行自动化漏洞存在性检测，生成带逐步报文的漏洞报告",
+    "双模型或分组模型协同测试，通过情报互通与漏洞去重合并结果",
+    "资产监管：解析 xlsx/docx/pdf 等文件提取域名 IP，并按月对比子域新增与消失"
+   ]
+  },
+  "sha": "9c074f0af6be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd47fd3da02a": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 Moqui 业务应用框架，XML 构件驱动，内置 Postgres 单二进制运行。",
+   "review": "MR Moqui 是 Moqui Java 框架的 Rust 重实现，用于构建业务应用：实体、服务、屏幕等构件以 XML 编写，脚本用 JavaScript。构建产物为单一二进制，携带嵌入式 Postgres，克隆、构建、运行即可得到可用系统。项目尚未发布 0.1.0，数据模型与存储布局不稳定且可能变更，官方提示仅在开发机上运行、不暴露公网。",
+   "highlights": [
+    "同一屏幕定义可渲染为网页（Vue/Quasar 或纯 HTML）、终端 UI（含 SSH）、PDF、CSV/XLSX 等多种形式",
+    "构建为单一二进制并内置嵌入式 Postgres，也可配置外部 Postgres 或 MySQL，搜索支持全文与 JSON，可选 OpenSearch",
+    "内置功能包含邮件（SMTP/IMAP/POP）、聊天与音视频通话、WebDAV/CalDAV/CardDAV/SFTP 同步、Git 托管与流水线、本地模型运行（语音识别、嵌入等），并可通过 Cargo 在组件中加入 Rust 原生代码"
+   ],
+   "use_cases": [
+    "在本地开发机上构建和运行业务应用原型，使用内置 Postgres 与管理应用",
+    "基于 moqui 组织的组件仓库（Marble ERP、IronStone BOSS/PASS 等）搭建或扩展业务套件",
+    "部署为单服务器、容器或通过共享数据库协调的集群，并可用 ACME 证书与管理实例功能运维"
+   ]
+  },
+  "sha": "fd47fd3da02a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad2c1f3b12a2": {
+  "identity": {
+   "one_liner": "只读 Meta Threads 命令行工具，含本地 SQLite FTS5 归档检索",
+   "review": "threads-cli 是 Python 编写的只读命令行工具与库，用于读取 Threads 公开主页、帖子、回复、转发与搜索，默认零登录；可选导入本地会话导出个人收藏与点赞，支持离线导入 Meta 官方数据导出包并建 SQLite FTS5 归档供中英文检索。面向人类用户与 AI Agent，提供统一机读输出信封，无任何写操作接口。",
+   "highlights": [
+    "默认零登录读取公开主页、帖子、回复、转发与搜索，无需浏览器扩展或 API Key",
+    "离线导入 Meta 官方数据导出（zip/目录/json），修复 mojibake 编码、跳过私信，并基于 SQLite FTS5 trigram+短词混合检索中英文归档",
+    "严格只读：无发帖/点赞等写操作，登录态请求强制节流与熔断，统一 {ok, data, pagination?, error?} 机读信封，非 TTY 默认 YAML"
+   ],
+   "use_cases": [
+    "备份个人 Threads 收藏与点赞，本地离线毫秒级搜索历史归档",
+    "在 Claude Code、Cursor 等 AI Agent 中以结构化 YAML/JSON 输出读取 Threads 公开内容",
+    "通过纯前端静态网页在手机上离线解析并检索 Meta 数据导出 ZIP"
+   ]
+  },
+  "sha": "ad2c1f3b12a2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9937aff39fb": {
+  "identity": {
+   "one_liner": "本地运行的 MCP 服务器与 CLI，为 AI 代理提供持久化可检索记忆",
+   "review": "MemLite MCP 是一个纯本地运行的 MCP 服务器和命令行工具，用于为 AI 代理提供持久化、可搜索的记忆。它基于 libSQL（SQLite 向量搜索）存储，用 FastEmbed 在设备上生成 ONNX 嵌入，以单个 Rust 二进制分发，支持 Homebrew 或 Cargo 安装。记忆按项目路径隔离成独立数据库，可被多个代理共享；更换嵌入模型需重建数据库。",
+   "highlights": [
+    "混合搜索：结合语义向量相似度与三字组文本索引，并支持元数据过滤",
+    "知识图谱能力：有向关系、邻居遍历、最短路径、枢纽与统计",
+    "提供 12 个 MCP 工具，可通过 CLI 直接调用；单次请求最多批量写入 100 条记忆"
+   ],
+   "use_cases": [
+    "为跨会话演进的代码库或长期调查保留代理的决策与项目约定",
+    "多个 AI 代理共享同一项目的持久化记忆库",
+    "无需 MCP 客户端时通过 CLI 直接管理和检索记忆"
+   ]
+  },
+  "sha": "e9937aff39fb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adc73392aa7d": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管邮件服务器套件，单二进制集成 SMTP/IMAP/JMAP/CalDAV/Webmail",
+   "review": "RustPost 是一个以 Rust 为核心、AGPL 许可的邮件服务器套件，将 SMTP、IMAP4rev1/rev2、JMAP、CalDAV、webmail 和 Web 管理面板集成在单个二进制中。元数据存 PostgreSQL，邮件正文可存文件系统或 S3 兼容存储。项目尚无稳定版本，垃圾过滤为初版，存储格式可能变更，README 明确提示需保留备份。",
+   "highlights": [
+    "支持入站 SMTP（STARTTLS、SPF/DKIM/DMARC 验证、DNS 黑名单）与出站邮件（DKIM 签名、MTA-STS、DANE、五天重试队列）",
+    "实现 IMAP4rev2（RFC 9051）与 IMAP4rev1，含 IDLE、MOVE、UIDPLUS、CONDSTORE/QRESYNC；提供 JMAP、CalDAV 日历共享与 free/busy",
+    "支持 ACME 自动证书、用户级邮件配额（IMAP QUOTA/JMAP Quotas）、消息追踪，元数据用 PostgreSQL，正文可存文件系统或 S3 兼容存储并可用 rustpost blobs migrate 迁移"
+   ],
+   "use_cases": [
+    "需要自托管完整邮件、日历服务的小型组织或个人服务器",
+    "需要 IMAP/JMAP/CalDAV 多协议客户端接入（Thunderbird、Apple Calendar、DAVx5）的部署场景",
+    "需要 DANE、MTA-STS、DKIM/DMARC 等邮件安全机制且希望集中管理的环境"
+   ]
+  },
+  "sha": "adc73392aa7d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6195070ac27": {
+  "identity": {
+   "one_liner": "Python CLI 工具，将站点爬取、Search Console API 与实时 URL 检查汇总为一个 Excel 审计工作簿",
+   "review": "面向 SEO 顾问、机构与受核心更新影响的内部团队，该 CLI 工具在指定流量下降日期后，生成含 15 个工作表的 .xlsx 文件，包括逐行带 Google 数据、建议、步骤和负责人的 Fix checklist。数据存储于本地 SQLite 与 CSV/JSON；URL Inspection API 每属性每日约 2000 次限额。需 Python 3.11+ 及 Search Console 只读访问权限。",
+   "highlights": [
+    "通过官方只读 API 拉取 Search Console 点击、展示与排名数据，并对页面执行实时 URL Inspection",
+    "生成 15 个工作表的 Excel 工作簿，含 Fix checklist、竞合页面、重复内容、重定向清单等",
+    "内置 verify-workbook 回读校验，不符合规则（如缺少实时检查的'未收录'行）时以退出码 1 失败"
+   ],
+   "use_cases": [
+    "Google 核心更新后分析哪些主题组的点击与排名下降",
+    "排查关键词竞合（多页面竞争同一搜索）、未收录页面与薄内容页面",
+    "需要可重复运行的脚本化审计，一个月后重跑验证修复效果"
+   ]
+  },
+  "sha": "c6195070ac27",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e71f86f51b4a": {
+  "identity": {
+   "one_liner": "自托管 PostgreSQL 17 备份验证工具：隔离恢复+SQL 检查",
+   "review": "Restivra 是一个自托管工具，用于将已有的 PostgreSQL 自定义格式转储恢复到网络隔离的临时容器中，执行只读 SQL 检查并记录可审计结果。面向小团队和代理商，采用 Go 与 React 构建，通过 Docker Compose 安装。仅支持 pg_dump 17 的 -Fc 格式；早期 MVP 限定于无人值守的本地试点，运行通过仅证明逻辑恢复与所选检查成立。",
+   "highlights": [
+    "将 custom-format 转储恢复到网络隔离的临时容器，执行只读 SQL 检查（10 秒语句超时、2 秒锁超时）并生成英文/土耳其文证据报告",
+    "支持本地文件与 S3 兼容存储读取、每日计划任务（IANA 时区）、SHA-256 指纹、归档体积/文件年龄告警及失败 webhook",
+    "基于 PostgreSQL 的任务队列，每库一个恢复 worker（advisory lock 强制），含心跳、中断任务对账与受限的自动恢复"
+   ],
+   "use_cases": [
+    "验证定时产生的 pg_dump 备份能否实际恢复并通过数据存在性/新鲜度检查",
+    " Supabase 项目的备份验证（恢复 public 与 auth schema 并预置角色与扩展）",
+    "向团队留存带报告与 CSV 导出的验证历史，用于审计与交接"
+   ]
+  },
+  "sha": "e71f86f51b4a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d867ec7d5f9b": {
+  "identity": {
+   "one_liner": "面向大学生期末复习的本地优先桌面 AI 助教应用",
+   "review": "一款面向中国大陆大学生的期末复习桌面应用，由 Electron + React 客户端、Python FastAPI Sidecar 和 SQLite/sqlite-vec 组成，支持导入课件、PDF 批注、双链笔记、真题自测与考试日程管理。无模型 Key 时可用本地搜索或生成提示词；在线 AI 与向量化功能会发送相关文本，资料原件仅存本机。提供 Windows x64 安装包及 Docker 自建服务端部署方式。",
+   "highlights": [
+    "支持导入 PDF 与 Markdown 资料，提供批注、书签、`[[` 双链引用与反向链接，资料保留历史版本并含回收站恢复",
+    "支持粘贴截图（PNG/JPG，≤10MB，本机 OCR）和从教务网页提取考试时间，适配正方 jqGrid、奥兰等表格",
+    "提供 B 站补充课程入口、真题隐藏答案自测、只读 MCP 外部查询接口，登录缓存有效期内断网可用"
+   ],
+   "use_cases": [
+    "将一门课的课件、笔记、真题集中管理，边读 PDF 边向 AI 或本地搜索提问",
+    "从截图或教务系统批量导入考试时间并查看倒计时日程",
+    "管理员通过 Docker 在阿里云自建服务端，发放邀请码供学生注册使用"
+   ]
+  },
+  "sha": "d867ec7d5f9b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

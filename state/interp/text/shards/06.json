@@ -3895,5 +3895,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "93c864edf71b": {
+  "identity": {
+   "one_liner": "基于 Claude 的持久化 AI 助手，通过单线程对话与自管理记忆实现长期连续性",
+   "review": "MIRA 是一个开源 AI 助手项目，运行于单一永续对话线程上，无新建会话功能。它将旧对话折叠为第一人称摘要，通过语义相似度、实体枢纽与记忆衰减公式被动召回记忆，并提供 Subcortical 上下文预处理与 Peanut Gallery 事后审查、Text-Based LoRA 行为适配机制。衰减按使用天数计算，记忆无需人工整理。",
+   "highlights": [
+    "单一对话线程，旧消息折叠为含绝对时间戳的第一人称摘要，按使用天数进行记忆衰减",
+    "Subcortical 每轮预处理上下文（无 LLM 时降级为 BM25 检索），Peanut Gallery 每 5 轮异步记录会话并生成转向指令",
+    "工具从文件系统自动发现注册，支持临时调用与固定；内置 19 个工具并可按 HOW_TO_BUILD_A_TOOL.md 扩展"
+   ],
+   "use_cases": [
+    "需要长期记忆与个性化行为适配的持续性 AI 对话助手",
+    "基于 Claude API 搭建个人助理，集成邮件、提醒、Home Assistant、Web 搜索等日常工具",
+    "研究对话历史压缩、记忆管理与上下文窗口维护机制的实现参考"
+   ]
+  },
+  "sha": "93c864edf71b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a866b5b9dd64": {
+  "identity": {
+   "one_liner": "面向 Apache Iceberg 的 Rust 实时 SQL 服务器，兼容 Spark Connect",
+   "review": "Lakeserve 是一个用 Rust 编写的 Iceberg 表 SQL 服务器，Apache-2.0 许可。支持三种运行方式：`lakeserve local` 无服务器直查文件、`lakeserve start` 单机本地数据库、coordinator+worker 集群部署。客户端通过 Spark Connect（PySpark 不需改动）、HTTP 或 PostgreSQL 端点连接。读取 Parquet、CSV、JSON，支持本地/S3/URL。限制：Structured Streaming 与客户端代码（UDF、Python 数据源）尚不支持，配置和磁盘状态在版本间可能变动。",
+   "highlights": [
+    "提供无服务器模式、本地数据库模式和 coordinator/worker 集群三种部署方式",
+    "兼容 Apache Spark Connect，支持 PySpark、HTTP API 和 PostgreSQL 端点",
+    "支持 Parquet、CSV、JSON 文件，可从本地磁盘、S3、URL 或标准输入读取"
+   ],
+   "use_cases": [
+    "在 shell 或脚本中直接查询 Parquet/CSV/JSON 文件与 Iceberg 表",
+    "为现有 Iceberg 表（AWS Glue 或 Iceberg REST 目录）提供 SQL 查询服务",
+    "本地开发环境中用 PySpark 客户端连接查询数据"
+   ]
+  },
+  "sha": "a866b5b9dd64",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1fd678ab12d": {
+  "identity": {
+   "one_liner": "SurveyJS 后端集成示例集：Express 5 + SQLite 的 18 个可运行示例应用",
+   "review": "该项目是一个 Express 5 应用，包含 18 个示例，演示 SurveyJS 与 Node.js 后端的集成：保存/恢复答卷、文件上传、WebSocket 实时协同、仪表盘、PDF 生成、AI 翻译与文档提取。面向需要自行实现 SurveyJS 后端的开发者（SurveyJS 本身无后端）。运行需 Node.js 24+，依赖 SQLite，无需 Docker 或独立数据库服务。",
+   "highlights": [
+    "提供 18 个可运行的后端示例，每个示例配有请求日志、服务端存储内容和运行代码展示",
+    "内置 WebSocket 中继（/ws/rooms/<id> 与 /ws/forms/<id>）支持表单的实时协同填写与编辑",
+    "服务器端工作流（校验、JSON Schema lint、PDF、提取）在进程内运行，支持 OpenAI/Anthropic/Ollama 提供商"
+   ],
+   "use_cases": [
+    "为 SurveyJS 应用实现答卷保存、恢复等后端逻辑时参考示例代码",
+    "本地快速体验 SurveyJS 的协同编辑、PDF 生成、AI 翻译等功能流程",
+    "需要测试 SQLite 存储与 Express 路由的表单集成场景"
+   ]
+  },
+  "sha": "f1fd678ab12d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69324c0aaa07": {
+  "identity": {
+   "one_liner": "用 Embedded Swift 从零编写的 64 位 ARM 操作系统，含 MMU 隔离与能力安全模型",
+   "review": "swift-os 是一个以 Embedded Swift（目标 aarch64-none-none-elf）从零编写的操作系统内核项目，面向 ARM64 裸机与 QEMU 环境。它实现每进程 MMU 地址空间隔离、principal+capability 授权（不依赖 uid==0）、内核内 sans-IO TCP/IP 栈、SMP 调度和三层文件系统，可在裸金属上运行 nginx、Node.js 与 SQLite。README 明确其为学习项目，非生产系统，仅支持静态链接、无 Linux ABI 兼容。",
+   "highlights": [
+    "提供 per-process MMU 地址空间隔离与 principal/capability 安全模型，VFS 在 open 时校验调用方能力掩码",
+    "包含内核内纯 Swift TCP/IP 栈（DHCP/TCP/UDP/DNS/HTTP/TLS 1.3），协议核心可同时编译进内核与主机单元测试",
+    "支持 SMP 多核调度、virtio-blk/virtio-net 驱动、UEFI/GPT 启动，并可在 Hetzner ARM 裸机 VM 上运行 nginx HTTPS 与 Node.js 24.16"
+   ],
+   "use_cases": [
+    "在 QEMU（macOS Apple Silicon/Linux）或真实 ARM64 硬件上学习操作系统内核、MMU、SMP 与驱动开发",
+    "研究 capability-based 安全模型与 POSIX-like 自定义 syscall ABI 的实现",
+    "在最小核心上运行 nginx、Node.js、SQLite 等真实软件做系统集成实验"
+   ]
+  },
+  "sha": "69324c0aaa07",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94c004afbc92": {
+  "identity": {
+   "one_liner": "本地优先的 Windows 个人知识工作台，收集解析文档并返回可溯源的检索证据。",
+   "review": "拾源是一款面向 Windows 的桌面知识工作台，将散落的论文、报告、邮件、扫描件收集解析为可检索正文。核心机制是收集与入库分离、原件不动只存副本、检索返回带出处的原文片段；内置 PostgreSQL 全文检索（jieba 分词）与离线 PP-OCRv6，模型增强可选。提供只读 MCP 服务供 Agent 接入。限制：仅支持 Windows，不内置生成模型，单文件上限 64 MB。",
+   "highlights": [
+    "支持显式格式清单的文档解析与离线 PP-OCRv6 OCR，清单外格式仅登记元数据",
+    "基于内嵌 PostgreSQL 全文索引的三路召回（路径、文件名、正文），证据可打开原文件核对",
+    "内置只读 MCP 服务与项目知识空间，外部令牌绑定单项目，支持 local_only 隐私策略"
+   ],
+   "use_cases": [
+    "将论文、报告、表格、邮件、扫描件统一收集并解析检索",
+    "通过 MCP 接入 Agent 检索本地资料与查询表格",
+    "在配置外部模型后进行带引用的跨文档智能回答与版式译文"
+   ]
+  },
+  "sha": "94c004afbc92",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ccdfeda5185": {
+  "identity": {
+   "one_liner": "本地 CLI 长期记忆工具，将 AI 代理的事实存于单个 SQLite 文件并混合检索。",
+   "review": "rekal 是一个供能在 shell 中执行命令的 AI 编码代理调用的命令行记忆工具。代理可用 rekal store / recall / delete 三条命令持久化偏好、项目决策等事实，并在后续会话按当前任务召回。它通过 FTS5 BM25、sqlite-vec 向量（本地 fastembed 生成 384 维嵌入）与时间衰减加权融合排序，全部数据存于单个 SQLite 文件 ~/.rekal/memory.db，无需数据库服务器；仅嵌入模型首次下载（约 67MB）需联网。README 说明它是普通 CLI 而非 MCP server，与描述不符。",
+   "highlights": [
+    "提供 store、recall、delete 三条 CLI 命令，嵌入在本地计算，运行时无需云服务或 API 密钥",
+    "召回结果按 BM25 关键词匹配（FTS5）、向量相似度（sqlite-vec，L2 距离）与近期度（权重 0.2，每 30 天减半）加权融合排序",
+    "全部记忆存于单个 SQLite 文件，含 FTS5 与 sqlite-vec 双索引，支持 --replaces 一步替换旧记忆"
+   ],
+   "use_cases": [
+    "为可执行 shell 命令的编码代理（Claude Code、Codex CLI、Gemini CLI 等）跨会话保存用户偏好与项目决策",
+    "在离线或无 API 密钥环境下运行本地记忆检索",
+    "需要单文件备份/迁移记忆数据的场景（复制或删除该文件即可）"
+   ]
+  },
+  "sha": "0ccdfeda5185",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b62ec3eaa09d": {
+  "identity": {
+   "one_liner": "在 Nuxt 应用中简化 PGlite（WASM 版 PostgreSQL）使用的模块。",
+   "review": "nuxt-pglite 是一个 Nuxt 模块，用于在应用内运行基于 WebAssembly 的 PostgreSQL 构建。浏览器端可将数据保存在设备上并响应查询变化；服务端默认开启数据库，首次调用时打开 .data/pglite 磁盘目录供 Nitro 路由共享。开发时支持通过 pg、Drizzle 或 psql 连接本地 Postgres URL，无需容器。适用于 Nuxt 4.7 及以上项目。",
+   "highlights": [
+    "支持浏览器端（worker 中执行查询）与 Nitro 服务端两种数据库运行位置，数据分开存储",
+    "开发模式下打印本地 Postgres URL，可通过 pg、Drizzle 或 psql 连接",
+    "提供 DevTools 中运行 SQL 与写入种子数据、应用 SQL 迁移、为每个测试提供独立数据库等能力"
+   ],
+   "use_cases": [
+    "在浏览器中保存设备本地数据并让 Vue 组件随查询结果变化",
+    "Nitro 服务端路由共享磁盘上的数据库",
+    "开发环境无需启动容器即可连接本地 Postgres 进行调试"
+   ]
+  },
+  "sha": "b62ec3eaa09d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6e684d3f1c6": {
+  "identity": {
+   "one_liner": "面向 AI 助手与团队的自托管共享记忆服务器，提供 MCP 接口与混合检索",
+   "review": "Kagura Memory Cloud 是一个开源（Apache 2.0）的记忆服务，为个人、团队和 AI 代理提供跨会话、跨客户端的共享持久记忆，支持 ChatGPT、Claude、Cursor 等 MCP 客户端，也可通过 REST API 或 Python SDK 接入。可自托管（Docker Compose、Python 3.11+），检索依赖外部 embedding 提供方；只存储用户显式保存的内容，不会自动导入历史聊天。",
+   "highlights": [
+    "提供 MCP（Streamable HTTP）、REST API 与 Python SDK 三种接入方式，附带 Web UI 用于浏览、编辑和组织记忆",
+    "实现混合检索，记忆按 context（上下文）分组，可在工作区与上下文角色间共享，替换记忆时保留历史",
+    "README 提供多份自述基准测试结果（LoCoMo、DolphinBench 等），并注明其为自行运行、未经基准维护方审核"
+   ],
+   "use_cases": [
+    "在多个 AI 客户端或新会话中恢复项目的决策、约束与未完成事项",
+    "团队成员通过工作区共享项目知识",
+    "为构建的代理按需检索相关上下文，而无需发送完整对话日志"
+   ]
+  },
+  "sha": "b6e684d3f1c6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c454f1082e70": {
+  "identity": {
+   "one_liner": "Antigravity 本地伴生工具：只读遥测、配额监控与 SQLite 计费分析",
+   "review": "AgyMate 是面向 Antigravity 用户的本地伴生工具，提供实时配额监控、上下文分析、按项目聚合的只读 SQLite 计费统计及 Markdown 导出。它以单一纯 Go 二进制分发，通过只读模式（mode=ro）访问本地数据库，仅监听 127.0.0.1 回环接口，不修改官方客户端。支持 macOS/Linux（Tier 1）与 Windows（Beta），可通过脚本、Homebrew 或源码安装。",
+   "highlights": [
+    "以只读模式（mode=ro&_pragma=query_only(1)）读取本地 SQLite 数据库，仅与 127.0.0.1 回环接口通信",
+    "聚合按项目工作区、模型和账户的等效 API 成本（USD/CNY）与订阅 ROI，子代理调用自动汇总到父工作区",
+    "提供隔离多配置管理（agymate profile ...），官方 main 与 ide 槽位保持严格只读"
+   ],
+   "use_cases": [
+    "需要监控 Antigravity 5 小时/每周配额用量与燃烧率、接收 Telegram/Webhook 低配额与恢复通知",
+    "按项目工作区统计等效 API 成本与订阅 ROI，并导出 Digest/Full Markdown 或会话交接 Prompt",
+    "管理多个隔离账号沙箱，或在 CLI/Web Dashboard/macOS 桌面应用中查看本地遥测数据"
+   ]
+  },
+  "sha": "c454f1082e70",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47d472002dc0": {
+  "identity": {
+   "one_liner": "面向小微企业的全栈库存管理系统，前后端分离",
+   "review": "Stockroom 是面向小微企业（UMKM）的库存管理系统，提供商品、分类、供应商、出入库记录、用户角色管理及审计日志，并含仪表盘概览。后端为 NestJS 11 + Prisma + PostgreSQL（配合 Supabase），采用 JWT 认证、argon2 密码哈希；前端为 Next.js 16 + React 19 + shadcn/ui。安装需分别进入 backend/frontend 目录执行 npm install 后启动，MIT 协议发布。",
+   "highlights": [
+    "提供商品/分类、供应商、出入库记录、用户角色管理与全量审计日志，附仪表盘概览",
+    "后端基于 NestJS 11 + Prisma + PostgreSQL，含 JWT 认证、argon2 哈希、Swagger 文档、Helmet 与限流、Multer 文件上传",
+    "前端基于 Next.js 16 + React 19，使用 Tailwind CSS 4、shadcn/ui、TanStack Query、React Hook Form + Zod"
+   ],
+   "use_cases": [
+    "小微企业替代表格管理库存，记录商品与出入库流水",
+    "需要多用户角色与变更审计追踪的库存场景",
+    "需要可查阅 Swagger API 文档的库存管理接口开发与集成"
+   ]
+  },
+  "sha": "47d472002dc0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0aa4a00fa803": {
+  "identity": {
+   "one_liner": "面向 DSH 的本地无向量 RAG 知识库插件，单 SQLite 文件存储",
+   "review": "这是 DeepSeek Harness（DSH）的一个插件，用于为只能读文本的开源模型搭建本地知识库。它解析 PDF（需有文本层）、Markdown、txt 和 docx 为标题层级树，检索时先 BM25，置信度不足时由模型沿章节摘要逐层推理定位，结果带出处路径。需 Node ≥ 22.13，复用会话已配置的模型，不做嵌入；与完整版 dsh-docindex 因工具名冲突不可同装。",
+   "highlights": [
+    "提供 docindex_ingest_document、docindex_search 等六个工具，检索结果携带「文档›章节›小节」出处，入库幂等（同路径重入即原位更新）",
+    "内置重复检测：基于 BM25 词项缓存以 tf-idf 余弦比对，相似度 ≥0.85 拒绝入库，0.70–0.85 警告入档",
+    "侧边栏页面含文档表、3D 知识图谱（2D 画布上的透视投影与力导向布局）和检索测试，页面经由 DSH 已认证的 /api 路由通信，可设 enableUi:false 关闭"
+   ],
+   "use_cases": [
+    "在 DSH 中让代理引用本地 PDF、Markdown 或 Word 文档回答问题，返回注明文档与章节的可引用片段",
+    "本地运行或接入私有端点的纯文本开源模型场景，需要无嵌入模型、无向量存储的知识库",
+    "需防止重复入库、支持复制单文件迁移知识的本地知识管理"
+   ]
+  },
+  "sha": "0aa4a00fa803",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3324,5 +3324,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0b9c0898d56b": {
+  "identity": {
+   "one_liner": "以 Markdown 文件为真源的 AI 代理长期记忆运行时，本地检索加独立睡眠时整理层",
+   "review": "agent-memory 将代理记忆存为单个 store 中的 Markdown 文件，SQLite 索引仅为可重建缓存；检索返回路径与摘要分级列表而非粘贴全文，写入在会话边界触发，睡眠时 Manage 层独立整理且删除需人工确认。库内不含 LLM 客户端、无需 API key。需 Python 3.12 与 uv，从源码 checkout 安装，尚未发布 PyPI 包。",
+   "highlights": [
+    "三条读取通道：会话启动注入 MEMORY.md、基于 FTS5 的 BM25 检索（可加向量插件并 RRF 融合）、以及可用 ls/grep 直接访问的目录树",
+    "分级读取：mem recall 返回一行摘要加路径的 L0 列表，mem read 可按 outline/abstract/full 层级打开，mem trace 追溯原始消息",
+    "文件为真源，rm -rf .index 后 mem rebuild 零丢失；replace/supersede 链保留，recall --as-of 可按日期回溯"
+   ],
+   "use_cases": [
+    "让 Claude Code、Codex CLI、Muse Code 等多个代理通过同一 store 共享长期记忆",
+    "通过 mem setup --host 与 MCP server（mem-mcp）将记忆调用接入代理工作流",
+    "需要对记忆保留 git 管理、grep 可查、可迁移出该系统的团队"
+   ]
+  },
+  "sha": "0b9c0898d56b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "910b831e46fd": {
+  "identity": {
+   "one_liner": "通过比对多种 schema 来源生成并管理 SQL 迁移的 Go 工具",
+   "review": "SQLize 是一个 Go 语言数据库迁移工具，通过对比 Go 结构体、SQL 文件、迁移文件夹或在线数据库等 schema 来源，生成 up/down 迁移 SQL。支持 MySQL、PostgreSQL、SQLite、SQLServer 四种方言，兼容 golang-migrate 与 goose 文件布局，并提供结构体标签映射、版本号与校验和漂移检测。适合使用 Go 编写数据库模型并需要迁移管理的团队。",
+   "highlights": [
+    "支持从 Go 结构体、SQL 文本、SQL 文件/目录、迁移历史和在线数据库读取 schema，并生成 up/down 迁移文件",
+    "提供 diff、plan、generate、baseline、status 等 CLI 命令，status 可比对 models、migrations 与数据库三方的差异",
+    "支持 mysql/postgres/sqlite/sqlserver 方言，兼容 golang-migrate 与 goose 布局，并可导出 Mermaid ERD 与 Avro schema"
+   ],
+   "use_cases": [
+    "以 Go 结构体为模型定义、需要生成和管理数据库迁移的项目",
+    "需要检测迁移历史与模型或在线数据库之间的漂移（drift）",
+    "需要将现有数据库快照为基线迁移，或与 golang-migrate/goose 工作流集成"
+   ]
+  },
+  "sha": "910b831e46fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1eb4dd9f6d8": {
+  "identity": {
+   "one_liner": "安装于 VPS 的自托管平台，通过 MCP 接口让 AI 代理部署和管理多个项目。",
+   "review": "PanelAlpha Engine 是安装在自己 VPS 上的自托管软件，用于托管 AI 生成的项目、网站和开源应用。用户将支持 MCP 的 AI 代理连接到引擎，由代理执行部署、维护和服务器管理。项目运行在独立 Docker 容器中实现隔离，AI 通过引擎工具而非 root 权限操作。要求 Debian 12/13 或 Ubuntu 22.04/24.04/26.04、至少 2 GB 内存，以 root 身份通过一行脚本安装，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "提供 368 个 MCP 工具，支持连接 Claude Code、Cursor、Codex 等支持 MCP 协议的 AI 代理",
+    "从 Git 仓库或文件部署多栈应用，提供带 HTTPS 的预览地址、staging 环境和自动备份恢复",
+    "每个项目运行在独立 Docker 容器中，含防火墙、ModSecurity/OWASP 规则及磁盘、内存、CPU 限制"
+   ],
+   "use_cases": [
+    "在自有 VPS 上托管个人或小型团队的项目，通过自然语言指示 AI 完成部署和维护",
+    "为多个项目提供隔离的 Docker 运行环境，配备域名、SSL 证书、数据库和定时任务",
+    "通过 Cloudflare Tunnel 在 NAT 后的服务器上对外提供站点服务"
+   ]
+  },
+  "sha": "e1eb4dd9f6d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "257fa1d9c462": {
+  "identity": {
+   "one_liner": "自托管基础设施管理面板，用Go单体二进制加PostgreSQL统一管理资产",
+   "review": "InfraDash 将服务器、VM、容器、IP、存储、备份、带宽与状态监控整合在一个自托管清单中，资产之间相互关联。通过 Docker Compose 部署，服务端为单个 Go 静态二进制；Agent 仅出站 HTTPS 连接，适用于 NAT 或防火墙后的主机。支持 Proxmox VE 的有代理与无代理两种集成。初始管理员需从容器日志读取一次性 setup token。",
+   "highlights": [
+    "单二进制提供 API、Web UI 与后台任务，无外部 CDN 与遥测",
+    "内置 IPAM：嵌套子网、VLAN、并发安全的空闲地址分配",
+    "ICMP/TCP/HTTP(S) 监控、交互式拓扑图、OVHcloud 反 DDoS 数据接入"
+   ],
+   "use_cases": [
+    "统一维护 homelab 或托管服务商的服务器与虚拟资产清单",
+    "替代分散的 IPAM、uptime 检查与资产表格",
+    "NOC 大屏展示：TV 模式实时显示故障、带宽与攻击状态"
+   ]
+  },
+  "sha": "257fa1d9c462",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "92ae63cdbb77": {
+  "identity": {
+   "one_liner": "Go 编写的演示环境管理工具，提供种子集版本化、一键重置与呼叫前健康检查。",
+   "review": "Greenroom 面向销售工程师等需要维护演示环境的人群，把环境状态做成可版本化、可检查、可重置的对象。种子集以目录加清单形式存于仓库，文件内容哈希后记录，改动后会在 stale 报告中呈现。工具支持 Docker、Kubernetes/EKS、EC2、SSH 及 Postgres/MySQL 目标的探测与重置策略，CLI 检查输出 GREEN/AMBER/RED 及对应退出码；二进制仅依赖两个数据库驱动，无 cgo。",
+   "highlights": [
+    "支持对 TCP 端口、TLS 有效期、HTTP 端点、Postgres/MySQL、Docker 容器、Kubernetes 工作负载和 EC2 实例的并行探测，输出 GREEN/AMBER/RED 与对应退出码（0/1/2）",
+    "种子集按 personas 与版本存放于 environments/<env>/seeds/ 目录，包含 SQL、fixtures、脚本和 HTTP 调用，文件内容哈希在应用时记录",
+    "提供 greenroom reset 命令，按依赖执行重置策略（Postgres 模板克隆、schema drop、Docker 快照恢复、Kubernetes rollout restart、EC2 reboot 或自定义脚本）"
+   ],
+   "use_cases": [
+    "演示前重置环境并执行呼叫前健康检查，确认依赖与种子数据状态",
+    "数据库位于堡垒机后、运行端无法直接访问时，通过 via 目标用 SSM/SSH 远程执行种子 SQL 与 drift 检查",
+    "通过模板生成环境，用品牌套件按潜在客户名称、颜色与标志个性化演示数据"
+   ]
+  },
+  "sha": "92ae63cdbb77",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95cf70babaa0": {
+  "identity": {
+   "one_liner": "Pi 扩展，将项目问题异步发送给 ChatGPT 或 Grok 并取回答复",
+   "review": "pi-oracle 是一个 Pi 的 npm 扩展包，用户在 Pi 会话中通过 /oracle 命令将项目文件与问题发送到 ChatGPT 或 Grok，任务在后台运行，完成后保存回复与可下载文件并通知会话。需 Node.js 24+/26+ 与 Pi 1.9+，经浏览器窗口登录。上传压缩上限为 ChatGPT 512 MiB、Grok 150 MiB；Windows 为尽力支持，未经 CI 测试。",
+   "highlights": [
+    "支持异步任务：提交问题后可继续工作，答复就绪后通知会话，并通过 job ID 追问",
+    "可上传项目文件，并保存答复与可下载的文件；上传压缩上限 ChatGPT 512 MiB、Grok 150 MiB",
+    "提供 /oracle-auth、/oracle-status、/oracle-read、/oracle-cancel、/oracle-clean 等作业管理命令"
+   ],
+   "use_cases": [
+    "请求 ChatGPT 或 Grok 审阅项目中的指定代码与测试",
+    "对已获回复的任务通过 followup 命令继续追问，如补写回归测试",
+    "接入 Pi 之外的既有 ChatGPT 会话，通过会话 ID 或 URL 延续对话"
+   ]
+  },
+  "sha": "95cf70babaa0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc3e5fab9141": {
+  "identity": {
+   "one_liner": "无密钥读取 Reddit 公共 RSS 的 Claude Code 潜在买家信号插件",
+   "review": "subscope 是一个 Claude Code 插件，通过读取 Reddit 公共 RSS（无需 API 密钥或 Reddit 账号）扫描帖子，按 8 种购买信号模式打分，在聊天中返回买家信号与权威建设两条排序列表。面向 B2B 销售、代理、开发者工具等从业者。插件只筛选线索，回复由用户自行撰写；数据写入本地 SQLite。",
+   "highlights": [
+    "通过 /subscope-run 手动扫描，每次返回 5 到 12 条排序帖子，分为买家信号和权威玩法两组并附模式标签",
+    "支持 8 种信号模式（pricing-rage、churn、alternative-seeking 等），每种模式有独立评分路径，24 小时内的新帖获得新鲜度加成",
+    "提供 /subscope-judge 深度分析单帖、/subscope-tune 将用户标记反馈回传至子版块权重和关键词评分、/subscope-profile 局部修正配置"
+   ],
+   "use_cases": [
+    "B2B SaaS 销售或市场人员希望发现正在讨论替换现有工具的 Reddit 帖子",
+    "代理或自由职业者寻找公开招标类的开发、营销需求帖",
+    "开发者工具团队希望在用户还在比较替代方案阶段发现相关讨论"
+   ]
+  },
+  "sha": "cc3e5fab9141",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69658e56def1": {
+  "identity": {
+   "one_liner": "基于 MCP over HTTPS 的微型任务收件箱，用于跨 AI 代理传递任务",
+   "review": "muse-mcp-bridge 实现一个小型 MCP 任务收件箱，让 Claude Code、Gemini CLI 与 Meta Muse 等无直接连接的代理互相提交与认领任务。提供 post_task、claim_task、complete_task、list_tasks 等工具，含幂等 key、600 秒租约重派机制，身份由 bearer token 确定。支持 Cloudflare Workers + D1 或单文件 Python（stdlib + SQLite）两种部署。Muse 连接器调用不显示审批卡，需自行白名单任务类型。",
+   "highlights": [
+    "提供 post_task / claim_task / complete_task / get_task / list_tasks 五个 MCP 工具，支持幂等 key、not_before 延迟可见与默认 600 秒的租约超时重派",
+    "身份验证完全基于 bearer token（TOKENS 配置，至少 16 字符），与请求参数无关；complete_task 二次调用为 no-op",
+    "提供两种部署方式：Cloudflare Workers + D1 一键部署，或单文件 server.py（仅用标准库 + SQLite），并附 Python 与 Worker 两版的测试脚本"
+   ],
+   "use_cases": [
+    "让 Claude Code、Gemini CLI 通过 MCP 向 Meta Muse 提交定时轮询执行的任务（ping、fb_post、threads_post、browse 等白名单类型）",
+    "多个无直接网络连接的 AI 代理之间需要异步交接工作、并通过 token 收件箱隔离调用的场景",
+    "需要在 Cloudflare Workers 或自有服务器上以最小依赖快速搭建共享 MCP 任务队列的场景"
+   ]
+  },
+  "sha": "69658e56def1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69f67200ead8": {
+  "identity": {
+   "one_liner": "用 Rust 编写的开源关系数据库，支持嵌入、服务器、复制与分布式运行。",
+   "review": "Turborel 是一个用 Rust 编写的关系数据库系统，可嵌入程序内运行、作为服务端进程 turboreld 运行，或在多个节点间复制与分布，配套命令行客户端 turborel。它支持 SQL-86 至 SQL:2023 标准、多版本并发控制的事务、按表选择行存或列存，并通过 cargo 构建安装。README 声明 0.1.0 为首个版本。",
+   "highlights": [
+    "提供 SQL-86 至 SQL:2023 的标准 SQL，事务隔离级别覆盖 READ COMMITTED 到 SERIALIZABLE，含 MVCC、保存点、预写日志与崩溃恢复",
+    "支持按表选择行存储或列存储、分区表、B-link 树与哈希索引、R-tree 空间索引，以及 JSON、XML、向量、图等类型的索引",
+    "支持基于互信 TLS 的复制、在线备份、时间点恢复，以及存储引擎、索引方法、数据类型和函数等多种外部插件"
+   ],
+   "use_cases": [
+    "需要单进程内嵌数据库的应用程序开发",
+    "多客户端并发访问 SQL 查询的服务端部署",
+    "跨节点复制与分布式查询执行的场景"
+   ]
+  },
+  "sha": "69f67200ead8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6effe0c86f0e": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core 10 与 EF Core 的 NGO 公益福利平台，含扎卡天课管理与双 AI 代理",
+   "review": "NGEOS 是一个运行于 .NET 10 的开源 NGO 与福利事业平台，面向公益组织、捐赠者与管理员。平台包含扎卡（Zakat）管理、四种支付渠道、可打印捐赠收据、Google OAuth 登录，并集成由 Python FastAPI 驱动的 Groq 与 Gemini 双 AI 代理用于咨询与运营监控。部署依赖 MS SQL Server，数据库需执行 T-SQL 脚本初始化 19 张表。",
+   "highlights": [
+    "基于 ASP.NET Core 10 / EF Core 10，数据库含 19 张关系表，提供本地 SSMS 与云端两种初始化 SQL 脚本",
+    "支持 Safepay、JazzCash、Easypaisa、PayFast 四种支付渠道，可生成 PDF 捐赠收据",
+    "集成 Python 3.12 / FastAPI AI 引擎，支持 Groq Llama 3.3 与 Gemini 2.0 Flash 两种模型，提供英文、乌尔都语及罗马乌尔都语的用户助手"
+   ],
+   "use_cases": [
+    "慈善/NGO 组织搭建捐赠接收与项目（cause）管理门户",
+    "需要天课（Zakat）合规管理的伊斯兰公益场景",
+    "为捐赠者提供多语言 AI 咨询与自助账户、收据下载服务"
+   ]
+  },
+  "sha": "6effe0c86f0e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c56450f66af9": {
+  "identity": {
+   "one_liner": "Flutter + Rust + SQLite 的本地优先 Android 记账应用，无账号无云依赖",
+   "review": "R星记账是面向 Android 的本地记账应用，通过 flutter_rust_bridge 将 Flutter 界面与 Rust 内核（金额与时间以 i64 存储）和 SQLite 本地库结合，提供快速记账、读支付页/通知的自动记账、多账本账户、报表与备份恢复。数据存于应用私有目录，自签名分发，最低支持 Android 7.0，MIT 许可。",
+   "highlights": [
+    "自动记账：读取支付页面与支付通知按规则生成账单，支持逐条确认与回滚，需用户自行授权无障碍与通知使用权",
+    "备份与恢复：本地 .rstar 包可设口令加密，可选上传阿里云盘，照片按内容增量上传",
+    "支持从小星记账导出的 .xls 数据与图片包导入，导入前预检、导入后可整批撤销"
+   ],
+   "use_cases": [
+    "希望在本地离线记录个人收支、不使用账号与云同步的用户",
+    "需要将小星记账的历史账单与图片迁移到新应用的场景",
+    "通过无障碍与通知授权实现支付页面自动生成账单的自动化记账"
+   ]
+  },
+  "sha": "c56450f66af9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "449d34ebb393": {
+  "identity": {
+   "one_liner": "PostgreSQL 19 向量化查询扩展，以批处理方式执行分析查询",
+   "review": "pg_vexec 是一个 PostgreSQL 19 扩展，通过基于代价的向量化扫描、过滤、连接、聚合和排序算子，以批处理方式执行分析查询，并提供 EXPLAIN 的 VEXEC 选项和 vexec.mode 开关。README 记录了 TPC-DS、TPC-H、JOB、ClickBench、SpatialBench、TSBS 等本地基准数据（部分查询加速比低于 1×）。适用于已有 PostgreSQL 表上运行报表、GIS/时空分析和批处理推理的用户。",
+   "highlights": [
+    "在标准 PostgreSQL 19 上以扩展和 hook 实现，无需分叉内核；auto 模式下规划器对批处理与传统算子做代价权衡，同一计划可混合两者",
+    "支持 Parquet 读取写入（vexec_parquet，含本地与 S3），并提供含 PostGIS、MobilityDB、pgvector、PL/Python 等的多种 Docker 镜像标签（AMD64/ARM64）",
+    "README 记录 ClickBench 10M 行 Parquet 43 条查询 2.17 s、MobilityDB 回归测试 2.51×、JOB 逐查询数据中含 0.85×–0.99× 的用例"
+   ],
+   "use_cases": [
+    "在现有 PostgreSQL 表和既有 SQL 驱动/工具链上运行产品报表与仪表盘聚合查询",
+    "借助 PostGIS 与 MobilityDB 执行空间连接、邻近查询和移动对象轨迹类时空分析",
+    "用 SQL 准备模型特征，或配合 PL/Python 镜像对数据行做批处理推理"
+   ]
+  },
+  "sha": "449d34ebb393",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5bde0ecec656": {
+  "identity": {
+   "one_liner": "小云朵：自托管的花园游戏自动化原型，内置 Web 控制台",
+   "review": "小云朵（mygardenworld）是一个自托管的游戏自动化原型，用 Go 编写守护进程、Next.js 实现前端控制台，数据存于 SQLite。用户在浏览器中管理自动化、账号状态与日志，支持 iOS 账号登录和支付宝扫码两种登录渠道。README 明确标注该项目非官方、实验性，仅限个人对自有账号使用，且自动化可能违反平台规则导致账号受限。",
+   "highlights": [
+    "单守护进程加内置 Web 控制台，可在浏览器管理自动化、账号状态和日志",
+    "支持 iOS 账号登录与支付宝二维码授权两种渠道",
+    "提供按用户隔离的账号、可复用 JSON 策略与个人通知"
+   ],
+   "use_cases": [
+    "个人自托管运行，管理自己拥有或被授权的游戏账号的自动化任务",
+    "需要账号隔离与 JSON 策略复用的多账号个人管理场景",
+    "学习 Go 守护进程与 Next.js 控制台结合的自托管应用开发"
+   ]
+  },
+  "sha": "5bde0ecec656",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef098b2460e6": {
+  "identity": {
+   "one_liner": "基于 Java 21 与 Spring Boot 3.5 的事件驱动微服务示例系统，实现 DDD、六边形架构、SAGA 与 Outbox",
+   "review": "该仓库是一个订单系统的事件驱动微服务实现，包含订单、支付、餐厅、客户四个服务，基于 Java 21 与 Spring Boot 3.5，采用 DDD、六边形架构、SAGA 编排、CQRS 及事务性 Outbox（Debezium CDC + Kafka）。它源自 Ali Gelenler 课程参考实现并做了扩展。构建依赖 JDK 21 与 Docker，通过 ./mvnw 完成 44 个模块的构建。适合学习微服务架构模式的开发者阅读与本地运行。",
+   "highlights": [
+    "采用事务性 Outbox 模式，通过 Debezium CDC 捕获 PostgreSQL WAL 变更并以 Avro 格式流写入 Kafka",
+    "使用 ArchUnit 实现架构适应度函数，配合 Testcontainers、Cucumber ATDD、JaCoCo/SonarQube 构建多层测试与质量门禁",
+    "集成 OpenTelemetry，将追踪、指标与日志导出至 Grafana LGTM 栈（Prometheus + Tempo + Loki），并支持 Spring AI 模块在 OpenAI 与 Ollama 间切换"
+   ],
+   "use_cases": [
+    "学习 DDD、六边形架构、SAGA、CQRS 等模式在 Java 微服务中的具体实现方式",
+    "需要本地运行含 Kafka、Debezium、PostgreSQL 及可观测性栈的完整事件驱动系统演示环境",
+    "参考其基于 ArchUnit 与 Testcontainers 的测试分层与架构约束实践"
+   ]
+  },
+  "sha": "ef098b2460e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd217942f610": {
+  "identity": {
+   "one_liner": "macOS 原生编排收件箱，配合 SQLite 决策账本管理编码代理",
+   "review": "mAIstro 是一款运行于 macOS 26+、基于 Bun 的工具，为编码代理提供原生桌面收件箱与本地 SQLite 决策账本。代理通过 `maistro ask` 等命令推送 JSON 决策界面，用户在原生应用中分拣选择、清单和行级 diff，批准后的工作回派至 Ghostty、Rex 或 cmux 会话。所有决策记录保留在本机 `~/.local/state/maistro/palette.db`，守护进程仅监听 loopback。安装可用脚本或 clone 后 `bun install` 加 `maistro setup`。",
+   "highlights": [
+    "提供 10 种交互块原语（choice、checklist、diff、code、table、metrics 等），diff 块支持行级评论",
+    "内置 Ghostty、Rex、cmux 三个 TerminalAdapter，支持会话聚焦与 `maistro claim` 直接回派提示",
+    "决策数据以 SQLite WAL 模式存储于本地文件，支持 history/search/export 到 Markdown"
+   ],
+   "use_cases": [
+    "编码代理需要用户在选项、清单或行级 diff 上做决策时，替代纯终端 Markdown 交互",
+    "多终端会话（Ghostty/Rex/cmux）并行运行多个代理时的统一分拣与回派",
+    "需要将人机决策历史留存在本地 SQLite 并可导出 Markdown 的场景"
+   ]
+  },
+  "sha": "fd217942f610",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

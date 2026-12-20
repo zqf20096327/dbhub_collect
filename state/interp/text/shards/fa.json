@@ -3550,5 +3550,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6fc858e6675d": {
+  "identity": {
+   "one_liner": "基于强一致键值存储的分布式 SQL 数据库，可水平扩展",
+   "review": "CockroachDB 是一个分布式 SQL 数据库，构建在事务性、强一致性的键值存储之上，支持水平扩展和 ACID 事务，提供 SQL API。它使用 PostgreSQL 线协议，可通过现有 PG 驱动或 ORM 连接。适用于构建数据密集型应用。自 2024 年 11 月 18 日起（v24.3 及之后版本）采用 CockroachDB Software License（CSL）发布，使用前需注意许可条款。",
+   "highlights": [
+    "支持强一致 ACID 事务，底层为事务性键值存储",
+    "可在磁盘、机器、机架、数据中心故障时持续运行，无需人工干预",
+    "兼容 PostgreSQL 线协议，可使用 PostgreSQL 客户端驱动和 ORM 连接"
+   ],
+   "use_cases": [
+    "需要水平扩展的数据密集型应用",
+    "需要在机器或数据中心级别容错的多节点部署",
+    "需要通过 PostgreSQL 驱动或 ORM 接入 SQL 数据库的应用开发"
+   ]
+  },
+  "sha": "6fc858e6675d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61d33fe3cefd": {
+  "identity": {
+   "one_liner": "MySQL 逻辑备份工具，含导出 mydumper 与导入 myloader，基于多线程",
+   "review": "MyDumper 是社区维护的开源 MySQL 逻辑备份工具套件，包含导出工具 mydumper 与导入工具 myloader，两者均使用多线程。导出时通过全局读锁与一致性快照保证一致性，并记录主从日志位置；支持 PCRE 过滤库表、--exec 外部命令、defaults-file 配置，以及针对字符串主键大表的元数据辅助分块规划器。适用于 MySQL 系数据库的备份与恢复。",
+   "highlights": [
+    "mydumper 导出一致备份、myloader 读取并导入备份，两者均为多线程",
+    "通过 FLUSH TABLES WITH READ LOCK 与一致性快照维护跨线程快照，记录主从日志位置",
+    "支持 PCRE 库表过滤、--exec 外部命令、--defaults-file 配置校验，以及字符串主键大表的分块规划参数调优"
+   ],
+   "use_cases": [
+    "MySQL/MariaDB 数据库的逻辑备份与恢复流程",
+    "需要记录主从日志位置的复制场景备份",
+    "含字符串主键超大表的分块导出与并行处理"
+   ]
+  },
+  "sha": "61d33fe3cefd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a508ce4f8f53": {
+  "identity": {
+   "one_liner": "Home Assistant 数据库存储分析与缩减的 HACS 集成",
+   "review": "一个 HACS 集成，用于查看 Home Assistant 数据库空间被哪些实体占用并安全缩减。它按集成、设备、类型统计各实体的状态历史与长期统计占用，基于自动化、脚本、仪表盘、YAML 等引用给出清理建议；所有清除操作先写入压缩备份并支持批量撤销，支持按实体设置保留天数，夜间任务执行保留策略并 repack 归还磁盘空间。侧边栏面板仅管理员可用；引用识别不支持动态引用。",
+   "highlights": [
+    "按实体统计状态历史与长期统计的占用，提供清理建议与操作预览",
+    "所有清除操作先写压缩备份，支持整批撤销，只补回缺失行",
+    "按实体的状态保留规则（1-7天），夜间任务执行并 repack 回收空间，长期统计不删除"
+   ],
+   "use_cases": [
+    "排查哪个传感器或集成导致数据库膨胀",
+    "清理已不存在或已禁用实体的历史数据",
+    "为高频写入的传感器单独设置保留期"
+   ]
+  },
+  "sha": "a508ce4f8f53",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "113408095c05": {
+  "identity": {
+   "one_liner": "基于 DeepExtractIDA 抽取数据运行 AI 代理的 Windows PE 二进制分析运行时",
+   "review": "DeepExtractRuntime 是一个 AI 代理运行时，读取 DeepExtractIDA（IDA Pro 9.x + Hex-Rays）生成的 SQLite 数据库、反编译 C++ 文件和 JSON 元数据，通过斜杠命令、子代理、技能脚本与生命周期钩子将其转化为可查询的分析环境。提供 /triage、/explain、/audit 等命令，采用工作区交接和渐进式上下文注入控制负载。依赖 DeepExtractIDA 抽取时传入 -EnableAI 写入引导文件，支持 Claude Code、Cursor、Codex 等宿主。",
+   "highlights": [
+    "提供斜杠命令、专用子代理、技能脚本和生命周期钩子，直接以 Python 脚本结构化查询抽取数据库",
+    "支持 Claude Code、Cursor、Codex、oh-my-pi 及任何支持 AGENTS.md/CLAUDE.md 的 AI 编码环境",
+    "提供基于 YAML 配置的无头批量执行管线（Pipeline）和带迭代上限的 Grind Loop 批处理机制"
+   ],
+   "use_cases": [
+    "对 DeepExtractIDA 抽取出的 PE 模块做函数分类、入口发现与攻击面梳理（/triage）",
+    "查询单个函数的目的、参数、调用 API、交叉引用等信息（/explain、/audit）",
+    "对多个模块批量运行分诊、安全扫描、类型重建等无交互分析步骤（/pipeline）"
+   ]
+  },
+  "sha": "113408095c05",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21e8df9fedda": {
+  "identity": {
+   "one_liner": "Rust 嵌入式 NoSQL 文档数据库，以集合存储文档并支持 ACID 事务",
+   "review": "Nitrite 是面向 Rust 的进程内嵌入式文档数据库，数据以 JSON 风格文档存入集合，无需独立服务器。它提供链式过滤查询、唯一/非唯一索引、完整 ACID 事务，并可通过 crate 生态扩展 Fjall 持久化存储、R-tree 空间索引和基于 Tantivy 的全文检索。适合在 Rust 应用内嵌数据管理的开发者；日志经由 log 门面由宿主应用选择后端。采用 Apache 2.0 许可。",
+   "highlights": [
+    "提供集合与类型安全仓库两种数据组织方式，支持可链式过滤算子的查询 API",
+    "支持唯一与非唯一索引、完整 ACID 事务，以及基于 R-tree 的空间索引和 Tantivy 全文检索",
+    "存储层可插拔，支持内存存储或基于 Fjall LSM-tree 的持久化存储"
+   ],
+   "use_cases": [
+    "在 Rust 应用进程内嵌入文档数据存储，无需部署独立数据库服务",
+    "需要对地理位置数据执行空间查询或对文本字段进行全文检索的场景",
+    "需要 ACID 事务保证的数据读写操作，或希望以类型安全仓库方式管理结构化实体"
+   ]
+  },
+  "sha": "21e8df9fedda",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e44c92823248": {
+  "identity": {
+   "one_liner": "基于 Void 与 React 的 Markdown 微博客应用",
+   "review": "Leaves 是一个 Markdown 微博客应用，运行于 Cloudflare Workers，使用 Supabase 做存储、Google OAuth 登录。页面由 Void 文件路由提供 server loader 数据并由 React 水合，API 端点位于 src/routes/。开发需 Node.js 24.22+，配置 Google OAuth 与 Supabase 环境变量，另提供 @chibat/leaves CLI 连接本地或远程实例。",
+   "highlights": [
+    "页面与 API 均使用 Void 的文件路由，页面经 server loader 提供初始数据并由 React 水合",
+    "部署到 Cloudflare Workers，支持 staging 版本上传（不切换生产流量）与 dry-run 检查",
+    "提供 npm 包 @chibat/leaves 的 CLI，可通过 npx 连接本地或已发布服务"
+   ],
+   "use_cases": [
+    "需要自托管 Markdown 微博客并部署到 Cloudflare Workers 的开发者",
+    "希望以 Supabase 作为存储、Google OAuth 作为登录方案的个人站点",
+    "学习 Void 文件路由与 server loader 模式的 React 项目参考"
+   ]
+  },
+  "sha": "e44c92823248",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e5464274076": {
+  "identity": {
+   "one_liner": "键盘优先的分栏终端工作区，聚合 ChatGPT/Gemini/Claude/Grok 网页聊天",
+   "review": "SiopeChat 是基于 Python 的终端客户端，通过导入浏览器已登录会话连接 ChatGPT、Gemini、Claude、Grok 网页聊天，无需 API 密钥。支持最多 10 个分栏、多账号切换、本地 SQLite 存档、语音听写、项目管理和 Markdown/JSON 导出。适用于拥有这些网页订阅、希望在终端内统一管理多模型对话的用户；不连接官方开发者 API，功能与配额取决于各服务商账号等级。",
+   "highlights": [
+    "通过 /auth 从 Firefox 及未加锁的 Chromium 系浏览器自动导入已登录会话，支持 JSON cookie 手动导入与多账号管理（/account-add、/account-verify 等）",
+    "终端可水平/垂直分割为最多 10 个面板，每个面板独立持有账号、模型、思考强度与活跃会话，布局在重启后恢复",
+    "本地 SQLite 存档支持 Ctrl+F 全文搜索（会话/消息/来源/产物），并可导出为 Markdown 或 JSON；提供实时语音听写（Ctrl+H）与本地音频文件转写（/voice-file）"
+   ],
+   "use_cases": [
+    "在同一终端界面并排对比多个模型或同一服务商多个账号的回答",
+    "利用 projects、@ 上下文标签和提示词模板管理跨 ChatGPT/Claude/Gemini/Grok 的长期工作流",
+    "不希望将 API 密钥交给第三方、仅复用现有网页订阅会话的用户；或需要在终端内进行语音输入与音频转写的场景"
+   ]
+  },
+  "sha": "0e5464274076",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e7073be2ffa": {
+  "identity": {
+   "one_liner": "严格一致的 PostgreSQL 结果缓存代理，用写前广播协议保证零过期读",
+   "review": "Pressagio 是用 Rust 编写的 PostgreSQL 结果缓存，实现 PostgreSQL 线协议，以 sidecar 形式部署在应用旁。它在写提交前向所有缓存节点广播写入足迹，仅在能证明缓存结果仍然有效时才本地应答，否则回退到 PostgreSQL。当前版本 0.2.0，处于实验阶段，README 中写延迟数据（如 Supabase 写 p50 约增加 128%）表明其以写放大换取读一致性，更适合读多写少的负载。",
+   "highlights": [
+    "实现 PostgreSQL 线协议，无法证明缓存结果新鲜时回退到源库应答",
+    "写事务在 COMMIT 释放前向各缓存节点广播写入足迹，以消除过期读",
+    "提供 SQL 直连与 HTTP 端点两种访问方式，支持 Kubernetes Kustomize 部署"
+   ],
+   "use_cases": [
+    "应用与 PostgreSQL 之间存在较高网络往返延迟、读操作为主的场景",
+    "对过期读不可接受、需要缓存但不愿维护失效逻辑的系统",
+    "托管数据库（如 Aurora、Supabase）读负载较高、希望降低数据库 CPU 占用的部署"
+   ]
+  },
+  "sha": "9e7073be2ffa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adbf449bea86": {
+  "identity": {
+   "one_liner": "DSH 插件：让 AI 经 db_* 工具连接达梦/Oracle/MySQL/PostgreSQL/Redis 执行 SQL 与 Redis 命令",
+   "review": "dsh-database-tools 是 DSH 的数据库连接插件，提供 5 个 db_* 工具和侧栏 SQL 面板，支持达梦、Oracle、MySQL、PostgreSQL、Redis 五类数据库的查询、DDL/DML 脚本与 Redis 命令，达梦连接还可经 dexp/dimp 做 dmp 导出导入。默认只读，写操作需连接开启 allowWrite 且 db_execute 附 confirm:true。密码存于 profile 凭据存储而非插件数据；无连接池，结果默认上限 200 行；Oracle 仅支持 thin 模式（12.1+），Redis 不支持 Cluster/哨兵。",
+   "highlights": [
+    "提供 5 个 AI 工具（列出连接、测试连通、只读查询、写脚本、查看 schema）与 8 条回环路由，SQL 类数据库共用语句切分、只读判定与结果整形，Redis 使用 RESP2 客户端",
+    "连接默认只读，写操作需连接 allowWrite:true 且 db_execute 传 confirm:true；脚本按只读策略整体预检后逐条执行；密码存于 ~/.dsh/.credentials.yaml，路由仅回环可访问",
+    "达梦 dmp 导出/导入调用 dexp/dimp 后台任务，面板每 2.5 秒轮询进度，支持按 Schema/FULL/TABLES 范围及 SKIP/APPEND/TRUNCATE/REPLACE 同名表处理"
+   ],
+   "use_cases": [
+    "在 DSH 环境中让 AI 助手查询表结构、执行只读 SQL 或在显式批准后运行写脚本",
+    "通过侧栏面板维护多种数据库连接、手写 SQL 查看结果表格并查阅最近 20 次执行历史",
+    "使用达梦 dexp/dimp 进行按 Schema 或整库的 dmp 数据导出与导入任务管理"
+   ]
+  },
+  "sha": "adbf449bea86",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

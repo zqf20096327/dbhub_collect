@@ -3933,5 +3933,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9fdb80a0cddb": {
+  "identity": {
+   "one_liner": "基于 Postgres 逻辑复制监听 WAL 的 Elixir CDC 库",
+   "review": "WalEx 通过 Postgres 逻辑复制监听写前日志（WAL），在行发生插入、更新或删除时调用用户以 DSL 声明的 Elixir 处理函数，适合需要在 Elixir 应用内直接订阅数据库变更的开发者。使用前需开启 wal_level=logical、创建 publication 并设置表副本标识；支持 durable_slot 与 ack_after_processing（需 PostgreSQL 13+）实现 at-least-once 投递，项目采用 MIT 许可。",
+   "highlights": [
+    "通过逻辑复制监听 Postgres WAL，在行插入/更新/删除时触发用户 Elixir 函数，处理模块按 MyApp.Events.<Table> 命名约定定位",
+    "提供 durable_slot、slot_policy、ack_after_processing 等选项控制复制槽持久化与确认时机（at-least-once 需 PostgreSQL 13+）",
+    "支持通过 url 或分项连接配置接入，涵盖 TLS、行过滤、指定表订阅及 AWS RDS/托管 Postgres 配置"
+   ],
+   "use_cases": [
+    "在 Elixir 应用中响应数据库行变更（如维护缓存、触发后续流程）",
+    "需要直接订阅 WAL 事件、自建处理逻辑的场景",
+    "非 Elixir 用户或需将变更流式写入 Kafka/S3 等目的地时，README 建议参考 Sequin"
+   ]
+  },
+  "sha": "9fdb80a0cddb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab3010a0b768": {
+  "identity": {
+   "one_liner": "面向 Windows 的 SSMS T-SQL 代码补全与格式化插件",
+   "review": "SQL Prompt 11 是 Red Gate 出品的 SQL Server Management Studio 插件，提供上下文排序的 T-SQL 代码补全、SQL 格式化和代码片段功能。安装后重启 SSMS 即可使用 Prompt 菜单；格式化仅重写文本不执行脚本，可按数据库设置排除。适合日常在 SSMS 编写和维护 T-SQL 脚本的 Windows 开发者。",
+   "highlights": [
+    "在 SSMS 中提供按上下文排序的 T-SQL 代码补全建议列表",
+    "提供 Format SQL 功能，可在不执行脚本的情况下原地重写选中或整个脚本的格式",
+    "支持代码片段插入、建议缓存刷新及按数据库排除补全的配置"
+   ],
+   "use_cases": [
+    "在 SSMS 中编写查询时使用 Tab 接受候选补全（如输入 SEL 后展开为 SELECT）",
+    "对已有 T-SQL 脚本统一关键字大小写、缩进与逗号位置等格式",
+    "通过 Snippet Manager 管理可复用的 T-SQL 模板片段"
+   ]
+  },
+  "sha": "ab3010a0b768",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f54a1f9547f": {
+  "identity": {
+   "one_liner": "基于 Postgres+pgvector 的自托管 AI 记忆库，含混合检索、MCP 集成与知识图谱",
+   "review": "Memory Vault 是一个为 AI 应用提供持久记忆层的本地优先系统，数据存储在单个 Postgres 数据库中。它通过 MCP 暴露 recall/remember/forget/memory_status 等工具供 Claude 读写记忆，提供 REST API、React 仪表盘和基于 LM Studio 的本地 LLM 对话（带来源展示）。嵌入用 all-MiniLM-L6-v2、实体抽取用 spaCy，默认仅 CPU 运行；远程 MCP 访问默认关闭，需配置令牌。",
+   "highlights": [
+    "混合检索：向量相似度+关键词全文匹配经 RRF 合并",
+    "通过 MCP（stdio 或 HTTP）暴露六个工具与两个资源，供 Claude 会话中读写记忆",
+    "单库架构：向量、全文索引与关系数据同存于 Postgres+pgvector，无需独立向量库"
+   ],
+   "use_cases": [
+    "为 Claude Desktop/Claude Code 会话提供跨会话记忆存取",
+    "本地 LLM 对话自己的笔记与决策记录（数据不出本机）",
+    "基于 REST API 为自建 AI 应用接入记忆能力"
+   ]
+  },
+  "sha": "9f54a1f9547f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "220ddc829a01": {
+  "identity": {
+   "one_liner": "基于邮箱验证为 Discord 成员授予身份角色的 Node.js 机器人",
+   "review": "EmailVerify 是一个 Discord 机器人，用户提交指定域名范围内的邮箱后，收到 6 位验证码，通过验证即获得对应角色。管理员可通过 /setup 向导或斜杠命令配置域名、角色和黑名单，可使用托管版本或通过 Docker/Node.js 自部署。运行需提供 Discord Token 与 SMTP 发件邮箱，设 DB_ENCRYPTION_KEY 时数据库以 SQLCipher 加密。",
+   "highlights": [
+    "支持域名通配符（如 @*.edu）、按域名分配不同角色，以及带通配符的邮箱黑名单",
+    "提供 /setup 引导向导、/testmail 投递测试、验证日志频道、新成员自动验证等设置命令",
+    "支持 SQLCipher（AES-256）数据库加密，Docker 镜像内置 SQLCipher 构建"
+   ],
+   "use_cases": [
+    "高校 Discord 服务器用 .edu 邮箱验证学生身份",
+    "企业或组织服务器用公司/组织邮箱验证成员并授予相应角色",
+    "管理员通过自部署控制发件邮箱与验证流程的部署环境"
+   ]
+  },
+  "sha": "220ddc829a01",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00b0198d40f9": {
+  "identity": {
+   "one_liner": "基于IGDB数据源的游戏数据库，以静态JSON API发布",
+   "review": "GameDB从IGDB采集游戏、平台、角色、合集、系列和视频数据，视频元数据另通过YouTube API补充，经定时工作流更新后以静态JSON文件发布到GitHub Pages。主要面向LizardByte自家项目（如Sunshine）等消费方。数据按首两字符分桶提供游戏名搜索索引，可选区域化标题索引，并支持Steam/GOG原生商店ID到游戏ID的反查。",
+   "highlights": [
+    "提供按IGDB ID访问的角色、合集、系列、游戏、平台、视频等JSON端点，并提供stats.json统计总量",
+    "提供基于游戏名首两字符的轻量搜索索引（buckets）及可选的区域化标题索引和Steam/GOG商店ID反查索引",
+    "通过update-db工作流按计划自动更新，发布至gh-pages分支"
+   ],
+   "use_cases": [
+    "供LizardByte项目（如Sunshine）等程序消费游戏元数据",
+    "按游戏名称实现本地搜索（分桶文件减小单文件体积）",
+    "通过Steam或GOG原生ID反查候选IGDB游戏记录"
+   ]
+  },
+  "sha": "00b0198d40f9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98d45a9e383f": {
+  "identity": {
+   "one_liner": "基于 Postgres 逻辑复制的 .NET 变更数据捕获引擎",
+   "review": "Wallaby 是面向 .NET 的 Postgres CDC 引擎，从逻辑复制流读取行变更，映射为 EF Core 实体、Marten 文档或标注 POCO，可转换后路由到 Elasticsearch、Kafka、pgvector 等 sink，以 at-least-once 投递。它依据模型自配置 publication 与复制槽，支持版本化回填，经 leader 选举实现集群安全。要求 Postgres 15+ 与 .NET 10+。",
+   "highlights": [
+    "从 Postgres 逻辑复制流读取变更，映射为 EF Core 实体、Marten 文档或标注 POCO，支持转换/增强后投递到多种 sink",
+    "依据模型自配置 publication 与复制槽，支持版本化回填（初始快照与结构变更重索引），经 leader 选举实现集群安全",
+    "提供 HTTP、Elasticsearch、Kafka、Meilisearch、OpenSearch、pgvector 等 sink 包，以及客户端控制面、测试 harness、健康检查与 Aspire 集成"
+   ],
+   "use_cases": [
+    "无需双写或 outbox 表，将 Postgres 数据同步到 Meilisearch、Elasticsearch、OpenSearch 等搜索系统",
+    "将行变更以 keyed 消息和墓碑删除形式发布到 Kafka",
+    "为 pgvector 提供可选的 sink 侧嵌入生成，或通过 HTTP/webhook 推送变更"
+   ]
+  },
+  "sha": "98d45a9e383f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f8f4bfa072b": {
+  "identity": {
+   "one_liner": "基于树莓派的平流层气象气球项目，用 Python 采集并写入 PostgreSQL",
+   "review": "StratoPi 是一个开源业余项目，目标是用氦气乳胶气球将搭载树莓派、传感器和摄像机的载荷送入平流层（目标高度 30,480 米），记录全程视频与飞行数据。软件由多个 Python 3 应用组成，各自以 systemd 服务运行，轮询数据后写入 PostgreSQL；通信应用通过 pg_notify 监听数据并经蜂窝网络发送到 Slack。发射需获得 FAA 批准，项目列出了相关法规链接。",
+   "highlights": [
+    "包含 battery、beacon、communication、dashboard、environmental、location 六个应用，均以 systemd 服务运行，数据统一写入 PostgreSQL",
+    "支持 Bosch BME280（内部）与 Adafruit MS8607（外部低压）传感器，采集温度、气压、湿度；GPS 提供经纬度、高度、速度、航向，垂直速度由 PostgreSQL 触发器自动计算",
+    "beacon 每 10 秒发出声音信号辅助回收载荷，dashboard 用于可视化 PostgreSQL 数据"
+   ],
+   "use_cases": [
+    "业余爱好者开展高空气球发射与载荷回收项目",
+    "记录平流层上升与下降过程的视频及环境、位置数据",
+    "通过 Slack 蜂窝网络通信在地面跟踪电池、环境与位置状态"
+   ]
+  },
+  "sha": "0f8f4bfa072b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81e8dc7892c7": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Go 分布式任务队列库与服务，覆盖入队到死信全生命周期",
+   "review": "Dhara 是面向 Go 开发者的分布式任务队列，以 PostgreSQL 作为唯一任务状态存储，不依赖 Redis 等外部组件。核心机制包括 SKIP LOCKED 任务认领、事务内入队（EnqueueTx）、心跳回收器与指数退避重试。交付语义为至少一次，处理器需自行保证幂等。可通过库内嵌或 server/worker 独立二进制两种方式使用。",
+   "highlights": [
+    "使用 SELECT ... FOR UPDATE SKIP LOCKED 实现多 worker 并发认领，每个任务仅被一个 worker 认领",
+    "提供 EnqueueTx 在调用方已有事务内插入任务，任务随业务写入原子提交或回滚",
+    "Worker 定期更新心跳，后台 reaper 回收超时任务并重新入队或转入死信状态"
+   ],
+   "use_cases": [
+    "需要在已有数据库事务内原子创建后台任务的业务流程（如订单写入后触发邮件发送）",
+    "Go 应用中需重试、延迟执行与死信处理的异步任务调度",
+    "不希望引入 Redis/RabbitMQ 等额外中间件、复用现有 PostgreSQL 的团队"
+   ]
+  },
+  "sha": "81e8dc7892c7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65076224e9cf": {
+  "identity": {
+   "one_liner": "自托管的 Next.js/TypeScript EHS 管理应用，用于记录事件、分配纠正措施并跨班次审阅证据。",
+   "review": "这是一个基于 Next.js、TypeScript、Better Auth、tRPC、Drizzle 和 PostgreSQL 的自托管环境健康安全（EHS）管理应用，用于记录事故、分配纠正措施（CAPA）、管理观察/检查/作业许可，并跨班次审阅证据。面向需要事故跟进与审计记录的组织。权限由组织范围的 tRPC 过程控制，操作需满足最小字数、审批链等规则；验证决定由人做出，AI 仅可选用于起草措辞。附带的 Pages 演示使用浏览器内存中的虚构数据，需 Node.js 22 与 Docker 部署。",
+   "highlights": [
+    "提供事故上报、调查（五问法/鱼骨图）、纠正措施（CAPA）、观察、检查与作业许可等登记与工作流",
+    "通过权限码（如 incident:create、capa:approve）与组织范围 tRPC 过程控制操作，班次审阅要求观察者与审阅者分离",
+    "支持离线重试队列（IndexedDB）、事件发生率计算快照，以及 REST 处理身份供给、事件与健康检查"
+   ],
+   "use_cases": [
+    "跨班次协调事故后续跟进、纠正措施与审计记录",
+    "以 Docker Compose 自托管部署，用演示账号试用字段工作流与班次证据审阅",
+    "在浏览器内存中运行虚构数据的班次交接演示，比较漏报、重复请求与试点成本"
+   ]
+  },
+  "sha": "65076224e9cf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2731ab8ae99b": {
+  "identity": {
+   "one_liner": "自托管的团队排期投票、问卷与报名登记应用，基于 React、Express 与 PostgreSQL。",
+   "review": "Polly 是一个基于 React、Express 和 PostgreSQL 的自托管投票应用，提供排期投票、问卷和名额登记三类投票，支持访客免登录投票、WebSocket 实时结果、ICS 日历导出、CSV/PDF 导出、二维码分享，以及可选的 Keycloak SSO 和 AI 助手。部署通过 docker compose 完成，数据库和初始管理员账户自动创建，本地开发需 Node.js 24 LTS 和 PostgreSQL 15+。",
+   "highlights": [
+    "提供排期（Yes/Maybe/No 投票、ICS 导出）、问卷（文本/图片选项）、组织名单（容量限制的名额登记）三种投票类型",
+    "通过 WebSocket 实时更新投票结果，支持链接和二维码分享，访客无需注册即可投票",
+    "支持 Keycloak OIDC 单点登录、基于角色的访问控制、管理员 MFA 策略，以及可选的 ClamAV 上传病毒扫描"
+   ],
+   "use_cases": [
+    "团队内部查找会议时间并通过 ICS 添加到日历",
+    "需要在自建服务器上收集意见反馈或报名名额的场景",
+    "需要数据不出本地、符合 GDPR 要求且依赖 Keycloak SSO 的组织部署"
+   ]
+  },
+  "sha": "2731ab8ae99b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "621694f7956f": {
+  "identity": {
+   "one_liner": ".NET 10 + Angular 21 + React 19 三端个人博客系统，含 AI 助手与 Docker 部署",
+   "review": "Blog.Fu 是一个全栈个人博客项目，分为 .NET 10 API、Angular 21 管理端和 React 19 前台三部分，面向个人博主和自托管用户。它提供文章、评论、日记、图库、工具箱等功能，支持四语言国际化和 OpenAI 兼容接口的 AI 助手。数据库默认使用 SQLite，也可切换 SQL Server（需自行生成迁移）。Docker Compose 部署包含网关、三端服务和数据卷持久化，通过 .bat 脚本可一键完成安装、启动、测试、备份等操作。",
+   "highlights": [
+    "API 使用 ASP.NET Core + EF Core 10 + SignalR + Scalar，认证采用 JWT 内存令牌 + SHA256 哈希刷新令牌（HttpOnly Cookie），含登录失败锁定与限流机制",
+    "后台支持配置任意兼容 OpenAI /chat/completions 的模型，API Key 以 AES-GCM 加密入库，前台匿名接口按 IP 限流",
+    "CI 包含 API/Angular/React/E2E/Docker 五个 job，覆盖率门槛：API line≥60%、Angular lines≥45%、React lines≥60%；容器以非 root 运行并带健康检查"
+   ],
+   "use_cases": [
+    "个人博客自托管部署（Docker Compose 一键启动 react/angular/api/gateway 四个服务）",
+    "需要多语言（四语言）界面和 AI 文章导读功能的博客站点",
+    "全栈开发参考项目——包含架构文档、开发规范、运维文档及完整测试流水线"
+   ]
+  },
+  "sha": "621694f7956f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f91a4406024": {
+  "identity": {
+   "one_liner": "基于 RAG 的中文个人知识库，导入时经三道闸过滤并支持带出处的问答",
+   "review": "baleen 是一个本科毕业设计项目，用 FastAPI + Vue3 + PostgreSQL/pgvector 构建的个人笔记库。支持 PDF、DOCX、Markdown 等多格式文档及 B 站/抖音视频导入，经 G0/G1/G2 三道闸过滤入库，混合检索后由 LLM 回答并附笔记出处。本地部署，用户名+密码+JWT 隔离，每个用户需自行配置 LLM API Key。Windows 一键脚本启动，依赖 Docker 起 PostgreSQL 与 Redis；视频转写需另建独立 venv。",
+   "highlights": [
+    "多格式导入：PDF（含扫描件视觉识别）、DOCX、PPTX、Markdown、TXT、CSV、图片、HTML，以及 B 站/抖音视频转写（ASR+场景抽帧+逐字转录）",
+    "检索采用 pgvector 向量 + pg_trgm 全文 + RRF 融合重排，问答通过 SSE 流式输出并引用笔记出处",
+    "多用户隔离（JWT、owner_id），每用户独立 LLM 配置，支持项目目录问答、笔记自编辑与纸篓软删除"
+   ],
+   "use_cases": [
+    "个人中文文档与视频资料的集中导入、整理与检索",
+    "需要回答附带笔记出处、可追溯来源的知识库问答",
+    "对代码学习项目做目录级问答（按需读取项目内代码和文档原文）"
+   ]
+  },
+  "sha": "6f91a4406024",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdca13d97168": {
+  "identity": {
+   "one_liner": "基于 Flutter 与 Stockfish 的全离线 Android 国际象棋应用",
+   "review": "RTB Chess 是一款运行于 Android 平台的国际象棋应用，使用 Flutter 和 Dart 构建，通过 UCI 协议集成 Stockfish 引擎。提供本地双人传递模式和三档难度的人机对弈，包含完整标准规则校验，并使用 SQLite 在本地保存对局记录、PGN 棋谱与用户偏好。构建需 Flutter SDK 3.2.0 以上、Android SDK 与 JDK 17，Stockfish 以 GPLv3 许可集成。",
+   "highlights": [
+    "支持 Pass N Play 本地双人和 Stockfish 三档难度（技能 2/10/20，深度 3/8/15）人机对弈",
+    "实现完整规则校验，包括王车易位、吃过路兵、三次重复、五十步规则和子力不足判定",
+    "通过 SQLite 离线保存对局记录、PGN 棋谱、用时、玩家统计与偏好设置"
+   ],
+   "use_cases": [
+    "无网络环境下在单台 Android 设备上进行国际象棋对弈",
+    "需要本地人机训练或不同难度对局的棋类爱好者",
+    "需要留存 PGN 棋谱与对局统计的本地记录场景"
+   ]
+  },
+  "sha": "bdca13d97168",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

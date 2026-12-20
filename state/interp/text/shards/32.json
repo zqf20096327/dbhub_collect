@@ -3625,5 +3625,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c9dfc0100b68": {
+  "identity": {
+   "one_liner": "Rust 异步 SQL 工具库，支持编译期校验查询、无需 DSL。",
+   "review": "SQLx 是一个纯 Rust 编写的异步 SQL crate，支持 PostgreSQL、MySQL/MariaDB 和 SQLite，通过 Cargo feature 选择运行时（tokio、async-std、smol 等）与 TLS 后端（native-tls、rustls），非 SQLite 驱动禁用 unsafe 代码。它不是 ORM；MSSQL 驱动在 0.7 前受支持后已被移除。适用于需要在 Rust 项目中直连数据库执行查询的开发者。",
+   "highlights": [
+    "基于 async/await 实现异步访问，兼容 tokio、async-std、actix 等运行时",
+    "支持编译期检查的查询，且不依赖 DSL",
+    "内置连接池（sqlx::Pool）、行流式读取、语句自动准备与缓存，支持嵌套事务与保存点"
+   ],
+   "use_cases": [
+    "在 Rust 异步应用中连接 PostgreSQL、MySQL/MariaDB 或 SQLite 执行 SQL 查询",
+    "需要在编译期验证 SQL 查询正确性的项目",
+    "需在多种异步运行时或 TLS 后端（native-tls / rustls）之间选择的场景"
+   ]
+  },
+  "sha": "c9dfc0100b68",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9068f9a0c80c": {
+  "identity": {
+   "one_liner": "基于 Python 的小红书链接提取与作品采集工具，提供 GUI、TUI、CLI、API 和 MCP 多种运行模式。",
+   "review": "该项目用于提取小红书作品下载地址、采集作品信息并下载图文、视频、封面及 livePhoto 文件，支持剪贴板监听、断点续传、记录已下载 ID 等机制。可执行文件、源码或 Docker 方式运行，Cookie 为可选配置，未设置时视频仅能下载低分辨率文件。",
+   "highlights": [
+    "支持 GUI、TUI、命令行、API（FastAPI 风格 /docs 文档）和 MCP 五种调用方式，API 与 MCP 均通过 Bearer 令牌鉴权",
+    "提供 Tampermonkey 用户脚本，可提取推荐、搜索、账号发布/收藏/点赞/专辑页面链接，并可与主程序联动推送下载任务",
+    "支持自定义文件名与图文下载格式（AUTO/PNG/WEBP/JPEG/HEIC）、按作者分文件夹存储、数据持久化至 SQLite 文件，并内置请求延时机制"
+   ],
+   "use_cases": [
+    "个人用户批量下载小红书图文、视频及 livePhoto 作品文件",
+    "开发者通过 API 或二次开发接口获取作品数据并集成到自有程序",
+    "通过 MCP 模式将作品信息获取与下载功能接入 AI 助手等工具"
+   ]
+  },
+  "sha": "9068f9a0c80c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "165576ba31c6": {
+  "identity": {
+   "one_liner": "基于 CodeIgniter 4 + PHP 8 + MySQL 的免费小型企业库存管理系统",
+   "review": "该项目为小型企业提供产品、库存、订单、发票与月度销售报表管理，也可作为 PHP 全流程学习项目。2.0 版迁移至 CodeIgniter 4.7 与 PHP 8.2+，每条路由含权限校验，表单启用 CSRF，83 个 PHPUnit 测试覆盖登录、权限与库存逻辑。注意：视图与数据库 schema 仍源自 CodersFolder 且非 MIT 许可，商用前需核实授权。",
+   "highlights": [
+    "支持产品（含 SKU、价格、库存、图片、品牌、分类、多门店）与低库存/缺货标记管理",
+    "订单计入服务费、VAT 与折扣，库存随下单自动减少、删单自动回补，可打印发票并导出 CSV 报表",
+    "提供 36 项权限的分组用户管理，内置 500 产品/2000 订单的演示数据一键加载命令"
+   ],
+   "use_cases": [
+    "单一公司下一家或多家门店的日常库存、订单与销售报表管理",
+    "PHP 学习者阅读完整的路由-控制器-模型-视图实现，并参考 docs/ 中的 ADR 与架构图",
+    "在本地 XAMPP 或基础 PHP + MySQL 主机上零许可费用运行"
+   ]
+  },
+  "sha": "165576ba31c6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4f8e3e62d39": {
+  "identity": {
+   "one_liner": "基于 Apache DataFusion 扩展的 SQL AI 函数推理引擎",
+   "review": "Quail 在 Apache DataFusion 之上扩展 AI 函数，支持在 SQL 中逐行调用语言模型，可从 Python 或 Rust 运行查询。其规划器针对 KV cache 命中进行优化，并将多行调用批处理以降低宿主开销；同一文档被多个 AI 函数读取时可复用 KV cache。本地运行需 Python 3.12 和支持的 GPU，也可通过 Quail Server 在远程 GPU 上执行查询。",
+   "highlights": [
+    "扩展 Apache DataFusion，提供 AI.IF、AI.EXTRACT、AI.SCORE 等 AI 函数，可在 SQL 中逐行调用语言模型",
+    "对 AI 函数进行规划以最大化 KV cache 命中，并跨行批处理调用以降低宿主开销",
+    "提供 Python 包（uv pip install quail-engine）、Rust 接口以及可部署在远程 GPU 上的 Quail Server（gRPC 端口 50051）"
+   ],
+   "use_cases": [
+    "在 SQL 查询中对非结构化文本（如支持工单、影评）进行模型过滤、抽取和评分",
+    "多个 AI 函数读取同一文档、需要复用 KV cache 以减少重复计算的批处理查询",
+    "本地无 GPU 时，通过 Quail Server 在远程 GPU 机器上运行含 AI 函数的查询"
+   ]
+  },
+  "sha": "f4f8e3e62d39",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "555310fd28d6": {
+  "identity": {
+   "one_liner": "将 YAML 语义模型编译为多方言 SQL 的语义层与规则引擎",
+   "review": "OrionBelt 是以 sidecar 形式运行的语义与上下文层，用 YAML（OBML）声明维度、度量与联接，经 AST 编译为 9 种 SQL 方言（BigQuery、ClickHouse、DuckDB、Snowflake 等），并提供 Composite Fact Layer 计划器阻断扇形陷阱联接路径。面向 AI 代理与治理化分析场景，通过 pip 安装（Python 3.12+），提供 CLI（obsl）与 REST 接口；许可证为 BUSL-1.1。",
+   "highlights": [
+    "提供 PostgreSQL wire、Arrow Flight SQL、REST、MCP 四种接入面，编译目标覆盖 9 种 SQL 方言",
+    "支持将 OBML 与 Apache Ossie（OSI）模型双向转换，并可导出 RDF 与血缘信息（JSON/Mermaid/Turtle）",
+    "支持跨库联邦查询，可将分布在不同数据库中的数据对象查询拆分执行并在内存 DuckDB 中合并"
+   ],
+   "use_cases": [
+    "AI 代理需要为一批问题临时建模并查询数据的场景",
+    "需要在多个数据仓库引擎间复用同一套指标定义的团队",
+    "需要展示指标血缘与查询联接路径的治理化分析环境"
+   ]
+  },
+  "sha": "555310fd28d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62eb4ad60c26": {
+  "identity": {
+   "one_liner": "自托管零代码 AI Agent 平台，含拖拽工作流、RAG 与多 Agent 群聊",
+   "review": "AgentFlow 是一个基于 FastAPI 与 React/ReactFlow 的自托管 AI Agent 平台，提供拖拽式工作流编辑、知识库 RAG、28 个内置技能（SKILL.md 目录形式）与多 Agent 群聊协作功能。默认以 SQLite 单机运行，支持 docker compose 一条命令部署，模型侧接入任意 OpenAI 兼容端点且可在界面内热切换。适合无开发团队的中小企业、需验证场景的产品经理与低代码工作流开发者；注意内置技能许可证各异，商业再分发前需核对 THIRD_PARTY_NOTICES.md。",
+   "highlights": [
+    "提供 ReactFlow 拖拽式工作流编辑器，包含触发器、LLM、知识库、工具、条件分支、回复六类节点，支持测试、撤销重做与导入导出",
+    "支持任意 OpenAI 兼容端点的多模型热切换，向量嵌入模型可与对话模型分开配置",
+    "默认使用 SQLite 单机运行，PostgreSQL+pgvector 与 Redis 为可选组件，docker compose 部署默认仅含 backend 与 frontend/nginx 两个容器"
+   ],
+   "use_cases": [
+    "部署 AI 客服、销售、HR、财务等场景助手，可通过模板市场一键套用模板创建 Agent",
+    "构建基于知识库的文档问答，上传文档自动分块入库并按相关度召回",
+    "多 Agent 群聊协作，通过 HANDOFF/NEXT/NEED_MEMBER 交接语义实现任务接力与自动补人"
+   ]
+  },
+  "sha": "62eb4ad60c26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b56563a99739": {
+  "identity": {
+   "one_liner": "自托管个人财务管理器，Docker 部署，支持银行同步与多币种记账",
+   "review": "OpenFinance 是一个自托管的个人财务管理应用，用于记录支出、投资和净资产，面向希望本地保管财务数据的个人用户。它通过 Enable Banking、Sophtron 或 SimpleFIN 提供只读银行同步，支持 CSV/OFX/QFX/QIF 与 Skrooge 导入、多币种账户和可选 AI 助手，经 Docker Compose 部署，默认加密关闭，需在首次启动前决定是否开启。许可证为 Elastic License v2。",
+   "highlights": [
+    "支持通过 Enable Banking、Sophtron 或 SimpleFIN 进行只读银行余额与交易同步，导入前可人工审核或自动入账",
+    "支持 CSV、OFX、QFX、QIF 文件导入并提供去重检查，含账户间转账、拆分分类、附件与批量编辑",
+    "支持多币种账户、英/法双语界面、分类预算（月/季/年）及 75%/90%/100% 阈值提醒"
+   ],
+   "use_cases": [
+    "个人或家庭集中管理银行账户、投资、房产与贷款并跟踪净资产",
+    "从 GnuCash、Skrooge 等工具或银行对账单文件迁移历史数据",
+    "在自建服务器上运行并通过本地 HTTPS 或反向代理访问财务数据"
+   ]
+  },
+  "sha": "b56563a99739",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b838016f596": {
+  "identity": {
+   "one_liner": "Go 密码管理器 Sesame 的服务端，含托管服务与可自托管同步服务器",
+   "review": "该仓库包含 Sesame 的两个服务端：托管服务和自托管服务器。服务器设计为不接收保险库密码、加密密钥或未加密保险库，开启 Sync 后仅存储加密的保险库快照、签名版本历史和设备列表。托管服务使用 PostgreSQL 并附带账户与管理门户，自托管服务器使用 SQLite 并提供浏览器控制台，两者数据互不共享。",
+   "highlights": [
+    "服务器不接收保险库密码、加密密钥、TOTP 种子或未加密保险库，开启 Sync 时仅存储加密的 Sync 快照及签名的版本历史与设备列表",
+    "包含两个不共享数据的服务端：基于 PostgreSQL 的托管服务（Go API 加账户/管理门户）和单程序自托管服务器（SQLite 加浏览器控制台）",
+    "API 不自行迁移数据库，schema 过期时退出，由 Compose 的 migrate 服务在启动 API 前执行迁移"
+   ],
+   "use_cases": [
+    "在本地或自有服务器上自托管 Sesame 服务端，用于配对桌面客户端并可选同步加密保险库",
+    "本地开发与测试托管服务栈，包含账户门户、管理门户、API 和本地邮件收件箱",
+    "通过邀请链接管理仅限受邀的用户注册"
+   ]
+  },
+  "sha": "3b838016f596",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d77a9bc586f0": {
+  "identity": {
+   "one_liner": "无中心服务的 SQLite 端到端点对点复制 Rust 库。",
+   "review": "Replicord 是 Rust 编写的同步库，用于在多个普通 SQLite 数据库之间做离线优先的点对点复制。它通过业务事务内的触发器捕获写操作入日志，副本间用版本向量交换缺失操作并幂等应用，冲突默认仅记录、可选 LWW 或自定义合并规则。应用需自持 SQLite 连接和网络传输；写操作须经由 Replicord 连接，多副本创建的行需全局唯一主键。",
+   "highlights": [
+    "写操作与复制日志在同一 SQLite 事务中提交或回滚，操作标识为 (源节点, 计数器)，应用幂等",
+    "冲突默认 report-only，可按表/列启用确定性 last-writer-wins 或注册自定义 resolver",
+    "传输层适配任意阻塞 Read+Write 字节流，支持 TCP、Unix socket、stdio、mutual TLS、WebSocket"
+   ],
+   "use_cases": [
+    "离线编辑后重连并合并更改的多副本 SQLite 应用（如本地优先桌面/移动软件）",
+    "无中心服务、由开发者自行搭建传输通道（TCP、VPN、SSH 隧道等）的点对点数据同步",
+    "通过 TCP 双副本示例、快照导入等流程为新增副本做初始化（onboarding）"
+   ]
+  },
+  "sha": "d77a9bc586f0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81dff9796a91": {
+  "identity": {
+   "one_liner": "在 Postgres 内运行 Chronos-2/Timestral 时序预测的扩展",
+   "review": "tsfm-pg 是一个 Postgres 扩展，通过 Zig 编译的单文件 tsfm.so 在数据库进程内运行 Chronos-2 和 Timestral 预测模型，模型权重存放在数据库主机上，查询不调用云端 API。提供 SQL 预测函数族，支持多变量、协变量与批量推理。需 Zig 0.17.1 与 PostgreSQL 16/17；Chronos-2 仅支持单变量无协变量，单次预测结果上限 64 MiB。",
+   "highlights": [
+    "提供 tsfm_forecast 系列函数，支持单序列、多变量、协变量、批量与时间戳形式，输出分位数预测",
+    "引擎以 Zig 模块链接，模型权重以只读 mmap 共享，默认 CPU 构建可选 Metal/CUDA GPU 卸载",
+    "模型目录、模型选择与线程数等运行配置为 superuser-only 设置，含 tsfm.enabled 关闭开关"
+   ],
+   "use_cases": [
+    "在数据库内对表中多条序列用 SQL 直接生成分位数预测",
+    "数据不能外发到云端 API、需在数据库主机本地运行模型的场景",
+    "带已知未来协变量或分类协变量的多变量时间序列预测"
+   ]
+  },
+  "sha": "81dff9796a91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1f45ef787e0": {
+  "identity": {
+   "one_liner": "在隔离的 PostgreSQL 容器中排练 schema 变更并评估兼容性证据的本地工具",
+   "review": "SchemaRehearsal 用于在本地评估 schema 变更证据：它以确定性离线分析生成兼容性与锁发现，并可在一次性 Docker 容器中运行七个固定的合成 PostgreSQL 实验来检验数据保留、旧客户端兼容与锁行为。面向数据库与后端工程师，需 Python 3.11+ 与 Git，无 pip 依赖。项目处于实验阶段，不支持任意 SQL、生产连接或完整 Flyway 运行时，需信任 Docker 主机与本地文件。",
+   "highlights": [
+    "提供离线确定性分析，生成 schema 兼容性发现与锁预算发现（锁计时为提供的离线值而非实测）",
+    "支持在一次性容器中运行七个固定合成场景的 PostgreSQL 排练，包含快照、客户端探测与锁边界",
+    "提供 CLI 与本地 Python API，采用 JSON 请求/报告 v1 版本化接口，并包含受限的 Flyway 风格迁移文件导入与 SHA-256 证据校验"
+   ],
+   "use_cases": [
+    "上线前检验迁移是否删除列、破坏旧客户端兼容或违反锁预算",
+    "在隔离容器中排练增量、破坏性与回滚迁移并留存可校验的报告证据",
+    "为 schema 变更建立合成基准计时与回归对比记录"
+   ]
+  },
+  "sha": "f1f45ef787e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5045c671143": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的本地长期记忆插件，基于 SQLite 混合检索",
+   "review": "LivingMemory 是运行在 DeepSeek Harness 上的本地记忆插件，从对话中提炼事实、偏好、关系、计划与经历，存入本机 SQLite，并在后续对话前自动注入相关记忆。检索融合 FTS5+jieba、向量、图谱 PageRank 与时间衰减，可叠加 rerank。适合使用 DSH 且需要对话记忆持久化的用户；依赖 Node.js >=22.5，向量化与精排需自行配置模型服务，看板无独立鉴权，仅适合本机单用户使用。",
+   "highlights": [
+    "提供 FTS5+jieba、向量余弦、知识图谱 Personalized PageRank 与时间衰减的混合检索，支持 rerank 精排，模型服务不可用时退化为本地关键词与图谱召回",
+    "每个会话可独立设置启用、仅注入、禁用三态，支持 memory/memory_write 两个 Agent 工具与记忆强化、休眠、过期、合并等生命周期管理",
+    "内置 Web 看板，包含记忆编辑、召回测试、提示词管理和 2D/3D 知识图谱"
+   ],
+   "use_cases": [
+    "为 DSH 对话 Agent 提供跨会话的长期记忆存储与自动召回",
+    "通过看板浏览、编辑、导入导出记忆并以图谱视图探索记忆关联",
+    "在向量或精排服务不可用时，以本地 FTS 与图谱通道维持关键词式召回"
+   ]
+  },
+  "sha": "d5045c671143",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

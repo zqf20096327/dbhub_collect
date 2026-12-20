@@ -3744,5 +3744,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "108a76ed06eb": {
+  "identity": {
+   "one_liner": "基于SQL的流式数据物化视图引擎，将上游数据变更增量维护为实时视图。",
+   "review": "Materialize用PostgreSQL方言的SQL查询定义视图，将PostgreSQL/MySQL复制流、Kafka或webhook数据作为输入，通过把查询重写为数据流实现对插入、更新、删除的增量维护，视图结果保持与某个近期数据版本一致。用户可用psql等PG客户端查询，也可通过SUBSCRIBE或Kafka输出结果。提供云托管服务与自托管版本，Community许可证限制24 GiB内存、48 GiB磁盘。",
+   "highlights": [
+    "支持从PostgreSQL/MySQL复制流、Kafka（含Redpanda）及webhook读取数据",
+    "以PostgreSQL方言和协议提供SQL，支持多路连接、子查询去相关、JSON操作及递归的增量维护",
+    "可通过SELECT（PG驱动）、SUBSCRIBE或写入Kafka/对象存储获取结果"
+   ],
+   "use_cases": [
+    "为应用和AI代理维护跨微服务数据的实时业务对象视图",
+    "将重连接查询从业务数据库卸载到单独的查询层",
+    "在操作数据变更时保持搜索/向量索引或下游管道的更新"
+   ]
+  },
+  "sha": "108a76ed06eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d47d419f8d5": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 3.4 与 Vue 2.6 的人力资源管理系统，集成 Flowable 审批流与 RAG 智能问答。",
+   "review": "数智人事是一套前后端分离的人力资源管理系统，覆盖组织架构、员工档案、RBAC 权限、Flowable 请假审批、考勤加班统计、薪资与五险一金配置，并接入 RAG 知识库问答。存储采用 MySQL、Redis、PostgreSQL/pgvector 与 MinIO 组合。需 Docker 启动中间件并配置 AI 相关密钥，采用 GPL-3.0 许可证。",
+   "highlights": [
+    "集成 Flowable 8.0 工作流引擎，业务状态与流程推进共享同一本地事务，引擎表通过库名前缀存于同实例的 hrm_flowable 库",
+    "知识库检索采用向量召回与关键词召回经 RRF 融合，可选接 DashScope 重排，问答支持意图分流、证据充分度评估、引用编号与流式输出",
+    "考勤、加班、薪资模块支持 Excel 异步导入导出，逐行记录失败原因，任务进度经 SSE 推送并提供错误明细文件下载"
+   ],
+   "use_cases": [
+    "企业人事全流程线上化管理，包括审批流转、考勤打卡统计与薪资核算",
+    "基于企业政策制度文档构建知识库，供员工自助查询人事相关问题",
+    "作为 Spring Boot 3.4 与 Flowable、Spring AI、pgvector 整合的参考实现进行学习"
+   ]
+  },
+  "sha": "2d47d419f8d5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d31ccb262b0": {
+  "identity": {
+   "one_liner": "纯 Java 实现的 Microsoft Access 数据库 JDBC 驱动",
+   "review": "UCanAccess 是一个开源纯 Java JDBC 驱动，用于读写 .mdb/.accdb 格式的 Access 数据库，无需 ODBC 或本地库，运行于 Java 11 及以上。它基于 Jackcess 与 HSQLDB 构建，支持 SELECT/INSERT/UPDATE/DELETE 及 ALTER TABLE 等 DDL 操作，内置 IIf、Nz、PMT 等 Access 函数。原 net.sf.ucanaccess 项目自 2020 年后未再发布，本仓库为其延续版本，驱动类与连接 URL 保持不变，通过更换 Maven 坐标即可迁移。附带交互式 SQL 控制台，可将查询结果导出为 CSV。",
+   "highlights": [
+    "纯 Java 实现读写 .mdb/.accdb，无需 ODBC 与本地库，支持 Java 11/17/21",
+    "支持 SELECT、INSERT、UPDATE、DELETE 及 ALTER TABLE 等 DDL，内置 IIf、Nz、PMT、PV 等 Access 函数",
+    "提供交互式 SQL 控制台（uber jar），支持执行单条 SQL 和将表/结果导出为 CSV"
+   ],
+   "use_cases": [
+    "Java 应用程序中通过 JDBC 直接读写 Access 数据库文件",
+    "使用 DBeaver、DbVisualizer、SQuirreL SQL 等 JDBC 客户端工具查看 Access 数据",
+    "从 net.sf.ucanaccess 5.0.1 迁移以获得 Jackcess/HSQLDB 更新版本与 Java 11+ 支持"
+   ]
+  },
+  "sha": "2d31ccb262b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4172f2f22a0": {
+  "identity": {
+   "one_liner": "基于 Gmail API 与本地缓存的多账号键盘优先桌面邮件客户端",
+   "review": "Mailboat 是一个开源（GPL-3.0）的 Gmail 桌面客户端，运行于 macOS、Windows 和 Linux，使用 Tauri、Rust 和 React 构建，Rust 负责同步、存储、登录、发送与搜索。用户需自行创建 Google 凭据完成一次性配置；邮件缓存在本地加密存储，凭据保存在系统钥匙串。项目处于早期开发阶段，尚无第三方安全审计。",
+   "highlights": [
+    "将多个 Gmail 账户合并为统一收件箱，线程不跨账户合并，支持本地全文搜索并合并 Gmail 自有搜索语法",
+    "邮件内容在 Rust 侧清理后在无脚本的沙箱视图显示，移除已知追踪像素与追踪链接参数",
+    "支持通过 MCP 让 Claude Desktop/Claude Code 读取邮件和保存草稿（默认关闭，不可发送），AI 功能可选接入 Apple Intelligence 或用户自己的 Claude/ChatGPT 订阅"
+   ],
+   "use_cases": [
+    "同时使用多个 Gmail 账户（个人、工作、学校）并希望在一个收件箱中管理",
+    "偏好键盘快捷键操作（Gmail 风格按键与 ⌘K 命令面板）的桌面邮件用户",
+    "希望邮件数据仅存储于本地、不经第三方服务器中转的环境"
+   ]
+  },
+  "sha": "c4172f2f22a0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09074e1dfa19": {
+  "identity": {
+   "one_liner": "本地命令行工具，将五家零售商账单同步至 Monarch 预算并分类拆分",
+   "review": "itemize 是一个运行于本地终端或 cron 的 Go 语言 CLI 工具，用于抓取 Walmart、Costco、Amazon、Target、Home Depot 的订单，匹配 Monarch 中的已入账交易，按比例分摊税费并拆分交易。分类先执行 config.yaml 本地规则与 SQLite 缓存，仅未见过的新条目调用 OpenAI 或 Claude 等模型。工具需用户在各零售商和 Monarch 的本地浏览器登录会话，凭据存于系统钥匙串。",
+   "highlights": [
+    "支持 Walmart、Costco、Amazon、Target、Home Depot 五家零售商的线上订单及部分门店收据，含多账户、退款与多发货单匹配",
+    "分类流程为确定性规则优先，其次查本地 SQLite 缓存，仅未见过条目调用 LLM；税费按各类小计比例分摊，使拆分总额与银行入账金额一致",
+    "提供 -dry-run 预览、-interactive 逐笔审核、itemize learn 导入 Monarch 中的后续修改，并以 SQLite 记录已处理订单避免重复拆分"
+   ],
+   "use_cases": [
+    "使用 Monarch 记账并常在上述五家零售商购物的用户，希望将交易拆分为逐项分类明细",
+    "通过 cron 定时任务自动执行的家庭预算同步流程",
+    "希望对拆分结果先行审核或通过本地规则与缓存控制 LLM 调用成本的用户"
+   ]
+  },
+  "sha": "09074e1dfa19",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6ac9dc46c71": {
+  "identity": {
+   "one_liner": "面向 AI agent 的本地权限网关，经 MCP 提供作用域受控的连接器操作。",
+   "review": "AIPermission 是运行在开发者本机的单用户权限网关：凭据存于 SQLCipher 加密的本地 SQLite 数据库，AI 通过 MCP token 请求连接器操作，网关按 blocked/approval_required/always_run 规则拦截、转人工审批或放行。内置 Postgres、Redis、S3、SSH、Kubernetes、Mail 等连接器。适合本地开发场景，非远程多用户服务；处于 pre-1.0 阶段，镜像仅支持 Linux AMD64。",
+   "highlights": [
+    "内置 ClickHouse、Docker、Kafka、Kubernetes、Mail、Postgres、RabbitMQ、Redis、S3、SQL Server、SSH 等连接器，共用同一权限、审批、历史与审计管线",
+    "每条权限解析为 blocked、approval_required 或 always_run 三种规则，审批请求携带上下文快照，上下文变化后需重新审批",
+    "凭据仅存储在本地加密数据库中，不通过 MCP 或 REST API 返回；历史与审计为加密的本地保留期记录"
+   ],
+   "use_cases": [
+    "AI 助手需操作开发者自有数据库、消息队列或 Kubernetes 等,而不直接持有原始凭据的本地开发流程",
+    "写入类连接器操作（如 SQL 写入、迁移、邮件发送）需人工审批确认的工作流",
+    "需要保留加密本地历史与审计记录、追踪 AI 触发的连接器执行结果的场景"
+   ]
+  },
+  "sha": "b6ac9dc46c71",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22166d8f93c1": {
+  "identity": {
+   "one_liner": "零框架 PHP 8.2+ 活动排期与设施管理系统，含冲突检测与 RBAC。",
+   "review": "EMS 是一个自托管的活动排期与设施管理平台，使用 PHP 8.2+ 与 PDO 实现，支持 SQLite、MySQL、PostgreSQL 三种数据库，无需框架依赖。面向需要管理场地预约与活动审批的团队，提供事务性重叠检测、基于状态机的审批流程、RBAC 权限、RFC 5545 格式的 iCal 导出（/calendar.ics），以及 bin/ems 命令行工具用于初始化、备份与统计。可通过 Composer 或 Docker 部署，MIT 协议开源。",
+   "highlights": [
+    "服务端事务性重叠检查与显式状态机（pending→active/denied→ongoing→completed），提供实时 /api/conflict 校验接口",
+    "支持 SQLite/MySQL/PostgreSQL 三种 PDO 驱动，提供 Docker 部署与 /api/health 健康检查",
+    "包含 RFC 5545 合规的 .ics 导出（UTC DTSTART/DTEND、DTSTAMP、75 字节行折叠），25 个 PHPUnit 测试覆盖 src/ 全部类、方法与行"
+   ],
+   "use_cases": [
+    "自托管管理场地预约与活动排期，需自动检测时间段冲突",
+    "需要导出标准 iCalendar (.ics) 日历供外部日历客户端订阅",
+    "以 Docker 或 Apache/Nginx + MySQL/PostgreSQL 部署中小型机构的活动审批系统"
+   ]
+  },
+  "sha": "22166d8f93c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8051d9aa8de7": {
+  "identity": {
+   "one_liner": "运行在 DeepSeek Harness 内的插件，沉淀语料、记忆、知识库并治理 AI 团队",
+   "review": "SuperFish 是一个 DSH 插件，把对话记录、结论与 Markdown 文档沉淀为语料、记忆与知识库三层存储，并提供带岗位、KR 与审批流程的项目推进小组，用于让多个真实 DSH 会话围绕项目推进。数据以三个 SQLite 库存放在本地。前置要求 DSH 0.3.0-rc.2 以上，安装后需重启宿主。",
+   "highlights": [
+    "提供语料（含中文 bigram FTS5 全文检索）、记忆、Markdown 知识库三层存储，支持两跳来源溯源",
+    "提供项目推进小组群聊指挥台，消息路由至真实 DSH 会话，支持岗位花名册与 KR 目标治理",
+    "职能发布走 structure/size/replay/no_regression 四门校验，由人工确认后发布"
+   ],
+   "use_cases": [
+    "需要在多次会话之间保留决定、偏好与教训的项目开发场景",
+    "由人负责拍板与验收、多个 AI 会话分工推进任务的团队流程",
+    "希望知识库以本地 Markdown 文件保存并可被 AI 按需查阅的个人知识管理"
+   ]
+  },
+  "sha": "8051d9aa8de7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b42bf8816f5b": {
+  "identity": {
+   "one_liner": "基于 DeepAgents 的后端工程实验项目，验证虚拟文件系统、SQLite 持久化与沙箱隔离执行",
+   "review": "该项目将 Agent 所需的文件读写、状态保存和代码执行拆分为多个小型后端实验，包含 StateBackend、SQLiteBackend 和 OpenSandbox 适配器三个实现，配套离线契约测试与真实虚拟机验收脚本。面向需要在 DeepAgents/LangGraph 应用中选型或实现 Agent 后端的开发者。仓库还提供带签名与原子指针的验收证据机制，以及由宿主程序强制执行的受限文件导入导出边界。",
+   "highlights": [
+    "实现三种后端：内置 StateBackend（LangGraph 内存检查点）、SQLiteBackend（文件/内存数据库持久化虚拟文件）、OpenSandbox 适配器（实现 BaseSandbox 接口，隔离执行）",
+    "提供带分页读取、expected_version 版本校验、grep/ls/glob 契约的文件协议，SQLite 实现使用 WAL、BEGIN IMMEDIATE 与游标分批查询",
+    "虚拟机验收生成含 HEAD、时间戳与 Ed25519 签名的 JSON 证据报告，并配套独立验签脚本"
+   ],
+   "use_cases": [
+    "在接入业务 Agent 应用前验证和比较不同后端（State/SQLite/OpenSandbox）的文件与执行契约",
+    "为需要持久化虚拟文件系统的 DeepAgents/LangGraph 应用导入 SQLiteBackend",
+    "通过带签名证据的验收脚本检验 OpenSandbox 沙箱的分页、限时执行与回收行为"
+   ]
+  },
+  "sha": "b42bf8816f5b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45827a2d8714": {
+  "identity": {
+   "one_liner": "基于 FastAPI、WebSockets、Redis Pub/Sub 与 PostgreSQL 的多游戏电竞赛事实时后端服务",
+   "review": "该仓库是一个独立运行的电竞赛事实时后端服务与公开门户 UI，覆盖 CODM、BGMI、Free Fire、FIFA/EA FC、Smash Karts 五类游戏，内置三种计分引擎（单败淘汰赛、大逃杀战队积分、个人混战）及地图 Veto 流程。状态变更先提交 PostgreSQL，再通过 Redis Pub/Sub 向 WebSocket 连接广播遥测事件，支持 Discord webhook 通知。面向需要赛事对阵、积分榜与实时推送能力的开发者或赛事运营方，可通过 Docker Compose 一键启动并运行 Alembic 迁移。",
+   "highlights": [
+    "实现三种计分引擎：4/8/16 支队伍的种子单败淘汰赛（含 BO1/BO3/BO5 地图 Veto 序列）、大逃杀 placement+kill 积分、8–12 人个人混战积分",
+    "每次状态变更先写入 PostgreSQL，再发布类型化 JSON TelemetryEvent 到 Redis 频道以实现跨 worker 的 WebSocket 广播",
+    "支持每场比赛的计分规则覆盖，并在完成时以原子方式冻结计分快照（scoring_snapshot）防止历史结果被追溯重算"
+   ],
+   "use_cases": [
+    "需要管理多游戏电竞赛事对阵树、地图 Ban/Pick 流程与积分榜的后端服务搭建",
+    "需要通过 WebSocket 向多个客户端实时推送比赛与锦标赛状态更新的场景",
+    "本地或容器化环境快速部署并演示赛事计分流程（docker-compose up + 种子脚本）"
+   ]
+  },
+  "sha": "45827a2d8714",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f754ec9e7d9b": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 React 的全栈求职门户及应聘流程追踪平台",
+   "review": "EvanzoFlow 是一个云部署的全栈招聘平台，为求职者和雇主提供职位检索、应聘与面试流程追踪、简历管理及公司目录。后端为 Docker 化的 Spring Boot REST API，前端为 React (Vite)，数据存储于 TiDB Cloud，使用 Upstash Redis 缓存和 ESCO 技能自动补全，并集成 Google Gemini AI 实现简历分析、JD 生成与人岗匹配。本地运行需 JDK、Node.js、MySQL、Redis 及 Gemini/Cloudinary 密钥。",
+   "highlights": [
+    "提供 AI 简历分析、JD 生成与人岗匹配三项 Gemini 功能",
+    "支持基于角色的 JWT 认证（Spring Security + BCrypt + HS256）与分页职位搜索过滤",
+    "集成 Cloudinary 简历/头像上传、Upstash Redis 缓存与 ESCO 技能自动补全"
+   ],
+   "use_cases": [
+    "求职者管理职位申请、面试安排与个人仪表盘",
+    "雇主发布职位并使用 AI 工具撰写 JD、筛选候选人简历",
+    "部署于 Vercel/Render 的云端求职招聘演示或学习项目"
+   ]
+  },
+  "sha": "f754ec9e7d9b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

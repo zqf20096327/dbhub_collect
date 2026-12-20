@@ -4433,5 +4433,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c23fe729eaaf": {
+  "identity": {
+   "one_liner": "运行于各 JS 环境的本地优先响应式 NoSQL 数据库，支持与自有后端实时复制",
+   "review": "RxDB 是一个面向 JavaScript 应用的本地优先 NoSQL 数据库，可在浏览器、Node.js、Electron、React Native、Capacitor、Deno、Bun 中运行。应用读写设备本地数据以支持离线使用，查询结果可被订阅以响应状态变化。数据通过与后端的两个 HTTP 端点（拉取/推送）实现复制，部分存储引擎属于付费的 Premium 版本。核心代码采用 Apache-2.0 许可证，通过 npm install rxdb rxjs 安装。",
+   "highlights": [
+    "存储层基于存储接口，可在 localStorage、IndexedDB、OPFS、SQLite、MongoDB、Memory 等引擎间切换",
+    "提供同步引擎，通过实现拉取与推送两个 HTTP 端点与任意后端实时复制，并有 GraphQL、CouchDB、Firestore 等现成插件",
+    "支持冲突处理、CRDT 合并、JSON schema 校验、schema 迁移、字段加密、压缩、附件存储等特性"
+   ],
+   "use_cases": [
+    "需要离线工作的应用（如巡检类应用）",
+    "多设备、多浏览器标签间实时同步数据的多人协作应用",
+    "在 Web 与移动端共享同一套 schema 与数据层的跨平台应用"
+   ]
+  },
+  "sha": "c23fe729eaaf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40ae8d0fcfcf": {
+  "identity": {
+   "one_liner": "PostgreSQL 的 R2DBC SPI 响应式驱动实现",
+   "review": "该项目是 R2DBC SPI 的 PostgreSQL 实现，README 说明其定位为底层驱动，供上层客户端库委托调用而非直接使用。支持 R2DBC 1.0、SCRAM 等认证、TLS、多主机故障转移、逻辑解码与 prepared statement。通过 Maven Central 以 org.postgresql:r2dbc-postgresql 坐标分发。使用需注意其非直接面向终端用户的定位及 pgpool 兼容模式限制。",
+   "highlights": [
+    "实现 R2DBC 1.0，支持 MD5、SASL/SCRAM 认证及 TLS 加密连接",
+    "支持多主机连接故障转移，可通过 targetServerType 区分主从节点",
+    "提供 Codec 扩展点用于注册自定义 PostgreSQL 数据类型处理"
+   ],
+   "use_cases": [
+    "在响应式 Java 应用中连接 PostgreSQL 数据库",
+    "主从架构下按 targetServerType 分离读写连接池",
+    "需要通过逻辑解码订阅 PostgreSQL 变更的场景"
+   ]
+  },
+  "sha": "40ae8d0fcfcf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0350e3caf2c5": {
+  "identity": {
+   "one_liner": "本地优先的 Android Markdown 笔记应用，笔记存储为设备上的纯 Markdown 文件",
+   "review": "Markleaf 是一款 Android Markdown 笔记应用，用 Kotlin 和 Jetpack Compose 编写。笔记以标题命名的 .md/.txt 文件形式存于本机，通过 SAF 镜像到用户选定的文件夹，同步交给外部应用完成，应用自身不上传数据。支持 GFM 表格、callout、wikilink 反链、#标签索引和 SQLite FTS 全文搜索。限制：只读取所选文件夹顶层文件，不进入子目录；编辑保存会按标题重命名文件。",
+   "highlights": [
+    "编辑器支持 / 快速插入、GFM 表格、checkbox、callout、wikilink 反链面板、脚注跳转和 10 种语言的代码块高亮",
+    "通过 SAF 将每条笔记镜像为用户选定文件夹中的 .md/.txt 文件，同步委托给外部应用；写入未识别的 frontmatter 字节级保留",
+    "组织机制为正文中的 #标签索引加 Room/SQLite FTS4 全文搜索，提供置顶/归档/回收站"
+   ],
+   "use_cases": [
+    "在 Android 设备上离线记录和整理 Markdown 笔记",
+    "与 Obsidian、Logseq 等共享同一文件夹的纯 .md 文件工作流（单层目录）",
+    "通过 Syncthing/NAS 等同步文件夹在多设备间携带笔记文件"
+   ]
+  },
+  "sha": "0350e3caf2c5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e35e7ade61a6": {
+  "identity": {
+   "one_liner": "面向部落事务部的AI奖学金管理平台，提交前预核验申请材料。",
+   "review": "Aarohan 是为印度部落事务部（MoTA）构建的奖学金与助学金管理平台，服务 ST 学生申请者、审核官员与部委管理员。其机制包括提交前扫描质量检测（模糊、对比度、倾斜）、跨文件姓名一致性比对、0-100% 就绪度评分，以及分屏核验工作台与三级审核队列。系统声明不替代国家奖学金门户（NSP），资格判定采用确定性规则引擎，AI 仅用于解释结果。",
+   "highlights": [
+    "提交前对上传证书做扫描质量分析（Laplacian 方差评估模糊度、灰度标准差评估对比度、亮度与倾斜检测）",
+    "基于 token-sort ratio 算法在申请表与证书间交叉核验姓名、出生日期、院校信息，并提供分屏 OCR 边界框标注的核验界面",
+    "按置信度将申请自动分流至三级审核队列（≥90% 常规、70-90% 官员复核、<70% 强制人工复核），并提供 0-100% 五因子加权的就绪度评分"
+   ],
+   "use_cases": [
+    "ST 学生在提交前检测扫描件质量、核验跨文件信息一致性并获取可解释的资格与就绪度反馈",
+    "一级审核官员使用分屏核验台比对表单数据与原始证书，派发结构化补件通知",
+    "部委管理员查看预算拨付、地区与性别覆盖率指标及系统性补件问题分析"
+   ]
+  },
+  "sha": "e35e7ade61a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ee30fe50faf": {
+  "identity": {
+   "one_liner": "只读仪表盘，回放五大预测市场对2026世界杯的定价与校准数据",
+   "review": "pm-watcher 在 2026 年世界杯期间每 30 秒采集 Polymarket、Kalshi、42、Manifold、Predict.fun 五个平台的定价，写入 SQLite，赛后转为纯静态存档站点，可在浏览器中按时间点回放原始行情。它不做交易、不连接钱包，用于赛后对比各平台定价与实际赛果（含 Brier 分数），面向关注预测市场校准的研究者与球迷。公开仓库仅含导出行情数据。",
+   "highlights": [
+    "每 30 秒轮询五个平台，记录约 20 万次定价变动至 SQLite，覆盖全部 104 场比赛",
+    "赛后转为静态站点，浏览器内按任意时间点重算服务端响应，经 20 个时间戳、11,808 字段逐位比对验证一致",
+    "支持 Champion 看板、分组、赛程、淘汰赛、新闻×赔率时间线、双语界面（英/中）及 Telegram 价差提醒（实时模式）"
+   ],
+   "use_cases": [
+    "回放并对比五平台对 2026 世界杯各场比赛的定价差异与分歧热力图",
+    "赛后分析平台校准度：对照实际赛果计算命中率与 Brier 分数排名",
+    "查看新闻事件前后 ±3 小时内各平台赔率变化的时间线关联"
+   ]
+  },
+  "sha": "9ee30fe50faf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "38187c0f9455": {
+  "identity": {
+   "one_liner": "自托管家庭物品清单系统，内置 REST API 与 MCP 服务器",
+   "review": "Ferret 是一个自托管的家居物品清单应用，以单个 Docker 容器加 SQLite 运行，用于记录房间、收纳箱、物品、收据、保修与保养计划等，面向家庭共享使用。它提供 REST API 与内置 MCP 服务器（56 个工具）供 Claude 等客户端查询和添加物品；上传文件按家庭密钥加密存储，API 密钥支持只读与过期设置，删除项保留 30 天。采用 MIT 许可，支持 x86-64 与 64 位 ARM。",
+   "highlights": [
+    "以单个 Docker 容器运行，使用 SQLite 存储，提供 REST API 与内置 MCP 服务器（56 个工具），支持只读密钥与过期/撤销",
+    "支持条码与 QR 扫描录入、打印收纳箱 QR 标签、照片添加物品、按名称/位置/语义搜索，以及保养提醒、库存与购物清单、外借记录、保险报告生成",
+    "上传文件按家庭密钥静态加密，含夜间备份与恢复检查；可选接入 Ollama、OpenAI 兼容服务等模型用于照片建议、收据读取与语义搜索，需人工确认后应用"
+   ],
+   "use_cases": [
+    "家庭资产记录：按房间登记物品、照片、价格与收据，生成保险理赔用的清单报告",
+    "收纳箱管理：为箱盒打印 QR 标签，扫码查看内部物品，或搜索定位物品所在箱子",
+    "通过 Claude 或其他 MCP 客户端以自然语言查询物品位置、录入新物品、扣减库存、查询保养与保修到期"
+   ]
+  },
+  "sha": "38187c0f9455",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35c9864dca57": {
+  "identity": {
+   "one_liner": "嵌入于 SQLite 的双层时态语句图库，以事实带 id 的元图机制记录交易时间与有效时间",
+   "review": "Tiramemsu 是一个以 Rust 库形式实现的嵌入式图数据库，运行在 rusqlite、浏览器端 SQLite WASM 上（另有实验性的 redb 支持），并发布到 PyPI、npm 与 crates.io。它将每条事实存为带 id 的行，使出处、置信度等可作为语句的语句叠层记录，同时保留交易时间与有效时间双时态。适用于需要审计事实来源与时间演变场景的 agent 记忆应用。注意 ELPI 推理需链接原生库且默认不启用。",
+   "highlights": [
+    "事实以 (eid, s, p, o) 行存储且每条带 id，id 可作为其他语句的主语或宾语，出处、置信度与信念可任意深度叠层",
+    "支持 SPARQL 1.1 与 openCypher 共享同一逻辑 IR，并提供 now、as_of、history、valid_at 等时态视图",
+    "可选启用向量检索、FTS5 文本召回、N3/Datalog/ELPI 推理、检查点与 copy-on-write 分支合并"
+   ],
+   "use_cases": [
+    "需要记录事实出处、置信度并可撤销与更正的 agent 记忆存储",
+    "需要按时间点查询历史状态（as-of/valid_at）的知识图谱应用",
+    "在单文件嵌入环境（含浏览器 WASM）中同时使用 SPARQL 与 Cypher 查询的 Rust/Python/Node 项目"
+   ]
+  },
+  "sha": "35c9864dca57",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cac04b88cd88": {
+  "identity": {
+   "one_liner": "基于 Apache Arrow Flight 的分布式向量引擎，面向 Agent 记忆共享场景",
+   "review": "Longbow 是一个用 Go 编写的分布式向量引擎，基于 Apache Arrow Flight 协议实现零拷贝数据传输，采用 shared-nothing 架构、一致性哈希与 SWIM 协议组网，面向 AI/Agent 工作负载。支持 HNSW 检索、多种距离度量与数据类型，需自建集群运行；GPU 加速需单独编译对应平台二进制。",
+   "highlights": [
+    "通过 Apache Arrow Flight（gRPC/HTTP2）提供数据与元数据分离的双端口服务，并附带 REST 与 GraphQL 接口",
+    "支持 Dense/Sparse/Hybrid/Geo/Temporal 等多种检索模式，提供 float32 至 turboquant 等多类型 128-3072 维向量的 SIMD 内核",
+    "通过环境变量配置内存软硬上限与存储引擎，暴露 100+ Prometheus 指标，WAL 配合 Parquet 快照实现持久化"
+   ],
+   "use_cases": [
+    "Agent 应用间共享向量记忆数据的集群部署",
+    "需要元数据过滤、混合检索或 GraphRAG 类查询的向量检索服务",
+    "使用 Go SDK 构建并需透明路由的客户端接入场景"
+   ]
+  },
+  "sha": "cac04b88cd88",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c412576a302": {
+  "identity": {
+   "one_liner": "基于 Flutter 与 MVVM 架构的待办事项与提醒应用",
+   "review": "这是一个 Flutter 编写的待办事项与提醒应用，采用 MVVM 架构并用 Provider 做状态管理，数据存于本地 SQLite（SQFLite）。除常规任务的增删改查外，它支持为单个任务设置多个提醒时间点，并集成 Google ML Kit 文字识别，可拍照提取文字生成任务。适用于想学习 Flutter MVVM 实现或需要离线任务提醒工具的 Android 用户。",
+   "highlights": [
+    "支持任务的创建、更新、删除，并可为单个任务设置多个提醒（截止前30分钟、前10分钟、截止后）",
+    "通过 flutter_local_notifications 提供带时区支持的本地通知",
+    "集成 google_mlkit_text_recognition，支持扫描图片提取文字并生成待办任务"
+   ],
+   "use_cases": [
+    "日常任务管理与本地提醒",
+    "通过拍摄图片（如便签、清单照片）识别文字快速创建任务",
+    "作为 Flutter MVVM 架构与 Provider 状态管理的参考代码"
+   ]
+  },
+  "sha": "2c412576a302",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2f4c8809a1f": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的新闻广播示例应用，经 RabbitMQ/Kafka 实现实时推送",
+   "review": "这是一个交互式新闻广播示例应用（PoC）：用户通过 REST API 发布新闻，消息经 RabbitMQ 广播、由 WebSocket 实时推送给浏览器端；用户点赞/点踩的反应经 Kafka 按 news ID 分区顺序处理后存入 PostgreSQL。多个 news-app 实例运行在 Nginx 负载均衡之后，整套服务用 Compose 编排，需 Java 25+，附带集成测试与基准测试脚本。",
+   "highlights": [
+    "提供 POST /api/news 发布新闻，并通过 RabbitMQ 与 WebSocket 实时广播给已连接客户端",
+    "用户点赞/点踩反应经 Kafka 主题按 news ID 分区，按顺序处理后存入 PostgreSQL",
+    "使用 Nginx 作为负载均衡，多实例部署，提供 Kafdrop 与 RabbitMQ UI 监控界面"
+   ],
+   "use_cases": [
+    "学习 Spring Boot 集成 WebSocket、RabbitMQ、Kafka、PostgreSQL 的参考示例",
+    "演示 Nginx 负载均衡下多实例的实时消息广播方案",
+    "配合作者 Medium 文章进行技术验证与基准测试练习"
+   ]
+  },
+  "sha": "d2f4c8809a1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3327f04c5107": {
+  "identity": {
+   "one_liner": "纯 Python 的 sqlite3 兼容 DB-API 2.0 驱动，经 Hrana/HTTP 连接 libSQL 服务器",
+   "review": "该包提供与 Python 标准库 sqlite3 接口兼容的驱动，通过 Hrana 协议（HTTP）连接 libSQL 服务器，也接受本地文件路径并转交 stdlib sqlite3 打开。异常复用 sqlite3 的类，导入后可保持原代码不变；支持同步与 asyncio 两套 API，附带 SQLAlchemy 方言。要求 Python 3.12+，唯一依赖为 httpx，PyPI 包名为 pylibsql-community。",
+   "highlights": [
+    "connect() 接受 libSQL 服务器 URL 或本地文件路径，连接行为、事务模式与异常类均沿用 sqlite3；threadsafety 为 2，等待服务器时不阻塞其他线程",
+    "提供 aconnect() 异步 API（基于 httpx.AsyncClient）与 SQLAlchemy 方言 sqlite+libsql:// / sqlite+aiolibsql://，可配合 ORM、RETURNING、Alembic 批处理迁移使用",
+    "每个请求带超时（连接 5 秒、发送/接收 30 秒），并提供 ConnectionLostError、StreamExpiredError、TransactionTimeoutError 三个 OperationalError 子类区分服务器问题；?mode=ro 可开启只读连接"
+   ],
+   "use_cases": [
+    "将使用 sqlite3 的 Python 代码接入 libSQL 服务器（如 Turso），只需更换导入",
+    "通过 SQLAlchemy/SQLModel 的 create_engine 切换 URL，将应用从本地 SQLite 文件迁移到 libSQL 服务器或反向迁回",
+    "需要 asyncio 支持、线程共享连接或只读访问的数据库应用"
+   ]
+  },
+  "sha": "3327f04c5107",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28ead8e8ad26": {
+  "identity": {
+   "one_liner": "自托管的单可执行看板，内置 MCP 服务器供 AI 代理与人类协作。",
+   "review": "Collattice 是一个自托管看板应用，数据存储于单个 SQLite 文件，通过 SSE 实时推送变更，内置 MCP 服务器以工具形式向 AI 代理暴露看板操作，同时提供拖拽、Markdown 渲染、跨板搜索等浏览器界面。面向需要在共享任务板上协作的小团队与 AI 代理框架。部署为单进程（默认）或 API 与 Portal 分离托管两种形态。",
+   "highlights": [
+    "内置 MCP 服务器（Streamable HTTP），代理可创建、移动、评论、归档卡片及搜索、管理附件",
+    "基于 Server-Sent Events 的实时同步，变更流式推送到所有已连接客户端",
+    "单可执行文件加嵌入式 SQLite 存储，支持出站 Webhook（可选 HMAC 签名与投递日志）"
+   ],
+   "use_cases": [
+    "人与 AI 代理共享同一块看板进行任务协作",
+    "为多代理系统或代理框架提供共享任务板",
+    "小团队在可信局域网内自托管项目管理工具"
+   ]
+  },
+  "sha": "28ead8e8ad26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dac93c4d15e8": {
+  "identity": {
+   "one_liner": "未明子公开视频的 ASR 转录、精校文字稿与评论归档，支持 SQLite FTS5 全文检索。",
+   "review": "该仓库收录未明子（B站/YouTube）公开视频的文字稿、字幕、动态、专栏与精选评论，提供 qwen3-asr 原始转录与润色 Markdown 两种版本，通过脚本从 GitHub Releases 按需下载，并附带 SQLite FTS5 本地检索库，仅存储文字与图片。适用于需要检索、备份该创作者公开内容的个人用户；仓库声明二创不获任何授权，收录内容不在 MIT 协议覆盖范围内。",
+   "highlights": [
+    "收录 1,797 条视频、2,088 个分P、约 2,411 万字的润色 Markdown 文字稿，以及约 1,690 小时音频的 ASR 转录（.txt/.srt/词级 .json）",
+    "包含 B 站与 YouTube 的视频清单、2,784 条动态、71 篇专栏和约 21.7 万条精选评论，提供本地 SQLite FTS5 全文检索",
+    "下载脚本仅依赖 Python 3.10+ 标准库，支持 light/media/raw/full/db 五种 --preset 按需下载"
+   ],
+   "use_cases": [
+    "在本地按关键词搜索某句话出自哪一期视频（检索词至少 3 个字）",
+    "通过 catalog/ 下的 CSV 目录在线按标题、日期或 BV 号/YouTube ID 查找期数",
+    "下载 raw 或 full 预设获取原始评论、逐字时间轴 JSON 等数据，用于文本处理与分析"
+   ]
+  },
+  "sha": "dac93c4d15e8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90aaa70b423c": {
+  "identity": {
+   "one_liner": "模块化 Android APK/XAPK 静态分析与解包工具包，基于 SQLite FTS5 索引。",
+   "review": "DexSect 是面向安全研究人员、恶意软件分析师、DFIR 团队和 Android 工程师的静态逆向工具包。它接受 .apk/.xapk/.dex/.so 等输入，构建 SQLite+FTS5 索引的工作区，执行 153 项提取目录检查，支持跨层追踪、版本 diff、SARIF 2.1.0 输出和 10 种语言的 HTML 报告。仅依赖 Python 3.10+ 标准库，运行于 Linux/macOS/Windows/Termux。",
+   "highlights": [
+    "提供 153 项 SQLite FTS5 索引的静态检查目录，带文件/行级溯源与置信度评分",
+    "支持拆分包（.xapk/.apks/.apkm）、嵌套 APK/隐藏 DEX 恢复及剥离 ELF（PT_DYNAMIC 回退）解析",
+    "支持跨层追踪（trace）、版本 diff（diff）、内置规则包、SARIF 2.1.0 导出与 10 语言 HTML 报告"
+   ],
+   "use_cases": [
+    "对 APK、拆分包或独立 .dex/.so 文件进行静态逆向与目录化检查",
+    "处理大体积多 DEX 应用或资源混淆（如 AndResGuard）导致 jadx/apktool 失败的场景",
+    "分析 Flutter、React Native（Hermes）、Unity（IL2CPP）等框架应用的二进制逻辑"
+   ]
+  },
+  "sha": "90aaa70b423c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e6ea91f826b": {
+  "identity": {
+   "one_liner": "离线优先的 SQL 审计引擎，支持 MySQL/TiDB/PostgreSQL/ClickHouse 的 DDL/DML 规则审查",
+   "review": "DeltaScope 是一个 Go 编写的 SQL 审计工具，提供 CLI、HTTP 服务和 MCP 服务器三种形态，用于审查 MySQL、TiDB、PostgreSQL、ClickHouse 的 DDL/DML 变更。它可离线运行，也可连接数据库获取元数据。输出 verdict 与带规则 ID 的 findings，支持 preset 策略、覆盖无效语句标记为 unverified。适合需要将 SQL 审计接入 CI/CD 或 AI 工作流的开发团队。",
+   "highlights": [
+    "提供 CLI、HTTP 与 MCP 接口，输出 markdown/json/sarif/github-actions/gitlab-codequality 等格式",
+    "支持 --preset 内置策略基线、YAML overrides 合并与 --fail-on 阈值控制",
+    "离线审计时对无法验证的语句生成 evidence_gaps 并将 verdict 降级为 review"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中对迁移 SQL 文件执行审计并按阈值阻断",
+    "为支持 MCP 的 AI 客户端提供 SQL 审查工具",
+    "对 MySQL/TiDB/PostgreSQL 的 DDL 变更做离线规则检查，无数据库连接时也能运行"
+   ]
+  },
+  "sha": "3e6ea91f826b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ca34fa756e0": {
+  "identity": {
+   "one_liner": "本地优先的跑步训练数据平台，整合多源数据并做确定性分析与AI辅助复盘",
+   "review": "StrideFlux 将 Garmin、COROS 及手动导入的跑步记录统一为同一套活动模型存储于本机 SQLite，由后端确定性代码计算统计与分段，AI Agent 仅在工具计算结果上做解释和复盘。数据默认留在本机，服务只监听 127.0.0.1；适合同时使用多个数据源且希望数据不离开电脑的跑者。当前仅验证 Windows x64，FIT 运动流受厂商每日 50 个文件的下载配额限制。",
+   "highlights": [
+    "支持 Garmin（MCP Sidecar）、COROS（OAuth PKCE）与手动文件导入，以幂等键去重映射为统一活动模型",
+    "训练统计由后端确定性计算并支持复算，Agent 含 27 个受控只读工具，默认 read_only 模式，写文件需工作区授权与逐次审批",
+    "凭证经 AES-GCM 加密存储并由 Windows DPAPI 保护；FIT 解码含七道校验，流补全任务配额感知、可中断续跑"
+   ],
+   "use_cases": [
+    "将分散在 Garmin 与 COROS 平台的训练记录汇总到本机统一浏览和统计分析",
+    "在模型服务（OpenAI 兼容 API）辅助下生成训练复盘、计划草稿等 Markdown 报告",
+    "手动导入 FIT 等训练文件进行分段、心率、配速等周期化分析"
+   ]
+  },
+  "sha": "7ca34fa756e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

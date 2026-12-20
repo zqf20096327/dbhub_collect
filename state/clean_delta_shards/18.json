@@ -35995,5 +35995,4639 @@
    ]
   ],
   "at": "2026-12-17"
+ },
+ "04ee6fb5abde+2": {
+  "fn": "xerial/sqlite-jdbc",
+  "clean_ver": "2",
+  "raw_lines": 38,
+  "ops": [
+   [
+    "equal",
+    0,
+    38,
+    0,
+    38
+   ],
+   [
+    "delete",
+    38,
+    39,
+    38,
+    38
+   ],
+   [
+    "equal",
+    39,
+    40,
+    38,
+    39
+   ],
+   [
+    "replace",
+    40,
+    41,
+    39,
+    40,
+    [
+     "> java -classpath \".;sqlite-jdbc-{project-version}.jar\" Sample # in Windows"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    42,
+    40,
+    41
+   ],
+   [
+    "replace",
+    42,
+    43,
+    41,
+    42,
+    [
+     "> java -classpath \".:sqlite-jdbc-{project-version}.jar\" Sample # in macOS or Linux"
+    ]
+   ],
+   [
+    "equal",
+    43,
+    47,
+    42,
+    46
+   ],
+   [
+    "delete",
+    47,
+    48,
+    46,
+    46
+   ],
+   [
+    "equal",
+    48,
+    52,
+    46,
+    50
+   ],
+   [
+    "replace",
+    52,
+    58,
+    50,
+    55,
+    [
+     " import java.sql.Connection;",
+     " import java.sql.DriverManager;",
+     " import java.sql.ResultSet;",
+     " import java.sql.SQLException;",
+     " import java.sql.Statement;"
+    ]
+   ],
+   [
+    "equal",
+    58,
+    59,
+    55,
+    56
+   ],
+   [
+    "replace",
+    59,
+    73,
+    56,
+    70,
+    [
+     " public class Sample",
+     " {",
+     " public static void main(String[] args)",
+     " {",
+     " // NOTE: Connection and Statement are AutoCloseable.",
+     " // Don't forget to close them both in order to avoid leaks.",
+     " try",
+     " (",
+     " // create a database connection",
+     " Connection connection = DriverManager.getConnection(\"jdbc:sqlite:sample.db\");",
+     " Statement statement = connection.createStatement();",
+     " )",
+     " {",
+     " statement.setQueryTimeout(30); // set timeout to 30 sec."
+    ]
+   ],
+   [
+    "equal",
+    73,
+    74,
+    70,
+    71
+   ],
+   [
+    "replace",
+    74,
+    96,
+    71,
+    91,
+    [
+     " statement.executeUpdate(\"drop table if exists person\");",
+     " statement.executeUpdate(\"create table person (id integer, name string)\");",
+     " statement.executeUpdate(\"insert into person values(1, 'leo')\");",
+     " statement.executeUpdate(\"insert into person values(2, 'yui')\");",
+     " ResultSet rs = statement.executeQuery(\"select * from person\");",
+     " while(rs.next())",
+     " {",
+     " // read the result set",
+     " System.out.println(\"name = \" + rs.getString(\"name\"));",
+     " System.out.println(\"id = \" + rs.getInt(\"id\"));",
+     " }",
+     " }",
+     " catch(SQLException e)",
+     " {",
+     " // if the error message is \"out of memory\",",
+     " // it probably means no database file is found",
+     " e.printStackTrace(System.err);",
+     " }",
+     " }",
+     " }"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    116,
+    91,
+    111
+   ],
+   [
+    "replace",
+    116,
+    118,
+    111,
+    113,
+    [
+     "|Windows|✔|✔|||✔|✔||",
+     "|macOS||✔||||✔||"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    119,
+    113,
+    114
+   ],
+   [
+    "replace",
+    119,
+    122,
+    114,
+    117,
+    [
+     "|Linux (musl)|✔|✔||||✔||",
+     "|FreeBSD|✔|✔||||✔||",
+     "|link:USAGE.md[Android (API Level 24+)]|✔|✔|✔|||✔||"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    160,
+    117,
+    155
+   ],
+   [
+    "delete",
+    160,
+    161,
+    155,
+    155
+   ],
+   [
+    "equal",
+    161,
+    162,
+    155,
+    156
+   ],
+   [
+    "delete",
+    162,
+    163,
+    156,
+    156
+   ],
+   [
+    "equal",
+    163,
+    171,
+    156,
+    164
+   ],
+   [
+    "delete",
+    171,
+    172,
+    164,
+    164
+   ],
+   [
+    "equal",
+    172,
+    173,
+    164,
+    165
+   ],
+   [
+    "replace",
+    173,
+    180,
+    165,
+    172,
+    [
+     " <groupId>org.graalvm.buildtools</groupId>",
+     " <artifactId>native-maven-plugin</artifactId>",
+     " <configuration>",
+     " <buildArgs>",
+     " <buildArg>-Dorg.sqlite.lib.exportPath=${project.build.directory}</buildArg>",
+     " </buildArgs>",
+     " </configuration>"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    172,
+    173
+   ],
+   [
+    "delete",
+    181,
+    182,
+    173,
+    173
+   ],
+   [
+    "equal",
+    182,
+    191,
+    173,
+    182
+   ],
+   [
+    "delete",
+    191,
+    192,
+    182,
+    182
+   ],
+   [
+    "equal",
+    192,
+    193,
+    182,
+    183
+   ],
+   [
+    "replace",
+    193,
+    198,
+    183,
+    188,
+    [
+     " <dependency>",
+     " <groupId>org.xerial</groupId>",
+     " <artifactId>sqlite-jdbc</artifactId>",
+     " <version>{project-version}</version>",
+     " </dependency>"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    199,
+    188,
+    189
+   ],
+   [
+    "delete",
+    199,
+    200,
+    189,
+    189
+   ],
+   [
+    "equal",
+    200,
+    209,
+    189,
+    198
+   ],
+   [
+    "delete",
+    209,
+    211,
+    198,
+    198
+   ],
+   [
+    "equal",
+    211,
+    212,
+    198,
+    199
+   ],
+   [
+    "replace",
+    212,
+    213,
+    199,
+    200,
+    [
+     "Comment: C1CB A75E C9BD 0BAF 8061 9354 59E0 5CE6 1818 7ED4"
+    ]
+   ],
+   [
+    "equal",
+    213,
+    228,
+    200,
+    215
+   ],
+   [
+    "delete",
+    228,
+    230,
+    215,
+    215
+   ],
+   [
+    "equal",
+    230,
+    243,
+    215,
+    228
+   ],
+   [
+    "delete",
+    243,
+    244,
+    228,
+    228
+   ],
+   [
+    "equal",
+    244,
+    248,
+    228,
+    232
+   ],
+   [
+    "delete",
+    248,
+    249,
+    232,
+    232
+   ],
+   [
+    "equal",
+    249,
+    251,
+    232,
+    234
+   ],
+   [
+    "delete",
+    251,
+    252,
+    234,
+    234
+   ],
+   [
+    "equal",
+    252,
+    253,
+    234,
+    235
+   ],
+   [
+    "replace",
+    253,
+    256,
+    235,
+    238,
+    [
+     " <groupId>org.xerial</groupId>",
+     " <artifactId>sqlite-jdbc</artifactId>",
+     " <version>{project-version}</version>"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    257,
+    238,
+    239
+   ],
+   [
+    "delete",
+    257,
+    258,
+    239,
+    239
+   ],
+   [
+    "equal",
+    258,
+    267,
+    239,
+    248
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "54583e113c85+2": {
+  "fn": "reacher-z/Awesome-CUA",
+  "clean_ver": "2",
+  "raw_lines": 1,
+  "ops": [
+   [
+    "replace",
+    0,
+    1,
+    0,
+    1,
+    [
+     "Awesome CUA: computer-use agent research, data and tools connected to original sources "
+    ]
+   ],
+   [
+    "equal",
+    1,
+    4,
+    1,
+    4
+   ],
+   [
+    "replace",
+    4,
+    5,
+    4,
+    5,
+    [
+     "**English** · 简体中文"
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    5,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "**Search the website** · **Papers** · **Topics** · **Data** · **API** · **Agent guide** · **Contribute**"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    7,
+    8
+   ],
+   [
+    "replace",
+    8,
+    11,
+    8,
+    9,
+    [
+     "Curated resources Reviewed papers and surveys Last successful scan Hugging Face dataset MIT license"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    9,
+    10
+   ],
+   [
+    "replace",
+    12,
+    13,
+    10,
+    11,
+    [
+     "If this collection is useful, a star on GitHub helps others find it."
+    ]
+   ],
+   [
+    "equal",
+    13,
+    14,
+    11,
+    12
+   ],
+   [
+    "replace",
+    14,
+    15,
+    12,
+    13,
+    [
+     "Curated entries were reviewed against a first-party source snapshot; records awaiting review have their bibliographic identity checked; candidates are discovered identifiers awaiting resolution. Coverage ledger"
+    ]
+   ],
+   [
+    "equal",
+    15,
+    18,
+    13,
+    16
+   ],
+   [
+    "replace",
+    18,
+    21,
+    16,
+    19,
+    [
+     "|Website reconstruction|Browser agents|",
+     "|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|WebsiteBench Can AI agents rebuild websites through browser exploration? ★ Star on GitHub|ClawBench Open-source benchmark for browser AI agents on daily tasks. ★ Star on GitHub|"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    22,
+    19,
+    20
+   ],
+   [
+    "replace",
+    22,
+    23,
+    20,
+    21,
+    [
+     "**Featured:** Awesome Reverse Engineering Anything — a collection of tools, case studies and research for reverse-engineering websites, games, apps, native binaries, firmware and protocols."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    25,
+    21,
+    23
+   ],
+   [
+    "replace",
+    25,
+    40,
+    23,
+    24,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    42,
+    24,
+    26
+   ],
+   [
+    "replace",
+    42,
+    49,
+    26,
+    33,
+    [
+     "|Your task|Start here|What you can find|",
+     "|-------------------|------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|",
+     "|Find papers|Surveys · Paper–asset connections|Reviewed surveys first, then the code, datasets and models linked to papers through reviewed primary evidence.|",
+     "|Choose a benchmark|Benchmark guide|Platforms, tasks, evaluators, and versions to compare.|",
+     "|Find training data|Training-data guide|Supervision, splits, count units, and data licenses.|",
+     "|Build an agent|Agents · Frameworks|Implementation entry points, supported platforms, and papers.|",
+     "|Use RAG or an agent|RAG documents · RAG manifest|Retrieval documents with review states and sources, and their checksum manifest.|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    50,
+    33,
+    34
+   ],
+   [
+    "replace",
+    50,
+    52,
+    34,
+    35,
+    [
+     " Local examples (after cloning; Python 3.11+, no dependencies required) "
+    ]
+   ],
+   [
+    "equal",
+    52,
+    57,
+    35,
+    40
+   ],
+   [
+    "replace",
+    57,
+    61,
+    40,
+    41,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    41,
+    42
+   ],
+   [
+    "delete",
+    62,
+    68,
+    42,
+    42
+   ],
+   [
+    "equal",
+    68,
+    73,
+    42,
+    47
+   ],
+   [
+    "delete",
+    73,
+    75,
+    47,
+    47
+   ],
+   [
+    "equal",
+    75,
+    77,
+    47,
+    49
+   ],
+   [
+    "replace",
+    77,
+    93,
+    49,
+    64,
+    [
+     "|Browse|What you find|Entries|",
+     "|------------------------------------------------|-------------------------------------------------------------|------:|",
+     "|Research by topic|Reviewed papers grouped by topic|1,681|",
+     "|Full bibliography|All paper and survey records, including those awaiting review|3,153|",
+     "|Surveys|Surveys of computer-use agent research|37|",
+     "|Learning resources|Courses and tutorials|38|",
+     "|Datasets|Training and evaluation data for GUI agents|278|",
+     "|Benchmarks|Evaluation environments and task suites|309|",
+     "|Models and checkpoint releases|Checkpoints and model families|475|",
+     "|Agents|Open implementations that act on a computer|479|",
+     "|Frameworks|Code for building and evaluating agents|673|",
+     "|Infrastructure|Sandboxes, VMs, device farms and environments|122|",
+     "|Tools|Evaluation harnesses, recorders and other utilities|1,162|",
+     "|Products|Computer-use products from vendors and projects|75|",
+     "|Publishers and brands|Publishers and brands connected to cataloged resources|19|"
+    ]
+   ],
+   [
+    "equal",
+    93,
+    94,
+    64,
+    65
+   ],
+   [
+    "replace",
+    94,
+    96,
+    65,
+    66,
+    [
+     "**By platform:** Web **2,746** · Desktop **1,832** · Windows **587** · macOS **597** · Linux **550** · Android **745** · iOS **120** · HarmonyOS **10** · Cross-platform **759**"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    103,
+    66,
+    73
+   ],
+   [
+    "replace",
+    103,
+    109,
+    73,
+    79,
+    [
+     "- llms.txt - Navigation file for language models.",
+     "- llms-full.txt - Curated annotations in Markdown.",
+     "- Catalog JSONL - Complete catalog with one resource per line.",
+     "- Download manifest - Export counts, byte sizes and SHA-256 checksums.",
+     "- Atom feed - Research updates as an Atom feed.",
+     "- Hugging Face dataset - Read-only mirror; metadata_only and github_candidates are unreviewed."
+    ]
+   ],
+   [
+    "equal",
+    109,
+    116,
+    79,
+    86
+   ],
+   [
+    "replace",
+    116,
+    117,
+    86,
+    87,
+    [
+     "Agent instructions"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    118,
+    87,
+    88
+   ],
+   [
+    "replace",
+    118,
+    119,
+    88,
+    89,
+    [
+     "Discovery is scheduled **at 00:07, 08:07 and 16:07 UTC**. Actual scan results · Schedule and safeguards."
+    ]
+   ],
+   [
+    "equal",
+    119,
+    120,
+    89,
+    90
+   ],
+   [
+    "replace",
+    120,
+    121,
+    90,
+    91,
+    [
+     "Read the research survey — Methods, evaluation, human agency, and reusable research assets. English working manuscript with a versioned bibliography and reading register."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    126,
+    91,
+    96
+   ],
+   [
+    "replace",
+    126,
+    128,
+    96,
+    97,
+    [
+     " Show the highlights tables "
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    97,
+    98
+   ],
+   [
+    "delete",
+    129,
+    130,
+    98,
+    98
+   ],
+   [
+    "equal",
+    130,
+    132,
+    98,
+    100
+   ],
+   [
+    "replace",
+    132,
+    139,
+    100,
+    107,
+    [
+     "|Date|Survey|Environments|",
+     "|----------|---------------------------------------------------------------------------------------------------------------------------------------|--------------|",
+     "|2026‑11‑04|GUI Grounding for Computer-Use Agents: A Survey|Unspecified|",
+     "|2026‑10‑21|Multimodal Embodied Agents: A Unified Capability-centric Perspective from Computer-Use to Robot-Use|Unspecified|",
+     "|2026‑10‑14|Seeing, Maintaining, and Learning: The Evolution of Multimodal Agent Memory|Unspecified|",
+     "|2026‑09‑02|Efficient GUI Agents: A Systems Survey of Observation, Memory, Action, and Runtime Optimization|Cross-platform|",
+     "|2026‑08‑30|A Systematic Survey of Agentic Skills: Architecture, Lifecycle, and Security|Cross-platform|"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    142,
+    107,
+    110
+   ],
+   [
+    "replace",
+    142,
+    150,
+    110,
+    118,
+    [
+     "|Resource|Mentions|Environments|Paper|License|Description|",
+     "|------------------------------------------------------------------------------|-------:|------------------------------|-----------------------------------------------------|---------------|-----------------------------------------------------------------------------------|",
+     "|OSWorld|60|Desktop, Linux, Windows, macOS|2404.07972 (2024)|code Apache-2.0|Execution-based evaluation of agents performing tasks in real desktop environments.|",
+     "|WebArena|31|Web|2307.13854 (2023)|code Apache-2.0|Self-hosted web environments and tasks for evaluating autonomous web agents.|",
+     "|AndroidWorld|22|Android|2405.14573 (2024)|code Apache-2.0|Android environment with programmatic task evaluation for mobile agents.|",
+     "|BrowserGym|16|Web|2412.05467 (2024)|code Apache-2.0|Unified interfaces for browser-agent tasks and benchmark environments.|",
+     "|ScreenSpot Pro|15|Desktop, Windows, macOS, Linux|—|code MIT|GUI grounding benchmark focused on professional high-resolution interfaces.|",
+     "|VisualWebArena|14|Web|2401.13649 (2024)|—|Visually grounded web tasks extending the WebArena evaluation setting.|"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    153,
+    118,
+    121
+   ],
+   [
+    "replace",
+    153,
+    161,
+    121,
+    129,
+    [
+     "|Resource|Mentions|Environments|Paper|License|Description|",
+     "|------------------------------------------------------------------------|-------:|--------------|-----------------------------------------------------|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|UI-TARS|25|Cross-platform|2501.12326 (2025)|code Apache-2.0|Native GUI agent models; UI-TARS-1.5 adds reinforcement-learned reasoning before acting and an open 7B checkpoint, and UI-TARS-2 extends to games, code and tool use.|",
+     "|SeeClick|18|Cross-platform|2401.10935 (2024)|code Apache-2.0|GUI grounding model trained to locate visual interface elements.|",
+     "|Qwen2-VL-7B-Instruct|11|Unspecified|—|weights apache-2.0|An instruction-tuned 7B multimodal model for image and video understanding; its card describes visually guided operation of mobile devices.|",
+     "|Aguvis|8|Cross-platform|2412.04454 (2024)|—|Vision-based GUI agent models with unified action representations.|",
+     "|GUI-Actor|7|Cross-platform|2506.03143 (2025)|code MIT|GUI grounding model with attention-based action localization.|",
+     "|OpenCUA|7|Desktop|2508.09123 (2025)|code MIT|Open computer-use research stack including models and training resources.|"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    164,
+    129,
+    132
+   ],
+   [
+    "replace",
+    164,
+    172,
+    132,
+    140,
+    [
+     "|Resource|Mentions|Environments|Paper|License|Description|",
+     "|------------------------------------------------------------------------------|-------:|-------------------------------------|-----------------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|ScreenSpot-Pro data|12|Desktop, Windows, macOS, Linux|2504.07981 (2025)|data mit|High-resolution professional interface screenshots and target annotations for evaluating instruction-based GUI localization.|",
+     "|OS-Genesis|11|Cross-platform|2412.19723 (2024)|—|Interaction-driven pipeline that synthesizes mobile and web GUI agent trajectories without human supervision or predefined tasks, via reverse task synthesis and a trajectory reward model.|",
+     "|AMEX dataset release|7|Android|2407.17490 (2024)|data cc-by-4.0|Official Hub release of AMEX: Android app screenshots annotated for interactive-element grounding, screen and element functionality, and instructions with stepwise GUI-action chains.|",
+     "|Holo4 Trajectories|6|Web, Desktop, Android, Cross-platform|—|data apache-2.0|Dataset of 7,366 computer-use agent execution trajectories from Holo4 27B and Holo4 35B-A3B, recording step-level reasoning, actions, tool results, and screenshots.|",
+     "|GroundCUA dataset|5|Desktop, Windows, macOS, Linux|2511.07332 (2025)|data mit|Desktop GUI-grounding data from the GroundCUA project: PNG screenshots of 87 applications paired by hash with JSON lists of element boxes, visible text and optional coarse categories.|",
+     "|GUI-Actor data|5|Unspecified|2506.03143 (2025)|—|A processed screenshot and bounding-box collection released for training GUI-Actor visual grounding models.|"
+    ]
+   ],
+   [
+    "equal",
+    172,
+    175,
+    140,
+    143
+   ],
+   [
+    "replace",
+    175,
+    183,
+    143,
+    151,
+    [
+     "|Resource|Mentions|Environments|Paper|License|Description|",
+     "|----------------------------------------------------------------------------------------------------|-------:|-------------------------------------------------------|-----------------------------------------------------|--------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|Browser Use|57|Web|—|code MIT|Open-source browser agent library that runs locally with any LLM against a local or cloud browser, and also serves as a CLI for coding agents and as a driver for Claude's browser toolset.|",
+     "|Cua|41|Desktop|—|code MIT|Monorepo behind Cua Spaces, which gives agents full macOS or Linux desktops, plus Cua Driver for operating native apps, Lume for Apple Silicon VMs, Cua Bench and the CUA-S1 decision models.|",
+     "|Epic EHR Browser Automation|13|Web|—|code MIT|A browser automation scaffold for Epic EHR workflows such as appointments, patient lookup, notes and messaging. It documents authentication, sessions and example actions.|",
+     "|MaaFramework|13|Cross-platform, Desktop, Windows, Linux, macOS, Android|—|—|MaaFramework is an image-recognition automation framework for black-box testing, with a low-code task pipeline and documented integration and API interfaces.|",
+     "|SCALE-CUA (THUDM)|12|Desktop|2607.11185 (2026)|—|Computer-use training framework with VeriGen task synthesis, adaptive rollout sampling, and visual-context segmentation.|",
+     "|WebMCP|12|Web|—|—|A client-side web API proposal that lets pages expose structured JavaScript tools to browser agents. Agents can invoke page functions while sharing the visible interface and context with users.|"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    186,
+    151,
+    154
+   ],
+   [
+    "replace",
+    186,
+    198,
+    154,
+    162,
+    [
+     "|Resource|Mentions|Environments|Paper|License|Description|",
+     "|------------------------------------------------------------|-------:|---------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|Hermes Agent|28|Cross-platform, Desktop, Web, Linux, macOS, Windows|—|code MIT|Hermes Agent is a self-improving autonomous agent by Nous Research with procedural skill synthesis, browser control, and multi-platform sandboxes.|",
+     "|Mobile-Agent|27|Android, Cross-platform|2401.16158 (2024), 2406.01014 (2024), 2508.15144 (2025), 2602.16855 (2026)|code MIT|Mobile device agent family using visual interface interaction.|",
+     "|OpenClaw|17|Cross-platform, Desktop, Web, macOS, Windows, Linux|—|code MIT|OpenClaw is an open-source personal computer-use assistant that executes browser, desktop, terminal, and messaging workflows across local devices.|",
+     "|OpenAI Codex CLI|16|Cross-platform, Desktop, macOS, Linux, Windows|—|code Apache-2.0|OpenAI Codex CLI is a local terminal and desktop coding agent that executes commands and edits files inside OS-enforced sandboxes.|",
+     "|OpenAdapt|11|Desktop|—|code MIT|Tools for learning and automating workflows from desktop demonstrations.|",
+     "|Agent S|10|Desktop|2410.08164 (2024), 2504.00906 (2025), 2510.02250 (2025)|code Apache-2.0|Simular's open-source framework for computer-use agents that click, type and scroll through desktop and web apps on macOS, Windows and Linux; its third generation, Agent S3, reports 72.6% on OSWorld.|"
+    ]
+   ],
+   [
+    "equal",
+    198,
+    203,
+    162,
+    167
+   ],
+   [
+    "replace",
+    203,
+    205,
+    167,
+    168,
+    [
+     " Show the recently reviewed table "
+    ]
+   ],
+   [
+    "equal",
+    205,
+    206,
+    168,
+    169
+   ],
+   [
+    "replace",
+    206,
+    224,
+    169,
+    183,
+    [
+     "|Reviewed|Resource|Kind|Environments|Description|",
+     "|----------|------------------------------------------------------------------------------|---------|----------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|",
+     "|2026‑12‑09|OpenSkill|framework|Cross-platform|Open-world agent self-evolution framework that retrieves documentation and verification anchors to synthesize reusable SKILL.md modules and isolated Docker pytest verifiers across Harbor tasks.|",
+     "|2026‑11‑10|Strawberry|product|Web|Agentic desktop browser for macOS and Windows whose AI companions open sites, click through flows and work inside the user's signed-in accounts, asking for approval before sending, paying or deleting.|",
+     "|2026‑11‑10|Hermes Jev Skills|tool|Web, Desktop, macOS|SKILL.md skills for Hermes, Claude Code and Codex agents that pass small decisions to the Jev model, including desktop and browser skills in which Jev picks each next action from a caller-built table.|",
+     "|2026‑11‑10|Scrapling|tool|Web|A Python scraping framework with HTTP and stealth browser fetchers and spiders, plus an MCP server whose seventeen tools let AI agents click, fill forms, type and take screenshots in browser sessions.|",
+     "|2026‑11‑10|Operit2|agent|Web, Desktop, Windows, macOS, Linux, Android, iOS, HarmonyOS, Cross-platform|A cross-device personal agent in preview that continues conversations and tasks across phones, desktops and cloud nodes, with file, terminal and browser tools that click, type and snapshot web pages.|",
+     "|2026‑11‑10|MCP Link|tool|Web|A browser extension that lets chat AIs such as ChatGPT and Claude call user-approved MCP tools; with the companion MCP Link Server it adds automated browsing and web interactions.|",
+     "|2026‑11‑10|idevice|tool|iOS|A Rust library that talks to iOS device services over lockdownd, usbmuxd and RSD, with features for screenshots, SpringBoard control, app installation and launching WebDriverAgent runners.|",
+     "|2026‑11‑10|AI GameStore|benchmark|Web|A benchmark of 100 games adapted from App Store and Steam charts into web-playable versions, with a Playwright harness that sends game screenshots to vision-language models and executes their key presses.|",
+     "|2026‑11‑10|Nakama|agent|Web|A team AI agent platform, run as managed cloud or one Docker container, whose agents can drive a per-user Kernel cloud browser or Chrome on the server to open pages, click and fill forms.|",
+     "|2026‑11‑10|Patchright Python|tool|Web|Patchright Python is the Python package of Patchright: a patched Playwright that drives Chromium through the usual sync and async APIs with automation leaks removed.|",
+     "|2026‑11‑10|Patchright NodeJS|tool|Web|Patchright NodeJS is the Node.js package of Patchright: a patched Playwright that drives Chromium through the standard JavaScript API with automation leaks removed.|",
+     "|2026‑11‑10|Patchright .NET|tool|Web|Patchright .NET is the .NET package of Patchright: a patched Playwright that replaces the Microsoft.Playwright package and drives Chromium with automation leaks removed.|"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    227,
+    183,
+    186
+   ],
+   [
+    "replace",
+    227,
+    228,
+    186,
+    187,
+    [
+     "Use the interactive website to search and filter all resources, inspect source evidence, switch between English and Chinese, or download the complete catalog. Website development and publishing."
+    ]
+   ],
+   [
+    "equal",
+    228,
+    229,
+    187,
+    188
+   ],
+   [
+    "replace",
+    229,
+    230,
+    188,
+    189,
+    [
+     "The data hub and its Chinese version organize public downloads into six groups: complete catalog, RAG documents, citations, topics and comparisons, sources and review status, and schemas. Cloning still gives you the complete source catalog; the hub provides exports from its published snapshot."
+    ]
+   ],
+   [
+    "equal",
+    230,
+    233,
+    189,
+    192
+   ],
+   [
+    "replace",
+    233,
+    234,
+    192,
+    193,
+    [
+     "Computer-use agent guides · Static resource directory · Search and AI discovery"
+    ]
+   ],
+   [
+    "equal",
+    234,
+    235,
+    193,
+    194
+   ],
+   [
+    "replace",
+    235,
+    244,
+    194,
+    203,
+    [
+     "- Catalog JSONL - One resource per line, with stable IDs, typed fields, provenance, scoped licenses and review status.",
+     "- Reference graph - Outbound references from primary sources.",
+     "- Discovery registry - Source snapshots used for discovery.",
+     "- Candidates - Discovered identifiers and where each one was found.",
+     "- Review queue - Unresolved evidence, unindexed discoveries and proposals requiring editorial work. Discovered links reviewed as non-resources or as other addresses of indexed resources stay in the queue with their `resolution` and reason.",
+     "- JSON Schema - Machine-checkable contract for each record.",
+     "- Coverage JSON - Coverage accounting.",
+     "- BibTeX - Reviewed-paper citations with recorded authors, dates and versions.",
+     "- CSL JSON - The same citations in CSL JSON. Each resource page also provides its own `record.json`."
+    ]
+   ],
+   [
+    "equal",
+    244,
+    249,
+    203,
+    208
+   ],
+   [
+    "replace",
+    249,
+    257,
+    208,
+    209,
+    [
+     "…（8 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    257,
+    259,
+    209,
+    211
+   ],
+   [
+    "replace",
+    259,
+    260,
+    211,
+    212,
+    [
+     "Use SQLite to join resources, environment/topic facets, and reviewed relations. See query examples. `data/catalog.jsonl` is committed; SQLite and JSON array exports are reproducible local build products."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    263,
+    212,
+    215
+   ],
+   [
+    "replace",
+    263,
+    268,
+    215,
+    220,
+    [
+     "|State|What has been checked|",
+     "|-------------------|----------------------------------------------------------------------------------------------------------------|",
+     "|`curated`|Name, scope, summary, and taxonomy reviewed against a first-party source snapshot|",
+     "|`metadata_verified`|Bibliographic identity, title, authors, and recorded dates checked against retained arXiv or publication sources|",
+     "|`candidate`|A normalized URL or identifier was discovered|"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    279,
+    220,
+    231
+   ],
+   [
+    "replace",
+    279,
+    285,
+    231,
+    232,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    285,
+    287,
+    232,
+    234
+   ],
+   [
+    "replace",
+    287,
+    288,
+    234,
+    235,
+    [
+     "These commands match the checks that Catalog quality runs on every push and pull request, in the same order. They need Python 3.11+ and Node.js 24+, the `engines` version in `package.json` (CI uses Python 3.12 and Node.js 24). The web tests use only the built-in Node.js test runner, so nothing needs to be installed with npm. `npm run test:web` and `npm run build:web` are shortcuts for the web tests and the website build; the search test reads the built site."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    289,
+    235,
+    236
+   ],
+   [
+    "replace",
+    289,
+    290,
+    236,
+    237,
+    [
+     "Network discovery and verification are explicit commands; ordinary builds are offline. Changed primary snapshots require another editorial review before publication. Methodology · Data dictionary"
+    ]
+   ],
+   [
+    "equal",
+    290,
+    293,
+    237,
+    240
+   ],
+   [
+    "replace",
+    293,
+    294,
+    240,
+    241,
+    [
+     "The source registry credits the community collections and surveys used for discovery. Bibliographic records use retained arXiv, publisher, and author sources; publication observations preserve edition-specific titles, authors, and date precision. Selected assets are checked against publisher repositories, documentation, and model/dataset cards. Upstream READMEs, papers, model weights, and datasets are not redistributed here."
+    ]
+   ],
+   [
+    "equal",
+    294,
+    295,
+    241,
+    242
+   ],
+   [
+    "replace",
+    295,
+    296,
+    242,
+    243,
+    [
+     "Original repository code and annotations use the MIT license. Linked resources retain their own terms."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    297,
+    243,
+    244
+   ],
+   [
+    "replace",
+    297,
+    300,
+    244,
+    245,
+    [
+     "To cite the catalog, use CITATION.cff or GitHub's \"Cite this repository\" button. The data changes with every scan, so pin the exact version you used. Each `v*` tag has a data release with versioned downloads built from the tagged commit: the catalog as JSONL, JSON and SQLite, the coverage ledger, topic and profile exports, and their `SHA256SUMS`. Cite the release tag, or record the commit from `git rev-parse HEAD` in your clone, or link files at that commit, such as `https://github.com/reacher-z/Awesome-CUA/blob/<commit>/data/catalog.jsonl`. Cutting a release."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    302,
+    245,
+    247
+   ],
+   [
+    "replace",
+    302,
+    314,
+    247,
+    248,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "ec50aa436172+2": {
+  "fn": "openclaw/discrawl",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    8,
+    2,
+    8,
+    [
+     "CI",
+     "GitHub release",
+     "Go",
+     "License",
+     "Homebrew",
+     "Docs"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "discrawl banner"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    22,
+    10,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "Windows binaries and signed archives for all supported platforms are available from GitHub Releases."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    35,
+    23,
+    35
+   ],
+   [
+    "replace",
+    35,
+    36,
+    35,
+    36,
+    [
+     "See the installation guide for Docker, runtime paths, and update checks."
+    ]
+   ],
+   [
+    "equal",
+    36,
+    53,
+    36,
+    53
+   ],
+   [
+    "replace",
+    53,
+    54,
+    53,
+    54,
+    [
+     "Wiretap imports only messages already cached by Discord Desktop; it is not a complete account-history fetch. Direct messages stay local and are excluded from shared snapshots. See wiretap for cache paths and scan controls."
+    ]
+   ],
+   [
+    "equal",
+    54,
+    57,
+    54,
+    57
+   ],
+   [
+    "replace",
+    57,
+    63,
+    57,
+    63,
+    [
+     "|Source|Setup|What it provides|",
+     "|---|---|---|",
+     "|Discord bot|Configure a bot, then run `sync`|Guilds, channels, threads, members, and bot-visible message history|",
+     "|Discord Desktop cache|Run `wiretap`|Locally cached guild messages and classifiable direct messages|",
+     "|Git snapshot|Run `subscribe`|Offline, token-free access to an archive published by another machine|",
+     "|Remote archive|Run `subscribe-cloud`|Read-only access through a configured Worker without local SQLite|"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    73,
+    63,
+    73
+   ],
+   [
+    "replace",
+    73,
+    74,
+    73,
+    74,
+    [
+     "`sync` collects recent data by default. Run `discrawl sync --full` when you want a historical backfill; large guilds can take time because Discord rate-limits history requests. `tail` keeps an archive current from Gateway events and periodic repair passes."
+    ]
+   ],
+   [
+    "equal",
+    74,
+    75,
+    74,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "With embeddings configured, `discrawl tail --embed-live` keeps embeddings current in background workers while capture continues. See continuous embeddings."
+    ]
+   ],
+   [
+    "equal",
+    76,
+    88,
+    76,
+    88
+   ],
+   [
+    "replace",
+    88,
+    89,
+    88,
+    89,
+    [
+     "Use `dms`, `mentions`, `members`, and `channels` for structured browsing. `sql` exposes read-only queries for analysis."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    90,
+    89,
+    90
+   ],
+   [
+    "replace",
+    90,
+    91,
+    90,
+    91,
+    [
+     "Semantic and hybrid search are optional. They require an embedding provider and an explicit indexing pass; FTS remains the default. See the search modes and embeddings guides."
+    ]
+   ],
+   [
+    "equal",
+    91,
+    94,
+    91,
+    94
+   ],
+   [
+    "replace",
+    94,
+    95,
+    94,
+    95,
+    [
+     "`publish` writes a sharded Git snapshot that another machine can consume with `subscribe`. Readers need access to the snapshot repository, but do not need Discord credentials."
+    ]
+   ],
+   [
+    "equal",
+    95,
+    101,
+    95,
+    101
+   ],
+   [
+    "replace",
+    101,
+    102,
+    101,
+    102,
+    [
+     "The preflight is read-only and reports the export scope before any snapshot is written. Published snapshots exclude wiretap direct messages and local failure history. Dedicated readers of privacy-filtered snapshots can subscribe with `--exact` so later omissions remove previously shared rows; normal subscriptions preserve richer local rows. See Git snapshots for repository layout, filters, media handling, and update behavior."
+    ]
+   ],
+   [
+    "equal",
+    102,
+    106,
+    102,
+    106
+   ],
+   [
+    "replace",
+    106,
+    107,
+    106,
+    107,
+    [
+     "`metrics collect` with a separate metrics database."
+    ]
+   ],
+   [
+    "equal",
+    107,
+    120,
+    107,
+    120
+   ],
+   [
+    "replace",
+    120,
+    121,
+    120,
+    121,
+    [
+     "Start with `status` and `doctor`, then use the command reference for the full control surface."
+    ]
+   ],
+   [
+    "equal",
+    121,
+    142,
+    121,
+    142
+   ],
+   [
+    "replace",
+    142,
+    143,
+    142,
+    143,
+    [
+     "The inactive `discrawl-acquire@` service and timer"
+    ]
+   ],
+   [
+    "equal",
+    143,
+    155,
+    143,
+    155
+   ],
+   [
+    "delete",
+    155,
+    156,
+    155,
+    155
+   ],
+   [
+    "equal",
+    156,
+    160,
+    155,
+    159
+   ],
+   [
+    "replace",
+    160,
+    161,
+    159,
+    160,
+    [
+     "Wiretap reads local cache files only. It does not extract a user token, call Discord as the user, or run a selfbot. Review the configuration, data storage, and security docs before publishing an archive or enabling a remote embedding provider."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    164,
+    160,
+    163
+   ],
+   [
+    "replace",
+    164,
+    165,
+    163,
+    164,
+    [
+     "The full documentation lives at **discrawl.sh**:"
+    ]
+   ],
+   [
+    "equal",
+    165,
+    166,
+    164,
+    165
+   ],
+   [
+    "replace",
+    166,
+    174,
+    165,
+    173,
+    [
+     "- Install and setup",
+     "- Command reference",
+     "- Sync sources",
+     "- Search modes",
+     "- Multilingual lexical benchmark",
+     "- Git snapshot workflows",
+     "- Source change feed",
+     "- Configuration"
+    ]
+   ],
+   [
+    "equal",
+    174,
+    188,
+    173,
+    187
+   ],
+   [
+    "replace",
+    188,
+    190,
+    187,
+    188,
+    [
+     "MIT. See LICENSE."
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "25cad0d032a1+2": {
+  "fn": "labsai/EDDI",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "EDDI: the open-source AI agent management system. Run, limit, approve, record."
+    ]
+   ],
+   [
+    "equal",
+    3,
+    6,
+    1,
+    4
+   ],
+   [
+    "replace",
+    6,
+    7,
+    4,
+    5,
+    [
+     "OpenSSF Best Practices OpenSSF Scorecard Codacy Badge"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    8,
+    5,
+    6
+   ],
+   [
+    "replace",
+    8,
+    9,
+    6,
+    7,
+    [
+     "CI CodeQL Tests Coverage"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    10,
+    7,
+    8
+   ],
+   [
+    "replace",
+    10,
+    11,
+    8,
+    9,
+    [
+     "Docker Pulls Latest Release License Repository: AI Ready"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    16,
+    9,
+    14
+   ],
+   [
+    "replace",
+    16,
+    17,
+    14,
+    15,
+    [
+     "Website · Documentation · Quick start · Docker Hub · Discussions · Commercial support"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    22,
+    15,
+    20
+   ],
+   [
+    "replace",
+    22,
+    26,
+    20,
+    24,
+    [
+     "- **Run.** Agents work alone or as a team, with any of 19 model providers, local models included, on your own servers. It installs with one Docker command or on Kubernetes and OpenShift, on MongoDB or PostgreSQL.",
+     "- **Limit.** An agent holds only the tools its configuration grants, within rate limits and cost budgets. Agents cannot run arbitrary code: there is no `eval` and no script engine, and custom logic runs in external MCP servers. Secrets sit in an envelope-encrypted vault.",
+     "- **Approve.** Whole turns, single tool calls or phases of a group discussion can wait for a person, in the Manager, in Slack or over MCP.",
+     "- **Record.** Every step lands in an append-only audit ledger, HMAC-signed once a signing key is configured. GDPR/CCPA erasure and export are built in, and there are deployment guides (guides, not certifications) for HIPAA and the EU AI Act."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    30,
+    24,
+    28
+   ],
+   [
+    "replace",
+    30,
+    31,
+    28,
+    29,
+    [
+     "- **Open protocols.** EDDI is an MCP server (136 tools) and an MCP client, speaks A2A, and can serve deployed agents through an OpenAI-compatible `/v1` API (off by default)."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    29,
+    30
+   ],
+   [
+    "replace",
+    32,
+    33,
+    30,
+    31,
+    [
+     "EDDI is a service you deploy, not a library you import. If you want agent logic inside your own Java application, a library such as LangChain4j, which EDDI itself builds on, is the closer fit. The project philosophy explains the design: \"the engine is strict so the AI can be creative.\""
+    ]
+   ],
+   [
+    "equal",
+    33,
+    38,
+    31,
+    36
+   ],
+   [
+    "replace",
+    38,
+    39,
+    36,
+    37,
+    [
+     "Everything in EDDI can be set up and inspected by hand in the Manager. The better experience is to connect the assistant you already use, over MCP or the REST API, and let it do the work:"
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    37,
+    40
+   ],
+   [
+    "replace",
+    42,
+    43,
+    40,
+    41,
+    [
+     "- **It collaborates across systems.** Other agent platforms reach EDDI agents the same way, over A2A or the OpenAI-compatible API."
+    ]
+   ],
+   [
+    "equal",
+    43,
+    44,
+    41,
+    42
+   ],
+   [
+    "replace",
+    44,
+    45,
+    42,
+    43,
+    [
+     "EDDI also stands on its own. End users can talk to agents and teams of agents directly in Workforce, in the embeddable chat UI, or in Slack. For Claude Code there is a plugin with ready-made skills."
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    43,
+    46
+   ],
+   [
+    "replace",
+    48,
+    49,
+    46,
+    47,
+    [
+     "You need Docker on an x86-64 host, and a model for your agents: an API key for a hosted provider, or Ollama for a local one. The installer asks which database, authentication and monitoring you want, generates a vault key, and starts everything with Docker Compose."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    66,
+    47,
+    64
+   ],
+   [
+    "replace",
+    66,
+    72,
+    64,
+    70,
+    [
+     "|Path|What it is|",
+     "|---|---|",
+     "|`/manage`|The Manager: the admin dashboard for building, testing, deploying and monitoring agents|",
+     "|`/workforce`|Workforce: the end-user app for chats with agents and teams of agents|",
+     "|`/chat`|The standalone chat UI|",
+     "|`/q/swagger-ui`|The REST API|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    78,
+    70,
+    76
+   ],
+   [
+    "replace",
+    78,
+    79,
+    76,
+    77,
+    [
+     "4. Chat with the agent in the Manager. The wizard deploys to the `test` environment; an agent appears for end users in Workforce once it is deployed to production and listed in the catalog."
+    ]
+   ],
+   [
+    "equal",
+    79,
+    84,
+    77,
+    82
+   ],
+   [
+    "replace",
+    84,
+    89,
+    82,
+    87,
+    [
+     "- **Read the script first, or pass options:** `install.sh` and `install.ps1`; flags, updating with `eddi update` and uninstalling are in Getting Started.",
+     "- **Docker Compose by hand:** clone the repository and run `docker compose up`. Set `EDDI_VAULT_MASTER_KEY` first, or the secrets vault stays disabled. The PostgreSQL, Keycloak, monitoring, Ollama and cluster stacks are in the Docker guide.",
+     "- **Kubernetes or OpenShift:** Kustomize overlays and a Helm chart, in the Kubernetes guide.",
+     "- **Upgrading an existing deployment:** read the upgrade guide for your version first (from 6.5, from 6.4, from 5.x). Several defaults now fail closed.",
+     "- **From source:** see Development."
+    ]
+   ],
+   [
+    "equal",
+    89,
+    92,
+    87,
+    90
+   ],
+   [
+    "replace",
+    92,
+    95,
+    90,
+    91,
+    [
+     " A group of agents working through a peer-review discussion in the Manager"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    96,
+    91,
+    92
+   ],
+   [
+    "replace",
+    96,
+    97,
+    92,
+    93,
+    [
+     " Run: a team of agents working a question through, with shared artifacts "
+    ]
+   ],
+   [
+    "equal",
+    97,
+    98,
+    93,
+    94
+   ],
+   [
+    "replace",
+    98,
+    108,
+    94,
+    96,
+    [
+     " Pending approvals in the Manager: conversations and a group discussion waiting for a person ",
+     " The audit trail for one agent, with verified signatures and the cost of each step "
+    ]
+   ],
+   [
+    "equal",
+    108,
+    109,
+    96,
+    97
+   ],
+   [
+    "replace",
+    109,
+    110,
+    97,
+    101,
+    [
+     " Approve: actions that wait for a person, in one list ",
+     " Record: every step of a turn, signed, with its duration and cost ",
+     "",
+     "The Manager guide and the Workforce guide tour the rest."
+    ]
+   ],
+   [
+    "equal",
+    110,
+    119,
+    101,
+    110
+   ],
+   [
+    "replace",
+    119,
+    134,
+    110,
+    111,
+    [
+     "…（15 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    140,
+    111,
+    117
+   ],
+   [
+    "replace",
+    140,
+    141,
+    117,
+    118,
+    [
+     "This document is one step of a workflow, and an agent is a list of workflows. It is also where you add your own REST APIs and MCP servers as tools, a knowledge base, model cascading and approval gates; LLM configuration lists every field."
+    ]
+   ],
+   [
+    "equal",
+    141,
+    144,
+    118,
+    121
+   ],
+   [
+    "replace",
+    144,
+    145,
+    121,
+    122,
+    [
+     "Underneath, each message runs through a pipeline of steps that share the conversation's memory: parse the input, call APIs and the model, produce the output. Where a step must not be left to a model, such as a fixed reply or a mandatory check, deterministic behavior rules can decide it instead. Architecture explains the engine, and the Developer Quickstart builds an agent step by step over the REST API."
+    ]
+   ],
+   [
+    "equal",
+    145,
+    148,
+    122,
+    125
+   ],
+   [
+    "replace",
+    148,
+    161,
+    125,
+    138,
+    [
+     "|Area|What you get|Read more|",
+     "|---|---|---|",
+     "|🤖 **Multi-agent**|Group conversations in 7 preset discussion styles, with voting, shared artifacts, humans as members and standing teams; intent-routed managed conversations; capability matching|Groups · Managed agents · Capabilities|",
+     "|🧠 **LLMs**|19 providers, among them OpenAI, Anthropic, Gemini, Mistral, Azure OpenAI, Bedrock, Vertex AI and Ollama, plus any OpenAI-compatible endpoint; tool calling; cost-aware model cascading|LLM configuration · Model cascading|",
+     "|💭 **Memory**|Persistent user memory across conversations, background consolidation, token-aware windowing, rolling summaries with recall|User memory · Conversation memory|",
+     "|📚 **RAG**|8 embedding providers, 6 vector stores, a web crawler, file uploads and scheduled ingestion|RAG|",
+     "|🛠️ **Tools**|Built-in tools (web search, calculator, web scraper, PDF reader and more), your own REST APIs as tools, external MCP servers, multimodal attachments|HTTP calls · MCP client · Attachments|",
+     "|🔗 **Protocols**|MCP server, A2A, an OpenAI-compatible API, SSE streaming, Slack|MCP server · A2A · OpenAI-compatible API · Slack|",
+     "|✋ **Human-in-the-loop**|Approval gates per turn, per tool call and per group phase, with timeout policies; resolved from the Manager, Slack or MCP|HITL|",
+     "|🔐 **Security**|Secrets vault, one credential model including per-user OAuth, SSRF-protected tools, Keycloak/OIDC, workspaces and sharing, optional agent signing|Security · Secrets vault · Connections · Workspaces|",
+     "|📋 **Compliance**|Audit ledger, GDPR/CCPA erasure and export, HIPAA and EU AI Act guides|Audit ledger · GDPR · HIPAA · EU AI Act · Privacy|",
+     "|🚀 **Operations**|Cron schedules and heartbeats, tenant quotas and cost budgets, Prometheus metrics with a Grafana dashboard, OpenTelemetry traces, clustering|Scheduling · Quotas · Monitoring · Clustering|",
+     "|🖥️ **UIs**|The Manager (in 11 languages), Workforce and a standalone chat UI, all inside the same image|Manager · Workforce · Chat UI|"
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    138,
+    139
+   ],
+   [
+    "replace",
+    162,
+    163,
+    139,
+    140,
+    [
+     "The complete list, feature by feature, is at the end of this page."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    166,
+    140,
+    143
+   ],
+   [
+    "replace",
+    166,
+    175,
+    143,
+    152,
+    [
+     "|If you want to|Start with|",
+     "|---|---|",
+     "|Install EDDI and check that it works|Getting Started|",
+     "|Build an agent step by step|Developer Quickstart · Putting It All Together|",
+     "|Write agent configurations|Agent Config Authoring · Behavior Rules|",
+     "|Run it in production|Docker · Kubernetes · Red Hat and OpenShift · Configuration Reference|",
+     "|Upgrade an existing deployment|From 6.5 · From 6.4 · From 5.x|",
+     "|Fix something|Troubleshooting|",
+     "|Understand the design|Architecture · Project Philosophy|"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    176,
+    152,
+    153
+   ],
+   [
+    "replace",
+    176,
+    177,
+    153,
+    154,
+    [
+     "Everything else is at docs.labs.ai, built from `docs/` in this repository."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    186,
+    154,
+    163
+   ],
+   [
+    "replace",
+    186,
+    190,
+    163,
+    164,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    196,
+    164,
+    170
+   ],
+   [
+    "replace",
+    196,
+    203,
+    170,
+    177,
+    [
+     "|Path|Contents|",
+     "|---|---|",
+     "|`src/`|The backend: engine, REST API, MCP server|",
+     "|`ui/manager` · `ui/workforce` · `ui/chat`|The three web UIs (React, Vite, TypeScript), built into the jar by Maven|",
+     "|`docs/` · `docs-site/`|The documentation and the site that publishes it|",
+     "|`helm/` · `k8s/`|The Helm chart and the Kustomize overlays|",
+     "|`integrations/claude-plugin`|Claude Code skills for operating EDDI through its MCP server|"
+    ]
+   ],
+   [
+    "equal",
+    203,
+    204,
+    177,
+    178
+   ],
+   [
+    "replace",
+    204,
+    205,
+    178,
+    179,
+    [
+     "The full command list, code style and the pull-request process are in CONTRIBUTING.md. AI coding assistants read AGENTS.md. For Quarkus applications, quarkus-eddi is the client SDK."
+    ]
+   ],
+   [
+    "equal",
+    205,
+    208,
+    179,
+    182
+   ],
+   [
+    "replace",
+    208,
+    213,
+    182,
+    187,
+    [
+     "- **Questions and ideas:** GitHub Discussions",
+     "- **Bugs and feature requests:** GitHub Issues",
+     "- **Commercial support:** EDDI Solutions is the managed offering from LABS.AI, the team that develops EDDI: dedicated instances in the US, EU, Switzerland or Singapore, or deployment in your own cloud or on-premise, SLA-backed operations with support up to 24/7, and workshops, connectors and agent builds by the core team. See the plans or request a demo. EDDI itself stays free and open source under Apache 2.0.",
+     "- **Contributing:** CONTRIBUTING.md, Code of Conduct and Governance",
+     "- **Security:** report vulnerabilities privately as the Security Policy describes. The container image refuses to start without authentication unless you opt out; the bundled Compose files opt out for local use and publish on `127.0.0.1` only. The details are in the security guide."
+    ]
+   ],
+   [
+    "equal",
+    213,
+    220,
+    187,
+    194
+   ],
+   [
+    "replace",
+    220,
+    221,
+    194,
+    195,
+    [
+     "Group conversations · Managed agents · Capability matching"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    243,
+    195,
+    217
+   ],
+   [
+    "replace",
+    243,
+    244,
+    217,
+    218,
+    [
+     "LLM configuration · Model cascading"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    245,
+    218,
+    219
+   ],
+   [
+    "replace",
+    245,
+    252,
+    219,
+    226,
+    [
+     "|Category|Providers|",
+     "|---|---|",
+     "|Cloud APIs|OpenAI · Anthropic Claude · Google Gemini · Mistral AI|",
+     "|Enterprise cloud|Azure OpenAI · Amazon Bedrock · Oracle GenAI · Google Vertex AI|",
+     "|Self-hosted|Ollama · Jlama · Hugging Face|",
+     "|OpenAI-compatible|xAI Grok · DeepSeek · Moonshot Kimi · Alibaba Qwen · Z.ai GLM · MiniMax · OpenRouter · Groq|",
+     "|Any endpoint|Anything else that is OpenAI-compatible, through `baseUrl`|"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    261,
+    226,
+    235
+   ],
+   [
+    "replace",
+    261,
+    270,
+    235,
+    244,
+    [
+     "|Standard|Role|What it gives you|",
+     "|---|---|---|",
+     "|MCP|Server (136 tools) and client|Operate EDDI from Claude Desktop, Cursor or any MCP client, and connect agents to external MCP tool servers|",
+     "|A2A|Full implementation|Agent-to-agent communication across platforms, Agent Cards and skill discovery|",
+     "|OpenAPI 3.1|Generation and consumption|A generated spec for EDDI, and an API-calling agent from any OpenAPI spec you paste|",
+     "|OAuth 2.0 / OIDC|Keycloak integration|Authentication and authorization. Connections give agents per-user OAuth grants to external systems|",
+     "|OpenAI Chat Completions|Server at `/v1`, off by default|Deployed agents appear as OpenAI models to Open WebUI, the `openai` SDK and other compatible clients|",
+     "|SSE|Streaming|Token-by-token replies, live tool-call status, group discussion feeds and log streaming|",
+     "|Slack|Channel|Agents in Slack channels, group discussions in threads, approvals as interactive cards|"
+    ]
+   ],
+   [
+    "equal",
+    270,
+    273,
+    244,
+    247
+   ],
+   [
+    "replace",
+    273,
+    274,
+    247,
+    248,
+    [
+     "User memory · Conversation memory · Memory policy"
+    ]
+   ],
+   [
+    "equal",
+    274,
+    287,
+    248,
+    261
+   ],
+   [
+    "replace",
+    287,
+    288,
+    261,
+    262,
+    [
+     "RAG guide"
+    ]
+   ],
+   [
+    "equal",
+    288,
+    299,
+    262,
+    273
+   ],
+   [
+    "replace",
+    299,
+    310,
+    273,
+    284,
+    [
+     "|Tool|What it does|",
+     "|---|---|",
+     "|Web search|DuckDuckGo instant answers, Brave Search API, or Google Custom Search (until 2027-01-01)|",
+     "|Calculator|A recursive-descent math parser with no `eval`|",
+     "|Web scraper|Size-capped extraction of web pages as Markdown|",
+     "|PDF reader|Document text extraction|",
+     "|Weather, date and time|Real-time data|",
+     "|Data formatter, text summarizer|Data transformation|",
+     "|HTTP calls|Your own REST APIs as tools the model can call|",
+     "|User memory, conversation recall|Reading and writing memory, and reaching into summarized history|",
+     "|Attachments|Image, PDF, audio and video input, routed by MIME type|"
+    ]
+   ],
+   [
+    "equal",
+    310,
+    322,
+    284,
+    296
+   ],
+   [
+    "replace",
+    322,
+    323,
+    296,
+    297,
+    [
+     "Scheduling guide"
+    ]
+   ],
+   [
+    "equal",
+    323,
+    330,
+    297,
+    304
+   ],
+   [
+    "replace",
+    330,
+    331,
+    304,
+    305,
+    [
+     "HITL guide"
+    ]
+   ],
+   [
+    "equal",
+    331,
+    341,
+    305,
+    315
+   ],
+   [
+    "replace",
+    341,
+    342,
+    315,
+    316,
+    [
+     "Security guide · Secrets vault · Connections · Workspaces"
+    ]
+   ],
+   [
+    "equal",
+    342,
+    355,
+    316,
+    329
+   ],
+   [
+    "replace",
+    355,
+    356,
+    329,
+    330,
+    [
+     "Audit ledger · GDPR / CCPA · HIPAA · EU AI Act · Privacy · Incident response"
+    ]
+   ],
+   [
+    "equal",
+    356,
+    357,
+    330,
+    331
+   ],
+   [
+    "replace",
+    357,
+    364,
+    331,
+    338,
+    [
+     "|Regulation|What EDDI provides|",
+     "|---|---|",
+     "|EU AI Act|An append-only audit ledger (HMAC-signed once a key is configured), decision traceability, and risk classification guidance|",
+     "|GDPR|Cascading erasure (Art. 17), portability (Art. 15/20), restriction of processing (Art. 18), per-category retention and pseudonymization|",
+     "|CCPA|Right to delete, right to know, and data portability|",
+     "|HIPAA|A deployment guide, a BAA template and an LLM provider BAA matrix|",
+     "|International|PIPEDA, LGPD, APPI, POPIA, PDPA and PIPL compatibility documented|"
+    ]
+   ],
+   [
+    "equal",
+    364,
+    367,
+    338,
+    341
+   ],
+   [
+    "replace",
+    367,
+    368,
+    341,
+    342,
+    [
+     "Architecture · Agent config authoring"
+    ]
+   ],
+   [
+    "equal",
+    368,
+    378,
+    342,
+    352
+   ],
+   [
+    "replace",
+    378,
+    379,
+    352,
+    353,
+    [
+     "Docker · Kubernetes · Clustering · Monitoring · Red Hat and OpenShift"
+    ]
+   ],
+   [
+    "equal",
+    379,
+    392,
+    353,
+    366
+   ],
+   [
+    "replace",
+    392,
+    393,
+    366,
+    367,
+    [
+     "Manager · Workforce · Chat UI"
+    ]
+   ],
+   [
+    "equal",
+    393,
+    401,
+    367,
+    375
+   ],
+   [
+    "replace",
+    401,
+    403,
+    375,
+    376,
+    [
+     "Apache License 2.0"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "f6c1e9ad218b+2": {
+  "fn": "ivangfr/springboot-react-social-login",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "License: MIT",
+     "Buy Me A Coffee"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "The goal of this project is to implement an application called `movie-app` to manage movies. For it, we will implement a back-end `Spring Boot` application called `movie-api` and a front-end React application called `movie-ui`. Additionally, we will use `OAuth2` (Social Login) to secure both applications."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    9,
+    6,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "On ivangfr.github.io, I have compiled my Proof-of-Concepts (PoCs) and articles. You can easily search for the technology you are interested in by using the filter. Who knows, perhaps I have already implemented a PoC or written an article about what you are looking for."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    13,
+    10,
+    13
+   ],
+   [
+    "replace",
+    13,
+    19,
+    13,
+    19,
+    [
+     "- \\[**Medium**\\] **Implementing A Full Stack Web App Using Spring-Boot and React**",
+     "- \\[**Medium**\\] **Implementing Social Login in a Spring Boot and React App**",
+     "- \\[**Medium**\\] **How to Create an OAuth2 App in GitHub**",
+     "- \\[**Medium**\\] **How to Create an OAuth2 App in Google**",
+     "- \\[**Medium**\\] **Building a Web Chat with Social Login using Spring Boot: Introduction**",
+     "- \\[**Medium**\\] **Building a Single Spring Boot App with Keycloak or Okta as IdP: Introduction**"
+    ]
+   ],
+   [
+    "equal",
+    19,
+    22,
+    19,
+    22
+   ],
+   [
+    "replace",
+    22,
+    23,
+    22,
+    23,
+    [
+     "project-overview"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    28,
+    23,
+    28
+   ],
+   [
+    "replace",
+    28,
+    33,
+    28,
+    29,
+    [
+     " `Spring Boot` Web Java backend application that exposes a Rest API to create, retrieve and delete movies. If a user has `ADMIN` role he/she can also retrieve information of other users or delete them. The application secured endpoints can just be accessed if a valid JWT access token is provided."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    29,
+    30
+   ],
+   [
+    "replace",
+    34,
+    35,
+    30,
+    31,
+    [
+     " In order to get the JWT access token, the user can login using the credentials (`username` and `password`) created when he/she signed up directly to the application."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    36,
+    31,
+    32
+   ],
+   [
+    "replace",
+    36,
+    49,
+    32,
+    49,
+    [
+     " `movie-api` stores its data in `Postgres` database.",
+     "",
+     " `movie-api` has the following endpoints:",
+     "",
+     "|Endpoint|Secured|Roles|",
+     "|-------------------------------------------------------------|-------|---------------|",
+     "|`POST /auth/authenticate -d {\"username\",\"password\"}`|No||",
+     "|`POST /auth/signup -d {\"username\",\"password\",\"name\",\"email\"}`|No||",
+     "|`GET /public/numberOfUsers`|No||",
+     "|`GET /public/numberOfMovies`|No||",
+     "|`GET /api/users/me`|Yes|`ADMIN`, `USER`|",
+     "|`GET /api/users`|Yes|`ADMIN`|",
+     "|`GET /api/users/{username}`|Yes|`ADMIN`|",
+     "|`DELETE /api/users/{username}`|Yes|`ADMIN`|",
+     "|`GET /api/movies [?text]`|Yes|`ADMIN`, `USER`|",
+     "|`POST /api/movies -d {\"imdb\",\"title\",\"poster\"[opt]}`|Yes|`ADMIN`|",
+     "|`DELETE /api/movies/{imdb}`|Yes|`ADMIN`|"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    52,
+    49,
+    52
+   ],
+   [
+    "replace",
+    52,
+    57,
+    52,
+    57,
+    [
+     " `React` frontend application where a user with role `USER` can retrieve the information about movies. On the other hand, a user with role `ADMIN` has access to all secured endpoints, including endpoints to create and delete movies.",
+     "",
+     " In order to access the application, a `user` or `admin` can login using his/her `Github` account or using the credentials (`username` and `password`) created when he/she signed up directly to the application. All the requests coming from `movie-ui` to secured endpoints in `movie-api` have the JWT access token. This token is generated when the `user` or `admin` logins.",
+     "",
+     " `movie-ui` uses `Mantine` as a UI component library, with `Tabler Icons` for icons."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    62,
+    57,
+    62
+   ],
+   [
+    "replace",
+    62,
+    63,
+    62,
+    63,
+    [
+     " In the **Medium** article, **How to Create an OAuth2 App in GitHub**, we will walk you through the process of creating an OAuth2 app in `GitHub`."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    63,
+    66
+   ],
+   [
+    "replace",
+    66,
+    67,
+    66,
+    67,
+    [
+     " In the **Medium** article, **How to Create an OAuth2 App in Google**, we will show in details how to create an OAuth2 app in `Google`."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    70,
+    67,
+    70
+   ],
+   [
+    "replace",
+    70,
+    71,
+    70,
+    71,
+    [
+     "In the **Medium** article, **Implementing Social Login in a Spring Boot and React App**, we show the complete Social Login flow, covering the request and redirections among `movie-ui`, `movie-api` and `GitHub` provider."
+    ]
+   ],
+   [
+    "equal",
+    71,
+    74,
+    71,
+    74
+   ],
+   [
+    "replace",
+    74,
+    79,
+    74,
+    79,
+    [
+     "- `npm`",
+     "- `Java 25` or higher",
+     "- A containerization tool (e.g., `Docker`, `Podman`, etc.)",
+     "- `Bash 4.0` or higher (macOS ships with Bash 3.2; install via `brew install bash`)",
+     "- `jq`"
+    ]
+   ],
+   [
+    "equal",
+    79,
+    93,
+    79,
+    93
+   ],
+   [
+    "replace",
+    93,
+    94,
+    93,
+    94,
+    [
+     " - Open a terminal and navigate to the `springboot-react-social-login/movie-api` folder;"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    94,
+    95
+   ],
+   [
+    "replace",
+    95,
+    96,
+    95,
+    96,
+    [
+     " - Export the following environment variables for the `Client ID` and `Client Secret` of the Social Apps (see how to get them in Creating OAuth2 apps for Social Login):"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    103,
+    96,
+    103
+   ],
+   [
+    "replace",
+    103,
+    104,
+    103,
+    104,
+    [
+     " - Run the following `Maven` command to start the application:"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    110,
+    104,
+    110
+   ],
+   [
+    "replace",
+    110,
+    111,
+    110,
+    111,
+    [
+     " - Open another terminal and navigate to the `springboot-react-social-login/movie-ui` folder;"
+    ]
+   ],
+   [
+    "equal",
+    111,
+    112,
+    111,
+    112
+   ],
+   [
+    "replace",
+    112,
+    113,
+    112,
+    113,
+    [
+     " - Run the command below if you are running the application for the first time:"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    117,
+    113,
+    117
+   ],
+   [
+    "replace",
+    117,
+    118,
+    117,
+    118,
+    [
+     " - Run the `npm` command below to start the application:"
+    ]
+   ],
+   [
+    "equal",
+    118,
+    124,
+    118,
+    124
+   ],
+   [
+    "replace",
+    124,
+    128,
+    124,
+    128,
+    [
+     "|Application|URL|Credentials|",
+     "|------------|-------------------------------------|---------------------------------------------------|",
+     "|movie-api|http://localhost:8080/swagger-ui.html||",
+     "|movie-ui|http://localhost:3000|`admin/admin`, `user/user` or signing up a new user|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    133,
+    128,
+    133
+   ],
+   [
+    "replace",
+    133,
+    134,
+    133,
+    134,
+    [
+     " github-login"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    137,
+    134,
+    137
+   ],
+   [
+    "replace",
+    137,
+    138,
+    137,
+    138,
+    [
+     " admin-login"
+    ]
+   ],
+   [
+    "equal",
+    138,
+    143,
+    138,
+    143
+   ],
+   [
+    "replace",
+    143,
+    144,
+    143,
+    144,
+    [
+     " - Access `movie-ui` at http://localhost:3000;"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    145,
+    144,
+    145
+   ],
+   [
+    "replace",
+    145,
+    148,
+    145,
+    148,
+    [
+     " - Click `Login` and then, connect with `Github`;",
+     "",
+     " - Provide your `Github` credentials."
+    ]
+   ],
+   [
+    "equal",
+    148,
+    151,
+    148,
+    151
+   ],
+   [
+    "replace",
+    151,
+    152,
+    151,
+    152,
+    [
+     " - Open a terminal and make sure you are in the `springboot-react-social-login` root folder;"
+    ]
+   ],
+   [
+    "equal",
+    152,
+    153,
+    152,
+    153
+   ],
+   [
+    "replace",
+    153,
+    154,
+    153,
+    154,
+    [
+     " - Run the following script:"
+    ]
+   ],
+   [
+    "equal",
+    154,
+    157,
+    154,
+    157
+   ],
+   [
+    "replace",
+    157,
+    158,
+    157,
+    158,
+    [
+     " It should return something like the output below, where it shows the http code for different requests:"
+    ]
+   ],
+   [
+    "equal",
+    158,
+    162,
+    158,
+    162
+   ],
+   [
+    "replace",
+    162,
+    192,
+    162,
+    163,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    192,
+    215,
+    163,
+    186
+   ],
+   [
+    "replace",
+    215,
+    216,
+    186,
+    187,
+    [
+     " - Open a terminal and navigate to the `springboot-react-social-login/movie-api` folder;"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    217,
+    187,
+    188
+   ],
+   [
+    "replace",
+    217,
+    218,
+    188,
+    189,
+    [
+     " - Run the following command to execute all tests:"
+    ]
+   ],
+   [
+    "equal",
+    218,
+    224,
+    189,
+    195
+   ],
+   [
+    "replace",
+    224,
+    225,
+    195,
+    196,
+    [
+     " - Open a terminal and navigate to the `springboot-react-social-login/movie-ui` folder;"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    226,
+    196,
+    197
+   ],
+   [
+    "replace",
+    226,
+    227,
+    197,
+    198,
+    [
+     " - Run the following command to execute all tests:"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    245,
+    198,
+    216
+   ],
+   [
+    "replace",
+    245,
+    246,
+    216,
+    217,
+    [
+     "- **Spring Boot module** (`movie-api`): Code is formatted using Spotless with Google Java Format."
+    ]
+   ],
+   [
+    "equal",
+    246,
+    247,
+    217,
+    218
+   ],
+   [
+    "replace",
+    247,
+    248,
+    218,
+    219,
+    [
+     " To check or apply formatting, make sure you are inside the module folder and run the following command:"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    249,
+    219,
+    220
+   ],
+   [
+    "replace",
+    249,
+    250,
+    220,
+    221,
+    [
+     " - **Check formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    250,
+    254,
+    221,
+    225
+   ],
+   [
+    "replace",
+    254,
+    255,
+    225,
+    226,
+    [
+     " - **Auto-fix formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    255,
+    259,
+    226,
+    230
+   ],
+   [
+    "replace",
+    259,
+    260,
+    230,
+    231,
+    [
+     "- **React module** (`movie-ui`): Code is formatted using Prettier with rules aligned to the project's style guide (2-space indentation, single quotes, no trailing semicolons). ESLint conflicts are resolved via `eslint-config-prettier`. Configuration is defined in `.prettierrc` (formatting rules) and `.editorconfig` (editor consistency)."
+    ]
+   ],
+   [
+    "equal",
+    260,
+    261,
+    231,
+    232
+   ],
+   [
+    "replace",
+    261,
+    262,
+    232,
+    233,
+    [
+     " To check or apply formatting, make sure you are inside the `movie-ui` folder and run the following commands:"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    263,
+    233,
+    234
+   ],
+   [
+    "replace",
+    263,
+    264,
+    234,
+    235,
+    [
+     " - **Check formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    264,
+    268,
+    235,
+    239
+   ],
+   [
+    "replace",
+    268,
+    269,
+    239,
+    240,
+    [
+     " - **Auto-fix formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    269,
+    275,
+    240,
+    246
+   ],
+   [
+    "replace",
+    275,
+    276,
+    246,
+    247,
+    [
+     "\\[**Medium**\\]: **How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**"
+    ]
+   ],
+   [
+    "equal",
+    276,
+    278,
+    247,
+    249
+   ],
+   [
+    "replace",
+    278,
+    283,
+    249,
+    250,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    283,
+    284,
+    250,
+    251
+   ],
+   [
+    "replace",
+    284,
+    287,
+    251,
+    252,
+    [
+     "This project is licensed under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    287,
+    290,
+    252,
+    255
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "888adc3b5a25+2": {
+  "fn": "ivangfr/springboot-react-jwt-token",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    4,
+    2,
+    4,
+    [
+     "License: MIT",
+     "Buy Me A Coffee"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "The goal of this project is to implement an application called `order-app` to manage orders. For it, we will implement a back-end `Spring Boot` application called `order-api` and a front-end React application called `order-ui`. Besides, we will use `JWT Authentication` to secure both applications."
+    ]
+   ],
+   [
+    "equal",
+    6,
+    9,
+    6,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "On ivangfr.github.io, I have compiled my Proof-of-Concepts (PoCs) and articles. You can easily search for the technology you are interested in by using the filter. Who knows, perhaps I have already implemented a PoC or written an article about what you are looking for."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    13,
+    10,
+    13
+   ],
+   [
+    "replace",
+    13,
+    17,
+    13,
+    17,
+    [
+     "- \\[**Medium**\\] **Implementing A Full Stack Web App Using Spring-Boot and React**",
+     "- \\[**Medium**\\] **Implementing Social Login in a Spring Boot and React App**",
+     "- \\[**Medium**\\] **Building a Web Chat with Social Login using Spring Boot: Introduction**",
+     "- \\[**Medium**\\] **Building a Single Spring Boot App with Keycloak or Okta as IdP: Introduction**"
+    ]
+   ],
+   [
+    "equal",
+    17,
+    20,
+    17,
+    20
+   ],
+   [
+    "replace",
+    20,
+    21,
+    20,
+    21,
+    [
+     "project-overview"
+    ]
+   ],
+   [
+    "equal",
+    21,
+    26,
+    21,
+    26
+   ],
+   [
+    "replace",
+    26,
+    31,
+    26,
+    27,
+    [
+     " `Spring Boot` Web Java backend application that exposes a Rest API to create, retrieve, and delete orders. If a user has the `ADMIN` role, he/she can also retrieve information of other users or delete them."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    32,
+    27,
+    28
+   ],
+   [
+    "replace",
+    32,
+    33,
+    28,
+    29,
+    [
+     " The application's secured endpoints can only be accessed if a valid JWT access token is provided."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    29,
+    30
+   ],
+   [
+    "replace",
+    34,
+    47,
+    30,
+    47,
+    [
+     " `order-api` stores its data in `Postgres` database.",
+     "",
+     " `order-api` has the following endpoints:",
+     "",
+     "|Endpoint|Secured|Roles|",
+     "|-------------------------------------------------------------|-------|---------------|",
+     "|`POST /auth/authenticate -d {\"username\",\"password\"}`|No||",
+     "|`POST /auth/signup -d {\"username\",\"password\",\"name\",\"email\"}`|No||",
+     "|`GET /public/numberOfUsers`|No||",
+     "|`GET /public/numberOfOrders`|No||",
+     "|`GET /api/users/me`|Yes|`ADMIN`, `USER`|",
+     "|`GET /api/users`|Yes|`ADMIN`|",
+     "|`GET /api/users/{username}`|Yes|`ADMIN`|",
+     "|`DELETE /api/users/{username}`|Yes|`ADMIN`|",
+     "|`GET /api/orders [?text]`|Yes|`ADMIN`|",
+     "|`POST /api/orders -d {\"description\"}`|Yes|`ADMIN`, `USER`|",
+     "|`DELETE /api/orders/{id}`|Yes|`ADMIN`|"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    50,
+    47,
+    50
+   ],
+   [
+    "replace",
+    50,
+    55,
+    50,
+    55,
+    [
+     " `React` frontend application where a user with role `USER` can create an order and retrieve a specific order. On the other hand, a user with role `ADMIN` as access to all secured endpoints.",
+     "",
+     " In order to access the application, a `user` or `admin` must log in using his/her `username` and `password`. All the requests coming from `order-ui` to secured endpoints in `order-api` include the JWT access token. This token is generated when the `user` or `admin` logs in.",
+     "",
+     " `order-ui` uses `Mantine` as a UI component library, with `Tabler Icons` for icons."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    58,
+    55,
+    58
+   ],
+   [
+    "replace",
+    58,
+    63,
+    58,
+    63,
+    [
+     "- `npm`",
+     "- `Java 25` or higher;",
+     "- A containerization tool (e.g., `Docker`, `Podman`, etc.)",
+     "- `Bash 4.0` or higher (macOS ships with Bash 3.2; install via `brew install bash`)",
+     "- `jq`"
+    ]
+   ],
+   [
+    "equal",
+    63,
+    77,
+    63,
+    77
+   ],
+   [
+    "replace",
+    77,
+    78,
+    77,
+    78,
+    [
+     " - Open a terminal and navigate to the `springboot-react-jwt-token/order-api` folder;"
+    ]
+   ],
+   [
+    "equal",
+    78,
+    79,
+    78,
+    79
+   ],
+   [
+    "replace",
+    79,
+    80,
+    79,
+    80,
+    [
+     " - Run the following `Maven` command to start the application:"
+    ]
+   ],
+   [
+    "equal",
+    80,
+    86,
+    80,
+    86
+   ],
+   [
+    "replace",
+    86,
+    87,
+    86,
+    87,
+    [
+     " - Open another terminal and navigate to the `springboot-react-jwt-token/order-ui` folder;"
+    ]
+   ],
+   [
+    "equal",
+    87,
+    88,
+    87,
+    88
+   ],
+   [
+    "replace",
+    88,
+    89,
+    88,
+    89,
+    [
+     " - Run the command below if you are running the application for the first time:"
+    ]
+   ],
+   [
+    "equal",
+    89,
+    93,
+    89,
+    93
+   ],
+   [
+    "replace",
+    93,
+    94,
+    93,
+    94,
+    [
+     " - Run the `npm` command below to start the application:"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    102,
+    94,
+    102
+   ],
+   [
+    "replace",
+    102,
+    103,
+    102,
+    103,
+    [
+     " - Open a terminal and navigate to the `springboot-react-jwt-token/order-api` folder;"
+    ]
+   ],
+   [
+    "equal",
+    103,
+    104,
+    103,
+    104
+   ],
+   [
+    "replace",
+    104,
+    105,
+    104,
+    105,
+    [
+     " - Run all tests:"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    111,
+    105,
+    111
+   ],
+   [
+    "replace",
+    111,
+    112,
+    111,
+    112,
+    [
+     " - Open a terminal and navigate to the `springboot-react-jwt-token/order-ui` folder;"
+    ]
+   ],
+   [
+    "equal",
+    112,
+    113,
+    112,
+    113
+   ],
+   [
+    "replace",
+    113,
+    114,
+    113,
+    114,
+    [
+     " - Run all tests:"
+    ]
+   ],
+   [
+    "equal",
+    114,
+    120,
+    114,
+    120
+   ],
+   [
+    "replace",
+    120,
+    124,
+    120,
+    124,
+    [
+     "|Application|URL|Credentials|",
+     "|-----------|-------------------------------------|---------------------------------------------------|",
+     "|order-api|http://localhost:8080/swagger-ui.html||",
+     "|order-ui|http://localhost:3000|`admin/admin`, `user/user` or signing up a new user|"
+    ]
+   ],
+   [
+    "equal",
+    124,
+    131,
+    124,
+    131
+   ],
+   [
+    "replace",
+    131,
+    132,
+    131,
+    132,
+    [
+     " user-login"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    135,
+    132,
+    135
+   ],
+   [
+    "replace",
+    135,
+    136,
+    135,
+    136,
+    [
+     " admin-login"
+    ]
+   ],
+   [
+    "equal",
+    136,
+    140,
+    136,
+    140
+   ],
+   [
+    "delete",
+    140,
+    142,
+    140,
+    140
+   ],
+   [
+    "equal",
+    142,
+    143,
+    140,
+    141
+   ],
+   [
+    "replace",
+    143,
+    146,
+    141,
+    146,
+    [
+     " - Open a browser and access http://localhost:8080/swagger-ui.html. All endpoints with the lock sign are secured. In order to access them, you need a valid JWT access token;",
+     "",
+     " - Click `POST /auth/authenticate` and then, click `Try it out` button;",
+     "",
+     " - Provide the `user` credentials `username` and `password`:"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    149,
+    146,
+    149
+   ],
+   [
+    "replace",
+    149,
+    151,
+    149,
+    151,
+    [
+     "",
+     " - Click the `Execute` button. It should return something like:"
+    ]
+   ],
+   [
+    "equal",
+    151,
+    155,
+    151,
+    155
+   ],
+   [
+    "replace",
+    155,
+    158,
+    155,
+    158,
+    [
+     " > **Note 1**: You can use the `admin` credentials to access more secured endpoints.",
+     " >",
+     " > **Note 2**: The token will expire in **10 minutes**."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    159,
+    158,
+    159
+   ],
+   [
+    "replace",
+    159,
+    168,
+    159,
+    160,
+    [
+     " - Copy the `accessToken` value (**without** the double quotes);"
+    ]
+   ],
+   [
+    "equal",
+    168,
+    169,
+    160,
+    161
+   ],
+   [
+    "replace",
+    169,
+    170,
+    161,
+    170,
+    [
+     " - Click the `Authorize` button at the top of the page;",
+     "",
+     " - In `Value` input field, paste the copied token;",
+     "",
+     " - Click the `Authorize` button and then, click the `Close` button;",
+     "",
+     " - To create an order, click `POST /api/orders` and then, click the `Try it out` button;",
+     "",
+     " - Provide the `description` of the order:"
+    ]
+   ],
+   [
+    "equal",
+    170,
+    174,
+    170,
+    174
+   ],
+   [
+    "replace",
+    174,
+    175,
+    174,
+    175,
+    [
+     " - Click the `Execute` button. It should return something like:"
+    ]
+   ],
+   [
+    "equal",
+    175,
+    179,
+    175,
+    179
+   ],
+   [
+    "replace",
+    179,
+    183,
+    179,
+    180,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    187,
+    180,
+    184
+   ],
+   [
+    "replace",
+    187,
+    190,
+    184,
+    187,
+    [
+     " - Open a terminal;",
+     "",
+     " - Call `GET /public/numberOfUsers`:"
+    ]
+   ],
+   [
+    "equal",
+    190,
+    193,
+    187,
+    190
+   ],
+   [
+    "replace",
+    193,
+    194,
+    190,
+    191,
+    [
+     " It should return:"
+    ]
+   ],
+   [
+    "equal",
+    194,
+    199,
+    191,
+    196
+   ],
+   [
+    "replace",
+    199,
+    200,
+    196,
+    197,
+    [
+     " - Call `GET /api/orders` without JWT access token:"
+    ]
+   ],
+   [
+    "equal",
+    200,
+    203,
+    197,
+    200
+   ],
+   [
+    "replace",
+    203,
+    204,
+    200,
+    201,
+    [
+     " As for this endpoint a valid JWT access token is required, it should return:"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    208,
+    201,
+    205
+   ],
+   [
+    "replace",
+    208,
+    209,
+    205,
+    206,
+    [
+     " - Call `POST /auth/authenticate` to get the `admin` JWT access token:"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    216,
+    206,
+    213
+   ],
+   [
+    "replace",
+    216,
+    217,
+    213,
+    214,
+    [
+     " - Call `GET /api/orders` again, now with the `admin` JWT access token:"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    220,
+    214,
+    217
+   ],
+   [
+    "replace",
+    220,
+    221,
+    217,
+    218,
+    [
+     " It should return an empty array or an array with orders:"
+    ]
+   ],
+   [
+    "equal",
+    221,
+    226,
+    218,
+    223
+   ],
+   [
+    "replace",
+    226,
+    227,
+    223,
+    224,
+    [
+     " - Call `GET /api/users/me` to get more information about the `admin`:"
+    ]
+   ],
+   [
+    "equal",
+    227,
+    230,
+    224,
+    227
+   ],
+   [
+    "replace",
+    230,
+    231,
+    227,
+    228,
+    [
+     " It should return:"
+    ]
+   ],
+   [
+    "equal",
+    231,
+    241,
+    228,
+    238
+   ],
+   [
+    "replace",
+    241,
+    242,
+    238,
+    239,
+    [
+     " - Open a terminal and make sure you are in the `springboot-react-jwt-token` root folder;"
+    ]
+   ],
+   [
+    "equal",
+    242,
+    243,
+    239,
+    240
+   ],
+   [
+    "replace",
+    243,
+    244,
+    240,
+    241,
+    [
+     " - Run the following script:"
+    ]
+   ],
+   [
+    "equal",
+    244,
+    247,
+    241,
+    244
+   ],
+   [
+    "replace",
+    247,
+    248,
+    244,
+    245,
+    [
+     " It should return something like the output below, where it shows the http code for different requests:"
+    ]
+   ],
+   [
+    "equal",
+    248,
+    252,
+    245,
+    249
+   ],
+   [
+    "replace",
+    252,
+    282,
+    249,
+    250,
+    [
+     "…（30 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    282,
+    294,
+    250,
+    262
+   ],
+   [
+    "replace",
+    294,
+    295,
+    262,
+    263,
+    [
+     " With jwt.io, you can input the JWT token, and the online tool decodes the token, showing its header and payload."
+    ]
+   ],
+   [
+    "equal",
+    295,
+    319,
+    263,
+    287
+   ],
+   [
+    "replace",
+    319,
+    320,
+    287,
+    288,
+    [
+     "- **Spring Boot module** (`order-api`): Code is formatted using Spotless with Google Java Format."
+    ]
+   ],
+   [
+    "equal",
+    320,
+    321,
+    288,
+    289
+   ],
+   [
+    "replace",
+    321,
+    322,
+    289,
+    290,
+    [
+     " To check or apply formatting, make sure you are inside the module folder and run the following command:"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    323,
+    290,
+    291
+   ],
+   [
+    "replace",
+    323,
+    324,
+    291,
+    292,
+    [
+     " - **Check formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    324,
+    328,
+    292,
+    296
+   ],
+   [
+    "replace",
+    328,
+    329,
+    296,
+    297,
+    [
+     " - **Auto-fix formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    329,
+    333,
+    297,
+    301
+   ],
+   [
+    "replace",
+    333,
+    334,
+    301,
+    302,
+    [
+     "- **React module** (`order-ui`): Code is formatted using Prettier with rules aligned to the project's style guide (2-space indentation, single quotes, no trailing semicolons). ESLint conflicts are resolved via `eslint-config-prettier`. Configuration is defined in `.prettierrc` (formatting rules) and `.editorconfig` (editor consistency)."
+    ]
+   ],
+   [
+    "equal",
+    334,
+    335,
+    302,
+    303
+   ],
+   [
+    "replace",
+    335,
+    336,
+    303,
+    304,
+    [
+     " To check or apply formatting, make sure you are inside the `order-ui` folder and run the following commands:"
+    ]
+   ],
+   [
+    "equal",
+    336,
+    337,
+    304,
+    305
+   ],
+   [
+    "replace",
+    337,
+    338,
+    305,
+    306,
+    [
+     " - **Check formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    338,
+    342,
+    306,
+    310
+   ],
+   [
+    "replace",
+    342,
+    343,
+    310,
+    311,
+    [
+     " - **Auto-fix formatting**:"
+    ]
+   ],
+   [
+    "equal",
+    343,
+    349,
+    311,
+    317
+   ],
+   [
+    "replace",
+    349,
+    350,
+    317,
+    318,
+    [
+     "\\[**Medium**\\]: **How I Reduce GIF and Screenshot Sizes for My Technical Articles on macOS**"
+    ]
+   ],
+   [
+    "equal",
+    350,
+    352,
+    318,
+    320
+   ],
+   [
+    "replace",
+    352,
+    357,
+    320,
+    321,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    357,
+    358,
+    321,
+    322
+   ],
+   [
+    "replace",
+    358,
+    361,
+    322,
+    323,
+    [
+     "This project is licensed under the MIT License."
+    ]
+   ],
+   [
+    "equal",
+    361,
+    366,
+    323,
+    328
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "e8d925f00463+2": {
+  "fn": "snails-rb/snails",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "replace",
+    0,
+    6,
+    0,
+    1,
+    [
+     "Snails"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    9,
+    1,
+    4
+   ],
+   [
+    "replace",
+    9,
+    11,
+    4,
+    6,
+    [
+     "ci",
+     "release"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    22,
+    6,
+    17
+   ],
+   [
+    "replace",
+    22,
+    23,
+    17,
+    18,
+    [
+     "In production, on a 1 GB node, the app process uses about 20 MB RSS and the binary is 4.3 MB. The node uses 362 MB, leaving 589 MB available. The Snails Design makes the case. A native Rails-like Ruby app using 20 MB of memory has the full story. Coming from Rails covers the port. The frontend is a separate SPA or native app. Cookies, signed cookies, and CORS are built in. If you need server-rendered pages or the full Rails stack, Rails is the better fit."
+    ]
+   ],
+   [
+    "equal",
+    23,
+    31,
+    18,
+    26
+   ],
+   [
+    "replace",
+    31,
+    35,
+    26,
+    29,
+    [
+     "",
+     " Trail live logs beside a chat answer showing its SQL and trace card",
+     ""
+    ]
+   ],
+   [
+    "equal",
+    35,
+    37,
+    29,
+    31
+   ],
+   [
+    "replace",
+    37,
+    38,
+    31,
+    32,
+    [
+     "Open the live demo · trail-demo source"
+    ]
+   ],
+   [
+    "equal",
+    38,
+    56,
+    32,
+    50
+   ],
+   [
+    "replace",
+    56,
+    57,
+    50,
+    51,
+    [
+     "`snails new` downloads the pinned compiler for Linux amd64/arm64 or macOS Apple Silicon. `bin/dev` and `bin/test` compile the app, so install the packages under Requirements before the first run. Getting Started has the full flow."
+    ]
+   ],
+   [
+    "equal",
+    57,
+    60,
+    51,
+    54
+   ],
+   [
+    "replace",
+    60,
+    61,
+    54,
+    55,
+    [
+     "The Rails comparison lives in snails-benchmark. Both sides serve the same `GET /up` with the same JSON body on the same 8-core machine. On that microbenchmark, Snails serves about 3× the requests per second that Rails does in cluster mode. Peak memory is more than 10× lower under load, and throughput is about 11.9× that of a default Rails app. A separate single-row database read is about 3.1× faster than Rails, close to the microbenchmark ratio."
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    55,
+    56
+   ],
+   [
+    "replace",
+    62,
+    63,
+    56,
+    57,
+    [
+     "Reproduce from that repository with `bin/bench`, `bin/bench-scenario`, `bin/boottime`, and `bin/imagesize`. The result tables are under `results/`."
+    ]
+   ],
+   [
+    "equal",
+    63,
+    66,
+    57,
+    60
+   ],
+   [
+    "replace",
+    66,
+    67,
+    60,
+    61,
+    [
+     "The manual is the product documentation for developers building an app. It lives in `manual/` and is published at snails-rb.org."
+    ]
+   ],
+   [
+    "equal",
+    67,
+    68,
+    61,
+    62
+   ],
+   [
+    "replace",
+    68,
+    72,
+    62,
+    66,
+    [
+     "- Welcome to Snails",
+     "- Getting Started",
+     "- Coming from Rails",
+     "- Performance"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    77,
+    66,
+    71
+   ],
+   [
+    "replace",
+    77,
+    82,
+    71,
+    76,
+    [
+     "- Welcome to Snails",
+     "- Getting Started",
+     "- Snails CLI",
+     "- Coming from Rails",
+     "- Your App's Structure"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    76,
+    79
+   ],
+   [
+    "replace",
+    85,
+    95,
+    79,
+    89,
+    [
+     "- Routes and Controllers",
+     "- Requests and Parameters",
+     "- Authentication",
+     "- Database and Models",
+     "- Querying",
+     "- Columns and Types",
+     "- Migrations",
+     "- Forms and Validation",
+     "- Email",
+     "- Background Jobs"
+    ]
+   ],
+   [
+    "equal",
+    95,
+    98,
+    89,
+    92
+   ],
+   [
+    "replace",
+    98,
+    105,
+    92,
+    99,
+    [
+     "- Configuration",
+     "- Time, Dates, and JSON",
+     "- Caching",
+     "- Ruby Helpers",
+     "- Error Handling",
+     "- Logging",
+     "- Tracing"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    108,
+    99,
+    102
+   ],
+   [
+    "replace",
+    108,
+    113,
+    102,
+    107,
+    [
+     "- Local Development",
+     "- Concurrency",
+     "- Testing",
+     "- Deploying",
+     "- Updating Snails"
+    ]
+   ],
+   [
+    "equal",
+    113,
+    116,
+    107,
+    110
+   ],
+   [
+    "replace",
+    116,
+    119,
+    110,
+    113,
+    [
+     "- Troubleshooting",
+     "- FAQ",
+     "- Performance"
+    ]
+   ],
+   [
+    "equal",
+    119,
+    128,
+    113,
+    122
+   ],
+   [
+    "replace",
+    128,
+    134,
+    122,
+    123,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    134,
+    147,
+    123,
+    136
+   ],
+   [
+    "replace",
+    147,
+    150,
+    136,
+    137,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    150,
+    152,
+    137,
+    139
+   ],
+   [
+    "replace",
+    152,
+    153,
+    139,
+    140,
+    [
+     "Snails builds on Spinel, the Ruby AOT compiler by Yukihiro \"Matz\" Matsumoto. Spinel is what makes the one-native-binary build possible. Thank you to Matz and the Spinel contributors."
+    ]
+   ],
+   [
+    "equal",
+    153,
+    155,
+    140,
+    142
+   ],
+   [
+    "replace",
+    155,
+    159,
+    142,
+    143,
+    [
+     "MIT. See `LICENSE`."
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
  }
 }

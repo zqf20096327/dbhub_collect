@@ -3534,5 +3534,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "548b4ed6bfda": {
+  "identity": {
+   "one_liner": "Haskell 语言面向 PostgreSQL 的客户端驱动库，基于可替换的传输适配器与可组合会话机制",
+   "review": "Hasql 是供 Haskell 开发者使用的 PostgreSQL 驱动库，不依赖 C 库，通过 pqi 接口连接服务器，需搭配 pqi-ffi 或纯 Haskell 的 pqi-native 适配器。操作失败以值返回并在类型中区分连接是否存活；语句默认预编译，可经 pipeline 合并为单次往返。pqi-native 目前为 alpha 状态。",
+   "highlights": [
+    "失败以值返回，通过类型区分 ConnectionUseError 与 SessionUseError，标识连接是否存活",
+    "语句默认预编译，并支持通过 Hasql.Session.pipeline 将多条语句合并为单次网络往返",
+    "由多个独立版本化的库组成生态，包括事务抽象、连接池、游标、迁移、异步通知等扩展"
+   ],
+   "use_cases": [
+    "Haskell 应用程序中需要直接访问 PostgreSQL 数据库的数据访问层",
+    "需要实现连接池管理并区分可恢复与不可恢复连接错误的数据库集成代码",
+    "需要编码器/解码器组合及编译期语句检查（hasql-th、hasql-interpolate）的类型安全查询构建"
+   ]
+  },
+  "sha": "548b4ed6bfda",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46da51068d01": {
+  "identity": {
+   "one_liner": "单 Go 二进制 + SQLite 的自托管预约排期系统，内置 API 与 MCP 服务",
+   "review": "Calnode 是一个开源预约排期应用，提供预约页、管理界面、REST API（88 个端点）和内置 MCP 服务器（stdio + Streamable HTTP 两种传输）。数据存储于 SQLite，通过 Litestream 做备份。适用于需要自托管排期服务的个人和团队；注意部署 HTTPS 需自备 TLS 代理，加密密钥文件须随数据库一同备份。",
+   "highlights": [
+    "以单个静态 Go 二进制发布，内嵌 SQLite（WAL）数据库，无 Redis/Postgres 等外部服务依赖",
+    "REST API 含 88 个端点，支持 API 密钥、HMAC 签名 webhook，二进制内编译官方 Go SDK 的 MCP 服务器（10 个工具）",
+    "支持 Google Calendar/Microsoft 365 原生 free/busy 冲突检查、CalDAV、团队路由（固定/轮询/集体/优先级）及 Stripe 付费预约"
+   ],
+   "use_cases": [
+    "在自有 VPS 或 Docker 环境中自托管预约排期服务",
+    "通过 MCP 或 REST API 让 AI 代理执行查询空闲时段、创建/改期/取消预约等操作",
+    "需要与 Google/Microsoft/CalDAV 日历做冲突检查的个人或小团队预约页"
+   ]
+  },
+  "sha": "46da51068d01",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a2ed548214e": {
+  "identity": {
+   "one_liner": "基于 Go WebSocket 服务端与 Bubble Tea TUI 客户端的自托管终端聊天应用",
+   "review": "marchat 是一个自托管的终端聊天系统，包含 Go 编写的 WebSocket 服务端和 Bubble Tea TUI 客户端，支持频道、私信、消息编辑/置顶/表情回应、文件分享（默认上限 1MB）、插件系统和 Web 管理面板。数据默认存 SQLite，也可连接 PostgreSQL 或 MySQL。适用于偏好命令行、自行部署的团队；需注意其 E2E 加密采用共享对称密钥而非逐用户密钥交换。",
+   "highlights": [
+    "提供基于 WebSocket 的实时消息，支持频道、私信、消息编辑/删除/置顶/搜索、表情回应和已读回执",
+    "支持可选的 ChaCha20-Poly1305 端到端加密（全局共享密钥），覆盖消息与文件传输",
+    "后端可选 SQLite、PostgreSQL 或 MySQL，提供 Docker 部署、/health 健康检查端点及客户端/服务端 -doctor 诊断命令"
+   ],
+   "use_cases": [
+    "自托管团队的终端优先聊天环境",
+    "通过插件 SDK 或 marchat-bot SDK 构建自定义命令与 WebSocket 机器人",
+    "需要 Caddy TLS 反向代理的容器化部署场景"
+   ]
+  },
+  "sha": "3a2ed548214e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20d2f24e4383": {
+  "identity": {
+   "one_liner": "从 QQ/钉钉/微信/学习通群消息提取待办与截止时间，存本机 SQLite 并可订阅日历",
+   "review": "notice-hub（群务台）读取用户白名单内的 QQ 群（经 NapCat/OneBot v11）、钉钉、微信群与超星学习通消息，将需行动的通知转为带截止时间的待办，按今天/本周/以后分组并提供月历与 .ics 订阅。数据存于本机 SQLite，支持 WxPusher、Server 酱等推送通道与安卓外壳 App。以本地规则提取，可选配置模型 Key，模型失败自动回退规则。Linux 需源码部署，部分来源接入依赖 Windows 系统接口。",
+   "highlights": [
+    "支持 QQ、钉钉、微信、超星学习通四类来源，白名单之外的群消息不解析、不入库",
+    "任务按今天/本周/以后/已完成分组，提供月历与 .ics 导出订阅；收件箱含类型筛选与待确认标记",
+    "数据存本机 SQLite，页面用令牌换 HttpOnly 会话 Cookie，更新包校验 SHA-256"
+   ],
+   "use_cases": [
+    "学生跟踪分散在多个群聊里的作业截止、考试与报名通知",
+    "社团或班级管理者把群公告汇总为待办并定时推送摘要",
+    "在本地自托管环境中集中查看与订阅来自多平台的日程事项"
+   ]
+  },
+  "sha": "20d2f24e4383",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdded8fa048c": {
+  "identity": {
+   "one_liner": "Home Assistant 侧边栏面板，用于管理 recorder 配置与数据库维护",
+   "review": "GUI Recorder 是一个 Home Assistant 自定义组件，在侧边栏提供面板管理 recorder 配置（哪些实体被记录）与数据库维护（purge、repack、统计），无需手改 configuration.yaml。适用于 Home Assistant 2024.1.0 及以上、数据库为 SQLite/MariaDB/MySQL/PostgreSQL 的用户。生成的配置写入 gui_recorder.yaml 并通过 !include 引入；purge 操作会永久删除历史数据且不可撤销，迁移流程会直接修改 configuration.yaml，README 要求先做完整备份。卸载时仅删除集成，不影响数据库与生成的配置文件。",
+   "highlights": [
+    "按设备或实体开关记录，通过侧边栏切换，无需编辑 YAML",
+    "提供 purge、repack、数据库统计（记录数、文件大小、路径，密码掩码）等维护操作",
+    "三步引导迁移现有 recorder 配置，并检测 gui_recorder.yaml 中的孤儿排除项"
+   ],
+   "use_cases": [
+    "通过图形界面管理 Home Assistant 记录的实体范围，替代手工编辑 YAML",
+    "定期清理或压缩 recorder 数据库以维护数据",
+    "将已有的 recorder 配置迁移到由面板生成的 gui_recorder.yaml 中"
+   ]
+  },
+  "sha": "bdded8fa048c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3a2267174b9": {
+  "identity": {
+   "one_liner": "面向电影、剧集与游戏的主题曲 JSON 数据库，通过 GitHub issue 无代码贡献维护。",
+   "review": "ThemerrDB 收录电影、剧集及游戏主题曲，以 JSON 文件形式发布在 gh-pages 分支，每日 UTC 12:00 更新。贡献者只需提交含 YouTube 链接的 issue，经审核后由 bot 写入；条目通过媒体类型与 themoviedb、imdb、igdb 的 ID 按固定 URL 规则访问。注意 imdb 目录依赖 themoviedb 条目中的 imdb_id，缺失即无对应文件。",
+   "highlights": [
+    "以 issue 形式无代码提交主题曲，workflow 自动校验 YouTube URL 并审核入库",
+    "数据库每日发布至 gh-pages，JSON 按 <media_type>/<database>/<item_id>.json 路径访问",
+    "每日批量检查最多 50 个 YouTube 视频 ID，输出 unavailable_themes.json 与可用性元数据"
+   ],
+   "use_cases": [
+    "媒体服务器或播放器插件按条目 ID 读取主题曲 YouTube URL 并提取音频",
+    "需要获取主题曲视频可用性、地区限制、嵌入状态等元数据的应用",
+    "希望以提交 issue 方式参与数据库扩充的贡献者"
+   ]
+  },
+  "sha": "e3a2267174b9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbec769f7440": {
+  "identity": {
+   "one_liner": "Go 语言轻量级类型安全 SQL 查询构建器，零生产依赖，支持多种数据库",
+   "review": "Relica 是 Go 的 SQL 查询构建器，仅依赖标准库，支持 PostgreSQL、MySQL 8.0+ 和 SQLite 3.25+。提供 Model() CRUD API、表达式式 WHERE 构建、命名占位符、事务、批量操作、JOIN、子查询、CTE 等能力，INSERT 后自动回填 ID，并内置 LRU 语句缓存。适合需要在 Go 项目中以结构化方式生成 SQL、又不想引入完整 ORM 依赖的开发者。README 为 AI 编码工具提供了 AGENTS.md 与技能文件。",
+   "highlights": [
+    "零生产依赖，仅使用 Go 标准库；支持 PostgreSQL、MySQL 8.0+、SQLite 3.25+",
+    "提供泛型 One[T]/All[T]/Scalar[T]、Model() CRUD、Upsert、UpdateChanged 脏字段检测与表达式 API",
+    "支持 JOIN（INNER/LEFT/RIGHT/FULL/CROSS）、子查询、UNION/INTERSECT/EXCEPT、递归 CTE、批量操作与 LRU 语句缓存"
+   ],
+   "use_cases": [
+    "在 Go 项目中以类型安全、参数化方式构建 SQL 查询，避免手写拼接 SQL",
+    "需要跨 PostgreSQL/MySQL/SQLite 多数据库的 CRUD、Upsert 与事务操作",
+    "为 AI 编码代理提供版本化文档与代码审计技能（Claude Code 插件）"
+   ]
+  },
+  "sha": "dbec769f7440",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec9b8e638b48": {
+  "identity": {
+   "one_liner": "为 GitLab CI 提供可复用 Shell 函数库，用于 Kubernetes、RabbitMQ、PostgreSQL 等环境操作",
+   "review": "该项目是一组供 GitLab CI 流水线调用的 Shell 脚本函数，可按 $CI_COMMIT_REF_SLUG 创建动态环境，涵盖 Rancher 命名空间、RabbitMQ 虚拟主机、PostgreSQL 数据库等。可通过 git submodule 引入，或每次流水线运行时用 curl 拉取脚本。部分函数依赖 jq 1.6 及以上，Salt 部署函数以 root 身份 SSH 到目标主机。",
+   "highlights": [
+    "提供按 $CI_COMMIT_REF_SLUG 创建动态环境的函数，覆盖 Rancher 项目命名空间、RabbitMQ 虚拟主机、PostgreSQL 数据库、Docker Registry 并行登录",
+    "kubectl、rancher cli、helm 调用实现并行作业安全",
+    "包含基于 Salt 的 Docker 应用部署函数（misc.sh、appsvc.sh），支持通过 salt-call 或 salt-ssh 两种方式触达主机，敏感值经 stdin 传递，不进入作业日志或命令行"
+   ],
+   "use_cases": [
+    "在 GitLab CI 流水线中为每个分支/引用创建独立的 Kubernetes、RabbitMQ、PostgreSQL 环境",
+    "通过 Salt（salt-call 或 salt-ssh）将 CI 构建的镜像部署到由 microdevops-formula 管理的主机",
+    "在流水线中执行容器健康检查等待、容器重启、文件按需上传等远程 Docker 运维操作"
+   ]
+  },
+  "sha": "ec9b8e638b48",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ee657433e51": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 React 的自托管公开写作与讨论小站",
+   "review": "Rubbish 是一个面向中文写作者的自托管写作与讨论站点：长文保留版本历史与修订日期，小说等虚构内容需标注，未注册用户可直接阅读，注册后可投稿并在文内或论坛回复。技术栈为 FastAPI、React、PostgreSQL，附 Android 客户端，通过仓库内 Docker Compose 与 Caddy 部署，需一台小型服务器。源码采用 PolyForm Noncommercial 1.0.0 许可，商用需另行授权；Gitee 为当前发布线，GitHub 镜像可能落后一个版本。",
+   "highlights": [
+    "支持长文版本留存：每次修订及其日期保持可见；虚构内容有明确标注机制",
+    "阅读无需注册账号，写作需注册提交；长文有独立页面，短文存于论坛",
+    "站点内置 197 条工具箱条目（含 89 条免费合法资源、文献查找、写作工具、数据源、课程与三个官方客户端），每条注明成本或限制"
+   ],
+   "use_cases": [
+    "部署一个无需登录即可阅读、注册后可投稿的中文写作与讨论社区",
+    "发布带版本记录的长文，或在论坛发布短内容并围绕文章展开回复讨论",
+    "搭建附工具箱资源页的个人/小型内容站点，要求非商业使用场景"
+   ]
+  },
+  "sha": "2ee657433e51",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75aa405505dd": {
+  "identity": {
+   "one_liner": "基于清单声明与内核强制能力边界的安全运行时，打包 Lua/JS/WASM 应用为单文件可执行程序",
+   "review": "Hull 是一个面向 AI 生成代码场景的能力安全运行时：应用在清单中声明可访问的文件、环境变量、外联主机和数据库资源，由运行时强制执行这些边界。它运行 Lua、JavaScript 和 WASM，支持 SQLite/Postgres/MySQL，通过 hull build 生成小于 10 MB 的单文件可执行程序，内含代码、schema、静态资源与 Ed25519 签名，可运行于 Linux、macOS、Windows、FreeBSD、OpenBSD 和 NetBSD。",
+   "highlights": [
+    "应用以清单声明能力（文件、环境变量、外联主机、数据库资源），运行时在内核强制边界下执行 Lua/JS/WASM",
+    "hull build 产出小于 10 MB 的单一静态可执行文件，打包代码、schema、静态资产、测试与签名",
+    "包含 30+ 子命令，覆盖脚手架、热重载开发服务器、测试、部署配置生成、Ed25519 签名验证、SBOM 输出与模块静态分析"
+   ],
+   "use_cases": [
+    "将 AI 生成或第三方脚本以受限能力运行，限制其可访问的文件、网络主机和数据库资源",
+    "以单文件形式分发无基础设施依赖的应用，接收方可通过清单和签名核验其可访问范围",
+    "开发 HTMX 超媒体应用或小型服务，使用内置 HTMX + Pico CSS 脚手架、CSRF/CSP nonce 与热重载开发服务器"
+   ]
+  },
+  "sha": "75aa405505dd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8bcfd944519": {
+  "identity": {
+   "one_liner": "管理鸡尾酒配方与吧台运营的 Web 应用",
+   "review": "这是一个用于记录、管理和查阅鸡尾酒配方及原料的 Web 应用，面向多人使用的酒吧场景，支持不同角色权限的用户体系。它将调酒师用的紧凑配方视图与成本计算、活动原料估算、统计数据等吧台管理功能结合，支持多吧台数据隔离和德/英双语界面。部署需 Node.js 24、pnpm 与 OIDC 认证提供方，推荐以 Docker Compose 运行，默认端口 3000。",
+   "highlights": [
+    "支持多个相互隔离的吧台、基于角色的用户管理，以及平板设备配对码与员工 PIN 登录",
+    "包含活动原料用量计算、鸡尾酒成本统计、按站点分组的实时订单队列（基于 Server-Sent Events）",
+    "提供原料导入工具（如 conalco.de、rumundco.de）和德/英双语 i18n 界面"
+   ],
+   "use_cases": [
+    "酒吧或活动派对的吧台运营，调酒师通过平板查阅配方并实时跟进订单",
+    "管理者进行鸡尾酒成本核算、活动原料估算与调制统计",
+    "家庭吧台自托管部署，集中记录个人鸡尾酒配方与原料清单"
+   ]
+  },
+  "sha": "a8bcfd944519",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00fcf1ff2f24": {
+  "identity": {
+   "one_liner": "基于 DBLab 的自托管 Postgres 数据库分支工具，用 ZFS 写时复制",
+   "review": "tendb 是一个面向 Postgres 的自托管数据库分支工具，在用户自有基础设施（AWS、GCP、Azure 或本地 Docker）上运行 DBLab Engine，通过 ZFS 写时复制提供可写分支数据库，分支可在数秒内创建。提供 CLI 和本地 Web 控制台，支持每 PR 预览库与迁移演练。依赖 Node ≥20、Terraform ≥1.11、Docker，macOS 需 ZFS 内核（preflight 会构建 colima VM），数据不离开自有基础设施。",
+   "highlights": [
+    "基于 DBLab Engine 与 ZFS 写时复制，在自有基础设施上提供可写 Postgres 分支数据库，创建约 5 秒",
+    "提供 tendb CLI 与捆绑的本地 Web 控制台，包含分支管理、SQL 编辑器、快照与告警",
+    "通过各平台原生隧道（AWS SSM、GCP IAP、Azure Bastion、本地 loopback）连接主机，不开数据库端口、无第三方控制平面"
+   ],
+   "use_cases": [
+    "为每个 pull request 创建预览数据库（tendb ci ensure）",
+    "在临时分支上演练数据库迁移，不触碰真实数据",
+    "基于生产形态数据的可写副本用于开发与调试"
+   ]
+  },
+  "sha": "00fcf1ff2f24",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

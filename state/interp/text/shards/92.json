@@ -3720,5 +3720,268 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a7f7fa2dc399": {
+  "identity": {
+   "one_liner": "用 Rails DSL 以声明式方式定义并同步数据库 Schema 的 Ruby 命令行工具",
+   "review": "Ridgepole 是一款基于 Ruby 的数据库 Schema 管理工具：用户在 Schemafile 中以 Rails DSL 声明目标表结构，工具对比当前数据库并生成、执行相应变更，方式类似 Chef/Puppet 的声明式管理。支持 MySQL、PostgreSQL（v1.1 起不再支持分区），安装方式为 Gemfile 引入或 gem install。SQLite 不受支持。",
+   "highlights": [
+    "以 Rails DSL 编写 Schemafile，通过 --apply/--dry-run 将声明与数据库实际结构做差并应用变更",
+    "支持列重命名（renamed_from）、外键、CHECK 约束、MySQL 生成列与函数索引、PostgreSQL 部分索引、排序规则/字符集配置",
+    "提供 --diff 比较两个 Schema 文件或数据库与文件，可用 --with-apply 直接应用差异；支持通过 execute 管理视图及外部脚本执行 SQL"
+   ],
+   "use_cases": [
+    "Rails 或 Ruby 项目将 Schema 定义纳入版本控制，以声明式方式替代逐条迁移文件管理表结构",
+    "多环境数据库结构同步，通过 --config 与 --env 指定不同配置执行变更"
+   ]
+  },
+  "sha": "a7f7fa2dc399",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0a4ddca2895": {
+  "identity": {
+   "one_liner": "开源内部工具部署平台，通过MCP对接AI生成应用并提供登录、数据库与日志。",
+   "review": "Widefleet 是一个 MIT 许可的开源平台，用于部署团队借助 ChatGPT、Claude、Copilot 或编码代理构建的内部工具。每个应用通过 CLI 部署后获得公司 SSO 登录、访问分组、独立数据库与文件存储、日志及回滚能力。本地试用需 Linux x86-64 与 Docker Compose，自托管支持单机 Compose 或 Kubernetes。",
+   "highlights": [
+    "通过 MCP 连接 ChatGPT、Claude 或 Microsoft 365 Copilot，默认提供 SvelteKit 与 TanStack Start 应用模板，经 CLI 构建部署",
+    "每个应用及预览运行在独立 Worker 中，配有各自的数据库、文件存储、键值绑定和日志",
+    "支持公司 SSO、应用访问分组、网络权限控制外部目标，以及含调度、重试与事件等待的 Workflows"
+   ],
+   "use_cases": [
+    "团队用 AI 编码工具生成内部应用后，需要统一的公司登录、访问管理与共享应用目录",
+    "运维人员在一台 Linux 服务器或 Kubernetes 集群上自托管应用部署平台，可接入自有 PostgreSQL 与对象存储",
+    "开发者通过 CLI 本地开发、发布隔离预览、查询应用日志并回滚部署历史"
+   ]
+  },
+  "sha": "a0a4ddca2895",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1c52fae8a2c": {
+  "identity": {
+   "one_liner": "本地优先的市场研究与投资证据工作台，覆盖台股与美股",
+   "review": "Open Market Intelligence（OMI）是基于 FastAPI 与 Next.js 的本地优先研究工作台，面向台股与美股研究者，整合价格、图表、技术分析、公司资料与自选清单。其特点是数据溯源与质量状态随证据展示，缺失数据不静默补零；目前主要针对 Windows 优化，部分功能需要供应商凭据。",
+   "highlights": [
+    "将台股与美股价格、图表、市场结构、自选清单与数据源状态整合在单一本地工作台",
+    "数据在进入图表或 AI 前经过标准化与校验，来源、新鲜度与回退状态随证据一同展示",
+    "研究功能与用户授权的持仓出场管理并存；研究流程本身不授权新开仓位"
+   ],
+   "use_cases": [
+    "研究单家公司时在本地集中查看价格历史、基本面、股权结构与风险信息",
+    "根据市场宽度、指数与期货等上下文评估整体行情参与度",
+    "按明确授权规则监控台股与美股实际持仓并自动化出场操作"
+   ]
+  },
+  "sha": "e1c52fae8a2c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce77ef1b7a8e": {
+  "identity": {
+   "one_liner": "纯 Go 编写的 SQL 数据库，兼容 MySQL 8.4 协议与方言，可独立运行或嵌入 Go 程序。",
+   "review": "CobaltDB 是用纯 Go 实现的 SQL 数据库，可作为独立服务器（遵循 MySQL 8.4 协议与 SQL 方言）或嵌入式库在 Go 程序内运行。数据以分页 B+树存盘，配 WAL、组提交与崩溃恢复，内存设有上限并可将排序、事务溢写到临时文件。面向需要 MySQL 客户端、ORM 无改动接入的 Go 开发者。注意其 v0.7.1 为单节点候选版本，不支持集群与自动故障转移。",
+   "highlights": [
+    "实现 MySQL 8.4 协议与 SQL 方言，含 sql_mode、精确 DECIMAL、JSON、存储过程、触发器、分区与 XA 事务",
+    "提供 ACID 事务：行锁、死锁检测（1213）、锁等待超时（1205）、FOR UPDATE/SHARE、NOWAIT、SKIP LOCKED",
+    "采用分页 B+树存储、预写日志、组提交、页校验和与模糊检查点；结果流式输出，大事务与排序溢写至临时文件"
+   ],
+   "use_cases": [
+    "Go 应用以嵌入式库或独立服务方式使用 SQL 数据库，无需 CGO",
+    "已有依赖 MySQL 客户端、驱动或 ORM（go-sql-driver、Prisma、Django 等）的应用不改代码接入",
+    "需要单节点、资源受限环境下的部署，使用官方发布的 Linux/macOS/Windows 静态二进制或 Docker 镜像"
+   ]
+  },
+  "sha": "ce77ef1b7a8e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db5bda641aad": {
+  "identity": {
+   "one_liner": "自托管开源无界面平台核心，首个应用为符合越南第30/2020号议定的电子办公系统。",
+   "review": "Signet 是 Apache 2.0 许可的自托管开源平台，定位为供学校、小型机关等组织自建的无界面核心层，统一提供身份认证（Keycloak+APISIX）、文件存储、审批流程（Flowable）、审计哈希链与验证能力；首个应用是按越南 NĐ 30/2020 议定实现公文收发管理的电子办公系统。支持通过 `moc app install` 一条命令以独立数据库角色安装应用，AI 功能默认在本地运行。",
+   "highlights": [
+    "提供 SSO 身份（Keycloak/APISIX）、ClamAV 病毒扫描、哈希链审计日志与带 QR 码/SHA-256 的公开验证接口四类内建机制",
+    "电子办公应用覆盖公文从登记、领导批示、办理、发报到归档的完整流程，支持多机构共用一套部署并按机构隔离数据",
+    "四个 AI 助手（读取来文、问答、任务派发建议、个人信息遮蔽）可在无大模型、无网络环境运行，亦可接 Ollama 本地模型"
+   ],
+   "use_cases": [
+    "学校、院系和小型机关按 NĐ 30/2020 议定管理公文收发与审批流程",
+    "组织在自有服务器上自建数据主权可控的办公平台，避免依赖多个分散软件",
+    "在核心平台之上以一条命令安装扩展应用（公告板、请假流程等），应用使用独立数据库权限"
+   ]
+  },
+  "sha": "db5bda641aad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dda4e05a240d": {
+  "identity": {
+   "one_liner": "iOS/macOS 端侧文档问答应用，混合检索生成带引用的答案",
+   "review": "OpenIntelligence 是一款运行在 iPhone、iPad 和 Mac 上的文档问答应用，MIT 开源。用户导入 PDF、Office 文件、扫描件等后，应用在本地完成读取、索引、检索与答案校验，答案附带出处段落引用；检索采用 Granite 嵌入与 SQLite FTS5（BM25）混合，经 Granite 重排序。答案由 Apple 端侧模型生成，也可经用户批准后使用 Private Cloud Compute。设备需支持 Apple Intelligence（iOS/iPadOS/macOS 26+）。",
+   "highlights": [
+    "混合检索：Granite 嵌入（语义）加 SQLite FTS5/BM25（精确词），经 Granite 重排序，均通过 Core ML 在设备上运行",
+    "答案引用来源段落，文档中无答案时报告无答案；提供 Standard、Deep Think、Maximum 三种问答模式",
+    "完全本地流程：导入、搜索与端侧答案离线可用；PCC 云端路径需用户逐次批准"
+   ],
+   "use_cases": [
+    "对本地 PDF、扫描件、Office 文件进行带引用的问答",
+    "医疗、法律、财务等不希望上传文件的私有文档检索",
+    "离线环境（如飞行模式）下的文档查找与阅读辅助"
+   ]
+  },
+  "sha": "dda4e05a240d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62d287cf9f80": {
+  "identity": {
+   "one_liner": "基于 Express、EJS 和 SQLite 的服务端渲染排队叫号系统",
+   "review": "Qampus 是一个服务端渲染的排队叫号系统，为 CSPC CCIT 106 课程项目开发，技术栈为 Node.js（≥22.12）、Express 4、EJS 和 better-sqlite3。面向学生、柜台员工和管理员三种角色，支持取号、叫号、状态管理，学生端页面约 10 秒内更新并有声音提醒。首次启动自动建库和写入演示数据；生产环境需配置 SESSION_SECRET、邮件驱动等变量。非官方 CSPC 系统。",
+   "highlights": [
+    "提供学生取号、员工叫号、管理员管理柜台与账户的完整流程，含排队位置与 ETA 计算",
+    "实现 CSRF 防护、会话管理、登录限流、8 位邮箱验证码等安全机制，状态变更写入审计表",
+    "提供 Vitest/Supertest 测试套件、ESLint、CI 工作流及 demo:reset/demo:verify 等数据库运维脚本"
+   ],
+   "use_cases": [
+    "学校服务窗口（注册处、图书馆等）排队叫号管理",
+    "Node.js/Express 全栈课程项目的参考实现",
+    "需要会话、CSRF、限流等 Web 安全实践的示例代码库"
+   ]
+  },
+  "sha": "62d287cf9f80",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5debcca22dea": {
+  "identity": {
+   "one_liner": "审计与设计 SQL 模式、迁移及 TypeScript 数据库层的 Agent 技能",
+   "review": "这是一个纯 Markdown 形式的编码代理技能，用于审计现有 schema、迁移、查询并设计新表，核心思路是把数据规则从应用层 TypeScript 下沉到数据库层（约束、RLS、事务守卫等）。包含 37 条规则，覆盖建模、迁移、多租户、并发与查询扩展；审计报告标注 confirmed/lead 发现并附覆盖清单。支持 Postgres 14–18、MySQL 8+、SQLite 及多种 ORM/驱动/运行时组合包。适合使用编码代理维护 TS 数据库栈的团队。",
+   "highlights": [
+    "包含 37 条编号规则，覆盖 Schema 建模、迁移 DDL、访问与租户、事务并发、查询与扩展五类",
+    "技能为纯 Markdown、无可执行代码；ORM/驱动/运行时能力包仅在仓库用到时加载",
+    "提供 accept/reject SQL 测试夹具，CI 在 Postgres 14/18、MySQL 8.4、SQLite 上运行验证"
+   ],
+   "use_cases": [
+    "让编码代理审查分支 diff 中的 schema、迁移与查询改动",
+    "审计现有代码库，输出带 confirmed/lead 标记和最小修复建议的报告",
+    "设计新表时生成与不变量配对的 SQL 验证夹具，在生产同引擎的临时库上执行"
+   ]
+  },
+  "sha": "5debcca22dea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd387aac6b20": {
+  "identity": {
+   "one_liner": "开源可自托管的 AI Agent 平台，含控制面与数据面，支持多通道交互",
+   "review": "Robotelos 是用 Go 编写的 AI Agent 平台，采用控制面（管理账号、Agent 定义、模型与发布）加分布式数据面（负责持久执行与编排）的架构。目标用户是需要自托管 Agent 基础设施的组织。运行依赖 PostgreSQL、OIDC 身份提供程序，Kubernetes 集群部署路径可选。其执行账本基于 PostgreSQL，进程重启后可恢复工作。项目仍在开发中，部分区域为原型或计划，尚不构成完整的生产安装描述。",
+   "highlights": [
+    "Apache-2.0 许可，控制面、数据面与网关均为 Go 服务，可在自有基础设施上运行",
+    "PostgreSQL 存储执行账本与调度意图，进程重启后工作可恢复；行级安全隔离不同账号",
+    "提供 Go 编写与执行 SDK、命令行工具、Web 应用、MCP 服务器及桌面协议控制台"
+   ],
+   "use_cases": [
+    "在私有基础设施（本地、私有云或 Kubernetes 集群）上自托管 AI Agent 平台",
+    "构建跨多设备保持会话一致性的持久化对话 Agent",
+    "通过 Kubernetes fleet agent 拉取模式管理多集群中的 Agent 运行时池"
+   ]
+  },
+  "sha": "cd387aac6b20",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5f5f9f5ad1f": {
+  "identity": {
+   "one_liner": "PHP+SQLite 单站点建站后台，43 种区块支持蓝图写入，供 AI 通过 REST 接口操作",
+   "review": "Yigsite 是一个可自托管的单站点建站后台，基于 PHP 8.3+ 与 SQLite，整站数据存于一个 .db 文件，无需 MySQL、Redis 或 composer install。后台支持页面区块编排与内容管理，同时提供 REST + JWT 接口及 Agent 技能包，使 AI 助手可通过接口建站和发布内容。限制：仅单站点、仅简体中文、无安装器。",
+   "highlights": [
+    "提供 43 种区块与 10 种内容类型，后台可调顺序、参数、动效，支持分类、SEO 与定时发布",
+    "整站结构可通过蓝图经 REST 接口一次写入，附带供 Claude Code / WorkBuddy / OpenCode 使用的 Agent 技能包",
+    "数据为单一 SQLite 文件（40 张表），仓库自带 vendor/ 开箱可跑，文件存储默认本地并可切换阿里云 OSS"
+   ],
+   "use_cases": [
+    "一个人维护一个官网，clone 后通过 php think run 或 Docker 快速运行",
+    "通过 AI Agent 经 /api 接口自动建站、改版、发布内容",
+    "小流量单机部署，备份只需复制数据库文件与 uploads 目录"
+   ]
+  },
+  "sha": "e5f5f9f5ad1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7977d28185be": {
+  "identity": {
+   "one_liner": "基于 React 18 与 Express 的全栈招聘与候选人追踪系统",
+   "review": "Smart Employee 是一个使用 React 18、TypeScript、Express 与 PostgreSQL 构建的招聘与候选人追踪系统（ATS），面向候选人、HR 与管理员三类角色提供各自的工作台。系统实现 HS256 JWT 认证与 scrypt 密码哈希，招聘流程采用 6 阶段看板并以 SELECT ... FOR UPDATE 行级锁控制阶段流转，简历上传含魔数校验与 SHA-256 哈希。支持通过 docker compose 一键启动，默认开放注册，提供预置演示账号。",
+   "highlights": [
+    "支持候选人、HR、管理员三级角色体系与 HS256 JWT（access/refresh 分离）认证，密码使用 crypto.scrypt 哈希",
+    "HR 看板实现 6 阶段流程，阶段流转使用 PostgreSQL SELECT ... FOR UPDATE 行级锁并记录审计日志",
+    "简历上传支持 PDF/DOCX 魔数与 ZIP 炸弹校验、SHA-256 完整性哈希；Offer 生成 SHA-256 不可变快照并自动生成入职任务"
+   ],
+   "use_cases": [
+    "企业多租户招聘流程管理：职位发布、看板流转、面试排期与评分卡",
+    "候选人自助服务：简历上传、投递、面试进度跟踪与在线接受 Offer",
+    "通过 Docker Compose 或 Vercel/Render 部署清单搭建演示或生产环境的招聘平台"
+   ]
+  },
+  "sha": "7977d28185be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d649f2096e9": {
+  "identity": {
+   "one_liner": "免费足球比赛数据集，含五大联赛等11.5万场比赛的赛事、射门与xG数据",
+   "review": "11footy 数据集提供2001年以来欧洲五大联赛及其二级联赛、三顶欧冠系杯赛约11.5万场比赛，以及1872年以来国家队比赛数据，包含事件、带xG的射门、阵容和统计，以SQLite和CSV两种格式发布，每轮比赛后全量重建。文件按联赛拆分或提供整体包，全局ID保证跨文件关联；许可证为CC BY-NC 4.0，仅限非商业用途并需署名。",
+   "highlights": [
+    "提供 SQLite 与 CSV 双格式，支持按联赛分文件或整包下载，全局ID跨文件一致可关联",
+    "射门数据带球场坐标（105×68米）与xG值，分 tracked 与 commentary 两层并给出分析默认用法",
+    "提供 SHA-256 校验和及 OpenSSH 签名，schema.sql 可构建空库；未知值以 NULL 表示而非零"
+   ],
+   "use_cases": [
+    "足球比赛与球员数据的量化分析、统计建模研究",
+    "基于射门位置与xG的预期进球模型构建与验证",
+    "赛事回顾、阵容与交手记录（head_to_head）等查询应用"
+   ]
+  },
+  "sha": "4d649f2096e9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

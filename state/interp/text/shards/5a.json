@@ -3223,5 +3223,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a7385b5b1679": {
+  "identity": {
+   "one_liner": "从终端管理并学习 Anki 卡片的命令行客户端，支持 AnkiConnect 与 SQLite 直读两种后端",
+   "review": "anki-cli 是一个用于 Anki 的命令行客户端，可在不打开 Anki 窗口的情况下搜索、添加、编辑、打标签、移动和复习卡片，并提供 REPL、卡片浏览器和复习屏等全屏终端界面。它通过 AnkiConnect 插件连接运行中的 Anki Desktop，或在 Anki 关闭时用 SQLite 直接读写 collection.anki2，默认 auto 模式自动选择。项目处于 alpha 阶段，README 建议在 direct 模式执行写操作前备份收藏库。适用于终端用户和以 JSON 输出交互的脚本与 AI agent。",
+   "highlights": [
+    "提供 AnkiConnect（HTTP）与 direct（SQLite 直读 collection.anki2）两种后端，auto 模式自动切换，AnkiConnect 需 Anki 运行、direct 需 Anki 关闭",
+    "支持 Anki 搜索语法（deck:、tag:、is:due、prop:ivl>30 等），未识别的前缀过滤符会返回 INVALID_INPUT 而非按文本搜索",
+    "所有命令可用 --format json 输出稳定信封结构与已定义的退出码，并附 SKILL.md 供 AI agent 使用；TUI 提供 REPL 自动补全、卡片浏览与带 FSRS 调度的复习屏"
+   ],
+   "use_cases": [
+    "在 Anki Desktop 运行时通过 AnkiConnect 日常管理卡片，或在 Anki 关闭时直接读写收藏库文件",
+    "编写脚本或在服务器环境处理卡片：JSON 输出、固定退出码、status 可作健康检查",
+    "在终端全屏界面浏览与复习卡片（direct 后端），复习屏使用 FSRS 调度"
+   ]
+  },
+  "sha": "a7385b5b1679",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45bf4eea7b8f": {
+  "identity": {
+   "one_liner": "面向台湾户外活动者的路线安全判读工具，按 GPX 轨迹逐段叠加气象与路况数据。",
+   "review": "这是一个针对骑车、跑步、健行场景的出发前路线判读 Web 应用：用户上传 GPX 后，系统每 0.5 公里取样，依预估抵达时间（含爬升下坡修正）匹配气象署乡镇预报，叠加雨量站、雷达降雨预报与 TDX 路况，按规则式逻辑输出每段的安全/注意/危险/未判定。数据缺漏或预报过期一律标为未判定并说明原因。技术栈为 Next.js + FastAPI + MySQL，部署于 Vercel 与 AWS。适用对象为台湾地区的户外活动使用者。",
+   "highlights": [
+    "沿 GPX 轨迹每 0.5 公里取样，结合预估抵达时间匹配气象署乡镇预报时段，叠加 3 公里内测站雨量、未来 1 小时雷达降雨预报与 TDX 路况事件",
+    "判定采用纯规则式逻辑（不经 LLM），数据缺漏、预报过期或离线快照超过 30 分钟均判为未判定并说明原因",
+    "支持 PWA 离线查看看过的路线，过期的安全判定自动降为未判定；提供沿线 CCTV 显示、高程图与 GPS 换算里程的途中模式"
+   ],
+   "use_cases": [
+    "骑车、跑步、健行出发前上传 GPX，查看路线逐段的安全/注意/危险判定与建议出发时段",
+    "在路线侦察页查看沿线 CCTV、雷达回放、示警时间轴与高程图",
+    "上传私人 GPX 路线（每人上限 10 条）并跨装置同步收藏与排序"
+   ]
+  },
+  "sha": "45bf4eea7b8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f8e0d4ff576": {
+  "identity": {
+   "one_liner": "基于 Boost.Asio 的 C++20 Web 框架，含协程、PMR 内存池与可选 C++26 反射",
+   "review": "Hical 是一个 C++20/26 Web 框架，基于 Boost.Asio 与协程实现异步 I/O，内置 picohttpparser 解析与自研 RFC 6455 WebSocket 栈，通过 C++26 反射自动注册路由和序列化 JSON，并使用三层 PMR 内存池管理连接级分配。适用于需要 HTTP/WebSocket 服务与 Boost.MySQL 数据库中间件的 C++ 后端开发。需 Boost ≥1.82、CMake ≥3.28、GCC 14+/Clang 20+/MSVC 2022+；HTTP/2 为预览特性，默认关闭且不支持 h2c 与 WebSocket 升级。",
+   "highlights": [
+    "支持协程异步 I/O、中间件（洋葱模型、CORS、Session、日志、OpenAPI 3.0 文档生成）与 WebSocket（permessage-deflate、Hub 广播、心跳）",
+    "可选启用 C++26 反射实现路由自动注册与 JSON 序列化，并提供 C++20 宏回退方案",
+    "提供数据库中间件（协程连接池、自动事务、慢查询检测，基于 Boost.MySQL）与 SSL/TLS、SO_REUSEPORT、静态文件 ETag/304 支持"
+   ],
+   "use_cases": [
+    "构建 HTTP API 服务与 WebSocket 实时通信服务",
+    "使用 Boost.MySQL 的数据库后端应用，需要连接池与事务支持",
+    "需生成 OpenAPI 3.0 文档的 C++ 接口服务"
+   ]
+  },
+  "sha": "0f8e0d4ff576",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd21f00e411a": {
+  "identity": {
+   "one_liner": "Gigapipe 发行版 OpenTelemetry Collector，将多源遥测数据写入 ClickHouse",
+   "review": "gigapipe-otel-collector（前身为 qryn）是面向 Gigapipe 的 OpenTelemetry Collector 发行版，接收日志、指标与链路追踪数据，按 Gigapipe 指纹与表格式写入 ClickHouse，并可通过 LogQL、PromQL、Tempo、Pyroscope 查询访问。支持 Loki、Prometheus、InfluxDB、Zipkin、Jaeger、Kafka 等接收器，提供 ghcr 镜像与不可变版本标签用于生产部署和回滚。",
+   "highlights": [
+    "支持日志（Loki、Splunk、Fluentd、Cloudwatch、Syslog）、指标（Prometheus、InfluxDB、OTLP）与链路（Zipkin、Jaeger、Skywalking、OTLP）多种接收格式",
+    "按 Gigapipe 指纹与表格式将数据透明写入 ClickHouse，可通过 LogQL、PromQL、Tempo 与 Pyroscope 查询",
+    "基于上游 opentelemetry-collector v0.166.0 与 contrib v0.166.0，每次发布提供 latest 与不可变版本标签"
+   ],
+   "use_cases": [
+    "将来自多个厂商与平台的可观测性数据统一接入 ClickHouse 存储",
+    "通过 Kafka 等通用接收器采集日志并用 logstransform 处理器指定标签字段",
+    "需要固定版本标签部署并在异常时回滚到已测试镜像的生产环境"
+   ]
+  },
+  "sha": "dd21f00e411a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ff57b7c307d": {
+  "identity": {
+   "one_liner": "基于 Django 的口述音频转录归档网站，含 REST API 与全文搜索",
+   "review": "Palanaeum 是一个 Django Web 应用与 REST API，用于转录、归档、标记和检索问答、座谈、直播等口述音频，提供音频片段截取、用户收藏与审核流程。依赖 PostgreSQL（不支持 SQLite）、Redis 和 Celery，音频转码等后台任务需 ffmpeg。适合社区或机构部署来管理访谈音频。提供 Docker Compose 与本地混合两种运行方式。",
+   "highlights": [
+    "提供只读 DRF REST API（/api/），支持 Token 认证、RSS 订阅与站点地图",
+    "基于 PostgreSQL 全文搜索（SearchVectorField、GinIndex、to_tsquery），含 rebuild_search_index 管理命令",
+    "通过 Celery 执行音频转 MP3、片段截取/静音、ZIP 备份及每 6 小时的云上传定时任务，依赖 ffmpeg/ffprobe"
+   ],
+   "use_cases": [
+    "收集并归档问答、座谈、直播等音频，按标签和全文检索相关问答条目",
+    "由工作人员通过审核流程协作完成音频问答的转录",
+    "为第三方应用提供活动、标签、条目等数据的只读 API 接口"
+   ]
+  },
+  "sha": "2ff57b7c307d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f43862afc74": {
+  "identity": {
+   "one_liner": "基于 JavaFX 的跨平台多协议连接客户端，集成终端、文件、数据库与远程桌面",
+   "review": "EasyShell 是一个用 Java 实现的桌面客户端，支持 Windows、macOS、Linux 三大平台。它将多种协议的连接管理整合到单个窗口：包括 SSH/Telnet/Mosh 等终端协议、SFTP/FTP/SMB/S3 等文件协议、MySQL/Redis 等多种数据库连接，以及 RDP/VNC 远程桌面，并集成 AI 助手、服务监控、Docker 管理等辅助功能。适合需要同时管理多种远程连接的运维与开发人员，安装包通过 Releases 页面下载。",
+   "highlights": [
+    "支持 SSH、Telnet、RLogin、Mosh、串口等终端协议，以及 SFTP、FTP、SMB、WebDAV、S3 文件协议与 RDP、VNC 远程桌面",
+    "支持 MySQL、PostgreSQL、Oracle、SQL Server、MongoDB、SQLite 等数据库连接，以及 Redis、Valkey、ZooKeeper",
+    "集成 AI 助手、MCP 服务与 Skill 扩展，可用自然语言查询数据、诊断容器、读写文件"
+   ],
+   "use_cases": [
+    "需要在一个客户端中管理多种远程终端与文件传输连接",
+    "同时浏览多种数据库与 Redis 类服务中的数据",
+    "通过远程桌面协议（RDP/VNC）访问远端图形界面"
+   ]
+  },
+  "sha": "8f43862afc74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a32faf46222": {
+  "identity": {
+   "one_liner": "离线优先的安卓力量训练记录应用，按体重折算训练负荷评分",
+   "review": "Ironvellum 是一款离线优先的 Android 力量训练应用（需 Android 10+），提供周计划、逐组记录、休息计时、杠铃片计算与每肌肉疲劳估算。其评分机制将体重计入负荷计算，收录 905 个动作及各自动作 PR。数据默认存储在手机，可选自托管 Supabase 同步及网页仪表盘，无广告、无需账号。安装途径包括 F-Droid、Obtainium 或 GitHub Releases 自行构建。",
+   "highlights": [
+    "包含 905 个练习（584 个动作及变体），每个练习有独立 PR 记录，另有 126 项技能与 121 项成就",
+    "支持休息计时、超级组、杠铃片计算、锁屏控制及按肌肉的疲劳估算",
+    "数据本地优先，支持导出/备份，云同步可选并可指向自托管 Supabase；可选 MCP 服务器提供训练读取与训练草稿"
+   ],
+   "use_cases": [
+    "无网络环境下记录力量训练并按体重折算评估每周负荷进展",
+    "需要恢复管理（每肌肉疲劳估算提示减量、换动作或休息）的训练者",
+    "希望自托管后端实现同步与网页仪表盘查看、或不使用后端的 FOSS 用户"
+   ]
+  },
+  "sha": "1a32faf46222",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29f454d7ae25": {
+  "identity": {
+   "one_liner": "自托管营养诊所管理系统，Node.js+PostgreSQL，基于TACO食物表生成膳食计划。",
+   "review": "Ervo 是一个部署在自己服务器上的营养诊所 Web 管理系统，面向营养师及前台人员，功能覆盖病历问诊、人体测量、化验解读、膳食计划（内置巴西 TACO 第 4 版食物表）、日程、财务、患者门户与 WhatsApp 会话。采用 Node.js + PostgreSQL，纯 JavaScript 无构建步骤，AGPL-3.0 许可并附附加条款（须保留作者署名段落）；每个诊所独立账户，权限隔离在服务端实现。非官方 WhatsApp 连接方式存在号码被封的风险。",
+   "highlights": [
+    "提供问诊表单（可自定义模板）、人体测量（11 项围度、9 项皮褶、多种体脂公式、WHO 生长曲线）、约 110 项化验指标及 HOMA-IR 等比值计算",
+    "基于 TACO 第 4 版食物表生成膳食计划，支持家常计量、替换、按热量目标一键调整及购物清单",
+    "内置 TACO 表、健康数据 RLS 行级隔离、scrypt 密码、TOTP 管理面板，并支持导出 CSV 与数据可携带性"
+   ],
+   "use_cases": [
+    "营养师个人诊所的自托管患者管理与膳食计划制定",
+    "多营养师诊所：前台处理日程、财务与 WhatsApp 会话，服务端隔离临床数据",
+    "向其他营养师开放注册并按需通过 Stripe 启用订阅计费的多租户平台部署"
+   ]
+  },
+  "sha": "29f454d7ae25",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eee8d8ec59e0": {
+  "identity": {
+   "one_liner": "在 Antigravity CLI 与 Desktop 之间双向同步会话的零依赖 Python 工具",
+   "review": "agy-sync 用 Python 标准库实现 Antigravity CLI（~/.gemini/antigravity-cli）与 Desktop（~/.gemini/antigravity）两套本地会话存储之间的双向同步。处理 WAL 模式 SQLite 复制、protobuf 长度前缀重写、子代理树迁移与防循环回同步。默认 dry-run，源库以只读模式打开；运行需 Python 3.10+，可通过 uv/pipx 从 Git 安装。",
+   "highlights": [
+    "提供 TUI 与子命令（status/plan/sync/export/import/transfer），默认 dry-run、零写入，需显式 --apply 才写入",
+    "以 sqlite3.Connection.backup() 与 integrity_check 校验实现 WAL 安全复制，递归重序列化 protobuf 以重算 varint 长度前缀",
+    "基于 UUID5 映射与持久化 ledger 防止双向同步产生重复副本，支持 SSH 传输与 .tar.gz 打包导出"
+   ],
+   "use_cases": [
+    "在同一台机器的 Antigravity CLI 与 Desktop 之间迁移或镜像继续同一会话",
+    "跨机器（macOS/Linux）通过 SSH 或导出包传输会话存档",
+    "在脚本或审计流程中以 JSON 输出读取同步计划与存储状态"
+   ]
+  },
+  "sha": "eee8d8ec59e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c09bc4618fc": {
+  "identity": {
+   "one_liner": "面向独立一对一家教的本地优先跨端工作台，数据存于本机 SQLite。",
+   "review": "Tutoring Buddy 是给独立一对一家教老师使用的本地优先工作台，用 Electron、React 19、TypeScript 与 Node 内置 node:sqlite 构建，涵盖学生档案、成绩曲线、排课课消、错题归档、教案与收支账本。数据保存在本机 TutorDesk/ 目录，断网可完整使用；可选 WebDAV 或 Supabase 增量同步。Windows 提供 64 位便携版，未做商业数字签名，首次运行需手动放行；开发环境要求 Node.js ≥ 22.13 与 pnpm。",
+   "highlights": [
+    "提供学生档案四象限 Focus Stage 布局、成绩折线图、授课日历与排课课消自动生成收入流水",
+    "支持 34 套主题、85%–125% 界面缩放、简体中文/English 切换，以及通过 OpenAI 兼容接口配置 AI 性能分析与薄弱诊断",
+    "实现 WebDAV（含坚果云）与 Supabase 同步，凭据经系统 safeStorage 加密保存，导出备份不包含 API Key 与同步凭据"
+   ],
+   "use_cases": [
+    "独立家教老师管理学生档案、排课课消、错题归档与收支账本",
+    "桌面端与手机端（Android 原生 APK 或 iOS/Android PWA）多设备使用并通过备份文件或云同步互通数据",
+    "离线环境下完整使用全部本地功能，或在配置 API Key 后使用 AI 生成功能"
+   ]
+  },
+  "sha": "4c09bc4618fc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a34394b76737": {
+  "identity": {
+   "one_liner": "本地运行的多 AI 助手共享长期记忆服务，基于 MCP、SQLite 与离线向量检索",
+   "review": "溯光是一个本地服务，为多个 AI 编码助手提供共享的长期记忆：助手通过 MCP 写入和检索记忆，数据存于本机 SQLite 文件，嵌入模型离线运行。它面向同时使用 Claude Code、Codex 等多个客户端的用户，内置浏览器工作台用于查看、更正和整理记忆。写入需通过查重、来源标注与推断条数上限等关卡；服务只监听 127.0.0.1 且无登录，同机程序均可读写。需要 Python 3.12 与约 135MB 模型文件。",
+   "highlights": [
+    "提供 19 个 MCP 工具，覆盖写入、检索、版本、恢复、记忆关联等操作；写入前执行查重、来源核实与推断条数上限检查",
+    "混合检索结合 BM25 关键词、本地向量和分段向量，每条记忆带 0–100 来源级别，用户亲述内容不可被助手改写或删除",
+    "内置浏览器工作台（记忆星图、五维书架、记忆健康、回收站），每次改动有版本记录，支持每日自动备份与 JSONL+Markdown 文本导出"
+   ],
+   "use_cases": [
+    "在多个 AI 编码助手之间共享用户偏好、项目决定和踩坑记录，避免每次新对话重复交代",
+    "需要记忆数据完全保存在本机、可通过工作台人工翻看更正的个人知识管理",
+    "对记忆来源可信度有区分需求，希望 AI 推断内容受准入限制并可追溯、可回退的协作流程"
+   ]
+  },
+  "sha": "a34394b76737",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

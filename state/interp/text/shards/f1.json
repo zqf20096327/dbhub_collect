@@ -3864,5 +3864,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "eed15215a728": {
+  "identity": {
+   "one_liner": "EF Core 扩展库，通过数据库原生批量协议实现实体列表的批量 CRUD 操作",
+   "review": "该库为 Entity Framework Core 提供 Bulk 与 Batch 两类扩展方法，作用于 DbContext 和 IQueryable DbSet，覆盖 Insert、Update、Delete、Read、Upsert、Sync、SaveChanges 及 Truncate。支持 SQL Server、PostgreSQL、MySQL、SQLite、Oracle、GBase，各数据库底层分别调用 SqlBulkCopy、COPY BINARY、MERGE 等机制实现。以 NuGet 包分发，版本与 EF Core 版本一一对应。作者提示小数据集（约 1000 条以下）因临时表创建开销收益有限，部分 Sync 功能在 SQLite 与 PostgreSQL 上不可用。",
+   "highlights": [
+    "提供 BulkInsert、BulkInsertOrUpdate（Upsert）、BulkInsertOrUpdateOrDelete（Sync）、BulkRead、BulkSaveChanges 等扩展方法，含同步与异步版本",
+    "各数据库采用对应底层机制：SQL Server 使用 SqlBulkCopy 加 MERGE，PostgreSQL 使用 COPY BINARY 加 ON CONFLICT，MySQL 使用 MySqlBulkCopy 加 ON DUPLICATE",
+    "通过可选的 BulkConfig 参数配置 PropertiesToInclude、SetSynchronizeFilter、OnSaveChangesSetFK 等行为"
+   ],
+   "use_cases": [
+    "需要向数据库批量写入、更新或删除大量实体列表的场景",
+    "需要按唯一属性对大列表进行查询（BulkRead）以替代 SQL IN 或内存 JOIN 的场景",
+    "需要在单个事务中组合多个批量操作，或批量同步表数据与输入列表的场景"
+   ]
+  },
+  "sha": "eed15215a728",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce756affeee8": {
+  "identity": {
+   "one_liner": "一个通过 MCP 协议连接 AI 应用与 MySQL 数据库的服务器",
+   "review": "该项目实现 Model Context Protocol 服务器，供 Claude Desktop、Claude Code、VS Code 等 AI 客户端访问 MySQL 数据库，提供执行 SQL、查询表结构与采样数据三个工具，附带 explore_database、analyze_table 两个引导式提示流程。支持 STDIO 与 SSE 两种传输模式、SSH 隧道、多数据库模式及实例名前缀；仅支持单条 SQL 语句，不允许多语句查询。通过 PyPI 安装。",
+   "highlights": [
+    "提供 execute_sql、get_schema_info、get_table_sample 三个 MCP 工具，支持 SELECT、SHOW、DESCRIBE 及 INSERT/UPDATE/DELETE（DML 带破坏性标记）",
+    "支持 STDIO 与 SSE/HTTP 传输、SSH 隧道、SSL/TLS 连接，未设置 MYSQL_DATABASE 时进入多数据库模式",
+    "内置 explore_database 和 analyze_table 两个 MCP 提示流程，并支持通过 TOOL_NAME_PREFIX 注册多个实例"
+   ],
+   "use_cases": [
+    "让 Claude Desktop 或 VS Code 中的 AI 客户端查询和浏览 MySQL 数据库的表结构与数据",
+    "对生产与预发布环境分别注册带不同工具名前缀的服务器实例",
+    "远程/自托管部署时通过 SSE 模式配合反向代理提供数据库访问"
+   ]
+  },
+  "sha": "ce756affeee8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b9296122539": {
+  "identity": {
+   "one_liner": "Postgres 兼容的实时搜索分析数据库，融合 BM25 搜索与 OLAP 分析",
+   "review": "SereneDB 是一个基于 IResearch（C++ 信息检索库）构建的开源数据库，将 Elasticsearch 式全文搜索与 ClickHouse 式分析整合在同一引擎中，并兼容 Postgres 协议。支持查询远程存储上的 Parquet/Iceberg 等数据、向量与混合检索、列式实时更新，单节点版本采用 Apache 2.0 许可。",
+   "highlights": [
+    "查询引擎内置搜索能力，基于 IResearch 实现 BM25 排序，并支持向量搜索与混合排序",
+    "支持直接查询远程存储（S3/HDFS）上的 Parquet、Iceberg、CSV、JSON 数据",
+    "兼容 Postgres 协议，提供单节点 Apache 2.0 版本及 UI 客户端"
+   ],
+   "use_cases": [
+    "需要同时进行全文搜索和日志/事件分析的场景",
+    "AI 应用中的向量检索与混合排序查询",
+    "复用 Postgres 生态工具与 SQL 经验的团队接入搜索分析能力"
+   ]
+  },
+  "sha": "5b9296122539",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db61d0e526c4": {
+  "identity": {
+   "one_liner": "Go 编写的 AI API 配额后台监控守护进程，本地 SQLite 存历史并提供 Web 仪表盘",
+   "review": "onWatch 是用 Go 编写的后台守护进程，实时轮询 Synthetic、Z.ai、Anthropic、Codex、GitHub Copilot、Cursor、Antigravity 等多个 AI 服务商的配额接口，将历史数据存入本地 SQLite，并通过本地 Web 仪表盘（默认 localhost:9211）展示。面向使用多种 AI API 订阅或编码工具的开发者，可搭配 Claude Code、Cline、Cursor 等工具的凭据。项目处于 Beta 阶段，需要至少配置一个服务商的 API key；README 声明不含遥测、以单二进制运行、内存占用低于 50MB。",
+   "highlights": [
+    "支持 15+ 服务商的配额并行轮询，包括 Synthetic、Z.ai、Anthropic、Codex、GitHub Copilot、MiniMax、Antigravity、Cursor、Grok、Kimi Code、Moonshot、DeepSeek、Mistral、Ollama Cloud、Muse 等",
+    "历史数据存于本地 SQLite，提供 Material Design 3 网页仪表盘（含深色/浅色模式）及 VS Code 扩展客户端",
+    "支持守护进程运行（daemon）、前台调试、systemd/launchd 服务、Docker（distroless 非 root 镜像）及 Homebrew 安装，部分服务商支持多账号与 OAuth token 自动刷新"
+   ],
+   "use_cases": [
+    "同时使用多个 AI 编码工具或订阅（如 Claude Code、Codex、Copilot、Cursor），需在一个界面查看各服务商配额与重置周期",
+    "需要跨会话、按周期的历史用量记录和余额下降趋势，而非仅当前用量快照",
+    "通过 Docker 或后台守护进程在本机/服务器长期运行，配合 VS Code 扩展在编辑器内查看配额"
+   ]
+  },
+  "sha": "db61d0e526c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27352228c26f": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 Agent Skills 集合，为 AI 编码代理提供 ClickHouse 与 chdb 领域指令。",
+   "review": "这是 ClickHouse 官方发布的 Agent Skills 仓库，将 ClickHouse 最佳实践、架构决策、Node.js 客户端排障、chdb 数据分析及本地/云端部署等打包为符合 agentskills.io 规范的技能指令，供 Claude Code、Cursor、Copilot 等 AI 编码代理加载使用。注意插件仅提供技能本身，不配置数据库连接，也不安装 MCP 服务器。",
+   "highlights": [
+    "包含 36 条按影响级别分类的 ClickHouse 最佳实践规则，覆盖主键选择、JOIN 优化、分区策略等 12 个类别",
+    "提供 8 个技能包：最佳实践、架构决策框架、Node.js 客户端排障、chdb DataStore、chdb SQL、ClickHouse 与 Postgres 基础设施工作流、ClickStack OTel Collector 配置",
+    "支持 20 余种 AI 编码代理，可通过 npx、clickhousectl 或 Google Antigravity CLI 安装"
+   ],
+   "use_cases": [
+    "AI 代理辅助创建表、选择 ORDER BY/PRIMARY KEY 列、优化查询或设计数据摄取管道时自动加载相关规则",
+    "使用 chdb 以 pandas 兼容 API 或 SQL 查询本地文件、远程数据库并执行跨源 JOIN",
+    "搭建本地 ClickHouse/Postgres 开发环境，或通过 clickhousectl 部署和管理 ClickHouse Cloud 服务"
+   ]
+  },
+  "sha": "27352228c26f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "040e89646e8f": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 持久化记忆层，提供 MCP 服务器、HTTP API 与 CLI 三种接入方式",
+   "review": "ai-memory 是 Apache-2.0 许可的持久化记忆服务，为支持 MCP 的 AI 助手和智能体提供跨会话记忆。项目以单个 Rust 二进制交付两种部署形态：本地单机模式使用 SQLite（含 FTS5、HNSW 与可选 SQLCipher 加密）；企业联邦模式基于 PostgreSQL + Apache AGE + pgvector，配置三重 TLS 与 mTLS。提供 MCP 工具集、HTTP API 与 CLI，发布渠道包括 crates.io、npm、PyPI、Homebrew 与 Docker。",
+   "highlights": [
+    "单一 Rust 二进制支持 MCP 服务器、HTTP API 和 CLI 三种使用方式，兼容任意支持 MCP 的客户端",
+    "本地模式基于 SQLite + FTS5 + HNSW，支持 SQLCipher 静态加密与逐记录加密擦除",
+    "企业模式基于 PostgreSQL 19 + Apache AGE + pgvector，提供 mTLS 指纹允许列表、Ed25519 写入认证及 doctor 姿态检查命令"
+   ],
+   "use_cases": [
+    "为支持 MCP 的 AI 助手（如 Claude、Cursor 等）在本地或单机部署持久化记忆",
+    "多智能体/自主智能体集群需要跨会话保存与检索记忆的企业多节点部署",
+    "边缘设备、IoT 或隔离网络环境下的本地记忆存储"
+   ]
+  },
+  "sha": "040e89646e8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65814d04e6e2": {
+  "identity": {
+   "one_liner": "跨编码代理会话的本地搜索与恢复工具",
+   "review": "coSlash 是一个本地优先的编码代理会话聚合工具，用 Go 编写，以只读方式解析 Claude Code、Codex、Cursor、OpenCode、Pi 等代理的本地会话记录，支持搜索、摘要、恢复与跨代理交接，可经 SSH 汇聚远程主机会话。需至少一个已支持的代理会话才能使用；AI 综合功能默认关闭，启用后经所选代理 CLI 发送派生数据，可能产生模型费用。",
+   "highlights": [
+    "支持搜索全部历史会话内容，本地运行，无需模型或 API key",
+    "提供 CLI 命令实现会话列出、交接（handoff）、跨代理发送与只读审查",
+    "支持通过 SSH 配置接入远程主机，聚合多机器会话"
+   ],
+   "use_cases": [
+    "管理分布在多个代理和机器上的编码会话",
+    "在代理或终端中检索历史决策和已完成的工作",
+    "将一个会话的工作交接给另一个已安装的代理继续处理"
+   ]
+  },
+  "sha": "65814d04e6e2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0faccbe7a6b0": {
+  "identity": {
+   "one_liner": "chkit 是用 TypeScript 定义 ClickHouse schema 并生成 SQL 迁移的 CLI 工具",
+   "review": "chkit 是 ObsessionDB 团队开发的 ClickHouse schema 管理工具，使用 TypeScript DSL（@chkit/core）定义表、视图、物化视图和字典，通过 generate/diff 引擎生成可审查的 SQL 迁移，并用 check --strict 在 CI 中检测 schema 漂移。适合以代码方式管理 ClickHouse schema 的团队。已存在的表需走 adoption 流程而非重新生成 schema；Python 支持经 chkit-py 处于 beta 阶段。",
+   "highlights": [
+    "提供 TypeScript DSL 定义表、视图、物化视图与字典，并生成可审查的 SQL 迁移",
+    "提供 check --strict 与 drift 命令，用于检测待执行迁移、校验和变更及线上 schema 漂移",
+    "包含多个插件包：导入现有 schema（plugin-pull）、导入 Tinybird 项目、生成 TypeScript 类型和 Zod schema、分区/排序键回填（beta）"
+   ],
+   "use_cases": [
+    "在 TypeScript 项目中以代码方式管理 ClickHouse schema 并配合 CI 执行迁移检查",
+    "对已有数据的 ClickHouse 表进行 adoption 并建立迁移历史",
+    "变更排序/分区键时生成零停机 cutover 迁移（chkit generate --cutover）"
+   ]
+  },
+  "sha": "0faccbe7a6b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9dfad1bb32d8": {
+  "identity": {
+   "one_liner": "基于 Rust+Ratatui+SQLite 的终端机会聚合雷达，收集并评分奖学金、黑客松、课程、职位等。",
+   "review": "SENTRI 是一个运行于终端的开源工具，用于汇集奖学金、黑客松、课程、职位、开源项目等来源，按规则评分排序。数据存储在本地内嵌 SQLite，无账户与云服务。面向学生与开发者，内置多种连接器（RSS、GitHub、Hacker News、Devpost 等），支持 Debian/macOS/Termux 等平台安装。",
+   "highlights": [
+    "提供基于规则的评分机制，依据兴趣、城市、类别、截止日期等生成可解释的排序理由",
+    "支持 RSS/Atom、iCalendar、GitHub、Hacker News、Devpost、Kaggle 等多类连接器，单一连接器失败不影响其余采集",
+    "本地优先：内嵌 SQLite，无服务器与账户依赖，HTTP 客户端实施 SSRF 防护与文本净化"
+   ],
+   "use_cases": [
+    "在终端中集中跟踪奖学金、黑客松、职位等多类机会信息",
+    "通过 GitHub 仓库的技术画像获得带有匹配理由的开源项目推荐",
+    "在 SSH 或 Termux 环境下管理个人机会与本地日历"
+   ]
+  },
+  "sha": "9dfad1bb32d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0202a74fcd8": {
+  "identity": {
+   "one_liner": "将 H3 地理空间索引库绑定为 SQLite3 扩展的加载模块",
+   "review": "该项目提供 H3 绑定的 SQLite3 扩展，通过 CMake 编译加载（.load ./libh3ext）后，可在 SQL 中调用 h3_ 前缀函数。功能覆盖索引转换、层级、遍历、区域、有向边、顶点、测量等，部分以表函数和聚合函数形式实现，几何输出支持 WKT/WKB/GeoJSON/SpatiaLite/GeoPackage 格式。需 C 编译器与 SQLite 开发头文件。适用于在 SQLite 内进行六边形网格索引与查询的场景。",
+   "highlights": [
+    "提供索引、层级、遍历、区域、有向边、顶点、测量等类别的 H3 标量函数、表函数与聚合函数",
+    "支持 WKT、WKB、GeoJSON、SpatiaLite、GeoPackage 等几何输出格式",
+    "构建时自动下载并编译 H3，也可通过 -DH3_SOURCE_DIR 指定已有源码目录"
+   ],
+   "use_cases": [
+    "在 SQLite 数据库中对经纬度点进行 H3 单元索引查询",
+    "在 SQL 中执行网格距离、邻居、路径等遍历计算",
+    "将多边形区域转换为 H3 单元集合，或将单元集合聚合为多边形"
+   ]
+  },
+  "sha": "e0202a74fcd8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d86750fb64a0": {
+  "identity": {
+   "one_liner": "自托管 Telegram 机器人，接入 Cloudflare Workers AI 作为群聊中的 LLM 参与者",
+   "review": "AI Companion 是一个部署在自己电脑或服务器上的 Telegram 机器人，通过长轮询接收消息，将可编辑提示词、各聊天独立的历史（含作者、时间戳、回复链）组合后交由 Cloudflare Workers AI 生成回复。本地用 SQLite 存储聊天记录（每聊天约 100 条），推理在云端进行，无需开放入站端口。README 标明这是学习演示用的学术项目，不支持生产环境，未实现图片理解与语音转写，使用前需自行核对 Cloudflare 与 Telegram 服务条款。",
+   "highlights": [
+    "每个聊天独立保存至多 100 条历史记录（SQLite），包含作者、时间戳、引用与最多两级回复链",
+    "支持 1-5 个 Cloudflare 凭证槽位，失败时按序回退，每日额度恢复",
+    "按配置响应提及与回复，每小时检查新消息可主动参与，72 小时无人发言后可发消息"
+   ],
+   "use_cases": [
+    "在配置的 Telegram 群组中作为额外参与者按提示词人设发言",
+    "为配置的拥有者账号提供私聊回复",
+    "学习 Cloudflare Workers AI 与 Telegram Bot API 的集成实验项目"
+   ]
+  },
+  "sha": "d86750fb64a0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c75bb972c61": {
+  "identity": {
+   "one_liner": "面向 CloudNativePG 备份的 Kubernetes 恢复验证与 DR 演练 operator",
+   "review": "cnpg-mint 是一个 Kubernetes operator，按计划将 CloudNativePG 备份恢复到隔离的 quarantine 命名空间，运行 pg_amcheck 结构完整性检查与只读 SQL 断言，从恢复日志提取实际 RTO/RPO，并导出 Prometheus 指标、自动清理临时资源。通过 RecoveryPolicy/RecoveryRun CRD 声明演练，支持 PITR 取证模式。当前处于 v1alpha1 Alpha 阶段，CRD 与 Helm values 可能变动。",
+   "highlights": [
+    "使用 pg_amcheck（含 --install-missing）与可选 pg_dump --schema-only 检查恢复后集群，执行 fail-closed 只读 SQL 断言（事务内必须返回 1 行 1 列 boolean true）",
+    "从 PostgreSQL 恢复日志测量 RTO 与技术 RPO（Transaction 源，空闲库回退 BaseBackup），并可配置 rtoThreshold/rpoThreshold",
+    "隔离机制：命名空间级 RBAC、Pod Security Standards restricted、可选 default-deny NetworkPolicy，配合 --max-concurrent 队列与 Reaper 清理"
+   ],
+   "use_cases": [
+    "对运行 CloudNativePG 的 Kubernetes 集群进行周期性备份可恢复性演练",
+    "按需恢复到 PITR 目标并保留临时集群做取证检查",
+    "通过 Prometheus 指标与 Kubernetes Events 观测恢复演练的 RTO/RPO 与生命周期状态"
+   ]
+  },
+  "sha": "5c75bb972c61",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a6e13293396": {
+  "identity": {
+   "one_liner": "Rust + PostgreSQL + React 19 重写的代理面板，兼容 UniProxy V1/V2 协议。",
+   "review": "该项目是 Xboard 的 Rust 重写版本，面向代理服务运营方，提供用户端与管理端面板。后端为 Axum 单二进制架构，默认仅需 PostgreSQL 即可运行，可选开启 Redis 读缓存；兼容 V2bX/XrayR/Xboard-Node 节点端与 11 种代理协议、11 种订阅格式。账务与流量使用 i64/i128 整数计算。README 中性能数据为作者自测结果，未含第三方验证。",
+   "highlights": [
+    "兼容 UniProxy HTTP V1/V2 与原生 WebSocket 节点同步，支持 VLESS、Trojan、Hysteria2 等 11 种协议和 Clash、Sing-Box、Surge 等 11 种订阅格式",
+    "单二进制内嵌 HTTP API、WebSocket 节点中心、定时任务调度器、异步任务队列与双端 SPA 静态托管，默认无 Redis 依赖，可选热启用 Redis 读缓存",
+    "内置 EPay、Stripe、BTCPay 等 7 种支付网关与 Telegram Bot、SMTP 通知渠道，计费金额与流量统一使用整数类型"
+   ],
+   "use_cases": [
+    "运行 Xboard/V2board 类代理服务并希望迁移到 Rust + PostgreSQL 技术栈的运营场景",
+    "管理多节点、多协议（VLESS/REALITY、Hysteria2、TUIC 等）代理集群的节点编排",
+    "需要订阅分发、支付对接与流量统计一体的代理面板部署"
+   ]
+  },
+  "sha": "1a6e13293396",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2cafe978530": {
+  "identity": {
+   "one_liner": "面向超市与面包店的 Web 管理系统，含 POS、库存、采购与配送物流模块。",
+   "review": "该系统为超市、面包店和便利店提供销售（POS）、商品库存、烘焙生产、采购、配送物流和财务管理功能，运行于浏览器并支持多门店与配送中心。技术栈为 React 18 + TypeScript、Node.js/Express + Prisma 与 PostgreSQL 16，通过 Docker Compose 安装，默认访问地址 localhost:8093。README 说明 NFC-e、WhatsApp 通知、iFood 等外部服务在无合同时以模拟模式运行；项目基于 sistema-restaurante 的模块结构开发。",
+   "highlights": [
+    "包含 PDV 收银、条码/秤签支持、多种支付方式（Pix、卡片、现金、挂账）以及自有配送下单页",
+    "支持按门店的库存管理、批次与有效期（FEFO）、盘点、采购建议与 NF-e XML 导入",
+    "提供八种访问角色（经理、收银员、仓库员、面包师、采购员、司机、销售员、会计），Docker 一键安装并含演示数据选项"
+   ],
+   "use_cases": [
+    "超市、面包店或便利店的日常收银与库存管理",
+    "多门店运营中的门店间调拨、配送路线与车队管理",
+    "需要本地部署（Docker）且包含采购、供应商报价与财务报表流程的商业管理场景"
+   ]
+  },
+  "sha": "d2cafe978530",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "818d592c616f": {
+  "identity": {
+   "one_liner": "OceanBase 的托管 ADO.NET 提供程序，支持 MySQL/Oracle 租户兼容模式。",
+   "review": "该项目是一个托管 ADO.NET 提供程序，用于连接 OceanBase 的 MySQL 和 Oracle 租户兼容模式，通过共享协议基础设施实现两种模式，保留各自的 SQL、绑定、类型与元数据。项目处于实验阶段，实测证据限于 Windows 上 TLS 禁用、直连 OceanBase 4.4.2.2 的部分用例，不承诺完整兼容原生 MySQL 或 Oracle 驱动。构建需 .NET 11 SDK，测试运行于 .NET 10。",
+   "highlights": [
+    "提供连接、命令、参数、读取器与事务等 ADO.NET API，附带可选的依赖注入集成包",
+    "支持 TLS（默认 VerifyFull，含证书吊销检查）、连接池、XA 事务及 Oracle LOB/复杂类型扩展",
+    "CompatibilityMode 默认 Auto 自动检测租户模式，可指定 MySql/Oracle 并在不匹配时使 Open 失败"
+   ],
+   "use_cases": [
+    "在 .NET（netstandard2.0 至 net10.0）应用中通过 ADO.NET 访问 OceanBase MySQL 或 Oracle 兼容模式租户",
+    "结合依赖注入集成包在 ASP.NET/Core 项目中配置 OceanBase 连接",
+    "需要在单一代码库中管理两种兼容模式的 SQL、类型与元数据的场景"
+   ]
+  },
+  "sha": "818d592c616f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4203,5 +4203,467 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4261b51ec78f": {
+  "identity": {
+   "one_liner": "将 Signal Desktop 聊天导出为 Markdown/HTML 文件的命令行工具",
+   "review": "signal-export 读取 Signal Desktop 的本地 SQLite 数据库，将每个聊天导出为单独的 Markdown 或 HTML 文件，附件存放在独立文件夹并在文件中链接。支持选定聊天导出、与旧导出合并且不覆盖原结果。运行前需完全退出 Signal 应用，不支持加密本地备份作为输入源。",
+   "highlights": [
+    "每个聊天导出为单独的 .md/.html 文件，附件存放在独立文件夹并以内联或链接方式引用",
+    "HTML 导出为聊天视图样式，含消息分组、日期分隔、表情回应、图片灯箱及明暗主题切换",
+    "支持 --list-chats 列出聊天、--chats 选择性导出、--old 合并历史导出且不覆盖原文件"
+   ],
+   "use_cases": [
+    "将 Signal 聊天记录及图片、视频、语音等附件导出为本地 Markdown/HTML 文件留存",
+    "只需导出指定聊天或需将多次导出结果合并到同一目录的场景",
+    "Signal Desktop 内置导出不满足按聊天分文件和附件处理需求时的补充方案"
+   ]
+  },
+  "sha": "4261b51ec78f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95dcfeff625c": {
+  "identity": {
+   "one_liner": "纯 Bash 编写的 WordPress LEMP 服务器自动化配置脚本",
+   "review": "SlickStack 是一个开源的 Bash 自动化脚本，在 Ubuntu LTS（18.04–24.04）服务器上部署 Nginx、PHP-FPM、MySQL 和 WordPress，无 Python、Docker 等外部运行时依赖。安装通过一条 wget 命令完成，之后依靠定时 cron 任务连接其 GitHub 仓库执行维护。它限定每台服务器一个主域名，不支持多租户，不提供内置 UI，仅支持 HTTPS 并默认启用 HSTS，默认使用自签名证书并建议配合 Cloudflare 使用。",
+   "highlights": [
+    "纯 Bash 实现，无第三方配置工具依赖，仅需 1GB+ 内存即可运行基础 WordPress 站点",
+    "提供 /var/www/ss-install 等脚本和 14 个固定 cron 周期，支持安装、更新、备份、迁移、权限重置等运维操作",
+    "管理多套缓存层（Nginx FastCGI 缓存、OPcache、Memcached）、Certbot/自签名 SSL、Fail2ban/Iptables，以及 staging/development 环境同步"
+   ],
+   "use_cases": [
+    "在 KVM 云服务器（如 DigitalOcean、Vultr、Linode）上通过 SSH 部署单域名 WordPress 站点",
+    "运行 WooCommerce、Multisite、论坛或会员站等推荐 2GB+ 内存的动态/高流量 WordPress 工作负载",
+    "需要通过 ss-config 证书设置或 Cloudflare 代理实现 HTTPS-only、HSTS 默认开启的站点部署"
+   ]
+  },
+  "sha": "95dcfeff625c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39ae069af0d8": {
+  "identity": {
+   "one_liner": "为 Django 的 MySQL/MariaDB 后端补充专有特性支持的扩展库",
+   "review": "Django-MySQL 是一个 Python 包，为 Django 内置的 MySQL/MariaDB 数据库后端添加这些数据库特有的功能扩展，供使用 MySQL 或 MariaDB 的 Django 项目使用。提供的功能包括 QuerySet 扩展（分块迭代、近似计数、查询提示等）、多种模型字段、20 多个 MySQL 专有函数的 ORM 表达式，以及缓存后端、命名锁等工具。安装与要求详见其官方文档站点。",
+   "highlights": [
+    "提供 QuerySet 扩展：分块迭代大数据集、approx_count 快速估算计数、查询提示与 pt-visual-explain 查询查看",
+    "包含多种模型字段：MariaDB Dynamic Columns 存储字典、逗号分隔字段存储列表和集合、不同尺寸的 BinaryField/TextField 类",
+    "提供 20 多个 MySQL 专有函数的 ORM 表达式，以及基于 upsert 和压缩的缓存后端、命名锁、表锁管理器"
+   ],
+   "use_cases": [
+    "使用 MySQL/MariaDB 作为数据库的 Django 项目，需要使用数据库特有功能",
+    "需要在 Django ORM 中处理大数据集分块迭代或快速计数估算",
+    "需要用命名锁管理外部资源，或执行涉及表锁的数据迁移"
+   ]
+  },
+  "sha": "39ae069af0d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d61e81509351": {
+  "identity": {
+   "one_liner": "基于 Web 的开源数据库应用，用于采集和组织文档集合",
+   "review": "Uwazi 是由 HURIDOCS 发起的开源 Web 应用，用于采集、组织和分享文档集合，侧重文档管理，目前支持全球数十家人权组织使用。技术栈依赖 Node.js、ElasticSearch 和 MongoDB（副本集模式），支持 Docker Compose 部署基础设施。运行最低配置为 4GB 内存、2 核 CPU、20GB 磁盘；默认登录账号为 admin，首次使用需修改密码。",
+   "highlights": [
+    "基于 Node.js 20、ElasticSearch 8 与 MongoDB 7（副本集模式）构建，基础设施可通过 Docker Compose 安装运行",
+    "通过 pdftotext（Poppler）和 libvips/sharp 处理 PDF 文本提取与图片缩略图，支持 HEIC、JPEG、PNG、WebP 等格式",
+    "提供 Jest 单元/集成测试、Cypress 组件与端到端测试，并支持 Storybook 组件开发"
+   ],
+   "use_cases": [
+    "人权组织等机构构建和分享文档集合库",
+    "需要全文检索的文档管理场景（ElasticSearch 承担内存密集的全文搜索）",
+    "本地化（on-prem）部署管理视频、音频、图片等大文件资料"
+   ]
+  },
+  "sha": "d61e81509351",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e979efc46492": {
+  "identity": {
+   "one_liner": "基于 Rust 引擎的本地代理工作台，统一内核管理审批、回执与验证。",
+   "review": "Jeeves 是用 Rust 编写的本地代理引擎，提供编码工作台、定时跟进（Commitments）和机械交接模拟（Handoff）三种验证路径。同一内核负责审批、回执与验证，支持浏览器、终端 UI 与 Electron 桌面端。适用于希望在本地保留会话历史的开发者。注意：默认 shell 以当前账户权限运行且无逐条审批，0.2.0 为源码发布，需自行构建。",
+   "highlights": [
+    "内核接受模型与环境，模型可在一次回复中请求多个调用，宿主决定可执行项及保留的证据",
+    "支持 Check later 定时检查、本地 follow-ups 收件箱，重启后自动补跑",
+    "提供 minimal 示例可在无 API key 下运行，含 JSON-RPC、MCP 连接与本地历史"
+   ],
+   "use_cases": [
+    "在本地工作台中让模型执行命令、修改代码并审查 diff 与测试结果",
+    "安排定时文件检查或提醒，结果存于本地收件箱",
+    "通过 minimal 示例或 --json 脚本模式嵌入或测试代理循环"
+   ]
+  },
+  "sha": "e979efc46492",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98c908511b34": {
+  "identity": {
+   "one_liner": "本地优先的桌面日志笔记应用，Logseq 式组织、文档式编辑，Rust + GPUI + SQLite 实现",
+   "review": "Zorite 是面向桌面用户的日志笔记应用：笔记以 Markdown 存储在本地 SQLite 文件中，无云端与账号。采用 Logseq 式的日志页面组织但以普通文档方式编辑，支持 wiki 链接、属性面板、LaTeX 数学、PDF 查看与标注、白板，并可用 SQLCipher 加密整个数据库。含 Obsidian 与 Logseq 导入器，导出为纯 Markdown + 资源文件夹。",
+   "highlights": [
+    "笔记以 Markdown 存于本地 SQLite 数据库，支持 SQLCipher AES-256 整库加密与空闲自动锁定",
+    "提供 PDF 查看、高亮标注、AcroForm 表单填写，以及支持形状、连接线、手绘和 PNG/SVG 导出的无限画布白板",
+    "基于 trigram 索引的全文搜索随输入更新，结果按页面/PDF/图片/白板分组，白板上的文字也可被检索"
+   ],
+   "use_cases": [
+    "在桌面端维护按日期组织的日志笔记，通过 wiki 链接、反向链接与块引用组织知识",
+    "阅读和标注 PDF 并将高亮内容关联到笔记页面",
+    "从 Obsidian 或 Logseq 迁移现有笔记库，或导出为纯 Markdown 供其他应用读取"
+   ]
+  },
+  "sha": "98c908511b34",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d0df394fb0a4": {
+  "identity": {
+   "one_liner": "自托管的 CAD 文件 PDM 系统，提供零件编号、版本、BOM 与图框填充",
+   "review": "EasyPDM 是一个面向小型工程团队的自托管 PDM 系统，为零件与装配体分配编号、修订版本、状态并记录变更历史，可从装配体生成含数量、材料、制造商信息的 BOM 并导出 CSV，同时自动填写图纸标题栏。通过插件集成 SolidWorks、FreeCAD、SolidCraft，另有 Autodesk Inventor 上传/下载宏（已停止开发）。服务端支持 Windows 安装向导、Docker 和 Linux 包部署，Web 端默认运行在 5000 端口。采用 MIT 许可证。",
+   "highlights": [
+    "为每个零件和装配体提供编号、修订版本、状态及修改记录",
+    "从装配体生成含数量、材料、制造商和订货号的 BOM，可导出 CSV",
+    "提供 SolidWorks 插件、FreeCAD 工作台、SolidCraft 插件，以及 Autodesk Inventor 宏"
+   ],
+   "use_cases": [
+    "小型工程团队需要自托管管理 CAD 文件版本和编号",
+    "从 CAD 软件中直接上传/下载零件与装配体并生成 BOM",
+    "自动填充图纸标题栏并维护审核发布流程（进行中→审核中→已发布）"
+   ]
+  },
+  "sha": "d0df394fb0a4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22ebc6613815": {
+  "identity": {
+   "one_liner": "本地优先的健康数据 MCP 服务器，以 SQLite 存储并提供带证据分级的分析",
+   "review": "该项目读取 Apple Health、Garmin、Fitbit、Oura、WHOOP、Health Connect 等导出数据，写入本地 SQLite，并提供 20 个 MCP 工具供 AI 客户端（Claude Desktop、Cursor、LM Studio、Ollama 等）查询。每个分析结果附带来源追溯、覆盖/缺口检查和 ClaimEvidence 分级；HRV 的 SDNN 与 RMSSD 不做归一化混合计算。支持字段级隐私过滤、可选 SQLCipher 加密，加密默认关闭，私有字段值明文存储。",
+   "highlights": [
+    "导入多来源健康导出（Apple Health、Garmin、Fitbit、Oura、Health Connect、WHOOP v2 JSON、CSV），存储于本地 SQLite，并提供 20 个分析工具",
+    "每个分析结果附带来源追溯、样本/缺口检查和 ClaimEvidence 证据分级；HRV 混合 SDNN/RMSSD 的计算会被拒绝并返回 incompatible_statistics",
+    "支持 HEALth_PRIVATE_FIELDS 字段级过滤、可选 SQLCipher 加密，以及通过 launchd/systemd 定时同步 Oura 与 Apple Health 推送数据"
+   ],
+   "use_cases": [
+    "将个人可穿戴设备健康导出汇总到本地数据库后，通过 MCP 让 AI 客户端用自然语言查询趋势与相关性",
+    "需要本地推理的场景：配合 LM Studio 或 Ollama 实现零云端推理",
+    "在云端助手（Claude Desktop/Cursor/Windsurf）中使用时，通过字段过滤控制暴露给 LLM 提供商的指标"
+   ]
+  },
+  "sha": "22ebc6613815",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4fba58c4371a": {
+  "identity": {
+   "one_liner": "孟加拉国行政区划数据的零依赖类型化 npm 包，附多种数据库转储",
+   "review": "该包提供孟加拉国 8 个专区、64 个县、496 个乌帕齐拉和 29 个市辖区警站的数据，附带孟加拉语名称、地理编码与邮政编码，用于构建级联地址表单、校验地名或反查隶属关系。所有函数同步执行，数据随包捆绑，无网络请求；支持 CommonJS、ES Modules 与 TypeScript。数据另以 MySQL、PostgreSQL、SQLite、MongoDB 转储及 JSON 形式分发，供非 JavaScript 项目使用。",
+   "highlights": [
+    "包含 8 个专区、64 个县、496 个乌帕齐拉、29 个市辖区警站、12 个城市公司、1,349 个邮政编码，每条行政区划记录均有孟加拉语名称",
+    "提供查询、校验、反向查找、searchLocations 搜索及支持别名、语音匹配与容错的 suggest 自动补全函数",
+    "数据以 npm 包、MySQL/PostgreSQL/SQLite/MongoDB 转储和可通过 CDN 直接获取的 JSON 文件三种形式提供"
+   ],
+   "use_cases": [
+    "构建孟加拉国地址表单和专区→县→乌帕齐拉的级联下拉框，支持英文/孟加拉语切换",
+    "校验用户输入的地名，或查询某地所属的县和专区",
+    "在 PHP、Python、Java 等非 JavaScript 项目中导入现成的 SQL/MongoDB 数据转储使用"
+   ]
+  },
+  "sha": "4fba58c4371a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e6d1cf667d8": {
+  "identity": {
+   "one_liner": "自托管 Usenet 索引器监控工具，抓取后复检各索引器命中并标记冗余订阅。",
+   "review": "IndexWatch 通过 Radarr/Sonarr 的 webhook 监听每次抓取，随后在默认 5 分钟和 24 小时两个时点让 Radarr/Sonarr 重跑同一次搜索，按其排名规则记录各索引器的结果，统计哪些索引器是唯一提供最优发布的 decisive，哪些可标记为待取消候选。它不直接调用索引器 API，也不持有索引器密钥；无独立质量/语言规则，依赖用户的 quality profile 设置；判定需至少 30 次终检数据，面向家庭网络 Docker 自托管用户。",
+   "highlights": [
+    "每次抓取后通过 Radarr/Sonarr 的 Interactive Search 复检并记录各索引器的排名结果，按质量与自定义格式分数判定 decisive 与冗余",
+    "提供联合冗余分析：勾选多个待取消索引器，查看同时移除会损失哪些抓取",
+    "支持按索引器录入费用，计算每次 decisive 抓取的成本，并提供匿名化数据导出"
+   ],
+   "use_cases": [
+    "评估多个 Usenet 索引器订阅中哪些可以取消",
+    "排查某次抓取的拒绝原因与各索引器当时的提供情况",
+    "结合 Prowlarr/NZBHydra2 的统计，用实际抓取数据辅助决定索引器去留"
+   ]
+  },
+  "sha": "2e6d1cf667d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "363b1889591a": {
+  "identity": {
+   "one_liner": "基金持仓管理与组合分析系统，基于 React 19 与 FastAPI，支持对账单导入与 QuantStats 风险指标计算",
+   "review": "该系统用于记录基金买卖与持仓，自动计算收益率与风险指标。前端为 React 19 SPA，后端为 FastAPI + PostgreSQL + Redis，数据源通过 AkShare 抓取，需外网访问。部署要求 Python 3.12+、Node 20+ 与 pnpm，首次启动自动建表并初始化种子数据；快照与分析功能需先手动生成每日快照。采用 MIT 许可证。",
+   "highlights": [
+    "支持 Excel / PDF / 截图对账单上传，经 YAML 适配解析与人工确认后自动重建持仓与快照",
+    "持仓分析以 QuantStats 为内核，基于真实净值与 TWR 计算，提供年化波动率、最大回撤、夏普/索提诺/卡玛、VaR/CVaR 等指标",
+    "内置 JWT 认证、按用户滑动窗口限流（HTTP 429）、按钮权限三分法及持仓数据行级隔离"
+   ],
+   "use_cases": [
+    "记录个人基金买卖流水，维护持仓简况与每日历史快照",
+    "导入支付宝/天天基金等平台的对账单，批量重建交易记录",
+    "查看组合相对指数基准的收益率对比与风险指标"
+   ]
+  },
+  "sha": "363b1889591a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "244f9e723b37": {
+  "identity": {
+   "one_liner": "自托管的饮品库存管理系统，通过条码扫描记录出入库并更新统计。",
+   "review": "Smart Drink Fridge 是一个运行在 Raspberry Pi 和 Docker 上的自托管饮品库存系统：扫码借出瓶装或罐装饮品后，库存、历史、统计和购物清单自动更新。它面向家庭冰箱/酒柜管理场景，使用 Flask 加 SQLite，无需托管账号。README 提醒不要将服务直接暴露在公网，需在可信内网或经 Tailscale 等认证访问。当前版本为 1.14.0，升级前需备份数据库。",
+   "highlights": [
+    "通过 Raspberry Pi 摄像头或 USB 条码扫描器扫码，支持多条码、整包数量和商品查询",
+    "管理多个冰箱、库位和远程扫描设备，支持用户账号、PIN/密码登录与 NFC 识别",
+    "与 Home Assistant、Pushover、Tailscale 集成，支持可选的 Nextion 状态屏；提供 19 种语言的响应式 Web 应用及 iPhone/Apple Watch 原生应用"
+   ],
+   "use_cases": [
+    "家庭或 homelab 中记录冰箱饮品消耗，扫码借出即自动更新库存与统计",
+    "使用树莓派摄像头或 USB 扫描器搭建扫码终端，管理多个库位间的库存转移",
+    "通过浏览器演示（无需安装，数据每小时重置）试用记账和盘点功能"
+   ]
+  },
+  "sha": "244f9e723b37",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb9c0593b5d8": {
+  "identity": {
+   "one_liner": "面向 Ruby Sequel 的一组扩展与模型插件合集，提供加密、货币、锁、迁移等能力",
+   "review": "umbrellio-sequel-plugins 是一个 Ruby gem，收录多个 Sequel 扩展和模型插件，覆盖货币换算表关联、只读从库路由、advisory lock 互斥、可延迟外键、jsonb/加密字段访问器、upsert、行锁及迁移回滚等。面向使用 Sequel 的 Ruby/Rails 项目，通过 DB.extension 或 Model.plugin 启用；部分插件依赖 money、symbiont-ruby、async 等 gem 或需在配置中定义 slave 服务器。",
+   "highlights": [
+    "提供 currency_rates、pg_tools、slave、synchronize、fibered_connection_pool 等 9 个 DB 扩展",
+    "提供 attr_encrypted、store_accessors、money_accessors、upsert、with_lock 等 8 个模型插件",
+    "包含 TimestampMigratorUndo 迁移回滚工具、Rails dbconsole 命令覆盖及一组 ClickHouse/Sequel 迁移管理 Rake 任务"
+   ],
+   "use_cases": [
+    "在 Sequel 项目中按币种换算字段并查询（with_rates + exchange_to）",
+    "PostgreSQL 分区表查询继承子表、事务级 set_local 与 advisory lock 应用级互斥",
+    "在 Rails 中对 ClickHouse 与 PostgreSQL 迁移执行创建、回滚、归档等 Rake 任务管理"
+   ]
+  },
+  "sha": "fb9c0593b5d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e159fb60717": {
+  "identity": {
+   "one_liner": "Rust 编写的受控递归自我改进运行时，为跨域 LLM 代理提供离线演化治理。",
+   "review": "RSIAgent 是一个 Rust 实现的运行时，将代理的在线任务执行与离线自我改进治理分离。Claude Code、Cursor 等宿主代理通过 stdio MCP、本地 HTTP 或 CLI 接入，按 Prepare→Feedback→Proposal→Evaluation→Release→Application 流程将执行记录转化为可版本化的 Skill 与 Improver 资产。采用单写者 SQLite 存储、独立评估验收与根预算约束，当前发布为 Stage A-0a 内核版本，README 明确声明不涉及外部宿主认证与实测收益。",
+   "highlights": [
+    "通过 stdio MCP、本地 HTTP（默认 127.0.0.1:7788）和 CLI 三种入口提供 evo_prepare、evo_feedback、evo_propose、evo_inspect 四个 MCP 工具",
+    "采用两层事实-资产管线：StageFact 逐字追加留存，Skill/Improver 需通过反例检查与独立评估方可准入，并支持来源追溯与级联撤销",
+    "单写者 SQLite 持久化，含角色令牌认证（Agent/Host/Admin/Evaluator）、0700 数据目录和机器生成验证账本；默认 ToolOnly 快照装配不产生额外 LLM 调用"
+   ],
+   "use_cases": [
+    "为编码助手或自定义代理提供本地化的经验沉淀基础设施，将失败与成功记录转化为可复用的任务技能",
+    "需要对代理演化过程进行审计、版本控制和可撤销治理的本地单租户部署场景",
+    "在构建多场景代理时复用同一套自我改进运行时，而无需为每个场景重复搭建演化流程"
+   ]
+  },
+  "sha": "7e159fb60717",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff5f87f2d123": {
+  "identity": {
+   "one_liner": "基于 React、FastAPI 与 PostgreSQL 的前后端分离任务管理应用",
+   "review": "Task Tracker 是一个用于日常任务管理的 Web 应用，支持 Todo、In Progress、Done 三种任务状态的跟踪。前端使用 React、TypeScript、Vite 与 Tailwind CSS 构建，后端基于 FastAPI、SQLAlchemy 与 Alembic 提供 CRUD 接口，数据存储于 PostgreSQL。项目提供手动安装与 Docker Compose 两种运行方式，为 PT Global Loyanda Indonesia（GLI）软件工程师实习技术评估而开发。",
+   "highlights": [
+    "提供任务 CRUD 接口，支持 Todo、In Progress、Done 三种状态",
+    "前后端分离架构：React + Vite + TypeScript 前端，FastAPI + SQLAlchemy + Alembic 后端",
+    "支持手动安装或通过 Docker Compose 一键运行前端、后端与 PostgreSQL"
+   ],
+   "use_cases": [
+    "个人日常任务的组织与进度跟踪",
+    "前后端分离项目的开发参考",
+    "FastAPI 与 React 技术栈的部署实践（含 Docker Compose）"
+   ]
+  },
+  "sha": "ff5f87f2d123",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a00756c7af1d": {
+  "identity": {
+   "one_liner": "自托管个人/家庭财务应用，离线解析多机构账单至本地 SQLite",
+   "review": "Scrooge 是一个自托管的个人与家庭财务 Web 应用，用于解析银行、信用卡、券商和养老金账单，在核对每份账单余额后存入本地 SQLite 数据库。运行全程离线，不使用银行登录凭据或云端同步，仅市场价与汇率查询为可选项。支持单人或两人共库的家庭模式，通过对手方规则避免家庭视图重复计算。需 Python 3.11+，提供 Docker Compose 与本地两种部署方式，支持中英文之外的英语/意大利语界面。",
+   "highlights": [
+    "按文件内容（而非文件名）识别 PDF、CSV、TSV、XML 及 .zip 压缩包，支持 Migros Bank、Revolut、Wise、camt.053、MT940、IBKR、Swisscard、finpension 等机构格式",
+    "导入前逐条核对账单的流水/期末余额，并与前序账单、持仓与银行卡扣款交叉验证后原子提交",
+    "所有数据存于本地 SQLite 与可读 YAML 配置，附内容寻址的原始文件归档、CSV 导出与每日验证备份"
+   ],
+   "use_cases": [
+    "整合多银行、券商与养老金账户的个人净资产与支出追踪",
+    "两人共用一套数据库的家庭财务视图与各自账目拆分",
+    "无提取器支持的机构可通过 Accounts 页手动录入时点余额与持仓进行追踪"
+   ]
+  },
+  "sha": "a00756c7af1d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "049e6d4064af": {
+  "identity": {
+   "one_liner": "Google Antigravity 桌面端的暖纸编辑风主题包，经本地 CDP 注入实现零 asar 修改。",
+   "review": "这是一个面向 Google Antigravity Desktop（2.34.0–2.42.0+，支持 macOS/Windows/Linux）的英文轻量版主题包，提供七套编辑风配色、三层字体排印、紧凑上下文菜单、实时上下文胶囊，以及基于本地 SQLite 的只读 Token 统计面板。它通过 127.0.0.1 回环 CDP 注入 CSS，不修改 app.asar，保留客户端签名；需 Node.js ≥22，支持一键卸载。README 注明此为非官方本地修改，存在条款层面的灰色地带。",
+   "highlights": [
+    "提供七套编辑风/植物风配色预设及独立的 Follow System 亮暗自动配对切换",
+    "通过本地回环 CDP 仅注入前端渲染层 CSS，不修改 app.asar，保留客户端数字签名",
+    "内置 Token Analytics 以只读模式离线解析本地 SQLite 会话库，可展示 26 周活动热力图与子代理树"
+   ],
+   "use_cases": [
+    "希望为 Antigravity 桌面客户端更换配色与字体排印且不破坏安装签名的用户",
+    "需要离线查看本地会话的 token 用量、上下文窗口与缓存命中指标的用户",
+    "需要紧凑主题化右键菜单并自动检测本机外部 IDE（VS Code/Cursor/Zed 等）打开项目的用户"
+   ]
+  },
+  "sha": "049e6d4064af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a022c8dc0e9": {
+  "identity": {
+   "one_liner": "基于 Flutter 的印尼语 Android 营养应用，结合食物扫描、OCR 标签识别与 AI 营养助手。",
+   "review": "seporsee 是一款印尼语（id-ID）Android 应用，用户通过 Google ML Kit 进行设备端照片与标签文本检测，配合 DeepSeek API 识别菜品成分或包装营养标签，并依据 TKPI 2020、USDA FoodData Central 等食物成分数据库按份量确定性地估算营养素，同时提供饮食日志、每周趋势以及基于营养指南的 AI 对话功能。后端采用 TypeScript、Fastify 和 PostgreSQL。README 明确指出该工具不能替代医学诊断或专业营养师建议。",
+   "highlights": [
+    "使用 Google ML Kit 在设备端进行照片质量检测与营养标签 OCR，随后将缩小的图像发送至 DeepSeek API 进行菜品或标签分析",
+    "基于结构化食物成分数据（TKPI 2020, USDA FoodData Central）或用户修正的标签值，确定性地估算能量、碳水化合物、蛋白质、脂肪、纤维和钠含量",
+    "提供饮食日志（记录存储于 Asia/Jakarta 时区）、七天趋势总结、过敏原标记引导，以及服务器端照片保留（10天后过期）"
+   ],
+   "use_cases": [
+    "扫描印尼餐食以估算营养含量并记录每日饮食日志",
+    "读取并解读食品包装上的营养标签，包括份量调整",
+    "与 AI 助手讨论营养问题或比较两种食物/产品"
+   ]
+  },
+  "sha": "7a022c8dc0e9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d890485f7568": {
+  "identity": {
+   "one_liner": "基于 Flask 与 Judge0 的编程练习平台，支持 Python/C++ 自动判题",
+   "review": "ARPACode 是一个编程练习平台，用户可浏览和搜索题目，用 Python 或 C++ 编写并提交解答，由 Judge0 自动判题。平台支持 Markdown 题目描述、公开/隐藏题目可见性、限时竞赛、排行查看及基于角色的竞赛管理。技术栈为 Flask、PostgreSQL（psycopg）、原生 JS，部署于 Railway。",
+   "highlights": [
+    "提交 Python 和 C++ 解答，通过 Judge0 实现自动判题",
+    "支持创建含 Markdown 描述与测试用例的题目，可编辑时间限制和可见性",
+    "支持加入限时竞赛并查看竞赛排名"
+   ],
+   "use_cases": [
+    "在线编程练习与题目搜索",
+    "组织限时编程竞赛并管理角色权限",
+    "自建代码评测场景，需要外部判题服务对接"
+   ]
+  },
+  "sha": "d890485f7568",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "435f5c3476d5": {
+  "identity": {
+   "one_liner": "Rottie 是本地运行的 AI 编码代理护栏工具，基于 LLM 钩子拦截违规操作",
+   "review": "Rottie 是面向 Claude Code、Codex 和 Antigravity 的本地护栏工具，通过 LLM 钩子在 AI 执行前进行检查：要求真实通过的测试、拦截文件锁定后的继续编辑、限制危险删除与发布操作，并用 ai-snap 备份恢复改动。基于 Python 3.10+ 且无运行时依赖，使用本地 SQLite 记录行为，不联网、不消耗模型 token。安装后需重启客户端并在 Codex/Claude Code 中手动批准钩子。README 声明它是行为护栏而非 OS 沙箱。",
+   "highlights": [
+    "通过 LLM 钩子为 Claude Code、Codex、Antigravity 提供本地行为护栏，100% 本地运行，无云端调用",
+    "提供冻结（锁定文件编辑）、租约（限时放开目录权限）、快照备份与恢复等命令",
+    "包含 4 个生命周期门、7 表 SQLite 本地账本、72+ 退出码检测器和 156 项测试套件"
+   ],
+   "use_cases": [
+    "在 AI 编码代理修改项目文件前进行备份，需要时回滚到干净副本",
+    "需要临时冻结 AI 的文件编辑权限（如说 stop 后 AI 仍继续编辑的场景）",
+    "对危险删除、发布或跳过测试的操作要求人工批准的团队或个人开发者"
+   ]
+  },
+  "sha": "435f5c3476d5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68e9df39ea6f": {
+  "identity": {
+   "one_liner": "自托管应用门户，支持 OIDC/SAML 单点登录与三节点高可用部署",
+   "review": "Crispy Portal 是一个自托管的应用入口门户：用户通过组织的身份提供方（OIDC/SAML）登录一次，即可在单页看到其有权访问的内部工具磁贴，面向基础设施团队。架构为 Node.js/Express 后端与 React 18 前端，以 Docker Compose 运行；三节点模式下使用 Patroni+etcd 管理 PostgreSQL、HAProxy 分流、keepalived 提供虚拟 IP。提供浏览器端管理界面与 REST API。许可证为 AGPL-3.0，贡献者需签署 CLA。",
+   "highlights": [
+    "支持 OIDC（含 discovery）与 SAML 2.0 登录，管理员权限由 SSO 组授予，并内置启用 TOTP 两步验证和恢复码的本地管理员账户",
+    "三节点高可用模式：Patroni + etcd 实现 PostgreSQL 复制与主库选举（3 取 2 仲裁），HAProxy 做流量入口，keepalived 提供虚拟 IP；同一 docker-compose.yml 也可单节点运行",
+    "提供磁贴/分类管理 REST API（默认关闭，带读写权限与过期的令牌），HTTPS 证书上传或经 ACME 自动获取，以及安装、诊断、备份、CVE 扫描等 ops/ 运维脚本"
+   ],
+   "use_cases": [
+    "为内部团队的多个 web 工具（监控、Git、wiki、工单等）提供统一入口页，按用户组控制磁贴可见性",
+    "在已有 Keycloak、Entra ID、Authentik 等 IdP 的组织中接入 OIDC/SAML 单点登录",
+    "需要三节点集群部署并在节点故障时保持服务可用的自托管场景"
+   ]
+  },
+  "sha": "68e9df39ea6f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

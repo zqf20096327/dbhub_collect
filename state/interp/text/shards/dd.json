@@ -3575,5 +3575,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f84693a37085": {
+  "identity": {
+   "one_liner": "兼容 Firebase 风格 API 的 NoSQL 数据库引擎与服务器，支持 Node.js 和浏览器",
+   "review": "AceBase 是一个 NoSQL 数据库引擎和服务器，用于 Node.js 与浏览器环境，通过二进制文件存储 JSON 对象、数组、数字、字符串、布尔值、日期、bigint 和二进制数据，并支持实时数据变更通知。它由 acebase（本地引擎）、acebase-server（带用户认证的服务端）、acebase-client（客户端）和 acebase-core 四个 npm 包组成，本地模式默认依赖 Node.js 的 fs 文件系统，浏览器模式基于 IndexedDB。API 参考 Firebase realtime database，支持 get/set/update/remove、transaction 和基于 cuid 的唯一键生成；数组仅支持栈式操作，中间插入删除需通过事务整体读写。",
+   "highlights": [
+    "支持事务更新、索引与查询，并提供实时数据变更通知",
+    "提供四个 npm 包：本地引擎 acebase、服务端 acebase-server（含内置用户认证与外部 OAuth 支持）、客户端 acebase-client、共享核心 acebase-core",
+    "二进制数据库文件最多可存储 2^48 个对象节点，理论最大文件大小为 8 PB"
+   ],
+   "use_cases": [
+    "在 Node.js 后端或浏览器（IndexedDB）中使用本地 JSON 文档数据库",
+    "自建带用户认证和授权的数据库服务端，并通过 acebase-client 远程连接",
+    "需要基于当前值进行事务性更新和实时数据变更订阅的应用（如 Angular/React/Electron 应用）"
+   ]
+  },
+  "sha": "f84693a37085",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6044b04dceb": {
+  "identity": {
+   "one_liner": "本地优先的图像提示词库，用 SQLite 存储图片、提示词、标签与合集",
+   "review": "Image Prompt Library 是一个本地优先的图像提示词管理应用，用于保存图片及其提示词、来源与笔记，并支持按合集、标签组织卡片和关键词/结构化搜索。数据存于本地 SQLite 与本地图片文件，无需账号。可选通过 ChatGPT 或 Grok OAuth 连接生成图像和标题建议（请求在提供商服务器执行）。提供 Windows、macOS/Linux 安装脚本，需 Python 3.10+，默认监听 127.0.0.1，代码采用 AGPL-3.0-or-later 许可。",
+   "highlights": [
+    "以本地 SQLite 和本地图片文件存储提示词库，无需账号即可保存、搜索和整理",
+    "支持关键词搜索与结构化过滤器（如 tag:、collection:、sort:），可批量打标签、移动、归档卡片，单卡片可含多图",
+    "可选通过 ChatGPT/Codex OAuth 或 Grok OAuth 生成图像（支持参考图、质量/比例选项、批量生成 3/5/10 张）及提示词标题建议"
+   ],
+   "use_cases": [
+    "个人在本地收集、整理和检索图像生成提示词与参考图",
+    "需要离线管理私有提示词库、避免云端托管的场景",
+    "配合 ChatGPT 或 Grok 生成图像并将结果归档到提示词卡片中"
+   ]
+  },
+  "sha": "c6044b04dceb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57dea7736efe": {
+  "identity": {
+   "one_liner": "开源数据库 GUI，支持 SQL 与 NoSQL 多引擎的桌面/自托管客户端",
+   "review": "DBO Studio 是一款采用 MIT 许可的数据库图形客户端，提供桌面应用（macOS/Windows/Linux、APT/Snap）与 Docker 自托管两种运行方式。它支持 PostgreSQL、MySQL、SQLite、MongoDB、Redis 等，2.0 版本增加了 SSH 隧道、定时备份、仪表盘与可审核的 AI 变更集。后端 Go/Fiber/GORM，前端 React/TypeScript/MUI，桌面层基于 Tauri。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、MongoDB、Redis 等多种数据库及 SSH 隧道、SSL 连接",
+    "包含 SQL 编辑器、表设计器、ER 图、导入导出（CSV/JSON/SQL）与定时备份到云存储",
+    "AI 助手以变更集形式提交修改供用户审核，支持接入 OpenAI 兼容服务或本地模型，并内置 MCP 服务器"
+   ],
+   "use_cases": [
+    "需要通过图形界面浏览、编辑和设计多类 SQL/NoSQL 数据库表结构",
+    "需要定时备份并推送至 S3、Google Drive、WebDAV 等存储目标",
+    "自托管环境下为团队提供带权限控制和共享连接的数据库访问入口"
+   ]
+  },
+  "sha": "57dea7736efe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c93ff8f4b06": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core 与洋葱架构的电商后端 API，Docker Compose 编排多容器",
+   "review": "该项目是一个基于 ASP.NET Core 8 与洋葱架构的电商后端 API，涵盖商品、品牌、分类、购物篮、支付、订单及账户认证等接口。通过 Docker Compose 编排 API、SQL Server 与 Redis 三个容器，集成 Hangfire 后台任务、邮件服务、API 版本化与多种限流策略。账户端点存在 v1.0/v2.0/v2.1 等多版本并存，数据库密码在连接串中硬编码，部署时需注意。适合用于学习分层架构电商后端实现。",
+   "highlights": [
+    "提供商品、品牌、分类、配送方式、购物篮、支付与订单的完整 CRUD/业务端点",
+    "通过 Docker Compose 编排 API、SQL Server、Redis 三容器，数据以 Docker volumes 持久化",
+    "支持 API 版本化（URL 路径/查询串/请求头）、固定窗口与滑动窗口限流、JWT 认证及 Google 登录、健康检查端点 /_health"
+   ],
+   "use_cases": [
+    "需要一套基于洋葱架构的电商后端 API 参考实现",
+    "学习 ASP.NET Core 中 Redis 缓存、Hangfire 后台任务、限流与健康检查的集成方式",
+    "以 Docker Compose 快速启动包含 SQL Server 与 Redis 的本地开发环境"
+   ]
+  },
+  "sha": "5c93ff8f4b06",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60f92ac553f3": {
+  "identity": {
+   "one_liner": "命令行工具：一条命令迁移 Coolify 应用与服务器，并提供 rclone 异地备份",
+   "review": "Coolify Mirror 是一个 Go 编写的命令行/交互式菜单工具，用于在两台相同版本的 Coolify（v4.3–v4.7）服务器之间备份与恢复项目，通过 Coolify 代理 443 端口分享备份链接，传输项目、环境变量、secrets、卷与代理配置。恢复需人工确认并逐条确认域名。还支持每晚经 rclone 推送加密异地备份。使用需两台服务器均具备 root 或 sudo SSH 权限。",
+   "highlights": [
+    "支持整服务器、单项目或多项目备份，恢复时保留 projects、env vars、secrets、volumes、代理设置并经 Coolify 启动",
+    "提供数据备份、15 分钟增量备份与实时备份三种模式，数据备份仅存数据库原生转储（PostgreSQL/MySQL/MariaDB）、卷与文件，不含镜像",
+    "通过 rclone 支持每天定时异地备份到 Google Drive、S3、SFTP 等 70+ 目标，备份以 age X25519 加密，上传后经校验再删除本地副本"
+   ],
+   "use_cases": [
+    "将 Coolify 上的应用或整个服务器迁移到新服务器",
+    "为服务器配置自动异地备份以用于灾后恢复",
+    "仅备份数据库与卷等不可重新下载的数据以减小备份体积"
+   ]
+  },
+  "sha": "60f92ac553f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b6919de5e6c": {
+  "identity": {
+   "one_liner": "基于 Turso 的自托管 SQL 数据库，支持读副本与对象存储流式备份",
+   "review": "Limebase 是构建在 Turso 之上的自托管 SQL 数据库：每个数据库由一个主节点将写入提交到持久卷，读副本跟随主节点，已提交历史持续流式备份到 S3 兼容存储桶。应用可用 Turso 或 libSQL 客户端接入，也可通过 cargo 嵌入 Rust；SQL 语句默认有 30 秒超时和 64 MiB 结果上限。",
+   "highlights": [
+    "单主写入持久卷，读副本异步跟随，主节点不可用时副本可继续提供本地读",
+    "已提交历史自动流式备份到 S3 兼容存储桶，提供 limebase recover 恢复命令",
+    "提供 KV 接口（兼容 unstorage HTTP 驱动），并可通过 cargo 以 Rust 库形式嵌入应用"
+   ],
+   "use_cases": [
+    "需要每个客户或项目独立命名数据库的自托管部署",
+    "需要将数据库备份落在自有 S3 兼容存储桶的场景",
+    "需要在 Rust 应用中内嵌带 HTTP 服务的 SQL 数据库的场景"
+   ]
+  },
+  "sha": "0b6919de5e6c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "086758a50571": {
+  "identity": {
+   "one_liner": "面向 S3/GCS/Azure/文件系统的只读存储清单与元数据记录工具，单 Go 二进制",
+   "review": "Varve 用于盘点 S3、GCS、Azure 存储桶和本地文件系统的对象名称与大小元数据，可生成排序 Parquet 清单供离线重复查询，按自定义 key=value 标签汇总容量和月度存储成本估算，描述与标签保存在本地 SQLite 记录中。适用于需要掌握多存储路径容量与归属的数据工程和 FinOps 人员。注意成本仅为列表价估算，不含请求、出口流量等费用。",
+   "highlights": [
+    "支持实时读取或生成离线 Parquet 清单，查询本地清单不访问云端",
+    "按任意 key=value 标签分组统计容量与月度成本，标签沿目录树继承且子级可覆盖",
+    "summary 命令将大量重复文件名折叠为路径模式，附带 .cram/.cram.crai 等成对后缀匹配"
+   ],
+   "use_cases": [
+    "统计各桶/前缀的容量与估算月度存储成本，按 owner、team 等标签汇总归因",
+    "通过 varve search 与 varve ui 在浏览器中检索本地路径描述与标签记录",
+    "在离线环境重复查询公共或私有大型存储桶的目录结构"
+   ]
+  },
+  "sha": "086758a50571",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c0dac390468": {
+  "identity": {
+   "one_liner": "开源 Windows 桌面网络监控工具，含按应用防火墙、带宽限制与局域网设备发现。",
+   "review": "Nettle 是面向 Windows 10/11 x64 的开源（GPL-3.0）桌面网络监控工具，采用 Rust + Tauri + React 构建，通过一个以 LocalSystem 运行的 Windows 服务实现网络捕获、防火墙规则、速度限制和局域网发现，UI 通过本地令牌认证访问 127.0.0.1:47821 的 API。数据存储为本地 SQLite，无需账户，不发送遥测。安装包当前未签名，安装时 SmartScreen 会提示未知发布者，需自行校验 SHA-256。",
+   "highlights": [
+    "提供按应用的入站/出站 Windows 防火墙规则（含临时阻止）与跨连接共享的上传/下载带宽上限",
+    "提供实时流量图、应用与主机分解、国家地图、历史用量、DNS 与可选 GeoIP（DB-IP Lite）丰富",
+    "支持 IPv4 局域网设备发现、缓存 IPv6 邻居、离线 IEEE 厂商查询，并对新应用/新目的地/带宽突增/新设备发出警报"
+   ],
+   "use_cases": [
+    "查看 Windows 上各应用的实时与历史网络流量、连接记录和 DNS 名称",
+    "为特定应用设置共享带宽上限或创建/临时阻止防火墙规则",
+    "扫描局域网内直接连接的设备并维护按网络的设备历史"
+   ]
+  },
+  "sha": "0c0dac390468",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12c1ab18dfe4": {
+  "identity": {
+   "one_liner": "自托管笔记服务器，单 Docker 镜像部署，支持实时协同与端到端加密保险库",
+   "review": "nexnotes 是一个自托管的笔记应用，通过单个 Docker 镜像部署。它提供文件夹、标签、智能文件夹、清单、表格和附件管理，附件中的文字经 Tesseract 在服务端识别（内置九种语言）并可被搜索。笔记基于 Yjs 实现多人实时共同编辑，支持历史版本与回收站（默认 90 天）。适合在个人服务器或家庭实验室环境中使用，账号采用邀请制，首个注册账号成为管理员，需从服务器日志获取设置码以完成初始化。",
+   "highlights": [
+    "每个笔记为共享文档（Yjs），多人可同时编辑并显示各自的命名光标",
+    "支持 OIDC 登录、API（/api/v1）、MCP 端点，以及导出 Markdown（含附件 ZIP）与服务端用 Typst 生成的 PDF",
+    "锁定笔记在设备端加密后上传（端到端），服务器及其运营者无法读取；图片提供 amd64/arm64 架构"
+   ],
+   "use_cases": [
+    "个人或家庭服务器上的快速笔记、购物清单与会议记录，多人实时共同编辑",
+    "含照片、扫描件、PDF 附件的笔记管理，附件文字经 OCR 后可被搜索",
+    "部署后通过 API 或 MCP 供脚本和 AI 工具读写笔记与文件夹"
+   ]
+  },
+  "sha": "12c1ab18dfe4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "928404803d85": {
+  "identity": {
+   "one_liner": "基于未修改 PostgreSQL 18 的自托管高可用数据库，跨 2-3 台机器自动故障转移。",
+   "review": "CoyoteDB 运行原版 PostgreSQL 18，通过 2-3 台数据机（两台时需第三方 witness）实现主库故障后副本自动接管，客户端用任意 Postgres 驱动连 5432 端口即可，连接经 TLS 转发至当前主库。新机器凭一次性邀请码加入，提供浏览器控制面板与 Docker 镜像分发，当前版本 0.3.3，README 建议先自行测试再用于关键数据并保留备份。",
+   "highlights": [
+    "运行未修改的 PostgreSQL 18，应用可用任意 Postgres 驱动或工具连接任一节点的 5432 端口，连接经 TLS 转发到当前主库",
+    "支持 2-3 台及以上数据节点；两节点需在第三台部署无数据的 witness 才能自动接管，节点间通信使用双向 TLS",
+    "提供浏览器控制面板（仅限本机访问）和一次性邀请码加入机制，支持 Linux/macOS/Windows 及 amd64/arm64 Docker 镜像"
+   ],
+   "use_cases": [
+    "自托管场景下需要 2-3 台机器组成 Postgres 集群、主库宕机后副本自动接管的部署",
+    "通过 LAN、Tailscale 或其他私有网络连接的少数几个地点运行数据库",
+    "已有 PostgreSQL 应用希望保持现有连接方式接入高可用集群（可用 MIGRATE 文档迁移现有库）"
+   ]
+  },
+  "sha": "928404803d85",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1f13aa52cf1": {
+  "identity": {
+   "one_liner": "桌面端多账号工作区应用，集中管理多个 AI 服务账号并支持一键切换",
+   "review": "Knitz 是一款 GPL-3.0 协议的桌面应用，支持 Windows 与 Linux，用于在同一界面集中登录和管理 Claude、ChatGPT、Gemini、DeepSeek、Qwen、Grok 的多个账号。核心机制包括一键账号切换、额度冷却倒计时显示、Project 工作保存，以及可选的文件夹代理模式（Ask first/Auto-edit/Full auto 三级自主程度）。数据保留在本地，需自行遵守各 AI 服务的使用条款。",
+   "highlights": [
+    "支持一键切换账号或 AI 服务，快捷键 Ctrl+Tab，并显示各账号可用状态与等待时长",
+    "Project 功能可将工作保存，跨账号、跨日期继续未完成的对话与文件",
+    "Agent 模式可让 AI 读取和修改指定文件夹内容，每次更改可预览并一键撤销"
+   ],
+   "use_cases": [
+    "在同一台电脑上管理工作、学校、个人等多个 AI 服务账号",
+    "某账号消息额度用尽时，切换账号并继续未完成的工作",
+    "授权 AI 在本地指定文件夹中读写文件并执行允许的命令"
+   ]
+  },
+  "sha": "d1f13aa52cf1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

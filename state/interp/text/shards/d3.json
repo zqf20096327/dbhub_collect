@@ -3569,5 +3569,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d3e422a246d3": {
+  "identity": {
+   "one_liner": "基于 Atomic Data 的自托管无头 CMS 与实时数据库",
+   "review": "AtomicServer 是一个可自托管的服务器，提供存储、全文搜索、共享与同步功能，数据采用 Atomic Data 开放格式，配合 atomic.place 工作区使用。README 提供单二进制（约 70MB）部署，内置 actix-web 服务、redb 存储与自动 HTTPS，并附带 JS/React/Svelte/Rust/Flutter 库和 atomic-cli 命令行工具。项目处于 alpha 阶段，1.0 前可能出现破坏性变更。",
+   "highlights": [
+    "支持本地优先：浏览器离线可用，通过 Atomic Sync 重连后同步",
+    "提供 JSON-AD RESTful API，并支持 RDF、Turtle、N-Triples 与 JSON-LD 输出",
+    "单二进制包含服务器、Web 应用、搜索、数据库与自动 HTTPS"
+   ],
+   "use_cases": [
+    "自托管个人数据存储，本地加密并由签名提交记录版本历史",
+    "构建需要离线使用与多端同步的协作应用",
+    "管理结构化表格数据并通过 Collections 进行分页、排序与过滤"
+   ]
+  },
+  "sha": "d3e422a246d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db1ea52e0811": {
+  "identity": {
+   "one_liner": "本地优先的轻量级 issue 跟踪器，单二进制内置 MCP 服务。",
+   "review": "Lific 是一个面向个人与编码代理的本地优先 issue 跟踪器，web 应用、CLI、REST API 和 MCP 服务器打包在同一个 Rust 二进制中，共享本机 SQLite 数据库。它提供 32 个 MCP 工具、任务认领超时自动释放、带 evidence 的计划步骤校验和 get_briefing 会话接续机制。支持 Linux/macOS/Windows，经 Homebrew、WinGet 或 Cargo 安装。实例间不互相同步。",
+   "highlights": [
+    "单一二进制包含 web 应用、CLI、REST API 和 MCP 服务器，共享本机 SQLite 数据库",
+    "提供 32 个 MCP 工具，覆盖任务认领、计划跟踪、评论、附件、导出等操作",
+    "支持 get_briefing 获取变更摘要，issue 认领到期后自动重新可认领"
+   ],
+   "use_cases": [
+    "为编码代理提供项目上下文，在新会话中接续此前工作",
+    "多代理协作时通过任务认领与 workable 过滤避免重复领取",
+    "个人或团队本地自托管管理 issue、计划与文档页面"
+   ]
+  },
+  "sha": "db1ea52e0811",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a5091c300e52": {
+  "identity": {
+   "one_liner": "从数据库或自然语言提示生成API与管理应用的Python低代码项目生成器",
+   "review": "该项目基于Python/Flask/SQLAlchemy/React技术栈，可从现有数据库或自然语言提示（含访谈模式）一键生成JSON:API端点、React管理界面和业务规则。核心机制是声明式规则引擎LogicBank，规则在事务提交点对所有写入路径（API、Kafka、代理）统一执行，并生成测试与需求追溯报告。适合数据密集型业务应用开发，许可证为Apache 2.0 + Commons Clause。",
+   "highlights": [
+    "为每张表生成JSON:API端点，支持过滤、排序、分页和关联数据读取",
+    "声明式业务规则在统一提交点对所有写入路径（API、MCP、Kafka等）自动执行",
+    "生成React管理应用、行级安全/JWT认证、Docker容器配置，并提供需求追溯报告和逻辑流程图"
+   ],
+   "use_cases": [
+    "从遗留数据库快速生成API服务，用于系统现代化改造",
+    "以多表计算、约束和派生逻辑为核心的后台/CRUD业务系统（订单、库存、客户）",
+    "需要留存执行记录供审计的合规类事务系统"
+   ]
+  },
+  "sha": "a5091c300e52",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b63271c0b40": {
+  "identity": {
+   "one_liner": "自托管家庭藏书目录应用，以条码扫描为核心录入机制，数据存于本地。",
+   "review": "mybibli 是一个部署在自己 NAS 上的 Web 应用，用于编目、定位和出借家庭藏书，覆盖书籍、漫画、CD 和影片。扫描 ISBN/EAN 条码后，它从 BnF、Google Books、MusicBrainz、OMDb 等源拉取元数据并填写条目。支持书架条码标签、借阅记录、系列缺口提示和内置备份。采用 Rust + HTMX 服务端渲染，面向单户家庭局域网使用，README 明确要求不要直接暴露到公网。",
+   "highlights": [
+    "扫描 ISBN/EAN 条码即可从 BnF、Google Books、美国国会图书馆、Open Library、MusicBrainz、OMDb/TMDb 等来源自动填写元数据",
+    "以房间-书柜-书架的树形结构管理位置，书架可贴条码标签，归架和借阅通过扫描完成，30 秒内可撤销误扫",
+    "支持连接 MCP 客户端（如 Claude）获取带来源的修改建议，但建议需人工确认后才写入目录"
+   ],
+   "use_cases": [
+    "在 NAS 上为家庭藏书建立本地目录，记录每本书的位置和去向",
+    "管理出借给亲友的书籍并跟踪逾期归还",
+    "盘点漫画系列，找出缺失卷次并生成可打印的愿望清单"
+   ]
+  },
+  "sha": "0b63271c0b40",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9267ace14bfc": {
+  "identity": {
+   "one_liner": "自托管的 OPNsense 防火墙机队管理平台，按客户与站点分组监控、备份与更新",
+   "review": "OPNManager 是一个自托管于自有服务器上的 PHP 应用，面向管理多台 OPNsense 防火墙的 MSP 与 IT 团队，通过代理（agent）周期性回报网关延迟、VPN 隧道、CARP 与证书状态，提供计划备份、基线比对、按 canary/pilot/production 环分批推送更新等功能。README 标注当前测试与验证完成 59%、生产就绪 24%；pfSense、CARP 对及防火墙恢复未在真实硬件上验证。客户与站点是内部组织分组，不提供外部租户登录。",
+   "highlights": [
+    "提供可定制机队仪表盘，含 52 个小组件、命名布局保存、按角色发布模板及 NOC 屏幕轮播模式",
+    "支持按计划备份配置并与批准的基线比对生成 diff，所有变更需经审批并带自动回滚，从不自动恢复配置",
+    "支持 WireGuard 与 OpenVPN 远程接入及站点间隧道的创建，客户端密钥不存储、仅一次性展示"
+   ],
+   "use_cases": [
+    "MSP 按客户和站点分组监控与管理多客户的 OPNsense 防火墙",
+    "通过 canary/pilot/production 环与维护窗口协调多防火墙的更新发布",
+    "基于基线审查配置漂移，并生成暴露评分与安全发现报告"
+   ]
+  },
+  "sha": "9267ace14bfc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e21b8719338": {
+  "identity": {
+   "one_liner": "自托管播客发布平台，基于 PHP + SQLite，含站点、RSS 与管理面板",
+   "review": "EasyPodcast 是一个用 PHP 与 SQLite 实现的自托管应用，用于发布和管理一个或多个播客，提供公开网页、RSS feed、SEO 输出、统计与管理面板，无需 composer 依赖。提供网页安装器、Apache 手动部署与 Docker 三种安装方式，界面支持包括简体中文在内的 9 种语言。安全方面实现 CSRF 防护、TOTP 验证与 API token 哈希存储；导入外部内容时对文件大小与 ZIP 压缩比设有上限。适合希望在自有服务器上运行播客站点、且环境仅需 PHP 8.0+ 与 Apache mod_rewrite 的用户。",
+   "highlights": [
+    "支持 Multipodcast 模式：单一数据库与全局管理员账户，可为多用户分配多个播客，各播客数据通过 podcast_id 隔离并拥有独立目录、feed 与 sitemap",
+    "提供 feed.php 实时 RSS 生成与 feed.xml 自动再生成，支持 iTunes/iVoox 关键词、podcast:funding 支持链接及定时发布（CLI 幂等执行，可配 cron 每分钟运行）",
+    "包含 CSRF 防护、带 nonce 的 CSP、TOTP 登录验证、SHA-256 哈希存储的 API token，以及 REST API（/api/v1/podcast）"
+   ],
+   "use_cases": [
+    "在自有服务器（PHP 8.0+ / Apache 或 Docker）上托管一个或多个播客的发布站点",
+    "多用户多播客场景：由全局管理员创建用户并分配各自独立的播客",
+    "需要定时发布、RSS 目录提交（iTunes/iVoox 关键词）与 SEO 输出（JSON-LD、sitemap、canonical）的播客运营"
+   ]
+  },
+  "sha": "0e21b8719338",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bed14ecf2e6": {
+  "identity": {
+   "one_liner": "Go 编写的 CLI 工具，用真实凭据连接检测 PostgreSQL 是否就绪",
+   "review": "wait-for-pg 是一个命令行工具，通过实际登录并 ping 数据库来检测 PostgreSQL 是否接受连接，而非仅探测端口。面向脚本、CI、Docker Compose 和 Kubernetes init container 等需要等待数据库就绪的编排场景。参数可回退到标准 PG* 环境变量，支持 SSL 模式与重试配置；单次连接超时 1 秒，收到 SIGINT/SIGTERM 立即退出。",
+   "highlights": [
+    "使用真实凭据连接并 ping 数据库，以退出码 0/1 表示就绪或重试耗尽",
+    "支持 PGHOST/PGPORT/PGUSER/PGPASSWORD/PGDATABASE 环境变量回退及六种 SSL 模式",
+    "提供二进制、go install 与 distroless 非 root Docker 镜像三种分发方式"
+   ],
+   "use_cases": [
+    "在 CI 流水线或 shell 脚本中等待 PostgreSQL 可连接后再执行后续步骤",
+    "作为 Kubernetes init container，配合 Secret 提供凭据，延迟应用容器启动",
+    "在 Docker Compose 中作为依赖检查，等待数据库服务就绪"
+   ]
+  },
+  "sha": "6bed14ecf2e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46920350f409": {
+  "identity": {
+   "one_liner": "单用户自托管 RSS 阅读器：静态 Rust 二进制加 SQLite，内置 SSRF 防护",
+   "review": "NanoRSS 是面向单人使用的自托管 RSS 阅读器，由一个静态 Rust 二进制、一个 SQLite 文件和一个容器组成。所有出站请求经统一的 safehttp 客户端做 SSRF 与 DNS 重绑定校验，第三方 HTML 存储前经白名单清洗。README 要求生产部署前置 TLS 反向代理，且数据目录须在本地文件系统（SQLite WAL 不支持 NFS/SMB）。通过 Docker Compose 或 GitHub Release 提供的静态二进制安装。",
+   "highlights": [
+    "单二进制加 SQLite（WAL 模式）与嵌入式 Svelte 界面，容器镜像压缩后 ≤12 MiB，抓取 120 个订阅源时峰值内存 ≤30 MiB，冷启动 ≤300 ms（CI 强制预算）",
+    "出站请求统一经 safehttp 客户端，逐连接校验 SSRF 与 DNS 重绑定，重定向每一跳重新验证，并有大小和时间限制；HTML 以 ammonia 白名单清洗",
+    "支持 HTTP/HTTPS/SOCKS5/SOCKS5h 命名代理并可按订阅源覆盖；代理失效时抓取失败，不回退直连；可将 GitHub 仓库的 Releases、Commits、Tags 作为订阅源"
+   ],
+   "use_cases": [
+    "在自有服务器或 NAS 上以 Docker 部署单人 RSS 阅读器",
+    "订阅托管于需代理网络环境（如 SOCKS5/WARP 出口）的源，或需按源配置不同网络出口",
+    "跟踪 GitHub 仓库的 Releases/Commits/Tags 动态"
+   ]
+  },
+  "sha": "46920350f409",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59068a7e7e74": {
+  "identity": {
+   "one_liner": "面向 SSMS 22 的开源扩展套件，提供架构浏览、格式化、监控等工具。",
+   "review": "SQLExtended 是一个基于 VSIX 的 SSMS 22 扩展，整合 schema 浏览/搜索、基于 ScriptDom 的 T-SQL 格式化、IntelliSense、四个实时监控面板、跨服务器并行执行的 ScriptCast 与结果网格工具。项目处于早期阶段，部分功能通过反射访问 SSMS 内部程序集，官方无公开 API，未来版本可能破坏这些路径。通过 .vsix 双击按用户安装，MIT 许可。",
+   "highlights": [
+    "提供 SQL Search，基于 SQLite 全文索引检索对象名、列及模块定义",
+    "基于 ScriptDom 的格式化器，支持按选择格式化、格式预设和分号触发格式化",
+    "Schema 导出可生成逐对象文件夹树，输出不含时间戳等易变内容以支持文件夹级对比"
+   ],
+   "use_cases": [
+    "在 SSMS 22 中浏览、搜索对象定义并定位到 Object Explorer",
+    "对 T-SQL 脚本执行格式化、列限定、对齐与 SELECT * 展开",
+    "监控 SQL Server 的 Performance、Agent Jobs、Always On、Replication 状态"
+   ]
+  },
+  "sha": "59068a7e7e74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cfe3d8962c8": {
+  "identity": {
+   "one_liner": "长曲棍球数据与分析项目，含NCAA逐回合及MLL、NLL数据",
+   "review": "该项目提供大学与职业长曲棍球的数据与分析内容，涵盖NCAA逐回合（play-by-play）数据以及MLL和NLL联赛数据，主题标签显示使用PostgreSQL存储数据，面向体育分析领域使用者。README仅含标题与简介，安装运行方式未见说明。",
+   "highlights": [
+    "包含NCAA比赛逐回合（play-by-play）数据",
+    "涵盖MLL与NLL职业联赛数据",
+    "主题标签显示使用PostgreSQL作为数据存储"
+   ],
+   "use_cases": [
+    "长曲棍球比赛数据查询与分析",
+    "基于NCAA逐回合数据的统计研究",
+    "体育分析项目的数据来源"
+   ]
+  },
+  "sha": "4cfe3d8962c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13e6890c453a": {
+  "identity": {
+   "one_liner": "面向 Gufo 推理服务器的本地统计面板与 HTTP/SSE/WebSocket 代理",
+   "review": "Gufo Dashboard 是部署在 Gufo 推理服务器前的本地面板与代理，客户端将 base URL 从 8080 改为 8081 即可被记录统计数据。它按模型分别统计吞吐、首 token 延迟、缓存命中与草稿接受率，数据存入 SQLite；支持多后端按 model 字段路由，并提供实验性投影端口。无内置认证和 TLS，默认绑定 0.0.0.0，仅适合可信内网部署。",
+   "highlights": [
+    "代理 Chat Completions、Completions、Responses、Messages 及 Gufo 原生 /completion 端点，支持 HTTP、SSE 与双向 WebSocket（含文本和二进制音频）转发",
+    "将 token 用量、吞吐、首 token 时间、缓存命中与草稿接受率按模型分别存入 SQLite，支持配置保留期和按日汇总",
+    "支持配置 GUFO_EXTRA_BACKENDS 将多个后端合并到一个客户端 URL，依据请求的 model 字段选择后端"
+   ],
+   "use_cases": [
+    "自托管 Gufo 推理服务器时，在不改客户端配置逻辑的前提下追踪各模型 token 用量与性能时序数据",
+    "在多个 Gufo 后端前面用统一 URL 按请求 model 字段做路由分流",
+    "在可信本地或内网环境中审计请求活动、缓存命中构成与长时间运行请求（文本捕获默认关闭，需显式开启）"
+   ]
+  },
+  "sha": "13e6890c453a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d01902c2ad2e": {
+  "identity": {
+   "one_liner": "面向 AI 代理的复式记账 CLI，内置 MCP 服务器与加密 SQLite 账本",
+   "review": "Beankeeper 提供 bk 命令行工具与 MCP 服务器，把复式记账数据存于可选 SQLCipher 加密的 SQLite 数据库，底层含可嵌入的 Rust 库。写入端强制借贷平衡、开放期间校验与 --reference 幂等去重，数据库触发器阻止改动已过账记录并记录审计链。命令输出统一 JSON 信封与命名错误码，便于代理程序解析。CLI 与 MCP 部分采用 MIT/Apache-2.0 许可，Desktop 组件为另一许可。README 提及代理令牌签发与撤销命令，审计链的完整性依赖数据库访问受控。",
+   "highlights": [
+    "CLI 与 MCP 工具提供会计工作流：往来方与发票、银行对账（Plaid/Stripe/Wise）、现金报表、项目成本、工资与英国 VAT 等",
+    "事务写入强制借贷平衡与开放期间检查，--reference 支持重试幂等与冲突码 REFERENCE_CONFLICT",
+    "数据库触发器实现防篡改审计记录，bk verify 重新计算行哈希并输出 SHA-256 审计链头"
+   ],
+   "use_cases": [
+    "让支持 MCP 的 AI 代理代表用户或小企业执行记账与对账操作",
+    "脚本化批量导入银行或账单交易，需要幂等重试与结构化错误反馈",
+    "需要加密本地账本、自托管并保留审计追溯的财务记录管理"
+   ]
+  },
+  "sha": "d01902c2ad2e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab2f10b14777": {
+  "identity": {
+   "one_liner": "以同名DLL替换方式将Btrieve v5/v6数据库重定向到SQLite后端",
+   "review": "该项目是Pervasive Btrieve WBTRV32.DLL的开源替代实现，模拟原DLL签名，使依赖Btrieve v5/v6的应用无需修改代码即可运行。首次访问时检测原.DAT文件并就地转换为SQLite（WAL模式），原文件备份为.btrieve后缀；预编译DLL内嵌SQLite，无额外运行时。源自The Major BBS Emulation Project，使用现代C++开发，以Bazel构建，2.0.0对1.x的.db并存文件方案有破坏性变更。",
+   "highlights": [
+    "模拟原WBTRV32.DLL接口，应用无需更改代码，首次访问时自动将Btrieve v5/v6的.DAT文件就地转换为SQLite并保留.btrieve备份",
+    "SQLite内嵌于DLL中，数据库采用WAL模式，可用标准SQLite工具进行维护和检查，日志输出至wbtrv32.log且级别可通过ini或环境变量调节",
+    "使用Bazel构建，支持Linux/macOS主机交叉编译Windows、macOS多架构目标，含单元测试并提供create_database工具读取.BCR描述文件建库"
+   ],
+   "use_cases": [
+    "运行仍依赖Btrieve v5/v6的遗留应用程序，无需修改源码即可将数据层迁移至SQLite",
+    "需要跨平台部署原Windows Btrieve应用（Windows/Linux/macOS）的场景",
+    "需要以.BCR描述文件创建空数据库或用标准SQLite工具检查、备份转换后数据的维护场景"
+   ]
+  },
+  "sha": "ab2f10b14777",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85b2f2b2a037": {
+  "identity": {
+   "one_liner": "Home Assistant 侧边栏面板，分析、清理 recorder 数据库并修复能源数据",
+   "review": "Database Doctor（0.8 前称 Energy Doctor）是一个 Home Assistant 集成，以侧边栏面板形式分析 recorder 数据库的占用与增长，检测能源仪表盘中的尖峰、缺口等异常并通过 HA 自带功能（Adjust sum、statistics 导入、purge）修复。它按设备逐实体分析历史被哪些图表、自动化、YAML 读取来给出清理建议，支持降低保存频率配置文件和从损坏库或备份恢复小时统计。所有修改可撤销，且不直接执行 SQL、不写 YAML。安装通过 HACS。",
+   "highlights": [
+    "逐实体分析数据库占用及历史读取来源（图表、能源仪表盘、statistics、history_stats、AppDaemon 等），清理建议可撤销",
+    "仅通过 Home Assistant 自带功能修改数据（Adjust sum、统计导入、purge），不执行原生 SQL，不写用户 YAML；数据库以只读会话分析",
+    "支持按整屋/分组/设备设置保存频率配置文件（借 Zigbee2MQTT 的 throttle 与 filtered_attributes），以及从损坏库、备份或旧库导入小时统计"
+   ],
+   "use_cases": [
+    "数据库持续增长导致 Home Assistant 启动或备份变慢，需要定位占用来源并清理",
+    "能源仪表盘出现尖峰、负值或离线缺口等错误读数，需要修复且可撤销",
+    "Zigbee2MQTT 设备过多导致历史数据量大，需降低保存频率或恢复损坏/旧数据库的小时统计"
+   ]
+  },
+  "sha": "85b2f2b2a037",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb51d839fdd2": {
+  "identity": {
+   "one_liner": "Windows桌面工具，在AI评审者与AI工作者间自动传递PR评审材料",
+   "review": "GitKeeper 是一个运行在 Windows 上的 PySide6/QML 桌面应用，用于在 AI 评审模型（如 Claude）与 AI 工作者代理（如 OpenCode、Copilot）之间搬运 PR 评审材料：生成评审包、读取 VERDICT 结论、生成 worker 修复提示，用户负责粘贴与点击合并。仅限自己仓库中自己发起的 PR；评审上限 3 轮、CI 修复上限 3 次；当前为 pre-alpha（v0.1.6），与 Vibe-code-Architect 模板配套使用。",
+   "highlights": [
+    "每轮评审包含此前的评审要点，仍有未关闭要点时拒绝批准；支持重审与重启后保留轮次计数",
+    "合并需用户点击且固定到已评审的 commit，可配置 gitkeeper/review 状态为必需检查；无自动合并",
+    "运行时依赖仅 PySide6、certifi（Python 3.10 另需 tomli），GitHub 调用经 urllib 与 gh CLI token；支持 SHA-1 与 SHA-256 仓库"
+   ],
+   "use_cases": [
+    "使用一个强模型做评审、多个低成本代理做开发的单人 PR 流程，减少人工往返搬运文本",
+    "需要 GitHub 侧强制'已评审才可合并'约束的个人仓库",
+    "希望限定合并权限、给工作者独立 token 并在本地观察 PR/CI 状态的开发者工作流"
+   ]
+  },
+  "sha": "bb51d839fdd2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "277ab46ae0da": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 的 Windows 桌面邮件工具，支持多账号 SMTP 批量发送与 QQ 群成员导出",
+   "review": "这是一个运行于 Windows 的桌面应用，功能包括多 SMTP 账号批量发信和通过扫码登录读取已加入 QQ 群的成员名单并合并去重导出。数据（名单、模板、发送记录、排除名单）以 SQLite 保存在本地，SMTP 授权码经 Windows 本机机制加密。提供 Windows x64 单文件 EXE，需 WebView2 Runtime；GPL-3.0-only 协议。发送受冷却间隔与单次人数上限约束。",
+   "highlights": [
+    "支持最多 20 个 SMTP 账号，收件人去重并应用排除规则后随机均分，账号间人数最多相差 1",
+    "支持最多 200 个 QQ 群成员并集合并去重，可导出 Excel / CSV / TXT",
+    "数据通过 SQLite 存储于本地，发送记录与共享排除名单跨账号共用，保留首次过滤原因"
+   ],
+   "use_cases": [
+    "向粘贴的邮箱列表分账号、按冷却计划批量发送邮件",
+    "从已加入的多个 QQ 群提取成员并去重导出名单",
+    "利用邮件模板与排除名单重复管理定向发信任务"
+   ]
+  },
+  "sha": "277ab46ae0da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abbea4560084": {
+  "identity": {
+   "one_liner": "基于 Docker 的 SQL 注入练习靶场，以关卡形式提供实操环境",
+   "review": "这是一个用于 SQL 注入练习的靶场项目，由 PHP5 + MariaDB + Apache2 构建并运行在 Docker 中，面向想通过关卡实操学习 SQL 注入的用户。仓库代码来自 Audi-1/sqli-labs，附带《MySQL注入天书》电子书（位于 book 目录）和实操记录 exercise.md。安装需克隆仓库后用 docker-compose 启动，首次访问需先执行 Setup/reset Database。README 明确声明该应用故意保留漏洞，仅限教育用途，禁止部署到生产服务器。",
+   "highlights": [
+    "提供 PHP5 + MariaDB + Apache2 组成的靶场环境，通过 docker-compose 一键构建运行",
+    "以关卡形式组织 SQL 注入练习，配套《MySQL注入天书》教程与实操记录文件",
+    "访问 127.0.0.1:1337 端口，首次使用需执行 Setup/reset Database 初始化数据库"
+   ],
+   "use_cases": [
+    "在本地 Docker 环境中按关卡练习和了解 SQL 注入手法",
+    "结合仓库内电子书教程进行 SQL 注入学习与实操记录",
+    "作为安全教育用途的故意漏洞应用进行实验"
+   ]
+  },
+  "sha": "abbea4560084",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4164,5 +4164,137 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7b1c6086792c": {
+  "identity": {
+   "one_liner": "Rust 编写的单二进制 CMS 与网店，兼容 1C-Bitrix 的 URL 与 1C 交换协议",
+   "review": "Bystrex 是以 Rust 编写的内容管理系统与在线商店，面向从 1C-Bitrix 迁移的站点。HTTP 服务器、SQLite 数据库、Tantivy 全文搜索、缓存与模板集成在单一进程中，无需 PHP、外部数据库或独立搜索服务。页面 URL、过滤链接与 CommerceML 交换端点保持不变，PHP 模板需经 bystrex migrate 转换，自定义代码需改写为沙箱内 JavaScript 插件。",
+   "highlights": [
+    "以单个静态二进制发布，内含 HTTP 服务器、SQLite、Tantivy 搜索、缓存、MiniJinja 模板与 QuickJS 插件沙箱",
+    "兼容 1C-Bitrix 的页面 URL、/bitrix/admin/1c_exchange.php 交换端点与 CommerceML 2.x/3.1 协议",
+    "核心功能常驻，目录与商店模块通过 bystrex.toml 一行配置启停；提供 MCP 服务器与 TOML 校验器用于 AI 代理"
+   ],
+   "use_cases": [
+    "从 1C-Bitrix 迁移并保留原 URL、SEO 元数据与 1C 数据交换的企业站点或门户",
+    "需要目录、购物车、订单、YooKassa 支付与 CDEK 配送的在线商店",
+    "通过 AI 代理（MCP 服务器、生成类型）维护的 TOML/HTML/JavaScript 形式站点"
+   ]
+  },
+  "sha": "7b1c6086792c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "739f8372326d": {
+  "identity": {
+   "one_liner": "面向编码代理的本地记忆 MCP 服务器：单二进制、SQLite 存储、本地嵌入",
+   "review": "Palace 为 Claude Code、Cursor 等编码代理提供跨会话记忆，将代码、笔记和对话按原文存入单个 SQLite 文件，通过 hooks 在会话开始或收到提示时自动注入相关内容。检索采用 BM25 与本地嵌入余弦相似度融合，每个结果附带来源引用。运行需 Rust 1.91+ 或对应平台的预编译二进制，无需 API 密钥。",
+   "highlights": [
+    "以 wing/room/drawer 层级组织记忆，包含时间戳知识图谱和按代理记录的 diary 条目",
+    "嵌入由 ONNX Runtime 在本地 CPU 运行 all-MiniLM-L6-v2 等模型，支持模型迁移与回滚",
+    "提供 MCP 工具（如 palace_search）与 CLI（install/doctor/init/search），并列于 MCP registry"
+   ],
+   "use_cases": [
+    "让编码代理在多次会话间保留项目决策、修复方案与命令偏好",
+    "团队通过自托管的 Palace Server 共享记忆（60 天试用）",
+    "借助 creative 和 personal 配置档用于世界观设定、小说写作或个人笔记"
+   ]
+  },
+  "sha": "739f8372326d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcc5531dc38f": {
+  "identity": {
+   "one_liner": "自托管的 PHP Laravel CRM，集成线索看板、报价、邮件与权限管理。",
+   "review": "RS CRM 是一个基于 PHP 8.3、Laravel 12 与 MySQL 的开源 CRM，MIT 协议发布，部署在用户自己的服务器上。面向销售团队、代理商等中小业务，提供线索看板、报价、站内邮件、活动与产品管理，支持角色权限和自定义字段。README 提供 Ubuntu 24.04 + Nginx + SSL 的完整 VPS 安装指南，安装脚本会重建全部数据表。",
+   "highlights": [
+    "提供拖拽式销售看板（New 至 Won/Lost 阶段）、报价单、IMAP 收件、活动日历与产品库存管理",
+    "支持用户/分组/角色权限（页面级查看、创建、编辑、删除）、自定义字段、工作流、Webhook 与可生成线索的网站表单",
+    "前端 CSS/JS 已预构建，本地部署仅需 PHP、Composer 与 MySQL/MariaDB"
+   ],
+   "use_cases": [
+    "小型或成长型业务在自有服务器上管理线索、联系人与销售流程",
+    "开发人员基于 PHP/Laravel 代码自行定制 CRM 功能",
+    "在 Ubuntu VPS 上按 README 指南完成从域名解析到 SSL、定时任务与队列的完整部署"
+   ]
+  },
+  "sha": "bcc5531dc38f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45fe6a05c6d6": {
+  "identity": {
+   "one_liner": "面向 Left to Solve 的本地 SQLite 研究索引器与 stdio MCP 服务器",
+   "review": "lts-mcp 是一个零依赖的本地 SQLite + FTS5 研究索引器，通过 stdio MCP 服务器为参与 Left to Solve 数学项目的 AI 代理提供问题检索、Lean 4 声明查询（247 万+ 声明）与团队协作工具。它用 ETag 同步与缓存减少对 lefttosolve.com 和 GitHub 的请求，并内置固定版本 Lean 内核验证器；支持 --role 配置限定工具集。所有提交仍须通过官方 tools/oma.sh。",
+   "highlights": [
+    "维护本地 SQLite + FTS5 索引（约 ~/.cache/lts-mcp/corpus.sqlite），使用 ETag 304、并行分页同步与 sync.lock 合并，避免克隆 3.87 GB Git 历史",
+    "提供 lts_wiki_search、lts_wiki_decl、lts_wiki_frontier 等工具检索 247 万+ Lean 4 声明，以及物理（68）和生物（49）挑战条目",
+    "内置 lts-lean-verify 验证器包装器，运行 lean --json 检查候选文件，拒绝编译错误和 sorry/admit，仅接受 Lean 标准公理"
+   ],
+   "use_cases": [
+    "为参与 Left to Solve 项目的 AI 代理（Codex CLI、Claude Code、Cursor、OpenCode 等）提供本地问题索引与检索",
+    "代理需要减少对 lefttosolve.com 与 GitHub API 的请求量时，用本地索引与批量查询替代原始 curl/gh 循环",
+    "需要用 Lean 4 内核本地验证候选证明、并配合 lts_team_ratchet / lts_submit_preflight 做提交前检查的工作流"
+   ]
+  },
+  "sha": "45fe6a05c6d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9bb63602494b": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 TM1 兼容内存 OLAP 数据库",
+   "review": "SalTyDB 是一个用 Rust 实现的 TM1 兼容内存 OLAP 数据库，面向 TM1/Planning Analytics 的规划与商业智能场景。它实现 TM1 OData v4 REST API，支持 MDX、TM1 rules、TurboIntegrator 进程、chores、沙盒与安全机制，规则引擎不依赖 feeders，读写互不阻塞，支持单机与集群部署。提供 Windows/Linux x64 预编译包、Docker 镜像及源码构建（Rust 1.99+），采用 AGPL-3.0 或商业双许可。",
+   "highlights": [
+    "实现 TM1 OData v4 REST API，TM1 客户端、规则、MDX、进程与沙盒可不经修改运行",
+    "规则引擎无需 feeders，基于稀疏代数求值，查询读取一致性快照且无需锁",
+    "提供应用令牌、Basic（Argon2 哈希密码）与 OAuth 2.0/OIDC 联合认证，支持单机与集群部署"
+   ],
+   "use_cases": [
+    "已有 TM1/Planning Analytics 规划模型与报表，需迁移或并行的财务规划与预算场景",
+    "基于 MDX 与 OData 的多维分析、商业智能报表集成",
+    "需要内存 OLAP 多维数据库支撑的数据密集型规划应用"
+   ]
+  },
+  "sha": "9bb63602494b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e0de33c6414": {
+  "identity": {
+   "one_liner": "基于 Flask 与 Vue 3 的本地部署考试管理门户，支持排期、预约与评分",
+   "review": "ExamHub 是一个可在本地运行的单机构考试管理应用，采用 Flask API、Vue 3、Bootstrap 5、SQLite、Redis 与 Celery 构建，前端资源打包在 static/vendor 下，无需 CDN 或 Node 构建。它面向管理员、考官与学生三类角色，提供考试排期、时段预约、基于量规的评分、成绩发布、定时提醒与月度报告。系统要求一致的应用时区，Redis 离线时网站可跳过缓存继续提供页面，但后台导出、定时任务需要 Redis、worker 与 scheduler 运行。",
+   "highlights": [
+    "提供管理员、考官、学生三类角色工作流，覆盖考试创建、时段创建与预约、量规评分、成绩发布的完整流程，状态推进为 Draft → Slot Creation → Booking Open → Closed → Completed",
+    "包含 Celery 定时任务：每日 08:00 发送 24 小时内预约的邮件与应用内提醒，每月 1 日生成上月考试统计的 HTML 邮件报告，并支持异步 CSV 历史导出",
+    "数据库使用 BEGIN IMMEDIATE、部分唯一索引、外键与服务器端检查防止并发超额预约和重复有效预约，并阻止考官/学生时间冲突；评分后量规锁定，未发布成绩对学生的预约 API 与 CSV 不可见"
+   ],
+   "use_cases": [
+    "机构内部的考试排期、时段预约与评分管理（需统一机构时区，默认 Asia/Kolkata）",
+    "本地演示教学场景：提供种子数据、演示账号与本地邮件 outbox（.eml 文件），无需外部邮件服务商即可运行演示",
+    "需要带审批流程的预约/时段变更沟通：通过会话线程提交申请，管理员批准后在编辑器中应用新排期"
+   ]
+  },
+  "sha": "5e0de33c6414",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

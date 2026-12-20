@@ -3855,5 +3855,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8ede2d7339b5": {
+  "identity": {
+   "one_liner": "基于终端 TUI 的 MySQL/MariaDB 与 ProxySQL 实时分析监控工具",
+   "review": "Dolphie 是一个 Python 编写的终端监控工具，通过 TUI 实时展示 MySQL/MariaDB 与 ProxySQL 的指标、processlist、复制状态等数据。支持 pip/uv/Homebrew/Docker 安装，需 Python 3.10+。提供录制回放（SQLite+ZSTD 压缩）与守护进程模式，可长时间后台记录数据供事后排查。需配置 PROCESS、REPLICATION 等权限。",
+   "highlights": [
+    "支持 MySQL/Percona 5.6-9.x、MariaDB 5.5-11.0+、AWS RDS/Aurora、Azure 及 ProxySQL 2.6+，通过 URI 连接",
+    "提供会话录制与回放功能，数据以 ZSTD 压缩的 SQLite 文件保存，支持前后步进、跳转时间戳",
+    "提供 Daemon 模式持续录制数据，输出日志文件，保留最近 10 分钟指标用于绘图"
+   ],
+   "use_cases": [
+    "DBA 在终端实时查看数据库性能指标、查询列表与复制延迟",
+    "以守护进程模式后台持续录制，事故发生后回放现场数据排查问题",
+    "用任意 SQLite 客户端读取回放文件，构建自定义时间线或指标采样工具"
+   ]
+  },
+  "sha": "8ede2d7339b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab9cd65fb1b7": {
+  "identity": {
+   "one_liner": "合并四来源的 MAC 地址厂商查询数据库，以 IEEE 键去重输出十种格式",
+   "review": "该项目将 IEEE 注册表（MA-L/MA-M/MA-S/IAB/CID）、Wireshark、Nmap 及 mac-tracker 四个来源合并为一个 OUI 列表，按 IEEE 形式作键去重，每行含来源、状态、注册人历史与设备类型字段，提供 TXT/CSV/JSON/SQLite 等十种格式下载，附浏览器查询页与 Node.js 命令行工具。通过 GitHub Actions 定时重建，构建含数量降幅、行数一致性等校验。适用于需要离线或程序化读取 OUI 数据的场景。",
+   "highlights": [
+    "合并 IEEE、Wireshark、Nmap、mac-tracker 四来源，按 IEEE 键形去重并标注每行的来源列表",
+    "提供十种下载格式（TXT/CSV/TSV/JSON/XML/SQLite/SQL/Kismet 等），字段含状态、注册人历史、注册日期、设备类型",
+    "内置浏览器查询页（单文件 HTML，本地检索）与仅用内置模块的 Node.js CLI，GitHub Actions 每月三次自动重建并校验"
+   ],
+   "use_cases": [
+    "安全分析与网络审计中根据 MAC 前缀识别设备厂商与设备类型",
+    "数据管道或数据库中程序化读取 OUI 数据（CSV/SQLite/SQL 等格式）",
+    "旧抓包数据解析：status 为 legacy/deregistered 的行保留仅社区列表还收录的前缀"
+   ]
+  },
+  "sha": "ab9cd65fb1b7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc95e2087dcb": {
+  "identity": {
+   "one_liner": "Rust 编写的单二进制工具，将 PostgreSQL 模式生成为 REST 与 GraphQL API。",
+   "review": "Postrust 是一个 Rust 编写的单二进制服务，根据 PostgreSQL 数据库模式自动生成 PostgREST 方言的 REST API 和 Hasura 方言的 GraphQL API，无需按表编写代码。它提供基于外键的资源嵌入、过滤、分页、RPC 调用、JWT 认证与行级安全，可作为独立服务器、容器、AWS Lambda 或 Cloudflare Worker 运行，适合希望直接暴露数据库给前端或 API 使用者的开发者。配置依赖环境变量，REST 默认挂载在 /api 路径下。",
+   "highlights": [
+    "提供对表/视图的完整 CRUD、过滤（eq/like/fts 等）、排序、分页、列选择与外键资源嵌入",
+    "支持 Hasura 方言 GraphQL（/v1/graphql）、RPC 存储过程调用、JWT 认证与 PostgreSQL 行级安全",
+    "可部署为 Axum 独立服务器、AWS Lambda（REST+GraphQL）或 Cloudflare Workers（仅 REST，经 Hyperdrive），另有 Apollo Federation v2 subgraph 模式"
+   ],
+   "use_cases": [
+    "为现有 PostgreSQL 数据库快速生成 REST/GraphQL API，无需按表编写后端代码",
+    "Serverless 部署：通过 Lambda 或 Cloudflare Workers 运行同一 API 路由",
+    "需要基于 JWT 角色与数据库 RLS 实现行级权限控制的 API 暴露场景"
+   ]
+  },
+  "sha": "cc95e2087dcb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4498910a39a3": {
+  "identity": {
+   "one_liner": "基于 MCP 的 AI 代理共享记忆服务器，采用 SQLite 双时态事实存储",
+   "review": "MIRSAD 是一个供 Claude、ChatGPT 等任意 MCP 客户端共同读写的本地共享记忆服务器。事实采用双时态（有效时间+记录时间）模型，更新只失效不删除；决策作为一等单元存储原因、证据与结果；代理间的冲突进入队列，仅由所有者裁决。写入路径不含 LLM，数据存于单个 SQLite 文件。通过 pip install mirsad-mcp 安装，默认 stdio，可切换 HTTP 传输。",
+   "highlights": [
+    "双时态事实：区分有效时间与记录时间，更新使旧值失效而非删除，保留完整历史",
+    "决策作为一等单元，包含原因、证据、被否决的备选方案、影响与结果，支持 supersedes 链追溯",
+    "跨代理冲突队列与 attestation 机制：争议值以待定候选存在，由所有者裁决，无自动覆盖"
+   ],
+   "use_cases": [
+    "多个代理或客户端协作同一项目且缺乏共享记忆存储的场景",
+    "决策在对话中做出但未落入项目文件、需要可审计决策记录的团队",
+    "需要查询\"当时什么为真\"的时间维度事实追溯场景"
+   ]
+  },
+  "sha": "4498910a39a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cced176730e6": {
+  "identity": {
+   "one_liner": "本地优先的桌面 SQL 客户端，AI 代理的写入须经应用内审批并可撤销",
+   "review": "LiteDB 是一款支持 SQLite、PostgreSQL、MySQL/MariaDB 的桌面数据库客户端（Tauri + Rust + React），内置 MCP 服务器。核心机制是写入安全层：代理提交的写操作会在应用内展示语句、受影响行数与具体行，点击 Approve 才执行，且所有改动记录在审计日志中并可撤销。面向让 AI 代理（如 Claude Code、Cursor）访问数据库的开发者，提供 macOS/Windows/Linux 安装包，MIT 协议开源，仅支持这三种方言。",
+   "highlights": [
+    "内置 MCP 服务器（LiteDB --mcp，无需 Node），代理的写操作需在应用内展示行数与受影响行并经 Approve 后执行，支持从审计日志撤销",
+    "提供 SQL 编辑器、Text to SQL、表格编辑、SSH 隧道、生产环境只读标签、Schema 图表导出 PNG/SVG，以及基于本地嵌入模型的 pgvector 语义搜索",
+    "CSV、Excel、JSON 文件可只读打开，并可另存为 SQLite 数据库进行编辑"
+   ],
+   "use_cases": [
+    "在 Claude Code、Cursor 等 MCP 代理访问 SQLite/PostgreSQL/MySQL 数据库时，对代理写入进行审批、审计与撤销",
+    "日常数据库客户端工作：SQL 编辑、表格内联编辑、SSH 隧道连接、Schema 可视化",
+    "对本地或云端模型运行 Text to SQL 与自然语言查询（Ask Star），并需对生产连接保持只读保护"
+   ]
+  },
+  "sha": "cced176730e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3551164eb38d": {
+  "identity": {
+   "one_liner": "AI 辅助研究工作区，用于播客与创作者线索的发现与资格认定",
+   "review": "Jarvis AI 是一个面向播客与创作者商务线索的 AI 辅助研究工作区，前端 Next.js、后端 FastAPI，通过 PostgreSQL 存储任务、线索、联系人、证据与导出记录，用 Alembic 管理迁移。它依据研究简报筛选候选人、采集公开来源证据并区分已核实与推断信息，可导出 CSV/Excel 报告。研究数据源依赖运营方配置的服务商凭证。",
+   "highlights": [
+    "研究流程覆盖线索发现、资格评估、联系人识别与证据记录，结果持久化于 PostgreSQL（SQLAlchemy 模型 + Alembic 迁移）",
+    "支持从已筛选的存储线索生成 CSV 或 Excel 结构化报告",
+    "区分已验证事实与推断细节，并保存来源 URL 与验证备注，证据随结果一并暴露于 API"
+   ],
+   "use_cases": [
+    "为播客/创作者营销团队按可配置标准筛选并核实商务线索",
+    "需要带来源证据与验证备注的线索调研存档",
+    "将已认定的线索导出为 CSV/Excel 供后续使用"
+   ]
+  },
+  "sha": "3551164eb38d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fdca34decab6": {
+  "identity": {
+   "one_liner": "嵌入 Java 应用的单 jar 零依赖关系数据库，支持 SQL 子集与事务恢复",
+   "review": "zdb 是一个嵌入式关系数据库，打包为 355 kB 的单个 jar，无依赖，可在内存或磁盘上运行。应用通过 JDBC URL 或 zdb 自有 Sessions API 访问，使用以 Apache Derby 行为为参照的 SQL 子集，支持全有或全无事务、崩溃恢复、约束、视图与内置系统表。适合在自身进程内保存小型关系数据的应用，不支持存储过程、触发器、远程访问与用户权限。",
+   "highlights": [
+    "单个 355 kB jar，无外部依赖，随应用类路径直接运行",
+    "提供 JDBC 接口与 Sessions API 两种访问方式，支持预处理语句、批处理、保存点与命名游标",
+    "事务提交的变更写入宿主存储并在应用重启数据库时恢复；不支持存储逻辑与远程访问"
+   ],
+   "use_cases": [
+    "为能生成 SQL 的 agent 提供进程内持久记忆，通过系统表读取 schema 并直接执行查询",
+    "Java 应用在自身进程内保存小型关系数据（如 issue tracker）",
+    "需要内存数据库进行本地开发或测试的场景"
+   ]
+  },
+  "sha": "fdca34decab6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a74bbe7e47be": {
+  "identity": {
+   "one_liner": "基于 React 与 Neon Postgres 的 link-in-bio 个人主页平台",
+   "review": "Shob Link 是一个 link-in-bio 平台，用户可创建 shoblink.me/username 形式的个人主页，包含按钮、主题、YouTube 视频、图库和商品卡等内容块，并内置实时访问分析与基于优惠码的 Pro 订阅机制。前端为 React 19 + TypeScript + Vite，后端为 Vercel Serverless Functions，数据存于 Neon Serverless PostgreSQL，部署目标为 Vercel，本地运行需先在 Neon 执行 db/schema.sql 并配置四个环境变量。",
+   "highlights": [
+    "提供 shoblink.me/username 自定义主页 URL，含 SEO 元数据、robots.txt 与数据库驱动的 sitemap.xml",
+    "实时统计页面浏览、链接点击、CTR、流量来源与设备分布，支持 CSV 导出",
+    "后端采用 scrypt 密码哈希、HMAC-SHA256 签名的 HttpOnly 会话 Cookie，并实现 CSRF 验证、输入净化与限流"
+   ],
+   "use_cases": [
+    "创作者或商家聚合展示链接、视频、图库与商品",
+    "需要查看页面访问与点击数据的链接主页运营",
+    "通过优惠码开通 Pro 订阅以解锁更多链接、主题与内容块的平台用户"
+   ]
+  },
+  "sha": "a74bbe7e47be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ef2fef4806e": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 与 MySQL 的 macOS 原生客户端，读写走事务提交机制",
+   "review": "Loupe 是运行于 macOS 13 及以上（支持 Apple Silicon 和 Intel）的 PostgreSQL 与 MySQL 客户端，通过 Homebrew Cask 安装。其 SQL 修改在事务中执行，需手动 Commit 或回滚；对生产库变更需两次确认。另提供 Loupe MCP，使 Claude Code 等编码代理可在无独立凭据的情况下查询数据库，权限默认关闭。",
+   "highlights": [
+    "提供表浏览（含列画像、可跟随的外键、记录与 JSON 检查器）、SQL 编辑、仪表盘构建与查询计划解读",
+    "写操作在事务中执行，等待 Commit 或 Roll Back；生产库变更前需两次确认",
+    "内置 Loupe MCP，支持按连接设置禁用/只读/读写权限，读写需 Touch ID 或密码验证，并记录 AI 操作日志"
+   ],
+   "use_cases": [
+    "开发者浏览与查询 PostgreSQL 或 MySQL 数据库并谨慎执行写操作",
+    "用纯 SQL 搭建带类型变量与定时刷新的仪表盘",
+    "排查数据库问题：查询计划、模式漂移对比、阻塞链等活动监控"
+   ]
+  },
+  "sha": "7ef2fef4806e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7934d6e51ed8": {
+  "identity": {
+   "one_liner": "基于 Node.js、Express 与 TiDB 的校园管理门户，提供学生与管理员双端功能",
+   "review": "Smart Campus 是一个校园管理 Web 门户：学生端用于查看课表、按科目查询考勤、提交作业、报名活动；管理员端用于创建学生账户、录入考勤、发布作业与公告。前端为响应式 HTML/CSS/JavaScript（含明暗主题），后端为 Express API，数据存于 MySQL 8 或 TiDB Cloud，并包含 CLI 脚本、API 测试与 Vercel 部署配置。",
+   "highlights": [
+    "提供学生与管理员两类角色的完整 API，含认证（bcrypt 密码哈希、HTTP-only Cookie 会话、七天有效期）、作业提交与审核、考勤记录、公告已读标记及活动日志",
+    "支持本地 MySQL 或 TiDB serverless 两种数据库连接，通过 DATABASE_URL 切换，提供 schema.sql、seed.sql、账户创建 CLI 及 API/前端/CLI 测试",
+    "实施密码策略（8–12 位、含大小写字母/数字/特殊字符）与角色校验，账户写入使用数据库事务，重置密码会吊销该学生的全部会话"
+   ],
+   "use_cases": [
+    "学校或培训机构搭建学生考勤、课表与作业提交流程的统一门户",
+    "管理员集中管理学生账户（搜索、编辑、重置密码、录入考勤）并发布活动与公告",
+    "作为 Node.js/Express 连接 MySQL 或 TiDB 的本地开发与 Vercel 部署示例项目"
+   ]
+  },
+  "sha": "7934d6e51ed8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

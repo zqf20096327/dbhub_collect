@@ -4392,5 +4392,224 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "24dcd3db71df": {
+  "identity": {
+   "one_liner": "基于 WASM 组件模型的持久化确定性工作流运行时",
+   "review": "Obelisk 是一个用 Rust 编写的工作流运行时，以单个二进制执行确定性工作流、幂等 Activity 和 Webhook 端点，执行步骤持久化到 SQLite 或 PostgreSQL。工作流依赖执行日志实现可重放，Activity 提供错误/超时/panic 自动重试。适合需要后台任务、周期任务和 AI 辅助代码沙箱审计的开发者。项目处于预发布阶段，CLI、REST API、WIT 与数据库 schema 可能变更；主体采用 AGPL-3.0 许可，wit/ 目录为 MIT。",
+   "highlights": [
+    "通过 WASM 组件模型与 WIT IDL 实现 schema 优先的端到端类型安全绑定",
+    "工作流基于持久化执行日志实现确定性重放，支持子执行与结构化并发",
+    "提供 CLI、REST API 和 Web UI（含执行追踪、事件回放与时序调试器）"
+   ],
+   "use_cases": [
+    "AI 辅助代码的沙箱化与审计",
+    "周期性任务和带重试的后台作业",
+    "批量作业管理与端到端测试自动化"
+   ]
+  },
+  "sha": "24dcd3db71df",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "830f6b129715": {
+  "identity": {
+   "one_liner": "独立的数据库迁移工具，支持 Postgres、MariaDB、MySQL、SQLite 和 LibSQL。",
+   "review": "Geni 是一个用 Rust 编写的独立数据库迁移工具，可与现有 ORM 或代码配合使用，支持 Postgres、MariaDB、MySQL、SQLite 和 LibSQL（含 Turso）。它通过时间戳命名迁移文件、以事务方式执行迁移，并提供 up/down/create/drop/status 等命令，还可输出 schema.sql 供版本控制。安装方式包含 GitHub 二进制、Homebrew、Cargo、Nix、Docker 等；部分数据库导出 schema 需额外安装 mysqldump 等工具。",
+   "highlights": [
+    "支持 Postgres、MariaDB、MySQL、SQLite 和 LibSQL（Turso）五种数据库",
+    "提供 geni new/up/down/create/drop/status 命令，迁移基于时间戳并在事务中执行",
+    "每次迁移后可生成 schema.sql 供版本控制，支持 SSH 隧道连接本地 CLI 用途"
+   ],
+   "use_cases": [
+    "多开发者协作维护数据库迁移而不相互覆盖",
+    "在 CI/CD 流水线中随代码部署运行迁移（提供 GitHub Action）",
+    "通过 SSH 隧道对内网数据库执行迁移"
+   ]
+  },
+  "sha": "830f6b129715",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "453fae7aec68": {
+  "identity": {
+   "one_liner": "PostgreSQL 18 扩展，基于差分数据流实现流表与增量视图维护。",
+   "review": "pg_trickle 是一个面向 PostgreSQL 18 的扩展，提供“流表”——由 SQL 查询定义、随基表变更自动更新的物化结果。它采用增量视图维护（IVM），只计算变更行对查询结果的影响，并支持 AUTO/DIFFERENTIAL/FULL/IMMEDIATE 四种刷新模式，高变更率时自动回退全量重算。面向应用开发者、DBA 与数据分析工程师，通过 pgrx 构建基于 Rust。项目处于 1.0 之前的开发阶段，API 可能变化。",
+   "highlights": [
+    "支持含 GROUP BY、多类 JOIN、窗口函数、CTE、子查询、集合运算等 SQL 特性的流表，并可形成按拓扑序刷新的依赖 DAG",
+    "提供 AUTO、DIFFERENTIAL、FULL、IMMEDIATE 四种刷新模式，变更率超过阈值时自动切换全量重算",
+    "基于语句级 AFTER 触发器捕获变更，无需 wal_level=logical 或复制槽；支持 Citus 分布式表与 PgBouncer 事务池模式"
+   ],
+   "use_cases": [
+    "需要查询结果随基表 INSERT/UPDATE/DELETE 自动更新的分析场景",
+    "由多个流表组成依赖图、需按拓扑序与一致性刷新的数据管道",
+    "在 Citus 分布式表或 Kubernetes/CloudNativePG 环境中部署物化结果维护"
+   ]
+  },
+  "sha": "453fae7aec68",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ddcd2644c74c": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 缓存与只读同步守护进程的 Telegram 命令行客户端，暴露完整 MTProto API。",
+   "review": "telegram-sync-cli 是一个运行在 Bun 上的 TypeScript CLI（基于 mtcute），把 Telegram 消息同步进本地 SQLite 缓存，提供缓存优先的读取、全文搜索（FTS5）、只读 SQL 查询、媒体下载与语音转写，并通过 tg api 直接调用 MTProto 方法。写入类操作由 CLI 完成，守护进程为只读。面向终端用户、脚本和编程代理，支持多账号、代理与只读/白名单护栏模式，MIT 协议。",
+   "highlights": [
+    "提供只读同步守护进程，支持实时同步、重启后补齐与历史回填；大群和频道的历史按需通过 tg chats sync 获取",
+    "输出 JSON 及稳定的错误结构（含 retryable、suggestion、next 翻页命令），并定义 0-6 退出码，用于脚本和代理集成",
+    "支持全文搜索（FTS5，含词形变体 --forms）、read-only SQL（tg sql）、语音/视频笔记本地转写，以及通过 tg api 调用任意 MTProto 方法"
+   ],
+   "use_cases": [
+    "在终端对已缓存的 Telegram 消息做离线检索、SQL 分析和全文搜索",
+    "让命令行编码代理（Claude Code、Codex 等）通过 JSON 输出、固定退出码和只读/聊天白名单护栏安全地读写 Telegram",
+    "通过 Homebrew 二进制、bun/npm 或源码安装，作为多账号 Telegram 管理工具与守护进程长期后台运行"
+   ]
+  },
+  "sha": "ddcd2644c74c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff84653979e4": {
+  "identity": {
+   "one_liner": "Sqids 的 PLpgSQL 移植，在 PostgreSQL 内从数字生成短唯一 ID",
+   "review": "该库以 SQL 脚本（src/install.sql）安装，在数据库内提供 sqids.encode/decode 等函数，把一个或多个非负整数编码为短 ID 并可解码回数字。支持自定义字母表、最小长度、屏蔽词列表；encodeImmutable 不读屏蔽词表，可用于生成列；prepare 可预编译参数以降低单次编码耗时。安装脚本会 DROP SCHEMA sqids，属于破坏性操作。适用于需要在 SQL 层生成短 ID 的 Postgres 项目。",
+   "highlights": [
+    "支持将非负整数数组编码为 URL 安全短 ID，并可解码回数字数组",
+    "提供 encodeImmutable 用于生成列，prepare 一次性预编译字母表与屏蔽词以复用",
+    "内置屏蔽词表存储于数据库表中，通过触发器在语句级重新编译"
+   ],
+   "use_cases": [
+    "为公开 URL 生成短 ID（如链接缩短）",
+    "在生成列中为表行自动生成外部 ID",
+    "内部系统的 ID 生成（如事件追踪）"
+   ]
+  },
+  "sha": "ff84653979e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c5dadc9e75b": {
+  "identity": {
+   "one_liner": "用于 Prisma 与 PostgreSQL 的 Vitest 测试环境，通过事务回滚实现测试隔离",
+   "review": "该项目是一个 Vitest 测试环境，面向使用 Prisma 和 PostgreSQL 的 Node.js 项目做集成测试。其机制是测试开始前迁移并填充一次数据库，每个测试运行在独立事务中并在结束后自动回滚，从而避免每个测试重复填充数据。使用时需以 DATABASE_URL 指向测试数据库，并在 setup 文件中 mock 应用的 Prisma 客户端。要求 Node.js 22+、Vitest 4.1+、Prisma 7.x，且不支持 vmThreads 池，数据库测试需限制并发。",
+   "highlights": [
+    "数据库只迁移和填充一次，每个测试在独立事务中运行并在结束后回滚",
+    "事务覆盖 beforeEach、测试主体和 afterEach，应用层事务仍可正常工作",
+    "支持自定义 Prisma 客户端工厂（含 Prisma 扩展），可通过 hooks 在任意 Vitest 环境中注册回滚钩子"
+   ],
+   "use_cases": [
+    "为使用 Prisma + PostgreSQL 的 Node.js 后端编写快速数据库集成测试",
+    "测试需要真实数据库且要求测试间数据隔离、互不依赖的场景",
+    "使用 Testcontainers、docker-compose 或云端 PostgreSQL 实例作为测试数据库的 CI 流程"
+   ]
+  },
+  "sha": "2c5dadc9e75b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c560a6fad2a7": {
+  "identity": {
+   "one_liner": "基于 SQLite 与 Rust 的只读 Git 网页浏览服务",
+   "review": "GitView 用 view-index 将本地仓库历史同步进 SQLite，再由 view-webui 以服务端渲染 HTML 提供浏览，无需 JavaScript，部署仅需两个二进制加一个数据库文件。适用于自托管展示 Git 仓库历史与文件。注意日志与 diff 仅支持 first-parent，无认证与搜索等功能，且 view-query 与 view-webui 仍在开发中。",
+   "highlights": [
+    "提供 tree、blob、log、commit、diff、branch、tag 等视图，支持语法高亮、Markdown 预览、raw 文件与 patch 下载",
+    "changes 表存储 last_commit_id 指针，路径日志查询按指针索引查找，不读取 Git 对象，README 基准中对部分路径相对 git log 有数千倍提速数据",
+    "仅索引 refs/heads/* 与 refs/tags/*，仓库命名为扁平结构且上限 32 个 Unicode 码点"
+   ],
+   "use_cases": [
+    "自托管只读 Git 仓库浏览站点",
+    "需快速查询文件路径历史（如大型仓库路径日志检索）的场景",
+    "通过 post-receive 钩子或定时器触发同步的推送后索引更新流程"
+   ]
+  },
+  "sha": "c560a6fad2a7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e2a8d4dae5e": {
+  "identity": {
+   "one_liner": "基于 Flask 与 SQLite 的个人收支记账 Web 应用",
+   "review": "Smart Expense Tracker 是一个使用 Python Flask、SQLite、HTML、CSS 和 JavaScript 构建的 Web 应用，用于记录每日收入与支出、设置月度预算并通过仪表盘查看储蓄情况。README 仅两行，未提供安装步骤、使用说明与截图，部署前需自行查看代码结构确认运行方式。",
+   "highlights": [
+    "支持记录每日收入与支出",
+    "支持设置月度预算并监控储蓄情况",
+    "提供交互式仪表盘展示收支数据"
+   ],
+   "use_cases": [
+    "个人日常收支记录与预算管理",
+    "作为 Flask + SQLite 的 Web 应用学习参考项目"
+   ]
+  },
+  "sha": "3e2a8d4dae5e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b86e0699f01": {
+  "identity": {
+   "one_liner": "自托管微信聊天记录备份、全文检索、年度报告与导出归档工具",
+   "review": "Amicite · 兰言用于将微信聊天记录备份到本地电脑或 NAS，支持单聊、群聊、企业微信和公众号的查看与全文检索，含图片、视频、语音（内置 SILK 解码）等多媒体整理与播放。通过内置微信协议网关在同一局域网页面扫码增量备份，数据保存在本地，可为账号设置访问密码。镜像托管于 GHCR，支持 Docker Compose、飞牛 fnOS FPK 等部署方式。",
+   "highlights": [
+    "支持单聊、群聊、企业微信与公众号记录的全文检索，可按联系人、星标、日期筛选",
+    "内置微信协议网关与 SILK 语音解码，扫码后可增量备份或将记录传回手机",
+    "可导出为 HTML/TXT/CSV/JSON 或 .tar.gz 包，支持导入原「微备份」.xb 目录（复制或原地引用）"
+   ],
+   "use_cases": [
+    "在个人电脑或 NAS 上本地保存微信文字、语音、图片、视频和文件",
+    "迁移原有「微备份（WeBackup）」数据目录并统一管理",
+    "生成每日消息量、Top 联系人、连续聊天天数等年度统计报告"
+   ]
+  },
+  "sha": "6b86e0699f01",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a9d6134f79b": {
+  "identity": {
+   "one_liner": "自托管的 AI 求职工作区，整合职位追踪、公司调研、简历与邮件生成。",
+   "review": "Naruvi 是一个自托管的求职管理工作区，用于保存职位、核对匹配度、生成简历和求职信、追踪申请进度并管理邮件往来。数据存于用户自己的 PostgreSQL 与资产存储，凭据以 AES-256-GCM 加密。生成内容基于用户核验过的事实，每次草稿需人工审阅。面向希望自主掌控求职流程与数据的个人求职者，默认配置面向可信本地环境。",
+   "highlights": [
+    "提供申请看板、进度追踪、匹配度核对、公司调研（含来源）、简历与求职信定制、邮件匹配与回复草拟功能",
+    "支持 Anthropic、OpenAI 兼容端点（含本地 Ollama）、IMAP/SMTP 与 Google/Microsoft OAuth 邮箱、ntfy 通知、REST API、MCP 服务器和浏览器扩展",
+    "提供引导式安装脚本（本地/托管/反代三种模式），依赖 Next.js、PostgreSQL + pgvector 与 pg-boss，以 Docker 运行"
+   ],
+   "use_cases": [
+    "集中管理多个职位申请的阶段、面试、offer 与往来邮件",
+    "基于已核验的个人经历生成针对特定职位的简历、求职信和申请邮件",
+    "通过浏览器扩展一键保存 LinkedIn 等需登录页面上的职位与联系人"
+   ]
+  },
+  "sha": "5a9d6134f79b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

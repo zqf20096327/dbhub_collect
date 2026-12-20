@@ -3405,5 +3405,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "beaf7208b608": {
+  "identity": {
+   "one_liner": "面向 macOS/iOS/Linux 的原生多数据库客户端，采用各平台原生框架开发",
+   "review": "TablePro 是一款免费开源（AGPL-3.0）的多数据库客户端，为 macOS、iPhone/iPad 和 Linux 提供原生应用，支持浏览数据、编写查询和编辑行。Apple 端用 Swift 与原生框架，Linux 端用 Rust、GTK 4 与 libadwaita，Windows 版尚在开发。高级功能（如 Pro 版）在 Mac/Linux 上需付费许可，一个许可覆盖最多 3 台电脑。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、MongoDB、SQL Server、ClickHouse 等多种 SQL/NoSQL 数据库，各平台支持列表不同",
+    "提供查询编辑器、数据浏览、行编辑，支持 SSH 隧道与 SSL/TLS 连接、保存的查询和历史记录",
+    "Mac 与 Linux 端提供自动补全、多光标、Vim 模式，并可接入自有 AI 提供商或 Ollama，内置 MCP 服务器；iOS 端支持 iCloud 同步连接与保存的查询"
+   ],
+   "use_cases": [
+    "需要在 macOS 或 Linux 上以原生桌面应用连接多种数据库进行查询和数据编辑",
+    "在 iPhone/iPad 上浏览和编辑数据库数据，并通过 iCloud 同步连接配置",
+    "需要通过 SSH 隧道或 SSL/TLS 安全连接数据库的场景"
+   ]
+  },
+  "sha": "beaf7208b608",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49459842f15c": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源错误捕获器，兼容 Airbrake/Sentry 上报端点。",
+   "review": "Airbroke 是一个开源错误捕获服务，用于接收和查看应用错误报告，面向需要自建错误监控的开发团队。它提供与 Airbrake/Sentry 兼容的 HTTP 上报端点，基于 PostgreSQL 存储，前端为 Next.js/React 应用，支持 Docker、Helm、Vercel 等多种部署方式，运行时需配置 DATABASE_URL，官方注明项目仍在活跃开发中。",
+   "highlights": [
+    "提供 Airbrake/Sentry 兼容的 HTTP 数据收集端点，解析与事务在请求内同步完成，不依赖队列系统",
+    "支持生成复现 HTTP 异常的 cURL 命令、重放 HTTP 异常、发生次数图表与书签管理",
+    "提供 MCP API 用于 LLM/agent 集成，并支持多个 OAuth 提供商的用户认证"
+   ],
+   "use_cases": [
+    "需要自托管错误收集服务并使用现有 Airbrake 或 Sentry 兼容客户端上报的团队",
+    "基于 Kubernetes（Helm chart 含可选 pgBouncer）或 Docker Compose 部署监控基础设施的场景",
+    "部署到 Vercel、Render、Railway、Netlify、Heroku 等支持 Node.js 的托管平台"
+   ]
+  },
+  "sha": "49459842f15c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dd26f16dd2d": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 SQL 解析器，含格式化、lint、安全扫描与 LSP/MCP。",
+   "review": "GoSQLX 是面向 Go 开发者的 SQL 解析 SDK，读取 SQL 文本后生成 AST，供格式化、lint、SQL 注入扫描、方言转换等工具消费。支持 PostgreSQL、MySQL、SQLite 等 8 种方言，提供 CLI、VS Code 扩展、GitHub Action 与 MCP 服务器多种使用形态。v1.19.0 需 Go 1.27+，SQL-99 覆盖约 80–85%（估算值）；BigQuery、Redshift 使用 generic 关键字集。",
+   "highlights": [
+    "提供零拷贝分词器、递归下降解析器和完整 AST 生成，解析管线无竞态（CI 经 race detector 检测）",
+    "支持 8 种方言的专用语法，并提供 validate、format、lint（30 条规则）、security_scan、highlight 等 CLI 子命令",
+    "提供 LSP、MCP 服务器（7 个工具）、VS Code 扩展、GitHub Action、Python 绑定与 WASM playground"
+   ],
+   "use_cases": [
+    "在 Go 程序中解析 SQL 并基于 AST 做元数据提取、查询改写或格式化",
+    "在 CI 中通过 GitHub Action 校验、lint 仓库内的 SQL 文件",
+    "在编辑器或 AI 客户端中通过 LSP / MCP 对 SQL 进行分析与安全扫描"
+   ]
+  },
+  "sha": "2dd26f16dd2d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "213c760119c1": {
+  "identity": {
+   "one_liner": "乌兹别克斯坦行政区划数据库，提供区县级地名多格式多文字数据",
+   "review": "该项目整理乌兹别克斯坦的州、市/区、城镇等行政区划数据，包含拉丁、西里尔及俄文写法，以 JSON、SQL、XML、CSV 格式分发，并提供 MySQL 5.6+ 与 SQL Server 2017+ 的备份文件。数据按 SOATO 分类器同步更新。适用于需要乌兹别克斯坦地名数据的开发者与系统集成者。注意更新版本中部分 ID 被移除或 district_id 变更，引用前需检查外键；Quarters 数据已弃用。",
+   "highlights": [
+    "数据覆盖 14 个州、209 个市/地区、2645 个城镇/区，含拉丁、西里尔与俄文版本",
+    "提供 JSON、SQL、XML、CSV 格式文件及 MySQL（≥5.6）、SQL Server（≥2017）数据库备份",
+    "按 SOATO 行政区划分类器同步更新，含变更日志记录增删改详情"
+   ],
+   "use_cases": [
+    "为面向乌兹别克斯坦用户的应用填充地区/区县下拉选择数据",
+    "需要导入行政区划表到 MySQL 或 SQL Server 的数据集成工作",
+    "需要地名多文字写法（拉丁/西里尔/俄文）的本地化项目"
+   ]
+  },
+  "sha": "213c760119c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3535e6293001": {
+  "identity": {
+   "one_liner": "可扩展的类 SQL 脚本语言，用于集成节点间的数据交换与流式处理",
+   "review": "DaJet Script 是一种类 SQL 的可扩展脚本语言，用于在集成节点（SQLite/PostgreSQL/MS SQL Server 数据库、1C:企业版 8、RabbitMQ、Kafka、Web API 服务）之间组织数据交换。脚本命令被运行时组合为数据处理流水线，支持条件与并行执行及脚本互调。可用 C# 开发命令处理器扩展，支持 Windows 服务或 Linux 守护进程部署。注意：该版本已冻结开发，新版移至 DaJet Metadata 等独立仓库。",
+   "highlights": [
+    "脚本命令由运行时组合为数据处理与交换流水线，支持条件执行、并行执行和调用其他脚本",
+    "支持通过 C# 编写的命令处理器扩展语言，用户命令可与内置命令同等使用",
+    "提供 SQL 转译器（面向 MS SQL Server 和 PostgreSQL）、1C:企业版 8 元数据提供程序及 ADO.NET 数据提供程序等组件"
+   ],
+   "use_cases": [
+    "在数据库、消息队列（RabbitMQ/Kafka）和 Web API 服务之间编排数据交换流水线",
+    "以脚本方式读写 1C:企业版 8 数据库及主流关系数据库",
+    "将脚本托管为 Windows 服务或 systemd 守护进程定期执行，或通过 HTTP 服务器对外暴露为 Web API"
+   ]
+  },
+  "sha": "3535e6293001",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bb2c449cfcc": {
+  "identity": {
+   "one_liner": "演示工具调用循环的 Python 应用：规划、执行工具、SQLite 持久化结果",
+   "review": "Loop Agent 是一个用于理解工具调用代理循环（选择动作—执行—读取结果—决策）的本地 Python 学习项目。默认 Demo 模式使用固定规则，无需 API key；Live 模式可接入 OpenAI 兼容模型。内置计算、记忆保存、召回、时间四个工具，结果存于本地 SQLite，Web 界面展示可展开的执行步骤。限制：仅绑定 localhost、无登录与多用户支持、记忆写入与运行记录分开提交。",
+   "highlights": [
+    "提供计算、保存事实、召回事实、读取时间四类工具，结果持久化到本地 SQLite，重启后可召回",
+    "实现多项预算与校验机制：规划器默认 6 次调用上限、12 次工具调用预算、参数 8 KiB 截断、超 16 KiB 工具结果以 SHA-256 指纹替代",
+    "对每次运行执行八项确定性完整性检查，失败运行仍可查看并导出持久化追踪记录"
+   ],
+   "use_cases": [
+    "本地学习工具调用代理的循环机制与执行记录结构",
+    "演示重启后从 SQLite 召回已保存结果的持久化流程",
+    "观察失败场景（如除零错误、格式异常负载）下的错误追踪与处理"
+   ]
+  },
+  "sha": "7bb2c449cfcc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8228b223fe5a": {
+  "identity": {
+   "one_liner": "基于浏览器端静态站点的计算机科学与系统工程交互式学习平台",
+   "review": "In-Depth 是一个开源的计算机科学与系统工程交互式教程平台，托管于静态站点，无需注册或后端即可运行。包含系统设计、数据结构与算法、SQL 与数据库内部原理、命令行四门课程，共 741 个主题、78 个从零构建指南与 56 个挑战。平台内嵌浏览器原生运行时（Node.js/C++20 WASM、SQLite 3、PostgreSQL 18 PGlite 及浏览器 Linux 环境），代码与工具采用 MIT 许可，教学文本与图示采用 CC BY 4.0 许可。",
+   "highlights": [
+    "提供四门课程共 741 个主题、78 个引导式构建和 56 个挑战，全部静态运行于客户端，无需注册或后端",
+    "内嵌多种浏览器原生运行时：Node.js/JS 与 C++20 WASM（@innovatorved/code-lab）、SQLite 3、PostgreSQL 18（PGlite）及浏览器 Linux 环境",
+    "内容涵盖 B+Tree 与 MVCC 内部原理、共识与存储引擎等主题，配备交互式可视化器、模拟器和间隔重复学习中心"
+   ],
+   "use_cases": [
+    "自学系统设计、算法、数据库内部原理或命令行，希望直接在浏览器中获得可动手实践的交互式教程",
+    "需要运行 SQLite、PostgreSQL 18（PGlite）或浏览器 Linux 环境进行实验，而不安装本地软件或搭建后端",
+    "需要间隔重复学习工具、前置知识路线图或事故处理类挑战题辅助结构化学习"
+   ]
+  },
+  "sha": "8228b223fe5a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e3ebf982425": {
+  "identity": {
+   "one_liner": "基于 whatsmeow 与 tview 的终端 WhatsApp 客户端，作为关联设备收发消息",
+   "review": "WhatsCLI 是一个用 Go 编写的键盘驱动终端 WhatsApp 客户端，通过 QR 扫码以 WhatsApp Web 相同的关联设备方式登录，由 whatsmeow 处理多设备协议，tview 绘制界面，SQLite（WAL）本地持久化聊天与消息。提供文字与多媒体收发、群组管理、搜索与历史回看。项目为 normen/whatscli 的独立 fork。限制包括：无脚本或 bot API，数据与会话在磁盘上未加密，依赖 whatsmeow 更新应对协议变更，Windows 构建未经实机清单测试。",
+   "highlights": [
+    "作为关联设备连接 WhatsApp（QR 登录、指数退避自动重连），支持收发文本、图片、视频、音频、文档及表情回应，可在终端内展示图片",
+    "支持群组管理（创建、重命名、成员增删与角色调整）、消息搜索、本地 200 条历史加载及 /backlog 从手机拉取更早消息",
+    "使用 SQLite（WAL 模式）持久化聊天与消息，提供 INI 配置文件自定义颜色、按键绑定、下载路径等"
+   ],
+   "use_cases": [
+    "开发者和习惯键盘操作的用户在终端中收发 WhatsApp 消息，无需浏览器或桌面客户端",
+    "在 SSH 或服务器环境中查看和回复 WhatsApp 聊天、管理群组与检索历史消息",
+    "需要本地 SQLite 持久化保存聊天记录并支持离线浏览历史消息的场景"
+   ]
+  },
+  "sha": "4e3ebf982425",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d6e31f9cb92": {
+  "identity": {
+   "one_liner": "浏览器端原生关系型数据库引擎，C 编译为 Wasm，核心约 19KB gzip。",
+   "review": "WebDB 是一个面向浏览器的关系型数据库引擎，用 C 编写并编译为 WASM，核心约 19KB gzip。查询由 TypeScript 查询构建器编译为二进制字节码，由 Wasm 引擎执行；存储支持 OPFS、IndexedDB、内存及 Node 文件系统适配器。目前处于早期原型阶段，V1 引擎以 C 风格 TS/JS 实现并通过自动化测试验证。通过 npm 安装 @ahmadmoussawi/webdb 使用，主要面向浏览器端离线应用，Node.js 20+ 仅用于测试、SSR 与 CLI 检查。",
+   "highlights": [
+    "支持 SQL 关系查询：过滤、索引、聚合、多列排序与 JOIN",
+    "提供响应式 liveQuery 子路径导出（<1KB），自动跟踪 JOIN 与子查询涉及的表并跨标签页推送更新",
+    "存储层可插拔：提供 OPFS、IndexedDB、Memory、NodeFs 适配器及 HTTP Range 请求读取"
+   ],
+   "use_cases": [
+    "离线优先的 Web 应用需要关系查询与持久化存储",
+    "需要跨标签页数据同步与响应式 UI 更新的前端项目",
+    "Node.js 20+ 环境下的 SSR、构建期 .db 快照生成与 CLI 文件检查"
+   ]
+  },
+  "sha": "9d6e31f9cb92",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f79d21cc1464": {
+  "identity": {
+   "one_liner": "自托管电动汽车充电追踪面板，经车辆API自动采集数据，Flask+SQLite本地运行",
+   "review": "这是一个面向电动汽车车主的自托管充电数据追踪器，用 Flask + SQLite 在本地（笔记本、NAS 或树莓派）运行，通过车辆 API 连接 15 个品牌（Kia、Hyundai、Tesla、VW 集团、Renault、Polestar 等）。记录成本、kWh、CO2、动能回收与充电损耗，含 ENTSO-E 电网碳强度、PDF 报告、维护日志、电池健康自评证书与浏览器内 OBD/ELM327 单体电压读取，支持多车与 6 种语言。README 声明代码主要由 AI 生成并经人工审阅，按“原样”提供无担保；厂商 API 可能变动，远程控制功能默认关闭，需逐车启用。",
+   "highlights": [
+    "通过车辆 API 连接 15 个品牌，自动填写电量、里程、充电状态；支持多车/车队，每车独立凭据与 API 配额（如 Kia/Hyundai 每日 200 次）",
+    "内置 AC/DC/PV 分账、ENTSO-E 每小时 CO2 强度、THG/GHG 配额卡片、CSV/XLSX 导出导入（含预览与撤销）及任意周期 PDF 报告",
+    "浏览器内 OBD/ELM327 读取电芯电压与电池状态，生成自评电池健康证书 PDF；界面适配手机并可安装为应用，提供演示数据脚本 tools/seed_demo.py"
+   ],
+   "use_cases": [
+    "想在本地长期（不限厂商 30-90 天窗口）保存充电、成本、CO2 历史的车主",
+    "需在一份安装中管理多辆电动车并按车区分 API 凭据与配额的车队/家庭",
+    "家用光伏（PV）充电者需按 AC/DC/PV 分别计价并追踪电网碳强度，或需 OBD 读取电芯数据做自评电池健康记录"
+   ]
+  },
+  "sha": "f79d21cc1464",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7ae353e6ca0": {
+  "identity": {
+   "one_liner": "基于SQLite的本地内容寻址归档工具，按SHA-256存储字节并保留观测历史",
+   "review": "farchive 是一个 Python 本地归档工具，按 SHA-256 摘要存储字节，为每个 locator 保留连续状态段形式的观测历史，支持时间点查询与回溯读取。数据存于单个 SQLite 文件（要求 SQLite 3.25.0+），可用 SQL 直接查询，物理层通过 zstd 字典压缩、locator 内增量编码与可选的内容定义分块去重来压缩存储。安装为 pip install farchive，需 Python 3.11+；写入采用 DELETE 日志模式，每次提交即落盘，不适合并发写入场景。",
+   "highlights": [
+    "按 SHA-256 内容寻址存储，相同字节去重保存一份；locator 的历史以连续状态段保留，内容回退不合并记录",
+    "提供 observe/read/compare_current/history 等 API 与 CLI，支持 latest、as-of、history、freshness 查询",
+    "压缩策略包含按 storage_class 训练的 zstd 字典、locator 内增量编码，及可选的 FastCDC 内容定义分块"
+   ],
+   "use_cases": [
+    "网页抓取时归档页面，用 has(max_age_hours) 做新鲜度检查、检测页面回退与变更",
+    "归档 REST/SOAP API 响应，并通过时间点查询重建某一时刻所知的状态",
+    "法律/法规文本等结构相似文档的语料库管理与版本追踪"
+   ]
+  },
+  "sha": "e7ae353e6ca0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b973a80b798f": {
+  "identity": {
+   "one_liner": "本地运行的 TypeScript/JavaScript 静态分析器，检测性能、安全与可靠性问题",
+   "review": "Loadwise 是一个在本地运行的静态分析 CLI，扫描 TypeScript/JavaScript 项目，检测 N+1 查询、数据库连接池泄漏、不安全迁移、未处理的异步错误、污点追踪类安全问题及 unsafe `any`，并支持预览式自动修复。它无需配置文件或 API key，扫描默认不上传代码。要求 Node.js 22.24.0 以上，处于 1.0 之前的版本阶段，规则 ID、CLI 参数与 JSON 报告结构可能在次要版本中变更。",
+   "highlights": [
+    "支持检测 N+1 查询、连接池泄漏、不安全迁移、未处理异步错误、污点追踪的安全问题（SQLi、SSRF、XSS、弱加密）与 unsafe `any`",
+    "提供 `fix` 命令预览自动修复，可按规则与 ID 过滤，并通过 `--dry-run` 查看差异",
+    "以 CLI、编辑器 language server、MCP server 和 GitHub Action 四种方式运行；`--uncommitted` 可仅扫描本地修改的行"
+   ],
+   "use_cases": [
+    "在本地或 CI 中扫描 TypeScript/JavaScript 项目的性能与可靠性问题，如循环中的数据库查询",
+    "在提交前检查未提交代码行的安全问题（SQLi、SSRF、XSS、弱加密）",
+    "通过编辑器 language server 或 MCP server 在开发过程中获取检查结果与修复预览"
+   ]
+  },
+  "sha": "b973a80b798f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a28dc86f9b44": {
+  "identity": {
+   "one_liner": "基于 Node.js、Express 和 SQLite 的相机租赁管理后端系统",
+   "review": "LensLab Studio 是一个相机租赁管理系统后端，提供 RESTful API 管理相机、摄影师和租赁记录三类数据。数据库使用 SQLite，通过外键关联摄影师与相机的租赁交易，并以 SQL JOIN 查询返回关联信息；请求验证与测试通过 Postman 完成。项目由五人团队按模块分工开发，README 未提供前端界面，交互通过 API 客户端进行。",
+   "highlights": [
+    "提供 /api/cameras、/api/photographers、/api/rentals 三组 REST API，支持 GET/POST/PUT/DELETE 操作",
+    "SQLite 数据库包含 Cameras、Photographers、Rentals 三张表，通过外键关联并使用 SQL JOIN 查询",
+    "支持查询参数搜索相机、自动生成相机编码、验证摄影师邮箱重复及租赁日期"
+   ],
+   "use_cases": [
+    "学习 Node.js/Express/SQLite 后端与 REST API 开发的课程实践",
+    "需要以 API 方式管理相机设备、摄影师及租赁记录的场景",
+    "使用 Postman 进行 API 测试与调试的练习项目"
+   ]
+  },
+  "sha": "a28dc86f9b44",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cdca33ce6f7e": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri 2 的离线优先非破坏性非线性视频编辑器",
+   "review": "Callisto Video Studio 是一个桌面与网页版非线性视频编辑器（NLE），核心时间线计算、渲染图编译、音频混音与 .cvsproj 序列化在 Rust 多 crate 工作区中执行，前端为 React 18 + TypeScript，状态持久化使用 SQLite WAL。支持多轨时间线、VFX 遮罩、色度键、调色轮与本地 AI 工具，另提供 GitHub Pages 上的浏览器运行版本。README 所载版本为 v1.0.0-beta.1，安装需 Node.js、Rust、WebView2 与 FFmpeg。",
+   "highlights": [
+    "多轨时间线引擎：18 种可撤销 TimelineCommand 操作，支持波纹插入/删除、滑切、修剪、磁吸对齐，时间线位置使用 i64 帧与有理数 FrameRate 计算",
+    "导出支持 NVENC/QSV/AMF 硬件编码并自动回退 CPU，输出 MP4/MOV/WAV；包含 3-way 调色轮、Waveform/Histogram/Vectorscope 示波器、.cube 3D LUT 与 Chroma Key（含溢色抑制）",
+    "AI 工具模块区分完全离线的 LocalAiProvider 与需用户同意的 RemoteAiProvider，提供自动字幕（.srt/.vtt 导入导出）、静音移除、场景切分、背景移除与 TTS"
+   ],
+   "use_cases": [
+    "需要在本地离线环境进行多轨视频剪辑、调色与特效合成的桌面工作流",
+    "依赖自动字幕生成、翻译、静音移除等 AI 功能且需数据不出本机的剪辑场景",
+    "需通过浏览器访问编辑器进行轻量试用的场景（GitHub Pages Web 版）"
+   ]
+  },
+  "sha": "cdca33ce6f7e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84c848b7a251": {
+  "identity": {
+   "one_liner": "面向 Payload CMS 3 与 Next.js 的自托管 A/B 测试插件",
+   "review": "该插件将 Payload CMS 页面中的现有块转换为 A/B 实验变体，编辑者在 Payload Admin 内完成变体编辑、流量分配与结果查看，转化数据写入自有的 PostgreSQL 或 MongoDB 数据库，无需第三方分析服务。运行要求 Node.js 22+、React 19 及启用草稿的 TypeScript Payload 3 项目；测量需接入同意管理，MongoDB 需副本集，安装器不执行数据库迁移。",
+   "highlights": [
+    "支持块级实验与通过 pageExperiments 模块实现的全页实验两种模式，实验可在多个页面复用",
+    "在 Payload Admin 中提供变体并排预览、按变体/页面/位置的曝光与转化报告、暂停恢复与胜出者发布",
+    "提供可选的 scheduling 与 advancedStatistics 模块（含样本量计算、序贯区间、按设备/活动/语言的细分），并支持 GA4/PostHog 服务器端事件转发"
+   ],
+   "use_cases": [
+    "测试多个页面共享的按钮文案或行动号召并跟踪点击转化",
+    "在原 URL 下对比不同布局或完整落地页",
+    "在自有数据库中记录转化而不依赖外部分析服务"
+   ]
+  },
+  "sha": "84c848b7a251",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

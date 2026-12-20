@@ -3435,5 +3435,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1bd90644545a": {
+  "identity": {
+   "one_liner": "CLIProxyAPI 用量追踪器，SQLite 持久化并内置独立仪表盘。",
+   "review": "CPA Usage Keeper 用于为 CLIProxyAPI（CPA，v8.0.12+，需开启 usage-statistics-enabled）记录和展示用量历史。它将数据持久化到 SQLite 并提供概览、实时诊断、请求详情与配额历史等页面，支持按模型/API Key/服务商分析用量与预估成本。可独立部署，也可作为插件嵌入 CPAMC；登录保护默认开启，需配置 LOGIN_PASSWORD。提供 Docker Compose、Docker、Homebrew 及多平台二进制部署。",
+   "highlights": [
+    "将 CPA 用量数据持久化到 SQLite，并支持定时备份",
+    "提供总览、实时诊断、请求详情（成功率、TTFT、总延迟）与配额历史视图",
+    "支持按模型、API Key 和服务商分析用量、缓存与预估成本，并可按单个 API Key 提供只读视图"
+   ],
+   "use_cases": [
+    "已部署 CLIProxyAPI 且希望持久保存用量历史、查询请求明细的团队",
+    "需要监控凭据配额余量并查看 Codex 配额历史的运维场景",
+    "需要为特定 CPA API Key 提供受限只读用量页面的多用户环境"
+   ]
+  },
+  "sha": "1bd90644545a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f2754b93ebf": {
+  "identity": {
+   "one_liner": "个人 GitHub 主页 README，展示开发者项目集与技能栈",
+   "review": "这是 Syed Ahmer Shah 的个人主页 README 仓库，用于介绍其背景并列出 25 个自行构建的项目。每个项目条目包含名称、一句话说明、技术栈及案例文章、源码、视频链接。内容覆盖 webhook 归档、Kubernetes 工具、Python/Java 后端、Qt 桌面应用、Django/Laravel/Flask Web 平台等。仓库仅用于个人展示，不包含可安装运行的软件本体。",
+   "highlights": [
+    "列出 25 个项目条目，每条含技术栈、案例研究、文章与视频链接",
+    "项目覆盖 NestJS、Django、Flask、Laravel、Quarkus、Rust、Qt/KDE 等多种技术栈",
+    "包含 Portfolio、简历 PDF、LinkedIn、LeetCode 统计等外部链接"
+   ],
+   "use_cases": [
+    "了解该开发者的项目经历与技术方向",
+    "作为 GitHub 个人主页展示",
+    "按项目条目中的链接查阅案例文章与源码"
+   ]
+  },
+  "sha": "5f2754b93ebf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aab49e83e318": {
+  "identity": {
+   "one_liner": "收录 PHP 标准发行版及约 110 个扩展的函数、常量、类、接口参考数据库",
+   "review": "该项目提供一个独立运行的参考数据库，收录 PHP 标准发行版及约 110 个扩展中的全部函数、常量、类与接口信息，通过 Packagist 以 5.x 与 6.x 等多个稳定版本分支发布，各版本对 PHP 运行环境有明确的最低版本要求，并与 php-compatinfo 项目配合使用。文档托管于网站，由仓库 docs 目录生成。",
+   "highlights": [
+    "收录 PHP 标准发行版与约 110 个扩展的函数、常量、类、接口条目",
+    "作为独立数据库发布，通过 Packagist 提供多个稳定版本分支（5.14.x、6.31.x–6.35.x 等）",
+    "提供各版本与 PHP 运行环境及 CompatInfo 版本的兼容性对照表"
+   ],
+   "use_cases": [
+    "为 php-compatinfo 项目提供元素引用数据来源",
+    "需要按 PHP 版本查询函数、类、常量、接口定义信息的场景",
+    "构建涉及 PHP 标准发行版及常见扩展元素信息的工具链"
+   ]
+  },
+  "sha": "aab49e83e318",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c32f58ed8516": {
+  "identity": {
+   "one_liner": "本地优先的屏幕时间追踪器，事件驱动记录前台应用到 SQLite",
+   "review": "Toki 是一个开源屏幕时间追踪器，运行于 Windows 10/11 和 Linux（Hyprland）。常驻收集器以事件驱动方式按秒记录前台应用，浏览器场景下从窗口标题和历史数据库比对出域名，写入本地未加密 SQLite 数据库；守护进程无网络代码，GUI 按需启动并只读数据库。窗口标题保留六个月后折叠为每日汇总并删除。需自建：Windows 需 Rust/VS Build Tools/Bun，Linux 依赖 WebKitGTK。",
+   "highlights": [
+    "事件驱动记录前台应用时长（秒级分辨率），浏览器仅存储域名，不存完整 URL",
+    "常驻守护进程与 GUI 分离，GUI 只读 SQLite 数据库，浏览器历史以只读方式原地访问",
+    "基于心跳机制在睡眠、锁屏、崩溃后恢复数据，窗口标题六个月后折叠删除；提供 doctor 健康检查命令"
+   ],
+   "use_cases": [
+    "在无云服务、无账号的本地环境下统计每日应用与网站使用时长",
+    "在 Hyprland（Wayland）或 Windows 上量化记录工作与娱乐时间分布",
+    "只做被动记录、不需要应用限制或提醒功能的屏幕时间追踪场景"
+   ]
+  },
+  "sha": "c32f58ed8516",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4ba3ce2c27a5": {
+  "identity": {
+   "one_liner": "基于 Telegram 与 WeChat 远程控制 Meta Muse AI 助手的自托管桥接网关",
+   "review": "该项目在 Telegram 与 WeChat 之间桥接 Meta Muse AI（Gadget SDK），让用户通过聊天控制 Muse 智能体。支持两种部署模式：Mode 1 在 Muse VM 内运行，Mode 2 在 VPS 上以 stdlib-only Python 守护进程运行，消息到达时唤醒 VM、空闲时休眠。持久化依赖 SQLite WAL 台账（Schema v4），要求 Python 3.10+，MIT 许可。WeChat 通道需额外安装 venv 依赖。",
+   "highlights": [
+    "支持 Telegram 多账号长轮询（无 webhook、无公网监听端口）与 WeChat iLink 无头登录（QR/PIN 自动刷新）",
+    "通过共享 SQLite WAL 台账与跨进程 wake/sleep 租约实现按需唤醒 VM、空闲自动休眠，含崩溃重启恢复与 30 天 TTL 数据保留",
+    "提供原生审批卡片（基于 SQLite CAS 原子操作）及 /screen 截图与 /watch 单会话云端浏览器预览命令"
+   ],
+   "use_cases": [
+    "在 Telegram/WeChat 上远程管理 Muse AI 任务，且云 VM 闲置时自动缩容至零以避免持续运行成本",
+    "单台 VPS 同时托管多个 Muse 账号的 Telegram + WeChat 双通道机器人网关",
+    "通过审批卡片远程确认敏感操作，或用 /screen、/watch 查看云端 VM 浏览器画面"
+   ]
+  },
+  "sha": "4ba3ce2c27a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0345e442c4a3": {
+  "identity": {
+   "one_liner": "解析 SWIVEL 与 Kismet 日志、标记多次出现在不同地点设备的离线追踪检测工具",
+   "review": "DEBRIEF 读取 SWIVEL 手机应用和可选 Kismet 采集的蓝牙/Wi-Fi 日志，将记录合并进单个 SQLite 数据库，并标记在多个相距超过 200 米地点重复出现的设备地址。它离线运行、无需账户、不上传数据，通过指纹识别 Find My 和 Tile 追踪器并生成 HTML 报告，适用于关注蓝牙/Wi-Fi 跟踪设备反侦察的用户。",
+   "highlights": [
+    "从蓝牙广播特征识别 Apple Find My 与 Tile 追踪器，即使地址随机化",
+    "合并手机与 Kismet 两种日志为同一数据库，按内容哈希跳过已处理文件",
+    "完全离线运行：厂商与追踪器签名来自一次性下载的公共注册表"
+   ],
+   "use_cases": [
+    "检查是否有追踪器出现在多个地点",
+    "多次出行后分析重复出现的设备",
+    "浏览 Datasette 或 SQL 查询采集数据，查看恶意双胞胎网络或 ALPR 摄像头邻近情况"
+   ]
+  },
+  "sha": "0345e442c4a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e8e7b99d95e": {
+  "identity": {
+   "one_liner": "基于 TOML DSL 将 SQLite 数据库发布为 REST/JSON-RPC/MCP 服务的工具",
+   "review": "Xepak 是一个用 Rust 编写的服务生成器，通过 TOML 配置文件将 SQL 查询定义为 REST、JSON-RPC 或 MCP 端点，当前支持 SQLite 数据库。查询可用字符串或 Lua 脚本构建，内置基于 API key 的认证与角色/ID 授权表达式，支持 JSON 与 CBOR 输入输出。适合需要为本地数据库快速暴露 API 的开发者，可通过 cargo、Docker、Homebrew、AUR 或 Scoop 安装。",
+   "highlights": [
+    "通过 TOML DSL 配置生成 REST、JSON-RPC、MCP 三类服务，标准 CRUD 无需编写后端代码",
+    "支持 Lua 脚本用于输入校验、访问控制、结果过滤及以 JSON/CBOR 格式输出任意 Lua 表",
+    "内置认证模块：API key 认证、基于角色/ID 的授权表达式，API key 可存于 TOML、环境变量或数据库"
+   ],
+   "use_cases": [
+    "为 SQLite 数据库快速构建有状态 API 原型，无需编写后端样板代码",
+    "在自有硬件或虚拟机上部署自托管服务，如树莓派等嵌入式设备",
+    "为本地优先应用或 AI/LLM 沙盒提供本地 API 层与全文检索 MCP/RAG 服务"
+   ]
+  },
+  "sha": "7e8e7b99d95e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8934e781be48": {
+  "identity": {
+   "one_liner": "自托管的个人理财应用，用 AI 自动分类银行账单流水。",
+   "review": "Fintrk 是一个开源（MIT）个人财务应用：用户上传从银行下载的 PDF/CSV/Excel 账单，应用识别银行格式（支持超100家），调用 OpenAI 对交易分类，重复交易可存为规则免再调用。技术栈为 Next.js 16、React 19、PostgreSQL 15+（约24表，纯 SQL 无 ORM），支持 Bun 或 Node 部署。应用不连接银行、不索要凭证，数据存于自建数据库。",
+   "highlights": [
+    "自动检测并解析 PDF/CSV/Excel 银行账单，由 OpenAI 分类交易，重复交易保存为规则",
+    "支持多账户转账、信封预算、储蓄目标、净资产与 Yahoo Finance 行情的投资组合，移动端以 PWA 安装",
+    "MIT 许可，自托管部署，认证采用 bcrypt + JWT HTTP-only cookie，定时任务通过 /api/cron/* 与 CRON_SECRET 触发"
+   ],
+   "use_cases": [
+    "将银行账单自动分类并按类别查看月度收支",
+    "拍照识别小票，由 AI 提取商户、金额与类别",
+    "在自有服务器上管理预算、储蓄目标与投资组合，数据不出本地数据库"
+   ]
+  },
+  "sha": "8934e781be48",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4858ba5f453": {
+  "identity": {
+   "one_liner": "Go 编写的云原生集群 MQTT 代理与集成网关，Core/Edge 分层架构",
+   "review": "Keel 是构建在 mochi-mqtt 上的云原生集群 MQTT 代理，面向需要在 Kubernetes 上运行 IoT 设备接入的团队。它将集群拆分为无状态的 Edge 节点（Deployment + HPA）和基于 Raft 管理元数据的强一致 Core 节点（StatefulSet），MQTT 数据通过节点间直接 gRPC 传输，QoS 持久化依赖共置 Redis，集成输出通过 out-of-process 插件转发到 Kafka/HTTP。README 明确提示不要部署 v0.2.41–v0.2.45，应使用 v0.3.3。",
+   "highlights": [
+    "支持 MQTT 3.1.1 和 MQTT 5，包含 QoS 1/2 持久化、共享订阅（$share/group/topic）",
+    "认证支持每租户密码、mTLS（X.509）与 JWT/JWKS（兼容 OIDC IdP），凭据存储后端目前固定为 postgres/file",
+    "输出插件经 hashicorp/go-plugin 以 gRPC sidecar 进程外运行，与 MQTT 投递隔离，可转发至 Kafka、HTTP"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中部署可水平扩展的 IoT 设备 MQTT 接入层（Edge 节点经 HPA 扩缩容）",
+    "将设备消息经 Transform/Forward 插件管道转发到 Kafka 或 HTTP 下游系统",
+    "需要 mTLS 或 OIDC/JWT 设备认证及每租户隔离的多租户 MQTT 接入场景"
+   ]
+  },
+  "sha": "e4858ba5f453",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5ad9774e441": {
+  "identity": {
+   "one_liner": "纯 Rust 嵌入式 LSM-tree 存储引擎，含 MVCC 与加密",
+   "review": "coordinode-lsm-tree 是一个用纯 Rust 编写的嵌入式 LSM-tree 键值存储引擎，无 C/C++ 依赖，支持 no_std。它提供点读、范围/前缀扫描、MVCC 快照、多种压缩策略和块缓存，并可选启用 AES-256-GCM 静态加密、逐块 ECC 自修复、列式 PAX 块和 zstd 字典压缩。无写前日志（WAL），持久性由调用方负责。为 CoordiNode 构建，也可独立使用。",
+   "highlights": [
+    "支持 MVCC 快照读、Leveled/size-tiered/动态 leveled/FIFO 压缩策略及 WriteBatch 批量写入",
+    "可选 AES-256-GCM 块级静态加密、逐块 Reed-Solomon/SEC-DED ECC 及读取时自修复",
+    "可选列式 PAX 块布局、zstd 字典压缩与键值分离（BlobTree），支持 no_std 与紧空间压实（Linux，opt-in）"
+   ],
+   "use_cases": [
+    "需要嵌入式键值存储且希望避免 C/C++ 工具链依赖的 Rust 项目",
+    "大值工作负载下需要键值分离与自动垃圾收集的场景",
+    "需要对静态数据加密或在存储层处理位腐烂（bit-rot）修复的场景"
+   ]
+  },
+  "sha": "e5ad9774e441",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dad859b09e6b": {
+  "identity": {
+   "one_liner": "在 Hot Chocolate 上实现 RxDB GraphQL 复制协议的 .NET 8 服务端库",
+   "review": "RxDBDotNet 是一个 .NET 8 服务端库，在 Hot Chocolate 13.x 上为每个注册文档类型生成 pull 查询、push 冲突检测变更和 stream WebSocket 订阅，用于 RxDB 客户端与 ASP.NET Core 后端间的离线优先实时同步。要求 .NET 8 与 Hot Chocolate 13.x；核心保持数据库无关，SQL Server 通过配套包提供 RowVersion 乐观并发支持。协议规范附 TLA+ 模型检查与 CsCheck 属性测试。",
+   "highlights": [
+    "为每个注册的 IReplicatedDocument 生成 pullDocument 查询、pushDocument 冲突检测变更与 streamDocument WebSocket 订阅",
+    "专用 ReplicationCheckpointDateTime 标量输出 7 位小数秒检查点，支持 (UpdatedAt, Id) 平局容忍分页",
+    "提供 RxDBDotNet.SqlServer 包实现 RowVersion 乐观并发控制，核心库通过 IDocumentService<TDocument> 接口支持其他数据库"
+   ],
+   "use_cases": [
+    "为 RxDB 客户端搭建离线优先、实时同步的 ASP.NET Core GraphQL 后端",
+    "需要服务端权威时间戳与冲突检测的离线写入合入场景",
+    "基于 JWT/OIDC 多方案认证与策略授权的多租户复制服务"
+   ]
+  },
+  "sha": "dad859b09e6b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a02cca829ad": {
+  "identity": {
+   "one_liner": "基于 Markdown 的免费 SQL 与数据库课程仓库，按课程组织并提供练习与项目",
+   "review": "该仓库是一套免费的 SQL 与数据库自学课程，按 30 节课程组织，覆盖查询、JOIN、子查询、窗口函数、索引、事务、NoSQL 到毕业设计项目。面向零基础学习者、学生及准备面试的后端开发与数据分析方向人群。课程基于 MySQL、PostgreSQL、SQLite 三种数据库，附示例、练习、面试题与 30 天学习计划；以文本为主，不含视频，不提供证书。",
+   "highlights": [
+    "包含 30 节课程、23 个练习、5 个毕业设计项目及 23 道面试题",
+    "覆盖 MySQL、PostgreSQL、SQLite 三种数据库，并在模块中包含 MongoDB 与 Redis",
+    "提供 30 天学习计划，每节课程含示例、练习与解答"
+   ],
+   "use_cases": [
+    "零基础学习者按课程顺序系统学习 SQL 查询与数据库设计",
+    "准备技术面试的求职者练习 SQL 概念问答",
+    "自学者通过毕业设计项目（电商、银行、图书馆等数据库）构建作品集"
+   ]
+  },
+  "sha": "6a02cca829ad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

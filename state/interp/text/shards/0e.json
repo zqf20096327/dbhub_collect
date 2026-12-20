@@ -3755,5 +3755,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a02c0eb847f1": {
+  "identity": {
+   "one_liner": "基于 CoW（ZFS/LVM）的 Postgres 数据库瘦克隆与分支引擎，用于构建开发/测试/CI 环境",
+   "review": "DBLab Engine 为任意 Postgres 数据库提供秒级瘦克隆与分支能力，面向开发、测试、QA、staging 及 CI/CD 迁移测试场景。其核心机制为 Copy-on-Write，依赖 ZFS（默认）或 LVM 快照，支持物理与逻辑两种数据获取方式；源库可为自管实例或 AWS RDS、GCP Cloud SQL 等托管服务。各组件以 Docker 容器打包，需注意克隆节点本身需具备 ZFS 存储。",
+   "highlights": [
+    "支持 PostgreSQL 10–18，采用 ZFS（默认）或 LVM 实现基于 Copy-on-Write 的瘦克隆，克隆可独立运行多个实例",
+    "提供物理（pg_basebackup、WAL-G、pgBackRest）与逻辑（dump/restore）两类数据供给方式，支持 PITR、定期数据刷新与快照保留策略",
+    "单个克隆可通过 pg_upgrade --link 原地升级到新的大版本，并支持 API、CLI、UI 及 /metrics 监控端点"
+   ],
+   "use_cases": [
+    "使用与生产规模一致的数据构建开发、QA、staging 环境",
+    "在 CI/CD 流水线中测试数据库迁移与 schema 变更",
+    "为 SQL 查询分析与优化提供临时的全尺寸数据库克隆"
+   ]
+  },
+  "sha": "a02c0eb847f1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dca2fbb4a4a1": {
+  "identity": {
+   "one_liner": "Dokku 官方 MariaDB 插件，通过 Docker 容器管理数据库服务",
+   "review": "该插件为 Dokku PaaS 提供 MariaDB 服务的创建、链接、备份与销毁等管理命令，默认安装 MariaDB 13.1.2，要求 dokku 0.35.x+ 与 docker 1.8.x。创建时可指定镜像版本、环境变量、内存限制、卷挂载、重启策略等参数；仍被应用链接的服务不会被销毁。适合使用 Dokku 自托管应用并需要数据库服务的运维人员。",
+   "highlights": [
+    "通过 dokku mariadb:create 创建服务，支持指定镜像版本、自定义环境变量、内存限制、卷挂载与 Docker 重启策略等参数",
+    "提供备份到 S3 兼容存储的能力，支持定时备份、IAM 认证与 GPG 加密配置",
+    "服务在仍被应用链接时拒绝销毁，并列出关联应用"
+   ],
+   "use_cases": [
+    "在 Dokku 部署的应用需要 MariaDB 数据库时创建并链接服务",
+    "通过 cron 定时将数据库备份上传到 S3 兼容存储桶",
+    "通过 mariadb:info 查看服务的 DSN、端口、内部 IP 与备份配置等信息"
+   ]
+  },
+  "sha": "dca2fbb4a4a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "796ddbbcbd34": {
+  "identity": {
+   "one_liner": "本地代码搜索工具，通过不可变引用让 AI 代理检索并复核代码证据。",
+   "review": "hSUM 是一个面向编码代理的本地代码搜索工具，以 Rust CLI 提供 init/search/get 等命令，并通过 MCP（仅 stdio）暴露 evidence_search、evidence_get、evidence_project、evidence_status 四个只读工具。搜索本地运行，索引存于用户目录，每条结果带 hsum://v1 引用，get 可按存储字节重开原始代码段并标记文件变更，支持 macOS arm64 与 Linux x86_64，需先对仓库激活授权。",
+   "highlights": [
+    "提供 CLI（hsum init/search/get/ingest）与四个只读 MCP 工具（evidence_search、evidence_get、evidence_project、evidence_status），搜索本地运行，无账户、模型或遥测",
+    "每条结果携带 hsum://v1 引用，get 基于索引中存储的字节解析引用并可用 --verify-source-hash 校验，文件编辑后仍可重开原代码段并标记变更",
+    "v0.5 使用关键词搜索，混合搜索为实验性；支持 Codex 用户级 MCP 注册、工作区授权及 Claude Code、Claude Desktop、generic 客户端配置输出，返回内容标记 untrusted_content: true"
+   ],
+   "use_cases": [
+    "在本地 Git 仓库中让编码代理搜索代码并引用代码段，编辑文件后仍能重开被引用的原始代码",
+    "通过 MCP 为 Codex、Claude Code 等客户端接入本地代码证据检索，配合 --verify-source-hash 核实代码内容",
+    "与 agent 记忆或企业知识工具并存使用，各自维护独立索引，检索当前仓库的结构与实现内容"
+   ]
+  },
+  "sha": "796ddbbcbd34",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "524f3c55cd07": {
+  "identity": {
+   "one_liner": "纯 Rust 实现的结构化上下文运行时，用原子 context 事务驱动持久化智能体",
+   "review": "Morphz 是一个开源纯 Rust 智能体运行时，将原始会话日志与活跃认知状态分离，由确定性内核执行原子 context_tx 事务（derive/revise/relate/retire）、多因果线程并发与原生 OS 沙箱。可单机运行（内嵌 SQLite、Web Dashboard、TUI）或以 Docker 加外部 PostgreSQL 部署为多会话云服务。支持 TypeScript 与 Rust SDK、HTTP/WebSocket 接入。",
+   "highlights": [
+    "以原子 context_tx 事务维护版本化 Mind Frames，已消费日志退出活跃输入但保留于只读历史供来源检索",
+    "单 Agent 可并发推进多个因果 Thread 与 Objective，Frame 级乐观并发自动重基无冲突编辑；Objective 具备崩溃恢复与暂停/恢复控制",
+    "提供 fail-closed 原生 OS 沙箱（macOS、Linux、Windows）、allow-once 审批、租约机制与 Secret Store 隔离；模型无关路由支持 OpenAI、Anthropic、Gemini 及兼容端点"
+   ],
+   "use_cases": [
+    "需要将对话历史与活跃认知状态分离、跨会话与重启持久化 Agent 状态的场景",
+    "单机本地运行或部署为多实例云服务，跨多台设备通过 morphz-edge/SSH 出站连接共享一个 Agent 服务",
+    "通过 .hns 只读包封装领域契约与 S-expression 工作流，构建可编程认知应用"
+   ]
+  },
+  "sha": "524f3c55cd07",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8462d3e3ffd": {
+  "identity": {
+   "one_liner": "基于本体驱动的多语言代码库索引与查询服务，将源码解析为本地图数据库。",
+   "review": "CodeExplorer 将 C#、TypeScript/JS、Go、Python、SQL 等代码库增量索引为本地 SQLite 图数据库（.ce/graph.db），内置 Cypher-to-SQL 编译器，通过 CLI 与 MCP server 暴露 19 个工具，供 AI 编码助手和开发者执行调用链追踪、影响面分析与数据血缘查询。作为 Rust 原生二进制运行，无需外部运行时或数据库服务。",
+   "highlights": [
+    "通过 CLI 与 stdio MCP 提供同一套 19 个工具，包括调用链、影响分析、数据血缘与只读 Cypher 查询",
+    "以 5 层图本体（物理层到跨服务领域层）组织索引，预置 90 个文件解析器与 46 个项目清单解析器",
+    "Semantic Invariant Gates 支持声明式 YAML 规则与 SHA-256 基线，在 CI 中检测新增违规"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Gemini CLI 等 AI 代理提供结构化的任务上下文与调用链信息",
+    "在 CI 中以基线快照方式执行跨服务、分层与数据所有权规则检查",
+    "在 VS Code 中查看服务、端点、消息流与数据库表的架构图，并导出 Mermaid/C4"
+   ]
+  },
+  "sha": "f8462d3e3ffd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a29b6ee3d15": {
+  "identity": {
+   "one_liner": "SOM 是面向 SurrealDB 的 Go 对象映射器与类型安全查询构建器，基于代码生成。",
+   "review": "SOM 是一个针对 SurrealDB 的 Go ORM 与查询构建器，通过命令行工具扫描嵌入 som.Node[T] 的模型定义并生成客户端代码，实现类型安全的数据库操作。README 明确标注项目处于高度实验阶段，API 可能出现破坏性变更，尚不建议用于生产环境；测试基线为 SurrealDB 4.0.2，且不支持 uint、uint64、uintptr 等类型。",
+   "highlights": [
+    "通过 go run github.com/go-surreal/som@latest 命令行工具生成客户端代码，模型需嵌入 som.Node[T]",
+    "支持多种 Go 原始类型及指针版本，包括 string、各宽度整数、浮点、time.Time、time.Duration 等",
+    "ID 类型支持 som.ULID、som.UUID、som.Rand、som.String 或自定义键结构"
+   ],
+   "use_cases": [
+    "在 Go 项目中以类型安全方式访问 SurrealDB 数据库",
+    "需要为 SurrealDB 模型自动生成数据库操作代码的场景",
+    "愿意跟进破坏性 API 变更并参与反馈的早期使用者"
+   ]
+  },
+  "sha": "8a29b6ee3d15",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5875418a32ca": {
+  "identity": {
+   "one_liner": "PostgreSQL 迁移 SQL 静态分析工具，基于只读目录快照离线模拟 schema 变更",
+   "review": "safe-migrate 是一个 Rust 编写的 CLI 工具与库，用于在迁移进入生产前检查 PostgreSQL 迁移 SQL。它通过 sync 命令从数据库同步只读目录快照，之后可离线解析 .sql 文件并逐步模拟 schema 变更，报告将锁表、破坏或失败的语句，不执行迁移 SQL。支持 PostgreSQL 14–18，内置 47 条规则，提供 GitHub Actions 两工作流模板及 JSON/Markdown 报告输出。",
+   "highlights": [
+    "支持 lint 单文件与 lint-chain 按顺序检查迁移目录并在文件间传递 schema 状态",
+    "检查范围包含锁与表重写、大表风险 DML、逻辑复制/CDC、破坏性操作、权限与 RLS 等 47 条内置规则",
+    "支持加密基线快照，PR 检查离线运行无需数据库凭证，并输出 HALT/CAUTIOUS/SAFE 分级判定与对应退出码"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中对 pull request 的迁移文件执行离线检查",
+    "同步生产库只读快照后在本地检查迁移脚本的锁与超时问题",
+    "通过 safe_migrate::api 将检查能力嵌入 Rust 工具链"
+   ]
+  },
+  "sha": "5875418a32ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d77b7a9d363c": {
+  "identity": {
+   "one_liner": "纯 .NET 10 实现的进程内嵌入式数据库，提供 SQL、KV、JSON 与加密存储",
+   "review": "PureDb 是面向 .NET 应用的进程内嵌入式数据库，核心包提供 SQL、键值读写、JSON、事务、ADO.NET 接口及 AES-256-GCM 文件加密，原生文件为 .dbx 格式；另提供 SQLite 文件导入导出与原地读写兼容包，以及 EF Core、FreeSql、SqlSugar 的 ORM 支持包。面向需要本地存储的 .NET 10 应用开发者。限制包括：每表需单列整数主键，不支持 ALTER TABLE、PRAGMA、FTS 等语法，兼容包不支持 WAL 文件。",
+   "highlights": [
+    "提供 SQL、键值、JSON、ADO.NET 四类访问方式，支持事务、保存点和乐观 Serializable 隔离",
+    "原生文件支持 AES-256-GCM 加密、加密备份与密钥轮换，核心包可导入导出 SQLite 文件",
+    "提供 EF Core 10、FreeSql、SqlSugar 可选接入包，验证过 Windows x64、Linux x64 和 Linux ARM64 的 Native AOT"
+   ],
+   "use_cases": [
+    ".NET 应用无需原生 SQLite 库的本地数据存储",
+    "通过 SQL 导出导入或兼容包原地读写与 SQLite 工具交换数据",
+    "对 .dbx 文件有加密或单文件备份需求的应用"
+   ]
+  },
+  "sha": "d77b7a9d363c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8fc8467dd3e": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL LISTEN/NOTIFY 的 Django 服务端推送（SSE）应用",
+   "review": "django-pg-sse 是一个 Django 应用，通过 PostgreSQL LISTEN/NOTIFY 实现服务端事件推送，把 HTML 推送到订阅同一主题的浏览器，支持断线重连后补发遗漏事件。事件在事务提交后才发出，回滚则不发送。要求 Python 3.12+、Django 5.2+、PostgreSQL 15+ 和 ASGI 服务器，为 htmx 4 的 hx-sse 扩展设计，也可供其他 SSE 客户端使用。",
+   "highlights": [
+    "事件在事务提交后发出，事务回滚时不发送；每个事件被存储，浏览器重连后可接收错过的事件",
+    "每个主题可配置读取权限策略，提供 close_streams() 撤销访问，并支持浏览器通知与可选的 presence 追踪应用",
+    "每个 ASGI worker 中的 hub 持有固定数量的数据库连接，与打开的流数量无关"
+   ],
+   "use_cases": [
+    "为 htmx 4 页面推送 HTML 片段，实现话题内的实时页面更新",
+    "基于 Django + PostgreSQL + ASGI 技术栈构建服务端事件推送，无需额外部署 Redis 或消息代理",
+    "利用流打开/关闭信号和 presence 功能追踪哪些用户打开了某主题"
+   ]
+  },
+  "sha": "e8fc8467dd3e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aa7c5a0904a3": {
+  "identity": {
+   "one_liner": "面向 Astro 的自托管开源 CMS，含可视化编辑器、表单、CRM 与 MCP 服务",
+   "review": "Velocity CMS 是面向 Astro 站点（需 server adapter）的开源内容管理系统，通过 npx velocity-cms init 安装，在 /admin 提供可视化页面编辑、内容类型、表单构建和内置 CRM。内容存于 SQLite/libSQL/D1 数据库，发布后约一秒生效无需重建。支持 AI 代理经 MCP 编辑页面。当前为 0.x 开放测试版，插件与模板 API 可能变动。",
+   "highlights": [
+    "可视化编辑器支持在页面上直接编辑文字、拖动区块、调整颜色与字体，页面由模板自有组件渲染",
+    "内置表单构建器与 CRM（联系人时间线、管道看板、交易预测、CSV 导入），表单提交者自动成为联系人",
+    "每个站点附带 MCP 服务器，Claude/ChatGPT 可经 OAuth 连接并从模板区块构建页面；协作编辑支持多人同开条目与冲突提示"
+   ],
+   "use_cases": [
+    "需要自托管且内容库归自己所有的 Astro 站点内容管理",
+    "已有 Astro 项目需接入可视化编辑、表单收集与客户跟进流程",
+    "让 AI 编码代理通过 MCP 在现有模板区块上协助搭建页面"
+   ]
+  },
+  "sha": "aa7c5a0904a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c68c9f990d21": {
+  "identity": {
+   "one_liner": "面向 Agent 的无 LLM 记忆层，用确定性规则索引 SQLite 中的逐条消息并按 token 预算组装上下文。",
+   "review": "NoMem 是一个 Python 记忆层，面向 Agent 与 RAG 应用。它不做任何 LLM 调用，将消息原文存入 SQLite，用确定性规则建立索引，并生成保证不超过 token 预算的上下文，同时输出每条决策的日志。支持通过 URL 改用 Postgres（可选 pgvector），提供 HTTP API、MCP 服务器和只读浏览 UI。框架适配器覆盖 Claude API、OpenAI Agents SDK、LangChain、LangGraph、LlamaIndex、CrewAI，另有 JS/TS SDK 和 Docker 镜像。核心包零依赖；基准测试结果由项目自测，采用 gpt-4o-mini 作为阅读与评判模型。许可证为 Apache-2.0。",
+   "highlights": [
+    "全流程不调用 LLM，消息逐字存入 SQLite 并以确定性规则索引，上下文构建按 token 预算裁剪并记录决策日志",
+    "提供 HTTP API（nomem serve）、MCP 服务器、只读检查 UI，以及 OpenAI Agents SDK、LangChain、LangGraph、LlamaIndex、CrewAI、Claude API 适配器",
+    "支持 Postgres 后端（可启用 pgvector）、JS/TS 客户端 nomem-sdk、Docker 部署，可通过 extra 安装向量排序器（Model2Vec）"
+   ],
+   "use_cases": [
+    "为 Agent 应用添加长期记忆，需逐字保留原始对话并处理冲突标记（如日期/地点变更）",
+    "多进程或多机共享记忆：通过 Postgres URL 或 HTTP API 服务器集中存储",
+    "需要通过 MCP 接入 Claude Code，或在 LangChain/LangGraph/CrewAI 等框架中以 session/adapter 形式接入"
+   ]
+  },
+  "sha": "c68c9f990d21",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6b95cc34fa4": {
+  "identity": {
+   "one_liner": "AI 开发前期的项目宪法生成器：由 brief 产出 14 份架构文档",
+   "review": "Kortext 是一个 Node CLI 工具，读取用户提供的 BRIEF.md，通过 10 个专家角色（产品经理、架构师、安全工程师等）生成 PRODUCT.md、STACK.md、API.md 等 14 份架构文档，经用户逐份审阅与往返修改后存入 .kortext 目录，供已有的 agent CLI（如 Claude Code、Codex）后续开发时引用。自身不调用模型 API、无需密钥；支持从既有代码库起步；默认收集匿名遥测，可用环境变量关闭。",
+   "highlights": [
+    "从 BRIEF.md 生成 14 份架构文档，并支持文档间的变更请求与循环修订",
+    "文档逐份交用户审阅，用户可对任意行提问或要求修改",
+    "不自带 API 密钥，产出后可搭配任意既有 agent CLI 使用"
+   ],
+   "use_cases": [
+    "在使用 agent CLI 写代码之前，先固化项目规则与架构约定",
+    "团队希望以文档形式与 AI 对齐产品、安全、测试等约定",
+    "为已有代码库生成现状分析文档以延续开发"
+   ]
+  },
+  "sha": "c6b95cc34fa4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6a3a89ab95e": {
+  "identity": {
+   "one_liner": "Rust 编写的持久化工作流引擎，以 PostgreSQL 记录每步执行日志",
+   "review": "ORCHER 引擎运行以 Rust、Python 或 TypeScript 编写的普通异步代码工作流，将每一步记录到 PostgreSQL，worker 崩溃后可在另一 worker 上从最后完成步骤恢复。部署仅需一个引擎进程加 PostgreSQL 14+；worker 通过 gRPC 主动拉取任务，引擎不主动调用。适合需要在进程重启后延续执行状态的团队。副作用需自行提供幂等键。",
+   "highlights": [
+    "支持 Rust、Python、TypeScript 三种 SDK，共享同一核心（sdk-core）",
+    "持久化定时器、cron 调度与延迟启动，事件与子工作流组合，任务队列与命名空间路由",
+    "单进程通过 HTTP 端口提供 Dashboard、REST API、健康检查与指标，gRPC 端口默认 50051"
+   ],
+   "use_cases": [
+    "需要跨崩溃或重新部署恢复执行的异步工作流场景",
+    "多语言（Rust/Python/TypeScript）团队共用同一编排引擎",
+    "通过命名空间与任务队列隔离多环境或多团队的工作负载路由"
+   ]
+  },
+  "sha": "c6a3a89ab95e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cac5c7987835": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的跨平台 SQL 与 DAX 管理工作室，覆盖 13 种引擎",
+   "review": "Streamline Studio 是一个基于 Rust 与 Tauri v2 构建的桌面 SQL/DAX 管理工具，提供桌面应用、VS Code/Cursor 扩展和 CLI/MCP server 三种使用方式。它通过原生协议连接 Power BI/Fabric、SQL Server、BigQuery、Snowflake、DuckDB 等引擎，包含对象浏览器、执行计划查看器、数据血缘、ER 图、36 条 BPA 规则及 VertiPaq 分析功能。密钥存于 OS Keychain，无遥测。",
+   "highlights": [
+    "通过原生 Rust 协议连接 13 种云与本地 SQL/DAX 引擎，无需 ODBC 驱动、.NET 或 JVM",
+    "提供端到端跨栈数据血缘、交互式 ER 图与视图血缘图，可导出 Mermaid 格式",
+    "包含离线 .vpax 查看器、DAX 查询计划、Server Timings、36 规则最佳实践分析器（BPA）"
+   ],
+   "use_cases": [
+    "管理与查询 Power BI / Fabric 语义模型，执行 DAX 测量依赖分析与 .vpax 对比",
+    "跨多云环境（Athena、BigQuery、Snowflake、Databricks 等）统一浏览对象与查看执行计划",
+    "通过 CLI/MCP 在终端或编辑器 AI 工作流中执行查询、EXPLAIN 与连接管理"
+   ]
+  },
+  "sha": "cac5c7987835",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff67bb3843d2": {
+  "identity": {
+   "one_liner": "OceanBase 的纯 Go database/sql 驱动，支持 MySQL 与 Oracle 兼容模式",
+   "review": "该项目是 OceanBase 数据库的 Go database/sql 驱动，纯 Go 实现且核心构建不依赖 cgo，供使用标准库进行查询、预编译语句和事务的 Go 开发者使用。驱动通过 NewConnector 快照配置、命名导入注册，支持 compatibilityMode 自动识别服务器模式但不翻译 SQL 方言。当前状态为 release candidate，实时验证基于 OceanBase 4.4.2.2 直连端点，压缩、OBProxy、mTLS 等组合被明确记录为未验证边界。",
+   "highlights": [
+    "提供 database/sql 标准查询、预编译语句、事务，以及 ExecBatch 批量执行、LOB、显式游标、XA 分布式事务分支操作",
+    "支持 MySQL/Oracle 双兼容模式的参数与类型（含 Oracle 命名参数、OUT/INOUT）、URL 风格 DSN 与 TLS 配置",
+    "核心驱动无 cgo 构建，附带 72 场景独立验收工具 obtest 与 18 场景的协议对端基准测试"
+   ],
+   "use_cases": [
+    "Go 应用通过标准 database/sql 接口访问 MySQL 或 Oracle 兼容模式的 OceanBase",
+    "需要批量执行、LOB 读写、游标或 XA 事务分支的数据库操作场景",
+    "使用 obtest 验收工具对 OceanBase 端点执行带 JSON 报告的配置化测试"
+   ]
+  },
+  "sha": "ff67bb3843d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

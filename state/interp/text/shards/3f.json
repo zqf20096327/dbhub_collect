@@ -4250,5 +4250,115 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c407e4cb2a6c": {
+  "identity": {
+   "one_liner": "基于 Go 标准库和 SQLite 的加密货币永续合约量化研究原型",
+   "review": "gogogo 是用 Go 与 SQLite 构建的量化研究原型，面向做永续合约短线策略研究的开发者。它提供行情同步（K 线、资金费率、标记价格等）、K 线缺口检查、SMA 与 Scalp TPSL 回测、参数网格扫描、基于真实行情的 paper trading、本地风控检查、dry-run 下单审计、每日报告、数据库备份与急停开关，并通过本地网页看板展示数据。实盘下单默认关闭，需同时设置 ONEBULLEX_LIVE_TRADING=true 与 SUBMIT_EXCHANGE=true 才会触发。",
+   "highlights": [
+    "提供行情同步、回测、paper trading、风控检查、订单审计、每日报告、SQLite 备份和人工急停等命令",
+    "基于真实行情驱动本地模拟开平仓，支持多周期趋势过滤、日亏损/连续亏损熔断和 ATR 追踪止损",
+    "实盘提交路径默认关闭，需显式设置双开关才会向交易所提交真实订单"
+   ],
+   "use_cases": [
+    "在本地同步交易所公开行情并做策略回测与多参数扫描",
+    "用 paper trading 在真实行情上模拟短线策略而不下真实单",
+    "对计划订单执行风控检查并生成 dry-run 下单审计记录"
+   ]
+  },
+  "sha": "c407e4cb2a6c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c1c8055fb4f": {
+  "identity": {
+   "one_liner": "基于 Spring Boot、Kafka 与 PostgreSQL 的事务性发件箱模式示例实现，含幂等与恢复机制",
+   "review": "该项目实现事务性发件箱模式：订单、发件箱事件与幂等记录写入同一数据库事务，提交后事件 ID 进入内存队列，由 Kafka 批量发布器发布，Recovery Worker 仅扫描 ACTIVE 分区以恢复未发布事件，发布成功后事件移入 ARCHIVE 分区。面向已使用 Spring Boot、PostgreSQL 与 Kafka 的团队。提供 Servlet、Virtual Threads 与 Reactive 三种服务变体，依赖内存队列且需恢复 worker 处理故障。",
+   "highlights": [
+    "事务提交后将事件 ID 放入内存队列，正常流程不持续轮询数据库，正常与恢复流程共用同一发布管道",
+    "采用 ACTIVE/ARCHIVE 分区，事件发布成功后移入 ARCHIVE 分区，恢复扫描范围仅限于未发布事件",
+    "内置幂等机制（基于 customerId 与 Idempotency-Key），并通过 Prometheus/Grafana 指标、Fluent Bit/OpenSearch 结构化日志与 OpenTelemetry/Grafana Tempo 分布式追踪提供可观测性"
+   ],
+   "use_cases": [
+    "需要以低延迟向 Kafka 发布事件、且希望避免持续数据库轮询或额外引入 CDC 平台的 Spring Boot 微服务",
+    "需要实现请求幂等（防止重复订单创建和重复发件箱事件）以及消费端幂等的业务系统",
+    "需要通过 Grafana 仪表盘、结构化日志查询和分布式追踪来排查事件发布失败与延迟问题的可观测性实践环境"
+   ]
+  },
+  "sha": "6c1c8055fb4f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcbe7c7f51da": {
+  "identity": {
+   "one_liner": "为 DuckDB 和 MotherDuck 提供 duckdb:// 连接的 SQLAlchemy 方言",
+   "review": "duckdb-sqlalchemy 是 SQLAlchemy 的方言包，通过 create_engine() 注册 duckdb:// URL，支持内存库、本地文件、MotherDuck 和 Quack 代理连接，并可配合 ORM 与 Alembic 使用。面向需要在 Python 中查询 DuckDB 或 Parquet 的开发者。安装后自动附带 DuckDB 和 SQLAlchemy；与 duckdb-engine 共存时会冲突，每个环境只能安装其一。注意 DuckDB 不支持 savepoint 和行锁。",
+   "highlights": [
+    "为 create_engine() 添加 duckdb:// 支持，支持内存库、本地文件、MotherDuck（duckdb:///md:）及 duckdb+quack:// 代理连接",
+    "提供 read_parquet 函数在文件内直接聚合 Parquet 数据，可选安装 Arrow 和 pandas 集成",
+    "自增整数主键通过 DuckDB sequence 实现，支持 Alembic 迁移和表映射 ORM"
+   ],
+   "use_cases": [
+    "用 SQLAlchemy Core/ORM 查询和写入 DuckDB 数据库文件或内存库",
+    "连接 MotherDuck 云端工作区，通过 MOTHERDUCK_TOKEN 环境变量认证",
+    "对 Parquet 文件做下推聚合，或将远程 catalog 与本地表 join"
+   ]
+  },
+  "sha": "dcbe7c7f51da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9f4001811e2": {
+  "identity": {
+   "one_liner": "TypeScript 授权库，在应用进程内检查 RBAC/ABAC 与字段级权限并返回决策理由。",
+   "review": "Rolebook 是运行在 TypeScript 应用进程内的授权库，支持 RBAC、ABAC、字段级权限与资源共享。引擎无数据库和网络依赖，由应用传入主体分配与资源快照，返回带原因的决策；可选 sharing 包将成员、邀请与审计历史存入自有 PostgreSQL 或 SQLite。不处理认证，不是 ReBAC 引擎。",
+   "highlights": [
+    "支持 RBAC（含作用域/多租户、资源层级、角色继承）、ABAC 条件、字段级权限及 deny-override 规则",
+    "每次决策返回稳定代码、原因和命中的规则，提供 explain() 调用追踪与 Hono/Express/Fastify 中间件",
+    "可选 sharing 包在自有 PostgreSQL 或 SQLite 中存储成员、邀请与审计历史，并提供 Go、Python、Rust 的 HTTP SDK"
+   ],
+   "use_cases": [
+    "需要在 TypeScript 应用内实现多租户角色与属性条件授权检查的场景",
+    "需要对单条资源做共享、邀请与过期授权，并将数据保留在自有数据库的场景",
+    "需要用 JSON 用例和角色-权限矩阵在发布前测试策略变更影响的工作流"
+   ]
+  },
+  "sha": "b9f4001811e2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "288c01f4f952": {
+  "identity": {
+   "one_liner": "Claude Code 插件，以只读方式查询 Sankhya ERP 的 Oracle 数据库并提供分析技能",
+   "review": "面向 Sankhya ERP 系统的分析与开发场景，在 Claude Code 中运行。插件通过 MCP 连接 Oracle 数据库，仅允许 SELECT/WITH 语句并以 READ ONLY 事务执行，包含数据字典提取、表间连接路径计算、SQL 校验等工具，以及调查报错、影响分析、HTML5 面板等技能。企业知识保存在各自的私有仓库中，不随插件分发。需要 Node.js 18+ 与数据库网络访问权限。",
+   "highlights": [
+    "提供 MCP oracle 工具集：只读查询、SQL 语法校验（不读取数据行）、字典提取与表间连接路径计算",
+    "包含 investigar-trava、analise-impacto、consulta-sql、painel-html5、personalizacao 等 skills",
+    "通过 SQL 锁、READ ONLY 事务、凭据保险库和 hook 拦截机制限制写入与敏感数据外泄"
+   ],
+   "use_cases": [
+    "定位 Sankhya 报错信息的来源（原生消息、业务规则、触发器、存储过程或 Java 事件）",
+    "修改字段或对象前分析其依赖的界面、报表、规则与数据库代码",
+    "基于已验证的查询模板生成销售统计等 Oracle 查询并先做无数据读取校验"
+   ]
+  },
+  "sha": "288c01f4f952",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3858,5 +3858,224 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5c670bafd3a2": {
+  "identity": {
+   "one_liner": "本地优先的 Android 个人记账应用，基于 Flutter 与 SQLite 构建",
+   "review": "Veri Fin 是一款仅面向 Android 的 Flutter 记账应用，账本数据存储在设备本地 SQLite 中，无需账号与服务端。支持多币种、多账本、预算与看板分析，备份采用 AES-GCM 加密并提供 WebDAV 与 CSV 导出。AI 功能需用户自备 OpenAI 兼容端点，且仅生成草稿。采用 GPLv3 或更高版本许可发布，已上架 Google Play。",
+   "highlights": [
+    "支持支出、收入、转账记账，包含多级分类、多标签、图片附件、退款和周期记账",
+    "账本保存在本地 SQLite，支持 AES-GCM + PBKDF2 加密备份、WebDAV 同步与 CSV 导出",
+    "可选接入用户自有的 OpenAI 兼容端点，AI 只生成记账草稿，不静默写入数据"
+   ],
+   "use_cases": [
+    "希望在本地设备记录个人收支、无需账号注册的 Android 用户",
+    "需要多币种账户、多账本隔离及预算分析的记账场景",
+    "偏好通过 WebDAV 或加密备份自行管理账本数据的用户"
+   ]
+  },
+  "sha": "5c670bafd3a2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4059da4e4af9": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的订单管理微服务，含订单与分类接口",
+   "review": "Order_Service 是一个 2019 年的 Java 项目，提供订单操作（/orders）和分类查询（/categories）两类 REST 接口，拆分为共享 API 契约与 Spring Boot 实现两个 Maven 模块。技术栈包括 Spring Data JPA、PostgreSQL、Liquibase、OpenFeign、Eureka 等。构建需 JDK 8、Maven 及未随仓库提供的兄弟 Maven 构件（如 OrderManagementSystemUtil、client_service_impl），独立克隆可能在依赖解析阶段中断；服务端口为 8098。",
+   "highlights": [
+    "按 order_service_api（共享契约与客户端集成）和 order_service_impl（控制器、持久化与实现）两个 Maven 模块组织",
+    "实现模块暴露 /orders 订单操作与 /categories 分类读取接口，栈含 Spring Boot、Spring Data JPA、PostgreSQL、Liquibase、OpenFeign、Eureka、Springfox",
+    "HTTP 端口为 8098，通过 mvn clean install 构建"
+   ],
+   "use_cases": [
+    "管理订单并按共享契约实现客户端集成",
+    "查阅 Liquibase changelog 与 Spring 配置了解数据库迁移与设置方式",
+    "在可获取兄弟 Maven 构件的环境中作为多模块微服务示例运行"
+   ]
+  },
+  "sha": "4059da4e4af9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36505764b0d2": {
+  "identity": {
+   "one_liner": "Rust 编写的本地优先数据工作区，提供数据理解与跨设备会话",
+   "review": "Noetaxis 是一个用 Rust 构建的本地优先数据工作区，包含 noetaxis CLI 和常驻守护进程 noetaxisd 两个二进制。它面向需要理解数据结构的人员与智能体：支持 SQLite、DuckDB、CSV/Parquet/JSON 及 PostgreSQL 连接，所有查询只读执行，学习成果存入可命名、可审批的 Data Context Graph 文件，并通过 MCP 服务器与常驻会话让分析在不同设备间继续。项目处于 pre-1.0 阶段，暂不支持跨源联合查询。",
+   "highlights": [
+    "支持 SQLite、DuckDB 数据库文件、CSV/Parquet/JSON 文件及 PostgreSQL URL 作为数据源，多文件可按文件名作为视图联合查询",
+    "所有源以只读方式打开，可能写入的语句一律拒绝，PostgreSQL 查询还在只读事务中运行",
+    "学习成果保存为带修订历史和人工审批状态的 Data Context Graph（SQLite 文件），graph accept/reject 可记录对关系的判定"
+   ],
+   "use_cases": [
+    "用 LLM 智能体通过 MCP 工具发现数据结构、运行只读查询并提交需人工审批的语义修正",
+    "对 PostgreSQL、DuckDB 或数据文件做列画像、关系发现与语义模型建模",
+    "通过守护进程和会话协议在多设备上接续同一数据分析工作"
+   ]
+  },
+  "sha": "36505764b0d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74bf73a0e331": {
+  "identity": {
+   "one_liner": "基于 Docker 部署的自由软件复式记账系统，含总账与分析会计功能。",
+   "review": "compta.libremen.com 是一个自由免费的复式记账软件，是 Vincent Veyron 原项目的独立分支，采用 Debian + Apache + mod_perl + PostgreSQL 的 Docker 部署方案。面向需要本地化管理会计数据的用户，支持总账、会计科目表、自动核销、FEC 导出及固定资产摊销等功能；该项目与原软件无隶属关系，部分原版新特性可能未包含。",
+   "highlights": [
+    "支持总账、会计科目表、总分类账、试算平衡、自动核销及 FEC 格式导出",
+    "提供分析会计模块，含分析分部、分析余额表（CSV 导出）与分析总分类账",
+    "提供基于 Docker 的部署方式（Debian + Apache + mod_perl + PostgreSQL），适用于 Linux/Windows (WSL)/云环境"
+   ],
+   "use_cases": [
+    "需要自托管复式记账系统且不依赖专有 SaaS 的用户",
+    "需要管理固定资产、摊销、贷款及租赁物业等财务事项的场景",
+    "需要批量导入 FEC/CSV 银行流水并进行 OCR 处理的会计工作流程"
+   ]
+  },
+  "sha": "74bf73a0e331",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f9e332ebc7e": {
+  "identity": {
+   "one_liner": "单 PHP 文件加 SQLite 的自托管无 Cookie 网站分析工具",
+   "review": "Puls 是一个自托管的网站分析程序，由单个 PHP 文件和 SQLite 数据库实现，无需 Node、Docker 或独立数据库服务器，可在 PHP 8.3+ 的普通虚拟主机上运行。它不使用 Cookie、不存储 IP，访客 ID 为加盐哈希，盐每日更换并删除。面向自己运营中小型网站的用户，通过一段脚本标签即可接入。提供事件追踪、目标、机器人分类统计、JSON/CSV API 等功能。",
+   "highlights": [
+    "单个 PHP 文件加 SQLite 运行，无框架无依赖，支持共享主机和 Docker 部署",
+    "不使用 Cookie、不存储 IP，访客 ID 使用每日更换并删除的随机盐哈希计算",
+    "提供自定义事件、漏斗、目标、机器人（含 AI 爬虫）分类统计和 JSON/CSV 读取 API"
+   ],
+   "use_cases": [
+    "在 PHP 虚拟主机或 Docker 上自托管网站流量统计",
+    "追踪页面浏览、自定义事件、转化目标等站点数据",
+    "识别和分类访问站点的爬虫与 AI 机器人流量"
+   ]
+  },
+  "sha": "0f9e332ebc7e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89f2a371b3df": {
+  "identity": {
+   "one_liner": "Android 本机 AI Agent 应用，自然语言经 function calling 驱动 105 个内置工具操作设备。",
+   "review": "Yutu Agt 是运行在 Android 8.0+ 设备上的 AI Agent 应用，用户配置自己的模型服务商 API（11 家内置及 OpenAI 兼容端点），模型通过 function calling 调用本机的文件、应用、抓包、APK 反编译、Linux 环境等工具。工具除供 AI 链式调用外均有独立图形界面，内置 MCP Server 可向 Claude Desktop 等外部客户端暴露 31 个只读/低风险工具。限制包括：Linux 环境需 Root（chroot 后端）、抓包受证书固定限制、反编译与抓包仅限授权用途。",
+   "highlights": [
+    "提供 105 个内置工具（93 个 + 12 个运行时注入），经 function calling 接入，支持多步链式调用与步骤卡片展示",
+    "内置 MCP 客户端与 MCP Server，对外白名单暴露 31 个只读/低风险工具，单 Server 最多注入 40 个工具",
+    "API Key 用系统 Keystore 加密存本机，工具在本机执行，会话/记忆/抓包记录仅存本地"
+   ],
+   "use_cases": [
+    "在手机上让模型链式调用工具完成文件分析、应用信息查询、APK 反编译等本机任务",
+    "对自有或已授权应用进行 HTTPS 抓包（TLS 中间人解密）与调试",
+    "在设备本地运行 Debian 13 或 Alpine rootfs（需 Root），使用 Python/Node/JADX 等组件"
+   ]
+  },
+  "sha": "89f2a371b3df",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eab9e184b7c5": {
+  "identity": {
+   "one_liner": "ParadeDB 官方 SQLAlchemy 集成库，用于在 ORM 中使用全文与向量检索",
+   "review": "该项目是 ParadeDB 的官方 SQLAlchemy 集成，使开发者能通过 Python ORM 操作 ParadeDB 的检索能力。README 提到集成覆盖全文搜索与向量检索等场景。安装依赖 Python 3.11+、SQLAlchemy 2.1+、PostgreSQL 15+ 及 ParadeDB/pg_search 0.28.1+，采用 MIT 许可证。",
+   "highlights": [
+    "官方提供的 SQLAlchemy 集成，基于 Python 实现",
+    "支持 PostgreSQL 15+ 与 ParadeDB/pg_search 0.28.1+ 环境",
+    "采用 MIT 许可证开源"
+   ],
+   "use_cases": [
+    "在 SQLAlchemy ORM 应用中调用 ParadeDB 的全文搜索",
+    "在 Python 技术栈中使用基于 PostgreSQL 的检索能力",
+    "需要将 ParadeDB 查询与现有 SQLAlchemy 数据模型结合的项目"
+   ]
+  },
+  "sha": "eab9e184b7c5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ce35692c951": {
+  "identity": {
+   "one_liner": "面向 AceleraDev 社区的技术新闻聚合阅读应用，Go+Next.js+PostgreSQL",
+   "review": "Acelera News 为 AceleraDev 社区提供新闻与论文聚合阅读，支持按主题浏览、站内阅读和跳转原始来源。后端为 Go 模块化单体，共享 PostgreSQL 18；前端为 Next.js/React/TypeScript。项目仍在开发中，未部署网站：实时证据校验、自动发布与翻译生成均未启用，采集的候选内容保持扣留状态，阅读流初始为空。",
+   "highlights": [
+    "提供 InfoQ RSS 显式采集与幂等存储，以及七类研究领域的 arXiv 离线解析、元数据/版本处理与原摘要存储（采集与摘要收录保持停用）",
+    "实现主题/类型筛选、多主题文章、游标分页，以及系统/浅色/深色主题与葡萄牙语、英语、西班牙语界面词典",
+    "内置验证合同、不可变校验历史与原子化发布/更正/撤回机制，公开查询仅返回通过证据并已发布的内容"
+   ],
+   "use_cases": [
+    "浏览来自巴西及全球的技术新闻并回溯原始来源",
+    "离线查阅 arXiv 七类研究的论文摘要与元数据",
+    "本地学习 Go 模块化单体与 Next.js 分离架构的实践参考"
+   ]
+  },
+  "sha": "1ce35692c951",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "032ebc6e9c95": {
+  "identity": {
+   "one_liner": "本地离线剪贴板历史管理器，基于 Python 与 CustomTkinter，数据存于 SQLite",
+   "review": "KOPYAHON 是一个桌面剪贴板历史管理工具，名称源自宿务语 kopya。它在后台线程自动记录复制的文本并写入本地 SQLite 文件，不进行网络传输，支持搜索、收藏、文本片段与批量删除。需 Python 3.9+ 和 Tk；Linux 上还需 xclip 或 xsel。可在设置中暂停监控、调整历史上限，敏感信息复制前可先暂停。",
+   "highlights": [
+    "后台线程自动记录剪贴板文本并保存到本地 SQLite，数据不经网络传输",
+    "支持多词、大小写不敏感、Unicode 感知的搜索，以及预览面板中的字符/词/行统计",
+    "可一键暂停监控、设置历史上限与重复内容处理策略，所有设置持久化"
+   ],
+   "use_cases": [
+    "需要在本地保留并检索复制过的文本历史",
+    "管理常用文本片段以便一键复制",
+    "复制密码等敏感信息前希望暂停监控的场景"
+   ]
+  },
+  "sha": "032ebc6e9c95",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cb711e7c13f": {
+  "identity": {
+   "one_liner": "家政上门服务平台：双端合一微信小程序+Vue 3后台+Spring Boot后端",
+   "review": "面向家政、维修、月嫂、搬家等按时间预约的上门服务业务的开源系统，包含用户端与师傅端合一的 uni-app 微信小程序、Vue 3 + Element Plus 管理后台和 Spring Boot 3 后端。服务分类、价格、城市等通过后台配置；支持微信支付、师傅认证接单、线下已收款需求发布与多种对象存储。仓库当前不包含数据库初始化 SQL，需自行准备表结构。",
+   "highlights": [
+    "同一个小程序内提供用户端与师傅端，师傅认证通过后自动进入师傅工作台，端身份切换被保留",
+    "覆盖服务浏览、预约、微信支付、接单、开工、完工、评价、退款、提现的订单流程，并支持录入线下已收款需求且不重复发起支付",
+    "文件上传经统一存储服务，可配置本地存储、七牛云、阿里云 OSS 或腾讯云 COS"
+   ],
+   "use_cases": [
+    "家政保洁、维修安装、陪护、月嫂、搬家等按时间预约的上门服务业务",
+    "作为家政/本地生活服务平台项目的二次开发基础（Apache 2.0 协议）"
+   ]
+  },
+  "sha": "1cb711e7c13f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

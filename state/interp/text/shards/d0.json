@@ -3889,5 +3889,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "35ecc17ad70c": {
+  "identity": {
+   "one_liner": "基于本地 Markdown 库为 Claude Code、Codex、Antigravity 提供共享项目记忆",
+   "review": "Mote 用一个本地 Markdown 库存放项目决策、偏好与进度，供 Claude Code、Codex 和 Antigravity 三个代理工具通过共享的 AGENTS.md 与 memoryctl CLI 共同读写。检索依赖 SQLite 全文搜索和可选的 EmbeddingGemma/Zvec 语义索引，历史由 Git 跟踪；写入须经读-校验-应用的网关流程，带版本匹配检查与回执。需要 Python 3.10+ 和 Git，私有库需与本仓库分开存放。",
+   "highlights": [
+    "以本地 Markdown 文件为数据源，支持 Git 历史查看 diff 与回滚",
+    "统一检索结合 Unicode FTS、trigram FTS 与可选 Zvec 语义索引，支持项目、类型、scope、status 等过滤",
+    "写入采用 read-target→prepare→apply 流程，做版本 CAS 校验并生成回执，接受 codex/claude/antigravity 三类 actor"
+   ],
+   "use_cases": [
+    "在同一项目的多个 AI 编码工具间传递决策记录与进度备注",
+    "需要跨会话检索项目笔记并保留变更历史的个人或团队工作流",
+    "对代理写入要求版本一致性校验和审计回执的场景"
+   ]
+  },
+  "sha": "35ecc17ad70c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6cd646b91021": {
+  "identity": {
+   "one_liner": "本地优先的 Markdown 笔记应用，数据存于设备端 SQLite，支持端到端加密同步与 MCP 接入",
+   "review": "Devot 是面向 Mac、iPhone 和 iPad 的本地优先 Markdown 笔记应用，笔记保存在本地 SQLite 数据库中，无需账号即可离线写作、整理与搜索。支持通过自有 iCloud 或自建中继进行端到端加密同步，内置 MCP 桥接供 AI 工具按笔记本授权访问。Mac 版需 macOS 15+，iOS 版尚处 TestFlight 公测，许可证为 FSL-1.1-MIT，每个发布版两年后转为 MIT。",
+   "highlights": [
+    "笔记存储在本地 SQLite 数据库，支持每日自动备份、离线全文搜索及设备端语义匹配与图片 OCR",
+    "支持通过自有 iCloud 或自建 Cloudflare Workers/Node 中继进行端到端加密同步，记录在设备端封存后才离开",
+    "内置 stdio MCP 桥接，可连接 Claude Code、Codex 等客户端，访问范围限于开启 Allow AI Access 的笔记本；支持 Markdown 双向镜像文件夹与 devot CLI"
+   ],
+   "use_cases": [
+    "在 Mac 与 iPhone/iPad 间端到端加密同步笔记，且同步通道由用户自控（自有 iCloud 或自建中继）",
+    "将指定笔记本接入 Claude Code、Codex 等 MCP 客户端，供 AI 工具读取与操作",
+    "通过 Markdown 镜像文件夹配合 Git、grep 或外部编辑器管理笔记库"
+   ]
+  },
+  "sha": "6cd646b91021",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd0460b607d4": {
+  "identity": {
+   "one_liner": "从 Wikidata/Wiktionary 提取并格式化语言数据的 CLI 工具",
+   "review": "Scribe-Data 是一个命令行工具，通过 SPARQL 查询 Wikidata、并使用 Wiktionary 和 Unicode CLDR 数据源，提取名词、动词、emoji 关键词等语言数据，供 Scribe 系列输入法应用及其他项目使用。核心机制是 YAML 数据契约：应用所需的数据键映射到 Wikidata 词位形式标识，契约变更后可重新生成查询并校验数据完整性。要求 Python >=3.12，可通过 uv 或 pip 安装。",
+   "highlights": [
+    "提供 list/get/total/convert/download/filter_data 等 CLI 命令，可在终端列出、获取、统计、转换和过滤语言数据",
+    "使用 SPARQLWrapper 向 Wikidata 发起 SPARQL 查询，emoji 关键词数据来自 Unicode CLDR",
+    "基于 YAML 数据契约管理应用数据键与 Wikidata 词位形式的映射，支持查询生成、契约校验与数据过滤"
+   ],
+   "use_cases": [
+    "为 Scribe-iOS/Android 等输入法应用批量更新语言数据",
+    "需要从 Wikidata 词位转储中解析特定语言、特定词类数据的语言学研究或 NLP 项目",
+    "需要自行编写数据契约、按需提取和过滤 Wikidata 语言数据的项目"
+   ]
+  },
+  "sha": "cd0460b607d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8785321ec555": {
+  "identity": {
+   "one_liner": "基于 Raft 的 .NET 分布式系统服务器，提供分布式锁、KV 存储和序列号服务",
+   "review": "Kahuna 是一个 .NET 开源服务器集群，为分布式应用提供三类原语：带 fencing token 和租约的分布式锁、支持事务与 watcher 的键值存储、全局有序 ID 序列器。数据按分区组织，每个分区有独立 Raft 组，事务结合 2PC 与 MVCC，支持乐观/悲观两种并发控制。客户端库面向 .NET 10/11；可通过 Homebrew、dotnet global tool 或 Docker 部署。",
+   "highlights": [
+    "每个分区使用独立 Raft 组复制日志，结合 MVCC 提供快照隔离，事务支持乐观与悲观两种并发控制模式",
+    "Kahuna.Client 内置固定窗口、滑动窗口、令牌桶和并发限流器，预算集中存储在集群中，可接入 ASP.NET Core 限流中间件",
+    "提供 Kahuna Script 机制，可在集群侧调用注册的 C# 自定义函数；项目配有 Jepsen 与确定性模拟测试（DST）套件"
+   ],
+   "use_cases": [
+    "为多个节点或进程访问同一资源的场景提供分布式锁同步",
+    "作为元数据、缓存或应用状态的容错键值存储使用",
+    "为分布式数据库、消息队列和事件驱动系统生成全局有序标识符"
+   ]
+  },
+  "sha": "8785321ec555",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "230a89687da6": {
+  "identity": {
+   "one_liner": "基于 Raft 的 PostgreSQL 分布式集群扩展，含后台 worker 与 etcd 兼容 KV 存储",
+   "review": "pgraft 是一个 PostgreSQL 扩展，为分布式集群提供 Raft 共识：自动选主、日志复制与成员管理，内置 etcd 兼容键值存储。C 层负责 SQL 接口与后台 worker，Go 层调用 etcd-io/raft，无需外部代理。写操作需在 leader 上执行，仅 KV 数据经 raft 复制，SQL/DDL 不复制；节点间 Raft 流量未加密，须部署在可信网络。",
+   "highlights": [
+    "通过后台 worker 在 PostgreSQL 进程内运行 Raft，基于 etcd-io/raft 库，提供自动 leader 选举、复制日志和防脑裂（每任期单一 leader）",
+    "提供 etcd 兼容的键值存储，经 raft 复制，支持 kv_put/kv_get/kv_delete 等函数",
+    "SQL 接口管理集群：状态查询、动态成员增删（add_node/remove_node），支持 PostgreSQL 14-18（官方二进制包覆盖 16-18）"
+   ],
+   "use_cases": [
+    "需要自动故障转移和 leader 选举的 PostgreSQL 多节点集群",
+    "需要经 raft 复制的 etcd 兼容键值存储的场景",
+    "通过 Docker 脚本本地搭建多节点测试集群"
+   ]
+  },
+  "sha": "230a89687da6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "356f5aa1dcf3": {
+  "identity": {
+   "one_liner": "本地零依赖的 AI 代理长期记忆库，单 SQLite 文件存储，MCP 服务器接口",
+   "review": "Teresis 是运行于本机的记忆存储工具，将事实写入单个 SQLite 文件，供 Hermes Agent、Claude Code、Codex、Cursor 等 MCP 客户端共享读取。提供 CLI、Python API、HTTP 与 MCP 四种接口；写入时调用 LLM，更新用 key 覆盖并保留历史。需要 Python 3.10+，通过 pip 或 uv 安装。",
+   "highlights": [
+    "事实保存与召回不调用 LLM，写入路径确定性；key 槽位更新旧值并保留历史时间线",
+    "支持 BM25 加词干与三元组容错检索，可选通过 Ollama 或 OpenAI 兼容服务启用向量语义搜索",
+    "提供 Studio 本地界面（teresis ui）、checkpoint、引用答案、版本恢复，以及跨代理 sessions 索引"
+   ],
+   "use_cases": [
+    "为多个编码代理配置共享的本地长期记忆文件",
+    "需要按 key 管理可变事实并追溯历史版本的项目记忆管理",
+    "通过 MCP/CLI/Python 集成自有脚本，离线保存与检索代理对话事实"
+   ]
+  },
+  "sha": "356f5aa1dcf3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ae6ace7893b": {
+  "identity": {
+   "one_liner": "基于 T3 Code 运行的可视化 AI 开发工作流编排工具",
+   "review": "AgentEasel 是一个非官方工具，用于编排 AI 开发工作流并保留人工决策环节，需配合 T3 Code 运行，与 T3 Tools, Inc. 无隶属关系。技术栈含 Electron、React、TypeScript 与 SQLite。README 仅提供 pnpm 安装、开发模拟、生产构建及检查命令，具体工作流功能细节在 README 中未展开。",
+   "highlights": [
+    "提供可视化方式编排 AI 开发工作流，设计中保留人工决策环节",
+    "提供模拟演示、生产服务器（http://127.0.0.1:4310）及静态检查、测试与构建一体的 pnpm check 门禁",
+    "依赖 T3 Code 运行，仓库附带贡献、安全、支持、行为准则与许可文档"
+   ],
+   "use_cases": [
+    "使用 T3 Code 的开发者编排含人工审核节点的 AI 开发工作流",
+    "通过 pnpm dev 模拟演示先行体验工作流效果",
+    "以生产模式在本地 127.0.0.1:4310 运行工作流服务器"
+   ]
+  },
+  "sha": "0ae6ace7893b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abec6ed33b1f": {
+  "identity": {
+   "one_liner": "《深空之眼》非官方同人纪念档案馆，基于 .NET 10 Blazor + SQLite 构建",
+   "review": "这是游戏《深空之眼》的非官方同人纪念档案馆网站源码，整合 BWIKI、官方壁纸接口与客户端 v5.3.6 解包资源，收录修正者图鉴、剧情、世界观、CG、影像与原声等结构化数据。面向希望回访游戏内容的玩家。技术栈为 .NET 10 Blazor Web App（Interactive Server + Minimal API）与 SQLite；媒体文件不入 Git，本地运行需先以 Python 脚本生成数据库，且缺少媒体目录时多媒体资源无法显示。",
+   "highlights": [
+    "提供修正者、剧情、世界观、CG、壁纸、影像、音乐等页面，内容规模以仓库 data/*.json 记录（如修正者 84 名、CG 826 张、BGM 514 首）",
+    "支持 Ctrl+K 全站检索（GET /api/search）、双主题切换、Cookie 认证账号系统与 Three.js 权钥 3D 查看器",
+    "通过 Python 脚本管线将 BWIKI 与客户端解包数据合并为 JSON 并迁移至 SQLite，媒体文件存放于服务器媒体目录"
+   ],
+   "use_cases": [
+    "为已停更游戏搭建内容档案馆或纪念站，保存设定、剧情与美术素材",
+    "参考 Blazor Interactive Server + Minimal API + SQLite 的单库站点实现方式",
+    "复用其 JSON→SQLite 迁移脚本与解包数据管线处理游戏客户端资源"
+   ]
+  },
+  "sha": "abec6ed33b1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d6fbf8f8bdd": {
+  "identity": {
+   "one_liner": "AGPL-3.0 开源自托管邮件服务器与 Webmail 客户端，基于 Next.js 与 TypeScript",
+   "review": "Zinq Mail 提供网页邮件、日历与联系人以及内置邮件服务器（SMTP、IMAP、CalDAV/CardDAV）和管理控制台，可按团队以自有域名收发邮件。README 说明支持 Docker Compose 部署，数据层可选 PostgreSQL 或 SQLite，核心代码按 AGPL-3.0 许可开源，/ee 目录下的企业功能受独立商业许可约束。",
+   "highlights": [
+    "内置 SMTP、IMAP（含 IDLE push）、CalDAV/CardDAV 服务，支持 SPF/DKIM/DMARC 验证与 DKIM 签名",
+    "安全方面支持 TOTP 2FA、WebAuthn passkey、S/MIME 验证、ClamAV 病毒扫描及可选 rspamd",
+    "数据存储支持 PostgreSQL 或 SQLite，消息与附件可存本地磁盘、Backblaze B2 或 S3 兼容对象存储"
+   ],
+   "use_cases": [
+    "团队/组织在自有域名下自托管企业邮箱",
+    "需要 Webmail、日历与联系人同步（CalDAV/CardDAV）到手机与桌面客户端的个人或小团队",
+    "开发者以 SQLite 快速本地测试或以 Docker Compose 部署生产实例"
+   ]
+  },
+  "sha": "8d6fbf8f8bdd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9fe5781f629b": {
+  "identity": {
+   "one_liner": "基于知乎开放平台 API 的当日热榜 AI 简报生成器",
+   "review": "该项目通过知乎开放平台读取热榜，检索站内回答并用知乎直答生成结构化解读，标注真分歧、已共识、待验证三类状态，经独立 Kimi 终审后发布静态 JSON 页面。后端为 Flask，数据留存于 PostgreSQL，CloudBase 云函数定时触发每日两班生成任务，支持 Docker 部署。本地可用 Node.js 预览前端，模拟模式无需知乎密钥。",
+   "highlights": [
+    "每天 09:12、20:12（Asia/Shanghai）由云函数自动触发生成，公开页面读取静态 JSON 快照",
+    "审核流程要求来源绑定校验，仅 final_review.decision 为 pass 的主题公开，错配来源判为 revise 并保留旧快照",
+    "包含 62 个 Python 测试文件、15 项数据库检查、前端行为测试与 19 项线上契约验证"
+   ],
+   "use_cases": [
+    "浏览知乎每日热点争议结构并回溯原回答出处",
+    "以 Docker 或 Flask 部署定时生成热榜简报",
+    "作为黑客松参赛项目的测试与审核流程参考实现"
+   ]
+  },
+  "sha": "9fe5781f629b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9618041746c2": {
+  "identity": {
+   "one_liner": "基于 Three.js 滚动驱动的 AI 工程师作品集/简历网站",
+   "review": "这是一个为 AI agent 工程师制作的个人作品集站点，用固定 WebGL 画布配合滚动事件渲染 Three.js 场景，叠加 AI 生成的电影剧照与透明前景素材，主题为“Deploy”夜间编排空间。无构建步骤，任意静态服务器即可运行，另提供 curl 访问的纯文本版本。项目尚含占位文案，移动端响应式仍在完善。",
+   "highlights": [
+    "单文件 index.html 包含结构、CSS、场景代码与滚动编排，无构建步骤",
+    "提供终端版本：curl 访问域名时经 vercel.json 返回纯文本 curl.txt",
+    "包含 6 个章节的滚动驱动场景，已接入 10 张生成剧照中的 8 张"
+   ],
+   "use_cases": [
+    "作为 AI 工程师的在线个人作品集/简历",
+    "作为滚动驱动 WebGL 叙事页面的参考实现",
+    "通过 scripts/curl-page.sh 维护终端可读的纯文本简历页"
+   ]
+  },
+  "sha": "9618041746c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3622,5 +3622,356 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "710a90232062": {
+  "identity": {
+   "one_liner": "Rust 流处理引擎，用 YAML 定义管道，经 DataFusion 以 SQL 处理 Arrow 批数据",
+   "review": "ArkFlow 是用 Rust 编写的流处理引擎，通过 YAML 配置定义输入、处理步骤和输出，在单进程中运行管道，也可通过 Hub/Agent 控制面管理多节点。SQL 处理基于 DataFusion 运行于 Apache Arrow 批数据。组件目录涵盖 Kafka/MQTT 等输入、SQL/VRL/Python 及嵌入/LLM/向量检索处理器、多种输出与编解码器。README 提示 exactly-once 语义取决于所配置的源与汇，需核对支持模式。",
+   "highlights": [
+    "提供 YAML 配置的流处理管道，支持 CLI --validate 预校验及浏览器 Playground 运行示例",
+    "处理器包含 sql/vrl/python、Arrow 与 JSON/Protobuf 转换、lookup/embedding/llm 及 vector_search/milvus_search/pgvector_search",
+    "支持死信队列、可选 WAL、session/tumbling 窗口缓冲，以及 Hub/Agent 加 Web 控制台的配置发布与回滚"
+   ],
+   "use_cases": [
+    "从 Kafka 读取订单，用 SQL 过滤和重塑后写回其他主题",
+    "解码 Debezium CDC 事件或 Confluent Schema Registry 载荷，将数据库变更向下游传递",
+    "读取 MQTT/Modbus 设备数据并按时间窗口聚合遥测记录"
+   ]
+  },
+  "sha": "710a90232062",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "499df7712027": {
+  "identity": {
+   "one_liner": "实现 HDF5 数据模型的 C/C++ 库及文件格式规范源码仓库",
+   "review": "该仓库包含实现 HDF5 数据模型的库源码与文件格式规范，用于科学、工程与研究领域的数据管理，由 The HDF Group 维护。支持 CMake 构建、Linux 预编译包安装、HPC 并行配置及 Java Maven 构件。发布无固定周期，以功能新增和缺陷修复驱动，每个维护分支目标至少一次年度发布。",
+   "highlights": [
+    "提供库源码与 HDF5 文件格式规范，附 CMake、Windows、Cygwin、HPC 等多平台安装文档",
+    "提供 Java 绑定的 Maven 构件及 Linux 发行版预编译包仓库",
+    "运行每日构建、CVE 回归、OSS-Fuzz、VOL/VFD 连接器等持续集成与集成测试"
+   ],
+   "use_cases": [
+    "科学、工程与研究场景中管理大规模数值数据",
+    "HPC 系统上的并行数据读写与配置",
+    "需要通过 Java、netCDF、h5py 等生态读写 HDF5 文件的集成项目"
+   ]
+  },
+  "sha": "499df7712027",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7617fd499d4d": {
+  "identity": {
+   "one_liner": "开源项目集合仓库，收录 Vorma、Paranoid 等多个包。",
+   "review": "osh 是一个公开的 monorepo，用于托管 Vorma、Paranoid、Primitives、Labs 等多个项目，同时提供 Rust 包（Cargo，发布在 docs.rs）和 npm 包两套分发渠道。README 以表格形式列出各包名称、pre 版本号与文档链接。其内容为包目录索引，各项目的功能细节需查阅对应文档。",
+   "highlights": [
+    "以 Rust（Cargo/crates，文档见 docs.rs）与 npm 两种渠道发布包",
+    "包含 Vorma（vorma、vorma-build、@vorma/client）、Paranoid（paranoid、paranoid-testing）等多个子项目",
+    "提供 Primitives（primitives-rs / primitives-ts）与 Labs（labs-rs / labs-ts）等 Rust 与 TypeScript 成对包"
+   ],
+   "use_cases": [
+    "需要查找 Vorma、Paranoid 等相关包的 crates.io 或 npm 分发与文档入口时",
+    "需要在 Rust 与 npm/TypeScript 生态中同时使用同名基础库（primitives、labs）时"
+   ]
+  },
+  "sha": "7617fd499d4d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b13e1e74b97": {
+  "identity": {
+   "one_liner": "Rust 编写的 schemafull 数据库，实现 PostgreSQL wire 协议并采用位切片 SIMD 过滤索引。",
+   "review": "RasterizedDB 是用 Rust 从零实现的 schemafull 存储引擎，通过 PostgreSQL wire 协议（简单与扩展查询）让 psql、驱动和 ORM 直接连接。内部不用 B-tree，而以位切片 SIMD 过滤索引扫描行，配合 MVCC 事务、WAL 持久化和后台空间回收。默认开启可选子系统，可用 Cargo features 裁剪。",
+   "highlights": [
+    "实现 PostgreSQL v3 wire 协议（含扩展查询、SCRAM-SHA-256、TLS），并可选启用 MySQL 与 SQL Server (TDS) 协议监听",
+    "支持 MVCC 事务（READ COMMITTED / REPEATABLE READ、savepoint）、WAL checkpoint，以及基于位切片指纹的 SIMD 过滤索引和 zone maps",
+    "提供多主复制、S3 兼容备份与时间点恢复、数据库分支（创建/重置/晋升/三方合并）、存储池和每表键值存储等子系统，均为 Cargo features 可裁剪"
+   ],
+   "use_cases": [
+    "现有 PostgreSQL 客户端、驱动或 ORM 需要接入一个替代存储引擎而无需修改连接方式",
+    "需要在 x86-64 (AVX2) 或 ARM64 的 Linux/Windows 平台以 Docker、pacman 包或静态 musl 二进制部署单节点数据库",
+    "需要同一数据库同时对外提供 PostgreSQL、MySQL、SQL Server 及 Redis 兼容协议端口"
+   ]
+  },
+  "sha": "7b13e1e74b97",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8ae15b1a59a": {
+  "identity": {
+   "one_liner": "基于 JDBC 的 Windows 桌面数据库客户端，含 SQL 编辑器与结果导出",
+   "review": "Squirrel SQL 是运行在 Windows 10/11 上的 Java 桌面数据库客户端，通过 JDBC 驱动连接多种数据库引擎。它提供 SQL 编辑器、对象树浏览、结果导出为 CSV、参数化脚本和 DDL 生成等功能，面向开发者和数据分析人员。需 Java 11+ 运行时；驱动 jar 的 Java 版本需与捆绑 JRE 匹配，存储的密码以明文保存在设置文件中。",
+   "highlights": [
+    "通过 JDBC 驱动连接多种数据库引擎，每个别名维护独立会话，可同时打开多个连接",
+    "支持 SQL 编辑执行、结果导出 CSV、对象树内直接编辑表格数据（需显式提交）",
+    "支持 :name 占位符的参数化脚本、生成表 DDL 脚本、配置语句分隔符以批量执行多条语句"
+   ],
+   "use_cases": [
+    "连接远程或本地数据库执行查询并将结果导出为 CSV",
+    "通过对象树浏览和直接编辑表数据，或生成现有表的 DDL 用于文档和迁移",
+    "保存带参数占位符的可复用 SQL 脚本，每次运行时提示输入参数值"
+   ]
+  },
+  "sha": "d8ae15b1a59a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94fbf86db575": {
+  "identity": {
+   "one_liner": "基于 go-kratos 的用户行为分析平台，含 25 种分析模型与 Kafka 入仓 OLAP 数仓",
+   "review": "GoWind UBA 是一个基于 go-kratos 微服务框架实现的用户行为分析（UBA）平台，提供事件、漏斗、留存、归因、路径、分群及游戏专项共 25 个分析模型。数据由多端 SDK 经 Collector 服务写入 Kafka，由 Doris Routine Load 或 ClickHouse 表引擎拉取入仓；支持多租户隔离、风险规则告警与 Superset 报表。需 Go 1.25+、Node 20+、Docker 等环境，提供 Linux/macOS/Windows 环境脚本与两种 Docker 部署模式。",
+   "highlights": [
+    "提供 25 个分析模型，分为通用行为分析（10 个）、用户深度洞察（9 个）、游戏专项（6 个）三类",
+    "支持 ClickHouse 与 Apache Doris 二选一的 OLAP 存储，事件由 Collector 写入 Kafka，入仓由 OLAP 引擎自身拉取完成",
+    "提供覆盖 Web、小程序、Android、iOS、Flutter、Unity、Unreal、HarmonyOS 及 Go/Java/Python 服务端的多个采集 SDK，支持自动埋点、离线补发与采样合规"
+   ],
+   "use_cases": [
+    "网站或 App 需要收集、分析用户行为事件（漏斗、留存、路径、分群等）的团队",
+    "游戏产品的运营与数值分析场景（关卡、付费分层、LTV、滚服留存、PCU/ACU、经济系统）",
+    "需要多租户隔离部署、风险规则告警与 Apache Superset 报表对接的组织"
+   ]
+  },
+  "sha": "94fbf86db575",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6fcda97db70": {
+  "identity": {
+   "one_liner": "越南零售燃油价格的 REST API，从12个来源和63个省份抓取数据。",
+   "review": "VietFuel API 是一个用 TypeScript 和 Hono 编写、部署在 Cloudflare Workers 上的开源服务，用于查询越南 12 个分销来源、63 个省份（第一区和第二区）的零售燃油价格。数据通过 HTTP 抓取，历史记录存储在 Cloudflare D1 或 SQLite 中，保留 90 天，并提供 Web 仪表盘、npm CLI (`vietfuel`) 以及面向 LLM 的文档（/llms.txt, /docs.md）。它面向需要越南燃油价格数据的开发者、CLI 用户和 AI Agent。它可以通过 Node.js、Wrangler 或 Docker 在本地运行，公共端点有速率限制（每 IP 每分钟 60 次请求）。管理端点需要 Bearer token。",
+   "highlights": [
+    "从 12 个分销来源和 63 个省份（第一区和第二区）提供燃油价格数据，并通过 /openapi.json 自动生成 OpenAPI 3.1 规范。",
+    "提供四种访问渠道：REST API、支持 --json 输出和 --lang en 的 npm CLI (`vietfuel`)、提供 VI/EN 双语 10 页仪表盘的 Web 界面，以及 LLM 文档（/llms.txt, /llms-full.txt, /docs.md, /dev-docs.md）。",
+    "使用 Cron 调度存储 90 天价格历史记录，并进行去重，并在周四 14:00–16:59 价格调整窗口内每 15 分钟运行一次；在 Cloudflare Workers 上通过 Edge Cache/KV 响应，设置速率限制（每 IP 每分钟 60 次请求，历史记录和省份查询为每分钟 25 次请求）。"
+   ],
+   "use_cases": [
+    "通过 GET 端点（例如 /api/v1/fuel-prices/province/:slug, /api/v1/history）以编程方式查询当前和历史越南燃油价格。",
+    "将文档端点（/llms.txt, /dev-docs.md）和 API 规范集成到 AI Agent 或 LLM 工作流中，这些工作流使用燃油价格数据。",
+    "通过仪表盘页面浏览价格（/live, /history, /stations），或使用 vietfuel CLI 在终端中进行交互式查询。"
+   ]
+  },
+  "sha": "d6fcda97db70",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "814f1410000b": {
+  "identity": {
+   "one_liner": "面向餐饮业的开源餐厅管理系统，含POS、KDS与订座功能",
+   "review": "Openfront Restaurant 是 Openfront 平台针对餐饮行业的专用版本，基于 Next.js 15 与 KeystoneJS 6（GraphQL API）构建，使用 PostgreSQL 与 Prisma ORM。提供 POS 点单、厨房显示屏（KDS）、桌台管理、菜单工程与候位/预订等功能，面向餐厅经营者和员工使用。项目开源且可自托管，采用 MIT 许可证，首次运行通过 /dashboard 的引导流程完成初始化（无 seed 脚本），服务器端无定时任务。",
+   "highlights": [
+    "提供 POS 点单、KDS 厨房显示、桌台与座位管理、菜单管理、候位与预订（含短信通知）等模块",
+    "支持基于角色的权限控制（菜单管理、POS/KDS 访问、候位管理、报表查看等），并内置通过 MCP 调用 API 的 AI 助手",
+    "技术栈为 Next.js 15（App Router）+ KeystoneJS 6（GraphQL）+ PostgreSQL/Prisma，实时更新基于 GraphQL Subscriptions 与 SWR"
+   ],
+   "use_cases": [
+    "餐厅前厅点单与支付处理，支持拆单、复杂改料与桌台状态跟踪",
+    "后厨订单管理与出餐协调（KDS 实时接收 POS 订单）",
+    "在线点餐、菜单维护与候位/预订的统一管理平台自托管部署"
+   ]
+  },
+  "sha": "814f1410000b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "09b081c123c4": {
+  "identity": {
+   "one_liner": "风暴英雄数据统计网站 Heroes Profile 的开源源码仓库",
+   "review": "该仓库包含 Heroes Profile 网站的完整源码，基于 Laravel、Vue3、Tailwind 和 Vite 构建，使用 MySQL 存储账户与电竞数据、ClickHouse 存储逐局比赛数据。README 提供本地与 Docker 部署步骤、多个数据库 schema 的迁移脚本、示例种子数据，以及分层测试套件和 Playwright 浏览器爬取测试，适合希望自行部署或参与开发的用户。",
+   "highlights": [
+    "双数据库架构：MySQL 8.4 存储账户、玩家、电竞数据，ClickHouse 26.8 存储每局每玩家一行的比赛数据（hp.games）",
+    "提供 hp:test 分组测试套件（full/user/backend/unit/schema/old）及 Vitest 组件测试、Playwright 浏览器测试，测试使用独立容器与冻结时钟",
+    "内置迁移与种子脚本，可用 php artisan analyticaldb:schema 创建 ClickHouse 表结构，种子数据基于 patch 2.55.4.91418"
+   ],
+   "use_cases": [
+    "本地或 Docker 环境自建 Heroes Profile 网站实例",
+    "为该站点开发功能、修复缺陷并运行其测试体系验证改动",
+    "研究其 Laravel+Vue3+MySQL+ClickHouse 的项目组织与测试快照机制"
+   ]
+  },
+  "sha": "09b081c123c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63f668d60f99": {
+  "identity": {
+   "one_liner": "以 Markdown 文件加规则化代码归档管理 AI 智能体长期记忆的 Python 本地工具包",
+   "review": "Agent Memory Forest 是一个 Python 包和 `forest` 命令，将智能体学到的内容以纯 Markdown 页面存于本地编号文件夹，由代码而非模型决定每条事实的存放位置与升层时机。它通过 `forest mcp` 提供 MCP 检索服务器，支持多智能体各自的原始通道、共享树和读取范围。运行需 Python 3.11+ 和 POSIX 文件系统（Windows 走 WSL2），仅依赖标准库，当前版本 1.0.0b3 为 beta。它不读取特定智能体程序会话格式，需按指南编写导出器，且不含引擎或定时器，整理任务由智能体按计划执行。",
+   "highlights": [
+    "以纯 Markdown 页面和编号文件夹存储记忆，除可选向量检索外均可离线运行",
+    "提供 `forest mcp` 服务器，含 memory_search、memory_read、memory_timeline、memory_navigate、memory_log 五个工具",
+    "支持多智能体：每智能体原始通道、一次一个写入者、读取范围与两种归档策略"
+   ],
+   "use_cases": [
+    "为长周期运行的智能体或智能体团队维护可人工阅读、可校正的本地记忆库",
+    "通过 MCP 客户端让智能体在对话中检索、读取和记录记忆内容",
+    "需要审计事实来源与演变历史、不允许静默删除记录的知识管理场景"
+   ]
+  },
+  "sha": "63f668d60f99",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "950a349604b3": {
+  "identity": {
+   "one_liner": "自托管 RSS 阅读器，本地 AI 管线将订阅内容转为可检索知识",
+   "review": "Alt 是一套自托管的 RSS 阅读与知识管理平台，通过 Docker Compose 在本机运行收集、摘要、标签、搜索、RAG 问答等服务，无需云端 LLM 密钥。它采用事件日志与读模型架构，服务间经 mTLS 通信。运行需 Docker Compose 5.4+ 及一块支持 CUDA 或 Vulkan 的 GPU；可选 Inoreader 同步等集成默认关闭。",
+   "highlights": [
+    "支持 RSS/OPML 订阅，每小时轮询并按日限额收取文章",
+    "本地模型生成文章摘要、标签、3 天回顾、主题卡片与带引用的 RAG 问答",
+    "基于事件日志的只追加存储，读模型可重建，主题页面按版本保存"
+   ],
+   "use_cases": [
+    "在本地聚合 RSS 订阅并生成摘要、标签以便回溯检索",
+    "对自己读过的文章库进行带引用来源的问答",
+    "按主题整理已读内容并维护版本化主题页"
+   ]
+  },
+  "sha": "950a349604b3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1378b64c161e": {
+  "identity": {
+   "one_liner": "面向 KOReader 电纸书的年度阅读回顾插件，生成9个墨水屏页面和手机分享卡片。",
+   "review": "Kindle Wrapped 是 KOReader 阅读器插件（Lua 编写，AGPL-3.0），读取 KOReader 自带阅读统计的 SQLite 数据，生成年度阅读回顾：阅读时长、最爱书籍、连续阅读天数、读完书目等。需已越狱的 Kindle 并安装 KOReader，且只统计在 KOReader 中的阅读记录，Amazon 原生阅读器的数据不计入。",
+   "highlights": [
+    "纯 Lua 核心实现 SQL 聚合、指标计算与 MOBI 封面读取，可用 luajit 独立测试（112 条单元测试）",
+    "通过二维码在同一局域网内将 10 张故事卡片传到手机，服务器使用一次性令牌且空闲 5 分钟自动关闭",
+    "只读取数据不修改，处理全部在本机完成，不连接互联网"
+   ],
+   "use_cases": [
+    "越狱 Kindle + KOReader 用户查看年度阅读统计与读完书目墙",
+    "将年度阅读回顾保存为图片分享到 Instagram 等社交平台",
+    "在彩色墨水屏设备上以彩色显示回顾页面和书籍封面"
+   ]
+  },
+  "sha": "1378b64c161e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59b0f27eee4b": {
+  "identity": {
+   "one_liner": "以自然语言描述任务生成 AI 代理与工作流并在沙箱中运行的开源编排平台",
+   "review": "Werker 接受用户对任务的自然语言描述，生成相应的 AI 代理和工作流并运行；代理在沙箱中执行代码和生成文件，而非仅调用 API。它还支持编排 factory（含 lead 与专家的代理团队，最多四组），统一记录团队的运行、文件与成本。项目采用 MIT 许可，提供自托管方案，托管云处于规划阶段。适合需要多代理协作与自动化工作流的开发者。",
+   "highlights": [
+    "用户描述任务后自动生成代理与工作流并运行",
+    "代理在沙箱（gVisor）中运行代码并产出文件",
+    "支持 factory：含 lead 与专家的代理团队，最多四个团队，统一保存运行、文件与成本"
+   ],
+   "use_cases": [
+    "以自然语言描述代替手工拼接流程节点来构建自动化工作流",
+    "需要多个代理（lead 与专家）协作完成复杂任务并集中管理产物与成本",
+    "在沙箱环境中运行代理代码并生成文件产出"
+   ]
+  },
+  "sha": "59b0f27eee4b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "311a3b0b4d91": {
+  "identity": {
+   "one_liner": "自托管的 AI 智能体记忆引擎，以 Go + SQLite 实现事实版本化存储与本地混合检索。",
+   "review": "Recall 是一个自托管记忆引擎，接收聊天记录、笔记、URL 或文件，从中提取短事实并随内容变化维护版本。它面向希望在自控硬件上为 Claude Code、claude.ai 及自有应用提供共享记忆的开发者。关键机制包括 SQLite FTS5 与 sqlite-vec 混合检索、ONNX 本地嵌入，以及通过 REST API 和 MCP 服务器供智能体调用。项目处于实验阶段，README 提示版本间可能变动，需自行备份。",
+   "highlights": [
+    "事实版本化：新旧内容冲突时写入新版本并关闭旧版本，保留历史；无法判断时标记双方待人工审核",
+    "本地混合检索：SQLite FTS5 与 sqlite-vec 以倒数排名融合合并，搜索路径不调用 LLM",
+    "提供 REST API、MCP 服务器（支持 API key 或 OAuth 2.1）和 Web dashboard 三种访问方式"
+   ],
+   "use_cases": [
+    "让 Claude Code、claude.ai 与自有应用共享同一份用户画像与项目事实记忆",
+    "通过 MCP 协议为支持该协议的智能体提供记忆查询与写入工具",
+    "导入 Gmail 或支持 changes feed 的应用内容，定期提取事实并生成每日待办摘要"
+   ]
+  },
+  "sha": "311a3b0b4d91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "01cb7833a1d9": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 openGauss database/sql 驱动，使用原生 3.51 线协议，无 cgo。",
+   "review": "该项目为 openGauss 数据库提供符合 database/sql 接口的 Go 驱动，通过原生线协议 3.51 通信，构建时不依赖 cgo、外部客户端库或 C 编译器。面向需要在 Go 应用中直连 openGauss 的开发者。驱动支持 PG/A/B/C/D 兼容模式声明，在 B 模式下使用反引号引用标识符；占位符统一使用 $n 形式，不改写 ? 或 :name。文档说明离线协议测试已完成，实测覆盖 openGauss 7.0.0 三种模式，5.x/6.x、C/D 模式与 HA 尚未覆盖。",
+   "highlights": [
+    "纯 Go 实现，使用 openGauss 原生线协议 3.51，构建无需 cgo 或 C 编译器",
+    "支持 PG/A/B/C/D 兼容模式声明，模式感知的标识符引用（B 模式用反引号）",
+    "支持 libpq 风格 DSN 与 URL、SSL（含 verify-full）、COPY、LISTEN/NOTIFY、逻辑解码、数组、向量类型探测"
+   ],
+   "use_cases": [
+    "Go 应用通过 database/sql 接口连接 openGauss 数据库",
+    "需要在 A/B 兼容模式下进行 COPY 导入或 LISTEN/NOTIFY 通知监听的应用",
+    "从 lib/pq 或 pgx 迁移 DSN 配置、复用 TimeZone/search_path 等运行时参数的场景"
+   ]
+  },
+  "sha": "01cb7833a1d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c98ddf2c283": {
+  "identity": {
+   "one_liner": "openGauss 的 GORM 方言器，基于 go-opengauss 驱动适配五种兼容模式",
+   "review": "该项目是 GORM 的 openGauss 方言器，基于 go-opengauss 纯 Go 驱动实现，供使用 GORM 访问 openGauss 7.x 数据库的 Go 开发者使用。启动时读取服务器版本与兼容模式，在 B/C/D 模式下将 upsert 转为 ON DUPLICATE KEY UPDATE，并按模式选择引号风格；支持声明式兼容模式校验、外部连接池接入与 63 字节标识符截断。6.x/5.x 服务器未验证。",
+   "highlights": [
+    "支持 A、B、C、PG、D 五种兼容模式，按模式生成 upsert 语句与标识符引号",
+    "启动时读取服务器版本与兼容模式并暴露诊断接口，支持通过 Config 或 DSN 显式声明模式",
+    "CGO 非必需，驱动与方言器均为纯 Go；110 项离线测试可在无数据库环境运行"
+   ],
+   "use_cases": [
+    "在 GORM 项目中通过 openGauss 7.x 作为后端数据库",
+    "使用外部 *sql.DB 或连接池与 openGauss 配合，且不希望方言器改动池配置",
+    "需要在 B/C/D 兼容模式下使用 upsert 并处理 RETURNING 与主键更新限制的应用"
+   ]
+  },
+  "sha": "5c98ddf2c283",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

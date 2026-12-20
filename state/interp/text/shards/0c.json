@@ -4122,5 +4122,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5a4d7d7c81be": {
+  "identity": {
+   "one_liner": "面向 Node.js 的 MySQL 客户端驱动，API 兼容 Node MySQL",
+   "review": "MySQL2 是一个 Node.js 的 MySQL 客户端驱动，其协议解析代码由 MySQL-Native 重写而来，API 与 Node MySQL（mysqljs）大体兼容，两个团队正在 mysqljs 组织下协作抽取共享代码。适用于需要连接 MySQL 的 Node.js 应用；无原生绑定，可安装于 Linux、macOS 和 Windows，使用 TypeScript 需额外安装 @types/node。",
+   "highlights": [
+    "支持预处理语句、二进制日志协议、压缩、SSL、认证切换与连接池",
+    "提供 Promise 封装与自定义流支持，扩展了编码和排序规则支持",
+    "无原生绑定，可在 Linux、Mac OS 或 Windows 上通过 npm 安装"
+   ],
+   "use_cases": [
+    "在 Node.js 应用中连接和查询 MySQL 数据库",
+    "从使用 Node MySQL（mysqljs/mysql）的项目迁移并使用其额外特性",
+    "需要使用预处理语句或连接池等特性访问 MySQL 的场景"
+   ]
+  },
+  "sha": "5a4d7d7c81be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84d623ba2154": {
+  "identity": {
+   "one_liner": "面向 AI 代理与 RAG 的权限感知混合检索引擎，基于 Postgres + pgvector，经 MCP 提供服务。",
+   "review": "Louvain Engine 是一个自托管检索引擎：通过文件读取器将文档索引为段落、向量和关键词，存入 Postgres 与 pgvector，在每条查询中先执行权限检查（权限围栏写入 WHERE 子句），再融合向量与关键词检索，经 MCP 或 HTTP 返回带来源的文档。面向需要在检索中接入文档权限的企业 AI 代理与 RAG 应用，使用 Docker Compose 一条命令启动，要求 Node 22 与 pnpm 10。",
+   "highlights": [
+    "提供 louvain_search_sources、louvain_lookup_source、louvain_read_source 三个 MCP 工具，支持向量与关键词融合检索、按标识符精确查找和分页全文读取",
+    "权限检查置于每条查询语句的 WHERE 子句中，不可读文档不参与排序、计数、分页或返回",
+    "插件体系涵盖文件读取器、来源、检索器、重排序器与表面；配置文件缺省字段保留默认值，支持多配置档案切换"
+   ],
+   "use_cases": [
+    "为接入 MCP 的 AI 代理提供带权限围栏的公司文档检索",
+    "自托管的 RAG 文档索引与查询管道（含 PDF、Word、Excel 等格式读取与可选重排序）",
+    "多配置档案场景：为不同语料与索引维护独立的检索配置"
+   ]
+  },
+  "sha": "84d623ba2154",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c0d1e58ec94": {
+  "identity": {
+   "one_liner": "本地多数据库 MCP 服务器，对 AI 代理的 SQL 访问施加策略守卫与人工审批。",
+   "review": "这是一个面向 AI 代理（Cursor、Claude Desktop、VS Code）的本地 MCP 服务器，支持连接 MySQL、Postgres 和 SQL Server。读取操作经策略守卫放行，写入需通过两次人工弹窗审批（MCP elicitation）才能执行，并提供本地 Admin UI 管理凭据。凭据存储于本地 SQLite 并加密，密码不出现在工具输出中。运行需 Python 3.11+，使用 SQL Server 时需 ODBC Driver 17/18；日常使用不依赖 Docker 或云服务。",
+   "highlights": [
+    "提供 14 个 MCP 工具，包括连接解析、SQL 分类/解释、读写执行与审计日志查询",
+    "分层安全模型：policy.yaml 类别放行/拒绝、语句守卫（单语句、LIMIT 强制、限速、超时/行数上限）、写入双重人工审批、错误熔断器",
+    "凭据保存在本地 SQLite 控制库并用 DB_MCP_CREDS_KEY 加密，不通过 MCP 工具返回"
+   ],
+   "use_cases": [
+    "在 IDE 内让 AI 代理查询本地或私有网络中的 MySQL、Postgres、SQL Server 数据库",
+    "需要对 AI 生成的写入/DDL 语句进行人工审批与审计留痕的团队环境",
+    "通过目录式多租户 infra 配置集中管理多组数据库连接凭据"
+   ]
+  },
+  "sha": "1c0d1e58ec94",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1de208fc0a3b": {
+  "identity": {
+   "one_liner": "本地优先的 AI 学习材料生成与阅读工作台，以可恢复任务链组织生成流程",
+   "review": "AI Edu 2.0 是本地优先、面向单用户的学习材料生成与阅读工作台，技术栈为 Next.js 16 前端加 Python 3.12/FastAPI/SQLite 后端。用户用自然语言描述学习需求，系统按理解规划、材料证据、生成、correctness-only 质检、定向修复的链路产出教程、练习和试卷。任务支持暂停恢复、调用预算、幂等回执与 unknown 隔离；质检仅核对题答正确性，教学效果等项保持未验证状态。",
+   "highlights": [
+    "支持文本、Markdown、CSV、PDF、DOCX、PPTX、EPUB 及图片类材料上传，保留原文、来源、版本与校验信息",
+    "质检使用 correctness_only.v1，发现可定位错误时生成 RepairDirective 进行定向修复并复检",
+    "任务链记录每次模型调用的阶段、耗时、token、费用与停止原因，支持暂停、恢复与中断后继续"
+   ],
+   "use_cases": [
+    "自学新主题：生成带例子、练习与答案的教程，在阅读页使用目录、问题标记和问答学习",
+    "教师准备练习与试卷：指定题型、题量、难度生成题答配对内容并导出",
+    "将已有资料或 Markdown 文档整理成学习路线、阅读指引和补充练习"
+   ]
+  },
+  "sha": "1de208fc0a3b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10eb15046742": {
+  "identity": {
+   "one_liner": "基于 JavaFX 21 与 SQLite 的宿舍管理系统桌面应用",
+   "review": "这是土耳其柯克拉雷利大学软件架构与设计课程的学期项目，由三人团队分八个阶段开发。系统用 Java 21 和 JavaFX（FXML）实现宿舍学生与员工两类角色的宿舍管理功能，采用「界面—服务—DAO—SQLite」分层架构，并应用 Singleton、Factory、Strategy、State、Observer 等设计模式，附带 UML 图、设计模式文档和 193 个 JUnit 5 测试。数据库文件首次启动时自动创建，旧版本结构可自动升级。",
+   "highlights": [
+    "提供学生与宿舍员工两类角色界面：学生可查看个人资料、房间与室友信息并提交/取消请假申请；员工可管理学生、楼栋与房间的增删改查，执行房间分配与调换，审批请假申请",
+    "采用分层架构（JavaFX Controller → Service → DAO → SQLite），README 中列出 Singleton、Factory/Abstract Factory、Template Method、Strategy、State、Observer 六种设计模式的实现位置",
+    "包含 193 个 JUnit 5 自动化测试，测试使用内存 SQLite 与临时数据库文件；首次运行自动生成数据库文件并加载 schema 与示例数据，旧数据库通过 migrations 目录自动升级"
+   ],
+   "use_cases": [
+    "宿舍场景中记录学生信息、房间容量与入住分配，供宿舍员工进行房间调换与入住规则校验（容量限制、单一有效入住）",
+    "处理学生请假申请的创建、取消、审批与驳回流程，并按日期范围列出请假学生",
+    "作为软件架构课程的教学参考项目：其代码按设计模式组织，配套 UML 图与设计模式说明文档"
+   ]
+  },
+  "sha": "10eb15046742",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0548bfeea3db": {
+  "identity": {
+   "one_liner": "单 Node 进程加 SQLite 文件实现的自托管 git 代码托管平台",
+   "review": "Kova 是一个自托管 git 代码托管平台，用单个 Node 进程、git 二进制和一个 SQLite 文件运行，提供代码浏览、带评审的拉取请求、看板问题和工时记录。面向想自托管的小型团队，通过 Docker 容器部署，需备份的仅为 /data 目录。README 提示项目尚处早期，建议升级前阅读发布说明。",
+   "highlights": [
+    "拉取请求支持行内评论、建议修改、待审评审与批准，可在浏览器中解决冲突，受保护分支规则在 HTTP 和 SSH 推送时均强制执行",
+    "兼容 GitHub 的 URL 结构、webhook JSON 和提交状态 API，并可通过 act_runner 或 Forgejo runner 运行 GitHub Actions 工作流",
+    "提供用户与组织、TOTP/passkeys/LDAP/OpenID Connect 登录、Git LFS、wiki、OpenAPI 描述的 JSON API，以及位于 /api/mcp 的 MCP 服务器"
+   ],
+   "use_cases": [
+    "小团队以单容器加单备份目录的方式自托管代码仓库与评审流程",
+    "需要看板、工时记录和按小时费率报表的场景，替代另行搭配工时工具",
+    "已有依赖 GitHub webhook 或 commit status API 的 CI 与聊天集成，希望继续使用这些集成的环境"
+   ]
+  },
+  "sha": "0548bfeea3db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "759d22e03ff1": {
+  "identity": {
+   "one_liner": "本地导入并索引 Google AI 聊天记录的 MCP 服务器与 CLI",
+   "review": "该项目是一个 MCP 服务器与 CLI 工具，通过 URL 抓取、Chrome CDP 同步或 Google Takeout 导入 Gemini、AI Studio、NotebookLM、搜索 AI Mode 等表面的会话，将内容存为本地 Markdown 并写入 SQLite FTS5 索引。面向在 Google Antigravity、Claude Code、Cursor 等 MCP 客户端中复用聊天记录的用户。私有会话抓取需一次性在专用 Chrome 配置中登录 Google 账号。",
+   "highlights": [
+    "支持 URL 直投抓取、Chrome CDP 实时同步与 Google Takeout 文件导入三种数据来源",
+    "使用 SQLite FTS5 提供全文搜索，并生成带高亮片段的结果",
+    "公开 Gemini 分享链接通过 HTTP + batchexecute RPC 无需浏览器与登录即可抓取"
+   ],
+   "use_cases": [
+    "在 Antigravity/Claude Code/Cursor 中粘贴 Google AI 会话 URL 继续对话或据此构建项目",
+    "将分散在各 Google AI 产品中的历史会话统一同步为本地可搜索知识库",
+    "导入 Takeout 导出文件对 My Activity、Ask Maps、YouTube AI 等记录进行离线索引"
+   ]
+  },
+  "sha": "759d22e03ff1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3ce908ecf82": {
+  "identity": {
+   "one_liner": "扩展 TiDB 实现对 Apache Iceberg 表只读 SQL 查询的分支",
+   "review": "TiLake 基于 TiDB v8.5.8 分支实现，通过 CREATE CATALOG 语句注册 REST 或 Hive Metastore 目录，直接读取 S3 兼容存储上的 Parquet 文件，无需先导入 TiKV，支持在一条 SQL 中与 TiDB 原生表做 JOIN。仅支持 SELECT（autocommit 模式），不支持显式事务、锁读和 Iceberg 写入。适合已有 TiDB 与 Iceberg 数据湖的团队。",
+   "highlights": [
+    "支持查询 Iceberg v1/v2 Parquet 表，含 v2 position 与 equality deletes",
+    "可按 ID、tag 或时间戳读取历史快照，并支持运行时文件裁剪",
+    "提供 ICEBERG_CATALOG_ADMIN 权限控制及本地 Go 测试入口"
+   ],
+   "use_cases": [
+    "在 MySQL 客户端中用单条 SQL JOIN TiDB 实时表与 Iceberg 湖表",
+    "不导入数据直接查询 S3 上的 Parquet 数据文件",
+    "按快照 ID、tag 或时间戳进行历史数据读取"
+   ]
+  },
+  "sha": "c3ce908ecf82",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a0851fa46da": {
+  "identity": {
+   "one_liner": "在单一 Ubuntu 环境实测 6 大数据库 8 类指标的基准报告",
+   "review": "该项目在 Ubuntu 24.04（4 vCPU/15.1 GiB）上安装 PostgreSQL 16、MySQL 8.0、Redis 7、MongoDB 8、CockroachDB v25（1/3 节点 Raft）与 TiDB v8.5，以统一客户端与 55.5 万行数据集测量响应时间分布、PSS 内存、连接扩展、MVCC、分析 SQL 及 Raft 共识开销，结果发布为 GitHub Pages 报告并附复现脚本。适用对象为需要在同一环境核对多种数据库实测数据的用户。",
+   "highlights": [
+    "覆盖 6 款引擎 7 种配置，统一客户端（psycopg2/MySQLdb/hiredis/pymongo）、127.0.0.1 明文与多进程并发执行",
+    "内存采用 /proc smaps_rollup 汇总进程树 PSS 计量，TiDB 分析 SQL 亦记录禁用 Coprocessor 缓存的纯执行时间",
+    "benchmark/ 目录含确定性种子数据生成器与 PostgreSQL/MySQL 独立实例管理脚本，支持复现"
+   ],
+   "use_cases": [
+    "在同一硬件环境复现并核对多种数据库的响应时间与内存数据",
+    "评估 ACID 持久化选项（AOF/j:false→j:true）与 Raft 共识带来的写入延迟变化",
+    "对比 RDBMS JOIN、MongoDB $lookup 与 NewSQL 向量化执行在多表查询上的运行时长"
+   ]
+  },
+  "sha": "8a0851fa46da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

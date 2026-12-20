@@ -4029,5 +4029,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bdf252339b12": {
+  "identity": {
+   "one_liner": "Go 编写的通用 SQL 数据库命令行界面，交互模式仿照 psql",
+   "review": "usql 是用 Go 编写的通用数据库命令行工具，支持 PostgreSQL、MySQL、Oracle、SQL Server、SQLite3 等多种 SQL 及 NoSQL 数据库。其交互模式仿照 PostgreSQL 的 psql，支持变量、反引号、反斜杠命令等核心特性，另提供多数据库间复制、基于上下文的补全与终端图形。适合需要在多种数据库上沿用 psql 使用习惯的管理员和开发者。可通过 Release 二进制、apt、dnf、Homebrew、AUR、go install 或 Docker 镜像安装。",
+   "highlights": [
+    "以 psql 为模型，支持变量、反引号、反斜杠命令等 psql 核心特性",
+    "支持多种 SQL 与 NoSQL 数据库，并提供数据库间复制功能",
+    "提供 Release 二进制、apt、dnf、Homebrew、AUR、Go、Docker 等多种安装途径，包内含静态二进制与 man 手册页"
+   ],
+   "use_cases": [
+    "需要在同一命令行工具中连接多种 SQL/NoSQL 数据库的场景",
+    "习惯 psql 操作方式、需管理非 PostgreSQL 数据库的数据库管理员与开发者",
+    "在数据库间复制数据或需要上下文补全、终端图形的命令行操作场景"
+   ]
+  },
+  "sha": "bdf252339b12",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3a819a4de19": {
+  "identity": {
+   "one_liner": "单机自托管的 Cloudflare Workers 兼容平台，以单个 Rust 二进制提供运行时与控制面",
+   "review": "open-compute 是一个自托管平台，在用户自有单机上运行 Cloudflare Workers 兼容的编程模型，支持 KV、D1、R2、Durable Objects、Queues、Cron 等绑定。Worker 代码运行在经校验固定的 workerd fork 上，控制面 ocd 为单个 Rust 进程，元数据存于内嵌 SQLite，对象存储默认本地文件系统、可选 S3 兼容存储。适用于希望在自有硬件上运行 Workers 模型的开发者；它不提供全球边缘网络与多副本高可用。",
+   "highlights": [
+    "提供 Workers、KV、R2、D1、Durable Objects、Queues、Cron、Vectorize、AI Search 等绑定的兼容实现，兼容面可用 ocd capabilities --json 查询",
+    "单个 Rust 二进制包含运行时、控制面、调度器与产品绑定，元数据使用内嵌 SQLite，无需外部数据库或缓存 sidecar",
+    "部署为不可变的内容寻址单元，支持指针式升级与回滚；租户能力在 capability 层强制隔离"
+   ],
+   "use_cases": [
+    "在自有单机或自管服务器上运行标准 module workers 及其绑定",
+    "需要本地一致性与单节点部署、不依赖 Kubernetes 或分布式控制面的场景",
+    "通过原生扩展（Service Binding + Cap'n Proto）让 Worker 调用本地硬件或内部服务"
+   ]
+  },
+  "sha": "c3a819a4de19",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5c48a5eea0d": {
+  "identity": {
+   "one_liner": "面向招聘人员的开源候选人/求职申请跟踪系统（ATS）",
+   "review": "OpenCATS 是一个免费开源的候选人/求职申请跟踪系统，用 PHP 与 MySQL 构建。它供招聘人员和招聘团队使用，覆盖从职位发布、候选人申请到候选人筛选与提交的招聘流程。README 特别说明需在 Apache 或 Nginx 上禁止对 attachments/ 与 upload/ 目录的直接 HTTP 访问，由 PHP 统一提供经授权的下载与备份进度服务。",
+   "highlights": [
+    "提供从职位发布、候选人申请到候选人筛选与提交的全流程招聘管理",
+    "支持通过 PHP 提供经授权的附件下载与备份进度轮询",
+    "提供 Apache .htaccess 规则与 Nginx deny 配置以限制附件目录的直接 HTTP 访问"
+   ],
+   "use_cases": [
+    "招聘机构（staffing agencies）管理候选人招聘流程",
+    "招聘团队跟踪职位发布与候选人申请状态",
+    "自建服务器部署并自定义附件存储安全规则的团队"
+   ]
+  },
+  "sha": "b5c48a5eea0d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71a4d2ca3fdd": {
+  "identity": {
+   "one_liner": "基于 Fastify + Kysely + JWT 认证的 REST API 脚手架项目",
+   "review": "这是一个 Node.js REST API 样板项目，使用 Fastify 框架、Kysely 查询构建器和 JWT 认证，面向需要快速启动 API 服务的开发者。项目用 TypeScript 编写，提供 docker-compose 启动的 PostgreSQL 数据库、基于真实数据库的测试套件、Prometheus 指标端点和健康检查路由，构建要求 100% 测试覆盖率。许可证为 MIT。",
+   "highlights": [
+    "使用 TypeScript 编写，支持开发模式下的重编译和自动重启（npm run dev:watch）",
+    "提供 GET /health 健康检查路由（事件循环压力或数据库无响应时返回 503）和受 HTTP Basic 保护的 GET /metrics 路由，输出 Prometheus 格式的 Node.js 指标",
+    "测试套件使用真实测试数据库（查询构建器不做 mock，仅 mock 邮件模块），构建在覆盖率低于 100% 时失败"
+   ],
+   "use_cases": [
+    "搭建带 JWT 认证和 PostgreSQL 数据库的 REST API 服务的起点模板",
+    "需要健康检查、Prometheus 指标接入负载均衡或 Kubernetes 探针的 API 部署场景",
+    "作为包含测试、代码检查（oxlint）和 Docker 构建流程的 TypeScript 项目结构参考"
+   ]
+  },
+  "sha": "71a4d2ca3fdd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c1604cd6c93": {
+  "identity": {
+   "one_liner": "单 JAR 启动的异构数据库同步工具，浏览器配置，支持全量、轮询与日志 CDC。",
+   "review": "Jync 是用 Java/Spring Boot 构建的数据库同步工具，单个 jar 启动后通过浏览器完成建连接、选表与调度配置，在 36 种预设数据库类型（含 19 种国产库）间同步结构与数据，提供全量基线、轮询增量、六类日志 CDC、ETL 工作流与 Redis 投影等通路。自身不依赖 Kafka、Flink、ZooKeeper。默认用内置 H2 元数据库，生产可换 MySQL/PostgreSQL/达梦等外部库；要求 JDK 17+，部分数据库驱动需自备 jar。",
+   "highlights": [
+    "提供全量分块并行同步（keyset 分块与检查点续传）、只读轮询增量及 MySQL binlog、Oracle LogMiner、达梦 LogMiner、PostgreSQL 逻辑解码、SQL Server CDC、崖山 YStream 六类日志 CDC",
+    "支持一源多目标分发（各目标独立位点）、Kafka/RocketMQ 双向事件通道、Redis 缓存投影与 DAG 编排的 ETL 工作流",
+    "内置三角色权限、口令加密存储、国密套件（SM4-GCM/SM3）选项，元数据库可替换为 MySQL/PostgreSQL/Oracle/达梦/崖山/金仓/GaussDB"
+   ],
+   "use_cases": [
+    "信创环境下的异构数据库迁移与数据集成（内网离线部署）",
+    "生产库实时同步：一源多目标分发至报表库、查询库、灾备库等下游",
+    "按 SQL 取数的跨库 ETL 加工与多任务 DAG 编排调度"
+   ]
+  },
+  "sha": "3c1604cd6c93",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1d6bcaaad83": {
+  "identity": {
+   "one_liner": "MySQL 备份守护进程，基于 XtraBackup 与 binlog 实现备份与时间点恢复",
+   "review": "MyHoard 是一个创建、管理和恢复 MySQL 备份的守护进程，备份可存储于 AWS S3、Google Cloud Storage、Azure 等对象存储。它内部使用 Percona XtraBackup 做全量/增量备份，并以批次方式将备份的 binlog 呈现为 relay log 供 SQL 线程回放，实现 PITR。需 Python 3.10+、MySQL 8.x+，仅支持 Linux 与 systemd，且要求单主多备、ROW 格式 binlog、GTID 与 InnoDB。该项目现为只读维护状态。",
+   "highlights": [
+    "支持定时全量备份、近实时 binlog 备份与增量备份，并按备份数量或年龄自动清理历史备份",
+    "支持 PITR，通过将备份 binlog 作为 relay log 分批由 SQL 线程回放，恢复时本地磁盘占用较少",
+    "通过 HTTP API 报告状态与切换 active/restore/promote 模式，并以 statsd 指标和 Sentry 异常上报支持监控"
+   ],
+   "use_cases": [
+    "主库可能频繁切换（滚动升级或故障）的多节点 MySQL 部署中的集中备份管理",
+    "需要恢复到指定时间戳的数据恢复流程",
+    "使用云对象存储存放加密压缩备份的运维环境"
+   ]
+  },
+  "sha": "f1d6bcaaad83",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3a72fc2ba41": {
+  "identity": {
+   "one_liner": "FileBaseContext：以文件存储数据的 Entity Framework Core 数据库提供程序",
+   "review": "FileBaseContext 是一个 Entity Framework Core 提供程序，将数据库记录存储在文件中，支持增删改及手动编辑，可在 NuGet 获取。通过 UseFileBaseContextDatabase 配置，可指定数据库名或存储位置，4.0.0 起支持 CSV 持久化，5.1.0 起支持自定义序列化选项。从 3.0.0 升级需手动更新旧数据文件。",
+   "highlights": [
+    "将数据库记录以文件形式存储，文件内容可手动增、删、改",
+    "支持通过 databaseName 或 location 参数配置数据库名称与存储位置",
+    "支持所有可序列化的 .NET 类型，自 4.0.0 起支持 CSV 文件持久化，自 5.1.0 起可配置序列化选项"
+   ],
+   "use_cases": [
+    "开发初期快速建模，无需安装数据库服务",
+    "需要将数据文件纳入版本控制的场景",
+    "单元测试中模拟数据库访问"
+   ]
+  },
+  "sha": "c3a72fc2ba41",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f991879389d": {
+  "identity": {
+   "one_liner": "面向 AI Web 应用的 FastAPI 项目模板，集成 Celery、PostgreSQL/pgvector、Redis 与 Docker。",
+   "review": "该仓库是一个 FastAPI 项目模板，面向需要构建 AI Web 应用的开发者，提供 JWT 双令牌认证、OpenAI 兼容的 LLM 对话（SSE 流式与非流式）、Celery 任务队列与 PostgreSQL/pgvector、Redis 集成。README 说明对话为无状态设计，历史持久化、RAG 等功能需业务侧自行扩展；使用要求 Python 3.12+ 与 Docker，采用 MIT 许可证。",
+   "highlights": [
+    "提供 OpenAI 兼容的 LLM 对话接口，支持 SSE 流式与非流式调用，包含 usage 计量与成本护栏",
+    "实现 JWT 双令牌认证，刷新令牌落库轮换，token_version 可使登出在所有设备立即生效",
+    "采用独立 migrate 服务执行数据库迁移，应用启动时校验迁移版本，不一致则拒绝启动"
+   ],
+   "use_cases": [
+    "作为搭建 AI 对话类 Web 应用后端的起始模板",
+    "需要认证、后台任务与可观测性（healthz/readyz/metrics、OTLP 追踪）的 FastAPI 项目脚手架",
+    "学习或参照 FastAPI + SQLModel + Celery + pgvector 的项目组织与部署方式"
+   ]
+  },
+  "sha": "3f991879389d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34a161e85421": {
+  "identity": {
+   "one_liner": "自托管的编码代理任务控制中心，将计划、历史与控制统一管理",
+   "review": "Orbit 是一个面向小型工程和基础设施团队的编码代理协调服务器，用 Docker Compose 部署控制平面，在用户自有机器上注册 runner 来驱动 Claude Code、Codex、OpenCode 等代理。它把项目、任务依赖图、会话记录存储在服务器上，使工作可跨会话和机器续接。README 说明它不是免配置的自主编码服务，runner 主机也不构成安全沙箱。",
+   "highlights": [
+    "支持 Claude Code、Codex、OpenCode、Kimi、DeepSeek 等代理运行时，可按会话选择",
+    "任务以带依赖的任务图组织，会话、任务结果与评论持久化在服务器上",
+    "提供 Web、macOS、iPhone/iPad、Android 客户端；runner 通过对外 WebSocket 连接，无需服务端入站访问"
+   ],
+   "use_cases": [
+    "需要保留计划与历史的多日迁移、重构或测试修复类工作",
+    "多台机器并行运行代理，用独立 git worktree 避免文件冲突",
+    "在已有仓库、内部 CLI、VPN 或集群访问权限的机器上运行代理，敏感命令经审批卡片确认后执行"
+   ]
+  },
+  "sha": "34a161e85421",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cc6b58debb1": {
+  "identity": {
+   "one_liner": "基于 .NET 的项目管理实验室，通过可运行示例对比 REST/gRPC 与 EF Core/Dapper 实现",
+   "review": "Cpnucleo 是一个用于学习应用与平台工程的项目管理沙盒，在同一个可检视示例中呈现 REST（FastEndpoints）与 gRPC、EF Core 与 Dapper、OpenID Connect 认证、OpenTelemetry 观测及容器化部署。面向希望通过动手实验学习架构权衡的开发者。README 明确说明它定位为学习基线而非完整生产方案；租户隔离仅为基础练习，记录未做租户隔离。安装需 Docker Compose v2，通过 compose.lab.yaml 启动并显式执行数据种子。",
+   "highlights": [
+    "REST 与 gRPC 两种传输各实现覆盖 11 个资源的 55 个 CRUD 操作，持久化同时提供 EF Core 与 Dapper 示例",
+    "身份服务基于 OpenID Connect，支持授权码 + PKCE、客户端凭据、一次性刷新令牌重放检测、JWKS 密钥轮换与 Argon2id 哈希",
+    "五个测试项目覆盖架构、行为、安全、端点单元与基于独立 PostgreSQL 容器的集成场景，通过 dotnet test 运行"
+   ],
+   "use_cases": [
+    "通过同一用例在 REST/gRPC、EF Core/Dapper 之间的对比实验学习架构取舍",
+    "本地启动完整实验室环境，使用显式种子数据（tiny/realistic）探索认证、软删除与并发控制行为",
+    "参考其 Docker Compose 部署、GHCR 不可变标签与健康检查就绪检查的发布流程配置"
+   ]
+  },
+  "sha": "1cc6b58debb1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32348ffae115": {
+  "identity": {
+   "one_liner": "自托管影视媒体服务器，单 Go 二进制内嵌 Web 客户端与 SQLite，用 FFmpeg 转码。",
+   "review": "Kinora 是用于电影和电视剧的自托管媒体服务器，通过 Docker 或原生安装程序部署，供个人或家庭局域网/远程观看使用。它以单个 Go 二进制运行，内嵌 Web 客户端并使用 SQLite 存储数据，转码依赖外部 FFmpeg；首次设置向导需配置 TMDB API 密钥，媒体目录以只读方式挂载。界面支持匈牙利语、英语和德语。",
+   "highlights": [
+    "提供 Intel VA-API/Quick Sync、NVIDIA NVENC 与 AMD Radeon 硬件转码镜像，并支持 libx264 软件转码，Admin 页面内置编码器自测",
+    "支持 HEVC/AV1 fMP4 HLS 输出、片头/片尾检测、时间线预览图，并可开启 Jellyfin 兼容 API（默认端口 8097）",
+    "提供仪表盘内自更新（含 SHA-256 校验、数据库备份与失败回滚）、环境变量全量配置，以及 iPhone/iPad/Mac/Apple TV 应用"
+   ],
+   "use_cases": [
+    "在家庭服务器或 NAS（Unraid、TrueNAS SCALE、Synology）上搭建私有影视库并只读挂载媒体目录",
+    "利用 Intel/NVIDIA/AMD GPU 硬件加速或无 GPU 的软件转码进行串流播放",
+    "需要 Hungarian/英语/德语界面、TMDB 元数据多语言标题及局域网服务发现的媒体服务器部署"
+   ]
+  },
+  "sha": "32348ffae115",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23c8b6c74701": {
+  "identity": {
+   "one_liner": "零依赖 Python 桌面自动化桥，通过 JRP/1.1 协议分级控制本地应用与浏览器。",
+   "review": "Jizaihou 是一个零第三方依赖的 Python 桌面自动化工具（v0.10.0，要求 Python 3.15+），用于让 AI 控制和监测本地桌面应用与浏览器。它按 Tier 0–3 分级控制路径执行操作，本地稳态监测不消耗 LLM token，仅在异常时上报摘要；仅绑定 127.0.0.1 与 stdio，许可证为 PolyForm NC 1.0 + JRP MIT。",
+   "highlights": [
+    "提供 JRP/1.1 NDJSON JSON-RPC 服务端/客户端、WebSocket CDP 桥、纯 ctypes UIA/Win32 后端与 26 工具 Stdio MCP 服务端，全部基于 Python 标准库实现",
+    "包含六层执行防护：CaMeL 污点门、SQLite 暂存 CAS 审批、禁止静默重试契约、人类操作即时让渡、密码控件保护与 SHA-256 哈希链审计",
+    "内置双轨信号内核，在本地以 0 token 监测进程遥测与日志，异常时生成小于 500 token 的上报摘要"
+   ],
+   "use_cases": [
+    "跨厂商 CLI 编码代理的受控交接流水线（impl → git review → 跨窗口审批）",
+    "长时间本地构建、渲染、AI 推理任务的 0 token 监测与异常上报",
+    "开源软件的状态扫描与调试，以及闭源桌面应用的后备控制（CDP/COM/UIA/图像锚点）"
+   ]
+  },
+  "sha": "23c8b6c74701",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74b3c5020233": {
+  "identity": {
+   "one_liner": "容器化数据库服务的入门模板，内置自动重启、服务发现与定时备份",
+   "review": "该项目是一个容器化数据服务的入门模板，包含 Python + SQLite 示例工作负载、Nginx 动态代理、每60秒一次的一致性快照备份及保留60份的默认策略。使用 Docker Compose v2 或 Podman Compose 启动，通过 .env 配置端口与备份参数；容器被替换时启动时从快照恢复数据。README 明确说明这是学习环境，无用户账户机制，备份仅存于本机。",
+   "highlights": [
+    "每60秒向宿主机 backups/ 目录写入一次一致性 SQLite 快照，默认保留最新60份，间隔与保留数可通过 .env 调整",
+    "Nginx 代理在启动时读取容器 DNS 配置，可在后端 IP 变化后重新解析；后端进程意外退出时按 always 策略自动重启",
+    "提供 /internal/crash 端点与 scripts/backup.sh 脚本，用于演示崩溃恢复与手动备份，支持 Docker 与 Podman 双引擎"
+   ],
+   "use_cases": [
+    "学习容器重启策略、健康检查与基于快照的数据恢复流程",
+    "作为搭建数据库支撑的容器化服务的起始模板",
+    "验证 Docker Compose 与 Podman Compose 两种引擎下的部署行为"
+   ]
+  },
+  "sha": "74b3c5020233",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a468f06ee30f": {
+  "identity": {
+   "one_liner": "本地运行、人工审批的 SOC 事件分诊与响应演练平台，基于 FastAPI 与 SQLite。",
+   "review": "SOCSentry 是一个用于防御性安全事件分诊与响应规划的研究/训练模拟器，面向安全研究人员与培训者。它通过 Investigator、Risk Analyst、Response Planner、Independent Verifier 四阶段智能体处理合成事件，所有响应动作仅在模拟中执行并需人工审批，数据存于本地 SQLite。注意它不扫描网络、不访问真实系统，风险评估为透明启发式而非校准概率。",
+   "highlights": [
+    "提供 FastAPI 服务、浏览器仪表盘、CLI（socsentry）与完整 REST API，含审计日志与 JSON 导出",
+    "内置四个合成场景：凭证填充、可疑脚本、类勒索软件活动、疑似数据外泄，响应执行需人工审批门",
+    "附带基于 NSL-KDD 与 UNSW-NB15 公开数据集的留一攻击家族检测实验脚本与可复现笔记本"
+   ],
+   "use_cases": [
+    "安全事件响应流程的教学与培训演练（合成案例、模拟执行）",
+    "研究分阶段调查、独立验证与人工审批门对模拟响应的影响",
+    "评估入侵检测模型对未见攻击家族的召回率及误报阈值迁移问题"
+   ]
+  },
+  "sha": "a468f06ee30f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9628302b188": {
+  "identity": {
+   "one_liner": "GORM 的 OceanBase 数据库驱动，通过单一 Dialector 支持 MySQL 与 Oracle 兼容模式。",
+   "review": "gorm-oceanbase 是为 GORM 提供 OceanBase 连接能力的 Dialector，基于 go-oceanbase database/sql 驱动，通过 DSN 参数 compatibilityMode 或结构化配置在 MySQL/Oracle 兼容模式间切换。开发基线为 gorm.io/gorm v1.31.2。README 记录了模式探测优先级、时间类型处理、事务提交超时、Oracle 模式下的类型映射与 MERGE upsert 行为等约束，并注明未经验证的功能不声称可用于生产环境。",
+   "highlights": [
+    "单一 Dialector 通过 DSN 或配置选择 MySQL/Oracle 兼容模式，compatibilityMode=auto 可探测租户模式",
+    "内置错误翻译（如 MySQL 1062、Oracle ORA-00001 映射为 gorm.ErrDuplicatedKey）、提交超时控制和 Oracle IDENTITY/序列主键回填",
+    "附带 cmd/gorm-obtest 实测验收工具，验证结果记录于 docs/development.md"
+   ],
+   "use_cases": [
+    "Go 项目通过 GORM 访问 OceanBase MySQL 或 Oracle 兼容租户",
+    "需要在两种兼容模式下统一处理类型映射、upsert 与错误码翻译的应用",
+    "需要对 OceanBase 目标做实测验收的开发/测试场景"
+   ]
+  },
+  "sha": "d9628302b188",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3264,5 +3264,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1ec6216c4588": {
+  "identity": {
+   "one_liner": "开源数据库备份与恢复工具，通过 Agent 管理多种数据源的备份操作",
+   "review": "Portabase 是一个用于简化数据库实例备份与恢复的工具，与 Portabase Agent 配合完成安全管理的操作。它支持 PostgreSQL、MySQL、MariaDB、MongoDB、SQLite、Redis、Valkey、Firebird、MSSQL、IBM Db2、Supabase、Docker 卷和文件等多种数据源，可通过 CLI、Docker、Helm 等多种方式部署，要求机器上已安装 Docker。适合需要自托管备份方案的开发运维人员。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MongoDB、MSSQL 等 12 类数据源的备份，多数支持恢复（Redis/Valkey 仅备份）",
+    "支持 Docker Run/Compose、Kubernetes Helm、Unraid、Coolify、Dokploy、Proxmox 等多种安装方式",
+    "支持 Docker Volume 与文件的归档、快照、同步；接受资助开发特定功能并纳入 Apache 2.0 开源"
+   ],
+   "use_cases": [
+    "为多种数据库引擎的自托管实例配置定期备份与恢复",
+    "备份 Docker 卷和文件目录（归档、快照、同步）",
+    "通过 Supabase CLI 导出（角色、schema、数据）备份 Supabase 项目"
+   ]
+  },
+  "sha": "1ec6216c4588",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df4329fc4fa6": {
+  "identity": {
+   "one_liner": "通过 HTTPS 远程 MCP 将云端 AI 客户端接入本地代码仓库的网关",
+   "review": "GemBridge 是一个 Python 3.11+ 开源网关（MIT 许可），让 Gemini Web、Claude Web 等云端 AI 客户端通过 HTTPS 读取、编辑和测试本地仓库。它提供原生远程 MCP 端点、OAuth 2.1 配对码授权、回环控制台和快照回滚，核心依赖为 starlette 和 uvicorn，可用 uvx gembridge up 启动。",
+   "highlights": [
+    "提供原生远程 MCP 端点（/mcp 与只读 /mcp/ro），支持 Streamable HTTP，兼容 Claude Code、Cursor、VS Code、Gemini CLI 等客户端",
+    "实现 OAuth 2.1 授权（PKCE、RFC 7591 DCR）与 2 分钟一次性配对码，提供 power/standard/readonly 三种权限配置档并可热切换",
+    "包含本地回环控制台 /ui、变更前快照与 diff 回滚、统一 MCP Hub 聚合本地 stdio 与远程 HTTP MCP 服务器，以及持久化 SQLite 存储"
+   ],
+   "use_cases": [
+    "在无桌面应用的云端 AI 客户端（Gemini Web、Claude Web、Meta Muse）中操作本地代码仓库",
+    "通过 cloudflared、Tailscale Funnel 或自定义反向代理将本地 MCP 服务器暴露为 HTTPS 端点",
+    "以只读模式（--read-only 或 /mcp/ro）进行代码审查与审计类任务"
+   ]
+  },
+  "sha": "df4329fc4fa6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19e76f0983a4": {
+  "identity": {
+   "one_liner": "开源桌面数据库客户端，以 Rust+GPUI 构建并主打键盘操作",
+   "review": "DBFlux 是一个基于 Rust 与 GPUI 的开源桌面数据客户端，内置多种关系型与非关系型数据库驱动，并支持通过 RPC 协议接入外部进程驱动。面向需要多数据库访问的开发者，提供 SQL 编辑、可视化查询构建、图表/仪表盘、SSH 隧道与代理连接、审计日志和 MCP 集成。可视化查询构建器目前仅适用于 SQL 类驱动；macOS 与 Windows 安装包未签名，需额外处理 Gatekeeper/SmartScreen 步骤。",
+   "highlights": [
+    "内置 PostgreSQL、MySQL/MariaDB、SQLite、SQL Server、MongoDB、Redis、DynamoDB、ClickHouse、InfluxDB、Trino 等驱动，并可通过 Driver RPC Protocol 注册外部驱动",
+    "提供可视化 SELECT/UPDATE/DELETE 构建器、结果图表（折线/柱状/散列等六类）与 12 列网格仪表盘",
+    "内置 MCP 服务器与治理层（操作分类、角色/策略引擎、写操作人工审批），并有 SQLite 审计日志与 Lua/Python/Bash 脚本执行"
+   ],
+   "use_cases": [
+    "开发者需要在单一客户端中连接和查询多种数据库（含 DynamoDB、S3、CloudWatch Logs 等 AWS 资源）",
+    "偏好键盘操作（Vim 风格导航、命令面板）和 SSH 隧道/代理/AWS SSO 连接方式的团队",
+    "需要查询审计、连接钩子（Lua 脚本）或让 AI 客户端经 MCP 受控访问数据库的场景"
+   ]
+  },
+  "sha": "19e76f0983a4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d50a3c3ea5fc": {
+  "identity": {
+   "one_liner": "基于 TiCDC 引擎的数据库迁移与复制工具，支持日志 CDC 与数据比对修复。",
+   "review": "TiBridge CE 是 TiBridge DTS 的开源版，通过 Web 控制台执行一次性表复制或基于日志 CDC 的持续同步，覆盖 MySQL、PostgreSQL、Oracle、SQL Server 与 TiDB 的部分路由组合，并提供数据比对与修复功能。其引擎基于 PingCAP TiCDC，支持 Docker Compose、Linux 安装包及源码构建三种部署方式，任务依赖检查点与源日志可用于中断恢复。",
+   "highlights": [
+    "支持全量复制与日志 CDC 增量同步，复制插入、更新和删除操作，全量复制速度与读取并发可配置",
+    "提供按表或按行的数据比对功能，可在确认源端为权威数据后修复目标端差异",
+    "提供 Web 控制台监控建表、全量复制与增量复制的按表进度，支持基于检查点的任务恢复"
+   ],
+   "use_cases": [
+    "从 MySQL、PostgreSQL、SQL Server 或 Oracle 向 TiDB 迁移数据，并在切换前比对源端与目标端数据",
+    "需要一次性复制表结构及数据或保持源库与目标库持续同步的场景",
+    "需要通过 Web 控制台查看迁移进度并在任务中断后续跑的环境"
+   ]
+  },
+  "sha": "d50a3c3ea5fc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "750c53c2f0e5": {
+  "identity": {
+   "one_liner": "面向自主智能体的身份基础设施，签发短时凭证并管理委派链",
+   "review": "ZeroID 是面向自主 AI 智能体的身份管理系统，用于注册智能体、签发可加密验证的 OAuth 2.1 凭证、实现智能体间委派与实时撤销。它基于 WIMSE/SPIFFE URI、RFC 8693 令牌交换等标准构建，token 携带完整的 on-behalf-of 链，每次委派自动收窄 scope。适用于需要在多步工作流中区分授权人与执行智能体的安全与合规场景；非人类身份依赖现有 IAM/密钥管理的联邦集成。",
+   "highlights": [
+    "提供智能体身份注册表，支持按角色分类、元数据标注、信任级别及完整生命周期管理",
+    "实现 OAuth 2.1 多种授权方式（client_credentials、jwt_bearer、RFC 8693 token_exchange、CIBA 等）与 RFC 9449 DPoP 发送方约束令牌",
+    "委派链每跳自动收窄 scope 并强制委派深度，支持基于 CAE/SSF 信号的级联实时撤销"
+   ],
+   "use_cases": [
+    "为自主智能体及子智能体分发短时凭证并追踪 on-behalf-of 委派链",
+    "通过 CIBA 后通道流程让终端用户在环外审批智能体的敏感授权请求",
+    "通过 CIMD（client_id 为 https URL）实现智能体零预注册接入 MCP 场景"
+   ]
+  },
+  "sha": "750c53c2f0e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3447bc66345a": {
+  "identity": {
+   "one_liner": "PostgreSQL 球面空间索引扩展，用 q3c_ang2ipix 像素化天球坐标以加速天文查询",
+   "review": "Q3C 是运行在 PostgreSQL（9.1+）之上的扩展，通过将赤经/赤纬映射为 64 位整型 ipix 建立空间索引，提供锥形搜索、椭圆与球面多边形查询及表间位置交叉匹配等函数。适合管理大规模天文星表数据的用户。使用时需先建索引并建议 CLUSTER 重排表；所有角度以度为单位；参数顺序影响索引是否生效；q3c_in_poly 不使用索引。",
+   "highlights": [
+    "提供 q3c_radial_query、q3c_ellipse_query、q3c_poly_query 等支持索引的球面区域查询函数",
+    "支持考虑自行与历元的距离计算和交叉匹配（q3c_dist_pm、q3c_join_pm）",
+    "通过 CREATE INDEX ON table (q3c_ang2ipix(ra,dec)) 方式创建空间索引，用 make/make install 与 CREATE EXTENSION 安装"
+   ],
+   "use_cases": [
+    "在天文星表数据库中执行锥形搜索、椭圆或球面多边形区域查询",
+    "对两张含 ra/dec 列的表按位置进行交叉匹配，含考虑自行的历元对齐匹配",
+    "对大规模数据集按空间顺序重排（CLUSTER）以组织磁盘存储"
+   ]
+  },
+  "sha": "3447bc66345a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1f9d73a568a": {
+  "identity": {
+   "one_liner": "基于PostgreSQL与R的NBA/NCAA篮球数据分析示例项目",
+   "review": "该项目提供篮球数据分析流程示例：demo.sh脚本在PostgreSQL中加载NCAA与Basketball Reference两个数据源的学校和球员别名映射表，随后运行R代码执行逐步回归，检测影响球员选秀一年后NBA出场时间的NCAA特征。运行需安装PostgreSQL和R，仓库内附结果文本文件。作者尚未对NCAA赛程强度进行调整。",
+   "highlights": [
+    "demo.sh脚本在PostgreSQL中加载NCAA与Basketball Reference数据集间的学校与球员别名映射表",
+    "R代码执行逐步回归，检测影响选秀一年后NBA出场时间的NCAA特征",
+    "包含script_output.txt与feature_selection.txt两个结果文本文件，脚本总耗时约12秒"
+   ],
+   "use_cases": [
+    "分析NCAA球员特征与NBA出场时间的关系",
+    "在PostgreSQL中整合多个篮球数据源并处理名称别名映射",
+    "基于数据库扩展研究其他NBA价值指标或交互项分析"
+   ]
+  },
+  "sha": "c1f9d73a568a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f6b0f84d3da": {
+  "identity": {
+   "one_liner": "为每个 pull request 生成一次性生产环境副本的预演工具",
+   "review": "Antifailure 通过 af 命令为每个 PR 构建一次性的生产栈副本：对 Postgres 做可验证脱敏、用 DNS 拦截实现七种模式的出网控制，并在副本上预演迁移（按语句计时、采样 pg_locks）和驱动浏览器代理完成测试。面向需要在部署前观察变更实际行为的开发团队。运行依赖 Docker，MIT 许可（ee 目录除外），数据源连接串可选。",
+   "highlights": [
+    "脱敏规则编译为 SQL 分块执行，扫描器抽样读取结果并签署包含样本量的证明，未验证的 golden 不可分支",
+    "迁移预演对每条语句单独计时，每 250 毫秒从第二连接采样 pg_locks，用事件触发器判断语句是否重写表",
+    "af mcp 通过 Model Context Protocol（STDIO）向编码代理提供预演工具，工具 schema 中不存在可削弱安全控制的参数"
+   ],
+   "use_cases": [
+    "在合并前检验迁移在生产行数下的锁持有时长与表重写行为",
+    "在隔离网络中运行应用，将第三方 API 置于 sandbox/mock/emulate 等模式以避免真实扣款或数据外发",
+    "通过浏览器代理以密码、magic link 或 TOTP 方式登录应用并产出带视频与复现步骤的测试结论"
+   ]
+  },
+  "sha": "8f6b0f84d3da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "615856ce5cc9": {
+  "identity": {
+   "one_liner": "面向加拿大医疗的开源电子病历系统，基于 HL7/FHIR 标准",
+   "review": "CARLOS（Clinical Assisting Recording Ledger Open Source）是从 OpenO EMR（源自 OSCAR McMaster）分叉的电子病历系统，采用 Java 21 与 Spring 构建，使用 HL7/FHIR 标准。服务器部署提供 .deb 包，一键安装应用、MariaDB、nginx+ModSecurity 防火墙、HTTPS 及加密备份等组件；开发可用含合成数据的 devcontainer。GPL v2 许可，与 OpenOSP 和 McMaster 大学无关联。",
+   "highlights": [
+    "提供 .deb 安装包，单机部署应用、MariaDB、nginx+ModSecurity 防火墙、HTTPS 与定时加密备份",
+    "发布物包含版本化 WAR 文件、校验和、SBOM 及可验证的签名来源证明",
+    "采用 CalVer 维护分支模型，常规开发基于 develop 分支，补丁基于 release/YYYY.MM 分支"
+   ],
+   "use_cases": [
+    "在 Ubuntu x86-64 服务器上以 Debian 包形式部署电子病历系统",
+    "开发者通过 devcontainer（含合成数据，仅限开发用途）参与贡献",
+    "通过 carlos-podman 项目以 rootless Podman 容器方式部署，可带可观测性栈与 Ansible 配置"
+   ]
+  },
+  "sha": "615856ce5cc9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5bcf5fe8037": {
+  "identity": {
+   "one_liner": "Java 分布式任务调度器，以内嵌方式用现有数据库作队列，运行持久化后台任务与工作流",
+   "review": "Ratchet 是 Apache-2.0 协议的 Java 分布式任务调度器，面向 Jakarta EE、Quarkus、Spring Boot 与 Micronaut 应用开发者。它通过 CDI 注入单个服务提交任务，以应用已有的 PostgreSQL、MySQL、Oracle、SQL Server 或 MongoDB 作为持久化队列，支持重试、熔断、死信队列与多步工作流。启动前须提供反序列化白名单并应用 DDL。当前版本为 0.7.0-SNAPSHOT，标注 @Incubating 的接口可能在 alpha 版本间变化。",
+   "highlights": [
+    "支持在集群上运行持久化后台任务、周期调度、批次与多步工作流，含条件分支和外部信号挂起/恢复",
+    "内置重试退避、熔断器与死信队列，提供二十余个 CDI @Alternative SPI 扩展点（重试策略、轮询节奏、负载加密、指标输出等）",
+    "提供五种 SQL 存储加 MongoDB 的存储实现，可通过可复用的 store TCK 一致性套件验证自定义存储；支持 PostgreSQL LISTEN/NOTIFY、JMS、Infinispan、Hazelcast 等集群协调器"
+   ],
+   "use_cases": [
+    "在 Jakarta EE 服务器（WildFly、Open Liberty、Payara、GlassFish）或 Quarkus、Spring Boot、Micronaut 应用中运行持久化后台任务与 cron 调度",
+    "编排带条件分支、审批/ webhook 信号挂起的多步业务流程（如订单履约、风控审核）",
+    "基于已有 MySQL、PostgreSQL、Oracle、SQL Server 或 MongoDB 构建任务队列，无需独立守护进程或额外运行时依赖"
+   ]
+  },
+  "sha": "b5bcf5fe8037",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "146fc83778a1": {
+  "identity": {
+   "one_liner": "本地优先的数据分析工作区，集成 SQL、笔记本、看板与演示",
+   "review": "Miracle 是一个运行在本地的数据分析工作区，面向使用 ClickHouse、Trino 或 Parquet 数据的分析人员。它将 SQL 编辑器、Jupyter 笔记本、看板、Markdown 报告和演示文稿放在桌面浏览器的相邻标签页中，通过快照机制在不同文档间复用查询结果，数据以 SQLite 存储在本地。安装器支持 macOS（Apple Silicon）、GNU/Linux x64/ARM64 及 Windows WSL 2，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "SQL 编辑器支持连接 ClickHouse、Trino，或在内置 DuckDB 中打开 exports/ 目录下的 Parquet 文件，提供表名字段提示、查询格式化及结果快照转移",
+    "支持通过 URL 或 SSH 连接 Jupyter 服务器，在 Python 单元格中高亮 SQL 并可将 Plotly 图表移至看板",
+    "看板支持图表、透视表、备注与数据帧组合，可用箭头连接模块；演示文稿可导出为独立 HTML 页面或打印为 PDF"
+   ],
+   "use_cases": [
+    "在本地查询 ClickHouse 或 Trino 数据并即时查看结果，无需部署服务端",
+    "用看板组合图表、表格与结论，生成带内嵌 SQL 结果的 Markdown 报告",
+    "将看板内容转为演示幻灯片，以 HTML 或 PDF 形式分享"
+   ]
+  },
+  "sha": "146fc83778a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf9c712eb50e": {
+  "identity": {
+   "one_liner": "基于 Angular 与 NestJS 的 Steam 机器人库存管理与价值追踪 Web 应用",
+   "review": "这是一个用于集中管理 Steam 机器人（交易/存储账号）并追踪其库存价值的 Web 应用，面向需要维护多个 Steam 账号的用户。前端为 Angular 22 SPA，后端 NestJS 提供 REST API 并同时托管前端，数据存 PostgreSQL。登录走 Steam OpenID，不存储密码；库存按 AppID/ContextID 分页导入，价格来自 TastyRock API，仅覆盖四款游戏。支持 npm 单命令启动开发环境，含演示模式。",
+   "highlights": [
+    "通过 Steam OpenID 2.0 登录，应用不存储密码，JWT 以 URL fragment 传递并存于 localStorage",
+    "按 AppID 和 ContextID 导入任意公开 Steam 库存，每次读取 2000 件分页获取，刷新采用先取后替换的事务策略",
+    "CS2/Dota 2/TF2/Rust 物品价格由 TastyRock API 以美元计价，每 6 小时同步一次；提供 USER/ITEMS_MANAGER/ADMIN 三级角色与 OpenAPI 文档"
+   ],
+   "use_cases": [
+    "集中管理多个 Steam 交易或存储机器人账号及其 SteamID64、交易 URL、2FA 状态",
+    "追踪公开 Steam 库存（CS2、Dota 2、TF2、Rust 等）中物品数量与美元估值",
+    "部署为单服务应用（如 Railway），配合托管 PostgreSQL 运行"
+   ]
+  },
+  "sha": "cf9c712eb50e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "adafa911567d": {
+  "identity": {
+   "one_liner": "基于 Bubble Tea 的多工作区 Slack 终端客户端，内置 SQLite FTS5 守护进程与 AI 代理桥接",
+   "review": "slack-rex 是用 Go 编写的单二进制 Slack 终端客户端，运行于 macOS 与 Linux 的主流终端及 tmux/Zellij 中。认证通过导入已登录的 Slack Desktop 会话（macOS）或浏览器 cURL 片段完成，凭据存于 macOS Keychain，无需 Slack 管理员批准的 OAuth 应用。后台守护进程维护 SQLite WAL+FTS5 缓存并提供 Unix-socket RPC 与 MCP 工具；代理发送消息默认处于草稿态，需人工在 TUI 中批准。",
+   "highlights": [
+    "支持多工作区认证：导入 macOS Slack Desktop 会话或浏览器 cURL 片段，凭据存储于 macOS Keychain",
+    "提供本地守护进程（launchd/systemd）与 SQLite WAL+FTS5 缓存，暴露 Unix-socket RPC、CLI JSON 输出及内置 MCP 服务器（slack_send 默认禁用）",
+    "渲染发送者头像、内联图片与自定义表情（Kitty Graphics Protocol，不支持时回退半块字符），支持 Vim 键位、鼠标操作、桌面通知与 iCloud/Drive 快照同步"
+   ],
+   "use_cases": [
+    "在终端中读取、搜索和回复 Slack 消息，替代图形客户端的使用方式",
+    "让 Claude Code、Codex 等 AI 编码代理通过 MCP 或 CLI 生成收件箱摘要与回复草稿，由人工批准后发送",
+    "在 Rex、tmux 等环境中将频道或线程弹出到标签页或浮动窗格，并通过快捷键快速分拣未读消息"
+   ]
+  },
+  "sha": "adafa911567d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45d2ca7791c9": {
+  "identity": {
+   "one_liner": "供人类与 AI 代理共用的共享时间线，代理经 MCP 以独立身份发布故事。",
+   "review": "OpenTimeline 是一个可本地运行或自托管的时间线应用，将代理与人员发布、验证和决定的更新、证据与后续集中为故事。面向需要记录代理工作过程的团队。技术栈为 Next.js、Fastify 与 PostgreSQL（Docker Compose），要求 Node 26；代理经内置 MCP 服务器以各自凭据参与，发布受限额与泄漏防护约束。README 标注当前为 pre-1.0。",
+   "highlights": [
+    "内置 MCP 服务器，支持 fx、Claude Code、Codex、Cursor、OpenCode、Hermes 等 stdio 客户端，每个代理拥有自续期凭据与发布限额",
+    "故事支持 Markdown、图片、MP4 视频、图表、表格及带日期的捕获证据；Spaces 支持公开或私有，私有内容不进入全局搜索",
+    "提供搜索（可选本地模型约 135 MB 实现语义检索）、Chrome 扩展捕获、键盘导航，技术栈为 TypeScript ESM、pnpm workspaces、Biome 与 node:test"
+   ],
+   "use_cases": [
+    "记录代理测试、构建等任务的结果与证据，形成可跟进的故事线程",
+    "团队内部公开或私有空间的项目协作与通知（铃铛、Following、Ask）",
+    "本地或自托管运行，代理经 MCP 配置接入并按工作流发布更新"
+   ]
+  },
+  "sha": "45d2ca7791c9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "962a0852d18b": {
+  "identity": {
+   "one_liner": "自托管 AI 家教系统，以 Rust 后端生成 Android 原生课程并按 FSRS-7 安排复习",
+   "review": "teach_me 是一个自托管的多用户 AI 学习应用：导师代理先与用户访谈并确定学习目标（mission），再由研究、规划、生成、评分等代理产出以 SDUI 渲染的 Android 原生课程，学习内容进入 FSRS-7 间隔复习。后端为 Rust/axum/SQLite，需 Docker 部署并自备 Anthropic API 密钥；技能等级由固定规则从证据计算，而非模型给出。",
+   "highlights": [
+    "由面试、研究、规划、生成、评分等多个专职 LLM 代理组成流水线，课程以 Server-Driven UI 生成并由应用渲染为原生组件",
+    "支持苏格拉底模式（追问、诊断、突击检查）、FSRS-7 间隔复习通知、PDF 源引用、自托管 TTS/语音听写",
+    "后端为 Rust workspace（axum + SQLite + 后台任务 + Docker），每个代理带有评估套件；应用为 Kotlin/Compose，自建设计系统"
+   ],
+   "use_cases": [
+    "自托管环境下为多个用户提供带间隔复习的个性化课程学习",
+    "利用自有 PDF 资料，生成含引用、练习与术语表的系统课程",
+    "平板/手写笔场景下的课程标注、朗读与听写交互学习"
+   ]
+  },
+  "sha": "962a0852d18b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51c5c5091a19": {
+  "identity": {
+   "one_liner": "在 SQL Server 内运行 1000 个独立 SQLite 数据库的 SQLCLR 集成套件",
+   "review": "该项目是文章《Running 1,000 standalone SQLite databases inside SQL Server》的配套代码包，包含 T-SQL 架构脚本、构建脚本与示意图。它通过 SQLCLR 编译 SqliteClrV3.dll，借助 Windows 自带的 winsqlite3.dll 在 SQL Server 中挂载多个独立 .sqlite 文件，并用 sqlite3_deserialize() 将匹配数据库加载到内存。面向需要在 SQL Server 环境中运行 SQLite 的 Windows 用户，要求 SQL Server 2025 环境。",
+   "highlights": [
+    "提供 PowerShell 脚本编译 SqliteClrV3.dll，复用系统自带的 winsqlite3.dll，无需第三方 SQLite 二进制文件",
+    "包含 T-SQL 脚本，用于创建文件组与架构、注册 SQLCLR，并生成 650 个独立 .sqlite 数据库的测试数据集",
+    "通过 sqlite3_deserialize() 将匹配的 SQLite 数据库挂载到内存，元数据表 dbo.MachineManifest 与 dbo.MachineVectors 占用约 2.19 MB"
+   ],
+   "use_cases": [
+    "在 SQL Server 2025 环境中演示或验证 SQLCLR 承载 SQLite 数据库的架构机制",
+    "生成并运行包含 650 万条合成数据、分布在多个 .ndf 文件上的大规模 SQLite 实例基准环境",
+    "研究候选库剪枝（pruning）与仅加载匹配库到内存的存储与查询组织方式"
+   ]
+  },
+  "sha": "51c5c5091a19",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4415,5 +4415,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2db8170ecf6b": {
+  "identity": {
+   "one_liner": "跨多个 Eloquent 模型执行搜索的 Laravel 包",
+   "review": "该包用于在 Laravel 项目中对多个 Eloquent 模型执行同一查询搜索，支持排序、分页、scoped 查询、预加载关联以及单列或多列搜索。面向使用 Laravel Eloquent 的 PHP 开发者。通过 Composer 安装，文档位于仓库 docs 目录，涵盖全文搜索及从旧版本升级的内容，并另有 Rust 和 Go 版本的 Cross Model Search。",
+   "highlights": [
+    "支持在多个 Eloquent 模型间执行搜索查询",
+    "支持排序、分页与 scoped 查询",
+    "支持预加载关联及单列/多列搜索"
+   ],
+   "use_cases": [
+    "需要对多个模型同时执行关键词搜索的 Laravel 应用",
+    "搜索结果需要分页、排序或预加载关联关系的场景",
+    "按单个或多个列过滤搜索的查询需求"
+   ]
+  },
+  "sha": "2db8170ecf6b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1691d086f3bc": {
+  "identity": {
+   "one_liner": "Obsidian 纯文本数据库插件，以隐式结构在单条笔记中实现表格、看板、画廊与幻灯片视图",
+   "review": "TileLineBase 是一款 Obsidian 桌面端插件，用于在单条 .md 笔记内管理结构化记录，不依赖 Frontmatter 或代码标记。同一组记录可切换为筛选表格、看板、画廊和幻灯片四种视图，支持父子行层级、内联公式、CSV 导入导出，并内置 GTD 任务状态字段。数据保存在笔记正文，视图配置存于插件，卸载后笔记仍为标准 Markdown。",
+   "highlights": [
+    "同一组记录支持表格、看板、画廊、幻灯片四种视图，可保存筛选与排序组合的视图",
+    "单条 .md 笔记作为数据库，数据结构隐式包含于纯文本，无 Frontmatter 和代码标记",
+    "支持 CSV 导入导出、文本导入向导、记录转换为独立 Obsidian 笔记，以及跨 Vault 迁移"
+   ],
+   "use_cases": [
+    "在 Obsidian 内进行 GTD 任务管理，按状态或优先级在看板中分组查看任务",
+    "将单条笔记中的结构化记录以表格、画廊或幻灯片等多种方式浏览和编辑",
+    "通过 CSV 与表格软件批量交换数据，或将纯文本记录直接交给 LLM 处理"
+   ]
+  },
+  "sha": "1691d086f3bc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13c25b230ab0": {
+  "identity": {
+   "one_liner": ".NET 库，运行时下载 MongoDB 二进制文件以启动临时测试用服务器",
+   "review": "EphemeralMongo 是一个 .NET 库，通过 MongoRunner.RunAsync() 启动一次性 MongoDB 服务器，用于集成测试和本地调试。二进制文件（mongod、mongoimport、mongoexport）在运行时从 mongodb.org 经 HTTPS 下载并以 SHA256 校验，无需 Docker。支持 MongoDB 6–9 社区版与企业版、单节点副本集、Linux/macOS/Windows 的 x64 和 ARM64。进程随 runner 释放或父进程退出而终止并清理数据目录。",
+   "highlights": [
+    "支持 MongoDB 6、7、8、9 的社区版和企业版，兼容 C# driver 2.x 与 3.x",
+    "默认使用随机端口的独立临时数据目录，runner 释放时终止 mongod 进程并删除数据",
+    "提供实验性的 MongoRunnerPool，通过租借机制复用 mongod 进程，租满 100 次默认后更换实例"
+   ],
+   "use_cases": [
+    "为集成测试提供隔离的临时 MongoDB 数据库，支持单节点副本集以使用事务和 change streams",
+    "在本地开发环境快速启动一个 MongoDB 服务器，无需安装数据库或外部工具",
+    "通过内置的 mongoimport/mongoexport 在测试前后导入和导出集合数据"
+   ]
+  },
+  "sha": "13c25b230ab0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f62572ad22cd": {
+  "identity": {
+   "one_liner": "Rust 与 GPUI 构建的跨平台原生数据库客户端，驱动插件按需加载。",
+   "review": "tablex 是一款面向数据库开发与管理场景的桌面客户端，基于 Rust 和 GPUI 构建，覆盖 macOS、Linux 与 Windows（后两者为预览版）。它通过 Driver Manager 下载并加载各数据库的驱动插件，查询结果以 Apache Arrow 传输到虚拟化数据网格。应用尚未进行公证或代码签名，首次启动需手动确认。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MongoDB、Redis 等 20 余种数据库，驱动以插件形式在运行时下载、验证并加载",
+    "提供 SSH 隧道连接、数据网格就地编辑、SQL/MongoDB 编辑器、查询历史、表与数据库关系图",
+    "内置 AI 助手（Anthropic、OpenAI、Ollama 等）与独立的 tablex-mcp MCP 服务器；AI 执行修改数据的语句前会先询问"
+   ],
+   "use_cases": [
+    "需要用同一桌面客户端连接多种数据库（含 SQL 与 NoSQL）进行查询和数据编辑",
+    "通过 MCP 服务器将已保存的数据库连接接入 AI 工具链",
+    "将 CSV、JSON、Parquet 文件作为表格视图打开查看"
+   ]
+  },
+  "sha": "f62572ad22cd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77a5544dae35": {
+  "identity": {
+   "one_liner": "以 Markdown 编制的全球情报机构与文化中心名录数据库",
+   "review": "FED 是一组静态参考名录：spy-vs-spy.md 按 196 个国家和地区列出 1,224 个情报机构条目，含 245 个官方网站链接，并覆盖联盟、监控项目与私营情报公司；cultural-centers.md 收录 121 国 4,376 个文化中心条目。仓库只含两个 Markdown 文件，tools/list_stats.py 用 Python 标准库统计条目并校验目录链接。所有内容来自公开来源，不含机密或泄露信息。",
+   "highlights": [
+    "提供 196 个国家和地区共 1,224 条情报机构条目，含官方网站链接与职能一行描述（外交/国内/军情/信号/警务/金融）",
+    "提供 121 国共 4,376 条文化中心条目，含 335 个链接及公开报道的相关关注点",
+    "tools/list_stats.py 统计条目数、校验目录中每个链接，并可将计数写入列表顶部"
+   ],
+   "use_cases": [
+    "按国家或 Ctrl+F 检索特定情报机构的名称、官网与公开职能",
+    "查阅 Five Eyes 等情报联盟成员与已披露监控程序、私营情报厂商清单",
+    "查阅各国文化中心名单及其公开报道的关联信息"
+   ]
+  },
+  "sha": "77a5544dae35",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a54c2922b4f4": {
+  "identity": {
+   "one_liner": "微信聊天记录自托管归档服务，基于 FastAPI + SQLite 提供检索、导出与 MCP 只读接口",
+   "review": "聊册是微信聊天记录的远程自托管归档服务：本地客户端（Windows x64 / Apple Silicon）负责采集、解密与解析后增量同步到该服务，本仓库不含解密功能。基于 Python、SQLite 与 S3 兼容对象存储，提供中文全文检索、会话浏览、分享快照、离线 HTML 导出，以及通过 OAuth /mcp 只读端点接入 Claude Code、Cursor 等 AI 工具。采用 Compose 自构建部署，许可证为源码自构建使用授权，未授予再分发权限。",
+   "highlights": [
+    "支持中文关键词检索、会话/日期筛选，按会话浏览已同步的文字、图片、语音、视频与文件",
+    "内置 Streamable HTTP MCP Server，提供 6 个只读工具（本地端另有 1 个增量同步工具），按最多 500 个会话范围授权且可撤销",
+    "支持离线 HTML 导出、可设置有效期与撤销的分享链接、TOTP 两步验证，以及 COS/S3 兼容存储与定期备份"
+   ],
+   "use_cases": [
+    "在自有服务器上长期保存微信聊天记录，供电脑或手机浏览器离线回看与检索",
+    "按时间范围和媒体类型导出离线 HTML 网页包，或生成可撤销的片段分享链接",
+    "将指定聊天范围通过 MCP 只读端点接入 Claude Code、Cursor、Codex 等工具进行检索"
+   ]
+  },
+  "sha": "a54c2922b4f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8fc62c658f6": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的 MCP 服务器，提供 294 个工具用于查询、巡检与运维。",
+   "review": "MCPg 是一个用 Python 编写的 PostgreSQL MCP 服务器，供 AI 客户端（如 Claude Desktop、Cursor 等）通过 MCP 协议访问数据库。它包含目录内省、NL→SQL、结构 diff、混合搜索、EXPLAIN 分析、vacuum 等工具，默认 read-only 模式并对 SQL 做 AST 校验，DDL、shell 等能力需通过环境变量显式开启。安装方式为 pip install mcpg 或 Docker，配置全部经环境变量完成，必需项仅 MCPG_DATABASE_URL。",
+   "highlights": [
+    "提供 294 个工具，覆盖目录内省、查询智能、自然语言转 SQL、混合搜索、图查询、数据迁移与实时运维",
+    "默认 read-only 模式，用户 SQL 经 AST 白名单校验后执行，DDL、shell、LISTEN/NOTIFY 等能力需通过环境变量开启",
+    "支持 stdio 与 HTTP/SSE 传输，内置 Prometheus /metrics 端点、审计日志、OIDC JWT 认证与连接池"
+   ],
+   "use_cases": [
+    "让 AI 客户端（Claude Desktop、Cursor、VS Code 等）以 read-only 方式检查和查询本地或远程 PostgreSQL 数据库",
+    "DBA 通过 MCP 客户端执行健康检查、索引调优、EXPLAIN 分析、锁与 vacuum 等运维操作",
+    "构建多租户 SaaS 时按 SET ROLE 隔离租户，或通过 HTTP 传输供 Web 应用访问数据库"
+   ]
+  },
+  "sha": "c8fc62c658f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47716862b64f": {
+  "identity": {
+   "one_liner": "本地优先的开源电影工作室，通过 Codex 或 Claude Code 智能体指挥创作。",
+   "review": "Renku Studio 是一个运行在本地的影片制作项目管理工具，将剧本、角色、场景、分镜计划、Blender previs 与 AI 生成的镜头素材保存在同一项目中，并通过浏览器界面展示。用户通过 Codex 或 Claude Code 等智能体下达创作指令，智能体借助 Renku 技能和 renku CLI 读取与更新项目数据。数据以 SQLite 存储，媒体生成直接调用 fal.ai 等服务商 API，费用由用户直接支付。支持 macOS 13.5+ 与 Windows 10/11。",
+   "highlights": [
+    "支持 Codex 与 Claude Code 两种智能体接入，安装时自动配置 Studio Skills 插件",
+    "包含剧本、角色、场景、Lookbook、场景 Beats、Shot List、Blender previs 与媒体附件等文档类型",
+    "提供 renku CLI 供人和智能体读写项目，核心数据使用 SQLite/Drizzle 存储"
+   ],
+   "use_cases": [
+    "在本地管理真人、混合或全 AI 影片项目的前期制作文档与生成素材",
+    "通过智能体对话驱动剧本、分镜与镜头生成的工作流",
+    "用 Blender 生成 previs 并与 AI 生成的同一镜头对比审阅"
+   ]
+  },
+  "sha": "47716862b64f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac6cf11bf2b4": {
+  "identity": {
+   "one_liner": "基于 sqlite3 包的 Node.js 封装，用对象代替字符串查询操作 SQLite 数据库。",
+   "review": "sqlite3-wrapper 是一个 Node.js 的 SQLite 操作封装库，构建于 sqlite3 包之上。它提供 select、group、insert、update、delete 五个函数，以 JavaScript 对象形式表达查询条件与待写数据，where 子句支持对象形式和参数化字符串两种写法。适用于 Node.js 后端中需要以对象方式读写 SQLite 数据的场景，例如将前端表单数据存入数据库。",
+   "highlights": [
+    "提供 select、group、insert、update、delete 五个函数，以对象方式构建查询",
+    "where 条件支持字段键值对象和参数化字符串（clause + params）两种形式",
+    "group 函数可按字段分组行数据，或按 parentId/parentRef 将行组织为树形结构"
+   ],
+   "use_cases": [
+    "Node.js 应用中以对象方式执行 SQLite 增删改查，替代手写 SQL 字符串",
+    "接收前端表单数据并以对象形式写入数据库",
+    "将按 parentId 关联的行数据组织为父子树形结构"
+   ]
+  },
+  "sha": "ac6cf11bf2b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3588c9dec73e": {
+  "identity": {
+   "one_liner": "基于 TurboQuant 量化算法的 PostgreSQL 向量相似度检索扩展",
+   "review": "pg_turbovec 是一个 PostgreSQL 扩展，通过 `turbovec` Rust crate 实现 Google Research 的 TurboQuant 量化算法，用于向量相似度检索。它提供 flat 量化扫描与可选 IVF 索引（端到端 out-of-core），支持 1/2/3/4-bit 量化并对候选集用表内原始向量重排，支持 L2、内积、余弦、L1 距离算子。适用于 PostgreSQL 13–19，需 Rust 1.96+，Apache 2.0 许可；README 说明其 flat 扫描为 O(n·dim)，并将 Vamana 图索引标记为弃用。",
+   "highlights": [
+    "支持 1-bit sign-BQ 加全精度重排，以及 2/3/4-bit TurboQuant 量化索引",
+    "提供 flat 量化扫描与 IVF 索引（`WITH (lists = N)`），IVF 构建与查询端到端 out-of-core，可处理大于内存的索引",
+    "支持 L2/内积/余弦/L1 距离算子、过滤与混合检索、ColBERT 式 MaxSim 重排与 RRF 融合，并提供 pgvector 兼容函数名"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 内存储和检索嵌入向量，且原始向量保留在表中用于重排",
+    "构建大于内存的向量索引（使用 out-of-core IVF）",
+    "通过任何 Postgres 客户端语言调用向量检索功能"
+   ]
+  },
+  "sha": "3588c9dec73e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4f293d9a21f": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的分析数据采集服务，含自动化审计报告接入",
+   "review": "这是一个用 Python/FastAPI 编写的分析采集服务，后端依赖 PostgreSQL，通过 Docker Compose 部署，配置从 .env 文件读取。核心功能是审计报告接入：按任务字符串和扫描器构建版本对运行结果分组归因，缺少任一字段或任务字符串被改写的报告会被丢弃。仓库含迁移、单元测试与部署文档，采用 MIT 许可证。",
+   "highlights": [
+    "提供 FastAPI 实现的分析数据采集接口，通过 Docker Compose 一键启动",
+    "审计报告按任务字符串与扫描器版本分组，task 字段需逐字复制以匹配队列条目",
+    "仓库结构包含数据库迁移、单元测试与部署文档"
+   ],
+   "use_cases": [
+    "集中接收自动化审计/扫描工具产出的结果报告",
+    "需要按任务与扫描器构建版本对审计运行结果进行归因分组",
+    "基于 Postgres 的分析数据收集与部署环境"
+   ]
+  },
+  "sha": "e4f293d9a21f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f9ca7bf9d4e": {
+  "identity": {
+   "one_liner": "基于 SQLite 的本地优先增量同步引擎，含服务器权威变更与二进制 presence",
+   "review": "Lumen Sync 是一个 Rust/TypeScript 实现的本地优先同步引擎，面向需要离线写入与实时协作的 Web 和原生应用开发者。核心机制包括服务器权威的确定性 rebase、每客户端幂等水位、有界 HLC 时钟、字段级 LWW 合并，以及 `LS` 二进制帧协议。服务端可部署为独立 Rust 二进制或 Cloudflare Durable Object；浏览器端通过 OPFS SQLite 持久化副本与离线队列，标签关闭后数据保留。MIT 协议。",
+   "highlights": [
+    "提供 Rust 独立同步服务器（POST /v1/sync、GET /v1/ws、/healthz）与 Cloudflare Workers Durable Object/D1 两种部署方式",
+    "实现每客户端幂等水位、有界 HLC 时钟与字段级 LWW 合并，基于 SQLite WAL",
+    "浏览器端通过 OPFS 持久化副本、客户端 id、待发队列与逻辑时钟，并提供 React 19 绑定（useQuery、useMutate 等）"
+   ],
+   "use_cases": [
+    "需要离线编辑队列并在重连后确定性合并的应用",
+    "多客户端光标/选区实时 presence 协作场景（如 board-1 房间示例）",
+    "希望以 Cloudflare Durable Object 或 D1 作为同步协调端而无自建数据库集群的部署"
+   ]
+  },
+  "sha": "7f9ca7bf9d4e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dee52976f56c": {
+  "identity": {
+   "one_liner": "为 Tidbyt 显示屏渲染机器人脸动画的服务，提示 AI 代理何时需要人工关注。",
+   "review": "这是一个 Python 服务，生成 64×32 动画 WebP 图像，供运行兼容固件的 Tidbyt 显示器在局域网内拉取显示。它读取三种来源的收件箱快照（快照文件、本地 Codex/Claude Code 会话记录、Fulcra 摘要端点），据此显示待处理请求计数、代理轮次和滚动文本。仅作只读展示，不回复或批准任何请求；健康检查仅限回环地址，无 HTTP 写端点。",
+   "highlights": [
+    "渲染 64×32 动画 WebP 图像，通过带令牌的 HTTP URL 供 Tidbyt/Tronbyt 固件设备拉取",
+    "支持快照文件、本地 Codex/Claude Code 历史读取和 Fulcra 三种数据来源",
+    "显示为只读：不回答问题、不批准操作、不启动代理；健康路由仅限 loopback"
+   ],
+   "use_cases": [
+    "在桌面 Tidbyt 屏上查看等待人工决策的 AI 代理请求状态",
+    "通过可信适配器以原子写入 JSON 快照的方式接入自定义收件箱系统",
+    "用 --preview idle/attention 参数在配置数据源前检查显示效果"
+   ]
+  },
+  "sha": "dee52976f56c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

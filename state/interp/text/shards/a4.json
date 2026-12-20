@@ -3208,5 +3208,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9a4c82c1451b": {
+  "identity": {
+   "one_liner": "Prisma ORM 8，用 TypeScript 可读查询替代手写 SQL 的对象关系映射工具",
+   "review": "Prisma 8 是 Prisma ORM 的 TypeScript 重写版，目前处于候选发布阶段，支持 PostgreSQL、MongoDB、SQLite、MySQL 和 MariaDB 等数据库。它面向 Node.js/TypeScript 开发者，提供脚手架与现有项目接入两种安装方式，并内置面向 AI 编码代理的技能文件。扩展基于公共 SPI 构建，核心保持精简；不同数据库包在 8.0 后有 GA 与 Early Access 之分。",
+   "highlights": [
+    "提供 npm create prisma 交互式脚手架与 npx prisma orm init 两种接入方式，支持 Next.js、Hono、Nuxt、Astro 等模板",
+    "在项目中安装 SKILL.md 技能文件（Claude Code、Cursor、Devin 等目录），供 AI 代理按工作流读取",
+    "核心精简，Postgres 支持等均基于公共 SPI 构建，已有 pgvector、PostGIS、Supabase 等官方扩展"
+   ],
+   "use_cases": [
+    "在 Node.js 24+ 的 TypeScript 项目中以可读查询访问 PostgreSQL 或 MongoDB 等数据库",
+    "让 AI 编码代理按项目内技能文件执行 Prisma 相关的模型与查询变更",
+    "通过 SPI 编写扩展以集成自有工具、数据库或库（如向量、地理、加密列）"
+   ]
+  },
+  "sha": "9a4c82c1451b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4d369032bca": {
+  "identity": {
+   "one_liner": "纯 C 零依赖嵌入式分析引擎：列式分析与图遍历共享同一执行 DAG",
+   "review": "Rayforce 是纯 C 编写的零依赖嵌入式引擎，将列式分析与图遍历融合在同一条操作 DAG 中，经多遍优化后以 morsel 驱动的字节码执行。它面向需要嵌入进程内分析能力的开发者，通过 Homebrew、deb 包、预编译压缩包分发，或源码 make 构建；Linux 预编译包要求 glibc ≥ 2.38，旧系统需源码编译。自带 Lisp 风格查询语言 Rayfall 和 C API，不使用系统 malloc。",
+   "highlights": [
+    "提供 C API 与 Lisp 风格查询语言 Rayfall，可编译为静态库 librayforce.a 或共享库 librayforce.so",
+    "支持多遍优化的惰性 DAG 执行、1024 元素 morsel 并行调度、基数分区哈希连接",
+    "内置 HNSW 向量索引（cosine/L2/内积）、图算法（BFS、Dijkstra、PageRank、Louvain 等）及 mmap 列式存储与 CSV 读取"
+   ],
+   "use_cases": [
+    "需要将分析查询引擎嵌入 C/C++ 应用进程内的场景",
+    "时序或金融类数据的列式分析与图遍历组合查询",
+    "需要向量检索并结合 where 过滤的应用（filter-aware ANN）"
+   ]
+  },
+  "sha": "e4d369032bca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3e147e356fd": {
+  "identity": {
+   "one_liner": "面向巴西律所的开源管理系统，整合案件期限、客户、WhatsApp 与财务。",
+   "review": "Rito 是一个 MIT 许可的开源系统，为巴西中小型律师事务所提供案件期限追踪、客户管理、日程、财务和律所网站等功能，通过 DataJud（CNJ）和 DJEN 接口读取诉讼数据。技术栈为 Node.js 24 API、React 19 面板和 PostgreSQL 15+（开发可用 PGlite 文件数据库），各律所数据通过 Row Level Security 隔离。部署需自备服务器，更新日志显示该项目始于 2026 年 12 月的一次 48 小时协作。",
+   "highlights": [
+    "通过 DataJud（CNJ）和 DJEN 集成读取诉讼进展和传唤信息，支持各法院的司法日历计期",
+    "WhatsApp 支持模拟器、WAHA 面板和 QR 三种连接模式，可选用 Ollama、Claude 等多种 AI 提供商",
+    "包含加密备份、310 个测试（含攻击测试）、按模块权限的角色管理，以及符合 OAB Provimento 205/2021 的律所落地页"
+   ],
+   "use_cases": [
+    "律师个体或中小型律所在自托管服务器上集中管理案件期限、客户、日程和财务",
+    "通过官方或非官方渠道整合 WhatsApp 客户沟通，利用可选 AI 助手处理初次联系和会议预约",
+    "需要与 DataJud、DJEN、PJe (MNI) 等巴西司法系统集成并跟踪诉讼截止日期的实践"
+   ]
+  },
+  "sha": "d3e147e356fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47b92f435495": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的合规审计数据库，决策因果链哈希串联且可验证。",
+   "review": "ZizkaDB 是基于 Postgres 的开源审计数据库，为金融、保险、医疗、公共部门的 AI Agent 记录每条决策及其成因（parent_id 因果链），每个事件带 SHA-256 校验和并按 Agent 哈希成链，可用 verify_chain 证明记录未被改动。支持按时间重建 Agent 状态、GDPR 删除留墓碑、人工复核与阈值控制，提供 Python/TypeScript SDK、MCP 服务器与仪表盘。AGPL-3.0 协议，单 Docker 命令自托管，自托管版限制单个 Agent。",
+   "highlights": [
+    "每个事件含 parent_id 因果链与 SHA-256 校验和，按 Agent 哈希成链，db.verify_chain 可验证记录未被编辑、删除或重排",
+    "db.at 可按时间戳重建 Agent 当时所见上下文，db.why 可回溯事件至触发它的用户消息或工具结果",
+    "提供 Python 与 TypeScript SDK、MCP 服务器、REST API，可对接 LangChain、LangGraph、CrewAI、LiveKit 等框架"
+   ],
+   "use_cases": [
+    "受监管行业（银行、保险、医疗、公共部门）中保存 AI Agent 决策的审计记录，配合 EU AI Act、DORA、GDPR 留存要求",
+    "审计人员核验记录完整性，或开发者在 PR 中用 CI 动作解释 Agent 测试失败原因",
+    "自托管场景下通过 context_for 检索相关历史作为下一轮任务的提示块"
+   ]
+  },
+  "sha": "47b92f435495",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2cced19e7478": {
+  "identity": {
+   "one_liner": "自托管电子书库服务器，内置阅读器、KOReader 同步与阅读统计",
+   "review": "Tome 是一个自托管电子书库服务器，基于 FastAPI、React 和 SQLite 构建，以单个 Docker 镜像发布。它通过自研的 TomeSync KOReader 插件记录逐页阅读会话，并在设备与浏览器间双向同步进度，生成阅读统计。支持 EPUB、CBZ/CBR、PDF 的浏览器内阅读、OPDS 订阅源和 Calibre 导入。需要 KOReader v2024.07 以上才能使用全部同步功能，不支持有声书和 Kobo 同步。",
+   "highlights": [
+    "通过自定义 KOReader 插件记录阅读会话并双向同步进度，支持离线使用",
+    "内置阅读器支持 EPUB、CBZ/CBR 漫画和 PDF，包含双页、RTL、webtoon 滚动等模式",
+    "提供 OPDS 订阅源、OIDC 单点登录、Calibre 导入、元数据比对和 Hardcover 同步"
+   ],
+   "use_cases": [
+    "使用 KOReader 的电子墨水阅读器用户，希望记录和同步阅读进度与统计",
+    "在 NAS 或常开设备上搭建个人电子书库，通过 OPDS 客户端浏览和下载",
+    "从 Calibre 库或 Bindery 收件目录批量导入书籍并补全元数据"
+   ]
+  },
+  "sha": "2cced19e7478",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a1670d77a0ec": {
+  "identity": {
+   "one_liner": "从表格数据生成并校验 ISO 20022 pain.001/pain.008 支付文件的 Python 工具",
+   "review": "Pain001 是一个 Python 库与 CLI，用于从 CSV、SQLite、JSON、JSONL、Parquet 等输入生成 pain.001（v03–13）和 pain.008 XML 文件，并在写出前按捆绑 XSD 与 scheme 配置校验；提供 REST API、GitHub Action、MCP/LSP 服务器及 pain.002、camt.053 解析器。适用于构建支付文件流水线的开发团队；README 明确说明其不提供真实结算、EBICS/SWIFT 连接，也不保证银行受理，插件以进程权限运行且未沙箱化，项目为单一维护者。",
+   "highlights": [
+    "支持生成 pain.001.001.03–13 与 pain.008.001.02/.08，并按捆绑 XSD、消息规则和 scheme 配置（含 anti-duplicate、可选 CEL 规则）校验",
+    "支持 CSV、SQLite、JSON、JSONL、Parquet 输入，提供 CLI、REST API、GitHub Action、MCP 与 LSP 服务器及 pain.002/camt.053 解析器",
+    "提供 XML-DSig RSA-SHA256 签名（sign extra）、显式 SFTP 上传（host trust 校验）、asyncio 适配器和插件扩展契约"
+   ],
+   "use_cases": [
+    "在 CI/PR 流程中通过 GitHub Action 校验支付文件并上传 SARIF 结果到代码扫描",
+    "从结构化数据批量生成经 XSD 校验的 pain.001 贷记或 pain.008 直接借记 XML 文件",
+    "为编辑器（LSP）、AI 代理（MCP）或微服务（REST API 与 Go/Java/Rust/.NET/C++ SDK）提供支付文件处理能力"
+   ]
+  },
+  "sha": "a1670d77a0ec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b435dcf1939e": {
+  "identity": {
+   "one_liner": "基于 .NET 与 Avalonia 的开源 PostgreSQL 图形客户端，NativeAOT 编译。",
+   "review": "pgNimbus 是面向 Windows、macOS 和 Linux 的 PostgreSQL 桌面客户端，使用 .NET 和 Avalonia 构建，以 NativeAOT 方式编译。README 记载 1.0 版发布前做过内部安全审查并修复 18 个问题，但声明该审查由内部 AI 代理完成，并非第三方审计；macOS 版为 beta 且未公证，Linux 需要 glibc 2.35 以上。",
+   "highlights": [
+    "以 NativeAOT 二进制发布，README 称 Windows 冷启动约半秒、Linux 约 0.2 秒，查询结果边执行边流式返回",
+    "包含 SQL 编辑器（服务端语义的自动补全、EXPLAIN 树视图、Query Lab 计划对比）、表数据编辑（安全模式暂存改动并单事务提交）、pg_dump/pg_restore 备份恢复、pg_stat_statements 慢查询、锁阻塞树等 PostgreSQL 工具",
+    "支持 SSH 隧道（校验 known_hosts 主机键）、TLS Verify full、服务端强制的只读连接、Production 环境默认关闭写入，无遥测、无账户、无云端连接"
+   ],
+   "use_cases": [
+    "开发者日常查看行数据、核对迁移结果、排查锁等待等短频数据库操作",
+    "通过安全模式在受管制的 Production 环境中审阅并提交单元格编辑",
+    "使用 EXPLAIN 计划树与 Query Lab 对比调优前后（如建索引前后）的执行计划"
+   ]
+  },
+  "sha": "b435dcf1939e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81b24e99536a": {
+  "identity": {
+   "one_liner": "零配置数据质量监控工具，通过学习历史画像检测数据库表异常",
+   "review": "Scherlok 是一个 CLI 工具，对数据库表进行画像（行数、NULL 率、分布、新鲜度等）建立基线，之后按运行检测行数骤变、schema 漂移、NULL 激增、基数爆炸等异常并自动评级。支持 PostgreSQL、BigQuery、Snowflake、MySQL、DuckDB 与 dbt，可通过 pip 安装，无需 YAML 规则配置。画像仅存聚合值于 SQLite，不含行数据。",
+   "highlights": [
+    "支持 PostgreSQL、BigQuery、Snowflake、MySQL、DuckDB 与 dbt，告警可推送 Slack、Discord、Teams、邮件或 CI 退出码",
+    "异常自动评级为 INFO/WARNING/CRITICAL；CRITICAL 异常不更新基线，需通过 accept 命令人工确认变更",
+    "提供 reconcile 命令对比管道输出与输入的行数、键与总和，并支持 --output json 及 GitHub Action 集成"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中作为数据质量门禁，对 pull request 检测 schema 漂移与异常",
+    "监控数仓表的新鲜度、行数和 NULL 率变化，检测上游数据源变更",
+    "用 reconcile 校验管道构建后的键唯一性与汇总一致性，发现 join 扇出等问题"
+   ]
+  },
+  "sha": "81b24e99536a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a477752e96f6": {
+  "identity": {
+   "one_liner": "自带 HTTP 引擎（HTTP/1.1/2/3、TLS、ACME）的 Swift Web 框架",
+   "review": "Garuda 是一个 Swift 服务端 Web 框架，自带 HTTP 引擎，不依赖 Foundation 和 SwiftNIO，运行于类 Tokio 的 Vega 工作窃取运行时之上。处理器为 async 闭包，通过类型化提取器（Path、Query、Body、Form 等）取参并返回 JSON/HTML 等响应。内置 PostgreSQL、Redis、SQLite 产品包，Linux 上以多 shard 进程运行。要求 Swift 6.2+，Linux 或 macOS 26.4+，MIT 许可。",
+   "highlights": [
+    "支持 HTTP/1.1、HTTP/2（TLS 与明文）与 HTTP/3（QUIC），TLS 1.2/1.3 基于 BoringSSL 或 OpenSSL 3，证书可不重启热加载",
+    "提供类型化提取器与校验机制，解码失败或违反规则在处理器执行前返回 400/422；路由可生成 OpenAPI 3.1 文档与 Swagger UI",
+    "包含 GarudaPostgres、GarudaRedis、GarudaSQLite、GarudaUploads（可恢复上传）、GarudaTesting 等独立产品包，附 8 个完整示例应用"
+   ],
+   "use_cases": [
+    "用 Swift 构建需要 HTTP/2、HTTP/3 或 WebTransport 的服务端应用",
+    "需要类型化请求解析、内置校验与 OpenAPI 文档生成的 API 服务",
+    "需要 PostgreSQL/Redis/SQLite 连接、流式响应与可恢复上传的后端服务"
+   ]
+  },
+  "sha": "a477752e96f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6523455abfa": {
+  "identity": {
+   "one_liner": "面向 MCP 客户端的 PostgreSQL 服务器，默认以只读事务执行 SQL。",
+   "review": "这是一个基于 MCP 协议的 PostgreSQL 服务器，供 Claude Code、Cursor 等 MCP 客户端查询数据库。SQL 默认在只读事务中运行，通过 ALLOW_WRITES 环境变量开启写入；查询使用扩展协议与参数化绑定以阻止多语句注入。提供模式内省、EXPLAIN、pg_stat_statements 慢查询、锁与复制状态、健康快照等工具，并要求以最小权限角色连接。通过 npm 安装，单文件打包、无运行时依赖。",
+   "highlights": [
+    "pg_query 默认在 BEGIN READ ONLY 事务中运行用户 SQL，并拒绝 SET、DO、CALL、COPY 等绕过只读事务的语句，通过 ALLOW_WRITES=1 可选开启写入",
+    "内置模式内省（pg_list_schemas/pg_list_tables/pg_describe_table）、EXPLAIN（text/JSON，可选 ANALYZE 且自动回滚）、pg_index_advisor、pg_top_queries、pg_table_bloat、pg_inspect_locks、pg_replication_status、pg_health 等工具",
+    "结果集默认截断为 1000 行（POSTGRES_MAX_ROWS），结果字节上限 16 MiB，语句受 statement_timeout 与 POSTGRES_QUERY_DEADLINE_MS 约束，每次调用后执行 DISCARD ALL"
+   ],
+   "use_cases": [
+    "让 AI 编码代理（Claude Code、Cursor 等）通过 MCP 只读查询与内省 PostgreSQL 数据库模式",
+    "排查慢查询：查看 pg_stat_statements 顶部查询、顺序扫描表、未使用索引、表膨胀与锁等待",
+    "数据库运维检查：获取版本、库大小、连接数、活动查询、VACUUM/CREATE INDEX 等维护操作的实时进度及角色权限盘点"
+   ]
+  },
+  "sha": "b6523455abfa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c1eeabc496c": {
+  "identity": {
+   "one_liner": "自托管的机架、布线与 VLAN 规划应用，单 Go 服务器 + PostgreSQL 存储。",
+   "review": "WireDraft 是一个自托管的物理网络基础设施规划应用，用于设计机架、绘制端口连线、建模 VLAN 并生成文档。它面向需要记录数据中心或机房布线拓扑的网络运维人员。核心机制是单个 Go 静态二进制内嵌浏览器 UI 与 API，拓扑文档、修订元数据、用户与 TOTP 状态存于 PostgreSQL 14+；硬件来自离线目录，可通过 SSE 实时更新，支持 PDF、SVG、PNG、JSON 等导出格式。部署依赖 Docker Compose，需先设置管理员密码，登录须完成 TOTP 两步验证。",
+   "highlights": [
+    "在浏览器工作区内放置机架设备、绘制端口连线、建模 VLAN 并验证 VLAN 不匹配、环路和生成树问题",
+    "认证包含 Argon2id 密码、TOTP 两步验证，可选通过 OIDC 接入 Microsoft Entra ID；支持组织级访问控制与内置 MCP 服务器",
+    "提供 GHCR 的 amd64/arm64 scratch 镜像、Docker Compose 部署，支持导出 PDF、HTML、工作簿、SVG、PNG、JSON"
+   ],
+   "use_cases": [
+    "数据中心或机房的机架布局、补丁面板布线与 VLAN 文档化管理",
+    "需要按组织隔离拓扑文档并管理用户访问权限的网络团队",
+    "需要离线硬件目录和 VLAN 路径追踪可视化的网络规划场景"
+   ]
+  },
+  "sha": "3c1eeabc496c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8313f3c0ac73": {
+  "identity": {
+   "one_liner": "面向催收场景的录音自动化质检与小结分析系统",
+   "review": "这是一个面向催收质检场景的 POC 演示项目，采用 HTML/JS 前端加 Flask 后端架构。核心流程为：音频格式转换→FunASR 语音识别与 CAM++ 说话人分离→emotion2vec 情感识别→LLM 生成小结与质检评分，输出案件管理页面与 Word/CSV/JSON 报告。适用于质检人员与开发者验证自动化质检技术，README 标明音频样本来自公开网络，仅用于技术演示与学习交流，质检规则目前硬编码在代码中。",
+   "highlights": [
+    "支持导入 m4a/wav/mp3 等音频，自动完成格式转换、中文语音识别、说话人分离与情感识别的批量处理",
+    "集成 FunASR（Paraformer-zh、CAM++、FSMN-VAD）与 emotion2vec 模型，并通过 DashScope API 调用 Qwen 大模型生成结构化小结与质检评分",
+    "提供页面端案件管理、通话转录展示、AI 小结、质检报告与批量导出 Word/JSON/CSV/xlsx 的命令行脚本，另含基于 Gradio 的流式/离线 ASR 对比演示"
+   ],
+   "use_cases": [
+    "催收通话录音的事后自动化质检与抽检分析，检测身份确认、威胁恐吓、录音告知、礼貌用语等规则项",
+    "单声道存量录音的说话人分离与客户情绪识别验证",
+    "批量处理本地录音并生成质检汇总表格与单案件报告文件"
+   ]
+  },
+  "sha": "8313f3c0ac73",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd8f882a3347": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的 Oracle Database Free 26ai + ORDS + APEX 本地开发环境编排项目",
+   "review": "该项目提供一组 Docker Compose 编排文件和安装脚本，用于在本地运行 Oracle Database Free 26ai、ORDS 26.x 与 Oracle APEX。用户需先在 Oracle 容器注册表接受许可并登录，下载 APEX 安装包后由 ORDS 容器自动安装。配置通过 .env 文件完成，数据使用 Docker 命名卷持久化。镜像仅支持 linux/amd64，Apple Silicon 需 Rosetta 模拟。",
+   "highlights": [
+    "提供 install.sh 一键启动脚本，数据库、ORDS 与 APEX 通过 Docker Compose 编排运行",
+    "包含资源限制、健康检查、日志轮转配置，数据通过命名卷在容器重启后保留",
+    "配置集中于 .env 文件，支持自定义密码、端口、内存上限与 JVM 堆参数"
+   ],
+   "use_cases": [
+    "需要在本地搭建 Oracle Database Free、ORDS 和 APEX 开发环境",
+    "学习或开发基于 Oracle APEX 的低代码应用",
+    "需要通过 REST API 网关访问 Oracle 数据库的本地测试"
+   ]
+  },
+  "sha": "cd8f882a3347",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "402b8d0adc6c": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的原生 SQL 客户端，支持 PostgreSQL、MySQL、MariaDB 与 SQLite。",
+   "review": "Kerno 是一个用 Rust 和 GPUI 框架编写的开源桌面 SQL 客户端，面向需要图形化管理数据库的用户，运行于 macOS、Linux 和 Windows（预览版）。它提供连接管理、模式树浏览、SQL 编辑、数据编辑、表设计、ER 图、备份恢复及跨库复制表数据等功能，采用 MIT 或 Apache-2.0 双许可证。",
+   "highlights": [
+    "提供模式树、SQL 编辑器、数据编辑、表设计、ER 图、备份恢复与跨连接复制表数据等功能",
+    "支持 SSL/TLS、SSH 隧道（含跳板链与 SSH 代理）、加密保存密码，并可接入 AWS RDS IAM、1Password 等凭证来源",
+    "包含可关闭的 AI 助手、命令行接口（kerno 命令与 kerno mcp）以及按环境着色与只读连接等安全机制"
+   ],
+   "use_cases": [
+    "通过图形界面浏览、查询和编辑 PostgreSQL、MySQL、MariaDB、SQLite 数据",
+    "借助 pg_dump/mysqldump 向导进行备份恢复，或在 PostgreSQL 与 MySQL/MariaDB 间复制表数据",
+    "通过命令行或 MCP 以只读方式向脚本与 AI 代理暴露连接、模式与查询"
+   ]
+  },
+  "sha": "402b8d0adc6c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9a7c74972ce": {
+  "identity": {
+   "one_liner": "TiDB Link 官方 SDK 仓库，提供 TypeScript 与 Python 两套接口",
+   "review": "该仓库包含 TiDB Link 的官方 SDK。TypeScript 版面向 Node.js 22.12+，基于平台 fetch API 且无运行时依赖；Python 版提供 asyncio API，要求 Python 3.11+，尚在开发中且未发布到 PyPI。SDK 覆盖 End User 配置、Session 管理、连接器、MCP 注册与授权、会话文件读取等能力，认证使用 Organization API Key 并需显式指定 End User，不支持 User API Key。项目处于 pre-1.0 阶段，许可证为 Apache-2.0。",
+   "highlights": [
+    "提供 TypeScript SDK（Node.js 22.12+，基于平台 fetch，无运行时依赖）与 Python SDK（Python 3.11+，asyncio API）",
+    "覆盖 End User 配置、Session 管理、Connectors、MCP Server 注册与授权、文件通知与读取、对话历史、取消与检查点重试等能力",
+    "认证仅使用 Organization API Key 并显式选择 End User，每次发布声明其精确的服务基线与支持范围"
+   ],
+   "use_cases": [
+    "为接入 TiDB Link HTTP API 的应用集成 TypeScript 或 Python SDK",
+    "围绕 End User、Session、MCP 授权与文件读取等资源工作流进行开发",
+    "需要显式取消、检查点重试或针对特定服务版本调用 API 的场景"
+   ]
+  },
+  "sha": "b9a7c74972ce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

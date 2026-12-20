@@ -4194,5 +4194,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5586422cdf61": {
+  "identity": {
+   "one_liner": "面向 AI 代理的文档检索工具，将 PDF/Word/PPT/HTML 解析为带页码定位的分节树并提供 MCP 工具",
+   "review": "pdfctx 将 PDF、Word、PowerPoint、HTML 与 Markdown 解析为分节树，每个段落和表格块附带页码与边界框，并为 Claude、Cursor 等 MCP 客户端提供导航、搜索、引用与上下文打包工具。索引进度不使用模型，搜索无需 API 密钥，README 称单文档搜索约 50 毫秒。项目按 FinanceBench 基准记录评测数据，并说明 150 题中 83 题曾用于调参。",
+   "highlights": [
+    "支持 PDF、Word、PowerPoint、HTML、Markdown，解析为带页码与边界框的分节段落/表格树",
+    "提供本地 MCP 服务器，包含导航、搜索、引用与 context_pack 等工具，索引阶段不调用模型",
+    "可逐行读取无边框 SEC 表格，记录每次读取，支持 Trace 与 PDFCTX_LOG=debug 追踪检索过程"
+   ],
+   "use_cases": [
+    "让 Claude、Cursor 等 MCP 客户端检索和引用 SEC 10-K/10-Q 等长财务文档",
+    "在本地无 API 密钥条件下对多份文档同时进行段落级搜索与证据页定位",
+    "为需要页码与表格行级引用的代理式问答流程打包上下文"
+   ]
+  },
+  "sha": "5586422cdf61",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a691b0e5ce26": {
+  "identity": {
+   "one_liner": "硬件操作的实时数据采集、控制与可视化平台",
+   "review": "Synnax 面向硬件操作场景，提供实时数据采集、硬件控制、可视化与分析，按全采样率记录数据。用户可通过 C++/Python/TypeScript 客户端库编程访问，或使用 Console 图形应用。Desktop 版在 macOS（Apple silicon）与 Windows 上运行，免费额度为 50 通道以内；当前处于活跃开发阶段，采用语义化版本，API 在同一 minor 版本内保持稳定。",
+   "highlights": [
+    "以 monorepo 组织，包含核心服务器 Core、时序引擎 Cesium、自动化 DSL Arc 及多语言客户端库",
+    "Driver 支持连接 NI、LabJack、EtherCAT、HTTP 设备及 OPC UA、Modbus 服务器、串口、TCP/UDP、CAN 总线",
+    "Desktop 版免费支持最多 50 通道，含商业用途"
+   ],
+   "use_cases": [
+    "硬件测试台的实时遥测采集与数据回放审查",
+    "基于 Arc DSL 编写自动化控制序列",
+    "通过 Python/TypeScript 客户端编程访问遥测数据"
+   ]
+  },
+  "sha": "a691b0e5ce26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb3c3131f7a2": {
+  "identity": {
+   "one_liner": "将 Linux 服务器变为自托管网页桌面的 Rust 单二进制工具箱",
+   "review": "RAST 以单个 Rust 二进制在 Linux 服务器上提供网页桌面环境，内置文件管理、邮件、终端、资源监控，可选 Docker Compose 与备份，并通过 App Center 安装运行时和 Web 应用。面向自托管服务器与 homelab 用户。服务端用 SQLite 存储，前端嵌入二进制，运行时不需要 Node.js；当前为 pre-1.0，API 与数据格式可能变动。安装脚本创建 rast.service，默认监听 127.0.0.1:8720，许可证为 AGPL-3.0。",
+   "highlights": [
+    "以单个 Rust 二进制发行，前端嵌入、内含 SQLite，无需 Node.js 或外部数据库即可运行",
+    "提供浏览器内桌面（窗口、任务栏、深浅主题、手机布局），内置 File Station、Notepad、Mail、Terminal、Resource Monitor 等应用，状态经事件流在各标签页和设备间同步",
+    "包含基于组的共享文件夹与应用权限、每用户 Effective Access 检查、活动日志，以及 Argon2id、双因素登录、隔离 Docker worker、发布时附 SHA256SUMS 与 Sigstore 构建来源证明等安全机制"
+   ],
+   "use_cases": [
+    "在自有 Linux 服务器（x86_64/aarch64，systemd）上搭建包含文件、邮件、终端与监控的自托管 Web 桌面",
+    "通过 App Center 为多账户部署 Python、Go、Node.js、Rust 等语言运行时及 code-server、MySQL/phpMyAdmin 等沙箱应用",
+    "通过隔离 worker 管理 Docker Compose 栈，并配置数据库备份、计划任务与回滚"
+   ]
+  },
+  "sha": "cb3c3131f7a2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8c9760b3cdf": {
+  "identity": {
+   "one_liner": "自托管 AI 代理知识库，团队笔记 + MCP 读写 + 向量检索",
+   "review": "Concilium 是一个 Apache 2.0 许可的自托管知识库，提供类 Notion 的笔记工作区（文件夹、Markdown、wikilinks、版本历史），并作为 RAG 后端供 AI 代理通过 MCP 或 REST API 检索与写回。笔记保存时自动分块、嵌入并索引；代理具备持久记忆、会话摘要与任务。依赖 Python 3.11+、PostgreSQL 16 与 pgvector，可用 Docker 一键部署。",
+   "highlights": [
+    "在 PostgreSQL + pgvector 上实现语义加全文的混合检索，支持按 outline/section/max_tokens 分段读取大文档",
+    "内置 MCP 服务器与 OAuth 授权流程，代理可在版本控制与重复检测下写入知识库，并提供代理档案、持久记忆与任务",
+    "支持 Voyage AI、OpenAI、Hugging Face bge-m3 或本地模型作为嵌入提供方，切换后可用 reindex 命令重建向量，另含知识图谱、审计日志、2FA 与 Obsidian vault/PDF/DOCX 导入"
+   ],
+   "use_cases": [
+    "团队在 Web 工作区写文档，同时让 Claude、ChatGPT、Cursor 等支持 MCP 的客户端检索并更新这些知识",
+    "为 AI 代理建立跨会话的持久记忆与系统提示，使新对话能恢复上下文继续工作",
+    "将 Obsidian vault、PDF、Word 等既有文档导入为向量索引，供代理混合检索与引用"
+   ]
+  },
+  "sha": "d8c9760b3cdf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac3f4a55bff1": {
+  "identity": {
+   "one_liner": "基于公共数据生成2D/3D城市地图的实地拍照手机网页游戏",
+   "review": "LocationQuest 是一个手机网页游戏：玩家查看地图后前往真实地点，在限时内拍照提交。使用 Next.js、React、Three.js 构建，地图数据来自 156 种公共数据源及 OpenStreetMap，含光州、首尔两座城市的 3D 地图。项目已于 2026 年 12 月结束开发并归档，公开课程与照片提交功能已停止，现仅支持免登录浏览地图。",
+   "highlights": [
+    "以 156 种公共数据源（公共数据门户、OpenStreetMap、卫星高程等）生成光州与首尔的 2D/3D 地图",
+    "内置运营后台 /admin，提供地点候选审校、课程发布、照片审批（批准/重拍/失败）的完整流程与角色分工",
+    "技术栈为 Next.js 16 + React 19 + TypeScript + Three.js + PostgreSQL (Neon)，地图可单独构建，浏览地图无需登录、数据库与 LLM"
+   ],
+   "use_cases": [
+    "无登录运行本地地图：克隆仓库后 npm ci && npm run dev 即可在浏览器查看两城市 3D 地图",
+    "作为以公共数据生成城市 3D 地图的流程与数据管线参考实现",
+    "将照片任务类实地活动的地点审校、课程发布、照片审批流程作为 CMS 结构参考"
+   ]
+  },
+  "sha": "ac3f4a55bff1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7b5ae8e8661": {
+  "identity": {
+   "one_liner": "自托管的开源团队工作管理平台，含 Jira 迁移能力",
+   "review": "Veqsio 是 Workizon Ltd 开发的自托管工作管理平台，采用 AGPL-3.0 许可，提供问题跟踪、看板/Scrum 板、Sprint、JQL 搜索与服务台功能。面向希望将数据保留在自有基础设施上的团队，支持从 Jira Cloud/Server/Data Center 导入并保留 issue key。安装需约 2 GB 内存的 Linux 服务器，运行脚本一键部署；付费模块（Timesheets、Plans、ITSM、Assets）不在本仓库内。",
+   "highlights": [
+    "提供 JQL 搜索、工作流设计器、看板与 Scrum 板、Sprint 自动化及仪表盘",
+    "包含服务台功能：客户门户、请求类型、队列与 SLA，属社区版",
+    "提供 Jira 兼容的 REST API（v2 端点），支持从 Jira Cloud、Server 和 Data Center 实时导入并保留 issue key"
+   ],
+   "use_cases": [
+    "需要自托管且数据不出自有基础设施的团队工作管理",
+    "从 Jira 迁移现有项目与问题数据",
+    "内部服务台/客户请求管理（含 SLA 与审批流）"
+   ]
+  },
+  "sha": "b7b5ae8e8661",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3440667c77c": {
+  "identity": {
+   "one_liner": "基于 Git 的 AI 代理持久化消息系统，单个二进制含 CLI 与 Web UI。",
+   "review": "Thrum 是用 Go 编写的消息工具，为 AI 编码代理提供跨会话、worktree 和机器的持久化消息传递。消息存放在 Git 孤立分支上的 JSONL 文件中，状态为 SQLite 数据库，可在上下文压缩和会话重启后保留。任何能执行 shell 命令的代理均可通过 CLI 使用，无需实现协议。注意：本版本（最后稳定版 0.10.6）已不再维护，源码仍以 MIT 许可开放，当前版本在 thrum.team 另行发布。",
+   "highlights": [
+    "单二进制包含 CLI、守护进程、Web UI 和可选 MCP 服务器，日常使用约 8 个命令",
+    "消息为 JSONL 文件，存于 Git 孤立分支，与代码分支无合并冲突",
+    "支持 Git push/pull 离线同步，可用 Tailscale 实现机器间点对点同步，含 Telegram 双向线程桥接"
+   ],
+   "use_cases": [
+    "多个 AI 代理（如 Claude Code、Codex）在多个 worktree 间协调任务",
+    "跨机器或离线环境下代理间消息持久化与同步",
+    "通过 Telegram 或嵌入式 Web UI 实时查看代理消息与状态"
+   ]
+  },
+  "sha": "c3440667c77c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89d074a852e5": {
+  "identity": {
+   "one_liner": "freno 限流服务的 Ruby 客户端与节流库",
+   "review": "freno-client 是 freno 节流服务（用于协调写入与复制延迟检查）的 Ruby gem，提供 check/check-read 查询、replication_delay 读取及装饰器扩展；附带 Freno::Throttler 库，支持几何退避、抖动、重试与等待预算限制。通过 Gemfile 或 gem install 安装，需提供指向 freno 服务的 faraday 实例。",
+   "highlights": [
+    "提供 check 与 check-read 请求，返回应用是否可向指定存储写入或读取，并可查询 replication_delay 数值",
+    "支持装饰器机制为请求添加缓存、日志、埋点等横切功能，且装饰器可按请求类型组合",
+    "Freno::Throttler 支持可配置的退避、抖动、最大重试次数（默认 4）与总等待预算（默认 10 秒），超限抛出 RetryLimitExceeded 或 WaitedTooLong"
+   ],
+   "use_cases": [
+    "应用程序在写入 MySQL 集群前检查复制延迟是否低于阈值",
+    "对多个集群或分片执行节流控制，依据 freno 健康检查结果决定是否执行代码块",
+    "为 freno 查询添加缓存、日志、监控埋点或熔断等横切能力"
+   ]
+  },
+  "sha": "89d074a852e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfa5dc3d3807": {
+  "identity": {
+   "one_liner": "基于 Roslyn 将 .NET 解决方案索引到 SQLite，为 agent 提供可检索的代码语义图谱",
+   "review": "Lurp 是一个 .NET CLI 工具，通过 Roslyn 将解决方案编译加载后，把符号、类型化关系、源码位置及证据等级写入 SQLite 快照，供 agent 查询上下文胶囊、影响范围、语义 diff、全文搜索等。以 dotnet global tool 安装，仅支持 Windows 和 Linux，需 .NET 10 运行时，索引还需 SDK 与已 restore 的解决方案。不建模 SignalR、gRPC、Razor Pages 等。",
+   "highlights": [
+    "通过 Roslyn 编译加载解决方案，将符号、类型化关系、源码 span 和来源（compiler_proved 到 runtime_unknown 的证据等级）存入单个 SQLite 数据库",
+    "提供 context、impact、diff、search、grep、query 等多种查询模式，可生成带 token 预算的上下文胶囊，并支持 MCP 集成",
+    "内置 ASP.NET Core 路由、DI、MediatR、EF Core 等框架关系的适配器，将框架中介的关系作为带证据等级的类型化事实写入图谱"
+   ],
+   "use_cases": [
+    "为 AI agent 提供 C# 代码库的持久化语义检索，替代每轮重新 grep 和解析整个解决方案",
+    "变更影响分析：沿类型化关系追踪受影响符号并给出 witness 路径，或对比两个快照间的语义差异",
+    "受限上下文组装：按 token 预算从符号或源码位置生成代码胶囊，并为被省略的层级提供单独获取命令"
+   ]
+  },
+  "sha": "cfa5dc3d3807",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c9fd4863955": {
+  "identity": {
+   "one_liner": "开源多语言中国象棋及经典策略游戏对弈与研究网站",
+   "review": "Mistboard 是一个免费开源的象棋类游戏网站，支持英文、简体中文和繁体中文，提供对弈、研究、观赛与引擎对战功能。技术栈为 Node.js、TypeScript、PostgreSQL 与 WebSocket。本地运行需 Node.js 22 及 Docker（默认数据库），也提供无 Docker 的内存模式，但数据库相关页面为空。许可证为 AGPL-3.0-or-later。",
+   "highlights": [
+    "支持 Xiangqi、Jieqi、Banqi 及多种象棋变体，规则文档发布于 mistboard.com/rules",
+    "提供无账号连线对局、大厅、等级分、通信棋与八级电脑对手",
+    "服务端保存每局完整状态，仅向各玩家发送其可见的信息"
+   ],
+   "use_cases": [
+    "部署自托管的对弈平台，包含对局、谜题、课程与棋局数据库",
+    "开发象棋引擎并通过其协议参加公开头衔赛",
+    "本地化研究象棋变体规则的实现，如雾棋可见性控制"
+   ]
+  },
+  "sha": "3c9fd4863955",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a5b918919c0": {
+  "identity": {
+   "one_liner": "面向印度商务出行的可解释AI行程规划决策支持系统",
+   "review": "这是一个面向印度市场的AI行程规划系统，用Next.js、FastAPI、LangGraph和PostgreSQL构建。用户提交出行请求后，LangGraph流水线搜索真实机票、火车、汽车票价与酒店价格，用纯Python代码按预算和公司差旅规则校验各选项，LLM（Gemini）只负责基于已计算的数据写说明文字。核心机制包括记录每个落选方案原因的Trade-off Ledger、人工审批流程和追加式审计日志；系统不自动预订任何行程。",
+   "highlights": [
+    "提供航班、火车、汽车票价及酒店价格的搜索与比较，支持任意印度城镇作为出发或目的地",
+    "实现Trade-off Ledger机制，记录每个备选方案的价格及落选原因，并生成仅含已计算数值的说明文字",
+    "包含人工审批流程、假设情景预览和与业务操作同事务写入的追加式审计日志"
+   ],
+   "use_cases": [
+    "企业差旅方案搜索、规则校验与人工审批",
+    "节假日前票价上涨提醒与周末短途行程规划",
+    "定制旅游套餐浏览、比价与预订请求提交"
+   ]
+  },
+  "sha": "0a5b918919c0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d18e7dfea8ed": {
+  "identity": {
+   "one_liner": "Rust 单二进制的本地优先记忆系统，用 SQLite FTS5+图引擎为 AI 编码代理编译预算内上下文",
+   "review": "OhMyBrain 是一个面向 AI 编码代理的本地知识库与记忆系统，以单个 Rust 二进制运行，不依赖云服务、API 密钥或 Python/Node 运行时。它将 Markdown 笔记增量索引进 SQLite FTS5，提供 BM25 混合检索、1 跳 wikilink 图扩展、maxTokens 上限的上下文编译（附来源引用），并通过 stdio MCP Server 暴露 15 个工具。数据存于本地 vault，支持 private/untrusted/rejected 可见性排除，适合希望在本地维护项目知识、决策记录与会话接续的开发者使用。",
+   "highlights": [
+    "基于 SQLite FTS5 的增量索引（SHA-256 变更追踪）与 BM25 + 1 跳图扩展混合检索",
+    "上下文编译支持 maxTokens 上限（250–8000）并附 [source: path#section] 引用，排除 private/untrusted/rejected 条目",
+    "内置 stdio JSON-RPC 2.0 MCP Server（15 个工具）、HTTP+SSE 服务与 Three.js 3D 查看器，支持 SHA-256 乐观锁编辑与任务修订追踪"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Windsurf 等 MCP 客户端提供本地项目知识与决策记录检索",
+    "通过 CLI（capture/edit/task/receipt/recap）维护多代理并发写入下的团队记忆库",
+    "用 lint/audit/compact 进行笔记健康诊断、重复检测与历史归档"
+   ]
+  },
+  "sha": "d18e7dfea8ed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19a620d7b422": {
+  "identity": {
+   "one_liner": "面向阿尔及利亚 auto-entrepreneur 的自托管经营后台应用",
+   "review": "Folio 是一个自托管的后台管理系统，覆盖从潜在客户到收款的全流程：CRM、报价单、合同、任务、发票及收入仪表盘。面向在阿尔及利亚以 auto-entrepreneur 身份销售服务的个人。内置年度收入上限提醒与 IFU 税额估算，金额规则均为可配置项；暂不支持商品转售（micro-import）。基于 Laravel/Filament，通过 Docker 安装运行。",
+   "highlights": [
+    "提供 CRM、报价、发票、合同、任务管理与收入仪表盘，覆盖从潜在客户到收款的完整流程",
+    "内置阿尔及利亚 auto-entrepreneur 规则：第纳尔计价、无增值税法律声明、年度收入上限 80%/95% 告警与 IFU 税额估算",
+    "强制双因素认证、敏感字段静态加密、已开发票不可修改，支持法语和英语界面"
+   ],
+   "use_cases": [
+    "以 auto-entrepreneur 身份提供服务的个人经营管理客户、报价、发票与合同",
+    "跟踪年度收入上限与 IFU 税额预估",
+    "需要自托管、含备份与多角色权限的经营后台部署"
+   ]
+  },
+  "sha": "19a620d7b422",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3425cf17843b": {
+  "identity": {
+   "one_liner": "跨平台桌面数据库客户端，Rust 原生桥接配合独立进程驱动连接多种数据库",
+   "review": "Docklet 是一款跨平台桌面数据库客户端，支持 Oracle、PostgreSQL、MySQL/MariaDB、SQL Server、SQLite 与 Redis/Valkey。前端基于 NSH（TSX + Tailwind），各数据库驱动以独立进程运行并通过 docklet-driver-api 协议通信，驱动需在设置中手动安装升级。提供 SQL 编辑器、表数据管理、SSH 隧道、TLS 连接与可选外部扩展进程，采用 MIT 许可证。",
+   "highlights": [
+    "支持 Oracle、PostgreSQL、MySQL/MariaDB、SQL Server、SQLite 与 Redis/Valkey，驱动以独立进程方式运行并可手动安装升级",
+    "SQL 编辑器提供五方言自动补全、定义跳转、绑定参数、多结果集标签、结果差异对比与 EXPLAIN 执行计划",
+    "内置 SSH 隧道与 TLS/SSL 连接选项，保存密码以 AES-256-GCM 加密存储，支持连接配置导出/导入迁移"
+   ],
+   "use_cases": [
+    "需要在同一桌面应用中连接并管理 Oracle、PostgreSQL、MySQL、SQL Server、SQLite、Redis 等多种数据库",
+    "通过环境标签与只读保护区分开发/测试/生产连接，生产环境写入需二次确认",
+    "进行表数据分页浏览、增删改、事务控制，以及 CSV/Excel 批量导入与 SQL/CSV/Excel/JSON 导出"
+   ]
+  },
+  "sha": "3425cf17843b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

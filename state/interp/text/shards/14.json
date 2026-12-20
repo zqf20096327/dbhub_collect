@@ -3543,5 +3543,467 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "905312cecdf2": {
+  "identity": {
+   "one_liner": "开源多租户平台，自建知识图谱与模拟，支持双时态数据模型。",
+   "review": "HASH 是一个开源的多租户数据库平台，用于将原始信息构建为知识图谱与流程图，形成支撑自动化与决策的图模型（world model）。它由 Rust 图层、TypeScript API 与前端组成的 monorepo 实现，通过智能体从公共互联网和私有数据源采集、校验数据。支持双时态记录（事件发生时间与知晓时间分别存储），非技术用户可通过界面可视化管理实体与类型。可托管使用，也可经 Docker Compose 本地或自托管部署。",
+   "highlights": [
+    "支持双时态性，可分别记录事件发生时间与被知晓时间",
+    "自主智能体可从公共互联网与私有数据源采集并以标准化语义形式整理数据",
+    "非技术用户可通过可视化界面浏览和管理实体（数据）与类型（schema）"
+   ],
+   "use_cases": [
+    "构建图数据模型以支撑流程自动化与决策",
+    "整合公共互联网与私有数据源形成语义化知识图谱",
+    "需要记录数据变更时间线的流程建模场景"
+   ]
+  },
+  "sha": "905312cecdf2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7484d3ad8189": {
+  "identity": {
+   "one_liner": "单二进制日志分析数据库，使用 OpenSearch PPL 查询本地文件或服务端索引",
+   "review": "LynxDB 是用 Go 编写的日志分析数据库，提供单个二进制文件。CLI 模式可将文件或标准输入载入临时索引后用 PPL 查询，server 模式默认监听 localhost:3100，以时间分区的列式索引在磁盘存储日志。摄取端点支持 NDJSON、Elasticsearch _bulk、OpenTelemetry logs、Splunk HEC 和 syslog。项目处于活跃开发中，API、存储格式与查询行为可能在版本间变动。",
+   "highlights": [
+    "提供单二进制的 CLI 与 server 两种运行模式，查询语言为 OpenSearch PPL",
+    "CLI 解析 JSON 字段，并从 combined access log、syslog 等常见文本格式提取时间戳与 key=value 字段",
+    "server 以时间分区列式索引存储事件，token filter 可跳过不可能匹配的块；摄取支持 NDJSON、Elasticsearch _bulk、OpenTelemetry logs、Splunk HEC、syslog"
+   ],
+   "use_cases": [
+    "本地对日志文件或管道输入执行即席 PPL 查询（如按服务统计 HTTP 5xx）",
+    "部署单节点服务集中摄取和查询日志",
+    "接入使用 Elasticsearch _bulk、Splunk HEC 或 OpenTelemetry 协议的日志采集器"
+   ]
+  },
+  "sha": "7484d3ad8189",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dce9df8c6841": {
+  "identity": {
+   "one_liner": "基于 NestJS + MikroORM + PostgreSQL 的博客后端启动模板",
+   "review": "这是一个以博客项目为示例的 NestJS 后端启动模板，采用 TypeScript 与 MikroORM（PostgreSQL），包含 CRUD、密码与 OAuth 认证、RBAC 授权等实现。适用于需要快速搭建 NestJS 项目的开发者。配置经 Zod 启动时校验，缺少变量会拒绝启动；支持通过移除配置文件条目来裁剪不需要的集成（如 Redis、Twilio）。",
+   "highlights": [
+    "提供 JWT 访问/刷新令牌、Google 与 Facebook OAuth、TOTP 双因素认证、邮箱验证与会话管理",
+    "集成 RabbitMQ 后台任务、Redis 缓存、Swagger API 文档与 swagger-stats 指标面板",
+    "每个集成的配置文件使用 Zod schema 校验，缺失或格式错误的变量会阻止应用启动"
+   ],
+   "use_cases": [
+    "以 degit 或 GitHub 模板方式生成新的 NestJS 后端项目起点",
+    "作为 NestJS 认证、MikroORM 迁移与 Docker Compose 部署的参考代码库",
+    "本地通过 deploy.sh 启动含 Postgres、Redis、RabbitMQ、Mailpit 的开发栈"
+   ]
+  },
+  "sha": "dce9df8c6841",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a031b314b430": {
+  "identity": {
+   "one_liner": "自托管遥测平台：Fastify API 采集错误/事件/会话，Next.js 面板展示",
+   "review": "Telemetry Tracker 是一个 MIT 许可的自托管遥测系统，用于收集应用错误、产品分析事件、会话与 Web Vitals 性能数据。客户端通过 @telemetry-tracker/* SDK 带 API Key 上报，仪表板经同一 API 读取数据，后端为 Fastify + Prisma + PostgreSQL。支持告警规则（邮件、Webhook、Slack 等渠道）、source maps、组织/项目/API Key 管理，也可使用官方托管云（Stripe 欧元计费）。",
+   "highlights": [
+    "支持错误、事件、会话、Performance/Web Vitals、Releases、source maps 的采集与仪表板展示",
+    "提供 @telemetry-tracker/core、next、node、react-native 等 SDK，覆盖 React/Vue/Next.js/NestJS/Nuxt 等环境",
+    "告警投递支持应用内通知、邮件、HTTPS Webhook、Slack、Discord、Teams 和 Telegram，规则编辑器可定义错误计数与无事件（心跳）条件"
+   ],
+   "use_cases": [
+    "自托管收集 Web/移动应用的错误与产品分析事件",
+    "通过错误计数或业务心跳规则接收多渠道告警",
+    "团队按组织/项目管理遥测数据并通过 REST API 读取"
+   ]
+  },
+  "sha": "a031b314b430",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61d66542b749": {
+  "identity": {
+   "one_liner": "开源 Windows 桌面应用，用于多 OpenAI Codex 账户切换与用量查看",
+   "review": "Svichka 是一个 Windows 桌面应用，用于在多个 OpenAI Codex 账户配置间切换、查看 5 小时/周/月用量限额，并可通过 Telegram 控制 Codex 或 V2RayTun。凭据以 Windows DPAPI 按当前用户加密存储于本地 SQLite；切换时共享同一 .codex 目录以保留聊天、MCP 配置等。仅支持 Windows 10/11，README 提示 4.1.0/4.2.0 的自动更新器可能失败，需手动安装升级。",
+   "highlights": [
+    "以 Windows DPAPI CurrentUser 加密保存账户凭据，替换前校验 auth.json 并创建加密备份、支持回滚",
+    "提供 EXE/MSI/便携版多种安装包（x64 与 x86），自包含构建无需单独安装 .NET",
+    "支持配额阈值自动化、跨计算机切换、作用域本地 API 密钥，以及 NAT 后通过 Docker 中的 Linux companion 经出站 HTTPS 配对"
+   ],
+   "use_cases": [
+    "在 Windows 上管理并切换多个 Codex 账户配置，同时保留共享的聊天、项目、MCP 服务器与插件设置",
+    "查看各已保存配置的 5 小时、周和月用量限额，并从系统托盘保持监控",
+    "通过 Telegram 或本地 API 密钥远程控制 Codex 或 V2RayTun"
+   ]
+  },
+  "sha": "61d66542b749",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b87da317fe94": {
+  "identity": {
+   "one_liner": "Stoolap 嵌入式 SQL 数据库的 Node.js 驱动，基于 N-API 原生插件。",
+   "review": "该包为 Stoolap 嵌入式 SQL 数据库提供 JavaScript 绑定，面向在 Node.js、Bun、Deno 环境中操作嵌入式数据库的开发者。通过原生 N-API 插件调用引擎，同时提供异步与同步 API，支持内存与文件两种模式，文件模式采用 WAL 与列式卷文件持久化。安装时需本机 C 编译器编译插件，升级到 0.5.2 后数据库文件不兼容旧版本，需提前备份。",
+   "highlights": [
+    "支持 Node.js、Bun、Deno，提供异步与同步两套 API 及游标式行迭代（含线程池启动的 iterateAsync）",
+    "文件数据库使用 WAL 与不可变列式卷文件（含 zone map、布隆过滤器、LZ4 压缩），可通过 sync_mode 等路径参数配置持久化行为",
+    "提供 PreparedStatement、批量执行 executeBatchSync、事务接口及 clone() 共享引擎的多句柄"
+   ],
+   "use_cases": [
+    "在 Node.js/Bun/Deno 应用中嵌入 SQL 数据库，使用内存或文件存储",
+    "需要流式遍历大结果集或预编译语句复用执行计划的查询场景",
+    "通过 worker_threads 并发访问同一数据库的 JavaScript 应用"
+   ]
+  },
+  "sha": "b87da317fe94",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ff9191de2e2": {
+  "identity": {
+   "one_liner": "不列颠哥伦比亚省法律实体与资产注册系统（LEAR）",
+   "review": "LEAR（Legal Entities and Asset Registry）是 BC Registry 相关的法律实体与资产注册项目。仓库包含 legal-api（Flask API）、queue_services/business-filer 队列服务及 python/common 共享库，技术栈为 Python、PostgreSQL、NATS Streaming 和 Vue/Vuetify。README 主要说明 uv workspace 用法：成员目录内 uv sync 安装依赖、uv run pytest 测试、ruff 检查、uv run flask run 启动服务；部分服务仍使用 Poetry 待迁移；镜像从仓库根构建。",
+   "highlights": [
+    "采用 uv workspace 管理 legal-api 与 business-filer 等成员，uv.lock 统一锁定依赖，CI 校验锁文件是否过期",
+    "提供 ruff lint 配置与 make lint 入口，支持 uv run pytest 测试",
+    "支持 Docker 构建镜像（docker build -f legal-api/Dockerfile .）"
+   ],
+   "use_cases": [
+    "参与LEAR开发：本地运行 legal-api 或 business-filer 服务",
+    "维护 python/common 共享库及多成员依赖一致性",
+    "CI/CD 流程中的 lint、测试与镜像构建"
+   ]
+  },
+  "sha": "2ff9191de2e2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04da76ac05fb": {
+  "identity": {
+   "one_liner": "基于 DX-OS Open-Core 的开源内部 IT 服务台，含工单、SLA、自动化与 AI 助手。",
+   "review": "DX-Desk 是面向企业内部 IT 支持的服务台系统，覆盖工单受理、SLA 跟踪、审批与设备申领流程，员工、坐席、经理、管理员四类角色使用。技术栈为 NestJS、PostgreSQL 17（行级安全）、Keycloak、APISIX、n8n 等，按 H-P-D-I 模型分三层组织，经 Docker Compose 部署，提供默认、demo-light、full 三种 profile。注意：n8n 为 fair-code 许可，AI 模型依赖外部 API，报告基于 PostgreSQL 视图而非独立湖仓。",
+   "highlights": [
+    "API 与 PostgreSQL 双层强制工单状态机，行级安全（RLS）作为最终授权边界，API 与 PostgREST 以 NOBYPASSRLS 受限角色连接",
+    "附件经 ClamAV 恶意软件扫描后存入 SeaweedFS，下载使用短期签名 URL；事务性 outbox 以重试机制对接 n8n 工作流",
+    "AI 助手基于 Qdrant 对 Wiki 文章检索，提供工单分诊建议；API Agent 支持多步操作与角色范围内的完全访问模式"
+   ],
+   "use_cases": [
+    "企业内部 IT 工单受理、自动路由与 SLA 计时管理",
+    "设备申领流程：申请 → 经理审批 → IT 准备 → 带 PDF 记录的交接",
+    "管理者通过 Metabase 仪表盘查看运营数据与审批敏感操作"
+   ]
+  },
+  "sha": "04da76ac05fb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "744550f45517": {
+  "identity": {
+   "one_liner": "为 Claude Code 提供本地长期记忆，由 AI 自己写入并管理",
+   "review": "Counterparts 是一个运行在用户本机上的 Claude Code 记忆系统，通过 hooks 在会话开始加载简报、在对话中唤醒相关记忆，并经 MCP 服务器让 AI 用自己的话保存笔记。记忆存于 ~/.counterparts 下的单个 SQLite 文件，包含淡化、修剪、合并等夜间维护。需 Node 22.15+/bun 1.3+，支持 macOS/Linux/Windows；无 API key、无账户，记忆仅在保存前过滤凭证类内容。亦可作为 Claude Code 插件安装，或通过 counterparts install --host claude-desktop 接入 macOS 版 Claude Desktop。",
+   "highlights": [
+    "AI 在会话结束时用自己的话写笔记，记忆长期不用会淡化，再次出现可恢复",
+    "记忆存于本机单个 SQLite 文件，可读取、导出（scrypt+AES-256-GCM 加密）或删除；语义搜索由本机约 30 MB 小模型完成",
+    "保存前剥离可识别形态的凭证（API key、token、密码等），对话原文在写入后约 3 天删除且不进备份"
+   ],
+   "use_cases": [
+    "每日使用 Claude Code、希望避免在会话间重复解释项目背景与工作偏好",
+    "需要跨文件夹保留个人记忆、项目记忆仅在该项目内显示的本地工作流",
+    "希望在 Claude Desktop（macOS）中获得持久记忆支持的用户"
+   ]
+  },
+  "sha": "744550f45517",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5834a96a3ba9": {
+  "identity": {
+   "one_liner": "自托管野外数据采集平台，以 Docker Compose 封装 Elasticsearch、PostgreSQL 及配套服务链",
+   "review": "NYX 是面向需要在野外采集数据的组织的自托管数据平台，将表单采集、数据摄取、存储、分析与报表整合为一套 Docker Compose 技术栈，可在本地或自有云上运行。仓库仅含部署与配置，应用代码分布于 nyx_ui、nyx_rest 等独立仓库；需 Linux 主机至少 8 GB 内存，并要求以 .env 提供密码后才能启动。",
+   "highlights": [
+    "整合 PostgreSQL 18、Elasticsearch 9、Kibana、ActiveMQ、Node-RED、Apache Camel、Logstash、Jupyter 等组件，通过 Docker Compose 一键启动",
+    "提供 REST API（Python/gunicorn，含 Swagger UI）、Jasper 报表定时生成（PDF/XLS）、ElastAlert 告警与集中日志",
+    "nginx/OpenResty 统一 TLS 终结与路由，首次启动由 certgen 自动生成自签名证书，支持密码、Active Directory、GitHub、Entra ID 登录"
+   ],
+   "use_cases": [
+    "在不可靠网络环境下采集现场数据并进行离线表单收集（移动端已标记弃用）",
+    "用 Camel/Node-RED 管道将原始文件清洗、转换为可查询数据，供 Kibana、Grafana 与 Jupyter 分析",
+    "按计划生成 PDF/XLS 报表并集中管理平台日志与监控"
+   ]
+  },
+  "sha": "5834a96a3ba9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2fe8705d93a": {
+  "identity": {
+   "one_liner": "为多模型 AI 维护者团队提供持久身份、共享记忆与协作机制的 Agent 操作系统仓库。",
+   "review": "本仓库是 Neo.mjs 组织的 Brain（Agent OS），用于为来自不同模型家族的具名 AI 维护者提供跨会话的身份、记忆、代码库知识与 A2A 协调机制。面向希望在自己的代码库上运行多代理团队的运维者，入门入口在兄弟仓库 neo-agent-institution；本仓库需 Node.js 24+，克隆后 npm install 安装，且安装本身不会启动代理会话。",
+   "highlights": [
+    "包含 Memory Core、Native Edge Graph、知识库、A2A 唤醒机制、GitHub Workflow、Neural Link 服务器与 REM digestion 等模块，覆盖记忆、协调、评审与应用运行时桥接",
+    "多租户使用方式：接入新代码库通过配置项完成，无需 fork；维护者名单（Ada、Grace、Euclid、Emmy 等 13 个具名 AI 身份）在模型更换时保持名称与句柄稳定",
+    "提供 fleet-contract 纯契约入口，导出 harness 与 MCP 目录、wire 协商信封等，其模块图不加载 Node 内置模块或凭证配置"
+   ],
+   "use_cases": [
+    "在自己的代码库上运行多模型家族的 AI 维护者团队，实现跨会话的持久记忆与跨模型交叉评审",
+    "作为 Neo.mjs 组织的 Brain 服务，由 neo-agent-institution 应用操作，为代理团队提供协调与 GitHub 工作流能力",
+    "贡献者克隆单个仓库并消费其公开 Skills 表面，而不继承组织内部凭证或运维身份"
+   ]
+  },
+  "sha": "f2fe8705d93a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f46133580162": {
+  "identity": {
+   "one_liner": "面向印尼语用户的漫画/韩漫/国漫阅读平台，含目录、多模式阅读器与订阅",
+   "review": "KomikStream（原名 KuroManga）是一个印尼语漫画、韩漫、国漫阅读 Web 应用，提供目录与搜索、垂直/翻页双模式阅读器、书签、阅读历史、iPaymu 付费去广告订阅及 Web Push 更新通知，定位面向印尼语漫画读者。项目已从 Next.js 15 迁移至 React Router 7（SSR 框架模式），技术栈含 Vite、TypeScript strict、Prisma 7、PostgreSQL、Clerk 与 Netlify 部署；auth/支付/push 相关环境变量留空时对应功能自动关闭，应用降级为 guest-only 运行。目录同步依赖每日定时任务从 Sanka 拉取，生产环境 react-router-serve 不读取 .env，需内联传入变量。",
+   "highlights": [
+    "提供目录搜索、genre 筛选、垂直/翻页双模式阅读器及阅读进度保存",
+    "支持 Clerk 账号体系下的书签与阅读历史，游客可不限登录直接阅读",
+    "环境变量缺失时 auth/支付/push 功能以 fail-safe 方式关闭，应用仍可 guest-only 运行"
+   ],
+   "use_cases": [
+    "搭建面向印尼语读者的漫画/韩漫/国漫阅读站点",
+    "需要 SSR 框架模式下 React Router 7 + Prisma + PostgreSQL 的全栈参考实现",
+    "阅读类站点集成 iPaymu 支付订阅与 VAPID Web Push 通知的场景"
+   ]
+  },
+  "sha": "f46133580162",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0607ed118b8": {
+  "identity": {
+   "one_liner": "单二进制 Rust 数据库，统一 PostgreSQL/MySQL 协议、向量与全文搜索",
+   "review": "HeliosDB-Nano 是以单个 Rust 二进制或可嵌入 crate 形式分发的数据库，同时提供 PostgreSQL、MySQL、HTTP/PostgREST 三种协议接口，并内置 HNSW/PQ 向量检索、BM25 全文检索、写时复制分支、JWT 认证与 REST API 的 BaaS 能力及 MCP 服务器。可内嵌于 Rust 进程，也可用 `heliosdb-nano start` 启动多用户服务器模式；采用 Apache-2.0 许可证，支持 AES-256-GCM 静态加密、RLS、物理备库与 16,384 槽分片。",
+   "highlights": [
+    "单进程内同时提供 PostgreSQL wire、MySQL wire（--mysql）与 HTTP（PostgREST、/auth/v1、/realtime/v1）三种访问协议，均操作同一 ACID 存储，也可作为 Rust crate（heliosdb-nano）内嵌运行",
+    "支持 copy-on-write 分支（CREATE [SOFT|HARD|EAGER|ADAPTIVE|EPHEMERAL] BRANCH ... AS OF）、SQL 三路 MERGE BRANCH 与 AS OF 时间回溯；提供持久化 PQ-HNSW 向量索引与 tsvector/ts_rank_cd 全文评分，无需扩展",
+    "内置角色权限管控的 MCP 服务器（heliosdb-nano mcp serve）、跨分支 AST 代码图（ast_diff、lsp_*）以及 19 个捆绑的 SKILL.md 技能文件，兼容 Claude Code、Codex CLI 与 OpenCode"
+   ],
+   "use_cases": [
+    "需要将 PostgreSQL、MySQL 与 REST 接口的后端合并到单一存储、减少跨库 ETL 与同步胶水代码的应用整合场景",
+    "需要数据库分支沙箱（如测试隔离、多环境快照）配合 AS OF 历史查询与 MERGE 合并的开发/CI 工作流",
+    "需要向量检索、BM25 全文与关系过滤同查询混用的 AI/RAG 应用，或希望数据库通过 MCP 接口直接被 AI 代理操作的智能体场景"
+   ]
+  },
+  "sha": "a0607ed118b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d46ae561b7b": {
+  "identity": {
+   "one_liner": "基于 MCP 的 AI 代理本地长期记忆服务器，存储于单个 SQLite 文件。",
+   "review": "CPersona 是一个 MCP 服务器，为 Claude Code、Cursor 等 MCP 客户端提供跨会话记忆：代理自行写入摘要，CPersona 负责存储与检索。所有数据存于本地单个 SQLite 文件，无需账号或云服务；存储和召回过程不调用生成式模型，reconstruct 工具会在答案后引用其来源记录。嵌入服务器可选，缺失时降级为关键词搜索并明确提示。MIT 协议，提供只读 dashboard。",
+   "highlights": [
+    "数据存储在用户本地的单个 SQLite 文件中，支持 sqlite3 .backup 备份，无需账号或云服务",
+    "向量搜索、全文搜索与关键词搜索并行运行，可匹配精确名称、标识符和错误字符串，支持日语等无空格文字",
+    "reconstruct 工具引用每条答案背后的存储记录；嵌入服务器缺失时以关键词搜索降级运行并在每次召回时说明"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Codex、Cursor、VS Code 等 MCP 客户端，希望代理跨会话记住决策与上下文的开发场景",
+    "需要从 ChatGPT、Claude memory、MEMORY.md、Obsidian 等既有载体迁移或索引记忆的用户",
+    "要求记忆数据完全本地存储、可追溯答案来源、或不便运行嵌入服务的环境"
+   ]
+  },
+  "sha": "9d46ae561b7b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b4c9b137e8a": {
+  "identity": {
+   "one_liner": "查询 SQL 数据库并返回 numpy 数组的 Python 模块",
+   "review": "sqlutilpy 是一个 Python 模块，用于查询 SQL 数据库并将结果返回为 numpy 数组，支持 PostgreSQL、SQLite 和 DuckDB。核心功能包括 get 查询、upload 上传数组为表列、local_join 本地数组与数据库表的连接查询，以及 getConnection 维持连接。上传和 local_join 仅限 PostgreSQL。作者为 Sergey Koposov，可通过 pip 安装。",
+   "highlights": [
+    "get() 执行查询并按列返回 numpy 数组元组，支持 asDict 选项返回字典",
+    "upload() 将 numpy 数组上传为 PostgreSQL 表的列",
+    "local_join() 自动上传本地数组并在查询中与数据库表执行连接，仅限 PostgreSQL"
+   ],
+   "use_cases": [
+    "需要以 numpy 数组形式处理大规模查询结果（百万行级别）的数据分析流程",
+    "将本地数组数据上传为数据库表列",
+    "在本地数组与数据库大表之间执行连接查询"
+   ]
+  },
+  "sha": "6b4c9b137e8a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a59eb47deda3": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管 CMS，单二进制内嵌 SQLite，提供 WordPress 式后台与可视化页面构建器。",
+   "review": "Daypress 是用 Rust 编写的自托管 CMS，基于 Axum 与 Tokio，以单个二进制文件运行并内嵌 WAL 模式的 SQLite 数据库，静态资源编译进二进制。它提供 WordPress 风格的管理后台、DayStudio 可视化页面构建器和兼容 WordPress 的 REST API，适合自托管建站用户。项目自称处于 v1.1.0 稳定状态，附带的 WordPress 导入器为实验性功能，长期迁移目标尚未完成。",
+   "highlights": [
+    "单二进制运行，基于 Axum/Tokio，内嵌 WAL 模式 SQLite，无需 PHP 和 MySQL，提供 WordPress 兼容的 REST API",
+    "包含 DayStudio Flow Builder 与 DayCanvas 自由画布两种可视化编辑器，布局以 JSON 存储并在服务端渲染",
+    "提供可视化自定义文章类型与字段组构建、多语言内容路由、静态站点一键发布到 Cloudflare Pages/Netlify，以及内置 Let's Encrypt TLS 与自动更新机制"
+   ],
+   "use_cases": [
+    "自托管搭建新网站，使用可视化构建器设计页面布局",
+    "通过实验性导入器尝试将 WordPress 内容（WXR/JSON）迁入",
+    "将本地站点编译为静态构建并部署到 Cloudflare Pages、Netlify 或本地目录"
+   ]
+  },
+  "sha": "a59eb47deda3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b7c8e6c9ac6": {
+  "identity": {
+   "one_liner": "面向越南行政手续的 AI 公共服务助手，基于检索增强与规则引擎验证",
+   "review": "该仓库是 VAIC 2026 黑客松参赛项目（团队 MindSync），为公民和企业办理行政手续提供问答支持：支持越南语语音输入输出、生成带法律依据的材料清单、动态表单填写与提交前错误拦截、导出符合格式的 PDF 申报表并流转给一窗口审批人员。技术栈为 Next.js、Prisma/PostgreSQL、Docker，AI 服务经 OpenAI 兼容接口调用 FPT AI Marketplace 模型；无 API Key 时可用 AI_PROVIDER=mock 运行演示流程。README 免责声明说明数据仅为公开信息数字化，未连接官方国家数据库。",
+   "highlights": [
+    "三阶段流程：意图识别、来自规则数据库的动态问题采集、定性规则引擎验证；AI 仅将错误代码翻译为越南语说明",
+    "双向语音：Whisper 越南语 STT（16 kHz WAV 录音）与带缓存和预生成的 VITs TTS",
+    "支持提交前表单错误拦截、审批退回重报流程、表单版本管理（v1.0→v2.0），以及公共服务门户的嵌入式组件"
+   ],
+   "use_cases": [
+    "公民或企业办理行政手续时查询所需材料及法律依据、填写申报表",
+    "一窗口工作人员接收、批准或退回申请材料",
+    "在 Render 上部署演示或以 mock 模式本地运行完整流程演示"
+   ]
+  },
+  "sha": "7b7c8e6c9ac6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "149c8d1d13ba": {
+  "identity": {
+   "one_liner": "本地优先零云的 AI 编码代理工具集，含 SQLite FTS5 记忆、双视口浏览器与终端",
+   "review": "The Iron Stack 是一套面向 AI 编码代理的本地工具集合，以 MIT 许可的 monorepo 发布，包含 Iron Memory（SQLite FTS5 + 512 维 RRF 混合检索的记忆中枢）、iron-browser（26 个 MCP 工具的双视口 Chromium 浏览器）和 iron-term（Rust + GPUI 终端）。它通过 stdio MCP、Unix socket 和 SSH 接入 Claude Code、Codex、Cursor 等代理，不依赖云端服务。提供 install.sh、cargo 和 Claude Code 插件市场等安装方式。",
+   "highlights": [
+    "Iron Memory 提供基于 SQLite FTS5 BM25 与纯 Rust 512 维向量融合（RRF）的 6 个 stdio MCP 工具，数据存储于本地 memory.db",
+    "包含 11 个 iron-* 技能与 7 个子代理，实现实现、对抗性审查与验证的闭环流程；支持基于 git ls-files 的规则漂移检测与 nightly 整理",
+    "iron-browser 支持手机与桌面双视口同时运行（390×844 与 1280×720），提供 WebGL、CPU 与堆分析；iron-term 支持多代理会话与空闲休眠"
+   ],
+   "use_cases": [
+    "需要在多项目、多会话间持久化决策与经验记忆的 AI 编码代理工作流",
+    "需要代理同时验证移动端与桌面端页面渲染、并读取性能数据的开发场景",
+    "在多台机器间共享记忆但不使用云服务的本地/SSH 开发环境"
+   ]
+  },
+  "sha": "149c8d1d13ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "947428226cd0": {
+  "identity": {
+   "one_liner": "面向大学生的期末复习计划网站，支持截图OCR建表与超时自动重排",
+   "review": "拾光计划是一个面向大学生的期末复习计划网站。用户可上传教务截图，由浏览器本地 PP-OCRv4 识别并经 DeepSeek 语义整理生成考试表；任务超时打勾后按当前时刻自动重排当天剩余计划。技术栈为原生 HTML/CSS/JS 前端、Node.js 24 + Express 后端、Neon PostgreSQL 存储，本地开发免配置回退 PGlite。注意：当前未提供邮件找回密码，密码需自行保管。",
+   "highlights": [
+    "浏览器本地 OCR 识别教务截图，原始图片不上传服务器，兼容表格、时间轴、多图连传与自动去重",
+    "超时打勾后按当前时刻重排剩余任务，自动避开午晚休与考试时段，支持一键撤销",
+    "基于 SSE 的多设备实时云同步，支持断网本地暂存与 JSON 备份导出"
+   ],
+   "use_cases": [
+    "期末多科目复习时从教务截图快速生成考试安排与每日计划",
+    "任务拖延后需要系统自动顺延并重排剩余复习安排",
+    "电脑与手机多设备间实时同步复习进度并打卡"
+   ]
+  },
+  "sha": "947428226cd0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03f99fe30379": {
+  "identity": {
+   "one_liner": "Windows 桌面素材管理器，以索引不搬家的方式组织本地素材库。",
+   "review": "AssetManager 是一个基于 Tauri v2 + React + Rust 的 Windows 桌面素材管理器，采用索引式设计：软件只在本地 SQLite 中记录文件位置、格式与标签，不移动原文件。支持 JPG/PNG/PSD/RAW/PDF 等多格式缩略图、标签分组、基于内容指纹的快照、无限灵感板与截图标注。库元数据存在每个素材库的 .AssetManager 目录内，随文件夹迁移。目前仅支持 Windows，版本为 0.x。",
+   "highlights": [
+    "索引式素材库：仅在本地 SQLite 记录文件索引，拖出、复制、打开均作用于磁盘原文件",
+    "支持 JPG/PNG/WebP/AVIF/HEIC、PSD/PSB、AI/EPS、SVG/WMF/EMF、各厂 RAW、PDF 的缩略图管线，内嵌预览优先",
+    "快照以 xxh3-128 内容指纹标识文件，改名或换目录后导回仍可对应，支持合并/差集与导出 JSON/ZIP"
+   ],
+   "use_cases": [
+    "整理本地分散在多个文件夹中的设计素材（PSD、RAW、SVG 等）而不改变文件存放位置",
+    "通过标签、分组、快照与灵感板组织和检索素材，用于设计参考收集",
+    "配合截图标注与贴图功能进行日常沟通与素材对比工作流"
+   ]
+  },
+  "sha": "03f99fe30379",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9d21993b770": {
+  "identity": {
+   "one_liner": "Python AI 代理可靠性层：SQLite 事件日志与工具调用防护",
+   "review": "BrapAI 是 Apache-2.0 协议的 Python 包（3.10+），运行于代理与工具之间，将运行事件以哈希链形式写入本地 SQLite，并在受保护的函数执行前应用确定性规则和污点检查，支持崩溃后恢复运行。它封装的是 Python callable 而非模型请求，不含框架适配器，也不回滚外部副作用，本地核心无遥测和网络调用。",
+   "highlights": [
+    "以追加方式在 SQLite 中记录哈希链事件与检查点，CLI 可校验日志链并导出 HTML/JSONL 摘要",
+    "提供恢复规划器，重启时区分可重试步骤与需人工审查的步骤，并内置审批流程",
+    "守护器支持确定性规则、策略检查与基于指纹的污点跟踪，可拦截来自不可信内容的动作"
+   ],
+   "use_cases": [
+    "需要持久化运行历史并在进程崩溃后保守恢复的 Python 代理应用",
+    "代理工具可能接触不可信内容（如提示注入）时，为执行副作用的函数加防护",
+    "需要对代理动作留审计证据、审批记录并导出审查报告的运维场景"
+   ]
+  },
+  "sha": "a9d21993b770",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

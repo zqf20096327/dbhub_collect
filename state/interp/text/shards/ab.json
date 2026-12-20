@@ -3391,5 +3391,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4cb71adb0bdd": {
+  "identity": {
+   "one_liner": "面向 MCP 客户端的 PostgreSQL 只读观测服务器，将自然语言请求转为预定义监控 SQL。",
+   "review": "MCP-PostgreSQL-Ops 是一个 MCP 服务器，让 Claude Desktop、OpenWebUI 等客户端通过自然语言查询 PostgreSQL 的慢查询、锁、表膨胀、VACUUM、索引、复制等运行状态。所有工具在 READ ONLY 事务中执行预定义 SQL，不支持任意 SQL。自动适配 PostgreSQL 12–18 的版本差异，核心工具无需扩展，面向数据库运维与监控场景。",
+   "highlights": [
+    "提供 30+ 只读工具，覆盖慢查询、锁与死锁、表膨胀、autovacuum、索引、复制、WAL 和容量等监控项，全部在 READ ONLY 事务中执行预定义 SQL",
+    "自动检测 PostgreSQL 12–18 的版本差异；核心功能无需扩展，pg_stat_statements 仅慢查询分析需要；测试覆盖 RDS/Aurora、PgBouncer、Pgpool-II、流备库",
+    "包含 get_configuration_advisor 配置顾问，按时间间隔两次读取设置与统计，输出带状态分级和依据的检查结果；支持 stdio 与 Streamable HTTP 传输"
+   ],
+   "use_cases": [
+    "通过 Claude Desktop 或 OpenWebUI 用自然语言检查 PostgreSQL 活跃连接、阻塞会话和需 VACUUM 的表",
+    "在生产环境以最小权限监控角色对 RDS/Aurora 实例做只读健康检查与性能分析",
+    "使用内置 Docker Compose 演示库（含预置膨胀与索引模式）本地体验 MCP 数据库工具链"
+   ]
+  },
+  "sha": "4cb71adb0bdd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7b725620afc": {
+  "identity": {
+   "one_liner": "纯 Dart 实现的跨平台数据引擎，统一关系表、KV、向量与全文检索",
+   "review": "ToStore 是一个用纯 Dart 编写、无原生二进制依赖的数据引擎，提供关系表、键值、稠密/稀疏向量与文本的统一存储，内置 BM25 全文、向量与多路混合检索，支持移动、桌面、服务器及 Web（Wasm/IndexedDB）平台。包含声明式 Schema 变更、JOIN、事务、表级 TTL、FIFO/LRU 淘汰、ChaCha20-Poly1305 与 AES-256-GCM 加密，以及自路由分布式节点架构。README 载明冷启动约 35ms，v2.x 升级需参照迁移指南。",
+   "highlights": [
+    "支持关系表、KV、稠密/稀疏向量与文本多种存储模型，统一跨移动/桌面/服务器/Web API",
+    "内置 BM25 全文检索、向量检索与神经稀疏检索，支持加权/RRF 多路召回融合及通道诊断",
+    "包含 ACID 事务、JOIN、级联外键、表级 TTL、容量淘汰、聚合、原子表达式与静态加密（ChaCha20-Poly1305 / AES-256-GCM）"
+   ],
+   "use_cases": [
+    "RAG、LLM 应用与 Agent 短长期记忆的本地知识库存储与混合检索",
+    "需要离线可用、数据留在设备端的多用户/多租户应用",
+    "从本地单机起步、可扩展为边缘-云多节点集群的数据层场景"
+   ]
+  },
+  "sha": "d7b725620afc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75da38d1fcc4": {
+  "identity": {
+   "one_liner": "OpenAlgo 桌面版：本地运行的单用户算法交易桌面应用，内置 REST API 与行情 WebSocket",
+   "review": "OpenAlgo Desktop 是 OpenAlgo web 的单用户桌面版，基于 Tauri 2 与 Rust 后端封装 React 界面，运行于 Windows、macOS 和 Linux。应用内提供仪表盘、REST API（127.0.0.1:5000）、行情 WebSocket（8765 端口）、策略模块、图表与剥头皮终端、17 个期权工具和 AI 对话面板，可连接 OpenAlgo web 支持的 39 家券商。凭证在应用内录入并以 OpenAlgo 密码锁定的密钥加密。限制：需图形桌面会话，不支持无头服务器、Docker、树莓派或后台服务运行，应用关闭时停止交易。",
+   "highlights": [
+    "提供与 OpenAlgo web 相同的本地 REST API 和 WebSocket 协议，Python SDK、TradingView、Amibroker、Chartink、Excel 及 MCP 客户端可直接对接",
+    "包含图表终端、剥头皮终端、17 个期权工具、策略模块与风险引擎，以及支持 OpenAI/Anthropic/Gemini/Ollama 模型的 AI 代理面板",
+    "内置沙盒（analyzer）模式，应用、API、webhook 与 MCP 的订单进入沙盒而非券商；密钥以 OpenAlgo 密码锁定的密钥加密"
+   ],
+   "use_cases": [
+    "个人交易者在本地桌面运行量化策略，通过统一 API 对接 TradingView、Amibroker 等外部平台",
+    "多腿期权策略与图表交易，使用期权链、Greeks、Max Pain 等工具分析后下单",
+    "先用沙盒模式验证信号、盈亏与延迟，再连接真实券商账户执行"
+   ]
+  },
+  "sha": "75da38d1fcc4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77ad14d7a6d0": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri 的桌面端多引擎数据库管理工具，支持 140+ 数据库与云服务。",
+   "review": "DBine 是 AddLayer 开发的桌面数据库管理应用，运行于 Windows、macOS 和 Linux，通过一个界面连接关系型、文档型、键值型、时序型、搜索型与向量数据库等 140+ 引擎和云服务。它提供对象浏览器、SQL 编辑器、服务器监控与 Profiler、SSH 隧道、多种密钥管理器集成及从 DBeaver 等工具导入连接的功能，使用 Rust 核心加 Tauri 2 与 Vue 3 构建，以 Apache 2.0 许可发布。",
+   "highlights": [
+    "支持 140+ 数据库与云服务，覆盖关系、分析、文档、键值、图、时序、搜索与向量类型",
+    "内建 CodeMirror 6 编辑器，提供方言自动补全、语法错误提示与脚本逐语句执行",
+    "连接可走 SSH 隧道（含堡垒链），密码可从 1Password、Vault、AWS/Azure/GCP 等密钥源在每次连接时解析"
+   ],
+   "use_cases": [
+    "需要在同一桌面应用中管理多种异构数据库引擎的开发与运维人员",
+    "需要通过 SSH 隧道或云 IAM 认证访问托管数据库（RDS、Cloud SQL、Azure Database）的场景",
+    "需要查看数据库对象依赖血缘、比较模式结构或执行跨引擎迁移的工作流"
+   ]
+  },
+  "sha": "77ad14d7a6d0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c1838cbdea2": {
+  "identity": {
+   "one_liner": "为编码代理会话日志提供本地全文检索的记忆工具",
+   "review": "cocomem 是一个 CLI 工具，为 Claude Code、Codex、Gemini CLI、opencode、Cursor 等编码代理索引其本地会话日志，供代理通过 search/read 命令或 MCP 服务器检索历史记录。它基于 SQLite 与 FTS5，不使用嵌入模型或向量数据库；后台守护进程增量解析日志并做密钥脱敏，仅读取原始日志、不保留副本。安装需 Python 3.11+（macOS/Linux），通过 uv tool install 运行。",
+   "highlights": [
+    "读取多个代理的本地会话文件，按 prompt/answer/tool_call/tool_result 类型归一化为事件并存入 SQLite（FTS5 全文索引，另含 turns、file_touches、commands、links 等六张表，可只读 SQL 查询）",
+    "基于 CocoIndex 增量处理：后台守护进程监视会话文件夹、每秒轮询数据库型来源，空闲三小时后停止；已知密钥格式替换为 [redacted]，长工具输出默认截断至 4000 字符",
+    "提供 CLI 命令、MCP 服务器（cocomem mcp）、skill 及 Claude Code hooks；每个检索结果带 <session>:<seq> 地址、类型、时间和会话标题，并区分记录与指令"
+   ],
+   "use_cases": [
+    "代理经压缩（compaction）丢失早期上下文后，检索并读取原始会话记录以回答关于此前工作的问题",
+    "开发者直接用 cocomem search/read 查询当前 git 仓库（含所有 worktree 和 clone）的历史会话，可用 --all 覆盖全部项目",
+    "通过 Docker 以只读挂载方式运行，将索引与 MCP 服务器打包为 stdio 服务供任意代理使用"
+   ]
+  },
+  "sha": "2c1838cbdea2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49f24a6e6f35": {
+  "identity": {
+   "one_liner": "自托管的信用卡账单邮件解析与到期提醒工具",
+   "review": "守候信用卡小管家是一个面向个人自托管用户的 Web 应用，通过 IMAP 绑定邮箱自动读取银行信用卡账单邮件，解析出账单摘要、交易明细并存入 MySQL，提供账单中心、还款登记、年费识别提醒和多渠道推送。电脑与手机浏览器访问同一地址使用，无需原生客户端。部署支持官方 Docker 镜像、Docker 源码构建或 Node.js 源码部署，可选内置或外置 MySQL。安全方面敏感卡信息采用双密钥加密保存；解析依赖按银行校准的模板，银行改版可能需更新解析器。",
+   "highlights": [
+    "绑定多个 IMAP 邮箱，每 2 小时自动增量同步账单邮件，并按银行解析器提取账期、应还金额、最低还款额、币种及交易明细",
+    "内置 Bark、ntfy、Telegram Bot、企业微信、钉钉、飞书等推送渠道及自定义 HTTP 推送，支持按配置时间汇总推送当日提醒",
+    "完整卡号、有效期和 CVV 以「环境主密钥 + 用户 PIN」双密钥 AES-256-GCM 加密保存，邮件正文不入库"
+   ],
+   "use_cases": [
+    "多张国内银行信用卡用户集中管理账单、还款登记与到期提醒",
+    "结合固定账单、动态账单与常规提醒（房租、水电、证件到期等）统一处理到期事项",
+    "在自托管设备上集中存储并查询信用卡交易明细与年费记录"
+   ]
+  },
+  "sha": "49f24a6e6f35",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "981d7b3dbc96": {
+  "identity": {
+   "one_liner": "自托管家庭财务追踪器，单二进制+SQLite，聚合银行与加密资产",
+   "review": "Tallyo 是一个自托管的家庭个人财务追踪应用，以单个 Rust 二进制打包 Web 前端与 SQLite，通过一个 HTTP 端口提供 GraphQL API 与 SPA。它通过 Plaid、SimpleFIN 和 DeBank 同步交易、余额、持仓，支持预算与净资产追踪，内置 OAuth 2.1+PKCE 认证与可选数据库加密。仅支持 USD，不含货币转换；官方建议置于反向代理或 VPN 之后运行，不直接暴露公网。",
+   "highlights": [
+    "通过 Plaid、SimpleFIN、DeBank（EVM 地址）及 CSV 导入/手动账户同步交易、余额与持仓，Plaid 凭据可配置多份",
+    "单二进制内嵌 Web 应用，后台同步循环写入本地 SQLite，支持 SQLCipher 可选加密与 MCP 插件接入 AI 助手",
+    "内置 OAuth 2.1+PKCE 授权服务器，支持 Google 登录、邮箱 OTP/魔法链接、passkey 及基于角色的成员访问控制"
+   ],
+   "use_cases": [
+    "家庭多人共同追踪各自账户支出与净资产，按成员过滤查看",
+    "在自有服务器/家用设备上集中管理银行、投资组合与加密钱包余额",
+    "需要离线于聚合商的机构手动记账，配合 CSV 导入/导出"
+   ]
+  },
+  "sha": "981d7b3dbc96",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30055fe5ba48": {
+  "identity": {
+   "one_liner": "自托管的云安全图谱，将云、代码与身份绘成一张图并经 MCP 提供给人员与代理。",
+   "review": "Vulngraph 是一个基于 ClickHouse 的自托管安全图谱工具，将云资源、代码仓库与身份权限连接成图并叠加安全发现。面向产品安全、云安全和检测响应团队，人员通过 Web UI 与只读 Cypher 查询，代理通过 MCP 端点调查并提出修复，每次变更须经人工批准。基础清单与图谱查询不依赖 LLM。运行需 Docker Compose v2.24+ 及约 6 GB 内存。",
+   "highlights": [
+    "连接 AWS、GCP、Azure、Oracle Cloud、Kubernetes、GitHub、Cloudflare、Okta 与 Google Workspace，通过定时采集和事件触发保持图谱更新",
+    "提供约 900 项云安全检查（映射至 CIS Benchmarks 与 AWS FSBP）以及跨 AWS、GCP、Azure 的 66 种提权技术检测",
+    "提供 MCP 端点，代理可经 OAuth 或 API Key 连接并被限制可用工具与云账号范围，修复提案须人工批准且执行会话限定单一操作与资源"
+   ],
+   "use_cases": [
+    "排查暴露工作负载到管理员角色的攻击路径与漏洞软件包的来源仓库",
+    "将 AI 代理接入图谱进行只读调查、排队任务并在人工审批下执行修复",
+    "对 Terraform、Kubernetes 清单与 Dockerfile 用与运行资源相同的检查进行 IaC 评估"
+   ]
+  },
+  "sha": "30055fe5ba48",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04805ed259f0": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理工作台，Electron 外壳内嵌 Spring Boot 后端",
+   "review": "该项目面向 macOS 和 Windows 用户，提供桌面端 AI 代理运行环境：Electron 启动内置 JRE 的 Spring Boot JAR，数据存于本地 SQLite，服务只绑定 127.0.0.1。支持流式工具调用、任务板、定时任务、会话分叉与制品预览；仓库另含基于 MySQL 的管理后端和 OpenAI 兼容网关。构建需 Node.js 22+、JDK 8 与 Maven 3.9+。",
+   "highlights": [
+    "内嵌 Spring Boot 与 JRE 8 运行时，通过一次性 token 在本地空闲端口启动后端，运行时无需安装 JDK 或数据库",
+    "代理执行支持流式输出、可中断恢复、运行中指令、审批提示与 cron/间隔定时任务",
+    "附带 OpenAI 兼容网关，支持 PRIORITY/ROUND_ROBIN/CACHE_STICKY 三种路由策略及预付-结算-退款计费"
+   ],
+   "use_cases": [
+    "在不配置服务器和数据库的前提下在桌面本地运行带工具调用的代理会话",
+    "将项目文件夹绑定为工作区，执行需审批高风险 shell 命令的任务流程",
+    "搭建共享模型访问的控制平面，为多用户提供带缓存亲和路由的 OpenAI 兼容接口"
+   ]
+  },
+  "sha": "04805ed259f0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

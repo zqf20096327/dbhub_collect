@@ -4048,5 +4048,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "507a7e7bd5dd": {
+  "identity": {
+   "one_liner": "Go 编写的自托管 CMS，单二进制加 Postgres，内置 REST API 与 MCP。",
+   "review": "Hatamoto 是一个 Go 编写的自托管 CMS，将页面构建器、内容类型、多语言、SEO、缓存、表单、媒体库、REST API 与 MCP 服务器打包在一个二进制中，依赖 Postgres。安装脚本会配置 systemd、Caddy 与备份；更新经签名，健康检查失败可自动回滚。插件与主题为签名的 WebAssembly 包。v1 阶段，插件 SDK 尚为 v0。",
+   "highlights": [
+    "管理员可在后台自定义内容类型及字段，保存后该类型即通过 REST API、公共只读内容 API 和 MCP 可用",
+    "支持签名的 WebAssembly 插件与主题，安装时展示签名者和权限，更新在维护窗口安装且健康检查失败时自动回滚",
+    "媒体库生成 WebP 与 AVIF 副本，支持文件夹、私有文件夹、S3 兼容对象存储，SVG 上传去除脚本"
+   ],
+   "use_cases": [
+    "自托管博客或企业站点，需要可视化页面构建器和自定义内容类型",
+    "通过 MCP 服务器让 AI 代理在指定 API key 权限范围内创建和发布内容",
+    "将 WordPress 站点迁移到其他平台，导入时保留旧地址并生成永久重定向"
+   ]
+  },
+  "sha": "507a7e7bd5dd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99a7927d32ef": {
+  "identity": {
+   "one_liner": "自托管的数字标牌 CMS，用统一面板远程管理多地点屏幕内容。",
+   "review": "ScreenTinker 是一个 MIT 许可、可自托管的数字标牌内容管理系统，用于从单一仪表板管理电视、视频墙和自助终端屏幕。技术栈为 Node.js 配 SQLite，提供播放列表、排期、分组指令、远程控制和播放统计等功能，播放端覆盖 Android TV、Fire TV、Tizen、webOS、树莓派及浏览器。适用对象包括零售、餐饮菜单屏、办公室、大堂和教育等需要集中管理远程屏幕的环境。",
+   "highlights": [
+    "支持 Android TV、Fire TV、Samsung Tizen、LG webOS、Roku、Raspberry Pi、Windows、ChromeOS 及浏览器等多种播放端，无按设备收费的播放器许可",
+    "提供播放列表与幻灯片编辑器、多分区布局、视频墙同步、周历排期（含优先级冲突处理与时区支持）和触屏注入的远程控制",
+    "实现多租户工作区模型与六级成员角色、断点续传上传、离线缓存播放、S3/Azure 等存储后端切换及每设备令牌认证"
+   ],
+   "use_cases": [
+    "在私有服务器或隔离内网上集中管理多门店、多楼栋的电视与信息屏内容",
+    "构建 QSR 菜单板、大堂目录牌、会议室门牌等带模板和数据绑定（iCal/JSON 源）的展示内容",
+    "运营自助终端（kiosk）触摸屏并收集每内容、每设备的播放统计用于核验导出"
+   ]
+  },
+  "sha": "99a7927d32ef",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc2fbbc7cef1": {
+  "identity": {
+   "one_liner": "本地运行的编码代理记忆工具，索引原始聊天供跨代理检索",
+   "review": "memhole 是一个本地运行的 AI 代理记忆工具，将 Claude Code、Codex、Antigravity、pi、opencode 等编码代理的聊天记录以原始对话形式索引到本地 SQLite 数据库，而非 LLM 生成的摘要。面向需要在换代理或新会话时找回历史决策和上下文的开发者。通过 MCP 服务器提供搜索，含混合检索、决策时序排序和遗忘功能；需 Node 22+，首次启动需下载本地模型。",
+   "highlights": [
+    "以原始对话（非摘要）形式本地索引多个代理的聊天记录，多个代理共享同一数据库",
+    "通过 MCP 服务器对外提供搜索，支持 Claude Code、Codex、Antigravity、Hermes、pi、opencode 及通用 MCP 客户端",
+    "包含遗忘功能（可删除整个聊天或选定部分）、重复请求归纳为规则、按日期排序展示决策过程"
+   ],
+   "use_cases": [
+    "切换代理或新开会话后恢复之前会话的上下文与已排除的方案",
+    "检索历史 bug 的修复过程、日期与命令",
+    "跨多个代理和项目查找曾经尝试过或放弃的库/方案"
+   ]
+  },
+  "sha": "dc2fbbc7cef1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cec90aeeda37": {
+  "identity": {
+   "one_liner": "基于 Rust 的本地优先多智能体协作工作区，支持角色化 Agent 频道协作与任务审批。",
+   "review": "CowBot 是一个用 Rust 编写的开源多智能体协作平台，采用 Apache-2.0 许可证。它提供桌面应用、CLI 和可自托管服务器三种形态，Agent 通过角色、任务与频道协作，工具调用可配置五种权限模式进行审批。数据用内嵌 SQLite 持久化，模型可接 OpenAI/Anthropic 协议或 Ollama 本地模型。Phase 1 已完成，Phase 2（服务器团队模式）里程碑 2.1–2.5 已实现，操作系统代码签名仍为后续工作。",
+   "highlights": [
+    "支持角色、目标、工具调用循环与带上下文链接的顺序工作流，任务树运行带预算、停滞保护与调度器",
+    "内嵌 SQLite 持久化工作区、频道、任务、审批、审计与记忆条目，含 FTS5 索引与逐次 token 用量记录",
+    "提供 CLI（init/run/tools/export/import/channel/message/memory）、Tauri 桌面应用与带 Argon2id 账户的自托管服务器及 Docker Compose 部署"
+   ],
+   "use_cases": [
+    "在单机上用 Ollama 本地模型组建规划/编码/审查等角色团队执行编码任务",
+    "需要手动审批、审计日志与 git worktree 隔离的文件修改场景",
+    "通过 Docker Compose 自托管服务器与邀请码共享工作区协作"
+   ]
+  },
+  "sha": "cec90aeeda37",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e05137b9853": {
+  "identity": {
+   "one_liner": "基于 DSH 与 SnowLuma 的本地 QQ 陪伴 AI 与桌面个人助理双端 Agent",
+   "review": "小鲸鱼 2.0 是运行于本机的 Personal Agent，包含两端：DSH whale-workspace 桌面工作台（查日程、待办、记忆，写操作需确认卡片），以及经 SnowLuma OneBot v11 接入的 QQ 陪伴机器人（规则初筛唤醒、跨会话记忆、心情作息模拟）。数据存于本地 SQLite。仅支持 Windows 10/11 单机部署，PKM、日历、邮件扩展默认关闭。",
+   "highlights": [
+    "消息经白名单与规则初筛后唤醒，8 秒合并窗口合并未读消息，写操作需人手确认（120 秒过期、单次消费）",
+    "包含 6 项只读工具与 5 项写提案工具，以及 35 项可逐个开关的 QQ/生活工具，PKM/CalDAV/邮件扩展默认 enabled:false",
+    "支持私聊生成带验收标准的开发提案，接入 Codex、Claude Code、Cursor、Aider 等 coding agent 实现并回滚合并"
+   ],
+   "use_cases": [
+    "在 QQ 群/私聊中部署具有长期记忆与作息模拟的陪伴型机器人",
+    "在 DeepSeek Harness 桌面端管理日程、待办、论文追踪与本地笔记检索",
+    "通过私聊描述需求，生成开发提案交由 coding agent 修改本地代码仓库"
+   ]
+  },
+  "sha": "3e05137b9853",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcc5f3866bbb": {
+  "identity": {
+   "one_liner": "从小米运动健康云端拉取健康数据存入本地 SQLite 的数据中心，含 Web 界面与 MCP 服务。",
+   "review": "该项目通过小米运动健康中国区的扫码登录与云端接口，将步数、心率、睡眠、血氧等数据同步到本地 SQLite，并提供 React 界面、REST API 与 MCP Server。采用 FastAPI 后端加独立同步 worker，支持增量游标、分块断点续传与限流退避。适用于想本地留存小米手环/手表数据并接入 AI 客户端的用户。非官方项目，使用非公开接口，接口变更可能导致同步失效；身体测量数据尚未验证。",
+   "highlights": [
+    "支持扫码登录、自动增量同步（5 分钟近实时、独立游标、分块断点续传、限流退避），覆盖步数、心率、睡眠、血氧、压力、运动、身体成分等数据类型",
+    "提供 Apple 健康风格的 10 页 Web 界面（深浅色、自绘 SVG 图表）、REST API，以及含 12 个工具的 MCP Server（Streamable HTTP，支持 OAuth 2.1 + PKCE）",
+    "数据存于本地 SQLite（WAL），凭据用 Fernet 加密，令牌与 API Key 仅存哈希，升级前自动快照数据库"
+   ],
+   "use_cases": [
+    "本地长期留存小米手环/手表的健康数据，不依赖 Apple Health 或 Google Health Connect",
+    "通过 MCP 或 REST API 将个人健康数据接入 AI 客户端或其他应用进行查询分析",
+    "自托管部署（Docker Compose）并通过 Web 界面查看健康趋势与同步状态"
+   ]
+  },
+  "sha": "bcc5f3866bbb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "803c5d2cc008": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 Google Cloud Datastore 模拟器，供本地开发测试使用",
+   "review": "这是一个基于 Rust 和 Tokio/Tonic 实现的 Google Cloud Datastore 模拟器，面向本地开发与测试场景。它通过 gRPC 和 REST v1 接口提供 Lookup、RunQuery、Commit 等操作，支持事务、属性过滤和部分 GQL 查询，并可通过 HTTP 端点导入官方 Datastore 导出数据。README 提到仓库自带针对官方模拟器的测试套件以校验 API 兼容性；GQL 仅支持 SELECT 子集，export 端点未实现。安装方式包括 Cargo、Homebrew 和 Docker。",
+   "highlights": [
+    "支持 gRPC 标准操作（Lookup、RunQuery、Commit）及 Insert/Update/Upsert/Delete 变更和事务（BeginTransaction、Commit、Rollback）",
+    "提供 Google Datastore REST API v1 端点，支持属性过滤、复合过滤、GQL SELECT 子集、COUNT/SUM/AVG 聚合查询，并支持 CORS 浏览器访问",
+    "可通过 HTTP 端点导入官方 Datastore 导出数据，并发布到 crates.io、Homebrew、Docker Hub"
+   ],
+   "use_cases": [
+    "本地开发和测试需要 Datastore API 但不连接 Google Cloud 的场景",
+    "需要导入官方 Datastore 导出数据后进行离线查询调试",
+    "配合 DSAdmin 等浏览器管理工具在本地浏览、编辑实体和运行 GQL 查询"
+   ]
+  },
+  "sha": "803c5d2cc008",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c21b70acc8bc": {
+  "identity": {
+   "one_liner": "单二进制后端：为智能体运行提供写时复制数据分叉与策略合并机制",
+   "review": "Forkbase 是一个面向智能体应用的后端服务，单二进制运行，提供 Postgres 数据库、认证、REST API、存储、实时订阅、任务调度与 MCP 等功能。其核心机制是：每次智能体运行在数据的写时复制分叉上工作，由 TOML 策略文件决定变更是否合并入库，被合并的变更可逐行撤销。支持基于现有 Postgres 16+ 或内置 Chronos 引擎部署，兼容 supabase-js 与多种智能体框架。",
+   "highlights": [
+    "每次智能体运行在独立的数据分叉（写时复制）中执行 SQL，由策略文件判定合并、暂扣人工审核或冲突返回",
+    "内置护栏检查模型与工具调用中的个人数据、密钥与提示注入，并支持行数/删除数限制与合并前 SQL 检查",
+    "提供 auth、REST、realtime、storage、vectors、jobs、ledger、dashboard 与 MCP 服务，可跑在已有 Postgres 或内置 Chronos 引擎上"
+   ],
+   "use_cases": [
+    "构建需要直接读写数据库且变更需人工审批的自主智能体应用",
+    "在现有 Postgres 上为智能体添加隔离运行环境、合并策略与逐行撤销能力",
+    "通过 MCP 或 LangGraph、OpenAI Agents SDK、Vercel AI SDK 等框架接入带护栏的智能体执行流程"
+   ]
+  },
+  "sha": "c21b70acc8bc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24ebc42abdf6": {
+  "identity": {
+   "one_liner": "PostgreSQL 中文转拼音扩展，支持按字/按词罗马化及拼音检索。",
+   "review": "pg_pinyin 是 PostgreSQL 扩展，实现中文拼音罗马化与拼音搜索，提供按字、按词最长匹配、批量转换及首字母缩写等 SQL 函数，附带可自定义词典与零拷贝快速路径；另含纯 SQL 基线方案（需引用专利 CN115905297A）。支持 PostgreSQL 15–19，可选集成 pg_search 查询辅助函数。适用于需要在数据库内为中文文本生成拼音并构建前缀、模糊或全文检索的开发者。",
+   "highlights": [
+    "提供按字/按词/批量/首字母罗马化 SQL 函数，支持多音字与音节边界保留",
+    "内置可更新基础词典表与后缀覆盖表，未改动时走零拷贝快速路径，支持 SHA-256 校验与合并升级",
+    "提供英文归一化与 Porter2 词干化函数，及可选 pg_search 正则短语、位置首字母查询辅助函数"
+   ],
+   "use_cases": [
+    "为中文标题、姓名等文本生成拼音列并建立 B-tree/pg_trgm/tsvector 索引实现前缀补全或模糊检索",
+    "在 pg_search BM25 索引上构建拼音全拼/前缀/首字母查询",
+    "批量文档入库时通过 *_batch 函数一次性转换并保留 NULL 元素"
+   ]
+  },
+  "sha": "24ebc42abdf6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5d7a84fc90e": {
+  "identity": {
+   "one_liner": "面向自由职业者和小型工作室的开源自托管工作台，集线索、项目、发票于一体并内置 AI。",
+   "review": "AliOS 是一个面向自由职业者与小型工作室的开源业务工作台，覆盖线索跟进、项目管理、发票与收款跟踪、文档模板生成等环节，并可通过 MCP 让 Claude 或 ChatGPT 以可选权限在工作区内操作，每次变更可撤销。采用 AGPL-3.0 协议，支持托管版或自托管（Docker + Postgres），无外部数据库时可用内嵌 PGlite 运行；需 Node.js 24。",
+   "highlights": [
+    "提供线索管道、客户、项目任务、发票/付款/支出跟踪，以及基于 EN/FR 模板的提案、合同与 PDF 文档生成",
+    "支持通过 MCP 连接 Claude 或 ChatGPT，可设置读/写/删除权限，变更可列出并一键撤销",
+    "内置双因素认证、passkey、恢复码、AES-256-GCM 静态加密与 Postgres 行级安全；无数据库配置时以 PGlite 内嵌运行"
+   ],
+   "use_cases": [
+    "自由职业者或小型工作室将线索跟进、项目执行与开票收款集中到同一自托管系统中",
+    "接入 Claude/ChatGPT 等 AI 助手，通过 MCP 工具在业务数据内执行受限的读写操作",
+    "用 Docker 部署到自己的服务器（Postgres），配合备份与迁移指南维护数据"
+   ]
+  },
+  "sha": "d5d7a84fc90e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d545834da802": {
+  "identity": {
+   "one_liner": "自托管、离线优先的本地索引器，将在线索引源导入本地 PostgreSQL 并离线匹配元数据。",
+   "review": "AIOSources 将用户授权的在线索引源（Torznab、UNIT3D、JSON API、HTML 等）定时导入本地 PostgreSQL，并与离线元数据镜像（TMDB、IGDB、MusicBrainz、Open Library 等）在本地匹配记录，仅存储索引与元数据引用，不存储媒体文件。内置 Web UI 支持多种 debrid 服务浏览下载，并可向 Stremio、Torznab 客户端等暴露可撤销连接。以 Docker Compose 部署，MIT 许可，默认不配置任何源。",
+   "highlights": [
+    "支持从 Torznab、UNIT3D、JSON API、HTML 页面及共享目录进行全量与增量导入",
+    "本地维护电影/剧集（TMDB）、游戏（IGDB）、软件（NVD CPE/WinGet/Homebrew）、音乐（MusicBrainz）、图书（Open Library）元数据镜像",
+    "支持 AllDebrid、Real-Debrid、TorBox 等 debrid 连接及 Stremio、Nuvio、AIOStreams、Torznab 客户端的应用连接器"
+   ],
+   "use_cases": [
+    "自托管个人媒体/资料索引与检索环境",
+    "使用 debrid 服务浏览与下载已授权内容",
+    "在多个 AIOSources 实例间同步只读目录"
+   ]
+  },
+  "sha": "d545834da802",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81db5ce8ba31": {
+  "identity": {
+   "one_liner": "超星学习通自动化答题工具，以大模型多采样投票与题库机制作答",
+   "review": "mooc-pilot 是面向超星学习通平台的刷课、作业与考试辅助工具，通过 Playwright 操作浏览器，接入大模型自动作答，并配套本地 SQLite 题库和可选匿名众包题库。提供免安装 Python 的 Windows 桌面版和需 Python 3.10+ 的命令行版。README 注明项目仅供学习交流，需遵守平台用户协议与学校规定，内置刷课引擎基于 GPL-3.0 项目 Samueli924/chaoxing。",
+   "highlights": [
+    "同一题以不同温度采样 3 次（可配 1~5），全票一致才算高置信，分歧题不自动作答，并有独立复核步骤检查题干误读与多选漏选",
+    "本地 SQLite 题库命中后不再调用模型，支持选项乱序匹配，可导出 Markdown/JSONL；众包题库仅上传题型、题干、选项、答案与置信度，不含账号或 Cookie",
+    "支持课程资料检索注入提示词、滑块验证码处理、填涂后回读校验、提交次数检查与低置信度跳过清单，模型接口兼容 OpenAI 格式可自定义地址"
+   ],
+   "use_cases": [
+    "需要自动完成学习通章节视频、作业与章节测验的个人用户",
+    "希望在本地积累并检索题库、或参与匿名众包题库共享答案的学习者",
+    "需要通过命令行脚本批量解析作业页面、导出题库统计的自动化研究者"
+   ]
+  },
+  "sha": "81db5ce8ba31",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20561b373acc": {
+  "identity": {
+   "one_liner": "面向技术面试复习的知识速查库，静态页面覆盖 6 模块 62 主题。",
+   "review": "PrepStack 是一个面试复习速查资料库，包含前端、后端、数据库、AI、DevOps 与云、CS 基础共 62 个主题页面，每页提供 15 分钟复习清单、面试题、代码及输出。内容以纯静态 HTML/JS 组织，无构建步骤，可用 Python http.server 本地运行或部署到 GitHub Pages。质量由 tools/check.mjs 校验，可实际运行带输出的代码片段并比对结果。",
+   "highlights": [
+    "提供 6 个模块共 62 个主题，每主题包含快速复习清单、分级筛选、测验模式与浏览器本地保存的进度标记",
+    "支持 ⌘K / Ctrl K / / 全局搜索，覆盖主题、章节与面试题",
+    "内置质量检查脚本，可运行 JavaScript、TypeScript、Python、Java、Go、SQL 代码片段并比对输出"
+   ],
+   "use_cases": [
+    "面试前快速复习某个技术的核心概念与常见面试题",
+    "通过测验模式或 AI 提示词生成练习题进行自测",
+    "打印或导出 PDF 作为离线复习材料"
+   ]
+  },
+  "sha": "20561b373acc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bda4ad27cfa5": {
+  "identity": {
+   "one_liner": "面向无 API 网站的 Android 小应用框架，基于网页页面生成类型化数据",
+   "review": "Hacklet 用于为已有网站构建 Android 小应用（applet），无需网站提供 API。开发者用熟悉的 Web 框架编写界面，由 Moksha 在手机上运行 applet；SDK、CLI 和 Go servlet 库将网站页面解析为 UI 可读的类型化记录，并可在设备端以 SQLite 作后端存储。applet 与原站共享登录会话，可逐屏构建，保留原站页面。需 Node.js 24.15.0+ 和 Android adb 工具。",
+   "highlights": [
+    "将网站页面转换为 UI 可读取和操作的类型化记录，不要求网站提供公开 API",
+    "提供 SDK、CLI 和 Go servlet 库，并支持设备端 SQLite 存储",
+    "applet 在与原站相同的会话中运行，可在原网页（如登录、评论页）保持不变的前提下逐屏开发"
+   ],
+   "use_cases": [
+    "为无公开 API 的网站构建定制的 Android 浏览/整理界面，例如为 Hacker News 故事添加收藏夹分类功能",
+    "在保留原站登录和交互流程的基础上，逐步为网站新增自有屏幕",
+    "通过编码代理（coding agent）按项目内 AGENTS.md 的约定生成或修改 applet"
+   ]
+  },
+  "sha": "bda4ad27cfa5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc2afffe6440": {
+  "identity": {
+   "one_liner": "面向服装定制店的全栈订货平台，含AI聊天机器人与数据分析仪表盘",
+   "review": "为泗水99 Cloth服装定制商户构建的全栈Web系统，用线上下单替代手工记录。前端React 19+Vite，后端Laravel 13 REST API，数据库TiDB Cloud。提供13类产品目录、订单表单、订单追踪、Sanctum登录的管理仪表盘，并经后端代理接入FastAPI聊天机器人服务。本地可用Docker Compose运行。",
+   "highlights": [
+    "提供买家端产品目录、定制下单表单、订单状态追踪与管理端仪表盘、订单管理及CSV导出",
+    "通过后端 /api/chat 代理集成 FastAPI 聊天机器人服务，API key 不暴露于浏览器",
+    "支持 Docker Compose 本地部署与 Render + TiDB Cloud 云端部署，后端含 PHPUnit 测试与 Postman 文档"
+   ],
+   "use_cases": [
+    "小型服装定制商户的线上接单与订单状态管理",
+    "通过管理仪表盘查看订单趋势、营收等分析图表并导出CSV数据集",
+    "运行 Streamlit 交互式分析仪表盘进行订单数据探索"
+   ]
+  },
+  "sha": "dc2afffe6440",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

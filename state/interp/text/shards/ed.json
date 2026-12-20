@@ -3398,5 +3398,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8a0a9006323a": {
+  "identity": {
+   "one_liner": "基于Java/Eclipse RCP的多平台数据库管理工具与SQL客户端",
+   "review": "DBeaver是面向开发者、SQL程序员、数据库管理员和分析师的免费多平台数据库工具，提供模式/SQL/数据编辑器、ER图、数据导入导出、SSH隧道、AI聊天等功能。社区版内置350+驱动，支持任何有JDBC或ODBC驱动的数据库；NoSQL等由商业版支持。运行需Java，发行包内含OpenJDK 25。",
+   "highlights": [
+    "内置350+数据库驱动，支持任何提供JDBC或ODBC驱动的数据库",
+    "包含模式编辑器、SQL编辑器、数据编辑器、ER图、SQL执行计划、数据导出导入迁移、SSH隧道等工具",
+    "集成AI聊天视图，可生成、分析和优化SQL，社区版支持OpenAI与Copilot，通过MCP的DataDam可连接AI助手"
+   ],
+   "use_cases": [
+    "开发、SQL编写与数据库管理：模式/SQL/数据编辑与执行计划查看",
+    "跨多种关系型与数据仓库数据库（MySQL、PostgreSQL、Oracle、Databricks、ClickHouse等）的统一客户端",
+    "通过AI Chat用较少SQL知识查询和分析数据，或通过DataDam MCP让AI助手访问数据库"
+   ]
+  },
+  "sha": "8a0a9006323a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a499e7fd4f6": {
+  "identity": {
+   "one_liner": "自托管的 LangSmith Deployments 替代后端，基于 FastAPI 与 PostgreSQL 运行 LangGraph 代理。",
+   "review": "Aegra 是一个自托管后端服务，用于部署 LangGraph 代理，兼容 LangGraph SDK 与 Agent Protocol，配合 Agent Chat UI、LangGraph Studio、CopilotKit 使用。技术栈为 FastAPI、PostgreSQL（检查点持久化、pgvector 语义存储）、Redis（任务队列与 SSE pub/sub），支持 JWT/OAuth/Firebase 认证、定时任务、Webhook、OpenTelemetry 追踪。需 Python 3.12+ 与 Docker/Podman，通过 aegra-cli 或 docker compose 启动，Apache 2.0 协议。",
+   "highlights": [
+    "兼容 LangGraph SDK 与 Agent Protocol v2 流式协议，支持线程级 SSE 事件与 human-in-the-loop 恢复",
+    "基于 Redis 队列的 Worker 架构，每实例 30 并发运行，支持基于租约的崩溃恢复与多实例水平扩展",
+    "内置定时任务（5/6 字段 cron 表达式、IANA 时区）、Webhook 回调、pgvector 语义存储与 OpenTelemetry 多后端追踪"
+   ],
+   "use_cases": [
+    "在自有基础设施上运行 LangGraph 代理并保留 PostgreSQL 数据",
+    "配合 Agent Chat UI、LangGraph Studio 或 CopilotKit 构建代理交互界面",
+    "需要定时触发、Webhook 通知或多实例水平扩展的代理运行时部署"
+   ]
+  },
+  "sha": "1a499e7fd4f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "04c9d8eae94d": {
+  "identity": {
+   "one_liner": "PostgreSQL plpgsql 存储过程的静态分析 linter 扩展",
+   "review": "plpgsql_check 是一个 PostgreSQL 扩展，对 plpgsql 函数做静态检查：验证内嵌 SQL 引用的字段与类型、检测未使用变量、缺失 RETURN、死代码、隐式类型转换及 EXECUTE 语句的 SQL 注入风险。它基于 PostgreSQL 内部解析器，通过 SQL 函数调用触发检查，支持文本/JSON/XML 输出、按级别开关的警告参数、注释内选项及 DML 触发器关系指定。适用于维护大量 plpgsql 存储过程的开发团队。支持 PostgreSQL 14–20。",
+   "highlights": [
+    "检查内嵌 SQL 中引用的数据库对象字段与类型，输出错误行号、sqlstate、消息等结构化结果（text/json/xml）",
+    "支持可配置的警告类别：other/extra/performance/security/compatibility，可通过参数或注释内选项控制",
+    "能收集函数使用的表与函数依赖，并对 EXECUTE 语句做 SQL 注入检查，支持 DML 触发器及转换表检查"
+   ],
+   "use_cases": [
+    "在部署前检查 plpgsql 函数内嵌 SQL 的字段、类型等语义错误",
+    "审计存储过程中的隐式类型转换、SQL 注入风险等性能与安全问题",
+    "检查触发器函数（需提供触发器所在表）及包含死代码、未使用变量的存量代码"
+   ]
+  },
+  "sha": "04c9d8eae94d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "78ee6e190113": {
+  "identity": {
+   "one_liner": "基于 PHP 与数据库驱动的多语言 FAQ 问答平台",
+   "review": "phpMyFAQ 是一个开源 FAQ 平台，基于 PHP 8.5+ 与数据库驱动的架构，用于构建和检索常见问题知识库。它支持 MySQL、MariaDB、PostgreSQL、SQL Server、SQLite3 等数据库，可接入 Elasticsearch/OpenSearch 搜索，提供 REST API 与插件系统，采用 MPL 2.0 许可证。安装方式包括下载安装包、Docker（ghcr.io 镜像 + docker-compose）或从 GitHub 源码本地部署。",
+   "highlights": [
+    "支持 MySQL、MariaDB、PostgreSQL、SQL Server、SQLite3 等多种数据库，并可接入 Elasticsearch/OpenSearch 提供搜索",
+    "提供 REST API（OpenAPI 3.1 规范与 Swagger UI）、企业认证（LDAP、Active Directory、Entra ID）、2FA 与内置插件系统",
+    "支持 40+ 语言、Twig 模板、修订历史与 WYSIWYG 编辑；提供 Docker 生产镜像与 bin/dev 开发编排工具"
+   ],
+   "use_cases": [
+    "搭建多语言 FAQ/知识库站点，支持传统主机或 Docker/云部署",
+    "需要通过 REST API 集成或对接企业身份认证（LDAP/AD/Entra ID）的组织内知识管理",
+    "开发与测试场景：使用 docker-compose profiles 或 bin/dev 组合不同 Web 服务器、数据库与搜索引擎运行实例"
+   ]
+  },
+  "sha": "78ee6e190113",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb3eaabf6634": {
+  "identity": {
+   "one_liner": "基于 Docker 的 FastAPI + SQLAlchemy 2 + PostgreSQL 应用模板，内置依赖注入容器",
+   "review": "该模板提供 Docker 化的 FastAPI、SQLAlchemy 2 与 PostgreSQL 应用骨架，面向需要快速启动后端项目的 Python 开发者。核心机制包括基于 modern-di 的 IOC 容器、Alembic 数据库迁移和每用例自动回滚的 pytest 测试。注意：认证方案被有意省略，需自行以 FastAPI 依赖形式添加；通过 just 命令构建、运行和测试。",
+   "highlights": [
+    "提供基于 modern-di 的 IOC（控制反转）容器",
+    "pytest 测试在每个用例后自动回滚数据库",
+    "集成 Alembic 数据库迁移与 OpenTelemetry 链路追踪，设置 OPENTELEMETRY_ENDPOINT 即可开启全量追踪"
+   ],
+   "use_cases": [
+    "作为 FastAPI + PostgreSQL 新项目的起始骨架",
+    "需要依赖注入与异步 SQLAlchemy 架构的 Python 后端开发",
+    "需要 OpenTelemetry 生产环境追踪配置参考的项目"
+   ]
+  },
+  "sha": "bb3eaabf6634",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34d709bbb1f0": {
+  "identity": {
+   "one_liner": "Spring Boot + React 图书管理全栈示例，用 Basic Authentication 保护两端",
+   "review": "该项目实现名为 book-app 的图书管理应用，包含后端 Spring Boot 应用 book-api 与前端 React 应用 book-ui，两端均使用 Basic Authentication 保护。后端通过 Spring Security 按 ADMIN/USER 角色控制接口访问，数据存于 Postgres，可用 Docker/Podman Compose 启动数据库；前端使用 Mantine 组件库，提供 admin/admin 与 user/user 预置账号及注册功能。适合想了解 Spring Boot 与 React 前后端分离认证流程的开发者参考运行。",
+   "highlights": [
+    "book-api 暴露图书增删查与用户管理 REST 接口，受保护接口按 ADMIN/USER 角色鉴权",
+    "提供 Swagger UI 手动测试、curl 示例及 test-endpoints.sh 自动化端点测试脚本",
+    "前后端代码格式化分别通过 Spotless（Google Java Format）与 Prettier/ESLint 管理"
+   ],
+   "use_cases": [
+    "学习 Spring Boot + React 前后端分离应用的 Basic Authentication 实现",
+    "作为 Spring Security 角色权限控制与 Postgres 数据访问的参考示例",
+    "需要可本地运行的图书管理 CRUD 演示应用"
+   ]
+  },
+  "sha": "34d709bbb1f0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1db41d14282": {
+  "identity": {
+   "one_liner": "基于 LangGraph 状态机实现 CRAG 纠正式检索问答的 RAG 工程",
+   "review": "DeepRAG 是一个基于 LangGraph 的 CRAG 检索增强问答系统：检索→证据评估→生成→校验的自纠闭环，证据不足改写查询重检索，答案不达标带反馈重生成。技术栈为 FastAPI + Qdrant + MySQL，支持 BGE-M3 与 BM25 加权 RRF 混合召回、Cross-Encoder 重排，并提供消融评测基线与 JWT 鉴权下的用户级知识库隔离。适合企业知识库问答及 RAG 架构的二次开发。",
+   "highlights": [
+    "实现 CRAG 状态机（pre_rewrite → retrieve → grade → generate → verify），支持纠错式查询改写与携带反馈的答案重生成，并设 rerank 分数阈值短路拒答",
+    "提供 BGE-M3 dense 与 Qdrant 原生 BM25 的加权 RRF 混合召回，配 Cross-Encoder 精排，含端点退化重试与坏窗口熔断",
+    "内置评测执行器：golden 消融基线、独立异模型 judge 三维评分、不可答负样本诚实降级率，支持分块断点续跑与回归对比"
+   ],
+   "use_cases": [
+    "企业/团队知识库问答：文档上传解析、带引用溯源与执行过程可视化的检索问答",
+    "检索增强生成的学习与二次开发：CRAG 链路结构完整、评测基线可复现，便于改动检索/生成链路后做回归验证",
+    "作为 Claude Code / Cursor 等 MCP 客户端的知识后端：通过 MCP 令牌调用 kb_list / kb_search / kb_ask 三个工具"
+   ]
+  },
+  "sha": "b1db41d14282",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca1f396763f1": {
+  "identity": {
+   "one_liner": "多技术栈全栈后台管理系统，同一产品、UI 与数据库独立实现多份",
+   "review": "Better Admin 是一个 MIT 许可的开源后台管理系统模板，用 React、Vue、Next.js、Nuxt、Svelte 前端和 NestJS、Spring Boot 后端分别独立实现同一产品。各应用共享一个 PostgreSQL（Supabase）数据库与 Drizzle ORM 数据层（17 张表），以 OpenAPI 作为接口契约的唯一来源，认证采用双 token JWT 加权限位掩码。每个应用自包含，无 pnpm workspace，需 Node.js ≥ 22 与 pnpm 分别安装部署。",
+   "highlights": [
+    "提供 React 19、Vue 3.5、Next.js 16、Nuxt 4、Svelte 5 五个前端实现，页面结构、交互与设计令牌对齐 React 基线",
+    "使用 OpenAPI 作为前后端唯一接口契约，通过 Drizzle ORM 访问同一 PostgreSQL 数据库的 17 张表",
+    "实现双 token JWT 会话与服务器端权限位掩码校验，各应用可独立运行、构建与部署"
+   ],
+   "use_cases": [
+    "作为后台管理系统的启动模板，按熟悉的技术栈选择对应实现",
+    "对比同一产品在不同前端栈（Vite SPA 与 Next.js/Nuxt 全栈）下的实现方式",
+    "用于学习前后端契约驱动的多应用共享数据库架构"
+   ]
+  },
+  "sha": "ca1f396763f1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4092b15ea661": {
+  "identity": {
+   "one_liner": "基于 Web 节点编辑器的可视化 ETL 平台，以图形式构建与执行数据管道",
+   "review": "DVT（Denvic Visual Transformer）是一个开源（AGPL v3）可视化 ETL 平台，用户在 Web UI 中以节点图方式连接数据源、转换与目标，通过 PostgreSQL、Celery、Valkey 支持的分布式 worker 执行管道。采用 FastAPI Gateway、调度器、安装管理器等分离服务架构，支持 Python Node DSL 与扩展系统、cron 定时、WebSocket 实时事件，通过 Docker 自托管部署。",
+   "highlights": [
+    "提供基于节点的可视化编辑器，将 ETL 管道构建为可复用节点的图，并通过 worker 分布式执行",
+    "支持 Python Node DSL 定义节点与文档化扩展接口，以及 FastAPI/OpenAPI 网关、cron 调度和 WebSocket 实时执行事件",
+    "提供 Docker 安装器与独立管理器，覆盖安装、更新、备份与恢复流程"
+   ],
+   "use_cases": [
+    "在自托管环境中通过图形界面搭建和运行 ETL 数据管道",
+    "需要 cron 定时触发并通过 API/WebSocket 集成的数据流编排",
+    "使用 Python DSL 编写自定义源、转换、目标节点以扩展 ETL 能力"
+   ]
+  },
+  "sha": "4092b15ea661",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ad068135557": {
+  "identity": {
+   "one_liner": "自托管的 AI 编码代理看板，代理通过 HTTP API 认领和移交工单",
+   "review": "agentboard 是一个自托管看板服务，供 AI 编码代理通过 HTTP API 认领、处理和移交工单，人类通过浏览器登录并经 SSE 实时查看变更。服务器零依赖（Node ≥ 24，使用 node:http 和 node:sqlite），支持 npm、Docker、NixOS 三种部署方式；不含截止日期、优先级和角色功能，也不会代为运行代理。",
+   "highlights": [
+    "每个代理是带 API key 的用户，GET /api 以 Markdown 返回完整 API 文档，附 kb CLI",
+    "工单认领使用 compare-and-set 机制，冲突时返回 409，支持多代理共享一块看板",
+    "服务器零依赖（Node ≥ 24 + node:sqlite），前端为无构建步骤的原生 JS"
+   ],
+   "use_cases": [
+    "为多个 AI 编码代理（如 Claude Code、Codex、shell 脚本）提供共享任务看板",
+    "人类监督者实时观看代理认领、处理、移交工单的全过程",
+    "自托管场景：数据（SQLite 与上传文件）保存在本地 DATA_DIR，可经 TLS 代理对外访问"
+   ]
+  },
+  "sha": "2ad068135557",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b11a7b44550c": {
+  "identity": {
+   "one_liner": "用固定摄像头对桌面做视觉版本控制，检测物体增删移并留证据",
+   "review": "ECHOFRAME 通过固定摄像头帧间比较实现桌面物体状态变化记录：YOLO11 检测、ByteTrack 跟踪、SAM 2 分割、DINOv2 嵌入，配合 ORB+RANSAC 对齐与 Hungarian 匹配，将快照、掩码、嵌入、变更存入 SQLite。提供 FastAPI、Streamlit 面板、CLI 和规则式自然语言查询，无训练环节。适用于需要查询固定视角桌面物体何时增删移的场景。",
+   "highlights": [
+    "提供 added/removed/moved 三类变更判定，使用 IoU≥0.30 与 DINOv2 余弦≥0.85 双门限加一对一 Hungarian 分配",
+    "SQLite 保存快照、物体、掩码、嵌入、单应矩阵与变更记录，每条变更生成标注 JPEG 证据图",
+    "提供 FastAPI 接口（/snapshot、/diff、/timeline、/query 等）、Streamlit 面板、CLI，并附带 22 对标注基准与 pytest 测试套件"
+   ],
+   "use_cases": [
+    "用固定网络摄像头记录桌面物体出现、消失或移动的时间线并回查证据",
+    "运行附带基准评估变化检测指标（precision/recall/F1/FPR），结果写入 docs/metrics.md",
+    "通过 API 或自然语言规则查询特定物体最近的位置或一段时间内的变更"
+   ]
+  },
+  "sha": "b11a7b44550c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

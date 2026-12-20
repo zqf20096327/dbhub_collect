@@ -3739,5 +3739,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "43212bc352a5": {
+  "identity": {
+   "one_liner": "本地运行的 Oracle Cloud Infrastructure 模拟器，基于 Docker 与 Quarkus",
+   "review": "floci-oci 是一个开源的本地 OCI 模拟器，用于开发、测试和 CI 场景。通过 docker compose 启动后监听 4599 端口，OCI SDK、CLI 及 Terraform/OpenTofu 可将端点指向 localhost 使用。API 签名只解析租户与用户上下文而不做校验，支持内存/持久化等多种存储模式；源码构建需 JDK 25。",
+   "highlights": [
+    "实现 OCI 请求/响应协议细节，含 opc-request-id、opc-next-page 分页、etag/if-match 条件请求、OCID、work requests 及 OCI 错误体",
+    "支持覆盖 Identity、Object Storage、Compute、OKE、Vault/KMS、Queue、Streaming 等 18 类服务",
+    "提供 `/_floci` 管理端点（健康检查、状态重置、TLS 证书）和 bin/ocilocal CLI 包装器"
+   ],
+   "use_cases": [
+    "无需 Oracle Cloud 账户即可本地运行 OCI SDK/CLI 集成测试",
+    "在 CI 管道中以容器形式运行 OCI 相关测试",
+    "验证 Terraform/OpenTofu 的 oracle/oci provider 配置"
+   ]
+  },
+  "sha": "43212bc352a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75ab9f103ed7": {
+  "identity": {
+   "one_liner": "面向 SSMS 22 的开源生产力扩展插件，提供查询、导出、监控等工具集",
+   "review": "Axial SQL Tools 是一个面向 SQL Server Management Studio 22 的开源扩展插件，项目始于 2016 年。它提供网格导出（Excel、Google Sheets、邮件）、TSQL 格式化、查询模板与历史、快速搜索、表数据比较、可用性组仪表盘、SQL Agent 作业管理等功能。采用 Apache 2.0 许可证并附额外伦理使用声明；可通过下载 Release 安装，或使用 Visual Studio 2026 从源码编译。",
+   "highlights": [
+    "支持结果网格导出为 Excel、Google Sheets、邮件（SMTP/Database Mail）、临时表、透视表等多种形式",
+    "提供 TSQL 格式化（基于 Microsoft TSQL parser）、查询模板库、查询历史与跨数据库快速搜索",
+    "包含服务器健康仪表盘、AG 仪表盘、表数据比较与跨连接批量数据传输等 DBA 工具"
+   ],
+   "use_cases": [
+    "DBA 日常管理：监控阻塞、等待、可用性组、备份覆盖及管理 SQL Agent 作业",
+    "开发与数据工作流：导出结果到 Excel/Sheets/邮件、生成临时表脚本、对象定义脚本化",
+    "查询审计与检索：通过查询历史记录追踪和查找已执行的 SQL"
+   ]
+  },
+  "sha": "75ab9f103ed7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7df0ce2afac7": {
+  "identity": {
+   "one_liner": "跨平台 GUI 文件编目程序，扫描目录树生成可移植的 .librer 记录",
+   "review": "Librer 是一个图形界面的文件编目工具，用于扫描目录树并保存为独立的 .librer 记录文件，记录采用 MessagePack 序列化和 Zstandard 压缩。它面向需要在离线状态下检索文件目录的用户。搜索在子进程中运行，并发数可配置至 CPU 核心数；旧版 .dat 记录仅能作为导入源，需手动一次性导入。",
+   "highlights": [
+    "通过自定义数据提取器（CDE）在扫描时运行命令或脚本收集自定义数据，可用 7-Zip、ExifTool、FFprobe 等工具",
+    "支持正则表达式、glob 模式和 difflib SequenceMatcher 模糊匹配搜索文件名与自定义数据",
+    "可导入 Cathy (.caf)、VVV (CSV)、Where Is It? (XML) 目录及旧版记录，支持导出记录"
+   ],
+   "use_cases": [
+    "扫描离线存储介质（如备份盘、归档目录）生成可搜索的目录记录",
+    "从 Cathy、VVV、Where Is It? 等编目工具迁移已有目录数据",
+    "配置脚本为特定文件提取元数据（如图片 Exif、多媒体标签、压缩包内容清单）"
+   ]
+  },
+  "sha": "7df0ce2afac7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9679fcc79c3": {
+  "identity": {
+   "one_liner": "跨平台 VB6 风格 IDE，含窗体设计器、VB6 语言实现与 AI 助手",
+   "review": "VibeBasic 是一个面向 macOS、Windows 和 Linux 的 Visual Basic 6 风格开发环境，采用 Windows 98 界面风格，基于 Tauri 构建。它提供窗体设计器、VB6 语言实现、调试器，可读取 .vbp 项目文件，并能将程序构建为各平台独立可执行文件。AI 助手通过 OpenAI 兼容接口连接本地或云端模型。适合希望用 VB6 风格工具或经典界面开发程序的用户。",
+   "highlights": [
+    "提供窗体设计器、VB6 语言实现（含类、On Error、ADO、FileSystemObject 等）与断点调试、Edit and Continue 等调试功能",
+    "可读取 .vbp/.frm/.frx/.bas/.cls 项目文件，并将程序构建为 .app、单文件 .exe 或 Linux 可执行文件",
+    "内置 61 种控件，含自研的 GameView、Game3DView、SoundFX 控件，以及基于配方的精灵、模型和音效生成机制"
+   ],
+   "use_cases": [
+    "使用 VB6 风格语言与窗体设计器开发 Windows 98 风格的桌面程序",
+    "借助 GameView/Game3DView 控件与配方生成资源编写 2D/3D 游戏",
+    "通过 AI Wizard 或 Ask AI 连接本地模型生成和修改程序代码"
+   ]
+  },
+  "sha": "a9679fcc79c3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac67ca645289": {
+  "identity": {
+   "one_liner": "面向即时通讯群聊消息的知识合成引擎，采用三级知识结构与混合检索",
+   "review": "QQLore 是一个面向即时通讯消息的检索与知识合成引擎，采用 TypeScript monorepo 微服务架构。它读取 QQNT 本地数据库（SQLCipher/VFS），经 OCR/ASR 等多模态处理后，将消息蒸馏为 Message→Event→Topic 三级版本化知识结构，支持 PostgreSQL/SQLite 与 Qdrant/sqlite-vec 存储。检索端结合 BM25 与 BGE-M3 的混合召回，并通过 LangGraph 状态机实现证据校验与纠正式检索。运行需 Node.js ≥20、pnpm 及 MongoDB ≥7.0，默认按 240 分钟间隔执行增量流水线。",
+   "highlights": [
+    "四阶段混合检索：查询规划后并行执行 BM25 词法与 BGE-M3 稠密/稀疏召回，经 RRF 融合与 Reranker 重排生成按时间排序的证据",
+    "基于 LangGraph StateGraph 的纠正式推理循环，在证据不足或冲突时改写查询并在向量召回与 SQL 校验之间切换",
+    "三级知识管线：原始消息（含 OCR/Vision 与 ASR）切片为不可变事件会话，再蒸馏为版本化主题单元，报告附 [Topic N]→topicId 引用映射"
+   ],
+   "use_cases": [
+    "将长期积累、话题交织的群聊消息沉淀为可按时间线与主题检索的知识库",
+    "需要带来源引用的语义搜索与多查询 RAG 问答场景",
+    "按半日/周/月周期生成主题简报，并基于 scoreV1 兴趣画像进行主题排序过滤"
+   ]
+  },
+  "sha": "ac67ca645289",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "399675a1bfd5": {
+  "identity": {
+   "one_liner": "基于 Next.js 的社区 memecoin 目录站，含投票、行情聚合与 15 工具 MCP 服务器",
+   "review": "Memescope Monday 是一个社区 memecoin 目录应用：用户按合约地址或 PumpFun/DexScreener URL 提交代币、投票，并在每周一 10 AM UTC 参与社区投票。技术栈为 Next.js 15、React 19、PostgreSQL 与 Drizzle ORM，需用 Bun 安装。代码许可为保留所有权利（基于开源 Open-Launch 构建），当前无公开部署，需自行克隆运行。",
+   "highlights": [
+    "聚合 PumpFun、DexScreener、CoinGecko、CoinMarketCap、CryptoPanic、Helius、Etherscan 七个数据源，覆盖 Solana、Base、BNB Chain 与 Ethereum 四条链",
+    "提供 A-F 算法 Safety Score 与 Social Buzz Score，均基于流动性、交易活跃度、买卖比、交易对年龄与社区投票等启发式规则计算",
+    "内置 stdio MCP 服务器（bun run mcp），含 15 个工具如 lookup_token、get_coin_detail、get_leaderboard，可直接读取应用数据库"
+   ],
+   "use_cases": [
+    "搭建自托管的 memecoin 社区目录与投票站",
+    "通过 MCP 服务器让 AI 代理查询代币目录与行情数据",
+    "以 Claude Code 插件形式注册后查询项目与排行榜信息"
+   ]
+  },
+  "sha": "399675a1bfd5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2dcceb30b52": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的 Django 生产环境模板，集成 PostgreSQL、Redis、Nginx 等服务。",
+   "review": "该项目提供一套用于 Django 应用的 Docker Compose 编排模板，包含 PostgreSQL、Redis、MinIO、Nginx、ModSecurity、Prometheus 和 Grafana 服务。使用者将 Django 应用放入 /volumes/app 目录后，通过 docker-compose up/down 命令构建和部署。README 内容较简短，Python 基础镜像建议为 python:3.11-slim-bullseye，适合熟悉 Docker Compose 的开发者参考使用。",
+   "highlights": [
+    "通过 docker-compose up/down 完成构建与部署",
+    "Django 应用代码置于 /volumes/app 目录进行构建",
+    "Nginx-ModSecurity 配置可通过替换 /volumes/nginx/default.conf 修改"
+   ],
+   "use_cases": [
+    "为 Django 项目搭建包含数据库、缓存、对象存储等服务的容器化部署环境",
+    "需要 Nginx 配合 ModSecurity 以及 Prometheus/Grafana 的 Django 部署场景",
+    "以 Docker Compose 管理多服务 Django 应用的开发与部署流程"
+   ]
+  },
+  "sha": "e2dcceb30b52",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7a85e621c4f": {
+  "identity": {
+   "one_liner": "Home Assistant add-on 设备台账，支持 HA 导入、MQTT 发现与 Excel/PDF 导出",
+   "review": "Geraeteverwaltung 是一个 Home Assistant add-on，用于把设备注册表整理成带序列号、照片、保修与固件信息的清单，可从 HA 一键导入并通过 MQTT Discovery 发布为实体。免费版限 50 台设备，Pro 版（EUR 9.9 一次性授权，最多 3 个安装）解锁导入、Excel/PDF 导出、拍照扫码等功能。提供离线 PWA 与 5 种语言界面。",
+   "highlights": [
+    "内置 32 个设备分类，可记录 15 种网络类型、8 种供电方式和多种集成来源",
+    "支持 HA 设备注册表一键导入、重复检测，以及 Excel/PDF 导出（含保险与移交预设模板）",
+    "提供离线优先 PWA、数据库快照、30 天回收站和多设备间约 30 秒同步"
+   ],
+   "use_cases": [
+    "家庭保险文档：记录序列号、购买日期、照片并导出 PDF 清单",
+    "出租物业管理：分开记录租屋设备，便于交接核对",
+    "系统移交/遗产规划：打印含自定义备注与'拆除/电工'预设的清单"
+   ]
+  },
+  "sha": "c7a85e621c4f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e94ca6d410da": {
+  "identity": {
+   "one_liner": "计算机科学学业作品集仓库，按00-15编号目录整理12门已修课程的代码、讲解与测试证据。",
+   "review": "该仓库是PUCMM计算机工程学生Kelvin César Del Castillo Torres的学业作品集，以编号目录组织16门课程中的12门，每门课程包含题目、开发过程、源码与证据。内容覆盖算法、C/FASM汇编、面向对象、数据库、网络、操作系统、商业智能与SML函数式编程等语言和范式。部分项目附有可复现测试，分别在Windows与Linux环境运行；其余4门课程标记为待完成。",
+   "highlights": [
+    "包含12门已记录课程，目录按学术顺序编号组织，每项活动按题目-开发-代码-证据结构呈现",
+    "提供可在Windows与Linux环境运行的测试，如C#/SQL Server酒店预订测试和12组C/FASM对比例题",
+    "课程内容涉及C++、C、FASM/NASM、C#、SQL、SML等多种语言及汇编互操作、动态规划、Packet Tracer网络仿真等主题"
+   ],
+   "use_cases": [
+    "查阅按课程组织的算法、数据结构、汇编、数据库等方向的练习题与源码",
+    "参考酒店预订系统、C/NASM混合项目、国家管理链表项目等课程作业的实现方式",
+    "按照仓库提供的学习路径顺序自学计算机科学基础课程内容"
+   ]
+  },
+  "sha": "e94ca6d410da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

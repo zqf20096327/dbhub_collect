@@ -3257,5 +3257,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e457a3276407": {
+  "identity": {
+   "one_liner": "基于共享提交历史的写时复制文件系统，为 AI 智能体提供可写工作区。",
+   "review": "LayerFS 是一个面向 AI 智能体的文件系统层（基于 FUSE），每个智能体挂载一个完整可写的工作区，通过内容寻址存储与去重提交变更到共享 Store，支持分支、回退与合并，可拒绝冲突提交。支持 macOS、Linux 及 Windows WSL2，提供 CLI、Node 包与 MCP 接口。注意 2.0 与 1.1.0 不兼容，且未声明断电持久性保证。",
+   "highlights": [
+    "每次 Bash 调用挂载工作区、运行并提交、卸载；文件系统调用直接作为 Commit 进入 Store",
+    "提交内容经去重存储：多个智能体提交相同内容时，后续提交只新增差异块",
+    "支持递归分叉分支、冲突规则（.lww）与追加式对象；命令输出支持文本与 --json"
+   ],
+   "use_cases": [
+    "多个智能体在共享历史之上并行工作，各自在独立分支提交并合并",
+    "递归分叉提交并对各分支评分，用于搜索类智能体流程（主题含 MCTS）",
+    "挂载时自带依赖环境，避免在新工作区中重复安装包"
+   ]
+  },
+  "sha": "e457a3276407",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5eb9c8d607f8": {
+  "identity": {
+   "one_liner": "通过自然语言描述生成完整 Web 应用并支持自托管发布的 AI 应用构建平台",
+   "review": "AI App Builder 是一个将自然语言描述转换为可运行 Web 应用的平台，用户输入日常语言描述后，系统生成完整应用，并提供实时预览、可视化编辑、代码编辑器、托管数据库、密钥管理和一键发布。适合希望在自有品牌下提供应用构建能力的开发者或产品团队。运行需 Windows 10/11、PowerShell 5.1+，采用 MIT 许可证，部署支持 Vercel、Docker 或任意 Node.js 主机。",
+   "highlights": [
+    "根据自然语言描述生成包含认证、文件存储、SSL 和公开 URL 的完整 Web 应用",
+    "提供可视化编辑、完整代码访问、版本历史回滚和双向代码仓库同步",
+    "支持多租户隔离、白标部署，可运行于 Vercel、Docker 或任意 Node.js 主机"
+   ],
+   "use_cases": [
+    "个人开发者将想法快速构建为可发布的 Web 应用",
+    "企业或产品团队在自有品牌下向用户提供应用构建功能",
+    "内部团队或受监管环境中的私有化、离线部署场景"
+   ]
+  },
+  "sha": "5eb9c8d607f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91f9f0aecc3d": {
+  "identity": {
+   "one_liner": "为 OpenCode 免费推理层设计的 FastAPI 代理服务器，集成 Cloudflare WARP IP 轮换",
+   "review": "该项目是一个基于 FastAPI 的代理服务器，面向使用 OpenCode 免费推理层的用户，兼容 OpenAI 与 Anthropic 协议接口。它通过注入会话头与匹配 TLS 1.2 密码套件完成上游协议适配，支持通过 Cloudflare WARP 或 proxies.txt 自定义代理池进行出口 IP 轮换，检测到上游 HTTP 429 后自动轮换 IP 并重试一次，并保护正在进行的 SSE 流式会话不被轮换中断。使用量与令牌指标持久化在 SQLite，可通过 /dashboard 网页界面查看。支持 Docker Compose、uv 单命令或分进程三种运行方式。",
+   "highlights": [
+    "提供 /v1/chat/completions、/v1/messages、/v1/models 兼容端点，支持流式与非流式请求",
+    "通过 Cloudflare WARP 或 proxies.txt/PROXY_LIST 自定义代理池轮换出口 IP，池内按 round-robin 轮转",
+    "自动发现 OpenCode 免费模型目录（默认每 300 秒刷新），检测上游 429/FreeUsageLimitError 后触发 IP 轮换并在 30 秒冷却期内限频"
+   ],
+   "use_cases": [
+    "为 OpenCode、Claude 客户端或标准 SDK 提供本地代理接入 OpenCode 免费模型",
+    "需要出口 IP 轮换的代理场景（WARP 或自定义住宅/数据中心代理池）",
+    "通过 /dashboard 与 /metrics 端点监控代理运行状态与用量指标"
+   ]
+  },
+  "sha": "91f9f0aecc3d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fd8687b9a22": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的本地优先桌面 SQL 客户端，支持多种数据库引擎。",
+   "review": "BarSQL 是一款运行于 Windows、macOS 和 Linux 的原生桌面 SQL 工作台，用于连接 PostgreSQL、MySQL/MariaDB、SQL Server、ClickHouse、SQLite 及 Turso/libSQL。它使用 GPUI 框架构建界面，各引擎采用原生驱动，数据保存在单一数据文件夹中，便于随程序整体迁移。安装提供 Homebrew、Scoop 与 Linux 脚本三种方式，许可证为 GPL-3.0-only。",
+   "highlights": [
+    "支持六类数据库的读写连接，各引擎使用原生驱动，并提供 SSL/TLS 加密与 SSH 隧道选项",
+    "提供模式感知自动补全、执行计划树、关系代数图、查询构建画布、ER 图与 schema 对比同步脚本生成",
+    "支持 CSV/JSON 导入、结果网格行编辑、图表绘制、只读连接模式，以及通过 MCP 让 AI 助手按授权范围访问数据库"
+   ],
+   "use_cases": [
+    "需要在本机管理多种数据库引擎连接的开发者日常查询与脚本执行",
+    "在bastion/防火墙后通过 SSH 隧道访问生产库并进行受限的只读操作",
+    "进行表结构设计、ER 图浏览与两个 schema 之间的差异同步脚本生成"
+   ]
+  },
+  "sha": "6fd8687b9a22",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "117f944ddf99": {
+  "identity": {
+   "one_liner": "astt：开源自托管的净资产与投资组合追踪 Web 应用",
+   "review": "astt 是一个基于 Next.js、PostgreSQL 和 Prisma 的自托管应用，用于将现金、房产、投资与负债汇总为净资产，支持多币种账户、每日快照、FIRE 退休预测与 JSON 备份导出。用户需手动录入持仓与交易，不连接银行或券商；行情来自 Yahoo Finance（加密货币回退 CoinGecko），报价有缓存延迟。",
+   "highlights": [
+    "支持多币种账户与基准/第二货币展示，通过 Yahoo Finance 及 CoinGecko 获取报价并缓存",
+    "提供每日快照、账户/持仓集中度分析、目标追踪与 FIRE 退休日期预测",
+    "支持 Docker Compose 自托管、PWA 安装到手机、隐私模式隐藏金额及 JSON 备份导入导出"
+   ],
+   "use_cases": [
+    "个人跨币种（如 USD/TWD）资产与负债的统一净值追踪",
+    "评估投资组合对单一账户、股票、ETF、加密资产或期权的集中度",
+    "自托管于本地、服务器或 NAS 并规划财务独立目标"
+   ]
+  },
+  "sha": "117f944ddf99",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4dad35746836": {
+  "identity": {
+   "one_liner": "基于 Rust 与 PostgreSQL 的自托管开源 ERP，覆盖财务、销售、库存、制造与人事。",
+   "review": "ERPForAll 是一个自托管开源 ERP，用于跨公司管理财务、库存、生产与客服，由 Rust 和 PostgreSQL 构建。提供 ERX 工作队列、AI 助手与交互式仪表盘、采购三单匹配等模块。README 明确标注项目处于早期开发阶段，建议用样例数据评估；支持向导、原生二进制、Docker 和源码四种安装方式。",
+   "highlights": [
+    "提供 25 个可选应用的安装向导，支持 PostgreSQL 18/19 及 Docker、原生二进制、源码多种部署方式",
+    "内置 AI 助手与 Canvas Studio，可按月统计订单生成图表和表格，并支持保存仪表盘与按读者权限共享报告",
+    "实现销售、采购、库存、客服、营销等业务流程，含三单匹配、条码收货、预算预留等功能；采用 MIT 或 Apache 2.0 双许可"
+   ],
+   "use_cases": [
+    "需要自托管 ERP 的中小企业，如服务、零售、分销、制造、食品饮料行业",
+    "评估采购-收货-开票三单匹配、逾期调拨、报价跟进等跨部门工作流",
+    "希望通过 AI 助手以自然语言查询订单数据并生成交互式仪表盘报告"
+   ]
+  },
+  "sha": "4dad35746836",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a3251ad8264": {
+  "identity": {
+   "one_liner": "PHP/MySQL 自托管开源工作平台，集成 CRM、任务管理、MCP 服务器与 AI 工作流",
+   "review": "TropaTT 是一个基于 PHP 8.1+ 与 MySQL/MariaDB 的自托管开源（AGPL-3.0）工作平台，将 CRM、任务与项目管理（Gantt、Kanban、日历）、团队聊天、知识库、REST API、OpenAPI 3.1 与 MCP 服务器合并在一个应用中。无运行时 Composer/npm 依赖与后台守护进程，通过 cron 调用 web/cron.php，可运行于共享主机、VPS 或 Docker。README 中称其面向自主 AI 代理与人类团队协作。",
+   "highlights": [
+    "内置 MCP 服务器，暴露 747 个工具（默认 63 个 core 配置）与 9 个资源，支持 RBAC、OAuth 2.1 及多步任务编排",
+    "包含 CRM、任务/项目（Gantt、Kanban、日历）、团队聊天、知识库 Wiki、客户门户与规格驱动开发工作流",
+    "运行时零 Composer/npm 依赖、无常驻后台进程，支持共享主机、VPS 与 Docker 部署；密钥以 AES-256-GCM 加密、密码使用 Argon2id 哈希"
+   ],
+   "use_cases": [
+    "需要自托管 CRM 与任务/项目管理（Gantt、Kanban、日历）的团队",
+    "希望通过 MCP/REST API 让 AI 代理在权限受控环境下操作业务数据的场景",
+    "需在低配 PHP/MySQL 共享主机或 Docker 环境部署一体化工作平台"
+   ]
+  },
+  "sha": "4a3251ad8264",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a54f248f53f": {
+  "identity": {
+   "one_liner": "单容器自托管邮件客户端，聚合多个 IMAP 邮箱并使用 SQLite 存储",
+   "review": "nexmail 是一个自托管 Web 邮件客户端，通过容器部署，将多个 IMAP 邮箱聚合到一个界面，数据存于单个 SQLite 文件，无需额外数据库。面向在家自建服务的人群，支持多用户与 OpenID Connect 登录。功能包含全文搜索、会话视图、规则、联系人、任务、日历、定时发送与移动端布局；README 提示项目尚处于早期版本（0.40.3），建议先在非关键邮箱上试用。",
+   "highlights": [
+    "通过一个容器运行，数据存储在单个 SQLite 文件中，支持多用户和 OpenID Connect 登录",
+    "支持读取、发送、搜索、归档、标签、定时发送，可通过 SPECIAL-USE 标志识别垃圾箱和归档文件夹",
+    "支持 CardDAV 地址簿同步、BIMI 品牌标识展示、Immich 图片附件及 MCP 接口供 AI 程序访问邮件"
+   ],
+   "use_cases": [
+    "在家中服务器上自托管，聚合多个 IMAP 邮箱（如 iCloud）统一收发管理",
+    "需要 iOS 原生应用配合自建服务器的多用户邮件场景",
+    "将邮件与任务（Todoist 或 nextasks）、日历、联系人工作流整合在同一界面"
+   ]
+  },
+  "sha": "4a54f248f53f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d278eb9e7639": {
+  "identity": {
+   "one_liner": "自托管流媒体服务，扫描本地媒体库并向浏览器和 Android TV 串流播放",
+   "review": "HomeFlix 是一个自托管的开源流媒体服务器，用于整理个人硬盘上的电影和剧集并向局域网内设备提供播放。后端基于 Go，前端为 Next.js，使用 SQLite 存储、Redis 缓存，并通过 TMDB API 匹配元数据。运行需 Go 1.24+、Node.js 18+ 和 FFmpeg，配置 TMDB_API_KEY 后经 3008/8252 端口访问。",
+   "highlights": [
+    "扫描媒体文件夹，通过 TMDB 匹配海报、背景图、演员表和预告片，剧集按季分组",
+    "设备支持时直接播放，否则实时转码为 HLS 流（可用时使用 GPU），并支持跨设备续播",
+    "支持通过 Jackett 进行种子下载、从 OpenSubtitles 搜索下载字幕，以及经 rclone 挂载云盘"
+   ],
+   "use_cases": [
+    "在局域网内向浏览器、手机和 Android TV 串流个人收藏的电影与剧集",
+    "配置 Jackett 后自动下载 My List 中即将上映的影片并匹配字幕",
+    "将多个本地硬盘或 rclone 云盘集中为统一媒体库管理"
+   ]
+  },
+  "sha": "d278eb9e7639",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc6f8bf77299": {
+  "identity": {
+   "one_liner": "自托管个人账本，导入微信/支付宝账单，管理预算与投资",
+   "review": "LedgerFlow 是一个自托管的个人财务管理工具，将微信和支付宝账单导入同一账本，提供记账核对、分类账户、预算跟踪、订阅与还款计划及投资记录功能。支持 WebAuthn 登录，可选接入 OpenAI 兼容服务实现自然语言记账与账单图片识别。部署采用 Docker Compose，支持 SQLite 或 MySQL，个人使用建议 SQLite；切换数据库需迁移数据。许可证为 CC BY-NC-SA 4.0。",
+   "highlights": [
+    "导入微信、支付宝账单，支持重复项检查及退款、转账、还款记录",
+    "按分类跟踪预算，查看订阅续费、还款计划与净资产变化",
+    "支持 WebAuthn 通行密钥登录；可选接入 OpenAI 兼容服务进行自然语言记账与账单图片识别"
+   ],
+   "use_cases": [
+    "个人或家庭使用微信/支付宝消费后集中管理账目",
+    "需要跟踪订阅续费、还款计划与预算的日常财务规划",
+    "具备 Docker 环境希望数据存放于自有服务器的用户"
+   ]
+  },
+  "sha": "cc6f8bf77299",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bf76bc014072": {
+  "identity": {
+   "one_liner": "一个含并发写 MVCC SQLite 引擎的 Bedrock 语言工具链仓库",
+   "review": "该仓库是名为 lang-maker 的语言工具包，核心机制是 DSL 经类型内核、Z3 QF_BV 证明门控与 Racket 参考模型检查后，由零依赖 Rust 编译器 bedrockc 编译为本机目标文件或独立 WebAssembly 模块。仓库内包含 MVCC SQLite 引擎，提供分支、时间回溯与合并等 SQL 能力。面向需要类型化内核语言与可分支 SQL 存储的开发者；语言与编译器处于 alpha，MVCC SQLite 处于早期/beta，README 列有不支持项。",
+   "highlights": [
+    "MVCC SQLite 提供并发写 SSI SQL 引擎、SQL 原生分支/AS OF 时间回溯/三方 MERGE BRANCH，及原生混合检索（BM25/WAND FTS 与 flat/IVF-SQ8/RaBitQ 向量）",
+    "bedrockc 编译器零外部 Cargo 依赖，经 5 遍检查器加 Z3 QF_BV 证明门控，可输出本机目标文件或 freestanding wasm32/wasm64 模块",
+    "提供 db_* 并发优先 C API 与标准 sqlite3_* API 链接方式，以及 HTTP/1.1 远程守护进程 sqlite-mvccd 与浏览器 WASM 运行时"
+   ],
+   "use_cases": [
+    "需要在应用内嵌入支持多写者并发、分支与时间回溯的 SQL 引擎的 C/C++ 程序",
+    "需要将 Bedrock 语言程序编译为本机目标文件或 freestanding WebAssembly 模块的场景",
+    "需要对代码库建立可分支、经 Z3 验证并支持混合检索的数据库（CodeDB）"
+   ]
+  },
+  "sha": "bf76bc014072",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff0cf9da7064": {
+  "identity": {
+   "one_liner": "基于 TF-IDF/BM25 混合检索的本地个人助理，含抽取式问答与 SQLite 任务管理",
+   "review": "该项目是一个本地运行的 Python 个人助理，结合 RAG 检索、个人记忆与任务管理，由 FastAPI 后端和网页界面组成。核心问答管线使用 TF-IDF、BM25 与 RRF 融合的混合检索加抽取式答案生成，不依赖预训练 LLM 或外部 AI API；对话、记忆、任务均以 SQLite 持久化。README 提醒器功能目前仅存储为任务，未实现操作系统级通知。",
+   "highlights": [
+    "混合检索：TF-IDF 与 BM25 通过 Reciprocal Rank Fusion 融合，支持来源标注、去重与弱结果过滤",
+    "抽取式答案生成：无需预训练 LLM 或外部 API，包含置信度估计与无相关信息时的回退响应",
+    "本地持久化：对话历史、个人记忆与任务均存于 SQLite，文档支持 TXT/PDF/DOCX 格式"
+   ],
+   "use_cases": [
+    "基于本地文档库的问答检索场景",
+    "本地保存与查询个人信息的记忆管理",
+    "配合网页聊天界面进行任务记录与管理"
+   ]
+  },
+  "sha": "ff0cf9da7064",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

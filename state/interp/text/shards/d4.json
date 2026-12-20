@@ -3411,5 +3411,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6a48afb4d2c6": {
+  "identity": {
+   "one_liner": "自托管的开源电话总机，由 AI 代理接听并运行工具",
+   "review": "DeskVoice 是 MIT 协议、部署在自有 VPS 上的电话总机系统，AI 代理在通话中执行工具、请求人工审批、转接，并在通话结束后运行任务。技术栈为 Node 22，配合 Asterisk/SIP、Postgres，语音引擎支持 OpenAI Realtime 或 Gemini Live。安装脚本一条命令完成部署，后续经 Web 面板配置，无需 SSH。适用对象为需要自托管 AI 电话客服的团队。",
+   "highlights": [
+    "一条命令在 Ubuntu/Debian/AlmaLinux/Rocky 的 VPS 上安装，自动生成密钥并创建首个用户，支持 x86_64 与 64 位 ARM 镜像",
+    "通话期间可执行工具、按超时与默认响应机制向人工请求审批、转接并留置通话后任务",
+    "提供无密钥无 SIP 干线的模拟语音引擎（pnpm demo），可完整演示问候、工具、审批、转接与通话后任务流程"
+   ],
+   "use_cases": [
+    "需要在自有服务器上部署 AI 电话接听/外呼系统的团队",
+    "依赖 SIP 干线与自有号码的呼叫中心场景",
+    "无需 AI 密钥或电话运营商，先用模拟引擎本地体验完整通话流程"
+   ]
+  },
+  "sha": "6a48afb4d2c6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0dc30f3f4f2d": {
+  "identity": {
+   "one_liner": "为 AI 代理提供 MongoDB 沙箱数据库，底层实现分支/diff/合并机制",
+   "review": "Argon 是一个 Go 编写的命令行工具，为每次 AI 代理运行创建真实的 MongoDB 沙箱数据库，可从本地副本集或 Atlas（含免费 M0）导入数据。代理通过任意驱动连接沙箱写入，其变更以 diff 形式捕获，可审查、合并或丢弃。引擎要求 MongoDB 副本集，不支持分片集群；MCP 服务器和 REST API 不提供写回功能。通过 Homebrew 或 npm 安装。",
+   "highlights": [
+    "每次代理运行可生成独立的真实 MongoDB 沙箱，兼容 pymongo、mongoose、mongosh 及事务、聚合、索引等原生功能",
+    "变更以数据 PR 形式审查合并，支持 diff、undo、时间回溯、分支与固定数据集",
+    "提供 MCP 服务器（16 个工具）、REST API、本地 Web 控制台及 Python SDK/LangGraph 适配器"
+   ],
+   "use_cases": [
+    "为 AI 代理运行隔离数据库环境，人工审查后再写回源库",
+    "从 Atlas（含免费 M0）或在线副本集导入数据并跟随变更",
+    "通过 MCP --disable-tools/--read-only 保留人工审批环节的代理工作流"
+   ]
+  },
+  "sha": "0dc30f3f4f2d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ccd9f10cc7b3": {
+  "identity": {
+   "one_liner": "自托管的 NotebookLM 替代品，基于 RAG 混合检索实现来源引用问答",
+   "review": "OpenNotebookLM 是一个自托管文档问答与知识工具，用户可导入 PDF、网页、YouTube 等来源，通过混合检索（稠密向量+BM25）基于本地 SQLite 库生成带引用的答案，还可生成笔记、报告、思维导图、双人音频和幻灯片。采用 FastAPI 后端与 Next.js 前端，MIT 协议，Docker Compose 部署。支持 Claude、OpenAI 兼容服务商或 Ollama 本地模型；文件上传默认限 50MB，默认演示登录公开，需注意配置。",
+   "highlights": [
+    "混合检索：稠密向量嵌入与 BM25 结合，索引与数据存于本地 SQLite",
+    "支持导入 PDF、Office 文档、图片（本地 OCR）、音频（本地 Whisper 转写）、网页、YouTube 字幕、Obsidian 库与 Git 仓库",
+    "LLM 可选 Claude、OpenAI 兼容服务或 Ollama 本地模型，LLM_MODE=none 时可无 API 密钥返回提取式段落"
+   ],
+   "use_cases": [
+    "将论文、报告、网页等资料集中到本地项目，进行带引用核查的问答与笔记整理",
+    "生成学习资料：学习指南、闪卡、测验、思维导图与讲解幻灯片",
+    "在本地环境处理含音频转写、OCR 的多格式文档，避免数据离开自有服务器"
+   ]
+  },
+  "sha": "ccd9f10cc7b3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66c672b33bb1": {
+  "identity": {
+   "one_liner": "自托管游戏收藏追踪 Web 应用，整合 IGDB 目录与多平台库同步",
+   "review": "VideoGameTrackarr 是一个单管理员自托管的 Web 应用，用于记录游戏收藏：拥有、愿望单、游玩进度，支持按平台、介质格式和品相登记实体拷贝。它通过 IGDB 建目录，可从 Steam、GOG、Epic 导入库和愿望单，并可上传 ROM 在浏览器内模拟运行超过 25 个系统。技术栈为 Python/FastAPI、React、SQLite，以 Docker 单容器发布，仅需配置 IGDB 凭据与 JWT 密钥，数据库与上传文件存于命名卷。",
+   "highlights": [
+    "通过 IGDB 搜索并批量录入游戏，附带类型、发行商、平台、DLC 等元数据；支持 Steam、GOG、Epic 库与愿望单同步及 IsThereAnyDeal/PlatPrices 降价提醒",
+    "内置自托管模拟器，为已拥有的游戏上传 ROM 后可在浏览器游玩 25 个以上系统，存档保存在服务器",
+    "提供 JSON 或含 ROM/BIOS/图片的 .zip 备份恢复，迁移随启动自动执行，支持 PWA 安装与离线编辑同步"
+   ],
+   "use_cases": [
+    "集中管理跨平台（实体/数字/ROM）游戏收藏、外设硬件及说明书、收据等附件文档",
+    "愿望单降价追踪，配合 Steam/GOG/Epic 账号库同步与定时任务自动刷新",
+    "家庭服务器场景下用浏览器模拟器游玩自有 ROM，并通过分享链接只读展示收藏"
+   ]
+  },
+  "sha": "66c672b33bb1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45d9a4c5e848": {
+  "identity": {
+   "one_liner": "基于 C#/.NET 10 与 SQLite 的 95 联机模式服务端修复源码",
+   "review": "该仓库是面向 95 联机模式的服务端协作修复分支，底板来自 95JP 开发组的开源版本。源码包含完整服务端、自测用例、只读 PVF 解析库和架构检查工具，采用 C#/.NET 10 编写，数据库使用 SQLite。项目限定小范围研究使用，不包含玩家存档、生产配置、客户端与 Script.pvf，运行需自备匹配版本 PVF 并记录 SHA256；组队 UDP 中继等部分修复已保留，完整 Boss 流程仍待验证。",
+   "highlights": [
+    "包含完整服务端、SelfTests 自测、只读 PVF 解析库 PvfLib 与架构分层分析工具 ArchitectureCheck",
+    "实现会话、组队、副本及团本业务，保留组队 UDP 中继及漩涡退场/撤退等修复",
+    "SQLite 持久化含仓储、迁移及建表 SQL，构建不依赖游戏 PVF 或现有玩家数据库"
+   ],
+   "use_cases": [
+    "小范围内协作研究并修复 95 联机模式的服务端代码",
+    "在自备 PVF 资源与匹配客户端版本下进行本地联机运行与回归测试",
+    "基于源码的单元、资源及 TCP 回归自测进行服务端功能验证"
+   ]
+  },
+  "sha": "45d9a4c5e848",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "56da6b7cf421": {
+  "identity": {
+   "one_liner": "基于 JSON 的动漫 ID 跨平台映射数据库",
+   "review": "arm 是一个以 npm 包形式发布的 JSON 数据库，用于映射 MyAnimeList、AniList、Annict 和 Syoboi Calendar 四个平台的动漫 ID。数据库包含 37557 条动漫记录，每条记录以可选字段形式提供四个平台的 ID。数据每周通过 npm 更新一次，适合需要在多个动漫服务之间关联同一作品的应用。",
+   "highlights": [
+    "包含 37557 条动漫记录，覆盖 MAL、AniList、Annict、Syoboi Calendar 四个平台",
+    "以 Anime 类型返回数组，各平台 ID 为可选字段",
+    "每周发布一次 npm 更新，支持 npm 和 yarn 安装"
+   ],
+   "use_cases": [
+    "需要在 MyAnimeList 与 AniList 等平台间关联同一动漫 ID 的应用",
+    "整合多个动漫服务数据的工具开发",
+    "TypeScript/Node.js 项目中引用动漫 ID 映射数据"
+   ]
+  },
+  "sha": "56da6b7cf421",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b23358873275": {
+  "identity": {
+   "one_liner": "基于模块化单体架构的多语言参考应用，配套 CLI 脚手架与 AI 代理技能集",
+   "review": "该项目提供一个模块化单体参考应用，包含用户、目录、库存、订单、发货五个模块，并以 .NET、Rust、Go、TypeScript、Python、Java 六种语言实现同一架构。面向希望搭建模块化单体应用的开发者，可通过 npx create-modular-monolith CLI 脚手架生成单语言项目。运行依赖 PostgreSQL 18、Traefik v3 网关与 Grafana OpenTelemetry 栈，通过 Docker Compose 启动；生产环境须设置不少于 64 字节的 JWT_SECRET_KEY。",
+   "highlights": [
+    "同一架构以 .NET、Rust、Go、TypeScript、Python、Java 六种语言分别实现，共享相同的 HTTP API、数据库模式与可观测性管线",
+    "采用 PostgreSQL 18 schema-per-module 隔离（users/catalog/inventory/orders/shipments 五个模式），并配备事务性 Outbox 与幂等 Inbox",
+    "内置统一黑盒一致性测试套件与架构守护检查，并提供 k6 基准测试脚本驱动全部运行时执行相同工作负载"
+   ],
+   "use_cases": [
+    "使用 create-modular-monolith CLI 生成仅含所选语言的模块化单体项目脚手架",
+    "作为模块间事件编排（Outbox/Inbox、集成事件）与架构守护测试的参考实现进行阅读或验证",
+    "通过 Docker Compose 本地运行含 React 控制台、Traefik 网关与 Grafana 的完整仓库管理（采购、收货、库存、发货）演示环境"
+   ]
+  },
+  "sha": "b23358873275",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcb8e4059811": {
+  "identity": {
+   "one_liner": "自托管跑步训练服务端，通过 MCP 端点连接 AI 助手管理训练计划与 Apple Watch 结构化训练。",
+   "review": "该项目是 Loopback 跑步应用的配套服务端，基于 FastAPI、PostgreSQL 和 React 构建，提供训练数据存储、Web 仪表盘与内置 MCP 端点。AI 助手经 OAuth 或令牌连接后可查询训练数据并生成结构化训练；训练需配合 Loopback iOS 应用写入 Apple Health 数据并下发到 Apple Watch。适合自托管环境下按邀请制使用的个人或家庭场景。",
+   "highlights": [
+    "内置 MCP 端点（/mcp），支持 Claude、ChatGPT 通过 OAuth 登录，其他工具可用令牌连接",
+    "提供训练 CRUD API、按周/月/年聚合的分析端点，以及健康指标、营养、训练负荷与最佳成绩数据的存储与查询",
+    "通过待办队列将结构化训练（间歇、热身/放松、配速提醒）经 Loopback iOS 应用通过 WorkoutKit 下发到 Apple Watch，并支持编辑/删除已同步训练"
+   ],
+   "use_cases": [
+    "搭配 Loopback iOS 应用（TestFlight beta），让 AI 助手基于 Apple Health 数据制定训练并下发到 Apple Watch",
+    "家庭多用户自托管训练数据管理，管理员经邀请链接或 QR 码添加成员，数据按用户隔离",
+    "通过统一日历合并排期训练与力量训练，并对计划执行周 ramp、taper、guardrail 等校验并返回警告"
+   ]
+  },
+  "sha": "dcb8e4059811",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fcff4c1e7a41": {
+  "identity": {
+   "one_liner": "读取 GnuCash 文件的 Rust 库，支持 xml 与多种 SQL 存储",
+   "review": "rucash 是一个用于读取 GnuCash 文件的 Rust 库，提供简单接口访问以 XML 或 SQL（SQLite、PostgreSQL、MySQL）格式存储的 GnuCash 数据。开发者通过 Cargo 引入并按需启用特性。示例代码基于 tokio 异步运行时，使用 SQLiteQuery 获取 Book。",
+   "highlights": [
+    "提供读取 GnuCash 文件的接口，支持 XML 与 sqlite3、PostgreSQL、MySQL 三种 SQL 存储",
+    "通过 Cargo feature flags（sqlite/postgresql/mysql/xml）按需启用对应后端支持",
+    "示例基于 tokio 异步运行时获取 Book 对象，发布于 crates.io 并配有 docs.rs 文档"
+   ],
+   "use_cases": [
+    "在 Rust 程序中读取 GnuCash 记账数据（XML 或 SQLite 文件）",
+    "访问存于 PostgreSQL 或 MySQL 服务器中的 GnuCash 数据库",
+    "基于 GnuCash 数据构建分析或导出工具"
+   ]
+  },
+  "sha": "fcff4c1e7a41",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "510feff95c2e": {
+  "identity": {
+   "one_liner": "支持五语言的 GitHub 创意项目发现网站，以演示视频为核心导览机制。",
+   "review": "GitSteam 是一个可自托管的网站项目，用于浏览创意编程、生成艺术、桌宠等方向的 GitHub 项目：用户先观看演示媒体再决定是否下载或查看源码，可收藏 Star 形成愿望单。内置每周自动采集与规则评分收录，目录持久化到 SQLite，本地预览仅需 Python 3.9+ 标准库，支持 GitHub 登录与 Star 同步。",
+   "highlights": [
+    "支持中文、英语、日语、韩语、西班牙语五种语言界面，搜索支持同义词和拼写容错",
+    "内置每周自动发现流程，基于受众相关度、演示、文档、维护、许可证等维度规则评分，不调用模型即可收录",
+    "媒体直接引用 GitHub 官方地址，不下载或镜像；本地预览只需 Python 标准库，目录与账号数据持久化到 SQLite"
+   ],
+   "use_cases": [
+    "独立开发者和创作者浏览演示后挑选 GitHub 创意项目并下载官方发行版",
+    "自托管搭建多语言项目展示站，配置每周采集计划和收录门槛",
+    "用中文搜索或阅读英文项目的简介与媒体标题译文"
+   ]
+  },
+  "sha": "510feff95c2e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "227eaf26e553": {
+  "identity": {
+   "one_liner": "C++23 编写的零依赖嵌入式 ACID 关系型数据库引擎，含 SQL CLI。",
+   "review": "TinyDB 是用 C++23 从零实现、无外部运行时依赖的嵌入式关系数据库引擎，提供 SQL CLI 和 C++ API。存储层使用 4KB 槽页，WAL 记录带 CRC32 校验并实现 ARIES 风格的三阶段崩溃恢复，索引为磁盘 B+ 树。另含 tinydb-net 模块，通过 C ABI 与 Java FFM 提供 TCP 服务端和 JDBC 驱动。构建需 CMake 3.24+ 与支持 C++23 的编译器。",
+   "highlights": [
+    "提供 4KB 槽页存储、RAII 页锁缓冲池、CRC32 WAL 与 ARIES 风格 Analysis/Redo/Undo 崩溃恢复",
+    "支持磁盘 B+ 树索引、Volcano 流水线 SQL 执行器，以及显式 BEGIN/COMMIT/ROLLBACK 事务",
+    "提供交互式 SQL REPL、一次性 --exec 模式，并通过 C ABI 提供 Java 服务端与 JDBC 驱动"
+   ],
+   "use_cases": [
+    "需要嵌入式 SQL 存储的 C++ 应用，通过 C++ API 或 CLI 直接读写本地数据库文件",
+    "数据库内核学习与教学，可结合 docs/architecture.md 查看存储、缓冲池、WAL 与恢复的实现",
+    "Java 应用通过 JDBC 驱动连接 tinydb-server 的 TCP 服务端执行事务操作"
+   ]
+  },
+  "sha": "227eaf26e553",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9fc2b692c9f": {
+  "identity": {
+   "one_liner": "Linux 桌面本地语义搜索工具，融合文件名、OCR 与视觉向量检索",
+   "review": "Glimpse 是一个面向 Linux 桌面的本地文件语义搜索工具，用 Python、GTK4、Libadwaita 与 ONNX Runtime 构建。它通过 systemd 用户级后台索引服务对指定文件夹做 OCR、文档文本抽取，并用 MobileCLIP 为图片生成视觉向量，检索结果经 Reciprocal Rank Fusion 融合三路信号，全部离线运行于 CPU。需 Python ≥3.10、GTK ≥4.10；Debian 系用 .deb 安装，Fedora/openSUSE/Arch 用 install.sh。",
+   "highlights": [
+    "混合检索：SQLite FTS5（BM25）全文搜索、空白容错 OCR 匹配与 MobileCLIP 视觉相似度搜索融合排序",
+    "后台索引以 nice 19 与空闲 I/O 优先级运行，支持电量/负载节流与基于内容哈希的移动识别",
+    "支持图片、PDF、文本/代码、Markdown、CSV、JSON、DOCX/PPTX/EPUB 等文件类型，索引数据保存在用户主目录"
+   ],
+   "use_cases": [
+    "通过截图或照片内容（OCR 文本、画面描述）查找本地图片",
+    "在 PDF、文档、日志和源代码中按段落或错误码定位文件",
+    "在无网络、无云端账号的环境下进行全离线本地文件检索"
+   ]
+  },
+  "sha": "e9fc2b692c9f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15872cb753e0": {
+  "identity": {
+   "one_liner": "纯 Python 标准库实现的本地双时态记忆微内核，单文件 SQLite 存储，经 Stdio MCP 接入 AI 助手。",
+   "review": "Reiji-Maigo (零时迷子) 是一个运行在本地的 AI 助手长期记忆库，基于 Python 3.15+ 标准库实现，零第三方依赖，使用单文件 SQLite WAL 存储，检索采用 CJK-Bigram FTS5、标签投影、Personalized PageRank 与 RRF，不含稠密向量。通过本地 Stdio MCP 连接 Claude Code、Cursor 等客户端。许可证为 PolyForm Noncommercial 1.0.0。作者标注其为第一代早期原型，尚未解决多窗口并发写入的记忆噪声问题，该清理能力预留为 V2 Filter/Denoiser 模块。",
+   "highlights": [
+    "零第三方依赖，仅用 Python 3.15+ 标准库实现微内核、SQLite WAL + CJK FTS5 检索、PageRank 图引擎与 Stdio MCP 服务器",
+    "提供四层安全机制：入站脱敏（清除密钥/令牌）、HMAC 审计链与人工审批门、DPAPI/0600 加密凭据库、来源信任分级限制不可信工具输出改写权威记忆",
+    "实现 TEPA 双时态取代/撤销机制与 7 位小数的 MemoryTax ROI 账本；未配置 Flash 端点时不产生外部网络出站"
+   ],
+   "use_cases": [
+    "为本地运行的 AI 编码助手（如 Claude Code、Cursor、Antigravity）提供跨会话的决策记忆，并自动撤销已被推翻的旧方案",
+    "需要在无 Docker、无向量数据库、无外部记忆云的环境下存储 AI 会话记忆的本地优先工作流",
+    "需要在保存记忆前脱敏 API 密钥、并以信任分级阻止不可信网页/工具输出污染记忆的个人助理场景"
+   ]
+  },
+  "sha": "15872cb753e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

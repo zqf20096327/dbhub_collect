@@ -3733,5 +3733,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92786741adba": {
+  "identity": {
+   "one_liner": "基于 Node.js 的 oneM2M IN-CSE 物联网服务器平台",
+   "review": "Mobius 是用 Node.js 实现的 oneM2M 标准 IN-CSE 服务器，资源存储于 MySQL 或 SQLite，通过 REST API 提供服务，面向需要 oneM2M 架构接入的物联网开发者。4.0.0 版本遵循 oneM2M Release 3（TS-0001/0004/0009），支持资源树寻址、订阅通知、访问控制策略与组播扇出；定期任务在独立进程中运行，超时由主进程重启。未实现 pollingChannel、schedule 等功能。",
+   "highlights": [
+    "遵循 oneM2M Release 3（TS-0001/0004/0009 V3），资源通过 REST API 提供访问，支持 MySQL 8.0.20+ 或 SQLite 存储",
+    "支持订阅通知、基于 accessControlPolicy 的访问控制、容器保留策略（mni/mbs）与组扇出寻址 /fopt",
+    "定期任务在独立进程运行，停滞时由主进程重启；迁移工具 tools/migrate.js 提供 --check/--apply 流程"
+   ],
+   "use_cases": [
+    "需要按 oneM2M 标准（IN-CSE）部署物联网数据与资源管理服务器的场景",
+    "使用 AE 注册、contentInstance 存储、发现、订阅通知和访问控制的设备数据接入",
+    "从 3.2 版本迁移到 Release 3 语义并需要管理员控制台辅助访问控制策略管理的环境"
+   ]
+  },
+  "sha": "92786741adba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b76fa83b934": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 的 Solana 账本数据摄取与 JSON-RPC 服务栈",
+   "review": "Superbank 是一个 Rust 工作区，将 Solana 账本数据经多种来源（Fumarole、gRPC、JSON-RPC、Bigtable、Parquet 归档）写入 ClickHouse，并从该数据提供 Solana 兼容的 JSON-RPC 接口。组件包括摄取器、RPC 服务、solparq 归档工具、PoH 验证器及 k6 测试。采用 AGPL-3.0-only 许可，集群部署需 Keeper/ZooKeeper 与宏配置。",
+   "highlights": [
+    "支持从 Yellowstone Fumarole、Yellowstone gRPC、Solana JSON-RPC getBlock、Solana Bigtable 及 solparq Parquet 归档五种来源摄取数据",
+    "提供 Solana 兼容的 JSON-RPC 端点，可选 gRPC 块/交易流、进程内磁盘缓存与 gRPC head cache 特性",
+    "包含 superbank-solparq 归档/还原工具与 superbank-verify 历史Proof-of-History及 Alpenglow 条目链验证器"
+   ],
+   "use_cases": [
+    "将 Solana 账本区块与交易数据自建存储到 ClickHouse 并对外提供 JSON-RPC 查询",
+    "将历史数据归档为 Parquet（本地或 S3）并在需要时还原回 ClickHouse",
+    "对存储的历史数据进行 PoH/Alpenglow 条目链验证及 k6 负载测试"
+   ]
+  },
+  "sha": "5b76fa83b934",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd36d187d399": {
+  "identity": {
+   "one_liner": "Go SaaS 项目生成器，一条命令在本地生成含认证、计费、团队的完整应用",
+   "review": "goilerplate 是一个开源 CLI 工具，通过 `goilerplate new` 在本地生成交付给用户的项目代码，包含登录认证、Stripe 等支付订阅、团队工作区、管理后台、JSON API 与测试等模块。技术栈为 Go、templ、Tailwind CSS，前端可选 htmx、Datastar、SvelteKit 或无头模式，数据库支持 SQLite 和 PostgreSQL。生成过程无需账号和网络，依赖 Go 1.26+ 与 Git。",
+   "highlights": [
+    "支持通过命令行选项配置前端框架（htmx/Datastar/Svelte/headless）、数据库（SQLite/PostgreSQL）、支付服务商（Stripe/Polar/Creem/Dodo）与邮件方式（SMTP/Resend）",
+    "生成内容包含认证（密码、魔法链接、OAuth、可撤销会话）、订阅计费、团队角色与席位限制、管理后台及 MCP 服务器",
+    "提供 update（在新 Git 分支上更新已生成项目）、doctor（检查工具与 .env）等子命令，CI、Dockerfile、迁移与 Sentry 配置随项目生成"
+   ],
+   "use_cases": [
+    "需要从零生成包含登录、计费、团队功能的 Go SaaS 项目骨架",
+    "希望代码完全落地本地、可自行修改维护全部生成代码的 Go 开发者",
+    "需要为客户应用附加 JSON API 或 MCP 服务器供其智能体调用的场景"
+   ]
+  },
+  "sha": "fd36d187d399",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dea374e3afce": {
+  "identity": {
+   "one_liner": "基于C/C++的跨平台网络通信与流媒体音视频开发框架",
+   "review": "XEngine是一套C/C++编写的跨平台开发框架，覆盖Windows、Linux、Mac、Android、iOS，以C接口导出47个模块和上千个API。它按基础、核心、客户端、流媒体、编解码、RFC协议等组件划分，通过git拉取后运行各平台安装脚本配置环境。git仓库不含头文件和库，需从发布页下载SDK包，学习文档以docx和CHM形式提供。",
+   "highlights": [
+    "提供47个模块和上千个C接口API，模块可独立使用或组合使用",
+    "包含网络IO、协议、流媒体、音视频编解码等九类组件",
+    "支持Windows(x86/x64/ARM64)、Linux、MacOS、Android 10+、iOS 15+多平台"
+   ],
+   "use_cases": [
+    "开发聊天、视频会议、消息转发等后台网络服务",
+    "基于RTSP/HTTP等协议的流媒体客户端与服务器开发",
+    "音视频编解码、转码及协议组包拆包处理"
+   ]
+  },
+  "sha": "dea374e3afce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "673fc5841e91": {
+  "identity": {
+   "one_liner": "面向农业合作社的开源数字化转型系统，以 headless 核心加 manifest 插件应用构成。",
+   "review": "OpenCoop DX-OS 是一个面向越南农业合作社的开源数字化转型平台，采用 H-P-D-I 四空间架构与三层软件结构：可自部署的开放核心（SSO、API 网关、数据、工作流）、横向应用，以及茶叶、对虾、荔枝、水稻、火龙果等纵向行业插件，插件通过 app.yaml manifest 声明接入。当前版本 v2.1.1，AI 仅在策略限定范围内提供建议并需人工审批。适用对象为合作社管理者、会计、技术员与社员等多角色。",
+   "highlights": [
+    "提供 headless 开放核心，包含 SSO（Keycloak/OIDC）、APISIX 网关、PostgreSQL 数据层、SeaweedFS 文件存储与 IoT MQTT telemetry",
+    "插件通过 app.yaml manifest 声明 runtime、migration、角色、路由、dashboard、事件与 AI 行动，并提供 Go/Python/Node.js SDK 与 Core Action API",
+    "审计日志使用 SHA-256 哈希链，证据包支持 Ed25519 签名；事件经 transactional outbox 以 at-least-once 分发"
+   ],
+   "use_cases": [
+    "合作社的生产日志、收购、加工、批次结算与二维码批次溯源记录",
+    "以插件方式按行业（茶叶、对虾、荔枝、水稻、火龙果等）扩展专属业务流程",
+    "在策略约束下由 AI 生成带证据的业务建议，涉及资金与食品安全的事项由人工审批"
+   ]
+  },
+  "sha": "673fc5841e91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c24200e6c5e": {
+  "identity": {
+   "one_liner": "基于 TypeScript 全栈模板的开源 AI 应用构建平台，由编码代理生成应用",
+   "review": "BuffApe 是一个开源全栈应用构建器，包含 studio、ape CLI、管理控制台和包集合。用户以自然语言描述需求，由 Claude Code、Codex 等 20 个编码代理在统一 TypeScript 代码库上规划、构建和测试应用，覆盖 Web、iOS、Android、站点文档博客及管理后台。流程为 brief、plan、原型、构建、发布，发布需人工确认。当前为 0.8 预发布版本，版本间仍有变动，需 Node 24+、pnpm 9 与 Docker 运行。",
+   "highlights": [
+    "支持 Claude Code、Codex、GitHub Copilot 等 20 个编码代理，其中 17 个通过开放 Agent Client Protocol (ACP) 接入",
+    "提供登录角色、支付、邮件、文件存储、后台任务和管理控制台等内置模块，功能可按需开启",
+    "技术栈包含 Fastify 5、PostgreSQL 18（含 pgvector）、Expo/React Native、Better Auth，可部署到自有 Ubuntu 服务器"
+   ],
+   "use_cases": [
+    "用自然语言驱动 AI 代理构建含管理后台的 Web 与移动应用",
+    "在自有服务器上部署由代理维护的全栈产品",
+    "为应用添加由代理管理的官网、博客和文档站点"
+   ]
+  },
+  "sha": "6c24200e6c5e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad4d69054810": {
+  "identity": {
+   "one_liner": "pgeye 是一个 PostgreSQL 监控仪表盘，支持托管或自托管部署。",
+   "review": "pgeye 是一个面向 PostgreSQL 服务器的持续监控仪表盘，可通过托管服务或自托管方式运行，基于 Django 构建。README 通过 make demo 可启动包含 24 小时样例数据的开发环境。功能覆盖查询、锁、表、索引、vacuum、I/O 与复制监控等页面。注意其公共托管与开发侧文档尚不完善，采用 Functional Source License 许可。",
+   "highlights": [
+    "提供查询监控，跟踪每条查询的 IO 使用、CPU 时间、缓存命中、磁盘溢出与 WAL 开销等信息",
+    "提供包含 50 余项检查的 Advisor，覆盖序列耗尽、未建索引外键、vacuum 积压、wraparound 风险与保留 WAL 的复制槽等",
+    "支持 Query Lab，可基于数据库的 schema 与统计信息探索执行计划，并模拟假设索引或调整表行数观察计划与估算成本变化"
+   ],
+   "use_cases": [
+    "运维或开发人员需要查看 PostgreSQL 服务器健康状况、连接与锁等待情况时",
+    "需要在部署、版本升级或配置变更前后对比数据库各指标随时间的变化时",
+    "需要排查 I/O 来源、复制延迟、vacuum 跟进情况与索引膨胀等具体问题时"
+   ]
+  },
+  "sha": "ad4d69054810",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1abbc71b6d28": {
+  "identity": {
+   "one_liner": "Rust 实现的点对点文档数据库，基于内容寻址 CRDT，支持 GraphQL 访问",
+   "review": "DefraDB.rs 是 Go 版 DefraDB 的 Rust 实现，定位为点对点文档数据库，面向嵌入式、边缘、浏览器（WASM）与服务器部署。存储统一使用纯 Rust LSM-tree 引擎 Regolith，读取按页流式进行。与 Go 版 v1.0.0-rc1 兼容，覆盖 CLI、HTTP API 与 GraphQL；P2P 复制运行于 pinc 协议，Go 节点不支持该协议，跨实现组网受限。",
+   "highlights": [
+    "提供 GraphQL 查询引擎，包含查询、变更、订阅、聚合与 explain，覆盖 defradb 测试套件",
+    "支持基于 pinc（UDP 加密）的 P2P 复制，可通过 hub 节点转发更新公告与 KMS 密钥交换",
+    "提供 BM25 全文检索、WASM Lens 模式迁移、可搜索加密索引与本地 Zanzibar/远程 vera.rs 访问控制"
+   ],
+   "use_cases": [
+    "在服务器、嵌入式设备或浏览器标签页中嵌入运行同一存储引擎的应用",
+    "通过 FFI 静态库将数据库嵌入 Go 等其他语言，或以 WASM 客户端在浏览器中使用",
+    "用 psql 或 Postgres 客户端/ORM 连接进行实验性访问（实验特性）"
+   ]
+  },
+  "sha": "1abbc71b6d28",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02a85168701b": {
+  "identity": {
+   "one_liner": "自托管确定性分析引擎，夜间批处理生成带溯源的晨报",
+   "review": "Othor AI 是一个可自托管的商业分析引擎，以每晚定时批处理运行：原地只读接入运营数据库，将类型化业务模型编译为 SQL 物化指标，运行多个统计检测器并做假发现率校正，输出排序的 Morning Brief。语言模型仅用于撰写文字，数值全部由代码计算，可用 othor replay 按字节复现任一夜结果。面向企业管理者而非分析师。",
+   "highlights": [
+    "支持 9 种数据源（PostgreSQL、MySQL、Snowflake、BigQuery、Google Sheets 等），只读增量接入，拒绝可写凭据，PII 列不进入查询与提示",
+    "每夜运行 11 类统计检测器（PELT 变点检测、ETS 预测突破、集中度、双峰分布等），p 值经 Benjamini–Hochberg 校正，发现按风险金额与置信度分级排序",
+    "确定性可复现：依赖与镜像锁定、哈希链运行账本、othor replay 可逐字节重放；无模型服务时夜间运行仍可完成，文案回退为模板"
+   ],
+   "use_cases": [
+    "为企业管理者每日自动生成指标异动与风险的排序晨报，替代人工逐一看板巡检",
+    "需要对分析结果做逐字节复现与完整溯源审计的环境",
+    "跨多数据库/多系统的指标对账与矛盾检测、缺失记录排查"
+   ]
+  },
+  "sha": "02a85168701b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f73e313b9c4": {
+  "identity": {
+   "one_liner": "基于 SQL DDL 文件的 PostgreSQL 声明式 schema 管理工具",
+   "review": "pgmold 是用 Rust 编写的 CLI 工具，采用 schema-as-code 方式管理 PostgreSQL 数据库：用户以原生 SQL DDL 文件定义期望状态，工具通过内省读取线上库、计算差异并生成迁移计划。适用于需要将数据库结构纳入版本管理与 CI 流程的团队。迁移在单个事务中执行，默认阻止 DROP 等破坏性操作；重命名不会被识别，会生成 drop+add 形式，需手动先改名。",
+   "highlights": [
+    "支持从 SQL 文件或线上数据库内省读取 schema，diff 后仅生成差异 SQL",
+    "提供 drift 检测（SHA256 指纹比对）、--json 机器可读输出、对象名称与类型过滤",
+    "提供 Terraform provider、GitHub Action（PR 评论迁移计划与漂移检测），以及 migrate 命令生成编号迁移文件以兼容现有迁移系统"
+   ],
+   "use_cases": [
+    "已有 PostgreSQL 项目通过 pgmold dump 建立基线后转入声明式 schema 管理",
+    "在 CI/CD 中用 drift 命令或 GitHub Action 检测 schema 漂移并为 PR 添加迁移计划评论",
+    "通过 Terraform provider 将数据库 schema 纳入基础设施即代码流程"
+   ]
+  },
+  "sha": "5f73e313b9c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a8b70a323a3": {
+  "identity": {
+   "one_liner": "基于 Flask+SQLite 的多用户文件收集与分享系统，专为飞牛 fnOS 打造",
+   "review": "这是一个打包为 .fpk 的飞牛 fnOS 原生应用，供 NAS 管理员向他人收集文件并提供浏览下载。每个链接生成收集页与分享页，各自配备通行证、有效期和自定义短链接；文件预览采用 PDF.js、OnlyOffice WASM 等在浏览器本地渲染，大文件经 TUS 协议断点续传。仅支持 fnOS 安装（x86/ARM），不提供 Docker 部署。",
+   "highlights": [
+    "每个收集链接生成独立的上传页和分享页，分别可设密码通行证、空通行证（公开访问）和独立有效期",
+    "支持 DOCX/XLSX/PPTX/CSV（OnlyOffice WASM）、PDF（PDF.js）、图片/视频/音频/TXT 在线预览，全部本地离线处理",
+    "大文件上传基于 TUS 协议断点续传（5MB 分片），单文件上限 0.01-64 GB，按上传者分文件夹存储"
+   ],
+   "use_cases": [
+    "在飞牛 fnOS NAS 上部署，向团队成员或学生收集作业、照片等文件",
+    "通过分享页向他人分发已收集的资料，支持按上传者浏览和下载",
+    "需要公开收集链接或密码保护的临时文件收集入口（可设有效期）"
+   ]
+  },
+  "sha": "4a8b70a323a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f3eab68d4a8": {
+  "identity": {
+   "one_liner": "自托管AI半自主端到端测试平台，从需求到浏览器执行出证据报告",
+   "review": "EzTest 是一个面向 Web 应用与 HTTP API 的自托管端到端测试平台，面向小型 QA 与工程团队。流程为需求澄清→用例设计→人工确认→多 agent 团队驱动真实 Chromium 与 HTTP 执行→生成带证据的报告。人类仅在需求澄清、设计与用例确认三个环节介入，其余由带租约与状态协调的确定性平台核心自动运行。当前为 v0.2.4 预览版，维护者建议先在自己的环境中验证再依赖。",
+   "highlights": [
+    "由多个 agent 团队完成需求澄清、用例设计、执行与问题分类，agent 只提交结构化候选，服务端校验范围、状态与证据后才写入",
+    "每个判定绑定 sha256 内容寻址的不可变证据，支持需求→用例→结果→问题的溯源链",
+    "提供便携包（Windows/Linux x64，约 400MB）与源码两种运行方式，PostgreSQL 17 为唯一强制外部依赖"
+   ],
+   "use_cases": [
+    "小型 QA 团队按版本管理需求并为 Web 应用与 HTTP API 生成可审查的端到端测试覆盖",
+    "需要在测试判定中保留可追溯、不可篡改证据与审计记录的场景",
+    "已有 OpenAI 兼容模型端点，希望在关键节点保留人工确认的半自主测试流程"
+   ]
+  },
+  "sha": "2f3eab68d4a8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ddee04ca0306": {
+  "identity": {
+   "one_liner": "基于 PDO 的轻量级 PHP 数据库封装库，支持多数据库驱动",
+   "review": "PowerLite PDO 是一个基于 PHP Data Objects 的数据库封装库，面向使用 PHP 8.0 及以上版本的 PHP 开发者。它通过 PHP-DI 容器管理数据库连接，提供 Db 类和流式 QueryBuilder 两种查询方式，并包含 Pagination 分页类。安装通过 Composer 完成，连接配置需编辑 src/connection.php，支持 MySQL、PostgreSQL、Oracle、Firebird 等驱动。项目采用 GPLv3 许可证。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、Oracle、Firebird 等多种数据库驱动",
+    "提供 Db 类方法与流式 QueryBuilder 两种查询方式，并支持预编译语句与事务控制",
+    "内置 Pagination 分页类和 Debug 调试模式"
+   ],
+   "use_cases": [
+    "需要在 PHP 应用中统一连接多种数据库的场景",
+    "需要分页展示查询结果的 Web 应用",
+    "需要通过预编译语句执行 SQL 查询的项目"
+   ]
+  },
+  "sha": "ddee04ca0306",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8d43978a6a0": {
+  "identity": {
+   "one_liner": "自托管咖啡冲煮日志，FastAPI+React 单容器部署，记录豆子、冲煮与品尝。",
+   "review": "Bloom 是一个自托管的咖啡冲煮记录应用，面向家庭咖啡爱好者与咖啡馆吧台，用于记录购买的咖啡豆、每次冲煮及品尝结果。核心数据模型将「豆子」（咖啡本身）与「lot」（每袋购买）区分，支持配方复用、萃取率诊断、分袋冷冻管理等。部署仅需 Docker Compose，单容器同时提供 API 与 Web UI，依赖 Postgres；无公开注册，账户由管理员创建，支持 OIDC 单点登录与作用域受限的 API key。",
+   "highlights": [
+    "单容器部署（API+Web UI），启动时自动等待数据库、执行迁移并引导首个管理员账号，无独立迁移步骤",
+    "支持 JWT 密码登录、OIDC 单点登录（可映射角色）、带 read/write 作用域与过期时间的 API key",
+    "数据模型区分 bean/lot/recipe/brew/tasting，冲煮含萃取率诊断，支持分袋冷冻生成带编码的 lot 并按码检索解冻"
+   ],
+   "use_cases": [
+    "家庭咖啡爱好者记录豆子、冲煮参数与品尝评分，寻找可复现的好杯配方",
+    "咖啡馆吧台共享日志：成员共读共写、仅创建者可改删自己的记录",
+    "通过 API key 接入家庭自动化、仪表盘或助手等集成场景"
+   ]
+  },
+  "sha": "a8d43978a6a0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "75b79f8ccd35": {
+  "identity": {
+   "one_liner": "自托管求职管理应用，配浏览器扩展与本地 AI 助手追踪投递全流程",
+   "review": "JobWarden 是一个自托管求职管理应用：通过 Chrome/Firefox 扩展一键保存职位，以时间线、列表、看板和日历追踪每份申请，并接入用户自己的 Claude Code 或 Codex 搜索职位、定制简历和写求职信。数据存于本地 PostgreSQL，AI 使用用户自己的订阅计划，无需 API key。Docker 部署后访问 localhost:9273，界面支持 8 种语言，采用 MIT 许可。",
+   "highlights": [
+    "浏览器扩展可在 Chrome、Firefox 及 Edge、Brave 等 Chromium 浏览器保存职位，并即时标记已收藏或已申请的重复职位",
+    "支持职位追踪（时间线/列表/看板/日历）、简历定制、求职信生成、面试准备、offer 对比与 CSV 导入导出",
+    "Docker 一键部署，数据存于自建 PostgreSQL，AI 运行在用户自己的 Claude Code 或 Codex 计划上"
+   ],
+   "use_cases": [
+    "集中管理多个来源的职位收藏与投递进度，避免重复申请同一职位",
+    "结合自有 AI 助手针对每个职位定制简历、生成求职信并准备面试",
+    "自托管存储求职数据，读取招聘者邮件回复并自动更新对应申请状态"
+   ]
+  },
+  "sha": "75b79f8ccd35",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

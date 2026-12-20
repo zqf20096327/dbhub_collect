@@ -3803,5 +3803,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de9d0a9538be": {
+  "identity": {
+   "one_liner": "基于 go-kratos 与 Ent 的 Go 企业级管理脚手架，Protobuf 一份契约生成前后端代码",
+   "review": "GoWind Admin 是运行在 go-kratos 框架上的企业级后台管理系统脚手架，后端用 Ent/GORM 访问 MySQL/PostgreSQL，前端提供 Vue3 Vben、Vue3 Element Plus、React19 Antd 三套并列实现，采用时只需取其一。核心机制是用一份 Protobuf 契约经 buf 同时生成 Go API 与 TypeScript 客户端，并通过 Ent Privacy 在数据层做多租户隔离。环境要求 Go 1.26+、pnpm ≥9.12、Docker 20+，支持完整模式与仅依赖模式两种 Docker 部署。",
+   "highlights": [
+    "一份 Protobuf 契约同时生成 go-kratos 后端服务桩与三端 TypeScript 客户端，并提供一键 CRUD 脚手架",
+    "支持多租户 RBAC，鉴权引擎可在 Casbin 与 OPA 之间切换，租户隔离由 Ent Privacy 在编译级实现",
+    "内置 TOTP MFA、六类审计日志按 180 天留存归档，安全设计参照等保 2.0 二级/三级技术要求"
+   ],
+   "use_cases": [
+    "需要多租户与菜单/按钮/数据级权限控制的企业后台管理系统开发",
+    "有等保 2.0 合规需求的私有化部署场景（技术措施部分）",
+    "使用 Vue3 或 React19 团队基于同一套 Go 后端选型搭建管理端"
+   ]
+  },
+  "sha": "de9d0a9538be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "228340ccc3cd": {
+  "identity": {
+   "one_liner": "Go+React 编写的 Web 托管控制面板，面向 WordPress/PHP 多租户托管",
+   "review": "这是一个基于 Go 与 React 的托管控制面板，面向在 Debian 13 上提供 WordPress 与 PHP 托管服务的运营商。单个二进制同时服务 API 与内嵌 SPA，特权操作交给 root 的 Unix-socket 代理执行；采用数据库驱动的 60 秒协调器收敛 nginx、PHP 池、邮件、DNS 等配置。需注意仅支持 Debian 13，依赖 MariaDB、Redis、PowerDNS、Stalwart 等组件。",
+   "highlights": [
+    "每用户 PHP-FPM master、cgroup v2 与 POSIX quota 隔离，SSH 强制在 bubblewrap 沙箱内运行",
+    "集成 Stalwart 邮件、PowerDNS（含 DNSSEC）、CrowdSec WAF、restic 加密备份，root 操作经 NDJSON RPC 契约的代理执行",
+    "提供 cPanel/WHM 迁移、WordPress 一键安装与 15 应用目录、多通道通知与审计日志"
+   ],
+   "use_cases": [
+    "在单台 Debian 服务器上运行多租户 WordPress/PHP 托管",
+    "从 cPanel/WHM 或外部邮件服务器迁移账户与邮箱",
+    "需要 DNS/邮件/备份/安全组件一体化管理的托管服务运营"
+   ]
+  },
+  "sha": "228340ccc3cd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93bf1a30a3a8": {
+  "identity": {
+   "one_liner": "D 语言的数据库连接器，提供类似 JDBC 的统一接口。",
+   "review": "DDBC 是面向 D 语言的数据库连接库，通过 dub 配置编译入 MySQL、PostgreSQL、SQLite、SQL Server、Oracle、ClickHouse 等驱动，以 URL scheme 选择驱动。供 D 开发者使用，原生驱动可在 vibe.d 任务中以 fiber 模式运行，含 POD 结构体 SELECT/INSERT 支持与统一 SQLException 错误体系。",
+   "highlights": [
+    "通过 dub subConfigurations 选择驱动配置，含全量 C 库版本 full 与纯 D 原生驱动版本 full-native",
+    "原生驱动与 MySQL 支持线程阻塞和 vibe.d fiber 两种 I/O 模式，可用 io_mode 参数指定",
+    "提供 getDecimal/setDecimal 精确 DECIMAL 读写（最多 76 位）、POD 结构体自动绑定及 SQLException 子类错误分类"
+   ],
+   "use_cases": [
+    "在 D 应用中通过统一 URL 接口连接多种数据库",
+    "在 vibe.d 服务的 fiber 任务中运行原生数据库驱动",
+    "结合 hibernated ORM 或 ddbc.pods 做结构体与结果集映射"
+   ]
+  },
+  "sha": "93bf1a30a3a8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d93081854e4e": {
+  "identity": {
+   "one_liner": "自托管的财富管理与投资研究工作台，报告结论可回查原始证据。",
+   "review": "Fundlix 是一个自托管的财富管理与投资研究工作台，提供 CLI 与 Docker 工作区两种形态，支持从报告中的引用回溯到原始 PDF 页面，并可在不重跑研究的情况下重新打开已保存的报告。包含 Agent/CLI、Data、Eval、Agent Engineering Suite 等模块。不执行交易，可信插件以非沙箱方式运行本地 JavaScript，真实研究需自行配置模型密钥。",
+   "highlights": [
+    "报告中的引用可回查到原始 PDF 页面，已保存报告可在不重跑研究的情况下重新打开",
+    "提供 npx 一条命令的离线 CLI 演示，生成合成报告；也支持 Docker Compose 或源码方式运行完整工作区",
+    "包含 Data（带日期、来源、单位的数据读取）、Eval（模型或人工复核评分）、Agent Engineering Suite（任务与验收证据关联检查）等可独立使用的模块"
+   ],
+   "use_cases": [
+    "需要核对报告结论与原始证据来源的财富管理与投资研究场景",
+    "本地运行离线示例或合成报告，用于研究流程与 agent 执行机制的演练",
+    "以 Docker 或源码方式自托管研究工作区，配置自己的模型与数据来源"
+   ]
+  },
+  "sha": "d93081854e4e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b14abaaf0722": {
+  "identity": {
+   "one_liner": "SQL 数据库支撑的虚拟 actor 库，为 Node/TypeScript 应用提供持久状态与顺序化操作。",
+   "review": "Solid Objects 是面向 TypeScript 与 Node.js 的 SQL 支撑虚拟 actor 库：每个 actor 拥有稳定身份，状态存于应用已有的 SQLite、PostgreSQL 或 MySQL 中，方法调用按身份逐个执行，定时恢复随进程重启继续。无需独立 actor 服务或新数据存储。要求 Node.js 24.4+、TypeScript 5.9+，仅支持 ESM。",
+   "highlights": [
+    "提供 per-identity 的持久有序执行、到期提醒（reminders）与重启后恢复，状态存储在 SQLite/PostgreSQL/MySQL 中",
+    "提供 Cloudflare Durable Objects 后端，在 Workers 上运行同一 actor API；浏览器端可运行完整运行时，用 SQLite WASM 与 OPFS 持久化，多标签页通过 Web Locks API 与 BroadcastChannel 协调",
+    "提供 transmit 模块以 at-least-once 投递将事务效果 outbox 排空到服务器，其 wire 契约与 Ruby gem solid-objects-ruby 共享，可用 Rails 作为后端"
+   ],
+   "use_cases": [
+    "多 Node 进程并发争抢同一资源（如票务占座）时避免超卖，通过单一 actor 顺序化命令",
+    "需要工作进程在崩溃或重启后继续完成已提交操作的场景（如支付流程恢复）",
+    "离线优先的浏览器应用，将本地写入在网络恢复后按 actor 顺序重放到 Node 或 Rails 服务器"
+   ]
+  },
+  "sha": "b14abaaf0722",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "73f57e47215f": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理记忆与笔记系统，单个 Rust MCP 服务器",
+   "review": "MemoryPilot 是一个本地运行的 MCP 服务器，为 Cursor、Claude Code、Codex 等 MCP 客户端提供共享的项目记忆、笔记与对话搜索。采用混合检索（关键词+多语言嵌入+重排），支持任务跨会话交接、决策修订历史、OS 认证保护与加密备份。注意：source-available 许可非开源，嵌入模型 CC-BY-NC 仅限非商用，仅支持 macOS 与 Linux，无 Windows 版。",
+   "highlights": [
+    "混合检索结合关键词搜索、多语言嵌入与重排，compact recall 将响应限制在 8,192 UTF-8 字节内",
+    "提供笔记功能、决策修订历史分页，以及带目标/进度/下一步的任务交接",
+    "备份为 XChaCha20-Poly1305 加密的 SQLite 快照，支持保存、验证与恢复；受保护操作需 OS 认证（macOS LocalAuthentication/Windows Hello/Linux polkit）"
+   ],
+   "use_cases": [
+    "在新会话中恢复项目上下文，跨客户端交接任务进度",
+    "以模糊描述检索过去会话中的决策及其修订记录",
+    "显式保存想法到本地笔记并在浏览器界面中搜索、置顶、归档"
+   ]
+  },
+  "sha": "73f57e47215f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83c808e453fd": {
+  "identity": {
+   "one_liner": "在自有 Linux 服务器上运行应用部署、数据库、认证等全套组件的平台",
+   "review": "ShipTiffin 将应用部署、Postgres、认证、KV、文件存储、邮件、任务、分析、监控与备份集成到一台用户自有的 Linux 服务器上，通过 CLI、仪表盘和 MCP 服务器供开发者和编码代理使用。支持托管模式（连接用户自己的 Hetzner 账户，每月 19 美元管理费）或在任意 Ubuntu 24.04/26.04 服务器上自托管。项目处于 pre-1.0 阶段，主体采用 AGPL-3.0-only 许可，SDK 与启动模板为 Apache-2.0。",
+   "highlights": [
+    "内置 Next.js、Hono、FastAPI、SvelteKit、Nuxt、Astro 等框架及任意 Dockerfile 的部署，支持零停机发布、回滚和带独立数据库副本的 PR 预览",
+    "每个项目提供 Postgres 18（含 pgvector、pg_cron、分支）、Valkey KV、S3 兼容文件桶、Better Auth 认证、任务队列、无 Cookie 分析、错误追踪及每 6 小时加密备份",
+    "在每个盒子上提供 MCP 服务器，支持为 Claude Code、Codex 等代理分配独立密钥，tiffin init 可生成 AGENTS.md 与代理技能文件"
+   ],
+   "use_cases": [
+    "在自有服务器上集中托管多个 Next.js 及其他全栈应用并统一管理其数据库与认证",
+    "让编码代理通过 MCP 连接执行部署、配置与应用发布",
+    "在 Hetzner 或任意 Ubuntu 服务器上自托管，替换按服务分别付费的多订阅组合"
+   ]
+  },
+  "sha": "83c808e453fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be754d03a667": {
+  "identity": {
+   "one_liner": "better-sqlite3 的 fork，改用 SQLite bedrock 分支构建",
+   "review": "这是 better-sqlite3 的一个 fork，由 Zero 项目维护。它将 SQLite 的 bedrock 分支编译进来以启用 begin concurrent，并附带一个 shell 以便调试其创建的数据库文件。README 未描述安装方式与完整文档，使用者需参考上游 better-sqlite3。README 也注明后续可能继续修改。",
+   "highlights": [
+    "基于 SQLite bedrock 分支构建，启用 begin concurrent",
+    "附带 shell 工具，可用于调试其创建的数据库文件",
+    "支持 Node.js 22.x、24.x 和 26.x"
+   ],
+   "use_cases": [
+    "Zero 项目所需的 begin concurrent 能力场景",
+    "调试由该构建产生的 SQLite 数据库文件",
+    "Node.js 22.x–26.x 环境下运行 better-sqlite3 兼容接口"
+   ]
+  },
+  "sha": "be754d03a667",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a272cc15a0f": {
+  "identity": {
+   "one_liner": "基于 Go 引擎的本地优先 P2P 文件夹同步工具，无云端中转。",
+   "review": "Syncy 是一个运行于 Windows、macOS、Linux 和 Android 的点对点文件夹同步项目，数据不经云端，传输采用端到端加密。其核心为 Go 编写的同步引擎，配 QUIC 传输、SQLite 元数据存储、基于内容定义分块的增量同步与设备配对机制；桌面端使用 Tauri，移动端使用 Flutter。项目处于 pre-alpha 早期阶段，目前仅发布引擎守护进程 syncyd 的早期预构建版本。",
+   "highlights": [
+    "提供块级增量同步、版本历史回滚、冲突检测生成冲突副本，以及离线操作队列",
+    "每台设备持有 Ed25519 身份并经双向 TLS 认证，通过 QUIC 传输与 DeltaSync 协议交换数据",
+    "单一 Go 引擎配套 Tauri 桌面应用与 Flutter Android 应用，发布时同时打包安装器与 APK"
+   ],
+   "use_cases": [
+    "在多台设备间同步文件夹而不依赖云存储或订阅服务",
+    "大文件局部修改场景下仅需传输变更块而非整个文件",
+    "设备离线后重新连接时自动回放待同步操作"
+   ]
+  },
+  "sha": "8a272cc15a0f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25169024a778": {
+  "identity": {
+   "one_liner": "基于 SQLite 实现的前缀树（trie）Python 库",
+   "review": "SQLTrie 是一个用 SQL（SQLite）存储数据的前缀树 Python 实现，设计上参考了 pygtrie 和 python-diskcache 两个项目。从主题标签看它与 DVC 内部机制相关。README 尚不完整，Features 和 Requirements 标注为 TODO，Usage 一节为空，实际 API 用法需参考代码或文档之外的内容。可通过 pip 从 PyPI 安装，采用 Apache 2.0 许可证发布。",
+   "highlights": [
+    "使用 SQL（SQLite）实现前缀树数据结构",
+    "设计上参考 pygtrie 与 python-diskcache",
+    "通过 pip 从 PyPI 安装，支持 pre-commit 和 Black 等开发流程"
+   ],
+   "use_cases": [
+    "需要将前缀树数据持久化到 SQLite 存储的 Python 项目",
+    "需要磁盘缓存式键值/前缀查询结构的场景",
+    "DVC 相关内部组件的开发与使用"
+   ]
+  },
+  "sha": "25169024a778",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b2590741edd": {
+  "identity": {
+   "one_liner": "单二进制 SQLite+FTS5 本地记忆库，含提示钩子与 MCP 服务器",
+   "review": "simple-memory（命令 sm）是一个面向编码代理的本地记忆存储，用单个 SQLite 文件（WAL 模式、内置 FTS5）在 ~/.simple-memory/ 保存带证据标签、类型与时间戳的事实和决策记录，支持折音与原始 FTS5 双路搜索、BM25 加权排序，无需嵌入模型或后台守护进程。可通过 npm 安装，为 Claude Code、Antigravity CLI 输出提示钩子配置，并以 MCP 服务器形式供任意 MCP 客户端查询写入；CJK 无空格文本需整词或手动分词存储。",
+   "highlights": [
+    "单文件本地 SQLite 存储（WAL 模式），不依赖外部数据库、守护进程或嵌入服务",
+    "提供 FTS5 搜索，折音匹配（cafe 可命中 café），排序按精确引用、精确短语与 BM25 加权",
+    "提供提示钩子与 MCP 服务器两种接入方式，支持 Claude Code、agy、Codex CLI 的配置片段输出"
+   ],
+   "use_cases": [
+    "在 git 仓库内为编码代理保存已验证事实与架构决策并自动注入匹配上下文",
+    "通过 MCP 客户端按需查询或写入项目记忆",
+    "跨仓库项目笔记的按作用域检索与备份管理"
+   ]
+  },
+  "sha": "9b2590741edd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0284520c810b": {
+  "identity": {
+   "one_liner": "从会话中学习纠错并沉淀规则与技能的 Claude Code 插件",
+   "review": "Claudalyst 是一个 Claude Code 插件，用 Python 和 SQLite 实现：会话结束后由钩子捕获转录，经模型提炼为你亲手输入的纠错所支持的规则和技能，规则在后续会话开头打印，技能写入 .claude/skills/ 目录按需加载。每个新条目初始为未确认状态，用户可通过终端应用确认、修改或删除。仅在 Linux 和 WSL 上构建和测试，模型调用走用户自己的 claude 登录并计入其套餐用量。",
+   "highlights": [
+    "规则按仓库归档并在后续会话开始时打印；技能写入 .claude/skills/learned-*/ 目录由 Claude Code 按需加载",
+    "每条学习须引用用户亲手输入的文字作为证据，代码校验引用、格式、密钥与历史删除记录，不通过即丢弃",
+    "提供终端应用浏览、确认、编辑、移除学习条目，支持按仓库暂停学习（claudalyst pause / CLAUDALYST_DISABLE=1）"
+   ],
+   "use_cases": [
+    "在仓库开发中反复纠正 Claude 同类错误，希望纠错以规则形式带入后续会话",
+    "将试错得出的操作流程沉淀为带 When to use/Steps/Pitfalls/Verification 的技能供按需加载",
+    "在多个 Claude Code 配置目录（如工作账号）间共享学习内容，按 --dir 分别管理"
+   ]
+  },
+  "sha": "0284520c810b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c539f22725f5": {
+  "identity": {
+   "one_liner": "本地优先的跨 CLI 持久记忆引擎与交接协议，基于单一 SQLite 存储。",
+   "review": "ai-mem 为 Claude Code、OpenAI Codex CLI、Antigravity CLI 和 Pi 四个 AI 编码 CLI 提供共享的持久记忆：通过编译后的本地二进制与 ~/.ai-mem/memory.db 存储，在每个回合结束时按 (project, branch) 更新 Live Handoff Card，供切换工具时继承上下文。零配置模式下使用启发式观察器与本地 256 维向量结合 FTS5 做 RRF 混合检索，配置密钥后可切换云模型。数据默认保留在本地，支持 .aimemignore 排除与敏感信息脱敏。",
+   "highlights": [
+    "提供 Live Handoff Card 机制，按 (project, git_branch) 持续更新，包含目标、里程碑、阻塞项、决策与涉及文件（约 350–450 tokens）",
+    "实现 5 工具渐进式披露（mem_handoff/mem_search/mem_timeline/mem_get/mem_save），离线模式下以 FTS5 + 本地语义向量 RRF 融合检索，可配置升级为 Gemini/OpenAI/Anthropic/Ollama",
+    "支持将仓库记忆导出为自包含 .aimem.db SQLite 文件（带版本与水印），并可只读检视、确认后导入；内置 127.0.0.1:37888 的 SSE 实时查看器"
+   ],
+   "use_cases": [
+    "在同一项目中切换多个 AI 编码 CLI 时继承架构决策、bugfix 上下文与分支进度",
+    "需要在离线/无 API 密钥环境下记录并检索 AI 会话观察记忆",
+    "跨机器或跨仓库共享某仓库的记忆（导出 .aimem.db 后在目标仓库导入）"
+   ]
+  },
+  "sha": "c539f22725f5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

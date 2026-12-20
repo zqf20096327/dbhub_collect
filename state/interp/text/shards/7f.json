@@ -3605,5 +3605,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c2f6aa039577": {
+  "identity": {
+   "one_liner": "基于 PHP 与 MySQL 的 Web 文档管理系统（DMS）",
+   "review": "OpenDocMan 是一个用 PHP 编写的 Web 端文档管理系统，旨在符合 ISO 17025 与 OIE 文档管理标准。它提供文件上传、基于部门或用户的细粒度权限控制、版本修订跟踪及审阅流程，支持 Docker 或传统 Web 服务器部署，需 MySQL 8+/MariaDB 10.0+ 与支持 PHP 的 Web 服务器。",
+   "highlights": [
+    "通过浏览器上传文件，并按部门或个人用户权限控制文件访问",
+    "支持文档修订版本跟踪，可为新增和更新文件设置审阅流程",
+    "提供 Docker Compose 部署、自动密码生成的环境配置脚本、配置校验、备份与诊断等管理工具"
+   ],
+   "use_cases": [
+    "需要按部门或用户分级管理文档访问权限的团队",
+    "需要跟踪文档修订版本并执行审阅流程的组织（如符合 ISO 17025/OIE 标准要求的场景）",
+    "希望在自有 PHP Web 服务器或 Docker 环境中部署文档管理的场景"
+   ]
+  },
+  "sha": "c2f6aa039577",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b745491dc1f": {
+  "identity": {
+   "one_liner": "为 stolon PostgreSQL 集群提供 PgBouncer 连接池与零停机主节点切换的扩展工具",
+   "review": "stolon-pgbouncer 是 Go 编写的 stolon 附加组件，通过在 Postgres 节点和代理节点运行 PgBouncer，实现计划内主节点切换时暂停连接以避免中断。包含 supervise（按 clusterview 模板化配置并管理 PgBouncer）和 pauser（提供暂停 API）两个子命令，依赖 etcd 存储集群状态与切换锁。仅支持事务池模式的客户端；使用会话池的客户端在切换期间需停止。适用于已运行 stolon 并需要执行主节点维护操作的运维团队。",
+   "highlights": [
+    "supervise 服务监听 stolon clusterview 变化，用模板生成指向当前主节点的 pgbouncer.ini 配置",
+    "pauser 通过 etcd 锁协调零停机切换流程：暂停 PgBouncer 池、标记主 keeper 不健康、新主选出后恢复",
+    "提供 Docker 化三节点 playground 环境用于模拟网络分区、节点崩溃等故障场景"
+   ],
+   "use_cases": [
+    "已部署 stolon PostgreSQL 集群、需要在不停机情况下对主节点执行维护操作",
+    "应用客户端统一使用 PgBouncer 事务池连接数据库",
+    "需要独立代理节点将数据库连接路由到当前主节点，减少网络跳数"
+   ]
+  },
+  "sha": "2b745491dc1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eed4dd5ea77b": {
+  "identity": {
+   "one_liner": "面向离散制造企业的轻量级MES，基于RiverEdge框架与FastAPI+React",
+   "review": "快格云制造MES面向10–200人离散制造企业，以统一需求模型串联销售、计划、执行、质量、设备、仓储等环节，提供生产计划、工单管理、质量追溯、设备监控及ERP基础功能。README说明其可独立部署，专业版应用连接器可对接金蝶、用友等ERP同步订单/物料/库存；技术栈为FastAPI+React，默认PostgreSQL+Taskiq，部分扩展模块（CRM、AI、APS）为未来规划。",
+   "highlights": [
+    "提供生产计划、工单管理、质量追溯、设备监控等MES核心功能，并包含ERP基础功能",
+    "采用FastAPI + React技术栈，基于RiverEdge框架，默认使用PostgreSQL + Taskiq，无需Redis",
+    "插件按需启用，支持流程开关、自定义字段、打印与报表；专业版应用连接器可对接金蝶、用友等ERP"
+   ],
+   "use_cases": [
+    "10–200人离散制造企业的生产执行与质量追溯场景",
+    "已上线金蝶、用友等ERP的企业，通过应用连接器补齐报工、质检、仓储现场环节",
+    "多品种小批量、按单/按库混合生产的计划与工单管理"
+   ]
+  },
+  "sha": "eed4dd5ea77b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36bcb8ceceea": {
+  "identity": {
+   "one_liner": "Searchcraft API 的 PSR 兼容官方 PHP 客户端 SDK",
+   "review": "该客户端为 PHP 8 项目提供访问 Searchcraft 搜索引擎 API 的接口，覆盖索引管理、文档增删改查、搜索、联合索引查询、停用词、认证密钥与 AI 摘要等操作。它通过 PSR-18 HTTP 客户端发现机制工作，需自行安装 Guzzle 等 HTTP 客户端。API 密钥按权限位掩码区分 admin、ingest、read 等级别，不同操作要求不同密钥类型。",
+   "highlights": [
+    "支持搜索、索引、文档、停用词、联合索引、认证和 Measure 等多类 API 操作",
+    "基于 PSR-18 HTTP 客户端发现机制，允许替换自定义 HTTP 客户端",
+    "提供流式 AI 搜索摘要（SSE 事件解析）与联合查询、字段级权重和多子句复杂查询"
+   ],
+   "use_cases": [
+    "在 PHP 应用中集成 Searchcraft 站内搜索或模糊搜索功能",
+    "通过脚本或服务端代码管理索引、文档与认证密钥",
+    "跨多个索引的联合搜索及搜索用量指标采集（Measure API）"
+   ]
+  },
+  "sha": "36bcb8ceceea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a44530926ecf": {
+  "identity": {
+   "one_liner": "锡克教开源软件 monorepo，含 Gurbani 投屏应用、经文数据库与文本处理工具",
+   "review": "Shabad OS 是一个 monorepo，集中开发锡克教相关软件：用于在 gurdwara 和直播中投屏 shabad 的展示应用（Electron）、锡克经文与 Panthic 文本的数字化语料库，以及底层的 Gurmukhi 文本处理工具。面向 Sikh 社区及希望构建相关应用的开发者。代码为 MIT 许可（部分包除外），database/collections 中约 15.4 万个 JSON 文件体积超过 600MB，克隆时可使用 sparse-checkout 跳过。",
+   "highlights": [
+    "包含 Gurbani 展示应用（apps/presenter）、经文数据库和 Gurmukhi 文本处理工具，全部开发在本仓库进行",
+    "database/collections 提供约 15.4 万个 JSON 文件组成的经文语料，可通过 sparse-checkout 跳过",
+    "代码采用 MIT 许可（packages/gurmukhi、database 等包另有许可），经文文本属公有领域并附单独声明"
+   ],
+   "use_cases": [
+    "在 gurdwara 场所或直播中投屏显示 shabad 经文",
+    "需要以 JSON 格式访问锡克经文语料库进行开发",
+    "需要 Gurmukhi 文本处理工具链的项目"
+   ]
+  },
+  "sha": "a44530926ecf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97866f24f34b": {
+  "identity": {
+   "one_liner": "带番茄钟与专注统计的任务管理器，FastAPI+PostgreSQL+Docker 部署",
+   "review": "ObserverTasker 是一个待办事项应用，支持任务优先级、截止日期、番茄钟计时与专注时长统计，也可作为练习后端开发与 DevOps 的学习项目。后端用 FastAPI/SQLAlchemy/Alembic，前端为原生 JavaScript，通过 Docker Compose 启动，需配置 .env 并执行 Alembic 迁移，前端需经 HTTP 服务访问。",
+   "highlights": [
+    "任务支持优先级、截止日期、搜索与排序，逾期任务高亮显示",
+    "番茄钟关联任务，提供当日专注时长、近 7 天图表与近期会话统计",
+    "按领域分层组织代码（router/schemas/service/models），提供 /docs API 文档与可选演示数据脚本"
+   ],
+   "use_cases": [
+    "记录与组织每日任务并跟踪专注时间",
+    "以 Docker Compose 本地运行 FastAPI+PostgreSQL 全栈应用",
+    "作为后端开发与 CI/CD（GitHub Actions）流程的练习参考"
+   ]
+  },
+  "sha": "97866f24f34b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9f1efe7ed9b": {
+  "identity": {
+   "one_liner": "自托管的多个 AI 代理团队，相互协作、使用工具并在执行前请求确认",
+   "review": "Open-Pokko 是一组可自托管的 AI 代理（Pok），每个代理有名字、角色和记忆，可相互咨询、辩论和投票。技术栈为 Next.js 16、React 19、TypeScript 与 Node 内置 SQLite，无需外部数据库；支持接入任意 OpenAI 兼容模型并可配置备用提供方。项目处于早期阶段，界面提供英文和法语。数据存储在本机 SQLite 文件中，API 密钥加密保存。",
+   "highlights": [
+    "支持任意 OpenAI 兼容模型提供方（本地或托管），可配置多个提供方在故障时依次接管",
+    "提供工作流编排：可按计划、Webhook 或手动触发，支持并行执行、条件分支、等待与审批节点",
+    "内置虚拟桌面（Pokko Burrow）与 SSH/Tailscale 服务器管理能力，敏感操作前需用户确认"
+   ],
+   "use_cases": [
+    "在家庭服务器或 homelab 中运行个人 AI 助手团队，通过 Discord、Telegram、Slack 或 Teams 机器人交互",
+    "将周期性任务（晨报、新闻监控、网页变更监控、周报）配置为定时任务或可视化工作流",
+    "接入自建 MCP 服务器或 60 种预置连接器（如 Notion、Slack、Home Assistant），让代理操作既有工具"
+   ]
+  },
+  "sha": "f9f1efe7ed9b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68c1598783a6": {
+  "identity": {
+   "one_liner": "面向诉讼律师的离线单机案件工作台，集成本地 PostgreSQL、离线 OCR 与法院规范装卷。",
+   "review": "PlainFolio（素章）是一款运行于本机的诉讼案件工作台，所有案卷文件、检索记录与进度保存于本地硬盘，不联网、无账号体系。它提供材料导入与离线 OCR、四模式精确检索、主体关系图、证据目录及法院规范一键装卷，并可将功能拆为零数据库独立模块供 AI Agent 调用。完整版依赖本机 PostgreSQL 18，仅官方提供 Apple Silicon macOS 与 64 位 Windows 安装包，Intel Mac 与 Linux 需源码部署。",
+   "highlights": [
+    "提供纯离线 RapidOCR 识别与关键词、金额、日期、编号四种精确检索，结果可跳转至原件对应页码",
+    "按法院规范一键生成合订印刷 PDF、Word 目录及网上立案分项 ZIP",
+    "支持整套部署或拆为装卷、解析、法律 SOP 等零数据库独立模块接入 AI Agent，默认单案授权锁死"
+   ],
+   "use_cases": [
+    "涉密或断网环境下在本地管理案卷材料与办案进度",
+    "将本地证据材料按法院规范自动装卷并生成网上立案分项文件",
+    "在已有 Obsidian 或 AI Agent 工作流中单独接入装卷或离线解析模块"
+   ]
+  },
+  "sha": "68c1598783a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

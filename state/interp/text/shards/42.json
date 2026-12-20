@@ -3367,5 +3367,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6a92bde23063": {
+  "identity": {
+   "one_liner": "WebAssembly 版 DuckDB，将进程内 OLAP SQL 数据库运行于浏览器",
+   "review": "DuckDB-Wasm 通过 WebAssembly 在浏览器和 Node.js 中运行 DuckDB SQL OLAP 数据库，供需要在浏览器端执行 SQL 分析的开发者使用。它能读取 Parquet、CSV、JSON 文件（经 Filesystem API 或 HTTP），与 Arrow 交互，并可 ATTACH 远程 DuckDB 数据库文件。当前基于 DuckDB v2.0.1，默认单线程，多线程为实验特性，沙箱环境限制文件系统访问。",
+   "highlights": [
+    "读取 Parquet、CSV、JSON 文件，数据源可来自 Filesystem API 或 HTTP 请求，并与 Arrow 格式交互",
+    "可通过 ATTACH 语句直接读取远程 DuckDB 数据库文件，支持 h3、icu、parquet、sqlite_scanner 等扩展",
+    "提供 TypeScript API 与 React Hooks 包，包含可嵌入的 SQL Shell 组件"
+   ],
+   "use_cases": [
+    "在浏览器中运行 SQL 分析查询的 Web 应用",
+    "读取浏览器端或 HTTP 上的 Parquet/CSV/JSON 文件进行 OLAP 查询",
+    "通过 @duckdb/react-duckdb 在 React 项目中集成 DuckDB 查询能力"
+   ]
+  },
+  "sha": "6a92bde23063",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "904c60141f2c": {
+  "identity": {
+   "one_liner": "SQLite3 的 WebAssembly 移植版，通过 VFS 访问 Node.js 文件系统",
+   "review": "node-sqlite3-wasm 将 SQLite3 编译为 WebAssembly 供 Node.js 使用，通过实现 VFS 将 SQLite 文件访问转换为 Node.js fs API，从而提供持久化存储与直接文件访问，无需为每个目标平台重新编译。当前基于 SQLite 3.55.0。数据库与预编译语句需手动关闭/终结，否则可能导致内存泄漏；可用 all/get/run 便捷方法自动终结语句。适合 Node.js 及 Electron 应用使用。",
+   "highlights": [
+    "基于 WebAssembly 编译的 SQLite3（当前版本 3.55.0），无需针对每个目标平台重新编译",
+    "通过实现 SQLite VFS 将文件访问转换为 Node.js 文件系统 API，支持持久化存储与直接文件访问",
+    "提供 Database/Statement API，支持命名参数绑定、用户自定义函数注册、事务状态查询，默认启用外键"
+   ],
+   "use_cases": [
+    "在 Node.js 中读写本地 SQLite 数据库文件，实现持久化存储",
+    "Electron 应用的嵌入式 SQL 数据存储，避免为多平台分发原生二进制",
+    "需要预编译语句（prepare/iterate/all/get）执行 SQL 查询的场景"
+   ]
+  },
+  "sha": "904c60141f2c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea23fa632a4d": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，将单张表的冷数据分层到 Iceberg 对象存储",
+   "review": "pgEdge ColdFront 是运行在 PostgreSQL 内部的扩展，通过在语句执行时改写到对应分层，使应用以一张关系表访问冷热数据：新行留在 PostgreSQL 分区，旧行以 Apache Iceberg 格式存入对象存储，冷层可通过同一 SQL 读写。支持 PostgreSQL 16/17/18，依赖 pg_duckdb、duckdb-iceberg 及 Lakekeeper 目录服务；分布式模式需 pgEdge 带 Spock 的 PostgreSQL 构建，对象存储凭据需在每个数据库中重复配置。",
+   "highlights": [
+    "在服务器内部重写 SELECT/INSERT/UPDATE/DELETE 语句到对应分层，应用无需修改即可读写冷层",
+    "冷层数据以 Iceberg/Parquet 格式存储于 S3、S3 兼容存储（如 MinIO、SeaweedFS）、GCS 或 Azure ADLS Gen2",
+    "包含 archiver、partitioner、compactor 命令行工具，配置存储在服务器内及 coldfront 模式表中"
+   ],
+   "use_cases": [
+    "需要将 PostgreSQL 中较旧的数据归档到对象存储并保留 SQL 读写访问的表生命周期管理",
+    "构建跨越 PostgreSQL 与 Iceberg 数据湖的单表查询场景",
+    "基于 Spock 多节点网格的 pgEdge 分布式 PostgreSQL 部署的分层存储"
+   ]
+  },
+  "sha": "ea23fa632a4d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c97e2a5248fe": {
+  "identity": {
+   "one_liner": "本地记录并检索 Claude Code、Codex、OpenCode、Antigravity 会话历史的 Rust 工具",
+   "review": "Cutokyo 是一个本地优先的 Rust 应用，通过各编码代理的 hooks、本地 API 和 OpenTelemetry 捕获 Claude Code、Codex、OpenCode、Antigravity 的会话，建立全文索引，支持在原终端按原会话 ID 恢复会话，并统计 token 与估算成本。它提供桌面应用、CLI（命令支持 --json）和 MCP server 三种形式，数据存本地，无账号与遥测。目前为 0.x 预览版，macOS 与 Windows 安装包尚未签名。",
+   "highlights": [
+    "通过 harness 自身的 hooks、本地 API 和 OpenTelemetry 捕获会话，支持全文搜索、按 harness/项目/日期过滤，恢复时重开原生会话 ID 与原项目目录",
+    "提供桌面应用、CLI 和 MCP server 三种前端，MCP server 含只读的会话搜索、SQL 查询、指标等工具；CLI 命令支持 --json 稳定输出与区分的退出码",
+    "本地存储、无遥测、无账号；可选加密，密钥存 OS keychain；提供备份/恢复、保留策略与预览式破坏性操作确认"
+   ],
+   "use_cases": [
+    "在多个终端使用多个编码代理后，需按关键词查找过去某次会话并原样恢复",
+    "让编码代理通过 MCP server 检索自身会话历史（如查找修复迁移的会话）",
+    "统计各 harness 的 token 用量与估算成本，或统一管理各代理的 MCP server、skill 等配置"
+   ]
+  },
+  "sha": "c97e2a5248fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e25909baf9f": {
+  "identity": {
+   "one_liner": "本地 CLI，把多个 AI 编码工具写入磁盘的会话统一索引、检索与回溯",
+   "review": "sessionwiki 是一个 Rust 编写的本地工具，扫描磁盘上 Claude Code、Codex、Cline、OpenCode、Gemini CLI 等工具已生成的会话记录，构建 SQLite 全文索引（基于 FTS5，无嵌入向量），支持跨工具搜索、文件回溯到写入它的会话、行级 blame、会话归档与在原工具中恢复。可追溯历史会话；首次建索引每 GB 需数分钟，之后增量更新。提供本地 Web UI、Claude Code 插件与只读 MCP server，数据不离开本机。",
+   "highlights": [
+    "扫描并统一索引本机多个 AI 编码工具的会话存储，支持对历史会话的回溯性检索",
+    "提供子串与 CJK 全文搜索、文件/行级回溯（trace/blame）、会话归档、resume 与 migrate 命令",
+    "单个 Rust 二进制，无运行时依赖；附本地 Web UI（127.0.0.1:7575）与只读 stdio MCP server"
+   ],
+   "use_cases": [
+    "按关键词或文件路径查找数月前某次 AI 会话并恢复到原工具",
+    "通过 Claude Code 插件或 MCP server 让智能体调用本地会话历史（recall/search_sessions/trace_file）",
+    "在工具清理原始会话前归档，删除原始文件后仍可检索其内容"
+   ]
+  },
+  "sha": "5e25909baf9f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3043b25e0987": {
+  "identity": {
+   "one_liner": "基于LangGraph的文档问答助手，逐句核查引用后输出答案",
+   "review": "CiteRight是一个可对接自有文档与网络搜索的研究问答助手，采用LangGraph状态机（17个节点）编排路由、检索、计算器、安全检查与证据核查等步骤，由FastAPI与React提供服务。其核心机制是grounding验证：每个事实性声明须映射到检索证据，无支持或与来源矛盾的声明被移除，证据不足时拒答。支持MCP服务器模式供Claude Desktop等调用，MIT协议。",
+   "highlights": [
+    "混合检索（向量+BM25，RRF融合），引用可点击查看对应页面，Web搜索需用户批准后执行",
+    "提供MCP服务器模式，向Claude Desktop、Claude Code、Cursor暴露文档检索与逐条核查两个工具",
+    "包含约220个单元/集成测试及离线评测门禁（路由、grounding、证据质量、记忆隔离），文档上传按用户隔离且仅保留提取文本"
+   ],
+   "use_cases": [
+    "需要答案附带页码引用、可核查来源的私有文档问答（PDF/Markdown上传或批量摄取）",
+    "通过MCP在Claude Desktop、Cursor等客户端中对任意答案做逐条事实核查",
+    "以Docker或Hugging Face Spaces部署多用户文档问答服务"
+   ]
+  },
+  "sha": "3043b25e0987",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "294e9a35df97": {
+  "identity": {
+   "one_liner": "基于 aiomisc 与 dishka 的 Python 异步应用框架，不绑定特定传输协议",
+   "review": "Operetta 是一个构建 Python 异步应用的服务框架，基于 aiomisc 管理服务生命周期、dishka 提供依赖注入，包含 AIOHTTP（声明式处理器与 OpenAPI 生成）、asyncpg/hasql PostgreSQL 适配、Sentry 与 Prometheus 集成。需要 Python 3.11+，可选功能通过 extras 安装。适用于 DDD 分层的 HTTP API、后台服务/worker 等场景。",
+   "highlights": [
+    "单一 dishka DI 容器，区分 APP 与 REQUEST 作用域，服务可提供 DI providers",
+    "AIOHTTP 集成支持 FromBody/FromQuery/FromPath 注解参数解析与校验，自动生成 OpenAPI 并提供 Swagger/Redoc 文档",
+    "提供 asyncpg 与 hasql（HA）PostgreSQL 适配器，含事务型适配器用于仓储与工作单元"
+   ],
+   "use_cases": [
+    "构建带自动 OpenAPI 文档的 HTTP API 服务",
+    "基于 aiomisc 编写不依赖 HTTP 的后台服务或 worker",
+    "采用 DDD 分层结构并需要统一错误映射与 JSON 响应格式的应用"
+   ]
+  },
+  "sha": "294e9a35df97",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8daf25e1e20": {
+  "identity": {
+   "one_liner": "基于 CaminteJS ORM 的跨数据库 express-session 会话存储中间件",
+   "review": "connect-caminte 通过 CaminteJS ORM 为 Express 4/5 与 Connect 提供 express-session 会话持久化，支持 memory、redis、mongodb、mysql、postgres、sqlite3 等 17 种适配器。配置项包含 driver、collection、maxAge、clear_interval、连接池及可选 AES-256-GCM 静态加密；README 注明真实数据库集成测试目前仅覆盖 Redis 和 MongoDB。依赖 caminte@^1.0.0，要求 Node.js 18+。",
+   "highlights": [
+    "支持 CaminteJS 的多种数据库适配器：memory、mysql、mariadb、postgres、sqlite3、redis、mongodb、cassandra、neo4j、arango 等",
+    "实现 express-session 所需的 get/set/destroy/touch 接口，并提供 stats、healthCheck、shutdown 等扩展方法与 create/update/destroy/touch/error/warning 事件",
+    "提供可选 AES-256-GCM 会话数据加密（encrypt 模式下需配置 encryptionSecret 否则拒绝启动）、连接池管理及自定义序列化器"
+   ],
+   "use_cases": [
+    "Express 4 或 5 应用需要将会话持久化到 Redis、MongoDB、MySQL、SQLite 等数据库",
+    "需要统一 API 在不同数据库间切换会话存储，或用 memory 适配器进行本地开发示例",
+    "需要对存储的会话数据进行加密或监控（stats 快照、healthCheck 过期会话比例告警）的场景"
+   ]
+  },
+  "sha": "d8daf25e1e20",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52dce5a26d45": {
+  "identity": {
+   "one_liner": "本地运行的设计画布工具，内置 MCP 服务器供 AI 代理调用",
+   "review": "Paprika 是一个在本地运行的浏览器画布设计工具，内置 MCP 服务器，供 Claude Code 等 MCP 客户端通过按代理作用域的 token（ppk_…）在同一画布上创建界面、组件和图表。支持桌面应用、Docker 及源码部署，数据存于本地 SQLite（Adiantum 加密），导出为代码格式或图片/PDF。适合需要与 AI 代理共享画布的设计与开发流程。",
+   "highlights": [
+    "内置 MCP 服务器，代理与用户共享同一撤销历史，代理可自行截图并检查色彩对比、文本溢出与缺失 design token",
+    "框架可导出为 HTML、React、Tailwind、CSS Modules、Angular、Svelte、SVG 及 PNG/JPEG/WebP/AVIF/PDF",
+    "支持 P2P 团队协作（Iroh + Loro CRDT）、组件库版本管理、设计系统 lint（25 项检查）与 Aseprite 像素画导入"
+   ],
+   "use_cases": [
+    "让支持 MCP 的 AI 代理生成登录页、流程图或图标等设计稿",
+    "本地维护设计系统与设计 token，并校验代理产出的界面",
+    "无需云服务的点对点团队设计协作与 git 可控的设计文件备份"
+   ]
+  },
+  "sha": "52dce5a26d45",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b2fc9295efe": {
+  "identity": {
+   "one_liner": "自托管 Markdown 知识库与文件盘，内置全文搜索和 OpenAI 兼容代理",
+   "review": "Nimbo 是一个基于 Rust 与 SQLite 的自托管知识库和文件盘，文档以磁盘上的 .md 文件存储，支持 [[wikilinks]]、FTS5 全文搜索、OpenAI 兼容多提供商的代理问答与草稿式编辑，并附带 Android 备份客户端。项目处于早期但可用阶段：笔记与上传文件本身不做应用层加密，provider API 密钥静态加密，备份需停止服务后整卷复制。",
+   "highlights": [
+    "文档为磁盘上的纯 .md 文件，支持 wikilinks、反向链接、乐观并发控制，全文搜索基于 SQLite FTS5/BM25",
+    "代理层支持多个 OpenAI 兼容提供商（OpenAI、Ollama、LM Studio、vLLM、OpenRouter），可检索库内文档后流式回答，编辑以可审查草稿呈现，用户接受前不写入",
+    "文件模块提供文件夹、上传、预览、EXIF/PDF/Office 等元数据提取、视觉模型自动图片描述及可撤销的公开分享链接，另有单容器 Docker 部署和 Kotlin/Compose Android 备份客户端"
+   ],
+   "use_cases": [
+    "个人或小团队自托管笔记知识库，用 Obsidian 等任意编辑器直接读写同一 .md 目录",
+    "私有文件盘：上传图片、视频、PDF、Office 文档并按名称、提取文本和自动描述检索",
+    "手机端自动备份指定文件夹到自建服务器，附带图库浏览与只读 vault 查看"
+   ]
+  },
+  "sha": "4b2fc9295efe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c77c53d0cb5": {
+  "identity": {
+   "one_liner": "自托管多智能体协作平台，Go+Next.js 实现可配置 Bot 的群组协作与工具执行。",
+   "review": "superbot 是一个自托管的开源多智能体协作平台，使用 Go 后端与 Next.js 前端，以 PostgreSQL 作为业务库、任务队列和事件总线。用户可创建带人格、模型、工具策略和长期记忆的 Bot，通过圆桌、流水线、路由-工作者、群聊等房间协作，Bot 可在沙箱中执行 Shell/Python、操作浏览器或 XFCE 桌面。适合需要在自有服务器上运行多 Bot 协作的用户，AGPL-3.0 许可。",
+   "highlights": [
+    "支持圆桌、流水线、路由-工作者、群聊四种团队协作模式，Bot 间可 @-提及、私信与任务交接",
+    "每个 Bot 配备独立沙箱工作区，可选持久 Chromium 浏览器会话或 XFCE 云桌面，本地设备代理需逐命令用户批准并使用 Ed25519 签名",
+    "单一 Go 二进制提供 serve/worker/migrate 三个命令，Docker 代理仅开放沙箱生命周期端点，机密以 AES-256-GCM 加密存储"
+   ],
+   "use_cases": [
+    "在自有服务器上部署多 Bot 群组协作，让 Bot 相互讨论、审阅与分派任务",
+    "需要 Bot 执行浏览器操作、桌面环境任务或经审批的本地设备命令的长时间运行工作",
+    "接入多种 OpenAI 兼容模型或 Anthropic API，并对消息、工具调用与成本进行事件流审计的场景"
+   ]
+  },
+  "sha": "3c77c53d0cb5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c94b360b0fe": {
+  "identity": {
+   "one_liner": "基于 Flutter 与 SQLite 的离线优先个人笔记归档应用",
+   "review": "MindVault Archive 是一款离线优先的 Android 个人笔记应用，数据存于应用私有 SQLite 数据库，无需账户、无广告。支持 Markdown 编辑、wikilink 双链、FTS5 全文检索、任务管理、30 个版本快照及带校验的 ZIP 备份还原。尚未实现加密数据库、远程同步和提醒通知。从源码构建需 Flutter 环境，APK 由 GitHub Actions 产出。",
+   "highlights": [
+    "本地 SQLite 存储笔记与任务，支持分类、标签、wikilink/反链及 FTS5 分词前缀搜索",
+    "提供最多 30 个快照的版本历史，以及含 SHA-256 校验的 ZIP 备份与事务性导入校验",
+    "包含 Markdown 工具栏与预览、绘图画布 PNG 附件、可选六位数应用锁"
+   ],
+   "use_cases": [
+    "在无网络环境下记录和管理个人笔记、待办任务",
+    "需要本地备份、版本历史与数据导入导出的个人归档",
+    "通过 Flutter 源码自行构建或参与开发的场景"
+   ]
+  },
+  "sha": "4c94b360b0fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

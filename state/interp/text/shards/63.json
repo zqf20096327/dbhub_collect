@@ -3809,5 +3809,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3fccfecd59d3": {
+  "identity": {
+   "one_liner": "数据库逻辑备份脱敏工具，支持PostgreSQL/MySQL的匿名化与合成数据生成",
+   "review": "Greenmask 是一个用 Go 编写的开源工具，用于数据库逻辑备份、数据匿名化、合成数据生成与恢复，面向需要处理生产数据的 DBA 和开发团队。它以无状态方式运行，生成的备份与 pg_dump/pg_restore、mysqldump 格式兼容，支持确定性哈希脱敏、基于条件或动态参数的转换、数据库子集抽取（含循环与多态引用）、转换继承到分区表和外键引用，可存储到本地或 S3 兼容存储。README 中 MySQL 支持标注为 Beta。",
+   "highlights": [
+    "支持 PostgreSQL（生产就绪）与 MySQL（Beta）的逻辑备份、匿名化与恢复，产出与 pg_dump/pg_restore、mysqldump 兼容的备份",
+    "提供确定性脱敏（哈希保证同输入同输出）、动态参数转换（如 created_at < updated_at 的约束保持）、条件转换与分区表/外键的转换继承",
+    "支持数据库子集抽取（含循环与多态引用）和 S3 兼容存储（AWS S3、MinIO、GCS），以单二进制跨平台运行"
+   ],
+   "use_cases": [
+    "对 staging、分析和测试环境的 PII 数据进行匿名化与掩码处理",
+    "为开发者生成引用完整的生产数据库轻量子集",
+    "用 CMD transformer 和自定义转换从零生成合成测试数据填充空环境"
+   ]
+  },
+  "sha": "3fccfecd59d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fefa5a8ff12": {
+  "identity": {
+   "one_liner": "Rust 库，实现 PostgreSQL Wire Protocol，用于构建兼容 Postgres 协议的服务端与客户端。",
+   "review": "pgwire 是一个实现 PostgreSQL Wire Protocol 的 Rust 库，面向需要为自己的数据服务添加 Postgres 兼容访问层的开发者。服务端基于 Tokio 提供 TCP/TLS 后端，支持协议 3.0 与 3.2、多种认证方式（明文、MD5、SCRAM-SHA-256、OAuth）、简单与扩展查询、Copy 子协议等；服务端需实现 startup 和 query 处理器两个组件。流复制协议尚未实现；客户端 API 仍在开发中。采用 MIT/Apache 双许可。",
+   "highlights": [
+    "实现 PostgreSQL Wire Protocol 3.0 和 3.2（Postgres 18），包含 Simple/Extended Query、Copy（in/out/both）、Cancel、Notification 等消息",
+    "支持多种认证机制：无认证、明文密码、MD5、SCRAM-SHA-256(-PLUS)、SASL OAUTH，以及 SSL 请求与 Postgres 17 直接 SSL 协商",
+    "基于 Tokio 提供 TCP/TLS 后端服务器，支持 HAProxy PROXY protocol v1/v2，数据格式支持文本与二进制"
+   ],
+   "use_cases": [
+    "为自定义数据库或数据服务提供 Postgres 协议兼容访问层，使 psql 及各语言驱动可直接连接",
+    "构建 Postgres 代理等前端/中间件组件（客户端 API 目标用途）",
+    "作为查询引擎（如 sqlite、gluesql、datafusion）之上的协议封装层使用"
+   ]
+  },
+  "sha": "5fefa5a8ff12",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb8579d0879c": {
+  "identity": {
+   "one_liner": "按主题与级别组织的 500+ 道 Java 后端面试问答知识库",
+   "review": "该仓库收录 500 余道面向 Junior、Middle、Senior Java 后端开发者的面试题及答案，覆盖 Spring Boot、Hibernate/JPA、SQL、Kafka、Redis、Docker、Kubernetes、并发、JVM 内存等 21 个主题，每个主题约 16-30 题。内容提供英语、乌克兰语、俄语三种版本，并通过 GitHub Pages 提供浏览站点；答案采用分层结构，仓库按主题编排可作路线图或速查参考。",
+   "highlights": [
+    "包含 21 个主题共 500+ 道题，每题附结构化答案并按 Junior/Middle/Senior 层级区分深度",
+    "覆盖核心 Java、JVM 内部机制、Spring 生态、数据层、分布式与 Docker/Kubernetes 基础设施等后端主题",
+    "提供英语、乌克兰语、俄语三语版本及 GitHub Pages 主题浏览页"
+   ],
+   "use_cases": [
+    "准备 Junior、Middle 或 Senior 级 Java 后端面试的开发者按主题复习",
+    "工程师温习 Spring Boot、JPA、SQL、Kafka、并发或 JVM 内部机制",
+    "导师为团队成员构建结构化的面试准备路线"
+   ]
+  },
+  "sha": "cb8579d0879c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7651d6c86f47": {
+  "identity": {
+   "one_liner": "全栈面试复习题库网站，基于浏览器本地存储实现检索与掌握度追踪",
+   "review": "该项目将前后端知识整理为结构化题库，覆盖前端八股、后端八股、手写题、算法题与代码输出题五类内容，面向面试准备与碎片时间学习的开发者。项目不依赖后端服务，复习记录、收藏与掌握状态通过浏览器 localStorage 保存，采用原生 HTML/CSS/JavaScript 实现并部署在 Vercel。学习进度可导出为 JSON 备份或导入恢复；内容基于 MIT License 开源。",
+   "highlights": [
+    "题库覆盖前端八股、Node.js 后端八股、高频手写题、算法题与代码输出题五类",
+    "支持跨题库全局检索题目、知识点与代码内容，标记掌握度后按间隔安排复习",
+    "复习记录保存在浏览器 localStorage，学习进度支持 JSON 导出备份与导入恢复"
+   ],
+   "use_cases": [
+    "面试前按题库分类复习前端与后端知识点、手写题与算法题",
+    "利用间隔复习计划与掌握度追踪进行查漏补缺",
+    "导出 JSON 备份在本地保存学习进度记录"
+   ]
+  },
+  "sha": "7651d6c86f47",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4ef28708904d": {
+  "identity": {
+   "one_liner": "自托管的熟人小圈子聊天服务器，含文字/语音房间、屏幕共享与好友列表",
+   "review": "Linger 是一个自托管聊天应用，供一位朋友运行服务器、其余人安装客户端连接，提供文字房间、语音房间、私信、文件共享和好友列表。基于 Rust、Tauri 2 和 React 构建，数据存储为单个 SQLite 文件加上传文件夹，支持 Windows、Linux、Android 和 iPhone。当前版本 0.5.6 处于朋友间测试阶段，语音跨网络等场景仍待验证；非联邦制，尚未端到端加密，服务器运行者可读取其上内容。",
+   "highlights": [
+    "服务器为单一二进制文件加一个 SQLite 数据库和上传文件夹，可备份、迁移或直接导出；零遥测，无任何分析或崩溃上报",
+    "支持语音房间（静音、按键说话、每人音量、服务器中转最多 60 人同时通话）及 Windows/Linux 端 30 或 60 帧屏幕共享",
+    "上传上限 500 MB 并自动剥离照片和视频中的位置等 EXIF 元数据；任何人可完整导出公开房间和自己的私信并在浏览器中打开"
+   ],
+   "use_cases": [
+    "一小群朋友由其中一人运行服务器，用于日常文字和语音聊天、文件共享与屏幕共享",
+    "对数据存储位置有要求、希望自行备份或迁移聊天数据的个人托管场景",
+    "不想使用商业聊天平台账号体系的熟人小组协作与社交"
+   ]
+  },
+  "sha": "4ef28708904d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "415993bdaeab": {
+  "identity": {
+   "one_liner": "基于 Symfony/Doctrine 的自托管 PHP 网络相册",
+   "review": "Phyxo 是一个自托管的网络相册程序，用户可上传图片并以相册和标签组织，通过用户/组权限控制访问。构建于 Symfony 与 Doctrine 之上，支持 MySQL/MariaDB、PostgreSQL 或 SQLite，需 PHP 8.4 及 GD/Imagick/Gmagick 扩展，通过浏览器安装器或命令行完成安装。提供主题与插件机制及 REST API，提供英法文翻译。",
+   "highlights": [
+    "支持相册/子相册、标签、按拍摄或发布日期的日历视图、搜索，以及评论、评分、收藏和 RSS",
+    "私有相册与隐私级别可按用户和组设置权限；缩略图与多种尺寸的缩放图按需生成",
+    "提供主题与插件机制（默认主题 treflez 为主题编写参考）、REST API（/api）及批管理器"
+   ],
+   "use_cases": [
+    "自托管个人或团队图片库，需要按用户/组控制照片可见性",
+    "需要通过 REST API 访问相册数据的集成场景",
+    "需要通过主题和插件扩展界面与功能的相册站点"
+   ]
+  },
+  "sha": "415993bdaeab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "166d4db2def6": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的 Python GraphQL 框架，以 PostgreSQL JSONB 加 Rust 转换管线提供类型化 API",
+   "review": "FraiseQL v1 是面向 PostgreSQL 的 Python GraphQL 框架：用装饰器声明类型和操作，读取走 v_*/tv_* 视图，写入走 fn_* 函数（CQRS），热路径由 Rust 管线将 JSONB 转为 HTTP 响应，无构建步骤和代码生成。需 Python 3.13/3.14 与 PostgreSQL 13+，仅支持 PostgreSQL，安装时需 pip install \"fraiseql<2\"（PyPI 裸名现指向 v2）。适合已使用 PostgreSQL、愿意手写视图与函数的团队。",
+   "highlights": [
+    "视图在单条查询中组装完整响应形状，README 称此避免 N+1 问题，且热路径无 Python 序列化；安全模型以视图为契约，未列入 JSONB 的列不会泄露",
+    "提供 50+ 校验标量类型、含 AND/OR/NOT 的高级过滤、pgvector 向量搜索（RAG 场景）、GraphQL Cascade 变更失效通知",
+    "缓存、错误追踪、OpenTelemetry 追踪存于同一 PostgreSQL，小规模部署无需 Redis/Sentry/APM；README 明确提示部分安全控制（如查询深度、复杂度）仅配置未强制"
+   ],
+   "use_cases": [
+    "已投入 PostgreSQL 的 Python 代码库，需数据库优先的 GraphQL API 与快速迭代",
+    "需要多租户隔离或依赖 LLM 生成 SQL/Python 代码的团队",
+    "基于 pgvector 的语义搜索与 RAG 应用"
+   ]
+  },
+  "sha": "166d4db2def6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ccfb0a764e2": {
+  "identity": {
+   "one_liner": "自托管浏览器端 Markdown 笔记应用，含可缩放知识图谱，兼容 Obsidian 文件",
+   "review": "nexlore 是一个基于 Python/FastAPI 的自托管笔记应用，将笔记以 Markdown 文件形式存放在用户指定文件夹中，通过文件监视器同步外部改动（每五分钟全量扫描）。它面向个人或小型团队，提供 Milkdown 可视化编辑器、Obsidian 风格的 wiki 链接与嵌入语法、空间图谱、Canvas 画布、任务汇总及权限管理。未被编辑的文件内容按字节保留，冲突生成副本而不静默覆盖。",
+   "highlights": [
+    "以本地 Markdown 文件为数据源，通过文件监视器检测 Obsidian、VS Code、Syncthing 等外部工具的改动，冲突时生成副本而不覆盖原文",
+    "支持 Obsidian 写法：wiki 链接、嵌入、callout、标签、front matter、Tasks 插件格式任务，重命名或移动笔记时自动重写相关链接",
+    "提供可缩放的空间图谱（按文件夹、标签或主题分组）、JSON Canvas 画布、PDF 内嵌阅读器、Typst 服务端打印导出以及多因素登录与 OpenID Connect 接入"
+   ],
+   "use_cases": [
+    "已有 Obsidian 仓库，希望在浏览器或手机上读写同一文件夹的场景",
+    "小团队共享笔记库，需要按空间分配读写权限并通过链接跨空间引用",
+    "homelab 环境中以 Docker 自托管、配合 Immich、nexnotes 等服务使用"
+   ]
+  },
+  "sha": "3ccfb0a764e2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27182dcad8c5": {
+  "identity": {
+   "one_liner": "开源短链接服务，以单 Docker 容器加 Postgres 提供自托管部署",
+   "review": "Slype 是一个开源短链接服务，采用 Bun、Hono、React、TypeScript 构建，数据存储于 Postgres。部署方式为一个 Docker 容器加 Postgres，启动后自动执行数据库迁移并在 6771 端口提供控制台。功能覆盖自定义域名、点击统计、工作区与团队、REST API 及 MCP server。采用 AGPL-3.0 许可证，修改版若以网络服务运行需开放源码。",
+   "highlights": [
+    "自定义域名通过 TXT 记录验证所有权，由 Caddy 在首次请求时签发证书；重定向使用 302，修改目标立即生效，归档链接停止跳转，屏蔽链接返回 410",
+    "按国家、设备、浏览器和来源统计点击量并排除机器人，不存储原始 IP 地址，查询国家后即丢弃 IP",
+    "提供工作区多角色（owner/admin/member）、REST API 管理链接/标签/域名/统计数据，以及供代理查询链接与对比统计的 MCP server"
+   ],
+   "use_cases": [
+    "在自己的服务器上自托管短链接服务，配合 deploy/ 目录中的 Caddy Compose 文件为控制台和自定义域名获取 TLS 证书",
+    "需要按工作区隔离链接、并通过邀请链接（无需邮件服务商）组建团队协作管理链接的场景",
+    "通过 REST API 或 MCP server 将链接管理与点击统计接入自动化流程或 AI 代理"
+   ]
+  },
+  "sha": "27182dcad8c5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "176723e859b6": {
+  "identity": {
+   "one_liner": "被动式 Burp Suite 扩展，从已捕获的 HTTP 流量重建渗透测试活动并存入本地 SQLite。",
+   "review": "burp-activity 是一个 Java 编写的 Burp Suite 扩展，基于 Montoya API，通过被动监听 Proxy、Repeater、Intruder、Scanner 等工具的流量，将测试者的操作活动（而非漏洞）分类重建为可查询记录，存于用户主目录下的本地 SQLite 数据库。它不向目标发送额外请求、不联网。分类基于内置规则与移植的 OWASP CRS 4.31.0 PL1 正则，每条结果带置信度和来源标记。构建需 JDK 17+ 与 Maven 3.8+，适合需要事后审计或汇报测试过程的渗透测试人员。",
+   "highlights": [
+    "被动采集 Proxy/Repeater/Intruder/Scanner 等流量，约 2 秒内完成存储与分类，重启后通过唯一索引去重",
+    "内置规则覆盖 SQLi、IDOR、XSS、SSRF、RCE 等 12 个类别，并移植 OWASP CRS 4.31.0 PL1 规则（可在设置中整体关闭或切换为仅 CRS 模式）",
+    "提供 Dashboard、Activity Explorer、Timeline、Daily Summary 等界面，支持 Markdown/CSV/JSON 导出、多项目隔离与全局 Scope 过滤"
+   ],
+   "use_cases": [
+    "回溯查询特定日期或时间段内执行过的测试活动、探测次数及涉及的端点与参数",
+    "编写渗透测试日报或过程报告（Daily Summary 支持按范围生成带 KPI 的报告并导出）",
+    "在不向目标发送任何额外流量的前提下，对 Burp 历史流量做本地化的活动归类与证据留存"
+   ]
+  },
+  "sha": "176723e859b6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ffc54509135a": {
+  "identity": {
+   "one_liner": "开源金融 AI 代理，内置支出规则与支付安全检查。",
+   "review": "RicoAgent 是一个面向初创团队、学生与个人的金融 AI 代理，用于管理支出、账单与支付。默认以 SQLite 和内置模拟器在本地运行，无需付费 API 密钥；聊天可配置 Gemini、DeepSeek 或本地回退。支付设有预算上限、涨价挂起、重复扣款保护与 confirmToken 两步确认。v1 桌面版等规划中的功能尚未完成。",
+   "highlights": [
+    "提供预算上限、超 20% 涨价挂起、重复扣款保护及 confirmToken 两步支付确认",
+    "默认以 SQLite 与内置模拟器本地运行，可选配置 Gemini、DeepSeek、PayPal Sandbox 或 PostgreSQL",
+    "包含发票 OCR、试用/续费监视、信用与折扣匹配器，以及 skills/ 下的 SKILL.md 模块化剧本"
+   ],
+   "use_cases": [
+    "初创团队跟踪 SaaS 续费与涨价、检查发票并查找初创信用计划",
+    "学生查找折扣与免费工具、监控免费试用并控制预算",
+    "个人设置支出上限、整理账单收据并在付款前进行人工审批"
+   ]
+  },
+  "sha": "ffc54509135a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3fcd881678b2": {
+  "identity": {
+   "one_liner": "以SECS/GEM设备链路与MariaDB MES驱动的工厂流水线模拟游戏",
+   "review": "一个模拟小工厂生产西洋跳棋棋盘套装的车间模拟，带 roguelike 式升级卡牌与排行榜。前端为 React + three.js，浏览器版含确定性工厂模拟与 MES 仪表盘；完整版通过 Docker 部署 Node 后端、带故障转移的 4 节点 MariaDB 集群，以及按 SECS-II/HSMS/GEM 标准实现的 headless 产线。适合对半导体制造流程感兴趣的玩家与开发者。",
+   "highlights": [
+    "从标准实现 SECS-II / HSMS / GEM 协议，headless 产线经 HSMS 上报数据",
+    "MES 基于 MariaDB，包含迁移、4 节点集群与故障转移控制器、备份及四种存储引擎",
+    "MES 仪表盘提供产线良率、Pareto 缺陷分析、I-MR 控制图及 100+ 图表"
+   ],
+   "use_cases": [
+    "在浏览器或手机上体验工厂模拟与产线搭建玩法",
+    "作为 SECS/GEM (HSMS) 协议与 MES 数据流的演示环境",
+    "阅读源码学习 React/three.js 前端、MariaDB 集群与 Docker 部署结构"
+   ]
+  },
+  "sha": "3fcd881678b2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6cb6b47c502b": {
+  "identity": {
+   "one_liner": "面向 Nimbus 销售的轻量级 CRM 服务，基于 Laravel/MySQL，Docker 部署",
+   "review": "这是一个为 Nimbus 销售团队构建的轻量级 CRM 服务（PHP/Laravel + MySQL）。除常规 CRM 功能外，README 还描述了审计数据接入机制：自动化审计报告通过 config/audit.yaml 提交，服务按任务字符串和扫描器版本分组，两者缺一则报告被丢弃。快速启动仅需复制 .env 并运行 docker compose。采用 MIT 许可证。",
+   "highlights": [
+    "支持通过 docker compose 一键部署，配置从 .env 读取",
+    "提供审计报告接入服务，按任务字符串与扫描器构建版本对报告分组，字段不全的报告会被丢弃",
+    "包含数据库迁移、单元测试与部署文档目录结构"
+   ],
+   "use_cases": [
+    "Nimbus 销售团队的客户关系管理",
+    "自动化审计扫描结果的汇总与归组",
+    "需要快速以 Docker 方式部署的内部业务服务"
+   ]
+  },
+  "sha": "6cb6b47c502b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e69667ee85af": {
+  "identity": {
+   "one_liner": "面向自由职业者和小型机构的开源工时跟踪、预付小时与开票系统",
+   "review": "TimeWren 是一个 AGPL v3 许可的自托管工时跟踪与开票平台，面向自由职业者和小型机构，提供实时计时器、按客户/项目的预付小时包自动扣减与余额提醒，以及 PDF、Peppol/OIOUBL 电子发票和 Billy、Dinero、e-conomic 同步。支持 Docker Compose、Coolify、Railway、Render、Helm 等安装路径，本地开发需 Node.js 26+ 和 PostgreSQL。",
+   "highlights": [
+    "支持实时计时器、手动录入、日历视图、CSV 导入与预付小时包自动扣减及低余额提醒",
+    "发票可输出为 PDF、Peppol BIS 3 与 OIOUBL 2.1 电子发票 XML，并同步至 Billy、Dinero、e-conomic",
+    "内置 MCP 服务器与 REST API，支持 OAuth 授权的 AI 时间记录与查询；提供客户端门户和组织角色管理"
+   ],
+   "use_cases": [
+    "自由职业者记录工时并从预付小时包扣减、生成发票",
+    "小型机构进行团队工时审批、客户门户展示和会计系统对接",
+    "需要自托管并可从 TimeLog CSV 导入历史工时的团队"
+   ]
+  },
+  "sha": "e69667ee85af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8768bb17dd60": {
+  "identity": {
+   "one_liner": "面向高校的活动管理 Web 应用，基于 Flask 与 TiDB 实现发布与一键报名",
+   "review": "EventEase 是一个面向高校的活动管理平台，用 Flask 编写，数据存于 TiDB Cloud（MySQL 兼容），前端使用 Jinja2 模板和 Bootstrap 5。组织者可创建、编辑、删除活动并查看报名名单；学生按所属院校筛选活动并一键报名，注册时需填写院校名称。内置基于角色的访问控制，密码以哈希形式存储。可通过 python app.py 在本地运行，也提供 Render 部署。",
+   "highlights": [
+    "支持组织者与学生两种角色，页面按角色保护访问，密码以哈希存储",
+    "学生仪表盘默认展示本校活动，可切换为全部院校，并支持按标题或类别搜索",
+    "报名环节包含名额上限检查和过期活动检查，数据库含 users、events、registrations、attendance、feedback 五张表"
+   ],
+   "use_cases": [
+    "高校社团或组织者统一发布节日庆典、工作坊、黑客松、讲座、竞赛等活动信息",
+    "学生按院校筛选并一键报名或取消报名，在“我的报名”页管理已参加的活动",
+    "组织者查看各活动报名人数与完整参与者名单"
+   ]
+  },
+  "sha": "8768bb17dd60",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

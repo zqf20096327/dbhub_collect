@@ -3679,5 +3679,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "161bdadae774": {
+  "identity": {
+   "one_liner": "本地优先、确认后生效、可审计的 AI Agent 长期记忆引擎",
+   "review": "Cosmic Phantom 是一个面向单人使用、基于 Node.js 与 SQLite 的 Agent 长期记忆引擎。它将候选记忆与活跃记忆物理分离，用户确认后记忆才进入检索与注入；原始事件存入 events.db 仅追加，可回放审计。热路径检索不调用在线 LLM，默认使用词法检索，向量层为可选增强。通过 MCP 提供 18 个工具，也支持宿主适配层、钩子、适配器和 CLI 接入。需注意权威树重铸目前需手动执行，且它不是多租户权限系统。",
+   "highlights": [
+    "确认门机制：候选与活跃记忆物理分离，未确认内容不进检索与注入，拒绝操作也保留审计记录",
+    "热路径零 LLM：检索与注入仅用确定性词法检索，可选向量层缺失时显式降级",
+    "可审计数据分层：events.db 只追加原始事件与审计墓碑，AUTHORITY.md 权威树由确定性脚本从已确认记忆重铸"
+   ],
+   "use_cases": [
+    "跨会话保存目标、下一步与阻塞状态，新会话开工时自动注入接力信息",
+    "对 Agent 记忆进行纠错，旧版本标记为被取代并验证不再作为有效结果出现",
+    "需要追溯答案来源的场景：结果可回链至记忆卡、工作日志与原始事件"
+   ]
+  },
+  "sha": "161bdadae774",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f208a1873ceb": {
+  "identity": {
+   "one_liner": "基于可插拔存储的 Scala 计算型模块化数据库",
+   "review": "LightDB 是用 Scala 编写的数据库库，通过统一接口支持多种可插拔存储后端，包括内嵌式（RocksDB、LMDB、Lucene、SQLite 等）与服务器式（PostgreSQL、MongoDB、OpenSearch 等）。它提供事务、索引、聚合、流式查询、备份恢复及分块文件存储，适用于需要在 JVM 项目中切换存储引擎的场景。依赖 SBT 引入，全文搜索后端（Lucene/Tantivy）可实现一行替换；Tantivy 后端需 JDK 22+ 以使用 FFM API。",
+   "highlights": [
+    "支持 19 种存储后端，分为内嵌式与服务器式两类，通过统一 Collection 契约访问",
+    "提供跨后端的过滤、聚合（min/max/avg/sum）、分组、distinct 及图遍历 DSL（bfs/dfs/最短路径）",
+    "内置备份/恢复（zip 归档）与基于前缀扫描的分块文件存储（需 RocksDB、LMDB 或 MapDB）"
+   ],
+   "use_cases": [
+    "Scala/SBT 项目中需要以同一套 API 接入不同存储引擎的应用开发",
+    "需要全文搜索或向量 KNN 的检索场景（可选 Lucene、Tantivy 或 Qdrant/OpenSearch 后端）",
+    "在 RocksDB/LMDB/MapDB 等前缀扫描型存储上实现分块文件存储与图遍历"
+   ]
+  },
+  "sha": "f208a1873ceb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fed60604173e": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的电商订单迟送风险批量预测系统",
+   "review": "该系统读取 PostgreSQL 中的 Olist 订单数据，用 scikit-learn Pipeline 预测订单晚于预计送达日期的概率，并将结果按 (order_id, model_version) 写回数据库。适用于学习批量机器学习工作流的开发者。注意：记录的 v1 模型在 0.50 阈值下召回率为 0，且特征含非购买时点可得的字段，部署前需重新训练评估。",
+   "highlights": [
+    "预测、拒绝记录与运行状态写入共享同一事务，防止部分结果残留",
+    "提供基于购买时间窗口的幂等批处理，--next 可配合 cron 或 Windows 计划任务调度",
+    "逐行校验失败的记录连同原因写入 rejected_records，未见的类别由 Pipeline 处理"
+   ],
+   "use_cases": [
+    "按周批量对订单进行迟送概率评分并持久化结果",
+    "作为时间切分验证、数据泄漏防范与幂等重跑的 MLOps 学习示例",
+    "通过 cron/任务计划程序定时处理连续数据窗口"
+   ]
+  },
+  "sha": "fed60604173e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "629c1d986e3d": {
+  "identity": {
+   "one_liner": "自带细粒度权限的AI问数产品，兼作MCP数据库安全网关",
+   "review": "AgentSQL（智盾）用Go编写，Apache-2.0协议发布，提供两种使用方式：自有工作台的AI问数（提问、生成SQL、图表与个人BI大屏），以及独立部署的MCP Server安全网关供外部AI Agent查询。查询按当前权限执行，支持表、行、列权限控制、数据脱敏、越权阻断和持久审计。要求Linux amd64/arm64、glibc≥2.28及systemd，也提供Docker多架构镜像；问数组件需配置本地文本模型和数据源绑定。",
+   "highlights": [
+    "提供表、行、列三级权限控制，执行前检查SQL与对象权限，拒绝越权查询并按策略脱敏返回字段",
+    "支持独立MCP Server部署，外部AI客户端与员工问数分用身份授权、共用受控执行与持久审计，审计证据可验签导出",
+    "提供Agent权限中心，支持临时查询密钥的申请、审批、撤销及双人审批与限时授权"
+   ],
+   "use_cases": [
+    "团队通过自有工作台用自然语言查询PostgreSQL/MySQL数据并生成图表、仪表板",
+    "为外部AI Agent提供受权限约束的数据库查询MCP网关，配套脱敏与审计",
+    "需要离职撤权、临时授权、审计归档等身份生命周期管理的企业数据访问场景"
+   ]
+  },
+  "sha": "629c1d986e3d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6f514e2dd90": {
+  "identity": {
+   "one_liner": "自托管单容器团队协作服务，用结构化上下文卡片在工程师与 AI 代理间流转任务。",
+   "review": "Podpost 是一个 MIT 协议的开源自托管协作服务（v0.5.0），以单容器 Node.js 24 + SQLite + SSE 进程运行，无需外部数据库。它将工程上下文组织为类型化上下文卡片（Info/Todo、Markdown 正文、最多 4 个共 30MB 附件），在团队成员与 Orca Bot、Claude Code、Codex、T3 Code 等代理间传递，内置 12 个 MCP 工具，支持可选的 Hindsight 知识库，数据保留在局域网/VPC 内，通过一次性邀请码加入。",
+   "highlights": [
+    "单容器部署：Node.js 24 + SQLite + SSE 零依赖进程，提供 Docker Compose 与裸机两种启动方式，含 /api/health 健康检查与一次性邀请码生成",
+    "结构化上下文卡片：Info/Todo 分类、Markdown 正文、标签、最多 4 个共 30MB 原始附件，支持个人 Handled 与群组 Closed 双轨状态",
+    "内置无依赖的 12 工具 MCP 运行时（含 MCP Apps ui:// 嵌入面板），提供 Orca、Claude Code、Codex、T3 Code 四端插件及独立 4 标签面板"
+   ],
+   "use_cases": [
+    "希望在局域网/VPC 内自托管团队协作，让日志、文件与决策不离开自有网络的 AI 工程团队",
+    "在 Orca、Claude Code、Codex、T3 Code 之间零复制交接上下文卡片并自动回传代理结果",
+    "通过 @Bot 让队友跨机器请求调查、评审或状态查询，并用可选 Hindsight 沉淀长期团队记忆"
+   ]
+  },
+  "sha": "b6f514e2dd90",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb235005556b": {
+  "identity": {
+   "one_liner": "1Panel 官方容器镜像仓库，构建发布 AI 代理、运行时、推理与数据库主从镜像",
+   "review": "该仓库构建并发布供 1Panel 使用的容器镜像，分四类：AI 代理、语言运行时、模型推理与数据库主从复制。数据库镜像覆盖 MySQL、PostgreSQL、Redis 的主从复刻版本，配套 checks/ 目录提供九个校验脚本用于 CI 验证。针对 PHP EOL 分支提供源码回移维护镜像。需 1Panel v2.6 及以上配套使用，迁移与故障切换需另行流程。",
+   "highlights": [
+    "提供四类镜像：AI 代理、语言运行时、模型推理与数据库主从复制",
+    "数据库镜像支持 amd64 与 arm64 双架构，提供完整版本标签与系列别名",
+    "checks/ 目录包含九个脚本，覆盖源码检查与容器行为验证"
+   ],
+   "use_cases": [
+    "通过 1Panel v2.6 应用商店部署 MySQL/PostgreSQL/Redis 主从复制集群",
+    "在 NVIDIA GB10 等 GPU 环境运行 vLLM、ComfyUI 模型推理",
+    "构建维护 PHP 5.6–8.5 等含 EOL 分支的多版本运行时环境"
+   ]
+  },
+  "sha": "cb235005556b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50e5228e8129": {
+  "identity": {
+   "one_liner": "自托管的 Claude Code AI 开发代理：聊天任务经规格批准后生成草稿 PR 并跟进 CI。",
+   "review": "Jarvis 是一个运行在用户自有 Claude Code 订阅上的自托管开发代理，通过驱动官方 claude CLI 完成「任务→规格批准→代码→检查→草稿 PR→CI/评审跟进」流程。状态由 Node 引擎存于 Postgres，模型只能通过 MCP 工具改变状态，检查未通过不会开 PR，且不会执行合并。适用于想在自有机器上运行任务型编码代理的开发者。",
+   "highlights": [
+    "提供规格驱动流程：生成 context.md、spec.md、plan.md 等可读工件，每个构建任务在代码前等待 Approve 或 Request changes",
+    "由引擎（Node 22 + Fastify + Postgres）而非模型运行检查、推送分支并开启草稿 PR，检查未通过则不开 PR；CI 与评审跟进由 GitHub watcher 执行",
+    "支持 Playwright 浏览器 UI 检查、Notion/Google Docs 只读上下文、可配置的回合/金额/token/修复轮次硬限制，以及记录每次运行的 token 与名义成本"
+   ],
+   "use_cases": [
+    "在 web 聊天中下达功能开发任务，获得经过测试和评审轮次的草稿 PR，并自动跟进 CI 与评审意见",
+    "对任意打开的 PR 进行浏览器 UI 检查，生成带截图的页面走查结论",
+    "对仓库执行只读调研任务（如认证流程安全审计），输出带来源的报告"
+   ]
+  },
+  "sha": "50e5228e8129",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "167bed63b118": {
+  "identity": {
+   "one_liner": "原生 PHP + MySQL 编写的电子商务网站教学项目",
+   "review": "该项目使用原生 PHP、MySQL、HTML 和 CSS 实现一个电子商务网站，不依赖 PHP 框架，提供用户注册登录、商品浏览、购物车、订单处理、后台管理与商品管理等功能。数据库访问由旧版 MySQL 代码更新为 MySQLi。作者将其定位为学习参考项目，自述并非面向生产环境的现代电商平台，适合学习 PHP Web 开发的学生阅读源码。",
+   "highlights": [
+    "提供用户注册登录、商品列表浏览、购物车与订单提交管理等电商功能",
+    "包含后台管理面板与商品管理功能，通过 MySQLi 连接 MySQL 数据库",
+    "使用原生 PHP 实现，不依赖 PHP 框架，旧版 MySQL 访问代码已更新为 MySQLi"
+   ],
+   "use_cases": [
+    "学习 PHP 连接 MySQL 数据库与实现用户认证的方式",
+    "了解传统 PHP 电商应用中购物车与订单处理的实现结构",
+    "作为 PHP Web 开发课程或自学时的参考源码项目"
+   ]
+  },
+  "sha": "167bed63b118",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c85940be0266": {
+  "identity": {
+   "one_liner": "本地常驻个人 AI Agent，控制面调度短生命周期 Worker 执行任务",
+   "review": "Heron 是运行在本机的常驻个人 AI Agent，提供对话、监控/定时任务、收件箱、日报周报与本地记忆存储。使用 TypeScript 编写，基于 Electron 桌面端，服务默认监听 127.0.0.1:8787，数据与密钥保存在本地 workspace 目录。要求 Node.js ≥ 24，内置 node:sqlite 无需另装数据库，通过 npm install 与 npm run desktop 即可运行。",
+   "highlights": [
+    "提供 60 个插件、230 个工具，覆盖邮件、IM、研发运维、行情、招聘等信息源",
+    "包含 34 个工作台场景与文档/表格/演示三大在线办公应用，以 107 个 Agent 工具暴露",
+    "实现 4 层 Memory RSI 记忆结构、任务预算控制、租约恢复与全链路来源溯源"
+   ],
+   "use_cases": [
+    "在本机运行监控与定时任务，生成日报周报并保留来源回溯",
+    "以本地优先方式管理邮箱、IM、Notion、GitHub 等多信息源",
+    "在离线演示模式（DEMO_MODE=1）下零成本体验 Agent 功能"
+   ]
+  },
+  "sha": "c85940be0266",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b40f35fdfc6": {
+  "identity": {
+   "one_liner": "离线优先的课堂幻灯片库与端上RAG学习助手，Flutter构建",
+   "review": "Class Snap 是用 Flutter 编写的移动端应用，用于拍摄课堂幻灯片并组织为按学科分类的本地资料库。它通过 ML Kit 对图片做 OCR 索引到 SQLite（FTS5，无 FTS5 时回退 LIKE），实现离线检索；内置基于 BM25 的本地 RAG 引擎并带无答案判定门控，可选接入用户自备的 Gemini、Groq 或本地 Ollama API Key。支持语音笔记（限5分钟）、笔记导出 PDF、流式 ZIP 备份/恢复，数据全部保存在设备本地，通过 GitHub Releases 分发 APK 和 IPA。",
+   "highlights": [
+    "支持 ML Kit OCR 索引，SQLite FTS5 搜索及 LIKE 回退，全离线运行",
+    "内置 BM25 本地 RAG 引擎，提供引用出处与 No-Answer 门控，可选 BYOK（Gemini/Groq/Ollama）",
+    "支持幻灯片拍照/批量导入、5分钟语音笔记、笔记导出 PDF、流式 ZIP 备份与替换/合并恢复"
+   ],
+   "use_cases": [
+    "将课堂幻灯片拍照存档并按学科文件夹管理，配合考试倒计时复习",
+    "在无网络环境下检索幻灯片 OCR 文本并做闪卡式主动回忆复习",
+    "基于个人笔记与 PDF 讲义进行带引用的本地问答，或用自备 API Key 合成答案"
+   ]
+  },
+  "sha": "7b40f35fdfc6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b9b4d26cecb": {
+  "identity": {
+   "one_liner": "自托管的社交聆听工具，基于 SocQ API 聚合多平台品牌提及。",
+   "review": "这是一个可自行部署的社交聆听应用，用于在 Reddit、X、YouTube、TikTok、新闻和网页等来源中追踪品牌、竞品和话题提及。数据存于本地 SQLite 文件，采用 MIT 许可。内容采集按结果计费，依赖 SocQ API Key；内置定时任务、突发提醒和月度预算控制，达到预算上限会暂停项目。",
+   "highlights": [
+    "支持从 Reddit、X、YouTube、TikTok、News、Web 等多个来源采集提及，统一收纳到带搜索与过滤的单收件箱",
+    "内置调度器按 6/12 小时、每日或每周运行，按 URL 去重，并提供突发量提醒（Slack、Discord、Webhook、邮件）",
+    "每个项目可设月度积分预算，超额、401 或 402 时自动暂停；支持导出 CSV/JSON 及 JSON API 访问"
+   ],
+   "use_cases": [
+    "需要自行部署并保留数据在本地的小型品牌或团队监控线上提及",
+    "追踪竞品声量份额与话题讨论来源",
+    "需要突发量告警和成本预算控制的社交媒体监听任务"
+   ]
+  },
+  "sha": "6b9b4d26cecb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53a8d22cc517": {
+  "identity": {
+   "one_liner": "KLEF Y23 批次选课规划门户，提供学生选课与教师偏好收集",
+   "review": "这是面向 KLEF 大学 Y23 批次 CSE-2 班的选课规划门户，学生在正式 ERP 注册前查看分课、选择选修课并排序任课教师偏好，管理员可查看所有选择并管理学生、课程与教师分配。门户本身不执行真实注册；技术栈为 Next.js 16/React 19、MongoDB Atlas、scrypt 哈希登录，需 Node.js 20.9+ 和 MongoDB 环境变量后本地运行。",
+   "highlights": [
+    "学生可查看课程桶、选择选修课并按顺序提交教师偏好，支持自动保存、多标签页冲突防护与 Finalize/Reopen 流程",
+    "资格引擎依据 optionSheetRules.json 与集群（S1–S50/S51–S100）计算学生可选桶、课程与适用教师分配",
+    "支持 jsPDF/PNG 导出、Aadhaar/APAAR 末四位脱敏显示，附 29 个 API 与引擎测试及完整文档目录"
+   ],
+   "use_cases": [
+    "高校院系在正式 ERP 注册前收集学生选课意向与教师偏好",
+    "管理员集中查看、导入导出学生选择与教师分配数据",
+    "需要按专业/集群/就业状态差异化课程规则的院系选课管理"
+   ]
+  },
+  "sha": "53a8d22cc517",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03d88cf46c9c": {
+  "identity": {
+   "one_liner": "AI 卡片笔记桌面应用：笔记拆成问答卡片，按间隔重复算法安排复习",
+   "review": "Cardbox 是基于 Electron + React + Fastify + SQLite 的桌面笔记应用，用 DeepSeek API 把粘贴或导入的笔记（支持 txt/md/docx/pdf，单文件≤10MB）拆成问答卡片，并以 again/hard/good/easy 四档评分驱动间隔重复复习。数据存于本机 SQLite 单文件，含 FTS5 全文索引；API Key 与复习记录也存本地，换机需迁移数据库。MIT 许可，处于长期维护阶段。",
+   "highlights": [
+    "通过 DeepSeek API 将笔记文本拆成问答卡片，支持设置分析要求与思考程度，长文可先提炼要点再拆卡",
+    "基于间隔重复算法的复习系统，四档打分并按记忆曲线计算下次复习时间，复习中心提供今日待复习、已复习与近 7 天活跃度统计",
+    "本地优先存储：SQLite 单文件保存笔记、卡片、复习记录与 API Key，含 FTS5 全文索引，中文搜索两字词自动回退 LIKE 匹配"
+   ],
+   "use_cases": [
+    "把读书笔记或长文档（PDF/Markdown/Word）转成问答卡片进行间隔重复记忆复习",
+    "在本地管理知识卡片、待办事项与重要事项，支持分类、批量操作与全文搜索",
+    "需要在桌面端离线保存笔记数据、自定义存储位置的应用用户"
+   ]
+  },
+  "sha": "03d88cf46c9c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b21d0455dcfa": {
+  "identity": {
+   "one_liner": "达梦数据库(DM8)操作技能集合，含安装部署文档与Python工具脚本。",
+   "review": "该项目为达梦数据库 DM8 提供一套技能文档与脚本，覆盖 Linux/Windows 安装、Docker/Compose/Kubernetes 部署、运维监控与备份恢复内容，并附带连接测试、执行 SQL、查看表结构等 Python 脚本。面向需要操作 DM8 的开发与运维人员，安装依赖后即可运行；官方镜像、驱动直链与脚本已在 Ubuntu 24.04 实机验证。",
+   "highlights": [
+    "提供物理机、Docker、Compose、Kubernetes 及移动端访问的安装部署文档",
+    "包含连接、查表、表结构、执行 SQL、库信息五个 Python 脚本，以及自动拷出 JDBC 驱动的脚本",
+    "README 记录 Ubuntu 24.04 实机验证结果，并列明已更正的旧版不可用写法"
+   ],
+   "use_cases": [
+    "首次部署达梦 DM8 时按文档完成安装、实例初始化与服务化配置",
+    "日常通过脚本对 DM8 实例进行连接测试、SQL 执行与表结构查看",
+    "需要 Docker/K8s 环境下的容器化部署、监控与备份恢复操作指引"
+   ]
+  },
+  "sha": "b21d0455dcfa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "799e038017c8": {
+  "identity": {
+   "one_liner": "面向 Windows 的家务与待办事项规划应用，提供用户级安装与后台更新。",
+   "review": "Tidbit 是一款用于管理家务和待办事项的规划应用，README 主要说明其 Windows 安装器的获取与使用方式。安装采用仅当前用户级安装，无需管理员权限；安装包尚未代码签名，可能触发系统安全提示。应用内置后台更新检查机制，用户可切换参与 beta 测试版本。适合需要在 Windows 上安装使用的个人用户。",
+   "highlights": [
+    "提供 Windows 用户级安装包（无需管理员权限）",
+    "内置后台更新检查，可在退出时自动安装更新",
+    "支持在设置中开启 beta 测试版本，且不会降级回稳定版"
+   ],
+   "use_cases": [
+    "需要在本机管理家务与待办清单的 Windows 个人用户",
+    "希望应用静默自动更新、无需手动下载升级的场合",
+    "愿意提前试用 beta 功能、可接受粗糙体验的用户"
+   ]
+  },
+  "sha": "799e038017c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

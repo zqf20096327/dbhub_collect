@@ -3439,5 +3439,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a80830f7aeec": {
+  "identity": {
+   "one_liner": "面向表格数据的 Unix 终端分页器，用于浏览 psql 等客户端查询结果与 CSV/TSV 文件。",
+   "review": "pspg 是一个基于 ncurses 的终端分页器，用于浏览表格化数据，可作为 psql 的分页器使用，也支持 mysql、sqlite、pgcli、monetdb、Trino、usql、sqlcl、nushell 等客户端的输出，并可查看 CSV/TSV 文件。通过环境变量 PSQL_PAGER 即可接入 psql。支持冻结行列、按数值列排序、搜索、选中区域复制到剪贴板，内置 0–24 号配色主题并支持自定义主题文件；命令行选项可写入 ~/.pspgconf 配置文件。原生不支持 MS Windows，需在 wsl2 中运行。适合经常在终端查看数据库查询结果或分隔符文本表格的用户。",
+   "highlights": [
+    "支持冻结前若干行或列（最多 9 列）、按指定数值列排序、鼠标操作及选中区域复制到剪贴板",
+    "支持多种输入格式与客户端：psql、mysql、sqlite、pgcli、monetdb、Trino、usql、sqlcl、nushell，以及 CSV/TSV 文件（可自定义分隔符和表头处理）",
+    "提供 watch 模式定时重复执行查询或读取文件，支持渐进式加载、文件 inotify 监听和直接数据库连接参数（-d/-h/-p/-U）"
+   ],
+   "use_cases": [
+    "作为 PSQL_PAGER 分页器浏览 psql 或 pgcli 的查询结果，冻结表头和首列查看宽表",
+    "在终端中查看和搜索较大的 CSV/TSV 文件",
+    "通过 -q 与 -w 选项定时重复执行查询以监视数据变化"
+   ]
+  },
+  "sha": "a80830f7aeec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4b249f52b4d": {
+  "identity": {
+   "one_liner": "基于 SQLite/PostgreSQL 的属性图数据库，支持向量搜索与 MCP 接入",
+   "review": "LiteGraph 是一个 .NET 编写的属性图数据库，将节点、边、标签、JSON 数据与向量搜索存储在同一持久层。它可嵌入 .NET 进程运行，也可作为独立 REST/MCP 服务器部署，提供 C#、Python、JavaScript SDK 与 Next.js/React 管理界面。底层支持 SQLite（内置 HNSW 向量索引）与 PostgreSQL（pgvector），v10 起支持无状态多节点集群，并对 net8.0/net10.0 支持 Native AOT 发布。",
+   "highlights": [
+    "提供原生图查询语言，覆盖读取、遍历、向量搜索和图变更操作，节点、边、标签、标签和向量均支持图级事务",
+    "支持 SQLite 与 PostgreSQL 两种存储后端，分别在进程内使用 HnswLite 和数据库内 pgvector 实现 HNSW 向量索引",
+    "内置 MCP 服务器（HTTP/TCP/WebSocket 传输）、REST 服务器（bearer 认证与 RBAC）、图算法（PageRank、社区检测等）以及 Data 字段全文检索（SQLite 用 FTS5，PostgreSQL 用 tsvector/GIN）"
+   ],
+   "use_cases": [
+    "在单个持久层中同时需要图关系、标签、JSON 属性与向量搜索的应用",
+    "需要将图数据库通过 MCP 暴露给 AI 代理，或在图数据上进行 LLM 对话检索的场景",
+    "本地嵌入（SQLite 单文件）或生产级多节点集群（PostgreSQL + 负载均衡 + Redis 节点注册）两种规模部署"
+   ]
+  },
+  "sha": "c4b249f52b4d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c28cfbf8cf0": {
+  "identity": {
+   "one_liner": "面向终端与桌面的多数据库客户端，经代理让 AI 代查而不接触密码",
+   "review": "DBCrust 提供 CLI 和原生桌面应用，连接 PostgreSQL、MySQL、SQLite、ClickHouse、MongoDB、Redis 等多种数据库及 Parquet/CSV/JSON 文件，用 SQL 查询文件。面向需要终端连接数据库并让 AI 代理访问数据的开发者。其代理（broker）机制由独立系统账户持有密码、代为执行查询，默认每次最多返回 500 行/8 MiB、30 秒超时，且代理连接默认只读；README 明确指出数据库角色权限与以当前用户运行的进程仍是边界。",
+   "highlights": [
+    "以 URL 或文件路径连接多种数据库引擎，本地 Parquet/CSV/JSON 可直接用 SQL 查询",
+    "代理以独立系统账户保存密码、代 AI 代理执行查询，代理连接默认只读并有行数/大小/超时限制",
+    "提供 Python API（dbcrust.quick_query）、Django N+1 分析器和需确认的 SQL 生成助手"
+   ],
+   "use_cases": [
+    "在终端或桌面界面连接多种数据库执行查询、查看 schema 和 EXPLAIN",
+    "让 Claude Code 等 MCP 客户端在不获取连接密码的前提下查询数据库",
+    "用 SQL 直接分析 Parquet、CSV、JSON 本地文件，或排查 Django 应用的 N+1 查询"
+   ]
+  },
+  "sha": "5c28cfbf8cf0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90ac814af66a": {
+  "identity": {
+   "one_liner": "本地运行的AI记忆系统：追加式零丢失归档+知识图谱+混合检索",
+   "review": "taOSmd 是一个框架无关的本地优先 AI 记忆系统，要求 8GB+ 内存与 Python 3.10+，可在树莓派、迷你主机、笔记本等设备离线运行。其核心机制是：对话原文先写入不可改写的 append-only 归档，检索层由归档派生，每条抽取的事实会与源文本核对，无法支持的事实被排除在召回之外。提供 pip 安装、setup.sh 一键脚本（含下载 ONNX 嵌入模型与 Ollama 模型）及面向 agent 的自动安装提示。",
+   "highlights": [
+    "零丢失逐字归档：append-only 存储，原始对话不可改写删除，检索层由归档派生",
+    "带校验的事实抽取：每条事实对照源文本验证，不支持的事实不进入召回",
+    "支持混合检索与知识图谱，通过 ONNX 嵌入模型本地运行，RK3588 上提供 NPU 模型"
+   ],
+   "use_cases": [
+    "为运行在低配或离线/气隙设备上的本地 LLM agent 提供长期记忆",
+    "多 agent 框架中共用一个记忆服务且需按 agent 隔离数据",
+    "需保留原始对话出处、可审计事实来源的记忆场景"
+   ]
+  },
+  "sha": "90ac814af66a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4520bf443e28": {
+  "identity": {
+   "one_liner": "基于 Rust 的确定性状态机数据库，以 WAL 保证持久化并通过 TCP 协议通信",
+   "review": "rstmdb 是一个用 Rust 编写的状态机数据库，用户以 JSON 定义状态、转移和守卫条件，通过 TCP 上的二进制 JSON 协议（RCP）读写实例。数据经 WAL 持久化并周期性做快照压缩；支持令牌认证、TLS/mTLS、幂等键重试和 WATCH 事件订阅。构建需 Cargo，默认监听 127.0.0.1:7401，指标暴露在 9090 端口。批量操作提供 atomic 与 best_effort 两种模式，前者在写闸下顺序应用但并非崩溃原子。",
+   "highlights": [
+    "WAL 持久化与自动快照压缩，WAL 文件被删除或替换时服务器拒绝写入（fail-closed）",
+    "支持 guard 布尔表达式条件转移、幂等键、atomic/best_effort 批量操作模式",
+    "提供 WATCH_INSTANCE/WATCH_ALL 实时事件流、Prometheus 指标及可选 TLS/mTLS 与令牌认证"
+   ],
+   "use_cases": [
+    "订单等业务流程的状态流转管理与审计（watch-all 输出写入外部日志）",
+    "事件驱动架构中的通知服务（按目标状态订阅事件）",
+    "基于 wal_offset 追踪构建 CQRS 读模型投影"
+   ]
+  },
+  "sha": "4520bf443e28",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82f922ac62db": {
+  "identity": {
+   "one_liner": "单二进制 OLTP 数据库服务器，支持 T-SQL、存储过程与 PGWire 协议",
+   "review": "LionSQL 是用 Go 编写的单文件 OLTP 数据库服务器，运行于 macOS、Linux 和 Windows（x86_64/arm64）。它提供 TDS（1433 端口）与 PostgreSQL v3（5433 端口）双协议，通过 VDBE 字节码虚拟机编译执行 T-SQL 语句和存储过程，支持内存 OCC 与 WiredTiger MVCC 双存储引擎、快照隔离、WAL 流复制，并内置 Web 管理界面、REST CRUD API 与静态网站托管。采用 GPL v3 许可，兼容 MSSQL 2019 与 PG 15。",
+   "highlights": [
+    "单一静态二进制文件同时监听 TDS 与 PostgreSQL v3 双协议，实现 PostgreSQL 与 T-SQL 语法的超集 SQL 方言",
+    "在 VDBE 字节码虚拟机上执行存储过程、函数与触发器，支持 IF...ELSE、WHILE、TRY...CATCH、游标等 T-SQL 控制流",
+    "提供内存 OCC 与 WiredTiger MVCC 两种存储引擎、非阻塞快照隔离、在线热备份及 WAL 流复制"
+   ],
+   "use_cases": [
+    "需通过 SSMS、sqlcmd 或 .NET SqlClient 等现有工具连接 T-SQL/SQL Server 协议的 OLTP 应用场景",
+    "希望复用 pgx、GORM、Prisma 等 PostgreSQL 生态驱动与客户端，同时执行 T-SQL 存储过程的业务系统",
+    "以单二进制部署数据库并托管前端 SPA 与 REST API 的全栈一体化运行环境"
+   ]
+  },
+  "sha": "82f922ac62db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b72fde54319b": {
+  "identity": {
+   "one_liner": "自托管的文档归档系统，内置 GoBD 模式，通过哈希链与留存期限实现不可变保存",
+   "review": "Belegt 是一个自托管文档归档应用，用于集中保存邮件、电子发票（ZUGFeRD、XRechnung）、OCR 扫描件及任意文件，面向德国的个体经营者与中小企业。关键机制包括存储在 PostgreSQL 中的印章与哈希链、按 §147 AO 计算的留存期限、双人确认删除、审计人员访问接口，以及 RFC 3161 时间戳和可供税务稽查的数据载体导出。README 标注状态为 Beta，且数据库迁移不可回退，每次更新前需备份；AGPL-3.0 许可，支持 amd64 与 arm64 容器镜像。提供 MCP 接口供 AI 助手进行搜索和录入操作，但不提供删除功能。",
+   "highlights": [
+    "支持通过 IMAP、JMAP、Microsoft 365、Google、SMTP 日志、EML、MBOX 和 PST 文件获取邮件；通过 OCR 识别扫描文档的全文搜索",
+    "将印章与哈希链存储在 PostgreSQL 中，可选支持 S3 Object Lock 和每日 RFC 3161 时间戳；删除操作需要第二人确认",
+    "提供 REST API（OpenAPI）、Webhooks、用于 AI 助手的 MCP、OpenID Connect 登录，并支持从 Paperless-ngx 迁移"
+   ],
+   "use_cases": [
+    "根据 §147 AO 规定的 6-10 年留存要求，存储发票、对账单及业务信函，供德国企业进行税务审计（Z1 审计员访问权限，Z3 带有 index.xml 的数据载体）",
+    "与税务顾问共享一个账户用于读取和确认删除；为员工提供仅能查看特定标签、类型或联系人的受限访问权限",
+    "捕获包含 ZUGFeRD 和 XRechnung 电子发票的邮件归档，并可选进行 KoSIT 校验器验证"
+   ]
+  },
+  "sha": "b72fde54319b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e6092727e09": {
+  "identity": {
+   "one_liner": "基于 .NET 与 PostgreSQL 的文档驱动业务应用开源平台",
+   "review": "NGB Platform 供开发者用 .NET 定义业务文档、工作流与领域规则，平台负责持久化、过账处理、审计、报表、权限与共享 Vue 界面。采用元数据驱动渲染，配合 Keycloak 认证、MinIO 文件存储，并通过 AI Development Kit 支持 Codex/Claude Code 生成应用模板。适用于构建贸易、物业、计费等行业的单据类业务系统。",
+   "highlights": [
+    "在 .NET 中定义目录、文档字段与操作，共享 Vue UI 依据元数据渲染列表、编辑器与查找组件",
+    "提供操作寄存器、参考寄存器与会计过账，支持月末余额、时点取值和凭追溯到源文档",
+    "内置 Document Flow 与 Reference Explorer 追踪文档链和引用记录，附件存于 MinIO 私有桶并由 PostgreSQL 管理元数据"
+   ],
+   "use_cases": [
+    "构建单据驱动的业务应用，如销售发票、库存移动、租赁协议与维护工单",
+    "需要月末余额计算、时点价格解析或凭证与源文档关联的会计与报表场景",
+    "借助 AI Development Kit 从业务需求描述快速生成可运行的应用模板（含 Docker Compose 本地环境）"
+   ]
+  },
+  "sha": "0e6092727e09",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4d7ce0314fc": {
+  "identity": {
+   "one_liner": "基于 Zig 与 SQLite 的单二进制实时后端，含实时查询、Presence 与 Yjs 协作",
+   "review": "ZyncBase 将文档存储、WebSocket 中继、Presence、Action Worker 与 Yjs CRDT 持久化整合进单个约 7 MB 的 Zig 二进制和单个 SQLite 文件，通过 MessagePack WebSocket 与 TypeScript SDK 通信。面向自托管实时应用开发者，提供 React/Solid hooks 与类型生成。项目处于预发布阶段，仅支持单节点运行，无自动故障转移；服务器采用 FSL-1.1-ALv2 许可证。",
+   "highlights": [
+    "提供路径型文档存储、服务端过滤的实时订阅、条件写入、原子递增及最多 500 操作的批量写入",
+    "支持 JWT/HMAC/RSA/ECDSA/JWKS 认证、短时效 WebSocket 票据与声明式 JSON 授权规则",
+    "在 SQLite 中持久化 Yjs 快照与更新，附带后台压缩器与 awareness 光标镜像"
+   ],
+   "use_cases": [
+    "自托管的多用户实时协作应用，如共享文档编辑与光标同步",
+    "需要 Presence 状态与同步 RPC 的浏览器/Bun/Node 客户端应用",
+    "通过 AGENTS.md、版本锁定文档与 llms.txt 支持的 AI 编码代理开发流程"
+   ]
+  },
+  "sha": "f4d7ce0314fc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d610337c53eb": {
+  "identity": {
+   "one_liner": "离线优先的开源复式记账财务软件，AI 只写草稿、人工审核入账。",
+   "review": "BOKI 是一套运行于本地的开源财务软件，提供凭证录入、报表生成、多公司管理，可接入本地或云端 LLM 辅助记账。AI 写入仅生成草稿凭证，经人工审核后入账；数据库采用 SQLCipher 整库加密。面向小微企业、个体工商户与代理记账公司。Windows 提供 x64 安装包，macOS/Linux 可源码运行；内核为 AGPL-3.0，官方插件为 Apache-2.0。",
+   "highlights": [
+    "提供复式记账引擎、资产负债表/利润表/科目余额表等报表，以及期末结转、银行流水导入、多公司数据隔离能力",
+    "支持 OpenAI 兼容协议接入本地 Ollama/llama.cpp 或云端模型，含本地 OCR 与本地语音识别，可断网运行",
+    "AI 写入经草稿闸门、一次性令牌与只读 MCP 三道机制约束，外部 AI 客户端仅可查询凭证、余额等 8 个只读工具"
+   ],
+   "use_cases": [
+    "小微企业和个体工商户的日常记账、发票识别与凭证审核",
+    "代理记账公司一个账号管理多家公司的账套",
+    "要求数据不出内网、可断网运行的财务场景"
+   ]
+  },
+  "sha": "d610337c53eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0fd0c53a27e4": {
+  "identity": {
+   "one_liner": "Ola Hallengren 维护方案的附加存储过程，用于按阈值管理数据库文件的增长与收缩。",
+   "review": "该存储过程是 Ola Hallengren 维护方案的附加组件，依据已用空间高低阈值自动对 SQL Server 数据文件和日志文件执行增长或收缩，适用于维护 SQL Server 与 Azure SQL 托管实例的数据库管理员。参数体系沿用 Ola 的约定，支持数据库筛选、收缩下限、排序与并行处理；运行依赖 CommandExecute 过程，Full-Text、In-Memory、FILESTREAM 等文件类型不受支持。",
+   "highlights": [
+    "依据已用空间百分比阈值（默认高 90%、低 10%）自动增长或收缩数据文件与日志文件",
+    "支持 SYSTEM_DATABASES、USER_DATABASES 等关键字及通配符、排除符组合选择数据库，可并行处理多数据库",
+    "提供收缩目标百分比、最小收缩文件、最小数据库年龄等安全限制参数，并可记录到 CommandLog 表或仅打印命令"
+   ],
+   "use_cases": [
+    "定期检查并控制数据库数据文件与日志文件的空间占用",
+    "在低负载时段按计划收缩过大的数据文件，并设置收缩下限避免过度收缩",
+    "与 Ola Hallengren 的 MaintenanceSolution.sql 集成，作为维护作业统一调度和记录日志"
+   ]
+  },
+  "sha": "0fd0c53a27e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3cd0f65dd81": {
+  "identity": {
+   "one_liner": "星穹铁道中文剧情检索与上下文阅读工具，支持关键词与语义混合搜索",
+   "review": "该项目用于检索《崩坏：星穹铁道》中文剧情和台词，结果可定位到原句并查看前后对白、玩家选项分支，支持分享链接。检索方式包含关键词、错字容错、语义描述和随机剧情，其中语义检索需配置嵌入模型与密钥（BGE-M3）。支持本地运行与 Docker 自托管，数据可来自预处理包或社区原始数据导入，代码采用 AGPL-3.0-only 许可，游戏文本版权归米哈游。",
+   "highlights": [
+    "提供关键词精准搜索、错字容错、语义描述检索和随机剧情四种查找方式",
+    "检索结果可跳转原句，查看前后对白、切换玩家选项分支并生成含快照定位的分享链接",
+    "支持预处理数据包安装和社区原始数据导入，原始数据导入时自动计算缺失嵌入向量"
+   ],
+   "use_cases": [
+    "想按台词原句、任务名或角色查找游戏剧情并阅读上下文的玩家",
+    "只有模糊情节印象、希望通过语义描述定位对应剧情的场景",
+    "需要本地或自托管部署剧情检索服务并自行维护数据的用户"
+   ]
+  },
+  "sha": "a3cd0f65dd81",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d700d04fc82f": {
+  "identity": {
+   "one_liner": "单二进制自托管 PaaS，git push 触发 Docker Compose 部署并内置 Caddy 自动 HTTPS。",
+   "review": "Tatu 是一个用 Rust（Loco 框架）编写的自托管部署面板，面向只有一台服务器和少量应用的单个开发者。它通过 GitHub/GitLab webhook 在 push 时拉取仓库并运行 docker compose up --build，前端用 Caddy 提供自动 HTTPS，失败时尝试回滚到上一个成功提交。面板仅监听 127.0.0.1，需经 SSH 隧道访问；不支持多服务器、PR 预览部署和构建包，要求 Ubuntu 22.04+/Debian 12+ 并预装 Docker。",
+   "highlights": [
+    "提供 push 部署（GitHub/GitLab）、自动回滚、Caddy 自动 HTTPS、容器日志与终端、每应用 .env（0600 权限）和 Cron 任务（保留最近 50 次运行记录）",
+    "内置 Postgres 17、MySQL 8.4、MariaDB 11.4、MongoDB 8、Redis 7 数据库模板，密码自动生成，端口仅发布在 127.0.0.1",
+    "提供 MCP server（list_apps、deploy、container_logs 等七个工具）供编码代理调用，支持邮件/Slack/webhook 告警和 TOTP 强制两步登录，界面含 10 种语言"
+   ],
+   "use_cases": [
+    "在单台 VPS 上通过 git push 部署和维护多个 Docker Compose 或 Dockerfile 应用",
+    "无需仓库即可从模板快速创建 Postgres、MySQL、Redis 等数据库实例供应用使用",
+    "为编码代理（经 MCP）和应用运维（Cron、告警、防火墙与 SSH 管理页面）提供统一面板"
+   ]
+  },
+  "sha": "d700d04fc82f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8d80870aa3a": {
+  "identity": {
+   "one_liner": "斐讯 S7/S7P 体脂秤自建服务，秤直连服务器上传，SQLite 存储，浏览器查看报告。",
+   "review": "该项目为斐讯 S7/S7P 体脂秤提供自建数据服务：秤通过 Wi-Fi 经 TCP 直连 ingest 服务上传称重数据，web 服务与 ingest 共用 SQLite（WAL 模式）数据库，用户经浏览器或安卓客户端查看 BMI、体脂率等指标，日常称重无需厂商 App 或云服务。基于 FastAPI（主题标签）与 Docker Compose 部署，支持多成员档案、CSV 导入导出、pushplus 通知与在线备份恢复。限制：配网仅支持 IPv4，TCP 上传协议无 TLS 与设备认证，公网收秤需自行用防火墙限制来源。",
+   "highlights": [
+    "ingest 与 web 两个服务共用 SQLite 数据库，日常称重无需手机在场或厂商云服务",
+    "支持多家庭成员档案、体重指标计算（体脂判定标准可切换 ACE/Gallagher/小米）、CSV 导入导出、pushplus 通知与在线备份恢复",
+    "通过 .env 环境变量配置端口、会话有效期、HTTPS Cookie 等选项，支持命名卷或宿主机目录两种数据存储方式"
+   ],
+   "use_cases": [
+    "希望称重数据保存在自己服务器（电脑、NAS 或云服务器）上的 S7/S7P 秤用户",
+    "家庭多人共用一台秤、需要成员档案与指标记录管理的场景",
+    "不依赖厂商云服务、在内网或自控公网环境中接收与查看称重数据的自托管部署"
+   ]
+  },
+  "sha": "e8d80870aa3a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3b3a206abbe": {
+  "identity": {
+   "one_liner": "离线 Android 工资与支出一览应用，本地 SQLite 存储无网络权限",
+   "review": "Holgura 是一款离线 Android 应用，用于计算扣除固定支出和储蓄后本月可支配金额及每日可用花销节奏。支持导入 Santander 银行 Excel 账单（去重合并、余额校验）、手工记现金账、自动生成固定支出、储蓄记录与文件备份。数据仅存本机，无互联网权限。当前版本 0.1 处于测试阶段，采用 PolyForm Noncommercial 许可，禁止商用。",
+   "highlights": [
+    "无互联网权限，数据仅存于应用私有存储，不支持 Android 云备份",
+    "导入 Santander Excel 账单，自动检测已导入记录去重合并，余额不符时提示",
+    "支持固定支出自动生成、储蓄转账识别、数据导出备份，APK 提供 SHA-256 签名校验"
+   ],
+   "use_cases": [
+    "依赖 Santander 账户、希望跟踪每月可支配金额与每日花销节奏的个人用户",
+    "需要记录现金收支并避免数据上传云端或创建账户的场景",
+    "不以营利为目的的使用，如个人理财、教育或非营利组织（受 PolyForm Noncommercial 许可限制）"
+   ]
+  },
+  "sha": "a3b3a206abbe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

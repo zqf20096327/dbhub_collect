@@ -46526,5 +46526,1102 @@
    ]
   ],
   "at": "2026-12-17"
+ },
+ "a4772125dca2+2": {
+  "fn": "timgordontg/engrim",
+  "clean_ver": "2",
+  "raw_lines": 2,
+  "ops": [
+   [
+    "equal",
+    0,
+    2,
+    0,
+    2
+   ],
+   [
+    "replace",
+    2,
+    9,
+    2,
+    9,
+    [
+     "CI",
+     "PyPI",
+     "Website",
+     "Python 3.10+",
+     "License: MIT",
+     "Local & Private",
+     "Glama MCP"
+    ]
+   ],
+   [
+    "equal",
+    9,
+    13,
+    9,
+    13
+   ],
+   [
+    "delete",
+    13,
+    15,
+    13,
+    13
+   ],
+   [
+    "equal",
+    15,
+    26,
+    13,
+    24
+   ],
+   [
+    "replace",
+    26,
+    27,
+    24,
+    25,
+    [
+     "|Challenge|Without Engrim (Token Bloat & Context Resets)|With Engrim (Episodic Continuity)|"
+    ]
+   ],
+   [
+    "equal",
+    27,
+    28,
+    25,
+    26
+   ],
+   [
+    "replace",
+    28,
+    35,
+    26,
+    31,
+    [
+     "|**Context Window**|**Attention Dilution**: 150k+ tokens re-sent on every turn; models lose reasoning sharpness and hallucinate past constraints.|**Precision Working Memory**: ~4,000 chars (<1,000 tokens, <1% of context) injected at boot. Zero attention dilution.|",
+     "|**Session Clearing**|**Context Reset on `/clear`**: Clearing chat wipes agent context to zero; you spend minutes re-explaining rules and architecture.|**Continue-As-Clear**: Clear anytime (`/clear`). Decisions, active state, and `[▶ RESUME HERE]` reload instantly.|",
+     "|**Agent Ecosystem**|**Vendor Silos**: Decisions made in Claude Code are invisible in Antigravity, Cursor, Codex, Copilot CLI, or OpenCode.|**Universal Substrate**: One local SQLite store (`~/.engrim/memory.db`) shared across every supported harness.|",
+     "|**Hook Reliability**|**Silent Failures**: Moving across machines or OSes silently breaks hardcoded binary paths with no error message.|**Self-Healing Diagnostics**: `engrim doctor --fix` checks the supported hook and MCP configurations and repairs stale binary paths.|",
+     "|**Data Privacy**|**SaaS Cloud Leakage**: Proprietary code and architectural constraints sent to third-party memory APIs.|**100% Local & Private**: Stored locally in SQLite WAL mode (POSIX `0600`). No telemetry, no cloud sync, no tracking.|"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    42,
+    31,
+    38
+   ],
+   [
+    "replace",
+    42,
+    75,
+    38,
+    39,
+    [
+     "…（33 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    81,
+    39,
+    45
+   ],
+   [
+    "delete",
+    81,
+    83,
+    45,
+    45
+   ],
+   [
+    "equal",
+    83,
+    110,
+    45,
+    72
+   ],
+   [
+    "delete",
+    110,
+    112,
+    72,
+    72
+   ],
+   [
+    "equal",
+    112,
+    120,
+    72,
+    80
+   ],
+   [
+    "replace",
+    120,
+    125,
+    80,
+    81,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    125,
+    132,
+    81,
+    88
+   ],
+   [
+    "replace",
+    132,
+    183,
+    88,
+    89,
+    [
+     "…（51 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    183,
+    188,
+    89,
+    94
+   ],
+   [
+    "delete",
+    188,
+    190,
+    94,
+    94
+   ],
+   [
+    "equal",
+    190,
+    220,
+    94,
+    124
+   ],
+   [
+    "replace",
+    220,
+    225,
+    124,
+    125,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    225,
+    251,
+    125,
+    151
+   ],
+   [
+    "replace",
+    251,
+    254,
+    151,
+    154,
+    [
+     " - **`sessionStart`** → the memory pack is returned as `additionalContext` and injected into the new session before your first prompt.",
+     " - **`userPromptSubmitted`** → the prompt lands in the flight-recorder log. Copilot CLI discards the output of command hooks on this event, so this hook injects nothing.",
+     " - **`agentStop`** → assistant messages are read from the supplied `events.jsonl` transcript path and added to the flight-recorder log."
+    ]
+   ],
+   [
+    "equal",
+    254,
+    268,
+    154,
+    168
+   ],
+   [
+    "replace",
+    268,
+    272,
+    168,
+    172,
+    [
+     " - **session boot** → memory pack is injected into system prompt (once per session, and again after compaction);",
+     " - **every prompt** → minder pulls the few records relevant to that message and attaches them to that user message, never to the system prompt, so the provider's prompt cache (vLLM prefix cache, Anthropic prompt caching) stays warm across turns;",
+     " - **session idle** → session's new user/assistant turns land in flight-recorder log (idempotent, keyed on OpenCode message ids);",
+     " - **compaction** → compaction prompt is told that durable memory lives in engrim and to list uncaptured decisions so they get `engrim_add`-ed."
+    ]
+   ],
+   [
+    "equal",
+    272,
+    283,
+    172,
+    183
+   ],
+   [
+    "replace",
+    283,
+    284,
+    183,
+    184,
+    [
+     "See `examples/gh-aw/` for engrim inside GitHub Agentic Workflows: memory across runs through artifacts and `engrim merge`, and a continue-as-clear restart instead of auto-compaction."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    291,
+    184,
+    191
+   ],
+   [
+    "delete",
+    291,
+    293,
+    191,
+    191
+   ],
+   [
+    "equal",
+    293,
+    302,
+    191,
+    200
+   ],
+   [
+    "delete",
+    302,
+    304,
+    200,
+    200
+   ],
+   [
+    "equal",
+    304,
+    316,
+    200,
+    212
+   ],
+   [
+    "replace",
+    316,
+    320,
+    212,
+    213,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    320,
+    323,
+    213,
+    216
+   ],
+   [
+    "delete",
+    323,
+    325,
+    216,
+    216
+   ],
+   [
+    "equal",
+    325,
+    339,
+    216,
+    230
+   ],
+   [
+    "replace",
+    339,
+    340,
+    230,
+    231,
+    [
+     "|Tool|Signature|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    340,
+    341,
+    231,
+    232
+   ],
+   [
+    "replace",
+    341,
+    345,
+    232,
+    236,
+    [
+     "|`engrim_recall`|`(query: str, project: str = \"auto\", k: int = 5, type: str = None, tag: str = None, include_stale: bool = False)`|Search project memory using hybrid ranking (optionally filter by type or tag; `include_stale` adds superseded/done records).|",
+     "|`engrim_add`|`(type: str, summary: str, detail: str = None, tags: list[str] = [], project: str = \"auto\", global: bool = False, origin_agent: str = None)`|Write a durable memory record persisted across sessions (`global` stores it in the cross-project user layer).|",
+     "|`engrim_context`|`(project: str = \"auto\", budget: int = 4000)`|Retrieve the session-boot memory pack within a character budget.|",
+     "|`engrim_review`|`(project: str = \"auto\")`|Check uncaptured decisions from transcript logs before clearing.|"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    348,
+    236,
+    239
+   ],
+   [
+    "delete",
+    348,
+    350,
+    239,
+    239
+   ],
+   [
+    "equal",
+    350,
+    352,
+    239,
+    241
+   ],
+   [
+    "replace",
+    352,
+    353,
+    241,
+    242,
+    [
+     "|Command|Usage|Description|"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    354,
+    242,
+    243
+   ],
+   [
+    "replace",
+    354,
+    374,
+    243,
+    261,
+    [
+     "|`engrim add`|`engrim add -t decision -s \"...\" [-d \"why\"] [--tags a,b] [--origin-agent antigravity] [--force]`|Insert memory record (types: `decision`, `fact`, `feedback`, `state`, `user`, `reference`). Skips the insert and prints `duplicate of #N` if an active record in the same project has the same summary (ignoring case/punctuation) or a near match (token Jaccard ≥ 0.9); `--force` adds anyway.|",
+     "|`engrim recall`|`engrim recall -q \"database\" [--tag auth]`|Ranked hybrid recall for the project (`--tag` filters by tag; `--log` searches raw turns).|",
+     "|`engrim context`|`engrim context [-b 4000]`|Priority-ordered, budget-capped session-boot pack.|",
+     "|`engrim doctor`|`engrim doctor [--fix] [--json]`|Comprehensive health & environment diagnostic across SQLite, semantic engine, and hooks (`--fix` auto-repairs paths).|",
+     "|`engrim hook`|`engrim hook --agent agy --event boot`|Agent lifecycle hook runner for Claude Code, Antigravity, Codex, Copilot CLI, and OpenCode (`--agent opencode --event boot\\|prompt\\|stop`).|",
+     "|`engrim setup`|`engrim setup [--agy\\|--claude\\|--cursor\\|--codex\\|--codex-mcp\\|--opencode\\|--copilot\\|--all] [--strict] [--dry-run]`|Universal multi-agent environment configuration. `--codex-mcp` implies `--codex` and needs the `codex` command on `PATH`; `--strict` wires the Claude Code Stop hook in gate mode.|",
+     "|`engrim uninstall`|`engrim uninstall [--agy\\|--claude\\|--cursor\\|--codex\\|--opencode\\|--copilot\\|--all] [--dry-run]`|Remove engrim's hooks, MCP entries and notes from agent environments. Never deletes the package or `~/.engrim/memory.db`.|",
+     "|`engrim serve`|`engrim serve --mcp`|Start stdio MCP server for agent integrations.|",
+     "|`engrim review`|`engrim review [--strict]`|\"Safe to clear\" coverage check: scans logs for uncurated decisions (`--strict` exits 2 if uncaptured).|",
+     "|`engrim prune`|`engrim prune [--keep-days <N> \\|--all \\|--vacuum] [--dry-run]`|Purge old transcript logs and VACUUM the SQLite DB (opt-in retention; off by default). `--all` without `--keep-days` purges every project's transcript log; curated records are never touched.|",
+     "|`engrim list`|`engrim list [-k 20] [--tag auth]`|List recent memories for the current project (supports `--tag`).|",
+     "|`engrim project`|`engrim project [-p PROJECT \\|--global \\|--all] [--json]`|Records, active count and last write for one project tag (the current one by default), or every tag with `--all`.|",
+     "|`engrim projects`|`engrim projects [--json]`|Every project's counts: the same as `engrim project --all`.|",
+     "|`engrim supersede`|`engrim supersede --id 12 --status superseded`|Mark a record superseded without erasing history.|",
+     "|`engrim retire`|`engrim retire [--all] [--dry-run] [--json]`|Mark active `resume-pointer` record(s) done once their work is finished (never erases).|",
+     "|`engrim sync`|`engrim sync DIR \\|--claude`|Mirror a markdown memory directory (or Claude Code's per-project memory with `--claude`) into the store (idempotent seed-once).|",
+     "|`engrim merge`|`engrim merge OTHER.db [--dry-run]`|Fold another store's records into this one (content-keyed, idempotent; retirements carry over).|",
+     "|`engrim backup`|`engrim backup COPY.db [--force] [--json]`|Consistent copy of the store via SQLite's online backup API (safe while agents hold it open).|"
+    ]
+   ],
+   [
+    "equal",
+    374,
+    382,
+    261,
+    269
+   ],
+   [
+    "delete",
+    382,
+    384,
+    269,
+    269
+   ],
+   [
+    "equal",
+    384,
+    388,
+    269,
+    273
+   ],
+   [
+    "replace",
+    388,
+    389,
+    273,
+    274,
+    [
+     "|Capability|Engrim Open Source (Free, MIT)|Engrim Enterprise (Commercial In-VPC)|"
+    ]
+   ],
+   [
+    "equal",
+    389,
+    390,
+    274,
+    275
+   ],
+   [
+    "replace",
+    390,
+    399,
+    275,
+    282,
+    [
+     "|**Target User**|Individual developers & local coding agents|Engineering teams & autonomous CI/CD pipelines|",
+     "|**Storage Substrate**|100% local SQLite WAL (`~/.engrim/memory.db`)|In-VPC high-throughput state collector & team repository|",
+     "|**Retrieval Engine**|Hybrid FTS5 bm25 + `model2vec` (CPU, ~30ms)|Organization-wide semantic search & multi-tenant indexing|",
+     "|**Agent Support**|Antigravity, Claude Code, Cursor, Codex, Copilot CLI, OpenCode|Distributed container fleets & autonomous CI state-machines|",
+     "|**Integrity & Health**|`engrim doctor` diagnostic & self-healing hooks|Pre-commit AST invariant arbiter & deterministic validation|",
+     "|**Security & Compliance**|POSIX `0600` owner permissions, offline|Secret & PII scrubber, cryptographic Merkle compliance ledger|",
+     "|**Collaboration**|Local merge & backup (`engrim merge/backup`)|Multi-developer team memory federation & Linear-grade web UI|"
+    ]
+   ],
+   [
+    "equal",
+    399,
+    406,
+    282,
+    289
+   ],
+   [
+    "delete",
+    406,
+    409,
+    289,
+    289
+   ],
+   [
+    "equal",
+    409,
+    416,
+    289,
+    296
+   ],
+   [
+    "delete",
+    416,
+    418,
+    296,
+    296
+   ],
+   [
+    "equal",
+    418,
+    420,
+    296,
+    298
+   ],
+   [
+    "replace",
+    420,
+    421,
+    298,
+    299,
+    [
+     "**Engrim** was created by **Tim Gordon** (@timgordontg)."
+    ]
+   ],
+   [
+    "equal",
+    421,
+    422,
+    299,
+    300
+   ],
+   [
+    "replace",
+    422,
+    426,
+    300,
+    304,
+    [
+     "- **Website:** engrim.dev",
+     "- **GitHub:** github.com/timgordontg/engrim",
+     "- **LinkedIn:** linkedin.com/in/timgordon1",
+     "- **Email:** timgordontg@gmail.com"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    429,
+    304,
+    307
+   ],
+   [
+    "replace",
+    429,
+    432,
+    307,
+    308,
+    [
+     "For enterprise licensing, advisory, pilot deployments, or custom agent integrations, reach out at timgordontg@gmail.com."
+    ]
+   ],
+   [
+    "equal",
+    432,
+    436,
+    308,
+    312
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "1691d086f3bc+2": {
+  "fn": "campfirium/obsidian-tile-line-base",
+  "clean_ver": "2",
+  "raw_lines": 16,
+  "ops": [
+   [
+    "replace",
+    0,
+    16,
+    0,
+    12,
+    [
+     "English ·",
+     " Deutsch ·",
+     " Español ·",
+     " Français ·",
+     " Italiano ·",
+     " 日本語 ·",
+     " 한국어 ·",
+     " Nederlands ·",
+     " Polski ·",
+     " Português ·",
+     " 简体中文 ·",
+     " 繁體中文"
+    ]
+   ],
+   [
+    "equal",
+    16,
+    21,
+    12,
+    17
+   ],
+   [
+    "replace",
+    21,
+    22,
+    17,
+    18,
+    [
+     "TileLineBase hero banner"
+    ]
+   ],
+   [
+    "equal",
+    22,
+    27,
+    18,
+    23
+   ],
+   [
+    "replace",
+    27,
+    28,
+    23,
+    24,
+    [
+     "TileLineBase product overview"
+    ]
+   ],
+   [
+    "equal",
+    28,
+    30,
+    24,
+    26
+   ],
+   [
+    "delete",
+    30,
+    31,
+    26,
+    26
+   ],
+   [
+    "equal",
+    31,
+    44,
+    26,
+    39
+   ],
+   [
+    "replace",
+    44,
+    45,
+    39,
+    40,
+    [
+     "TileLineBase table mode view"
+    ]
+   ],
+   [
+    "equal",
+    45,
+    48,
+    40,
+    43
+   ],
+   [
+    "replace",
+    48,
+    49,
+    43,
+    44,
+    [
+     "TileLineBase kanban mode view"
+    ]
+   ],
+   [
+    "equal",
+    49,
+    52,
+    44,
+    47
+   ],
+   [
+    "replace",
+    52,
+    53,
+    47,
+    48,
+    [
+     "TileLineBase gallery mode view"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    56,
+    48,
+    51
+   ],
+   [
+    "replace",
+    56,
+    57,
+    51,
+    52,
+    [
+     "TileLineBase slide mode view"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    74,
+    52,
+    69
+   ],
+   [
+    "replace",
+    74,
+    75,
+    69,
+    70,
+    [
+     "TileLineBase markdown mode view"
+    ]
+   ],
+   [
+    "equal",
+    75,
+    83,
+    70,
+    78
+   ],
+   [
+    "delete",
+    83,
+    84,
+    78,
+    78
+   ],
+   [
+    "equal",
+    84,
+    109,
+    78,
+    103
+   ],
+   [
+    "replace",
+    109,
+    112,
+    103,
+    106,
+    [
+     "* **Isolation:** The plugin **only** processes the specific file where you switch to the TileLineBase view. It never scans your other notes.",
+     "* **Decoupling:** Your data stays in the `.md` file. View settings stay in the plugin. Your notes remain standard Markdown, even if you uninstall the plugin.",
+     "* **Protection:** Auto-backup keeps a history of file snapshots. If the note body changes elsewhere before your table edits are saved, TileLineBase keeps the original note and saves your edits in a separate Markdown file in the same folder. The notice shows the copy’s path."
+    ]
+   ],
+   [
+    "equal",
+    112,
+    115,
+    106,
+    109
+   ],
+   [
+    "replace",
+    115,
+    116,
+    109,
+    110,
+    [
+     "Install TileLineBase from the Obsidian Community Plugins page or open it directly in Obsidian with `obsidian://show-plugin?id=tile-line-base`."
+    ]
+   ],
+   [
+    "equal",
+    116,
+    129,
+    110,
+    123
+   ],
+   [
+    "replace",
+    129,
+    130,
+    123,
+    124,
+    [
+     "- Status Icon and Row Background Customization"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    137,
+    124,
+    131
+   ],
+   [
+    "replace",
+    137,
+    140,
+    131,
+    134,
+    [
+     "* Join or start a conversation on the Obsidian Forum thread.",
+     "* Open an Issue on GitHub if you want to track something more formally.",
+     "* Or join the discussion on the Campfirium forum, where broader ideas and side discussions are also welcome."
+    ]
+   ],
+   [
+    "equal",
+    140,
+    142,
+    134,
+    136
+   ],
+   [
+    "delete",
+    142,
+    143,
+    136,
+    136
+   ],
+   [
+    "equal",
+    143,
+    150,
+    136,
+    143
+   ],
+   [
+    "replace",
+    150,
+    151,
+    143,
+    144,
+    [
+     "If TileLineBase extends Obsidian with multidimensional tables and structured records, Foliole extends the later stage of reading: how to make materials appear at the right time, become easier to understand when they return, enter memory more effectively, and make reading actually complete."
+    ]
+   ],
+   [
+    "equal",
+    151,
+    156,
+    144,
+    149
+   ],
+   [
+    "replace",
+    156,
+    161,
+    149,
+    154,
+    [
+     "- Obsidian and the Obsidian plugin API.",
+     "- AG Grid for the core table interaction model.",
+     "- Lucide for the icon set used by Obsidian and TileLineBase icon workflows.",
+     "- SortableJS for drag-and-drop interactions.",
+     "- monkey-around for runtime patching support in the Obsidian plugin ecosystem."
+    ]
+   ],
+   [
+    "equal",
+    161,
+    162,
+    154,
+    155
+   ],
+   [
+    "replace",
+    162,
+    163,
+    155,
+    156,
+    [
+     "See THIRD_PARTY_NOTICES.md for third-party component and license notes."
+    ]
+   ],
+   [
+    "equal",
+    163,
+    165,
+    156,
+    158
+   ],
+   [
+    "delete",
+    165,
+    166,
+    158,
+    158
+   ],
+   [
+    "equal",
+    166,
+    167,
+    158,
+    159
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "50dc0fee18b4+2": {
+  "fn": "paradedb/django-paradedb",
+  "clean_ver": "2",
+  "raw_lines": 10,
+  "ops": [
+   [
+    "replace",
+    0,
+    10,
+    0,
+    1,
+    [
+     "<a href=\"https://paradedb.com\">"
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    1,
+    2
+   ],
+   [
+    "replace",
+    11,
+    15,
+    2,
+    3,
+    [
+     " The ParadeDB logo."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    16,
+    3,
+    4
+   ],
+   [
+    "replace",
+    16,
+    23,
+    4,
+    5,
+    [
+     " </a>"
+    ]
+   ],
+   [
+    "equal",
+    23,
+    24,
+    5,
+    6
+   ],
+   [
+    "replace",
+    24,
+    33,
+    6,
+    8,
+    [
+     " Just use Postgres ",
+     " One Postgres for your application data, full-text search, vector retrieval, and aggregations."
+    ]
+   ],
+   [
+    "equal",
+    33,
+    34,
+    8,
+    9
+   ],
+   [
+    "replace",
+    34,
+    35,
+    9,
+    22,
+    [
+     " Website &bull;",
+     " Docs &bull;",
+     " Community &bull;",
+     " Blog &bull;",
+     " Changelog",
+     "",
+     " PyPI&nbsp;",
+     " Python Versions&nbsp;",
+     " Downloads&nbsp;",
+     " Codecov&nbsp;",
+     " License&nbsp;",
+     " Community&nbsp;",
+     " Follow @paradedb"
+    ]
+   ],
+   [
+    "equal",
+    35,
+    38,
+    22,
+    25
+   ],
+   [
+    "replace",
+    38,
+    39,
+    25,
+    26,
+    [
+     "The official Django integration for ParadeDB. Get started with the setup guide."
+    ]
+   ],
+   [
+    "equal",
+    39,
+    42,
+    26,
+    29
+   ],
+   [
+    "replace",
+    42,
+    48,
+    29,
+    35,
+    [
+     "|Component|Supported|",
+     "|--------------------|---------|",
+     "|Python|3.11+|",
+     "|Django|4.2+|",
+     "|PostgreSQL|15+|",
+     "|ParadeDB / pg_search|0.28.1+|"
+    ]
+   ],
+   [
+    "equal",
+    48,
+    50,
+    35,
+    37
+   ],
+   [
+    "replace",
+    50,
+    53,
+    37,
+    38,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    53,
+    54,
+    38,
+    39
+   ],
+   [
+    "replace",
+    54,
+    57,
+    39,
+    40,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    57,
+    58,
+    40,
+    41
+   ],
+   [
+    "replace",
+    58,
+    64,
+    41,
+    42,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    64,
+    65,
+    42,
+    43
+   ],
+   [
+    "replace",
+    65,
+    67,
+    43,
+    44,
+    [
+     "ParadeDB for Django is licensed under the MIT License."
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
  }
 }

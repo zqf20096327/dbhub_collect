@@ -3592,5 +3592,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7b86a1956d78": {
+  "identity": {
+   "one_liner": "基于 Nuxt 的待办事项全栈示例应用，集成 SSR、认证与数据库查询。",
+   "review": "Atidone 是一个使用 Nuxt 构建的待办事项管理演示应用，用于展示服务端渲染、GitHub OAuth 认证与数据库查询的组合方式。数据层使用 Turso（经 NuxtHub DB）与 Drizzle ORM，支持开发与部署时的自动数据库迁移，并提供 pnpm 安装、本地开发与 NuxtHub/Cloudflare 部署流程。适合学习 Nuxt 全栈开发流程的开发者参考。",
+   "highlights": [
+    "使用 nuxt-auth-utils 内置认证，并支持 GitHub OAuth 登录与密封会话（sealed sessions）",
+    "通过 NuxtHub DB 使用 Turso 数据库与 Drizzle ORM，开发及部署时自动执行数据库迁移",
+    "在 Nuxt DevTools 中嵌入 Drizzle Studio 查看数据表，支持 pnpm dev --remote 连接远程数据库"
+   ],
+   "use_cases": [
+    "作为 Nuxt 全栈开发（SSR、认证、数据库查询）的演示与参考示例",
+    "部署到 Cloudflare/NuxtHub 运行个人待办事项管理应用",
+    "学习 Drizzle ORM 与 Turso 数据库在 Nuxt 项目中的集成方式"
+   ]
+  },
+  "sha": "7b86a1956d78",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac14d7454dc9": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的可携式语义记忆层，提供 Core 引擎、SDK、MCP 服务与 CLI。",
+   "review": "AtomicMemory 为 AI Agent 提供跨会话的持久语义记忆，支持更正、澄清、删除等非追加式记忆操作。可通过托管云、本地 Docker 运行的开源 Core 或 TypeScript SDK 接入，并经 MCP 服务对接 Cursor、Claude Code 等 Agent 宿主。README 含基准测试结果表。本地模式需 Docker 与 OpenAI API key，SDK 仅限服务端使用。",
+   "highlights": [
+    "提供 correction-aware 记忆操作（supersede/clarify/delete/retain），记忆不限于追加式",
+    "通过 CLI、MCP 服务、TypeScript/Python SDK、框架适配器（LangChain、LangGraph、Vercel AI、OpenAI Agents、Mastra）等多种接入面使用同一记忆协议",
+    "支持 Hosted Cloud 与本地 Core 两种运行方式，本地模式可审计变更与检索路径"
+   ],
+   "use_cases": [
+    "为 AI Agent 应用提供跨会话持久上下文",
+    "通过 MCP 将记忆接入 Cursor、Claude Code、Codex、OpenCode 等宿主",
+    "在服务端应用中通过 TypeScript SDK 集成自托管记忆服务"
+   ]
+  },
+  "sha": "ac14d7454dc9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e156911170a1": {
+  "identity": {
+   "one_liner": "Windows 平台的 GPU 渲染数据库客户端，用 Rust 编写",
+   "review": "Locus 是面向 Windows 10/11（64 位）的数据库客户端，采用 Rust 与 GPUI 实现 GPU 渲染界面。支持 MySQL/MariaDB、PostgreSQL、SQLite、Redis 内置连接，Oracle 和 SQL Server 通过随附的 sidecar.exe 辅助进程连接。查询结果流式加载，不阻塞输入与滚动，可服务端取消。提供 Production 连接只读保护（定时解锁、逐条写确认、审计日志）、SSH 隧道、密码存入 Windows 凭据管理器、CSV/Excel 导入与多种格式导出、内置 MCP 服务器（默认关闭）。提供安装包、便携 zip 和单文件 exe 三种发行形式，未做代码签名，遵循 AGPL-3.0。",
+   "highlights": [
+    "支持 MySQL/MariaDB、PostgreSQL、SQLite、Redis 内置连接，Oracle 与 SQL Server 通过打包的 sidecar.exe（Go 驱动）连接",
+    "查询结果流式写入网格，支持服务端取消；Production 连接默认只读，写入需定时解锁、逐条确认并记录审计日志",
+    "支持 SSH 隧道、密码存储于 Windows Credential Manager、CSV/Excel 导入、导出 CSV/xlsx/JSON/SQL INSERT/Markdown/HTML，并内置监听 127.0.0.1 的 MCP 服务器（默认关闭、需令牌）"
+   ],
+   "use_cases": [
+    "在 Windows 上连接管理 MySQL、PostgreSQL、SQLite、Redis、Oracle、SQL Server 等多种数据库并执行查询",
+    "需要对生产环境连接做只读保护、写入确认与审计记录的操作场景",
+    "通过 MCP 协议让 Claude Code、Cursor 等客户端访问数据库（可设只读/读写权限）"
+   ]
+  },
+  "sha": "e156911170a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33bcd78f3d6e": {
+  "identity": {
+   "one_liner": "接入 Prisma 与 PostgreSQL 的自动数据变更追踪库，基于 WAL 变更捕获与上下文关联。",
+   "review": "pgstack-prisma 是一个 Prisma 扩展包，通过读取 PostgreSQL Write-Ahead Log 实现变更数据捕获，并借助 Prisma extension 与 Express 中间件将应用上下文（用户、API 端点等）附加到变更记录，存入 audit.changes 表。使用前需启用 Node.js PostgreSQL adapter 并用 withPgStackExtension 包装客户端。以 LGPL-3.0 许可分发，另提供含 worker 与队列的云方案。",
+   "highlights": [
+    "通过 PostgreSQL Write-Ahead Log 实现变更数据捕获，可记录经由直接 SQL 执行的变更",
+    "支持通过 Prisma extension 传递应用上下文（who/where/how）并与底层变更关联",
+    "无需修改现有表结构，变更以结构化格式存储于 audit.changes 表"
+   ],
+   "use_cases": [
+    "为合规或客服场景生成带上下文的审计日志",
+    "查询历史数据（time travel）与按变更记录执行回滚",
+    "排查应用问题根因与追踪分布式系统中的数据变更"
+   ]
+  },
+  "sha": "33bcd78f3d6e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9d1a96ac31f": {
+  "identity": {
+   "one_liner": "键盘驱动的终端表格数据浏览器，基于 Polars 引擎读写多格式数据",
+   "review": "tuitab 是一个 Rust 编写的终端应用，用于在终端内浏览和编辑 CSV、JSON、YAML、TOML、Parquet、Excel、SQLite、DuckDB 等格式的表格数据。它采用 Polars 引擎和 ratatui 界面，提供 vim 风格导航。项目已冻结在 0.11.x 版本，后续开发转移到独立项目 rowq，两者可并存安装。支持管道输入、glob 模式合并多文件及 MCP 服务器模式。",
+   "highlights": [
+    "读取 CSV（自动分隔符）、JSON/JSONL、YAML、TOML、Parquet、Arrow、Excel、SQLite、DuckDB 等格式，并可另存为其他格式实现转换",
+    "支持透视表、跨文件 JOIN（INNER/LEFT/RIGHT/OUTER/ANTI/SEMI）、计算列、窗口函数及直方图等终端内图表",
+    "编辑 SQLite/DuckDB 表时逐条展示待执行的 ALTER/UPDATE/INSERT/DELETE 语句，确认后在单事务中执行"
+   ],
+   "use_cases": [
+    "在终端中快速查看、筛选、排序大型 CSV/JSONL/Parquet 文件，无需启动图形工具",
+    "对多格式数据文件做格式转换、透视汇总、跨文件 JOIN 与差异比较",
+    "直接在终端编辑 SQLite/DuckDB 数据表并写回原文件，或从零创建带类型约束的数据库表"
+   ]
+  },
+  "sha": "d9d1a96ac31f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9392677ac776": {
+  "identity": {
+   "one_liner": "本地 Web 应用，将 PostgreSQL/SQLite 数据库可视化为图并以表格编辑行",
+   "review": "SQL Graph Studio 是一个运行在本地的 Web 应用，将 PostgreSQL 或 SQLite 数据库展示为图，并支持像电子表格一样操作行数据。用户通过 PostgreSQL 连接字符串（如 Supabase、Neon）或 SQLite 文件连接，可查看主外键关联、查找表间路径、执行只读 SQL 查询。编辑需表有主键且数据库用户有更新权限；SQLite 以副本方式只读打开。需 Node 26，采用 MIT 许可证。",
+   "highlights": [
+    "将 PostgreSQL 或 SQLite 数据库以图形式展示，悬停主键/外键可查看关联表，并提供两表间路径查找",
+    "提供电子表格式行编辑，支持排序、筛选、填充、撤销/重做，以及与 Excel、Google Sheets 之间的复制粘贴",
+    "支持在 .env 中以 DATABASE_URL_名称 格式配置多个数据库并切换，可配合编码代理按主题分组表"
+   ],
+   "use_cases": [
+    "需要以图方式查看 PostgreSQL 或 SQLite 数据库表之间关联结构的场景",
+    "以电子表格操作方式直接编辑带主键的 PostgreSQL 表数据的场景",
+    "在多个数据库（如不同应用、部门或环境）之间切换管理的场景"
+   ]
+  },
+  "sha": "9392677ac776",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c82e42e04772": {
+  "identity": {
+   "one_liner": "自托管家庭财务追踪应用，覆盖账户、预算、净资产、税务与退休档案。",
+   "review": "Pécule 是一个面向单户家庭的免费开源（AGPL-3.0）自托管财务管理应用，支持账户交易、预算信封、净资产、发票与文档归档、法国税单与工资单读取、退休测算，并可选接入自有 AI 提供商及 MCP server。数据保留在用户服务器或本机数据库中，支持 Docker、桌面应用及 Node.js 部署，界面提供法、英、德、意、西五种语言。",
+   "highlights": [
+    "支持银行只读接入（Enable Banking/PSD2）、OFX/QIF/CSV 文件导入及手动录入多种数据来源",
+    "内置 MCP server，提供 82 个工具供外部 AI 助手读取与操作，凭 passkey 登录",
+    "批量导入文档时可读取工资单、税单、对账单等并校验算术，写入前需人工确认且可撤销"
+   ],
+   "use_cases": [
+    "在自家服务器或 NAS 上运行，供家庭成员分别管理共用与私人账户",
+    "逐年读取法国税务通知与工资单，进行税额、边际税率及退休金情景分析",
+    "通过自有 AI 提供商（Anthropic、OpenAI、Ollama 等）语音或文字查询财务并执行操作"
+   ]
+  },
+  "sha": "c82e42e04772",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "300b1e16e86b": {
+  "identity": {
+   "one_liner": "将细粒度授权策略编译为 SQL 并在 PostgreSQL 中执行的 Go 库",
+   "review": "Verdict for Go 用于编写授权策略（.vd 文件），将其编译为参数化 SQL 并在应用已有的 PostgreSQL 连接、事务上执行。支持角色检查、关系、递归层级、属性与 deny 覆盖，需 Go 1.25 及 pgx/v5 或 database/sql 适配器。提供运行时策略编译与 verdict-gen 生成类型化客户端两种使用方式，含表结构校验与测试替身生成。",
+   "highlights": [
+    "策略编译为单条参数化 SQL，运行在现有 pgx 连接、池或事务上（WithTx/WithConn）",
+    "支持角色检查、关系、递归层级、属性条件与显式 deny 覆盖；提供 Authorize/Enforce/Filter 及 IsAuthorizedSQL 等 SQL 组合接口",
+    "提供 verdict-gen 代码生成：类型化客户端、可审查的 sql/*.gen.sql、fake 测试替身及轻量 aot 运行时；VerifyTables 校验表结构与排序规则"
+   ],
+   "use_cases": [
+    "单资源读写的授权检查与 RPC 守卫，区分 403 与 404 语义",
+    "分页、排序或计数列表的数据库内集合过滤，避免 N+1 查询",
+    "基于已有 PostgreSQL 表实现 RBAC/ReBAC/ABAC 授权，并需要事务内未提交数据可见"
+   ]
+  },
+  "sha": "300b1e16e86b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de426c7ca687": {
+  "identity": {
+   "one_liner": "面向 laravel-rust 的数据库级多租户扩展，自动路由租户连接并默认 fail-closed。",
+   "review": "laravel-tenanted 是 laravel-rust 框架的多租户库，采用 database-per-tenant 模式：每个租户独立数据库（SQLite 默认，另支持 PostgreSQL、MySQL、LiteBucket），无 tenant_id 列。租户经由 session、路径前缀、子域名或请求头解析，配合 Policy 在中央库校验成员资格后打开租户库；未配置授权器时生产环境拒绝启动。需 laravel-rust 0.2+ 与 Rust 1.99+。",
+   "highlights": [
+    "提供 .with_tenancy() 一行启用租户隔离，支持 session/path_prefix/subdomain/header 四种解析器",
+    "缓存、文件存储、队列任务、广播频道自动按 tenant:{id} 前缀隔离；未授权请求默认拒绝",
+    "内置 tenant:create/list/migrate/evict/delete 五个 Artisan 命令及 TenantIsolationAudit 测试工具"
+   ],
+   "use_cases": [
+    "每个客户独立数据库的 SaaS 多租户应用",
+    "需要按租户隔离缓存、存储与后台任务的全栈隔离场景",
+    "本地 SQLite 部署（VPS/Kamal/Fly.io）或已有单服务器 PostgreSQL/MySQL 的团队"
+   ]
+  },
+  "sha": "de426c7ca687",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

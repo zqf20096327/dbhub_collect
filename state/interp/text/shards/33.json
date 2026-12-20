@@ -3464,5 +3464,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "370c68d55c79": {
+  "identity": {
+   "one_liner": "基于 Electron 的键盘优先 SQL 桌面客户端，支持多数据库连接与查询。",
+   "review": "data-peek 是一款本地运行的 SQL 桌面客户端，支持 PostgreSQL、MySQL、SQL Server、SQLite 和 ClickHouse（beta），面向需要快速查询数据库的开发者。提供 Monaco 编辑器、查询计划树、Watch Mode 轮询、MCP 服务器与 AI 辅助等功能。凭据经操作系统钥匙串加密，无遥测。源码 MIT 许可，预构建应用个人使用免费，盈利性机构需 Pro 许可证。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQL Server、SQLite 与 ClickHouse（beta，仅查询浏览）连接，可经 SSH 隧道访问",
+    "提供 EXPLAIN ANALYZE 计划树、查询基准（avg/p90/p95/p99）、Watch Mode 定时重跑与 Time Machine 结果对比",
+    "内置可选 MCP 服务器，读取受限且只读，写入操作需在应用内批准；支持接入已安装的 Claude Code 等 CLI 或自有 API 密钥"
+   ],
+   "use_cases": [
+    "开发者日常快速查询、浏览与编辑数据库数据，含内联编辑与结果导出（CSV/JSON/SQL INSERT/Markdown）",
+    "通过 EXPLAIN 分析、Schema Intel 诊断与 CLI doctor 检查索引缺失、表膨胀等 schema 问题",
+    "借助 Watch Mode、定时查询与仪表盘持续观察数据变化，或通过 MCP 让 AI 代理在受控前提下访问数据库"
+   ]
+  },
+  "sha": "370c68d55c79",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ad601fff5b5": {
+  "identity": {
+   "one_liner": "本地 OCR 截图文字索引搜索工具，基于 PaddleOCR、SQLite 与 gpui",
+   "review": "gyotaku 用 OCR 读取用户截图中的文字并建立可搜索索引，索引已有截图工具保存的文件夹（自身不截图），全部处理在本地离线完成，支持 Linux、Windows、macOS。快捷键唤起搜索窗口，匹配文字在图中原位高亮，可复制文本、选中行或图片。首次运行需下载 OCR 模型，依赖 Rust 1.95+ 构建。",
+   "highlights": [
+    "通过 PaddleOCR 读取截图内文字并用 SQLite 索引，搜索结果在原位高亮匹配文字，可复制文本、选中文本行或图像",
+    "完全离线运行，除首次下载模型外无需网络；README 给出的指标包括 5000+ 截图下每按键 1-10ms 搜索延迟、每千张截图约 30MB 磁盘占用",
+    "提供各平台安装脚本、deb/rpm 包与 Windows setup，后台索引以空闲优先级运行，支持 systemd/XDG autostart、登录启动等后台方式"
+   ],
+   "use_cases": [
+    "需要在大量历史截图中按记忆中的文字内容检索截图",
+    "希望截图搜索不依赖云服务、本地离线处理",
+    "使用 GNOME/KDE/sway/Hyprland 等桌面环境并想绑定快捷键唤起搜索窗口"
+   ]
+  },
+  "sha": "7ad601fff5b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0cb10be3ad97": {
+  "identity": {
+   "one_liner": "自托管宠物健康与照护追踪应用，基于 SvelteKit 与 SQLite。",
+   "review": "EinVault 是部署在自有硬件上的宠物健康与照护追踪工具，覆盖档案、日志、用药、耗材、提醒等模块，数据存储在本地 SQLite 中，不依赖云端。它支持管理员、成员、照护者三级角色，适合家庭或多人协作管理宠物日常照护。生产部署要求 Docker Engine 24+、Compose v2 及提供 TLS 的反向代理，提醒令牌、双因素等通过环境变量配置。",
+   "highlights": [
+    "包含伴侣档案、每日日志、笔记、健康记录、用药与耗材、事件追踪、活动记录等功能模块",
+    "提供 Bearer-token API 与个人可撤销的 ICS 日历订阅链接，供脚本、智能按钮和日历应用读取数据",
+    "以单个 Docker 容器运行，内置 SQLite 数据库与 ffmpeg，可选开启视频转码为 H.264 MP4"
+   ],
+   "use_cases": [
+    "在家庭服务器或 homelab 环境中集中记录多只宠物的健康、用药与日常活动",
+    "为临时照护者（如代喂、寄养人员）生成可打印的一页照护清单或授予班次内访问权限",
+    "通过 API 或日历订阅将宠物照护数据接入脚本、智能按钮或 Home Assistant"
+   ]
+  },
+  "sha": "0cb10be3ad97",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43004a755d14": {
+  "identity": {
+   "one_liner": "PostgreSQL 数据脱敏工具，克隆数据库时替换敏感字段。",
+   "review": "pg_anon 是一个面向 PostgreSQL 的数据脱敏（伪名化）命令行及 REST API 工具，用于在导出数据时将敏感字段替换为随机或哈希值，再恢复到目标库。工作流为 init、create-dict（扫描生成字典）、dump、restore，支持通过 Python 字典文件自定义脱敏规则与脱敏函数。README 说明其结果仍属个人数据，并非 GDPR 意义上的不可逆匿名化。",
+   "highlights": [
+    "支持 CLI（pg_anon）与 REST API 服务（pg_anon_api，提供 /docs OpenAPI 文档）两种使用方式",
+    "提供 create-dict 扫描模式，可基于元字典的名称规则与数据正则规则自动检测敏感字段并生成敏感字典",
+    "提供 view-fields 与 view-data 只读预览命令，可在写入前检查字段的脱敏规则和脱敏后的实际数据"
+   ],
+   "use_cases": [
+    "为测试、预发布环境生成保留表结构、行数与关联关系的脱敏数据库副本",
+    "为数据分析、支持培训、演示等场景准备不包含真实敏感值的数据",
+    "需将数据库提供给外包人员等第三方时，降低个人数据与机密业务信息的暴露"
+   ]
+  },
+  "sha": "43004a755d14",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b76bff59dd7a": {
+  "identity": {
+   "one_liner": "基于 ICMP/UDP 的 Ping 与 Traceroute 测量框架",
+   "review": "HiPerConTracer 是一个用 C++ 编写的 Ping/Traceroute 测量框架，用于在网络站点间定期执行连通性测量。核心工具支持 ICMP 与 UDP 双协议、多宿主并行运行，并在 Linux 上提供纳秒级时间戳；配套框架包含结果查看、转换、同步、数据库导入（MariaDB/MySQL、PostgreSQL、MongoDB）与查询等工具。适用于需要采集、汇总并存入数据库的网络测量场景。可通过多种系统包管理器安装，亦支持源码编译，采用 GPL 许可证发布。",
+   "highlights": [
+    "支持 ICMP 与 UDP 多传输协议测量，并提供共享/静态库 libhipercontracer 供其他软件集成",
+    "附带 Viewer、Results、Sync、Importer、Query 等工具，可将结果文件导入 MariaDB/MySQL、PostgreSQL 或 MongoDB 并查询",
+    "支持 Linux 与 FreeBSD 等多平台，Linux 上提供软件/硬件纳秒级时间戳，并提供 Ubuntu、Debian、Fedora、OpenSUSE、Alpine、FreeBSD、Homebrew 等安装包"
+   ],
+   "use_cases": [
+    "在多个站点间定期执行 Ping/Traceroute 测量并采集结果",
+    "将测量节点数据经 RSync/SSH 同步到 Collector 服务器并导入 SQL/NoSQL 数据库",
+    "将测量功能以库形式集成到其他软件中"
+   ]
+  },
+  "sha": "b76bff59dd7a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c9bfb3cbe74": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理运行平台，以员工模型管理代理的身份、沙箱与任务",
+   "review": "covey 是一个自托管平台，用于在组织内运行 Claude Code、Codex 等引擎驱动的 AI 代理。每个代理拥有独立容器沙箱、持久主目录、凭据与任务 backlog，权限限制由平台在运行时之外集中强制执行。控制面为单个 Go 二进制加 PostgreSQL，适用于需要在自有基础设施中托管代理运行的团队，许可证为 AGPL-3.0。",
+   "highlights": [
+    "每个代理有独立容器沙箱、持久主目录、独立凭据与任务 backlog；密钥由 secrets broker 按次运行短期发放，不进入沙箱",
+    "守卫与审批在运行时之外集中强制执行且 fail-closed；运行全程录制（含截图），按代理和模型统计成本，提供全局停止开关",
+    "支持可插拔目标系统（Jira、GitLab、Zammad、M365、浏览器、MCP 等）与可替换引擎（Claude Code、Codex、SevenCode、educa AI），状态存于 PostgreSQL，记忆为可用 pgvector 索引的可编辑 Markdown 页面"
+   ],
+   "use_cases": [
+    "通过 webhook、定时或手动唤醒代理，执行工单应答（Zammad/Zendesk）、代码开发（Jira/GitLab 开 MR）或无头浏览器 QA 测试",
+    "在自有服务器上部署：Docker Compose 一键启动，或经安装脚本获取二进制并校验 SHA-256，可搭配远程 runner 运行沙箱",
+    "需要人工审批关键动作、按代理核算费用、通过桌面/移动应用与代理对话并批准操作的组织"
+   ]
+  },
+  "sha": "0c9bfb3cbe74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3bb1786460f": {
+  "identity": {
+   "one_liner": "自托管的 OpenTelemetry/LLM agent trace 数据库，Rust 单二进制实现",
+   "review": "NightsWatchDB 是一个面向 LLM 与 agent trace 的自托管数据库，以单个 Rust 二进制运行，数据存本地磁盘或对象存储。核心机制包括：同一 trace 的 span 相邻存放、去重后的消息文本只存一次、独立的消息级文本索引。目前处于早期开发阶段，无认证和 TLS，不支持 PromQL，未达生产可用。",
+   "highlights": [
+    "通过 OTLP gRPC 和 OpenTelemetry Arrow 接收 traces、logs 与 metrics，HTTP 接口支持读取 trace、token 统计、全文搜索及事后附加评分与标注",
+    "提供只读 PostgreSQL wire protocol 端点，psql、DBeaver 和 Grafana 可直接用 SQL 查询存储数据",
+    "查询时通过语义约定重命名表匹配新旧属性名（如 http.method 与 http.request.method），不重写已存数据；支持 --object-store 将数据存入 bucket"
+   ],
+   "use_cases": [
+    "自托管存储与查询 LLM/agent 产生的 OpenTelemetry traces",
+    "用 psql 或 Grafana 通过 SQL 检索 traces、logs 和 metrics",
+    "对 agent trace 消息文本做全文搜索并附加评分/标注"
+   ]
+  },
+  "sha": "d3bb1786460f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2532ad88ea14": {
+  "identity": {
+   "one_liner": "纯协议实现的 Sub2API 号池自愈与 OpenAI Codex 2FA 自动重登工具",
+   "review": "该项目提供 Web 工作台，用于同步 Sub2API 号池、自动巡检 401 或 Token 过期账号，并通过 curl_cffi TLS 指纹与 Sentinel PoW 协议完成 2FA 重登，调用管理接口原地覆写账号凭证。适合运维 Sub2API 号池、持有邮箱-密码-2FA 底料的用户。依赖 Python 环境与 .env 配置，运行于本地端口 5030。",
+   "highlights": [
+    "通过 curl_cffi TLS 指纹与 Sentinel PoW 协议完成 OAuth 重登，无 Playwright/Chromium 浏览器依赖",
+    "支持后台定时自动巡检，将 401/异常且配齐 2FA 的账号加入自愈队列，含单号 15 分钟失败冷却",
+    "提供多种导出格式：sub2api-data 批量导入 JSON、Codex auth.json 数组、refresh_token/access_token 及 CSV"
+   ],
+   "use_cases": [
+    "运维 Sub2API 号池，自动诊断并修复 401/Token 过期账号",
+    "批量导入新账号并枚举付费工作空间建池",
+    "本地生成与导出 Codex OAuth 凭证及 Token 清单"
+   ]
+  },
+  "sha": "2532ad88ea14",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3dbd73af678e": {
+  "identity": {
+   "one_liner": "本地运行的机型发动机选型决策支持工具，含受限代理与敏感性分析",
+   "review": "Vector 707 是一个本地决策支持应用，用于初步机队研究中筛选已发布的空客与波音发动机配型，比较任务成本与 CO₂ 排放，并测试燃油价格敏感性。它内置 13 个机型、52 个具体配型的目录，采用有界代理执行证据核查、Pareto 分析与目标切换比较。提供单 HTML 离线版与 Node.js 全栈版（SQLite、HTTP API、可选 Ollama 工具调用）。示例数据为虚构，文档明确禁止用于适航、放行或飞行规划。",
+   "highlights": [
+    "目录覆盖 5 个家族 13 个机型共 52 个具体发动机配型，附带来源链接与假设披露",
+    "支持 Pareto 分析、燃油价格敏感性测试、CSV 批量导入及 HTML/CSV/JSON 导出",
+    "提供 Node.js HTTP API、SQLite 持久化，并可通过 Ollama 本地模型实现工具调用"
+   ],
+   "use_cases": [
+    "初步机队研究中的发动机配型筛查与多目标比较",
+    "教学或案例演示中的假设性任务成本与排放分析",
+    "对燃油价格变动下选型结论稳定性的敏感性检验"
+   ]
+  },
+  "sha": "3dbd73af678e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd8f3875aacd": {
+  "identity": {
+   "one_liner": "一组可执行的后端故障复现实验，用同一断言对比损坏/修复两种实现",
+   "review": "该项目包含 20 个可运行的实验案例，覆盖重复支付、丢失更新、死锁、缓存击穿、消息重复投递等场景。每个案例提供配对的 broken/fixed 变体，两者通过同一个不变量断言判定。默认实验基于 SQLite 和进程内虚拟调度，无需 Docker 或外部服务；部分案例提供独立的 PostgreSQL 和 Redis 配套验证。适用于希望本地复现并测量后端故障行为的开发者。当前为公开开发预览版，非稳定发布。",
+   "highlights": [
+    "提供 20 个带确定性调度的可运行案例，每个案例包含配对的 broken/fixed 证据",
+    "使用版本化的案例与证据 schema，支持导出 JSON 观测结果用于审查或回归检查",
+    "默认实验使用 SQLite 和进程内虚拟调度，无需 Docker、密钥或在线服务；CI 覆盖 Linux、Windows、macOS"
+   ],
+   "use_cases": [
+    "本地复现重复支付、丢失更新、死锁等典型后端故障并获取 JSON 证据",
+    "将案例的断言与 JSON 观测导出用于回归检查",
+    "通过字段指南（幂等性计数、分布式事务提交与投递分离）学习相关模式"
+   ]
+  },
+  "sha": "dd8f3875aacd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4c3931629db": {
+  "identity": {
+   "one_liner": "在 SQLite/DuckDB/Postgres/MariaDB 上运行的 PL/SQL 解释器",
+   "review": "sqlingpl 是一个以 Python 实现的 PL/SQL 解释器，直接在 SQLite、DuckDB、Postgres 或 MariaDB 上执行存储过程、函数、包、游标、异常处理与集合等 Oracle 风格代码，无需安装 Oracle。它提供 REPL、SQL*Plus 式 SET/事务控制，并可用 --translate/--rewrite 将脚本改写为目标方言；也可作为 Python 库嵌入，支持传入宿主已有的连接。注意 SAVEPOINT 仅 SQLite 支持，错误默认回滚并停止脚本。",
+   "highlights": [
+    "支持在 SQLite、DuckDB、Postgres、MariaDB 四种后端上运行 PL/SQL，可翻译为目标方言（--rewrite/--audit/--translate）",
+    "REPL 支持 SQL*Plus 约定、行编辑、TAB 补全，脚本可通过 @/@@/START 传参调用",
+    "提供 Python 库接口（Interpreter），可共享宿主已有连接，NUMBER 以 Decimal 传递"
+   ],
+   "use_cases": [
+    "在无 Oracle 环境下编写和运行 PL/SQL 过程、函数、包的学习与教学场景",
+    "将已有 PL/SQL 脚本改写或审计为 Postgres/MariaDB/DuckDB 方言的迁移前期分析",
+    "在 Python 应用中嵌入 PL/SQL 执行能力，复用应用已有的数据库连接"
+   ]
+  },
+  "sha": "c4c3931629db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d4d7ffb40d6": {
+  "identity": {
+   "one_liner": "单二进制 Rust CLI，为 SQLite/Excel/Parquet 生成语义化 Git diff",
+   "review": "git-unveil 是用 Rust 编写的命令行工具，通过 Git 的 textconv 机制将 SQLite、Excel、Parquet 等二进制文件在 git diff 和 Pull Request 中的差异输出替换为表格行、单元格级别的语义化对比。提供 git unveil install/doctor/uninstall 等子命令管理仓库配置，支持终端、Markdown、JSON 输出格式，并提供 GitHub Action 用于 PR 差异摘要。安装依赖 Cargo；Parquet 支持为 Preview 状态，大文件不做逐行 diff；DOCX、PDF 等编解码器为实验性功能。采用 MIT/Apache-2.0 双许可。",
+   "highlights": [
+    "支持 SQLite（schema DDL + 主键排序行增量）、Excel（单元格级 diff、可选公式）、Parquet（Preview 状态）及 Git LFS 指针的差异提取",
+    "提供 git unveil install/doctor/uninstall 子命令配置 textconv，diff 输出支持 terminal、Markdown、JSON 三种格式",
+    "包含 GitHub Action，在 fork PR 场景下将完整 Markdown diff 写入 Job Summary 并跳过评论步骤"
+   ],
+   "use_cases": [
+    "在 git diff 中查看 SQLite 数据库或 Excel 表格的行级、单元格级变更",
+    "在 GitHub Pull Request 中以语义化摘要替代二进制文件的差异占位提示",
+    "在 CI 流水线中以 JSON 格式输出文件差异并结合 --exit-code 做变更检测"
+   ]
+  },
+  "sha": "5d4d7ffb40d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69519166ff0c": {
+  "identity": {
+   "one_liner": "基于地图可视化印尼 CASN（CPNS/PPPK）招录职位的 Next.js 应用",
+   "review": "CASNMap 从印尼国家公共机构 SSCASN BKN 的公开 API 拉取招录职位数据，存入本地 SQLite（含 R-Tree 空间索引与 FTS5 全文检索），并通过 MapLibre GL JS 提供交互式地图展示，支持按地点半径、学历、职位类型、薪资区间等条件筛选。面向 CPNS 与 PPPK 应试者，也可通过 Docker 部署。",
+   "highlights": [
+    "数据实时同步自官方 BKN API（api-rekrutmen.bkn.go.id），后台每 15 分钟自动刷新",
+    "提供'在我附近'定位搜索（Geolocation API）与 5/100 公里半径筛选，以及职位密度热力图模式",
+    "使用 Node.js 22 内置 node:sqlite 数据库，包含 R-Tree 空间扩展与 FTS5 全文检索，无需 PostgreSQL/Docker 即可运行"
+   ],
+   "use_cases": [
+    "CPNS/PPPK 应试者按地理位置查找附近开放的招录职位",
+    "按学历、职位类型（CPNS/PPPK）、薪资区间、年龄范围等条件筛选职位",
+    "在离线样例数据模式下预览地图可视化功能"
+   ]
+  },
+  "sha": "69519166ff0c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

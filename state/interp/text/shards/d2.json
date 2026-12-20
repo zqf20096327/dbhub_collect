@@ -3760,5 +3760,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "699f577c46dc": {
+  "identity": {
+   "one_liner": "用于采集并可视化 PostgreSQL 内部统计数据的扩展与命令行工具组合",
+   "review": "pg_statviz 由 PostgreSQL 扩展和 Python 命令行工具组成：扩展通过 pgstatviz.snapshot() 函数采集数据库的累积与动态统计快照存入表，工具用 pandas 和 Matplotlib 从快照生成指定时间范围的时序图表，覆盖连接、锁、WAL、等待事件等模块。需 PostgreSQL 超级用户或 pg_monitor 角色权限，工具要求 Python 3.11+。可选 --ai 参数调用云端或本地视觉模型生成带图表解读的 HTML 报告。",
+   "highlights": [
+    "提供 pgstatviz.snapshot() 快照函数，将统计数据存于 pgstatviz 模式下的表，支持按时间表达式删除旧快照",
+    "命令行工具包含 17 个分析模块（连接、锁、WAL、I/O、等待事件、复制、事务等），支持指定 ISO 8601 日期范围和输出目录",
+    "可选 AI 分析模式，支持 Claude、Gemini、OpenAI 兼容端点及 Ollama 本地模型，需视觉能力模型，生成含图表和评述的 HTML 报告"
+   ],
+   "use_cases": [
+    "通过 cron 等调度器定期采集 PostgreSQL 统计快照，跟踪数据库随时间变化的运行状态",
+    "对指定时间范围的锁等待、缓冲区写入、缓存命中率等指标生成可视化图表，用于排查和调优参考",
+    "使用 Ollama 本地模型或 OpenAI 兼容端点，在内网环境生成逐模块的图表解读报告"
+   ]
+  },
+  "sha": "699f577c46dc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e2518e2bb23": {
+  "identity": {
+   "one_liner": "Tempo 链数据索引器，将区块数据写入 PostgreSQL 与 ClickHouse 双层存储并经 SQL、HTTP API、CLI 查询",
+   "review": "tidx 从 Tempo 节点摄取区块、交易和日志，写入 PostgreSQL（热数据 OLTP 点查）与 ClickHouse（全量归档 OLAP 分析）两类存储，通过 engine/source 参数路由查询。适用于需要结构化链上数据但不想自建索引管道的开发者，可支撑区块浏览器、仪表盘等应用。支持按 ABI 签名解码事件与函数调用数据，无需预注册；启用 retention 后可通过 pg_keep 配置 PostgreSQL 热窗口，历史数据从 RPC 仅解码一次。",
+   "highlights": [
+    "分层存储：PostgreSQL 热窗口 + ClickHouse 全量归档，通过 engine/source 参数路由查询，包含 pg_clickhouse FDW 路径",
+    "按 ABI 签名查询解码后的事件或函数 calldata，无需预先注册",
+    "提供 HTTP API、SQL 查询和 CLI；sync 与 serve 可分离部署，serve 无状态可水平复制"
+   ],
+   "use_cases": [
+    "构建 Tempo 链区块浏览器、分析仪表盘",
+    "钱包余额查询与代币/DEX 活动追踪",
+    "需要免自建管道直接以 SQL 或 REST 访问结构化链上数据的应用"
+   ]
+  },
+  "sha": "6e2518e2bb23",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b8595209924": {
+  "identity": {
+   "one_liner": "自托管的观看状态与播放进度同步中枢，连接多台媒体服务器与 Trakt",
+   "review": "Plekt 是一个自托管应用（原名为 Plembfin），用于在 Plex、Emby、Jellyfin、Silo、Trakt、Simkl 之间同步已看/未看状态和续播进度，并把观看记录集中存于本地 SQLite。面向拥有多台媒体服务器或朋友共享服务器的用户。部署支持 Docker、Windows 安装包和 Node.js 运行；写入操作会修改服务器状态，README 要求先做备份。",
+   "highlights": [
+    "将观看状态和续播进度集中记录于本地 SQLite，并在多台 Plex/Emby/Jellyfin 服务器与 Trakt、Simkl 间双向同步",
+    "支持可恢复的 Full Sync 向导和按服务器配置的双向/只发/只收/仅监控同步角色，可选定参与同步的媒体库",
+    "从 TMDB、TheTVDB、Fanart.tv、OMDb 获取元数据，并连接 Overseerr/Jellyseerr 读取请求与可用性"
+   ],
+   "use_cases": [
+    "在多台自有或朋友共享的 Plex/Emby/Jellyfin 服务器之间保持已看状态一致",
+    "更换或重建媒体库后恢复观看记录与续播进度",
+    "在 Trakt/Simkl 与媒体服务器之间汇总统一观看历史"
+   ]
+  },
+  "sha": "6b8595209924",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c9bc747e66e": {
+  "identity": {
+   "one_liner": "Money Manager Ex 的数据库结构文档，定义 SQLite 表结构与实体关系",
+   "review": "该仓库提供 Money Manager Ex（MMEX）的数据库模式说明，包含完整的 tables.sql 与 Mermaid ER 图，覆盖账户、交易、资产、投资、定期交易、自定义字段与标签等表。README 还按账户类型拆分关系图，说明 Stock v2 的变更（如 Shares Account 弃用、LOT 追踪），并提供初始分类/子类别层级。部分关系（如标签、附件）使用文本类型字段而非外键，数据库层无法强制约束。适合需要直接读取或分析 MMEX 数据文件的开发者。",
+   "highlights": [
+    "提供 tables.sql 定义完整 SQLite 表结构，并以 Mermaid ER 图展示全部表关系",
+    "记录基于文本类型字段的多态关系（CUSTOMFIELD、ATTACHMENT、TAG 等），这些关系不在 SQL 层强制执行",
+    "说明 Stock v2 变更，包括 Shares Account 弃用、买卖交易编码及基于 SHARELOT 的批次追踪"
+   ],
+   "use_cases": [
+    "直接查询或分析 MMEX 的 .mmb SQLite 数据文件",
+    "开发读取 MMEX 数据库的第三方工具或报表",
+    "了解资产重估公式（VALUECHANGE 指数复利）与投资账户数据流"
+   ]
+  },
+  "sha": "5c9bc747e66e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b55f06c3dcbb": {
+  "identity": {
+   "one_liner": "面向 Java 21 和 Kotlin 的 ORM，将 SQL 查询以纯 Java 代码表达并类型检查。",
+   "review": "Daobab 是一个 Java/Kotlin ORM，把整条查询写成类型安全的 Java 表达式，避免 JPQL 字符串和 XML。其核心机制是把列定义为可跨实体复用的 Java 接口，实体为不可变的 map 支撑对象，不使用代理或字节码增强；同一查询对象可运行于 JDBC 数据库或内存集合。运行时依赖仅 slf4j-api，需 Java 21，采用 Apache 2.0 许可证，通过 Maven 使用。",
+   "highlights": [
+    "提供类型检查的查询构建，支持过滤、显式连接、聚合、子查询、事务和 CRUD 操作",
+    "同一查询对象可运行于 JDBC 数据库、内存集合、堆外缓冲或远程目标，并支持 MySQL、H2、PostgreSQL、Oracle、SQL Server 方言渲染 SQL",
+    "支持冻结查询预编译 SQL、按周期缓存查询结果，以及生成 Java、Kotlin 和 TypeScript 代码"
+   ],
+   "use_cases": [
+    "在 Java 21 项目中需要以编译期类型检查方式编写数据库查询",
+    "对同一查询逻辑需在数据库与内存集合上执行的场景",
+    "通过 DTO/record 和 Plate 投影构建 REST 响应，减少额外映射层"
+   ]
+  },
+  "sha": "b55f06c3dcbb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd335b010a80": {
+  "identity": {
+   "one_liner": "面向 Star Citizen 游戏公会的 ERP/CRM 单体仓库管理系统",
+   "review": "SAM 是一个为作者所在 Star Citizen 游戏组织构建的 ERP/CRM 单体仓库，提供成员与组织管理（Spynet）、实时协作 Wiki、舰队管理、活动与 Discord 同步、奖励与任务等功能。采用 Next.js、PostgreSQL、TypeScript、AWS 等技术栈，以 pnpm monorepo 组织代码，使用 AGPL-3.0 许可证。主要面向同类型游戏组织的内部管理使用。",
+   "highlights": [
+    "提供成员/组织管理、实时协作 Wiki、基于角色与属性的动态访问控制、舰队管理等活动管理功能",
+    "事件与 Discord 同步，包含游戏日志分析（击杀信息与 overlay）、奖励与薪资系统",
+    "基于 Next.js、PostgreSQL、AWS、TypeScript 构建，采用 pnpm monorepo 架构并附带架构文档"
+   ],
+   "use_cases": [
+    "游戏公会（尤其 Star Citizen 组织）的成员、舰队与活动管理",
+    "需要组织内部 Wiki、文档权限与任务/奖励系统的团队",
+    "需要与 Discord 事件同步并分析游戏日志的社区运营场景"
+   ]
+  },
+  "sha": "bd335b010a80",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c78f95f4ff12": {
+  "identity": {
+   "one_liner": "FastAPI+Celery 后端模板，含 Docker 开发环境与数据库迁移",
+   "review": "该仓库提供一套基于 FastAPI、Gunicorn、SQLAlchemy/Postgres、Celery/Redis 与 nginx 的后端应用模板，用于快速启动 API 服务。全部组件以 Docker 容器方式运行，开发模式支持源码挂载与热重载，数据库结构变更通过 Alembic 生成并应用迁移脚本，附带 hurl 健康检查、pytest 测试体系与压力测试脚本。适合需要现成项目骨架与完整开发测试流程的 Python 后端开发者。",
+   "highlights": [
+    "提供完全 Docker 化的本地开发环境，dev 模式下 uvicorn 与 Celery worker 均支持热重载",
+    "集成 Alembic 数据库迁移流程，可通过脚本自动生成并应用 schema 变更",
+    "包含 hurl 健康检查、pytest 单元/容器测试、testcontainers Redis 集成测试及 stress.sh 压力测试"
+   ],
+   "use_cases": [
+    "快速搭建包含异步任务队列（Celery/Redis）与关系型数据库的 API 服务",
+    "需要 Alembic 管理 Postgres 表结构变更的后端项目",
+    "需要 nginx 反向代理缓冲请求并承载并行客户端的部署场景"
+   ]
+  },
+  "sha": "c78f95f4ff12",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0cfbea6f57e5": {
+  "identity": {
+   "one_liner": "本地优先的 MCP 记忆 CLI，以 Markdown 文件与 SQLite 索引为 AI 助手提供带引用的上下文",
+   "review": "Mora 是一个单命令行程序（Go 编写，处于 beta 阶段），将笔记以 Markdown 文件存于本地 vault 并索引到本地 SQLite，通过 MCP 提供给 Claude Code、Codex 等代理。所有者可在终端确认、替换或撤销笔记，代理保存的笔记默认标记为待审。另有只读连接器可搜索 Gmail、iMessage、日历和文件；Mora 内部不含 LLM 调用。",
+   "highlights": [
+    "以本地 Markdown 文件存储、SQLite 索引，并通过 MCP 工具向代理提供简报与搜索，代理的写入需经所有者在终端确认",
+    "提供只读连接器读取 Gmail、iMessage、日历、文件、WhatsApp 和 GitHub Issues，其中 iMessage 连接器无网络调用",
+    "支持笔记的 review-by 日期、版本替换与撤销，并记录已交付给代理的笔记（mora given）；安装方式包括 macOS 签名应用、Homebrew、Linux 脚本与 go install"
+   ],
+   "use_cases": [
+    "为编码代理（Claude Code、Codex、Cursor 等 MCP 客户端）在项目间保存规则、决策、纠正与交接信息，并在会话开始时注入项目简报",
+    "在本地检索邮件、消息、日历与文件内容，为会议准备带引用来源的背景材料",
+    "审阅、确认或撤销代理保存的笔记，并查看哪些笔记曾被交付给代理"
+   ]
+  },
+  "sha": "0cfbea6f57e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77711a3bc4f4": {
+  "identity": {
+   "one_liner": "基于 Julia 工件分发的 QUBO 基准实例库，内置 SQLite 索引",
+   "review": "QUBOLib.jl 是 Julia 包，用于分发 QUBO 基准测试实例。实例以 Julia artifact 形式打包在 Artifacts.toml 中，首次调用 QUBOLib.access 时下载并复制到本地 qubolib 目录；实例索引用 SQLite 数据库存储，可经 SQLite.jl 与 DataFrames.jl 查询，模型从 HDF5 存档加载。数据由多来源集合组合而成，再分发前需查阅 DATASET.md 中的各集合许可条款。适用于需要本地化获取与检索 QUBO 实例的 Julia 用户。",
+   "highlights": [
+    "实例以 Julia artifact 形式经 Artifacts.toml 分发，首次访问时自动下载并复制到本地工作目录",
+    "提供基于 SQLite 的实例索引数据库，可配合 SQLite.jl 与 DataFrames.jl 查询集合与实例标识",
+    "0.2.8 至 0.2.10 版本统一选用 v0.2.7-data+10 数据发布，包含 9,294 个原始 QUBO、620 条精确捕获及 62 条来自 QUBOPreprocessing.jl 0.2.1 流水线的修复记录"
+   ],
+   "use_cases": [
+    "需要下载并本地使用 QUBO 基准实例的 Julia 项目",
+    "通过 SQL 查询按标识符筛选和加载 QUBO 模型的场景",
+    "需要获取数据集引用信息（如数据集 DOI 与来源集合引用）用于发表成果的工作"
+   ]
+  },
+  "sha": "77711a3bc4f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98ac43750dbc": {
+  "identity": {
+   "one_liner": "Rust 后台任务处理库，基于 apalis 框架并以 Postgres 作为任务队列后端。",
+   "review": "apalis-postgres 是 apalis 生态的 Postgres 存储后端，用于在 Rust 应用中实现基于数据库的后台任务队列。它提供轮询式与基于 NOTIFY 触发式两种存储实现，支持心跳检测与孤儿任务重新入队，并可自定义任务参数的序列化编解码。1.0 版本将所有对象收敛到 apalis schema；旧版数据库升级前需执行一次性迁移，否则迁移器可能因对象已存在而报错。适合已使用 Postgres 并希望复用现有数据库实现任务处理的 Rust 项目。",
+   "highlights": [
+    "提供 PostgresStorage（轮询）与 PostgresStorageFactory（基于 LISTEN/NOTIFY 的多任务类型共享存储）两种存储类型",
+    "支持心跳检测与孤儿任务重新入队，以及自定义任务参数编解码器",
+    "与 apalis worker 与中间件集成，可通过 apalis-board 监控任务"
+   ],
+   "use_cases": [
+    "在已有 Postgres 基础设施上实现后台任务/作业队列",
+    "需要多种作业类型共享连接或通过 NOTIFY 触发的任务处理",
+    "需要对任务执行进行监控管理的异步工作流场景"
+   ]
+  },
+  "sha": "98ac43750dbc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb189f6808c4": {
+  "identity": {
+   "one_liner": "本地可运行的模拟银行卡支付交换机，按BIN路由交易并支持故障切换与对账",
+   "review": "该项目用 FastAPI 和 PostgreSQL 实现一个小型卡支付交换机模拟器，可将发卡机构主机按 BIN 前缀路由，处理超时回退、撤销、存储转发、日结批处理与 CSV 对账。通过 API 或控制台可主动触发各类故障模式（宕机、超时、重复、拒付等），供测试自动化使用；配套 qa-automation-framework 仓库做端到端测试。所有卡号为公开测试号。",
+   "highlights": [
+    "按 BIN 前缀路由交易至模拟发卡主机，主机宕机或超时时切换到备用主机，超时场景先撤销再切换",
+    "支持撤销（reversal）与商户取消（void）分离处理，主机不可达时撤销进入存储转发队列并可重试",
+    "提供日结批处理、CSV 结算文件生成与对账接口，返回匹配、不匹配、缺失和重复项"
+   ],
+   "use_cases": [
+    "支付测试自动化：为端到端测试提供可控的失败注入目标",
+    "支付系统开发与培训：在本地演示交换机的路由、撤销、结算与对账流程",
+    "性能与混沌工程练习的配套组件，与 perf、chaos、security 等仓库协同使用"
+   ]
+  },
+  "sha": "eb189f6808c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10b077bb9238": {
+  "identity": {
+   "one_liner": "运行于浏览器的中世纪多人在线角色扮演游戏，服务端权威模拟加 WebSocket 同步",
+   "review": "Valdoria 是一个在浏览器中运行的中世纪题材 MMORPG，采用 TypeScript、Three.js、Node.js、WebSocket 和 SQLite 构建。玩家通过网页进入，无需安装客户端。游戏包含四种职业、采集职业、玩家间拍卖行和实时战斗；账号需管理员审批后创建。服务端以每秒 20 个周期模拟世界，客户端只发送操作意图，由服务端校验后向周围玩家广播状态，适合想直接在浏览器中体验多人游戏世界的玩家。",
+   "highlights": [
+    "服务端权威架构：客户端仅发送意图，服务端以每秒 20 个周期验证并广播状态，按 110 米兴趣区域向各玩家发送快照",
+    "程序化生成：城市、特效、界面与音效主要由代码生成，使用基础几何体、canvas 纹理和 WebAudio 合成音频",
+    "安全与部署机制：scrypt 密码哈希、SHA-256 会话令牌、连接与消息大小限制、仅监听 127.0.0.1 并通过 Cloudflare Tunnel 对外提供服务"
+   ],
+   "use_cases": [
+    "与朋友在同一持久世界中体验浏览器端多人角色扮演游戏",
+    "学习权威服务端、区域兴趣管理、客户端预测与插值等网络同步机制的实现参考",
+    "本地部署运行（README 提供安装说明），用于研究 TypeScript/Three.js/Node 全栈游戏的工程结构"
+   ]
+  },
+  "sha": "10b077bb9238",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b81c9475bf2": {
+  "identity": {
+   "one_liner": "本地优先的 AI 智能体共享记忆层，Markdown 笔记编译为可验证 MCP 记忆服务",
+   "review": "ColdStack 仓库包含三个组件：ColdMemory 将 Markdown 笔记与 git 仓库编译为 SQLite+mmap 的 MCP 记忆服务器，提供 file:line 精确引用与 Keyed Decision Ledger（同一键的新决策取代旧决策），供 Claude Code、Cursor 等客户端共享；loader 提供 .cold 签名包验证与 GGUF 扫描；connectors 提供只读导入转换。README 说明其基准分数依赖特定的 reader/judge 模型，更换后结果会变化。",
+   "highlights": [
+    "基于 Python 3.11+ 标准库实现（dependencies = []），摄取阶段不调用模型",
+    "磁盘校验引用的 file:line 是否与当前文件一致，删除源文件后下一轮查询丢弃该引用",
+    "通过 Ed25519 签名的 .cold 包（ColdCartridge）与按作用域隔离的 public/private 进程限制访问"
+   ],
+   "use_cases": [
+    "为多个 AI 编程客户端提供共享的、带引用核验的项目决策记忆",
+    "从 Obsidian、Claude Code、Codex 等本地导出导入笔记并构建可查询记忆库",
+    "在自有硬件上以本地存储与 OS 账户权限边界运行智能体记忆服务"
+   ]
+  },
+  "sha": "5b81c9475bf2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "375202299629": {
+  "identity": {
+   "one_liner": "为多个编码代理提供本地共享记忆的 MCP 服务器",
+   "review": "agent-ctx 在本地为 Claude Code、Codex、Kiro、Grok Build 等编码代理提供一份共享记忆，基于 SQLite 存储，以 MCP 服务器形式运行在 stdio 上，含 recall、checkpoint、handoff、rule、event 五个工具。安装可用 curl 脚本或 npx（需 Node 22.16+），并支持 mirror 备份到私有仓库或同步文件夹。",
+   "highlights": [
+    "以本地 MCP 服务器（stdio）形式提供 recall、checkpoint、handoff、rule、event 五个工具和对应命令",
+    "提供 status、memory、rules、continue、save、mirror、uninstall 等斜杠命令",
+    "已收录于官方 MCP Registry（io.github.sohan-bhat/agent-ctx）"
+   ],
+   "use_cases": [
+    "在同一台机器上的多个编码代理间交接任务状态",
+    "为项目保存规则、决策与待办等长期上下文",
+    "将代理记忆镜像备份到私有仓库或同步文件夹"
+   ]
+  },
+  "sha": "375202299629",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3812,5 +3812,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e014d50aa3af": {
+  "identity": {
+   "one_liner": "自托管的平台即服务（PaaS），用于部署和管理应用、数据库与服务器。",
+   "review": "Dokploy 是一个可自托管的 PaaS，面向需要部署与管理应用、数据库和服务器的团队及 AI 代理。它基于 Docker，支持多种 Buildpacks、Dockerfile 和 Docker Compose/Swarm 部署，通过 Traefik 路由流量并自动签发 Let's Encrypt 证书；安装方式为在 VPS 上运行官方安装脚本，部分功能（SSO、审计日志等）属于 Enterprise 版本。",
+   "highlights": [
+    "支持通过 Nixpacks、Heroku Buildpacks、Dockerfile 或静态站点部署 Node.js、PHP、Python、Go、Ruby 等应用，并可从 GitHub、GitLab、Bitbucket、Gitea、Docker 镜像或上传方式触发自动部署",
+    "内置 PostgreSQL、MySQL、MariaDB、MongoDB、Redis、libSQL 数据库管理，支持定时备份到 S3 兼容存储并可加密与恢复",
+    "提供 MCP Server、CLI、REST API 和 TypeScript SDK，支持多服务器部署与 Docker Swarm 多节点高可用运行"
+   ],
+   "use_cases": [
+    "在自有 VPS 上部署和管理 Web 应用及多种数据库，并通过 Traefik 自动配置域名与 HTTPS",
+    "需要为 GitHub Pull Request 生成隔离预览环境、一键回滚和区分生产/预发布环境的项目团队",
+    "让 Claude、Cursor、Codex 等 AI 代理通过 MCP Server 调用 API 来部署和运维基础设施"
+   ]
+  },
+  "sha": "e014d50aa3af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e139537a412": {
+  "identity": {
+   "one_liner": "基于 PyMySQL 的 MySQL 异步驱动，供 asyncio 框架访问 MySQL",
+   "review": "aiomysql 是从 asyncio 框架访问 MySQL/MariaDB 数据库的驱动库，内部复用 PyMySQL，将底层 IO 调用改为异步实现，并从 aiopg 移植了 SQLAlchemy 支持。API 与 PyMySQL 保持一致，调用方法需改用 await/yield from 形式，属性读写不变。要求 Python 3.11+ 及 PyMySQL 依赖。",
+   "highlights": [
+    "基于 PyMySQL 实现，将底层 IO 调用切换为异步，保留相同 API（方法调用改为 await 形式）",
+    "提供连接池（create_pool）与游标接口，支持异步执行 SQL 与读取结果",
+    "包含可选的 SQLAlchemy 集成（aiomysql.sa），由 aiopg 移植而来"
+   ],
+   "use_cases": [
+    "在 asyncio 应用中以异步方式连接和查询 MySQL/MariaDB 数据库",
+    "从 PyMySQL 项目迁移到异步场景，保持相近的 API 使用方式",
+    "在异步项目中通过 SQLAlchemy 风格接口操作数据库表与查询"
+   ]
+  },
+  "sha": "5e139537a412",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18149604a114": {
+  "identity": {
+   "one_liner": "媒体库管理 CLI 工具集，用 SQLite 数据库索引本地与在线媒体文件",
+   "review": "library 是一个 Python 编写的命令行工具集（v4.3.6 含 147 个子命令），通过 SQLite 数据库为本地视频/音频文件建立 ffprobe 元数据索引，也可抓取 YouTube、Vimeo、Reddit、Hacker News 等在线源的数据，并借助 mpv 从索引中播放文件。需外部依赖 ffmpeg；增量扫描只读取新文件。面向需要管理大规模媒体文件存档的本地文件系统用户。",
+   "highlights": [
+    "提供 147 个按工作流分组的子命令（database、filesystem、document、file 等），经 pip 安装",
+    "使用 ffprobe 读取媒体元数据存入 SQLite，后续扫描仅处理新增文件",
+    "支持通过 yt-dlp、gallery-dl 等抓取播放列表、频道、图库、开放目录等在线源的元数据"
+   ],
+   "use_cases": [
+    "为本地大容量视频/音频存档建立可检索的元数据索引",
+    "订阅 YouTube/Vimeo 播放列表并定期更新新视频元数据（tubeupdate）",
+    "从索引中顺序播放文件，并配置播放后的处理动作（如删除或询问删除）"
+   ]
+  },
+  "sha": "18149604a114",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bf8f874d1e5c": {
+  "identity": {
+   "one_liner": "Laravel 包，将数据库结构实时渲染为可缩放的 Mermaid ER 图",
+   "review": "Laravel Truss 是一个数据库结构可视化包，读取当前 schema（表、列、键、索引）并在应用内渲染为可平移缩放的 ER 图，只读结构不查询行数据。面向 Laravel 12+（PHP 8.2+）开发者，通过 Composer 安装后默认在 local 环境访问 /truss 使用。附带 truss:export、truss:diff、truss:doctor 等命令，支持多连接、隐藏表配置与缓存快照。",
+   "highlights": [
+    "基于 Mermaid 渲染可平移缩放的 ER 图，支持按表名过滤、Focus 模式与键盘导航",
+    "提供 truss:export 命令导出 DBML/JSON/CSV/Markdown/HTML/llm 等格式，输出确定性可接 CI 漂移检查",
+    "提供 truss:doctor 结构检查（缺失主键、未索引外键等）与 truss:diff 结构差异对比，仅读缓存快照"
+   ],
+   "use_cases": [
+    "在浏览器中查看和探索 Laravel 应用的表结构与外键关系",
+    "在 CI 或提交钩子中校验已提交的 schema 文件是否与数据库一致",
+    "为编码代理或文档生成结构化的 schema 上下文（DBML、llm 格式等）"
+   ]
+  },
+  "sha": "bf8f874d1e5c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "030a8f8cb59e": {
+  "identity": {
+   "one_liner": "基于 Hono + TanStack Start 的漫画阅读平台，采用 Turborepo monorepo 架构。",
+   "review": "Taiyō 是一个开源漫画阅读平台，包含 Hono API、BullMQ 后台 worker（章节处理、MangaDex 导入、搜索与通知 outbox、排行榜）和 TanStack Start 网页应用，支持漫画、韩漫、条漫、轻小说多种格式。后端使用 Kysely + PostgreSQL、Meilisearch 容错搜索、Better Auth 认证、RustFS 对象存储，图像上传经 magic-byte 校验、EXIF 清除与 JPEG 转码。本地通过 pnpm bootstrap 一键搭建 Docker 基础设施。",
+   "highlights": [
+    "支持 manga/manhwa/manhua/轻小说多格式，含分级系统（Normal/Suggestive/NSFW/NSFL）与用户书库、历史、关注功能",
+    "BullMQ worker 处理章节上传等后台任务，图像管线包含 magic-byte 校验、EXIF 清除和 sharp JPEG 转码",
+    "通过 pnpm bootstrap 幂等搭建本地环境，提供多角色种子账号、端口槽位机制避免多 worktree 冲突"
+   ],
+   "use_cases": [
+    "自建漫画/轻小说阅读站点，需要章节上传处理与多语言内容管理",
+    "汉化组（scanlation group）场景，支持通过申请/审批流程认领组织并按成员身份限制上传与编辑",
+    "需要完整本地开发环境的项目协作，包括 OpenAPI 文档、集成测试与 HyperDX 可观测性（可选启用）"
+   ]
+  },
+  "sha": "030a8f8cb59e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b07bc378634a": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的知识库、笔记与日报插件",
+   "review": "DSH Knowledge 是一个安装于 DeepSeek Harness 的插件，提供知识库、笔记和工作日报功能。知识库支持文档分组、全文检索与项目/会话挂载，通过统一的 knowledge 工具暴露 19 项操作，回答完成后在后台提取知识并支持审核与版本历史。数据可存于本地 SQLite 或认证的中央服务。需 Node.js >=24.9.0，通过 dsh plugin 命令安装，重启 Profile 后在设置中选择本地或远程连接。未挂载知识库则不召回、不回写。",
+   "highlights": [
+    "知识库支持文档分组、全文检索、项目与会话挂载，按权限召回与回写",
+    "会话以单一 knowledge 工具入口提供 19 项知识库/笔记操作，不改变挂载与确认权限",
+    "支持本地 SQLite 或认证的中央知识服务，多客户端可连接同一服务"
+   ],
+   "use_cases": [
+    "为 DSH 会话挂载知识库，实现按权限的知识召回与回写",
+    "团队多客户端连接同一中央知识服务共享知识数据",
+    "在 DSH 中记录工作素材并生成、整理工作日报与日历"
+   ]
+  },
+  "sha": "b07bc378634a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "297932494b4a": {
+  "identity": {
+   "one_liner": "用单个 Valkey 自定义资源在 Kubernetes 上部署和管理 Valkey 集群、Sentinel 故障转移与副本实例的 operator。",
+   "review": "该仓库是一个独立于 valkey-io 官方 operator 的开源项目，通过 Valkey CRD 声明三种架构：cluster（16384 个哈希槽分片、增删分片时在线重平衡）、failover（由 Sentinel 维持可用）和 replica（无 Sentinel）。支持 ACL、TLS、IPv4/IPv6、在线扩缩容与平滑版本升级，并可经 spec.overwrites 补丁覆盖生成的 StatefulSet 等资源。安装依赖 cert-manager 或可禁用 webhook。采用 Apache 2.0 许可证。",
+   "highlights": [
+    "支持 Standalone/Sentinel/Cluster 三种 Valkey 架构，通过单一 Valkey 自定义资源管理",
+    "提供 ACL 用户、TLS、在线扩缩容、平滑版本升级及 NodePort/LB 访问、IPv4/IPv6 支持",
+    "生成的 StatefulSets、PodDisruptionBudgets 和 Services 可通过 spec.overwrites 打补丁"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中以声明式方式部署和管理 Valkey Cluster 分片拓扑",
+    "需要 Sentinel 故障转移或带副本的主从实例的场景",
+    "需要 Valkey 版本滚动升级或集群在线扩缩容的运维场景"
+   ]
+  },
+  "sha": "297932494b4a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ccf4d7e81478": {
+  "identity": {
+   "one_liner": "本地运行的编码代理历史分析与可复现评测仪表盘",
+   "review": "OpenEval 是一个本地优先的仪表盘，用于浏览编码代理的会话历史并运行可复现评测。用户可查看用量图表、检索转录、检查工具调用事件，并对不同配置重复执行同一任务进行对比。它支持读取 Claude Code、Codex 等多种本地格式；历史检查无需模型密钥，评测与可选的供应商审阅则会执行工具并可能产生费用。安装需 Node 22 与 npm 10。",
+   "highlights": [
+    "本地读取 Claude Code、Codex、Hermes 等多种工具的历史格式，覆盖范围随版本变化",
+    "支持按用例对比两次评测运行、导出过滤结果并从受影响用例准备新运行",
+    "提供 history CLI，以 openeval.history.v1 格式输出 JSON，且默认不含对话文本"
+   ],
+   "use_cases": [
+    "从用量激增或工具失败入手，定位相关会话并检查失败周围的事件",
+    "用相同的任务用例在不同代理设置下重复运行，检查各回归项的评分证据",
+    "保存并检索历史对话摘录与笔记，追溯跨代理的项目历史"
+   ]
+  },
+  "sha": "ccf4d7e81478",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a73736ee3cc": {
+  "identity": {
+   "one_liner": "基于 Next.js 16 与 Drizzle ORM/SQLite 的游戏店面克隆，含静态目录回退",
+   "review": "这是一个用 Next.js 16、Drizzle ORM 和 SQLite 构建的游戏商店项目，提供精选轮播、筛选浏览、游戏详情页、个人库与 Stripe 结账。所有外部服务（Clerk、Stripe、数据库）均可选：未配置时以静态目录运行只读演示。README 声明这是作品集项目，与 Epic Games 无关联，游戏与美术素材均为代码生成的虚构内容。安装为 npm install 后可选配置 .env，支持本地 SQLite 或 Turso 托管数据库。",
+   "highlights": [
+    "页面通过统一的 Store 接口访问数据：配置 DATABASE_URL 时使用 Drizzle/SQLite，否则回退到同一目录生成的静态存储，并用契约与一致性测试保证两种实现结果相同",
+    "支付流程：价格始终取自数据库，webhook 验证 Stripe 签名并核对支付金额，发放以 (user, game) 为主键配合 ON CONFLICT DO NOTHING 防止重试重复发放",
+    "筛选为普通 GET 表单，支持按标题/开发者、类型、平台、价格搜索排序分页，无 JavaScript 时也可用；封面、横幅和截图由 next/og 在构建时生成"
+   ],
+   "use_cases": [
+    "作为作品集演示或只读商店 demo，无需配置任何外部服务即可部署运行",
+    "本地或基于 Turso 的 SQLite 数据库环境，体验完整的浏览、个人库与 Stripe 测试模式购买流程",
+    "需要数据库不可用时仍持续提供服务的店面场景，利用静态目录回退与 30 秒缓存的健康检查"
+   ]
+  },
+  "sha": "1a73736ee3cc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1012f397302f": {
+  "identity": {
+   "one_liner": "单二进制 Web 框架：内置 HTTP 服务器、SQLite 与 Wren 脚本语言，零依赖",
+   "review": "Bialet 是用 C17 编写的单可执行文件 Web 框架，将 HTTP 服务器、SQLite 数据库和 Wren 脚本语言整合在一个约 3.7 MB 的 Linux 二进制中。开发者以 .wren 文件编写数据驱动 Web 应用，文件名即路由，无包管理器、配置文件和构建步骤。适用于小型应用；限制包括每进程单 worker、仅 HTTP/1.1 且无原生 TLS、不支持 WebSocket。",
+   "highlights": [
+    "单个可执行文件集成 HTTP 服务器、SQLite 与 Wren 脚本语言，路由遵循文件系统，每个 .wren 文件即一个请求处理器",
+    "支持 Linux、macOS 和 Windows，提供 APT/PPA、Homebrew、Docker、winget、Scoop 及静态 musl 构建等多种安装方式",
+    "内置开发模式提供热重载、浏览器错误显示，支持 WAL 模式、内存/CPU 软硬限制及 mimalloc 分配器可选链接"
+   ],
+   "use_cases": [
+    "开发由 .wren 文件驱动的数据型小型 Web 应用（如表单、留言板）",
+    "需要无包管理器、无独立数据库服务器、无构建步骤的轻量部署环境",
+    "在多核服务器上以多实例配合 nginx/Caddy 反向代理提供 HTTPS 与并发扩展"
+   ]
+  },
+  "sha": "1012f397302f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a270f9e9ca89": {
+  "identity": {
+   "one_liner": "本地优先的任天堂 Melee 复盘统计与 AI 教练 Electron 应用",
+   "review": "MAGI 读取 Slippi 的 .slp 回放文件，在本地生成统计、录像回放和训练建议，基于 Electron 与 React 构建，使用 SQLite 存储数据。面向玩《任天堂明星大乱斗 Melee》的 Slippi 玩家。AI 教练功能需自行接入 ChatGPT 等服务，回放文件不上传云端；Windows 支持内嵌游玩，Mac/Linux 仅限复盘功能。",
+   "highlights": [
+    "读取 .slp 回放的原始帧数据生成统计，只有回放确认全部条件的技巧才按技巧名展示，其余描述为实际观察到的序列",
+    "支持在应用内游玩 Slippi（Windows）、实时控制器输入显示、Cornerman 局间提示、Game Theater 跳转击倒与高光片段",
+    "回放、统计、笔记与历史报告保存在本地；AI 服务可连接 ChatGPT、其他服务或本地运行模型"
+   ],
+   "use_cases": [
+    "复盘自己的 Slippi 对局：按对手、角色、场地、胜负检索比赛并查看高光片段",
+    "查看角色统计、Sessions/Trends 趋势与 Rivals 对战历史作为赛前侦察参考",
+    "通过 Oracle 提问或用 Practice 生成训练清单，并在 Play Mode 旁展示训练目标与笔记"
+   ]
+  },
+  "sha": "a270f9e9ca89",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1302f9096c2": {
+  "identity": {
+   "one_liner": "基于 SQLite 的故事事实时间线工具，通过 GraphQL 供 AI 智能体读写",
+   "review": "Story Timeline 将故事的事件、人物、关系及各人物的知情时序存入单个 SQLite 文件，并以人物泳道时间线、关系图、因果视图等形式展示，支持叙述顺序与发生顺序分开存储。面向写作者与 AI 智能体协作场景：GraphQL API 每个类型和字段带说明，变更文档要么全部执行要么全部不执行。仅限本地运行，API 无鉴权，不能暴露到网络。",
+   "highlights": [
+    "每个故事对应一个 SQLite 文件，事件包含人物知情记录（谁知道什么、何时得知），提供“从此处看故事”视图",
+    "叙述顺序与故事时间顺序分开存储，时间线可在幕（act）模式与时间模式间切换，闪回以 reveal 类型链接标记",
+    "GraphQL API 自描述（每个类型和字段带说明），支持批量变更文档的原子执行与带级联外键的 key 重命名"
+   ],
+   "use_cases": [
+    "作者记录长篇故事的设定事实，检测人物知情时序上的矛盾",
+    "让 AI 智能体通过 introspection 读取 schema 后对故事数据进行查询与批量编辑",
+    "在 Docker 容器中本地托管项目数据库，通过 docker cp 导入导出 sqlite 文件"
+   ]
+  },
+  "sha": "e1302f9096c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a97621f3154": {
+  "identity": {
+   "one_liner": "moin 是一条命令部署应用到自有服务器的 Go CLI，含每日备份验证。",
+   "review": "moin 是一个开源自托管部署工具：用户提供 SSH 访问的服务器，即可通过 CLI 部署 Docker 应用，并按计划执行备份及每日恢复验证，备份存储于服务器之外以免被入侵者删除。适用于希望在自己服务器上运行应用并管理备份的开发者，要求本机具备 SSH 密钥，无需安装 Docker。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "通过 moin server add 与 moin app deploy 命令在自有服务器上部署应用",
+    "提供 backup 命令管理备份，每日执行恢复检查并记录结果",
+    "moin cloud connect 可监测服务器失联，并保存服务器无法删除的数据库备份副本"
+   ],
+   "use_cases": [
+    "在自有服务器上部署 Docker/Compose 应用",
+    "为 Postgres 等数据库设置按计划的异地备份并每日验证可恢复",
+    "监控服务器在线状态，在服务器静默时接收通知"
+   ]
+  },
+  "sha": "9a97621f3154",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bc181f398a4": {
+  "identity": {
+   "one_liner": "阅读应用 Book Brain 的微服务后端：API 网关、Node.js 图书服务与 Python 推荐引擎。",
+   "review": "该项目为 Flutter 阅读应用提供后端，由 Express 网关（路由代理）、Node.js 图书服务（书目、章节、账户）与 Flask 推荐服务（混合推荐）组成。面向需要自托管阅读平台后端的开发者。需自备外部 PostgreSQL 数据库与 schema，SQL 资源并非完整安装脚本；Docker Compose 仅发布网关端口。",
+   "highlights": [
+    "提供公开的书目浏览、搜索、排行与章节阅读接口，无需强制登录",
+    "通过 JWT 保护账户、收藏、阅读历史、笔记与通知等接口",
+    "结合内容过滤与协同过滤的混合推荐，推荐结果带缓存 TTL 配置"
+   ],
+   "use_cases": [
+    "为 Flutter 或其他移动客户端提供阅读类应用的 API 后端",
+    "基于 Docker Compose 部署网关加多服务的后端架构",
+    "需要个性化图书推荐接口的场景，可调用 Flask 推荐服务"
+   ]
+  },
+  "sha": "1bc181f398a4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20694754c23c": {
+  "identity": {
+   "one_liner": "离线、版本化的数据库类型元数据与方向性转换规则编目库",
+   "review": "UDMSR 是一个离线数据库元数据与类型转换映射目录，收录 1,238 个引擎目录条目、36,220 条定义记录和 9,293 条待审查规则，记录转换中的丢失风险、替代方案与证据来源。它面向需要评估跨数据库类型兼容性的研究者与迁移人员，通过 SQLite、CLI 或只读 Python API 查询，可离线运行；定位为研究目录而非迁移执行器。",
+   "highlights": [
+    "包含 20 个引擎的版本画像、54,945 个整数域边界样本及方向性转换规则，规则带风险标记（如 range-check/contained）与测试证据分级",
+    "提供 CLI 与只读 Python API，检出后无需第三方包、凭据或网络即可运行，数据以 SQLite 文件分发",
+    "附带验证与构建脚本，接受度测试套件可在内存中恢复 SQL dump 并校验完整性与外键，支持从冻结输入重建快照"
+   ],
+   "use_cases": [
+    "跨数据库迁移前查询特定引擎版本间类型转换的丢失风险与替代类型",
+    "查阅数据库引擎的原生类型、约束、函数等元数据定义记录",
+    "按引用规范记录快照版本、引擎版本与规则 ID，用于可复现的映射论证"
+   ]
+  },
+  "sha": "20694754c23c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "31ede681b574": {
+  "identity": {
+   "one_liner": "基于 Rust 的日志与事件 Serverless 流处理系统，写入 S3 WAL 并用 DataFusion 执行 SQL。",
+   "review": "RustFlux 通过 HTTP 接收批量数据，写入 S3 兼容的对象存储作为 WAL，元数据由 PostgreSQL 或内置原生 Raft 后端管理，独立 worker 负责原始数据投递与 DataFusion SQL 计算。面向需要日志和事件流处理的运维团队，部署需要 PostgreSQL 与支持条件 PUT 的 S3 桶。",
+   "highlights": [
+    "支持 NDJSON、Arrow IPC、Protobuf 格式摄入，配 Zstd/LZ4 压缩与幂等回执",
+    "支持逐批 SQL、处理时间与显式水位翻转窗口、增量聚合和跨分片有界 JOIN",
+    "提供内置中英双语管理控制台，并支持 KEDA 缩容到零与租约恢复机制"
+   ],
+   "use_cases": [
+    "日志与事件的批量摄入与持久化投递（S3、HTTP、内置 Inbox）",
+    "基于 SQL 的实时窗口聚合计算流水线",
+    "Kubernetes 上以 KEDA 弹性伸缩方式部署的流处理工作负载"
+   ]
+  },
+  "sha": "31ede681b574",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

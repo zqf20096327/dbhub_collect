@@ -3344,5 +3344,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cea642b58253": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 与 OpenTelemetry 的开源可观测性平台",
+   "review": "ClickStack（前身为 HyperDX）用于统一搜索与可视化日志、指标、链路追踪、会话回放和错误数据，可直接运行在既有 ClickHouse 集群之上。提供 all-in-one Docker 镜像（含 ClickHouse、UI、OTel Collector、MongoDB），兼容 OpenTelemetry 多语言 SDK，另有终端 CLI。开源版默认采集匿名使用数据，可通过环境变量关闭。",
+   "highlights": [
+    "支持关联与搜索日志、指标、会话回放与链路追踪，兼容 OpenTelemetry 与既有 ClickHouse schema",
+    "提供全文本搜索与属性搜索语法（如 level:err），支持原生 JSON 字符串查询与实时日志追踪",
+    "提供 @hyperdx/cli 命令行工具，包含 TUI、SQL 查询、NDJSON 输出与日志模式挖掘"
+   ],
+   "use_cases": [
+    "部署在自有 ClickHouse 集群上集中检索生产环境日志与链路数据",
+    "通过 OpenTelemetry SDK 对 Kubernetes、Node.js、Python、Java 等应用进行 APM 监控",
+    "在终端中通过 CLI 搜索、实时追踪日志并以脚本方式处理遥测数据"
+   ]
+  },
+  "sha": "cea642b58253",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aa26d0c27251": {
+  "identity": {
+   "one_liner": "面向 Web2/Web3 的去中心化数据库，支持 Redis/MySQL 协议与多种存储后端",
+   "review": "IceFireDB 是用 Go 编写的去中心化数据库基础设施，包含 SQLite、SQL 代理、Redis 代理、PubSub 和 NoSQL 引擎等组件，通过 Raft 与 P2P CRDT 混合共识、磁盘/OSS/IPFS 多存储后端衔接 Web2 与 Web3 场景。兼容 Redis RESP 协议与 MySQL 协议，适合需要渐进式去中心化改造的传统应用；部分 IPFS、CRDT 后端仍处 Beta/实验阶段。",
+   "highlights": [
+    "支持 Redis RESP 与 MySQL 两种协议接口，覆盖 Strings、Hashes、Lists、Sets、Sorted Sets 等数据类型及 SCAN/HSCAN 等扫描命令",
+    "提供 goleveldb、hybriddb、badger、IPFS、CRDT、OSS 等多种存储后端，按 GA/Beta/Experimental 分级并各有 CI 测试",
+    "写入默认经 Raft 日志并 fsync 落盘后才确认，可用 --nosync 关闭逐条同步以降低写延迟"
+   ],
+   "use_cases": [
+    "以 Redis RESP 协议接入、需要分布式或去中心化存储的键值数据场景",
+    "通过 SQLProxy 或 Redis-Proxy 使现有 MySQL/Redis 应用逐步接入 P2P 数据同步",
+    "需要 IPFS、CRDT 等 Web3 存储与跨站点同步能力的去中心化应用开发"
+   ]
+  },
+  "sha": "aa26d0c27251",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2dd6d74088f4": {
+  "identity": {
+   "one_liner": "用于安装和配置 MySQL 的 Ansible 角色",
+   "review": "这是一个 Ansible 角色，通过 playbook 在系统上安装和配置 MySQL。README 提供示例 playbook、可在 defaults/main.yml 中调整的角色变量，并借助 Molecule 在多个发行版容器镜像上做测试。依赖 bootstrap 角色准备系统，要求 ansible-core 2.20 及以上。适合使用 Ansible 管理主机配置的运维人员。",
+   "highlights": [
+    "通过 Ansible playbook 在系统上安装和配置 MySQL",
+    "提供 defaults/main.yml 中的角色变量供自定义配置",
+    "使用 Molecule 在 Debian、EL、Fedora、Ubuntu、openSUSE、ArchLinux 容器镜像上执行测试"
+   ],
+   "use_cases": [
+    "在 Ansible 管理的主机上自动化安装 MySQL",
+    "配合 Molecule 在 CI 中验证包含 MySQL 安装的 playbook",
+    "与作者提供的其他兼容 Ansible 角色组合构建配置流程"
+   ]
+  },
+  "sha": "2dd6d74088f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19008907a692": {
+  "identity": {
+   "one_liner": "Go 编写的低资源反爬虫 tarpit 服务器，用马尔可夫链生成内容拖住爬虫",
+   "review": "Sarracenia 是一个基于 Go 的反爬虫 tarpit 服务器，通过马尔可夫模型与动态 HTML 模板生成无限页面内容，用于吸引爬虫并使其远离真实站点，或对不遵守 robots.txt 的爬虫进行更严格的处理。数据存于 SQLite 以控制内存占用。提供二进制、Docker 和源码三种安装方式；自带 API/仪表盘（默认 :7278），README 明确提示仪表盘端口未实现限速，不宜直接暴露公网。项目自述功能已完整。",
+   "highlights": [
+    "支持分块慢速响应（drip feed），可配置首字节延迟、分块数与间隔以保持连接占用",
+    "内置持久化马尔可夫链库（pkg/markov）与动态 HTML 生成引擎（pkg/templating），模型数据由 SQLite 存储",
+    "提供 IP/UA 统计、黑白名单、日志轮转（gzip/zstd 压缩）以及配置与数据库的自动版本迁移"
+   ],
+   "use_cases": [
+    "为真实站点前置部署陷阱页面，消耗爬虫抓取资源",
+    "对不遵守 robots.txt 的爬虫返回混淆内容或黑名单状态码",
+    "在资源受限服务器上运行长期防爬防线（内存占用保持在两位数 MB 量级）"
+   ]
+  },
+  "sha": "19008907a692",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9ca0d6686c6": {
+  "identity": {
+   "one_liner": "Go 编写的 CLI 与库，抓取成人工作室站点场景元数据和价格",
+   "review": "FSS 是一个 Go 编写的 CLI 工具与库，抓取 2086 个成人工作室和短片商店站点的场景元数据（标题、日期、演员、标签、时长、价格）。首次运行抓取全量目录，后续仅抓取新增内容，并以 JSON 或 SQLite 存储、可导出 CSV。支持将元数据写入 Stash，或为 Kodi/Jellyfin 生成 .nfo 边车文件。通过 Homebrew、AUR、Docker、Go install 或静态二进制安装，采用 GPL-3.0 许可。",
+   "highlights": [
+    "支持抓取 2086 个站点，涵盖 Aylo、Gamma/Adult Time、Vixen、TeamSkeet 等网络及 Clips4Sale、ManyVids 等短片商店",
+    "跟踪价格随时间的变化，可将同一创作者的多个店面作为单元分组并比较各店面价格",
+    "存储为 JSON 或 SQLite，导出 CSV；可推送元数据到 Stash 或写入 .nfo 边车文件供 Kodi/Jellyfin 使用"
+   ],
+   "use_cases": [
+    "批量抓取并持续更新工作室站点的场景目录数据",
+    "比较某创作者在各销售店面中同一短片的价格",
+    "将本地视频文件与抓取的元数据匹配，为 Kodi/Jellyfin 生成 .nfo 或导入 Stash"
+   ]
+  },
+  "sha": "c9ca0d6686c6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "670b4d4f3f52": {
+  "identity": {
+   "one_liner": "AI 原生初面招聘系统，候选人自带 AI 工作台完成结构化面试",
+   "review": "JobAI 是一个面向招聘团队的 AI 初面系统：候选人通过岗位专属落地页领取面试码，在自己的 AI 工作台（支持 MCP、HTTP API、离线 JSON 粘贴三种提交通道）中按岗位面试协议完成 10 道结构化问答；后台剔除姓名与手机号后调用可配置评分模型打分并分级。技术栈为 TypeScript、Node.js、PostgreSQL 17、Hono，提供 Docker Compose 快速启动、`jobai` CLI、飞书集成，MIT 协议开源。",
+   "highlights": [
+    "提供 BYO-AI 初面闭环：MCP Server、HTTP API 与离线 JSON 粘贴三种提交通道，候选人使用自己的 AI 客户端完成结构化面试",
+    "后台评分前自动剥离联系方式（AES-256-GCM 加密存储），支持 DeepSeek、Claude、OpenAI 兼容网关与 Mock 模型按任务独立路由",
+    "支持多岗位配置（独立路径、面试码前缀、brief.md 协议与评分规则）、模板派生与 AI 一键建岗两种模式，内置 CLI 实现前端零停机发布与协议热更新"
+   ],
+   "use_cases": [
+    "需要批量完成 10-15 分钟结构化初面筛选的招聘团队",
+    "考察候选人 AI 实战能力的运营、增长、产品、研发类岗位招聘",
+    "需要多 HR 协作、飞书通知与自有 AI 模型路由的企业内部部署场景"
+   ]
+  },
+  "sha": "670b4d4f3f52",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eebb85577a30": {
+  "identity": {
+   "one_liner": "自托管稍后读收件箱，经 Telegram/WhatsApp 机器人保存并由 AI 总结",
+   "review": "SiftLater 是一个 AGPL-3.0 许可的开源自托管稍后读工具：用户向 Telegram 或 WhatsApp 机器人发送链接或截图，系统以内容原语言生成摘要并按主题归档，每日 09:00 回推 1–3 条精选。可部署在 Vercel（配 Neon 数据库）或用 Docker 在自有服务器运行，站点由 Next.js 构建，数据存于 Postgres 并用 pgvector 做语义搜索。需要自备聊天机器人、数据库与 AI 密钥，AI 可指向本地 Ollama 模型。",
+   "highlights": [
+    "支持发送链接或截图，按内容原语言生成摘要，并按主题分类存储",
+    "Telegram 卡片含 Favorite/Later/Done/Drop 按钮，WhatsApp 支持表情回应操作",
+    "内置 33 类 Enrichments，如食谱勾选清单、城市指南地图链接、职位信息提取"
+   ],
+   "use_cases": [
+    "在聊天中随手保存链接，次日早晨收到精选回顾",
+    "将 YouTube、Spotify 等媒体内容存档并在条目页直接播放",
+    "在自有服务器上用自选 AI 模型管理个人阅读清单"
+   ]
+  },
+  "sha": "eebb85577a30",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e750e845699": {
+  "identity": {
+   "one_liner": "法国有机农业地块数据的 API 服务，基于 Node/Fastify 与 PostgreSQL/PostGIS 构建",
+   "review": "CartoBio API 提供法国有机农业_parcelles_（地块）数据的读写接口，供 cartobio-front 前端及法国有机认证机构的业务工具调用。技术栈为 Node.js + Fastify + Swagger 文档，数据存储于 PostgreSQL/PostGIS，使用 db-migrate 管理数据库迁移、JWT 鉴权，并通过 Sentry 集中上报错误。服务需对接 Douanes、Geofolia、Agence Bio 等外部服务并配置相应环境变量；多实例部署时须关闭启动迁移并预先手动执行。",
+   "highlights": [
+    "提供基于 Fastify 的 API 并内置 swagger-ui 文档页面",
+    "数据存储使用 PostgreSQL 及 PostGIS 空间扩展，支持通过 ogr2ogr 导入 RPG bio 等矢量数据",
+    "使用 JWT 认证，支持 db-migrate 数据库迁移，错误经 Sentry 上报"
+   ],
+   "use_cases": [
+    "为 CartoBio 前端和法国有机认证机构提供地块数据接口",
+    "通过 PostgreSQL/PostGIS 管理与查询有机农业地块的空间数据",
+    "对接法国海关（Douanes）、Geofolia、Agence Bio 等外部数据服务"
+   ]
+  },
+  "sha": "8e750e845699",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c0d06d0c355": {
+  "identity": {
+   "one_liner": "本地运行的 MTG Commander 套牌构建器，按指挥官和 Bracket 评分与自动组牌",
+   "review": "Commander Forge 是一个本地运行的 MTG Commander (EDH) 套牌构建工具，基于 Next.js/TypeScript。它根据指挥官和目标 Bracket 自动组建合法的 100 张套牌，对每张牌给出 0–100 分及构成原因，支持导入已有套牌生成换牌建议、九维评分、连招分析、收藏管理和 printable proxy 打印。数据与约 66,000 张牌图（约 5 GB）首次下载后离线使用；发布版提供 macOS 和 Windows 的 zip 包，也可从源码运行（需 Node 22+ 与 pnpm）。",
+   "highlights": [
+    "按指挥官与目标 Bracket 自动组建合法 100 张套牌，并实现颜色身份、singleton、各种伙伴变体、禁牌表等 Commander 规则",
+    "为每张牌按指挥官计算 0–100 分（含 Synergy、Co-play、Quality、Role need、Castability 五个加权部分），并给出九维度套牌评分与换牌建议",
+    "导入 CSV 或按牌名管理多套收藏，支持 MTG Arena 本地文件同步读取收藏，以及生成可打印的 63×88 mm proxy 测试页"
+   ],
+   "use_cases": [
+    "从零为某个指挥官和目标 Bracket 组一副合法套牌，并逐张了解选牌原因",
+    "导入自己已有的 Commander 套牌，获取带理由和评分变化的换牌建议",
+    "基于自己的实体或 MTG Arena 收藏筛选可组的套牌并生成采购/代理打印清单"
+   ]
+  },
+  "sha": "7c0d06d0c355",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06cff8344349": {
+  "identity": {
+   "one_liner": "将 SQLite 数据库文件持久化到 S3/GCS/R2 对象存储的驱动库",
+   "review": "Puddle 是一个 TypeScript 编写的 SQLite 持久化驱动，通过条件 PUT 将单个 .db 文件读写到 S3、GCS 或 R2，本地保留快照供进程内查询。支持 Node.js 与 Bun，提供 Drizzle ORM 适配器，可按需在桶中打开多个隔离数据库。默认模式每次写入需等待对象存储往返确认，singleWriter 模式用对象元数据租约实现本地提交与周期刷盘，突发终止可能丢失缓冲写入。适用于多租户分片、AI agent 状态和低流量服务。",
+   "highlights": [
+    "将 SQLite 以普通 .db 文件形式直接持久化到 S3、GCS 和 Cloudflare R2，无供应商专属格式",
+    "提供 default、cachedReads、singleWriter、readOnly 四种工作负载预设，含读新鲜度与写入耐久性参数",
+    "支持基于对象元数据租约（puddle-lease）的 singleWriter 所有权协调，以及条件 PUT 冲突重放"
+   ],
+   "use_cases": [
+    "每个租户或 agent 一个隔离 SQLite 文件的多租户工作区（如 tenants/acme.db）",
+    "在 Cloud Run、AWS Lambda 等可缩容至零的无服务器环境中运行低流量服务",
+    "需要 fork/备份检查点的 AI agent 状态存储，通过复制对象实现分支"
+   ]
+  },
+  "sha": "06cff8344349",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30d8c55c0c01": {
+  "identity": {
+   "one_liner": "基于 Flask 与 TiDB Cloud 的校园宿舍报修 Web 应用，分用户、技师、管理员三种角色",
+   "review": "KU FixIt 是面向泰国农业大学 Sri Racha 校区宿舍的报修系统，支持空调、照明、水管、家具、Wi-Fi 等故障上报。用户以 @ku.th 邮箱经 SendGrid 邮件 OTP 验证注册；技师按部门认领工单并更新状态，管理员管理用户、角色并封禁 IP。后端 Flask 按角色拆分蓝图，数据存于 TiDB Cloud（MySQL 兼容，PyMySQL 连接），图片经 Pillow 压缩后存至 ImgBB，部署于 Render。本地运行需配置含数据库与密钥的 .env 文件。",
+   "highlights": [
+    "支持三种角色：用户提交含位置、类型、详情和照片的报修并跟踪状态；技师仅可见本部门工单并可认领和更新状态；管理员可查看全部报告、管理用户与角色、封禁 IP",
+    "安全方面实现加盐哈希存储密码与安全问题答案、连续十次密码错误锁定账户 2 分钟、注册校验 reCAPTCHA、数据库连接使用 CA 证书的 TLS、密钥均从环境变量读取",
+    "技术栈包含 Flask 蓝本、TiDB Cloud、PyMySQL、SendGrid API、Pillow、ImgBB、Jinja2，部署于 Render（gunicorn）"
+   ],
+   "use_cases": [
+    "高校或机构宿舍、楼宇的故障报修与工单流转管理",
+    "需要按部门（如空调、木工、Wi-Fi、水电）分配技师的维修派单场景",
+    "以邮箱域限制注册并通过邮件 OTP 验证身份的内部系统"
+   ]
+  },
+  "sha": "30d8c55c0c01",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

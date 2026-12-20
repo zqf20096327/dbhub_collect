@@ -3483,5 +3483,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2c65e352851c": {
+  "identity": {
+   "one_liner": "Windows 上的 KakaoTalk 聊天自动收集与归档工具，基于客户端 Ctrl+S 导出",
+   "review": "该工具在 Windows 上驱动 KakaoTalk 桌面客户端，遍历所有聊天室并通过应用自带的 Ctrl+S 导出功能收集消息，存入 SQLite 并生成每个房间一个的 CSV，可定时凌晨无人值守运行，输出包含仪表盘、全文搜索、Excel 导出和照片备份。仅适用于 Windows、KakaoTalk 登录且停留在聊天标签页的场景。README 明确说明自动化操作违反 KakaoTalk 服务条款，账号可能被限制，使用者需自行承担合规风险。",
+   "highlights": [
+    "通过应用自带 Ctrl+S 导出收集消息，存入 SQLite 并生成每个房间一个的 utf-8-sig CSV，支持每日 TXT 记录",
+    "提供仪表盘、全文搜索 HTML、二维关系图、Excel 三表导出、正则提取金额/预约/账号、照片备份和带 AES 加密的数据库备份",
+    "支持注册每日 02:00 定时任务无人值守运行，可无外接显示器运行，可通过 config.json 配置输出目录与滚动参数"
+   ],
+   "use_cases": [
+    "需要将个人参与的 KakaoTalk 聊天记录定期归档为 CSV/SQLite 并离线全文检索的用户",
+    "希望定时自动收集并备份照片媒体文件、配合 Google Drive 同步到异地的场景",
+    "需要导出 Excel 报表或提取消息中金额、预约、银行账号信息的个人整理需求"
+   ]
+  },
+  "sha": "2c65e352851c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0de7c0533ee": {
+  "identity": {
+   "one_liner": "Go 编写的实验性单节点 MySQL 兼容数据库，内置 InnoDB 风格存储引擎",
+   "review": "XMySQL Server 是一个用 Go 实现的 MySQL 兼容关系数据库，通过 MySQL 线协议与 mysql CLI、JDBC 驱动等客户端通信，内部实现页面存储、B+Tree、缓冲池、MVCC、redo/undo 日志等机制。项目面向研究、教学与工程实践，README 明确说明它处于实验阶段、未达到生产可用，MySQL 兼容性为部分支持，具体边界在兼容性文档中逐项列出。",
+   "highlights": [
+    "实现 MySQL 线协议握手及 COM_QUERY、预处理语句、服务端游标等协议命令",
+    "存储层包含 InnoDB 风格的页面、LRU 缓冲池、B+Tree 索引与表空间，支持 MVCC 可见性和加锁",
+    "提供显式事务、保存点、redo/undo 日志、崩溃恢复与 doublewrite 处理"
+   ],
+   "use_cases": [
+    "用于学习、阅读和研究存储布局、并发控制、恢复与查询执行等数据库内部机制",
+    "作为数据库系统教学与工程实践的实现载体",
+    "使用 MySQL 兼容客户端（mysql CLI、JDBC、DataGrip）进行功能验证与测试"
+   ]
+  },
+  "sha": "b0de7c0533ee",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91398e936bb8": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编程工具桌面管理器，以灵动岛常驻展示额度与自动化续跑任务",
+   "review": "Jolu 是一款基于 Tauri 2（Rust + React 19）的开源桌面应用，面向同时使用 Claude Code、Codex、Gemini CLI 等多款 AI 编程工具的个人开发者与小团队。它提供桌面灵动岛额度展示、用量统计、会话线程、模型路由、Skills/MCP 同步与一键签到，数据存于本机 SQLite。以 Windows 为主要验收平台，macOS 与 Linux 可安装但尚未全面真机验收。",
+   "highlights": [
+    "提供桌面灵动岛常驻界面，展示 5h/7d 额度进度、活跃会话与路由状态，支持胶囊样式、独立 Bot 圆球与 360° 技能轮盘",
+    "内置模型路由功能，将多供应商账号收进一个本机回环地址统一调度，支持同厂多账号轮替、分组分流与出站内存级脱敏",
+    "自动化任务在撞限流时保留改动并等待额度恢复，在原会话自动续跑；Agent 接线、Skills 与 MCP 写入前自动备份，断开时按快照还原"
+   ],
+   "use_cases": [
+    "同时使用多款 AI 编程 CLI 工具、持有多个订阅账号或 API Key 的开发者，需统一查看各工具额度与用量",
+    "长耗时或夜间批处理任务需在 5 小时/周限流后自动等待恢复并续跑的场景",
+    "局域网内多设备共享模型额度的团队，可签发带日限额与模型白名单的客户端 Key"
+   ]
+  },
+  "sha": "91398e936bb8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca30856d7964": {
+  "identity": {
+   "one_liner": "FastAPI 分层架构示例项目，含 SQLAlchemy 与 Alembic 迁移",
+   "review": "这是一个来自 Habr 文章的 FastAPI 分层架构示例，按表示层、应用层、领域层、基础设施层组织代码，领域层不直接导入框架或 ORM 会话。默认使用 SQLite，事务集中于 infrastructure/database/transaction.py。面向希望阅读分层结构实例的开发者。使用 Pipenv 安装依赖，需先执行 Alembic 迁移再启动。不含 Redis、Docker、CI 与测试套件。",
+   "highlights": [
+    "按 presentation/application/domain/infrastructure 四层组织代码，领域层不直接导入框架或 ORM 会话",
+    "通过 Alembic 管理数据库模式变更，事务实现在 src/infrastructure/database/transaction.py",
+    "已在 pyproject.toml 中配置 Ruff、Black、isort 与 mypy"
+   ],
+   "use_cases": [
+    "作为阅读和学习 FastAPI 分层架构组织的示例代码",
+    "作为 SQLAlchemy + Alembic + SQLite 组合的本地运行参考",
+    "作为配好代码格式化与类型检查工具的 Python 项目结构模板"
+   ]
+  },
+  "sha": "ca30856d7964",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7acb97732f21": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Slint 的原生跨平台数据库桌面管理工具，无 Electron。",
+   "review": "RDB 是用 Rust 和 Slint 编写的桌面数据库管理器，支持 PostgreSQL、MySQL、Redis、MongoDB、SQLite、Cassandra 等多种引擎，通过 tokio 运行时桥接 Slint 主线程事件循环处理 I/O。提供查询编辑器、模式树、命令面板，并内置 AI 助手与 MCP 服务器（rdb-mcp）用于代理客户端接入。密码存于操作系统密钥链，Agent 写操作需批准，生产连接禁止写。安装方式涵盖 npm、Homebrew、Scoop 及安装脚本，支持 macOS、Linux 和 Windows。",
+   "highlights": [
+    "单个应用内连接 PostgreSQL、MySQL/MariaDB、Redis/Valkey、MongoDB、SQLite、Cassandra/Scylla、SQL Server、Oracle、ClickHouse 等引擎",
+    "Slint GPU 渲染的原生 UI，不含 webview/Chromium/Electron；密码存入 OS 密钥链（macOS Keychain、libsecret），回退为 AES-GCM 加密文件",
+    "提供 rdb-cli 与独立的 rdb-mcp stdio 服务器，通过 Kurir 注册，MCP 查询最多返回 500 行且写访问默认关闭"
+   ],
+   "use_cases": [
+    "需要在同一桌面工具中管理多种类型数据库（关系型、键值、文档、宽列）连接的开发者",
+    "希望将数据库连接以受限范围（默认拒绝、按连接/库授权）暴露给 AI 代理客户端（如 Claude Code）的场景",
+    "macOS/Linux 上寻找非 Electron 原生客户端、或需要从源码构建（cargo build）的环境"
+   ]
+  },
+  "sha": "7acb97732f21",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ebd35cdd2b37": {
+  "identity": {
+   "one_liner": "Ubuntu VPS 上的开源免费网站托管控制面板，单命令安装",
+   "review": "RAYXO 是一个面向 Ubuntu 24.04 LTS VPS 的免费开源网站托管控制面板，采用 AGPL-3.0 许可，目标用户为需要管理域名、网站、数据库与邮件的自建服务器管理员和主机销售商。它通过一个 setup.sh 脚本完成安装，内置 Admin/Reseller/User 三级角色，包含域名、Let's Encrypt SSL、多版本 PHP 7.4–8.5、MariaDB/PostgreSQL、邮件（Postfix/Dovecot/Roundcube）、PowerDNS、备份到 SFTP/FTP/S3 等功能。面板进程不以 root 运行，系统变更经由动作白名单的 rayxod agent 执行；安装前要求 FQDN 主机名、A/PTR 记录及一系列端口开放。",
+   "highlights": [
+    "单命令安装脚本，自动验证 release 包 checksum、签发 Let's Encrypt 证书并输出需配置的 SPF/DKIM/DMARC DNS 记录",
+    "支持 Nginx→Apache→PHP-FPM 架构、Node.js 与 Python(WSGI/ASGI) 应用、Git webhook 部署、WordPress 一键安装与 WP-CLI 管理",
+    "三级账户体系（Admin/Reseller/User），每账户为独立 Linux 用户并以 cgroups 限制 CPU/RAM/IO；备份可推送至 SFTP/FTP/S3，并支持导入 cPanel 与 DirectAdmin 备份"
+   ],
+   "use_cases": [
+    "在自有 Ubuntu VPS 上托管多个域名、PHP/Node.js/Python 网站并自动管理 SSL 证书",
+    "搭建包含 webmail、DNS、DKIM/SPF/DMARC 的完整邮件与域名服务环境",
+    "以 Reseller 分层与 WHMCS 模块开展主机销售业务，或从 cPanel/DirectAdmin 迁移账户"
+   ]
+  },
+  "sha": "ebd35cdd2b37",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47b118c296ca": {
+  "identity": {
+   "one_liner": "本地自托管任务看板，通过 MCP 让 AI Agent 与人共用同一任务面板",
+   "review": "Plandillo 是用 Go 编写、内嵌 React UI 的任务看板，人在浏览器中规划任务，Claude Code、Codex 等 MCP 客户端通过 MCP 端点读取任务、勾选验收清单并留下执行记录。支持 Docker 本地单机部署（SQLite、无登录）与服务器团队自托管（密码账户、私有工作区、可选 PostgreSQL）。需自备 HTTPS 反向代理，管理员账户需首次访问时立即注册。",
+   "highlights": [
+    "提供 MCP 服务端、Streamable HTTP 端点、plandillo-cli 命令行工具，供 Agent、脚本和 CI 读取与更新任务",
+    "每个任务附带验收清单，Agent 记录验证方式后才可将任务标记为完成；每个项目包含 Agent 可维护的 wiki",
+    "单二进制运行，本地部署使用 Docker 与 SQLite（含每日备份），自托管支持 PostgreSQL、passkey 和邀请制注册"
+   ],
+   "use_cases": [
+    "个人在本地浏览器规划任务，并让 Claude Code 或 Codex 通过 MCP 认领和执行任务",
+    "团队通过 Docker 与 HTTPS 反向代理在服务器上自托管，成员在私有工作区中各自连接自己的 Agent",
+    "在终端脚本或 CI 中用 plandillo-cli 调用看板工具（如 get_task、get_today）"
+   ]
+  },
+  "sha": "47b118c296ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7655c8d98d76": {
+  "identity": {
+   "one_liner": "Claude Code 持久记忆插件：写入时对账去重，会话间强制交接。",
+   "review": "cc-memory 是面向 Claude Code 的持久记忆插件，由六个 hook、CLI、MCP 服务器、桌面面板与 Web 查看器组成，数据存于项目本地 SQLite。它在对话边界捕获结构化记忆，新事实按相似度合并/取代而非追加；会话启动注入强制读取的 PROGRESS.md 交接文档，并用 Stop hook 在计划状态漂移时拒绝结束回合。纯 Python 标准库实现，运行时零依赖，全部数据留在本机。",
+   "highlights": [
+    "写入采用对账机制，按相似度合并、取代或插入新事实，不做纯追加",
+    "会话启动注入 PROGRESS.md 强制交接读取，Stop hook 可在计划状态过期时拒绝结束回合",
+    "包含 FTS5 全文搜索、MCP 工具、桌面仪表盘和 Web 查看器，纯标准库 Python 实现，运行时零依赖"
+   ],
+   "use_cases": [
+    "长周期项目开发：上下文压缩或终端关闭后，新会话需恢复此前决策、约束与已修复 bug 的记录",
+    "需要保留用户约束指令（如某接口必须保留）并在冲突时请求裁决而非直接执行的场景",
+    "多步骤计划执行中需在回合结束前校验步骤是否被静默跳过的场景"
+   ]
+  },
+  "sha": "7655c8d98d76",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "319557811976": {
+  "identity": {
+   "one_liner": "自托管的 MongoDB Web 管理界面，以 Docker 容器随库部署",
+   "review": "Mongonaut 是一个运行在 MongoDB 旁的 Web 管理界面，基于 Next.js、React、TypeScript 与官方 MongoDB Node.js 驱动构建，以 MIT 协议开源，通过 GitHub Container Registry 和 Docker Hub 发布镜像（AMD64/ARM64）。面向开发者、小团队、内部工具和家庭实验室等场景。文档以 MongoDB Extended JSON 显示和编辑，可在编辑中保留 ObjectId、日期、64 位整数等 BSON 类型。README 警告：未启用认证、TLS 与网络控制时不应暴露到公网。",
+   "highlights": [
+    "支持浏览/过滤/排序/聚合、导入导出 JSON、索引与集合管理，文档编辑基于 MongoDB Extended JSON 以保留 BSON 类型",
+    "提供 ACCOUNT、STATIC_PASSWORD、OIDC、NONE 四种认证模式，支持按数据库/集合授权、全局只读模式、OIDC 邮箱白名单与组映射",
+    "镜像不可变并附带 SBOM 与来源证明，提供 /api/health 与 /api/ready 健康检查端点，支持 MONGONAUT_BASE_PATH 路径前缀部署"
+   ],
+   "use_cases": [
+    "在自托管环境中通过浏览器浏览、查询和编辑 MongoDB 文档",
+    "需要对接现有 OpenID Connect 身份提供者并按组分配数据库权限的团队部署",
+    "家庭实验室或内部工具中通过 Docker Compose 快速启动的临时数据查看与维护"
+   ]
+  },
+  "sha": "319557811976",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55c91e5ad42d": {
+  "identity": {
+   "one_liner": "面向 SQL Server 的只读 MCP 服务器，提供安全的模式发现与查询。",
+   "review": "该包是 Microsoft SQL Server 的只读 Model Context Protocol 服务器，面向分析师、审计人员等需要无写权限探索数据库的用户。它是对 mssql-mcp-core 的轻量封装，选择 reader 层级，仅提供 14 个只读工具，不包含 insert/update/delete、建表删表等数据操作工具。支持 SQL、Windows、AAD 三种认证方式，通过环境变量配置服务器与数据库，并附带配置生成向导。",
+   "highlights": [
+    "仅提供只读工具集：发现（search_schema、list_databases 等）、剖析（profile_table、explain_query 等）、只读查询 read_data（限 SELECT）及只读脚本执行",
+    "支持多环境配置、allowedTools/deniedTools/allowedSchemas 等治理控制项",
+    "以 JSON Lines 格式记录审计日志，含会话 ID 与自动脱敏，支持 ${secret:NAME} 占位符管理凭据"
+   ],
+   "use_cases": [
+    "分析师或审计人员通过 MCP 客户端探索 SQL Server 模式并执行只读查询",
+    "在只允许只读构建的生产环境中接入 MCP 数据库访问",
+    "利用预审批的命名 SQL 脚本进行参数化查询"
+   ]
+  },
+  "sha": "55c91e5ad42d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b65d4fc2322": {
+  "identity": {
+   "one_liner": "前后端一体的图片托管系统，含公共、个人与团队三类图床",
+   "review": "星檐图床是一个基于 Vue 3 + TypeScript + Spring Boot 2.7 + MySQL + Redis 的图片托管应用，采用 MIT 许可证开源。它提供公共图床（含投稿审核）、个人图床与团队图床三种空间，团队空间含浏览/编辑/管理三种角色并支持 WebSocket 协同编辑。图片存储依赖腾讯云 COS，私有空间需单独配置存储桶；AI 扩图、以图搜图、邮箱绑定等能力未开放，需自行部署配置。",
+   "highlights": [
+    "提供公共、个人、团队三类图床空间，团队空间区分浏览/编辑/管理三种角色并基于 WebSocket 同步协同编辑",
+    "支持按分类、标签、关键词检索图片，提供按主色调排序、容量统计与 ECharts 图库分析",
+    "仓库自带基于合成数据的预览模式，无需数据库或云密钥即可运行前端界面；写入操作在预览模式中被禁用"
+   ],
+   "use_cases": [
+    "搭建需要投稿审核流程的公共图片分享站点",
+    "个人或团队集中存储、检索与分享图片素材，配合长期直链引用",
+    "本地运行前端预览模式查看界面，或按启动与部署指南配置 MySQL、Redis、COS 后完整部署"
+   ]
+  },
+  "sha": "7b65d4fc2322",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f45728ece60d": {
+  "identity": {
+   "one_liner": "基于 Next.js 的 AI 广告工作室，将产品照片生成并迭代为广告图",
+   "review": "AdMuse 是一个 AI 广告生成项目：上传产品图片并描述需求后生成至多四个广告概念，通过对话方式修改背景、光照、移除物体、添加标题，每次编辑保存为新版本。它配套 Clerk 认证、团队协作、Free/Pro/Team 订阅计划及防重复扣费的积分系统。技术栈为 Next.js、Cloudinary、Clerk、Prisma Postgres、Tailwind、TypeScript，需配置三方密钥后本地运行。该项目是 JavaScript Mastery 教程的配套代码。",
+   "highlights": [
+    "上传产品图并描述需求，一次生成至多四个广告概念，支持对话式编辑与版本历史",
+    "支持按平台调整尺寸并下载，包含认证、团队协作与 Free/Pro/Team 订阅结账",
+    "积分系统设计为在双击、重试或并发请求下不重复扣费"
+   ],
+   "use_cases": [
+    "需要将产品照片转为多版广告图的电商/营销流程",
+    "学习 AI 图像生成、认证、订阅与积分系统集成的开发者",
+    "需要团队在同一对话中协作编辑广告素材的组织"
+   ]
+  },
+  "sha": "f45728ece60d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfc9b7aa7942": {
+  "identity": {
+   "one_liner": "单文件本地运行的 Python 知识图谱与数据分析工作台",
+   "review": "Oblivion Orbital 5.3 是一个以单个 Python 源文件发布的本地优先应用，集成三个工作区：Orbital Core（知识图谱、文档导入、认证审计）、UMBRA（数据导入、本体管理、图分析与只读 SQL）以及 Web/GOTHAM（限定范围的暴露检测与威胁情报流程）。数据存于 SQLite，可选接入本地 LM Studio 模型端点。要求 Python 3.10+，核心无强制第三方依赖。",
+   "highlights": [
+    "支持导入 CSV、JSON、JSONL 数据集，推断列类型并检测邮件、URL、坐标等语义提示，将对象与关系持久化到 SQLite",
+    "提供基于 TF-IDF 的对象检索、图路径查找、中心度计算、聚合统计与只读 SQL 分析，并维护证据溯源链接",
+    "GOTHAM 工作区基于显式域名允许清单进行限定范围爬取，含 robots.txt 检查、暴露模式检测、掩码处理及 CSV/JSON/GEXF 导出"
+   ],
+   "use_cases": [
+    "将文档或数据集导入后构建知识图谱，进行实体检索、图分析与证据追踪",
+    "结合本地 LM Studio 端点执行模型辅助的问答、工具调用与报告叙述",
+    "对自有或获授权域名执行限定范围的暴露面检查与威胁情报整理，生成报告和导出文件"
+   ]
+  },
+  "sha": "bfc9b7aa7942",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c9a41f637cc": {
+  "identity": {
+   "one_liner": "开源自托管预算编制应用，基于Postgres发布BI可读表格",
+   "review": "Planlayer 是一个开源自托管的预算与预测应用：成本中心负责人在类 Excel 网格中对照实际数编制计划，控制者负责从配置到审批的整个预算周期，结果以文档化表格发布到 planlayer_out 模式供 BI 工具读取。运行于公司已有或随附的 Postgres 18+，行级安全、审计日志与锁由数据库承担，登录支持 OIDC 或 LDAP。明确不支持合并报表、汇率折算、资产负债表计划与多租户托管。",
+   "highlights": [
+    "提供类 Excel 网格编制、按月/季/年的预算与预测、逐成本中心提交审批工作流及层级进度状态页",
+    "包含产能、成本分步结转、人力（FTE/人头/岗位，薪酬静态加密）、资本支出与销售模块",
+    "主数据与实际数从 Postgres 视图同步，发布到 planlayer_out 模式，亦可下载为 CSV 或 Parquet"
+   ],
+   "use_cases": [
+    "企业成本中心预算轮次与滚动预测的编制与审批",
+    "人力成本、资本支出与销售计划的组织级汇总管理",
+    "将计划结果发布至数据仓库供 BI 工具消费"
+   ]
+  },
+  "sha": "3c9a41f637cc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f812a8abf2b": {
+  "identity": {
+   "one_liner": "TypeScript 后台任务与服务间消息库，统一封装 PostgreSQL、RabbitMQ、NATS JetStream 和 Redis Streams。",
+   "review": "broker-kit 提供 enqueue/work 与 publish/subscribe 两套 API，通过可插拔驱动对接 PostgreSQL、RabbitMQ、NATS JetStream 和 Redis Streams，消息采用 CloudEvents 格式，载荷用 Standard Schema 校验器在两端检查，并通过 OpenTelemetry 输出追踪。README 标明项目处于 0.x 版本，API 在 minor 版本间可能变化，驱动不支持的能力会抛错而非忽略。开发需要 Bun 1.4+ 与 Docker，集成测试覆盖 Node、Bun 和 Deno。",
+   "highlights": [
+    "提供 5 种驱动：PostgreSQL（支持事务性入队）、RabbitMQ、NATS JetStream、Redis Streams 及测试用内存驱动",
+    "消息采用 CloudEvents 格式，载荷经 Standard Schema 校验器在发送与接收两端检查",
+    "支持带退避的重试、死信主题与重新入队，集成 OpenTelemetry 追踪与 AsyncAPI 3.0 文档生成"
+   ],
+   "use_cases": [
+    "TypeScript 项目中需要后台任务队列与服务间事件通信的场景",
+    "需要在不同消息后端（如 PostgreSQL 或 RabbitMQ）之间切换而保持同一套 API 的服务",
+    "需要 OpenTelemetry 追踪与 AsyncAPI 文档生成的分布式系统"
+   ]
+  },
+  "sha": "7f812a8abf2b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

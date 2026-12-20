@@ -3313,5 +3313,445 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bcd294a8d2e9": {
+  "identity": {
+   "one_liner": "25MB单文件的跨平台数据库客户端，支持100+数据库及AI助手、MCP",
+   "review": "DBX 是一个约 25MB 的跨平台数据库管理工具，面向需要连接多种数据库的开发者和 DBA。它以单个二进制分发，无需 Java 运行时或捆绑 Chromium，提供桌面端（macOS/Windows/Linux）、Docker、Web 和 CLI 四种形态。支持 MySQL、PostgreSQL、达梦等 100+ 数据库，内置 AI SQL 助手、MCP Server，并覆盖 Kafka 等消息队列控制台。",
+   "highlights": [
+    "支持 100+ 数据库连接，含关系型、NoSQL、向量库与国产数据库，并提供基于 Agent 的 JDBC 扩展",
+    "内置 AI SQL 助手与 MCP Server，兼容 Claude、OpenAI、Ollama 本地模型及 OpenAI 兼容端点",
+    "单文件约 25MB，提供桌面端、Docker、Web、CLI 多种运行形态，附查询编辑器、数据网格、模式对比、数据导入导出等功能"
+   ],
+   "use_cases": [
+    "开发者或 DBA 需要在单一工具中管理多种异构数据库连接",
+    "团队需要通过 Docker 或 Web 自托管方式共享数据库访问入口",
+    "AI 编码代理（如 Claude Code、Cursor）需要通过 MCP 协议查询已有数据库连接"
+   ]
+  },
+  "sha": "bcd294a8d2e9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c1cd3474fbf": {
+  "identity": {
+   "one_liner": "PostgreSQL BM25 相关性排序全文检索扩展，基于 C 实现",
+   "review": "pg_textsearch 是 Timescale 发布的 PostgreSQL 扩展，为文本列提供 BM25 排序的全文检索。它通过 `ORDER BY content <@> '词'` 语法返回负分排序结果，支持 tsquery 布尔过滤、表达式/部分/分区索引，查询时用 Block-Max WAND 做top-k检索，并支持并行建索引。需 PostgreSQL 17/18/19 且将扩展加入 shared_preload_libraries。部分索引和无法推断的场景须用 to_bm25query() 显式指定索引名。",
+   "highlights": [
+    "提供 `ORDER BY content <@> '查询词'` 语法与可配置 k1、b 参数的 BM25 排序",
+    "支持表达式索引、部分索引、分区表索引，以及并行索引构建",
+    "top-k 查询使用 Block-Max WAND 算法，可结合 tsquery 布尔过滤"
+   ],
+   "use_cases": [
+    "对 Postgres 表中文本列做相关性排序搜索",
+    "JSONB 字段或多列表达式的全文索引",
+    "多语言表按语言建部分索引（中文可配合 zhparser）"
+   ]
+  },
+  "sha": "6c1cd3474fbf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42b64daade16": {
+  "identity": {
+   "one_liner": "开源计费与用量计量平台，覆盖报价到收款全流程",
+   "review": "Meteroid 是面向 SaaS、AI 与基础设施公司的开源计费平台，实现用量计量、订阅、预付信用、报价、开票与支付。核心机制包括事件经 Kafka 写入 ClickHouse、REST API 幂等键与版本化、仅追加账本的信用管理。可用 Docker Compose 快速启动，社区版采用 AGPL v3 许可，另提供云托管与企业版。",
+   "highlights": [
+    "支持订阅、按量计费、预付信用与混合定价，包含分级、阶梯、矩阵等定价模型",
+    "事件经 Kafka 批量写入 ClickHouse，按事件与客户去重 35 天，服务以 Rust 编写并可横向扩展",
+    "REST API 全部写入支持 Idempotency-Key，提供 Node.js、Python、Go、Java、C#、Rust 等官方 SDK"
+   ],
+   "use_cases": [
+    "AI 产品按 token 或请求数计量计费，销售预付信用并设置消费限额",
+    "基础设施与云厂商按区域或层级对用量定价，签订含超额费用的年度承诺",
+    "SaaS 公司管理席位、附加组件、试用期与续期调价，并让客户自助变更订阅"
+   ]
+  },
+  "sha": "42b64daade16",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "578816d13f33": {
+  "identity": {
+   "one_liner": "Go 编写的 MetaTube SDK 与 API 服务器，抓取元数据并提供 RESTful 接口",
+   "review": "MetaTube SDK Go 使用 Golang 实现 MetaTube 的 SDK 与 API 服务器。它提供 RESTful API，聚合 30 多个数据源的元数据，并支持图像自动裁剪、人脸检测、图像哈希与文本翻译。安装需 Go 1.27+，支持 Linux、Darwin、Windows 及 BSD 平台，后端可用 SQLite 或 PostgreSQL，采用 Apache-2.0 许可证。适用于需要为 Emby/Jellyfin 等媒体服务器提供元数据接口的场景。",
+   "highlights": [
+    "提供 RESTful API，聚合 30+ 数据提供方",
+    "支持图像自动裁剪、徽章、人脸检测与图像哈希",
+    "支持 SQLite 与 PostgreSQL 数据库，跨 Linux/macOS/Windows/BSD 平台运行"
+   ],
+   "use_cases": [
+    "为媒体服务器补全与翻译影片元数据",
+    "作为 Go 项目中可复用的抓取 SDK 集成",
+    "部署 API 服务统一管理多来源图像与文本信息"
+   ]
+  },
+  "sha": "578816d13f33",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ecef05187cce": {
+  "identity": {
+   "one_liner": "Java后端面试题与项目实战内容合集，按主题分类组织文章索引。",
+   "review": "该仓库收录作者公众号文章的索引，按 AI、高并发、分布式、Spring、MySQL、Redis、JVM、多线程等约20个主题分类，每条为文章标题链接。另附企业级实战项目清单（知识库、秒杀、短链等）与配套网站、付费星球入口。适合准备 Java 后端面试的开发者查阅；内容主体在外部平台，仓库内为目录索引，部分标题含营销性表述。",
+   "highlights": [
+    "按主题分类的文章索引，覆盖 JVM、并发、Spring、MySQL、Redis、消息队列、分布式等方向",
+    "包含 AI 相关条目，涉及 Spring AI、LangChain4j、RAG、AgentScope 等框架与面试题",
+    "列出 13 个实战项目名称（企业智能知识库、秒杀系统、短链系统、商城微服务等）并附独立开源仓库链接"
+   ],
+   "use_cases": [
+    "Java 后端求职者按主题查阅面试题与解析文章",
+    "开发者按目录查找高并发、分布式、数据库等方向的实践经验文章",
+    "需要项目实战参考的读者查看项目清单及配套开源仓库"
+   ]
+  },
+  "sha": "ecef05187cce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af09a93235be": {
+  "identity": {
+   "one_liner": "基于 lsFusion 平台、单数据库架构的自托管中小企业 ERP 与 CRM 一体化系统",
+   "review": "MyCompany 是面向中小企业的自托管 ERP/CRM，采用 Apache 2.0 许可证，基于 lsFusion 平台与 PostgreSQL 构建。销售CRM、采购库存、开票、制造、项目、人事和零售POS各模块共用一个数据库，无需模块间同步。定制改动放在独立 lsFusion 模块中以便产品更新。需 4 GB 内存的服务器，提供 Linux 脚本、Windows 安装包和 Docker 部署方式。",
+   "highlights": [
+    "销售CRM提供线索看板、通话邮件记录、从线索生成订单发票及营销来源跟踪",
+    "制造模块包含生产订单、带工序的BOM、工作中心与工单",
+    "界面支持英中法德波葡俄西八种语言，可经平台本地化机制扩展更多语言"
+   ],
+   "use_cases": [
+    "需要库存、开票、制造与POS在单一系统内运行的中小企业",
+    "需要按公司需求增改字段或添加新模块并保持可升级的部署场景",
+    "俄罗斯地区需要从发票生成УПД并上传电子单据交换平台的企业（社区扩展模块）"
+   ]
+  },
+  "sha": "af09a93235be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00676290e5fb": {
+  "identity": {
+   "one_liner": "面向个人卖家的本地优先电商 AI 套图生成工作台，Agent 分镜驱动的生图流水线",
+   "review": "EcomGen 是一款本地自托管的电商 AI 视觉工作台，将商品事实、素材与平台规范整理成可审核的分镜，由 Pi Agent 生成 Prompt，后台 Worker 调用 OpenAI-compatible 或 Gemini 生图与分割模型，覆盖批量生图、蒙版编辑、AI 分层到 ZIP/PSD 导出，并内置套图工坊、模特库与 POD 花型工坊。技术栈为 Fastify + React 19 + BullMQ + SQLite/Redis，支持 Docker Compose 单端口部署；需自备生图 Provider 的 API Key。",
+   "highlights": [
+    "内置 25 种电商图片模板与 1,173 套分镜套图，覆盖 24 个一级类目与 169 个二级类目，支持导入自定义模板",
+    "像素保护模式强制使用商品真值素材，每次生成落盘 compiledPrompt 与参数快照，支持逐层 PNG/ZIP/PSD 导出",
+    "支持 OpenAI-compatible 生图、Gemini 原生生图（NB3 含透明底与 8K）及 fal.ai SAM 3 等多种分割协议；API Key 后端加密存储"
+   ],
+   "use_cases": [
+    "个人卖家批量生成电商商品主图、场景图、细节图等套图并导出 ZIP/PSD 交付",
+    "POD（按需印刷）卖家的花型起稿、改色衍生、本地验缝与 300DPI 规格包制作",
+    "需要模特形象一致性的卖家，通过模特库选角任务生成多姿态定妆照与场景图"
+   ]
+  },
+  "sha": "00676290e5fb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f739d770eee2": {
+  "identity": {
+   "one_liner": "面向报表的开源数据库副本，通过逻辑复制保持列式拷贝近实时更新",
+   "review": "DBTrail 为 MySQL/MariaDB 与 PostgreSQL 维护一份列式分析副本，通过 binlog/pgoutput 逻辑复制读取变更，无需在源库安装插件或代理，分析副本以 Parquet 文件存储。应用可沿用原有客户端，路由模式下写事务仍走源库，重查询由副本应答。要求 ROW binlog 全行镜像、InnoDB 表含主键；非高可用方案，历史默认保留 48 小时，数据与运维由用户自行承担。",
+   "highlights": [
+    "以 PostgreSQL 协议（端口 5433）与 MySQL 协议（端口 3309）应答查询，应用 SQL 无需改动",
+    "通过复制协议读取 binlog 与 pgoutput，源库无需安装插件、代理或触发器，支持 RDS/Aurora 等托管数据库",
+    "提供 AS OF 时间点查询、行级变更历史与回滚 SQL 生成，并可通过 MCP 客户端以自然语言查询变更"
+   ],
+   "use_cases": [
+    "将 Metabase、Grafana 等报表与仪表盘指向分析副本，避免重查询占用生产库",
+    "对误操作变更生成回滚 SQL，或按时间点查看表与行的历史版本",
+    "在自有机器或 ECS 上为 MySQL/MariaDB/PostgreSQL 部署近实时分析层，数据以 Parquet 存于本地磁盘或 S3"
+   ]
+  },
+  "sha": "f739d770eee2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dffb3fcbcb62": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Supabase 的个人生产力系统，以服务器端约束执行承诺与时间块规划。",
+   "review": "PACT OS 是一个开源个人生产力系统，包含任务、目标、项目、习惯、专注计时、财务记账、周回顾等 14 个模块。它采用 Next.js 16、React 19、TypeScript、Tailwind 与 Supabase PostgreSQL 构建，以数据库优先、服务器权威的架构运行。README 显示项目同时面向首次开源贡献者，提供微任务与本地零数据库测试环境。",
+   "highlights": [
+    "包含 14 个模块：任务矩阵、时间块规划、问责契约、深度工作计时、整数分账本、Google Calendar 双向同步、GitHub/LeetCode/Codeforces 证明验证等",
+    "本地运行仅需 Node.js v20 与 npm，通过 .env.example 可运行全部 169 个自动化测试套件，无需云端数据库",
+    "提供多阶段 Dockerfile 与 docker-compose.yml，支持容器化部署并通过 /api/health 健康探针检查"
+   ],
+   "use_cases": [
+    "个人日程、目标、习惯与现金流记录的统一管理",
+    "需要截止期限、豁免配额与完成证明验证的自律承诺跟踪",
+    "首次开源贡献者通过单文件微任务参与 Next.js 项目开发"
+   ]
+  },
+  "sha": "dffb3fcbcb62",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "167c655f96e4": {
+  "identity": {
+   "one_liner": "ParadeDB 官方的 Drizzle ORM 集成库，用于在 Node.js 中使用 Postgres 搜索能力",
+   "review": "这是 ParadeDB 官方提供的 Drizzle ORM 集成包，供 Node.js/TypeScript 项目使用。其定位是让应用在一个 PostgreSQL 数据库中同时处理应用数据、全文检索、向量查询和聚合。使用前提包括 Node 22.12+、Drizzle 1.0+、PostgreSQL 15+ 及 pg_search 0.28.1+ 扩展，采用 MIT 许可证。README 未包含具体 API 示例与安装命令，需查阅官方文档的 setup guide。",
+   "highlights": [
+    "官方 Drizzle 集成，支持 TypeScript/Node.js 环境",
+    "面向单一 PostgreSQL 实例提供应用数据、全文搜索、向量检索与聚合的使用场景",
+    "兼容 Node 22.12+、Drizzle 1.0+、PostgreSQL 15+、ParadeDB/pg_search 0.28.1+"
+   ],
+   "use_cases": [
+    "使用 Drizzle ORM 的 Node.js 项目需要在 Postgres 中启用全文搜索",
+    "已有 ParadeDB/pg_search 环境的应用接入 Drizzle 数据层",
+    "希望在同一 Postgres 数据库内混合使用数据存储与向量/搜索查询的团队"
+   ]
+  },
+  "sha": "167c655f96e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85dedfd58b1c": {
+  "identity": {
+   "one_liner": "通过 PDO 为 SQLite 数据库注册 MySQL 兼容函数的 PHP 库",
+   "review": "MySQLite 是一个 PHP 库，用于在通过 PDO 访问的 SQLite 数据库上注册一组 MySQL 函数，适用于测试和开发环境中以 SQLite 代替 MySQL 的场景。使用时只需调用 createFunctions 一步完成，无需配置；扩展函数需在 trait 中定义 mysql_ 前缀的静态方法。其函数集合为 MySQL 的有限子集，PHP 8.4+ 建议使用 Pdo\\Sqlite。",
+   "highlights": [
+    "调用 MySQLite::createFunctions($pdo) 即可为 PDO SQLite 连接注册函数，无需配置",
+    "MySQLite::getFunctionList() 可列出已支持的函数",
+    "通过在 trait 或继承类中添加 mysql_ 前缀的公共静态方法即可新增函数，自动注册"
+   ],
+   "use_cases": [
+    "测试与开发环境用 SQLite 代替 MySQL 数据库运行依赖 MySQL 函数的代码",
+    "为项目补充自定义的 MySQL 风格 SQL 函数",
+    "使用 JSON_VALUE、JSON_CONTAINS 等函数（遵循 MariaDB 语义，仅支持简单路径）"
+   ]
+  },
+  "sha": "85dedfd58b1c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3a543f93e9e": {
+  "identity": {
+   "one_liner": "面向 Laravel Go + SQL 数据库的 Go 原生服务端驱动管理面板框架",
+   "review": "Asaka 是一个用 Go 编写的服务端驱动管理面板框架，配合 Laravel Go 与 PostgreSQL、MySQL 或 SQLite 及 Inertia v3 + React 使用。开发者将资源声明为普通 Go 结构体，go build 可产出单个二进制文件，核心功能不依赖 PHP-FPM、Node 运行时或 Redis。项目包含 v0.56+ 的业务操作原语（文档编号、期间锁、类型化设置）和面板插件 API，适合用 Go 构建后台管理系统的团队。",
+   "highlights": [
+    "将资源声明为普通 Go 结构体，模型钩子和事件在面板内创建、编辑、删除等写入操作时触发",
+    "支持无依赖原生 PDF 导出、O(1) 常量内存流式 CSV、SSE 实时通知和通过 registerAsakaField/registerAsakaWidget 接入 React 组件",
+    "提供 HasManySync、DocumentNumbering、PeriodLock、类型化设置、权限矩阵导出、Magic Link、生产环境敏感字段脱敏备份等业务操作功能"
+   ],
+   "use_cases": [
+    "用 Laravel Go + PostgreSQL/MySQL/SQLite 技术栈构建后台管理面板",
+    "需要单二进制部署并运行面板中模型钩子与事件的数据管理场景",
+    "向现有 Go 声明的面板中插入自定义 React 组件、小部件或自定义页面"
+   ]
+  },
+  "sha": "d3a543f93e9e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "167d472135c0": {
+  "identity": {
+   "one_liner": "自托管的私人社交动态，下载并归档好友从各社交网络保存的帖子",
+   "review": "ADHX 是一个面向亲友小圈子的自托管动态服务：成员从 X、Instagram、TikTok、YouTube 等 14 个网络保存帖子，服务器通过 yt-dlp 下载最高质量的副本并由本地播放。搜索由 EmbeddingGemma 2、Whisper 和 Florence-2 三个本地开源模型实现，无需 API key。运行只需 Docker（约 4 GB 内存），不适用私有或 DRM 保护内容。",
+   "highlights": [
+    "支持 14 个社交网络，通过 yt-dlp 下载帖子副本（视频最高 4K）并在自托管服务器上播放",
+    "本地运行三个开源模型（EmbeddingGemma 2、Whisper、Florence-2）实现文字、画面、语音和屏幕文字搜索",
+    "单 Docker 容器部署，支持 amd64/arm64，无需 GPU，提供 iPhone 和 Android 客户端及分享菜单保存"
+   ],
+   "use_cases": [
+    "亲友小圈子共享各自从社交网络发现的内容，替代算法推荐信息流",
+    "永久留存可能被删除或链接失效的帖子副本",
+    "在 NAS 或 Linux 服务器上建立私有媒体归档并按内容检索"
+   ]
+  },
+  "sha": "167d472135c0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1fe936517428": {
+  "identity": {
+   "one_liner": "基于 Node.js 与 Socket.IO 的开源 WebRTC 信令服务器，支持多频道直播。",
+   "review": "该项目是一个 GPL-2.0-or-later 许可的 Node.js 信令服务器，为 VideoWhisper 浏览器应用与 WordPress 集成提供 HTTPS/Socket.IO 信令，用于摄像头直播、视频会议、私人通话和随机匹配聊天。媒体为点对点传输，不含 SFU、转推或服务端录制；账号、套餐容量与统计数据可存储于 MySQL。需 Node.js 22+ 与 HTTPS 环境部署。",
+   "highlights": [
+    "提供 HTTPS 与 Socket.IO 信令，支持发布、订阅与对等协商，可配置 STUN/TURN（已用 Coturn 测试）",
+    "包含账号与套餐管理、房间容量限制、角色校验回调，以及带重试去重的账号级统计接口 /api/stats/v2",
+    "内置直播、会议（命名空间 /conference）、私人通话、房间聊天与 RandomChat 队列等应用支持"
+   ],
+   "use_cases": [
+    "为自有网站添加摄像头直播、四人视频会议或双人随机视频聊天功能",
+    "配合 WordPress 集成或自建回调验证用户身份的直播站点部署",
+    "需要账号套餐、连接数上限与用量统计的多租户信令服务搭建"
+   ]
+  },
+  "sha": "1fe936517428",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a07ad850a6bf": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 .NET 文档数据库与事件存储，Marten 同款 API",
+   "review": "Fisher 是 Critter Stack 中面向 SQLite 的事件溯源与文档存储库，提供与 Marten/Polecat 相同的 API，数据落在进程内的单个文件，无需安装数据库服务器。1.0 版本支持 LINQ 查询、多种投影形态、异步投影守护进程、多租户及 DI 注册。需注意每个数据库文件仅支持单写入者，且部分 Marten 功能（如编译查询）缺失，不能当作行为等价的测试替身。",
+   "highlights": [
+    "提供文档存储与事件溯源两种能力，包含 LINQ 查询（支持 join、分组、分页）、批量插入、软删除、用户声明索引等特性",
+    "无需数据库服务器，数据为进程内的 SQLite 文件，通过 AddFisher 进行 DI 注册，并提供 AspNetCore 与 EntityFrameworkCore 伴随包",
+    "通过 JasperFx.Events.ComplianceTests 全部 88 套件/1143 测试，该套件约束 API 可移植性而非行为等价"
+   ],
+   "use_cases": [
+    "希望以进程内 SQLite 文件承载文档与事件数据、不部署数据库服务器的 .NET 应用",
+    "针对每个租户使用独立数据库文件实现 database-per-tenant 隔离的场景",
+    "已使用 Marten API 编写代码、需切换到 SQLite 存储后端的项目（需查阅迁移指南确认行为差异）"
+   ]
+  },
+  "sha": "a07ad850a6bf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05a0501e6cd2": {
+  "identity": {
+   "one_liner": "自托管分布式任务调度与编排系统，基于 Kafka 微服务与 Docker 执行节点",
+   "review": "Chronoverse 是一个运行在自有基础设施上的分布式任务调度器与编排器，支持按分钟间隔定时或手动触发工作流，执行容器化负载并保留日志。系统由 HTTP 网关、gRPC 微服务、Kafka worker 组成，用 PostgreSQL 管事务状态、ClickHouse 存日志、Meilisearch 提供日志搜索，通过幂等键、outbox、租约等机制保证重放安全。适合需要在自建环境运行定时容器任务并保留可检索执行日志的团队。",
+   "highlights": [
+    "支持 HEARTBEAT 与 CONTAINER 两类工作流，可按分钟间隔调度或手动触发，任务状态涵盖排队、运行、完成、失败、取消及重试",
+    "通过幂等键、工作流代际、事务性 outbox、持久任务租约与 Redis 协调的镜像拉取实现重放安全执行",
+    "作业日志存储于 ClickHouse 并由 Meilisearch 索引，支持搜索、原始日志下载、流过滤与 SSE 实时输出"
+   ],
+   "use_cases": [
+    "在自有基础设施上定时执行容器化工作负载并保留 stdout/stderr 日志",
+    "需要可搜索、可分享的作业执行日志留存与实时输出查看",
+    "轻量级服务健康检查（HEARTBEAT 类工作流）等周期性任务场景"
+   ]
+  },
+  "sha": "05a0501e6cd2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9cf70a6f40af": {
+  "identity": {
+   "one_liner": "面向 LLM 组织记忆的追加式存储系统，写入零 LLM 调用，读取时多路检索",
+   "review": "Mem++ 是 AIDAChip 的组织记忆系统，用于让 LLM agent 查询多人长期累积的 Slack、邮件、工单等记录。写入时逐字保存记录并附日期与贡献者，不做任何 LLM 调用；读取时按日期过滤后融合词法、向量、实体标签三路检索排名，并保留最新记录槽位。支持 as-of 历史查询、可选合并与 S3 快照后端；仓库不含 Mem g++ 图变体。",
+   "highlights": [
+    "写入路径零 LLM 调用，记录逐字保存于 append-only 存储，被取代记录仅标记不删除，可回放任意历史状态",
+    "检索由词法全文搜索、pgvector 向量与实体标签三路独立排名，经加权 RRF 融合，top-k 中保留 3 个最新记录槽位",
+    "默认使用本地 CPU ONNX MiniLM-384 嵌入，可切换 OpenAI text-embedding-3-small；支持 S3 兼容对象存储快照后端"
+   ],
+   "use_cases": [
+    "组织助理：从 Slack、邮件、会议纪要、工单和文档中回答问题",
+    "审计与合规：查询某日期时点上记录的实际状态",
+    "决策溯源：确认谁在何时决策、替代了哪些先前的决定"
+   ]
+  },
+  "sha": "9cf70a6f40af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc841b2f0cd6": {
+  "identity": {
+   "one_liner": "基于 Laravel/Filament 的自包含 CMS，内容存于单个 SQLite 文件，无需数据库服务器",
+   "review": "RamaSite 是一个面向普通虚拟主机用户的轻量级 CMS：将 release zip 上传至支持 cPanel 的 Apache 主机后，通过浏览器设置界面即可完成安装，无需命令行或配置文件。全部内容存于单个 SQLite 数据库文件，图片存于站点内 uploads 目录。页面用 Markdown 编写，主题、备份、重定向、SEO 设置均在管理后台处理。要求 PHP 8.4.1 及以上和 SQLite 3.26 及以上。",
+   "highlights": [
+    "内容存储于单个 SQLite 文件，无外部数据库服务器或命令行依赖",
+    "后台提供主题定制、图片/文件库、表单（含提交存储与邮件通知）、备份及升级后自动数据库迁移",
+    "内置 SEO 功能：自动站点地图、RSS、结构化数据、重定向与页面隐藏开关"
+   ],
+   "use_cases": [
+    "cPanel 共享主机上搭建博客或企业页面",
+    "不熟悉命令行运维的用户自行管理网站内容与备份",
+    "需要 Markdown 写作与内置表单、媒体库的小型站点"
+   ]
+  },
+  "sha": "fc841b2f0cd6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d3ef69e504b": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 React 的 Android AVD 设备农场，提供屏幕镜像与指纹伪造",
+   "review": "该项目是一个网页端 Android 虚拟设备农场，由 FastAPI 控制平面、React/Vite 界面和服务器端 ADB 客户端组成。用户通过 JWT 认证后可创建设备、经 WebSocket 订阅截屏并以 tap/swipe 消息操控触控，还支持 APK 上传安装、HTTP/SOCKS5 代理与按设备指纹修订管理。适用对象为需要批量管理模拟器实例的运维人员。README 明确列出限制：Google AVD 镜像为 AOSP，无法实现真实 One UI、Knox 或 Play Integrity。",
+   "highlights": [
+    "经 WebSocket 传输 JPEG（可选 H.264）实时截屏，并支持 tap、多段拖拽、按键与 input text 等 ADB 输入指令",
+    "每设备一份指纹档案（IMEI、Android ID、build fingerprint 等）及最多 30 个修订快照，支持回滚与字段级比较",
+    "Compose 集成 Postgres/Redis/Nginx，提供 REST API 与 OpenAPI/Swagger 文档"
+   ],
+   "use_cases": [
+    "批量创建与管理 AVD 实例并通过浏览器远程查看与操作设备屏幕",
+    "上传 APK（含 split APK install-multiple）到运行中的设备安装",
+    "维护设备指纹的版本化快照，用于应用前的校验、随机化与回退"
+   ]
+  },
+  "sha": "6d3ef69e504b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fc4325f2658": {
+  "identity": {
+   "one_liner": "评估 SQL Server 表能否转为内存优化表并生成迁移脚本与数据复制的 .NET 命令行工具",
+   "review": "MOConverter 用于 SQL Server 2019 及以上版本的 In-Memory OLTP 迁移：assess 命令逐表报告可转换性及阻塞原因，script 生成建表 T-SQL，convert 创建新库并用 SqlBulkCopy 分批复制数据。它以 ready/fixed/lossy/blocked 四级结果标注每张表，有损变更需 --accept-lossy 显式确认。适合需要在 SQL Server 上做内存优化表迁移评估的开发与运维人员。",
+   "highlights": [
+    "提供 assess/script/convert/rules 四个子命令，assess 支持 table/json/markdown 输出格式",
+    "类型映射保留精确基类型、空间类型整体转 varbinary(max)、datetimeoffset 按 UTC 复制，变更在脚本中标注 FIXED 或 LOSSY",
+    "数据经本机分批复制（默认每批 10,000 行），复制后校验行数，外键在全部表建完后添加"
+   ],
+   "use_cases": [
+    "迁移前逐表评估现有 SQL Server 数据库中哪些表可转为内存优化表及原因",
+    "生成可在目标服务器审查后手工执行的建表 T-SQL 脚本",
+    "在评估通过的表集合上创建新数据库并复制数据，包含外键关系与标识值"
+   ]
+  },
+  "sha": "2fc4325f2658",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

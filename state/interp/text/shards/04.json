@@ -3691,5 +3691,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a15c1dedd0c5": {
+  "identity": {
+   "one_liner": "为多智能体提供共享记忆的云端层，将团队会话痕迹转化为可复用技能",
+   "review": "Hivemind 以 Deeplake 为存储后端，捕获各智能体会话中的提示、工具调用与响应，将重复模式整理为 SKILL.md 技能文件并在团队各会话间传播。它通过钩子或插件集成 Claude Code、Codex、Cursor、OpenClaw、Hermes、pi 等助手，支持 BYOC 自有存储桶。安装需 Node 22+（npm 方式），共享记忆功能需登录 deeplake.ai 账户。",
+   "highlights": [
+    "将每场会话的提示、工具调用与响应以结构化痕迹存入 Deeplake，并整理为可复用的 SKILL.md 技能文件",
+    "提供混合词法与语义检索（关闭 embeddings 时回退 ILIKE 词法检索），并支持会话结束生成 wiki 摘要页",
+    "支持 BYOC，数据可保留在自有的 GCS、Azure、S3 或本地存储桶中"
+   ],
+   "use_cases": [
+    "团队中多个智能体（Claude Code、Codex、Cursor 等）需共享迁移模式等重复经验的开发环境",
+    "希望持久化会话痕迹并按语义检索历史上下文的智能体工作流",
+    "要求记忆数据存放于自有云存储桶的合规场景"
+   ]
+  },
+  "sha": "a15c1dedd0c5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "885ff5cfe4e5": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 数据库：同一记录上提供图、向量与分析查询，附带动态 schema 目录",
+   "review": "RushDB 是一个 Apache-2.0 的单二进制数据库，将导入的 JSON、CSV 等数据存为类型化记录并连成图，同一份记录支持关系查询、向量与全文搜索及聚合。每次写入会更新标签、字段和值的实时目录，供 agent 查询前读取。可通过 HTTP、PostgreSQL 协议、Bolt、gRPC 或 MCP 连接。官方文档指出 Windows 不原生支持，需 WSL 2 或 Docker。",
+   "highlights": [
+    "支持图查询、向量（精确与 HNSW）与 BM25 全文及混合搜索、带 groupBy 的聚合，作用于同一批记录",
+    "每次写入更新 schema 目录，MCP 服务器提供 findLabels、getSchemaSummary 等工具供 agent 渐进读取",
+    "单进程提供 HTTP、PostgreSQL wire、gRPC 与 Bolt 4 种接口，含 WAL、事务、时间点恢复备份与读副本"
+   ],
+   "use_cases": [
+    "为 agent 提供带来源引用的记忆与检索（RAG）",
+    "基于 catalog 计数的分面搜索与应用内 AI 搜索",
+    "由 agent 读取 schema 后编写 SQL、Cypher 或聚合查询的数据分析"
+   ]
+  },
+  "sha": "885ff5cfe4e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "584b518ecf4b": {
+  "identity": {
+   "one_liner": "面向 Windows 10/11 的 Netdata 监控代理参考页，按秒采集指标并检测异常",
+   "review": "本仓库是 Netdata 监控代理在 Windows 10/11 上的安装与使用参考页，面向系统管理员和 SRE。内容包含以 Windows 服务方式安装 Agent、访问本地 19999 端口仪表盘、接入 Netdata Cloud、向父节点流式传输指标、静默告警及导出离线快照等操作步骤。Windows 版省略 cgroups、eBPF 等 Linux 专属采集器，改用性能计数器采集 CPU、内存、磁盘和网络指标。",
+   "highlights": [
+    "以秒级粒度采集 CPU、内存、磁盘、网络和进程级指标，无需外部配置即可通过内置机器学习标记异常",
+    "支持安装为 Windows 服务、接入 Netdata Cloud、向父节点流式传输，以及导出/导入 .snapshot 离线快照",
+    "支持完全离线运行：未接入 Cloud 时本地仪表盘（默认端口 19999）与局域网内父节点流式传输仍可工作"
+   ],
+   "use_cases": [
+    "在 Windows 10/11 节点上按秒采集系统指标并在本地仪表盘查看",
+    "将多台 Windows/Linux 节点的指标集中流式传输到父节点做多日留存",
+    "在无外网的服务器上离线运行监控，或通过快照文件共享离线排查数据"
+   ]
+  },
+  "sha": "584b518ecf4b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b98e11cc295a": {
+  "identity": {
+   "one_liner": "基于 SQLite/Postgres/Redis 的 Python 后台任务与定时任务库，队列即数据库表。",
+   "review": "tinyjobs 是一个 Python 后台任务与 cron 库，无需独立 broker，以 SQLite 文件、Postgres 或 Redis 作为任务存储，同一套 API 切换后端。通过 @app.task 装饰任务并 enqueue 入队，tinyjobs worker 进程执行；支持 Django 的 django.tasks API 和嵌入 FastAPI 进程运行。要求 Python 3.12+，MIT 协议，文档在 readthedocs。README 自述项目尚处早期（\"Young\"）。",
+   "highlights": [
+    "支持 SQLite、Postgres、Redis 三种后端，同一 API 切换，SQLite 零额外依赖；提供 tinyjobs worker、check、verify、move、dashboard 等命令",
+    "提供重试（指数退避+抖动）、按 key 去重、任务依赖（after=）、并发与速率限制、步骤记录、事务性入队、租约与心跳的崩溃恢复",
+    "每个 worker 均可触发 cron 调度且每到期时间只触发一次（无 leader）；交付语义为 at-least-once，任务需可安全重复执行"
+   ],
+   "use_cases": [
+    "Django 项目：作为 django.tasks 标准任务 API 的执行 worker，队列可与应用数据库同一事务提交或回滚",
+    "FastAPI 应用：worker 嵌入服务进程随 uvicorn 运行，退出前完成在途任务",
+    "轻量部署或单机场景：用 SQLite 文件做队列、无需安装 broker，后续可经 tinyjobs move 迁移到 Postgres/Redis"
+   ]
+  },
+  "sha": "b98e11cc295a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c754eac1546a": {
+  "identity": {
+   "one_liner": "用于 SQLite 中文与拼音 FTS5 全文搜索的 Dart/Flutter 库",
+   "review": "该库封装 Simple（支持中文和拼音的 SQLite FTS5 分词扩展），提供 Dart 与 Flutter 两层包：packages/core 为纯 Dart 库 packages/flutter 为 Flutter 库并内置结巴字典文件资源。面向需在 Flutter 应用中实现 SQLite 全文搜索的开发者，具体使用方法需查阅其文档。",
+   "highlights": [
+    "提供 Dart 库 sqlite3_simple_core 与基于它的 Flutter 库 sqlite3_simple",
+    "支持 SQLite FTS5 中文和拼音全文搜索（基于 Simple 分词器）",
+    "Flutter 包内置结巴字典文件资源"
+   ],
+   "use_cases": [
+    "Flutter 应用中需要对 SQLite 数据做中文全文搜索",
+    "需要同时按中文和拼音检索 SQLite 数据",
+    "Dart 项目中集成 Simple FTS5 分词器"
+   ]
+  },
+  "sha": "c754eac1546a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f2759a3c9012": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的离线文档整理桌面应用，Avalonia 跨平台实现",
+   "review": "Document Manager 是一个使用 Avalonia 11.2.7 与 .NET 9.0 构建的桌面文档管理应用，数据存储于本地 SQLite，无需联网即可运行。面向学生（课程/学期/作业）与办公（机密级别/期限）两类工作区，提供搜索、分类、重复检测、备份等功能。UI 支持日/英/越/中四语实时切换，提供 Windows setup EXE 与 Debian/Ubuntu amd64 的 .deb 包，MIT 许可发布。",
+   "highlights": [
+    "以本地 SQLite（Microsoft.Data.Sqlite）持久化，支持文档增删改查、复合过滤、保存搜索、监视文件夹自动导入与批量导入",
+    "提供重复检测与合并审查、SHA-256 完整性校验、撤销操作、版本化备份与恢复中心、CSV 导出与 TreeMap 容量可视化",
+    "界面含日/英/越/中四种语言实时切换，测试基于 xUnit，CI 运行构建与测试并保存 artifact"
+   ],
+   "use_cases": [
+    "在本地整理学习资料：按课程、学期、作业管理文档",
+    "管理个人业务与合同文档：机密级别标注与期限提醒",
+    "在 Windows 或 Debian/Ubuntu（amd64）桌面环境离线管理文档并对容量与数量进行统计查看"
+   ]
+  },
+  "sha": "f2759a3c9012",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4782f77a012a": {
+  "identity": {
+   "one_liner": "Java/Spring Boot 个人记账应用，集成 Google Gemini AI 与 Telegram 机器人。",
+   "review": "Smart Wallet 是一个个人理财 Web 应用，用于记录支出、收入、账单日历与财务目标，支持多币种换算。AI 部分基于 Google Gemini，提供对话查询和月度分析，并通过 Telegram 机器人录入账目。技术栈为 Java 17、Spring Boot 3、PostgreSQL（本地 Docker 用 MySQL），前端为原生 HTML/CSS/JS 的 PWA。本地运行需 Docker Compose，配置 .env 后一键启动；未配置 Gemini 密钥时聊天与分析功能不可用。适合需要日常记账并希望接入 AI 对话的个人用户。",
+   "highlights": [
+    "记录支出、收入、账单日历与财务目标，支持多币种记账并按当日汇率自动换算",
+    "集成 Google Gemini 实现对话查询与月度支出分析，通过 Telegram 机器人录入账目",
+    "后端采用 Java 17 + Spring Boot 3 分层架构，安全方面包含 BCrypt 哈希、JWT 短期令牌、登录尝试限制与 CSP/HSTS 头"
+   ],
+   "use_cases": [
+    "个人日常记账：记录收支、跟踪月度余额与账单付款日历",
+    "设置并跟踪带期限和进度的财务目标",
+    "通过自然语言查询消费情况（如\"本月打车花了多少\"）或通过 Telegram 快速记账"
+   ]
+  },
+  "sha": "4782f77a012a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "501b80d1b92c": {
+  "identity": {
+   "one_liner": "基于 MCP 与单文件 SQLite 的 AI 代理与人类共享知识和任务台",
+   "review": "Loredesk 是面向 AI 代理与团队的知识与任务共享平台，知识以 OKF 格式（Markdown + YAML frontmatter）存储于单个 SQLite 文件。代理可通过 MCP 读写知识、创建任务并指派给人或其他代理，人答复后代理从 inbox 取回结果。它本身不运行代理、不调用 LLM，无需 API 密钥。安装要求 Node.js ≥ 22.16，通过 npx loredesk 启动，支持 Claude Code、Codex、Cursor 等客户端，采用 MIT 许可证。",
+   "highlights": [
+    "支持 MCP（stdio 与 HTTP）和 REST API 接入，任务可指派给 agent:* 或 human:*，任务认领采用租约机制避免重复处理",
+    "知识以 OKF 概念存储，支持 import/export OKF bundle 或 Markdown 文件夹，每次写入均包含历史、diff 和 revert",
+    "支持 --public-read 只读公开模式，匿名访客可浏览已发布知识和图谱，写操作需 Bearer token 认证"
+   ],
+   "use_cases": [
+    "为持久业务代理（销售、运营、支持、后台）提供共享知识库和人工决策流转",
+    "编码代理的项目管理：通过 dev 模板初始化项目、epic、story 和任务",
+    "通过只读公开模式对外发布知识文档，同时团队和代理持续写入"
+   ]
+  },
+  "sha": "501b80d1b92c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "081a17d43ce2": {
+  "identity": {
+   "one_liner": "本地优先的 CLI 任务协调板，用每仓库一个 SQLite 文件协调多个 AI 编码代理。",
+   "review": "OpenTask 是一个 npm 发布的 CLI 工具，用于在同一仓库内协调多个 AI 编码代理（OpenCode、Claude Code、Codex、Gemini CLI、Antigravity）。核心机制包括原子认领（claim）、租约（lease）过期恢复、文件作用域互斥和验证命令存证。它不启动或控制代理，也不做认证；文件作用域是建议性的，真正的隔离靠每代理一个 worktree。无服务器、无守护进程、无 Web 界面。项目处于早期，测试套件在 Windows 上通过，macOS 未测试，尚无 CI。",
+   "highlights": [
+    "每仓库一个 SQLite 数据库（node:sqlite），无服务器、无账号、无守护进程",
+    "原子认领与租约机制：多进程竞争同一任务时仅一个成功，租约过期后任务回到队列，恢复由读取/认领时触发",
+    "submit 运行任务的 verify 命令并存证，审批默认仅限人类；提供十个 agent 命令的 MCP stdio 服务器"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理在同一仓库并行工作，需要避免重复认领任务和编辑相同文件",
+    "代理会话中断后需要恢复半成品工作和上下文交接",
+    "团队希望代理提交必须经过验证命令和人类审批把关的工作流"
+   ]
+  },
+  "sha": "081a17d43ce2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3095,5 +3095,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ad5b1cc5a264": {
+  "identity": {
+   "one_liner": "基于 Vue 3 + Spring Boot + MyBatis 的全栈音乐网站，含 AI 作曲工坊",
+   "review": "该仓库实现一个包含前台客户端与管理后台的音乐网站：前端使用 Vue 3 + TypeScript，服务端使用 Spring Boot + MyBatis，数据存储于 MySQL，媒体文件存放在本地 music-server/data 目录。内置 AI 工坊通过多轮对话作词并调用 ACE-Step 生成歌曲，该功能依赖自行部署的 LLM 与 ACE-Step 服务，不配置时其余功能不受影响。项目提供 Docker Compose 部署方式，采用 CC BY-NC 4.0 许可证，禁止商用。",
+   "highlights": [
+    "包含前台客户端（Vue 3 + Element Plus）、管理后台（Vue 3 + Naive UI）和 Spring Boot + MyBatis 后端三个模块，使用 MySQL 与 Redis",
+    "用户模块提供登录注册、收藏、评论、播放器（进度/音量/歌词同步/下载）等功能；管理后台覆盖 Banner、用户、歌曲、歌手、歌单、评论及 AI 作品审核",
+    "AI 工坊支持多轮对话作词与风格设定，调用 Ollama 或 OpenAI 兼容 LLM 与自部署的 ACE-Step 1.5 生成音频，另有 AI 广场供浏览与试听"
+   ],
+   "use_cases": [
+    "作为前后端分离的音乐网站项目用于本地运行和学习",
+    "需要集成 LLM 对话与 ACE-Step 音频生成时用于搭建 AI 音乐创作站点",
+    "需在 Linux 服务器上通过 Docker Compose 部署音乐网站及管理后台的场景"
+   ]
+  },
+  "sha": "ad5b1cc5a264",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "187d0fa65dce": {
+  "identity": {
+   "one_liner": "基于 reactor-pool 的 R2DBC 响应式数据库连接池实现",
+   "review": "R2DBC Pool 是 R2DBC 规范的连接池实现，基于 reactor-pool 构建，为响应式关系数据库连接提供池化管理。开发者可通过 URL 字符串或编程方式包装任意 R2DBC 驱动（如 postgresql、mysql、h2 等），并配置初始/最大池大小、空闲超时、获取重试、校验查询等参数。构建需 JDK 17，二进制发布于 Maven Central。",
+   "highlights": [
+    "通过 URL 发现或编程配置包装底层 ConnectionFactory，支持 h2、postgresql、mssql、mysql、spanner 等驱动",
+    "提供池大小、maxIdleTime、maxLifeTime、acquireRetry、后台驱逐间隔、validationQuery 等 20 余项连接池配置选项",
+    "支持 R2DBC 0.9 的 Lifecycle 接口及自定义 postAllocate/preRelease 函数，并可将池注册到 JMX"
+   ],
+   "use_cases": [
+    "为 R2DBC 响应式数据库访问复用连接，避免每次操作新建连接",
+    "需要控制连接生命周期场景，如分配时设置 schema、归还前回滚事务",
+    "通过 JMX 监控连接池状态"
+   ]
+  },
+  "sha": "187d0fa65dce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f198bc0edb1a": {
+  "identity": {
+   "one_liner": "FSCR：用于 Oracle Fusion Cloud 实施的 AI 技能与工作流示例库",
+   "review": "FSCR 是 Oracle 发布的示例与参考材料（UPL 许可），提供可复用 AI 技能、脚本和引导式工作流，用于 Oracle Fusion Cloud Applications（ERP/HCM/SCM/CX）的规划、设置、配置与验证。仓库按 router/core/shared/pillars/knowledge/schemas/governance/project 分层组织，project 文件夹作为本地工作区，以 project-state.json 及 artifacts 持久化状态以支持跨会话续作。需 Fusion 26D+、Python 3.11+、自行配置环境连接与凭证；内容非产品功能，不在 Fusion 产品支持范围内。",
+   "highlights": [
+    "提供分层技能架构（router/core/shared/pillars）与机器可读的 skill manifest 模式，声明输入、输出、依赖及执行模式",
+    "本地 project 工作区以 project-state.json 和 artifacts/exports/baselines 等目录持久化实施状态，支持跨会话恢复",
+    "技能支持 advisory、assisted、automated、hybrid 四种执行模式，覆盖 REST 客户端、FBDI/HDL、setup 导入导出等技术原语"
+   ],
+   "use_cases": [
+    "客户或系统集成商在授权的 Fusion 环境中借助 AI 助手进行实施范围定义、规划与配置",
+    "多会话实施项目中持久化状态与产物，恢复进度并评估需求变更影响",
+    "通过 Run Book 与 Data Loader 等技能执行设置导入导出及数据加载操作"
+   ]
+  },
+  "sha": "f198bc0edb1a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b42f4f83fe0f": {
+  "identity": {
+   "one_liner": "AI 工作负载分布式编排控制平面，以限时租约保证作业单属主",
+   "review": "AetherGrid 是面向 AI 工作负载的分布式编排控制平面，基于 FastAPI、PostgreSQL、React 构建，可用 Docker Compose 运行。它按资源需求将作业调度到自有计算节点，通过限时租约保证作业同一时刻只有一个属主，并提供多租户隔离、API key 作用域和升级演练机制，面向有审计需求的团队（README 中提及银行、公共机构、医疗等场景）。所有非显然设计决策以 ADR 记录。",
+   "highlights": [
+    "以限时租约实现作业独占属主，租约释放与结果上报均按租约身份校验，陈旧属主的操作会被拒绝",
+    "每条租户记录强制携带租户标识，Postgres 层拒绝缺租户的行，读取按调用方租户范围限定",
+    "除根路径与两个健康探针外所有路由均需 API key，扩权操作需显式作用域；提供基于上一版本种子数据的升级演练流程"
+   ],
+   "use_cases": [
+    "在自有基础设施上调度分布式 AI/GPU 作业并跟踪排队、运行、重试、取消等完整生命周期",
+    "多个团队或客户共用一个集群、需要租户间数据隔离的平台/基础设施团队",
+    "需要对基础设施决策进行审计追溯的场景，可查阅 ADR 索引与各作业事件时间线"
+   ]
+  },
+  "sha": "b42f4f83fe0f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c329eef3b889": {
+  "identity": {
+   "one_liner": "面向软件开发的多角色 AI 工作流编排框架，含验证与人工关卡",
+   "review": "Kontrolled Kaos（原名 Orchestra）是一个运行于 Codex、Claude Code、Antigravity 等 coding host 之上的编排框架，用于将 AI 辅助开发任务路由给架构、实现、安全、测试等专业角色。它本身不是 AI 模型，强调工具访问不等于用户授权、测试通过不等于合并批准；当前 v1.13.0 中部分能力（如实时渗透测试、生产环境证据提供方）尚未启用。",
+   "highlights": [
+    "按架构、实现、UI/UX、数据、安全、测试、文档、治理等角色协调任务路由与交接",
+    "提供基于证据的验证、人工控制的边界，并保留任务执行证据",
+    "各角色（Conductor、Cipher、Cloak、Scribe 等）分别提供路由、安全审查、视觉优化与文档撰写能力"
+   ],
+   "use_cases": [
+    "在支持的 coding host 中以受控流程运行 AI 辅助开发任务",
+    "需要对 AI 产出进行验证、安全审查和人工审批后才能合并的团队开发流程",
+    "需要技术栈参考目录（Registry v0.5.0 只读目录）与 UI/UX 参考资料的场景"
+   ]
+  },
+  "sha": "c329eef3b889",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfada0660164": {
+  "identity": {
+   "one_liner": "自托管葡萄酒酒窖管理器，支持 AI 酒标识别与 Vivino 查询",
+   "review": "Wine Tracker 用于管理酒窖：拍摄酒标照片后由 AI 填写酒款信息，并可通过 Vivino 搜索导入评分与产区，进而追踪瓶数、适饮期和价值。部署方式为 Home Assistant 附加组件（需 Supervisor）或独立 Docker 容器（amd64/arm64），数据存于 SQLite 及上传图片所在的单个目录，支持备份导出 ZIP。AI 功能需配置一个提供商的 API 密钥，Ollama 可本地运行无需密钥；其余功能（含 Vivino 搜索）无需账户。",
+   "highlights": [
+    "AI 酒标识别支持 Anthropic、OpenAI、OpenRouter、Ollama、MiniMax、Mistral 等提供商，可填写成熟期、口感与配餐字段",
+    "Vivino 搜索按名称检索全目录，可导入评分与产区，支持按 Vivino ID 精确加载",
+    "提供四种酒窖视图、高级组合筛选、库存统计、活跃时间线与产区 3D 地球视图，并暴露 /api/summary REST 接口供 HA 传感器使用"
+   ],
+   "use_cases": [
+    "在 Home Assistant 侧边栏或独立 Docker 容器中自托管管理个人酒窖",
+    "通过照片与 Vivino 查询录入酒款并追踪适饮期与库存",
+    "多人使用时启用登录并设置只读账户供浏览与搜索"
+   ]
+  },
+  "sha": "bfada0660164",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1f4f3ccf83d": {
+  "identity": {
+   "one_liner": "聚合 Coursera、edX 等七个平台的在线课程目录，支持容错搜索与价格追踪",
+   "review": "CourseHub 将 Coursera、Udemy、edX、Prometheus、EdEra、Projector、Diia.Osvita 七个平台的课程汇总为一个目录，面向乌克兰语和英语用户。核心机制包括基于 Elasticsearch 的拼写容错搜索、按乌克兰国家银行汇率换算的价格与历史曲线、降价邮件提醒，以及定时抓取管道——先写入暂存表，整轮运行成功后才更新目录。基于 AGPL-3.0 协议。",
+   "highlights": [
+    "支持英/乌双语拼写容错搜索与实时建议，Elasticsearch 不可用时回退到 SQL",
+    "每门课程的价格按乌克兰国家银行汇率换算为格里夫纳，记录历史并提供即时或定期摘要降价邮件提醒",
+    "抓取器通过 Redis 队列与核心服务隔离，遵循 robots.txt（RFC 9309）、自适应限速与请求预算，单源故障不影响其他源"
+   ],
+   "use_cases": [
+    "在多个平台间搜索并比较在线课程的价格与内容",
+    "追踪特定课程的价格变动并在降价时收到邮件通知",
+    "需要乌克兰语界面和本地货币定价的学习者参考课程目录"
+   ]
+  },
+  "sha": "d1f4f3ccf83d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "089d7ceff3c3": {
+  "identity": {
+   "one_liner": "零依赖本地 Web 仪表盘，用于查询、校验和配置光模块 CMIS 寄存器",
+   "review": "CMIScope 是一个基于 Python 标准库 http.server 与 SQLite 的本地 Web 服务，用于查看光模块 CMIS 寄存器、管理配置项并提供可关联查询的 CMIS 知识图谱。默认 mirror 模式只读写本地镜像、不下发硬件；接入真实设备支持 SSH+I2C 或 REST API 两种互斥方式。内置 2442 行 CMIS 5.3 字段只读参考层，通过自实现的纯标准库 PDF 解析器与规范原文溯源。启动仅需 python run.py，无需 pip 安装。",
+   "highlights": [
+    "后端仅用 Python 3 标准库与 SQLite 单文件数据库，前端 Tabler 1.7.3 资源已本地化，无需 pip 安装、离线可用",
+    "包含知识图谱数据（38 来源 / 129 实体 / 257 关系 / 268 关联 / 19 待确认项），支持实体检索、邻居遍历与双向关联查询",
+    "内置 CMIS 5.3 Section 8 字段级内存映射参考层（2442 行）与 48 条 Section 9 CDB 命令目录，全部字段可定位到规范 PDF 页码"
+   ],
+   "use_cases": [
+    "实验室或台架环境中按设备/分区/字段检索 CMIS 寄存器信息、查看列表与详情",
+    "在不接触硬件的条件下编排 CDB 命令帧（服务端离线计算 128 字节帧与校验码并返回预览）、复核规范字段与版本差异",
+    "需要将字段关联到规范条款、开源项目实现与来源可靠性的知识检索场景"
+   ]
+  },
+  "sha": "089d7ceff3c3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

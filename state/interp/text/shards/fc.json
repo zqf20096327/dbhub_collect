@@ -3396,5 +3396,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7d2c2edbf4f1": {
+  "identity": {
+   "one_liner": "为 AI 编码代理提供跨会话持久记忆的工具，自动记录、压缩并注入上下文",
+   "review": "Claude-Mem 是一个为 AI 编码代理提供跨会话记忆的开源工具。它在代理工作时运行一个辅助代理记录观察内容，经压缩后在新会话开始时注入先前会话的上下文索引。安装通过 npx claude-mem install 完成，安装器会自动发现本机上的代理；数据存储在本机 ~/.claude-mem 目录，云同步为可选项。匿名使用分析默认开启，可通过命令关闭。",
+   "highlights": [
+    "支持 Claude Code、Codex、Gemini、Copilot、OpenCode 等多个代理；Copilot CLI、Goose、Roo Code、Warp、Zed、Amp 仅支持记忆搜索",
+    "会话数据按分层方式存储：新会话打开时读取紧凑索引，需要时才展开完整细节",
+    "提供本地 Web 界面（My Work），包含焦点区域、请求列表、规则管理等功能；记忆搜索技能按索引、时间线、详情三步执行"
+   ],
+   "use_cases": [
+    "使用 Claude Code 等编码代理进行多会话项目开发，希望新会话沿用先前会话的上下文",
+    "在本机查看和管理多个代理的工作记录、待处理请求与个人规则",
+    "跨设备同步代理记忆数据，或在 CI/非交互环境中以无账户模式运行"
+   ]
+  },
+  "sha": "7d2c2edbf4f1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0cc3f3b99b6": {
+  "identity": {
+   "one_liner": "Go 编写的 LLM 代理网关，单二进制内置仪表盘，路由多家 AI 服务商。",
+   "review": "9router-go 用单个 Go 二进制提供 LLM 代理 API 与嵌入式 Svelte 仪表盘，运行时无需 Node.js。面向使用 Claude Code、Cursor、Cline 等 CLI 工具的开发者，可将请求路由至 150+ 服务商的 1000+ 模型，并读取与上游 9Router 相同的 SQLite 数据目录。默认监听 20130 端口，支持 Docker 部署与 no-AVX 版本。",
+   "highlights": [
+    "提供 RTK 工具结果压缩、订阅→低价→免费模型的自动回退及 fallback/round-robin/sticky 等组合路由策略",
+    "包含多账号轮询、按 API key 绑定代理池、每模型熔断冷却与 RPM/TPM/并发等速率与预算限制",
+    "支持 systemd/launchd/cron 等开机自启动、doctor 诊断命令、SQLite WAL 持久化与 SSE 实时用量日志流"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等 CLI 编码工具配置统一本地端点接入多家模型服务商",
+    "在多账号、多供应商之间做故障切换与轮询路由以规避限额中断",
+    "通过仪表盘管理 API key、用量预算、配额与请求日志的自托管网关部署"
+   ]
+  },
+  "sha": "b0cc3f3b99b6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8cbe579c7f42": {
+  "identity": {
+   "one_liner": "自托管文档归档系统，单二进制运行，自动识别标题并按编号目录归档文件。",
+   "review": "Suchi 是用 Go 和 SQLite 构建的自托管文档管理系统，提供 OCR、全文搜索、编号分类树和 IMAP、监控文件夹、移动端等多渠道采集。原文件按 SHA-256 内容寻址存储且不修改；自动归档有把握的文档，不确定的留在收件箱等待人工处理。适用于个人、家庭以及自由职业者和小团队的文档整理。当前版本为 v0.7.0，README 建议定期备份数据目录。",
+   "highlights": [
+    "单个静态 Go 二进制，使用 SQLite 和磁盘文件存储，不含 Postgres、Redis 或队列服务",
+    "支持 OCR、条形码、加密 PDF、ZUGFeRD 发票及常见图片、Office、OpenDocument、邮件等格式",
+    "提供文本匹配 automations 规则和可选模型分类（本地 Ollama/llama.cpp 或 OpenAI 兼容端点），托管模型调用需显式确认"
+   ],
+   "use_cases": [
+    "个人或家庭账单、报表、扫描件的自动归档与全文检索",
+    "从 Paperless-ngx 迁移或与之并行运行的场景",
+    "自由职业者或小团队对发票、合同的编号分类管理"
+   ]
+  },
+  "sha": "8cbe579c7f42",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69ba2266370a": {
+  "identity": {
+   "one_liner": "汇总欧洲 2027 届科技实习与应届生职位的自动化开源目录。",
+   "review": "该项目通过 Python 定时采集公开职位信息，按雇佣类型、资历、招聘周期和欧洲地点等规则筛选后存入 SQLite，并以 Next.js 网站、CSV/JSON 下载和只读公开 API 呈现，面向寻找 2027 招聘周期早期职业岗位的求职者。采集需网站授权并限制请求频率，不含账号系统，用户列表仅保存在浏览器本地。",
+   "highlights": [
+    "提供网站浏览、CSV/JSON 下载、免密钥只读 API 及 RSS/Atom 订阅等多种数据访问方式",
+    "采集流程按雇佣类型、资历、2027 招聘周期、发布日期和欧洲地点五项规则进行确定性筛选",
+    "用户保存、已申请、隐藏列表及访问时间戳仅存于浏览器本地，不进入公开数据"
+   ],
+   "use_cases": [
+    "搜索并筛选欧洲各国的实习和应届生技术岗位",
+    "将完整数据集导入电子表格或通过 API 集成到脚本与应用",
+    "通过 RSS/Atom 过滤订阅特定类型、国家或类别的最新职位"
+   ]
+  },
+  "sha": "69ba2266370a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61734dd48b8d": {
+  "identity": {
+   "one_liner": "自托管的类 Railway 部署平台，在自己服务器上部署应用与数据库",
+   "review": "Servera 是一个开源自托管 PaaS，用一条安装脚本在 Ubuntu 服务器上部署，提供仓库/Docker 镜像部署、Postgres 等托管数据库、自动 TLS 域名与 CLI/MCP 接口，面向想在自有服务器上运行项目并保留推送式部署流程的开发者。当前处于 public preview 阶段，README 提示升级前阅读升级说明并保持异地备份。许可证为 Apache 2.0。",
+   "highlights": [
+    "支持从仓库、目录或 Docker 镜像部署应用，提供 Railpack/Dockerfile 构建、零停机部署、cron 服务和 TCP 代理",
+    "提供 PostgreSQL 16–18（含约 95 个扩展）、MySQL、MariaDB、Valkey/Redis、MongoDB 等数据库，含每日异地备份、恢复演练和 Postgres 时间点恢复",
+    "提供 CLI 与 MCP 服务器（工具名与 Railway 相同），支持 servera.ts 配置即代码、多服务器加密组网、PR 预览环境和 Mac 原生应用"
+   ],
+   "use_cases": [
+    "在自有 Ubuntu 服务器上以推送式流程部署 Web 应用、数据库和域名",
+    "通过 Docker Compose 文件或模板（n8n、Gitea、WordPress 等）一键启动带数据库的项目",
+    "让 Claude Code、Cursor 等 AI 代理通过 MCP 工具部署和运维项目"
+   ]
+  },
+  "sha": "61734dd48b8d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7c79acf673f": {
+  "identity": {
+   "one_liner": "用 Go 实现的 Audiobookshelf v2.38.0 协议与 SQLite 架构的后端服务器",
+   "review": "Monstrobook 是仅后端的独立 Go 服务器，实现 Audiobookshelf v2.38.0 的 HTTP 协议与 SQLite 架构，直接提供官方上游 Web UI，供自托管有声书与播客用户使用。数据库与 /config、/metadata 目录可双向切换回上游服务器；ffmpeg 仅用于转码等场景。需在切换前备份配置与元数据目录。",
+   "highlights": [
+    "实现 Audiobookshelf v2.38.0 服务器协议与 SQLite 架构，提供双向回滚兼容",
+    "编译为约 12 MB 的 CGO_ENABLED=0 静态二进制，包含纯 Go 音频探测与封面提取",
+    "CI 通过差分预言机对比 HTTP 响应、SQLite 表、Socket.IO 事件等与上游的差异"
+   ],
+   "use_cases": [
+    "在自托管服务器上运行有声书/播客库，并使用官方 Web UI 或 Audiobooth、Plappa 客户端访问",
+    "将现有 Audiobookshelf v2.37.2/v2.38.0 的 /config 与 /metadata 卷接入后端替换部署",
+    "需要限制运行内存占用或以单静态二进制部署音频服务器的环境"
+   ]
+  },
+  "sha": "a7c79acf673f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c3c5b9eed9b": {
+  "identity": {
+   "one_liner": "自托管的 DuckDB 数据库服务，提供 REST API 与 Web UI 管理界面。",
+   "review": "WebDuck 基于 FastAPI 封装 DuckDB 存储引擎，提供管理端 REST API（JWT 认证）、数据库端查询 API（项目密钥认证）和 NiceGUI Web UI。面向希望向客户提供开箱即用 DuckDB 管理界面的 Web 托管服务商，可通过 pip 或 Docker 部署。支持 CSV/Parquet/JSON 导入导出、软删除回收站、逐库只读保护与外部访问锁；默认 jwt_secret 占位值需在生产部署前替换。",
+   "highlights": [
+    "提供管理员 REST API（项目/数据库管理）与数据库 REST API（SQL 查询、CSV/Parquet/JSON 导入导出）两级接口，分别由 JWT 和项目密钥保护",
+    "包含 NiceGUI Web UI，提供仪表盘、SQL 编辑器（多语句执行与查询历史）、数据浏览单元格编辑、软删除回收站等功能",
+    "支持逐数据库写保护与外部文件/URL 访问锁（enable_external_access=false），新库默认锁定外部访问"
+   ],
+   "use_cases": [
+    "托管服务商为客户部署 DuckDB 数据库管理界面与数据分析环境",
+    "通过 REST API 以 SQL 方式读写 DuckDB 数据并导入导出 CSV/Parquet/JSON 文件",
+    "集中管理多个项目下的多个 DuckDB 数据库，配合只读锁与访问锁控制数据操作权限"
+   ]
+  },
+  "sha": "5c3c5b9eed9b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f374116c6ee": {
+  "identity": {
+   "one_liner": "面向出版者的PHP+MySQL自托管CMS，前端用React，部署无需Node.js。",
+   "review": "VonCMS是一个面向出版者、独立新闻室和博客的开源自托管内容管理系统，采用GPL-3.0-only许可。它由PHP 8.2+与MySQL驱动网站，React负责编辑器和交互式主题渲染，生产环境部署Deploy ZIP即可运行，不依赖Node.js服务。内置TipTap编辑器、用户角色、编辑日历、六套主题、SEO元数据生成及评论、订阅等功能；AI辅助写作需自行配置服务商。",
+   "highlights": [
+    "提供TipTap富文本编辑器、草稿、定时发布、审稿队列与编辑日历等内容工作流功能",
+    "PHP生成SEO元数据、canonical URL、社交卡片、JSON-LD、站点地图与订阅源，包含公开搜索",
+    "内置六套主题（Default、TechPress、Digest、Portfolio、Prism、Corporate Pro）和Theme SDK，插件通过激活机制扩展行为"
+   ],
+   "use_cases": [
+    "在共享PHP主机（Apache/LiteSpeed，支持.htaccess）上自托管发布博客或新闻网站",
+    "内容团队协作写作、审稿与排期发布",
+    "需要SEO元数据、站点地图与订阅、评论等读者互动功能的出版类站点"
+   ]
+  },
+  "sha": "9f374116c6ee",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d6c94e035bb": {
+  "identity": {
+   "one_liner": "面向 Addax 离线引擎的 T+1 ODS 采集控制台，集定义、调度、补数、对账、告警与审计于一体",
+   "review": "Addax Admin 是 Addax 离线 ETL 引擎的管理与调度控制台，专注 T+1 ODS 层数据落地，提供采集定义、调度执行、补数回补、数据对账、告警与审计功能。后端基于 Java 21 与 Spring Boot，前端为 Vue 3，需单独部署 Addax 引擎执行实际采集。适合需要多节点调度、审计与源级授权的团队；不面向实时 CDC 与流式同步。",
+   "highlights": [
+    "支持批量创建采集表并在目标端（Hive 或关系型数据库）同步建表，提供平台托管与外部管理两种目标契约模式",
+    "提供增量采集条件、按日历选择的补数回补、读写行数对账、字段级血缘与数据质量断言",
+    "采用 DB 持久化队列 + Redis 选主与数据库租约的并发控制架构，支持多节点权重分配与故障恢复"
+   ],
+   "use_cases": [
+    "T+1 离线采集与 ODS 层数据落地场景",
+    "MongoDB、Elasticsearch 等异构源接入 Hive 或关系型数据库",
+    "需要日表/月表等动态表名采集与历史日期补数的运维流程"
+   ]
+  },
+  "sha": "8d6c94e035bb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b1e6ddda8d2": {
+  "identity": {
+   "one_liner": "基于 Django Ninja Extra 与 PostgreSQL 的 REST API 项目模板，含认证、缓存与任务队列。",
+   "review": "这是一个 Django Ninja 项目模板，用 Django Ninja Extra 以类控制器方式组织 REST API，数据库为 PostgreSQL。内置 JWT、魔法链接、OTP、2FA 等认证方式，集成 Celery、Valkey 缓存、Centrifugo 实时通信与 OpenAPI 文档。适合用 Django 开发后端 API 的团队作为项目起点；仅支持 Django 5.2 LTS，Python 3.13，采用 MIT 许可，可通过 just setup 一键启动。",
+   "highlights": [
+    "基于 Django Ninja Extra 提供类控制器（@api_controller）的 API 编写方式，todos 应用附带四种抽象层级的控制器实现变体",
+    "包含多种认证方式（JWT、魔法链接、6 位 OTP、2FA、API Key）、限流、Celery 后台任务、Valkey 缓存与 Centrifugo WebSocket 消息",
+    "提供 justfile 任务脚本、Docker Compose 多 profile 配置、Helm charts、pytest 工厂测试与 Ruff 代码格式化"
+   ],
+   "use_cases": [
+    "以 Django Ninja 技术栈启动新的 REST API 项目",
+    "需要组合认证、缓存、后台任务与实时消息的 Web/移动端后端开发",
+    "参照不同抽象层级控制器写法组织业务逻辑与服务层结构"
+   ]
+  },
+  "sha": "2b1e6ddda8d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "886e0725873d": {
+  "identity": {
+   "one_liner": "牙科诊所临床管理平台，含3D牙位图、CBCT DICOM查看器与整数分账财务账本",
+   "review": "DENTE 是面向门诊牙科的 TypeScript monorepo，提供预约排班、病历（ICD-10）、3D FDI 牙位图、CBCT/DICOM MPR 阅片、分级治疗方案与以 BIGINT 戈比计价的开单、退款、医生薪资账本。优先服务 1–3 台牙椅的个体诊所，可扩展至多椅位多分支，数据本地存储于 PostgreSQL 并配合 IndexedDB 离线 outbox 同步。支持 Web/PWA、Electron 桌面端与 Capacitor 安卓端部署。",
+   "highlights": [
+    "提供浏览器内 CBCT 工作站：轴/冠/矢状 MPR 同步切片、3D 体渲染、曲面 OPG 重建与种植体放置工具（Cornerstone3D + Three.js + WebWorkers）",
+    "财务模块以 BIGINT 整数最小货币单位运行，包含拆分支付、退款账本、Hamilton 分摊混合增值税收据与医生薪资计算",
+    "支持 Windows/macOS/Linux/Docker 部署，含 Electron 桌面端、Capacitor 安卓端、PWA 患者门户及云端 WebSocket 中继"
+   ],
+   "use_cases": [
+    "1–3 台牙椅的个体诊所椅旁诊疗：牙位图记录、病历模板、语音听写与持续自动保存",
+    "诊所前台与后台运营：多椅位排班、候补匹配、耗材核销、技工所跟踪与消毒锅日志",
+    "网络不稳定环境下的本地优先部署：IndexedDB 离线队列与局域网热备同步"
+   ]
+  },
+  "sha": "886e0725873d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "395efcfcb598": {
+  "identity": {
+   "one_liner": "基于 Java 与斗鱼官方 API 动态获取弹幕信息的 Spring Boot Demo",
+   "review": "DYB 是一个斗鱼弹幕信息获取的演示项目，基于 Spring Boot 1.5.6 和斗鱼官方 API 动态请求弹幕数据。通过 JPA 将数据写入 MySQL，前端页面使用 Thymeleaf 模板并结合 Highcharts、jQuery、Bootstrap 展示。使用前需在 StartFirst.java 中修改 roomId，并在 MySQL 中预先创建名为 test 的数据库，运行后访问 localhost:8081/danmu 查看。",
+   "highlights": [
+    "基于 Java 与斗鱼官方 API 动态请求弹幕信息",
+    "使用 Spring Boot + JPA + MySQL 存储弹幕数据",
+    "前端采用 Thymeleaf、Highcharts、jQuery、Bootstrap 渲染页面与图表"
+   ],
+   "use_cases": [
+    "获取并存储指定房间号（roomId）的斗鱼直播弹幕数据",
+    "通过浏览器页面查看弹幕信息及动态图表",
+    "作为 Spring Boot 弹幕数据获取的学习示例项目"
+   ]
+  },
+  "sha": "395efcfcb598",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e4141a91670": {
+  "identity": {
+   "one_liner": "基于 Rust/Slint 的 Windows 本地 AI 图像生成桌面应用，内置 stable-diffusion.cpp 引擎",
+   "review": "一款面向 Windows 10/11 x64 的原生桌面应用，用于在本机运行图像生成模型，将模型目录、硬件检测、生成、参考图搜索、本地图库与批处理整合在一个界面中。安装器附带 Vulkan 与 CPU 引擎，CUDA 可后装；模型权重因体积与许可需在应用内单独下载。文本检索基于 SQLite 与 dHash，无需 CLIP/OCR 模型。",
+   "highlights": [
+    "使用 Rust 与 Slint 构建原生界面，附带 stable-diffusion.cpp 的 Vulkan 与 CPU 引擎，可选后装 CUDA 12，目标机器无需 Rust、Python、Node.js 或浏览器前端",
+    "硬件感知模型目录通过 DXGI 检测内存与显卡，按各模型的最低 RAM 指引值（8/16/24/48 GB）过滤显示；目录含 FLUX.2/3(.1) Klein、Qwen-Image 2.1、Ideogram 4.6 Dev、Z-Image、ERNIE-Image 等模型定义",
+    "本地图像目录采用 SQLite 存储，仅保存路径、时间戳、文本元数据与 dHash 特征及缩略缓存；模型间共享权重文件在 NTFS 卷上以硬链接复用；支持最多 50 张图的批处理与 JPG/SVG 导出（经 vtracer 矢量化）"
+   ],
+   "use_cases": [
+    "希望在本地 Windows 机器生成图像、不想搭建浏览器或 Node/Python 环境的用户",
+    "需要递归索引并按文本元数据检索本地图片档案的场景",
+    "批量生成图片（共同 Prompt 或逐图 Prompt）、参考图搜索与 SVG 矢量导出的工作流"
+   ]
+  },
+  "sha": "9e4141a91670",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29b62068534c": {
+  "identity": {
+   "one_liner": "演示于合成诊所数据库的HIPAA对齐数据库安全与审计工具包",
+   "review": "PHI-Guard是一个基于Python与SQLite的数据库安全和审计工具包，内置合成心理健康诊所演示数据库。它实现按角色的列级访问控制、带紧急通道的访问、SHA-256哈希链审计日志、基于规则的Safe Harbor去标识化导出和阈值异常检测，并将各功能映射到HIPAA Security Rule条款。项目自带评估脚本与测试，作者明确说明用于教学与原型，非生产用途。",
+   "highlights": [
+    "实现RBAC列级访问、break-the-glass紧急访问、哈希链防篡改审计日志与异常访问检测",
+    "Safe Harbor去标识化：键控假名、日期降为年份、ZIP截断、自由文本PHI清洗，并做残留标识符校验",
+    "无第三方依赖（Python 3.10+），提供phiguard demo/evaluate命令与Markdown合规报告生成"
+   ],
+   "use_cases": [
+    "HIPAA安全规则教学演示与课程实验",
+    "临床数据去标识化与脱敏规则的原型验证",
+    "EHR访问异常检测与审计日志机制的测试床"
+   ]
+  },
+  "sha": "29b62068534c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03236b5a2bee": {
+  "identity": {
+   "one_liner": "面向 AI 客户端的远程 MCP 服务，用于查询和管理 TiDB 数据库",
+   "review": "这是一个托管型远程 MCP 服务，让 Trae、Claude Code、Cursor、VS Code 等 AI 客户端通过自然语言查询和管理用户的 TiDB 数据库。凭据在 Web 管理页注册并以双层 AES-256-GCM 加密存储，登录采用 Keycloak OAuth PKCE（支持 MFA），无浏览器环境时可走设备码脚本加 stdio 桥接。使用前需在 mcp-admin 站点保存连接并设置主口令，主口令遗失不可恢复。",
+   "highlights": [
+    "提供 list_db_info、show_tables、db_query、db_execute 等九个 MCP 工具，用于数据库信息读取与 SQL 执行",
+    "支持 PKCE 浏览器登录与无头主机的设备码登录两条接入路径",
+    "凭据采用双层 AES-256-GCM 加密（Argon2id 派生密钥 + 服务器密钥），支持 AWS PrivateLink 私有网络接入"
+   ],
+   "use_cases": [
+    "通过 AI 编码客户端以自然语言查询或操作 TiDB / TiDB Cloud 数据库",
+    "在 SSH、容器等无法回调浏览器的远程主机上为 Trae 桥接该 MCP 服务",
+    "需要通过 AWS PrivateLink 在内网访问 TiDB Cloud 集群的场景"
+   ]
+  },
+  "sha": "03236b5a2bee",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

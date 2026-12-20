@@ -3305,5 +3305,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1bd162b05620": {
+  "identity": {
+   "one_liner": "开源自托管 PaaS 平台，通过 SSH 在自有服务器上部署应用、数据库与服务。",
+   "review": "Coolify 是一个开源自托管部署平台，用于在自有服务器（VPS、裸金属、树莓派等）上部署应用、数据库和一键服务。它通过 SSH 连接管理多台服务器，支持从 GitHub、GitLab 等仓库或 Docker 镜像构建部署，配置保留在用户服务器上，停止使用后资源仍可运行。项目采用 Laravel 与 Docker 相关技术栈，另提供托管版 Coolify Cloud。",
+   "highlights": [
+    "支持从 GitHub、GitLab、Bitbucket、Gitea 或 Docker 镜像部署，兼容 Railpack、Dockerfile 与 Docker Compose，含自动部署、PR 预览、webhook、滚动更新与回滚",
+    "提供反向代理与自动 HTTPS、自定义域名、隔离 Docker 网络，以及实时指标、日志、Web 终端与健康检查",
+    "提供 REST API、CLI、MCP server，支持团队访问控制、定时备份、环境变量管理与 Discord/Telegram/Slack 等通知"
+   ],
+   "use_cases": [
+    "在自有 VPS 或裸金属服务器上部署全栈应用与静态站点",
+    "自托管 Postgres、MongoDB、Redis 等数据库及一键开源服务",
+    "通过 SSH 集中管理多台服务器并监控 CPU、内存等运行指标"
+   ]
+  },
+  "sha": "1bd162b05620",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff8e6b5f43ec": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri 2 的桌面 RSS 阅读器，内置 SQLite 存储与全文检索。",
+   "review": "Turbo Reader 是一款桌面 RSS/Atom 阅读器，采用 Rust 核心、React 界面和 Tauri 2 框架，数据存储在本地 SQLite。支持 RSS 0.9x/1.0/2.0、Atom、JSON Feed 的自动识别，通过 SQLite FTS5 提供全文搜索，并可将订阅库通过 MCP 协议开放给本地 AI 代理读取。提供 Windows、macOS、Linux 安装包，微软商店版本已签名；GitHub 构建版本尚未签名，首次运行会触发系统警告。",
+   "highlights": [
+    "支持 RSS 0.9x/1.0/2.0、Atom、JSON Feed 自动识别，以及 OPML 导入导出（保留文件夹嵌套）",
+    "基于 SQLite FTS5 的全文搜索；Feed HTML 在 Rust 侧经白名单净化后再交给 webview 渲染",
+    "提供 turbo-reader --mcp 命令与应用内本地 MCP 服务器两种方式，以 14 个工具供 AI 代理读取订阅库"
+   ],
+   "use_cases": [
+    "在 Windows/macOS/Linux 桌面上集中管理并阅读多来源 RSS/Atom 订阅",
+    "需要离线全文搜索与按分类布局整理大量文章的订阅库",
+    "将个人订阅内容作为本地数据源接入支持 MCP 的 AI 代理（如 Claude Code、Cursor）"
+   ]
+  },
+  "sha": "ff8e6b5f43ec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c06fe808cde4": {
+  "identity": {
+   "one_liner": "基于 Python 与 SQLite 创建和读写 OGC GeoPackage 的轻量库",
+   "review": "fudgeo 是一个用于创建和操作 OGC GeoPackage 的 Python 库，可在 Python 3.11–3.15 下运行，通过 SQLite SQL 和常规 Python 对象读写要素类与表格的几何和属性。它实现了 GeoPackage 标准的空间索引、元数据与 Schema 扩展，支持 shapely 几何互转（需安装可选依赖 fudgeo[io]）；空间参考定义不做校验，需用户自行确保兼容目标平台。适用于需以 Python 直接操作 GeoPackage 的 GIS 数据处理流程。",
+   "highlights": [
+    "支持创建/打开 GeoPackage、要素类与表格，使用 SQL 及 Python 对象读写几何与属性",
+    "实现 GeoPackage 编码标准的 RTree 空间索引、元数据（F.8）与 Schema（F.9）扩展",
+    "支持 Z/M 几何类型，可与 shapely（>=2.1.0）几何互相转换"
+   ],
+   "use_cases": [
+    "用 Python 脚本创建和读写 GeoPackage 格式的矢量数据",
+    "为 GeoPackage 要素类添加空间索引或元数据等标准扩展",
+    "在 QGIS/ArcGIS 相关工作流中生成或处理 GeoPackage 数据"
+   ]
+  },
+  "sha": "c06fe808cde4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b08ff5db9f3": {
+  "identity": {
+   "one_liner": "面向 Dart/Flutter 的响应式 SQLite 库，基于后台 isolate 运行 SQL",
+   "review": "resqlite 是一个 Dart/Flutter 的 SQLite 库，提供 select/query/execute/transaction 等原生 SQL API，无 ORM 和代码生成。读写与流式重查询运行在持久 worker isolate 上，通过 authorizer hook 自动追踪依赖、preupdate hook 实现列级失效。虚拟表（FTS5 等）写入不会触发流自动失效。通过 pub add 安装。",
+   "highlights": [
+    "select().stream() 可将单条 SQL 或多查询快照转为实时流，依赖通过 SQLite authorizer hook 自动检测，支持 JOIN、子查询、视图和 CTE",
+    "读写及流式重查询运行在持久 worker isolate 上；README 附带的基准数据显示 10,000 行读取的 main isolate 时间为 0.54ms",
+    "内置 FTS5、JSON 函数、数学函数，并可通过 companion 包加载 SQLite 向量扩展和 JS 扩展，可选 AES-256 加密"
+   ],
+   "use_cases": [
+    "Flutter 应用中以 StreamBuilder 驱动实时更新的 UI 列表",
+    "Dart 后端服务中生成 JSON HTTP 响应（bytes() 直接在 C 层产出 JSON）",
+    "批量同步场景：executeBatch 在单事务中执行多参数集插入"
+   ]
+  },
+  "sha": "5b08ff5db9f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52175a2f4e17": {
+  "identity": {
+   "one_liner": "Go 向量存储库，以类型化结构体存取向量并支持多后端",
+   "review": "go-vectorstore 是一个 Go 向量存储库，将带 vectordata 标签的 Go 结构体存入集合并按向量检索，API 设计参考 Microsoft.Extensions.VectorData 的 key/data/vector-property 模式。提供 SQLite、PostgreSQL（pgvector）、Redis、Qdrant 和内存等多种后端及 AzureSearch、Pinecone 连接器，支持 CRUD、元数据过滤、稠密/稀疏/二进制向量搜索。发布版 v0.5.0 支持 Go 1.25，当前检出需 Go 1.26+。",
+   "highlights": [
+    "支持 SQLite、PostgreSQL、Redis、Qdrant、内存等后端，共享同一模型 API",
+    "提供类型化 CRUD、过滤检索，以及稠密、稀疏与二进制向量搜索",
+    "PostgreSQL 提供 HNSW/IVFFlat 索引、混合搜索和模型迁移规划"
+   ],
+   "use_cases": [
+    "无需数据库服务器的嵌入式向量检索（SQLite 单文件）",
+    "基于 pgvector 的 PostgreSQL 语义搜索应用",
+    "为 Go 项目接入多种向量后端的原生连接器集成"
+   ]
+  },
+  "sha": "52175a2f4e17",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19f1532ab697": {
+  "identity": {
+   "one_liner": "组织代码代理工作流的 SDK，含 CLI、MCP 集成与 SQLite FTS5 上下文检索",
+   "review": "Rods SDK 用于组织代码代理从需求到评审的工作流程：向代理提供 .ai/ 目录中的项目规则和代码上下文，并在仓库的隔离副本中执行变更。包含 Context Engine（基于 SQLite FTS5 检索相关代码片段）、RTK（压缩命令、测试与日志输出）以及测试与评审环节。需 Node.js 20+，通过 npm 全局安装；执行完整流程需配置已认证的 CLI 与 .ai/config.json 中的模型，本地执行路径在未验证到本地模型前保持锁定。",
+   "highlights": [
+    "提供 rods flow run 命令，按需编排实现与评审两类模型（如 codex+claude）执行变更",
+    "包含 Context Engine，基于 SQLite FTS5 对项目代码进行摄取与相关片段检索（context ingest / context search）",
+    "变更在仓库的隔离副本中执行；若原分支或 commit 发生变化，patch 保留供手动应用"
+   ],
+   "use_cases": [
+    "让 AI 编码代理遵循 .ai/ 目录中的项目规则并基于项目上下文工作",
+    "在应用变更前通过配置的测试命令与评审流程进行验证",
+    "在 Git 项目根目录通过 context search 查询代码位置（如路由定义处）"
+   ]
+  },
+  "sha": "19f1532ab697",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5562bbfa220d": {
+  "identity": {
+   "one_liner": "基于 RAG 与本地 LLM 的风洞设施筛选与试验排程优化工具",
+   "review": "Tunnel 707 用于评估风洞试验段是否满足试验需求，并对比不同运行顺序的建模时间与成本差异。它提供设施筛选、排程比较、BM25 证据检索与可选 Ollama 本地模型辅助功能，数据源自七个英国风洞八个试验段的公开规格。核心逻辑为确定性检查与有界序列优化；主规划器不依赖 LLM，模型输出须人工确认。仅支持单用户、仅回环地址运行，不含真实预订数据。",
+   "highlights": [
+    "提供试验段资格筛选、运行序列对比与时间/成本估算，示例中同一 14 次运行通过分组将配置变更从八次减为两次",
+    "采用 BM25 关键词检索与来源登记表，可选 Ollama 本地模型生成带引用的回答，模型不可修改目录或排程",
+    "支持免安装单文件 HTML 与 Node.js 本地服务器两种运行方式，计划可导出为 JSON 与 HTML/PDF 报告"
+   ],
+   "use_cases": [
+    "规划试验活动前筛选满足模型尺寸、迎风面积与天平分量要求的风洞试验段",
+    "对比不同运行顺序的建模时间与成本，记录假设并生成可打印报告",
+    "对 TXT/Markdown/PDF 来源文本进行关键词检索与 LLM 辅助字段提取"
+   ]
+  },
+  "sha": "5562bbfa220d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

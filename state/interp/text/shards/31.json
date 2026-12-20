@@ -3495,5 +3495,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5684fa641284": {
+  "identity": {
+   "one_liner": "Go 语言数据访问层（DAL），以统一接口支持多种 SQL 与 NoSQL 数据源",
+   "review": "upper/db 是面向 Go 开发者的数据访问层（DAL），提供与具体数据源无关的工具集，覆盖 PostgreSQL、MySQL、MSSQL、CockroachDB、MongoDB、QL 和 SQLite 等数据库。要求 Go 1.25 或更新版本，文档与示例位于 upper.io/v4，项目采用 MIT 许可证发布。",
+   "highlights": [
+    "提供与数据源无关（agnostic）的访问工具，支持 PostgreSQL、MySQL、MSSQL、CockroachDB、MongoDB、QL、SQLite 等多种数据库",
+    "要求 Go 1.25 或更新版本，文档与代码示例见 upper.io/v4",
+    "附带可在浏览器中运行的 tour 实时示例，采用 MIT 许可证"
+   ],
+   "use_cases": [
+    "Go 项目需要在多种数据库（SQL 与 MongoDB）之间切换或同时使用多种数据源",
+    "希望以统一的 DAL 接口读写 PostgreSQL、MySQL、CockroachDB 等关系型数据库",
+    "通过浏览器内的 tour 示例学习该库的用法"
+   ]
+  },
+  "sha": "5684fa641284",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2068ef559908": {
+  "identity": {
+   "one_liner": "命令行数据工具，用类 jq 管道语法查询数据库与 CSV/Excel/JSON 文件",
+   "review": "sq 是用 Go 编写的命令行工具，用于查询和整理 SQL 数据库及 CSV、Excel、JSON 等文件格式。其查询语言 SLQ 结合 SQL 与 jq 风格管道，可跨数据源（如 Postgres 表与 Excel 工作簿）联接查询。支持 inspect 查看结构、生成 Mermaid ERD、diff 比较数据源，结果可导出为多种格式或写入数据库表。适合需要在命令行处理多种数据源的用户。",
+   "highlights": [
+    "支持 Postgres、MySQL、SQLite、DuckDB、SQL Server、Oracle、ClickHouse 等数据库及 CSV、TSV、Excel、JSON 等文件类型",
+    "SLQ 查询语言结合 SQL 与 jq 管道语法，支持跨数据源联接查询",
+    "inspect 可生成 Mermaid ERD 图及 Markdown/HTML 格式的 schema 文档"
+   ],
+   "use_cases": [
+    "探查不熟悉的数据库 schema 或 CSV/Excel 文件结构",
+    "跨数据源联接查询，例如将 CSV 与 Postgres 表联接或把 Excel 数据载入 SQLite",
+    "在 shell 脚本和管道中转换数据格式，或比较不同环境的数据源差异"
+   ]
+  },
+  "sha": "2068ef559908",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fa05ea7ecdd2": {
+  "identity": {
+   "one_liner": "Go 语言的 SQL 语句构建库，附带零配置 ORM。",
+   "review": "该包提供一套 SQL 字符串拼接工具，用于生成兼容 Go 标准库 sql.DB/sql.Stmt 接口的语句，并包含基于 struct 的零配置 ORM。它不绑定数据库驱动、不自动建连、不执行生成的 SQL。内置 Select/Insert/Update/Delete/CTE 等构建器，支持 MySQL、PostgreSQL、SQLite 等多种 flavor，并可通过 FlavorConfig 注册自定义 flavor。",
+   "highlights": [
+    "提供 Select、Insert、Update、Delete、Union、CTE、CreateTable 及 Buildf/Build/BuildNamed 等预定义构建器，所有构建器支持 SQL 方法插入任意 SQL 片段",
+    "通过 flavor 机制生成 MySQL、PostgreSQL、SQLite、SQLServer、ClickHouse 等语法的 SQL，并支持自定义 flavor 注册",
+    "提供 Cond 类型构建 WHERE 条件，支持 In、Between、Exists、Any 等方法，且 WhereClause 可在不同构建器间复用"
+   ],
+   "use_cases": [
+    "需要精细控制 SQL 语句生成、包括非标准 SQL（如 HIVE 建表、OLTP/OLAP 特有语法）的场景",
+    "企业环境中使用自定义数据库驱动或需对接异构系统的应用",
+    "作为基础库进一步开发面向特定业务的数据库交互包或 ORM"
+   ]
+  },
+  "sha": "fa05ea7ecdd2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a8e835c6ae2": {
+  "identity": {
+   "one_liner": "基于 Rust 的终端数据库 TUI，通过各数据库原生 CLI 连接并浏览编辑。",
+   "review": "sabiql 是一个用 Rust 编写的终端数据库界面，通过调用 psql、mysql、sqlite3 等原生 CLI 连接 PostgreSQL、MySQL 和 SQLite。提供表浏览、SQL 查询、带预览确认的编辑、ER 图生成等功能。依赖对应数据库 CLI，SQLite 不支持 ER 图，Windows 支持为实验性。",
+   "highlights": [
+    "提供模糊搜索浏览表结构（列、约束、索引、外键、触发器、DDL）及带补全和历史的 SQL 查询",
+    "编辑采用先预览 SQL 再确认的流程，并提供 Ctrl+R 只读模式在客户端层面阻止写入",
+    "支持生成 PostgreSQL 和 MySQL 的 ER 图（依赖 Graphviz，在浏览器中打开），并可导出 CSV、查看 JSON 文档"
+   ],
+   "use_cases": [
+    "在终端中浏览和检查 PostgreSQL/MySQL/SQLite 数据库的表结构与数据",
+    "需要确认式编辑与只读模式保护数据安全的数据库调查场景",
+    "查看查询执行计划或生成表关系 ER 图以辅助分析"
+   ]
+  },
+  "sha": "3a8e835c6ae2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "554fa352b88b": {
+  "identity": {
+   "one_liner": "面向新加坡 SkillsFuture 培训生态的自托管 LMS/TMS 全栈系统",
+   "review": "这是一个面向新加坡 SkillsFuture 培训生态的学习与培训管理系统，基于 Next.js、TypeScript 与 PostgreSQL 构建，可经 Docker 在 Coolify 上以多租户方式部署。系统覆盖课程创建、排课、报名、评估与证书流程，集成 SSG API、QuickBooks、Google 日历，并提供 QR 签到、现场测验与 7 种角色仪表盘；README 未给出完整安装步骤，仅列出 Live Demo 与文档链接。",
+   "highlights": [
+    "提供 SSG/TPGateway 集成，支持课程、报名、评估、资助与申领的 SkillsFuture API 对接",
+    "包含 7 种角色的专属仪表盘，支持在 Coolify 上以同一代码库部署多租户（Dockerfile 或 Docker Compose 构建）",
+    "提供 QR 签到考勤、现场测验、学员反馈、练习考试报名与 QuickBooks 财务集成"
+   ],
+   "use_cases": [
+    "新加坡培训提供方管理 WSQ/CASL/IBF 资助课程（TGS 课次）的排课、报名与资助申领",
+    "需要 QR 签到、自动班级邮件、证书生成与 n8n 自动化流程的培训运营",
+    "需要与 QuickBooks 对账、管理发票、工资与资助计算财务流程的机构"
+   ]
+  },
+  "sha": "554fa352b88b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "635bd220cb5a": {
+  "identity": {
+   "one_liner": "基于 Java Servlets 与 MySQL 的 Bulls and Cows 猜数字网页游戏",
+   "review": "这是一个用 Java 8、Servlets、JSP 和 MySQL 8 实现的猜四位数字密码游戏，玩家提交猜测后获得公牛/母牛计数反馈，应用包含注册、登录、游戏与统计页面，使用 Maven 构建 WAR 部署到 Tomcat 9。该项目为 2018 年产物，采用旧版 javax.servlet API，Jakarta 容器需迁移后才能部署。",
+   "highlights": [
+    "实现公牛/母牛计分逻辑，将每次尝试结果存入数据库并统计",
+    "包含用户注册、登录、游戏与尝试统计等功能模块",
+    "提供 Maven 打包的 WAR 发布件，运行时读取 JDBC_URL、JDBC_USER、JDBC_PASSWORD 环境配置"
+   ],
+   "use_cases": [
+    "作为 javax.servlet + JSP + MySQL 技术栈的 Web 应用示例",
+    "本地部署体验 Bulls and Cows 猜数字游戏",
+    "学习 DAO 模式下用户持久化与 Servlet 请求处理的项目结构"
+   ]
+  },
+  "sha": "635bd220cb5a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54d028263c33": {
+  "identity": {
+   "one_liner": "基于 MySQL/Express/React/Node 的 CTF 网页闯关游戏",
+   "review": "该项目用 MERN（MySQL 替代 MongoDB）栈实现 CTF 闯关游戏，题目覆盖 Web 技术、社交网络、加密、取证与恶意软件分析，目的是提升对这些技术及其风险的认识。内置管理菜单，管理员可添加新关卡以更新题库；支持会话认证、开发/Docker/生产三种部署方式。适合安全教学与 CTF 兴趣练习场景。",
+   "highlights": [
+    "提供管理菜单，管理员可添加关卡以更新题目内容",
+    "题目方向包含 Web 技术、社交网络、加密、取证和恶意软件分析",
+    "支持开发模式、Docker Compose 部署及生产环境托管（React 构建静态文件配合 Express 反代 /api/）"
+   ],
+   "use_cases": [
+    "安全意识教学场景，用于展示 Web、加密、取证等技术及其风险",
+    "搭建自有题库的 CTF 闯关练习站点",
+    "作为 MERN 全栈开发与认证授权的学习参考项目"
+   ]
+  },
+  "sha": "54d028263c33",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3ca9f6c8f52": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 的桌面工具，通过 ADB 与 CDP 调试 Android WebView 应用",
+   "review": "Capubridge 是面向调试 Android Chromium WebView 应用的开发者的桌面工具，基于 Tauri 2（Rust 后端 + Vue 3 前端）。它将 ADB 设备管理、CDP 目标发现与端口转发、IndexedDB/LocalStorage/Cache API/OPFS/SQLite 存储浏览、logcat、性能监控、scrcpy 屏幕镜像及会话录制回放整合在一个 GUI 中。限制：仅支持暴露可调试 CDP 目标的 WebView，React Native Hermes 与 iOS WebKit 不在范围内；目标应用需允许检查。",
+   "highlights": [
+    "自动发现 ADB 设备与可调试 WebView 目标，自动完成每设备 CDP 端口转发",
+    "通过 CDP 写入真实设备数据，支持 IndexedDB 增删改、LocalStorage 编辑及 SQLite 查询",
+    "提供会话录制与回放，同步捕获 DOM 变更、网络请求、控制台日志并可逐帧拖动时间线"
+   ],
+   "use_cases": [
+    "调试运行在物理 Android 设备 WebView 中的 Capacitor/Ionic/混合应用",
+    "集中查看与修改设备上应用的存储数据（IndexedDB、SQLite 快照等）",
+    "录制应用使用过程并回放 DOM、网络与控制台的同步时间线"
+   ]
+  },
+  "sha": "b3ca9f6c8f52",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7ca99e592fd": {
+  "identity": {
+   "one_liner": "基于 Next.js 15 与 Supabase 的社交媒体平台，含认证、发帖与实时活动追踪。",
+   "review": "SociaLens 是一个使用 Next.js 15、TypeScript 和 Supabase（PostgreSQL）构建的社交媒体平台，实现发帖、点赞、评论、关注流和图片上传等功能。面向想搭建或学习全栈社交应用的开发者。部署需自备 Supabase 项目并执行仓库内 SQL 文件初始化数据库，管理员通过 INITIAL_ADMIN_EMAILS 常量或数据库字段配置。聊天、推送通知等仍在路线图中未实现。",
+   "highlights": [
+    "提供邮件密码认证、邮箱验证、密码重置及实时的邮箱/用户名重复检查",
+    "实现六级用户活动状态系统，每 2 分钟心跳、15 分钟超时、30 秒节流更新",
+    "包含管理后台，支持用户搜索/分页管理、账号停用与帖子内容审核，依赖 RLS 策略"
+   ],
+   "use_cases": [
+    "搭建包含发帖、关注与实时在线状态的社区平台",
+    "作为 Next.js 15 + Supabase + React Query 全栈组合的参考项目",
+    "需要管理员用户管理与内容删除功能的小型社交应用部署"
+   ]
+  },
+  "sha": "b7ca99e592fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1010037bf7f4": {
+  "identity": {
+   "one_liner": "单 Go 二进制的自托管端到端加密团队聊天工具",
+   "review": "hytte 是一个自托管团队聊天服务，以单个 Go 静态二进制分发，内嵌 Web UI 和纯 Go SQLite，无需外部数据库。消息在浏览器端用 X25519、Ed25519、AES-256-GCM 加密签名，服务器不接触密钥。支持公共/私有频道、私信、线程、Markdown、加密文件上传，以及 TOTP、passkey 等双因素认证。可通过 --tunnel 快速启动并生成公开 URL；WebCrypto 要求 HTTPS 或 localhost 来源，跨网络部署需配置 TLS 或反向代理。采用 MIT 许可证。",
+   "highlights": [
+    "单 Go 二进制内嵌 Web UI 与纯 Go SQLite，提供 --tunnel、自签名 TLS、Let's Encrypt 等接入方式",
+    "浏览器端端到端加密（X25519、Ed25519、AES-256-GCM、Argon2id），支持恢复密钥与安全码",
+    "支持频道/私信/线程、加密文件上传、Web Push 通知、IndexedDB 本地加密搜索索引及 PWA"
+   ],
+   "use_cases": [
+    "需要自托管且服务器不可读取消息内容的团队沟通",
+    "通过单条命令（--tunnel）快速启动临时团队聊天环境",
+    "在手机上通过 PWA 使用并接收按频道规则过滤的加密推送通知"
+   ]
+  },
+  "sha": "1010037bf7f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77bd062eb3f3": {
+  "identity": {
+   "one_liner": "面向 Linux 桌面的本地学习计时器、周课表与习惯提醒工具",
+   "review": "StudyHUD 是用 Python、GTK4 和 Libadwaita 编写的 Linux 桌面学习计时器、周计划与习惯提醒应用，数据全部存于本地 SQLite 数据库，不设账号与遥测。功能包含秒表/番茄钟/专注模式、每周课表时间线、六年日历待办、喝水与服药提醒。专注模式的自动勿扰切换仅针对 GNOME，在其他桌面环境下为空操作；安装要求 GTK ≥ 4.10、Libadwaita ≥ 1.4、Python ≥ 3.10，较旧的发行版因依赖不满足而无法安装。",
+   "highlights": [
+    "提供秒表、番茄钟、专注模式三种计时方式；GNOME 下专注模式会自动切换勿扰模式并抑制屏幕休眠",
+    "内置每周课表、今日时间线、六年日历与日/月待办列表，可设置当天首次打开时提示的日提醒",
+    "本地 SQLite 存储全部数据，用 Python 与 NumPy 离线计算学习时长、科目分布和计划与实际对比分析"
+   ],
+   "use_cases": [
+    "在 GNOME、KDE Plasma、XFCE 等 Linux 桌面上管理每日学习计时与每周课表",
+    "规划考试、截止日期等长期目标并跟踪每日学习时长与科目时间分布",
+    "在长时间学习过程中接收喝水、服药等健康提醒，无需账号或云端服务"
+   ]
+  },
+  "sha": "77bd062eb3f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb3dc397dc7e": {
+  "identity": {
+   "one_liner": "面向腾讯云 TDSQL/TDSQL-C 的零依赖受控读写与 SQL 审计 MCP 连接器",
+   "review": "tdsql-mcp 是一个通过 stdio JSON-RPC 2.0 提供 8 个工具的 MCP 连接器，用于连接兼容 MySQL 协议的腾讯云 TDSQL / TDSQL-C 实例，以及 openJiuwen / JiuwenSwarm 生态。默认只读，写入与 DDL 需分别通过环境变量显式开启，并内置多语句拦截、LIMIT 追加、敏感列脱敏等硬性护栏。仅依赖 Python ≥3.10 标准库，经环境变量配置数据库连接。",
+   "highlights": [
+    "提供 8 个 MCP 工具，涵盖连通性检测、库表元数据查看、只读查询、离线 SQL 审计、受控 DML 写入与 DDL 变更",
+    "始终拦截无 WHERE 的 UPDATE/DELETE、多语句分号及 DROP/TRUNCATE/GRANT 等语句，SELECT 自动追加 LIMIT（默认 50，上限 200），敏感列自动脱敏",
+    "零第三方依赖，仅需 Python ≥3.10；若已安装 pymysql 则支持 TLS 与 caching_sha2_password 认证"
+   ],
+   "use_cases": [
+    "在 MCP 客户端（如 openJiuwen / JiuwenSwarm 工作流）中以受控方式读写 TDSQL / TDSQL-C / MySQL 数据",
+    "对 SQL 语句进行离线安全与性能缺陷审计（缺 WHERE 删改、缺 LIMIT、SELECT * 等）",
+    "在需限制写权限的环境下让 LLM 访问生产库：默认只读，按需开启参数化写入与 dry_run 预演"
+   ]
+  },
+  "sha": "bb3dc397dc7e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

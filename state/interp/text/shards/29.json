@@ -3737,5 +3737,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "de23a445487d": {
+  "identity": {
+   "one_liner": "游戏领域 AI 与数据挖掘资源的精选清单仓库",
+   "review": "该仓库是一份 awesome 列表，收录用于游戏中人工智能与数据挖掘研究的资源，内容涵盖约 30 个游戏/平台 API、多个 AI 实验平台与游戏竞赛项目、数据集条目及相关书籍，采用 CC-BY-4.0 许可并接受社区通过 issue 和 pull request 贡献。资源覆盖 Steam、Riot Games、Dota 2 等平台及棋牌、RTS 等多种游戏类型。",
+   "highlights": [
+    "收录 API、AI 平台/竞赛、数据集与书籍四类资源目录",
+    "数据集条目覆盖 Steam、Dota 2、国际象棋、桌游等多种游戏数据来源",
+    "采用 CC-BY-4.0 许可，通过 GitHub issue 与 pull request 接受社区贡献"
+   ],
+   "use_cases": [
+    "为游戏 AI 研究查找可用的实验平台与竞赛环境",
+    "为数据挖掘项目检索游戏对局、评测或玩家行为类数据集",
+    "查找游戏数据访问接口（如 Steam、Riot Games、IGDB 等 API）"
+   ]
+  },
+  "sha": "de23a445487d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d6db4189136": {
+  "identity": {
+   "one_liner": "自托管的 AGPL 人机协作工作区，集成聊天、任务、知识与 MCP 代理上下文",
+   "review": "Deft 是一个可自托管的开源协作工作区，提供聊天、任务、知识库、日历和 Drive 等常规办公功能，并让 AI 代理（Defty、Agent Employees、个人 MCP 客户端）基于工作区上下文读取信息、提议写入，经审批后执行并留下操作记录。无 AI 提供商时仍可作普通工作区使用。当前为 Alpha 阶段，面向技术评估与受控试点，Linux amd64 的 Docker Compose 是推荐的部署路径。",
+   "highlights": [
+    "提供聊天、任务（Board/Table/Timeline/Calendar 视图）、Drive、知识图谱、日历（含只读 ICS 订阅）等模块",
+    "支持 MCP 个人连接（Codex、Claude、ChatGPT 等）及代理身份的审批分级、信任级别、令牌范围与操作回执机制",
+    "AI 配置提供商中立，支持 OpenAI、Anthropic、OpenRouter、OpenAI 兼容端点和本地 Ollama 类服务；无 AI 密钥时核心功能仍可用"
+   ],
+   "use_cases": [
+    "希望自托管并保留数据控制权的团队日常聊天、任务与文档协作",
+    "在受控试点中让 AI 代理基于权限感知的工作区上下文提议任务并经人工审批执行",
+    "通过 Module/App 机制在同一工作区上扩展领域数据记录（如内置 Contacts 模块）"
+   ]
+  },
+  "sha": "7d6db4189136",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37f16c98705c": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的跨会话记忆插件，以审批门与审计约束本地 SQLite 写入。",
+   "review": "dsh-memento 为 DeepSeek Harness 提供 ctx.memory 能力接缝：本地 SQLite 存储（node:sqlite、WAL、0600 权限）+ memory 工具 + 冻结快照注入。记忆分 user/agent 两轨、各两层级并按 agentPreset 隔离，每轨每层设硬字符预算；所有写入路径经服务内部审批门并留审计记录。需 Node 环境与 DSH 宿主，通过 dsh plugin 命令安装，无构建步骤。附默认只读的 stdio MCP 服务器供外部客户端检索。",
+   "highlights": [
+    "提供两条轨道（user/agent）× 两层级（user-global/workspace）× 按 agentPreset 隔离的记忆结构，每轨每层有硬性字符预算，写满返回结构化错误",
+    "所有写路径（add/replace/remove/seed）强制经过服务内部审批门（writePolicy: ask/auto/off），被拒写入同样落审计行",
+    "附带默认只读的 stdio MCP 服务器（dsh-memento-mcp），支持 NDJSON 承载 JSON-RPC 2.0，可选开启 memory_propose 排队提案"
+   ],
+   "use_cases": [
+    "为 DeepSeek Harness 会话提供跨会话记忆持久化，且写入需经审批并留审计痕迹",
+    "让外部 MCP 客户端（如 Claude、Codex）只读检索本地记忆库",
+    "通过适配器导入 mem0 fact collections、Hermes memory.md、CLAUDE.md 风格 markdown 等外部记忆格式"
+   ]
+  },
+  "sha": "37f16c98705c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be263bd091de": {
+  "identity": {
+   "one_liner": "Ballerina 语言的 MySQL 连接库，提供数据库客户端访问能力",
+   "review": "该库为 Ballerina 项目提供连接和操作 MySQL 数据库的功能，支持查询、插入、更新、删除及批量操作。使用前需引入 mysql.driver 模块作为 MySQL 驱动依赖，支持 8.0.13 以上版本驱动。客户端可配置 SSL（.p12 格式密钥）与连接池，配合 mysql.driver 可支持 GraalVM 原生构建。",
+   "highlights": [
+    "提供 mysql:Client，支持查询、插入、删除、更新和批量更新操作",
+    "支持 SSL 连接配置（四种 SSL 模式，密钥与证书使用 .p12 格式）",
+    "支持三种连接池方案：全局共享、客户端独占、本地共享，并可指定驱动版本或使用内置驱动包"
+   ],
+   "use_cases": [
+    "在 Ballerina 应用中读写 MySQL 数据库数据",
+    "需要 SSL 加密连接或自定义连接池配置的数据库访问场景",
+    "通过 Change Data Capture（需 MySQL 启用二进制日志）进行数据变更捕获"
+   ]
+  },
+  "sha": "be263bd091de",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63ce36538f24": {
+  "identity": {
+   "one_liner": "面向以色列家庭的本地优先理财应用，自动同步银行与信用卡流水",
+   "review": "Penny 是安装在本地电脑上的家庭财务管理软件，面向以色列用户，通过 israeli-bank-scrapers 同步 18 家银行与信用卡的交易流水，并连接 8 家养老金与投资机构。提供分类、预算、预测、税务与养老金工具，希伯来语界面支持 RTL。数据保存在本地文件，银行密码经 AES-256-GCM 加密。README 提醒自动抓取可能违反银行服务条款，且不宜作为互联网服务运行。",
+   "highlights": [
+    "支持每日同步 18 家以色列银行和信用卡，不支持的机构可导入 Excel/CSV 文件",
+    "包含 25 个以上计算器（房贷、积分、租买对比）、税务与养老金分析工具及 Telegram 通知",
+    "支持多种运行方式：Windows 安装包、macOS（源码或 Docker）、Docker 脚本安装、Linux+Tailscale 自托管，源码需 Node.js 22+"
+   ],
+   "use_cases": [
+    "以色列家庭集中管理多银行账户与信用卡流水、做分类预算和月末余额预测",
+    "查看养老金与投资余额、管理费对比及潜在的重复保险、银行手续费等支出线索",
+    "在本地或家庭内网（含手机访问）自托管个人财务数据，不依赖云端服务"
+   ]
+  },
+  "sha": "63ce36538f24",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb30e838b3e3": {
+  "identity": {
+   "one_liner": "在 Postgres 中原生使用 TypeID 的 pgrx 扩展",
+   "review": "这是一个基于 Rust pgrx 实现的 Postgres 扩展，新增 typeid 类型及配套函数、聚合、比较运算符与 btree 索引，可将带前缀的 base32 编码 TypeID 存储为 UUID 并相互转换，支持作为主键使用。适用于 Postgres 15.x-19.x，需 64 位 Intel 架构，不支持 Windows；安装方式包括预构建 Docker 镜像、安装脚本或手动编译。",
+   "highlights": [
+    "提供 typeid 类型及 typeid_generate、uuid_to_typeid 等函数，支持 TypeID 与 UUID 相互转换及批量生成",
+    "内置 <、<=、= 等比较运算符、@> 前缀检查运算符、min/max 聚合及 btree 索引支持",
+    "TypeID 基于 UUIDv7，内含时间戳，可排序"
+   ],
+   "use_cases": [
+    "需要将 TypeID 作为 Postgres 表主键的场景",
+    "需要对带前缀的 UUIDv7 标识符进行排序、索引与比较查询的场景",
+    "需要在 SQL 中批量生成 TypeID 或与现有 UUID 数据互转的场景"
+   ]
+  },
+  "sha": "bb30e838b3e3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d697fc486510": {
+  "identity": {
+   "one_liner": "阿拉伯语优先的 RTL 文章发布平台，基于 Rails 8 与 Hotwire。",
+   "review": "Nameem 是一个面向写作者与读者的阿拉伯语优先、从右向左排版的文章发布平台，支持长文发布、关注作者与话题、点赞、收藏、 threaded 评论与通知邮件。技术栈为 Ruby 4.0/Rails 8.2、MySQL 8.0、Hotwire 与 Tailwind CSS，无需 JS 打包器，通过 Kamal 部署。邮件经由 Resend 发送，第三方密钥存于 Rails 加密凭据中，本地运行或跑测试时无需配置这些密钥。",
+   "highlights": [
+    "基于 Lexical 的富文本编辑器，支持图片、视频、嵌入与分隔线",
+    "无密码登录，通过邮件发送 6 位数字验证码",
+    "提供最新、热门、精选、关注四类信息流，以及面向阿拉伯语的搜索"
+   ],
+   "use_cases": [
+    "搭建阿拉伯语/RTL 排版的长文发布或博客社区",
+    "需要关注、评论、通知等社交功能的写作平台",
+    "作为 Rails 8 + Hotwire + Kamal 部署流程的参考应用"
+   ]
+  },
+  "sha": "d697fc486510",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8df5d47805c7": {
+  "identity": {
+   "one_liner": "基于 Ubuntu 自动搭建 LEMP 环境的 WordPress 服务器脚本，面向 Cloudflare 部署。",
+   "review": "EngineScript 是一个 GPL 协议的开源脚本（Beta 阶段），在全新 Ubuntu 24.04/26.04 VPS 上自动安装 Nginx、PHP、MariaDB、Redis 并部署 WordPress，全程约 30 分钟。安装会移除已有 Apache/Nginx/PHP/MySQL，故须在未配置软件的新服务器上以 root 运行。通过 es.menu 管理域名，自动完成 Cloudflare DNS、SSL 证书与 FastCGI 缓存配置。",
+   "highlights": [
+    "安装流程自动化：从空白服务器到启用 Nginx FastCGI 缓存的 WordPress 站点，通过 setup.sh、es.config、es.install 三步完成",
+    "HTTPS 默认启用混合后量子密钥交换 X25519MLKEM768，不支持时回退 P-384 或 X25519",
+    "es.menu 提供域名创建/导入、Cloudflare DNS 记录与 SSL 证书自动配置，支持站点专属 ML-DSA-44 Origin Certificate"
+   ],
+   "use_cases": [
+    "在 DigitalOcean 等新购 VPS 上快速搭建 WordPress 站点",
+    "需要接入 Cloudflare 并自动配置 DNS、SSL 与缓存设置的 WordPress 部署",
+    "计划对 HTTPS 连接启用后量子密钥交换的站点运维"
+   ]
+  },
+  "sha": "8df5d47805c7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63f212c96cf7": {
+  "identity": {
+   "one_liner": "自托管的权限化任务看板，人与 AI 代理在同一受治理的协调层协作",
+   "review": "RelayHall 是一个 MIT 许可、自托管的开源项目，提供人用与 AI 代理共用的任务看板、报告、知识搜索与审批队列。它不运行代理运行时，外部框架（Claude Code、Gemini CLI 等）通过 REST、CLI 或 MCP 读写同一授权状态。核心依赖 PostgreSQL 迁移账本，身份与凭据治理内置于核心。",
+   "highlights": [
+    "提供看板任务、子任务、依赖、持久报告与七态任务生命周期，配套 REST/OpenAPI、CLI 与 MCP（Streamable HTTP 和 stdio）四种访问面",
+    "支持作用域可撤销的 rh_ 凭据、OIDC SSO、SCIM 供应与 OAuth 2.1 授权服务器，核心内不执行代理运行时（仅 dispatch-prep）",
+    "包含 Knowledge Search Console、插件宿主契约 rh.plugin/1，及基于 PostgreSQL 迁移账本的自包含 Compose 部署"
+   ],
+   "use_cases": [
+    "团队需要为多种 AI 代理框架（Claude Code、Codex、Gemini CLI 等）提供统一受治理的任务协调层",
+    "需要自托管、含审批队列与对象级授权的人机协作工作空间",
+    "代理会话之间需要持久化交接报告与可审查证据的场景"
+   ]
+  },
+  "sha": "63f212c96cf7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b97c401f762d": {
+  "identity": {
+   "one_liner": "为 Postgres 数组列元素提供外键约束的 pgrx 扩展",
+   "review": "pg_anyfk 是一个基于 pgrx 用 Rust 编写的 PostgreSQL 扩展，通过触发器为数组列（如 tag_ids bigint[]）中的元素实现外键式约束：写入时拒绝不存在的元素，删除或更新被引用行时按 on_delete 策略处理。适用于已有数组列、不宜迁移为关联表的存量 schema。安装无需 shared_preload_libraries，支持 Postgres 15–18。它是触发器实现而非原生约束，不显示在 pg_constraint 中，且可被 DISABLE TRIGGER 关闭。",
+   "highlights": [
+    "提供 anyfk.add/violations/drop_constraint/constraints 四个 API，两侧写法与外键一致，如 'posts(tag_ids)'",
+    "支持 restrict 与 scrub 两种 on_delete 模式，scrub 会在删除父行前从所有数组中移除该元素；支持 is_deferrable 延迟到提交时检查",
+    "检查前对被引用行加 FOR KEY SHARE 锁以避免并发竞态；支持 is_deferrable、validate 开关、表/列重命名跟随，NULL/空数组/重复元素按 MATCH SIMPLE 语义放行"
+   ],
+   "use_cases": [
+    "已有数组列的存量表需要约束元素引用完整性，且不想迁移为关联表",
+    "托管式 Postgres 环境（无需预加载库和重启）",
+    "添加约束前用 anyfk.violations 只读排查现存悬空元素"
+   ]
+  },
+  "sha": "b97c401f762d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "401c0a7d76c4": {
+  "identity": {
+   "one_liner": "基于 Electron 与本地 SQLite 的学习计划与专注计时工作台",
+   "review": "这是一个面向同时管理课程、备考和长期项目的学习者的本地优先桌面工作台，核心机制是把待办任务拖入当天 06:00–24:00 时间轴排期、绑定专注计时，并在次日「每日维护」页对照计划与实际投入分钟数。数据存于本机 SQLite，可导出 JSON 迁移；也可通过 SSH 隧道切换到服务器数据库供多台设备读写。可选接入 OpenAI 兼容或 Anthropic 协议供应商生成 AI 回顾。限制：支持 Windows 与 macOS，Mac 包未经 Apple 公证，导入请求上限 512 KiB。",
+   "highlights": [
+    "支持待办拖入时间轴排期、任务正文自动保存、番茄专注计时与计划/实际对照统计，未完成时间块可逐项或批量顺延",
+    "数据存储于本机 SQLite，支持导出整库 JSON 与导入恢复，并可切换本机/服务器双数据源（SSH 认证，监听回环地址）",
+    "支持接入 OpenAI 兼容或 Anthropic 协议供应商生成学习回顾，提供键盘快捷键、六套皮肤切换，可导出 Markdown/JSON 摘要"
+   ],
+   "use_cases": [
+    "需要将课程、备考和跨周长期项目统一排期并跟踪每日实际投入的学生",
+    "希望通过专注计时与次日复盘对照计划执行情况的自学者",
+    "需要本机离线使用或经 SSH 私有连接在多台设备间共享同一工作台数据的用户"
+   ]
+  },
+  "sha": "401c0a7d76c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

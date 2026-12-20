@@ -4444,5 +4444,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c135e0ca196c": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的数据流复制 ETL 工具，基于 CDC 等机制向 ClickHouse 等目标同步数据",
+   "review": "PeerDB 是一个用于将数据从 Postgres 流式复制到数仓、队列与存储引擎的 ETL 工具，亦支持 MySQL、MongoDB、CockroachDB、BigQuery 作为源。它基于 Rust 与 Go 实现，通过 Temporal 编排同步流程，使用 MinIO 中转文件加载。当前积极维护的目标端仅剩 ClickHouse、ClickHouse Cloud 和 Postgres，其余目标连接器（Snowflake、BigQuery、Kafka 等）已弃用但保持可用。适用于以 Postgres 为数据核心并需要持续同步的场景。",
+   "highlights": [
+    "支持多种流式复制模式：日志型 CDC、基于游标（时间戳/整数）与 XMIN，其中 CDC 为推荐且持续维护的模式，QRep 与 XMIN 已弃用",
+    "支持 jsonb、数组、地理空间等 Postgres 数据类型映射，可同步 TOAST 大字段，处理 schema 变更",
+    "通过 Docker Compose 与 Tilt 部署，提供 Web UI（localhost:3000）创建 peers 与 mirrors，可接入外部 Temporal 实例"
+   ],
+   "use_cases": [
+    "需要将 Postgres 数据实时流式同步到 ClickHouse 或另一个 Postgres 实例的团队",
+    "以 MySQL、MongoDB、CockroachDB、BigQuery 为源、ClickHouse 为目标的数据管道搭建",
+    "开发者本地运行与 CI 相同的端到端测试（Tilt 编排的 Docker 环境）以验证复制行为"
+   ]
+  },
+  "sha": "c135e0ca196c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4b1ed9e0530": {
+  "identity": {
+   "one_liner": "基于 Netty 的 Java 响应式非阻塞 SQL 客户端，支持多种数据库。",
+   "review": "Eclipse Vert.x 旗下的响应式 SQL 客户端，用 Java 编写，为 PostgreSQL、MySQL、MSSQL、DB2、Oracle 提供各自的子客户端模块。它采用响应式非阻塞机制，可在单线程上处理多个数据库连接。项目由原 Reactive PostgreSQL Client 演化而来，纳入 Vert.x 3.8 版本栈。测试套件依赖 Docker 或 Podman 通过 Testcontainers 启动数据库容器，源码以 Apache License 2.0 发布。",
+   "highlights": [
+    "提供 PostgreSQL、MySQL、MSSQL、DB2、Oracle 五种数据库的响应式客户端",
+    "采用响应式非阻塞设计，单线程可处理多个数据库连接",
+    "API 设计聚焦可扩展性与低开销"
+   ],
+   "use_cases": [
+    "需要异步非阻塞方式访问关系型数据库的 Java 应用",
+    "基于 Vert.x 技术栈的项目中连接数据库",
+    "需要在单线程事件循环中管理多个数据库连接的场景"
+   ]
+  },
+  "sha": "d4b1ed9e0530",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d434ec25179": {
+  "identity": {
+   "one_liner": "免费开源的 SQL 入门电子书，基于 PostgreSQL 讲解查询与数据库操作",
+   "review": "这是一本教授 SQL 的开源电子书，面向开发者、系统管理员、DevOps 工程师、数据分析师和学生等 SQL 初学者。全书围绕一个在线商店示例数据库展开，所有示例在 PostgreSQL 19 上验证过，并标注 MySQL 的差异点，内容涵盖 SELECT、JOIN、窗口函数到索引、事务和 SQL 注入等主题。",
+   "highlights": [
+    "提供 PDF（明暗两套主题）、EPUB 和在线网站三种阅读格式",
+    "附带你 sample-db.sql 示例数据库，两条命令即可加载并随时重置",
+    "使用 Ibis Next 构建，支持通过 PHP 8.2+ 和 Composer 本地生成 PDF/EPUB"
+   ],
+   "use_cases": [
+    "SQL 初学者系统学习从基础查询到窗口函数的完整知识",
+    "需要可动手操作的 SQL 教程，用统一的商店数据库练习各章节示例",
+    "需要区分 PostgreSQL 与 MySQL 用法差异的读者"
+   ]
+  },
+  "sha": "2d434ec25179",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db1c613825d3": {
+  "identity": {
+   "one_liner": "面向 Kotlin Multiplatform 的协程优先 SQL 工具包，支持编译期查询校验",
+   "review": "sqlx4k 是一个面向 Kotlin Multiplatform 的非 ORM SQL 工具包，支持 PostgreSQL、MySQL/MariaDB、SQLite 和 SQLCipher。它通过 Gradle 插件与 KSP 在编译期生成 @Repository 实现和 CRUD 代码，并对 @Query 中的 SQL 做语法与模式校验及优化，还提供连接池、事务、保存点、迁移和内存仓储测试等功能。MIT 协议。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQLite、SQLCipher，目标平台涵盖 JVM、Android、iOS、macOS、Linux、Windows 与 Browser (wasmJs)",
+    "通过 Gradle 插件与代码生成提供 @Repository CRUD 实现，并在编译期对 @Query 做 SQL 语法与 schema 校验及查询优化",
+    "提供协程异步 I/O、连接池、事务与 Savepoint、数据库迁移，以及 PostgreSQL LISTEN/NOTIFY、PGMQ、SQLDelight 等扩展"
+   ],
+   "use_cases": [
+    "Kotlin Multiplatform 项目中需要直接编写 SQL 并希望在编译期发现查询错误的场景",
+    "使用 @Table/@Repository 声明式生成 CRUD 与类型安全查询方法的应用开发",
+    "需要连接池、事务、保存点或 PostgreSQL 消息队列等数据库能力的后端与多平台客户端"
+   ]
+  },
+  "sha": "db1c613825d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68baa1888029": {
+  "identity": {
+   "one_liner": "基于 go-zero 与 React 的单仓库微服务管理后台，内置 RBAC 权限与可选 AI 接入。",
+   "review": "go-zero-admin 是一个前后端全栈管理后台项目，后端采用 go-zero 微服务架构（1 API + 5 RPC），前端使用 React、TypeScript 和 Ant Design。面向需要用户、角色、权限管理的业务系统开发者，通过 Docker Compose 启动前后端、MySQL 和 Redis，无需本机安装 Go 或 Node.js。内置 Casbin 鉴权与部门级数据权限，文件管理和 AI 模块按需开启；提供 goctl 代码生成和设备管理示例模块供开发参考。",
+   "highlights": [
+    "通过 Docker Compose 一条命令启动前后端、MySQL、Redis 共 5 个基础服务，文件管理与 AI 扩展按需开启",
+    "基于 Casbin 实现查询、修改、导出分别授权，支持部门级数据权限（如查询范围覆盖下级部门、写入和导出仅限本部门）",
+    "可接入 Dify 对话/工作流和 RAGFlow 知识库，按角色授权访问，检索结果展示原文引用来源，并提供调用状态与 Token 用量记录"
+   ],
+   "use_cases": [
+    "需要内置登录、RBAC 角色权限、操作审计和异步 CSV 导出的管理后台快速搭建",
+    "需要按部门划分数据可见范围和操作权限的团队管理系统",
+    "需要在既有账号权限体系下接入 Dify 智能问答或 RAGFlow 知识库检索的 AI 工作台"
+   ]
+  },
+  "sha": "68baa1888029",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2086eafaa930": {
+  "identity": {
+   "one_liner": "免费开源的 Formula 1 数据 API，基于 Next.js 与 Turso (SQLite) 构建",
+   "review": "该项目提供 Formula 1 锦标赛数据的公开 API，以 Next.js、Turso (SQLite) 和 TypeScript 实现，用 Playwright 测试。README 声明其为非官方项目，与 F1 公司无关联。使用者可直接用 fetch 调用端点，也可安装官方 SDK @f1api/sdk（支持 npm/pnpm/yarn/bun），仓库内含 openapi.yaml 规范文件。项目通过 GitHub Sponsors 赞助维持数据更新与服务器运行。",
+   "highlights": [
+    "提供 OpenAPI YAML 规范（openapi.yaml），可配合 OpenAPI Generator 等工具使用",
+    "提供官方 SDK @f1api/sdk（NPM 包），支持 CommonJS 与 ES6 导入，也可直接用 fetch 调用",
+    "使用 Playwright 进行测试，技术栈包含 Next.js、React、Turso、TypeScript、Tailwind"
+   ],
+   "use_cases": [
+    "需要查询 F1 车手等锦标赛数据的开发项目",
+    "需要基于 OpenAPI 规范生成客户端代码的场景",
+    "通过 SDK 在 Node.js 应用中获取 F1 数据"
+   ]
+  },
+  "sha": "2086eafaa930",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f7a2a44e557": {
+  "identity": {
+   "one_liner": "用纯 Erlang 实现的 Ecto 风格数据库层，含 schema、changeset、查询构建与迁移。",
+   "review": "Kura 是面向 OTP 的 Erlang 数据库层，提供 schemas、changesets、可组合查询构建器、迁移、关联与多租户，支持 PostgreSQL 和 SQLite 两种后端，同一应用可同时运行两者。查询参数以绑定方式传递而不拼入 SQL 文本；字段加密采用 AES-256-GCM，rebar3_kura 可在编译时从 schema 差异生成迁移。要求 Erlang/OTP 28 及以上、PostgreSQL 14–18 或 SQLite 3.35+，采用 MIT 许可证。",
+   "highlights": [
+    "提供 schema、changeset（含嵌套/无 schema 变更集）、关联、upsert、批量写入、乐观锁、软删除等模型与写入能力",
+    "查询构建器支持 joins、子查询、CTE、窗口函数、全文搜索、pgvector、分页与流式读取",
+    "内置 AES-256-GCM 静态加密（含密钥轮换与确定性模式）、多租户、审计日志、字段脱敏、Telemetry 与 OpenTelemetry 事件"
+   ],
+   "use_cases": [
+    "需要用纯 Erlang/OTP 开发并访问 PostgreSQL 或 SQLite 的应用",
+    "需要 schema 驱动迁移生成与滚动部署兼容检查的多后端项目",
+    "需要多租户隔离、字段加密或查询级 telemetry 观测的服务"
+   ]
+  },
+  "sha": "8f7a2a44e557",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff8577e88565": {
+  "identity": {
+   "one_liner": "自托管的静态站点表单后端，单 Docker 镜像配 SQLite 存储",
+   "review": "Formlander 是运行在自己服务器上的表单后端：HTML 表单提交后数据写入单个 SQLite 文件，经管理面板查看，并可通过 SMTP、Mailgun 邮件或 webhook 转发。它以单个 Go 二进制打包为 Docker 镜像，MIT 许可，无订阅。README 指出自建服务器需开放 80/443 端口并配置域名 A 记录，另需保持 FORMLANDER_SESSION_SECRET 环境变量以维持会话。",
+   "highlights": [
+    "以单个 Go 二进制和单个 SQLite 文件运行于一个 Docker 容器内，无其他依赖服务",
+    "提交数据经带重试队列投递到 webhook 和邮件（SMTP 或 Mailgun）",
+    "内置 honeypot 隐藏字段与速率限制做垃圾提交防护，附管理面板显示每条提交的投递状态"
+   ],
+   "use_cases": [
+    "静态或 serverless 站点需要联系表单，且希望提交数据保存在自己控制的服务器上",
+    "从 Formspree 类托管表单服务迁回自建后端",
+    "需要 webhook 转发表单数据到其他系统，或通过 SMTP/Mailgun 邮件通知"
+   ]
+  },
+  "sha": "ff8577e88565",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "726b706de988": {
+  "identity": {
+   "one_liner": "以证据为先的法律引文研究工作台，用 Eyecite 提取引文并经 CourtListener 解析。",
+   "review": "Precedent 是一个法律引文研究工作台，用 Eyecite 从文本中提取判例报告引文，并通过 CourtListener REST v4 解析权威来源，无法确定的候选结果保留为人工复核条目，支持导出 JSON/CSV/Markdown 审计报告。技术栈为 Next.js、FastAPI、PostgreSQL、Celery/Redis。README 明确说明其结果可能不完整，需独立法律验证，且第九巡回法院语料库未被摄取。",
+   "highlights": [
+    "使用 Eyecite 提取引文，经 CourtListener REST v4 解析，多集群结果标记为模糊并保留人工复核",
+    "提供 FastAPI 服务、Next.js 工作台、CLI 审计命令与数据库审计记录，支持 Docker Compose 一键启动全部组件",
+    "外部查询仅发送引文字符串，全文哈希但不持久化存储，提供版本化处理信号分类器与 Alembic 数据库迁移"
+   ],
+   "use_cases": [
+    "对法律简报或文书摘录进行引文提取与权威来源核查的审计流程",
+    "需要人工复核模糊引文匹配结果并留存审查决策记录的法律研究场景",
+    "本地或私有部署中生成 JSON/CSV/Markdown 格式引文清单报告"
+   ]
+  },
+  "sha": "726b706de988",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

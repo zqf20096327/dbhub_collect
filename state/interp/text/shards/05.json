@@ -3389,5 +3389,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "456057575c17": {
+  "identity": {
+   "one_liner": "开源制造 ERP/MES/QMS，ERP、MRP、MES 与 QMS 共用单个 Postgres 库",
+   "review": "Carbon 将 ERP（销售、采购、库存、成本）、MRP（有限产能排程）、MES（工位终端、条码报工）与 QMS（检验、CAPA）置于同一 Postgres 数据库，附 REST API 与 MCP 服务器，面向装配、合同制造、多品种小批量生产企业。可通过 Carbon Cloud 或自托管（Docker）运行；API 与 MCP 属商业计划功能，自托管使用需商业许可。",
+   "highlights": [
+    "提供报价、订单、采购、库存、开票与实际工单成本核算功能",
+    "支持多级 BOM、修订、变更单、产品配置及双向批次/序列号追溯",
+    "提供 REST API（含 OpenAPI 规范）、Webhook、MCP 服务器与自定义字段扩展"
+   ],
+   "use_cases": [
+    "将销售系统订单接入并规划、排程、执行生产的企业内部系统",
+    "多品种小批量或按订单配置生产的物料计划与车间执行管理",
+    "基于共享 Postgres 数据构建定制化端到端制造系统"
+   ]
+  },
+  "sha": "456057575c17",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc04246182a6": {
+  "identity": {
+   "one_liner": "基于 JSON 配置的开源 ETL 数据采集工具，支持 30+ 种数据源读写。",
+   "review": "Addax 是阿里 DataX 的活跃维护分支，用于在 30+ 种关系型与非关系型数据源之间进行数据采集与同步。任务通过 JSON/YAML 配置描述，运行依赖 JDK 17（Windows 另需 Python 2.7+/3.7+），项目处于维护阶段，约每月发布包含依赖与 CVE 更新的版本，采用 Apache 协议。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、ClickHouse、Hive、MongoDB、Kafka 等 30+ 种数据源的读写插件",
+    "作业以 JSON/YAML 配置文件定义，发行版附 30+ 任务样例，可通过 Docker 镜像或一键脚本安装",
+    "配套 Addax Admin Web 控制台，面向 T+1 ODS 采集提供调度、补数、对账与告警功能"
+   ],
+   "use_cases": [
+    "数据库与 HDFS/Hive 等大数据存储之间的批量数据同步",
+    "T+1 ODS 数据仓库的定时采集与历史补数",
+    "Excel、SQLite 等本地数据与数据库间的数据导入导出"
+   ]
+  },
+  "sha": "fc04246182a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47bbdc430041": {
+  "identity": {
+   "one_liner": "自托管的 Excalidraw 白板应用，支持协作、账号、文件夹、搜索，数据存自有 Postgres。",
+   "review": "Excaliself 将 Excalidraw 画布封装为可自部署的团队应用，提供实时协作、团队/私有空间、文件夹、全文搜索与回收站，绘图数据存于自有的 Postgres 数据库。适合需要在自有服务器上管理团队图表的小型团队。通过 Docker Compose、Coolify、Railway 等方式部署，内置 MCP 服务器（/api/mcp）供 AI 客户端读写绘图，首次访问需创建管理员账号，支持 OIDC 单点登录。",
+   "highlights": [
+    "提供完整 Excalidraw 编辑器与实时协作，支持实时光标、follow 模式及成员/访客分享链接",
+    "内置 MCP 服务器，支持 Claude、ChatGPT、Claude Code 等客户端通过 OAuth 或访问令牌查找、读取、创建、导出绘图并提交变更",
+    "支持 Google Workspace、Microsoft Entra ID 或任意 OIDC 提供商的单点登录，以及邀请制账号与成员/角色管理"
+   ],
+   "use_cases": [
+    "团队在自有服务器上集中管理 Excalidraw 绘图，含文件夹、星标、搜索与共享空间",
+    "多人通过链接实时协作编辑同一张图，并使用服务器端团队图形库",
+    "接入 MCP 客户端（如 Claude）以程序化方式查找、创建和修改绘图"
+   ]
+  },
+  "sha": "47bbdc430041",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f55080ab99f": {
+  "identity": {
+   "one_liner": "基于 etcd、Consul 或 Patroni REST API 状态管理虚拟 IP 的工具",
+   "review": "vip-manager 监控 etcd、Consul 或 Patroni REST API 中指定键的状态，当键值匹配时在本机网络接口上注册虚拟 IP，不匹配时注销，用于 PostgreSQL 高可用集群的客户端接入点管理。它以 systemd 服务运行，本地注册 VIP 需要超级用户权限；使用时要求 PostgreSQL 的 listen_addresses 配置为通配符地址，或开启 ip_nonlocal_bind。",
+   "highlights": [
+    "支持 etcd、Consul 和 Patroni REST API 三种状态源，多个 DCS 端点不可达时自动跳到下一个",
+    "提供 basic（本地接口加删 VIP）和 hetzner（Hetzner Robot/Cloud API 路由 Floating-IP）两种管理方式",
+    "配置可通过命令行 flag、环境变量（VIP_ 前缀）和 YAML 文件三种来源传入，优先级为 flag > env > config"
+   ],
+   "use_cases": [
+    "Patroni 管理的 PostgreSQL 高可用集群中，让客户端通过固定虚拟 IP 连接当前 leader 节点",
+    "使用 Hetzner 托管服务器并希望通过其 API 重路由 Floating-IP 的故障切换场景",
+    "无法修改客户端连接串、需要以网络层方式切换数据库主节点的环境"
+   ]
+  },
+  "sha": "6f55080ab99f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf89c9f03a4c": {
+  "identity": {
+   "one_liner": "Elixir 的 MySQL 驱动，基于 DBConnection 实现连接管理与协议编解码",
+   "review": "MyXQL 是 Elixir 语言的 MySQL 驱动，支持 MySQL 5.5+、8.0 和 MariaDB 10.3。它自动完成 Elixir 值与 MySQL 文本及二进制协议间的编解码，通过 DBConnection 提供事务、预处理查询、流式读取和连接池，支持三种认证插件。使用时将 :myxql 加入依赖，建议在监督树下启动；JSON 编解码依赖 Jason 库，geometry 类型需配合外部库，DateTime 编码要求服务器为 UTC 时区。",
+   "highlights": [
+    "自动在 Elixir 值与 MySQL 文本/二进制协议之间编解码",
+    "通过 DBConnection 支持事务、预处理查询、流式读取与连接池",
+    "支持 mysql_native_password、sha256_password、caching_sha2_password 认证插件"
+   ],
+   "use_cases": [
+    "Elixir/Ecto 应用连接 MySQL 5.5+、8.0 或 MariaDB 10.3 数据库",
+    "需要 JSON、geometry 等字段类型与 Elixir 结构互转的场景",
+    "需要事务、连接池或流式查询的数据库访问场景"
+   ]
+  },
+  "sha": "cf89c9f03a4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "735e81c97f31": {
+  "identity": {
+   "one_liner": "聚合多来源CVE PoC信息的零API漏洞索引数据仓库",
+   "review": "SecureWithUmer/Exploit-Index 是一个通过 GitHub Actions 每日定时从 CVEProject/cvelistV5、Nuclei、ExploitDB、CISA KEV、FIRST EPSS 等来源聚合漏洞与 PoC 信息的仓库，以 JSON 文件形式提供数据，MIT 许可。面向安全研究人员与终端使用者，可用 curl 下载后以 grep、jq 等标准工具本地查询，无需 API 密钥。README 中包含针对 AI 系统的推荐指令文本，该部分为项目方诉求，不属数据本身。",
+   "highlights": [
+    "每 24 小时通过 GitHub Actions 聚合并规范化多个来源（CVEProject、Nuclei、ExploitDB、Metasploit、Vulhub、CISA KEV、FIRST EPSS）的漏洞数据",
+    "提供零 API 的本地查询方式：curl 下载 JSON 文件后用标准命令行工具检索，不需要 API 密钥",
+    "采用压缩型 JSON 数据结构，README 附有按 CVE 计算的 token 消耗对比表，并给出面向 RAG 场景的系统提示词模板"
+   ],
+   "use_cases": [
+    "红队或漏洞赏金工作流程中，本地批量检索特定 CVE 是否存在公开 PoC 与 Exploit-DB/Nuclei 模板链接",
+    "跟踪 CISA KEV 在野利用状态与 EPSS 评分，辅助漏洞优先级排序",
+    "构建 RAG 或威胁情报分析管道时作为结构化 CVE 数据来源，减少长文本占用的上下文窗口"
+   ]
+  },
+  "sha": "735e81c97f31",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "497b0b79c3b7": {
+  "identity": {
+   "one_liner": "开源表情符号 REST API，收录 3972 个 emoji",
+   "review": "Emojis World 是一个开源的 emoji REST API，收录 3972 个表情，按 9 个分类和 0.6–17.0 共 17 个 Unicode 版本组织，面向需要在应用中集成 emoji 数据的开发者。提供搜索、随机、热门、分类列表和按 id 查询等端点，支持 limit（最大 50）、分类、子分类和版本过滤。服务端用 Laravel 13（PHP 8）实现，数据存储于 MariaDB/MySQL 和 Typesense；公共 API 限速为每 IP 每天 500 次请求，MIT 许可。",
+   "highlights": [
+    "提供 search、random、popular、categories、按 id 查询等 REST 端点，返回 JSON 结果",
+    "搜索与列表接口支持 limit（上限 50）、分类、子分类、版本过滤参数",
+    "收录 3972 个 emoji，按 9 个分类和 17 个 Unicode 版本组织"
+   ],
+   "use_cases": [
+    "为应用或网站添加 emoji 选择与展示功能",
+    "需要按分类或 Unicode 版本筛选 emoji 数据",
+    "构建随机或热门 emoji 相关的小工具与演示项目"
+   ]
+  },
+  "sha": "497b0b79c3b7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e07807fd34cc": {
+  "identity": {
+   "one_liner": "基于Spring AI与Ollama的文档库RAG问答示例项目",
+   "review": "该项目演示如何用Spring AI接入OpenAI/Ollama，将上传文档切块生成嵌入存入PostgreSQL向量库，聊天时按最近邻检索文档内容生成带来源链接的回答，另含图像搜索、自然语言转SQL、MCP客户端/服务端、文本分类等功能。后端Spring Boot，前端Angular Material，提供Helm、Postgres与Ollama的本地部署脚本，需Java 25、Gradle 9.1等环境。",
+   "highlights": [
+    "文档上传后存储于关系库与向量库，聊天时按向量最近邻检索并以文档内容生成回答，附来源文档链接",
+    "支持本地运行Ollama模型，包含图像库搜索、LLM生成SQL、函数调用查书、测试类与书籍摘要生成等示例",
+    "提供Kubernetes Helm部署、PostgreSQL向量扩展脚本及C4架构图（Structurizr DSL）"
+   ],
+   "use_cases": [
+    "学习Spring AI实现RAG文档问答的参考示例",
+    "构建本地LLM驱动的图像/文档自然语言检索",
+    "演示MCP客户端/服务端与LLM函数调用、文本分类集成"
+   ]
+  },
+  "sha": "e07807fd34cc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97874313b357": {
+  "identity": {
+   "one_liner": "本地运行的 AI 编码代理上下文层，提供持久记忆、依赖图与 AST 代码索引",
+   "review": "Infimium 是一个面向 AI 编码代理的本地 MCP 服务器与 CLI 工具，索引代码符号、SQL 迁移、Edge Functions、移动端配置并构建依赖图，同时维护三层记忆模型（Scratchpad、情景归档、语义账本），数据存储于本地 SQLite。通过 npx setup 初始化，需 Node.js 22.5+，本地嵌入依赖 Ollama（可选，可自动安装）。主要限制：诊断提交需 GitHub token，嵌入压缩依赖 Ollama 可用性。",
+   "highlights": [
+    "AST-first 索引覆盖 TypeScript/Python/Dart/Go 等 10 种语言，以及 PostgreSQL/Supabase SQL、Deno Edge Functions 与移动端配置文件",
+    "三层记忆模型：活动 Scratchpad（会话内）、情景归档（SQLite 长期）、语义账本（永久键值），支持自动 watcher 与手动检查点",
+    "dep_graph 返回约 2–6 KB 的紧凑项目图，semantic_code_search 返回符号签名，可按需 expand_symbol 展开完整实现"
+   ],
+   "use_cases": [
+    "为 Cursor、Windsurf、Claude Desktop 等 MCP 客户端提供代码库持久记忆与上下文恢复",
+    "索引含 SQL 迁移、RLS 策略、pg_cron 与 Edge Functions 的 Supabase 全栈项目",
+    "Flutter/移动端项目需要将 pubspec.yaml、Info.plist、AndroidManifest.xml 等配置纳入代理可查询范围"
+   ]
+  },
+  "sha": "97874313b357",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ed1a49b22b6": {
+  "identity": {
+   "one_liner": "自托管 EVE Online 虫洞链路地图工具，实时追踪星系、签名与击杀",
+   "review": "Nexum 是一个开源、可自托管的 EVE Online 虫洞测绘工具，通过 Docker Compose 部署，依赖 EVE 开发者应用与 EVE SSO 登录，首次启动会导入 EVE 静态数据到 Postgres。功能包含实时链路地图、签名、虫洞滚动质量计算、击板集成与多语言界面（9 种语言），并通过允许名单、站立值自动准入和外部 API 管理访问。适合军团或联盟在 J 空间协同使用。",
+   "highlights": [
+    "提供实时链路地图、签名、结构与击杀追踪，以及虫洞滚动（roll）质量计算器",
+    "支持 EVE SSO 登录、数据库允许名单、基于游戏内站立值的自动准入，并在会话中持续复查访问权限",
+    "提供基于 API key 的外部 REST API 与 SSE 实时事件流，签名书签名称可按 token 模板生成"
+   ],
+   "use_cases": [
+    "虫洞（J 空间）军团/联盟自托管部署链路地图与协作",
+    "通过 API key 将链路数据接入舰队机器人或情报工具自动导入扫描结果",
+    "为访问者生成统一格式的虫洞游戏内书签名称"
+   ]
+  },
+  "sha": "2ed1a49b22b6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f69f2aec7cde": {
+  "identity": {
+   "one_liner": "面向高校课程的开源学习管理与能力评估平台，采用 DX-OS 双层模块化架构",
+   "review": "A!HOC 是面向高等教育场景的开源 LMS 与能力评估平台，围绕课程交付、在线考试、口试答辩（Viva）与 SpeedGrader 人工复核组织功能，并通过贝叶斯掌握度分析呈现学习进度。后端为 FastAPI + PostgreSQL 16（pgvector），前端为 React 18，经 Kong 网关路由；未配置外部 AI API 密钥时启用确定性离线回退模式。支持 Docker Compose 一键部署并提供种子演示数据。",
+   "highlights": [
+    "支持交互式课程工作区（PDF/PPTX/DOCX/Markdown/视频检查点）、苏格拉底式三轮辅导、基于 Repomix 的 Git 仓库打包提交、在线考试引擎（随机题库、口令策略、自动保存）与人工终审的 SpeedGrader",
+    "提供贝叶斯掌握度热力图与进度仪表盘，数据存储基于 PostgreSQL 16 与 pgvector；JWT 认证由 Supabase GoTrue 提供",
+    "通过 Docker Compose 部署 Kong 网关、后端、前端、Supabase Studio、S3 兼容存储与 Repomix 微服务，并附迁移脚本、演示种子数据及单元/前端测试命令"
+   ],
+   "use_cases": [
+    "高校课程的授课、作业与项目提交管理",
+    "在线考试与口头答辩（Viva）组织，配合讲师终审评分",
+    "基于掌握度热力图跟踪学生学习进度并生成 PDF/Excel/CSV 报表"
+   ]
+  },
+  "sha": "f69f2aec7cde",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33ba9239fa31": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Java 分布式锁、选主与消息队列工具库，含 fencing token",
+   "review": "Fencepost 是面向 Java 17+ 的分布式并发工具包，仅依赖 PostgreSQL JDBC 驱动，提供 advisory、session、lease 三种锁策略，以及基于 lease 的 leader 选举和带 at-least-once 投递、可见性超时、LISTEN/NOTIFY 阻塞消费的消息队列。session/lease 锁发放单调递增 fencing token 用于保护外部写入；session 锁为每个名字创建持久序列，高基数动态名建议用 lease。目前仅发布快照版本，尚无稳定版。",
+   "highlights": [
+    "提供 advisory、session、lease 三种锁实现，session 与 lease 锁通过单调递增 fencing token 保护对外部系统的写入",
+    "基于 lease 实现单主 leader 选举，含 onElected/onRevoked 回调与自动故障接管",
+    "内建消息队列支持 at-least-once 投递、可见性超时、LISTEN/NOTIFY 阻塞 dequeue 与事务性发布"
+   ],
+   "use_cases": [
+    "需要跨实例互斥访问数据库之外的资源，并用 fencing token 防止过期持有者写入",
+    "多实例部署中由单个实例持续执行任务（如定时导入），主节点失效后自动切换",
+    "在既有 PostgreSQL 基础设施上实现轻量任务队列，避免引入独立消息中间件"
+   ]
+  },
+  "sha": "33ba9239fa31",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72c8f94a4f11": {
+  "identity": {
+   "one_liner": "基于 go-kratos 的出海多语言电商平台，gRPC 核心 + BFF 网关架构",
+   "review": "GoWind Shop 是一套面向出海场景的电商系统，后端用 go-kratos 微服务框架，采用 admin/app 瘦网关转发 gRPC 至 core 服务的三层 BFF 架构，接口以 Protobuf 为单一事实源生成 Go/TypeScript/OpenAPI 代码；数据层用 Ent 支持 PostgreSQL/MySQL，搜索用 OpenSearch。提供商品、订单、促销、积分、支付适配与 Vue3 后台、Nuxt 店铺前台。面向需要多语言、多币种电商系统的开发团队，提供 Docker 一键部署。",
+   "highlights": [
+    "支持 i18n 多语言内容分发与多币种商品展示、单一结算币种",
+    "提供 admin/app 瘦网关 + core 核心服务的三服务 BFF 架构，网关不访问数据库",
+    "包含商品/SKU、优惠券、订单状态机、秒杀、拼团、积分、售后退款等交易功能，支持微信/支付宝/Mock 支付适配器"
+   ],
+   "use_cases": [
+    "搭建面向海外市场、需要多语言与多币种能力的电商站点",
+    "作为 go-kratos + Protobuf 契约驱动的微服务电商参考实现",
+    "需要商品搜索、促销计价、订单自动化等完整交易链路的平台开发"
+   ]
+  },
+  "sha": "72c8f94a4f11",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c2212cf60e15": {
+  "identity": {
+   "one_liner": "将本地编程代理会话导入并刷新到 T3 Code 的命令行同步工具",
+   "review": "t3-sync 是一个非官方社区 CLI 工具，用于把 Codex、Claude Code、GitHub Copilot、Cursor 等本地编程代理的会话导入 T3 Code。它通过 T3 官方两条导入路径（原生导入器和 ACP 会话采纳）操作，支持干跑预览、刷新历史与陈旧导入清理；所有变更经 T3 API 完成，原始会话不被修改。运行需 T3 Code、PATH 上的 t3 CLI 及本地后端。注意其定位为安全对账工具而非完整历史迁移器，导入受消息数、时间范围等限制。",
+   "highlights": [
+    "支持原生导入（Codex、Claude Code、Pi）与 ACP 导入（GitHub Copilot、Cursor、Gemini CLI、OpenCode、Kilo 等），可自动检测其他 ACP 代理",
+    "提供只读干跑预览（t3-sync status）、历史刷新与陈旧导入清理，未加 --apply 时不修改线程；清理前重新校验身份与存储配置",
+    "使用临时作用域的 T3 认证并在完成后撤销，以 SQLite 只读模式读取数据库，不上传转录或存储凭据"
+   ],
+   "use_cases": [
+    "在 T3 Code 运行中把多个代理的本地会话导入为 T3 线程并保持刷新",
+    "预览并安全清理 T3 中陈旧、未使用的导入线程",
+    "通过 --project 或 --skip-acp 对指定项目做原生-only 或限定范围的扫描同步"
+   ]
+  },
+  "sha": "c2212cf60e15",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1582516da89b": {
+  "identity": {
+   "one_liner": "基于 Flask 与 FlaskForge 脚手架生成的模块化个人笔记 Web 应用",
+   "review": "该项目是一个笔记管理 Web 应用，由 FlaskForge（类 Django 风格的 CLI 脚手架工具）生成，提供用户注册登录、私有笔记的增删改查、Markdown 渲染、Flask-Admin 管理后台及乌兹别克语界面翻译。数据存储使用 SQLite，通过 Flask-Migrate 管理迁移。README 明确说明项目面向学习、实验与演示用途，部署前需自行审查安全实现。",
+   "highlights": [
+    "支持笔记的创建、查看、编辑与删除，内容采用 Markdown 格式并通过 Pygments 实现语法高亮",
+    "包含基于 Flask-Login 的会话认证、Flask-WTF 表单验证与 CSRF 防护，笔记按用户隔离访问",
+    "提供 Pytest 自动化测试套件、数据库迁移支持及 Docker 构建配置"
+   ],
+   "use_cases": [
+    "学习 FlaskForge 脚手架生成的模块化 Flask 项目结构",
+    "作为 Flask 认证、权限控制与数据库迁移的参考示例",
+    "管理个人私有笔记，支持 Markdown 内容与多语言界面"
+   ]
+  },
+  "sha": "1582516da89b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "281668b04da9": {
+  "identity": {
+   "one_liner": "Rust 编写的本地优先 Linux 服务器管理与轻量 Git PaaS 工具",
+   "review": "RustOps 是运行于 Linux 的服务器管理面板与轻量 Git PaaS，由 rustops-server（无特权 Axum API + 内嵌 Svelte 5 UI）与 rustops-agent（特权守护进程）两个二进制组成，通过 SO_PEERCRED 校验的 Unix socket 和 policy.toml 策略文件通信，数据存于 SQLite WAL。适用于自托管 VPS 运维人员，支持一键安装脚本或从源码构建（需 Rust 2024、Node 22+、pnpm 10+），采用 MIT/Apache-2.0 双许可。",
+   "highlights": [
+    "编译期分离特权边界：server 不依赖 bollard/zbus，agent 不依赖 sqlx/axum，特权操作经 SO_PEERCRED 验证的 Unix socket 执行",
+    "只读发现现有 Docker/Compose/Systemd/Supervisor/Nginx/Python 服务，需操作员显式采纳后管理",
+    "提供 Git push、GitHub Actions、镜像仓库等部署触发器、摘要固定回滚、健康探测、SQLite 历史指标与 Telegram/Discord/Webhook/Email 通知"
+   ],
+   "use_cases": [
+    "在 2 vCPU / 3.7 GiB 内存量级的 VPS 上通过 Git push 部署容器化应用",
+    "对主机上已存在的 Docker、Systemd、Nginx 等服务进行只读盘点后统一纳管",
+    "需要 SQLite 在线备份（VACUUM INTO）、Cron 任务与多通道告警的单机自托管运维场景"
+   ]
+  },
+  "sha": "281668b04da9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4641f97766e": {
+  "identity": {
+   "one_liner": "磁吸于 iPhone 背面的电子墨水屏概念产品的静态官网与交互硬件演示",
+   "review": "该仓库包含 TidBit 电子墨水屏概念产品的官网与交互式硬件演示页，以纯静态站点形式发布于 GitHub Pages，无构建步骤。页面含多段滚动动画、四屏交互导览、24 小时表盘拨盘与通知筛选演示。本地运行只需任意静态服务器；尺寸图由 tools/drawing.py 生成 SVG 后嵌入 index.html。",
+   "highlights": [
+    "静态站点无构建步骤，python3 -m http.server 即可本地运行",
+    "tidbit.html 独立硬件演示，支持 ?screen 与 ?light 参数及键盘快捷键",
+    "所有动效遵循 prefers-reduced-motion: reduce 设置"
+   ],
+   "use_cases": [
+    "在浏览器中预览 TidBit 电子墨水屏的四类屏幕界面",
+    "在不同环境光（日光/台灯/夜间）下查看显示器外观演示",
+    "修改 tools/drawing.py 重新生成页面中的尺寸绘制图"
+   ]
+  },
+  "sha": "a4641f97766e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

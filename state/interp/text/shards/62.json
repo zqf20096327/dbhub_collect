@@ -3910,5 +3910,445 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "45bef1a0bffd": {
+  "identity": {
+   "one_liner": "基于 BlueQL 的内存优先、列式 NoSQL 数据库服务器",
+   "review": "Skytable 是一个 NoSQL 数据库服务器，采用内存优先架构、多线程异步 I/O 和自定义 AOF 存储引擎。数据模型以列式结构为基础，通过 SPACE 和 model 组织数据，使用基于 SQL 的 BlueQL 查询语言且强制参数化。官方维护 Apache-2.0 许可的 Rust 客户端驱动。项目采用 AGPL-3.0 许可，适用于需要存储大规模数据的场景。",
+   "highlights": [
+    "使用多线程异步 I/O 与基于 AOF 的自定义存储引擎，支持延迟持久化事务",
+    "BlueQL 基于 SQL 并强制参数化，用于防注入",
+    "通过 SPACE 与 model 定义数据，支持复杂类型与集合（如 list）"
+   ],
+   "use_cases": [
+    "需要存储大规模数据的应用",
+    "需要低延迟数据读写的场景",
+    "使用 Rust 进行开发并需要类型化客户端驱动的项目"
+   ]
+  },
+  "sha": "45bef1a0bffd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87d310125a2b": {
+  "identity": {
+   "one_liner": "自托管 AI 呼叫中心，Go 单二进制 + FreeSWITCH 接入语音模型",
+   "review": "这是一个开源、自托管、API 优先的呼叫中心：入站呼叫由云端语音模型（OpenAI、Gemini、Grok、Qwen、豆包或 OpenAI Realtime 协议网关）应答，无需 IVR 菜单；转人工经 mod_callcenter 队列且通话不中断，支持外呼营销活动与点击外呼。以单个 Go 二进制运行，伴随 PostgreSQL 与 FreeSWITCH，路由配置存于数据库。面向需要自建语音呼叫系统的团队。",
+   "highlights": [
+    "单 Go 二进制提供 REST API、SSE 事件流与嵌入式 Web 界面，全部功能可经 HTTP API 使用",
+    "通话按阶段划分为 flow，每阶段含指令与工具列表，工具结果触发阶段转换；一次转接呼叫生成一份 CDR、一份转写与一段录音",
+    "外呼活动支持按时区的呼叫窗口、重试策略与并发限制，并逐CallCheck 勿扰名单；录音可写入文件系统或 S3 兼容存储"
+   ],
+   "use_cases": [
+    "接入自有 SIP 中继，让语音模型自动应答入站电话并在需要时转接人工坐席",
+    "面向联系人列表的机器人外呼营销活动，产出结构化线索供坐席回访跟进",
+    "通过 OpenAI Realtime 协议网关对接级联 ASR+LLM+TTS 管道的语音坐席场景"
+   ]
+  },
+  "sha": "87d310125a2b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5704869bbd6e": {
+  "identity": {
+   "one_liner": "pg_net 是通过 SQL 发起异步 HTTP/HTTPS 请求的 PostgreSQL 扩展",
+   "review": "pg_net 是一个 PostgreSQL 扩展，使用户在 SQL 中发起异步非阻塞的 GET/POST(JSON 负载)/DELETE 请求。它基于 libcurl（≥7.83）和后台 worker 实现，通过 unlogged 表管理请求队列与响应，需 PostgreSQL ≥14。请求函数会唤醒 worker 读取队列；响应存于 net._http_response 表供查询。适用于需要在数据库内调用外部 API 的场景。",
+   "highlights": [
+    "提供 net.http_get、net.http_post、net.http_delete 三个异步请求函数",
+    "使用 libcurl 和 PostgreSQL 后台 worker 执行请求，请求经 net.http_request_queue 队列表处理",
+    "提供 batch_size、ttl、max_timeout_ms 等可配置参数，通过 postgresql.conf 或 ALTER SYSTEM 设置"
+   ],
+   "use_cases": [
+    "在 SQL 中调用外部 API",
+    "结合触发器在数据变更（如 insert）时同步数据到外部资源",
+    "配合 PG_CRON 定时调用 serverless 函数"
+   ]
+  },
+  "sha": "5704869bbd6e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "580cefe96564": {
+  "identity": {
+   "one_liner": "为 AI 代理提供长期记忆的 MCP 服务，单个 Rust 二进制本地运行。",
+   "review": "Uteke 是一个为 AI 代理提供长期记忆的开源工具，以单个 Rust 二进制发行，完全离线运行、无需 API key，首次运行下载约 200 MB 嵌入模型。它通过 MCP（stdio 或 HTTP）接入 Claude Code、Cursor、Codex 等客户端，也可经 Uteke Cloud 托管。检索采用本地向量与 SQLite 全文搜索融合排序，不调用 LLM，README 称其 v0.24.0 在 LongMemEval-S 全 500 题上 recall_any@5 为 98.2%、strict recall_all@5 为 87.6%，原始结果随仓库提交可复算。License 为 Apache-2.0。",
+   "highlights": [
+    "单二进制离线运行，支持 Homebrew、Cargo、Docker、脚本等多种安装方式，无 Python 与云账户依赖",
+    "通过 MCP stdio（uteke-mcp）或 Streamable HTTP（uteke-serve）接入，多代理可通过 Rooms 共享记忆并记录作者归属",
+    "检索融合本地向量与 SQLite 全文搜索，提供 --at 时点回溯、关系图、陈旧记忆衰减，存储前屏蔽 API key 等机密"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex 等 MCP 客户端配置跨会话共享的长期记忆",
+    "多个代理或团队成员在同一项目中共写共读一份带作者归属的团队记忆库",
+    "在本地或自有基础设施中自托管代理记忆存储，数据不出本机"
+   ]
+  },
+  "sha": "580cefe96564",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3940ddd60db0": {
+  "identity": {
+   "one_liner": "面向 Windows 10/11 的 DBeaver 24 SQL 数据库客户端参考页",
+   "review": "本仓库是 DBeaver 24 的 Windows 参考文档页，介绍其连接数据库、SQL 编辑、模式浏览和数据迁移功能。读者为数据库管理员和分析师。文档覆盖连接配置、快捷键、数据导出、ER 图生成、跨连接模式比较及非默认驱动的 JDBC 接入方法；连接配置存于工作区 .dbeaver 目录。仓库注明非 DBeaver Corp 官方页面。",
+   "highlights": [
+    "支持通过单一界面连接 PostgreSQL、MySQL、SQL Server 等数据库，并可经 Driver Manager 加载自定义 JDBC 驱动",
+    "提供 SQL 编辑器，包含自动补全、格式化、单语句与整脚本执行",
+    "支持将结果导出为 CSV、JSON 或 SQL，并可在数据传输向导中配置分隔符、编码与空值处理"
+   ],
+   "use_cases": [
+    "数据库管理员需要在一个客户端中管理多个数据库连接并进行模式比较",
+    "分析师需要执行 SQL 查询并将结果导出为 CSV 或 JSON",
+    "开发者需要根据 schema 生成 ER 图以查看实体关系"
+   ]
+  },
+  "sha": "3940ddd60db0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b9e2054c7d4": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的跨平台本地持久记忆 MCP 服务器",
+   "review": "Cortex 为 Claude Code、Codex、Gemini CLI 等本地 MCP 主机提供跨会话持久记忆：默认存储于本地 SQLite（可选 PostgreSQL + pgvector），检索循环不含 LLM，提供 57 个记忆工具、11 个生命周期钩子与每项目 wiki。支持重复写入检测、引用解析检查与基于衰减的整理。README 明示消融实验未证明其机制改善检索效果。",
+   "highlights": [
+    "提供 57 个记忆工具与 11 个生命周期钩子，支持 Claude Code、Codex、Claude Desktop 等多种本地 MCP 主机并共享同一记忆存储",
+    "默认本地 SQLite 存储，可选 PostgreSQL + pgvector，检索循环不调用 LLM，数据默认不出本机",
+    "写入侧实现精确重复检测、引用解析校验与 supersedes_id 原子更正路径，自动捕获需通过新颖性检查"
+   ],
+   "use_cases": [
+    "跨会话保留编码代理的项目决策、修复记录与上下文",
+    "在 Claude Code 与 Codex 之间切换项目时保留同一份项目记忆",
+    "需要本地优先、数据不出本机的代理记忆部署（含 WSL、企业代理等场景）"
+   ]
+  },
+  "sha": "3b9e2054c7d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4130f72ec7fa": {
+  "identity": {
+   "one_liner": "浏览、筛选和下载 LUMIX Lab 社区 LUT 的非官方 Android 工具",
+   "review": "这是一个 Android 应用，用于浏览、筛选和下载 LUMIX Lab 社区 LUT。启动时将目录（213 条）镜像到本地 SQLite，检索、筛选和排序均在本地执行。数据来自 LUMIX Lab 公开接口，不打包或分发 LUT 文件。适用于使用 Panasonic 相机并需要查找社区 LUT 的用户。",
+   "highlights": [
+    "支持标题、创作者、简介三个字段全文检索，结果按命中字段分组显示",
+    "支持题材、格调、国家、排序四组条件组合筛选，分面计数随已选条件实时更新",
+    "将全量 LUT 目录镜像到本地 SQLite（约 250 KB），检索与排序均在本地执行"
+   ],
+   "use_cases": [
+    "需要按题材、格调、国家等条件查找 LUMIX Lab 社区 LUT 的场景",
+    "按真实下载数量查看 LUT 排行并浏览官方样张对比效果",
+    "在下载前使用自己的照片试套 LUT 或进行本地编辑处理"
+   ]
+  },
+  "sha": "4130f72ec7fa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e946d5c2ede6": {
+  "identity": {
+   "one_liner": "基于 k3s 的远程可访问家庭实验室栈，集成 OIDC 认证与数据分析、AI 组件",
+   "review": "buun-stack 以 k3s 集群为基础，通过 Just 任务运行器部署 PostgreSQL、Keycloak 等核心组件，并按模块提供可选项：数据湖仓（Lakekeeper、DuckLake）、分析数据库（ClickHouse、Trino）、向量与图数据库、LLM 推理与可观测工具。安装使用 mise 加 just 命令逐步完成。默认 StorageClass 为 k3s local-path，Longhorn 改为可选模块。",
+   "highlights": [
+    "以 Just 任务运行器提供模块化部署命令，核心含 PostgreSQL（CloudNativePG 高可用 + pgvector）与 Keycloak OIDC 单点登录",
+    "可选模块覆盖数据编排（Dagster、Airflow、Temporal）、湖仓（Lakekeeper、Iceberg、DuckLake）、BI（Superset、Metabase）与 LLM 工具链（Ollama、vLLM、LiteLLM、Langfuse）",
+    "通过 Cloudflare Tunnel 提供外部访问，支持 Vault + External Secrets Operator 的密钥管理与同步"
+   ],
+   "use_cases": [
+    "在家用或边缘硬件上搭建远程可访问的 Kubernetes 开发与数据分析环境",
+    "构建包含数据摄取、转换、查询与编排的本地开源数据栈并迁移到云端",
+    "部署本地 LLM 推理、向量检索与 AI 应用可观测组件"
+   ]
+  },
+  "sha": "e946d5c2ede6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51a0da9c82eb": {
+  "identity": {
+   "one_liner": "《The Internals of PostgreSQL》中文版在线阅读站点，基于 Hugo 构建。",
+   "review": "本仓库托管《PostgreSQL 技术内幕》中文版站点，讲解 PG 进程、查询、并发控制、VACUUM、WAL、备份与复制等子系统。译稿主体由探探 DBA 团队于 2018 年完成，并持续补译原著新增章节（覆盖 PG 10 至 19，第 12 章仍为 Beta）。站点基于 Hugo Extended 0.168.0 与 OINK 主题 v1.9.1 构建，通过 make 命令本地开发、预览和构建；中文译本保留所有权利，整章转载需授权。",
+   "highlights": [
+    "全书覆盖数据库集簇、进程、查询处理、并发控制、VACUUM、缓冲区、WAL、备份、物理流复制与逻辑复制等子系统",
+    "在 2018 年译稿基础上持续补译英文原著新增内容，涉及 PostgreSQL 10 至 19",
+    "提供 make dev/serve/build/check 等命令，支持本地开发、生产构建与链接检查"
+   ],
+   "use_cases": [
+    "在线阅读《The Internals of PostgreSQL》中文译本",
+    "在本地运行 Hugo 站点进行翻译、勘误或参与章节评论讨论",
+    "阅读 PostgreSQL 内部机制讲解时对照英文原著与官方文档"
+   ]
+  },
+  "sha": "51a0da9c82eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7205b6c8e4b4": {
+  "identity": {
+   "one_liner": "本地单用户多语言OJ，支持Java/C/C++自测与评测",
+   "review": "这是一个运行于本机的编程评测系统，面向个人算法练习场景，支持Java、C、C++三种语言。它包含题目管理（题面、执行规则、公开/隐藏用例）、在线编辑自测、提交评测和提交历史查看，基于Spring Boot、MySQL和原生JavaScript构建，提供/v2版REST接口。README明确说明其不做沙箱隔离，仅适合运行可信代码。",
+   "highlights": [
+    "支持Java、C、C++三种语言，提交一次编译、按用例独立工作目录记录结果",
+    "题目管理支持配置执行规则、输出比较方式及公开/隐藏用例",
+    "提供REST接口（/api/v2）并配有Python冒烟测试脚本与进程超时、输出上限测试"
+   ],
+   "use_cases": [
+    "本机进行算法题练习与自测，查看各用例判定与用时",
+    "录入自有题目、用例和执行规则，搭建个人评测环境",
+    "配合冒烟脚本验证三种语言的编译运行与判定流程"
+   ]
+  },
+  "sha": "7205b6c8e4b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33d468c016c4": {
+  "identity": {
+   "one_liner": "基于 Java CLI 与 JDBC 的城市景点检索管理控制台应用",
+   "review": "这是一个运行于终端的 Java 城市景点目录应用，通过 JDBC 查询 MySQL，实现游客统计、登录用户按名称/类别/位置搜索景点、管理员增删改条目等角色分级功能。登录会话在内存中维护最近浏览记录（deque，上限十条，登出清空）。提供 Docker Compose 与 Maven/JDK 21 两种运行方式，附带 React 贡献者门户，定位为教学与新手贡献项目。",
+   "highlights": [
+    "实现基于角色的三级访问：游客查看统计、登录用户搜索与浏览、管理员管理景点条目",
+    "使用 JDBC 连接 MySQL，登录会话内用 deque 维护最多十条最近浏览记录，去重且登出清空",
+    "支持 Docker Compose 一键启动（含持久化卷与种子数据），也支持 JDK 21 + Maven 3.9 构建并运行 JAR，无需数据库即可执行单元测试"
+   ],
+   "use_cases": [
+    "学习 Java 菜单交互如何转化为 JDBC 数据库查询",
+    "通过仓库标注的 good first issue 和配套练习（如实现 forget 方法）参与开源贡献",
+    "用控制台方式检索和管理城市景点信息，如按名称片段查找景点"
+   ]
+  },
+  "sha": "33d468c016c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfc5bb6efcf2": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 18 内部机制的葡语架构决策指南书，含可复现 SQL 实验",
+   "review": "这是一本葡萄牙语开源书籍项目，共 28 章 5 部分，聚焦 PostgreSQL 内部原理（MVCC、WAL、索引、锁）与生产环境架构决策（分区、复制、扩展、成本、ADR/RFC）。面向需要做数据库架构决策的工程师。每章附基于 Docker + PostgreSQL 18 的可复现 SQL 实验，仓库还提供 ADR、RFC、迁移与运维清单模板。以 PDF 和 Release 发布，采用 CC BY-NC-SA 4.0 非商业许可。",
+   "highlights": [
+    "包含 28 章 5 部分，覆盖 PostgreSQL 内部机制、可靠性运维、扩展分发、专用类型扩展与架构决策五类主题",
+    "每章提供可在 Docker + PostgreSQL 18 环境运行的可复现 SQL 实验，并附预期结果",
+    "仓库附带 ADR、RFC、生产 schema 迁移清单和数据库运维清单等实用模板"
+   ],
+   "use_cases": [
+    "为生产环境 PostgreSQL 的可靠性、扩展、VACUUM、连接池等议题建立决策依据",
+    "团队制定架构决策记录（ADR）、技术 RFC 及 schema 迁移流程时参考模板",
+    "通过书中实验室在本地复现 MVCC、锁、WAL、索引等内部行为"
+   ]
+  },
+  "sha": "cfc5bb6efcf2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97e663140e99": {
+  "identity": {
+   "one_liner": "本地运行的巴西 B3 股市投资组合管理程序，基于 Python 与 SQLite",
+   "review": "Carteirada 是一个运行在本地电脑的开源投资组合工具，面向巴西 B3 市场的投资者。它提供持仓管理、股息跟踪、所得税计算（含 DARF）、1986 年以来的 B3 交易数据、24 种投资策略比对及实时行情与提醒。数据存于本地 SQLite，通过 Python 脚本启动浏览器界面，无需 pip 安装或注册账号；README 明确声明其不构成投资建议。",
+   "highlights": [
+    "整合持仓、股息、税务（按 B3 交割单导入）、市场数据、24 种策略比对与实时行情于单一本地程序",
+    "支持 B3 交割单/资金流水表格导入建仓，含拆股、配股等公司行为处理与防重复导入",
+    "数据存储于本地 data/ 目录的 SQLite 数据库，运行仅需 Python 3.10+，无需 pip 或账号注册"
+   ],
+   "use_cases": [
+    "跟踪 B3 股票、FII、ETF 等持仓的资产配置、已收/应收股息与投资组合表现",
+    "生成个人所得税申报所需的交易数据与申报参考（含 DARF、Bens e Direitos 代码）",
+    "将自有持仓与 All Weather、Dividend Growth 等既定投资组合方法逐条规则比对，或查看实时盘口与设置提醒"
+   ]
+  },
+  "sha": "97e663140e99",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23b9bdda4614": {
+  "identity": {
+   "one_liner": "以 Rust 编写的 Linux 守护进程，按 Markov 模型将应用预取到内存。",
+   "review": "preload-rs 是运行于 Linux 的守护进程，监控用户运行的应用，基于 Markov 概率模型预测近期可能启动的应用，并将其二进制文件与共享库从硬盘预取到内存。它面向运行 HDD 的 Linux 系统；设计上仅在系统资源充足时执行预取。代码分为 cachestat、cli、config、orchestrator 四个 crate，是 preload 论文逻辑的重新实现而非重写。",
+   "highlights": [
+    "以守护进程形式监控用户应用启动数据，预测近期可能运行的应用并预取其二进制与依赖库",
+    "基于 Markov 模型建立系统中应用之间的相关性，用于推断应用启动概率",
+    "包含 cachestat(2) 系统调用的安全封装，用于测量各应用在内存中的占比"
+   ],
+   "use_cases": [
+    "运行 HDD 的 Linux 系统上需要缩短应用启动时间的场景",
+    "需要按 TOML 示例配置文件自定义预加载行为的环境",
+    "希望以 GitHub Releases 获取 Linux 二进制进行部署的用户"
+   ]
+  },
+  "sha": "23b9bdda4614",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58a08055fa4c": {
+  "identity": {
+   "one_liner": "本地优先的个人活动分析工具，记录窗口活动并由本地代理结合语言模型生成摘要",
+   "review": "SelfAnalyst 是一款本地优先的个人活动分析工具，采集前台应用、窗口标题与活动时间，配合已连接的语言模型生成时段摘要并支持对话追问。桌面版目前仅提供 Windows 10/11 安装包，内置 Java 运行时；数据存储于 %LOCALAPPDATA%，标题字段经掩码处理，不存储正文、截图或音频。适合想在本地回顾每日工作安排的用户。",
+   "highlights": [
+    "记录前台应用、窗口标题与活动时间，本地存储，仅存储白名单标题字段，不保存正文、截图、OCR 或音频",
+    "支持连接语言模型生成小时/半天/日摘要，提供失败摘要的聊天修复流程，并支持图片输入与生成文件下载",
+    "隐私控制包含按应用的“不采集”与“对模型隐藏”两种模式，发送前掩码 IPv4、会议号等信息，并支持 MCP 服务器连接与本地 Langfuse 追踪"
+   ],
+   "use_cases": [
+    "每日工作回顾：在仪表盘时间线上查看当日与历史活动，生成日/半天摘要",
+    "整理工作知识：跨天、跨应用关联活动到稳定的项目与主题，形成个人知识库",
+    "对话式查询：向已连接模型询问“今天主要做了什么”，支持追问与文档生成"
+   ]
+  },
+  "sha": "58a08055fa4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee01f296bab4": {
+  "identity": {
+   "one_liner": "基于访客行为的短链接服务，按参与度自适应路由跳转",
+   "review": "基于 Flask 与 SQLite（WAL 模式）构建的短链接服务，将短链作为行为感知的路由端点：按访问窗口和点击阈值将访客分为三级，分别跳转至 Primary、Returning 或 CTA URL。支持密码保护链接、会员制过期、地理与设备分析及 CSV/Excel 导出。面向需要按访客参与度分流的内容创作者，运行于 Python 3.9+，配置经 .env 文件管理。",
+   "highlights": [
+    "按访问窗口与点击阈值分类访客（Curious/Interested/Highly engaged），并路由到 Primary、Returning 或 CTA URL",
+    "记录设备、浏览器、OS、ISP、referrer 与小时/日趋势，支持 CSV 和 Excel 导出",
+    "提供每 IP 与每链接的速率限制、突发检测、可配置安全档位，以及密码保护链接和 Open Graph 预览"
+   ],
+   "use_cases": [
+    "需要按访客参与度将流量分流到不同目标页的营销短链",
+    "对链接设置密码保护、会员过期策略与社交分享预览（OG 卡片）",
+    "在单机环境（Flask + SQLite）自托管的链接统计与反滥用场景"
+   ]
+  },
+  "sha": "ee01f296bab4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "328878137ca8": {
+  "identity": {
+   "one_liner": "基于 Go 与 Wails v2 的 Windscribe VPN 节点测速、抗审查诊断与审计桌面工具",
+   "review": "该桌面应用通过调度 Windscribe 官方 CLI，对多协议多端口的服务器节点进行系统性测试，采集 Ping、抖动、上下行速率等遥测数据，并生成红黄绿分级的 Excel 审计报表；内置 SQLite 存储与暂停续测功能。面向 Windows、macOS 与 Linux 用户，需单独安装并登录 Windscribe 客户端/CLI，应用本身不实现 VPN。安装支持 Release 手动下载并校验 SHA-256，构建未签名。",
+   "highlights": [
+    "支持 WireGuard、OpenVPN UDP/TCP、Stealth、WStunnel、IKEv2 协议与多端口矩阵扫描，可从官方 API 同步节点列表并回退到本地快照",
+    "可在 macOS 上读取并向 Windscribe 引擎注入 Amnezia 预设、自定义 SNI 域、服务器路由与 TLS 填充参数",
+    "测试结果写入嵌入式 SQLite 数据库，完成后自动生成按阈值分色（绿/黄/红）的 .xlsx 审计报表"
+   ],
+   "use_cases": [
+    "在限制性网络或 DPI 环境中批量测试 Windscribe 各协议/端口组合的连通性与吞吐",
+    "按运营商维度归档节点测试记录，导出 Excel 审计文件",
+    "向 Windscribe 客户端注入 Amnezia/SNI 等引擎参数并通过客户端日志验证注入结果"
+   ]
+  },
+  "sha": "328878137ca8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c888621b51c4": {
+  "identity": {
+   "one_liner": "本地优先的开源桌面 AI 客户端，支持自备 API 密钥并托管 MCP 连接器。",
+   "review": "Conduit 是基于 Tauri 2、Rust 核心和 React 界面的开源桌面应用，用于与大语言模型交互。用户可为 Claude、GPT、Gemini、Ollama 等 47 个提供商自备密钥，也可运行本地模型。聊天、文档与生成内容存于本地 SQLite 数据库（可选静态加密），无账号、后端与遥测，采用 AGPL v3 许可证。",
+   "highlights": [
+    "支持 47 个模型提供商的自备密钥接入，并兼容 Ollama、LM Studio 等本地模型",
+    "数据（聊天、文档、应用、幻灯片）存储在本地 SQLite 数据库，支持静态加密，无后端与遥测",
+    "支持 MCP 连接器接入外部工具，工具调用与站点访问会先向用户请求授权"
+   ],
+   "use_cases": [
+    "在本地环境中与多个云端或本地大模型对话，生成可保留的个人应用、幻灯片、电子表格、动画等产出",
+    "通过 MCP 连接自有工具，让代理在电脑与浏览器中执行任务并按计划运行工作流",
+    "基于自有文档生成带引用出处的回答，或运行定时汇报与研究任务"
+   ]
+  },
+  "sha": "c888621b51c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb9344b4f3a3": {
+  "identity": {
+   "one_liner": "自托管室内骑行应用：浏览器内规划、编辑并骑行训练课",
+   "review": "openHammy 是 Hammy 的自托管版本，面向单个家庭的多名骑手（最多八个档案，一个登录）。通过 Docker Compose 在家中常开的电脑上运行，数据存于单一 SQLite 文件夹；支持 ERG 模式骑行、周/月计划视图、FIT 导入导出、Strava 上传及 MCP 接入自有 AI 工具。当前为预发布阶段，需从源码构建镜像，骑行功能仅在 Mac Chrome 上验证过，骑行业务依赖 Web Bluetooth（不含 Firefox/Safari）。",
+   "highlights": [
+    "提供训练课库与编辑器、周/月计划、带功率曲线的骑行历史及周训练负荷（TSS）视图",
+    "支持智能骑行台的 ERG 模式与经 Web Bluetooth 的心率和踏频读取，最多八个骑手档案",
+    "数据集中于容器 /data 单一文件夹（SQLite、可选夜间备份），支持一键 zip 下载与 FIT 导出，可通过 Tailscale 或自备 HTTPS 从手机访问"
+   ],
+   "use_cases": [
+    "家庭自托管场景：多骑手共用一套室内骑行训练与记录系统，无需外部账号",
+    "在电脑或安卓手机浏览器中以 ERG 模式跟随训练课骑行",
+    "将骑行记录上传自建 Strava 应用，或通过 MCP 让 Claude Code 等工具读取骑行数据、添加训练课"
+   ]
+  },
+  "sha": "eb9344b4f3a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7dbbfdbd498": {
+  "identity": {
+   "one_liner": "Python 数据库/ORM 与 LLM 之间的可逆数据脱敏中间件",
+   "review": "dbcloak 位于数据库（Django ORM、SQLAlchemy、DB-API）或 dict/Pydantic 数据与 LLM SDK 之间，按 Policy 将敏感列替换为会话级可逆令牌，返回时还原。基于 schema 而非 NER 识别敏感数据，通过 EncryptedVault 保存映射，支持 check_sql 在执行前拦截 SQL 外泄类查询。适用于需向 LLM 发送数据库数据且要控制 PII 流出的 Python 应用。需正确配置策略并在各边界使用，README 明确不构成法律匿名化或合规声明。",
+   "highlights": [
+    "按 Policy 驱动提取：Django QuerySet 上被排除的列不会出现在 SELECT 中，令牌跨表共享命名空间以保持连接完整性",
+    "提供 unmask()/unmask_stream()/aunmask_stream() 流式还原，以及 guard_tool_args()/guard_tool_result()/check_sql() 等工具与 SQL 防护接口",
+    "零核心依赖的纯 Python 包（>=3.10），提供 django/sqlalchemy/pydantic/crypto/redis/sql 等可选 extras"
+   ],
+   "use_cases": [
+    "LLM 应用需读取数据库记录但需控制 PII 进入 prompt、日志或聊天历史的场景",
+    "Text-to-SQL/MCP 数据库 Agent 中需在执行前检查 SQL 并约束工具参数发送目标的场景",
+    "在 pytest/CI 中用 policy.validate 对新增未分类列做 fail-closed 校验"
+   ]
+  },
+  "sha": "b7dbbfdbd498",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

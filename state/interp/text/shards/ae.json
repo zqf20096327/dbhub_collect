@@ -3480,5 +3480,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d8dc2599c616": {
+  "identity": {
+   "one_liner": "可自托管的 AI 原生开源 CRM，含 MCP 服务器供 AI 代理访问数据",
+   "review": "NextCRM 是一个 MIT 许可、基于 Next.js 与 PostgreSQL 的自托管 CRM。除销售管道外还包含项目看板、开票、文档、邮件客户端、营销活动与报表。内置 MCP 服务器使 Claude、Cursor 等 AI 代理通过个人 API 令牌以相同权限读写 CRM 记录；AI 补全功能通过 E2B 沙箱中的代理用浏览器调研公司并填充缺失字段。支持 `docker compose up` 一条命令启动应用、PostgreSQL（含 pgvector）、MinIO 和 Inngest。",
+   "highlights": [
+    "内置 MCP 服务器（Streamable HTTP 传输），AI 代理可通过以 nxtc__ 开头的个人 API 令牌读写各 CRM 模块的数据，权限与团队成员一致",
+    "提供 AI 信息补全：E2B 沙箱中的代理在真实浏览器中调研公司、填写缺失字段并查找联系人",
+    "包含发票（支持贷记单、形式发票、多币种、PDF 导出）、项目看板、IMAP/SMTP 邮箱接入、pgvector 语义搜索、审计日志（含已删记录恢复）、插件 SDK 及多语言（含阿拉伯语 RTL）界面"
+   ],
+   "use_cases": [
+    "团队需要将 CRM 数据保留在自己控制的 PostgreSQL 数据库中自托管运行",
+    "让 Claude、Cursor 等客户端中的 AI 代理在权限受控的前提下读取和更新 CRM 记录",
+    "在同一系统中管理销售管道、项目任务与开票，免去单独的计费工具接入"
+   ]
+  },
+  "sha": "d8dc2599c616",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81d8c381efe1": {
+  "identity": {
+   "one_liner": "基于 SQLite WAL 或 PostgreSQL 的 Bun 任务队列与工作流引擎",
+   "review": "bunqueue 是一个 MIT 许可的任务队列与工作流引擎，用于后台任务、AI 应用和 GPU 工作负载。服务端与嵌入式运行时需 Bun ≥1.4.0，生产者和 worker 可来自 Node.js、Deno、Python、Go、Rust 等运行时；默认存储为单个 SQLite WAL 文件，可通过 docker compose 以 PostgreSQL 17-19 运行多 broker 主备部署。提供重试、cron、DLQ、SSE 流式输出、MCP 工具及 BullMQ 兼容 API。",
+   "highlights": [
+    "支持 SQLite WAL 单文件持久化与 PostgreSQL 17-19 多 broker 高可用部署（SKIP LOCKED 认领、围栏租约、自动故障转移）",
+    "提供重试与抖动退避、优先级、cron、FIFO 分组、原子父子流程、DLQ、S3 备份与持久化工作流",
+    "内置 79 个 MCP 工具（stdio 或 Streamable HTTP），并提供 Node.js、Python、Go、Rust 四种官方 SDK，共用 MessagePack TCP v3 协议"
+   ],
+   "use_cases": [
+    "Bun/Node.js 应用中的后台任务处理（嵌入式或独立服务模式）",
+    "需要 LLM token 预算限流、GPU worker 路由与流式输出的 AI 应用",
+    "需要多 broker 高可用或持久化 saga 工作流的队列场景"
+   ]
+  },
+  "sha": "81d8c381efe1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d430c96c4362": {
+  "identity": {
+   "one_liner": "Rust 编写的单文件嵌入式图数据库，以 Datalog 查询并支持双时态历史",
+   "review": "Minigraf 是用 Rust 编写的嵌入式图数据库，将图数据及其历史存入单个 .graph 文件，通过 Datalog 查询，支持按有效时间与事务时间过滤的双时态模型。提供递归规则、窗口函数、预编译语句等查询能力。适用于 AI 代理事实记录与移动端离线存储，提供 Python、浏览器 WASM、Kotlin/Swift 等多语言绑定；当前 3.0.0 为 alpha 预发布版本。",
+   "highlights": [
+    "以 Datalog 查询图数据，支持递归规则、窗口函数、:limit/:order-by/:offset 分页与 $slot 预编译参数",
+    "双时态模型：可按有效时间（valid time）和事务时间（transaction time）分别过滤事实",
+    "零配置单文件存储（Minigraf::open(\"data.graph\")），支持浏览器 OPFS/IndexedDB，v8 格式含覆盖索引与崩溃原子检查点"
+   ],
+   "use_cases": [
+    "为 AI 代理记录决策所依据的事实，事后按事务时间审计当时记录、按有效时间查询修正后事实",
+    "移动端离线优先存储，通过 Kotlin/Swift 绑定做可追溯修正而不丢失原始记录",
+    "在浏览器或 WASI 环境中嵌入运行图查询，并用时间旅行可视化工具查看图历史"
+   ]
+  },
+  "sha": "d430c96c4362",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc7b9f61634b": {
+  "identity": {
+   "one_liner": "基于 sqlite-utils 的轻量封装，为 SQLite 交互式使用提供自动补全与语法简化",
+   "review": "fastlite 在 sqlite-utils 库之上提供一层交互式使用辅助，面向 Jupyter、IPython 等动态环境用户。它通过 t/c/v 属性以属性访问方式列出表、列、视图并支持自动补全，表对象可字符串化嵌入 f-string SQL；能动态生成 dataclass，支持按主键索引、xtra 字段过滤、dict/dataclass/类三种形式的 insert/update/delete，并支持多字段主键与 upsert。动态生成的 dataclass 在 vscode 等编辑器中无自动补全，需用 create_mod 导出模块。",
+   "highlights": [
+    "提供 db.t、.c、.v 属性及 Jupyter/IPython 自动补全，表和列可字符串化后直接嵌入 SQL 语句",
+    "可从表结构动态生成 dataclass，或用 create_mod 导出为模块供编辑器导入；支持从 Python 类创建表",
+    "insert/update/insert/upsert/delete 接受字典、dataclass 或普通类，支持按主键索引、limit 查询、xtra 字段过滤和多字段主键"
+   ],
+   "use_cases": [
+    "在 Jupyter 等交互环境中浏览和查询 SQLite 数据库",
+    "以 dataclass 或字典方式对 SQLite 表执行增删改查，包括 upsert 和多字段主键操作",
+    "按关键字参数动态建表并生成对应的数据类定义"
+   ]
+  },
+  "sha": "fc7b9f61634b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "929fd31fd32d": {
+  "identity": {
+   "one_liner": "面向 Windows 10/11 的 SQL Server Enterprise 功能指南与安装说明文档",
+   "review": "该仓库提供 Microsoft SQL Server Enterprise 的安装与使用说明，面向需要数据库管理资料的开发者与运维人员。README 列出系统要求（64 位 Windows 10/11）、故障排查条目与法律条款（软件按“现状”提供、不附带担保），并包含 TRON 加密货币捐赠地址；其余工作流细节指向外部指南文档。",
+   "highlights": [
+    "README 说明 Always On 可用性组可自动故障转移数据库并提供可读的次要副本",
+    "文档列出 In-Memory OLTP、列存储索引、库内 R/Python 执行、行级安全与动态数据掩码等功能条目",
+    "提供 Windows 下的故障排查条目（扩展加载挂起、启动即退出、后台进程残留、0x80070020 错误）"
+   ],
+   "use_cases": [
+    "查询 SQL Server Enterprise 的功能清单与安装前提",
+    "按故障排查条目处理 Windows 桌面应用启动异常",
+    "需要行级安全、数据掩码或库内 R/Python 执行说明的数据库使用者"
+   ]
+  },
+  "sha": "929fd31fd32d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3fb9425f549": {
+  "identity": {
+   "one_liner": "基于 ZFS 克隆的 MySQL/PostgreSQL 数据库分支工具，秒级创建写时复制分支",
+   "review": "db-branch 在自托管服务器上为 MySQL 和 PostgreSQL 创建数据库分支：基础库是 ZFS 数据集，分支为其快照的 ZFS 克隆，创建时不复制数据。提供 CLI、REST API、Web 控制台和内置 MCP 服务器四种接口，多节点可组成 Raft 集群并可选 ProxySQL 路由。适用于 AI agent 沙箱、CI/PR 独立数据库、版本升级演练。设计定位为可丢弃沙箱，不支持跨分支合并或 rebase。",
+   "highlights": [
+    "基于 ZFS 克隆实现写时复制分支，官方测试集群中 PostgreSQL 分支约 0.5 秒、MySQL 约 3–3.5 秒就绪，创建时复制 0 字节",
+    "支持分支重置、--ttl 自动过期、checkpoint 保存与恢复、fork，以及单分支内历史行的逻辑三方合并",
+    "内置 MCP 服务器供 LLM agent 创建分支、执行查询或迁移后删除分支；支持按分支升级数据库引擎版本，失败自动回滚"
+   ],
+   "use_cases": [
+    "AI agent 沙箱：让 agent 在隔离分支上运行有风险的查询或迁移，不触及生产数据",
+    "每个 pull request 或 CI 运行获得独立的数据库副本，用 --ttl 自动清理",
+    "大版本升级演练：在单个分支上用 --check-only 预检升级影响后再对基础库操作"
+   ]
+  },
+  "sha": "b3fb9425f549",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "960c551cb7ca": {
+  "identity": {
+   "one_liner": "自托管、OpenAI 兼容的多供应商 AI 网关，单一 Rust 二进制运行。",
+   "review": "Hermes Router 以一个 OpenAI 兼容端点代理多家 AI 供应商，内置钱包计费、按用户 API 密钥、路由策略与嵌入式 Vue 3 Web 控制台，使用 Rust + 内置 SQLite 实现为单二进制，支持 Linux/Windows/macOS/Android 及 Magisk 模块。适合需要统一入口和计量的自托管运营者。许可证为 AGPL-3.0-only。",
+   "highlights": [
+    "提供 5 个第一方驱动（anthropic、custom、deepseek、gemini、openai），public 的 hermes-driver 包额外包含 17 个供应商驱动；支持 4 种入口协议适配器（OpenAI Chat Completions、OpenAI Responses、Anthropic Messages、Gemini）",
+    "支持 priority_weight、weighted_round_robin、failover、random、least_inflight、least_cost 六种路由策略，凭据健康状态（active/cooling/open/retired）跨重启保留并按 TTL 自动恢复",
+    "所有推理调用经单一 invoker 检查钱包余额、路由、计量并记录；提供 /metrics、结构化日志、JWT 无状态认证与离线 schema 迁移命令"
+   ],
+   "use_cases": [
+    "为多个 AI 供应商（Anthropic、Gemini、OpenAI 等）提供统一的 OpenAI 兼容接入端点",
+    "自托管场景下的按用户密钥发放、钱包充值与用量/账单分析",
+    "在 Linux、Windows、macOS 或 Android（含 Magisk 模块）上以单二进制或 Docker 部署网关服务"
+   ]
+  },
+  "sha": "960c551cb7ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b388f5213014": {
+  "identity": {
+   "one_liner": "企业 AI 资产与数字员工治理控制台，含台账、审批、审计与成本归集。",
+   "review": "元冰可 AIOS 是一个可自主部署的企业 AI 运行与治理平台，用于管理 MCP 服务、Skill、模型渠道、AI 应用、NAS 和数字员工等资产，提供生命周期状态机、94 个权限点、部门×Agent×Skill 成本归集与审计日志。技术上基于 dsh/cordis 插件体系，运行需 Node.js ≥ 22.6 与内置 node:sqlite，零运行时外部依赖，不发布到 npm；存储面向单进程运行，需自行规划备份。提供 Docker Compose 演示、dsh 插件接入和源码启动三种安装方式。",
+   "highlights": [
+    "登记并治理 MCP 服务、Skill、模型渠道、AI 应用、NAS、数字员工六类资产，含生命周期状态机与权限矩阵",
+    "提供审批中心、幂等计量的用量记录与部门×Agent×Skill 成本归集、审计日志",
+    "实例为 cordis 插件树，包含 25 个插件清单与 9 份领域运维 Skill，插件可单独启停并经事件总线协作"
+   ],
+   "use_cases": [
+    "企业需要对自有 MCP 服务、Skill、模型渠道等 AI 资产建立台账、审批与生命周期管理",
+    "需要按部门、Agent、Skill 归集模型调用用量与成本，并保留审计记录",
+    "已有 dsh 环境，需将控制台与 API 以 web profile 插件形式挂载（兼容 >=0.1.0-rc.7 <0.3.0）"
+   ]
+  },
+  "sha": "b388f5213014",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f7ca20989b3": {
+  "identity": {
+   "one_liner": "自托管工作区：Go 单二进制加 SQLite 文件，提供文档、数据库与实时协作编辑。",
+   "review": "form.md 是一个面向人和 agent 的工作区软件，提供块编辑器、多种数据库视图和实时协作，全部数据存于一个 SQLite 文件。页面以 CRDT 存储，服务器可直接合并 API 编辑；内置 MCP 服务器、REST API 和命令行供 agent 访问。桌面版、浏览器访问与 Android（API 34+）均可用，数据支持 XTS-AES-256 静态加密。",
+   "highlights": [
+    "单个 Go 静态二进制内嵌 Web 客户端，数据存于一个 SQLite 文件，无需独立数据库服务器",
+    "每个页面为 CRDT，服务器自行合并编辑；同一查询引擎支持表格、看板、列表、画廊、日历、时间线、表单、图表、热力图等视图",
+    "内置带 OAuth 的 MCP 服务器、REST API 与命令行；凭证分读写/只读并可限定工作区，只读凭证被拒绝更改操作"
+   ],
+   "use_cases": [
+    "自托管个人或团队知识库，无需外部账号",
+    "让 Claude Code、Cursor 等 MCP 兼容 agent 通过凭证访问和操作工作区页面与数据库",
+    "将页面公开发布为站点，或通过离线浏览器演示（demo/ 目录）在无服务器环境试用编辑器与数据库视图"
+   ]
+  },
+  "sha": "7f7ca20989b3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d03d77076d5": {
+  "identity": {
+   "one_liner": "面向前台服务的排队管理系统，基于 Next.js 与 Prisma 实现",
+   "review": "AntreanX 是一个前台排队管理系统，客户通过公开表单领取队列号，管理员在仪表板跟踪投诉从等待、处理到完成的状态流转，支持打印队列票和导出 CSV。技术栈为 Next.js、TypeScript、Prisma 与 SQLite，管理员认证使用 NextAuth 凭据提供者。该项目最初为 Telkom IndiHome/IndiBiz 投诉受理流程设计，也可用于其他到店服务台。运行需配置 NEXTAUTH_SECRET 与 NEXTAUTH_URL 环境变量，采用 MIT 许可证。",
+   "highlights": [
+    "自动生成队列号（如 A001），客户通过公开投诉表单提交类别、设备类型（Modem、AP、STB）和 No. Internet",
+    "管理仪表板提供实时投诉列表、状态流转（Menunggu→Diproses→Selesai）、总量/等待/处理中/已完成指标、分页及已完成列表",
+    "支持打印队列票、使用 FileSaver.js 将投诉记录导出为 CSV，提交后显示包含队列详情的确认弹窗"
+   ],
+   "use_cases": [
+    "Telkom IndiHome/IndiBiz 服务中心的投诉受理与排队管理",
+    "需要叫号、状态跟踪和记录导出的到店式服务前台",
+    "需凭据认证的管理端队列运营场景（本地 SQLite 存储）"
+   ]
+  },
+  "sha": "8d03d77076d5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9966d4593df4": {
+  "identity": {
+   "one_liner": "ESP32 蜂箱数据采集中枢，通过 FastAPI/PostgreSQL 后端汇聚多传感器数据",
+   "review": "HiveHub（原 HiveScale）是一个基于 ESP32-C6 的开源蜂箱数据采集器，可从最多 18 个蜂箱读取重量、温湿度、声音、振动和蜂群进出流量等数据，通过自托管 FastAPI + PostgreSQL 后端存储与展示。固件按需编译传感器支持，提供 OTA 升级、SD 卡缓存、MQTT 桥接与 KiCad PCB 设计。适用于自建蜂群监测系统的养蜂人与硬件 DIY 者。",
+   "highlights": [
+    "支持有线称重传感器（HX711/NAU7802，经 TCA9548A 多路复用可扩展至 16 路）及 BLE 无线传感器（RuuviTag、HiveInside 等）",
+    "提供 FastAPI/PostgreSQL 后端、内置 Web 仪表盘、MQTT/Home Assistant 桥接与 Docker Compose 部署",
+    "固件支持 OTA 更新、SD 卡本地缓存备份、RTC 离线计时和太阳能/锂电池供电模式"
+   ],
+   "use_cases": [
+    "多蜂箱远程监测：采集重量、温湿度、声音、振动等数据用于蜂群状态观察",
+    "自托管数据平台搭建：通过 Docker 部署 FastAPI 后端与仪表盘，或经 MQTT 接入 Home Assistant 等家庭自动化系统",
+    "离网蜂场部署：使用太阳能/锂电池供电与 SD 卡缓存备份进行数据记录"
+   ]
+  },
+  "sha": "9966d4593df4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93ab5c482d98": {
+  "identity": {
+   "one_liner": "基于 Python/Tkinter/SQLite3 WAL 的 UMKM 离线库存与出入库管理桌面应用",
+   "review": "Stokku Desktop 是面向 UMKM（小型企业）的库存与出入库记录桌面应用，完全离线运行，数据以 SQLite3（WAL 模式）本地持久化。内置 Owner 与 Karyawan 两种角色访问控制，PIN 采用 PBKDF2-HMAC-SHA256（20 万次迭代）散列。支持 CSV 批量导入与 UTF-8 BOM 导出，报表依赖 Pandas（可选）。提供 Windows/macOS/Linux 可执行文件，需 Python 3.10+ 从源码运行。",
+   "highlights": [
+    "角色访问控制（Owner/Karyawan）与 PBKDF2 PIN 认证，连续 5 次错误后锁定 30 秒",
+    "实时拦截超出库存的出库交易，并标记低于最低限量的产品",
+    "支持多产品一次性出入库（all-or-nothing）、CSV 模板下载与批量导入校验"
+   ],
+   "use_cases": [
+    "无稳定网络环境的小型仓库/店铺记录库存与出入库流水",
+    "Owner 与员工分权管理：员工仅查看库存与记录出入库",
+    "通过 CSV 批量导入期初库存或批量出库，并导出报表数据"
+   ]
+  },
+  "sha": "93ab5c482d98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20bae49a52d1": {
+  "identity": {
+   "one_liner": "面向 LLM 应用的开源可观测性平台，采集追踪并脱敏、控预算",
+   "review": "Pulse 是一个用于 LLM 应用的开源可观测性平台，应用通过两行 Python 或 TypeScript SDK 发送 span，在进程内先掩码邮箱、电话、卡号等个人数据。平台记录每次模型调用与 agent 步骤的输入输出、成本、延迟和失败位置，提供 Heartbeat、Budget Guard、Replay、告警、Evals 等功能。技术栈包含 ASP.NET Core、Next.js、PostgreSQL、Redis，支持 OpenTelemetry，许可证为 MIT。",
+   "highlights": [
+    "SDK 在数据离开进程前将邮箱、电话、IBAN、API 密钥等替换为占位符，仅向服务端发送掩码计数",
+    "Budget Guard 支持日/月预算，超支时可警告、切换到配对的更便宜模型或抛出 BudgetExceeded，Pulse 不可用时 SDK 照常执行调用",
+    "审计日志以 SHA-256 哈希链记录成员、项目、密钥变更与每次 Replay，数据库拒绝编辑或删除条目"
+   ],
+   "use_cases": [
+    "需要查看 LLM 应用每次模型调用的成本、延迟、失败位置与完整追踪瀑布的团队",
+    "需要在追踪数据离开应用前对个人敏感信息脱敏的合规场景",
+    "需要为 LLM 调用设置日/月预算并在超支时自动降级或阻断调用的生产环境"
+   ]
+  },
+  "sha": "20bae49a52d1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df35eece78e0": {
+  "identity": {
+   "one_liner": "浏览器端订单风险预检工具，含MCP安全代理与SHA-256审计链",
+   "review": "TradeGate 提供三项能力：纯浏览器端持仓 CSV 订单预检、带 OIDC 与四眼审批的团队工作区、以及一行命令包装任意 MCP 券商服务器的策略代理。内置适配器仅限模拟盘，拒绝真实端点；审批仅为纸质记录，不下发真实订单。支持 PostgreSQL 16 与可选邮件告警，面向需要在交易提交前执行风控检查的开发团队。",
+   "highlights": [
+    "支持通过 policy.yaml 声明式策略、人工审批门、闩锁式 kill switch 和 SHA-256 审计日志包装任意上游 MCP 服务器，不存储券商凭据",
+    "预检在浏览器本地运行，持仓 CSV 与订单输入不持久化到 Web Storage 或 cookies，支持 Trading Desk 与 Zerodha Kite 两种表头格式",
+    "提供 tradegate doctor --verify 本地验证流程，覆盖模拟下单、重复重试拦截、超大订单拦截和审计链完整性四项检查"
+   ],
+   "use_cases": [
+    "在浏览器中检查持仓 CSV 的现金影响、集中度与自定义风险上限（如单持仓 35% 上限加现金保留）",
+    "将券商 MCP 服务器包装为带策略检查与人工审批的本地代理，用于模拟盘验证",
+    "需要提交方与审批人分离的四眼记录及 SHA-256 审计追踪的团队交易评审场景"
+   ]
+  },
+  "sha": "df35eece78e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f9f8e0d0c54": {
+  "identity": {
+   "one_liner": "基于 PHP 8.3 与 Slim 4 的极简短链接生成 API，数据存于 SQLite",
+   "review": "slim-shortener 是一个短链接服务 API，用 PHP 8.3 和 Slim 4 框架编写，数据存 SQLite。它提供三个接口：POST /links 创建短码、GET /{code} 302 跳转并计数、GET /links/{code} 查询命中数。仅接受 2048 字符以内的 http/https 绝对地址，短码为 7 位随机 base62，冲突时最多重试 5 次。部署通过 Docker，配置用 BASE_URL 和 DB_PATH 环境变量。",
+   "highlights": [
+    "提供创建短链、302 跳转计数、查询命中数三个 REST 端点，相同 URL 返回相同短码",
+    "短码为 7 位随机 base62 字符，冲突时自动重试最多 5 次；HEAD 请求跳转但不计数",
+    "支持 Docker 部署与数据卷持久化，通过 BASE_URL、DB_PATH 环境变量配置"
+   ],
+   "use_cases": [
+    "需要自托管短链接服务的个人或团队",
+    "作为 REST API 集成到现有 PHP/Docker 环境中",
+    "需要记录短链点击次数的基础跳转场景"
+   ]
+  },
+  "sha": "4f9f8e0d0c54",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

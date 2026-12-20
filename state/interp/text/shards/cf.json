@@ -3941,5 +3941,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b1a382778e03": {
+  "identity": {
+   "one_liner": "单 PHP 文件的数据库管理工具，支持多种数据库",
+   "review": "Adminer 是用 PHP 编写的数据库管理工具，整个程序打包为单个文件，可直接部署到目标服务器。支持 MySQL、PostgreSQL、Oracle 等数据库，并通过插件扩展其他数据源。另有面向最终用户做数据操作的 Adminer Editor 版本。运行要求 PHP 5.4+（编译版）。",
+   "highlights": [
+    "支持 MySQL、MariaDB、PostgreSQL、CockroachDB、SQLite、MS SQL、Oracle",
+    "通过插件支持 Elasticsearch、MongoDB、Redis、ClickHouse 等数据源",
+    "提供 compile.php 将项目编译为单文件版本以便部署"
+   ],
+   "use_cases": [
+    "需要在目标服务器上部署单文件数据库管理工具的场景",
+    "使用 Adminer Editor 为最终用户提供数据操作界面",
+    "通过官方或社区插件接入 Redis、MongoDB 等额外数据源"
+   ]
+  },
+  "sha": "b1a382778e03",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "404ec9977ca6": {
+  "identity": {
+   "one_liner": "Rust 多线程后台任务与消息处理库，任务处理函数即 async 函数",
+   "review": "apalis 是一个面向 Rust 的多线程后台任务和消息处理库，供需要在应用中执行异步、定时或分布式任务的开发者使用。任务处理函数为 async 函数且无需宏，内置重试、限流、超时、幂等等机制，支持 Redis、PostgreSQL、SQLite、MySQL 及内存存储，并提供工作流（顺序、DAG、条件）与可选的 Web 管理界面。使用时在 Cargo.toml 中添加 apalis 及对应后端 crate（如 apalis-redis）即可，采用 MIT 许可证。",
+   "highlights": [
+    "任务处理函数为 async 函数，API 无需宏，支持 tokio、async-std 等异步运行时",
+    "内置重试、限流、超时、幂等、任务租约等执行机制，支持优先级、调度与结果跟踪",
+    "通过独立 crate 提供 Redis、PostgreSQL、SQLite、MySQL、AMQP、NATS 等存储与消息队列后端，以及 cron 调度和 Web UI"
+   ],
+   "use_cases": [
+    "在 Rust 应用中执行后台异步任务，如邮件发送、数据处理等延迟执行场景",
+    "基于 Redis、PostgreSQL 等后端实现分布式任务队列与定时任务调度",
+    "使用顺序、DAG 或条件工作流编排多步骤任务，并通过 Web UI 监控任务状态"
+   ]
+  },
+  "sha": "404ec9977ca6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3aa323c1b592": {
+  "identity": {
+   "one_liner": "检测 Rails 模型与数据库 schema 不一致问题的 Ruby gem",
+   "review": "DatabaseConsistency 是一个用于 Ruby on Rails 项目的数据库一致性检查工具，通过比较 ActiveRecord 模型定义与数据库 schema，报告缺失约束、缺失索引、类型不匹配、冗余索引等多类问题。它仅支持 ActiveRecord，数据库支持 SQLite3、PostgreSQL 和 MySQL，并提供自动修正、TODO 文件渐进接入和自定义 checker 等机制。",
+   "highlights": [
+    "提供 20 余种检查器，涵盖缺失 null/check 约束、缺失唯一索引、主键与外键类型不匹配、枚举值不一致、冗余索引等场景",
+    "支持自动修正、灵活配置、TODO 文件渐进接入、自定义 checker 及 JSON 格式的审计输出",
+    "支持 SQLite3、PostgreSQL、MySQL 三种数据库，当前仅支持 ActiveRecord"
+   ],
+   "use_cases": [
+    "Rails 项目中排查模型验证与数据库约束之间的不一致",
+    "检查 belongs_to/has_one/has_many 关联对应的外键与索引配置",
+    "在遗留代码库中通过 TODO 文件渐进引入数据库一致性检查"
+   ]
+  },
+  "sha": "3aa323c1b592",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6049cae869d3": {
+  "identity": {
+   "one_liner": "基于 io_uring 的 Linux 多模型数据库，提供 REST API",
+   "review": "LuraDB 是运行在 Linux 上的多模型数据库，单个二进制同时提供键值（TTL、watch）、JSON 文档（索引、查询）和精简关系表（视图、左连接）三种引擎，通过 RESTful HTTP API 访问，无需专有驱动。面向需要小型持久存储的后端服务、AI 代理状态存储等场景。限制：要求 Linux 内核 6.1+（amd64），当前为 0.x 版本，磁盘格式和 API 在次版本间可能变更，定位不含分布式集群与分析引擎。",
+   "highlights": [
+    "提供 KV、JSON 文档、关系表三种引擎：支持 TTL、SSE watch 流、ETag 条件写入、二级索引、视图、左连接、KVREF/JSONREF 引用列",
+    "访问方式包含 HTTP、原生 HTTPS、Unix 域套接字与内置 MCP 服务器，支持域名、API key 分域权限、NDJSON 逻辑备份与恢复",
+    "写入确认依赖 write-ahead log，fsync 失败即停止服务以供下次启动恢复；按域名分片到多核线程，磁盘/内存低于阈值时以 507 拒绝写入"
+   ],
+   "use_cases": [
+    "为后端服务提供带 TTL 自动过期的会话/token 存储，或配合 watch 实现运行时配置切换",
+    "通过内置 MCP 服务器为 AI 助手和代理提供键、文档、表混合的状态与上下文存储",
+    "捕获 webhook 原始 JSON 载荷建立可索引检索的收件箱，或为 CI 流水线提供一次性持久数据存储"
+   ]
+  },
+  "sha": "6049cae869d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67b8b4afb80f": {
+  "identity": {
+   "one_liner": "自托管的个人网页记忆库，捕获书签类保存并通过 MCP 供 AI 代理检索。",
+   "review": "Anansi 是一个 MIT 许可的开源项目，用于捕获 X 书签、Reddit 保存、GitHub 星标、TikTok 收藏及网页，存入可搜索的个人库，并通过 MCP 的九个读取工具和四个可选写入工具向 AI 代理开放检索。它部署在用户自己的 Cloudflare 账户上，使用 D1、R2、Workers AI 与 Vectorize；本地模式仅用于开发测试。TikTok 的认证接受检查仍待完成。",
+   "highlights": [
+    "支持从 X、Reddit、GitHub、TikTok 及网页/Chrome 书签五个来源捕获内容，含历史导入与实时保存",
+    "提供 MCP 接口（/mcp），包含九个读取工具和四个可选写入工具，供 AI 代理搜索和检索库内容",
+    "结合 BM25 关键词搜索与 Cloudflare Vectorize 向量搜索（默认关闭），并支持 Workers AI 自动打标签与 JSON 导出/恢复"
+   ],
+   "use_cases": [
+    "开发者将分散在多个平台的收藏集中到一个自托管的 searchable 库",
+    "让兼容 MCP 的 AI 代理搜索和引用用户已保存的网页资料",
+    "需要数据自控的场景：库托管在自己的 Cloudflare 账户，支持导出 JSON 并恢复到空库"
+   ]
+  },
+  "sha": "67b8b4afb80f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5afdd6249879": {
+  "identity": {
+   "one_liner": "为 Django 提供 Postgres 原生 upsert（INSERT ... ON CONFLICT）支持的包",
+   "review": "django-pg-upsert 在 Django 中接入 Postgres 的 INSERT ... ON CONFLICT 语句，面向使用 Django 加 PostgreSQL 的开发者。它提供管理器方法 insert_conflict 和独立函数两种调用方式，支持指定约束名、字段、条件更新、部分唯一索引、表达式索引及批量插入。README 提醒 raw SQL 字符串会原样内联进语句，不应由用户输入构建。它仅依赖 Django，不要求替换数据库后端。",
+   "highlights": [
+    "提供管理器与独立函数两种方式生成 INSERT ... ON CONFLICT 语句，支持 DO NOTHING、DO UPDATE 及 update_where 条件更新",
+    "支持显式约束名、字段名、部分唯一索引（conflict_where）与含 Django 表达式的索引推断",
+    "支持传入列表在单条语句中批量插入多行"
+   ],
+   "use_cases": [
+    "需要在 Django 项目中执行 Postgres 原生 upsert 而不更换数据库后端的场景",
+    "针对部分唯一索引或表达式索引（如 Lower(email)）做冲突处理的写入",
+    "单条语句批量插入并按需更新已有行的数据写入"
+   ]
+  },
+  "sha": "5afdd6249879",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ebc9ab72065": {
+  "identity": {
+   "one_liner": "本地运行的 WhatsApp AI 网关，经 MCP 连接自有代理并按会话规则控制代理权限",
+   "review": "piumy-gateway 是 Piumy 的核心引擎：单个 Go 二进制文件，通过内嵌 whatsmeow 库连接 WhatsApp，向代理暴露 MCP 服务器和消息分发通道，数据（历史、规则、记忆、发件箱）存于纯 Go 实现的 SQLite。适合想让自有 AI 代理处理 WhatsApp 消息的用户。代理的每个动作必须关联其正在处理的真实来信，该限制实现于代码而非提示词。默认监听 8091/8092 端口，可通过配置限定 dashboard 仅本机访问。",
+   "highlights": [
+    "内嵌 whatsmeow 客户端连接 WhatsApp，进程内运行，CGO_ENABLED=0，无需浏览器或 Node",
+    "提供 MCP 服务器、消息分发通道与本地 dashboard（默认端口 8091/8092）",
+    "代理动作必须绑定其当前处理的真实来信消息，限制逻辑位于代码中"
+   ],
+   "use_cases": [
+    "在个人电脑上自托管代理，按会话粒度设定代理可执行的操作范围（自动回复到完全需人工批准）",
+    "通过本地 dashboard 查看消息历史、管理每会话规则并扫码关联 WhatsApp 账号",
+    "以 systemd 用户服务（Linux）或 launch agent（macOS）方式随登录启动运行"
+   ]
+  },
+  "sha": "7ebc9ab72065",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "913b6d2d5d78": {
+  "identity": {
+   "one_liner": "从 GraphQL 类型定义生成查询、变更、关系与数据库存储的 Node.js 框架",
+   "review": "Simfinity.js 是一个 Node.js 框架，读取 GraphQL 对象类型后生成对应的查询、变更、关系解析器与数据库存储，支持 MongoDB/Mongoose 或 PostgreSQL 15+ 两种门面，启动时二选一。内置过滤、分页、聚合、状态机、生命周期钩子、RBAC/ABAC 授权，并提供可选 MCP 工具。适合需要按类型模型快速搭建 GraphQL 后端的 Node.js 开发者。",
+   "highlights": [
+    "根据 GraphQL 对象类型自动生成查询、变更、关系解析器与 MongoDB 索引",
+    "支持 MongoDB/Mongoose 与 PostgreSQL 15+ 两种数据库门面，内置过滤器、分页、排序与 GROUP BY 聚合",
+    "提供声明式状态机、字段/类型级自定义校验、RBAC/ABAC 授权及可选 MCP 工具"
+   ],
+   "use_cases": [
+    "以 GraphQL 类型模型为中心生成 CRUD 后端 API",
+    "需要 MongoDB 或 PostgreSQL 存储并支持关系与聚合查询的业务服务",
+    "为 AI 代理（MCP 客户端）暴露数据操作工具"
+   ]
+  },
+  "sha": "913b6d2d5d78",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1dc92878b210": {
+  "identity": {
+   "one_liner": "本地优先的桌面数据库客户端，基于 Tauri 2 构建并支持 8 种数据库引擎。",
+   "review": "RelWave 是一个本地优先的桌面数据库客户端，支持 PostgreSQL、MySQL、MariaDB、SQLite、DuckDB、ClickHouse、MongoDB 和 Redis，覆盖 SQL、文档和键值工作流。采用三层架构：React 19 + TypeScript 前端运行于 Tauri 2（Rust）外壳，通过换行分隔的 JSON-RPC 2.0（stdin/stdout）与独立 Node.js 22 bridge 进程通信。开发用 pnpm 管理依赖，bridge 可通过 .env 自定义配置，并提供 pnpm test、tsc 等验证命令。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、DuckDB、ClickHouse、MongoDB、Redis 共 8 种数据库引擎",
+    "三层架构：React 19 + TypeScript 前端运行于 Tauri 2（Rust）外壳，与独立 Node.js 22 bridge 进程通过换行分隔的 JSON-RPC 2.0（stdin/stdout）通信",
+    "提供 pnpm test、bridge 测试与 npx tsc --noEmit 等验证命令，bridge 配置可通过复制 bridge/.env.example 到 bridge/.env 自定义"
+   ],
+   "use_cases": [
+    "需要在单一桌面应用中连接 SQL、文档和键值等多种类型数据库的用户",
+    "需要本地优先方式管理 PostgreSQL、MySQL、MongoDB、Redis 等引擎的开发者",
+    "希望克隆仓库并参与开发的贡献者"
+   ]
+  },
+  "sha": "1dc92878b210",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b732f7153533": {
+  "identity": {
+   "one_liner": "自托管菜谱服务器，菜谱以 Cooklang 纯文本存于 git 仓库",
+   "review": "Simmer 是一个用 Rust 编写的自托管菜谱服务器，将每份菜谱保存为 Cooklang 纯文本文件，每次修改生成一次 git 提交。它提供带搜索、标签、份量缩放和计时器的 Web 界面，并在手机上支持逐步烹饪视图。面向想自管菜谱数据的个人或家庭，可经 Docker 或裸机部署，当前版本为 0.1.0-rc.9，处于 0.x 阶段。",
+   "highlights": [
+    "菜谱存储为 Cooklang 纯文本文件，所有变更以 git 提交记录，无需导出即可取得全部数据",
+    "提供搜索、标签、份量缩放、计时器，以及手机或平板上一次显示一步的烹饪视图",
+    "包含 MCP 端点，AI 助手可按只读或读写方式搜索、添加和编辑菜谱；AI 功能默认关闭，可接入任意 OpenAI 兼容端点"
+   ],
+   "use_cases": [
+    "在厨房平板上以无登录方式展示菜谱，或在家庭服务器上启用账户登录",
+    "将菜谱库托管在本地 git 仓库或 GitHub、GitLab、自建 git 服务器上",
+    "通过 MCP 端点让 AI 助手管理菜谱集合，或从网页、照片、视频链接起草菜谱"
+   ]
+  },
+  "sha": "b732f7153533",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3455082ccf2b": {
+  "identity": {
+   "one_liner": "基于Tauri的Pokémon卡牌桌面小部件，内置乌克兰语翻译的本地SQLite卡牌库",
+   "review": "GuppyCard Widget 是一个用 Tauri/Rust 构建的跨平台桌面小部件，提供 20,635+ 张 Pokémon TCG 卡牌的乌克兰语翻译库，面向乌克兰语卡牌收藏与组卡用户。数据存于本地 SQLite，支持离线检索；联网时每 24 小时同步 NBU 汇率并以格里夫纳显示卡价。采用 MIT 许可，提供 Windows 与 Linux 安装包，也可作为 Web/PWA 运行。",
+   "highlights": [
+    "内置含乌克兰语翻译的 20,635+ 张卡牌离线 SQLite 数据库，支持按名称、系列、类型、稀有度、HP 及攻击文本检索",
+    "Offline-First 机制：联网时每 24 小时后台同步 NBU 汇率，以 UAH 显示卡牌价格",
+    "支持 60 张卡组自动生成（Standard/Expanded 格式）、可选图片下载（约 3.8GB/8.6GB）与窗口置顶"
+   ],
+   "use_cases": [
+    "需要离线查阅乌克兰语版 Pokémon 卡牌信息的收藏者",
+    "构建与筛选 Standard/Expanded 格式卡组",
+    "通过 PWA 或桌面安装作为常驻窗口小部件使用"
+   ]
+  },
+  "sha": "3455082ccf2b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

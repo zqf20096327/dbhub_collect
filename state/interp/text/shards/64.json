@@ -3408,5 +3408,289 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9af3e4dded01": {
+  "identity": {
+   "one_liner": "基于 Baileys 驱动的 WhatsApp 频道/群组只读观察器，含 SQLite 去重与多格式导出",
+   "review": "该项目提供对 WhatsApp 频道与群组的只读消息观察，支持浏览器标签页（IndexedDB 持久存储）、桌面托盘服务和云部署三种模式。消息经 SQLite WAL 队列去重后写入 Excel、CSV、JSONL、Google Sheets 或 Webhook，媒体附件按类型分类下载。驱动层为插件式，所有驱动严格只读，不发送消息。需注意：群组完整历史依赖手机端一次全量同步链接，且已测试发现某些账号桌面身份链接会被 428 拒绝、旧群消息仍无法获取。",
+   "highlights": [
+    "同一代码库支持 GitHub Pages 浏览器模式、桌面托盘服务、Render/Fly.io/Railway/Docker 云部署三种运行方式",
+    "提供 BaileysDriver、WahaDriver、AndroidWebhookDriver 等可插拔驱动，均以只读模式运行且不调用 sendMessage",
+    "支持导出到本地 .xlsx/.csv/.txt/.md/.jsonl、IndexedDB、Google Sheets/Docs 和 Webhook，媒体附件保留真实扩展名与 MIME 类型"
+   ],
+   "use_cases": [
+    "需要将 WhatsApp 频道帖子归档为 Excel/JSONL/Google Sheets 等结构化文件的场景",
+    "希望以浏览器标签页或本地托盘服务长期驻留、只读监听频道与群组消息的用户",
+    "需要把多频道消息按 N-to-N 路由矩阵分发到多个目的地（文件、表格、Webhook）的自动化流程"
+   ]
+  },
+  "sha": "9af3e4dded01",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2cc114b34ca2": {
+  "identity": {
+   "one_liner": "R 语言访问 Google BigQuery 的接口包，提供低层、DBI、dplyr 三层抽象",
+   "review": "bigrquery 是 R 包，用于查询 Google BigQuery 表并获取项目、数据集、表和作业的元数据。提供三层 API：`bq_` 前缀的低层 REST 封装、支持 SQL 查询和小批量（<100 MB）上传的 DBI 接口、以及借助 dbplyr 自动生成 SQL 的 dplyr 接口。交互使用时经浏览器授权，非交互场景推荐服务账号令牌；数据修改仅在显式调用删除/上传函数时发生。",
+   "highlights": [
+    "提供 bq_ 低层 REST API 封装、DBI 接口和 dplyr/dbplyr 接口三个抽象层级",
+    "可选安装 bigrquerystorage 包以使用 BigQuery Storage API，其下载比默认方式快 20-40 倍、上传快 10-20 倍",
+    "通过 gargle::token_fetch() 支持多种令牌流程，包括 Application Default Credentials 与 GCE 服务账号"
+   ],
+   "use_cases": [
+    "在 R 中对 BigQuery 执行 SQL 查询并取回结果",
+    "用 dplyr 语法操作 BigQuery 表而不手写 SQL",
+    "通过 DBI 接口上传小于 100 MB 的数据到 BigQuery"
+   ]
+  },
+  "sha": "2cc114b34ca2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdf922936746": {
+  "identity": {
+   "one_liner": "开源自托管 agentic 运维平台，AI 代理处理事件、成本与数据库运维",
+   "review": "Nudgebee 是一个面向云、SRE、DevOps、支持和 FinOps 团队的 agentic 运维平台：AI 代理从日志、指标、追踪等取证调查事件根因，识别云与 Kubernetes 资源浪费，并通过审批门控的 Temporal runbook 执行修复。采用 BSL 1.1 许可证，自托管部署，支持自选 LLM 提供商。仓库拆分为 api-server、前端 app、k8s-agent、node-agent 等多个子仓库；本地开发需 Docker Compose、Go 1.26+ 和 Node 25+，也可通过 Helm chart 部署到 Kubernetes。",
+   "highlights": [
+    "提供 Postgres、MySQL、SQL Server、Oracle 和 ClickHouse 的诊断代理，以及 Kubernetes（kubectl、Helm、Argo CD）、AWS、Azure、GCP 代理",
+    "修复和 runbook 步骤可配置为执行前需人工审批，配置变更、手动运行与审批均记录审计日志",
+    "修复 runbook 运行于 Temporal，可由告警、定时或聊天触发；集成 Slack、Teams、Google Chat 及 Jira、ServiceNow、PagerDuty、Zenduty 双向工单"
+   ],
+   "use_cases": [
+    "SRE 团队对告警进行分诊并获取基于证据的根因分析",
+    "FinOps 团队排查云与 Kubernetes 中未使用和超配的资源并进行 right-sizing",
+    "DevOps 团队将重复性修复固化为带审批门控的自动化 runbook"
+   ]
+  },
+  "sha": "bdf922936746",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5974914a32b": {
+  "identity": {
+   "one_liner": "面向 Windows 桌面的 SQL Server 架构比较与自动化部署工具参考指南",
+   "review": "该项目是一个独立编写的快速上手参考页（MIT 许可），介绍 Redgate SQL Toolbelt Essentials 在 Windows 10/11 上的使用，覆盖 SQL Compare 架构比较、SSMS 中的 SQL Source Control 版本控制接入，以及生成部署与回滚脚本的操作步骤，面向 SQL Server 数据库开发者和 DBA。页面本身不含软件代码，标注非 Redgate 官方出品。",
+   "highlights": [
+    "提供 SQL Compare 两数据库直接架构差异比较，无需中间脚本文件",
+    "通过 SSMS 插件支持 Git、TFS、Subversion、Mercurial、Perforce 版本控制",
+    "部署向导可同时生成回滚脚本，并提供 CLI 用于接入构建流水线"
+   ],
+   "use_cases": [
+    "比较开发与生产数据库的架构差异并生成发布脚本",
+    "在 SSMS 中将数据库变更提交到现有代码仓库",
+    "通过 CLI 在夜间构建中自动执行部署"
+   ]
+  },
+  "sha": "e5974914a32b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "979037c1f9ae": {
+  "identity": {
+   "one_liner": "全栈 Python 电商售后客服 Agent，FastAPI + LangGraph 工作流，含 RAG 与人工审批。",
+   "review": "该仓库由 Dify 原型迁移为代码实现，提供订单查询、政策问答（RAG）、物流查询和退款审批工作流，通过租户校验和角色令牌隔离权限。技术栈为 FastAPI、PostgreSQL/pgvector、LangChain/LangGraph、Vue 3 工作台，并集成 Langfuse 追踪、pytest 与 Docker Compose。物流与商城使用 mock 服务，审批状态为 approved_demo，属演示性质。",
+   "highlights": [
+    "LangGraph 路由业务流程，退款审批通过中断暂停并存入 SQLite checkpoints，仅指定审批人可决策，请求人自审批在任务创建前被拒绝",
+    "支持 Chroma（默认）与 pgvector 两种检索后端，检索政策证据随答案展示并校验引用来源",
+    "包含 Vue 3 工作台（仪表盘、对话、订单、审批、知识库、评测、可观测页面）与基于演示令牌的多角色/多租户隔离"
+   ],
+   "use_cases": [
+    "电商售后场景演示：订单查询、退款政策问答、物流轨迹与人工审批全流程走查",
+    "研究租户隔离、审批中断恢复、RAG 证据引用校验等工程机制的参考实现",
+    "基于 Langfuse 追踪与 pytest/评测记录进行 Agent 工作流的观测与回归验证"
+   ]
+  },
+  "sha": "979037c1f9ae",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8148d4f8a88b": {
+  "identity": {
+   "one_liner": "面向秘鲁小微企业的报价管理系统，自动计算IGV并生成PDF报价单",
+   "review": "基于 ASP.NET Core 8、SvelteKit 和 PostgreSQL 的报价（proforma）管理系统，通过 Docker Compose 一键部署，面向秘鲁小微企业管理客户、产品目录与报价单。核心机制包括：按 18% 税率计算 IGV、按自定义系列自动编号报价单、用 QuestPDF 生成含企业信息的 PDF。注意：它不提供 SUNAT 电子发票功能，多用户场景下各账户数据相互隔离。",
+   "highlights": [
+    "报价单自动计算 IGV（18%）、折扣与小计，并在服务端完成价格计算",
+    "按自定义系列（如 COT-000001）自动编号，跟踪草稿/已发送/已接受/已拒绝状态流程",
+    "生成含企业信息与商业条款的 PDF，支持按期间（7 天至 1 年）汇总报价金额与接受率"
+   ],
+   "use_cases": [
+    "秘鲁小微企业为 RUC/DNI 客户开具报价单（proforma）并通过邮件或 WhatsApp 发送 PDF",
+    "维护产品/服务目录并在报价时复用目录条目或自由添加行项目",
+    "在本地 PC 或自有服务器上保存数据，定期运行 respaldo.sh 脚本备份 PostgreSQL 数据库"
+   ]
+  },
+  "sha": "8148d4f8a88b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d66649e740af": {
+  "identity": {
+   "one_liner": "开源社团管理平台，Laravel JSON:API 后端 + Next.js 前端，支持自托管。",
+   "review": "vereinfacht 是一个面向非营利与志愿社团的 Web 管理平台，将纸质入会表单和手工流程转为可自定义、多语言的在线会员申请，并包含管理界面。仓库含 Laravel API（遵循 JSON:API 与 OpenAPI 规范，使用 MariaDB、Filament）和 Next.js 前端（Zod 校验、Tailwind、shadcn/ui），通过 Docker Compose 部署，MIT 许可。项目处于早期采用阶段，亦提供 SaaS 版本；Cypress E2E 测试尚未收录进仓库。",
+   "highlights": [
+    "后端基于 Laravel 实现 JSON:API 规范，提供 /api/v1/public/... 公开端点并可通过 PUBLIC_API_KEY 限制访问",
+    "前端为 Next.js 应用，使用 Zod 校验、Tailwind CSS 与 shadcn/ui，无需 API token 即可运行",
+    "提供 Swagger API 文档（/docs 路径）并支持通过 artisan 命令生成 OpenAPI 定义文件"
+   ],
+   "use_cases": [
+    "社团需要在线、可定制品牌与会员类型的会员申请表单",
+    "组织希望自托管数字化会员管理流程",
+    "俱乐部开发者基于公开端点构建自有申请表单或工具"
+   ]
+  },
+  "sha": "d66649e740af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ccf76e22b736": {
+  "identity": {
+   "one_liner": "基于本地缓存的 GitHub PR/GitLab MR 审查桌面客户端，约 20 毫秒打开",
+   "review": "PR Cockpit 是一款运行于 macOS 与 Linux 的桌面应用（Electron + Svelte，数据存于 SQLite 本地缓存），用于浏览与审查 GitHub pull request 和 GitLab merge request。从缓存打开 PR 约 20 毫秒。支持通过 bootstrap 脚本以普通用户身份安装，提供 CLI 与快捷键操作。",
+   "highlights": [
+    "支持按功能区域或 PR 类型分组与过滤 PR，并提供队列内搜索",
+    "支持查看 GitHub Actions 缓存的运行与日志、过滤失败项并重跑失败作业",
+    "支持在 diff 中撤销单处修改、行内编辑并提交到 PR，以及调用 agent 生成修改"
+   ],
+   "use_cases": [
+    "维护多个仓库的维护者批量浏览与过滤待审查的 PR 队列",
+    "审查时查看失败的 CI 日志、重跑失败作业或让 agent 修复后复查 diff",
+    "在 diff 行内直接修改代码并提交回 PR，或按作者/日期查看合并趋势"
+   ]
+  },
+  "sha": "ccf76e22b736",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d51b6bdce25b": {
+  "identity": {
+   "one_liner": "C11 编写的 VPS 轻量监控探针，静态 musl 双二进制架构",
+   "review": "culse 由一个仓库构建出 culse-hub 与 culse-agent 两个静态 musl 二进制：Hub 提供 epoll HTTP/WS 服务、内嵌 Preact UI 与 SQLite WAL 存储，Agent 通过 /proc、cgroup、ZRAM 等采集指标并经出站 WebSocket 上报。Agent 不监听端口、不能执行远程命令，Hub 通过符号检查强制其不含 exec/fork 类函数。适用于自托管管理多台 Linux VPS 的运维者。",
+   "highlights": [
+    "Agent 为约 811 KiB 的静态二进制，仅做出站 mbedTLS WebSocket 连接，不监听端口，构建检查禁止 system/exec*/fork 等符号",
+    "Hub 采集并存储 CPU（cgroup v2/v1）、内存、ZRAM、磁盘、TCP/UDP 连接数及 TCPing RTT/丢包，SQLite 分三层保存最长 366 天历史",
+    "内嵌中英双语 Preact UI，支持明暗主题、Canvas 地球、uPlot 图表，GeoIP 仅读取本地 .mmdb 文件，不调用外部 API"
+   ],
+   "use_cases": [
+    "自托管监控多台 Linux VPS 的 CPU、内存、磁盘、ZRAM 与网络指标",
+    "对多台节点运行后台 TCPing 探测（最多 8 个目标）并查看延迟与丢包历史",
+    "需要离线部署、无外部 API 依赖且 Agent 无控制面的监控场景"
+   ]
+  },
+  "sha": "d51b6bdce25b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff8e66f6942c": {
+  "identity": {
+   "one_liner": "Tina4 是零运行时依赖的 PHP 全栈框架，内置路由、ORM、数据库适配与 API 工具。",
+   "review": "Tina4 PHP 是一个通过 Composer 安装（composer require tina4stack/tina4php）的 PHP 应用框架，默认监听 7145 端口。它将 HTTP 路由、多数据库适配（SQLite/PostgreSQL/MySQL/MSSQL/Firebird）、Active Record ORM、JWT 认证、任务队列、GraphQL、WebSocket 等功能实现在核心内，声称无第三方运行时依赖。可选 Rust 编写的 tina4 CLI 提供热重载与开发服务器。README 中关于 140 个功能数与性能对比的数据来自项目自述，未经验证。",
+   "highlights": [
+    "提供统一数据库适配层，支持 SQLite、PostgreSQL、MySQL、MSSQL、Firebird，含连接池、事务与 SQL 方言翻译",
+    "内置 Active Record ORM，支持类型化字段、has_one/has_many/belongs_to 关系、软删除与迁移回滚",
+    "基于核心 hash_hmac 实现 JWT（HS256/384/512），并提供 PBKDF2-SHA256 密码哈希、限流与 CSRF 表单令牌"
+   ],
+   "use_cases": [
+    "使用 PHP 开发需要 ORM 与多种数据库后端的 Web 应用或 REST/GraphQL API",
+    "需要任务队列、WebSocket 与事件系统的小型全栈项目",
+    "依赖注解自动生成 Swagger/OpenAPI 文档的接口开发"
+   ]
+  },
+  "sha": "ff8e66f6942c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1e568660ed6": {
+  "identity": {
+   "one_liner": "PHP 面试题库汇总仓库，含答案并配套 Docusaurus 文档站",
+   "review": "该仓库整合多个 GitHub 面试题库，提供带答案的 PHP 面试题，覆盖核心 PHP、Laravel/Symfony、MySQL/PostgreSQL/Redis、Docker、设计模式与架构等 29 个主题，按 Junior/Middle/Senior 分级，支持英文和俄文版本。内容来自 glaphire、Devinterview.io 等开源项目，部分内容借助 AI 工具整理。文档站通过 Docker Compose 运行 npm 命令构建和预览。适用于准备 PHP 相关面试的开发者。",
+   "highlights": [
+    "整合 4 个以上开源题库，提供 29 个主题、按 Junior/Middle/Senior 三级难度分类的面试题与答案",
+    "覆盖核心 PHP（8.0+ 特性、生成器、JIT/opcache 相关主题）、Laravel/Symfony、MySQL/PostgreSQL/Redis/Kafka、Docker、设计模式等方向",
+    "提供英文与俄文双语文档站，支持 Docker Compose 构建与 Makefile 快捷命令"
+   ],
+   "use_cases": [
+    "准备 PHP 初中高级岗位技术面试",
+    "复习核心 PHP、框架与数据库等后端知识点",
+    "检索特定主题的面试题及详细答案（文档站支持按主题浏览和头部搜索）"
+   ]
+  },
+  "sha": "b1e568660ed6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cce5f198f2f8": {
+  "identity": {
+   "one_liner": "自托管的 MCP 服务器，供多机器上的编码代理互发持久消息并按租约认领任务",
+   "review": "Axle 是一个自托管 MCP 服务器，用 Rust 编写，支持 SQLite 或 Postgres 存储，提供 Docker 镜像与 Helm chart。多台机器上的编码代理（Claude Code、Codex、OpenCode 等支持 MCP 的工具）通过 axl bridge stdio 代理连接，可互发持久消息并按可续期租约认领任务；负责人可在 Web UI 审批计划。个人用 brew 安装即可运行后台服务，团队部署时通过 Web UI 生成连接命令添加机器。",
+   "highlights": [
+    "任务认领由数据库强制约束，每次认领为一次受保护的写入，附带 15 分钟租约，代理持续工作时租约会续期",
+    "消息持久化存储，按项目、代理、会话、任务线程或人工收件人寻址，未被确认前会重复投递",
+    "通过 axl bridge stdio 代理接入各 MCP 客户端，凭据不进入模型上下文；提供含计划审批与 Needs you 面板的 Web UI，暴露 25 个 MCP 工具"
+   ],
+   "use_cases": [
+    "多台机器上运行多个编码代理，需要协调任务分配，避免重复处理同一任务",
+    "团队自托管部署，通过 Docker/Kubernetes 与 Helm chart 搭建共享服务器，各成员机器连接后协作",
+    "需要人工参与的工作流：任务启动前在 Web UI 审批代理提交的计划，集中处理等待人工的事项"
+   ]
+  },
+  "sha": "cce5f198f2f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e85939f65b6": {
+  "identity": {
+   "one_liner": "基于 Agent Skills 的 B2B 冷邮件外联 AI 代理模板，含 SQLite 数据库与 8 个技能",
+   "review": "该仓库提供一套可复制的 B2B 冷邮件代理模板：AGENTS.md 定义角色与规则，SQLite schema 管理公司、触点与邮件记录，8 个技能覆盖信号采集、清洗去重、首信撰写、跟进、送达检查与报表。面向使用 Claude Code、Kimi Code 等支持 Agent Skills 的代理的 B2B 销售人员，需 Python 3、curl、dig，hh-signals 需 HH API。发送前须经用户确认，无自动发送。",
+   "highlights": [
+    "包含 8 个技能与 3 个 Python 工具：HH 信号采集、2GIS 公司信息抓取、网站联系人提取与 CSV 去"
+   ],
+   "use_cases": [
+    "从 HH 招聘信息或行业目录收集线索并生成次日定时外联活动",
+    "导入已有客户名单并进行去重与质量评估",
+    "统计发送量、回复与转化并对账 CRM 数据"
+   ]
+  },
+  "sha": "2e85939f65b6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

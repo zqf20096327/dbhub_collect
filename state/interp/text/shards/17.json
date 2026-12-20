@@ -4124,5 +4124,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e75bad2ff497": {
+  "identity": {
+   "one_liner": "基于 xeus 与 SOCI 实现的 Jupyter SQL 内核",
+   "review": "xeus-sql 是一个 Jupyter 内核，通过选择 xsql 内核即可在 notebook 中运行 SQL。它基于 C++ 的 Jupyter 协议实现 xeus 和数据库访问库 SOCI 构建，支持 SQLite、MySQL、PostgreSQL、Oracle、DB2、Firebird 及 ODBC 通用后端，通过 mamba/conda 从 conda-forge 安装，官方建议在独立的新环境中安装以避免依赖冲突。",
+   "highlights": [
+    "基于 xeus（Jupyter 协议的 C++ 实现）与 SOCI 数据库访问库构建",
+    "支持 DB2、Firebird、MySQL、Oracle、PostgreSQL、SQLite3 及 ODBC 通用后端",
+    "已发布至 conda-forge，可用 mamba/conda 安装，并提供在线文档"
+   ],
+   "use_cases": [
+    "在 Jupyter Notebook 或 JupyterLab 中编写并运行 SQL 单元格",
+    "通过同一内核连接多种 SQL 数据库（含 ODBC 通用连接）",
+    "需要 C++ 实现内核、以 conda 环境分发的 Jupyter SQL 环境"
+   ]
+  },
+  "sha": "e75bad2ff497",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8abb0a81d86": {
+  "identity": {
+   "one_liner": "面向 Claude Code 团队的自托管用量预算、模型规则与实时仪表盘工具，仅通过 hooks 实现",
+   "review": "Pacegate 为每位开发者单独授权的 Claude Code 团队提供预算控制能力：管理员按人/团队/组织设置日、周、月预算与模型允许列表，本地 hook 在每次提交提示词前向服务器请求允许、警告或拦截决定。它不位于请求路径中，不收集提示词内容。仅适用于每个开发者拥有独立席位或公司凭证的团队。",
+   "highlights": [
+    "支持按开发者、团队和组织三级设置以美元估算或 token 计的日/周/月预算，含警告阈值与硬/软限制",
+    "通过 UserPromptSubmit 与 PreToolUse 等 hooks 在每次提示前执行允许/警告/拦截，服务器调用上限 1.5 秒，工具调用使用 20 秒本地缓存",
+    "提供实时仪表盘、Slack 兼容 Webhook 告警、审计日志、CSV 导出、Prometheus /metrics，数据存储使用 Node.js 内置 SQLite"
+   ],
+   "use_cases": [
+    "每位开发者持有独立 Claude Team/Enterprise 席位的团队需按人追踪与限制用量",
+    "开发者使用公司 API 密钥或 Bedrock/Vertex AI 云凭证、且席位与云用户混合部署的场景",
+    "需要向开发者透明展示其自身用量、预算与所收集数据的管理场景"
+   ]
+  },
+  "sha": "f8abb0a81d86",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42a234876cd9": {
+  "identity": {
+   "one_liner": "自托管的开源密钥与配置控制平面，单一 Go 二进制实现",
+   "review": "Hikyo 是一个用于管理跨开发、staging、生产环境密钥与配置的自托管控制平面。每个环境将值记录为 set 或 absent，无继承机制；编辑以草稿形式暂存、校验后发布；读取默认返回元数据，揭示密钥需重新认证并生成审计事件。以单个 Go 二进制提供内嵌 Web UI、CLI 和 API，存储支持 SQLite 或 PostgreSQL（后者需 18+），采用 MPL-2.0 许可且无企业版。macOS 可经 Homebrew 安装，也支持源码构建（需 Go、Node.js、pnpm）。",
+   "highlights": [
+    "环境矩阵模型：每个值显式记录为 set 或 absent，环境间无隐式继承",
+    "信封加密与可轮换的根密钥体系，支持 SQLite 与 PostgreSQL 存储",
+    "交付渠道包含 hikyo run、Docker Compose、Kubernetes operator、GitHub Actions、GitLab、Forgejo、Vault/OpenBao 等适配器"
+   ],
+   "use_cases": [
+    "需要显式管理多环境变量与密钥、避免环境间隐性取值的团队",
+    "自托管场景（如 homelab 或企业内网）中统一密钥存储、审计与轮换",
+    "将 Kubernetes、SOPS、Infisical 或 Vault/OpenBao 中的现有密钥导入并集中管理"
+   ]
+  },
+  "sha": "42a234876cd9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6dac94c8081a": {
+  "identity": {
+   "one_liner": "KubeDB 是操作 Kubernetes 中数据库的 CLI，支持转储、恢复与进入数据库 shell。",
+   "review": "KubeDB 是一个 Go 编写的命令行工具，用于与运行在 Kubernetes 中的数据库交互，提供 dump、restore、exec、status、port-forward 等子命令。使用时需要已有的 Kubeconfig；若不传参数，它会通过 Kubernetes EnvVar API 读取 Pod 配置自动完成配置。支持 PostgreSQL、MariaDB/MySQL、MongoDB、Redis、Meilisearch 等多种发行形式，可通过 Homebrew、Docker、APT、RPM、AUR 安装。适合需要在 Kubernetes 环境中管理数据库备份恢复的开发运维人员。",
+   "highlights": [
+    "支持 PostgreSQL、MariaDB/MySQL、MongoDB、Redis、Meilisearch 等数据库的多种部署形式（bitnami、CloudNativePG、Zalando Operator 等）",
+    "提供 dump、restore、exec、port-forward、status 等子命令，支持转储、恢复与交互式 shell",
+    "未提供参数时可读取 Pod 配置并通过 Kubernetes EnvVar API 自动配置"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中导出或恢复数据库备份",
+    "通过本地端口转发访问集群内数据库",
+    "进入 Pod 内数据库的交互式命令行提示符"
+   ]
+  },
+  "sha": "6dac94c8081a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3507a433099a": {
+  "identity": {
+   "one_liner": "本地优先的加密文档数据库，每个项目是一个加密 .rizz 文件",
+   "review": "Rizzbase 是一个本地优先的加密 JSON 文档数据库，核心为 Go 引擎，提供 Node.js/TypeScript、Python 和 Go SDK。数据以 AES-256-GCM 加密的 .rizz 文件存储，本地使用无需账号或服务器。限制包括：无 SQL/joins、无通用多请求事务，V2 查询与修改需整体加载项目，JSON 明文备份上限 64 MiB。适合在本地存储个人加密 JSON 数据的开发者。",
+   "highlights": [
+    "V1 项目为单个 AES-256-GCM 加密 .rizz 文件，口令使用 PBKDF2-HMAC-SHA256 600,000 轮派生，口令错误即拒绝访问",
+    "提供 TypeScript/Node.js、Python、Go SDK 与 CLI，支持过滤、排序、limit 查询及加密 sidecar 索引",
+    "附 Wails Studio 桌面应用，可创建/打开 V1 与 V2 项目并导出 JSON 备份"
+   ],
+   "use_cases": [
+    "存储个人加密 JSON 数据，如日记、笔记、待办、支出记录",
+    "无网络环境下本地优先的数据持久化",
+    "需要导出解密 JSON 快照用于互操作备份的场景"
+   ]
+  },
+  "sha": "3507a433099a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e79f1bea82d3": {
+  "identity": {
+   "one_liner": "本地文件/论文/小说/聊天存档中枢，以 DSH 插件为工具后端、网页为可选界面",
+   "review": "XINHU 数字中枢是一个运行在本机的数字资料管理服务，基于 Node 24 与 SQLite，提供文件全文检索、论文片段检索、小说模式、记忆区、整理台和单线程聊天存档。面向 DSH 插件用户与本地资料管理者，优先通过注册的 18 个 DSH 工具调用，网页仅作可选查看。服务只监听 127.0.0.1；检索为 SQLite FTS5 关键词方式，不含语义检索，扫描版 PDF 需自行 OCR。",
+   "highlights": [
+    "安装 dsh-xinhu-hub 插件后注册 18 个 DSH 工具，覆盖中枢状态、单线程上下文/检索、文件、论文、小说与互通桥分组，工具只返回最近或命中的紧凑片段",
+    "支持 PDF/DOCX/TXT/MD 导入后按段落切块（约 1300 字、重叠 140 字），用 SQLite FTS5 关键词全文检索并返回出处；提供角色卡、时间线、伏笔清单与一致性检查等小说模式功能",
+    "数据存于本机 data/ 目录，聊天 API Key 经 AES-256-GCM 加密保存，服务仅监听 127.0.0.1 并带 Host/Origin 校验与 nosniff 等安全响应头"
+   ],
+   "use_cases": [
+    "在 DSH 会话中按工作区读取最近对话或检索文件、论文片段、小说章节，避免把全部历史塞回模型",
+    "本地论文写作时的片段检索与引用：导入文档后按关键词搜出章节、片段和原文路径",
+    "小说创作的本地工作台：章节导入、角色与伏笔管理、名字一致性检查，以及单线程聊天的自动上下文注入"
+   ]
+  },
+  "sha": "e79f1bea82d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f480055d1ef8": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 React 的全栈图书馆借阅管理系统",
+   "review": "Libro 是为 Aklan State University 计算机学院图书馆开发的全栈借阅管理系统，管理实体书副本、用户账户与借阅历史，提供学生、教师、助理、馆长四种角色界面。后端为 Java 25 / Spring Boot REST API，前端为 ui/ 目录下的 React + TypeScript 应用，数据存于 PostgreSQL 18，通过 Flyway 管理数据库结构，支持 Docker Compose 一键启动与 GitHub Actions CI/CD。",
+   "highlights": [
+    "后端采用 Java 25 / Spring Boot，提供 JWT Bearer 认证、四角色权限控制、每 IP 登录/注册限流与统一 JSON 错误契约",
+    "并发借阅通过行级锁与活跃借阅唯一索引防止同一副本被重复借出，Testcontainers 集成测试验证迁移、约束与借阅竞争",
+    "Docker Compose 启动包含健康检查等待数据库就绪，提供 /livez、/readyz 探针及私有管理端口上的 Prometheus 指标"
+   ],
+   "use_cases": [
+    "高校图书馆管理实体书副本流通、逾期罚款与借阅历史",
+    "需要角色区分的库存管理与审计日志记录场景",
+    "需要容器化部署、健康探针与 CI/CD 流水线的 Spring Boot 项目参考"
+   ]
+  },
+  "sha": "f480055d1ef8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d91b5841e32": {
+  "identity": {
+   "one_liner": "纯 Ruby 实现的 Rails structure.sql 生成 gem，不依赖数据库客户端二进制",
+   "review": "这是一个 Rails gem，通过 ActiveRecord 连接读取数据库目录并生成确定性的 structure.sql，无需 pg_dump/mysqldump/sqlite3 二进制。支持 PostgreSQL（主要目标）、MySQL/MariaDB 和 SQLite。提供多文件输出、数据库内存储的 schema 版本及 Web UI。不支持 PostgreSQL 非 public schema、聚合函数、RLS 等；MySQL 的 dump 只能通过本 gem 加载。",
+   "highlights": [
+    "纯 Ruby 通过 ActiveRecord 连接读取 schema，不依赖 pg_dump 等客户端二进制，固定文件头、对象排序以保证输出确定性",
+    "支持按对象类型拆分的多文件目录输出，单对象不跨文件拆分，按数字前缀顺序加载",
+    "可将 schema 版本存入数据库并提供可挂载的 Rails Engine Web UI，含存储、列出、清理和恢复任务"
+   ],
+   "use_cases": [
+    "Rails 项目需要版本间 diff 稳定的 SQL 格式 schema 文件，且希望开发机和 CI 不安装数据库客户端工具",
+    "大型数据库 schema 单文件过长，需要按对象类型拆分为多个编号文件管理",
+    "团队需要在不直接访问生产数据库的情况下查看生产 schema 版本（通过存储版本和 Web UI）"
+   ]
+  },
+  "sha": "7d91b5841e32",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b11507be9863": {
+  "identity": {
+   "one_liner": "基于 Pyrofork 的 Telegram 群组/频道 MCP 服务器，经 STDIO 提供 12 个工具",
+   "review": "这是一个本地运行的 Telegram MCP 服务器，通过 STDIO 向 MCP 客户端（AI 代理）提供 12 个工具，用于读取群组和频道的消息、搜索、媒体下载与草稿保存。会话使用内存加密配置（config.enc）授权，默认禁止私聊访问、默认关闭发送，缓存默认仅存于内存，持久化 SQLite 需显式开启。需要 Telegram 用户账号及 my.telegram.org 的 API ID/hash，Python 3.11+。",
+   "highlights": [
+    "通过 STDIO 提供 12 个 MCP 工具，覆盖聊天列表、消息读取、本地与云端搜索、媒体下载（≤20 MiB）、发送（需 --allow-send）、草稿保存和新消息等待订阅",
+    "授权流程生成 AES 加密的 config.enc，不落盘明文 .session；支持 --passphrase-file 与 --passphrase-fd 等 headless 口令输入方式",
+    "默认仅内存 SQLite 缓存新消息，可用 --cache-path 开启持久化，文件名含会话 SHA-256 指纹；支持 --allow-chat 数值 ID 白名单限制"
+   ],
+   "use_cases": [
+    "让支持 MCP 的桌面客户端或代理访问指定 Telegram 群组/频道的消息与媒体",
+    "在 headless 环境中以文件描述符或口令文件方式注入口令运行服务器",
+    "对限定聊天 ID 白名单的只读消息检索与本地缓存分析"
+   ]
+  },
+  "sha": "b11507be9863",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22738bd04663": {
+  "identity": {
+   "one_liner": "基于 SSM + JSP + MySQL 的图书信息管理系统，含增删改查与登录鉴权",
+   "review": "该项目是一个运行于 Tomcat 的 Java Web 图书管理系统，采用 Spring + SpringMVC + MyBatis（XML 映射）+ JSP 分层实现，数据存于 MySQL 的 book_db 库（3 张表）。功能覆盖图书/类别增删改查、分页、多条件查询、封面上传与 Excel 导出。以 Eclipse Dynamic Web Project 组织，未使用 Maven，jar 包置于 WebContent/WEB-INF/lib。需注意：查询使用 SQL 字符串拼接，README 明确提示存在注入风险，仅供学习；源码为 gb2312 编码。适合 SSM 学习与课程设计参考。",
+   "highlights": [
+    "支持图书与图书类别的增删改查、多条件组合查询及分页（图书每页 5 条、类别每页 10 条）",
+    "支持管理员登录/注销、密码修改（基于 Session 会话），以及图书封面图片上传（UUID 重命名，限制 2MB）",
+    "基于 Apache POI 将查询结果导出为 .xls 文件，支持封面图片嵌入；MyBatis 二级缓存使用 Ehcache"
+   ],
+   "use_cases": [
+    "SSM 框架（Spring/SpringMVC/MyBatis）整合学习与代码阅读",
+    "课程设计、毕业设计参考与二次开发",
+    "Java Web 基础功能演示：登录鉴权、文件上传、Excel 导出、分页查询"
+   ]
+  },
+  "sha": "22738bd04663",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

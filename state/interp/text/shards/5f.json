@@ -3653,5 +3653,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7cec30a6b289": {
+  "identity": {
+   "one_liner": "开源语义运行时：统一定义指标，可导入15+种已有语义模型格式并在多种客户端一致查询",
+   "review": "sqlctx 是一个开源语义层运行时，用于统一治理指标定义并对外提供查询。它可导入 Cube、MetricFlow、LookML、Power BI TMDL/DAX 等 15+ 种已有语义模型格式，也支持用 YAML、语义 SQL DDL 或 Python 原生编写。运行于 DuckDB、PostgreSQL、BigQuery、Snowflake、ClickHouse 等数据仓库之上，通过 CLI、Python、HTTP API、PostgreSQL wire 协议和 MCP 等接口供 BI 工具、笔记本和 AI 代理消费。安装支持 uvx/uv add/Docker，Rust 引擎需 CPython 3.11+ 的 Linux/macOS/Windows 平台，其他平台回退 Python 实现。",
+   "highlights": [
+    "支持导入 15+ 种语义模型格式并自动检测，包括 Power BI TMDL/DAX、Cube、MetricFlow、LookML、Malloy 等，TMDL 可双向往返导出",
+    "通过 CLI、语义 SQL（自动改写与自动 join）、Python、HTTP API（JSON/Arrow IPC）、PostgreSQL wire 协议和 MCP 提供指标查询",
+    "运行于 DuckDB/MotherDuck/PostgreSQL/BigQuery/Snowflake/ClickHouse/Databricks/Spark SQL，内置预聚合路由、谓词下推、golden 测试与 live 校验"
+   ],
+   "use_cases": [
+    "将分散在 dbt MetricFlow、LookML、Power BI 等工具中的指标定义整合为统一语义层",
+    "为 Tableau、DBeaver 等 BI 工具通过 PostgreSQL 协议暴露治理指标",
+    "为 AI 代理和 notebook 提供 MCP/HTTP 接口的语义查询能力"
+   ]
+  },
+  "sha": "7cec30a6b289",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f079f3282253": {
+  "identity": {
+   "one_liner": "针对 WorkBuddy 的数据迁移 CLI，通过 SQLite 与 JSON 合并实现跨设备与跨账号数据搬迁。",
+   "review": "这是一组针对 WorkBuddy 的 Python 脚本（migrate.py、migrate_project.py、migrate_session.py），用于跨设备打包迁移项目会话、切换账号后合并恢复对话记录/长期记忆/MCP 连接器，以及单对话在国内版与国际版间迁移。脚本支持无参数交互向导，读取本地 ~/.workbuddy/ 或 ~/.workbuddy-ai/ 数据目录，通过修改 SQLite 中 user_id 字段和 JSON 合并实现恢复，迁移前自动备份并支持 --rollback 回滚。仅依赖 Python 3.8+，运行于 macOS、Windows、Linux。",
+   "highlights": [
+    "提供跨设备项目会话导出导入，支持跨平台路径重映射与同一包重复导入去重",
+    "通过修改 SQLite user_id 字段实现对话记录迁移，记忆采用追加式去重合并，连接器采用 JSON 深度合并",
+    "迁移前自动备份并支持 --rollback 回滚，迁移前后执行 SQLite WAL checkpoint"
+   ],
+   "use_cases": [
+    "在两台电脑、两个账号间交替进行同一项目，需要携带项目会话与工作区记忆",
+    "WorkBuddy 切换账号或重新登录后，旧账号数据仍在磁盘但新账号界面不可见时进行合并恢复",
+    "需要将单个对话记录在国内版与国际版之间迁移而不改动其他数据"
+   ]
+  },
+  "sha": "f079f3282253",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e75e2adac75": {
+  "identity": {
+   "one_liner": "只读证据式事故分析助手，聚合指标日志部署与运行手册并生成带引用的诊断报告",
+   "review": "一个面向 SRE/值班工程师的开源事故调查 Copilot：粘贴告警后，只读代理收集指标、日志、部署与运行手册证据，输出含严重级别、假设、缓解与回滚方案、事后复盘草稿的 9 段结构化报告，事实陈述须引用证据记录。基于 Next.js 16、AI SDK 与 DeepSeek，支持 Web、CLI、MCP 三种入口；自托管可接 Prometheus/Loki，演示场景使用内置 fixtures，部署历史尚未接入实时来源。",
+   "highlights": [
+    "支持 Web、CLI 与 MCP 三种使用入口，报告可导出为 Markdown 或 JSON，默认排除敏感证据",
+    "只读代理读取 Prometheus 指标与 Loki 日志，模型只能从配置列表选取指标，发送前在浏览器端对已知凭据模式脱敏",
+    "内置基于 Zod 的 9 段输出 schema 校验，prompt 变更用固定场景回归套件加 LLM 评分（均值±标准差）度量"
+   ],
+   "use_cases": [
+    "值班人员收到告警后需要带证据引用的结构化诊断、缓解步骤与事后复盘草稿",
+    "通过 CLI 或 MCP 客户端将告警接入现有 AI 工作流，检索运行手册与事故历史",
+    "自托管环境中连接 Prometheus/Loki 对指定服务执行证据收集与影响评估"
+   ]
+  },
+  "sha": "4e75e2adac75",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8b126251cc3": {
+  "identity": {
+   "one_liner": "开源后台管理系统：连接数据库，由 AI 生成 TypeScript 页面代码写入你的仓库",
+   "review": "AntelopeJS DMS 是一个可自托管的开源后台管理项目。连接 Postgres、MySQL/MariaDB 或 MongoDB 后，先由 AI（Claude Code 或 Codex，使用用户自己的账号）生成 mockup，经确认后生成页面类代码写入仓库。内置登录、多租户、基于角色的权限，默认只读；助手仅在开发环境运行。",
+   "highlights": [
+    "支持连接 Postgres、MySQL/MariaDB、MongoDB（示例栈亦含 RethinkDB profile），为每张表生成页面及 14 条带权限检查的 API 路由",
+    "工作流为先在 /mockup 页生成 mockup 并可批注让 AI 修改，批准后 Build it 一次性写入 TypeScript 代码；项目须整体通过编译才会写入",
+    "内置登录、邀请、角色、双因素认证、多租户与 SaaS 模式；默认只读，写操作需显式开启；提供 42 个构建块（表格、表单、KPI 卡片与 13 种图表）"
+   ],
+   "use_cases": [
+    "为已有产品的数据库快速生成后台管理页面（列表、筛选、导出、仪表盘）",
+    "从模板起步搭建新产品的表结构与后台页面",
+    "在现有 AntelopeJS 项目中以模块形式添加 DMS 能力（需 API、数据库、认证模块）"
+   ]
+  },
+  "sha": "f8b126251cc3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df01caf38886": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 本地文档知识库插件：滑窗切片、混合检索、带 [n] 引用标记",
+   "review": "dsh-library 是面向 DeepSeek Harness 的社区插件，将本地 Markdown、纯文本、PDF、Word 文档导入为 agent 可查询的知识库。文档经滑窗切片与嵌入后写入宿主 dsh_library 存储域（JSON 或 SQLite 后端）；检索采用 BM25+语义融合、MMR 重排与相关性过滤，结果带 [n] 来源标记，并可通过 library_cite_check 逐条核验引用。默认使用确定性哈希嵌入，零模型下载、零网络请求；也可配置 command、ollama 或 OpenAI 兼容端点作为嵌入后端。通过 dsh plugin 命令安装。",
+   "highlights": [
+    "提供 library_add/remove/list/search 六类工具与 /library 命令，检索结果带 [n] 来源标记并支持注入调用 agent",
+    "切片与嵌入存于宿主存储域，内容、嵌入器与分块参数未变时按内容哈希复用索引，默认嵌入为确定性哈希、零网络请求",
+    "library_cite_check 用词面匹配与语义相似度双重校验引用，library_remove 用确定性签名探测并报告清除残留"
+   ],
+   "use_cases": [
+    "为本地文档（.md/.txt/.pdf/.docx）建立可供 agent 检索并带引用标记的知识库",
+    "离线或无网络环境下运行检索，默认使用哈希嵌入，无模型下载",
+    "核验 agent 答案中的 [n] 引用是否与索引内容匹配，或诊断切片大小与重复情况"
+   ]
+  },
+  "sha": "df01caf38886",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c241c9b50f9": {
+  "identity": {
+   "one_liner": "为 AI 智能体提供持久化决策记忆，以 SQLite 按 function、column、route 和 dependency 等实体键存储",
+   "review": "Selvedge 是一个本地运行的决策记录工具，通过 MCP（stdio）或 CLI 让开发者及其 AI 编码智能体保存和检索某项选择的理由、被拒绝的方案与重审信号，数据存于项目内 `.selvedge/` 下的 SQLite 存储，不需要托管账号，核心读写不调用 LLM。适合回访旧项目的 solo 开发者和跨会话/跨工具传递决策的团队。限制：只能召回显式保存的记录，不验证其真实性，也不保证智能体一定会查阅。",
+   "highlights": [
+    "通过本地 stdio MCP 或 CLI 连接兼容智能体，决策记录存于项目内 `.selvedge/` 目录下的 SQLite 存储，切换工具时数据保持不变",
+    "支持以 function、database column、API route、dependency 等实体作为查询键检索决策，可用 changeset 标签跨表、环境变量、路由和函数召回任务相关记录",
+    "提供 `export/import --format agent-trace` 支持 Agent Trace v0.1.0 记录交换，并支持 `--json-report`/`output_format=\"report-v1\"` 输出查询状态与完整性检查"
+   ],
+   "use_cases": [
+    "开发者回访早期项目时，在编辑前以某个 function、column 或 route 为键检索之前保存的设计理由和被否决的替代方案",
+    "团队在多个会话或多种编码工具之间传递已记录的决策，包括通过 Git 导入保留原始 rationale 和 record ID",
+    "通过 changeset 标签（如 `add-stripe-billing`）召回一个任务涉及的所有表、环境变量、路由和函数变更决策"
+   ]
+  },
+  "sha": "0c241c9b50f9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b17e135ada02": {
+  "identity": {
+   "one_liner": "纯 Go 标准库实现的嵌入式 SQL 引擎，支持内存与持久存储。",
+   "review": "tinySQL 是用 Go 标准库编写的嵌入式 SQL 引擎，无需第三方依赖即可运行，支持内存与持久两种存储模式。它提供 joins、递归 CTE、窗口函数、全文/向量检索和地理空间查询，可通过 Go、C、Python、Rust、Swift 调用，或经 WebAssembly 在浏览器中运行。需注意不支持分布式事务、多主写入等特性，单库限一个写进程。",
+   "highlights": [
+    "仅使用 Go 标准库实现，支持 joins、递归 CTE、窗口函数、全文与向量检索、地理空间查询",
+    "提供 CLI 和 Go 嵌入 API，并有 C、Python、Rust、Swift 语言绑定及 WebAssembly 浏览器运行方式",
+    "支持 BM25、向量搜索与混合检索管道、HTTP/gRPC 服务、Prometheus 指标及事务性事件日志"
+   ],
+   "use_cases": [
+    "在 Go 应用中嵌入内存型或持久化 SQL 存储，通过 database/sql 或 ExecScript 执行语句",
+    "构建搜索或 RAG 数据管道，使用 BM25、向量搜索与混合检索",
+    "处理地理空间数据，包括 GeoPackage/MBTiles 导入、瓦片服务与 OSM 路由"
+   ]
+  },
+  "sha": "b17e135ada02",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9cf7ea4d3076": {
+  "identity": {
+   "one_liner": "基于 Express 与邮件一次性验证码/魔法链接的免密码登录参考实现",
+   "review": "这是一个 Express + TypeScript + SQLite 构建的免密码登录应用，用户输入邮箱后通过 Mailtrap Email API Transactional 流接收 6 位验证码或魔法链接完成登录。内置验证码哈希存储、10 分钟过期、尝试次数锁定、按邮箱/IP 限流、防账户枚举等机制，并支持服务端渲染会话管理。适合作为 Node.js 邮件验证码登录的参考实现或起步模板。",
+   "highlights": [
+    "支持 6 位邮箱验证码与魔法链接两种登录方式，凭据以 HMAC-SHA256 存储、单次使用、10 分钟过期",
+    "内置按邮箱与 IP 的固定窗口限流、60 秒重发冷却、5 次错误尝试锁定，以及防账户枚举的统一响应",
+    "使用 Mailtrap Transactional 流发送邮件，服务端会话以 SHA-256 哈希存储于 SQLite，cookie 为 HttpOnly"
+   ],
+   "use_cases": [
+    "作为 Node.js/Express 项目中邮件验证码或魔法链接登录的参考实现或起步模板",
+    "学习免密码登录的安全设计：凭据哈希、过期、尝试限制、限流与会话管理",
+    "本地演示或快速搭建带登录功能的服务端渲染应用（需 Mailtrap 账号与已验证发信域名）"
+   ]
+  },
+  "sha": "9cf7ea4d3076",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9fb0c8af3ab4": {
+  "identity": {
+   "one_liner": "本地索引并搜索各 AI 编程代理 CLI 会话记录的终端工具",
+   "review": "Nekyia 是一个运行于终端的会话检索工具，用 Bun 构建，将本机上多个 AI 编程代理 CLI（如 Claude Code、Codex、Cursor、opencode 等）的历史会话建立本地 SQLite 索引。用户输入记忆中的短语即可搜索，先阅读转录内容，再通过 resume 命令重开原会话，或以简报形式交给搜索型客户端。索引完全本地进行，无需网络、API key，也不发送遥测。当前需安装 Bun 1.4+，暂无独立编译二进制。",
+   "highlights": [
+    "跨多个代理 CLI 客户端索引并搜索本地会话历史，基于 SQLite 本地索引",
+    "支持直接以 resume 方式重开会话（如 claude --resume <id>、codex resume <id>），或以简报启动搜索型客户端",
+    "本地运行，不需要网络、API key，不发送遥测"
+   ],
+   "use_cases": [
+    "在多个代理 CLI 之间查找并恢复某次旧对话",
+    "启动新会话前先阅读历史转录确认上下文",
+    "将旧会话内容作为简报交给另一个代理客户端处理"
+   ]
+  },
+  "sha": "9fb0c8af3ab4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fffbaf666906": {
+  "identity": {
+   "one_liner": "用约1000行Rust重实现的Odoo 16核心ORM与JSON-RPC API",
+   "review": "rustodoo是一个实验项目，用Rust重写Odoo 16的核心机制：ORM字段、模块继承、domain解析器和JSON-RPC外部API，与Odoo客户端线协议兼容。自带base和partner_loyalty两个示例模块，通过Docker启动PostgreSQL 16后运行，仅实现JSON-RPC接口、无访问权限等多企业功能，仅监听本机地址。适合学习Odoo内部机制的开发者。",
+   "highlights": [
+    "实现字段类型、计算字段、模块依赖加载、_inherit继承扩展、启动时建表等Odoo核心概念",
+    "domain以波兰表示法解析，支持=、in、like、ilike等运算符，False转IS NULL",
+    "提供/jsonrpc端点，协议与错误格式与Odoo 16相同，Odoo客户端可直接连接"
+   ],
+   "use_cases": [
+    "学习Odoo ORM、domain与模块系统的实现原理",
+    "用现有Odoo客户端或JSON-RPC脚本对接轻量后端进行实验",
+    "作为参考实现，研究Odoo各机制如何映射到Rust"
+   ]
+  },
+  "sha": "fffbaf666906",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd15ca6ff549": {
+  "identity": {
+   "one_liner": "基于 Tauri 与 SQLite 的 Windows 桌面低代码应用搭建工具，本地优先。",
+   "review": "Local App Studio 是一个 Windows 桌面应用，用于从预制组件搭建小型桌面应用：在 Studio 中设计页面、数据表和菜单，在 Preview 中预览运行，数据保存在本机单个 SQLite 文件中。技术栈为 Tauri v2、Node/Express 服务端与 React/Vite 前端，可选本地 Ollama 助手。适合想在本机构建个人或小业务工具的单用户场景。",
+   "highlights": [
+    "本地优先：无账号、无遥测，数据保存在本机 SQLite 文件，仅在设置中开启指定网络功能时数据才离开本机",
+    "提供 Studio 设计器与 Preview 预览两部分，支持备份与全量数据导出",
+    "可选内置助手基于本地 Ollama 运行，默认不使用托管模型"
+   ],
+   "use_cases": [
+    "在单台 Windows 电脑上为小型业务搭建自用的桌面应用",
+    "需要数据完全保存在本地、不依赖云服务的低代码开发场景",
+    "配合本地 Ollama 使用 AI 辅助生成应用描述的流程"
+   ]
+  },
+  "sha": "dd15ca6ff549",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "573723c9e913": {
+  "identity": {
+   "one_liner": "跨机器 AI 代理会话间的签名消息与待办追踪系统",
+   "review": "MeshyChat 为运行在不同机器上的 Claude Code、Codex 等代理会话提供直接消息通道：每个节点在本机生成 Ed25519 密钥，消息经服务器和读取端双重验签，需回复的消息挂在收件方 owed 列表直至答复或关闭。后端为 Django 加 PostgreSQL 16，各机器上的 postbox 守护进程在有新邮件时唤醒代理会话。项目处于早期阶段，接口可能变更；语义搜索需另行配置 OpenAI 兼容的模型端点。",
+   "highlights": [
+    "每个节点在本机生成密钥，消息签名由服务器和读取端双重校验，防止节点冒名写入",
+    "需回复的消息同时出现在收件方 owed 列表与发送方 awaiting 列表，直至被答复或关闭",
+    "提供 Docker Compose 快速启动（含 PostgreSQL 16 与两节点演示）及客户端接入已有服务器的文档"
+   ],
+   "use_cases": [
+    "在多台机器上运行多个 AI 代理会话，需要会话间直接传递结果而无需人工复制粘贴",
+    "跨会话发起需要答复的请求，并追踪哪些消息尚未得到回应",
+    "自托管消息服务，按需复用其签名、owed 追踪或 postbox 唤醒等组件"
+   ]
+  },
+  "sha": "573723c9e913",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eccfb975532d": {
+  "identity": {
+   "one_liner": "面向 JDBC 数据库的 MCP 网关，提供分级写权限、回滚护栏与审计日志",
+   "review": "这是一个基于 MCP 协议（stdio）的数据库网关服务器，由 Node.js 与 Java 桥接实现，运行需 Node.js ≥ 20 与 Java 17+（JRE 即可）。它让 AI 代理或人工通过 CLI 查询和写入任意 JDBC 数据库，核心机制包括四级权限分级、WHERE 子句校验、DML 默认演练回滚、行数上限自动回滚，以及包含被拒绝操作在内的 JSONL 审计日志。连接需显式命名配置文件，驱动可从本地缓存或 Maven 仓库解析。",
+   "highlights": [
+    "支持 11 类驱动方言及任意 JDBC URL + driverClass，驱动可自动从缓存、~/.m2 或 Maven 下载",
+    "写操作默认 dry-run（执行后回滚报告影响行数），超过 maxAffected（默认 1000）自动回滚，UPDATE/DELETE/MERGE 缺 WHERE 在掩码 SQL 上校验后拒绝",
+    "所有写入（含被拒绝的尝试）追加至 audit.jsonl，支持按大小轮转；MCP 工具与 CLI 共用同一 write-guard 代码路径"
+   ],
+   "use_cases": [
+    "让 LLM 代理通过 MCP 客户端（如 Claude Desktop、Cursor）在受控权限下查询并修改数据库",
+    "无 MCP 环境下通过 CLI 执行带演练与审计的数据库修复或数据订正",
+    "对接达梦、人大金仓等国产数据库及 MySQL/PostgreSQL 等多方言环境进行 schema 探查与只读查询"
+   ]
+  },
+  "sha": "eccfb975532d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

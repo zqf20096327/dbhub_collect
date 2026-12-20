@@ -3564,5 +3564,401 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d2622792e5db": {
+  "identity": {
+   "one_liner": "将 OpenStreetMap 数据导入 PostgreSQL/PostGIS 数据库的命令行工具",
+   "review": "osm2pgsql 是一个 C++ 编写的命令行工具，用于读取 OSM、PBF、O5M 格式的 OpenStreetMap 数据并写入 PostgreSQL/PostGIS 数据库，供地图渲染、Nominatim 地理编码和数据分析等应用使用。它要求 PostgreSQL 12+（推荐 14+）和 PostGIS 3.0+；数据表结构可通过 Lua 脚本配置，其他投影依赖 PROJ 库。",
+   "highlights": [
+    "支持从 OSM、PBF 和 O5M 格式读取数据，并可依据变更文件与复制差异数据更新数据库",
+    "通过 Lua 脚本自由配置数据表的布局和内容，支持 simple feature 格式几何构建",
+    "可运行于 Linux、Windows 和 macOS，支持从小区域到全球数据的导入"
+   ],
+   "use_cases": [
+    "将 OSM 数据导入 PostGIS 数据库用于地图渲染",
+    "为 Nominatim 地理编码服务提供数据导入",
+    "对 OpenStreetMap 数据进行 SQL 查询与分析"
+   ]
+  },
+  "sha": "d2622792e5db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a07f1f1da7d": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理记忆库，以知识图谱和单 SQLite 文件存储",
+   "review": "CortexDB 是一个用 Go 编写的本地优先 AI 代理记忆数据库，数据存于单个 SQLite 文件。它为 Claude Code、Codex、Cursor 等多种代理工具提供插件，多个代理和机器可通过一个 cortexdb-grpc 服务器共享记忆。内置知识图谱支持 SPARQL、Cypher、本体约束与推理，工作流以 DAG 记录且附带只追加的调用日志；不依赖嵌入模型即可运行，可选接入以支持语义检索。",
+   "highlights": [
+    "以单个 SQLite 文件实现本地存储，支持知识图谱、SPARQL、Cypher 查询、本体约束、推理与历史记录",
+    "提供 Claude Code、Codex、Cursor、Antigravity、Grok Build 等工具的插件，以及 Rust、Python、Node 客户端，多代理可通过 gRPC 服务器共享同一记忆库",
+    "工作流以 DAG 组织推理、执行、决策和验证节点，保留每次调用的追加式记录；提供实时 Web 视图查看图谱与召回内容"
+   ],
+   "use_cases": [
+    "为多个 AI 编码代理（如 Claude Code、Codex、Cursor）共享偏好、决策和项目事实等长期记忆",
+    "在无嵌入模型的环境下运行记忆检索，或按需接入嵌入模型以启用语义搜索与全文检索",
+    "通过 Web 实时视图在桌面或手机上查看知识图谱、召回记录及变更历史"
+   ]
+  },
+  "sha": "6a07f1f1da7d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35ef219374f8": {
+  "identity": {
+   "one_liner": "单容器 All-In-One 媒体栈镜像，聚合 Debrid/Usenet、Arr 与媒体服务器",
+   "review": "DUMB 是一个 GPLv3 许可的 Docker 镜像，把 Debrid/Usenet 下载、Arr 自动化、媒体服务器、请求工具、数据库与访问控制等数十个服务整合到单一容器，由自带控制面板完成安装、配置、生命周期管理、日志与健康检查。面向需要部署多服务媒体栈的用户；需按需选择组件并通过环境变量（PUID/PGID/TZ）配置，也支持 Proxmox LXC 原生安装。",
+   "highlights": [
+    "提供引导式设置界面与仪表盘，管理服务安装、配置、更新、日志、健康检查与恢复自动化",
+    "内置 Traefik/cloudflared 访问层，并支持可选 Authelia 身份提供与 ForwardAuth 保护",
+    "镜像发布于 ghcr.io 与 Docker Hub，提供 latest/dev 及编号版本标签"
+   ],
+   "use_cases": [
+    "从单个容器部署自动化媒体下载与整理栈",
+    "集中管理多服务的日志、指标与更新",
+    "需统一鉴权与域名路由的自托管媒体环境"
+   ]
+  },
+  "sha": "35ef219374f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6d61664bc4f": {
+  "identity": {
+   "one_liner": "本地优先的 AI 简历工作台，数据留存本地且带防虚构事实核对机制",
+   "review": "ResumeForge 是一款本地运行的 AI 求职简历工作台，无需注册账号，数据保存在本机。它提供从 JD 解析、匹配分析、简历生成到导出的流程，通过事实台账将个人资料库与生成文本逐条比对，生成内容含未填【待补】标记时阻止导出。适配 Windows/macOS，提供 start 脚本自动准备环境，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "简历工作台提供排版参数、分页报告与 A4 精确预览，预览直接渲染导出的 PDF",
+    "生成内容中的学校、公司、项目名与资料库逐条比对，不匹配时给出防虚构警告",
+    "支持粘贴 JD 解析为草稿、逐条匹配分析、批量岗位对比及多格式导出"
+   ],
+   "use_cases": [
+    "需要将岗位描述、简历版本与投递进度集中管理且不愿上传数据的求职者",
+    "需要在简历生成中约束 AI 不编造经历、校对事实的写作者",
+    "准备网申表单填写、模拟面试与投递跟踪的校招或社招用户"
+   ]
+  },
+  "sha": "a6d61664bc4f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f188d85b397": {
+  "identity": {
+   "one_liner": "自托管的内部工具平台，供团队 UI 与 AI Agent 经 MCP 共用同一数据",
+   "review": "1flowbase 是一个开源（Apache-2.0）、自托管的内部工具构建平台，基于 Rust 服务与 PostgreSQL 18，用表格、React 页面和工作流搭建应用。团队通过 GUI 使用，现有软件经 API 写入，AI Agent 经 MCP 调用授权工具。还提供支持 OpenAI/Anthropic 协议的 AI 网关、Agent 日志归档和可还原的流式 PII 掩码插件。首次启动前需在 .env 设置 BOOTSTRAP_ROOT_PASSWORD。",
+   "highlights": [
+    "原生包内置 Rust 服务、管理控制台与 PostgreSQL 18，支持本地包和 Docker Compose 部署",
+    "AI 网关支持 OpenAI Responses、Chat Completions 和 Anthropic Messages 协议，Fusion 工作流可并行运行多个模型并暴露为单一端点",
+    "隐私掩码插件按正则规则替换敏感字段，支持还原跨 SSE 分片的占位符并可逆恢复"
+   ],
+   "use_cases": [
+    "团队与 AI Agent 共用同一业务数据：成员在 UI 审阅记录，Agent 经 MCP 只读查询过去的工作与结果",
+    "归档 Claude Code / Codex 的会话、工具调用与用量成本，并结合 Search Console、Umami 等数据源对比业务指标",
+    "统一多模型接入端点，并在发送给外部模型前对匹配字段做可逆掩码处理"
+   ]
+  },
+  "sha": "5f188d85b397",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0196af24f57": {
+  "identity": {
+   "one_liner": "纯 Zig 编写的 AI Agent CLI，编译为单个免运行时二进制",
+   "review": "Wintermolt 是用 Zig 编写的终端 AI Agent CLI，为 OpenClaw 的 Zig 重写。它以单个原生二进制发布（约 1.9–14 MB，视平台而定），不依赖 Node.js 或其他运行时，支持 Ollama、Claude、GPT 等后端，对话历史存于 SQLite。用户可下载预编译二进制直接运行，或用 Zig 0.16 与 libcurl、sqlite3 头文件从源码构建。预编译 Linux 版为 glibc 构建，不适用于 Alpine（musl）环境。",
+   "highlights": [
+    "单个原生二进制发布，无需 Node.js 等运行时，提供 macOS、Linux（glibc/musl）、Windows 预编译版本",
+    "支持多后端模型：默认使用本地 Ollama，也可通过 --keys 配置 Claude、GPT、DeepSeek、Qwen、Gemini 等云服务 API 密钥",
+    "提供交互式全屏界面、逐行 REPL（--plain）与一次性执行（-e）多种运行方式"
+   ],
+   "use_cases": [
+    "在本地通过 Ollama 无 API 密钥运行终端 AI 对话与代理任务",
+    "在 ARM 开发板（Jetson、Raspberry Pi）等资源受限环境运行 AI Agent CLI",
+    "需要单文件分发、免安装依赖的 CLI 工具部署场景"
+   ]
+  },
+  "sha": "b0196af24f57",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e3a18d38460": {
+  "identity": {
+   "one_liner": "个人零散小工具与技巧集仓库，按主题分类存放",
+   "review": "这是 Hadi Hariri 的个人杂项仓库，收录其制作的小工具和整理的技巧笔记，内容涵盖吉他录音工具、Claude 使用方法等，作者明确说明其中没有正式项目。仓库包含一个用于 GarageBand 录音的 Stream Deck 配置文件（含图标和设置指南）、macOS 上运行多个 Claude 账户的方法文档，以及存档的旧内容。适用于想直接取用这些现成小工具或参考其操作指南的用户。",
+   "highlights": [
+    "提供 GarageBand 吉他录音用的 Stream Deck 配置文件，附带图标和设置指南",
+    "包含在 macOS 上以独立账户并行运行 Claude Code 与 Claude Desktop 的方法文档",
+    "收录 JetBrains 与 .NET 相关的旧内容存档，采用 MIT 许可证"
+   ],
+   "use_cases": [
+    "在 GarageBand 中通过 Stream Deck 快捷录制吉他",
+    "需要在 macOS 上同时使用多个 Claude 账户",
+    "查阅作者早年 JetBrains/.NET 相关的旧资料存档"
+   ]
+  },
+  "sha": "6e3a18d38460",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d48be751bd8": {
+  "identity": {
+   "one_liner": "Smriti：离线优先的本地照片库，原盘索引并在设备端做人脸识别",
+   "review": "Smriti 是一款 Rust+Tauri 编写的跨平台桌面照片管理应用，直接索引硬盘上的照片（不复制、不移动原文件），数据库以 SQLite 形式存在照片同盘的 .photovault 目录，换机插盘即可沿用同一库。支持端侧人脸聚类、EXIF 地图、Google Photos Takeout 导入与统一搜索。安装包覆盖 Windows/macOS/Linux，提供 SHA256SUMS 校验；可选智能功能需一次性下载模型包，本地处理。",
+   "highlights": [
+    "就地索引照片与外接盘，不复制不移动原文件，数据库随盘存放",
+    "设备端人脸检测与识别（ONNX Runtime），支持本地人脸聚类与人物分组",
+    "支持 EXIF 地理标签地图、统一搜索、重复/连拍清理，Windows/macOS/Linux 三平台安装包"
+   ],
+   "use_cases": [
+    "将散落在多块硬盘/外接盘的照片统一编目与检索",
+    "从 Google Photos Takeout 迁移照片到本地管理",
+    "离线环境下按人物、地点、时间浏览照片库"
+   ]
+  },
+  "sha": "1d48be751bd8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62ef5cefdfa8": {
+  "identity": {
+   "one_liner": "将 PostgreSQL Anonymizer 扩展集成到 Django 的动态数据脱敏工具包",
+   "review": "该包为 Django 应用提供与 PostgreSQL Anonymizer 扩展的集成，实现数据库层面的动态脱敏。通过中间件、上下文管理器和装饰器按用户组切换数据库角色，被掩码组用户读取到脱敏数据且不可写入。要求 Python 3.11+、Django 5.2+、PostgreSQL 14+ 并通过 preload libraries 加载扩展；托管云数据库不支持该扩展。当前为 beta 状态，API 在 1.0 前可能变更。",
+   "highlights": [
+    "提供中间件、上下文管理器、装饰器三种脱敏接入方式及 Django 管理界面",
+    "基于数据库角色切换实现动态掩码，被掩码组仅能读取脱敏数据、不可写入",
+    "附带 anon_init、anon_load_yaml、anon_apply 等管理命令及医疗/金融/电商领域预设规则"
+   ],
+   "use_cases": [
+    "用接近生产形态的数据进行开发、测试与缺陷复现",
+    "向内部分析人员或第三方共享脱敏数据",
+    "降低非生产环境中敏感数据暴露风险"
+   ]
+  },
+  "sha": "62ef5cefdfa8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5718fbf566d3": {
+  "identity": {
+   "one_liner": "在 Debian/Ubuntu 全新服务器上以两条命令安装 LEMP 栈的 Bash 脚本",
+   "review": "vStacklet 是一个 MIT 许可的 Bash 安装脚本，用于在全新的 Debian 12/13 或 Ubuntu 24.04/26.04 服务器上部署 Nginx、PHP-FPM（8.3–8.5）与 MariaDB/MySQL，并默认配置防火墙和 SSH 上的 fail2ban。可选组件包括 WordPress、PostgreSQL、Redis、Varnish、phpMyAdmin 等。安装器仅接受受支持的发行版，失败时可用 vstacklet --rollback 移除已添加内容。面向需要在自有服务器上自行搭建 LEMP 环境的用户。",
+   "highlights": [
+    "安装 Nginx（含 HTTP/2、IPv6）、可选版本的 PHP-FPM（8.3/8.4/8.5）及 MariaDB 或 MySQL，PHP 默认 8.4；支持 PostgreSQL 18 可选安装",
+    "安装结束时默认启用 IPv4/IPv6 防火墙（仅放行 SSH、HTTP、HTTPS）与针对 SSH 的 fail2ban；可选 FTPS、Redis、Varnish、sendmail、phpMyAdmin（仅限本机访问）",
+    "提供 vstacklet --rollback 回滚、--backup 加密备份及每日计划备份；Let's Encrypt 证书通过 -d 参数签发并自动续期；WordPress 安装校验官方 checksum 并限制 wp-config.php 权限"
+   ],
+   "use_cases": [
+    "在全新 Debian/Ubuntu 服务器上一次性部署包含数据库、防火墙和 fail2ban 的 LEMP 环境",
+    "搭建 WordPress 站点：通过 -wp 参数随栈一并安装，含独立数据库账号与权限设置",
+    "需要可回滚安装与数据库/站点加密备份的服务器初始化流程"
+   ]
+  },
+  "sha": "5718fbf566d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db42489b2142": {
+  "identity": {
+   "one_liner": "本地优先个人记忆引擎，按条目隐私分级控制 AI 应用对个人数据的访问",
+   "review": "Olympus 2.0 是运行在用户自己电脑上的本地记忆引擎与 OpenClaw/MCP 插件，将 Gmail、Drive、Dropbox、本地文件等来源索引进单一 SQLite 存储，并按 Internal/Confidential/Secret 三级逐条控制各 AI 应用可列出、搜索或读取的内容。面向希望在连接 ChatGPT、Claude 等 AI 应用时保留个人数据本地控制权的用户。依赖 Bun 1.4.5+，支持 macOS 13+ 与 Linux（Ubuntu 24.04 LTS、Omarchy），MIT 许可。",
+   "highlights": [
+    "提供 11 个内置来源连接器及用户自定义连接器套件，数据索引至本地 SQLite 存储",
+    "实现逐条目的三级隐私分级（Internal/Confidential/Secret）与本地审计日志（audit.jsonl）",
+    "通过 OpenClaw、MCP stdio、Relay Bridge、CLI 四种界面提供 olympus_list/read/search/answer/manage/export 工具"
+   ],
+   "use_cases": [
+    "在 ChatGPT、Claude 等 AI 应用中检索个人邮件、文件、笔记而数据保留在本机",
+    "需要 Secret 类内容（密码、API 密钥）被识别并从索引中清除的本地凭证管理场景",
+    "通过声明式连接器套件接入自定义数据源并同步至本地检索索引"
+   ]
+  },
+  "sha": "db42489b2142",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a269ad0e842": {
+  "identity": {
+   "one_liner": "面向 Go 的短链接库，提供短链生成、点击分析、OG 预览与 MCP 服务器",
+   "review": "deeplink 是一个 Go 库及独立 HTTP 服务，用于生成短链接和深度链接，并附带点击统计、OG/Twitter 预览页、标签搜索和 MCP 工具。存储支持内存、Redis 或 SQLite（默认），核心仅依赖 go-nanoid，可通过实现 Processor 和 Store 接口扩展。写端点需 API 密钥，预览与跳转公开。适合需要在 Go 服务中集成链接管理与跳转统计的开发者。",
+   "highlights": [
+    "支持内存、Redis、SQLite 三种存储，内置存储均支持链接过期与点击统计",
+    "点击统计记录平台、设备、浏览器、OS、来源渠道，通过 GET /stats/{shortID} 查询",
+    "提供 MCP 服务器（9 个工具），可由 AI 客户端管理链接；支持 iOS Universal Links / Android App Links 配置"
+   ],
+   "use_cases": [
+    "在 Go 应用或独立服务器中生成短链接并做点击分析",
+    "为 App 安装/唤起场景配置 Universal Links 与 App Links 跳转",
+    "通过 MCP 工具让 AI 客户端（如 Claude Code）创建、搜索和统计链接"
+   ]
+  },
+  "sha": "0a269ad0e842",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9874ffcbf38": {
+  "identity": {
+   "one_liner": "运行于 Rust UDF 的 Exasol 湖仓就地查询引擎",
+   "review": "这是一个以 Exasol Virtual Schema 形式部署的湖仓查询引擎，用于在 Exasol SQL 中直接查询 Iceberg、Delta Lake 和 Parquet 表。其执行机制是让 Apache DataFusion 运行在无状态 Rust UDF 中，通过文件分片将工作单元分发到 Exasol 各节点并行扫描，支持投影、过滤、LIMIT、Top-N、聚合和等值连接的下推，查询不做物化。表格可通过 Iceberg REST、Unity Catalog、AWS Glue 或直接存储访问。适合已有 Exasol 集群并需 SQL 访问湖仓数据的团队。",
+   "highlights": [
+    "通过 Virtual Schema 支持 SQL 直接查询 Iceberg、Delta 和 Parquet 表",
+    "执行采用无状态 Rust UDF 中的 DataFusion，查询按文件分片分发到集群各节点并行扫描",
+    "支持投影、过滤、LIMIT、Top-N、聚合及广播等值连接下推，查询不做任何物化"
+   ],
+   "use_cases": [
+    "在 Exasol 集群上以 SQL 就地查询 Iceberg 或 Delta 湖仓表，无需导出数据",
+    "通过 Iceberg REST、Unity Catalog、AWS Glue 或直连存储接入湖仓元数据",
+    "SaaS、Docker 或本地部署等多种 Exasol 环境中一键安装引擎并建虚拟模式"
+   ]
+  },
+  "sha": "d9874ffcbf38",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55ce9b6a7752": {
+  "identity": {
+   "one_liner": "开源自托管车队管理与 GPS 车辆追踪平台，基于 TypeScript/Fastify/React 构建",
+   "review": "Routly 是一个可部署在自有服务器上的车队管理与 GPS 追踪平台，提供实时地图、行程检测、燃油分析、地理围栏、驾驶员行为评分和事件告警功能。遥测数据经 Flespi、Traccar 或通用 HTTP webhook 三种路径接入，存储可选 Postgres 或 ClickHouse。技术栈为 Fastify、React、Prisma，通过 Docker Compose 部署，采用 AGPL-3.0 许可证，附 Expo 移动端客户端和管理控制台。",
+   "highlights": [
+    "支持 Flespi、Traccar 和通用 HTTP webhook 三种遥测接入路径",
+    "REST API 从路由 schema 生成 OpenAPI 契约，并附带 Apache-2.0 许可的 TypeScript SDK",
+    "通过 TELEMETRY_BACKEND 变量在 Postgres 与 ClickHouse 两种遥测存储之间切换"
+   ],
+   "use_cases": [
+    "在自有服务器上追踪车辆、挂车等资产的位置与行程",
+    "需要地理围栏事件、维护计划和告警规则的车队运营管理",
+    "使用自有 GPS 设备或网关、通过 webhook 接入遥测数据的部署场景"
+   ]
+  },
+  "sha": "55ce9b6a7752",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6911ba14656e": {
+  "identity": {
+   "one_liner": "Rust 编写的兼容 Redis 协议的内存键值服务器",
+   "review": "NameoKV 是 NameOcean 用 Rust 实现的键值服务器，通过 RESP 协议兼容 redis-cli、redis-py 等现有客户端。架构为线程每核，每个数据库分成 1024 个独立锁分片，不同键上的命令可并行执行。它采用 BSD-3-Clause 许可证，从协议规范全新实现而非移植现有代码。支持 RDB 与多段 AOF 双向迁移，README 自述字符串键内存占用高于 Redis（0.1.2 版约多 10%）。可通过静态二进制、Homebrew、容器镜像、systemd 或 Cargo 安装。",
+   "highlights": [
+    "实现 RESP 协议，redis-cli、redis-py、ioredis、go-redis 等客户端无需修改即可连接",
+    "线程每核架构，每个数据库分 1024 个锁分片，支持不同键命令并行执行",
+    "读写标准 RDB 格式（v1–13）及 Redis/Valkey 7+ 的多段 AOF 布局，快照与日志可与 Redis、Valkey 双向迁移"
+   ],
+   "use_cases": [
+    "在保留现有 Redis 客户端与配置文件的前提下替换键值服务端",
+    "需要 RDB/AOF 数据在 Redis、Valkey 与本服务之间迁移的场景",
+    "多连接高并发下使用 GET/SET 缓存或 LPUSH/RPOP 队列模式的部署"
+   ]
+  },
+  "sha": "6911ba14656e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61e7e62e4c30": {
+  "identity": {
+   "one_liner": "基于 .NET 与 Avalonia 的跨平台桌面邮件客户端，支持 IMAP/SMTP 统一收件箱与本地加密存储。",
+   "review": "Swiftlet 是一款运行于 Windows、Linux、macOS 的桌面邮件客户端，将多个 IMAP/SMTP 账户聚合到统一收件箱。它使用 SQLite FTS5 建立全文索引，本地数据库以 ChaCha20-Poly1305 加密，密钥存于系统钥匙串；可选接入 Claude API 或 OpenAI 兼容服务（含 Ollama 等本地模型）实现摘要、翻译、写作辅助与分类。项目处于早期发布阶段，Windows 与 Gmail 经过最多实际使用。",
+   "highlights": [
+    "支持任意数量 IMAP/SMTP 账户、跨账户统一收件箱、本地标签，以及 IMAP IDLE 推送与后台增量同步",
+    "SQLite FTS5 全文检索，提供发件人、主题、日期、附件、未读、星标等过滤条件",
+    "本地数据库采用 ChaCha20-Poly1305 加密，HTML 邮件禁用脚本并默认阻止远程图片，支持 OAuth 2.0 PKCE 或应用专用密码"
+   ],
+   "use_cases": [
+    "将多个邮箱服务商（Gmail、Outlook、iCloud、QQ、163 等）的邮件聚合到一个桌面客户端统一管理",
+    "在本地对多年邮件历史进行全文搜索与筛选",
+    "在可联网 AI 服务或完全本地模型（如 Ollama、LM Studio）之间自选配置，用于邮件摘要、翻译与起草回复"
+   ]
+  },
+  "sha": "61e7e62e4c30",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4f7fe1f2369": {
+  "identity": {
+   "one_liner": "基于 Go + Hertz 的开放 API 服务平台后端，含网关、计费与管理接口",
+   "review": "BugPk-Api 是一套开放 API 服务平台的后端，面向需要对外提供收费 API 服务的开发者与运营者。采用 DDD 分层架构，依赖 MySQL 8.0+ 与 Redis 5.0+，提供 `/api/{apiCode}` 网关入口与 `/system-api` 管理接口。管理员密码通过 `INITIAL_ADMIN_PASSWORD` 环境变量引导创建，系统不内置默认口令，前端管理界面在独立仓库提供。",
+   "highlights": [
+    "开放 API 网关支持按接口配置转发上游、参数校验、QPS 限制、缓存与响应广告位",
+    "内置按次计费、套餐（全局/接口/点数）、余额流水，以及支付宝、微信支付、虎皮椒支付回调处理",
+    "包含 RBAC 权限、风控快照、调用日志增量汇总、工单系统及 `/healthz`、`/readyz` 健康检查端点"
+   ],
+   "use_cases": [
+    "搭建对外提供付费 API 接口的开放平台后端",
+    "通过 systemd 或宝塔面板在 Linux 服务器部署 API 网关与计费服务",
+    "以 golang-migrate 管理 MySQL 数据库结构的前向迁移与版本升级"
+   ]
+  },
+  "sha": "c4f7fe1f2369",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e98a5fe9986f": {
+  "identity": {
+   "one_liner": "为 oceanbase/powercontext#3344 提供的公开 CI 与测试套件基线追踪及可视化脚本仓库",
+   "review": "该仓库用于追踪 powercontext#3344（测试裁剪与 CI 分层）的进展，包含 RFC 提案、基线快照、分支试点实验记录及周报对比。提供数据采集、报告生成和实验前后 JUnit 差异绘图三类脚本，依赖 Python 3.11+ 标准库，PNG 截图需本地 Chrome，数据采集需已认证的 gh CLI。面向参与该 RFC 讨论的维护者与贡献者。",
+   "highlights": [
+    "追踪全仓 PR CI 时长分布（按分层与任务族的 P50/P90/Max）、JUnit 模块耗时、测试套件耦合指标，并生成高分辨率 PNG/SVG 图表与每周前后对比",
+    "报告生成脚本零第三方 Python 依赖（纯 Python 3.11+ 标准库），可通过 --png-chrome 调用本地 Chrome/Chromium 渲染 2x PNG",
+    "包含分支试点实验数据（exp/3344-phase1-pilot，净 -358 行，无生产代码改动）与带基线图表的 RFC 提案文档"
+   ],
+   "use_cases": [
+    "按周采集 powercontext 仓库 CI 快照并生成报告与前后差异，用于 RFC 评审与周度跟进",
+    "对比实验前后 JUnit XML 文件，绘制测试套件耗时变化图表",
+    "查阅离线 dashboard 与 triage 文件级清单，了解 CI 关键路径与测试 CPU 集中度分布"
+   ]
+  },
+  "sha": "e98a5fe9986f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

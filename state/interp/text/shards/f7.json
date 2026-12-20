@@ -3892,5 +3892,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6f18a746c23e": {
+  "identity": {
+   "one_liner": "清理 WordPress 数据库中无用、孤立、重复数据的插件",
+   "review": "WP-Sweep 是一款 WordPress 插件，用于清理修订版本、自动草稿、孤立元数据、未用分类项、过期 transient 等残留数据并优化数据表。清理优先调用 WordPress 官方删除函数以保留钩子，仅在 API 无法触及的对象 ID 为 0 的孤立元数据上直接执行 SQL。适用于需要维护数据库的站点管理员。要求 PHP 8.2、WordPress 6.8+。清理不可撤销，README 建议先备份数据库；文档列出了 WPML、Polylang 等 8 个已知不兼容插件，需通过过滤器保护其元数据键。",
+   "highlights": [
+    "支持清理修订版本、自动草稿、孤立/重复元数据、未用分类项、过期 transient 等 19 类数据，并可优化数据表",
+    "提供 WP-CLI 命令（wp sweep）、REST API（需 activate_plugins 权限）和 Tools 后台界面三种操作方式",
+    "提供 12 个过滤器用于保护元数据键、排除分类法/分类项、调整计数与详情条数等行为"
+   ],
+   "use_cases": [
+    "长期运行的 WordPress 站点清理历史修订版本与孤立、重复的元数据行",
+    "通过 WP-CLI 或 REST API 将清理纳入站点的维护流程",
+    "使用过滤器将特定插件（如 WPML、Polylang）的元数据键加入白名单后再执行清理"
+   ]
+  },
+  "sha": "6f18a746c23e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74d0547675ab": {
+  "identity": {
+   "one_liner": "本地优先的间隔重复记忆卡片桌面应用，基于 Python、Tkinter 与 SQLite。",
+   "review": "RecallDeck 是一款本地优先的间隔重复卡片桌面应用，采用 Python 标准库（Tkinter + SQLite）实现，无第三方依赖。用户可创建多卡组、以翻卡方式复习，SM-2 调度器决定卡片到期时间，并支持学习统计图表与 JSON/CSV 导入导出。数据存储于本机 ~/.recalldeck 目录，无需账号和网络，适合希望在本地管理记忆卡片的用户。",
+   "highlights": [
+    "实现 SM-2 调度算法，提供 Again/Hard/Good/Easy 四档评分，ease factor 下限为 1.3",
+    "仅使用 Python 标准库（Python 3.10+），无第三方依赖，数据以 SQLite 存储在本机",
+    "提供会话历史、每日复习计数、回忆率统计与图表，支持 JSON/CSV 导入导出及键盘快捷键"
+   ],
+   "use_cases": [
+    "在本地设备上创建和复习记忆卡片，不依赖账号或网络连接",
+    "通过 JSON/CSV 导入导出卡组，进行数据备份或迁移",
+    "查看学习会话历史、每日复习计数与回忆率图表以跟踪复习记录"
+   ]
+  },
+  "sha": "74d0547675ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d050a600e63": {
+  "identity": {
+   "one_liner": "Windows 平台的后台软件使用时长记录器，数据存本地 SQLite。",
+   "review": "全局软件计时器是一款 Windows 桌面应用，基于 Tauri v2（Rust 后端 + React/TypeScript 前端），后台每 5 秒采样一次正在运行的软件，把运行、窗口、后台、专注等时长存入本机 SQLite 数据库。面向想了解软件使用时间的 Windows 10/11 个人用户，支持开机自启、离线搜索、CSV 导出与备份恢复。仅用户点「检查更新」时才联网；安装包无数字签名，需手动确认运行。",
+   "highlights": [
+    "后台常驻，每 5 秒采样一次，自动记录各软件的运行、窗口、后台和专注时长，无需账号",
+    "数据存本机 SQLite 数据库，不读取窗口标题、文档名和网页标题，仅用户同意检查更新时联网",
+    "支持多区间统计、时间轴与回放、成就热力图、CSV 导出、海报生成、设置导入导出与整库备份恢复"
+   ],
+   "use_cases": [
+    "查看每天电脑时间在哪些软件上的分布，区分开机、活跃与专注时长",
+    "按日、周、月等区间统计软件使用排行，并导出 CSV 报表或分享海报",
+    "对记录数据在本机做备份与恢复迁移"
+   ]
+  },
+  "sha": "3d050a600e63",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "22db16320e98": {
+  "identity": {
+   "one_liner": "Windows 便携本地 Web 服务器套件，解压即用，含 Apache、PHP、MySQL 和 phpMyAdmin。",
+   "review": "USBWebServer 是面向 Windows 的便携 Web 服务器套件，打包 Apache 2.4、PHP 8.4、MySQL 8.0 与 phpMyAdmin 5.2，解压到任意目录（含 U 盘）即可运行。项目使用 C# (.NET Framework 4.8) 从零编写的开源启动器，界面为葡萄牙语，通过读取 ini 设置并从模板生成配置文件保持可移植性。需 Visual C++ Redistributable 和 .NET Framework 依赖。",
+   "highlights": [
+    "打包 Apache 2.4.65、PHP 8.4.12、MySQL 8.0.41 和 phpMyAdmin 5.2.3，解压即运行",
+    "开源 C# 启动器（WinForms，.NET Framework 4.8，无外部依赖），支持单个或同时启停 Apache 和 MySQL",
+    "从 settings/usbwebserver.ini 读取端口并按模板生成配置文件，可从任意文件夹或 U 盘运行；最小化到系统托盘，点 X 关闭前会停止服务器"
+   ],
+   "use_cases": [
+    "在 Windows 本地搭建 Apache + PHP + MySQL 开发环境，无需安装过程",
+    "从 U 盘在多台电脑上运行同一套 Web 服务器环境",
+    "通过 phpMyAdmin 在本地管理 MySQL 数据库"
+   ]
+  },
+  "sha": "22db16320e98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e61ff998d217": {
+  "identity": {
+   "one_liner": "FastAPI 认证与管理后台框架，Django 风格模型注册，无需 Node.js 构建。",
+   "review": "FastFort 是面向 FastAPI 的认证与后台管理框架，提供会话与 JWT 认证、模型注册式后台界面、审计日志、通知及文件上传校验等功能。基于 SQLAlchemy 或 Tortoise ORM，支持 PostgreSQL、MySQL、PostGIS 与 pgvector。API 自 1.0 起遵循语义化版本，适合异步技术栈的 Python 项目。安装使用 uv add \"fastfort[sqlalchemy]\"。",
+   "highlights": [
+    "支持 Django 风格的模型注册（@admin.register、list_display、list_filter 等），后台列表含搜索、排序、分页与批量操作",
+    "提供 session 与 JWT 双认证、OAuth2 形状的 /auth/token 等四个路由，含刷新轮换与重用检测",
+    "包含审计日志、登录记录、TOTP 两步验证、速率限制、上传文件类型校验等功能模块"
+   ],
+   "use_cases": [
+    "需要为 FastAPI 异步项目快速搭建后台管理界面与增删改查页面",
+    "需要为应用补齐登录、令牌签发与刷新、密码哈希等认证端点",
+    "需要使用 PostgreSQL/PostGIS/pgvector 并在后台中展示地理数据或富文本字段"
+   ]
+  },
+  "sha": "e61ff998d217",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46efe068e713": {
+  "identity": {
+   "one_liner": "opencode 服务器的独立 Rust 实现，提供兼容 v1/v2 的 HTTP/SSE API 与 SQLite 存储。",
+   "review": "ocserve 用 Rust 重新实现 opencode 服务器，覆盖冻结于 1.19.6 的 v1 接口（188 项操作）与 2.6.3 的 v2 接口（217 项），官方 TUI 与 Web 客户端可直接连接。它面向长期运行服务器的场景，提供增量 vacuum 与保留策略控制数据库体积；v2 专属操作需设置 OCSERVE_V2=1 启用。支持 cargo 安装或各平台预编译包。",
+   "highlights": [
+    "实现 v1 全部 188 项操作与 v2 全部 217 项 /api/* 操作，经与上游二进制差异回放验证",
+    "增量 vacuum 与保留环使数据库文件大小随数据变化，支持从上游数据库导入会话",
+    "嵌入对应版本的 Web UI 包，可离线使用；提供 systemd 用户服务与环境变量诊断命令"
+   ],
+   "use_cases": [
+    "在小内存 VPS 或旧设备上长期运行 opencode 服务器并积累大量会话历史",
+    "需要一个可直接替换且兼容现有官方客户端的服务端进程",
+    "从现有 opencode 安装迁移指定会话历史（支持 --bulk 与 --force 导入）"
+   ]
+  },
+  "sha": "46efe068e713",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f448a0a603c": {
+  "identity": {
+   "one_liner": "基于 Quarkus 与 React 的开源支持工单系统，内置 Keycloak 单点登录。",
+   "review": "billetsys 是一个采用 EPL-2.0 许可证的支持工单系统，面向用户、超级用户、TAM、支持人员和管理员五类角色。后端使用 Java 25 上的 Quarkus，前端为 React/TypeScript，存储用 PostgreSQL，身份认证由 Keycloak 提供。运行 `make full` 可通过 compose 启动 PostgreSQL、Keycloak 等依赖并在 localhost:5173 访问；开发模式会创建测试账号，生产环境不应导入这些用户。",
+   "highlights": [
+    "支持五种角色（User、Superuser、TAM、Support、Admin）与 Keycloak 单点登录认证",
+    "提供工单与文章的交叉引用和提及、搜索、CSV 导入、Markdown 编辑器及邮件集成（可按用户设置格式偏好）",
+    "支持 TLS 1.3、验证码、会话不活跃处理、明暗主题切换及品牌定制"
+   ],
+   "use_cases": [
+    "需要多角色协作处理支持工单的团队",
+    "需要单点登录对接 Keycloak 的组织",
+    "需要通过 CSV 批量导入历史工单的迁移场景"
+   ]
+  },
+  "sha": "9f448a0a603c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05657efda8a0": {
+  "identity": {
+   "one_liner": "本地运行的中文公文写作台，基于 Flask/SQLite，含版本链 diff 与审校",
+   "review": "文墨是面向公文写作者的本地写作工具，用 Flask 与 SQLite 实现，提供 Markdown 实时渲染、句级版本对比、素材自动打标、旧稿全文检索（jieba 预分词加 FTS5）和正负词实时审校，可按公文格式导出 docx。数据全部存于本机数据目录，代码与数据分离；AI 助手需自备 OpenAI 兼容接口的 API Key 或接本地 Ollama。已知限制：单机单用户，无登录权限体系，旧稿扫描不支持 PDF。",
+   "highlights": [
+    "支持版本链管理，按句级 diff 对比两版差异，改动按比例分类",
+    "基于 FTS5 与 jieba 预分词实现旧稿中文全文检索，索引只读不改动原文件",
+    "提供正负词库实时审校，覆盖多字、缺字、形近字与负词高亮"
+   ],
+   "use_cases": [
+    "需要版本留存与逐版对比的公文、汇报材料起草",
+    "对本地旧稿文件夹建索引并做中文全文检索",
+    "接入大模型 API 或本地 Ollama，由 AI 助手读改稿件并存为新版本"
+   ]
+  },
+  "sha": "05657efda8a0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae75e4dcb5c1": {
+  "identity": {
+   "one_liner": "运行在浏览器 OPFS 上的 Rust/WASM 文档数据库，带查询、全文搜索与事务。",
+   "review": "sedimentdb 是面向浏览器的本地文档数据库：数据存于 Origin Private File System，Rust 编译为 WebAssembly 在 worker 中运行，主线程通过类型化 API 访问，支持过滤、排序、游标分页、BM25 全文搜索、聚合与快照隔离事务。写入先追加 WAL，热层冻结为不可变分段并在后台压缩；打开时从有效清单与日志恢复。要求浏览器支持 OPFS 与 createSyncAccessHandle。安装为 npm install sedimentdb，采用 Apache-2.0 或 MIT 双许可。",
+   "highlights": [
+    "提供过滤、排序、游标分页、BM25 全文搜索、聚合（count/sum/avg/min/max，含 unnest 与 dateTrunc 分组）与快照隔离事务",
+    "架构为 write-ahead log 加内存热层与不可变分段，后台压缩并在打开时从日志重放恢复",
+    "多个标签页可共享同一数据库，worker 由一个标签页持有并在其关闭时由其余标签页接管"
+   ],
+   "use_cases": [
+    "本地优先应用与同步引擎：存储副本并向 UI 应答查询，变更与同步检查点在同一事务提交",
+    "邮件、聊天、笔记等需要离线搜索的应用；带分面筛选的目录与本地分析/日志查看器",
+    "通过 importFromIndexedDB 从现有 IndexedDB、Dexie、localForage、PouchDB 等迁移数据"
+   ]
+  },
+  "sha": "ae75e4dcb5c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9eaa59f676c1": {
+  "identity": {
+   "one_liner": "自托管的净资产与现金流追踪应用，手工录入数据，支持家庭多人使用",
+   "review": "Monido 是一个自托管的家庭财务应用，用于追踪净资产与现金流。用户每月手工录入各账户的月末余额及收支，应用据此计算净资产、储蓄率、应急基金月数等指标。数据存于容器内 SQLite，不连接银行。适合能在家用服务器、NAS 或 VPS 上运行容器的多币种、多成员家庭；它不是逐笔记账或预算工具。",
+   "highlights": [
+    "支持多币种、多家庭成员的账户归属与月度净资产、现金流追踪",
+    "提供贷款计划、提前还款比较、房产估值与目标进度预测",
+    "支持可选的 Claude 顾问（经 MCP）、Telegram 提醒与家庭投票"
+   ],
+   "use_cases": [
+    "家庭在多个银行、多种货币和房产下追踪整体净资产及变化",
+    "个人或家庭计算储蓄率、应急基金覆盖月数等财务健康指标",
+    "在自有服务器或 NAS 上管理财务数据且不连接银行账户的场景"
+   ]
+  },
+  "sha": "9eaa59f676c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cae82c3fba55": {
+  "identity": {
+   "one_liner": "SQLite MCP服务器，以V8隔离沙箱Code Mode统一工具调用并支持双后端",
+   "review": "该项目是一个基于 MCP 协议的 SQLite 服务器，提供 CRUD、JSON/JSONB、FTS5 全文检索、向量与地理空间查询等工具组，面向需要在 AI 代理中接入 SQLite 数据库的开发者。其 Code Mode 通过 isolated-vm 的 V8 隔离沙箱执行多步操作，README 称可降低 70–90% 的 token 消耗（未独立验证）。支持 WASM 与 better-sqlite3 双后端、OAuth 2.1、SQLCipher 加密，需 Node.js 24+。",
+   "highlights": [
+    "Code Mode 在 isolated-vm V8 沙箱中执行多步操作，含堆限制、硬超时、AST 校验与 RPC 允许列表",
+    "支持 WASM（sql.js）与原生（better-sqlite3）双后端，原生后端含事务、FTS5 与 SpatiaLite",
+    "内置 Prometheus /metrics 导出、审计日志与 SystemDb 侧车持久化，支持 OAuth 2.1 与 SQLCipher 静态加密"
+   ],
+   "use_cases": [
+    "为 AI 代理/IDE 提供 MCP 协议的 SQLite 数据库读写与检索能力",
+    "需要 FTS5 全文检索、JSON/JSONB、向量或 SpatiaLite 地理空间查询的 SQLite 应用场景",
+    "需要审计日志、RBAC 范围控制与 Prometheus 指标导出的数据库服务部署"
+   ]
+  },
+  "sha": "cae82c3fba55",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5ff7912d228": {
+  "identity": {
+   "one_liner": "基于Spring Boot与Kafka的AI客服工单微服务平台，采用事件驱动与Metadata-aware RAG架构",
+   "review": "该平台面向客服团队，实现工单管理、AI情感与紧急度分析、规则路由及基于pgvector的RAG知识检索。系统由discovery、gateway、auth、ticket、ai-orchestration、rag等多个微服务组成，通过Kafka异步通信，使用Outbox Pattern与Resilience4j保障可靠性。AI分析依赖Google GenAI凭证，需配置GCP环境变量方可运行。",
+   "highlights": [
+    "包含discovery-service、api-gateway、ai-orchestration-service、rag-service等11个模块的微服务架构，通过Kafka事件驱动通信",
+    "支持local、docker、k8s三种运行Profile，Kubernetes模式下禁用Eureka并改用环境变量配置服务地址",
+    "提供React 19前端仪表盘，包含客户、客服、管理员三种角色工作区，附带SpringDoc OpenAPI文档"
+   ],
+   "use_cases": [
+    "作为学习事件驱动微服务、RAG与Outbox Pattern等后端工程实践的参考项目",
+    "需要自动化工单分类、优先级判定与路由的客户支持场景",
+    "基于Docker Compose或Kubernetes部署多服务AI应用的开发环境搭建参考"
+   ]
+  },
+  "sha": "b5ff7912d228",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a2e013c6f37": {
+  "identity": {
+   "one_liner": "基于 Cycle ORM 派生的 PHP 8.4+ 数据映射器 ORM，支持属性实体与迁移",
+   "review": "Arcano 是一个面向 PHP 8.4+ 及 PAM 运行时的 data mapper ORM，由 Cycle ORM 2.18.1 派生而来，API 在 Arcano\\ORM 和 Arcano\\Database 命名空间下保持 Cycle 兼容。它提供属性实体、schema builder 和迁移工具，支持 SQLite、MySQL、PostgreSQL 和 SQL Server 四种数据库，可在普通 PHP 和长驻 PAM worker 中运行。安装通过 composer require pushinbr/arcano 完成。注意 README 未提及 PHP 8.4 以下版本的兼容性，且 schema 需一次性编译并在生产环境缓存。",
+   "highlights": [
+    "保持 Cycle API 兼容（Arcano\\ORM / Arcano\\Database 命名空间），并重写了水合、堆、预加载、工作单元等热路径",
+    "提供 schema builder、属性实体和迁移工具，支持 SQLite、MySQL、PostgreSQL、SQL Server 四种驱动",
+    "值通过绑定参数写入数据库，orderBy/groupBy 仅接受列名或 JSON 路径等形式，limit/offset 拒绝负数"
+   ],
+   "use_cases": [
+    "需要基于 PHP 属性注解定义实体并自动生成迁移的项目",
+    "运行在 PAM 等长驻 worker 环境中的 PHP 应用",
+    "需要同时支持 SQLite、MySQL、PostgreSQL 和 SQL Server 的多数据库项目"
+   ]
+  },
+  "sha": "6a2e013c6f37",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "759adc44b0df": {
+  "identity": {
+   "one_liner": "基于 Vue 3、Express 5 与 SQLite 的双语笔记/文件管理应用",
+   "review": "Folio 是一个响应式笔记与文件管理应用，支持创建文档、看板、文件夹和表格，可编辑、删除（含确认），并通过 MediaRecorder 为文件附带麦克风录音。数据存储在本地 SQLite 文件（默认 data/notes.sqlite，可用 DB_PATH 改路径），提供 Express REST API，界面支持中英文与明暗模式，偏好保存在浏览器。需 Node.js 24+ 与 pnpm，也可用 Docker 部署。注意源码采用专有许可，部分第三方组件遵循 MIT。",
+   "highlights": [
+    "支持文档、看板、文件夹、表格四种文件类型的增删改查，删除需确认，看板行可左滑删除",
+    "提供 REST API（/api/notes 系列），标题限 120 字符、内容限 20,000 字符、编码音频限 750,000 字符",
+    "支持录音附件（MediaRecorder）、中英文与明暗模式偏好、SQLite 文件持久化及 Docker 部署"
+   ],
+   "use_cases": [
+    "本地或容器环境自托管个人笔记与文件管理",
+    "需要带录音附件的笔记记录场景",
+    "学习 Vue 3 + Express + SQLite 全栈 CRUD 实现的参考代码"
+   ]
+  },
+  "sha": "759adc44b0df",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

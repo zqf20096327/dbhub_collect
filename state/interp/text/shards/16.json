@@ -4299,5 +4299,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cf99a664e138": {
+  "identity": {
+   "one_liner": "索引 nixpkgs 历史版本的 Rust 搜索工具，提供 CLI、HTTP API 与 Web UI。",
+   "review": "nxv 将 2016 年以来 nixpkgs 频道发布快照构建为 SQLite 加 Bloom filter 的本地索引（压缩后约 240MB），可查询包的版本历史并给出与 `nix shell nixpkgs/<commit>#pkg` 配套的确切 commit。面向需要复现旧版本环境的 Nix/NixOS 用户，提供 CLI、带 Web UI 的 HTTP API、NixOS module 与 Docker 镜像，支持自建并托管索引。",
+   "highlights": [
+    "索引 2016 年以来 nixpkgs 频道发布快照，记录每个包版本存在的 commit，覆盖 python313Packages.* 等嵌套包集",
+    "提供 CLI、HTTP API 与内置 Web UI 三种查询方式，支持 `nxv run` 直接进入解析后的 pinned shell",
+    "支持 NixOS module（systemd 服务、自动索引更新、速率限制）与自托管索引发布流程"
+   ],
+   "use_cases": [
+    "为遗留项目查找并进入含特定旧版本包（如 Python 2.7、Ruby 2.6）的 Nix shell",
+    "通过 HTTP API 或 Web UI 查询包版本历史与首次/最后出现的 commit",
+    "在 NixOS 上自托管包索引服务供 CI 或团队内网查询"
+   ]
+  },
+  "sha": "cf99a664e138",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23a684ebf5b4": {
+  "identity": {
+   "one_liner": "用 Tantivy 与 SQLite 索引 X 数据导出，提供毫秒级命令行全文搜索",
+   "review": "xf 是一个命令行工具，用于索引并检索 X（Twitter）官方数据导出包（tweets.js、direct-messages.js 等文件），覆盖推文、点赞、私信和 Grok 对话。它基于 Tantivy 实现 BM25 全文检索，默认配合基于哈希的向量相似度，支持用 --semantic 构建 MiniLM 嵌入做语义匹配，并经 RRF 融合为混合搜索。结果可输出为 JSON/CSV 等格式，数据全部保存在本地。适合持有 X 数据导出包并需在本地检索其内容的用户；切换检索模式需重新建索引。",
+   "highlights": [
+    "支持推文、点赞、私信、Grok 对话等多种数据类型的统一索引与检索",
+    "提供 BM25 关键词、向量相似度（默认哈希、可选 MiniLM）及 RRF 融合的混合搜索三种模式",
+    "支持短语、通配符、布尔运算符、日期过滤与 --context 查看完整对话线程，输出支持 JSON/CSV 等格式"
+   ],
+   "use_cases": [
+    "在本地命令行检索自己的 X 历史推文、点赞和私信",
+    "在自动化脚本或 Agent 中通过 --format json 调用搜索与统计功能",
+    "用 xf stats 查看存档的计数、时间范围和互动数据分析"
+   ]
+  },
+  "sha": "23a684ebf5b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "847a4193c6b5": {
+  "identity": {
+   "one_liner": "通过 PostgreSQL WAL 变更数据捕获与上下文注入实现 Rails 数据变更追踪的 Ruby gem",
+   "review": "PgStack Rails 是面向 Rails + PostgreSQL 应用的数据变更追踪 gem，采用 LGPL-3.0 协议。它在数据库层连接 PostgreSQL Write-Ahead Log 实现变更数据捕获，可捕获应用外直接 SQL 执行的变更；应用层通过 gem 自动传入 who/where/how 等上下文，最终以结构化形式存入 audit.changes 表。无需修改现有表结构，从 Bemi 迁移时需执行新的 setup migration。",
+   "highlights": [
+    "通过 PostgreSQL Write-Ahead Log 实现 Change Data Capture，可捕获应用外直接 SQL 触发的变更",
+    "gem 自动将 who/where/how 等应用上下文附加到变更记录，与底层数据合并存入 audit.changes 结构化表",
+    "无需修改现有数据库表结构或重写代码，升级安装需添加并执行新的 setup migration"
+   ],
+   "use_cases": [
+    "生成审计日志用于合规或向客服、外部客户展示变更记录",
+    "按时间点查询历史数据（time travel）以及撤销用户或 API 请求中的变更",
+    "排查应用问题根因、追踪分布式系统中的变更"
+   ]
+  },
+  "sha": "847a4193c6b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b27316a710e": {
+  "identity": {
+   "one_liner": "基于MFT扫描与SQL查询的文件系统取证与威胁狩猎工具",
+   "review": "该工具以C#/.NET实现，读取NTFS主文件表（MFT）并为每个文件采集最多51项属性（含哈希、签名、YARA匹配等），存入SQL、SQLite数据库或CSV。使用者可通过标准SQL查询检索结果，配合预置查询进行威胁排查。依赖.NET Framework 4.8及SQL数据库。",
+   "highlights": [
+    "扫描MFT层级，文件记录不受文件权限、锁定或隐藏/删除/时间戳篡改影响",
+    "为每个文件收集最多51个数据点，包括SHA256/MD5、Authenticode签名验证、熵值与YARA规则匹配",
+    "扫描结果存入SQL数据库，可用标准SQL语法检索、聚合多机多批次数据"
+   ],
+   "use_cases": [
+    "安全事件响应前中后对单台或多台工作站的文件系统排查",
+    "对磁盘镜像做基线采集与历史/回溯性取证分析",
+    "通过SQL查询检索威胁指标（IOC）与文件属性"
+   ]
+  },
+  "sha": "7b27316a710e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d245273f360": {
+  "identity": {
+   "one_liner": "基于 Electron+Vue3+SQLite 的本地优先 IT 资产管理系统",
+   "review": "IT-AMS 是一款面向中小团队的 IT 资产管理系统，采用桌面主机加局域网手机 H5 的架构，数据存储于本地 SQLite。V1.6.1 提供资产二维码、扫码盘点、人员权限和备份还原功能，支持设备台账（在用/闲置/故障/报废）与变更留痕。安装包经夸克网盘分发，获取激活码需关注公众号，安装包为限时免费体验。",
+   "highlights": [
+    "支持资产二维码贴码与手机扫码盘点",
+    "桌面端与局域网 H5 使用同一本地 SQLite 数据库",
+    "提供人员权限管理与备份还原功能"
+   ],
+   "use_cases": [
+    "中小团队 IT 设备台账管理（在用/闲置/故障/报废）",
+    "贴码扫码与定期盘点、仓库交接",
+    "办公室局域网内协同且数据保存在本地电脑"
+   ]
+  },
+  "sha": "6d245273f360",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e93a98a0b3e6": {
+  "identity": {
+   "one_liner": "面向私人教师的犹太历多租户家教管理 SaaS 平台",
+   "review": "Talmidon 是一个多租户 SaaS 平台，供私人教师管理学生、课程日历、教学笔记与按课计费，并提供无需登录的公共教师名录供家长检索联系。技术栈为 ASP.NET Core（.NET 10）+ EF Core + PostgreSQL + Angular 21/PrimeNG，认证采用 Identity + JWT 与轮换刷新令牌，Hangfire 处理课程提醒、账单提醒与周期课生成。产品为希伯来语 RTL 界面，按以色列时区与犹太历设计，属地区性定制。",
+   "highlights": [
+    "基于多租户隔离，教师、家长、学生、访客、管理员各有明确权限边界，学生端不含支付信息",
+    "周期课仅存为规则，由每日后台任务在 8 周滚动窗口内生成独立课程，生成时用 HebrewCalendar 跳过节日，编辑单次不影响系列",
+    "Hangfire 驱动课程提醒（24 小时内、防重复发送）、月度付款提醒与系列生成；收入与出勤报告可导出带 UTF-8 BOM 的 CSV"
+   ],
+   "use_cases": [
+    "以色列的私人教师独立管理排课、教学记录与按课计费",
+    "家长与学生通过受限门户查看课表、共享笔记与学习材料，并发起改课请求",
+    "潜在学生通过公共教师名录按科目和城市筛选教师并提交联系请求"
+   ]
+  },
+  "sha": "e93a98a0b3e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f6d1caa849d": {
+  "identity": {
+   "one_liner": "将授权规则编译为 SQL 的策略编译器，运行于 PostgreSQL/SQLite",
+   "review": "Verdict 是一个面向应用授权的编译器：开发者用 .vd 文件编写策略，通过 @database/@table 声明事实来源，编译为参数化 SQL 在既有 PostgreSQL 或 SQLite 连接和事务上执行。支持 RBAC、ReBAC、ABAC、递归层级与 deny 覆盖。需要 Node.js 24+，可运行时编译或用 CLI 生成带类型的 TypeScript 客户端与 SQL 片段。",
+   "highlights": [
+    "策略编译为单条参数化 SQL，可在既有连接与未提交事务（{tx}）上求值",
+    "单条策略支持角色检查、关系、递归层级、属性与显式 deny 覆盖",
+    "可生成 typed TypeScript 客户端、sql/*.gen.sql 与无编译器的 aot 运行时及测试替身"
+   ],
+   "use_cases": [
+    "单资源读写与增删改的 authorize/enforce 授权检查，含审计与 403/404 区分",
+    "分页、排序、多实体 join 的列表查询需在数据库内过滤行",
+    "Drizzle、Kysely、Prisma 等 ORM 项目内联授权 SQL 片段"
+   ]
+  },
+  "sha": "8f6d1caa849d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "79c47d7d4122": {
+  "identity": {
+   "one_liner": "本地捕获YouTube Studio数据的自托管分析套件，含仪表盘与MCP服务",
+   "review": "plaudo-yt 通过保存的 Google 登录会话向 Studio 发送页面请求，将自家频道的分析数据存入本地 SQLite，并提供 Web 仪表盘、CSV/JSON 导出与只读 MCP 服务器供 AI 客户端读取。需 Node.js 24.13+ 与 Chrome，macOS 为已测试平台；项目为非官方实现，使用者需自行承担账号相关风险。",
+   "highlights": [
+    "通过捕获 Studio 页面请求获取数据，包含缩略图展示、点击率、新/回访观众等 Studio 页面可见的指标，数据存于本地 SQLite",
+    "提供四级捕获预设（quick/standard/full 等），每次运行默认上限 300 个请求，支持 --resume 续跑与按 6/12/24 小时自动捕获",
+    "内置只读 MCP 服务器（plaudo-yt mcp）与本地仪表盘，每个表格可导出为 CSV、JSON 或 NDJSON"
+   ],
+   "use_cases": [
+    "需要在自己机器上保存并浏览频道历史分析数据的创作者",
+    "希望让 MCP 兼容的 AI 客户端读取自身频道分析数据的用户",
+    "需要将频道分析数据导出为 CSV/JSON/NDJSON 做进一步处理的场景"
+   ]
+  },
+  "sha": "79c47d7d4122",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "409705b75bef": {
+  "identity": {
+   "one_liner": "基于 Python 与 Qt 的 Shaiya GX 客户端资源桌面编辑器",
+   "review": "GX Studio 是面向 Shaiya GX 私服管理员与内容制作者的桌面编辑器，用于浏览和编辑 WLD 地图、SData 游戏数据及 rapture.sqlite 数据库，支持 Live 3D 地形绘制、掉落编辑与客户端/服务器联动修改。程序以便携包发布，内置 Python 和 Qt，无需单独安装；部分历史加密 SData 仅只读打开，若干 GX World 目录尚不在编辑覆盖范围内。",
+   "highlights": [
+    "提供 Live 3D 地图编辑，可直接打开 WLD 文件绘制地形、RGB 光照图并放置物体、特效与地下城几何体",
+    "支持编辑 Item.SData、Skill.SData、NpcQuest.SData 等格式及 SQLite（rapture.sqlite）游戏数据，保存时生成带日期的备份",
+    "提供 Windows 与 Linux x86-64 便携构建，内置 Python 与 Qt 运行时，无需单独安装 Python"
+   ],
+   "use_cases": [
+    "编辑 Shaiya GX 服务器与客户端的地图文件（WLD/SVMAP），管理传送点、怪物区域、NPC 巡逻等联动数据",
+    "浏览、修改物品、技能、任务、怪物等 SData 数据表并直接编辑 SQLite 游戏定义",
+    "按地图或刷怪区批量编辑怪物掉落，并通过备份与草稿历史恢复误操作"
+   ]
+  },
+  "sha": "409705b75bef",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e50e36bbcfc4": {
+  "identity": {
+   "one_liner": "面向到梦空间第二课堂的Android闹钟与日程规划助手",
+   "review": "一款面向高校学生的原生Kotlin Android应用，围绕到梦空间第二课堂活动提供闹钟提醒与日程整理：支持从分享链接自动解析活动信息并设闹钟、扫码绑定官网同步收藏活动、按时间排序并高亮冲突活动。使用前需在国产定制系统上手动授予闹钟、通知、自启动等权限，官方未提供自动抢名额功能。",
+   "highlights": [
+    "支持从分享链接自动解析活动名称、报名时间、地点、名额等信息并自动添加闹钟",
+    "支持扫码绑定到梦官网，同步关注活动为闹钟、报名活动为日程，并通过 JobScheduler 延续会话",
+    "内置 ZXing 离线二维码识别、QQ 群号提取、可选接入通义千问等 OpenAI 兼容接口进行活动分类"
+   ],
+   "use_cases": [
+    "为即将开放报名的到梦空间活动定时提醒",
+    "整理已报名活动的线下签到日程与学时统计",
+    "从活动页面快速识别群二维码并跳转加群"
+   ]
+  },
+  "sha": "e50e36bbcfc4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

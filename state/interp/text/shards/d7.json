@@ -3797,5 +3797,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b6b7bf8666aa": {
+  "identity": {
+   "one_liner": "数据库迁移工具，以 CLI 与 Go 库形式管理 SQL 及 Go 函数迁移。",
+   "review": "goose 是一个数据库迁移工具，同时提供 CLI 和可导入的 Go 库两种使用方式。它通过带有 `-- +goose Up/Down` 注解的 SQL 文件或注册为函数的 Go 代码定义迁移，支持 up/down/status 等命令控制版本升降。使用时需注意：MySQL/MariaDB 需启用 `parseTime` 与 `multiStatements`；默认在事务中运行，个别语句可用 `NO TRANSACTION` 注解跳过。",
+   "highlights": [
+    "支持 Postgres、MySQL、MariaDB、SQLite、ClickHouse、MSSQL 等多种数据库驱动",
+    "支持 SQL 迁移与以普通函数编写的 Go 迁移，并可通过 embed 嵌入迁移文件",
+    "支持乱序迁移、数据填充、SQL 中的环境变量替换，以及 NO TRANSACTION、StatementBegin/End 等注解"
+   ],
+   "use_cases": [
+    "在多数据库环境下对 schema 进行版本化增量和回滚管理",
+    "在 Go 应用中以库形式将迁移嵌入二进制，启动时执行嵌入式 SQL 迁移",
+    "使用 CI 容器镜像（仅支持 .sql、linux/amd64 与 linux/arm64）在部署流水线中执行迁移"
+   ]
+  },
+  "sha": "b6b7bf8666aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c389dcad8f66": {
+  "identity": {
+   "one_liner": "面向 AI 逆向代理的开源蓝队防御 MCP 服务与 CLI",
+   "review": "BLA 提供 CLI（bla harden）与 MCP 两种使用方式，对 JS/TS、Electron ASAR、WASM、SQLite、GGUF/Safetensors、Android DEX 等构建产物执行 audit→protect→verify 流程，机制包括诱饵 SourceMaps、shadow 状态机、预算触发结构、SHA-256 自密封及 Electron Fuse/调试器检测。适用于需交付客户端软件的开发者；要求先自建项目并跑测试验证，且需 Node.js 22.23.4+ 或 24+。README 明确其不提供白盒密码学保密性。",
+   "highlights": [
+    "支持对 JS/TS、Electron ASAR、WASM、Python、原生二进制、SQLite、GGUF/Safetensors、Android DEX 等格式的自动化 harden 流程（audit→protect→verify），含 --dry-run 预览",
+    "提供 Vite/Rollup/Webpack/esbuild 打包插件，可在构建期处理 JS chunk 并生成 VLQ v3 honey SourceMaps",
+    "通过 MCP 工具（bla_weave_plan、bla_harden、bla_verify 等）与编码代理集成，支持 bla setup 注册与 doctor --verify-handshake 握手验证"
+   ],
+   "use_cases": [
+    "为发布到用户可控设备、包含业务逻辑的 JS/TS 或 Electron 应用添加分析阻力",
+    "在 CI/构建流程中通过打包插件或 CLI 对构建产物批量加固并校验",
+    "让支持 MCP 的编码代理以闭环方式完成加固、验证与测试运行"
+   ]
+  },
+  "sha": "c389dcad8f66",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74f4c183e226": {
+  "identity": {
+   "one_liner": "带版本控制的知识图谱数据库，以 JSON 文档接口存储和查询图数据",
+   "review": "TerminusDB 是一个支持版本控制的知识图谱数据库，基于 JSON 文档 API 和 HTTP 协议运行，通过 JSON-LD 将文档链接成图，兼容 RDF 语义。它符合 ACID，提供分支、合并、diff、push/pull、时间旅行查询，以及 GraphQL、WOQL（Datalog）、REST 等查询接口和向量/全文搜索。可通过 Docker Compose 或 Snap 安装，默认服务端口 6363，提供 Python、JavaScript、Rust、Elixir 客户端库，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "提供 git 式版本控制能力：提交记录、分支、合并、diff、push/pull/clone，并支持在任意历史提交上进行时间旅行查询",
+    "支持多模态查询接口（REST API、GraphQL、WOQL Datalog），并通过 JSON-LD 将 JSON 文档组织为知识图谱，附带 RDF/JSON-LD 输出",
+    "支持基于 JSON 文档的自动嵌入生成、向量搜索与全文搜索；版本 12 提供任意精度 xsd:decimal 运算与时序推理（Allen 区间代数）"
+   ],
+   "use_cases": [
+    "需要记录数据变更历史、对图数据进行分支协作与版本对比的团队数据管理场景",
+    "以 JSON 文档为数据源、需要将其组织为知识图谱并执行路径查询或 Datalog 推理的应用",
+    "需要本地向量搜索与确定性符号推理的 ML/Ops 及 AI 相关数据处理流程"
+   ]
+  },
+  "sha": "74f4c183e226",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e43aa41b5ba": {
+  "identity": {
+   "one_liner": "自托管 Wiki：单个 Go 二进制 + SQLite + 磁盘 Markdown 存储",
+   "review": "LeafWiki 是一个自托管 Wiki 系统，以单个 Go 二进制运行，使用 SQLite 与磁盘上的 Markdown 文件存储数据，无需外部数据库。面向工程师、自托管用户及小团队的结构化文档场景，支持树形导航、全文搜索、标签、反链、修订历史与 Git 备份等特性。提供 Docker、Linux 安装脚本、二进制及源码编译等多种安装方式；不支持实时协同编辑和复杂企业级权限。",
+   "highlights": [
+    "单个 Go 二进制运行，数据以 Markdown 文件存于磁盘，备份可用 cp -r 完成（需先停止应用）",
+    "支持三种访问模式：全内部登录、公开只读+登录编辑、免登录开放编辑，并含 admin/editor/viewer 三种角色",
+    "内置 Markdown 编辑器（实时预览、内部链接自动补全）、全文搜索、标签、反向链接与断链审计视图"
+   ],
+   "use_cases": [
+    "个人 Wiki、工程笔记与 runbook 的自托管部署",
+    "内部团队或 homelab 文档，需结构化树形导航",
+    "已有 Markdown 或 Obsidian vault 需要一个结构化 Wiki 界面展示"
+   ]
+  },
+  "sha": "2e43aa41b5ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47be351bdf23": {
+  "identity": {
+   "one_liner": "基于 DeepSeek Harness 的本地优先开源 AI 分镜与短片制作工作室",
+   "review": "KomaSlate 是运行于 DeepSeek Harness（DSH）之上的开源 AI 短片制作工作室，将剧本拆解、分镜、视频生成、精修与导出收敛在单宿主 Node.js 22+ 进程与本地 SQLite WAL 中。它面向创作者与独立开发者，依赖系统安装 ffmpeg/ffprobe，通过 12 个进程内 MCP 工具与 3 套捆绑 Skill 操作，写操作需在工作台审批卡片中确认；四能力默认 dryRun 模拟模式，无需 API Key 即可跑通流程。",
+   "highlights": [
+    "包含 12 个进程内 MCP 工具（5 只读诊断 + 7 待审批写操作）与 3 套捆绑 Skill，写操作写入 pending 审批卡片经批准后执行",
+    "支持 FFmpeg 后期处理：xfade/acrossfade 转场、loudnorm -16 LUFS 响度均衡、9:16 blur-pad/crop 竖屏重构、字幕烧录",
+    "可导出剪映专业版多轨草稿包与标准 FCPXML v1.9 工程包，并保留按 jobId 落盘的 versions 快照用于 A/B 对比与回退"
+   ],
+   "use_cases": [
+    "在本地将剧本拆解为分镜并生成 24fps 视频短片",
+    "需要对已锁定角色与镜头做局部候选重拍、A/B 对比和版本回退",
+    "将成片导出为剪映专业版草稿或 FCPXML 工程，衔接 Final Cut Pro、DaVinci Resolve、Premiere Pro 进行后续剪辑"
+   ]
+  },
+  "sha": "47be351bdf23",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2835feec2f2a": {
+  "identity": {
+   "one_liner": "Go+SQLite 七通道支付接入实验室，mock 本地跑通全流程",
+   "review": "一个用 Go 和 SQLite 构建的支付接入教学项目，演示微信支付、Stripe、Allscale、MoonPay、Alchemy Pay、Transak、Ramp 七种通道的接入方式，覆盖创建订单、Webhook 验签、主动查单、幂等与对账等环节。默认 demo 模式无需真实商户凭据即可本地运行，面向需要学习支付集成的开发者。限制：不含消费扣点、退款发起、出款与拒付处理，真实商户 API 尚未公网验收。",
+   "highlights": [
+    "支持微信支付（小程序/JSAPI/H5/Native/App）、Stripe、Allscale 储值，及 MoonPay、Alchemy Pay、Transak、Ramp 四家法币买币接入，七通道 mock 模式无需真实密钥",
+    "实现 Webhook 验签、幂等键防重复、回调丢失后主动查单恢复、重复/乱序回调去重、SQLite 订单持久化与对账管理接口",
+    "提供逐步接入教程（内嵌于二进制，可离线阅读）、curl/Python 命令行演示脚本及 go test 测试"
+   ],
+   "use_cases": [
+    "学习各支付网关的签名验签、Webhook 处理与状态查询机制",
+    "本地演练回调丢失、重复通知等异常场景的恢复流程",
+    "作为接入真实支付通道前的代码参考与教学材料"
+   ]
+  },
+  "sha": "2835feec2f2a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ec915e5185f": {
+  "identity": {
+   "one_liner": "面向 .NET 的强类型对象存储，以 C# 类为模式，经 LINQ 访问关系数据库",
+   "review": "RedBase 是一个 .NET 数据访问库，将 C# 类定义为模式并把类型化对象存入 PostgreSQL、SQL Server 或 SQLite。属性存为带类型的列并建立索引，查询走统一 LINQ API，支持树查询、列表、聚合与窗口函数，通过 SyncSchemeAsync 同步模式变更。提供免费与 Pro 两版包，通过 NuGet 安装，适合需要在关系后端直接存储对象图的 .NET 开发者。",
+   "highlights": [
+    "模式以 C# 类定义，属性存储为按类型建列的索引列，含外键与归一化的数组/字典行",
+    "单一 LINQ 风格 API 覆盖查询、树结构（TreeQuery）、列表、聚合与窗口函数",
+    "提供 PostgreSQL、MSSQL、SQLite 三种提供程序包，SQLite 支持嵌入式、离线、Blazor WebAssembly 与移动场景"
+   ],
+   "use_cases": [
+    "需在 PostgreSQL/SQL Server/SQLite 中存储完整对象图且以对象为单位加载的 .NET 应用",
+    "模式随代码类变更动态演进、希望避免编写迁移脚本的项目",
+    "需要嵌入式/离线数据库的 Blazor WebAssembly 或移动端应用"
+   ]
+  },
+  "sha": "0ec915e5185f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4314c1710dbc": {
+  "identity": {
+   "one_liner": "基于 SQLite 的泛基因组图（GBZ）与比对（GAF）文件格式",
+   "review": "该项目将泛基因组图 GBZ 格式和比对 GAF 格式以 SQLite 数据库形式存储，供需要即时访问部分图数据而无需全量加载进内存的交互式应用使用。用 Rust 编写，通过 cargo 构建，包含 gbz-base 与 gaf-base 两个命令行工具，支持子图查询、snarl 提取及从数据库还原 GAF。数据库建议放在本地 SSD 上；GAF-base 格式仍在开发中，且依赖 htscodecs-wrapper，当前仅支持类 Unix 系统，Windows 需关闭默认特性仅构建 GBZ 部分。",
+   "highlights": [
+    "将 GBZ 图与 GAF 比对存为 SQLite 数据库，无需加载整图到内存即可立即查询",
+    "支持按样本/contig/偏移、节点、snarl 边界等多种方式提取子图，输出 GFA 或 JSON",
+    "gaf-base 可将排序后的 GAF 读段建为数据库，并能解码还原为 GAF，支持丢弃质量字符串以减小体积"
+   ],
+   "use_cases": [
+    "交互式应用中对大型泛基因组图做局部子图或区域查询",
+    "将比对到图的读段以数据库形式存储，并按子图提取对应比对",
+    "Windows 或仅处理 GBZ 图的场景下以 --no-default-features 构建 GBZ-only 工具"
+   ]
+  },
+  "sha": "4314c1710dbc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ff0b591901f": {
+  "identity": {
+   "one_liner": "纯 Raven 实现的 MySQL 客户端库，基于 std/net 实现 MySQL 协议",
+   "review": "raven-mysql 是面向 Raven 编程语言的 MySQL 客户端库，通过 std/net 直接实现 MySQL 4.1 协议，无需 libmysqlclient 等原生依赖。支持 ? 占位符参数（以十六进制字面量绑定）、事务、错误码返回，经 MySQL 8.0.43 端到端测试。限制包括仅支持 mysql_native_password 认证、不支持 TLS 与连接池，结果一次性载入内存。",
+   "highlights": [
+    "实现 MySQL 4.1 握手与 mysql_native_password 认证，无原生依赖",
+    "提供注入安全的 ? 参数绑定，参数以 _utf8mb4 十六进制字面量转换，支持 SQL NULL",
+    "支持事务、连接健康检查、超时配置，语句错误后连接保持可用"
+   ],
+   "use_cases": [
+    "在 Raven 应用中连接 MySQL 8.0（需配置 mysql_native_password 认证）",
+    "需要防 SQL 注入参数绑定且不依赖 C 库的查询场景",
+    "通过仓库提供的 Docker 脚本运行 MySQL 8 端到端测试环境"
+   ]
+  },
+  "sha": "5ff0b591901f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6ba40a9e140e": {
+  "identity": {
+   "one_liner": "用英文语句和符号双语法编程的语言，纯 C99 实现，含 VM、编译器与嵌入式数据库",
+   "review": "Enlangg 是一种支持英文语句式与紧凑符号两种语法的编程语言，核心文件为 .enlng。它由纯 C99 实现，程序可经内置寄存器字节码 VM 直接运行（enlng run），或经 gcc 编译为独立原生可执行文件（enlng build），也可在浏览器中以 WebAssembly 运行。工具链包含 enlngdb 嵌入式数据库（WAL 恢复、外键、哈希索引）等七个 CLI 工具，并提供 LSP、调试器和包管理。README 明确其适合脚本、CLI 工具、本地数据应用与学习，尚未面向关键企业生产负载加固；预编译二进制未签名，第三方包通过本地文件夹或 Git URL 安装，暂无中央包注册中心。",
+   "highlights": [
+    "同一 C99 词法器/解析器支持三种执行路径：寄存器字节码 VM、gcc 生成原生可执行文件、浏览器端 WebAssembly",
+    "enlngdb V5 嵌入式数据库包含 WAL 崩溃恢复、每 256 行校验和、外键与哈希相等索引",
+    "提供共享内存线程、async/await、epoll/kqueue/WSAPoll 事件循环、HTTP/1.1 服务器、RFC 6455 WebSockets 与 TLS 1.3，以及最多 12 参数的 C ABI FFI"
+   ],
+   "use_cases": [
+    "编写脚本、CLI 工具与自动化任务",
+    "开发本地数据应用（配合嵌入式 enlngdb）",
+    "编程学习与在浏览器中无服务端地运行代码示例"
+   ]
+  },
+  "sha": "6ba40a9e140e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37c4e2b925d7": {
+  "identity": {
+   "one_liner": "Go 编写的自托管在线评测系统后端，API 与异步判题流水线分离",
+   "review": "SOJ 是一个自托管在线评测系统的 Go 后端，用于题目管理、比赛与自动判题，前端在独立的 SOJ-web 仓库。提交时 API 立即返回 202，判题由后台进程在隔离沙箱中编译运行并回写结果。后端拆分为 api、worker、judge-agent、migrate 四个进程，通过 PostgreSQL 存状态、Redis Stream 传消息，支持重试、死信与对账。部署需 Docker Compose、PostgreSQL、Redis、MinIO，直接运行需 Go 1.26.0+。",
+   "highlights": [
+    "支持 C、C++17、Go、Java、Node.js、Python 3、Rust 共 7 种语言，语言通过含 language.yaml 的目录配置新增",
+    "沙箱可替换为 fake、process 或 docker（gVisor/runsc），仅 judge-agent 进程可访问 Docker socket",
+    "提交流程返回 202 后异步判题，消息重复投递仍只写一条结果，进程中途退出不丢失提交"
+   ],
+   "use_cases": [
+    "自托管算法竞赛练习或校内评测平台",
+    "需要题目编写、测试点上传、比赛与排行榜功能的场景",
+    "希望 API 与判题执行解耦、可观测的异步判题流水线部署"
+   ]
+  },
+  "sha": "37c4e2b925d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd374fa0e16c": {
+  "identity": {
+   "one_liner": "跨平台 SSD 写放大防护工具，审计并迁移 Antigravity 磁盘写入",
+   "review": "该工具用于监测与缓解 Antigravity（language_server）产生的 SQLite WAL 与日志重写导致的 SSD 写放大。它通过 32 KiB WAL 审计、RAM 离载、目录重定位和 .zip 归档等方式降低磁盘写入，不修改专有二进制文件。适用于使用 Antigravity CLI 并关注 SSD 磨损的用户，需 Python 3.10+ 且仅依赖标准库。",
+   "highlights": [
+    "提供 audit、install、status、optimize、relocate、ramdisk 等子命令，均支持 --json 输出与 en|ru|zh|es|de|ja 多语言",
+    "支持 Linux tmpfs、macOS 免 sudo RAMDisk 及 Windows NTFS Junction 的数据目录重定位，附 CRC 校验的 .zip 归档",
+    "仅依赖 Python 标准库，不修改 language_server / agy 二进制，运行期间不触碰打开的 SQLite 数据库文件"
+   ],
+   "use_cases": [
+    "审计 Antigravity 的 SQLite WAL 帧与磁盘写入情况，识别低剩余空间等状况",
+    "将 ~/.gemini/antigravity 数据目录迁移到耐久度更高或独立的存储设备",
+    "在 Linux/macOS 上将 O_APPEND 流式写入卸载到内存盘，在 Windows 上定向到次要 SSD"
+   ]
+  },
+  "sha": "dd374fa0e16c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f7b57f0b1f4": {
+  "identity": {
+   "one_liner": "纯 SQL 的 SQLite/PostgreSQL 模式迁移工具，由声明式 schema 生成上下迁移与类型代码",
+   "review": "UncutSQL 让开发者直接用 CREATE TABLE 等 SQL 语句描述目标数据库模式，运行 generate 命令对比 lock 文件（不连接数据库，可离线）自动生成 up/down 迁移对。删除操作需通过 decisions 文件确认，迁移按 SHA-256 摘要链接成链。适用于使用 SQLite 或 PostgreSQL 18、偏好纯 SQL 工作流的 Node.js（≥22.19）团队。当前为 0.x 版本，命令与文件格式可能变动。",
+   "highlights": [
+    "以声明式 SQL 文件为输入，生成含回滚脚本的纯 SQL 迁移文件，并在 SQLite 无法原地修改表时生成表重建脚本",
+    "删除/重命名操作须通过 decisions 文件显式确认；迁移按 SHA-256 摘要链接，verify 可检出被编辑、缺失或乱序的文件",
+    "可从同一 schema 生成 Kysely 数据库类型、Effect SQL 模型和 Zod schema，写入前检查整数范围、文本长度、小数位数等列约束"
+   ],
+   "use_cases": [
+    "希望以纯 SQL 文件做代码评审式迁移管理、不引入 DSL 或 ORM 的 SQLite/PostgreSQL 项目",
+    "需要在 CI 或离线环境中基于 lock 文件生成迁移、不依赖活跃数据库连接的工作流",
+    "使用 Kysely/Effect/Zod 技术栈、希望从同一 schema 生成带主外键品牌类型和列约束校验的 TypeScript 代码"
+   ]
+  },
+  "sha": "3f7b57f0b1f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfba3b825e8f": {
+  "identity": {
+   "one_liner": "基于 Spring Boot gRPC、FastAPI 与 React 的多语言微服务 AI 库存与客户洞察助手。",
+   "review": "该项目以 NovaTech Hardware 零售场景为背景，提供库存与客户订单两个独立 Spring Boot gRPC 微服务（数据库隔离、无跨库外键），由 FastAPI 网关编排 Gemini/云 LLM 与本地 Ollama，前端为 React+Nginx。写操作经 Human-in-the-Loop 审批卡确认后才写入 PostgreSQL；含 Circuit Breaker 与 LLM 层故障转移。通过 docker compose 部署，需配置云 LLM API key，Ollama 为可选离线回退。",
+   "highlights": [
+    "两个独立 Spring Boot gRPC 微服务（数据库隔离，数据库即服务），由 FastAPI 网关编排 gRPC、TF-IDF 政策 RAG（POL-01..POL-06）与多轮 LLM 工具调用",
+    "写操作以提案卡形式暂存，需人工明确批准后才会修改 PostgreSQL；实时 SSE 接口流式输出 gRPC、RAG 与 LLM 调用追踪",
+    "双层容错：每 RPC 2.5s 超时与 CLOSED/OPEN/HALF_OPEN 熔断器，云 LLM 不可达时按请求黏性切换至本地 Ollama（qwen2.5:3b）"
+   ],
+   "use_cases": [
+    "零售门店跨库存与客户订单两域的查询与建议（低库存畅销品关联、AT_RISK 客户留存政策匹配）",
+    "需要人工审批 governed 写操作的补货/新品提议流程",
+    "微服务或外网中断时的降级演示与容错、性能基准测试（含 pytest 测试套件与 benchmark 脚本）"
+   ]
+  },
+  "sha": "dfba3b825e8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9dc2978a58e4": {
+  "identity": {
+   "one_liner": "TiDB SQL 语法的 SNF 模板集合，供编辑器与生成器读取",
+   "review": "该仓库维护 TiDB 的 SNF（Syntax Normal Form）模板，按 SQL 语句组织并以 CASE 表示变体，用于阅读 SQL 语法并为语法编辑器、SQL 生成器提供结构化输入。模板覆盖常用 DDL、授权与表维护操作，不覆盖全部语法；版本兼容、权限等由消费方决定。维护者应修改 .snf 源文件而非生成的 JSON。",
+   "highlights": [
+    "模板覆盖常用数据库、表、列、索引、约束、分区、视图 DDL 及授权和表维护操作",
+    "同一语句的变体通过 CASE 表达，按 SQL 语句组织",
+    "JSON 文件由 .snf 源文件生成，检查时以官方 SQL 文档为准"
+   ],
+   "use_cases": [
+    "为 SQL 语法编辑器提供结构化的 TiDB 语法输入",
+    "为 SQL 生成器提供模板化结构",
+    "阅读 TiDB SQL 语法及 SNF 模板维护与集成验证"
+   ]
+  },
+  "sha": "9dc2978a58e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

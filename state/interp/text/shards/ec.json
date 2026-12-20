@@ -3525,5 +3525,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8b2992e1d141": {
+  "identity": {
+   "one_liner": "SQLite 扩展集合，按领域模块组织并打包为可加载的动态库",
+   "review": "Sqlean 将分散的 SQLite 扩展整理为一组带文档和测试的领域模块，涵盖加密、正则、统计、时间、UUID、文件读写等函数，并提供包含全部模块的单文件 bundle。项目为 Linux、Windows、macOS 提供预编译二进制，要求 64 位 SQLite，可通过 CLI 的 .load 加载，也可从源码用 make 构建。适合需要扩展 SQLite 内置函数集的开发者。",
+   "highlights": [
+    "提供 crypto、regexp、stats、time、uuid、fileio、vsv 等 13 个领域模块，函数按模块划分并配有 API 文档与测试",
+    "为 Windows、Linux（x64/ARM64）、macOS（Intel/Apple silicon）提供预编译二进制，另有包含全部扩展的单文件 sqlean bundle",
+    "支持在 SQLite CLI 中通过 .load 直接加载，并提供 make 构建流程供从源码编译"
+   ],
+   "use_cases": [
+    "在 SQLite 中使用正则、数学统计、高精度时间、UUID 等内置函数之外的功能",
+    "以虚拟表方式读取 CSV 文件（vsv）或在 SQL 中读写文件（fileio）",
+    "需要跨平台预编译扩展、避免自行编译 SQLite 插件的部署场景"
+   ]
+  },
+  "sha": "8b2992e1d141",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23698a762f66": {
+  "identity": {
+   "one_liner": "在 Rails 中创建和管理带版本号的数据库视图的迁移扩展 gem",
+   "review": "Scenic 为 ActiveRecord::Migration 添加 create_view、update_view、replace_view 等方法，用于在 Rails 应用中管理数据库视图。视图定义存放在独立 SQL 文件中并按版本号（v01、v02）组织，迁移保持可逆，且无需将 schema 格式切换为 SQL。内置 PostgreSQL 适配器，适配器接口可配置以支持第三方扩展。适用于需要在 Rails 项目中使用 SQL 视图或物化视图的开发者。",
+   "highlights": [
+    "提供 scenic:view 与 scenic:model 生成器，生成带版本号的 SQL 视图定义文件和对应迁移，支持 --materialized、--replace、--side-by-side、--database 等选项",
+    "支持物化视图，模型自带 refresh 方法，可选 concurrently 与 cascade 刷新参数，索引在视图更新后自动重新应用",
+    "内置 PostgreSQL 适配器，适配器通过 Scenic::Configuration 可配置；支持 Rails 多数据库并可通过 database.yml 配置自定义 views_paths 与 migrations_paths"
+   ],
+   "use_cases": [
+    "在 Rails 项目中使用 SQL 视图并让 ActiveRecord 模型直接基于视图查询",
+    "需要对物化视图做周期性刷新或以 side_by_side 策略减少更新期间的查询锁定",
+    "在 Rails 多数据库配置中对次要数据库创建和管理视图"
+   ]
+  },
+  "sha": "23698a762f66",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "feb10fced06c": {
+  "identity": {
+   "one_liner": "基于 SIMD 的 CSV 解析库，附可扩展的表格数据 CLI 工具",
+   "review": "zsv 由 C 编写的 zsvlib 解析库和 CLI 工具组成，通过 SIMD 指令加速 CSV 解析，也可解析通用分隔符与固定宽度格式及多行表头。CLI 提供 select、sql、2json、2db、sheet 等子命令，可通过编译为共享库的方式扩展。默认采用 Excel 兼容的 CSV 解析定义，要求 UTF8 输入。",
+   "highlights": [
+    "提供库与 CLI 两种形态，支持 fast（SIMD 加速）与 compat 两种解析器，并可 --parallel 多线程解析",
+    "CLI 包含 select、count、sql、flatten、serialize、2json、2db、compare、sheet 等命令",
+    "支持通用分隔符、固定宽度、多行表头、任意流输入，可编译至 macOS、Linux、Windows、BSD 与 WebAssembly"
+   ],
+   "use_cases": [
+    "在终端中对 CSV 数据进行查询、统计、格式转换（JSON/sqlite3/TSV）与交互式浏览",
+    "以 C 库形式嵌入应用，或用任意语言编译成共享库编写自定义扩展",
+    "解析通用分隔符（如管道分隔）或固定宽度的表格数据"
+   ]
+  },
+  "sha": "feb10fced06c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17ddd08b74d7": {
+  "identity": {
+   "one_liner": "本地运行的 text-to-SQL 代理，生成 OSI 语义层并规划、澄清、调试 SQL",
+   "review": "SQL Coder 是一个本地运行的 SQL 开发代理，将自然语言问题转为可审查、可执行的 SQL。它连接数据库读取模式与值分布，自动生成符合 OSI 标准的 YAML 语义文件；先出查询计划经人工批准后才写 SQL，遇到歧义时发出结构化澄清而非猜测。支持 MySQL 与任意 Chat Completions 兼容模型端点，提供 CLI 与 Web 界面两条使用路径，除模型端点和数据库外不发出外部请求。",
+   "highlights": [
+    "自动读取数据库模式、列类型和值分布，生成符合 OSI 标准、可本地修改的 YAML 语义文件",
+    "支持 CTE 级调试：整条语句、单个 CTE、CTE 内 SELECT 片段、UNION 分支可独立执行，执行前检查只读并受行数、字节和超时限制",
+    "内存模块按项目积累业务指标定义与查询约束，可按时间点或修订版本查看，并在后续会话中注入为上下文"
+   ],
+   "use_cases": [
+    "代理需在受批准定义约束下查询内部数仓或运营数据库的场景",
+    "业务知识分散于文档和个人经验、需要按项目沉淀为可追溯记忆的团队",
+    "需要生成过程可审查、输出可追踪、执行严格只读的数据查询工作"
+   ]
+  },
+  "sha": "17ddd08b74d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f3245effb153": {
+  "identity": {
+   "one_liner": "将 Claude Code 会话 JSONL 归档进 SQLite 的 Rust 命令行工具，支持 FTS5 全文检索。",
+   "review": "claude-vault 读取 ~/.claude/projects/ 下的 JSONL 会话文件，提取 user 与 assistant 消息并写入 SQLite 数据库，建立 FTS5 索引用于跨会话全文搜索。它以 UUID 去重保证重复导入安全，可通过 Claude Code hooks（PreCompact、SessionEnd）自动归档，被过滤的内容包括工具结果、系统标签与元消息。适用于需在 JSONL 文件被自动清理后仍能检索历史的用户。单二进制运行，Linux 预编译版需 glibc 2.34+。",
+   "highlights": [
+    "提供 FTS5 全文搜索（含 Porter 词干化）及中日韩文字子串匹配、全角/半角等价匹配",
+    "支持 import、search、list、export、delete、stats、verify 等子命令，export 可输出 Markdown/JSON/纯文本",
+    "通过 PreCompact 与 SessionEnd hooks 自动归档；SQLite 采用 WAL 模式，单二进制零运行时依赖"
+   ],
+   "use_cases": [
+    "在 cleanupPeriodDays 自动删除或 /compact 压缩后仍检索 Claude Code 会话历史",
+    "跨会话、按项目或时间范围（--since/--until）搜索关键词",
+    "将历史会话导出为 Markdown/JSON/纯文本，或在 Claude Code 会话内以 --json 输出供解析"
+   ]
+  },
+  "sha": "f3245effb153",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7b125cf0c2b": {
+  "identity": {
+   "one_liner": "基于 plan/apply 工作流的 PostgreSQL 声明式 schema 管理工具",
+   "review": "pistachio 是用 Go 编写的 PostgreSQL 声明式 schema 管理工具，用户在 SQL 文件中描述期望结构，工具通过 pg_query_go（PostgreSQL 18 语法解析器）计算文件与数据库的差异并生成 DDL，plan 预览、apply 执行，无需维护迁移历史。支持 Aurora DSQL、事务执行、--allow-drop 控制删除、plan 文件及离线 git diff。CREATE EXTENSION、ROLE 与 GRANT 不在管理范围内。",
+   "highlights": [
+    "通过 `pista plan`/`pista apply` 比较 SQL 文件与数据库并执行差异 DDL，不保留迁移历史",
+    "对象删除需 `--allow-drop` 按类型显式允许，支持 `--with-tx` 单事务执行与 `CONCURRENTLY` 索引标记",
+    "管理表、列、约束、索引、视图、枚举、域、复合类型、序列、触发器、策略与注释，1.81.0 起支持 Aurora DSQL"
+   ],
+   "use_cases": [
+    "以 SQL 文件为单一事实来源、希望免去迁移脚本历史管理的 PostgreSQL schema 管理",
+    "需要预览 DDL 影响并在事务或离线环境审查 schema 变更的开发流程",
+    "从现有数据库导出 schema 并拆分为按对象管理的多文件结构"
+   ]
+  },
+  "sha": "a7b125cf0c2b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "903b5c35f375": {
+  "identity": {
+   "one_liner": "开源在线状态监控系统，基于 Cloudflare Workers + Postgres 或单 Docker 容器运行",
+   "review": "OpenUptime 是一个开源（MIT）的正常运行时间监控与状态页系统，提供 HTTP/关键词、TCP、DNS、WebSocket、心跳推送、数据库、域名到期、RPC 节点等多种监控类型，并支持事件管理、公共状态页和多渠道告警。可部署到 Cloudflare Workers（需外网可达的 Postgres，Queue 需付费计划）或以单容器方式用 Docker Compose 自托管，适合需要自建监控基础设施的团队。",
+   "highlights": [
+    "支持 HTTP/HTTPS（关键词匹配、慢响应告警）、TCP、DNS、WebSocket、心跳推送、PostgreSQL/MySQL/Redis、域名到期、EVM/Solana RPC 节点等多类监控，并可自建探针进行多区域检测",
+    "提供事件确认/分配/事后分析、维护窗口、公开状态页、Email/RSS 订阅、状态徽章，以及 Slack/Discord/Telegram/PagerDuty/webhook 等多种告警渠道和升级提醒",
+    "通过 MCP 服务器（/api/mcp，OAuth 或 API key 鉴权）允许 AI 代理管理监控项、事件和状态页，并提供 REST API、JSON 导入导出和工作区/角色管理"
+   ],
+   "use_cases": [
+    "团队自托管网站与服务可用性监控，并对外发布公开状态页",
+    "为 cron 任务和后台进程配置心跳推送监控，检测任务是否按时执行",
+    "通过 MCP 接口让 AI 代理或自动化脚本管理监控项、事件与告警"
+   ]
+  },
+  "sha": "903b5c35f375",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a75aad959c4": {
+  "identity": {
+   "one_liner": "基于 .NET/C# 的分布式 SQL 数据库，SQL 接口 + Raft 复制的事务性 KV 存储层",
+   "review": "CamusDB 是用 C# 在 .NET 上实现的分布式 SQL 数据库，底层为 Raft 复制的键值存储，底层持久化使用 RocksDB，客户端经 JSON/HTTP 或 gRPC API 访问。默认提供可串行化隔离与强一致性，采用悲观两阶段锁与等待-死亡死锁避免，跨分区写入经两阶段提交协调。README 说明其已用于生产但部分特性较新，API 与存储格式可能在版本间变化。适合需要 SQL 接口、Raft 复制与数据库分支等机制的场景。",
+   "highlights": [
+    "事务默认可串行化、强一致，采用悲观两阶段锁与谓词锁，等待-死亡策略避免死锁，跨分区写入使用两阶段提交",
+    "支持写时复制数据库分支（CREATE DATABASE … BRANCH FROM）、已删除对象恢复（SHOW ORPHAN TABLES / RELINK）与时间旅行读取（AS OF SYSTEM TIME）",
+    "引擎为单一 .NET 进程，可编译为 WebAssembly 运行浏览器内集群演示，支持 C# 扩展（标量函数、触发器、存储过程）"
+   ],
+   "use_cases": [
+    "需要 Raft 复制与可串行化事务保证的分布式 SQL 工作负载",
+    "通过写时复制分支创建可写数据库副本，用于隔离的测试或暂存环境",
+    "需要读取历史快照以回溯误删或被覆盖数据的场景"
+   ]
+  },
+  "sha": "1a75aad959c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2df6b58f9d67": {
+  "identity": {
+   "one_liner": "纯函数式风格的 Erlang 数据库迁移引擎，用普通 SQL 升级 PostgreSQL/MySQL 表结构",
+   "review": "该库提供 pure_migrations:migrate/3 接口，按数字前缀严格递增的顺序执行迁移脚本目录中的 SQL，已应用的脚本通过历史表跳过，逻辑幂等可重复执行。仅依赖 kernel 和 stdlib，事务与查询处理函数由调用方注入，可搭配任意 PostgreSQL/MySQL Erlang 客户端库。限制：只支持 up 迁移无回滚；MySQL 无事务 DDL，失败脚本前的已应用脚本会保留；引擎自身不加锁，并发需自行串行化。",
+   "highlights": [
+    "通过 migrate/3 接收脚本目录路径、事务处理函数 FTx 和查询执行函数 FQuery，迁移逻辑幂等，重复执行时自动跳过已应用脚本",
+    "生产代码无第三方依赖，数据库库可自由选择，README 列出 epgsql、p1_pgsql、mysql-otp 三个经 CI 验证的集成组合",
+    "支持事务范围 advisory lock（PostgreSQL）和命名锁（MySQL）的并发串行化模式，并给出对应示例"
+   ],
+   "use_cases": [
+    "在 Erlang/OTP 项目中需要以纯 SQL 脚本方式管理 PostgreSQL 或 MySQL 表结构版本",
+    "希望迁移工具不绑定特定数据库客户端库，由团队自选驱动及版本",
+    "需要迁移逻辑可重复执行且副作用外置到调用方、便于测试模块契约的场景"
+   ]
+  },
+  "sha": "2df6b58f9d67",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c96730c03de": {
+  "identity": {
+   "one_liner": "自托管的编码代理证据库，追踪 AI 代码到合并",
+   "review": "Sediment 是一个开源（AGPL-3.0）、可自托管的编码代理证据存储系统。它在用户自己的基础设施上关联模型调用、代码变更、开发者决策与 CI 结果，追踪 AI 代码从接受、评审到合并的过程。安装脚本支持 macOS、Debian 和 Ubuntu，通过 sediment server 启动本地服务。仓库描述还提到可用于比较模型和从开发工作流构建训练数据集。",
+   "highlights": [
+    "将模型调用、代码变更、开发者决策和 CI 结果关联存储在自有基础设施上",
+    "提供模型对比报告，可按仓库统计 CI 通过率等指标",
+    "支持为 Claude Code、Codex、Cursor、pi、Copilot Chat 配置数据捕获"
+   ],
+   "use_cases": [
+    "追踪 AI 生成代码在评审、CI 与合并各环节的流转情况",
+    "按 CI 通过率等指标对比不同模型在仓库中的表现",
+    "从真实开发工作流数据构建训练数据集"
+   ]
+  },
+  "sha": "3c96730c03de",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0904239b67df": {
+  "identity": {
+   "one_liner": "自托管的移动端深度链接、归因、推送与应用内消息平台",
+   "review": "Grovs 后端是一个基于 Rails 8.1、PostgreSQL 16 与可选 ClickHouse 构建的移动增长平台 API，提供深度链接、归因、实时分析和推送（APNs/FCM），通过 Docker Compose 或 Kamal 自托管部署，支持多租户运行多个应用。其 Enterprise 版本（GROVS_EE 标志启用）才包含用户分群、推送活动、应用内消息和 journeys 等功能；项目自身声明不向广告网络回传安装或事件数据。",
+   "highlights": [
+    "提供深度链接（含延迟深度链接）、安装/打开/推荐归因与实时分析仪表板，支持可选的 ClickHouse 作为事件存储与读路径",
+    "通过 RPush 支持 APNs 与 FCM 推送通知，支持自定义域名、Branch.io/AppsFlyer 旧链接迁移以及面向 AI 助手的 MCP Server",
+    "按子域路由架构划分 api./sdk./go./preview./mcp. 接口，事件经 Redis 队列分批写入每日统计，多租户支持多应用"
+   ],
+   "use_cases": [
+    "在自有基础设施（AWS/Azure/GCP/本地）上为 iOS 与 Android 应用运行深度链接、归因与推送服务",
+    "需要多应用共用一个自托管实例并自定义链接域名的移动开发团队",
+    "希望将现有 Branch.io 或 AppsFlyer 链接迁移到自托管平台的项目"
+   ]
+  },
+  "sha": "0904239b67df",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "59b7c16a46d9": {
+  "identity": {
+   "one_liner": "基于 Go 与 MyGo 的零 CGO 原生桌面邮件客户端，支持 macOS 与 Windows。",
+   "review": "Plume 是一个开源的桌面邮件客户端，采用纯 Go 零 CGO 构建，面向需要管理多个 IMAP/SMTP 邮箱的用户。它通过 IMAP IDLE 实现实时收信，使用 SQLite（WAL+FTS5）做本地缓存与全文检索，内置 AI 助手用于摘要与回复建议。构建需 Go 1.27+，基于 GPL-3.0 协议开源。",
+   "highlights": [
+    "支持 Gmail、QQ、163、iCloud 及任意 IMAP/SMTP 邮箱，提供统一收件箱与 UID 增量同步",
+    "内置 IMAP IDLE 实时推送，不支持时降级为 30 秒长连接保活",
+    "内置 DeepSeek、OpenAI、通义千问、Ollama 等 AI 模型接入，用于摘要与快捷回复；本地缓存基于纯 Go SQLite（WAL + FTS5）"
+   ],
+   "use_cases": [
+    "需要在单一客户端统一管理多个 IMAP/SMTP 邮箱账号",
+    "希望在桌面端使用本地全文检索与邮件空间清理",
+    "需要邮件摘要、回复建议等 AI 辅助功能，可接入云端或 Ollama 本地模型"
+   ]
+  },
+  "sha": "59b7c16a46d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a2b6ab72b73": {
+  "identity": {
+   "one_liner": "以发起人持股为门槛的印度股票基本面筛选器",
+   "review": "面向印度 NSE/BSE 全市场股票的筛选工具，读取每家上市公司公布的财务报表，先以发起人持股≥60%为准入门槛，再对六个加权维度打分并给出合理估值区间，输出买入/持有/回避结论。纯 Python 3.11+ 标准库实现，无需安装依赖或 API key，爬取状态存于本地 SQLite 且可断点续传。README 明确说明未经回测、不构成投资建议。",
+   "highlights": [
+    "索引全部 7,633 个上市代码，抓取资产负债表、利润表、现金流、比率及季度持股数据，支持断点续爬与按需读取",
+    "六维加权评分（发起人、资产负债表、盈利、成长、现金流、估值），缺失数据会降低置信度而非静默重加权",
+    "硬性红旗（质押、发起人减持、长期亏损等）强制 AVOID，估值结论与评分相互约束不能矛盾"
+   ],
+   "use_cases": [
+    "按发起人持股与财务六维筛选印度全市场股票并导出 CSV",
+    "查看单家公司十年财务表、EPS 阶梯与合理 P/E 的拆解计算",
+    "以 10 年期 G-Sec 加风险溢价的门槛利率自行验证估值逻辑的研究用途"
+   ]
+  },
+  "sha": "7a2b6ab72b73",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5996be70abcb": {
+  "identity": {
+   "one_liner": "自托管 AI 代理应用，每个代理有邮箱、审批机制，Rails+SQLite 实现",
+   "review": "Lanyard 是一个自托管 Rails 应用，为家庭或小团队运行 AI 代理。每个代理拥有固定名称、邮箱地址、独立线程、指令、模型配置，可选配虚拟机作为其“电脑”。代理可通过 Gmail、Linear 及 MCP 服务器连接器工作，经邮件、Campfire 或 Concourse 网络被联络，执行风险操作前默认请求批准。技术栈为 Rails + SQLite 加 Node sidecar（Pi Durable）。部署需 Ruby 4.0.10、SQLite 3、Node 22.19+，支持 Docker/Kamal 部署，登录仅支持 OpenID Connect。项目处于 1.0 之前阶段，跟踪 Rails main 分支，版本间可能存在变更。",
+   "highlights": [
+    "每个代理具备独立邮箱地址、指令、模型配置和例程，可通过 Gmail、Linear 及任意 MCP 服务器等连接器操作工具",
+    "支持为代理分配虚拟机（Sprites、SSH 机器或本地文件夹）执行命令，默认在风险操作前请求用户批准",
+    "单实例部署面向一个团队，通过 Docker/Kamal 自托管，登录依赖 OpenID Connect 提供者，应用不存储密码"
+   ],
+   "use_cases": [
+    "家庭或小团队自托管运行带独立邮箱和审批机制的 AI 代理",
+    "需要代理间通信的场景：代理可通过 Concourse 网络跨厂商互相询问并回复",
+    "需要代理执行定时任务或通过邮件、Telegram、短信、iMessage 等渠道联络的部署"
+   ]
+  },
+  "sha": "5996be70abcb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9bf16057f509": {
+  "identity": {
+   "one_liner": "将多个 Mistral Vibe/Studio 账号聚合为 OpenAI 兼容网关的 Node.js 服务端。",
+   "review": "Mistral Vibe Gateway 是可独立部署的 Node.js 服务端网关，接收标准 OpenAI Chat Completions 请求并路由到多个 Mistral Vibe Code/Studio 账号，在额度耗尽或限流时切换账号，并提供 PKCE 登录、Web 控制台与 SQLite 统计。适合需要统一管理多账号接入 Cursor、Open WebUI 等客户端的用户。需自备账号并遵守 Mistral 服务条款，仅实现 models 与 chat/completions 两类接口。",
+   "highlights": [
+    "提供 OpenAI 兼容的 GET /v1/models 与 POST /v1/chat/completions 接口，支持流式 SSE 与非流式 JSON",
+    "支持多账号池调度（智能均衡、最少并发、轮询、最低额度优先）与 Vibe/Studio 双额度自动回退",
+    "内置 Web 控制台与 SQLite 统计，记录按模型、账号、Key、会话维度的 Token 用量与估算成本；支持 Docker Compose 或 Node.js >= 22.23.1 直接运行"
+   ],
+   "use_cases": [
+    "让 Cursor、Open WebUI、Cherry Studio、ChatBox、OpenAI SDK 等客户端接入 Mistral Vibe",
+    "聚合多个 Mistral 账号，统一管理额度、并发、冷却和模型可用性",
+    "需要 Web 管理后台、请求日志和成本统计但不引入额外数据库依赖的自托管场景"
+   ]
+  },
+  "sha": "9bf16057f509",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d755d2f9bab3": {
+  "identity": {
+   "one_liner": "FastAPI 后端脚手架，集成 JWT/RBAC、SQLAlchemy 与 LangGraph RAG",
+   "review": "这是一个从既有项目抽取的 Python 3.11 FastAPI 起点模板，提供分层结构、统一响应、请求追踪、JWT 与角色鉴权、SQLAlchemy（默认 SQLite，可切 MySQL）、可选 Redis，以及 LangGraph 对话与 Markdown 知识检索。面向需要复制后快速接入业务模块的开发者；注意 Markdown 索引需重启服务重建，已有表结构变更需单独迁移。",
+   "highlights": [
+    "提供 JWT 与角色鉴权、统一响应格式及 X-Trace-Id 请求追踪，含 health/ready 检查端点",
+    "支持 SQLite 默认存储并可切换 MySQL，Redis 可选接入，均提供 Docker Compose 启动方式",
+    "内置 LangGraph 工作流的 rag 与 chat 两种模式，rag 模式检索 KNOWLEDGE_DIR 下 UTF-8 Markdown 并返回片段出处"
+   ],
+   "use_cases": [
+    "需要现成鉴权与分层结构的新后端项目起步",
+    "基于本地 Markdown 文档搭建检索问答（RAG）服务",
+    "对接 OpenAI 兼容模型 API 的对话应用开发"
+   ]
+  },
+  "sha": "d755d2f9bab3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87a5e99a75ab": {
+  "identity": {
+   "one_liner": "基于内容过滤的电商服装个性化推荐系统，Laravel/PHP 实现",
+   "review": "一个面向时尚电商平台的服务端项目，按描述实现基于内容过滤（Content-Based Filtering）的服装搭配个性化推荐，后端使用 Laravel + PHP，前端为 Blade 模板，数据库采用 MySQL 与 TiDB，并集成 Midtrans 支付与 RajaOngkir 物流。README 内容为 Laravel 框架默认说明，未包含该项目本身的安装、运行与推荐算法细节。",
+   "highlights": [
+    "采用 Content-Based Filtering 方式生成服装（Outfit）个性化推荐",
+    "后端基于 Laravel + PHP，前端使用 Blade 模板",
+    "集成 Midtrans 支付网关与 RajaOngkir 运费服务，使用 MySQL 和 TiDB 数据库"
+   ],
+   "use_cases": [
+    "时尚电商平台的服装/搭配个性化推荐功能",
+    "内容过滤推荐算法的学习或研究案例",
+    "Laravel 技术栈电商后端开发的参考实现"
+   ]
+  },
+  "sha": "87a5e99a75ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

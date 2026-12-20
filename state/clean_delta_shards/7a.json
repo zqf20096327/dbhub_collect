@@ -44539,5 +44539,474 @@
    ]
   ],
   "at": "2026-12-17"
+ },
+ "5a68457e42af+2": {
+  "fn": "Juliest88/mysql-node-express",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    11,
+    4,
+    11,
+    [
+     "CI",
+     "Release",
+     "Source coverage gate",
+     "Node.js",
+     "Express",
+     "MySQL",
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    11,
+    12,
+    11,
+    12
+   ],
+   [
+    "replace",
+    12,
+    13,
+    12,
+    13,
+    [
+     "**Tutorial:** Building a REST API with Node.js, Express and MySQL on DEV Community"
+    ]
+   ],
+   [
+    "equal",
+    13,
+    15,
+    13,
+    15
+   ],
+   [
+    "replace",
+    15,
+    29,
+    15,
+    16,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    29,
+    46,
+    16,
+    33
+   ],
+   [
+    "replace",
+    46,
+    54,
+    33,
+    41,
+    [
+     "|Interface|Address|",
+     "|---------------------------------|------------------------------------|",
+     "|API|<http://localhost:3331/api/v1/users>|",
+     "|Readiness|<http://localhost:3331/health>|",
+     "|Liveness|<http://localhost:3331/live>|",
+     "|Swagger UI|<http://localhost:3331/api-docs/>|",
+     "|Scalar (when bundle is installed)|<http://localhost:3331/reference>|",
+     "|OpenAPI JSON|<http://localhost:3331/openapi.json>|"
+    ]
+   ],
+   [
+    "equal",
+    54,
+    71,
+    41,
+    58
+   ],
+   [
+    "replace",
+    71,
+    107,
+    58,
+    59,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    107,
+    109,
+    59,
+    61
+   ],
+   [
+    "replace",
+    109,
+    117,
+    61,
+    69,
+    [
+     "|Component|Responsibility|",
+     "|----------------|-----------------------------------------------------------|",
+     "|`server.ts`|Composition root, adapters, startup and graceful shutdown|",
+     "|`app.ts`|Express factory, middleware composition and route mounting|",
+     "|`modules/auth/`|Login, refresh, logout, access tokens and session storage|",
+     "|`modules/users/`|Registration, public user projection and admin operations|",
+     "|`shared/`|Database, Redis, errors, logging and common HTTP middleware|",
+     "|`config/`|Validated environment settings and OpenAPI contract|"
+    ]
+   ],
+   [
+    "equal",
+    117,
+    124,
+    69,
+    76
+   ],
+   [
+    "replace",
+    124,
+    153,
+    76,
+    77,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    153,
+    163,
+    77,
+    87
+   ],
+   [
+    "replace",
+    163,
+    164,
+    87,
+    88,
+    [
+     "See architecture decisions and engineering rules. Factory functions and object contracts are used instead of an unnecessary class hierarchy. Repository-specific row validators live alongside their SQL adapters in `repositories/*.rows.ts`; services consume validated records through ports, not raw database results."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    171,
+    88,
+    95
+   ],
+   [
+    "replace",
+    171,
+    207,
+    95,
+    96,
+    [
+     "…（36 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    207,
+    217,
+    96,
+    106
+   ],
+   [
+    "replace",
+    217,
+    218,
+    106,
+    107,
+    [
+     "See tooling layout for the entry points."
+    ]
+   ],
+   [
+    "equal",
+    218,
+    223,
+    107,
+    112
+   ],
+   [
+    "replace",
+    223,
+    237,
+    112,
+    126,
+    [
+     "|Method|Path relative to prefix|Access|Success|",
+     "|------|-----------------------|-------------|-------|",
+     "|POST|`/`|Public|202|",
+     "|POST|`/login`|Public|200|",
+     "|POST|`/refresh`|Refresh token|200|",
+     "|POST|`/logout`|Refresh token|204|",
+     "|GET|`/whoami`|Authenticated|200|",
+     "|PATCH|`/me`|Authenticated|200|",
+     "|PATCH|`/me/password`|Authenticated|204|",
+     "|GET|`/`|Admin|200|",
+     "|GET|`/id/:id`|Admin|200|",
+     "|GET|`/username/:username`|Admin|200|",
+     "|PATCH|`/id/:id`|Admin|200|",
+     "|DELETE|`/id/:id`|Admin|204|"
+    ]
+   ],
+   [
+    "equal",
+    237,
+    240,
+    126,
+    129
+   ],
+   [
+    "replace",
+    240,
+    241,
+    129,
+    130,
+    [
+     "Authenticated requests use `Authorization: Bearer <token>`. Login returns public user fields, an access JWT in `token`, and `refresh_token`. The refresh flow does not require a Bearer access token. Listing returns an array and supports cursor pagination (`limit` 1–100, default 100; `after` default 0). An empty list is a successful response. When more results exist, the response includes a relative Link header with rel=\"next\"; the JSON array contract is unchanged."
+    ]
+   ],
+   [
+    "equal",
+    241,
+    242,
+    130,
+    131
+   ],
+   [
+    "replace",
+    242,
+    243,
+    131,
+    132,
+    [
+     "The OpenAPI contract defines request and response schemas. Swagger and optional Scalar share that contract. Registration, login, refresh, logout, readiness, and liveness explicitly opt out of the default Bearer requirement; refresh and logout still require a refresh token in the request body. Open `bruno/` in Bruno for sample requests; configure tokens locally and never commit credentials."
+    ]
+   ],
+   [
+    "equal",
+    243,
+    248,
+    132,
+    137
+   ],
+   [
+    "replace",
+    248,
+    249,
+    137,
+    138,
+    [
+     "Use .env.example as the local configuration reference. `make setup` generates missing secrets. Node loads the environment file natively; dotenv and nodemon are unnecessary."
+    ]
+   ],
+   [
+    "equal",
+    249,
+    250,
+    138,
+    139
+   ],
+   [
+    "replace",
+    250,
+    268,
+    139,
+    157,
+    [
+     "|Settings|Purpose|",
+     "|-------------------------------------------------------------|----------------------------------------------------------------------|",
+     "|`NODE_ENV`, `PORT`|Runtime environment and port (3331 by default)|",
+     "|`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_DATABASE`|Runtime database connection|",
+     "|`DB_ROOT_PASSWORD`|Local Compose database setup|",
+     "|`DB_CONN_LIMIT`, `DB_QUEUE_LIMIT`, `DB_CONNECT_TIMEOUT_MS`|Pool and connection limits|",
+     "|`DB_OPERATION_TIMEOUT_MS`|MySQL checkout, command or transaction deadline (default: 5 s)|",
+     "|`DB_SERVER_PUBLIC_KEY`|Local RSA authentication key|",
+     "|`DB_TLS_CA`|Trusted CA file; required in production|",
+     "|`DB_MIGRATION_USER`, `DB_MIGRATION_PASSWORD`|Separate production migration credentials|",
+     "|`SECRET_JWT`, `JWT_ALGORITHM`, `JWT_EXPIRES_IN`|Signing configuration|",
+     "|`JWT_ISSUER`, `JWT_AUDIENCE`|Expected JWT scope; set the same values on all replicas|",
+     "|`JWT_LEGACY_ACCEPT_UNTIL`|Optional UTC cutoff for old unscoped tokens (at most seven days ahead)|",
+     "|`LOGIN_RATE_LIMIT_HMAC_SECRET`|Independent login-account quota secret (at least 32 bytes)|",
+     "|`TRUST_PROXY_CIDRS`|Explicit trusted reverse-proxy IP addresses or CIDRs|",
+     "|`REDIS_URL`, `REDIS_RATE_LIMIT_MODE`|Production TLS Redis; memory mode for development and test only|",
+     "|`BCRYPT_ROUNDS`, `REQUEST_LIMIT`, `CORS_ORIGINS`|Password and HTTP security controls|",
+     "|`METRICS_TOKEN`|Optional metrics credential; empty disables endpoint|"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    293,
+    157,
+    182
+   ],
+   [
+    "replace",
+    293,
+    327,
+    182,
+    183,
+    [
+     "…（34 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    365,
+    183,
+    221
+   ],
+   [
+    "replace",
+    365,
+    385,
+    221,
+    241,
+    [
+     "|Command|Purpose|",
+     "|-----------------------------------|-----------------------------------------------------------------------------------------|",
+     "|`make test`|Unit and API tests|",
+     "|`make quality`|Source coverage gate: 100% lines, branches and functions|",
+     "|`make coverage-integration`|Include real database execution|",
+     "|`make architecture`|TypeScript AST-based source dependency checks and cycles|",
+     "|`make api-lint`|Local OpenAPI preflight and Redocly|",
+     "|`make deprecated`|Fail tests on emitted Node deprecation warnings|",
+     "|`make dead-code`|Knip unused-code analysis|",
+     "|`make duplicates`|jscpd analysis of source, scripts, unit and integration tests|",
+     "|`make architecture-deep`|Dependency Cruiser source dependency graph|",
+     "|`make architecture-parity`|Dependency Cruiser and comparison fixtures for both architecture scanners|",
+     "|`make deprecated-static`|Static deprecated Node API checks|",
+     "|`make types`|TypeScript type checking|",
+     "|`make api-lint-full`|Local preflight followed by Redocly OpenAPI validation|",
+     "|`make api-lint-parity`|OpenAPI tooling regression fixtures|",
+     "|`make api-html`|Static API documentation|",
+     "|`make api-breaking BASE_REF=v2.0.0`|API compatibility comparison using locally installed oasdiff; choose an existing baseline|",
+     "|`make audit`|Root npm dependency audit|",
+     "|`make outdated`|Dependency version status|"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    409,
+    241,
+    265
+   ],
+   [
+    "replace",
+    409,
+    410,
+    265,
+    266,
+    [
+     "See verification records for dated results and their scope. Check the CI run for the exact commit before relying on a result. Coverage of application TypeScript does not measure shell scripts or prove security."
+    ]
+   ],
+   [
+    "equal",
+    410,
+    508,
+    266,
+    364
+   ],
+   [
+    "replace",
+    508,
+    509,
+    364,
+    365,
+    [
+     "Run `make redis-up`, `make redis-status` or `make redis-down` to manage the local service. `make integration` includes a real Redis shared-counter test; start both databases first. See verification records for the distinction between local unit/API checks and real-service integration results."
+    ]
+   ],
+   [
+    "equal",
+    509,
+    520,
+    365,
+    376
+   ],
+   [
+    "replace",
+    520,
+    521,
+    376,
+    377,
+    [
+     "Leave `TRUST_PROXY_CIDRS` empty for direct connections. Set it only to the comma-separated IP addresses or CIDRs of the reverse proxies you operate or explicitly trust in the deployed request path. Configure the edge to sanitize forwarded headers and restrict direct access to the origin. Do not use broad networks shared with clients. See Express behind proxies."
+    ]
+   ],
+   [
+    "equal",
+    521,
+    557,
+    377,
+    413
+   ],
+   [
+    "replace",
+    557,
+    571,
+    413,
+    414,
+    [
+     "…（14 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    571,
+    625,
+    414,
+    468
+   ],
+   [
+    "replace",
+    625,
+    627,
+    468,
+    470,
+    [
+     "AGENTS.md indexes the shared engineering and review standards.",
+     "The version-controlled .greptile configuration uses"
+    ]
+   ],
+   [
+    "equal",
+    627,
+    634,
+    470,
+    477
+   ],
+   [
+    "replace",
+    634,
+    636,
+    477,
+    478,
+    [
+     "ISC. See the LICENSE file and the declaration in package.json."
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
  }
 }

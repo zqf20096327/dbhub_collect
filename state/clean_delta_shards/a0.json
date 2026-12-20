@@ -41696,5 +41696,3563 @@
    ]
   ],
   "at": "2026-12-17"
+ },
+ "b6f1d2cdbb8c+2": {
+  "fn": "snykk/go-rest-boilerplate",
+  "clean_ver": "2",
+  "raw_lines": 6,
+  "ops": [
+   [
+    "equal",
+    0,
+    6,
+    0,
+    6
+   ],
+   [
+    "replace",
+    6,
+    7,
+    6,
+    7,
+    [
+     "authentication and in-process events. docs/extending.md shows where everything else plugs"
+    ]
+   ],
+   [
+    "equal",
+    7,
+    14,
+    7,
+    14
+   ],
+   [
+    "replace",
+    14,
+    15,
+    14,
+    15,
+    [
+     " Client IPs come from `X-Forwarded-For` only behind trusted proxies."
+    ]
+   ],
+   [
+    "equal",
+    15,
+    17,
+    15,
+    17
+   ],
+   [
+    "replace",
+    17,
+    18,
+    17,
+    18,
+    [
+     " ports belong to the use cases, and a test enforces the import rules."
+    ]
+   ],
+   [
+    "equal",
+    18,
+    19,
+    18,
+    19
+   ],
+   [
+    "replace",
+    19,
+    20,
+    19,
+    20,
+    [
+     " commit or roll back together; updates hold the entity's row lock."
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    20,
+    21
+   ],
+   [
+    "replace",
+    21,
+    22,
+    21,
+    22,
+    [
+     " with bcrypt password hashing and random codes and tokens for a sign-in module."
+    ]
+   ],
+   [
+    "equal",
+    22,
+    23,
+    22,
+    23
+   ],
+   [
+    "replace",
+    23,
+    24,
+    23,
+    24,
+    [
+     " does not wire it; a feature that sends mail does, as docs/extending.md shows."
+    ]
+   ],
+   [
+    "equal",
+    24,
+    25,
+    24,
+    25
+   ],
+   [
+    "replace",
+    25,
+    26,
+    25,
+    26,
+    [
+     " formatted output."
+    ]
+   ],
+   [
+    "equal",
+    26,
+    28,
+    26,
+    28
+   ],
+   [
+    "replace",
+    28,
+    34,
+    28,
+    34,
+    [
+     " - the service, version and environment on every record;",
+     " - the request, trace and span IDs of the request, and the file and line of the logging call;",
+     " - one record per request with its query and body, redacted by key, the caller and, for an unexpected",
+     " error, the code path from the gateway that met it up through the use case;",
+     " - secrets redacted;",
+     " - a level that operators change while the service runs."
+    ]
+   ],
+   [
+    "equal",
+    34,
+    35,
+    34,
+    35
+   ],
+   [
+    "replace",
+    35,
+    41,
+    35,
+    41,
+    [
+     " - W3C trace context from callers;",
+     " - a span per request named after its route, and one per SQL query;",
+     " - request durations per route, query durations, connection pool statistics and Go runtime metrics;",
+     " - both pushed over OTLP/HTTP to a collector;",
+     " - request IDs equal to the trace ID;",
+     " - a compose profile with an OpenTelemetry Collector and Jaeger."
+    ]
+   ],
+   [
+    "equal",
+    41,
+    45,
+    41,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     " architecture's import rules as a test."
+    ]
+   ],
+   [
+    "equal",
+    46,
+    47,
+    46,
+    47
+   ],
+   [
+    "replace",
+    47,
+    49,
+    47,
+    49,
+    [
+     " generated code.",
+     "- Example lines that grow the core into fuller services, each a branch of its own: see Examples."
+    ]
+   ],
+   [
+    "equal",
+    49,
+    75,
+    49,
+    75
+   ],
+   [
+    "replace",
+    75,
+    76,
+    75,
+    76,
+    [
+     "`make help` lists every target. AGENTS.md holds the rules for changing the code: architecture,"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    83,
+    76,
+    83
+   ],
+   [
+    "replace",
+    83,
+    84,
+    83,
+    84,
+    [
+     "|Variable|Default|Notes|"
+    ]
+   ],
+   [
+    "equal",
+    84,
+    85,
+    84,
+    85
+   ],
+   [
+    "replace",
+    85,
+    109,
+    85,
+    109,
+    [
+     "|`APP_ENV`|`development`|`development` or `production`|",
+     "|`SERVICE_NAME`|`go-rest-boilerplate`|The service in log records and traces|",
+     "|`HTTP_ADDR`|`:8080`||",
+     "|`HTTP_READ_HEADER_TIMEOUT`|`5s`|Go duration syntax|",
+     "|`HTTP_READ_TIMEOUT`|`15s`||",
+     "|`HTTP_WRITE_TIMEOUT`|`15s`||",
+     "|`HTTP_IDLE_TIMEOUT`|`60s`||",
+     "|`HTTP_SHUTDOWN_TIMEOUT`|`10s`|How long requests in flight may run after SIGTERM; the components get a second more to stop, then the resources as long again to close, so a container's stop grace period must exceed twice this (`deployment/compose.yml` sets 25s)|",
+     "|`HTTP_BODY_LIMIT_BYTES`|`1048576`||",
+     "|`HTTP_TRUSTED_PROXIES`|none|Comma-separated CIDRs of reverse proxies whose `X-Forwarded-For` is trusted|",
+     "|`HTTP_CORS_ALLOWED_ORIGINS`|`*` in development|Comma-separated; required in production|",
+     "|`LOG_LEVEL`|`info`|`debug`, `info`, `warn`, `error`|",
+     "|`LOG_FORMAT`|`text` in development, `json` in production|`text` or `json`|",
+     "|`LOG_SOURCE`|`true`|Adds `source`, the file and line of each logging call|",
+     "|`LOG_REDACT_KEYS`|none|Key names, comma-separated, matched whole and in any case: their values in a request's body or query are written as `[REDACTED]`|",
+     "|`LOG_BODY_MAX_BYTES`|`4096`|The longest request body or query a record keeps, after redaction; `0` keeps none|",
+     "|`SWAGGER_ENABLED`|`true` in development, `false` in production||",
+     "|`OTEL_EXPORTER_OTLP_ENDPOINT`|none|OTLP/HTTP base URL of the collector traces and metrics are pushed to, such as `http://collector:4318`; the other `OTEL_EXPORTER_OTLP_*` variables of the process environment also apply, and `OTEL_RESOURCE_ATTRIBUTES` adds resource attributes|",
+     "|`TRACING_SAMPLE_RATIO`|`1`|Share of new traces recorded, 0 to 1; a trace the caller sampled is always recorded; metrics are never sampled|",
+     "|`METRICS_EXPORT_INTERVAL`|`60s`|How often metrics are pushed|",
+     "|`ADMIN_TOKEN`|none|Bearer token of the operator endpoints under `/admin`, at least 32 characters; unset, they do not exist|",
+     "|`DATABASE_URL`|required|pgx connection string; pool settings through URL parameters such as `pool_max_conns`|",
+     "|`ARTICLE_DEFAULT_PAGE_SIZE`|`20`|Articles in a list that asks for no `limit`|",
+     "|`ARTICLE_MAX_PAGE_SIZE`|`100`|The most articles a list returns; not below `ARTICLE_DEFAULT_PAGE_SIZE`|"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    115,
+    109,
+    115
+   ],
+   [
+    "replace",
+    115,
+    116,
+    115,
+    116,
+    [
+     "|Method|Path|Success|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    117,
+    116,
+    117
+   ],
+   [
+    "replace",
+    117,
+    127,
+    117,
+    127,
+    [
+     "|GET|`/health`|200 while the process serves|",
+     "|GET|`/ready`|200 when the database answers, 503 otherwise|",
+     "|POST|`/v1/articles`|201 with `Location`|",
+     "|GET|`/v1/articles?limit=&offset=`|200, published articles, newest first|",
+     "|GET|`/v1/articles/{id}`|200 for a published article, 404 for a draft|",
+     "|GET|`/v1/articles/drafts?limit=&offset=`|200, drafts, newest first|",
+     "|GET|`/v1/articles/drafts/{id}`|200 for a draft|",
+     "|PATCH|`/v1/articles/{id}`|200|",
+     "|POST|`/v1/articles/{id}/publish`|200|",
+     "|DELETE|`/v1/articles/{id}`|204|"
+    ]
+   ],
+   [
+    "equal",
+    127,
+    134,
+    127,
+    134
+   ],
+   [
+    "replace",
+    134,
+    139,
+    134,
+    135,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    139,
+    143,
+    135,
+    139
+   ],
+   [
+    "replace",
+    143,
+    144,
+    139,
+    140,
+    [
+     "module card, internal/modules/article/README.md, and in the OpenAPI"
+    ]
+   ],
+   [
+    "equal",
+    144,
+    149,
+    140,
+    145
+   ],
+   [
+    "replace",
+    149,
+    168,
+    145,
+    164,
+    [
+     " - Every record carries `service`, `version` and `env`. Inside a request it also carries `request_id`,",
+     " `trace_id` and `span_id`, and with `LOG_SOURCE` it carries `source`, the file and line of the logging",
+     " call.",
+     " - Each request writes one access record, `http request`, with `method`, `route` (the route pattern, or",
+     " `unmatched`), `path` (as sent, escaped, cut at 2048 bytes), `status`, `bytes`, `duration_ms` and",
+     " `client_ip`, and, when they apply:",
+     " - `request.query`, the query's parameters as a JSON object, or a marker when the query does not parse;",
+     " - `request.body`, the body the handler read: when it is one JSON value, whatever its `Content-Type`, as",
+     " sent without the whitespace between its tokens; any other body, one the handler did not read to its",
+     " end, or one over 1 MiB, as a marker such as `[multipart/form-data, 5120 bytes]`;",
+     " - `code`, the problem's code, when the response is a problem;",
+     " - `errors`, when the problem lists invalid fields, as `validation_failed` does: the `field`, cut at 128",
+     " bytes, and `rule` of each, at most 20, with `errors_total`, their number, when there are more;",
+     " - `user_id`, when `auth.Authenticate` identified the caller;",
+     " - `error` and `error_stack`, for an unexpected error: its text and, when a gateway wrapped it with",
+     " `errstack`, the frames from that gateway up through the use case and the handler, without those of the",
+     " HTTP middleware (`httpserver`, `auth`), innermost first, at most 10;",
+     " - `panic` and `stack`, for a panic;",
+     " - the attributes that code on the request's path adds with `httpserver.AddLogAttrs`."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    173,
+    164,
+    169
+   ],
+   [
+    "replace",
+    173,
+    180,
+    169,
+    170,
+    [
+     "…（7 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    182,
+    170,
+    172
+   ],
+   [
+    "replace",
+    182,
+    199,
+    172,
+    189,
+    [
+     " - Levels: probes (`/health`, `/ready`) at `DEBUG`; a response with status 500 or more at `ERROR`, with 400",
+     " or more at `WARN`, and any other at `INFO`; a request that panicked at `ERROR`, whatever its status or",
+     " path. `LOG_LEVEL=warn` keeps refused requests and server errors only. A record the level filters out is",
+     " never built, so it costs no parsing or redaction.",
+     " - Redaction: in every record, the value of a key that contains `password`, `passwd`, `secret`, `token`,",
+     " `authorization`, `cookie`, `api_key`, `apikey` or `private_key`, in any case, is written as `[REDACTED]`.",
+     " In `request.query` and `request.body` that holds at any depth, inside arrays too, and also for the key",
+     " names `LOG_REDACT_KEYS` lists, matched whole and in any case. The query and a JSON body are then cut at",
+     " `LOG_BODY_MAX_BYTES` bytes, with `…[truncated, <n> bytes]` appended; `0` keeps neither. The access record",
+     " holds no header. Nothing else is redacted: `path` is written as sent, cut at 2048 bytes, whatever",
+     " `LOG_BODY_MAX_BYTES`, so a secret never goes in a path segment; `error`, `panic` and the attributes a",
+     " module adds are written as they are, so an error message never quotes a submitted value, and an",
+     " `errstack.Wrap` message names an operation, never a value.",
+     " - Logs hold personal data: `request.body` keeps what the client sent, such as a name or an email address,",
+     " unless its key is redacted. Limit who may read the logs and how long they are kept, list a project's",
+     " sensitive keys in `LOG_REDACT_KEYS`, or set `LOG_BODY_MAX_BYTES=0` where no body or query may be kept;",
+     " the path stays."
+    ]
+   ],
+   [
+    "equal",
+    199,
+    200,
+    189,
+    190
+   ],
+   [
+    "replace",
+    200,
+    207,
+    190,
+    197,
+    [
+     " - A request continues the caller's `traceparent`. Its span is named after its route, such as",
+     " `GET /v1/articles/{id}`.",
+     " - Each SQL query is a child span named after its operation, without its arguments.",
+     " - Without `OTEL_EXPORTER_OTLP_ENDPOINT`, the IDs still exist but no span is pushed.",
+     " - A request without `X-Request-ID` gets its trace ID as its request ID, so one ID finds it in the logs",
+     " and in the traces. Requests that continue one caller's trace therefore share a request ID; their span",
+     " IDs tell them apart."
+    ]
+   ],
+   [
+    "equal",
+    207,
+    208,
+    197,
+    198
+   ],
+   [
+    "replace",
+    208,
+    212,
+    198,
+    202,
+    [
+     " - `http.server.request.duration`, by method, status and `http.route`, never by raw path or `Host` header;",
+     " - `db.client.operation.duration`, by SQL operation;",
+     " - `pgxpool.*`, such as acquired, idle and maximum connections and the time spent waiting for one;",
+     " - `go.*`: goroutines, memory and garbage collection."
+    ]
+   ],
+   [
+    "equal",
+    212,
+    213,
+    202,
+    203
+   ],
+   [
+    "replace",
+    213,
+    217,
+    203,
+    207,
+    [
+     " `deployment.environment.name`, `host.name` and a `service.instance.id` of its own, so the series of two",
+     " replicas never merge. `OTEL_RESOURCE_ATTRIBUTES` adds attributes, such as the pod's, and may set the",
+     " instance ID; a malformed value stops the start-up. Errors of the telemetry itself, such as a failed export,",
+     " are logged at `WARN`."
+    ]
+   ],
+   [
+    "equal",
+    217,
+    223,
+    207,
+    213
+   ],
+   [
+    "replace",
+    223,
+    226,
+    213,
+    216,
+    [
+     " Traces are at <http://localhost:16686>. The collector prints the metrics to its log, and",
+     " deployment/otel-collector.yaml is where a real metrics backend, such as",
+     " Prometheus or Grafana Mimir, would be configured."
+    ]
+   ],
+   [
+    "equal",
+    226,
+    233,
+    216,
+    223
+   ],
+   [
+    "replace",
+    233,
+    234,
+    223,
+    224,
+    [
+     " for example `docker build --build-arg VERSION=v1.0.0 --build-arg COMMIT=$(git rev-parse HEAD) …`."
+    ]
+   ],
+   [
+    "equal",
+    234,
+    241,
+    224,
+    231
+   ],
+   [
+    "replace",
+    241,
+    251,
+    231,
+    232,
+    [
+     "…（10 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    255,
+    232,
+    236
+   ],
+   [
+    "replace",
+    255,
+    256,
+    236,
+    237,
+    [
+     "Follow internal/modules/README.md: the module anatomy, the steps, and the"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    260,
+    237,
+    241
+   ],
+   [
+    "replace",
+    260,
+    261,
+    241,
+    242,
+    [
+     "docs/extending.md names the place for each capability a growing service adds: units of"
+    ]
+   ],
+   [
+    "equal",
+    261,
+    267,
+    242,
+    248
+   ],
+   [
+    "replace",
+    267,
+    268,
+    248,
+    249,
+    [
+     "release merges; RELEASING.md describes how a line is released and kept in"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    270,
+    249,
+    251
+   ],
+   [
+    "replace",
+    270,
+    271,
+    251,
+    252,
+    [
+     "|Line|Built on|Modules|What it shows|Start|"
+    ]
+   ],
+   [
+    "equal",
+    271,
+    272,
+    252,
+    253
+   ],
+   [
+    "replace",
+    272,
+    273,
+    253,
+    254,
+    [
+     "|`examples/standard-blog`|`v0.5.0`|`article`, `identity`, `comment`|Sign-in with JWT and roles, modules calling each other through their APIs, an in-process event, email through Mailpit, seed data, and request logs where each module records its unexpected errors with their stack and `identity` declares its own secret keys|`git clone --branch examples/standard-blog https://github.com/snykk/go-rest-boilerplate.git`|"
+    ]
+   ],
+   [
+    "equal",
+    273,
+    276,
+    254,
+    257
+   ],
+   [
+    "replace",
+    276,
+    279,
+    257,
+    260,
+    [
+     "1. On `master`, read AGENTS.md for the rules of the code, the",
+     " card of the `article` module for one module from its domain to its",
+     " endpoints, and docs/extending.md for where each capability plugs in."
+    ]
+   ],
+   [
+    "equal",
+    279,
+    280,
+    260,
+    261
+   ],
+   [
+    "replace",
+    280,
+    284,
+    261,
+    265,
+    [
+     " Examples: standard-blog,",
+     " for what the line adds and how to run it. Its",
+     " learning path",
+     " then walks the line's commits in order, one step per commit."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    295,
+    265,
+    276
+   ],
+   [
+    "replace",
+    295,
+    296,
+    276,
+    277,
+    [
+     " and each test gets a database of its own in it."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    303,
+    277,
+    284
+   ],
+   [
+    "replace",
+    303,
+    304,
+    284,
+    285,
+    [
+     "|Version|Release|Structure|"
+    ]
+   ],
+   [
+    "equal",
+    304,
+    305,
+    285,
+    286
+   ],
+   [
+    "replace",
+    305,
+    313,
+    286,
+    294,
+    [
+     "|`v0.1.0`|go-rest-boilerplate initial release|Gin, layers versioned under `v1`, sqlx, JWT and OTP activation|",
+     "|`v0.2.0`|go-rest-boilerplate bounded contexts release|`users` and `auth` bounded contexts, refresh tokens, observability|",
+     "|`v0.3.0`|go-rest-boilerplate modular core release|A minimal modular monolith on `net/http`: one reference module, platform packages, architecture test|",
+     "|`v0.4.0`|go-rest-boilerplate platform packages release|JWT access tokens, password hashing, random codes and tokens, an SMTP mailer, and secret settings that never print|",
+     "|`v0.4.1`|go-rest-boilerplate example lines release|Release tooling for example lines; the problem code of a refused value|",
+     "|`v0.4.2`|go-rest-boilerplate examples hub release|The Examples section, guide links to the standard example, and a weekly merge check of the example lines|",
+     "|`v0.5.0`|go-rest-boilerplate request logging release|Request data, caller and the origin of errors in each request's record, with levels that decide what is written|",
+     "|`v0.6.0`|go-rest-boilerplate error origins release|Where a failed transaction or event handler broke, in its log record (`database.InTransaction`); the examples hub on `standard-blog/v0.5.0`|"
+    ]
+   ],
+   [
+    "equal",
+    313,
+    314,
+    294,
+    295
+   ],
+   [
+    "replace",
+    314,
+    316,
+    295,
+    297,
+    [
+     "`git checkout v0.2.0` shows an earlier structure in full. CHANGELOG.md records what each",
+     "release changed, and RELEASING.md describes how a change becomes a release."
+    ]
+   ],
+   [
+    "equal",
+    316,
+    318,
+    297,
+    299
+   ],
+   [
+    "replace",
+    318,
+    322,
+    299,
+    300,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    322,
+    323,
+    300,
+    301
+   ],
+   [
+    "replace",
+    323,
+    325,
+    301,
+    302,
+    [
+     "MIT"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "b7cd9c14f5bc+2": {
+  "fn": "danilokhury/Synabun",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "replace",
+    0,
+    3,
+    0,
+    1,
+    [
+     "SynaBun logo"
+    ]
+   ],
+   [
+    "equal",
+    3,
+    4,
+    1,
+    2
+   ],
+   [
+    "replace",
+    4,
+    5,
+    2,
+    3,
+    [
+     " SynaBun "
+    ]
+   ],
+   [
+    "equal",
+    5,
+    6,
+    3,
+    4
+   ],
+   [
+    "replace",
+    6,
+    10,
+    4,
+    6,
+    [
+     " The agent harness for every coding agent. ",
+     " SynaBun is a free, local-first AI coding agent harness for Claude Code, Codex CLI, OpenCode and Antigravity, with persistent memory over MCP. One assistant plans and routes the work to supervised workers that run side by side, and multi-agent teams work in isolated git worktrees. A browser, computer use, loops, skills and style guides come with it. Local, SQLite, no cloud."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    11,
+    6,
+    7
+   ],
+   [
+    "replace",
+    11,
+    20,
+    7,
+    8,
+    [
+     " Animated tour of the SynaBun workspace: a Claude Code sidepanel and terminal, the AI connections settings, Agents Studio, Automation Studio, the terminal and code editor, and the 3D memory map"
+    ]
+   ],
+   [
+    "equal",
+    20,
+    21,
+    8,
+    9
+   ],
+   [
+    "replace",
+    21,
+    32,
+    9,
+    10,
+    [
+     " Agent sidepanel and terminal → AI connections → Agents Studio → Automation Studio → Terminal &amp; editor → Memory map · Static screenshots"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    33,
+    10,
+    11
+   ],
+   [
+    "replace",
+    33,
+    36,
+    11,
+    20,
+    [
+     " npm version",
+     " npm downloads",
+     " license",
+     " CI build status",
+     " Discord",
+     " X / Twitter",
+     " Node.js 22+",
+     " MCP Protocol",
+     " SQLite"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    37,
+    20,
+    21
+   ],
+   [
+    "replace",
+    37,
+    40,
+    21,
+    22,
+    [
+     " danilokhury/Synabun MCP server"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    41,
+    22,
+    23
+   ],
+   [
+    "replace",
+    41,
+    42,
+    23,
+    24,
+    [
+     " synabun.ai · SynaBun documentation · Development blog · Compare AI memory tools · Release changelog"
+    ]
+   ],
+   [
+    "equal",
+    42,
+    45,
+    24,
+    27
+   ],
+   [
+    "replace",
+    45,
+    46,
+    27,
+    28,
+    [
+     "What SynaBun is"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    49,
+    28,
+    31
+   ],
+   [
+    "replace",
+    49,
+    50,
+    31,
+    32,
+    [
+     "- **One Assistant that plans and routes.** You describe the work. The Assistant classifies it, proposes which provider and model should do it (you approve on a route card, or let it decide), and starts workers. See The SynaBun Agent (ADE)."
+    ]
+   ],
+   [
+    "equal",
+    50,
+    51,
+    32,
+    33
+   ],
+   [
+    "replace",
+    51,
+    52,
+    33,
+    34,
+    [
+     "- **Teams in isolated git worktrees.** One task with file-disjoint parts can fan out to several workers, each on its own branch. Teams are off at the default Solo density; raise Agent density to Pair, Team or Swarm to enable them. SynaBun joins their work, runs the team's test command on the result and lands it only when that passed, unless you explicitly override. See Teams in the Agents guide."
+    ]
+   ],
+   [
+    "equal",
+    52,
+    54,
+    34,
+    36
+   ],
+   [
+    "replace",
+    54,
+    55,
+    36,
+    37,
+    [
+     "- **Memory, built in.** Every agent, and every connected MCP client, can recall what the project already decided. It is one capability of the harness, not the whole of it: it is what makes the next session start where the last one ended. See Memory."
+    ]
+   ],
+   [
+    "equal",
+    55,
+    60,
+    37,
+    42
+   ],
+   [
+    "replace",
+    60,
+    61,
+    42,
+    43,
+    [
+     "|Fact|Value|"
+    ]
+   ],
+   [
+    "equal",
+    61,
+    62,
+    43,
+    44
+   ],
+   [
+    "replace",
+    62,
+    72,
+    44,
+    54,
+    [
+     "|**What it is**|An agent harness (Agent Development Environment) for AI coding agents, with a built-in MCP memory server|",
+     "|**Supported providers**|Claude Code, Codex, OpenCode and Antigravity as workers; any MCP client (Cursor, Windsurf and others) for memory and SynaBun tools|",
+     "|**Install**|`npm install -g synabun`, then `synabun` (see Quick Start)|",
+     "|**Runtime**|Node.js 22.5+ (for built-in `node:sqlite`)|",
+     "|**Default port**|`3344` for the Neural Interface at `localhost:3344` (change it with `NEURAL_PORT`)|",
+     "|**Data location**|`~/.synabun` (`%APPDATA%\\synabun` on Windows, or `SYNABUN_DATA_HOME`); memories in `~/.synabun/mcp-data/memory.db`|",
+     "|**Storage and embeddings**|Local SQLite with local embeddings (Transformers.js `all-MiniLM-L6-v2`)|",
+     "|**License**|Apache License 2.0|",
+     "|**Cost**|Free; each provider keeps its own sign-in and billing (see Cost)|",
+     "|**Website**|synabun.ai|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    75,
+    54,
+    57
+   ],
+   [
+    "replace",
+    75,
+    76,
+    57,
+    58,
+    [
+     "Screenshots"
+    ]
+   ],
+   [
+    "equal",
+    76,
+    77,
+    58,
+    59
+   ],
+   [
+    "replace",
+    77,
+    115,
+    59,
+    62,
+    [
+     " Agent sidepanel and terminal ",
+     "A Claude Code sidepanel with tool cards and a context gauge, next to a Claude Code terminal inside the Neural Interface",
+     " The same sidepanel the Assistant dispatches its Claude Code workers into, next to a live terminal "
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    62,
+    63
+   ],
+   [
+    "replace",
+    116,
+    117,
+    63,
+    84,
+    [
+     " Every provider, one place ",
+     "Settings, AI connections: Claude, Gemini, Codex and OpenCode with their connection state and the SynaBun rules version",
+     " Connect Claude, Codex, OpenCode and Gemini/Antigravity, and keep each one's SynaBun rules current ",
+     "",
+     " Agents Studio ",
+     "Agents Studio: create an agent from blank, from a template, from an imported file or by describing it to the Assistant",
+     " Named, reviewed workers with a role, a model, tools and limits. Shown here in Brazilian Portuguese; the app ships in English and pt-BR ",
+     "",
+     " Automation Studio ",
+     "Automation Studio with template folders and the launch dialog for a loop",
+     " Loops and schedules: set a task, pick the CLI and model, and let it run ",
+     "",
+     " Terminal &amp; editor ",
+     "Claude Code running in the embedded terminal of the Neural Interface, beside the built-in code editor",
+     " Embedded terminals and a code editor; file links from any agent open here ",
+     "",
+     " The memory map ",
+     "SynaBun 3D memory map: memory categories drawn as islands, with semantically similar memories placed side by side",
+     " Memory, one capability of the harness: categories as islands, similar memories side by side ",
+     "",
+     "To take your own captures of the real UI without exposing your data, open the app with `?showcase=1&lang=en` (see Showcase mode)."
+    ]
+   ],
+   [
+    "equal",
+    117,
+    120,
+    84,
+    87
+   ],
+   [
+    "replace",
+    120,
+    121,
+    87,
+    88,
+    [
+     "Works with your agents"
+    ]
+   ],
+   [
+    "equal",
+    121,
+    122,
+    88,
+    89
+   ],
+   [
+    "replace",
+    122,
+    123,
+    89,
+    90,
+    [
+     "|Provider|As a worker|Sidepanel|Loops and schedules|Memory and SynaBun tools over MCP|"
+    ]
+   ],
+   [
+    "equal",
+    123,
+    124,
+    90,
+    91
+   ],
+   [
+    "replace",
+    124,
+    129,
+    91,
+    96,
+    [
+     "|**Claude Code**|✅|✅|✅|✅|",
+     "|**Codex**|✅|✅|✅|✅|",
+     "|**OpenCode** (and the model providers it connects)|✅|✅|✅|✅|",
+     "|**Antigravity**|✅|✅|✅|✅|",
+     "|**Cursor, Windsurf and any other MCP client**|not dispatched|not applicable|not applicable|✅|"
+    ]
+   ],
+   [
+    "equal",
+    129,
+    130,
+    96,
+    97
+   ],
+   [
+    "replace",
+    130,
+    131,
+    97,
+    98,
+    [
+     "Models, efforts and accounts come from each provider's own catalog, so a model that is not signed in, cannot see images or cannot generate the medium you asked for is never proposed. Each provider keeps its own sign-in; SynaBun does not proxy or resell model access. Maritaca AI's Sabiá models have a chat panel of their own (not a coding worker). How work is handed to these providers is in How a request flows; connecting another MCP client is in Use it from any MCP client."
+    ]
+   ],
+   [
+    "equal",
+    131,
+    134,
+    98,
+    101
+   ],
+   [
+    "replace",
+    134,
+    135,
+    101,
+    102,
+    [
+     "How a request flows"
+    ]
+   ],
+   [
+    "equal",
+    135,
+    140,
+    102,
+    107
+   ],
+   [
+    "replace",
+    140,
+    146,
+    107,
+    108,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    146,
+    155,
+    108,
+    117
+   ],
+   [
+    "replace",
+    155,
+    156,
+    117,
+    118,
+    [
+     "The SynaBun Agent (ADE)"
+    ]
+   ],
+   [
+    "equal",
+    156,
+    157,
+    118,
+    119
+   ],
+   [
+    "replace",
+    157,
+    158,
+    119,
+    120,
+    [
+     "The Assistant is the agent that runs the harness. Open it with `a` (or **Apps → Assistant**); it sits in the bottom command area, docked or floating like a terminal tab. It is one conversation with one brain (Claude Code, Codex, OpenCode or Antigravity: you pick the model, effort, account, project and permission mode in its chip row), and everything below is what it does with a request. The full reference is the documentation."
+    ]
+   ],
+   [
+    "equal",
+    158,
+    163,
+    120,
+    125
+   ],
+   [
+    "replace",
+    163,
+    164,
+    125,
+    126,
+    [
+     "**Teams.** One task whose parts touch different files can go to several workers at once (`agent_team`, sized by the session's Agent density: Solo 1, Pair 2, Team 4, Swarm 6). Teams are off at the default Solo density; only you can raise it. Each slice gets its own git worktree and branch cut from one pinned commit, so no worker touches your checkout. SynaBun joins finished slices on an integration branch, runs the team's test command on that exact commit (a code team needs one, or it cannot land), sends conflicts and failures back to the slice's worker, and lands by fast-forward on the recorded base branch only after the tests pass on that commit, unless you explicitly override in Agents Studio. Research and review teams are read-only: they use worktrees but have no integration, test gate or landing. See Agents."
+    ]
+   ],
+   [
+    "equal",
+    164,
+    167,
+    126,
+    129
+   ],
+   [
+    "replace",
+    167,
+    168,
+    129,
+    130,
+    [
+     "**Named agents.** Agents Studio holds reviewed agent definitions: a role, a provider and model, tools, MCP servers and limits. The Assistant can draft one from a description (`agent_definition` is Assistant-only; workers cannot use it), but nothing runs until you approve it."
+    ]
+   ],
+   [
+    "equal",
+    168,
+    175,
+    130,
+    137
+   ],
+   [
+    "replace",
+    175,
+    176,
+    137,
+    138,
+    [
+     "Features"
+    ]
+   ],
+   [
+    "equal",
+    176,
+    179,
+    138,
+    141
+   ],
+   [
+    "replace",
+    179,
+    180,
+    141,
+    142,
+    [
+     "- **Assistant with route cards**: plan, clarify, route and dispatch from one conversation; you choose the model per task or let it decide"
+    ]
+   ],
+   [
+    "equal",
+    180,
+    181,
+    142,
+    143
+   ],
+   [
+    "replace",
+    181,
+    182,
+    143,
+    144,
+    [
+     "- **Teams**: file-disjoint slices in isolated git worktrees, integrated and tested before landing (code teams; off at the default Solo density)"
+    ]
+   ],
+   [
+    "equal",
+    182,
+    183,
+    144,
+    145
+   ],
+   [
+    "replace",
+    183,
+    185,
+    145,
+    147,
+    [
+     "- **Multi-CLI Sidepanels**: per-agent abort, tool activity docks, permission cards, TODO drawer, context gauge, session menu, new-session modal with project and branch selection, and Multi-CLI Resume with a provider picker",
+     "- **Agents Studio**: named, reviewed agent definitions you approve before anything runs"
+    ]
+   ],
+   [
+    "equal",
+    185,
+    192,
+    147,
+    154
+   ],
+   [
+    "replace",
+    192,
+    193,
+    154,
+    155,
+    [
+     "- **Neural Interface**: the app at `localhost:3344`, with the Assistant, sidepanels, file explorer, code editor, terminals, whiteboard and Settings, over a REST API"
+    ]
+   ],
+   [
+    "equal",
+    193,
+    205,
+    155,
+    167
+   ],
+   [
+    "replace",
+    205,
+    206,
+    167,
+    168,
+    [
+     "Memory is built in and shared by every agent and MCP client. It is what lets a worker start with the project's history instead of from zero. See Memory for the details."
+    ]
+   ],
+   [
+    "equal",
+    206,
+    207,
+    168,
+    169
+   ],
+   [
+    "replace",
+    207,
+    208,
+    169,
+    170,
+    [
+     "- **Semantic search**: find memories by meaning with cosine similarity, over local embeddings (Transformers.js `all-MiniLM-L6-v2`, no API key)"
+    ]
+   ],
+   [
+    "equal",
+    208,
+    216,
+    170,
+    178
+   ],
+   [
+    "replace",
+    216,
+    217,
+    178,
+    179,
+    [
+     "Memory"
+    ]
+   ],
+   [
+    "equal",
+    217,
+    218,
+    179,
+    180
+   ],
+   [
+    "replace",
+    218,
+    219,
+    180,
+    181,
+    [
+     "Every agent in the harness can `remember` and `recall`, and so can any MCP client you connect (Cursor, Windsurf, or a CLI SynaBun does not dispatch). Memories live in a local SQLite database with local embeddings: no external services, no API keys, no Docker. The memory tools, categories, importance scale and recall profiles are documented in Usage, Memory Categories and How It Works below, and in depth in the Usage Guide. You can run SynaBun purely as a memory MCP server (`synabun mcp`), but the harness is what the rest of this page is about."
+    ]
+   ],
+   [
+    "equal",
+    219,
+    221,
+    181,
+    183
+   ],
+   [
+    "replace",
+    221,
+    251,
+    183,
+    184,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    251,
+    253,
+    184,
+    186
+   ],
+   [
+    "replace",
+    253,
+    254,
+    186,
+    187,
+    [
+     "|Document|Description|"
+    ]
+   ],
+   [
+    "equal",
+    254,
+    255,
+    187,
+    188
+   ],
+   [
+    "replace",
+    255,
+    268,
+    188,
+    201,
+    [
+     "|**Website Docs**|Full documentation on synabun.ai|",
+     "|**README**|Quick start, architecture, configuration|",
+     "|**Usage Guide**|Detailed usage patterns, tool quirks, best practices|",
+     "|**API Reference**|Neural Interface REST API (55+ endpoints)|",
+     "|**Hooks Guide**|Claude Code hooks: 10 handlers across 9 events for memory automation|",
+     "|**Assistant**|The central assistant: brains, accounts, worker dispatch, `agents` MCP tools|",
+     "|**Maritaca AI**|The Maritaca side panel: Sabiá models over Maritaca's API, the key, the costs in BRL, what it is not|",
+     "|**Style Guide**|Per-project brand and design system: `DESIGN.md`, design tokens, imports, proposals, the `style_guide` tool|",
+     "|**Contributing**|Bug reports, feature requests, and forking guide|",
+     "|**Security**|Security model and vulnerability reporting|",
+     "|**Changelog**|Version history|",
+     "|**Blog**|Development blog — war stories, architecture decisions, benchmarks|",
+     "|**Compare**|Feature comparison with other AI memory tools|"
+    ]
+   ],
+   [
+    "equal",
+    268,
+    269,
+    201,
+    202
+   ],
+   [
+    "replace",
+    269,
+    270,
+    202,
+    203,
+    [
+     "**Contributions:** We welcome bug reports and feature requests. Pull requests are not accepted. See CONTRIBUTING.md for details."
+    ]
+   ],
+   [
+    "equal",
+    270,
+    275,
+    203,
+    208
+   ],
+   [
+    "replace",
+    275,
+    276,
+    208,
+    209,
+    [
+     "Claude Code, Codex, OpenCode (and the model providers it connects) and Antigravity run as workers, each with its own sidepanel, loops and schedules. Cursor, Windsurf and any other MCP client can use SynaBun's memory and tools over MCP but are not dispatched as workers. See Works with your agents."
+    ]
+   ],
+   [
+    "equal",
+    276,
+    279,
+    209,
+    212
+   ],
+   [
+    "replace",
+    279,
+    280,
+    212,
+    213,
+    [
+     "Yes. SynaBun is open source under the Apache License 2.0 and runs on your machine with a local SQLite database and local embeddings: no cloud account, no Docker and no usage-based billing. See Cost and License."
+    ]
+   ],
+   [
+    "equal",
+    280,
+    283,
+    213,
+    216
+   ],
+   [
+    "replace",
+    283,
+    284,
+    216,
+    217,
+    [
+     "Not for SynaBun itself: memory search uses a local embedding model, downloaded once (about 23 MB). Each agent provider keeps its own sign-in, and SynaBun does not proxy or resell model access. Some integrations take their own credentials, for example `DISCORD_BOT_TOKEN` for the Discord tools (see Configuration)."
+    ]
+   ],
+   [
+    "equal",
+    284,
+    287,
+    217,
+    220
+   ],
+   [
+    "replace",
+    287,
+    288,
+    220,
+    221,
+    [
+     "Memory is built in and needs no setup; the Assistant and its workers use it to start with the project's history instead of from zero. It is one capability of the harness, and it also works on its own: `synabun mcp` runs SynaBun purely as a memory MCP server for any client. See Memory."
+    ]
+   ],
+   [
+    "equal",
+    288,
+    291,
+    221,
+    224
+   ],
+   [
+    "replace",
+    291,
+    292,
+    224,
+    225,
+    [
+     "Each CLI still runs as itself, with its own account. SynaBun adds the layer around them: an Assistant that routes each task to a provider and model you approve, parallel workers with budgets and permission policies, teams that work in isolated git worktrees and land after the team's tests pass (unless you override), a live run board with exact usage accounting, and one memory shared by every agent. See How a request flows and the Assistant reference."
+    ]
+   ],
+   [
+    "equal",
+    292,
+    295,
+    225,
+    228
+   ],
+   [
+    "replace",
+    295,
+    296,
+    228,
+    229,
+    [
+     "Install Node.js 22.5 or newer, run `npm install -g synabun`, then `synabun`. It installs dependencies, builds the MCP server, creates the database, downloads the embedding model and opens the onboarding wizard at `localhost:3344`. You can also clone the repository and run `npm start`; see Quick Start."
+    ]
+   ],
+   [
+    "equal",
+    296,
+    299,
+    229,
+    232
+   ],
+   [
+    "replace",
+    299,
+    300,
+    232,
+    233,
+    [
+     "Yes, on any system with Node.js 22.5+; the Quick Start has setup notes for macOS, Linux, Windows and WSL paths. Computer use (desktop control) is available on macOS and Windows only."
+    ]
+   ],
+   [
+    "equal",
+    300,
+    303,
+    233,
+    236
+   ],
+   [
+    "replace",
+    303,
+    304,
+    236,
+    237,
+    [
+     "MCP (Model Context Protocol) is the protocol AI tools use to call external tools and data sources. SynaBun is an MCP server, over stdio or HTTP, that gives connected agents memory (`remember`, `recall` and related tools) plus browser, automation and other tool groups. See MCP Tools."
+    ]
+   ],
+   [
+    "equal",
+    304,
+    307,
+    237,
+    240
+   ],
+   [
+    "replace",
+    307,
+    308,
+    240,
+    241,
+    [
+     "Quick Start"
+    ]
+   ],
+   [
+    "equal",
+    308,
+    315,
+    241,
+    248
+   ],
+   [
+    "replace",
+    315,
+    317,
+    248,
+    249,
+    [
+     " Optional: Build tools for terminal features "
+    ]
+   ],
+   [
+    "equal",
+    317,
+    320,
+    249,
+    252
+   ],
+   [
+    "replace",
+    320,
+    321,
+    252,
+    253,
+    [
+     "|Platform|Install|"
+    ]
+   ],
+   [
+    "equal",
+    321,
+    322,
+    253,
+    254
+   ],
+   [
+    "replace",
+    322,
+    327,
+    254,
+    257,
+    [
+     "|macOS|`xcode-select --install`|",
+     "|Linux|`sudo apt install build-essential python3`|",
+     "|Windows|VS Build Tools 2022 with \"Desktop development with C++\"|"
+    ]
+   ],
+   [
+    "equal",
+    327,
+    360,
+    257,
+    290
+   ],
+   [
+    "replace",
+    360,
+    365,
+    290,
+    291,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    365,
+    369,
+    291,
+    295
+   ],
+   [
+    "replace",
+    369,
+    371,
+    295,
+    296,
+    [
+     " Manual setup (advanced) "
+    ]
+   ],
+   [
+    "equal",
+    371,
+    390,
+    296,
+    315
+   ],
+   [
+    "replace",
+    390,
+    395,
+    315,
+    316,
+    [
+     "…（5 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    395,
+    409,
+    316,
+    330
+   ],
+   [
+    "replace",
+    409,
+    413,
+    330,
+    331,
+    [
+     " Platform-specific path notes "
+    ]
+   ],
+   [
+    "equal",
+    413,
+    416,
+    331,
+    334
+   ],
+   [
+    "replace",
+    416,
+    417,
+    334,
+    335,
+    [
+     "|Platform|Path format|Example|"
+    ]
+   ],
+   [
+    "equal",
+    417,
+    418,
+    335,
+    336
+   ],
+   [
+    "replace",
+    418,
+    421,
+    336,
+    339,
+    [
+     "|**Windows**|Forward slashes|`D:/Apps/Synabun/mcp-server/run.mjs`|",
+     "|**WSL**|Linux mount paths|`/mnt/d/Apps/Synabun/mcp-server/run.mjs`|",
+     "|**Linux/macOS**|Native paths|`/home/user/Apps/Synabun/mcp-server/run.mjs`|"
+    ]
+   ],
+   [
+    "equal",
+    421,
+    423,
+    339,
+    341
+   ],
+   [
+    "delete",
+    423,
+    425,
+    341,
+    341
+   ],
+   [
+    "equal",
+    425,
+    432,
+    341,
+    348
+   ],
+   [
+    "replace",
+    432,
+    461,
+    348,
+    349,
+    [
+     "…（29 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    461,
+    471,
+    349,
+    359
+   ],
+   [
+    "replace",
+    471,
+    472,
+    359,
+    360,
+    [
+     "The `video_studio` group manages video projects and their quota ledger, inspects generation surfaces, plans storyboards, makes or imports frames and clips, selects clip segments, analyzes music, edits on the beat, and renders proxies and finals. Generations and renders return a job ID. Poll it with `video_project` action `job`. The owner decision interface is scheduled for P4. Video Studio implementation and live checks"
+    ]
+   ],
+   [
+    "equal",
+    472,
+    475,
+    360,
+    363
+   ],
+   [
+    "replace",
+    475,
+    476,
+    363,
+    364,
+    [
+     "|Tool|Purpose|Key Parameters|"
+    ]
+   ],
+   [
+    "equal",
+    476,
+    477,
+    364,
+    365
+   ],
+   [
+    "replace",
+    477,
+    485,
+    365,
+    373,
+    [
+     "|`remember`|Store a new memory|`content`, `category`, `project`, `tags`, `importance`, `subcategory`|",
+     "|`recall`|Semantic search across memories|`query`, `category`, `project`, `tags`, `limit`, `min_importance`|",
+     "|`reflect`|Update an existing memory|`memory_id` (full UUID), `content`, `importance`, `tags`, `category`|",
+     "|`forget`|Soft-delete a memory (moves to trash)|`memory_id`|",
+     "|`restore`|Restore a trashed memory|`memory_id`|",
+     "|`memories`|List recent memories or get stats|`action` (recent, stats, by-category, by-project)|",
+     "|`sync`|Detect stale memories via file hash comparison|`project` (optional filter)|",
+     "|`category`|Create, update, delete, or list categories|`action` (create, update, delete, list), `name`, `description`, `parent`|"
+    ]
+   ],
+   [
+    "equal",
+    485,
+    488,
+    373,
+    376
+   ],
+   [
+    "replace",
+    488,
+    489,
+    376,
+    377,
+    [
+     "|Tool|Purpose|Key Parameters|"
+    ]
+   ],
+   [
+    "equal",
+    489,
+    490,
+    377,
+    378
+   ],
+   [
+    "replace",
+    490,
+    491,
+    378,
+    379,
+    [
+     "|`tool_groups`|Get, add or set this runtime’s SynaBun groups|`action` (get / add / set), `groups` (array of group ids)|"
+    ]
+   ],
+   [
+    "equal",
+    491,
+    496,
+    379,
+    384
+   ],
+   [
+    "replace",
+    496,
+    497,
+    384,
+    385,
+    [
+     "|Tool|Purpose|Key Parameters|"
+    ]
+   ],
+   [
+    "equal",
+    497,
+    498,
+    385,
+    386
+   ],
+   [
+    "replace",
+    498,
+    499,
+    386,
+    387,
+    [
+     "|`crash_log`|Read SynaBun's own crash reports: list them (grouped by signature), show one as it is written, and get one part of its evidence within a budget. Always on and read-only; only the owner deletes reports, in Settings → App. See Crash logs.|`action` (list / read / evidence), `id`, `part` (overview, log, windows, activity, memory, modules, similar), `offset`, `token_budget`|"
+    ]
+   ],
+   [
+    "equal",
+    499,
+    502,
+    387,
+    390
+   ],
+   [
+    "replace",
+    502,
+    503,
+    390,
+    391,
+    [
+     "Advertised only to the central assistant (MCP sessions carrying the assistant role); dispatched workers never see them, so agents cannot recurse. The fifteenth, `whatsapp_send_file`, belongs to the WhatsApp Link and sends a local file to the linked phone."
+    ]
+   ],
+   [
+    "equal",
+    503,
+    504,
+    391,
+    392
+   ],
+   [
+    "replace",
+    504,
+    505,
+    392,
+    393,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    505,
+    506,
+    393,
+    394
+   ],
+   [
+    "replace",
+    506,
+    517,
+    394,
+    405,
+    [
+     "|`agent_route`|Decide which model runs a task: task class, confidence, 1–3 proposals. The session's route mode (always ask / ask when unsure / never ask) decides whether the user picks|",
+     "|`agent_clarify`|Ask the user 1–3 targeted questions before routing an ambiguous request; the answers become part of every worker's brief|",
+     "|`agent_catalog`|Providers, models (tier, price, vision, image / video output, context), accounts, projects, SynaBun tool groups, limits, live runs|",
+     "|`agent_dispatch`|Start one autonomous worker run: provider, model, effort, account, project, SynaBun tool list, permission policy, capability, budget, `route_id`, `brief_id`, `uses_computer`|",
+     "|`agent_list` / `agent_status` / `agent_read`|The board, one run's descriptor, its parsed `## Result` (with the `media` a creation run generated) or its transcript tail|",
+     "|`agent_send`|A follow-up turn, user steering, or a reply to a pending permission or question|",
+     "|`agent_wait`|Barrier: block until runs go idle, finish, or need a decision|",
+     "|`agent_stop` / `agent_focus`|Stop a run or workflow (or all); bring a run's sidepanel tab forward|",
+     "|`agent_usage`|Exact token and dollar accounting for a session: every task added up, per model|",
+     "|`agent_team`|Give one task with file-disjoint parts to several workers, each in its own git worktree, within the session's Agent density (Solo 1 · Pair 2 · Team 4 · Swarm 6): plan, start, status, integrate, land, discard, list. See Agents|",
+     "|`agent_models`|The user's Models list and saved routes: `list` every model with on / off, `switch` a model on or off when the user asked for it (recorded as the Assistant's, shown in the conversation), and `propose_route`: propose a change of one task class's saved route (for example when its account is out of usage), which the user approves on a card in the panel|"
+    ]
+   ],
+   [
+    "equal",
+    517,
+    524,
+    405,
+    412
+   ],
+   [
+    "replace",
+    524,
+    525,
+    412,
+    413,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    525,
+    526,
+    413,
+    414
+   ],
+   [
+    "replace",
+    526,
+    527,
+    414,
+    415,
+    [
+     "|`team`|A team slice's channel to the other workers: post (to the board, one slice or the lead), read and wait with a cursor, ack, claims (who owns a file), request (ask a file's owner for a change). What other workers write is untrusted peer content|"
+    ]
+   ],
+   [
+    "equal",
+    527,
+    530,
+    415,
+    418
+   ],
+   [
+    "replace",
+    530,
+    531,
+    418,
+    419,
+    [
+     "Advertised only to callers holding a desktop grant: the assistant's brain and the workers it dispatches with `uses_computer`. Fully autonomous, bounded by an app blocklist, protected windows, a password-field guard, a locked-screen refusal, one controller at a time and stop controls (Stop button, `Esc`, the top-left failsafe corner). See the documentation."
+    ]
+   ],
+   [
+    "equal",
+    531,
+    532,
+    419,
+    420
+   ],
+   [
+    "replace",
+    532,
+    533,
+    420,
+    421,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    533,
+    534,
+    421,
+    422
+   ],
+   [
+    "replace",
+    534,
+    538,
+    422,
+    426,
+    [
+     "|`computer`|Screenshot, zoom, mouse, keyboard and scroll (the Anthropic computer-use actions); every action returns a fresh screenshot|",
+     "|`computer_apps`|List, open and focus apps and windows|",
+     "|`computer_ax`|Read an app's accessibility tree and press / focus / set values by ref|",
+     "|`computer_status`|Setup state, permissions, who holds the desktop; release it|"
+    ]
+   ],
+   [
+    "equal",
+    538,
+    541,
+    426,
+    429
+   ],
+   [
+    "replace",
+    541,
+    542,
+    429,
+    430,
+    [
+     "Advertised only to the central assistant, like Agents. `skill` drafts and checks skills in SynaBun's managed skill library and submits them to the Review queue: nothing it makes is installed until you approve it in Skills Studio and install it from there. See the documentation. `agent_definition` does the same for agents: it drafts an agent definition from what you ask for and submits it for your review; a draft runs nowhere until you approve it. See the documentation."
+    ]
+   ],
+   [
+    "equal",
+    542,
+    543,
+    430,
+    431
+   ],
+   [
+    "replace",
+    543,
+    544,
+    431,
+    432,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    544,
+    545,
+    432,
+    433
+   ],
+   [
+    "replace",
+    545,
+    547,
+    433,
+    435,
+    [
+     "|`skill`|Read the catalog of every skill folder Claude Code, Codex, OpenCode and Antigravity read; read revisions and diffs; draft, lint and scan a skill; make an install plan; submit to, list, comment on or withdraw from the Review queue. It has no install, approval or migration action|",
+     "|`agent_definition`|Read the agent-forge guide and the catalog a definition is filled from; read an agent; draft one (new, a copy, or an import of a Claude Code agent file or an OpenCode agent) and change the draft; check it, with what it would let a worker do; diff it against the approved revision; submit to, list or withdraw from your review queue; preview a native export. It has no approve, install or export-write action|"
+    ]
+   ],
+   [
+    "equal",
+    547,
+    548,
+    435,
+    436
+   ],
+   [
+    "replace",
+    548,
+    549,
+    436,
+    437,
+    [
+     "### Browser (41 tools)"
+    ]
+   ],
+   [
+    "equal",
+    549,
+    550,
+    437,
+    438
+   ],
+   [
+    "replace",
+    550,
+    551,
+    438,
+    439,
+    [
+     "20 general browser automation tools + 21 social media extraction tools, all powered by Playwright with persistent Chromium sessions. `browser_snapshot` supports multiple modes + viewport filtering, `returnSnapshot` folds actions and observations into one call, and selector auto-heal via `textHint` repairs brittle locators when a site's DOM changes."
+    ]
+   ],
+   [
+    "equal",
+    551,
+    560,
+    439,
+    448
+   ],
+   [
+    "replace",
+    560,
+    561,
+    448,
+    449,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    561,
+    562,
+    449,
+    450
+   ],
+   [
+    "replace",
+    562,
+    567,
+    450,
+    455,
+    [
+     "|`whiteboard_read`|View whiteboard contents|",
+     "|`whiteboard_add`|Place new items on the whiteboard|",
+     "|`whiteboard_update`|Modify items on the whiteboard|",
+     "|`whiteboard_remove`|Delete items from the whiteboard|",
+     "|`whiteboard_screenshot`|Capture the whiteboard as an image|"
+    ]
+   ],
+   [
+    "equal",
+    567,
+    570,
+    455,
+    458
+   ],
+   [
+    "replace",
+    570,
+    571,
+    458,
+    459,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    571,
+    572,
+    459,
+    460
+   ],
+   [
+    "replace",
+    572,
+    577,
+    460,
+    465,
+    [
+     "|`card_list`|See all open memory cards|",
+     "|`card_open`|Open a memory card on screen|",
+     "|`card_close`|Dismiss open memory cards|",
+     "|`card_update`|Move, resize, pin, or compact cards|",
+     "|`card_screenshot`|Capture open cards as an image|"
+    ]
+   ],
+   [
+    "equal",
+    577,
+    578,
+    465,
+    466
+   ],
+   [
+    "replace",
+    578,
+    579,
+    466,
+    467,
+    [
+     "### Discord (8 tools)"
+    ]
+   ],
+   [
+    "equal",
+    579,
+    580,
+    467,
+    468
+   ],
+   [
+    "replace",
+    580,
+    581,
+    468,
+    469,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    581,
+    582,
+    469,
+    470
+   ],
+   [
+    "replace",
+    582,
+    590,
+    470,
+    478,
+    [
+     "|`discord_guild`|Server info, channels, members, roles, audit log|",
+     "|`discord_channel`|Create, edit, delete channels and set permissions|",
+     "|`discord_role`|Create, edit, delete roles, assign/remove from members|",
+     "|`discord_message`|Send, edit, delete, pin, react, bulk delete, list messages|",
+     "|`discord_member`|Member info, kick, ban, unban, timeout, nickname|",
+     "|`discord_onboarding`|Welcome screen, rules, verification, onboarding prompts|",
+     "|`discord_webhook`|Create, edit, delete, list, execute webhooks|",
+     "|`discord_thread`|Create, archive, unarchive, lock, delete threads|"
+    ]
+   ],
+   [
+    "equal",
+    590,
+    591,
+    478,
+    479
+   ],
+   [
+    "replace",
+    591,
+    592,
+    479,
+    480,
+    [
+     "### Automation (1 tool)"
+    ]
+   ],
+   [
+    "equal",
+    592,
+    593,
+    480,
+    481
+   ],
+   [
+    "replace",
+    593,
+    594,
+    481,
+    482,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    594,
+    595,
+    482,
+    483
+   ],
+   [
+    "replace",
+    595,
+    596,
+    483,
+    484,
+    [
+     "|`loop`|Run, stop, or check autonomous background tasks|"
+    ]
+   ],
+   [
+    "equal",
+    596,
+    601,
+    484,
+    489
+   ],
+   [
+    "replace",
+    601,
+    602,
+    489,
+    490,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    602,
+    603,
+    490,
+    491
+   ],
+   [
+    "replace",
+    603,
+    605,
+    491,
+    493,
+    [
+     "|`shopping`|Detect the country, maintain its trust profile, record offers and store evidence, rank recommendations and finish the request.|",
+     "|`shopping_extract`|Read product prices and reputation evidence from the current SynaBun browser tab.|"
+    ]
+   ],
+   [
+    "equal",
+    605,
+    606,
+    493,
+    494
+   ],
+   [
+    "replace",
+    606,
+    607,
+    494,
+    495,
+    [
+     "Shopping guide"
+    ]
+   ],
+   [
+    "equal",
+    607,
+    610,
+    495,
+    498
+   ],
+   [
+    "replace",
+    610,
+    611,
+    498,
+    499,
+    [
+     "Browser-based control of Google Search Console. No API key — uses the user's authenticated Google session in the SynaBun browser. Locale-tolerant (selectors keyed to URL paths, material-icon ligatures, and aria roles instead of UI strings)."
+    ]
+   ],
+   [
+    "equal",
+    611,
+    614,
+    499,
+    502
+   ],
+   [
+    "replace",
+    614,
+    615,
+    502,
+    503,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    615,
+    616,
+    503,
+    504
+   ],
+   [
+    "replace",
+    616,
+    618,
+    504,
+    506,
+    [
+     "|`gsc_navigate`|Open any GSC section by name (the list is below). Preserves the active property.|",
+     "|`gsc_property`|List, select, read, or add a property (domain or URL-prefix).|"
+    ]
+   ],
+   [
+    "equal",
+    618,
+    623,
+    506,
+    511
+   ],
+   [
+    "replace",
+    623,
+    624,
+    511,
+    512,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    624,
+    625,
+    512,
+    513
+   ],
+   [
+    "replace",
+    625,
+    629,
+    513,
+    517,
+    [
+     "|`gsc_inspect_url`|Inspect a URL, polls up to 30s for the result panel, returns structured JSON (indexingState, canonicals, lastCrawl, sitemap, robots, enhancements, etc.).|",
+     "|`gsc_inspect_test_live`|Click \"Test live URL\" and poll up to 90s for live test results.|",
+     "|`gsc_inspect_request_indexing`|[mutating] Submit URL to Google's indexing queue.|",
+     "|`gsc_inspect_view_crawled`|Open the View Crawled Page panel — switch between html / screenshot / http_response / more_info tabs.|"
+    ]
+   ],
+   [
+    "equal",
+    629,
+    632,
+    517,
+    520
+   ],
+   [
+    "replace",
+    632,
+    633,
+    520,
+    521,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    633,
+    634,
+    521,
+    522
+   ],
+   [
+    "replace",
+    634,
+    637,
+    522,
+    525,
+    [
+     "|`gsc_performance_query`|Query a Performance report — searchType, dateRange (preset or custom), dimension (query/page/country/device/searchAppearance/date), filter chips, comparison toggle. Auto-scrolls grid up to `limit` rows and returns totals + table JSON.|",
+     "|`gsc_performance_export`|Trigger the report Export menu (CSV / Excel / Google Sheets).|",
+     "|`gsc_performance_chart_screenshot`|Screenshot the current performance chart.|"
+    ]
+   ],
+   [
+    "equal",
+    637,
+    640,
+    525,
+    528
+   ],
+   [
+    "replace",
+    640,
+    641,
+    528,
+    529,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    641,
+    642,
+    529,
+    530
+   ],
+   [
+    "replace",
+    642,
+    648,
+    530,
+    536,
+    [
+     "|`gsc_pages_report`|Read the Pages (Coverage) report — totals, per-reason buckets, optional drill-down to URL examples.|",
+     "|`gsc_pages_validate_fix`|[mutating] Start a Validate Fix run for a chosen reason bucket.|",
+     "|`gsc_videos_report`|Read the Video Indexing report (same shape as `gsc_pages_report`).|",
+     "|`gsc_sitemap`|List, submit, delete, or view errors for sitemaps.|",
+     "|`gsc_removals`|List or create URL-removal requests (temporary 6-month, outdated content, SafeSearch).|",
+     "|`gsc_removals_cancel`|[mutating] Cancel a pending temporary removal.|"
+    ]
+   ],
+   [
+    "equal",
+    648,
+    651,
+    536,
+    539
+   ],
+   [
+    "replace",
+    651,
+    652,
+    539,
+    540,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    652,
+    653,
+    540,
+    541
+   ],
+   [
+    "replace",
+    653,
+    660,
+    541,
+    548,
+    [
+     "|`gsc_cwv_report`|Core Web Vitals (mobile / desktop) — poor / needs-improvement / good URL counts and per-issue groups.|",
+     "|`gsc_https_report`|HTTPS coverage and non-HTTPS URL reasons.|",
+     "|`gsc_security_issues`|Read security issues; optionally request a review.|",
+     "|`gsc_manual_actions`|Read manual actions; optionally submit a reconsideration request with custom body text.|",
+     "|`gsc_enhancements`|Read any structured-data Enhancements report (breadcrumbs, faq, sitelinks, videos, products, recipes, review, events, jobposting, speakable, qa, logos, sitenames, dataset, practice, math, merchant).|",
+     "|`gsc_links_report`|Top linked pages / linking sites / linking text / internally linked. Auto-paginates.|",
+     "|`gsc_links_export`|Trigger Links report Export menu.|"
+    ]
+   ],
+   [
+    "equal",
+    660,
+    663,
+    548,
+    551
+   ],
+   [
+    "replace",
+    663,
+    664,
+    551,
+    552,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    664,
+    665,
+    552,
+    553
+   ],
+   [
+    "replace",
+    665,
+    673,
+    553,
+    561,
+    [
+     "|`gsc_settings`|Read settings page (ownership, verification, users); change address.|",
+     "|`gsc_crawl_stats`|Crawl Stats — totals (requests, bytes, response time) plus host / response-code / file-type / Googlebot-type breakdowns.|",
+     "|`gsc_users`|List, add, remove, change-role for property users.|",
+     "|`gsc_associations`|List, add, remove associations (Analytics, Merchant Center, Ads, Play, YouTube, Actions, Chrome Web Store).|",
+     "|`gsc_disavow`|[mutating] Download / upload / delete the Disavow Links file.|",
+     "|`gsc_shopping`|Read the Shopping / Merchant Listings report.|",
+     "|`gsc_extract_table`|Generic GSC grid → JSON extractor when no specific tool covers a panel.|",
+     "|`gsc_screenshot`|Full-page screenshot of the active GSC tab.|"
+    ]
+   ],
+   [
+    "equal",
+    673,
+    676,
+    561,
+    564
+   ],
+   [
+    "replace",
+    676,
+    677,
+    564,
+    565,
+    [
+     "### YouTube Trailer Autopilot (11 tools)"
+    ]
+   ],
+   [
+    "equal",
+    677,
+    682,
+    565,
+    570
+   ],
+   [
+    "replace",
+    682,
+    683,
+    570,
+    571,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    683,
+    684,
+    571,
+    572
+   ],
+   [
+    "replace",
+    684,
+    686,
+    572,
+    574,
+    [
+     "|`youtube_source`|Discover game trailer candidates via IGDB (metadata + Steam appid + YouTube trailer ids) and Steam Storefront (direct MP4 URLs). Supports genre/platform/hype filters and lookback windows.|",
+     "|`youtube_download`|Download a trailer to disk. Prefers Steam publisher MP4s (direct HTTPS, no yt-dlp/ffmpeg needed); falls back to yt-dlp for YouTube-only trailers.|"
+    ]
+   ],
+   [
+    "equal",
+    686,
+    689,
+    574,
+    577
+   ],
+   [
+    "replace",
+    689,
+    690,
+    577,
+    578,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    690,
+    691,
+    578,
+    579
+   ],
+   [
+    "replace",
+    691,
+    698,
+    579,
+    586,
+    [
+     "|`youtube_navigate`|Open a YouTube Studio section (dashboard, content, analytics, playlists, comments, subtitles, copyright, earn, customization). Auto-resolves the signed-in channel.|",
+     "|`youtube_upload`|[mutating] Upload a local video to YouTube Studio via the Create → Upload dialog. Drives the Polymer/shadow-DOM wizard: title, description, tags, made-for-kids, advances through Details → Video elements → Checks → Visibility, clicks Done.|",
+     "|`youtube_metadata`|[mutating] Edit an existing video's metadata: title, description, tags, category, made-for-kids flag. Saves on completion.|",
+     "|`youtube_thumbnail`|[mutating] Upload a custom thumbnail image to a video via its Studio edit page.|",
+     "|`youtube_schedule`|[mutating] Set a future publish time or immediate visibility via Studio's visibility dialog. Supports ISO or \"YYYY-MM-DD HH:MM\" format.|",
+     "|`youtube_playlist`|[mutating] Manage playlists — create, add videos, or list existing playlists.|",
+     "|`youtube_endscreen`|[mutating] Apply an end-screen template to a video (default, last_video_subscribe, or import from recent).|"
+    ]
+   ],
+   [
+    "equal",
+    698,
+    701,
+    586,
+    589
+   ],
+   [
+    "replace",
+    701,
+    702,
+    589,
+    590,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    702,
+    703,
+    590,
+    591
+   ],
+   [
+    "replace",
+    703,
+    705,
+    591,
+    593,
+    [
+     "|`youtube_analytics`|Read-only YouTube Analytics via the YouTube Analytics API (OAuth) — views, watch-time, likes, subscribers gained. Channel-wide or per-video.|",
+     "|`youtube_channel`|Channel info or list recent uploads (for deduplication in the autopilot loop).|"
+    ]
+   ],
+   [
+    "equal",
+    705,
+    710,
+    593,
+    598
+   ],
+   [
+    "replace",
+    710,
+    711,
+    598,
+    599,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    711,
+    712,
+    599,
+    600
+   ],
+   [
+    "replace",
+    712,
+    713,
+    600,
+    601,
+    [
+     "|`image_staged`|Manage staged images — list the pending upload queue, remove items, or clear the stage. Used alongside the Neural Interface image-upload flow.|"
+    ]
+   ],
+   [
+    "equal",
+    713,
+    716,
+    601,
+    604
+   ],
+   [
+    "replace",
+    716,
+    717,
+    604,
+    605,
+    [
+     "|Tool|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    717,
+    718,
+    605,
+    606
+   ],
+   [
+    "replace",
+    718,
+    719,
+    606,
+    607,
+    [
+     "|`style_guide`|A project's brand and design system: the summary agents work from, the full `DESIGN.md`, the tokens, a contrast check, and proposals (the only way an agent changes a guide). Pass `projectPath`.|"
+    ]
+   ],
+   [
+    "equal",
+    719,
+    724,
+    607,
+    612
+   ],
+   [
+    "replace",
+    724,
+    725,
+    612,
+    613,
+    [
+     "The **?** button in the title bar opens a hand-drawn workspace tour: memory and the map, the whiteboard, coding tools, browser and automations, and the SynaBun Assistant. It resumes where you left off, changes nothing in your workspace, and ships in English and Brazilian Portuguese. See Tutorial for navigation and first-run exploration."
+    ]
+   ],
+   [
+    "equal",
+    725,
+    762,
+    613,
+    650
+   ],
+   [
+    "replace",
+    762,
+    763,
+    650,
+    651,
+    [
+     "Four dedicated agent sidepanels dock to the side of your editor and talk to the same memory backend. They share a common visual language and now ship with matching feature parity. A fifth panel, **Maritaca** (the Brazilian Sabiá models over Maritaca's OpenAI-compatible API), shares the shell: tabs, streamed replies with reasoning, usage and cost in BRL, a model picker with the sibling panels' Effort toggle (S5 family), plan mode with a plan review card, the context window in use (a composer meter and the header cog's Context settings popover), conversations, text-file attachments, and a settings dialog for the API key, the defaults, the system prompt and the temperature. It is a chat panel, not a coding agent: no tools run from it and the Assistant never dispatches to it. See the documentation."
+    ]
+   ],
+   [
+    "equal",
+    763,
+    764,
+    651,
+    652
+   ],
+   [
+    "replace",
+    764,
+    765,
+    652,
+    653,
+    [
+     "|Feature|Claude|Codex|OpenCode|Antigravity|"
+    ]
+   ],
+   [
+    "equal",
+    765,
+    766,
+    653,
+    654
+   ],
+   [
+    "replace",
+    766,
+    780,
+    654,
+    668,
+    [
+     "|Tool Activity Dock (left-edge log, `Ctrl/Cmd+Shift+A`)|—|—|✅|—|",
+     "|TODO Widget slide-out drawer|✅|—|—|—|",
+     "|Agents Drawer with per-agent abort + inline step expansion|✅|—|✅|—|",
+     "|Permission cards with tool-specific context (bash/edit/write/read/webfetch)|✅|✅|✅|✅|",
+     "|Plan mode with AskUserQuestion + post-plan action card|✅|✅|✅|—|",
+     "|Session menu, new-session modal (project + branch picker)|✅|✅|✅|✅|",
+     "|Multi-CLI Resume with provider picker|✅|✅|✅|✅|",
+     "|Context gauge with 1M context activation|✅|✅|✅|✅|",
+     "|Collapsible tool cards with lazy body flush|✅|✅|✅|✅|",
+     "|Streamed thinking blocks + 30fps throttled rendering|✅|✅|✅|✅|",
+     "|Syntax highlighting + file path linkification + copy button|✅|✅|✅|—|",
+     "|`/synabun` multi-runtime skill|✅|✅|✅|✅|",
+     "|`/synabun changelog` quick skill button|—|—|✅|—|",
+     "|Tray pills for minimized sessions|—|—|✅|✅|"
+    ]
+   ],
+   [
+    "equal",
+    780,
+    783,
+    668,
+    671
+   ],
+   [
+    "replace",
+    783,
+    784,
+    671,
+    672,
+    [
+     "Press `a` (or **Apps → Assistant**) to open the assistant as a tab in the bottom command area, docked by default and floatable like any terminal tab. Pick its brain in the chip row (Claude Code, Codex, OpenCode, or Antigravity, with model, effort or agent, account, project, SynaBun tools (OpenCode only), and permission mode). Every turn recalls SynaBun memories; completed work is remembered. Ask it to delegate (\"write docs for the hooks with Codex on gpt-5.4-mini, then have Claude review them\") or use `/dispatch`: each worker runs as an autonomous task in the matching sidepanel without stealing focus, ends with a parsed `## Result`, stays warm for follow-ups, and shows up in the Agents dock with Focus / Stop / Read. Claude accounts get the same multi-account support Codex already had (per-account `CLAUDE_CONFIG_DIR`). See the documentation."
+    ]
+   ],
+   [
+    "equal",
+    784,
+    789,
+    672,
+    677
+   ],
+   [
+    "replace",
+    789,
+    790,
+    677,
+    678,
+    [
+     "Every agent gets it: workers the Assistant dispatches for coding, design, image and video work find a `STYLE GUIDE` block in their brief, SynaBun's rules tell every connected tool to read `DESIGN.md` first, and the `style_guide` MCP tool answers with the summary, the tokens or a contrast check. Agents never edit the guide: they propose a change, and you accept or reject it. See the documentation."
+    ]
+   ],
+   [
+    "equal",
+    790,
+    831,
+    678,
+    719
+   ],
+   [
+    "replace",
+    831,
+    840,
+    719,
+    720,
+    [
+     "…（9 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    840,
+    892,
+    720,
+    772
+   ],
+   [
+    "replace",
+    892,
+    893,
+    772,
+    773,
+    [
+     "For detailed usage patterns and best practices, see the Usage Guide."
+    ]
+   ],
+   [
+    "equal",
+    893,
+    896,
+    773,
+    776
+   ],
+   [
+    "replace",
+    896,
+    897,
+    776,
+    777,
+    [
+     "Categories are user-defined, stored in `~/.synabun/mcp-data/custom-categories.json` (copied to SQLite) by default. A fresh install has none. SynaBun creates categories on its own in two cases only: a project's defaults once, when the project is added (`<project>` with `<project>-project`, `-architecture`, `-bugs` and `-config`; one you delete stays deleted), and a feature's own category the first time the feature saves into it (`conversations`, `communication-style`, `plans` / `plans-<project>`, `ideas`, `schedules`, `youtube-videos`, the Assistant's `user-knowledge`, `assistant-threads` and `agent-runs`; a `remember` into a category that does not exist is filed under `<project>-project`, created if needed). Existing categories are never changed or removed. Manage them via MCP tools or the Neural Interface."
+    ]
+   ],
+   [
+    "equal",
+    897,
+    906,
+    777,
+    786
+   ],
+   [
+    "replace",
+    906,
+    912,
+    786,
+    787,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    912,
+    920,
+    787,
+    795
+   ],
+   [
+    "replace",
+    920,
+    921,
+    795,
+    796,
+    [
+     "|Quality|Example|"
+    ]
+   ],
+   [
+    "equal",
+    921,
+    922,
+    796,
+    797
+   ],
+   [
+    "replace",
+    922,
+    926,
+    797,
+    801,
+    [
+     "|Bad|`\"Pricing and stores\"`|",
+     "|Good|`\"ONLY for deal/pricing memories: store imports, price comparisons, Gamivo/YuPlay/Steam pricing. Never put project bugs here.\"`|",
+     "|Bad|`\"Bug fixes\"`|",
+     "|Good|`\"Bug fixes, root cause analysis, error resolutions. Must be about actual code bugs — not feature requests or ideas.\"`|"
+    ]
+   ],
+   [
+    "equal",
+    926,
+    966,
+    801,
+    841
+   ],
+   [
+    "replace",
+    966,
+    967,
+    841,
+    842,
+    [
+     "|Score|Meaning|When to use|"
+    ]
+   ],
+   [
+    "equal",
+    967,
+    968,
+    842,
+    843
+   ],
+   [
+    "replace",
+    968,
+    974,
+    843,
+    849,
+    [
+     "|1-2|Trivial|Temporary workarounds, minor preferences|",
+     "|3-4|Low|Common patterns, routine configs|",
+     "|5|Normal|Standard decisions (default)|",
+     "|6-7|Significant|Important patterns, non-obvious fixes|",
+     "|8-9|Critical|Hard-won bug fixes, key architecture decisions|",
+     "|10|Foundational|Core architecture, security rules, owner preferences|"
+    ]
+   ],
+   [
+    "equal",
+    974,
+    1009,
+    849,
+    884
+   ],
+   [
+    "replace",
+    1009,
+    1015,
+    884,
+    885,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1015,
+    1017,
+    885,
+    887
+   ],
+   [
+    "replace",
+    1017,
+    1018,
+    887,
+    888,
+    [
+     "|Variable|Description|"
+    ]
+   ],
+   [
+    "equal",
+    1018,
+    1019,
+    888,
+    889
+   ],
+   [
+    "replace",
+    1019,
+    1025,
+    889,
+    895,
+    [
+     "|`SYNABUN_DATA_HOME`|Root for mutable user state (default: `~/.synabun`)|",
+     "|`SQLITE_DB_PATH`|Path to SQLite database file (default: `~/.synabun/mcp-data/memory.db`)|",
+     "|`MEMORY_DATA_DIR`|Data directory for MCP runtime files (default: `~/.synabun/mcp-data/`)|",
+     "|`NEURAL_PORT`|Neural Interface server port (default: 3344)|",
+     "|`SYNABUN_ALLOWED_HOSTS`|Extra names this server answers to, comma-separated (default: `localhost`, IP addresses, this computer's own names, the tunnel and the invite proxy). See Who may call the server|",
+     "|`DISCORD_BOT_TOKEN`|Discord bot token for server management tools|"
+    ]
+   ],
+   [
+    "equal",
+    1025,
+    1040,
+    895,
+    910
+   ],
+   [
+    "replace",
+    1040,
+    1041,
+    910,
+    911,
+    [
+     "SynaBun uses **local embeddings** via Transformers.js — no API key or internet connection needed (after the initial ~23MB model download). See why we chose local over cloud and the all-MiniLM-L6-v2 deep dive."
+    ]
+   ],
+   [
+    "equal",
+    1041,
+    1042,
+    911,
+    912
+   ],
+   [
+    "replace",
+    1042,
+    1043,
+    912,
+    913,
+    [
+     "|Property|Value|"
+    ]
+   ],
+   [
+    "equal",
+    1043,
+    1044,
+    913,
+    914
+   ],
+   [
+    "replace",
+    1044,
+    1049,
+    914,
+    919,
+    [
+     "|**Model**|`Xenova/all-MiniLM-L6-v2`|",
+     "|**Dimensions**|384|",
+     "|**Runtime**|ONNX (via `@huggingface/transformers`)|",
+     "|**Cache**|`~/.cache/huggingface/` (permanent, auto-downloaded on first use)|",
+     "|**Cost**|Free|"
+    ]
+   ],
+   [
+    "equal",
+    1049,
+    1054,
+    919,
+    924
+   ],
+   [
+    "replace",
+    1054,
+    1055,
+    924,
+    925,
+    [
+     "Hook commands are identical across installation scopes so Claude Code runs each handler once per event. See hook integrity and token accounting for migration, state isolation, and measured validation."
+    ]
+   ],
+   [
+    "equal",
+    1055,
+    1056,
+    925,
+    926
+   ],
+   [
+    "replace",
+    1056,
+    1057,
+    926,
+    927,
+    [
+     "SynaBun ships with 10 Claude Code hook scripts (11 registrations across 9 lifecycle events) that automate memory usage across the entire coding session lifecycle."
+    ]
+   ],
+   [
+    "equal",
+    1057,
+    1058,
+    927,
+    928
+   ],
+   [
+    "replace",
+    1058,
+    1059,
+    928,
+    929,
+    [
+     "|Hook|Event|Purpose|"
+    ]
+   ],
+   [
+    "equal",
+    1059,
+    1060,
+    929,
+    930
+   ],
+   [
+    "replace",
+    1060,
+    1070,
+    930,
+    940,
+    [
+     "|`session-start.mjs`|`SessionStart`|Memory header, compaction recovery, loop detection, session registration; shows SynaBun's greeting to an interactive terminal start|",
+     "|`prompt-submit.mjs`|`UserPromptSubmit`|Tiered recall nudges, loop iteration injection, the one note about the greeting|",
+     "|`pre-compact.mjs`|`PreCompact`|Captures the session transcript before context compaction for conversation indexing|",
+     "|`stop.mjs`|`Stop`|Combined obligations: compaction, loops, task memory, user learning, unstored plans|",
+     "|`post-remember.mjs`|`PostToolUse`|Tracks edits, clears enforcement flags when memories are stored, user learning, explicit recall receipts|",
+     "|`pre-websearch.mjs`|`PreToolUse`|Blocks WebSearch/WebFetch during active browser sessions to prevent interference|",
+     "|`post-plan.mjs`|`PostToolUse`|Auto-stores plans as memories when exiting plan mode|",
+     "|`pre-task.mjs`|`PreToolUse` + `PostToolBatch`|A shared 5-memory brief before subagents are dispatched; one unbriefed batch is denied, then retries are released|",
+     "|`subagent-start.mjs`|`SubagentStart`|Injects routine context when the host supplies the worker's task text|",
+     "|`subagent-stop.mjs`|`SubagentStop`|An optional reminder to save the worker's findings|"
+    ]
+   ],
+   [
+    "equal",
+    1070,
+    1073,
+    940,
+    943
+   ],
+   [
+    "replace",
+    1073,
+    1074,
+    943,
+    944,
+    [
+     "For detailed hook documentation, customization options, and custom hook templates, see the Hooks Guide."
+    ]
+   ],
+   [
+    "equal",
+    1074,
+    1083,
+    944,
+    953
+   ],
+   [
+    "replace",
+    1083,
+    1084,
+    953,
+    954,
+    [
+     "|Option|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    1084,
+    1085,
+    954,
+    955
+   ],
+   [
+    "replace",
+    1085,
+    1090,
+    955,
+    960,
+    [
+     "|**Brainstorm Ideas**|Cross-pollinate memories to spark creative ideas. Uses multi-round recall with 5 query strategies (direct, adjacent, problem-space, solution-space, cross-domain) and synthesizes ideas traced back to specific memories.|",
+     "|**Audit Memories**|Validate stored memories against the current codebase. Runs 6 phases: landscape survey, checksum pre-scan, bulk retrieval, parallel semantic verification, interactive classification (STALE/INVALID/VALID/UNVERIFIABLE), and audit report.|",
+     "|**Memory Health**|Quick stats overview and staleness check — total count, category distribution, stale file references.|",
+     "|**Search Memories**|Find something specific across your entire memory bank using semantic search.|",
+     "|**Changelog**|Show the SynaBun release history and the newest user-facing features. Available as a dedicated quick-action button inside the OpenCode sidepanel.|"
+    ]
+   ],
+   [
+    "equal",
+    1090,
+    1102,
+    960,
+    972
+   ],
+   [
+    "replace",
+    1102,
+    1103,
+    972,
+    973,
+    [
+     "|Tool|Where the rules go|"
+    ]
+   ],
+   [
+    "equal",
+    1103,
+    1104,
+    973,
+    974
+   ],
+   [
+    "replace",
+    1104,
+    1109,
+    974,
+    979,
+    [
+     "|Claude Code|`~/.claude/rules/synabun.md`, which Claude Code loads for every project|",
+     "|Codex CLI|a marked block in `~/.codex/AGENTS.md`|",
+     "|Antigravity CLI|a marked block in `~/.gemini/config/GEMINI.md`|",
+     "|OpenCode|`~/.config/opencode/synabun.md`, listed under `instructions` in `config.json`|",
+     "|Cursor|copy-only: **Settings → AI connections → Manual setup → Cursor**, then paste into Cursor Settings → Rules|"
+    ]
+   ],
+   [
+    "equal",
+    1109,
+    1178,
+    979,
+    1048
+   ],
+   [
+    "replace",
+    1178,
+    1180,
+    1048,
+    1049,
+    [
+     " Common issues and fixes "
+    ]
+   ],
+   [
+    "equal",
+    1180,
+    1181,
+    1049,
+    1050
+   ],
+   [
+    "replace",
+    1181,
+    1182,
+    1050,
+    1051,
+    [
+     "|Symptom|Cause|Fix|"
+    ]
+   ],
+   [
+    "equal",
+    1182,
+    1183,
+    1051,
+    1052
+   ],
+   [
+    "replace",
+    1183,
+    1193,
+    1052,
+    1060,
+    [
+     "|`Cannot find module '.../dist/index.js'`|TypeScript not compiled|`npm run build` inside `mcp-server/`|",
+     "|`npx tsc` installs wrong package|npm's `tsc` package shadows TypeScript|Use `npm run build` instead|",
+     "|Node resolves path to `J:\\mnt\\j\\...`|WSL path used with Windows Claude Code|Use Windows paths (`J:/...`)|",
+     "|`node:sqlite` not found|Node.js version too old|Upgrade to Node.js 22.5+|",
+     "|`remember` fails with type errors|Rare — older MCP SDK serialization|Update MCP SDK, or use `reflect` as fallback|",
+     "|`reflect` returns \"Bad Request\"|Using shortened ID|Use full UUID from `remember` output or `recall`|",
+     "|\"Sibling tool call errored\"|Parallel MCP call batch failure|Make memory calls sequentially|",
+     "|Slow first `remember`/`recall`|Embedding model loading on first use|Normal — model loads once per session (~2-3s)|"
+    ]
+   ],
+   [
+    "equal",
+    1193,
+    1204,
+    1060,
+    1071
+   ],
+   [
+    "replace",
+    1204,
+    1308,
+    1071,
+    1072,
+    [
+     "…（104 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    1308,
+    1311,
+    1072,
+    1075
+   ],
+   [
+    "replace",
+    1311,
+    1316,
+    1075,
+    1076,
+    [
+     "Licensed under the Apache License, Version 2.0."
+    ]
+   ],
+   [
+    "equal",
+    1316,
+    1320,
+    1076,
+    1080
+   ],
+   [
+    "replace",
+    1320,
+    1323,
+    1080,
+    1081,
+    [
+     "Package verification: downloadable VirusTotal reports and SHA-256 hashes. Match the report to your exact version and file hash. Reports record engine coverage and analysis dates; they are not a guarantee of safety. Website results describe URL reputation, not a vulnerability audit."
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
  }
 }

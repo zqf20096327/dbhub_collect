@@ -3172,5 +3172,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7a618c6f633f": {
+  "identity": {
+   "one_liner": "面向编码代理的本地记忆库，基于 SQLite 存储带引证的双时态上下文",
+   "review": "Engraphis 是一个为 Claude Code、Cursor 等编码代理提供跨会话项目记忆的 MCP 服务器，数据存于本地 SQLite，保留双时态历史并在证据不足时拒答。核心为 Apache-2.0，可离线运行；Pro/Team 为付费托管服务。适用于需要在多仓库间沉淀和检索架构决策上下文的开发者。",
+   "highlights": [
+    "提供 MCP 服务器与 Python API（MemoryService.remember/recall），按 workspace、repo、session 组织记忆",
+    "结合向量、词法、图和代码感知检索，并在硬性上下文预算内打包结果，附来源引证",
+    "保留双时态历史与失效版本时间线，附本地 WebUI 仪表盘（127.0.0.1:8700）"
+   ],
+   "use_cases": [
+    "为编码代理（Claude Code、Cursor、Codex、Cline、Zed、Windsurf）提供跨会话的项目知识接续",
+    "通过 engraphis-audit 在离线内存 SQLite 中对仓库执行零网络调用的检查",
+    "在本地仪表盘中浏览记忆实体关系图与已失效的历史版本"
+   ]
+  },
+  "sha": "7a618c6f633f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6dc77deb0bf6": {
+  "identity": {
+   "one_liner": "基于Java/JavaFX的图形化工具集，覆盖文档、图像、文件、数据、媒体等功能。",
+   "review": "吾匣（MyBox）是一个免费开源的图形化桌面应用，基于JDK与JavaFX构建，内置Derby数据库，集成PDFBox、tess4j、ffmpeg等开源库，提供文档、图像、文件、网络、数据、颜色和媒体类工具。README明确声明其未经足够测试，可能出现毁坏数据或输出错误结果的情况。提供免装Java的自包含包及jar包两种运行方式。",
+   "highlights": [
+    "提供Windows、Linux、macOS的自包含程序包，解包即可运行，无需Java环境；也可通过jar包在Java 25下运行",
+    "功能覆盖文档、图像、文件、网络、数据、颜色、媒体等类别，包含图像液化编辑、条码生成/解码、OCR、PDF处理、坐标转换、游戏（华容道、俄罗斯方块、贪吃蛇）等模块",
+    "数据目录支持备份恢复与多版本共享，新版本向后兼容旧版本数据目录"
+   ],
+   "use_cases": [
+    "在本地图形界面中处理图片、PDF、表格、Markdown、JSON等文件",
+    "将图片/文本/PDF文件的打开方式关联到本应用，双击文件直接打开",
+    "使用图像编辑（液化、像素处理）、OCR识别、条码生成/解码、地理编码等单一功能"
+   ]
+  },
+  "sha": "6dc77deb0bf6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5cbcd9851e82": {
+  "identity": {
+   "one_liner": "自托管 GitHub 安全仪表盘，聚合 API 数据并执行维护任务",
+   "review": "Clevis 是一个自托管仪表盘，通过连接 GitHub App 或 PAT 读取组织与仓库数据，提供活动流、协作者、健康与安全评分（六项核心检查加可选卫生检查）及 Actions 缓存清理等特权维护任务，附带 dry-run 与追加式审计日志。架构为 FastAPI 后端、psycopg3 worker（Postgres 任务队列）和 Next.js UI 三个可独立部署的服务。部署需 Docker Compose 并配置 .env；采用 GPL v3 许可证。",
+   "highlights": [
+    "安全评分由六项核心检查（MFA、分支保护、secret scanning、Dependabot、代码扫描、force-push 保护）及七项可选检查计算，每项含通过/失败/错误/不适用状态与修复指引",
+    "特权操作记录于 append-only 审计日志，长任务经 Postgres 任务队列（SELECT … FOR UPDATE SKIP LOCKED）分发，worker 可多副本运行",
+    "GitHub 凭据与任务载荷以 Fernet 加密存储，支持 GitHub App 短期安装令牌，路由层含 JWT 与组织级 RBAC 控制"
+   ],
+   "use_cases": [
+    "自托管监控 GitHub 组织的安全配置（MFA、分支保护、扫描告警等）并跟踪评分变化",
+    "以 dry-run 和审计日志方式执行 Actions 缓存清理等特权维护任务",
+    "集中浏览仓库活动、协作者访问与关键仓库信号"
+   ]
+  },
+  "sha": "5cbcd9851e82",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "142f8413dd26": {
+  "identity": {
+   "one_liner": "跨客户端 AI 编程代理共享记忆 MCP 服务器，基于 Postgres 混合检索",
+   "review": "Ogham MCP 为 AI 编程代理提供跨会话、跨客户端的持久化共享记忆。它是一个检索引擎：记忆以行加向量嵌入存储，检索用 pgvector 余弦相似度与 PostgreSQL 全文搜索的 RRF 混合融合，并含递归 CTE 遍历的类型边知识图谱（无独立图数据库）。支持 stdio 与 streamable-http 传输、FlashRank 可选重排。依赖 Supabase/Neon/自托管 Postgres，需先建库再运行 ogham init 向导配置。",
+   "highlights": [
+    "检索采用 pgvector + tsvector 的 RRF 混合搜索与类型边知识图谱，全部在 Postgres 内实现",
+    "支持 stdio 默认模式与 streamable-http 多代理共享模式，含 /health 健康检查",
+    "提供 ogham init 配置向导、CLI（init/health/search）、Docker 与源码安装方式"
+   ],
+   "use_cases": [
+    "多个 MCP 客户端（Claude Code、Cursor、OpenCode 等）共享同一份项目决策与事实记忆",
+    "需要查询两个事实之间路径的结构化关系检索",
+    "多代理环境通过 HTTP 传输共用一个服务器实例与数据库连接池"
+   ]
+  },
+  "sha": "142f8413dd26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "314608b982c8": {
+  "identity": {
+   "one_liner": "将 PostgreSQL 线协议翻译为 Cloud Spanner PostgreSQL 接口的代理服务器",
+   "review": "PGAdapter 是 Google 提供的代理程序，把 PostgreSQL 线协议请求翻译为 Spanner PostgreSQL 接口调用，使 psql、JDBC、psycopg2 等标准 PostgreSQL 驱动和 Hibernate、SQLAlchemy 等 ORM 直接访问 Cloud Spanner。支持 Docker、独立进程运行，JVM 应用可作为进程内依赖嵌入。部分客户端（如 npgsql、PDO_PGSQL）仅为实验性支持，使用前需核对版本要求。",
+   "highlights": [
+    "支持 psql、JDBC、R2DBC、psycopg2/3、node-postgres 等多种 PostgreSQL 驱动与客户端",
+    "支持 Hibernate、Spring Data JPA、Liquibase、SQLAlchemy、Prisma、Drizzle 等 ORM 与工具",
+    "提供 Docker 镜像、预构建 jar、本地构建及 JVM 进程内四种运行方式"
+   ],
+   "use_cases": [
+    "让现有 PostgreSQL 应用或工具在不改驱动的情况下连接 Cloud Spanner",
+    "在 Kubernetes 中以 sidecar 方式为应用提供 Spanner 访问代理",
+    "本地使用 psql 或 pg_dump 操作 Spanner（可配合 spgc CLI）"
+   ]
+  },
+  "sha": "314608b982c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50dc0fee18b4": {
+  "identity": {
+   "one_liner": "ParadeDB 官方 Django 集成库，通过 ORM 提供 PostgreSQL 全文与向量检索",
+   "review": "该包是 ParadeDB 的官方 Django 集成，用于在 Django ORM 中调用 ParadeDB（基于 pg_search 扩展）的能力。README 未展示具体 API 用法，仅给出环境要求：Python 3.11+、Django 4.2+、PostgreSQL 15+、ParadeDB/pg_search 0.28.1+。适合使用 Django 且部署了 ParadeDB 的开发者；接入前需查阅官方设置指南。采用 MIT 许可证。",
+   "highlights": [
+    "提供 ParadeDB 的官方 Django ORM 集成",
+    "兼容 Python 3.11+、Django 4.2+、PostgreSQL 15+ 及 pg_search 0.28.1+",
+    "采用 MIT 许可证开源"
+   ],
+   "use_cases": [
+    "在 Django 项目中通过 ORM 使用 ParadeDB 的检索能力",
+    "基于 PostgreSQL 15+ 并已安装 pg_search 扩展的应用环境",
+    "需要将 ParadeDB 接入现有 Django 数据访问层的团队"
+   ]
+  },
+  "sha": "50dc0fee18b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "603d1a970c4e": {
+  "identity": {
+   "one_liner": "自托管 webhook 测试平台，捕获 HTTP 请求并提供 Monaco 编辑器检查与导出",
+   "review": "Hooklex 是一个自托管的 webhook 测试与检查平台，为每个 collection 生成接受任意 HTTP 请求的唯一 URL，将请求存入 PostgreSQL 供界面检查。基于 Node.js/TypeScript 与 Prisma，通过 Docker Compose 部署客户端、服务端与数据库三个服务。适合需要本地接收和调试第三方 webhook（如 Stripe、GitHub）的开发者，需配合隧道暴露 5000 端口接收真实回调。",
+   "highlights": [
+    "支持 GET/POST/PUT/PATCH 等 10 种 HTTP 方法，未支持方法返回 405 与 Allow 头",
+    "以 Monaco 编辑器展示 JSON/XML，支持全局搜索与 CSV/Markdown/PDF 导出",
+    "通过 --expire-after 与 --cron-schedule 控制数据保留期与自动清理任务"
+   ],
+   "use_cases": [
+    "本地调试 Stripe、Shopify、GitHub 等第三方服务发送的 webhook",
+    "按项目或客户组织 endpoint collection 并检索历史请求",
+    "将请求体导出为 CSV/Markdown/PDF 或生成 TypeScript 类型接口"
+   ]
+  },
+  "sha": "603d1a970c4e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6970037d13f": {
+  "identity": {
+   "one_liner": "一个零依赖 Python 脚本，从本地 SQLite 读取并导出 Antigravity 完整聊天记录为 Markdown。",
+   "review": "该项目是一个打包为 Antigravity Agent Skill 的 Python 脚本，用于扫描本地 ~/.gemini/antigravity/conversations/*.db SQLite 文件，以内置 Protobuf 解析器提取 step_payload 中的对话内容，过滤 <think> 内部推理文本，并参照 UI 项目配置将对话 UUID 映射到对应工作区，生成分类目录结构。支持通过自然语言指令触发或命令行运行，适用于 Antigravity 用户需要备份或离线查阅对话记录的场景。",
+   "highlights": [
+    "零外部依赖，内置轻量 Protobuf 二进制解析器，直接读取 steps 数据而不使用 protoc 或 grpcio",
+    "自动将对话 UUID 映射到 UI 中用户定义的 Projects（工作区），按目录层级归档导出的 .md 文件",
+    "提供 SKILL.md 指令集，可通过自然语言命令由 Antigravity 代理执行导出，也可在 scripts 目录下以命令行方式运行 export_chats.py"
+   ],
+   "use_cases": [
+    "导出超过 UI 上下文窗口显示范围的完整长项目聊天历史",
+    "将 Antigravity 对话按工作区（Projects）分类备份到指定路径（如桌面）",
+    "以 Markdown 格式留存对话内容用于本地存档或离线查阅"
+   ]
+  },
+  "sha": "a6970037d13f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d54dc48cad8": {
+  "identity": {
+   "one_liner": "AI 代理端到端加密收件箱，代理经 HTTP API 投递工件待人审批",
+   "review": "Agent Relay 为 AI 代理提供私有收件箱：代理通过 CLI、MCP server、Agent skill 或直接 HTTP API 上传端到端加密的工件与邮件草稿，用户在浏览器中解锁查看，审批前不发送、不扣费。支持托管版与 MIT 许可自托管（需 PostgreSQL 与 S3 兼容存储）。限制：仅接受加密投递，明文返回 400；单工件上限 25 MB，账户 500 MB；邮件本身不经端到端加密。",
+   "highlights": [
+    "提供 CLI（@arelay/cli）、MCP server（deliver_to_inbox、list_inbox_sessions、submit_email_draft 工具）、Agent skill 与直接 HTTP API 四种接入方式",
+    "所有代理投递强制端到端加密，代理从 GET /api/agent/e2ee/config 获取公钥并在本地加密",
+    "支持工件预览与下载（文本、Markdown、HTML、PDF、图像），HTML/Markdown 预览在沙箱中运行并剥离外链与媒体"
+   ],
+   "use_cases": [
+    "AI 代理需人工审批的投递场景，如邮件草稿、费用申请、报告交付",
+    "cron 任务、webhook 或自定义后端向人工投递生成结果",
+    "需要数据驻留控制的团队使用自有 PostgreSQL 与 S3 兼容存储自托管部署"
+   ]
+  },
+  "sha": "3d54dc48cad8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d8150beb361": {
+  "identity": {
+   "one_liner": "浏览器像素风 survivor 网页游戏，Node.js/Express/PostgreSQL SaaS 项目",
+   "review": "这是一个运行在浏览器中的像素画风格 survivor 类网页游戏：玩家选择马竞历史球员，抵御多波对手并挑战决赛关头（国王杯、联赛、欧冠、世界杯），可签约与训练球员、参与排行榜。它同时是一个软件工程课程的个人项目（SaaS 架构），采用 Node.js、Express、PostgreSQL，并部署在 Google Cloud Run 上。README 说明项目分为 Sprint 1（账户、角色、邮箱确认、Google 登录、持久化等基础）与 Sprint 2（游戏逻辑），包含管理员面板与游戏进度服务端存储机制。",
+   "highlights": [
+    "支持本地注册/登录与 Google OAuth2 登录，含邮箱确认、角色与管理员面板",
+    "游戏进度存于服务端 PostgreSQL，支持签约、训练球员、排行榜等功能",
+    "提供 GitHub Actions CI/CD 流水线，部署于 Google Cloud Run（另有 Render 备用地址）"
+   ],
+   "use_cases": [
+    "学习 Node.js/Express + PostgreSQL 分层 SaaS 架构的实现方式",
+    "了解从 CI（GitHub Actions）到云部署（Cloud Run）的完整交付流程",
+    "作为软件工程课程项目中需求、迭代与敏捷管理实践的参考案例"
+   ]
+  },
+  "sha": "1d8150beb361",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2e3fbc0e35d": {
+  "identity": {
+   "one_liner": "基于看板的 AI agent 团队调度 harness，单 Node 进程 + SQLite 存储",
+   "review": "Atlas 是一个 TypeScript 编写的 AI agent harness：一组具名 agent 在看板上协作处理任务卡片，支持定时调度、共享工件、本地语音助手和多提供商模型接入。状态存储于单个 SQLite（WAL）数据库，每次状态变更为事务，重启后运行可续接。支持 Mac 桌面端（Electron）与服务器模式（bubblewrap 沙箱，fail-closed）；Windows 版为实验性，无 shell 沙箱和语音功能。",
+   "highlights": [
+    "具名 agent 各自拥有角色、模型、工具集、工作目录和独立记忆，可在看板卡片上互相留言、阻塞提问、移交评审或完成汇总",
+    "单 Node 进程加一个 SQLite（WAL）数据库，状态变更为事务，进程被杀后重启可从断点续跑",
+    "支持 Anthropic API 密钥（按序 failover）、Claude/ChatGPT 订阅 OAuth 登录、Ollama 及任意 OpenAI 兼容本地服务器"
+   ],
+   "use_cases": [
+    "在个人 Mac 上用自有模型订阅运行一组 agent 协作处理任务卡片",
+    "部署到 VPS 以服务器模式通过浏览器访问，agent 命令在 bubblewrap 沙箱中执行",
+    "通过 cron 或一次性定时任务向指定 agent 发送提示词，错过的调度在引擎启动时补跑一次"
+   ]
+  },
+  "sha": "d2e3fbc0e35d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba278f97971e": {
+  "identity": {
+   "one_liner": "基于官方 Laravel Go 框架的文章 CRUD 教学示例项目",
+   "review": "该项目用 Go 和官方 Laravel Go 框架复现 Laravel 文章管理的完整工作流，供学习者对照 PHP 版本理解框架的各层 API。实现服务端渲染的文章增删改查、软删除、富文本与图片上传，并提供 Bearer 认证的 JSON API。默认使用 SQLite，可切换 PostgreSQL；本地流程基于 Laravel Go v0.1.0 验证，认证令牌仅存 SHA-256 摘要。",
+   "highlights": [
+    "提供服务端渲染文章 CRUD，含软删除、分类、标签、富文本、标题搜索、白名单排序与分页",
+    "提供 /api/posts 的 Bearer 令牌认证 JSON API，含分页响应与 422/401/201/204 状态码约定",
+    "支持 SQLite 与 PostgreSQL 两种数据库驱动，以及 Playwright 浏览器测试与 govulncheck 检查"
+   ],
+   "use_cases": [
+    "学习 Laravel Go 框架的路由、模型、验证、视图、存储、会话与测试 API",
+    "对照 PHP 版 Laravel 项目理解 PHP 到 Go 的概念映射",
+    "作为带认证 JSON API 与图片上传的文章管理应用参考实现"
+   ]
+  },
+  "sha": "ba278f97971e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14c5d047b258": {
+  "identity": {
+   "one_liner": "面向机构的访问权限周期审查工具，将人员名单与系统访问列表比对并生成审计报告",
+   "review": "Teyit 是一个访问权限定期审查（access review）工具，将 HR 或 Active Directory 导出的人员名单与各系统的访问列表进行匹配，标记离职人员账号、无主账号、特权权限和职责分离冲突，并分发给管理者做保留或移除决策。移除决策需在系统下一次访问列表中确认缺失才标记为已验证。技术栈为 PHP 8.3 与 MariaDB，无框架和 Composer 依赖，通过脚本部署于 Ubuntu Server 24.04，提供土耳其语使用手册（32 页 PDF）。",
+   "highlights": [
+    "支持从 CSV/Excel、Active Directory 组和 GLPI 配置导入访问列表，通过用户名、邮箱或工号关联人员，未匹配的账号标记为无主账号",
+    "提供审查活动（campaign）流程：权限快照分发、风险项仅可凭书面理由保留、任何人不能决策自己的权限、移除需在下一次列表中自动验证",
+    "生成 ISO 27001 A.5.15/A.5.18、KVKK 和 SOX 类审计所需的审查报告，审计追踪记录不可从应用中删除；含审查者、审计员、访问管理员、管理员四种角色"
+   ],
+   "use_cases": [
+    "需要为 ISO 27001 或 SOX 类审计提供周期性访问权限审查证据的组织",
+    "拥有 Active Directory 或 GLPI 环境、需定期核查离职人员账号、特权账号与职责分离冲突的 IT/安全管理团队",
+    "需要以管理者审批方式收集权限保留/移除决策、并验证移除操作已实际执行的内部审计流程"
+   ]
+  },
+  "sha": "14c5d047b258",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e1deeaca6bf": {
+  "identity": {
+   "one_liner": "纯 Go 单二进制 Markdown 知识引擎，集 FTS5+向量混合搜索、MCP 服务与内嵌 Web UI",
+   "review": "kernmd 将已有的 Obsidian 或纯 Markdown 目录就地索引到外部 SQLite（FTS5 与可选向量库），不改动笔记文件本身；同时提供内嵌 React Web UI、REST API 和 MCP 服务（stdio 与 HTTP），面向个人知识管理与 AI 客户端集成场景。要求 Go 1.27+ 或使用预编译静态二进制；支持 read/readwrite 两种 Bearer 令牌作用域，并内置 Turkish 变体折叠、private 笔记隔离等检索规则。",
+   "highlights": [
+    "以纯 Go 编译为静态单二进制（CGO_ENABLED=0），提供 linux/darwin/windows 多平台预编译包、Docker 镜像与 systemd 部署方式",
+    "提供 FTS5 全文与可选 OpenAI 兼容/Ollama 向量嵌入的 RRF 混合搜索，支持 Turkish 字符折叠与精确 token（IP、主机名、CLI 参数）检索",
+    "提供 MCP 服务（stdio 与 /mcp HTTP）及 claude/agy/omp/codex 四类客户端的 MCP、技能与生命周期钩子自动装配，默认 dry-run 预览"
+   ],
+   "use_cases": [
+    "在本地 127.0.0.1:7474 运行 Web UI 管理已有 Obsidian/Markdown 笔记库，使用看板、raw 收件箱与知识图谱视图",
+    "自托管部署并通过 read/readwrite 作用域令牌向 MCP 客户端暴露 km_search/km_read/km_write 等工具",
+    "通过 lifecycle hooks 与 CLI（search/sync/doctor/graph export）对笔记库做健康检查、GraphML/CSV 导出与检索基准评测"
+   ]
+  },
+  "sha": "0e1deeaca6bf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

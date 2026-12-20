@@ -3208,5 +3208,401 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "509a591b5821": {
+  "identity": {
+   "one_liner": "基于 Docker 的本地 PHP+Node.js Web 开发环境管理工具",
+   "review": "DDEV 用于创建和运行基于 Docker 的本地 PHP 与 Node.js 开发环境，支持 macOS、Windows、WSL2、Linux 和 GitHub Codespaces，覆盖 ARM64 和 AMD64 架构。每个项目通过 ddev start 启动容器，配置可纳入 Git 共享给团队。用户需先安装 Docker 提供程序，采用 Apache 2.0 许可证，由 DDEV 基金会维护。",
+   "highlights": [
+    "支持按项目配置 PHP 版本、Nginx 或 Apache、MariaDB/MySQL/PostgreSQL 及任意 Node.js 版本",
+    "提供 ddev start/stop、import-db、snapshot、exec、share 等容器管理命令",
+    "内置可信 HTTPS、Xdebug、数据库快照及与 Upsun、Pantheon、Acquia 等托管平台的集成"
+   ],
+   "use_cases": [
+    "为本机多个 PHP/Node.js 项目同时运行隔离的 Docker 开发环境",
+    "团队通过 Git 共享统一的项目环境配置",
+    "在本地加载生产数据库转储和用户上传文件进行 CMS 开发调试"
+   ]
+  },
+  "sha": "509a591b5821",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ee62d153c5d": {
+  "identity": {
+   "one_liner": "为 Qt 提供 MySQL/MariaDB 的预编译 SQL 驱动插件下载与源码构建指引",
+   "review": "该项目针对 Qt 连接 MySQL/MariaDB 时出现「QMYSQL driver not loaded」报错的场景，提供从官方 Qt 源码构建的 qsqlmysql.dll（Windows）与 libqsqlmysql.so（Linux）预编译二进制下载。使用时必须严格匹配 Qt 版本与编译器（MSVC/MinGW），并需自行部署 libmysql.dll 及 OpenSSL 库；README 同时附有 Qt6/CMake 的源码构建步骤。",
+   "highlights": [
+    "提供多种 Qt 版本的预编译 qsqlmysql.dll / libqsqlmysql.so 下载",
+    "包含 Qt6/CMake 下 MSVC 与 MinGW 两种编译器环境的源码构建步骤与前提清单",
+    "说明部署步骤：插件放入 sqldrivers 子目录，并复制 libmysql.dll 与 libcrypto/libssl OpenSSL 库"
+   ],
+   "use_cases": [
+    "Qt 应用连接 MySQL/MariaDB 时遇到 QMYSQL 驱动未加载的运行时错误",
+    "无法或不便自行编译 Qt SQL 驱动插件、需要对应版本的二进制文件",
+    "需要按 MSVC 或 MinGW 环境从 Qt 源码自行构建 QMYSQL 驱动"
+   ]
+  },
+  "sha": "8ee62d153c5d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c4f1b53dec63": {
+  "identity": {
+   "one_liner": "实现 Jakarta NoSQL/Data 规范的 Java NoSQL 持久化框架",
+   "review": "Eclipse JNoSQL 是面向 Java 开发者的开源 NoSQL 持久化框架，实现 Jakarta NoSQL 与 Jakarta Data 规范，提供对象映射、Template、Repository 及流式查询 API，覆盖键值、文档、宽列、图、时序、向量六种模型。框架依赖 Jakarta CDI 与 MicroProfile Config；其中图/时序/向量 API 为项目自有能力，Jakarta Query 集成尚未在已发布版本中完整实现，Vector 模块仅存在于开发分支。",
+   "highlights": [
+    "实现 Jakarta NoSQL 与 Jakarta Data 规范，提供对象映射注解、Template API 和 @Repository 声明式仓储",
+    "覆盖键值、文档、宽列、图、时序、向量六种数据库模型，每种模型提供专门的 Template（图/时序/向量为项目自有能力）",
+    "集成 Jakarta CDI 与 MicroProfile Config，支持通过 @Database 限定符在同一应用中使用多个数据库，异步仓储方法可配置平台线程或虚拟线程"
+   ],
+   "use_cases": [
+    "基于 Jakarta EE 或 Java SE 的 NoSQL 应用开发，需要注解映射与仓储式持久化",
+    "需要在同一应用中组合多种 NoSQL 数据库/模型的多元持久化场景",
+    "键值缓存与会话、文档内容管理、宽列写入密集型数据、图关系与时序指标等模型化存储"
+   ]
+  },
+  "sha": "c4f1b53dec63",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1b8041f5d77": {
+  "identity": {
+   "one_liner": "终端数据库客户端与 SQL 编辑器（TUI），支持浏览、查询、编辑和监控数据库",
+   "review": "datarig 是基于 Rust 和 Ratatui 的终端数据库客户端，支持 PostgreSQL、MySQL、SQLite 和 SQL Server。它通过键盘操作提供模式浏览、SQL 补全编辑、查询计划可视化、服务端筛选排序、结果图表和服务监控等功能，变更需确认后执行，支持只读环境配置。项目处于 1.0 之前的早期阶段，PostgreSQL 支持最完整，MySQL 和 SQL Server 为部分支持，配置格式和按键绑定可能仍有变动。提供 Homebrew 和多平台二进制安装方式。",
+   "highlights": [
+    "支持 PostgreSQL（12+）、MySQL 8.0+、SQLite 和 SQL Server 2017+，提供多个连接并行、模式浏览器和 SSH 隧道/TLS 连接",
+    "表格编辑在 Changes 标签中列出待执行的 SQL 语句，Apply 在单个事务中运行，只读环境在发送前拒绝写入",
+    "提供 EXPLAIN / EXPLAIN ANALYZE 查询计划的树形、icicle、flame graph、treemap 等多种视图，以及结果集柱状图/折线图绘制与导出"
+   ],
+   "use_cases": [
+    "在终端中通过键盘浏览、筛选和编辑数据库表数据，并在应用前审查生成的 SQL",
+    "分析慢查询的执行计划（树形图、火焰图等视图），查看各节点的耗时占比",
+    "监控 PostgreSQL/MySQL 服务器的会话、锁等待与复制状态，并在确认后取消语句或结束会话"
+   ]
+  },
+  "sha": "d1b8041f5d77",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad00e30fd1ba": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地持久会话记忆 MCP 服务器",
+   "review": "Prism Coder 是一个 MCP 服务器，为 Claude Code、Cursor、Codex 等代理提供跨会话的项目记忆，包含交接笔记、会话账本与知识图谱。它基于已安装的 Ollama 或 oMLX 模型优先在本地推理，并按计划与设置决定是否使用云端；本地记忆与仪表盘无需账户。托管推理需通过 Synalux 登录获取安全策略，本地安装依赖 npm 与 Ollama 环境。",
+   "highlights": [
+    "通过 `prism connect` 为多个代理主机配置共享的项目记忆，包含交接笔记、会话账本、知识图谱与搜索",
+    "根据已安装模型、空闲内存和请求上下文自动选择本地 Ollama 或 oMLX 模型，支持代码、聊天和图像推理",
+    "`prism savings` 以 token 数量统计本地模型实际处理的请求量，托管推理使用经哈希校验的 Synalux 安全策略"
+   ],
+   "use_cases": [
+    "多个 AI 编码工具之间共享和延续同一项目的会话上下文",
+    "在设备上运行本地 Ollama 模型处理代码、聊天与图像请求",
+    "审计本地推理替代云端模型所消耗的 token 数量"
+   ]
+  },
+  "sha": "ad00e30fd1ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e691ff54b58b": {
+  "identity": {
+   "one_liner": "基于 FastAPI、WebSockets、SQLAlchemy 2 与 Redis PubSub 的实时聊天应用",
+   "review": "一个实时聊天应用，前端为 Vue 3 + Vuetify 3，后端使用 FastAPI、WebSockets、SQLAlchemy 2 与 asyncpg 连接 Postgres，Redis 承担缓存与 PubSub 以支持多实例水平扩展。认证采用 JWT HTTP-only Cookie 与 Google OAuth2，依赖用 Poetry 管理，通过 Docker Compose 部署。README 提供在线演示与 Swagger 文档地址，管理后台凭据未公开。",
+   "highlights": [
+    "全异步栈：FastAPI、Postgres（asyncpg）与异步 Redis，Redis PubSub 用于多实例横向扩展",
+    "消息状态确认（发送中/已发送/已读）、用户在线状态与正在输入跟踪，已读状态按每用户每聊天记录 last read message 存储",
+    "JWT HTTP-only Cookie 认证（access/refresh token）与 Google OAuth2，文件存储生产环境用 AWS S3、本地用 StaticFiles，管理面板基于 sqladmin"
+   ],
+   "use_cases": [
+    "需要 WebSocket 实时消息、消息已读与在线状态跟踪的聊天应用场景",
+    "作为 FastAPI 异步技术栈（SQLAlchemy 2、Redis PubSub、Alembic 迁移、Docker Compose）的参考实现",
+    "多实例部署的实时通信服务，可借助 Redis PubSub 做横向扩展"
+   ]
+  },
+  "sha": "e691ff54b58b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68b7e3e56b60": {
+  "identity": {
+   "one_liner": "基于 Go 与 PostgreSQL 的 Telegram 英语学习机器人，练习不规则动词并管理个人词汇表",
+   "review": "Yulia Lingo 是运行在 Telegram 内的英语学习机器人，用 Go 编写、以 PostgreSQL 17 存储数据。它提供不规则动词练习（内置 295 个动词）、单词翻译与个人词汇表管理，词汇可按类别、字母、词性等过滤，并支持接入 OpenAI 自动归类单词。部署依赖自备的 Telegram bot token 和数据库，许可证为 CC BY-NC 4.0，商用需作者书面许可。",
+   "highlights": [
+    "提供不规则动词练习、单词翻译（含多释义与自动保存）和个人词汇表的保存、浏览、过滤与评分功能",
+    "包含按字母组织的 295 个不规则动词参考列表，并支持通过环境变量指定动词 Excel 文件路径",
+    "支持 OpenAI/Azure AI 兼容接口自动归类单词，内置按用户每小时/每日及全局的调用次数限制"
+   ],
+   "use_cases": [
+    "英语学习者在 Telegram 中练习不规则动词、查询单词翻译",
+    "个人词汇积累：保存生词并按类别、字母、词性、掌握度等维度回顾",
+    "开发者以 Go + PostgreSQL + Docker 本地运行或二次开发一个 Telegram 语言学习机器人"
+   ]
+  },
+  "sha": "68b7e3e56b60",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0441861a6e4": {
+  "identity": {
+   "one_liner": "自托管家庭共享屏规划应用，含打印晨报与插件化可选功能",
+   "review": "Marplanner 是面向壁挂平板的自托管家庭规划应用，提供日历（含 ICS 订阅）、家务打卡与连胜记录、餐食计划、提醒和每日消息，可为每个孩子通过 Web Bluetooth 直连蓝牙热敏打印机生成 ESC/POS 纸质晨报。可选功能以插件形式在管理端启用。运行需 Node.js 或 Docker，数据存于 SQLite，单实例运行，界面支持英文与西班牙文。",
+   "highlights": [
+    "通过 Web Bluetooth 将 ESC/POS 指令直接发送至热敏打印机，无需打印服务器或驱动，晨报支持 20 余种内容块",
+    "提供 API-first 设计，前端与脚本调用同一套 OpenAPI 文档化的 HTTP API",
+    "支持 Docker Compose 部署、备份/恢复、kiosk 安全默认关闭策略，可选 Open-Meteo 天气（无需 API key）与 UniFi 网络设备管理"
+   ],
+   "use_cases": [
+    "在 wall-mounted kiosk 平板上集中展示家庭日历、家务与餐食计划",
+    "每天早晨为每个孩子自动打印包含日程、天气和趣味内容的纸质晨报",
+    "通过一键部署在 Render/Koyeb 等平台快速试用带演示数据的独立实例"
+   ]
+  },
+  "sha": "a0441861a6e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce1ad7e5e7fa": {
+  "identity": {
+   "one_liner": "基于 C#/WPF 的 Windows 11 原生白板，用于 DAX、SQL 与数据建模教学",
+   "review": "该项目是一个运行于 Windows 11 的原生白板应用，面向讲授 DAX、SQL 和数据建模的讲师。它使用 C# 与 WPF 实现，以保留视口渲染无界世界坐标文档，笔迹直接从笔的数据包读取。支持手写墨水、LiveView 应用窗口捕获、十五种语言的实时语法高亮，文档以带版本号的 ZIP 格式 `.wboard` 保存。需要 .NET 10 SDK 构建，提供 MSI、便携包与 MSIX 等多种安装形式，并有正式与预发布双通道。",
+   "highlights": [
+    "支持低延迟、感知压感的墨水书写，含笔尾橡皮检测、手掌拒识、触摸平移与双指缩放",
+    "提供 LiveView 容器对应用窗口或显示器进行 GPU 捕获，支持冻结/恢复与末帧预览",
+    "十七种文本容器类型：十五种语言实时语法高亮，Prompt 与 Markdown（含 Mermaid 图），并支持 DAX、SQL Server、KQL 的本地 F6 格式化"
+   ],
+   "use_cases": [
+    "在配备触控笔的 Windows 11 设备上进行 DAX、SQL、数据建模的实时授课与板书",
+    "通过 LiveView 捕获 Power BI 等应用窗口，配合手写批注进行演示",
+    "将白板内容导出为 PowerPoint 或 PDF 用于课件分发"
+   ]
+  },
+  "sha": "ce1ad7e5e7fa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08dbef3745f8": {
+  "identity": {
+   "one_liner": "Android 原生富文本备忘录，基于 Kotlin/Compose 与本地 SQLite 实现",
+   "review": "这是一款运行于 Android 8.0 及以上设备的备忘录应用，提供富文本编辑、清单、表格、手绘涂鸦与本地隐私笔记功能。数据默认存于本地 SQLite，可选配置 WebDAV 双向同步（如坚果云、Nextcloud）。富文本引擎基于原生 EditText 与自定义 Span，文档以二进制编码序列化。用户可从 Releases 下载 APK，或用 JDK 21 与 Android Studio 从源码构建。",
+   "highlights": [
+    "富文本编辑支持标题/正文/等宽等段落样式、字符格式、多级缩进列表、可编辑表格与图片/手绘附件",
+    "数据默认存储于本地 SQLite（WAL 模式），可选开启 WebDAV 双向增量同步，冲突时另存冲突副本",
+    "隐私笔记支持系统锁屏凭据或独立密码（PBKDF2 本地校验）保护，查看时自动开启防截屏"
+   ],
+   "use_cases": [
+    "需要离线使用的个人笔记与待办清单记录",
+    "在多台设备间通过自建或既有 WebDAV 服务同步笔记",
+    "将含敏感内容的备忘录进行本地上锁隔离管理"
+   ]
+  },
+  "sha": "08dbef3745f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "300ee722281e": {
+  "identity": {
+   "one_liner": "单容器自托管个人日历，支持重复事件、推送与邮件提醒及 iCalendar 导入导出",
+   "review": "K-Calendar 是一个以单个 Docker 容器运行的个人日历应用，提供月/周/日/议程视图、重复事件、Web Push 与邮件提醒、iCalendar 导入导出与订阅，并可作为 PWA 安装。一个实例可开多个账户但日历互不共享。技术栈含 Python/FastAPI 与 SQLite，全部数据存于单一数据目录。README 声明代码主要由 AI 辅助编写且仅部分人工审查，不建议用于关键系统；部署需 HTTPS 反向代理，且只能运行一个容器。",
+   "highlights": [
+    "支持重复事件、时区事件、全天事件、拖拽移动与调整大小，以及忽略大小写和重音的搜索",
+    "提供 Web Push 与电子邮件提醒、.ics 导入导出、每日历的订阅源地址及只读订阅外部日历",
+    "账户体系包含邀请链接、TOTP 两步验证、可选 OIDC 单点登录与可选验证码，界面与邮件支持 40 种语言"
+   ],
+   "use_cases": [
+    "个人或家庭自托管日历，替代托管日历服务，配合已有的反向代理与域名部署",
+    "需要将公共节假日等外部 iCalendar 订阅整合进个人日历的用户",
+    "通过 OIDC 与 Authentik、Keycloak 等已有身份系统对接的自托管环境"
+   ]
+  },
+  "sha": "300ee722281e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b7a937ba3b3": {
+  "identity": {
+   "one_liner": "自托管的 PHP+MySQL IPTV 业务管理与损益看板系统",
+   "review": "这是一个面向 IPTV 经销商和运营商的自托管 PHP/MySQL 面板，包含客户订阅、支付记录、工程师上门维修、供应商余额等 11 张数据表，通过 Chart.js 展示损益图表，用 Leaflet 实现客户地理定位，并支持 WebAuthn 免密登录。提供 install.php 网页安装向导与 CLI 手动安装两种方式，支持英/俄/拉脱维亚语界面。注意：生产环境需 HTTPS 以启用 Passkey 与 PWA，安装后须删除 install.php。",
+   "highlights": [
+    "提供实时 KPI 卡片与 Chart.js 图表：月度收入/支出/利润趋势、订阅与上门服务对比、收入构成环形图，支持按年筛选",
+    "基于 Leaflet + OpenStreetMap 的客户地图，支持地址自动补全、单个与批量地理编码，按订阅状态着色并聚类标记",
+    "实现 WebAuthn Passkey 免密登录、CSRF 校验、失败登录记录与自动 IP 封禁，附一键 SQL 数据库备份下载"
+   ],
+   "use_cases": [
+    "IPTV 经销商管理客户订阅、续费提醒、设备数量与登录凭据",
+    "追踪订阅收入、供应商支出、工程师上门费用并计算利润率与 ARPU/流失率",
+    "在地图上按状态查看客户分布并进行批量地址定位"
+   ]
+  },
+  "sha": "1b7a937ba3b3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9095ba0740be": {
+  "identity": {
+   "one_liner": "Swift 编写的 Apple Mail MCP 服务器，提供 65 个工具并直接读取本地 SQLite 索引实现邮件检索。",
+   "review": "该项目为 macOS Apple Mail 提供 MCP 服务器，实现读取、搜索、导出、撰写等 65 个工具。读取路径直接访问 Mail 本地 SQLite 存储与 .emlx 文件，写入通过 AppleScript 驱动 Mail，部分操作可经 IMAP/SMTP 直连。提供 Claude 插件安装方式与独立 MCP 注册方式，需授予完全磁盘访问等权限。适用于在 MCP 客户端中集成 Apple Mail 操作的用户。",
+   "highlights": [
+    "支持 65 个 MCP 工具，覆盖账户/邮箱列表、邮件读取与搜索、附件保存、批量 Markdown 导出、撰写回复转发、移动标记删除等操作",
+    "读取路径直接访问 Mail 本地 SQLite 与 .emlx 存储，需完全磁盘访问权限；数据新鲜度取决于 Mail 上次同步",
+    "提供 CHE_MAIL_APP_ACCESS 环境变量可设为 never 以禁用所有 AppleScript 控制与 mailto 调用"
+   ],
+   "use_cases": [
+    "在支持 MCP 的客户端（如 Claude）中读取、搜索和批量导出 Mac 本地 Apple Mail 邮件",
+    "通过 MCP 工具执行撰写、回复、移动、标记等 Mail 写操作，或经 IMAP/SMTP 直连创建与发送草稿",
+    "需要在不运行 Mail 应用或禁止 AppleScript 的前提下仅使用本地数据检索邮件的场景"
+   ]
+  },
+  "sha": "9095ba0740be",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bddddcba721": {
+  "identity": {
+   "one_liner": "本地个人 RAG 文档问答工具，支持 Telegram 手机访问，答案带引用",
+   "review": "Mnemos 是运行在个人电脑上的 RAG（检索增强生成）系统：读取 PDF、Word、Excel、Markdown、文本、代码和图片（OCR）等文件，用本地 BGE-small 嵌入建立 SQLite 索引，经 Ollama 本地模型生成带来源引用的答案。面向需要检索个人文件的用户，MIT 协议，需 Node 22.12+，支持 macOS、Linux、Windows。",
+   "highlights": [
+    "读取 PDF、Word、Excel、Markdown、代码及图片（含 OCR，扫描 PDF 需 poppler，读取前 20 页），索引存于单个 SQLite 文件，只读不修改源文件",
+    "默认 100% 本地运行：本地嵌入与 Ollama 本地模型推理，无需账号和 API key，审计日志记录每次查询",
+    "可选接入 Claude、GPT、Gemini 等云端模型，仅发送文本摘录而非原始文件，并记录每次外部调用；可通过私有 Telegram 机器人从手机提问，无需开放端口"
+   ],
+   "use_cases": [
+    "在个人文档（租约、保单、税务表格、产品手册、会议记录）中按语义查找内容并获得带来源引用的答案",
+    "通过 Telegram 机器人从手机远程查询家中/办公室电脑上的文件索引",
+    "对隐私敏感的个人与财务文件进行本地化检索问答，避免上传到第三方服务器"
+   ]
+  },
+  "sha": "6bddddcba721",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "171f4758fc4c": {
+  "identity": {
+   "one_liner": "自托管的 RAG 检索后端，基于 FastAPI 与 Postgres，提供带引用的语义检索服务。",
+   "review": "Pagelore 是一个面向 AI 应用的自托管检索层，将文件、网页、S3 与文本转换为可检索、带引用的段落。它只负责语义检索，不用 LLM 生成答案。项目支持图检索（HippoRAG 式知识图谱）、混合搜索与重排序，组件可通过配置替换。部署需 Postgres 与向量数据库，通过 run.sh 启动，MIT 协议开源。",
+   "highlights": [
+    "支持 24 种加载器与 266 种文件扩展名，覆盖 PDF、Office、HTML、代码文件及 OCR/音视频转录；网页与 S3 源可增量同步",
+    "提供向量、BM25 关键词与混合搜索（RRF/相对分数融合），13 种重排序器，以及基于 Personalized PageRank 的知识图谱检索（实体可由 GLiNER 或规则提取，无需 LLM 建图）",
+    "内置按文档的权限控制、API 密钥分级（read/write/admin）、检索评估（hit rate、MRR、nDCG 等），并通过 REST 与 MCP 接口对外提供服务"
+   ],
+   "use_cases": [
+    "为聊天机器人、Agent 等 AI 应用提供统一的文档检索与引用服务",
+    "需要按用户/组控制文档可见性的企业内部知识库检索",
+    "通过 MCP 让 Claude、Cursor、VS Code 等工具以工具方式搜索和添加文档"
+   ]
+  },
+  "sha": "171f4758fc4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "296ff3902f17": {
+  "identity": {
+   "one_liner": "将嵌套 JSON/JSON Lines 拍平为关联表的 Python 命令行工具与库",
+   "review": "json-to-tables 读取嵌套 JSON 或 JSON Lines（如 API 导出、webhook 记录），将每个列表转为带 _parent_id/_index 键的子表，嵌套对象转为点号列，输出 Excel 工作簿（含 Schema 表）、CSV 文件夹或 SQLite 数据库。面向需要将嵌套数据导入表格或数据库的用户。通过 pip 可编辑安装运行，支持浏览器内 Pyodide 演示；限制包括全文件读入内存、含点号键可能冲突、null 与缺失均写为空单元格。",
+   "highlights": [
+    "每个列表生成带 _parent_id 和 _index 的子表，嵌套对象转为点号列（如 customer.address.city）",
+    "输出 Excel 工作簿（每表一个 sheet 外加 Schema sheet）、CSV 文件夹或 SQLite 数据库，全程离线运行",
+    "可作 Python 库使用（flatten 和 write 接口），README 基准脚本记录 20,000 条记录拍平约 41,694 条/秒"
+   ],
+   "use_cases": [
+    "将 API 导出或 webhook 转储的嵌套 JSON 整理为相关联的表格用于 Excel 分析",
+    "把 JSON Lines 记录批量载入 SQLite 数据库",
+    "通过匹配 _parent_id 将子表行重新关联到父表行"
+   ]
+  },
+  "sha": "296ff3902f17",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c86bd1b0740": {
+  "identity": {
+   "one_liner": "本地优先的求职申请追踪工具，数据存于本机 SQLite",
+   "review": "JobTrail 用于记录求职申请、投递文档与面试情况，数据完全保存在本地，不含账号、联网或遥测功能。面向希望自行管理求职记录的个人用户。项目处于早期阶段，规划已完成、首个功能正在开发，尚未提供可运行版本；计划采用 Next.js、better-sqlite3、Vitest，需 Node.js 22+，数据默认存于 ./data/ 目录并可通过环境变量 JOBTRAIL_DATA_DIR 修改。",
+   "highlights": [
+    "数据仅存储在本地计算机，不含账号、联网与遥测",
+    "以附件原样保存简历和求职信文档",
+    "支持按公司搜索已投递的内容"
+   ],
+   "use_cases": [
+    "记录多个公司的申请状态、投递材料与面试收获",
+    "投递前检索某公司以避免重复投递",
+    "需要在本地保存原始简历和求职信副本的场景"
+   ]
+  },
+  "sha": "9c86bd1b0740",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f53a9c46766": {
+  "identity": {
+   "one_liner": "基于 Next.js 15 与 SQLite 的中学校内论坛完整实现",
+   "review": "该项目是天津市实验中学滨海学校校内论坛，功能覆盖注册登录、广场发帖、榜单投票、好友私信、校园地图导览等模块。技术栈为 Next.js 15 App Router、React 19 和 Node 内置 node:sqlite，要求 Node 22.5+，无 UI 框架而使用纯 CSS 设计系统。首次启动自动建库并写入种子数据，管理员账号 #0001 的密码通过环境变量或随机生成。数据库文件不进版本库，README 强制要求发布前备份数据库并验证记录数，部署时必须显式指定 FORUM_DATA_DIR 数据目录。",
+   "highlights": [
+    "包含注册登录、广场、榜单、投票、私信、好友、动态、校园地图、个人中心等模块，支持深色模式切换",
+    "使用 SQLite（WAL 模式）与 Node 内置 node:sqlite，无需安装原生模块；scrypt 密码哈希、HttpOnly 会话 Cookie、SVG 图形验证码",
+    "首次启动自动建库写入种子数据，并创建唯一管理员账号 #0001，初始密码可由 FORUM_ADMIN_PASSWORD 环境变量指定"
+   ],
+   "use_cases": [
+    "为学校等小型封闭社区搭建校内交流论坛",
+    "需要单文件 SQLite 存储、无原生依赖、Node 22.5+ 环境下自托管部署",
+    "需要包含榜单投票、好友私信、校园地标导览等功能的完整论坛参考实现"
+   ]
+  },
+  "sha": "7f53a9c46766",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

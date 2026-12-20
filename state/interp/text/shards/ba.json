@@ -3857,5 +3857,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f7305f3d9eed": {
+  "identity": {
+   "one_liner": "安装到 Laravel 应用的 API-first 内容管理系统包，内置 AI 内容与图像功能",
+   "review": "PagibleAI CMS 是一个通过 Composer 安装到 Laravel 应用的 CMS 包，提供结构化内容管理、页面树、版本历史和多语言支持。面向 Laravel 开发者和内容站点运营者，从 SQLite 单博客到多租户多域名站点均可部署。核心机制是模块化单体仓库：核心包安装后，AI、GraphQL、搜索、备份、支付等功能均为可选子包，前端读接口用 JSON:API，管理端用 GraphQL，另提供 40+ MCP 工具。AI 各功能需分别配置 API 密钥，无共享回退。",
+   "highlights": [
+    "提供结构化内容管理、页面树、版本历史、多语言与多域名/多租户支持",
+    "提供 JSON:API 只读前端接口、GraphQL 管理 API 和 40+ MCP 工具，AI 集成通过 PHP Prisma 支持多提供商",
+    "支持从 WordPress、TYPO3、Statamic、Drupal、Joomla 导入内容，MIT 许可证"
+   ],
+   "use_cases": [
+    "在现有 Laravel 应用中添加内容管理功能",
+    "需要结构化内容、版本化和多租户的内容站点搭建",
+    "通过 MCP 工具让 AI 代理执行页面创建、翻译和发布操作"
+   ]
+  },
+  "sha": "f7305f3d9eed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1050d1ddd41f": {
+  "identity": {
+   "one_liner": "从 MySQL/PostgreSQL/MongoDB 实时同步数据到 Meilisearch 的工具",
+   "review": "meilisync 用于将 MySQL、PostgreSQL、MongoDB 中的数据实时同步到 Meilisearch，分别基于 binlog、逻辑复制（wal2json）和 change stream 实现。支持全量刷新、数据量校验、Python 插件在写入前后处理数据，进度可存文件或 Redis。使用前需对源库做相应配置（如 bin_format=ROW、副本集模式）。提供 PyPI 安装与 Docker 部署方式。",
+   "highlights": [
+    "支持 MySQL（binlog）、PostgreSQL（逻辑复制/wal2json）、MongoDB（change stream）三种数据源",
+    "提供 refresh 全量刷新（swap index）与 check 数据一致性检查命令",
+    "支持 Python 插件机制，可在写入 Meilisearch 前后自定义处理数据"
+   ],
+   "use_cases": [
+    "需要将业务数据库数据接入 Meilisearch 做搜索索引的场景",
+    "已有 MySQL/PostgreSQL/MongoDB 且希望增量数据实时写入搜索引擎",
+    "需要对同步字段做映射或自定义处理的数据同步流程"
+   ]
+  },
+  "sha": "1050d1ddd41f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d680ccf4c95f": {
+  "identity": {
+   "one_liner": "基于 Flutter 与 SQLite 的离线优先收银与店铺管理系统",
+   "review": "SakuPOS 是一个面向小型餐饮与零售商户的收银（POS）和店铺管理（CMS）应用，数据全部存储在本地 SQLite（Drift），运行时不需要联网。功能覆盖堂食/外卖订单、双价格、折扣、班次管理与财务报表，支持 Android 与 Windows Desktop 的 ESC/POS 热敏打印。无订阅费用，采用 MIT 许可。",
+   "highlights": [
+    "支持 100% 离线运行，数据存储于本地 SQLite（Drift），无需网络连接",
+    "支持 Android（蓝牙）与 Windows Desktop（USB/蓝牙/LAN）的 58mm/80mm ESC/POS 热敏打印",
+    "包含班次管理（blind closing、Z-Report）、每日盈亏报表、支出记录与 CSV 导出"
+   ],
+   "use_cases": [
+    "咖啡店、小吃店、烘焙店等餐饮商户的收银与桌面管理",
+    "网络条件不稳定或希望数据保留在本地设备上的门店",
+    "需要离线 QRIS 与现金双支付方式、班次交接和营收报表的小型零售场景"
+   ]
+  },
+  "sha": "d680ccf4c95f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd69992e8358": {
+  "identity": {
+   "one_liner": "自托管社媒定时发布器，单 Rust 二进制加 SQLite，内置 MCP 服务器。",
+   "review": "Beacon 是一个自托管社媒定时发布工具，支持 YouTube、Facebook Pages、TikTok 和 Telegram。使用 Rust 编写为单二进制，数据存 SQLite，部署需 Docker 并在 .env 中配置域名与初始密码。内置 MCP 服务器提供 15 个工具，供 Claude Code 等 MCP 客户端上传、排期、审批和查询分析。令牌以 XChaCha20-Poly1305 加密存储，许可证为 AGPL-3.0。",
+   "highlights": [
+    "一条内容可发布到 YouTube、Facebook Pages、TikTok 和 Telegram，支持日/周/月/列表视图及拖拽改期",
+    "内置 MCP 服务器，提供 list_channels、create_post、reschedule_post、get_analytics 等 15 个工具",
+    "采用 tus 实现可断点续传的任意大小上传，含媒体库；每频道独立发布确认并自动重试"
+   ],
+   "use_cases": [
+    "需要自托管、单实例管理多个品牌社媒账号并按日历排期发布内容的团队",
+    "希望让 Claude Code 等 MCP 客户端代理执行上传、排期、审批草稿和读取分析的工作流",
+    "通过 Docker 与反向代理（Caddy/nginx/Cloudflare Tunnel）在自己服务器上部署发布工具的场景"
+   ]
+  },
+  "sha": "bd69992e8358",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94e1d446a1f9": {
+  "identity": {
+   "one_liner": "基于 SQLite 与 Ollama 的 macOS 本地 RAG，菜单栏应用并内置 MCP 服务器。",
+   "review": "local-rag 是一个运行在 macOS 上的本地检索增强生成（RAG）系统，将 Obsidian、eM Client 邮件、Calibre 电子书、NetNewsWire RSS 及 Git 代码库等内容索引到单个 SQLite 数据库，采用向量加全文混合检索，并维护从内容中解析出的关系图（如 wikilink、Terraform 依赖、Jira 层级）。通过 CLI、菜单栏 GUI 或内置 MCP 服务器（Streamable HTTP 或 stdio）对外提供查询，供 Claude Desktop、Claude Code 等 MCP 客户端接入个人知识库。安装需 Ollama 与 bge-m3 嵌入模型，仅支持 macOS，应用未签名需绕过 Gatekeeper。",
+   "highlights": [
+    "支持 Obsidian、eM Client、Calibre、NetNewsWire、Git 代码库等多种来源索引，混合向量与全文检索，并提供关系图 neighbors 查询",
+    "内置 MCP 服务器提供 5 个工具（含 metadata_filter 与 path 过滤的 rag_search），支持 GUI 的 Streamable HTTP 与独立 stdio 两种模式",
+    "提供 prune 清理失效条目、compact 回收 sqlite-vec 死向量空间（校验和验证、事务内交换、无需重新嵌入），以及自动重建索引与定时压缩"
+   ],
+   "use_cases": [
+    "将本地笔记、邮件、电子书与代码仓库建立个人知识库，通过 CLI 搜索",
+    "让 Claude Desktop 或 Claude Code 经 MCP 直接查询本地索引内容",
+    "基于关系图沿链接/依赖/层级扩展检索结果，发现查询词不可达的关联文档"
+   ]
+  },
+  "sha": "94e1d446a1f9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5db8a2c00e80": {
+  "identity": {
+   "one_liner": "Rust 可嵌入查询引擎，以 PostgreSQL 18 兼容 SQL 统一关系、全文、向量与图查询。",
+   "review": "UQA Engine 是一个 Rust 编写的可嵌入数据库引擎，在单一运行时内提供 PostgreSQL 18 兼容的 SQL 表面，覆盖关系查询、BM25 全文检索、KNN 向量搜索、Cypher 图查询与混合排序，适用于不愿为每条查询路径分别部署数据库、搜索服务、向量库和图引擎的应用。默认后端为 SQLite，另有纯 Rust 的 redb 单文件后端，redb 路径不提供静态加密。",
+   "highlights": [
+    "在共享 Rust 运行时中实现关系查询（连接、聚合、CTE、窗口、JSON、事务）、BM25/Bayesian BM25 全文检索、KNN 向量检索（含 IVF/HNSW 索引）、Cypher 与正则路径图查询",
+    "支持内存、SQLite、redb 三种存储后端，提供全量与增量备份 API，并提供 Python、Node.js、浏览器 WASM 绑定及经认证的 HTTP 数据平面",
+    "0.8.0 版本支持多语言（Rust、C、Python、Node.js、WASM）扩展包注册、预编译语句、二进制 COPY、两阶段提交与并发索引构建"
+   ],
+   "use_cases": [
+    "在单个应用进程内同时需要关系 SQL、全文搜索、向量检索或图遍历的 Rust/C/C++/Python/Node.js 应用",
+    "需要从浏览器 WASM 或通过 HTTP 连接本地/云端 UQA 节点执行 SQL 的客户端场景",
+    "在终端通过 usql 命令或 Python 包（pip install uqa）进行内存实验，之后以 --db 参数切换为文件持久化"
+   ]
+  },
+  "sha": "5db8a2c00e80",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f23b79f2d62": {
+  "identity": {
+   "one_liner": "Lune 是一个基于 Discord.js 的防 nuke 与滥用行为的安全机器人",
+   "review": "Lune 是一个运行在 Node.js 上的 Discord 安全机器人，用于检测大规模频道/角色删除、批量封禁、突袭加入等事件并执行可配置的处罚动作。它面向需要防护滥权与自动化攻击的 Discord 服务器管理员。内部采用 Gateway 事件驱动的三层架构（内存缓存、SQLite、REST API），内置权限风险评分引擎，处罚前会校验权限与角色层级。",
+   "highlights": [
+    "包含约 20 个安全模块，覆盖频道、角色、封禁、邀请、Webhook 等保护，并支持分级处罚与紧急锁定模式",
+    "采用 Gateway 优先架构：热路径使用原生 Map/Set 缓存，冷路径使用 SQLite（WAL 模式）持久化配置与事件记录",
+    "内置权限风险引擎按 Discord 权限标志对角色评分，并提供 AutoMod 模块（关键词、垃圾消息、提及刷屏、脏话过滤）通过聊天面板管理原生 AutoMod 规则"
+   ],
+   "use_cases": [
+    "需要防止管理员账号被盗后进行大规模删频道、删角色、批量封禁等 nuke 行为的 Discord 服务器",
+    "需要检测突袭式入群、批量提及、邀请刷屏等滥用行为并自动执行处罚的服务器",
+    "希望通过聊天内面板统一管理 Discord 原生 AutoMod 规则与白名单、锁定模式的社区"
+   ]
+  },
+  "sha": "4f23b79f2d62",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d16d2f83c5a9": {
+  "identity": {
+   "one_liner": "自托管的 AI 辅助文档管理系统，支持 OCR、全文与语义检索",
+   "review": "HomeDMS 是一个面向家庭和小型档案的自托管文档管理系统，以 Docker 部署，基于 .NET、PostgreSQL 和本地 Ollama 运行。它以只读方式导入已有文档文件夹（含 NAS 挂载），提取文本并执行 OCR，生成元数据建议，提供全文、容错与语义检索。项目处于早期实验阶段，约 99% 代码由 GitHub Copilot 结合 Fusion 生成，AI 输出需人工复核；详细文档目前仅提供德文版。",
+   "highlights": [
+    "读取归档文件夹（含 NAS 挂载）与收件箱，使用 SHA-256 检测重复文件并识别移动和重命名",
+    "通过 OCRmyPDF/Tesseract 支持德文和英文扫描件 OCR，并解析 PDF、Office/OpenDocument、电子邮件、文本及 HTML 文件",
+    "提供德语词干化全文检索、容错搜索、标识符（如 IBAN、发票号）检索、语义搜索及 PDF 定位跳转"
+   ],
+   "use_cases": [
+    "在家庭网络中集中管理扫描件、账单和办公文档，并按标题、类别、往来方、税务相关性等生成元数据",
+    "通过本地 LLM 文档助手以自然语言提问并获取带来源引用的回答",
+    "生成年度税务相关记录汇总并导出为 CSV、Excel 或 ZIP"
+   ]
+  },
+  "sha": "d16d2f83c5a9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71e3a8d47390": {
+  "identity": {
+   "one_liner": "本地优先的离线世界观构建桌面应用",
+   "review": "Gateway Forge 是一个本地优先（local-first）的世界观构建桌面应用，基于 Electron 与 React 构建，可离线运行，无需登录账号、云同步或服务器依赖。它提供时间线、编辑器和多工作区三类界面：时间线以日历视图组织世界中的事件，编辑器支持撰写文档、笔记及结构化内容并可引用项目实体，多个工作区可同时打开以便从不同视角查看内容。用户可从 GitHub Releases 获取 Windows、macOS 和 Linux 安装包；从源码运行需要 Node.js 20+ 与 npm 10+，通过 npm install 和 npm run dev 启动开发环境。适合需要离线管理虚构世界设定的创作者。",
+   "highlights": [
+    "提供日历驱动的时间线视图，用于构建和探索世界观中的事件",
+    "编辑器支持撰写文档、笔记和结构化内容，可直接访问项目实体",
+    "支持单个或多个工作区同时打开，无需账号、云同步或服务器依赖"
+   ],
+   "use_cases": [
+    "离线构建和管理虚构世界的设定与事件时间线",
+    "撰写世界观相关的文档、笔记和结构化条目",
+    "从源码进行本地开发或使用多平台预构建安装包运行"
+   ]
+  },
+  "sha": "71e3a8d47390",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc4e3047e2d9": {
+  "identity": {
+   "one_liner": "批量导入文档到 RAG 平台与向量库的桌面/命令行工具，含检索溯源",
+   "review": "KB Builder 提供桌面工作台和 Python 命令行两种方式，将本地文件夹中的 XLSX、PDF、DOCX 等文件批量导入 RAGFlow、Dify、FastGPT、WeKnora 四个知识库平台，或经嵌入服务写入 PostgreSQL、Elasticsearch、OpenSearch、Qdrant、Milvus、ChromaDB。导入前可在本地预览每张工作表的分块结果，入库后输入问题核对命中片段的原文与排名。适合需要维护知识库并验证检索内容的团队；扫描版 PDF 需先自行 OCR，部分平台尚未在真实部署上验证过。",
+   "highlights": [
+    "支持逐工作表预览分类与分块结果，Excel 表格在本地转换为 XLSX 或 Markdown 后入库",
+    "支持导入 RAGFlow、Dify、WeKnora、FastGPT，以及直连写入 PostgreSQL+pgvector、Elasticsearch、OpenSearch、Qdrant、Milvus、ChromaDB 共 10 个目标",
+    "提供检索实测功能，显示命中片段原文、来源与排名，并记录批次历史与增量更新、失败重试"
+   ],
+   "use_cases": [
+    "把包含多张工作表的 Excel 及文档批量导入已有知识库平台",
+    "用自己的嵌入模型将文档写入向量数据库或搜索引擎",
+    "入库后用已知答案的问题核对检索片段的来源与排名"
+   ]
+  },
+  "sha": "fc4e3047e2d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00b0dd1ba8c2": {
+  "identity": {
+   "one_liner": "基于 BLIP/CLIP 自动生成标签与描述的校园照片管理平台",
+   "review": "CampusLens 是一个校园照片媒体管理平台，前端采用 React + Vite，后端为 FastAPI，通过 BLIP 和 CLIP 模型在图片上传时自动生成描述与标签。用户经 Clerk 认证后可上传、编辑、删除、按标签筛选照片，并提供公开画廊与统计仪表板。数据库为 MySQL（本地运行需 XAMPP，需创建 campus_lens 库）；开发时可设 LOAD_ML_MODELS=false 跳过模型加载。",
+   "highlights": [
+    "上传图片时调用 BLIP/CLIP 自动生成描述与标签",
+    "提供 Clerk JWT 认证的用户端接口及管理员统计接口",
+    "支持按标签筛选排序的画廊与每人/全系统统计仪表板"
+   ],
+   "use_cases": [
+    "集中组织与检索校园活动照片",
+    "按 AI 生成的标签浏览和筛选公开图库",
+    "本地搭建 DBMS/多模态项目的开发参考环境"
+   ]
+  },
+  "sha": "00b0dd1ba8c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

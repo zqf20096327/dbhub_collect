@@ -3672,5 +3672,378 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0847654b5310": {
+  "identity": {
+   "one_liner": "开源自托管 PostgreSQL 发行版，以 Ansible 声明式配置编排 HA 集群与监控栈。",
+   "review": "Pigsty 是 Apache-2.0 许可的开源 PostgreSQL 发行版，通过 Ansible playbook 与单一配置清单描述并部署数据库集群，内置 Patroni、pgBackRest、pgBouncer、HAProxy 及 Victoria/Grafana 监控组件，提供 637 个 PG 扩展和 13 种内核分支的打包。面向需要在自有 Linux 节点上部署与维护 PostgreSQL 的管理员和开发者，支持 EL 9/10、Debian 12/13、Ubuntu 22/24/26 等 16 个平台，可在 x86_64/aarch64 裸机运行而无需 Docker/K8s。",
+   "highlights": [
+    "打包 637 个 PostgreSQL 扩展与 13 种内核分支（含 Citus、Babelfish、IvorySQL、Cloudberry 等），覆盖 16 个 Linux 平台",
+    "通过 Ansible playbook 与配置清单部署自愈 HA 集群，集成 Patroni、pgBackRest PITR、pgBouncer 连接池与 haproxy/VIP 服务路由",
+    "内置基于 Victoria 与 Grafana 的监控栈，并含 MinIO、Redis/Valkey、Etcd、Docker、Kafka、Vault、MySQL、JuiceFS 等可选模块"
+   ],
+   "use_cases": [
+    "在自有裸 Linux 节点或数据中心部署多节点 HA PostgreSQL 集群与 PITR 备份",
+    "以声明式 IaC（406 个配置参数、内置模板）批量管理多版本、多内核分支的 PostgreSQL 实例（含主从、延迟副本、Citus 分片）",
+    "在单机或 Docker 环境搭建带监控、本地软件源的开发/测试 PostgreSQL 环境"
+   ]
+  },
+  "sha": "0847654b5310",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06a67de296ba": {
+  "identity": {
+   "one_liner": "MongoDB 官方 C++ 客户端驱动，用于连接并操作 MongoDB 服务器。",
+   "review": "该仓库提供 MongoDB 的 C++ 驱动程序，供 C++ 应用程序访问 MongoDB 数据库。README 说明通过 releases/stable 分支获取当前推荐用于生产环境的稳定版本，项目遵循语义化版本，旧主版本在新主版本发布后一年内获得 bug 修复回移；master 分支标注不可用于生产。服务器版本兼容性需查阅 MongoDB 手册。",
+   "highlights": [
+    "提供 releases/stable 分支，指向最新稳定版本，新用户默认应使用该分支",
+    "遵循语义化版本，旧主版本在新主版本发布后一年内回移相关 bug 修复",
+    "提供安装指南、快速上手、示例、API 文档等完整资源链接"
+   ],
+   "use_cases": [
+    "在 C++ 应用程序中连接并操作 MongoDB 数据库",
+    "需要生产环境可用的 MongoDB C++ 驱动的项目（选用 releases/stable 分支）"
+   ]
+  },
+  "sha": "06a67de296ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0cce464a4b10": {
+  "identity": {
+   "one_liner": "Neo4j 图数据库的 PHP 客户端与驱动，通过 Bolt 协议执行 Cypher 事务查询。",
+   "review": "该项目是面向 Neo4j 数据库的 PHP 客户端与驱动，通过 composer 安装后供 PHP 应用连接 Neo4j 服务器。架构上由 client 管理多个 driver（别名路由），driver 持有连接池并创建 session，session 通过 bookmark 串联事务。默认使用 Bolt 协议，3.3.0 起移除了 HTTP/HTTPS 驱动；需 PHP 7.4+ 及 Neo4j 3.5+，依赖 bcmath、json、sockets 扩展。",
+   "highlights": [
+    "提供三种执行 Cypher 的方式：自动提交查询、事务函数、非托管事务，事务函数在瞬时错误时自动重试并要求幂等",
+    "支持 Bolt 协议 4.4 至 6.1、集群、Aura、Jolt 协议及 bookmarks",
+    "Cypher 类型与 PHP 类型双向映射，含 Node、Relationship、Path、Vector、UUID 等专用类型类"
+   ],
+   "use_cases": [
+    "PHP Web 应用（如 Laravel 项目）中连接 Neo4j 读写图数据并执行事务",
+    "对接 Neo4j Aura 或集群的高可用部署，需要事务重试与 follower/leader 路由",
+    "需要精细控制提交与回滚的复杂业务逻辑（非托管事务）"
+   ]
+  },
+  "sha": "0cce464a4b10",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a46b03086958": {
+  "identity": {
+   "one_liner": "mysqldump 输出的匿名化工具，基于 HMAC 规则以流式处理生成匿名 SQL",
+   "review": "Myanon 是一个用 C 编写的 mysqldump 匿名化工具，读取 MySQL/MariaDB 的 dump 文件并按配置文件中的列级规则改写数据。它以流式处理、不落中间存储，内置 HMAC-SHA256 确定性哈希以保持外键引用一致，支持 JSON 列内路径级规则和可选的 Python 自定义函数。需通过源码、Docker 或 Ubuntu PPA 安装。",
+   "highlights": [
+    "内置 texthash/inthash/emailhash 等 HMAC-SHA256 规则，同一输入产生相同输出，自动保持外键关系",
+    "支持 JSON 列内路径匿名化、正则匹配表名、default='truncate' 截断未配置表等规则",
+    "可选启用 Python 支持（pydef），提供 get_row/get_secret 等工具函数并兼容非 UTF-8 编码 dump"
+   ],
+   "use_cases": [
+    "从生产库 mysqldump 生成可供开发/测试使用的匿名化 dump",
+    "同一命令同时产出加密备份与匿名备份（配合 tee/gpg/gzip）",
+    "需要按列配置脱敏规则、且保持表间引用一致性的 MySQL/MariaDB 数据脱敏任务"
+   ]
+  },
+  "sha": "a46b03086958",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "710339edb904": {
+  "identity": {
+   "one_liner": "本地运行的CPAP呼吸机数据查看器，解析SD卡数据并生成Web仪表盘",
+   "review": "这是一个C++后端加Angular前端的服务，用于读取ResMed、飞利浦DreamStation 2、Löwenstein、Sefam、BMC Luna等呼吸机SD卡里的数据，支持Sleep Bridge Lite、WiFi SD卡、蓝牙或文件夹导入等途径，解析后在浏览器仪表盘展示，并可发布到Home Assistant。项目声明其解析的是逆向得到的未公开格式，数字可能有误，明确说明其不是医疗设备。支持Windows、macOS、Linux、树莓派、Docker安装。",
+   "highlights": [
+    "读取六家厂商呼吸机的SD卡数据，支持Sleep Bridge Lite、WiFi SD卡、蓝牙、文件夹等多种数据来源",
+    "提供13张可缩放信号图表、事件标记、30天趋势和PDF报告，部分机型支持睡眠期间的实时图表",
+    "支持通过MQTT自动发现接入Home Assistant（47+传感器），可作为HA插件运行；数据库可选SQLite、PostgreSQL或MySQL/MariaDB"
+   ],
+   "use_cases": [
+    "在本地设备（PC、树莓派、Home Assistant）上汇总和浏览自家CPAP呼吸机的睡眠数据",
+    "生成PDF报告供就诊时交给医生参考",
+    "把呼吸机数据作为传感器接入Home Assistant，用于自动化场景"
+   ]
+  },
+  "sha": "710339edb904",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b2a9b77f4df5": {
+  "identity": {
+   "one_liner": "在本地嵌入式 PostgreSQL 上重放请求，对比代码变更前后的响应与数据库行",
+   "review": "VibeRaven 是一个 Node CLI 工具，通过在进程内运行真实 PostgreSQL 18（无需 Docker），对应用的两个版本重放相同请求，比较 HTTP 响应和写入的数据库行，用于检测重复请求、并发竞态和迁移问题。支持 Supabase 迁移与 RLS 测试的 PostgREST 兼容 API。需要 Node 24.12+、受支持的 PostgreSQL schema 或编号迁移，应用须读取 PORT 和 DATABASE_URL，仅适用于可信本地代码。",
+   "highlights": [
+    "在进程内运行真实 PostgreSQL 18，无需 Docker，支持以两个用户并发或同一请求重放两次的方式对比两版本应用",
+    "通过 MCP stdio 服务器及 init 命令集成 Claude Code、Codex、Cursor 等编码代理",
+    "支持重放与对比、竞态测试（race）、在真实 PostgreSQL 上运行测试套件（pg）及仓库检查（check）等子命令"
+   ],
+   "use_cases": [
+    "验证请求幂等性：检测客户端重试导致同一操作执行两次、重复支付或重复发放积分等场景",
+    "测试并发竞态：如两个用户同时预订最后一席，按不同语句顺序重放失败路径",
+    "测试 Supabase 迁移和 RLS 规则变更，比较变更前后响应与数据库写入差异"
+   ]
+  },
+  "sha": "b2a9b77f4df5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3bb755bb0fe": {
+  "identity": {
+   "one_liner": "在 ActiveRecord 之上为 SQLite、MySQL、PostgreSQL 提供统一文本查询接口的 Ruby gem",
+   "review": "DbTextSearch 是一个 Ruby gem，在 ActiveRecord 之上为 SQLite、MySQL 和 PostgreSQL 提供统一的查询接口，涵盖大小写不敏感的字符串集合匹配、前缀查询、大小写不敏感索引创建，以及基于词列表的全文检索。README 给出了各数据库底层的实现差异，如 SQLite 全文搜索无索引、仅用 LIKE 查询，PostgreSQL 使用 gist(to_tsvector) 索引。需要 Ruby 3.4+ 与 ActiveRecord 8.0+。",
+   "highlights": [
+    "提供大小写不敏感的字符串集合匹配（in）、前缀匹配（prefix）查询及对应索引创建",
+    "提供基于多词列表的全文搜索接口与 FTS 索引创建，统一返回 ActiveRecord::Relation",
+    "针对三种数据库分别实现底层机制：MySQL 用 FULLTEXT/MATCH AGAINST，PostgreSQL 用 gist(to_tsvector)/plainto_tsquery，SQLite 全文用 LIKE %term% 且无索引"
+   ],
+   "use_cases": [
+    "需要在 SQLite、MySQL、PostgreSQL 间保持一致文本查询行为的 Rails 应用",
+    "需要大小写不敏感的用户名等列匹配或前缀查询的项目",
+    "需要基础全文检索但不引入独立搜索引擎依赖的场景"
+   ]
+  },
+  "sha": "e3bb755bb0fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0f3d3e0bd0a": {
+  "identity": {
+   "one_liner": "Go 编写的面向多租户 SaaS 的数据库迁移工具，以服务形式运行",
+   "review": "migrator 是一个 Go 编写的数据库迁移工具，将租户作为一等概念：租户迁移自动应用到所有租户 schema，并提供 createTenant API 在一次调用中完成建 schema、注册租户和执行迁移。它以 GraphQL API 服务运行（Docker 镜像约 30MB），支持 PostgreSQL、MySQL、MS SQL Server 和 MongoDB，可从本地磁盘、S3 或 Azure Blob 读取迁移文件。适合采用 schema-per-tenant 或 database-per-tenant 架构的 SaaS 团队；README 标明仅支持前向迁移（无 undo），CLI 模式在 roadmap 中。",
+   "highlights": [
+    "提供 GraphQL API 用于执行迁移、查看版本和查询源/已应用迁移，并内置 Prometheus 指标、健康检查与 webhook 通知",
+    "每次 createVersion/createTenant 生成带生命周期状态（in_progress/completed/partial/failed）的命名版本，记录每个迁移的执行位置、时间、状态与错误信息",
+    "支持 version/tenant/migration 三种事务模式、tenantConcurrency 并行租户执行，并通过数据库级排他锁（advisory lock、GET_LOCK、sp_getapplock、MongoDB lease 锁）防止并发重复执行"
+   ],
+   "use_cases": [
+    "schema-per-tenant 或 database-per-tenant 的多租户 SaaS，需要将一套迁移脚本自动扇出到所有租户",
+    "通过 createTenant API 在新租户注册时自动创建 schema 并补齐全部租户迁移；滞后或外部添加的租户在下次 createVersion 时自动追平",
+    "通过 Sync 动作在现有数据库上采用 migrator 而无需重放历史迁移，并可从 S3/Azure Blob 等云存储读取迁移文件"
+   ]
+  },
+  "sha": "a0f3d3e0bd0a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6fa9a034d9d": {
+  "identity": {
+   "one_liner": "pgmoneta 官方的 MCP 服务器，用于 PostgreSQL 备份恢复管理",
+   "review": "pgmoneta MCP 是为 PostgreSQL 备份恢复工具 pgmoneta 构建的官方 Model Context Protocol 服务器，基于 rmcp 实现，支持 PostgreSQL 15 至 19。它通过 SCRAM-SHA-256 与 pgmoneta 服务器认证，用户管理由 pgmoneta-mcp-admin 工具完成。客户端通过 OpenAI API 与语言模型通信，本地模型可配合 orangu-server 使用。源码以 Rust 编写，需 rust、cargo、rst2man、pandoc、texlive 等依赖构建，采用 GPLv3 许可证。",
+   "highlights": [
+    "支持 PostgreSQL 15 至 19，与 pgmoneta 版本一致",
+    "使用 SCRAM-SHA-256 与 pgmoneta 服务器进行认证",
+    "提供 pgmoneta-mcp-client 交互执行工具和 pgmoneta-mcp-inspector 结构化检查 CLI，并通过 OpenAI API 对接语言模型（本地模型支持 orangu-server）"
+   ],
+   "use_cases": [
+    "为 pgmoneta 备份恢复环境接入 MCP 协议以便语言模型调用",
+    "使用本地大模型（如通过 orangu-server）管理 PostgreSQL 备份",
+    "通过 pgmoneta-mcp-inspector 对 MCP 工具进行结构化检查"
+   ]
+  },
+  "sha": "a6fa9a034d9d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5bf4644df08d": {
+  "identity": {
+   "one_liner": "基于多智能体AI共识与规则引擎的币安合约自动交易系统",
+   "review": "该项目是一个用 Go 编写的加密货币合约自动交易程序，前端采用 React 与 TypeScript。它通过规则引擎计算 EMA、RSI、MACD 等指标生成决策，LLM（经 OpenRouter 接入）仅在触发规则入场或市场状态变化时被调用，且有每日预算限制。默认运行于模拟盘模式，无需交易所 API 密钥即可进行回测与模拟交易；实盘下单需显式设置 LIVE_TRADING=true 才会开启。支持 SQLite 存储持仓、交易与权益数据，并提供回测（含 walk-forward）与只读的 grokdesk 浏览器视图。",
+   "highlights": [
+    "支持模拟盘（paper）模式，无需交易所 API 密钥即可运行回测与模拟交易，成交计入手续费与不利滑点",
+    "包含多层入场过滤与持仓管理规则，如 EMA 价差门槛、RSI 极值阻断、3:1 最小盈亏比、移动止损与最大持仓时长",
+    "回测输出净收益、最大回撤、胜率、Sharpe 等指标，支持 walk-forward 参数选择，规则模式不调用 LLM"
+   ],
+   "use_cases": [
+    "在无 Binance 直连的云服务器上（HTTP 451 地区）通过公开数据源进行模拟交易与回测",
+    "在实盘开启前以纸面交易验证策略表现，并通过只读视图监控权益曲线与拒绝记录",
+    "研究规则引擎与 LLM 决策结合的自动化交易流程，评估不同决策模式的成本与结果"
+   ]
+  },
+  "sha": "5bf4644df08d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "487328f670e1": {
+  "identity": {
+   "one_liner": "自托管健康数据栈：手机健康与屏幕时间数据存入自有 Postgres 并以 Grafana 展示",
+   "review": "该仓库是 Life Dashboard 应用的后端：通过 webhook 接收经 HMAC 签名的 Health Connect、Apple Health 及分应用屏幕时间数据，去重后存入 Postgres 的单张 records 表，经 SQL 视图供 Grafana 六个仪表盘、只读 API 和可选 MCP 服务器读取。适用于想在自有数据库查询个人健康记录、可搭配或替代 Home Assistant 的自托管用户。支持 Docker Compose、Podman 与 Helm（CloudNativePG），MIT 许可。",
+   "highlights": [
+    "接收端校验 HMAC 签名，重复载荷只应用一次，迟到数据不覆盖新数据，手机端删除会同步删除；Android 34 种与 iPhone 28 种记录类型统一存入一张 records 表",
+    "提供六个 Grafana 仪表盘（概览、活动、睡眠、心肺与身体、屏幕时间、数据与同步）及 dash SQL 视图，Grafana 以仅 SELECT 权限用户读取",
+    "可选 MCP 服务器提供九个只读工具供 Claude、Ollama 本地模型等客户端查询历史，API 与 MCP 服务器默认关闭，需设置 token 后启用"
+   ],
+   "use_cases": [
+    "在自有 Postgres 中集中存储家中多部 Android 与 iPhone 的健康数据及分应用屏幕时间",
+    "通过 Grafana 仪表盘查看步数、睡眠分期、心率、体重和屏幕使用情况",
+    "经由 MCP 服务器让所选 AI 模型以只读方式查询个人健康历史"
+   ]
+  },
+  "sha": "487328f670e1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b213db48893": {
+  "identity": {
+   "one_liner": "本地优先的 D&D 5e 战役管理器，数据存于单一 SQLite 文件",
+   "review": "Sanctum 是一个面向 D&D 5e 城主（DM）的本地优先战役管理工具，基于 Next.js/React 与 Drizzle ORM、SQLite 构建。数据全部保存在本机单个 SQLite 数据库中，无需账号和云端。它提供角色卡、战斗追踪、战图、时间线、世界地图、怪物图鉴、骰子、生成器与玩家视图等功能，支持自托管。玩家视图可通过局域网链接以只读方式访问，隐藏内容不会发送到玩家设备。许可证为 AGPL-3.0。",
+   "highlights": [
+    "数据存储在本机单一 SQLite 数据库中，无账号、无云端",
+    "战斗追踪支持先攻排序、状态计时、专注检定、传奇动作与杂兵组",
+    "内含 140+ SRD 怪物导入、离线生成器（NPC/酒馆/宝藏等）及 ⌘K 全文搜索命令面板"
+   ],
+   "use_cases": [
+    "线下跑团时用战图、战斗追踪与玩家视图（电视/手机）主持战役",
+    "城主集中管理角色、NPC、任务、阵营、时间线与战役笔记",
+    "离线环境下进行 5e 规则速查、遭遇构建与内容生成"
+   ]
+  },
+  "sha": "6b213db48893",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "240ac3202068": {
+  "identity": {
+   "one_liner": "Rust 绑定，直接构建并运行 SQLite 虚拟机（VDBE）字节码程序",
+   "review": "sqlite-vdbe 是对 SQLite 内部虚拟机 VDBE 的 Rust 绑定，无需 SQL 即可直接编写并运行字节码程序。crate 内置 SQLite 3.55.0，需 Rust 1.93+ 和 C 编译器构建。适用于编译到 SQLite 字节码的语言或查询引擎、VDBE 测试及学习 SQLite 内部机制；程序经 ProgramBuilder::finish 校验，Connection 等类型不可跨线程使用。",
+   "highlights": [
+    "以 Insn 枚举提供全部 VDBE 指令，涵盖算术、带亲和性比较、表与索引、排序器、SQL 函数与聚合、协程、布隆过滤器等",
+    "Reg、Cursor、Label 为类型化句柄，避免混用；ProgramBuilder::finish 在运行前检查未分配寄存器、越界列、未知函数等错误",
+    "同时支持通过 Connection::prepare 执行普通 SQL，并附带类似 EXPLAIN 的程序打印示例"
+   ],
+   "use_cases": [
+    "为编译到 SQLite 字节码的语言或查询引擎提供后端",
+    "对 VDBE 程序与等价 SQL 进行属性测试",
+    "学习 SQLite 虚拟机工作原理"
+   ]
+  },
+  "sha": "240ac3202068",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d43201fd478": {
+  "identity": {
+   "one_liner": "开源混合办公工位预订系统，支持楼层平面图可视化排座与实时更新。",
+   "review": "DeskFlow 是一个面向混合办公场景的开源工位预订应用。公司按位置→建筑→楼层→座位建模办公空间，管理员在平面图上可视化排布座位，成员按天或半天预订座位，可用状态通过 WebSocket 实时推送。项目基于 Laravel for Rust、SQLite（WAL 模式）与 Inertia + React 构建，处于 0.x 早期阶段。",
+   "highlights": [
+    "支持全天/半天预订、按周循环预订，冲突通过事务内检查和部分唯一索引防止",
+    "可视化座位编辑器支持缩放、吸附网格、批量添加、撤销/重做，座位坐标以百分比存储以适配任意屏幕",
+    "通过 Laravel Reverb WebSocket 在私有公司频道推送预订、取消与布局变更事件，仪表盘与平面图实时更新"
+   ],
+   "use_cases": [
+    "混合办公企业为员工提供按天/半天选座预订",
+    "管理员在真实平面图上维护楼层座位布局并查看使用率报表",
+    "多建筑、多时区的公司统一管理各办公室的预订规则与成员"
+   ]
+  },
+  "sha": "1d43201fd478",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b7b9afc6375": {
+  "identity": {
+   "one_liner": "多语言门店反馈分类与预警流水线，含周报生成与角色仪表板",
+   "review": "该系统读取多渠道、多语言（英语、印地英混合语、转写的印度语言）的门店反馈记录，为每条记录标注问题类型、严重度与可操作性，按责任团队路由，按周因果检测单店新发问题并生成各区域一页 PDF 周报。面向零售连锁的区域与门店管理角色（Executive、Regional Manager、Store Manager 等六种登录角色），基于 Python 3.11、pandas、scikit-learn 与 Streamlit 构建，声明离线运行、无需下载模型或 GPU。README 列出已知限制：关键严重度在锁定折上召回为 3/8，隐藏划分分数未知，无运行时语言标注器。",
+   "highlights": [
+    "TF-IDF + 线性集成模型为每条记录输出 33 类问题类型、严重度与可操作性标签",
+    "因果周度检测器对单店新发问题生成标记（每周至多 3 个，每条至少 2 条证据记录）",
+    "提供六种角色的 Streamlit 仪表板，并按区域生成包含前五大问题、引文与趋势的一页 PDF 周报"
+   ],
+   "use_cases": [
+    "零售连锁对多语言门店反馈进行分类、路由与升级处理",
+    "区域经理按周查看一页式区域问题简报",
+    "通过 P1 安全审查队列处理严重安全风险记录"
+   ]
+  },
+  "sha": "5b7b9afc6375",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fab2f26c5e3c": {
+  "identity": {
+   "one_liner": "基于单 SQLite 文件的 AI 编码代理本地联想记忆系统",
+   "review": "该系统为 Claude Code 和 Antigravity 等 AI 编码代理提供跨会话持久记忆，数据存储于单个 SQLite WAL 文件。核心机制是通过 SessionStart/UserPromptSubmit 等钩子在模型生成前自动注入上下文，检索采用容错 FTS5 BM25、余弦向量与 2-hop PageRank 的混合方式；支持 gemini/openai/ollama/none 四种嵌入模式，none 模式无需 API 密钥。通过 amem-hook、amem-daemon 等命令安装，systemd 用户服务可常驻运行。",
+   "highlights": [
+    "混合检索：容错 FTS5 BM25 + 768 维向量余弦相似度 + 2-hop Personalized PageRank",
+    "通过 SessionStart/UserPromptSubmit/Stop 钩子自动注入跨会话上下文，支持 Claude Code 与 Antigravity 载荷自动识别",
+    "内置情节聚类整合与 Ebbinghaus 遗忘衰减，支持 gemini/openai/ollama/none 四种嵌入提供方及多密钥 429 故障转移"
+   ],
+   "use_cases": [
+    "为 Claude Code 或 Antigravity 会话提供跨会话项目上下文记忆",
+    "需本地化存储、不依赖 Docker/云服务的记忆方案",
+    "离线或无 API 密钥环境下使用 FTS5+PageRank 检索"
+   ]
+  },
+  "sha": "fab2f26c5e3c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea40eec98f1a": {
+  "identity": {
+   "one_liner": "YourAppSpace Core 的官方 MCP 服务器，通过实体 API 供 AI 代理操作后端数据",
+   "review": "该仓库是 YourAppSpace Core 平台的 STDIO MCP 连接器，为 Claude Code、Cursor、Codex CLI、JetBrains AI Assistant 提供 9 个工具，用于建表、增删字段和批量读写记录，请求经由平台实体 API 并受 RLS/FLS 约束，而非直接执行 SQL。需 Node.js ≥20.20、npm ≥10.8 及平台 API Key，可用 npx 一行接入或 Docker 自托管；演示模式有记录数与请求配额限制，注册确认邮箱后提升免费额度。",
+   "highlights": [
+    "提供 9 个 MCP 工具：list_tables、get_table、create_table、add_field、delete_field、read_rows、create_rows、update_rows、delete_rows",
+    "API Key 经 X-Auth 头认证，请求按 Key 所属用户权限执行并强制行级/字段级安全",
+    "支持 YourAppSpace Cloud 或 Docker 自托管，通过 MCP_ENTITY_BASE_URL 指定实例地址"
+   ],
+   "use_cases": [
+    "让 AI 编码代理在受 RLS/FLS 约束下创建表结构并批量写入数据",
+    "搭建带可视化模式设计器与数据表格 UI 的后端，并自动生成 REST 端点",
+    "本地 Docker 或离线自托管环境中接入 MCP 客户端管理实体数据"
+   ]
+  },
+  "sha": "ea40eec98f1a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

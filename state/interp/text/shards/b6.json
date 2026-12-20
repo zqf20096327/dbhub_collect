@@ -3628,5 +3628,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "555dda19ea90": {
+  "identity": {
+   "one_liner": "自托管行业热点站框架：信源采集、LLM 筛选评分、事件聚簇与日报生成",
+   "review": "AIHOT 是一个开源的 AI 热点网站引擎与框架，流程为采集、预筛、两次独立评分、中文写作、事件聚簇、热度计算与日报成刊。面向想自建行业热点站的用户，通过修改 industry/ 目录下的信源配置与提示词实现定制，无需改动核心代码。支持 Docker Compose 部署，需 Node.js 24 和一个 OpenAI 兼容的模型 API Key。",
+   "highlights": [
+    "支持 RSS、网页列表、JSON 接口、X 账号、微信公众号推送及自定义脚本六种信源，按三级来源设置不同入选门槛",
+    "精选提示词与门槛全部公开在 industry/prompts/，可通过自标注样本在 SelectBench 中校准评分效果",
+    "按事件而非文章计算热度：48 小时内独立来源各计一次、24 小时减半，并提供日报、周报、月报定时成刊"
+   ],
+   "use_cases": [
+    "为法律、人力资源、金融等行业自建每日热点资讯站",
+    "通过 RSS、公开 API、MCP 和 llms.txt 为 Agent 或自动化工具提供内容接入",
+    "以示范信源本地部署学习 LLM 内容筛选、聚簇与热度算法的实现方式"
+   ]
+  },
+  "sha": "555dda19ea90",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a9e2f957248": {
+  "identity": {
+   "one_liner": "PostgreSQL 逻辑复制（CDC）的 Node.js 客户端，基于复制槽流式读取 WAL 变更",
+   "review": "这是一个运行在 Node.js（>=22）上的 PostgreSQL 逻辑复制客户端，通过 pg_create_logical_replication_slot 创建的复制槽订阅数据变更，支持 pgoutput、wal2json、decoderbufs、test_decoding 四种输出插件。提供 start/data/error/heartbeat 等事件接口，支持自动或手动 acknowledge(lsn) 回执 WAL 位置，以及可选的 flowControl 背压机制。使用前需在服务器端启用 wal_level=logical 并使用具备复制权限的角色。",
+   "highlights": [
+    "支持 pgoutput、wal2json、decoderbufs、test_decoding 四种逻辑解码输出插件",
+    "提供 acknowledge(lsn) 回执机制（自动/手动），以及 flowControl 背压选项防止缓冲区无限增长",
+    "支持 PostgreSQL 15+ 通过 beforeSubscribe 使用临时复制槽订阅 publication，兼容 PostgreSQL 14–19"
+   ],
+   "use_cases": [
+    "Node.js 应用中消费 PostgreSQL 数据变更（CDC）事件流",
+    "处理大事务变更场景下使用 pgoutput 插件进行流式订阅",
+    "通过临时槽订阅已有 publication 的短期变更监听任务"
+   ]
+  },
+  "sha": "0a9e2f957248",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9871829f24e": {
+  "identity": {
+   "one_liner": "Ballerina 语言的 MSSQL（SQL Server）数据库访问库",
+   "review": "该库为 Ballerina 程序提供连接和操作 MSSQL 数据库的功能，客户端引用 sql:Client 并支持其定义的全部操作。使用前需通过 ballerinax/mssql.driver 模块引入 9.20 以上版本的 MSSQL JDBC 驱动，也可在 Ballerina.toml 中指定特定版本 JAR；配合该驱动模块时支持 GraalVM 原生构建。文档还包含 CDC（变更数据捕获）的 SQL Server 端启用步骤。",
+   "highlights": [
+    "提供 mssql:Client，支持查询、插入、删除、更新和批量更新操作",
+    "支持三种连接池配置方式：全局共享、客户端独占、本地共享",
+    "支持 SSL 加密连接（.p12 格式密钥/信任库）以及 sql:ParameterizedQuery 参数化查询与 queryConcat/arrayFlattenQuery 查询构造工具"
+   ],
+   "use_cases": [
+    "在 Ballerina 应用中读写 MSSQL/SQL Server 数据库",
+    "需要配置 SSL 连接或自定义连接池参数的数据库访问场景",
+    "配合 SQL Server CDC 进行数据变更捕获（需在数据库端启用 SQL Server Agent 与 CDC）"
+   ]
+  },
+  "sha": "f9871829f24e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77a53c1a2912": {
+  "identity": {
+   "one_liner": "将传统中医辨证流程接入 AI 多席协作与本地档案的辅助研析软件",
+   "review": "TCM-Next 社区版是一款中医辅助分析桌面软件，按采集、推理、独立复核三步组织辨证流程，提供证候病机分析、方剂配伍说明、古籍原文回查与自由对话。面向个人与家庭研习者，健康档案默认存于本机 SQLite，需自备 OpenAI 兼容模型服务；内置案例可离线体验，社区版默认限 8 份活跃档案，采用 AGPL-3.0 与商业双许可，仅用于学习研析，不能替代执业医师诊断。",
+   "highlights": [
+    "提供采集、推理、独立复核三席协作流程，复核环节核对配伍禁忌、风险与前后矛盾，分歧可转入「与 AI 研析化裁」继续讨论",
+    "健康档案与历史研析默认保存在本机 SQLite 数据库，远程研析时会过滤姓名、电话等指定字段",
+    "支持 Windows 64 位安装版与便携版，提供 SHA-256 校验值；源码运行需 Python 3.12+ 与 Node.js，后端 FastAPI、前端 React 18"
+   ],
+   "use_cases": [
+    "对照《伤寒论》等公版古籍原文研习经典方剂的方证依据与配伍理由",
+    "从现代调理或传统病症目录进入，围绕日常描述整理症状并分析证候与病机",
+    "在自由对话中比较方证、讨论条件变化对判断的影响，讨论内容默认不写入健康档案"
+   ]
+  },
+  "sha": "77a53c1a2912",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "107bfc383c9c": {
+  "identity": {
+   "one_liner": "本地运行的实验室数据可视化桌面工具，导入即检查并导出出版级图表",
+   "review": "LabViz 是一个运行于本地的科研数据可视化工具，面向需要在论文中出图的实验室人员。它读取 CSV/TSV/TXT/JSON/XLSX 表格，先预览再导入，标记缺失值、重复行、类型冲突和离群点，每条排除记录保留原因且可撤销。支持最多六面板组合、统计检验及 PNG/SVG/PDF/TIFF 导出并附 Source Data 工作簿。全部本地运行，无需账号或数据库服务器；当前仅提供 Windows 安装包，未做代码签名。",
+   "highlights": [
+    "支持读取 CSV、TSV、TXT、JSON、XLSX，导入前提供表格预览",
+    "检测缺失值、重复行、类型冲突和离群点，排除项保留原因并可撤销",
+    "支持折线、散点、柱状、直方图、箱线、热力图、3D 曲面及 Kaplan-Meier 等研究图表，可导出 PNG/SVG/PDF/TIFF 并生成 Source Data 工作簿"
+   ],
+   "use_cases": [
+    "将实验室 CSV/Excel 表格转换为用于论文投稿的图表文件",
+    "导入数据前检查缺失值、重复行和离群点并决定取舍",
+    "在无网络、无账号的本地环境中绘制并管理多面板组合图"
+   ]
+  },
+  "sha": "107bfc383c9c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ebc3729b2bb2": {
+  "identity": {
+   "one_liner": "开发者 TienNHM 的 GitHub 个人主页 README，展示写作与技术栈",
+   "review": "这不是软件项目，而是用户 TienNHM 的 GitHub 个人资料页 README。内容包括：其越南后端开发者身份（Utop @ FPT）、越南语技术博客 tiennhm.io.vn、免费 .NET 后端课程（五阶段：C# 基础到高级工程）、近期文章列表、常用技术栈及社交与认证链接。仓库主题标签中的框架与数据库对应其技术栈列表，非本仓库实现的功能。",
+   "highlights": [
+    "提供一门免费的 .NET 后端结构化课程，分五个阶段：C# 基础、专业 C#、ASP.NET Core、生产数据库、高级工程",
+    "列出常用技术栈：.NET、C#、TypeScript、Angular、SQL Server、PostgreSQL、MySQL、MongoDB、Redis、Docker、Nginx 等",
+    "包含博客、LinkedIn、GitHub、YouTube、Kaggle、Email 等联系与内容渠道链接，以及 MATLAB、Coursera、Kaggle 课程证书列表"
+   ],
+   "use_cases": [
+    "了解该作者的技术背景、写作内容与技术栈",
+    "查找其越南语技术博客与 .NET 后端免费课程的入口",
+    "通过页面中列出的渠道（博客、LinkedIn、Email 等）联系作者"
+   ]
+  },
+  "sha": "ebc3729b2bb2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97c43938de72": {
+  "identity": {
+   "one_liner": "本地运行的 AI 代理交互日志解析、检索与可视化工具",
+   "review": "LocalAgentViewer（LAV）解析 Claude Code、Codex、Claude Desktop、ChatGPT 等工具产生的 JSONL/JSON 日志，写入本地 SQLite 数据库，支持 FTS5 关键词检索与 Qdrant 语义搜索，并提供 Web 仪表盘展示 token、成本、工具调用等活动模式。核心零外部依赖（Python 3.12+ 标准库），可选 extras 提供 AI 分类、向量索引与 MCP 服务。适用于在多台机器上使用多种 AI 编码代理、希望本地留存交互记录的用户。",
+   "highlights": [
+    "解析多种代理的 JSONL/JSON 日志到统一 SQLite 数据库，核心仅依赖 Python 标准库",
+    "支持 FTS5 关键词搜索、Qdrant 向量语义搜索（需额外安装）及 gpt-4.1-mini 分类（需 API key）",
+    "提供 Web 仪表盘、统一 CLI（lav）、MCP 服务，并支持多机各自解析、中央 collector 汇聚的同步模式"
+   ],
+   "use_cases": [
+    "将散落在 ~/.claude、~/.codex 等目录的代理交互日志集中存储并按关键词或语义检索",
+    "统计各项目、模型、子代理的 token 消耗与成本，查看并行工作时间线",
+    "通过 MCP 服务器或 lav CLI 让其他工具查询本地交互知识库"
+   ]
+  },
+  "sha": "97c43938de72",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1b065e6b06a": {
+  "identity": {
+   "one_liner": "本地自包含 SQL 注入训练靶场，含 72 个实验、覆盖四种数据库与三类 API。",
+   "review": "这是一个在本机 Docker 中运行的 SQL 注入训练平台，包含两个 Web 应用：虚构电商商店 NexaMart 与训练面板 academy。72 个实验分布在 MySQL、PostgreSQL、SQLite 和可选的 SQL Server 上，分为五级（Beginner 至 Insane），其中 49 个实验经由 REST、SOAP 和 GraphQL 接口完成。每个实验运行在独立数据库上，密码每次重置随机生成。默认绑定 127.0.0.1，README 警告不可暴露于不受信任网络。",
+   "highlights": [
+    "提供 72 个实验，按引擎分为 40 个 MySQL、17 个 PostgreSQL、7 个 SQLite 和 8 个可选 SQL Server，含 REST、SOAP、GraphQL 各 17/16/16 个 API 实验",
+    "每个实验运行隔离数据库与最小权限账户，机密在每次重置时随机化；实验通过应用行为（如管理员会话、隐藏行返回、带外回调）判定完成",
+    "通过 ./nexamart 启动、状态查看、日志跟踪、单实验重置、282 项测试及完整清理；另支持无 Docker 的 SQLite 预览模式"
+   ],
+   "use_cases": [
+    "在本机练习 WHERE、UNION、布尔/时间盲注、带外、二阶等类别的 SQL 注入技术",
+    "通过 REST、SOAP 和 GraphQL 接口练习 API 场景下的 SQL 注入",
+    "在可信隔离的局域网中运行并完成各难度级别的实验课程"
+   ]
+  },
+  "sha": "c1b065e6b06a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eda2f4ec364e": {
+  "identity": {
+   "one_liner": "用 Go 重写的 CI/CD 编排器，webhook 优先、容器化插件、Helm 部署。",
+   "review": "gocdnext 是一个以 Go 实现的 CI/CD 编排器，吸收 GoCD 的 stage/job/task 模型、依赖材质与 VSM，并采用容器化插件运行。项目仍处 v0.x 活跃开发期，官方说明 1.0 前小版本可能含破坏性变更。仓库包含 Go 控制面、agent、CLI 及 Next.js 前端，依赖 PostgreSQL，经 Helm 或 OCI registry 安装。",
+   "highlights": [
+    "流水线以 .gocdnext/ 目录内 YAML 声明，支持 stage/job/needs/matrix、上游材质依赖与 fanout",
+    "插件以带版本的容器镜像分发，目录含 60+ 参考插件（build/scan/sign/deploy/notify 等）",
+    "支持 Docker 与 Kubernetes pod-per-job 两种运行时，OIDC id_tokens 可经 workload identity federation 换取云凭证"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上自建 CI/CD 平台，需 Helm 安装控制面与 pod-per-job 执行",
+    "需要跨流水线依赖（同 commit SHA 的上游 stage 门控）与 VSM 可视化的团队",
+    "希望用短期 OIDC 令牌替代静态云密钥进行部署认证的流水线"
+   ]
+  },
+  "sha": "eda2f4ec364e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8121d4167447": {
+  "identity": {
+   "one_liner": "自托管的端点检测与响应（EDR）平台，含控制台、API、代理网关与遥测数据湖。",
+   "review": "SEGARK EDR 是一个部署在自有基础设施上的端点检测与响应平台，包含 Web 控制台、管理 API、代理网关和基于 ClickHouse 的遥测存储，元数据用 PostgreSQL 存储。平台源码以 Elastic License 2.0 开源，而 Linux 与 Windows 代理以签名二进制包单独分发。部署需一台带 Docker Compose 的 Linux 服务器、代理网关域名和许可证（免费层覆盖最多 50 个端点）；导入许可证前代理无法注册。控制台界面为葡萄牙语。",
+   "highlights": [
+    "提供检测与响应功能：带进程/文件/网络上下文的告警、勒索软件防护与文件回滚、文件哈希黑名单",
+    "行为规则支持影子模式，先统计规则在主机上的命中情况再允许产生告警",
+    "提供响应动作：远程 shell、终止进程、隔离与恢复主机及容器网络隔离，可配置第二管理员审批"
+   ],
+   "use_cases": [
+    "希望在自有服务器上托管端点检测与响应控制台和数据的安全运维团队",
+    "基于 SQL 在数据湖上做威胁狩猎与在线端点实时查询",
+    "通过 REST API /api/v1 与服务账号、范围和限流集成 SOAR/SIEM 流程"
+   ]
+  },
+  "sha": "8121d4167447",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3854f5906382": {
+  "identity": {
+   "one_liner": "面向频繁修订文档的知识引擎，确定性增量摄取，内容/引用/有效期三维分离",
+   "review": "DeltaRAG 是一个面向持续修订语料（标准、法规、合同等）的开源知识引擎，采用确定性增量摄取，不使用生成模型，通过 BLAKE3 哈希复用未变更文本的向量，并以双时态分区区分生效中的、已失效的和未生效的内容。技术栈为 FastAPI 与 React 19，支持 MCP 接入、零 OCR 视觉嵌入和多租户 RBAC。README 自述其定位为研究平台与参考实现，并公开了多项基准数据与已测得的局限（如重布局文档下增量维护耗时可达全量重建的 1.6 倍）。",
+   "highlights": [
+    "支持基于 BLAKE3 哈希与页级跳过的增量差异检测，未变更文本可复用向量",
+    "提供 active/staged/history 三分区双时态隔离，支持 latest、point_in_time 和 timeline_diff 检索模式",
+    "内置工作区隔离与按工作区 RBAC，支持 OKF v0.3 导入导出及 MCP / NLWeb / OpenAI 向量存储接口"
+   ],
+   "use_cases": [
+    "技术标准、法规、合同等持续修订的文档语料检索与版本追溯",
+    "需要审计历史版本与时间点回溯（point-in-time）的场景",
+    "含图表的 PDF/DOCX 文档的零 OCR 多模态检索"
+   ]
+  },
+  "sha": "3854f5906382",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ae9b535d0f7": {
+  "identity": {
+   "one_liner": "基于 Starlette 与 SQLite 的自托管企业 Webmail，含反钓鱼与 DMARC 解析",
+   "review": "SentinelMail 是用 Python（Starlette + SQLite）编写的自托管企业 Webmail，支持多域名、共享邮箱、PWA。收信经 Resend Inbound Webhook（Svix 验证）或 Cloudflare Email Routing Worker（HMAC 验证），发信走 Resend API 或 SMTP。内置反钓鱼/BEC 检测、DMARC XML 可视化读取、DNS-over-HTTPS 健康检查及多 LLM 协作助手。依赖外部 Resend/Cloudflare 服务完成邮件收发。",
+   "highlights": [
+    "收信支持 Resend Inbound Webhook 与 Cloudflare Email Routing Worker，发信支持 Resend API 或 SMTP，含 CC/附件/签名等能力",
+    "提供反钓鱼/BEC 检测、DMARC XML 可视化解析（SPF/DKIM 通过率与来源 IP）与 MX/SPF/DKIM/DMARC 的 DNS-over-HTTPS 在线检查",
+    "提供 POST /api/v1/send 事务 API（Bearer Key 认证）、命令面板、键盘快捷键与可安装 PWA"
+   ],
+   "use_cases": [
+    "需要自托管并整合 Resend 或 Cloudflare Email Routing 收发邮件的企业邮箱场景",
+    "需要解析 DMARC 报告、核查 SPF/DKIM/DMARC 记录的域名邮件运维",
+    "需通过 API 将外部系统接入邮件发送的事务性邮件集成"
+   ]
+  },
+  "sha": "8ae9b535d0f7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

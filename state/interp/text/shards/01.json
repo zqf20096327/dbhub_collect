@@ -3687,5 +3687,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "db293d4b5984": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL、MySQL/MariaDB、MS SQL Server 等数据库的云端归档与恢复工具",
+   "review": "WAL-G 是一个用于 PostgreSQL、MySQL/MariaDB、MS SQL Server（MongoDB 和 Redis 处于 beta 阶段）的归档与恢复工具，为 WAL-E 的后继项目，使用 Go 编写。它通过 LZ4、LZMA、ZSTD、Brotli 压缩和多处理器机制实现备份归档，配置支持环境变量或 JSON/YAML 等格式文件，需通过 Releases 下载对应数据库与操作系统的预编译二进制安装。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、MS SQL Server，以及 beta 状态的 MongoDB 和 Redis",
+    "提供 lz4、lzma、zstd、brotli 或不压缩多种压缩方式，并可配置 zstd 压缩级别",
+    "支持 libsodium、OpenPGP、KMS 信封密钥加密，以及通过 statsd 发布监控指标"
+   ],
+   "use_cases": [
+    "将数据库备份与 WAL 归档存储到云端对象存储（如 AWS S3、Azure Storage）",
+    "需要配置备份压缩方式、加密方案或网络速率限制的数据库运维环境",
+    "通过 statsd 监控备份过程中的流量与 S3 HTTP 响应状态"
+   ]
+  },
+  "sha": "db293d4b5984",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "56a39d90c67e": {
+  "identity": {
+   "one_liner": "基于 Elixir 与 WhatsApp API 的双向开源通讯平台，通过 Glific API 提供核心接口",
+   "review": "Glific 是一个双向开源通讯平台，主应用通过 Glific API 提供核心接口，经由 Gupshup 平台集成发送和接收 WhatsApp 消息。技术栈为 Elixir/Phoenix 配合 PostgreSQL 和 GraphQL，使用 Oban 处理后台任务。README 主要面向开发者，提供本地开发环境搭建步骤，包含 Erlang/Elixir 版本要求、SSL 证书生成、Postgres 配置等；部分高级功能在生产环境使用需 Oban Pro 许可证，项目采用 AGPL v3 协议。",
+   "highlights": [
+    "通过 Gupshup API 集成实现 WhatsApp 消息的发送与接收",
+    "基于 Elixir 构建，提供 GraphQL API 接口，使用 Postgres 存储、Oban 处理后台与定时任务",
+    "支持通过环境变量启用或禁用数据库 SSL 连接（生产环境建议启用）"
+   ],
+   "use_cases": [
+    "需要通过 WhatsApp 渠道与用户进行双向消息通讯的组织",
+    "基于 Elixir/GraphQL 进行二次开发或贡献代码的开发者",
+    "搭建本地开发环境进行 Glific API 集成测试的团队"
+   ]
+  },
+  "sha": "56a39d90c67e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f05f35b3bb95": {
+  "identity": {
+   "one_liner": "Navicat for MongoDB 17 的 Windows 桌面客户端快速入门参考指南",
+   "review": "该仓库是一个 Windows 10/11 上的 MongoDB GUI 客户端参考页面，采用 MIT 许可，版本 v1.0。内容面向需要图形界面操作 MongoDB 的用户，涵盖连接向导、可视化查询构建、数据建模画布、数据库同步脚本生成与查询历史等功能，并附快捷键表和常见问题。README 声明此为独立指南，与 Navicat 和 MongoDB 官方无隶属关系。",
+   "highlights": [
+    "提供可视化查询构建器，可将拖拽条件转换为可运行的 MongoDB 查询",
+    "支持数据建模画布，可拖动集合并添加引用关系，以及比较两个数据库并生成同步脚本",
+    "支持连接 MongoDB Atlas 集群（通过 URI 和 SSL），并可将查询结果导出为 Excel 或 CSV"
+   ],
+   "use_cases": [
+    "需要图形界面浏览集合和构建查询而不使用 shell 语法的场景",
+    "需要在模型图中梳理集合间引用关系的数据建模场景",
+    "需要在运行前比较并生成两库同步脚本的场景"
+   ]
+  },
+  "sha": "f05f35b3bb95",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2808bdd60c7e": {
+  "identity": {
+   "one_liner": "面向 DeepSeek Harness 的跨会话分层记忆插件",
+   "review": "StrataGate 是 DeepSeek Harness 的跨会话记忆插件，通过每日笔记恢复近期工作、对话 Block 六级视图（L0–L5）按对话进度逐步精简并保留 L5 原始记录、Event 与主题目录沉淀长期信息。回答前进行证据充分性检查，仅实际使用的 Event 增加采纳计数并减缓衰减。经 `dsh plugin --profile <名称> add stratagate-dsh` 安装后重启生效。",
+   "highlights": [
+    "对话 Block 保留 L0–L5 六级视图，旧 Block 自动精简，L5 源记录不覆盖、可按需展开",
+    "每日 Markdown 笔记默认加载最近三个有笔记的日期（可配置 1–30 天），无需重启即时生效",
+    "检索命中不自动强化记忆，仅最终答案中实际使用的 Event 更新权重与衰减速率"
+   ],
+   "use_cases": [
+    "跨会话延续开发工作：依赖迁移等任务的进度、阻塞项与下一步记录",
+    "从模糊回忆定位历史决策与变更，并追溯源消息原文",
+    "需要区分提及时间与发生时间的长期事实、偏好与需求管理"
+   ]
+  },
+  "sha": "2808bdd60c7e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d24d0eb66c12": {
+  "identity": {
+   "one_liner": "本地优先的 AI 编码代理项目记忆层，基于 SQLite 存储带证据标注的上下文",
+   "review": "该项目为 AI 编码代理提供本地项目记忆与证据层：将 Git 仓库结构、代理会话、决策和证据索引到项目级 SQLite 数据库，区分直接观察、可信指令等不同来源的主张并记录其验证状态和有效期。上下文编译器按 token 预算选择证据并输出选择回执；通过 stdio MCP 与 Codex、Claude Code 等宿主集成。面向使用 AI 编码代理的开发者，当前版本为 v1.1.0-alpha.14，README 标注为早期采用者版本，本地 Codex 捕获/召回已有验证记录，原生 Claude 跨主机接力未被验证。",
+   "highlights": [
+    "将仓库内容哈希、符号、导入、证据和时间状态索引到本地 SQLite，无遥测、无云端数据库，捕获需显式授权",
+    "提供 CLI 与 stdio MCP 接口，包含只读检索模式（search --json --read-only），支持 Codex、Claude Code、Cursor、Zed、OpenCode、Gemini CLI 的配置方案",
+    "支持证据来源标签（pramana）、哈希与新鲜度记录、双时态真相、冲突与决策债视图，以及默认关闭、需显式作用域和设备验证的加密联邦共享"
+   ],
+   "use_cases": [
+    "在新代理会话中恢复项目状态，通过结构化检查点生成有界上下文包，避免重新口述项目背景",
+    "对变更影响做有界图/列表检查，查看文件、符号、调用、测试、记忆与证据的关系图",
+    "在多个项目或开发者之间进行经审阅的项目交接（Project Passport），或在显式作用域下与同伴共享选定记忆"
+   ]
+  },
+  "sha": "d24d0eb66c12",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b48737b9e1dc": {
+  "identity": {
+   "one_liner": "Rust 数据搬运引擎，一行 Python API 在限定内存下迁移表与 CDC",
+   "review": "apitap 是一个以 safe Rust 实现、通过 PyPI 提供 Python API 的数据传输库，用于在 PostgreSQL、MySQL/MariaDB、ClickHouse、Apache Iceberg、BigQuery、S3/GCS 等系统间整表搬移、执行日志级 CDC（WAL/binlog）以及跨库 SQL join。其机制包括：读取原生二进制线协议（COPY、RowBinary、binlog）并流式转码；启动前读取容器 cgroup 限制来规划工作线程与缓冲池，使 256 MB 容器可处理大表；批量加载经 staging 表校验行数后原子切换，CDC 水位线存于目标端。安装方式为 pip install apitap，也可作单容器运行。README 的对比表与基准数据属项目方自述。",
+   "highlights": [
+    "支持整表同步（replace/append/merge）、基于 WAL 与 binlog 的 log_based CDC，水位线存于目标端并可原子提交",
+    "跨库 SQL：在 Rust 内直接 join Postgres 与 MySQL 表，输出 Polars/Arrow/DuckDB/Parquet 流",
+    "依据容器 cgroup CPU/内存上限规划 worker 数与缓冲池，核心为 safe Rust（#![forbid(unsafe_code)]）"
+   ],
+   "use_cases": [
+    "在低配容器（如 0.5 vCPU / 256 MB）中将 Postgres/MySQL 表同步到 ClickHouse、Iceberg、BigQuery 等目标",
+    "通过 cron/Airflow/Dagster/Kubernetes 调度周期性增量或全量数据管道",
+    "无需中间 staging 库直接跨源执行分析 SQL 并返回 DataFrame"
+   ]
+  },
+  "sha": "b48737b9e1dc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "644c83b7597f": {
+  "identity": {
+   "one_liner": "面向 Windows 的本地优先求职管理桌面应用，基于 Electron 与 SQLite 存储求职数据。",
+   "review": "职迹是一款运行于 Windows 的求职管理桌面应用，将岗位、公司、简历、面试日程和投递进度集中管理。数据通过 SQLite 保存在本机，无应用账号注册和云同步。内置基于自选模型的智能体助手，可通过 MCP 连接外部 AI 工具；岗位发现（Beta）通过 Playwright 读取招聘平台网页。动态网页读取依赖本机安装 Microsoft Edge Stable，本地提醒需应用保持运行。适合希望在本地记录和推进求职流程的 Windows 用户。",
+   "highlights": [
+    "集成公司、岗位、简历、日历与投递进度管理，数据经 SQLite 保存于本机，支持导出导入完整备份",
+    "岗位发现（Beta）统一搜索多个招聘平台，支持扫码登录、薪资筛选与搜索历史",
+    "智能体助手支持连接自选模型、引用简历与岗位生成笔试练习，并通过 MCP 连接外部 AI 工具"
+   ],
+   "use_cases": [
+    "在本地集中记录岗位投递状态、简历版本与面试日程",
+    "按关键词和地点搜索多个招聘平台的岗位并保存为求职记录",
+    "连接自选模型分析岗位与简历匹配度、生成笔试练习卷并导出 PDF"
+   ]
+  },
+  "sha": "644c83b7597f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f8744824a87": {
+  "identity": {
+   "one_liner": "本地优先的 macOS 应用，用于编目、整理并克隆自用的 GitHub 开源仓库。",
+   "review": "reshelf 是一款 macOS 应用（需 macOS 14 及以上，支持 Apple Silicon 与 Intel），用于收藏和整理 GitHub 开源仓库：粘贴链接即可抓取元数据并自动分类，可把常用仓库克隆到 ~/reshelf/repos/<分类>/ 下，并通过 git ls-remote 提示克隆是否落后、一键拉取。AI 功能（Capture Assist、Fits 匹配说明）基于 Apple Intelligence 在本机运行，无需账号和云端。通过 DMG 或 Homebrew cask 安装，经签名公证，用 Sparkle 更新。",
+   "highlights": [
+    "粘贴 GitHub 链接即可抓取仓库详情并按规则自动归入分类，无需 AI 参与；支持去重提示与批量清理",
+    "克隆集中存放于 ~/reshelf/repos/<Category>/<repo>，支持单仓拉取、全量检查更新（⌘⇧U）和按文件夹批量拉取；克隆仅在用户明确点击后进行",
+    "内置 agent skill（SKILL.md、shelf.py、shelf-map.sh），可安装到 Claude Code 或导出给其他编码代理读取目录与克隆源码；目录可导出/导入 JSON"
+   ],
+   "use_cases": [
+    "开发者集中管理自己实际使用的开源仓库目录，按分类、标签、文件夹和三个书架（Top Shelf / The Collector / Yard Sale）浏览检索",
+    "为某个项目一次性克隆多个仓库并分组，定期检查并拉取更新",
+    "让本地编码代理基于已保存的仓库目录与克隆源码推荐适配仓库，经确认后再执行克隆"
+   ]
+  },
+  "sha": "7f8744824a87",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55b03378ed5f": {
+  "identity": {
+   "one_liner": "开源ER图设计工具，可在浏览器/VSCode/Google Drive使用并支持AI代理编辑。",
+   "review": "ERD Designer 是一个开源的可视化数据库模式设计工具，提供浏览器在线版、VS Code 扩展和 Google Drive 应用三种形态。用户在画布上拖拽建表、定义 1:1/1:N 关系并自动同步外键，文件保存为纯 JSON 格式的 `.erd` 文件以便 Git diff 审阅。它通过 MCP 服务器和 Agent 插件（CLI+skill，需 Node.js 22+）允许 Claude Code、GitHub Copilot CLI 等代理直接编辑图表，并支持导出 7 种数据库的 DDL、Excel/Google Spreadsheet 规格文档及 PNG/SVG/HTML 图像。代理集成功能目前标记为实验性，行为可能随版本变化。",
+   "highlights": [
+    "支持在浏览器、VS Code 扩展和 Google Drive 应用中运行，`.erd` 文件为纯 JSON 格式",
+    "提供 MCP 服务器与 Agent 插件（CLI+skill）两种 AI 代理集成方式，两者共用同一工具目录",
+    "可导出 PostgreSQL、MySQL、MariaDB、MS SQL Server、SQLite、BigQuery、Snowflake 七种数据库的 DDL，并支持 DDL 导入"
+   ],
+   "use_cases": [
+    "需要图形化设计数据库表结构并导出多种数据库 DDL 的开发与设计场景",
+    "团队通过 Git 管理模式变更、在 Pull Request 中审阅 `.erd` JSON 差异的工作流",
+    "使用 Claude Code 或 GitHub Copilot CLI 等编码代理增量创建表、列和关系的 AI 辅助设计流程"
+   ]
+  },
+  "sha": "55b03378ed5f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5d3fba6ad876": {
+  "identity": {
+   "one_liner": "Go 语言实现的 Telegram MTProto 客户端库，含自动生成的 TL 类型层",
+   "review": "mtgo 是一个用纯 Go（无 CGO）实现的 Telegram MTProto 2.0 客户端库，支持机器人与用户账号登录（BotToken、手机号、QR 码、会话字符串导入）。TL 层由 Telegram schema 自动生成，提供基于处理器的更新分发、两级中间件、插件系统和多客户端管理，会话可持久化到 SQLite、PostgreSQL 或 MongoDB。适用于需在 Go 中直接使用 MTProto 协议的机器人或用户自动化程序开发。",
+   "highlights": [
+    "实现完整 MTProto 2.0，含加密、密钥生成、CDN 与文件传输，TL 类型从 Telegram schema 自动生成并可通过命令更新",
+    "支持 Telethon、Pyrogram、GramJS、mtcute 等多种框架的会话字符串导入，存储后端含 SQLite、PostgreSQL、MongoDB 及自定义适配器",
+    "提供 MTProxy、WebSocket、HTTP 三种传输方式，带指数退避自动重连、健康检查及可选 OpenTelemetry 遥测适配器"
+   ],
+   "use_cases": [
+    "用 Go 开发 Telegram 机器人，利用类型化处理器、过滤器与中间件处理消息、回调查询、支付等更新",
+    "以用户账号（userbot）方式登录并调用 MTProto 接口，导入其他框架的现有会话",
+    "在受限网络环境下通过 WebSocket 或 HTTP 传输连接 Telegram，或在单进程中运行多个机器人/用户客户端"
+   ]
+  },
+  "sha": "5d3fba6ad876",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d7af52d3feb": {
+  "identity": {
+   "one_liner": "基于 FastAPI+SQLite 的 Home Assistant 新生儿照护记录插件，支持 ESP32 遥控",
+   "review": "这是一个以 Home Assistant 插件形式运行的新生儿照护记录应用，覆盖产前宫缩、喂养、换尿布、睡眠、体温、生长和用品库存记录。后端为 FastAPI+SQLite（可选 PostgreSQL），通过 MQTT discovery 生成原生 HA 实体，支持 ESP32 按钮遥控器，也可脱离 HA 以 Docker 独立运行。",
+   "highlights": [
+    "提供六个功能标签页：喂养/换尿布/睡眠一键记录、宫缩计时、体温（含发热阈值标记）、生长趋势、用品库存自动倒计时",
+    "通过 MQTT discovery 或 HMS Baby Remote 集成向 Home Assistant 推送 sensor/binary_sensor/button 实体，事件与提醒发布于 baby/event、baby/alert 主题",
+    "支持可选 AI 每日总结（默认托管服务，可切换 Ollama/Claude/Gemini/OpenAI），模型仅接收匿名化摘要数据"
+   ],
+   "use_cases": [
+    "已部署 Home Assistant 的家庭记录新生儿日常照护事件",
+    "产前用宫缩计时和待产清单，可用 Zigbee/WiFi 按钮或直接发布 MQTT 主题记录宫缩",
+    "无 Supervisor 环境下用 Docker 独立运行（支持 amd64/arm64），通过环境变量配置"
+   ]
+  },
+  "sha": "1d7af52d3feb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eec5dd2046ba": {
+  "identity": {
+   "one_liner": "Python 低代码后端框架，以 Collection 描述生成 RESTful CRUD API",
+   "review": "backo 是一个用 Python 编写的 ORM 与后端框架，通过声明 Collection、Item、Ref 等标准描述，自动生成包含 CRUD、分页筛选和 OpenAPI 3.1 文档的 RESTful API（基于 Flask），面向需要快速搭建后台管理后端的开发者。无专用语言和配置文件，全部用 Python 代码声明；支持 MongoDB、SQLite3、Postgres 多数据库及跨库引用，并提供计算字段、条件字段、事件等扩展 schema 能力。",
+   "highlights": [
+    "支持 MongoDB、SQLite3、Postgres 多种数据库，可按 Collection 混用不同数据库并建立跨库引用",
+    "提供计算字段、条件字段、复杂约束、文件字段和字段事件等扩展 schema 能力",
+    "从代码自动生成 OpenAPI 3.1 文档，包含 CRUD、查询筛选、multipart 文件管理等路由"
+   ],
+   "use_cases": [
+    "快速搭建提供 CRUD RESTful API 的后台管理系统后端",
+    "接入多个已存在的异构数据库并在其集合间建立引用",
+    "用 Python 代码描述带复杂业务约束和数据校验的数据模型"
+   ]
+  },
+  "sha": "eec5dd2046ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "96986bd181de": {
+  "identity": {
+   "one_liner": "基于 Hono 与 Bun SQLite 的多页面商品目录应用，含 Datastar SSE 与会话认证。",
+   "review": "StarMaster 是一个 NextFaster 风格的多页面商品目录项目，使用 Hono 与 hono/html 模板在 Bun 运行时（含 SQLite、图片、密码处理）上构建，通过 Datastar 实现基于 SSE 的响应式更新。功能包含会话认证、服务端访客购物车和注册用户的 wishlist 看板（/wishlist 路由）。适合希望研究该架构的 React/Remix 开发者参考，文档中提供专门代码导读。种子数据约 100 万商品，可通过 SEED_PRODUCT_LIMIT 环境变量限制；本地默认 AUTO_SEED=false 需手动执行 seed。默认端口 3344，需先运行 bun install 与 bun run seed 后再 bun run dev。",
+   "highlights": [
+    "使用 Hono、hono/html 模板与 Bun 运行时（SQLite、图片、密码处理），Datastar 提供 SSE 与 signals 更新",
+    "包含会话认证、服务端访客购物车与注册用户 wishlist 看板（/wishlist）",
+    "附带 ARCHITECTURE.md、scripts.md、performance.md 及 Cloudflare R2 CDN 配置等文档"
+   ],
+   "use_cases": [
+    "需要多页面渲染加 SSE 局部更新的商品目录或站点参考实现",
+    "面向 React/Remix 开发者的该架构代码学习（docs/remix-shaped-guide.md）",
+    "使用 k6 脚本与阈值（loadtest/README.md）进行负载测试场景"
+   ]
+  },
+  "sha": "96986bd181de",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "171624e74048": {
+  "identity": {
+   "one_liner": "Rust 实现的插件化 Webhook 消息接入服务，投递至 QQ 机器人与微信 iLink。",
+   "review": "QBotMessager 提供 Webhook 消息接入与多通道投递：内置钉钉、企业微信、飞书、GitHub、RustFS 五个入站插件，自定义插件通过 JSON Pointer 规则映射消息，投递目标为 QQ 机器人或微信 iLink。后端为单二进制 Rust 异步架构，队列内嵌于 MySQL，无需 Redis 等外部中间件。适用于已自建 QQ/微信机器人并需统一接收各平台 Webhook 通知的用户；需自备 MySQL/MariaDB 与 Fernet 主密钥。",
+   "highlights": [
+    "内置五个入站插件（钉钉/企业微信/飞书/GitHub/RustFS），自定义插件可在管理端热加载并配置 HMAC-SHA256 签名或 token-only 鉴权模式",
+    "投递队列基于 apalis 内嵌于 MySQL，支持账号级频控、退避重试、按插件/通道/投递 ID 去重，以及单通道或主备通道模式",
+    "单二进制托管 API、Webhook 与 Next.js 静态控制台，支持 all/web/worker 三种运行模式与 1~64 的消费分片拆分部署"
+   ],
+   "use_cases": [
+    "将钉钉、企业微信、飞书、GitHub 等平台的 Webhook 通知统一接入并转发到 QQ 机器人或微信 iLink",
+    "需要多用户隔离、投递审计与 Fernet 加密凭据的自托管消息推送服务",
+    "通过 JSON Pointer 规则为自定义来源平台创建入站 Webhook 插件"
+   ]
+  },
+  "sha": "171624e74048",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1737fe68de2e": {
+  "identity": {
+   "one_liner": "本地桌面第二大脑：按语义自动归类笔记，经 MCP 由 Claude 维护项目板",
+   "review": "BrainDump 是运行于 Windows 的 Electron 桌面笔记应用。内置本地嵌入模型（bge-base-en-v1.5，约 440 MB，首次下载后离线运行）按语义将笔记归入分支图谱，落入不合适时进 Inbox；每个项目含状态、模板文件、活动日志，可通过 MCP 供 Claude Desktop/Claude Code 查询与更新。数据存于单个本地 SQLite 文件（sqlite-vec 向量）。适合 Windows 上想在本地管理笔记与项目记录的用户。",
+   "highlights": [
+    "提供全局快捷键 Ctrl+Shift+Space 快速捕获，本地嵌入模型按语义将笔记归入可嵌套的分支图谱或 Inbox",
+    "通过 MCP 向 Claude 暴露 21 个工具（capture_note、list_projects、set_status 等），MCP 服务器为独立进程，应用关闭时仍可被调用",
+    "笔记分类采用可调阈值（autoThreshold 0.40、minGap 0.03 等），支持 Inbox 聚类建议新分支；Laptop scan 可扫描本地 git 仓库并导入 README 与技术栈"
+   ],
+   "use_cases": [
+    "以语义图谱方式组织零散笔记，替代手动建文件夹归类",
+    "让 Claude Desktop/Claude Code 通过 MCP 查询项目状态、撰写项目文档、整理 Inbox",
+    "扫描本机代码仓库，集中管理项目记录与相关灵感"
+   ]
+  },
+  "sha": "1737fe68de2e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c8226492a46": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 微服务与 React 的云端文件管理平台",
+   "review": "NexDrive 是一个 Web 文件管理应用，提供文件上传下载、文件夹管理、搜索、预览、回收站和存储配额展示。后端拆分为 Auth、Drive、Storage 三个业务服务加 Eureka 注册中心，通过 OpenFeign 通信；元数据存于 TiDB Cloud，文件对象存于 Cloudflare R2。适合作为学习分布式全栈架构的实践项目，README 明确说明其并非面向生产规模部署。",
+   "highlights": [
+    "后端按职责拆分为 Auth、Drive、Storage 服务及 Service Registry，使用 OpenFeign 与 LoadBalancer 进行服务间通信",
+    "支持 JWT 与 RSA 令牌安全、Google OAuth 2.0 登录，文件元数据与二进制对象分别存储于 TiDB Cloud 和 Cloudflare R2",
+    "docs/ 目录包含架构、API、数据模型、认证流程、上传流程、配置与本地开发七份文档"
+   ],
+   "use_cases": [
+    "存储、组织和检索个人云端文件，含文件夹层级、预览与回收站管理",
+    "作为微服务架构（服务拆分、注册发现、服务间调用）的全栈学习与参考项目",
+    "本地运行需 Java 21、Node.js，各服务经 Maven Wrapper 启动，前端使用 Vite 开发服务器"
+   ]
+  },
+  "sha": "0c8226492a46",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3055,5 +3055,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5ade0b6f4300": {
+  "identity": {
+   "one_liner": "以文档形式组织的后端与AI应用开发面试知识库",
+   "review": "JavaGuide 是一份面向后端开发者的中文面试准备文档库，以 Markdown 文章形式组织，内容覆盖 Java、Go、Python、计算机基础、数据库、分布式、系统设计及 AI 应用开发等主题，并提供在线阅读站点和面试突击版 PDF。文中含付费内容（如 Elasticsearch 面试题）及配套的《Java 面试指北》等资料，部分 JVM 参数章节标注为待完成。",
+   "highlights": [
+    "包含 Java 基础、集合、并发、JVM、MySQL、Redis、分布式、系统设计等主题的知识点与面试题总结文章",
+    "提供 Java 8 至 Java 25 各版本新特性概览，以及 Go、Python 后端面试题总结",
+    "设有 AI 应用开发面试指南章节，涵盖 LLM、Agent、RAG、MCP 等主题，支持在线阅读站点（javaguide.cn）"
+   ],
+   "use_cases": [
+    "系统准备 Java 或后端开发岗位的技术面试",
+    "按主题查阅知识点讲解与源码分析文章（如 HashMap、线程池、MySQL 索引）",
+    "参考学习路线、简历编写与项目经验指南进行求职准备"
+   ]
+  },
+  "sha": "5ade0b6f4300",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "563248001f2f": {
+  "identity": {
+   "one_liner": "面向 AI 代理的开源上下文系统，将版本化文件、知识与长期记忆编译为带引用的上下文包",
+   "review": "Mirabase 是 Apache-2.0 许可的开源上下文系统：单一引擎在同一份数据上维护版本化文件系统、知识库与长期记忆，Context Compiler 按任务的 token 预算返回带来源引用的上下文包。代理经 MCP、REST API 或 TS/Python/Go SDK 共享同一 Space；可 Docker 自托管（需 6 GiB 内存、12 GB 磁盘），也可使用同引擎的云服务。提供 @mirabase/migrate 工具从 Mem0、Zep 等系统导入数据。",
+   "highlights": [
+    "Context Compiler 单次调用返回任务所需的带引用段落与记忆，并在 token 预算内输出",
+    "每次写入主分支均创建不可变版本，代理可对文件 diff 与回滚，记忆随文件变更在后台更新",
+    "提供 MCP 服务器、CLI、REST API（OpenAPI 3.1）及 TypeScript/Python/Go SDK，并有 LangChain、LlamaIndex 等框架集成包"
+   ],
+   "use_cases": [
+    "多个代理（Claude Code、Cursor、Codex 等 MCP 客户端）共享文件、知识与记忆并保持同步",
+    "团队协作场景中人与代理共享版本化文档，代理基于引用溯源回答",
+    "自托管或云端部署的代理长期记忆存储，并可从其他记忆系统迁移数据"
+   ]
+  },
+  "sha": "563248001f2f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a5a32e11fe4": {
+  "identity": {
+   "one_liner": "Windows 平台本地音效库管理器，提供拼音搜索、悬停试听与拖拽交付给 DAW。",
+   "review": "音匣 SoundVault 是一款基于 WPF (.NET 10) 的 Windows 本地音效素材管理器，面向音效师与视频音频制作者。它扫描本地音效文件夹建立索引（只读文件头，波形后台计算），支持中文、拼音首字母、标签及过滤语法检索，可悬停试听、片段选听，并通过全局浮窗把音效拖入 DAW，或复制/批量导出。数据存于本地 store.json 与 index.db，不联网、不改源文件。仅支持 Windows，单文件未签名。",
+   "highlights": [
+    "支持中文、拼音首字母、标签、同义词、繁简搜索，并提供 `#标签 star:>=4 dur:<2s sr:>48k` 等过滤语法与自然序排序",
+    "悬停即试听、循环无缝，波形上可划选片段播放，支持 48k/96k/32bit/多声道音频",
+    "提供语义与指纹找相似、UCS 分类浏览、效果台（监听链与导出链分离）、批量导出命名模板及全局热键浮窗拖拽交付"
+   ],
+   "use_cases": [
+    "整理硬盘上散落的音效素材库，通过标签、集合与智能文件夹归类并检索",
+    "配音/配乐工作中快速试听筛选音效，直接拖入 DAW 或批量导出交付",
+    "查找重复或同类音效：按语义搜索、按波形指纹找相似版本"
+   ]
+  },
+  "sha": "1a5a32e11fe4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c9384960a46": {
+  "identity": {
+   "one_liner": "面向云沙箱编码 agent 的自托管单用户控制平面，沙箱即弃而记忆持续。",
+   "review": "ankacloud 是自托管的控制平面，用于管理运行在一次性云沙箱中的编码 agent。它由单个 FastAPI 进程和 SQLite 文件组成，面向单操作者多线程的单用户场景，负责线程注册、沙箱生命周期、消息中继与记忆持久化；执行工作的 agent 是沙箱内未修改的 ankaloop。支持 E2B 等多种沙箱提供方及任意 OpenAI 兼容模型端点，配置通过 Web UI 写入 SQLite。",
+   "highlights": [
+    "一条线程对应一个云沙箱，沙箱空闲时自动暂停、丢失时从控制平面会话备份重建，对话与事件流可从控制平面回放",
+    "记忆与人格文件（MEMORY.md、SOUL.md、IDENTITY.md、AGENTS.md、skills、hooks）集中在控制平面管理并注入每个沙箱，dreamer 进程在定时与归档时将已完成线程折叠进长期记忆",
+    "项目可绑定仓库、沙箱提供方与模型提供方，线程在自有分支工作并用 gh pr create 开 PR；GitHub token 在提供方侧注入，沙箱内只看到占位符"
+   ],
+   "use_cases": [
+    "需要多个任务线程共享同一份长期记忆与人格配置的单人编码 agent 工作流",
+    "通过 Web UI 看板（Todo / In progress / Done 等泳道）跟踪各线程状态，或通过 Telegram 与控制平面交互、接收线程完成推送",
+    "结合 E2B 等托管沙箱提供方，让代码、shell 与网络执行隔离于控制平面运行"
+   ]
+  },
+  "sha": "2c9384960a46",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8408536459c": {
+  "identity": {
+   "one_liner": "自托管的在线状态监控、服务器遥测与事件管理系统",
+   "review": "Statrix 是一个自托管监控系统，用于监控网站 HTTP/HTTPS 端点、cron 任务（心跳 URL）和服务器指标（CPU/内存/磁盘/网络），并对外发布公共状态页。数据存于用户自己的 PostgreSQL，Redis 做缓存，APScheduler 后台调度检查。适合希望自行掌控监控数据与状态页的运维人员。项目仍处于活跃开发阶段。",
+   "highlights": [
+    "支持 HTTP/HTTPS 端点探测并记录响应时间，通过心跳 URL 监控 cron 任务",
+    "服务器代理采集 CPU、内存、磁盘、负载和网络指标，可生成 Linux/macOS/Windows 安装命令",
+    "提供公共状态页、事件与维护公告，支持按类别分组监控及公私控制，通过 SMTP 发送宕机与恢复邮件"
+   ],
+   "use_cases": [
+    "为自有服务发布面向公众的状态页",
+    "监控自建服务器的主机资源指标",
+    "通过心跳机制检测定时任务是否按时执行"
+   ]
+  },
+  "sha": "c8408536459c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8481cc5b80c": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 PL/SQL 窗口函数销售分析课程作业",
+   "review": "这是一个 INSY 8311 课程（Database Development with PL/SQL）的 Mastery Project 仓库，作者为 Ushindi Bihame Victoire。项目包含 customers、products、transactions 三张表的模式定义与示例数据，通过 ROW_NUMBER、NTILE、LAG 等窗口函数完成客户排名、月度趋势、环比增长与四分位细分分析。运行需在 pgAdmin 4 中创建 plsql_window_db 数据库并依次执行 schema 与 queries 脚本，仓库以 MIT License 发布。",
+   "highlights": [
+    "提供 customers/products/transactions 三表 schema，含主外键与 sale_date、customer_id、product_id 索引",
+    "使用 ROW_NUMBER、RANK、NTILE、LAG/LEAD、AVG() OVER 等窗口函数实现排名、四分位细分、环比增长与 3 个月移动平均",
+    "附 ER 图、截图与 references.md 引用文档，采用 MIT License"
+   ],
+   "use_cases": [
+    "PL/SQL 窗口函数教学与作业参考",
+    "在 PostgreSQL/pgAdmin 4 中复现客户与产品销售分析",
+    "学习基于 ROWS/RANGE 帧的移动平均与累计汇总查询写法"
+   ]
+  },
+  "sha": "a8481cc5b80c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f316e02d3eda": {
+  "identity": {
+   "one_liner": "可自部署的开源在线简历工作台，提供60套A4模板与服务端PDF导出。",
+   "review": "MiniWho 是一个可自部署的在线简历工作台，面向求职者提供简历编辑、模板套用与分享功能。前端 Vue 3 + Element Plus，后端 Java 17 + Spring Boot 3，默认 SQLite、可选 MySQL 8，支持 Docker 镜像或 Compose 部署。限制方面：服务端 PDF 导出依赖本机无头 Chrome/Edge，缺失时前端回落到浏览器打印。",
+   "highlights": [
+    "提供 18 种结构化模块编辑简历，内置 60 套官方 A4 模板，模板以 JSON 模板包形式支持导出、导入与分享",
+    "实现服务端 PDF 导出（经无头浏览器渲染，结果缓存 24 小时），支持多页分页预览与高熵随机分享链接、访问密码及字段级隐藏",
+    "支持 SQLite 默认零配置启动、环境变量切换 MySQL 8，提供健康检查接口、单账号存储配额与按 IP 的公开接口限流"
+   ],
+   "use_cases": [
+    "个人求职者在线编写、排版简历并导出 PDF 或生成受控分享链接",
+    "团队或机构自部署简历服务，通过管理后台控制注册方式、模板启停与用户管理",
+    "模板作者编写模板包并在多套部署之间导入、分享版式"
+   ]
+  },
+  "sha": "f316e02d3eda",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3f383141c6d": {
+  "identity": {
+   "one_liner": "跨数据库方言SQL翻译的LLM评测基准数据集与排行榜",
+   "review": "PARROT是一个用于评测跨数据库方言SQL翻译系统的基准，任务为输入源方言SQL并输出语义等价的目标方言SQL。数据来自38个以上公开基准共598个翻译对，覆盖PostgreSQL、MySQL、Oracle、Hive等10多种方言，提供内置解析校验、执行检查与在线排行榜，采用MIT协议，由上海交大、清华与字节团队维护。",
+   "highlights": [
+    "包含598个翻译对，数据来源于38个以上公开基准与生产派生工作负载",
+    "支持PostgreSQL、MySQL、SQLite、Oracle、SQL Server、Db2、DuckDB、Trino、Hive、Snowflake等10余种SQL方言",
+    "内置针对多引擎的解析器与可执行性校验，按语法有效性与执行结果等价性两个维度评分"
+   ],
+   "use_cases": [
+    "评测或对比LLM在SQL方言间翻译（如PostgreSQL到MySQL）的能力",
+    "为SQL翻译工具开发提供测试数据、预处理工具与基线参考",
+    "通过提交系统输出参与在线排行榜并获得评估结果"
+   ]
+  },
+  "sha": "a3f383141c6d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a53267fc14a": {
+  "identity": {
+   "one_liner": "Rust 编写的 WhatsApp MCP 服务器、后台调度守护进程与多账号群发引擎",
+   "review": "Wasche 是用 Rust 实现的 WhatsApp MCP 服务器与后台调度守护进程，面向 Claude、Cursor、Codex、Gemini 等 AI 代理，提供跨 9 个领域的 58 个 MCP 工具，用于多账号管理、联系人与聊天查询、媒体发送和群发任务。所有 MCP 客户端共享同一个后台 daemon，数据（Noise 会话密钥、队列、审计日志）存于本地 SQLite，仪表盘为内嵌 SPA，仅监听 127.0.0.1。运行方式为 npx 或从源码构建（需 Rust 1.88+、Node.js 20+、pnpm 9+）。",
+   "highlights": [
+    "提供 58 个跨 9 个领域的 MCP 工具，覆盖多账号生命周期、直发消息、附件发送、联系人同步、聊天历史读取与群发队列管理",
+    "支持将多个 WhatsApp 号码汇入同一群发任务并按账号池并行发送，附带随机间隔、打字状态模拟、幂等 ID 与三次熔断等反封禁机制",
+    "内嵌 SolidJS + Vite Web 仪表盘（127.0.0.1:3030），聊天历史、投递日志与任务模板存储于本地 SQLite"
+   ],
+   "use_cases": [
+    "让支持 MCP 的 AI 代理（如 Claude、Cursor）编排多个 WhatsApp 号码收发消息、查询联系人与聊天记录",
+    "将 CSV/Excel 联系人分组导入并执行大批量群发任务，附加每收件人模板变量",
+    "跨多个代理会话维持 WhatsApp 连接与定时任务，通过常驻 daemon 持续运行仪表盘与调度器"
+   ]
+  },
+  "sha": "5a53267fc14a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c06a864db6e": {
+  "identity": {
+   "one_liner": "本地 MCP 消息代理，为多厂商 AI 编码代理会话提供结构化点对点消息。",
+   "review": "agentelegraph 是一个 Rust 编写的单二进制程序，在本机回环地址（127.0.0.1:7337/mcp）运行 Streamable HTTP MCP 服务器，以 WAL 模式 SQLite 存储，为 Antigravity、Claude Code、Codex、OpenCode 等交互式编码代理会话之间提供持久化消息传递。各会话通过 stdio 的 mcp-proxy 连接，代理重启可自动重连。面向在本机并行运行多个代理的开发者。",
+   "highlights": [
+    "跨厂商消息：支持 Antigravity CLI、Claude Code、OpenCode、Codex 及部分桌面应用，经共享本地代理交换结构化消息",
+    "持久化存储与可靠性：WAL SQLite（synchronous=FULL）、原子 FIFO 投递、幂等重试、ack 状态流转、按会话密钥认证",
+    "灵活投递与运维：listen/on-demand/send-only 模式、wait_reply 同步请求回复、glob 扇出过滤、policy.grants 消息策略、activity 监控，并支持经 Tailscale/SSH 跨机器共享代理"
+   ],
+   "use_cases": [
+    "在同一台机器上并行运行多个 AI 编码代理（如前端与后端会话）并让其互相协调任务",
+    "多机器人工作流：使用固定身份、会话历史与 ack 机制进行跨厂商会话交接",
+    "通过 Nix/Home Manager 或 launchd 以服务方式管理本地代理守护进程"
+   ]
+  },
+  "sha": "2c06a864db6e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

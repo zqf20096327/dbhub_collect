@@ -3763,5 +3763,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "22d406d7725b": {
+  "identity": {
+   "one_liner": "基于 Laravel 的虚拟航空公司运营与模拟管理 PHP 应用",
+   "review": "phpVMS 是一个运行在 Laravel 框架上的 PHP 应用，用于运营和模拟虚拟航空公司：管理员创建航班时刻表，用户可注册、查看时刻表并提交飞行报告。支持 MySQL/MariaDB/PostgreSQL 数据库，提供 Docker 生产部署与 Laravel Sail 开发环境，并通过 Addon Kit 支持插件扩展。适用于虚拟航空社区的组织者。",
+   "highlights": [
+    "支持用户注册、查看航班时刻表、提交飞行报告的完整流程",
+    "提供基于 Docker Compose 的生产部署方案，内置 FrankenPHP/Octane 运行模式及调度器、队列 worker",
+    "通过 Addon Kit 模板仓库支持插件开发，含测试与打包构建命令"
+   ],
+   "use_cases": [
+    "搭建虚拟航空公司网站，管理成员注册与航班计划",
+    "收集和处理飞行员的飞行报告",
+    "基于 Addon Kit 二次开发定制功能插件"
+   ]
+  },
+  "sha": "22d406d7725b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e95363491023": {
+  "identity": {
+   "one_liner": "基于 Tauri 的跨平台桌面 AI 角色引擎，集成 Live2D/VRM 形象与 LLM 多模态对话。",
+   "review": "Kokoro Engine 是一个在桌面端运行虚拟 AI 角色的开源引擎，提供 Live2D 与 VRM 渲染、TTS/STT 语音链路、基于 SQLite 的长期记忆与混合检索。支持接入 Ollama、llama.cpp 及 OpenAI、Anthropic 兼容协议接口，并通过 MOD 与 MCP Server 扩展。采用 React 19、TypeScript、Rust 与 Tauri v2，MIT 协议发布，另有需内容审核的 Steam 渠道版本。",
+   "highlights": [
+    "支持 Live2D 与 VRM 模型渲染、视线追踪、动作触发、桌面浮窗及模型热切换，兼容 VRM 0.x/1.0（单文件上限 256 MiB，需 WebGL 2）",
+    "集成多种 TTS（GPT-SoVITS、VITS、OpenAI、Azure 等）与 STT（Whisper 系、SenseVoice），支持 VAD 自动停录、唤醒词与 VRM 口型同步",
+    "内置 QQ、Telegram、Discord、LINE、Webhook 五种 Bot 服务，支持 SillyTavern 角色卡导入与 QuickJS 沙箱 MOD 框架"
+   ],
+   "use_cases": [
+    "在 Windows/Linux/macOS 桌面运行有形象和语音的 AI 角色，实现文本、语音、图片多模态对话",
+    "导入 SillyTavern 角色卡，为不同角色维持各自的对话与长期记忆",
+    "通过 QQ、Telegram 等平台 Bot 将角色接入远程聊天场景"
+   ]
+  },
+  "sha": "e95363491023",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6588f89ac264": {
+  "identity": {
+   "one_liner": "面向 Claude Code 与 Codex 的跨会话记忆 MCP 服务器，每条记忆附带来源文本（Source Receipt）",
+   "review": "Cairn.ink Memory 是一个 MCP 服务器，为 Claude Code 和 Codex 提供共享的跨会话记忆存储。它将记忆分为对话、记忆、卡片三层，每条记忆保存其来源文本（Source Receipt）供追溯，支持检索、更正（correct_memory）和停用（forget_memory）。提供 Local（本地 SQLite，无需账号）和 Cloud（cairn.ink 托管，自动保存与召回）两种模式，两者不可同时运行且数据不互通。项目处于 developer preview 阶段；关键词搜索与记忆管理不需模型密钥，recall_memory 和嵌入功能需要用户自己的 OpenAI key，云端模式会将脱敏后的提示文本发送至 cairn.ink。",
+   "highlights": [
+    "通过 npx @cairn-ink/memory setup 安装，要求 Node 22.16+ 且 PATH 中已有 Claude Code 或 Codex；支持 --local / --cloud 选择存储位置",
+    "提供 remember_memory、find_memory_candidates、read_memory_context、recall_memory、inspect_memory、correct_memory、forget_memory 等工具；关键词搜索、检查、更正、停用均无需模型密钥",
+    "Local 模式数据存于明文 SQLite（默认 ~/.cairn-memory/data/memory.sqlite），Linux/WSL 下自动保存对话文本（macOS 仅 Claude Code），上限 200 MB，可用 config --local-capture off 关闭；提供 pause/resume、raw list、raw delete 及撤回嵌入同意等管理命令"
+   ],
+   "use_cases": [
+    "在多次 Claude Code / Codex 会话间保留偏好与项目决策，后续会话可检索或引用",
+    "需要追溯记忆出处时查看 Source Receipt，或对过时记忆执行更正、停用",
+    "多台设备间共享同一份记忆（Cloud 模式，需 cairn.ink 账号）"
+   ]
+  },
+  "sha": "6588f89ac264",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ab34b7118a7": {
+  "identity": {
+   "one_liner": "基于 Bun、React、SQLite 与 Pi 构建的本地多智能体工作区",
+   "review": "Jelly 是一个在本地硬件上运行的多智能体系统，面向希望在单台 VM 上运营整个业务的用户。它提供 Web UI、多个代理的项目分组、本地 Chrome 浏览器控制（可经 VNC 接管）、sudo 安全请求机制，以及 shell 工具、子代理和 MCP 连接等能力。运行需 Bun 1.3.9+ 与 Node.js 24+，且必须配置 ChatGPT/Claude 订阅或 OpenAI API 密钥，无无密钥演示模式；浏览器集成仅支持已连接的 Chrome。",
+   "highlights": [
+    "支持创建任意数量代理并按项目目录分组，可通过本机或 Tailscale 从手机/笔记本访问 Web UI",
+    "代理可使用本地已登录的 Chrome（任务标签页），用户可随时通过 VNC 接管浏览器；sudo 权限需经用户安全请求",
+    "提供 shell 工具、子代理（实时进度卡片）、MCP 连接、Codex 风格 apply_patch 多文件补丁及 Firecrawl 网页搜索/读取工具"
+   ],
+   "use_cases": [
+    "在自有 Mac、Linux 主机或 VM 上运行多个持久 AI 代理处理日常业务任务",
+    "需要代理操作浏览器（使用已登录账号的网站）并在需要时人工接管的场景",
+    "通过 Tailscale 从手机或笔记本远程监控和管理本地代理工作区"
+   ]
+  },
+  "sha": "7ab34b7118a7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6277dfe7fecc": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的 PHP Web 开发环境，提供多版本 PHP-FPM/Apache 容器编排",
+   "review": "该项目用 Docker Compose 编排 PHP Web 开发环境，支持 PHP-FPM 7.4–8.6 与 Apache 2 + mod_php 多版本容器，配套 Nginx、MariaDB、Mailpit 和 Adminer。可通过 manage.py 脚本或手动配置生成 docker-compose.yml、Nginx 配置与 SSL 证书。PHP 7.1 与 5.6 容器已停止支持，EOL 版本依赖官方回溯补丁。",
+   "highlights": [
+    "提供 PHP-FPM 8.0–8.6 及 Apache 2 + PHP 8.1/8.4/7.4 多版本容器，可在 docker-compose.yml 中切换",
+    "manage.py 脚本支持多主机配置、自签名 SSL 证书生成、域名别名与 Nginx/PHP-FPM Unix Socket 模式",
+    "内置 Mailpit、Adminer、acme.sh 证书签发、Node.js 容器、mycli 与 MySQL Tuner 等 Makefile 管理命令"
+   ],
+   "use_cases": [
+    "在单机本地或服务器上搭建支持多域名、多 PHP 版本的 Web 开发环境",
+    "为多个站点配置 HTTP/HTTPS 虚拟主机及 Let's Encrypt（acme.sh）证书",
+    "运行 PHP CLI 脚本、数据库导入和 Cron 后台任务"
+   ]
+  },
+  "sha": "6277dfe7fecc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "586206a554b0": {
+  "identity": {
+   "one_liner": "本地优先的多平台消息收件箱，整合 Google Messages、WhatsApp、Signal 并支持 MCP 接入。",
+   "review": "OpenMessage 是一个本地运行的消息工作区，将 Android 手机的 Google Messages（SMS/RCS）、WhatsApp 和 Signal 会话同步到 macOS 原生应用、localhost Web UI 或 MCP 客户端。基于 mautrix/gmessages 协议库和 mcp-go 构建，使用 SQLite 存储数据。安装需 Go 1.22+，通过克隆仓库编译，并以 Google 账号 emoji 确认方式配对（不支持二维码）。所有 API 和 MCP 端点需携带 control token 访问。",
+   "highlights": [
+    "支持读取和发送 SMS/RCS 消息，以及 WhatsApp、Signal 的文本、媒体、表情回应、回复、转发和定时发送",
+    "通过 stdio、Streamable HTTP 或 SSE 暴露 MCP 接口，供 Claude Code 等 MCP 客户端使用",
+    "提供浏览器端排队发送机制（带幂等键）和 Google cookie 过期检测与引导修复流程"
+   ],
+   "use_cases": [
+    "在 macOS 或 Web 上集中收发 Android 手机的 SMS/RCS 及 WhatsApp、Signal 消息",
+    "将本地消息收件箱接入 Claude Code 等 MCP 客户端进行程序化操作",
+    "使用 demo 模式生成虚假会话用于截图和演示录制"
+   ]
+  },
+  "sha": "586206a554b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c9604e0762e": {
+  "identity": {
+   "one_liner": "自托管抖音直播弹幕互动记录站，抓取落库 MySQL 并以 Web 端实时展示与 ECharts 分析",
+   "review": "DouyinLiveHub 是面向个人学习研究与自托管场景的抖音直播公开互动记录站，基于 Python、Flask、Socket.IO、Protobuf 与 MySQL 8 构建，通过 Docker Compose 部署。它持续抓取多直播间的公开弹幕、礼物、点赞与场次数据写入本地 8 张 MySQL 表，并在 Web 端提供监控控制台、实时弹幕流与 ECharts 统计看板，适用于需要长期留存与回溯个人观看互动数据的用户。项目基于 saermart/DouyinLiveWebFetcher 二次开发，采用 AGPL-3.0 许可，README 明确声明仅供个人学习研究，禁止商业牟利与数据售卖。",
+   "highlights": [
+    "支持多房间 24 小时轮询与开播检测，可粘贴房间号、抖音号、直播链接或分享文案自动识别房间",
+    "内置多 Cookie 池，提供 round_robin、least_loaded 与 failover 三种分配策略、定时测活与失效冷却",
+    "包含 DIY 盲盒拆解、trace_id 防重计账、ECharts 统计看板、用户历史头像与曾用名档案等功能，配备 35 个测试文件共 896 个 pytest 用例"
+   ],
+   "use_cases": [
+    "长期自托管记录个人关注的抖音直播间的弹幕与礼物互动数据",
+    "按场次、时段、用户维度回溯与可视化分析历史互动记录",
+    "基于 saermart/DouyinLiveWebFetcher 上游进行学习研究或二次开发的参考实现"
+   ]
+  },
+  "sha": "5c9604e0762e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33654bb7b49f": {
+  "identity": {
+   "one_liner": "面向 PR 的 LLM 评测与回归门禁系统，用基线对比自动拦截不合格合并。",
+   "review": "EvalGate 是一个在 Pull Request 级别自动运行 LLM 评测并做基线对比的合并门禁系统，由 Next.js 15 BFF、FastAPI、PostgreSQL 16 与 Redis/ARQ worker 组成，通过 GitHub Actions 在 FAIL 时阻止合并。评测含 JSON Schema 校验、引用事实核查和 1.0–5.0 评分流水线。本地支持零 API Key 的 mock-deterministic 离线运行，仓库附带 PRD、架构、安全等多份设计文档。",
+   "highlights": [
+    "提供三阶段评分流水线：Draft 2020-12 JSON Schema 校验、仓库文件引用核查、基于最近通过 main 基线的评分与策略门禁",
+    "支持 PR force-push 时事务化取消旧运行、按用例幂等重试（最多 4 次）及 60 秒心跳的僵尸任务回收",
+    "包含多项安全实现：加盐 SHA-256 API 密钥与固定时间比较、SSRF 连接固定与 DNS 重绑定防护、日志与持久化前的密钥脱敏、Redis 滑动窗口限流"
+   ],
+   "use_cases": [
+    "在 LLM 应用代码合入 main 前自动检测 JSON Schema 破坏、无依据引用、p95 延迟与成本回归",
+    "通过 Runs Explorer、并排 Diff 检查器、版本化 Golden 套件与策略页面管理评测运行与门禁策略",
+    "本地使用 mock-deterministic 提供者在无外部 API Key 条件下离线体验完整评测流程"
+   ]
+  },
+  "sha": "33654bb7b49f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d35c1ace52d2": {
+  "identity": {
+   "one_liner": "基于 SQLite FTS5 的独立轻量全文搜索 HTTP/SCGI 服务器",
+   "review": "tinyfts 是用 Tcl 编写的独立全文搜索服务器，通过 HTTP 或 SCGI 提供查询服务，底层依赖带 FTS5 的 SQLite。它自带 tools/import 工具，可从 JSONL 或 Wikit/Nikit 数据库导入数据建库。适合需要为离线文档快照（如 Tcler's Wiki）或已序列化数据添加自托管搜索界面的用户。注意反向代理场景需启用 --behind-reverse-proxy 以保证限流依赖的客户端 IP 识别正确。",
+   "highlights": [
+    "支持以 HTTP 或 SCGI 方式提供服务，数据存储于启用 FTS5 的 SQLite 数据库",
+    "默认提供类 Web 搜索引擎的查询语法（短语、AND/OR/NOT、-排除），可用 --query-syntax fts5 切换为完整 FTS5 语法",
+    "tools/import 支持导入 JSONL 数据和 Wikit/Nikit 数据库，支持 --local/--server 运行模式与限流"
+   ],
+   "use_cases": [
+    "为离线站点快照或本地文档提供自托管搜索界面",
+    "通过 HTTP/SCGI 接入已有 Web 应用作为搜索后端",
+    "在反代后部署并依赖客户端 IP 的速率限制搜索服务"
+   ]
+  },
+  "sha": "d35c1ace52d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0435942abcd3": {
+  "identity": {
+   "one_liner": "面向中东市场的阿拉伯语RTL一对一在线辅导平台，Next.js+Laravel+WebRTC架构",
+   "review": "Taj Platform 是一个连接学生与经过KYC审核教师的在线一对一辅导平台，前端为Next.js 15.3应用，后端为Laravel 12 REST API，虚拟课堂基于Agora RTC/RTM与Netless白板浏览器直连云端实现，支付采用Moyasar托管结账并配合HMAC签名webhook，钱包账本以整数哈拉拉记账并在原子事务中使用悲观行锁。系统含Filament v3管理面板、Redis队列预开通教室、OpenAI课后摘要生成。运行依赖MySQL 8.0、Redis 7与Docker多阶段镜像。",
+   "highlights": [
+    "虚拟课堂通过Agora RTC/RTM与Netless白板实现浏览器直连云端媒体流，后端不经手重媒体流量",
+    "钱包账本以整数哈拉拉记账，交易在数据库事务内使用lockForUpdate()悲观行锁，佣金比例可通过config配置（默认80/20分成）",
+    "包含Filament v3管理面板用于教师KYC审核、争议处理与银行打款对账，KYC文件存储在后端隔离私有磁盘并通过HMAC签名临时URL访问"
+   ],
+   "use_cases": [
+    "中东地区学生、家长与教师之间的线上一对一课时预订与实时授课",
+    "需要托管支付、钱包充值、退款与教师打款结算的辅导交易场景",
+    "需要管理面板进行教师资质审核与争议处理的教育平台运营"
+   ]
+  },
+  "sha": "0435942abcd3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "540c73f93348": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管网站托管控制面板，每站点独立 systemd 沙箱隔离运行",
+   "review": "ACpalius 是用 Rust 编写的自托管托管控制面板，面向在 Ubuntu 24.04 服务器上管理 PHP 站点的管理员，一条命令安装。每个站点运行在独立 Linux 用户和 systemd 沙箱中，Web 面板以非特权用户运行并通过 Unix socket 与 root 守护进程通信。不含邮件、DNS 服务器和容器，要求空白服务器和 root 权限，首装需 5-15 分钟。",
+   "highlights": [
+    "每个站点拥有独立 Linux 用户、PHP-FPM 服务和 systemd 沙箱，带 cgroup v2 资源限制与 syscall 过滤",
+    "支持 PHP 7.0-8.5 多版本、WordPress/Laravel/Symfony/静态站点/反向代理等站点类型，Web 服务器为 OpenResty",
+    "备份支持本地、Amazon S3 和 Cloudflare R2，含 restic 增量去重；SSL 集成 Let's Encrypt 与 Cloudflare Origin CA"
+   ],
+   "use_cases": [
+    "在 Ubuntu 24.04 空白服务器上托管多个相互隔离的 PHP 网站（含 WordPress）",
+    "通过面板管理数据库（MariaDB/PostgreSQL）、Redis、FTP/SFTP 访问和定时任务",
+    "为计费系统提供 REST API、单点登录和站点挂起/恢复功能"
+   ]
+  },
+  "sha": "540c73f93348",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

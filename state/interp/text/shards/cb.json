@@ -3496,5 +3496,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b86b4e52425e": {
+  "identity": {
+   "one_liner": "自托管轻量应用监控工具，单 Go 二进制轮询指标端点并存入 SQLite。",
+   "review": "StatLite 用单个 Go 二进制轮询 Spring Boot Actuator 等指标端点，将数据存于本地 SQLite 并提供内置历史图表与告警，面向运行于 VPS 和小型服务器上的应用。README 给出空闲内存约 15 MiB、五个应用 90 天保留期约占用 1.2 GiB 磁盘的数据；默认仪表盘仅绑定 localhost，远程访问需经 SSH 隧道。许可证为 MIT。",
+   "highlights": [
+    "单个 Go 二进制，轮询指标端点、本地 SQLite 存储、内置历史图表，不需要部署 Prometheus/Grafana",
+    "支持 Spring Boot（Actuator/Micrometer）、Quarkus、Micronaut、Express、Fastify、Django、FastAPI、Flask、Caddy、Traefik 等目标，以及应用自暴露的 StatLite Metrics v1 JSON 端点",
+    "提供基于定时 API 检查的告警（采集失败、应用不健康、5xx 超阈值、内存/磁盘/CPU 高位），可接入 cron、systemd timer 和通知服务"
+   ],
+   "use_cases": [
+    "为 VPS 或小型服务器上的应用提供不依赖第三方 SaaS 的自托管监控，指标保留在本地",
+    "监控 Spring Boot Actuator 及多种 Node.js、Python、PHP、Rust 框架应用的流量、延迟、CPU、内存",
+    "通过 Caddy/Traefik 反向代理监控 HTTP 流量与延迟"
+   ]
+  },
+  "sha": "b86b4e52425e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d5ba723ac79": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 SQLite 驱动，不依赖 cgo",
+   "review": "该仓库是 SQLite 的纯 Go 实现，由 C 代码转译为 Go 生成，无需 cgo，包含 sqlite-vec 扩展与 vtab 虚表 API。主要开发在 GitLab 仓库 cznic/sqlite 进行，GitHub 为镜像。适合需要在无 C 工具链环境下使用 SQLite 的 Go 开发者；多数 Go 源文件由生成产生，手改会在下次 re-vendoring 时丢失。",
+   "highlights": [
+    "提供 vtab 包，支持用纯 Go 实现 SQLite 虚拟表模块，可将 SQL 表接入向量索引、CSV、远程 API 等数据源",
+    "内置 sqlite-vec 向量扩展，每个 GOOS/GOARCH 生成一份转译代码，通过 modernc.org/undup 去重打包",
+    "随仓库提供 CycloneDX 与 SPDX 格式的机器可读 SBOM，覆盖模块依赖图之外的转译 C 代码"
+   ],
+   "use_cases": [
+    "Go 项目需要嵌入式 SQLite 但构建环境无 C 编译器或禁止 cgo",
+    "需要以 SQL 接口访问任意数据源（CSV 文件、向量索引等）的虚拟表场景",
+    "需要生成 SBOM 以满足合规审计并覆盖转译代码的场景"
+   ]
+  },
+  "sha": "6d5ba723ac79",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "447ad10e2b28": {
+  "identity": {
+   "one_liner": "本地 Node.js MCP 服务器，将编码任务委托给 OpenCode 并隔离管理并发编辑",
+   "review": "Agent MCP Bridge 是一个本地 Node.js MCP 服务器，供 Codex、Claude Code 等 MCP 客户端将编码任务委托给 OpenCode 执行。它通过 Git worktree 隔离各并发编辑，用 SQLite 记录任务状态，按文件范围白名单检查变更，并以一次性凭据加 dry-run 补丁的方式让审阅者在合入前检查 diff。运行依赖 Node.js 22.13+、Git 和已登录 provider 的 OpenCode。",
+   "highlights": [
+    "通过 MCP 协议将 Codex、Claude Code 等客户端的编码任务委托给 OpenCode，每个写入者在独立的 Git worktree 中工作",
+    "提供文件范围契约检查、项目锁、队列重试、fallback 模型与 provider 暂停等任务控制机制",
+    "集成流程包含 dry-run 补丁生成、一次性凭据与过期预览拒绝，审阅者可在合入前检查 diff"
+   ],
+   "use_cases": [
+    "需要多个 AI worker 并发修改同一项目并保持编辑隔离的场景",
+    "要求在补丁合入目标分支前进行人工审阅的代码变更流程",
+    "长任务的批量委派，需队列状态跟踪、重试与模型回退控制"
+   ]
+  },
+  "sha": "447ad10e2b28",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07c31c42de58": {
+  "identity": {
+   "one_liner": "Raven 语言的 PostgreSQL 客户端，纯 Raven 实现并经 std/net 支持 v3 协议。",
+   "review": "raven-postgres 是用纯 Raven 编写的 PostgreSQL 客户端，通过 std/net 实现 v3 前后端协议，不依赖 libpq 或任何原生库，面向使用 Raven 语言访问 PostgreSQL 的开发者。支持简单与扩展协议查询、$n 占位符参数、命名预备语句（每连接缓存 512 条）及基于 SQL 的事务。当前仅支持 trust 与明文 password 认证，未实现 MD5、SCRAM-SHA-256 与 TLS，明文认证在不安全网络需外建加密隧道；结果以文本格式返回且全部行在内存中收集。",
+   "highlights": [
+    "纯 Raven 实现，通过 std/net 使用 PostgreSQL v3 协议，无需 libpq 或 C 编译器",
+    "支持扩展协议的 $n 占位符参数、Option 空值绑定与 NULL/空串区分，每连接缓存至多 512 条预备语句",
+    "错误结果保留 severity 与 SQLSTATE，语句出错后连接可继续复用；测试覆盖 PostgreSQL 16.9 与 17.5"
+   ],
+   "use_cases": [
+    "在 Raven 项目中通过 rv.toml 依赖接入并对 PostgreSQL 16/17 执行参数化 SQL 查询与写入",
+    "受控开发网络（pg_hba.conf 配置 trust 或 password）下的本地应用数据库访问",
+    "在 PgBouncer 事务池等不支持会话级预备语句缓存的环境中关闭语句缓存后使用"
+   ]
+  },
+  "sha": "07c31c42de58",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d04f038713a": {
+  "identity": {
+   "one_liner": "自托管的局域网资产与 IPAM 管理平台，基于 FastAPI 与 React 实现。",
+   "review": "AE NetScope 是自托管的 Web 应用，用于整理局域网设备、IP/MAC 地址、子网、VLAN、服务与硬件信息的清单数据，面向需要网络文档化的场景。技术栈为 React + FastAPI + PostgreSQL/Redis，提供 Argon2id 认证、基于会话的登录、admin/operator/viewer 三种角色，并内置 MCP 服务器用于清单查询与编辑。README 标明项目处于早期公开预览（v0.3.4-alpha），尚未达到生产就绪状态。",
+   "highlights": [
+    "提供设备、接口、IP/MAC、子网、VLAN 与服务的清单管理，包含重复保护、网关校验与子网利用率统计",
+    "支持内置 MCP 服务器（默认关闭，/mcp 路径）与可过期可撤销的令牌，且沿用账号现有权限",
+    "包含清单质量检查与评分、审计事件记录、被动诊断，以及英文/西班牙文双语界面"
+   ],
+   "use_cases": [
+    "家庭实验室（homelab）环境下整理设备、IP 与 VLAN 等局域网清单信息",
+    "需要集中记录子网分配、服务端口与网络技术文档的自托管场景",
+    "通过 MCP 工具在支持 MCP 的客户端中查询或编辑设备、IP、子网等清单数据"
+   ]
+  },
+  "sha": "6d04f038713a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd96136a1657": {
+  "identity": {
+   "one_liner": "面向 AI 代理的自托管 CRM，以 Go 单二进制加 SQLite 存储，通过 MCP 提供共享销售状态",
+   "review": "Agentic CRM 是为多个 AI 销售代理提供共享 deal 历史的 CRM，内置 17 个核心 MCP 工具、消息审批和送达回执。默认审批模式下由持有独立密钥的 owner 控制台逐条审批消息文本；CRM 本身不含模型和邮件连接器，代理通过自己的运行时发送。七步流程含重试键幂等控制，遇 outcome_unknown 会阻止重复发送。适合运行 GrokBot、Claude Code、Codex 等 MCP 客户端代理的团队。",
+   "highlights": [
+    "提供 17 个核心 MCP 工具，支持 GrokBot、Claude Code、Hermes Agent、Codex 及其他任意 MCP 客户端接入",
+    "以状态、证据和规则存于本地 SQLite，按角色（lead_gen、sdr、sales 等）分配权限，审批密钥不交给代理",
+    "读取默认 16 KiB 预算，写入使用稳定幂等键，本地 worker 在有待办时唤醒代理而非空闲轮询"
+   ],
+   "use_cases": [
+    "多个销售 AI 代理（线索挖掘、SDR、成单）需要读取同一份商机历史与会议承诺记录",
+    "需要对代理发出的每条客户消息文本做人工审批，或按渠道选择性审批的团队",
+    "需要自托管、LGPD/GDPR 请求、加密备份到个人云盘的销售数据管理"
+   ]
+  },
+  "sha": "dd96136a1657",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2014fc5738ed": {
+  "identity": {
+   "one_liner": "Knodo 是 Windows 本地优先的待办与笔记应用，任务和笔记共用一个本地 SQLite 数据库。",
+   "review": "Knodo 是一个面向 Windows 10/11 用户的待办与笔记桌面应用，基于 Electron 与 SQLite，数据存储为本地单个 .db 文件，无需注册账号、不联网同步。它提供多级分组任务、重复待办、日历排期、FTS5 中文全文检索的无限层级笔记、AI 报告与检索（未配置 API Key 时降级为本地模板与本地召回）、会议录音转写、工时计时等功能，采用 MIT 许可证，提供免安装包与安装包两种分发形式。",
+   "highlights": [
+    "任务与笔记双向关联，共用一套所见即所得编辑器，笔记支持无限层级目录、标签、FTS5 中文全文检索，存储仍为 Markdown 且导出为 .md 文件",
+    "本地 SQLite 存储，提供每日快照与每 15 天全量备份（保留最近两个自然月），备份为含附件与录音的 .zip 文件；不配置 API Key 时全部功能可用，AI 报告降级为本地模板、检索降级为本地分层召回",
+    "支持按每天/每周/每月/法定工作日的重复待办（内置 2026/2027 国务院放假安排）、带负载条的日历视图、桌面浮窗与吸边便签、按插件形式开关的工时计时（wall clock 口径、每 60 秒心跳落库）"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上集中管理待办任务、笔记与会议纪要，并通过日历负载条查看每日任务安排情况",
+    "录制会议（麦克风或系统声）后生成结构化纪要，将行动项批量写入任务列表",
+    "基于本地完成记录生成日报/周报/月报，或对自有笔记进行检索与问答"
+   ]
+  },
+  "sha": "2014fc5738ed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2102df5731d3": {
+  "identity": {
+   "one_liner": "自托管的多供应商工程支出采集器，按小时读取账单并在 Slack 告警",
+   "review": "highwater 通过连接器按小时（部分每6小时）读取 AWS、GCP、OpenAI、Anthropic、GitHub 等供应商的账单数据，存入 Postgres，经规则汇总到服务/API 密钥级，并触发峰值、预算、新支出方等检查，向 Slack 发送告警与每日摘要。适合需要集中监控工程类云与 AI 服务支出的团队。所有连接器为只读；告警默认 dry-run，需配置 alerts.live 才发布；Plaid/Ramp/Mercury 等卡账本连接器标注为实验性。",
+   "highlights": [
+    "支持 20 余种数据源：按小时读取 GitHub、OpenAI、Anthropic 等，每 6 小时读取 AWS、GCP、Azure 等，全部写入 Postgres 并保留原始供应商响应，规则变更可通过 rederive 命令重算而无需重读供应商",
+    "提供 9 类支出检查（峰值、周环比、预算、新支出方、卡限额等）及 Slack 告警与晨间摘要，阈值均可通过 checks 配置调整",
+    "内置 web 仪表盘（npm run highwater -- web），采用 OpenID Connect 登录，支持用户允许列表与管理员列表分离，无认证配置时仅监听 127.0.0.1"
+   ],
+   "use_cases": [
+    "集中监控多个云与 AI 供应商（AWS、OpenAI、Anthropic、Vercel 等）的小时级支出与异常增长",
+    "通过 Brex/Ramp/Mercury 等卡账本将卡片消费映射到具体服务，并识别支付了未被监控的供应商账户",
+    "跟踪团队成员的 Claude Code 用量（经 OpenTelemetry 上报，按人和模型分列，不计入支出总额）"
+   ]
+  },
+  "sha": "2102df5731d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6ae67596734": {
+  "identity": {
+   "one_liner": "面向 FastAPI+PostgreSQL 后端的静态 AST 与 asyncio 实测并发审计技能包",
+   "review": "该仓库提供一组 Agent Skills 与独立 CLI 脚本，用于审计 FastAPI + SQLAlchemy 2.0 (async) + Alembic + PostgreSQL 后端：检测 async 函数中的阻塞调用、读改写竞态、迁移锁风险与 API 安全问题。脚本仅依赖 Python 3.11+ 标准库，可在 Claude Code、Cursor 等代理中调用，也可独立运行或接入 CI，输出 Markdown 与 JSON 报告。",
+   "highlights": [
+    "用 Python ast 检测 async def 内同步阻塞调用、缺少幂等性的 POST 端点与多 worker 不安全的全局状态，并用零依赖 asyncio 脚本对本地/预发端点发起 2/10/20 并发请求探测",
+    "审计 Alembic 迁移中的非并发建索引、未加 lock_timeout、破坏性 drop 操作与未回填的 NOT NULL 添加，支持 --migrations-since 跳过已上线的迁移",
+    "包含 149 项回归与诱饵检查，按严重程度区分 Blocking 与 Warning，支持 # prod-ready:allow 例外标注"
+   ],
+   "use_cases": [
+    "FastAPI 后端上线前的静态与运行时并发审计",
+    "审查 Alembic 迁移对 PostgreSQL 的锁表与停机风险",
+    "接入 CI 对后端代码做安全与生产就绪扫描"
+   ]
+  },
+  "sha": "a6ae67596734",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3468,5 +3468,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e431842b79ed": {
+  "identity": {
+   "one_liner": "将 Postgres 编译为 WASM 的嵌入式 TypeScript 客户端库",
+   "review": "PGlite 是 Electric 出品的 WASM 版 Postgres，打包为 TypeScript 客户端库，可在浏览器、Node.js、Bun 和 Deno 中运行，压缩后约 3MB。它基于 Postgres 单用户模式实现 WASM 环境下的输入输出通路，支持 pgvector、PostGIS 等扩展，可持久化到文件系统或 indexedDB，也可通过 pgDump 导出标准 SQL 迁移到云端 Postgres。项目当前处于 Alpha 阶段，仅支持单用户单连接。",
+   "highlights": [
+    "在浏览器、Node.js、Bun、Deno 中运行 Postgres，无需其他依赖，gzip 后约 3MB",
+    "支持 pgvector、PostGIS 等 Postgres 扩展，支持内存或文件系统/indexedDB 持久化",
+    "自 v0.5.13 起可将连接对象直接传给 pg (node-postgres) 的 Client 和 Pool"
+   ],
+   "use_cases": [
+    "本地开发、测试与沙箱环境中运行 Postgres",
+    "浏览器内的本地优先应用（持久化到 indexedDB）",
+    "需单连接嵌入 Postgres 的 AI 代理或工具场景"
+   ]
+  },
+  "sha": "e431842b79ed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce2d028fb099": {
+  "identity": {
+   "one_liner": "自托管实验室基础设施台账与运维工作台，单容器 Docker 部署",
+   "review": "Rackpad 是面向家庭实验室、小机柜与网络机房的自托管基础设施管理应用，将机柜、设备、端口、线缆、VLAN/IPAM、存储、Wi-Fi、计算资源、发现扫描、监控与拓扑可视化整合在一个应用中。技术栈为 React+Vite 前端、Fastify API、SQLite 持久化，支持 Docker 单容器部署（Proxmox LXC 为实验性）。认证采用会话机制，含 admin/editor/viewer 三种角色，可选 OIDC 登录。",
+   "highlights": [
+    "提供基于 React Flow 的可视化拓扑图，支持线缆路由、健康状态叠加和机柜布局",
+    "支持按设备的 ICMP、TCP、HTTP/HTTPS、SNMP（v1/v2c/v3）健康检查，可通过邮件/Discord/Telegram 告警",
+    "提供 VLAN、子网、DHCP 作用域与保留地址的 IPAM 管理，以及 IPAM 子网发现扫描与导入核对"
+   ],
+   "use_cases": [
+    "为家庭实验室或小型机房登记机柜、设备、端口与线缆接线关系",
+    "运行子网扫描发现设备，经人工核对后导入清单",
+    "集成 Proxm VE、UniFi、Omada、OPNsense 等控制器 API 拉取实时清单并导出报告"
+   ]
+  },
+  "sha": "ce2d028fb099",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b1e20915a9a": {
+  "identity": {
+   "one_liner": "基于 Cython 重写协议核心的 asyncio MySQL/MariaDB 驱动",
+   "review": "asyncmy 是 Python 的 asyncio MySQL/MariaDB 驱动，API 与 aiomysql 兼容，协议核心用 Cython 实现。提供连接池、服务端预编译语句（二进制协议）、BinLogStream 复制协议支持、语句日志回调及动态凭据轮换（password_creator）。要求 Python ≥ 3.10，pip 安装，CI 覆盖 MySQL 与 MariaDB。README 附有与 Python 及 Go/Rust 驱动的基准测试数据及测试环境说明。",
+   "highlights": [
+    "协议核心以 Cython 实现，从接收缓冲区批量解析行数据，兼容 aiomysql 的 API、游标（DictCursor/SSCursor）与连接池语义",
+    "支持服务端预编译语句（二进制协议），可通过 conn.prepare() 或 stmt_cache_size 缓存透明启用，不可预编译的语句自动回退文本协议",
+    "通过 BinLogStream 支持 asyncio 上的 MySQL 复制协议；内置 echo=True 语句日志与 query_callback 查询回调"
+   ],
+   "use_cases": [
+    "从 aiomysql 迁移的 asyncio 数据库应用，可在少改代码的情况下替换驱动",
+    "需要连接池与重复查询预编译语句的 Web 服务或 ORM 场景",
+    "需要通过 asyncio 订阅 MySQL binlog 进行复制或变更捕获的程序"
+   ]
+  },
+  "sha": "9b1e20915a9a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5dd139b9c384": {
+  "identity": {
+   "one_liner": "自托管开源工单系统，含邮件路由、SLA、客户门户与报告",
+   "review": "CeDesk 是 Cevanos 开源的 MIT 许可工单/客服系统，提供共享收件箱、路由与 SLA、自动化规则、客户门户、报告与邮件营销等功能，支持从 Zendesk、Freshdesk、Intercom 等或 CSV 导入历史工单。技术栈为 Python 3.12/FastAPI、PostgreSQL 17 与 Next.js 16，通过 Docker Compose 一键部署（含 ClamAV 与 Caddy）。自身不含 AI，AI 功能需连接 Cevanos 工作区。",
+   "highlights": [
+    "提供共享收件箱、SLA 策略、自动化规则、宏、客户门户与报告等工单系统功能",
+    "支持从 Zendesk、Freshdesk、Intercom、Help Scout、Gorgias、Zoho Desk、HubSpot 或 CSV 导入，含断点续传与重试",
+    "REST API、webhooks、SSO、双因素认证、审计日志与数据库行级安全；MIT 许可"
+   ],
+   "use_cases": [
+    "需要在自有服务器上自托管客服工单系统的团队",
+    "从 Zendesk、Freshdesk 等商业客服平台迁移工单数据",
+    "需要多语言帮助中心、客户门户与邮件营销活动一体化的支持运营场景"
+   ]
+  },
+  "sha": "5dd139b9c384",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e23ad233531": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 LLM 长期记忆库，支持事实抽取、语义检索与图遍历",
+   "review": "Core LLM Wiki 是一组跨平台 TypeScript 包，将对话日志和文档写入 SQLite，抽取为事实、任务与图边组成的结构化知识库，供 Expo、React、浏览器或 Node.js 应用使用。开发者需自带 generateText 推理函数和可选 embed 函数；数据存于带 llm_wiki_ 前缀的表中，依赖 Node.js 20+。",
+   "highlights": [
+    "事实抽取、语义搜索与记忆剪枝，数据存储于自带 llm_wiki_ 前缀表的 SQLite 数据库中",
+    "支持种子本体生成类型化图边，traverseGraph() 通过递归 SQL 查询遍历图，支持 OKF v0.1–v0.3 导入导出",
+    "多实体记忆可共库存储并加权读取，文档事实受改写保护，未审事实可存为草稿，forget() 支持按 entryId 或 eventId 删除"
+   ],
+   "use_cases": [
+    "为 Expo/React Native 移动端或 Node.js 后端的 LLM 应用添加持久化长期记忆",
+    "离线优先场景：关键词搜索进程内运行，提供 embed() 后启用语义搜索且断网时回退",
+    "需要溯源与合规删除的记忆系统：事实携带来源引用，支持 GDPR 式删除与导出同步"
+   ]
+  },
+  "sha": "0e23ad233531",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4ad23bfecb15": {
+  "identity": {
+   "one_liner": "基于 Sub2API 的非官方衍生版 AI API 网关，以 Docker 部署",
+   "review": "该项目是 Wei-Shaw/sub2api 的非官方分叉，定位为 AI API 网关，提供路由、配额策略与上游供应商集成。技术栈为 Go、Vue、PostgreSQL、Redis，通过 Docker 部署。新增能力包括分组级用户并发上限、API 密钥同平台回退分组、单机多窗口 Codex 指纹等；需从源码构建，上游官方镜像不含这些扩展。",
+   "highlights": [
+    "在每个分组中新增可选的按用户并发上限，用户与分组独立计数，保留原有用户级与账号级并发控制",
+    "API 密钥可选同平台回退分组，主分组无可用账号时启用回退，并按回退分组计费倍率与用量归属计费",
+    "提供单机多窗口 Codex 指纹，支持按账号稳定设备身份，支持通过 host updater 从 custom 分支更新源码"
+   ],
+   "use_cases": [
+    "需要从源码构建并自托管 AI API 网关的部署场景",
+    "需要对分组内单个用户设置并发上限、并对 API 密钥配置同平台回退分组的使用场景",
+    "需要在单机以多窗口方式管理 Codex 账号指纹的运维场景"
+   ]
+  },
+  "sha": "4ad23bfecb15",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af2860b22e1f": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 专用桌面 IDE，基于 PG 原生解析器与 SQL 文件扩展机制",
+   "review": "PlumeSQL 是一款仅支持 PostgreSQL 的桌面 IDE，提供语法补全与检查（使用 PostgreSQL 自带解析器及服务器端校验）、会话内临时表/未提交表可见、SQL 文件通过 @ 注释转为监控/图表等工具，并内置 MCP 服务器供 Claude Code 等 AI 工具读取数据库结构。支持 macOS (Apple Silicon)、Windows x64 与 Linux x86_64，从 Releases 下载安装，无需账号，处于 beta 阶段。",
+   "highlights": [
+    "基于 PostgreSQL 自身解析器做补全与检查，服务器在不执行语句的情况下校验名称与类型，包括 PL/pgSQL、JavaScript、Python 函数体",
+    "SQL 文件通过 @ 注释转为监控、图表、按钮等工具，仓库含 200 余个此类免费扩展（锁监控、EXPLAIN、PostGIS、pgvector、TimescaleDB 等）",
+    "内置 MCP 服务器供 AI 工具读取已解析的数据库结构，MCP 服务器默认关闭，仅本机监听并需 token 访问"
+   ],
+   "use_cases": [
+    "需要编辑器内实时语法检查（含 PL/pgSQL 等函数体）的 PostgreSQL 日常开发",
+    "让 Claude Code、Cursor 等 AI 工具通过 MCP 访问本机数据库结构进行问答或生成查询",
+    "编写带 @ 注释的 SQL 文件，作为锁监控、图表等可刷新工具并纳入 git 管理"
+   ]
+  },
+  "sha": "af2860b22e1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60d4c2eb030a": {
+  "identity": {
+   "one_liner": "查尔默斯IT分部学生身份与OAuth2 SSO服务",
+   "review": "Gamma 是查尔默斯大学 IT 学生分部的学生目录与身份服务，提供账户、群组、OAuth 客户端与授权同意管理。它以单个 Spring Boot 进程运行为模块化单体，五个业务模块共享 PostgreSQL 和 Redis，并有模块依赖与数据库表归属的构建检查。部署需要 JDK 25、Docker 与 pnpm，可通过环境变量配置。",
+   "highlights": [
+    "单进程模块化单体：identity、directory、oauth-clients、consent、data-deletion 五个模块共享 PostgreSQL 与 Redis，构建时检查模块依赖、表访问与跨模块外键",
+    "提供 OAuth2/OIDC 授权支持，服务 API 使用预共享密钥（Authorization: pre-shared）认证，INFO 密钥仅能读取其配置的群组类型",
+    "集成测试使用一次性 PostgreSQL/Redis 容器，通过 pg_stat_statements 统计 SQL 语句数量并以此作为构建门槛"
+   ],
+   "use_cases": [
+    "为学生分部或类似组织提供统一登录（SSO）与账户目录管理",
+    "为外部客户端应用签发和管理 OAuth 授权、API 密钥与授权同意",
+    "管理群组、职位、会员关系与校友年册链接"
+   ]
+  },
+  "sha": "60d4c2eb030a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bf00d0381b9": {
+  "identity": {
+   "one_liner": "开源企业内部请求运营门户，流程以数据驱动（H-P-D-I 自描述核心）。",
+   "review": "Corelens 是面向企业的开源内部请求运营门户，将故障报修、软件申请、证明开具、采购建议等事项集中提交并按流程流转。流程状态、步骤、角色与约束均存于数据库而非硬编码，按工作日历计算时限并自动升级；每次状态变更写入只增事件日志，可重建实际流程并定位瓶颈。底层为仅含 API 的 /core/v1 核心，供其他应用复用。由 TDMU_FaultLine 团队为 2026 年越南学生信息学奥林匹克开源软件赛开发。",
+   "highlights": [
+    "流程定义以数据形式存储，修改流程只需改数据不需改代码",
+    "内置流程挖掘：基于追加式事件日志重建实际运行流程并识别瓶颈",
+    "提供 /core/v1 核心 API 平台，其他应用可通过服务账户调用"
+   ],
+   "use_cases": [
+    "企业内部故障报修、软件申请、证明开具、采购建议的统一提交与流转",
+    "需要对内部流程进行建模、审计与瓶颈分析的运维管理场景",
+    "需要在现有系统上通过 /core/v1 API 集成流程引擎的开发场景"
+   ]
+  },
+  "sha": "1bf00d0381b9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "842ca2a5d179": {
+  "identity": {
+   "one_liner": "在 SQLite/MariaDB/MySQL/PostgreSQL 间任意方向迁移 Home Assistant recorder 数据库的脚本",
+   "review": "这是一个用 Python 编写的迁移脚本，用于在 SQLite、MariaDB、MySQL、PostgreSQL 四种引擎之间迁移 Home Assistant 的 recorder 数据库，保留状态、事件和长期统计等完整历史。目标 schema 在运行时由本机已安装的 HA recorder 模型生成，并通过 schema_version 比对与逐表行数校验控制写入。运行前提是迁移期间完全停止 Home Assistant，且必须用 HA 自带的 Python 解释器执行；失败时目标库需删除后重跑，不支持断点续传。",
+   "highlights": [
+    "支持四种引擎间任意方向迁移，运行时从已安装的 HA recorder 模型生成目标 schema，并以 schema_version 一致作为写入前提",
+    "提供 --dry-run 预检模式，执行列级差异比对与目标检查且不写入任何数据；迁移后逐表比对行数，不一致时以非零码退出",
+    "PostgreSQL 目标经 COPY 加载，MariaDB/MySQL/SQLite 使用批量多行插入，索引与外键在加载后重建；迁移全程要求 Home Assistant 停止"
+   ],
+   "use_cases": [
+    "在 SQLite 默认存储与 MariaDB/MySQL/PostgreSQL 服务器之间切换 Home Assistant recorder 后端",
+    "更换数据库服务器或文件（如 HAOS 上迁移至外置 PostgreSQL 集群），保留完整历史记录",
+    "配合 --dry-run 在容器、HAOS、Supervised 或 Kubernetes 环境中对源库做迁移前检查"
+   ]
+  },
+  "sha": "842ca2a5d179",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "423b9445b741": {
+  "identity": {
+   "one_liner": "DSH 数据库插件：统一连接 SQLite/MySQL/PostgreSQL，支持只读查询与脱敏导出",
+   "review": "dsh-sql 是 DeepSeek Harness（DSH >=0.2.2-rc.3）的数据库插件，供 AI 助手连接 SQLite、MySQL 与 PostgreSQL。它按 schema/pattern 列出表结构，sql_query 强制只读事务并支持行数上限与参数化查询；敏感列可热生效打码，结果导出 CSV/Markdown/JSON。写操作经 sql_exec 走审批卡核对，MIT 协议，经 dsh plugin 命令安装。",
+   "highlights": [
+    "统一管理 SQLite/MySQL/PostgreSQL 连接，支持 url 连接串、TLS/SSL 配置及环境变量存密码",
+    "sql_query 引擎级只读：SQLite PRAGMA query_only、MySQL/PG 只读事务，支持行数上限与 Markdown/CSV/JSON 输出",
+    "支持 readOnly 锁死写入、redactColumns 敏感列自动脱敏，sql_exec 写操作经审批卡核对 SQL 与参数后执行"
+   ],
+   "use_cases": [
+    "让 AI 助手探查陌生库的表结构与表间关系，再编写业务查询",
+    "只读模式下做数据分析，将统计结果导出为 CSV 或 Markdown 表格",
+    "生产库场景下先脱敏敏感列，写操作逐条审批后执行并复查"
+   ]
+  },
+  "sha": "423b9445b741",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90956acdc014": {
+  "identity": {
+   "one_liner": "莫霍反射PmP震相数据库站点，含两阶段拾取流程与深度神经网络",
+   "review": "PmPWorld 是关于莫霍反射波（PmP 震相）的资料与数据库站点，收录 PmP 识别方法、代码、示例数据及加州各区域数据库。其机制包括：两阶段半自动拾取流程（先自动挑高质量震相并人工核对三分量波形，再扩展同路径震波），以及基于 10,192 个人工标注构建的深度神经网络 PmPNet。面向地震学研究与莫霍结构分析使用者，内容以加州数据为主。",
+   "highlights": [
+    "两阶段半自动 PmP 拾取流程，包含自动挑选与三分量波形目视核查",
+    "PmPNet 深度神经网络算法，用于从大规模地震数据库自动识别 PmP 波",
+    "南加州 PmP 数据库包含来自 2000–2018 年 SCEDC 宽频垂直分量数据的 10,192 条 PmP 波记录"
+   ],
+   "use_cases": [
+    "研究加州地区莫霍面几何形态",
+    "研究火山 field 深部结构与深部发震构造",
+    "需要 PmP 相位拾取代码与示例数据的研究工作"
+   ]
+  },
+  "sha": "90956acdc014",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9245ebae8a2": {
+  "identity": {
+   "one_liner": "在自有硬件上运行的 agentic PaaS，可将自有机器部署为云环境",
+   "review": "Pyo 是一个自托管的开源 PaaS，可在任意 Linux 机器（笔记本、VPS 或裸金属）上运行，用于部署 Git 仓库、容器镜像或模板，并提供数据库、AI 沙箱和多机集群能力。它通过脚本一键安装，附赠仪表盘与一次性登录。支持通过 MCP 服务器让 Claude、Cursor 等助手部署服务，沙箱基于 Firecracker microVM 或 gVisor 运行，集群可经 Tailscale 扩展。采用 Apache 2.0 许可证。",
+   "highlights": [
+    "支持从 Git 仓库、容器镜像或模板部署应用，可连接 GitHub 在每次 push 时自动部署",
+    "提供 Postgres、MySQL 和 Redis 兼容的 KV 数据库，含自动故障转移与备份",
+    "为 AI agent 和代码解释器提供基于 Firecracker microVM 或 gVisor 的隔离沙箱，并支持多机部署与无状态服务的健康转移"
+   ],
+   "use_cases": [
+    "在自有服务器或 VPS 上部署和运行 Web 服务及数据库",
+    "为 AI 编码代理提供带 SDK 的隔离沙箱执行环境",
+    "通过 MCP 服务器让 Claude、Cursor 等助手管理部署流程"
+   ]
+  },
+  "sha": "b9245ebae8a2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61eeb2b067ca": {
+  "identity": {
+   "one_liner": "SQLite 扩展，将 TEXT/BLOB 行合并成块并用 zstd 压缩存储",
+   "review": "smolqlite 是一个 SQLite 扩展，通过 smolqlite_column 对指定列启用自动压缩：将同组的行按序合并成块后用 zstd 压缩，读取方经生成列透明读取，写入需指向重命名的 body_inline 列。适用于少更新删除的追加型数据，如 Atuin 存储的 agent 会话记录。使用时需定期调用 smolqlite_service 执行打包，并 VACUUM 才能实际缩小磁盘占用。基于 C++26，用 buck2 与 LLVM 23 构建，MIT 许可。",
+   "highlights": [
+    "将同 group 列的行按 order 排序合并成块，用 zstd 压缩后存入私有 _smolqlite_* 表",
+    "通过生成列提供透明读取，写入指向重命名后的 body_inline 列",
+    "支持多层级 tiers 配置（idle_time_ms、chunk_size_bytes、level），默认在新行空闲一天后打包"
+   ],
+   "use_cases": [
+    "少更新/删除、以追加为主的 TEXT/BLOB 数据压缩存储",
+    "agent 会话记录等在用户机器上占用存储较大的转写文本场景",
+    "已有 SQLite 表中对指定列启用压缩而不改变读取接口"
+   ]
+  },
+  "sha": "61eeb2b067ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "016dc887a4f4": {
+  "identity": {
+   "one_liner": "用 Rust 实现的关系型数据库，讲 MS-TDS 协议与 T-SQL 语言",
+   "review": "casSQL 是用 Rust 编写的关系型数据库服务端，实现 MS-TDS 7.4/8.0 协议与 T-SQL 子集，使 SSMS、sqlcmd、ODBC/JDBC/.NET 驱动等 SQL Server 客户端可直接连接，无需专用驱动。自带 WAL、MVCC 存储、.bak 备份、RBAC、SQL Agent，并附带类 SSMS 的图形工具 cas Management Studio。README 标注处于 Alpha/Beta 阶段，存在进程崩溃后丢行的已知缺陷，不建议存放不可丢失的数据。",
+   "highlights": [
+    "实现 MS-TDS 7.4/8.0 协议与 T-SQL，SQL Server 客户端和驱动可直接连接；对外自报为 SQL Server 2022（16.0.1000.6，兼容级别 160）",
+    "使用自有存储引擎，包含 WAL 与 MVCC，支持 .bak 备份，v0.1.1 可部分 RESTORE 来自 Microsoft SQL Server 的 .bak 文件",
+    "项目包含四个可执行文件：服务器 cassql、管理 CLI cassql-cli、安装器 cassql-installer 与图形工具 casstudio，提供 Windows/macOS/Linux 安装包及 Docker 构建方式"
+   ],
+   "use_cases": [
+    "使用 SQL Server 客户端工具链（SSMS、DBeaver、sqlcmd）进行开发与测试的环境",
+    "开发、验证（homologação）、自动化任务和轻量负载场景（README 明确的适用范围）",
+    "需要通过安装包或 Docker 在 Windows/macOS/Linux 上本地运行 SQL Server 协议兼容服务的场景"
+   ]
+  },
+  "sha": "016dc887a4f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bb43b67fbae5": {
+  "identity": {
+   "one_liner": "跨云免费额度组合为单一应用栈的 CLI，条款合规以代码强制执行",
+   "review": "FreeWeave 是开源 CLI（Node 20+，npm 安装），将多个云厂商的免费层组合部署为一个应用栈：用户在 stack.yaml 中声明前端、后端、数据库等组件，工具自动选择厂商、创建资源并填充连接串与 CORS。内置合规规则（每厂商单账号、30 天内不得迁回等）在代码中强制执行，用户仍需自行遵守各厂商条款。支持 `up` 部署、`status` 读取用量、`relocate` 迁移组件，令牌存于系统密钥链。",
+   "highlights": [
+    "支持 13 个厂商、6 层组件（前端/后端/数据库/存储/队列/可观测性），凭单一 stack.yaml 配置部署并自动填充组件间连接串与 CORS",
+    "内部组件（ingress: internal）通过每链路签名密钥验证调用方，未签名请求返回 401，up 命令逐一验证链路，graph 命令显示拓扑",
+    "status/watch 读取 8 家厂商的真实用量并预测限额耗尽时间，可推送至 Grafana；令牌存于 OS 密钥链或 CI 环境变量"
+   ],
+   "use_cases": [
+    "用个人项目或副业应用组合多个厂商免费层，避免手工在多个控制台间配置",
+    "需要限制后端只接受已部署前端调用（内网签名验证）的场景",
+    "商业用途筛选（usage: commercial）排除非商业条款计划，并跟踪免费额度用量告警"
+   ]
+  },
+  "sha": "bb43b67fbae5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

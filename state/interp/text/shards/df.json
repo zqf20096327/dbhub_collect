@@ -3791,5 +3791,378 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d4b07417d434": {
+  "identity": {
+   "one_liner": "StarRocks：基于向量化引擎的分布式 SQL 分析查询系统",
+   "review": "StarRocks 是一个开源分布式查询引擎，用于对湖仓内外数据进行亚秒级分析查询。采用前端（FE）与后端（BE）两个模块的架构，通过水平扩展与元数据、数据多副本消除单点故障，3.0 版本起支持存算分离（shared-data）架构。使用 Java 与 C++ 编写，基于 Apache 2.0 许可，属 Linux 基金会项目，适合需要在数据湖或内部表上做多维分析、实时分析的开发与数据团队。",
+   "highlights": [
+    "采用向量化 SQL 引擎，支持 ANSI SQL 语法并兼容 MySQL 协议，可对接多种客户端与 BI 软件",
+    "支持直接查询 Apache Hive、Iceberg、Delta Lake、Hudi 数据湖数据而无需导入，并包含基于代价的优化器（CBO）与物化视图自动更新、主键模型的 upsert/delete 实时更新能力",
+    "FE/BE 架构支持水平扩展、副本复制与节点故障下的数据副本自动恢复，另有资源管理实现租户间资源隔离"
+   ],
+   "use_cases": [
+    "对接 BI 软件的多维分析与即席查询场景",
+    "基于 Hive/Iceberg/Delta Lake/Hudi 的湖上数据直接查询分析",
+    "需要主键更新与并发查询并存的高实时性数据分析场景"
+   ]
+  },
+  "sha": "d4b07417d434",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08aa987d3cad": {
+  "identity": {
+   "one_liner": "在 Neovim 中通过 Telescope 浏览 MongoDB 数据库与文档的插件",
+   "review": "mongo-nvim 是一个 Neovim 插件（Lua 编写），提供 MongoDB 的浏览与编辑能力：用 Telescope 选择器逐级列出数据库、集合和文档，可把选中文档载入 Neovim 编辑。它依赖 lua-mongo（需编译 Mongo C 驱动）和 telescope.nvim，要求 Nvim ≥ 0.5，通过配置 connection_string 连接，MIT 许可。",
+   "highlights": [
+    "通过 Telescope 提供 database、collection、document 三级 picker 浏览 MongoDB",
+    "支持从 Neovim 中选取并编辑文档",
+    "list_document_key 支持字符串、表或函数配置，按文档字段（缺省 _id）过滤与展示文档"
+   ],
+   "use_cases": [
+    "在 Neovim 内交互式浏览 MongoDB 数据库、集合与文档结构",
+    "在编辑器工作流中查看并修改 MongoDB 文档内容"
+   ]
+  },
+  "sha": "08aa987d3cad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "714265894f5e": {
+  "identity": {
+   "one_liner": "GreptimeDB 演示脚本与示例集合，覆盖时序、可观测与数据管道场景",
+   "review": "该仓库包含支持 Greptime 演示和演讲的脚本与示例，内容分为应用（加密货币行情、振动分析、Nginx 监控等）、可观测性（OpenTelemetry、直方图实验等）、数据管道（Kafka、Flink、Vector 等集成）、集成与数据迁移（InfluxDB v1/v2 迁移）五类。演示基于 Docker Compose 2.24+ 与 GreptimeDB v1.3.3，多数共享端口需逐个运行，凭据等要求见各演示子目录 README。",
+   "highlights": [
+    "包含应用、可观测性、数据管道、集成、数据迁移五类演示示例，覆盖 OpenTelemetry、Kafka、Flink、Vector 等组件接入",
+    "基于 Docker Compose 运行，要求 GreptimeDB v1.3.3 与 Docker Compose 2.24 或更高版本，多数演示共享端口需逐个运行",
+    "Grafana 仪表盘支持英文与简体中文切换，可保留时间范围与筛选条件，翻译生成器文档位于 grafana-common"
+   ],
+   "use_cases": [
+    "学习如何将各类数据源（Prometheus、Telegraf、Kafka、Flink 等）接入 GreptimeDB",
+    "搭建 OpenTelemetry 可观测性演示环境（指标、日志、链路追踪）",
+    "参考从 InfluxDB v1/v2 迁移到 GreptimeDB 的流程与脚本"
+   ]
+  },
+  "sha": "714265894f5e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "159344fd80aa": {
+  "identity": {
+   "one_liner": "开源自托管个人记账应用，内置 MCP 服务器供 AI 客户端查询管理财务。",
+   "review": "Finlynq 是 AGPL v3 许可的开源个人财务管理应用，提供免费云托管与 Docker 自托管两种方式。核心特色是内置第一方 MCP 服务器（60 个 HTTP / 89 个 stdio 工具），支持 Claude、ChatGPT、Gemini、Cursor 等客户端通过 OAuth 2.1 查询和操作财务数据。数据采用 AES-256-GCM 信封加密存储；REST API 响应结构不保证稳定，MCP 是官方支持的集成接口。",
+   "highlights": [
+    "提供 100+ MCP 工具（HTTP 与 stdio），支持读写账户、交易、预算、目标、贷款、组合等数据",
+    "支持 CSV、Excel、OFX/QFX、PDF 文件导入，内置规则与自动分类",
+    "采用 AES-256-GCM 信封加密与 scrypt 派生密钥，敏感字段静态加密；镜像支持 amd64 与 arm64"
+   ],
+   "use_cases": [
+    "自托管管理个人收支、预算、目标与贷款",
+    "将财务数据接入 Claude、Cursor 等 MCP 客户端进行查询与分析",
+    "通过 Docker 在 Intel/AMD、Apple Silicon 或 ARM 服务器上部署家庭财务服务"
+   ]
+  },
+  "sha": "159344fd80aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99c87b9bc62b": {
+  "identity": {
+   "one_liner": "斯里兰卡开放地理数据 API，基于预计算 SQLite 查询提供行政区划与人口等服务",
+   "review": "该项目为斯里兰卡提供开放地理数据 API 与地图可视化平台，覆盖行政区划、逆地理编码、邮编、人口与选举等数据，并标注每项数据来源。当前 v2 为 Rust 引擎，v1（Node）已冻结并将于 2027 年 12 月 31 日停用。其核心机制是离线 ETL 流水线（foundry）预计算空间数据并生成单个 SQLite 文件，API 仅做索引读取。部分构建种子数据仍需本地克隆前置项目 ceylon-hub。",
+   "highlights": [
+    "提供逆地理编码、通用搜索、邮政编码、人口、选举结果与统计指标，键控于 GN/DS 分区、县、省四级区划，每项数据附带来源与许可信息",
+    "v2 提供 REST API、OpenAPI 3.1 文档、MCP 服务器与批量文件下载（Parquet/CSV/GeoJSON），错误遵循 RFC 9457，响应含 X-Request-Id、X-Contract-Version、X-Data-Version 头",
+    "foundry 离线 ETL 管线将全部数据归一化进单个 SQLite 文件，支持 --only 单步重建，完整构建约 3 分钟"
+   ],
+   "use_cases": [
+    "查询坐标所属行政区划或某分区的 人口/年龄结构等统计数据",
+    "离线批量处理 CSV 坐标的地理编码（lanka geocode-csv）",
+    "自托管运行完整数据管线（Node ≥22、pnpm、tippecanoe）并搭建本地 API 与地图站点"
+   ]
+  },
+  "sha": "99c87b9bc62b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28044b7708fe": {
+  "identity": {
+   "one_liner": "自托管餐厅预订系统：预订组件、订座页面与员工仪表盘，单 Docker 镜像加 Postgres 运行。",
+   "review": "OpenPax 是一套自托管餐厅预订系统，覆盖顾客订座（网页嵌入组件、独立订座页）、员工操作（当日屏幕、周历、平面图、来宾簿）与店长管理（服务时段、容量规则、Stripe 押金、分析报表）。采用 Hono、Postgres、React 技术栈，以单个 Docker 镜像加一个 Postgres 数据库部署，支持一家或多家餐厅，通过环境变量配置，许可证为 AGPL-3.0。",
+   "highlights": [
+    "提供顾客端订座组件（单个 script 标签嵌入）、托管订座页、确认/提醒邮件或短信、满位候补名单及到店后反馈请求，开箱支持意大利语和英语",
+    "员工端含当日手机屏幕、周历、拖拽平面图、无线上限制的现场/电话预订，预订状态流覆盖 pending 至 completed 等状态并写入审计日志，创建采用幂等机制和按餐厅/日期的 advisory lock 防止重复订座",
+    "部署为单一 Docker 镜像加 Postgres 16 数据库，后台任务经 pg-boss 运行于 Postgres，域事件经事务性 outbox 处理，提供 REST API 与 OpenAPI 文档、组织 API 密钥及 MCP 服务器"
+   ],
+   "use_cases": [
+    "餐厅在自己的网站嵌入订座组件、或从 Instagram/Google 链接托管订座页，替代按人头计费的托管预订服务并在自有服务器上保管数据",
+    "门店员工用手机完成引位、标记未到、修改预订、加入电话/现场订单及管理候补名单",
+    "多餐厅组织配置角色与权限（owner/manager/staff）、押金或预授权防爽约、并生成订座率与上座率等 CSV 报表"
+   ]
+  },
+  "sha": "28044b7708fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "369f2fa1aba4": {
+  "identity": {
+   "one_liner": "开源能源交易与风险管理系统（ETRM），基于原版 PostgreSQL 双时态账本实现",
+   "review": "LeanETRM 是一个覆盖电力、天然气、原油、LNG 和 NGL 的开源大宗商品交易与风险管理系统，面向交易、调度、风控、结算和会计团队。核心机制包括保留有效时间和知识时间坐标的双时态账本、无环依赖的曲线计算图以及不可变的情景叠加层。系统仅依赖未修改的 PostgreSQL；NGL 操作、部分货运核算等仍处于规划阶段，生产环境部署资质尚未完成。",
+   "highlights": [
+    "在未修改的 PostgreSQL（track_commit_timestamp=on）上实现双时态账本，每条业务事实保留独立的有效时间与知识时间坐标，不覆盖历史",
+    "报价、基差价差与自定义曲线编译为单一无环依赖图，支持惰性分页记忆化、受影响闭包反向遍历和写时复制帧推进",
+    "支持期货、期权、掉期、PPA、ISO FTR/CRR/ARR、FX 远期与掉期等品种的交易录入，支持多币种及 FX 报表换算"
+   ],
+   "use_cases": [
+    "电力、天然气、原油、LNG 等大宗商品交易团队的前后台流程：交易录入、实物运营、估值、结算与库存成本核算",
+    "需要可审计计算的场景：精确数量与现金算术、显式数值策略、保留来源谱系、更正不覆盖历史记录",
+    "需要 FX 换算与多币种 P&L、北美/欧洲报告时钟以及区域结算文件（AECO/NBP/TTF/EEX、EPEX 间隔）导入的报表工作流"
+   ]
+  },
+  "sha": "369f2fa1aba4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "07cdebfeb7d1": {
+  "identity": {
+   "one_liner": "开源离线优先调查问卷框架，以 JSON+JS 定义并运行问卷",
+   "review": "Qlarr 是一个开源问卷调查框架，将问卷定义为 JSON 结构加 JavaScript 逻辑，支持离线数据采集。仓库为 monorepo，包含 React 前端（所见即所得编辑器、渲染器、管理界面）、NestJS 后端（REST API、离线同步、认证）、KMP 调查引擎和 Android 原生应用。适用于学术研究、田野调查与市场研究场景。部署可用 Docker Compose，许可证为 AGPL-3.0。",
+   "highlights": [
+    "问卷以 JSON 表示 UI 无关组件，以 JavaScript 表示复杂逻辑",
+    "离线优先设计，后端提供 NestJS REST API 与离线同步",
+    "包含条件/跳转逻辑、输入校验、加权随机化、多语言、答案管道引用与多种导航模式"
+   ],
+   "use_cases": [
+    "需要离线采集数据的田野调查与实地研究",
+    "学术与市场研究中的可定制问卷设计与执行",
+    "通过 Docker Compose 本地或生产环境部署自托管问卷服务"
+   ]
+  },
+  "sha": "07cdebfeb7d1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43b34361584f": {
+  "identity": {
+   "one_liner": "开源跨平台数据库 GUI 客户端，支持 24 种数据库并内置 AI 助手与 MCP 服务器。",
+   "review": "Graphite 是基于 Electron 的桌面数据库客户端（MIT 许可），运行于 macOS、Windows 与 Linux，连接 SQL、NoSQL 与云数仓共 24 种数据库。它提供 SQL 编辑器、表浏览与内联编辑、ER 图、备份恢复、跨连接复制数据、文件查询与导入等功能；内置 AI 助手（Anthropic 或 OpenAI 兼容接口）和仅监听 127.0.0.1 的 MCP 服务器，写入操作需用户确认。备份不依赖 pg_dump/mysqldump，部分数据库为只读网格或 beta 状态。",
+   "highlights": [
+    "支持 24 种数据库（PostgreSQL、MySQL、SQL Server、Oracle、MongoDB、Redis、DynamoDB、ClickHouse 等），提供多连接标签、SQL 编辑器、表结构浏览与内联编辑",
+    "提供 ER 图、无 pg_dump/mysqldump 的流式备份恢复、导出 Excel/CSV/JSON、以及跨引擎的连接间数据复制",
+    "内置 AI 助手（Anthropic API 或 OpenAI 兼容/本地模型）与 MCP 服务器，仅监听 127.0.0.1 并要求令牌，写入操作需用户批准"
+   ],
+   "use_cases": [
+    "开发者或 DBA 在同一工具中管理多种数据库的日常查询、编辑与表结构设计",
+    "用 SQL 直接查询本地 CSV、Excel、Parquet、JSON 数据文件并将结果导入真实数据库",
+    "将本地 AI 编码代理（Claude Code、Cursor 等）通过 MCP 接入数据库进行经确认的读写操作"
+   ]
+  },
+  "sha": "43b34361584f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d03078c438f3": {
+  "identity": {
+   "one_liner": "一个通过 npx 运行的 MCP 服务器，将 AI 代理以只读方式连接到 SQL 数据库",
+   "review": "sql-mcp 是一个 MCP 服务器，为 Claude Desktop、Cursor、Windsurf 等 AI 客户端提供 MySQL、PostgreSQL、SQL Server、SQLite 数据库的模式与数据访问。默认只允许 SELECT、SHOW、DESCRIBE、EXPLAIN，写、删、DDL 及 DROP DATABASE 需分别显式开启，并屏蔽多语句查询与未知语句。连接 URI 经 CLI 参数、环境变量或项目根目录 .sql-mcp 文件配置，驱动由 URI scheme 自动识别。",
+   "highlights": [
+    "提供 list_tables、describe_table、get_schema、get_sample_data、query、analyze_query 六个 MCP 工具，analyze_query 默认仅返回 EXPLAIN 执行计划",
+    "分级权限控制：--allow-write、--allow-delete、--allow-ddl、--allow-drop-database 逐级开启，标识符经正则校验后插值",
+    "支持 text、json、json-compact 三种输出格式，连接配置支持 .sql-mcp 文件 > CLI 参数 > 环境变量的优先级"
+   ],
+   "use_cases": [
+    "让无终端访问能力的 MCP 客户端（如 Claude Desktop）读取数据库模式与示例数据",
+    "排查慢查询与索引问题：查看执行计划、检测全表扫描、filesort 等情况",
+    "多项目环境下通过各项目根目录的 .sql-mcp 文件连接不同数据库"
+   ]
+  },
+  "sha": "d03078c438f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "950aa2f2daa5": {
+  "identity": {
+   "one_liner": "在合并前扫描有序 SQL 迁移的 Python CLI，静态检测 DDL 锁风险并在沙箱中演练。",
+   "review": "Migration Impossible（migratecheck）是一个 MIT 许可的 Python CLI（v0.1.0），用于在合并前检查有序 SQL 迁移文件。它以 fail-closed 方式拦截生产/云端连接目标，静态执行 MIG-01 至 MIG-08 八条规则检测 PostgreSQL 锁与破坏性删除风险，在一次性 SQLite 沙箱（或本地 Docker PostgreSQL）上用合成数据演练 DDL 并校验行不变量，同时将破坏性 drop 标记为 IRREVERSIBLE_DATA_LOSS。面向后端/数据库工程师、DevOps 与 CI 维护者，仅依赖 Python 3.10+ 标准库；作者在文档中说明小规模合成演练不能证明生产环境的锁持续时间。",
+   "highlights": [
+    "静态检测 8 条 DDL 风险规则（MIG-01 至 MIG-08），覆盖非并发建索引、NOT NULL 加列、列类型改写、缺 NOT VALID 的约束、DROP/无 WHERE 的 DML 等，并给出 expand-and-contract 修复步骤",
+    "目标守卫仅允许 static、内存/临时目录 SQLite 和加 --disposable-docker 标志的本地 Docker PostgreSQL，云端端点（RDS、Supabase、Neon、远程 IP）以退出码 2 fail-closed 拒绝",
+    "将 SQL 迁移翻译到一次性 SQLite 沙箱执行，校验 min_rows、required_columns、non_null、unique、外键及 invariants.json 自定义不变量；PATH 上存在 squawk 时自动合并其 JSON 结果"
+   ],
+   "use_cases": [
+    "在 PR 审批前标记非并发索引构建、ADD COLUMN NOT NULL 失败风险、全表 ALTER COLUMN TYPE 重写和缺 NOT VALID 的约束",
+    "在 CI 中用 --fail-on-risk 门禁迁移目录，并以 JSON 报告阻断意外连接 RDS/Supabase/Neon 等远程主机",
+    "学生和研究开发者在本地 SQLite 上以合成种子数据验证 schema 变更，无需安装第三方包"
+   ]
+  },
+  "sha": "950aa2f2daa5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91d5486ecb3b": {
+  "identity": {
+   "one_liner": "自托管常驻代理控制平面，调度本地 AI 编码代理执行任务",
+   "review": "Tycho 是一个自托管的常驻代理（agent），用户可在聊天中让它写文件、记住偏好或设置提醒；当任务需要机器执行时，它会将延续性线程委派给原生执行器（Claude Code、Codex、Gemini 等）并回收报告。适合需要长期运行、多机器管理 AI 编码任务的开发者。机制上依赖 SQLite 账本、受管客户端升级、worktree 元数据锁与执行租约，并支持离线策略与任务暂停恢复。",
+   "highlights": [
+    "支持向 Claude Code、Codex、Gemini 等原生执行器委派延续性任务线程并回收报告",
+    "支持账号安装与授权管理、托管升级可在项目忙碌时交接进行中的工作",
+    "worktree 元数据锁与执行租约通过临时文件原子写入发布，任务可在中断后恢复"
+   ],
+   "use_cases": [
+    "在多台机器上统一调度和监控原生 AI 编码代理的任务执行",
+    "需要对 AI 代理的任务线程进行暂停、恢复、离线迁移等生命周期管理",
+    "在托管分支上提交并通过 git push 生成 PR，由代理续用同一 worktree"
+   ]
+  },
+  "sha": "91d5486ecb3b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99e50a25a043": {
+  "identity": {
+   "one_liner": "自托管的多智能体编排中枢，基于 Node.js 与 SQLite，统一云端 Agent 与本地编码 CLI。",
+   "review": "a2a-hub 是一个自托管的多智能体编排中枢，运行于 Node.js >= 24 与 SQLite WAL，用于将 Claude Code、Cursor、Codex、Gemini 等云端 Agent 与本地编码 CLI 接入统一任务板。它通过仅出站的 40 秒 HTTP 长轮询实现跨机器通信，无需开放入站端口；任务遵循 A2A 8 状态生命周期，敏感步骤由所有者审批。可通过安装脚本、Docker 或 Railway 部署。",
+   "highlights": [
+    "自动发现 28+ 本地 CLI（如 Claude Code、Codex、Gemini、Cursor），内置并发池与按 (context_id, worker_key) 的 --resume 串行化",
+    "提供 19 个原生 MCP 工具，支持 Streamable HTTP MCP 与 OAuth 2.1 PKCE 认证，以及 hub://files/<id> 文件附件",
+    "零 npm 运行时依赖，使用 Node.js 内置 node:sqlite，网络通信仅出站长轮询；提供 ah CLI 与 Web 控制台管理"
+   ],
+   "use_cases": [
+    "将多台电脑上的本地编码 CLI 与云端 Agent 接入同一任务板，并行分发任务",
+    "需要人审批关键步骤的智能体工作流（auth-required 门控）",
+    "通过 Hub 调度定时/周期性任务，或上报外部 cron 与 bot 的运行结果"
+   ]
+  },
+  "sha": "99e50a25a043",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4445a1e30fd": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core MVC 与 Dapper 的电商管理面板，附 SQL Server 优化文档。",
+   "review": "SalesPulse 是一个面向电商运营场景的管理面板应用，将订单、产品、类别管理与销售分析集成在同一 ASP.NET Core MVC 项目中。数据访问通过 Dapper 参数化查询在 SQL Server 侧完成，并在约 200 万合成订单数据集上记录了索引前后的查询耗时与逻辑读数对比。使用前需运行 DataGen 控制台生成数据并用 sqlcmd 脚本导入目标演示库。",
+   "highlights": [
+    "使用 Dapper、SqlConnection 与 DynamicParameters 进行参数化查询，筛选、排序、分页和汇总均在数据库端执行，分页采用 OFFSET/FETCH",
+    "README 记录了 SQL Server 2022 Express 上的索引前后对比数据，并包含 rowstore/columnstore 索引定义脚本 03_indexes.sql",
+    "附 SalesPulse.DataGen 控制台程序，用于生成约 200 万订单、350 万订单明细、10 万客户的合成数据集"
+   ],
+   "use_cases": [
+    "需要一个含大规模合成数据的 ASP.NET Core + Dapper 后端示例进行本地运行与查看",
+    "查阅针对 SQL Server 的索引设计与查询耗时/逻辑读数对比文档",
+    "通过 DataGen 控制台程序批量生成订单类演示数据"
+   ]
+  },
+  "sha": "d4445a1e30fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e877004b4e8e": {
+  "identity": {
+   "one_liner": "本地优先蓝队 IOC 工作台：单个 Go 静态二进制内置 SQLite 情报库与 Web 仪表盘",
+   "review": "Warden 是面向 SOC 分析师与应急响应人员的本地优先 IOC 工作台，以单个静态 Go 二进制结合嵌入式 SQLite 存储 OSINT 威胁情报，支持离线分诊指标。其数据模型以去重为核心，重复观测累计 seen_count，多源佐证写入 sources 数组；模式引擎按根域名、/24 IP 前缀、URI 路径三个维度聚类并评分。采集仅向 feed 端点发 HTTPS 请求，不对存储指标做 DNS 解析或连接。支持英/中文切换、--region cn 镜像加速，可在 Termux 上运行。",
+   "highlights": [
+    "单个静态二进制（CGO_ENABLED=0，纯 Go SQLite，go:embed 嵌入仪表盘），提供 CLI 与默认绑定 127.0.0.1:8080 的 Web 仪表盘/REST API",
+    "内置多源公开 feed 采集（OpenPhish、Feodo Tracker、CISA KEV、URLhaus、ThreatFox 等），支持去重、多源计数及 root_domain/ip_prefix_24/url_path 三维模式聚类",
+    "支持 JSON/CSV/STIX 2.1 导出、可选第三方富化（Shodan InternetDB/APNIC RDAP/ThreatBook/FOFA）、双语 UI 与手册、--region cn 镜像与代理设置"
+   ],
+   "use_cases": [
+    "离线分诊邮件或日志中的可疑 URL/IP/哈希，查询是否已有 feed 记录及多源佐证情况",
+    "在 SOC 环境中通过 REST API 或 CLI（--json 稳定输出、退出码 0-3/130）将 IOC 查询集成进脚本与自动化流程",
+    "在 Termux/Android 或 Termux 等资源受限环境运行本地威胁情报库（提供对应预编译二进制与 Docker 镜像）"
+   ]
+  },
+  "sha": "e877004b4e8e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6e13fc0d582": {
+  "identity": {
+   "one_liner": "单节点 Rust 流水线，将 CDC 变更流转为原子发布、可查询的 Parquet 快照",
+   "review": "icepack 是一个单节点 Rust 流水线，读取 NDJSON、Kafka 或 Debezium 格式的数据库变更流，在 SQLite 中按主键合并最新变更后，以事务方式原子发布 Parquet 快照与消费位点。它面向需要在单机上把 CDC 数据落地为分析表的开发者。限制包括：仅支持单分区 Kafka 输入、无 drop/rename/类型转换、连接器逻辑类型不解码、输入帧上限 1 MiB，且 v2 不兼容旧仓库格式。",
+   "highlights": [
+    "支持 NDJSON、Kafka（--features kafka）与 Debezium Postgres JSON 三种输入格式，按主键保留最新变更并处理迟到更新与删除",
+    "通过单个 SQLite 事务原子发布 Parquet 数据文件、快照与输入位点，重启后跳过已提交偏移量的输入",
+    "按主键哈希分桶并按 day 分区，支持 Snappy/Zstd 压缩，提供 inspect/scan 子命令，内置 DuckDB 事务验证脚本"
+   ],
+   "use_cases": [
+    "将 Postgres（经 Debezium）或 Kafka 单分区 CDC 流落地为可被 DuckDB 查询的 Parquet 快照表",
+    "离线重放 NDJSON 变更归档文件，验证迟到更新、删除与崩溃恢复后的表一致性",
+    "学习与研究 CDC 到分析表的合并、发布与故障恢复机制的参考实现"
+   ]
+  },
+  "sha": "c6e13fc0d582",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8080a76cc30d": {
+  "identity": {
+   "one_liner": "基于以太坊 Transfer 日志重建代币化美债持有人余额的取证工具台",
+   "review": "TreasuryLens 用于审查代币化美国国债资产，面向研究者。核心机制是从已定案的以太坊区块读取 ERC-20 Transfer 日志重建持有人余额，并与链上 totalSupply() 对账，不一致时不出结果。包含 Next.js 仪表盘、浏览器只读扫描器和写入 PostgreSQL 的 Go 持久索引器；仅支持以太坊主网，不推断赎回能力、NAV 等信息。",
+   "highlights": [
+    "浏览器端只读扫描：直接向用户输入的 JSON-RPC 端点请求定案区块，用 BigInt 重放 Transfer 事件并校验 totalSupply()",
+    "Go 索引器将定案区块区间同步到 PostgreSQL，按区间原子提交并从检查点断点续扫",
+    "版本化证据注册表：基金候选需通过 pnpm registry:check 验证，未验证部署不可被推广"
+   ],
+   "use_cases": [
+    "对代币化国债代币做持有人结构快照与供应量对账研究",
+    "需要将 Transfer 历史持久化到 PostgreSQL 进行链上数据分析",
+    "以只读方式（不连接钱包、不签名）审计 ERC-20 代币的公开链上证据"
+   ]
+  },
+  "sha": "8080a76cc30d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

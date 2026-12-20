@@ -3621,5 +3621,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0cd6bc446c7": {
+  "identity": {
+   "one_liner": "自托管的开源 AI 原生博客与无头 CMS，内置 AI 代理与 MCP 接口",
+   "review": "VanBlog 是一个以 Docker 容器运行的开源自托管博客系统，兼作无头 CMS。写作支持 Markdown/富文本、KaTeX、Mermaid；内置 VanBlog Agent 可通过对话检索文章、整理标签、审核评论，并通过 MCP 连接 Codex、Claude Code 等外部 AI 客户端（当前提供 50 个工具）。新版默认使用本地 SQLite，MongoDB 站点可沿用原库或按迁移指南切换。采用 GPL v3 许可证。",
+   "highlights": [
+    "内置 VanBlog Agent，可在草稿旁对话式管理标签、评论等，编辑/发布/审核默认需确认；支持 DeepSeek、OpenAI、Anthropic 或本地 Ollama 模型",
+    "提供 MCP 服务端（50 个工具，GET /api/mcp 可查询），可接入 Claude Code、Cursor、Codex 等外部客户端操作博客",
+    "公开文章渲染为静态 HTML，并可通过 /post/:id.md、/llms.txt、/feed.json 及 WebMCP 被兼容 AI 工具读取"
+   ],
+   "use_cases": [
+    "个人或团队自托管博客/内容站点，需要评论管理和多种主题、插件",
+    "已有前端的项目，将 VanBlog 用作无头 CMS，通过 /api/public/cms/export 拉取内容并经 webhook 触发构建",
+    "希望用 AI 工具（MCP 客户端或内置代理）辅助写作、整理标签与审核评论的内容创作者"
+   ]
+  },
+  "sha": "c0cd6bc446c7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "73716c32e642": {
+  "identity": {
+   "one_liner": "跨平台开源 PostgreSQL GUI 客户端，TypeScript 编写，基于 Electrobun 与 Bun",
+   "review": "Postbird 是一个开源的跨平台 PostgreSQL 图形界面客户端，使用 TypeScript 编写，基于 Electrobun 与 Bun 构建，支持 macOS、Linux 与 Windows。它提供表内容与结构浏览、SQL 查询，并内置 AI 助手（Cmd+K/Ctrl+K）。安装渠道包括 Mac App Store、Homebrew、Snap、deb/rpm/AppImage 等；本地开发需 Bun v1.2+，通过 bun start 运行。",
+   "highlights": [
+    "提供 PostgreSQL 表内容、表结构浏览与 SQL 查询界面",
+    "内置 AI 助手（Cmd+K/Ctrl+K），可自动发现本地 CLI 与服务器（claude、Ollama 等），默认仅按需共享 schema 元数据",
+    "提供 macOS、Windows、Linux（x86_64 与 ARM64）多渠道安装包，支持 bun test 与 bun run test:ui 测试"
+   ],
+   "use_cases": [
+    "在 macOS、Linux 或 Windows 桌面上连接并浏览 PostgreSQL 数据库的表内容与结构",
+    "在查询界面编写 SQL 并借助 AI 助手解释或生成查询",
+    "通过 clone 仓库后 bun install && bun start 参与本地开发与测试"
+   ]
+  },
+  "sha": "73716c32e642",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "271271c36ca6": {
+  "identity": {
+   "one_liner": "为SQLAlchemy/Alembic声明式扩展定义表、角色、触发器等原生不支持的对象",
+   "review": "该库通过SQLAlchemy事件系统和Alembic比较器，以声明式方式管理数据库中SQLAlchemy/Alembic原生不支持的对象，如模式、角色、授权、视图、函数、触发器、数据行等。对象注册到MetaData上，autogenerate时会对比声明状态与数据库实际状态并生成建/改/删语句，且默认删除未声明的对象。支持PostgreSQL、MySQL、SQLite、Snowflake等方言，但各对象类型的支持程度不同，需查表确认。",
+   "highlights": [
+    "通过 register_sqlalchemy_events 使 metadata.create_all 创建已声明的额外对象，各对象类型需显式选择加入",
+    "通过 register_alembic_events 使 alembic revision --autogenerate 对比声明与实际状态，生成创建/更新/删除语句",
+    "支持数据库、模式、角色、授权、视图、函数、存储过程、触发器、数据行、审计表等对象类型，覆盖Postgres/MySQL/SQLite/Snowflake等方言"
+   ],
+   "use_cases": [
+    "需要在SQLAlchemy模型中声明式管理视图、函数、触发器、角色和授权等对象的团队",
+    "使用Alembic autogenerate希望自动检测并同步这些额外对象增删改的迁移流程",
+    "测试环境中需要通过 metadata.create_all 一并创建各类数据库对象的场景"
+   ]
+  },
+  "sha": "271271c36ca6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b638449d738": {
+  "identity": {
+   "one_liner": "TypeScript 优先的无头 CMS，通过代码定义集合与适配器管理结构化内容",
+   "review": "Lucid CMS 是一个面向开发团队与内容编辑团队的 TypeScript 无头 CMS。开发者通过代码定义集合、字段和本地化配置，并借助运行时适配器部署到 Node.js 或 Cloudflare Workers；编辑者使用包含媒体管理、定时发布、审批流程和本地化的编辑界面。项目当前处于 alpha 阶段，API 可能存在破坏性变更；AI 功能需订阅且随 beta 发布。",
+   "highlights": [
+    "支持 Node.js 与 Cloudflare Workers 两种运行时，以及 PostgreSQL、LibSQL、SQLite 三种数据库适配器",
+    "提供代码定义集合、自定义字段、本地化、审批流程、定时发布与插件扩展机制",
+    "内置媒体存储、图像处理、邮件发送、KV、队列、搜索索引（Typesense）、SEO 等二十余个官方插件"
+   ],
+   "use_cases": [
+    "需要自选部署环境（自托管 VPS 或 Cloudflare 边缘）的结构化内容管理",
+    "需要多语言内容、发布审批与定时发布流程的编辑团队",
+    "搭配 Astro 构建网站并通过类型化客户端 API 读取文档与媒体"
+   ]
+  },
+  "sha": "8b638449d738",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d45cdd215309": {
+  "identity": {
+   "one_liner": "面向小型零售店的本地ERP/PDV库存销售管理系统",
+   "review": "QEstoqueLoja是一个面向小型零售店的桌面ERP与PDV系统，用于库存控制与销售管理，支持NF-e/NFC-e的开具、取消和退货。默认以SQLite单机离线运行，也可配置PostgreSQL实现多机网络共享数据。基于Qt6开发，提供Windows和Debian安装包，官方转换工具可将SQLite库迁移至PostgreSQL但文档提示可能存在错误。",
+   "highlights": [
+    "支持NF-e与NFC-e的开具、取消与退货（Simples Nacional），可通过邮件发送发票",
+    "默认以SQLite本地离线运行，可配置PostgreSQL实现多机网络数据共享",
+    "包含PDV销售点、条码支持、赊销、利润与营收报表、标签打印、预算单及通过发票导入商品等功能"
+   ],
+   "use_cases": [
+    "小型零售店铺的单机库存与销售管理",
+    "需要开具NF-e/NFC-e发票的Simples Nacional纳税人",
+    "多台电脑需要共享同一库存数据库的门店场景"
+   ]
+  },
+  "sha": "d45cdd215309",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30650038ee77": {
+  "identity": {
+   "one_liner": "一套以 .sql 文件形式在 VS Code SQL Notebook 扩展中逐格运行的 MySQL 讲义练习集",
+   "review": "该仓库包含 7 讲共 302 个 MySQL 查询练习，覆盖建表、增删改查、聚合、子查询、连接、视图、索引等主题，每讲附有逐条解释查询的 README。它面向在本地学习 MySQL 的用户，需自备 VS Code、MySQL Server 8.0+ 及 SQL Notebook 扩展，并在名为 maqbool 的数据库中按讲次顺序运行。文件为纯 SQL 格式，也可用其他客户端执行；结果不保存在文件中，作者声明内容为练习性质而非生产代码。",
+   "highlights": [
+    "提供 7 个讲次文件夹，共 302 个查询，每讲含 .sql 笔记本与逐条解释查询的 README.md（以 -- Q<n> 标签对应编号）",
+    "每个代码单元包含恰好一条查询，运行后结果表内联显示在单元下方；文件采用空行分隔单元、/*markdown ... */ 表示文本单元的纯 SQL 结构",
+    "主题覆盖 CREATE/INSERT/SELECT 等基础语句、WHERE 过滤、聚合与 GROUP BY、子查询、递归 CTE、多表连接、外键、EXPLAIN、索引、视图、事务及 CASE 报表"
+   ],
+   "use_cases": [
+    "配合 VS Code SQL Notebook 扩展，在本地 MySQL Server 8.0+ 上按顺序逐格运行练习，学习 SQL 基础到连接、视图、索引等主题",
+    "将 .sql 讲义文件用 MySQL Workbench 或 mysql 命令行等其他客户端直接执行",
+    "对照各讲 README 中的解释与作者标注的错误陷阱，修改单元内容并重跑以做实验"
+   ]
+  },
+  "sha": "30650038ee77",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64cd6348d8b4": {
+  "identity": {
+   "one_liner": "SQLite 工具、扩展、客户端、库与资源的策划清单",
+   "review": "该仓库是一份面向 SQLite 的资源索引，按类别收录官方引擎、可视化工具（DB Browser、SQLiteStudio）、GUI 与命令行客户端、多语言绑定库、ORM、备份/复制方案（Litestream、rqlite）及学习资料。适合需要查找 SQLite 生态组件的开发者浏览。项目采用 CC0 许可，接受贡献但要求遵循 CONTRIBUTING.md 的格式与分类规范。",
+   "highlights": [
+    "按核心工具、扩展、GUI 客户端、命令行工具、多语言库、ORM、备份复制等类别组织条目",
+    "收录 Python、JavaScript、Go、Rust、Java 等多种语言的 SQLite 驱动与 ORM 资源",
+    "以 CC0 许可发布，通过 CONTRIBUTING.md 规范外部贡献"
+   ],
+   "use_cases": [
+    "查找 SQLite 客户端、扩展或某语言绑定库时作为索引浏览",
+    "为 SQLite 数据库寻找备份、复制或分布式方案时检索相关工具",
+    "查阅官方文档、架构与查询规划等学习资源"
+   ]
+  },
+  "sha": "64cd6348d8b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a38bf7e9fa44": {
+  "identity": {
+   "one_liner": "单校自托管学校管理平台，Laravel 模块化实现，含 26 个领域模块",
+   "review": "基于 Laravel 13、PHP 8.3+、MySQL 8.4 与 Redis 的单校自托管管理系统，以 Blade + Bootstrap 5 提供服务端渲染界面，覆盖学业、财务、工资、LMS、通讯等 26 个模块，采用 RBAC（Sanctum + Spatie）与多国家支持，含学生、教师、家长等门户。作者声明其为 AI 辅助构建的业余/R&D 项目，定位为原型实验而非经过专业 QA 的产品。通过 Docker Compose 部署，提供种子账号但要求生产前全部更换。",
+   "highlights": [
+    "包含 26 个领域模块，覆盖学术、财务、工资、LMS、通讯、图书馆、交通等",
+    "认证采用 Laravel Sanctum（API token）+ Spatie Permission（角色权限），预设 8 种角色及学生/家长/员工门户",
+    "采用 Repository 模式与标签缓存，查询通过 school_id 中间件作用域隔离；财务写入包裹在数据库事务中且不缓存"
+   ],
+   "use_cases": [
+    "单所学校需要自托管管理学业、收费、工资与通讯的场景",
+    "需要在共享 cPanel 主机或自有服务器上运行、可自行修改源码（AGPL v3）的部署",
+    "作为 AI 编码代理构建多模块 Laravel 应用的研究/学习参考（仓库含 CLAUDE.md 与 AGENTS.md）"
+   ]
+  },
+  "sha": "a38bf7e9fa44",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e50d250754ca": {
+  "identity": {
+   "one_liner": "开源中医馆门诊系统，覆盖挂号到发药报表的完整流程",
+   "review": "方笺是基于 Spring Boot 3 + Vue 3 + MySQL 的门诊信息管理系统，面向中医馆、医馆与小型诊所，覆盖挂号、病历、处方、收费、发药、代煎与报表流程。病历按中医特点设计（四诊、辨证、治则），开方时自动审查十八反/十九畏等用药规则。提供 H2 零安装演示模式与绿色便携版，生产环境切换 MySQL。项目声明为信息管理工具，不构成诊疗建议，最终判断由执业医师负责。",
+   "highlights": [
+    "覆盖挂号、候诊、接诊、开方、收费、扫码发药、代煎、报表的门诊流程，角色分为管理员/医生/收费员/药师",
+    "开方环节包含十八反/十九畏、妊娠禁忌、剂量范围检查与先煎/后下等特殊煎法标注；饮片库存按批次管理并按效期先进先出扣减",
+    "提供微信小程序患者端（预约挂号、就诊记录查看）、药品追溯码扫码核销、医保 SPI 扩展点及 7 类 CSV 数据导出"
+   ],
+   "use_cases": [
+    "中医馆/小型诊所的单机私有化门诊管理，数据不出店，文件夹拷贝即完成迁移",
+    "需要批号效期、扫码发药、代煎流程追踪的药房库存管理",
+    "患者通过微信小程序预约挂号并查看病历与费用记录"
+   ]
+  },
+  "sha": "e50d250754ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "babfc3d846eb": {
+  "identity": {
+   "one_liner": "本地番茄钟终端工具，用 Zig 与 SQLite 实现计时与任务管理",
+   "review": "Kelou（刻漏）是面向 Linux 的本地番茄钟，用户在 TUI 中管理任务、启动专注/休息计时，关闭窗口后计时经 SQLite 持续运行，可在 Waybar 或 Omarchy Shell 显示倒计时。安装方式含脚本、AUR、Nix、二进制与源码构建（Zig 0.17.1，需系统 SQLite 与 glibc 2.35+）。数据存于 XDG 数据目录，任务笔记调用 $VISUAL/$EDITOR 打开。",
+   "highlights": [
+    "TUI 键位管理任务、笔记、历史与专注/休息计时，计时跨挂起与重启持续运行",
+    "kelou setup waybar 可自动配置 Waybar 徽章，支持备份与 --restore 恢复",
+    "数据存储于 $XDG_DATA_HOME/kelou/kelou.db，旧数据库打开时自动升级"
+   ],
+   "use_cases": [
+    "使用 Hyprland/Waybar 或 Omarchy 4.5+ 的 Linux 用户在桌面栏显示番茄钟倒计时",
+    "在终端中以键盘操作维护任务列表并配合专注计时",
+    "通过 kelou status 输出接入其他状态栏或脚本"
+   ]
+  },
+  "sha": "babfc3d846eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e9b757f4de2": {
+  "identity": {
+   "one_liner": "运行于 Telegram 与 QQ 的双人格 AI 陪伴机器人，带 SQLite FTS5 隔离记忆与辩论功能",
+   "review": "Una × Eva 是一个自托管的 Python AI 机器人，在单进程中运行 Eva（Telegram）与 Una（QQ）两个人格。每个角色使用物理隔离的 SQLite FTS5 记忆库（含 CJK n-gram 分词、BM25 混合排序），支持 /cat 从四个免 API-key 来源随机取材、/debate 三轮辩论并由对方人格做逻辑审计。需配置 LLM_API_KEY 与平台 token；QQ 语音需 SILK 转 WAV。适合想在个人聊天场景部署 AI 伴侣的用户。",
+   "highlights": [
+    "单 Python 进程内并发运行 Telegram（Eva）与 QQ（Una）两个人格，各自拥有独立的 SQLite FTS5 记忆库，跨库访问仅限只读",
+    "/cat 命令从 Wikipedia、GitHub、ArXiv、Show HN 四个来源随机获取内容并做 150 条去重；/debate 支持最多 3 轮辩论，由对手人格审计逻辑谬误并给出 0–100 分",
+    "记忆以 save_memory / recall_memory / forget_memory 在对话中自然触发；支持视觉理解、DeepSeek ASR（QQ 语音经 pilk 转 WAV）与网页抓取"
+   ],
+   "use_cases": [
+    "在 Telegram 或 QQ 上为个人部署一个具备长期记忆、语音与图像多模态输入的 AI 聊天伴侣",
+    "通过 /debate 功能针对自己持有的观点进行限定轮次的反方论证练习",
+    "以 systemd、Docker Compose 或本地 Python 三种方式之一自托管运行，支持仅启用单一平台或双平台并发"
+   ]
+  },
+  "sha": "4e9b757f4de2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1dfdb22ce2da": {
+  "identity": {
+   "one_liner": "自托管的 PHP+MySQL 联盟营销链接点击追踪系统",
+   "review": "URL Click Tracker 是一个 MIT 许可的自托管链接追踪工具，面向联盟营销人员与发布者，用 PHP 8.1+ 和 MySQL/MariaDB 实现。通过短链接（如 /tracker/go/slug）配合 pos、src 等 URL 参数记录点击来自哪个页面及页面上的哪个位置，并提供按页面、链接、位置、设备等维度的报表与 CSV 导出。要求支持 .htaccess 与 mod_rewrite 的 Apache 或 LiteSpeed；Nginx 需自行重写规则。访客 IP 仅以 keyed hash 存储。",
+   "highlights": [
+    "通过链接参数（pos/v/cta/sec、src）追踪点击来源页面与页面位置",
+    "提供按页面、链接、位置、设备、浏览器、操作系统的报表及 CSV 导出",
+    "包含机器人过滤、重复点击去重（dedupe_seconds）和速率限制，超限时仅跳过计数不阻断跳转"
+   ],
+   "use_cases": [
+    "联盟营销者追踪某页面上按钮、文字链、侧边栏等不同位置的点击表现",
+    "通过 pos/v/cta/sec 参数对 A/B 测试、邮件 CTA、页面区块做标记统计",
+    "内容站点自托管部署（主域、子域或任意目录）并导出点击报表数据"
+   ]
+  },
+  "sha": "1dfdb22ce2da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

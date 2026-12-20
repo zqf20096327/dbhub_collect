@@ -3190,5 +3190,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6d2babb377a5": {
+  "identity": {
+   "one_liner": "TypeScript 持久化工作流框架，支持中断恢复与内置仪表盘",
+   "review": "OpenWorkflow 是一个用于构建可持久化、可恢复工作流的 TypeScript 框架，工作流可暂停数秒或数月，并在崩溃或部署后从断点恢复运行，无需额外服务器。它支持 Node.js 与 Bun 运行时，提供 SQLite 与 PostgreSQL 两种存储后端，通过 CLI 生成初始配置。适合需要在 TypeScript 项目中处理长时间任务与后台作业的开发者使用。",
+   "highlights": [
+    "工作流可暂停数秒或数月，并在崩溃或重新部署后从原位置恢复",
+    "支持 Node.js 与 Bun 运行时，提供 SQLite 和 PostgreSQL 后端",
+    "通过 CLI 交互式或无人值守方式初始化项目，并附带仪表盘"
+   ],
+   "use_cases": [
+    "需要跨崩溃与部署保留进度的后台任务编排",
+    "包含人工等待或长时间延迟的业务流程（如欢迎邮件序列）",
+    "基于 TypeScript 的 Node.js 或 Bun 项目中的工作流引擎集成"
+   ]
+  },
+  "sha": "6d2babb377a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ae77afdd624e": {
+  "identity": {
+   "one_liner": "macOS 菜单栏自动时间追踪工具，数据存储本地 SQLite",
+   "review": "Trace 是一款运行在 macOS 菜单栏的开源时间追踪应用，自动记录前台应用、窗口标题、文件路径和网页并统计时长，无需手动计时。数据默认保存在本地 SQLite 文件中，仅通过 macOS Accessibility API 读取前台窗口信息。需要 macOS 14 及以上，需授予辅助功能权限才能记录窗口标题、路径和 URL。同步默认关闭，可选用 iCloud 等同步文件夹。标签规则在读取时应用，修改后会对全部历史重新归类。",
+   "highlights": [
+    "自动记录前台应用、窗口、文件与网页，支持按标签›应用›文件›页面逐级展开的时间线",
+    "支持基于文件夹归属（git 仓库、Swift 包等）自动归组项目、内置八类标签及自定义规则标签",
+    "提供 CSV 导出、只读命令行工具 trace（支持 --json）、可选 iCloud 同步与日历只读展示"
+   ],
+   "use_cases": [
+    "需要自动统计每日在应用、文件和网站上花费时间的 macOS 用户",
+    "希望数据保存在本机、不联网上报的活动记录场景",
+    "通过命令行或脚本读取活动记录并导出 JSON/CSV 做进一步处理"
+   ]
+  },
+  "sha": "ae77afdd624e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c10eec69240": {
+  "identity": {
+   "one_liner": "开源 PostgreSQL 物理数据恢复工具，直接读取数据文件并扫描 WAL 导出数据",
+   "review": "PDU 是面向 PostgreSQL 14-18 的开源物理恢复工具，供 DBA 在实例无法启动或误删误改时使用。它通过直接解析堆/TOAST 数据文件离线导出 CSV，或扫描 WAL 提取被删除行和更新前值，无需完整 PITR 回放。编译时需在 basic.h 中指定目标 PG 版本，部分 dropscan 命令仅限 Pro/Enterprise 版。",
+   "highlights": [
+    "提供两种恢复方式：直接解析 heap/TOAST 数据文件离线导出，以及扫描 WAL 按事务 ID 或时间范围提取 DELETE/UPDATE 记录",
+    "以只读方式运行，交互式命令支持导出 CSV、生成 DDL/COPY 语句，TOAST 数据自动处理 LZ4 解压",
+    "支持数值、时间、文本、JSON、UUID、网络地址等数据类型，配置经 pdu.ini 指定 PGDATA 与 WAL 归档目录"
+   ],
+   "use_cases": [
+    "PostgreSQL 实例因系统目录或文件损坏无法启动时，直接从数据文件提取表数据",
+    "生产环境误执行 DELETE/UPDATE 后，扫描可用 WAL 归档找回被删行或更新前值",
+    "单个数据文件丢失或损坏时，从剩余文件重建数据"
+   ]
+  },
+  "sha": "7c10eec69240",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cedf0ae9e6e7": {
+  "identity": {
+   "one_liner": "收集并共享全球商品价格的开放数据库",
+   "review": "Open Prices 是 Open Food Facts 旗下的价格数据项目，用于收集和分享全球范围内商品的价格。用户可使用 Open Food Facts 账号在生产站点登录并添加价格，未登录也能浏览数据，项目同时提供 API 与 Slack 社区频道，欢迎通过添加价格、审核、翻译、代码等方式参与贡献。",
+   "highlights": [
+    "提供公开可访问的商品价格数据集，可用于研究、分析等用途",
+    "提供 API 供程序化访问数据",
+    "支持登录用户在网站提交价格，未登录用户可直接浏览数据"
+   ],
+   "use_cases": [
+    "查询或浏览全球商品价格数据",
+    "基于公开价格数据开展研究与分析",
+    "通过 API 获取价格数据用于其他应用或再利用"
+   ]
+  },
+  "sha": "cedf0ae9e6e7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d3fda7b0bab": {
+  "identity": {
+   "one_liner": "运行在 Postgres/Supabase 上的开源复式记账核心，配套 CLI 与 MCP 服务器",
+   "review": "Ekwo OS 是一个部署在自有 Supabase/Postgres 项目中的复式记账核心，以数据库 schema 实现借贷平衡与锁定期写入控制，各国会计与税务规则以数据（country pack）形式提供。它附带 ekwo 命令行、MCP 服务器和固定资产、预算、企业所得税、电子发票等模块，供企业、会计师事务所和开发者使用。采用 AGPL-3.0 许可，格式库为 MIT。",
+   "highlights": [
+    "借贷平衡由数据库强制：仅记录平衡的交易，触发器拒绝向锁定期间写入",
+    "每个国家一套 country pack，含会计科目表、税码、申报栏位与报表，经 ekwo init 安装",
+    "提供 CLI（npx ekwo-os init）与 MCP 服务器，AI 代理在行级安全下操作数据"
+   ],
+   "use_cases": [
+    "企业自记账并让 AI 代理录入采购、匹配付款、准备增值税申报",
+    "会计师事务所在同一安装内管理多家公司账目",
+    "开发者需要一个以数据承载税务规则的复式记账核心"
+   ]
+  },
+  "sha": "2d3fda7b0bab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8fdee3124df5": {
+  "identity": {
+   "one_liner": "基于 FastAPI + PostgreSQL 的后端 API 模板，含认证、迁移与可选任务/代理服务",
+   "review": "Mercury 是一个后端项目模板，提供基于 FastAPI 安全模块的 OAuth2 认证（含 Google 登录）、PostgreSQL 主库、Redis 缓存与 Flyway SQL 迁移。核心 API、数据库、缓存、迁移通过 docker compose 一键启动，仅需 Docker 前置条件；Celery worker 和 LangGraph agent 为可选组件。面向需要快速搭建 API 项目的开发者，README 明确新增端点的六步流程与测试命令。",
+   "highlights": [
+    "提供 OAuth2 认证并支持 Google 集成登录，JWT 密钥支持文件方式配置（JWT_SECRET_KEY_FILE）",
+    "提供健康检查（/v1/health/live、/v1/health/ready）、Prometheus 指标、X-Request-ID 响应头、JSON 日志，OpenTelemetry 追踪可通过环境变量启用",
+    "缓存与 Celery broker 使用独立 Redis 数据库（REDIS_CACHE_DB=0、REDIS_BROKER_DB=1），Flyway 迁移作为 schema 唯一来源且已应用迁移不可变"
+   ],
+   "use_cases": [
+    "需要现成认证、数据库迁移与容器化部署流程的 FastAPI 新项目起点",
+    "需要异步任务处理（可选启用 Celery worker）的场景",
+    "需要接入 LLM 代理（通过 POST /v1/runs 调用，可配置指向 Ollama 等 OpenAI 兼容服务）的场景"
+   ]
+  },
+  "sha": "8fdee3124df5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "188933427ee2": {
+  "identity": {
+   "one_liner": "在线订餐应用，Spring Boot 与 React 前后端分离，Docker 部署",
+   "review": "这是 2017 年 PHP 毕设项目的重建版：顾客可注册、浏览 Food Zone、管理购物车并以货到付款或演示支付下单；餐厅经理可注册餐厅并对菜品增删改查、上传图片、查看订单及顾客联系方式。技术栈为 Spring Boot 4.2 + PostgreSQL 18 + React 19，图像存储支持本地磁盘或 S3 兼容桶。提供演示账号（密码统一 demo1234），API 文档位于 /api/docs。",
+   "highlights": [
+    "提供顾客端下单流程与经理端菜品、订单管理，支持图片上传（本地磁盘或 S3 兼容存储）",
+    "后端基于 Spring Boot 4.2（Security、JPA、Flyway、springdoc-openapi），使用 BCrypt 密码哈希与参数绑定查询",
+    "通过 Docker Compose 部署，nginx 与 Caddy 组合提供前端服务与 HTTPS，GitHub Actions 在合并到 master 后自动构建镜像并发布到 GHCR"
+   ],
+   "use_cases": [
+    "作为顾客与餐厅经理双角色的在线订餐演示环境",
+    "作为 Spring Boot + React + PostgreSQL 全栈项目结构参考",
+    "学习基于 Docker Compose、Caddy 与 GitHub Actions 的自动化部署流程"
+   ]
+  },
+  "sha": "188933427ee2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ffbff5738bc4": {
+  "identity": {
+   "one_liner": "在 Go/Python/TypeScript 进程内或以 sidecar 方式嵌入运行 Hatchet 任务引擎",
+   "review": "hatchet-embedded 让开发者把 Hatchet 引擎（含数据库迁移、API 与 gRPC 服务）直接嵌入应用运行：Go 通过 blank import 进程内启动，Python/TypeScript 通过下载 sidecar 二进制以旁路进程运行。默认捆绑启动 Postgres，无需外部服务。发布版本与 Hatchet 引擎版本对应，MIT 协议，文档位于 docs.hatchet.run。",
+   "highlights": [
+    "提供 Go 进程内嵌入、TypeScript/Python sidecar 两种运行方式",
+    "默认捆绑启动 Postgres，无需配置外部服务",
+    "发布 darwin/linux 的 sidecar 二进制（macOS 签名公证），TypeScript/Python SDK 首次使用时下载"
+   ],
+   "use_cases": [
+    "本地开发或测试环境中零外部依赖运行 Hatchet 工作流",
+    "在 Go 应用中进程内嵌入任务调度引擎",
+    "从 Python/TypeScript 应用通过 sidecar 进程使用 Hatchet 引擎"
+   ]
+  },
+  "sha": "ffbff5738bc4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c71c31a9448f": {
+  "identity": {
+   "one_liner": "基于 oncebox 的 Spring Boot 示例库，演示 Kafka 事务性收件箱去重消费与发件箱发布。",
+   "review": "该仓库是一组 Spring Boot 服务示例（order-service、loyalty-service、notification-service），基于 oncebox 2.0.0 库，展示生产端事务性发件箱与消费端事务性收件箱的实现。消费端按事件 ID 记录已处理事件并跳过重复投递，数据库写入采用 effectively-once 模式（ID 与效果同一事务提交），邮件等不可回滚效果采用 at-most-once 模式（先记录 ID 再发送）。需要 PostgreSQL、MySQL 或 Oracle 存储收件箱表，配合 Kafka 或 RabbitMQ 使用。",
+   "highlights": [
+    "提供事务性收件箱，按事件 ID 记录已消费事件，重复投递作为跳过处理",
+    "支持 effectively-once 与 at-most-once 两种消费模式，通过 @TransactionalConsumer 和 @NonTransactionalConsumer 注解区分",
+    "发件箱轮询使用 FOR UPDATE SKIP LOCKED 锁批，支持多实例并行；重试失败事件进入死信表或 orders.events.DLT"
+   ],
+   "use_cases": [
+    "为使用 Kafka 或 RabbitMQ 的 Spring Boot 服务实现幂等消费、消除重复投递的副作用",
+    "需要将数据库变更与事件发布放在同一事务中提交的场景",
+    "作为参考示例研究发件箱/收件箱模式及 effectively-once、at-most-once 语义的实现方式"
+   ]
+  },
+  "sha": "c71c31a9448f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "580ca6f83839": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的开源 MCP 记忆服务器，基于 SQLite 或 Postgres 的混合检索与可信裁决。",
+   "review": "RE-call 为 Claude Code、Codex 等代理提供持久化记忆，以 MCP 服务器形式运行。它将 Markdown 笔记索引进本地 SQLite（Lite）或自托管 PostgreSQL+pgvector，采用稠密向量与全文检索的 RRF 混合排序。每条命中附 verdict、置信度与来源；阈值按用户库校准，无匹配时弃答而非猜测。需 Python 3.11+，AGPL-3.0 许可，闭源商用需商业授权。",
+   "highlights": [
+    "支持本地 SQLite（Lite，无需 Docker/账号/API key）与自托管 PostgreSQL+pgvector 两种部署，多代理共享同一存储",
+    "混合检索结合稠密向量与全文搜索（RRF 排序融合），含原子救援与语义图模块",
+    "每条搜索结果返回 supported/degraded/abstained 状态及理由；支持 supersedes 降级旧备忘、valid_from/valid_until 有效期标记、本地模型嵌入"
+   ],
+   "use_cases": [
+    "为 Claude Code 等代理跨会话保留项目决策与经验，突破其内置记忆索引只加载前 200 行/25KB 的限制",
+    "多个代理（Claude Code、Codex、OpenCode、Hermes）读写同一记忆库，共享决策记录",
+    "在本地或团队自托管环境运行记忆 MCP 服务器，要求无可信匹配时弃答并说明原因"
+   ]
+  },
+  "sha": "580ca6f83839",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8fe0f9520749": {
+  "identity": {
+   "one_liner": "面向 AI Agent 协作的自托管研发看板，含六节点发布闸门与可审计写接口",
+   "review": "TableFlow 是一款自托管研发看板，用于追踪版本的六个交付节点、六张业务表（版本、规格需求、依赖变更、缺陷、用例、执行记录）与发布条件。开发 Agent 负责前四节点，独立测试 Agent 负责后两节点，业务变更经带凭据的写接口提交并存入 SQLite 审计。团队通过 Docker 部署使用，发布闸门 tf-release 默认只读判定，正式发布需服务端预检并推送 Git 标签。",
+   "highlights": [
+    "提供六节点流程与六张关联业务表，发布条件为六节点全部 done 且本版发现数为 0，用「版本号--用例号」定位执行证据",
+    "提供 13 个 Agent 技能（tf-dev-plan、tf-test-implement、tf-release 等），开发与测试 Agent 分别承担前四节点和后两节点",
+    "技术栈为 FastAPI + SQLite WAL 后端与 React/TypeScript/Vite 前端，写接口要求有效凭据，支持 Docker 部署与技能脚本校验安装（sha256sum MANIFEST）"
+   ],
+   "use_cases": [
+    "团队用 AI Agent 分工推进版本开发与独立测试，并在看板上留痕交接与验收证据",
+    "需要按版本追溯需求、缺陷、用例执行记录与发布状态的研发项目管理",
+    "管理员维护设备、Agent 绑定与凭据，通过带审计记录的写接口管控业务变更"
+   ]
+  },
+  "sha": "8fe0f9520749",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

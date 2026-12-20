@@ -3250,5 +3250,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b2d627812a91": {
+  "identity": {
+   "one_liner": "覆盖30万+金融代码的CSV数据库，用于按类别检索证券。",
+   "review": "FinanceDatabase 是一个包含306,123个符号的金融数据库，涵盖股票、ETF、基金、指数、货币、加密货币和货币市场，数据以CSV形式存储，通过Python包 pip install financedatabase 安装使用，无需API密钥，首次加载后本地缓存。它提供分类筛选（select）、全文搜索（search）和选项列举（show_options）三个接口，不提供实时行情或基本面数据，数据每周更新。适合需要在特定国家、行业或板块中查找证券信息的投资者和开发者。",
+   "highlights": [
+    "包含306,123个符号：股票123,534个（119个国家、87家交易所）、基金57,761个、指数82,446个、ETF 32,500个等七类资产",
+    "每类资产提供 select、search、show_options 三个函数，筛选条件接受单值或列表，支持仅保留主要上市、默认排除退市代码",
+    "查询默认返回 pandas DataFrame，也可通过 as_pandas=False 返回 Polars DataFrame；提供 MCP 服务器供 AI 助手以自然语言查询"
+   ],
+   "use_cases": [
+    "按国家、行业、板块等维度筛选证券列表，例如查询美国保险业公司",
+    "识别某公司在全球各交易所的多重上市代码，或提取其本国主要上市",
+    "为后续竞争分析提供代码输入，配合 FinanceToolkit 等工具获取行情与基本面数据"
+   ]
+  },
+  "sha": "b2d627812a91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "130efb7fa623": {
+  "identity": {
+   "one_liner": "基于 tree-sitter 的语义代码书签系统，按代码结构而非行号锚定标记",
+   "review": "Codemark 是一个 Rust 编写的代码书签工具，用 tree-sitter 将书签锚定到函数、代码块、类型等命名结构上，文件改动后书签仍指向对应位置。面向开发者与编码代理，提供 CLI、lazygit 风格的 TUI 面板、锚定代码行的评论线程，以及可安装到 Claude Code、Copilot、Gemini CLI 等代理的 skill；TUI 需 Nerd Font 显示图标。",
+   "highlights": [
+    "使用 tree-sitter 将书签和评论锚定到函数、块、类型等代码结构，代码移动后仍可解析",
+    "提供键盘驱动 TUI 面板，支持评论线程、FTS 与本地向量语义搜索、worktree 感知、分支间移动/复制集合、推送/拉取同步",
+    "附带可安装到编码代理的 skill，评论可发送到运行中的代理会话（Claude Code、pi、opencode、Codex、Gemini CLI）"
+   ],
+   "use_cases": [
+    "跨会话为代理持久化代码探索上下文，如记录请求从路由到数据库的关键路径",
+    "代码审计与 bug 排查：在已知流程的书签集合上添加锚定评论并让代理回应",
+    "团队内通过远程 codetours 服务器共享代码走读集合与新成员上手导览"
+   ]
+  },
+  "sha": "130efb7fa623",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd4d14bddb7a": {
+  "identity": {
+   "one_liner": "向 HTTP 服务注入故障并按服务端状态评分，用于评估与后训练 LLM 代理",
+   "review": "ResolveLab 是一个针对工具调用型 LLM 代理的评估与后训练环境。它在本地退款沙箱的 HTTP 代理层注入 502、412、429 等故障，并从服务端状态、提交日志和读取版本对回合评分，而非采信代理自身的声明；同一环境提供经回放验证的教师标签用于生成训练数据。提供 pip 包与 CLI，无需模型、GPU 或 API key 即可运行 demo 与 CaseDesk 基准；自定义代理经 pytest fixture 或 HTTP proxy 接入，支持 strict 模式与 JSON/JUnit 报告。",
+   "highlights": [
+    "内置本地退款沙箱与 CaseDesk 基准，pip 安装后无需模型、GPU 或 API key 即可运行",
+    "在 HTTP 层注入多种故障（502 丢失确认、If-Match 412、Retry-After 429、中途 403、并发操作者等），并基于服务端状态与提交日志进行副作用评分",
+    "研究报告预注册、测试输入与权重哈希锁定，已发布的回合可在真实 HTTP 上离线回放审计，包含 DAgger 与行为克隆对照实验数据"
+   ],
+   "use_cases": [
+    "在 CI 中回归测试自研代理的写入安全性与故障恢复行为（如 502 后重复提交退款检测）",
+    "生成经回放验证的教师标签，用于行为克隆或 DAgger 后训练工具调用模型",
+    "本地回放与审计已发布研究的测试回合，或使用轨迹检查器分析历史研究数据"
+   ]
+  },
+  "sha": "bd4d14bddb7a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60438ea45243": {
+  "identity": {
+   "one_liner": "基于零构建前端与 FastAPI+SQLite 的四六级真题研习与模考工作台",
+   "review": "CET Studio 是一个面向大学英语四六级备考者的刷题与模考平台，覆盖写作、听力、阅读、翻译六大题型，提供四维解析、即点即查词典、生词本与 710 分制计时模考。前端为零构建单文件 Vanilla JS，记录先存 localStorage 再延迟同步至后端；仓库不含真题文本与音频，仅含一套示范样卷，用户需按 JSON 结构自行放入题库数据。",
+   "highlights": [
+    "覆盖写作、精听听写、选词填空、长篇阅读、仔细阅读、翻译六大题型，解析支持定位/信号词/同义替换/排除法四维拆解并可溯源高亮至原文",
+    "Local-First 架构：做题记录写入 localStorage，停止操作 5 秒后增量同步至 FastAPI + SQLite WAL 后端",
+    "前端为单文件 Vanilla HTML/CSS/JS 零构建静态目录，试卷数据按 papers/*.js 懒加载，可自定义题库结构"
+   ],
+   "use_cases": [
+    "备考 CET-4/CET-6 的学生进行分题型精讲研习、听写练习与生词/错题积累",
+    "进行 710 分制计时模考并查看各题型正确率分布",
+    "自建私有部署：按示范 JSON 结构导入自备题库与音频，配合 Nginx 反向代理运行云同步后端"
+   ]
+  },
+  "sha": "60438ea45243",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ce4c88ee86a": {
+  "identity": {
+   "one_liner": "Ruby gem 实现的内存事实库，属性累积存储，用 Lisp 式 S 表达式查询",
+   "review": "Factbase 是一个 Ruby gem，在内存中管理由事实（属性-值关联数组）组成的单表数据库，数据默认随进程退出消失，需显式 export/import 持久化。查询采用 Lisp 风格 S 表达式语言，每个算子是 terms/ 目录下的独立类，可通过新增类扩展。基础类非线程安全，需用 SyncFactbase 装饰；持久化依赖 Ruby Marshal，二进制格式不跨 Ruby 版本或平台移植。",
+   "highlights": [
+    "提供 Lisp 风格 S 表达式查询语言，含布尔、字符串、算术、聚合（agg）等算子，算子以独立类实现并可扩展",
+    "属性具有累积语义，重复赋值追加值而非覆盖，每个属性持有按插入顺序排列的值列表",
+    "通过装饰器提供线程安全、索引、规则校验、日志、变更计数等能力，事务基于惰性写时复制日志实现"
+   ],
+   "use_cases": [
+    "在 Ruby 程序内管理无模式、单进程的小规模内存事实数据",
+    "需要用带子查询与聚合的表达式语言检索属性值列表的场景",
+    "多线程场景下配合 SyncFactbase 装饰器进行并发访问"
+   ]
+  },
+  "sha": "1ce4c88ee86a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19d2eacd0407": {
+  "identity": {
+   "one_liner": "离线 Wikipedia 阅读器，联网时增量同步快照后的更新",
+   "review": "WekI 读取 Kiwix ZIM 快照文件实现无网络阅读维基百科文章；重新联网后通过 MediaWiki API 分批抓取快照以来的变更，存入旁路 SQLite 数据库，原归档不被修改。当前为 0.1.0-alpha.1 早期版本，面向单人单机使用，仅适配 Simple English Wikipedia；需 Python 3.11+ 与 uv，全量英文版暂无法通过公共 API 保持更新。",
+   "highlights": [
+    "读取 Kiwix ZIM 快照离线展示文章，联网时将变更分批写入旁路 SQLite 数据库，同步中断后可续传",
+    "打开文章时优先查 SQLite（新文本、重定向、删除），未命中再回退到 ZIM 文件",
+    "同步请求自带 User-Agent、限制并发、遵守 maxlag 并在重试时退避"
+   ],
+   "use_cases": [
+    "无网络环境下离线阅读 Simple English Wikipedia 快照",
+    "重新联网后增量获取所读文章的较新版本",
+    "需要可备份的增量更新数据库（配合 ZIM 归档与 config.toml 保存）"
+   ]
+  },
+  "sha": "19d2eacd0407",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d76dabef2d76": {
+  "identity": {
+   "one_liner": "离线桌面 API 客户端，Tauri 2 上以 Rust 原生引擎发送请求，本地 SQLite 存储",
+   "review": "VectisAPI 是一款免费的离线桌面 API 调试工具，支持 HTTP、WebSocket、SSE 请求，数据存于单个本地 SQLite 文件。面向需要本地调试接口且不依赖云端同步的开发者。需注意：构建未签名、无自动更新、环境变量与 Cookie 明文保存、脚本 API 子集较小，多数 Postman 脚本需改写。",
+   "highlights": [
+    "支持 HTTP 任意方法、多种认证与请求体格式，可访问 localhost、局域网主机及自签名 HTTPS（可选开启）",
+    "支持 WebSocket、SSE 实时通信，及 pre-request/test 脚本（Web Worker 中运行，5 秒超时）",
+    "支持 Postman v2.1、OpenAPI、cURL 导入，提供集合运行器、环境变量与代码生成"
+   ],
+   "use_cases": [
+    "调试 localhost 或局域网内服务接口",
+    "本地管理接口集合与历史记录，不使用云端工作区",
+    "从 Postman v2.1、OpenAPI 或 cURL 命令导入现有接口定义"
+   ]
+  },
+  "sha": "d76dabef2d76",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

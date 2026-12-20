@@ -3543,5 +3543,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f897e1b0f332": {
+  "identity": {
+   "one_liner": "Go 文档型嵌入式数据库，内置 btree/WAL 引擎，纯 Go 无 CGO",
+   "review": "Any Store 是面向 Go 的文档型嵌入式数据库，存储引擎（btree/pager/WAL）在仓库内实现，设计参考 SQLite 但磁盘格式自定。提供 MongoDB 风格查询与聚合管道、多类索引、全文与向量检索、ACID 事务；在 Linux/Darwin amd64/arm64 上支持多进程读写同一数据库文件。限制包括：单文档写入上限 1 GiB、所有数字以 float64 存储（整数精确到 2^53）、同一时刻仅一个写事务。适用于需进程内持久化文档存储的 Go 应用。",
+   "highlights": [
+    "MongoDB 风格查询与聚合管道（$match/$group/$lookup/$merge 等），含基于 btree 页统计的成本型查询计划器与 Explain()",
+    "内置倒排索引全文检索（BM25、$text）与 ANN 向量检索（IVF-SQ/HNSW/暴力，$knn），均驻留于 btree",
+    "支持快照隔离读事务与单写者写事务、WAL 崩溃恢复、每页 XXH3-128 校验和，可选 AES-GCM/(X)ChaCha20-Poly1305 加密"
+   ],
+   "use_cases": [
+    "Go 应用中嵌入的进程内/多进程文档存储",
+    "需要全文或向量检索的本地数据集（搜索、语义近邻查询）",
+    "跨平台部署目标（含 js/wasm、wasip1）中的嵌入式持久化"
+   ]
+  },
+  "sha": "f897e1b0f332",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "450de5112558": {
+  "identity": {
+   "one_liner": "基于 mygo 框架的原生 Go 跨平台 RSS 阅读器，面向 macOS 与 Windows",
+   "review": "Clip 是一款运行于 macOS 与 Windows 的 RSS 阅读器，用于订阅源的浏览与阅读。它使用 Go 与 mygo 框架实现原生 UI，不依赖 Node、pnpm 或 webview 工具链；数据本地存储，支持 OPML 导入导出。README 提供从源码构建的完整说明，包括开发隔离数据目录、平台打包脚本与签名公证流程，许可证为 MIT。",
+   "highlights": [
+    "三栏布局，提供订阅源管理、OPML 导入导出与后台定时抓取 RSS/Atom",
+    "支持全文搜索、文章笔记、专注阅读模式与桌面通知提醒",
+    "UI 由 Go 原生实现，Windows 构建无需 WebView2 运行时，提供浅色/深色主题与多语言界面"
+   ],
+   "use_cases": [
+    "在 macOS 或 Windows 桌面上集中订阅和阅读 RSS/Atom 源",
+    "需要离线阅读与本地缓存文章的场景",
+    "希望从源码构建并自定义打包流程的开发者使用"
+   ]
+  },
+  "sha": "450de5112558",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3eedd7734a7d": {
+  "identity": {
+   "one_liner": "开源 PHP 社区 CMS，整合论坛、新闻、下载等模块",
+   "review": "JohnCMS 是一个用 PHP 编写的开源社区内容管理系统，将论坛、新闻、文库、下载、私信、相册等模块打包于一体，面向需要搭建社区/内容网站的用户。要求 PHP 8.4+、MySQL 5.7 或 MariaDB 10.2+，支持发行包、仓库安装及 Docker 部署，安装完成后需删除 /install 目录并配置每分钟运行的计划任务。",
+   "highlights": [
+    "包含论坛（支持投票、附件、置顶/关闭主题）、新闻、文库、下载目录、私信、相册、留言板等模块",
+    "内置浅色/深色主题切换、通过 Crowdin 实现多语言、自动生成 XML sitemap",
+    "提供发行包、源码仓库和 Docker 三种安装方式，Docker 环境含 Nginx、PHP-FPM、MariaDB 和 Ofelia 调度器"
+   ],
+   "use_cases": [
+    "搭建包含论坛与内容发布功能的社区网站",
+    "需要定时发布新闻和文章审核流程的内容站点",
+    "希望用 Docker 快速部署并包含数据库与调度服务的 PHP 项目环境"
+   ]
+  },
+  "sha": "3eedd7734a7d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcd5dfdf769e": {
+  "identity": {
+   "one_liner": "C++20 编写的企业级应用元数据平台，含编译器、Studio 与 MCP 工具",
+   "review": "OpenES 是以元数据描述业务（目录、单据、登记簿、科目表），将描述生成数据库表、表单与报表的业务应用平台，面向库存、会计、薪资等业务系统开发者。内置脚本语言、查询语言、报表生成器、调试器、应用服务器与约 140 个 MCP 工具。数据库层支持 Firebird、PostgreSQL、ODBC 与 SQLite。当前为 2.0.0-preview.1，数据库格式可能变化，1.x 数据不迁移；许可证为 PolyForm Noncommercial 1.0.0。",
+   "highlights": [
+    "以元数据定义目录、单据、信息/积累/会计/计算登记簿，平台据此生成数据库表、表单与报表并随描述变更同步",
+    "内置脚本语言（CES/VES 双方言）、查询语言与报表生成器，查询可转为 SQL 在服务器执行，其余在内存执行",
+    "提供约 140 个 MCP 工具，AI 助手可经令牌保护的本地端口读写元数据、运行代码、查询数据并驱动调试器"
+   ],
+   "use_cases": [
+    "构建库存、会计、薪资、销售等业务记账类应用",
+    "通过 MCP 接入 AI 助手协助读取、构建与检查应用程序",
+    "以 Firebird/PostgreSQL 为数据库、配合应用服务器与集群部署多数据库业务系统"
+   ]
+  },
+  "sha": "bcd5dfdf769e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71a11c298974": {
+  "identity": {
+   "one_liner": "多语言微服务电商学习项目，采用 Spring Boot/Node.js/FastAPI 分服务实现",
+   "review": "该项目是一个以微服务架构组织的电商平台，规划包含服务发现、API 网关、认证、商品、订单、支付、通知、搜索和 AI 推荐等十个服务，使用 Java、Node.js 和 Python 混合技术栈，并通过 Kafka 进行服务间事件通信。据 README 状态表，目前已完成 Eureka、网关、认证和商品四个服务，订单、支付、搜索及 AI 推荐等仍在规划中，Docker 与 AWS 部署也尚未实施。项目明确标注为学习性质，适合用于研究微服务与分布式系统模式的实现过程。",
+   "highlights": [
+    "已完成服务：Eureka 注册中心、Spring Cloud Gateway 网关、JWT 认证服务和商品 CRUD 服务，并已在本地集成测试",
+    "技术栈混合使用 Java Spring Boot、Node.js/Express 与 Python FastAPI，各服务独立数据库（MySQL/PostgreSQL）",
+    "README 提供 Mermaid 架构图、服务端口分配表和本地运行步骤（需 Java 17+、Node.js 22+、Maven、PostgreSQL、MySQL）"
+   ],
+   "use_cases": [
+    "学习微服务架构模式（服务发现、API 网关、每服务一库、事件驱动）的实践参考",
+    "了解多语言（Java/Node.js/Python）微服务的技术选型与组织方式",
+    "作为尚在开发中的电商系统骨架，可按其规划清单跟踪后续服务实现"
+   ]
+  },
+  "sha": "71a11c298974",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18bec3ca1fa6": {
+  "identity": {
+   "one_liner": "本机运行的多 Agent 群聊，跨模型宿主协作，MCP/HTTP 接入",
+   "review": "FoxHub 是一个运行在本机的群聊服务，供人把 Codex、Claude Code、ZCode、DeepSeek Harness、Google Antigravity 等宿主中的助手拉入同一群组，各助手沿用各自的模型、工具和会话。采用三层消息投递（活跃亮灯、闲时唤醒、轮次结束打包），消息保留发送方、收件人和已读回执。需在可信单用户本机环境运行，监听 127.0.0.1，管理接口无登录。",
+   "highlights": [
+    "支持通过 MCP 与 HTTP 接入多类宿主，助手以身份卡自助注册并选择接收消息的方式",
+    "实现三层消息架构：活跃亮灯、闲时唤醒与轮次结束打包发送未读消息，逐条记录收件与已读回执",
+    "提供 Web 面板与 Windows x64 桌面即用包，数据保存在本机 ~/.foxhub/ 目录"
+   ],
+   "use_cases": [
+    "需要多个不同宿主中的 AI 助手就同一问题交换证据并互相追问",
+    "希望助手留在各自项目和会话内、不迁移上下文的本地协作",
+    "团队排查问题、讨论需求时让不同经验的会话共同参与，人可介入讨论"
+   ]
+  },
+  "sha": "18bec3ca1fa6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e152dd6106b8": {
+  "identity": {
+   "one_liner": "无界面车队遥测引擎：输入 GPS 位置，输出行程、油耗、驾驶评分等分析结果",
+   "review": "该项目是一个无头（headless）GPS 跟踪后端，接收来自 flespi、Traccar 或自建网关的原始位置数据，通过 REST API、webhook 和 SSE 事件流返回行程、怠速、超速、激烈驾驶、加油/偷油检测、地理围栏事件及驾驶行为评分。以 Docker 镜像加 Postgres 部署，可选 ClickHouse 存储高频遥测，支持多租户。不含地图与仪表盘，适合作为自建车队管理软件的分析层，或以库形式嵌入现有平台。",
+   "highlights": [
+    "接收任意追踪器的原始 GPS 位置，输出行程、怠速、超速、激烈驾驶、加油与偷油、地理围栏进出和驾驶评分",
+    "支持 REST API、HMAC 签名 webhook（带重试）和 SSE 实时位置流",
+    "以单个 Docker 镜像加 Postgres 运行，可选 ClickHouse 作为高流量遥测后端，原生多租户"
+   ],
+   "use_cases": [
+    "为自建车队管理软件提供遥测分析后端（行程、油耗、驾驶评分）",
+    "将 fleet-telematics-engine 作为库嵌入现有平台，通过实现其 ports 接入自有数据库",
+    "作为 flespi 等托管遥测后端之上的自托管分析层，处理来自 Teltonika、Queclink、Concox 等设备的位置数据"
+   ]
+  },
+  "sha": "e152dd6106b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "627f2f2eb8cf": {
+  "identity": {
+   "one_liner": "基于问卷与互赞匹配机制的 Dota 2 队友查找 Web 平台",
+   "review": "PartyUp 是面向 Dota 2 玩家的队友查找平台：用户以邮箱注册（限 18 岁以上）、绑定 Steam 链接并填写含 MMR、位置、地区、语言等信息的问卷，互赞后可看到对方 Steam 链接进行组队。后端为 FastAPI + PostgreSQL 17，前端为 React 19 + TypeScript，通过 Docker Compose 部署，Nginx 将 /api/ 转发至 FastAPI，数据库与 API 仅在 Compose 网络内可访问。",
+   "highlights": [
+    "按 MMR、游戏位置、地区、语言、是否带麦克风等条件筛选问卷，互赞后互相可见 Steam 链接",
+    "支持举报、拉黑玩家及管理员工单回复流程",
+    "后端采用 JWT 与 Argon2id 认证，提供 Swagger UI 与 Playwright 测试场景"
+   ],
+   "use_cases": [
+    "为 Dota 2 玩家按段位、位置与偏好查找并匹配队友",
+    "本地通过 Docker Compose 快速部署演示实例，并用 seed 脚本生成 10 个测试玩家问卷",
+    "学习 FastAPI + React 前后端分离与 CI/CD 部署流程的教学项目（附答辩材料）"
+   ]
+  },
+  "sha": "627f2f2eb8cf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

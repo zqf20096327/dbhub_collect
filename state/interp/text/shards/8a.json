@@ -3343,5 +3343,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "62d6babafe56": {
+  "identity": {
+   "one_liner": "Scala 3 版 Quill，编译期语言集成查询库",
+   "review": "ProtoQuill 是 Quill 的 Scala 3 版本，通过 inline def 与宏在编译期将 Scala 集合式代码生成 SQL/CQL 查询，支持 JDBC（同步与 ZIO）及 Cassandra（V4 驱动）上下文。面向 Scala 3 开发者；部分功能尚未支持，动态查询需使用 quote 包裹，编译期查询须写成 inline def。",
+   "highlights": [
+    "提供编译期与动态两种查询模式，支持 join、map/flatMap/filter、Union、Distinct 等 query 构造及 Insert/Update/Delete 及其批量动作",
+    "支持 JDBC 与 ZIO 上下文、Cassandra V4 驱动上下文、OnConflict 子句、prepare/translate，以及 QueryMeta/SchemaMeta 等 meta DSL",
+    "提供 Scala 3 特有功能：自定义解析器、依赖上下文、lazyLift、filterByKeys 任意键值过滤及 Caliban 实验性集成"
+   ],
+   "use_cases": [
+    "Scala 3 项目中需以类型安全方式编写 SQL 查询并通过 JDBC 或 ZIO 访问 Postgres 等关系型数据库",
+    "通过 Cassandra 上下文以查询表达式方式操作 Cassandra 数据",
+    "需要将 Scala 方法、类型class 与查询代码共享复用，或在编译期基于 functor 层级生成查询"
+   ]
+  },
+  "sha": "62d6babafe56",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b93f0f97764": {
+  "identity": {
+   "one_liner": "基于 Go 与 Eino ADK 的 AI 自主渗透测试系统，内嵌 SQLite 单二进制运行",
+   "review": "ARTEX 是基于 Autumn-27/ARTEX v0.3.15 的自维护分支，用 Go 单体后端加 React/Vite 前端构建 AI 自主渗透测试系统。其以 CloudWeGo Eino ADK 运行 goals/planner/worker 等多 Agent 协同，通过资产图与探索图双图结构记录测试过程，内置 StealthCDP 浏览器工具链、MCP 客户端与 MITM 流量录制。纯 Go SQLite 使其无需外部数据库，可编译为内嵌前端的单二进制。README 明确限制仅限本地隔离环境学习研究，禁止对线上系统发起实际测试。",
+   "highlights": [
+    "通过 go:embed 将 React 19/Vite 前端内嵌进无 CGO 单二进制，内置纯 Go SQLite，无外部数据库依赖",
+    "基于 Eino ADK 构建多 Agent 协同，资产图与探索图通过锚点互联，支持资产覆盖度统计与覆盖图",
+    "内置 StealthCDP 浏览器工具链与 MCP 客户端，支持工具审批门、SSE 实时推送与全链路 Span 追踪"
+   ],
+   "use_cases": [
+    "在本地隔离环境中学习与研究 AI 驱动渗透测试系统的架构实现",
+    "学术研究中对多 Agent 协同、双图状态管理与人在环路审批机制的代码审阅",
+    "安全自动化工具链的二次开发参考（AGPL-3.0 传染性，衍生作品须同协议开源）"
+   ]
+  },
+  "sha": "7b93f0f97764",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c7a96502b10": {
+  "identity": {
+   "one_liner": "面向数据库的 Git 式版本控制工具，提供快照、分支与回滚能力。",
+   "review": "GFS（Git For database Systems）为 PostgreSQL、MySQL、SQLite、DuckDB、MongoDB、ClickHouse、Elasticsearch 等数据库提供提交、分支、checkout 等版本控制操作，数据库环境通过 Docker 容器运行。它内置 MCP 服务器（stdio 与 HTTP 模式），可与 Claude Code、Cursor 等 MCP 兼容的 AI 代理连接，并支持从远程 PostgreSQL 的惰性克隆（实验性）。安装后运行 `gfs init` 初始化仓库。README 注明项目处于活跃开发期，API 可能变动。",
+   "highlights": [
+    "支持提交、历史查看、checkout 回退、分支创建与切换、schema 提取与 diff、数据导入导出（SQL/CSV 等）",
+    "通过 MCP 协议（stdio/HTTP）供 AI 代理调用，兼容 Claude Code、Cursor、Cline、Windsurf 等",
+    "支持惰性克隆远程 PostgreSQL（copy-on-read），仅先镜像 schema，读取回源、写入保留在本地并检测源变更"
+   ],
+   "use_cases": [
+    "让 AI 编码代理在隔离分支上执行迁移与数据变更，出错时回滚到指定提交",
+    "在本地以 Docker 容器方式运行多版本数据库并直接执行 SQL 查询",
+    "通过 gfs lazy clone 惰性克隆远程 PostgreSQL 库用于本地开发与读取"
+   ]
+  },
+  "sha": "5c7a96502b10",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fd78d9792c34": {
+  "identity": {
+   "one_liner": "SurveyJS 与 ASP.NET Core 的后端集成示例集，含 18 个可运行示例",
+   "review": "该仓库以 ASP.NET Core 应用形式提供 SurveyJS 后端集成示例，涵盖保存/恢复答卷、文件上传、实时协作、仪表盘、PDF 生成、AI 翻译与数据抽取。技术栈为 Minimal API、Razor Pages、EF Core 与 SQLite，需 .NET 10 SDK，部分服务端工作流示例依赖 Docker 运行的 SurveyJS 服务。适合需要在 .NET 后端接入 SurveyJS 的开发者参考。",
+   "highlights": [
+    "提供 18 个可运行的后端集成示例，包括响应保存与恢复、文件上传、实时协同编辑、仪表盘、PDF 生成、AI 翻译和数据抽取",
+    "基于 Minimal API、Razor Pages、Entity Framework Core 和 SQLite，首次启动时通过迁移创建并填充数据库",
+    "包含 xUnit 测试、契约测试和 Playwright 浏览器测试，支持 Docker Compose 部署及代理环境下的 WebSocket 配置"
+   ],
+   "use_cases": [
+    "为 ASP.NET Core 应用接入 SurveyJS 表单的保存、恢复与文件上传功能提供起点代码",
+    "搭建包含 WebSocket 协同编辑或多人文档填写功能的应用",
+    "在本地或 Docker 环境中运行和验证 SurveyJS 服务端工作流，如响应校验、JSON Schema 检查与 PDF 生成"
+   ]
+  },
+  "sha": "fd78d9792c34",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6059151b1694": {
+  "identity": {
+   "one_liner": "Rails 的 SQL 虚拟 actor 库，单记录上实现串行调用与持久状态",
+   "review": "Solid Objects 是一个 Ruby on Rails 的 SQL 虚拟 actor 库，每个 actor 拥有稳定身份和持久状态，方法调用在同一身份上按序执行，状态与提醒、消息、副作用随事务写入应用已有的 SQLite、PostgreSQL 或 MySQL 数据库，无需 Redis 或独立 actor 服务。适用于需要在单条记录上避免竞态的 Rails 应用。投递语义为 at least once，外部效果需自行幂等去重；异步工作需运行 solid_objects 运行时进程。",
+   "highlights": [
+    "同一 actor 身份的调用按序执行，不同身份可并发运行；单次成功调用将状态与提醒、消息、副作用、广播一并提交",
+    "提供到期提醒与重启恢复：运行时停止期间到期的提醒在重启后从 SQL 数据库中取出执行一次",
+    "提供 fencing 机制，过期租约的延迟提交会抛出 SolidObjects::LostActivation；效果恢复通过 emit 句柄与 on_recovery 回调原子退出被弃置的工作"
+   ],
+   "use_cases": [
+    "票务预留与过期持锁：多个进程同时为同一事件抢票时，单 actor 串行调用防止超卖",
+    "购物车与结账恢复：支付超时或应用重启后，由 actor 内的定时提醒继续恢复流程",
+    "每客户按序任务、会话过期、低速率配额等需要单一可识别对象按序处理请求或稍后唤醒的场景"
+   ]
+  },
+  "sha": "6059151b1694",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7f4c8e8fe7e": {
+  "identity": {
+   "one_liner": "SQL 入门教学书《SQL Введение》，Markdown 源码经 Pandoc 生成 PDF/EPUB",
+   "review": "这是一本面向零基础读者的 SQL 入门电子书项目，仓库存放书籍的 Markdown 手稿与构建脚本，通过 Pandoc 和 Typst 从源码生成俄语版 PDF 与 EPUB。内容按章节递进，涵盖关系表、SELECT、WHERE 过滤、ORDER BY 排序、GROUP BY 分组与聚合函数。目前仅发布俄语版，英语版尚未发布；采用 CC BY-NC 4.0 许可，禁止商用。",
+   "highlights": [
+    "内容涵盖关系数据库基础、数据类型、SELECT、WHERE、ORDER BY、GROUP BY、聚合函数等 SQL 主题",
+    "手稿以 Markdown 编写并按章节组织，使用 Pandoc 与 Typst 构建生成 PDF 和 EPUB 两种格式",
+    "构建脚本 scripts/build.sh 可本地运行，生成文件输出至 output/ 目录，不提交到仓库"
+   ],
+   "use_cases": [
+    "无编程或数据库经验的初学者从头学习 SQL 基础",
+    "需要在电子阅读器或打印离线阅读的俄语版读者",
+    "想从 Markdown 源码自行构建电子书多格式版本的用户"
+   ]
+  },
+  "sha": "d7f4c8e8fe7e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e38597560a1": {
+  "identity": {
+   "one_liner": "基于契约先行的 TypeScript 全栈后台模板，内置后台模块",
+   "review": "Verluma 是一套 TypeScript 全栈模板，含 React 管理台和 Fastify 后端，自带用户、角色、会话、字典、公告、审计等模块。前后端契约由 Zod 定义，权限用 Cedar 加数据范围两步检查，支持 pnpm context 辅助查找代码、template create 从模板生成新工程，并提供 verluma.lock 机制按补丁选择性采纳上游修复。需 Node.js >=26 与 pnpm。",
+   "highlights": [
+    "前后端契约由 Zod 定义，oRPC 调用类型与 OpenAPI 文档共用同一份定义，公开只读接口可作为 MCP 工具",
+    "支持从模板生成新工程，可按 --without 参数裁剪模块，生成器会重建注册表、路由树、Cedar Schema 和初始迁移",
+    "提供 verluma.lock 与 updates/patch/diff 子命令，用于在派生工程中查看和选择性应用上游修复"
+   ],
+   "use_cases": [
+    "需要从模板快速生成包含用户、权限、审计等模块的 TypeScript 全栈项目",
+    "派生自该模板的工程需要按需采纳上游修复并比对单文件差异",
+    "开发助手辅助开发时，用 pnpm context 定位页面、接口与测试，并用 pnpm verify --changed 运行改动相关的检查"
+   ]
+  },
+  "sha": "1e38597560a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8a1fe649e0a": {
+  "identity": {
+   "one_liner": "Rust 编写的 gpodder.net 兼容播客同步服务器，可自托管",
+   "review": "rpodder 是一个用 Rust 编写、兼容 gpodder.net API 的播客同步服务器，用于在多台设备间同步播客订阅和播放进度，适配 AntennaPod、gPodder、Kasts 等客户端。支持 PostgreSQL 与 SQLite 双数据库，提供内嵌 Web 界面、OIDC 单点登录、多架构 Docker 镜像和 Helm chart，可部署在树莓派等小型设备。配置经环境变量或 TOML 文件，默认端口 3005，采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "实现完整 gpodder API，涵盖订阅、episode actions、设备、同步分组、收藏等端点，兼容 AntennaPod、gPodder、Kasts 等客户端",
+    "支持 PostgreSQL 与 SQLite 双数据库、amd64/arm64 双架构镜像、Helm chart 部署及内嵌 Web 界面",
+    "提供 OIDC/OAuth2 单点登录、注册模式控制（开放/关闭/邀请制）、Prometheus 指标及 OPML/TXT/JSON 导出"
+   ],
+   "use_cases": [
+    "自托管播客同步服务，在手机与桌面客户端间同步订阅和播放进度",
+    "需要 SSO/OIDC 集成或多用户实例的团队/家庭服务器部署",
+    "在树莓派等低功耗设备上以 SQLite 单容器运行播客服务器"
+   ]
+  },
+  "sha": "f8a1fe649e0a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eecc0174e36b": {
+  "identity": {
+   "one_liner": "面向直播粉丝社区的全栈开源项目：虎牙实时数据看板与可 Fork 共建的主播内容站。",
+   "review": "该项目为直播公会与粉丝社区提供虎牙实时数据看板、8 座可由粉丝 Fork 修改并通过 PR 合并上线的主播独立内容站，以及 B 站切片定时同步与水友协作后台。技术栈为 Node.js 与 PostgreSQL 16（pg_trgm 中文检索），前端无构建依赖，支持 Docker Compose 部署；MIT 协议仅覆盖原创代码，不含主播肖像与二创素材的商业使用许可。",
+   "highlights": [
+    "通过 collector.mjs 订阅虎牙 WebSocket 推送，以 500ms 批量事务写入 PostgreSQL 16，含 5 分钟 Make-before-break 重连与 60 天明细滚动清理",
+    "stars/ 目录下 8 座主播分站彼此隔离，粉丝可单独修改文件夹提交 PR，并支持 node dev-preview.mjs 免数据库本地预览",
+    "包含水友账号、牛币商城、认证考试、RBAC 多管理员后台，内置敏感词拦截、隐私隐藏名单与操作审计日志"
+   ],
+   "use_cases": [
+    "粉丝社区为特定主播搭建并协作维护独立内容站",
+    "对虎牙直播间弹幕与礼物数据进行实时采集、检索与可视化分析",
+    "非商业粉丝社区的切片聚合、应援墙与投稿审核运营"
+   ]
+  },
+  "sha": "eecc0174e36b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b46a29f53612": {
+  "identity": {
+   "one_liner": "固定视野双臂营销A/B实验分析工具，含统计核、PostgreSQL API与Next.js界面",
+   "review": "ExperimentLift 用于设计和解读固定视野双臂营销实验，由 Python 统计核、需 PostgreSQL 16 和 OIDC 认证的 API、Next.js 应用及人工审批的 AI 提案流程组成。统计核支持确定性分配、意向处理分析、SRM/缺失结果检查与 Newcombe 区间。CLI 可脱离数据库独立运行，示例数据为合成数据，MIT 许可，当前版本 v0.2.0。",
+   "highlights": [
+    "统计核实现冻结修订配置、确定性分配、去重证据与固定视野意向处理分析，含 SRM/缺失结果门控、score/Fisher 检验和 Newcombe 区间",
+    "Durable API 基于 PostgreSQL 16 迁移，提供 OIDC 身份与工作区成员、幂等分配/摄取及不可变报告哈希历史",
+    "CLI 无需数据库、身份服务或 API 密钥，支持 markdown/json 输出；AI 提案为提供方中立且需人工审批"
+   ],
+   "use_cases": [
+    "固定视野双臂营销实验的设计与证据解读",
+    "需要幂等实验分配与不可变报告历史的工作区管理",
+    "本地无依赖的统计流程验证与合成场景分析"
+   ]
+  },
+  "sha": "b46a29f53612",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30070f72c453": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 16 的事务型强化学习环境与 AI Agent 可靠性基准",
+   "review": "EnterpriseSim 在 PostgreSQL 16 上模拟含 504 超时与并发后台写入的事务型企业环境，包含 83 个任务、95 个 MCP 工具和 101 个 REST 端点，评分基于 SQL 状态独立校验。面向 RL 训练与评测研究者，通过 Docker Compose、Gymnasium 接口或 MCP server 运行；83 个任务中仅 26 个公开，其余为受保护评测集，训练默认限制在 dev_public 拆分。",
+   "highlights": [
+    "提供 Gymnasium 兼容的 EnterpriseSimEnv 及 HTTP gym server（:8010），可接入 TRL、verl、Inspect AI 等训练与评测框架",
+    "通过 MCP（stdio/sse）向 Claude Code、Cursor 等客户端提供任务级工具，含 B3-Gov 提交前校验门（p99 <10ms）",
+    "支持确定性数据库重放与 SQL 独立评分，不依赖 LLM 评审"
+   ],
+   "use_cases": [
+    "评测 AI Agent 在含 504 超时与并发写入场景下的事务处理可靠性",
+    "为 RL 训练流水线提供带隔离数据库的环境接口",
+    "通过 MCP server 测试编码类客户端工具的端到端任务执行"
+   ]
+  },
+  "sha": "30070f72c453",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "231152b4daa8": {
+  "identity": {
+   "one_liner": "基于 ZoneTree 存储引擎、采用 SQLite 方言与严格类型的 .NET 嵌入式 SQL 数据库",
+   "review": "ZoneTree.Sql 是一个运行于 .NET 应用进程内的嵌入式 SQL 数据库，基于 ZoneTree 存储引擎实现，使用 SQLite SQL 方言并强制严格列类型。它通过 MVCC 提供一致性快照，默认使用可串行化隔离级别的 ACID 事务。可通过 ADO.NET、Dapper、原生 C# API 或 ZoneTree.Sql.Mapper 访问，支持 Native AOT 与裁剪，唯一包依赖为 ZoneTree。数据库以目录形式存储，自用存储格式，需通过导出 SQL 再导入的方式迁移 SQLite 数据。",
+   "highlights": [
+    "支持 MVCC 与默认可串行化隔离级别的 ACID 事务，允许并发写入者与并行分析查询",
+    "通过 sqllogictest 测试，通过 5_939_712 条 SQLite 记录，仅 82 条与 CASE/COALESCE 混合类型解析相关的例外",
+    "支持 DECIMAL/UUID/DATE 等严格类型、JSON 操作符、窗口函数、递归 CTE、外键级联、生成列、触发器，以及用 C# 扩展的标量/聚合/窗口/表值函数和自定义排序规则"
+   ],
+   "use_cases": [
+    "需要在 .NET 应用内嵌数据库并要求严格类型与事务保证的场景",
+    "需要并发写入与多核并行分析查询（如报表聚合）的应用",
+    "需从 ADO.NET、Dapper 或源生成映射器访问数据库的 C# 项目"
+   ]
+  },
+  "sha": "231152b4daa8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e47c05ff3f54": {
+  "identity": {
+   "one_liner": "一个以蓝图驱动、分阶段测试构建完整网站系统的 Agent 技能",
+   "review": "Nomsmin 是运行于 Claude Code、Codex、Cursor、Gemini CLI 等编码代理中的 Agent 技能，用于生成 Next.js 前端、Postgres 数据库及含角色、2FA、审计日志的管理后台。其流程为先输出页面、按钮、权限和表结构的蓝图供用户确认，再逐阶段构建、测试并提交。安装通过 npx nomsmin 或各代理的插件命令完成，需 Node 18+。它还提供支付、品牌配置及安全测试报告等能力。",
+   "highlights": [
+    "支持生成含超级管理员、管理员、版主三种角色、2FA 与审计日志的管理后台，后端集成 Stripe、SSLCommerz、bKash 和货到付款",
+    "构建前生成蓝图展示每个页面、按钮、权限和表结构，每个构建阶段经测试并提交后再进入下一阶段，提供 Basic、Intermediate、Advanced 三档构建级别",
+    "发布前对预发布站点运行基于蓝图生成的安全测试并修复高危及严重问题，生成 security-report.md 及 90 天自检证书"
+   ],
+   "use_cases": [
+    "为商店、预约、SaaS 等完整网站系统从需求描述生成可运行的代码和管理后台",
+    "为已有项目生成含安全评分与上线就绪评分的差距报告并增量构建",
+    "为健身房、诊所、学校、餐厅等行业生成配套的功能包"
+   ]
+  },
+  "sha": "e47c05ff3f54",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a0675a908ac": {
+  "identity": {
+   "one_liner": "多租户开源工作区平台，用于团队请求、任务与原子审批。",
+   "review": "Orbitdesk 是面向中小团队的多人工作区平台，提供成员邀请、工作项（请求/任务）、评论、附件、单阶段原子审批、不可变审计记录与幂等通知。采用 npm workspaces 单体仓库：Express API 加 Next.js 前端，数据存 PostgreSQL 16，Redis 7 与 BullMQ 负责任务与限流，支持 Docker Compose 自托管及 AWS ECS Fargate 部署蓝图。",
+   "highlights": [
+    "提供多租户工作区、工作项、单阶段原子审批与不可变审计记录",
+    "通过事务性 outbox 与 BullMQ 实现幂等的通知发送，含 S3/SES/SMTP 适配器",
+    "支持 Docker Compose 自托管、AWS ECS Fargate Terraform 部署蓝图及 OpenTelemetry 可观测性"
+   ],
+   "use_cases": [
+    "中小团队管理成员邀请、请求与任务的日常工作流",
+    "需要审批决定留存完整审计历史的场景",
+    "自托管部署并接入邮件（SES/SMTP）与对象存储（S3）的团队工作区"
+   ]
+  },
+  "sha": "0a0675a908ac",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd3db1d6e4c2": {
+  "identity": {
+   "one_liner": "基于 PG-19 语料的全文检索与原文阅读研究界面",
+   "review": "Folio Index 是面向 Google DeepMind PG-19 历史书籍语料的检索研究界面，由 Next.js 前端、Go API 和 Rust 词法搜索服务组成。它用 Tantivy 索引实现 BM25 排序检索与精确短语匹配，支持按出版时期和数据集 split 过滤，阅读器按 Unicode 字符偏移定位原文并生成多格式引文。开发样本仅 102 本书，不含语义检索与评测基准。",
+   "highlights": [
+    "基于 Tantivy 的 BM25 全文检索，支持大小写不敏感的精确短语匹配，可按出版时期与 train/validation/test split 过滤",
+    "源阅读器按 Unicode 字符偏移定位原文，引文可导出纯文本、Markdown、BibTeX、RIS、CSL-JSON、APA、MLA、Chicago 格式",
+    "提供语料校验脚本（核对段落偏移）与 IR 排序指标评测 CLI，支持 Parquet/DuckDB 语料分析工件"
+   ],
+   "use_cases": [
+    "数字人文领域的 PG-19 历史书籍文本检索与段落溯源阅读",
+    "需要可复现字符偏移引用与多格式引文导出的语料研究工作流",
+    "构建个人或研究级的全文检索索引并配合 qrels 运行 IR 排序评估"
+   ]
+  },
+  "sha": "bd3db1d6e4c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

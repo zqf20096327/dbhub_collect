@@ -3862,5 +3862,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d3c3d7c481b5": {
+  "identity": {
+   "one_liner": "自托管 YouTube 订阅收件箱，读取 RSS 聚合已关注频道视频",
+   "review": "YT Zero 是一个自托管应用，读取 YouTube 公开 RSS feed，将已关注频道的新视频汇总为一个时间线收件箱，状态数据存储在本地 SQLite 或 PostgreSQL 数据库中，不需要 Google 账号或 API 密钥。它提供稍后观看、归档、标签规则、本地播放列表、多配置文件及可选的 yt-dlp 下载功能；注意 README 声明该项目已不再积极开发，仅偶尔发布修复。",
+   "highlights": [
+    "读取公开 YouTube RSS feed 获取已关注频道视频，无需 Google 账号或 YouTube Data API key",
+    "支持 SQLite（单实例）和 PostgreSQL（可多 HTTP 副本加单个后台 worker）部署，提供 Docker 镜像与原生安装方式",
+    "提供标签与规则、稍后观看桶、归档、本地播放列表、多配置文件、儿童配置文件（观看时长限制与内容限制）及本地统计视图 Pulse"
+   ],
+   "use_cases": [
+    "想按时间线集中查看已关注频道新视频、避免推荐流的个人观看管理",
+    "家庭或多用户共用一个自托管实例，通过配置文件与认证模式（共享登录、OIDC、代理头等）隔离状态",
+    "配合 yt-dlp 做计划性下载与离线观看，或接入现有 TubeArchivist 归档作为视频源"
+   ]
+  },
+  "sha": "d3c3d7c481b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a669437dcc33": {
+  "identity": {
+   "one_liner": "自托管的网络犯罪调查案件系统，以断言账本锚定每条社会网络关系与WORM证物。",
+   "review": "NocTORnal 是面向网络犯罪调查人员的自托管案件系统（Python 3.12+/FastAPI/Postgres 16，AGPL v3），用于构建人员、身份、团伙及其信任关系的社会网络图。每个节点属性与关系须写入携带来源、Admiralty 评级和时间戳的断言账本，由数据库触发器强制执行，并可追溯到双重哈希、写入一次的证物及追加式 custody 账本。README 强调正式使用前需法律审查，仅建议先用合成数据运行。",
+   "highlights": [
+    "图写入由数据库触发器强制关联断言账本，账本条目包含来源、Admiralty 可靠性评级与时间戳",
+    "证物以 SHA-256 与 BLAKE3 双重哈希并在读写/导出时复核，custody 账本为追加式哈希链；案件支持 TLP 分类与结构化发布门槛",
+    "内置 SNA 计算（Leiden、中介中心性、Burt 约束、key-player 分析）及 ACH 矩阵和可拖动时间轴投影"
+   ],
+   "use_cases": [
+    "勒索软件附属结构与初始访问经纪人的身份归并与关系梳理",
+    "商业电子邮件欺诈调查中的邮件链、钓鱼页面与通话记录取证",
+    "欺诈与钱骡网络的社交层分析及可经受披露审查的报告输出"
+   ]
+  },
+  "sha": "a669437dcc33",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5a8f9cabf5e": {
+  "identity": {
+   "one_liner": "基于 schema 文件对 Python/TypeScript/Go 原生 SQL 做静态类型检查与 lint 的工具",
+   "review": "SQLTy 读取仓库中的 schema 转储或迁移文件，从 SQL 语句中提取行类型和参数类型，并按 80+ 规则检查查询问题，检查过程不需要连接运行中的数据库。支持 Python 的 --sql 字符串与 SQL[T]、postgres.js 等模板以及 .sql 文件。处于 Beta 阶段，不读取 dbt/Jinja 模板或运行时拼接的 SQL。",
+   "highlights": [
+    "无需运行数据库，直接从 schema 文件读取行类型与参数类型",
+    "提供 80+ 条 lint 规则，覆盖 select-star、join fan-out、无 WHERE 写入、迁移锁表等场景",
+    "通过 uvx/npm/brew 安装，支持 VS Code/Zed/Neovim 等编辑器的语言服务器，输出 file:line 格式供 CI 与编码代理使用"
+   ],
+   "use_cases": [
+    "在 CI 或 pre-commit 中对 PostgreSQL/SQLite/MySQL 的原生 SQL 做类型与 lint 检查",
+    "迁移变更列可空性后，检测受影响的查询与行类型",
+    "为 Python mypy/Pyright 和 TypeScript 模板查询提供行类型标注"
+   ]
+  },
+  "sha": "e5a8f9cabf5e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "940ddb85081b": {
+  "identity": {
+   "one_liner": "运行在 Next.js 应用内的开源 CMS，内置可视化页面构建器",
+   "review": "Nextly 是一款 MIT 许可、处于 alpha 阶段的开源 CMS，运行在开发者自己的 Next.js 应用内，内容存于自有数据库（PostgreSQL/MySQL/SQLite）。开发者用代码或管理后台定义内容类型，客户与营销人员通过拖拽页面构建器编辑内容。安装需 Node.js 22.x 及以上与支持 App Router 的 Next.js；alpha 阶段 API 可能变动，生产环境建议锁定精确版本。",
+   "highlights": [
+    "内容类型可在代码或管理后台定义，统一汇入同一运行时、后台与 API；支持草稿、版本历史、定时发布（Content Release 最多 200 篇）、多语言、基于角色的权限与字段级读写规则",
+    "通过 npx create-nextly-app 一条命令创建项目，默认含页面构建器、SEO 与 Form Builder 插件，默认数据库为 SQLite；也可加入已有 Next.js 应用",
+    "提供 Direct API（直接读数据库）、REST API、签名 Webhook、插件 SDK，以及本地磁盘/S3/Vercel Blob 三种媒体存储方式"
+   ],
+   "use_cases": [
+    "开发者搭建站点后交由客户或营销人员在管理后台通过拖拽自行编辑内容与页面",
+    "作为 headless CMS，通过 REST API 为另一个前端提供内容",
+    "需要多语言、定时批量发布、审校流程等内容管理能力的 Next.js 项目"
+   ]
+  },
+  "sha": "940ddb85081b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45fd30e6c416": {
+  "identity": {
+   "one_liner": "小米运动健康数据本地同步工具：登录后经逆向接口拉取数据存入SQLite并提供HTTP接口与看板",
+   "review": "该项目用于将使用者本人小米运动健康账号中的健康数据同步到本地 SQLite，并提供 Flask HTTP 网关（127.0.0.1:8567）与 Web 看板，覆盖步数、心率、睡眠分期、运动记录等 17 类数据键与 30 余个接口。支持水位增量同步、游标断点续传、401 自动续期重试与去重。非官方 API，凭据需自行提取，部分线上功能尚未验证。",
+   "highlights": [
+    "支持全量回填（时间窗+游标翻页、多线程）、水位变更流增量同步与时间窗补拉，游标持久化且重跑幂等",
+    "提供 30+ HTTP 路由，含多维查询（key×时间窗×数据源×去重）、服务端聚合与 CSV 导出",
+    "实现账号密码登录（含验证码与短信/邮箱 2FA）、passToken 免密续期、rooted 设备导入三种会话方式，401 时自动续期并重试"
+   ],
+   "use_cases": [
+    "个人健康数据备份与 CSV 导出",
+    "接入自建仪表板或 Home Assistant、Grafana、Obsidian 等工具做数据集成",
+    "小米运动健康接口与数据格式的逆向研究"
+   ]
+  },
+  "sha": "45fd30e6c416",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f807f7e04ac": {
+  "identity": {
+   "one_liner": "自托管斯柯达车辆行程追踪、充电记录与远程控制工具",
+   "review": "Skoda Mate 是一个自托管应用，通过斯柯达官方公共 API（MyŠkoda 应用生成的 API 密钥认证，无需账号密码）读取车辆数据，自行推导行程与充电记录并计入本地 SQLite 数据库。功能包含行程与充电费用、油电状态、统计、地图与地点、充电与空调远程控制、最多五辆车，并支持经 MQTT 对接 Home Assistant、webhooks 与 evcc。适用于拥有斯柯达车辆并希望本地保存数据的个人用户；仅限私人使用，能力受官方 API 限制。部署通过 Docker Compose 或 Unraid 完成，并提供无需账号的演示模式。",
+   "highlights": [
+    "使用斯柯达官方公共 API，以 MyŠkoda 应用生成的 API 密钥认证，不涉及账号密码",
+    "行程与充电记录存于本地 SQLite 数据库，支持最多五辆车",
+    "提供充电与空调远程控制，可通过 MQTT 对接 Home Assistant，支持 webhooks 与 evcc"
+   ],
+   "use_cases": [
+    "记录斯柯达车辆的行程、充电及费用历史并本地保存",
+    "通过 Home Assistant 或 evcc 集成车辆充电与空调控制",
+    "通过 Docker 运行演示模式（DEMO=1）在无账号情况下查看界面功能"
+   ]
+  },
+  "sha": "1f807f7e04ac",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cbd2608521e5": {
+  "identity": {
+   "one_liner": "基于 LangGraph 的开源 AI 聊天助手，含工具调用、RAG 与多线程会话",
+   "review": "OpenGPT 是一个自托管的开源 AI 工作区，后端为 FastAPI + LangGraph，前端为 React 18 + Vite，数据持久化在 MySQL。它通过设置接入任意 OpenAI 或 Anthropic 兼容端点（含 Ollama 等本地模型），提供流式聊天、工具调用、Deep Research、文档问答（FAISS RAG）、编码代理与 MCP 连接器。聊天、深度研究和博客写作依赖模型的 tool calling 能力；Agent 页面目前为预览状态，官方注明尚未充分测试。支持 Docker 一键运行或脚本/手动启动。",
+   "highlights": [
+    "支持任意 OpenAI 或 Anthropic 兼容模型端点，包括 Ollama、LM Studio 等本地模型",
+    "基于 FAISS 与本地 HuggingFace 嵌入实现多文件文档问答（RAG），会话持久化于 MySQL",
+    "提供工具调用（搜索/天气/股票/计算器）、Deep Research、编码代理与 MCP 连接器接入"
+   ],
+   "use_cases": [
+    "自托管个人 AI 聊天与文档问答工作区",
+    "多步骤研究报告与博客文章生成",
+    "在项目文件夹中读写代码并执行命令的编码辅助任务"
+   ]
+  },
+  "sha": "cbd2608521e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2dc66a157ba": {
+  "identity": {
+   "one_liner": "基于 Python、TIR 框架和 Selenium 的 TOTVS Protheus ERP 功能自动化测试套件",
+   "review": "该仓库面向 TOTVS Protheus ERP 的功能自动化测试，使用 Python、TIR 框架、unittest/pytest 与 Selenium 构建，覆盖采购、人事、固定资产、CSA 和会计等模块的传统 MDI 与 PO-UI 界面。测试通过 config.json 配置环境连接信息，运行后生成截图、日志以及 JSON/Markdown 报告。项目定位为 QA 学习与实验环境，运行需 Windows、Python 3.12+ 及可访问的 Protheus Webapp。",
+   "highlights": [
+    "覆盖 SIGAGPE、SIGACOM、SIGAATF、SIGACSA、SIGACTB 等模块，包含 75 个 Python 测试文件与 14 个已文档化的功能用例",
+    "支持传统 Webapp 界面和 PO-UI（Angular）组件的自动化，包括菜单、过滤器、表格、选项卡、开关及 Shadow DOM",
+    "提供 TirReportAgent 记录执行过程，生成含截图、日志、执行时长和失败 traceback 的 JSON 与 Markdown 报告"
+   ],
+   "use_cases": [
+    "对 Protheus ERP 的增删改查流程（如 MATA010 产品注册、GPEA010 等人事例程）执行自动化回归验证",
+    "对 PO-UI 界面的采购需求等业务流程进行界面自动化测试，生成可审计的截图与日志证据",
+    "作为 TIR 框架与 Selenium 在 TOTVS 生态中的 QA 学习与实验项目库"
+   ]
+  },
+  "sha": "a2dc66a157ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48c4cce6ff37": {
+  "identity": {
+   "one_liner": "部署于自托管主机的免费电视数字菜单看板，基于 PHP 和 SQLite/MySQL",
+   "review": "WD Dijital Menü 是面向咖啡馆和餐厅的数字菜单看板软件，部署在自有主机上，通过管理面板维护产品、价格与促销，电视端屏幕最迟 30 秒自动刷新。要求 PHP 8.0+、PDO（SQLite 或 MySQL）与 mbstring；采用 CC BY-NC-SA 4.0 许可，禁止售卖或随付费打包分发；屏幕文字为土耳其语，管理面板支持土/英双语。",
+   "highlights": [
+    "支持多屏幕，每台电视有独立地址，可分别显示菜单、促销或指定分类",
+    "提供三类屏幕布局（菜单+促销/仅菜单/仅促销）、三种主题及横竖屏支持",
+    "促销幻灯可嵌入 YouTube、Vimeo 或直接 .mp4/.webm 视频链接，视频无法播放时回退为图片和文字"
+   ],
+   "use_cases": [
+    "用智能电视浏览器、Android TV 盒子或树莓派 kiosk 模式显示菜单的咖啡馆与餐厅",
+    "需要在管理面板批量按百分比或金额调整分类价格并预览新旧价格的场景",
+    "通过收银台屏幕或橱窗全屏轮播限时促销（支持按日、时段、日期范围配置）的门店"
+   ]
+  },
+  "sha": "48c4cce6ff37",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3909,5 +3909,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "01355465e0e5": {
+  "identity": {
+   "one_liner": "单二进制 Rust AI 搜索引擎与 MCP 服务器，提供 BM25/向量/混合检索",
+   "review": "XERJ 是一个本地优先的搜索引擎和 MCP 服务器，用单个 Rust 二进制索引代码、文档、日志、JSONL/CSV 和 PDF，支持 BM25 全文、向量与混合检索及代码搜索，对外提供 Elasticsearch 兼容 API。自 rc.101 起，发行版二进制内置专有的 XERJ Query 模型（基于 /_facts API，将问题编译为可执行的小程序），该部分源码不在仓库中；引擎本体为 Apache-2.0。支持 Claude Code、Cursor 等 MCP 客户端，Corpus Hub 提供参考记忆语料库。",
+   "highlights": [
+    "单二进制支持代码、文档、日志、JSONL/CSV、PDF 索引，提供 BM25 全文、向量与混合检索及代码搜索",
+    "提供 Elasticsearch 兼容 API 与 /_memory 代理记忆端点，兼容 Claude Code、Cursor 及任意 MCP 客户端",
+    "发行版二进制（rc.101+）含 XERJ Query 模型，离线在 CPU 上运行；该模型 crate 为专有，不在仓库源码内"
+   ],
+   "use_cases": [
+    "为编码代理建立参考编码流程：克隆并索引相关开源仓库，在写代码前检索既有实现",
+    "为代理提供本地记忆（/_memory 命名空间）与 RAG 检索后端",
+    "需要 Elasticsearch 兼容 API 但不想运行 JVM 的本地部署场景"
+   ]
+  },
+  "sha": "01355465e0e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec002cd3fee6": {
+  "identity": {
+   "one_liner": "面向 Windows 10/11 的 3D 游戏引擎工具集，覆盖世界构建、脚本与资产管线",
+   "review": "Lumberyard 是一个运行于 Windows 10/11 的 3D 游戏引擎参考项目，采用 MIT 许可证分发。它提供地形与植被编辑、关卡流送、Script Canvas 可视化脚本与 Lua 脚本、带依赖追踪与热重载的资产处理器，以及 Gem 模块化扩展系统。1.28 版本将编辑器脚本环境升级到 Python 3.11.9 并移除旧版 Wwise 音频存根，升级时需迁移音频 XML 与设置路径。",
+   "highlights": [
+    "世界构建工具集，支持地形、植被与关卡流送",
+    "Script Canvas 可视化脚本与 Lua 脚本双通道，配合延迟着色、全局光照渲染器",
+    "Gem 模块化扩展系统与 Package Builder，可生成 Windows、主机与 Linux 部署包"
+   ],
+   "use_cases": [
+    "需要地形编辑、光照贴图烘焙与关卡流送的 3D 游戏世界构建",
+    "通过 Gem 系统集成第三方中间件并扩展引擎功能",
+    "Asset Processor 可指向共享工作区，与编辑器分机运行以协作处理资产"
+   ]
+  },
+  "sha": "ec002cd3fee6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e5a1cd8c9d19": {
+  "identity": {
+   "one_liner": "通过 Telegram 和 WebUI 监控管理 VPS 的 Python Aiogram 机器人",
+   "review": "该项目是基于 Python 3.10+ 与 Aiogram 3.x 的服务器管理机器人，配套 WebUI/PWA 面板，采用 Agent-Client 架构，可从单一入口管理多台远程节点。面向系统管理员、DevOps 与主机服务商，提供 CPU/RAM/磁盘指标、SSH 网页终端、systemd 服务控制、备份与账单提醒。数据库使用 SQLite，支持 Docker Compose 或 Systemd 部署，要求 Ubuntu 20.04+/Debian 11+，最低 1 GB 内存。",
+   "highlights": [
+    "支持多节点管理，采集 CPU、RAM、Disk、Network 实时指标（HTTP / ICMP ping）",
+    "提供 WebUI 的 SSH 网页终端、systemd 服务启停管理、定时备份与 Telegram 内更新",
+    "支持 Telegram Login (OIDC) 登录、Web Push 通知、Fail2Ban 集成与审计日志"
+   ],
+   "use_cases": [
+    "从 Telegram 或移动端 PWA 集中监控多台 VPS 的资源与可用性",
+    "通过网页终端远程执行 SSH 管理与 systemd 服务运维",
+    "管理节点租期付款提醒、备份计划与服务器登录告警"
+   ]
+  },
+  "sha": "e5a1cd8c9d19",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "397b5a8d1ef2": {
+  "identity": {
+   "one_liner": "Go 编写的自托管 OAuth2/OIDC 身份提供方，单二进制内嵌 SQLite。",
+   "review": "Autentico 是用 Go 实现的自托管 OAuth2/OIDC 身份提供方，以单个二进制加一个 SQLite 文件运行，覆盖登录、MFA、Passkey、会话管理、令牌签发与管理界面，无需外部数据库或缓存。支持 Authorization Code + PKCE、RS256 签名 JWT、令牌内省与撤销、OIDC Discovery，并提供 Keycloak 兼容路径。README 明确说明其不适用于需要横向扩展、多区域部署或 SCIM/LDAP 联邦的场景。",
+   "highlights": [
+    "单二进制内嵌 SQLite 运行，含编译进二进制的 React 管理界面，无需外部数据库、Redis 或消息队列",
+    "实现 Authorization Code + PKCE（默认强制 S256）、Refresh Token、Token Introspection（RFC 7662）、Token Revocation（RFC 7009）、OIDC Discovery、JWK Set 及 Back-Channel Logout",
+    "支持密码、Passkey（WebAuthn）、TOTP MFA、邮件 OTP 三种认证模式，可在运行时切换；另提供 Keycloak 兼容的协议路径"
+   ],
+   "use_cases": [
+    "需要 OAuth2/OIDC 登录的内部工具、自托管应用及小型团队产品",
+    "需要真实 OIDC 提供方作为测试夹具的 CI 与测试套件（README 称启动约 375ms）",
+    "从 Keycloak 迁移或评估 OIDC 协议实现时的本地运行环境"
+   ]
+  },
+  "sha": "397b5a8d1ef2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f27a2e17eef5": {
+  "identity": {
+   "one_liner": "面向 Spring Boot 的事务性 Outbox Starter，提供多通道事件发布管道。",
+   "review": "这是面向 Java 21 与 Spring Boot 4.x / 3.2+ 的 Spring Boot Starter，实现事务性 Outbox 模式：业务在同一事务内写入事件，PostgreSQL 作为持久层，经内存或 Redis 唤醒队列分发到应用提供的 OutboxSink。每个通道是独立管道（表→队列→发布 worker→Sink），支持按通道分表、Micrometer 事件级指标与健康指示器。适用于需要在事务提交后可靠投递事件的微服务。",
+   "highlights": [
+    "支持多通道隔离管道，每通道独立表、队列与发布 worker，可经 fluent API 指定通道与事件类型",
+    "队列实现支持 memory（默认）、Redis 及 auto 自动解析（依据上下文中是否存在 StringRedisTemplate）",
+    "提供 Micrometer 指标（enqueue/dequeue/publish/recovery、队列压力 gauge）与名为 outbox 的健康指示器"
+   ],
+   "use_cases": [
+    "微服务在数据库事务内捕获领域事件并经 Kafka 等下游 Sink 发布",
+    "同一应用按业务域隔离多类事件（如 payments 与 webhooks 各自独立通道）",
+    "多实例部署下使用 Redis 共享唤醒队列分发待发布事件"
+   ]
+  },
+  "sha": "f27a2e17eef5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b68ce6bf87d": {
+  "identity": {
+   "one_liner": "自托管多人会议转录平台，含说话人分离、跨录音识别与 LLM 问答",
+   "review": "Diariz 是一个自托管的多人语音/会议转录平台，可在浏览器录制麦克风或系统音频，也可上传音视频文件，服务端用 WhisperX 做词级时间戳转录并用 pyannote 做说话人分离。它面向需要本地留存音频与转录的团队或个人，支持通过 OpenAI 兼容的 LLM 进行摘要、提取行动项和跨转录文本对话，声纹识别基于 SpeechBrain ECAPA，并提供声纹退出等 GDPR 相关选项。",
+   "highlights": [
+    "支持浏览器录制（麦克风、系统音频或混合）及多格式音视频上传，录制边录边流式上传到服务端",
+    "服务端 WhisperX 转录（large-v3、词级时间戳）+ pyannote 说话人分离，录制中可实时生成转录",
+    "SpeechBrain ECAPA 声纹 enrolled 后跨录音识别说话人，支持声纹退出与删除；可接 OpenAI 兼容 LLM 做摘要、行动项提取与转录问答"
+   ],
+   "use_cases": [
+    "需要将会议音频与转录数据留在自己服务器上的团队",
+    "跨多段录音识别并管理说话人、维护人员目录",
+    "对已有转录文本做摘要、提取行动项或使用自有 LLM 进行问答"
+   ]
+  },
+  "sha": "3b68ce6bf87d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "803d1cb73139": {
+  "identity": {
+   "one_liner": "面向 Kotlin 的 PostgreSQL 驱动、数据访问与迁移工具栈，直接实现 Wire Protocol v3.2",
+   "review": "Octavius 是一个 Kotlin 编写的 PostgreSQL 工具栈，包含 driver（直接实现 Wire Protocol v3.2，支持 COPY、LISTEN/NOTIFY、大对象、TLS）、client（会话与事务作用域、查询构建器、dynamic_dto）和 migrations（V/R 命名、校验和、advisory lock）等模块。要求 Java 21+、Kotlin 2.4+、PostgreSQL 18+，旧版服务器在登录时被拒绝。项目由单人维护，版本号不表示成熟度。",
+   "highlights": [
+    "driver 直接实现 PostgreSQL Wire Protocol v3.2，从 catalog 读取类型系统，支持 COPY、LISTEN/NOTIFY、Large Objects、TLS 与逻辑复制",
+    "migrations 模块基于驱动运行，支持 V/R 命名的 .sql 文件与 Kotlin 类、校验和、advisory lock 及自维护的历史表",
+    "提供 Spring Boot 4.x 自动配置模块 OctaviusTemplate，核心 driver 本身不含 Spring 依赖"
+   ],
+   "use_cases": [
+    "Kotlin 项目中需要直接以 SQL 查询并以 data class 承接结果的场景",
+    "应用自身负责管理连接、事务与 schema 迁移的服务端程序",
+    "通过 PgBouncer 事务池或在主备/多服务器环境中选择连接目标的部署"
+   ]
+  },
+  "sha": "803d1cb73139",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "366cdba4db4e": {
+  "identity": {
+   "one_liner": "自托管 NNTP 新闻组阅读器，单容器运行并提供现代 Web 界面。",
+   "review": "Wardroom 是一个面向文本新闻组的自托管阅读器，通过 NNTP 协议连接 Usenet 提供商或自建新闻服务器，以 Docker 单容器或 Windows 11 应用运行。文章按会话式线程展示并本地缓存（有大小限制），支持发帖、全文搜索、订阅与屏蔽。它不下载二进制文件或附件，需自备可访问的 NNTP 服务器。",
+   "highlights": [
+    "支持任意 NNTP 服务器，可按日期跳转查看历史讨论，按每日文章数对组排序",
+    "提供线程会话视图、订阅未读计数、本地全文搜索、发帖与跨组回复",
+    "以单个 Docker 容器部署（amd64/arm64，含树莓派），也可通过 winget 安装 Windows 11 应用，支持双因素认证"
+   ],
+   "use_cases": [
+    "在浏览器或树莓派等 arm64 设备上自托管访问 Usenet 文本组",
+    "阅读项目、公司或个人运行的独立 NNTP 新闻服务器讨论",
+    "浏览数十年的新闻组历史存档并检索已有文章"
+   ]
+  },
+  "sha": "366cdba4db4e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c8004b91e65": {
+  "identity": {
+   "one_liner": "越南 HRM 标准的 Windows 桌面人事管理软件，基于 .NET 10 WPF 与 SQLite/Google Sheets 双存储。",
+   "review": "一款运行于 Windows（.NET 10 WPF）的人事管理演示软件，面向越南 HRM 业务场景，覆盖员工档案、考勤、请假/加班/预支审批、KPI 评估与按 TT200/TT133 的工资核算。数据可存本地 SQLite 离线使用，或存公司自有 Google Sheets/Drive 实现 15 秒自动同步；发行包不含预置账号与数据，首次打开需自建管理员账号。",
+   "highlights": [
+    "支持离线（SQLite 本地存储）与在线（Google Sheets/Drive，每 15 秒同步）两种数据模式，数据以 employees 表为单一来源",
+    "集成 5 个 AI API（Groq、Gemini、ChatGPT、Claude、本地 Ollama），支持 SSE 流式输出，API Key 经 Windows DPAPI 加密",
+    "工资计算联动考勤、请假、加班、KPI 与预支数据，自动计算 BHXH 与 TNCN 税，支持导出 Excel、银行转账文件、工资条 PDF 及会计分摊表"
+   ],
+   "use_cases": [
+    "无互联网环境下单机管理人事档案、考勤与工资",
+    "多台电脑通过公司 Google 账号协同录入并按 Gmail 分权",
+    "按越南 TT200/TT133 生成工资表、工资条与会计费用分摊 Excel"
+   ]
+  },
+  "sha": "3c8004b91e65",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12d7989185bd": {
+  "identity": {
+   "one_liner": "基于 NodeMCU ESP32 与双色 OLED 的复古迷你电脑，支持翻页信息、游戏与 MIDI 音乐。",
+   "review": "Tidbit 是一个 3D 打印外壳的复古造型迷你电脑，核心为 NodeMCU ESP32 加 0.96 英寸黄蓝双色 OLED。它展示天气、新闻、股票、时钟等翻页内容，内置五款游戏、8 复音 chiptune 合成器播放 SD 卡中的 MIDI 音乐，microSD 卡从正面软驱位插入。可通过蓝牙 LE 配对键盘鼠标，也支持三个实体按键操作；接入其 Wi-Fi 热点后可用网页管理文件、播放音乐与升级固件。电池供电并经 USB-C 充电。另有使用 Waveshare ESP32-P4 7 寸触摸板的 Tidbit 2 版本。固件可经浏览器在线安装或用 PlatformIO 自行构建。",
+   "highlights": [
+    "以 ESP32 驱动双色 OLED，显示天气、新闻、股票、时钟、日照地球等翻页内容",
+    "内置 Snake、Blocks、Bricks、2048、Hop 五款游戏，经 8 复音合成器播放 SD 卡 MIDI 音乐",
+    "提供网页文件管理器，支持上传、下载、重命名、删除及屏幕实时镜像"
+   ],
+   "use_cases": [
+    "自制硬件爱好者按 BOM（约 25–35 美元）组装桌面信息小屏",
+    "需要用浏览器一键安装固件、无需开发经验的项目体验",
+    "配合配套 Tidbit Keyboard/Mouse 或普通 BLE 键盘作为复古风格迷你终端使用"
+   ]
+  },
+  "sha": "12d7989185bd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3461,5 +3461,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b4a421c4015a": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 与 MCP 协议的 AI 智能体知识库，以 URI 图组织文档与检索。",
+   "review": "AKB 是一个面向 MCP 智能体的知识库服务，由 PostgreSQL 存储文档、表格与文件，通过 URI 图建立文档关联，提供稠密向量与 BM25 混合检索，并支持按 vault 的 RBAC 隔离。面向 Claude Code、Cursor 等 MCP 客户端。许可证为 BSL 1.1，可用 Docker Compose 或 Kubernetes 自托管；不内置知识整理自动化，事件经 Redis Stream 交由外部消费者处理。",
+   "highlights": [
+    "通过 MCP（Streamable HTTP 或 stdio 代理）提供文档读写、混合检索（dense+BM25 经 RRF 融合）、表格 SQL、知识图谱与权限管理工具",
+    "vault 隔离由 PostgreSQL ACL 实现，每个用户对应 PG 角色，每个 vault 有 reader/writer/admin 三个组角色",
+    "支持文档版本历史、行内图片附件，并提供 Claude Code / Codex 插件与 Redis Stream 事件发布机制"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Windsurf 等 MCP 智能体提供可读写的组织知识库",
+    "通过 akb-claude-code 等插件记录编码会话笔记并在会话开始时注入偏好与经验",
+    "自托管多租户知识管理，按用户/组织/公共设置权限边界"
+   ]
+  },
+  "sha": "b4a421c4015a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "230e8feacebe": {
+  "identity": {
+   "one_liner": "PostgreSQL 集成与数据库工程教程库，覆盖多后端框架连接与管理实践",
+   "review": "该仓库是一份 PostgreSQL 集成教程合集，讲解如何在 Python（Psycopg、SQLAlchemy、Django、FastAPI、Flask）和 Node.js（pg、Prisma 等）中连接、查询和管理 PostgreSQL。内容包含 SQL 基础、模式设计、CRUD、事务与隔离级别、连接池、迁移、索引与查询优化及安全配置，并附可运行示例代码。适合学习数据库集成流程的后端开发者。",
+   "highlights": [
+    "提供 Python（Psycopg、SQLAlchemy、Django、FastAPI）与 Node.js（pg）连接 PostgreSQL 的可运行示例代码",
+    "覆盖事务与 ACID、隔离级别、连接池配置、ORM 生态、迁移、索引与 EXPLAIN ANALYZE 查询分析等内容",
+    "包含安全实践示例：最小权限授权、参数化查询、行级安全（Row-Level Security）配置"
+   ],
+   "use_cases": [
+    "为 Django、FastAPI、Flask 或 Express.js 项目配置 PostgreSQL 连接与 ORM 集成",
+    "学习连接池、事务处理和数据库迁移的生产配置方法",
+    "参考 SQL 索引创建、查询优化与数据库安全（权限、行级安全、TLS）实践清单"
+   ]
+  },
+  "sha": "230e8feacebe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3339b28fd7b": {
+  "identity": {
+   "one_liner": "本地优先的磁盘增长追踪工具，用 SQLite 快照记录目录大小随时间的变化",
+   "review": "DiskDrift 是一个记录目录级大小随时间变化的磁盘分析工具，含 Rust CLI 与 Windows 桌面应用（Tauri），二者共享同一 SQLite 数据库。它扫描全盘但只存目录聚合数据（size/file_count/dir_count），不存单文件行，重复快照每目录约 17 字节。提供 snapshot/diff/inspect/history/top 等子命令，支持 --json 稳定模式输出；桌面端含 treemap、目录回放、清理与通过任务计划程序的自动快照。安装包未签名，SmartScreen 会告警。",
+   "highlights": [
+    "snapshot、diff、inspect、history、top、prune 等子命令，支持 --json 版本化模式（schema_version: 1）供脚本与 jq 管道使用",
+    "仅存储目录级聚合数据，每个快照写入为单事务，符号链接不被跟随，权限拒绝条目记为 skipped",
+    "桌面端提供概览、treemap、逐快照回放（含幽灵模式）、目录下钻与由 Windows Task Scheduler 驱动的自动快照"
+   ],
+   "use_cases": [
+    "定位一段时间内悄然增长的目录（如 diff --since 7d 查看近一周变化）",
+    "通过 Windows 桌面应用定期自动快照并回放文件夹历史",
+    "以 JSON 输出接入脚本、看板等自动化流程"
+   ]
+  },
+  "sha": "c3339b28fd7b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0760ec96390d": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Payload CMS 的新闻网站及内容管理系统",
+   "review": "该项目是 pragmaticpapers.com 网站的源代码，实现新闻网站与内容管理功能。技术栈为 Next.js、TypeScript、Payload CMS、Postgres、Tailwind CSS，依赖 Docker 与 pnpm 运行。开发时 Payload 通过 Drizzle ORM 的 push 模式同步数据库变更，生产环境则需执行迁移；专有展示字体为可选包，缺失时回退到系统字体。适合参与该项目开发与内容运营的协作者使用。",
+   "highlights": [
+    "提供基于 Payload CMS 的后台管理界面（/admin），支持创建用户、管理文章、卷、页面与媒体文件",
+    "包含数据库种子命令（pnpm dev:db-seed）与重置命令（pnpm dev:db-nuke、pnpm dev:db-fresh），可写入并重建本地开发数据",
+    "提供 Storybook 浏览组件，并以 Storybook 条目运行含无障碍检查的测试；pnpm check 汇总格式、lint、类型、迁移、单元测试与构建"
+   ],
+   "use_cases": [
+    "搭建并本地运行 The Pragmatic Papers 新闻网站",
+    "通过 Payload 后台录入和编辑新闻内容",
+    "在提交 Pull Request 前运行统一的格式、类型、迁移与测试检查"
+   ]
+  },
+  "sha": "0760ec96390d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df2446356da1": {
+  "identity": {
+   "one_liner": "源码可用的 Go 业务软件开发框架，以元数据驱动 PostgreSQL 架构",
+   "review": "dygo 是一个 source-available 的 Go 框架，用于构建业务软件，提供元数据驱动的 PostgreSQL 架构、会话认证、权限、通用 Record API、持久化 Jobs、定时 Schedules 及第一方 Studio UI。项目处于早期开发阶段，API 与文件格式在首个稳定版发布前可能变动。安装通过 curl 脚本，需 Go 1.26.2+ 与 PostgreSQL 18。采用 O'Saasy License，禁止以 dygo 为主要价值的竞争性托管服务。",
+   "highlights": [
+    "提供元数据驱动的 PostgreSQL 架构同步、通用 Record API 及 Record 权限强制执行",
+    "包含 CLI、项目生成器、编译型 Record hooks、基于 PostgreSQL 的持久化 Jobs 与 cron Schedules",
+    "内置第一方 Studio UI（Vue），通过 dygo dev 在同一源站代理运行"
+   ],
+   "use_cases": [
+    "构建包含权限、认证与后台任务的业务应用",
+    "通过 `dygo generate app/entity/job` 快速生成应用模块、实体与后台作业",
+    "需要原子化数据库迁移（含补丁、元数据、访问与 Fixtures）的团队项目"
+   ]
+  },
+  "sha": "df2446356da1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d50641052d6": {
+  "identity": {
+   "one_liner": "基于 NestJS+Fastify+Nx 的多租户单仓脚手架，内置 DDD/CQRS 与事务发件箱。",
+   "review": "该仓库提供一套 NestJS 12 + Fastify 5 + Nx 24 的 monorepo 模板，面向需要在 Node 服务中复用多租户后端结构的团队。它包含 api、worker、scheduler、migration 四个可运行应用，租户隔离依赖 PostgreSQL 行级安全，事件写入依赖事务发件箱模式。运行前提为 Docker 24+、Node 24、pnpm 11.14，通过 gen-env.sh 生成 .env 后可启动本地栈；部署流程 README 提示需自行接线。",
+   "highlights": [
+    "在单个 Fastify 实例上同时提供 REST/OpenAPI、GraphQL（Mercurius）与 Socket.io 三类接口，经 Redis pub/sub 支持跨实例广播",
+    "实现 Better Auth cookie 会话认证（scrypt 哈希）、API 密钥（SHA-256 摘要存储、scope 不超出签发者权限）及租户自助功能（角色、邀请、功能开关、会话撤销）",
+    "容器镜像按 SHA256 摘要固定、非 root 运行，发布包含 SBOM 与 SLSA provenance 证明，CI 集成 Gitleaks/OSV-Scanner/Semgrep/Trivy/Cosign 五层扫描"
+   ],
+   "use_cases": [
+    "需要多租户与行级安全隔离的后端服务起步模板",
+    "同时暴露 REST、GraphQL 与 WebSocket 的 API 项目",
+    "使用 BullMQ 后台任务与领域事件持久化的 Node 单仓工程"
+   ]
+  },
+  "sha": "3d50641052d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ff6ae41bec4": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理记忆 MCP 服务器，单 Rust 二进制基于 SQLite 存储",
+   "review": "rein 将事实、决策、偏好与会话结果存入本地 SQLite 文件，供所有接入的 MCP 客户端共享召回，面向使用 Claude Code、Codex、Cursor 等 AI 代理的开发者。记忆通过存储调用、代理钩子或仅记录代理三条途径写入，写前经准入评分与去重；召回由规则分类器选择六种策略之一，并行走全文（Tantivy）、向量（HNSW）与知识图三通道后融合。v1.6.0 升级会将数据库迁移到 schema 8，1.5.x 无法再打开，升级前需备份 ~/.rein；从源码构建需 Rust 1.89+。",
+   "highlights": [
+    "提供 MCP 服务器（40 个工具）、CLI、REST API、Web GUI、代理钩子与仅记录代理六种形态，读写同一本地 SQLite 文件",
+    "召回由无 LLM 调用的规则分类器选择六种策略，融合 Tantivy BM25 全文、HNSW 向量索引与知识图三通道结果，并保留证据记录与合并台账",
+    "排序权重、衰减曲线、去重阈值与分层边界由后台通道从实际使用数据学习；中日韩文本使用 jieba-rs 加字符二元组分词；默认绑定 127.0.0.1，支持 bearer、OAuth 2.0（PKCE）等鉴权策略"
+   ],
+   "use_cases": [
+    "多个 MCP 客户端（Claude Code、Cursor、Gemini CLI 等）之间共享同一份长期记忆库",
+    "需要跨来源交叉验证与时间知识图检索的场景，如查询上周变更或三月前对某主题的认知",
+    "在多台机器间通过自建 hub 上传同步长期记忆（v1.6.0，默认关闭，暂不支持从 hub 召回）"
+   ]
+  },
+  "sha": "3ff6ae41bec4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a2aadfa2f8c": {
+  "identity": {
+   "one_liner": "本地 MCP 项目上下文引擎，提供跨会话记忆、代码索引与任务管理",
+   "review": "这是一个面向 AI 编程助手（Codex、Claude Code、Cursor 等 MCP 客户端）的本地项目上下文引擎。数据默认存储在本机 SQLite（WAL+FTS5+n-gram）中，项目数据库位于 <project>/.project-context/project.db。提供代码符号索引（Tree-sitter 支持多语言）、跨会话记忆与任务检查点、MCP 调用监测及可选加密远程备份。运行需 Node.js 22+、npm 10+，通过 npm install/build 构建后以 stdio MCP 服务和本地工作台运行；云托管与团队共享为可选自建功能。",
+   "highlights": [
+    "使用 SQLite WAL、FTS5 与 Unicode n-gram 及 Tree-sitter 符号索引实现检索，搜索经 RRF 融合多排序通道并支持代码关系扩展",
+    "提供跨会话记忆（含作用域、生命周期、候选审核）、任务检查点与更新历史，以及 MCP 调用监测看板",
+    "数据默认本地存储，支持 AES-256-GCM 加密备份、JSONL 导出与可选的 S3 兼容远程备份及团队共享知识"
+   ],
+   "use_cases": [
+    "为 Cursor、Claude Code、Codex 等 MCP 客户端提供跨会话的项目记忆与代码上下文检索",
+    "对多语言代码库进行本地索引、符号与调用关系搜索及前后端联查",
+    "管理做到一半的任务与决策记录，通过检查点和任务历史在下次会话继续工作"
+   ]
+  },
+  "sha": "7a2aadfa2f8c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2b5e1532cf1": {
+  "identity": {
+   "one_liner": "基于SpringBoot+Vue前后端分离的家政服务预约与社区论坛平台，含管理员/用户/服务人员三端。",
+   "review": "README 描述一套面向家政服务场景的前后端分离系统，后端为 SpringBoot+MybatisPlus+MySQL+Redis+Shiro，前端为 Vue+Vuex+Axios+Antd，集成百度地图 API。系统分管理员、用户（雇主）、服务人员三端，覆盖预约下单、订单状态流转、社区帖子与敏感词过滤、招工招商、留言与消息推送等模块。环境需 Java、Node.js 14.17、Yarn、MySQL、Redis；源码需联系作者付费获取并附部署讲解服务。",
+   "highlights": [
+    "订单流程覆盖浏览服务、预约、支付、接单、服务、评价等状态，订单状态机包含待支付、待接单、已接单、服务中、已完成、已取消、已退款等状态",
+    "社区帖子支持富文本编辑、图片上传、嵌套回复、点赞收藏，内置基于 DFA/Trie 树的敏感词过滤机制，词库可自定义并支持存量内容扫描",
+    "管理员端包含用户、公告、帖子、敏感词、留言、招商招工及首页模块管理，数据看板支持订单趋势、热门服务排行等图表展示与报表导出"
+   ],
+   "use_cases": [
+    "家政服务公司搭建线上预约与派单接单平台",
+    "家政人员招聘应聘与接单管理",
+    "社区家政服务对接与论坛交流反馈场景"
+   ]
+  },
+  "sha": "a2b5e1532cf1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b94bbf35b338": {
+  "identity": {
+   "one_liner": "本地优先的 Markdown 笔记应用，Rust 核心 + SQLite 存储，离线运行可选云同步",
+   "review": "Skriuw 是一款本地优先的笔记、日志与任务应用，面向需要在离线环境记录和互链笔记的用户。工作区为本机 SQLite 数据库，核心为 Rust（浏览器端编译为 WebAssembly），支持 #标签、@笔记链接与反向链接。同步默认关闭，登录后启用端到端加密；移动端客户端尚未发布到应用商店。",
+   "highlights": [
+    "富文本编辑器以 Markdown 保存，支持 #标签、@笔记链接与反向链接，重命名自动更新链接；每次保存写入后台 Git 历史，并有经过验证的定时备份",
+    "支持从 Obsidian、Notion、Bear、Apple Notes 和纯 Markdown 导入；提供命令面板、可重绑定快捷键与九种主题",
+    "AI 写作功能默认关闭，可接本地 Ollama 或用户自有 API key；同步端到端加密，单个笔记可加 PIN/口令锁定"
+   ],
+   "use_cases": [
+    "在 macOS、Windows 或 Linux 上离线记录笔记、日志与任务，无需账号",
+    "从 Obsidian、Notion 等工具导入既有 Markdown 笔记并互链管理",
+    "通过浏览器构建（skriuw.com/app 或自托管 Docker 容器）在无安装环境下使用"
+   ]
+  },
+  "sha": "b94bbf35b338",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82763959956a": {
+  "identity": {
+   "one_liner": "SQLite 的 OLE DB 提供程序，把 SQLite 数据库以 ADODB.Connection 形式打开",
+   "review": "OledbSqlite 是一个用 VB6 编写的 SQLite OLE DB 提供程序，无需注册即可通过 SqliteOpenConnection 创建轻量级数据源和会话对象交给 ADO 使用。它主要面向 VB6/ADO 开发者，核心机制是以服务端 keyset 游标按需从磁盘分页读取行，降低客户端游标的内存占用。支持 FTS5 全文过滤、GLOB、REGEXP、SQLCipher 格式加密及 Schema 行集等能力。",
+   "highlights": [
+    "提供服务端 keyset 游标，按 100 行块读取并使用 LRU 缓存，支持 Filter、Sort、Find、Seek、Bookmark 等导航操作",
+    "支持 FTS5/FTS4 全文快速过滤、GLOB 通配符和 REGEXP 正则表达式（可选用 Builtin 或 VBScript 引擎）",
+    "支持 SQLCipher 文件格式加密（SQLCipher1 至 4），使用 Windows CryptoAPI，通过 PRAGMA rekey 更改密码"
+   ],
+   "use_cases": [
+    "在 VB6 数据绑定网格中显示大量 SQLite 数据行，而无需将全部行加载到内存",
+    "通过 ADO 接口以 Filter/Sort/Find 方式查询本地 SQLite 数据库",
+    "需要对 SQLite 数据库文件进行 SQLCipher 格式加密存储的应用"
+   ]
+  },
+  "sha": "82763959956a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b78ed9043ae": {
+  "identity": {
+   "one_liner": "thunderbase.io 的开源客户端：JS SDK 与含 MCP 服务器的 tb 命令行工具",
+   "review": "本仓库包含 thunderbase.io 平台的两个开源客户端：@thunderbase/js JavaScript SDK（提供 auth、数据查询、Realtime、Storage 能力，无依赖）和 @thunderbase/cli 的 tb 工具（含 21 个工具的 MCP 服务器，供 AI 代理创建项目、执行 SQL、部署和读日志）。面向使用 thunderbase 托管后端的开发者，Node.js 20+，MIT 许可。平台本身不在此仓库。",
+   "highlights": [
+    "@thunderbase/js SDK 提供认证、数据查询、Realtime 与 Storage，带类型且无依赖",
+    "tb mcp 实现含 21 个工具的 MCP 服务器，可创建项目、运行 SQL、设置环境变量、部署和读取日志",
+    "通过 npm 安装，Node.js 20 及以上版本运行"
+   ],
+   "use_cases": [
+    "在 JavaScript/TypeScript 应用中接入 thunderbase 的认证、数据、实时与存储服务",
+    "为 Claude Code、Cursor 等 AI 编码代理配置 tb MCP 服务器以管理项目与部署",
+    "本地开发与测试该平台的 CLI 与 SDK 客户端"
+   ]
+  },
+  "sha": "1b78ed9043ae",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4480621b6015": {
+  "identity": {
+   "one_liner": "基于 Flask 与 PostgreSQL 的个人旅行地点记录与评分类世界地图册应用",
+   "review": "Runaway 是一个面向地点记录的社交日记 Web 应用，灵感来自 Letterboxd，用于发现、记录和评分国家、城市与地标，而非规划行程。后端采用 Python/Flask，数据库为 PostgreSQL 17，采用 Database-First 方式直接使用 SQL（15 张表、4 个函数、4 个触发器），不使用 ORM。地理数据来自 Wikidata，地图使用 Leaflet 与 OpenStreetMap。当前为 v0.9.0-beta，界面为土耳其语，Flask 开发服务器仅用于本地开发。",
+   "highlights": [
+    "提供海报、列表和地图三种视图浏览国家、城市与地标，支持按日期、目的和笔记记录访问",
+    "数据库包含 15 张表、4 个函数（如社区评分计算、地点对比）和 4 个触发器（如自动登记父级地点访问、收藏校验）",
+    "内置 330 个地点数据集（含 40 国、180 城、110 地标），地理元数据来自 Wikidata，照片来自 Wikimedia Commons"
+   ],
+   "use_cases": [
+    "个人旅行历史与访问统计的本地记录管理",
+    "通过预定义评分类准对地点进行个人与社区评分及两两对比",
+    "SQL 数据库建模学习参考（Database-First、触发器与函数实践）"
+   ]
+  },
+  "sha": "4480621b6015",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98d4c123bc62": {
+  "identity": {
+   "one_liner": "本地数据库沙箱 CLI，基于 unkernel/微虚拟机与 ZFS 快照实现数据库分支。",
+   "review": "dbsandbox 是一个命令行工具，用于在本地运行隔离的数据库实例，默认通过 WebAssembly 内核（unkernel）在 Alpine Linux 上运行 PostgreSQL 或 MariaDB，无需硬件虚拟化；可选 bsdkrun 后端支持更多数据库引擎。核心机制是利用 OpenZFS 的快照与克隆实现 branch/checkout 式数据库分支。配置状态保存在 state.sqlite，数据存放于 $XDG_DATA_HOME/dbsandbox。适合需要在本地创建多个数据库副本进行开发的开发者。",
+   "highlights": [
+    "支持 ZFS 快照与克隆实现数据库分支，分支命令包括 branch、checkout、删除非活动叶子分支",
+    "默认后端无需硬件虚拟化、bsdkrun 或 Docker；可选 bsdkrun 后端支持 PostgreSQL、MariaDB、MySQL、DuckDB、Chroma 等多种数据库",
+    "提供 Web（--libkrun ui）与终端（tui）两种仪表盘，可查看分支图、管理服务器、查看日志，并支持 Bash/Zsh/Fish 补全"
+   ],
+   "use_cases": [
+    "本地开发中需要从主数据库分支出 feature/fix 等独立数据副本进行测试",
+    "需要并行运行多个数据库服务器实例并集中查看状态与日志",
+    "在无硬件虚拟化支持的环境中运行隔离的 PostgreSQL/MariaDB 沙箱"
+   ]
+  },
+  "sha": "98d4c123bc62",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

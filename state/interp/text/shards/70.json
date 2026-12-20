@@ -3510,5 +3510,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "bb22453988d8": {
+  "identity": {
+   "one_liner": "AI记忆与上下文引擎，从对话中提取事实并提供检索API",
+   "review": "Supermemory 是面向 AI 应用的记忆与上下文引擎，从对话中提取事实、维护用户画像，并提供记忆、RAG 混合搜索、文件抽取等 API。使用者分两类：个人可通过插件或 MCP 服务器为 Claude Code、Cursor 等客户端添加持久记忆；开发者可经 npm/pypi SDK 集成。需注意旧版 /v3、/v4 路由将于 2026 年底关闭。",
+   "highlights": [
+    "提供 add、profile、search 等命名空间化 API，支持记忆存取、用户画像查询与混合搜索（RAG + 记忆）",
+    "内置 Google Drive、Gmail、Notion、OneDrive、GitHub 等连接器，通过 webhook 自动同步并处理 PDF、图片、视频、代码等多模态文档",
+    "支持本地运行：单二进制或 Docker 部署，默认使用本地嵌入模型，可接入 Ollama 离线使用，本地与托管平台共用同一 API"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex 等 AI 编码工具配置 MCP 服务器或插件，实现跨会话持久记忆",
+    "在自建 Agent 或聊天应用中集成 SDK，按用户命名空间存储记忆并在每轮对话前注入画像与检索结果",
+    "本地部署记忆服务，通过修改 baseUrl 在本地原型与托管平台间迁移"
+   ]
+  },
+  "sha": "bb22453988d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7454e50bfcd": {
+  "identity": {
+   "one_liner": "内置密码学证明的不可变数据库，支持 SQL/键值/文档模型",
+   "review": "immudb 是一个内置密码学验证的不可变数据库，支持 SQL、键值和文档三种数据模型，数据写入后不可修改或删除，历史完整性由客户端验证而无需信任数据库服务端。它以 Go 语言实现，可作为独立服务运行，也可作为 Go 库嵌入应用进程内。可通过二进制、Docker、Helm 部署，支持将数据存入 Amazon S3 或兼容存储，并提供 PostgreSQL wire 协议兼容层供 ORM 与常规客户端直连。适合需要防篡改数据变更历史的场景。",
+   "highlights": [
+    "数据记录只能追加新版本，不可修改或删除，客户端可密码学验证数据完整性",
+    "支持 SQL、键值、文档三种数据模型，可作服务运行或以 Go 库嵌入",
+    "提供 PostgreSQL wire 协议兼容（含窗口函数、CTE、RETURNING、视图、序列等），并支持 DIFF OF SQL 查询两个事务间的表状态变更，以及基于 audit: 前缀的结构化审计日志"
+   ],
+   "use_cases": [
+    "需要防篡改证据的审计与合规数据存储（主题标签含 auditable、PCI-DSS、GDPR）",
+    "日志、传感器数据、交易记录等敏感数据的变更历史追踪",
+    "在 IoT 设备、笔记本或服务器上以轻量服务或内嵌库方式运行"
+   ]
+  },
+  "sha": "a7454e50bfcd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5784202f422d": {
+  "identity": {
+   "one_liner": "基于 Shell 的 LEMP/LAMP 等环境一键部署与运维脚本工具",
+   "review": "OneinStack 是一个用 Shell 编写的 LNMP/LAMP/LEMP/LTMP 等环境部署工具，适用于希望在 64 位 RHEL 系、Debian/Ubuntu 等主流发行版上快速搭建 PHP/JAVA 生产环境的运维人员。它通过源码编译或包管理器安装 Nginx/Tengine/Apache/Caddy、多种数据库、多版本 PHP 及扩展，并附带虚拟主机、备份、升级、卸载等管理脚本。安装脚本包含匿名遥测上报（环境与组件选择信息）。",
+   "highlights": [
+    "支持安装多种 Web 服务器（Nginx/Tengine/OpenResty/Caddy/Apache）、数据库（MySQL/MariaDB/Percona/PostgreSQL/ClickHouse/MongoDB）及多版本 PHP/JDK/Tomcat",
+    "提供虚拟主机管理脚本，支持 Let's Encrypt SSL 与 DNS-01 通配符证书自动续期",
+    "提供本地、远程 rsync 及阿里云 OSS、腾讯 COS、Amazon S3 等多种备份目标"
+   ],
+   "use_cases": [
+    "在 Linux 服务器上部署 PHP 或 JAVA（Tomcat/JDK）运行环境",
+    "需要为站点配置 SSL 证书和管理虚拟主机",
+    "设置定时自动备份到云对象存储或远程服务器"
+   ]
+  },
+  "sha": "5784202f422d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a15a97a8bbeb": {
+  "identity": {
+   "one_liner": "为 AI 编码工具提供 PostgreSQL 文档语义检索与实践技能的 MCP 服务与插件",
+   "review": "该项目由 TimescaleDB 团队维护，以 MCP 服务器、Claude Code 插件和 Agent Skills 三种方式向 AI 编码工具提供 PostgreSQL 知识。其 MCP 工具 search_docs 支持语义与 BM25 关键词检索，覆盖按版本划分的官方 PostgreSQL 手册及 TimescaleDB、PostGIS 文档；skills 目录内置 schema 设计、索引、约束等最佳实践内容，通过 npx skills 安装。Apache 2.0 许可，检索依赖 TigerData 托管的公共端点。",
+   "highlights": [
+    "提供 search_docs 工具，支持语义（向量相似度）与关键词（BM25）混合检索 PostgreSQL、TimescaleDB、PostGIS 文档",
+    "提供 postgres 与 schema-exploration 等 skills，覆盖 schema 设计、索引策略、数据类型、命名规范、性能调优等主题",
+    "支持以 Agent Skills、公共 MCP 服务器、Claude Code 插件三种方式接入，兼容 Claude Code、Cursor、Codex、Gemini CLI 等多种工具"
+   ],
+   "use_cases": [
+    "为 AI 编码助手配置 PostgreSQL 文档检索与最佳实践技能，辅助生成表结构、索引与约束",
+    "使用 schema-exploration skill 探查已有 PostgreSQL 数据库的 schema 与对象",
+    "在开发中查询特定版本的 PostgreSQL 手册及 TimescaleDB、PostGIS 扩展文档"
+   ]
+  },
+  "sha": "a15a97a8bbeb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "562942f3abfd": {
+  "identity": {
+   "one_liner": "Convex 后端平台的 TypeScript/JavaScript 客户端 SDK 与 CLI 工具包",
+   "review": "该仓库包含 Convex 平台的 TypeScript 后端 SDK、客户端库和命令行工具。开发者可通过多个入口点（如 convex/server 定义后端函数与数据库 schema，convex/react 提供 React 集成 hooks）在 Web 应用中接入 Convex，并使用内置 CLI 管理项目。文档与演示见 docs.convex.dev。",
+   "highlights": [
+    "提供 convex/server 入口，用于定义后端函数和数据库 schema",
+    "提供 convex/react 与 ConvexHttpClient（convex/browser）等客户端入口，覆盖 React 及其他浏览器环境",
+    "包含用于管理 Convex 项目的 convex 命令行工具"
+   ],
+   "use_cases": [
+    "在 React 应用中通过 hooks 和 ConvexReactClient 集成 Convex 数据读写",
+    "使用 Auth0 或 Clerk 的 React 组件为应用接入用户认证",
+    "在 Next.js 等框架中进行服务端渲染（SSR）并配合 Convex 后端"
+   ]
+  },
+  "sha": "562942f3abfd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "881036476f89": {
+  "identity": {
+   "one_liner": "基于 Go 与 HTMX、以 SQLite 存储数据的待办事项应用",
+   "review": "TODOx 是一个用 Go、HTMX、Gomponents 和 SQLite 构建的待办清单应用，最初目的是试验 HTMX 构建简单应用的用法。后端处理请求并返回由 Go 生成的 HTML，前端交互由 HTMX 完成。运行需 Go 1.27+ 且启用 CGO，支持 Docker 镜像与 Kamal 部署，适合想了解该技术栈组合的开发者参考。",
+   "highlights": [
+    "提供待办事项的增删改查、搜索、完成与重开功能",
+    "使用 Leapkit 工具进行路由、数据库迁移和热重载开发",
+    "包含多阶段构建的 Dockerfile 及 E2E 浏览器测试（tests/ 目录）"
+   ],
+   "use_cases": [
+    "作为学习 HTMX 与 Go 服务端渲染组合的示例应用",
+    "以 `go tool dev` 或 `go run ./cmd/app` 在本地运行待办清单工具",
+    "通过 Dockerfile 部署到容器平台或使用 Kamal 部署"
+   ]
+  },
+  "sha": "881036476f89",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0c8840f11a58": {
+  "identity": {
+   "one_liner": "基于 Dimension-DB 的时序数据采集、存储、可视化与分析桌面应用",
+   "review": "Dimension UI 是一个 Java 桌面应用，用于实时采集、存储、可视化和分析时间序列数据。数据存入内置的块状列式数据库 Dimension-DB，支持压缩与去重。它面向系统管理员、DBA、开发者与分析师，提供 JDBC 连接 PostgreSQL、Oracle、ClickHouse 等数据库的免代码探索，以及基于 Matrix Profile 和 ARIMA 算法的异常检测、模式发现与预测分析。构建依赖 Dimension-DI、Dimension-DB、Dimension-TT 三个模块，需 Java 25+ 和 Maven，版本须与 revision 一致。",
+   "highlights": [
+    "内置块状列式数据库 Dimension-DB 本地存储，包含压缩与去重功能",
+    "支持 Matrix Profile（基于 Z 归一化欧氏距离）与 ARIMA 算法，用于异常检测、模式发现与预测",
+    "通过 JDBC 免代码连接 PostgreSQL、Oracle、SQL Server、MySQL、ClickHouse、Firebird、SQLite、DuckDB，并自动生成 SQL 查询"
+   ],
+   "use_cases": [
+    "信息系统、数据库及 JVM（JMX）和操作系统（OSHI，本地）指标实时监控",
+    "负载与压力测试期间的数据采集与结果报告生成",
+    "通过 JDBC 和 HTTP（Prometheus、JSON）数据源进行时序数据的多维分析与诊断"
+   ]
+  },
+  "sha": "0c8840f11a58",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ce37957a493": {
+  "identity": {
+   "one_liner": "接入阿里云瑶池 Data Agent 查询数据库并生成分析、图表和报告的技能集",
+   "review": "该仓库提供三种入口：Python CLI 供终端或可执行命令的 AI 助手调用；MCP Skill 配合 Go Server 支持 stdio 与 Streamable HTTP 接入；Arcvis 元技能用于编写和校验分析规范与报告模板，不执行云端分析。使用前需配置阿里云身份认证，且数据库须已导入 Data Agent 数据中心；CLI 与 MCP 的本地会话相互独立。适用于需要通过 AI 助手查询阿里云数据并获取结论与报告的开发者和分析人员。",
+   "highlights": [
+    "提供 CLI、MCP Server（默认 19 个分析工具，可选启用后 28 或 30 个）与 Arcvis 元技能三种接入方式",
+    "支持查询数据库、分析文件，并返回结论、图表和网页报告，提供 lite/pro/ultra 分析模式",
+    "MCP 支持多上游接入的独立 token/Header/JWT 配置，Go 构建产物位于 server/bin/"
+   ],
+   "use_cases": [
+    "在终端或支持执行命令的 AI 助手中通过 CLI 进行问数与深度分析",
+    "通过 MCP 协议将 Data Agent 工具接入多个上游应用，本机使用 stdio 或常驻服务使用 Streamable HTTP",
+    "编写可复用的分析流程和报告模板，并用本地脚本校验分析包"
+   ]
+  },
+  "sha": "5ce37957a493",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f689c700bbec": {
+  "identity": {
+   "one_liner": "从离线转储评估并转换 Oracle 到 PostgreSQL 迁移的工具",
+   "review": "pgrecon 用于 Oracle 到 PostgreSQL 的迁移评估与模式转换。DBA 审阅并运行只读 SQL*Plus 提取脚本，工具从离线转储构建本地 SQLite 清单，再由 80 条带稳定 ID 的确定性规则生成发现报告，并将可证明转换的对象输出为 PostgreSQL DDL，其余以命名拒绝清单列出。全流程不连接数据库；需 Python 3.11+，目前处于 Alpha 阶段。",
+   "highlights": [
+    "80 条规则离线评估包级状态、自治事务、LONG 列、间隔分区等结构，支持 Oracle 11.2+（旧版走 --legacy 脚本）",
+    "convert 子命令生成可执行的 PostgreSQL DDL，无法转换的对象生成逐行命名的 residue 清单",
+    "estimate 子命令按命名组件输出人天区间估算，假设条件随运行打印"
+   ],
+   "use_cases": [
+    "迁移前评估 Oracle 模式与 PL/SQL 的工作量与风险点",
+    "对无生产连接权限的环境做离线清单与转换",
+    "生成可供 DBA 审阅的只读提取脚本执行迁移调研"
+   ]
+  },
+  "sha": "f689c700bbec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f85c201c6c25": {
+  "identity": {
+   "one_liner": "DBeaver 伴侣组件，通过 MCP 协议将 AI 工具连接到本地与远程数据库",
+   "review": "DataDam 是 DBeaver 的配套工具，用于把 AI 客户端接入本地和远程数据库。用户需安装 DBeaver Community 或 Professional 26.3.1 及以上版本，在 DataDam 中启用 MCP 并将包含数据库连接的 Dam 上线，之后通过 OAuth 与服务器地址接入 Claude、Cursor、VS Code、ChatGPT 等客户端。AI 助手可在用户选定共享的连接上探索 schema 并经 DBeaver 执行 SQL 查询，共享范围由用户选择。",
+   "highlights": [
+    "单份 MCP 配置支持多种数据库类型，服务器地址为 https://mcp.datadam.com/mcp，使用 Streamable HTTP 与 OAuth 认证",
+    "用户自行选择哪些 DBeaver 连接与数据共享给 AI 工具",
+    "AI 助手可在共享连接上探索 schema、表和列，并通过 DBeaver 运行 SQL 查询"
+   ],
+   "use_cases": [
+    "将现有 DBeaver 数据库连接接入支持 MCP 的 AI 客户端（Claude、Cursor、VS Code、ChatGPT）",
+    "让 AI 助手查询数据库结构与数据，例如列出 schema 中的表",
+    "让 AI 起草 SQL 查询并在运行前进行解释"
+   ]
+  },
+  "sha": "f85c201c6c25",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "52b052ea40ee": {
+  "identity": {
+   "one_liner": "单容器自托管文档归档系统，含 OCR、搜索与 Paperless-ngx 导入",
+   "review": "nexpaper 是面向家庭或小型公司的自托管文档管理系统，以单个 Docker 容器运行，使用 SQLite 存储，无需 Redis、Celery 或 Postgres。它提供 OCR 识别、全文搜索（支持部分词与过滤器）、多人保险库与权限管理、文档版本化编辑、付款/退订期限提醒，并可导入已有的 Paperless-ngx 数据。默认面向家庭内网使用，外部访问建议通过 VPN 或反向代理。",
+   "highlights": [
+    "提供 OCR 文本识别与可搜索 PDF，原文件保留校验和不变，搜索支持部分词和 kind:invoice amount:>100 类过滤器",
+    "单容器架构，基于 SQLite，文档以普通文件形式存放在 /data/dokumente，所有功能通过开放的 /api/v1 接口提供，并支持 MCP",
+    "支持 ZUGFeRD、Factur-X、XRechnung 电子发票读取、操作历史记录和给税务顾问的 ZIP 导出，支持 OpenID Connect 登录（authentik、Entra ID、Keycloak 等）"
+   ],
+   "use_cases": [
+    "家庭或小型公司搭建私有文档归档，用手机拍照、扫描仪、邮箱等多来源收件并一键归档",
+    "从 Paperless-ngx 迁移数据到更轻量的单容器部署",
+    "多人共享场景：为每位成员设独立保险库，共享家庭或业务文档并分配读/编辑/管理权限，管理期限提醒"
+   ]
+  },
+  "sha": "52b052ea40ee",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b1ca7f03cf6": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Gemini API 的模拟面试练习平台",
+   "review": "这是一个运行于 Next.js 的模拟面试 Web 应用，面向求职者。系统调用 Gemini API 生成面试问题与反馈，题目按职位类型、行业和用户经验水平生成，结束后输出总体评分与详细反馈；数据存于 PostgreSQL（Neon Serverless 部署），经 Drizzle ORM 读写，主页可查看近期面试记录。需注册账号、配置 Gemini API 与 Neon 数据库后按 README 步骤本地运行。",
+   "highlights": [
+    "通过 Gemini API 生成面试问题并提供反馈与总体评分",
+    "支持按面试类型、职位角色、行业和经验水平定制面试会话",
+    "使用 PostgreSQL/Neon Serverless 与 Drizzle ORM 存储面试记录，主页展示近期面试"
+   ],
+   "use_cases": [
+    "求职者练习技术类或行为类模拟面试",
+    "按目标职位和经验水平获取针对性问题与改进建议",
+    "回看历史面试记录与反馈进行复习"
+   ]
+  },
+  "sha": "8b1ca7f03cf6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a91f6ec82e2": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 MySQL 的芯片供应链采购协同平台",
+   "review": "该平台覆盖芯片物料、供应商、库存预警、采购订单与三单对账流程，提供原生 Web 采购工作台和 REST API，可作为 ChipChain-Procurement-Agent 的业务数据底座。技术栈为 Java 17、Spring Boot 3.1、MyBatis-Plus、MySQL 8 与 RabbitMQ，数据库结构由 Flyway 管理，首次启动自动建库并写入脱敏预置数据。需要 Java 17+、Maven 3.8+ 和 MySQL 8+ 环境。",
+   "highlights": [
+    "提供物料、供应商、库存、采购订单、物流、统计、决策中心与采购控制塔共八类 REST API 资源，并附 Swagger UI 文档",
+    "采用 MySQL Transactional Outbox、RabbitMQ Publisher Confirm、持久化队列、幂等消费者与 DLQ 实现事件投递，以统一 Trace ID 串联各业务模块",
+    "对 Agent 服务账号实施独立 RBAC 角色与字段级白名单控制，新订单只能以待审核状态创建；内置脱敏预置数据含 24 条物料、72 笔订单"
+   ],
+   "use_cases": [
+    "本地搭建芯片采购协同流程的演示与接口联调环境",
+    "作为多智能体（MCP）项目的业务数据底座，供 Agent 查询业务数据并创建待审核订单",
+    "模拟分批收货、三单匹配对账、缺货预测与补货建议等采购业务流程验证"
+   ]
+  },
+  "sha": "4a91f6ec82e2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad3d012d2a22": {
+  "identity": {
+   "one_liner": "面向校园场景的失物招领应用，含私有权属验证与归还追踪",
+   "review": "FINN 是为 Narayana 工程学院构建的失物招领 Web 应用。学生可发布失物或拾获报告、提交私密权属证据，双方确认后完成归还。技术栈为 React/TypeScript 前端加 Node.js 同源服务，使用 Supabase 认证与 PostgreSQL、Cloudinary 存图、ONNX 量化 SigLIP 做图文本匹配，并可安装为 PWA。README 注明当前为原型（staging 验证），自动匹配提醒与公开图片搜索已停用。",
+   "highlights": [
+    "使用运行于原生 ONNX worker 的量化 SigLIP 嵌入做图文匹配，相似物品仍需独立权属验证",
+    "归还流程要求拾得人与认领人双方确认，防止竞争性认领完成同一归还",
+    "Ask FINN 通过 Groq 服务端支持英语、泰卢固语及混合语言问答，模型不可用时回退到确定性文本并标注"
+   ],
+   "use_cases": [
+    "校园失物与拾获报告的发布、浏览与海报分享",
+    "通过私密识别信息提交与提问进行权属验证和归还确认",
+    "扫描不透明 FINN Tag 启动关联报告"
+   ]
+  },
+  "sha": "ad3d012d2a22",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b75150f494a": {
+  "identity": {
+   "one_liner": "本地运行的 OSINT 受众发现与画像分析工作台，基于 Streamlit、SQLite 与视觉语言模型三遍分类。",
+   "review": "Trawl Fishing 是一个本地运行的 OSINT 受众发现与画像分析工作台，面向社区运营者、研究人员、机构和产品开发者。它按用户自定义 persona 提示词对公开社交画像进行发现、验证与分诊，核心机制包括三遍 VLM 分类、7 层位置融合、机器人/冲突检测。个人资料数据发送至 fal.ai/OpenRouter 分析，首次使用需确认跨境传输（KVKK 第 9 条）；仅分析公开信号，不做自动关注或群发，禁止收入、政治、宗教、健康等敏感推断。",
+   "highlights": [
+    "三遍分类架构（头像/简介预分类、多模态复审、第二意见合成），附带前置机器人过滤与性别冲突矩阵检测",
+    "7 层位置引擎融合简介、帖子定位标签、字幕地标、话题标签、VLM 视觉线索、网络位置与时区/方言信号，输出国家/城市/区县及置信度",
+    "支持全网络分析（分页抓取关注者/关注列表）、限速节流与 v3.0 会话自愈，以及多隔离工作区和批量维护回填"
+   ],
+   "use_cases": [
+    "社区运营者按自定义 persona 提示词发现并分诊符合画像的公开社交账号",
+    "研究人员在审查队列对模糊/冲突画像进行人工标注（Ground Truth）并查看信号健康看板",
+    "对目标账号的关注者网络进行限速抓取、简介富化和城市/学校/兴趣等本地信号提取"
+   ]
+  },
+  "sha": "3b75150f494a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17b6b9001e60": {
+  "identity": {
+   "one_liner": "本地优先个人智能体参考实现，含记忆、计划、审批门与MCP。",
+   "review": "Daythread 是一个 local-first 个人智能体参考实现，基于 Python 3.9+ 标准库编写，无第三方依赖。它提供结构化记忆、DAG 计划运行时、审批门、防篡改账本、MCP 客户端/服务端、连接器和端到端加密同步，数据存储在本地 SQLite。适合希望自行运行、审计代码机制的开发者。项目标注 v0.24.0，接口仍可能变更。",
+   "highlights": [
+    "提供哈希链防篡改账本，`dt ledger --verify` 可重算校验运行步骤",
+    "外部/破坏性步骤默认需审批，MCP 调用与连接器写操作均受审批门约束",
+    "支持 AES-256-GCM 密钥保险库、口令加密 E2EE 同步及自托管中继，中继仅见密文"
+   ],
+   "use_cases": [
+    "运行本地多步骤计划并经审批门控制外部操作（如发邮件、创建日程）",
+    "通过 OAuth2 连接器同步 Google、Microsoft 365、飞书日历与任务数据",
+    "自托管多设备端到端加密同步，或经本地 HTTP API 集成其他工具"
+   ]
+  },
+  "sha": "17b6b9001e60",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8722a4e28c1e": {
+  "identity": {
+   "one_liner": "自托管日历应用，通过双向 CalDAV/Google/微软同步聚合多源日历",
+   "review": "Homa 是可自托管的日历应用，通过 Docker Compose 部署应用、后台 worker 与 Postgres。它对 iCloud、Google、Outlook 及 CalDAV 服务器做双向同步，支持 ICS 只读订阅、重复事件、时区切换及可选的 Jalali（伊朗太阳历）第二日历，界面提供英文和波斯语（含从右到左布局）。项目为 v1 前阶段，数据库与 API 在版本间可能变更，升级步骤见 changelog。技术栈为 Bun、Hono、React、Postgres。",
+   "highlights": [
+    "支持与 CalDAV（iCloud、Fastmail、Nextcloud、Radicale）、Google Calendar 和 Microsoft（Outlook.com、Microsoft 365）双向同步，冲突时以服务器副本为准并提示",
+    "提供日/周/月/年/日程视图，支持重复事件的单次修改、多时区显示与按事件设置时区，可导入 .ics 文件并将数据导出为 JSON",
+    "连接的日历凭据以 AES-256-GCM 加密存储，API 暴露 OpenAPI 文档并生成类型化客户端，首个账号经服务器日志中的一次性设置码成为实例管理员"
+   ],
+   "use_cases": [
+    "需要把 iCloud、Google、Outlook 等多个日历聚合到同一时间线的个人自托管场景",
+    "需要波斯语界面、从右到左布局及 Jalali（Solar Hijri）日期与波斯节日显示的波斯语用户",
+    "团队或个人需要自托管实例管理注册开放、默认语言等设置并通过 REST API 集成日历数据"
+   ]
+  },
+  "sha": "8722a4e28c1e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3565,5 +3565,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a1190bb956ba": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管错误追踪服务，兼容 Sentry 协议，单容器运行",
+   "review": "Rustrak 是一个用 Rust 实现的自托管错误追踪服务，同时接收日志、事务、release 健康数据和 AI agent 追踪。它实现 Sentry envelope 协议，现有 Sentry SDK 只需修改 DSN 字符串即可接入。默认以单进程搭配 SQLite 运行，也可切换到 PostgreSQL。采集采用两阶段写入：先落盘返回 200，再异步写库。适合已使用 Sentry SDK 且希望自行托管的团队。",
+   "highlights": [
+    "实现 Sentry 协议（含 Spans Protocol v2），支持任意语言的 Sentry SDK 通过修改 DSN 接入",
+    "单容器同时提供 API 和静态文件形态的仪表盘，支持 SQLite（默认）或 PostgreSQL 存储",
+    "两阶段摄取机制先解析并落盘再写库；README 中记录 4 核机器 SQLite 场景下约每秒 5000 事件、峰值内存低于 60 MB 的实测数据"
+   ],
+   "use_cases": [
+    "已有 Sentry SDK 接入的项目希望将数据采集迁移到自托管环境",
+    "需要记录 AI agent 调用链（LLM 调用、工具调用、agent 交接）的开发团队",
+    "希望以单容器或小型 compose 部署方式运行监控服务、并自行控制数据保留策略的团队"
+   ]
+  },
+  "sha": "a1190bb956ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83892e011edd": {
+  "identity": {
+   "one_liner": "Rust 编写的键值内存数据库，兼容 Redis API 与 RESP 协议",
+   "review": "Rudis 是用 Rust 编写的内存键值存储系统，用于复现 Redis 核心功能并保持与 Redis API 兼容。它基于 Tokio 异步运行时处理网络连接，提供字符串、集合、哈希、列表、有序集合、HyperLogLog 和 JSON 数据结构，内置 RDB 与 AOF 持久化及主从复制功能，可通过二进制、Docker 或 cargo 源码构建方式部署，默认监听 6379 端口，遵循 GPLv3 协议。",
+   "highlights": [
+    "支持字符串、集合、哈希、列表、有序集合、HyperLogLog、JSON 数据结构，兼容 RESP 协议",
+    "提供 RDB 快照与 AOF 追加日志两种持久化机制，支持键过期时间管理和惰性删除",
+    "实现主从复制，通过 PSYNC 支持全量同步、增量同步和断线重连"
+   ],
+   "use_cases": [
+    "以 Redis 客户端和 RESP 协议接入的键值缓存与数据存储场景",
+    "需要 RDB/AOF 备份恢复及主从同步的内存数据库部署",
+    "在 Windows/Linux/macOS 或容器环境中运行的键值服务"
+   ]
+  },
+  "sha": "83892e011edd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7b4b7ea2f3b": {
+  "identity": {
+   "one_liner": "Zig 编写的内存键值 NoSQL 数据库，事件驱动运行时，支持 AOF 持久化。",
+   "review": "Rapto 是用 Zig 编写的开源内存键值 NoSQL 数据库，提供 AOF 持久化。其核心机制为 batch：客户端将多个查询打包为一次请求发送，batch 内查询不可分割但不保证原子性。服务器为单线程、基于 epoll 的事件驱动架构，复用同一缓冲区处理请求与响应。当前仅提供 Zig 客户端，其他语言客户端需按文档自行实现；README 自述项目尚不成熟，社区可能关注其架构展示价值。",
+   "highlights": [
+    "基于 epoll 的单线程事件驱动服务器，通过 batch 机制将多个查询合并为单次请求发送以摊销 RTT",
+    "支持多模式 glob 匹配扫描键（countMatching/delMatching）、Cursor 迭代与 Lock/CAS 操作",
+    "AOF 持久化按 batch 序列化并附带时间戳，可加载至指定时间戳；内置可配置的基准测试工具"
+   ],
+   "use_cases": [
+    "需要内存键值存储并进行 AOF 持久化的场景",
+    "需要批量发送查询以减少请求往返的应用",
+    "需要基于多模式匹配扫描或按键锁定实现 CAS 语义的场景"
+   ]
+  },
+  "sha": "d7b4b7ea2f3b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1074d1fed7a": {
+  "identity": {
+   "one_liner": "自托管 MCP 记忆服务器，以证据溯源与权限化检索管理 AI 记忆",
+   "review": "Dense-Mem 是基于 Go 的独立 HTTP MCP 记忆服务器，供自托管的 AI 客户端使用。它以 PostgreSQL/pgvector 为持久存储，保留证据的来源、修订与追加式生命周期，支持私有与团队共享记忆、溯源追踪和冲突修正。部署需 Docker Compose 与配置文件，多实例需 Redis 协调，嵌入依赖外部模型 API。",
+   "highlights": [
+    "通过 MCP（Streamable HTTP）提供记忆读写，存储带来源、修订与生命周期的原始证据",
+    "支持私有与团队共享两种记忆目的地，检索基于授权返回证据，Trace 可查看溯源",
+    "以 PostgreSQL/pgvector 为持久层，支持 Docker Compose 部署与嵌入式向量检索"
+   ],
+   "use_cases": [
+    "为接入 MCP 协议的 AI 客户端提供跨会话的持久记忆服务",
+    "需要证据来源可追溯、可更正撤回的记忆管理场景",
+    "团队内共享记忆但需保持所有权与权限隔离的部署"
+   ]
+  },
+  "sha": "c1074d1fed7a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b530576900b": {
+  "identity": {
+   "one_liner": "在 .NET 应用内运行后台任务与持久化工作流，状态存于既有数据库",
+   "review": "Acta 是一个 .NET 库，将后台任务与持久化工作流以普通 C# 方法实现，任务、步骤、等待与调度均持久化为 PostgreSQL、SQL Server 或 SQLite 中的行，无需独立 broker 或服务器。当前为 1.0.0-rc.17 候选版本，数据库模式仍可能变动；需 .NET 10/11 SDK，切换数据库只需更换包与连接字符串。",
+   "highlights": [
+    "工作流为单个 C# 方法，步骤结果持久化，已完成步骤重试时不重复执行，支持 IdempotencyKey",
+    "任务与执行记录存储于既有 PostgreSQL/SQL Server/SQLite 数据库，可通过 SQL 视图与内置 Dashboard（/acta）及 CLI 查询",
+    "提供调度（cron、时区）、限流、并发限制、Lane 排序、信号等待、子任务、outbox、ActaTestHost 测试等能力；Apache-2.0 协议"
+   ],
+   "use_cases": [
+    "为 .NET 应用添加后台任务队列、定时调度与重试，任务状态落库可查",
+    "实现崩溃后可恢复的持久化工作流，如订单履约、审批等待、多方扇出汇总",
+    "在既有数据库上以 outbox 模式将任务入队与业务写入放入同一事务"
+   ]
+  },
+  "sha": "5b530576900b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bf6183a96dd": {
+  "identity": {
+   "one_liner": "基于 Tkinter 界面与 SQL 数据库的库存控制应用",
+   "review": "Stock Manager 是一个库存控制应用，使用 Python 的 Tkinter 构建图形界面，通过 SQL 数据库存储数据。功能包含数据摘要（低库存产品、近期出库量、新增记录）、批次记录管理（区分批次激活与停用、生成与批次关联的条形码）以及库存出入库登记。适用于需要管理商品批次和出入库的场景。",
+   "highlights": [
+    "基于 Tkinter 提供图形界面，使用 SQL 数据库存储数据",
+    "提供数据摘要：低库存产品、近期出库量、新增记录等",
+    "支持批次管理（激活/停用）并生成与产品批次关联的条形码"
+   ],
+   "use_cases": [
+    "管理商品库存的批次记录与条形码",
+    "跟踪库存的入库与出库流水",
+    "查看低库存、近期出库量等库存数据摘要"
+   ]
+  },
+  "sha": "1bf6183a96dd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "418eb8e534fd": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 + Rust + SQLite 的 Windows/Android 本地表情包管理器，支持中文搜索与多源导入",
+   "review": "MemePocket 是一款运行于 Windows 和 Android 的本地表情包管理工具，提供文件夹分类、标签、收藏、搜索与剪贴板复制等管理功能。它支持从 QQ、微信本机缓存目录读取表情图片，通过 Telegram Bot API 导入贴纸包，并可通过 WebDAV 双向增量同步或手机与电脑在局域网内互连。搜索匹配文件名、目录和标签，支持口语与同义词，不分析图片像素、不上传图片。发布文件未签名，暂无 iOS 版。",
+   "highlights": [
+    "支持从 QQ、微信本机缓存、Telegram 贴纸包链接及截图切图等多种途径导入表情图片",
+    "提供文件名、目录、标签搜索，支持口语和同义词，按图片 SHA-256 判重",
+    "支持 WebDAV 双向增量合并同步（图片、目录、标签、收藏）及手机与电脑局域网互连"
+   ],
+   "use_cases": [
+    "需要用快捷键（Ctrl+Alt+M）快速呼出搜索并复制表情到聊天窗口的用户",
+    "想把分散在 QQ、微信收藏和 Telegram 贴纸包中的表情集中到本地图库分类管理的用户",
+    "需要在多台电脑之间通过自有 WebDAV 服务同步表情图库的用户"
+   ]
+  },
+  "sha": "418eb8e534fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ade137f18112": {
+  "identity": {
+   "one_liner": "本地AI编程代理转录记录器，校验完成声明并镜像15种格式到Markdown与SQLite。",
+   "review": "aitopsy读取本地编程代理与网页导出的聊天记录，检查代理'测试通过'类声明是否有对应工具结果支持，并将15种格式镜像为Markdown与单文件SQLite/FTS5，通过只读MCP提供检索。面向需要在本地审计AI编程会话的开发者。要求Python 3.11+，零第三方运行时依赖，对活跃存储只读。",
+   "highlights": [
+    "将15种代理格式与网页导出镜像为Markdown及SQLite/FTS5遥测库，支持MCP只读查询",
+    "对'测试通过'等完成声明与真实工具结果比对，标记unresolved/change_reported_only等状态",
+    "核心依赖为空，对活跃聊天存储通过SQLite在线备份API只读快照，open/目录写入前做模式化脱敏"
+   ],
+   "use_cases": [
+    "跨多台机器与15种代理格式统一检索历史AI编程会话",
+    "用SQL切分(prompt, reasoning, tool_call, tool_result)轨迹以构建微调语料或调试推理链",
+    "审计代理会话中未经测试结果支持的完成声明"
+   ]
+  },
+  "sha": "ade137f18112",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "585f570da9f6": {
+  "identity": {
+   "one_liner": "MCP 服务器的自托管用量分析，一次 observe() 调用接入，数据存 PostgreSQL 并以 Grafana 页面展示",
+   "review": "这是一个面向 MCP 服务器开发者的自托管用量分析工具。在服务器包一层 observe() 后，每次工具调用记录工具名、结果、耗时、客户端和本地 HMAC 哈希的用户 ID；事件经接收端写入 PostgreSQL，由 Grafana 仪表盘展示。工具参数、返回内容与原始身份不上传。支持 MCP TypeScript SDK v1/v2、stdio 与 HTTP 服务器。",
+   "highlights": [
+    "仅收集固定元数据字段（工具名、结果、耗时、客户端标签、本地 HMAC 哈希用户 ID），不发送工具参数、结果、错误信息或原始身份",
+    "通过 npx 脚手架或 docker compose init 一条命令生成并运行 PostgreSQL、接收端和 Grafana 全套后端",
+    "集成 doctor 诊断命令校验配置；缺少或无效 MCP_ANALYTICS_URL 时分析自动关闭，不影响服务器运行"
+   ],
+   "use_cases": [
+    "为自托管 MCP 服务器增加工具调用用量监控（调用量、成功率、p95 耗时、活跃用户）",
+    "不希望第三方云端接触工具调用元数据或用户原始身份的部署场景",
+    "已有 PostgreSQL 和 Grafana 基础设施，通过 migrate 和页面导入接入的项目"
+   ]
+  },
+  "sha": "585f570da9f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a03fc58dfd0": {
+  "identity": {
+   "one_liner": "本地优先日记应用：条目存为 Markdown 文件，支持从旧日记检索问答",
+   "review": "Nyabagam 是一个运行在本机的私人日记应用，用户写日记后由 Gemini 自动提取标题、摘要、标签及事件信息（花费、人物、地点），并支持用自然语言提问查询过去条目，每条回答附来源条目链接。数值类问题（如上个月汽油花费）由 SQLite SQL 离线统计，不经过模型。条目为每篇一个的 Markdown 文件，可用 git 做备份与同步。需要 Node 22+ 和 Gemini API key；无 key 时除摘要、语音和模型问答外功能均可离线使用。",
+   "highlights": [
+    "条目保存为纯文本 Markdown 文件，数据库索引可随时重建，支持 git 备份与多机同步",
+    "数值类提问由 SQLite FTS5 索引离线 SQL 计算回答，解释类提问由模型回答并标注来源条目",
+    "支持录音或上传音频文件（MP3、WAV、WebM 等）由 Gemini 转写为文字写入条目"
+   ],
+   "use_cases": [
+    "以 Markdown 文件记录个人日记并按月浏览、统计花费与人脉",
+    "用自然语言查询自己的过往记录并溯源到具体条目",
+    "在 Windows 桌面应用或浏览器（localhost:3000）中离线使用，不依赖托管服务"
+   ]
+  },
+  "sha": "4a03fc58dfd0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

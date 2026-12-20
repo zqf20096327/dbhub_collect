@@ -3387,5 +3387,469 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7e08bcf395e6": {
+  "identity": {
+   "one_liner": "NocoDB：基于数据库的开源无代码平台，提供表格界面与自动 REST API。",
+   "review": "NocoDB 是一个可自托管的无代码数据库平台，用于将数据库表格以电子表格形式呈现，支持网格、看板、日历、表单等多种视图，并为每张表自动生成 REST API。它面向需要内部工具的团队，可直接连接已有的 PostgreSQL、MySQL 等数据库工作在真实表上，也可通过 Docker 一条命令部署（默认端口 8080）。注意预编译二进制下载已停止，需使用 Docker 方式安装。",
+   "highlights": [
+    "提供网格、看板、日历、画廊、表单、地图、甘特等多种视图，每种视图支持独立筛选、排序、分组与隐藏字段",
+    "支持连接 PostgreSQL、MySQL、SQL Server 或 Oracle 作为外部数据源，直接操作其现有表",
+    "为每张表提供 REST API，并自动生成 Swagger 文档，支持 API 令牌；内置 MCP 服务器供 AI 代理读写数据"
+   ],
+   "use_cases": [
+    "将现有 PostgreSQL/MySQL 数据库接入表格化协作界面，构建团队内部数据管理工具",
+    "从 Airtable、CSV、Excel 或 JSON 导入数据，自托管管理业务表格与表单收集",
+    "通过自动生成的 REST API 或 SDK，为其他应用读写数据库记录"
+   ]
+  },
+  "sha": "7e08bcf395e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac83d9479c7f": {
+  "identity": {
+   "one_liner": "SQLite 灾难恢复工具，跟踪 WAL 并增量复制到本地或远端存储",
+   "review": "Litestream 是一个独立的 SQLite 灾难恢复工具，以后台进程运行，跟踪 SQLite 写前日志（WAL）的变更并增量复制到本地文件或受支持的远端存储。适合使用 SQLite 做持久化存储、需要副本备份的应用。注意：它会在源库中创建 _litestream_lock 内部表，源库的 schema 和字节数可能与复制前的状态不同。",
+   "highlights": [
+    "跟踪 SQLite WAL 并增量复制到本地文件或支持的远端存储后端",
+    "通过 file:// URL 指定文件副本，支持 Unicode 路径与 Windows 盘符写法"
+   ],
+   "use_cases": [
+    "为 SQLite 数据库建立后台增量复制与灾难恢复副本",
+    "将 SQLite 变更流复制到远端存储后端（项目主题标签包含 S3）",
+    "在 systemd 或 Kubernetes 等环境中以受控方式运行 SQLite 备份进程"
+   ],
+   "softened": [
+    "highlights:『优雅』删条x1"
+   ]
+  },
+  "sha": "ac83d9479c7f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9841170862e": {
+  "identity": {
+   "one_liner": "把 PostgreSQL/MySQL 数据库即时转为 REST 与 MCP 接口的 Go 服务",
+   "review": "pRESTd 是一个用 Go 编写的服务器，可将已有的或新建的 SQL 数据库（PostgreSQL 9.5+/TimescaleDB、MySQL 8.0.19+）暴露为 REST API 与只读 MCP 端点，提供全表 CRUD、自定义 SQL 路由、认证与 ACL，并内置 Studio Web UI。可通过 Docker、Homebrew 或 go install 运行。注意认证默认关闭，对外暴露前需开启 auth 与 ACL。",
+   "highlights": [
+    "支持 PostgreSQL 9.5+（默认）与 TimescaleDB，设置 engine=\"mysql\" 后支持 MySQL 8.0.19+",
+    "为每张表提供 CRUD 端点，并支持自定义 SQL 路由",
+    "二进制内附带 Studio Web UI，并提供只读 MCP 端点与 JWT 认证、ACL 配置"
+   ],
+   "use_cases": [
+    "为现有 PostgreSQL 或 MySQL 数据库快速生成 REST 接口而不编写后端代码",
+    "为 AI 客户端提供只读的 MCP 数据访问端点",
+    "通过 Studio Web UI 浏览与查询数据库表数据"
+   ]
+  },
+  "sha": "e9841170862e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50ba21f39e61": {
+  "identity": {
+   "one_liner": "ClickHouse 的 MCP 服务器，让 AI 客户端执行 SQL、列出库表并做查询前检查",
+   "review": "这是一个实现 MCP 协议的 ClickHouse 服务器，提供 run_query、list_databases、list_tables 等工具，供 MCP 兼容的 AI 客户端连接 ClickHouse 集群查询数据；另含基于 chDB 嵌入式引擎的查询工具。查询默认只读，需设置 CLICKHOUSE_ALLOW_WRITE_ACCESS=true 才允许写入；支持 {name:Type} 参数绑定、结果字节上限截断，以及 DESCRIBE/EXPLAIN ESTIMATE 查询前检查。",
+   "highlights": [
+    "提供 run_query、list_databases、list_tables 工具，查询默认只读，可显式开启写入",
+    "支持 ClickHouse {name:Type} 占位符参数绑定及超大整数以十进制字符串返回",
+    "支持 DESCRIBE 与 EXPLAIN ESTIMATE 在执行前检查结果结构与预估读取量"
+   ],
+   "use_cases": [
+    "AI 助手/MCP 客户端连接 ClickHouse 集群进行数据库探索与 SQL 查询",
+    "通过 DESCRIBE 与 EXPLAIN ESTIMATE 在执行前检查查询结构与读取量",
+    "使用 chDB 嵌入式引擎在本地执行 SQL 查询"
+   ]
+  },
+  "sha": "50ba21f39e61",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e7e96de74b47": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源上下文数据库与工作区，以变更请求记录写入。",
+   "review": "Busabase 为 AI Agent 提供共享的结构化数据（Bases）、文档、技能、文件与应用等节点，Agent 的写入以带字段级 diff 的 Change Request 形式提交，由权限决定是否合并或等待人工审核。运行于 Postgres 或嵌入式 PGlite，支持本地离线使用与自托管，通过 MCP、OpenAPI、CLI 及 SDK 接入。仅适用于受信任的本地或内网环境。",
+   "highlights": [
+    "提供 Bases、Docs、Skills、AirApps、Whiteboards、Workflows 等节点类型，组成单一工作区树",
+    "Agent 写入以 Change Request 形式记录，包含消息、字段级 diff、作者与历史",
+    "支持 Agent Skill、MCP、OpenAPI、CLI、TypeScript/Python SDK 及 ACP 会话接入"
+   ],
+   "use_cases": [
+    "软件交付：在共享工作区记录任务、规范与发布说明",
+    "团队记忆：沉淀决策与上下文供后续 Agent 会话读取",
+    "数据集管理：标注样本并经审核形成训练/评估数据"
+   ]
+  },
+  "sha": "e7e96de74b47",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce105b958e04": {
+  "identity": {
+   "one_liner": "用 Keycloak（PKCE）保护 Spring Boot + React 电影应用的示例项目",
+   "review": "该项目由 movies-api（Spring Boot REST API，数据存于 MongoDB）和 movies-ui（React 19 + Vite + Mantine 前端，经 keycloak-js 认证）组成，通过 Keycloak 以 PKCE 方式签发 JWT 访问令牌并按 MOVIES_USER/MOVIES_ADMIN 角色控制端点访问。提供初始化脚本创建 realm、角色、组和用户，适合作为学习全栈应用接入 Keycloak 认证授权的参考实现。运行需 Java 25、npm、容器工具、jq 及 OMDb API Key。",
+   "highlights": [
+    "后端端点按 MOVIES_ADMIN、MOVIES_USER 客户端角色控制访问，电影列表端点公开可读，JWT 由 Keycloak 签发",
+    "提供 init-environment.sh 与 init-keycloak.sh 脚本，自动创建 realm、客户端、角色、用户组及 user/admin 两个用户",
+    "前端使用 React 19、Vite、Mantine，认证直接通过 keycloak-js 处理；支持 OMDb API 的 Wizard 搜索添加电影功能"
+   ],
+   "use_cases": [
+    "学习如何在 Spring Boot 资源服务器与 React 前端中集成 Keycloak 与 PKCE 认证流程",
+    "演示基于客户端角色（RBAC）的前后端分离应用端点保护方式",
+    "作为配置 Keycloak realm、客户端角色、用户组与社交身份提供方的操作示例"
+   ]
+  },
+  "sha": "ce105b958e04",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "78eb3bd03a4d": {
+  "identity": {
+   "one_liner": "为WordPress添加SQLite支持的特性插件，含MySQL到SQLite的模拟层",
+   "review": "该Monorepo实现SQLite数据库支持，包含MySQL词法/语法分析器、MySQL on SQLite模拟层、MySQL二进制协议代理和WordPress插件等组件。查询经词法分析、语法解析、翻译模拟后交由SQLite执行。代码为纯PHP零依赖，支持PHP 7.2–8.6和MySQL 5.7+语法，SQLite驱动需64位PHP及SQLite 3.37.0+。项目处于开发中。",
+   "highlights": [
+    "纯PHP实现且零依赖，支持PHP 7.2至8.6及MySQL 5.7以上语法",
+    "提供PDO兼容API的MySQL模拟层，另有MySQL二进制协议代理以支持PHP之外的MySQL项目",
+    "发布流程通过脚本和GitHub Actions自动构建插件ZIP并部署至WordPress.org"
+   ],
+   "use_cases": [
+    "在无法使用MySQL的环境中运行WordPress",
+    "PHP应用（如Adminer、phpMyAdmin）通过模拟层读写SQLite",
+    "PHP生态之外的MySQL项目经二进制协议代理接入SQLite"
+   ]
+  },
+  "sha": "78eb3bd03a4d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d640731ded2": {
+  "identity": {
+   "one_liner": "Elixir/OTP 持久化执行引擎，以 PostgreSQL/SQLite 存储日志实现工作流崩溃恢复",
+   "review": "Continuum 是面向 Elixir/OTP 的持久化执行库，采用 Temporal 式编程模型：工作流以 run/1 纯函数表达，每个副作用写入 journal，崩溃后从顶部重放并复用已记录结果。支持 PostgreSQL（含 LISTEN/NOTIFY 唤醒）与单节点 SQLite，编译期 AST 扫描拒绝非确定性调用。需 Elixir 1.19/1.20，v0.11.0 升级须先执行 schema 迁移。",
+   "highlights": [
+    "提供确定性重放：编译期 AST 扫描拒绝 DateTime.utc_now、:rand.*、:ets.* 等非确定性调用，并给出替代提示",
+    "基于 lease 加 fencing-token CAS 写入 journal，旧引擎写入失败以避免历史损坏；单节点可用 SQLite 并保持相同语义",
+    "支持 activity、durable timer、signal、heartbeat 进度记录，可用内置 worker pool 或可选 Oban 执行器"
+   ],
+   "use_cases": [
+    "多步外部调用（校验、支付、发货等）需要在应用崩溃后不重复执行已完成步骤的场景",
+    "需要 durable timer 与 signal 的事件等待型编排流程",
+    "单节点部署使用 SQLite，或已有 Postgres/Oban 的 Elixir 应用内嵌工作流引擎"
+   ]
+  },
+  "sha": "6d640731ded2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "283a8a60d99b": {
+  "identity": {
+   "one_liner": "在服务器上持续运行的 pi 智能体，通过 Telegram 对话，状态存入 SQLite",
+   "review": "该项目基于 pi 与 pi-durable 构建一个部署在自有 Linux 服务器上的 Telegram 智能体网关：用户在聊天中发送文本、图片、语音或文件，服务器上的智能体处理并回复。会话、消息队列和任务检查点保存在 SQLite，崩溃或重启后按有限重试策略恢复。提供一键安装脚本与 npm 安装方式，需自备 Telegram bot token 和 AI 订阅或 API key。",
+   "highlights": [
+    "会话、队列与投递检查点写入 SQLite，进程崩溃或重启后可在重试上限内恢复中断的模型请求",
+    "支持接收文本、照片、视频、语音、位置和文件，回复可包含表格、清单与内联按钮",
+    "通过 PI_PLUGINS 配置启用内置插件（Web 搜索、MCP、Skills、Helpers、任务提醒、审批），也可加载本地目录或 npm 来源的自定义插件"
+   ],
+   "use_cases": [
+    "通过 Telegram 远程向服务器上的智能体提问或下发任务，例如排查站点故障或磁盘占用",
+    "需要智能体在重启后继续未完成工作的长期运行个人部署",
+    "通过 MCP 或 Helpers 插件接入日历、数据库等自有工具或拆分后台任务"
+   ]
+  },
+  "sha": "283a8a60d99b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8bc0ba0e9ed9": {
+  "identity": {
+   "one_liner": "电力负荷预测公开数据集汇总清单，附检索工具与 pip 包",
+   "review": "该仓库汇总公开可获取的电力负荷预测数据集，以表格形式列出各数据集的分辨率、特征、时间跨度、适用预测周期、区域数、数据形态（集合/文件/API）与获取方式。内容源自一篇已发表的论文（DOI 见 README），后续有新增条目。配套提供 Python 包 padelf 用于读取数据集，以及在线检索面板可按条件过滤表格。面向电力负荷预测领域的研究人员，接受社区通过 pull request 补充条目。",
+   "highlights": [
+    "以表格编目数十个数据集，字段包含分辨率、特征（电耗/天气/温度/光伏等）、持续时间与访问方式",
+    "提供 pip 包 padelf 安装使用（pip install padelf），含数据集加载示例代码",
+    "提供在线交互检索面板，可按条件过滤数据集列表"
+   ],
+   "use_cases": [
+    "为电力负荷预测研究查找合适的数据集",
+    "通过 padelf 包在 Python 中直接读取所收录的数据集",
+    "按分辨率、特征、区域数等条件筛选符合需求的数据"
+   ]
+  },
+  "sha": "8bc0ba0e9ed9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd413e7de1da": {
+  "identity": {
+   "one_liner": "自托管开源语言学习平台，围绕个人笔记与兴趣生成 CEFR 课程",
+   "review": "Sotto 是一个可自托管的语言学习应用，基于 Next.js、Prisma 与 PostgreSQL 构建，采用 Docker Compose 一键安装。它提供覆盖语法、阅读、听力、口语、写作五项技能的 CEFR 课程，支持 BYOK 或本地 agent，可完全离线运行，许可证为 PolyForm Noncommercial，禁止商用。内容依据用户笔记、工作与兴趣生成，课程按掌握度门控推进。",
+   "highlights": [
+    "提供覆盖语法、阅读、听力、口语、写作五项分级的 CEFR 课程，课程由掌握度门控推进",
+    "支持 BYOK、通过 agent-bridge 接入 Claude Code/Codex 等 CLI，或配置本地 LLM/STT/TTS 实现完全离线运行",
+    "内置基于 SM-2 间隔重复的记忆图谱，生成听力内容并经 Cytoscape 可视化"
+   ],
+   "use_cases": [
+    "在私人环境中练习口语、写作与听力，作为真实交流前的排练",
+    "用真实文章、论文或 YouTube 链接构建对应 CEFR 等级的课程",
+    "备考 Goethe-Zertifikat、DELE、Cambridge 等格式的模拟练习题"
+   ]
+  },
+  "sha": "dd413e7de1da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f8483aed628": {
+  "identity": {
+   "one_liner": "范畴论结构可搜索数据库，含性质推导与对偶化机制",
+   "review": "CatDat 收录范畴、函子、态射与对称幺半范畴四类结构，每条条目包含定义、满足与不满足的性质及证明/参考文献。系统基于蕴含关系库自动推导性质并自动对偶化，支持按性质组合检索和多条目比较。面向范畴论学习者与研究者，采用 SvelteKit + SQLite 构建，社区协作维护，线上地址为 catdat.app。",
+   "highlights": [
+    "收录范畴、函子、态射、对称幺半范畴四类结构，每条目附定义、性质与证明/文献引用",
+    "基于蕴含关系数据库自动推导结构性质，并对蕴含与性质赋值自动对偶化",
+    "支持按满足/不满足性质检索及多条目结构比较，界面适配移动端与桌面端"
+   ],
+   "use_cases": [
+    "查找满足或不满足特定性质组合的范畴实例与反例",
+    "查阅某条性质的证明或文献引用及关联结构",
+    "为范畴论教学或研究检索并比较多个结构的性质差异"
+   ]
+  },
+  "sha": "6f8483aed628",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b8d2e3011af": {
+  "identity": {
+   "one_liner": "终端里的 SQL IDE，兼具脚本 CLI 与 MCP 服务器的单二进制数据库工具",
+   "review": "DatabaseTUI 是一个用 Rust 编写的单二进制工具（`databasetui`），支持 SQLite、PostgreSQL 13+、MySQL 8.0+ 和 MariaDB 10.6+，提供三种使用方式：终端 TUI 编辑器（含标签页、补全、EXPLAIN、SSH 隧道、vim 模式）、面向脚本的只读默认 CLI（支持 JSON/Markdown/CSV 输出），以及本地运行的 MCP 服务器供 AI 客户端查询已保存连接。安装器校验 SHA-256 并支持后台自更新。",
+   "highlights": [
+    "提供 TUI、CLI、MCP 三种模式，CLI 默认只读，MCP 写操作需逐条批准",
+    "支持 SSH 隧道（含堡垒机链）、TLS 连接、Docker 容器端口自动发现与生产连接的破坏性语句确认",
+    "支持查询参数、EXPLAIN ANALYZE（执行后回滚）、事务提交/回滚、SQL 格式化与结果多格式导出"
+   ],
+   "use_cases": [
+    "在终端中对多种数据库编写并执行 SQL，需补全、执行计划与事务控制",
+    "在 shell 脚本或 CI 中以 JSON/CSV/Markdown 格式批量查询数据库",
+    "让 Claude、Codex 等 MCP 客户端以受控权限查询本地保存的数据库连接"
+   ]
+  },
+  "sha": "1b8d2e3011af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "93f010569cec": {
+  "identity": {
+   "one_liner": "基于 NextAuth 与 PostgreSQL 的自托管博客与作品集平台",
+   "review": "driftlet 是一个自托管的博客与作品集平台，通过 docker-compose 部署，使用 PostgreSQL 存储数据，经环境变量配置 NextAuth 认证。README 标明该项目已停止维护，推荐使用后继项目 hibi；作者自述为早期阶段，文档尚未编写。数据库默认内置 admin 用户，登录按钮隐藏，需手动访问 /login。",
+   "highlights": [
+    "支持通过 docker-compose 一键部署，镜像由 GitHub Actions 在每次推送到 main 时自动构建",
+    "已实现文章创建/编辑/删除、基础账户功能、页面标签与链接页",
+    "开发模式支持 npm install 后以 npm run dev 运行，数据库经 Docker 启动 PostgreSQL"
+   ],
+   "use_cases": [
+    "自托管个人博客，通过反向代理（如 Caddy 或 Nginx Proxy Manager）暴露 3000 端口",
+    "展示个人作品与链接的作品集站点",
+    "基于 NextAuth 与 PostgreSQL 技术栈的二次开发参考"
+   ]
+  },
+  "sha": "93f010569cec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b2df513591d": {
+  "identity": {
+   "one_liner": "PostgreSQL 18 SQL 教程，含 57 节点、449 练习题及 Docker 演练库",
+   "review": "这是一本俄语 PostgreSQL 18 教程，从零基础 SQL 讲到七种角色方向（分析师、数据工程、后端、DBA、安全等）。所有示例基于统一的虚构公司「Meridian」数据库（15 张表、16710 行），通过 Docker Compose 一条命令启动 PostgreSQL 18 容器（端口 55438），书中每个查询结果均为真实服务器输出。全书共 9 部分约 171 学时，含 449 道带解析的习题。需 Docker 环境及简单终端操作能力。",
+   "highlights": [
+    "提供 57 个节点、9 个部分、约 171 学时的结构化课程，含 449 道带解析的练习题和 173 道自测问题",
+    "提供基于 Docker Compose 的一键式教学环境：PostgreSQL 18 容器、示例数据库「Meridian」及可复原的模板库",
+    "提供 7 条按角色划分的学习路线（产品分析师、BI 工程师、数据工程师、QA、后端、DBA、安全工程师），各标注节点数与学时"
+   ],
+   "use_cases": [
+    "零基础学习者从第一条 SQL 查询开始系统学习 PostgreSQL 18",
+    "面向特定职业方向（DBA、后端开发、数据工程等）的路径化学习",
+    "需要可复现、可重置练习环境的 SQL 教学场景"
+   ]
+  },
+  "sha": "8b2df513591d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ce30c03ada7": {
+  "identity": {
+   "one_liner": "读取微信桌面客户端本地消息库，采集第三方公众号文章正文并存入 SQLite。",
+   "review": "该项目在公众号接口受限背景下，从已登录的微信桌面客户端本地 biz_message_*.db 读取文章卡片，解析公开链接后低频抓取正文，写入 SQLite 并导出 JSONL。需一台登录微信的 Linux 机器，Python 3.11+；只处理客户端实际收到的文章卡片，不做账号级新文章发现。附 systemd 定时模板与可选日报生成器。",
+   "highlights": [
+    "提供 discover、collect、stats、export 等子命令，分别用于读取卡片元数据、抓取正文、查看统计与导出数据",
+    "支持只读已解密消息库，或配置加密源库路径与 keys.json 密钥刷新加密库镜像",
+    "采集结果存入 SQLite 并可导出 JSONL，每行含 account_name、title、url、content、content_status 字段；提供 30 秒离线 demo 验证安装"
+   ],
+   "use_cases": [
+    "需要将第三方公众号文章正文汇入本机数据库供后续处理的流程",
+    "为日报、知识库、全文检索或分类摘要等下游程序提供 JSONL 数据源",
+    "通过 systemd timer 定时低频采集已订阅公众号在客户端收到的新文章"
+   ]
+  },
+  "sha": "3ce30c03ada7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8adc22ee33f3": {
+  "identity": {
+   "one_liner": "本地优先的多智能体控制平面，含 4 工具 stdio SQLite FTS5 MCP 服务器",
+   "review": "Mizan 是一个本地优先的多智能体编码控制平面，用于在单一 Web 界面（127.0.0.1:4321）中管理 Claude Code、Codex、Cursor、OpenCode 和 Antigravity 五个智能体，提供任务板、实时日志、暂停/恢复/stdin 输入、多模型对比及配额守护。核心机制为零依赖 Node 24 实现、4 工具仅 stdio 的 SQLite FTS5 MCP 服务器、每周 0-token Kaizen 审计，以及带 Host/Origin 守护与 Bearer 认证的本地安全加固。可通过 Docker GHCR 镜像（约 66.7 MB）或 npx mizan-os 启动，支持 Windows/macOS/Linux。",
+   "highlights": [
+    "支持 Claude Code、Codex、Cursor、OpenCode、Antigravity 五个智能体的统一管理与实时会话自动发现",
+    "提供 4 工具 stdio MCP 服务器，基于 Node 24 node:sqlite FTS5，无网络暴露；远程 /mcp 端点为 Bearer 认证且限 5 个安全工具",
+    "实现 0-token 每周 Kaizen 审计、SHA-256 验证回执、Ed25519 签名课程同步与 7 阶段确定性隐私清洗管线"
+   ],
+   "use_cases": [
+    "在本地并行运行 3–5 个 AI 编码智能体并从单一控制台查看日志、审批与终止任务",
+    "通过 stdio MCP 将共享课程与运维状态接入支持 MCP 的编码工具",
+    "需要本地仪表盘安全加固（Host/Origin 守护、401/403、DNS Rebinding/CSRF 防护）的多智能体环境"
+   ]
+  },
+  "sha": "8adc22ee33f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "955af4170960": {
+  "identity": {
+   "one_liner": "自托管多平台 AI 社群助手，以 Bun 运行 Cordis 插件接入各聊天渠道",
+   "review": "tgseek 是一个自托管 AI 助手与社群机器人，通过运行时安装的渠道插件接入 Telegram、Discord、飞书、Slack、QQ、企业微信和个人微信。核心不含平台代码，权限按六种能力分域授予，授权在代码三道闸口执行而非依赖提示词。运行依赖 Bun 与 bun:sqlite，零配置启动后经控制台完成设置。",
+   "highlights": [
+    "支持七类官方渠道插件，可在运行时从插件市场安装、SHA-256 校验并热升级，无需重启",
+    "提供 OpenAI、Anthropic、Gemini 等协议的模型网关与按成员的每日用量预算控制",
+    "内置分层记忆与学习机制：人物档案、按会话隔离的长期记忆、episode 查询、可撤销的教训与技能草稿"
+   ],
+   "use_cases": [
+    "多个聊天平台共用同一 AI 助手，按会话与个人隔离对话和记忆",
+    "社群管理：入群验证、自然语言群管指令、首帖审spam、群规由代码执行不消耗模型令牌",
+    "FAQ 与支持群：导入文档或网页构建知识库，回答引用来源并可开启严格模式"
+   ]
+  },
+  "sha": "955af4170960",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca3ccedd1a98": {
+  "identity": {
+   "one_liner": "非官方 Rust 库，用于构建 SASTRA 学生应用：门户登录、端侧验证码识别与离线 SQLite 数据同步。",
+   "review": "sastrakit 是面向 SASTRA 大学学生应用的非官方开源 Rust 库。它在设备端登录学生门户、用内嵌 ONNX 模型本地识别验证码，将考勤、成绩、学分、课程表及教学大纲 PDF 解析后存入本地 SQLite。无服务器、无遥测，数据留在手机上。UI 由调用方自行实现；门户只读、凭证以 OS 密钥库加密存储。项目声明与 SASTRA 大学无官方关联，门户改版可能导致部分功能失效。",
+   "highlights": [
+    "解析约 30 类门户页面为类型化 Rust 结构体，含考勤、内部成绩、GPA、住宿、缴费收据等",
+    "内嵌 ONNX 模型在设备端通过 tract 运行验证码识别，无需 OCR 服务或额外网络调用",
+    "离线优先的 SQLite 存储：读取不触网；支持变更事件订阅、静默续期会话与按资源独立容错的同步"
+   ],
+   "use_cases": [
+    "构建 SASTRA 学生端的 Android 或桌面应用，复用门户登录与数据同步逻辑",
+    "需在离线环境下读取已缓存的考勤、成绩等数据的应用",
+    "通过变更事件（新成绩、缴费到期等）向学生推送本地通知的场景"
+   ]
+  },
+  "sha": "ca3ccedd1a98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12ac9c01bd89": {
+  "identity": {
+   "one_liner": "自托管求职助手：抓取职位、按简历评分并生成定制简历与求职信。",
+   "review": "JobHunt 是一个自托管求职助手，从多个公开招聘板抓取职位，按用户的主简历评分并生成定制 PDF 简历与求职信。数据存于用户自己的 Postgres。要求 Node.js ≥22、Postgres，AI 生成需服务器安装 opencode，PDF 导出需 Chrome/Chromium；支持本地单用户或经 Zeal Account（OIDC）多用户部署，默认仅绑定回环地址。",
+   "highlights": [
+    "支持 Working Nomads、Remotive、HN「Who is hiring?」等多个职位源，按申请 URL 去重，并提供状态跟踪、星标与备注",
+    "抓取时按简历与位置评分过滤，采用 value = (60% fit + 25% salary + 15% remote) × freshness 的排序公式",
+    "AI 提供商密钥按账户加密存储于账户内，服务器不持有提供商密钥，支持 OpenAI 或 Anthropic 兼容 API"
+   ],
+   "use_cases": [
+    "个人本地运行，集中管理职位来源、投递状态与生成的简历文档",
+    "团队或多用户共享部署，经 Zeal Account OIDC 登录并隔离各账户数据",
+    "粘贴职位描述，直接生成针对该职位的简历（PDF 或 Markdown）与求职信"
+   ]
+  },
+  "sha": "12ac9c01bd89",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ebf426f17e8": {
+  "identity": {
+   "one_liner": "基于 MySQL 与 Streamlit 的 IPL 拍卖交易数据分析项目（2008–2026）",
+   "review": "该项目将 2008–2026 年 IPL 拍卖交易数据清洗入库（5,652 条记录，97.36% 验证覆盖），通过 SQL 查询与 Python 处理生成球队支出、球员购入、竞价溢价等分析，并以 Streamlit 部署交互式仪表盘，连接 TiDB Cloud 托管的 MySQL 兼容数据库。适用于学习 SQL 分析与构建数据分析展示项目者。限制：仅覆盖拍卖交易，不含比赛表现评估。",
+   "highlights": [
+    "包含 5,652 条拍卖交易记录与 19 个拍卖年度的数据集，验证覆盖率 97.36%",
+    "SQL 层实现 CTE、窗口函数、RANK/ROW_NUMBER、条件聚合与货币感知计算",
+    "部署了连接 TiDB Cloud 的 Streamlit 仪表盘，含拍卖总览、球队、球员与洞察四个板块"
+   ],
+   "use_cases": [
+    "分析 IPL 球队历史支出与球员购入模式",
+    "研究本土与海外球员的竞价溢价差异",
+    "作为 SQL 数据分析与可视化仪表盘的端到端项目参考"
+   ]
+  },
+  "sha": "5ebf426f17e8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3475,5 +3475,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5c051735bd1d": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的 MCP 服务器，供兼容客户端以自然语言发起 SQL 查询。",
+   "review": "这是一个 PostgreSQL MCP 服务器，支持 Claude Code、Claude Desktop、Cursor 等客户端通过自然语言查询 PostgreSQL 14 及以上数据库，SQL 由客户端的语言模型生成。查询默认在只读事务中运行，提供 OAuth、API token、TLS 等机制；README 明确说明不适合面向公众的应用，建议仅用于内部工具或可信用户环境。",
+   "highlights": [
+    "默认以只读事务执行所有查询，并提供行级/列级安全配置",
+    "支持 HTTP/HTTPS 共享访问模式，含 OAuth 登录与 API token 认证，认证文件可热重载",
+    "提供工具与提示：查询执行、schema 分析、BM25+MMR 混合搜索、嵌入向量生成等"
+   ],
+   "use_cases": [
+    "开发者通过 Claude Code、Cursor 等客户端以自然语言查询内部 PostgreSQL 数据库",
+    "团队通过 HTTP 端点与 OAuth/token 共享访问数据库的只读分析入口",
+    "数据库探索、语义搜索设置与查询诊断等引导式工作流"
+   ]
+  },
+  "sha": "5c051735bd1d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7cd449fee4c": {
+  "identity": {
+   "one_liner": "Grafana 后端插件，将 SQLite 数据库接入为数据源",
+   "review": "该插件使 Grafana 可以将 SQLite 文件作为数据源使用，要求数据库文件位于运行 Grafana 的设备文件系统上。插件支持时间列推断、宏和 Grafana 告警功能，默认以只读模式打开数据库并阻止 attach 操作和 grafana.db 文件访问；这些限制可通过 grafana.ini 中的 unsafe 配置项调整。适合需要在单机环境下用文件数据库做可视化的用户。",
+   "highlights": [
+    "支持 unix 时间戳（秒）与 RFC3339 格式字符串两类输入转换为时间列",
+    "提供 __unixEpochGroupSeconds 宏用于 GROUP BY 聚合与 NULL 填充（上限 1,000,000 行）",
+    "支持 Grafana 告警，提供 $__from 与 $__to 变量做时间过滤"
+   ],
+   "use_cases": [
+    "在 Grafana 中查询和可视化本机文件系统上的 SQLite 数据库",
+    "基于 SQLite 数据创建带时间序列与缺口填充的图表",
+    "配置基于 SQLite 数据源的 Grafana 告警"
+   ]
+  },
+  "sha": "d7cd449fee4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4187c0169e54": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的哲学与心理学反思技能，含本地 SQLite 记忆库",
+   "review": "Satori 是一个可通过 npx skills 安装的 AI agent 技能（SKILL.md），面向 Claude Code、Cursor、Gemini CLI、Codex 及网页聊天等环境，用于内心生活类反思对话。它包含 18 个哲学与沉思传统的视角、6 步反思模型、9 条固定规则（7 条宪法规则存于 references/SOUL.md，2 条操作不变式在 SKILL.md 中），并使用本地 SQLite 记忆库（~/.satori/memory/，POSIX 0700/0600 权限）。README 明确其定位为与心理治疗并行而非替代，不提供诊断或治疗；另提供 ≤7,800 字符的 Compact 版本用于本地及开源权重模型。许可证为 Apache 2.0。",
+   "highlights": [
+    "支持 CLI/IDE 代理（Claude Code、Cursor、Gemini CLI、Codex 等）与网页聊天（Claude.ai、Gemini Web、ChatGPT Custom GPTs、Ollama、LM Studio 等本地模型）多平台运行",
+    "提供本地 SQLite 记忆库（~/.satori/memory/），README 称零云端遥测，Turn-1 加载低于 8 KB",
+    "内置 350 案例触发基准，其中 200 例纯代码场景 README 报告 98.0% 非激活率（Wilson 95% CI: [94.97%, 99.22%]）"
+   ],
+   "use_cases": [
+    "在编码代理环境中进行倦怠、悲伤、人际关系冲突等内心生活主题的反思对话",
+    "需要代理在纯技术任务上保持沉默、不插入心理建议的场景（README 称对语法、调试、SQL、Docker、CI/CD 等完全不激活）",
+    "通过 Tailscale 或 Cloudflare Tunnel 自托管 SatoriWeb Beta，供亲友使用并带邀请码门控与每用户独立记忆库"
+   ]
+  },
+  "sha": "4187c0169e54",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc527384cfc8": {
+  "identity": {
+   "one_liner": "Tauri+Rust桌面端AI小说创作软件，集成知识图谱与多代理续写工作流",
+   "review": "StoryMoss（草苔）是基于Tauri、Rust与React的桌面小说创作应用，分为幕前沉浸写作与幕后资产管理两个界面。系统提供角色/世界观/场景/伏笔等资产管理、多代理协作、质量门与续写功能，支持OpenAI、Anthropic、Ollama及本地API等模型接入，并可通过官网或GitHub Releases安装，也可从源码构建（需Node.js 20 LTS与Rust 1.95.0）。",
+   "highlights": [
+    "提供幕前写作与幕后工作室双界面，包含角色、世界观、场景、知识图谱、伏笔看板等资产管理",
+    "支持OpenAI/Anthropic/Ollama/本地API多模型接入，主创/管理/编辑审计多代理协作，章节经加权质量门交付",
+    "基于Tauri+Rust+React，提供预构建安装包，也可从源码构建运行"
+   ],
+   "use_cases": [
+    "长篇小说从大纲到章节正文的AI辅助创作",
+    "多模型接入下的本地化写作工作流搭建",
+    "小说角色、世界观、伏笔等创作资产的集中管理与维护"
+   ]
+  },
+  "sha": "bc527384cfc8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8df327a308ce": {
+  "identity": {
+   "one_liner": "为 R 提供多种 NoSQL 及 JSON 数据库统一接口的包",
+   "review": "nodbi 是 rOpenSci 发布的 R 包（MIT 许可，CRAN 可装），为 MongoDB、SQLite、PostgreSQL、DuckDB、MariaDB、Elasticsearch、CouchDB 七种后端提供统一的 docdb_* 函数族，参数与返回值跨后端一致。数据以 JSON 文档存储，支持 list、data.frame、JSON 字符串及 NDJSON 文件/URL 输入；注意 Elasticsearch 容器名仅接受小写，redis 支持自 0.5 版起已移除。",
+   "highlights": [
+    "docdb_create/get/query/update/delete/exists/list 函数在全部七个后端间参数和返回值一致",
+    "接受 list、data.frame、JSON 字符串、NDJSON 文件名或 URL 作为输入数据",
+    "支持 MongoDB 兼容语法的 JSON 查询及字段选择，各后端经受相同的 testthat 测试"
+   ],
+   "use_cases": [
+    "需要在 R 中以同一套代码访问或切换 MongoDB、Elasticsearch、CouchDB 等文档数据库",
+    "在 SQLite、PostgreSQL、DuckDB、MariaDB 的 JSON 列上以文档模型存取数据",
+    "批量导入 NDJSON 文件或 URL 数据到多种数据库后端"
+   ]
+  },
+  "sha": "8df327a308ce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3aa9d7f45f67": {
+  "identity": {
+   "one_liner": "基于 React 与 FastAPI 的开源学习求职工作台，内置浏览器端设备AI工具集",
+   "review": "College.ai 是一个面向学生与求职者的开源工作台，包含 PDF 问答（附页码引用）、简历分析与 ATS 匹配、英日语模拟面试、求职跟踪、竞赛日历等工具。浏览器演示模式使用 Qwen 2.5 0.5B Instruct 在设备端生成回复，无需 API 密钥；云模型需服务端配置 Gemini 或 OpenAI 密钥。需 Python 3.12 与 Node.js 22.12+。",
+   "highlights": [
+    "浏览器端设备AI模式使用 Qwen 2.5 0.5B Instruct 生成文本，无需 API 密钥，提示词与上传文档留在本地",
+    "Ask your PDF 支持文本 PDF、英文/日文扫描件与粘贴文本，答案附页码引用，并提供英文混合检索选项",
+    "AI Interview 支持英语与日语练习，提供流式设备端回复、可中断语音控制及可下载的辅导报告"
+   ],
+   "use_cases": [
+    "针对文本 PDF 进行带页码引用的学习问答",
+    "练习英/日语模拟面试并获取辅导报告",
+    "将简历与职位发布中的技能进行匹配比对，并跟踪求职申请状态"
+   ]
+  },
+  "sha": "3aa9d7f45f67",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aaa235412465": {
+  "identity": {
+   "one_liner": "基于POV因果合并与编译型查询语言的图数据库",
+   "review": "Orly 是一个开源图数据库，用 C++23 实现，围绕 Points of View 机制组织并发写入：客户端在私有 POV 中提交可交换更新（如 +=、|=），再合并到共享与全局 POV。查询语言 Orlyscript 编译为 .so 包运行。提供 MCP 服务器、WebSocket+JSON 协议及 Python/Go/Zig/TypeScript 客户端。README 说明了其限制：POV 本地更新在重启后不保留，崩溃可能丢失最新已确认写入，分片未实现。",
+   "highlights": [
+    "提供 MCP 服务器（orly-mcp），代理运行时可不接触查询语言直接使用",
+    "支持按版本读取（at V / at time / at save point），可回溯磁盘保留范围内的历史状态",
+    "提供 POV 审查工作流（diff_pov、discard_pov）及冲突报告/拒绝模式"
+   ],
+   "use_cases": [
+    "多代理系统共享状态：多个代理并发写入同一图，无需锁或合并代码",
+    "通过 MCP 将 Orly 作为代理运行时的共享内存",
+    "需要版本化读取与时间点查询的读写负载"
+   ]
+  },
+  "sha": "aaa235412465",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "892a80789754": {
+  "identity": {
+   "one_liner": "开源自托管的智能体 SDLC 平台，按计划自动规划、编码、评审并提交 PR，生产上线需人工审批",
+   "review": "Mergecrew 是可自托管的开源智能体软件开发平台：连接 GitHub 仓库、提供 LLM key 和 dev 环境后，按调度从任务清单取任务，由 planner/coder/reviewer 等智能体生成 PR 并部署到 dev，晋升到生产环境需人工审批。技术栈为 TypeScript monorepo：NestJS 服务、Next.js 前端、Postgres（按组织行级安全）、Redis/BullMQ 队列、LangGraph.js 智能体，每个步骤在独立沙箱容器运行。目前为 alpha 版，API 和数据库 schema 在版本间可能无迁移路径地变更。",
+   "highlights": [
+    "支持 Anthropic、OpenAI、AWS Bedrock 和本地 Ollama 模型，智能体步骤可在内置 runner 或自有机器上运行",
+    "包含月度消费限额、暂停按钮、爆炸半径限制、风险评分门禁与回滚等护栏机制",
+    "每次运行生成可读记录，包含计划、diff、评审内容及每步的时间与成本；提供演示模式的 Docker 快速启动，无需 API key"
+   ],
+   "use_cases": [
+    "团队希望智能体按调度从 backlog 领取任务并持续产出 PR，同时保留人工生产审批权",
+    "需要自托管、可控 LLM 提供方（含本地模型）和自定义 runner 的智能体开发流程部署",
+    "需要记录每次变更的计划、diff、成本与风险信息的开发运维场景"
+   ]
+  },
+  "sha": "892a80789754",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d11bb7b32053": {
+  "identity": {
+   "one_liner": "AI代理访问Postgres的L7安全代理，解析SQL并按策略放行、拦截或挂起审批",
+   "review": "FaultWall 是一个开源的 Postgres 代理（Go 编写，MIT 许可），部署在 AI 代理与 PostgreSQL 12+ 之间，用 pg_query_go（PostgreSQL C 解析器）静态解析每条 SQL，按 YAML 策略决定放行、拦截或挂起等人工审批。代理以自身 SCRAM-SHA-256 登录数据库，代理端只持有按代理划分的密钥。零代码改动，仅需替换连接串。",
+   "highlights": [
+    "内联 L7 代理，覆盖 Simple 与 Extended Query Protocol，被拦截的查询不会到达数据库",
+    "基于 pg_query_go 做确定性静态 SQL 分析，无 LLM 参与，决策可审计、可复现",
+    "提供 faultwall audit 只读权限审计及 --fix 输出最小权限角色的 SQL（仅打印，不执行）"
+   ],
+   "use_cases": [
+    "为调用生产数据库的 AI 编码或对话代理设置策略护栏",
+    "审计代理所用数据库账号的实际权限并生成最小权限角色",
+    "对敏感写操作引入人工审批流程并保留审计记录"
+   ]
+  },
+  "sha": "d11bb7b32053",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f8e935a4a16": {
+  "identity": {
+   "one_liner": "给 AI Agent 的本地优先进化层，用 SQLite 管理记忆与技能提案流程。",
+   "review": "MEIS 是基于 Python 标准库与本地 SQLite 的命令行工具，为 AI Agent 提供长期记忆、技能提案审批、犯错手册与复盘台账等功能，数据不出本地。适用于希望对 Agent 的学习与记忆过程保留审计记录的个人用户；宿主不自动上报使用计数时部分数据不完整，检索为关键词而非语义向量方式。",
+   "highlights": [
+    "技能采用暂存、验证、批准、原子安装、回滚的流程，作者/验证者/批准人角色分离由代码强制",
+    "记忆支持场景、标签、置信度、过期、取代链与 FTS5 检索，账本哈希链可通过 meis doctor 检查篡改",
+    "核心仅用 Python 标准库，数据存本地 SQLite，不向外部服务发送数据"
+   ],
+   "use_cases": [
+    "为个人 AI 助手记录场景化偏好与经验，并支持检索与过期管理",
+    "需要技能安装前审计、批准与可回滚管理的本地 Agent 环境",
+    "以犯错手册与复盘台账记录失败案例并跟踪改进与回归"
+   ]
+  },
+  "sha": "3f8e935a4a16",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1933b782bb10": {
+  "identity": {
+   "one_liner": "基于 LLM 的 text-to-SQL 数据问答工作台，上传表格文件后以自然语言查询",
+   "review": "SIFT 是一个 Web 应用，用户上传 CSV/Excel/SQL 文件后用印尼语或英语提问，返回表格、图表和可复制的 SQL。技术栈为 FastAPI + React + PostgreSQL（Supabase），LLM 使用 Groq 并以 Gemini 作后备。每个账号对应独立的 ws_ schema 实现数据隔离；DML 操作须先显示 SQL 并经用户确认才执行，UPDATE/DELETE 无 WHERE 会被拒绝。默认每日 15 次提问配额，查询超时 60 秒，Vercel 上传限 4 MB。面向分析师、数据管理员、IT 支持和数据所有者。",
+   "highlights": [
+    "上传 CSV/Excel/SQL 后以自然语言提问，返回表格、图表和 SQL，LLM 只接收表名、列、类型与主外键而不接触数据内容",
+    "每账号独立 PostgreSQL schema 隔离数据；INSERT/UPDATE/DELETE 采用两步确认流程，无 WHERE 的 UPDATE/DELETE 拒绝执行，DDL 命令被禁止",
+    "支持 Google/邮箱 OTP/密码三种登录，含每日配额、按 IP 限流、60 秒查询超时"
+   ],
+   "use_cases": [
+    "无 SQL 背景的业务团队对 Excel/CSV 数据做即时查询并生成图表",
+    "需要先审阅 SQL 再执行数据修改（如批量调价）的管理流程",
+    "IT 团队为业务人员提供不开放数据库直连权限的自助查询入口"
+   ]
+  },
+  "sha": "1933b782bb10",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

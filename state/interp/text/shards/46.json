@@ -3243,5 +3243,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "80000ece38cc": {
+  "identity": {
+   "one_liner": "Malloy 的开源分析引擎，将数据模型通过 MCP 与 REST 提供给代理、应用和 BI 工具。",
+   "review": "Malloy Publisher 是 Malloy 语言的开源分析引擎：用户用 Malloy 定义数据源、连接、度量和访问控制，服务端通过 MCP 与 REST 将同一模型提供给 AI 代理、应用和 BI 工具。内建 DuckDB 可直接读取 CSV、Parquet、JSON、Excel 本地文件，也可连接 BigQuery、Snowflake、Postgres、Databricks 等数据库。通过 npx、Docker 或 Compose 运行，需 Node.js 24+（Docker 镜像除外）。README 说明服务器本身无状态且未认证，访问控制依赖外部网关认证用户并设置 givens。",
+   "highlights": [
+    "提供 MCP 与 REST 两种访问接口，同一数据模型可同时服务于代理、应用和 BI 工具",
+    "内建 DuckDB，支持直接读取 CSV、Parquet、JSON、换行分隔 JSON 和 Excel 文件，并可连接 BigQuery、Snowflake、Postgres、Databricks、MotherDuck 等数据库",
+    "提供 search_database_schema、get_context、execute_query、compile_model、reload_package 等工具接口，并附带开源 Malloy 技能文件与三个示例包"
+   ],
+   "use_cases": [
+    "AI 代理通过 MCP 连接，基于已定义的 Malloy 模型组合查询而非直接编写 SQL",
+    "无人值守代理或应用通过 REST 端点执行包内模型查询",
+    "本地数据分析：用 DuckDB 直接读取 CSV/Parquet/Excel 文件并以 watch 模式编辑模型"
+   ]
+  },
+  "sha": "80000ece38cc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6c7c614ca31": {
+  "identity": {
+   "one_liner": "自托管的算法题练习记录工具，基于 FastAPI 与 React 构建",
+   "review": "Patterna 是一个面向单一使用者的自托管刷题练习追踪器，用于组织 LeetCode、NeetCode、AlgoExpert 题目：保存多套解法与 Markdown 笔记、对比时空开销、记录练习会话并标记复习。后端 FastAPI + PostgreSQL，前端 React + TypeScript。它只存储解法，不执行提交；题库描述需先导入目录。",
+   "highlights": [
+    "支持为同一题目保存多套解法，附加 Markdown 笔记并对比时间与空间开销",
+    "提供按主题、状态、复习标记过滤，结合搜索与排序规划练习，Practise next 可推荐待复习或未解决的问题",
+    "支持 JSON 备份导出与预览恢复，未完成的代码与笔记可从设备草稿恢复"
+   ],
+   "use_cases": [
+    "系统性记录算法题练习历史、解法与复习标记的个人使用者",
+    "自托管部署后通过 Docker 镜像或本地 Node.js/FastAPI 环境运行",
+    "面试准备中按主题筛选题目并规划每日练习会话"
+   ]
+  },
+  "sha": "a6c7c614ca31",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b502be762a6c": {
+  "identity": {
+   "one_liner": "为单个 Git 仓库提供数据库支撑的 Agent 团队常驻底座",
+   "review": "Subfloor 安装进已有 Git 项目后，种子化九个 shell（Planner/Developer/Reviewer/Admin），其身份、记忆与决策存于本地 DB 并跨会话保留，再通过 Claude Code、Codex、OpenCode、Mistral Vibe、Kimi Code 五个适配器执行实际编码。合并需 Sprint 授权或显式指令，开发者各用独立 worktree。仅支持 Arch/Ubuntu Linux 与 Apple Silicon macOS，Windows 需 Linux VM，依赖 Python 3.14、SQLite 与 Docker，Claude Code 最低 2.1.304。",
+   "highlights": [
+    "种子化九个常驻 shell（2 Planner、4 Developer、2 Reviewer、1 Admin，含五种可选风格如 DevOps），记忆与决策跨会话保留于 DB",
+    "提供五个 harness 适配器（Claude Code、Codex、OpenCode、Mistral Vibe、Kimi Code），共享同一 shell 上下文",
+    "Sprints v2 支持 Planner 规划独立工作路线、授权协调执行、Board 监控及经授权的合并与清理；合并默认需显式指令或 Sprint 授权，开发在独立受保护 worktree 分支进行"
+   ],
+   "use_cases": [
+    "在现有 Git 仓库中以多角色 Agent 团队方式协作开发并维护跨会话记忆",
+    "通过本地浏览器 UI 的 Chats、Diff 审查与十标签 Review GUI 监管 Agent 产出的 PR",
+    "需切换或混用多种编码 harness（如 Claude Code 与 Codex）而保持共享上下文的团队"
+   ]
+  },
+  "sha": "b502be762a6c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f60a545856d": {
+  "identity": {
+   "one_liner": "PostgreSQL 与 Oracle 数据库技术文档和研讨会资料的发布索引。",
+   "review": "该仓库是作者公开发布的技术文档索引，按 PostgreSQL 新特性介绍（9.4 至 19 版本，含 Beta 与 GA）、内部机制文档、Citus、研讨会演讲资料（PostgreSQL、Oracle Database 及其他数据库主题）和 Web 内容等目录组织。多数文档为日语，部分提供英语版本，每条目附发布日期。适用于查找 PostgreSQL 版本特性讲解与数据库内部机制、逻辑复制、优化器统计等专题资料的读者。",
+   "highlights": [
+    "包含 PostgreSQL 9.4 至 19 各版本的新特性介绍文档，多数提供英语和日语两种版本",
+    "包含 PostgreSQL Internals、TDE、逻辑复制、优化器统计等内部机制专题文档",
+    "收录 2013 年至 2026 年间在 PGConf.ASIA、JPOUG、db tech showcase 等场合的演讲资料"
+   ],
+   "use_cases": [
+    "按版本查阅 PostgreSQL 新特性文档",
+    "查找数据库内部机制与特定专题的演讲资料",
+    "了解 Citus 及 Oracle Database 相关主题的公开材料"
+   ]
+  },
+  "sha": "1f60a545856d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2416c3c59f2f": {
+  "identity": {
+   "one_liner": "自托管的开源 AI 工单系统，基于 Laravel 与 React 构建",
+   "review": "FusterAI 是一个可自托管的帮助台/工单系统，提供共享收件箱、在线聊天、WhatsApp、客户门户等渠道，并为每个新工单生成基于知识库（pgvector RAG）的 AI 回复草稿、自动打标与摘要。采用 MIT 许可、无按席位收费，支持 Claude、OpenAI 及 OpenAI 兼容 API（含本地 Ollama）。部署需 PHP 8.4+、带 pgvector 的 PostgreSQL 15+ 与 Redis，提供 Docker 与 Codespaces 方式。",
+   "highlights": [
+    "支持邮件（IMAP/SMTP）、在线聊天组件、WhatsApp Business Cloud API、REST API 与入站 Webhook 多渠道接入",
+    "内置 MCP 服务器，允许 Claude Desktop、Cursor 等外部代理读取与更新工单",
+    "提供 SLA、CSAT、对话路由、客户门户等模块机制，可在 Modules/ 下扩展"
+   ],
+   "use_cases": [
+    "需要将客户对话数据保存在自有服务器上的团队客服场景",
+    "希望用自有知识库生成 AI 回复草稿的工单处理流程",
+    "通过 MCP 或 REST API 将工单数据接入外部自动化代理与流程"
+   ]
+  },
+  "sha": "2416c3c59f2f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a8ec8464af5a": {
+  "identity": {
+   "one_liner": "Paper 平台上的 TNT Run 迷你游戏插件，跑酷时脚下方块逐渐消失",
+   "review": "TNTRun 是一款运行于 Paper 及兼容分支（Minecraft 1.21.11–26.4，需 Java 25）的 Minecraft 跑酷小游戏插件。玩家在沙砾地板上移动，方块延迟后消失，跌至底层落入虚空即被淘汰，存活到最后者获胜。它提供游戏内竞技场编辑器、统计与排行榜、命令奖励、MySQL 持久化选项和公开 Bukkit 事件 API，采用 GPL-3.0 许可，可通过 JitPack 引入依赖。",
+   "highlights": [
+    "提供游戏内竞技场设置菜单，支持标识牌、运行时状态管理与崩溃安全的方块恢复",
+    "默认使用平面文件存储，可切换 MySQL 持久化；支持玩家统计、记录与排行榜",
+    "公开 Bukkit 事件 API 覆盖游戏生命周期、玩家进出与统计变更，并提供 PlaceholderAPI、WorldGuard、Multiverse-Core 等可选集成"
+   ],
+   "use_cases": [
+    "为 Paper Minecraft 服务器部署 TNT Run 竞技场小游戏",
+    "通过公开 API 与 PlaceholderAPI 等集成扩展或联动其他服务器插件",
+    "自行构建插件 JAR 或基于源码参与开发（Gradle 构建，CI 验证）"
+   ]
+  },
+  "sha": "a8ec8464af5a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32b568b86d96": {
+  "identity": {
+   "one_liner": "Perga 个人工作区的后端 API，基于 FastAPI 与 PostgreSQL 实现笔记与日程管理",
+   "review": "Perga API 是个人工作区 Perga 的后端服务，浏览器端位于 perga-web 仓库。它提供每日计划、月度与自定义日程、笔记管理（含文件夹、导入导出）、全文搜索和用户认证（含 Google 登录）等功能，支持自托管部署。技术栈为 Python 3.11、FastAPI、PostgreSQL 16、Celery/Redis，通过 Docker Compose 和 nginx 部署，采用 MIT 许可证。安装与配置说明见官方文档。",
+   "highlights": [
+    "提供每日计划、月度及自定义日程功能",
+    "笔记支持文件夹管理、导入导出、附件（本地或 S3 兼容存储）及全文搜索",
+    "用户认证支持 Google 登录；技术栈含 FastAPI、PostgreSQL 16、Celery/Redis，提供 Docker Compose 部署方式"
+   ],
+   "use_cases": [
+    "自托管个人笔记与日程管理后端服务",
+    "与 perga-web 浏览器客户端配合搭建个人工作区",
+    "需要附件存储（本地或 S3 兼容）与笔记全文搜索的场景"
+   ]
+  },
+  "sha": "32b568b86d96",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "789686d10049": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地协作层，用 SQLite 知识图谱存共享记忆",
+   "review": "MeMesh 是运行在本地的 AI 编码代理协作层，默认把记忆存于 ~/.memesh/knowledge-graph.db，不需要单独的 AI 模型。它提供 12 个记忆与协调工具和 message 消息接口（discover/send/read/status 四种动作），支持 Claude Code、Codex 插件及 Hermes Agent 接入，通过 npm 全局安装并提供 doctor 检查与 repair 修复命令。消息信封限 8,000 UTF-8 字节，留存 14 天。",
+   "highlights": [
+    "提供 remember、recall、forget、learn、briefing、task_state、message、export、import 等 12 个记忆与协调工具",
+    "支持 Claude Code、Codex 插件安装及 Hermes Agent 记忆接入，无需单独 AI 模型",
+    "导出备份带签名验证，未验证文件导入为不受信状态且不自动注入；提供 memesh doctor/repair 数据库检查与修复"
+   ],
+   "use_cases": [
+    "在同一台电脑的多个代理会话间共享项目决策、偏好与经验教训",
+    "用 work_package 类型的消息在会话间交接任务（目标、下一步、阻塞项）",
+    "需要本地优先存储代理记忆、支持 JSON 备份导入导出的场景"
+   ]
+  },
+  "sha": "789686d10049",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57cc842369ca": {
+  "identity": {
+   "one_liner": "Rust 编写的嵌入式 ACID 键值存储，基于 4 KiB 页的 B+tree 与快照隔离事务。",
+   "review": "Varaq 是嵌入 Rust 程序的库式键值存储，以 B+tree 组织 4 KiB 页面，热页驻内存、其余从文件读取。事务默认快照隔离并依赖写前日志保证持久性，页面经 CRC-32C 校验。支持内存、普通文件及浏览器 OPFS 三种存储介质；README 标注当前为 0.1 早期版本，API 与磁盘格式在 1.0 前可能变动。同一存储文件不允许第二个引擎同时打开。",
+   "highlights": [
+    "每个事务运行于快照隔离下，写冲突时后写者返回 Error::Conflict；可按事务选择 Durable 或 Eventual 持久化",
+    "4 KiB 分槽页与乐观闩锁读取，缓冲池满时随机采样冷却页面再淘汰，支持大于内存的数据集",
+    "数据页与版本页经 CRC-32C 校验，崩溃后从写前日志恢复已确认提交；可选 io_uring 读路径与 WebAssembly/OPFS 浏览器后端"
+   ],
+   "use_cases": [
+    "在 Rust 应用内嵌入事务性键值存储，无需独立服务进程或异步运行时",
+    "数据集超出内存、需要从磁盘按页读取的本地持久化场景",
+    "通过 wasm32-unknown-unknown 与 OPFS feature 在浏览器 Web Worker 中运行本地存储"
+   ]
+  },
+  "sha": "57cc842369ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28387a9d6273": {
+  "identity": {
+   "one_liner": "基于 Lean 的多合一工具包，将张量、神经网络、数据库、Web 等集成到单一 Lake 包中",
+   "review": "leanai 是一个 Lean 单仓库工具集，提供张量计算、统计、机器学习、神经网络、DataFrame、SQLite 数据库层、Web 框架、GUI、图像/音视频处理等子包，全部通过一次 `lake build` 构建并经 `import Leanai` 引入核心栈。多数代码为纯 Lean 实现，仅通过 FFI 使用少量原生后端（Rust sqlx、rustls、ir/ 加速器）。适用于熟悉 Python 工具链、希望在 Lean 中进行日常计算的用户。",
+   "highlights": [
+    "提供 NumPy 风格张量库（广播、线性代数、autodiff、shape-typed STensor）与 scikit-learn 风格 ML 包、PyTorch .pt 模型文件双向读写",
+    "包含 SQLite 数据库层（Rust/sqlx 驱动、事务、参数化查询）、HTTP/WebSocket Web 框架、Tauri 桌面 GUI、pcap 抓包、xlsx/PDF 读写等实用包",
+    "纯 Lean 实现 LLM 推理（Llama 架构，支持 SmolLM2-135M）与编程 agent；ir/ 包提供 Cranelift JIT 与 macOS MPS GPU matmul 加速后端"
+   ],
+   "use_cases": [
+    "在 Lean 中进行数组/线性代数、统计检验与机器学习建模等日常计算",
+    "使用 Lean 构建 Web 服务、CLI、桌面 GUI 与数据应用（notebook/Streamlit 风格）",
+    "训练与运行小型神经网络（MNIST、GPT），并通过 ai/agent 与 llm_prove 结合 LLM 辅助编程与证明"
+   ]
+  },
+  "sha": "28387a9d6273",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdfdeb26b7f2": {
+  "identity": {
+   "one_liner": "面向社团与小团队的本地优先项目管理与知识沉淀工作台",
+   "review": "Winner Commons 是一个本地优先的开源工作台，用于社团、实验室、竞赛团队等记录项目交付、积分审批、知识库与换届交接。由 Python HTTP 服务与 SQLite 组成，配原生 JS 前端及 Android/iOS 源码。Web 入口仅监听回环地址，README 未提供公网托管或生产安全保证；演示数据经 run.py --demo 生成，正式使用需去除此参数。",
+   "highlights": [
+    "包含项目交付管理、贡献审批、积分记录与知识检索模块，知识检索前先过滤访问权限",
+    "提供 Android 端构建源码，支持设备发现、加密备份、跨设备同步与本地学习助手功能",
+    "基于 Python 3.12 与 SQLite 本地运行，Web 端只监听回环地址，演示数据临时生成且不需要模型密钥"
+   ],
+   "use_cases": [
+    "社团、实验室或竞赛团队在一台电脑上管理项目节点、负责人与交接记录",
+    "需要本机保存知识库并对 AI 检索做权限过滤的小团队",
+    "换届或备份场景下建立空白组织并导出项目卡与交接清单"
+   ]
+  },
+  "sha": "bdfdeb26b7f2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9866f79adc33": {
+  "identity": {
+   "one_liner": "Windows 空格键快速文件预览工具，基于 C++20/Win32 插件化架构",
+   "review": "NanoPeek 是面向 Windows 10/11 用户的桌面文件预览工具，在资源管理器中选中文件按空格即弹出预览窗口。采用插件化设计，各文件类型由独立 DLL 处理；纯 Win32/Direct2D 实现无 WebView 依赖，预览以共享读方式打开文件不锁定原件。需自行从源码编译（VS2022 + CMake 3.20+），依赖经 FetchContent 自动下载。",
+   "highlights": [
+    "支持图片/RAW、音视频、PDF、代码/Markdown/大日志、压缩包、字体、SQLite 等多类格式，各类型由独立插件模块实现",
+    "文件以 FILE_SHARE_READ|WRITE|DELETE 方式打开，预览期间可重命名、移动或删除原文件",
+    "通过 UI Automation 检测焦点，地址栏、搜索框或重命名状态下按空格不触发预览"
+   ],
+   "use_cases": [
+    "在资源管理器中快速查看图片、PDF、代码、压缩包内容而无需打开对应应用程序",
+    "浏览超大文本/日志文件，按需滑动窗口读取避免整载",
+    "只读查看 SQLite 数据库表数据"
+   ]
+  },
+  "sha": "9866f79adc33",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

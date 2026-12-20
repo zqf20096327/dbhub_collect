@@ -3614,5 +3614,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fc9c1d7f21fd": {
+  "identity": {
+   "one_liner": "Go 编写的多租户 AI Agent 网关，整合 20+ LLM 供应商与 7 类消息渠道。",
+   "review": "GoClaw 是用 Go 实现的多智能体 AI 网关平台，面向需要部署和管理多个 AI Agent 的团队或自托管用户。核心机制包括 8 阶段 Agent 流水线、三层记忆体系（工作/情景/语义）、知识库（BM25+pgvector 混合检索）以及多租户 PostgreSQL 隔离。部署方式为约 25 MB 单一 Go 二进制或 Docker，另有桌面版 GoClaw Lite 使用 SQLite、最多支持 5 个 Agent。许可证为 CC BY-NC 4.0。",
+   "highlights": [
+    "支持 20+ LLM 供应商（Anthropic、OpenAI、Gemini、DeepSeek 等）及任意 OpenAI 兼容端点，API 密钥采用 AES-256-GCM 加密",
+    "提供 7 类消息渠道接入（Telegram、Discord、Slack、飞书、WhatsApp 等）、多租户 PostgreSQL 隔离与 5 层权限系统",
+    "内置 30+ 工具（文件操作、浏览器自动化、web 检索、媒体生成、团队任务板等），支持 Docker 沙箱与 OpenTelemetry 追踪等可选服务"
+   ],
+   "use_cases": [
+    "在自托管服务器或 VPS 上以单二进制方式部署多租户 Agent 网关",
+    "通过 Telegram、Slack、飞书等消息渠道接入并编排多个 Agent 协作完成任务",
+    "搭建带知识库（wikilinks + 混合检索）的个人或团队本地 Agent（桌面版 Lite）"
+   ]
+  },
+  "sha": "fc9c1d7f21fd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4d55518c45e": {
+  "identity": {
+   "one_liner": "自托管日志分析平台，在 ClickHouse 与 VictoriaLogs 之上提供查询与告警控制面",
+   "review": "Logchef 是一个自托管的日志分析与可观测性平台，面向已有 ClickHouse 或 VictoriaLogs 日志后端的团队，提供查询、仪表盘、告警和访问控制，不迁移或重塑已有数据。以单个二进制发布，元数据默认用 SQLite，可选 Postgres 支持多副本部署，采用 AGPLv3 许可证，支持 Docker 与 Helm 安装。",
+   "highlights": [
+    "支持连接 ClickHouse、VictoriaLogs 或两者同时使用，提供 LogchefQL 搜索并可切换至原生 SQL/LogsQL",
+    "内置定时告警（邮件/webhook 通知）、多面板仪表盘、实时 tail 流式查看，并提供 CLI 与 MCP 端点",
+    "支持 OIDC 或内置邮箱密码认证加 RBAC，元数据存储默认 SQLite、可选 Postgres，暴露 Prometheus 指标"
+   ],
+   "use_cases": [
+    "团队需要在现有 ClickHouse/VictoriaLogs 日志数据之上建立统一的查询、仪表盘与告警工作流",
+    "需要无外部身份提供方运行（内置邮箱密码认证），或通过 OIDC 接入 SSO 的自托管日志管理",
+    "需要从终端用 CLI 查询日志（含 tail、histogram、explain 等）或通过 MCP 端点接入 AI 助手"
+   ]
+  },
+  "sha": "a4d55518c45e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c975250a700a": {
+  "identity": {
+   "one_liner": "基于 Go 和 GORM 的电影管理 CRUD REST API 示例项目",
+   "review": "该项目是一个使用 Go 与 GORM 构建的电影 CRUD API 示例，提供创建、读取、更新、删除接口，并包含 JWT 认证、速率限制、分页过滤排序等功能，数据存储于 PostgreSQL。适合学习 Go 后端 API 开发的开发者参考。运行需 Go 1.16+、PostgreSQL，启动前须通过 .env 配置数据库连接和至少 32 字节熵的 JWT 密钥；用户须以 bcrypt 哈希形式预先存入数据库方可登录。",
+   "highlights": [
+    "提供 /login 与 /movies 系列端点，支持电影的增删改查及分页、排序（page/limit/sort 参数）",
+    "使用 JWT 进行 API 访问认证，包含速率限制功能",
+    "通过 .env 环境变量配置数据库连接，附带 Swagger/OpenAPI 文档支持"
+   ],
+   "use_cases": [
+    "作为 Go + GORM + PostgreSQL 构建 REST API 的学习参考示例",
+    "为需要 JWT 认证与速率限制的 CRUD 服务开发提供起点模板",
+    "本地搭建电影数据管理接口用于集成与联调测试"
+   ]
+  },
+  "sha": "c975250a700a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a5c6bb0e411": {
+  "identity": {
+   "one_liner": "pgAdmin3 v1.22 的分支版本，增加对新版 PostgreSQL 特性的支持",
+   "review": "该项目是已停止维护的 pgAdmin3 v1.22 的分支，在原版基础上增加了对新版 PostgreSQL 特性的支持，修改了界面元素，扩展了查询执行、执行计划、服务器监控与日志查看等功能，监控基于 CSV 日志。部分新功能依赖 amcheck、pg_query_state 等扩展。支持 PostgreSQL 原版与 PostgresPro Enterprise，仅提供 64 位 Windows 构建，编译安装说明见 INSTALL.txt。",
+   "highlights": [
+    "支持 PostgreSQL 18 及 PostgresPro Enterprise，包含查询结果导出 Excel、多列排序（Alt+点击表头，最多 5 列）、结果过滤与多结果窗口（≤9 个）等编辑器功能",
+    "提供 CSV 日志查看窗口（通过 pg_read_binary_file 读取，每 5 秒检查新消息）、Server Status 进程阻塞着色、基于 amcheck 的 btree 索引检查及跨服务器对象比较并生成 HTML 报告",
+    "已迁移至 wxWidgets 3.0，界面图标转为 SVG，仅支持 64 位 Windows 构建，部分非标准功能默认关闭"
+   ],
+   "use_cases": [
+    "需要使用带新版 PostgreSQL 特性支持的 pgAdmin3 图形客户端进行查询与对象管理",
+    "通过 Server Status 和 CSV 日志窗口监控 PostgreSQL 服务器进程与错误日志",
+    "在不同服务器的数据库间比较对象定义差异并生成 HTML 报告"
+   ]
+  },
+  "sha": "3a5c6bb0e411",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a597f09670a": {
+  "identity": {
+   "one_liner": "基于 C++ 与 Qt 6 的原生 SQLite 数据库浏览与编辑桌面应用，支持向量搜索与 3D 数据可视化",
+   "review": "WinSQLite Editor 是用纯 C++ 与 Qt 6 编写的 SQLite 桌面管理工具，面向需要在本地管理 SQLite 数据库的用户。README 称其支持 sqlite_vec 向量搜索与多维度数据可视化，并描述了即时启动与无云依赖的本地运行方式。分发形式包括 Microsoft Store 付费版（含自动更新）、GitHub Releases 便携压缩包、winget 安装，也可从源码在 Windows 与 Linux 上用 CMake 构建。",
+   "highlights": [
+    "提供 Microsoft Store、GitHub Releases 便携包、winget 与源码构建四种获取方式",
+    "支持通过 sqlite_vec 进行向量搜索，并包含多维度数据可视化",
+    "本地运行，README 说明无云依赖，无需管理员权限或安装器即可运行便携版"
+   ],
+   "use_cases": [
+    "在 Windows 桌面环境中浏览、编辑和管理本地 SQLite 数据库文件",
+    "对包含向量数据的 SQLite 数据库执行向量搜索与数据可视化查看",
+    "在 Linux（Debian/Arch）或 Windows 上从源码构建自定义版本"
+   ]
+  },
+  "sha": "6a597f09670a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "600edc845f4b": {
+  "identity": {
+   "one_liner": "Windows 看图与管理工具，围绕每文件夹一个 SQLite 开放标签库构建",
+   "review": "QLens 包含 QuickView 看图器（Win32 + D3D11，支持 HDR 渲染）、Manager 管理器（缩略图、标签、QC 质检）和 MCP Server 三部分。图片标签存于每文件夹一个 qltag.db SQLite 数据库，任何软件或 AI 代理可读写。仅支持 Windows 10 1809+，HEIC/AVIF 等格式需 WIC 扩展或解码插件。",
+   "highlights": [
+    "QuickView 支持 D3D11 HDR 渲染，真 HDR 图走 16F 物理直通（scRGB 1.0 = 80nit），并内置 JXR 亮度测试图",
+    "标签按检测方式分类：QC 固定标（本地 CV 检测过曝/模糊/色偏）、AI 标准标（经 MCP 由外部代理打）、普通手动标签",
+    "MCP Server 向 Claude、Cursor 等 AI 客户端提供搜索、打标、统计、批量分析工具"
+   ],
+   "use_cases": [
+    "在 Windows 上查看和管理本地图片文件夹，含 HDR 图像显示与峰值亮度测量",
+    "通过 QC 检测与组合筛选批量排查过曝、模糊、色偏等问题图片",
+    "让接入 MCP 的 AI 客户端读写图片标签库，补充红眼、闭眼等 AI 检测标签"
+   ]
+  },
+  "sha": "600edc845f4b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bbe951dd3847": {
+  "identity": {
+   "one_liner": "为 Claude Code 与 Codex 提供基于事件溯源 SQLite 的跨会话项目记忆工具",
+   "review": "CogniKernel 通过 Claude Code 与 Codex 的 hook 接口在会话结束时提取决策、约束和已放弃方案，经 sanitize→classify→consolidate 流水线写入按项目路径为键的事件溯源存储，并在下次会话注入紧凑记忆块。提取由两个本地 ONNX 编码模型完成（无 API 调用，数据不出本机）；未安装模型权重时回退到词法路径。适用于在固定项目目录中长期使用 AI 编码代理的开发者。",
+   "highlights": [
+    "提供自动捕获与召回：会话结束时提取决策、约束与放弃方案，下次会话以紧凑块注入",
+    "同一存储可跨 Claude Code 与 Codex 使用，按项目路径作为键",
+    "包含 MCP 工具（recall、find_related、skeleton、get_session_state）和 CLI（init、doctor、install-heads、codex-sync、show、why、explain-recall、reset）"
+   ],
+   "use_cases": [
+    "在 Claude Code 或 Codex 中长期开发同一项目，希望减少每会话重新推导架构的开销",
+    "在同一目录下混用多种 AI 编码工具并共享项目决策记录",
+    "需要会话记忆完全本地运行、不调用外部 API 或上传会话内容的场景"
+   ]
+  },
+  "sha": "bbe951dd3847",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4188d550f15e": {
+  "identity": {
+   "one_liner": "面向 Laravel 与 PostgreSQL 的 9 个 Agent Skills 集合",
+   "review": "该项目为支持 SKILL.md 的 Agent（如 Claude Code）提供九个技能文件，覆盖代码审查、N+1 查询排查、Pest 测试生成、PostgreSQL 迁移安全、队列与竞态条件处理、PgBouncer 兼容等场景。可通过 Claude Code 插件方式或手动复制到 ~/.claude/skills 安装，技能由描述自动触发；全部技能约占 525 tokens，完整文本仅在触发时加载。仓库含示例应用用于验证。",
+   "highlights": [
+    "包含九个 SKILL.md 技能，涵盖代码审查、N+1 审计、Pest 测试生成、安全迁移、API 脚手架、队列安全、HTTP 客户端韧性、竞态条件与 PgBouncer 场景",
+    "支持 Claude Code 插件安装及个人/单项目手动安装，技能依据描述自动触发，按需加载完整内容",
+    "examples 目录提供刻意埋入问题的 Laravel 演示应用，并附运行提示词与预期发现的问题清单"
+   ],
+   "use_cases": [
+    "使用 Claude Code 等 Agent 开发 Laravel + PostgreSQL 项目时辅助审查与测试",
+    "排查大表迁移安全、N+1 查询、竞态条件、PgBouncer 环境下的数据库异常",
+    "依据模型描述快速生成 CRUD API 的迁移到测试完整脚手架"
+   ]
+  },
+  "sha": "4188d550f15e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9060ad85e788": {
+  "identity": {
+   "one_liner": "macOS 本地文件搜索工具，基于 Rust + Tauri + SQLite FTS5 索引，支持拼音与正文检索",
+   "review": "Lumen 是一款 macOS 桌面文件搜索应用，通过并行扫描个人文件夹建立 SQLite FTS5 索引，并用 FSEvents 做实时增量更新。除按文件名、拼音全拼/首字母匹配外，还能读取 PDF、Word 等文档正文，以及经本地 OCR 识别图片文字。面向需要在 Mac 上按名称片段或内容查找文件的用户。需 macOS 11+，DMG 分发未经苹果公证，首次打开需在系统设置中手动放行。",
+   "highlights": [
+    "支持文件名子串匹配、拼音全拼/首字母、重音不敏感匹配，以及 Word/PDF/EPUB 等格式的正文搜索",
+    "通过本地 Apple Vision 实现 OCR，并可调用 macOS 语言模型进行按描述的语义搜索（测试版）",
+    "提供筛选语法（kind/ext/in/cloud/大小/时间/精确短语）、外置硬盘离线索引、重复文件清理、Raycast/Alfred/命令行/URL Scheme 等调用方式"
+   ],
+   "use_cases": [
+    "只记得文件名片段或拼音首字母时快速定位个人文件",
+    "按文档中写过的内容（正文或图片文字）查找合同、发票、截图等散落的文件",
+    "通过 Raycast、Alfred、快捷指令或 lumen 命令行在脚本和自动化流程中检索文件"
+   ]
+  },
+  "sha": "9060ad85e788",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e32a8c23f19": {
+  "identity": {
+   "one_liner": "事件驱动的 PR 安全与架构自动审查平台，结合静态分析与 pgvector RAG。",
+   "review": "Vexor AI 是面向 GitHub 拉取请求的安全、性能与架构审查平台，接收 Webhook 事件后进行确定性静态扫描（熵值+正则）并调用 pgvector RAG 与二次 Critic 校验生成发现。后端为 Java 21/Spring Boot，使用 Redis 限流与 Transactional Outbox 调度虚拟线程任务，前端为 React 18 + TypeScript 工作台，提供 SSE 实时遥测与补丁模拟。支持 Docker Compose 一键运行。",
+   "highlights": [
+    "实现 HMAC-SHA256 Webhook 验证、去重与 force-push 事件作废机制，配合 Redis Lua 令牌桶按仓库限流",
+    "混合审查管线：Shannon 熵与正则静态扫描、pgvector HNSW 向量检索、低置信度结果经 Critic Loop 二次校验",
+    "提供含 SSE 实时阶段遥测、diff 渲染与 git apply 补丁模拟器的 React 工作台，内置 JWT RBAC 三级角色"
+   ],
+   "use_cases": [
+    "对 GitHub 仓库的 PR 自动执行安全与架构审查流水线",
+    "需要审计与职责分离流程的安全团队复核（含角色权限与作者自我覆盖限制）",
+    "本地或容器化部署演示基于 pgvector RAG 的代码审查流水线与测试（Testcontainers/WireMock）"
+   ]
+  },
+  "sha": "4e32a8c23f19",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4cfa64fa1c7": {
+  "identity": {
+   "one_liner": "Windows 平台原生移植/重编译游戏的启动器，含目录、下载与安装管理",
+   "review": "NATIVE HUB 是一个用 Tauri 2 + Rust + React + SQLite 实现的启动器，面向 Windows 10/11（另有 macOS 版），用于管理游戏的原生重编译、反编译与移植项目。内置约 1,550 个项目的目录，通过 GitHub/GitLab/Codeberg 官方 API 检查发布版本，仅从项目官方 Release 下载并以 SHA-256 校验；新项目需经审核队列才能进入目录。它不包含或下载 ROM、BIOS 或密钥。",
+   "highlights": [
+    "目录包含约 1,550 个项目、覆盖 40 个平台，每条记录来源与最后检查时间",
+    "支持 GitHub/GitLab 扫描与 Recompendium 同步，新项目经审核队列进入目录",
+    "提供 6/24 小时周期的自动检查、SHA-256 校验下载、保留存档的可回退更新，以及安装版与便携版"
+   ],
+   "use_cases": [
+    "集中查找、安装与启动各游戏的原生移植/重编译版本",
+    "管理游戏库并更新，同时保留存档与设置",
+    "发现 GitHub/GitLab 上的新移植项目"
+   ]
+  },
+  "sha": "e4cfa64fa1c7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "078967c2d4dd": {
+  "identity": {
+   "one_liner": "单个 Rust 二进制的 ELT 工具，将数据源同步至 DuckDB/MotherDuck 并在其上构建 SQL 模型。",
+   "review": "haul 是一个用 Rust 编写的数据迁移与建模 CLI，单个二进制包含 Postgres、REST API（YAML 清单）、CSV 等数据源连接器，写入 DuckDB 或 MotherDuck 目的地，支持合并/替换/追加写入、事务提交与调度分组，并提供 `haul search`、`describe`、`check`、`lineage` 等命令及 MCP 工具形式供 AI Agent 使用。适用于需要将数据源汇入仓库并维护 SQL 模型的数据工程团队。发布物覆盖 macOS arm64 与 Linux x64，安装脚本将二进制与 DuckDB 库解包至 `~/.haul`。",
+   "highlights": [
+    "支持 Postgres 并行初始加载与游标增量同步、YAML 清单定义的 REST API 连接器及 CSV 文件作为数据源",
+    "写入 DuckDB 和 MotherDuck 目的地，提供 merge/replace/append 写入模式及软删除，`_haul` 目录表记录元数据",
+    "提供 `haul mcp`、`haul lineage`、`haul describe` 等命令，供 Agent 或终端用户查询表含义、来源与血缘"
+   ],
+   "use_cases": [
+    "将 Postgres 数据增量同步到 DuckDB/MotherDuck 并维护下游 SQL 模型",
+    "通过 YAML 清单接入 REST API（如 Clerk）数据，无需自建连接器",
+    "为 AI Agent 提供只读数据上下文与血缘查询接口（MCP 工具）"
+   ]
+  },
+  "sha": "078967c2d4dd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b737c709d775": {
+  "identity": {
+   "one_liner": "《都市：天际线 II》本地城市生活观察站，只读 Mod 采集数据到本地网页。",
+   "review": "市民通由只读 C# Mod 与本地 Node.js 后端组成，把游戏中的市民、家庭、建筑、地图和城市指标采集为 SQLite 数据，在 127.0.0.1:3210 的网页中浏览。面向《都市：天际线 II》玩家。需要 Node.js 22.5+ 与 Windows 编译环境；界面以中文为主，AI 功能可选。",
+   "highlights": [
+    "通过只读 C# Mod 按游戏时间分批采集城市、建筑、家庭、租户、道路和地图观测，经 gzip/HTTP 协议 v4 发送到本地 API",
+    "本地存储使用 Node.js 内置 SQLite（WAL 模式），无 npm 第三方依赖；保留名称历史、时间线、观测帧和来源证据",
+    "提供微谈、市民与家庭档案、建筑经营、平面地图、日报趋势页面，支持按类别、行政区和名称筛选"
+   ],
+   "use_cases": [
+    "玩家想查看城市中市民、家庭、建筑之间的关联档案与住所、工作关系",
+    "观察租金、地价、企业等指标的历史趋势与城市日报",
+    "在本地离线保存并追溯城市数据的历史观测与采集质量"
+   ]
+  },
+  "sha": "b737c709d775",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18334f943153": {
+  "identity": {
+   "one_liner": "运行于本机 Edge 浏览器、按人类节奏采集公开信号的展会行业账户研究引擎",
+   "review": "这是一个面向活动/会展行业销售团队的 Node.js 工具，运行在用户自己的 Windows 电脑上，通过 CDP 驱动已登录的 Edge 浏览器，从 LinkedIn、公司官网、搜索服务、英国公司注册处等渠道采集公开信息，为每个目标账户生成带来源标注的单页简报，并基于证据计算 ICP 评分与分层（Focus/Watch/Explore）。系统不做自动发送：所有消息由人工撰写和发出。它依赖 SQLite 存储，需 Node 22.5+、Edge 浏览器及已登录的 LinkedIn 账户；README 明确提示自动化操作 LinkedIn 可能违反其服务条款。",
+   "highlights": [
+    "通过六条信息通道采集公开信号：LinkedIn 页面、公司网站、网页搜索（Brave/Exa）、技术栈与邮件配置、页面变更快照、英国 Companies House 注册记录",
+    "由单一 conductor 进程统一调度浏览器任务，含静默时段、日/周上限、月度配额与冷却策略，仪表盘展示每个等待原因",
+    "ICP 引擎从账户自身文本与价格推导理想赞助商画像，按地理、行业、容量、活动习惯评分，每条带来源或标记为 unverified"
+   ],
+   "use_cases": [
+    "为会展主办方销售团队整理目标赞助商/参展商的公开信息简报，追踪下一届档期与销售窗口",
+    "按证据对账户分层（Focus/Watch/Explore），确定接触顺序与首条消息角度",
+    "用 Companies House、技术栈、页面变更等边缘信息补充人工外呼前的背景调研"
+   ]
+  },
+  "sha": "18334f943153",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

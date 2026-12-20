@@ -3767,5 +3767,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "7b6e727f3017": {
+  "identity": {
+   "one_liner": "自托管的数据库工作区，用浏览器统一浏览、编辑和查询多种数据库",
+   "review": "WhoDB Community 是一个 Apache-2.0 许可的自托管数据库工作区，基于 Go 后端与 React/TypeScript 前端实现，可通过 Docker、桌面应用或 CLI 运行。它提供表格式的数据浏览与编辑、交互式 schema 关系图、多单元格查询草稿本，并支持可选接入 Ollama、OpenAI 等多种 AI 提供方进行自然语言提问；连接信息加密存储于 /data 卷，会话默认 7 天不使用后过期。适合需要检查本地数据库或在浏览器中操作多种数据源的开发者与团队。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MongoDB、Redis、ClickHouse、Elasticsearch 等二十余种数据源的连接与操作",
+    "提供电子表格风格的数据网格（排序、过滤、分页、内联编辑）、交互式 schema 关系图和带自动补全与历史的查询草稿本",
+    "CLI 内置终端 UI 和 MCP 服务器；AI 功能可选接入 Ollama、LM Studio、OpenAI、Anthropic 等 OpenAI 兼容提供方"
+   ],
+   "use_cases": [
+    "在浏览器中检查本地数据库或演示数据给不熟悉该数据的同事",
+    "通过 Docker 快速自托管，替代安装重型数据库客户端",
+    "用 MCP 服务器或自然语言问答在终端或 AI 工具中操作数据库"
+   ]
+  },
+  "sha": "7b6e727f3017",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9e00cdd06a3": {
+  "identity": {
+   "one_liner": "开源车辆品牌与车型数据集，以稳定 ID 汇集六类车型多国官方登记证据",
+   "review": "VehiclesDB 提供汽车、摩托车、轻便摩托车、厢式车、卡车、客车六类品牌与车型数据，来源为 18 个国家的官方车辆登记或型式认证数据，含每国在册证据与流行度分位。车型需两个独立官方来源一致或单一来源车辆数达标才收录。提供 CSV、SQLite、Parquet、JSON、Ruby gem 等格式，采用 CC BY 4.0 许可。",
+   "highlights": [
+    "包含 16,453 个车型、977 个品牌、6 种车辆类别、18 个国家的官方登记数据，每个车型有稳定的 (kind, make_slug, model_slug) 标识",
+    "提供 CSV、SQLite、Parquet、JSON、Ruby gem 多种分发格式，可通过 GitHub Releases、jsDelivr CDN 与 Hugging Face 获取",
+    "记录每个车型的逐国证据、来源与流行度十分位数，字段与列自 2026.07.2 起只增不改"
+   ],
+   "use_cases": [
+    "配件目录的车型兼容性筛选",
+    "车辆交易市场与车库预约表单",
+    "车队与车牌类应用的数据底座"
+   ]
+  },
+  "sha": "f9e00cdd06a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfe95b97c94c": {
+  "identity": {
+   "one_liner": "基于 Go+SQLite+htmx 的 Nebula mesh VPN 自托管控制面",
+   "review": "为 Slack Nebula mesh VPN 提供集中管理：签发与吊销证书、管理主机、分发配置、轮换 CA。由单个服务器二进制（nebula-mgmt）加各主机上的代理（nebula-agent）组成，数据存于 SQLite，Web 界面用 htmx 实现且无 SPA 构建步骤。面向需要自托管管理 Nebula 网络的运维人员，支持 Debian/RPM/二进制/Docker/源码安装，远程访问需自行终止 TLS。",
+   "highlights": [
+    "提供 Web UI、REST API、CLI 三种接口；支持每操作员独立 CA、AES-256-GCM 信封加密存储、一次性令牌零信任主机注册及移动端二维码入网",
+    "代理轮询服务器并以 temp+fsync+rename 原子写入新证书/配置，通过 SIGHUP 重载 Nebula；支持 CA 到期提醒与手动/后台自动轮换",
+    "内置 /healthz、/readyz、Prometheus /metrics、审计日志、按网络与主机的防火墙规则分发，两个静态二进制各约 15–25 MiB，无外部依赖"
+   ],
+   "use_cases": [
+    "在一台 VM 上集中管理 Nebula mesh 的证书签发、轮换、吊销与配置分发",
+    "通过一次性令牌或二维码批量注册含 iOS/Android/Windows 在内的主机节点",
+    "通过 OIDC（Keycloak/Authentik/Okta 等）、TOTP 2FA 与审计日志满足多操作员访问控制需求"
+   ]
+  },
+  "sha": "cfe95b97c94c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fad0f766874": {
+  "identity": {
+   "one_liner": "Joplin 插件，为笔记提供行内标签搜索、浏览与转换功能",
+   "review": "这是 Joplin 的标签导航插件，通过在笔记文本中输入 #tag 或 front matter 字段实现行内标签。它提供搜索面板（支持 AND/OR/NOT 逻辑运算）、任务状态切换，可将查询结果生成为动态更新的笔记、表格或看板视图，并支持 Joplin 原生标签与行内标签的双向转换。标签定义可由用户自定义正则调整，默认启用基于缩进、标题和笔记开头的标签继承机制。",
+   "highlights": [
+    "提供跨全部笔记的行内标签搜索面板，支持 AND/OR/NOT 逻辑查询、标签值（#tag=value）、标签范围、嵌套标签及日期标签（#today、#week、#month 加算术偏移）",
+    "可将匹配查询的标签段落生成为动态更新的笔记，显示为分区、表格/数据库或看板视图；支持在面板中切换 6 种任务状态和勾选框",
+    "支持行内标签与 Joplin 原生标签的双向转换，标签定义和排除规则可通过自定义正则（Tag regex / Exclude regex）配置"
+   ],
+   "use_cases": [
+    "在 Joplin 中用行内标签组织段落级内容，按标签组合搜索并浏览匹配段落",
+    "基于标签构建表格或看板视图，用于管理带标签值的任务与条目",
+    "将现有 Obsidian 风格行内标签与 Joplin 原生标签互相转换，统一标签体系"
+   ]
+  },
+  "sha": "2fad0f766874",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c3964832f976": {
+  "identity": {
+   "one_liner": "AI 原生工作区，将文档、任务、代码等统一为可编辑的页面层级",
+   "review": "PageSpace 是一个 AI 原生协作工作区，把文档、表格、代码、任务、日历、频道和云开发机统一为同一层级的页面，人和 AI 可实时共同编辑。项目基于 Next.js、TypeScript 和 PostgreSQL 构建，提供云端、桌面客户端以及 CLI、SDK 和 MCP 服务器三种编程接口，三者由同一操作注册表生成。授权采用 OAuth 加 drive 范围密钥的方式，可在设置中查看和撤销。",
+   "highlights": [
+    "提供 93 个工作区工具供 AI 直接操作内容，同一操作注册表生成 CLI 命令、SDK 方法和 MCP 工具",
+    "支持发布 Document、Code、Sheet、Canvas 页面为公开站点，可使用免费子域名或自定义域名并带 TLS",
+    "提供基于 Fly Sprites microVM 的沙箱云开发终端，可按分支运行编码代理并操作 GitHub PR 和 CI"
+   ],
+   "use_cases": [
+    "团队在同一层级中混合管理文档、任务、日历与频道，并与 AI 代理实时协作",
+    "通过 MCP 将 Claude Desktop、Cursor 等外部 AI 客户端接入工作区进行内容读写",
+    "在云开发沙箱中让编码代理读取、编辑、提交代码并开启 PR"
+   ]
+  },
+  "sha": "c3964832f976",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b172db6e499d": {
+  "identity": {
+   "one_liner": "Terraform+Ansible 在 AWS 上自动化部署高可用 MariaDB ColumnStore 集群",
+   "review": "该项目以 Terraform 与 Ansible 自动化创建 AWS 上的 MariaDB ColumnStore 列式存储集群，默认含 3 个 ColumnStore 节点、2 个 MaxScale 节点，数据可存于 S3 或 EFS。面向需要在 AWS 部署该企业版集群的运维人员，需 AWS 账号、Terraform、Ansible 及 MariaDB Enterprise Token；deploy.sh 会先销毁已有 Terraform 管理资源再重建。",
+   "highlights": [
+    "提供交互式 kickstart.sh 脚本，收集 AWS 凭证、AMI、节点数量、存储方式等参数并生成 terraform.tfvars",
+    "支持 S3 对象存储（默认）或内部 EFS 卷作为 ColumnStore 数据存储，可选开发共享 EFS 与 Sentry 集成",
+    "提供 mcs 命令行与 CMAPI REST API（端口 8640）两种集群管理方式，支持启动/停止、增删节点、切换读写模式"
+   ],
+   "use_cases": [
+    "在 AWS 上以基础设施即代码方式部署高可用 MariaDB ColumnStore 分析集群",
+    "在 AWS 上部署 MaxScale 代理与 S3/EFS 存储结合的 ColumnStore 环境",
+    "使用 mcs 命令或 CMAPI REST API 管理集群节点与读写模式"
+   ]
+  },
+  "sha": "b172db6e499d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "11953bbc08d6": {
+  "identity": {
+   "one_liner": "基于 NestJS + TypeORM + MySQL 的后台管理后端框架，按实体配置自动生成 CRUD 接口",
+   "review": "该框架通过 @CrudController 装饰器按配置生成分页、增删改查、导出接口和页面描述，内置 RBAC 权限码、矩阵权限、数据权限、字段权限及基于 tenant_id 的多租户隔离。技术栈为 NestJS 12、TypeScript、MySQL 8.4、Redis，使用 Docker Compose 本地启动，配套 Vue 3 前端项目；bootstrap:local 初始化脚本仅限 development 环境使用。",
+   "highlights": [
+    "通过 @CrudController 按配置自动生成 CRUD 接口、权限码、字段清单及 /schema 页面描述，支持乐观锁、软删除回收站、主子表聚合保存和 CSV/Excel 导出",
+    "提供菜单/按钮 RBAC、矩阵权限、五种数据权限范围及字段级可编辑/只读/脱敏/隐藏配置，多租户采用共享数据库加 tenant_id 隔离",
+    "包含双令牌认证、登录锁定、分级限流、Pino 结构化日志脱敏，以及仅开发环境可用的代码生成器和 OpenAPI 导出"
+   ],
+   "use_cases": [
+    "作为企业后台管理系统的后端起点，快速生成业务资源的增删改查接口与权限配置",
+    "需要多租户隔离、多级组织结构及数据/字段级权限控制的后台项目",
+    "配合配套 Vue 3 前端及代码生成器（单表/树表/主子表模板）进行前后端代码生成开发"
+   ]
+  },
+  "sha": "11953bbc08d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d349ce40ca56": {
+  "identity": {
+   "one_liner": "自托管的持久化多 AI Agent 运行平台",
+   "review": "Pi-Bot 是一个自托管平台，用于在本机运行多个长期存活的 AI Bot。每个 Bot 拥有独立人格、记忆、模型与隔离工作区，任务委派与子代理均由基于 SQLite 的持久化运行时管理，重启后可从数据库恢复进行中任务。面向希望在本地长期运行小型 Bot 团队的用户，需 Node.js 24+、macOS 或 Linux，且须自行配置模型提供商 API 密钥。",
+   "highlights": [
+    "每个 Bot 具有独立人格（SOUL.md）、记忆、技能、主/备模型和隔离工作区，支持任务委派（assign_task）与子代理（spawn_subagent）",
+    "基于 SQLite（WAL 模式）的持久化运行时，保存会话、工具调用、审批与定时任务，重启后从数据库恢复进行中工作",
+    "三层记忆机制：共享/独立 Markdown 事实文件、SQLite FTS5 全文检索、主题笔记与每日日志，并支持后台自动蒸馏"
+   ],
+   "use_cases": [
+    "在本机长期运行多个并行协作的 AI Bot，处理可跨重启恢复的后台任务",
+    "通过 SSH 远程执行池、MCP 服务器或 QuickJS codemode 沙箱让 Bot 操作本机之外的机器与工具",
+    "需要任务委派看板、定时任务与审批卡片等结构化人机交互的个人自托管部署"
+   ]
+  },
+  "sha": "d349ce40ca56",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edc2f3a1c57b": {
+  "identity": {
+   "one_liner": "面向 Windows 的离线本地音乐播放器，基于 Electron 与 SQLite 构建曲库",
+   "review": "Resonance 是一款运行于 Windows 10/11 的本地音乐播放器，扫描用户指定文件夹中的 MP3、FLAC、M4A 等音频文件并持续监控，生成可离线使用的曲库。提供无缝播放、交叉淡入淡出、10 段均衡器、同步歌词、智能播放列表与标签编辑。安装器未签名，SmartScreen 可能提示；数据存于 %APPDATA%\\Resonance。",
+   "highlights": [
+    "扫描 MP3、FLAC、M4A/AAC、OGG、Opus、WAV 文件并持续监控文件夹变化",
+    "提供无缝播放（双 deck 引擎）、0–12 秒交叉淡入淡出、响度归一化与 10 段均衡器",
+    "支持从 .lrc 文件、歌曲标签或 LRCLIB 获取逐行同步歌词"
+   ],
+   "use_cases": [
+    "在 Windows 上管理并播放本地音乐文件，无需账号或联网",
+    "需要同步歌词、智能播放列表或文件夹联动播放列表的本地曲库管理",
+    "从 Spotify、YouTube Music 等导入播放列表并匹配已有本地文件"
+   ]
+  },
+  "sha": "edc2f3a1c57b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32309a832c53": {
+  "identity": {
+   "one_liner": "基于 FastAPI 的异步 LLM 网关，统一多提供商聊天端点",
+   "review": "该网关以单个 /v1/chat/completions 端点代理 OpenAI、Gemini、Anthropic、Ollama 及本地 mock。请求前经 API key 认证、租户月度消费检查与 Redis Lua 滑动窗口限流；路由按候选顺序过滤可用提供商，默认每提供商重试一次，熔断器经 Redis 共享状态，三次失败即熔断、30 秒后半开恢复。适用于需要多提供商容错路由的后端集成场景。",
+   "highlights": [
+    "支持 OpenAI、Gemini、Anthropic、Ollama 及本地 mock 五种提供商，客户端保持同一请求格式",
+    "提供 API key 认证、基于 Redis Lua 脚本的分布式滑动窗口限流与租户月度消费检查",
+    "实现提供商故障转移（默认每提供商重试一次）与经 Redis 共享状态的熔断器（3 次失败熔断、30 秒半开恢复）"
+   ],
+   "use_cases": [
+    "为应用提供统一聊天端点，跨多个 LLM 提供商路由请求",
+    "按租户管理请求速率与月度用量预算",
+    "测试提供商限流或故障时的重试、降级与熔断行为（本地可免外部密钥运行 mock 演示）"
+   ]
+  },
+  "sha": "32309a832c53",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

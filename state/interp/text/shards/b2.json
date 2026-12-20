@@ -3760,5 +3760,356 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "12a44049f6c2": {
+  "identity": {
+   "one_liner": "通过友好 Python API 运行 Docker 容器的测试环境库",
+   "review": "testcontainers-python 是一个用于功能和集成测试的 Python 库，通过 API 在 Docker 容器中创建运行时环境。README 展示了启动 PostgreSQL 容器并用 get_connection_url() 生成 sqlalchemy 兼容连接串的用法；支持通过环境变量或运行时配置 ryuk 相关行为，前提是本机可运行 Docker。",
+   "highlights": [
+    "提供模块化 API 启动容器（如 PostgresContainer）用于功能与集成测试",
+    "get_connection_url() 方法生成 sqlalchemy 兼容的连接 URL",
+    "支持环境变量与运行时两种方式配置 ryuk 容器行为"
+   ],
+   "use_cases": [
+    "自动化测试中临时启动数据库等依赖服务",
+    "集成测试需要隔离的运行时环境",
+    "CI 流程中按需创建并清理容器化的测试依赖"
+   ]
+  },
+  "sha": "12a44049f6c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ac2b9c7423f": {
+  "identity": {
+   "one_liner": "基于 Next.js 的摄影博客模板，上传照片时自动提取并展示 EXIF 相机参数。",
+   "review": "这是一个用于展示照片及其拍摄参数（光圈、快门、ISO 等）的博客应用，面向摄影师。基于 Next.js 构建，部署到 Vercel 并配套 Postgres 与 Blob 存储，通过 /admin 上传照片即可自动读取 EXIF；支持标签、胶片模拟配方、AI 文本描述、OG 图片生成等功能，本地开发依赖 Vercel CLI。",
+   "highlights": [
+    "上传照片时自动提取 EXIF 信息，支持 Fujifilm 胶片模拟与 OM SYSTEM/Olympus 配方，并按设置匹配生成画廊",
+    "内置认证、标签组织、无限滚动、CMD-K 搜索、RSS/JSON 订阅及 OG 图片自动生成",
+    "上传脚本支持 Vercel Blob、S3、Cloudflare R2、MinIO 等存储，并提供静态优化、排序、地理信息等多项环境变量配置"
+   ],
+   "use_cases": [
+    "搭建个人摄影展示博客，按相机、镜头、标签等维度整理照片",
+    "通过命令行脚本从本地批量导入照片至对象存储",
+    "结合 AI 网关或 OpenAI 兼容接口自动生成照片标题、描述与标签"
+   ]
+  },
+  "sha": "2ac2b9c7423f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ecf8dc872d58": {
+  "identity": {
+   "one_liner": "RealmSwift 类型的 RxSwift 扩展封装库",
+   "review": "RxRealm 是对 RealmSwift 的轻量封装，为 Results、List、LinkingObjects 等集合和单个对象生成 Observable，提供集合变更、changeset 事件及 rx.add/rx.delete 写事务操作。适用于在 RxSwift 项目中订阅 Realm 数据变化的 iOS/macOS 开发者。注意：该项目处于维护模式，仅修复 bug 与适配新版本，不再增加新功能；CocoaPods 和 Carthage 已停止支持，仅可通过 Swift Package Manager 获取新版本。",
+   "highlights": [
+    "提供 collection/array/changeset/arrayWithChangeset 四种 Observable 创建方式，支持 keyPaths 过滤监听属性",
+    "提供 rx.add/rx.delete 写事务操作，支持默认 Realm、已有 Realm 引用及自定义 Configuration",
+    "支持 XCFrameworks 预编译包，提供静态与动态两种 Swift Package Manager 产品"
+   ],
+   "use_cases": [
+    "在 RxSwift 响应式代码中监听 Realm 对象集合或单个对象的变更事件",
+    "通过 Observable 订阅方式向 Realm 写入或删除对象",
+    "将 Realm 集合绑定到 UITableView/UICollectionView，配合 RxRealmDataSources 实现动画更新"
+   ]
+  },
+  "sha": "ecf8dc872d58",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a2c661f179e5": {
+  "identity": {
+   "one_liner": "DuckDB 扩展，可直接读写 SQLite 数据库文件并在其中执行查询",
+   "review": "该扩展让 DuckDB 通过 ATTACH 命令挂载 SQLite 数据库文件，直接查询、写入并执行建表、更新、事务等操作，也可在连接时直接打开 SQLite 文件作为存储后端。提供 sqlite_query 表函数和可选的远程下推机制，将查询整体交给 SQLite 执行。适用于需要在 DuckDB SQL 中访问或生成 SQLite 数据的开发者。",
+   "highlights": [
+    "通过 ATTACH 挂载 SQLite 文件，支持 SELECT、INSERT、UPDATE、DELETE、ALTER TABLE、CREATE VIEW、事务等操作",
+    "提供 sqlite_query 表函数，支持 params、column_types、column_names 等命名参数",
+    "支持远程下推（默认关闭），可将单库查询整体转译为 SQLite SQL 执行，EXPLAIN 可显示生成的 SQL"
+   ],
+   "use_cases": [
+    "在 DuckDB 中用 SQL 直接查询 SQLite 表数据，无需先行导入",
+    "在 SQLite 数据库与 Parquet 等格式之间双向导出/导入数据",
+    "将选择性过滤或可利用索引的查询下推到 SQLite 执行"
+   ]
+  },
+  "sha": "a2c661f179e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "94edd794419d": {
+  "identity": {
+   "one_liner": "将USB摄像头或RTSP流经MQTT输出检测结果与快照的Python程序",
+   "review": "该项目把USB摄像头或RTSP源接入单进程Python服务，在CPU上运行YOLOX Nano或RF-DETR Nano的ONNX模型，实现目标检测、ByteTrack跟踪与可选车牌识别，结果经MQTT供Home Assistant自动发现为存在传感器、计数与车辆事件。通过uv安装运行，性能基线为树莓派5（4GB）；",
+   "highlights": [
+    "支持Speed（YOLOX Nano FP32）与Accuracy（RF-DETR Nano INT8）两种模型预设，经ONNX Runtime在CPU上运行，无需PyTorch或GPU",
+    "提供ByteTrack跟踪、两帧确认与可配置的存在保持时间，输出vehicle_detected、plate_recognized等事件到MQTT主题",
+    "包含benchmark脚本，可对本地录像生成p50/p95阶段延迟、管线FPS、CPU时间等报告"
+   ],
+   "use_cases": [
+    "在树莓派5上通过Home Assistant MQTT集成接入摄像头，实现人员在场检测与车辆/车牌事件的自动化通知",
+    "需要本地CPU推理、不部署GPU的家庭监控与对象计数场景",
+    "用自带benchmark脚本在录像上比较不同机器或模型预设的推理性能"
+   ]
+  },
+  "sha": "94edd794419d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2715a14236d": {
+  "identity": {
+   "one_liner": "Go 语言 ClickHouse 原生 TCP 协议驱动，支持泛型与列式读写",
+   "review": "chconn 是纯 Go 编写的 ClickHouse 驱动，通过原生 TCP 协议通信，要求 Go 1.27 及以上。它提供列式批量插入/读取、行式 Query/Scan、结构体映射、连接池、LZ4/ZSTD 压缩与 TLS，并附 chgen 代码生成器可从表结构生成列样板代码。v3.1.0 改为按需编译所用的列类型以缩小构建体积，同时变更了部分 API。",
+   "highlights": [
+    "通过原生 TCP 协议连接 ClickHouse，纯 Go 实现，支持泛型列式读写与流式插入",
+    "覆盖 UInt/Int 8–256、Decimal、UUID、IPv4/6、Array、Nullable、LowCardinality、Map、Tuple、Nested、JSON、Variant、Dynamic 等 ClickHouse 类型",
+    "内置连接池（chpool）、LZ4/ZSTD 压缩、多种 SSL 模式，并提供 chgen 代码生成器支持自定义 text/template"
+   ],
+   "use_cases": [
+    "需要在 Go 服务中通过原生协议读写 ClickHouse 数据的应用",
+    "大批量列式导入或按块流式读取 ClickHouse 数据的 ETL/分析程序",
+    "希望通过代码生成器从表结构生成列样板代码、减少手写的项目"
+   ]
+  },
+  "sha": "e2715a14236d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3822f9097b25": {
+  "identity": {
+   "one_liner": "基于 OCI8 扩展实现的 PHP PDO 用户空间 Oracle 驱动",
+   "review": "该包提供以 OCI8 函数为底层的 PDO 用户空间驱动，供需要通过 PDO 接口访问 Oracle 数据库的 PHP 开发者使用。通过 Composer 安装，PHP 8 需使用 3.* 版本。支持将 BLOB 列以可寻址只读流形式返回（CLOB/NCLOB 仍为字符串），流按需直接读取 LOB；读取期间需保持 Oracle 会话与事务有效。",
+   "highlights": [
+    "以 OCI8 扩展函数实现 PDO 接口，通过 Composer 安装（PHP 8 使用 3.* 版本）",
+    "支持 ATTR_BLOB_AS_STREAM 属性，将 BLOB 列返回为只读可寻址 PHP 流，支持 fread/fseek/rewind/fstat，按需读取不复制入内存或临时文件",
+    "BLOB 读取为默认字符串返回；SQL NULL 返回 null，空 BLOB 生成空流；语句级属性可覆盖连接级设置"
+   ],
+   "use_cases": [
+    "PHP 项目需要通过 PDO 接口连接 Oracle 数据库",
+    "应用需以流方式处理 Oracle 中的大型 BLOB 数据",
+    "使用 PHPUnit 针对真实 Oracle 数据库（如 Docker 容器实例）进行驱动测试与开发"
+   ]
+  },
+  "sha": "3822f9097b25",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5174c66177c": {
+  "identity": {
+   "one_liner": "基于 Upjet 代码生成构建的 Oracle 云基础设施 Crossplane 提供程序",
+   "review": "该项目为 Oracle Cloud Infrastructure 提供 Crossplane 提供程序，通过 Upjet 工具基于 OCI Terraform 资源生成符合 XRM 规范的托管资源。使用者需先在 Kubernetes 集群上部署 Crossplane，README 提供了 Helm 安装步骤、快速入门指南（以创建 Object Storage bucket 为例）以及构建内部镜像的指南。Go 为必需的构建基线。",
+   "highlights": [
+    "基于 Upjet 代码生成工具，根据 OCI Terraform 资源生成 XRM 规范的托管资源",
+    "通过 Helm 在 Kubernetes 集群（1.25.3+ 推荐）上安装 Crossplane 后运行",
+    "提供 Quick Start 指南（provider-oci-objectstorage 创建 bucket）与内部镜像构建指南"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中通过 Crossplane 声明式管理 OCI 资源（如 Object Storage bucket）",
+    "构建并配置适用于内部镜像仓库的 OCI Crossplane 提供程序"
+   ]
+  },
+  "sha": "c5174c66177c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03b9569787eb": {
+  "identity": {
+   "one_liner": "给聊天记录应用加搜索跳转与日历定位的参考实现，含 FastAPI 后端与三端客户端。",
+   "review": "该项目为已有聊天记录（存 SQLite）的应用提供「搜索命中→跳转原文、日历→跳到某天」的读侧方案：包含三个只读接口、平台中立的客户端算法伪码，以及 Web PWA、Expo/React Native、SwiftUI 三个参考客户端，均默认连本机 8890 端口。它不处理写入与鉴权，检索采用 LIKE 粗筛加 Python 精筛，作者注明适用于万条级数据量。仓库还整理了一份来自实际系统的实现坑单文档。",
+   "highlights": [
+    "提供 5 个只读接口：会话内/跨会话的 search 与 days、context 上下文窗口，命中以三段字符串返回不含偏移",
+    "提供 `visible_text` 可插拔钩子，作为搜索、snippet、context 三接口的共同文本通路，可剥离隐藏标记",
+    "附客户端算法文档（世代、落位、翻页合并、防重入、保视口）与 23 条坑单、测试覆盖"
+   ],
+   "use_cases": [
+    "为存储在 SQLite 中的聊天记录应用补上关键词搜索与按日历定位跳转能力",
+    "以跨会话搜索命中 (conversation_id, seq) 对实现「一话题一会话」类应用的跳转",
+    "在 Flutter、Compose 等未提供客户端的平台上，按算法伪码自行实现搜索跳转交互"
+   ]
+  },
+  "sha": "03b9569787eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cce9edbe302b": {
+  "identity": {
+   "one_liner": "面向 irssi 用户的 IRC 客户端，配自托管 lobby-server 用 SQLite 记录完整历史",
+   "review": "Lobby 是用 Rust 和 Tauri 编写的 IRC 客户端，面向在服务器上长期运行 irssi 的用户。它通过 lobby-server 连接 irssiproxy 并把每行消息写入 SQLite，使客户端关闭期间的历史也可回看；不部署 lobby-server 时也可直连 irssiproxy 或 IRC 服务器，但只能看到客户端打开期间的消息。提供桌面安装包及 Android 构建，iPhone 需自行用 Xcode 编译。",
+   "highlights": [
+    "lobby-server 与 irssi 同机运行，将所有消息写入 SQLite，客户端关闭时仍持续记录",
+    "通过内建 SSH（受限密钥，仅允许端口转发）连接 lobby-server，服务器端仅监听 127.0.0.1",
+    "支持以普通 IRC 消息实现表情回应与回复，兼容 /whois、/names 等 irssi 命令和自定义快捷键"
+   ],
+   "use_cases": [
+    "在 shell 主机上保持 irssi 在线，同时在桌面或手机上回看完整频道历史",
+    "多设备间同步人员标记、已读位置和设置",
+    "频道管理员通过内建 op 工具执行 kick、ban 和管理频道模式"
+   ]
+  },
+  "sha": "cce9edbe302b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "efb2ae3b2120": {
+  "identity": {
+   "one_liner": "桌面 SQLite 浏览编辑器，内置 MCP 服务器供 AI 助手读写数据库",
+   "review": "Sequill Desktop 是一款基于 Tauri 与 Rust SQLite 引擎的桌面应用，用 React 19 构建前端，可直接打开本机 .sqlite/.db 文件就地编辑，支持表格网格编辑、SQL 控制台、ER 图设计器、CSV/JSON 导入导出。通过内置 MCP 服务器，Claude、Cursor 等 AI 助手可经本地管道访问同一数据库；权限开关默认关闭，每次调用都会校验。数据全部保留在本地、离线运行，不上传文件。",
+   "highlights": [
+    "提供表格网格（虚拟化行、多列排序、筛选构建器）、SQL 控制台（高亮、补全、EXPLAIN QUERY PLAN、历史查询）与 BLOB、JSON 单元格处理能力",
+    "内置 MCP 服务器，支持 Claude、Cursor、VS Code Copilot 等客户端连接，读写权限开关在每次调用时检查，所有助手操作记录在 History 面板",
+    "ER 图设计器可将 PostgreSQL、MySQL、SQL Server、DuckDB 等库的 schema 导入为无数据设计稿，并导出为对应方言的 CREATE 语句；每次变更先预览 SQL，在结构副本上校验"
+   ],
+   "use_cases": [
+    "本机 SQLite 数据库文件的浏览、就地编辑与数据导入导出",
+    "让 Claude、Cursor 等 AI 助手通过 MCP 协议读取或修改同一数据库文件",
+    "从其他数据库导出的 schema 设计表结构，生成目标方言的建表 SQL"
+   ]
+  },
+  "sha": "efb2ae3b2120",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7146a8d11bbc": {
+  "identity": {
+   "one_liner": "基于 .NET 10 Minimal API 与 RabbitMQ 的分布式图书借阅预订系统",
+   "review": "这是一个分布式图书馆借阅预订系统课程作业项目，用 C# 14 / .NET 10 Minimal API 构建。系统将借阅流程从同步 HTTP 中拆出：API 写入 Pending 单据与 Transactional Outbox 后经 RabbitMQ 异步处理，Background Worker 以 prefetch=1 顺序消费，用原子条件 SQL 防止超订，并通过 SSE 推送状态更新。支持 PostgreSQL 16，也提供 SQLite WAL 模式供 Windows 上免 Docker 直接运行，通过 Docker Compose 编排各服务。",
+   "highlights": [
+    "异步借阅流程：Transactional Outbox + RabbitMQ 队列（含 DLQ、指数退避重试），Worker prefetch=1 配合原子条件 SQL 与数据库 CHECK 约束防止库存为负",
+    "幂等与去重：支持 Idempotency-Key 唯一索引与 Idempotent Consumer，预订单含 5 种生命周期状态（Pending/Reserved/Rejected/Borrowed/Returned）",
+    "部署与监控：Docker Compose 编排 5+ 服务，可选 Prometheus + Grafana profile，提供 /health、/queues、/metrics 端点，另有 SQLite WAL 模式可免 Docker 在 Windows 运行"
+   ],
+   "use_cases": [
+    "学习消息队列、Transactional Outbox、幂等消费等分布式系统模式的实践参考",
+    "需要异步处理与防止库存超订的借阅/预订类业务场景演示",
+    "在 Windows 或 Docker 环境中本地运行包含 Web/Console 客户端与监控面板的完整系统"
+   ]
+  },
+  "sha": "7146a8d11bbc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdb075c12203": {
+  "identity": {
+   "one_liner": "基于 Go 与 SQLite 的闲鱼自动回复、自动发货与多账号聊天托管工具",
+   "review": "面向闲鱼个人卖家与轻创业团队，提供自动回复、付款自动发货、多账号在线聊天、库存管理与飞书提醒功能。程序为约 11MB 的 Windows 绿色单文件，内置 SQLite，无需安装 Docker 或配置 Python/Node 环境；数据保存在本地 data 文件夹，程序与数据分离。基于 Apache 2.0 协议开源，另设有闭源 Pro 版提供多店矩阵等功能。",
+   "highlights": [
+    "支持关键词自动回复、付款后自动发送网盘链接/卡密/图片外链并确认发货，附带执行日志",
+    "支持多闲鱼账号扫码登录、分 Tab 会话隔离聊天，以及真人插话自动静默",
+    "通过本地 WebSocket 事件驱动飞书 Webhook 推送进线、退款、发货与掉线提醒，无 AI 接口依赖"
+   ],
+   "use_cases": [
+    "虚拟资料、网盘链接、卡密类商品的付款自动发货",
+    "多账号闲鱼店铺的集中在线聊天与登录心跳监控",
+    "买家咨询、退款预警等消息的飞书手机端提醒"
+   ]
+  },
+  "sha": "bdb075c12203",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81cbc76fb893": {
+  "identity": {
+   "one_liner": "多租户多分支业务管理 SaaS，含 POS、库存、HR、薪资与复式记账。",
+   "review": "BOS 是一个面向多分支机构零售/店铺的自托管业务管理平台，覆盖 POS 销售与退款、库存调拨与调整、考勤与假勤、按月薪资计算、以及由订单/付款/退货/薪资等事件自动过账的复式总账。技术上采用 Laravel 12 + PostgreSQL 后端与 React 18 + TypeScript 前端，租户与业务数据通过 tenant_id 与中间件头部隔离。部署提供单容器 Dockerfile 或 Debian 一键脚本；注意其权限粒度较细（如薪资字段与财务报表需独立权限）。",
+   "highlights": [
+    "按 Tenant→Business→Branch 层级组织数据，业务表以 tenant_id 隔离并通过请求头校验",
+    "AccountingService 维护复式账本，订单、付款、退货、库存调整、薪资、费用等事件自动生成平衡分录",
+    "订单、付款、退货、取消在行锁下执行，支持订单折扣按行分摊、定金退还与薪资按月比例折算"
+   ],
+   "use_cases": [
+    "需要统一管理多个分支门店的 POS 销售与库存调拨",
+    "需要考勤、请假审批与按月薪资核算并生成工资单",
+    "需要自动过账的复式记账及损益表、资产负债表、试算平衡表与 CSV 报表导出"
+   ]
+  },
+  "sha": "81cbc76fb893",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "736039f429d4": {
+  "identity": {
+   "one_liner": "开源关系型数据库系统，提供 SQL 查询引擎、MVCC 事务与可插拔存储。",
+   "review": "BlackBook-Database 是一个开源关系型数据管理系统，包含查询引擎、可选扩展与自动化测试。它支持 SQL-92 语法、基于 MVCC 的 ACID 事务，提供 B-Tree 与内存两种默认存储引擎，并可通过 IStorageEngine 接口自定义存储层。通过 pip 安装后以 blackbook 命令初始化、启动服务，客户端可使用 PostgreSQL 兼容驱动（如 psycopg2）连接。配置支持 config.yaml、环境变量与命令行参数。",
+   "highlights": [
+    "支持 SQL-92 的 SELECT、JOIN、子查询、窗口函数，并提供基于代价的查询优化器与 B-Tree、哈希、全文等索引类型",
+    "内置分片与复制原语，支持 RBAC、行级安全策略与 TLS 加密",
+    "提供增量备份与恢复命令，暴露 Prometheus 指标接口及 /admin 管理控制台"
+   ],
+   "use_cases": [
+    "需要 PostgreSQL 兼容驱动接入的微服务嵌入式或独立存储场景",
+    "需通过 Prometheus 与管理控制台监控查询与索引使用情况的服务部署",
+    "需要增量备份、恢复与调度集成（如 cron、Kubernetes Jobs）的运维流程"
+   ]
+  },
+  "sha": "736039f429d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b724a8d22a00": {
+  "identity": {
+   "one_liner": "面向已有 TiCDC 链路的 TiDB 迁移切换与校验工具包",
+   "review": "该工具包为已有 TiCDC 链路的 TiDB 迁移场景提供数据一致性校验、切换前预检查、正反向 CDC 编排和回退能力，通过 Python 命令行运行，命令分 precheck、cutover-check、cutover、rollback 等步骤执行。适用于承担 TiDB 迁移切换操作的中控人员。需注意带 --execute 的命令会真实终止 SQL 会话、修改账号权限并操作 TiCDC，生产切换前需阅读交付检查与操作边界文档。",
+   "highlights": [
+    "提供 init、check-once、monitor 等命令进行数据一致性校验，模式 1 依赖 sync_diff_inspector",
+    "支持 precheck、cutover-check 只读检查并生成本地报告，终端与报告同时展示可读时间与原始 TSO",
+    "包含 cutover、cutover-resume、cutover-rollback 命令实现切换、续跑与回退，并提供隔离演练的流量模拟模块"
+   ],
+   "use_cases": [
+    "已有 TiCDC 正向链路时的 TiDB 集群迁移切换准备与执行",
+    "切换前的 CDC 任务、同步对象及账号权限只读检查",
+    "隔离环境中通过 lab_mode 和 traffic_workload 进行切换与回退演练"
+   ]
+  },
+  "sha": "b724a8d22a00",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

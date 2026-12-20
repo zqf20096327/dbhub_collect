@@ -3499,5 +3499,333 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4165d1d9dcdf": {
+  "identity": {
+   "one_liner": "ClickHouse 官方 Go 驱动，提供原生协议与 database/sql 双接口",
+   "review": "这是 ClickHouse 的 Go 语言 SQL 客户端，可通过 go get 安装，适用于操作 ClickHouse Cloud 或自托管实例的 Go 开发者。驱动基于底层 ch-go 客户端实现原生格式编解码，提供原生接口和标准 database/sql 两套接口，README 注明原生接口直接列编码而 database/sql 较慢。限制方面：部分功能如任意输入输出格式、ch-go 列插入标记为实验性且仅限 HTTP 协议；不同驱动版本对 Go 版本有明确对应要求。",
+   "highlights": [
+    "提供原生接口（clickhouse.Open，直接列编码）与 database/sql 标准接口（sql.Open / clickhouse.OpenDB）两种接入方式，均支持 TCP 与 HTTP 传输",
+    "支持 LZ4/ZSTD/LZ4HC/GZIP/Deflate/Brotli 压缩、批量写入、异步插入、连接池、故障转移与负载均衡、JWT 认证",
+    "支持 ScanStruct/AppendStruct 结构体映射、命名与数字占位符，通过 Context 可传 Query ID、Settings、OpenTelemetry 及日志、进度等执行事件"
+   ],
+   "use_cases": [
+    "Go 应用中连接 ClickHouse Cloud 或自托管 ClickHouse 执行查询与批量写入",
+    "复用现有 database/sql 工具链或 ORM 的项目（通过标准接口接入）",
+    "需经代理或负载均衡访问 ClickHouse 的部署环境（支持 HTTP 协议、HTTP 代理与多主机 DSN 配置）"
+   ]
+  },
+  "sha": "4165d1d9dcdf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea81c8dc9613": {
+  "identity": {
+   "one_liner": "S2 持久流 API 的 CLI、Rust SDK 与可自托管的开源服务端实现",
+   "review": "该仓库包含 s2-cli 命令行工具、s2-lite 自托管服务端实现和 s2-sdk Rust SDK。s2-lite 以 SlateDB 为存储引擎，持久化完全依赖对象存储（如 S3），也可运行在内存或本地磁盘；为单节点二进制，无其他外部依赖。访问令牌默认存入 OS 凭据存储，支持无凭据存储环境以 0600 明文文件代替。提供 Prometheus 格式 /metrics 端点和 /health 健康检查。",
+   "highlights": [
+    "s2-lite 为 S2 API 的开源自托管实现，使用 SlateDB 引擎，持久化完全基于对象存储",
+    "支持内存模式（无外部依赖）、本地磁盘持久化，以及将 WAL 隔离到独立 bucket 或目录以与主存储的 flush/compaction 分离",
+    "提供 OpenAPI、Protobuf 与 S2S 流式会话协议的完整规格，兼容 CLI v0.26+ 及 TypeScript/Go/Rust/Python SDK"
+   ],
+   "use_cases": [
+    "将 s2-lite 部署到 Kubernetes 或对接 S3/Tigris/R2 等 S3 兼容对象存储，运行自托管的持久流服务",
+    "以内存模式作为 S2 模拟器用于集成测试",
+    "通过 CLI 或 SDK 对 basin 与 stream 进行读写、追加和基准测试"
+   ]
+  },
+  "sha": "ea81c8dc9613",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c06eadfb5a6d": {
+  "identity": {
+   "one_liner": "开源 F1 全历史赛事数据库，提供 CSV/JSON/SQL 多格式数据",
+   "review": "F1DB 汇集 1950 年至今的 Formula 1 数据，包含车手、车队、引擎与轮胎制造商、赛道、赛季及每场比赛的练习赛、排位赛、正赛、进站等结果。数据以 CSV、JSON、MySQL/PostgreSQL/SQLite SQL 转储等格式发布，每场比赛后更新。适合数据查询、网站与应用开发者使用；源码构建需 Java 25 和 Docker。",
+   "highlights": [
+    "覆盖 1950 年至今的赛季、车手、车队、赛道及比赛各环节结果数据",
+    "发布 CSV、JSON、SQLite 数据库及 MySQL/PostgreSQL/SQL 转储等多种格式",
+    "提供四种风格的赛道布局 SVG 资产与 JSON Schema 文档"
+   ],
+   "use_cases": [
+    "直接用 SQLite/SQL 导入后查询历史 F1 数据",
+    "开发 F1 相关网站、移动应用或 API",
+    "搭建统计展示、预测或游戏类项目（README 列有多个使用该库的项目）"
+   ]
+  },
+  "sha": "c06eadfb5a6d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "337e62505b0b": {
+  "identity": {
+   "one_liner": "免安装运行于 USB 的 Windows 数据库客户端，支持 MySQL、PostgreSQL、SQL Server。",
+   "review": "该项目提供 HeidiSQL Portable 12 的独立构建版本，解压到文件夹后直接运行 EXE，不写入 Program Files 或注册表。用于在 Windows 10/11 上浏览和编辑 MySQL、PostgreSQL、SQL Server 的表数据，适合需要在多台机器间携带配置与连接会话的用户。支持 SSH 隧道连接远程数据库，可通过 Tools 菜单导出/导入 SQL 或 CSV；默认将保存的凭据存于便携配置文件夹，共享环境下可跳过保存。",
+   "highlights": [
+    "独立构建从 EXE 启动，不写入 Program Files 或注册表，可从 USB 驱动器运行",
+    "支持 MySQL、PostgreSQL、SQL Server 多服务器会话，每个连接拥有独立标签页",
+    "提供 SSH 隧道配置、SQL/CSV 导出导入、便携配置文件夹迁移，以及 F9 执行查询等键盘快捷键"
+   ],
+   "use_cases": [
+    "从 USB 驱动器在多台 Windows 机器间携带数据库客户端与配置",
+    "通过 SSH 隧道经跳板机访问远程数据库",
+    "在数据表格中编辑行，并执行 SQL 语句、导出数据库为 SQL 或 CSV"
+   ]
+  },
+  "sha": "337e62505b0b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40563eb53797": {
+  "identity": {
+   "one_liner": "面向 Windows 的 SQL Server 诊断控制台，基于等待状态分析与阻塞/死锁事件下钻。",
+   "review": "这是一个运行于 Windows 10/11 的 SQL Server 监控控制台，供数据库管理员连接受监控实例，收集等待统计、阻塞链与死锁事件。控制台依据每个实例自学习的基线判定指标异常，支持实时数据流、告警阈值调整、多实例基线对比及 CSV 导出；界面与快捷键文档以参考页面形式提供，采用 MIT 许可发布。",
+   "highlights": [
+    "提供连接向导（File > Connect）接入 SQL Server 实例，并开始收集等待统计、阻塞链与死锁事件",
+    "健康概览基于每个实例自学习的基线判定红色/黄色状态，支持双击下钻到阻塞或死锁详情面板",
+    "支持快捷键操作、实时数据滚动显示、当前视图导出为 CSV 以及每日健康报告快照配置"
+   ],
+   "use_cases": [
+    "数据库管理员日常监控 SQL Server 实例健康状态与压力点",
+    "故障期间交互式下钻查看阻塞链和死锁图",
+    "多实例基线对比与按实例调整告警阈值，并定时导出健康报告"
+   ]
+  },
+  "sha": "40563eb53797",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f53f58a79ecf": {
+  "identity": {
+   "one_liner": "单二进制 Rust 后端数据库，提供 PostgreSQL 兼容 SQL、实时订阅与内置 Raft 集群。",
+   "review": "KalamDB 是一个用 Rust 编写的开源后端数据库，通过 PGWire 支持 PostgreSQL 语法与驱动，内置实时查询、V8 运行时服务端函数、持久化 pub/sub、认证及 Raft 集群。表格按用户分区，冷数据转为 Parquet 分层存储。面向聊天、协作应用与 AI 智能体的后端场景；项目处于活跃开发阶段，SQL 兼容性受所用特性影响。",
+   "highlights": [
+    "通过 PostgreSQL 线协议（PGWire）支持 psql、DBeaver 及现有 PostgreSQL 驱动，包括 prepared query 和事务",
+    "支持 WebSocket 实时订阅单表查询结果，并在 Raft 组内提供多表原子事务与 Multi-Raft 复制集群",
+    "在嵌入 V8 运行时执行 JavaScript/TypeScript 服务端函数，配合持久化 pub/sub（消费者组、确认与重试）和定时触发"
+   ],
+   "use_cases": [
+    "构建实时聊天、协作应用与实时看板，前端通过 WebSocket 订阅保持界面同步",
+    "为 AI 智能体提供按用户隔离的记忆存储，结合向量相似搜索与事件驱动的服务端函数",
+    "将现有 PostgreSQL 工具链接入新后端，或为 Flutter 应用构建离线优先（SQLite/Drift + outbox）同步架构"
+   ]
+  },
+  "sha": "f53f58a79ecf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84a06d6f2847": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 Apple Music 下载器，支持 ALAC、FLAC 与 Dolby Atmos 输出",
+   "review": "AMDL 是一个用纯 Go 编写的 Apple Music 下载工具，无 FFmpeg 与外部包装进程依赖，可将歌曲、专辑、播放列表等下载为最高 24-bit/192 kHz 的 ALAC，或转换为 FLAC，也可输出 Dolby Atmos。提供桌面应用、内嵌 Web 控制台、CLI/TUI 和 REST/MCP 四种使用界面，需有效的 Apple Music 订阅与 Apple ID 登录（含 2FA）。支持 Docker 部署，从 1.x 升级到 2.0 需备份 SQLite 数据库。",
+   "highlights": [
+    "纯 Go 引擎，无 FFmpeg、CGO、外部包装或 QEMU 依赖，产出单个静态二进制",
+    "支持下载至 24-bit/192 kHz Lossless ALAC、纯 Go 无损 FLAC 转换、Dolby Atmos（ec3/ac3）及 AAC，附带最高 5000px 封面与同步歌词（.lrc/.ttml）",
+    "同一核心提供桌面应用、`amdl serve` 内嵌 Web 控制台、CLI/TUI、`/api/v1` REST+SSE 与 4 个 MCP 工具共四种访问方式；≥16 MiB 音轨自动使用 4 流并发 Range 传输"
+   ],
+   "use_cases": [
+    "macOS/Windows/Linux 桌面用户通过原生应用下载并离线播放已购订阅内容",
+    "NAS/服务器场景通过 Docker Compose 部署，经 Web 控制台登录并下载到指定目录",
+    "脚本化与自动化场景通过 JSON-first CLI、REST API 或 MCP 工具触发下载并配合 webhook 通知媒体服务器"
+   ]
+  },
+  "sha": "84a06d6f2847",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f17173c9e1f6": {
+  "identity": {
+   "one_liner": "开源 Windows 每应用带宽控制工具，基于 WinDivert 实现限速与封锁",
+   "review": "OpenNetLimit 是一款 Windows 10/11 桌面应用，用于查看各进程的实时上下行流量并设置限速或封锁。它通过 WinDivert 内核驱动执行规则，流量历史存于本地 SQLite，支持定时规则、流量配额、REST API 自动化和命令行客户端，以 MIT 协议开源。不适用于 Arm 架构 PC，且需管理员权限加载驱动。",
+   "highlights": [
+    "提供每应用实时流量展示，可在应用行内直接输入 KB/s 限速值，或一键封Block，支持通配符路径与协议过滤",
+    "规则支持按小时/天/时段、每日/每周/每月数据配额、计量连接及指定网络条件，规则可导出为 JSON 并跨机导入",
+    "内置本地 REST API（回环、密钥校验、远程访问需显式开启）与可脚本化的命令行客户端；提供 Pause for games 功能可卸载 WinDivert 驱动以兼容反作弊系统"
+   ],
+   "use_cases": [
+    "限制后台应用或大流量下载占用带宽，保障视频通话等场景的连接质量",
+    "在热点/计量网络下监控各应用流量消耗并设置数据配额与阈值提醒",
+    "对家庭网络中连至 NAS 或局域网的复制流量默认不计数，仅控制互联网流量；需要手动指定时勾选本地网络选项"
+   ]
+  },
+  "sha": "f17173c9e1f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4d50cfd3c6a": {
+  "identity": {
+   "one_liner": "一套以 Docker 容器运行 PostgreSQL 的入门实操课程实验",
+   "review": "该项目是 PostgreSQL 入门实操课程实验集，面向希望在已有技能基础上增加 PostgreSQL 的 IT 人员，也可自学。课程从 Docker 拉取镜像、运行容器开始，逐步覆盖角色、数据库、模式、表的创建与数据增改查询，共十二个课时文件夹，每个含 Markdown 讲义及 Bash/PowerShell 脚本和 SQL 文件。要求学员自备硬件、容器运行环境与数据库基础知识。",
+   "highlights": [
+    "课程按十二个课时文件夹组织，从 Docker Pull 到 Querying PostgreSQL 逐步推进",
+    "每个课时包含 Markdown 讲义、CLI 命令脚本与 SQL 文件，脚本同时标注 Bash 与 PowerShell 用法",
+    "命令兼容 Docker、Podman、Colima、Rancher Desktop 等容器运行环境"
+   ],
+   "use_cases": [
+    "IT 人员通过容器环境快速搭建 PostgreSQL 学习环境",
+    "在面授工作坊或自学场景中循序渐进学习数据库对象创建与 SQL 操作",
+    "需要跨 Windows/macOS/Linux 多平台跟随命令行实验的用户"
+   ]
+  },
+  "sha": "a4d50cfd3c6a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ab24da54f82": {
+  "identity": {
+   "one_liner": "面向MCA院系的学习与就业跟踪平台，含校友lineage机制与Supabase后端。",
+   "review": "PSGMX 是为 PSG College of Technology MCA 系定制的学业准备、就业跟踪与校友平台，包含 Flutter 移动端（每日打卡、模拟测试、公司动态）、Next.js Web 端（学生仪表盘、系主任分析、就业代表管理）及 Supabase/PostgreSQL 后端。特色为按注册号匹配历史届别校友的 Lineage 引擎；运行需配置 Supabase 环境变量并应用迁移。",
+   "highlights": [
+    "基于 Supabase 的 PostgreSQL 后端，全部数据表启用 Row-Level Security，并以 auth.uid() 驱动身份隔离",
+    "Alumni Lineage Engine 按注册号将在读学生与 19MX–24MX 届别校友自动关联，映射幂等维护于 public.lineage_map",
+    "Monorepo 包含 Flutter 移动端、Next.js App Router Web 端与数据库迁移脚本，采用 OTP 白名单预注册认证"
+   ],
+   "use_cases": [
+    "高校院系管理学生就业准备、模拟测试与考勤提醒",
+    "按届别建立在校生与毕业校友的导师匹配网络",
+    "为教师与管理者提供批次管理与就业数据分析仪表盘"
+   ]
+  },
+  "sha": "0ab24da54f82",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98cb5226022c": {
+  "identity": {
+   "one_liner": "异步 Python 客户端，用于连接内置语义搜索的 Montycat NoSQL+向量数据库",
+   "review": "Montycat 是用 Rust 编写的自托管 NoSQL+向量数据库，本仓库是其官方异步 Python 客户端（pip install montycat），通过 asyncio 提供键值读写、Schema 校验、实时订阅及语义/BM25/混合搜索接口。语义搜索需运行 montycat-semantic 版服务端（Docker/apt/包），默认使用 bge-small 模型在设备端生成嵌入；也支持自带预计算向量（1–4096 维）。",
+   "highlights": [
+    "提供 SEMANTIC（kNN 余弦相似度）、KEYWORD（BM25）、HYBRID（RRF 融合）三种搜索模式，支持精确硬过滤与 min_score 阈值",
+    "嵌入引擎内置于 semantic 版服务端，使用 bge-small 模型按需下载，写入时后台生成向量；也可通过 enable_precomputed_vector_search 接入外部向量（1–4096 维）",
+    "全异步 API，支持内存/持久混合存储、按 key 或 keyspace 的实时订阅，语义搜索需 montycat-semantic 服务端"
+   ],
+   "use_cases": [
+    "为 LLM 应用构建 RAG 管道与语义检索",
+    "AI 智能体/聊天机器人的长期记忆存储（数据可持久化）",
+    "从 Pinecone/Qdrant/Milvus 等迁移自有嵌入向量，或图像/多模态向量检索场景"
+   ]
+  },
+  "sha": "98cb5226022c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd92de421f84": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展：为运行中查询提供实时进度条与百分比估计",
+   "review": "pg_query_progress 是一个支持 PostgreSQL 15–18 的扩展，通过在执行器节点循环挂钩计数，并按规划器成本模型加权，计算 SELECT/INSERT/UPDATE/DELETE/MERGE 查询的完成百分比。结果经 NOTICE 在本会话渲染进度条，也可通过共享内存视图供其他会话轮询；多会话视图需 shared_preload_libraries，仅本地条可通过 LOAD 实现。面向 DBA 与监控场景。",
+   "highlights": [
+    "覆盖 SELECT/INSERT/UPDATE/DELETE/MERGE，基于规划器成本模型输出加权进度估计，结果发布到共享内存视图",
+    "支持在当前 psql 会话内通过 NOTICE 流渲染进度条，帧默认 500ms 节流并支持 ANSI 单行重绘",
+    "提供 mode/track/bar 等超用户可控 GUC；会话本地模式无需重启，视图未授予 PUBLIC，需显式授权"
+   ],
+   "use_cases": [
+    "DBA 或开发者在 psql 中运行长查询（如大表 count、批量 INSERT...SELECT）时观察进度与 ETA",
+    "监控工具或第二个会话轮询 pg_query_progress 视图，跟踪运行中查询的百分比与元组数",
+    "为特定角色配置 session_preload_libraries，使报告类会话默认启用进度条而无需重启实例"
+   ]
+  },
+  "sha": "dd92de421f84",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0cbc93b867db": {
+  "identity": {
+   "one_liner": "本地优先的考研学习桌面应用，数据存于本机 SQLite，AI 单会话驱动学习。",
+   "review": "夕星 Vesper 是一款面向考研学习者的 Electron 桌面应用，功能包含 AI 学习会话、按年份和考点筛选的题库练习、基于 FSRS 的错题重做、数学/英语/408 专项训练、Obsidian 或内置笔记库，以及考点掌握度的「拾星」图。所有数据存本机 SQLite，模型通过 ChatGPT 订阅或 OpenAI 兼容 API Key 接入。安装包不含真题，题库以 .vpack 包导入，内容涉及版权只作私下分发。",
+   "highlights": [
+    "提供单一 AI 会话，在测底、讲解、出题、讲题、结算之间切换，作答在会话内题目控件完成，支持划词追问",
+    "错题本按 FSRS 间隔重复安排重做；「拾星」按真题分值估算各科得分，考点以星星亮度表示掌握程度",
+    "笔记可直接指向 Obsidian 仓库，支持 KaTeX 公式、双链、反向链接和全文搜索；iPad 可经局域网在 Safari 中连接，Apple Pencil 手写解答并实时同步"
+   ],
+   "use_cases": [
+    "考研备考：真题筛选练习、整卷模考、按 FSRS 重做错题",
+    "结合自有 Obsidian 笔记库整理学习笔记，将会话内容一键归档",
+    "局域网内用 iPad 手写作答并同步到电脑"
+   ]
+  },
+  "sha": "0cbc93b867db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "756a2c852377": {
+  "identity": {
+   "one_liner": "一个面向 Tidbyt 设备的应用项目",
+   "review": "该仓库为 tidbyt-planes，README 仅包含项目名称，未提供功能说明、安装步骤或使用文档。从名称看，其可能与 Tidbyt 显示设备及飞机相关信息有关，但此推断未经 README 内容证实。使用者需查阅代码或其他资料以了解其实际用途与运行方式。",
+   "highlights": [
+    "README 仅包含项目名称 tidbyt-planes",
+    "仓库以开源形式托管在 GitHub 上"
+   ],
+   "use_cases": [
+    "需要了解 Tidbyt 相关应用的源码时查阅该仓库",
+    "作为后续补充文档与功能的开发起点"
+   ]
+  },
+  "sha": "756a2c852377",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f930621bea47": {
+  "identity": {
+   "one_liner": "基于Spring Boot的Web端数据库管理平台，支持多数据库连接与SQL操作。",
+   "review": "该项目是一个部署在Web端的数据库管理工具，通过统一的连接配置管理Oracle、MySQL、达梦、GaussDB、Redis、Kafka等数据源，提供SQL查询执行、事务控制、数据库对象维护及基于角色的权限管理。系统采用Java 21 + Spring Boot后端与React 18前端，打包为单一JAR运行，内部数据存储在H2数据库中，默认开放8083端口子路径部署。",
+   "highlights": [
+    "通过统一连接管理支持Oracle、MySQL、达梦、GaussDB、Redis、Kafka多种数据源",
+    "内置Monaco编辑器实现SQL自动补全、格式化、分页查询与结果在线编辑",
+    "提供ADMIN/EXECUTE/QUERY三种角色RBAC权限控制与JWT认证"
+   ],
+   "use_cases": [
+    "DBA或开发人员通过浏览器统一管理多种数据库连接并执行SQL",
+    "运维人员查看和操作Kafka Topic、消息及消费组进度",
+    "团队通过角色划分限制仅查询（QUERY）或允许执行更新（EXECUTE）"
+   ]
+  },
+  "sha": "f930621bea47",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3894,5 +3894,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d077932e84ed": {
+  "identity": {
+   "one_liner": "基于 SQLite 的本地知识管理 CLI，支持书签、代码片段与 AI 代理记忆的语义检索",
+   "review": "bkmr 是用 Rust 编写的命令行知识管理工具，用于存储 URL、代码片段、Shell 脚本、Markdown、环境变量等内容类型，并通过 FTS 与本地语义嵌入（ONNX、离线运行）的混合检索来查找它们。面向开发者与 AI 代理：提供 `_mem_` 系统标签、`--json` 输出与非交互模式实现代理记忆读写，内置 LSP 服务器用于编辑器片段补全。数据存于本地 SQLite 数据库，支持 JSON 导出备份与按 ID 恢复。",
+   "highlights": [
+    "hsearch 混合检索：FTS + 本地语义嵌入（ONNX 离线，无需 API 密钥），RRF 融合排序，报告余弦相似度",
+    "通过 `_mem_` 系统标签、`--json`/`--np`/`--stdout` 及 `skill install` 提供 AI 代理记忆读写接口",
+    "内置 LSP 服务器将 `_snip_` 片段接入编辑器补全，含 Neovim 插件与 JetBrains 插件"
+   ],
+   "use_cases": [
+    "为 AI 代理提供持久化长期记忆：代理以标签写入事实文本，用 hsearch 读回相关记忆",
+    "开发者本地管理书签、代码片段与常用 Shell 命令，并通过 LSP 在编辑器内直接补全片段",
+    "需要完全离线运行的知识库场景：数据库、嵌入与检索均在本地完成"
+   ]
+  },
+  "sha": "d077932e84ed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39092e7867c6": {
+  "identity": {
+   "one_liner": "纯Rust嵌入式数据库引擎，单内核融合向量检索、属性图谱与文档元数据。",
+   "review": "TriviumDB 用 Rust 编写，在单一存储内核中同时提供向量、图与文档存储，节点通过全局 NodeId 关联向量、JSON 元数据与图关系。面向 Agent 记忆、RAG 和知识图谱类应用，提供 Rust、Python 3.9–3.15 与 Node.js API，支持 pip/npm/cargo 安装。查询通过 TQL 编排向量召回、图扩展与文本混合检索，内置 QuIVer ANN 索引与 PageRank、Leiden 等图算法。当前为 0.9.6-beta.1 预发布版，0.8.9 数据卷需一次性迁移。",
+   "highlights": [
+    "单个节点同时持有稠密向量、稀疏文本倒排、JSON 元数据与图关系，共享事务与 WAL",
+    "TQL 支持向量检索、图扩展、图算法、路径、集合代数与重排的管线编排，配 Cascades 优化器，并提供 Prepared 参数化查询",
+    "内置 QuIVer ANN 索引及 PageRank/WCC/Leiden/SA-PPR 等图算法，支持 Rom/Mmap 双模式与快照 API 备份"
+   ],
+   "use_cases": [
+    "AI Agent 长期记忆：对话存为含向量与时间戳的节点，人物/地点/事件建边，向量匹配后沿关系链扩散召回",
+    "RAG 与知识图谱应用：语义检索结合图结构约束（GraphFirst、SA-PPR 扩散）获取上下文",
+    "个人知识库：Markdown 切片存入并连边，通过语义搜索与图谱导航两种方式浏览"
+   ]
+  },
+  "sha": "39092e7867c6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1ab55e1289b4": {
+  "identity": {
+   "one_liner": "GitHub 个人自更新资料页，用 GitHub Actions 自动刷新统计数据",
+   "review": "这是一个 GitHub 个人资料仓库，README 展示作者的账号统计（提交 7116 次、493 个 issue、218 个 PR、1766 星标、146 个项目）并链接至个人站点 binarytree.dev。页面由自动化流程定期更新数据，并附深色/浅色两种模式的徽章。适合希望以统计概览方式呈现个人贡献记录的 GitHub 用户参考。",
+   "highlights": [
+    "提供自动更新的个人统计展示，包含提交、issue、PR、星标和项目数量",
+    "README 含深色模式与浅色模式两种计数徽章",
+    "链接至作者个人网站 binarytree.dev"
+   ],
+   "use_cases": [
+    "作为 GitHub 个人主页资料，自动展示账号贡献数据",
+    "作为搭建自更新个人资料页的模板参考",
+    "用于个人作品集入口，指向外部站点"
+   ]
+  },
+  "sha": "1ab55e1289b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b5640b1f5ff": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的原生桌面 PostgreSQL 客户端，支持多平台。",
+   "review": "RSQL 是一个用 Rust 与 GPUI 编写的桌面 PostgreSQL 客户端，提供 macOS、Windows、Linux 安装包，MIT 协议、无需账号且无遥测。功能包含 SQL 编辑与补全、结果网格编辑、模式浏览、EXPLAIN 查看与导入导出。连接保存与查询历史存于本地 rsql.db，注意密码目前未加密存储。",
+   "highlights": [
+    "支持 SQL 补全、Vim 模式、多标签分屏、查询历史与 EXPLAIN ANALYZE 查看计划",
+    "支持结果网格内编辑单表数据（需主键）、CSV 导入及 CSV/JSON/SQL INSERT 等多格式导出",
+    "提供对象浏览、角色与扩展管理、LISTEN/NOTIFY、性能监控及 VACUUM/ANALYZE 等维护操作；可通过 SSL 与 SSH 隧道连接"
+   ],
+   "use_cases": [
+    "需要桌面工具编写 SQL、浏览模式并编辑 PostgreSQL 数据的开发者",
+    "需要查看查询计划、锁与活动等性能信息及执行维护操作的数据库运维人员",
+    "需要在离线本地环境中管理 PostgreSQL 连接（含 SSH 隧道与 SSL）的场景"
+   ]
+  },
+  "sha": "1b5640b1f5ff",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6bcebd9ba86": {
+  "identity": {
+   "one_liner": "将 DuckDB 封装为独立 REST 微服务，通过 HTTP/2 流式 NDJSON 读写数据",
+   "review": "Ducktape 是一个独立的 DuckDB HTTP 网关微服务，提供 Append、Query、Execute 三类 API，用于让纯 Go 应用在无需 CGO 的情况下使用 DuckDB。它通过 HTTP/2 流式传输 NDJSON，底层使用 DuckDB Appender API 写入，支持本地文件与 MotherDuck 连接，README 标注网络吞吐约为进程内直连的 90%。",
+   "highlights": [
+    "提供 Append、Query、Execute 三类 REST API，Execute 支持事务内执行多条 SQL",
+    "通过 HTTP/2 流式传输 NDJSON 实现行追加，底层使用 DuckDB Appender API",
+    "支持通过连接字符串访问本地 DuckDB 文件、MotherDuck，或经 rcfile 初始化脚本建立连接"
+   ],
+   "use_cases": [
+    "Go 项目需要使用 DuckDB 但希望避免 CGO 依赖、保持交叉编译与轻量 Docker 镜像",
+    "需要通过 HTTP 接口向 DuckDB 或 MotherDuck 流式写入 NDJSON 数据",
+    "任何能产出 NDJSON 的语言/服务需要查询或执行 DuckDB SQL 语句"
+   ]
+  },
+  "sha": "d6bcebd9ba86",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d29aea6cf3e9": {
+  "identity": {
+   "one_liner": "Neon 官方 JS/TS SDK、CLI 与框架插件的 pnpm monorepo。",
+   "review": "该仓库包含 Neon 的开源 JavaScript/TypeScript 包及一个 Python 包，涵盖 CLI（neon/neonctl）、Config-as-Code、API SDK、实时订阅、认证与数据访问等类别，每个包独立版本并单独发布，共享 pnpm workspaces、Biome、tsdown、Vitest、Changesets 工具链。贡献需 Node.js >= 22 和 pnpm；发布的包运行时支持 Node.js >= 20.19。全部包采用 Apache-2.0 许可证，适用于需要集成 Neon API 或 Neon Postgres 的开发者。",
+   "highlights": [
+    "包含 CLI、Config-as-Code（neon.ts）、TypeScript SDK、实时查询、认证与数据访问等多类包，各包独立版本独立发布",
+    "提供 @neon/sdk（基于 Fetch、由 OpenAPI 规范生成的客户端）及 @neon/tools、@neon/effect 等绑定，含 MCP/Eve/Mastra 适配器",
+    "使用 pnpm workspace、Vitest、Biome、Changesets 进行构建、测试与版本发布，发布包遵循 Apache-2.0 许可证"
+   ],
+   "use_cases": [
+    "为使用 Neon Postgres 的应用安装 neon CLI 或集成 @neon/sdk 等客户端库",
+    "通过 @neon/realtime 系列包在 React、TanStack DB、Drizzle、Kysely 中订阅 live-query",
+    "通过 neon.ts 策略以 Config-as-Code 方式管理 Neon 配置（inspect/plan/apply）"
+   ]
+  },
+  "sha": "d29aea6cf3e9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb4d99e13b26": {
+  "identity": {
+   "one_liner": "本地运行的 AI 代理笔记本与自更新项目追踪器",
+   "review": "Footnote 是一个本地优先的 CLI 工具，为 Claude Code、Cursor、Codex 等 AI 编码代理提供跨会话的笔记与决策记录，同时读取 git 历史和文档清单自动维护项目追踪器。任务可同步到 Notion、Google Sheets、Excel、SQLite 等存储。需 Python 3.9+，无运行时第三方依赖。README 说明第三方服务集成目前仅针对模拟版本测试。",
+   "highlights": [
+    "提供 tracker_catchup 与 tracker_record 等接口，代理可在会话间读取变更并记录决策原因",
+    "支持提交信息中提及任务 ID（如 T-004）、勾选清单等触发任务状态自动流转，所有自动变更写入 Tracker/Changelog.md 且可撤销",
+    "追踪数据可存放于 Obsidian、Notion、Google Sheets、CSV、SQLite 等多种存储，编辑双向同步；运行于本地，无账号"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理会话之间延续项目上下文，避免重新解释已完成与待办事项",
+    "从文档清单、git 历史与提交信息自动生成并更新项目任务追踪",
+    "生成经理报告、HTML 页面、PPT 演示或定期邮件摘要等项目汇报内容"
+   ]
+  },
+  "sha": "cb4d99e13b26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ad070e162db": {
+  "identity": {
+   "one_liner": "运行在 Cloudflare Worker 上的多租户 SaaS 起始套件，内置 AI 代理与 CLI。",
+   "review": "Rocketflare 是一套多租户 SaaS 起始模板：以单个 Cloudflare Worker 承载 Hono API 与 React UI，后端用 Postgres（Drizzle ORM），业务流程以 domain 形式加入同一应用，代理按登录用户权限操作记录。面向想构建内部工具或 B2B 产品的开发者，支持通过 Claude Code 技能、安装脚本或手动克隆启动。不包含计费、图像 OCR、报告导出等功能。",
+   "highlights": [
+    "提供组织与权限体系：邀请/审批/开放注册、邮箱域名白名单、角色即数据、活动日志与管理后台",
+    "内置 AI 能力：流式聊天与可中断等待的持久代理，支持 Anthropic/OpenAI/Workers AI，附知识库（PDF/Word/Excel/HTML 语义与关键词搜索）及 MCP 服务器",
+    "共享一套 zod 契约供 API、UI、CLI 使用，测试对真实 Postgres 运行，pnpm gate 单命令判定变更是否就绪"
+   ],
+   "use_cases": [
+    "需要组织、角色、权限等平台层的内部工具开发",
+    "多租户 B2B 产品的快速起步与功能迭代",
+    "代理按用户权限读写业务记录并对外提供 MCP 接入的场景"
+   ]
+  },
+  "sha": "2ad070e162db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c569983cdd2": {
+  "identity": {
+   "one_liner": "单二进制 Go 编写的 PostgreSQL 14-18 数据库运维代理，结合确定性规则与 LLM 分析。",
+   "review": "pg_sage 是一个以单个 Go 二进制运行的 PostgreSQL 监控与优化工具，通过标准 wire protocol 连接数据库，从 catalog 视图与 pg_stat_statements 收集数据，将问题投影为 DBA Cases，并可用 LLM 做深入分析。适用于 Postgres DBA 与运维团队，支持 Lakebase、Cloud SQL、AlloyDB、Aurora、RDS、Neon、Supabase 及自托管实例。LLM 功能需配置端点后启动；未配置时仅运行确定性规则。内置信任分级执行器，HIGH 风险操作须人工审批，可回滚的变更保留回滚元数据。AGPL-3.0 许可。",
+   "highlights": [
+    "规则引擎包含 20+ 确定性检查（重复/未用/缺失索引、慢查询、vacuum、序列耗尽、复制延迟、安全审计、配置漂移等）",
+    "信任分级执行器（Observation→Advisory→Autonomous），动作带风险等级、护栏、回滚元数据与验证状态；HIGH 风险操作强制审批；支持影子模式记录未授权决策",
+    "提供迁移 lint（CI exit 0/1/2 与 GitHub annotations/SARIF 输出）、MCP 接入、REST API、Prometheus /metrics、Slack/PagerDuty/webhook 告警与多数据库 Fleet 模式"
+   ],
+   "use_cases": [
+    "持续监控自托管或托管 PostgreSQL（Cloud SQL、Aurora、RDS、Neon、Supabase 等）的性能、vacuum/bloat、锁与连接问题",
+    "在 CI 中对迁移 SQL 做合并前审查（lint-migration），并生成带验证步骤的索引与配置调优建议",
+    "从单个二进制管理多个数据库实例的舰队级监控、信任级别与健康评分"
+   ]
+  },
+  "sha": "5c569983cdd2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "45bf1df4dd3e": {
+  "identity": {
+   "one_liner": "本地优先的开源日程规划应用，覆盖任务、日历、习惯与目标",
+   "review": "Todorbit 是一款 MIT 协议的开源规划工具，支持 Windows 和 Android 平台，使用 Flutter 开发，数据通过 Drift/SQLite 存储在本地设备上。它提供了任务管理（包含子任务、依赖关系、模板等功能）、日历、习惯打卡、目标追踪、专注计时器以及桌面小组件等核心功能，日常使用无需注册账号即可完全离线运行。同步功能和云端备份作为可选实验特性存在。当前版本为 1.0.21，但 Windows 安装包未经签名，Windows 10 平台的测试相对有限。",
+   "highlights": [
+    "支持任务、固定日程、习惯、目标、专注计时（秒表/倒计时/番茄钟）与本地报告，任务计划日、截止日期与工时记录相互分离",
+    "数据以 SQLite 存储于本地设备，支持自动/手动本地备份、归档与回收站恢复，提供 Windows 便携版配置分离",
+    "Smart Import 2.0 可导入 .todorbit v1/v2 计划文件，支持增量导入与选择性回滚；可选 Standard Sync 或 Private Encrypted Sync（实验构建）"
+   ],
+   "use_cases": [
+    "需要在 Windows 和 Android 上离线管理任务、日历与习惯的个人用户",
+    "希望将学习计划或项目计划通过 .todorbit 文件导入并审查后执行的场景",
+    "需要本地 SQLite 存储与本地备份、不依赖账户使用的日常规划工作流"
+   ]
+  },
+  "sha": "45bf1df4dd3e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8af6ec632ce1": {
+  "identity": {
+   "one_liner": "Go REST API 脚手架，内置资源生成器与 PostgreSQL/sqlc/OpenAPI/OIDC 栈",
+   "review": "gophling 是一个 Go REST API 项目脚手架，通过 forge 命令生成项目和新资源模块（含迁移、SQL 查询、OpenAPI 操作、测试与路由），集成 PostgreSQL、sqlc、OIDC/JWT 认证、Prometheus 指标与 OpenTelemetry 追踪。面向开发者与编码 agent 使用，项目内含 AGENTS.md 供 agent 读取。需要 Go 1.26.11+、Git 和 Docker，本地 Compose 栈运行于开发模式，生产模式需配置认证签发者与验证密钥。",
+   "highlights": [
+    "forge add resource 命令一次生成资源模块、迁移、SQL 查询、OpenAPI 操作、测试和路由并重新生成绑定",
+    "dev check 一条命令执行生成、格式化、构建、lint 与单元测试，集成测试使用隔离的真实 PostgreSQL",
+    "内置可选模块：outbox 事件中继、Idempotency-Key 幂等重放、pprof/expvar 管理端口"
+   ],
+   "use_cases": [
+    "需要 Go + PostgreSQL + OpenAPI 技术栈的 REST API 新项目初始化",
+    "供编码 agent（Claude Code、Cursor 等）按模块逐步添加功能的项目结构",
+    "需要 OIDC/JWT 认证、健康探针与指标暴露的 API 服务起步模板"
+   ]
+  },
+  "sha": "8af6ec632ce1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28ea54e3c5c1": {
+  "identity": {
+   "one_liner": "Go 语言多租户 SaaS 后端模板，内置认证、组织、计费、Webhook 等基础设施",
+   "review": "Vergo 是基于 Go 1.26、Gin 与 PostgreSQL 的多租户 B2B SaaS 后端启动项目，通过 sqlc 生成类型安全查询。内置认证、组织与 RBAC、Stripe 计费、API Key、HMAC 签名的 Webhook、S3 兼容存储与 OpenTelemetry 可观测性。适用于从零搭建 SaaS 产品的开发者，配置通过环境变量完成，需自行补充邮件发送与套餐限额强制逻辑。",
+   "highlights": [
+    "提供组织级多租户隔离、按角色的 RBAC 中间件及 X-Org-ID 租户中间件",
+    "集成 Stripe Checkout 订阅计费、API Key（SHA-256 哈希存储）、HMAC 签名 Webhook（指数退避重试）与 S3 预签名上传下载",
+    "包含 OpenTelemetry 追踪与指标、Swagger 文档、Dev Container、Makefile 及 GitHub Actions CI/CD 流水线"
+   ],
+   "use_cases": [
+    "作为多租户 B2B SaaS 的后端起点，在此基础上添加业务领域逻辑",
+    "需要 API Key 认证、Webhook 事件推送与订阅计费的 API 优先型产品",
+    "需要租户隔离、审计日志与对象存储的内部工具平台"
+   ]
+  },
+  "sha": "28ea54e3c5c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a6b5a13e0d6": {
+  "identity": {
+   "one_liner": "巴西配音演职员开放数据集，自Dublapédia维基解析，含Parquet与SQLite两种格式",
+   "review": "该数据集记录巴西配音演职员信息（配音演员—角色—作品—年份），从Fandom上的Dublapédia社区维基提取，含265,133条演职员与3,867名配音演员。数据按月发布为带日期的不可变版本，以Parquet和SQLite两表格式提供，可直接从Hugging Face加载。README列明已知限制：仅覆盖有维基页面的配音者、重配音未单独建模、studio字段覆盖率仅8.13%。适用于数据分析与影视配音研究。",
+   "highlights": [
+    "提供 creditos 和 dubladores 两张表，含 Parquet (zstd) 与 SQLite 两种格式，字段结构由 schema/datapackage.yaml 定义",
+    "每条演职员记录保留原始维基文本（linha_original）与页面修订号，供审计解析结果",
+    "提供 datasets/pandas/sqlite3 加载示例，可通过 Hugging Face 直接读取，含 CITATION.cff 引用文件"
+   ],
+   "use_cases": [
+    "按配音演员、原声演员、作品或年份查询配音演职员记录",
+    "对配音演员的活跃地区（polo）与现状（situacao）做统计分析",
+    "基于 linha_original 字段审计或复核维基解析结果"
+   ]
+  },
+  "sha": "4a6b5a13e0d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

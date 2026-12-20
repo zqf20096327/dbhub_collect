@@ -3686,5 +3686,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5757c3a3b71d": {
+  "identity": {
+   "one_liner": "从 PostgreSQL 原生 SQL 查询校验并自动生成 TypeScript 类型的 ESLint 插件",
+   "review": "SafeQL 是一个 ESLint 插件，根据 SQL 查询语句本身推断查询结果的 TypeScript 类型并进行校验。它通过 @ts-safeql/eslint-plugin 安装，前提是已按 typescript-eslint 文档配置 ESLint 以启用 TypeScript 支持。支持 Prisma、Sequelize、pg、Postgres.js 等 PostgreSQL 客户端，并为 monorepo 与多数据库场景设计。",
+   "highlights": [
+    "基于查询语句自动推断查询结果的 TypeScript 类型并进行校验",
+    "兼容 Prisma、Sequelize、pg、Postgres.js 等 PostgreSQL 客户端",
+    "支持 monorepo 与微服务下的多数据库使用"
+   ],
+   "use_cases": [
+    "在 TypeScript 项目中为原生 SQL 查询生成结果类型",
+    "在已使用 ESLint 的 PostgreSQL 项目中集成查询校验",
+    "monorepo 或微服务架构中连接多个数据库的项目"
+   ]
+  },
+  "sha": "5757c3a3b71d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2920c959edb8": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，用 SQL 存储并检索生物序列",
+   "review": "BioseqDB 是一个 PostgreSQL 扩展，用于在数据库内存储、索引和检索生物序列，并通过 mmsearch 函数实现序列比对，附带 minimap2 相关搜索。它提供 bioseq 列式存储表和专用扫描节点，可把序列匹配与患者等关系元数据放在同一 SQL 查询中。当前为 0.1.0-alpha.1 实验版本：序列类型限制为 dna4 等紧凑编码（不含 N），默认 grouped-MPF 索引不支持插入时自动更新，且内存不足时错误提示不够明确。适合需要在 SQL 中结合基因组数据与关系数据的团队试用。",
+   "highlights": [
+    "提供 bioseq.seq 序列类型与 USING bioseq 列式存储表格式，支持 BioseqScan 自定义扫描节点和分块缓存",
+    "提供 mmsearch SQL 函数进行序列比对搜索，返回 CIGAR 字符串与得分，支持序列切片（seq[:16]）和长度查询",
+    "以 Docker 镜像（Ubuntu/Debian/Arch，PG17–PG20，x86-64/ARM64）及 SourceForge 二进制包发布，采用 Apache 2.0 许可证"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 中存储 DNA/RNA 测序序列，并与患者元数据等关系表做联合查询",
+    "用 SQL 直接执行序列比对搜索并获取 CIGAR 与比对得分",
+    "利用列式存储和 chunk-skipping（min/max 剪枝）查询带元数据过滤的样本表"
+   ]
+  },
+  "sha": "2920c959edb8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e999379afb60": {
+  "identity": {
+   "one_liner": "专注 OTP 与 2FA 漏洞训练的故意不安全实验平台",
+   "review": "一个刻意包含漏洞的训练平台，用于练习一次性密码与双因素认证攻击技术，提供 14 个实验、每个四档难度及逐玩家 flag 与计分板。采用 Go + SQLite 编译为单一二进制，默认绑定 127.0.0.1。仅实验本身存在漏洞，平台自身认证使用 bcrypt 与邀请码注册；需在隔离环境中运行。",
+   "highlights": [
+    "包含 14 个实验，涵盖响应篡改、暴力破解、速率限制绕过、TOTP 秘钥泄露、竞态条件等主题，每题提供 low/medium/high/impossible 四档难度",
+    "提供逐玩家 flag（HMAC 生成）、分级提示、虚拟收件箱/手机与多人计分板，玩家间实验状态相互隔离",
+    "以 Go + SQLite 单二进制运行，支持源码方式与 Docker 部署，原 PHP 版本保留于 legacy/ 目录"
+   ],
+   "use_cases": [
+    "安全团队或课程中开展 OTP/2FA 攻击技术教学与实操练习",
+    "CTF 或内部演练活动中借助邀请码注册、逐玩家 flag 与计分板组织多人竞赛",
+    "研究者在本地隔离环境中复现速率限制、竞态条件、CSRF 等认证类漏洞机制"
+   ]
+  },
+  "sha": "e999379afb60",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "627abad283d6": {
+  "identity": {
+   "one_liner": "连接 ClickHouse 与 Power BI 的数据连接器，通过 ODBC 驱动检索数据。",
+   "review": "该仓库提供 ClickHouse Connector for Power BI，是一个经 Microsoft 认证的数据连接器，用于将 ClickHouse 中的数据读取到 Power BI 进行分析和可视化。它支持 ClickHouse Cloud 和自托管部署，依赖 ClickHouse ODBC 驱动，提供 Import 和 Direct Query 两种数据检索模式。新版 Power BI 发行版默认包含该连接器，旧版本需手动放置连接器文件并启用未签名扩展加载；云上使用需通过本地数据网关配置。",
+   "highlights": [
+    "支持 Direct Query 模式和 Import 模式两种数据检索方式",
+    "经 Microsoft Connectors 团队认证，随最新 Power BI 发行版默认提供",
+    "支持 ClickHouse Cloud 与自托管 ClickHouse，并可自定义 ODBC 驱动设置"
+   ],
+   "use_cases": [
+    "在 Power BI Desktop 中连接 ClickHouse 进行数据分析和可视化",
+    "通过 Direct Query 模式实时处理大规模数据集",
+    "在 Power BI Service 云端经本地数据网关接入 ClickHouse 数据"
+   ]
+  },
+  "sha": "627abad283d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5381f7d3539e": {
+  "identity": {
+   "one_liner": "Facebook 嵌入式 KV 存储引擎 RocksDB 的 Rust FFI 封装库",
+   "review": "rust-rocksdb 通过 FFI 封装 RocksDB 这一基于 LSM-tree 的嵌入式键值存储引擎，提供安全的 Rust API。支持事务、列族、备份、迭代器及多种压缩算法，默认构建依赖 Clang/LLVM，要求 Rust 1.91.0+。适合需要在 Rust 程序内嵌持久化 KV 存储的开发者。",
+   "highlights": [
+    "提供事务、列族、备份、迭代器等 RocksDB 主要功能的 Rust API",
+    "默认启用 Snappy、LZ4、Zstd、Zlib、Bzip2 压缩，可按 feature 选择",
+    "提供 jemalloc、多线程列族、异步 MultiGet（实验性，仅 Linux）等可选 feature"
+   ],
+   "use_cases": [
+    "在 Rust 应用中嵌入持久化键值存储",
+    "需要事务或多列族组织的本地存储场景",
+    "构建或分发依赖 RocksDB 的 Rust 库和工具"
+   ]
+  },
+  "sha": "5381f7d3539e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d618148b7160": {
+  "identity": {
+   "one_liner": "基于 Deno 与 Web 标准的开源 SaaS 起步模板，内置认证、租户与计费",
+   "review": "Seed 是一个 MIT 许可的 SaaS 模板仓库，面向启动多用户 Web 产品的开发者。注册、会话与首个群组在同一数据库事务中创建，群组作为唯一租户边界统一个人数据与共享工作区。基于 Hono、Fetch API、Web Crypto 等标准实现，服务器可运行于 Deno、Node 或 Bun，部署依赖 Docker Compose（Postgres、Traefik、Valkey 等）。README 注明其适合自管服务器场景，不面向 serverless 部署。",
+   "highlights": [
+    "支持邮箱密码加确认码、passkeys、Google/GitHub 登录、邮箱登录码、游客账户及验证器应用的二次验证",
+    "按成员计费对接 Stripe，包含免费计划、14 天试用与付款失败宽限期",
+    "离线优先 SPA 使用 IndexedDB 缓存并以幂等键排队写入，冲突以显式方式呈现"
+   ],
+   "use_cases": [
+    "在开发首个功能前需要认证、租户与运维配置齐备的多用户 Web 产品",
+    "需要按成员 Stripe 计费与多语言界面的 SaaS 项目",
+    "在自有 Linux 服务器上以 Docker Compose 单节点部署的产品"
+   ]
+  },
+  "sha": "d618148b7160",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41a232bb8bc2": {
+  "identity": {
+   "one_liner": "KVKK 合规工具：以处理活动清单为核心生成合规文本与流程管理",
+   "review": "Künye 是面向土耳其《个人数据保护法》（KVKK，第6698号）的合规管理工具，用 PHP 8.3 与 MariaDB 编写，不依赖框架、Composer 或 CDN。它将处理活动清单、告知与明示同意文本、数据主体申请、数据泄露、安全措施及保存销毁流程集中管理，文本由清单生成并通过 SHA-256 封存版本。规则通过数据库触发器强制执行，即使绕过应用层也无法进行违规操作。仅支持在 Ubuntu Server 24.04 上通过单一脚本安装。",
+   "highlights": [
+    "处理清单、告知/明示同意文本、数据主体申请（30 天期限追踪）、数据泄露（72 小时倒计时）、安全措施、保存销毁六大模块集中于一个应用",
+    "合规规则由数据库触发器强制执行，应用层被绕过时仍禁止如修改已批准文本、变更审计日志等操作",
+    "无框架、无 Composer 依赖、无 CDN，仅使用 Ubuntu 官方仓库中的 Nginx、PHP-FPM 8.3 与 MariaDB，提供单脚本安装"
+   ],
+   "use_cases": [
+    "需要按 KVKK 建立并维护数据处理清单（VERBIS 格式 CSV 输出）的组织",
+    "需要追踪数据主体申请 30 天响应期及数据泄露 72 小时通报期限的合规团队",
+    "需要从清单自动生成告知/明示同意文本并公开挂载（/p/KOD 地址、在线申请表单）的机构"
+   ]
+  },
+  "sha": "41a232bb8bc2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cc41ef27569": {
+  "identity": {
+   "one_liner": "面向 CloudNativePG 备份的定时恢复校验 Kubernetes 控制器",
+   "review": "这是一个 Kubernetes 控制器，按计划将 plugin-barman-cloud 生成的 CloudNativePG 备份恢复到临时单实例集群，运行 amcheck、SQL 断言与数据新鲜度检查，并测量恢复时间（RTO）和数据年龄（RPO）。结果写入 status、Events 和 Prometheus 指标，未达标时触发告警。要求 CloudNativePG 1.26+，通过 Helm 或清单安装，为 Apache 2.0 许可的社区项目。",
+   "highlights": [
+    "支持恢复到最新点、指定 backupID 或目标时间（PITR），每次运行记录 backupID、timeline 与 recoveryEndLSN",
+    "内置 amcheck 全库检查、自定义 SQL 断言和 freshness 数据新鲜度测量，暴露 Prometheus 指标及含 runbook 的告警规则",
+    "安全机制包括临时集群禁用 WAL 归档与备份、拒绝共享可写 ObjectStore、运行超时与 maxConcurrentRuns 并发限制"
+   ],
+   "use_cases": [
+    "定期验证 CloudNativePG 备份可恢复性，捕获 WAL 缺段、时间线切换失败等备份成功但恢复异常的情况",
+    "用 objectives.recoveryTime 和 objectives.dataAge 设定 RTO/RPO 目标并监控达标情况",
+    "通过 kubectl annotate 手动触发即时恢复测试，或在故障演练/配置变更后核验备份可用"
+   ]
+  },
+  "sha": "1cc41ef27569",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43bdfe8259fe": {
+  "identity": {
+   "one_liner": "面向自由职业者的离线优先记账应用，支持OCR票据识别与项目发票生成。",
+   "review": "SlipLedger 是基于 React Native（Expo SDK 54）与 SQLite 的移动记账应用，覆盖个人与业务双工作区、项目费用、发票/账单和报表。核心机制包括本地优先存储、整数最小货币单位计算、自定义原生 OCR 模块识别票据后经用户校对保存。OCR 需 prebuild 原生构建，不支持 Expo Go；云备份为可选项，上限 24 MB。仓库定位为开发与发布验证，尚未完成生产发布流程。",
+   "highlights": [
+    "离线优先：主工作区存储于本地 SQLite，无账户和网络也可使用",
+    "自定义原生 OCR 模块可从相机照片、JPEG/PNG 图片及 PDF 提取文本，识别结果仅作建议，保存前经用户校对",
+    "支持多行（至多100行）发票与供应商账单、部分付款记录、PDF 生成与共享，以及可选的 Supabase 加密备份"
+   ],
+   "use_cases": [
+    "自由职业者将项目费用关联到发票并跟踪客户欠款",
+    "外出无网络时记录个人与业务开支",
+    "需要导入照片/PDF 票据并由人工确认字段后入账的场景"
+   ]
+  },
+  "sha": "43bdfe8259fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19d211a71e49": {
+  "identity": {
+   "one_liner": "基于 React 与 SQLite 的无限画布节点编辑器，用于组织 AI 图片与视频生成流水线",
+   "review": "muse-canva 是一个无限画布节点式创作工具：用户在画布上放置图片、视频与 AI 生成节点，通过拖拽连线把参考图接入生成节点，写提示词后生成成品并自动存入仓库。技术栈为 React + TypeScript + Tailwind CSS v4，后端用 Server Actions 与 SQLite/Drizzle 存储画布文档与生成任务，生成经 Muse 工具链桥接。本地运行需安装 Bun，执行 bun install 与 bun run dev。仓库不含用户画布数据与素材图片，采用 MIT 许可。",
+   "highlights": [
+    "提供无限画布，支持平移、缩放、小地图、框选、多选与节点自由拖放",
+    "生成节点支持提示词生图生视频，参考图可连线接入，实现图生图与多图参考",
+    "包含素材库分组保存与仓库功能，生成的成品可按时间查看并放回画布复用"
+   ],
+   "use_cases": [
+    "需要以连线方式组织参考图与生成节点的 AI 图片/视频创作流程",
+    "在多张独立保存的画布间切换管理创作项目",
+    "本地部署自用的画布式生成工作台（依赖 Bun 环境与 Muse 工具链）"
+   ]
+  },
+  "sha": "19d211a71e49",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

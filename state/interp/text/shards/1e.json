@@ -3744,5 +3744,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "054344857c8a": {
+  "identity": {
+   "one_liner": "DuckDB 的 Rust 绑定库，提供类型安全查询接口",
+   "review": "duckdb-rs 是 DuckDB 的 Rust 封装，API 参考 rusqlite 风格，供 Rust 开发者查询 DuckDB。支持原生读写 Arrow、Parquet、JSON、CSV 格式，可通过 vtab/vscalar 等特性注册自定义表函数与标量函数，实验性支持编写可加载扩展。默认通过 pkg-config 查找系统库，启用 bundled 特性则从源码编译 DuckDB。",
+   "highlights": [
+    "提供受 rusqlite 启发、类型安全的查询 API，支持读取写入 Arrow、Parquet、JSON、CSV",
+    "通过 vtab/vscalar/vtab-arrow 等特性创建自定义表函数、标量函数及 Rust 编写的 DuckDB 扩展",
+    "提供 duckdb-neo 测试版 crate，基于 DuckDB v2 C API 支持替换扫描、复制与聚合"
+   ],
+   "use_cases": [
+    "在 Rust 应用中通过 SQL 查询本地 Parquet、JSON、CSV 或 Arrow 数据",
+    "开发 DuckDB 的自定义标量/表函数扩展",
+    "将 Polars DataFrame、rust_decimal 等生态类型与 DuckDB 互操作"
+   ]
+  },
+  "sha": "054344857c8a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41972a640fc7": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的 AI 长期记忆库，写入经人工审核并记录审计日志",
+   "review": "memory-eternal 是一个面向 AI Agent 的长期记忆工具，用本地 SQLite 存储知识卡，写入先进入待审队列、人工批准后才入主库，状态变更追加到由 SQLite 层强制记录的审计日志。它以 MCP stdio server 形式提供 5 个工具，可接入 Claude Code、Codex、Cursor 等宿主，并内置召回记账功能；检索支持内置语义或接 Ollama bge-m3。云端服务端为独立私有项目，不在本仓库。",
+   "highlights": [
+    "提供先审后入机制：新卡进入待审队列，人工批准后才进主库，Agent 不能批准自己提交的卡",
+    "以 MCP 标准 stdio server 提供 memory_recall、memory_capture、memory_stats、memory_audit_list、memory_revise 五个工具，README 列出对 Claude Code、Codex、Cursor、Qwen Code 等 15 个宿主的配置方式",
+    "内置语义召回默认可用，亦可接本地 Ollama（bge-m3）或 OpenAI 兼容在线 API；自带 bench 脚本可在用户自己的库上复跑检索测试"
+   ],
+   "use_cases": [
+    "为多个 AI 编码助手/Agent 共享同一份本地记忆库并统一人工审核入口",
+    "需要追踪记忆写入与变更来源、由 SQLite 层强制审计日志的场景",
+    "离线或本地优先环境下运行 Agent 长期记忆，配合 Web 面板或终端 TUI 审核队列"
+   ]
+  },
+  "sha": "41972a640fc7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4444f25a125e": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 Yjs CRDT 移植，与 yjs 13 字节级兼容",
+   "review": "Ygo 用纯 Go（无 CGO、无 Node）实现 Yjs 的共享类型、更新字节格式与同步协议，供 Go 后端、机器人及 iOS/Android 应用参与 Yjs 文档协作。包含 yserve 单二进制服务器（SQLite 存储）、离线优先 Go 客户端和移动 SDK。限制：V1 浮点与孤立代理字符两处不兼容，默认消息上限 4 MiB，未做外部安全审计。",
+   "highlights": [
+    "V1/V2 更新格式与 yjs@13.6.33 逐字节一致，由 1036 个跨语言 fixture 在 CI 双向校验（README 列出两处例外）",
+    "提供 Map、Array、Text（含格式与 Quill deltas）、XML、awareness、undo、快照、子文档等共享类型；不含遗留 XmlHook",
+    "yserve 为单二进制服务器，支持 y-websocket 与 Hocuspocus 客户端、SQLite 存储、文档版本，并可作为 http.Handler 嵌入 Go 程序"
+   ],
+   "use_cases": [
+    "为 y-websocket / Hocuspocus 客户端运行不含 Node 运行时的同步服务器",
+    "Go 编写的后端、机器人或代理以客户端身份加入文档协作，或离线读写已有更新",
+    "通过 iOS/Android SDK 在移动端编辑共享文档，含 undo、光标与后台同步"
+   ]
+  },
+  "sha": "4444f25a125e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e04398fd43b": {
+  "identity": {
+   "one_liner": "以 SKILL.md 格式为 Apache Doris 提供 Agent 技能集",
+   "review": "该仓库以开放 SKILL.md 格式提供面向 Apache Doris 的 Agent 技能，分为两类：集群侧技能覆盖表设计、架构规划、故障诊断与查询 Profile 解读；贡献者侧技能覆盖开发取证、PR 描述与本地 PR 审查。技能可整体或按需安装，Agent 依据描述自动加载。集群生命周期、计费等托管服务操作不在范围内；GitHub 写操作需用户确认。适合 Doris 集群使用者与源码贡献者。",
+   "highlights": [
+    "包含 7 个自包含技能：集群侧涵盖表设计规则、架构决策、生产诊断套件与 Profile 解读，贡献者侧覆盖开发、PR 描述与审查流程",
+    "通过 npx skills add 或手动复制安装，兼容 Claude Code、Cursor、Codex、Cline、Amp 等支持 SKILL.md 格式的 Agent 工具",
+    "可选配 doriscli CLI 获取结构化 JSON；未安装时回退到 MySQL 协议 SQL 加 FE HTTP API，并用 verify/ 三层回归测试验证技能内的事实性声明"
+   ],
+   "use_cases": [
+    "编写或审查 CREATE TABLE、选择数据模型与分区/分桶策略、规划集群配置",
+    "诊断生产故障：慢查询、导入失败、compaction 错误、节点 OOM、MV 未改写等",
+    "在 apache/doris 源码上开发功能或修复 bug、撰写 PR 描述、进行本地 PR 审查"
+   ]
+  },
+  "sha": "1e04398fd43b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f78e8111167a": {
+  "identity": {
+   "one_liner": "以 Markdown 文件整理学习笔记的个人 TIL 仓库",
+   "review": "该仓库是一个个人学习笔记库，作者以 Markdown 文件形式记录所学知识，包含约 1290 个文件、240 个目录。内容涵盖 AI（LLM、向量搜索、嵌入）、DevOps（AWS、容器、IaC）等主题。仓库目的为将模糊概念具体化并加以应用，面向作者本人学习记录使用。",
+   "highlights": [
+    "以 Markdown 文件整理所学知识，含 1290 个文件、240 个目录",
+    "内容按 AI、DevOps 等主题分目录组织",
+    "主题标签涉及 backend、database、devops、network、operating-system"
+   ],
+   "use_cases": [
+    "查阅 LLM、向量搜索、嵌入等 AI 主题的中文/韩文学习笔记",
+    "查阅 AWS、Docker、Terraform 等 DevOps 相关主题笔记",
+    "作为个人 TIL（Today I Learned）笔记组织的结构参考"
+   ]
+  },
+  "sha": "f78e8111167a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "006599eeb1a1": {
+  "identity": {
+   "one_liner": "单容器自托管家庭实验室日志系统，采集 Docker 与 syslog 并提供搜索与告警",
+   "review": "LogShed 是一个面向家庭网络与个人服务器的自托管日志工具，以单个 Docker 容器运行（内存约 300 MB），基于 SQLite FTS5 存储。它内置 syslog 服务器（UDP/TCP 端口 1514，支持 IPv4/IPv6），尾随本地与远程 Docker 容器日志，并通过 HTTP 接口接收脚本或 Vector/Fluent Bit 的日志。注意：项目明确说明面向家庭场景，不适合多租户或高流量企业基础设施。",
+   "highlights": [
+    "内置 syslog 服务器（UDP/TCP 端口 1514，IPv4 与 IPv6），支持 OPNsense、pfSense、Synology、TrueNAS、Proxmox 等设备转发；同时尾随本地及远程 Docker 主机日志，并接受 HTTP POST /api/v1/ingest 摄入",
+    "基于 SQLite FTS5 的搜索，可按主机、应用、严重级别与相对时间过滤，支持实时流式查看与上下文日志检查；提供摄入前内存级 drop 规则以丢弃重复噪音",
+    "支持基于错误阈值、模式匹配和速率突增的告警与静默源检测，通过 Apprise 向 Discord、Telegram、Slack 等服务发送通知，并含每日摘要与维护窗口静默功能"
+   ],
+   "use_cases": [
+    "集中收集家庭实验室中路由器/防火墙、NAS、虚拟化平台与 Docker 容器的日志并统一搜索",
+    "对错误日志设置阈值或突增告警，并通过 Apprise 推送到 Telegram、Discord 等通知渠道",
+    "在备份或升级期间通过维护窗口或 Home Assistant 集成自动静默告警通知"
+   ]
+  },
+  "sha": "006599eeb1a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b84758751fc3": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的本地记忆系统，单 Rust 二进制+SQLite 自动召回",
+   "review": "Omoikane 为 AI 编程代理提供本地持久化记忆：把会话中的经验存为带类型的短记忆写入 SQLite 文件，通过 hook 在约 35ms 内自动注入相关内容，无关联时不注入。支持 101 种语言检索、密钥脱敏、回收站与每日备份，可经加密 git 仓库在多人多机间同步，提供 MCP 工具、Web 图谱视图和 `omoi skill` 技能导出。单二进制运行，无 Python/Node/Docker 依赖，MIT 协议。",
+   "highlights": [
+    "自动召回机制：hook 在约 35ms 内注入相关记忆，93% 的真实提示不注入；文件打开时附带对应 gotcha",
+    "提供 10 个 MCP 工具，支持 15 种代理（`omoi setup <agent>`），内置 SQLite+FTS5，可离线运行",
+    "记忆管理包含去重、历史记录、过期标记、密钥脱敏、回收站、每日数据库副本及矛盾记忆仲裁"
+   ],
+   "use_cases": [
+    "让 Claude Code、Codex、Cursor 等编码代理跨会话保留踩坑记录、项目决策和个人偏好",
+    "团队通过加密 git 仓库共享同一份记忆，按空间隔离客户、按技术栈共享经验",
+    "无人在场的 CI、服务器和容器环境中通过环境变量配置代理记忆"
+   ]
+  },
+  "sha": "b84758751fc3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac7e6b16be45": {
+  "identity": {
+   "one_liner": "基于终端的 SQL Server 跨平台管理工具，单可执行文件分发",
+   "review": "goSSMS 是一个终端 UI 形式的 SQL Server 管理应用，以单个可执行文件发布，无需安装器、SQL 客户端工具或独立数据库驱动，支持 Linux、macOS 和 Windows。它面向需要在终端中管理 SQL Server 的用户，包含查询编辑器、对象浏览器、活动监视器等界面功能，并提供供脚本和 AI 代理调用的命令行模式。要求 UTF-8、256 色终端；支持 SQL Server 2016 SP1 及以上版本与 Azure SQL 托管实例。",
+   "highlights": [
+    "提供带上下文感知 IntelliSense（含标量 UDF）的查询编辑器、结果网格、Object Explorer 与 Activity Monitor",
+    "以单可执行文件分发，不要求安装器、SQL 客户端工具或单独数据库驱动",
+    "命令行模式通过命名 profiles 连接，支持语句权限上限（Read/Write/DDL/Admin）并以 -o json 输出 JSON 封装"
+   ],
+   "use_cases": [
+    "在 Linux、macOS 或 Windows 终端中浏览和管理 SQL Server 数据库对象与执行查询",
+    "通过命令行命令（含 JSON 输出）编写脚本或供 AI 代理执行受权限上限约束的数据库操作",
+    "连接 Azure SQL 托管实例或 Microsoft Fabric 数据仓库进行查看与查询"
+   ]
+  },
+  "sha": "ac7e6b16be45",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc15d960e083": {
+  "identity": {
+   "one_liner": "跨平台桌面 OSINT 工具启动器，集成本地调查库、实体图与报告生成",
+   "review": "Noctule 是基于 Python 3.12 Tkinter 的桌面 OSINT 启动器，运行于 Windows、Linux 和 macOS。用户选择工具并输入目标（邮箱、用户名、电话、域名等），程序构建并执行命令，结果存入本地 SQLite 调查库。包含时间线、去重结果、实体关系图及 PDF/HTML/JSON/CSV 报告。提供基于 Ollama 的本地 AI 助手（默认关闭）及外部 API 选项。作者仅在 Windows 上本地测试，Linux/macOS 依赖 CI。",
+   "highlights": [
+    "集成多类 OSINT 工具（Sherlock、Maigret、PhoneInfoga、Nmap 等），按邮箱/用户名/域名等类别组织，输入自动检测目标类型并推荐工具",
+    "调查数据存储于本地 SQLite 数据库，实体图区分已验证事实、可能匹配与假设，支持导出 JSON/GraphML/DOT",
+    "支持被动信息扩充（DNS、RDAP、crt.sh、Wayback 等），AI 助手默认关闭，可选用 Ollama 本地模型或外部 API"
+   ],
+   "use_cases": [
+    "对邮箱、用户名、电话号码、域名等目标进行多工具批量查询并将结果归档到调查库",
+    "将调查中的实体与关系整理为图谱，并生成 PDF/HTML 报告",
+    "读取本地文件元数据（照片、PDF、Office 文档）并识别 API 密钥、IBAN、JWT 等字符串模式"
+   ]
+  },
+  "sha": "cc15d960e083",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "14a82a9bf6cc": {
+  "identity": {
+   "one_liner": "基于 Kotlin、Ktor 与 TiDB Cloud 的 Android 点餐与餐厅管理系统",
+   "review": "DADAS CHAT POS 是一个包含 Android 前端、Ktor 后端与 MySQL/TiDB 数据库的餐饮点餐系统，为顾客提供注册登录、菜单浏览、购物车、下单与订单跟踪功能，为管理员提供菜单、分类、订单管理与数据看板。仓库含 SQL 脚本、模块化文档及部署说明，后端可部署至 Render，支付为演示性质。",
+   "highlights": [
+    "提供顾客端与管理员端两套界面，覆盖下单、订单状态跟踪、菜单与分类管理",
+    "采用 Kotlin + Ktor 实现 REST API 后端，使用 JWT 认证，数据库兼容 MySQL/TiDB",
+    "包含 SQL 建库脚本、种子数据、12 个模块的 Android 应用文档及演示文稿"
+   ],
+   "use_cases": [
+    "学习 Android + Ktor 全栈项目结构的开发参考",
+    "需要数字化点餐流程与订单集中管理的小型餐厅场景",
+    "作为 BCA 课程项目演示移动端与后端集成"
+   ]
+  },
+  "sha": "14a82a9bf6cc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

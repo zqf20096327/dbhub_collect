@@ -3758,5 +3758,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8499c8041464": {
+  "identity": {
+   "one_liner": "用邻接表加递归 CTE 查询 Django 模型树结构的库",
+   "review": "django-tree-queries 让 Django 模型以邻接表存储树形结构，并借助数据库递归公共表表达式（CTE）在查询时计算 tree_depth、tree_path、tree_ordering 字段，提供祖先/后代过滤和兄弟排序方法。要求 Django 4.2+、Python 3.10+，主键仅支持整数与 UUID，父外键须命名为 parent，MySQL/MariaDB 下树深最多 50 层。",
+   "highlights": [
+    "通过 with_tree_fields() 为查询结果附加 tree_depth、tree_path、tree_ordering 三个注解字段，可用于 filter、order_by 和 values",
+    "提供 ancestors()、descendants()、order_siblings_by()、tree_filter() 等 queryset 方法；TreeNode 抽象模型内置 parent 外键和防环校验",
+    "支持 PostgreSQL、SQLite（≥3.8.3）、MariaDB（≥10.2.2）、MySQL（≥8.0，需关闭 ONLY_FULL_GROUP_BY），并在简单查询场景自动使用优化的 CTE"
+   ],
+   "use_cases": [
+    "Django 项目中需要按深度优先顺序展示层级数据（如分类目录、组织架构）的场景",
+    "需要查询某节点的全部祖先或后代，并按深度、路径过滤的树形数据管理",
+    "需要兄弟节点自定义排序的层级模型（可用 OrderableTreeNode 自动分配 position）"
+   ]
+  },
+  "sha": "8499c8041464",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "290967ac5dd6": {
+  "identity": {
+   "one_liner": "完全用 PostgreSQL 表、函数和视图实现的可复用复式记账账本",
+   "review": "pgledger 是一个基于 PostgreSQL 的复式记账账本实现，全部逻辑以 SQL 表、函数和视图呈现，无应用层代码，应用通过调用 SQL 函数写账、通过视图查询余额与流水。因与业务数据同库，可与应用事务共享原子性提交。安装只需执行若干 SQL 文件；账户单币种，金额须为正有限数，转账支持幂等键与可选 event_at 事件时间戳。",
+   "highlights": [
+    "整个实现为 PostgreSQL 表、函数和视图，应用只需调用 SQL 函数并查询视图，可与应用其他写入在同一事务中原子提交",
+    "转账支持 idempotency_key 幂等重试，批量转账按数组顺序逐条校验余额约束，拒绝时整批不留记录",
+    "提供可选 event_at 字段记录真实事件时间，并支持通过 CTE 与其他视图组合查询"
+   ],
+   "use_cases": [
+    "需要在数据库层面记录账户余额与资金流水的应用",
+    "依据 webhook 等外部事件记账、需区分事件发生时间与记录时间的场景",
+    "多币种场景下通过多账户（含流动性账户）实现货币兑换记账"
+   ]
+  },
+  "sha": "290967ac5dd6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "900f0a1d0e5d": {
+  "identity": {
+   "one_liner": "单个 Rust 二进制的自托管应用环境，AI 按描述生成草稿、由人确认发布",
+   "review": "CMS Harness 是一个用 Rust 编写的自托管程序，将后端、数据库（SQLite 文件）和管理后台合在约 13 MB 的单个二进制中，可承载多个互不共享数据的系统。用户通过对话让 AI 生成页面、后端与数据草稿，经确认后发布；内置 MCP server 以连接 AI 代理。适用于为客户交付系统的开发者及需要在自有服务器上运行的小型组织，需 Rust 1.98+ 或 Docker 部署，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "单二进制（约 13 MB）同时提供后端、SQLite 数据存储和管理后台，无需 Node、Redis 或构建步骤",
+    "内置 MCP server，支持在设置中配置聊天模型或使用 ChatGPT 账号运行对话",
+    "预览页面支持所见即所得编辑，改动写回代码；变更可从列表中撤销，发布需人工确认"
+   ],
+   "use_cases": [
+    "开发者或工作室为客户构建并交付 Web 系统，交付后客户通过对话请求修改",
+    "学校、小公司等组织在自有服务器上运行，数据保留在本地",
+    "快速为现有前端生成配套的 API、数据表和管理页面草稿"
+   ]
+  },
+  "sha": "900f0a1d0e5d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "259695e90bb1": {
+  "identity": {
+   "one_liner": "基于 .NET 10 Clean Architecture API 与 SvelteKit 前端的 SaaS 启动模板",
+   "review": "NETrock 是一个供 fork 的 SaaS 启动模板：后端为 .NET 10 单体 API（PostgreSQL、Hangfire、OpenAPI），前端为 SvelteKit 参考客户端，可通过生成器按需下载。内置 Cookie 会话、TOTP 双因素、10 个 OAuth 提供商、角色管理、审计日志、邮件与 S3 存储。init 脚本负责重命名、迁移、测试与提交，失败时回滚。当前为单租户，多租户在规划中；数据库仅支持 PostgreSQL。",
+   "highlights": [
+    "提供认证、角色、后台管理、Hangfire 任务、邮件模板与 S3 存储等预构建模块，init 后与模板无依赖关系",
+    "通过 Aspire 一条命令启动 Docker 化本地栈（PostgreSQL、pgAdmin、RustFS、MailPit），支持交互式与非交互式 init 并含 dry-run 与回滚",
+    "内置 19 个 Claude Code skills 及规则、agents、hooks 与 Playwright MCP 服务器等 AI 辅助开发配套文件"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 上启动 API 优先的 .NET 单体产品，希望复用常见基础设施代码",
+    "需要自带完整前端参考客户端且保留 API 供移动端或其他后端调用的项目",
+    "使用 Claude Code 辅助开发、依赖 Docker 本地环境与 GitHub Actions CI 的团队"
+   ]
+  },
+  "sha": "259695e90bb1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7049d90fc53": {
+  "identity": {
+   "one_liner": "AI×数据库论文清单，按查询优化、基数估计等主题分类整理",
+   "review": "该项目维护一份 AI4DB（人工智能×数据库）方向的论文列表，按学习型查询优化、语义查询优化、学习型存储与索引、调优配置、LLM 基础设施、数据库系统安全等分类组织条目，每条标注会议与年份（如 SIGMOD、VLDB、ICDE），并提供 Paper Explorer 网页版浏览。适合数据库与机器学习交叉领域的研究者和工程师查阅论文。更新以顶会论文为主，部分条目暂无 PDF 链接。",
+   "highlights": [
+    "收录论文按主题分类：Learning-based Query Optimization 133 篇、Semantic Query Optimization 117 篇、Learned Storage and Index 41 篇等",
+    "条目标注会议与年份，含 VLDB 27、SIGMOD 27、ICDE 26 等",
+    "提供 Paper Explorer 网页版本供浏览"
+   ],
+   "use_cases": [
+    "AI4DB 方向研究者按主题查找相关论文",
+    "跟踪 SIGMOD、VLDB、ICDE 等会议中学习型数据库组件的新论文",
+    "为基数估计、查询优化等子方向整理阅读清单"
+   ]
+  },
+  "sha": "a7049d90fc53",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "671bcc280111": {
+  "identity": {
+   "one_liner": "基于 Django 的自托管求职仪表盘，聚合职位源、核验在招状态并跟踪申请。",
+   "review": "StillOpen 是一个可自托管的求职追踪系统，后台搜索 100+ 职位源（Greenhouse、Lever、Ashby 等），检查帖子是否仍在招、标记疑似重发/幽灵职位，生成经事实核验的定制简历并跟踪申请进度。支持 Claude Code 等 MCP 客户端读写个人数据。限制：AI 定制需自带 API 密钥，界面仅英文，不抓取 LinkedIn/Indeed/Glassdoor。",
+   "highlights": [
+    "内置 100+ 职位源，后台自动搜索，无需配置和 AI 密钥；未配置 AI 时提供免费关键词匹配与关键词简历定制",
+    "对定制简历与求职信做事实核验：AI 添加的、不属于用户材料的声明会被标记并锁定下载，需用户批准",
+    "提供 MCP 服务器（个人 token 认证），AI 助手可读取和整理搜索数据，但不能发送或删除"
+   ],
+   "use_cases": [
+    "在自有机器或服务器上自托管，集中管理多个公司招聘页和远程职位源的岗位申请进度",
+    "使用 Claude Code 或其他 MCP 客户端，从 AI 助手中读取和整理个人求职数据",
+    "部署为多人共享服务，每位用户仅能访问自己的数据"
+   ]
+  },
+  "sha": "671bcc280111",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b54870a8f200": {
+  "identity": {
+   "one_liner": "TypeScript 编写的 PostgreSQL 客户端，直连 wire 协议，运行于 Node.js 与 Bun",
+   "review": "PostgreJS 是面向 Node.js、Bun、Cloudflare Workers 和浏览器的 PostgreSQL 驱动，纯 TypeScript 实现协议 3.2，不依赖 libpq。功能涵盖连接池、预编译语句、服务端游标、LISTEN/NOTIFY、COPY 流、逻辑复制、两阶段提交与多主机故障转移，并提供 sql 标签、事务 API 与诊断事件通道。浏览器场景需经 WebSocket 中继（如配套 Rust 网关 postgrejs-gateway）访问数据库。通过 npm install postgrejs 安装，ESM 包附带类型定义，兼容 Node 22+。",
+   "highlights": [
+    "以 TypeScript 直接实现 PostgreSQL wire 协议（版本 3.2），无 libpq 或原生依赖，发布为 ESM 包并附带类型定义",
+    "包含连接池、自动预编译语句、服务端游标、LISTEN/NOTIFY、二进制 COPY、逻辑复制、大对象、两阶段提交、多主机故障转移与 SCRAM channel binding，并支持 TC39 Explicit Resource Management（using）与动态 sql 标签",
+    "查询、事务、连接池等事件发布于 Node diagnostics_channel，可经 postgrejs-otel 生成 OpenTelemetry span 与数据库指标；CI 在 Node 22/24/26 与 PostgreSQL 12/16/18 上运行同一测试套件"
+   ],
+   "use_cases": [
+    "在 Node.js 或 Bun 后端中以纯 JS 依赖方式访问 PostgreSQL",
+    "需在 Cloudflare Workers 或 Web 浏览器中经 WebSocket 中继连接 PostgreSQL",
+    "与 Kysely、Drizzle、TypeORM、Prisma、MikroORM、Knex 等通过适配器替换 pg 作为底层驱动"
+   ]
+  },
+  "sha": "b54870a8f200",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5829ca0fafa9": {
+  "identity": {
+   "one_liner": "面向 babashka 的 sqlite3 pod，基于 Go 实现数据库交互",
+   "review": "这是一个供 babashka（Clojure 脚本运行时）调用的 pod，通过 Go 的 go-sqlite3 与 transit 库实现与 sqlite3 数据库的交互，暴露 execute! 与 query 两个函数，支持参数化向量和字符串查询。README 建议改用内置的 babashka.sqlite，因其速度更快且需包含 babashka.ffi 的 babashka 构建。构建需 Go 1.15+ 并以 json1、fts5 标签编译。",
+   "highlights": [
+    "暴露 execute! 和 query 两个函数，接受数据库路径与查询向量/字符串",
+    "go-sqlite3 构建包含 json1 与 fts5 特性",
+    "可与 HoneySQL 配合，将 Clojure 数据结构转为 SQL"
+   ],
+   "use_cases": [
+    "在 babashka 脚本中读取与写入本地 sqlite3 数据库",
+    "配合 HoneySQL 以 Clojure 数据结构生成并执行 SQL",
+    "需要 sqlite 全文搜索（fts5）或 JSON1 特性的脚本场景"
+   ]
+  },
+  "sha": "5829ca0fafa9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87e5e8f6ff7d": {
+  "identity": {
+   "one_liner": "自托管的便携工作系统：SQLite 存储，MCP/REST/CLI 原生供 AI 代理访问",
+   "review": "weave 是一个自托管的工作数据库，用单个 SQLite 文件存储表、记录、双向关系、公式、工作流状态、自动化与 Markdown 文档，浏览器、REST API、CLI 与内置 MCP 服务器共享同一引擎。面向个人团队及需要让既有 AI 代理（Claude Code、Cursor 等）直接操作工作数据的用户。要求 Node ≥ 22.16，无运行时依赖、无构建步骤；文档暂不支持多人实时协同编辑。",
+   "highlights": [
+    "工作区为单个 SQLite 文件，由一个 Node 进程服务，运行时依赖为 0，克隆即可运行，支持 Docker 部署",
+    "内置 MCP 服务器（默认列出 17 个工具，可扩展至 66 个）及 REST API 和 CLI，兼容任意 stdio MCP 客户端",
+    "每条记录附带 Markdown 文档，提供 weave_undo 撤销工具和文档版本修订/恢复，本地安装无需账号且不发送遥测"
+   ],
+   "use_cases": [
+    "让现有 AI 代理通过 MCP 读取和更新任务表、关系与文档，人机共用同一份数据",
+    "在笔记本电脑或自有 VPS 上自托管团队工作管理（任务、看板、里程碑），数据文件随项目存放",
+    "通过 weave backup 将自托管工作区的加密夜间备份发送至 weave cloud 或迁移工作区"
+   ]
+  },
+  "sha": "87e5e8f6ff7d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7be638dd9d0": {
+  "identity": {
+   "one_liner": "在 SQL Server 内运行存储过程收集索引诊断并调用 Azure OpenAI 生成索引调优建议",
+   "review": "一个以 T-SQL 存储过程形式运行的 AI 索引调优工具，由 aisqltuner 提供，MIT 许可。它收集缺失索引、索引重叠与使用统计等诊断数据，发送到用户自配的 Azure OpenAI 端点，将建议存入表并可在验证后创建索引。要求 SQL Server 2025 或对应 Azure/Fabric 数据库。README 注明负载包含查询文本与部分列值，且未在 Azure SQL Database 和 Fabric SQL Database 上完成实机测试。",
+   "highlights": [
+    "通过单个存储过程 sp_AIIndexTuner 收集索引诊断，支持仅收集、仅建议、创建已验证索引等模式，可按优先级与置信度过滤建议",
+    "建议结果按优先级排序存储，包含理由、可审查脚本与大小估算；支持通过 SQL Server Agent 任务定时运行",
+    "诊断内容包含缺失索引及其与现有索引的重叠、重复与左前缀重叠索引、操作热点与页密度"
+   ],
+   "use_cases": [
+    "需要检查数据库中冗余或缺失索引的 DBA 运维工作",
+    "希望将索引调优结果存表并配合 SQL Server Agent 定期执行的场景",
+    "已部署 Azure OpenAI 且使用 SQL Server 2025 平台的数据库调优流程"
+   ]
+  },
+  "sha": "a7be638dd9d0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a0cf6f6c32c": {
+  "identity": {
+   "one_liner": "基于 SQLite FTS5 的本地 AI 编码代理项目记忆与代码索引 MCP 服务",
+   "review": "Amom 为 MCP 兼容的 AI 编码代理提供本地项目记忆与代码索引，以单个 SQLite 数据库存储决策、经验、代码片段和项目结构，并跨代理共享。它包含 Python 库、CLI 和 stdio MCP 服务器，不调用模型、不发送遥测。安装需 Python 3.11+，通过 uv/pipx 安装后运行 `amom install` 自动配置支持的客户端。检索默认输出紧凑纯文本并按 token 预算裁剪上下文包。",
+   "highlights": [
+    "提供 memory_begin_task/finish_task 等约 16 个 MCP 工具，覆盖任务开始上下文、检索、记忆保存与更新删除",
+    "使用 SQLite FTS5 与 BM25 排名对代码块、符号、依赖边和记忆做混合检索，支持 SHA-256 增量索引",
+    "本地运行：明文 SQLite 存储、索引遵循 .gitignore 并跳过密钥与二进制文件，无遥测与云依赖"
+   ],
+   "use_cases": [
+    "多代理协作开发中让不同编码代理共享同一份项目决策与经验记忆",
+    "长任务的上下文恢复：会话结束后保存摘要与未完成事项，下次会话续接",
+    "希望控制 token 消耗的代理工作流，通过紧凑检索与预算化上下文包减少重复读文件"
+   ]
+  },
+  "sha": "4a0cf6f6c32c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "35beaa376b4c": {
+  "identity": {
+   "one_liner": "基于 Tauri 的 Windows/macOS 本地优先个人工作台，集成日程、账本、音乐与 AI Agent。",
+   "review": "时弦 Hourchord 是一款本地优先桌面应用，将日程、待办、记账、Markdown 任务计划、本地音乐和 Agent 助手整合在同一工作台，业务数据保存在本机，支持通过本地或在线模型以自然语言查询账本、安排日程和点播音乐。需注意 Windows 包未做 Authenticode 签名，macOS 包为临时签名且未经公证；采用 PolyForm Noncommercial 1.0.0 许可，仅限非商业使用。",
+   "highlights": [
+    "包含日程、待办看板、记账预算、Markdown 任务计划、本地音乐曲库和桌宠等模块，业务数据保存在本机并支持 JSON 备份导出",
+    "Agent 提供本地和在线模型入口，可查询账本、安排任务日程、搜索选择音乐，需确认的操作支持预览、确认或撤回",
+    "公开源码基于 Tauri 2、React、TypeScript、Rust 和 SQLite，安装包含本地推理运行时，模型权重按需下载或导入"
+   ],
+   "use_cases": [
+    "在 Windows 或 macOS 上集中管理个人日程、待办与记账，并通过周报月报进行复盘",
+    "通过自然语言指令操作日程、账本查询和跨平台音乐点播",
+    "作为本地优先工具处理选定工作区文件，生成并保存产物"
+   ]
+  },
+  "sha": "35beaa376b4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49a779bdc60a": {
+  "identity": {
+   "one_liner": "基于 Python 与 SQLite 的 sightSDD 规格驱动开发示例，演示两个脚本化代理的协作流程",
+   "review": "该仓库是一个购物收藏列表示例，用于演示 sightSDD 规格驱动开发流程：先以 Python/SQLite 实现保存与删除功能，再用两个脚本化代理处理共享组件的任务认领冲突、评审与验收。多代理部分需 Git 与本地 Docker 引擎，并需下载 sightSDD Edition 2 放置于相邻目录。无 AI 账号或托管 Git 服务需求。",
+   "highlights": [
+    "提供无需安装或 Docker 的 Python 运行方式（Python 3.11+），包含 2 个单元测试，检查持久化、重复项及多账号互不影响",
+    "多代理演示基于同一共享组件 cmp:favorites 的任务冲突：T-02 认领被拒（返回码 2）、等待释放租约、集成合并、Gate 4 最终验收",
+    "脚本运行实际 sdd CLI，自建随机端口的 PostgreSQL 容器，正常退出与可处理错误时自动清理容器和临时仓库；含英文与俄文文档"
+   ],
+   "use_cases": [
+    "学习 sightSDD 的规格驱动开发流程，包括任务认领、租约冲突处理、集成与验收",
+    "在本地演示两个代理基于 Git 克隆与共享组件的脚本化协作，无需 AI 账号或托管 Git 服务",
+    "作为 Python/SQLite 收藏列表功能的持久化与多账号隔离测试参考"
+   ]
+  },
+  "sha": "49a779bdc60a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "baf60fc257a6": {
+  "identity": {
+   "one_liner": "VastBase/openGauss/PostgreSQL 数据应急恢复工具，离线解析数据文件抢救数据",
+   "review": "vbdul 是面向 VastBase/openGauss/PostgreSQL 的应急数据恢复工具，提供二进制发行版，支持 Linux x86_64 与 aarch64。它针对数据库无法启动、误删表、无备份等场景，通过离线解析数据文件、扫描文件系统空闲页面、WAL 挖掘三种途径恢复数据。需配置 db_type、db_version、data_dir 等参数，正式版需向供应商申请 license。仅支持 Heap 行存引擎，不支持 ustore/cstore。",
+   "highlights": [
+    "支持三种恢复途径：直接解析数据文件导出表数据、扫描文件系统空闲页面还原 DROP/TRUNCATE 释放的数据页、从 WAL 挖掘 INSERT/DELETE/UPDATE 定位并恢复误操作事务",
+    "支持 VastBase E100/G100 多个版本及 PostgreSQL 10~17 内核，兼容 ProBackup 备份的按时间点恢复",
+    "以只读方式访问设备和数据文件，输出仅写入自身目录，损坏页面自动跳过"
+   ],
+   "use_cases": [
+    "数据库无法启动、无备份，需离线直接解析磁盘数据文件抢救数据",
+    "DROP TABLE/TRUNCATE 后无备份且页面未被覆写的恢复",
+    "误删除或误改行数据，需通过 WAL 日志挖掘定位事务并恢复"
+   ]
+  },
+  "sha": "baf60fc257a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

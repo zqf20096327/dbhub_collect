@@ -3617,5 +3617,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "aaca6e46d02a": {
+  "identity": {
+   "one_liner": "单二进制 SQL 数据库浏览器，支持 SQLite、PostgreSQL、MySQL 等",
+   "review": "SQL Studio 是一个以单二进制、单命令方式运行的 SQL 数据库浏览工具，用于连接 SQLite、libSQL、PostgreSQL、MySQL/MariaDB、DuckDB、ClickHouse、Microsoft SQL Server 以及 Parquet/CSV 文件。适合需要本地或命令行快速查看数据库内容的开发者。提供 Overview、Tables、Queries 页面，无限滚动查看行数据，自定义查询带 SQL 补全。提供 macOS/Linux 安装脚本、PowerShell、Nix、Scoop 和 Docker 多种安装方式。",
+   "highlights": [
+    "通过 sql-studio <driver> <参数> 单命令连接多种数据库或本地 Parquet/CSV 文件",
+    "界面包含 Overview、Tables、Queries 页面，支持无限滚动浏览行数据与 SQL 自动补全",
+    "可通过 shell 脚本、PowerShell、Nix、Scoop 或 Docker 安装运行"
+   ],
+   "use_cases": [
+    "本地快速浏览 SQLite/DuckDB/Parquet/CSV 文件的表结构和数据",
+    "通过连接串连接 PostgreSQL、MySQL、ClickHouse、MSSQL 等服务器查看表元数据与执行查询",
+    "在容器环境中以 Docker 映射端口方式运行数据库浏览器"
+   ]
+  },
+  "sha": "aaca6e46d02a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "550857618910": {
+  "identity": {
+   "one_liner": "运行多个 AI 编码代理并行协作的控制平面，基于 Rust 和 SQLite。",
+   "review": "amux 是一个代理控制平面，用于并行运行 Claude Code、Codex、Gemini CLI 等代理。代理间共享任务板并互相发消息，任务领取为原子操作。使用限制触发时任务暂存并在重置后恢复；服务器不会自动重启崩溃的代理，macOS 可选脚本可重启崩溃的 Claude worker。可自托管或使用付费云服务，许可证为 MIT + Commons Clause。",
+   "highlights": [
+    "提供共享任务板、代理间消息传递、定时任务（如 daily at 9am、every 15m）等协调能力",
+    "支持 Claude Code、Codex、Gemini CLI、OpenCode、Ollama 等 worker，可按 worker 切换",
+    "提供 iPhone/iPad/Mac 原生应用和网页仪表盘，支持 Tailscale 或 Cloudflare Tunnel 远程访问"
+   ],
+   "use_cases": [
+    "并行管理多个 CLI 编码代理并跟踪其工作记录",
+    "在手机或其他设备上查看和审批代理的运行状态",
+    "通过 REST API 或 MCP 连接器让外部代理读取任务板、发消息"
+   ]
+  },
+  "sha": "550857618910",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f8a2a4e72db": {
+  "identity": {
+   "one_liner": "基于 Drizzle ORM 的类型安全 repository API，提供 findMany、include、分页与 upsert",
+   "review": "better-drizzle 在现有 Drizzle schema 与 defineRelations 配置之上提供仓库式 API，包含 findUnique、findMany、include 关系加载、嵌套关系过滤、分页、upsert、事务与预编译语句，支持 PostgreSQL、MySQL 与 SQLite。仅支持 Drizzle ORM 1.x（>=1.0.0-rc.6），0.x 需使用 0.2.x 版本；安装为 npm install better-drizzle drizzle-orm@1.0.0-rc.6。",
+   "highlights": [
+    "提供 include/select 关系加载、some/every/none 嵌套关系过滤、.through() 多对多查询，每个关系节点一次查询",
+    "提供 paginate()/cursor() 分页（含 total、hasNext、nextCursor 等元数据），及支持关系排序与 NULL 位置的 orderBy",
+    "支持 $where() 生成 Drizzle SQL 条件、$type<T>() 类型的 JSONB 点路径过滤与 jsonb_set 部分更新、行锁、事务含死锁重试与嵌套 savepoint"
+   ],
+   "use_cases": [
+    "在已有 Drizzle schema 项目中为服务层提供 findUnique/include/分页等统一数据访问接口",
+    "需要嵌套关系过滤、关系计数排序或多对多关联查询的场景",
+    "需要软删除、自动时间戳、缓存失效或共享表多租户隔离等横切功能的 Node/Bun 应用"
+   ]
+  },
+  "sha": "7f8a2a4e72db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3c18b47c01d": {
+  "identity": {
+   "one_liner": "SQLSpec 是一个 Python SQL 查询执行与映射工具，无 ORM、统一同步/异步会话 API",
+   "review": "SQLSpec 提供 SQL-first 的数据库执行层，通过统一的 execute/select 系列会话 API 操作多种数据库。它基于 SQLGlot 做参数编译并缓存语句，支持从 .sql 文件加载命名查询，还内置 schema 迁移 CLI 与 Apache Arrow 流式输出。适合直接书写 SQL、不使用 ORM 的 Python 开发者；MIT 许可。",
+   "highlights": [
+    "为同步与 asyncio 驱动提供统一的 execute、select、select_stream 及事务 API",
+    "支持 PostgreSQL、MySQL、SQLite、Oracle、DuckDB、BigQuery 等多种数据库适配器",
+    "可从 .sql 文件加载命名查询，或用 SQLGlot 编译的构建器组合语句，并缓存 AST"
+   ],
+   "use_cases": [
+    "在 Litestar、FastAPI、Flask 等框架中以纯 SQL 方式执行数据库操作",
+    "将查询行映射为 msgspec.Struct、Pydantic、dataclass 等类型化模型",
+    "通过 pyarrow、polars、pandas 流式处理本地或 fsspec/obstore 后端的数据集"
+   ]
+  },
+  "sha": "b3c18b47c01d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6032f931f2d6": {
+  "identity": {
+   "one_liner": "用 Rust 与 Raft 实现的 etcd v3 兼容服务，状态共享副本存于 S3",
+   "review": "slatedb-etcd 是一个 etcd v3 兼容的服务器，使用 raft-rs、raft-engine 和 SlateDB 实现，把状态的一份共享副本写入 S3，写请求在 Raft 多数派本地日志持久化后即提交，S3 上传由 leader 在后台完成；已有 etcd 客户端（etcdctl、Go client、Kubernetes）无需改动即可连接，也可通过 Rust API 嵌入 Tokio 运行时。项目处于早期开发阶段，API、flag 及磁盘、S3、备份格式可能在任何版本变更且无迁移路径，README 明确警告不要用于无法重建的数据。",
+   "highlights": [
+    "实现 KV/Txn（MVCC、历史读、嵌套事务、Safe ReadIndex）、Watch/Lease、认证（bcrypt 密码、RS256 JWT）、集群成员变更与 leader transfer 等_etcd v3 能力",
+    "写提交基于 Raft quorum 本地持久化，状态由 leader 后台写入 S3，各成员读取共享 checkpoint 并叠加内存中更新； follower 恢复时从 S3 打开共享 checkpoint",
+    "计量逻辑字节数，无需碎片整理；磁盘配额可通过删除键、compact、解除告警恢复写入"
+   ],
+   "use_cases": [
+    "需要 etcd v3 兼容接口、希望状态共享副本存于 S3 等对象存储的场景",
+    "以 Rust/Tokio 应用内嵌 etcd 兼容存储的嵌入式用法",
+    "用 Docker Compose 中的 k3s profile 做 Kubernetes 数据存储评估（k3s 单节点演示中 424 项一致性测试通过 422 项）"
+   ]
+  },
+  "sha": "6032f931f2d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9a3b267e613": {
+  "identity": {
+   "one_liner": "自托管 PaaS，单 Rust 二进制，容器、Compose 与 Git 部署管理面板",
+   "review": "Pier 是一个自托管 PaaS，用于在自己的服务器上部署容器、Docker Compose 栈、Git 仓库和 30+ 模板服务，由 Traefik 提供反向代理与 Let's Encrypt 证书，数据存储用内嵌 SQLite。安装方式含一键脚本、源码构建和预编译二进制下载，并在面板中集成 npm 私有/代理仓库、数据库查询编辑器和多服务器远程代理。",
+   "highlights": [
+    "提供 Docker 容器管理、Compose 栈部署、GitHub/GitLab webhook Git 部署流水线及部署历史回滚",
+    "集成基于 Railpack 的免 Dockerfile 自动构建，支持 Node、Python、Go、PHP、Java、Rust 等语言检测；内置 npm 私有仓库兼 npmjs.org 代理",
+    "包含 Traefik 反向代理与自动 HTTPS、S3 定时备份、实时资源监控及 RBAC 控制的数据库查询编辑器"
+   ],
+   "use_cases": [
+    "在自有 VPS 上通过 Web 面板部署和管理容器化应用与数据库服务",
+    "团队需要私有 npm 仓库，或通过代理缓存统一访问 npmjs.org",
+    "通过 webhook 从 GitHub/GitLab 仓库实现提交后自动构建与发布"
+   ]
+  },
+  "sha": "f9a3b267e613",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d19cd3b7e80": {
+  "identity": {
+   "one_liner": "SQL Server 存储引擎内部结构的可视化查看工具",
+   "review": "Internals Viewer 是一款 Windows 桌面应用，用于可视化查看 SQL Server 存储引擎的内部结构。使用者需具备 sysadmin 权限，可连接在线数据库、打开已分离/离线数据库的数据文件，或直接读取 .bak 备份而无需还原。v5.0 新增 Full Trace 与本地 MCP AI 集成；官方不建议在生产服务器上运行，Full Trace 会重启 SQL Server 服务并将目标数据库短暂离线。",
+   "highlights": [
+    "支持连接在线数据库、打开分离/离线数据文件，以及不还原直接读取 .bak 备份",
+    "提供 Query tracing 与 Full Trace 功能，包含本地 MCP 接口用于 AI 集成",
+    "通过 Microsoft Store 或 GitHub Releases 的 .msix 包（附 Install.ps1 自签名安装脚本）安装"
+   ],
+   "use_cases": [
+    "开发或学习环境中查看 SQL Server 数据页等存储引擎内部结构",
+    "检查分离、离线数据库或备份文件的内容而无需还原",
+    "在测试实例上跟踪查询的存储引擎行为（需注意缓冲池清除等副作用）"
+   ]
+  },
+  "sha": "7d19cd3b7e80",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c275b4afd250": {
+  "identity": {
+   "one_liner": "SONICATOR 是本地音频采样库浏览器，用 SQLite 索引文件实现全库检索",
+   "review": "SONICATOR 是一款基于 JUCE/C++ 和 SQLite 的本地采样文件浏览工具，面向拥有大量采样文件的音频制作者。它对既有文件夹建立名称、格式、音频特征与标签的索引数据库，原文件以只读方式访问，不被移动或改写；应用离线运行，无账号和云端库。支持 REX2、SF2、EXS24 等多种格式读取，并提供 VST3/AU 插件随 DAW 使用。Linux 版本为预览状态。",
+   "highlights": [
+    "以旁路数据库索引本地采样文件，原文件只读，支持递归扫描、增量重扫、SHA-256 去重与缺失文件追踪",
+    "搜索语法支持掩码、ext:/type:/tag:/key:/bpm: 范围等多种过滤，并提供按声学相似度排序的 Find similar 功能",
+    "包含波形编辑（修剪、淡入淡出、批处理导出 WAV/AIFF/FLAC/MP3/OGG）、VST3/AU 插件、MIDI 采样器 Play，可读取 REX2、SF2、EXS24、NKI、SFZ 等格式"
+   ],
+   "use_cases": [
+    "管理数十万级本地采样库，需要按名称、标签、BPM、调性、格式等条件检索与筛选",
+    "在 DAW 外试听、修剪、归一化采样并批量转换格式导出",
+    "离线环境下对采样打标签、查重、按声音相似度查找同类文件"
+   ]
+  },
+  "sha": "c275b4afd250",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6d3b50f1526": {
+  "identity": {
+   "one_liner": "基于 Terraform 模块配置 Azure 环境并部署 Oracle Database@Azure 资源",
+   "review": "该仓库包含一组 Terraform 模块与模板，供 Azure 管理员配置 Oracle Database@Azure 所需环境，并在 Azure 中创建 Exadata 基础设施、VM 集群与数据库等组件。模板覆盖资源/网络锚点、Exadata、自治数据库与 SSO 联邦身份等场景，使用 AzAPI、AzureRM、azuread 和 OCI 四个 provider，支持 Terraform 或 OpenTofu 执行，需同时安装 Azure CLI、OCI CLI 及 Python 依赖。仓库处于活跃开发中。",
+   "highlights": [
+    "提供 Exadata、自治数据库、网络锚点、SSO 联邦等多套可独立运行的模板，默认输入值可覆盖",
+    "包含可复用的 AzAPI 模块（资源锚点、网络锚点、Exadata 基础设施、VM 集群）",
+    "支持 Terraform 与 OpenTofu，OCI 侧支持 API Key 等多种认证方式"
+   ],
+   "use_cases": [
+    "在 Azure 中以基础设施即代码方式部署 Exadata 硬件、VM 集群和数据库",
+    "配置 OCI 与 Azure 之间的单点登录（SSO）身份联邦及所需角色和用户组",
+    "部署 Oracle Database@Azure 的自治数据库，支持 BYOL 版本与长期备份选项"
+   ]
+  },
+  "sha": "a6d3b50f1526",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe9c264a5384": {
+  "identity": {
+   "one_liner": "基于 SillyTavern 分支的 AI 系统性模拟 RPG 引擎，用 SQLite 存储。",
+   "review": "Multihog D&D Framework 是一个面向系统模拟型 AI 角色扮演/游戏场景的前端引擎，从 SillyTavern 分支重构而来，存储层改用 SQLite。它面向偏好系统模拟的用户，提供状态追踪、Lorebook Agent、地图演化、世界进程推进等组件，并支持导入 SillyTavern 数据。其 API 仅支持 OpenAI 兼容端点，非兼容 API 需自行提交 PR 实现。",
+   "highlights": [
+    "提供状态追踪器、Lorebook Agent、地图演化与世界进程等模拟组件，状态以 SQLite 存储",
+    "支持自然语言生成自定义游戏系统、移动端同步、SillyTavern 数据（含角色卡与世界信息）导入",
+    "双引擎 RNG：战斗用确定性队列，叙事技能检定通过 tool calls 解析；支持 Game Cartridges 快照导入导出"
+   ],
+   "use_cases": [
+    "带自动状态追踪（HP、物品、法术位、增益时效）的 AI 跑团/桌面 RPG 游玩",
+    "多地图、多实体的因果模拟场景，包括后台地图按 LoD tick 率演化的非战斗玩法",
+    "从 SillyTavern 迁移现有角色卡与世界信息，继续进行有存档与分享需求的战役"
+   ]
+  },
+  "sha": "fe9c264a5384",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "970e5f6b7fc2": {
+  "identity": {
+   "one_liner": "开源 AI 原生 ERP，人与 AI 代理经同一受治理执行路径运行业务模块。",
+   "review": "ChasteBusinessOS 是 TypeScript 与 Go 编写的开源 ERP，覆盖会计、销售、采购、库存、制造、CRM、支持等模块。其核心机制是统一的执行路径：任务以自然语言描述，代理收集记录、执行被许可的步骤，在审批边界停止；所有实质动作经权限检查、策略评估，并写入仅追加的哈希链审计账本。项目处于 alpha 阶段，需 Node 24+、pnpm 11+、Go 1.27.1 与带 pgvector 的 Postgres 16。",
+   "highlights": [
+    "提供复式记账总账、AR/AP 子账、期间结账、现金预测等会计能力，凭证不可变并支持镜像冲销",
+    "所有人类与代理动作记录于仅追加哈希链审计账本，代理会话轨迹可回放",
+    "支持 A2UI v1.0 简报面板、定时例程、人工审批门，以及 Docker/托管/原生 Postgres 三种部署方式"
+   ],
+   "use_cases": [
+    "团队以 AI 代理协助处理财务、销售、采购、库存等日常业务操作",
+    "需要审批边界与审计追溯的企业财务与运营流程",
+    "使用 seed 数据搭建含 overdue 发票、低库存等例外场景的端到端演示工作区"
+   ]
+  },
+  "sha": "970e5f6b7fc2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06ddfe981dab": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 JPA 的支付钱包后端 REST API。",
+   "review": "该仓库包含一个面向电商场景的支付钱包后端 REST API，支持充值、账单支付和银行与钱包之间的转账，另附 Netlify 上的前端演示页面。项目由 5 名成员在 5 个工作日内协作完成，使用 Spring Boot、Spring Data JPA、Hibernate 与 MySQL，运行前需在 application.properties 中配置本地数据库连接。",
+   "highlights": [
+    "提供用户登录/注册、钱包加款、钱包互转、钱包提现至银行、账单支付和交易记录查询等接口",
+    "使用 CurrentSessionUser 表实现登录与登出功能，并进行输入校验",
+    "集成 Swagger UI（localhost:8888/swagger-ui/）用于接口查看"
+   ],
+   "use_cases": [
+    "学习 Spring Boot + JPA + Hibernate 后端 API 的构建方式",
+    "作为充值、账单支付、钱包转账类应用的参考实现",
+    "通过 Swagger UI 查看和调试 REST 接口"
+   ]
+  },
+  "sha": "06ddfe981dab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fdb0230cdcfc": {
+  "identity": {
+   "one_liner": "自托管的本地 RAG 文档与代码问答工作区，基于 .NET+React+Ollama。",
+   "review": "LocalLens 是一个自托管的文档与代码知识库，用 ASP.NET Core、React、SQLite 和本地 Ollama 模型实现检索增强问答，未配置云服务或遥测。通过 Docker Compose 一键启动，默认下载 qwen2.5:3b 与 nomic-embed-text 模型，初始资源预算约 8 GB 内存和 10 GB 磁盘。SQLite 向量检索面向小型个人库，限制单文件 20 MB、每库 500 文档等。",
+   "highlights": [
+    "支持 PDF、Markdown、UTF-8 文本及多种源代码文件的本地索引与问答，引用可定位到 PDF 页码或文本行范围",
+    "嵌入与回答均通过本地 Ollama 模型完成，数据存储于 SQLite，索引中断后可恢复",
+    "可导入本地文件夹并生成由相对 import 语句与 Markdown 链接解析出的文件关系图"
+   ],
+   "use_cases": [
+    "在本地离线检索个人 PDF 文档与笔记，问答附带可核查的原文引用",
+    "浏览代码仓库中文件的相对导入与 Markdown 链接关系图",
+    "按集合划分多套文档库，保存、搜索并导出带证据快照的对话"
+   ]
+  },
+  "sha": "fdb0230cdcfc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c172a679f3c2": {
+  "identity": {
+   "one_liner": "基于 Tauri + Vue 的 MariaDB 专用桌面客户端",
+   "review": "Otaria 是一款仅面向 MariaDB 的桌面 SQL 客户端，技术栈为 Tauri 2（Rust）加 Vue 3，支持 macOS、Windows、Linux。它针对系统版本表、binlog flashback、向量、序列、Galera 等 MariaDB 特性提供界面，也兼容 MySQL 5.7–8.4（隐藏 MariaDB 专属页面）。目前处于 0.1.x 早期开发阶段，采用 MIT 许可证。",
+   "highlights": [
+    "支持系统版本表的历史时点读取、行版本对比，以及基于 mariadb-binlog --flashback 的撤销脚本生成（不自动执行）",
+    "提供向量列与索引、最近邻搜索、Galera 集群状态与复制通道的实时查看",
+    "SQL 编辑器含自动补全、DELIMITER、执行计划分析；数据网格以单事务运行变更，无主键表为只读"
+   ],
+   "use_cases": [
+    "需要使用 MariaDB 特有功能（系统版本表、序列、应用时间段等）的开发与运维场景",
+    "通过 binlog 事务浏览定位误操作并生成 flashback 脚本供人工审核",
+    "Galera 集群与复制环境的日常监控，以及表空间、重复索引与未使用索引的检查"
+   ]
+  },
+  "sha": "c172a679f3c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

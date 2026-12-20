@@ -3937,5 +3937,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "1ee8f7393b31": {
+  "identity": {
+   "one_liner": "OCA 维护的 Odoo POS（销售点）功能插件集",
+   "review": "该仓库是 Odoo 社区协会（OCA）的 pos 项目，收录面向 Odoo 销售点功能的多个独立插件，版本号显示适配 Odoo 19.0。包含更改门店标志、编辑订单行、顾客生日显示、QZ Tray 小票打印、商品默认编码展示、保留拣货单、会话编号序列等插件，采用 AGPL-3.0 许可，适用于需要扩展 Odoo POS 功能的用户。",
+   "highlights": [
+    "包含 pos_config_logo、pos_edit_order_line、pos_printing_qztray 等 7 个插件，版本均为 19.0",
+    "支持通过 QZ Tray 打印 POS 小票，并为 POS 会话生成编号序列",
+    "仓库提供 Runboat、pre-commit、构建、codecov 与翻译状态的持续集成检查"
+   ],
+   "use_cases": [
+    "为 Odoo 19 的 POS 界面扩展顾客信息展示（如生日）与商品编码显示",
+    "需要自定义 POS 小票打印流程或门店自有标志的场景",
+    "需要对 POS 订单行、会话编号和拣货单行为进行定制的部署"
+   ]
+  },
+  "sha": "1ee8f7393b31",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b61ce379c4c": {
+  "identity": {
+   "one_liner": "本地优先桌面邮件客户端，集成多邮局预设与受隐私约束的 AI 助手",
+   "review": "OmniMail 是基于 Go 1.27 + Wails v3 + React 19 的桌面邮件工作台，凭据、邮件原文与全文索引存储于本地 SQLite。它提供 15+ 邮局预设、Linux.do 社区邮箱与 Meta Muse、WorkBuddy 两类 AI Agent 邮箱接入，内置免配置翻译与 BYOK 多模型助手，敏感邮件送入模型前经 5 步 PrivacyGuard 拦截与脱敏。安装包约 7.4 MB，支持 Windows/macOS/Linux，macOS 首次打开需执行 xattr 清除隔离属性。",
+   "highlights": [
+    "支持 Gmail、QQ、网易、Outlook 等 15+ 个人/企业邮局预设及任意 IMAP/SMTP 邮局，含 DNS MX 自动推断服务器参数",
+    "无云端账号体系，数据经 DPAPI/Keychain 加密与 SQLite WAL + FTS5 全文索引存于本地；BYOK AI 请求执行敏感邮件硬拦截与 PII 脱敏",
+    "双连接 IMAP 同步支持 IDLE 实时推送与断线自愈，提供 5-20 秒撤销发送与跨重启定时发送"
+   ],
+   "use_cases": [
+    "需要在单客户端统一管理个人、社区、企业多个邮箱账号的桌面用户",
+    "使用 Linux.do 社区邮箱或 Meta Muse、WorkBuddy 等 AI Agent 专属邮箱的用户",
+    "需要邮件翻译、摘要、回复草稿生成且要求 AI 请求前进行本地脱敏处理的场景"
+   ]
+  },
+  "sha": "8b61ce379c4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd6c72ef88a5": {
+  "identity": {
+   "one_liner": "基于 Rust/Tauri 的桌面数据库客户端，支持多引擎连接、只读默认与本地加密存储凭据",
+   "review": "DB Desk 是一个用 Rust 构建的桌面 SQL 客户端，支持 PostgreSQL、MySQL、SQL Server、ClickHouse、SQLite、MongoDB、Redis 等多种数据库连接，提供 macOS、Windows 和 Linux 版本。它采用 Tauri 架构，应用包内包含单个二进制文件和 UI，无需安装解释器或运行时。核心机制包括默认只读连接、生产写入需确认批准、凭据 AES-GCM 加密存储。项目同时提供 CLI 工具用于无窗口环境下的查询脚本，并支持 Docker 部署自托管服务端模式。适用于需要本地管理多类数据库连接的开发者和运维场景。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQL Server、ClickHouse、SQLite、DuckDB、MongoDB、Redis/Valkey 等多种数据库引擎连接",
+    "连接默认只读，生产连接写入需显式确认，凭据以 AES-GCM 加密存储于本地",
+    "提供同源 CLI 工具与自托管服务器模式（Docker 部署，含会话认证与 CSRF 防护）"
+   ],
+   "use_cases": [
+    "开发者在 macOS/Windows/Linux 桌面上浏览和编辑多种数据库表格数据",
+    "通过 CLI 在 cron 任务或无显示器的服务器上执行脚本化查询并导出 CSV/JSON",
+    "需要 SSH 隧道访问内网数据库或使用 MCP 将数据库暴露给代理的场景"
+   ]
+  },
+  "sha": "bd6c72ef88a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19b2c8616587": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的开源 AI 代理共享记忆层，以知识图持久化跨会话上下文。",
+   "review": "Superaligned 是面向 AI 代理和团队的开源记忆层，用 Rust 构建并存储在 PostgreSQL 上的知识图中，供 Claude Code、Cursor、Codex 等 MCP 客户端共享长期记忆。核心机制包括双时态图引擎（按 revision/as_of 时间旅行读取）、BM25 与图遍历的确定性检索（读路径无 LLM 调用），以及通过 ACLP 协议自动注入上下文与后台记忆提取。支持本地运行、Personal Cloud 或 Docker Compose 自托管，MIT 许可。",
+   "highlights": [
+    "双时态图引擎支持按 revision 和 as_of 时间旅行读取，写路径含原子批量应用、条件写入与硬删除",
+    "检索基于 BM25 词法搜索、结构化属性查询与最佳优先遍历，读路径零模型调用，带工作区隔离与 minRelevance 阈值",
+    "提供 TypeScript 与 Rust 官方 SDK，统一 remember/recall/search/correct/retract/forget/link/neighbors 等操作"
+   ],
+   "use_cases": [
+    "多个 AI 代理工具（如 Claude Code 与 Codex）之间共享同一份持久记忆，避免每次会话从零开始",
+    "需要事实修订历史与任意时间点回读的记忆审计场景",
+    "团队自托管部署（Docker Compose 于 VPS），或本地 PostgreSQL 运行而无需云账户和 API 密钥"
+   ]
+  },
+  "sha": "19b2c8616587",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c183b345161": {
+  "identity": {
+   "one_liner": "双语（阿拉伯语/英语）全栈个人作品集网站，含管理后台",
+   "review": "一个基于 Next.js 15、Prisma 和 PostgreSQL 的个人作品集网站，面向需要展示个人项目、技能与经历的开发者。支持阿拉伯语 RTL 与英语 LTR 切换，包含 /admin 管理后台（JWT httpOnly cookie + bcrypt 登录），可管理项目、技能、经历、证书及联系消息，图片存储于数据库并经 /api/media/[id] 提供。需配置 DATABASE_URL 等四个环境变量，支持 Vercel 部署。",
+   "highlights": [
+    "支持阿拉伯语（RTL）与英语（LTR）双语界面即时切换",
+    "管理后台位于 /admin，使用 JWT（httpOnly cookie）与 bcrypt 实现登录，可增删改项目、技能、经历、证书并查看联系消息",
+    "图片上传后存入数据库，通过 /api/media/[id] 接口提供；本地运行需 npm install、prisma db push、seed 后 npm run dev"
+   ],
+   "use_cases": [
+    "开发者部署个人双语作品集站点",
+    "通过管理后台自行维护项目、技能、经历、证书等内容",
+    "部署到 Vercel 并连接 Neon/Supabase 等 PostgreSQL 服务运行"
+   ]
+  },
+  "sha": "9c183b345161",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5837f35afb4": {
+  "identity": {
+   "one_liner": "多交易所交易工作站，整合图表、技术分析与AI辅助流程",
+   "review": "OpenTrading 提供多交易所图表、技术分析指标及 AI 辅助工作流，面向自行部署或桌面使用的交易者。技术栈包含 Angular 前端、NestJS API、Rust 服务、PostgREST 与 PostgreSQL，浏览器端指标由 WASM 实现。README 注明默认配置仅用于开发环境，部分交易所与 AI 功能需外部服务或凭据。",
+   "highlights": [
+    "提供 Web 与 Electron/Tauri 桌面两种运行方式，支持 Docker Compose 自托管部署",
+    "浏览器端指标通过 WASM 绑定实现，PostgreSQL 持久化存储应用数据",
+    "包含 MCP 服务器与工具开发文档，API 参考文档可由 make doc 生成"
+   ],
+   "use_cases": [
+    "本地 Docker 快速启动评估多交易所图表与技术分析功能",
+    "搭建自托管交易工作站并接入外部交易所或 AI 服务凭据",
+    "参与二次开发：项目提供本地开发、数据库、前端/后端等文档"
+   ]
+  },
+  "sha": "b5837f35afb4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "800d1b10e66d": {
+  "identity": {
+   "one_liner": "自托管 Docker 与 Kubernetes 管理面板，经 SSH 连接主机，单容器加 SQLite 存储",
+   "review": "Container Manager 是一个自托管的 Web 面板，通过 SSH 连接已有 Docker 主机和 Kubernetes 集群，提供容器与 Compose 栈的启停、镜像更新检查、备份、终端、告警和审计日志。部署为一个容器加一个 SQLite 文件，被管理主机上无需安装软件。README 注明项目较新，暴露在可信网络之外前需阅读其安全模型文档。",
+   "highlights": [
+    "通过 SSH 密钥或密码接入 Docker 主机与 Kubernetes 集群（含 k3s），也可用 kubeconfig 连接",
+    "提供镜像更新检查、Compose 编辑器、备份中心（支持 AES-256-GCM 加密与本地/SFTP/SMB/S3 目标）、Slack 及 webhook 告警、浏览器内终端、API 令牌与审计日志",
+    "运行时依赖一个容器镜像和一个 SQLite 文件，被管理主机上不安装组件；提供 HTTP API 与 OpenAPI 3.1 描述"
+   ],
+   "use_cases": [
+    "家庭实验室（homelab）或小型团队对多台 Docker 主机与集群的统一网页管理",
+    "需要镜像更新提醒、卷备份和故障告警的自托管环境运维",
+    "通过 API 令牌与 HTTP API 将容器操作接入脚本或 CI 流程"
+   ]
+  },
+  "sha": "800d1b10e66d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f90182a282fe": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 左侧栏插件，浏览五种数据库并为 AI 注册连接/模式/查询工具",
+   "review": "这是 DeepSeek Harness 的左侧栏插件，可保存任意数量的 MySQL、PostgreSQL、Oracle、达梦 DM、SQL Server 连接，浏览库、表、列、索引和部分来源的 CREATE 语句，并注册 db_connections、db_schema、db_query 三个模型工具供 AI 读取结构与执行 SQL。写入默认关闭，需逐连接勾选开启；密码存于 Harness 凭据存储而非目录文件。",
+   "highlights": [
+    "支持 MySQL / PostgreSQL / Oracle / 达梦 DM / SQL Server 五种数据源，可保存多套命名连接",
+    "注册 db_connections、db_schema、db_query 三个工具；db_query 默认只读，写入需在页面显式开启，且语句受服务端超时限制（PostgreSQL/Oracle/DM/SQL Server 60 秒、MySQL 20 秒）",
+    "连接密码保存在 Harness 凭据存储中，目录文件只含主机、端口、用户和数据库"
+   ],
+   "use_cases": [
+    "在 DeepSeek Harness 侧栏中查看各数据库账号可用的库、表结构、列、索引与 CREATE 语句",
+    "让 AI 代理在用户勾选共享的连接上读取结构并运行 SQL，写入需显式授权",
+    "需要同时管理多套命名数据库连接并在页面与工具调用之间切换的场景"
+   ]
+  },
+  "sha": "f90182a282fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

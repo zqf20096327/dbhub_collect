@@ -3825,5 +3825,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "91e8241cf324": {
+  "identity": {
+   "one_liner": "本地 MCP 服务器，用 LangGraph 状态机编排 9 个专用代理执行编码任务",
+   "review": "Konoha 是一个运行在本地的 MCP 服务器，为 Claude Code、Cursor 等 8 种支持 MCP 的编码客户端提供 60 个有界工具，包括按行读取文件、SQLite FTS5 符号搜索、技能索引与 Playwright E2E 测试。工作流由 9 个忍者角色代理沿固定管线执行，中间设两处需人工批准的门控，支持 npm 全局安装，需 Node.js ≥ 24。",
+   "highlights": [
+    "提供 60 个 MCP 工具，包括 read_file_range、code_search、find_skill 和 qa_e2e_run，输出均有大小上限",
+    "由 9 个专业代理组成固定工作流管线，含计划审批和交付签核两道人工门控（HITL 模式不自动推进）",
+    "使用 SQLite FTS5 建立符号与技能索引，可通过 konoha savings 查看按工具记录的实际 token 数据"
+   ],
+   "use_cases": [
+    "为支持 MCP 的 AI 编码客户端接入本地代码检索、QA 测试与技能复用工具集",
+    "在代理执行计划审批和交付签核环节保留人工决策的编码任务流程",
+    "在有头模式下以本地 Chromium 运行 Playwright E2E 测试验证前端修改"
+   ]
+  },
+  "sha": "91e8241cf324",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b2e4b72f64c6": {
+  "identity": {
+   "one_liner": "JSON 原生 TypeScript ORM，以实体为 schema，查询即纯 JSON",
+   "review": "UQL 是一个面向 TypeScript 的 JSON 原生 ORM，查询以纯 JSON 表达并由编译器校验，支持 PostgreSQL、MySQL、SQLite、MongoDB 等多种数据库。实体即 schema，无需代码生成，可通过 defineEntity 或 TC39 装饰器声明。迁移由 uql-migrate CLI 生成并执行。适用于在 Node、Bun、Workers 及浏览器环境运行的 TypeScript 项目。",
+   "highlights": [
+    "查询以纯 JSON 编写，键名经编译器校验，无需代码生成",
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite、MongoDB 等多种数据库与 Node/Bun/Workers 环境",
+    "内置迁移 CLI、行级策略、软删除、语义与向量搜索"
+   ],
+   "use_cases": [
+    "在 Node 或 Bun 上开发的 TypeScript 后端应用",
+    "Cloudflare Workers、Lambda 等边缘/无服务器环境中的数据访问层",
+    "需要跨 SQL 数据库与 MongoDB 使用同一套查询 API 的项目"
+   ]
+  },
+  "sha": "b2e4b72f64c6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c09649210d9": {
+  "identity": {
+   "one_liner": "开源剧院/AV/广播设备租赁管理系统，可自托管",
+   "review": "AdamRMS 是面向剧院、AV 与广播租赁业务的自托管管理系统，用于跟踪设备资产、管理租赁项目、维护客户关系及计费。后端为 PHP 8.3 + MySQL 8.0，通过 Docker 镜像部署，支持多租户与 REST API。采用 AGPLv3 许可，修改源码需保持开源；支持由社区提供，无邮件支持。",
+   "highlights": [
+    "支持条码/QR 扫描的资产管理、项目调度与维护计划",
+    "多租户架构：单部署运行多个独立业务实例，含两级权限体系",
+    "提供 RESTful JSON API 与 OpenAPI 文档，发布 amd64/arm64 多架构 Docker 镜像"
+   ],
+   "use_cases": [
+    "设备租赁业务的资产跟踪、项目派发与客户计费管理",
+    "团队/人员的排班与培训记录管理",
+    "自托管部署并接入多业务实例的租赁运营"
+   ]
+  },
+  "sha": "9c09649210d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "32578797a754": {
+  "identity": {
+   "one_liner": "基于YOLO11s与PostgreSQL的城市垃圾事件检测与处置闭环框架",
+   "review": "SafaiOS 是一个面向市政环卫流程的开源系统，围绕垃圾事件生命周期提供检测、派单、清理证据提交与双人核验功能。技术栈包括 YOLO11s 视觉模型（训练于 10,000+ 张图像的自建数据集）、FastAPI、PostgreSQL 17/Supabase，所有表启用行级安全。工作流由服务端强制执行，禁止清理执行者自核验；代币账本以幂等键防止重复发放。",
+   "highlights": [
+    "YOLO11s 检测引擎在 768px 输入下识别 5 类垃圾材料（塑料瓶、塑料包装袋、纸类、玻璃瓶、金属罐），支持 CoarseDropout 遮挡增强训练",
+    "数据库包含 16 个实体表，全部启用 Row-Level Security，提供 5 角色 RBAC（CITIZEN/DRIVER/ADMIN/VIEWER/SUPERADMIN）",
+    "实现双人核验流程：司机提交前后对比照片证据，市民核验或 7 天后自动升级至行政审查，奖励账本采用 append-only 与幂等键设计"
+   ],
+   "use_cases": [
+    "市民上报带地理标签的垃圾堆积照片并由 AI 预分析分类",
+    "市政调度中心向环卫司机分派已核验事件并跟踪单一活跃任务",
+    "需带照片证据与审计日志的垃圾清理闭环验证与积分激励发放"
+   ]
+  },
+  "sha": "32578797a754",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fcc373c2c115": {
+  "identity": {
+   "one_liner": "自托管的单家族社交网络，用于在自有服务器上分享家庭动态与照片",
+   "review": "Famlin 是一个面向单个或少数关联家庭的社交应用，提供动态、照片视频、里程碑、投票、行程、故事、聊天和共享相册等功能，通过 Docker Compose 部署在 NAS、VPS 或家庭服务器上，仅受邀成员可访问。项目尚未发布 1.0，升级前需阅读发布说明，官方建议保持定期备份。",
+   "highlights": [
+    "支持 iOS、Android 官方客户端、Web 应用和 /admin 管理界面",
+    "提供多家族动态流、圈子可见范围、RSVP 活动、礼物清单、家庭 Wiki 与 iCal 日历订阅",
+    "支持 Immich 相册集成与人脸识别标记、OpenID Connect/Apple 登录、API 令牌与出站 Webhook"
+   ],
+   "use_cases": [
+    "在家庭服务器或 NAS 上搭建仅限家人访问的照片与动态分享站",
+    "替代将家庭照片交给第三方社交平台的共享方式",
+    "需要多家族、故事、投票、行程日记等家庭协作功能的自托管场景"
+   ]
+  },
+  "sha": "fcc373c2c115",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d80df576165f": {
+  "identity": {
+   "one_liner": "サイゼリヤ（Saizeriya）菜单数据的非官方数据集仓库",
+   "review": "该项目是一个收录日本连锁餐厅 Saizeriya（サイゼリヤ）菜单信息的非官方数据集，提供 CSV、JSON、Markdown 三种格式，数据来源于官网及官方过敏原信息页，包含商品 ID、价格（含税/不含税）、类别、热量、食盐相当量等字段。适用于需要读取该菜单结构化数据的开发者。README 提示数据为手工录入、可能存在错误或过时，商品信息著作权归株式会社赛知利亚（Saizeriya）所有，采用 MIT 许可证。",
+   "highlights": [
+    "提供 CSV、JSON、Markdown 三种格式的菜单数据文件",
+    "字段包含商品 ID、价格（税前/税后）、类别名、热量、食盐相当量",
+    "采用 MIT 许可证发布"
+   ],
+   "use_cases": [
+    "需要读取 Saizeriya 菜单结构化数据（CSV/JSON）的应用开发",
+    "基于菜单热量、盐分等字段的数据分析或统计用途",
+    "需要 Markdown 格式菜单清单的展示场景"
+   ]
+  },
+  "sha": "d80df576165f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f9f044c28332": {
+  "identity": {
+   "one_liner": "Yawl 是一个自托管 PaaS，通过 Git 推送部署到自有服务器，并提供备份恢复验证机制。",
+   "review": "Yawl 是一个用 Go 编写的自托管 PaaS，运行于 Ubuntu 或 Debian 服务器的单二进制程序中，包含面板与 agent。用户通过 Git 推送、Docker 镜像或模板部署应用，应用以 Docker 容器形式运行。其特点包括每晚将数据库备份恢复到临时容器进行验证、Postgres 支持时间点恢复、备份以恢复密钥加密。官方还提供托管面板服务 Yawl Cloud。支持从 docker-compose、Render 等多种平台导入现有环境。",
+   "highlights": [
+    "支持 Git 推送、Docker 镜像或 44 种模板部署，每次拉取请求可生成预览环境，部署健康检查失败时自动回滚",
+    "支持 Postgres 时间点恢复及 MySQL、MariaDB、MongoDB、Valkey、ClickHouse 数据库，备份加密并每晚在临时容器中执行恢复验证",
+    "单二进制运行面板与 agent，多服务器通过 WireGuard 组网，提供角色权限、审计日志、CLI 和 MCP server"
+   ],
+   "use_cases": [
+    "在自己租用的服务器上以 Git push 方式部署应用并保留数据与备份的团队",
+    "需要验证数据库备份可恢复（每晚自动恢复演练）的运维场景",
+    "从 docker-compose、Render、Fly.io、CapRover、Kamal、Dokku 等环境迁移到自托管平台"
+   ]
+  },
+  "sha": "f9f044c28332",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86dae826c59d": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的命令行撤销工具，用存档点回滚代码、数据库与环境文件",
+   "review": "undo-cli 是一个 Rust 编写的 CLI 工具，用于在 AI 代理执行 DROP TABLE、错误迁移等高风险命令前自动创建存档点，并通过 undo to last 将代码、数据库、.env、上传目录等一并恢复，保留之后新增的行。通过 git hooks、MCP 服务器或 AGENTS.md 与各类代理集成；存档点增量存储于本地 .undoable/ 目录，可选加密异地备份。安装支持 curl 脚本、Homebrew、npm 及 cargo 源码构建。",
+   "highlights": [
+    "支持 Postgres、MySQL、SQLite、Redis、MongoDB 及 Supabase、Neon、PlanetScale 的数据备份，包含约束、索引、触发器、视图等",
+    "在检测到风险命令时自动生成存档点，Postgres/MySQL 只读取变更部分，SQLite 未变更文件不读取",
+    "通过自定义 export/import 命令扩展支持 Firestore、S3 等数据源，命令须经 undo approve 批准后运行"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Cursor 等 AI 代理开发时，需要在代理执行破坏性命令后恢复代码、数据库和环境文件",
+    "项目包含 git 无法覆盖的状态数据（数据库行、上传文件、Terraform 状态、Cloudflare DNS 记录），需要与代码一起回滚",
+    "需要保护 Terraform/OpenTofu/Pulumi 状态，但不自动应用任何变更"
+   ]
+  },
+  "sha": "86dae826c59d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5f11c784cfa2": {
+  "identity": {
+   "one_liner": "面向 AI 代理的 Telegram MCP 服务器，带 SQLite FTS5 本地全文镜像",
+   "review": "tg-mcp 通过 MCP 协议向 AI 代理提供对 Telegram 账号消息的访问：默认只读，共 12 个工具，本地维护 SQLite+FTS5 镜像并通过 MTProto 获取新消息，留存默认 90 天。用 uv 安装，需 my.telegram.org 的 API 凭证，支持多账号与 Codex、Cursor、Claude 等客户端。写入、草稿等权限需在 .env 中显式开启。",
+   "highlights": [
+    "提供 12 个工具，其中 9 个读工具开箱可用，默认只读",
+    "本地维护 SQLite+FTS5 全文镜像，经 MTProto 获取最新消息",
+    "支持多账号登录、消息写入权限分级、按聊天 ID 限制访问，及视频抽帧与语音转写"
+   ],
+   "use_cases": [
+    "让 AI 代理检索和总结多个 Telegram 账号中的历史聊天记录",
+    "在人工审核模式下草拟回复（read-only+draft）",
+    "在聊天中定位特定媒体文件、视频帧或语音内容并转写"
+   ]
+  },
+  "sha": "5f11c784cfa2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be368e652a9b": {
+  "identity": {
+   "one_liner": "自托管的 PostgreSQL 数据库浏览与管理 Web 应用",
+   "review": "pow/view 是一个自托管 Web 应用，用于浏览和管理 PostgreSQL 数据库，面向开发者与数据分析师。它提供表格数据编辑、SQL 编辑器、表结构查看与修改、CSV/JSON 导入导出及备份恢复功能，支持 PostgreSQL 14–18。可通过 npx、Docker 或 Docker Compose 运行，默认仅监听本机地址，远程访问需自行配置反向代理。",
+   "highlights": [
+    "提供数据网格编辑（支持事务保存、撤销重做）、SQL 编辑器（补全、多标签、查询历史、EXPLAIN 树状执行计划）与表结构、角色管理表单",
+    "支持 CSV 导入，导出为 CSV/JSON/SQL INSERT，备份与恢复在后台任务中运行",
+    "支持只读连接与生产模式二次确认，可通过 MCP 连接 AI 代理，提供 REST API、CLI 与审计日志"
+   ],
+   "use_cases": [
+    "在浏览器中浏览、编辑和查询自托管 PostgreSQL 数据库",
+    "导入导出数据文件并进行数据库备份与恢复",
+    "查看数据库概览、慢查询、未使用索引及需要 VACUUM 的表等健康信息"
+   ]
+  },
+  "sha": "be368e652a9b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -4056,5 +4056,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4ff5e85f4ee1": {
+  "identity": {
+   "one_liner": "基于 RustVMM 与 KVM 的 MicroVM 沙箱服务，用于运行 AI Agent 代码",
+   "review": "CubeSandbox 是腾讯云开源的沙箱服务，基于 RustVMM 和 KVM，为每个沙箱提供独立内核的 MicroVM。它兼容 E2B SDK 接口，README 称可在 60ms 内创建沙箱、单沙箱内存开销低于 5MB。支持单节点与多节点集群部署、快照/克隆/回滚、跨节点暂停恢复及 K8s 部署。运行环境要求 x86_64 Linux 并支持 KVM。",
+   "highlights": [
+    "每个沙箱运行独立 OS 内核的 MicroVM，并提供基于 eBPF 的沙箱间隔离与出口过滤",
+    "兼容 E2B SDK 接口，通过修改环境变量即可切换客户端；支持百毫秒级快照、克隆与回滚",
+    "提供 Cubestor 存储引擎、跨节点故障恢复、动态资源扩容（CPU/内存热插拔、RootFS 在线扩展）及 K8s 灰度升级"
+   ],
+   "use_cases": [
+    "为 AI Agent 提供代码执行沙箱环境",
+    "需要快照分叉与回滚的 Agent 探索或强化学习（RL）实验场景",
+    "单机或多节点集群（含 Kubernetes）自托管沙箱服务部署"
+   ]
+  },
+  "sha": "4ff5e85f4ee1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99c1b8f049ab": {
+  "identity": {
+   "one_liner": "零依赖的 Python SQL 解析、转译、优化与表达式树操作库",
+   "review": "SQLGlot 是一个无第三方依赖的 Python 库，用于解析 SQL 为 AST，并在 30 多种方言（如 DuckDB、Spark、BigQuery、Hive）之间转译。它还提供查询格式化、语法错误检测、表达式树遍历与修改、语义 diff 和查询优化等功能。需要明确指定源/目标方言才能正确工作；解析器设计宽松，不校验 SQL 是否可执行。可选安装 mypyc 编译的 C 扩展版（Python 3.10+）。",
+   "highlights": [
+    "支持 30 多种 SQL 方言间的双向转译，包括标识符定界符、数据类型与时间函数的转换",
+    "将 SQL 解析为 AST，支持程序化构建、递归变换、内省与语义 diff",
+    "提供查询优化器，可将查询重写为规范化 AST 形式"
+   ],
+   "use_cases": [
+    "在不同数据平台（如 Spark 与 DuckDB）之间迁移或统一 SQL 查询",
+    "对 SQL 查询进行格式化、语法检查或提取列/表等元数据",
+    "程序化构建或修改 SQL 语句，用于分析、改写或实现引擎类工具"
+   ]
+  },
+  "sha": "99c1b8f049ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3fedb99d3963": {
+  "identity": {
+   "one_liner": "R2DBC 的服务提供者接口（SPI），为关系型数据库响应式驱动定义规范",
+   "review": "r2dbc-spi 是 R2DBC 项目的服务提供者接口模块，基于 Reactive Streams 规范定义了一套响应式非阻塞 API，供数据库驱动厂商实现、供客户端使用，面向 SQL 数据库场景。构件发布在 Maven Central，构建需 JDK 17+ 与 Docker（集成测试），运行时支持 Java 8，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "基于 Reactive Streams 规范提供全响应式非阻塞 API",
+    "为驱动厂商定义开放 SPI 规范，客户端可消费",
+    "构件发布于 Maven Central，支持 Java 8 运行"
+   ],
+   "use_cases": [
+    "数据库驱动厂商实现 R2DBC 驱动",
+    "客户端库消费统一接口访问 SQL 数据库",
+    "以响应式非阻塞方式替代逐连接占线程的访问模型"
+   ]
+  },
+  "sha": "3fedb99d3963",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "68160d1fc530": {
+  "identity": {
+   "one_liner": "本地离线来电识别 Android 应用，号码存储于独立数据库而不写入系统通讯录",
+   "review": "Alternate 是一款 Android 来电识别应用：用户在应用内数据库中保存号码，来电时在拨号界面弹出包含姓名、备注等信息的卡片，数据不写入系统通讯录。应用无 INTERNET 权限、完全离线运行，使用 Kotlin/Jetpack Compose 与 Room 构建，minSdk 24。适合需要在设备上保留临时联系人又不希望同步到其他应用的场景。提供 MIT 许可，可从 GitHub、IzzyOnDroid 或 Google Play 获取。",
+   "highlights": [
+    "完全离线运行，应用不申请 INTERNET 权限，联系人仅存于本地 Room 数据库",
+    "来电时弹出 Material 3 卡片显示姓名、备注、位置和号码，并支持在系统支持的 Google Phone 拨号界面显示保存的名称",
+    "支持每联系人多个号码、分组收藏、通话记录快速保存、vCard 导入导出及 PIN/指纹应用锁"
+   ],
+   "use_cases": [
+    "保存临时需要识别的号码（如快递、维修服务），不使其出现在 WhatsApp、Telegram 等其他应用",
+    "在不使用系统通讯录的前提下对来电进行本地识别",
+    "自行构建：克隆仓库后运行 ./gradlew assembleGithubDebug 生成调试 APK"
+   ]
+  },
+  "sha": "68160d1fc530",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bf277058dede": {
+  "identity": {
+   "one_liner": "基于 Avalonia 与 .NET 的跨平台复式记账桌面应用",
+   "review": "TitusBooks 是一个自托管的跨平台记账桌面应用，采用 Avalonia + ASP.NET Core + .NET 10 + PostgreSQL 构建。它提供公司/账户设置、收支转账录入、银行与 PayPal CSV 导入、对账、调整分录、财务报表及期间锁定。适用于需要在本地网络保存财务数据的个人或小组织记账；注意 LAN API 无内置认证，金额限两位小数且拒绝跨币种过账。",
+   "highlights": [
+    "支持复式记账，包含手动收支/转账录入、账户流水、对账、调整分录与期间锁定",
+    "支持通用及 Bank of America CSV 导入、PayPal CSV 标准化、Shopify Payments 结算预览与过账",
+    "支持 CSV 与损益 PDF 导出，可通过 Linux 上的临时 PostgreSQL 私有试验模式运行"
+   ],
+   "use_cases": [
+    "在自有网络中管理个人或组织账簿的复式记账",
+    "导入 Bank of America、PayPal、Shopify Payments 等来源的交易并进行分类与对账",
+    "生成损益等财务报表并导出 CSV/PDF，配合估算联邦所得税概览做规划"
+   ]
+  },
+  "sha": "bf277058dede",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2524ef9ea798": {
+  "identity": {
+   "one_liner": "把 Hermes Agent 接入 Nextcloud Talk 的自托管机器人桥接程序",
+   "review": "该项目是一个连接 Nextcloud Talk 与 Hermes Agent 的 Python 桥接服务，以 Talk bot webhook 方式运行，供个人、团队和自托管用户在 Talk 会话中使用 AI 助手。它支持按房间排序的后台任务处理、用户/房间/工具级权限配置、可选 SQLite 记忆、语音转写（ffmpeg+whisper.cpp）与 PDF 文本提取（Poppler），保护性操作需经认证审批。默认为 CLI 桥接模式，原生 Gateway 集成与 Team Mode 均为实验性；需自行配置 Hermes 运行时。",
+   "highlights": [
+    "通过 Talk bot webhook 提供带会话上下文的对话、后台任务队列与进度通知",
+    "支持可配置的用户/房间/工具权限及经认证的保护性操作审批流程",
+    "提供可选的语音转写、图像接入、PDF 处理与跨会话 SQLite 记忆功能"
+   ],
+   "use_cases": [
+    "在自托管 Nextcloud Talk 群聊中部署具备持久记忆的 AI 助手",
+    "团队文档摘要、报告整理等内容工作流的对话式处理",
+    "在树莓派或自有服务器上以 Docker/systemd 方式运行助手服务"
+   ]
+  },
+  "sha": "2524ef9ea798",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02d3d77514f3": {
+  "identity": {
+   "one_liner": "Rust 单二进制数据库，面向 AI 智能体轨迹存储与分析",
+   "review": "TrajectDB 是 Future AGI 开发的单二进制 Rust 数据库，用于存储和查询 AI 智能体轨迹、评测数据、嵌入向量及多模态遥测。它兼容 ClickHouse/Postgres 线协议，支持 Kafka/NATS 消费、Iceberg/Parquet 联邦查询和 PostgreSQL CDC，并提供 edge 特性的零依赖构建用于 WASM 与嵌入式场景（.tdb）。面向智能体平台、语音管线与机器人团队。",
+   "highlights": [
+    "提供 ClickHouse Native TCP (:9000)、PostgreSQL wire (:5432)、OTLP gRPC (:4317) 与 Arrow Flight SQL (:4317) 线协议接入",
+    "包含 Merkle-DAG 轨迹去重、原生 TRAJECTORY SQL、RRF(BM25, Vector) 混合检索及 RLVR/GRPO 数据流接口",
+    "支持 S3/GCS/MinIO 对象存储后端、Iceberg v2/Parquet 零 ETL 联邦，以及 --features edge 零依赖纯 Rust 构建生成 WASM"
+   ],
+   "use_cases": [
+    "智能体平台存储与检索大规模 agent 轨迹和评测数据",
+    "语音与多模态遥测采集分析（含 8 路摄像头视频、音频、LiDAR 数据类型）",
+    "通过 pg-mirror 或 CDC 将 PostgreSQL OLTP 数据接入分析查询"
+   ]
+  },
+  "sha": "02d3d77514f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0155acf9c5bc": {
+  "identity": {
+   "one_liner": "用于安装和配置 Java 的 Ansible 角色",
+   "review": "这是一个 Ansible 角色，用于在系统上安装和配置 Java（涵盖 JDK/JRE、OpenJDK/Oracle 等发行版）。角色变量默认值定义在 defaults/main.yml 中，附有经 molecule 测试的示例 playbook，并依赖 robertdebock.bootstrap 角色准备系统。适用于使用 Ansible 管理多台主机 Java 环境的运维场景。要求 ansible-core 最低版本 2.20，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "提供安装和配置 Java 的 Ansible 角色，变量默认值定义于 defaults/main.yml",
+    "包含经 molecule 测试的示例 playbook（converge.yml 与 prepare.yml）",
+    "在 Alpine、EL、Debian、Fedora、Ubuntu、openSUSE、ArchLinux 等容器镜像上测试兼容性"
+   ],
+   "use_cases": [
+    "通过 Ansible playbook 在多台主机上批量部署 Java 运行环境",
+    "在 CI 流程中用 molecule 自动化测试含 Java 依赖的角色",
+    "作为 robertdebock 兼容角色系列的一部分，与其他系统配置角色组合使用"
+   ]
+  },
+  "sha": "0155acf9c5bc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab97379e6443": {
+  "identity": {
+   "one_liner": "本地优先的桌面 AI 写作工作室，集聊天、故事圣经与章节创作于一体",
+   "review": "Kertomus（前身为 OpenPlot AI、Inkwell）是一个基于 Electron + React + SQLite 的开源桌面应用，面向 Windows、macOS 和 Linux 上的小说与故事创作者。它在单一窗口内整合多模型聊天、结构化故事圣经、三幕大纲板、章节管理和写作统计；数据本地存储，API 密钥存于系统凭据库，无账户与遥测。支持 OpenAI、Anthropic、Ollama 等 OpenAI 兼容端点，并提供插件、MCP 桥接与自动化扩展机制。",
+   "highlights": [
+    "支持多模型提供商（OpenAI、Anthropic、OpenRouter、Groq、Ollama、LM Studio 及任何 OpenAI 兼容 /v1 端点），每个聊天可选用不同模型",
+    "包含结构化 Story Bible（世界观、角色、地点、物品、传说条目，支持标签、交叉链接、全文搜索及 Markdown/JSON/CSV 批量导入）、三幕 Story Flow 大纲板和带版本历史的章节管理",
+    "本地优先架构：数据存于 SQLite，密钥存于操作系统凭据库，无账户、无云同步、无遥测；渲染进程不能打开网络套接字"
+   ],
+   "use_cases": [
+    "长篇小说或连载故事的构思、大纲与章节创作，需要集中管理世界观与角色设定",
+    "配合本地模型（Ollama、LM Studio）进行离线或低成本的 AI 辅助写作",
+    "使用带工具调用的 Agent 模式让模型读取并更新故事圣经、撰写章节内容"
+   ]
+  },
+  "sha": "ab97379e6443",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b425239f7511": {
+  "identity": {
+   "one_liner": "基于 Rust 与 GPUI 的 Windows/Linux 多连接断点续传下载管理器",
+   "review": "Posthaze 是一款运行于 Windows 10/11 与 Linux x64 的开源下载管理器，采用 Rust 编写、GPUI 渲染。核心机制包括动态分块与空闲工作线程再分配的多连接调度、SQLite WAL 记录分块进度以支持断点续传，并配套 Manifest V3 浏览器扩展捕获 Chrome/Edge/Brave 下载。提供 Windows 安装包、便携 ZIP、deb、AppImage 等发行形式，另有 posthaze-cli 供终端调用；注意发布二进制目前未做 Authenticode 签名。",
+   "highlights": [
+    "多连接下载采用动态分块与工作窃取调度，将每个分块按字节位置写入 .part 文件并把进度存入 SQLite，支持暂停、重启、断网后从精确字节恢复",
+    "附带 Manifest V3 浏览器扩展，可在保留登录 Cookie（含隐身模式与 CHIPS 分区 Cookie）、Referer 和 User-Agent 的情况下拦截 Chrome/Edge/Brave 下载",
+    "支持 HTTP/HTTPS/SOCKS5 代理、全局与单任务限速、按扩展名和 URL 规则自动分类到文件夹、BLAKE3/SHA-256 等多种哈希校验，以及 Ed25519 + SHA-256 验证的自动更新"
+   ],
+   "use_cases": [
+    "需要暂停后跨重启或断网恢复的大文件下载场景",
+    "从 Chrome/Edge/Brave 浏览器接管下载并携带登录会话（如需要 Cookie 的资源站点）",
+    "通过 posthaze-cli 在终端中脚本化或定时调度下载任务"
+   ]
+  },
+  "sha": "b425239f7511",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e9bff55c5fe": {
+  "identity": {
+   "one_liner": "基于复式记账的多币种数字钱包后端 API，采用 .NET 10 与 Clean Architecture。",
+   "review": "Cibdo 是一个多币种数字钱包后端，核心为复式记账账本，支持用户按用户名或邮箱互转资金。技术栈为 .NET 10、PostgreSQL 18、EF Core，采用 Clean Architecture 分四层组织，结合 CQRS、DDD 战术模式与 Result 模式。认证、钱包、点对点转账与交易历史已实现并有测试覆盖；入金出金与管理工具尚在路线图中。",
+   "highlights": [
+    "复式账本：每笔交易借贷平衡，条目不可更新删除，错误通过反向冲正交易修正，余额缓存与条目在同一数据库事务中更新",
+    "并发控制：转账按 ID 顺序加悲观行锁，配合幂等键、锁内滚动 24 小时限额检查与数据库 CHECK 约束",
+    "认证机制：RS256 签名的 JWT 访问令牌并以 JWKS 公布公钥支持密钥轮换，刷新令牌轮换含重用检测，PBKDF2-HMAC-SHA512 密码哈希"
+   ],
+   "use_cases": [
+    "需要多币种钱包与用户间转账能力的支付类后端服务",
+    "学习或参考复式记账、CQRS 与 Clean Architecture 在 .NET 中组合实现的工程实践",
+    "作为钱包/账本类系统的起点，在其上扩展入金出金、管理工具等计划中的功能"
+   ]
+  },
+  "sha": "4e9bff55c5fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "746a35b7b165": {
+  "identity": {
+   "one_liner": "Go 版达梦数据库驱动与 GORM V2 方言辅助库，通过 replace 接入本地官方驱动",
+   "review": "dmhelper 是一个 Go 辅助库，用于配合达梦数据库官方 Go 驱动及 GORM V2 方言使用。它本身不分发官方驱动源码，使用者需从达梦官网下载指定版本（基于 8.1.4.200 开发）放入项目 third_party/dm 目录，并通过 go mod replace 或 go.work 完成模块映射。提供 NewConnInfo 等连接配置接口，示例位于 /examples。适用于需在 Go 项目中通过 GORM 访问达梦数据库并自行管理驱动源码的开发者。采用 Apache 2 许可。",
+   "highlights": [
+    "提供达梦官方 Go 驱动及 GORM V2 方言的接入辅助，含连接参数配置接口 NewConnInfo",
+    "通过 go mod replace 或 go.work 两种方式接入本地驱动源码，驱动版本由使用方自行管理",
+    "示例代码位于 /examples 目录"
+   ],
+   "use_cases": [
+    "在 Go 项目中通过 GORM V2 访问达梦数据库",
+    "需要自行管控达梦驱动源码版本的商业项目",
+    "基于本仓库 Fork 参与开发或贡献代码"
+   ]
+  },
+  "sha": "746a35b7b165",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be455a19c483": {
+  "identity": {
+   "one_liner": "基于审批制的 AI 助手业务管理平台，含韩语 OCR 与外部 ERP 集成 API",
+   "review": "面向个人、个体经营者与企业的业务管理平台，提供自然语言查询、韩语 OCR 与 ERP 集成 API，技术栈为 FastAPI、React、TiDB 与 Docker。核心机制是 AI 仅生成查询/登记建议，须用户审批后才执行数据变更；真实数据仅在服务器内部处理，仅向外部 AI 发送化名后的指令结构。文档注明化名处理基于启发式规则，大规模负载未经实测，免费部署下冷启动可达 1 分钟。",
+   "highlights": [
+    "提供审批驱动的自动化流程：AI 仅提出建议，数据变更须用户确认后执行，并包含防重复执行机制",
+    "在服务器本地运行 Tesseract 韩语 OCR，文档原件不发送至外部 AI；文件存储于 Cloudflare R2 并进行 SHA256 完整性验证",
+    "包含角色权限体系（owner/admin/member/viewer）、工作区隔离，以及外部 ERP 集成 API"
+   ],
+   "use_cases": [
+    "通过自然语言查询个人收支、日程安排及 B2B 销售/库存/应收数据",
+    "自动识别收据与税务凭证以生成登记建议，替代人工录入",
+    "团队工作场景：成员权限控制与外部 ERP 系统集成"
+   ]
+  },
+  "sha": "be455a19c483",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

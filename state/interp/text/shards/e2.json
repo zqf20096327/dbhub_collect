@@ -3389,5 +3389,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "faefd9d2d261": {
+  "identity": {
+   "one_liner": "本地插件，将编码代理的工具输出存入本地SQLite索引，按需返回。",
+   "review": "Context Mode 是一个本地运行的插件，面向 Claude Code、Codex、Gemini CLI 等 11 个编码代理。它将工具调用放入本地沙箱执行，完整输出存入 ~/.context-mode 下的 SQLite FTS5 索引，代理按需检索所需片段；支持 Hooks、MCP 和 Skills 三种接入方式。许可证为 source-available 的 ELv2。需 Node 24.15.0+，Windows 需 Git Bash。",
+   "highlights": [
+    "工具输出存入本地 SQLite（FTS5）索引，代理通过 ctx_execute、ctx_index、ctx_search 等 MCP 工具检索片段",
+    "安装后可离线运行，README 声明零遥测，数据存储在 ~/.context-mode",
+    "提供统一 npm 安装方式（npm i -g context-mode && context-mode setup），并带 /ctx-doctor 自检命令"
+   ],
+   "use_cases": [
+    "编码代理读取网页、文件或执行命令产生大量输出，需要减少进入上下文的字节数",
+    "长时间会话经压缩（compaction）后需要检索此前工具输出的完整记录",
+    "本地化、离线环境下的多代理工具输出管理"
+   ]
+  },
+  "sha": "faefd9d2d261",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54583e113c85": {
+  "identity": {
+   "one_liner": "计算机使用智能体资源的溯源编目库，含可检索JSONL/SQLite数据",
+   "review": "该项目维护一个计算机使用智能体（CUA）领域的资源目录，收录论文、综述、GUI模型、数据集、基准、框架与工具，每条记录关联第一方来源快照并标注审阅状态（已审阅/待审阅/待解析）。收录5,348条已审资源，提供本地Python检索脚本（Python 3.11+，无额外依赖）、JSONL目录、Atom订阅、llms.txt导航文件及Hugging Face镜像，适合需要检索该领域文献与评测资产的研究者和开发者。",
+   "highlights": [
+    "提供按类型、平台、审阅状态检索目录的本地Python脚本，无需额外依赖",
+    "目录以JSONL、SHA-256校验清单、Atom订阅及Hugging Face数据集等形式导出",
+    "每类资源含提及数统计，并区分curated、awaiting review与discovered三种审阅状态"
+   ],
+   "use_cases": [
+    "按任务（选基准、找训练数据、构建智能体）定位论文与相关代码、数据集",
+    "为RAG系统下载带来源与校验和的目录文档",
+    "通过定时发现机制跟踪计算机使用智能体领域的新增研究资源"
+   ]
+  },
+  "sha": "54583e113c85",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a557c001e01d": {
+  "identity": {
+   "one_liner": "基于 Go 与 BubbleTea 的多数据库 SQL 查询管理 CLI 工具",
+   "review": "squix 是一个用 Go 编写、以 BubbleTea 构建 TUI 的命令行工具，用于管理和执行跨多种数据库的 SQL 查询。它提供查询暂存库、键盘导航的结果表格、多格式结果导出和 shell 补全；支持 PostgreSQL、MySQL、SQLite、ClickHouse、DuckDB 等 10 种数据库。项目目前处于 beta 阶段，通过 go install、Homebrew、Nix 等方式安装。",
+   "highlights": [
+    "同一二进制支持 PostgreSQL、MySQL、MariaDB、SQL Server、SQLite、Oracle、ClickHouse、Firebird、DuckDB、Snowflake 等数据库",
+    "提供查询暂存（Query Stash），可保存、搜索并运行常用 SQL，结果支持键盘滚动与更新、删除操作",
+    "支持将结果导出为 CSV、JSON、Markdown、HTML，并为 bash/zsh/fish 提供含已存查询与连接的动态补全"
+   ],
+   "use_cases": [
+    "在终端中跨多种数据库执行和管理常用 SQL 查询",
+    "通过 $EDITOR 编辑查询并借助 shell 补全提升命令行操作效率",
+    "通过 SKILL.md 让 AI 编码代理以非交互方式运行 SQL 查询"
+   ]
+  },
+  "sha": "a557c001e01d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ebb94a2654a7": {
+  "identity": {
+   "one_liner": "基于FS-XML格式的桌面AI补丁编排器，将网页AI对话变为可控的多文件代码编辑代理",
+   "review": "这是一个桌面应用（Python+FastAPI+Vue 3+PyWebView），用于在网页AI聊天与本地磁盘之间建立受控的编辑通道：用户在文件树中标记文件为可写/只读，程序生成 context_dump.txt 供聊天模型读取，再把AI返回的FS-XML补丁粘贴回应用一次性应用，写入前有沙箱校验。历史记录存于SQLite，支持按文件回滚、失败补丁一键复制及项目快照。面向需要在网页聊天中做批量代码修改并保留人工审核环节的开发者。",
+   "highlights": [
+    "提供两级忽略系统（fsignore_global 与 .fsignore）排除 node_modules/、.venv/ 等目录，并支持二进制文件跳过与测试文件排除选项",
+    "实现 FS-XML v2.0 解析与沙箱，包含 <fs_create>/<fs_edit> 命令、路径穿越防护、逐文件写权限校验和 CORS 过滤",
+    "在 SQLite 中保存逐文件回滚历史，检测AI补丁后的手工编辑并告警；支持项目快照与 fs_orchestrator_config.json 导出导入"
+   ],
+   "use_cases": [
+    "在无API计费的网页AI聊天（Gemini、ChatGPT、Claude 等）中进行多文件代码修改，避免手动逐段复制粘贴",
+    "按任务划分 Profile（如仅后端文件入上下文），或通过只读标记与接口导出隔离已完成模块",
+    "应用AI补丁前保留快照，失败时将出错的 fs_search/fs_replace 块复制回聊天交由模型修正"
+   ]
+  },
+  "sha": "ebb94a2654a7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d4086e6546a": {
+  "identity": {
+   "one_liner": "YDB 的 TypeScript/JavaScript SDK，采用模块化多包结构，支持类型安全 YQL 查询。",
+   "review": "该项目是 YDB 数据库的 JavaScript/TypeScript 客户端 SDK，按功能拆分为多个 npm 包：core 提供连接，query 提供 YQL 查询与事务，另有 coordination、value、auth、retry 等包。面向在 Node.js（CI 覆盖 22/24/26，Node 20.19+ 为尽力兼容）、Bun、Deno 环境中使用 YDB 的开发者。查询通过 tagged templates 实现参数绑定，v6 包目标 ES2022。",
+   "highlights": [
+    "通过 tagged templates 编写类型安全 YQL 查询，自动绑定参数",
+    "提供事务 API（sql.begin），并按包划分连接、查询、协调节点、认证、重试等能力",
+    "查询示例使用 @ydbjs/value 包定义 YDB 类型（如 Optional、Int64）"
+   ],
+   "use_cases": [
+    "在 Node.js/Bun/Deno 环境中通过参数化 YQL 查询读写 YDB 数据",
+    "使用分布式信号量等协调功能",
+    "结合 @ydbjs/retry 实现自定义重试策略、@ydbjs/auth 配置多种认证方式"
+   ]
+  },
+  "sha": "2d4086e6546a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54f7caf21c4b": {
+  "identity": {
+   "one_liner": "基于 MariaDB/MySQL 与安全 Cookie 的 Go 用户状态与权限中间件",
+   "review": "PermissionSQL 是一个 Go 语言 HTTP 中间件库，用于跟踪用户、登录状态与权限，用户信息存储在 MariaDB/MySQL 数据库中，密码默认以 bcrypt 哈希存储。它通过 Rejectd/Rejected 方法拦截请求，内置 public/user/admin 三级权限及默认路径规则，可用 Clear() 清空后自定义。适用于需要注册确认、登录管理功能的 Go Web 项目，要求 Go 1.17+。",
+   "highlights": [
+    "使用安全 Cookie 存储用户信息，数据保存于 MariaDB/MySQL，支持本地（New）与远程（NewWithDSN）连接",
+    "支持用户注册、确认码确认、登录/登出、管理员设置及用户属性读写，密码默认 bcrypt 哈希并兼容 sha256",
+    "内置 Negroni、Martini、Gin、Macaron 适配，且全部基于标准 http.HandlerFunc，可配合其他框架使用"
+   ],
+   "use_cases": [
+    "为 Go Web 应用添加用户注册、邮箱确认与登录状态管理",
+    "按路径前缀控制页面访问（如 /admin 需管理员、/data 需登录用户）",
+    "需要将用户与权限数据持久化到已有 MariaDB/MySQL 数据库的项目"
+   ]
+  },
+  "sha": "54f7caf21c4b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6083c5efa73c": {
+  "identity": {
+   "one_liner": "自托管的团队文档检索与引用式问答系统，基于 Rust 后端与 PostgreSQL/pgvector。",
+   "review": "IronRAG 是一个面向团队与 AI 代理的自托管文档搜索与问答系统，支持在 Web 应用、REST 或 MCP 客户端中检索文档并获取带引用的答案。后端为 Rust，数据存储使用 PostgreSQL 与 pgvector，原始文件可存于本地卷或 S3 兼容存储，提供 Docker Compose 与 Kubernetes 部署方式，最低配置要求 4 vCPU 和 6 GiB 内存，许可证为 MIT。",
+   "highlights": [
+    "提供 grounded_answer 生成带来源引用的答案，也可仅检索文档片段并阅读原文",
+    "支持 REST API 与 MCP 协议接入，可从 AI 客户端调用",
+    "提供 BookStack、Confluence、YouTrack 及 Git 仓库的连接器同步，支持 Docker Compose 与 Kubernetes 部署"
+   ],
+   "use_cases": [
+    "团队内部知识库的文档检索与问答",
+    "为 AI 代理或 MCP 客户端提供带引用的文档检索接口",
+    "同步 Confluence、BookStack、YouTrack、Git 等已有内容源构建知识库"
+   ]
+  },
+  "sha": "6083c5efa73c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21074c586908": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Postgres 的加密及 DeFi MCP 工具目录 REST API，含信任评分",
+   "review": "Lyra Registry 是一个自托管的 REST API，用于编目、评分并提供加密货币与 DeFi MCP 工具的元数据，提供搜索、过滤、趋势排行和提交审核队列，面向需要索引 MCP 工具信息的开发者。评分基于九项加权检查得出 A/B/F 等级，写操作需 Bearer 密钥。需注意数据库须使用 Neon 的 Postgres，且仓库许可证为专有的全权保留许可，并非开源。",
+   "highlights": [
+    "提供全文搜索及按分类、链、协议、等级、API-key、标签过滤，支持排序和分页",
+    "每条工具按九项加权检查计算得分，给出 A、B 或 F 信任等级",
+    "支持通过 npm run db:seed 从运行中的 MCP 服务器导入 tools/list，无服务器时可回退到 7 个示例工具"
+   ],
+   "use_cases": [
+    "自托管一个可搜索、可过滤的加密与 DeFi MCP 工具元数据目录",
+    "通过 A/B/F 信任等级筛选符合阈值要求的 MCP 工具",
+    "收集社区提交的工具来源 URL，经队列审核后入库"
+   ]
+  },
+  "sha": "21074c586908",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66b7b8c147c8": {
+  "identity": {
+   "one_liner": "面向 AI 代理的记忆引擎，基于认知来源标记与信任策略管理可行动记忆。",
+   "review": "ContextDB 是一个 Python 记忆引擎（Apache-2.0，Python 3.10+），为 AI 代理提供事实、经验、工作三层记忆。每条记忆携带认知来源（user_stated/agent_inferred/third_party）、置信度与时效字段；动作前通过 recall_for_action() 按 TrustPolicy 策略过滤，未确认事实标记 requires_confirmation。依赖 SQLite + NumPy，Postgres/FAISS 可选，提供 LangChain 与 OpenAI Agents 适配器。",
+   "highlights": [
+    "记忆带认知来源、置信度、独立佐证与时效字段（valid_from/valid_until/superseded_by），支持 as-of 查询与动作前门控",
+    "检索融合四类图（语义/时间/因果/实体）经 RRF 合并，支持 BM25 与向量检索；PII 在嵌入前脱敏，写读删记录于哈希链审计日志",
+    "提供确定性 evolve() 生命周期操作、add_fast 免 LLM 写入路径，及 LangChain/OpenAI Agents/Pipecat/LiveKit/MCP 集成"
+   ],
+   "use_cases": [
+    "构建需要区分用户意愿与已确认事实、动作前需验证信息的对话或语音代理",
+    "需要多会话持久记忆、时间敏感查询（如'上周二'）与实体级检索的代理应用",
+    "对 PII 处理、留存 TTL、审计与被遗忘权删除有合规要求的记忆系统"
+   ]
+  },
+  "sha": "66b7b8c147c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9779ebb4b277": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Turborepo 的全栈应用起步套件，内置认证与环境变量校验机制",
+   "review": "Vazen 是一个 monorepo 形式的全栈应用起步模板，基于 Next.js v16、React v19、TypeScript、Tailwind CSS v4 构建，通过 Drizzle ORM 连接 PostgreSQL，并集成 Better-Auth 认证、oRPC 接口层。其特色在于环境变量管理：以 .env.schema 声明变量并生成类型化 env.ts，可经 Infisical 按环境注入密钥，避免真实密钥进入仓库。适用于需要从零搭建生产向 Web 应用的开发者。采用 MIT 许可证发布。",
+   "highlights": [
+    "使用 Turborepo 管理 monorepo，包含 web 与 docs 两个应用，通过 portless 以本地主机名而非端口运行开发服务器",
+    "环境变量采用 .env.schema 声明加 pnpm env:codegen 生成类型化 env.ts 的方式，支持经 Infisical 按 development/staging/production 环境注入密钥",
+    "集成 Better-Auth 认证、oRPC（含 OpenAPI 支持）、Drizzle ORM、PostgreSQL，并配有 oxlint/oxfmt/commitlint/lefthook/Playwright 等开发工具链"
+   ],
+   "use_cases": [
+    "以此为骨架启动新的 Next.js 全栈 Web 应用项目",
+    "团队需要集中式密钥管理与类型化环境变量校验的开发流程",
+    "本地开发需跨机器访问（经 Tailscale tailnet）或使用自定义本地主机名调试 OAuth 回调 URL"
+   ]
+  },
+  "sha": "9779ebb4b277",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c1a173452cb": {
+  "identity": {
+   "one_liner": "基于 Flask 的被动式网站安全配置分析器，输出 0–100 评分与报告",
+   "review": "WebGuard 是一个运行在本地的网站安全配置检查工具，输入 URL 后对 TLS 证书、安全响应头、Cookie 属性、重定向链和 DNS 记录做被动检测，生成 0–100 评分、等级、风险分级及 JSON/HTML 报告。扫描前要求通过 DNS TXT 记录或 .well-known 文件验证目标所有权；内置 SSRF 防护与资源限制，数据存于 SQLite。适用于站点所有者的配置自查，不做漏洞利用。",
+   "highlights": [
+    "检查 TLS 证书有效期、7 类安全响应头、Cookie 的 Secure/HttpOnly/SameSite 属性、重定向链及 A/AAAA/MX/NS/TXT DNS 记录",
+    "扫描前强制所有权验证（DNS TXT 或 /.well-known/webguard.txt 文件），并内置 SSRF 防护与响应大小、重定向数、并发数限制",
+    "扫描结果存入 SQLite，支持历史检索、按风险过滤，可导出 JSON 或独立 HTML 报告，并提供 REST API"
+   ],
+   "use_cases": [
+    "网站所有者或运维人员定期自查站点的 TLS 与安全响应头配置",
+    "在本地环境中对自有域名批量扫描并留存历史报告（JSON/HTML）",
+    "通过 API 将配置检查集成到内部运维脚本中"
+   ]
+  },
+  "sha": "4c1a173452cb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85665c04f079": {
+  "identity": {
+   "one_liner": "自托管的开源员工监控与工时追踪平台，含跨平台客户端与仪表盘",
+   "review": "openv360 是一个自托管的开源员工监控与时间追踪平台，供团队管理者在自有服务器上部署，追踪工时、应用活动、截图与考勤。架构为 Rust+Tauri 桌面客户端（Windows/macOS/Linux）、Node+Fastify 服务端与 PostgreSQL，配 React 仪表盘。当前为 v0.1.0 beta，1.0 前可能存在破坏性变更；客户端仅在上班打卡期间记录，空闲检测仅用系统空闲计时器，不做键盘记录。",
+   "highlights": [
+    "支持 Windows/macOS/Linux 跨平台客户端，可配置间隔截图、多显示器拼接捕获，支持模糊与保留清理策略",
+    "服务端通过 Docker Compose 一键部署，支持 Caddy 自动 HTTPS 或接入已有 nginx/Traefik 反向代理",
+    "客户端离线时本地排队并在恢复后重传，内置自更新机制；支持 Slack/webhook/邮件告警与 CSV 报表导出"
+   ],
+   "use_cases": [
+    "需要在自有服务器上记录员工工时、考勤与应用活动数据的远程/混合团队管理",
+    "需要按团队配置应用生产力分类规则并生成报表（可导出 CSV 用于薪酬核算）的场景",
+    "需要对监控软件做白标定制（改名、配色、Logo）的内部部署场景"
+   ]
+  },
+  "sha": "85665c04f079",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

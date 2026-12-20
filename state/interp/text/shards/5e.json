@@ -3830,5 +3830,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "e491d2260e94": {
+  "identity": {
+   "one_liner": "PostgreSQL 审计扩展，基于标准日志设施提供会话与对象级审计日志",
+   "review": "pgAudit 是一个 PostgreSQL 扩展，通过标准日志设施输出详细的会话审计和对象审计日志，日志包含语句类型、对象类型和全限定名，便于检索特定语句。面向需要满足政府、金融或 ISO 认证审计要求的数据库用户。它支持 PostgreSQL 15 及以上版本，需以超级用户加载到 shared_preload_libraries 并执行 CREATE EXTENSION，配置仅限超级用户修改。日志量可能很大，需评估磁盘与性能影响。",
+   "highlights": [
+    "提供会话审计与对象审计两种日志模式，按 READ/WRITE/FUNCTION/ROLE/DDL/MISC 等类别配置记录范围",
+    "对 DO 块内的动态语句记录子语句明细，包含语句类型、对象类型和全限定对象名",
+    "可配置为 SELECT 和 DML 语句中每个引用关系生成独立日志条目，并支持记录参数值和行数"
+   ],
+   "use_cases": [
+    "需要生成审计日志以满足政府、金融或 ISO 认证合规要求的 PostgreSQL 环境",
+    "审计人员需按表名或对象名检索特定操作记录（含动态生成的 DDL）的场景",
+    "希望通过对象审计只记录指定关系以控制日志量的部署"
+   ]
+  },
+  "sha": "e491d2260e94",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85ef15596ef0": {
+  "identity": {
+   "one_liner": "以 C ABI 加载扩展为 SQLite FTS5 提供 Lindera 形态素分词器",
+   "review": "lindera-sqlite 是一个 SQLite 可加载扩展，向 FTS5 注册 lindera_tokenizer 分词器，用于中文、日文、韩文全文检索。可通过预编译包加载，或用 cargo 的 embed-* 特性构建并内嵌 IPADIC、UniDic、ko-dic、CC-CEDICT、Jieba 等词典。要求 SQLite 3.20.0 及以上且启用 FTS5；配置文件经 LINDERA_CONFIG_FILE 或表级 config 参数指定，7.2.0 版更改了部分配置的停用词规则，旧索引需用 rebuild 命令重建。",
+   "highlights": [
+    "作为 FTS5 自定义分词器，支持在 SQLite 全文检索中处理中文、日文、韩文",
+    "提供多种 embed-* 构建特性，可将 IPADIC、UniDic、ko-dic、CC-CEDICT、Jieba 等词典内嵌进扩展",
+    "支持表级 config 参数与 LINDERA_CONFIG_FILE 环境变量两种配置方式，以及 japanese_dependency 依存关系过滤器和 query any 查询参数"
+   ],
+   "use_cases": [
+    "需要在 SQLite 中对中文、日文、韩文文本建立全文检索索引的应用",
+    "Rust 应用通过 rusqlite 将该 crate 链接进自身二进制以使用 CJK 分词",
+    "基于依存对（bunsetsu 关系）进行日文检索排序或与 sqlite-vec 向量检索做混合搜索的场景"
+   ]
+  },
+  "sha": "85ef15596ef0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c55e6653a2b": {
+  "identity": {
+   "one_liner": "管理 muse.ai 多账号智能体舰队的本地单进程控制平面，含 2D 指挥台、REST/MCP 分发接口",
+   "review": "MUSE Studio 是一个用于管理 50+ Meta Muse (muse.ai) 账号的本地控制平面，面向需要多账号派单与监控的用户。它基于 Node.js 22 内置 node:sqlite（WAL）与 Fastify + SSE 实现单进程架构，提供 60fps 黑白双主题 2D 办公室看板；通过独立 Python Sidecar 接入真实 muse.ai 账号，支持代理分桶与浏览器扫码/Cookie 登录；内置 REST 分发接口与 12 工具 stdio MCP Server。运行需 Node.js ≥22.17 与 pnpm，真实账号接入另需 Python 3.10+，生产模式仅监听回环地址 127.0.0.1:4317。",
+   "highlights": [
+    "单进程控制面基于 node:sqlite（WAL 模式）+ Fastify + SSE，README 称 50 账号并发压测 RSS 约 85 MB、空闲 CPU < 2%",
+    "通过独立 Python Sidecar（muse-cli + curl_cffi）接入真实 muse.ai，按代理出口分桶隔离，支持直连/Clash 订阅/静态 IP 及 AES-256-GCM 跨平台凭据加密",
+    "提供受控 REST 分发接口（支持 dryRun、审计标记、单账号串行防重）与 12 工具 stdio MCP Server，内置 OpenAI/DeepSeek/Ollama 等多模型编排与分片派单"
+   ],
+   "use_cases": [
+    "需要集中查看和调度多个 muse.ai 账号状态（休眠/工作/待审批/异常）的用户",
+    "通过 n8n、外部脚本或其他 AI 编排器经 REST API / MCP 程序化提交任务",
+    "在 Windows/macOS/Linux 桌面或 Headless VPS 上本地部署多账号管理看板（VPS 经 SSH 隧道访问）"
+   ]
+  },
+  "sha": "2c55e6653a2b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70c76e541bd5": {
+  "identity": {
+   "one_liner": "基于 Next.js 16 的多租户 SaaS 启动模板，采用服务端优先架构",
+   "review": "该仓库是一个面向多租户 SaaS 的 Next.js 16 启动模板，内置登录、组织管理、RBAC、管理后台、文件上传及英语/波斯语（RTL）国际化。架构上不含客户端数据层，由 Server Component 每次请求校验会话与权限，读取走带标签的 'use cache' 函数，写入通过 Server Action 调用 Better Auth 或 oRPC 后用 updateTag 刷新。采用 pnpm + Turborepo 单仓库结构，MIT 许可，不包含计费与 CMS。",
+   "highlights": [
+    "内置认证（邮箱密码、Google、Passkey、双因素）、组织邀请与 owner/admin/member 角色控制、平台管理后台",
+    "服务端优先数据流：请求级权限校验、按用户/组织打标签的缓存读取、直传 S3/R2/MinIO 的签名上传",
+    "提供英语与波斯语 RTL 国际化、SEO（sitemap、JSON-LD、分享图）、Vitest/Playwright 测试与 CI 流水线"
+   ],
+   "use_cases": [
+    "需要组织（多租户）与角色权限体系的 SaaS Web 应用起步开发",
+    "需要同时支持英语与波斯语（RTL）界面的产品",
+    "希望通过 Use this template 复制代码后自行扩展页面、数据表与业务逻辑，而非作为依赖库升级的项目"
+   ]
+  },
+  "sha": "70c76e541bd5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8d7c19148676": {
+  "identity": {
+   "one_liner": "自托管的制品仓库服务器，存储构建产物、软件包、容器镜像与大文件。",
+   "review": "Arkvory 是一个部署在自有服务器上的制品仓库，存储构建产物、UPack/npm 包、容器镜像和 Git LFS 对象，并通过 OCI registry、Git LFS、npm registry 等协议向 CI/CD、部署代理和开发者提供下载。支持分片续传、SHA-256 校验、阶段晋升与保留策略。HA 集群仅限 Linux（需 DRBD/Pacemaker），S3 存储未实现；Pro 去重模块为可选付费组件。",
+   "highlights": [
+    "支持 OCI 容器镜像、Git LFS、npm/UPack 包与原始文件存储，单对象上限约 10 TiB，上传分片续传并以 SHA-256 校验",
+    "提供 HTTP API、arkvoryctl 命令行客户端、TypeScript SDK 与支持 11 种语言的 Web 控制台",
+    "支持备份代理、保留策略、配额、镜像站点与基于 DRBD/Pacemaker 的单站点高可用集群"
+   ],
+   "use_cases": [
+    "为 CI/CD 流水线和部署代理分发构建产物与版本化包",
+    "托管游戏团队的 Unity/Unreal 大文件（Git LFS）与 Unity Package Manager 依赖",
+    "自建 Docker/Podman/Helm 容器镜像仓库并管理保留与备份"
+   ]
+  },
+  "sha": "8d7c19148676",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d643737e1b78": {
+  "identity": {
+   "one_liner": "基于 Flutter 与本地 SQLite 存储的任务清单学习项目。",
+   "review": "这是一个用 Flutter 编写的待办事项应用，属于学习性质项目。应用支持添加包含标题、日期和时间的任务，并可在 New、Done、Archived 三种状态间移动任务。数据通过 sqflite 存储在设备本地 SQLite 数据库中，状态管理使用 flutter_bloc。项目适合作为 Flutter 移动开发入门参考。README 内容较简短，未包含安装部署说明。",
+   "highlights": [
+    "支持添加包含标题、日期和时间的任务",
+    "支持在 New、Done、Archived 三种状态间移动任务",
+    "使用 sqflite 将任务数据存储在设备本地 SQLite 数据库，状态管理采用 flutter_bloc"
+   ],
+   "use_cases": [
+    "学习 Flutter 移动应用开发流程",
+    "学习 flutter_bloc 状态管理模式的用法",
+    "学习 sqflite 本地数据库的读写操作"
+   ]
+  },
+  "sha": "d643737e1b78",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "646cad4f1550": {
+  "identity": {
+   "one_liner": "自托管 Logseq 风格大纲笔记，Rust + SQLite 单二进制实现",
+   "review": "Blockseq 是一个自托管的大纲笔记服务，采用 Rust 编写、SQLite 存储，编译为单个二进制文件并通过浏览器访问。它实现块引用、页面链接、标签、任务面板、加密块等功能，每个页面同时写出 Logseq 风格 Markdown 文件。部署需 Rust 1.88+，仅支持 Linux，可配合 Caddy 提供 HTTPS。该项目为参考 Logseq 行为的重写实现，与 Logseq 无隶属关系。",
+   "highlights": [
+    "支持嵌套块、日志、[[链接]]、#标签、块引用和链接引用",
+    "#Encrypted 块在浏览器端加密，服务器只存储密文",
+    "每个工作簿含独立数据库与 Markdown 文件，页面同步写出 Logseq 风格 Markdown"
+   ],
+   "use_cases": [
+    "在自有服务器或 VPN 内通过浏览器管理笔记与日志",
+    "需要笔记以纯 Markdown 文件形式落盘的场景",
+    "浏览器端加密、服务器不可读内容的私人笔记存储"
+   ]
+  },
+  "sha": "646cad4f1550",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0bebc494d8f": {
+  "identity": {
+   "one_liner": "单容器自托管 pastebin，用 Tailscale 身份登录，Go 与 SQLite 实现",
+   "review": "Paste 是一个自托管 pastebin，用于分享代码、日志和配置文件。它以单个 Docker 容器运行，内含 SQLite 数据库和嵌入式 Tailscale 节点，通过 Tailscale 设备所有者身份登录，允许列表内用户创建粘贴，任何拿到链接的人无需 Tailscale 账号即可读取。支持语法高亮、⌘K 全文搜索和可配置的过期策略。部署需要 Docker Compose、HTTPS 反向代理及启用 MagicDNS 的 tailnet。",
+   "highlights": [
+    "单个 Docker 容器内置 SQLite 与嵌入式 Tailscale 节点，需 HTTPS 反向代理和 MagicDNS tailnet",
+    "支持按标题或内容搜索的私有粘贴库，共享链接仅显示粘贴内容",
+    "过期时间可配置：默认 30 天，可永久保留或首次查看后删除；提供 Raw 文本与语法高亮"
+   ],
+   "use_cases": [
+    "在 tailnet 内部团队间分享代码片段、日志和配置文件",
+    "需要登录方可写入、链接可公开读取的受控粘贴服务",
+    "需要按内容检索个人粘贴历史的场景"
+   ]
+  },
+  "sha": "e0bebc494d8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ca6c81c05c2a": {
+  "identity": {
+   "one_liner": "面向 Windows 的离线 Markdown+SQL 取数脚本归档编辑器",
+   "review": "Tabularium 是一个 Windows 平台的离线数据提取脚本编辑器，用 Markdown 记录需求并嵌入 SQL，按年份/项目归档。它不连接数据库、不执行 SQL，以 Python 为后端、Chrome 独立窗口运行且只监听 127.0.0.1，数据保存在 exe 旁的 data/ 目录。适合需要本地留存取数记录与周报留痕的个人或小团队，以 MIT License 发布。",
+   "highlights": [
+    "支持 Markdown 即时渲染与 SQL 高亮，覆盖 GBase 9.5、Oracle、MySQL、GaussDB 四种方言",
+    "提供按年/项目归档、全工作区搜索、TABLE.COLUMN 字段级反查、本地历史快照与每周留痕",
+    "单文件便携 exe 运行，只监听 127.0.0.1，不上传文件、不依赖账号或云服务"
+   ],
+   "use_cases": [
+    "在内网/离线环境中保存含需求、口径、结论与 SQL 的同一篇 Markdown 取数记录",
+    "按年份/项目翻查历史取数案例，并进行全文与字段级检索",
+    "生成本周留痕/周报，统计保存次数、文件、行数及 Top 表名/标签"
+   ]
+  },
+  "sha": "ca6c81c05c2a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

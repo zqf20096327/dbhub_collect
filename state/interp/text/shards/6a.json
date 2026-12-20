@@ -3601,5 +3601,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b9adc7df658f": {
+  "identity": {
+   "one_liner": "基于 OCI8 扩展的 Laravel Oracle 数据库驱动",
+   "review": "该包是 Laravel 的 Oracle 数据库驱动，扩展 Illuminate/Database 并通过 PHP OCI8 扩展与 Oracle 通信。适用于需要在 Laravel 中连接 Oracle 的项目，覆盖 Laravel 5.1 至 13.x。支持按 Oracle 版本（11g–21c）启用对应特性、BLOB 流式读写、JSON 查询，并提供 Schema Builder 兼容层；部分功能有版本下限，如 JSON 路径更新需 19c+。",
+   "highlights": [
+    "扩展 Illuminate/Database，通过 OCI8 扩展连接 Oracle，兼容 Laravel 5.1–13.x",
+    "按 DB_SERVER_VERSION 配置适配 Oracle 11g 至 21c，如 12c+ identity 列、19c+ JSON 路径更新",
+    "支持 BLOB 流式绑定与读取、JSON 查询，Schema Builder 覆盖表/列/索引/外键等操作"
+   ],
+   "use_cases": [
+    "在 Laravel 应用中读写 Oracle 数据库",
+    "对 Oracle 表执行迁移与 Schema 管理",
+    "需流式处理 BLOB 大文件或查询 Oracle JSON 列的场景"
+   ]
+  },
+  "sha": "b9adc7df658f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "800afff8a087": {
+  "identity": {
+   "one_liner": "开源软件可复现漏洞数据集，通过 Docker 镜像提供可复现的漏洞环境",
+   "review": "ARVO 是基于 OSS-Fuzz 构建的大规模可复现漏洞数据集，包含 311 个项目的 6100 余个真实漏洞。每个漏洞以 Docker 镜像形式发布，可在漏洞版本和修复版本间切换。使用者需通过 docker run 命令运行交互镜像；完整重建数据库则需配置 gcloud 凭据。README 提及 MSAN 在 ASLR 开启时部分漏洞无法复现。",
+   "highlights": [
+    "提供 311 个开源项目中 6100 余个漏洞的可复现 Docker 镜像及元数据，发布于 Docker Hub 与 Hugging Face",
+    "支持通过 docker run 命令复现、重新编译漏洞版本与修复版本",
+    "论文被 IEEE EuroS&P 2026 接收，源代码与数据集公开在 GitHub"
+   ],
+   "use_cases": [
+    "需要稳定复现真实开源漏洞以进行安全研究的场景",
+    "漏洞补丁定位与修复相关自动化工具的实验数据来源",
+    "软件脆弱性分析与安全教学演示"
+   ]
+  },
+  "sha": "800afff8a087",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4d631a54b2b": {
+  "identity": {
+   "one_liner": "基于 NestJS + Ink TUI 的 TypeScript 授权安全测试自动化工作区",
+   "review": "Secbot 是一个面向授权安全测试的 AI 自动化工作区，采用 NestJS 后端、Ink 终端 UI 与 Tauri 桌面端，数据存储使用 SQLite。它通过多智能体编排执行规划、工具调用与汇总，支持 MCP 双向集成（可作为 MCP 服务器或 ACP 外部代理），内置 web、网络、OSINT、防御与报告类安全工具模块。项目仅在 release 分支维护，敏感工具默认隐藏，需 HITL 审批。README 声明仅限授权测试、研究与教育用途。",
+   "highlights": [
+    "提供 secbot、secbot-server、secbot-mcp、secbot-acp 四个二进制，分别用于启动 TUI、纯后端 API、stdio MCP 服务器与 ACP 外部代理",
+    "支持 MCP 双向集成：可注册进 Claude Code / Codex，也可通过 mcp_call 调用外部 stdio MCP 服务器",
+    "内置 15 项标准基准测试套件（基于 DVWA 与 Juice Shop 实验容器），通过 npm run bench 评估 Pass@1、token 消耗、工具轮次与沙箱合规性"
+   ],
+   "use_cases": [
+    "对自有或获授权目标进行渗透测试与漏洞评估的自动化流程编排",
+    "将安全工具作为 MCP 服务器接入 Claude Code / Codex 等 AI 编码环境",
+    "通过基准测试套件在标准化靶场（DVWA、Juice Shop）上评估安全代理性能"
+   ]
+  },
+  "sha": "a4d631a54b2b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6fb95de87f4": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 的 OpenTelemetry 信号存储系统",
+   "review": "oteldb 是一个面向指标、追踪与日志的 OpenTelemetry 信号存储系统，数据写入 ClickHouse，也支持嵌入式存储引擎单二进制运行。提供 Prometheus remote write、OTLP gRPC 等接入方式，并实现 PromQL、TraceQL、LogQL 查询接口，可在 Grafana 中查看。适用于希望以 OTel collector 接入多种协议、并用 SQL 列式存储统一存放三类遥测数据的场景；profiles 后端目前仅嵌入式引擎支持。",
+   "highlights": [
+    "支持 PromQL（宣称 547/548 合规测试通过）、TraceQL、LogQL 查询语言",
+    "接入协议包含 Prometheus remote write（含 exemplars）与 OTLP gRPC",
+    "可用 --embedded 以自包含单二进制运行，无需外部 ClickHouse 依赖"
+   ],
+   "use_cases": [
+    "通过 OpenTelemetry collector（支持 90+ 协议）统一采集指标、追踪与日志并集中存储",
+    "使用 docker compose 一键启动 oteldb + ClickHouse + Grafana 的本地可观测性环境",
+    "嵌入式引擎用于本地开发、测试或小型单节点部署"
+   ]
+  },
+  "sha": "d6fb95de87f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d15fbc98551": {
+  "identity": {
+   "one_liner": "框架无关的数据同步方案，自动连接数据库/API 与本地存储并内置乐观 UI",
+   "review": "Magnetar 是一个框架无关的数据同步方案，可将任意数据库或 API 与本地缓存数据存储自动连接，并内置乐观 UI（optimistic-UI）。开发者通过 npm 安装使用；其文档由 VitePress 编写，托管于 Cloudflare Workers 静态资源。Firestore 相关插件依赖 Firebase。",
+   "highlights": [
+    "框架无关，自动连接任意数据库/API 与本地缓存数据存储",
+    "内置乐观 UI 支持",
+    "文档基于 VitePress 构建并部署为 Cloudflare Workers 静态资源"
+   ],
+   "use_cases": [
+    "需要在前端本地数据存储与远程数据库/API 之间自动同步的应用",
+    "希望实现乐观 UI 更新的前端项目",
+    "不依赖特定前端框架的全局状态管理场景"
+   ]
+  },
+  "sha": "6d15fbc98551",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3cbdde1c3d41": {
+  "identity": {
+   "one_liner": "把 QQ 群讨论沉淀为可搜索知识库并提供 MCP 接口的自托管 Node.js 机器人",
+   "review": "该仓库实现一个 QQ 群机器人：通过 NapCat 接入群聊，@ 提问时结合群上下文、知识库语料与附件生成回答，并将审核脱敏后的讨论整理为公开知识库网页、检索服务和只读 /mcp 接口。运行依赖 Linux VPS、Node.js 24 与 SQLite，模型接口支持 DeepSeek、Gemini 及 OpenAI 兼容格式。部署采用配置即文档方式，配置模板与 systemd/Caddy 部署脚本位于仓库内。",
+   "highlights": [
+    "通过 NapCat 经单出站 WebSocket 接入 QQ 群，无需公网入站端口",
+    "自动过滤闲聊、隐去群名与昵称，生成公开讨论页与每日/每周简报",
+    "提供全站检索与 /mcp 服务端，可在 Claude Code、Cursor、Codex 中检索问答"
+   ],
+   "use_cases": [
+    "技术社群沉淀 QQ 群讨论为可检索的公开知识库",
+    "让 AI coding agent 通过 MCP 检索社区问答语料",
+    "自托管场景下的群问答机器人与图文卡片回复"
+   ]
+  },
+  "sha": "3cbdde1c3d41",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37552b5e46f9": {
+  "identity": {
+   "one_liner": "基于 SlateDB 对象存储的 Datalog 三元组数据库，支持历史与增量查询",
+   "review": "Triplox 是一个受 Datomic 启发的通用数据库，以对象存储（S3）为单一事实来源，底层使用 SlateDB 键值存储，提供 ACID 事务与 Datalog 查询语言。增量查询基于 Feldera 的 DBSP 实现，可动态订阅结果变更。当前为 Alpha 阶段，索引编码未稳定，暂不支持递归规则与 schema 更新，面向可接受实验性软件的用户。",
+   "highlights": [
+    "支持增量 Datalog 查询，注册后持续推送结果集的增减元组（+/-），增量与标准查询使用相同语法（含 or、not、聚合等）",
+    "采用客户端/服务器架构，单写者多读者，读写分离，查询在服务端执行",
+    "提供 Rust、Clojure、Java 客户端，服务器使用 HTTP/2 与自定义 MessagePack 编码"
+   ],
+   "use_cases": [
+    "需要以对象存储（S3）为存储层部署的 OLTP 型 Datalog 应用",
+    "读多写少且需持续订阅查询结果变更（如库存低量监控）的场景",
+    "需要基于历史事务快照执行查询的应用"
+   ]
+  },
+  "sha": "37552b5e46f9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdd31e10cc86": {
+  "identity": {
+   "one_liner": "自托管家庭日记应用，逐人加密存储，支持 AI 整理与单日分享。",
+   "review": "nexdiary 是一个自托管的多人家庭日记服务，基于 Docker 部署，后端为 FastAPI。每位成员的日记在数据库中加密存储，管理员可管理账号但无法读取内容；支持 TOTP/Passkey 二次验证、单日按人分享、Immich 照片接入、时间胶囊、年度 PDF 导出，以及仅用于整理文字而非代写的 AI。首个账号由日志中的 setup code 创建。",
+   "highlights": [
+    "日记内容在数据库中逐人加密，管理员可管理账号但不能读取日记；支持 TOTP、Passkey、已登录设备列表等二次验证与登录安全机制",
+    "每日时间线笔记、1-10 数值打分、写作提示、模板、统计（streak、日历热图、七日均值）、时间胶囊与年度 PDF 书导出",
+    "照片可上传或从 Immich 读取，去除位置与相机信息后重新编码存储；附件支持视频、录音、PDF，HEVC 可在服务端转 H.264"
+   ],
+   "use_cases": [
+    "家庭在自有服务器上共同使用：各成员日记互相隔离，可按日选择分享给指定成员",
+    "Homelab 用户通过 docker compose 部署，配合反向代理、https 与 OpenID Connect（如 authentik）发布到互联网",
+    "与 Immich 相集成，日记中直接引用自托管照片库中的图片"
+   ]
+  },
+  "sha": "bdd31e10cc86",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3173ae949aab": {
+  "identity": {
+   "one_liner": "基于 Zig、GoogleSQL 分析器与 SQLite 实现的 BigQuery 模拟服务器",
+   "review": "ZigQuery 是一个本地运行的 BigQuery 模拟器服务器，通过 Docker 镜像分发，启动时指定项目名即可运行。其查询引擎复用 GoogleSQL 的 C++ 查询分析器，并借助 Zig 原生链接 C 的能力完成集成。加载数据仅支持指向 Cloud Storage 模拟器（如 fake-gcs-server）的 gs:// URI，不能读取真实 Cloud Storage；单次加载上限 256 MiB，加载期间服务器不响应其他请求。适用于本地开发与测试。",
+   "highlights": [
+    "提供 Docker 镜像，通过挂载 /data 卷在重启间保留数据",
+    "复用 GoogleSQL 的 C++ 查询分析器作为查询引擎核心",
+    "支持从 Cloud Storage 模拟器加载 CSV 与换行分隔 JSON，单任务上限 256 MiB，支持含一个 * 通配符的 URI"
+   ],
+   "use_cases": [
+    "本地开发与测试中模拟 BigQuery 服务，配合 fake-gcs-server 等 GCS 模拟器加载测试数据",
+    "需要本地持久化数据的模拟查询服务，通过挂载卷保存 SQLite 数据库文件",
+    "替代依赖真实 Google Cloud 服务的测试流程"
+   ]
+  },
+  "sha": "3173ae949aab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd6ce98c0a77": {
+  "identity": {
+   "one_liner": "基于 ZoneTree 存储的关系型数据库服务器，支持多路复用 SQL 会话与 TCP/Unix 套接字二进制协议",
+   "review": "ZoneTree.Sql.Server 是一个以 `ztsqld` 独立进程或进程内宿主方式运行的关系型数据库服务器，运行 ZoneTree.Sql 引擎，默认可串行化隔离的 ACID 事务与 MVCC，支持并发写者与并行查询。通过 TCP 或 Unix 域套接字上的语言无关二进制协议提供服务，单连接可多路复用多个 SQL 会话；可用 ztsql 命令行或 .NET 客户端（原生 API、ADO.NET、Dapper）连接，服务器与客户端库支持 Native AOT 与裁剪。通过 dotnet tool 安装，需 .NET 10 SDK 或以上。",
+   "highlights": [
+    "单连接多路复用多个并发 SQL 会话，每个会话有独立事务与一致数据视图",
+    "支持连接、CTE、窗口函数、索引、约束、触发器与视图，默认可串行化隔离，可选择快照隔离",
+    ".NET 客户端支持预编译语句、集合参数、流式结果、语句取消，服务器与客户端库支持 Native AOT 与 trimming"
+   ],
+   "use_cases": [
+    "checkout 服务写入与仪表盘聚合查询同时进行的多会话并发场景",
+    "通过 dotnet tool 全局安装快速搭建本地或远程 SQL 服务",
+    "在 .NET 应用内嵌服务器进程并向远程客户端开放同一数据库"
+   ]
+  },
+  "sha": "bd6ce98c0a77",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f75a8aa29c05": {
+  "identity": {
+   "one_liner": "自托管的 A 股监控与决策支持系统，基于 FastAPI+SQLite 本地运行",
+   "review": "面向 A 股个人研究者的自托管系统，提供行情监控、表达式策略回测、交易记账、绩效复盘，并内置基于 ReAct 模式的 AI 分析 Agent（需自备 OpenAI 兼容 API Key）。后端 FastAPI + SQLite，前端为原生 JS 单页。提供 Windows 免安装绿色版与 Docker 部署；默认纯 HTTP，仅限学习研究，不构成投资建议。",
+   "highlights": [
+    "行情数据支持多源自动降级（腾讯/雪球/东方财富/AkShare，可选商业 SDK 兜底），带熔断与健康度展示",
+    "策略回测支持 AST 白名单表达式求值、IC/ICIR 因子检验、walk-forward 样本外测试与次日开盘撮合（含费率/滑点）",
+    "AI Agent 通过 30+ 语义工具转调现有服务，SSE 流式输出工具调用轨迹，买卖类结论强制先取证"
+   ],
+   "use_cases": [
+    "个人在本地或私有服务器上自持数据地监控 A 股自选股并接收钉钉/飞书/企微/邮件通知",
+    "对自定义表达式策略进行因子有效性检验与含费率滑点的回测",
+    "逐笔记录交易并复盘净值曲线、最大回撤、夏普等绩效指标"
+   ]
+  },
+  "sha": "f75a8aa29c05",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99daa495589c": {
+  "identity": {
+   "one_liner": "可自托管的个人知识库平台，集成 Markdown 笔记、图谱与 RAG 问答",
+   "review": "Knowledge Lab 是一个可自托管的个人知识管理系统，提供 Markdown 笔记、多级文件夹、标签检索、引用反向链接、关系图谱与附件管理。智能问答支持知识库检索问答，回答带原文引用和 PDF 页码核对；默认无模型配置时可用关键词检索。前后端分离：React/TypeScript 前端，FastAPI + PostgreSQL 后端，支持 Docker Compose 部署，采用 MIT 许可证。",
+   "highlights": [
+    "Markdown 笔记支持实时预览、数学公式、代码块、版本历史恢复、收藏置顶与回收站，文档可多标签且支持子串搜索与相关度排序",
+    "文档引用、反向链接及关系图谱数据源自 PostgreSQL，附件（图片/PDF/DOCX/HTML）字节与文档关系同库保存，支持 ZIP 导出与 pg_dump 整库备份",
+    "智能问答含日常对话、分析推理、知识库问答三种模式，回答带编号引用可核对原文，支持限定目录/标签/单篇检索范围，可接入 OpenAI 兼容接口或 Ollama"
+   ],
+   "use_cases": [
+    "需要自托管、数据存于本地 PostgreSQL 的个人 Markdown 知识库与文档管理",
+    "基于个人笔记和 PDF 附件进行带引用溯源的检索问答（RAG）",
+    "作为 FastAPI + React + PostgreSQL 全栈工程的参考学习案例"
+   ]
+  },
+  "sha": "99daa495589c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

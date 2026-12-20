@@ -3617,5 +3617,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a3a221faf9d8": {
+  "identity": {
+   "one_liner": "基于 ClickHouse 等存储的一体化可观测性栈，兼容 Loki、Prometheus、Tempo、Pyroscope API",
+   "review": "Gigapipe（前称 qryn）是一个覆盖日志、指标、追踪与性能剖析的可观测性服务，接收 OpenTelemetry 及 Loki、Prometheus、Tempo、Influx、Datadog、Elastic 等协议的写入，并以 LogQL、PromQL、TraceQL 查询，可直接作为 Grafana 数据源使用，数据存储于 ClickHouse、DuckDB 或 GigAPI 配合 S3。README 记录了与 Tempo 在操作数范围、嵌套集编号、聚合行为等方面的具体差异，部署依赖配置环境变量与 Docker。",
+   "highlights": [
+    "支持 OpenTelemetry OTLP（HTTP/gRPC，protobuf+JSON）以及 Loki、Prometheus、Tempo/Zipkin、Pyroscope、Influx、Datadog、Elastic 等多种写入协议",
+    "实现 Loki、Prometheus、Tempo API，LogQL、PromQL、TraceQL 客户端可直接连接，并可无缝作为 Grafana 原生数据源使用",
+    "提供 TraceQL 指标端点（query_range/query），支持从追踪数据计算错误率、延迟分布与吞吐量，以及索引统计和带 limit/start 参数与 dropped_entries 反馈的增强 live-tail"
+   ],
+   "use_cases": [
+    "需要单服务同时接收日志、指标、追踪、剖析数据并统一存入 ClickHouse/S3 的自托管可观测性部署",
+    "使用 Grafana Loki/Prometheus/Tempo 数据源或 LogQL、PromQL、TraceQL 客户端查询数据的场景",
+    "基于 OpenTelemetry 埋点、无需修改现有 instrumentation 即可接入遥测数据的场景"
+   ]
+  },
+  "sha": "a3a221faf9d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a4693f0c0b4": {
+  "identity": {
+   "one_liner": "AI 智能体本地长期记忆系统，单 SQLite 文件存储，经 MCP 提供服务",
+   "review": "Mnemosyne（npm 包名 mnemosy-ai）是一个本地优先的 AI 智能体长期记忆引擎，将智能体所学内容连同来源证据存入单个 SQLite 文件。它为每条记忆记录来源与信任层级，源被更正时会 retiring 依赖该源的记录，并支持历史回放与 bisect 定位。可通过 MCP 接入 Claude Code、Cursor、Codex，也提供 TypeScript SDK、CLI 和带认证的 HTTP 服务。本地引擎无需模型 API 密钥、数据库服务器或 Docker，要求 Node.js ≥22.16，采用 MIT 许可。注意：该项目与 mnemosyne-oss/mnemosyne（Python 库）同名但无代码或维护者关联。",
+   "highlights": [
+    "每条记忆保留来源与信任层级，更正后保留被取代版本供查验",
+    "提供 bisect 命令定位将正确答案挤出检索结果的问题记录，历史信念可精确回放",
+    "同时提供 MCP 服务器、TypeScript SDK、CLI 与带认证的 HTTP 接口，本地运行无需 API 密钥或 Docker"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex 等支持 MCP 的客户端接入持久记忆",
+    "需要审计记忆来源、更正后追溯受影响记录的智能体工作流",
+    "离线环境下的本地记忆存储，不需要外部数据库服务或模型 API"
+   ]
+  },
+  "sha": "7a4693f0c0b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f94d6a3e278": {
+  "identity": {
+   "one_liner": "在 Emacs 内查询、浏览多种数据库并暂存 SQL 行编辑的交互式客户端",
+   "review": "Clutch 是一个 Emacs Lisp 编写的数据库交互客户端，面向在 Emacs 中操作数据库的开发者。它在可编辑缓冲区中运行查询，以交互式网格展示结果，并支持本地暂存行编辑后预览生成的 SQL 再提交事务。后端通过纯 Elisp 协议包连接 MySQL、PostgreSQL、XTDB、SQLite、MongoDB、Redis，JDBC 数据库（如 Oracle、SQL Server 等）则经由 Java 17+ 的 sidecar 进程访问。SQLite 依赖 Emacs 29.1+ 内置支持，无需额外驱动。",
+   "highlights": [
+    "在普通 SQL 缓冲区内运行查询区域、语句或脚本，MySQL/PostgreSQL/JDBC 后端异步执行，结果以可分页、过滤、排序的交互式网格展示",
+    "支持暂存插入、单元格编辑与删除，提交前预览生成 SQL，并可在事务或保存点内提交；可查看 PostgreSQL/MySQL/SQLite 查询计划树",
+    "连接方式分两类：纯 Elisp 协议包（mysql.el、pgsql.el、mongodb.el、redis.el）与 Java 17+ 的 clutch-jdbc-agent（启动时做 SHA-256 校验）；凭据可存于 pass 或 .authinfo.gpg，支持 SSH/TRAMP 隧道"
+   ],
+   "use_cases": [
+    "在 Emacs 中直接查询和浏览 MySQL、PostgreSQL、SQLite 等关系数据库，配合对象浏览、外键跳转与 ER 视图工作",
+    "需要批量导出查询结果为 CSV/TSV/Org 表格，或复制单元格为 INSERT/UPDATE 语句",
+    "通过 JDBC sidecar 访问 Oracle、SQL Server、DuckDB、ClickHouse、Snowflake、Cassandra 等数据库的查询与元数据浏览"
+   ]
+  },
+  "sha": "8f94d6a3e278",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1fc28a56e9d": {
+  "identity": {
+   "one_liner": "按调用者权限筛选数据库表的 Text-to-SQL schema 选择工具",
+   "review": "schemagate 是一个 Python 库（pip install schemagate），在 text-to-SQL 流程中按调用者身份（Principal/角色）先过滤数据库表，再向 LLM 发送 schema，使无权限的表不进入提示词，同时减少 token 用量。支持 Postgres、Oracle、MySQL、SQL Server、SQLite，可配合 LangChain、LlamaIndex、MCP 等使用。README 注明有专利申请及托管版 schemagate.app。",
+   "highlights": [
+    "选择器不调用模型，使用 BM25 加哈希嵌入器离线完成表筛选",
+    "权限感知：调用者无权读取的表从提示词中移除而非仅排序靠后",
+    "兼容 LangChain、LlamaIndex、MCP 及任意 SQL agent，支持五种数据库"
+   ],
+   "use_cases": [
+    "为接入 LLM 的数据仓库添加调用者级别的表访问控制",
+    "大型 schema 下削减 text-to-SQL 提示词 token",
+    "在 VS Code Copilot 或 Claude Code 中通过 MCP 查询数据库"
+   ]
+  },
+  "sha": "c1fc28a56e9d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ced943288f94": {
+  "identity": {
+   "one_liner": "本地优先的 AI 助手长期记忆系统，以 SQLite 存储、来源引用与 ONNX 重排实现召回",
+   "review": "Scope Recall 是一个面向 AI 编码与桌面助手的本地长期记忆工具，将对话捕获写入本地 SQLite 数据库，检索时结合词法、结构化声明、日期与向量多通道，并可通过 hooks 或 MCP 接入 Hermes、Codex、Claude Code 等八个宿主，每个条目带来源修订引用与受众/项目作用域边界。需 Python 3.11–3.14，pip 安装后运行 scope-recall setup 配置宿主；捕获与词法搜索无需模型密钥，ONNX 重排为可选扩展。",
+   "highlights": [
+    "以本地 SQLite 存储对话捕获，结构化声明引用精确的来源修订与文本片段",
+    "结合词法、结构化声明、日期与向量多通道检索，可选本地 ONNX 交叉编码器（hs-rerank-1）重排",
+    "支持八种宿主接入，含受众作用域、项目/worktree 边界隔离、隐私脱敏与备份恢复"
+   ],
+   "use_cases": [
+    "为多个 AI 编码助手共享同一本地记忆库并保持作用域隔离",
+    "需要回答可溯源、防止助手复述覆盖所有者决策的记忆场景",
+    "无 API 密钥或离线环境下使用本地捕获与词法检索"
+   ]
+  },
+  "sha": "ced943288f94",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "430ffe1831e1": {
+  "identity": {
+   "one_liner": "运行在本机的 AI 工作代理，用 SQLite 记录工作与决策历史",
+   "review": "MAMA 是一个运行于用户自己电脑上的工作代理，通过 Telegram/Discord/Slack 等即时通讯交互，跟踪所连接工具中的对话、文件与日程，并保留每项工作的变更历史。同一仓库还为 Claude Code 和 Codex 提供 MCP 开发记忆（决策与检查点跨会话保留），核心由共享引擎 mama-core 实现。记录以 SQLite 存于本机，无托管服务；仅支持 Mac 与 Ubuntu 24.04，不支持 Docker 和 Windows，需已登录的 Claude Code 或 Codex 及 Telegram 账号。",
+   "highlights": [
+    "以 SQLite 在本机保存原始消息、工作修订、指导规则、报告与运行日志，搜索在本地索引上运行",
+    "工作项保留修订历史，每条修订记录变更内容、原因、来源证据和参与者",
+    "支持连接 Slack、Discord、Trello、Notion、Google 日历/Gmail/Drive/Sheets、Obsidian、iMessage 等数据源，且各源可选"
+   ],
+   "use_cases": [
+    "在即时通讯中跟踪跨工具的工作进度并定时接收报告与提醒",
+    "为 Claude Code/Codex 提供跨会话的开发决策与检查点记忆",
+    "将一次性口头纠正保存为指导或工作流，供后续执行时引用"
+   ]
+  },
+  "sha": "430ffe1831e1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a48ee3cfba7": {
+  "identity": {
+   "one_liner": "面向编码代理的本地技能记忆层，以 SQLite 存储并按测试证据强化记忆强度。",
+   "review": "skillmem 为 Claude Code 和 Codex CLI 提供本地持久化技能与记忆存储：代理完成任务后记录操作步骤为技能，下次任务前自动召回。读写不调用 LLM，本地 SQLite 存储；强度按艾宾浩斯模型衰减，且仅当测试运行被见证通过时提升。所有权人通过 trust 批准规则，未批准内容以数据块注入。安装：pip install 'skillmem[semantic]' 后运行 skillmem doctor 下载约 220 MB 嵌入模型。",
+   "highlights": [
+    "存储过程性技能（触发、步骤、结果、经验），FTS5 BM25 加多语言 ONNX 嵌入实现英俄双语混合检索",
+    "强度提升需测试运行见证；未使用技能按艾宾浩斯日程衰减并归档备份，稀有规则可固定免衰减",
+    "每条记忆记录来源（owner/agent/imported/derived），历史变更链入 SHA256 哈希链，可经 skillmem verify 校验"
+   ],
+   "use_cases": [
+    "Claude Code / Codex 会话间需要保留操作步骤与经验教训的开发流程",
+    "多代理共享同一记忆库、需要区分各代理写入记录的协作场景",
+    "需要记忆来源标注与所有权人审批机制、本地离线运行的代理部署"
+   ]
+  },
+  "sha": "3a48ee3cfba7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b4619595a50": {
+  "identity": {
+   "one_liner": "基于 Claude 智能体与 74 张牌组的波兰语沉思对话 Web 应用",
+   "review": "Teardrop 是一个波兰语的沉思类 Web 应用：用户与名为“见证者”的 Claude 智能体对话，过程中伴随 74 张牌，用户自我领悟的语句被记录为“泪滴”。技术栈为 Next.js、React、Drizzle ORM、Neon Postgres，部署在 Vercel。支持无账号对话（7 天后删除）、AES-256-GCM 加密存储、会话级成本预算、PWA 安装及无障碍特性。适用于个人反思场景；智能体提示词与牌组方法存于私有仓库。",
+   "highlights": [
+    "基于 Claude Managed Agents 实现对话智能体，工具（抽牌、每日一卡、暂停、保存泪滴）由应用服务器执行，平台内置工具被拒绝",
+    "数据层面：内容以 AES-256-GCM 加密，无账号对话不入库且 7 天后删除，日志不包含对话内容",
+    "成本控制三层防护：API 内会话预算、按小时/天共享限额、基于 HMAC 的 IP 限流"
+   ],
+   "use_cases": [
+    "个人沉思与自我觉察对话（哀悼、告别等场景在录制的测试场景中出现）",
+    "通过日记功能按月保存并回顾带牌组的对话记录",
+    "作为隐私优先架构的参考实现（GDPR 第 9 条特殊类别数据处理、可导出与删除数据）"
+   ]
+  },
+  "sha": "9b4619595a50",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47b5e5e6060c": {
+  "identity": {
+   "one_liner": "PostgreSQL线协议透明代理，在数据库边界加密Keycloak PII列",
+   "review": "该代理部署在Keycloak与CloudNativePG数据库之间，对写入的指定PII列在Bind阶段加密、读取的DataRow字段解密，密钥由Vault Transit或静态KEK封装在数据库之外，以SCRAM双向终止并重新发起TLS。面向运维者，含回填工具迁移存量明文数据、一致性语料生成检测Keycloak升级带来的模型漂移，Apache 2.0许可。",
+   "highlights": [
+    "支持HashiCorp Vault Transit（Kubernetes/AppRole/静态token三种认证）与静态KEK两种KMS方案，密钥不落库",
+    "按$KKP$标记实现自描述密文，可运行于部分加密的数据库并支持幂等回填迁移",
+    "用户名/邮箱列采用确定性AES-SIV加密以保留登录等值查询，检测无通配符的LIKE过滤并加密匹配"
+   ],
+   "use_cases": [
+    "需为Keycloak的CNPG数据库列级加密PII（用户名、邮箱、姓名、凭据数据）的运维场景",
+    "Keycloak直连绕过场景防护：防止DBA用SQL shell/dump读取运行库明文",
+    "迁移已运行的Keycloak实例至列加密：停机用cmd/backfill生成DEK并回填存量明文行"
+   ]
+  },
+  "sha": "47b5e5e6060c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab93211fcd51": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Express/Prisma 的全栈电商教学项目，含 Stripe 支付与实时订单推送",
+   "review": "ShopCore 是一个实习期间完成的全栈电商项目，采用 pnpm monorepo 组织 Next.js 前端与 Express/Prisma 后端。实现按商品明细生成 Stripe Checkout 会话、原子事务结账防超卖、基于事件 ID 的幂等 webhook、Socket.IO 实时订单状态更新，以及使用 @xenova/transformers 本地嵌入与 pgvector 的语义搜索。部署于 Vercel 与 Railway，需自备 Postgres、Redis 与 Stripe 密钥，MIT 许可。",
+   "highlights": [
+    "结账在原子数据库事务中执行，库存不足时回滚订单创建与库存扣减；Stripe 与自定义 HMAC webhook 共用按事件 ID 去重的 processEvent() 流水线",
+    "使用 @xenova/transformers 生成本地句子嵌入并存入 pgvector，支持自然语言查询并显示匹配百分比；Socket.IO 以 JWT 认证的按用户私有房间推送订单状态",
+    "Redis 实现缓存旁路缓存与全局速率限制（100 次/15 分钟）；管理端仪表盘每 5 秒轮询 /health/deep 监控内存、Postgres 连接与 Redis 延迟"
+   ],
+   "use_cases": [
+    "学习全栈电商架构中结账事务、幂等 webhook、实时推送等分布式问题的参考实现",
+    "作为 Next.js + Express + Prisma monorepo 的本地开发与部署（Vercel/Railway/GitHub Actions）示例",
+    "需要自然语言商品搜索时，参考其本地嵌入 + pgvector + 余弦相似度的实现方式"
+   ]
+  },
+  "sha": "ab93211fcd51",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9786916a226": {
+  "identity": {
+   "one_liner": "Windows 后台服务，仅在 SSMS/SQL Developer 打开时启动 SQL Server/Oracle",
+   "review": "该项目以单个 Windows 服务形式运行，检测 SSMS 或 SQL Developer 进程：打开客户端时启动对应数据库并弹出状态窗口，客户端关闭 3 分钟后自动停止数据库，实现按需运行。面向偶尔使用数据库的个人/学校用户，安装程序未签名会触发 SmartScreen 提示，且不适用于需数据库持续在线的场景。",
+   "highlights": [
+    "检测 SSMS/SQL Developer 启停，自动启动/停止对应数据库，可在 config.json 配置 graceMinutes、语言及触发客户端（如 DBeaver）",
+    "以单个后台 Windows 服务运行，无托盘图标和设置界面；卸载后服务恢复安装前的启动类型",
+    "仅支持 SQL Server 和 Oracle，可通过文档指引添加其他数据库；日志写入 C:\\ProgramData\\DbRamSaver\\logs"
+   ],
+   "use_cases": [
+    "个人或学习用电脑上偶尔使用 SSMS/SQL Developer，希望数据库不用时不占用内存",
+    "本机无持续连接需求（无自有应用连接、SQL Agent 任务或远程连接）的开发环境",
+    "需要为 DBeaver 等其他客户端添加数据库自动启停触发规则的用户"
+   ]
+  },
+  "sha": "e9786916a226",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

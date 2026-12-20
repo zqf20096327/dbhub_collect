@@ -3715,5 +3715,465 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c10b94e2a8b9": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 运行的 Node/Express 示例应用模板",
+   "review": "这是一个以 Node 24 与 Express 5 为基础的示例应用，可用于作为新项目的基础或给现有 Node 应用添加 Docker 化的参考。它集成 PostgreSQL、Redis、esbuild、TailwindCSS 等组件，通过 Docker Compose v2（需 2.20.2+）启动，配置集中于 .env 文件，附带的 run 脚本封装 lint、测试等常用命令，并内置改名脚本便于定制。",
+   "highlights": [
+    "后端使用 PostgreSQL（Objection.js/Knex）与 Redis 会话中间件，前端资产由 esbuild 管理并使用 TailwindCSS",
+    "通过 docker compose up --build 一条命令构建并运行，配置项集中于文档化的 .env 文件",
+    "提供 ./run 脚本封装 lint（eslint airbnb-base）、测试（jest）与格式化命令，并附带零依赖的 rename-project 改名脚本"
+   ],
+   "use_cases": [
+    "作为新 Node/Express 项目的起始模板并配合自动改名脚本定制项目名",
+    "作为将现有 Node 应用 Docker 化的参考示例",
+    "学习 Docker Compose v2 在 Node Web 应用中的组织方式（多容器、日志、健康检查路由等）"
+   ]
+  },
+  "sha": "c10b94e2a8b9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90869410dbca": {
+  "identity": {
+   "one_liner": "基于 React 与 OpenLayers 的互动 Web 地图查看器，对接 GeoServer 与 ArcGIS Server。",
+   "review": "这是 Simcoe County（加拿大安大略省）发布的 Web 地图应用，用于浏览县内地理数据、产权与社区服务信息。界面包含搜索、图层目录、工具（测量、打印、加载数据）、My Maps 绘制标注、主题面板与属性表等模块；搜索支持地址、地块（ARN）、图层、道路段等类型。服务端依赖 GeoServer 和 ArcGIS Server，发布端通过 REFRESH_INTERVAL/REFRESH 参数配置图层刷新。",
+   "highlights": [
+    "支持地址、地块 ARN、图层、工具、道路段、OSM 等多类型搜索，并保留最近 6 条记录",
+    "图层面板提供显隐、内联图例、透明度、属性表、CSV 导出及定时刷新（含 WMS 时间维度滑块）",
+    "可添加本地 GeoJSON/KML/GPX/Shapefile/CSV 文件并连接 WMS、WFS、ArcGIS 服务"
+   ],
+   "use_cases": [
+    "市政 GIS 门户：向公众提供产权信息、垃圾收集、社区服务等地图查询",
+    "对接既有 GeoServer 或 ArcGIS Server 服务搭建可配置的 Web 地图客户端",
+    "需要绘制标注、属性表筛选导出与地图打印输出的日常工作场景"
+   ]
+  },
+  "sha": "90869410dbca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83ba79fe00f1": {
+  "identity": {
+   "one_liner": "采集并处理 FIPE 表车辆历史价格数据存入 PostgreSQL 的管道。",
+   "review": "该项目用 Bun 和 TypeScript 实现，从 FIPE（经济研究所）按月发布的车辆价格表中采集汽车类数据并写入 PostgreSQL，是 fipe.chat 的组成部分。支持按品牌、模型、参考期筛选，含断点续采、月度发布校验、健康检查告警及 S3/R2 备份恢复。仅覆盖车型类别 1（汽车），发布流程要求价格量达到上月 90%。",
+   "highlights": [
+    "支持按品牌、模型与参考期（--reference）筛选采集，可断点续采待处理的引用",
+    "提供 refresh 命令按月发布数据，内置待处理检查点校验与价格量下限判断",
+    "内置 S3/R2 兼容的备份与恢复流程，保留 daily/ 月度转储并提供恢复演练命令"
+   ],
+   "use_cases": [
+    "将 FIPE 历史月度汽车价格数据落地到 PostgreSQL 用于后续查询或分析",
+    "定时运行 refresh 任务发布新月份数据并通过健康检查 URL 监控运行状态",
+    "对价格数据库执行定期备份与恢复演练"
+   ]
+  },
+  "sha": "83ba79fe00f1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c4f4a330610": {
+  "identity": {
+   "one_liner": "单进程运行的向量数据库兼键值存储，磁盘存全精度向量、以紧凑编码检索",
+   "review": "Skeg 是用 Rust 编写的开源向量数据库与键值存储，进程内运行，支持多租户数据隔离。它将全精度向量存于磁盘，检索时用紧凑向量编码找候选，再从磁盘读取原向量重排序。客户端使用 Redis 协议，支持部分 Redis 命令及 SKEG.* 向量命令，需租户认证部署于网络场景。",
+   "highlights": [
+    "磁盘索引存储全精度向量，检索用紧凑编码筛选候选并读盘重排序",
+    "支持多租户部署，各租户数据相互隔离，提供租户认证选项",
+    "兼容 Redis 客户端，支持 SKEG.* 向量命令与元数据过滤"
+   ],
+   "use_cases": [
+    "文档向量相似检索，按语言或类别等元数据过滤结果",
+    "多租户 RAG 应用中隔离各租户向量数据",
+    "内存受限环境下以 Redis 客户端接入的向量搜索服务"
+   ]
+  },
+  "sha": "9c4f4a330610",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d0e6668b5931": {
+  "identity": {
+   "one_liner": "开源SQLite只读取证浏览器，可从WAL与空闲页恢复已删除记录",
+   "review": "这是一个面向Windows/macOS/Linux的桌面SQLite浏览器与取证分析工具，供DFIR人员、移动取证调查者及日常数据库使用者使用。它以只读模式打开证据文件（immutable模式、内存合并WAL、SHA-256校验），支持免SQL查询、BLOB解码（bplist/protobuf等）、批量扫描提取文件夹并将多个数据库作为一个案件浏览。程序为单个Python文件，仅用标准库，也可用Windows安装包运行。",
+   "highlights": [
+    "以只读方式打开文件（immutable模式、WAL在内存中合并、打开与关闭时计算SHA-256），不向证据文件或其旁写入数据",
+    "从WAL、空闲页、freeblock、回滚日志和索引条目中恢复已删除或被覆盖的记录版本，并标注来源位置与匹配置信度",
+    "解码bplist/NSKeyedArchiver、protobuf、typedstream、gzip/zlib/LZ4/LZFSE/zstd等BLOB及多种时间戳格式；支持免SQL的关联查询、自定义公式列和多数据库时间线"
+   ],
+   "use_cases": [
+    "数字取证与事件响应（DFIR）及移动取证中检查手机提取文件夹内的WhatsApp、Chrome/Firefox历史、iOS短信、Android短信等SQLite文件",
+    "CTF竞赛题分析与练习",
+    "日常浏览大型SQLite数据库（搜索全部表、过滤、导出）而不编写SQL"
+   ]
+  },
+  "sha": "d0e6668b5931",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd245c94e72c": {
+  "identity": {
+   "one_liner": "面向 Crystal 的 PostgreSQL 专用 ORM 与 SQL 构建器",
+   "review": "Lustra 是 Crystal 语言的 PostgreSQL 专用 ORM，由 Clear 0.8 分叉演变而来，提供 Active Record 风格模型、链式查询集合、迁移、关联、校验与回调，并直接暴露 JSONB、数组、全文检索、CTE、几何类型等 PostgreSQL 特性。仅支持 PostgreSQL，需 Crystal 1.21.0+，通过 shard.yml 安装。",
+   "highlights": [
+    "提供 Active Record 风格模型层、迁移、关联、验证和生命周期回调",
+    "支持 JSONB、数组、CTE、游标、全文搜索、枚举、UUID 和几何类型等 PostgreSQL 特性",
+    "查询集合可链式组合，支持按名称 join、关联存在性过滤、with_count 与 eager loading"
+   ],
+   "use_cases": [
+    "使用 Crystal 且数据库为 PostgreSQL 的应用开发",
+    "需要直接使用 JSONB、全文搜索、CTE 等 PostgreSQL 特性的项目",
+    "需要 Active Record 风格模型与迁移工具的 Crystal 项目"
+   ]
+  },
+  "sha": "dd245c94e72c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5983f1e34cf6": {
+  "identity": {
+   "one_liner": "DBeaver 各项目共用的 Java 工具库与 Maven 依赖集合",
+   "review": "该仓库是 DBeaver Community 与 CloudBeaver Community 的公共依赖库，包含根 Maven 模块（定义 Tycho 等基础属性与依赖）和多个 Java 工具模块。构建主仓库时须将本仓库检出在同一目录下。模块涵盖通用工具类、自定义 JDBC 驱动开发的基类、以及简单的 RPC 客户端-服务端实现，可通过 Maven 坐标 com.dbeaver.common 引用。",
+   "highlights": [
+    "包含 org.jkiss.utils 通用工具模块，可经 Maven 引入",
+    "com.dbeaver.jdbc.api 提供用于自定义 JDBC 驱动开发的工具类及实现 JDBC 接口的类（驱动、连接、语句、结果集、元数据读取）",
+    "com.dbeaver.rpc 提供简单的 RPC 客户端-服务端实现"
+   ],
+   "use_cases": [
+    "构建或开发 DBeaver Community / CloudBeaver Community 时作为必需依赖检出",
+    "基于 com.dbeaver.jdbc.api 编写自定义 JDBC 驱动",
+    "在 Java 项目中使用其工具类或 RPC 模块"
+   ]
+  },
+  "sha": "5983f1e34cf6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72d2008dd3a7": {
+  "identity": {
+   "one_liner": "基于 Java Swing、Socket 与 MySQL 的客户端/服务器点餐桌面应用",
+   "review": "该项目是一个客户端/服务器架构的点餐应用：客户端使用 Java Swing 构建桌面界面，通过 Socket 与服务端通信，服务端负责业务逻辑并用 MySQL 存储数据，客户端与服务端间以 Gson 处理数据交换。功能覆盖注册登录、菜品浏览、购物车下单、订单历史、评分评论及个人资料管理。运行前需配置数据库并先启动服务器再启动客户端，采用 MIT 许可证。",
+   "highlights": [
+    "客户端/服务器架构，通过 Java Socket 通信，服务端处理业务逻辑与数据持久化",
+    "提供注册登录、菜品浏览、购物车下单、订单历史与评分评论等完整点餐流程功能",
+    "使用 MySQL 存储数据，客户端为 Java Swing 桌面界面，数据交换使用 Gson"
+   ],
+   "use_cases": [
+    "学习 Java Swing 桌面界面与 Socket 网络编程的参考项目",
+    "了解客户端/服务器应用中 MySQL 数据持久化的实现方式",
+    "作为点餐/订单类业务流程（下单、订单历史、评价）的教学示例"
+   ]
+  },
+  "sha": "72d2008dd3a7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcbe5eca5a97": {
+  "identity": {
+   "one_liner": "自托管的婚礼活动扫码照片共享服务，宾客扫码即可上传照片。",
+   "review": "Guestroll 是一个自托管的照片共享应用，用于婚礼、派对等活动场景：主人生成活动二维码，宾客扫码后手机浏览器直接打开相机上传照片，无需安装应用或注册账号。基于 Next.js，以单个 Docker 容器运行，使用 SQLite 加文件卷或 S3 兼容存储保存数据。注意手机相机功能要求页面通过 HTTPS 提供，需配置反向代理。",
+   "highlights": [
+    "提供扫码上传流程：宾客扫描二维码后浏览器直接打开相机，照片上传至私人相册，支持弱网下的分块重试与断点续传",
+    "以单容器运行于 Docker，支持 amd64 与 arm64 架构，数据存储为 SQLite 加文件卷或 S3 兼容桶，无需外部数据库",
+    "包含管理端功能：活动与桌位二维码生成、相册审核、ZIP 打包下载、实时照片墙，以及到 Immich 或 Nextcloud 的照片同步"
+   ],
+   "use_cases": [
+    "婚礼、生日、公司聚会等活动中收集宾客拍摄的照片和视频",
+    "在家庭服务器或树莓派等设备上自托管，照片数据保留在本地或自有存储桶",
+    "活动现场通过投影仪或电视展示实时照片墙和互动内容"
+   ]
+  },
+  "sha": "dcbe5eca5a97",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "daf8431743cd": {
+  "identity": {
+   "one_liner": "单二进制零外部依赖的 TR-069/CWMP ACS，用 Go 与 SQLite 管理光猫/FTTR 设备",
+   "review": "这是一个自托管的 TR-069/CWMP 自动配置服务器，编译为单个静态二进制并使用 SQLite 存储，不依赖 Redis、MySQL 或消息队列，用于纳管光猫与 FTTR 主机，支持查看参数、下发配置、诊断、子设备与终端管理。面向需要自建设备管理平台的个人或小型网络运维者。其在线状态通过上报周期推算并主动探测确认；压测显示 SQLite 单连接串行写为瓶颈，作者提示勿调大连接池。",
+   "highlights": [
+    "实现 Inform、GetParameterValues、SetParameterValues、Reboot、IPPingDiagnostics、Connection Request 等标准 TR-069/CWMP 操作，不依赖厂商私有服务",
+    "单文件部署：一个静态二进制加一个 SQLite 数据库；提供 install.sh/update.sh/uninstall.sh 完成 systemd 安装、带校验与回滚的升级和卸载",
+    "内置厂商私有参数映射表（param_aliases），支持通过 acs alias add 登记新机型；仓库附带 CPE 模拟器与端到端、互通验证脚本"
+   ],
+   "use_cases": [
+    "家庭或小型网络中自建 ACS 纳管光猫、FTTR 主机，查看光功率等读数并下发 NTP/时区配置",
+    "需要重启设备、执行 IPPing 诊断、查看 FTTR 子设备与无线终端列表的日常运维场景",
+    "无真实设备时的协议学习与测试：使用仓库自带模拟器配合端到端验收脚本运行"
+   ]
+  },
+  "sha": "daf8431743cd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b2430e44a463": {
+  "identity": {
+   "one_liner": "单文件 PHP+SQLite 自托管工具，将公开 X 主页解析为 RSS 2.0 订阅源",
+   "review": "该项目是一个自托管 PHP 应用，读取公开 X（Twitter）个人主页的 HTML，提取帖子文本、时间戳、链接和图片，存入 SQLite 缓存后生成 RSS 2.0 订阅源。适用于想通过 RSS 阅读器跟踪公开 X 账号的用户。全部逻辑位于单个 index.php，无需 X API、Composer 或 cURL，需 PHP 8.0+ 及 pdo_sqlite、dom 扩展；因解析 HTML 而非官方 API，X 页面结构变化可能影响生成。",
+   "highlights": [
+    "单文件应用（index.php）实现解析、缓存、RSS 渲染、限流与 Web 界面，支持 Docker 部署",
+    "SQLite 缓存默认 300 秒 TTL，支持 ETag/304 HTTP 缓存与按 IP 限流（60 次/60 秒）",
+    "无需 X API 凭据、Composer 或 cURL，依赖 PHP 原生 HTTPS 流与 pdo_sqlite/dom 扩展"
+   ],
+   "use_cases": [
+    "通过 RSS 阅读器订阅公开 X 账号的动态",
+    "接入自动化平台或监控系统消费 X 公开帖子的 feed",
+    "在无官方 API 凭据的自托管环境中搭建内容聚合端点"
+   ]
+  },
+  "sha": "b2430e44a463",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "070baf1d697c": {
+  "identity": {
+   "one_liner": "面向 OpenCode 代理的本地任务控制平面，基于 SQLite WAL 持久队列实现调度与重试",
+   "review": "SuperTask 为 OpenCode 代理提供本地任务队列与调度能力，将一次性的 opencode run 转为可持久化的任务。面向需要管理长期运行、定时或批量 Agent 工作流的开发者。任务与运行记录存于 SQLite WAL 数据库，重启后可恢复；提供 cron/延迟/周期三种调度、指数退避重试、全局并发与批处理串行控制，并通过 CLI、SSE 日志流和本地 Web 面板查看状态。",
+   "highlights": [
+    "提供基于 SQLite WAL 的持久化任务队列，任务与运行记录在进程或机器重启后保留",
+    "支持 cron、一次性延迟、固定周期三种调度类型，并提供重试预算、指数退避与死信收敛机制",
+    "提供 12 个 OpenCode 原生 supertask_* 插件工具，以及 CLI、SSE 日志流和运行于 127.0.0.1 的三栏 Web 面板"
+   ],
+   "use_cases": [
+    "需要在终端关闭或机器重启后继续运行与重试的长期 Agent 工作流",
+    "需要按 cron 计划或固定周期重复执行的项目级 Agent 任务（如定时生成报告）",
+    "作为上层 AI 平台后端的解耦调度引擎，通过 HTTP/SSE/Webhook 接口集成"
+   ]
+  },
+  "sha": "070baf1d697c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1aec8e861290": {
+  "identity": {
+   "one_liner": "HTTP 推送式任务队列，提供限速、重试、延迟调度与死信队列",
+   "review": "pushq 将任务入队后以 HTTP 请求投递到用户指定的端点，遵循 Google Cloud Tasks 的语义。支持自托管单二进制（默认 SQLite，可用 Postgres 支持多副本）或使用托管 API。提供 TypeScript、Python、Go、Java、.NET、Rust 六种 SDK 及 OpenAPI 3.1 描述的纯 HTTP 接口，采用 MIT 许可证。",
+   "highlights": [
+    "每队列令牌桶限速与并发上限，支持 429/503 Retry-After 暂停队列",
+    "指数退避重试、延迟/定时投递（最长一年）、task_id 去重、死信队列与任务过期",
+    "HMAC 签名投递，SDK 内置常量时间验签；支持批量入队（每次最多 500 个任务）与 10k+ 动态队列"
+   ],
+   "use_cases": [
+    "Serverless 场景运行后台任务，无需常驻 worker",
+    "对接第三方 API 时按速率限制投递并重试失败任务",
+    "按租户拆分队列并管理任务历史、暂停/恢复/重放"
+   ]
+  },
+  "sha": "1aec8e861290",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e260cb04c887": {
+  "identity": {
+   "one_liner": "Rust 编写的多数据库客户端，桌面端、TUI 与 CLI 共用一套连接",
+   "review": "Cryo 是一个支持 PostgreSQL、MySQL、MongoDB、Redis 等 12 种数据库的客户端，提供桌面应用、cryo 命令行与终端界面三种形态，基于 Rust 和 GPUI 构建。包含 SQL 编辑器、结果网格、schema 图表、数据对比与 CSV 导入导出，AI 助手在改动数据前会先询问，并可经 MCP 供外部代理调用。提供 Linux、macOS、Windows 安装包，MIT 协议。",
+   "highlights": [
+    "连接 PostgreSQL、MySQL、SQLite、ClickHouse、DuckDB、MongoDB、Redis、Cassandra、Elasticsearch 等 12 种数据库",
+    "同一套连接配置支持桌面应用、cryo CLI（含 shell 与 tui）和 cryo mcp 三种使用方式",
+    "提供 SSL 证书校验、SSH 隧道、只读开关、系统钥匙链存储密码等连接安全机制"
+   ],
+   "use_cases": [
+    "开发与运维人员在不同数据库间查询、编辑数据、对比表结构并生成同步脚本",
+    "通过 cryo mcp 让 Claude Code、Cursor 等 AI 代理只读访问数据库 schema 与查询",
+    "用 cryo q、cryo dump、cryo lint 等命令将数据库操作嵌入脚本与迁移流程"
+   ]
+  },
+  "sha": "e260cb04c887",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "617910569656": {
+  "identity": {
+   "one_liner": "面向小家庭的自托管共享生活应用，整合日历待办、动态、记录本与记账",
+   "review": "「我们一家」是一个供 2–6 人家庭自托管的共享记录软件，包含聚合日历、万年历待办、图文动态、可上锁记录本和一句话记账。基于 Node 22+ 与 SQLite，无 npm 依赖，可 Docker、Node 直跑或飞牛 NAS 安装包部署，数据存于本地 data 目录。首个注册者自动成为管理员并关闭自助注册。采用 AGPL-3.0 许可。",
+   "highlights": [
+    "支持公历、农历、节气与周期提醒的待办，以及待办/动态/记账合并的聚合日历",
+    "记账支持中文口语解析（本地运行）、小票视觉识别、预算预警与 CSV 导出",
+    "提供邮件、企业微信、钉钉、飞书等推送通道，支持数据导出备份"
+   ],
+   "use_cases": [
+    "小家庭共享记录待办、生活动态与日常支出",
+    "自托管于 NAS 或家用服务器，数据不经过第三方服务器",
+    "通过内网穿透在家庭外网访问，或手机添加到主屏幕当 App 使用"
+   ]
+  },
+  "sha": "617910569656",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "329dce581286": {
+  "identity": {
+   "one_liner": "面向校园电脑的节电方案：Windows 代理加能耗统计仪表盘",
+   "review": "Nullwatt 由轻量 Windows 代理与 Web 仪表盘组成：代理在检测到电脑空闲时执行睡眠或关机（均带警告提示），仪表盘以 kWh、金额和 CO₂ 展示用电与节省数据。技术栈含 .NET、Next.js、PostgreSQL，托管于 Vercel，面向学校与大学，初始落地乌兹别克斯坦努库斯。README 内容极简，具体配置参数未在文档中给出。",
+   "highlights": [
+    "Windows 代理支持将空闲电脑置为睡眠或关机，操作前均发出警告",
+    "Web 仪表盘提供以 kWh、金额和 CO₂ 计量的用电与节省数据展示"
+   ],
+   "use_cases": [
+    "学校与大学机房对空闲电脑的自动休眠/关机管理",
+    "需要按能耗、费用与碳排放口径统计和展示用电数据的场景"
+   ]
+  },
+  "sha": "329dce581286",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e74b9b18fd4": {
+  "identity": {
+   "one_liner": "NestJS 官方教程的成品 REST API，实现 JWT 认证的笔记存储服务",
+   "review": "该仓库是 NestJS 文档中 JWT 认证教程的完整示例应用，实现了一个笔记 CRUD API。用户注册后获得 15 分钟有效的访问令牌与刷新令牌，令牌每次使用时轮换，检测到重用即吊销整组令牌。数据存于 PostgreSQL（经 Drizzle），请求体用 Zod 校验，内置限流、健康检查与 Swagger UI。适用于学习该教程或需要可运行的认证参考实现的开发者。",
+   "highlights": [
+    "提供 JWT 认证：scrypt 密码哈希、HS256 访问令牌、刷新令牌轮换及重用时整族吊销",
+    "使用 Zod 校验请求体、查询参数、路由参数及启动时环境配置，配置缺失或不合法时拒绝启动",
+    "包含按 IP 与按邮箱+IP 的限流、安全响应头、可配置来源的 CORS、健康检查与生产环境 JSON 日志（掩码密码和令牌）"
+   ],
+   "use_cases": [
+    "跟随 NestJS JWT 认证教程时对照运行成品应用",
+    "需要包含刷新令牌轮换、限流与 OpenAPI 文档的 REST API 参考实现",
+    "搭建带有用户隔离数据的笔记类资源 CRUD 服务"
+   ]
+  },
+  "sha": "2e74b9b18fd4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ef4cdf51ef6d": {
+  "identity": {
+   "one_liner": "Java 与 Python 协同的企业客服后端，含多智能体编排与浏览器工作台",
+   "review": "该项目是一个企业客服系统后端，提供浏览器工作台，支持查询订单、核对售后政策、登记待审核工单与人工交接草稿。Java 21 / Spring Boot 3.4 端通过 Spring AI 接入 DeepSeek，实现 SSE 流式对话与 Planner / Executor / Critic 编排；Python / FastAPI 端以 LangGraph 分流建单与咨询，经鉴权 HTTP 回调 Java。技术栈包含 MySQL、Redis、RabbitMQ，通过 Docker Compose 启动，适合作为企业客服业务集成多智能体的参考实现。",
+   "highlights": [
+    "提供 SSE 流式对话、Java 多智能体与 Python LangGraph 三种聊天模式，工作台展示执行计划、审查结果与工作流轨迹",
+    "实现工单创建的事务内校验：先验证订单归属与售后政策，再在持有订单行锁的事务中检查并建单，重复待审核申请返回原单号",
+    "使用 Redis Lua 限流（每用户滚动 60 秒最多 15 次）、提示词护栏、RAG 政策检索（向量与关键词联合排序）及 MySQL 审计"
+   ],
+   "use_cases": [
+    "企业客服场景中对接 DeepSeek 等模型，实现订单查询、售后政策检索与待审核工单登记流程",
+    "部署一套包含登录会话、RBAC、工单审核与站内通知的客服工作台",
+    "作为 Java Spring AI 与 Python LangChain / LangGraph 跨语言协作的参考工程"
+   ]
+  },
+  "sha": "ef4cdf51ef6d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2edaebeb55f4": {
+  "identity": {
+   "one_liner": "基于 Python/Tkinter 与 SQLite/MySQL 的 Windows 桌面记账工具",
+   "review": "PAISA PULSE 是一款面向 Windows 11 的桌面个人财务追踪程序，用 Python 与 Tkinter 构建界面，数据存储于 SQLite 或 MySQL。功能包含记录每日收入与支出、追踪储蓄、设定月度预算并在超支时提示，以及将数据导出为 CSV。图表基于 Matplotlib 与 Pandas 生成。适用对象为需要在本地桌面管理个人收支的用户；README 未提供安装步骤的更多细节。",
+   "highlights": [
+    "支持记录每日收入与支出并追踪储蓄",
+    "提供月度预算设置与超支提示",
+    "支持将财务数据导出为 CSV 并查看内置图表"
+   ],
+   "use_cases": [
+    "在 Windows 11 桌面记录个人每日收支",
+    "按月设定预算并跟踪超支情况",
+    "导出 CSV 数据用于本地存档或进一步分析"
+   ]
+  },
+  "sha": "2edaebeb55f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "478319cb9e36": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Django REST Framework 的任务与个人财务一体化看板平台。",
+   "review": "ZenFlow 是一个全栈个人工作台，将任务管理、日历、多币种支出记录、预算控制与提醒整合到统一界面。前端采用 Next.js App Router，后端为 Django REST Framework 加 PostgreSQL，通过 JWT 与 Argon2 哈希保障认证安全，Celery 负责后台提醒调度。适合需要同时管理工作事务与个人开支的用户自行部署使用。",
+   "highlights": [
+    "支持任务 CRUD、FullCalendar 日历视图（月/周/日/列表）与拖拽改期，并提供全局键盘搜索",
+    "支出以原始币种存储，客户端通过实时汇率（本地缓存并含回退汇率）转换为显示币种，预算支持分级阈值告警",
+    "认证包含邮箱 OTP 注册、Google OAuth 2.0、httpOnly Cookie 会话与刷新令牌轮换，Celery Beat 驱动提醒分发"
+   ],
+   "use_cases": [
+    "个人日常任务与日程的集中管理",
+    "多币种消费记录、月度预算与支出趋势分析",
+    "需要邮件或站内提醒、预算超支通知的自我托管工作台"
+   ]
+  },
+  "sha": "478319cb9e36",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "538f4b464456": {
+  "identity": {
+   "one_liner": "基于 Tauri+Rust+SQLite 的本地优先桌面工作区，集成笔记、页面、数据库与手绘画布",
+   "review": "al:turing 是一个运行于 macOS、Windows 和 Linux 的本地优先桌面应用，包含块编辑器页面、无限画布、多视图数据库、密码管理与 IMAP/SMTP 邮件。数据以 CRDT 更新形式追加写入本地 SQLite，界面仅在核心确认提交后显示已保存。当前为 0.3.0，处于 1.0 前开发阶段，设备间同步尚未实现。",
+   "highlights": [
+    "数据以 Yjs/yrs 的 CRDT 更新追加写入 SQLite（WAL 模式，synchronous=FULL），由单一写入线程执行组提交，并提供版本历史、回收站、自动备份与启动时完整性检查",
+    "Rust 核心（notiz-core）独立于 Tauri，可单独测试；UI 通过统一 IPC 模块调用，同一命令的内存实现可在浏览器中运行整个界面",
+    "支持 PDF、Word、MHT、Markdown 和 .enex 导入为可编辑页面，集合数据可 CSV 导入导出；附带 Argon2id/XChaCha20-Poly130 加密密码库与 FTS5 全文搜索"
+   ],
+   "use_cases": [
+    "需要在无网络环境下于本地机器单个文件夹中保存笔记、页面树、数据库和手绘画布的用户",
+    "关注数据持久性与崩溃恢复、需要版本历史、回收站与自动备份机制的本地知识库使用者",
+    "希望基于 CRDT 数据模型进行开发或参与测试的 Rust/TypeScript 贡献者（仓库含架构、测试与决策文档）"
+   ]
+  },
+  "sha": "538f4b464456",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

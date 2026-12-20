@@ -3462,5 +3462,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3463a9636ab2": {
+  "identity": {
+   "one_liner": "跨平台 C# 即时运行编辑器与代码演练场",
+   "review": "NetPad 是一个开源跨平台 C# 演练场，无需创建和管理项目即可编写并运行 C# 代码，可作为桌面应用或浏览器 Web 应用运行。它面向需要快速原型验证、数据库 LINQ/SQL 查询和学习 C# 的开发者，基于 .NET 后端与 Aurelia 2 UI 构建，提供 Electron 和 Tauri 原生两种安装包。运行需安装 .NET SDK v6 及以上，使用数据库连接还需 EF Core tools v6+。",
+   "highlights": [
+    "支持编写、保存并即时运行 C# 脚本，可添加 NuGet 包和磁盘程序集引用，通过 npad CLI 从终端运行脚本",
+    "支持添加数据库连接，使用 LINQ 或 SQL 查询数据库，结果可导出为 Excel 或 HTML",
+    "集成 OmniSharp 代码智能（补全、语义高亮、CodeLens、重命名等），并提供语法树可视化器与 IL 查看器"
+   ],
+   "use_cases": [
+    "在纳入项目前快速原型化和测试 C# 代码片段",
+    "通过 LINQ 或 SQL 查询数据库并交互式可视化数据",
+    "实验新 C# 语言特性或编写可复用的工具脚本"
+   ]
+  },
+  "sha": "3463a9636ab2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "952276f9466f": {
+  "identity": {
+   "one_liner": "PostgreSQL 扩展，提供不占用资源的虚拟索引用于 EXPLAIN 计划验证",
+   "review": "HypoPG 是 PostgreSQL 扩展，用于创建假设（虚拟）索引：这类索引不实际构建、不消耗 CPU 或磁盘资源。用户通过 hypopg_create_index 传入常规 CREATE INDEX 语句，再执行 EXPLAIN（不带 ANALYZE）即可观察查询计划是否会使用该索引，适合数据库开发者在调优前验证索引方案。注意：虚拟索引仅存在于当前后端连接，不影响并发会话；EXPLAIN ANALYZE 不会使用它；扩展不提供升级脚本，需先删除再重建。",
+   "highlights": [
+    "提供 hypopg_create_index 函数，接受常规 CREATE INDEX 语句生成虚拟索引",
+    "虚拟索引仅存在于单个后端，不消耗 CPU、磁盘等资源，并发连接的 EXPLAIN 不受影响",
+    "支持隐藏现有真实索引（hypopg_hide_index）并可在 EXPLAIN 中观察计划变化，仅作用于当前会话"
+   ],
+   "use_cases": [
+    "在不实际创建索引、不消耗资源的情况下，验证 PostgreSQL 查询计划是否会使用某个候选索引",
+    "针对慢查询进行索引方案评估，通过 EXPLAIN 对比不同索引组合的计划",
+    "在调优实验中临时隐藏现有索引，观察查询计划随索引变化的差异"
+   ]
+  },
+  "sha": "952276f9466f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2506346d2f2d": {
+  "identity": {
+   "one_liner": "自托管卡拉OK派对系统，浏览器选歌点播，支持MP3+G与MP4播放",
+   "review": "Karaoke Eternal 是一个自托管的卡拉OK系统，由服务端、移动端网页 App 和播放器三部分组成。用户通过手机浏览器扫码或以访客账号加入房间并排队点歌，播放器在同一浏览器全屏运行，输出音乐与歌词画面（MP3+G、MP4 及 WebGL 可视化）。服务端可运行于 Windows PC、Mac 或 Raspberry Pi、NAS 等设备，支持多房间队列和密码保护。README 未列出具体的安装命令细节，需参考其 Getting Started 文档。",
+   "highlights": [
+    "支持播放 MP3+G（含 zip 压缩包）与 MP4 视频，并提供音乐同步的可视化效果",
+    "提供变调与自动响度归一化，播放器本身不输出人声，麦克风接入方式由使用者自行决定",
+    "通过 Provider 机制可扩展歌曲来源，支持多房间/多队列并可选密码保护"
+   ],
+   "use_cases": [
+    "家庭或朋友聚会卡拉OK，参与者用手机浏览器扫码加入并点歌",
+    "在 Raspberry Pi、NAS 等设备上自建卡拉OK服务，无需安装客户端应用",
+    "需要多房间、多队列管理且不依赖外部服务的私有卡拉OK场景"
+   ]
+  },
+  "sha": "2506346d2f2d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ecc3c022fe17": {
+  "identity": {
+   "one_liner": "开源自托管协作工作区，集成文档、数据库、白板、聊天与通话于单容器",
+   "review": "Flowplan 是一个开源工作区软件，将文档、数据库、白板、日志、项目管理、表单与工作流整合在页面树中。面向团队与个人，可单容器自托管（SQLite）或使用德国托管版。数据库支持多种视图，导入 Notion、Confluence 等来源，导出 Markdown/CSV/PDF。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持文档、数据库（11 种视图）、白板、日志、项目/工单、表单、工作流与闪卡",
+    "单容器部署，默认 SQLite，可切换 PostgreSQL 并以集群模式多实例运行，支持 Helm Chart 与 OIDC/LDAP 单点登录",
+    "支持导入 Notion、Obsidian、Jira 等，导出 Markdown、CSV、Word、PDF，并可定时备份到 S3 或 Git"
+   ],
+   "use_cases": [
+    "团队搭建自托管的文档与知识库平台，含权限控制与两因子登录",
+    "项目管理：工单、冲刺、燃尽图与自动化工作流",
+    "从 Notion、Confluence 等迁移数据并保持 Markdown 格式导出能力"
+   ]
+  },
+  "sha": "ecc3c022fe17",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57fb0bbb92e9": {
+  "identity": {
+   "one_liner": "离线运行的 Python 库，用本地 LLM 从票据提取结构化数据并生成德国报税报表。",
+   "review": "finamt 是一个面向德国税务场景的 Python 库：通过 PaddleOCR/Tesseract 识别票据 PDF 与图片，再由四个专职 LLM agent 分步提取元数据、交易方、金额和行项目，结果存入本地 SQLite，并可通过 Web UI 审核编辑。它汇总生成 USt、UStVA、E-Bilanz、KSt 等报表数据，亦可经 ERiC 库提交 ELSTER。适合使用本地模型、希望数据不出本机的德国 GmbH/自由职业者；模型首次需从 HuggingFace 下载约 4 GB，需 Python 3.13 环境运行。",
+   "highlights": [
+    "本地优先：OCR、LLM 推理与 SQLite 数据库均在本机运行，模型从 HuggingFace 下载缓存后可完全离线工作",
+    "四 agent 流水线分别提取票据元数据、交易方、金额与行项目，各环节调试输出保存至 ~/.finamt/debug/",
+    "分类体系映射到德国 ELSTER 表单（EÜR/UStVA）行项，支持 USt、UStVA、E-Bilanz、KSt（2023–2025 评估年度）"
+   ],
+   "use_cases": [
+    "将批量收据/发票扫描件整理为可用于德国报税的分类汇总数据",
+    "在本地搭建票据录入与审核的 Web 界面（finamt serve）",
+    "通过 ERiC 库向 ELSTER 提交报表，或生成数据供手工填入 ELSTER"
+   ]
+  },
+  "sha": "57fb0bbb92e9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "403b9f442ed4": {
+  "identity": {
+   "one_liner": "自托管即时通信系统，可在 Cloudflare Workers 免费额度或本地运行",
+   "review": "信语 OpenBoard 是一个 MIT 协议的自托管即时通信项目，面向想要自行掌控消息数据的小型群组。它提供 WebSocket 实时消息、群聊管理和 JWT 会话安全机制，包含 Android、HarmonyOS、iOS、Windows、Linux、Web 六端客户端源码。后端有两套可互换实现：基于 Hono + D1 + Durable Objects 的 Cloudflare Workers 版和 FastAPI + SQLite 的本地自托管版，两套 API 兼容，客户端改 BASE_URL 即可切换。README 说明其定位为轻量小群聊，未包含审计合规、SSO、集群等企业级能力，且版本号仍在收敛、接口可能变动。",
+   "highlights": [
+    "支持实时文字、图片、文件消息，包含引用回复、两分钟内编辑撤回、全文搜索、已读回执、失败重试与断线补拉",
+    "群聊功能包含公告、入群审核、管理员与禁言、操作审计；安全机制包含 JWT 会话撤销、设备管理、可选 TOTP 两步验证、登录失败限流",
+    "提供两套 API 兼容的后端（Hono/Workers + D1/R2/KV 与 FastAPI/SQLite），数据存于自有 D1/SQLite，可用 wrangler d1 export 或拷贝 board.db 导出"
+   ],
+   "use_cases": [
+    "三五个到几十人的小群想要一个数据自行掌控、不依赖第三方厂商的聊天工具",
+    "希望部署在 Cloudflare 免费额度上零服务器成本运行，或完全本地自托管不需要云服务",
+    "需要进行 MIT 协议下的二次开发，包括闭源商用（保留版权声明）"
+   ]
+  },
+  "sha": "403b9f442ed4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9f0d6914afcd": {
+  "identity": {
+   "one_liner": "自托管的 Claude Code 代理流水线，以验证门控与独立评审驱动任务合并。",
+   "review": "Hivemill 是一个用 Go 编写的自托管运行器（runner），用于编排 Claude Code 会话完成软件任务。用户编写带验收标准的任务规格，系统为每个任务启动一个 Claude Code 会话实现代码并开 PR，Stop-hook 门控在会话停止前重跑 test/cmd 等证明命令，再由一个全新的只读 judge 会话将 diff 中每个行为变更映射到验收标准，最后由确定性代码执行合并。状态存储为单个 SQLite 文件。适合希望在本地或服务器上让 Claude Code 自动处理带规格约束任务的开发者。",
+   "highlights": [
+    "五个角色分工：boss（owner 对话入口）、planner（维护任务队列并拆分大任务）、task session（每任务一个会话，实现代码并跑 /code-review）、judge（全新只读会话判定 MERGE/REJECT/HOLD）、runner（无模型参与的确定性 Go 代码）",
+    "规格门控要求每条验收标准指明 test:、cmd:、flow: 或 manual: 类型的证明，Stop-hook 门控自行重跑所有 test: 与 cmd: 证明",
+    "合并前由代码检查 head、绿色 CI、风险等级、main 状态与作者身份；judge 会列出 diff 中所有未对应的变更并可能转为 HOLD"
+   ],
+   "use_cases": [
+    "在笔记本、homelab 或公司服务器上以 systemd/launchd 守护方式无人值守运行 Claude Code 任务流水线",
+    "为每个合并 PR 提供带验收标准证明与独立 judge 判定的自动化代码评审与合并门控",
+    "通过 boss 对话、任务命令行接口与 Web 控制台（hivemill obs）跟踪任务队列、待决问题与晨间摘要"
+   ]
+  },
+  "sha": "9f0d6914afcd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcdcec46dc24": {
+  "identity": {
+   "one_liner": "Apache CouchDB 的打包辅助仓库，用于生成 deb、rpm 与 snap 安装包",
+   "review": "该仓库为 Apache CouchDB 及其 SpiderMonkey 1.8.5 依赖提供打包支持文件，通过 make 或 build.sh 脚本生成 .deb、.rpm 与 snap 格式安装包。使用者主要是需要分发或测试 CouchDB 二进制包的维护者和系统管理员。构建可基于本地或 CDN 上的源码 tarball，借助 couchdbci Docker 镜像与 buildx 支持多架构；发布上传需 Apache 凭证并对 rpm 做 GPG 签名。",
+   "highlights": [
+    "支持生成 deb、rpm 和 snapcraft 三种格式的安装包，覆盖 Debian/Ubuntu 与 CentOS/RedHat 等系统",
+    "通过 couchdbci Docker 镜像与 docker buildx 构建包，支持 arm64 等非 x86_64 架构（经 qemu binfmt 或原生 builder 节点）",
+    "提供 couch-dev-deb / couch-dev-rpm 开发仓库，用于预发布包的上传与安装测试"
+   ],
+   "use_cases": [
+    "为已发布的 CouchDB 版本 tarball 批量构建多种 Linux 发行版的安装包",
+    "在发布版本上因 Erlang 更新或打包问题需重新构建包时，通过版本号第四段（如 3.5.4.1）重打包",
+    "在开发环境中通过 dev 仓库安装 CouchDB 预发布包进行测试，或启用 Nouveau 功能进行试用"
+   ]
+  },
+  "sha": "bcdcec46dc24",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "677e1abb9642": {
+  "identity": {
+   "one_liner": "自托管的 PostgreSQL、Redis 与 Kafka 统一 Web 界面，单容器运行并支持跨源数据跳转。",
+   "review": "kizuna 是一个用 Go 和 React 构建的自托管 Web 工具，提供 PostgreSQL、Redis、Kafka 三类数据源的浏览与编辑界面，并允许用户定义跨源链接（如 Kafka 消息字段到 Redis 键再到 PG 行）。前端嵌入单个 Go 二进制，以约 25 MB 的 Docker 容器运行，面向工程师、分析师与支持团队。README 注明它无认证机制，默认只监听 127.0.0.1。",
+   "highlights": [
+    "通过向导连接 PostgreSQL、Redis（standalone/Cluster/Sentinel）与 Kafka（多 broker、SASL、TLS），连接密码以 AES-256-GCM 加密存储",
+    "支持右键创建跨源链接，从一个数据源的记录跳转到另一数据源中关联的记录，并提供双向导航与面包屑",
+    "提供 SQL 控制台（自动补全、EXPLAIN）、Redis 键类型编辑器与 CLI、Kafka 消息浏览/生产（含 protobuf 与 Schema Registry 读取）等各源功能"
+   ],
+   "use_cases": [
+    "在单个界面中日常查看和编辑多类数据库数据，替代分别打开多个客户端工具",
+    "排查需要跨 Kafka 消息、Redis 键、PostgreSQL 表关联的线索追踪场景",
+    "本地或内网环境中以单容器部署、无外部请求方式访问数据源"
+   ]
+  },
+  "sha": "677e1abb9642",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1918badb7f48": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管图片论坛引擎，单二进制加 SQLite 内置数据库。",
+   "review": "RustChan 用于在自有服务器上运行图片讨论网站，支持板块、帖子、回复与多媒体上传。单二进制分发并内置 SQLite，无需单独数据库或容器；可选 FFmpeg 转码与 Tor onion 访问。管理操作通过浏览器管理面板完成，数据集中存储在 rustchan-data 文件夹。官方 Linux 二进制要求 glibc 2.39 以上。",
+   "highlights": [
+    "单二进制运行，内置 SQLite 数据库，无容器和运行时依赖",
+    "支持图片、视频、音频及可选 PDF 上传，可选安装 FFmpeg 做视频转码和音频预览",
+    "内置 Tor onion 托管，支持可选 HTTPS，核心浏览和发帖无需 JavaScript"
+   ],
+   "use_cases": [
+    "在个人服务器或本地计算机搭建图文讨论社区",
+    "需要通过 Tor onion 地址访问的论坛站点",
+    "希望用管理面板管理板块权限、审核封禁和定时备份的自托管站点运营"
+   ]
+  },
+  "sha": "1918badb7f48",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c668f5e35c5": {
+  "identity": {
+   "one_liner": "基于 MCP 的三层混合 AI Agent 调度器：云端代理、本地 LLM 与 Python/SQLite 分工执行。",
+   "review": "VieForge 是一个 Python 编写的三层混合 Agent 调度工具：Tier 1 由云端代理（Claude Code、Cursor 等）负责架构与审查，Tier 2 用纯标准库 Python + SQLite WAL 做检查点、日志裁剪与批量卸载，Tier 3 通过 Ollama 本地 LLM 或带花费上限的外部 API 执行推理。面向在单工作站运行多项目的开发者，经 PyPI 安装（`pip install vieforge`），支持 7 款主流 IDE/CLI 的 SKILL.md 与 MCP 配置自动安装，并提供可复现的离线与实机基准脚本。",
+   "highlights": [
+    "三层架构：云端代理负责架构/审查，Python+SQLite WAL 负责检查点与日志裁剪，本地 Ollama LLM 或限额 API 负责批量推理",
+    "支持为 Antigravity、Claude Code、Cursor、Windsurf、Cline、VS Code Copilot、Codex CLI 生成 SKILL.md 与 MCP 配置（`vieforge install-skill`）",
+    "多项目并发安全：Ollama VRAM 引用计数租约、独占 GPU 锁、跨进程原子每日花费账本"
+   ],
+   "use_cases": [
+    "将 389 行级 CI/Pytest 日志压缩后再交给云端代理，减少上下文输入",
+    "把 <4K 上下文的文档提取、JSON 格式化批量任务卸载到本地 7B–8B LLM",
+    "批量任务中断后基于 SQLite WAL 检查点恢复，避免重放已完成项"
+   ]
+  },
+  "sha": "9c668f5e35c5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43a0cf35dd1b": {
+  "identity": {
+   "one_liner": "面向 SQL Server 的备份与日志传送编排器，以容器运行并提供 Web 界面",
+   "review": "Mostly-On 是一个以容器镜像发布的 SQL Server 备份与日志传送编排器，通过 Web 界面管理 FULL/DIFF/LOG 备份、到辅助服务器的日志传送、手动故障转移、定时测试还原和 Pushover 告警。面向无 SQL Server Agent 的 Express 版或不愿维护脚本的运维者。要求 SQL Server 2019+ 和共享备份文件夹；README 注明项目处于早期 beta，无自动故障转移，编排器本身无高可用。",
+   "highlights": [
+    "支持按计划执行 FULL、DIFF、LOG 备份（含校验和），覆盖系统数据库与 SIMPLE 恢复模式数据库",
+    "支持将数据库日志传送到一个或多个辅助服务器，并可从仪表板执行手动故障转移",
+    "支持定时测试还原（计时并可检查损坏）、Pushover 告警与随主副本切换的计划 T-SQL 任务"
+   ],
+   "use_cases": [
+    "使用 SQL Server Express 等 без SQL Server Agent 的实例，需要统一备份调度",
+    "需要维护日志传送副本并手动故障转移作为灾难恢复手段",
+    "需要定期还原最新备份以验证备份可用性"
+   ]
+  },
+  "sha": "43a0cf35dd1b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "983ce93c31d2": {
+  "identity": {
+   "one_liner": "Rust 单二进制工具，用 SQLite 与本地嵌入为编码代理存储记忆并召回。",
+   "review": "Graphmem 为编码代理提供本地记忆存储：将作用域化记忆与实体图存入 SQLite，用本地嵌入和 Personalized PageRank 召回上下文。Claude Code、Codex、OpenCode、pi 通过 gmem CLI 共享同一存储。通过 npm 或 GitHub Releases 安装；Linux 发行版要求 glibc 2.39 与 OpenSSL 3；数据存于 ~/.graphmem，许可证为 MIT。",
+   "highlights": [
+    "以 SQLite 存储记忆和实体图，用本地嵌入加 Personalized PageRank（HippoRAG 2 风格）召回，无需云端服务",
+    "提供 gmem CLI，支持 --format json 输出与区分错误退出码（2 无效请求、3 未找到），含可选 gmem server 保持嵌入模型常驻内存",
+    "附带可选代码导航命令：find、outline、imports、diff，可在无嵌入模型的 Git 检出上工作，索引定义而非调用点"
+   ],
+   "use_cases": [
+    "让 Claude Code、Codex、OpenCode、pi 等多个代理共享同一份项目决策记忆，跨会话保留上下文",
+    "在 Git 仓库内按作用域记录约定并检索，仓库外默认 global 作用域，读取始终包含全局记忆",
+    "用 gmem code 系列命令查找定义、列出文件结构和导入、比较 Git 版本间符号变化"
+   ]
+  },
+  "sha": "983ce93c31d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e87d8579a4b5": {
+  "identity": {
+   "one_liner": "解密 Dime 券商 PDF 成交确认单并校验后入库 PostgreSQL 的 ELT 流水线",
+   "review": "该流水线从 Dime（泰国美股券商）成交确认邮件出发，在内存中解密 PDF、解析逐笔交易并执行 V0–V10 共十项算术与汇总校验，再写入 PostgreSQL。设计上先登记后解析、各阶段幂等（ON CONFLICT）、失败标记 failed 并附错误码、疑似重复转 possible_duplicate 待人工处理，且 PDF 与个人数据不落库。需 Python 3.10+ 与 Docker；仅验证过 BUY/SEL 两类文档，Gmail 抓取器与调度器尚未实现。",
+   "highlights": [
+    "在内存中解密 PDF 并解析交易，文档与个人数据不写入数据库或磁盘",
+    "提供 V0–V9 十条数据校验规则，容差按打印精度用误差传播计算",
+    "每封邮件独立数据库事务提交，运行幂等（ON CONFLICT），重跑结果不变"
+   ],
+   "use_cases": [
+    "将 Dime 成交确认邮件中的交易数据持续汇入 PostgreSQL 供个人财务系统使用",
+    "需要可追溯、可重放、带重复检测的券商对账单解析场景",
+    "作为含 PDF 解密、校验规则与幂等入库设计的 ELT 流水线参考实现"
+   ]
+  },
+  "sha": "e87d8579a4b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27cbdd15d9e3": {
+  "identity": {
+   "one_liner": "Go 编写的 Docker 出站防火墙控制器，动态 iptables 规则与 NFLOG 流量遥测。",
+   "review": "该项目以 Go 实现的 sidecar 容器，通过 network_mode 共享网络命名空间，为受保护容器管理 OUTPUT/FORWARD 链上的动态 iptables 规则，支持按域名/IP/CIDR 配置白名单，并经 NFLOG 捕获内核数据包、检测白名单域名的 IP 变化。数据存于纯 Go SQLite（无 CGo），提供带会话、CSRF、Bearer Token 认证的 Web 面板与 REST API。要求宿主机启用 nfnetlink_log 等内核模块，容器需 NET_ADMIN 能力；Web 界面目前为波斯语 RTL。",
+   "highlights": [
+    "在 OUTPUT 与 FORWARD 链上维护专用 EGRESS_CTRL 链，提供 Strict/Bypass/Disabled 三种模式",
+    "通过 NFLOG 直接捕获内核数据包，周期性（每 10 分钟）同步域名 IP 并检测 DNS 不匹配",
+    "Web 面板支持规则增删改、批量导入导出（JSON）、连接测试与实时遥测日志，REST API 支持 readonly/admin 作用域的 Bearer Token"
+   ],
+   "use_cases": [
+    "为运行第三方镜像、不受信微服务或自定义模块的容器限制出站访问到白名单域名/IP",
+    "通过 NFLOG 遥测与 DNS 不匹配告警排查容器尝试访问的外部地址",
+    "维护期使用 Bypass 模式记录新连接以发现容器所需的出站目标"
+   ]
+  },
+  "sha": "27cbdd15d9e3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34bd1cb512d7": {
+  "identity": {
+   "one_liner": "Go 协作文档后端：RBAC、JWT 认证、乐观锁文档与 WebSocket 实时更新",
+   "review": "CollabSpace 是一个用于共享工作区中文档协作的 Go 后端学习项目，仍在开发中。它提供邮箱注册登录、RS256 JWT、refresh token 轮换与复用检测、基于角色的 RBAC（owner/admin/editor/viewer）、带版本乐观锁的文档 CRUD，以及经 Redis Pub/Sub 的 WebSocket 实时事件与 presence。架构为模块化单体，数据存于 PostgreSQL，本地环境由 Docker Compose 与 NGINX 反向代理组成。",
+   "highlights": [
+    "JWT/RS256 认证，配 refresh token 轮换、复用检测与 token family 撤销，浏览器端支持 HttpOnly cookie 与签名 CSRF 防护",
+    "文档 CRUD 采用乐观锁（expected_version，冲突返回 409），变更与加入/离开 presence 事件经 Redis Pub/Sub 通过 WebSocket 广播",
+    "工作区角色分 owner/admin/editor/viewer 四级，邀请以 SHA-256 哈希存储、7 天有效；提供 OpenAPI 规范、Swagger UI、健康检查端点与 CI 测试"
+   ],
+   "use_cases": [
+    "作为学习生产级后端工程（认证、访问控制、并发数据访问、实时通信）的参考实现",
+    "作为需要工作区+角色+邀请流程的协作类后端起点",
+    "用于本地研究 PostgreSQL、Redis Pub/Sub、WebSocket 与 NGINX 反向代理的组合运行方式"
+   ]
+  },
+  "sha": "34bd1cb512d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63e9f6648283": {
+  "identity": {
+   "one_liner": "自托管的 WhatsApp 群健身教练，FastAPI+SQLite 实现，附 Web 进度与化验面板",
+   "review": "Fit-OS 是一个自托管健身教练应用，通过 WhatsApp 群完成当日训练推送、自由文本组数记录（如 8x72.5）、递进负荷与动作替换，并配 Web 面板展示力量曲线、周训练量、体重和按性别年龄参考范围的血液指标。适合想要在家用小型服务器自行管理训练与健康数据的个人或多人。技术上为单容器部署，SQLite 存储，约 100MB 内存，支持 amd64/arm64，可选接入 Claude 教练与 Renpho 体重秤、WHOOP。",
+   "highlights": [
+    "支持 WhatsApp 内自由文本记录组数（含磅、自重、RPE、力竭写法）与双进程递进负荷（含 RIR 自动调节）",
+    "Web 面板提供 e1RM 曲线、每周每肌群组数、体重趋势及 29 项带性别年龄参考范围的生物标志物管理",
+    "内置 1300+ 动作库与动画视频，支持英语/西班牙语双语，多人共用一台服务器时各自数据隔离"
+   ],
+   "use_cases": [
+    "个人在健身房用 WhatsApp 快速记录每组训练并获取当日计划与渐进重量",
+    "家用小型服务器/树莓派上自托管，多人各自管理训练日志与化验结果",
+    "配合 Renpho 体重秤或 WHOOP 自动同步体重与恢复数据（可选集成）"
+   ]
+  },
+  "sha": "63e9f6648283",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

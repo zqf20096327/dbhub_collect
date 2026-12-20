@@ -3662,5 +3662,401 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d5720c020ef6": {
+  "identity": {
+   "one_liner": "基于 Wasp 框架的开源 JS SaaS 脚手架模板",
+   "review": "Open SaaS 是 Wasp 团队提供的开源免费 SaaS 应用模板，基于 React、NodeJS、Prisma 全栈框架 Wasp 构建，内置认证（邮箱验证及 Google、GitHub 等社交登录）、Stripe/Polar.sh 支付、邮件发送、后台任务、文件上传、文档博客等模块，并提供 OpenAI API 调用示例。通过 npm 安装 Wasp CLI 后运行 wasp new -t saas 即可生成项目，可一键部署到 Railway 或 Fly.io。",
+   "highlights": [
+    "提供邮箱验证与 Google、GitHub、Slack、Microsoft 社交登录的全栈认证",
+    "集成 Stripe、Polar.sh、Lemon Squeezy 支付与 SendGrid、MailGun、SMTP 邮件发送",
+    "包含后台定时任务、AWS S3 文件上传、OpenAI API 函数调用示例与 Playwright 端到端测试"
+   ],
+   "use_cases": [
+    "需要认证、支付、邮件等完整 SaaS 功能的快速启动开发",
+    "基于 Claude Code、Cursor 等 AI 编码工具的辅助开发",
+    "部署到 Railway 或 Fly.io 的 SaaS 项目原型搭建"
+   ]
+  },
+  "sha": "d5720c020ef6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24f12c886a07": {
+  "identity": {
+   "one_liner": "Supabase 官方 Python SDK，基于 PostgREST、Auth、Storage、Realtime 等子包实现后端服务访问",
+   "review": "supabase-py 是 Supabase 官方 Python 客户端的 monorepo，拆分为 postgrest、supabase_auth、storage3、realtime、supabase_functions、supabase_typegen 等子包，用于从 Python 应用访问 Supabase 各服务。支持 Python 3.12 及未到 EOL 的版本，仅支持 CPython，各包通过 Makefile 提供独立测试目标。",
+   "highlights": [
+    "monorepo 内含 supabase、realtime、storage3、postgrest、supabase_auth、supabase_functions、supabase_utils、supabase_typegen 八个包",
+    "SDK 适配各 Supabase 服务的最新发行版；Storage 的 list() 需 Storage v1.19.0 或更新",
+    "纯 Python 实现，支持 Python 3.12 及之后未到生命周期终点的版本，CI 覆盖全部受支持版本"
+   ],
+   "use_cases": [
+    "在 Flask、Django、FastAPI 等 Python 应用中访问 Supabase 的数据库、认证、存储与 Realtime 服务",
+    "自托管 Supabase 服务时配套升级 SDK 与服务版本",
+    "本地开发测试：克隆仓库后用 uv 同步依赖，经 make ci 运行全部检查与测试"
+   ]
+  },
+  "sha": "24f12c886a07",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bed1852bd779": {
+  "identity": {
+   "one_liner": "本地优先的开源 AI Agent 框架，以可读代码实现循环、记忆、评测与常驻事件层",
+   "review": "waku-agent 是一个本地优先的 AI Agent 框架，包含约 95 行 Python 的主循环、SQLite 单文件记忆（语义/情景/程序性三类，含记忆门控与整合）、内置评测（确定性测试加 LLM-as-judge）以及事件收件箱、定时器、审批和发件箱组成的常驻层。适用于想阅读和修改 Agent 内部实现的开发者，支持 OpenAI、Anthropic、Gemini 等多家模型；通过 pip 安装或克隆仓库运行。",
+   "highlights": [
+    "主循环约 95 行纯 Python 实现，记忆为单个 SQLite 文件（~/.waku/state.db）",
+    "内置评测体系：确定性测试与 LLM-as-judge 并行，含发布门控与每轮追踪；离线评测无需 API key（make eval）",
+    "常驻层将事件先落盘再处理，支持 Telegram、Slack、GitHub 网关与定时器，需审批的运行会暂停等待确认"
+   ],
+   "use_cases": [
+    "本地运行个人助理，通过终端或 localhost:7777 仪表盘对话，记忆跨目录持久化",
+    "以 `waku serve` 运行常驻 Agent，响应消息、定时器事件并执行需人工批准的操作",
+    "作为可阅读、可修改的 Agent 学习与二开代码库，或接入 Waku Memory 在 Claude Code、Codex 等工具间共享记忆"
+   ]
+  },
+  "sha": "bed1852bd779",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9d6219706ab": {
+  "identity": {
+   "one_liner": "基于 Rails 8.1 的自托管协作工作区，集成邮件、看板、文档、聊天等可安装工具。",
+   "review": "Dobase 是一个自托管协作工作区，提供邮件、看板、文档、聊天、待办、文件、日历和视频房间等工具，供需要统一协作入口的团队使用。它以单个 Docker 容器运行（Web、后台任务、数据库合一），支持 ONCE、Kamal、Railway 部署；视频房间需外接 LiveKit 服务器。默认仅邀请注册，可配置开放注册。",
+   "highlights": [
+    "提供八类工具：IMAP/SMTP 邮件、看板、多人实时协同文档（Yjs via Action Cable）、聊天、待办、文件、CalDAV 日历、LiveKit 视频房间",
+    "支持 JSON API 与 dobase CLI，个人访问令牌区分只读/读写权限，可集成 AI 助手脚本",
+    "单容器部署涵盖 Web 服务器、后台任务与数据库，提供 ONCE/Kamal/Railway/Docker Compose 安装路径与 22 套主题"
+   ],
+   "use_cases": [
+    "团队在一台 VPS 或 Raspberry Pi 上自托管邮件、看板、文档等协作工具",
+    "通过 API 与 CLI 脚本化管理看板任务、创建待办、搜索内容",
+    "搭建公开演示环境（DEMO_MODE 提供一次性访客工作区）"
+   ]
+  },
+  "sha": "b9d6219706ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4b4e17ba526": {
+  "identity": {
+   "one_liner": "单二进制 Rust ASR 编排栈，内置纯 Rust Whisper 引擎与贝叶斯后端路由",
+   "review": "franken_whisper 是一个面向 agent 工作流的语音识别（ASR）编排工具，提供 fw/franken_whisper 两个等价二进制。它在进程内实现纯 Rust Whisper 引擎（无 FFI、无 Python、无子进程），并通过自适应贝叶斯路由在 whisper.cpp、insanely-fast-whisper 及说话人分离后端间调度，输出 NDJSON 流式结果，运行历史存于 SQLite。安装时通过 SHA-256 校验预编译模型包；doctor 的 ready 状态仅表示静态预检通过，需一次成功转写后才置为 operationally_verified。",
+   "highlights": [
+    "进程内纯 Rust Whisper 引擎，支持跨 whisper.cpp/insanely-fast-whisper/说话人分离后端的自适应贝叶斯路由",
+    "实时 NDJSON 流式输出，含 DTW 词级时间戳与基于 SQLite 的运行历史",
+    "提供 fw capabilities --json 发现命令与 13 个 FW-* 错误码，语法错误以单个 JSON 输出且退出码为 2"
+   ],
+   "use_cases": [
+    "需要结构化机器可读输出并可管道处理（jq、pipe、SSH）的 LLM agent 语音转写集成",
+    "本地浏览器 WebAssembly 转写与说话人归属演示（site/ 目录应用）",
+    "需要多后端切换与历史记录可追溯的批量音频转写流水线"
+   ]
+  },
+  "sha": "b4b4e17ba526",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea7a5b0f6ae6": {
+  "identity": {
+   "one_liner": "自托管的 LangGraph Agent Server，以 MIT 运行时接入自有 Postgres 与 Redis",
+   "review": "langhost 提供自托管运行 LangGraph Agent Server 的方式：保留官方 langgraph-api 服务接口，替换持久化层为开源的 langgraph-runtime-pg（Postgres + Redis）。已有项目保留 langgraph.json 与图代码，安装后配置 DATABASE_URI 与 REDIS_URI，通过 langhost serve 启动。默认端口 31296，支持热重载、多 worker；不依赖 LangSmith 部署所需的 license key。项目为独立开发，未获 LangChain 背书，兼容性以锁定的上游版本矩阵为准。",
+   "highlights": [
+    "提供 langhost serve CLI，保留官方 Agent Server 接口（assistants、threads、runs、store、crons、SSE 流式）",
+    "内置 langgraph-runtime-pg 运行时，基于 Postgres + Redis 实现持久化，支持多副本 claim/reclaim 与 Alembic 迁移",
+    "兼容 LangSmith Studio、langgraph-sdk、Agent Protocol、Agent Chat UI、MCP、A2A、AG-UI/CopilotKit"
+   ],
+   "use_cases": [
+    "已有 LangGraph 项目需接入 Postgres + Redis 持久化并保留原 SDK 与 Studio 工作流",
+    "团队需要多副本横向扩展 Agent 服务，通过 Postgres + Redis 进行任务认领与回收",
+    "自托管环境需要 Agent Protocol、MCP、A2A 等协议接口并使用 langgraph-checkpoint-postgres 管理检查点"
+   ]
+  },
+  "sha": "ea7a5b0f6ae6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d665a840735a": {
+  "identity": {
+   "one_liner": "面向 seekdb 与 OceanBase AI 检索的 Python SDK，提供嵌入式与服务器两种模式",
+   "review": "pyseekdb 是连接 seekdb 和 OceanBase AI 搜索的 Python SDK，采用 collection-first API，支持向量、全文和混合检索。提供嵌入式（单进程本地访问）与服务器模式（多进程并发访问）两种连接方式；Client 只连接已有数据库，不负责创建，需先用 AdminClient 建库。安装通过 pip 或 uv，许可证为 Apache 2.0。",
+   "highlights": [
+    "统一 API 同时支持嵌入式（path 参数）和远程服务器（host/port 参数）两种部署模式",
+    "提供向量相似度搜索、全文检索以及向量与全文结合的混合搜索",
+    "内置多种 embedding 模型支持，并包含集合（表）创建管理与数据库管理操作"
+   ],
+   "use_cases": [
+    "在单个 Python 进程中通过嵌入式模式本地访问 seekdb 数据库",
+    "多进程并发访问同一数据库时使用服务器模式连接",
+    "构建需要向量、全文或混合检索能力的应用（如 RAG 示例所演示的场景）"
+   ]
+  },
+  "sha": "d665a840735a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "02a9fa9a9c05": {
+  "identity": {
+   "one_liner": "Metaschema 是 JavaScript 元数据模式定义与契约校验语言",
+   "review": "Metaschema 提供 Schema 和 Model 两个核心抽象，用于以声明式 DSL 定义数据结构并校验 JavaScript 对象。支持可选/可空字段、整数与字符串边界、对象字典、引用关系等规则，并能生成 TypeScript 声明。安装方式为 npm i metaschema，在浏览器端提供 ESM 构建；文件与脚本加载器仅在 Node.js 环境可用。",
+   "highlights": [
+    "Schema.from() 创建可复用的校验器，check() 返回包含 valid 标志与 errors 数组的独立结果",
+    "支持 required/nullable 独立控制、length 边界、自定义 validate 函数及跨 VM 上下文对象校验",
+    "可通过 toInterface() 或 model.dts 生成 TypeScript 声明，并提供 KIND/SCOPE/STORE 等模式元数据"
+   ],
+   "use_cases": [
+    "服务端 API 请求/响应数据的结构校验",
+    "需要从模式定义生成 TypeScript 类型声明的项目",
+    "浏览器端表单或数据契约的前端校验（使用 metaschema.mjs）"
+   ]
+  },
+  "sha": "02a9fa9a9c05",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "357fdc96933e": {
+  "identity": {
+   "one_liner": "将 Apple Health 数据同步到本地电脑并通过 MCP 供 AI 助手查询的 iOS 应用。",
+   "review": "该项目包含一款 App Store 上的 iPhone 应用和运行于 macOS/Linux 的接收端。应用将用户授权的 HealthKit 记录（睡眠、体能训练、活动、心率、体重等）自动同步到自己电脑的 SQLite 数据库，AI 助手通过只读 MCP 服务器查询。需 iOS 18+，Windows 接收端不受支持；使用云模型时查询结果会发送到对应服务商。",
+   "highlights": [
+    "iPhone 应用支持自动同步，数据存储在用户自己的计算机上",
+    "提供只读 MCP 服务器，兼容本地 stdio 的 MCP 客户端均可接入",
+    "支持睡眠、体能训练、步数与能量、心率、体重及身体成分等数据类型，协议为 health_bridge.batch.v1"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、ChatGPT Desktop 等聊天应用中查询个人健康历史",
+    "在自建 agent 工作流中读取本地健康数据",
+    "配合 Tailscale Serve 等私有 HTTPS 通道从 iPhone 同步记录到 Mac 或 Linux 电脑"
+   ]
+  },
+  "sha": "357fdc96933e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "daf0e7d8be7f": {
+  "identity": {
+   "one_liner": "本地优先的 AI 教师题库与智能组卷工作台，基于 Next.js 与 SQLite 运行",
+   "review": "拣题（TeacherDB）是一个面向中小学教师的本地优先题库工具：批量导入 PDF、Word（含 MathType/OMML 公式）与图片试卷，用外部模型整卷识别题干、LaTeX 公式、答案与知识点，经人工审核入库后支持全文检索、变式生成和按模板组卷，可导出含原生 OMML 公式的 Word 与 PDF。数据存放于本机 data/ 目录的 SQLite，默认单教师模式；AI 识题可能存在误差，README 建议印发前逐题核对。",
+   "highlights": [
+    "支持 PDF、Word（.docx/.doc）与照片组卷导入，可解析 OMML 与 MathType 公式转 LaTeX，整卷上下文识题后需人工审核入库",
+    "组卷支持中高考/作业/周测模板、A4 实时预览与分值补齐，导出学生卷与解析答案为 Word（原生 OMML 公式）或 PDF",
+    "数据存储于本机 SQLite 与文件目录，模型 API Key 经 AES-GCM 加密，支持 npm run doctor 诊断与 npm run backup 备份校验"
+   ],
+   "use_cases": [
+    "将积累的 PDF、Word 与照片试卷批量识别并整理为可检索的个人题库",
+    "按知识点、题量与近期用题情况生成周测或考试卷草稿并导出可编辑 Word/PDF",
+    "基于已复核原题生成变式题，经规则校验与审校评分后采用"
+   ]
+  },
+  "sha": "daf0e7d8be7f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db76828c2df6": {
+  "identity": {
+   "one_liner": "自托管的求职工作区，用免费职位源采集、BYOK OpenRouter 筛选并跟踪申请",
+   "review": "Job Radar 是一个自托管的求职工作区，通过 freehire 采集职位，使用用户自己的 OpenRouter API 密钥（BYOK）对照简历和个人标准对职位进行筛选与摘要，并将匹配结果整理到私人收件箱和申请跟踪器中。部署为三个无特权 Docker 容器（web、worker、网络隔离的 cv-parser），后端为 SQLite，支持 Telegram 通知和 MCP 接口供 AI 助手读取分诊收件箱与跟踪数据。",
+   "highlights": [
+    "通过 freehire 采集职位，使用用户自己的 OpenRouter API 密钥按简历和个人标准筛选并生成摘要，支持按次和按月的 USD 花费上限",
+    "以 Docker Compose 部署三个无特权容器（web、worker、网络隔离的 cv-parser），数据存储于 SQLite，API 密钥按账户加密",
+    "内置 stdio MCP 服务器（默认只读，可加 --allow-writes 启用写入），支持本地及带 OAuth 的远程 MCP 接入 Claude Code、Codex 等客户端"
+   ],
+   "use_cases": [
+    "希望自动化职位采集、AI 筛选与申请跟踪的求职者，偏好自托管部署或使用托管实例",
+    "通过 Telegram 接收职位提醒与邮件摘要的个人用户",
+    "让 Claude Code/Codex 等 MCP 客户端读取或更新分诊收件箱、笔记与跟踪记录的工作流集成场景"
+   ]
+  },
+  "sha": "db76828c2df6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "302dabe7898a": {
+  "identity": {
+   "one_liner": "为 Claude Code 会话记录提供无损归档与可检索记忆的 Go 工具",
+   "review": "cluede 将 ~/.claude/projects 下的会话转录逐字节 gzip 归档（SHA-256 校验、多代保留），并把提示、回复、思考块、工具调用等压平进 SQLite FTS5 索引，通过四个 MCP 工具供 Claude 检索历史会话。索引前用 gitleaks 规则脱敏，归档本身为原文存储。不使用模型做摘要。",
+   "highlights": [
+    "逐字节 gzip 归档，带 SHA-256 校验与多代版本保留",
+    "SQLite FTS5 全文索引，分词器可拆分代码标识符（detector 匹配 NewDetectorConfig）",
+    "提供 sessions_list/search/read/query 四个 MCP 工具及只读 SQL 接口"
+   ],
+   "use_cases": [
+    "让 Claude Code 跨会话检索早期讨论内容，如归档格式决策或历史报错",
+    "客户端等敏感项目的会话隔离检索（独立索引文件）",
+    "通过 cluede search/sql 在 shell 中直接查询历史会话事件"
+   ]
+  },
+  "sha": "302dabe7898a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a277e431503": {
+  "identity": {
+   "one_liner": "基于 React Router、Effect、Tailwind 与 Postgres 的 Reddit 风格社区站点",
+   "review": "doot 实现 Reddit 式社区功能（标签帖、投票、嵌套评论），以 Twitter 式单一信息流呈现。使用 bun 与 ops CLI 运行，依赖启用了 citext、pgcrypto 和 pg_hashids 扩展的 Postgres。数据库迁移采用 graphile-migrate 的 watch-commit 流程，当前迁移需幂等；支持从 pg_dump 文件导入种子数据。适合希望了解该技术栈组合的开发者运行与研究。",
+   "highlights": [
+    "提供标签帖、投票与线程化评论，通过单一信息流读取",
+    "使用 graphile-migrate 管理数据库迁移，支持 shadow 数据库校验与 fixture 管理函数、类型和视图",
+    "提供脚本为已知用户名的种子用户生成会话 cookie"
+   ],
+   "use_cases": [
+    "在本地运行 Reddit 风格社区站点进行开发测试",
+    "学习 graphile-migrate 的 watch/commit 迁移工作流",
+    "基于该代码库进行二次开发或研究 React Router + Effect + Postgres 组合"
+   ]
+  },
+  "sha": "6a277e431503",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06986bc37746": {
+  "identity": {
+   "one_liner": "基于 libpq FFI 的 Lean 4 类型安全 PostgreSQL 绑定库",
+   "review": "lean-pq 是通过 libpq FFI 封装 PostgreSQL 的 Lean 4 绑定库，供 Lean 4 开发者使用。其核心机制包括：列引用携带 schema 成员性证明、以 PqM monad 在类型中追踪权限级别、用户值经参数化渲染实现结构性 SQL 注入防护。运行时需要本机 libpq 与 pkg-config，项目依赖 Lean 4.24.0 及以上版本。",
+   "highlights": [
+    "列引用在编译期通过 `by decide` 验证 schema 成员性，无效列引用导致编译失败",
+    "`PqM perm` monad 将 SELECT/写操作/DDL 映射到 readOnly/dataAltering/admin 权限级别，低权限可提升为高权限，反向为类型错误",
+    "查询 AST 将字面量渲染为 `$1` 等参数占位符，用户值与 SQL 字符串结构上分离；支持异步并发查询且各查询使用独立连接"
+   ],
+   "use_cases": [
+    "在 Lean 4 项目中需要连接并操作 PostgreSQL 数据库的场景",
+    "希望在编译期捕获列引用错误和权限越级操作的开发流程",
+    "需要并行执行多条独立查询的场景"
+   ]
+  },
+  "sha": "06986bc37746",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e5c85160760": {
+  "identity": {
+   "one_liner": "本地优先的开源 AI 长篇写作工作台，基于分层记忆与 SQLite 存储",
+   "review": "Storyloom 是一个面向长篇小说创作者的本地 AI 写作工具，提供小说写作与第一人称游戏本两种模式。核心机制为分层记忆引擎（近章全文加远章压缩摘要）与全书跨章一致性互审。数据存储于本地单文件 SQLite，不依赖外部数据库；AI 生成功能需用户自备 LLM API Key，支持 DeepSeek、OpenAI 等兼容服务。采用 Next.js 与 Electron 构建，MIT 协议开源，通过 npm run dev:db 或桌面安装包运行。",
+   "highlights": [
+    "提供分层记忆引擎：近 4 章全文加近 3 章摘要加远章 AI 压缩，配 S/A/B/C 四级事件衰减机制",
+    "实现全书一致性互审，对设定事实进行跨章 LLM 互审并输出带章号锚点的矛盾报告",
+    "支持一键导出 TXT/Markdown/HTML/EPUB/DOCX 五种格式，数据存于本地单文件 SQLite"
+   ],
+   "use_cases": [
+    "使用自带 API Key 的 LLM 逐章起草长篇小说，由作者审定章纲与正文",
+    "将已有作品或原作设定导入后，以第一人称游戏模式与 NPC 进行传音、对手戏等互动",
+    "在本地离线环境下进行不依赖 AI 的一致性检查、伏笔追踪、拆书分析与多格式导出"
+   ]
+  },
+  "sha": "2e5c85160760",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3416be1b1645": {
+  "identity": {
+   "one_liner": "自托管的渗透测试报告平台，支持团队协作与自定 AI 生成报告草稿。",
+   "review": "Pental Report 是运行在用户自己服务器上的开源渗透测试报告工具，采用 AGPL-3.0 许可证，通过 Docker 部署并自带 PostgreSQL。它支持客户端与项目（engagement）管理、测试日历、可自定义的发现字段与章节、CVSS 3.1/4.0 评分、复测记录，并可生成带企业品牌（logo、配色）的 PDF/Word 报告。AI 草稿使用用户自己的密钥和提示词。可通过 Tailscale 或自有域名与团队共享。",
+   "highlights": [
+    "提供客户端、engagement、阶段（phases）、测试日历等渗透测试项目管理功能",
+    "内置 22 个检查清单和 21 个运行手册，覆盖 OSSTMM 3、PTES、NIST SP 800-115、OWASP WSTG/ASVS 5.0/MASVS、MITRE ATT&CK、PCI DSS 11.4 等方法学",
+    "支持自定义发现字段（十种字段样式）、CVSS 3.1 与 4.0 评分、复测结果记录，并可生成带品牌设置的 PDF/Word 报告"
+   ],
+   "use_cases": [
+    "渗透测试团队在自有服务器上协作撰写发现与生成客户报告",
+    "需要按企业品牌输出 PDF/Word 报告的安全服务公司",
+    "通过 Tailscale 内网或自有域名向团队成员共享报告平台"
+   ]
+  },
+  "sha": "3416be1b1645",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "911f086b2444": {
+  "identity": {
+   "one_liner": "自托管的 AI 应用构建平台，为每个应用生成独立 PostgreSQL 后端。",
+   "review": "Zeep Orbit 是用 Go 编写的开源自托管平台：在仪表盘中定义数据库表即可获得独立 PostgreSQL schema、REST API、认证、行级安全与 Webhook，并可通过聊天由 AI 生成已接通该后端的前端。一个服务可承载 N 个应用，各应用使用隔离 schema 与 JWT 密钥。可通过 Docker Compose、go install 或 Helm/Kustomize 部署，AI 前端构建器默认关闭，需额外配置 builder 服务。",
+   "highlights": [
+    "在仪表盘定义表结构即生成 CRUD REST API，支持外键、索引、行级安全与基于 Postgres CREATE POLICY 的行策略",
+    "提供邮箱/Google OAuth 认证、每应用限流、查询超时、软删除与按表数据保留策略",
+    "一个服务运行多个应用（schema 与 JWT 密钥隔离），提供 MCP Server、六种语言 SDK 客户端、Prometheus 指标与 Helm 图表"
+   ],
+   "use_cases": [
+    "团队在自有基础设施上以 AI 描述方式创建带真实后端的应用",
+    "为每个应用快速生成带认证与行级安全的 PostgreSQL REST API",
+    "通过 MCP Server 从 Claude Code、Cursor 等工具创建和检查应用、表与令牌"
+   ]
+  },
+  "sha": "911f086b2444",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8bad65b5394a": {
+  "identity": {
+   "one_liner": "管理 Linux 上 SQL Server 单实例与 Always On 可用性组的 Kubernetes Operator",
+   "review": "该项目以 Kubernetes 自定义资源（SqlInstance、SqlAvailabilityGroup、SqlDatabase 等）管理 Linux 上的 SQL Server 及其内部对象。可用性组以 CLUSTER_TYPE = NONE 运行，由 Operator 自身承担故障转移仲裁：确认旧主库无法写入后才提升副本，避免双写。API 处于 v1alpha1，不管理全量/差异备份，不支持跨多个 K8s 集群，且以 sa 账户连接；硬故障后切换约需一分半钟。",
+   "highlights": [
+    "通过 SqlInstance、SqlAvailabilityGroup、SqlDatabase、SqlUser、SqlAgentJob、SqlTdeCertificate 等自定义资源管理 SQL Server 实例与内部对象",
+    "可用性组以 CLUSTER_TYPE = NONE 运行，无需 Windows 故障转移群集或 Pacemaker，由 Operator 监控副本、决定故障转移并移动监听器",
+    "提交需在同步副本上固化（durability: Quorum），可能丢数据的故障转移需人工确认并以 Kubernetes 事件记录；支持 Plan 模式预览操作"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上以声明式方式运行 SQL Server 单实例或三副本可用性组",
+    "需要在不使用 Pacemaker/Windows 群集的条件下实现可用性组自动故障转移的场景",
+    "以 GitOps 方式管理数据库、登录、服务器配置、SQL Agent 作业与 TDE 证书轮换"
+   ]
+  },
+  "sha": "8bad65b5394a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

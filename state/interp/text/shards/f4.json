@@ -3877,5 +3877,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5410305ca8aa": {
+  "identity": {
+   "one_liner": "基于 Rust 和 GPUI 构建的原生跨平台多引擎数据库客户端。",
+   "review": "DBDelve 是用 Rust 和 GPUI 编写的桌面数据库客户端，面向需要连接多种数据库的开发者。它支持 Postgres、MySQL、SQLite、MongoDB、Redis、ClickHouse 等引擎，并通过内置 ODBC 桥接连接装有对应驱动的其他数据库。提供连接管理、表格编辑、CSV/JSON 导入、查询计划展示、MCP agent 接入及 SSH/AWS SSM 隧道等功能，提供 macOS、Linux、Windows 安装包与 Nix flake。",
+   "highlights": [
+    "支持 Postgres、MySQL、MariaDB、SQLite、MongoDB、Redis、ClickHouse 等多种引擎，并可通过 ODBC 驱动连接 Db2、Oracle、BigQuery 等",
+    "内置 ODBC 桥、SSH 隧道（调用系统 ssh）、AWS SSM、Google Cloud SQL Auth Proxy 与 SOCKS5/HTTP 代理连接方式",
+    "提供 MCP 接口供 Claude Code、Codex、Cursor 等客户端列出表结构和运行查询，写操作默认需在应用内批准，DELETE/DROP 会被拒绝"
+   ],
+   "use_cases": [
+    "开发者在本机同时连接多种数据库引擎进行查询、单元格编辑和数据导入",
+    "通过颜色标记、只读模式和破坏性操作确认来区分生产与测试环境连接",
+    "将数据库 schema 通过 MCP 只读连接共享给编码代理，写操作由人工审批"
+   ]
+  },
+  "sha": "5410305ca8aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "040cb3f60b5d": {
+  "identity": {
+   "one_liner": "SQL Compare 15 的独立快速上手参考页，涵盖 SQL Server 架构比较操作。",
+   "review": "该仓库是一个独立参考页面（MIT 许可，v1.0），内容为 Redgate SQL Compare 15 的 Windows 快速上手文档，官方工具本身为 Redgate Software 的商业架构比较工具，用于对 SQL Server 数据库做对象级差异比较、生成同步脚本并部署。页面不隶属于 Redgate Software，仅整理新建项目、比较、部署的操作步骤、快捷键与常见问题。",
+   "highlights": [
+    "提供三步操作流程：File > New Project 建立比较项目、选择源/目标数据库并 Compare Now、勾选差异对象后 Deploy",
+    "包含 11 项键盘快捷键说明，如 F7 打开部署脚本窗口、Ctrl+Shift+S 保存生成的同步脚本",
+    "记录通过命令行接口在批处理或代理任务中调度自动比较的方法，并说明可保存可复用项目"
+   ],
+   "use_cases": [
+    "SQL Server 团队需要快速查阅 SQL Compare 15 的比较与部署操作步骤",
+    "需要将两个数据库间的对象差异导出为同步脚本供审查或纳入版本控制",
+    "通过命令行将架构比较安排进批处理或代理任务以实现自动化部署"
+   ]
+  },
+  "sha": "040cb3f60b5d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2bf00cb1efa2": {
+  "identity": {
+   "one_liner": "基于 Next.js 的多类型 AI 生成 SaaS 平台",
+   "review": "Genius 是一个 Next.js 16 + TypeScript 构建的 SaaS 平台，提供对话聊天、图像生成、代码生成和音乐生成功能。用户在 Settings 中自行填写 OpenAI 和 Replicate 凭据，以 httpOnly 加密 Cookie 存储；集成 Clerk 认证、Stripe 支付、Neon PostgreSQL 数据库（Prisma ORM）和 Crisp 客服。适合希望自部署多模态 AI 应用或参考其源码结构的开发者。",
+   "highlights": [
+    "支持对话、图像、代码与音乐四类生成功能，后端调用 OpenAI 与 Replicate 接口",
+    "集成 Clerk 认证、Stripe API 与 Webhook、Crisp 客服组件",
+    "使用 Prisma ORM 连接 Neon PostgreSQL，用户 AI 凭据存于加密 httpOnly Cookie"
+   ],
+   "use_cases": [
+    "自部署一个多功能的 AI 生成 Web 应用",
+    "作为 Next.js + Prisma + Stripe SaaS 项目的参考实现",
+    "学习 Next.js 与 OpenAI/Replicate API 集成方式"
+   ]
+  },
+  "sha": "2bf00cb1efa2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c1c1873a9bee": {
+  "identity": {
+   "one_liner": "基于 asyncpg 将 Home Assistant 状态与事件写入 TimescaleDB 的自定义集成",
+   "review": "Scribe 是一个 Home Assistant 自定义集成，通过 asyncpg 以异步批量 COPY 方式把全部状态与事件写入 TimescaleDB 超表，自动建块、压缩并附带实体/设备/区域/用户等上下文表。依赖 TimescaleDB 扩展，缺失时拒绝新安装；支持 SSL、保留策略、按域/实体/标签过滤及 Scribe Card 图表卡片。适合需要长期保存并查询 HA 历史数据的用户。",
+   "highlights": [
+    "通过 asyncpg 与批量 COPY 异步写入状态和事件，自动创建 hypertable、块压缩与保留策略",
+    "记录实体、设备、区域、用户、集成等上下文，支持 include/exclude 域、实体、标签、事件及属性过滤",
+    "提供 scribe.query 服务与配套 Scribe Card 仪表盘卡片，可配置查询超时与最大返回行数"
+   ],
+   "use_cases": [
+    "需要将 Home Assistant 历史数据长期保存在 PostgreSQL/TimescaleDB 并按时间范围查询",
+    "需要按域、实体、标签或事件类型筛选记录内容并配置数据保留周期",
+    "需要在仪表盘上基于历史数据绘制图表（配合 Scribe Card）"
+   ]
+  },
+  "sha": "c1c1873a9bee",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06dac1989c06": {
+  "identity": {
+   "one_liner": "开源CTEM平台：资产发现、攻击面管理与漏洞处置闭环",
+   "review": "OpenCTEM 是一个开源持续威胁暴露管理平台，聚合多扫描器的发现结果、去重排序，并映射互联网暴露面与暴露链，任务在复测确认后关闭。面向需要自托管暴露管理能力的安全团队。架构为平台单体服务器加部署在资产附近的 sensor（独立仓库发布），采用 Go API + Next.js 控制台，需 Docker Compose 或 Kubernetes 部署（4GB 内存以上）。",
+   "highlights": [
+    "汇总多扫描器发现并去重，附带已知被利用与勒索软件标记、截止日期",
+    "生成互联网暴露面地图与暴露链，按紧急度排序；修复任务按所消除风险排序",
+    "sensor 外连平台、任务由无网络的 signer 签名；镜像用 cosign 签名并附 SPDX SBOM 与 SLSA 证明"
+   ],
+   "use_cases": [
+    "集中管理多扫描器漏洞发现直至复测关闭",
+    "梳理互联网暴露资产与攻击路径优先级",
+    "在企业内网自托管（Docker Compose/Kubernetes）运行暴露管理平台"
+   ]
+  },
+  "sha": "06dac1989c06",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "071ce020a216": {
+  "identity": {
+   "one_liner": "将FERC以XBRL格式发布的申报数据提取写入SQLite/DuckDB数据库的Python工具",
+   "review": "该工具从FERC以XBRL格式发布的申报文件中提取数据，写入SQLite或DuckDB数据库，表结构由XBRL Taxonomy推导。支持Form 1/2/6/60/714。Catalyst Cooperative用它发布Zenodo归档数据。安装可用PyPI或conda-forge，提供CLI xbrl_extract，输入须为含rssfeed元数据的zip或目录；内置进程池（--batch-size/--workers）并行解析。",
+   "highlights": [
+    "支持从一批XBRL申报文件提取数据并写入SQLite或DuckDB数据库，表结构由指定的XBRL Taxonomy推导，使不同taxonomy版本的实例输出为一致结构",
+    "提供CLI（xbrl_extract）和Python库两种使用方式，通过ProcessPoolExecutor实现多进程并行解析，可用--batch-size与--workers配置",
+    "包可通过PyPI（pip/uv）或conda-forge（conda/mamba/pixi）安装"
+   ],
+   "use_cases": [
+    "批量处理FERC Form 1（电力）、Form 2（天然气）、Form 6（石油）、Form 60（服务公司）、Form 714（平衡机构）等XBRL申报归档，生成结构化数据库",
+    "为PUDL等数据分析管道提供XBRL提取的库调用能力",
+    "在本地对解压后的申报目录（含rssfeed元数据文件）进行调试性提取，输出SQLite文件用SQL查询"
+   ]
+  },
+  "sha": "071ce020a216",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8446a473e70a": {
+  "identity": {
+   "one_liner": "为 TUI 编码助手提供跨工具持久化记忆与知识库的本地插件",
+   "review": "total-recall 为 Claude Code、Copilot CLI 等多种 TUI 编码助手提供跨会话、跨工具的记忆与知识库。记忆分 warm/hot/cold 层级，新记忆存入 warm 层并用关键词加向量混合检索，常用条目进入 hot 层随会话启动注入，pin 条目永久保留，ingest 的文件构建 cold 层知识库。数据默认存本地 SQLite，内嵌本地运行 embedding 模型，无需 API key；团队可指向 Postgres 或 Cortex 后端。通过插件市场、npm 包或 MCP 服务器接入各平台。",
+   "highlights": [
+    "支持 Claude Code、Copilot CLI、OpenCode、Cline、Cursor 等多种工具，通过插件、npm 包或 MCP 服务器方式安装",
+    "记忆分 warm/hot/cold 三层：warm 层用关键词加向量混合检索，hot 层按 token 预算在会话启动时注入，pin 条目不衰减",
+    "默认本地运行：SQLite 存储、随二进制内置的 embedding 模型，无外部服务依赖，另提供 Postgres/Cortex 团队后端与本地 Web UI"
+   ],
+   "use_cases": [
+    "希望 AI 编码助手跨会话保留更正、偏好与项目决策的开发者",
+    "将项目文档 ingest 进知识库，供多个工具按相关性检索",
+    "团队通过 Postgres/Cortex 共享后端集中管理记忆与知识库"
+   ]
+  },
+  "sha": "8446a473e70a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "021fa3ef482b": {
+  "identity": {
+   "one_liner": "面向 Spigot 插件开发的模块化 Java 库，含核心工具、小游戏框架与数据库模块",
+   "review": "PluginBase 是一个用于构建 Spigot 插件的模块化 Java 库，按功能拆分为 core、games、sql、mongo、redis 五个模块。core 提供调度器、文本工具、GUI、本地化等基础能力；games 用状态机管理多阶段小游戏；sql 基于 HikariCP 连接池，redis 支持 pub-sub 跨服通信。需要 Java 25+ 与 Spigot 1.8.8+，Adventure 相关 API 需在 Paper 上运行。采用 MIT 许可证，部分功能基于 helper、XSeries、Lamp 等第三方库。",
+   "highlights": [
+    "包含五个模块：core（调度、文本、GUI、本地化等）、games（状态机小游戏框架）、sql（HikariCP）、mongo、redis（跨服 pub-sub）",
+    "core 模块提供异步/同步任务调度、HEX 与 Adventure 文本支持、可反序列化按钮的自定义 GUI、自定义 YAML 配置等工具",
+    "sql 模块支持连接管理、凭据反序列化、prepared statements 及同步/异步查询"
+   ],
+   "use_cases": [
+    "开发需要 GUI、命令、本地化等基础功能的 Spigot 插件",
+    "构建由准备、战斗、庆祝等多个阶段组成的小游戏（minigame）",
+    "多服务器架构下通过 Redis pub-sub 进行跨服通信，或接入 SQL/MongoDB 存储数据"
+   ]
+  },
+  "sha": "021fa3ef482b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da765e06ea5c": {
+  "identity": {
+   "one_liner": "自托管项目管理与 DevOps 平台，单 Rust 二进制集成看板、Git 托管与 CI/CD。",
+   "review": "Kanbrix 是一个自托管的敏捷项目管理与代码协作平台，由 Rust（Axum）后端和 React 前端组成，通过 Docker Compose 部署，依赖 PostgreSQL、Redis 和 Nginx。它包含看板/Scrum 板、原生 Git 托管、Pull Request 与 AI 代码审查、自托管 CI/CD runner、包/OCI 镜像仓库及 MCP 服务器，采用 AGPL-3.0 许可。README 注明界面仅支持英文，仪表盘报告覆盖最多 90 天工作流历史。",
+   "highlights": [
+    "提供看板、列表、时间线、日历、摘要等多种项目视图，支持冲刺规划、里程碑、SLA 倒计时徽章与循环议题，并可导出 CSV/JSON",
+    "内置原生 Git 托管（Smart HTTP、分支保护、SSH 公钥管理）、Pull Request 审查、自托管 CI/CD runner，以及 OCI/Docker、npm、Cargo、PyPI 包仓库",
+    "支持 Keycloak SSO/OIDC、SCIM 2.0、ForgeFed/ActivityPub、Prometheus 指标，并提供 Jira、GitHub、Forgejo/Gitea、Linear 及 CSV/JSON 导入"
+   ],
+   "use_cases": [
+    "团队自托管敏捷项目管理：通过看板与冲刺板跟踪议题、规划发布并查看工作量报告",
+    "一体化 DevOps 部署：在同一平台托管 Git 仓库、运行 CI/CD 流水线并发布 OCI/npm/Cargo 包",
+    "从其他平台迁移：使用内置导入器从 Jira、GitHub、Forgejo/Gitea 或 Linear 迁移数据"
+   ]
+  },
+  "sha": "da765e06ea5c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

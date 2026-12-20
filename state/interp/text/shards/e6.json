@@ -3594,5 +3594,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2002e6cf9e14": {
+  "identity": {
+   "one_liner": "Postgres 扩展，为应用数据提供全文搜索、向量检索与聚合能力",
+   "review": "ParadeDB 是一个 Postgres 扩展（核心为 pg_search），通过自定义索引在同一数据库内实现全文搜索（BM25 评分、分词器）、向量搜索及聚合、过滤和 JOIN。底层依赖 pgrx、Tantivy 和 Apache DataFusion，可用 Docker 脚本本地运行，也可部署到 ParadeDB Cloud 或自托管。许可证为 AGPL v3.0。",
+   "highlights": [
+    "支持全文搜索与 BM25 评分，包含高亮、分词器和词元过滤器",
+    "支持向量搜索（距离度量、召回调优、量化），兼容 pgvector，并提供混合搜索",
+    "基于 Apache DataFusion 实现列式存储聚合、分面统计与 JOIN"
+   ],
+   "use_cases": [
+    "在单一 Postgres 数据库中同时维护应用数据与搜索索引",
+    "需要 BM25 全文检索、向量检索或二者混合搜索的应用",
+    "通过标准 SQL 执行过滤、分面和聚合分析查询"
+   ]
+  },
+  "sha": "2002e6cf9e14",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8509cfc068b3": {
+  "identity": {
+   "one_liner": "基于Spring JdbcTemplate的轻量级ORM框架，提供链式SQL构建与Criteria动态条件组装",
+   "review": "GyJdbc 是构建在 Spring JdbcTemplate 之上的 Java 持久层框架，面向不想引入重量级 ORM 又需减少 DAO 样板代码的 Spring/Spring Boot 项目。通过 EntityDao 泛型基类提供通用 CRUD、分页与批量操作，SQL 构建器支持 join、union、子查询等语句；要求 Java 8+ 与 Spring JDBC 5.3.x，不提供实体状态跟踪与一级缓存等完整 ORM 能力。",
+   "highlights": [
+    "EntityDao<T, Id> 提供通用增删改查、分页、批量操作与 SQL 查询接口",
+    "Criteria 与链式 SQL 构建器支持动态条件、join、union、子查询、聚合函数及复杂 UPDATE",
+    "支持通过注解或 DAO 方法绑定多数据源，并可在数据源组内使用负载均衡策略"
+   ],
+   "use_cases": [
+    "需要快速搭建数据访问层的 Spring / Spring Boot 项目",
+    "以 SQL 为中心的业务逻辑，需要动态查询条件、分页或批量操作",
+    "主从、读写分离或多租户数据库间的数据源切换场景"
+   ]
+  },
+  "sha": "8509cfc068b3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c31d6bd644e8": {
+  "identity": {
+   "one_liner": "用于管理生产环境 DreamMaker（BYOND）游戏服务器的工具集",
+   "review": "tgstation-server（TGS）是一套用于管理生产环境 DreamMaker 服务器的 .NET 工具集，提供不停机更新、崩溃自动重启、代码与游戏文件管理以及本地合并 GitHub PR 用于测试部署等能力。面向 BYOND 服务器托管者，需 relational database（SQLite 或 MariaDB/PostgreSQL/SQL Server/MySQL），提供 Windows 安装包、winget、手动部署、Nix Flake 与 Docker 等安装方式。",
+   "highlights": [
+    "支持在不停止服务器的情况下部署更新，更新在服务器重启时生效",
+    "提供服务器启动与崩溃自动重启机制，并支持本地合并 GitHub Pull Requests 进行测试部署",
+    "支持 SQLite、MariaDB、PostgreSQL、Microsoft SQL Server、MySQL 多种数据库，并提供 Windows 安装包、winget、手动、Nix、Docker 多种部署方式"
+   ],
+   "use_cases": [
+    "托管需要长期运行且需热更新代码的 BYOND/DreamMaker 游戏服务器",
+    "需要通过 API 和 Docker/Nix 等方式在 Windows 或 Linux 上自动化管理多个游戏服务器实例",
+    "需要在测试部署中合并 GitHub PR 的 BYOND 代码库维护团队"
+   ]
+  },
+  "sha": "c31d6bd644e8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "952f6e3dfafa": {
+  "identity": {
+   "one_liner": "基于 Aurora PostgreSQL pgvector 与 Amazon Bedrock 的智能体 AI 自学工作坊",
+   "review": "这是 AWS 官方示例仓库中的一个约 4 小时的自学工作坊，包含六个实验：pgvector 基础、Agentic RAG、Aurora ML 数据库内 AI、MCP 数据查询、语义缓存与记忆、多智能体助手毕业项目。面向具备基础 SQL 和少量 Python 知识的学习者，可在 AWS 活动环境或自有账户中通过 CloudFormation 部署运行。所有组件版本均固定，自建账户运行会产生 Aurora、ElastiCache 等资源费用，README 提供了清理指南。",
+   "highlights": [
+    "六个递进实验覆盖 pgvector 语义搜索（HNSW 索引、过滤与混合搜索）、Agentic RAG、Aurora ML、PostgreSQL MCP 服务器只读查询、语义缓存与 Valkey 会话记忆",
+    "毕业项目为编排器路由问题至目录、知识、分析三个专家智能体，并提供每轮对话的完整追踪",
+    "所有版本固定于 pins.py 与 uv.lock，CI 中由 check_pins.py 校验；提供每个实验的前置检查命令"
+   ],
+   "use_cases": [
+    "学习在 Aurora PostgreSQL 中使用 pgvector 实现语义搜索与向量检索",
+    "构建结合 Amazon Bedrock、Strands Agents 与 MCP 的智能体应用原型",
+    "在 AWS 活动或自有账户中自学 Agentic RAG 与多智能体编排的完整流程"
+   ]
+  },
+  "sha": "952f6e3dfafa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "43d4666f33aa": {
+  "identity": {
+   "one_liner": "本地优先的 Windows 屏幕采样学习检测桌面应用，PySide6 原生实现",
+   "review": "学迹 StudyTrace 是一个 Windows 桌面应用，通过 30 秒采样活动窗口截图，经 dHash 去重后按 5 分钟片段聚合，可选调用 DeepSeek 视觉模型识别学习/娱乐类别，并本地生成会话、时间线、日报/周报和每日 10 题回顾。无 Key 时可用本地规则兜底。面向需要记录学习时长的 Windows 用户。程序不读取键盘、剪贴板、摄像头，仅采集前台窗口；时长由本地统计，AI 只输出分类和证据。",
+   "highlights": [
+    "支持 30 秒前台窗口采样、dHash 去重与 5 分钟片段聚合，纯本地模式可离线完成统计",
+    "可选 DeepSeek 视觉/文本分析，带 schema 校验、退避重试、熔断与每日 token 预算；Key 存于 Windows DPAPI",
+    "提供数据目录迁移、保留期清理、数据库备份、诊断页与便携模式（portable.flag）"
+   ],
+   "use_cases": [
+    "Windows 用户记录每日学习/工作/娱乐时长并生成日报、周报",
+    "需要不依赖浏览器、可离线使用的本地截屏记录工具",
+    "配置 DeepSeek Key 后获得片段分类、会话标题与每日 10 题回顾"
+   ]
+  },
+  "sha": "43d4666f33aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2777e867f0a0": {
+  "identity": {
+   "one_liner": "基于 .NET 的 MIT 许可自托管 ERP，模块化整合库存、财务、POS 等业务",
+   "review": "Merconiq 是一个 MIT 许可的自托管 .NET ERP 项目，包含 Framework（元数据驱动低代码层）与 ERP 两条产品线，定位为面向 ERPNext 类场景的 .NET 实现。技术栈为 .NET 11、Blazor、EF Core 与 PostgreSQL，以单一 ASP.NET Core 主机运行。当前已实现库存、采购等模块；部分能力仅有后端验证，README 明示未宣称完全对齐上游，使用前需查看 parity dashboard。",
+   "highlights": [
+    "支持库存收发转、采购订单、主数据导入（含干跑校验）与库存/财务过账流程",
+    "提供带认证和租户/公司范围的版本化 HTTP API；支持 Docker Compose 或原生 .NET SDK 运行",
+    "需求预测默认使用托管实现，可显式选用 ML.NET SSA 在自有部署上运行"
+   ],
+   "use_cases": [
+    "需要自托管库存与采购流程管理的团队",
+    "需通过版本化 HTTP API 将 ERP 数据接入其他系统并按租户/公司隔离的场景",
+    "基于 .NET/PostgreSQL 技术栈构建业务系统的开发团队参考其 Clean Architecture 与 CQRS 结构"
+   ]
+  },
+  "sha": "2777e867f0a0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a59d282062e4": {
+  "identity": {
+   "one_liner": "Rust 编写的终端数据库 UI，单二进制免依赖运行",
+   "review": "tablecli 是用 Rust 和 ratatui 编写的终端数据库界面，发布为单个二进制文件（约 15 MB，无需 Python 或运行时），支持 SQLite、Postgres、MySQL/MariaDB、DuckDB 及数据文件、S3 等。提供目录浏览、带补全的编辑器、结果网格、ER 图、图表、仪表盘和导出（CSV/JSON/Markdown/INSERT/Parquet）。DuckDB 与 MongoDB 以独立可选插件程序运行。适用于 macOS 与 Linux，Windows 为预览版；Linux 需 glibc 2.28+。",
+   "highlights": [
+    "单一二进制（约 15 MB），结果以虚拟化网格流式加载，支持本地文件目录与 S3 桶中的 CSV/Parquet/JSON 按表查询",
+    "编辑器支持 schema 感知补全、vim 按键、EXPLAIN 树状展示，可从结果一键生成折线/柱状图并可编辑单元格、跟随外键",
+    "凭据存于系统 keychain，提供只读模式与生产连接写确认；支持 SSH 隧道、Docker 发现与 git 共享的项目连接"
+   ],
+   "use_cases": [
+    "通过 SSH 在服务器或最小容器中浏览和查询数据库",
+    "直接用 SQL 查询本地 Parquet/CSV/JSON 文件目录或 S3 桶",
+    "在 Postgres/MySQL 等连接上查看会话、锁与慢查询的仪表盘并取消查询"
+   ]
+  },
+  "sha": "a59d282062e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3de6f3b2db15": {
+  "identity": {
+   "one_liner": "基于 Postgres/pgvector 的开源文档分析代理，PDF 摄入、页级引用与版本对比。",
+   "review": "docsmind 是一个面向技术文档分析的开源研究项目，将 PDF 摄入版本化的 Postgres/pgvector 存储，提供名为 Mind 的 AI 分析代理，支持页级引用、子代理委派，并内置 Web UI、CLI 和 Python API。其 Change Analyzer 子代理对比文档两版本并以逐字引用标注差异。目前仅支持 PDF，嵌入仅限 OpenAI，项目状态为 alpha。",
+   "highlights": [
+    "通过 `docsmind ingest` 将 PDF 摄入 Postgres/pgvector，支持版本标签、集合管理与内容哈希识别；全文、大纲、分页 chunk、图片和表格均持久化保存",
+    "代理架构包含 Router、Planner、Executor 与 Change Analyzer 子代理，工具覆盖 search、grep、read_pages、page_vision、load_table、web_search 等，引用以 [S#] 形式经代码验证后输出",
+    "搜索融合 Postgres 全文排序、精确 grep 与向量语义匹配（倒数排序融合），向量失败时回退关键词搜索；报告含方法说明与模型调用、token、成本追踪"
+   ],
+   "use_cases": [
+    "对标准、政策等受监管领域（能源、金融、生命科学、航空航天等）的复杂技术文档进行问答与检索",
+    "对比同一标准或政策的两个版本，产出按条款列出实质性变更、合规影响、附逐字引用和双文档页码链接的对比报告（可导出 Excel/Word/Markdown）",
+    "通过 CLI、Python API 或捆绑 Web UI 查看文档全文、大纲、chunk、图片与表格，并追踪历史对话与代理运行细节"
+   ]
+  },
+  "sha": "3de6f3b2db15",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a8e3485ba0d": {
+  "identity": {
+   "one_liner": "为编码 agent 提供本地可搜索会话记忆的 Rust 守护进程，SQLite FTS5 加向量嵌入",
+   "review": "Memento 是一个为 OpenCode、Claude Code、Codex 和 Antigravity 等编码 agent 保存、索引和检索会话记录的本地记忆服务。默认本地模式以 Rust 守护进程运行，使用 SQLite FTS5 与 Candle 嵌入，无需 Docker。安装脚本经 SHA-256 校验，通过 memento setup 接入 agent。它存储的是摘要与索引而非完整转录，不保证召回。Windows 无原生二进制，需经 WSL 运行。OpenCode 为旗舰适配器，模型切换重写与本地压缩仅支持 OpenCode，其他 agent 保留基础记忆与交接功能。",
+   "highlights": [
+    "支持 OpenCode、Claude Code、Codex 和 agy 四种 agent 的记忆搜索与会话交接；OpenCode 额外提供模型切换上下文与可选本地压缩",
+    "原生模式完全本地运行：Rust 守护进程 + SQLite FTS5 + Candle 嵌入，README 标注空闲内存约 155 MB、搜索中位数约 20 ms，无需 Docker",
+    "README 基准数据显示模型切换与闲置恢复场景输入 token 减少约 88-89%，短会话无切换时与原生持平"
+   ],
+   "use_cases": [
+    "在 OpenCode 中切换模型时避免重发完整转录历史",
+    "跨会话检索此前的决策、命令和改动过的文件",
+    "长会话中断后恢复上下文，或为子 agent 传递父级摘要"
+   ]
+  },
+  "sha": "5a8e3485ba0d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

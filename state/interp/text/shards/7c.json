@@ -3450,5 +3450,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "226ccef91db7": {
+  "identity": {
+   "one_liner": "自托管的求职与简历工具，从个人档案生成定制简历与求职信。",
+   "review": "Dossier 是一个自托管应用，将职业经历保存在一份个人档案中，据此生成简历和求职信，并追踪从草稿到 offer 的求职流程。它面向个人用户，可用 Docker、Node.js 部署，也可装桌面版。AI 部分支持 Ollama、LM Studio 本地模型或 OpenAI 兼容 API 等；草稿只使用档案中的事实，缺失项会标为 gap。运行需约 2 GB 内存，数据存 PostgreSQL 或 SQLite。",
+   "highlights": [
+    "从个人档案生成定制简历与求职信，草稿仅使用档案中的事实，不编造经历",
+    "支持本地模型（Ollama、LM Studio）或托管模型（OpenAI 兼容 API、Anthropic、Mistral）",
+    "提供职位搜索（JSearch、Adzuna 等门户）、求职代理、申请看板追踪、数据导入导出与夜间备份"
+   ],
+   "use_cases": [
+    "希望简历和求职数据保存在自己服务器或本地硬件上的个人求职者",
+    "对同一职位批量生成定制化简历与求职信并追踪申请进度",
+    "通过 MCP 连接器在 Claude 等应用中读写档案与申请记录"
+   ]
+  },
+  "sha": "226ccef91db7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9820386d619": {
+  "identity": {
+   "one_liner": "基于 ScyllaDB Rust Driver 的 Rust ORM，编译期生成 CQL 预处理语句",
+   "review": "Charybdis 是构建在 scylla_rust_driver 之上的 Rust ORM，面向使用 ScyllaDB 和 Apache Cassandra 的 Rust 开发者。它通过 charybdis_model 等宏定义模型、UDT 和物化视图，在编译期将操作生成为 &amp;'static str 常量并以预处理语句执行；附带 charybdis-migrate 迁移工具，可依据模型定义与数据库的差异生成迁移。操作依赖 CachingSession，模型删除需手动删表。",
+   "highlights": [
+    "在编译期生成各操作的 CQL，并作为预处理语句（shard/token aware）执行，查询为字符串常量而非运行时拼接",
+    "自动生成 partial_<model>! 与 find_<model>! 宏，支持模型字段子集操作及按分区键、聚类键、全局/本地二级索引的多种查找函数（含分页）",
+    "charybdis-migrate 扫描项目文件，依据模型定义与数据库差异执行建表、增删列、二级索引、UDT、物化视图等迁移，支持以 MigrationBuilder 编程触发"
+   ],
+   "use_cases": [
+    "Rust 项目中需要以模型宏定义表结构并执行 CRUD 与复杂查询的 ScyllaDB/Cassandra 应用开发",
+    "希望依据代码中的模型定义自动生成并执行 schema 迁移的项目",
+    "需要使用物化视图、UDT 及全局/本地二级索引查询的数据访问层实现"
+   ]
+  },
+  "sha": "a9820386d619",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83e2fe7d6737": {
+  "identity": {
+   "one_liner": "读取 macOS 照片库数据库的 Rust 命令行导出工具",
+   "review": "该工具用 Rust 编写，通过逆向解析 Apple Photos 图库的 SQLite 数据库与文件结构，将图片和视频以只读方式导出到本地目录，支持按专辑、年/月等目录结构组织、恢复原始文件名及同步模式。仅支持 macOS Sequoia 及以上版本，官方二进制仅限 ARM 架构。适用于需要批量备份照片库的 Mac 用户。",
+   "highlights": [
+    "支持扁平、按专辑、按年/月等多种导出目录结构，并可恢复资产导入时的原始文件名",
+    "提供同步模式（跳过已导出资产、删除库中已不存在的文件）与 dry-run 测试模式",
+    "处理 JPEG/RAW 成对文件，支持按专辑 ID 包含或排除资产"
+   ],
+   "use_cases": [
+    "对 macOS 照片图库做本地备份导出",
+    "按专辑或年月结构整理导出的照片与视频",
+    "以增量同步方式维护一份与照片库一致的本地副本"
+   ]
+  },
+  "sha": "83e2fe7d6737",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5936216d9683": {
+  "identity": {
+   "one_liner": "拦截AI编码代理破坏性Shell命令的Rust钩子，先备份再放行",
+   "review": "Termaxa是一个用Rust编写的单二进制工具，运行在AI编码代理（Claude Code、Codex、Cursor、Copilot CLI、Hermes Agent）的hook路径中。它按仓库内的policy.yaml对命令做允许/询问/拒绝判定，执行前预览影响范围（如删除的文件、DROP的行数）、做备份供rollback恢复，并用断路器统计跨shell写法的破坏性意图，决策记录在哈希链式日志中。支持observe观察模式与enforce强制模式。",
+   "highlights": [
+    "支持按仓库策略对复合命令分段判定（&&、||、;、| 等），以最危险段为准",
+    "执行前备份文件、钉住ref、导出表数据，可用 termaxa rollback 恢复",
+    "断路器跨shell统计破坏性意图次数，超阈值后跨会话拒绝"
+   ],
+   "use_cases": [
+    "无人值守运行AI编码代理时拦截 rm -rf、git reset --hard、DROP TABLE 等破坏性命令",
+    "先用 observe 模式收集数据，再决定是否切换到 enforce 强制模式",
+    "对既有AI代理会话做回溯审计，评估引入命令门禁的频率影响"
+   ]
+  },
+  "sha": "5936216d9683",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e9aaa484778": {
+  "identity": {
+   "one_liner": "基于语法树的策略式 SQL 防火墙，用于 LLM 与 Text-to-SQL 场景",
+   "review": "sqlguardllm 是一个在 LLM 生成的 SQL 执行前进行校验和重写的守卫库，基于 sqlglot 解析语法树做判定，支持 30+ 方言、只读语句、表/列白名单、按用户的行过滤与行数限制，可嵌入代码或作为只读 MCP 服务器运行。当前稳定版本为 1.2.1，核心 API 与 15 个违规码遵循 semver；文档明示仅保护具名隐藏列，策略本身需被信任。",
+   "highlights": [
+    "基于 sqlglot 解析的语法树做判定，执行的是从校验后语法树重新生成的 SQL，拒绝无法解析的语句",
+    "支持只读单语句、表与列白名单、按用户的行级过滤与行数上限，覆盖 30+ SQL 方言",
+    "提供只读 MCP 服务器与 LangChain 集成包，每次判定产生含违规码与脱敏 SQL 指纹的审计事件"
+   ],
+   "use_cases": [
+    "为 Text-to-SQL 或数据代理类 LLM 应用在数据库执行前增加 SQL 校验与重写层",
+    "通过 MCP 服务器为 Claude Desktop、Cursor、VS Code 等客户端提供受限的只读查询工具",
+    "在 CI 中用基准与对抗语料（python -m sqlguardllm.bench）检验 SQL 守卫策略的判定结果"
+   ]
+  },
+  "sha": "5e9aaa484778",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bfb6e8960b79": {
+  "identity": {
+   "one_liner": "面向 0DTE SPX 期权的分析平台，基于 Black-Scholes 定价与实时盘口数据",
+   "review": "该项目是一个针对 SPX/SPY 0DTE（当日到期）期权的分析与计算平台，提供基于 Black-Scholes 的目标行权价表、铁秃鹰/BWB 盈亏与胜率计算，并接入 Schwab、Unusual Whales、GEXBot 的实时做市商 gamma 与资金流数据。前端为 React 19 + TypeScript 部署于 Vercel，Python 服务运行在 Railway，数据库使用 Neon Postgres。README 标注其为单人所有工具，仅提供访客只读访问，并包含约 2.5 万余个 Vitest 测试与 43 个 Playwright 规格。",
+   "highlights": [
+    "给定 SPY/SPX 价格、VIX 与时间，生成 delta 目标行权价表、含偏度调整肥尾胜率的铁秃鹰/BWB 完整盈亏，以及基于 9,102 天历史 VIX-SPX 区间数据的 delta 上限建议",
+    "接入 Schwab、Unusual Whales（REST + websocket）、GEXBot 数据源，提供做市商 gamma 敞口、期权流、异常期权盘中警报（Lottery Finder / Silent Boom）等仪表盘",
+    "技术栈为 React 19 + Vite + Tailwind CSS 4（Vercel Serverless），Python 服务（uw-stream、sidecar、ml）部署在 Railway，数据层为 Neon Postgres + Upstash Redis，采用 AGPL-3.0 许可证"
+   ],
+   "use_cases": [
+    "0DTE SPX/SPY 期权交易者在盘中查看做市商 gamma 敞口、GEX 分布与逐笔资金流",
+    "基于 delta 目标与历史 VIX 数据计算铁秃鹰或 BWB 策略的行权价与盈亏结构",
+    "需要带 SHAP 标注概率分数的异常期权流警报与持仓跟踪的个人交易工作流"
+   ]
+  },
+  "sha": "bfb6e8960b79",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "670b85c5e596": {
+  "identity": {
+   "one_liner": "自托管错误追踪服务，兼容 Sentry 协议并内置 MCP 服务器。",
+   "review": "Mothlog 是一个用 Go 编写的自托管错误追踪服务，实现 Sentry 协议，Sentry SDK 仅需更换 DSN 即可接入。支持错误分组、发布健康、cron 心跳、source maps，并通过 MCP 服务器与 REST API 让编码代理读取错误上下文、评论和标记解决。存储可用 Postgres 16 或单个 SQLite 文件，以 Docker 镜像、二进制或源码方式部署。",
+   "highlights": [
+    "兼容 Sentry SDK 协议，支持错误、releases、release health、cron check-ins 和 source maps",
+    "提供 MCP 服务器和 REST API，支持 OAuth 或 API token 认证，代理操作记录在 issue 历史中",
+    "单一 Go 二进制包含 UI，支持 Postgres 16 或 SQLite 存储，提供 Prometheus /metrics 端点"
+   ],
+   "use_cases": [
+    "替换 Sentry SDK 的 DSN 以自托管收集应用错误",
+    "让编码代理通过 MCP 查询、修复并解决错误",
+    "部署 cron/uptime 监控并向 Slack、Linear、邮件等渠道发送告警"
+   ]
+  },
+  "sha": "670b85c5e596",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bad53554774d": {
+  "identity": {
+   "one_liner": "复古报纸风格桌面国际象棋训练应用，内置 Stockfish 19 引擎。",
+   "review": "一款本地优先的国际象棋训练桌面应用，界面设计为复古棋报风格（日/夜两种主题）。用户可与棋手或二十个世界冠军机器人对弈、用 Stockfish 19 分析局面、复盘、做题和学习课程；游戏库可导入 Lichess、Chess.com 及 PGN 文件。应用面向 Windows、macOS 和 Linux，提供离线安装包与安装脚本。1.5 为测试版，在线功能依赖测试服务器，可能间歇不可用。",
+   "highlights": [
+    "内置 Stockfish 19 引擎，分析、实时准确率与游戏复盘均可在本地离线运行",
+    "提供 35 课的入门课程、与 YouTube 视频和 PDF 棋书并排显示的棋盘、以及随解题难度递升的分级题库",
+    "采用 Tauri 2 + React 客户端与 Go/Python/Java 多服务后端架构，各服务独立数据库并使用 OpenAPI/JSON Schema 契约"
+   ],
+   "use_cases": [
+    "无网络环境下进行对弈、局面分析与开局课程学习",
+    "导入 Lichess、Chess.com 对局或 PGN 文件，集中检索与管理个人棋局档案",
+    "棋手复盘：按 Brilliant 到 Blunder 分级标注每步棋并查看分阶段准确率"
+   ]
+  },
+  "sha": "bad53554774d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c18e5e5764b": {
+  "identity": {
+   "one_liner": "面向云虚拟机的 ClickHouse 节点引导与生命周期管理工具，单二进制驱动全流程",
+   "review": "chinit 是一个用 Go 编写的静态二进制工具，用于在 AWS EC2 和 Azure VMSS 等 cloud 虚拟机上引导 ClickHouse 节点加入集群。它替代 cloud-init 脚本，通过声明式 YAML 规格（chinit.yaml）识别云环境与节点角色（writer/reader/keeper/backup）、下载并校验配置包、挂载磁盘、分配稳定身份（租约表或静态 IP 偏移）、加入集群并执行 systemd 维护任务。适用于在云虚拟机上直接运行有状态 ClickHouse 集群、不使用 Kubernetes 的场景。限制：目前仅支持 AWS 与 Azure，需对象存储（S3 或 Azure Blob）存放配置包，ClickHouse 版本建议 24.8+。",
+   "highlights": [
+    "单静态二进制实现节点全生命周期管理：身份识别、配置校验（SHA-256）、磁盘挂载、集群加入、租约续期、备份与 spot 中断排空",
+    "支持 AWS 和 Azure 双云，通过静态 IP 偏移或租约表（DynamoDB/Table Storage）实现 VM 替换后的稳定节点身份",
+    "提供 Packer 黄金镜像模板与 Terraform/OpenTofu 集群模块，将节点引导时间从 8–12 分钟缩短到 2–3 分钟"
+   ],
+   "use_cases": [
+    "在 EC2 Auto Scaling Group 或 Azure VM Scale Set 上运行有状态 ClickHouse 集群，需要节点替换后自动恢复身份与数据",
+    "使用 spot 实例降低成本，需要在中断通知时排空副本队列并释放租约",
+    "本地开发或验收测试：通过 Docker Compose 一条命令启动 3 节点 ClickHouse + Keeper 集群演示自愈过程"
+   ]
+  },
+  "sha": "9c18e5e5764b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

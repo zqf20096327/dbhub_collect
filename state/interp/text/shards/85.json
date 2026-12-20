@@ -3694,5 +3694,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f6c1e9ad218b": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 React 的电影管理应用，通过 OAuth2 社交登录保障安全",
+   "review": "该项目实现 movie-app，包含后端 Spring Boot 的 movie-api（提供电影增删查 REST 接口，数据存于 Postgres）和前端 React 的 movie-ui（使用 Mantine 组件库）。用户可通过 GitHub/Google OAuth2 或注册凭据登录，受保护接口需提供 JWT 访问令牌，ADMIN 与 USER 角色权限不同。适合作为全栈社交登录的学习示例运行。",
+   "highlights": [
+    "movie-api 暴露 REST API 用于电影的创建、查询与删除，并支持 ADMIN 角色管理用户；受保护端点要求有效的 JWT 访问令牌",
+    "支持 GitHub 与 Google 的 OAuth2 社交登录，也可使用应用内注册的 username/password 登录",
+    "使用 Compose 容器启动 Postgres，前端采用 Mantine 组件库与 Tabler Icons"
+   ],
+   "use_cases": [
+    "学习 Spring Boot + React 全栈应用中 OAuth2 社交登录的完整流程",
+    "作为带角色权限控制（ADMIN/USER）与 JWT 鉴权的 REST API 示例项目",
+    "运行端到端演示环境并通过 test-endpoints.sh 脚本自动测试接口"
+   ]
+  },
+  "sha": "f6c1e9ad218b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ddafdb6c1c25": {
+  "identity": {
+   "one_liner": "基于 Laravel 的 PHP 实时聊天应用，支持网页小部件嵌入",
+   "review": "KChat 是一个基于 Laravel 10 的 PHP 聊天应用，包含聊天小部件（widget）功能，可通过嵌入脚本在网页中提供在线聊天。面向需要自托管聊天/客服系统的部署者。要求 PHP >= 8.2 与 MySQL，支持手动安装、Composer create-project 及 Docker 单容器部署；README 提示 Laravel 10 兼容版本存在已知安全通告（composer audit 可报告），需注意。",
+   "highlights": [
+    "提供聊天小部件，通过 embed.js 脚本与 token 嵌入任意网页",
+    "支持手动安装、composer create-project 和 Docker 单容器（PHP 8.2 + Nginx + MySQL）三种部署方式",
+    "通过 CORS 配置控制小部件可嵌入的域名来源"
+   ],
+   "use_cases": [
+    "在已有网站嵌入在线聊天/客服窗口",
+    "团队或社区自托管的讨论聊天室",
+    "需要 Docker 快速搭建的本地开发/测试环境"
+   ]
+  },
+  "sha": "ddafdb6c1c25",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63f46eb43e43": {
+  "identity": {
+   "one_liner": "Rust 编写的 IaC 引擎，直接运行 .tf 配置，状态存于 SQLite/PostgreSQL",
+   "review": "Oxid 是一个用 Rust 编写的开源基础设施即代码引擎，无需 terraform/tofu 二进制，自行解析 .tf/.tofu 文件并通过 gRPC 直接调用 registry 提供商。状态存于 SQLite 或 PostgreSQL，每资源一行带版本和历史记录。面向 AI 代理与人类协作场景，提供 JSON 输出、退出码、代理 ID 标记与按资源锁。支持模块、生命周期块等特性，但 check/import/provisioner 等未支持，遇不识别项即报错终止。",
+   "highlights": [
+    "单二进制运行 Terraform/OpenTofu 配置，直接读取 .tf 并经 gRPC 调用 registry 提供商，支持协议 5/6",
+    "状态存 SQLite 或 PostgreSQL，每资源一行版本记录、一个锁和完整变更历史，可用只读 SQL 查询",
+    "CLI 面向代理设计：--auto-approve、stdout JSON 输出、分支退出码、OXID_AGENT_ID 记录于锁与 runs 表"
+   ],
+   "use_cases": [
+    "在 AI 代理流程中执行基础设施变更，需要 JSON 输出、退出码分支和按资源并发锁",
+    "团队以 PostgreSQL 作为共享状态后端，并需要变更历史查询与爆炸半径分析",
+    "迁移现有 Terraform 项目：oxid init 导入既有 state，oxid state export 可导回 tfstate 格式"
+   ]
+  },
+  "sha": "63f46eb43e43",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "564a3a12f0bc": {
+  "identity": {
+   "one_liner": "基于 OpenAlgo 的多交易账户管理平台，用 Flask 与 SQLite/PostgreSQL 构建",
+   "review": "AlgoMirror 是构建在 OpenAlgo 之上的多账户管理平台，面向需要同时管理自己和家人多个交易账户的用户。它提供可视化策略构建、基于 WebSocket 的实时持仓监控、AFL 式移动止损与 Supertrend 退出信号，并记录风险事件审计日志。运行需 Python 3.12+、Node.js 16+ 与 OpenAlgo；本地开发可用 SQLite，生产部署要求 PostgreSQL，并采用单用户安全模型（首位用户即管理员）。",
+   "highlights": [
+    "统一管理跨 24+ 券商的多个 OpenAlgo 账户，支持主/从账户层级与故障切换，并使用单一共享 WebSocket 连接以避免券商限流",
+    "提供多腿可视化策略构建，支持 NIFTY、BANKNIFTY、SENSEX 期权与期货，可通过 ThreadPoolExecutor 在多账户间并行执行",
+    "实现 AFL 式移动止损（峰值盈亏只升不降）、基于 Supertrend 的退出信号、动态保证金计算，并将退出原因持久化至 RiskEvent 审计日志"
+   ],
+   "use_cases": [
+    "个人或家庭同时管理多个券商交易账户，需要统一的仪表盘与实时持仓同步",
+    "期权/期货策略的自动化进场出场，包含最大盈亏目标、移动止损与 Supertrend 退出",
+    "需要留存风险事件审计记录与退出原因追踪的合规性交易场景"
+   ]
+  },
+  "sha": "564a3a12f0bc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50572708c8bf": {
+  "identity": {
+   "one_liner": "面向 Kubernetes、Docker 与 Linux 服务器的开源监控，单 Agent 自动发现并告警",
+   "review": "WatchLog 通过安装一个只读 Agent（低于 64 MB 内存）监控 Kubernetes 集群、Docker 主机和 Linux 服务器，自动发现 Redis、PostgreSQL、Kafka 等服务，并基于 12 条固定规则为每个问题生成一句可能原因及证据。提供 Helm chart 或单条命令安装，含服务地图、证书与定时任务监控、自建指标面板，可通过 MCP 和 REST API 读取。许可证为 AGPL-3.0。",
+   "highlights": [
+    "支持 Helm chart、deb/rpm 包或 docker run 一条命令安装，约五分钟完成部署",
+    "通过 eBPF 采集服务间连接、失败连接、连接延迟、字节数与 DNS 错误，无需修改代码",
+    "Agent 不读取 Secrets、ConfigMaps、环境变量或载荷，内存低于 64 MB、CPU 占用低于 1% 单核"
+   ],
+   "use_cases": [
+    "需要为 Kubernetes 集群和 Linux 服务器搭建自带预置视图与默认告警的监控",
+    "希望自动发现并监控数据库、缓存、消息队列和 Web 服务器的运行状态",
+    "团队需要通过 Slack、Telegram、邮件或 webhook 接收带原因说明的告警"
+   ]
+  },
+  "sha": "50572708c8bf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7f902f48dea": {
+  "identity": {
+   "one_liner": "本地 OpenAI 兼容代理，用判定模型复用改写问题的缓存答案",
+   "review": "MorrowCache 是运行在本地的 OpenAI 兼容聊天 API 代理，客户端只需将 baseURL 指向它。请求先做精确或判定（judge）匹配，命中时直接返回存储的最终文本答案，未命中则透传给上游；含 tool_calls 的响应不会被存储。适用于使用 OpenAI SDK、LangChain、编程代理等调用 LLM API 的开发者。默认判定后端为 OpenRouter 的 Jev，也支持本地判定模型；存储基于 Node 内置 node:sqlite（需 Node ≥22.5），单进程限制下每数据库卷运行单副本。",
+   "highlights": [
+    "命中时返回缓存答案，未命中或判定不确定、判定不可用时透传上游（fail open）；tool_calls 响应从不存储或重放",
+    "支持精确匹配、shortlist+judge 改写匹配、代理重试的同回合缓存（2.0），请求按 namespace/租户隔离",
+    "提供 CLI（init/start/doctor/verify）、Docker 镜像、响应头（X-Jevcache 系列）及 /stats 统计面板"
+   ],
+   "use_cases": [
+    "为 OpenAI 兼容客户端（OpenAI SDK、LangChain、Vercel AI SDK、Cursor 等）配置本地缓存代理",
+    "代理重试同一执行步骤时复用最终文本答案",
+    "需要免云端判定的离线/本地部署，使用 Kev/Laya/System One 等本地判定后端"
+   ]
+  },
+  "sha": "b7f902f48dea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "849a33d8b16d": {
+  "identity": {
+   "one_liner": "Spring Boot + gRPC 的电影服务端与 Shell 客户端示例项目",
+   "review": "该项目包含两个 Spring Boot 应用：movie-grpc-server 实现 gRPC 函数管理电影数据并存入 PostgreSQL，movie-grpc-client 为 Shell 应用，通过 stub 调用服务端函数。运行需 Java 25 及容器工具启动 postgres 容器，采用 Maven 多模块构建，使用 Spotless 强制 google-java-format 格式化，MIT 许可。",
+   "highlights": [
+    "movie-grpc-server 实现 gRPC 函数管理电影，数据存储于 PostgreSQL",
+    "movie-grpc-client 作为 Shell 应用通过 stub 调用服务端",
+    "使用 Spotless 与 google-java-format（GOOGLE 风格）在测试时强制格式化"
+   ],
+   "use_cases": [
+    "学习在 Spring Boot 中实现 gRPC 服务端与客户端",
+    "演示 gRPC 客户端-服务端架构与 Protocol Buffers 通信",
+    "作为配套 Medium 文章的可运行示例"
+   ]
+  },
+  "sha": "849a33d8b16d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e04ce9c1a80f": {
+  "identity": {
+   "one_liner": "自托管密钥分享服务，浏览器/CLI 先用 AES-256-GCM 加密，密钥仅存于链接 #fragment",
+   "review": "repass 是一个用 Go 编写的自托管密钥与文件分享服务。浏览器或 CLI 在上传前完成 AES-256-GCM 加密，密钥只通过链接的 #fragment 传递，服务器仅存储无法解密的密文。部署形态为单个二进制文件，状态保存在 SQLite 和本地磁盘。提供一次性链接、到期时间、可选密码、创建者状态页、密钥请求等功能。README 明确指出仅支持单实例运行，且服务器本身仍需被信任（它提供网页代码并能看到文件大小等元数据）。",
+   "highlights": [
+    "客户端在浏览器或 CLI 中完成 AES-256-GCM 加密，密钥仅存在于链接 #fragment，服务器只存密文",
+    "单二进制部署，仅依赖 SQLite 和本地磁盘；支持 Docker 镜像（linux/amd64 与 linux/arm64）与直接运行二进制两种方式",
+    "包含 OIDC 登录、API 令牌、JSON 审计日志、HMAC-SHA256 签名的 webhook、Prometheus 指标、速率限制、内置 TLS（含 Let's Encrypt TLS-ALPN-01）等可选功能"
+   ],
+   "use_cases": [
+    "需要自托管的一次性密钥/文本/文件分享服务（文本默认上限 64 KB，文件默认上限 100 MB，支持 1 小时至最长 30 天的自定义到期）",
+    "希望密钥与链接分开传递的场景（可选的 key 拆分功能，链接与密钥可经不同渠道发送），或要求对方用你的公钥加密回复的密钥请求流程",
+    "由个人或团队在自己服务器上运行的服务，需注意：仅支持单实例（状态在 SQLite 与本地磁盘，不可置于负载均衡后共享数据目录），且不支持断点续传"
+   ]
+  },
+  "sha": "e04ce9c1a80f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "771ecdf9a175": {
+  "identity": {
+   "one_liner": "Rust 编写的层次数据库，将业务聚合按树形存储，兼容 IMS DL/I",
+   "review": "OliviaDB 是一个用 Rust 实现的开源层次数据库（Apache-2.0），将客户、订单等聚合连同子记录存为磁盘上的一棵树，可在一次调用中读取整个聚合，写入默认为可串行化的 ACID 事务。它面向需要聚合级读取、AI 代理受限访问及运行既有 IMS DL/I 程序的应用。模式、索引与访问配置集中在 .olv 文件中；开源版为单节点服务器，高可用与部分 IMS 特性属于 Enterprise 版本。",
+   "highlights": [
+    "以树形键序存储聚合，整个聚合可在一次调用中读取",
+    "每笔写入为可串行化 ACID 事务，支持跨聚合的多写提交或回滚",
+    "访问配置（access profiles）在服务器端强制字段与行级授权，内置代理记忆与 MCP 服务器"
+   ],
+   "use_cases": [
+    "需要按客户/订单等聚合整体读取与事务化更新的服务端应用",
+    "为 AI 代理提供字段级授权限制的数据访问与代理记忆存储",
+    "以 DL/I 兼容方式运行既有 IMS 相关的主机程序"
+   ]
+  },
+  "sha": "771ecdf9a175",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6faa035ab2ad": {
+  "identity": {
+   "one_liner": "自托管网址书签管理服务，Go+Vue+SQLite 构建，支持死链清理与浏览器扩展同步",
+   "review": "该项目是一个网页服务形式的书签管理工具，用户通过浏览器访问使用，首个注册账号自动成为管理员。后端基于 Go，数据存储在本地 SQLite，前端已打包进程序无需单独部署。支持多用户账号隔离、公开书签展示，但暂不支持多用户共享文件夹模型。可通过 Windows/macOS/Linux 解压运行，也可用 Docker 或飞牛 fnOS 包部署，默认监听 8901 端口。",
+   "highlights": [
+    "支持文件夹与书签的增删改、拖拽排序、批量操作，可自动获取网页标题和 favicon",
+    "提供 Edge/Chrome/Firefox 浏览器扩展，通过 API Key 与账号绑定实现书签双向同步",
+    "支持 JSON 完整备份导入导出及 Edge/Chrome/Firefox/Brave 通用的 HTML 书签格式，内置应用内 .db 备份恢复与独立密码重置工具"
+   ],
+   "use_cases": [
+    "在 NAS（飞牛 fnOS 或 Docker 环境）上自部署，供家人或朋友各自管理书签",
+    "在 Windows/macOS/Linux 本地解压即用，管理个人书签并定期备份 .db 文件",
+    "通过浏览器扩展在 Edge/Chrome/Firefox 与自建服务间双向同步书签"
+   ]
+  },
+  "sha": "6faa035ab2ad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6c8bbbc71ca": {
+  "identity": {
+   "one_liner": "本地优先的个人研究工作台，集成笔记、证据管理与 Merkle 密封完整性验证。",
+   "review": "TRACEVAULT 是一个基于 Python 与 Streamlit 的本地优先研究工作台，面向 OSINT 与数字取证记录需求。数据存储于本地 SQLite 与文件；支持 Markdown 笔记与 [[wikilinks]]、案例与证据元数据、SHA-256 校验、Merkle 树全库密封与选择性披露证明，以及缺失项分析（Negative-Space Radar）。文档环境为 Linux，需 Python 3.11+，Wi-Fi 模块依赖 nmcli。",
+   "highlights": [
+    "对全库记录生成 SHA-256 Merkle 根密封，支持针对单条记录的选择性披露证明",
+    "Integrity Sweep 单次遍历重算所有证据文件哈希，输出 Markdown/JSON 完整性报告且只读不改证据",
+    "Negative-Space Radar 检测无来源发现、悬空链接、孤立笔记、重复摘要等结构性缺口"
+   ],
+   "use_cases": [
+    "OSINT 与 DFIR 调研中的本地案例、来源与证据记录管理",
+    "需要对研究记录做防篡改密封与事后完整性核验的场景",
+    "网络拓扑概念学习与 Wi-Fi 广播信息本地查看"
+   ]
+  },
+  "sha": "c6c8bbbc71ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "16539394e5a2": {
+  "identity": {
+   "one_liner": "一份收录 Redis 相关工具、客户端、模块与资源的清单仓库。",
+   "review": "该仓库是一个围绕 Redis 的精选清单，按类别收录工具、库、扩展、GUI 客户端与学习资源。条目覆盖多语言客户端、RedisJSON/RediSearch 等模块、向量搜索、队列与缓存库及官方文档。贡献需遵循 CONTRIBUTING.md 的格式与分类要求，不合规的 PR 可能被关闭。适用于查找 Redis 生态项目入口的读者。",
+   "highlights": [
+    "按核心、客户端、模块与扩展、GUI、CLI、ORM、缓存与队列、学习资源等类别组织条目",
+    "覆盖 JavaScript、Python、Go、Rust、Java 等语言的 Redis 客户端",
+    "包含 RedisJSON、RediSearch、RedisGraph、RedisTimeSeries、RedisBloom 等模块及向量搜索相关工具"
+   ],
+   "use_cases": [
+    "按语言查找 Redis 官方或第三方客户端",
+    "了解 Redis 模块、向量搜索与 GUI/CLI 管理工具",
+    "查找基于 Redis 的任务队列、缓存集成与学习教程"
+   ]
+  },
+  "sha": "16539394e5a2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bed8bc443c5a": {
+  "identity": {
+   "one_liner": "基于官方微信客户端的拟人人物 Agent，含独立审稿与长期记忆",
+   "review": "阮阮是一个运行于 Linux 微信官方客户端的微信 Agent 项目，用 TypeScript 编写。它通过只读增量读库收消息、GUI 发送回复，将固定人格、共享生活、按人关系与对话事实分层存储，并以 SQLite、FTS5 与 sqlite-vec 实现混合记忆检索。回复流程分 M0 接话判断、M1 生成、M2 事实审稿、M3 修稿四段，模型可接 Codex CLI 或 OpenAI 兼容 API。README 提示驱动真实微信客户端存在风控与封号风险，建议使用测试账号。",
+   "highlights": [
+    "通过官方微信客户端的只读读库与 GUI 发送消息，以新增外发记录核对实际交付",
+    "长期记忆使用 SQLite WAL 存储，事实含来源、有效时间与 supersedes 更正关系，检索采用 FTS5 与向量余弦融合",
+    "支持多模态互动、独立直播 /v1/chat 接口、人工接管与持久队列恢复，模型任务可按 M0–M3 分流配置"
+   ],
+   "use_cases": [
+    "需要长期保持人格一致性与记忆连续性的微信私聊和群聊自动化场景",
+    "复用同一人物设定开展直播互动，直播记忆与微信私聊范围隔离",
+    "拟人 Agent 架构研究，验证事实审稿与状态分层机制"
+   ]
+  },
+  "sha": "bed8bc443c5a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "820a77f41fa7": {
+  "identity": {
+   "one_liner": "自托管的无 Cookie 网站流量分析工具，用 Rust 与 ClickHouse 存储统计事件。",
+   "review": "RYVR 是一个可自托管的多站点网站流量分析平台：无 Cookie 计数访客、不存 IP、过滤爬虫与监测探针。后端用 Rust（基于 Laravel Rust）编写，事件存于 ClickHouse，其他数据存 SQLite；仪表盘为 Vue + Inertia。当前处于 beta 阶段，README 提示版本间可能出现破坏性变更，不建议用于生产关键场景。",
+   "highlights": [
+    "提供多站点总览、站点仪表盘、实时在线访客、事件与目标转化统计，并支持按任意维度筛选和 CSV 导出",
+    "通过每日轮换的哈希统计访客、不存储 IP 地址，支持排除规则（IP 段、UA、路径、主机名等）与可选的同意模式",
+    "提供 /api/v1 下的只读 REST API、/mcp 的 MCP 服务器，以及基于短期签名令牌的图表嵌入"
+   ],
+   "use_cases": [
+    "自托管环境中统一查看多个网站的访客、页面浏览、跳出率等指标",
+    "使用 MCP 接入 AI 助手，通过只读 API 查询站点统计数据",
+    "在自有产品中嵌入带签名令牌的统计图表"
+   ]
+  },
+  "sha": "820a77f41fa7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

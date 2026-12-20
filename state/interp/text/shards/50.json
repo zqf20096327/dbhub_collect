@@ -3806,5 +3806,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "541e0650cf74": {
+  "identity": {
+   "one_liner": "SQLite3 的 Swift 语言封装层，提供类型安全的 SQL 表达式构建。",
+   "review": "SQLite.swift 是 SQLite3 的 Swift 封装库，提供类型安全、支持 Optional 的 SQL 表达式构建器和链式、延迟执行的查询层。可通过 Swift Package Manager 安装，支持 SQLCipher、全文检索、WAL 日志模式，也能作为 C API 的轻量封装使用。需注意 prepare(_:) 迭代遇错误时会崩溃，应改用 prepareRowIterator(_:)；Linux 平台存在部分限制。",
+   "highlights": [
+    "提供类型安全、支持 Optional 的 SQL 表达式构建器与自动类型化的数据访问",
+    "支持全文检索、SQLCipher、WAL 模式（enableWAL()/walCheckpoint）及 Schema 查询/迁移",
+    "同时提供纯 Swift 接口和基于 C API 的轻量封装两种使用方式"
+   ],
+   "use_cases": [
+    "Swift 项目（iOS/macOS/Linux）中以类型安全方式读写 SQLite 数据库",
+    "需要加密数据库或全文检索的 Swift 应用",
+    "需要对 SQLite C API 做轻量 Swift 封装的场景"
+   ]
+  },
+  "sha": "541e0650cf74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aa940cc9f9e2": {
+  "identity": {
+   "one_liner": "自托管的点播与直播视频平台，含转码、API 与变现机制",
+   "review": "AVideo 是由 Daniel Neto 维护的自托管视频平台，用于在自己基础设施上发布、管理和变现点播视频与直播。技术栈为 PHP/MySQL，通过 FFmpeg Encoder 组件转码视频，部分功能以付费插件提供。Docker Compose 可一键启动 Streamer、Encoder、直播服务器、数据库与缓存。",
+   "highlights": [
+    "支持点播发布、直播广播及订阅、付费观看、广告等多种变现模式",
+    "提供 Gallery、Flix、频道等多种页面布局，并通过 API 支持自建前端",
+    "支持自建或本地 Encoder 转码、S3/B2 远程存储和 CDN 分发"
+   ],
+   "use_cases": [
+    "搭建社区视频门户或教育/培训视频站点",
+    "运营会员制或付费点播的影片内容目录",
+    "进行会议、演出等活动的直播（含付费门票）"
+   ]
+  },
+  "sha": "aa940cc9f9e2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "018657275cf4": {
+  "identity": {
+   "one_liner": "读取 ClickHouse system 表的运行监控面板与建议工具",
+   "review": "chmonitor 是面向 ClickHouse 的仪表盘和顾问工具，通过读取 system.* 表展示查询、合并、复制、存储和健康状态，并生成优化建议（如投影、跳数索引、PREWHERE、物化视图）。工具本身不执行 DDL，建议仅供参考。面向 ClickHouse 运维人员，支持 Docker、Kubernetes、Cloudflare Workers 等多种部署方式，采用 GPL-3.0 许可自托管免费。",
+   "highlights": [
+    "读取 system.* 表展示查询、合并、复制、存储与健康检查，包含 30+ 图表和集群拓扑视图",
+    "提供 AI 顾问生成投影、跳数索引、PREWHERE、物化视图建议，并通过 MCP 接入 Claude / Cursor",
+    "附带 chm CLI（含 TUI 与 chm doctor 命令）和只读 SQL 控制台（含历史与 EXPLAIN）"
+   ],
+   "use_cases": [
+    "运维人员通过一个面板监控多个 ClickHouse 主机的查询、副本与存储状态",
+    "需要获取索引、分区、物化视图等人工审核后执行的优化建议",
+    "在 Docker、Kubernetes、Cloudflare Workers 或裸机环境中自托管部署"
+   ]
+  },
+  "sha": "018657275cf4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89017e8c8def": {
+  "identity": {
+   "one_liner": "本机 SQLite 单库的多 Agent 任务与上下文管理器，经 MCP/CLI/桌面界面读写",
+   "review": "AyanamiTaskManager（ATM）是一个 Windows 上的本地优先任务与上下文管理器，面向使用 Codex、Claude、Kimi 等 AI Agent 的开发流程。它把计划、任务、进度、记录和交接存进本机 SQLite 单库，Agent 经 MCP 开工时读取 brief 接续上个 Session。核心由 Rust 实现并集成为单进程可执行文件，桌面界面基于 WebView2，需 Windows 10/11 x64。",
+   "highlights": [
+    "提供 core 与 memory 两个 MCP profile 共 13 个工具，支持 atm_begin/brief/task/record 等任务生命周期调用，并接入 Codex、Claude Desktop、Claude Code、Kimi Code 配置",
+    "包含跨项目共享知识库，支持整句检索、关键词自动放宽、按 id@revisionId 引用，以及 brief 附带最多 3 条相关知识",
+    "内置桌面端任务视图、每日自动备份、loopback-only 服务与启动时轮换的 Bearer token，手机同步默认关闭且内容端到端加密"
+   ],
+   "use_cases": [
+    "多 Agent 接手同一项目的开发流程，换 Session 或上下文被压缩后通过 brief 恢复当前任务状态",
+    "跨项目沉淀规范、接口约定与排障经验，供本机所有项目和 Agent 检索与自动引用",
+    "在桌面端集中查看受管项目的健康度、受阻任务、Agent Session 的 Git 分支与工作区状态"
+   ]
+  },
+  "sha": "89017e8c8def",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2994d43c96c8": {
+  "identity": {
+   "one_liner": "自部署中文数电发票识别查重与报销单生成工作台，Docker/NAS 部署",
+   "review": "面向个人报销、小微企业财务与 NAS 用户的自部署发票管理工具，读取数电 PDF 矢量文字层，对扫描件与图片采用本地 PaddleOCR 与 Vision LLM 双引擎交叉校验。基于 20 位全电票号查重防重复报销，导出含汇总、明细、问题清单三页签的报销单 Excel、合并打印 PDF 与原件 ZIP。支持纯离线运行，初始默认匿名访问，适用于可信内网。",
+   "highlights": [
+    "支持本地 PaddleOCR 与 Vision LLM 双引擎识别，字段差异高亮定位并逐项裁决；数电 PDF 直接读取矢量文字层",
+    "基于 20 位全电发票号查重，红字发票保留负数金额；可导出 3-Sheet 报销单 Excel、合并 PDF 与规范命名原件 ZIP",
+    "提供 GHCR 多架构镜像（amd64/arm64），单镜像双容器，支持群晖、绿联、威联通、飞牛 NAS Compose 部署，可配置 OpenAI 兼容端点或纯离线模式"
+   ],
+   "use_cases": [
+    "个人或团队在 NAS/内网自托管整理月度报销发票并生成财务报销单",
+    "扫描件与 PDF 混合上传场景下核对 OCR 与 AI 识别差异、拦截重复票号报销",
+    "离线环境通过数电 PDF 矢量提取与本地 OCR 批量归档发票并导出打印卷"
+   ]
+  },
+  "sha": "2994d43c96c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8d925f00463": {
+  "identity": {
+   "one_liner": "面向纯 API Ruby 应用的类 Rails 框架，经 AOT 编译为单一原生二进制。",
+   "review": "Snails 是面向纯 API 的类 Rails Ruby 框架，基于 Spinel 编译器将应用、框架和 HTTP 服务器编译为一个原生二进制。保留路由、控制器、表单、任务等 Rails 约定，但不包含 Active Record，数据读写通过手写 SQL 薄层完成，校验移至表单。适合从 Rails 迁移的 API 服务开发者；需要服务端渲染页面或完整 Rails 栈的场景 README 建议仍使用 Rails。支持 SQLite 与 PostgreSQL。",
+   "highlights": [
+    "将应用、框架与 HTTP 服务器编译为单一原生二进制，单进程多线程运行于多核",
+    "保留 Rails 约定：路由、控制器、表单、后台任务与测试，模型层改为手写 SQL 薄层",
+    "内置 Cookie、签名 Cookie、CORS、JWT 会话、OTLP 追踪与缓存等运行时能力"
+   ],
+   "use_cases": [
+    "部署在内存受限节点上的纯 API Ruby 服务（README 给出 1 GB 节点约 20 MB RSS 的生产数据）",
+    "从 Rails 迁移的 API 项目，前端由独立 SPA 或原生应用承担",
+    "需要单一二进制交付、免 Ruby 运行时部署的微服务场景"
+   ]
+  },
+  "sha": "e8d925f00463",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c8860f14e45b": {
+  "identity": {
+   "one_liner": "基于 JavaFX 与 MySQL 的桌面端学生记录管理应用",
+   "review": "这是一个使用 JavaFX 构建的桌面应用程序，连接 MySQL 数据库存储数据，提供查看学生信息、排课、查看考试成绩以及估算学期 GPA 等功能。README 以越南语撰写，面向越南高校场景的用户。运行需本地部署 JDK 11–20、Maven、MySQL Server，并需在 JDBCUtil 配置文件中手动修改数据库连接的用户名、密码和库名，数据库需另行下载导入。",
+   "highlights": [
+    "提供学生信息查看、课程排期、成绩查看和学期 GPA 计算估算功能",
+    "基于 JavaFX（Controls/FXML 20.0.1）与 MySQL Connector/J 8.0.30 实现桌面界面与数据库连接",
+    "通过 Maven 管理依赖，运行入口位于 app/main.java，数据库配置位于 src/main/dao/JDBCUtil"
+   ],
+   "use_cases": [
+    "高校学生用于查看个人信息、课程表和考试成绩",
+    "需要按课程成绩估算学期 GPA 的场景",
+    "作为 JavaFX + MySQL 桌面应用的参考项目进行学习或二次开发"
+   ]
+  },
+  "sha": "c8860f14e45b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48b975869773": {
+  "identity": {
+   "one_liner": "单文件 SQLite 进程内 AI 智能体记忆库，支持图记忆与混合检索",
+   "review": "Engrava 是一个面向 AI 智能体的记忆数据库，将记忆以单个 SQLite 文件形式存储在用户进程内，无子进程、不开放端口。可通过 uvx 运行 CLI，或以 engrava-mcp 作为 stdio 服务器接入 Claude Code、Cursor 等 MCP 客户端，也可通过 pip 在 Python 中调用 open_store。默认仅做关键词匹配，需自行配置嵌入模型（如 Ollama）才能按语义检索；不支持多机共享同一记忆。",
+   "highlights": [
+    "将记忆存储于单个 SQLite 文件，可用任意 SQLite 工具打开，CLI 支持快照与恢复",
+    "提供关键词、时效性与优先级组合的检索，配置嵌入模型后支持语义检索",
+    "记忆之间可互相链接，事实可携带失效日期；提供 MCP 服务器与 Python API"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor 等 MCP 客户端添加跨会话持久记忆，避免每次重新说明项目背景",
+    "Python 智能体开发者在进程内存储和检索偏好、决策等事实",
+    "需要记忆文件本地私有、可快照备份的场景，通过 CLI 或 SQLite 工具直接查看内容"
+   ]
+  },
+  "sha": "48b975869773",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "072a9b33645f": {
+  "identity": {
+   "one_liner": "自托管的复式记账个人财务应用，基于 Rust 与 SQLite。",
+   "review": "Counterpoise 是一个网页端复式记账个人财务系统，供自建服务器管理个人账目的用户使用。它支持多账簿、五类账户与拆分交易、FIFO 批次的投资追踪、经 Plaid 的银行同步，并内置 MCP 服务器供 AI 助手读写账目数据。数据存于单个 SQLite 文件，服务端为 Rust（Axum），前端 React 构建；银行同步与 AI 周回顾需相应 API 密钥。",
+   "highlights": [
+    "提供复式记账核心：五类账户、科目层级、拆分交易与实时余额计算",
+    "支持投资追踪（FIFO 成本批次、股息、经 Tiingo 的每日价格同步）与 Plaid 银行同步及自动对账匹配",
+    "内置 MCP 服务器（stdio 或 HTTP）与按用户 API 密钥，AI 助手可读写账目数据"
+   ],
+   "use_cases": [
+    "自托管维护多套账簿（如个人与业务分开记账）",
+    "跟踪股票、ETF 与共同基金持仓及 FIFO 成本基础",
+    "导入银行交易并与账簿记录进行对账匹配"
+   ]
+  },
+  "sha": "072a9b33645f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f68f07d22f1a": {
+  "identity": {
+   "one_liner": "Rust 编写的嵌入式有序键值存储，磁盘文件格式与 Go 版 Pebble 逐字节兼容。",
+   "review": "roble 是用 Rust 实现的嵌入式有序键值存储引擎，采用 LSM 树结构（WAL、memtable、分层 sstable 与 leveled compaction），磁盘文件格式与 Go Pebble v2.1.7 完全一致，可双向互开数据库。它基于 compio 采用 thread-per-core 模型，store 绑定单线程且 !Send。项目处于 pre-1.0 阶段，为替换 Oxia 下的 Pebble 而建，尚未在生产环境运行，API 可能变动。最低支持 Rust 1.99，Apache-2.0 协议。",
+   "highlights": [
+    "实现 LSM 树（WAL、memtable、分层 sstable、leveled compaction），文件格式与 Pebble v2.1.7 逐字节一致，支持读取格式主版本 13–16、写入版本 16",
+    "支持点查、floor/ceiling 查找、前后向范围扫描、快照，以及提交前可读的批量写",
+    "提供三种持久化模式：Wal::Synced（默认，每写即同步）、Wal::Buffered、Wal::Off"
+   ],
+   "use_cases": [
+    "需要 Rust 进程内嵌入的有序键值存储、且与 Go Pebble 数据文件互通的场景",
+    "Oxia 等将 Pebble 作为存储层的系统的 Rust 侧替换",
+    "需要故障/崩溃注入测试存储引擎的应用（通过 sim 内存文件系统）"
+   ]
+  },
+  "sha": "f68f07d22f1a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9caa025ec35": {
+  "identity": {
+   "one_liner": "结合 React 前端店面与 Express 管理端、运行于 Cloudflare Workers 与 TiDB 的时尚电商全栈平台。",
+   "review": "VYRO 是一个全栈时尚电商平台，包含面向顾客的店面（商品目录、搜索、购物车、愿望单、结账）和管理端工作台（仪表盘、订单、促销、库存）。前端用 React + TypeScript + Vite，API 层为 Express/Node.js，本地通过 mysql2 连接 MySQL 兼容数据库，生产环境部署于 Cloudflare Workers 并使用 TiDB Cloud。README 要求本地开发使用独立数据库和独立凭证，部分迁移文件含示例数据需逐条审查。适用于需要自托管时尚类电商的开发者或团队。",
+   "highlights": [
+    "提供商品目录、搜索、购物车、账户与愿望单等店面功能，以及服务端订单确认、库存校验、促销校验与结账幂等支持",
+    "管理端包含仪表盘分析、商品分类管理、订单操作、促销管理与库存工具，库存支持聚合及尺码级调整与变动记录",
+    "生产环境通过 worker.ts 将 Express 适配到 Cloudflare Workers 并使用 TiDB Cloud，本地使用 MySQL 兼容数据库，两套环境要求独立配置"
+   ],
+   "use_cases": [
+    "需要可自行部署的时尚类电商店面与后台管理系统的开发团队",
+    "学习 Cloudflare Workers + TiDB Cloud 全栈部署与 Express 架构组织的开发者",
+    "需要包含尺码级库存管理与促销规则功能作为参考实现的电商项目"
+   ]
+  },
+  "sha": "e9caa025ec35",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

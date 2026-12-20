@@ -3150,5 +3150,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "400b135aa999": {
+  "identity": {
+   "one_liner": "面向低负载云服务器的 POSIX sh 资源占用保活脚本",
+   "review": "该项目通过可选的 CPU、内存、带宽占用任务为低负载服务器生成资源活动，支持 Linux 与 BSD 系统，安装时按 systemd 或 cron 自动选择调度方式，并支持十余种包管理器。资源占用比例、时长和下载源均可通过 /etc/oalive/oalive.conf 自定义。README 明确说明占用能否影响云厂商回收策略并无确定保证，脚本需 root 权限安装服务与日志目录。",
+   "highlights": [
+    "占用项可选 CPU、内存、带宽，支持按单核配额百分比和总内存 25% 等默认参数运行",
+    "支持 Debian、Ubuntu、RHEL 系、Alpine、Arch 等常见 Linux 发行版及 FreeBSD 等 BSD 系统",
+    "任务带原子目录锁、日志自动轮转，带宽源失效时跳过本轮，卸载可安全重复执行"
+   ],
+   "use_cases": [
+    "长期低负载云服务器需要产生资源占用活动",
+    "需要在 systemd 与 cron 环境下统一部署占用任务",
+    "需要可控带宽占用速率并自定义下载源"
+   ]
+  },
+  "sha": "400b135aa999",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63e9202c64ea": {
+  "identity": {
+   "one_liner": "基于 FoundationDB 的分布式事务文档数据库，通过 RESP 协议访问",
+   "review": "Kronotop 是一个构建在 FoundationDB 之上的分布式文档数据库，使用 RESP2/RESP3 协议，可直接使用 redis-cli、valkey-cli 等客户端连接。它提供 Namespace（逻辑数据库，对应 FoundationDB key 前缀）、Bucket（BSON 文档）、ZMap（有序键值）三种核心概念，支持 BQL 查询语言和向量索引。文档存储采用本地磁盘的 append-only Volume 引擎，元数据和索引存于 FoundationDB。项目当前处于开发者预览阶段，API 可能变动，运行需 Java 25 或更新版本。",
+   "highlights": [
+    "Namespace 以 FoundationDB key 前缀实现隔离，支持单事务跨多个 namespace 提交，README 记录单集群创建过 1,000,001 个 namespace",
+    "Bucket 存储 BSON 文档，提供 BQL 查询语言，支持单字段、复合及向量二级索引；ZMap 提供有序键值模型，二者可参与同一 ACID 事务",
+    "默认严格可串行化事务（继承自 FoundationDB），查询/更新/删除通过游标分批返回结果，以规避 FoundationDB 5 秒事务时长限制"
+   ],
+   "use_cases": [
+    "多租户 SaaS：每个租户使用独立 namespace，隔离在键空间层面实现",
+    "AI Agent 记忆存储：每个 agent 一个 namespace，向量检索与 ZMap 状态（如计数器）可在同一事务中更新",
+    "需要水平扩展的事务型文档存储或基于租约锁和 fencing token 的分布式协调"
+   ]
+  },
+  "sha": "63e9202c64ea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69ec94754d07": {
+  "identity": {
+   "one_liner": "基于 xeus 实现的 SQLite Jupyter 内核",
+   "review": "xeus-sqlite 是一个面向 SQLite 的 Jupyter 内核，基于 Jupyter 协议的原生 C++ 实现 xeus 构建，用户在 Jupyter Notebook 或 JupyterLab 中选择 xsqlite 内核即可运行 SQL。项目通过 xvega 支持生成 vega 可视化。安装依赖 mamba/conda（conda-forge 渠道），目前仅提供 Linux 和 OS X 平台包，无 Windows 包，官方建议在新建环境中安装以避免依赖冲突。",
+   "highlights": [
+    "基于 xeus 实现的 SQLite Jupyter 内核，可在 Jupyter Notebook / JupyterLab 中以 xsqlite 内核运行",
+    "通过 xvega 集成支持生成 vega 可视化",
+    "已打包至 conda-forge，支持 mamba/conda 安装，也可从源码用 CMake 编译"
+   ],
+   "use_cases": [
+    "在 Jupyter 环境中交互式执行 SQLite SQL 语句",
+    "在 notebook 中对查询结果生成 vega 可视化",
+    "教学或演示 SQLite SQL 语法"
+   ]
+  },
+  "sha": "69ec94754d07",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e8e97346078": {
+  "identity": {
+   "one_liner": "基于列式存储与 JIT 编译的 SQLite 兼容嵌入式数据库，用 Go 编写。",
+   "review": "musql 是一个 SQLite 兼容的 SQL 数据库，将列式存储格式 .musq 与 JIT 编译结合，把支持的查询路径编译为原生机器码执行。它提供 database/sql 驱动、命令行 shell、musqld 服务端和 SQLite 双向转换工具 musql-convert，支持 CRDT 或 leader 模式复制及 S3 备份。纯 Go 无 CGo，需 Go 1.27+；README 中的性能数据来自其自带基准，JIT 关闭时扫描性能低于 C SQLite。",
+   "highlights": [
+    "提供 .musq 列式存储格式与 JIT 编译执行，支持的查询路径在运行时编译为原生机器码，含向量化过滤内核",
+    "支持 joins、窗口函数、触发器、JSON、全文检索、R-tree 索引、向量搜索（libSQL 向量函数与 vec1 扩展）",
+    "提供 musql-convert 实现 SQLite 与 musql 格式互转，musqld 服务端兼容 Turso 协议，musql backup 支持 S3 兼容存储的流式备份与按时间点恢复"
+   ],
+   "use_cases": [
+    "Go 程序中以 database/sql 驱动形式嵌入使用，现有 SQLite 驱动代码通常仅需更改 import",
+    "将现有 SQLite 数据库导入为 musql 格式，或通过 musqld 为 libSQL/Turso 客户端提供 HTTP/WebSocket 服务",
+    "需要在多个节点独立工作并进行 CRDT 或 leader 模式复制、或对 S3 兼容存储做增量备份的场景"
+   ]
+  },
+  "sha": "5e8e97346078",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "204320cc0d6e": {
+  "identity": {
+   "one_liner": "命令行 FASTQ 序列过滤工具，用多线程正则匹配筛选记录",
+   "review": "grepq 是一个 Rust 编写的命令行工具，用于按一组正则表达式模式过滤 FASTQ 文件。它仅对序列字段做匹配以避免命中记录头等无关字段，支持 IUPAC 简并码、gzip/zstd 压缩读写、标准输入，以及 Phred+33/64 质量谓词过滤。安装来自 crates.io，可通过 grepq -V 查看版本。",
+   "highlights": [
+    "多线程运行（--threads 可调），支持 gzip 与 zstd 压缩输入输出及标准输入读取",
+    "匹配仅针对 FASTQ 序列字段，并支持 IUPAC 简并码、--reverse-complement 反向互补链搜索",
+    "支持谓词过滤（头部正则、最小序列长度、最低平均质量分数），可输出四种格式或写入含 GC 含量、四核苷酸频率与匹配位置的 SQLite 数据库"
+   ],
+   "use_cases": [
+    "按一组正则模式批量筛选大型 FASTQ 文件中的匹配序列",
+    "通过 tune/summarise 命令按匹配频率调整模式文件并统计命名的模式变体",
+    "用 --bucket 将不同模式的匹配序列分别写入对应命名文件，或输出到 SQLite 做进一步分析"
+   ]
+  },
+  "sha": "204320cc0d6e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e6d5e652f4a": {
+  "identity": {
+   "one_liner": "面向阿里云 ECS/SWAS/CDT 的单容器流量监控与多机编排控制台",
+   "review": "CDT-ECS 是一个用 Go + 嵌入式 SQLite + Vue 3 构建的自托管运维控制台，单容器部署、无外部依赖。它面向使用阿里云按量付费 ECS、轻量应用服务器（SWAS）和 CDT 流量池的用户，提供流量熔断护栏、4 步换 EIP 向导、多账号轮换编排、DDNS、隐形扣费审计、RAM 策略生成器与 Prometheus 指标端点。支持中国站与国际站双站，通过 Docker 镜像运行，项目 Fork 自 Kori1c/ecs-controller 并融合多个上游项目，遵循 MIT License。",
+   "highlights": [
+    "提供三口径流量护栏（CDT 账本 + CMS 窗口 + POSIX 探针）、自定义重置日、日费用突增自动限速/停机与分时带宽档位",
+    "支持 4 步向导无损更换 EIP（含共享带宽包入组）、时刻表/按月换班、月费预算接力与复合条件轮换编排",
+    "提供双栈 IPv6/AAAA DDNS（四家 DNS）、4 级实时汇率兜底、Telegram/Bark/Webhook 通知及 Bearer API Key 保护的 Prometheus /metrics 端点"
+   ],
+   "use_cases": [
+    "监控阿里云 CDT 免费流量池用量，超额前自动熔断限速或停机",
+    "管理多账号/多实例的月费预算接力轮换与定时排班",
+    "审计闲置 EIP、未挂载云盘、孤儿快照及未开 CDT 等潜在扣费项"
+   ]
+  },
+  "sha": "3e6d5e652f4a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "814e90f2e977": {
+  "identity": {
+   "one_liner": "本地运行的 AI 求职控制台：抓取职位、核实真伪、评分简历、生成求职信并跟踪投递。",
+   "review": "ApplyPack 是运行在自己电脑上的开源求职工具，面向软件工程师。它定时读取 34 类职位来源，用 AI 按用户技术栈、地区和薪资下限筛选并标注可疑职位；基于事实校验生成求职信与简历修改建议，用看板跟踪投递。数据存于本地 Postgres，支持七个可切换的 AI 后端；MIT 许可，无账户与遥测。",
+   "highlights": [
+    "支持 34 类职位来源，包括 12 家 ATS 供应商、21 个聚合站、8 个国家板块和自定义 RSS，可同时运行最多 8 个搜索",
+    "内置职位真实性核查流程，输出 legit、suspicious 或 fake 结论及证据链接；简历评分由代码计算而非模型直接给出",
+    "支持 Claude Code、Gemini、Codex、Anthropic API、OpenAI 兼容 API、Ollama 等七个 AI 后端，带自动故障切换；本地部署仅依赖 Node.js 22.12+，也可用 Docker Compose 运行"
+   ],
+   "use_cases": [
+    "软件工程师设置关键词与技术栈过滤，定时抓取多个职位板并通过 Telegram/Discord 接收匹配提醒",
+    "针对具体职位生成简历修改建议并导出为标注修改的 .docx/.pdf，以及仅基于已确认事实的求职信",
+    "用看板和统计页跟踪各投递进展、漏斗转化与搜索趋势，数据保留在自有 Postgres 中"
+   ]
+  },
+  "sha": "814e90f2e977",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b96274721d1f": {
+  "identity": {
+   "one_liner": "基于 MCP 协议的 Apache IoTDB 数据库交互与查询服务器",
+   "review": "该项目是一个实现 Model Context Protocol 的服务器，用于让 AI 宿主通过 SQL 查询和操作 Apache IoTDB 时序数据库。它通过 IOTDB_SQL_DIALECT 配置在树模型与表模型两种 SQL 方言间切换，提供元数据查询、SELECT 查询、结果导出 CSV/Excel、UDF 调用及 AINode 模型推理等工具。权限默认为 advisory 模式，由宿主代理系统负责用户审批；配置通过环境变量或命令行参数完成，支持 stdio 和 streamable-http 两种传输方式。适用于已有 IoTDB 部署、希望以 MCP 工具形式访问时序数据或表数据的场景。",
+   "highlights": [
+    "支持 Tree Model 与 Table Model 两种 SQL 方言，通过 IOTDB_SQL_DIALECT 环境变量选择",
+    "提供只读批量 SQL 执行与 ResultStore 分页读取工具，含并发数、超时和行/字节配额限制",
+    "支持将查询结果导出为 CSV 或 Excel 文件，并可执行 AINode CALL INFERENCE 推理与 UDF 查询"
+   ],
+   "use_cases": [
+    "通过 MCP 客户端对 IoTDB 时序数据执行 SELECT、SHOW/COUNT 元数据查询",
+    "批量执行只读 SQL 并分页读取结果，或将结果导出为 CSV/Excel 文件",
+    "以结构化输入构建并执行 UDF 查询或 AINode 模型推理请求"
+   ]
+  },
+  "sha": "b96274721d1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "584309cf2829": {
+  "identity": {
+   "one_liner": "自托管网络设备巡检平台，用 ICMP/TCP 探测与树形拓扑展示设备状态。",
+   "review": "WebWeaver 是一个自托管网络巡检平台，后端为 Python/FastAPI + SQLite，前端为 Vue 3。它对设备执行定时 ICMP Ping 与可选 TCP 端口探测，以树形结构呈现设备层级与在线状态，并提供历史延时图表、LLDP/SNMP 拓扑探测接口和 Web 端差量热更新功能。支持 Docker 单容器、源码一键脚本等多种部署方式，面向需要自行部署巡检服务的用户。",
+   "highlights": [
+    "提供 ICMP Ping 与可选 TCP 端口探测，默认每 5 分钟巡检一次，间隔可通过环境变量或前端调整，并按 online/warning/offline/unknown 判定状态",
+    "支持树形设备层级展示、按小时/按天的平均延时图表，历史记录保留天数可在 1–365 天间配置",
+    "提供 LLDP + Bridge FDB 拓扑探测、ARP/转发表资产发现等 API，并支持从 GitHub Release 获取差量更新包的网页端热更新"
+   ],
+   "use_cases": [
+    "自托管环境下对局域网设备进行定时 Ping/端口巡检并查看历史延时图表",
+    "家庭实验室（homelab）或小型网络中以树形结构管理设备层级与物理拓扑",
+    "在 512MB 及以上内存的设备上以 Docker 或 systemd 方式部署并长期运行"
+   ]
+  },
+  "sha": "584309cf2829",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e44f0398c6fe": {
+  "identity": {
+   "one_liner": "面向 Google Antigravity 的实时 token 用量、配额追踪与 Rust 加速台账插件",
+   "review": "该项目是 ShZbz 维护的独立 fork（基于 ATtacK030130 的 MIT 项目 v0.8.7），为 Antigravity Desktop、IDE 和 CLI 提供 token 吞吐、缓存命中与上下文用量展示。v0.12.0 引入可选的 Rust N-API 原生引擎 pulse-accel，用于加速 SQLite 会话回填、台账查询和 SVG 渲染；可通过环境变量 PULSE_DISABLE_NATIVE_ACCEL=1 回退到纯 TypeScript 运行时。适配 Antigravity 2.21.1–2.39.0，采用 MIT 许可。",
+   "highlights": [
+    "在模型选择器行实时显示 token 吞吐、缓存命中与上下文用量，悬停可查看五小时和每周配额",
+    "提供可选 Rust N-API 原生引擎（pulse-accel），支持 SQLite 直读、二进制台账索引与 JS/RPC 回退",
+    "支持多账户隔离、按模型/按用户统计、24 小时趋势图、自定义日期范围及 MCP Apps 集成"
+   ],
+   "use_cases": [
+    "需要查看 Antigravity 五小时/每周配额与缓存命中情况的个人用户",
+    "需要在按模型、按用户或项目维度统计 token 用量与成本的团队",
+    "需要在 Windows、macOS 等多平台通过 CLI 状态栏读取用量数据的开发者"
+   ]
+  },
+  "sha": "e44f0398c6fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f692148d5b6e": {
+  "identity": {
+   "one_liner": "在 Windows/Linux 上编译集成 ICU 与扩展的 SQLite 及 SQLiteODBC 的构建脚本集合。",
+   "review": "该仓库提供 MSVC 与 GCC 两套构建脚本，用于将 ICU、ZLIB 及四个项目扩展（ICUex、InfoSchema、PBLOB、RegexpMatches）编译进 SQLite amalgamation，产出命令行 shell、动态/静态库与头文件，扩展在新连接上自动注册而无需 .load。另含 MSYS2/MinGW 构建、SQLiteODBC 驱动与 SQLCipher 的独立工作流。适合需要在 Windows 上获得带 ICU 的 SQLite 或 ODBC 驱动的开发者；注意 MSVC 完整构建可让 SQL 读取进程环境变量，含凭据时需用开关关闭。",
+   "highlights": [
+    "提供 MSVC 与 GCC 两套构建脚本，可编译带 ICU、ZLIB 及 ext/misc 与项目扩展的 SQLite，产出 exe/dll、静态库与头文件",
+    "扩展在编译期集成并在新连接上自动注册，无需 .load；含 ICUex、InfoSchema、PBLOB、RegexpMatches 四个扩展",
+    "包含 MSYS2/MinGW 构建、SQLiteODBC ODBC 驱动构建及基于 OpenSSL 的 SQLCipher MSVC 脚本等独立工作流"
+   ],
+   "use_cases": [
+    "在 Windows 上构建集成 ICU 的大小写折叠、归一化与排序规则支持的 SQLite shell 和库",
+    "使用 MinGW 构建 SQLiteODBC 驱动或带 LibShell 的 DLL",
+    "构建供 Python sqlite3 模块或 32 位 VBA（x86 STDCALL）调用的定制 SQLite 库"
+   ]
+  },
+  "sha": "f692148d5b6e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6a46263dc5f": {
+  "identity": {
+   "one_liner": "面向机构的 ISO/IEC 27001:2022 ISMS 合规平台，以可审计 SoA 为核心",
+   "review": "Beyan 是一个为组织（描述中面向土耳其机构）记录和管理 ISO/IEC 27001:2022 信息安全管理体系的 Web 平台，核心是 Annex A 93 项控制的适用性声明（SoA），并包含风险、资产、供应商、事件、内审、培训等模块及 KVKK/NIST CSF 2.0 映射。技术栈为 PHP 8.3 + MariaDB，不依赖框架和 Composer，可在 Ubuntu Server 24.04 上单命令安装。其特点是批准后的 SoA 由数据库触发器保护、不可更改，且部分合规规则在数据库层强制执行。",
+   "highlights": [
+    "提供 SoA（93 项 Annex A 控制）、标准条款 4–10、风险登记、资产清单、供应商评估、事件记录、内审与纠正措施等模块",
+    "已批准的 SoA 版本通过数据库触发器和受限账户权限防止修改，并支持 SHA-256 摘要验证",
+    "包含 KVKK 72 小时违规通知计时器、BİG/KVKK/NIST CSF 2.0 映射、一键式审计员 ZIP 包及 0–100 准备评分"
+   ],
+   "use_cases": [
+    "维护针对 ISO/IEC 27001:2022 认证所需的文档化证据（SoA、风险、内审、管理评审）",
+    "记录个人数据泄露事件并跟踪 KVKK 72 小时通知期限",
+    "在集中系统中管理供应商安全评估、资产清单及员工培训与政策批准记录"
+   ]
+  },
+  "sha": "a6a46263dc5f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7988c25c1f1a": {
+  "identity": {
+   "one_liner": "面向德国市场的自托管开源电子发票系统，支持 XRechnung/ZUGFeRD 与 GoBD 合规功能。",
+   "review": "该系统用于生成符合德国法规的发票，涵盖 XRechnung 与 ZUGFeRD/Factur-X 电子发票、GoBD 归档与审计链、§ 14/§ 19 UStG 税务方案，并提供报价、订阅、催款、SEPA 等文档流程。面向德国自由职业者与中小企业，通过 REST API、Webhook 与 MCP 接口集成。README 注明 GoBD 合规需用户自行编写流程文档，且不构成税务或法律建议。",
+   "highlights": [
+    "原生生成 XRechnung（UBL）与 ZUGFeRD/Factur-X 混合 PDF（PDF/A-3b），并按官方 Schematron 规则校验，CI 中由 KoSIT validator 与 veraPDF 交叉验证",
+    "提供带版本、OpenAPI 文档的 REST API 与 HMAC 签名的 Webhook，API 通过按组织分配的 Bearer API Key 及 read/write/send/admin 权限范围认证",
+    "支持 MCP 协议接入 AI 助手创建发票，定稿时强制执行 § 14 UStG 必填字段检查，不合规发票被拒绝"
+   ],
+   "use_cases": [
+    "需要接收和开具德国 B2B 结构化电子发票（XRechnung、ZUGFeRD）的自由职业者与中小企业",
+    "需要自托管并保持数据本地存储、同时满足 GoBD 归档与审计导出（GDPdU/Z3）要求的场景",
+    "通过 REST API、Webhook 或 MCP 将开票流程集成到自有业务系统或 AI 助手的工作流"
+   ]
+  },
+  "sha": "7988c25c1f1a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "322d4a5b602e": {
+  "identity": {
+   "one_liner": "本地优先的资讯雷达，抓取多信源并做可解释真实性初筛",
+   "review": "明镜 NewsLens 是一个运行在本地的资讯聚合工具，用 Python 实现，从约 25 个国内外 RSS 信源抓取科技、商业、政治与社会资讯。它基于信源等级、跨信源印证和风险措辞计算 0–100 的可信度初筛分，聚合 Hacker News/Reddit 评论主题与情绪，支持国外资讯中英对照与地域筛选。数据存于本机 SQLite，仅保留 30 天内容，README 声明其不提供事实认定与投资建议。",
+   "highlights": [
+    "通过信源等级、跨信源交叉印证、标题情绪化与匿名消息源等加减项生成可解释的可信度分数（0–100，分四档）",
+    "从 Hacker News（Algolia API）、Reddit（PullPush）或手动导入的评论中抽取主题、情绪比例与代表性引文",
+    "只监听 127.0.0.1，数据保存在本机 SQLite，仅保留最近 30 天内容（可在设置中调 7–90 天）"
+   ],
+   "use_cases": [
+    "在本机聚合阅读国内外科技与商业资讯，并对单一信源报道保持核对习惯的用户",
+    "想查看同一报道在 Hacker News/Reddit 评论区的主题与情绪分布时",
+    "需要把国外资讯标题与摘要做中英对照阅读、并按国内/国外地域筛选的场景"
+   ]
+  },
+  "sha": "322d4a5b602e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bf5252681e1": {
+  "identity": {
+   "one_liner": "航班碳排放估算与碳抵消推荐的黑客马拉松原型，FastAPI+React+TiDB 架构。",
+   "review": "该原型由团队 latam-hackathon-007 为 TiDB × AWS 圣保罗黑客马拉松开发，用于估算航班碳排放、展示抵消项目与 Green Points，并将结果汇总到航空公司 ESG 仪表盘。数据库适配器在配置时使用 TiDB Cloud，本地运行使用 SQLite；云路径支持向量搜索与 Bedrock 解释。注意原始 S3 数据集转储验证时返回 HTTP 403，安装需备选数据源。",
+   "highlights": [
+    "提供航班碳排放估算、碳抵消项目推荐与航空公司 ESG 仪表盘数据汇总功能",
+    "数据库适配器支持 TiDB Cloud（含向量搜索）与本地 SQLite 双路径，本地路径无需云凭据即可运行核心流程",
+    "FastAPI 同时提供 API 服务和编译后的 React 客户端，含 /api/health 健康检查端点"
+   ],
+   "use_cases": [
+    "航空公司向乘客展示航班碳排放与抵消项目选项",
+    "在无云凭据的本地环境演示或审查核心业务流程",
+    "配合 TiDB Cloud 与 Amazon Bedrock 运行含向量搜索和解释功能的云部署路径"
+   ]
+  },
+  "sha": "7bf5252681e1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

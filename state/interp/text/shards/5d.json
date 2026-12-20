@@ -3459,5 +3459,467 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "333c8838b7b8": {
+  "identity": {
+   "one_liner": "MongoDB 官方 Node.js 驱动，通过 MongoClient 连接并操作 MongoDB 数据库。",
+   "review": "该仓库是 MongoDB 官方发布的 Node.js 驱动，通过 npm 包 mongodb 分发，提供 MongoClient 等接口用于在 Node.js 应用中连接 MongoDB 服务器并执行插入、查询、更新等 CRUD 操作。面向 Node.js 开发者，支持 MongoDB 4.4 及以上服务器，可选安装 zstd 压缩、字段级加密、Kerberos 认证等扩展包。发布采用语义化版本，npm 包附带 GPG 签名与来源证明可用于完整性校验；对 TypeScript 类型要求不低于 5.6.0 版本。",
+   "highlights": [
+    "通过 MongoClient 提供 insertMany、find、updateOne 等 CRUD 操作接口",
+    "支持 MongoDB 4.4+ 服务器，可选扩展包括 Zstd 压缩、字段级/可查询加密（mongodb-client-encryption）和 Kerberos/GSSAPI 认证（kerberos）",
+    "npm 发布包含 GPG 签名与 provenance attestation，可分别用 gpg --verify 和 npm audit signatures 验证"
+   ],
+   "use_cases": [
+    "在 Node.js（CommonJS 或 ES Module）应用中连接并操作 MongoDB 数据库",
+    "需要字段级加密、Kerberos 认证或网络压缩等扩展能力的 MongoDB 接入场景",
+    "TypeScript 项目中访问 MongoDB（公开类型保证可编译于 typescript@5.6.0，目标 es2023）"
+   ]
+  },
+  "sha": "333c8838b7b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6c4f534d77a": {
+  "identity": {
+   "one_liner": "基于 SQLite 的零云端 AI 代理记忆层，通过 MCP 与 Python SDK 提供 remember/recall 接口。",
+   "review": "Mnemosyne 是一个为 AI 代理设计的本地记忆系统，数据存储在单个 SQLite 文件中，pip 安装后即可运行，不依赖外部服务。它通过 MCP 协议接入 Cursor、Claude Code、Codex 等客户端，也可经 Python SDK 直接调用。架构包含工作记忆、情景记忆和 TripleStore 三层，检索采用向量相似度、FTS5 与重要性加权混合评分。注意：README 中的基准测试基于 v3.0.0，与当前版本存在偏差。",
+   "highlights": [
+    "提供 MCP 服务器（stdio/SSE）与 Python SDK 两种接入方式，覆盖 Cursor、Claude Code、Codex、OpenWebUI 等平台",
+    "采用 sqlite-vec + FTS5 混合检索，混合评分为 50% 向量相似度 + 30% FTS5 排名 + 20% 重要性",
+    "384 维浮点嵌入经二值化压缩为 48 字节，哈明距离计算完全在 SQLite 内完成"
+   ],
+   "use_cases": [
+    "为本地运行的 AI 编码助手或代理框架添加跨会话记忆存储",
+    "需要在离线或自托管环境下运行、不依赖云端向量数据库的记忆场景",
+    "通过 MCP 为多平台代理客户端统一提供记忆读写能力"
+   ]
+  },
+  "sha": "a6c4f534d77a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66020e258aa4": {
+  "identity": {
+   "one_liner": "Couchbase Lite 的跨平台 C++ 核心引擎，实现 CRUD、查询、版本管理与同步。",
+   "review": "LiteCore 是 Couchbase Lite 各平台实现共用的核心库，以 C++20 编写，提供数据库 CRUD、查询、文档版本控制与复制同步功能，上层的语言和平台绑定均构建于其上。README 明确不建议第三方项目直接使用其不稳定的 API，推荐改用 Couchbase Lite for C；本仓库构建说明主要面向需要在 LiteCore 层调试或扩展 Couchbase Lite 的开发者。",
+   "highlights": [
+    "以 C++20 实现，可使用 Clang 15+、G++ 11+、MSVC 编译，运行于 macOS、iOS、Android、多种 Unix 及 Windows",
+    "提供数据库 CRUD、查询、文档版本管理与复制/同步的跨平台核心实现",
+    "通过 CMake（iOS 除外）及 Xcode 工程构建，包含 CppTests 与 C4Tests 两套测试，使用 Catch2 框架"
+   ],
+   "use_cases": [
+    "开发者在 LiteCore 层面调试、研究或扩展 Couchbase Lite",
+    "需要了解或参与 Couchbase Lite 各平台版本（含 CE/EE 构建）的底层开发与测试",
+    "为 Couchbase Lite 贡献代码，按其分支（master 与 release/* 系列）与 CI 流程进行开发"
+   ]
+  },
+  "sha": "66020e258aa4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1b173f78657a": {
+  "identity": {
+   "one_liner": "MIT 协议的自托管发票软件，单容器+SQLite 存储全部数据",
+   "review": "Inkvoice 是面向自由职业者和小团队的开源自托管开票系统，MIT 协议，技术栈为 TypeScript（Bun、Hono、React）。功能覆盖发票/报价/费用/报表、Stripe 与 PayPal 在线收款、多币种及 XRechnung、ZUGFeRD 电子发票（模块默认关闭）。所有数据存于单个 SQLite 文件，备份即文件复制；亦可选用官方托管的 Inkvoice Cloud 或 iOS/Android 应用。",
+   "highlights": [
+    "单 Docker 容器部署，全部数据存于一个 SQLite 文件，空载内存约 50–100 MB",
+    "支持 XRechnung 3.0 与 ZUGFeRD/Factur-X（EN 16931）电子发票生成与导入，CI 中经 KoSIT 验证器和 Mustang 校验",
+    "提供 REST API、OIDC 单点登录、多角色用户管理与 QuickBooks/Xero/DATEV 会计导出"
+   ],
+   "use_cases": [
+    "自由职业者或小团队自托管管理发票、报价、费用与客户收款",
+    "需要向德国或欧盟客户出具 XRechnung/ZUGFeRD 电子发票的场景",
+    "希望以一条 docker run 命令、单文件备份方式运行记账/开票工具的部署场景"
+   ]
+  },
+  "sha": "1b173f78657a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbfbfc2ad1d9": {
+  "identity": {
+   "one_liner": "KubeBlocks 的数据库插件集合，以 Helm Chart 形式在 Kubernetes 上部署多种数据系统",
+   "review": "该仓库包含 KubeBlocks 的 add-ons 集合，收录约 40 种数据系统的 Helm Chart，覆盖关系型（MySQL、PostgreSQL、OceanBase）、NoSQL（MongoDB、Redis）、消息队列（Kafka、Pulsar、RabbitMQ）、搜索、时序、图、向量数据库及 LLM 等类别。面向使用 KubeBlocks 在 Kubernetes 上管理数据服务的用户，每种插件注明支持版本与维护者；具体安装方式需参考仓库其他文档。",
+   "highlights": [
+    "包含约 40 种数据系统的 Helm Chart，涵盖关系型、文档型、键值、图、向量、时序数据库及消息中间件、搜索引擎",
+    "列出每个 add-on 支持的多个具体版本（如 PostgreSQL 12 至 18、Redis 5 至 8.4、单机/集群/Sentinel 等部署形态）",
+    "每个 add-on 标注维护者信息，含 ApeCloud、RisingWave Labs 等上游团队"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上通过 KubeBlocks 以 Helm Chart 部署和管理多种数据系统",
+    "为多类型数据库环境（如同时使用 MySQL、Kafka、Redis、Qdrant）提供统一版本的插件来源",
+    "按维护者与版本信息评估特定数据库组件的可用形态"
+   ]
+  },
+  "sha": "fbfbfc2ad1d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6d119801d19": {
+  "identity": {
+   "one_liner": "自托管的车辆维护与DIY维修记录Web应用，单个Docker容器运行",
+   "review": "torq 是一个 MIT 协议的开源 Web 应用，用于记录汽车、摩托车和按运行小时计的机械设备的保养与 DIY 维修项目，提供维修日志、保养计划、提醒、工具清单、燃油记录和 PDF 历史导出，支持多用户角色共享车库。它以内置 SQLite 的单个 Docker 容器离线运行，支持两步验证、passkey 和 OpenID Connect 单点登录。",
+   "highlights": [
+    "以单个 Docker 容器运行，内置 SQLite，可离线使用，无云服务依赖",
+    "维护提醒通过 webhook（Discord、ntfy、Gotify、Home Assistant 等）或自有邮件服务器发送",
+    "PDF 资料库后台逐页索引并可全文检索，可选 -ocr 镜像识别扫描件文字；REST API 支持按车辆和任务限定范围的 API token"
+   ],
+   "use_cases": [
+    "个人车主记录保养历史、油耗和 DIY 维修项目，并可导出 PDF 供买家或保修申请使用",
+    "家庭、俱乐部或小型维修店以角色和权限共享同一车库，按车辆分配访问范围",
+    "拖拉机/发电机等按运行小时保养的设备，以小时表和小时提醒替代里程记录"
+   ]
+  },
+  "sha": "f6d119801d19",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58c499d9f8ce": {
+  "identity": {
+   "one_liner": "每30分钟自动生成的DMR用户数据库，提供多种电台设备格式下载",
+   "review": "该项目自动生成DMR用户数据库，每30分钟更新一次，新注册的DMR用户会自动加入，但数据可能不完整。提供Ailunce HD1、Anytone、Tytera MD-380/390、MD-2017及Pi-Star等多种格式。README说明了各格式条目数差异的原因（如MD-2017仅能容纳10万条），并给出在Pi-Star中通过SSH修改脚本替换数据库源的步骤。适合需要及时获取最新呼号信息的DMR电台用户。",
+   "highlights": [
+    "每30分钟自动重新生成，新注册DMR用户自动加入",
+    "提供Ailunce HD1、Anytone、Tytera MD-380/390、MD-2017及Pi-Star等多种设备格式的下载",
+    "提供Pi-Star SSH修改教程，可替换原有数据库下载源"
+   ],
+   "use_cases": [
+    "为Ailunce HD1、Anytone D868UV/D878UV等电台导入最新DMR用户数据库",
+    "在Pi-Star热点中通过SSH脚本替换为该数据库源，使显示和网页界面显示完整呼号",
+    "自行编辑MD-380/390数据库时按首行字符数要求填写长度信息"
+   ]
+  },
+  "sha": "58c499d9f8ce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a42424efc51": {
+  "identity": {
+   "one_liner": "Rust+Flutter 构建的 Windows 本地使用统计与日记应用",
+   "review": "TimeTrace 是一款运行于 Windows 10/11 的开源电脑使用统计与日记工具，按小时、日、周、月及自定义范围记录应用使用时长。数据与 Markdown 日记保存在本地 SQLite，无需注册账号；AI 总结为可选功能，需自行配置模型服务。当前为预览版，提供 Windows x64 安装包。",
+   "highlights": [
+    "提供小时、日、周、月与自定义范围的使用统计，含柱状图、饼图、应用明细与时段分布等图表，可与日历联动查看",
+    "包含时间流功能，按时段回看应用使用情况并展开查看具体记录",
+    "支持本地 Markdown 日记与图片，可选配置 AI 总结；工作台组件可调整布局，内置任务清单、番茄钟、倒计时"
+   ],
+   "use_cases": [
+    "查看每天、每周、每月在不同软件上的使用时长与分布",
+    "按日期在日历中回看当天使用汇总、应用明细和时段分布，并撰写本地日记",
+    "从源码构建 Windows 版（需 Flutter、Rust 与 Visual Studio C++ 桌面开发工具链）"
+   ]
+  },
+  "sha": "4a42424efc51",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65b1e89c6e4f": {
+  "identity": {
+   "one_liner": "本地 Rust 守护进程，接收智能体经 MCP 发布的无限画布并版本化存储",
+   "review": "overthinking-canvas 是一个单二进制本地服务（Rust + Laravel/Inertia/React + SQLite），监听 8090 端口。智能体通过 MCP 的 canvas_publish 等工具提交 canvas.json，服务端校验后保存为新版本并在浏览器中渲染，用户可在具体条目上提问并获回答。数据存于 storage/app/。目前仅支持 Linux，依赖 cargo、npm、systemd 与 Chromium，通过 scripts/install.sh 安装为 systemd 用户服务。",
+   "highlights": [
+    "提供 canvas_catalog/validate/publish/list/get/questions/answer/check/export/upload_image 共 10 个 MCP 工具",
+    "每次发布生成为画布新版本，包含 31 种块类型（时间线、图表、决策日志等），问题可固定到具体条目",
+    "数据集中存储在 storage/app/：SQLite 数据库、canvas_check 截图、缩略图与导出 HTML"
+   ],
+   "use_cases": [
+    "配合 Claude Code 等支持 MCP 的智能体，浏览其发布的画布内容并针对具体条目提问",
+    "用 agentlab 块记录 LLM 调用与决策的运行结果，按版本对比不同提示词的表现",
+    "通过 canvas_check 在 Chromium 中对画布截图核查渲染结果"
+   ]
+  },
+  "sha": "65b1e89c6e4f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69848d21d0af": {
+  "identity": {
+   "one_liner": "面向 Node.js 与浏览器的对象图持久化与访问控制应用框架",
+   "review": "Nymph.js 是一个面向 Node.js 与浏览器的应用数据与访问框架，核心是用实体-属性-值模型把对象图持久化到 MySQL、PostgreSQL 或 SQLite3。它由 Nymph 持久层、NymphQL 查询系统、HTTP API/PubSub 服务器和客户端库组成，Tilmeld 提供用户、组、权限与双因素认证、LDAP。使用方式是安装 @nymphjs/nymph 加任一驱动。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite3（含内存库）三种数据库驱动，以实体-属性-值模型存储 JSON 数据并可嵌套实体构成对象图",
+    "NymphQL 提供编程式查询语言、全文本搜索与原子嵌套事务；查询解析器可将文本输入转为查询，可从浏览器端使用",
+    "提供 Express 中间件形式的 HTTP API 服务器与 WebSocket PubSub 服务器，客户端可订阅实体、查询及 UID 的变更；Tilmeld 提供用户/组管理、能力权限、双因素认证、LDAP 与 XSRF 防护"
+   ],
+   "use_cases": [
+    "需要在浏览器与服务器端以同一方式查询和推送数据、并支持多前端框架（React/Svelte/Angular/Vue）集成的应用",
+    "需要构建协作类应用、在数据变化时通过 PubSub 自动更新客户端 UI 的场景",
+    "需要用户注册登录、细粒度访问控制、双因素认证或 LDAP 集成的 Node.js 应用；以及可用 SQLite 嵌入 Electron 应用的场景"
+   ]
+  },
+  "sha": "69848d21d0af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b85d172aaed": {
+  "identity": {
+   "one_liner": "Frontier Tour 2027 动手实验库，用 PostgreSQL 多模扩展构建 AI 代理。",
+   "review": "这是 Microsoft Frontier Tour 2027 会议 ILL392 的配套实验仓库，包含 instructions 指引和 src 下 2 个 Jupyter notebook。学习者在 Azure HorizonDB 中创建同时支持关系、向量、全文与图查询的 Postgres 数据库，并用 Microsoft Agent Framework 组装代理。既可在现场引导会话中跟随，也可自行克隆部署。",
+   "highlights": [
+    "支持在 Azure HorizonDB 中启用 vector、pg_textsearch、age、pg_diskann、azure_ai 等扩展",
+    "实验组装的代理结合 BM25 关键词搜索、DiskANN 向量相似度、Apache AGE 引文图遍历与库内实体抽取",
+    "提供引导会话与自学两种路径，含 self deployment guide 及 delivery-resources 讲师资料"
+   ],
+   "use_cases": [
+    "参加 Frontier Tour 2027 现场引导实验",
+    "按 README 自学部署环境并顺序完成 2 个 notebook",
+    "讲师或合作伙伴获取演示材料后重新交付该课程"
+   ]
+  },
+  "sha": "6b85d172aaed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f50b6328978a": {
+  "identity": {
+   "one_liner": "基于 Hleb2 框架的 PHP 博客发布系统，含 Twig 主题、EditorJS 编辑器与插件机制",
+   "review": "这是一个运行于 PHP 8.2+ 与 MySQL/MariaDB 的博客发布系统，提供浏览器安装向导与 SSH 安装脚本。功能包含 EditorJS 编辑器、线程评论与审核、五种文章可见级别、多语言内容、付费文章及 WordPress 风格的 Hook 插件 API。领域逻辑通过小接口与框架解耦，便于测试；共享主机需依赖 .htaccess 重写防护。",
+   "highlights": [
+    "提供插件系统（WordPress 风格 Hook API，actions/filters），支持从 ZIP 上传安装，内置 feeds、karma、series、yookassa 等插件",
+    "支持文章多级可见性（公开/不列出/仅会员/私有/密码保护）、草稿、定时发布、修订版本与自动保存",
+    "内置安装向导：在 PHP 内执行迁移（无 exec/console），自动生成 .env，支持 ZIP 更新并带备份回滚"
+   ],
+   "use_cases": [
+    "自建博客或内容站，需要评论、分类、标签、SEO 与 Webmention 等 IndieWeb 能力",
+    "需要多语言内容或付费阅读（YooKassa/Robokassa 支付插件）的发布场景",
+    "使用共享主机且无法修改 DocumentRoot，需通过 .htaccess 部署的 PHP 环境"
+   ]
+  },
+  "sha": "f50b6328978a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c757f2a72f68": {
+  "identity": {
+   "one_liner": "面向 PUP Manila 校医院的患者管理 ASP.NET Core MVC 系统",
+   "review": "ARUGA 是为菲律宾理工大学马尼拉校区医疗服务部门构建的网页版门诊管理系统，采用 C# / ASP.NET Core MVC、EF Core（Code-First）与 SQL Server 实现，覆盖患者就诊记录、复诊追踪、药品库存、医学证明共享与审计日志。项目含 Admin/Professor/Student 三种角色门户，学生可自主控制证明对教授的共享与撤销。README 提供完整本地运行步骤、Docker SQL Server 配置及带预设演示账号的数据填充，但项目标注为课程作业（COMP 019），数据需使用虚构信息。",
+   "highlights": [
+    "支持患者就诊记录、复诊排期（含 Scheduled/Completed/Missed 等状态流转）、药品库存自动扣减与低库存/近效期提醒",
+    "实现基于角色的访问控制（ASP.NET Core Identity）与管理员审计日志，医学证明由学生控制共享与撤销",
+    "EF Core Code-First + SQL Server，默认配置回退 SQLite；内置 NUnit 服务测试与演示数据 seeder"
+   ],
+   "use_cases": [
+    "高校校医院/诊所的纸质就诊与复诊记录数字化管理",
+    "教学演示：通过 seeder 的演示账号完整体验各角色门户与管理流程",
+    "学习 ASP.NET Core MVC + EF Core Code-First + Identity 角色授权的项目结构参考"
+   ]
+  },
+  "sha": "c757f2a72f68",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fae19aeab8f1": {
+  "identity": {
+   "one_liner": "macOS 桌面端的版本、需求与 Git 一体化交付工作台，含多 Bot 自动化",
+   "review": "Railmark 是面向发布规划与需求交付的桌面工作台，采用 Go + MyGo + SQLite 本地后端，可选 Supabase 云端团队与多 Bot 控制面。核心机制包括按版本/需求/子任务拆解交付、本地 Git 分支校验、可视化工作流画布，以及调用 Codex/Claude Code 等 CLI 在隔离工作区执行自动化。明确不包含聊天室与 Wiki。提供 macOS（Apple Silicon）正式版与 Windows x64 候选版本（原生验证尚未完成）。",
+   "highlights": [
+    "支持版本、需求、子任务三层拆解，并在发布前运行 Release Checks 检测分支不匹配、未提交改动与跨版本重复绑定",
+    "支持 codex、claude、opencode、gemini、cursor、grok 与自定义引擎的 Bot 配置，含角色预设、模型覆盖与推理力度设置",
+    "提供桌面本地（SQLite）、云端团队（Supabase + RLS）与 Web 静态预览（localStorage）三种运行模式"
+   ],
+   "use_cases": [
+    "需要按版本规划发布并跟踪前端/后端仓库交付分支的团队",
+    "希望在需求创建时解析钉钉文档或网页并生成结构化草稿的开发者",
+    "需要通过可视化画布编排触发器—Bot—评审流水线并保留人工评审环节的本地 CLI 自动化场景"
+   ]
+  },
+  "sha": "fae19aeab8f1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d7a309ea587": {
+  "identity": {
+   "one_liner": "基于 Tauri v2 + Rust 的本地优先桌面邮件客户端，含 ACP 邮件代理",
+   "review": "VeloxMail 是一款本地优先的桌面邮件客户端，通过 Tauri v2（Rust 后端 + React 前端）实现，将 IMAP 账户同步到本地 SQLite（WAL/FTS5）并经 WebSocket 推送实时更新。面向需要在本地管理多账户邮件的用户，支持 IMAP/SMTP、定时发信、会话线程、搜索操作符；HTML 邮件在去脚本沙箱 iframe 中渲染，外链需确认。Gmail/iCloud/Yahoo 需应用专用密码。项目还内置基于 Agent Client Protocol 的邮件代理模块，通过 MCP 工具生成可审阅的自动回复草稿，作者标注为路线图方向。MIT 许可，需 Node 18+ 与 Rust 环境从源码构建运行。",
+   "highlights": [
+    "多账户 IMAP/SMTP 同步至本地 SQLite（WAL、FTS5），基于 UID 增量抓取，BODY.PEEK[] 抓取不改变服务器已读状态",
+    "HTML 邮件在沙箱 iframe 中渲染并剥离脚本，远程图像默认拦截，附件仅在内存预览、显式确认后才写入磁盘",
+    "内置 ACP Mail Agent，通过回环 mail MCP 工具服务器与 OpenCode/Claude Code 等代理交互，含 Ask/Auto 权限守卫与审计日志"
+   ],
+   "use_cases": [
+    "在本地桌面管理 Gmail/Outlook/iCloud/Yahoo 或自定义 IMAP 多账户邮件",
+    "需要定时发信、会话线程与本地全文搜索（from:/has:attachment 等操作符）的邮件工作流",
+    "通过 ACP 协议让编码类代理读取邮件并生成待审阅的自动回复草稿"
+   ]
+  },
+  "sha": "4d7a309ea587",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84706bd7e340": {
+  "identity": {
+   "one_liner": "跨平台桌面数据库客户端，内置经用户批准执行的 AI 查询助手",
+   "review": "DBique 是一款基于 Tauri 2（Rust 后端 + React/TypeScript 前端）构建的桌面数据库客户端，支持 MySQL、PostgreSQL、SQLite、MongoDB 和 Redis。AI 助手通过本地编码代理或 OpenAI 兼容 API 生成查询，需用户批准才执行。当前为 0.5.5 Beta，安装包未签名，macOS/Linux 版本标注为实验性。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite、MongoDB、Redis 五种数据库，连接功能包含 SSH 隧道、自签 CA 的 TLS 和生产环境写操作确认",
+    "AI 助手可通过本地编码代理（Codex、Claude、Grok、OMP 等 ACP 命令，无需 API key）或 OpenAI 兼容 API 生成查询，每次执行需用户批准",
+    "密钥存于操作系统密钥环（Windows Credential Manager、macOS Keychain、Secret Service），支持加密导出导入"
+   ],
+   "use_cases": [
+    "需要在同一桌面应用中管理多种数据库（关系型、文档型、键值型）的开发者或运维人员",
+    "希望用自然语言起草 SQL 或 NoSQL 查询、但要求人工批准后才执行的本地 AI 辅助场景",
+    "需要 SSH 隧道、TLS 自定义 CA 和生产写操作确认等连接安全机制的团队"
+   ]
+  },
+  "sha": "84706bd7e340",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b677db229973": {
+  "identity": {
+   "one_liner": "自托管的迷你 PaaS，把 Docker Compose 仓库部署到单台服务器并管理路由。",
+   "review": "TinyCloud 是一个可自托管的迷你 PaaS，用 Go API、Next.js UI、Postgres 和拥有 Docker 访问权限的 deployer 组件组成，读取仓库中的 Compose 文件和必需的 tinycloud.json 配置，提供 Git 部署、Cloudflare 域名路由、环境变量、日志与回滚功能。适用于希望在自有单台主机上运行 Compose 应用的用户；不支持集群，仅管理 Docker Compose 项目。",
+   "highlights": [
+    "通过 GitHub App 关联仓库，支持手动部署和每次 push 的自动部署，部署流程分 fetch、validate、plan、build、apply、verify、routes、finalize 等阶段并实时输出日志",
+    "链接 Cloudflare zone 后由平台管理隧道、DNS 和 ingress，可只公开选定的服务，并包含请求、带宽和访问分析",
+    "每次部署生成计划：安全变更自动应用，破坏性变更需确认，被阻止的变更停止部署；环境变量静态加密并按部署快照"
+   ],
+   "use_cases": [
+    "在自有服务器上以 Git push 工作流部署和运行 Docker Compose 应用",
+    "为多个项目和团队成员管理部署权限、公共路由与运行日志",
+    "通过 Database Studio 查看和编辑 Postgres 项目的表结构与数据"
+   ]
+  },
+  "sha": "b677db229973",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "312db49a1faa": {
+  "identity": {
+   "one_liner": "本地优先的记忆引擎，将多源上下文捕获至 SQLite 与 Markdown 供 AI 代理调用",
+   "review": "Raw Memory 是一个本地优先的记忆引擎与 macOS 客户端，用于捕获 Watch 语音、剪贴板、浏览器阅读、AI 会话（9 个增量源 + ChatGPT/Claude 归档导入）等数据，存入本地 SQLite（FTS5 BM25+RRF 混合检索）和用户持有的 Markdown，并可通过 CLI 或 7 工具 Compact MCP 供 11 种 AI 工具调用。私有数据经 AES-256-GCM 分级加密 Vault 管理，README 同时说明了代理推理与可选云整理时上下文可能离开设备的情形。",
+   "highlights": [
+    "支持语音、剪贴板、浏览器阅读、专注状态、插件及 11 种 AI 工具的多渠道捕获，默认存储于本地 SQLite 与 Markdown",
+    "记忆通过 evidence_ids 关联来源，Vault 按 T1/T2/T3 分级控制代理访问，敏感字段支持 Touch ID 审批与 origin-bound Blind Fill",
+    "提供 7 工具 Compact MCP 与 CLI Skill 接入，附 LoCoMo / LongMemEval 评测框架与本地 :8765 Workbench UI"
+   ],
+   "use_cases": [
+    "为使用 Claude Code、Cursor、Codex 等代理的开发者复用跨工具的历史上下文",
+    "需要将 Obsidian/Markdown 笔记目录与 AI 代理双向绑定并保持文件在磁盘的场景",
+    "希望浏览器阅读记录、剪贴板、Watch 语音等本地数据可被代理检索的 macOS（14+ Apple Silicon）用户"
+   ]
+  },
+  "sha": "312db49a1faa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8dcb88254f9c": {
+  "identity": {
+   "one_liner": "将 Django ORM 查询在启动时捕获为 SQL 计划并复用的 Django-Bolt 读取路由扩展。",
+   "review": "quickset 是一个 Python 包（pip 安装 django-quickset），用于为 Django-Bolt 读取路由提供 `@quickset.get` 装饰器：服务器启动时对处理函数做代码检查、两次样例运行并比对 Django 生成的 SQL，形成绑定参数的语句计划；请求时直接运行记录的语句，响应字节与原路由一致。无法证明响应一致时回退为普通 Django-Bolt 路由。需要 Python 3.12+、Django 5.2+，目前仅测试 PostgreSQL，项目处于 alpha (0.1) 阶段。",
+   "highlights": [
+    "提供 plan 和 native 两个层级：plan 在 Python 中于 Django 连接上运行记录的语句；native 由 Rust 执行器运行并写出 JSON，请求过程不运行 Python",
+    "提供 `python manage.py quickset check` 命令列出每个路由的层级及未升级原因，并支持 `--fail-under` 用于 CI",
+    "启动时通过代码检查与两次样例运行比对 SQL，包含时间区域和 LIKE 转义检测，无法证明响应一致时保持普通路由"
+   ],
+   "use_cases": [
+    "为 Django-Bolt 服务中构建和编译 SQL 占用请求时间的只读路由启用捕获计划",
+    "需要验证路由可被计划化并接入 CI 的项目（quickset check --fail-under）",
+    "使用 PostgreSQL、Django 5.2+ 且处理函数仅由参数构建 QuerySet 的读取接口"
+   ]
+  },
+  "sha": "8dcb88254f9c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e18f57a0c11b": {
+  "identity": {
+   "one_liner": "达梦 DM8 Linux 单机一键安装脚本，自动选包、预检并注册 systemd 服务",
+   "review": "该项目提供 Bash/Zsh 单文件脚本，在 Linux 开发机上安装达梦 DM8 单机数据库，供内部开发与联调使用，README 明确禁止生产部署。脚本根据 /etc/os-release 与 CPU 从 GitHub 上每日同步的介质目录选包并从官方地址下载，也支持传入本地 ISO 或 BIN；安装前执行命令、资源和冲突预检，失败时回退，并配套按实例卸载脚本。许可证仅授权内部使用。",
+   "highlights": [
+    "支持在线自动选包下载与本地 ISO/BIN 介质两种安装方式，兼容 x86_64、aarch64、loongarch64",
+    "安装前进行系统命令、CPU/内存/磁盘资源和端口冲突预检，支持 --check 单独预检与 --force 降级继续",
+    "支持同机安装多个实例，初始密码写入 root 专属日志，失败时自动回退，并提供配套卸载脚本"
+   ],
+   "use_cases": [
+    "在 Linux 开发机上快速搭建 DM8 单机数据库用于内部开发联调",
+    "同一台开发机需要并存多个不同版本或不同配置的 DM8 实例",
+    "需要可重复安装、卸载并保留完整安装日志的开发环境管理"
+   ]
+  },
+  "sha": "e18f57a0c11b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3acfdf931773": {
+  "identity": {
+   "one_liner": "自托管客户评价收集 SaaS，Laravel 11 + Livewire 3，公开链接收集、收件箱整理、外站嵌入",
+   "review": "一个自托管的客户评价（testimonial）收集 SaaS。站长注册后创建 Space 并分享公开链接 /s/{slug}，客户无需登录即可提交评价，含同意书版本与照片处理管线（WebP 约400px）。站长在 Inbox 整理（收藏、隐藏、软删除、撤回同意等），在 Dashboard 查看计数与 Chart.js 时间序列，并通过 embed.js 片段把 Wall of Love 嵌到第三方站点。技术栈为 Laravel 11 + Livewire 3 (Volt) + Blade + MySQL 8，仅支持 MySQL 8；v1 只有 Free 计划，上限硬编码为 3 个 Space、每 Space 100 条评价，无计费与升级路径。",
+   "highlights": [
+    "提供 Space CRUD、公开提交表单（同意书版本控制与照片管线）、Inbox + Trash（含恢复与彻底删除）、Dashboard 计数与 Chart.js 时间序列",
+    "提供嵌入生成器、public/embed.js 与公开 JSON API，用于在第三方站点显示评价墙；内置 /privacy 与 /privacy/request-deletion 页面",
+    "调度器每日 03:30 运行 purge:run、04:00 运行 backup:run（withoutOverlapping）；无队列 worker，PHP GD 扩展需启用 WebP 支持"
+   ],
+   "use_cases": [
+    "收集客户文字与照片评价并在外部网站嵌入评价墙",
+    "需要自托管、可控制数据与隐私删除请求流程的个人或小团队",
+    "Demo 部署于 Vercel（Docker/FrankenPHP）+ TiDB Cloud，可参考其云上部署方式"
+   ]
+  },
+  "sha": "3acfdf931773",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

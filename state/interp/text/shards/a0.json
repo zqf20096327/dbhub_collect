@@ -3762,5 +3762,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "82be05911d5c": {
+  "identity": {
+   "one_liner": "基于 Node.js 的 WhatsApp 聊天机器人构建库",
+   "review": "BuilderBot 是一个 Node.js 库，用于构建与 WhatsApp 供应商无关的自动化对话流程，可自动应答常见问题、接收并回复消息、跟踪客户交互，并通过触发器扩展功能。要求 Node.js 20.3 以上（1.6.0 起不再支持 Node 18），WhatsApp 供应商依赖 baileys。通过 npm create builderbot 快速创建项目，官方提供文档和课程。",
+   "highlights": [
+    "提供与 WhatsApp 供应商无关的自动化对话流程构建能力",
+    "支持常见问题自动回复、消息自动收发及客户交互跟踪",
+    "支持通过触发器扩展功能，可通过 npm create builderbot 创建项目"
+   ],
+   "use_cases": [
+    "为 WhatsApp 搭建常见问题自动应答机器人",
+    "自动接收并回复 WhatsApp 消息、跟踪客户交互",
+    "面向希望开发 WhatsApp 聊天机器人流程的 Node.js 开发者"
+   ]
+  },
+  "sha": "82be05911d5c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a55b00133ae1": {
+  "identity": {
+   "one_liner": "TypeScript 类型安全 SQL 查询构建器，编译期校验表映射并支持六种数据库",
+   "review": "ts-sql-query 是面向 TypeScript 的类型安全 SQL 查询构建器，开发者用 TypeScript 编写查询，编译器对照代码中映射的表和视图进行检查，不存在的列、类型不匹配的比较或数据库不支持的函数会导致编译错误。它不是 ORM，没有实体或模型层，查询结果类型由 select 推导得出。支持 MariaDB、MySQL、Oracle、PostgreSQL、SQLite 和 SQL Server，运行于 Node.js 和 Bun；为 ESM-only 包，需 Node.js 22 及以上，TypeScript 需配置 node16/nodenext/bundler 模块解析。适合需要在编译期校验 SQL 并保持代码与查询结构一致的项目。",
+   "highlights": [
+    "编译期校验查询：列不存在、数据类型不匹配或数据库不支持的函数会产生编译错误",
+    "支持动态查询：条件无值时从 SQL 中消失，支持 dynamicConditionFor、orderByFromString、setIfValue 等 API",
+    "值以参数形式传给数据库，不从值拼接 SQL 文本；测试覆盖 76 种数据库/版本/驱动组合，含 4347 种编译错误用例"
+   ],
+   "use_cases": [
+    "搜索表单、带过滤条件的表格或供其他系统调用的 API 等查询结构需在运行时确定的场景",
+    "希望以 TypeScript 代码直接表达 SQL 结构并获得类型推导结果、不引入实体模型层的 Node.js/Bun 后端项目",
+    "需要连接 PostgreSQL、MySQL、MariaDB、Oracle、SQL Server 或 SQLite 中多种数据库的应用"
+   ]
+  },
+  "sha": "a55b00133ae1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6372648dde9": {
+  "identity": {
+   "one_liner": "将带注解的 .sql 文件静态编译为多语言类型安全数据库访问代码",
+   "review": "Scythe 是一个 Rust 编写的 CLI 工具，读取带注解的 SQL 文件，生成行类型、查询函数和类型映射，支持 Rust、Python、TypeScript 等 10 种语言与 PostgreSQL、MySQL 等 10 种数据库。生成过程静态分析 SQL，无需连接数据库，可在 pre-commit 钩子中运行；附带 lint、安全审计和生成代码一致性检查命令。注意：每个配置块只针对单一数据库引擎，不做方言抽象。",
+   "highlights": [
+    "静态读取 SQL 生成代码，无需数据库连接与网络，可在 pre-commit 钩子中运行",
+    "通过 JOIN、CTE、窗口函数推断可空性，CTE、枚举、数组、JSON 映射为语言原生类型",
+    "提供 82 条内置规则：25 条 lint 规则与 57 条审计规则，支持 SARIF、JSON、GitHub 等多种输出格式"
+   ],
+   "use_cases": [
+    "以 SQL 为核心、需要类型安全数据库访问层的应用开发",
+    "在 CI 或 pre-commit 流程中对 SQL 文件做格式化、lint 与安全审计",
+    "从 sqlc 迁移到支持多语言后端的代码生成工具链"
+   ]
+  },
+  "sha": "d6372648dde9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f57cf8e9f68": {
+  "identity": {
+   "one_liner": "基于 Rust 核心的 Python/TypeScript 异步 ORM，使用 Prisma 语法 schema。",
+   "review": "MonOrm 是一个面向 Python 和 TypeScript 的异步 ORM，核心由 Rust 实现（PyO3/napi 桥接），通过一份 Prisma 语法的 schema 文件为两种语言生成类型化模型、迁移和相同的查询 API，运行于 PostgreSQL 或 SQLite。项目处于活跃开发期，作者自述已在生产使用，但同时明确建议其他人暂勿用于生产或自行评估。查询支持窗口函数、CTE、upsert 等特性，部分特性仅限 PostgreSQL。",
+   "highlights": [
+    "一份 Prisma 语法的 schema 同时为 Python 与 TypeScript 生成类型化模型和迁移，支持 PostgreSQL 与 SQLite",
+    "查询能力包含窗口函数、递归 CTE、子查询、upsert、游标分页、全文检索、N+1 检测与 OpenTelemetry，含 timestamps、soft-delete 等内置扩展",
+    "提供 monorm CLI（init/makemigrations/migrate/generate），包覆盖 Linux/macOS/Windows 共 6 个平台构建"
+   ],
+   "use_cases": [
+    "Python 与 TypeScript 服务需要共享同一份数据模型和迁移的团队",
+    "希望在 ORM 内使用窗口函数、CTE、upsert、分区等 SQL 特性、减少原生 SQL 的应用",
+    "需要在 PostgreSQL 或 SQLite（含内存模式）上运行的异步 Web 后端"
+   ]
+  },
+  "sha": "8f57cf8e9f68",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "645fa8e6b7e3": {
+  "identity": {
+   "one_liner": "Go 服务构建框架，统一配置、DI、传输与遥测装配",
+   "review": "go-service 是一个 Go 库（无顶层 cmd 二进制），为构建服务提供配置、依赖注入、传输层、遥测等子系统的统一装配，基于 go-signal v2（Dig 解析依赖）。长期运行的服务从 go-service-template 起步并用 module.Server，短生命周期的命令用 go-client-template 与 module.Client。v3 为破坏性大版本，v2 用户需迁移；配置支持 JSON/HJSON/TOML/YAML，可从文件、环境变量或默认查找路径读取。",
+   "highlights": [
+    "提供 module.Library/Server/Client 三个模块包，覆盖共享基础、服务端进程与短生命周期命令的装配",
+    "配置解码支持 JSON、HJSON、TOML、YAML 四种格式，来源支持文件路径、Base64 编码的环境变量及默认目录查找",
+    "通过 go-signal v2 实现依赖注入与生命周期管理，提供 config.NewConfig[T] 完成类型化解码、空值防护与校验"
+   ],
+   "use_cases": [
+    "从模板生成并组装长期运行的 Go 服务端守护进程",
+    "构建迁移、批处理等短生命周期的 CLI 控制命令",
+    "在已有 Go 模块中按包引入传输层、缓存、加密、遥测等子系统"
+   ]
+  },
+  "sha": "645fa8e6b7e3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "13f5fb93a9de": {
+  "identity": {
+   "one_liner": "面向个人开发者的本地优先多项目管理桌面工作台，通过 MCP 向 Agent 开放数据",
+   "review": "FishBone 是一款面向个人开发者的桌面工作台，用于管理项目、需求、BUG、灵感与版本迭代，可直接绑定 Obsidian Vault 编辑 Markdown 知识库，并通过本地 MCP HTTP 端点（Bearer 令牌、仅监听 127.0.0.1）让 Agent 查询和写入项目数据。数据保存在本地 SQLite，安装包自带运行时。采用自定义非商业许可，属于源码可见而非 OSI 开源许可，商用需书面授权。",
+   "highlights": [
+    "提供灵感、需求/BUG、版本迭代双通道管理与 Obsidian Vault 绑定，支持 [[双链]]、标题导航及 HTML/PDF/Office 只读预览",
+    "通过本地 MCP HTTP 端点（Bearer 令牌、仅 127.0.0.1）支持 Agent 查询写入任务与知识库，写操作可关闭并经确认浮窗",
+    "数据存储于本地 SQLite 与用户指定项目文件夹，支持 Git 提交统计、⌘K 全局搜索与三端安装包分发"
+   ],
+   "use_cases": [
+    "个人开发者同时维护多个项目时记录灵感、跟踪需求与 BUG 并生成版本更新说明",
+    "在 Obsidian Vault 中直接管理项目相关 Markdown 文档与双链笔记",
+    "接入 Claude Code、Cursor 等 MCP 客户端，让 Agent 协助整理任务与知识库内容"
+   ]
+  },
+  "sha": "13f5fb93a9de",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d65cdac454b": {
+  "identity": {
+   "one_liner": "管理 Escape from Tarkov 物品数据的 Web 应用，含 MySQL 数据库栈",
+   "review": "Tarkov Data Manager 是一个 fork 自 kokarn 原项目的 Web 应用，用于管理 Tarkov 物品数据：可启动/停止价格扫描器、查看扫描结果、修改物品条目并补充缺失图片。仓库包含管理应用本体与 MySQL+备份栈两部分，主要通过 Docker Compose 本地运行（需配置 creds.env 中的数据库、认证、CDN 等凭证），面向 tarkov.dev 的开发维护者使用。",
+   "highlights": [
+    "支持启动、停止价格扫描器并查看其采集的数据",
+    "可修改物品条目和补充缺失图片",
+    "提供 Docker Compose 部署方式，端口 4000 访问 Web 界面"
+   ],
+   "use_cases": [
+    "为 tarkov.dev 维护 Tarkov 物品与价格数据库",
+    "本地开发调试数据管理流程",
+    "向 S3 或 Cloudflare R2 上传物品资产和玩家图片"
+   ]
+  },
+  "sha": "7d65cdac454b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "48e7c8871ba5": {
+  "identity": {
+   "one_liner": "为 Rails 应用生成 Go API 服务的 CLI，用生成器写代码并自动注册。",
+   "review": "Bogie 是一个 Go CLI，用 rails new 风格的脚手架命令生成仅含 API、仅用 Postgres 的服务，技术栈固定为 Gin、sqlc、goose、River 和 Kamal。生成器在写文件的同时完成路由注册等接线（弥补 Go 无 autoload）。生成应用不依赖 Bogie 本身。需 Go 1.26+ 与 Docker Compose（或自备 Postgres，默认端口 5440）。",
+   "highlights": [
+    "提供 bogie g scaffold/model/controller/job 等生成器，写入代码并同时完成注册，bogie d 可完整撤销",
+    "内置 bogie console（基于 yaegi 的 Go REPL）、加密凭据管理、bin/ci 本地流水线和 Kamal 2 部署配置",
+    "bogie new 生成的应用不导入 Bogie 包；sqlc/goose 以 tool 形式固定在应用 go.mod 中"
+   ],
+   "use_cases": [
+    "为已有 Rails 应用添加 Go 语言实现的 API-only 服务",
+    "需要固定技术栈与生成器工作流、减少项目初始决策的 Go 新服务",
+    "在本地运行完整 CI 流水线并用 Kamal 部署容器化 API 服务"
+   ]
+  },
+  "sha": "48e7c8871ba5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e002c39a7cf": {
+  "identity": {
+   "one_liner": "SQL Server Query Store 免费电子书及配套 T-SQL 脚本与实测原始输出仓库。",
+   "review": "DMC Bilgi Teknolojileri 发布的 Query Store 免费书籍（土耳其语版 196 页、英文版 Handbook 215 页，PDF 位于 Releases），本仓库收录书中全部 T-SQL 脚本和原始测量输出。实验在 Azure Windows 虚拟机上的 SQL Server 2019/2022/2025 完成，部分实验仅限 2025；SQL Server 2016/2017、Linux、Standard 版等未测场景在书中明确标注。适合 DBA 配合书籍复现测量。",
+   "highlights": [
+    "提供按书中章节编号组织的 T-SQL 脚本目录，含演示数据库建库脚本和顺序执行全部代码块的合集文件",
+    "包含 SQL Server 2019/2022/2025 三个版本的版本对比实验及各版本原始输出，覆盖 forced plan、PSP/OPPO、flush 磁盘 I/O、Availability Group 等场景",
+    "书中每个实测结果以\"DMC ölçümü\"标注区分于文献引用，未测版本与平台在书中和仓库中明确说明"
+   ],
+   "use_cases": [
+    "配合土耳其语版或英文版 PDF 书籍，在自己服务器上复现或验证书中的 Query Store 实验",
+    "需要 Query Store 各捕获模式、PSP 触发阈值、flush 开销等在特定版本下带条件的实测数据时查阅原始输出",
+    "参考书中 14 个测量场景的脚本与前置条件，搭建自己的 Query Store 测试环境"
+   ]
+  },
+  "sha": "3e002c39a7cf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "05219640e024": {
+  "identity": {
+   "one_liner": "Grok 大学课程中文配音学习站，含开源配音工具链",
+   "review": "该项目为 Grok University 课程提供中文学习站，包含 6 门课程、101 个课节页面、普通话配音与中英字幕。作者用 Whisper 转写、Jianying 合成 3,726 段中文语音，经 FFmpeg 合轨。站点基于 React、Vite、Node.js 24 和 SQLite，可本地运行；完整课程视频单独托管，本地无媒体档案时播放链接指向线上站。项目为独立非商业性质。",
+   "highlights": [
+    "提供 11 小时 43 分钟的普通话配音，覆盖 25 个含语音视频，音频与字幕可独立切换",
+    "包含 5 个练习测验、4 份学习指南与每课页面的中文摘要，浏览与自测无需账号",
+    "附开源配音工具链：本地运行转写、翻译、语音合成三步，用 FFmpeg 合成双语 MP4"
+   ],
+   "use_cases": [
+    "为英文视频课程制作带普通话配音与中英字幕的学习页面",
+    "希望以中文收听课程讲解并同时查看代码演示的学员",
+    "自托管学习站点并保留本地账号与学习进度数据"
+   ]
+  },
+  "sha": "05219640e024",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83172d950634": {
+  "identity": {
+   "one_liner": "本地研究经验库，多代理宿主共享 SQLite 主库，检索论文并沉淀经验",
+   "review": "本地研究资料库，供 DeepSeek Harness、Codex 与 Antigravity 三类代理宿主共用同一份 SQLite 主库，用于检索论文原文、按课题整理证据并记录可复用经验。支持标题、原句与自然语言检索，结果标明资料类型与证据位置，可核对原文或打开 Zotero。README 提示升级 0.x 库需先备份并迁移副本，语义搜索依赖本机 BGE-M3 与重排模型。",
+   "highlights": [
+    "支持标题、精确原句与自然语言检索论文，每项结果标明资料类型、版本和证据位置",
+    "按课题对比论文实验条件，可导出带来源的 Markdown 或 CSV",
+    "提供论文脉络视图，沿引用线打开库内参考文献原文，连线可查看引用原句并定位原文位置"
+   ],
+   "use_cases": [
+    "在文献综述中检索论文原文并核对证据所在版本",
+    "将多篇论文的讨论与实验条件整理进课题并导出带来源的表格",
+    "沉淀验证过的任务做法供代理宿主复用"
+   ]
+  },
+  "sha": "83172d950634",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

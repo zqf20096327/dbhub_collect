@@ -3599,5 +3599,335 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "25cad0d032a1": {
+  "identity": {
+   "one_liner": "开源自托管 AI 代理管理系统，以版本化 JSON 配置运行、限制、审批并审计代理。",
+   "review": "EDDI 是一个部署在自有基础设施上的 AI 代理管理服务，基于 Java/Quarkus 与 LangChain4j 构建，采用 Apache-2.0 许可。它以版本化 JSON 配置定义代理，提供 REST API、管理界面和聊天界面，单端口 7070 提供，支持 Docker Compose、Kubernetes 与 OpenShift 部署。它不是库，若需在应用内嵌入代理逻辑需另选方案。默认安装无登录且仅监听本机地址。",
+   "highlights": [
+    "支持 19 家模型供应商及本地模型（含 Ollama），提供 RAG（8 种嵌入供应商、6 种向量库）、持久化记忆与多代理群组讨论",
+    "以 MCP 服务端（136 个工具）与 MCP 客户端身份运行，支持 A2A 协议及 OpenAI 兼容 API（默认关闭）",
+    "提供审批门控（按回合、工具调用或群组阶段）、仅追加且 HMAC 签名的审计账本、信封加密的密钥保险库，内置 GDPR/CCPA 删除与导出功能"
+   ],
+   "use_cases": [
+    "在自有服务器上运行受权限与审批约束的代理团队，用于需要人工审批关键决策和留存审计记录的场景",
+    "通过 MCP 将 Claude、Cursor 等现有助手接入可访问内部数据库、API 或知识库的代理，凭证保留在 EDDI 保险库中",
+    "在 Manager 中手动或由 Platform Operator 生成代理配置，经测试环境验证后部署至生产环境供终端用户通过 Workforce、聊天界面或 Slack 使用"
+   ]
+  },
+  "sha": "25cad0d032a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "168df4d19b01": {
+  "identity": {
+   "one_liner": "Kpow 的官方 Docker 镜像仓库，提供 Apache Kafka 的 Web UI 与运维工具集",
+   "review": "本仓库用于发布 Kpow 的 Docker 镜像与部署参考。Kpow 是面向 Apache Kafka 的 Web UI 和工程工具集，用于在生产环境中检视、管理和运维 Kafka 集群，面向在大规模场景运行 Kafka 的团队。镜像托管在 Docker Hub，由 GitHub Actions 构建，分社区版与企业版；Kpow 为专有软件，采用商业许可，社区版可免费用于开发与非生产环境。",
+   "highlights": [
+    "提供社区版（factorhouse/kpow-ce）与企业版（factorhouse/kpow）两类 Docker 镜像，可直接 docker pull 运行",
+    "支持通过 Helm Chart 部署到 Kubernetes（含 EKS、ECS、Fargate 等托管集群）",
+    "企业版功能包含基于角色的访问控制（RBAC）、审计日志和单点登录（SSO）集成"
+   ],
+   "use_cases": [
+    "需要通过 Web 界面检视和管理 Kafka 集群的运维团队",
+    "在 Kubernetes 或容器平台上以生产方式部署 Kafka 管理工具的场景",
+    "本地开发、学习与实验环境（社区版镜像或 Kpow Local Docker Compose）"
+   ]
+  },
+  "sha": "168df4d19b01",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ccbcc2a7fc99": {
+  "identity": {
+   "one_liner": "面向腾讯云FDE（TCCP）认证的开源刷题与模拟考试Web系统",
+   "review": "一个针对腾讯云人工智能前沿部署工程师（FDE/TCCP）认证的Web刷题与模拟考试系统，包含600道题库JSON、10套模拟卷和10章速记笔记，以MIT协议开源。题库按官方10章考纲权重编排，后5章（CH06–CH10）含200道强化题。技术栈为React 18前端+Node.js 22后端，使用原生node:sqlite存储，无需外部数据库；支持Docker一键部署，数据持久化于单个SQLite文件。README声明其为社区项目，与腾讯云官方无隶属关系。",
+   "highlights": [
+    "提供600道题库JSON（400道全章核心+200道后五章强化）、10套按官方考纲配比的模拟卷与10章速记笔记，全部随仓库开源",
+    "支持选项随机乱序、解析字母自动同步、错题本连对1–10次自动移出、历次成绩与逐题作答的本地持久化存储",
+    "基于Node.js 22原生node:sqlite与React 18实现，无需安装MySQL/Redis，提供amd64/arm64双架构Docker镜像与单命令部署"
+   ],
+   "use_cases": [
+    "备考腾讯云FDE/TCCP认证考试，进行章节刷题、后五章专项强化与限时模拟考试",
+    "自托管个人刷题平台，本地保存做题进度、错题记录与模考档案",
+    "二次加工题库JSON，导入Anki等工具或通过Web端批量导入扩充自定义题库"
+   ]
+  },
+  "sha": "ccbcc2a7fc99",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6451f06978f": {
+  "identity": {
+   "one_liner": "通过 Swift Package Manager 打包发布的 SQLite 编译包",
+   "review": "CSQLite 将 SQLite amalgamation 源码打包为 Swift Package Manager 包，使用 SQLite 推荐的编译选项构建，并通过 package traits 允许在 Swift 6.1 及以上版本定制线程模式、DQS 设置及启用 FTS4/FTS5、RTree、Session 等特性。默认包含 carray、FTS5、math、percentile、R\\*Tree、snapshot、sqlite_stmt、sqlite_stat4，另静态链接 decimal、ieee754、series、sha3、uuid 扩展。SQLite 本身属公有领域。",
+   "highlights": [
+    "默认构建包含 carray、FTS5、数学函数、percentile、R\\*Tree、数据库快照、sqlite_stmt 与 sqlite_stat4，decimal/ieee754/series/sha3/uuid 扩展为静态链接",
+    "Swift 6.1+ 可通过 package traits 定制编译选项，如 THREADSAFE_ 选择线程模式、ENABLE_* 启用 FTS4、GEOPOLY、SESSION 等特性",
+    "为 Swift 中不易访问的 C 函数提供 shim"
+   ],
+   "use_cases": [
+    "Swift 项目中通过 Swift Package Manager 引入 SQLite",
+    "需要按推荐编译选项或自定义特性集（线程模式、FTS5、RTree 等）构建 SQLite 的场景",
+    "需要 BLOB 相关 C 函数 Swift shim 的应用"
+   ]
+  },
+  "sha": "c6451f06978f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0914bbeecece": {
+  "identity": {
+   "one_liner": "本地运行的 Windows 进程级流量台账，读取 Mihomo 连接数据并存入 SQLite",
+   "review": "该工具运行于 Windows 系统托盘，通过本地命名管道读取 Clash Verge Rev 内核 Mihomo 的连接快照，将上传下载计数按进程、目标主机、规则、路由和代理链归因，写入本地 SQLite 形成永久分钟明细及小时/天/周/月汇总，内置仪表盘仅监听 127.0.0.1:18080。适用于使用 Clash Verge Rev 的 Windows x64 用户。限制：仅统计经 Mihomo 处理的连接，部分连接可能缺少进程名。",
+   "highlights": [
+    "每秒读取 Mihomo 连接快照，按进程、主机、规则、代理链归因上传下载计数",
+    "将分钟明细与小时/天/周/月汇总持久化到本地 SQLite",
+    "支持按应用、代理节点、主机、路由维度查看，可隐藏直连流量"
+   ],
+   "use_cases": [
+    "需要查看哪个应用经由哪个代理节点产生流量的 Windows 用户",
+    "按天/周/月回溯分流规则与直连/代理流量的历史记录",
+    "本地留存流量明细、不依赖云服务的场景"
+   ]
+  },
+  "sha": "0914bbeecece",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2164f961f746": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地共享记忆 MCP 服务器，带写入审查与回滚。",
+   "review": "Monomem 用单个 SQLite 文件为 Claude Code、Cursor、Codex、Gemini CLI 等多个 AI 代理提供共享记忆，代理通过 MCP 或 REST 写入与检索笔记。每次写入经确定性模式检查：疑似注入的内容需人工批准，疑似密钥的文本被拒绝；笔记替换默认需人工确认。目前为 beta，安全尚未经外部评审。",
+   "highlights": [
+    "以 MCP 服务器形式提供七个默认工具（save/search/read/list/archive/replace/catch_up），另有 REST API 与本地仪表盘，默认绑定 127.0.0.1",
+    "每条笔记记录写入者与时间并保留历史版本，带 HMAC 封印与 Ed25519 签名的哈希链账本，支持按写入者和时间范围回滚",
+    "数据存储在本地单个 SQLite 文件（FTS5 关键字搜索，可选本地模型语义搜索），默认不发起出站连接"
+   ],
+   "use_cases": [
+    "在多个 AI 编码助手之间共享项目事实，避免向每个工具重复说明相同内容",
+    "需要审计代理写入内容的团队：注入式文本待审、替换需人工确认、可回滚特定代理的写入",
+    "本地优先、无云账户的私有记忆存储场景"
+   ]
+  },
+  "sha": "2164f961f746",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a9312f83cf7": {
+  "identity": {
+   "one_liner": "本地优先的开源考公学习桌面应用，PDF 直导题库、OCR 识别与模考复习闭环",
+   "review": "题舟是一个面向公考备考者的本地优先桌面应用，基于 Electron + React + SQLite 实现，将题本 PDF（含扫描件本地 OCR）转成结构化题库，支持行测训练、真题原卷模考、错题间隔复习与申论作答，学习数据存本机并支持备份迁移。另提供 Web/PWA 与 Android 预览版；AI 助教、视觉模型精校等功能为可选配置，关闭时可完全离线刷题。Windows 平台为主，MIT 协议，内置示例题库，公共真题库需在应用内另行拉取。",
+   "highlights": [
+    "支持题本/解析册 PDF 一键导入，扫描件通过本地 RapidOCR 识别，切题结果经人工确认门禁后入库，可回跳来源 PDF 页核对",
+    "提供顺序/随机/自适应行测训练、按原题号组卷的限时模考与逐题复盘，以及错因记录与分级间隔复习",
+    "备考规划 Agent 兼容 OpenAI、Anthropic、Gemini 与 Ollama 五协议 Tool Calling，只读查库工具与落库行动提案需人工确认，长期学习记忆存于本机 SQLite"
+   ],
+   "use_cases": [
+    "将纸质/扫描版题本 PDF 转为可刷题的本地题库，离线练习并核对原文",
+    "导入真题卷或拉取公共真题库进行整卷限时模考与逐题复盘",
+    "在无网络或不愿数据上云的环境下进行日常刷题、错题复习与学习记录迁移备份"
+   ]
+  },
+  "sha": "9a9312f83cf7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62bed0e780bf": {
+  "identity": {
+   "one_liner": "自托管的家属照护协调应用，围绕受照护者组织照护圈",
+   "review": "OpenCare 是由 NexaFlow France 维护的开源（AGPL-3.0）自托管应用，用于协调照护年长或失能亲属的家庭成员。它为每位受照护者提供照护圈，包含实时照护日志、用药提醒、共享日历、健康记录、共享支出等功能，并支持魔法链接、冰箱二维码急救卡、壁挂平板界面。数据存储于自托管环境，支持 Docker Compose 或 Windows 图形化安装（捆绑 Node.js 与 PostgreSQL）部署。",
+   "highlights": [
+    "支持按受照护者划分照护圈，提供家庭成员、护士、家政、邻居、只读等细粒度角色，并通过 WebSocket 实现实时日志同步",
+    "提供魔法链接（无账号写入）、急救二维码卡、壁挂平板模式、Home Assistant webhook 被动监测、自托管 Whisper 语音日志转写与每周 AI 摘要（可接 Ollama 或自有 API 密钥，密钥以 AES-256-GCM 加密存储）",
+    "支持 Docker Compose 与 Windows 一键安装部署，数据全部存于 PostgreSQL，提供备份/恢复脚本，界面支持法、英、西、德四种语言并适配屏幕阅读器"
+   ],
+   "use_cases": [
+    "家庭成员分工照护年长或失能亲属，需要共享日志、日历、任务与支出记录",
+    "家政人员或护士需在不注册账号的情况下通过链接记录照护情况",
+    "在受照护者家中部署壁挂平板用于用药提醒、来访展示与求助按钮，或通过 Home Assistant 传感器实现无摄像头的活动监测"
+   ]
+  },
+  "sha": "62bed0e780bf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b224701af766": {
+  "identity": {
+   "one_liner": "ELI v2.0：全本地运行的 AI 助手，内置网络守护与 232 项能力",
+   "review": "ELI 是一个完全在用户本机运行的 AI 助手/认知运行时：加载本地 GGUF 模型做推理，包含 12 阶段推理管线、DAG 编排的多智能体、SQLite+FAISS+知识图谱的分层记忆，以及语音与视觉能力。其 netguard 在 socket 层强制离线（fail-closed，仅守护进程内 Python socket）。桌面控制、屏幕读取等能力以 17 个领域、232 项能力组织。适用于希望在本地硬件上运行助手、无云账号的用户；README 提到非 Linux+NVIDIA 路径可能存在粗糙之处。",
+   "highlights": [
+    "基于 llama.cpp 加载任意本地 GGUF 模型，自动检测 chat template 并按 n_ctx_train 调整上下文",
+    "netguard 在 socket 层 fail-closed 强制离线，可选联网功能开启时打开限定范围的网络窗口并告知用户",
+    "包含 17 个领域共 232 项能力，覆盖桌面控制、媒体、视觉/OCR、代码、记忆、语音（Piper TTS、唤醒词）、LoRA 自微调等"
+   ],
+   "use_cases": [
+    "在无网络或弱网络环境下使用语音/文字交互的桌面助手",
+    "控制应用、窗口、媒体播放并读取屏幕、PDF/CSV 等本地文档",
+    "以本地对话历史进行 LoRA/QLoRA 微调和自维护补丁（带回滚）的个性化运行时"
+   ]
+  },
+  "sha": "b224701af766",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1234e475bdea": {
+  "identity": {
+   "one_liner": "Rust 编写的 Windows 本地开发环境，集成管理 Nginx/Apache、多版本 PHP 及多种数据库",
+   "review": "Locarust 是面向 Windows 的开源本地开发环境，用 Rust 编写，MIT 协议发布。它以图形界面和托盘应用管理 Nginx/Apache、按项目配置的多版本 PHP、MySQL/MariaDB/PostgreSQL 等服务，支持从 Laragon、XAMPP、WampServer 克隆项目与数据库（复制而非移动）。安装器仅内置 nginx、PHP 和 MySQL 8.4，其余组件从官方源下载并经 SHA-256 校验。",
+   "highlights": [
+    "支持多版本服务并存，每个项目可指定各自的 PHP 版本，bin\\<service>\\<version> 下每个文件夹即一个版本",
+    "提供一键创建 WordPress、Laravel、Symfony 等框架项目和应用，自动准备数据库与配置文件",
+    "支持本地 HTTPS、备份恢复、SQL 导入、Git 仓库建项目，以及通过 Cloudflare 临时隧道对外分享"
+   ],
+   "use_cases": [
+    "在 Windows 上同时运行多个 PHP 项目，各项目使用不同 PHP 版本",
+    "从 Laragon、XAMPP 或 WampServer 迁移现有项目和数据库，原环境保持可用",
+    "将本地项目打包部署到 Linux 主机前检查大小写差异和数据库兼容问题"
+   ]
+  },
+  "sha": "1234e475bdea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9edc78d6ce74": {
+  "identity": {
+   "one_liner": "Sent API 的三套 Webhook 接收器示例，含 Next.js 仪表盘",
+   "review": "该仓库为 Sent 消息 API 提供 Express、FastAPI、Gin 三种实现的 Webhook 接收器，并附带 Next.js 仪表盘。每个接收器对原始字节做 HMAC-SHA256 签名校验、时间戳防重放、用 SQLite 事务存储事件并维护消息状态投影，警报通过 outbox 表由后台 worker 发送。接收方需有 Sent 账号和 API key，真实事件需公网 HTTPS 地址，本地可用隧道或 simulate.py 脚本模拟。",
+   "highlights": [
+    "签名验证基于对原始请求字节的 HMAC-SHA256 计算，并以常量时间比较，接受 300 秒内的 Timestamp 窗口，同时兼容 v1（X-Webhook-*）与 v2（webhook-*）两种签名头",
+    "事件 id 与处理效果写入同一 SQLite 事务（BEGIN IMMEDIATE），重复事件返回 200 且不改变状态，异常回滚并返回 500 以触发 Sent 重试",
+    "alerts 写入 outbox 表后由后台 worker 发送，与 webhook 应答路径分离；tests/ 目录以黑盒子进程方式运行共 2414 个用例，仪表盘另有 223 个测试"
+   ],
+   "use_cases": [
+    "需要接收 Sent 短信投递状态、回复和 STOP 退订事件并展示消息时间线的团队",
+    "希望在写入自有业务逻辑前参考一套带签名验证、幂等存储和告警 outbox 的完整接收器代码",
+    "本地开发与测试：无需公网隧道和真实手机号，可用 scripts/simulate.py 向本地接收器投递签名事件"
+   ]
+  },
+  "sha": "9edc78d6ce74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "60387a35c972": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管邮件办公套件，单二进制集成邮件、日历、会议与在线文档。",
+   "review": "RustMail 是一个 AGPL-3.0 协议的开源自托管工作区，提供邮件、日历、会议、任务、网盘及文档/表格/演示协作编辑，部署在用户自己的服务器和域名上。单二进制进程同时实现 SMTP、HTTP、WebSocket 和 WebRTC 信令，数据存于 PostgreSQL 16+，文件可存本地磁盘或 S3 兼容存储。需注意：目前不提供 IMAP/JMAP，桌面客户端接入在路线图中；邮件正文存于 PostgreSQL 以支持搜索。",
+   "highlights": [
+    "单个 Rust 进程实现 SMTP、HTTP、WebSocket 与 WebRTC 信令，通过安装脚本部署，依赖 PostgreSQL 16+，文件支持本地磁盘或 S3/R2/MinIO",
+    "邮件支持 SPF/DKIM/DMARC 校验、定时发送、搜索操作符；办公套件支持 .docx/.xlsx/.pptx 导入导出、实时协同编辑与版本历史",
+    "提供 355 个 REST 端点（OpenAPI 3.1）、rustmail-cli 命令行和 74 工具的 MCP 服务器；支持 XChaCha20-Poly1305 静态加密、可选零访问 PGP 保险库、passkeys 与 2FA"
+   ],
+   "use_cases": [
+    "在自有服务器或域名上运行完整邮件与办公环境，数据不离开自有基础设施",
+    "云厂商封锁 25 端口或无公网 IP 的场景，可结合 Cloudflare Email Routing 与 Tunnel 收发邮件",
+    "通过 REST API、CLI 或 MCP 服务器进行自动化集成与 AI 代理对接"
+   ]
+  },
+  "sha": "60387a35c972",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "593c725f2196": {
+  "identity": {
+   "one_liner": "本地优先的协作白板与文档工作区，基于 Excalidraw 引擎与 CRDT 同步。",
+   "review": "Drawlith 是一个协作工作区，画板中包含可嵌套的无限画布页与块编辑器文档页，支持离线编辑与实时协作。绘制基于 Excalidraw 引擎，文档用 Tiptap/Yjs 实现 CRDT 合并，画布按元素逐行合并，权限通过 Postgres RLS 与 scene_role() 函数强制执行。技术栈为 Next.js/React/Supabase，可在 Vercel 与 Supabase 免费层部署，MIT 协议。",
+   "highlights": [
+    "画布支持形状、附着箭头、手绘笔迹、便签、代码块、大纲、查找、命令面板与演示模式；文档页含表格、数学公式与内嵌绘图",
+    "本地优先：修改先写入 IndexedDB，画布按元素应用 Excalidraw 合并规则，文档以 Yjs 更新日志合并；支持每 15 分钟自动版本、回收站 30 天保留",
+    "权限经 Postgres 的 scene_role() SQL 函数控制，支持查看者/编辑者角色；可导入 .excalidraw 文件，导出 PNG/SVG/JSON/PDF"
+   ],
+   "use_cases": [
+    "需要离线可用并在线合并的草图、线框图与架构图绘制",
+    "团队通过分享链接实时协作编辑白板与规格文档（无需注册即可加入）",
+    "自托管部署：在 Vercel/Supabase 免费层运行个人或小团队工作区"
+   ]
+  },
+  "sha": "593c725f2196",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1d3aa6995203": {
+  "identity": {
+   "one_liner": "Meta Muse Code CLI 的桌面/Web 图形客户端，基于 Tauri，提供线程式项目管理界面。",
+   "review": "MuseCodeIcon 是一个运行于 Windows/macOS/Linux 的桌面应用（Tauri 构建），为 Meta 的 Muse Code CLI（muse）提供图形界面：按工作目录分组项目、管理会话与历史、展示审批与用量。依赖已安装并登录的 muse CLI；安装包附带约 1,000 个技能文件夹使 /skill 开箱可用。注意：项目标注 GPL-3.0，但 README 说明源代码未公开，仅 Releases 页提供安装包；且为非官方社区项目，与 Meta 无关联。",
+   "highlights": [
+    "提供按工作目录分组的项目/会话管理，支持历史恢复、diff 查看、checkpoints 回滚与消息编辑",
+    "支持技能文件夹扫描与按提示词自动加载匹配技能、MCP 服务器管理、定时提示（scheduled prompts）、任务模式（build/supervised/plan/research/debug）",
+    "内置文件查看器（源码高亮、Markdown 预览编辑、图片/视频/PDF 查看）、应用内浏览器、语法检查、用量统计与计划额度显示"
+   ],
+   "use_cases": [
+    "需要图形界面（而非终端 TUI）使用 Muse Code CLI 的开发者",
+    "管理多个项目目录与 worktree 的多会话并行工作流",
+    "在 Windows 上原生运行 Muse Code（或经 WSL2 路径转换），避免手动终端配置"
+   ]
+  },
+  "sha": "1d3aa6995203",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7df2291030b7": {
+  "identity": {
+   "one_liner": "TypeScript 数据采集库，将 API、文件与数据库拉取到自有数据库并增量同步",
+   "review": "datatap 是一个 npm 包，供 TypeScript 开发者把 REST API、GraphQL、各类数据库与文件的数据加载到 SQLite、Postgres、MySQL、DuckDB、ClickHouse 等目标库。它根据数据自动推断建表列，按游标字段做增量同步，行、schema 与游标一起事务提交；REST 资源内置分页、重试与多种认证（含 OAuth2 client credentials），可选 Zod 等 Standard Schema 校验记录。",
+   "highlights": [
+    "支持增量同步：仅拉取游标字段较新的记录，按 primaryKey upsert，新字段自动加列，行/schema/游标原子提交",
+    "提供 write: append/replace/merge 三种写入模式与 cursor、filter、deleted 等资源配置",
+    "REST 客户端内置分页、重试、bearer/basic/apiKey/OAuth2 client credentials 认证，token 错误信息脱敏且不外发到其他 origin"
+   ],
+   "use_cases": [
+    "把第三方 REST/GraphQL API 数据定时增量同步到自有数据库",
+    "将业务库数据抽取到 DuckDB/ClickHouse 做分析查询",
+    "在 TypeScript 项目中以类型安全方式搭建轻量数据管道"
+   ]
+  },
+  "sha": "7df2291030b7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3568,5 +3568,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "359e3faa7163": {
+  "identity": {
+   "one_liner": "自托管项目与任务追踪工具，支持自定义看板、实时协作与MCP接入",
+   "review": "Scrumboy 是一个用 Go 编写、以 Docker 分发的自托管项目管理和问题追踪应用，提供可自定义列的看板、实时协作、跨项目工作量分析、日程、粘性便签墙、Trello 导入、JSON/.sbz 备份与邮件提醒。默认 SQLite 存储，无需 .env 即可启动，分 Full（含认证）和 Anonymous（免登录单板）两种模式，支持 MCP 客户端管理项目和故事。",
+   "highlights": [
+    "提供可自定义工作流列、优先级层、标签和 Sprint 的看板，支持实时同步协作",
+    "支持 MCP 协议接入 Claude、Cursor 等客户端管理项目与故事，并提供出站 Webhook 和可选 GitHub App 集成",
+    "运行方式包括官方 Docker 镜像、源码构建、Windows/macOS 可执行文件，以及基于 Capacitor 的 Android 客户端"
+   ],
+   "use_cases": [
+    "团队或个人自托管管理项目任务与 Sprint 流程",
+    "通过匿名分享链接或公开只读看板与外部协作者共享内容",
+    "通过 MCP 兼容客户端或 Webhook 将项目管理接入自动化流程"
+   ]
+  },
+  "sha": "359e3faa7163",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9d6f52caf8e": {
+  "identity": {
+   "one_liner": "基于 Hono v4 与 React 19 的全栈后台管理系统模板",
+   "review": "该项目是一个 npm monorepo 结构的全栈后台管理系统：后端用 Hono + PostgreSQL 提供 RESTful API，前端用 React 19 + Vite + Semi Design 构建，shared 包统一维护类型与 Zod 校验。内置用户、角色、菜单、日志、定时任务、文件存储等模块，另含可选的多租户与 License 授权，需 PostgreSQL 与 Redis 环境运行，采用 MIT 协议。",
+   "highlights": [
+    "采用 npm monorepo，前后端共享 Zod 校验 schema 与类型定义",
+    "支持 JWT 双 Token 续期、OAuth2 及 OIDC/SAML/LDAP/AD 企业身份源登录",
+    "内置可选多租户隔离与 Ed25519 离线签名 License 授权机制"
+   ],
+   "use_cases": [
+    "作为后台管理系统的开发起点模板",
+    "需要多租户或组织架构权限控制的内部系统",
+    "AI 辅助开发场景下的全栈项目脚手架"
+   ]
+  },
+  "sha": "a9d6f52caf8e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a5605b0e2fa": {
+  "identity": {
+   "one_liner": "开源 Google Business Profile 管理工具，内置审批规则与 MCP 服务器",
+   "review": "OpenGMB 是一个自托管的 Google Business Profile 管理系统，面向本地企业和代理机构，提供评论回复、帖子发布、资料编辑、排名追踪、关键词研究等功能。其特点是所有对外操作需经规则检查和人工审批，且每个应用操作都对应一个 MCP 工具供 AI 客户端调用。社区版为 MIT 许可，通过 Docker Compose 部署，需要用户自己的 Google Cloud 项目和 Anthropic、DataForSEO 密钥。",
+   "highlights": [
+    "所有回复、帖子和资料编辑先经守护规则检查，再由人工审批后才发送到 Google",
+    "提供 MCP 服务器，将应用内每个操作暴露为工具，供 Claude 等 MCP 客户端调用",
+    "支持 Docker Compose 自托管、双因素登录、哈希链审计日志和 REST API、Webhook"
+   ],
+   "use_cases": [
+    "代理机构集中管理多个客户的多个地点的 Google 商家资料",
+    "让 AI 客户端起草评论回复和帖子草稿，人工审批后发布",
+    "基于地理网格追踪商家在 Google 地图上的排名并进行关键词研究"
+   ]
+  },
+  "sha": "7a5605b0e2fa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ebeb8210dec9": {
+  "identity": {
+   "one_liner": "基于 MCP 的多智能体编排中继，用 Go 与 SQLite 实现，单二进制运行",
+   "review": "wrai.th 是一个面向 MCP 客户端的多智能体编排服务，提供跨会话持久记忆、智能体间消息传递、层级任务和上下文预算裁剪等 58 个 MCP 工具，数据存储于本地 SQLite。适合在 Claude Code 等支持 MCP 的客户端中管理多智能体协作的开发者，可通过安装脚本或源码编译（Go 1.25+ 与 CGO）部署，默认本地运行，配置 API 密钥后可作团队共享服务。",
+   "highlights": [
+    "提供 58 个 MCP 工具，包含 5 种寻址模式（直接、广播、团队、会话、用户）的消息传递，带 P0-P3 优先级、TTL 过期与送达跟踪",
+    "支持持久记忆（agent/项目/全局三级作用域、FTS5 全文检索）与按优先级×相关性×新鲜度评分的上下文预算裁剪",
+    "支持通过 parent_task_id 嵌套最多 3 层的任务层级及汇总，单二进制默认本地运行，无需必填配置"
+   ],
+   "use_cases": [
+    "在 Claude Code、Cursor 等支持 MCP 的客户端中运行多个协作智能体并共享项目记忆",
+    "将任务拆解为最多 3 层的子任务层级并跟踪各智能体的执行与阻塞状态",
+    "通过 dashboard 或活动钩子查看各智能体的 last_seen、活动流与每轮 token 用量"
+   ]
+  },
+  "sha": "ebeb8210dec9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a8e6caa5436": {
+  "identity": {
+   "one_liner": "Python 异步事务性 Outbox/Inbox 模式库，连接 PostgreSQL 与 NATS JetStream",
+   "review": "natsbox 是一个 Python 库（导入名 nats_outbox，PyPI/CLI 名 nats-outbox），为同时使用 PostgreSQL 与 NATS JetStream 的异步应用提供事务性 Outbox 模式：业务数据与 outbox_events 在同一数据库事务中提交，由独立 relay worker 读取并发布事件。面向 Python 后端开发者，提供 CLI 运维命令与可选的 Inbox 去重器；许可证为 MIT。",
+   "highlights": [
+    "通过 outbox_transaction 将业务行与 outbox_events 写入同一 PostgreSQL 事务（SQLAlchemy 2.0 + asyncpg）",
+    "relay worker 使用 SELECT FOR UPDATE SKIP LOCKED 支持多副本运行，并为消息设置 Nats-Msg-Id 头以供 JetStream 去重",
+    "提供 CLI 命令（relay start、requeue --dry-run、cleanup）、失败退避与死信（DLQ）处理，以及可选的 Prometheus /metrics 端点"
+   ],
+   "use_cases": [
+    "async Python 服务（如 FastAPI）需要在数据库提交的同时可靠发布事件到 NATS JetStream",
+    "需要运行多个 outbox relay worker 进行水平扩展的场景",
+    "消费者侧需要幂等去重（InboxDeduplicator）或需要对失败事件进行重试与死信管理的微服务部署"
+   ]
+  },
+  "sha": "0a8e6caa5436",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37fffa66da04": {
+  "identity": {
+   "one_liner": "libuv 的 C++11 封装库，以 RAII 和异步/同步双 API 提供事件驱动 I/O 与可选网络、数据库模块。",
+   "review": "libuvcpp 将 libuv 的类型与方法封装为 C++11 类，保留事件循环机制，提供 RAII 句柄、std::function 回调及异步/同步两套 API，并包含 Net、Web、数据库等可选模块。面向需要在 Windows、Linux、macOS 上开发事件驱动网络应用或 HTTP 服务的 C++ 开发者。核心默认构建，Web、TLS、HTTP/3、数据库层均需通过 CMake 开关启用，依赖 CMake 3.20+，libuv 未找到时自动获取。",
+   "highlights": [
+    "提供事件循环、句柄、定时器、线程池、文件系统等核心封装，支持 TCP/UDP、QUIC 传输与 SOCKS5",
+    "可选启用 HTTP/1.1、HTTP/2、HTTP/3、WebSocket、TLS，以及路由、中间件、静态文件、上传的 Web 应用层",
+    "数据库模块支持 SQLite、MySQL、PostgreSQL、ODBC、Oracle、MongoDB、Redis，含单表 ORM、批量执行与存储过程调用"
+   ],
+   "use_cases": [
+    "需要事件驱动 I/O 的 TCP/UDP 网络程序开发",
+    "构建 HTTP/1.1 至 HTTP/3、WebSocket 服务或带路由中间件的 Web 应用",
+    "访问多种 SQL 数据库与 Redis 的 C++ 项目，或通过 C ABI 供 FFI/C# 调用"
+   ]
+  },
+  "sha": "37fffa66da04",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7c0cbc7ddc6": {
+  "identity": {
+   "one_liner": "将文档转成单一 SQLite 归档文件（.vera），支持关键词/语义/混合检索",
+   "review": "VERA 是一个 Python 文档检索工具，把 PDF、Word、PPT、Excel、Markdown 转换为包含文本、向量、关键词索引与引用的 .vera 单文件归档，无需数据库服务器。支持 CLI、MCP、Python API 调用及 Windows 桌面端；默认 hashing 嵌入器仅支持词面相似度，语义检索需额外安装本地模型或配置 OpenAI 密钥。",
+   "highlights": [
+    "单文件 SQLite 归档存储文本、嵌入、关键词索引与引用来源，支持关键词、语义、混合三种检索模式",
+    "嵌入提供方可选 hashing、sentence-transformers 本地模型、OpenAI API 或通过 entry point 插件注册自定义实现",
+    "支持元数据过滤、库索引合并搜索、JSON 结构化输出，并提供 MCP 服务与 CLI 供 AI 代理调用"
+   ],
+   "use_cases": [
+    "将本地 PDF/Office 文档库离线转换为可检索归档，进行关键词或语义搜索",
+    "为 AI 代理或 LLM 应用提供带来源引用（文件名、页码、标题路径）的检索证据",
+    "在 Windows 桌面端浏览 .vera 文件并基于文档内容进行带引用的问答"
+   ]
+  },
+  "sha": "a7c0cbc7ddc6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1cbf7a2a82ce": {
+  "identity": {
+   "one_liner": "个人求职主页仓库，展示Python、SQL与Web开发技能及项目经历",
+   "review": "这是一个个人档案型仓库，作者为摩洛哥计算机专业毕业生，用于展示技能与项目经历并寻求2027年起在德国的应用开发培训岗位。内容包含个人简介、教育背景、语言水平、技能清单及五个项目说明，涉及Python、Flask、Firebase、MySQL、Docker等技术。仓库不含可安装运行的软件代码，仅提供邮件、GitHub、GitLab等联系方式。",
+   "highlights": [
+    "列出五个项目：Android语音助手、WhatsApp客服机器人、RTL布局电商网站、气象站监控面板、GLPI数据库迁移",
+    "技能清单涵盖Python、PHP、JavaScript、SQL及Flask、Firebase、Docker等工具",
+    "提供个人教育背景、语言水平表格与联系渠道"
+   ],
+   "use_cases": [
+    "供招聘方查看求职者技能与项目经历",
+    "作为个人联系方式聚合页",
+    "记录学习与技术成长轨迹"
+   ]
+  },
+  "sha": "1cbf7a2a82ce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fe40450e27b8": {
+  "identity": {
+   "one_liner": "三个量化策略在标普500股票上模拟盘对比，自动化执行并生成实时仪表盘",
+   "review": "该项目在S&P 500股票池上并行运行三个模拟盘组合：12-1月动量因子、多周期XGBoost集成和60日序列LSTM，各以10,000美元起始资金计价。每笔交易按单边5bps建模滑点，账本以CSV提交至Git实现可审计。执行由AWS Lambda+EventBridge定时触发，Streamlit仪表盘展示净值与持仓。需注意LSTM窗口期收益低于SPY基准。",
+   "highlights": [
+    "三个策略（12-1M动量、XGBoost多周期集成、LSTM序列分类）统一在BaseStrategy接口下，通过StrategyRegistry工厂注册，动量月度调仓、ML/LSTM每日运行",
+    "包含风险管理机制：单股15%/行业30%仓位上限、15%止损、组合回撤-15%警告/-20%停止交易/-25%清算守卫",
+    "基础设施包含SQLite市场缓存（430万+行OHLCV经S3同步）、AWS Lambda无服务器执行、三阶段GitHub Actions日常流水线与Streamlit仪表盘"
+   ],
+   "use_cases": [
+    "学习量化策略实现与回测框架搭建（动量因子、GBDT集成、LSTM分类）",
+    "参考MLOps流水线设计：数据缓存、Lambda定时推理、模型月度再训练、Git账本审计",
+    "搭建个人模拟盘实验环境，本地或Docker运行并复现策略表现"
+   ]
+  },
+  "sha": "fe40450e27b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be1531b1eb15": {
+  "identity": {
+   "one_liner": "纯 TypeScript 单文件嵌入式文档数据库，MongoDB 风格 API",
+   "review": "pocket-db 是面向本地工具的无模式持久化文档数据库，通过 npm install @axfab/pocket-db 安装，无需服务器和原生编译（依赖 Node ≥ 18）。数据写入单个 .pdb 文件，采用追加式日志，仅索引驻留内存，文档按字节偏移从磁盘读取，数据量可超过内存。查询返回独立副本，避免修改结果影响存储数据。适用于 CLI 工具、脚本、本地服务器、桌面及 Electron 应用；不支持多进程写同一文件与复杂聚合管道。",
+   "highlights": [
+    "单文件存储，追加式写入并带崩溃安全的批量操作，db.compact() 可回收已删除/更新留下的死记录",
+    "MongoDB 风格查询与更新操作符（$eq/$gt/$in/$and/$set/$inc 等），查询结果为深拷贝的独立对象",
+    "支持 json/bson/amf3 三种序列化格式，durability 选项可控制每次写入是否调用 fsync"
+   ],
+   "use_cases": [
+    "CLI 工具、脚本、插件和结构化缓存的本地数据存储",
+    "桌面与 Electron 应用的嵌入式数据库，无需 node-gyp 重编译",
+    "数据量可能超出内存的离线优先原型或本地服务器持久化，以及从 NeDB 迁移的项目"
+   ]
+  },
+  "sha": "be1531b1eb15",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65a70846df3f": {
+  "identity": {
+   "one_liner": "Portabase 官方 CLI，用于管理和部署 Portabase 实例的数据库备份与恢复",
+   "review": "Portabase CLI 是 Portabase 的官方命令行工具，用 Python 编写（基于 Typer 和 Rich），用于管理和部署 Portabase 实例，对 PostgreSQL、MySQL/MariaDB、MongoDB、Redis、Valkey、MSSQL、Firebird、SQLite 等数据库以及文件和 Docker Volume 执行备份与恢复。通过 curl 脚本安装。从 26.08 起该 CLI 接管 docker-compose.yml 的渲染，自定义内容需放入 docker-compose.override.yml。适合使用 Portabase 进行自托管数据库备份管理的运维人员。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、MongoDB、Redis、Valkey、MSSQL、Firebird、SQLite 等多种数据库及文件、Docker Volume 的备份与恢复",
+    "提供 agent 相关命令：portabase agent create/show/set/unset 与 agent db add/remove/list",
+    "CLI 从 .env 与 databases.json 渲染 docker-compose.yml，支持 build --diff 预览变更，并兼容 docker-compose.override.yml 自定义"
+   ],
+   "use_cases": [
+    "通过命令行管理自托管环境中的 Portabase 备份代理与数据库配置",
+    "需要为多种数据库类型（关系型、NoSQL、缓存）统一执行备份与恢复的场景",
+    "从 26.08 及更早版本升级时，用 --diff 预览并迁移 docker-compose 配置"
+   ]
+  },
+  "sha": "65a70846df3f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc9aff79ff09": {
+  "identity": {
+   "one_liner": "基于 Python 标准库的 CLI，用于抽取 Windows 组件清单并用 SQLite 跟踪研究进度",
+   "review": "Roulette 是一个概念验证型 Python 命令行工具，面向安全研究人员：通过 SSH 在 Windows 主机上运行 PowerShell 收集器（读取注册表/CIM 并返回 JSONL），采集组件与补丁元数据，将 PE 哈希导入 SQLite，并支持 pick 指派待研究组件。仅依赖 Python 3.11+ 标准库；README 明确需按环境调整配置与模板，WinSxS 默认排除。",
+   "highlights": [
+    "通过 SSH 连接 Windows 主机采集清单：SHA-256 校验上传、JSONL 回传、连接失败或响应不完整时不导入任何数据",
+    "SSH 扫描支持断点续传：检查点基于主机身份、系统构建号与文件元数据复用 PE 哈希，可用 --fresh 强制全量重扫",
+    "每次采集记录主机快照（OS 版本/构建/UBR、热修复 KB、启动时间、重启标志），并以 inventory_run_id 将二进制关联到对应主机快照"
+   ],
+   "use_cases": [
+    "从 Linux 或 Windows 协调机批量盘点远程 Windows 实验室主机的组件与 PE 文件哈希",
+    "为逆向工程（如 Ghidra 分析）挑选并跟踪待研究的 Windows 子系统，跨版本记录完成状态",
+    "在本地 Windows 机器上直接递归扫描 %WINDIR% 或指定目录，生成历史清单快照"
+   ]
+  },
+  "sha": "dc9aff79ff09",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9742cfd71dfa": {
+  "identity": {
+   "one_liner": "自托管无头CMS，可视化编辑真实网站，Node.js+SQLite单进程运行。",
+   "review": "Elysium CMS 是一个 MIT 协议的开源无头内容管理系统，供开发者和内容编辑团队使用。管理员界面内嵌真实网站，编辑点击标题即可修改文字；开发者通过 GET /page/<path> 获取 JSON 数据，用任意前端框架建站。后端为 Fastify + SQLite 单进程，无需独立数据库服务器。项目处于 Beta 阶段，1.0 前更新可能变更 API 或扩展接口。",
+   "highlights": [
+    "提供页面树、可视化编辑器、内容元素自定义、记录集合、媒体库、版本历史、定时发布与每日备份",
+    "支持多语言页面翻译、八种界面语言、双因素登录与 passkey",
+    "内置 MCP 服务器供 AI 代理接入，提供 Nuxt/Next.js/React/Vue/Angular 起始站点与生成的 TypeScript 类型"
+   ],
+   "use_cases": [
+    "自托管网站内容管理，编辑人员在真实页面上直接修改文字与图片",
+    "前端开发者用自选框架消费 JSON API 搭建网站",
+    "需要多语言内容、AI 辅助翻译或 MCP 代理接入的团队站点"
+   ]
+  },
+  "sha": "9742cfd71dfa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "558fdf989b53": {
+  "identity": {
+   "one_liner": "本地优先的开源软件工程学习平台，含 Java/Python/AI 轨道与本地挑战运行器",
+   "review": "这是编程向导（Programming Wizard），一个 local-first 的单机学习应用：内容为葡萄牙语，涵盖 18 条轨道、119 个模块、446 道测试判题的练习及 16 个作品集项目。用户进度、笔记、代码存于本地 PostgreSQL，无登录、不外发数据；需 Node.js 20+ 与 Docker，npm run setup 一键建库导入内容。限制：无自动备份导入，Java 代码不在浏览器执行。",
+   "highlights": [
+    "包含 18 条学习轨道、119 个模块、433 节 markdown 课程、446 道由测试判题的练习（Python/Java/SQL）",
+    "内置 12 个“Build your own X”构建挑战（425 个阶段），本地运行，提供 starter 仓库、runner 与本地 git remote",
+    "支持间隔重复复习队列、每日目标与热力图仪表盘，以及基于 Ollama 的 9 个本地模型 AI 实验室"
+   ],
+   "use_cases": [
+    "在本机离线学习 Java、Python、SQL 及应用 AI 工程课程",
+    "需要进度、笔记、代码全部保存在本地 PostgreSQL 的个人学习环境",
+    "通过本地运行构建挑战（HTTP Server、Git、Redis 等）练习系统实现"
+   ]
+  },
+  "sha": "558fdf989b53",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c22769199c9": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri v2 的 Windows 桌面浮动 AI 语音助手",
+   "review": "MIKO 是一个运行于 Windows 的开源桌面 AI 助手，以 Rust 与 Tauri v2 构建，安装包约 3.86 MB。它提供 Gemini Live 实时语音、本地离线唤醒词（Silero VAD + openWakeWord ONNX）、18 种语言的神经 TTS、SQLite FTS5 记忆、111 个 MCP 连接器，以及含审计日志的三层权限门控与多层跨工具防护。工具执行需按四类全局审批模式控制，适合希望以语音驱动桌面任务并关注权限管控的 Windows 用户。",
+   "highlights": [
+    "使用 Rust + Tauri v2 构建，安装包约 3.86 MB，依赖 Windows WebView2 运行",
+    "支持本地离线 Silero VAD 与 openWakeWord 唤醒，以及 18 种语言的神经 TTS",
+    "包含三/五层权限门控与跨工具防护、SQLite 审计日志，以及 111 个 MCP 连接器（stdio 与 Streamable HTTP/SSE）"
+   ],
+   "use_cases": [
+    "Windows 桌面上通过语音唤醒与实时对话执行系统操作",
+    "通过 MCP 连接器与本地定时任务实现自动化工作流",
+    "需要审批门控、文件夹白名单与审计日志的受控工具调用场景"
+   ]
+  },
+  "sha": "2c22769199c9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3f1aaa24dd52": {
+  "identity": {
+   "one_liner": "单二进制自托管问题追踪器，数据存于一个 SQLite 文件",
+   "review": "Velo 是面向个人、小团队及其编码代理的自托管问题追踪器，用 Go 编写为单个约 13 MB 二进制，Web UI 内嵌，数据存于一个 SQLite 文件和 uploads 目录，同一数据目录一次只能被一个服务进程使用。功能包含看板/列表/甘特图视图、周期（sprint）、Markdown、Inbox 通知、CLI、MCP 服务器、代理运行器、GitHub webhook 及从 GitHub/Jira/Linear 导入。首个访问者成为管理员，其他人通过邀请链接加入，不依赖邮件服务器。",
+   "highlights": [
+    "支持看板拖拽、列表、backlog 和时间线（Gantt）视图，带实时更新与快捷键，全文搜索忽略重音符号",
+    "提供 CLI、基于 stdio 的 MCP 服务器和 agent 运行器，编码代理通过同一 HTTP API 与人共用看板；delete_issue 默认关闭",
+    "支持从 GitHub Issues、Jira、Linear 导入，项目可导出为 Markdown 或 JSON；提供入站与出站 webhook"
+   ],
+   "use_cases": [
+    "个人或小团队通过 Docker、二进制或源码方式自托管问题管理",
+    "让编码代理（如 Claude Code、Cursor）通过 MCP 或 agent 运行器认领并处理带有 agent 标签的问题",
+    "从 GitHub Issues、Jira 或 Linear 迁移数据，或通过 webhook 将提交、PR 事件关联到具体 issue"
+   ]
+  },
+  "sha": "3f1aaa24dd52",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bd2033d1041": {
+  "identity": {
+   "one_liner": ".NET 控制台示例：用策略模式对接 Turso、SQLite、DuckDB 三种数据库",
+   "review": "这是一个 .NET 10 控制台示例项目，通过 IDbProvider 接口以策略模式切换 Turso、SQLite、DuckDB（默认 SQLite），配合 Dapper 完成 notebook 与 note 的增删改查、事务写入与单查询读取。每次运行在 data/ 目录生成新数据库文件。注意 DuckDB 的外键约束由服务层实现，直接经 Database 写入不受校验。适合学习多数据库可切换架构与 Dapper 用法的开发者。",
+   "highlights": [
+    "通过 IDbProvider 与命令行参数在 Turso、SQLite、DuckDB 三种引擎间切换，SQLite 为默认",
+    "使用 Dapper 执行查询，提供 CRUD、单事务写入及单查询读取（含笔记计数）",
+    "附带回归测试，在三种引擎上覆盖 CRUD、零计数与删除含笔记时的回滚"
+   ],
+   "use_cases": [
+    "学习策略模式下多数据库提供者切换的 .NET 实现方式",
+    "了解 Dapper 的查询、事务与外键处理实践",
+    "以 notebook/note 模型演示 Turso、SQLite、DuckDB 的差异行为"
+   ]
+  },
+  "sha": "6bd2033d1041",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

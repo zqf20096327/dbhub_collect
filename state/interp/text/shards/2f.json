@@ -3866,5 +3866,489 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0d5e842180cf": {
+  "identity": {
+   "one_liner": "Go 库，将多种数据文件载入内存 SQLite，通过 database/sql 查询，无需 cgo。",
+   "review": "filesql 把 CSV、TSV、LTSV、JSON、JSONL、Parquet、XLSX、ACH、Fedwire 文件加载为内存 SQLite 表，表名取自文件名，经由 database/sql 接口查询，且不依赖 cgo。支持 WithDialect 以 MySQL/PostgreSQL/GoogleSQL 方言书写查询并翻译为 SQLite，配合 prep 包在入库前做行级清理校验。需 Go 1.26.12 及以上。",
+   "highlights": [
+    "支持从路径、目录、io.Reader 和 embed.FS 读取文件，支持 gz、bz2、xz、zst 等 8 种压缩封装",
+    "提供 DumpDatabase、EnableAutoSave 等写回机制，支持 UTF-8、Shift-JIS 等编码输出",
+    "支持与 sqlc、GORM、sqlx、Ent 等常见 Go 数据库工具集成"
+   ],
+   "use_cases": [
+    "用 SQL（含 join、CTE）查询多种格式的本地文件数据",
+    "在加载前对行数据做清洗、填默认值和带行号的校验",
+    "在已有 *sql.DB 程序中接入文件数据源"
+   ]
+  },
+  "sha": "0d5e842180cf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b1064fe05fc7": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 React 19 的 monorepo 管理后台基础项目，含行级权限与审批流",
+   "review": "该项目将后端 API、Web 管理端、Electron 桌面模板与 Expo 移动模板组织在一个 pnpm + turbo monorepo 中，通过一条命令启动前后端。内置 RBAC、行级数据权限、审批流设计器、基于 MCP 的 AI 代理接入、S3/本地文件上传，支持 PostgreSQL、SQL Server、MySQL 三种数据库，前端契约由 OpenAPI 生成。适合需要在此基础上编写业务逻辑的开发团队。",
+   "highlights": [
+    "提供菜单/按钮/行级数据三层权限模型，规则作用于模型列并在配置异常时提示",
+    "支持 PostgreSQL、SQL Server、MySQL 三种数据库，使用同一套代码",
+    "通过 MCP 向外部代理（如 Claude Desktop）暴露工具，以短期委托 JWT 按登录用户身份调用，写操作需网页确认并记录审计"
+   ],
+   "use_cases": [
+    "为新业务系统搭建管理后台基础，直接在登录、权限、组织、审批等通用能力上开发业务逻辑",
+    "需要 AI 编码助手以受限权限访问后台能力的场景",
+    "同一代码库交付 Web、桌面（Electron）与移动（Expo）端的管理应用"
+   ]
+  },
+  "sha": "b1064fe05fc7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "555634cfffa5": {
+  "identity": {
+   "one_liner": "Ballerina 语言的 PostgreSQL 数据库访问库，提供客户端连接与 SQL 操作功能",
+   "review": "该库为 Ballerina 项目提供访问和操作 PostgreSQL 数据库的功能。开发者可通过创建 postgresql:Client 执行查询、插入、删除、更新及批量更新，支持参数化查询、SSL 连接和三种连接池配置模式。使用前需添加 PostgreSQL 驱动依赖，支持 42.2.18 以上版本驱动，配合 driver 模块可进行 GraalVM 原生构建。变更数据捕获功能需在服务器端启用逻辑复制配置。",
+   "highlights": [
+    "提供 postgresql:Client，支持查询、插入、删除、更新和批量更新操作，兼容 sql:Client 定义的全部操作",
+    "支持 SSL 连接（PREFERRED/REQUIRED/VERIFY_CA/VERIFY_IDENTITY 等模式）及三种连接池处理方式",
+    "支持 GraalVM 原生构建（需配合 postgresql.driver 模块），提供变更数据捕获所需的配置指引"
+   ],
+   "use_cases": [
+    "在 Ballerina 应用中连接 PostgreSQL 数据库执行增删改查",
+    "需要参数化查询、IN 操作符数组展开或查询拼接的场景",
+    "需要 SSL 加密连接或自定义连接池配置的数据库接入"
+   ]
+  },
+  "sha": "555634cfffa5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cacfc703e81": {
+  "identity": {
+   "one_liner": "Rust 编写的分析型 SQL 引擎，支持 Parquet、Iceberg 及嵌入式与集群部署",
+   "review": "GooseDB 是用 Rust 编写的开源分析型 SQL 引擎（Apache-2.0），可从单个二进制运行、嵌入 Python/C11/Rust，或组成协调器+工作节点的 Flock 集群。它读取和写入 Parquet、Apache Iceberg（v2/v3）、JSONL、CSV，支持 s3/gs/az 对象存储与免目录的 iceberg-s3 表。README 明确标注项目仍在快速迭代、尚未可用于生产，仅建议用于评估与实验；Python 包 pygoose 无第三方依赖并可零拷贝导出 Arrow。",
+   "highlights": [
+    "通过 CLI、嵌入式库（Python pygoose、C11 ABI、Rust）或 HTTP API 查询 Parquet、Iceberg、JSONL、CSV",
+    "集群模式由单一零外部数据库的协调器管理弹性工作节点，含基于信用的背压与自动 shuffle",
+    "提供 goose serve 内置 Web Console 与 goose profile 离线 HTML 分析报告（operator 时间线、CPU 采样栈）"
+   ],
+   "use_cases": [
+    "本地单机对 Parquet/Iceberg/CSV/JSONL 文件运行 SQL 分析，无需部署服务",
+    "需要同一套 SQL 从嵌入式会话扩展到弹性集群的场景（README 称客户端无需感知节点数）",
+    "离线性能剖析与 TPC-H 类基准测试复现（提供 goosedb.org/benchmarks 复现工具）"
+   ]
+  },
+  "sha": "4cacfc703e81",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "441941fb49c5": {
+  "identity": {
+   "one_liner": "腾讯云 TPNS 移动推送的 Flutter 插件封装",
+   "review": "tpns_flutter_plugin 是腾讯云移动推送（TPNS）服务的 Flutter 插件，通过 startXg 注册 accessId/accessKey 启用推送，支持 iOS 与 Android 双端。Android 端要求 minSdkVersion ≥ 19 并配置代码混淆规则，非广州集群需在注册前调用域名配置接口，接入厂商通道需提前配置各厂商参数。",
+   "highlights": [
+    "提供 startXg 注册接口与 TPNS 全部业务接口，支持 iOS 和 Android 平台",
+    "支持通过 configureClusterDomainName 配置上海、香港、新加坡等集群域名",
+    "提供安卓各厂商通道接入方法，iOS 前台通知展示可通过 withInAppAlert 参数控制"
+   ],
+   "use_cases": [
+    "Flutter 应用接入腾讯云 TPNS 推送服务",
+    "应用部署在非广州集群，需要配置对应区域推送域名",
+    "Android 应用需要接入厂商通道进行推送"
+   ]
+  },
+  "sha": "441941fb49c5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d6a7ad6cccf": {
+  "identity": {
+   "one_liner": "Oracle 官方维护的纯 Rust Oracle 数据库驱动，无需 Oracle 客户端库。",
+   "review": "该驱动由 Oracle 公司维护，以纯 Rust 实现，运行时不依赖 Oracle 客户端库，支持连接 Oracle Database 12 至 26 的本地或云端实例。功能包含 SQL 与 PL/SQL 执行、连接池、DRCP、ARRAY 批量操作，以及 VECTOR、JSON、CLOB/BLOB 等数据类型支持，可选启用 Arrow 数组读写特性。需 Rust 1.89 及以上版本，当前处于 beta 阶段（26.0.0-beta.7），通过 Cargo.toml 引入使用。",
+   "highlights": [
+    "纯 Rust 实现，连接 Oracle Database 无需安装 Oracle 客户端库",
+    "支持连接池、DRCP、数组批量 INSERT/UPDATE/MERGE，以及 VECTOR、JSON、CLOB/BLOB 数据类型",
+    "提供可选 Arrow feature，支持以 Arrow RecordBatch 形式读取和插入数据"
+   ],
+   "use_cases": [
+    "Rust 应用程序需要直接连接 Oracle Database 12/18/19/21/26（本地部署或云上）",
+    "希望在不安装 Oracle 客户端库的环境（如容器、CI）中运行数据库连接代码",
+    "批量数据处理场景，需使用数组操作或 Arrow 数组的读取与插入"
+   ]
+  },
+  "sha": "3d6a7ad6cccf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0b04246ca423": {
+  "identity": {
+   "one_liner": "开源平台，通过浏览器扩展捕获点击操作生成步骤式可视化文档。",
+   "review": "CliqRelay 用于将用户在页面上的点击与交互自动转化为分步图文指南，面向需要编写技术文档的团队。其机制为浏览器扩展监听交互并抓取 DOM 事件与截图，后端（Go/Node.js + Postgres + Redis）存储数据，Web 端提供编辑器与生命周期管理。自托管需 Docker Compose 并手动构建扩展；也提供云托管版本。",
+   "highlights": [
+    "提供 Chrome/Firefox 扩展，实时监听用户交互并自动捕获上下文截图，支持开始、暂停、取消及实时查看录制会话",
+    "提供 Web 端指南编辑器，支持调整步骤顺序、编辑标题描述及插入标注块（标题、提示、警告、代码等），并具备发布、归档、软删除与恢复的生命周期管理",
+    "支持将指南导出为 PDF 或 .zip 归档，用于备份、恢复与跨账户共享；可通过 Docker Compose 一键启动后端全栈"
+   ],
+   "use_cases": [
+    "团队内部编写操作流程类的技术文档与使用指南",
+    "将重复的页面操作过程录制为带截图的分步教程",
+    "以 PDF 或归档文件形式分发、备份已捕获的流程文档"
+   ]
+  },
+  "sha": "0b04246ca423",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "663893a9b567": {
+  "identity": {
+   "one_liner": "自托管流媒体平台，读取本地影音书库并按设备转码分发",
+   "review": "Valence 是一个自托管的流媒体服务器，用于播放电影、电视、音乐、电子书和有声书。它只读挂载媒体目录，按设备协商直接播放或转码，支持多用户家庭账户、观影同步派对、内容请求，并可从 Jellyfin/Emby/Plex 迁移数据。部署方式为 Docker Compose，默认使用 Postgres，支持 MySQL/MariaDB。README 标明项目仍在开发中，未达到生产就绪，版本间可能存在破坏性变更。",
+   "highlights": [
+    "支持电影、电视、音乐、电子书与有声书，提供 Web、桌面（Electron）、手机、电视等多种客户端",
+    "按设备协商直接播放或转码，支持 HDR 与硬件转码；可预先生成转码副本",
+    "支持多用户家庭账户、角色与年龄限制、观影派对同步分享、限时分享链接"
+   ],
+   "use_cases": [
+    "在自有服务器上向家庭内多设备流媒体播放本地影音库",
+    "从 Jellyfin、Emby 或 Plex 迁移已有媒体服务器的数据与账户",
+    "家庭多成员场景下按角色和年龄限制分配库访问权限"
+   ]
+  },
+  "sha": "663893a9b567",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0eb42284e318": {
+  "identity": {
+   "one_liner": "单代码库 .NET 全栈框架，用 C# 在一台服务器上构建并部署完整 Web 产品",
+   "review": "Rask 是一个构建于 ASP.NET Core 和 EF Core 之上的 .NET 全栈框架，面向独立开发者或小团队。UI 为纯 C# 组件，可服务端渲染或编译为 WebAssembly；认证、任务、邮件、缓存、事件、文件存储均记录在应用自身的 SQLite 数据库中，无需额外中间件。项目处于 pre-1.0 阶段，API 在次版本间可能变动。",
+   "highlights": [
+    "提供 `rask new`/`rask db`/`rask deploy` 命令行工作流，部署到裸 VPS 时生成 Docker 配置与自动 HTTPS，支持零停机切换",
+    "内置认证、后台任务（至少一次投递加指数退避）、事务性 Outbox 事件、缓存、文件存储、多租户与全文检索，全部基于应用自有数据库",
+    "组件可服务端渲染（状态变化经 WebSocket 以最小 diff 推送）或以静态 WebAssembly 运行，构建于 ASP.NET Core 与 EF Core 之上"
+   ],
+   "use_cases": [
+    "单人开发者用一种语言（C#）在单台服务器上交付包含数据、认证、后台任务的完整产品",
+    "需要无 Node/npm 工具链、无 Redis/消息代理的独立部署 Web 应用",
+    "以 SQLite 为生产数据库、配合 Litestream 备份的自托管小型服务"
+   ]
+  },
+  "sha": "0eb42284e318",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d810eba9d271": {
+  "identity": {
+   "one_liner": "纯 Elixir 实现的 Datalog 引擎，采用半朴素定点求值并支持分层否定与溯源。",
+   "review": "ExDatalog 是一个用 Elixir 编写的 Datalog 求值引擎，通过声明式 Builder API 或 Schema DSL 构建程序，经校验后编译为引擎中立 IR，由可插拔后端求值。内置 Map 与 ETS 两种存储后端，同一程序与事实在不同后端产生相同输出。安装方式为在 mix.exs 中添加 {:ex_datalog, \"~> 0.6.0\"} 依赖。适用于需要在 Elixir/BEAM 环境中运行递归规则推理的开发者；README 未提及分布式能力与持久化存储。",
+   "highlights": [
+    "支持半朴素定点求值、分层否定的递归规则，以及 count/sum/min/max 分组聚合",
+    "提供 explain: true 溯源模式，记录每个事实的全部推导及其 grounding 体事实，循环节点标记 cycle: true",
+    "提供可插拔存储后端（Storage.Map 与 Storage.ETS）、查询规划器 explain_plan/1,2，并通过 :telemetry 在物化开始、结束与异常时发出事件"
+   ],
+   "use_cases": [
+    "在 Elixir 项目中计算传递闭包、图遍历等递归查询",
+    "基于规则系统的派生知识推导与依赖分析，需追踪事实来源的场景可开启溯源模式",
+    "事实量超过约 10 万时切换 ETS 后端以降低 GC 压力并支持并发读取"
+   ]
+  },
+  "sha": "d810eba9d271",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2a647431e65": {
+  "identity": {
+   "one_liner": "基于 Java 与 Spring Boot 的订单管理 REST API，数据存储于 PostgreSQL。",
+   "review": "该项目提供一个用于管理客户订单、订单明细、商品、用户和订单状态的 REST API，按域包组织控制器、DTO、服务与仓储。需 JDK 8、Maven 和专用 PostgreSQL 数据库，通过环境变量配置数据源；使用 Hibernate ddl-auto=update，README 标注为 2019 年项目，要求在隔离的本地环境中运行。",
+   "highlights": [
+    "为订单、明细、商品、状态、用户五类资源提供 CRUD REST 端点",
+    "技术栈包含 Spring Boot 2.1、Spring Security、Spring Data JPA、PostgreSQL、Maven 与 JUnit",
+    "提供可下载的 WAR 包，可用 Java 8 运行，包含订单与状态逻辑的服务测试"
+   ],
+   "use_cases": [
+    "需要通过 REST API 管理订单及订单状态的本地开发环境",
+    "学习 Spring Boot 分层架构（控制器、DTO、服务、仓储）的代码结构参考",
+    "需要与 PostgreSQL 集成的订单域 CRUD 接口演示"
+   ]
+  },
+  "sha": "d2a647431e65",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47472087a912": {
+  "identity": {
+   "one_liner": "在 Cloudflare Durable Objects 中按会话运行 nanocode agent 的模板",
+   "review": "该仓库将 nanocode-ts 运行时（WebAssembly 编译）部署在 Cloudflare Workers 上，每个会话对应一个 Durable Object，其 SQLite 记录模型与工具调用日志；对象重置后由 alarm 从检查点恢复。提供 npm run dev 本地运行、drill 崩溃演练及四 Worker 拆分或单脚本两种部署方式，供需要持久化 agent 会话的开发者使用。",
+   "highlights": [
+    "每次模型调用和工具调用都写入 SQLite 日志，对象重置后由 alarm 从最近检查点恢复执行",
+    "Code Mode 单元与 agent 在同一对象内运行：bash、git、Python（python.wasm）及 WebAssembly，无需沙箱",
+    "支持四 Worker 拆分部署（front/sandbox/python/objects，总上传 4.45 MiB gzip）与单脚本部署两种方式，密钥集中在 RelayContainer"
+   ],
+   "use_cases": [
+    "需要会话级持久化与中断恢复的 AI agent 服务部署",
+    "作为模板搭建基于 Cloudflare Workers + Durable Objects 的 agent 应用",
+    "本地开发验证：通过 npm run dev 启动本地开发服务，npm run drill 模拟中途崩溃并验证 alarm 恢复"
+   ]
+  },
+  "sha": "47472087a912",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "359f7ead434d": {
+  "identity": {
+   "one_liner": "单二进制+SQLite 的自托管短链接、文本与文件分享服务",
+   "review": "Sani 是面向单一管理员的 Go 编写的自托管链接缩短服务，同时支持文本（≤1 MB）和文件分享（默认 ≤99 MB）。跳转目标缓存在内存中并提供点击统计；元数据存 SQLite，文件存本地磁盘，无外部数据库或缓存依赖。提供 Docker 镜像与 Linux/macOS/Windows 二进制发行版，环境变量配置，附英文与中文文档站点。",
+   "highlights": [
+    "单个 Go 二进制内嵌管理应用，元数据用 SQLite、文件用本地存储，无需外部数据库或缓存服务",
+    "提供单链接控制：过期时间、访问次数上限、访问密码、临时/永久跳转、可即时修改目标地址",
+    "支持 Unicode 短码（大小写不敏感）、彩色标签筛选、书签栏工具、Android 分享面板和 Bearer Token API"
+   ],
+   "use_cases": [
+    "个人或小团队自托管短链接服务，配合 Caddy/nginx 等 TLS 反向代理对外提供跳转",
+    "通过 /p/ 路径分享代码片段、配置文本（等宽带行号）或文件，需另配独立文件域名",
+    "用 API Token 或快捷指令在脚本、Shortcuts 中批量创建短链，或从 Shlink/CSV/JSON 导入数据"
+   ]
+  },
+  "sha": "359f7ead434d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df6c3a49e605": {
+  "identity": {
+   "one_liner": "连接飞书/企业微信与自托管 AI 编程 CLI 的团队机器人平台",
+   "review": "CoreMan 是一个自托管平台，通过 Docker Compose 部署管理端，用长连接接入飞书和企业微信聊天，把 Claude Code、Codex、OpenCode、Antigravity 等 CLI 变成可在群里 @ 或私聊的机器人。Runtime 装在用户自己的 Linux/macOS 环境中主动连回管理端，无需公网入站端口；平台本身不提供模型额度，需使用自己的 CLI 订阅或 API 账号。适合想在团队聊天中运行自有 AI CLI 的团队。",
+   "highlights": [
+    "支持飞书与企业微信长连接接入，扫码即可创建机器人，无需公网 IP 或回调域名",
+    "支持 Claude Code、Codex、OpenCode、Antigravity 四种运行时底座，额度用完可自动换席位或换机器",
+    "管理台提供团队与角色、任务平台、定时任务、用量统计、审计日志等功能，并提供配套命令行工具"
+   ],
+   "use_cases": [
+    "团队在飞书或企业微信群聊中 @ 机器人执行汇总、答疑等任务",
+    "在工作目录为 Git 仓库时按会话建 worktree 修改代码并开 PR",
+    "通过定时任务让机器人按计划总结消息或执行流程，结果推送到群聊、私聊或邮件"
+   ]
+  },
+  "sha": "df6c3a49e605",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "78d5ce528d0a": {
+  "identity": {
+   "one_liner": "自托管 AI 智能体工作区，围绕共享数据表与审批流编排业务操作",
+   "review": "TulipFarm 是一个开源自托管工作区，将 AI 智能体、共享数据表与工作流组合用于业务操作。任务以行记录形式在队列、工作、等待人工确认等状态间流转，代理提出的记录修改或邮件发送需经审批；字段规则校验格式，审批环节由人把关。支持 npm、脚本及源码运行，依赖 Docker、PostgreSQL 与 Temporal；自托管版本不受官方支持。",
+   "highlights": [
+    "支持将任务分配给智能体，运行状态流转于 queued、working、waiting for a person、done、failed 之间",
+    "提供表、任务、智能体、技能、工作流等概念，含 Files and Knowledge 检索引用与 Git 版本历史的 Soul",
+    "内置 Slack、Google Workspace、GitHub、Atlassian 连接，并提供含官方 MCP 服务器的 351 个应用目录"
+   ],
+   "use_cases": [
+    "需要智能体基于共享记录和知识运行业务操作，并对关键动作设置人工审批",
+    "团队以带类型字段和权限控制的表管理记录（如线索、订单）并让智能体起草变更",
+    "将带触发器与审批步骤的流程固化为可重复执行的工作流"
+   ]
+  },
+  "sha": "78d5ce528d0a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce65443e67d9": {
+  "identity": {
+   "one_liner": "编译型 SQL 引擎，将查询 JIT 编译为机器码或 WebAssembly 以处理 Parquet 文件",
+   "review": "QumirDB 是一个编译型 SQL 查询引擎，读取 Parquet 文件，可嵌入、单机或以 qdbd 守护进程分布式运行。查询经逻辑计划优化（谓词下推、join 重排、行组裁剪）后，内核经 Qumir/LLVM 编译为机器码或 WebAssembly，支持内联 Rust UDF 位码。适合需要本地或浏览器内运行分析查询、并在 SQL 中嵌入 Rust 领域逻辑的开发者。目前仅实现 Parquet 数据源。",
+   "highlights": [
+    "支持嵌入、单机（qdb 命令行与 qdb_web 服务器）和分布式（qdbd，每节点一个守护进程）三种运行方式，并提供浏览器工作台与在线 playground（db.qumir.dev）",
+    "查询内核通过 Qumir SSA IR 编译到 LLVM，生成机器码或 WebAssembly；Rust UDF 的位码可与查询内核合并到同一 LLVM 模块参与整体优化",
+    "优化器实现基于代价的连接顺序搜索（DPccp）、谓词下推、列裁剪、Parquet 行组裁剪以及基于 Bloom 过滤器的运行时过滤"
+   ],
+   "use_cases": [
+    "在本地或浏览器中直接对 Parquet 文件执行 SQL 分析查询",
+    "在多台机器上以每节点一个 qdbd 守护进程的方式运行分布式查询",
+    "用 SQL 处理扫描、连接和聚合，同时以 Rust UDF 表达查询内联的领域计算逻辑"
+   ]
+  },
+  "sha": "ce65443e67d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6e9506ace200": {
+  "identity": {
+   "one_liner": "基于 Django、DRF、Channels 与 WebRTC 的虚拟教室后端服务",
+   "review": "LearnEase-Server 是虚拟教室应用 LearnEase 的后端，使用 Django、Django REST Framework、Channels 和 JWT 实现，通过 Daphne 以 ASGI 方式运行，数据存储于 PostgreSQL。它提供群组视频、白板、屏幕共享、实时聊天、文档共享、成绩管理与 JWT 认证等接口，面向需要搭建在线教学平台的前端开发者，需自行配置数据库、邮件、CORS 等环境变量并与前端项目配合使用。",
+   "highlights": [
+    "支持群组视频、白板、屏幕共享、实时聊天等实时功能，基于 Channels 与 WebRTC 实现",
+    "提供 JWT 认证、文档共享与学生成绩跟踪等教学相关接口",
+    "通过 Daphne 以 ASGI 方式运行，使用 PostgreSQL 作为数据库"
+   ],
+   "use_cases": [
+    "为在线教学/虚拟教室类前端应用提供后端 API 与实时通信服务",
+    "需要视频会议结合白板、聊天与文档共享的互动学习场景",
+    "学习 Django Channels、DRF 与 JWT 组合的参考后端项目"
+   ]
+  },
+  "sha": "6e9506ace200",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "49c50cc4649c": {
+  "identity": {
+   "one_liner": "本地运行的个人 AI 知识库，集伴读、降噪、知识沉淀与只读 MCP 服务于一体",
+   "review": "脉格（Mica）是一个基于 Python 3.12+ 与 React 19 的本地自托管知识库工具，用于论文与长文的伴读、RSS/arXiv 等多源信息降噪、带行号溯源的知识沉淀与写作。数据存于单机 SQLite，支持飞书等 IM 连接与 MCP 接入 Cursor/Claude。环境要求 Node.js 20+，通过 clone 仓库后脚本启动，默认监听 127.0.0.1:8961；可绑定 OpenAI 兼容 API 或本地 Ollama，不配 API 时以本地规则引擎降级运行。",
+   "highlights": [
+    "提供双栏伴读界面，左侧原文、右侧结构化拆解，分析锚定原文段落与起止行号",
+    "内置只读 MCP Server（6 个原语），支持 HTTP JSON-RPC POST /api/v1/mcp 接入 MCP 客户端",
+    "采用单机 SQLite WAL 与 SHA-256 对象库，无需 Docker、Redis 或外部向量库，支持本机 Ollama 降级运行"
+   ],
+   "use_cases": [
+    "研发工程师或研究者日常追踪 RSS、arXiv、GitHub Releases 等来源并进行论文伴读",
+    "需要将本地知识库接入 Cursor/Claude 等 IDE 进行检索的个人用户",
+    "通过飞书/钉钉/企业微信/个人微信在手机端查看简报、投喂链接与 PDF 的本地化场景"
+   ]
+  },
+  "sha": "49c50cc4649c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57c95b43654b": {
+  "identity": {
+   "one_liner": "基于 Three.js 的 3D 画廊式艺术印刷品全栈网店",
+   "review": "Atelier Chroma 是一个艺术印刷品电商项目，前端用 Three.js 构建可漫游的 3D 画廊展示印刷品，支持按尺寸、纸张、装裱等选项定制下单。后端为 Node.js/Express + SQLite，支付支持 Stripe、Razorpay、货到付款及人工转账，并提供管理面板与 PDF 发票。运行需 Node.js 24+ 与 Bun。",
+   "highlights": [
+    "Three.js/WebGL 实现可漫游的 3D 画廊，配合可搜索目录、年份与价格筛选、收藏与持久化购物袋",
+    "支持尺寸、纸张、签名、装框定价配置，含促销活动与标准/加急配送选项",
+    "支付集成 Stripe、Razorpay 及自定义托管网关，支持货到付款与经核验的人工转账"
+   ],
+   "use_cases": [
+    "艺术品/印刷品的在线展示与销售，需 3D 沉浸式画廊浏览体验",
+    "需要定制化商品配置（尺寸、纸张、装框）与多支付渠道的小型电商",
+    "需要管理面板、订单追踪与可下载 PDF 发票的订单管理场景"
+   ]
+  },
+  "sha": "57c95b43654b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e557cd726e79": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的基于证据的长期记忆与人格引擎，本地 SQLite 存储",
+   "review": "Longtemps 是为 AI Agent 提供长期记忆的 Python 引擎，特点是在提取的声明旁保留原文作为证据，并按权限和受众决定可展示的内容。核心基于 Python 标准库和 SQLite FTS5，需 Python 3.11+；聊天生成、后台提取和向量检索需接入宿主或本地模型（如 Ollama）。另提供 Node 端 DSH 插件，发布前对生成回复做证据校验，README 还列出了五项已确认的局限。",
+   "highlights": [
+    "保留来源原文与提取声明，召回时可返回证据、时间及可展示范围",
+    "核心仅依赖标准库与 SQLite FTS5，支持无模型离线运行与只读图可视化器",
+    "DSH 适配器在发布受保护内容前检查生成回复；支持单条撤销（README 记录 10,000 条中撤销一条耗时约 130 ms 且无需重编码）"
+   ],
+   "use_cases": [
+    "需要记录用户历史发言并可溯源展示的 Agent 宿主集成",
+    "对记忆内容有权限控制和事后撤销需求的本地部署场景",
+    "使用 Ollama 本地嵌入模型进行离线向量检索的环境"
+   ]
+  },
+  "sha": "e557cd726e79",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ee01959ede2": {
+  "identity": {
+   "one_liner": "基于 agentic RAG 的诊所预约助手教学原型，支持阿语和英语。",
+   "review": "这是 AI Engineering with Python 课程的配套实验代码，为虚构的 Nile Family Clinic 实现预约助手：FastAPI 提供 SSE 流式接口，PostgreSQL+pgvector 存储数据，混合检索加重排序生成带引用的回答，工具调用代理在患者确认后才执行预约。支持阿语和英语，按 10 个 session 分支组织，可切换 session 学习演进过程。作者声明它是教学原型，不是医疗系统。",
+   "highlights": [
+    "提供混合检索：intfloat/multilingual-e5-small 向量搜索与 PostgreSQL 全文搜索经 RRF 融合，由 BAAI/bge-reranker-v2-m3 重排序",
+    "实现带确认机制的工具调用代理：预约、取消、改期仅在患者点击 Yes 后执行，预订使用行锁、幂等键和事务",
+    "支持任意 OpenAI 兼容服务器（Gemini、Groq、Ollama），通过修改 .env 中三行切换模型提供方"
+   ],
+   "use_cases": [
+    "作为 RAG 与 AI 代理课程的教学实验，按 session 分支逐步学习",
+    "参考带引用核查和确认流程的 LLM 问答实现",
+    "本地运行 Streamlit 聊天界面进行阿语/英语双语预约对话演示"
+   ]
+  },
+  "sha": "3ee01959ede2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de01e8956a53": {
+  "identity": {
+   "one_liner": "在 Tidbyt 设备上显示 PATH 列车到站时间与接驳方案的应用",
+   "review": "该项目是一个运行于 Tidbyt 像素屏的 Pixlet 应用，显示 Exchange Place 和 Newport 两站前往纽约的 PATH 列车到站时间。PATH 数据来自 Port Authority 公开 RidePATH 实时数据源，轻轨时刻则内置 NJ Transit 发车表（无实时数据）。提供 GO 接驳提示、分步行程和 PATH 三个屏面，通过 GitHub Actions 每 5 分钟推送更新，也可部署到自有服务器每 20 秒刷新。",
+   "highlights": [
+    "读取 Port Authority RidePATH 公开数据源获取实时 PATH 列车信息，并将上游列车按运行时间前推约 30 分钟",
+    "内置 NJ Transit 发车表用于轻轨时间，节假日自动使用周末时刻表",
+    "包含三个屏面：GO 接驳匹配、首班接驳分步行程、PATH 前往纽约列车列表"
+   ],
+   "use_cases": [
+    "居住在 Jersey City（Sable/200 Greene St 附近）、经 Harborside 轻轨换乘 PATH 通勤前往纽约的用户",
+    "需要在 Tidbyt 屏幕上查看 Exchange Place 与 Newport 两站实时列车到站时间",
+    "希望自建服务器以更高频率（20 秒）刷新显示的场景"
+   ]
+  },
+  "sha": "de01e8956a53",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

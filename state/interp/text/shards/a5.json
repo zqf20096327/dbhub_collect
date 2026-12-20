@@ -3502,5 +3502,359 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c0df875039db": {
+  "identity": {
+   "one_liner": "Tiger Cloud 的命令行工具，内置面向 AI 助手的 MCP 服务器。",
+   "review": "Tiger CLI 用于管理 Tiger Cloud 数据库服务，覆盖认证、项目、服务与 Fluid 分支的生命周期（创建、启停、缩放、派生、删除）、psql 连接、SQL 查询、schema 查看和指标获取。它内置 MCP 服务器，可将服务与分支操作、指标查询等工具暴露给 Claude Code 等 AI 助手，并提供 `tiger skills` 安装 PostgreSQL/TimescaleDB 技能。使用需登录 Tiger Cloud 账户；MCP 的 HTTP 模式下 `db_query` 仅接受内联 SQL。",
+   "highlights": [
+    "提供服务与 Fluid 分支的全生命周期命令：创建、派生、分支、启停、缩放、日志与指标查询",
+    "内置 MCP 服务器，支持 stdio 与 Streamable HTTP 两种传输方式，可经 `tiger mcp install` 配置到 AI 助手",
+    "`tiger db` 支持 psql 连接、直接执行 SQL、查看 schema、扩展列表与连接串，破坏性命令需输入 ID 确认"
+   ],
+   "use_cases": [
+    "在终端或脚本中管理 Tiger Cloud 数据库服务与分支",
+    "为编码代理（如 Claude Code）接入 MCP，使其可查询和操作数据库服务",
+    "通过 `tiger db query`/`psql` 直接对数据库执行查询与排查"
+   ]
+  },
+  "sha": "c0df875039db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "298924b635b2": {
+  "identity": {
+   "one_liner": "以 C 实现的 PostgreSQL 扩展，提供 ulid 数据类型及相关函数与索引支持",
+   "review": "该扩展用 C 语言为 PostgreSQL 引入 ulid 数据类型，提供 gen_ulid() 生成函数、时间戳与 UUID/bytea 之间的类型转换、hash 与 btree 索引运算符类，并采用 16 字节二进制存储。适用于需要在数据库内生成、存储可排序 ULID 主键的场景。安装需从源码 make install，升级时须重启 PostgreSQL 并重连所有会话。",
+   "highlights": [
+    "提供 ulid 数据类型，以 16 字节二进制格式存储，并支持 hash 与 btree 索引",
+    "gen_ulid() 在同一连接的同一毫秒内单调递增，保证不重复",
+    "支持 ulid 与 timestamptz、uuid、bytea 之间的类型转换，与 uuid 的列类型转换无需重写表"
+   ],
+   "use_cases": [
+    "为 PostgreSQL 表创建基于 ULID 的主键列并建立索引",
+    "将现有 uuid 列迁移为 ulid 类型或让 ulid 值直接写入 uuid 列",
+    "从 ULID 值提取创建时间戳或进行原始字节级读写"
+   ]
+  },
+  "sha": "298924b635b2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e978c279bf4": {
+  "identity": {
+   "one_liner": "Louez 是基于 Next.js 的开源设备租赁平台，含店面、预订与库存管理。",
+   "review": "Louez 用于管理租赁业务的库存、预订、客户与合同生成，面向租赁相机器材、工具、活动设备或车辆的商家。通过 Docker Compose 一条命令部署，自带 MySQL、MinIO 图像存储与基于 rembg 的抠图 worker；支持单店与多租户（platform 模式）两种运行方式，内置 13 种语言。AI 助手开箱可用需 Cloud 版，自托管需自行接入 AI 与电话服务商。",
+   "highlights": [
+    "支持库存管理、预订日历、客户数据库与自动生成 PDF 租赁合同",
+    "提供 Docker Compose 一体化部署，包含 MySQL、MinIO 存储与背景移除 worker，并可部署到 Render、Heroku 或导入 EasyPanel、Coolify 等面板",
+    "内置 13 种语言（英法德西意荷波兰葡中日俄印尼韩），支持单店与多租户平台两种模式"
+   ],
+   "use_cases": [
+    "中小租赁商家自托管搭建在线店面与预订系统",
+    "需要多店铺子域路由的平台型部署",
+    "对工具、活动设备、车辆等物品进行库存与租期管理"
+   ]
+  },
+  "sha": "4e978c279bf4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70a000e737c4": {
+  "identity": {
+   "one_liner": "基于本体的 MCP 服务器，分析数据库模式生成 RDF/OWL 本体与 SQL 映射。",
+   "review": "OrionBelt Analytics 是一个基于 FastMCP 的 MCP 服务器，连接 PostgreSQL、Snowflake、ClickHouse、Dremio 等数据库，分析模式后生成带 SQL 映射注解的 RDF/OWL 本体，并提供 GraphRAG 检索、SPARQL 查询接口和 Plotly 图表生成。查询执行前由 OBQC 规则校验器做确定性检查，包括表/列存在性、连接有效性与扇形陷阱（fan-trap）检测。需 Python 3.13+ 和 uv，以 HTTP 方式运行于本地 9000 端口，供 Claude Desktop、Claude Code、LangChain 等 MCP 客户端调用。",
+   "highlights": [
+    "支持 8 种数据库连接器（PostgreSQL、MySQL、Snowflake、ClickHouse、Dremio、BigQuery、DuckDB/MotherDuck、Databricks SQL），并生成含 W3C R2RML 映射与 oba: 命名空间注解的 RDF/OWL 本体",
+    "提供 OBQC 确定性 SQL 校验器，覆盖表/列存在性、连接有效性、类型兼容性、聚合正确性与 fan-trap 检测，错误级问题会阻止查询执行",
+    "内置基于 ChromaDB 向量嵌入与最多 12 跳图遍历的本地 GraphRAG 检索，以及基于 Oxigraph 的 SPARQL 1.1 查询接口，共暴露 26 个 MCP 工具"
+   ],
+   "use_cases": [
+    "通过 MCP 客户端（如 Claude Desktop、Claude Code、LibreChat）对已配置的数据库进行模式发现、语义命名与基于本体的 Text-to-SQL 查询",
+    "从现有数据库模式生成本体（.ttl）与 R2RML 映射文件，并通过 SPARQL 对其进行查询和补充自定义元数据三元组",
+    "对包含一对多连接的聚合查询进行执行前校验，识别 fan-trap 风险并获取基于 Composite Fact Layer（UNION ALL）的分解建议"
+   ]
+  },
+  "sha": "70a000e737c4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4096b8d2a968": {
+  "identity": {
+   "one_liner": "Rust 编写的 Redis 兼容内存数据服务器，单二进制支持多种部署角色",
+   "review": "Redix 是用 Rust 实现的 Redis 兼容内存数据服务器，面向分布式与关键负载场景。它支持 RESP2/RESP3 协议、RDB/AOF 与原生 journal 持久化、PSYNC 复制、Cluster/Sentinel 部署、ACL v2、Lua 脚本与 Functions，提供 fence token、有界时钟与 commit-wait 机制。安装脚本支持主流 Linux 发行版、macOS 与 WSL，也可经 Docker Compose 在 6380 端口运行，MIT 许可。",
+   "highlights": [
+    "与 Redis 线协议兼容，redis-cli 与现有客户端可直接连接，RDB/AOF 文件可双向加载",
+    "REDIX.LOCK 返回单调递增的 fencing token，过期租约写入会被拒绝；TTL 过期基于有界不确定时间判定",
+    "journal 与 AOF 模式下写入先落盘再应答，损坏文件会阻止启动；单二进制可运行 server、replica、cluster node 或 Sentinel"
+   ],
+   "use_cases": [
+    "在现有 Redis 部署旁并行运行：Redix 副本可跟随 Redis 主节点，节点可共处一个集群，由同一 Sentinel 监控",
+    "需要写确认先落盘、时钟跳变不影响 TTL 过期判定的持久化与缓存场景",
+    "使用 Lua 脚本、Functions、ACL 与 TLS 的现有 Redis 工作负载迁移或混合部署"
+   ]
+  },
+  "sha": "4096b8d2a968",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1d42f6d2a97": {
+  "identity": {
+   "one_liner": "基于 Go 与 Next.js 的自托管邮件客户端，面向大规模多账户邮箱工作流。",
+   "review": "RMS Mail 是一个 AGPLv3 开源的自托管邮件系统，通过 IMAP 连接邮箱，将索引、同步与存储放在服务端，提供浏览器端 Web 界面。它面向管理多账户、大邮箱（README 称单邮箱 10 万+邮件规模）的开发者与运维人员，使用 SQLite 或 PostgreSQL 存储并支持 Redis；提供 MCP 服务器与 Telegram 机器人等程序化访问方式，可选接入多种 AI 提供商。仓库包含 Mono 版完整源码，Teams 版尚在计划中。",
+   "highlights": [
+    "使用原生数据库引擎做本地索引搜索，同步按 500-UID 分批流式写入，IMAP 标志（已读/星标/已回复）双向同步",
+    "内置 MCP 服务器（search_emails、get_email、email_agent）与 Telegram 机器人，支持 HMAC-SHA256 签名的邮件事件 webhook",
+    "支持 OpenAI、Anthropic、Ollama 等 10 种 AI 提供商，界面提供 46 种语言，可配置 IMAP 文件夹管理与按筛选器的批量操作"
+   ],
+   "use_cases": [
+    "在自托管服务器上集中管理多个 IMAP 账户与统一收件箱",
+    "通过 MCP 或 Telegram 机器人对邮箱执行搜索、草稿与批量操作",
+    "在浏览器或 PWA 中访问大容量邮箱，避免本地缓存占用磁盘与内存"
+   ]
+  },
+  "sha": "d1d42f6d2a97",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1b81d81376f": {
+  "identity": {
+   "one_liner": "基于Arkade、DLC与Nostr的比特币抵押自托管合成美元/欧元协议",
+   "review": "p2pFiat 是一个构建于 Arkade（Bitcoin L2 VTXO）、离散日志合约（DLC）与 Nostr 之上的自托管协议，用于生成 BTC 抵押的合成 USD/EUR 头寸与 2 倍杠杆 BTC 头寸。用户通过浏览器 PWA（NIP-07 扩展或 nsec 备份密钥）登录，密钥由 HKDF-SHA256 离线派生；LP 通过 Nostr 发布报价并经 NIP-17 加密协商合约。合约采用三方 Taproot 脚本树（协作关闭、单方退出、k-of-n 预言机争议），无 key Rust watchtower 可代为执行预签名退出。目前仅运行于 Mutinynet 测试网。",
+   "highlights": [
+    "钱包为浏览器 PWA，密钥经 HKDF-SHA256 离线派生，Nostr 身份、Arkade 密钥与 L1 Vault 密钥相互独立",
+    "每个头寸为 2-party Tapscript VTXO，含协作关闭、CSV 单方退出（含 watchtower 分级赏金）与 k-of-n Nostracle 争议三条花费路径",
+    "LP 与用户经 Nostr kind:30078 发布报价、NIP-17 Gift Wraps 加密协商；提供 Rust 版 ark-watchtower 与 LP daemon、订单簿等组件"
+   ],
+   "use_cases": [
+    "在 Mutinynet 测试网上运行浏览器端合成 USD/EUR 或 2 倍做多 BTC 头寸的本地实验与协议测试",
+    "部署 Liquidity Provider daemon、订单簿或 keyless watchtower 以搭建本地 Mutinynet 全栈环境",
+    "作为 DLC、Arkade VTXO、NIP-17 RPC 与链上争议退出等机制的实验参考（含 19 个 experiments 子项目）"
+   ]
+  },
+  "sha": "f1b81d81376f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ae17f2614f9": {
+  "identity": {
+   "one_liner": "Rust 原生时间序列表格式，提供覆盖追踪与 DataFusion SQL 查询",
+   "review": "timeseries-table-format 是一个面向本地文件系统的 Rust 原生时间序列表格式，将 Arrow 数据转为不可变 Parquet 文件托管的表，追踪每个实体的索引区间覆盖情况，并通过 DataFusion 提供 SQL 查询。目前处于早期 MVP 阶段，API 和磁盘布局在 v1.0 前可能变动。提供 Python 包、Rust 库和 CLI 三种接口，MIT 协议发布。",
+   "highlights": [
+    "以 Timestamp、Int64 或 UInt64 列为有序索引，追踪实体占用的索引区间并支持间隙查询",
+    "追加写入默认拒绝重叠，可选用 keep_existing 或 keep_new 策略处理重试下载",
+    "提供 DataFusion SQL 查询（含 segment 剪枝）、带 dry-run/apply 模式的 vacuum，以及按实体或全表的文件压缩"
+   ],
+   "use_cases": [
+    "行情数据等金融时间序列的本地增量管理",
+    "传感器数据管道的存储与查询",
+    "回测系统中需要覆盖追踪的历史数据管理"
+   ]
+  },
+  "sha": "2ae17f2614f9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d08566fea979": {
+  "identity": {
+   "one_liner": "本地工作流运行器，在独立 git worktree 中并行运行 CLI 编码代理并合并成果",
+   "review": "Sakusen 是一个 Rust 编写的本地守护进程，按用户定义的步骤驱动 Claude Code、Codex、aider 等 CLI 编码代理执行任务，每个任务在独立 git worktree 中运行，检查通过后以 fast-forward 合并到本地分支。它面向使用 CLI 编码代理并需要多步工作流编排的开发者。目前为 pre-1.0 阶段，CLI、MCP 工具和 .sakusen.yml 格式在版本间可能变动。",
+   "highlights": [
+    "支持 Claude Code、Codex、opencode、aider、Gemini CLI 或任何读取提示文件的命令，可按步骤选择代理",
+    "每个任务在独立 git worktree 中运行，完成后以单个 fast-forward 提交合并到本地分支，不 stash、reset 或切换用户检出"
+   ],
+   "use_cases": [
+    "为多个任务并行运行 CLI 编码代理，各自在隔离的 worktree 中执行",
+    "定义包含计划、实现、评审等步骤的多步工作流，并在关键节点插入人工审批"
+   ],
+   "softened": [
+    "highlights:『Best』删条x1",
+    "use_cases:『Best』删条x1"
+   ]
+  },
+  "sha": "d08566fea979",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "687292bbd834": {
+  "identity": {
+   "one_liner": "自托管的 WhatsApp CRM 与共享收件箱，基于官方 Cloud API 并接入知识库 AI 客服。",
+   "review": "DeskClerk AI Autopilot 是开源、自托管的 WhatsApp CRM 与共享收件箱，面向使用 WhatsApp Cloud API 或共存模式的团队。系统将公司 WhatsApp 号码转化为可管理的客户运营渠道，提供联系人归属、会话分配、公海池、客户档案与营销活动等功能；AI 回答基于知识库并附引用，价格、交付等风险话题转人工。代码为 Python 与原生 JavaScript，数据存于 SQLite，可单容器 Docker 运行。本版本为单租户设计，知识库集成默认连接其托管服务 DeskClerk AI。",
+   "highlights": [
+    "提供共享收件箱，包含会话分配、联系人归属、仅归属者回复模式、公海池认领规则与保护期/每日配额",
+    "AI 接待支持基于知识库的引用回答、置信度分数、硬性话题屏蔽与人工接管，可按语言配置人格",
+    "包含 12 个分析看板（按归属人、团队、号码、国家、标签、阶段、活动等维度）及 opt-in/opt-out 与 24 小时服务窗口的活动合规检查"
+   ],
+   "use_cases": [
+    "B2B 外贸/批发团队共享公司 WhatsApp 号码，需要线索归属、跟进分段与公海池管理",
+    "B2C/DTC 品牌用 WhatsApp 处理售前咨询、订单与复购，重复问题由 AI 回答、价格交付问题转人工",
+    "会员维护与私域运营团队管理续费提醒、生命周期分段与 opt-in 营销活动"
+   ]
+  },
+  "sha": "687292bbd834",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4df9790adadf": {
+  "identity": {
+   "one_liner": "自托管通知过滤器：多协议收件入口，聚合分流家庭实验室服务告警",
+   "review": "nexsift 是一个运行在 Docker 中的通知聚合与过滤服务，面向家庭实验室用户。它模拟 Gotify/ntfy 服务器、Discord webhook、SMTP、syslog 等接口接收各服务消息，将信息级消息捆绑为单行，按规则判定级别并仅在达到阈值时推送到 ntfy、Gotify、Telegram、Web Push 等已有渠道。部署为单个容器，界面端口 8490，支持单操作员账户及 OIDC 登录。",
+   "highlights": [
+    "以多端口模拟 Gotify/ntfy API、Discord webhook、免认证 SMTP、syslog（RFC 3164/5424）等方式接收消息，发送方无需改动",
+    "提供 info/warning/critical 三级判定、捆绑窗口、风暴保护（每分钟超 30 条的消息计数而非存储）与 all-clear 关闭问题机制",
+    "支持通过 ntfy、Gotify、Telegram、Pushover、Mattermost、Apprise 或 Web Push 直推设备，可设最低级别与免打扰时段"
+   ],
+   "use_cases": [
+    "聚合 Proxmox VE、Synology DSM、Watchtower、Uptime Kuma、Home Assistant 等自托管服务的备份与状态通知",
+    "为只能发邮件或 syslog 的旧设备（UPS、打印机、路由器）提供统一告警入口",
+    "通过规则与捆绑减少容器更新等重复推送，仅在 critical 级别时触发手机通知"
+   ]
+  },
+  "sha": "4df9790adadf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f263fa6ee3cc": {
+  "identity": {
+   "one_liner": "基于 SQLite 的嵌入式图数据库，提供 Cypher 查询支持",
+   "review": "LeanGraph 是一个通过 npm 分发的嵌入式图数据库，底层使用 SQLite 存储，提供 Cypher 查询接口。README 声称其通过 openCypher TCK 全部 2,684 个测试场景（Neo4j 3.5 基线）。支持本地嵌入、远程 HTTP、内存测试三种模式，面向 Node.js/TypeScript 开发者，提供 db.query/execute 等 API 及节点便捷方法。限制包括：索引标签被忽略（全局索引）、本地模式依赖 better-sqlite3 原生模块。",
+   "highlights": [
+    "支持 Cypher 语句，包括 CREATE/MATCH/MERGE/WITH/UNWIND、变长路径、CALL 过程、索引与唯一约束",
+    "提供 local（嵌入式 SQLite）、remote（HTTP）、test（内存）三种运行模式，可通过环境变量切换",
+    "API 包含 query/execute/queryRaw 及 createNode/getNode/updateNode/deleteNode/createEdge 便捷方法，支持参数化查询与 TypeScript 类型"
+   ],
+   "use_cases": [
+    "Node.js/TypeScript 应用中嵌入使用图数据存储（无需独立服务器进程）",
+    "本地开发与生产使用相同代码，通过 LEANGRAPH_MODE 切换嵌入式与远程服务器模式",
+    "使用 test 模式的内存数据库进行隔离的自动化测试"
+   ]
+  },
+  "sha": "f263fa6ee3cc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a603c27df227": {
+  "identity": {
+   "one_liner": "单命令行管理服务器、数据库、缓存、队列、集群和 VPN 的基础设施工具",
+   "review": "komando 是一个 Go 编写的 CLI 工具，把服务器 SSH、数据库、缓存、消息队列、对象存储、Kubernetes 集群和 VPN 的操作收拢到单一命令行界面。面向运维人员和 AI 代理（如 Claude Code、Cursor）使用，采用本地优先存储、加密凭据库和审计日志，人类交互走菜单，代理和脚本走 JSON 输出。许可证为 AGPL-3.0。",
+   "highlights": [
+    "内置 SSH、数据库和 VPN 客户端，单文件安装，支持 macOS、Linux 和 Windows",
+    "凭据保存在加密库中，危险命令默认阻断，数据库查询默认只读需 --write 才可写，支持 --dry-run 与主机密钥变更检测",
+    "为 AI 代理提供 skill 安装命令，人类使用终端菜单，代理、脚本和 CI 获得命令列表与 JSON 输出，全部操作记录于审计日志"
+   ],
+   "use_cases": [
+    "在单一 CLI 中管理多台服务器和 Kubernetes/Docker Swarm 集群的日常运维",
+    "让 AI 编码代理在安全控制下执行基础设施操作（需人工批准的变更确认流程）",
+    "查询、备份、恢复数据库，操作 Redis/Kafka 等缓存和消息队列，以及通过 SSH 隧道或 VPN 访问内网资源"
+   ]
+  },
+  "sha": "a603c27df227",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "983080e87346": {
+  "identity": {
+   "one_liner": "在 VS Code 中浏览、比较、部署 SQL Server 对象并管理 Agent 作业与活动监控的工具集",
+   "review": "SQL Script Toolkit 是一款 VS Code 扩展，为习惯在该编辑器中工作的 DBA 提供 SQL Server 日常运维功能：多对象脚本导出、跨服务器架构比较与部署、T-SQL 及 Agent 作业代码搜索、作业监控与编辑、实时活动面板。它复用官方 mssql 扩展的连接配置，依赖系统视图和 DMV，支持 SQL Server 2008 及以上，无遥测，浏览与监控仅执行只读查询。",
+   "highlights": [
+    "支持对象浏览、多选脚本导出为 .sql 文件，并可对同实例或跨服务器数据库进行比较、部署及基于本地历史快照的回滚",
+    "提供 SQL Agent 作业的活动监控与事务性编辑器，支持创建、编辑、复制作业及其步骤与调度",
+    "基于 DMV 的实时活动面板，包含 CPU/内存图表、阻塞链树、会话 SQL 预览及 Kill Session 操作"
+   ],
+   "use_cases": [
+    "在不使用 SSMS 的环境中执行 SQL Server 对象浏览、脚本生成与跨服务器架构同步",
+    "查找存储过程、函数、视图、触发器及 Agent 作业步骤中的代码文本",
+    "排查服务器当前阻塞、资源占用及活动会话情况"
+   ]
+  },
+  "sha": "983080e87346",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da8c6ae86fa0": {
+  "identity": {
+   "one_liner": "通过 Telegram 机器人下单自提披萨的教程项目，含支付存根。",
+   "review": "FastOrder 是一个用于披萨自提点单的教程项目，由 Java/Spring Boot 编写的 Telegram 机器人、Go/Gin 订单服务和 Go 支付存根组成，数据存储在 PostgreSQL 中，并通过 Docker Compose 进行部署。买家可以选择披萨店、创建购物车、取消未支付订单并查看订单历史记录；管理员可以通过 /report 命令获取按披萨店划分的订单和营收报告。运行需要来自 BotFather 的令牌。",
+   "highlights": [
+    "包含三个服务：Telegram 机器人（Java、Spring Boot、Redis）、订单服务（Go、Gin、pgx、sqlc）和支付存根（Go、net/http），通过 Docker Compose 运行",
+    "买家功能：选择披萨店、查看带价格的菜单、创建自提订单、取消最后一个未支付订单、查看五个最近的已支付订单",
+    "通过 /report 命令提供包含每个披萨店订单和营收数据的日报；API 文档使用 OpenAPI/Swagger UI 生成"
+   ],
+   "use_cases": [
+    "通过 Telegram 机器人下单自提披萨，在模拟支付确认后接收收据",
+    "为管理员按披萨店生成每日订单和营收报告",
+    "作为使用 Docker Compose 运行的多服务架构（Java/Go/PostgreSQL）的教程示例"
+   ]
+  },
+  "sha": "da8c6ae86fa0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4c2ca977759": {
+  "identity": {
+   "one_liner": "基于 Java Spring Boot、React 与 MySQL 的员工管理系统",
+   "review": "这是一个前后端分离的员工与部门管理系统，提供仪表盘统计、员工增删改查、部门管理、CSV 导出等功能。后端采用分层架构（Controller/Service/Repository/Entity/DTO）配合 Spring Data JPA 访问数据库，前端使用 React 与 Axios 调用 REST API。部署上前后端分别托管于 Vercel 与 Render，数据库使用 MySQL 兼容的 TiDB Cloud，也可按 README 步骤本地运行。",
+   "highlights": [
+    "支持员工记录的增删改查、按姓名/邮箱/职位/部门搜索、按部门过滤和按工资排序，并可导出 CSV",
+    "仪表盘展示员工与部门总数、平均工资、工资总支出及按部门的人员分布图表（Recharts）",
+    "后端为 Controller/Service/Repository/Entity/DTO 分层结构，通过 Spring Data JPA 连接 MySQL，部署环境使用 MySQL 兼容的 TiDB"
+   ],
+   "use_cases": [
+    "需要管理员工与部门记录、查看工资汇总统计的内部行政场景",
+    "作为 Java Spring Boot 后端与 React 前端集成开发的学习或演示项目",
+    "需要通过 REST API 进行员工数据查询与导出的应用场景"
+   ]
+  },
+  "sha": "d4c2ca977759",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

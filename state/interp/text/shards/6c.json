@@ -3789,5 +3789,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "71e2bf932e13": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 KeystoneJS 的开源订单路由系统，连接销售渠道与履约方。",
+   "review": "Openship 是一个订单路由器，用于将销售渠道（如 Shopify、WooCommerce、eBay、Amazon）产生的新订单自动转发到履约渠道（如供应商店铺、3PL 服务、Google Sheets、邮件）。核心机制包括 Shop/Channel/Link/Match 四个概念，支持产品级别匹配与变体级匹配。技术栈为 Next.js 15、KeystoneJS 6（GraphQL API）、PostgreSQL 与 Prisma。需 Node.js 20+ 和 PostgreSQL，首次访问仪表盘时通过 /init 创建管理员账户。适用于需要多渠道订单分发与自托管订单流程控制的卖家或 3PL 相关业务。",
+   "highlights": [
+    "提供 Shop（销售渠道）、Channel（履约渠道）、Link、Match 四层结构，支持店铺与渠道的产品级及变体级匹配",
+    "内置 Shopify 与 WooCommerce 的店铺接入，渠道端支持 Shopify 供应商店、3PL 服务以及邮件、Google Sheets、Webhook 等自定义渠道",
+    "提供 GraphQL API、基于会话与角色的权限认证，可通过 Vercel、Railway、Docker 或自托管 Node.js 环境部署"
+   ],
+   "use_cases": [
+    "多店铺卖家将各销售平台的订单统一路由到指定履约方",
+    "代发货（dropshipping）场景中把订单转发给供应商店铺或直接对接供应商",
+    "需要通过 Webhook、邮件或 Google Sheets 等自定义方式接收订单的履约流程"
+   ]
+  },
+  "sha": "71e2bf932e13",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "982fd8c0d23b": {
+  "identity": {
+   "one_liner": "面向 AI 智能体的 Rust 认知记忆数据库，支持遗忘、合并与矛盾检测。",
+   "review": "YantrikDB 是一个为 AI 智能体提供持久记忆层的数据库，用 Rust 编写（Apache-2.0），可作为嵌入库（Python/Rust）、MCP 服务器或 HTTP 集群部署。核心机制包括带半衰期的时间衰减遗忘、think() 合并重复记忆，以及在抽取器识别的关系上检测矛盾；矛盾检测存在主语键控和系表属性默认关闭等限制。README 中此前发布的部分基准与性能数据已被更正或移除，最新吞吐数据未复测且读负载问题仍未解决。",
+   "highlights": [
+    "提供 record/recall/think 等 API：时间衰减（可配置半衰期）、相似记忆合并为规范条目、在抽取器识别的关系上检测矛盾",
+    "以库、MCP 服务器（15 个工具）或 openraft HA 集群（2-voter+1-witness）三种方式运行，支持 Prometheus 指标、每租户配额与 AES-256-GCM 静态加密",
+    "多信号召回评分（新近度×重要性×相似度×图邻近），实体关系图、会话上下文、程序性记忆与派生性格；内置 /admin Studio 管理控制台"
+   ],
+   "use_cases": [
+    "为 Claude Code/Cursor/Windsurf 等 MCP 客户端添加持久记忆与矛盾标记",
+    "多机/多租户共享记忆的 HTTP 集群部署",
+    "嵌入式集成（Python SentenceTransformer 或 Rust）作为智能体记忆层"
+   ]
+  },
+  "sha": "982fd8c0d23b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "368a53082c0f": {
+  "identity": {
+   "one_liner": "自托管的单人格子站：笔记、动态、作品、收藏与航迹日志以夜空形式呈现",
+   "review": "sora-to-ki 是一个可自托管的个人网站源码，包含笔记、动态、作品、收藏、航迹日志、相册、友链等页面，各页面以夜空天体为视觉主题。前端为 React 19 + TanStack Start，后端为 Rust（axum + SQLite），通过 Docker Compose 部署，内置 Caddy 自动 HTTPS。首次启动提供设置向导，通过 GitHub 或 Google 登录认领站点；管理后台支持 MDX 写作、五语言 i18n、定时发布、每日备份及 MCP server 接口。",
+   "highlights": [
+    "提供基于 Docker Compose 的一键部署，镜像在发布时预构建于 GHCR，内置 Caddy 自动配置 HTTPS，也提供 nginx/Traefik 等反向代理的替代配置",
+    "支持 MDX 文章写作（含代码标签页、diff、Mermaid、注音等二十余种自定义块），服务端编译，提供五语言（繁中/简中/英/日/韩）逐篇翻译与定时发布、RSS、Newsletter",
+    "包含管理后台（Monaco 编辑器、评论审核、友链申请校验、Plausible 流量统计）、每日自动备份与恢复、以及 31 个工具的 MCP server 供 AI 助手通过管理 API 操作站点"
+   ],
+   "use_cases": [
+    "在自有服务器上搭建包含博客、动态、作品集、书影音收藏与相册的完整个人站点",
+    "需要多语言（中日韩英繁简）内容输出、定时发布与 RSS/Newsletter 订阅的独立作者",
+    "希望保留 AGPL-3.0 开源、SQLite 单文件数据库与每日备份的轻量自托管方案用户"
+   ]
+  },
+  "sha": "368a53082c0f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da251ca08fad": {
+  "identity": {
+   "one_liner": "基于状态机的 Golang 本地优先 AI 工作流框架",
+   "review": "secai 是一个 Golang 框架，用 asyncmachine-go 状态机实现本地优先的 AI 工作流，用于构建带结构化记忆的长期 AI Agent。每个状态可绑定 prompt，通过关系与协商实现状态共识，执行流程为有向多重图。内置 SQLite、调试器、REPL 等开发工具，随二进制单文件分发。自 v0.3.0 起采用 GPL 许可。",
+   "highlights": [
+    "基于 asyncmachine-go 状态机的图执行流，支持中断、并发与状态共识协商",
+    "内置 SQLite 存储、调试器、REPL、D2 图表、日志查看器及 OpenTelemetry/Prometheus/Loki 可观测性",
+    "通过 aRPC 支持跨服务器与浏览器的网络透明访问，并提供 arpc CLI 订阅远程状态"
+   ],
+   "use_cases": [
+    "需要可调试执行流的长期运行 AI Agent 开发",
+    "以本地模型或状态矩阵训练做推理实验（如示例 pacman）",
+    "通过 arpc 脚本订阅和集成远程 Agent 状态变化"
+   ]
+  },
+  "sha": "da251ca08fad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "274bc7d523dc": {
+  "identity": {
+   "one_liner": "基于 chubbyphp-framework 的 API 项目骨架，提供带 OIDC 认证的宠物资源 CRUD 示例。",
+   "review": "该仓库是一个 PHP API 项目骨架，基于 chubbyphp-framework，通过 docker compose 启动含 PHP 容器、Keycloak、PostgreSQL 与 OpenSearch 的环境，实现 Pet 资源的完整 CRUD 接口。/api 下的路由由 chubbyphp-oidc 保护，集成测试直接对接 Keycloak 而非模拟认证。要求 PHP ^8.3 及 doctrine/orm、monolog、guzzle 等依赖。",
+   "highlights": [
+    "提供 Pet 资源的 CRUD 路由（GET/POST/PUT/DELETE），以及 /ping 和 /swagger(/openapi) 公开端点",
+    "通过 chubbyphp-oidc 保护 /api 路由，Keycloak 作为身份提供者，包含预设 realm、两个用户和两个客户端（authorization code flow + PKCE、password grant）",
+    "代码结构按 Collection、Dto、Model、Orm、Parsing、Repository、RequestHandler、ServiceFactory 划分，容器内预装多个编码代理（Claude Code、Codex、Gemini CLI 等）"
+   ],
+   "use_cases": [
+    "以 chubbyphp-framework 为基础创建带认证的 REST API 项目时作为起始骨架",
+    "需要本地搭建 Keycloak + PostgreSQL + OpenSearch 开发环境进行 OIDC 集成测试的场景",
+    "参考其按 DTO/Model/Repository/RequestHandler 组织的 API 项目结构"
+   ]
+  },
+  "sha": "274bc7d523dc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c0b00a9bf72": {
+  "identity": {
+   "one_liner": "基于 WP-CLI 别名在 WordPress 多环境间同步数据库与内容目录的 CLI 插件。",
+   "review": "wp-cli-move 是一个 WP-CLI 包，通过 pull/push 命令在本地与远程环境（经 SSH）之间同步数据库、uploads、主题、插件、mu-plugins 和语言目录，目录同步依赖 rsync，数据库传输使用 mysqldump 与 gzip。运行端需 PHP 8.2+，两端需 SSH、WP-CLI 2.12/3.x、rsync 等工具。同步前自动备份被覆盖的数据库，支持 --dry-run、表排除配置及备份保留策略。",
+   "highlights": [
+    "通过 pull/push 命令同步数据库及 uploads、themes、plugins、mu-plugins、languages 目录，支持 --all 或按目录组合选择",
+    "同步或恢复数据库前自动对被覆盖的数据库做 gzip 备份，可通过 move.backups.path 与 move.backups.keep 配置存储路径与保留数量",
+    "支持 --dry-run 预演、--skip-hooks、通过 move.database.exclude 排除表，目录路径遵循各环境 WordPress 自身报告的位置以兼容 Bedrock 等自定义布局"
+   ],
+   "use_cases": [
+    "在开发、预发布与生产环境之间拉取或推送 WordPress 数据库与媒体文件",
+    "Composer 管理主题插件的项目中仅同步数据库和 uploads",
+    "同步时排除日志、会话、缓存等仅属于单一环境的数据库表"
+   ]
+  },
+  "sha": "9c0b00a9bf72",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cfc8545c8180": {
+  "identity": {
+   "one_liner": "Gradle/Maven 插件，通过临时 PostgreSQL 容器从 Liquibase 迁移生成并校验 schema.sql 快照",
+   "review": "Actual Schema 是一个 Gradle 与 Maven 插件，用于从 Liquibase changelog 生成最终 PostgreSQL DDL 快照。其机制是通过 Testcontainers 启动一次性 PostgreSQL 容器、执行迁移、用 pg_dump 导出并做输出规范化，任务结束后移除容器。需 Java 17+、Gradle 8.5+/Maven 3.9.0+ 及可用的 Docker 兼容守护进程，不要求本机安装 PostgreSQL 或 Liquibase CLI。适合将 schema.sql 提交至 Git 并在 CI 中校验其是否与迁移同步的团队。",
+   "highlights": [
+    "提供 generate 与 check 两个命令：生成快照，并逐字节比较候选文件与已提交快照，缺失或过期时使构建失败",
+    "无需已存在的数据库、PostgreSQL 安装、pg_dump 或 Liquibase CLI，依赖 Testcontainers 启动临时容器（默认镜像 postgres:16）",
+    "支持配置 Liquibase contexts、labels、参数、扩展 JAR 与自定义 change，输出默认规范化以移除版本头与随机键等易变内容"
+   ],
+   "use_cases": [
+    "将可审查的 schema.sql 快照保存在 Git 中，迁移变更时以 SQL diff 形式提交",
+    "在 CI（如 GitHub Actions）中运行 check，检测迁移改动后未更新快照的情况",
+    "为代码生成器、文档工具或审查者提供迁移执行后的最终数据库 DDL"
+   ]
+  },
+  "sha": "cfc8545c8180",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "162ceaf1e72d": {
+  "identity": {
+   "one_liner": "法语漫画库管理器：从 Bédéthèque 匹配元数据并写入 ComicInfo.xml",
+   "review": "BDneX 是一个面向法语漫画收藏的管理工具：扫描 .cbz/.cbr/.pdf 文件，按文件名（含 AI 辅助与封面比对）匹配到 Bédéthèque 目录，生成可浏览检索的库，支持编辑元数据、转 CBZ、写入 ComicInfo.xml、按模板重命名移动、通过 API 推送到 Komga，以及自动导入收件目录。仅在被要求时修改文件。主要经 Docker 部署，通过浏览器操作；处于 1.0 前的活跃开发期，可能有破坏性变更。AGPLv3 许可。",
+   "highlights": [
+    "按文件名加语言模型与封面比对自动匹配 Bédéthèque 专辑，可疑匹配进入人工确认队列",
+    "支持 CBR/PDF 转 CBZ、写入 ComicInfo.xml、按模板重命名移动文件、经 API 推送元数据到 Komga",
+    "提供网页界面（含移动端）与 CLI，收件文件夹监听可自动导入新文件"
+   ],
+   "use_cases": [
+    "整理法语漫画（BD）收藏并补全元数据标签",
+    "为 Komga、Kavita、ComicRack 等阅读器准备带 ComicInfo.xml 的 CBZ 库",
+    "自动导入新下载的漫画并人工复核匹配结果"
+   ]
+  },
+  "sha": "162ceaf1e72d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "414ee3e16a74": {
+  "identity": {
+   "one_liner": "Antigravity 家庭配额插件与自托管看板，基于端到端加密同步用量与提额",
+   "review": "面向 Google One AI 家庭组成员的 Antigravity 插件与服务端项目，用于共享 5 小时/周限额池的可视化管理。插件运行于用户态，通过系统凭据库实现多账号切换，家庭号上报用量、个人号本地隔离不上传；服务端可选 Cloudflare Workers+D1 或 Docker（Node 22）自托管，要求 Node.js ≥22.5.0、Antigravity 2.38+。",
+   "highlights": [
+    "提供零知识端到端加密同步，成员凭据仅存于系统凭据库，不落盘明文、不传云端",
+    "支持动态三段式弹性份额（保底/常规弹性/尾盘放宽）、5 小时单次提额与周额度投票提额",
+    "支持 Windows/macOS/Linux 一键切号、付费 AI Credits 防误扣硬锁与 0-Token /fc 本地指令"
+   ],
+   "use_cases": [
+    "Google One AI 家庭组多人共用 Antigravity 时分配和监控各成员 5 小时与周限额用量",
+    "需要区分家庭号与个人号、个人用量不外发的账号隔离场景",
+    "自托管同步看板，按成员配置保底份额并管理临时提额投票"
+   ]
+  },
+  "sha": "414ee3e16a74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7cdd6b6275b": {
+  "identity": {
+   "one_liner": "面向机构的漏洞管理平台，聚合多扫描器结果并按 CVSS/KEV/EPSS 排定优先级。",
+   "review": "Yama 是一个漏洞管理系统（原名 Gedik，2026 年 12 月前使用旧名），面向机构用户。它读取 Nessus、OpenVAS/Greenbone、Nmap 及 Excel/CSV 扫描文件并汇总为统一列表，依据 CVSS、CISA KEV、EPSS、资产暴露程度等计算 0-100 分与 P1-P4 优先级，跟踪修复时限并支持需他人审批的有期限风险接受。基于 PHP 8.3 + MariaDB 编写，无框架与 Composer 依赖，通过单一脚本安装在 Ubuntu Server 24.04 上；项目本身不执行扫描，需上传扫描工具生成的文件。",
+   "highlights": [
+    "支持导入 Nessus (.nessus)、OpenVAS/Greenbone (XML)、Nmap (-oX) 与 Excel/CSV 文件，导入前先预览变更并需确认才入库",
+    "结合 CVSS、CISA KEV、EPSS、设备互联网暴露度与业务重要性计算 0-100 分和 P1-P4 优先级，修复时限按严重度配置，面向互联网设备减半、被利用漏洞最长 7 天",
+    "规则通过数据库触发器强制执行，禁止手动标记已修复或修改审计记录；发现是否修复由后续扫描确认，风险接受需第二人审批且设有期限"
+   ],
+   "use_cases": [
+    "机构在内网部署服务器，集中汇总多个扫描工具的漏洞结果并分配责任人与截止日期",
+    "需要离线运行的环境：手动上传 CISA KEV 与 EPSS 数据文件，服务器无需访问互联网",
+    "需要审计留痕与审批流程的漏洞处置管理：不可篡改时间线、TOTP 两步验证、风险接受双人审批"
+   ]
+  },
+  "sha": "d7cdd6b6275b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff5fadb268c1": {
+  "identity": {
+   "one_liner": "Flutter 本地优先移动应用，记录健身活动并计算对应碳排放与节省。",
+   "review": "CarbonTracker 是 AOSSIE 组织基于 Flutter/Dart 开发的移动应用，用于记录健身与出行数据，并据此计算碳排放与碳节省。数据通过 sqflite 存于设备本地，状态管理用 Riverpod，可从 Health Connect/HealthKit 读取健身指标，支持 Wear OS。用户可导出行程为 JSON 并清理历史数据。构建需 Flutter 环境，采用 GPL-3.0 许可。",
+   "highlights": [
+    "支持健身数据追踪、行程定位记录与交通方式识别，并计算碳排放及节省量",
+    "本地优先存储（SQLite/sqflite），支持行程数据 JSON 导出与旧数据自动清理",
+    "集成 Health Connect/HealthKit 读取健身指标，支持 Wear OS 与 Android/iOS 构建"
+   ],
+   "use_cases": [
+    "希望将健身/骑行/步行等出行活动与碳节省指标关联查看的用户",
+    "需要行程数据留在本地设备并可导出 JSON 的隐私敏感场景",
+    "基于 Flutter 参与开源贡献或二次开发的开发者"
+   ]
+  },
+  "sha": "ff5fadb268c1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f5f8d3c422d": {
+  "identity": {
+   "one_liner": "零依赖、无独立端口的 Node.js 自托管日志与遥测看板，嵌入现有 HTTP 端口。",
+   "review": "TracerNest 是一个面向 Node.js（另含 Laravel/Go/Python 集成）的自托管日志与遥测包，提供 HTTP 请求/响应捕获、SSE 实时流、健康与运行时指标、RBAC 看板，日志可存入加密 SQLite WAL、MySQL 或 PostgreSQL。默认保留 5000 条日志上限，支持 TTL 过期与 NDJSON 归档，运行时不引入任何依赖，仪表盘挂在应用现有端口路径下。",
+   "highlights": [
+    "运行时依赖为 0，看板通过中间件挂载在应用现有端口，无需额外后台进程",
+    "捕获 HTTP 方法、路由、状态码、延迟、请求/响应负载，支持密钥正则掩码脱敏",
+    "提供 SSE 实时日志流、JSON/NDJSON/CSV 导出、TTL 保留策略与每日 NDJSON 压缩归档"
+   ],
+   "use_cases": [
+    "在单机或微服务后端集中查看请求负载、错误日志与 p50/p95/p99 延迟百分位",
+    "需要审计合规记录的团队：不可变操作审计日志配合 auditor 角色导出",
+    "希望数据保留在自托管环境、通过 SQLite/MySQL/PostgreSQL 存储日志的部署"
+   ]
+  },
+  "sha": "8f5f8d3c422d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c853c4884d9": {
+  "identity": {
+   "one_liner": "面向长庚大学的 Chrome/Edge 选课辅助扩展，注入面板提供课表、冲突检测与学分试算。",
+   "review": "这是一个 Manifest V3 浏览器扩展，面向长庚大学学生，在课程预选、查询与成绩页面右侧注入辅助面板。功能包含即时周课表与冲突标注、4.0/4.3 制 GPA 计算与模拟、23 系 112–115 级毕业学分试算、2× PNG 课表导出。数据仅存于本机 chrome.storage.local，不保存学号姓名；学分采认仍以校方审核为准。通过 Releases 下载 zip 后以开发者模式加载。",
+   "highlights": [
+    "在课程预选、课程查询与成绩查询页面注入面板，提供周课表、冲突标注、点击空堂筛选课程与高解析度 PNG 课表导出",
+    "支持长庚 4.0/4.3 制 GPA 计算与模拟试算，以及全校 23 系 112–115 级毕业学分与专业领域试算",
+    "内建规则快照（data/rules.json），通过 Service Worker 检查更新并以 ETag 实现条件请求，离线时降级使用本机快取"
+   ],
+   "use_cases": [
+    "排课时查看周课表并检测暂排课程的时间冲突",
+    "按入学年度与系所试算毕业学分、通识与专业领域采认明细",
+    "同步历年成绩并计算/模拟 GPA（4.0 或 4.3 制）"
+   ]
+  },
+  "sha": "3c853c4884d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3cb0ac2075aa": {
+  "identity": {
+   "one_liner": "把 QQ 群或 Slack 消息路由到本地编码代理的持久化队列控制面",
+   "review": "Azimuthd 是一个多 IM 控制面，接收来自 QQ 群、Slack 或 CLI 的任务，存入 SQLite 队列，路由到 Codex、Claude Code、DeepSeek Harness 等已有编码代理执行，并将回复按条送达原会话并记录送达回执。适合已有本地编码代理、希望通过 IM 提交任务的用户。其限制是不自行实现执行层，且不恢复 OneBot 断连期间的 QQ 消息。安装为 Python 3.11+ 的 pip 包，提供 Mock 模式无需账号或 API key。",
+   "highlights": [
+    "使用 SQLite 持久化任务队列，进程重启后已入队任务与逐条送达回执仍可读取",
+    "支持 QQ（经 OneBot v11 桥）、Slack（Socket Mode）与 CLI 三类入口，以及可选的 DSH 插件",
+    "提供 Mock 离线运行、Policy Packs、场景预设配置，azimuthctl init/doctor/up 完成初始化、诊断与启动"
+   ],
+   "use_cases": [
+    "从 QQ 私有群或 Slack 向本地运行的编码代理提交后台任务并接收回复",
+    "离线 Mock 场景下无需 IM 账号或 API key 即可验证队列与回执流程",
+    "通过 DSH 终端插件预览与生成 Azimuthd 的可移植配置"
+   ]
+  },
+  "sha": "3cb0ac2075aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51b669c3fc1f": {
+  "identity": {
+   "one_liner": "自托管业务AI智能体平台，由Agent Loop驱动技能包与扩展包运行",
+   "review": "BizAgent 是一个基于 Java/Spring Boot 与 React 的自托管智能体平台，面向需要在业务系统内搭建数据分析、报表等助手的团队。平台本身不含业务能力，运行时通过技能包（Markdown 提示词+资源引用+工具白名单）与扩展包（.bpk 声明式工具或 jar 代码插件）注入能力，支持 PostgreSQL/MySQL/Oracle 数据源接入、工具调用审计、三角色权限与上架审核流程，通过 Docker Compose 或单个 jar 部署。",
+   "highlights": [
+    "单一推理循环（计划→工具调用→结果回填），SSE over STOMP WebSocket 流式输出，轮次由 app.agent.max-turns 限制",
+    "扩展包支持四种无代码声明式工具（sql/http/render/export）及 jar 代码插件（隔离 ClassLoader 加载、卸载即释放），凭据由平台注入且不暴露给模型",
+    "内置安全基线：JWT 认证、AES 凭据加密、SSRF 防护、工具白名单，每个 SQL/HTTP 调用记录审计表 ba_tool_invocations"
+   ],
+   "use_cases": [
+    "将智能体以单个 <script> 标签嵌入自有网站或内部系统，提供聊天窗口并支持来源白名单与 AES 加密用户识别",
+    "连接企业 PostgreSQL/MySQL/Oracle 数据库，构建数据查询、图表渲染与 xlsx/csv 导出类业务助手",
+    "团队内通过个人/团队/公开可见性与上架审核流程管理技能包与扩展包的分发"
+   ]
+  },
+  "sha": "51b669c3fc1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e8f385703b9a": {
+  "identity": {
+   "one_liner": "Python 极简多智能体系统：七代理共写一个 SQLite，含守卫规则与人工审核队列",
+   "review": "该仓库提供一个内容分发流水线的骨架：七个代理（摄取、映射、链接、起草器、守卫、队列、分析）围绕单个 SQLite 数据库工作，代理间不互相通信，只通过状态表和 rastro 轨迹表交接以支持断点续跑。仅起草代理调用 LLM（Claude Code 或 Ollama），嵌入使用本地模型，其余为普通 Python。运行需要 Python 3.12 与 uv。其约束包括：链接由代码注入而非模型生成、守卫拦截的草稿不能被批准、发布始终由人工完成。",
+   "highlights": [
+    "代理只需实现 nombre 属性与 ejecutar 方法即可接入，步骤输出写入 rastro 表以避免重复执行",
+    "守卫由不调用模型的纯 Python 规则函数组成，草稿最多重试三次，未通过的草稿进入队列并标记“需要人工”",
+    "测试套件使用伪造提供者，可在无网络、不消耗 token 的条件下运行"
+   ],
+   "use_cases": [
+    "搭建需要人工审核环节的个人内容分发流水线",
+    "基于 Markdown 文件夹、RSS、YouTube 或 GitHub API 等来源生成多渠道草稿",
+    "作为扩展自定义代理、守卫规则或数据源的起点模板"
+   ]
+  },
+  "sha": "e8f385703b9a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

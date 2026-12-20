@@ -3324,5 +3324,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "86520154abb1": {
+  "identity": {
+   "one_liner": "基于 Java 的在线网盘程序，可挂载多种存储源并提供网页文件管理。",
+   "review": "ZFile 是一个基于 Java 的在线网盘程序，通过挂载本地存储、S3 兼容对象存储、FTP/SFTP、WebDAV、OneDrive、Google Drive 等多种存储源，在浏览器中管理文件和预览媒体。适合需要集中访问多个存储服务的个人或团队。GitHub 开源版从完整版中提取免费功能，源码按 MIT 许可证分发，仅供学习参考，正式功能以官网发行版为准。",
+   "highlights": [
+    "支持同时挂载多个存储源，包括本地存储、S3 兼容对象存储、FTP、SFTP、SMB、WebDAV、OneDrive、SharePoint、Google Drive 等",
+    "支持拖拽/粘贴上传、批量文件操作，以及图片、音视频、文本在线预览",
+    "支持生成短链、永久直链和二维码，可设置目录密码、隐藏文件，后台登录支持验证码和双重认证"
+   ],
+   "use_cases": [
+    "集中管理分散在本地磁盘、对象存储和多家网盘中的文件",
+    "搭建带目录密码和直链分享的文件下载/预览页面",
+    "个人或内网环境中通过 CloudDrive2 挂载网盘进行文件读写"
+   ]
+  },
+  "sha": "86520154abb1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9787810c7802": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 WordPress，编译为单一二进制文件运行",
+   "review": "WPRS 将 WordPress 核心（WP-Admin、块编辑器、多站点、REST API 等）用 Rust 实现为单个独立二进制文件，不含 PHP 运行时。支持 SQLite、MySQL、PostgreSQL 三种存储，内置签名自更新机制。依赖 WordPress PHP 内部实现的旧插件不能原生运行，可通过 WASM 以 12 种语言编写插件。需自编译或用安装脚本部署，不支持纯 PHP 共享主机。",
+   "highlights": [
+    "包含 WP-Admin、块编辑器、260+ REST 路由、77 个 XML-RPC 方法及内置 WP-CLI（wprs wp）",
+    "支持 SQLite/MySQL/PostgreSQL 存储，媒体可存本地磁盘、S3/R2 或 Vercel Blob",
+    "内置插件以 WASM 形式支持 TypeScript、Python、Go、Rust、PHP 等 12 种语言编写插件与主题"
+   ],
+   "use_cases": [
+    "希望以单二进制方式在 VPS、Docker、Vercel、Cloudflare Containers 等环境部署 WordPress 兼容站点",
+    "需要在不安装 PHP/PHP-FPM 的环境中运行 WordPress 风格 CMS",
+    "用非 PHP 语言（如 TypeScript、Rust、Python）编写 WordPress 插件和主题"
+   ]
+  },
+  "sha": "9787810c7802",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "847dd000d846": {
+  "identity": {
+   "one_liner": "用比特币闪电网络付费机制治理论坛讨论的开源社区平台",
+   "review": "Stacker News 是一个以比特币支付作为论坛治理手段的开源社区平台，采用 Next.js、PostgreSQL、GraphQL 和 lnd 构建，完全开源（FOSS）。项目向产生合并 PR 或负责任披露漏洞的贡献者支付比特币酬金，酬金按案例评估，且明确声明不构成法律义务。开发环境通过 ./sndev 一条命令启动，依赖 Docker 并需至少 10GB 空间，也支持 GitHub Codespaces。",
+   "highlights": [
+    "技术栈为 Next.js、PostgreSQL、GraphQL 和 lnd，数据库迁移使用 Prisma，代码风格采用 JavaScript Standard Style",
+    "提供 ./sndev 命令启动完整开发环境，可通过 COMPOSE_PROFILES 配置 minimal、payments、search、wallets 等服务组合",
+    "包含 issue 规范奖励（最高为 PR 奖励的 10%）与安全/隐私漏洞披露奖励（最低 100k sats）制度"
+   ],
+   "use_cases": [
+    "搭建基于闪电网络支付机制的论坛社区",
+    "本地开发或通过 GitHub Codespaces 参与 SN 代码贡献",
+    "以负责任披露方式报告安全或隐私漏洞以获取比特币奖励"
+   ]
+  },
+  "sha": "847dd000d846",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c60d7b68a346": {
+  "identity": {
+   "one_liner": "基于 Git 的编码代理意图冲突协调协议，本地单二进制工具",
+   "review": "Foremerge 是一个面向编码代理的本地协调工具：各代理在写代码前声明操作意图（如替换或扩展某符号），工具比较声明并在计划阶段标记冲突。状态存于 Git 目录内共享数据库，不改动被跟踪文件。它只警告不锁定，不使用模型判断，可能漏报或误报；跨机器协调需付费的 Foremerge Cloud。适用于同一机器上运行多个代理的仓库。",
+   "highlights": [
+    "代理写代码前声明意图（目标与操作），工具即时比较并给出含原因和拆分建议的发现",
+    "状态存储在 Git 共享目录的数据库中，同一机器上所有 worktree 与代理共享同一视图",
+    "通过 MCP/skill 接入 Claude Code、Codex、Cursor 等客户端；提供 Rust 构建与安装脚本、npm 包"
+   ],
+   "use_cases": [
+    "同一仓库并行运行多个编码代理（多 worktree）时提前发现意图冲突",
+    "在代理交接工作时以可配置检查命令验证工作（verification-gated 验收）",
+    "通过 UNVERIFIED 记录与 audit trail 追踪代理工作的验证状态"
+   ]
+  },
+  "sha": "c60d7b68a346",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "888adc3b5a25": {
+  "identity": {
+   "one_liner": "基于 JWT 认证的 Spring Boot + React 订单管理示例应用",
+   "review": "该项目实现订单管理应用 order-app，包含后端 order-api（Spring Boot）与前端 order-ui（React）。后端通过 JWT 保护接口并区分 ADMIN/USER 角色，数据存于 Postgres；前端使用 Mantine 组件库。README 提供本地 Maven/npm 运行方式及 Compose 启动 Postgres，访问受保护接口需携带登录获取的访问令牌，令牌 10 分钟过期。适合学习 JWT 前后端认证流程的开发者。",
+   "highlights": [
+    "提供用户注册、登录认证接口，受保护端点要求携带有效 JWT 访问令牌，并按 ADMIN/USER 角色控制访问",
+    "后端暴露 Swagger UI（http://localhost:8080/swagger-ui.html），订单数据存储于 Postgres，可通过 Compose 容器启动",
+    "包含 curl 手动测试步骤、test-endpoints.sh 自动测试脚本，以及 Spotless/Prettier/ESLint 代码格式化配置"
+   ],
+   "use_cases": [
+    "学习 Spring Boot 安全框架与 JWT 认证的实现方式",
+    "作为前后端分离订单管理类应用的参考实现",
+    "本地演示基于角色的接口权限控制（含预置 admin/admin 与 user/user 账号）"
+   ]
+  },
+  "sha": "888adc3b5a25",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8f0addbb31ca": {
+  "identity": {
+   "one_liner": "本地运行的个人 AI Agent，以 Router-Worker 路由任务并持久化记忆",
+   "review": "LofiBot 是一个本地运行的个人 AI Agent，提供会话执行、跨会话记忆、定时任务和原生桌面客户端。其 TypeScript 运行时由 Router 接收消息、分配给后台 Workers 执行，状态存于 SQLite，回复经 Outbox 发出。需 Node.js 22.15+、pnpm 和 OpenAI 兼容模型，配置变量使用 LOFIBOT_* 前缀，采用 MIT 许可证。",
+   "highlights": [
+    "Router/Worker 架构：消息由 Router 分配，Workers 在独立异步 ReAct 会话中执行任务并经 Outbox 回复",
+    "跨会话记忆：存储分作用域的转录、可编辑笔记和主题页，发布新记忆版本前校验源证据",
+    "常驻 daemon 处理定时例程与频道事件，Watchdog 检测停滞任务；支持沙箱工具、MCP 服务器与所有者审批流程"
+   ],
+   "use_cases": [
+    "通过 CLI、飞书、iMessage、GitHub 或 A2A 等渠道接入个人助手",
+    "需要跨会话保留上下文与自动整合笔记的长期任务管理",
+    "使用 Rust/NSH 桌面客户端查看对话、流式回复、任务与项目文件的本地桌面使用"
+   ]
+  },
+  "sha": "8f0addbb31ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50f2e092bb6a": {
+  "identity": {
+   "one_liner": "面向 .NET 的 ADO.NET 封装库，简化连接、参数、读取循环与对象映射。",
+   "review": "Open.Database.Extensions（ODX）是一个 .NET 库，用于封装 SQL 查询周边的 ADO.NET 代码：连接管理、参数、读取循环、结果映射到对象及资源释放。面向需要在 .NET 中直接编写 SQL 的开发者，通过 IDbConnectionFactory 与不可变 DbQuery 组织查询，Core 包可配合任意 ADO.NET 提供程序，MIT 协议发布。",
+   "highlights": [
+    "提供连接工厂、参数化命令与 DataReader 到对象的 Map<T>() 映射，仅按需打开连接",
+    "提供 Channel 与 TPL Dataflow 扩展包，可将行结果流入 Channel<T> 或数据流块",
+    "目标框架覆盖 netstandard2.0/2.1 及 net10.0/net11.0，支持事务回滚、存储过程与 AOT"
+   ],
+   "use_cases": [
+    "在 .NET 应用中手写 SQL 并需要简化连接、参数与结果映射的场景",
+    "需要配合任意 ADO.NET 提供程序（如 Sqlite、SQL Server）进行数据访问的场景",
+    "需要将查询行结果异步流入 Channel 或 Dataflow 管道的场景"
+   ]
+  },
+  "sha": "50f2e092bb6a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70812b4d768b": {
+  "identity": {
+   "one_liner": ".NET 10 与 Go 微服务数字钱包参考架构，服务间仅通过 Kafka 通信",
+   "review": "该项目是一个可端到端运行的数字钱包概念验证，用 .NET 10/C# 与 Go 实现。KYC、Wallet、Screening、Payout、Accounting 等服务只通过 Kafka 通信，实现 saga 编排与补偿、事务性 outbox/inbox、三层幂等、复式记账，并提供 Next.js 与 Flutter 客户端。README 明确说明这是架构骨架而非成品，金额、银行、卡网关与制裁名单均为虚构。适合作为事件驱动架构模式的研究与运行材料。",
+   "highlights": [
+    "实现 saga 编排与补偿（hold → screen → capture）、事务性 outbox/inbox 与三层幂等机制",
+    "各服务独立数据库，使用 EventStoreDB 事件溯源、MongoDB/Elasticsearch/ClickHouse 读模型，以及 Debezium CDC",
+    "提供 OpenTelemetry + Jaeger/Prometheus/Loki/Grafana 可观测性，测试覆盖单元、Testcontainers 与六案例端到端 storyline"
+   ],
+   "use_cases": [
+    "学习 DDD、Clean Architecture、CQRS、saga、outbox 等模式在微服务中的落地方式",
+    "本地复现事件驱动架构中的故障场景（重复消息、服务中断、worker 扩缩容）并观察行为",
+    "作为事件溯源与复式记账钱包系统的参考骨架进行研究与改造"
+   ]
+  },
+  "sha": "70812b4d768b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d426f7df415c": {
+  "identity": {
+   "one_liner": "本地优先的 Linux 桌面工作台，用 Claude Code 按描述生成并安装应用",
+   "review": "AI App Studio 是一个运行于 Linux 的 Tauri 2 桌面应用（Rust 后端 + Vue 3 前端），用于创建、版本管理、构建和安装由 AI 编码代理（Claude Code）生成的应用。用户以文本描述应用，逐步审批代理的每次编辑和命令，经实时预览后用 Git 提交并打包为 AppImage/deb/rpm 装入 GNOME 启动器。项目为普通 Git 仓库，Studio 不存储凭据。要求 glibc 2.44+，需自备 Claude Code CLI 与构建工具链。",
+   "highlights": [
+    "审批机制：编辑与命令以审批卡片展示，支持逐次允许或自动批准，sudo、git push 等风险操作仍需确认",
+    "每次运行前记录 Git 检查点，Changes 页按运行显示 diff 并可还原勾选文件",
+    "通过本地 Docker 容器导出 .AppImage、.deb、.rpm 及 Windows setup.exe；支持 SQLite 版本化迁移与备份"
+   ],
+   "use_cases": [
+    "在 Linux 桌面上用自然语言描述并迭代生成小型工具应用或 three.js/Godot 游戏",
+    "需要逐条审批 AI 代理文件编辑与命令执行的开发流程",
+    "将生成的应用打包为多格式安装包并集成到 GNOME 应用网格"
+   ]
+  },
+  "sha": "d426f7df415c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63d7f7ce8ace": {
+  "identity": {
+   "one_liner": "面向数据分析师的23天免费MySQL SQL教程系列",
+   "review": "该仓库是一个分为四部分、共23天的SQL课程文档，面向想从事数据分析或数据科学的人。全程围绕同一个`online_store`示例数据库展开，从建表、填充数据到用真实业务问题练习，每课附可运行MySQL代码、练习题和面试问答；Day 10起引入含脏数据的更大示例库，需自行安装MySQL 8运行。",
+   "highlights": [
+    "覆盖DDL、DML、DQL、连接、窗口函数、数据清洗、索引与查询性能等主题，分四部分共23天",
+    "每课包含可复制的MySQL代码、练习题、面试题示例答案和要点回顾",
+    "提供`complete_setup.sql`一键建库脚本，并含小型示例库与较大的脏数据示例库两套数据"
+   ],
+   "use_cases": [
+    "系统学习SQL基础到窗口函数、数据库设计等进阶主题",
+    "准备SQL面试，配套约60道概念题及编码题",
+    "在本地MySQL或在线playground中跟随练习示例数据集"
+   ]
+  },
+  "sha": "63d7f7ce8ace",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d4863743133c": {
+  "identity": {
+   "one_liner": "基于 Go 与 SQLite 的单文件网络质量监控工具，记录节点间延迟与丢包。",
+   "review": "SmartPingNext 是一个用 Go 编写的网络质量监控服务，持续记录 IPv4/IPv6 节点间延迟与丢包率，支持正向与反向 Ping 绘图、拓扑阈值报警（可触发 MTR）和按省份/运营商展示的延迟地图。数据存于本地 SQLite，前端与默认配置打包在单个可执行文件中，适合需要自建多节点互测的网络运维人员。默认密码为 smartping，需自行限制管理页面访问范围。",
+   "highlights": [
+    "持续记录 IPv4 与 IPv6 节点间延迟与丢包率，支持正向和反向监控",
+    "设置延迟/丢包阈值触发报警并可执行 MTR，延迟地图按省份和运营商展示",
+    "每个节点使用本地 SQLite 存储，前端和默认配置打包进单个可执行文件，提供 Docker 与多平台发布包"
+   ],
+   "use_cases": [
+    "跨地域服务器之间的链路延迟与丢包监控",
+    "按省份和运营商线路查看延迟地图的场景",
+    "内网路由器等单向探测设备通过订阅模式接入统一探测模板"
+   ]
+  },
+  "sha": "d4863743133c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69f1aab9f04a": {
+  "identity": {
+   "one_liner": "基于 NVIDIA cuVS 的 PostgreSQL GPU 向量检索扩展，GPU 仅生成候选。",
+   "review": "pg_cuvs 是构建在 pgvector 与 RAPIDS cuVS 之上的 PostgreSQL 扩展，通过独立 sidecar 守护进程把 GPU 作为候选生成器，返回 TID 与距离，由 PostgreSQL 继续处理堆访问、可见性检查、连接和过滤，SQL 语句无需修改。支持 GPU 检索（CAGRA/暴力/IVF-PQ）与 GPU 加速建索引后转 pgvector HNSW 两种模式。当前版本 0.9.6，仅面向 Linux 与 PostgreSQL 16，需 pgvector 0.7.0+。",
+   "highlights": [
+    "提供 GPU 检索层与 GPU 建索引加速层两种模式，后者可导出为 pgvector 可用的 HNSW 索引",
+    "GPU 作为候选生成器，事务语义、MVCC 与计划决策保留在 PostgreSQL 内",
+    "无需修改查询语句，沿用 pgvector 的 <-> / <=> / <#> 操作符接口，路径可用 EXPLAIN 查看"
+   ],
+   "use_cases": [
+    "10 万至千万级向量、索引可放入显存的低延迟检索场景",
+    "本地或私有化 RAG 系统中复用既有 GPU 资源批量构建/重建索引",
+    "需要在线服务保持 CPU（pgvector HNSW）但缩短建索引时间的部署"
+   ]
+  },
+  "sha": "69f1aab9f04a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d95ff40947c0": {
+  "identity": {
+   "one_liner": "Python/Tkinter/SQLite 桌面图书馆管理系统，三层架构，零外部依赖。",
+   "review": "该项目是一个面向中小型图书馆的桌面借阅管理系统，用于替代纸质记录和电子表格。包含图书、会员、借阅、罚款、会员钱包、请求与 FIFO 预约队列等模块，使用 SQLite 的 11 张表存储数据。GUI 层不直接写 SQL，通过 services 层访问数据库；需 Python 3.11+，仅用标准库运行。",
+   "highlights": [
+    "提供三种角色（管理员/图书管理员/会员）的差异化权限控制，含仪表盘、借阅审批、报表等操作矩阵",
+    "实现 11 张规范化关系表、自动触发器创建钱包、PBKDF2-SHA256 密码哈希（10 万次迭代加盐）",
+    "包含 66 个针对隔离临时数据库运行的 unittest 单元测试，并支持 PyInstaller 打包为独立 Windows 可执行文件"
+   ],
+   "use_cases": [
+    "中小型图书馆或资料室管理图书、会员、借阅与逾期罚款流程",
+    "作为信息系统课程教学示例，展示三层架构、关系数据库设计与单元测试组织",
+    "需要离线单机运行、无需安装外部依赖的场景；可通过 PyInstaller 分发独立程序"
+   ]
+  },
+  "sha": "d95ff40947c0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4a0c78bfc02": {
+  "identity": {
+   "one_liner": "面向 coding agent 的本地优先长期记忆层，基于七层 SQLite 主库与十个 memory_* 工具。",
+   "review": "该项目为 DSH、MCP 宿主与 CLI 提供一套共用的本地长期记忆内核：数据写入工作区内的 SQLite 七层主库，通过 remember/search/update 等十个 memory_* 工具完成写入、召回与治理，并以固定 1,280 字符常驻手册加字符预算的方式注入上下文。写入、注入落选、成本均可通过 admin/audit 工具回查。为本地单写者设计，不做多机同步；需 Node.js ≥ 24。",
+   "highlights": [
+    "提供 10 个统一的 memory_* 工具，覆盖写入、查读、组织与运维，DSH/MCP/CLI 复用同一套 createMacroEngine 实现",
+    "检索基于关键词、重要度、时间与星图邻居打分，经 literal/floor/margin 过闸后按固定字符预算注入，README 报告 1,200 条库下检索 p50 为 2.9 ms",
+    "支持 private/workspace/global 范围隔离、版本留底与回退、注入与落选流水账目查询，以及 off/mark/mask 三档出口脱敏"
+   ],
+   "use_cases": [
+    "长期项目中跨会话保留约定、踩坑教训与项目决策脉络",
+    "多人格或多个 agent 协作时按所有者隔离可见范围，共享工作区但不共享个人私密条目",
+    "通过 MCP 或 CLI 在脚本、CI 及无 Node 机器上本地查询与维护记忆库"
+   ]
+  },
+  "sha": "a4a0c78bfc02",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

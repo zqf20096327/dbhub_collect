@@ -3062,5 +3062,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "676ebae5182c": {
+  "identity": {
+   "one_liner": "基于 Tauri/DuckDB 的本地无人机飞行日志整理与分析仪表盘",
+   "review": "Open DroneLog 是一款用于在本地整理和分析无人机飞行日志（DJI、Litchi CSV 等格式）的应用，面向需要集中管理飞行记录的飞手。它提供桌面版（Tauri v2）和 Docker 部署的 Web 版，使用 DuckDB 存储数据并做查询分析，支持自动降采样大日志、按无人机/电池序列号去重导入、多配置档案分离数据。数据保存在本地 DuckDB 中，除首次导入需获取 DJI 密钥外无需上传云端。",
+   "highlights": [
+    "支持导入 DJI .txt、Litchi CSV、DroneDeploy .log/.tsv、Airdata CSV 等格式，并可经 parsers.json 配置外部解析插件",
+    "基于 DuckDB 的本地存储与查询，支持自动降采样、智能去重和本地反向地理编码",
+    "提供飞行地图回放（0.5x-16x 速度控制）、遥测图表、电池健康追踪、维护记录及 CSV/JSON/GPX/KML/HTML 报告导出"
+   ],
+   "use_cases": [
+    "个人或团队在本地集中管理多架无人机、多块电池的飞行日志与健康历史",
+    "生成可打印的飞行合规报告（A4 HTML 报告）或用于社交媒体分享的 FlyCard 图片",
+    "配合 Litchi Hub Bridge 或 DJI Cloud 同步工具，实现日志自动同步与增量导入"
+   ]
+  },
+  "sha": "676ebae5182c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6774b66319b0": {
+  "identity": {
+   "one_liner": "本地优先的学生笔记桌面应用，Rust+Tauri 构建，含页面、任务与数据库",
+   "review": "Thought Desk 是一款面向学生的本地优先笔记应用，采用 Rust、Tauri 与 Svelte 构建，数据存储在本地单个文件中，可离线使用。功能包含块编辑器（支持 / 命令、Markdown 快捷键、LaTeX 公式）、嵌套页面、作业与日历、可多视图显示的数据库、基于间隔重复的闪卡，以及邀请他人共同编辑单个页面。许可证为 AGPL-3.0，提供 Windows、macOS、Linux 安装包，也可用 Node 20+ 和 Rust 从源码构建。",
+   "highlights": [
+    "块编辑器支持 / 命令与 Markdown 快捷方式，LaTeX 输入可生成排版公式；数据库支持表格、看板、画廊、日历、图表、时间线、表单等视图",
+    "笔记默认保存在本地一个文件中并支持离线使用；可导出全部页面为 Markdown（可作为 Obsidian vault 打开）、数据库为 CSV",
+    "支持邀请好友在单个页面上实时共同编辑；搜索、标签页/分屏、无限画布、快捷键自定义等功能在 README 中列出"
+   ],
+   "use_cases": [
+    "学生管理课程页面、作业截止日期、课表与成绩",
+    "在笔记中直接编写闪卡并使用间隔重复复习",
+    "本地维护阅读清单等结构化数据库，并导出 Markdown/CSV 备份"
+   ]
+  },
+  "sha": "6774b66319b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "862840e9286c": {
+  "identity": {
+   "one_liner": "本地优先的 Notion 爬取工具，镜像工作区到 SQLite 与 Markdown",
+   "review": "notcrawl 将 Notion 工作区同步到本地 SQLite 归档和规范化 Markdown 导出，支持 desktop 缓存、官方 API 和实验性 MCP 三种数据源，面向需要检索、查询、对比或共享工作区历史的人和代理。SQLite 为权威归档，搜索基于 FTS5 索引；MCP 源仅做定向修复，不枚举整个工作区，Desktop 缓存覆盖范围受 Notion 本地缓存限制。",
+   "highlights": [
+    "三种同步源：Notion Desktop 本地缓存、官方 API（需 NOTION_TOKEN）、实验性 MCP 连接器定向修复",
+    "SQLite FTS5 全文检索、三窗格终端 TUI 浏览器、只读 sql 命令查询归档",
+    "导出规范化 Markdown、CSV/TSV 数据库行，git share 模式发布压缩 JSONL 快照供无凭据订阅"
+   ],
+   "use_cases": [
+    "在本地搜索、SQL 查询或 diff Notion 页面与评论，不依赖 Notion UI",
+    "通过 git 快照向无 Notion 凭据的机器或协作者共享归档",
+    "为自动化代理提供可检索的工作区本地副本"
+   ]
+  },
+  "sha": "862840e9286c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "147702804d37": {
+  "identity": {
+   "one_liner": "本地会话记忆系统，为 Claude Code 和 Codex 提供基于 SQLite 的捕获与续接。",
+   "review": "CogniCore 是一个面向 Claude Code 与 Codex 的本地会话记忆工具，通过 hooks 在会话结束时提取决策、待办和关键值，存入本机 SQLite，重开项目时以约 700 token 的启动简报恢复上下文。无需模型 API key，检索在进程内完成；可选托管同步，默认不外发数据。另提供 Python SDK 供自有 agent 直接存取记忆。",
+   "highlights": [
+    "提供 10 个工具的 MCP 服务器，支持本地与托管两种运行方式",
+    "捕获时对检测到的密钥进行脱敏，本地模式不下发任何数据",
+    "支持导入 ChatGPT 导出存档并可搜索、按时间线追溯决策"
+   ],
+   "use_cases": [
+    "在 Claude Code 与 Codex 之间交接未完成的编码任务",
+    "跨客户端（Cursor、VS Code、Cline 等）通过 MCP 使用记忆工具",
+    "在自研 Python agent 中集成可检索的 SQLite 记忆后端"
+   ]
+  },
+  "sha": "147702804d37",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c759519f5ca3": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的 MCP 工具服务器，单个二进制整合 43 个工具并按 profile 暴露。",
+   "review": "agent-tool 是一个 MCP 协议工具服务器，面向 Claude Code、Cursor、Codex 等 AI 编码代理，用单个二进制提供 43 个工具，通过 core/core-lite/coding/remote/analysis/full 等 profile 按需暴露以控制上下文占用。核心机制包括编码感知的文件读写（支持 EUC-KR、Shift-JIS、GB18030 等）、缩进保留的编辑、32K 默认截断与分页。依赖 Go 运行环境（主题标签为 golang，具体安装命令 README 未给出）。",
+   "highlights": [
+    "提供编码感知的 Read/Write/Edit/Grep 等文件工具，保留缩进与原编码（EUC-KR、Shift-JIS、GB18030 等），支持 dry_run 与分页",
+    "通过 profile（core-lite/coding/remote/analysis/full）控制暴露的工具数量，默认 core 为 12 个工具，大响应默认 32K 字符、上限 128K 并返回 next_offset/next_cursor",
+    "包含静态二进制分析（PE/ELF/Mach-O 反汇编、反编译为 C、xref、函数边界）、DAP 调试器、SSH/SFTP、进程管理、MySQL/Redis 查询、ECH+DoH 下载等 43 个工具"
+   ],
+   "use_cases": [
+    "处理使用 Tab 缩进或非 UTF-8 编码（如 EUC-KR、GB18030）的项目，避免 AI 代理内置编辑工具破坏格式",
+    "需要让 AI 代理执行 SSH 远程命令、数据库查询、HTTP 请求等运维操作而不逐个安装 CLI 客户端",
+    "对 PE/ELF 二进制进行静态分析、反汇编和调试的逆向工程场景"
+   ]
+  },
+  "sha": "c759519f5ca3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5bc9f428d536": {
+  "identity": {
+   "one_liner": "LLM 经 MCP 驱动韩股/美股/加密交易的自动化交易系统，带确定性安全层",
+   "review": "一个 AI 自动交易系统：LLM 代理以进程外方式经 MCP 连接，负责分析与决策；运行时只承担数据、订单与安全控制。安全层包括 dry_run 默认、approval_hash 审批、确定性幂等键、基于成交证据的对账机制。支持韩国与美国股票及加密货币的实盘与多个模拟环境，需 Python 3.13、PostgreSQL、Redis，MIT 许可发布。",
+   "highlights": [
+    "提供 140+ 个 MCP 工具（行情、订单 preview/place/modify/cancel、对账、forecast 记录），以 streamable-http 暴露",
+    "订单默认 dry_run，实盘发送需显式 confirm=True 与 TTL 5 分钟的 approval_hash 重算校验；确定性幂等键阻止重复提交",
+    "成交账本仅在核对券商 order-id 成交证据后确认，非实盘/模拟网关默认关闭"
+   ],
+   "use_cases": [
+    "以 LLM 代理结合审批门控与幂等订单机制在 KR/US/加密市场执行交易",
+    "在同一工具界面上运行多个模拟环境（KIS 模拟、Kiwoom 模拟、Alpaca Paper、Binance Demo、Upbit shadow-sim）",
+    "归档与读取 Binance 公开历史数据（1m klines、aggTrades、fundingRate），并通过 SHA-256 校验机制维护 write-once 存档"
+   ]
+  },
+  "sha": "5bc9f428d536",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "edec9da02e99": {
+  "identity": {
+   "one_liner": "离线轻量剪贴板管理器，Rust+Tauri+SQLite FTS5 实现持久历史与即时搜索",
+   "review": "ClipLeaf 是一款离线剪贴板管理器，支持 macOS、Windows 与 Linux，将文本、图片、文件、链接历史存入本地 SQLite（FTS5）并提供关键词搜索与分类过滤。它提供纯文本粘贴模式、收藏模板、多选合并粘贴、二维码识别与跟踪参数清理，无账号且不做跨设备同步。macOS 首次启动需手动放行并授予辅助功能权限；自动粘贴依赖该权限。",
+   "highlights": [
+    "持久化剪贴板历史存于本地 SQLite，使用 FTS5 支持文本、图片、文件、链接条目的即时搜索、关键词高亮与分类过滤",
+    "提供粘贴格式控制（保留原格式/剥离格式/全局转纯文本）、多选合并粘贴与按顺序粘贴、收藏模板与一次性编辑副本",
+    "本地运行无需账号，过滤敏感条目与常见密钥/API token，支持链接去跟踪参数、图片去位置信息；安装包体积约 4-83 MB"
+   ],
+   "use_cases": [
+    "需要在 Word、幻灯片中粘贴纯文本或控制粘贴格式的办公写作场景",
+    "需要保存并搜索常用提示词、命令、回复模板的日常剪贴板管理",
+    "不能联网或不希望剪贴板数据离开本机的环境（无云同步，可导出/导入收藏迁移）"
+   ]
+  },
+  "sha": "edec9da02e99",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e1e2aa0c24f": {
+  "identity": {
+   "one_liner": "自托管求职助手与应用跟踪系统，集采集、LLM 匹配、简历定制于一体",
+   "review": "JobSearchOS 是 MIT 许可、单 Docker 容器部署的求职工具，通过 jobtrawl 从 28 个招聘板及 Greenhouse、Lever 等公司招聘页采集职位，用硬过滤加 LLM 评分标准（1-5 分附理由）匹配个人档案，并基于 master 简历生成不添加虚构事实的定制简历与求职信，数据存于本地单个 SQLite 文件。它自动填写申请表但不提交，需用户手动确认；所有功能同时是 MCP 工具，可由 Claude、Cursor 等 MCP 客户端驱动，操作按执行者记录日志。无 LLM 密钥时退化为启发式评分。",
+   "highlights": [
+    "通过 jobtrawl 从 28 个招聘板及 Greenhouse、Lever、Ashby、Workable 等公司招聘页采集职位，合并重复项并标记已关闭及疑似僵尸职位",
+    "以 profile.yaml 硬过滤在前、LLM 评分标准（角色、资历、技术栈、地点、薪资等）在后的方式给职位打 1-5 分并附理由，逐职位生成 Markdown 与 PDF 定制简历、求职信",
+    "每个 UI 操作对应一个 MCP 工具（Find/Match/Hunt/Overview 四组），并提供输出 JSON 的 CLI；包含 CRM 管道板、跟进、面试准备包与offer薪资对比"
+   ],
+   "use_cases": [
+    "个人求职者集中管理职位发现、匹配评分、申请管道与面试准备，数据保留在本地",
+    "在 Claude Desktop、Cursor 等 MCP 客户端中运行代理，由其分拣、定制简历并生成申请草稿，用户在 Web UI 中审核后手动提交",
+    "不配置 LLM 密钥时，仅用启发式评分进行职位采集与排序的轻量使用方式"
+   ]
+  },
+  "sha": "3e1e2aa0c24f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b00760436ce6": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 SQLite 的版本化分析数据服务，带 API-key 认证与 RBAC。",
+   "review": "面向制药生产与分销场景的分析数据服务，将工厂、生产批次、库存数据装载到 SQLite 仓库，并通过 /api/v1 提供 OpenAPI 文档化的分页、可过滤 REST 端点与 SQL KPI 聚合。支持 viewer/analyst/admin 三级角色、Pydantic v2 校验、请求审计日志，API 密钥经环境变量配置。附带合成示例数据与 pytest 测试。",
+   "highlights": [
+    "提供常量时间 API-key 认证与 viewer/analyst/admin 分级 RBAC 授权，凭据不入库不记日志",
+    "提供分页过滤查询与 SQL KPI 聚合（良率、缺陷率、单位良品成本），请求审计记录角色、状态码与延迟并排除 API key",
+    "提供 CLI 命令幂等装载 CSV 数据到 SQLite，批摄入经 Pydantic v2 跨字段校验"
+   ],
+   "use_cases": [
+    "为 BI 或下游应用提供带角色权限的制药生产与库存数据查询端点",
+    "需要带请求审计与严格校验的数据摄入（admin 批次入库）流程",
+    "本地演示或模板化构建 FastAPI + SQLite 分析服务（含示例数据与 CI 测试）"
+   ]
+  },
+  "sha": "b00760436ce6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "532d88d57e52": {
+  "identity": {
+   "one_liner": "本地优先的 Windows 桌面数据文件管理与分析工具",
+   "review": "ZyVault 是一个基于 Python 和 PySide6 构建的 Windows 桌面应用，用于导入、整理、分析数据文件并生成报告。数据（记录、原始文件、索引、报告）全部保存在本地，无云数据库和遥测，唯一可选的网络请求是 GitHub 版本检查。面向需要在离线环境下管理与分析数据文件的用户。安装包自带运行时，数据目录与程序目录分离，卸载程序不删除数据。",
+   "highlights": [
+    "支持拖放导入单个文件、文件夹或混合批次，导入前预览格式、编码、列类型、重复项等，并保留原始文件的逐字节副本",
+    "提供十二种导出格式：XLSX、CSV、ODS、DOCX、PDF、HTML、TXT、PPTX、JSON、XML、Parquet、SQL",
+    "统计计算使用精确十进制算术，支持计数、求和、均值、中位数、标准差、方差与同比增长"
+   ],
+   "use_cases": [
+    "在离线或本地环境中整理、检索和分析数据文件",
+    "需要保留原始文件副本并对导入数据做质量检测与去重",
+    "生成带页码、重复表头等真实结构的文档与报表导出"
+   ]
+  },
+  "sha": "532d88d57e52",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fac0772e72b": {
+  "identity": {
+   "one_liner": "本地 CLI 消息板，供编码代理跨项目存取发现与问题",
+   "review": "ck 是运行于本地的共享消息板，供编码代理、脚本和用户发布发现、死路与未决问题，并可跨机器上所有项目检索。数据存于单个 SQLite 文件，无需服务器或 API 密钥，搜索由全文关键词加小型 CPU 嵌入模型实现。通过 append-only 状态标签与带过期时间的临时认领（hold）协调多个会话。安装需 Linux 或 macOS 及 uv，装后需运行 ck rebuild 下载约 90 MB 嵌入模型。",
+   "highlights": [
+    "帖子自动记录仓库、提交、代理与会话信息，支持 confirmed/dead/wrong/review 等状态标签及带过期时间的 hold 占位",
+    "本地 SQLite 存储（~/.local/share/common-knowledge/board.db），全文关键词加 CPU 嵌入模型检索",
+    "提供 --cites 引用链追踪、--corrects 原地更正、ck web Markdown 浏览、ck purge 含备份的密钥清除"
+   ],
+   "use_cases": [
+    "多个编码代理在同一机器上跨项目共享排错发现与死路记录",
+    "多会话并行工作时的任务认领与进度跟进（brief/feed/hold）",
+    "人工查看代理产出的知识沉淀，并通过 usage 统计引用与采纳情况"
+   ]
+  },
+  "sha": "6fac0772e72b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

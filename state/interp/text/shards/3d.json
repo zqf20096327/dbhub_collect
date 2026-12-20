@@ -4236,5 +4236,467 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "43f9d9966fe9": {
+  "identity": {
+   "one_liner": "基于本地 SQLite 的 AI 助手长期记忆库，提供多通道检索与来源引用",
+   "review": "Scope Recall 是一个本地优先的长期记忆系统，为 Hermes、Codex、Claude Code 等八种宿主提供统一的 SQLite 记忆存储。它通过 Hooks 或 MCP 集成捕获对话，结构化声明附来源修订与文本片段引用，检索合并词法、结构化声明、日期与向量通道，可选本地 ONNX 交叉编码器重排。需 Python 3.11–3.14，MIT 许可。",
+   "highlights": [
+    "本地 SQLite 存储记忆，结构化声明引用来源修订版本与文本片段，支持检查、更正与删除",
+    "词法、结构化声明、日期与向量多通道检索，可选本地 ONNX 交叉编码器重排（hs-rerank-1）",
+    "通过 Hooks 或 MCP 集成 Hermes、Codex、Claude Code、WorkBuddy 等八种宿主，各条目含受众范围与项目/worktree 边界"
+   ],
+   "use_cases": [
+    "为本地运行的 AI 编码或桌面助手添加跨会话长期记忆",
+    "多个代理共享同一记忆库并按范围隔离",
+    "本地化运行记忆存储且不依赖云端 API（捕获与词法搜索无需模型密钥）"
+   ]
+  },
+  "sha": "43f9d9966fe9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ed7704afaf52": {
+  "identity": {
+   "one_liner": "基于 SQLite 持久状态的 LLM 代理集群控制面，中性于模型提供方。",
+   "review": "Puppetmaster 将工程任务作为持久化作业运行：接收代理提交的任务后，启动独立子进程工作器，按路由策略分配模型，并将类型化结果写入 SQLite，支持事后检查、恢复与免费读取结果。通过 pipx/pip 安装，`setup` 命令配置 MCP 工具、规则与钩子；无代理 CLI 时可用仅依赖 API 密钥的内置 `agentic` 适配器。README 注明其 SWE-bench Lite 研究为单种子，质量持平未获证明。",
+   "highlights": [
+    "支持任意 harness/CLI 或纯 provider API，任务路由到模型并存储类型化结果于 SQLite",
+    "提供 MCP 工具面、CLI、Dashboard 实时作业板与移动端查看",
+    "包含 Flows 图执行、模型路由策略、预算限额、worktree 并发会话与可选 CodeGraph 索引"
+   ],
+   "use_cases": [
+    "让 Claude Code/Codex/Cursor 等代理将任务派发给并行工作器执行并汇总结果",
+    "需要作业持久化、恢复检查与成本路由的长时间运行代理工作流",
+    "基于远程 MCP 的试点代理（如 Grok Bot、Pi/OMP）编排场景"
+   ]
+  },
+  "sha": "ed7704afaf52",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08a8e82c4e6f": {
+  "identity": {
+   "one_liner": "跟踪 Hetzner 独立服务器竞拍与云服务器库存价格的存档服务",
+   "review": "Server Radar 持续记录 Hetzner 竞拍服务器每日价格与 Cloud 库存变化，弥补 Hetzner 官方页面仅展示当前在售信息的不足。支持按 CPU、内存、硬盘、地点、价格搜索并查看 90 天至全时段价格历史，匹配条件时通过邮件、Discord 或 webhook 发送提醒。运行于 Cloudflare Workers/KV/R2/D1，前端为 SvelteKit。项目声明独立于 Hetzner，不保证数据正确性。",
+   "highlights": [
+    "按 CPU、内存、硬盘、地点和价格搜索竞拍与标准服务器，展示任意过滤条件的 90 天、一年或全时段价格历史",
+    "每分钟检查 Hetzner Cloud 各机型在各地的可订购状态并记录容量变化历史",
+    "服务器匹配价格或云机型恢复库存时，通过邮件、Discord 或 webhook 发送提醒；另提供 MCP server 供 AI 助手查询竞拍数据"
+   ],
+   "use_cases": [
+    "跟踪竞拍服务器价格走势，判断当前价格相对历史水平的差异",
+    "在目标配置的服务器降到心理价位或云机型恢复库存时接收通知",
+    "以开放数据集形式获取近 90 天竞拍价格数据用于分析"
+   ]
+  },
+  "sha": "08a8e82c4e6f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d7975ff5796": {
+  "identity": {
+   "one_liner": "管理富士胶片模拟配方的 Django 应用，可按配方浏览 JPEG 图库并经 USB 推送配方到相机",
+   "review": "Filmcase 是一个自托管的 Django 应用，用于管理富士相机配方并浏览 JPEG 图库。它读取图片 EXIF 匹配拍摄配方，支持面部化过滤、配方对比图谱、QR/OFR 导入导出，并可通过 PTP 将配方写入相机自定义槽位。安装分 Lite（SQLite）、Full（PostgreSQL+Celery）和 Docker 三种模式。需注意它无身份验证，不应暴露到公网。",
+   "highlights": [
+    "读取 JPEG 的 EXIF 数据，将图片匹配到对应配方，并支持按胶片模拟、动态范围、颗粒等条件过滤和分组浏览",
+    "通过 USB（PTP/WebUSB）将配方推送到相机自定义槽位，覆盖 X-Trans IV/V 系列及 X-T2",
+    "支持从 JPEG、QR 配方卡或 OFR JSON 导入配方，并生成可分享的配方卡"
+   ],
+   "use_cases": [
+    "个人用户管理和浏览本机 JPEG 照片库，按拍摄配方筛选图片",
+    "在多台富士相机间整理、分享和批量下发配方",
+    "在 NAS 或常开服务器上部署响应式 Web 图库，通过手机或平板访问"
+   ]
+  },
+  "sha": "4d7975ff5796",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8247f2756f9e": {
+  "identity": {
+   "one_liner": "面向印度NSE股市的模拟交易与分析平台，用虚拟资金按实时行情买卖股票",
+   "review": "Foursight是一个开源的印度股市模拟交易平台，用户可用25万卢比虚拟资金按NSE实时价格买卖2000多只股票，练习交易而不涉及真实资金。平台提供投资组合盈亏、税费估算、股票页面（财报、公告、持股等）、指数行情和自选股列表，并支持MCP客户端通过OAuth连接账户下单或读取数据。技术栈为Next.js加Cloudflare Workers上的Hono API与D1数据库，行情来自Groww，以Yahoo Finance作为备用。",
+   "highlights": [
+    "支持市价单按NSE实时价成交，收盘后订单可撤销并于次日开盘成交，订单表单可估算真实券商的税费",
+    "股票页面包含2000多只NSE股票的价格图表、季度业绩、交易所公告、股权结构、大宗交易等数据",
+    "提供MCP服务器，支持Claude、ChatGPT、Cursor等客户端经OAuth读写账户并下练习单，另有无需登录的只读行情MCP服务器"
+   ],
+   "use_cases": [
+    "用虚拟资金练习NSE股票买卖，体验含税费的真实交易成本",
+    "查看个股行情、财报数据、内部人交易及Nifty 50等指数实时图表",
+    "让AI代理（MCP客户端）连接账户读取行情与持仓或执行模拟交易"
+   ]
+  },
+  "sha": "8247f2756f9e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "068001baddf9": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地优先记忆数据库，基于单文件 SQLite。",
+   "review": "Kipo（kp）用 Rust 编写，为 Claude Code、Codex、Cursor、Windsurf 提供跨会话记忆与命令拦截，数据存于单个 kp.sqlite 文件。通过 UserPromptSubmit 注入最多 3 条匹配记忆，PreToolUse 钩子按规则阻断命令；支持 kp forget 即时撤回、kp dream 将历史会话编译为 SKILL.md，社区库模式可按成员控制可见性。需 Rust 1.89+，可经 Homebrew 安装。",
+   "highlights": [
+    "每次提示注入最多 3 条相关记忆且上限 250 tokens，每条附来源引用",
+    "通过 [forbid: ...] 与 [require_flag: ...] 标签规则在命令执行前拦截，支持 10 分钟时效的一次性放行",
+    "kp add 支持 Markdown、Rust/Python/TS/JS/Go 源码、PDF、DOCX、PPTX、XLSX、HTML 与网页，入库前移除密钥类内容；权限在读取时从原始笔记计算，撤回立即生效"
+   ],
+   "use_cases": [
+    "让编码代理在下一会话复用此前修复记录与失败路径，避免重复解释",
+    "在数据库迁移冻结、包管理器约束等场景下阻止代理执行禁用命令",
+    "团队成员共享知识库时按成员身份控制笔记可见范围"
+   ]
+  },
+  "sha": "068001baddf9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a43de75baeda": {
+  "identity": {
+   "one_liner": "在编码代理编辑前提供团队评审经验简报的工具，含推送前检查与PR机器人",
+   "review": "Rigour 用团队自己的评审历史为 Claude Code、Cursor、Codex 等编码代理提供编辑前简报，每条经验附来源（如 AGENTS.md、某 PR 编号）。经验存于团队自建的 PostgreSQL，仅存经验与决策，不存代码；由人决定哪些评审意见升级为经验。需 Node.js 22.13+，MIT 许可。",
+   "highlights": [
+    "编辑前为待改文件提供最多三条简报项，含仓库规则与历史评审经验及其来源",
+    "rigour learn-reviews 可读取评审者录音；内置检查本地运行且无需模型密钥",
+    "提供 GitHub Actions PR 审查、报告模式（--report-only）与 backtest 回放合并 PR 的评估命令"
+   ],
+   "use_cases": [
+    "团队希望将历史评审意见沉淀为经验，供人或编码代理编辑前查阅",
+    "在推送前本地运行仓库自带的类型检查与相关测试",
+    "在自托管 GitHub Actions runner 上对每个 PR 运行审查，并通过 Studio 查看评审记录"
+   ]
+  },
+  "sha": "a43de75baeda",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a64b34c51d7e": {
+  "identity": {
+   "one_liner": "自托管的 Go 认证库，内嵌 http 服务，提供 OAuth 2.1/OIDC 授权服务器与多种登录方式",
+   "review": "theauth-go 是运行在 Go 服务进程内的认证库，提供密码、magic link、社交登录、passkey、TOTP 及会话管理，并实现 OAuth 2.1/OIDC 授权服务器、MCP 授权（RFC 9728）、SAML SP、SCIM（beta）等。数据存于用户自有的 SQLite/Postgres/MySQL 或内存，MIT 协议且无托管服务。需 Go 1.26，SQLite 存储与多个框架适配器为实验性。",
+   "highlights": [
+    "支持 OAuth 2.1 授权服务器（授权码+PKCE、刷新轮换、动态注册）与 MCP 授权（RFC 9728 元数据、工具 scope 保护）",
+    "登录方式包含 Argon2id 密码、magic link、短信/邮箱验证码、WebAuthn passkey、TOTP 及 12 个社交登录提供方",
+    "存储可选内存、SQLite、Postgres、MySQL 或按契约测试自实现的后端；提供审计日志、OpenTelemetry、Prometheus 等运维能力"
+   ],
+   "use_cases": [
+    "为 Go Web 应用或 CLI 添加登录、会话与 MFA",
+    "在自有进程内运行 OAuth 2.1/OIDC 授权服务器以保护 MCP 工具",
+    "企业场景下的 SAML SSO 与 SCIM 用户供给，数据保留在自有数据库中"
+   ]
+  },
+  "sha": "a64b34c51d7e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c4ecfd690ff": {
+  "identity": {
+   "one_liner": "面向 Windows 的 SSMS 风格 PostgreSQL 图形客户端，原生 C#/WPF 实现。",
+   "review": "PGMS 是一个运行于 Windows x64 的原生 PostgreSQL 客户端，采用 C#/WPF 与 .NET 10 构建，面向熟悉 SSMS 的 SQL Server 用户。提供 Object Explorer、F5 执行、上下文感知 IntelliSense、数据库关系图、可视化查询设计器、执行计划、会话监控，备份还原通过 pg_dump/pg_restore 等官方工具完成。当前为 v0.1.0-beta.1 预发布版，支持 PostgreSQL 16–18，管理操作以可审查的 SQL 脚本形式先行展示。",
+   "highlights": [
+    "提供数据库关系图、可视化查询设计器、上下文感知 IntelliSense（JOIN 时依据外键生成完整连接条件）等 SSMS 式功能",
+    "支持执行计划（估计与实际）、计划对比、缺失索引建议脚本、Schema Compare、会话与阻塞监控",
+    "备份/还原调用外部 PostgreSQL 工具，支持 custom/tar/SQL/directory 格式与 gzip/LZ4/Zstandard 压缩及并行、部分还原"
+   ],
+   "use_cases": [
+    "从 SQL Server SSMS 迁移到 PostgreSQL、习惯 SSMS 操作方式的开发与 DBA 人员",
+    "需要在图形界面中审查表关系、绘制 ER 图并生成变更 SQL 脚本",
+    "通过官方 pg_dump/pg_restore 工具执行逻辑备份与还原管理任务"
+   ]
+  },
+  "sha": "5c4ecfd690ff",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ea58059a540": {
+  "identity": {
+   "one_liner": "开源 AI 销售线索采集与会话 CMS，基于 Next.js 与 PostgreSQL 自托管运行。",
+   "review": "ONIR CMS 是一个 MIT 协议的开源 CMS，用于通过公开聊天链接采集访客信息并生成销售线索档案，支持多组织（multitenancy）管理。技术栈为 Next.js 16、React 19、TypeScript、PostgreSQL 16。项目处于 alpha（0.x）阶段，API 与数据库结构仍可能变动；附件功能不含 OCR 或 AI 分析。提供 Docker Compose 与 Node.js 两种本地运行方式，并发布 ghcr.io 镜像供自托管。",
+   "highlights": [
+    "支持公开聊天链接：含加密令牌、过期、撤销、访客同意与对话恢复",
+    "AI 供应商采用 OpenAI 兼容接口，支持密钥加密存储与按链接分配模型",
+    "内置多租户（组织、成员、角色、数据隔离），线索档案可生成 Markdown 与导出 PDF"
+   ],
+   "use_cases": [
+    "需要通过公开聊天链接收集并登记潜在客户信息的团队",
+    "需要单实例管理多个组织及其成员权限的自托管场景",
+    "需要为不同聊天链接配置不同 AI 模型与知识来源的会话应用"
+   ]
+  },
+  "sha": "3ea58059a540",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e02f111eb14": {
+  "identity": {
+   "one_liner": "基于 SQLyog 社区版源码、用 Qt 6 重构界面的多数据库桌面客户端。",
+   "review": "OpenYog 是 SQLyog 社区版的分支，将 Windows 专用界面替换为 Qt 6，可在 Linux 和 Windows 上运行，保留原有菜单、工具栏与快捷键。它支持 MySQL/MariaDB、PostgreSQL、SQLite 和 MongoDB 的连接与管理，包含查询编辑器、Schema Designer、Query Builder 及结构/数据同步等工具。当前版本为 0.1.3，尚缺 HTTP 隧道与定时备份，Windows 构建仅在 wine 下测试过。",
+   "highlights": [
+    "在单一工具中连接 MySQL/MariaDB、PostgreSQL、SQLite 和 MongoDB，支持 SSL/TLS 与 SSH 隧道",
+    "提供查询编辑器（语法高亮、基于 schema 的自动补全、多结果网格、查询历史）、可视化 Schema Designer 与 Query Builder",
+    "支持 Schema Sync/Data Sync 差异脚本生成、从 CSV/Excel/其他连接导入数据，以及 MongoDB 集合浏览与聚合管道；密码保存在系统 keychain，无遥测和更新检查"
+   ],
+   "use_cases": [
+    "需要在 Linux 或 Windows 桌面上管理多种数据库的开发者或 DBA",
+    "熟悉 SQLyog 界面与快捷键、希望在 Linux 上继续使用的用户",
+    "需要跨数据库结构/数据同步、外部数据导入或 MongoDB 文档编辑的日常数据库操作场景"
+   ]
+  },
+  "sha": "7e02f111eb14",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e4581a0a78b": {
+  "identity": {
+   "one_liner": "PurpleAir 空气质量遥测数据记录器，将传感器数据写入多种存储并导出指标。",
+   "review": "PADL 是一组用于查询 PurpleAir 传感器数据的记录器，可将数据存入 TimescaleDB PostgreSQL、SQLite3、CSV 或 Grafana Loki，以 Prometheus 指标暴露，或转换为 Matter 形态的 HTTP JSON。核心为 C++17 遥测引擎，经 SWIG 提供 Python、Node.js、C#/.NET、Go 四种语言绑定，并附桌面与浏览器 GUI。云端访问需向 PurpleAir 申请 API 密钥，本地网络访问使用传感器 IPv4 地址。",
+   "highlights": [
+    "支持将传感器数据写入 TimescaleDB PostgreSQL、SQLite3、CSV 文件和 Grafana Loki 四类存储",
+    "提供 Prometheus 指标导出与 Matter 格式 HTTP JSON 输出",
+    "通过 SWIG 提供 Python、JavaScript/Node.js、C#/.NET、Go 四种语言绑定，并包含统一 JSON 驱动 CLI 与桌面/浏览器 GUI"
+   ],
+   "use_cases": [
+    "持续采集 PurpleAir 传感器（云端 API 或局域网 IPv4）的实时与历史数据并存入数据库或文件",
+    "将空气质量数据接入 Prometheus/Grafana 监控体系",
+    "在 Python、Node.js、.NET、Go 项目中以库形式调用记录器功能"
+   ]
+  },
+  "sha": "1e4581a0a78b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33bf81f40b82": {
+  "identity": {
+   "one_liner": "自托管的 Google Keep 风格笔记应用，离线优先 PWA，以单个 Docker 镜像运行",
+   "review": "K-Notes 是一款自托管笔记应用，提供文本笔记、清单、标签、颜色、图片与搜索等功能，界面布局仿照 Google Keep。前端为可安装的 PWA，离线可用，联网后多设备间通过 Server-Sent Events 实时同步；服务器端使用 SQLite，全部数据存于单一数据目录，备份即复制该目录。适合 homelab 用户或想自托管个人与小组笔记的人。README 声明代码大部分由 AI 辅助编写且仅经部分人工审查，不建议用于关键系统，并明确不支持用户间共享、提醒、导入导出等功能；部署需 Docker Compose、域名及提供 HTTPS 的反向代理，且只能运行单个容器。",
+   "highlights": [
+    "离线优先：无网络时可创建、编辑、排序和删除笔记，恢复连接后同步；两台离线设备的冲突编辑会保留为冲突副本而非静默覆盖",
+    "支持笔记版本历史（服务器保留最近 30 个版本并可恢复）、多账户与邀请链接、密码登录加可选 TOTP 两步验证，以及任意 OIDC 提供商的单点登录",
+    "提供个人 API token 与小型 REST API；可选验证码支持 ALTCHA、Cloudflare Turnstile、reCAPTCHA v2 和 hCaptcha；包含 40 种语言界面（非英语翻译为机器生成）"
+   ],
+   "use_cases": [
+    "在自有服务器上运行笔记服务，通过手机主屏安装 PWA 并在多设备间同步笔记、清单和图片",
+    "homelab 环境中配合反向代理与 OIDC 提供商（如 Authentik、Keycloak）做统一登录的私有笔记部署",
+    "需要简单备份方案的个人使用场景：停止容器后复制单个数据目录即可完成备份与恢复"
+   ]
+  },
+  "sha": "33bf81f40b82",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b994c80781cd": {
+  "identity": {
+   "one_liner": "开源英越词典：10.6 万词条 SQLite 数据库与免服务器在线查词站",
+   "review": "该项目包含两部分：一个静态网页在线词典（在浏览器端通过 sql.js-httpvfs 以 HTTP Range 请求按页读取 SQLite 数据）和一个约 42.9 MiB 的 SQLite 3 数据库，含 106,555 个英文词条、177,683 条义项、例句和 IPA 音标。数据基于 MinhQND 词典（CC BY-SA 4.0）整理，衍生数据须以相同许可共享；仅支持英→越方向查询。",
+   "highlights": [
+    "提供含 106,555 词条、177,683 义项、100% 例句与 IPA 音标覆盖的 SQLite 3 数据库（约 42.9 MiB，UTF-8）",
+    "在线词典为静态页面，前端用 WebAssembly 运行 SQLite，单次查询通过 HTTP Range 请求仅加载约 16–32 KiB 数据页",
+    "数据库表结构为 words / definitions / word_definitions / pronunciations 四表，附 schema.sql 与 Python、Node.js 接入示例"
+   ],
+   "use_cases": [
+    "构建在线或离线词典应用与网站",
+    "开发闪卡、间隔重复（SRS）等英语学习工具",
+    "为 NLP 任务提供英越双语词汇数据与评测材料"
+   ]
+  },
+  "sha": "b994c80781cd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90b9b32fc631": {
+  "identity": {
+   "one_liner": "自托管心理咨询/教练诊所管理软件，基于 Django 6 单体架构。",
+   "review": "面向独立自费执业者（心理治疗、教练等）的自托管诊所管理软件，提供计费开票、会话记录、临床笔记和分析功能。临床数据用 Fernet 加密存储于本机，附 DPIA 模板、备份指南等 GDPR 合规文档。仍处预发布阶段，仅在单一环境（德国、单一执业者）测试，无稳定 API 与支持承诺。技术栈为 Django 6 + PostgreSQL，含 2700+ 测试。",
+   "highlights": [
+    "提供批量开票、双语（德/英）PDF 发票生成、会话关联计费和 Proton Bridge 邮件发送",
+    "临床笔记通过 Fernet 加密（与磁盘加密密钥分离），支持会话时间线、个案审查和 Focus Queue 任务队列",
+    "支持 Google Calendar 导入、银行流水 CSV 自动匹配发票，并附 DPIA、隐私声明、§ 147 AO 备份等合规文档"
+   ],
+   "use_cases": [
+    "独立执业的心理治疗师或教练在自有硬件上管理客户、会话与开票流程",
+    "需要处理 GDPR 第 9 条健康数据的个人诊所参考合规文档（DPIA、处理活动记录、隐私声明）",
+    "开发者基于 Django 6 + PostgreSQL 代码库进行 fork 和二次定制"
+   ]
+  },
+  "sha": "90b9b32fc631",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df882eb40c95": {
+  "identity": {
+   "one_liner": "基于 Flutter + Kotlin 的 Android 本地订阅管理应用，支持价格监控与家庭 AA 分摊",
+   "review": "订记 Subly 是一款运行于 Android 7.0+ 的本地订阅管家应用，采用 Flutter 与原生 Kotlin 实现，数据存储于本地 SQLite。用户可录入订阅项目，应用提供续费倒计时、支出统计与预算看板、18 款服务的多区价格监控、26 种货币汇率换算、家庭组 AA 分摊计算及 3 款桌面小组件。安装包通过 GitHub Releases 或官网下载，提供 SHA-256 校验码；当前 APK 使用 Debug 证书签名。基于 MIT License 开源。",
+   "highlights": [
+    "内置 60+ 服务模板与 6 种计费周期，通过 AlarmManager/NotificationManager 实现续费提醒与到期自动滚动续费",
+    "通过 Cloudflare Worker 抓取 18 款服务在多地区的官网报价，并接入 ECB 与 Open ER-API 双源汇率接口支持 26 种货币",
+    "实现按应用的官方家庭方案识别与 AA 席位分摊，统计、钱包扣款与小组件均按分摊金额联动计算"
+   ],
+   "use_cases": [
+    "集中管理多个订阅服务的续费日期、账单金额与年度支出分布",
+    "跟踪 ChatGPT、Netflix 等服务在不同国家/地区的订阅价格并以本币折算对比",
+    "家庭或多人拼车场景下按官方家庭方案席位计算每人实际分摊支出"
+   ]
+  },
+  "sha": "df882eb40c95",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8eca93acce7c": {
+  "identity": {
+   "one_liner": "自托管 PWA 卡路里记录应用，拍照识别食物并记录饮食日记",
+   "review": "OpenCalorieTracker 是一个以单个 Docker 容器部署的自托管 PWA 饮食日记应用。用户拍摄餐盘照片后，由自选的视觉模型生成菜品、克数、千卡与三大营养素数据，也可手动录入。支持多用户家庭使用、离线记录、REST API、webhook、MCP 服务器及 CSV 导入导出；需自行配置 AI 提供商，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "支持任意视觉模型识别食物，可在设置中配置提供商或使用本地 Ollama 模型，也可不用 AI 手动录入",
+    "离线优先：日记、编辑、体重、食谱等本地功能无网络时可用，恢复后同步",
+    "提供 REST API、webhooks、CSV 导入、完整导出及面向 AI 助手的 MCP 服务器（默认只读）"
+   ],
+   "use_cases": [
+    "家庭或个人自托管饮食与营养记录，每人拥有独立日记和目标",
+    "无 AI 时手动记录卡路里、宏量营养素、饮水、补剂与体重数据",
+    "通过 API/webhook/MCP 将饮食数据接入个人自动化工具或 AI 助手"
+   ]
+  },
+  "sha": "8eca93acce7c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e45f26ed8b46": {
+  "identity": {
+   "one_liner": "自托管家谱软件，支持家族树、老照片与亲友语音故事的私人存档。",
+   "review": "Folkbranch 是一个 AGPL-3.0 协议下的开源自托管家谱程序，用于构建家族树、保存照片、传记、来源记录和亲属的语音故事。由一名成员安装维护，其他亲属通过链接在浏览器访问；数据存于单个 SQLite 文件与所属文件夹。支持 GEDCOM 导入导出、家系图标记、地图时间线，并通过 MCP 提供 AI 代理接入。服务器版依赖 systemd 及 80/443 端口。",
+   "highlights": [
+    "支持 GEDCOM 导入导出，数据存于单个 SQLite 文件及自有文件夹，并包含变更历史",
+    "亲属可通过链接录制语音故事，无需账号，记录经所有者审核后入库；服务器端强制隐藏在世亲属等隐私内容",
+    "安装脚本一条命令完成（自带运行环境），提供 MCP 接入的 AI 代理安装方式，并支持 Docker、npx、Railway 等部署途径"
+   ],
+   "use_cases": [
+    "家族成员共同维护家谱、老照片、传记与来源文档的私人档案",
+    "向年长亲属发送提问链接，远程收集口述与语音回忆",
+    "在自有服务器或本地计算机上离线保存家族历史并生成可在浏览器打开的离线副本"
+   ]
+  },
+  "sha": "e45f26ed8b46",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c84dfa67961c": {
+  "identity": {
+   "one_liner": "从文件、Google Sheets、BigQuery 与 PostgreSQL 构建报表和仪表盘的自托管服务器",
+   "review": "QueryCast 是一个开源（Apache 2.0）自托管服务，用于从 CSV/Excel/JSON/Parquet 文件、Google Sheets、BigQuery 及 PostgreSQL 16+ 构建报表与仪表盘。本地数据源由服务器存储副本并用 DuckDB 应答图表与筛选；实时数据源由服务器查询并缓存结果。支持图表、表格、地图、筛选与分页布局，可导出或以只读链接分享。",
+   "highlights": [
+    "支持 CSV、Excel、JSON、Parquet 文件及公共 Google Sheets，本地数据源经 DuckDB 应答查询",
+    "支持连接 BigQuery 与 PostgreSQL 16+ 实时数据源，服务器查询并缓存结果",
+    "可导出便携副本、生成只读链接或邀请编辑者，链接需服务器启用登录"
+   ],
+   "use_cases": [
+    "在自有机器上运行一个服务器为团队或分享对象提供报表",
+    "将本地文件或在线表格快速转为可筛选、可分页的仪表盘",
+    "在不交出底层数据文件的前提下通过视图链接分享报表内容"
+   ]
+  },
+  "sha": "c84dfa67961c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f192f8949975": {
+  "identity": {
+   "one_liner": "基于 Rust tantivy 的 Expo 离线全文搜索原生模块",
+   "review": "expo-tantivy 是一个 Expo 原生模块，将 Rust 搜索库 tantivy 嵌入应用，在设备本地提供全文搜索。它以预构建二进制形式发布，索引存于磁盘文件，搜索在 JavaScript 线程之外执行。需通过开发构建使用，不支持 Expo Go。0.1 版仅在 iOS 模拟器和 Android 模拟器上经过测试。",
+   "highlights": [
+    "支持拼写容错（fuzzy 可配置 0/1/2 个错字）、词干匹配（18 种语言的 language 选项）和前缀匹配（prefix: true）",
+    "schema 支持 id/text/keyword/number/date/bool 六种字段类型，keyword、number、date、bool 可在同一调用中作为过滤器使用且不影响排序",
+    "搜索结果包含高亮片段，其位置索引与 JavaScript 字符串切片一致；变更需 commit() 后对 search 可见"
+   ],
+   "use_cases": [
+    "在 Expo 应用中对数万条本地笔记、消息或商品数据进行离线搜索",
+    "需要边输入边出结果（search as you type）并附带高亮片段的界面",
+    "按标签、数值范围、日期或布尔字段过滤并搜索同一数据集"
+   ]
+  },
+  "sha": "f192f8949975",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41e08e452612": {
+  "identity": {
+   "one_liner": "自托管的 PHP+MySQL 开源销售漏斗与结账系统",
+   "review": "Venturi 是一个以 AGPL-3.0 许可、用纯 PHP 和 MySQL 编写的销售漏斗与结账系统，需部署在自己的服务器上，面向投放广告的卖家、营销人员和代理机构。发布时页面被写为静态文件供访问读取，支持一键升单、14 种支付方式、服务端向 Meta/TikTok 发送转化事件，并包含订阅收款、COD 确认、发票与联盟追踪等功能。安装为 git clone 或下载 zip 后将 web root 指向 public/ 目录，浏览器打开即启动安装器。",
+   "highlights": [
+    "发布时将漏斗页面预生成为静态文件，访问时无需读取数据库或会话",
+    "内置 Stripe、PayPal、CHIP 等 14 种支付方式及货到付款、银行转账，并支持以 zip 形式添加新支付模块",
+    "从服务器端发送 Meta Conversions API 和 TikTok 事件，与浏览器事件使用相同 event id"
+   ],
+   "use_cases": [
+    "通过 Facebook、TikTok、Google 广告引流销售产品并追踪各广告系列 ROAS 的卖家",
+    "以货到付款为主要支付方式、需要订单确认与拒收回访流程的电商运营者",
+    "销售订阅制会员、课程或分期付款方案并需要会员专享页面的内容商家"
+   ]
+  },
+  "sha": "41e08e452612",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

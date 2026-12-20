@@ -3437,5 +3437,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "21ca38915883": {
+  "identity": {
+   "one_liner": "Rust 语言使用的 SQLite 封装库，基于 libsqlite3-sys 提供 C API 绑定",
+   "review": "Rusqlite 是一个用于在 Rust 中使用 SQLite 的封装库，底层通过独立的 libsqlite3-sys crate 提供 SQLite C API 声明。基础包支持 SQLite 3.45.3 及更新版本；默认通过 pkg-config 或 vcpkg 查找系统已安装的 SQLite 库，也可用 bundled 特性从源码编译并链接内嵌的 SQLite 3.55.0。绑定通过 bindgen 预生成，避免构建时运行 bindgen。适合需要在 Rust 项目中读写 SQLite 数据库的开发者。",
+   "highlights": [
+    "提供大量可选 Cargo 特性，包括备份、自定义函数、窗口函数、BLOB 流式读写、虚拟表、扩展加载等",
+    "为 chrono、time、serde_json、uuid、url 等常见类型实现 FromSql/ToSql 转换",
+    "支持链接 SQLCipher（含 bundled-sqlcipher），并可在 wasm32-unknown-unknown 目标上通过 sqlite-wasm-rs 运行"
+   ],
+   "use_cases": [
+    "在 Rust 应用中通过 Connection 执行 SQL 查询与数据写入",
+    "需要将 Rust 闭包注册为 SQLite 函数或实现虚拟表的场景",
+    "Windows 等链接 SQLite 复杂的环境，可用 bundled 特性编译内嵌版本"
+   ]
+  },
+  "sha": "21ca38915883",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad9f9f6bde6e": {
+  "identity": {
+   "one_liner": "公共领域的健身动作 JSON 数据集，含 800+ 动作与搜索前端",
+   "review": "free-exercise-db 提供公共领域（Unlicense 许可）的健身动作数据集，包含 800+ 个以独立 JSON 文档存储的动作，遵循 JSON Schema 校验，并配有 Vue.js 编写的可搜索浏览前端。数据可从 GitHub Release 获取版本化构建，或经 jsDelivr CDN 引用；提供 Makefile 任务生成合并 JSON、NDJSON 并导入 PostgreSQL，数据改编自 wrkout/exercises.json 上游项目。",
+   "highlights": [
+    "800+ 个健身动作以独立 JSON 文档存储，经 JSON Schema 校验与 lint",
+    "每个 Release 附带 exercises.json 与 NDJSON 版本化构建，可经 jsDelivr CDN 访问",
+    "提供 Makefile 任务生成 PostgreSQL 可导入的 NDJSON，并附带可搜索浏览的 Vue.js 前端"
+   ],
+   "use_cases": [
+    "健身类应用需要开源动作数据源时直接引用 JSON 或 CDN 地址",
+    "将数据导入 PostgreSQL（COPY CSV 模式）进行查询分析",
+    "本地运行 Vue.js 前端浏览与搜索动作数据"
+   ]
+  },
+  "sha": "ad9f9f6bde6e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3bc7c29260bb": {
+  "identity": {
+   "one_liner": "自托管媒体服务器，Go 后端 + React 界面，支持 Docker 部署与转码",
+   "review": "Silo 是一个自托管媒体服务器，用于播放和整理电影、剧集、有声书、电子书、播客与漫画，通过 TMDB、TVDB 等元数据插件匹配条目。后端用 Go 编写，Web 界面用 React，默认以 Docker Compose 一体化镜像运行（内置 PostgreSQL/pgvector 与 Redis），并暴露 Jellyfin/Emby 兼容 API。README 注明项目处于 pre-release 阶段，API 与数据库迁移在首个稳定版前可能变更。",
+   "highlights": [
+    "播放支持直接播放、remux 与转码，并可使用 VA-API、Quick Sync、NVENC 硬件加速",
+    "提供 Jellyfin/Emby 兼容 API，可配合 VidHub、Findroid、Infuse 等客户端（README 注明客户端覆盖程度不一）",
+    "管理界面涵盖库、用户、存储、搜索与播放配置，并可添加仅需 URL 与密钥的转码/代理节点"
+   ],
+   "use_cases": [
+    "在自有服务器上集中管理和播放多种类型的本地媒体",
+    "使用 Jellyfin 兼容客户端访问家庭媒体库",
+    "需要硬件加速转码或扩展转码节点的部署场景"
+   ]
+  },
+  "sha": "3bc7c29260bb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fbe88f34d8d2": {
+  "identity": {
+   "one_liner": "解析MySQL IBD数据文件并转换为SQL语句的Python3工具",
+   "review": "ibd2sql用Python3实现，读取MySQL的IBD文件并生成SQL数据。适用于仅剩IBD文件或部分文件、表被drop/truncate后需读取磁盘残留数据的场景。要求Python>=3.6，支持MySQL 5.x/8.x/9.x/26.x。用法为python3 main.py 文件.ibd --sql --ddl，docs目录含删除行、drop表、truncate表的恢复示例。",
+   "highlights": [
+    "解析MySQL IBD文件，输出SQL数据和DDL",
+    "支持对删除行、drop表、truncate表后磁盘残留数据的解析，文档提供对应示例",
+    "仅需Python 3.6以上，下载解压后以命令行运行"
+   ],
+   "use_cases": [
+    "只剩IBD文件（或部分文件）时读取其中的数据",
+    "表被drop或truncate后解析磁盘上残留的数据",
+    "学习IBD文件内部数据格式"
+   ]
+  },
+  "sha": "fbe88f34d8d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6c7809284b8": {
+  "identity": {
+   "one_liner": "基于 Baileys 与 OpenAI function calling 的 WhatsApp 电商订购聊天机器人",
+   "review": "该项目是一个 Node.js 编写的 WhatsApp 聊天机器人，面向电商网站的客户下单场景：通过 @whiskeysockets/baileys 多设备协议连接 WhatsApp，借助 OpenAI function calling 将自然语言消息解析为购物车并写入 better-sqlite3（WAL 模式）数据库，同时保留 0-5 号阶段的菜单流程，另有 node-cron 每 10 分钟检查弃置购物车并发送恢复消息。无 OpenAI API key 时可回退到纯菜单导航。适用于需在 WhatsApp 上接收订单的电商运营者。",
+   "highlights": [
+    "通过 @whiskeysockets/baileys 实现多设备 WhatsApp 连接，无需 Chrome 依赖，QR 扫码登录，凭据存于 tokens/session-name 以便重连",
+    "提供自然语言下单（NL-to-Cart）：经 OpenAI function calling 解析消息、校验商品 ID、生成购物车与订单摘要，并支持替换为 Ollama 本地模型",
+    "使用 better-sqlite3 存储用户状态（stage、购物车 JSON、时间戳），启用 WAL 模式；node-cron 每 10 分钟检测闲置 1 小时的购物车并发送恢复消息"
+   ],
+   "use_cases": [
+    "电商网站通过 WhatsApp 接收客户订单，支持自然语言或菜单两种下单方式",
+    "运营弃置购物车召回流程，通过定时任务自动发送提醒消息",
+    "自托管部署（本地、Docker、Railway、VPS）并自行控制会话与订单数据的存储位置"
+   ]
+  },
+  "sha": "e6c7809284b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0dc35bbd9e74": {
+  "identity": {
+   "one_liner": "在浏览器标签页内运行真实 Node、Bun 与 Python 的 MIT 开源运行时",
+   "review": "Vivari 是一个 MIT 许可的浏览器内运行时 SDK，在页面中执行 Node 真实 lib/、npm/yarn/pnpm CLI 及 CPython 3.14（Pyodide），依赖 SharedArrayBuffer 与 Atomics.wait() 实现同步文件系统与进程桥，并要求页面配置 COOP/COEP 跨源隔离头。提供 @vivari/core 与 @vivari/react 包，适合需要在浏览器中运行真实开发环境的应用集成方。",
+   "highlights": [
+    "运行 Node 自身 lib/（fs、stream、http、crypto 等）及真实 npm、yarn、pnpm 与 corepack",
+    "通过 Pyodide 运行 CPython 3.14，支持 pytest、Jupyter 风格 notebook 及 NumPy、pandas、FastAPI、Django 等模板（实验性）",
+    "内置 CDP 步进调试器与基于 isomorphic-git 的本地 Git（仅本地，无 clone/push/pull），预览经 Service Worker 提供三种隔离模式"
+   ],
+   "use_cases": [
+    "在网页中嵌入可运行 npm install 与真实开发服务器（Next.js、Vite、Nuxt、SvelteKit 等）的在线 IDE 或教学环境",
+    "需要浏览器内 SQLite（bun:sqlite）或 Postgres（PGlite）且不依赖服务器与原生依赖的应用",
+    "构建代码沙盒/在线编程练习平台，集成方通过 SDK（含 React 绑定）接入"
+   ]
+  },
+  "sha": "0dc35bbd9e74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d713f8c5efed": {
+  "identity": {
+   "one_liner": "自建多域名邮局与 IMAP 聚合的邮件工作台，含面向 AI Agent 的 MCP/REST 接口",
+   "review": "PrismMail 是面向个人与小团队的自托管邮件管理系统，后端基于 FastAPI 与 SQLite（WAL 模式），前端为 Vue 3。它在已部署 Postfix 与 Dovecot 的 Linux 主机上管理多域名虚拟邮箱，并通过 IMAP/SMTP 接入 Gmail、QQ 邮箱等第三方账户集中收发。提供 /api/agent/* REST 接口与原生 MCP 服务，供自动化脚本和 AI Agent 检索邮件、提取验证码或登录链接、解析附件和发信。生产部署需自行配置 Postfix/Dovecot 与反代，MIT 许可。",
+   "highlights": [
+    "支持管理多个自有域名与虚拟邮箱，自动生成 MX/SPF/DKIM/DMARC 解析记录，创建邮箱时同步更新 SQLite、Maildir 及 Postfix/Dovecot 映射",
+    "提供 Bearer API Key 鉴权的 REST 接口与原生 MCP 服务，支持按邮箱检索邮件、识别 4–8 位验证码与验证链接、提取 PDF/TXT/CSV 等附件文本",
+    "内置三套可切换的前端主题（浅色/深色/跟随系统），支持第三方 IMAP/SMTP 账户接入与双通道增量同步策略"
+   ],
+   "use_cases": [
+    "在自有 Linux 服务器上搭建多域名虚拟邮局并集中管理自建与第三方邮箱",
+    "为自动化脚本或 AI Agent 提供程序化读取邮件、提取一次性验证码/登录链接的 HTTP 接口",
+    "需要通过 MCP 协议让 AI Agent 列出、搜索、阅读邮件的自托管场景"
+   ]
+  },
+  "sha": "d713f8c5efed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a2fc1a44748": {
+  "identity": {
+   "one_liner": "自托管 VRChat 好友动态监控服务，经 MCP 接口向 AI Agent 提供工具。",
+   "review": "一个基于 Node.js + SQLite + WebSocket 的常驻后台服务，实时采集 VRChat 好友的上下线、进房、换 Avatar 等事件并存储到本地数据库，同时通过 MCP 接口暴露好友查询、社交互动、媒体管理、群组操作等工具供 AI Agent（如 Hermes）调用。项目定位为 AI-first，部署配置可由 Agent 依照 AGENTS.md 完成。许可证为 MIT + NO CLAUDE（MITNC-1.0），排除 Anthropic 及其关联方使用。",
+   "highlights": [
+    "通过 WebSocket 实时采集好友上下线、进房、换 Avatar、状态变化，存入本地 SQLite（WAL 模式）数据库，支持断线自动重连",
+    "支持邮箱 OTP（IMAP 自动取码）与 TOTP（RFC 6238 本地生成）自动登录，运行期 401 后自动重新认证并提供登录状态通知",
+    "以 MCP 接口分层暴露工具，由核心域工具与 12 个官方插件域工具经统一注册表输出，并随附 Agent Skill 合集与插件开发契约文档"
+   ],
+   "use_cases": [
+    "希望由 AI Agent 代为查询好友动态、执行戳戳/邀请等社交操作、管理相册与群组的 VRChat 用户",
+    "需要本地留存好友事件历史并进行上线规律分析、一周游戏周报等数据查询的场景",
+    "从 VRCX 迁移历史数据，或在 Windows/Linux 上以开机自启方式常驻运行监控服务"
+   ]
+  },
+  "sha": "9a2fc1a44748",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83c10be461a8": {
+  "identity": {
+   "one_liner": "基于 Python/PyQt5 与 SQL 的桌面库存管理应用",
+   "review": "该仓库提供一个使用 Python 和 PyQt5 构建的桌面库存管理应用，界面通过 Qt Designer UI 文件组织，数据由 SQL 数据库支持。项目按业务流程划分为 Stock、Orders、Suppliers、Billing、Pricing、Contact 等模块。使用者需克隆仓库、安装 Python 依赖，并从 ims.sql 配置本地数据库后运行 main.py。README 未包含依赖清单文件的具体说明，部署前需自行确认依赖项。",
+   "highlights": [
+    "提供库存、订单、供应商、账单、定价、联系人等多模块业务界面",
+    "使用 PyQt5 与 Qt Designer UI 文件构建桌面图形界面",
+    "数据通过 SQL 数据库存储，仓库包含 ims.sql 用于数据库配置"
+   ],
+   "use_cases": [
+    "需要本地运行的库存与订单记录管理场景",
+    "学习 Python + PyQt5 + SQL 桌面应用结构的参考示例",
+    "供应商与联系人信息集中管理的业务流程"
+   ]
+  },
+  "sha": "83c10be461a8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9b76d23f09f3": {
+  "identity": {
+   "one_liner": "自托管团队 Wiki，Rust 后端 + 实时协作编辑，含 Confluence 迁移导入。",
+   "review": "WikiCraft 是一个自托管团队 Wiki，面向需要在 Confluence Data Center 生命周期结束（2029-03）后迁移的团队。后端用 Rust（axum、yrs、tantivy），前端为 React/Tiptap；核心机制包括 Yjs CRDT 实时协同、支持 CQL 的全文检索、Confluence 权限集式的空间权限，以及可迁移历史、附件、评论、标签与权限的 Confluence 导入。部署为单一无状态二进制 + PostgreSQL，可单实例运行或经 Kubernetes 多副本扩展。采用 MIT OR Apache-2.0 双许可。",
+   "highlights": [
+    "基于 Yjs CRDT 的实时协同编辑，服务端经 yrs 实现 y-websocket 协议；支持表格、任务列表、Mermaid、Excalidraw/draw.io 等富文本块",
+    "支持 Confluence XML/Cloud CSV 导入，覆盖历史、附件、评论、标签、权限与 50+ 宏映射，旧链接可重定向；另支持 Markdown/Notion/HTML/Word 导入，及 PDF/Word/Markdown/HTML/静态站点导出",
+    "登录支持本地账号、OpenID Connect、GitHub、LDAP/AD、SAML 2.0 及双因素认证；内置 MCP 服务器、RAG 检索 API 与 REST API（OpenAPI 3.1）"
+   ],
+   "use_cases": [
+    "需要从 Confluence Data Center 或 Cloud 导出数据迁移到自托管 Wiki 的团队",
+    "需要多人实时协作编辑、空间/页面树管理与细粒度页面权限的知识库场景",
+    "需通过 REST API、Webhook 或 MCP 供外部工具与 AI 模型读写文档内容的团队"
+   ]
+  },
+  "sha": "9b76d23f09f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0432f8601e4c": {
+  "identity": {
+   "one_liner": "单二进制 Go 轻量身份提供者：OIDC、forward auth、LDAP/本地/上游 OIDC 联合登录",
+   "review": "Kivraid 是一个以单个静态 Go 二进制文件与内嵌 SQLite 运行的身份提供者，为应用提供 SSO。功能包含 OIDC 提供者（授权码 + PKCE、刷新令牌轮换）、forward auth、LDAP 目录绑定与组同步、TOTP/Passkey、自助门户与管理后台，可选 PostgreSQL。默认占用约 26 MB 内存，不支持 SAML/RADIUS/SCIM。面向在小型主机上需要托管身份服务的用户。",
+   "highlights": [
+    "提供 OIDC 提供者、forward auth（Traefik/nginx/Caddy）、LDAP 同步与上游 OIDC 联合登录",
+    "支持 TOTP、Passkeys（WebAuthn）、服务端可撤销会话、CSRF、CSP 与登录限速",
+    "内置自助门户、管理后台、审计日志，数据存 SQLite（可选 PostgreSQL）"
+   ],
+   "use_cases": [
+    "在 homelab、树莓派或小型 VPS 上为多个应用提供单点登录",
+    "通过 forward auth 为无原生 SSO 的应用（Traefik/nginx/Caddy 后端）接入认证",
+    "以 LDAP 目录或上游 OIDC 提供者（如 Keycloak、Google）作为用户来源进行联合登录"
+   ]
+  },
+  "sha": "0432f8601e4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a9fafb87291": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 与 Rust 的本地优先桌面数据库客户端，支持 PostgreSQL、MySQL、SQLite 和 Redis。",
+   "review": "dbee 是一款桌面数据库客户端，基于 Tauri 2、Rust 与 React 构建，用于连接和操作 PostgreSQL、MySQL、SQLite 与 Redis，无需账号和云端服务。安装包在多数平台小于 20 MB，凭据存于系统凭据库，当前为 beta 状态。许可证为 Apache 2.0 加 Commons Clause，属 source-available，允许免费使用与修改但不可出售。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite 的连接管理（URL 导入、TLS、SSH 隧道）、模式浏览、SQL 编辑、记录编辑（含变更预览、提交与回滚）、CSV/JSON 导出与 CSV 导入",
+    "Redis 支持模式搜索的键浏览、五种数据类型的查看编辑、TTL 管理和命令控制台",
+    "可在 Docker 中创建本地 PostgreSQL、MySQL、Redis 数据库或新建 SQLite 文件，容器仅监听 127.0.0.1，支持启动、停止和删除"
+   ],
+   "use_cases": [
+    "开发者本地查看和编辑关系型数据库数据，无需在 Docker 中部署额外的 Web 数据库工具",
+    "通过图形界面管理 Redis 键值数据、调整 TTL 和执行命令",
+    "快速创建和启停用于开发测试的本地数据库容器"
+   ]
+  },
+  "sha": "6a9fafb87291",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5cca1a33eea8": {
+  "identity": {
+   "one_liner": "在 Cloudflare Durable Object 中运行完整 Linux 机器：wasm 内核 + Alpine + SQLite 磁盘",
+   "review": "该项目将编译为 WebAssembly 的 unkernel Linux 内核与 Alpine 系统打包进单个 Durable Object，磁盘块以 4 KiB 行存入对象内置 SQLite，改动经 overlayfs 持久化，重启后文件保留。按名称创建机器，如 box=alice。需要 Node 24+ 和 Cloudflare 付费 Workers 计划；guest RAM 默认 64 MiB，冷启动 1.4-2.1 秒。",
+   "highlights": [
+    "每个 Durable Object 按名称对应一台机器，根磁盘存于对象 SQLite，重启后文件保留，可用 ?reset=1 重启",
+    "guest TCP 经 Cloudflare connect() 套接字出站，apk add、curl、wget 可用；HTTP 经 fetch() 转发",
+    "支持 Alpine 只读基础镜像 + overlayfs 写入，支持 jq、curl、wget 等 CLI 工具"
+   ],
+   "use_cases": [
+    "为 agent、测试运行或用户按名称创建一次性 Linux 环境",
+    "跨会话保留已安装包和文件的持久化临时机器",
+    "在 Worker 旁边运行普通 CLI 工具而无需容器"
+   ]
+  },
+  "sha": "5cca1a33eea8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

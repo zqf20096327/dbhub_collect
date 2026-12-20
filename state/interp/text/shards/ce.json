@@ -3757,5 +3757,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f824b51c681e": {
+  "identity": {
+   "one_liner": "Chainlink 预言机网络的核心节点与合约实现，连接链上链下计算。",
+   "review": "本仓库包含 Chainlink 核心节点（打包的二进制程序）与相关合约，供运行去中心化预言机网络的节点操作者使用。节点用 Go 构建，需 Postgres（≥15）和开放的以太坊 WebSocket 连接，提供 Docker 镜像、UI、CLI 及通过 REST API 集成的外部适配器扩展机制，官方镜像可用 cosign 验证。",
+   "highlights": [
+    "核心节点为可打包运行的二进制，各主要版本提供预构建 Docker 镜像，并支持用 cosign（OIDC keyless 签名）验证官方发布镜像",
+    "通过外部适配器（External Adapters）以 REST API 集成自定义计算与专用 API，支持插件机制扩展",
+    "需要连接任意以太坊系网络的执行客户端（Geth、Besu 等，需配置 chain ID），默认监听 6688 端口并提供 UI 与远程 CLI"
+   ],
+   "use_cases": [
+    "节点操作者部署并运行 Chainlink 预言机节点，参与去中心化预言机网络",
+    "智能合约开发者通过 Jobs 与外部适配器为合约接入链下数据与自定义计算",
+    "开发者从源码构建节点或针对功能分支/PR 构建测试用 Docker 镜像进行本地开发测试"
+   ]
+  },
+  "sha": "f824b51c681e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a653e3517aa2": {
+  "identity": {
+   "one_liner": ".NET 下的 LINQ 数据库访问库，将 LINQ 表达式编译为类型安全的 SQL 查询",
+   "review": "LINQ to DB 是一个面向 .NET 开发者的 LINQ 数据库访问库，支持 SQL Server、MySQL、PostgreSQL、ClickHouse、DB2、Firebird、Informix 等多种数据库。它通过 LINQ 表达式而非拼接字符串来构建查询，由 C# 编译器检查查询代码。无变更跟踪机制，需开发者自行管理；POCO 映射支持特性、Fluent 配置和推断三种方式，可经 NuGet 安装使用。",
+   "highlights": [
+    "提供显式 Join 语法、CTE、批量复制/插入、窗口/分析函数和 Merge API 等查询能力",
+    "支持通过映射特性、Fluent MappingSchema 或命名推断三种方式配置 POCO 到数据库表的映射",
+    "提供 linq2db.cli dotnet 工具，可从数据库生成 POCO 类"
+   ],
+   "use_cases": [
+    "在 .NET 或 F# 项目中以 LINQ 表达式方式编写数据库查询",
+    "需要执行批量插入、CTE、窗口函数或 Merge 等数据库操作的场景",
+    "在 ASP.NET Core 项目中结合依赖注入使用，或配合 linq2db.EntityFrameworkCore 在 EF Core 项目中调用其查询功能"
+   ]
+  },
+  "sha": "a653e3517aa2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb46c57a3ff5": {
+  "identity": {
+   "one_liner": "将 SQLite 数据库自动暴露为 REST API 和实时 WebSocket 服务的命令行工具",
+   "review": "Soul 是一个命令行工具，读取指定的 SQLite 数据库文件后自动在指定端口生成 REST API 与 WebSocket 服务。支持 Docker 或 npm 全局安装运行，可选启用基于 JWT 的登录、注册和表级授权模式。默认分页上限 1000、批量操作上限 100，CORS 通配符时跨域凭证被禁用。",
+   "highlights": [
+    "单条命令将 SQLite 数据库转换为 REST API 与 WebSocket 实时服务，支持通过 -a 参数启用 JWT 认证模式",
+    "提供 updatesuperuser 命令管理超级用户，认证模式包含 _users、_roles 等内置授权表",
+    "支持扩展机制（如托管静态内容），运行时在 /api/docs 提供接口文档，并可通过环境变量配置分页、批量操作、WebSocket 负载等限制"
+   ],
+   "use_cases": [
+    "为现有 SQLite 数据库快速生成 CRUD REST 接口供前端或脚本调用",
+    "需要浏览器实时订阅数据变更的场景，通过 WebSocket 端点 /ws/tables/ 使用",
+    "需要登录注册和表级权限控制的单文件数据库应用后端"
+   ]
+  },
+  "sha": "fb46c57a3ff5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50f23b98fe6c": {
+  "identity": {
+   "one_liner": "开源日志浏览器，直连 ClickHouse、StarRocks、Kubernetes 与 Docker，含权限、查询护栏与审计日志。",
+   "review": "Telescope 是一个自托管的日志浏览器，在日志所在位置读取 ClickHouse、StarRocks、Kubernetes 和 Docker 中的数据，不迁移数据。它通过 Web 界面、gRPC API 和 MCP 三种入口服务人、脚本与 AI 代理，并配套角色权限、查询护栏与审计日志。快速启动的 docker-compose 使用固定密钥和密码，仅适用于试用，不能用于生产部署。",
+   "highlights": [
+    "提供统一查询语言 FlyQL，支持列名与值补全，可按相同方式寻址 JSON 字符串、map、数组等嵌套数据",
+    "角色可绑定到全局、连接或数据源级别，支持服务账户与带过期时间的 API 令牌，无超级用户",
+    "单静态二进制运行，PostgreSQL 是唯一外部依赖，提供 Prometheus 指标与 Helm chart 部署"
+   ],
+   "use_cases": [
+    "团队在统一界面查询分散在 ClickHouse、StarRocks、Kubernetes 或 Docker 中的日志",
+    "通过 gRPC API 和 API 令牌将日志查询集成到自动化脚本中",
+    "让 AI 代理通过 MCP 以 API 密钥或 OAuth 访问日志查询能力"
+   ]
+  },
+  "sha": "50f23b98fe6c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a52e872286b": {
+  "identity": {
+   "one_liner": "单可执行文件的 PostgreSQL，数据库封装为 .pgdb 目录，经 h9 轻量虚拟化运行",
+   "review": "minipg 是一个 Zig 编写的单二进制工具，内嵌 postgres:18-alpine 镜像，通过 h9 库在宿主机 hypervisor 上直接运行 Alpine 的 Postgres 二进制，无需 Docker 或 Linux 内核。数据库以 .pgdb 目录形式存在，可像文件夹一样复制。提供 shell、dump/restore、run 等命令。README 注明项目处于早期，h9 为研究原型，不建议存放无法重建的数据。",
+   "highlights": [
+    "单可执行文件内嵌 Postgres 18 根文件系统，通过 .lock 保证每个 .pgdb 仅运行一个服务进程，空闲 60 秒自动停止",
+    "提供 shell、serve、url、env、run、dump、restore、exec 等命令；客户端通过 SCRAM 和生成密码认证",
+    "支持其他 Postgres 大版本（按需下载并按 sha256 digest 校验缓存），可在 CI 中以静态二进制运行，无需特权"
+   ],
+   "use_cases": [
+    "本地开发和测试中需要即开即用的 PostgreSQL 实例，数据以目录形式随项目存放",
+    "CI 流水线（如 GitHub Actions）中运行依赖 PostgreSQL 的测试",
+    "需要 pg_dump/pg_restore 等官方工具配合 .pgdb 目录进行备份恢复"
+   ]
+  },
+  "sha": "3a52e872286b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2daf7c57e91": {
+  "identity": {
+   "one_liner": "项目本地 Agent 遥测工具，事件经扩展/钩子采集存入 SQLite",
+   "review": "atel 是一个记录 AI 编码代理（Pi、omp、Codex）会话事件的 CLI 工具，数据以 SQLite 形式存储在各项目的 .atel/ 目录中，随代码一起迁移。使用者可通过 sessions、timeline、actions 等命令查询工具调用参数与结果，用于事后审查代理行为或将其过程固化为确定性工具。它通过扩展和钩子 API 记录，不能捕获脚本内部的文件读写与网络请求，且不脱敏敏感信息。",
+   "highlights": [
+    "支持记录 Pi、omp、Codex 及自定义 harness 上报的事件，统一存入项目内 .atel/events.sqlite",
+    "提供 sessions、summary、timeline、actions 等命令查询工具调用的参数与返回结果，并支持 scope 划定会话范围",
+    "存储为 SQLite，可脱离原机器配置直接查询，也可用 SQL 自行构建查询；可通过 ATEL_PI_* 环境变量控制记录内容的类别"
+   ],
+   "use_cases": [
+    "回溯查看代理会话中工具调用的参数、结果与出错过程，用于比较多次调用差异",
+    "分析重复操作模式，评估是否将代理的某段流程固化为确定性工具或技能",
+    "将项目代理历史随代码库迁移到其他机器，在项目维度隔离各项目的遥测数据"
+   ]
+  },
+  "sha": "e2daf7c57e91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "620d1e6ecd0c": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 Rust 版 DynamoDB 模拟器，可嵌入、编译为 WASM",
+   "review": "Dynoxide 是用 Rust 编写、以 SQLite 为存储的 DynamoDB 模拟器，面向本地开发、测试和 CI 场景。它以单个静态二进制分发，提供 HTTP 服务、面向编码代理的 MCP 服务、Rust/iOS 嵌入库和 WebAssembly 浏览器版本；项目通过公开的 Parity Suite 一致性测试套件对照真实 AWS 进行验证。README 注明其不是生产环境替代品，全局表、Kinesis 流式等云专属操作未实现。",
+   "highlights": [
+    "实现 DynamoDB API，覆盖表、条目、查询扫描、批量操作、事务、PartiQL、Streams、TTL、备份与时间点恢复，支持 GSI/LSI 与表达式语法",
+    "支持多种运行形态：HTTP 服务器、MCP 服务器、可嵌入 Rust/iOS 的库、WebAssembly 浏览器构建，以及 npm、pip、Homebrew、Cargo、Docker 和 GitHub Action 分发",
+    "通过公开的 Parity Suite 套件对真实 AWS 持续验证一致性，并提供实时通过率数据"
+   ],
+   "use_cases": [
+    "为使用 DynamoDB SDK 的应用提供本地开发和集成测试环境",
+    "在 CI 流水线（如 GitHub Actions）中运行依赖 DynamoDB 的测试套件",
+    "在 Rust 测试中通过嵌入式模式直接调用 API，或在浏览器端通过 WebAssembly 运行"
+   ]
+  },
+  "sha": "620d1e6ecd0c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "29593c3c5590": {
+  "identity": {
+   "one_liner": "洛杉矶县在售与出租房源的每周更新交互地图（基于 Dash/Leaflet）",
+   "review": "WhereToLive.LA 是展示洛杉矶县在售与出租房源的交互式地图网站，每周更新一次房源数据。它使用 BeautifulSoup 抓取 MLS 图片与链接，GeoPy 通过 Google Maps API 地理编码，数据经 Pandas 处理后写入 SQLite 表，前端用 Dash Leaflet 渲染地图标记。提供 Docker 与 uv 两种运行方式，并附带 MCP 服务端指南。",
+   "highlights": [
+    "每周作业构建并发布 SQLite 房源表，地图以 Dash Leaflet 渲染标记",
+    "使用 BeautifulSoup 抓取 MLS 图片与链接，ImageKit 实时调整图片尺寸，GeoPy 经 Google Maps API 地理编码",
+    "提供无状态 MCP `2026-07-28` 协议端点，并保留 Dash `2025-11-25` 初始化传输以兼容旧客户端"
+   ],
+   "use_cases": [
+    "在地图上浏览洛杉矶县在售与出租房源位置",
+    "通过 MCP 客户端（如 Claude、Hermes）接入房源查询端点",
+    "作为 Dash + Leaflet + GeoPandas 数据可视化项目的部署与构建参考"
+   ]
+  },
+  "sha": "29593c3c5590",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44e2daf4e7aa": {
+  "identity": {
+   "one_liner": "自托管AI叙事人Web应用，用于运行《黑暗世界》编年史跑团",
+   "review": "ShadowRealms AI 是一个自托管的 Web 应用，用于以 AI 叙事人运行《黑暗世界》编年史，支持 Classic（oWoD Revised）和 V5 两种规则版本，界面和叙事人支持英语与希腊语。部署依赖 Linux 主机上的 Docker Compose、LM Studio 与 Ollama 本地模型，骰子由服务器掷出，注册需邀请码；官方建议使用 NVIDIA GPU，模型加载需较大显存（32k 上下文约 12 GB VRAM）。",
+   "highlights": [
+    "按编年史选定 Classic 或 V5 规则，服务器从角色卡计算骰池并发布真实骰子结果",
+    "通过 LM Studio/Ollama 运行本地 LLM，配合 ChromaDB 中 bge-m3 嵌入实现长期记忆与规则书检索",
+    "可选 speech 容器提供 Piper/Pocket TTS 朗读与 Whisper 转写，支持英语/希腊语互译"
+   ],
+   "use_cases": [
+    "线上跑团团：用 Discord 风格聊天室与 AI 叙事人进行 Classic 或 V5 编年史",
+    "无法使用云 API 或希望对话数据留在本机的主持者",
+    "英语与希腊语混合玩家的多语言团，含语音朗读、录音转写与翻译"
+   ]
+  },
+  "sha": "44e2daf4e7aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ba1b684fa1f2": {
+  "identity": {
+   "one_liner": "单容器自托管 IT 工单系统，集成 Snipe-IT 与 Teams",
+   "review": "一个自托管 IT 工单系统，提供带优先级与 SLA 计时的工单队列，支持事件/请求两类工单。面向地方政府、学校等小型 IT 团队，可连接 Snipe-IT 资产库存与 Microsoft Teams。运行方式为单 Docker 容器加 SQLite 文件存储，无需外部数据库；README 注明部分集成仅在替代服务上测试过，CJIS 锁只在应用内隐藏工单，并非 CJIS 认证。",
+   "highlights": [
+    "工单队列含优先级、SLA 首响与解决目标计时、业务时间历，支持工单合并、批量编辑与坐席负载分配",
+    "集成 Snipe-IT（关联资产、回写备注）与 Microsoft Teams（Adaptive Card 告警、频道内 @HelpDesk 建单），并提供 REST API、签名 Webhooks 与 Intune 设备操作",
+    "提供自助请求门户、满意度调查、报表（数量/SLA 达成/满意度）及可选本地托管模型的 AI 辅助功能，默认关闭"
+   ],
+   "use_cases": [
+    "小型 IT 团队（政府、学校）的内部工单处理与 SLA 管理",
+    "已使用 Snipe-IT 做资产管理的组织，将设备与工单关联",
+    "通过 Uptime Kuma/Prometheus Alertmanager 等监控工具自动开单的场景"
+   ]
+  },
+  "sha": "ba1b684fa1f2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de08dc932aae": {
+  "identity": {
+   "one_liner": "1С:Напарник API 的自托管网关与 Web 管理台，Go+SQLite 单二进制",
+   "review": "该项目是一个面向「1С:Напарник разработчика」公开 API 的独立网关和管理界面，接受 IDE 与代理的请求并转换为 OpenAI/Responses/Anthropic/Gemini 兼容格式返回。面向多机开发与组织内团队使用，提供 IDE 令牌签发、请求日志、配额监控与多用户权限管理；README 提示单人单机场景可用其 naparnik-relay 替代。MIT 许可仅覆盖网关代码，服务使用受权利人条款约束。",
+   "highlights": [
+    "在同一端口提供 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 和 Gemini 四种协议端点，支持普通与 SSE 响应、tools 双向透传和 usage",
+    "密钥与令牌值以 AES-GCM 加密存储，令牌按哈希校验，可签发绑定 API 密钥的独立 IDE 令牌",
+    "内置请求日志（含最近用户消息、延迟、token 统计、CSV 导出）、按密钥的用量监控与阈值通知（Telegram/Mattermost/Яндекс Мессенджер/JSON webhook）"
+   ],
+   "use_cases": [
+    "团队多人共用 1С:Напарник API 密钥、需按用户签发独立 IDE 令牌的组织内部署",
+    "在 Cline、Claude Code、Codex CLI、Gemini CLI 等客户端中接入 Напарник API",
+    "需要查看请求日志、配额余量和用量统计的运维管理场景"
+   ]
+  },
+  "sha": "de08dc932aae",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c834b2740058": {
+  "identity": {
+   "one_liner": "自托管的宠物喂食与体重记录应用，以单容器加单个 SQLite 文件运行。",
+   "review": "Bowl & Belly 是一个自托管 Web 应用，用于记录宠物（猫、狗、兔子等）的喂食、卡路里、体重和饮水。它提供基于 AAHA 指南或自设的每日卡路里目标、库存管理、Insights 日/周/月视图和多宠物家庭模式。技术栈为 React、Hono 与 SQLite，以单个 Docker 容器部署，全部数据存于 /data 卷。适合想自行托管宠物健康记录的用户。",
+   "highlights": [
+    "记录每次喂食的克数或份量，按 AAHA 指南或自设目标显示当日卡路里摄入",
+    "支持体重趋势、可选的逐宠物饮水估算、食物库存扣减与日/周/月视图",
+    "单容器部署，数据全部存于 /data 卷中的单个 SQLite 文件，支持定时备份与恢复流程"
+   ],
+   "use_cases": [
+    "多宠物家庭追踪每日喂食量、卡路里目标与体重变化",
+    "需要记录宠物饮水量并在偏离日常水平时获得提示",
+    "通过 Docker/Podman 在 NAS 或服务器上自托管并以手机主屏 PWA 方式使用"
+   ]
+  },
+  "sha": "c834b2740058",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12331851f4eb": {
+  "identity": {
+   "one_liner": "内嵌于 VS Code 的 RayforceDB 开发环境扩展，提供实例管理与 Rayfall 语言支持。",
+   "review": "该扩展在 VS Code 内为 RayforceDB 提供开发环境：可查看并连接本地/远程实例并持久化保存连接，通过 REPL 面板执行 Rayfall 命令、访问环境变量，并支持对连接实例的环境变量进行内省。面向使用 RayforceDB 与 Rayfall 语言的开发者。可通过 VS Code Marketplace 或 OpenVSX Registry 安装，采用 MIT 许可证。",
+   "highlights": [
+    "实例管理器支持连接本地与远程 RayforceDB 实例，连接可分文件夹组织并持久保存",
+    "内置交互式 REPL 面板，用于执行 Rayfall 命令，提供环境变量访问与自动补全",
+    "提供 Rayfall 语言支持，包括自动补全、.rfl 文件语法高亮与自定义文件图标"
+   ],
+   "use_cases": [
+    "在 VS Code 中管理多个本地或远程 RayforceDB 实例连接",
+    "通过 REPL 执行 Rayfall 命令并检查已连接实例中定义的环境变量",
+    "编写和维护 .rffl（Rayfall）源文件并借助语法高亮与补全进行开发"
+   ]
+  },
+  "sha": "12331851f4eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b54dd7b5e657": {
+  "identity": {
+   "one_liner": "基于 PHP、SQLite 与原生 JavaScript 的自托管轻量消息平台",
+   "review": "PocketChat 是一个自托管的 PHP/SQLite 消息平台，无需 Node.js、Composer、MySQL 或 Docker，面向使用共享主机（如 DirectAdmin）的用户。通过 install.php 完成安装并自动建库，数据目录存放在 public_html 之外。消息以明文存于数据库、无端到端加密，接收采用轮询而非推送。",
+   "highlights": [
+    "支持私聊、群组、频道、用户管理与媒体分享，安装时自动创建 SQLite 数据库",
+    "密码以 Argon2id 或 bcrypt 哈希存储，内置登录尝试限制、CSRF 防护、服务端验证与可撤销会话",
+    "数据库与上传文件存放在 web 根目录之外，仅要求 PHP 8.1+ 与 PDO_SQLite、fileinfo、OpenSSL 扩展"
+   ],
+   "use_cases": [
+    "在 DirectAdmin 等共享主机上部署私有消息平台",
+    "需要不依赖 MySQL/Docker 的单文件级 SQLite 消息服务",
+    "自建小型内部通信群组与频道"
+   ]
+  },
+  "sha": "b54dd7b5e657",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "423c26a64b66": {
+  "identity": {
+   "one_liner": "面向 PostgreSQL 的类型安全异步 ORM，用 Pydantic 建模并由 Rust 编译查询。",
+   "review": "Sway ORM 是一个仅支持 PostgreSQL 的 Python 异步 ORM，基于 Pydantic v2 模型定义，通过 PyO3 调用 Rust 实现查询编译与迁移规划，底层使用 Psycopg 3 异步驱动。要求 PostgreSQL 18+ 与 Python 3.15+，连接时检查服务器版本。提供 filter 查询、关联预取、事务与嵌套保存点、迁移命令及 LISTEN/NOTIFY 订阅等功能，MIT 协议开源。",
+   "highlights": [
+    "使用 Pydantic v2 模型，提供经 mypy、pyright、ty 检查的生成类型存根",
+    "通过 PyO3 使用 Rust 实现查询编译与迁移规划，以 Psycopg 3 异步执行查询",
+    "支持 PostgreSQL 原生特性：JSONB、数组查找、复合主键、TimescaleDB 声明式超表及 LISTEN/NOTIFY 订阅"
+   ],
+   "use_cases": [
+    "使用 FastAPI 且需与数据库生命周期集成的异步 PostgreSQL 应用",
+    "需要类型提示检查与 Pydantic 序列化结合的 Python 数据层项目",
+    "使用 TimescaleDB、PgBouncer 或依赖迁移依赖管理的 PostgreSQL 项目"
+   ]
+  },
+  "sha": "423c26a64b66",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b09db1da4b70": {
+  "identity": {
+   "one_liner": "在 SQLite 上实现 openCypher 图查询语言的扩展，将 Cypher 翻译为 SQL 执行",
+   "review": "Cypherlite 为 SQLite 添加 Cypher 图查询能力，图数据存储在普通表中，Cypher 语句先翻译成 SQL 再由 SQLite 查询规划器执行，SQL 与 Cypher 共享同一数据库文件和事务机制。适用于需要在单一文件数据库中混合关系表与图遍历的场景。提供命令行 shell、C 库、Python 和 Node.js 绑定，通过 make/nmake 从源码构建，也可下载 Windows 与 Linux 预编译包。其实现方式是在 SQLite 解析器入口处插入钩子，未修改上游 SQLite 代码。",
+   "highlights": [
+    "通过 openCypher TCK 官方兼容性测试 3878/3897 个场景（99.5%），245 个参考示例全部通过",
+    "Cypher 语句翻译为 SQL 执行，图数据存储在普通表中，可用 SQL 直接连接查询（cypher_nodes 表配合 json_extract）",
+    "提供 cypherlite shell、C 静态/动态库、Python（ctypes）和 Node.js 绑定，以及支持 CSV/JSON 批量导入的 cypher-import.py 工具"
+   ],
+   "use_cases": [
+    "在单个 SQLite 数据库文件中同时管理 SQL 表和图节点/关系数据",
+    "需要用 Cypher 做图遍历（路径查找、变长路径、最短路径）同时用 SQL 做聚合连接分析的场景",
+    "通过 Python、Node.js 或命令行在现有 SQLite 工作流中引入图查询能力"
+   ]
+  },
+  "sha": "b09db1da4b70",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bd5c4473816": {
+  "identity": {
+   "one_liner": "基于 TiDB 混合检索与 Bedrock 生成的本地 RAG 学习应用",
+   "review": "ContextFlow RAG 是一个本地运行的教学项目，以 TiDB 存储商品、文档与向量数据，检索到的证据交给 Amazon Bedrock 生成回答。面向按 step-by-step-process.md 逐步搭建的学习者，README 本身是首次构建成功后的重启清单。使用 uv 管理 Python 3.12 环境，依赖 AWS SSO 配置；认证为单机本地令牌机制，多用户、分布式等能力未包含。",
+   "highlights": [
+    "在 TiDB 中结合关系表、向量与全文索引进行混合检索",
+    "检索评估脚本 evaluate.py 可离线运行，--generate-answers 时调用 Bedrock 生成回答",
+    "提供 pytest 单元测试、ruff、mypy 等离线检查命令"
+   ],
+   "use_cases": [
+    "AWS Immersion Day 式的 TiDB 混合检索实践学习",
+    "本地搭建带令牌认证的单机 RAG 演示应用",
+    "对检索结果做评估并可选地验证 Bedrock 生成流程"
+   ]
+  },
+  "sha": "1bd5c4473816",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

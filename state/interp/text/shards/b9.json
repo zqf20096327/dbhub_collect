@@ -3693,5 +3693,401 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "635bc75fa9cf": {
+  "identity": {
+   "one_liner": "自托管数据库备份工具，支持 PITR 与恢复验证",
+   "review": "Databasus 是 Apache 2.0 开源的自托管备份工具，为 PostgreSQL、MySQL、MariaDB、MongoDB、SQLite 及文件目录提供定时备份。核心机制包括物理备份（全量+增量+WAL 流实现时间点恢复）、逻辑转储、真实恢复验证（启动容器实际还原并输出各表行数报告），以及多存储目标、AES-256-GCM 加密和多通道通知。通过 Docker 或 Helm 部署，面向需要管理数据库备份的开发与运维团队。",
+   "highlights": [
+    "支持物理备份（全量、增量、WAL 流）与逻辑转储，实现 Point-in-Time Recovery，并兼容 Patroni/CloudNativePG 主切换后的时间线变化",
+    "提供真实恢复验证：启动数据库容器执行还原，生成逐表行数报告，可在每次备份后或按计划触发",
+    "支持本地、S3、Azure Blob、FTP、SFTP 等多存储目标同写，含时间段/数量/GFS/容量上限等保留策略与 AES-256-GCM 加密"
+   ],
+   "use_cases": [
+    "需要 PITR 与近零数据丢失目标的 PostgreSQL 生产库灾难恢复（含 Patroni、CNPG 集群及 Neon、Supabase 托管库）",
+    "多数据库环境（MySQL、MariaDB、MongoDB、SQLite）统一配置定时备份、保留策略与多云存储副本",
+    "需要工作空间、角色权限、审计日志与 Telegram/Slack 等通知集成的团队备份管理"
+   ]
+  },
+  "sha": "635bc75fa9cf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c014819b844": {
+  "identity": {
+   "one_liner": "基于 Spring Boot + MyBatis 的个人博客系统，集成 OpenAI 内容辅助与 Redis 缓存。",
+   "review": "该项目用 Spring Boot 2.7、MyBatis、MySQL、Redis 和 Thymeleaf 实现个人博客，包含 Markdown 编辑、草稿、评论、留言板与后台管理面板，并提供基于 OpenAI 的摘要生成、标签推荐与文章评分（未配置 AI Key 时自动降级为默认行为）。默认账号 admin/admin123，README 提示公开部署前需移除示例账号。适用于学习 Spring Boot 全栈开发或作为个人博客部署。",
+   "highlights": [
+    "AI 功能包含自动摘要、标签推荐、文章质量评分与关键词搜索，未配置 API Key 时回退到默认行为，不报错",
+    "支持 Docker Compose 一键部署，含健康检查端点，MySQL 与 Redis 仅在 Compose 网络内可达",
+    "内置 BCrypt 密码加密、MyBatis 参数化查询、登录拦截器、Bean Validation 输入校验及企业微信 webhook 异常通知"
+   ],
+   "use_cases": [
+    "学习 Spring Boot + MyBatis 全栈项目结构与各组件整合方式",
+    "部署个人博客，含后台管理、评论与留言板功能",
+    "在项目基础上进行二次开发，如接入其他 AI 模型或扩展内容管理功能"
+   ]
+  },
+  "sha": "4c014819b844",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec139c7416f9": {
+  "identity": {
+   "one_liner": "基于 Node.js 与 Express 的 PostgreSQL 用户管理 RESTful API",
+   "review": "该项目实现了一个连接 PostgreSQL 数据库的 RESTful API，提供用户增删改查、JWT 认证、基于角色的访问控制和密码重置（经 SendGrid 发送邮件）等端点。数据库采用软删除，密码以哈希形式存储。文档由 Swagger 自动生成于 /api-docs，测试使用 Mocha 与 Chai。安装需先配置 db.js 中的数据库连接并执行建表 SQL。",
+   "highlights": [
+    "提供用户 CRUD 端点及登录、忘记密码、重置密码接口，支持 JWT 认证与基于角色的访问控制",
+    "集成 Swagger 生成在线 API 文档，服务器默认运行于 localhost:3000",
+    "包含软删除机制与基于 Mocha/Chai 的单元测试"
+   ],
+   "use_cases": [
+    "学习 Node.js/Express 与 PostgreSQL 结合的 API 开发流程",
+    "作为需要用户认证和角色控制的应用后端参考实现",
+    "需要在线 API 文档（Swagger）以便浏览器中测试接口的项目"
+   ]
+  },
+  "sha": "ec139c7416f9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27a2aeaa45a2": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的本地优先持久记忆 MCP 服务器，含语义检索与夜间整理",
+   "review": "Mnemo Cortex 是为 AI Agent 提供持久记忆的 MCP 服务器，运行于本地，无云依赖。它将保存内容分为两层：推理模型分类的 Tier 1 智能笔记（八类）与默认召回中排除的 Tier 2 会话日志；另提供结构化事实键值存储、带篡改检测的内存账本、加密 USB 同步与 Agent 间消息。安装支持 Claude Desktop 一键 .mcpb 包、robot.info/robot.install 非交互安装；ChatGPT 通过 REST 网关而非 MCP 接入，需 Plus 及以上。",
+   "highlights": [
+    "支持 MCP（stdio）与 REST 接入，兼容 Claude Code/Desktop、LM Studio、AnythingLLM 等任意本地 MCP 客户端",
+    "保存时双层分类：Tier 1 分类智能笔记（八类）优先召回，Tier 2 原始会话日志完整存档且默认排除于召回",
+    "提供语义搜索、键值结构化事实（三态置信度）、防篡改 Memory Ledger、AES-256 加密 USB 同步与 A2A 兼容的 Agent 间消息"
+   ],
+   "use_cases": [
+    "为多台机器上的多 Agent 团队提供跨会话、跨 Agent 的共享记忆",
+    "需要精确查询实体属性/配置时用结构化事实，语义检索场景用深度召回",
+    "无云环境下的本地优先记忆管理，双机间可通过加密 USB 同步记忆"
+   ]
+  },
+  "sha": "27a2aeaa45a2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c0ddb47a7f7": {
+  "identity": {
+   "one_liner": "终端数据库客户端，将 SQL 编辑器、visidata 表格与管道语言整合于一体。",
+   "review": "DbCls 是一个运行于终端的数据库客户端，内置带语法高亮和模式感知补全的 SQL 编辑器，查询结果以 visidata 交互表格打开，可过滤、排序、透视与绘图；并通过 `|` 链接步骤的管道语言支持 SQL、Python、循环和运行中提示。适用于需要在终端内编写并处理多步查询任务的用户。支持 MySQL、PostgreSQL、ClickHouse、SQLite，Cassandra/ScyllaDB 通过插件加载，可通过 pip 安装，需 Python 3.10 以上。",
+   "highlights": [
+    "提供带语法高亮与模式感知自动补全的 SQL 编辑器，支持命令面板、SQL 美化和只读模式",
+    "查询结果以 visidata 表格打开，支持过滤、排序、透视、频率表、跨表引用和终端内图表",
+    "管道语言在 .sql 文件中以 `|` 链接 SQL、Python、正则过滤、循环、变量等步骤，支持运行中途提示"
+   ],
+   "use_cases": [
+    "在终端中编写和执行 SQL 查询并以交互表格浏览、过滤和透视结果",
+    "在单个 .sql 文件中编写多步骤任务，如从查询收集 id、对多个分片执行并显示进度",
+    "通过配置文件管理多个数据库连接，每个连接以独立标签页打开"
+   ]
+  },
+  "sha": "7c0ddb47a7f7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25ad6b22934c": {
+  "identity": {
+   "one_liner": "基于离线 schema 快照的 PostgreSQL MCP 服务器与 CLI",
+   "review": "dryrun 提供 CLI 和 MCP server 两种形态：CLI 连接 PostgreSQL 采集完整目录（表、索引、约束、RLS、触发器等）写入 .dryrun/history.db 快照，之后所有分析离线进行，包含 20+ lint 规则、13 条结构审计规则、迁移锁与改写检测、基于 libpg_query 的查询校验及快照 diff。MCP server 读取同一快照，通过 stdio 暴露 9 个工具供 AI 助手调用，全程不需数据库凭据。要求 PostgreSQL 15+，提供 Homebrew、npm、源码三种安装方式。",
+   "highlights": [
+    "CLI 采集完整 PostgreSQL 目录生成离线快照，支持 lint、迁移锁分析、查询校验与快照 diff",
+    "MCP server 通过 stdio 暴露 9 个工具，读取快照工作，无需数据库连接与凭据",
+    "setup 命令可自动检测 Claude Code、Cursor、OpenCode、Codex、Zed 并写入 MCP 配置"
+   ],
+   "use_cases": [
+    "让 AI 编码助手在生成 SQL 前获取 schema 结构、约束与统计信息",
+    "在 CI 或无生产凭据环境中离线执行 schema lint 与迁移安全检查",
+    "一人采集快照后推送到仓库，团队成员离线拉取使用"
+   ]
+  },
+  "sha": "25ad6b22934c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55a45e3f94eb": {
+  "identity": {
+   "one_liner": "Django迁移缓存工具，通过复用数据库转储文件跳过已执行的迁移",
+   "review": "这是一个Django应用，提供migrateci命令，将迁移完成后的数据库状态转储为migrateci-*缓存文件，再次运行时直接加载转储而无需重跑迁移，支持pytest-django插件方式与并行测试。支持MySQL、PostgreSQL、sqlite3和Oracle（Oracle无并行测试）。注意：sqlite3默认内存测试库不适用，需配置测试库名；各数据库需安装对应的客户端转储工具。",
+   "highlights": [
+    "提供migrateci管理命令与pytest-django插件（--migrateci），生成并复用migrateci-*转储文件",
+    "支持Django test --parallel与pytest-xdist并行测试，可通过MIGRATECI_PARALLEL按进程数建库",
+    "存储后端可配置（如django-storages的S3），配合MIGRATECI_DEPTH实现仅运行新增的部分迁移"
+   ],
+   "use_cases": [
+    "CI流水线中运行Django测试时复用已测试过的数据库状态",
+    "本地开发中缓存迁移结果，配合--keepdb或--reuse-db避免重复迁移",
+    "使用外部存储（如S3）在多次CI运行间共享迁移缓存"
+   ]
+  },
+  "sha": "55a45e3f94eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "648e8f4a1cc7": {
+  "identity": {
+   "one_liner": "Go 编写的 MCP 服务器，用易记代号存取提示词等文本条目",
+   "review": "Watchword 是一个 MCP 服务器，让 AI 助手将提示词、代码片段等文本以简短代号（如 falcon）存储并在会话间检索，适用于与 LLM 协作的开发者和团队。基于 Go 实现，支持 SQLite、PostgreSQL 和 libSQL/Turso 三种后端，运行于 stdio、SSE 或 Streamable HTTP 传输。内置 TTL 过期机制，条目过期后可通过 restore_entry 恢复；数据库后端切换仅改配置，但无自动数据迁移。",
+   "highlights": [
+    "提供 10 个 MCP 工具，覆盖条目的存储、检索、SQL LIKE 搜索、列表、恢复、删除及基于 S3 预签名 URL 的文件上传下载（单文件上限 1GB，兼容 AWS S3 和 Cloudflare R2）",
+    "关键词冲突时自动追加数字后缀（如 rabbit → rabbit2），条目支持可配置 TTL 过期（ttl_hours: 0 表示不过期）",
+    "支持 Bearer token 与 JWT/JWKS 认证，按条目记录 created_by（来自 JWT 身份声明或命名静态令牌），并提供 Kubernetes 存活/就绪探针端点"
+   ],
+   "use_cases": [
+    "在多次 LLM 会话之间持久保存常用提示词、模板和代码片段，并通过代号快速召回",
+    "部署为远程共享存储服务（HTTP 传输 + PostgreSQL/Turso），供多客户端或服务账号通过命名令牌访问",
+    "通过配套的 watchword-gateway 本地代理连接 Claude Code，由网关注入凭据（静态令牌、Keychain/1Password 命令或 OAuth 2）并转发预签名文件链接"
+   ]
+  },
+  "sha": "648e8f4a1cc7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f10ef6c0dc15": {
+  "identity": {
+   "one_liner": "终端离线营养追踪器，提供键盘驱动的 TUI 和可脚本化 CLI",
+   "review": "Nutriterm 是用 Rust 编写的终端营养追踪工具，基于 SQLite 在本地存储饮食日记，可离线搜索并记录 13,324 种食物和补充剂的热量与营养素。用户通过 ratatui 风格的键盘 TUI 记录餐食、查看趋势图表，也可用 CLI 命令写入日记并输出 JSON 摘要；支持导入 Cronometer、MyFitnessPal 等导出数据。预编译二进制仅覆盖 Linux x86-64（需 glibc 2.39+）和 Apple silicon macOS。",
+   "highlights": [
+    "默认内置 13,324 条食物目录（7,793 条 USDA SR Legacy、5,332 条 FNDDS 调查食物、199 条补充剂），可选下载 USDA Branded Foods 与 NIH DSLD 数据",
+    "TUI 与 CLI 共享同一本地 SQLite 日记，CLI 支持 search/log/list/summary 等命令并可输出 JSON",
+    "提供 Traces 图表视图（7/14/27/42/90 天区间）、七种主题预设及 --theme/--config 配置方式"
+   ],
+   "use_cases": [
+    "在终端环境中离线记录每日餐食、饮水、体重、睡眠与活动",
+    "通过脚本或管道调用 nutriterm log/summary 自动化记录并生成 JSON 汇总",
+    "导入 Cronometer、MyFitnessPal、Lose It! 或 Open Food Facts 的既有数据继续追踪"
+   ]
+  },
+  "sha": "f10ef6c0dc15",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15551fd4fea5": {
+  "identity": {
+   "one_liner": "SQLx 配套宏库，在 Rust trait 上写 SQL 并自动生成类型安全的数据访问实现。",
+   "review": "sqlx-data 是一个 Rust 宏库，开发者在 trait 方法上用 #[dml] 标注 SQL 语句，宏在编译期生成查询实现，并通过 SQLx 校验 SQL 与数据库 schema 的一致性。支持 PostgreSQL、MySQL、SQLite，返回类型可声明为 T、Option<T>、Vec<T>、元组或流。版本 0.2.0 依赖 SQLx 0.9 与 Rust 1.94+，采用 MIT 许可证，附 hello-world 和 axum-crud-api 示例。",
+   "highlights": [
+    "通过 #[repo] 与 #[dml] 宏在 trait 上定义查询，编译期由 SQLx 基于迁移数据库校验 SQL，可提交 cargo sqlx prepare 元数据并设 SQLX_OFFLINE=true 支持离线构建，也可用 unchecked 跳过校验",
+    "提供 Serial、Slice、Cursor 三种分页策略并自动生成 COUNT(*) 查询，支持 @参数名 命名参数（可重复出现）、{{mustache}} 别名片段、以及自动注入到每个查询的 scope（如软删除、多租户条件）",
+    "支持批插入（重复 VALUES 行并保留 upsert/RETURNING）、Json<T> 结构体序列化、返回 impl Stream 的逐行流式读取、tracing 埋点，以及生成 _with_pool/_with_tx/_with_conn 等执行器变体"
+   ],
+   "use_cases": [
+    "Rust 后端项目（如 Axum）中希望以 trait 方式组织 SQL 查询、由宏生成数据访问层代码的场景",
+    "需要分页列表、游标式无限滚动加载，或通过动态过滤/排序参数构建查询的 Web API 接口",
+    "需要多租户、软删除等全局 WHERE 条件自动应用到仓库内所有查询的业务系统"
+   ]
+  },
+  "sha": "15551fd4fea5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c32163eefdd5": {
+  "identity": {
+   "one_liner": "基于 PHP 与 MySQL 的器官捐献请求管理原型系统",
+   "review": "这是一个用 PHP 与 MySQL 编写的器官捐献管理原型，2021 年 12 月起开发。用户可注册登录、按血型浏览器官请求、提交请求或申请响应匹配请求，并保留私有的捐献记录；管理员面板可查看用户、请求、申请与捐献记录。2026 年维护更新加入密码哈希、会话、参数化查询与 CSRF 校验。README 明确说明仅适用于虚构数据，真实捐献需经授权的移植项目。",
+   "highlights": [
+    "支持用户注册登录、按血组筛选浏览公开请求、提交器官请求及申请响应匹配请求",
+    "提供管理员面板，可查看用户、请求、申请与捐献记录，捐献提交在事务中同步更新请求与申请",
+    "2026 年维护更新使用密码哈希、服务端会话、参数化查询、输入校验与 CSRF 检查，并随附 database.sql 建库脚本"
+   ],
+   "use_cases": [
+    "学习 PHP + MySQLi 全栈开发流程的示例项目",
+    "演示按血组筛选请求、申请匹配与事务写入等业务流程的原型环境",
+    "以虚构数据演练管理员审核、角色授权与数据库迁移操作"
+   ]
+  },
+  "sha": "c32163eefdd5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd989b7020db": {
+  "identity": {
+   "one_liner": "基于 OpenTelemetry、Kafka、ClickHouse 与 Llama 3 的自托管分布式追踪与根因分析平台",
+   "review": "TraceLens 是一个自托管可观测性平台，面向需要跨微服务排障的后端团队。它通过 OpenTelemetry 自动注入 W3C traceparent 收集 span，经 OTel Collector 写入 Kafka 缓冲，再由消费者写入 ClickHouse，配合物化视图预聚合分位数，并用 Llama 3（Groq 或本地 Ollama）对错误 trace 生成根因分析。整套栈包含 15 个 Docker Compose 容器，traces 保留 30 天。",
+   "highlights": [
+    "通过 OpenTelemetry 自动注入/提取 W3C traceparent 头，跨 HTTP 边界传播 TraceId，无需修改业务逻辑",
+    "Kafka 作为采集与存储间的缓冲层，ClickHouse 停机后消费者可从上次提交的 offset 续读；Collector 设 256 MiB 内存上限",
+    "使用 ClickHouse AggregatingMergeTree 物化视图在写入时预聚合 P50/P95/P99 分位数，traces 按 (ServiceName, StartTime) 排序键存储"
+   ],
+   "use_cases": [
+    "需要跨多个微服务关联请求链路、定位错误 span 的排障场景",
+    "搭建自托管链路追踪、服务依赖图与延迟分位数仪表盘",
+    "对错误 trace 自动执行 LLM 根因分析并保留分析历史"
+   ]
+  },
+  "sha": "dd989b7020db",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a819185ff5c": {
+  "identity": {
+   "one_liner": "Neovim 中的 org-mode 与 org-roam 重实现，Tree-sitter 语法加 SQLite 索引",
+   "review": "organ.nvim 是一个在 Neovim 中重新实现 org-mode 与 org-roam 工作流的插件，面向希望用 id 关联笔记、dailies、backlinks 且需要在标准语法下与 Emacs 文件互读的 org 用户。它通过 Tree-sitter 语法（自建仓库，无需 nvim-treesitter）和经 LuaJIT FFI 调用 libsqlite3 的进程内索引运行，无后台守护进程；依赖 Neovim 0.11+、SQLite 3 及构建语法的 C 编译环境，需保持 tablature.nvim 更新以避免表格命令被禁用。",
+   "highlights": [
+    "提供 agenda、capture、refile、archive、clocking、org-roam 节点/dailies/backlinks 等功能，全部命令挂载在单个 :Org 用户命令下",
+    "Emacs 写入的文件可直接读回；organ 写出的文件在不启用其语法扩展（repeater alarm/filter）时保持 Emacs org 有效格式",
+    "内置 9 种导出后端（markdown/html/latex/pdf/beamer/ascii/texinfo/opml/ics），PDF 可经纯 Lua 写入器生成，不依赖 Emacs 或 pandoc"
+   ],
+   "use_cases": [
+    "在 Neovim 中维护 org 任务管理：agenda 视图、TODO 循环、clock 记时、habit、批量操作",
+    "使用 org-roam 式笔记工作流：:ID: 节点链接、每日笔记、backlinks 侧栏、DOT/Mermaid 图导出",
+    "与 Emacs org 用户共享同一批 .org 文件的双编辑器团队场景，以及导出为 markdown/html/pdf 等格式的发布流程"
+   ]
+  },
+  "sha": "3a819185ff5c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3910ae0eeaf2": {
+  "identity": {
+   "one_liner": "基于FastAPI、PostgreSQL与Next.js的多租户云安全平台，评估Azure配置并识别IAM风险",
+   "review": "该项目实现多租户云安全管理，包含账号注册、模拟资源发现、Azure配置检查与IAM风险扫描，支持风险评分、发现项生命周期跟踪及修复审批流程。基于会话Cookie与组织ID实现租户隔离。需要注意：资源发现为模拟演示，未接入真实云环境，也没有独立的云上验证。",
+   "highlights": [
+    "提供四条Azure配置检查规则（存储公共访问、NSG暴露、磁盘加密、Key Vault清除保护），按权重求和计算风险分数，上限100",
+    "支持基于会话认证与组织角色的多租户数据隔离，修复流程包含审批、拒绝与验证状态记录",
+    "提供CISA KEV目录镜像校验与内容寻址发布工作流，使用只读仓库权限"
+   ],
+   "use_cases": [
+    "本地演示与学习多租户CSPM系统的认证、租户隔离与风险评分机制",
+    "以API驱动的工作流演练安全发现项的确认、解决与修复审批流程",
+    "基于合成或用户提交的元数据进行Azure配置检查与IAM风险扫描测试"
+   ]
+  },
+  "sha": "3910ae0eeaf2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6de1ecc3f6d": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 Frappe Bench 命令行工具，支持可恢复更新与健康检查",
+   "review": "rbench 是用 Rust 实现的 Frappe Bench CLI，命令名与 Bench 一致（init、get-app、new-site、start、update、migrate 等），面向使用 Frappe/ERPNext 的开发者与运维者。运维侧提供带日志、可 --resume/--rollback 的更新流程、self doctor 健康检查，且自身代码不调用 sudo；Frappe 及应用的命令按原样转交 Frappe 执行，未重新实现。当前为 v0.1.1 预览版，README 明确建议仅用于测试环境。",
+   "highlights": [
+    "提供 init、get-app、new-site、start、update、migrate 等与 Bench 同名的命令，Frappe/应用命令原样转交 Python 模块执行",
+    "update 保留执行日志，失败后可用 --resume 继续、--rollback 将代码与配置还原（站点数据库不自动回滚）",
+    "包含 rbench self doctor 健康检查、不支持的命令拒绝执行并说明原因、自身代码不调用 sudo"
+   ],
+   "use_cases": [
+    "在测试机器上以 rbench 命令创建和管理 Frappe bench 及 ERPNext、CRM、HRMS 站点",
+    "需要可恢复、可回滚（代码与配置层面）的更新流程的 bench 维护场景",
+    "对 bench 环境做健康检查（self doctor）以及配合脚本使用（退出码语义）的运维场景"
+   ]
+  },
+  "sha": "c6de1ecc3f6d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0dc730c9fa30": {
+  "identity": {
+   "one_liner": "开源个人学习平台，AI 智能体经 MCP 构建课程并跟踪掌握度与复习。",
+   "review": "Startodel 是面向有经验开发者的个人学习平台，不含现成课程库。用户接入自己的 AI 智能体（Claude、ChatGPT 等），由智能体通过 MCP 服务器生成 Track（主题图、课程、测验）并评判答案；平台存储结构、Mastery 等级（0-4）与 Leitner 复习计划，学习进度跨会话保留。技术栈为 Nuxt 4/Vue、PostgreSQL 与 Drizzle ORM，MIT 许可，支持单 Docker 镜像自托管，界面含英文与俄文。",
+   "highlights": [
+    "提供 MCP 服务器（支持 OAuth 与个人 MCP Token），工具覆盖 Track、课程、进度、复习与 Grill 问答",
+    "每个 Topic 维护 0-4 级 Mastery 与 Leitner 复习计划，仪表盘提示下一步",
+    "支持 Public Track 分享（/t/<slug>）、公共资料页与活动热力图"
+   ],
+   "use_cases": [
+    "由自有 AI 智能体基于文档、最佳实践或 GitHub 仓库生成定制学习路径",
+    "以 Grill 口述问答和间隔复习巩固技术主题记忆",
+    "自托管部署或发布可分享的公开 Track"
+   ]
+  },
+  "sha": "0dc730c9fa30",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b3ac39ffc02": {
+  "identity": {
+   "one_liner": "自托管家务与家庭维护循环任务跟踪器，支持轮班与提醒",
+   "review": "Gunkly 是一个用 Go 和 Svelte 编写、以 Docker 容器运行的自托管应用，用于记录周期性家务和家庭维护任务，管理到期时间和成员轮班并发出提醒。它面向家庭共同居住者，支持 SQLite 或 PostgreSQL，内置 MCP 服务器和 Home Assistant 集成，无遥测。项目当前处于 beta 阶段，README 建议升级前备份并固定版本标签。",
+   "highlights": [
+    "支持周期性（按天/周/月/年或日历规则）与一次性任务，可轮换指派、延后、跳过和暂停",
+    "提醒渠道包含 Web Push、邮件及通过 Shoutrrr 的 Discord、Slack、Telegram、ntfy 等，可设静默时段",
+    "提供 REST API、iCal 订阅、Home Assistant 集成和内置 MCP 服务器供 AI 助手列出并完成任务"
+   ],
+   "use_cases": [
+    "家庭或多人共同居住场景中分配与跟踪循环家务",
+    "记录房屋维护事项（如清洁滤网、除水垢）的定期计划与提醒",
+    "通过 MCP 服务器或 API 令牌让 AI 助手、Home Assistant 或脚本查询和完成任务"
+   ]
+  },
+  "sha": "2b3ac39ffc02",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "666222d03298": {
+  "identity": {
+   "one_liner": "基于 Python 终端的 Cowrie 蜜罐日志监控与 SOC 控制台",
+   "review": "ShadowTrace 是一个面向隔离 Linux 实验环境的终端版防御性安全监控控制台，用于读取 Cowrie 蜜罐的本地 JSON 日志。它将事件规范化后存入 SQLite，提供 Rich 仪表盘、会话调查、启发式风险分类与 CSV/JSON 报告导出，并支持合成演示模式（无需 Cowrie）。定位为教育类作品集项目，README 明确说明其严重性评分为启发式而非入侵证据，非生产级 SIEM。",
+   "highlights": [
+    "读取 Cowrie 本地 JSON 日志，以 Rich 渲染终端仪表盘，事件元数据存入 SQLite 并做去重",
+    "提供启发式认证与会话风险分类、事件搜索、严重性过滤、会话时间线调查",
+    "支持离线规则化分析摘要，可选接入本地 Ollama 模型（仅传入聚合统计，不执行命令），并可导出 CSV/JSON 报告"
+   ],
+   "use_cases": [
+    "在隔离虚拟机中监控本地 Cowrie 蜜罐传感器产生的日志",
+    "通过合成演示模式进行安全教学或作品集展示",
+    "对已导入的蜜罐事件做检索、会话时间线调查与离线摘要分析"
+   ]
+  },
+  "sha": "666222d03298",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

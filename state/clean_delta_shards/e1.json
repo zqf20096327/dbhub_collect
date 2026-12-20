@@ -35433,5 +35433,1721 @@
    ]
   ],
   "at": "2026-12-17"
+ },
+ "658252aeca26+2": {
+  "fn": "robinp7720/Oblecto",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "replace",
+    0,
+    4,
+    0,
+    4,
+    [
+     "npmjs",
+     "CI",
+     "DeepSource",
+     "DeepSource"
+    ]
+   ],
+   [
+    "equal",
+    4,
+    5,
+    4,
+    5
+   ],
+   [
+    "replace",
+    5,
+    6,
+    5,
+    6,
+    [
+     "Oblecto logo"
+    ]
+   ],
+   [
+    "equal",
+    6,
+    28,
+    6,
+    28
+   ],
+   [
+    "replace",
+    28,
+    29,
+    28,
+    29,
+    [
+     "- Personal viewing statistics and full session history, plus administrator library and playback-health dashboards. Per-folder title counts, indexed files, known storage and problem counts appear in Settings → Statistics and beside folders in Settings → Libraries; overlapping folders include the same files. Open Statistics from the account menu, or Settings → Statistics with `statistics.view`. Tracking begins after upgrade; see metric definitions and retention."
+    ]
+   ],
+   [
+    "equal",
+    29,
+    30,
+    29,
+    30
+   ],
+   [
+    "replace",
+    30,
+    31,
+    30,
+    31,
+    [
+     "- Optional federation between Oblecto servers, with mutual pairing, library synchronization and remote playback, plus seedbox import."
+    ]
+   ],
+   [
+    "equal",
+    31,
+    34,
+    31,
+    34
+   ],
+   [
+    "replace",
+    34,
+    35,
+    34,
+    35,
+    [
+     "Planned for later releases: editing metadata by hand, subtitle files beside the video, automatic library scans, and music. See PLAN.md."
+    ]
+   ],
+   [
+    "equal",
+    35,
+    73,
+    35,
+    73
+   ],
+   [
+    "replace",
+    73,
+    77,
+    73,
+    74,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    77,
+    81,
+    74,
+    78
+   ],
+   [
+    "replace",
+    81,
+    82,
+    78,
+    79,
+    [
+     "Library browsing uses indexed queries and database-aggregated facets. Facets are cached per viewer and filter set for up to 30 seconds, with invalidation after relevant writes. Migration 0015 adds the supporting indexes; SQLite refreshes planner statistics after migration and runs bounded optimization at startup and hourly. The web app loads pages and playback on demand. Auto plays compatible originals directly when the browser reports enough bandwidth. Otherwise playback starts at a low rendition and builds a buffer before switching up. Saved Original and fixed-quality choices are preserved. Compatible H.264 video can be copied while unsupported audio is converted to AAC. See streaming diagnostics for preparation and startup measurements."
+    ]
+   ],
+   [
+    "equal",
+    82,
+    85,
+    79,
+    82
+   ],
+   [
+    "replace",
+    85,
+    86,
+    82,
+    83,
+    [
+     "Oblecto reads `OBLECTO_CONFIG_PATH`, or `/etc/oblecto/config.json`. Anything the file leaves out takes its default from `res/config.json`. Most settings can be changed in the web app under Settings."
+    ]
+   ],
+   [
+    "equal",
+    86,
+    87,
+    83,
+    84
+   ],
+   [
+    "replace",
+    87,
+    88,
+    84,
+    85,
+    [
+     "|Setting|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    88,
+    89,
+    85,
+    86
+   ],
+   [
+    "replace",
+    89,
+    116,
+    86,
+    113,
+    [
+     "|`server.port`|Web app and API port (8080)|",
+     "|`jellyfin.enabled`, `jellyfin.port`, `jellyfin.host`|The Jellyfin-compatible API (on, 8096, all interfaces)|",
+     "|`jellyfin.serverName`, `jellyfin.loginDisclaimer`, `jellyfin.customCss`|What Jellyfin apps call the server (Oblecto), text under their sign-in form, and extra CSS for the Jellyfin web client. Settings → Jellyfin apps in the web app edits these and the three above; administrators can also change the first three from a Jellyfin app's dashboard|",
+     "|`database`|`sqlite` with `storage` for the file, or `mariadb`/`mysql` with `host`, `username`, `password` and `database`|",
+     "|`database.migrateOnStart`|Update the database schema when Oblecto starts (on)|",
+     "|`movies.directories`, `tvshows.directories`|Library folders|",
+     "|`movies.movieIdentifiers`, `movies.movieUpdaters`|Ordered lists supporting `tmdb`|",
+     "|`tvshows.seriesIdentifiers`, `tvshows.episodeIdentifiers`, `tvshows.seriesUpdaters`, `tvshows.episodeUpdaters`|Ordered lists supporting `tmdb` and `tvdb`. Settings and startup checks reject unsupported provider names.|",
+     "|`themoviedb.key`, `tvdb.key`, `fanart.tv.key`|Metadata and artwork API keys (the project's, unless you set your own)|",
+     "|`authentication.secret`|Signs sign-ins; `oblecto init` generates it|",
+     "|`authentication.tokenLifetimeDays`|How long a web sign-in lasts (30)|",
+     "|`authentication.profilePicker`, `localPasswordlessLogin`, `allowPasswordlessLogin`|Sign-in without typing a username or password on the local network (all off)|",
+     "|`authentication.localSubnets`, `trustProxy`|What counts as the local network, and whether to trust `X-Forwarded-For`|",
+     "|`server.corsOrigins`|Other web origins allowed to call the APIs from a browser (none)|",
+     "|`logging`|Log `directory` (beside the config file), `level`, `maxSizeMB`, `maxFiles`|",
+     "|`indexer.runAtBoot`, `cleaner.runAtBoot`|Scan the libraries, or clean up missing files, at every start (off). Cleanup keeps catalog entries on permission and I/O errors.|",
+     "|`queue.concurrency`|How many background jobs (identifying, metadata, artwork) run at once (1)|",
+     "|`files.doHash`, `fileExtensions.video`|Hash files to find duplicates (on), and which extensions count as video|",
+     "|`ffmpeg.pathFFmpeg`, `ffmpeg.pathFFprobe`|FFmpeg and ffprobe to use, if not the ones on `PATH`|",
+     "|`streaming.trickplay`, `streaming.trickplayInterval`, `streaming.detectSegments`|Generate seek thumbnails (on), every 10 seconds (1–60); detect intro/credit segments (on). Existing libraries: Settings → Maintenance → Analyse playback|",
+     "|`streaming.encoderMode`|`segment` (default) or opt-in `window` for sequential HLS production in bounded 12-second runs; see performance acceptance in streaming|",
+     "|`streaming`, `transcoding`|Playback cache, encoder limits, GPU decoding, scaling, tone mapping and encoding; see docs/STREAMING.md|",
+     "|`artwork.languages`|Ordered language codes for shared library images, default `[\"en\"]`|",
+     "|`artwork.allowOtherLanguages`|Allow other languages after preferred and untagged images, default `false`|",
+     "|`assets`, `artwork`|Where artwork, avatars and seek thumbnails (`assets.trickplayLocation`) are stored, and the sizes artwork is scaled to|",
+     "|`federation`, `seedboxes`|Federation with other Oblecto servers (docs/FEDERATION.md) and seedbox imports|",
+     "|`web.enabled`|Serve the web app (on)|"
+    ]
+   ],
+   [
+    "equal",
+    116,
+    149,
+    113,
+    146
+   ],
+   [
+    "replace",
+    149,
+    155,
+    146,
+    147,
+    [
+     "…（6 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    155,
+    159,
+    147,
+    151
+   ],
+   [
+    "replace",
+    159,
+    160,
+    151,
+    152,
+    [
+     "Back up your database, install the new version and start it. See docs/UPGRADING.md for what changes and what to check."
+    ]
+   ],
+   [
+    "equal",
+    160,
+    176,
+    152,
+    168
+   ],
+   [
+    "replace",
+    176,
+    177,
+    168,
+    169,
+    [
+     "Building a desktop client or handing implementation to another agent? Start with the desktop client guide, then use the complete endpoint index and response models. They cover authentication, browsing, playback lifecycle, progress, remote control, examples and an acceptance checklist."
+    ]
+   ],
+   [
+    "equal",
+    177,
+    178,
+    169,
+    170
+   ],
+   [
+    "replace",
+    178,
+    179,
+    170,
+    171,
+    [
+     "API references: REST, realtime, streaming, federation, and Jellyfin compatibility."
+    ]
+   ],
+   [
+    "equal",
+    179,
+    182,
+    171,
+    174
+   ],
+   [
+    "replace",
+    182,
+    183,
+    174,
+    175,
+    [
+     "See SECURITY.md for what Oblecto protects, what it leaves public on purpose, and how to report a problem."
+    ]
+   ],
+   [
+    "equal",
+    183,
+    185,
+    175,
+    177
+   ],
+   [
+    "replace",
+    185,
+    188,
+    177,
+    178,
+    [
+     "AGPL-3.0-or-later. The bundled Jellyfin web client is GPL-2.0, from jellyfin-web."
+    ]
+   ],
+   [
+    "equal",
+    188,
+    190,
+    178,
+    180
+   ],
+   [
+    "replace",
+    190,
+    192,
+    180,
+    181,
+    [
+     " &emsp;"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "7d5f13eaba66+2": {
+  "fn": "galiprandi/job-seeker",
+  "clean_ver": "2",
+  "raw_lines": 4,
+  "ops": [
+   [
+    "equal",
+    0,
+    4,
+    0,
+    4
+   ],
+   [
+    "replace",
+    4,
+    8,
+    4,
+    8,
+    [
+     "CI",
+     "Docs",
+     "License: MIT",
+     "Stars"
+    ]
+   ],
+   [
+    "equal",
+    8,
+    9,
+    8,
+    9
+   ],
+   [
+    "replace",
+    9,
+    10,
+    9,
+    10,
+    [
+     "**If this helps you find your next role, give it a star.** It helps other devs discover it."
+    ]
+   ],
+   [
+    "equal",
+    10,
+    13,
+    10,
+    13
+   ],
+   [
+    "replace",
+    13,
+    14,
+    13,
+    14,
+    [
+     "If you use an AI coding agent like **Claude Code**, **Codex**, or **Antigravity** (download one if you don't have it yet, all have free options) and aren't sure how to get started, copy and paste this prompt into your agent:"
+    ]
+   ],
+   [
+    "equal",
+    14,
+    31,
+    14,
+    31
+   ],
+   [
+    "replace",
+    31,
+    32,
+    31,
+    32,
+    [
+     "**Full documentation: https://<your-username>.github.io/job-seeker/**"
+    ]
+   ],
+   [
+    "equal",
+    32,
+    39,
+    32,
+    39
+   ],
+   [
+    "replace",
+    39,
+    40,
+    39,
+    40,
+    [
+     "Pipeline Kanban"
+    ]
+   ],
+   [
+    "equal",
+    40,
+    45,
+    40,
+    45
+   ],
+   [
+    "replace",
+    45,
+    46,
+    45,
+    46,
+    [
+     "Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    46,
+    81,
+    46,
+    81
+   ],
+   [
+    "replace",
+    81,
+    82,
+    81,
+    82,
+    [
+     "|Flow|Trigger|What it does|"
+    ]
+   ],
+   [
+    "equal",
+    82,
+    83,
+    82,
+    83
+   ],
+   [
+    "replace",
+    83,
+    94,
+    83,
+    94,
+    [
+     "|`onboarding`|`onboarding`|Bootstrap: browser with dedicated profile, Gmail + LinkedIn login, local SQLite DB, user data|",
+     "|`profile`|`profile`|Profiling: CV + questionnaire (30 preferences with weights) + voice/style + platform selection|",
+     "|`strategy`|`strategy`|Configure job search aggressiveness level. All flows respect it|",
+     "|`radar`|`radar`|Passive sourcing: register on job boards, configure alerts, Gmail filter to Job Alerts folder|",
+     "|`targets`|`targets`|Active direct sourcing: register and create standout profiles on target companies' career sites, then apply to matching positions|",
+     "|`news`|`news`|Review updates in Gmail, LinkedIn and platforms. Prepare drafts, executive summary by priority, hybrid validation and auto-send|",
+     "|`apply`|`apply`|Search jobs on LinkedIn, filter by Must-haves, apply via Easy Apply, register in DB|",
+     "|`referrals`|`referrals`|Warm sourcing: discover internal contacts, alumni, ex-colleagues, and recruiters at target companies, stage referral requests/outreach DMs, and micro-align CV keywords to JD|",
+     "|`daily`|`daily`|Periodic routine: runs `news` -> inbox cleanup -> applies if no recent activity|",
+     "|`memory`|(always on)|Autonomous preference detection, storage and injection. Detects preferences from conversation, saves to DB, loads active ones at the start of every flow|",
+     "|`dashboard`|`dashboard`|Opens a local web dashboard with kanban, funnel, stats, messages, and target companies. Auto-refreshes every 30s|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    97,
+    94,
+    97
+   ],
+   [
+    "replace",
+    97,
+    98,
+    97,
+    98,
+    [
+     "|Tool|Location|Usage|"
+    ]
+   ],
+   [
+    "equal",
+    98,
+    99,
+    98,
+    99
+   ],
+   [
+    "replace",
+    99,
+    104,
+    99,
+    104,
+    [
+     "|`agent-browser`|`.agents/skills/browser-automation/scripts/browser.js` wrapper|Browser automation: open/close/goto/tabs via wrapper. Other commands (click, fill, snapshot) via `exec` passthrough|",
+     "|`db`|`scripts/db.js`|Safe SQLite CLI. Reads local `jobseeker.db`, JSON output, read-only by default (`--write` for writes)|",
+     "|`linkedin-warm-sourcing`|`.agents/skills/browser-automation/sites/linkedin_com/scripts/linkedin-warm-sourcing.js`|Discover internal contacts, alumni, ex-colleagues, and recruiters at target companies|",
+     "|`pipeline`|`scripts/pipeline.js`|Kanban board CLI for application tracking. Print board, move cards, view funnel, card details|",
+     "|`dashboard`|`scripts/dashboard.js`|Local web dashboard. Serves at `http://localhost:7531`. The agent opens it at the end of a round|"
+    ]
+   ],
+   [
+    "equal",
+    104,
+    143,
+    104,
+    143
+   ],
+   [
+    "replace",
+    143,
+    144,
+    143,
+    144,
+    [
+     "`PLATFORMS.md` is a catalog of 35 platforms in 5 categories (general, tech, AI, executive, latam), community-maintained. The agent consults it to decide where to search based on your profile. You don't choose platforms, the agent deduces them. See the platforms reference in the docs."
+    ]
+   ],
+   [
+    "equal",
+    144,
+    159,
+    144,
+    159
+   ],
+   [
+    "replace",
+    159,
+    204,
+    159,
+    160,
+    [
+     "…（45 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    204,
+    208,
+    160,
+    164
+   ],
+   [
+    "replace",
+    208,
+    209,
+    164,
+    165,
+    [
+     "See `ADR.md` for details, or the architecture reference in the docs. Summary:"
+    ]
+   ],
+   [
+    "equal",
+    209,
+    222,
+    165,
+    178
+   ],
+   [
+    "replace",
+    222,
+    233,
+    178,
+    179,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    233,
+    234,
+    179,
+    180
+   ],
+   [
+    "delete",
+    234,
+    235,
+    180,
+    180
+   ],
+   [
+    "equal",
+    235,
+    236,
+    180,
+    181
+   ]
+  ],
+  "at": "2026-12-20"
+ },
+ "0c8840f11a58+2": {
+  "fn": "akardapolov/dimension-ui",
+  "clean_ver": "2",
+  "raw_lines": 3,
+  "ops": [
+   [
+    "equal",
+    0,
+    3,
+    0,
+    3
+   ],
+   [
+    "replace",
+    3,
+    36,
+    3,
+    4,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    36,
+    40,
+    4,
+    8
+   ],
+   [
+    "replace",
+    40,
+    41,
+    8,
+    9,
+    [
+     "Workspace"
+    ]
+   ],
+   [
+    "equal",
+    41,
+    43,
+    9,
+    11
+   ],
+   [
+    "replace",
+    43,
+    44,
+    11,
+    12,
+    [
+     "Dashboard"
+    ]
+   ],
+   [
+    "equal",
+    44,
+    46,
+    12,
+    14
+   ],
+   [
+    "replace",
+    46,
+    47,
+    14,
+    15,
+    [
+     "Report"
+    ]
+   ],
+   [
+    "equal",
+    47,
+    49,
+    15,
+    17
+   ],
+   [
+    "replace",
+    49,
+    50,
+    17,
+    18,
+    [
+     "Ad-hoc"
+    ]
+   ],
+   [
+    "equal",
+    50,
+    55,
+    18,
+    23
+   ],
+   [
+    "replace",
+    55,
+    56,
+    23,
+    24,
+    [
+     "|№|Feature|Description|"
+    ]
+   ],
+   [
+    "equal",
+    56,
+    57,
+    24,
+    25
+   ],
+   [
+    "replace",
+    57,
+    66,
+    25,
+    34,
+    [
+     "|1|**Real-time Data Collection & Analysis**|Data is collected in real time, enabling users to monitor metrics online, analyze responses to various impacts, review historical data, and perform comparative analysis with other indicators|",
+     "|2|**Flexible Data Collection Profiles**|Rapid configuration of data collection profiles — particularly useful when speed is critical, allowing users to quickly gather specialized statistical data for detailed evaluation of system or component characteristics|",
+     "|3|**Local Storage in Dimension-DB**|Block-columnar database with built-in data compression and deduplication. Project repositories on GitHub|",
+     "|4|**Advanced Time-Series Data Mining**|Built-in support for Matrix Profile and ARIMA algorithms for advanced time-series analysis and predictive analytics|",
+     "|5|**No-code DB Exploration**|Ad-hoc data visualization from external databases via JDBC with automatic SQL query generation. Both time-series and regular table data supported|",
+     "|6|**Dashboard System**|Displaying metrics from multiple sources in a single interface. Quick access to metrics simplifies workflows when reviewing large volumes of analytical data|",
+     "|7|**Built-in Reporting System**|Generating PDF reports based on collected data for further analysis|",
+     "|8|**JVM Monitoring via JMX**|Built-in JMX collector for this application JVM (local mode) and remote JVMs: heap, non-heap, classloading and GC metrics without external agents|",
+     "|9|**OS Monitoring**|Built-in OS statistics collector for the local machine (OSHI, no external agents): CPU load per core, memory, swap usage and top processes by CPU and memory; remote collection over SSH is planned|"
+    ]
+   ],
+   [
+    "equal",
+    66,
+    67,
+    34,
+    35
+   ],
+   [
+    "replace",
+    67,
+    68,
+    35,
+    36,
+    [
+     "Return to Contents"
+    ]
+   ],
+   [
+    "equal",
+    68,
+    71,
+    36,
+    39
+   ],
+   [
+    "replace",
+    71,
+    72,
+    39,
+    40,
+    [
+     "|№|Application Area|Description|"
+    ]
+   ],
+   [
+    "equal",
+    72,
+    73,
+    40,
+    41
+   ],
+   [
+    "replace",
+    73,
+    81,
+    41,
+    49,
+    [
+     "|1|**Real-time Monitoring**|Monitoring information systems, hardware/software systems, and databases in real time|",
+     "|2|**Load & Stress Testing**|Evaluation of hardware and software systems during load and stress testing, preparation of reports based on testing results|",
+     "|3|**IoT Monitoring**|Monitoring the parameters of the Internet of Things (IoT) devices|",
+     "|4|**Information Security**|Complex monitoring of information security of systems with access to data sources via JDBC and HTTP API (Prometheus, JSON)|",
+     "|5|**Education & Training**|Training in courses related to data processing and analysis: quick setup of data collection, visualization and advanced data analysis for system administrators, DBAs, developers and analysts|",
+     "|6|**Diagnostics**|Diagnostics of problems in complex systems providing APIs via JDBC and HTTP (Prometheus, JSON), including heterogeneous environments and Java microservices|",
+     "|7|**Multidimensional Analysis**|Analysis and visualization of time-series data (real-time and historical), including predictive analytics via JDBC and HTTP (Prometheus, JSON)|",
+     "|8|**No-code DB Exploration**|Direct JDBC connection to external databases to explore time-series data in tables and views with automated SQL generation|"
+    ]
+   ],
+   [
+    "equal",
+    81,
+    84,
+    49,
+    52
+   ],
+   [
+    "replace",
+    84,
+    85,
+    52,
+    53,
+    [
+     "|No.|Database|Type|"
+    ]
+   ],
+   [
+    "equal",
+    85,
+    86,
+    53,
+    54
+   ],
+   [
+    "replace",
+    86,
+    94,
+    54,
+    62,
+    [
+     "|1|PostgreSQL|relational|",
+     "|2|Oracle|relational|",
+     "|3|Microsoft SQL Server|relational|",
+     "|4|MySQL|relational|",
+     "|5|ClickHouse|analytical|",
+     "|6|Firebird|relational|",
+     "|7|SQLite|relational|",
+     "|8|DuckDB|analytical|"
+    ]
+   ],
+   [
+    "equal",
+    94,
+    95,
+    62,
+    63
+   ],
+   [
+    "replace",
+    95,
+    96,
+    63,
+    64,
+    [
+     "Return to Contents"
+    ]
+   ],
+   [
+    "equal",
+    96,
+    104,
+    64,
+    72
+   ],
+   [
+    "replace",
+    104,
+    105,
+    72,
+    73,
+    [
+     "|Parameter|Description|"
+    ]
+   ],
+   [
+    "equal",
+    105,
+    106,
+    73,
+    74
+   ],
+   [
+    "replace",
+    106,
+    109,
+    74,
+    77,
+    [
+     "|CPU and RAM|Processor with a frequency of at least 500 MHz and a memory capacity of at least 250 MB, depending on the volume of processed data|",
+     "|CPU architecture|Intel 64-bit (x86_64), AMD 64-bit (x86_64), Arm 64-bit (aarch64)|",
+     "|Disk|Disk size depending on the volume of processed data|"
+    ]
+   ],
+   [
+    "equal",
+    109,
+    114,
+    77,
+    82
+   ],
+   [
+    "replace",
+    114,
+    115,
+    82,
+    83,
+    [
+     "|Software|Requirements|Link|"
+    ]
+   ],
+   [
+    "equal",
+    115,
+    116,
+    83,
+    84
+   ],
+   [
+    "replace",
+    116,
+    122,
+    84,
+    90,
+    [
+     "|Java|Java version 25+|Java|",
+     "|Maven|Latest current version|Maven|",
+     "|Git|Latest current version|Git|",
+     "|Dimension-DB|Latest current version|Dimension-DB|",
+     "|Dimension-DI|Latest current version|Dimension-DI|",
+     "|Dimension-TT|Latest current version|Dimension-TT|"
+    ]
+   ],
+   [
+    "equal",
+    122,
+    127,
+    90,
+    95
+   ],
+   [
+    "replace",
+    127,
+    128,
+    95,
+    96,
+    [
+     "|Software|Requirements|"
+    ]
+   ],
+   [
+    "equal",
+    128,
+    129,
+    96,
+    97
+   ],
+   [
+    "replace",
+    129,
+    130,
+    97,
+    98,
+    [
+     "|Operating system|Windows, Linux, MacOS|"
+    ]
+   ],
+   [
+    "equal",
+    130,
+    131,
+    98,
+    99
+   ],
+   [
+    "replace",
+    131,
+    132,
+    99,
+    100,
+    [
+     "Return to Contents"
+    ]
+   ],
+   [
+    "equal",
+    132,
+    190,
+    100,
+    158
+   ],
+   [
+    "replace",
+    190,
+    191,
+    158,
+    159,
+    [
+     "Return to Contents"
+    ]
+   ],
+   [
+    "equal",
+    191,
+    207,
+    159,
+    175
+   ],
+   [
+    "replace",
+    207,
+    211,
+    175,
+    176,
+    [
+     "…（4 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    211,
+    215,
+    176,
+    180
+   ],
+   [
+    "replace",
+    215,
+    216,
+    180,
+    181,
+    [
+     "Return to Contents"
+    ]
+   ],
+   [
+    "equal",
+    216,
+    221,
+    181,
+    186
+   ],
+   [
+    "replace",
+    221,
+    222,
+    186,
+    187,
+    [
+     "Application Architecture"
+    ]
+   ],
+   [
+    "equal",
+    222,
+    223,
+    187,
+    188
+   ],
+   [
+    "replace",
+    223,
+    224,
+    188,
+    189,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    224,
+    228,
+    189,
+    193
+   ],
+   [
+    "replace",
+    228,
+    229,
+    193,
+    194,
+    [
+     "For anomaly detection and motif discovery, the Matrix profile algorithm family is used, which uses the Z-normalized Euclidean distance to compare time series ranges."
+    ]
+   ],
+   [
+    "equal",
+    229,
+    239,
+    194,
+    204
+   ],
+   [
+    "replace",
+    239,
+    240,
+    204,
+    205,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    240,
+    246,
+    205,
+    211
+   ],
+   [
+    "replace",
+    246,
+    247,
+    211,
+    212,
+    [
+     "|Method|Description|GUI|"
+    ]
+   ],
+   [
+    "equal",
+    247,
+    248,
+    212,
+    213
+   ],
+   [
+    "replace",
+    248,
+    252,
+    213,
+    217,
+    [
+     "|**JDBC Connection**|Connecting to databases (PostgreSQL, Oracle, etc.) to collect data.|🔍 Preview|",
+     "|**HTTP Requests**|Requesting data through APIs (Prometheus) to collect metrics.|🔍 Preview|",
+     "|**Data Analysis**|Applying algorithms (Matrix Profile, ARIMA) to detect anomalies, patterns in data, and predictive analytics.|🔍 Preview|",
+     "|**Visualization**|Generating charts and graphs based on retrieved data.|🔍 Preview|"
+    ]
+   ],
+   [
+    "equal",
+    252,
+    255,
+    217,
+    220
+   ],
+   [
+    "replace",
+    255,
+    256,
+    220,
+    221,
+    [
+     "|Parameter|Description|GUI|"
+    ]
+   ],
+   [
+    "equal",
+    256,
+    257,
+    221,
+    222
+   ],
+   [
+    "replace",
+    257,
+    262,
+    222,
+    227,
+    [
+     "|**JDBC URL**|Database connection string (e.g., `jdbc:postgresql://localhost:5432/mydb`)|🔍 Preview|",
+     "|**HTTP Endpoint**|Prometheus API URL (e.g., `http://localhost:9090/api/v1/query`)|🔍 Preview|",
+     "|**SQL Query**|Table name, SQL query, or metric name (e.g., `cpu_usage`)|🔍 Preview|",
+     "|**Table Column**|Table column for data visualization, grouping type, chart format|🔍 Preview|",
+     "|**Time Range**|Data interval for analysis (start/end date)|🔍 Preview|"
+    ]
+   ],
+   [
+    "equal",
+    262,
+    265,
+    227,
+    230
+   ],
+   [
+    "replace",
+    265,
+    266,
+    230,
+    231,
+    [
+     "|Parameter|Description|GUI|"
+    ]
+   ],
+   [
+    "equal",
+    266,
+    267,
+    231,
+    232
+   ],
+   [
+    "replace",
+    267,
+    275,
+    232,
+    240,
+    [
+     "|**Stacked Chart**|Time series chart with multiple metrics (strings and numbers)|🔍 Preview|",
+     "|**Linear Chart**|Time series chart for displaying numerical data only|🔍 Preview|",
+     "|**Gantt Chart**|Gantt charts for visualizing data distribution|🔍 Preview|",
+     "|**Gantt Pivot Chart**|Pivot tables visualized using Gantt charts|🔍 Preview|",
+     "|**Data Tables**|Data representation in tabular format|🔍 Preview|",
+     "|**Anomalies**|Chart of detected anomalies and patterns in data|🔍 Preview|",
+     "|**Forecast**|Predictive analytics based on data|🔍 Preview|",
+     "|**Report**|Data visualizations as PDF reports|🔍 Preview|"
+    ]
+   ],
+   [
+    "equal",
+    275,
+    276,
+    240,
+    241
+   ],
+   [
+    "replace",
+    276,
+    277,
+    241,
+    242,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    277,
+    286,
+    242,
+    251
+   ],
+   [
+    "replace",
+    286,
+    314,
+    251,
+    252,
+    [
+     "…（28 行代码略）"
+    ]
+   ],
+   [
+    "equal",
+    314,
+    323,
+    252,
+    261
+   ],
+   [
+    "replace",
+    323,
+    331,
+    261,
+    269,
+    [
+     "🔍 Preview",
+     "🔍 Preview ",
+     "🔍 Preview ",
+     "🔍 Preview ",
+     "🔍 Preview ",
+     "🔍 Preview ",
+     "🔍 Preview ",
+     "🔍 Preview "
+    ]
+   ],
+   [
+    "equal",
+    331,
+    332,
+    269,
+    270
+   ],
+   [
+    "replace",
+    332,
+    333,
+    270,
+    271,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    333,
+    337,
+    271,
+    275
+   ],
+   [
+    "replace",
+    337,
+    338,
+    275,
+    276,
+    [
+     "- **Data Analysis Interface**: Users can perform advanced time-series analysis using algorithms like Matrix Profile, visualizing results to highlight anomalies or trends."
+    ]
+   ],
+   [
+    "equal",
+    338,
+    339,
+    276,
+    277
+   ],
+   [
+    "replace",
+    339,
+    343,
+    277,
+    281,
+    [
+     "🔍 Preview ",
+     "🔍 Preview ",
+     "🔍 Preview ",
+     "🔍 Preview "
+    ]
+   ],
+   [
+    "equal",
+    343,
+    344,
+    281,
+    282
+   ],
+   [
+    "replace",
+    344,
+    345,
+    282,
+    283,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    345,
+    349,
+    283,
+    287
+   ],
+   [
+    "replace",
+    349,
+    351,
+    287,
+    289,
+    [
+     "🔍 Preview ",
+     "🔍 Preview "
+    ]
+   ],
+   [
+    "equal",
+    351,
+    352,
+    289,
+    290
+   ],
+   [
+    "replace",
+    352,
+    353,
+    290,
+    291,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    353,
+    357,
+    291,
+    295
+   ],
+   [
+    "replace",
+    357,
+    359,
+    295,
+    297,
+    [
+     "🔍 Preview ",
+     "🔍 Preview "
+    ]
+   ],
+   [
+    "equal",
+    359,
+    360,
+    297,
+    298
+   ],
+   [
+    "replace",
+    360,
+    361,
+    298,
+    299,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    361,
+    366,
+    299,
+    304
+   ],
+   [
+    "replace",
+    366,
+    368,
+    304,
+    306,
+    [
+     "🔍 Preview ",
+     "🔍 Preview "
+    ]
+   ],
+   [
+    "equal",
+    368,
+    369,
+    306,
+    307
+   ],
+   [
+    "replace",
+    369,
+    370,
+    307,
+    308,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    370,
+    373,
+    308,
+    311
+   ],
+   [
+    "replace",
+    373,
+    374,
+    311,
+    312,
+    [
+     "||Screencast|"
+    ]
+   ],
+   [
+    "equal",
+    374,
+    375,
+    312,
+    313
+   ],
+   [
+    "replace",
+    375,
+    383,
+    313,
+    321,
+    [
+     "|Configuration|🔍 Configuration|",
+     "|Workspace|🔍 Workspace|",
+     "|Dashboard|🔍 Dashboard|",
+     "|Dashboard|🔍 Dashboard Realtime Filter|",
+     "|Dashboard|🔍 Dashboard History Filter|",
+     "|Report|🔍 Report|",
+     "|Ad-hoc|🔍 Ad-hoc|",
+     "|Ad-hoc|🔍 Ad-hoc filter|"
+    ]
+   ],
+   [
+    "equal",
+    383,
+    384,
+    321,
+    322
+   ],
+   [
+    "replace",
+    384,
+    385,
+    322,
+    323,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    385,
+    404,
+    323,
+    342
+   ],
+   [
+    "replace",
+    404,
+    405,
+    342,
+    343,
+    [
+     "For more details, see the Installation and Configuration section"
+    ]
+   ],
+   [
+    "equal",
+    405,
+    407,
+    343,
+    345
+   ],
+   [
+    "replace",
+    407,
+    408,
+    345,
+    346,
+    [
+     "- Building and installing DBase from source codes to a local Maven repository is described in the Building the Project section."
+    ]
+   ],
+   [
+    "equal",
+    408,
+    409,
+    346,
+    347
+   ],
+   [
+    "replace",
+    409,
+    410,
+    347,
+    348,
+    [
+     "Back to Contents"
+    ]
+   ],
+   [
+    "equal",
+    410,
+    413,
+    348,
+    351
+   ],
+   [
+    "replace",
+    413,
+    414,
+    351,
+    352,
+    [
+     "- Before starting work, you need to check the project build and successful completion of unit tests according to the instructions in the Project build section;"
+    ]
+   ],
+   [
+    "equal",
+    414,
+    419,
+    352,
+    357
+   ],
+   [
+    "replace",
+    419,
+    424,
+    357,
+    362,
+    [
+     "1. Install gitea 1.20 using Docker;",
+     "2. Add additional configurations in app.ini to enable Actions;",
+     "3. Install gitea runner follow this guide;",
+     "4. Use Docker compose file;",
+     "5. Create pipeline in build.yaml."
+    ]
+   ],
+   [
+    "equal",
+    424,
+    425,
+    362,
+    363
+   ],
+   [
+    "replace",
+    425,
+    426,
+    363,
+    364,
+    [
+     "Return to Contents"
+    ]
+   ],
+   [
+    "equal",
+    426,
+    429,
+    364,
+    367
+   ],
+   [
+    "replace",
+    429,
+    430,
+    367,
+    368,
+    [
+     "|EN|RU|"
+    ]
+   ],
+   [
+    "equal",
+    430,
+    431,
+    368,
+    369
+   ],
+   [
+    "replace",
+    431,
+    433,
+    369,
+    371,
+    [
+     "|README in English|README на русском|",
+     "|User guide|Руководство пользователя|"
+    ]
+   ],
+   [
+    "equal",
+    433,
+    434,
+    371,
+    372
+   ],
+   [
+    "replace",
+    434,
+    435,
+    372,
+    373,
+    [
+     "Return to Contents"
+    ]
+   ],
+   [
+    "equal",
+    435,
+    437,
+    373,
+    375
+   ],
+   [
+    "replace",
+    437,
+    443,
+    375,
+    376,
+    [
+     "License"
+    ]
+   ],
+   [
+    "equal",
+    443,
+    444,
+    376,
+    377
+   ],
+   [
+    "replace",
+    444,
+    449,
+    377,
+    378,
+    [
+     "（略）"
+    ]
+   ],
+   [
+    "equal",
+    449,
+    450,
+    378,
+    379
+   ],
+   [
+    "replace",
+    450,
+    453,
+    379,
+    380,
+    [
+     "（略）"
+    ]
+   ]
+  ],
+  "at": "2026-12-20"
  }
 }

@@ -3510,5 +3510,489 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "07f1eb5f2f2f": {
+  "identity": {
+   "one_liner": "自托管的 AI Agent 控制平面，基于 Next.js 与 SQLite 实现任务调度、运行审查与成本追踪。",
+   "review": "Mission Control 是 Builderz Labs 开源的 AI Agent 自托管控制平面，用于派发任务、检查运行、审查失败并追踪花费，适配 OpenClaw、Claude Code、Codex 等运行时但不隶属其中。项目处于 alpha 阶段，API 与 schema 可能在版本间变动；提供 Docker、源码和 PowerShell 安装路径，状态默认存于 .data/ 下的 SQLite。",
+   "highlights": [
+    "任务流水线包含收件箱、分配、执行、审查、Aegis 质量门和完成回执，Aegis 要求任务进入 done 前有审批记录",
+    "提供 Web UI、CLI、MCP server、OpenAPI 描述的 REST API、WebSocket 和 SSE 六类接口",
+    "适配器覆盖 OpenClaw、Claude Code、Codex、CrewAI、LangGraph、AutoGen 和 Claude SDK 工作流；支持工作区感知与严格工作区集成阻断"
+   ],
+   "use_cases": [
+    "多个 Agent 或运行时并行时，需要统一查看任务归属、执行内容、审查结果与花费/失败累积情况",
+    "需要在本地或自有服务器上以 Docker/standalone 方式部署的 Agent 运维面板",
+    "通过 REST API、CLI 或 MCP 为 Agent 注册、领取队列并回传任务结果的无头集成"
+   ]
+  },
+  "sha": "07f1eb5f2f2f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5fc891f4754": {
+  "identity": {
+   "one_liner": "JVM 上的 SQL 解析库，将 SQL 语句解析为可遍历的 Java 类层级",
+   "review": "JSqlParser 是面向 JVM 的 SQL 解析库，纯 Java 实现、无本地扩展依赖。它把 SQL 文本解析为 Java 对象树（AST），可用 Visitor 模式遍历，也支持通过 fluent API 用 Java 构建语句并渲染回 SQL 文本。解析范围覆盖 SQL 标准及 MySQL、PostgreSQL、Oracle 等 12 种方言。安装时 README 建议使用 Manticore 构建版本，Maven Central 上的上游 com.github.jsqlparser 发布版本较旧。",
+   "highlights": [
+    "将 SQL 语句解析为 Java 类层级，可通过 Visitor 模式遍历，对象模型可反向生成 SQL 文本",
+    "单套语法覆盖 BigQuery、Snowflake、Oracle、MySQL、PostgreSQL、SQL Server 等 12 种方言，含大量 MySQL/PostgreSQL 管理语句",
+    "支持解析结果的特征分类（getFeatures），可判断语句是否返回行、是否修改数据；支持绑定参数、窗口函数、Oracle hints 等"
+   ],
+   "use_cases": [
+    "在 Java 应用中解析、遍历和改写 SQL 语句的结构化内容",
+    "构建只读客户端时对语句进行分类校验（区分返回行/修改数据的语句）",
+    "以编程方式通过 fluent API 组装 SQL 语句并输出文本"
+   ]
+  },
+  "sha": "d5fc891f4754",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "750bd8a5936b": {
+  "identity": {
+   "one_liner": "基于数据库模式或查询生成 Go 模板代码的命令行工具",
+   "review": "dbtpl 是一个命令行工具，连接数据库读取模式信息或解析自定义 SQL 查询，通过 Go text/template 生成模型代码、建表脚本、JSON/YAML 定义及 Graphviz/Mermaid 图表。适用于需要将数据库结构映射为 Go 类型的开发者，需注意部分数据库（如 ClickHouse 等）生成功能受限且不在测试层级。",
+   "highlights": [
+    "支持两种工作模式：schema 模式通过 dbmeta 读取表类型与关系，query 模式解析查询并关联相关表以保证类型安全",
+    "内置模板覆盖 PostgreSQL、MySQL、Oracle、SQL Server、SQLite、DuckDB 等数据库，并通过 usql 链接的 47 个驱动读取更多数据库",
+    "模板为标准 Go text/template，可用 --src 参数指定自定义模板目录，并可集成到 go generate 流程"
+   ],
+   "use_cases": [
+    "为现有数据库 schema 生成 Go 模型代码，包含表、枚举、存储过程和自定义查询的类型",
+    "生成数据库的建表脚本、JSON/YAML 定义以及 Graphviz/Mermaid 模式图",
+    "将代码生成集成到 go generate 构建流程，配合项目自有模板生成代码"
+   ]
+  },
+  "sha": "750bd8a5936b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86479126a5e8": {
+  "identity": {
+   "one_liner": "带 Web 界面的 PostgreSQL 备份管理工具，基于 pg_dump。",
+   "review": "PG Back Web 通过 Web 界面管理 PostgreSQL 数据库备份，使用 pg_dump 生成备份，支持定时任务、本地与 S3 存储、执行日志、健康检查、Webhook 通知及 PGP 加密，兼容 PostgreSQL 13–19。适用于个人开发者和团队。运行需配置 3 个环境变量，包括加密密钥和一个用于存储其自身数据的 PostgreSQL 连接字符串。",
+   "highlights": [
+    "提供 Web 界面管理定时备份、下载、恢复及执行日志查看，支持 PostgreSQL 13 至 19 多版本",
+    "支持本地和多个 S3 存储桶，包含数据库与存储目标健康检查及事件 Webhook 通知",
+    "使用 PGP 加密敏感信息，通过环境变量配置，提供 Docker 镜像部署方式"
+   ],
+   "use_cases": [
+    "为多版本 PostgreSQL 数据库设置定时自动备份并存入本地或 S3",
+    "通过 Web 界面查看备份执行状态并在需要时下载或恢复备份",
+    "结合健康检查与 Webhook 实现备份事件的自动通知"
+   ]
+  },
+  "sha": "86479126a5e8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "31d8e299ee88": {
+  "identity": {
+   "one_liner": "Redis 官方 MCP 服务器，通过自然语言接口管理和检索 Redis 数据",
+   "review": "这是 Redis 官方提供的 MCP 服务器，面向使用 MCP 客户端的 AI 智能体应用，用于以自然语言操作 Redis 中的结构化与非结构化数据。它提供覆盖字符串、哈希、列表、集合、有序集合、流、JSON 及发布/订阅的工具，并支持向量索引与向量搜索；连接通过 redis/rediss URL 配置，传输支持 stdio 和 streamable-http。远程模式需令牌认证，README 建议配合 TLS 代理与受限 Redis ACL 用户使用。",
+   "highlights": [
+    "提供覆盖 Redis 主要数据类型的工具：string、hash、list、set、sorted set、stream、JSON 及 pub/sub",
+    "包含向量索引管理与向量搜索的 query engine 工具，以及基于 HTTP API 的文档检索工具",
+    "支持 stdio（默认）与 streamable-http 两种传输；远程模式下强制令牌认证，未带令牌请求返回 401"
+   ],
+   "use_cases": [
+    "让 AI 智能体通过 MCP 客户端存储会话、缓存内容并设置过期时间",
+    "管理向量索引并执行向量搜索",
+    "将服务器以 streamable-http 部署为远程服务供多个客户端访问"
+   ]
+  },
+  "sha": "31d8e299ee88",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33aff3946d75": {
+  "identity": {
+   "one_liner": "Rust 编写的分片 Blob 存储服务器，以 SQLite 为后端并实现 Redis 协议",
+   "review": "Blobasaur 是一个用 Rust 编写的二进制大对象存储服务器，数据按分片存放在多个 SQLite 数据库中，对外实现 Redis 协议（RESP2），可直接用 redis-cli 或常规 Redis 客户端读写。它通过 Tokio 实现异步处理，使用 multi-probe 一致性哈希在分片间分布数据，并提供分片数量变更时的数据迁移工具。项目无认证和 ACL，仅适用于可信内部网络。",
+   "highlights": [
+    "支持 GET/SET/DEL/EXISTS/TTL/EXPIRE 等命令及基于 HGET/HSET 的命名空间操作，兼容 Redis 客户端",
+    "每个分片使用独立 SQLite 数据库，支持通过 shard migrate 子命令在不同分片配置间迁移数据并校验完整性",
+    "提供可配置的存储压缩（Gzip、Zstd、Lz4、Brotli）、键 TTL 与后台过期清理，以及 Prometheus 格式指标端点"
+   ],
+   "use_cases": [
+    "需要将二进制大对象存储在本地 SQLite 而客户端复用现有 Redis 协议工具的内部服务",
+    "部署在可信内网中、需要通过增加或减少分片数量来调整存储容量的场景",
+    "需要按逻辑命名空间组织数据并附带 TTL 过期与元数据跟踪的键值存储场景"
+   ]
+  },
+  "sha": "33aff3946d75",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6629670c31b8": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理技能管理平台，SQLite+Git 双持久化并经 MCP 集成",
+   "review": "Meta Skill（ms）是一个用 Rust 编写的本地优先 CLI 平台，将操作知识整理为可检索的技能条目：SQLite 负责查询、Git 存档负责审计与灾备重建，检索采用 BM25 与本地哈希嵌入的 RRF 融合，并内置提示注入防护与命令分级安全门。面向使用 AI 编码代理的开发者，通过 MCP 服务器暴露技能工具；安装需 pinned nightly-2026-08-31 工具链。",
+   "highlights": [
+    "双持久化：SQLite 用于快速查询与全文检索，Git 存档提供不可变历史、diff 与审计追踪，任一层损坏可由另一层恢复",
+    "混合搜索：BM25 词汇检索与本地确定性哈希嵌入（FNV-1a，384 维，无需外部模型/API）经 Reciprocal Rank Fusion 融合",
+    "多层安全机制：ACIP 按信任边界分类并隔离提示注入内容，DCG 对 shell 命令分级（Safe/Caution/Danger/Critical）管控，另含路径策略与密钥扫描"
+   ],
+   "use_cases": [
+    "将手写 SKILL.md、CASS 会话挖掘结果、导入的技能包等来源的技能集中存储、检索与去重",
+    "为支持 MCP 的 AI 编码代理提供技能检索、前置依赖检查与反馈学习工具",
+    "多机环境间基于 Git 同步技能库并处理冲突；通过 bv 图分析查看依赖环、瓶颈与执行计划"
+   ]
+  },
+  "sha": "6629670c31b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c727fff53b16": {
+  "identity": {
+   "one_liner": "自托管备份软件，通过 Web 控制台统一备份服务器、虚拟机、数据库和 Microsoft 365。",
+   "review": "BackupZit 是一个以 Go 编写的开源（AGPLv3）自托管备份软件，用于备份 Windows/Linux/macOS 机器、Proxmox VE、VMware ESXi、Hyper-V 虚拟机、SQL Server/PostgreSQL/MySQL 数据库、NAS 共享和 Microsoft 365。控制台运行在 Linux VM 或 Docker 上，代理注册后创建备份作业，存储目标由用户自选（S3、SFTP、SMB 等），无需云服务、无需暴露互联网。",
+   "highlights": [
+    "支持无代理备份 Proxmox VE、ESXi、Hyper-V 虚拟机（含故障转移集群），并可跨 hypervisor 还原；支持 SQL Server、PostgreSQL、MySQL/MariaDB 的日志备份与时间点还原",
+    "备份以去重、压缩、加密（AES-256）方式存储，支持通过 S3 Object Lock 或硬化仓库实现不可变备份、勒索软件检测与自动还原验证",
+    "提供 Windows/Linux 裸机恢复 ISO、即时恢复、3-2-1 备份副本作业，以及含 LDAP/SAML/OIDC、RBAC、REST API 和 Prometheus 指标的管理功能"
+   ],
+   "use_cases": [
+    "企业或组织自托管搭建统一备份平台，覆盖物理机、三种主流 hypervisor 的虚拟机和常见数据库",
+    "需要对备份做不可变存储与加密，防范勒索软件和误删除的场景",
+    "需要 Microsoft 365（Exchange Online、OneDrive、SharePoint）数据备份与浏览还原的环境"
+   ]
+  },
+  "sha": "c727fff53b16",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b24ff98d10d9": {
+  "identity": {
+   "one_liner": "自托管日志搜索与告警工具，用本地 AI 模型按语义解释容器日志",
+   "review": "Stratum 是一个自托管的日志搜索与告警工具，用 Rust 编写。Lite 版单容器运行，通过 Docker socket 读取主机上各容器日志，保留 7 天，并借助 Ollama 本地模型用自然语言问答、解释错误原因；错误激增时通过 ntfy、Discord、Slack 等推送告警。另有 Full 版拆分为 ClickHouse、Qdrant、NATS 等多个容器，适合多主机和大量日志的场景。注意：挂载 Docker socket 意味着授予其 Docker 控制权。",
+   "highlights": [
+    "Lite 版单容器运行，经 Docker socket 自动读取主机全部容器日志，无需 agent，可用 stratum.ignore=true 标签排除；日志默认保留 7 天",
+    "基于嵌入模型支持按语义（而非关键词）搜索日志，通过 Ollama 运行本地模型（默认 llama3.2:3b）生成解释、证据与修复建议；也支持 Groq 云端模型",
+    "支持 HTTP API 接收日志及导入 json/nginx/apache/syslog/proxmox 格式日志文件（单次请求上限 2 MB），错误激增时经 ntfy、Discord、Gotify、Slack 或 webhook 告警"
+   ],
+   "use_cases": [
+    "家庭实验室（home lab）或自托管服务器：集中存储、语义搜索容器日志并用自然语言排查故障",
+    "Unraid/Proxmox 环境：通过模板或 VM/LXC 部署，接收 Proxmox journal 与 pveproxy 日志",
+    "多主机或大量日志场景：使用 Full 版（ClickHouse、Qdrant、NATS 拆分部署，仪表盘端口 3001）"
+   ]
+  },
+  "sha": "b24ff98d10d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3bb6179e428d": {
+  "identity": {
+   "one_liner": "基于 Electron 与 LINEJS 协议库的 Linux 桌面 LINE 非官方客户端",
+   "review": "Liney 是面向 Linux 桌面的独立 LINE 客户端，UI 采用 React + Electron，协议引擎由 Bun 构建的 TypeScript 实现，通过版本化 JSONL IPC 通信，本地状态存于 SQLite，经 LINEJS 连接 LINE，无中继服务器。支持 QR/邮箱登录、消息同步、群组管理、贴纸、媒体收发与 1:1 通话。提供 AppImage、DEB、RPM、Flatpak 包；源码构建需 Node.js 22+ 与 Bun 1.4+，目前仅支持 x86_64。README 注明其为非官方软件，可能不完整且使用或不符合 LINE 服务条款。",
+   "highlights": [
+    "支持 QR 登录、邮箱/密码登录（含设备验证 PIN 流程）与会话恢复，凭据通过 Secret Service 或 KWallet 存储，钱包不可用时采用仅会话模式",
+    "SQLite 消息历史采用 WAL 模式，含去重、按房间同步状态；消息发送通过 outbox 队列实现乐观发送与超时对账重试",
+    "提供系统托盘、通知、原生音视频通话（LINEJS PLANET + Opus）及 PipeWire/Wayland/X11 多路径屏幕共享，数据目录按发布通道分离且文件权限为 0700/0600"
+   ],
+   "use_cases": [
+    "在 Linux 桌面上直接收发 LINE 消息，替代 Windows、Wine 或虚拟机方案",
+    "需要本地持久化消息历史、凭据密钥环存储的即时通讯使用场景",
+    "在支持的开发机上进行桌面屏幕共享与 1:1 语音通话"
+   ]
+  },
+  "sha": "3bb6179e428d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9746b1a8dad7": {
+  "identity": {
+   "one_liner": "单二进制 Go MCP 服务器，通过 whatsmeow 将个人 WhatsApp 账户暴露为 MCP 工具。",
+   "review": "该项目是一个用 Go 编写的 MCP 服务器，封装 whatsmeow 库连接 WhatsApp，提供消息、群组、投票、媒体与隐私管理工具（无聊天白名单时全权限模式 45 个工具）。单个守护进程维护本地 SQLite 缓存并支持多个 MCP 客户端连接，需先通过 /pair 页面扫码配对手机。构建需 Go 1.26+ 及启用 CGO 的 C 工具链。项目声明与 Meta 及 WhatsApp 无关联。",
+   "highlights": [
+    "以单二进制守护进程运行，维护本地 SQLite 消息缓存，支持多个 MCP 客户端同时连接",
+    "提供 45-49 个工具（全权限模式），含只读模式（16-20 个工具）、消息搜索、自动回填（backfill，每页上限 100 条、自动请求共享一分钟冷却）、媒体链接生成与 URL 发送",
+    "支持终端二维码登录、手机号配对码、可选全量历史同步及可选的 bearer 认证远程媒体传输适配器"
+   ],
+   "use_cases": [
+    "让支持 MCP 的客户端（如 Claude Code、Cursor、Claude Desktop）搜索缓存会话、发送消息、管理群组",
+    "通过 create_media_link 向无法访问本地文件的远程客户端提供带过期时间的媒体下载链接",
+    "在只读模式下检索和分析已缓存的聊天记录"
+   ]
+  },
+  "sha": "9746b1a8dad7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7eb93689311": {
+  "identity": {
+   "one_liner": "自托管的 AI 工具共享记忆与工具中心，基于 MCP 协议",
+   "review": "palaia 是一个自托管中枢，为 Claude、ChatGPT、Codex、Gemini 等 MCP 客户端提供共享记忆、公共工具和代理间任务交接能力。记忆以纯 Markdown 文件存于用户自有硬件上，可从近 40 种工具导入已有笔记，并支持凭证托管、定时代理和浏览器仪表盘管理。当前 v3 处于候选发布阶段（3.0.0-rc20），需 Docker 运行。",
+   "highlights": [
+    "支持任意 MCP 客户端一次连接，共享 Markdown 格式记忆与公共附加工具",
+    "支持从约 40 种工具和服务导入既有记忆，导入前可预览",
+    "提供凭证托管机制，API 密钥在服务端注入请求，不暴露给代理或脚本"
+   ],
+   "use_cases": [
+    "多 AI 工具间需要共享上下文与决策记录的个人或团队",
+    "已有分散在 Obsidian、Notion、Apple Notes 等处的笔记需集中管理",
+    "需要代理在本地硬件上定时自动执行任务、不依赖第三方账号服务"
+   ]
+  },
+  "sha": "b7eb93689311",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdd2949086e0": {
+  "identity": {
+   "one_liner": "本地优先的 Windows 桌面待办应用，基于 Tauri + SQLite 存储。",
+   "review": "Torder（今序）是一款仅维护 Windows 端的本地待办应用，任务数据保存在本机 SQLite 数据库中。它提供多视图任务管理、桌面便签、迷你速记、桌面时钟，并支持加密 WebDAV 同步与本地备份。开发需 Node.js、pnpm 与 Rust MSVC 工具链；Android 端目前暂停维护。",
+   "highlights": [
+    "提供 8 个系统视图和列表、看板、日历、月历、周视图 5 种布局，支持循环任务与批量编辑",
+    "数据默认存储于本机 SQLite，支持 JSON/Markdown/CSV 导出及加密 WebDAV 同步",
+    "提供自然语言速记、全局快捷键、桌面便签、系统托盘和 Windows 原生通知"
+   ],
+   "use_cases": [
+    "希望在 Windows 桌面管理带优先级、标签、提醒和子任务的个人待办事项",
+    "需要任务数据保存在本地，并通过加密 WebDAV 在设备间同步的场景",
+    "需要在 Windows 桌面上使用便签或速记窗快速记录想法"
+   ]
+  },
+  "sha": "bdd2949086e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9140e9febd5": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 FUSE 文件系统，为 AI 代理提供分层版本与审计存储",
+   "review": "Tarbox 是用 Rust 编写的 FUSE 文件系统，将全部数据存储在 PostgreSQL 中，面向需要可靠存储的 AI 代理。它通过 FUSE 挂载为标准目录，POSIX 操作映射到数据库；内容按 BLAKE3 哈希寻址去重，文本文件按行、二进制按块实现写时复制，并提供 Docker 式分层的检查点与恢复。项目处于 alpha 阶段，Linux 完整支持，macOS 支持不完整；CSI、WASI 适配器与审计日志集成仍在开发中。",
+   "highlights": [
+    "通过 FUSE 以标准文件系统挂载，可使用 vim、git、make 等 Unix 工具",
+    "采用 BLAKE3 内容寻址去重，文本行级与二进制块级写时复制",
+    "支持 Docker 式分层版本控制与状态检查点恢复，按租户实现数据隔离"
+   ],
+   "use_cases": [
+    "多个 AI 代理在共享基础设施上需要隔离工作区的服务端部署",
+    "技术栈中已有 PostgreSQL、需要通过 SQL 查询文件数据的环境",
+    "文本文件（代码、配置、日志）需要细粒度版本检查点与恢复的场景"
+   ]
+  },
+  "sha": "e9140e9febd5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "509e2c28d963": {
+  "identity": {
+   "one_liner": "Go 云厂商 IP 归属检测库，基于预编译 CIDR 数据实现无锁纳秒级查询",
+   "review": "该库用于判断 IP 是否属于 AWS、GCP、Azure、Cloudflare、DigitalOcean 或 Oracle Cloud，数据来自 cloudip-db 的 MessagePack 数据库。加载按网络、本地缓存、内嵌数据三级回退，支持离线与自动更新；查询零内存分配、无锁读。仅覆盖这六家厂商，性能数字基于特定硬件测得。",
+   "highlights": [
+    "支持 AWS、GCP、Azure、Cloudflare、DigitalOcean、Oracle 六家厂商的 IP 段查询，IPv4 命中约 50 ns、零内存分配",
+    "数据加载按网络、缓存、内嵌数据三级回退，支持 WithOffline 离线模式与后台自动更新（最小间隔 1 小时）",
+    "LookupBatch 保持输入顺序并在单一数据快照上执行；LookupAll 返回重叠记录的全部结果，结果不依赖文件顺序"
+   ],
+   "use_cases": [
+    "服务端判断请求来源 IP 属于哪家云厂商或 CDN（如 Cloudflare）",
+    "离线或隔离网络环境中基于内嵌数据做 IP 归属判断",
+    "需要周期性同步最新云厂商 IP 段的日志分析与审计流程"
+   ]
+  },
+  "sha": "509e2c28d963",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db6f2ddf2c29": {
+  "identity": {
+   "one_liner": "Gatling 的 JDBC 协议插件，支持 SQL 查询、批量操作与存储过程压测",
+   "review": "该插件扩展 Gatling 压测工具，用于对 JDBC 兼容数据库执行参数化查询、插入、更新、原子批量操作及存储过程，支持 Scala、Java、Kotlin 三种语言编写脚本。内置 HikariCP 连接池与专用阻塞线程池，需自行添加数据库驱动依赖，要求 Java 17+ 并搭配 Gatling 3.13.x，通过 sbt、Gradle 或 Maven 安装，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "支持参数化 SQL 查询、原子批量操作、原生 SQL 及存储过程与函数调用",
+    "集成 HikariCP 连接池，并定义了响应时间的计入与排除范围",
+    "提供 Scala/Java/Kotlin 的 DSL 与示例，通过 Maven Central 发布"
+   ],
+   "use_cases": [
+    "对 MySQL、PostgreSQL 等兼容数据库执行 Gatling 数据库层负载测试",
+    "验证批量写入与存储过程在并发场景下的行为",
+    "在 Scala、Java 或 Kotlin 项目中构建包含 SQL 步骤的压测场景"
+   ]
+  },
+  "sha": "db6f2ddf2c29",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bccbbadd8ca0": {
+  "identity": {
+   "one_liner": "将公开 Telegram 频道备份为自包含 Zola 静态站点的 Rust 工具",
+   "review": "tg2zola 用 Rust 编写，通过抓取公开网页预览（t.me/s/<channel>）备份公开 Telegram 频道，生成自包含的 Zola 静态博客，无需 bot、token 或 API（可选 MTProto 后端补充音视频与讨论内容）。媒体下载至本地，站内链接改写为相对链接，频道删除后站点仍可运行。每次运行重新生成全部页面，支持 GitHub Actions 定时或手动触发重建。",
+   "highlights": [
+    "抓取公开网页预览获取全量历史消息并下载媒体到本地，无需 Telegram bot、token 或 API；可选 MTProto 后端登录后补充音频、照片、视频与讨论",
+    "输出无 Telegram 依赖：媒体存于站点或 GitHub Releases，频道自身帖子的链接改写为站内相对链接；另支持单 HTML 文件导出与 SQLite",
+    "支持格式转换、#标签转 Zola tags、相册合并为单帖、讨论区归档、投票静态渲染、每帖完整 RSS、音频/视频播客订阅源、13 种界面语言及 file:// 离线可用"
+   ],
+   "use_cases": [
+    "长期备份与保存公开 Telegram 频道内容，频道删除后站点仍可访问",
+    "生成包含 RSS 与播客订阅源的频道镜像博客站点",
+    "在本地离线浏览归档内容（file:// 直接打开或单 HTML 导出）"
+   ]
+  },
+  "sha": "bccbbadd8ca0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9c2967e491d9": {
+  "identity": {
+   "one_liner": "面向小型诊所的后端管理系统，覆盖排班、预约到病历的完整流程",
+   "review": "这是一个面向小型诊所和私人诊室的后端管理系统，覆盖医生、患者、诊室、排班、预约及病历管理。基于 ASP.NET Core，采用 Clean Architecture、CQRS 与 MediatR，使用 PostgreSQL、Redis、EF Core，通过 Docker Compose 部署。README 提供了详细的认证接口文档和开发模式种子数据。",
+   "highlights": [
+    "实现认证、令牌刷新、登出及邮箱/密码修改接口，刷新令牌存储于 HttpOnly Cookie，包含令牌族追踪、会话控制与账户锁定机制",
+    "开发模式下自动注入 Bogus 假数据（管理员、医生、患者、排班、预约、含 ICD-10 编码的病历等）并提供测试账号",
+    "由 app、PostgreSQL、Redis、Redis Commander、CloudBeaver 五个容器组成，可通过 Make 命令或 Docker Compose 启动，并提供 Scalar API 文档"
+   ],
+   "use_cases": [
+    "小型诊所或私人诊室的日常运营管理（排班、预约、病历记录）",
+    "作为 Clean Architecture、CQRS、自建认证机制的 ASP.NET Core 后端实现参考",
+    "本地开发与调试：使用种子数据、测试账号及配套的数据库/缓存管理界面"
+   ]
+  },
+  "sha": "9c2967e491d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b29dbea0136c": {
+  "identity": {
+   "one_liner": "CloudNativePG 项目官网的源码仓库，基于 Hugo 与 Tailwind 构建静态站点。",
+   "review": "本仓库包含 cloudnative-pg.io 网站的构建源码，面向参与网站维护的贡献者与博客作者。站点由 Hugo 与 Node.js（Tailwind）生成，支持本地、Docker（gohugoio/hugo 镜像）两种运行方式；文档源码不在本仓库，而是从 operator 仓库的 docs/src 导入并经 Docusaurus 部署到 /docs。内容需由管理员将 main 分支 fast-forward 合并至 production 分支后才会发布上线。",
+   "highlights": [
+    "使用 Hugo 与 Node.js/Tailwind 构建站点，提供 npm run dev/prod 本地构建命令，支持 -F 预览未来日期草稿内容",
+    "提供基于 gohugoio/hugo 官方镜像的 Docker 运行方式，镜像标签固定 Hugo 版本并由 Renovate 与 CI 同步更新",
+    "文档不在本仓库构建，而是由 operator 仓库在每次 release tag 时触发导入，经 cloudnative-pg/docs 仓库以 Docusaurus 部署到 cloudnative-pg.io/docs"
+   ],
+   "use_cases": [
+    "为 CloudNativePG 官网贡献博客文章或站点内容改进",
+    "本地或通过 Docker 预览、构建网站修改效果",
+    "维护 main 与 production 分支间的发布流程及旧版文档静态副本/重定向"
+   ]
+  },
+  "sha": "b29dbea0136c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d3d90680e1e": {
+  "identity": {
+   "one_liner": "Android Studio 插件，通过 adb 转发套接字检查 OkHttp/Ktor 网络流量与 Room/SQLite 数据库",
+   "review": "Peephole 是 Android Studio 插件与配套 Android 库的组合：库端拦截 OkHttp（Retrofit、Apollo）与 Ktor 的 REST、GraphQL、WebSocket 流量，经 adb 转发套接字传送到 IDE 的 Peephole 工具窗口显示；同时读取 Room/SQLite 数据库内容。支持 Android Studio 2025.3+，库发布于 Maven Central，debug 与 noop release 依赖分离，MIT 许可。",
+   "highlights": [
+    "提供 REST/GraphQL/WebSocket 流量的调用列表、格式化 JSON 响应、Overview 摘要（URL、状态、协议、耗时、大小）与 Copy as cURL、Export HAR 等操作",
+    "Database 标签页支持表数据分页、搜索、排序、单元格编辑，JSON 单元格格式化导出（JSON/CSV/INSERT），以及带事务回滚的 SQL 控制台",
+    "流量经由 adb 转发套接字传输而不经过 logcat；库支持 redactHeaders 脱敏、maxBodyBytes 限制等 PeepholeConfig 配置"
+   ],
+   "use_cases": [
+    "开发调试期间在 IDE 内查看应用的网络请求、GraphQL 查询与 WebSocket 帧",
+    "直接在 Android Studio 中浏览、编辑应用 Room/SQLite 数据库表数据并运行自定义 SQL",
+    "通过 releaseImplementation 引入 noop 版本，避免检查代码进入生产构建"
+   ]
+  },
+  "sha": "2d3d90680e1e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd74d70c8340": {
+  "identity": {
+   "one_liner": "开源核心的 ITSM 服务台，Go+PostgreSQL 单进程部署，含工单、SLA、CMDB 与 MCP 接口。",
+   "review": "Provost 是一个面向 IT 服务管理场景的 Go 编写的服务台系统，使用 PostgreSQL 存储，React 控制台与自助门户打包进同一二进制，一个容器加一个数据库即可部署。它提供工单（事件/请求/变更/问题）、SLA 引擎、审批、知识库、配置项登记、自动化规则、REST API 与 MCP 服务器。核心采用 AGPL-3.0，面向大型组织的功能（自定义角色、SCIM、多 SSO 等）在 ee/ 目录下需企业许可。当前为 0.3 早期版本。",
+   "highlights": [
+    "支持事件、请求、变更、问题四类工单，含对话、附件、批量操作与完整历史记录",
+    "提供 SLA 目标、业务日历、审批流程、知识库、配置项（CMDB）登记与影响视图",
+    "内置 REST API（含 OpenAPI 规范与作用域令牌）和 MCP 服务器，AI 代理操作在历史中单独标注"
+   ],
+   "use_cases": [
+    "IT 服务台团队的工单处理与 SLA 跟踪",
+    "内部员工通过自助门户提交请求并查阅帮助文章",
+    "IT 资产与配置项管理及变更审批流程"
+   ]
+  },
+  "sha": "bd74d70c8340",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b62fee9bfc41": {
+  "identity": {
+   "one_liner": "Linux 下国产数据库零依赖单二进制一键部署与运维管理 CLI",
+   "review": "cndbgo 是一个面向 Linux amd64/arm64 的开源 CLI 工具，用于安装和管理达梦 DM8、金仓 KingbaseES、Vastbase、瀚高等国产数据库。纯 Go 静态编译为单二进制，自动匹配架构与介质、校验 SHA256 并配置内核参数。支持指定版本、兼容模式与数据盘安装，注册系统服务并生成本机免密客户端。初始凭据以 0600 权限存于 /opt/cndbgo/.state。仓库不含厂商介质与授权，协议为 AGPL-3.0，仅限个人学习研究测试使用，禁止商业用途。",
+   "highlights": [
+    "零依赖单二进制：纯 Go 静态编译，自动匹配系统架构与介质并校验 SHA256",
+    "支持达梦 DM8、金仓 V9/V8、Vastbase V3.0/V2.2、瀚高 V9.0/V4.5 的安装与全生命周期管理",
+    "安装后自动注册系统服务与本机免密客户端，支持在线换授权、一键重置与卸载"
+   ],
+   "use_cases": [
+    "在银河麒麟 V10、openEuler、Rocky Linux 9、CentOS 7、Ubuntu 22.04 等系统上快速部署国产数据库的学习与测试环境",
+    "通过 cndbgo bundle/serve 实现离线打包部署与自建内网分发站",
+    "需要指定兼容模式（如 oracle/mysql/pg）与自定义数据盘安装路径的部署场景"
+   ]
+  },
+  "sha": "b62fee9bfc41",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

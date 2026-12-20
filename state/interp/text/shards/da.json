@@ -3855,5 +3855,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "82f11d322fc1": {
+  "identity": {
+   "one_liner": "SQLite 独立分支，为数据库文件添加 256 位 AES 加密",
+   "review": "SQLCipher 是 SQLite 的独立分支，由 Zetetic LLC 维护，通过对数据库文件实施 256 位 AES 加密提供数据安全能力。它尽量少改动 SQLite 核心代码，并定期整合上游稳定版本特性。使用时需定义 SQLITE_HAS_CODEC 等宏并链接加密提供库（如 OpenSSL）编译，通过 PRAGMA key 设定密钥。",
+   "highlights": [
+    "对数据库文件全部数据进行即时加密，并提供防篡改检测、内存清理和 PBKDF2 密钥派生",
+    "兼容标准 SQLite：不提供密钥时行为等同标准 SQLite，可用 sqlcipher_export() 将明文库转换为加密库",
+    "同一主版本号内保持数据库格式跨平台兼容，支持 OpenSSL、LibTomCrypt、CommonCrypto、NSS 等加密提供者"
+   ],
+   "use_cases": [
+    "需要将 SQLite 数据库文件以加密形式存储的应用（移动端或桌面端本地数据）",
+    "将现有明文 SQLite 数据库迁移为加密数据库的场景",
+    "需要在源码层面集成带加密能力的 SQLite 库的项目"
+   ]
+  },
+  "sha": "82f11d322fc1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d0fc5e54ac9": {
+  "identity": {
+   "one_liner": "开源无代码平台，在共享数据库上构建AI代理、自动化、应用与仪表盘",
+   "review": "Baserow 是一个开源无代码平台，包含数据库、AI 代理、自动化、应用和仪表盘五个构建模块，团队与 AI 代理可操作同一份数据。支持云端使用或通过 Docker、Helm 等方式自托管。非高级功能采用 MIT 许可，技术栈基于 Django、Vue.js 和 PostgreSQL。",
+   "highlights": [
+    "提供五个构建模块：类电子表格数据库、AI 代理、自动化工作流、应用发布与仪表盘",
+    "内置 Kuma AI 助手与 MCP 服务器，通过 OAuth 连接，提供 Claude、ChatGPT 插件",
+    "非高级/企业功能基于 MIT 许可证开源，支持 Docker、Helm、AWS 等多种部署方式"
+   ],
+   "use_cases": [
+    "需要自托管并保持数据控制的团队数据管理",
+    "无代码构建内部应用、门户与自动化流程",
+    "通过 API/MCP 接入 AI 代理操作业务数据"
+   ]
+  },
+  "sha": "2d0fc5e54ac9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "644c852cb716": {
+  "identity": {
+   "one_liner": "开源可自托管的项目管理平台，集成任务、文档、聊天与 MCP AI 代理",
+   "review": "Tuff 将任务（列表与看板）、时间线、聊天、文件、公告和活动流组合在一个项目中，AI 代理通过 MCP 接入并按授予的权限执行操作。它面向需要自托管团队协作工具的团队，提供 Docker 部署、Railway 一键部署和托管版。自托管对人数和项目数无限制，但 worker 服务必须随 app 运行，否则邮件、webhook 和删除均不生效。许可证为 AGPL-3.0。",
+   "highlights": [
+    "每个项目包含任务列表与看板、时间线、项目频道聊天、文件管理和公告，并提供跨项目的 My Tasks 视图",
+    "AI 代理通过 MCP 连接（如 Claude Code、Codex、Cursor），其操作记录在 Activity，需要决策时以选项形式提问并等待用户",
+    "支持从 Asana、Jira、Linear、Plane、ClickUp、Trello、Slack、GitHub Issues 及 CSV 导入数据；GitHub 仓库可与项目实现 issue-task 双向同步"
+   ],
+   "use_cases": [
+    "团队在自有服务器上运行带任务、聊天和文档的项目管理环境",
+    "让 MCP 客户端代理以受限权限参与任务处理，重要决策交由人工确认",
+    "从其他项目管理工具迁移现有任务数据到自托管环境"
+   ]
+  },
+  "sha": "644c852cb716",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0e8cb394f789": {
+  "identity": {
+   "one_liner": "通过 MCP 由编码代理驱动的自治后端平台，变更受治理且可回滚",
+   "review": "Backenly 是一个面向代理式编程的后端平台，包含 PostgreSQL 数据库、REST API（PostgREST）、认证、存储、实时订阅与函数。开发者通过 Claude Code、Cursor、Codex 等编码代理经 MCP 服务器描述需求，平台推导数据模型并生成接口。所有变更经统一的 executeAction 内核，支持 dry-run、审计与回滚；读操作使用标准 SQL，提供直连连接串与 pg_dump 导出。支持云端使用或 npm run selfhost 自托管。",
+   "highlights": [
+    "提供 23 个 MCP 工具（只读连接为 16 个），并将项目状态作为 MCP 资源（backenly://state、tables、apis、buckets、triggers）暴露",
+    "每个项目使用独立 PostgreSQL schema（workspace_{projectId}），通过 Postgres grants 与 RLS 实现隔离；变更走单一类型化动作内核，含 dry-run、审计与回滚",
+    "内置 MAPE-K 自治循环，自动修复安全范围内的漂移、缺失索引、损坏触发器与 RLS 缺口；高风险操作（认证、外部凭据、破坏性变更）需人工批准"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Cursor、Codex 等编码代理经 MCP 构建并维护含数据库、API、认证的后端",
+    "需要自托管且数据可通过 pg_dump 导出、不经原生 SQL 修改结构的场景",
+    "使用预览分支（含独立序列、diff 与合并）进行带治理部署的开发流程"
+   ]
+  },
+  "sha": "0e8cb394f789",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "614423649a98": {
+  "identity": {
+   "one_liner": "基于 Orleans 构建的开源事件溯源数据库与处理运行时，通过 gRPC 契约服务多语言客户端。",
+   "review": "Cratis Chronicle 是一个 MIT 许可的事件溯源数据库和运行时，用于以事件形式记录应用变更并提供查询式读模型。内核基于 Microsoft Orleans 构建，存储可插拔（MongoDB、PostgreSQL、SQL Server、SQLite、内存实现），面向需要保留变更历史的应用开发者，提供 Reactors、Reducers、声明式投影等处理机制，并内置 PII 加密与密钥擦除等合规相关功能。",
+   "highlights": [
+    "提供不可变事件存储，事件流按聚合/实体组织，附带时间戳、关联 ID、因果 ID 和自定义标签等元数据",
+    "支持声明式投影、命令式 Reducer、Reactors 和 Observers 四种事件处理方式，内核负责处理与存储更新",
+    "提供多语言 gRPC 客户端（.NET、TypeScript、Kotlin/Java、Elixir，Python 需从 GitHub 安装）和多租户命名空间隔离、附加时服务端约束校验"
+   ],
+   "use_cases": [
+    "需要记录实体完整变更历史并构建查询视图的应用（如订单、库存等业务领域的事件溯源建模）",
+    "多语言技术栈团队通过统一 gRPC 契约接入同一事件存储的场景",
+    "需要处理个人数据合规的应用，可利用 PII 字段加密和主体密钥擦除机制（README 说明其本身不构成合规）"
+   ]
+  },
+  "sha": "614423649a98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f52c0981132": {
+  "identity": {
+   "one_liner": "本地 MCP 记忆服务器，用一个 SQLite 文件供多个 AI 编码客户端共享读写。",
+   "review": "linksee-memory 是一个运行在本地、基于单 SQLite 文件（内置 FTS5）的 MCP 记忆服务器，供 Claude Code、Cursor、Windsurf、OpenAI Codex、Gemini CLI 等客户端共同读写，无账户、无云同步、默认无网络请求。支持 remember/recall 工具、决策锚点、漂移检测；hooks 仅在 Claude Code 中生效，记忆按机器共享而非按仓库。需 Node.js 22.16+，MIT 协议。",
+   "highlights": [
+    "提供 remember/recall 两个 MCP 工具，写入和搜索同一个本地 SQLite 文件（~/.linksee-memory/memory.db）",
+    "Claude Code 下通过 hooks 实现会话自动保存、会话开始时重注入决策摘要、编辑前按 affects globs/detect_terms 匹配警告",
+    "支持 supersedes 决策取代链和漂移检测（检查记录的决策与代码现状的偏离）"
+   ],
+   "use_cases": [
+    "在同一台机器的多个会话或多个 AI 客户端之间传递带原因的项目决策",
+    "在编辑代码前召回相关已记录的决策，检查代码是否偏离原决策",
+    "通过复制 ~/.linksee-memory/ 目录将项目上下文移交给他人或新环境"
+   ]
+  },
+  "sha": "6f52c0981132",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "95d64d9c46ff": {
+  "identity": {
+   "one_liner": "本地会话记录检索工具，为 AI 编码代理提供 FTS5 加语义向量的混合搜索",
+   "review": "crispy-recall 是一个本地运行的 CLI 工具，索引 Claude Code、Codex 和 Gemini CLI 生成的 JSONL 会话日志，存入本地 SQLite 数据库，并用本地运行的 Nomic Embed Text v1.5 模型生成向量，实现关键词加语义的混合检索。面向使用这些编码代理的开发者，通过安装的 skill 让代理按需检索历史会话。工具输出与搜索的仅是用户请求和助手回复；工具调用输出、思考内容与图片被排除。卫星模式（多机共享一个 hub）标注为实验性。",
+   "highlights": [
+    "读取 Claude Code、Codex、Gemini CLI 的 JSONL 会话日志，索引入本地 SQLite，用 FTS5 与本地 Nomic Embed Text v1.5 向量做混合检索",
+    "支持按会话 UUID 读取索引后的对话，可从匹配消息处开始并跨多个会话组合上下文",
+    "提供 recall --commit / --blame，通过结构化编辑记录匹配提交 diff，定位产生代码变更的会话"
+   ],
+   "use_cases": [
+    "在新会话中让代理检索过往会话的决策、原因与未完成工作，或按 UUID 继续指定会话",
+    "通过代码行或提交号回溯产生该变更的讨论与被否决的方案",
+    "多台机器通过一个 hub 集中上传与搜索会话历史（实验性）"
+   ]
+  },
+  "sha": "95d64d9c46ff",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62b51c783e98": {
+  "identity": {
+   "one_liner": "Rust 编写的分析型数据库核心与兼容 Elasticsearch 9 REST API 子集的搜索服务器。",
+   "review": "ryntar 由 Rust 编写的多个 crate 组成，提供 cdb-server HTTP 服务器，实现 Elasticsearch 9.5.7 REST API 的一个子集，客户端只需更改地址即可接入；也可作为库嵌入 Rust 程序并添加自有路由。支持文本、空间与向量索引、分片与复制，内存上限可低至 256 MB，通过 Docker（约 31 MB）、Helm chart 部署，提供 MCP 接口与 Prometheus/Grafana 监控配置。许可证为 AGPL-3.0，嵌入使用时该许可证适用于整个程序。",
+   "highlights": [
+    "实现 Elasticsearch 9.5.7 REST API 子集，兼容 go-elasticsearch 等各类官方客户端",
+    "支持文本、地理空间与向量索引，以及分片、复制和聚合等分析能力",
+    "提供 MCP 接口，可在 QuickJS 沙箱中运行 JavaScript 程序以组合查询与写入"
+   ],
+   "use_cases": [
+    "用 Go/Python/Java 等语言编写、依赖 Elasticsearch 客户端的应用更换服务端地址接入",
+    "将服务器嵌入 Rust 程序进程内，在自有 HTTP 路由中直接查询数据库",
+    "通过 --mcp 为 AI 代理提供组合搜索、Redis 命令与写入的单次调用工具"
+   ]
+  },
+  "sha": "62b51c783e98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9149990525d": {
+  "identity": {
+   "one_liner": "基于 musicdl 的自托管网页音乐下载器，按歌手/歌名归档入库",
+   "review": "音流是一个基于 musicdl 的音乐下载网页应用，面向自托管 NAS 用户（尤其飞牛 NAS）。后端 FastAPI 单进程 + SQLite（WAL），前端为无构建的原生 HTML/CSS/ES module。支持多平台聚合搜索、流式试听、按音质筛选，下载文件以 `歌手/歌名.flac` 命名。注意后端因 musicdl 全局状态限制只能单进程运行，许可为 PolyForm Noncommercial（非商业）。",
+   "highlights": [
+    "聚合搜索 QQ、网易云、酷我、咪咕、酷狗、汽水、B站、TIDAL、Spotify、Apple Music 等平台，结果可按无损/高品质/标准筛选",
+    "试听由后端将音频流转发给浏览器，无需先下载文件；支持单首、多首及整歌单下载，队列与历史分开存储",
+    "歌单支持先存后下（粘链接或逐行输入），可读取飞牛音乐已有歌单一键转成清单"
+   ],
+   "use_cases": [
+    "在飞牛 NAS 等自托管环境中下载音乐，文件按歌手归档供飞牛音乐扫描播放",
+    "在网页上跨多个音源平台聚合搜索、试听并按音质筛选下载",
+    "将歌单链接或文本清单先存后下，批量补全个人音乐库"
+   ]
+  },
+  "sha": "e9149990525d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac704d5494f3": {
+  "identity": {
+   "one_liner": "将 Office/PDF/数据库/压缩包等文件内容抽为带结构定位的文本，用正则检索并高亮命中位置的桌面工具",
+   "review": "FileGrep 是一款基于 PySide6 的桌面检索应用，把文件夹中的 Office、PDF、SQLite/Access、压缩包、邮件等格式抽取为带定位信息（页码、单元格、表行、压缩包成员）的文本，再执行正则搜索。提供 GUI 与命令行两个入口，通过 git clone 或 pip install -e . 安装运行。解析层复用 python-docx、PyMuPDF、openpyxl 等开源库并设有降级链路；支持多进程并行与解析缓存。已知限制：扫描版 PDF 无文本层需 OCR，Excel 公式单元格显示公式原文。",
+   "highlights": [
+    "支持 Office、PDF、SQLite/Access、压缩包、邮件、电子书、源码及任意二进制文件的正则搜索，命中附带页码/单元格/表行/偏移等结构定位",
+    "文件数 ≥64 时自动启用多进程并行解析，并按路径+mtime+大小做解析缓存；zip 展开为成员级任务独立解析",
+    "提供 GUI 界面（结果树、文本预览、只读 SQL 查询、坐标提取）与命令行 `python -m filegrep`，数据库访问为只读且拦截写操作"
+   ],
+   "use_cases": [
+    "在含 Word/Excel/PDF/SQLite 等混合格式的目录中按正则批量检索内容并定位到具体位置",
+    "解压压缩包（含无扩展名日志成员）搜索车机日志等文本，支持提供口令搜索加密成员",
+    "从日志文件中提取经纬度坐标并导出 CSV，可按置信度和同行配对规则过滤误报"
+   ]
+  },
+  "sha": "ac704d5494f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3aaea12c9ea": {
+  "identity": {
+   "one_liner": "基于 Next.js 的 OpenAI 多供应商图像工作台，集成 MCP 服务端供 agent 调用",
+   "review": "PixSmith 是一个自托管的 AI 图像工作台，提供图像生成/编辑、视觉分析、表情包制作、Token 费用估算与历史记录。它支持 OpenAI、Gemini、Grok、OpenRouter 等五种供应商协议，供应商与 Key 存于 SQLite 并在页面可视化维护；内置 MCP 服务端（Streamable HTTP + Bearer 令牌），供 Claude Code、Cursor 等 agent 调用。运行需 Node.js 24+，通过 git clone 后 npm install 启动，或下载含生产构建的发布包部署。",
+   "highlights": [
+    "支持五种供应商协议（OpenAI、RightCode 兼容、Gemini、Grok、OpenRouter），供应商与 API Key 存 SQLite，页面增删改查且不支持的功能自动置灰",
+    "内置 MCP 服务端提供 7 个工具（generate_image、generate_sticker_pack、analyze_image 等），令牌可限定可用供应商",
+    "Gemini 官方直连支持分层 SVG、图层分解（可导出 PSD）与交错图文输出；表情包支持逐张生成或 MemeSticker 技能批量产出 12 张透明 PNG"
+   ],
+   "use_cases": [
+    "在 Web 界面集中管理多个图像生成供应商并进行生成、编辑与视觉分析",
+    "通过 MCP 将图像生成、看图、表情包能力接入 Claude Code / Cursor / Codex 等 agent",
+    "批量制作透明 PNG 表情包或估算图像 API 的 Token 与费用"
+   ]
+  },
+  "sha": "e3aaea12c9ea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03de0ef208f3": {
+  "identity": {
+   "one_liner": "基于 Xray 与 Marzban 的商业化 VPN 服务基础设施，含 Telegram 机器人与 Web 管理端",
+   "review": "该项目提供一套商业化 VPN 服务基础设施：Telegram 机器人（aiogram 3.x）负责订阅销售、试用发放与通知，FastAPI Web 端提供展示页、用户面板、/sub/{token} 订阅端点和管理后台，数据层为异步 SQLAlchemy 的 SQLite，并通过 REST API 同步 Marzban 节点（Xray Core，支持 VLESS Reality、VMess、Shadowsocks）。集成 Telegram Stars、CryptoBot 与 Platega（СБП）三种支付渠道，支持推荐、促销码、流量加购与 HWID 设备管理。部署前需配置 TLS、日志和 Web 管理端两步验证。",
+   "highlights": [
+    "支持 VLESS Reality、VMess、Shadowsocks 协议，经 Marzban REST API 自动管理密钥与订阅",
+    "集成 Telegram Stars、CryptoBot、Platega（СБП）支付，支付回调具备幂等校验",
+    "提供 /sub/{token} 订阅端点，兼容 Happ、Streisand、v2rayNG、Nekobox、FoXray 客户端，含 HWID 设备列表与锁定功能"
+   ],
+   "use_cases": [
+    "搭建以 Telegram 机器人和 Web 门户为入口的付费 VPN 订阅服务",
+    "管理多节点 Xray 部署，进行节点监控、订阅发放、续期与流量重置",
+    "运营含推荐奖励、促销码、流量加购包和到期提醒的订阅体系"
+   ]
+  },
+  "sha": "03de0ef208f3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

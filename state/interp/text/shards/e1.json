@@ -3609,5 +3609,423 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2e21962c4863": {
+  "identity": {
+   "one_liner": "开源全栈可观测性平台，每秒采集指标、日志、追踪并内置机器学习异常检测",
+   "review": "Netdata 是一个全栈可观测性平台，覆盖指标、日志、追踪、网络流与拓扑，由 Agent、Cloud 与 UI 三部分组成。Agent 采用 GPL v3+ 开源许可，在数据产生处进行每秒采集并为每个指标做机器学习异常评分；Parent 节点与 Cloud 将各节点数据聚合为统一视图而不集中存储数据。适用于需要监控服务器、容器、Kubernetes 集群与网络的运维团队。",
+   "highlights": [
+    "支持 2,000+ 集成，每秒采集指标，长期留存约每采样点 0.6 字节，并提供分层存储",
+    "内置 MCP 服务器与 AI 根因/影响分析，每个指标在采集时进行异常评分，提供 1,100+ 内置告警与 30+ 通知集成",
+    "Agent 可运行于 Linux、Windows、macOS、Kubernetes 与边缘设备，支持 SNMP、NetFlow/IPFIX/sFlow、IPMI 及 OpenTelemetry 的指标、日志与追踪接入"
+   ],
+   "use_cases": [
+    "对服务器、容器与 Kubernetes 集群进行每秒粒度的基础设施监控与异常检测",
+    "通过 SNMP 设备档案、拓扑与网络流监控网络性能，以及 AWS/Azure/Google Cloud 云服务监控",
+    "需要数据保留在自有基础设施、并希望向 AI 助手提供 MCP 证据来源的运维团队"
+   ]
+  },
+  "sha": "2e21962c4863",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "39f51382c3e6": {
+  "identity": {
+   "one_liner": "pgAdmin 4：PostgreSQL 管理与开发平台，Web 应用架构，可服务器或桌面部署",
+   "review": "pgAdmin 4 是面向 PostgreSQL 数据库的管理工具，是 pgAdmin3 的重写版本。服务端基于 Python/Flask，客户端使用 ReactJS、HTML5 与 CSS 实现。它既可部署在 Web 服务器上通过浏览器访问，也可通过 runtime/ 目录下基于 Electron 的运行时以桌面单机方式运行。README 主要面向从源码构建和参与开发的用户，涵盖 Web 资源打包、Python 环境（3.9+）配置、文档与安装包构建、数据库迁移等流程。",
+   "highlights": [
+    "服务端使用 Python (Flask)，客户端使用 ReactJS、HTML5 与 CSS，支持浏览器访问和 Electron 桌面运行两种部署方式",
+    "从源码可构建源码包、PIP Wheel、macOS AppBundle 和 Windows 安装包，文档可用 Sphinx 构建",
+    "内部使用 SQLite 数据库存储配置，通过 Flask-Migrate 管理迁移，支持 server/desktop 两种模式切换"
+   ],
+   "use_cases": [
+    "数据库管理员和开发者需要对 PostgreSQL 进行日常管理与开发操作",
+    "开发者希望从源码构建 pgAdmin 4 或向项目提交 Pull Request",
+    "需要在无浏览器环境下以桌面单机方式运行 PostgreSQL 管理工具"
+   ]
+  },
+  "sha": "39f51382c3e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ba505e2f3b4": {
+  "identity": {
+   "one_liner": "腾讯会议命令行工具，基于 OAuth2 授权，以 tmeet 命令管理会议与录制。",
+   "review": "该工具以命令行方式接入腾讯会议开放平台，通过 OAuth2 设备码流程登录后，可执行会议创建/查询/取消、录制与纪要逐字稿检索、参会报告、企业通讯录检索等操作，命令为 tmeet，支持 npm 或 Go 源码构建安装，并附 CLI-SKILL 供 AI Agent 接入。README 提示接入 AI Agent 存在提示词注入等风险，需自行评估；分页已统一为 --page-token 方案。",
+   "highlights": [
+    "采用 OAuth2 设备码授权，凭证以 AES-256-GCM 加密存储于本地，支持 macOS/Linux/Windows",
+    "提供会议管理、录制（含纪要、逐字稿、智能待办）与下载地址获取、参会报告、通讯录检索、日志导出等子命令",
+    "统一 JSON 响应信封（ok/code/trace_id），失败写入 stderr 且退出码非零，支持 --compact 精简输出与游标分页"
+   ],
+   "use_cases": [
+    "通过脚本或终端管理腾讯会议的会议创建、查询与取消",
+    "检索会议录制、纪要、逐字稿并获取下载地址，导出参会人及等候室记录",
+    "配合 CLI-SKILL 将会议操作接入支持 skills 的 AI Agent 工作流"
+   ]
+  },
+  "sha": "2ba505e2f3b4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51b10aa75753": {
+  "identity": {
+   "one_liner": "自托管多账号邮件客户端，整合邮件、联系人与日历于单个 Go 二进制。",
+   "review": "Gofer 是一个自托管 WebMail，将 Gmail、Outlook、iCloud、JMAP 与 IMAP/SMTP 多个账号合并到统一收件箱，同时支持联系人与日历。技术栈为 Go + templ + HTMX + SQLite，单个二进制即可在笔记本或服务器运行，默认监听 8090 端口。提供三种认证模式（open/personal/managed），托管多用户模式仍处开发中；密码与令牌在磁盘上加密存储。项目尚未到 1.0 版本，升级前需备份 data 目录，旧版本无法读取新版更新后的数据库。",
+   "highlights": [
+    "支持 Gmail API、Microsoft Graph、IMAP/SMTP、JMAP 协议，以及 CardDAV/CalDAV 联系人与日历同步",
+    "提供 mbox 导入导出、资料导出、 passkeys 与 TOTP 登录、远程图片默认阻止等数据与安全功能",
+    "通过二进制、Docker 镜像（amd64/arm64）、Helm chart 或源码方式部署，内置键盘快捷键与四种界面语言"
+   ],
+   "use_cases": [
+    "在自有服务器上集中管理多个邮件服务商账号",
+    "需要邮件、联系人与日历一体化界面的个人或小团队自托管部署",
+    "通过 CalDAV/CardDAV 或 .ics 订阅链接接入无邮箱的日历与通讯录"
+   ]
+  },
+  "sha": "51b10aa75753",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a89ad4f14f14": {
+  "identity": {
+   "one_liner": "捆绑 sqlean 扩展的 Python SQLite 封装，可替代标准库 sqlite3",
+   "review": "sqlean.py 是一个 Python 包，将 sqlean 项目的多个 SQLite 扩展（crypto、fileio、regexp、stats、uuid、vsv 等 12 个）与 SQLite 官方扩展一并打包，作为标准库 sqlite3 的直接替代品。通过 pip 安装即可使用，扩展默认关闭，需调用 extensions.enable_all() 或 enable() 按需开启。基于 pysqlite3 项目，采用 Zlib 许可证。",
+   "highlights": [
+    "捆绑 12 个 sqlean 扩展（crypto、define、fileio、fuzzy、ipaddr、regexp、stats、text、time、uuid、vsv 等）及 9 个 SQLite 官方扩展（fts5、json、rtree、geopoly 等）",
+    "提供 enable_all()/enable() 接口按需启用扩展，未启用时可完全当作 sqlite3 使用",
+    "编译时启用 STAT4、URI 文件名等选项，支持每查询最多 250,000 个参数与最大 1 TB 的内存映射 I/O"
+   ],
+   "use_cases": [
+    "需要在 SQL 中使用正则、统计、UUID、文件读写等 sqlite3 未内置功能时",
+    "希望在不修改现有代码的情况下用 import sqlean as sqlite3 替换标准库模块",
+    "需要对 CSV 文件（vsv 虚拟表）、全文检索（fts5）或空间索引（rtree）进行查询的场景"
+   ]
+  },
+  "sha": "a89ad4f14f14",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "656111d6fbb3": {
+  "identity": {
+   "one_liner": "本地运行的 Rust 单二进制，实时追踪 Spotify 好友活动并支持一起听与听歌分析",
+   "review": "bside 是一个用 Rust 编写的单二进制工具，通过 librespot 的 OAuth 流程登录 Spotify（不需要 sp_dc cookie），实时接收好友播放动态并写入内嵌 SQLite。它提供好友动态流、Listen Along 同步播放、从观察到的播放记录重建好友隐藏歌单，以及听歌统计分析，附带内嵌 Web 界面。适合想自托管 Spotify 社交数据、做听歌记录的用户；需注意面板无身份验证，端口应只发布到本地回环地址。",
+   "highlights": [
+    "通过 Dealer WebSocket 推送实时好友动态，回退到 Mercury 订阅和 HTTP 轮询（默认 15 秒，最小 10 秒），记录每次播放、跳过和重复",
+    "Listen Along 支持按估算位置起播、随宿主切歌暂停同步，漂移超过阈值（默认 5 秒，可调 1.5–60 秒）时自动重新定位",
+    "基于每次播放记录的 context URI 重建好友的 Liked Songs 和私密歌单，可导出为 Spotify 链接、M3U8、CSV 或 JSON"
+   ],
+   "use_cases": [
+    "长期记录好友与自己的 Spotify 播放历史，生成 7×24 星期/小时听歌热力图等统计",
+    "跟随好友当前播放的曲目和进度同步收听（Listen Along）",
+    "从观察到的播放记录重建并导出好友的 Liked Songs 或私密歌单曲目列表"
+   ]
+  },
+  "sha": "656111d6fbb3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "11db3c4c0d9c": {
+  "identity": {
+   "one_liner": "基于 Swift 6 与 AppKit 的原生 macOS 数据库客户端，支持 9 类数据库引擎。",
+   "review": "BerryDB 是一款开源（Apache 2.0）的 macOS 原生数据库客户端，面向开发者、数据工程师与 DBA。数据网格基于 AppKit NSTableView 实现流式加载，结果默认上限 1000 行；凭据存于 macOS 钥匙串，支持 SSH 隧道与 TLS。仅提供 .DMG（macOS 15+）与 Homebrew 安装，无 Electron 运行时。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL/MariaDB、SQLite、SQL Server、Redis/Valkey、MongoDB、DynamoDB、Elasticsearch 与 Qdrant 九类引擎的连接与浏览",
+    "内置 AI SQL 助手，支持自然语言生成 SQL、EXPLAIN 分析及可选的本地 Apple Intelligence 模型，云端模式需付费计划",
+    "提供本地 MCP 服务（berrydb-mcp），向 Claude Code、Codex 等编码代理只读开放缓存的数据库模式"
+   ],
+   "use_cases": [
+    "开发与运维人员在统一工作区查询生产 PostgreSQL、检查 Redis 缓存或管理 MongoDB 集合",
+    "本地打开与编辑 SQLite（含 WAL 模式）文件",
+    "编码代理通过 MCP 读取缓存的表结构并执行受限只读查询"
+   ]
+  },
+  "sha": "11db3c4c0d9c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc3d0e6093bf": {
+  "identity": {
+   "one_liner": "Women Coding Community 平台的后端服务，基于 Java 21 与 Spring Boot。",
+   "review": "该仓库是 Women Coding Community 平台的后端，使用 Java 21、Spring Boot、PostgreSQL（Docker 内 postgres:15），并通过 Flyway 管理数据库迁移。README 提供完整的本地开发流程：SDKMAN 安装 Java、IntelliJ 插件配置（Lombok、Checkstyle、google-java-format）、一键启动含管理后台、官网、MailHog 的 Docker 全栈，以及种子数据脚本。面向参与该项目的贡献者与开发者。",
+   "highlights": [
+    "提供一键启动脚本 app-stack.sh，可运行后端 API、管理后台、官网、PostgreSQL 与 MailHog 并注入 QA 种子账号",
+    "支持通过 OpenAPI 规范生成 Postman 集合（./gradlew postmanGenerate），并提供 Swagger 界面",
+    "包含认证开关（wcc.security.authentication.enabled）与 PMD 静态分析质量检查，集成测试依赖本地 Docker"
+   ],
+   "use_cases": [
+    "为 Women Coding Community 平台前后端提供本地 API 服务与联调环境",
+    "贡献者按 README 流程搭建开发环境并运行测试、PMD 检查后提交代码",
+    "使用 Playwright 测试套件（wcc-qa）针对本地栈执行端到端自动化测试"
+   ]
+  },
+  "sha": "dc3d0e6093bf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "54d18b308dd8": {
+  "identity": {
+   "one_liner": "基于 Python3 的动漫主题 Telegram 群组管理机器人",
+   "review": "HWBot（Himawari）是一个以动漫为主题的 Telegram 群组管理机器人，使用 pyrogram、telethon 和 PTB 构建，依赖 sqlalchemy、Redis 和 mongodb 数据库。面向需要自建群管机器人的 Telegram 群组管理员，README 提供本地/VPS 安装步骤及 Heroku 部署入口，需自行编辑 config.py 填写配置，并设有 Spiral Tech Division 支持渠道。",
+   "highlights": [
+    "使用 pyrogram、telethon 和 python-telegram-bot 框架构建，运行于 Python3",
+    "支持 sqlalchemy、Redis、mongodb 数据库",
+    "提供本地/VPS 安装脚本与 Heroku 一键部署入口"
+   ],
+   "use_cases": [
+    "在 Telegram 群组中运行自建的管理机器人",
+    "需要动漫相关功能（如 Anime、Pokedex、聊天机器人模块）的群组",
+    "在本地、VPS 或 Heroku 上自行部署机器人实例"
+   ]
+  },
+  "sha": "54d18b308dd8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a589ae3dadf3": {
+  "identity": {
+   "one_liner": "桌面 SQL 学习工作台，集本地 SQLite、AI 导师、可视模式与练习于一体",
+   "review": "PractiSQL 是一款 Electron 桌面 SQL 学习应用，面向 SQL 初学者和学习者。三栏布局整合工作区、SQL 编辑器、结果表、AI 导师与模式图；支持导入 SQLite、SQL dump、CSV 及服务器数据生成本地副本。本地补全、模式查看与练习可离线运行，AI 导师需连接 ChatGPT 账号或 API 提供方。当前提供 Windows x64 安装包，macOS 版本尚在准备中。",
+   "highlights": [
+    "本地 SQLite、SQL dump 和 CSV 导入，编辑器、结果表与可视化模式图同屏呈现",
+    "基于当前模式的本地 SQL 补全，无需 AI 账号即可运行；AI 导师可解释查询并生成 SQL",
+    "包含课程路径、挑战（三套练习数据变体校验）、考试、数据项目与可导出的 PDF 学习手册"
+   ],
+   "use_cases": [
+    "初学者按课程路径学习 SELECT、JOIN、分组等 SQL 概念并即时验证查询结果",
+    "加载本地数据库或 CSV，在无 AI 连接的情况下作为 SQL 查询练习场使用",
+    "通过 AI 导师解释现有查询语句或针对当前模式生成 SQL 并对照实际结果"
+   ]
+  },
+  "sha": "a589ae3dadf3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "33aa6a1da110": {
+  "identity": {
+   "one_liner": "基于 Remnawave 的 VPN 订阅销售面板，含 Telegram 机器人、客户端面板与管理后台",
+   "review": "这是一个部署在自有服务器上的 VPN 订阅销售面板，面向已运行 Remnawave 节点的运营者。它在 Remnawave 之上实现付费、发卡与续订流程：客户端通过 Telegram 机器人、网页面板或迷你应用付款，面板自动在 Remnawave 中发放或延长订阅并返回订阅链接。采用 Rust 与 PostgreSQL，AGPL-3.0 协议，一条命令安装；数据、客户与配置存于运营者自己的数据库。",
+   "highlights": [
+    "支持 25 种以上支付系统（Crypto Pay、ЮKassa、Freekassa 等）、Telegram Stars 与 TON/GRAM 支付，含余额、试用期与自动续费",
+    "提供双向同步，可在面板与 Remnawave 之间迁移客户和订阅并保留原链接；支持从多个同类机器人迁移数据",
+    "内置模块系统，外部模块以容器方式运行并受资源限制隔离；支持定时备份并可发送至 S3 兼容存储或 Telegram"
+   ],
+   "use_cases": [
+    "已有 Remnawave 节点、需要自动化收费与订阅发放的运营者",
+    "需要从其他 Telegram 售卖机器人（如 Remnawave Telegram Shop、Remnashop）迁移客户与订阅的场景",
+    "需要自托管、数据与支付密钥保存在自有数据库的销售面板部署"
+   ]
+  },
+  "sha": "33aa6a1da110",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e3501d071d4": {
+  "identity": {
+   "one_liner": "基于 Laravel 的 itch.io 视觉小说追踪与分析平台",
+   "review": "FVN.li 是一个追踪和分析 itch.io 平台游戏的 Web 应用，收录游戏元数据、版本、社区评分及对话内容，提供对话浏览器、角色统计、翻译覆盖分析等功能，并通过 Discord 机器人推送游戏更新。采用 Laravel + Svelte/Inertia.js 构建，使用 PostgreSQL、Meilisearch 和 Redis，支持 DDEV 本地开发与 Docker 部署。适合关注 itch.io 视觉小说的玩家与社区维护者自建使用。",
+   "highlights": [
+    "追踪 itch.io 游戏的元数据、版本历史、社区评分与支持语言，并分析翻译覆盖情况",
+    "提供对话浏览器与角色统计，支持跨版本、跨语言查看游戏对话内容及对话分布",
+    "提供 RESTful API 供 Discord 机器人接入，使用 Laravel Sanctum Bearer 令牌认证，含 discord-bot 与 discord-notifications 两种作用域"
+   ],
+   "use_cases": [
+    "发现和评估 itch.io 平台上的视觉小说游戏，查看版本更新与社区评分",
+    "分析游戏的翻译覆盖情况、角色对话分布与语言支持情况",
+    "通过 Discord 订阅并接收特定游戏的更新通知，或为社区自建追踪实例"
+   ]
+  },
+  "sha": "4e3501d071d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4bdbdaceaf9": {
+  "identity": {
+   "one_liner": "在单个 Cloudflare Worker 上运行完整 Polis 式 wikisurvey 审议流程的无服务器工具",
+   "review": "Pocket Polis 是一个可在单个 Cloudflare Worker + Durable Object SQLite 上部署的 Polis 式意见调查工具，无需自托管服务器。参与者匿名投票并提交陈述，Worker 内计算 PCA、k-means 聚类与共识检测，并借助 Workers AI 生成审议报告。适合社区、课堂等基础信任场景；作者说明其抗女巫攻击能力弱，不适用于对抗性公共咨询。代码 MIT 许可，算法依据公开文献重新实现，未使用 AGPL 上游代码。",
+   "highlights": [
+    "支持匿名投票、陈述提交、审核管理及双语（繁体中文/英文）界面",
+    "在 Worker 内实现 PCA、k-means（2-5 组）与代表性陈述检测，并提供含跨组共识与分歧洞察的实时报告及匿名化 CSV 导出（含 pol.is 兼容的 comments.csv）",
+    "每个部署暴露 MCP 端点，支持会话管理、数据导出与主机操作，可在 Cloudflare Workers 免费额度内运行单会话部署"
+   ],
+   "use_cases": [
+    "社区、课堂或工作坊中发起小规模意见审议与观点分组分析",
+    "需要无服务器部署、在 Cloudflare 免费额度内运行的单会话讨论",
+    "通过 MCP 端点让 AI 代理创建、参与会话或读取公开结果"
+   ]
+  },
+  "sha": "a4bdbdaceaf9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4370dad1ba2": {
+  "identity": {
+   "one_liner": "供电力公司远程管理微电网的 Web 应用，以 Flask 构建并支持云端与基站两种部署",
+   "review": "SparkMeter 是一个面向电力公司的 Web 应用，用于远程管理微电网，支持部署为云端版 ThunderCloud 或地面基站版 GroundBolt。它通过 HTTP+SSE（可选 gRPC）的 Meter Driver 规范 v1.4.0 与电表驱动服务通信，提供用户、电表、费率的 CLI 管理命令。README 明确标注当前为开发者预览版，不可用于生产环境或真实客户计量计费，完整开发环境需在 groundbolt-dev 工作区中运行。",
+   "highlights": [
+    "提供 Flask CLI 命令管理用户（operator/vendor/api 三种角色）、电表和费率，并支持数据库重置与演示数据加载",
+    "通过 Meter Driver Specification v1.4.0 的 HTTP+SSE（可选 gRPC）契约对接电表驱动服务，注册时校验 openapi.json 并管理初始化配置",
+    "使用 uv 管理依赖，通过 Alembic 管理数据库迁移，并提供基于 Docker Compose 的自包含单元测试环境"
+   ],
+   "use_cases": [
+    "电力公司对其微电网进行远程运营管理",
+    "开发者评估该应用或基于 Meter Driver 规范开发兼容的电表驱动（可配合 meter-driver-emulator，无需网关硬件）",
+    "仅迭代 webapp 代码的本地开发（需自行安装 PostgreSQL）"
+   ]
+  },
+  "sha": "b4370dad1ba2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90d2f3bb4a21": {
+  "identity": {
+   "one_liner": "基于 Cloudflare Durable Objects 的数据库实时同步引擎",
+   "review": "LiveRow 是一个运行在用户自有 Cloudflare 账户（Workers、Durable Objects，配合 D1 或 PostgreSQL 13+ via Hyperdrive）中的实时同步引擎。它通过数据库触发器追踪变更并按主题（topic）唤醒对应的 Durable Object，在同一个数据库快照中读取权限与数据行后推送给各订阅客户端。客户端为 TypeScript，可单独使用或配合 React，支持断线重连、乐观更新与实时分页。适用于需要在多个浏览器窗口间同步数据库查询结果的应用。README 提示安全评审与生产验证尚未完成。",
+   "highlights": [
+    "通过数据库触发器追踪变更，按命名主题唤醒 Durable Object 并推送订阅结果",
+    "客户端支持断线重连、乐观更新、实时分页，写入支持 SQL guards 与带 mutation ID 的重试（七天保留窗口）",
+    "支持 D1 和 PostgreSQL 13+（经 Hyperdrive），保留既有 schema、SQL 与登录方式"
+   ],
+   "use_cases": [
+    "多窗口实时协作看板等需要在客户端间同步数据库查询结果的场景",
+    "需要访问控制规则按观看者过滤行数据的实时应用",
+    "需与 D1 或 PostgreSQL 数据库直接编辑保持一致的实时界面（通过恢复检查捕获直接 SQL 修改）"
+   ]
+  },
+  "sha": "90d2f3bb4a21",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "873d42ffcd1b": {
+  "identity": {
+   "one_liner": "纯 Go 单二进制无头 CMS，含隔离的 Delivery、Agent/MCP 与 Admin 三平面",
+   "review": "OvertCMS Core 是一个 Apache 2.0 协议的纯 Go 无头 CMS，面向需要通过 API 和 AI 代理管理内容的开发者与团队。它将只读内容分发、AI 代理访问（含 MCP 服务器）与管理后台 API 拆分为三个隔离平面；支持 SQLite 单机模式与 PostgreSQL + Docker Compose 部署，CLI 提供声明式 schema 同步、NDJSON 导出和 TypeScript 代码生成。首次启动需设置 SETUP_TOKEN 认领实例。",
+   "highlights": [
+    "三个隔离 API 平面（Delivery/Agent/Admin），各自提供 OpenAPI 3.1 规范文档",
+    "内置 Streamable HTTP MCP 服务器（OAuth 2.1 + PKCE 认证，25 个工具），并提供 stdio 桥接包 @overtcms/mcp",
+    "单一纯 Go 二进制，CGO_ENABLED=0，提供 linux/darwin/windows 的 amd64/arm64 预编译产物与多架构 distroless 容器镜像"
+   ],
+   "use_cases": [
+    "本地或自托管部署内容管理后端，从 SQLite 单文件运行到 PostgreSQL + Redis + CDN 扩展",
+    "通过 MCP 接入 AI 助手与 IDE（Claude Code、Cursor、Gemini CLI 等）执行内容与模式管理操作",
+    "GitOps 工作流中用 CLI 进行 schema pull/diff/apply 与内容导出迁移"
+   ]
+  },
+  "sha": "873d42ffcd1b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65863c02c223": {
+  "identity": {
+   "one_liner": "直连200+公司ATS看板的求职搜索工具，可选OIDC账户与MCP服务",
+   "review": "Ghostless 是一个基于 FastAPI/PostgreSQL 16 的职位搜索服务，抓取 Greenhouse、Ashby、Lever、SmartRecruiters 四类 ATS 的公开职位。访客无需登录即可搜索并本地匹配简历；可选 OIDC 账户提供跨设备同步、邮件摘要和 Stripe/Razorpay/Paddle 计费。它只打开雇主原始职位页，不代为投递。日期信号为启发式判断，且索引覆盖率取决于抓取是否成功。",
+   "highlights": [
+    "聚合 Greenhouse、Ashby、Lever、SmartRecruiters 四类 ATS 的公开职位索引，每 6 小时抓取一次并带 SSRF 白名单",
+    "提供 Ghost X-Ray 日期分级（FRESH/ACTIVE/AGING/GHOST/UNKNOWN）与按公开公式计算的 Ghost Index",
+    "纯浏览器端简历匹配（TF-IDF + 技能重合），简历不上传服务器；另提供 RSS 订阅与 6 工具只读 MCP 服务"
+   ],
+   "use_cases": [
+    "无需注册、按公司或地区直接检索雇主 ATS 上的最新职位并核查发布日期",
+    "按关键词/远程/新鲜度过滤生成 RSS 订阅源，或将职位数据接入 AI 助手（MCP）",
+    "本地对比简历与职位描述的关键词重合，在浏览器中跟踪已投递或已隐藏的岗位"
+   ]
+  },
+  "sha": "65863c02c223",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "daba02ff88ad": {
+  "identity": {
+   "one_liner": "基于 Python 的亚马逊多站点数据采集桌面/Web 工具，内置四种反爬引擎",
+   "review": "AmazonSpider 是运行于 Windows 的亚马逊（22 个站点）及 TikTok Shop 美区数据采集工具，提供 tkinter 桌面版与 Flask Web 版两种界面，支持商品搜索、详情、评论三类任务，结果导出为 CSV/Excel/JSON/SQLite。内置 curl_cffi、Scrapling、Patchright、Camoufox 四种可切换引擎，并支持代理池、QPS 限速与多种 Cookie 导入方式；评论任务必须提供登录 Cookie，隐身浏览器引擎强制单线程运行。",
+   "highlights": [
+    "支持 22 个亚马逊站点及 TikTok Shop 美区搜索，提供搜索/详情/评论三类采集任务",
+    "内置标准 HTTP、Scrapling HTTP、Patchright、Camoufox 四种引擎，可按抗封强度切换",
+    "结果可导出为 CSV/Excel/JSON/SQLite 四种格式，并生成运行日志文件"
+   ],
+   "use_cases": [
+    "需要批量采集亚马逊多站点商品搜索结果、详情字段或评论数据的场景",
+    "通过桌面 GUI 或本地 Web 界面（127.0.0.1）执行采集任务并直接导出结构化文件",
+    "在代理池、限速等参数可控条件下运行长时间采集任务"
+   ]
+  },
+  "sha": "daba02ff88ad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b2858d162cd1": {
+  "identity": {
+   "one_liner": "基于 React、FastAPI 与 TiDB 的 JWT Bearer 认证全栈应用",
+   "review": "该项目实现用户注册、bcrypt 密码哈希、JWT 令牌签发与验证，前端 React/Vite 通过 Axios 携带 Bearer 头访问受保护接口，后端 FastAPI 连接 MySQL 兼容的 TiDB Cloud（SSL/TLS），并提供受保护的用户仪表盘与登出逻辑。适合作为全栈认证流程的学习参考与二次开发起点。目前不支持邮箱验证、密码重置、刷新令牌轮换与角色权限控制。",
+   "highlights": [
+    "实现注册、登录、JWT 令牌生成与验证、受保护路由及会话刷新校验的完整认证流程",
+    "密码以 bcrypt 哈希存储，数据库连接使用 SSL/TLS，敏感配置通过环境变量管理",
+    "提供基于环境的配置、CORS 设置、API 速率限制及 Swagger UI 接口文档"
+   ],
+   "use_cases": [
+    "作为学习 React + FastAPI + JWT 全栈认证实现的参考项目",
+    "作为需要用户注册与登录功能的 Web 应用起点进行二次开发",
+    "演示 TiDB Cloud（MySQL 兼容）在后端服务中的接入与 SSL 配置"
+   ]
+  },
+  "sha": "b2858d162cd1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

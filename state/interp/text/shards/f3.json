@@ -3846,5 +3846,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "294730e18426": {
+  "identity": {
+   "one_liner": "基于 SQL 的语义建模与查询语言，可编译为 SQL 在多种数据库引擎上执行。",
+   "review": "Malloy 是一个开源语言，用于描述数据关系与转换，兼具语义建模与查询能力，查询交由既有 SQL 引擎执行。支持 BigQuery、Snowflake、DuckDB、PostgreSQL 等引擎，可通过 VS Code 扩展、npm 包、CLI 或 Publisher 服务器使用。README 注明语言仍在演进，部分关键特性尚属实验性。",
+   "highlights": [
+    "提供语义模型文件（.malloy），编译为 SQL 后在支持的数据库引擎上原生运行",
+    "支持 BigQuery、Snowflake、DuckDB、MotherDuck、PostgreSQL、MySQL、Trino、Presto、Databricks 引擎",
+    "Publisher 服务器通过 REST 与 MCP API 提供 .malloy 模型访问"
+   ],
+   "use_cases": [
+    "在 VS Code 中编写查询、内联查看结果并生成简单可视化与仪表板",
+    "在 Node.js 应用或脚本、流水线、CI 中通过 npm 包或 CLI 执行查询、编译 SQL、构建持久化表",
+    "为 BI 工具与 AI 代理提供统一的语义模型查询接口"
+   ]
+  },
+  "sha": "294730e18426",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1bc10c0a718c": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 LangGraph.js 的 AI Agent 模板，含 MCP 工具、审批与持久化会话",
+   "review": "该仓库是一个用于构建 AI Agent 的 Next.js 模板，面向希望使用 LangGraph.js 的开发者。核心机制包括：通过 UI 添加 stdio 或 HTTP 的 MCP 服务器并在工具执行前暂停等待人工允许或拒绝；会话历史经 LangGraph checkpointer 存入 Postgres；文件上传至 S3 兼容存储；通过 SSE 流式输出。README 明确说明模板无身份验证，pnpm dev 仅绑定 127.0.0.1，暴露前需自行添加登录；升级安装须用 pnpm prisma:deploy 以免误删会话。新功能不在本模板，而在其衍生项目 Cameron 中。",
+   "highlights": [
+    "支持从 UI 添加 stdio/HTTP MCP 服务器，需要 OAuth 的服务器可走 OAuth 接入",
+    "工具执行前暂停并等待人工允许或拒绝；会话经 LangGraph checkpointer 持久化到 Postgres",
+    "支持 SSE 流式响应与 OpenAI/Google/Anthropic 模型，可选 Langfuse 追踪；文件上传校验后存入 S3 兼容存储"
+   ],
+   "use_cases": [
+    "作为起点搭建带人工审批和持久化线程的 LangGraph.js Agent 应用",
+    "接入自有或第三方的 MCP 工具服务器并支持 OAuth 授权",
+    "本地开发参考：衍生项目 Cameron 展示了加签登录、定时任务、测试与评估等生产化扩展路径"
+   ]
+  },
+  "sha": "1bc10c0a718c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67800217da97": {
+  "identity": {
+   "one_liner": "在 Debian/Ubuntu/Alpine 上以 Bash 脚本原生安装 Nginx Proxy Manager，无需 Docker",
+   "review": "该项目是一个 Bash 安装脚本，用于在宿主机上原生部署 Nginx Proxy Manager v2.x：从源码用 pnpm 构建前端，通过 systemd（Alpine 为 OpenRC）管理服务，以 SQLite 存储数据，并经 certbot 虚拟环境配置 Let's Encrypt 证书。支持 Debian 12/13、Ubuntu 22.04–26.04 与 Alpine 3.24。需 root 权限，前端构建峰值内存约 1.4–2.4 GB，低内存主机依赖安装器提供的 swap 方案。",
+   "highlights": [
+    "自动检测最新 NPM 版本，从源码构建前端，无需 Docker 或预构建镜像",
+    "每次安装/更新前自动创建数据库、证书、nginx 配置等时间戳备份并可自动清理旧副本",
+    "提供含 30+ 项检查的交互式 verify 模式健康检查"
+   ],
+   "use_cases": [
+    "在无 Docker 环境的裸机 Debian/Ubuntu/Alpine 服务器上运行 Nginx Proxy Manager",
+    "低内存（1 GB 及以下）VPS 或 LXC 容器中的原生反向代理部署",
+    "需要系统级备份与故障诊断流程的自托管运维场景"
+   ]
+  },
+  "sha": "67800217da97",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46081506d5d7": {
+  "identity": {
+   "one_liner": "基于 LangChain、FastAPI 与 PostgreSQL/pg_vector 构建的可扩展 RAG 与信息抽取 API 框架。",
+   "review": "Brevia 提供用于构建 RAG 与信息抽取应用的 REST API 和框架，支持问答、摘要、音频转录及自定义分析逻辑和异步后台任务。它面向需要搭建 LLM 检索应用的开发者，通过环境变量配置任意 LangChain 支持的模型（如 Ollama 本地模型），向量存储依赖 PostgreSQL 14+ 及 pg_vector 扩展；项目用 cookiecutter 模板创建，数据库迁移由 Alembic 管理。",
+   "highlights": [
+    "提供完整的 RAG API 与信息抽取 API，支持摘要等自定义分析逻辑及异步后台操作",
+    "通过环境变量配置 LangChain 支持的任意 LLM 和嵌入模型，并提供 LangSmith 监控集成",
+    "内置基于 Bearer Token 的 API 访问控制，并提供 CLI 工具用于导入文档和集合的导入/导出"
+   ],
+   "use_cases": [
+    "基于自有文档集合（PDF/TXT）构建问答与检索应用",
+    "对文档执行摘要、音频转录等信息抽取任务",
+    "配合官方 Brevia App UI 创建、测试 RAG 集合并分析聊天记录"
+   ]
+  },
+  "sha": "46081506d5d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1dc9eb20af73": {
+  "identity": {
+   "one_liner": "自托管音乐流媒体平台，含 OpenSubsonic API 与 Docker 到 Kubernetes 的交付流水线",
+   "review": "TuneCloud 是一个自托管音乐服务器：扫描本地音乐目录，提供 React 网页播放器（PWA）、Subsonic/OpenSubsonic 兼容 API、同步歌词、多用户管理和 Last.fm 记录。架构为 Nginx + Fastify + PostgreSQL 16，文件扫描由 Rust 辅助程序完成。项目定位为 DevOps 作品集项目，README 说明了 Docker Compose 快速启动与 Helm/Argo CD GitOps 部署方式；离线播放不受支持，标签编辑需以读写模式挂载音乐目录。",
+   "highlights": [
+    "提供 React 网页播放器（PWA）、同步歌词、多用户账户管理及 Subsonic/OpenSubsonic 兼容 API，支持 HTTP range 请求直连流式播放与可选 Opus/AAC/MP3 转码",
+    "技术栈包含 Node.js 22+ / Fastify 5 / PostgreSQL 16，文件扫描与 SHA-256 指纹由 Rust 原生辅助程序实现（可回退 JavaScript 引擎）",
+    "交付链路覆盖 Docker Compose、GitHub Actions、GHCR、Helm、Argo CD 至 k3s，并暴露 /api/health、/api/ready 与 /metrics 供健康检查与 Prometheus 监控"
+   ],
+   "use_cases": [
+    "在自有服务器上部署音乐流媒体服务，通过网页或第三方 Subsonic 客户端访问本地音乐库",
+    "作为 Kubernetes、GitOps、CI/CD 与 Prometheus/Grafana 监控交付流程的完整参考实现",
+    "需要 Last.fm 记录、多来源同步歌词及跨格式音频标签编辑的自托管音乐库管理"
+   ]
+  },
+  "sha": "1dc9eb20af73",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e491e2120395": {
+  "identity": {
+   "one_liner": "自托管订阅管理面板，支持节点混输、格式转换与 MCP 服务端。",
+   "review": "SubPilot 是用于管理代理订阅、节点拼接与分发的自托管面板，前端为 Vue 3 SPA，后端一份代码可运行于 Cloudflare Worker（KV）或 Docker/Node（SQLite）。支持 URI 与 Clash YAML 混输、多格式转换、Gist/WebDAV 同步，并内置基于 JSON-RPC 2.0 的 MCP 服务端。需配置 SUBPILOT_TOKEN 登录；Node 方式要求 Node 22+，许可为 AGPL-3.0。",
+   "highlights": [
+    "支持 URI 与 Clash YAML 混源输入，可输出 Clash / sing-box / Shadowrocket 格式，并提供 X-SubPilot-Format / Converted / Dropped 响应头用于排查",
+    "内置 MCP 服务端（Streamable HTTP，JSON-RPC 2.0），提供 12 个工具，PAT 分 read/write 两档，明文仅显示一次、库内存 SHA-256",
+    "一份业务代码适配两种部署：Cloudflare Worker（KV 绑定自动创建）与 Docker/Node（node:sqlite，默认端口 8795，备份 SQLite 文件即可）"
+   ],
+   "use_cases": [
+    "将多条订阅按顺序拼接为组合并生成统一分发链接、带时效分享码的场景",
+    "通过 MCP 客户端（如 Claude Code）以模型工具方式读写订阅数据的场景",
+    "在 Cloudflare Workers 或自有服务器上自持订阅数据的自托管部署场景"
+   ]
+  },
+  "sha": "e491e2120395",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "87f9d79a7e0c": {
+  "identity": {
+   "one_liner": "FINAL FANTASY XIV 1.23b 私服模拟器，Project Meteor Server 的 Rust 移植。",
+   "review": "该项目将 C# 的 Project Meteor Server 移植为 Rust 实现，模拟《最终幻想14》1.0 最终补丁 v1.23b 的服务端。四个二进制（lobby/world/map/web）组成一个 Cargo workspace，用 SQLite 取代 MySQL、内嵌 axum 取代 PHP 认证前端，启动时经 mlua 5.4 加载 1,142 个 Lua 内容脚本。适用于希望运行或参与开发 1.23b 私服的开发者与测试者；README 标明移植仍在进行中，战斗公式、库存事件等子系统仅部分实现，且仅支持特定版本客户端。",
+   "highlights": [
+    "四个二进制（lobby-server、world-server、map-server、web-server）共享一个 common crate，覆盖协议、包日志、数据库与 Lua 绑定",
+    "启动时通过 mlua 5.4 加载 1,142 个 Lua 内容脚本，含任务、商店、传送水晶等，带支持上游 _WAIT_TIME/_WAIT_SIGNAL 惯用法的协程调度器",
+    "SQLite 存储（tokio-rusqlite），首次运行由 40 个内置 SQL 文件创建并填充完整 schema，含 schema_migrations 迁移跟踪，无需外部数据库服务"
+   ],
+   "use_cases": [
+    "希望本地运行 FFXIV 1.23b 服务端进行协议调试或内容研究的开发者",
+    "想为 Rust 移植贡献代码或作为测试者参与 1.x 私服开发的社区成员",
+    "需要了解 lobby/world/map/web 四服务协作与 1.x wire protocol 实现的教学参考"
+   ]
+  },
+  "sha": "87f9d79a7e0c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7026390c3302": {
+  "identity": {
+   "one_liner": "自托管 SQL 网关：保存的查询即版本化 REST 端点与 MCP 工具",
+   "review": "QueryAPIGate 是一个自托管 Python（Flask）网关，将保存的 SQL 查询发布为版本化 REST 端点，并通过 MCP 服务器向 AI 代理提供同一查询。请求经统一核心处理：作用域 API 密钥、角色、列脱敏、速率限制与审计日志。支持 PostgreSQL、MySQL、ClickHouse、SQLite、DuckDB、MongoDB、Trino、H2/JDBC 及 S3 等对象存储上的 Parquet/CSV/JSON 文件；可选 Rust 数据面服务热路径。部署需 PostgreSQL 元数据存储与 Redis 等共享状态，提供 Docker、Helm 镜像与 /console 管理界面。",
+   "highlights": [
+    "保存的查询可发布为带类型、防注入参数的版本化端点，支持 JSON、CSV、Parquet 等 8 种输出格式与流式返回",
+    "同一查询可作为 MCP 工具供 AI 代理调用，所有调用方共用密钥、脱敏、限流与审计核心",
+    "提供作用域 API 密钥与角色、列脱敏、SSE 实时事件、防篡改审计日志、Prometheus 指标与 OpenAPI 文档生成"
+   ],
+   "use_cases": [
+    "为应用、合作伙伴或管道暴露受治理的数据库查询，替代为每个查询手写后端服务",
+    "为 AI 代理提供受控数据访问工具，代理不直接持有数据库连接",
+    "定时增量导出查询结果到 S3、GCS、R2 或本地目录"
+   ]
+  },
+  "sha": "7026390c3302",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24ae7311a0ca": {
+  "identity": {
+   "one_liner": "离线优先的个人与商业开支记录 PWA，数据存于浏览器 SQLite。",
+   "review": "Pancakemaker 是一个开源开支记录应用，支持个人与商业多账本、多币种、周期性支出及购买复盘（是否再买、单次使用成本）。数据以 wa-sqlite 存于浏览器 IndexedDB，可选邮箱登录后云同步；用户可在自己的 Cloudflare 账户上自部署（需 Node 22，三条命令完成安装）。同步与邮箱登录依赖其后端，前端可完全离线运行。",
+   "highlights": [
+    "浏览器内 SQLite（wa-sqlite + IndexedDB）存储账本，支持 CSV/JSON 导出与 .pancake 全量备份恢复",
+    "可自部署到 Cloudflare Workers + D1，数据不经过官方域名",
+    "提供月度/年度回顾、类别分层分析、Lens 标签跨期追踪与定期支出续期提醒"
+   ],
+   "use_cases": [
+    "个人与小型业务的日常/差旅/项目开支分类记录",
+    "在手机与桌面多设备间同步同一份账本（可选）",
+    "需要本地留存数据、自行掌控部署与备份的场景"
+   ]
+  },
+  "sha": "24ae7311a0ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25ac41b48ee2": {
+  "identity": {
+   "one_liner": "可复现的可观测性 MCP 服务器开放基准，基于真实故障问题评分",
+   "review": "该项目是一个开源基准，通过 AI 代理在演示应用上回答故障相关问题，并用参考遥测副本对答案评分，覆盖 Datadog、SigNoz、Grafana 等七家厂商。机制上包括预置故障调度、参考 ClickHouse 数据、对等校验与基于量规的模型判卷，运行于无头 Claude Code 会话。由 SigNoz 维护，结果通过 comparison.html 与 runs/ 目录公开。",
+   "highlights": [
+    "内置 OpenTelemetry Demo 上约 5 小时的故障调度，含 15 起事故与 65 道运维问题（调查、聚合、查询、验证），公开参考 SQL 与评分量规",
+    "使用剥离故障标记的同一遥测流写入厂商与参考 ClickHouse 副本，逐分钟做对等校验，排除数据不一致的问题",
+    "每种配置在 Claude Haiku 5.5 与 Sonnet 5.5 上各运行三次，会话有 900 秒时限与 $1.50 成本上限，输出通过率、工具调用错误率等指标"
+   ],
+   "use_cases": [
+    "以统一问题集与评分标准复测各可观测性平台的 MCP 服务器表现",
+    "研究 MCP 工具链在故障排查任务中的工具调用错误率与可靠性",
+    "复现或扩展基准：问题、参考 SQL、量规与运行记录均随仓库发布"
+   ]
+  },
+  "sha": "25ac41b48ee2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69e02ffe1cb3": {
+  "identity": {
+   "one_liner": "整合金黄色葡萄球菌分型与基因注释资源的可查询数据库",
+   "review": "SAURUS 是面向金黄色葡萄球菌基因组监测的开源资源，收录 134,160 个公开基因组的分型与注释数据，整合 MLST、spa、SCCmec、AMR、毒力等 11 个模块及国家、宿主等流行病学元数据，提供 Web UI（saurus-db.org）与 CLI（pip 安装）两种访问方式，核心输出为可直接供 datasets 或 fastq-dl 使用的 accession 列表。其中 22,277 个基因组关联 SRA 原始读长。",
+   "highlights": [
+    "提供 Web UI 与 SAURUS-CLI 两种接口，暴露相同的 11 个模块与 134,160 个基因组数据",
+    "包含 MLST、spa、SCCmec、agr、荚膜分型及 AMR、毒力（VFDB）、质粒复制子等注释模块",
+    "支持导出 BioProject、BioSample、SRA Run 三种格式，其中 22,277 个基因组含可检索的原始 FASTQ 读长"
+   ],
+   "use_cases": [
+    "按序列型、克隆复合群、国家、年份等条件筛选并批量导出金黄色葡萄球菌基因组 accession 列表",
+    "结合 SRA/BioSample 导出与 fastq-dl、SRA Toolkit 下载原始测序数据",
+    "查询基因组的 MLST、SCCmec、AMR、毒力基因等分型与注释信息及地理、宿主元数据"
+   ]
+  },
+  "sha": "69e02ffe1cb3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "afef2f78d084": {
+  "identity": {
+   "one_liner": "基于 Python CLI 与 SQLite 的集装箱堆场管理系统",
+   "review": "该项目是一个命令行程序，用于管理港口堆场中集装箱的登记、查询、状态流转与移动，并生成占用统计。代码使用 Python 标准库与 sqlite3，无外部依赖，克隆后运行 main.py 即可，数据库在首次运行时自动创建。项目包含 test_operations.py 自动化测试文件，作者将其定位为个人求职作品集项目。",
+   "highlights": [
+    "提供集装箱登记、按状态筛选、按箱号搜索及状态更新（Waiting → Stored → In Transit → Loaded/Departed）功能",
+    "支持集装箱在 block/row/tier 之间的移动，并输出总数、状态分布与各 block 占用统计",
+    "仅依赖 Python 3 标准库与 sqlite3，首次运行自动创建 yard.db 数据库"
+   ],
+   "use_cases": [
+    "港口或堆场操作流程的教学演示与个人学习项目",
+    "作为 Python、SQLite 与 CLI 应用的参考实现",
+    "配合 test_operations.py 进行自动化测试实践"
+   ]
+  },
+  "sha": "afef2f78d084",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47831a6aa309": {
+  "identity": {
+   "one_liner": "自托管的订阅与账单追踪器，单容器运行，数据存于 SQLite",
+   "review": "Coinio 是一个自托管订阅与账单追踪应用，将周期性付款集中在一页展示，支持周/月/年计费周期、多币种换算、日历提醒与 12 个月历史报表。面向个人与家庭用户，提供成员分摊、Passkeys 登录、Firefly III 双向同步、MCP 服务器及手机桌面小组件。通过单个 Docker 容器运行，端口 8080，数据集中于 /data 目录（SQLite，WAL 模式），支持 CSV/JSON 导出。",
+   "highlights": [
+    "支持周/月/年计费周期、多币种每日汇率换算、内置 162 个服务的图标与分类目录",
+    "提供家庭共享计划（成员分摊、单人链接邀请）、Passkeys/WebAuthn 登录与两因素认证",
+    "内置 MCP 服务器（OAuth/API key）、Firefly III 双向同步、iPhone/Android 小组件脚本与八种界面语言"
+   ],
+   "use_cases": [
+    "在个人服务器或 NAS（Unraid、CasaOS、Portainer 等）上集中管理订阅与周期性账单",
+    "家庭共享订阅的费用分摊与成员账目追踪",
+    "通过 MCP 让 AI 助手读写订阅数据，或配合 Firefly III 同步账单"
+   ]
+  },
+  "sha": "47831a6aa309",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4006bd7425b7": {
+  "identity": {
+   "one_liner": "单二进制的本地优先 OpenTelemetry 调试面板，以失败为入口检索链路",
+   "review": "Geko 是用 Go 编写的单二进制 OpenTelemetry 追踪调试工具，接收 OTLP/HTTP 和可选 OTLP/gRPC 数据，将 span 存入 SQLite，并在 loopback 地址提供 Web 面板。它以异常、HTTP 5xx、错误状态为入口组织视图，通过 geko mcp setup 可向 Claude Code、Cursor、VS Code 提供调查证据。应用需已含 OTel 埋点；仅追踪链路，不处理日志与指标。",
+   "highlights": [
+    "单进程接收 OTLP/HTTP 与可选 OTLP/gRPC，span 存入 SQLite，支持保留期与容量上限",
+    "存储前执行属性白名单过滤与尽力脱敏，strict 模式只保留异常类型和消息哈希",
+    "通过 MCP 集成编码代理（geko mcp setup），提供 investigate_group 证据调用，并配有 GitHub Action 在 PR 上评论失败链路"
+   ],
+   "use_cases": [
+    "在本地开发机上查看异常证据、跨服务追踪请求并对比成功链路与版本回归",
+    "用 geko demo 在合成数据集（七服务六小时链路）上评估面板功能",
+    "团队共享开发/预发环境：Docker 带 token、Compose 搭 Caddy、TLS 反代部署"
+   ]
+  },
+  "sha": "4006bd7425b7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

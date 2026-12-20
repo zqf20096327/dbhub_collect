@@ -3319,5 +3319,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "9eef2e9f0d88": {
+  "identity": {
+   "one_liner": "面向编码代理的全栈 Java 框架，一个 Java 方法同时生成 HTTP 端点、OpenAPI 与 MCP 工具",
+   "review": "Blade 是一个运行于 Java 27 与 Postgres 16+ 的全栈框架，目标用户是使用 Claude Code、Codex、Gemini 等编码代理的开发者。它提供 SQL 迁移、多种登录方式、类型化前端客户端、持久化任务、文件上传、邮件及带 OAuth 2.1 的 MCP 端点；无 main 方法、控制器、DI 容器和 ORM。通过 blade new 创建项目，离线内置 63 篇文档，采用 Apache 2.0 许可证。",
+   "highlights": [
+    "一个 Java 方法同时作为 HTTP 端点、OpenAPI 3.1 schema、类型化 TypeScript 客户端函数和 MCP 工具",
+    "Job 步骤在 Postgres 中做检查点，进程被 kill -9 后恢复且不重复已提交的工作，可用 blade replay 生成 JUnit 5 重放测试",
+    "启动时对所有查询做预编译并与真实 Postgres 表校验，./blade check 在请求运行前以退出码 1 报错"
+   ],
+   "use_cases": [
+    "由编码代理从一句话需求生成并部署带登录、数据库的 Web 应用",
+    "需要崩溃恢复与重放测试的支付、审批等持久化任务流程",
+    "为编码代理提供带 OAuth 2.1 的 Streamable HTTP MCP 工具接口"
+   ]
+  },
+  "sha": "9eef2e9f0d88",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8e7185971abd": {
+  "identity": {
+   "one_liner": "ODAT 是远程测试 Oracle 数据库安全性的开源渗透测试工具。",
+   "review": "ODAT（Oracle Database Attacking Tool）是面向渗透测试人员远程测试 Oracle 数据库安全性的 Python 3 工具，覆盖 SID/服务名/口令探测、权限提升、系统命令执行、文件上传下载、端口扫描与 CVE 利用等模块，已在 Oracle 10g 至 23ai 上测试。仅支持 Linux，开发版需安装 Oracle Instant Client、python-oracledb 等依赖，也提供 pyinstaller 打包的独立版。",
+   "highlights": [
+    "支持通过字典/暴力破解等方式搜索有效 SID、Service Name 和账户凭据",
+    "可利用 DBMS_SCHEDULER、JAVA、外部表等多种方式执行系统命令并进行文件上传、下载与删除",
+    "包含权限提升模块（多种系统权限组合）、CVE 利用（如 CVE-2012-1675、CVE-2012-3137）及表数据导出为 XLSX 功能"
+   ],
+   "use_cases": [
+    "远程 Oracle 监听器的 SID、实例名与有效凭据探测",
+    "已持有效账户时测试向 DBA/SYSDBA 的权限提升路径",
+    "获取账户后在数据库服务器上执行系统命令或进行文件读写"
+   ]
+  },
+  "sha": "8e7185971abd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bdca2493d415": {
+  "identity": {
+   "one_liner": "TypeScript 编写的 Node.js 非阻塞 PostgreSQL 客户端",
+   "review": "ts-postgres 是一个用 TypeScript 编写的 Node.js 非阻塞 PostgreSQL 客户端，通过 npm 安装，采用 async/await 编程模型。它支持二进制/文本值格式、管道式多查询、可扩展值模型，查询结果可同步/异步迭代或按行列访问，并支持将列数据流式写入 socket。使用带参数的查询走扩展查询协议，无 COPY 支持，连接池需借助 generic-pool 等外部库实现。",
+   "highlights": [
+    "支持同步/异步迭代及行/列名两种结果访问方式，列数据可直接流式写入 socket",
+    "支持管道式多查询、预备语句（可并发执行）与二进制/文本值格式，零依赖并兼容 CommonJS 与 ESM",
+    "支持 SSL/TLS（默认 prefer 模式）、libpq 环境变量、bigint 处理选项及列名 transform 转换"
+   ],
+   "use_cases": [
+    "在 Node.js/TypeScript 服务端应用中执行参数化查询与事务（begin/update/commit）",
+    "需要将大字段（如 bytea）直接流入 socket 或文件以降低内存占用的场景",
+    "需要预备语句重复执行、LISTEN/NOTIFY 订阅或自建连接池的应用"
+   ]
+  },
+  "sha": "bdca2493d415",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6bed572be94e": {
+  "identity": {
+   "one_liner": "面向 ClickHouse 的开源分析层，以 TypeScript/Python 定义指标与租户规则",
+   "review": "hypequery 是一个面向 ClickHouse 的开源分析层，开发者用 TypeScript 或 Python（beta）在代码中定义数据集、指标与租户访问规则，供仪表盘、HTTP API 和 MCP 工具复用。包含类型安全查询构建器、React hooks、验证的 API 服务和 MCP 服务器。运行在用户自己的后端，需自备 ClickHouse 连接，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "提供 TypeScript 与 Python（beta）两套 SDK，支持相同的数据集定义与 Serve 协议",
+    "包含类型安全的 ClickHouse 查询构建器，支持 FINAL、LIMIT BY、百分位数、窗口表达式等特性",
+    "提供受治理的 MCP 服务器，仅暴露 list_datasets、query_metric 等工具，不含原始 SQL 工具"
+   ],
+   "use_cases": [
+    "在多租户后端中集中管理指标计算与租户数据隔离规则",
+    "为前端仪表盘生成类型化的分析 API 与 React 查询 hooks",
+    "让 AI 代理（Claude Code、Cursor 等）通过 MCP 工具访问预定义的分析指标"
+   ]
+  },
+  "sha": "6bed572be94e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cc8cb83fa8d": {
+  "identity": {
+   "one_liner": "数据库迁移评估元数据采集器分发仓库",
+   "review": "该仓库分发 DMA 采集器，用于收集数据库元数据以进行迁移评估，面向计划数据库迁移的用户。覆盖 Databricks、IBM Db2、MongoDB、SQL Server、MySQL/MariaDB、Oracle、PostgreSQL、SAP ASE 八类引擎，提供 Linux 与 Windows 两种打包。安装方式为下载压缩包、经 SHA256 校验、解压后按各引擎指南与 REQUIRED_PRIVILEGES.md 配置权限运行。README 未包含评估结果生成部分的说明，相关内容在文档站。",
+   "highlights": [
+    "提供 8 种数据库引擎（含 Oracle、SQL Server、PostgreSQL、MongoDB 等）的元数据采集器",
+    "每个引擎提供 Linux 与 Windows 两种发行包",
+    "提供 SHA256SUMS 校验文件用于验证下载完整性"
+   ],
+   "use_cases": [
+    "为数据库迁移评估收集源库元数据",
+    "混合多引擎数据库环境（如 Oracle、SQL Server、PostgreSQL 并存）的迁移前数据采集",
+    "在 Linux 或 Windows 主机上采集源库元数据与性能信息"
+   ]
+  },
+  "sha": "4cc8cb83fa8d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1acba03c13d3": {
+  "identity": {
+   "one_liner": "Go 编写的上下文管理引擎，以不可变日志加视图装配方式服务长时 LLM 代理",
+   "review": "Stratavell 是面向长时运行 LLM 代理的上下文管理引擎，用 Go 实现，将全部消息与工具输出存入不可变本地日志，每次模型请求由日志生成视图：近期内容逐字保留，较旧内容以摘要和掩码呈现，固定指令置顶，其余通过 memory 工具按 id 精确取回。摘要后台异步生成，请求布局考虑提示缓存。当前为 v0.2.1 研究预览版，基准结果来自生成的工作负载，真实自主编码任务性能尚未评估。",
+   "highlights": [
+    "以不可变日志为事实来源，每条消息、工具调用与输出均可按 id 无损检索",
+    "提供 Go 库、HTTP API（TCP/Unix socket）、MCP 服务器与单静态可执行文件四种集成方式",
+    "完全本地运行，无需外部数据库、嵌入模型或 API 密钥"
+   ],
+   "use_cases": [
+    "需要长期运行、上下文超出窗口预算的代理循环，可经由 assemble 接口控制模型可见内容",
+    "无法修改宿主上下文的代理框架，可通过 MCP 接入归档与检索工具",
+    "需要在本地持久化任务状态与历史记录、不依赖外部服务的代理基础设施"
+   ]
+  },
+  "sha": "1acba03c13d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10b4fe2d763c": {
+  "identity": {
+   "one_liner": "用 C/C++ 编写的 Growtopia 私有服务器实现",
+   "review": "Gurotopia 是一个用 C/C++ 编写的 Growtopia 私有服务器（GTPS），依赖 ENet、OpenSSL 和 MariaDB。README 提供 Windows（MSYS2+VSCode）、Linux 及 macOS 三套编译运行流程，连接本地服务器需修改系统 hosts 文件将 Growtopia 域名指向 127.0.0.1。适合想自行搭建和调试 GTPS 服务端的开发者。",
+   "highlights": [
+    "使用 G++/make 编译，支持 Windows、Linux、macOS 三平台的构建与运行说明",
+    "依赖 OpenSSL 与 MariaDB，macOS 需手动传入头文件与库路径",
+    "本地运行需修改 hosts 文件，将 growtopia 域名指向 127.0.0.1"
+   ],
+   "use_cases": [
+    "在本地搭建 Growtopia 私有服务器",
+    "自行编译调试 GTPS 服务端代码",
+    "在多平台环境（Windows/Linux/macOS）部署测试"
+   ]
+  },
+  "sha": "10b4fe2d763c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b284fe231384": {
+  "identity": {
+   "one_liner": "拖拽式 Telegram 机器人可视化搭建器，生成 aiogram Python 代码",
+   "review": "telegram-bot-builder 是一个低代码 Telegram 机器人搭建平台：前端为 React + TypeScript 可视化编辑器，后端为 Express.js API 与 PostgreSQL 存储，将画布上的节点流程转换为基于 aiogram 的 Python 代码，可在面板内直接运行机器人，也可下载 .py 文件脱离面板独立部署。支持 Docker、Railway、VPS 部署；手动安装需 Node.js 24、PostgreSQL ≥17、Redis ≥7 与 Python 3.11–3.15。适用于不愿编写代码而需快速搭建 Telegram 机器人的用户。",
+   "highlights": [
+    "拖拽式画布编辑器，支持命令、文本触发器、媒体消息、inline/reply 键盘、条件分支、变量、HTTP 请求与直接 SQL 查询等节点",
+    "将流程图生成可下载的 aiogram Python 代码，机器人经 polling 或 webhook 收发消息",
+    "面板包含用户管理、对话查看、群发消息、使用统计、数据表格、日志终端、版本历史等标签页"
+   ],
+   "use_cases": [
+    "中小业务或个人用户通过可视化方式搭建客服、通知类 Telegram 机器人",
+    "需要下载生成的 Python 代码在自有服务器独立运行的场景",
+    "在 Docker、Railway 或 VPS 上自托管搭建器管理多个机器人项目"
+   ]
+  },
+  "sha": "b284fe231384",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3296c8390e1f": {
+  "identity": {
+   "one_liner": "基于ESP8266与PHP/MySQL服务器的IoT远程控制、监控与自动化系统",
+   "review": "一套自包含的客户端-服务器物联网系统：ESP8266 设备定期轮询 PHP/MySQL 服务器，上报传感器数据并获取引脚控制指令，支持经继电器远程操作负载、多传感器天气记录、太阳能逆变器数据采集、OTA 固件更新和基于传感值的自动化。含多租户安全模型、Web 命令行配置，并通过 Python 脚本集成 Meshtastic。服务端无框架、无编译，依赖 PHP、MySQL、APCu 和 Chart.js。",
+   "highlights": [
+    "服务端通过 device_feature 表远程指定 ESP8266 引脚功能，无需重新烧录或重启设备即可更改分配",
+    "支持 OTA 固件更新、多传感器 GPIO/I2C 接入，以及通过 I2C 从属 Arduino（Atmega328/168/8/32U、LGT8F328P）扩展引脚数量",
+    "提供多时间尺度的多曲线天气数据图表页，SolArk 逆变器数据可经云端 API 或直连采集"
+   ],
+   "use_cases": [
+    "离网场所（如太阳能供电的小屋）的能源使用监测、逆变器数据记录与远程负载控制",
+    "建筑内外多点温湿度等环境数据的长期记录与图表查看",
+    "通过中央数据库传感值触发的远程设备自动化控制"
+   ]
+  },
+  "sha": "3296c8390e1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "660414a1f63c": {
+  "identity": {
+   "one_liner": "量子化学高精度激发能参考数据库，含网站检索与子集生成脚本",
+   "review": "QUESTDB 收录分子垂直激发能参考值（TBE）及相关光谱性质数据，面向计算化学研究者。当前版本含 1,534 个中性跃迁、230 个带电跃迁、277 个分子 JSON 文档与 233 个 XYZ 几何文件；数据以 xlsx 和 JSON 组织，附带 Python 脚本可按自旋、激发类型等条件生成统计特征一致的子集。激发能默认以 eV 报告，无显式基组标记时使用 aug-cc-pVTZ。",
+   "highlights": [
+    "提供由 FCI、CC3、CCSDTQ、CC4、CASPT2/3、NEVPT2 等方法得到的参考能量，覆盖小分子、自由基、带电物种与过渡金属配合物，并包含双激发与分子内电荷转移态数据",
+    "附带网站支持按名称或化学式检索、查看参考能量与分子光谱、下载几何与基准测试包，并在 main 分支推送后重建",
+    "包含 Python 子集生成脚本，支持按自旋态、价/Rydberg 态、激发类型等自定义筛选，并可通过 optuna 调参的遗传算法优化子集选择，输出保留完整元数据的 JSON"
+   ],
+   "use_cases": [
+    "对 TD-DFT、波函数方法及新兴激发态方法进行基准测试比较",
+    "在计算资源受限时，用固定统计特征的子集（如 50/100/200 个跃迁）快速测试方法或训练机器学习模型",
+    "辅助解读实验光谱与光化学问题，或查询电离势（IP）、双电离势（DIP）、芯电离势等带电激发数据"
+   ]
+  },
+  "sha": "660414a1f63c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81bfc9b7a7d3": {
+  "identity": {
+   "one_liner": "Kurrent（原 EventStoreDB）的 Swift gRPC 客户端 SDK",
+   "review": "swift-kurrentdb 是一个用于连接 Kurrent（原 EventStoreDB）的 Swift gRPC 客户端库，基于 async/await 与 Swift 6 严格并发实现，面向服务端 Swift 与事件溯源场景。它通过 Swift Package Manager 安装（当前稳定版 3.x，需从 2.6 过渡升级 1.x），提供流读写、持久订阅、投影、用户管理、集群 Gossip 与监控等操作；README 记载 3.0 的 read() 为惰性迭代方式，且不再附带 KurrentDB_V1 旧 API。",
+   "highlights": [
+    "提供流追加、读取、删除、tombstone、元数据与订阅，以及多流原子写入（含 AppendRecords 与 BatchAppend）",
+    "支持持久订阅、投影（continuous/one-time/transient）、用户管理、Scavenge 等服务端操作、集群 Gossip 与实时统计",
+    "所有操作抛出 KurrentError 类型化错误；支持 TLS、按次调用凭据覆盖与每应用单客户端的连接复用"
+   ],
+   "use_cases": [
+    "在服务端 Swift 项目中通过 gRPC 访问 Kurrent/EventStoreDB 集群进行事件读写",
+    "构建使用事件溯源与持久订阅的事件驱动应用",
+    "需要在测试中为多个独立 KurrentDB 实例借用客户端（KurrentDBPool）"
+   ]
+  },
+  "sha": "81bfc9b7a7d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "764f4680d1d1": {
+  "identity": {
+   "one_liner": "PHP 数据源抽象层，用统一迭代器接口读取数据库、JSON、XML、CSV 等多源数据。",
+   "review": "AnyDataset 是 byjg/anydataset 项目的核心模块，为 PHP 提供数据源抽象层：数据库、JSON、XML、CSV、定宽文本、SparQL 等来源均通过 getIterator 返回统一的 Row 对象迭代器。它支持 IteratorFilter（内存过滤或转为 SQL WHERE 子句）、JSON/XML 格式化输出与字段校验，通过 Composer 安装，文本类来源仅支持读取。",
+   "highlights": [
+    "统一接口读取多种数据源（数据库、JSON、XML、文本文件、SparQL 等），均返回 Row 对象迭代器",
+    "IteratorFilter 可用于内存数据过滤，也可转换为数据库查询的 WHERE 子句",
+    "提供 JSON/XML Formatter 做格式转换，支持字段校验及自定义数据源扩展"
+   ],
+   "use_cases": [
+    "用同一套遍历/过滤代码处理来自数据库与文件（CSV、JSON、XML）的数据",
+    "将任意迭代器导入 AnyDataset 后进行排序、过滤或保存",
+    "为自有数据源实现自定义 dataset 与 iterator"
+   ]
+  },
+  "sha": "764f4680d1d1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f23588304c68": {
+  "identity": {
+   "one_liner": "离线外置硬盘本地编目工具，扫描一次即可在盘未接入时检索文件。",
+   "review": "ColdShelf 用 Go 编写，编译为单个可执行文件并内嵌本地 Web 界面。它对已挂载的外置硬盘做一次只读扫描，把文件名、路径、大小、修改时间等元数据存入本地 SQLite 数据库（含 FTS5 全文索引），因此拔盘后仍可跨盘搜索，并支持快照对比、可选 SHA-256 全量哈希去重、QR 物理位置标签。适合拥有大量闲置硬盘、需要在接入前定位文件的个人用户。注意：它只记录元数据而非文件内容，v0.1.x 阶段不承诺数据库向后兼容。",
+   "highlights": [
+    "提供 none/quick/full 三档扫描模式，full 模式计算 SHA-256 用于跨盘精确查重",
+    "基于 SQLite FTS5 索引文件名与完整路径，支持快照对比增删改、EFU 导入、JSON/CSV 导出",
+    "服务端默认仅绑定 127.0.0.1，拒绝非回环地址，无遥测且扫描过程只读不写源文件"
+   ],
+   "use_cases": [
+    "在未接入的多块离线硬盘中按文件名或路径检索文件位置",
+    "对比同一硬盘两次扫描快照，查看新增、删除与变更文件",
+    "为硬盘生成含物理存放位置的 QR 标签，辅助线下管理磁盘库"
+   ]
+  },
+  "sha": "f23588304c68",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec2da626585c": {
+  "identity": {
+   "one_liner": "基于 React 与 Flask、调用 OpenAI/Groq API 的简历分析全栈 Web 应用",
+   "review": "该项目是一个全栈 Web 应用，用户注册登录后可上传 PDF 简历，经 PyPDF2 解析后交由 OpenAI/Groq API 生成 ATS 反馈、技能差距分析与改进建议，用户档案和分析历史存于 TiDB Cloud。运行需自备 GROQ_API_KEY、DATABASE_URL 与 SECRET_KEY，前后端分别以 Flask 与 Vite 启动。部署上线、PDF 导出等功能尚在计划清单中。",
+   "highlights": [
+    "通过 PyPDF2 解析 PDF 简历，调用 OpenAI/Groq API 生成 ATS 反馈、技能差距分析与改进建议",
+    "使用 Flask 构建后端 RESTful API，提供 /api/signup、/api/login、/api/analyze 三个端点",
+    "通过 SQLAlchemy ORM 将用户档案与分析历史持久化到 TiDB Serverless Cloud"
+   ],
+   "use_cases": [
+    "求职者上传简历获取 ATS 反馈与技能差距分析",
+    "需要用户注册登录并保存历史分析记录的简历工具场景",
+    "作为 React + Flask + TiDB Cloud 全栈架构的参考实现"
+   ]
+  },
+  "sha": "ec2da626585c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

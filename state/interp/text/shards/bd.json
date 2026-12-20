@@ -4045,5 +4045,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "aaa5599e020a": {
+  "identity": {
+   "one_liner": "纯 Go 编写的自包含单文件 Web 服务器，内置 Lua 与多种数据库后端",
+   "review": "Algernon 是一个纯 Go 编写的自包含 Web 服务器，支持 HTTP/2、HTTP/3(QUIC)、Lua/Teal 脚本、Markdown、Pongo2、Sass、JSX/TSX 渲染及 Redis、BoltDB、PostgreSQL、SQLite、MySQL 等数据库后端。可通过 go install、Homebrew、pacman 或 Docker（镜像小于 17MB）安装。无 Redis 时回退到内置 BoltDB，支持命令行标志或 Lua 脚本配置，也可零配置启动。",
+   "highlights": [
+    "以单个自包含可执行文件运行，无外部依赖，支持 Linux、macOS 和 64 位 Windows",
+    "通过 gopher-lua 在进程内解释 Lua，可用 Lua/Teal 脚本作为 HTTP 请求处理器，并提供交互式 REPL",
+    "支持多种数据库后端（Redis/Valkey、BoltDB、PostgreSQL、SQLite、MariaDB/MySQL、MSSQL），默认使用 Redis，无 Redis 时回退到内置 BoltDB"
+   ],
+   "use_cases": [
+    "将单个 Markdown 文件作为网页在本地 3000 端口预览，无需数据库",
+    "编写以 Lua/Teal 为处理逻辑、Markdown/Amber/Pongo2/JSX 为页面模板的小型 Web 应用",
+    "以 Docker 镜像部署支持 HTTP/2 与 QUIC 的站点，并用 alg2docker 工具从 .alg 文件生成镜像"
+   ]
+  },
+  "sha": "aaa5599e020a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcd268360be9": {
+  "identity": {
+   "one_liner": "基于 NUnit 扩展、以 XML 声明式语法定义测试的商业智能测试框架",
+   "review": "NBi 是 NUnit 的附加组件，用于商业智能与数据访问测试，支持关系数据库（SQL Server、MySQL、PostgreSQL 等）、OLAP 平台（Analysis Services、Mondrian）及微软系 ETL 和报表组件。用户编写 XML 测试套件即可运行，无需编写 C# 或使用 Visual Studio 编译。以 Apache 2.0 许可发布，二进制文件托管于官网和 GitHub。",
+   "highlights": [
+    "通过 XML 声明式语法定义测试，由框架解释执行，无需编写 C# 测试代码",
+    "支持多数关系数据库、OLAP 平台（Analysis Services、Mondrian）及微软 ETL、报表组件",
+    "提供可选 NuGet 运行器包：内联 C# 与 .NET 扩展、Windows 服务启停检查、SSRS 报表数据集读取"
+   ],
+   "use_cases": [
+    "为数据仓库、OLAP 多维数据集编写数据质量与 BI 测试套件",
+    "通过 NUnit 运行 ETL 流程和报表（含 SSRS RDL/RSD 文件或 ReportServer 目录）相关测试",
+    "不依赖 Visual Studio 编译流程，用 XML 维护可自动执行的测试套件"
+   ]
+  },
+  "sha": "dcd268360be9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a4abd60cda8": {
+  "identity": {
+   "one_liner": "离线桌面车牌识别应用，多帧共识+白名单+软件模拟道闸控制",
+   "review": "Prolaz 是一个面向 macOS（Apple Silicon）的本地离线车牌识别桌面应用，基于 PySide6、OpenCV、CPU ONNX Runtime 与 SQLite 构建。它用 YOLOv9-t 检测车牌、CCT-S v2 做 OCR，通过 IoU 跟踪与滑动窗口多帧共识（≥5 次匹配、≥75% 一致）确认读数后才允许通行；道闸仅为软件状态机模拟，不控制真实硬件，也不含防伪机制。",
+   "highlights": [
+    "使用 YOLOv9-t 车牌检测与 CCT-S v2 车牌 OCR，经 ONNX Runtime 在本地 CPU 推理，无网络依赖",
+    "实现多帧时间共识与弃权机制：低置信读数标记为 UNREADABLE/STABILIZING，白名单仅按精确归一化键匹配",
+    "包含事务性 SQLite 持久化、outbox 模式道闸命令、车辆访问跟踪，以及可复现的离线评测工具（IoU、CER、延迟等指标）"
+   ],
+   "use_cases": [
+    "桌面摄像头场景下的车牌识别与模拟道闸通行演示",
+    "对允许列表车辆进行访问控制与访问记录/访问时长审计",
+    "在离线环境对检测与 OCR 模型进行结构化评测（image_e2e / ocr_oracle 模式）"
+   ]
+  },
+  "sha": "4a4abd60cda8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1f7a6d335b6": {
+  "identity": {
+   "one_liner": "基于 SQLite 并可选 APCu 加速的 WordPress 持久对象缓存插件",
+   "review": "这是一个 WordPress 持久对象缓存插件，使用 PHP 的 SQLite3 扩展存储数据对象，缓存结果跨页面访问保留，减少对 MySQL/MariaDB 数据库的重复查询；可选启用 APCu 共享内存与 igbinary 序列化以降低读取耗时，并将数据同时写入 APCu 与 SQLite 以兼容 WP-CLI。适用于单服务器站点；多台负载均衡服务器的环境不支持 SQLite 方案。要求 WordPress 5.9、PHP 5.6 以上。",
+   "highlights": [
+    "使用 SQLite3 扩展实现持久对象缓存，数据同时写入 APCu 与 SQLite 并保持同步，兼容 WP-CLI",
+    "提供 wp-config.php 配置项：缓存文件路径、序列化方式、超时、journal 模式（默认 WAL）、APCu 开关与检查点频率",
+    "支持 WP-CLI 管理（wp help sqlite-object-cache），默认缓存大小 16MiB，超出后按 LRU 淘汰旧数据"
+   ],
+   "use_cases": [
+    "运行在单台服务器上且 PHP 已启用 SQLite3 扩展的 WordPress 站点",
+    "服务器无 Redis/Memcached 缓存服务，或站点需要使用 WP-CLI 的场景",
+    "同一服务器上部署多个站点、需通过 WP_CACHE_KEY_SALT 区分缓存键的环境"
+   ]
+  },
+  "sha": "d1f7a6d335b6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ad5466a9d85a": {
+  "identity": {
+   "one_liner": "IPTV 管理面板，聚合多个来源生成个人化播放列表",
+   "review": "IPTV-Manager 是基于 Node.js、Express 和 SQLite 的 IPTV 管理面板，用于将多个 M3U 和 Xtream 来源整理成个人播放列表并同步节目指南。项目定位为教育用途，本身不包含任何频道或订阅。支持用户权限管理、EPG 匹配、M3U 导出、限时分享链接等；可通过 Docker Compose、Debian/Ubuntu 安装脚本或 Proxmox LXC 部署。",
+   "highlights": [
+    "支持导入 M3U 与 Xtream 来源，按小时/天/周计划同步目录，并可池化账号分发流",
+    "提供 EPG 刷新与频道名匹配，在时间线和播放器中显示当前节目；可导出 M3U、生成带过期时间的分享链接",
+    "内置 IP 规则、速率限制、地区限制等访问控制，使用 JWT 会话与 Helmet 安全头；可选 Redis 跨实例追踪活动流"
+   ],
+   "use_cases": [
+    "聚合多个已获授权的 IPTV 来源，为家庭成员或独立用户分配分类频道与连接数限制",
+    "需要维护个人电视节目指南（EPG）并与播放器联动的自建媒体环境",
+    "通过 HDHomeRun 或实验性 Stalker/MAG 接口向现有设备提供播放列表的场景"
+   ]
+  },
+  "sha": "ad5466a9d85a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cf6f297ccad": {
+  "identity": {
+   "one_liner": "读取服务器访问日志的自托管网页分析工具",
+   "review": "Skald 是一个自托管的网页分析工具，用 Python 编写、SQLite 存储、零依赖，数据来源是服务器访问日志而非浏览器端脚本。它把每个请求归入五类（真人、AI 助手、搜索引擎、爬虫与扫描器、自有流量），并通过独立解析器对每个数字复核。提供仪表盘、线索转化追踪和安全扫描分析。适合想查看含 AI 爬虫在内的完整流量的网站管理员。许可证为 Elastic License 2.0，需 Python 3.11+。",
+   "highlights": [
+    "读取服务器访问日志并将请求分为五组：真人、AI 助手、搜索引擎、爬虫扫描器、自有流量，五组总和等于日志",
+    "内置独立审计解析器，对每个统计数字复核两次，不一致时整日数据不予呈现",
+    "无 cookie、无浏览器端脚本；通过 DNS 或发布方地址校验爬虫身份，伪造名称单独归类"
+   ],
+   "use_cases": [
+    "统计 AI 助手与爬虫对站点的访问量及其抓取成本",
+    "追踪无 referrer 的 AI 引流点击（标注为 likely，不混入真实计数）",
+    "通过访问日志识别针对 .env、登录接口等的扫描与攻击尝试"
+   ]
+  },
+  "sha": "4cf6f297ccad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7ff15f58041": {
+  "identity": {
+   "one_liner": "基于 Supabase schema 自动生成 CRUD 界面的 React 业务平台应用",
+   "review": "Supasheet 是一个开源 React 单页应用，读取 Supabase 项目的 Postgres schema 元数据，为任意表自动生成增删改查界面，并提供网格、看板、日历等多种数据视图，鉴权与 RLS 由 Supabase Postgres 原生执行。适用于已有 Supabase 项目、需要构建内部管理面板或 CRM/ERP 类界面的团队。需自行配置 Supabase URL 与 anon key，通过 pnpm 运行开发服务器。",
+   "highlights": [
+    "基于 Postgres schema 元数据为任意表自动生成 CRUD，支持可编辑表格、看板、日历、图库、列表、树等多种视图",
+    "内置登录、MFA、OAuth 登录与用户管理，RBAC 与 RLS 由 Supabase Postgres 执行",
+    "提供可配置仪表盘、图表、SQL 编辑器、文件存储浏览、记录级评论与审计日志"
+   ],
+   "use_cases": [
+    "为已有 Supabase 项目搭建内部管理后台",
+    "构建 CRM、ERP 模块或 B2B 客户门户的前端与界面",
+    "需要按数据库 schema 快速生成数据管理界面的场景"
+   ]
+  },
+  "sha": "b7ff15f58041",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c86d15e5e430": {
+  "identity": {
+   "one_liner": "通过回读数据库校验 Agent 工具调用是否真实落库的开源验证工具",
+   "review": "Verilays 记录 Agent 工具声称完成的操作，再从用户自己的 Postgres、MySQL、MongoDB 或 Google Calendar、Stripe、Mews 等外部系统回读数据，将结果标记为 verified、mismatch、missing、failed、ambiguous 等状态。以 Python 装饰器包装工具函数，worker 容器以只读凭证后台校验，也可用 verilays.init 在进程内运行。适用于已用 LLM Agent 执行写操作、需要事后核对落库结果的团队。",
+   "highlights": [
+    "提供 action.postgres/mysql/mongodb/google_calendar/stripe/mews 装饰器，校验指定字段并与预期比对，输出 verified/mismatch/missing/failed/ambiguous 等状态",
+    "worker 以只读凭证运行，环境变量仅保存名称不保存 URL 或密钥；支持 instance 参数区分多个数据库/账户",
+    "支持容器部署（Docker Compose，动作存储用 Postgres）或进程内 verilays.init(dsn, worker_every=10) 后台线程运行"
+   ],
+   "use_cases": [
+    "核查 Agent 预订/下单类工具声称成功但实际未写入或写错数据的场景",
+    "检测重试导致的重复写入（duplicate_window 内的重复操作）",
+    "用 verilays report 查看近 7 天各工具的校验状态汇总"
+   ]
+  },
+  "sha": "c86d15e5e430",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd6c29a6dbad": {
+  "identity": {
+   "one_liner": "本地只读 MCP Server，统一检索跨 AI 编码代理会话历史并支持上下文交接",
+   "review": "该项目是一个纯本地的 STDIO MCP Server，用于检索 Codex CLI、Claude Code、Cursor、Gemini CLI 等多个 AI 编码工具的会话历史，供在同一项目中切换工具的开发者使用。机制上仅建立 SQLite/FTS5 索引与项目标签卡片，不复制对话正文，读取时直接从原始文件提取 user/assistant 纯对话，跳过 tool_result。要求 Node.js ≥ 22.5.0（依赖内置 node:sqlite），原始文件保持只读，索引可随时删除重建。",
+   "highlights": [
+    "提供 6 个只读 MCP 工具：交接包组装、中英文与代码标识符混合全文检索（Intl.Segmenter + BM25）、会话列表、分页直读、项目列表、适配器状态探测",
+    "按需打标与增量对账更新索引（README 称对账耗时约 20ms），本地零对话正文副本，原始文件只读",
+    "内置安全机制：API Key/Token/连接串密码自动脱敏、凭据文件黑名单跳过、历史正文包裹标签隔离 Prompt Injection"
+   ],
+   "use_cases": [
+    "在同一项目上交替使用多个 AI 编码工具（如 Codex CLI 与 Claude Code）时，检索另一工具的历史会话并获取交接上下文继续开发",
+    "按项目、Agent 或时间维度浏览与分页读取本机各工具的历史对话，而不复制或修改原始文件",
+    "通过 doctor/print-config 子命令检查本机适配器状态并生成各客户端即拷即用的 MCP 配置"
+   ]
+  },
+  "sha": "bd6c29a6dbad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8c3fc03c194c": {
+  "identity": {
+   "one_liner": "基于 Pi 的自托管文件优先个人 AI 助手，本地记忆与自动化",
+   "review": "Memora 是一个自托管的个人 AI 助手，构建于 Pi 代理引擎之上，集成持久会话、Markdown Second Brain、人工审核的记忆、项目、定时自动化和网页检索。运行需要 Node.js 24 与 pnpm，当前版本 v0.5.0，本地 provider 为实验性，完整安全审查尚未完成，README 提醒公网暴露前需 HTTPS 和反向代理。",
+   "highlights": [
+    "Second Brain 以 Markdown 为权威数据源，配可重建的 SQLite/FTS5 索引，支持可选本地嵌入的语义与混合检索",
+    "支持 OpenRouter、OpenCode Go、OpenAI、Anthropic 及实验性本地 OpenAI 兼容端点，并可生成 PDF、DOCX、XLSX、PPTX 文档",
+    "提供带 cron/时区的定时自动化、Telegram 双向会话、可安装 PWA，以及更新时强制加密备份机制"
+   ],
+   "use_cases": [
+    "在家庭服务器或局域网内自托管一个带持久记忆的个人助手",
+    "通过项目管理和 Office 控制台（PM 编排、Kanban、专员机器人）组织多任务协作",
+    "利用定时自动化将运行结果推送到 Telegram，实现无人值守的周期任务"
+   ]
+  },
+  "sha": "8c3fc03c194c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ace4a55f32d7": {
+  "identity": {
+   "one_liner": "基于 dirty NIF 的 Erlang Oracle 数据库驱动，封装 OCI/odpic。",
+   "review": "oranif 是一个面向 Erlang/OTP（20 及以上，需完整 dirty NIF 支持）的 Oracle 数据库驱动，通过 dirty NIF 调用 Oracle Call Interface 实现。编译时默认内嵌 odpic 源码，也可链接已编译的 odpic 库；运行需安装 Oracle Client 库并使用支持 C11 的编译器，支持在 Windows、Linux、OS X 上构建。适用于需要在 Erlang 应用中直接连接 Oracle 数据库的场景。",
+   "highlights": [
+    "通过 dirty NIF 封装 Oracle Call Interface，依赖 odpic，需 Erlang/OTP 20 或更高版本",
+    "默认内嵌 odpic 源码编译，也可选择链接外部已编译的 odpic 库",
+    "支持 Windows、Linux 和 OS X 平台构建，附带 eunit 测试与代码覆盖率工具链说明"
+   ],
+   "use_cases": [
+    "在 Erlang/OTP 应用中需要连接和操作 Oracle 数据库",
+    "跨 Windows/Linux/macOS 平台构建包含 Oracle 驱动的 Erlang 项目",
+    "需要通过 eunit 与覆盖率工具进行数据库驱动层测试的场景"
+   ]
+  },
+  "sha": "ace4a55f32d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c4c4a26e368": {
+  "identity": {
+   "one_liner": "自托管家庭财富追踪器，聚合银行账户并生成预算、目标与 AI 邮件建议",
+   "review": "Patrimoine 是面向家庭的自托管财富追踪器，通过 Enable Banking 的 PSD2 API 聚合银行账户（只读），并管理预算、储蓄目标、投资配置与税务信息。后端基于 FastAPI 与 PostgreSQL，前端为 React，采用 Docker Compose 部署。其 AI 顾问的设计原则是 LLM 不生成任何数字：计算由确定性服务完成，AI 仅作解读，引用由服务器校验。README 标明项目仍在开发中，且应用本身不带内置认证，需置于反向代理之后。",
+   "highlights": [
+    "通过 Enable Banking 的 PSD2 官方 API 只读聚合银行账户，可选以 Picsou 连接器读取十余家法国银行的存折、PEL、PER、人寿保险等站点",
+    "预算按发薪周期自动分类与可储蓄金额计算，支持多成员家庭视图、目标追踪、资产配置与税务信息（LEP 资格、PER 上限等）",
+    "AI 顾问仅基于确定性服务计算的数字生成建议并通过服务器验证引用，支持按月/发薪日发送邮件摘要与 Excel 报告，通过 ntfy、网页或 Home Assistant 发送提醒"
+   ],
+   "use_cases": [
+    "希望在自己服务器上集中查看全家账户、储蓄、保险、证券、加密货币与不动产的家庭",
+    "需要按发薪周期管理预算、追踪储蓄目标并定期收到邮件摘要的个人",
+    "已具备 Docker 与反向代理环境、希望数据完全保留在本地的用户"
+   ]
+  },
+  "sha": "3c4c4a26e368",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df03ade5a725": {
+  "identity": {
+   "one_liner": "TokenGuard：本地演示 AI 成本归因与预算控制网关及分析仪表盘",
+   "review": "TokenGuard 是一个早期阶段的开源项目，用于演示 AI 应用的运行时成本归因与预算控制。它包含 Go 编写的 OpenAI 兼容 mock 网关、FastAPI/DuckDB 分析服务（接收 OTLP GenAI 追踪）和 React 仪表盘，通过 Docker Compose 完全离线运行，PostgreSQL 存储预算与预留账本。面向希望在本地评估成本治理方案的开发者；网关无调用方认证，仅绑定回环地址，不适合部署。",
+   "highlights": [
+    "Go 网关提供 OpenAI 兼容的确定性 mock 端点，基于 PostgreSQL 事务做项目预算准入并拒绝重复幂等键",
+    "FastAPI 分析服务接收 OTLP/HTTP JSON 与 protobuf 追踪（支持 gzip），做 GenAI 属性归一化与 span 去重",
+    "React/TypeScript 仪表盘展示功能经济学、agent 运行与用量视图，首次启动时在 DuckDB 播种可复现的合成事件集"
+   ],
+   "use_cases": [
+    "本地评估 AI 应用的成本归因与预算准入机制",
+    "接收和查询 OpenTelemetry GenAI 追踪数据的用量分析原型",
+    "基于合成数据的 FinOps 仪表盘界面演示"
+   ]
+  },
+  "sha": "df03ade5a725",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

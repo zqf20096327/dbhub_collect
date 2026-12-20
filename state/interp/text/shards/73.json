@@ -3863,5 +3863,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "198c60004fa8": {
+  "identity": {
+   "one_liner": "自托管开源告警系统，统一评估指标、日志、SQL 数据源并路由通知，内置 AI agent 与 MCP server。",
+   "review": "Nightingale 是一个 Go 编写的自托管告警平台，对 Prometheus、VictoriaMetrics、Elasticsearch、Loki、ClickHouse、PostgreSQL 等数据源执行告警规则评估、事件处理和通知路由，通知可送达 Slack、PagerDuty、Email 等。数据保留在原存储中，适合需要集中管理多数据源告警的运维团队；核心告警功能不依赖其 AI agent。",
+   "highlights": [
+    "支持用 PromQL、日志查询或 SQL 定义告警条件，一条规则可应用于同类型的多个数据源实例",
+    "内置 AI agent 与 MCP server（/mcp 端点），支持 OpenAI 兼容 API、Claude、Gemini 等模型，并可通过 n9e-edge 在远程站点就近评估告警",
+    "通知集成 Slack、PagerDuty、Flashduty、Discord、Email、Telegram、Jira 等，并支持 HTTP webhook 与自定义脚本"
+   ],
+   "use_cases": [
+    "将已有 Prometheus、Loki、Elasticsearch 等数据源的分散告警集中到统一平台进行规则管理与通知路由",
+    "多站点部署：中心管理规则，各站点运行 n9e-edge，网络分区时边缘节点继续按最后同步的规则评估并通知可达的接收方",
+    "需要追踪告警全链路的团队：可查看规则评估记录、历史事件和通知送达记录"
+   ]
+  },
+  "sha": "198c60004fa8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c26aca7b0888": {
+  "identity": {
+   "one_liner": "独立命令行数据库迁移工具，用纯 SQL 管理多数据库 schema 同步",
+   "review": "dbmate 是一个以单个二进制文件分发的独立迁移工具，用于在开发者和生产服务器之间同步数据库 schema。它不绑定特定语言或框架，适合使用多种语言编写多个服务的团队保持迁移工具一致。迁移使用纯 SQL 编写，采用时间戳版本号避免多人协作时的版本冲突。",
+   "highlights": [
+    "支持 MySQL、MariaDB、PostgreSQL、SQLite 和 ClickHouse 五种数据库",
+    "迁移以纯 SQL 编写，采用时间戳版本，并在事务内原子执行",
+    "支持创建/删除数据库、生成 schema.sql 差异文件，支持 .env 加载与迁移锁（PostgreSQL）"
+   ],
+   "use_cases": [
+    "多语言多服务团队需要统一的数据库迁移工具链",
+    "开发/测试环境中频繁创建与重建数据库",
+    "十二要素（twelve-factor）风格部署，通过环境变量管理数据库连接"
+   ]
+  },
+  "sha": "c26aca7b0888",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d77695e39da2": {
+  "identity": {
+   "one_liner": "基于 Next.js App Router 与 MDX 的静态渲染博客模板",
+   "review": "next-mdx-blog 是一个用 Next.js App Router、React、MDX 和 Tailwind CSS 构建的静态渲染博客模板，面向想用 MDX 写作的开发者。发布笔记只需在 app/n 下新建 page.mdx；站点地图自动收录笔记，代码高亮在构建时由服务端完成。MDX 可执行 JavaScript，只应提交可信内容；可选 Postgres 重定向需配置 POSTGRES_URL。",
+   "highlights": [
+    "支持 MDX 写作，站点地图自动发现 app/n 下的笔记，代码高亮在构建时由服务端渲染",
+    "内置浅色与深色主题、sitemap、robots.txt 与 canonical 链接，本地运行无需数据库或 API 密钥",
+    "可选配置 Postgres 实现重定向，附 Playwright 测试套件检查安全头、无障碍与站点地图覆盖"
+   ],
+   "use_cases": [
+    "用 Next.js + MDX 搭建个人博客或笔记站点",
+    "需要构建时静态渲染与自动站点地图的写作站点",
+    "在 Vercel 上部署并可接入 Postgres 重定向的项目"
+   ]
+  },
+  "sha": "d77695e39da2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "212a6347774b": {
+  "identity": {
+   "one_liner": "Go 编写的自托管 NVR，单二进制零依赖，支持 GB28181 等多协议。",
+   "review": "MiBee NVR 是用 Go 编写的网络视频录像机（NVR），以单个静态二进制分发，无外部依赖，提供 Web UI（内嵌 Svelte SPA，SQLite 存储）。它面向希望在低功耗 ARM 设备或 NAS 上自托管摄像监控的用户，支持 RTSP、ONVIF、GB/T 28181、SRT/RTMP 等协议接入，并通过压缩域运动分析实现自适应录像，稳定场景下降为延时录像。README 注明性能数据为自行测量，外部转载内容未经其审阅。",
+   "highlights": [
+    "单静态二进制（CGO_ENABLED=0），内嵌 Svelte 5 Web UI，提供一键安装脚本、Docker 镜像及 AMD64/ARM64/ARMv7 预编译包",
+    "支持 RTSP/ONVIF/GB/T 28181/GB35114/SRT/RTMP/WHIP 输入，输出 HLS、WebRTC (WHEP)、HTTP-FLV，并可通过 RTSP/RTMP 转推外部",
+    "自适应录像基于压缩域 P 帧大小分析，静态场景切换时通过 GOP 预缓冲避免丢帧；支持浏览器端 ONNX Runtime Web 检测与可选服务端 MiBeeVision 分析"
+   ],
+   "use_cases": [
+    "在 Raspberry Pi 等低功耗 ARM 设备或 NAS（unRAID/群晖/威联通等）上自托管多摄像头录像",
+    "接入 GB/T 28181 国标摄像头或 Xiaomi/门铃等特定设备，通过 Web、DLNA 电视或 Home Assistant 实体查看画面",
+    "通过 mDNS 发现、IP 自愈和 Tailscale/Cloudflare Tunnel/P2P 远程访问管理摄像头网络"
+   ]
+  },
+  "sha": "212a6347774b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7addf7f49f6": {
+  "identity": {
+   "one_liner": "自托管单用户目标/任务/习惯管理应用，浏览器经家庭网络访问本机 SQLite 数据。",
+   "review": "MyCoach 是一个面向单一所有者的私有 Web 应用，在 Windows 主机上运行 Fastify API 与 SQLite 数据库，家庭网络内的 Windows、Mac、Linux 设备通过浏览器访问同一份数据。功能覆盖任务生命周期、周期性打卡、习惯历史、周回顾与绩效记录。限制包括：主机需保持在线、无离线写入队列、日历固定使用 America/Chicago 时区、无云服务与账户注册。",
+   "highlights": [
+    "提供目标（支持嵌套）、任务、收件箱、习惯、日历、周回顾与绩效模块，含任务生命周期与每日/每周习惯历史",
+    "支持密码保护的会话与家庭网络内多设备自动刷新，提供经验证的数据库导入、备份与恢复工具",
+    "前端采用 React 19、TypeScript、Vite 与 Zustand，后端由 Fastify 通过 better-sqlite3 管理 SQLite，字体与表情资源本地打包"
+   ],
+   "use_cases": [
+    "个人在家庭网络多设备（Windows/Mac/Linux 浏览器）间跟踪同一份目标、任务与习惯数据",
+    "需要本地保留 SQLite 备份与恢复流程、不依赖云服务的私人数据管理",
+    "运行于 Windows 常驻主机、通过浏览器访问的自托管场景"
+   ]
+  },
+  "sha": "c7addf7f49f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "608d8a15a36f": {
+  "identity": {
+   "one_liner": "基于 Bash 与 SQLite 的 CLI 工具，用于记录开发中的错误尝试。",
+   "review": "这是一个 MIT 许可的命令行工具，将「错误尝试」按类型、描述、应做事项、影响写入本地 SQLite 数据库。支持交互式记录、按类型过滤、统计与关键词搜索，命令安装到 ~/.local/bin，数据库位于 ~/.ergon/。面向个人、团队及含 AI 参与的开发流程使用。安装通过 git clone 后运行 install.sh 完成，也可手动复制脚本。",
+   "highlights": [
+    "提供 log、list、stats、search 子命令，支持交互式与非交互式记录",
+    "记录条目包含类型、描述、纠正做法、影响等字段，存储于 SQLite",
+    "支持按类型过滤列表和按关键词全文检索"
+   ],
+   "use_cases": [
+    "记录个人开发中的错误假设与已验证的正确做法，便于日后检索",
+    "团队共享可搜索的错误教训库，用于新人了解项目已知问题",
+    "记录与 AI 协作中出现并已纠正的错误建议"
+   ]
+  },
+  "sha": "608d8a15a36f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "395606c5782b": {
+  "identity": {
+   "one_liner": "Home Assistant 加载项，以浏览器或移动 API 抓取 EduVulcan 电子校历数据。",
+   "review": "Vultron 是面向 Home Assistant 的加载项/Docker 应用，从 EduVulcan 电子校历系统读取成绩、课表、消息、考勤等信息，以传感器实体与 Lovelace 卡片呈现给家长和学生。默认以 headless Chromium 模拟网页登录（40-60 分钟随机间隔），可选 mobile_api 模式注册为设备经移动 API 获取数据（默认 15 分钟）。README 声明使用该工具明确违反 EduVulcan.pl 服务条款；账号开启 2FA 需配置 totp_secret。",
+   "highlights": [
+    "支持多学生账号自动识别，并为幼儿园账号提供独立的传感器集合（课表、出入记录、餐单、会议、缴费等）",
+    "内置调度机制：工作日 40-60 分钟随机间隔抓取、周末固定时刻、01:00-05:59 夜间暂停、连续登录失败后延长间隔并自动停止以避免锁定账号",
+    "提供 4 个 Lovelace JavaScript 卡片（课表、成绩、消息、考勤），加载项启动时自动注册到 Lovelace 资源"
+   ],
+   "use_cases": [
+    "家长使用 Home Assistant 跟踪子女在 EduVulcan 中的成绩、消息、考勤与考试安排",
+    "通过 HA 自动化/通知接收新成绩与未读消息提醒",
+    "使用 GPE 格但斯克学校系统的账户接入校历数据"
+   ]
+  },
+  "sha": "395606c5782b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

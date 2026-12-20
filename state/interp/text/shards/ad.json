@@ -3526,5 +3526,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fc2e6654233f": {
+  "identity": {
+   "one_liner": "开源APM工具，用OpenTelemetry采集数据并以ClickHouse存储追踪、指标与日志",
+   "review": "Uptrace是一个开源APM工具，用于监控应用并排查问题，支持分布式追踪、指标和日志的统一查看。它通过OpenTelemetry采集数据，数据存于ClickHouse，元数据存于PostgreSQL，另需Redis。最新版本v2.2.0要求ClickHouse 26.3+、PostgreSQL 15+、Redis 6+，可用Docker本地运行，或使用云端演示。",
+   "highlights": [
+    "提供统一UI查看traces、metrics和logs，包含50+自动创建的预置仪表板",
+    "通过OpenTelemetry、Prometheus、Vector、FluentBit、CloudWatch等途径摄取数据，并支持Grafana作为Tempo/Prometheus数据源",
+    "支持基于Kafka的可选摄取方式，适用于高吞吐量和多节点部署"
+   ],
+   "use_cases": [
+    "需要自托管部署的应用性能监控（APM）场景",
+    "使用OpenTelemetry采集分布式追踪、指标和日志的可观测性建设",
+    "需要告警通知（Email/Slack/WebHook/AlertManager）和SSO（OpenID Connect）接入的团队监控平台"
+   ]
+  },
+  "sha": "fc2e6654233f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b30728577193": {
+  "identity": {
+   "one_liner": "用于构建 AI 应用的基础模块，通过 CLI 创建可选界面、可编辑源码的项目",
+   "review": "ChatJS 是一个用于构建 AI 应用的工具库，提供界面、agent 配置和工具等基础模块，源码由使用者自行编辑。它面向构建聊天/AI 应用的开发者，目前 1.0 处于 beta 阶段（需使用 chat-js@beta），API、配置与生成的代码在稳定版发布前可能变动。使用需 Node.js 24 或更新版本，通过 npx 命令创建项目。",
+   "highlights": [
+    "提供 npx chat-js@beta create 命令一键创建项目，要求 Node.js 24 及以上",
+    "支持选择界面、配置 agent 并添加所需工具，生成代码可自行编辑",
+    "采用 Apache 2.0 许可证，当前 1.0 版本处于 beta 阶段"
+   ],
+   "use_cases": [
+    "创建包含 AI 聊天/agent 功能的应用骨架",
+    "需要源码可编辑、可自定义的 AI 应用开发起点",
+    "基于多提供商（multi-provider）与 MCP 等相关技术的 AI 应用原型搭建"
+   ]
+  },
+  "sha": "b30728577193",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "784df9aee1f7": {
+  "identity": {
+   "one_liner": "pgvector 扩展的 Windows x64 原生编译二进制发布库",
+   "review": "该仓库发布在 Windows x64 环境下原生编译的 pgvector 扩展二进制（非官方发布），供 Windows 上的 PostgreSQL 用户解压安装。安装方式随版本不同：v0.7.x 解压到 share\\extension\\ 后 CREATE EXTENSION；v0.8.x+ 依压缩包内 readme.txt 操作。注意自 pgvector v1.0.0 起 PostgreSQL 13/14 不再支持，需停留在 v0.8.7。",
+   "highlights": [
+    "提供 pgvector 扩展的 Microsoft Windows x64 原生编译二进制，按版本以 GitHub release 发布",
+    "支持通过 ALTER EXTENSION vector UPDATE 升级，可用 SQL 查询 pg_extension 验证版本",
+    "提供 v0.7.3/v0.7.4 的解压安装流程及旧版编译贡献记录"
+   ],
+   "use_cases": [
+    "在 Windows x64 环境运行的 PostgreSQL 中安装 pgvector 向量扩展",
+    "PostgreSQL 13/14 用户需使用兼容版本 v0.8.7",
+    "已安装用户按文档流程升级扩展版本"
+   ]
+  },
+  "sha": "784df9aee1f7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53b56739bbf7": {
+  "identity": {
+   "one_liner": "基于 Rust + Tauri 2 的无 Docker 本地 WordPress 开发桌面应用，每站点独立配置。",
+   "review": "WP Pond 是 MIT 许可的开源桌面应用（附 wppond CLI），用于在 Linux 和 Windows 本机搭建 WordPress 站点：按需下载 PHP、MySQL/MariaDB 和 nginx/Apache 并以普通进程运行，不需要 Docker、虚拟机或系统服务。每个站点可独立选择 PHP 5.2–8.x 版本、数据库与 Web 服务器，获得 .local 域名与可选 HTTPS。项目目前为 beta（v0.1.0），尚无打包发布版，需通过 CI 测试构建或源码编译安装，不支持 macOS，Xdebug 暂未生效。",
+   "highlights": [
+    "每站点独立选择 PHP（5.2 至最新 8.x）、MySQL/MariaDB 与 nginx（Linux 亦可选 Apache 2.4），可在版本间迁移并自动导出/恢复数据库",
+    "提供 <name>.local 本地域名、基于本地证书机构的按站点 HTTPS、一次性五分钟有效的 wp-admin 一键登录、已登录的 Adminer 与 Mailpit 邮件捕获",
+    "支持站点 zip 克隆/导出/导入、版本组合 Blueprint 复用，以及与桌面应用功能大部分重合的 wppond 命令行"
+   ],
+   "use_cases": [
+    "在 Linux x86_64（Ubuntu 22.04+）或 Windows 10/11（含 32 位）本机创建和运行多个 WordPress 测试站点",
+    "需要同一台机器上以不同 PHP/数据库版本组合维护多个站点并随时切换",
+    "偏好不依赖 Docker 或虚拟机、以普通进程方式运行本地 Web 环境的开发流程"
+   ]
+  },
+  "sha": "53b56739bbf7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "600ac2e74db8": {
+  "identity": {
+   "one_liner": "开源 R.O.S.E Online 游戏服务端，含登录/角色/地图多服务与 Docker 部署",
+   "review": "osIROSE 是 R.O.S.E Online 的开源服务端，用 C++17 编写并通过 CMake 构建，依赖 MySQL 与 Python，支持 Unix 和 Windows。项目包含登录、角色、地图及节点服务，提供 HTTP 健康检查端点、基于 server.json 的配置和 Docker Compose 部署栈（含 certbot TLS 与 autoheal 自动重启）。README 指明客户端需使用 ROSE_112_112NA 资源，配置文件为严格 JSON 且不允许注释。",
+   "highlights": [
+    "提供 LoginServer、CharServer、MapServer、NodeServer 多服务架构，每个服务内置 HTTP 健康检查端点（GET /health，默认端口 30000/30100/30200），兼容 Kubernetes Liveness/Readiness 探针",
+    "使用 server.json（严格 JSON）配置，首次运行自动生成，仓库附带 config/server.example.json 参考副本",
+    "Docker 镜像以 -DENABLE_SSL=ON 构建，通过 certbot DNS-01 挑战从 Let's Encrypt 获取证书；autoheal 服务会在健康检查失败时重启标记 autoheal=true 的容器"
+   ],
+   "use_cases": [
+    "自行搭建 R.O.S.E Online 私服服务端（Unix/Windows 源码编译或 Docker 部署）",
+    "需要健康检查端点对接 Kubernetes 编排或配合 autoheal 实现容器故障自动重启的场景",
+    "CI 中运行冒烟测试验证服务端可正常启动并接受客户端登录"
+   ]
+  },
+  "sha": "600ac2e74db8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dae76ba8e1a3": {
+  "identity": {
+   "one_liner": "自托管 PostgreSQL 上的 AI 代理个人知识库，经 MCP 提供检索",
+   "review": "capsa 是面向个人或小型团队及其 AI 代理的知识库，将 OKF Markdown 概念存储在自托管的单个 PostgreSQL 数据库中，通过 MCP（Streamable HTTP 或 stdio）供代理读取和写入。检索由 embeddings 加词法排序完成，无模型参与存取；提供 62 条规则的 linter、写操作审计和结果字节数上限。安装需 Docker Compose 与发布二进制，支持导入 Obsidian 风格目录并可逐字节导出。",
+   "highlights": [
+    "概念以带 YAML frontmatter 的类型化 OKF Markdown 存储，capsa export 可逐字节还原导入文件",
+    "检索为一次 embeddings 调用加排序，支持语义与词法两种方式，检索环节不含模型",
+    "提供 memory_changes 审计流、CAPSA_MCP_MAX_RESULT_BYTES 结果预算及 62 条规则的 linter"
+   ],
+   "use_cases": [
+    "跨会话保存项目决策，供不同代理在后续会话中检索并回溯源文件",
+    "将现有 Obsidian 目录或 Markdown 目录整体导入为知识库",
+    "小型团队自托管管理代理可读写的项目记忆，数据留在自有数据库中"
+   ]
+  },
+  "sha": "dae76ba8e1a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c63c0f78649": {
+  "identity": {
+   "one_liner": "将 CEL 表达式转换为多种 SQL 方言 WHERE 条件的 Go 库",
+   "review": "cel2sql 是一个 Go 库，用于把 CEL（Common Expression Language）表达式转换为 SQL 条件，支持 PostgreSQL、MySQL、SQLite、DuckDB、BigQuery、Spark SQL 和 OpenSearch SQL 七种方言，默认输出 PostgreSQL。它提供字段名校验、JSON 转义、ReDoS 防护、递归深度与输出长度限制等默认开启的安全机制，并可通过 WithSchemas、WithColumnAliases 等函数式选项配置 JSON 检测、列名映射和超时。适合需要在 Go 服务中以 CEL 表达式动态生成过滤条件并对接不同数据库的开发者。",
+   "highlights": [
+    "通过单一 API 生成 PostgreSQL、MySQL、SQLite、DuckDB、BigQuery、Spark SQL、OpenSearch SQL 七种方言的条件语句，默认方言为 PostgreSQL",
+    "内置字段名校验、JSON 转义、正则 ReDoS 校验、递归深度限制（默认100）与输出长度限制（默认50000字符）等安全机制",
+    "支持 JSON/JSONB 访问、数组、正则、时间戳等特性的方言级转换，并提供参数化查询转换（ConvertParameterized）"
+   ],
+   "use_cases": [
+    "在 Go 服务中让用户以 CEL 表达式定义过滤规则，转换为对应数据库的 WHERE 条件",
+    "同一套 CEL 过滤逻辑需要运行在多种 SQL 数据库或 OpenSearch 上的多后端系统",
+    "需要参数化查询和 SQL 注入防护的动态查询构建场景"
+   ]
+  },
+  "sha": "5c63c0f78649",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c58a041dc6aa": {
+  "identity": {
+   "one_liner": "纯 Python 实现的 CUBRID DB-API 2.0 驱动，支持 asyncio 与 SSL/TLS",
+   "review": "pycubrid 是面向 CUBRID 数据库的纯 Python 驱动，实现 PEP 249 (DB-API 2.0) 接口，无需 C 扩展和编译，通过 pip 即可安装。它直接实现 CUBRID CAS 协议，提供同步与 pycubrid.aio 异步两套 API，支持 TLS 加密连接、CLOB/BLOB、参数化查询与批量操作。要求 Python 3.11+ 和已运行的 CUBRID 10.2+ 服务器；也可作为 sqlalchemy-cubrid 方言的底层驱动使用。",
+   "highlights": [
+    "实现 PEP 249 DB-API 2.0 接口，含标准异常层级、类型对象与游标接口，参数风格为 qmark",
+    "提供同步与 asyncio（pycubrid.aio）两套连接 API，均可启用 SSL/TLS（TLS 1.2 起步）",
+    "直接实现 CUBRID CAS 协议，支持 LOB（CLOB/BLOB）读写、executemany 批量插入与模式内省 get_schema_info()"
+   ],
+   "use_cases": [
+    "Python 应用连接和操作 CUBRID 数据库执行 CRUD 与事务",
+    "asyncio 高并发场景下的异步数据库访问",
+    "配合 sqlalchemy-cubrid 使用 SQLAlchemy 2.0 的 ORM、Core 与 Alembic 迁移"
+   ]
+  },
+  "sha": "c58a041dc6aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5ce71bfaee91": {
+  "identity": {
+   "one_liner": "PHP 微型 ORM，将任意类映射到数据库表，支持按实体选择 Repository/Data Mapper/Active Record 模式",
+   "review": "这是一个将普通 PHP 类（公共属性或 getter/setter）映射到数据库表的 ORM，通过属性注解或独立 Mapper 类定义字段映射。区别于整体固定模式的框架，它允许每个实体单独选择 Repository 或 Active Record 等访问方式，并在每次写入时通知观察者。支持 MySQL、SQLite、PostgreSQL、SQL Server、Oracle 数据源，通过 composer 安装，依赖 byjg/anydataset-db 提供驱动。",
+   "highlights": [
+    "支持任意具有公共属性或 getter/setter 方法的类作为实体，通过 TableAttribute 注解或独立 Mapper 类定义与数据库表的字段映射",
+    "Repository 支持 MySQL、SQLite、PostgreSQL、SQL Server、Oracle 等数据源（基于 byjg/anydataset-db）",
+    "每次 insert、update、delete 写入时通知注册的观察者，且提供软删除、缓存、UUID 支持、原始 SQL 查询等能力"
+   ],
+   "use_cases": [
+    "需要为不同实体分别采用 Active Record 或 Repository 模式访问数据库的 PHP 项目",
+    "希望模型类保持普通 DTO/Entity 形式、不继承 ORM 基类的数据访问层",
+    "需要接入 MySQL、SQLite、PostgreSQL、SQL Server、Oracle 多种数据库的应用"
+   ]
+  },
+  "sha": "5ce71bfaee91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "174cb91f34a5": {
+  "identity": {
+   "one_liner": "可自托管的 Android 陪伴 App，主人/小狗双角色聊天、动态与金币商店",
+   "review": "YourPuppy 是一个面向 Android 的自托管陪伴类应用，前端 React + Capacitor，后端 Node.js + SQLite，通过 Docker Compose 部署到自己的服务器。它实现主人/小狗双角色绑定、私聊与团体频道、动态、金币与奖励商店兑换，并附带网页管理后台。限制包括：无网页用户端、无端到端加密，服务器管理员可读取聊天和图片。",
+   "highlights": [
+    "支持主人/小狗双角色注册登录，主人可绑定多只小狗，提供私聊、团体频道、动态、评论、点赞与状态功能",
+    "实现金币体系与商店兑换闭环：兑换券含待使用/已使用/已取消状态，支持库存与每人限兑，取消全额退币",
+    "自带网页管理后台，支持公告、账号、举报、反馈处理与备份导出；数据存储于 Docker volume，升级时自动迁移数据库"
+   ],
+   "use_cases": [
+    "在自己控制的 Linux 服务器上部署私有陪伴类社交空间，数据不经过第三方服务器",
+    "两人或多只小狗账号之间进行聊天、发动态、以金币兑换约定奖励",
+    "需要管理后台处理举报、发公告并定期导出备份的小型私有部署"
+   ]
+  },
+  "sha": "174cb91f34a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08cec4be739e": {
+  "identity": {
+   "one_liner": "开源 Headless ERP/CRM，AI 代理通过 MCP 等接口操作业务流程",
+   "review": "ORYH 是一个开源 ERP 与 CRM，设计上以 AI 代理（如 Claude Code、Codex）作为操作界面，软件负责记录业务事实与权限校验，代理按规则执行工作流。后端基于 FastAPI 与 PostgreSQL，提供 MCP 连接器、OAuth2 设备授权流程和可选的 Flow Runner，支持 Docker 本地试用与自托管，也可使用 oryh.ai 托管工作区。适合希望让 AI 代理在授权下读写订单、审批、发票等业务记录的团队。",
+   "highlights": [
+    "提供 MCP 服务器与 oryh-connect 技能包，支持 Claude Code、Codex、Hermes、OpenClaw 等客户端接入",
+    "本地试用基于 Docker Compose（约 2 GB 内存、8080 端口），含预置示例公司 Northwind Instruments 及发票、库存、审批规则数据",
+    "系统记录每次操作的权限检查与审计信息，业务规则可用自然语言修改并在下一决策生效"
+   ],
+   "use_cases": [
+    "让 AI 代理在授权范围内查询发票、创建报价、执行审批与分仓发货等业务操作",
+    "用自然语言变更审批规则、路由策略等业务逻辑，无需改代码或重新部署",
+    "本地 Docker 试用或自托管/托管工作区中验证代理与企业数据的安全连接流程"
+   ]
+  },
+  "sha": "08cec4be739e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "def90b7997a1": {
+  "identity": {
+   "one_liner": "基于自有云存储同步与检索 34 种 AI 编程会话的本地优先桌面应用",
+   "review": "Huma 是一款 Rust + Tauri v2 构建的 macOS/Windows/Linux 原生桌面应用，用于在多台设备和多个 AI 编程代理之间同步、镜像与检索编码会话。数据写入用户自有的云存储（R2、S3、WebDAV 等），上传前在客户端做 AES-256-GCM 加密并脱敏 API 密钥。需 Rust ≥1.82 与 Bun ≥1.2 方可从源码构建。",
+   "highlights": [
+    "支持 34 个 AI 编程代理，其中 16 个支持跨代理原生镜像与交接",
+    "客户端 HUMAENC2（AES-256-GCM）端到端加密，上传前对 API 密钥、令牌和私钥做 DLP 脱敏",
+    "本地 SQLite FTS5 提供跨项目、设备、代理的全文检索"
+   ],
+   "use_cases": [
+    "在多台机器间同步同一工具（如 Claude Code）的会话记录",
+    "将会话从一个代理交接/镜像到另一个代理（生成 HANDOFF.md）",
+    "通过自有云存储或 rclone 远端集中归档并全文检索历史会话"
+   ]
+  },
+  "sha": "def90b7997a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a747972422f6": {
+  "identity": {
+   "one_liner": "开源数据智能体应用与Python库，以表格为核心处理查询、转换与可视化。",
+   "review": "TabulaFlow 是 Megagon Labs 开源的数据智能体应用及构建数据智能体的 Python 库。用户用自然语言描述分析、可视化或转换需求，智能体只生成查询和可视化规范，数据解析、渲染与溯源由框架处理。其核心不依赖 shell，可通过 uv 安装，支持无模型直接浏览数据，另含面向 BIRD-SQL、Spider 2.0 等基准的研究工具集。",
+   "highlights": [
+    "将表格作为一等公民，核心 harness 不依赖 shell，无需沙箱即可构建数据应用",
+    "通过统一的异步接口连接 SQL 数据库、Neo4j、SPARQL 端点、文件、Hugging Face 数据集与网页",
+    "提供 text-to-query、数据绑定可视化、交互式仪表板、文档抽取、逐行富化、跨源连接等数据智能体模式"
+   ],
+   "use_cases": [
+    "用自然语言查询、可视化多源数据（数据库、文件、知识图谱、网页）并生成交互式仪表板",
+    "基于 async-native Python 构建块开发含或不含 LLM 的数据应用",
+    "面向 AI 与数据库研究者运行 text-to-SQL 与数据智能体基准实验"
+   ]
+  },
+  "sha": "a747972422f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36cc5baa42ef": {
+  "identity": {
+   "one_liner": "基于 Django 与 Gemini 的 RAG 社会工程仿真训练平台",
+   "review": "PhishGuard AI 是用 Django 与 Google Gemini 构建的社会工程/钓鱼仿真训练平台，提供邮件、语音、深度伪造视频、二维码与社交私信五种模拟通道。评分以 Python 代码计算为主（80%），Gemini 仅按参考答案评阅文字解释；场景经 BM25 检索 59 张威胁卡生成，无 API Key 时回退到内置离线场景库。适合安全培训者与学员，含前后测统计分析与教师控制台。",
+   "highlights": [
+    "提供五种模拟攻击通道与三级难度，可通过 PG_LEGIT_RATE 调整合法消息比例",
+    "内置纯 Python BM25 检索器与 59 张威胁卡，生成场景须通过 JSON 模式与安全检查，并支持双模型回退与离线场景库",
+    "评分 80% 由 Python 计算（判定准确率、红旗识别、置信度校准），误报合法消息计 0 分；含 151 项自动化测试并在 GitHub Actions CI 运行"
+   ],
+   "use_cases": [
+    "企业或课堂的钓鱼识别培训，配合教师控制台的班级加入码与前后测统计",
+    "无 API Key 的离线演示场景（PG_POOL_AUTOFILL 预生成场景池）",
+    "通过带二维码的 PDF 证书进行培训完成情况公开验证"
+   ]
+  },
+  "sha": "36cc5baa42ef",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08d4a06596d2": {
+  "identity": {
+   "one_liner": "本地会议录音转写应用，内置端侧 ASR 并生成 AI 笔记",
+   "review": "Oatara 是基于 Wails 3、Go 和 React 构建的会议录音转写桌面应用，支持麦克风与系统音频采集，ASR 模型本地运行。内置模型市场提供 Parakeet、SenseVoice、Whisper 等多种开源模型下载管理，说话人分离使用 pyannote 与 TitaNet。支持 macOS 13+、Windows 10+、Linux x86_64。非 M4A 等格式导入需系统安装 FFmpeg。",
+   "highlights": [
+    "ASR 在设备本地运行，提供内置模型市场，可下载、暂停、恢复、卸载 Parakeet v3、SenseVoice、Whisper、Qwen3-ASR 等开源模型",
+    "说话人分离基于 pyannote segmentation 3.0 与 NVIDIA NeMo TitaNet 嵌入模型，首次转写时下载约 45 MB",
+    "应用二进制可经 `--mcp` 以 stdio 提供 MCP 只读服务器，暴露 list_meetings、search_meetings、get_meeting 三个工具，读取同一 SQLite 数据库"
+   ],
+   "use_cases": [
+    "在本地录制会议的麦克风与系统音频并离线转写成文字记录",
+    "通过 MCP 客户端检索和查询已保存的会议记录库",
+    "为不同语言选择对应专用 ASR 模型进行多语言转写"
+   ]
+  },
+  "sha": "08d4a06596d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7a750830165": {
+  "identity": {
+   "one_liner": "PolarDB 中优化 pgvector HNSW 索引构建与查询性能的参赛项目",
+   "review": "该项目是 PolarDB 数据库创新设计赛的参赛作品，在 PolarDB for PostgreSQL 上对 pgvector 的 HNSW 索引进行优化，改动集中在索引写入（SQ8 标量量化）、距离计算（SIMD 循环展开）和邻居遍历（预取、提前终止）。团队记录了决赛成绩与逐项优化的耗时/QPS 变化。需要 Linux 与 Docker 环境，Makefile 启用 AVX-512 指令集，不支持的机器会因非法指令退出。",
+   "highlights": [
+    "实现 SQ8 标量量化、SIMD 距离计算、邻居预取、提前终止与邻接表版本校验等优化",
+    "团队决赛记录显示构建耗时从 635,156 ms 降至 286,979 ms，索引大小从 6,010 MB 降至 3,962 MB，Recall > 0.85 时 QPS 为 2,945",
+    "提供基于 128 维 SIFT 公开数据集的本地测试流程，使用 ANN Benchmarks 格式的 HDF5 文件"
+   ],
+   "use_cases": [
+    "在 PolarDB for PostgreSQL 上构建和查询千万级向量 HNSW 索引",
+    "复现或研究 pgvector HNSW 的索引写入、距离计算与邻居遍历实现",
+    "参考比赛口径进行向量索引构建耗时与召回率/QPS 的本地基准测试"
+   ]
+  },
+  "sha": "c7a750830165",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4366d486bba": {
+  "identity": {
+   "one_liner": "基于 React、FastAPI 与 TiDB 的确定性排班管理系统",
+   "review": "该项目是一个全栈员工排班管理系统，面向需要管理多品牌、多流程和运营小组的组织。它通过确定性规则引擎按月生成排班表，结合周休、假期、审批休假等约束进行冲突检测与覆盖分析，并支持管理员手动修改后再次校验。数据库包含 11 张表，需配置 TiDB Cloud 或兼容 MySQL 的数据库方可运行。",
+   "highlights": [
+    "提供基于规则的确定性月度排班生成，按日/月工作量分配员工且避免同日跨流程重复分配",
+    "支持冲突检测与校验，冲突记录包含严重级别、日期、受影响记录及建议的纠正措施",
+    "支持专用与共享人力两种员工分配模式，提供公司、小组、品牌、流程与员工多个视角的排班视图"
+   ],
+   "use_cases": [
+    "多品牌、多流程组织的月度员工排班编制与覆盖缺口分析",
+    "管理员手动调整排班后运行校验以确认冲突的引入或解决",
+    "演示或测试确定性排班算法与关系型数据库建模（含示例数据集）"
+   ]
+  },
+  "sha": "e4366d486bba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

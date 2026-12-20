@@ -4081,5 +4081,181 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "f68d5dbed6f0": {
+  "identity": {
+   "one_liner": "SQLite3 的 C++ 封装库，以 RAII 类封装原生 C API。",
+   "review": "SQLiteC++ 用一组 C++ 类封装 SQLite3 的原生 C API，基于 RAII 管理资源，错误时抛出继承自 std::runtime_error 的异常。master 分支要求 C++17 与 SQLite 3.38.0 以上，另有兼容 C++11 的 3.x 维护分支。支持 CMake、Meson、vcpkg 安装，依赖仅为 STL 与 SQLite3，采用 MIT 许可证。",
+   "highlights": [
+    "以 RAII 惯用法封装 SQLite C API，对象构造时需传入有效数据库连接，析构外的错误通过异常报告",
+    "支持 CMake、Meson 构建及 vcpkg 安装，可直接作为 Git 子模块或源文件加入项目",
+    "CI 覆盖 Ubuntu、Windows、macOS 及 GCC、Clang、MSVC 等编译器，附带单元测试与 Doxygen 文档生成选项"
+   ],
+   "use_cases": [
+    "需要在 C++ 项目中通过本地库方式读写 SQLite 数据库的场景",
+    "使用 CMake/Meson/vcpkg 管理依赖、希望以子模块或静态库形式集成的项目",
+    "需要 MIT 许可证以用于商业或专有软件的 SQLite 封装方案"
+   ]
+  },
+  "sha": "f68d5dbed6f0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c08c6e78f7d2": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Drizzle 的力量训练记录与进度追踪 Web 应用",
+   "review": "Rep Deck 是一个力量训练追踪应用，供健身者记录每次训练的组数、重量、次数与 RPE，维护带版本号的训练计划，追踪体重等身体指标与估算 1RM 趋势。写入统一走 Server Action，读取用类型化 Drizzle 查询，重量统一以公斤存储、视图层转换单位；README 未提供独立部署安装步骤，当前版本 v0.3.0。",
+   "highlights": [
+    "支持训练日志记录、可回溯日期的会话、计划版本复制与拖拽排序动作，PR 判定基于 Epley 公式在客户端与保存时双端计算",
+    "提供 Recharts 图表展示四大项估算 1RM、训练量、周分布与身体围度趋势，并按用户对数据完整性给出记录频率警告",
+    "技术栈为 Next.js App Router + Server Actions、Drizzle ORM + Postgres（Supabase 托管与 Google OAuth）、Tailwind v4 与 shadcn/ui，含 8 套主题"
+   ],
+   "use_cases": [
+    "健身者按计划逐日记录训练组数并追踪个人纪录（PR）与 1RM 变化",
+    "需要版本化管理训练计划模板、按周几锚定排课并调整动作顺序的用户",
+    "追踪体重、体脂与围度等身体指标并设定四大项或体重目标的长期进度监控"
+   ]
+  },
+  "sha": "c08c6e78f7d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "386b682782a4": {
+  "identity": {
+   "one_liner": "基于 FastAPI 与 PostgreSQL 16 的项目脚手架，内置 Docker Compose 与分层架构。",
+   "review": "FPBP 是一个 FastAPI + PostgreSQL 项目模板，供开发者作为 Web 应用基础结构使用。技术栈为 Python 3.12、SQLAlchemy、Poetry、Pytest 与 Ruff，包含 JWT 认证、Controller-Service-Repository-Model 分层架构、依赖注入及 Swagger/Redoc 文档。通过 Docker Compose 启动，需用 Alembic 执行迁移；测试要求独立的专用 PostgreSQL 实例，生产环境须提供至少 32 字节的 SECRET_KEY。MIT 许可证发布。",
+   "highlights": [
+    "提供 JWT 认证、分层架构（Controller/Service/Repository/Model）与依赖注入",
+    "通过 docker compose 启动应用与 PostgreSQL 16.15，并用 Alembic 管理数据库迁移",
+    "使用 Pytest 运行测试（每个用例间重置测试数据），使用 Ruff 进行代码检查与格式化"
+   ],
+   "use_cases": [
+    "作为使用 FastAPI 与 PostgreSQL 构建 API 应用的项目起点",
+    "需要容器化本地开发环境（Docker Compose）的团队",
+    "需要认证、Schema 校验与 API 文档（Swagger/Redoc）的 Web 应用开发"
+   ]
+  },
+  "sha": "386b682782a4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff2af3deccc9": {
+  "identity": {
+   "one_liner": "基于SQLite事件溯源的船舶人员占用与工业传感器数据校验Python工具集",
+   "review": "该工具从移动事件建模船舶在船人员，提交前检查人员角色权限与区域容量，并将接受的移动写入仅追加的SQLite日志，重启后可从日志重建占用状态。SensorService负责原始读数转换为工程单位并校验质量、时效与序列顺序。事件输入通过JSONL处理，支持单条提交或最多1000条的原子批次提交。适用于需要处理重复、乱序与迟到事件的船舶或工业场景。",
+   "highlights": [
+    "DurableTwin 在每个事务内从仅追加的 SQLite 日志刷新占用状态，进程重启后可重建占用",
+    "submit_many 单批次接受 1–1000 个事件并整体提交，等价事件 ID 重放返回重复结果，识别序列号缺失",
+    "SensorService 校验标定范围、质量、新鲜度、每传感器递增序列号与时间戳，diagnostics() 返回最新序列与缺失计数"
+   ],
+   "use_cases": [
+    "需要按角色权限与区域容量控制船员进入受限区域的船舶人员跟踪",
+    "徽章事件可能重试、进程可能重启的场景下恢复占用快照",
+    "传感器数据可能迟到、乱序或重复的工业遥测数据校验流程"
+   ]
+  },
+  "sha": "ff2af3deccc9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0f25cbed1d06": {
+  "identity": {
+   "one_liner": "基于本地 Markdown 笔记 [[wikilinks]] 图的 MCP 记忆服务器，数据存单个 SQLite 文件",
+   "review": "sqlite-graph-memory 读取已有的 Markdown 笔记文件夹（兼容 Obsidian vault），用其中的 [[wikilinks]] 构建图索引，索引保存在本地 SQLite 文件。通过 MCP 协议接入 Claude Code、Cursor、Codex 等客户端，也提供 sgm-ask 命令行。不需要 LLM API key，只读取不改写笔记；首次运行需下载约 1.6 GB 模型，要求 Python 3.12（onnxruntime 轮子限制）。",
+   "highlights": [
+    "以用户已写的 [[wikilinks]] 作为图边，向量搜索定位入口后沿链接跳转召回笔记",
+    "支持 --ab 参数并排对比直接搜索与链接跟随结果，可加 --rerank 二次排序",
+    "[lite] 安装基于 ONNX Runtime（约 155 MB），无 PyTorch，无需 API key，索引仅存本地"
+   ],
+   "use_cases": [
+    "让编码代理在新会话中检索自己此前写下的笔记与决策记录",
+    "已有 Obsidian vault 或 Markdown 笔记库的本地语义检索",
+    "用 --ab 对比评估链接跟随对召回的增益"
+   ]
+  },
+  "sha": "0f25cbed1d06",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6274a91b95cf": {
+  "identity": {
+   "one_liner": "基于 Angular 与 Kotlin/Go 后端、以 Terraform 部署到 AWS 的地点与菜谱管理应用",
+   "review": "Angkor 是一个以学习为目的的单体仓库应用，用于管理想去访问的地点和菜谱。前端为 Angular 17 单页应用并集成 Mapbox GL 地图，后端为 Kotlin 编写的 Spring Boot 服务，使用 PostgreSQL 和 S3 做持久化，AWS Cognito 提供 OAuth2 认证，另含 Go 编写的辅助服务，基础设施通过 Terraform 配置并部署到 AWS。构建、测试与部署通过 GNU Make 统一管理，文档由 Antora 生成。",
+   "highlights": [
+    "Monorepo 包含 Angular 前端、Kotlin/Spring Boot 后端、Go 辅助服务与 Terraform 基础设施代码",
+    "使用 Mapbox GL 展示地点地图，OAuth2 认证由 AWS Cognito 提供，数据持久化采用 PostgreSQL 与 S3",
+    "通过 GNU Make 提供 api-build、ui-test、tf-apply、docs-deploy 等统一任务入口，文档站点由 Antora/AsciiDoc 生成并可推送到 S3"
+   ],
+   "use_cases": [
+    "学习多语言多模块全栈项目（Angular + Kotlin + Go + Terraform）的组织与构建方式",
+    "管理个人想去的旅行地点并在世界地图上查看",
+    "记录与检索菜谱"
+   ]
+  },
+  "sha": "6274a91b95cf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7bb25f4aea70": {
+  "identity": {
+   "one_liner": "Zig 编写的 Linux 入侵防护守护进程，解析日志并通过 nftables 等封禁 IP",
+   "review": "fail2zig 是用 Zig 编写的 Linux 入侵防护守护进程，监控文件与 journal 日志，检测滥用行为后通过 nftables、ipset 或 iptables 封禁 IP。单个静态二进制内嵌 SQLite 持久化检测状态，运行时无需 Python 或共享库。内置 SSH、nginx、Apache 等过滤器，含 fail2ban 迁移工具；不支持任意运行时正则与 shell 脚本封禁动作。仅支持 Linux，以专用服务账户运行。",
+   "highlights": [
+    "单个静态二进制内嵌 SQLite，持久化源进度、检测状态与防火墙归属，重启后与内核状态对账",
+    "支持 nftables（直接 netlink）、ipset、iptables 后端，后端不可用时默认失败关闭，可选 log-only",
+    "内置 SSH、nginx、Apache、邮件、DNS、FTP、MySQL、PortSentry 过滤器；支持 fail2ban 配置导入与验证"
+   ],
+   "use_cases": [
+    "Linux 服务器上监控 SSH、nginx 等日志并对暴力破解等滥用来源 IP 自动封禁",
+    "从 fail2ban 迁移：导入配置生成兼容性报告，经规划验证后切换",
+    "加载外部地址/网段列表作为永久封禁清单，配合手动 ban/release 管理"
+   ]
+  },
+  "sha": "7bb25f4aea70",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e69391f3f457": {
+  "identity": {
+   "one_liner": "本地运行的 PostgreSQL 邮件列表补丁审查工具，支持行评论与 Docker 沙箱",
+   "review": "pgthreads 是一个本地 Web 工具，用于阅读 pgsql-hackers 和 pgsql-bugs 邮件列表线程并审查补丁：提供行级评论、每个补丁集一个隔离 Docker 沙箱（应用补丁、构建并运行服务器）、以及按列表风格生成回复草稿。它自身不发送任何邮件，评论存在本地 SQLite 式数据库文件中，由用户用自己的邮件客户端发送。依赖 Python 3.8+，无第三方包；沙箱功能需 Docker。数据来自 pg.ddx.io 公共归档。",
+   "highlights": [
+    "一键为补丁集创建 Docker 沙箱：补丁应用到 PostgreSQL master、带断言构建并运行服务器，提供 docker exec psql 命令；沙箱无网络、无主机目录挂载、非 root 运行并限制内存/CPU/进程",
+    "支持行级和文件级评论、评论回复与解决、补丁两个版本间的文本对比，以及查看函数定义、调用者与被调用者等代码上下文",
+    "提供 MCP 接口（HTTP 与 stdio），供 AI 代理读取线程、提交评论和操作沙箱；代理生成的评论标注其名称与模型，且默认不被勾选进邮件草稿"
+   ],
+   "use_cases": [
+    "在本地机器上审查 pgsql-hackers 邮件列表中的 PostgreSQL 补丁，在隔离容器中测试补丁后撰写回复",
+    "希望评论保持私密、由自己控制何时以何内容发信的补丁审阅者",
+    "通过 MCP 让 AI 代理参与补丁审查流程，同时保留人工把关对外发送的环节"
+   ]
+  },
+  "sha": "e69391f3f457",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

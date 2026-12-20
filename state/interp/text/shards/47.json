@@ -3830,5 +3830,290 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "04ae4e6bf0e3": {
+  "identity": {
+   "one_liner": "PHP 的 PDO 简化封装库，基于预处理语句提供常用数据库操作方法。",
+   "review": "EasyDB 是 Paragon Initiative Enterprises 开发的 PHP 库，对 PDO 进行封装，通过 Factory 创建连接，提供 insert/update/delete/row/cell 等方法及事务与动态条件构建，默认使用预处理语句。通过 Composer 安装，支持 MySQL、PostgreSQL、SQLite 等 PDO 驱动，也可包装现有 PDO 实例，并保留 getPdo() 访问原始对象。",
+   "highlights": [
+    "提供 insert、update、delete、row、cell、safeQuery 等方法，默认使用预处理语句分离数据与指令",
+    "支持 EasyStatement 动态构建查询条件（含分组与可变数量 IN 参数）和 EasyPlaceholder 自定义占位符",
+    "提供 tryFlatTransaction 自动开启/提交/回滚事务，并兼容 Psalm 污点分析"
+   ],
+   "use_cases": [
+    "PHP 项目中需要以较短代码执行参数化 SQL 查询的场景",
+    "需要用现有 PDO 实例包装出简化 API 的项目",
+    "配合 Psalm 污点分析排查代码中 SQL 注入风险的场景"
+   ]
+  },
+  "sha": "04ae4e6bf0e3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd8aaa74e9a6": {
+  "identity": {
+   "one_liner": "面向 AI 代理的多模型数据库引擎，支持图、向量、时序等八类引擎与 CRDT 边云同步。",
+   "review": "NodeDB 是一个面向 AI 代理内存与存储场景的数据库引擎，将向量、图、文档、列式、时序、空间、键值、全文八类引擎放在同一存储核心和查询规划器中，通过 PostgreSQL wire 协议兼容 psql 等客户端。部署形态包括 Origin 服务器（单机或 Multi-Raft 分布式）与嵌入式 NodeDB-Lite（支持移动端、浏览器 WASM），两者通过 CRDT 同步。当前处于公开 beta（v0.7.0），次版本间磁盘格式与同步协议仍可能变更，升级时需 Lite/客户端与服务端同版本。",
+   "highlights": [
+    "在同一进程内提供向量（HNSW、SQ8/PQ 量化）、图（CSR 邻接、Cypher 子集）、文档、列式、时序、空间、键值、全文检索八类引擎，共享一个身份空间与查询规划器",
+    "支持 PostgreSQL wire 协议、HTTP/REST、WebSocket、RESP、ILP 与原生 MessagePack 六种接入协议；提供 RBAC、行级安全、哈希链审计日志与多租户加密",
+    "提供 NodeDB-Lite 嵌入式库（Linux/macOS/Windows/Android/iOS/WASM），本地写入离线可用，通过 CRDT 与 Origin 合并同步，Lite 与 Origin 共用同一 NodeDb trait API"
+   ],
+   "use_cases": [
+    "为 AI 代理构建本地优先的内存层：设备内嵌运行、离线读写，联网后 CRDT 同步至服务端",
+    "以单进程替代向量库+图库+文档库的组合部署，用 SQL 及扩展语法完成语义检索、图遍历与全文过滤的融合查询",
+    "需多设备数据收敛的嵌入式应用，或从单机平滑扩展到 Multi-Raft 分布式集群的场景"
+   ]
+  },
+  "sha": "bd8aaa74e9a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "259c70fd3df9": {
+  "identity": {
+   "one_liner": "Quest Toad for Oracle 17 的 Windows 快速入门参考页",
+   "review": "该仓库是一个面向 Windows 10/11 的 Quest Toad for Oracle 17 快速入门参考页，供 Oracle 数据库开发者和管理员使用。内容包含连接配置（TNS 别名）、Schema Browser、SQL 编辑器快捷键、PL/SQL 调试器与 Session Browser 的操作说明，以及 Oracle Client/Instant Client 位数匹配等注意事项。页面本身为独立参考，与 Quest 或 Oracle 无隶属关系。",
+   "highlights": [
+    "提供连接 Oracle 的操作流程（用户、密码、TNS 别名配置）及 Oracle Client 位数匹配说明",
+    "列出 SQL 编辑器快捷键表（执行语句、格式化 SQL、描述对象、打开 Schema Browser 等）",
+    "说明 PL/SQL 断点调试、Session Browser 查看活动会话与阻塞锁、SQL Recall 与代码片段库等功能入口"
+   ],
+   "use_cases": [
+    "Oracle 开发者查询 Schema、编写运行 SQL 与调试 PL/SQL",
+    "DBA 通过 Session Browser 监控活动会话和阻塞锁",
+    "需要多版本 Toad 共存并保留各自连接历史的 Windows 环境"
+   ]
+  },
+  "sha": "259c70fd3df9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85b02ef78395": {
+  "identity": {
+   "one_liner": "面向分布式事务处理的开源中间件平台，基于内核内存队列实现 XATMI 服务通信",
+   "review": "Enduro/X 是 Mavimax 开发的分布式事务处理中间件，为 C/C++ 应用提供 X/Open XATMI 与 XA 接口，并以微服务方式组织多进程程序。本地进程间通信使用内核内存 POSIX 队列，支持两阶段提交全局事务、点对点集群及 Oracle Tuxedo FML/FML32 的 UBF 模拟。提供 Golang、Java、Python、PHP、Perl 语言绑定。采用 AGPLv3 与商业双许可，非 Linux 版本仅提供商业授权。",
+   "highlights": [
+    "提供 XATMI/XA 标准 API、两阶段提交全局事务与 PostgreSQL XA 驱动",
+    "UBF 类型化缓冲支持多种数据类型，含 JSON 与 UBF 自动互转及 VIEW 缓冲",
+    "支持进程监控与自愈（ping/重启）、tpforward() 调用转发、LMDB 服务缓存及不停机热补丁"
+   ],
+   "use_cases": [
+    "需要分布式事务（XA/两阶段提交）的 C/C++ 后端系统",
+    "基于 XATMI 标准构建的多进程/多机微服务应用集群",
+    "从 Oracle Tuxedo 迁移的应用（附配置迁移工具）"
+   ]
+  },
+  "sha": "85b02ef78395",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a85a4ebe7de7": {
+  "identity": {
+   "one_liner": "通过 EFCore model builder 用 C# 编写数据库触发器并自动生成 SQL 迁移的库",
+   "review": "该库让开发者在 EFCore 的 model builder 中以 C# 表达式定义触发器（Before/After/Instead Of Insert、Update、Delete 等），自动翻译为 SQL 并写入迁移。按数据库安装对应包（PostgreSql、MySql、SqlServer、SqlLite、Oracle），包主版本号与 EFCore 主版本一致。内置条件分支、Abort 数据校验、SetNew 修改新行等动作；部分能力受数据库限制，如 SetNew 不支持 SQL Server 与 SQLite。",
+   "highlights": [
+    "触发器在 C# 中定义，自动翻译为 SQL 并加入 EFCore 迁移",
+    "支持 Insert、InsertIfNotExists、Update、Upsert、Delete、ExecuteRawSql、Abort、SetNew 等动作",
+    "提供 PostgreSql、MySql、SqlServer、SQLite、Oracle 五种数据库包，支持自定义函数转换器和触发器命名策略"
+   ],
+   "use_cases": [
+    "在 EFCore 项目中以 C# 代码方式维护触发器并纳入迁移管理",
+    "用触发器实现跨表数据联动（如变更 Transaction 后更新 UserBalance）",
+    "通过 Condition + Abort 在数据库层校验数据（如防止版本号减小）"
+   ]
+  },
+  "sha": "a85a4ebe7de7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "266e6615a7f5": {
+  "identity": {
+   "one_liner": "WordPress 数据库字符串搜索替换插件，含备份与序列化数据处理",
+   "review": "这是一款 WordPress 插件，用于在数据库中搜索并替换字符串，面向开发者和普通用户。它支持域名/URL 批量替换、序列化数据处理、试运行预览、SQL 文件导出与导入、表前缀修改以及数据库备份恢复，并兼容多站点。要求 PHP 7.4 及以上；README 多次强调操作前须备份数据库。",
+   "highlights": [
+    "提供搜索替换、域名/URL 替换、备份、导入 SQL 等多个功能页签",
+    "支持序列化数据处理与多站点（Multisite）环境",
+    "默认启用 dry run 模式，可在写入前预览变更，也可下载 SQL 文件"
+   ],
+   "use_cases": [
+    "将 WordPress 站点迁移到新域名时批量替换 URL",
+    "在数据库中查找并替换指定字符串内容",
+    "操作前备份数据库或在导入 SQL 文件时使用"
+   ]
+  },
+  "sha": "266e6615a7f5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a66693a422c": {
+  "identity": {
+   "one_liner": "Rust 编写的跨平台下载管理器，支持 87+ 文件主机与 yt-dlp/gallery-dl 站点",
+   "review": "MossDL（又称 MossDownloader）是基于 Rust 与 Tauri 的桌面下载管理器，运行于 Windows、macOS 与 Linux。它内置 yt-dlp 与 gallery-dl 用于视频、音频与图库下载，包含 87 个文件主机插件，提供断点续传、SHA-256 校验、自动解压、WireGuard 隧道与验证码处理机制。安装包尚未代码签名，首次运行需通过 SHA256SUMS.txt 校验安装文件。",
+   "highlights": [
+    "内置 yt-dlp 与 gallery-dl，覆盖 3,194+ 个视频、音频与图库站点，含 87 个文件主机/网盘插件",
+    "支持检查点式暂停续传、多连接并发下载、SHA-256/MD5/SHA-1 完整性校验",
+    "应用内运行 WireGuard 隧道与 HTTP/SOCKS5 代理，可按下载切换连接并自动轮换配额受限的连接"
+   ],
+   "use_cases": [
+    "从文件主机、网盘、RSS 订阅、S3 开放目录与未加密 HLS/DASH 流批量下载文件",
+    "抓取 YouTube、Pinterest 等 3,000+ 站点的公开视频、音频与图片集",
+    "通过浏览器扩展将页面链接、选中文本或页面媒体发送到桌面端下载，并配合 Click'N'Load 容器链接使用"
+   ]
+  },
+  "sha": "5a66693a422c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c858aeb5e1e": {
+  "identity": {
+   "one_liner": "本地优先的编码代理记忆工具，经 hooks/MCP/CLI 捕获与注入会话记忆",
+   "review": "remem 是一个 Rust 编写的本地优先记忆工具，用于在 Claude Code 和 Codex CLI 会话间捕获、蒸馏、检索并注入工程记忆。面向长期编码场景的开发者，提供决策、修复原因、项目偏好的可检索存储；数据存于 SQLCipher 加密的 SQLite，附带来源标注、审计与审查队列。通过 hooks 自动捕获为主，手动保存为辅；安装支持 Homebrew、npm、Cargo 及独立脚本。",
+   "highlights": [
+    "通过 hooks 自动捕获会话内容并由后台 LLM 蒸馏，支持 SessionStart 注入与 MCP/CLI/本地 REST 访问",
+    "默认使用 SQLCipher 加密的 SQLite 存储，提供来源标注、时效标签、抑制与注入审计",
+    "提供 remem doctor 诊断与只读记忆追溯报告，覆盖捕获、提取、审查到注入链路"
+   ],
+   "use_cases": [
+    "长期编码项目中让新会话恢复此前的决策、bug 修复原因与未完成 TODO",
+    "需要可审计、可治理的跨会话工程记忆检索与注入",
+    "在 Claude Code 与 Codex CLI 间共享同一本地记忆存储的团队工作流"
+   ]
+  },
+  "sha": "6c858aeb5e1e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "285f4ed4b1d5": {
+  "identity": {
+   "one_liner": "pg_expecto：面向 PostgreSQL 的统计性能分析与负载测试工具集",
+   "review": "pg_expecto 是一个用于 PostgreSQL 性能统计分析和压力测试的工具集，面向数据库管理员和开发人员。它收集数据库等待事件与 vmstat/iostat 系统指标进行相关性分析，内置负载测试和 Excel 报告导出，第 10 版起实现了马尔可夫链用于性能事件预测。依赖 pg_stat_statements 与 pg_wait_sampling 扩展（加载顺序有要求），需按 README 配置日志参数；提供 shell 安装脚本和 Ansible 角色两种安装方式，当前版本 12.4，自 8.0 起采用 Apache 2.0 许可证。",
+   "highlights": [
+    "基于 pg_stat_statements 与 pg_wait_sampling 采集等待事件，并与 vmstat/iostat 系统指标关联分析",
+    "内置负载测试功能，可导出兼容 Microsoft Excel 格式的分析报告",
+    "第 10 版实现马尔可夫链用于预测 PostgreSQL 性能事件，并提供 Ansible 角色自动化安装"
+   ],
+   "use_cases": [
+    "定位 PostgreSQL 查询与系统层面的性能瓶颈",
+    "对数据库执行负载测试以观测其在压力下的行为指标",
+    "为性能事件生成标准化指标文件与响应流程，用于监控与故障分析"
+   ]
+  },
+  "sha": "285f4ed4b1d5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24325db9826e": {
+  "identity": {
+   "one_liner": "基于 Django 与 React 的实验室生物样本冷冻存储与追踪管理系统",
+   "review": "FreezeMan 是一个冷冻冰箱管理系统，用于管理实验室环境中生物样本的存储与追踪。技术栈包含 Python/Django 后端、React/TypeScript 前端与 PostgreSQL 数据库。安装需克隆仓库并初始化子模块，注意其 .gitmodules 使用 git:// 协议，需用 -c 参数改写为 HTTPS，随后按 /backend/ 与 /frontend/ 目录说明完成部署。",
+   "highlights": [
+    "提供实验室生物样本的存储位置管理与追踪功能",
+    "采用 Django 后端与 React/TypeScript 前端架构，使用 PostgreSQL 数据库",
+    "代码遵循 GNU LGPL v3 许可证，项目包含测试覆盖率检测"
+   ],
+   "use_cases": [
+    "实验室需要记录生物样本所在冷冻设备位置的场景",
+    "需要追踪样本存取流转的样本库管理场景"
+   ]
+  },
+  "sha": "24325db9826e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f29bd7f980b8": {
+  "identity": {
+   "one_liner": "基于 Rails 8.1 的电竞战队管理平台后端 API，采用模块化单体架构",
+   "review": "这是 ProStaff.gg 电竞战队管理平台的后端，以 Rails API-only 模式实现，划分为 authentication、analytics、scouting、scrims、strategy 等 14 个模块，提供 200+ 个文档化端点。面向电竞战队运营与数据分析场景，依赖 PostgreSQL、Redis、Sidekiq，并通过 riot_integration、competitive 模块接入 Riot Games 与 PandaScore 数据。需配置 JWT 密钥、Riot API key 等环境变量。",
+   "highlights": [
+    "采用模块化单体架构，包含 14 个自包含模块（各模块独立拥有 controllers、models、services）",
+    "提供 JWT 认证（含 refresh token 与 token 黑名单）及 Argon2id 密码哈希，并通过 Pundit 做授权",
+    "集成 Riot Games API 与 PandaScore，支持选手/比赛数据导入与竞技分析端点（draft-performance、tournament-stats 等）"
+   ],
+   "use_cases": [
+    "为电竞战队管理前端（如 prostaff.gg、scrims.lol）提供选手、比赛、赛程、战术板等数据接口",
+    "搭建本地开发环境后，通过 Swagger UI（/api-docs）浏览并调试全部 API 端点",
+    "从 Riot API 导入选手与比赛数据，结合 analytics 模块生成 KDA 趋势、分线表现等分析数据"
+   ]
+  },
+  "sha": "f29bd7f980b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0314b8c34080": {
+  "identity": {
+   "one_liner": "Go+SQLite 实现的加权艾森豪威尔矩阵与任务执行系统，内嵌单页 UI 与 AI 代理。",
+   "review": "FocusMatrix 是一个自托管的加权艾森豪威尔矩阵应用，用 Go 编写并以单个二进制发布，数据存储在 SQLite 中。任务按影响/紧急度打分自动归入四象限，并附带 XP、等级、连续天数等游戏化机制；内置 OpenAI 兼容的 /api/ai/proxy 转发聊天请求。面向希望本地部署的个人任务管理场景，部署可用 go run 或 Docker Compose。README 明确说明 API 未实现用户认证，仅适用于本机或可信私有网络环境。",
+   "highlights": [
+    "基于 Impact/Urgency/Effort 公式计算优先级分值与 XP，按阈值自动划分 q1–q4 四象限",
+    "使用 modernc.org/sqlite（无 CGO），配置 WAL 模式并包含幂等迁移与事务化状态更新",
+    "静态资源经 go:embed 打包进单个二进制，前端支持 localStorage 离线回退"
+   ],
+   "use_cases": [
+    "个人自托管任务与优先级管理",
+    "面向 ADHD 用户的任务执行与每日焦点记录",
+    "接入 DeepSeek/OpenAI/Ollama 等端点的 AI 辅助任务处理"
+   ]
+  },
+  "sha": "0314b8c34080",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8aeab8ff0d6": {
+  "identity": {
+   "one_liner": "openGauss 的托管 .NET 数据提供程序，实现 ADO.NET 提供程序模型",
+   "review": "OpenGaussConnector 是面向 openGauss 数据库的托管 .NET 数据提供程序，基于上游驱动快照 ba5e8ba 移植，保留全部公共 ADO.NET 类型名。提供核心包及 DI、GeoJSON、Json.NET、NetTopologySuite、NodaTime、OpenTelemetry 五个扩展包，面向 netstandard2.0 至 net10.0。当前为 0.1.0 预发布，尚未发布到 NuGet，已对 openGauss 7.0.0 LTS PG 模式做实机验证，6.0.6 LTS 矩阵和 PostGIS 相关用例尚未验证。",
+   "highlights": [
+    "实现 ADO.NET 提供程序模型：连接、命令、读取器、事务、批处理、数据源与连接字符串构建器",
+    "提供依赖注入集成（AddOpenGaussConnection/AddOpenGaussDataSource）及五个扩展包，覆盖 GeoJSON、NetTopologySuite、NodaTime、Json.NET 序列化与 OpenTelemetry 命令追踪",
+    "支持 netstandard2.0/2.1 与 net8.0/net9.0/net10.0，.NET 8+ 可用 OpenGaussDataSource 独立连接池"
+   ],
+   "use_cases": [
+    ".NET 应用通过 ADO.NET 接口连接和操作 openGauss 数据库",
+    "使用 IServiceCollection 的 ASP.NET Core/通用主机项目集成 openGauss 数据源",
+    "需要 PostGIS 空间类型、NodaTime 时间类型或 OpenTelemetry 链路追踪的数据访问场景"
+   ]
+  },
+  "sha": "b8aeab8ff0d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

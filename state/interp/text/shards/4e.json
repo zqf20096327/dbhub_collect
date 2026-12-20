@@ -3936,5 +3936,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b7b29f2872c3": {
+  "identity": {
+   "one_liner": "Apache Jackrabbit 项目下的分层内容仓库，基于 JCR API 实现",
+   "review": "Jackrabbit Oak 是 Apache Jackrabbit 项目中的分层内容仓库，用 Java 编写，面向网站及其他内容型应用的后端存储需求。仓库实现包含 oak-core 与 oak-jcr（JCR 绑定）、oak-lucene 查询索引、oak-segment-tar（TarMK）等组件，支持 MongoDB 存储集成，并提供 oak-upgrade 工具用于在仓库间复制内容。构建需 Maven 3 与 Java 17 及以上版本，完整集成测试（含 JCR TCK）需通过 -PintegrationTesting 启用，MongoDB 相关测试在无本地实例时自动跳过，且测试会删除配置的数据库。",
+   "highlights": [
+    "提供 JCR 绑定（oak-jcr）与仓库 API 及实现（oak-core）",
+    "包含 Lucene 查询索引（oak-lucene）、TarMK 实现（oak-segment-tar）及 MongoDB 集成",
+    "提供 oak-upgrade 工具用于在 Oak 仓库之间复制内容"
+   ],
+   "use_cases": [
+    "作为网站及内容型应用的分层内容存储后端",
+    "需要 JCR 标准接口或 Lucene 查询索引的内容管理场景",
+    "与 Apache Sling 或通过 HTTP 绑定集成使用"
+   ]
+  },
+  "sha": "b7b29f2872c3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6a77d01701bd": {
+  "identity": {
+   "one_liner": "Go 单体自托管短链与活码平台，含审核、统计与品牌二维码",
+   "review": "AI Shortlink 是一个用 Go 编写的自托管短链与活码平台，提供短码跳转、多二维码池轮换、品牌二维码生成、两级内容审核、访问统计及套餐支付（Stripe、微信支付）等功能。部署支持 Docker 加 SQLite 或 MySQL/MariaDB，本地编译需 Go 1.24+ 与 SQLite3 开发库。当前版本默认不调用大模型 API，AI 相关能力处于规划阶段。采用 AGPL-3.0-only 许可。",
+   "highlights": [
+    "支持自定义短码、301/302/307/308 跳转、启停、有效期、访问上限与备用链接",
+    "活码提供固定入口与多二维码池，支持轮询/随机/最少展示策略及事务化保存",
+    "支持 Docker、Linux amd64 二进制与 Render 部署，可选 SQLite 或 MySQL/MariaDB"
+   ],
+   "use_cases": [
+    "需要自行托管短链与活码并对入口进行审核管理的团队",
+    "需要品牌二维码样式（SVG/PNG/WEBP）下载与二维码池分发的运营场景",
+    "需要统计访问趋势、独立 IP、设备与浏览器分布的链接运营"
+   ]
+  },
+  "sha": "6a77d01701bd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e70810cfc3c": {
+  "identity": {
+   "one_liner": "AI 原生 PostgreSQL 工程平台，含 agent skills、遥测与 MCP",
+   "review": "PostgresAI 提供 PostgreSQL 17-19 免费编码代理技能（迁移、查询调优、schema 设计、运维等 6 项）、开源 Rust 遥测组件 pgai-mon（指标写入 Parquet 并经内嵌 DuckDB 用 SQL 查询）、19 工具 stdio MCP 服务器及 DBLab/Joe 写时复制克隆实验能力，面向使用 Claude Code、Codex、Cursor 等代理及管理 Supabase、RDS/Aurora、自托管 PostgreSQL 14-19 的开发者。技能安装需 Node.js 18+。",
+   "highlights": [
+    "提供 6 个 Apache 2.0 模块化 PostgreSQL 17-19 agent skills，可用 npx pgai skills 安装，无需账号或额外监控栈",
+    "pgai-mon 为单个 Rust 二进制，将指标采集为 Parquet 文件（本地或 S3），并支持内嵌 DuckDB SQL 查询",
+    "提供 19 工具 stdio MCP 服务器，支持 Claude Code、Codex、Cursor、OpenCode、Antigravity 等客户端一键安装"
+   ],
+   "use_cases": [
+    "编码代理执行线上 DDL 迁移、查询调优、schema 设计与生产运维任务时加载版本化参考守则",
+    "对 PostgreSQL 14+ 实例做健康检查、Active Session History 诊断与指标 SQL 分析",
+    "通过 DBLab/Joe 写时复制克隆在生产规模数据上测试迁移、索引与查询计划"
+   ]
+  },
+  "sha": "4e70810cfc3c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d827739e1a81": {
+  "identity": {
+   "one_liner": "用于在 Codespaces 或本地运行 Rails + PostgreSQL + Valkey 的 devcontainer 配置模板",
+   "review": "该仓库提供一套 .devcontainer 配置文件，将 Ruby、PostgreSQL、Valkey（Redis 兼容）、Node 打包为容器环境，可通过 GitHub Codespaces 或 devcontainer CLI 运行。使用者复制配置文件夹到自己的 Rails 项目并按需修改环境变量即可。版本通过 Mise 管理，容器以非 root 用户运行。",
+   "highlights": [
+    "内置 Ruby、PostgreSQL（本地端口 5433）、Valkey（端口 6379）、Node LTS、ZSH 与 Mise 版本管理器",
+    "数据库与 Valkey 密码通过环境变量配置，容器以非 root 用户运行",
+    "服务启动前包含健康检查，并为 PostgreSQL 与 Valkey 设置内存上限"
+   ],
+   "use_cases": [
+    "在 GitHub Codespaces 中开发 Ruby on Rails 项目",
+    "本地通过 devcontainer CLI 或 VS Code Devcontainer 扩展运行开发容器",
+    "配置 Rails 缓存或 Sidekiq 连接 Valkey/Redis 服务"
+   ]
+  },
+  "sha": "d827739e1a81",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "25236a663367": {
+  "identity": {
+   "one_liner": "基于 migrant_lib 的 PostgreSQL/SQLite/MySQL 迁移管理 CLI 工具",
+   "review": "migrant 是一个 Rust 编写的数据库迁移管理命令行工具，支持 PostgreSQL、SQLite 和 MySQL，也可通过 migrant_lib 作为库嵌入项目。迁移文件存放在项目 migrations/ 目录下，配置由 Migrant.toml 提供，已应用的迁移记录在 __migrant_migrations 表中。默认每个迁移在单个事务中执行，不支持事务的 DDL 可用 no-transaction 注释豁免。构建时需至少启用一个数据库 feature。",
+   "highlights": [
+    "支持 PostgreSQL、SQLite、MySQL 三种数据库，postgres 和 mysql 可通过 rustls 或 vendored-openssl 启用 TLS",
+    "提供 init/new/apply/redo/status/check/repair/tui 等子命令，迁移与记账行默认在单事务中应用",
+    "配置值支持 env: 前缀从环境变量读取，并自动加载 .env 文件；可作为 migrant_lib 库嵌入使用"
+   ],
+   "use_cases": [
+    "为 Rust 或非 Rust 项目管理 PostgreSQL/SQLite/MySQL 的数据库 schema 迁移",
+    "在 CI 或 Docker 环境中通过 check 命令校验迁移文件、通过容器运行迁移状态查询",
+    "将迁移管理逻辑嵌入 Rust 应用程序，通过 migrant_lib 以库方式调用"
+   ]
+  },
+  "sha": "25236a663367",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7c34b094e11e": {
+  "identity": {
+   "one_liner": "基于加密 SQLite 的 AI 项目记忆 MCP 服务器，支持多客户端与自动会话简报。",
+   "review": "这是一个实现 Model Context Protocol 的记忆服务器，将项目日志、决策与知识图谱存入本地加密 SQLite 数据库，供 Claude、Cursor、Copilot 等 MCP 客户端跨工具复用。它支持 npm、Docker、npx 部署及 HTTP/SSE 远程传输；会话简报资源在每次启动时动态组装，可集成 GitHub、Git 历史与团队协作数据；HTTP 模式强制要求文件系统边界声明与认证等启动校验。",
+   "highlights": [
+    "提供动态组装的 memory://briefing 会话简报资源，整合 Git 分支/CI 状态、Issues/PR、日志条目与知识图谱，各模块可按配置关闭以跳过对应 API 或查询",
+    "支持 stdio 与 HTTP/SSE 两种传输，HTTP 模式内置三项 fail-closed 启动守卫（文件边界、认证、OAuth origin 校验），并提供 /health 与 Prometheus /metrics 端点",
+    "支持多项目路由、团队协作数据库、工具暴露过滤（full/starter/essential/readonly/codemode），配置按 CLI > 环境变量 > 文件 > 默认值优先级解析"
+   ],
+   "use_cases": [
+    "在多个 MCP 兼容 AI 客户端间共享同一份加密项目记忆，避免跨工具重建历史",
+    "会话启动时为智能体加载包含仓库状态、决策记录与开放风险的自动简报",
+    "团队协作场景下结合 GitHub 集成、Git 挖掘与共享日志进行项目上下文管理"
+   ]
+  },
+  "sha": "7c34b094e11e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4b3bf5b94e6": {
+  "identity": {
+   "one_liner": "终端优先的 Linux 桌面工作台，用于监督多个 AI 编码代理",
+   "review": "LiteEditorAI 是一个基于 Electron 的终端优先桌面工作台，面向以阅读、审查和引导 AI 编码代理（Claude Code、Codex、Gemini CLI、agy 等）为主要工作的开发者。它提供多项目实时代理状态指示、内置 IDE 查看器与 Git 分支图、按标签页注入令牌的 MCP 工具审批机制，以及 Quorum v3 研究实验模块。项目状态为 alpha，采用 Apache 2.0 许可证，界面支持英文、俄文和简体中文。",
+   "highlights": [
+    "提供每个终端标签页的代理状态指示灯（运行中、等待输入、已完成），对 Claude Code 读取本地会话状态文件、对 agy 使用 OSC 7501 协议获取状态",
+    "内置轻量 IDE 编辑器与 Git 图形面板：支持 35+ 语言语法高亮、side-by-side diff、逐 hunk 回退、blame 注释以及提交前本地文件历史回滚",
+    "包含零信任 MCP Hub：通过本地 Unix socket 与每标签页令牌注入，提供覆盖数据库、SSH、容器、消息队列等 10 个只读工具包及人工审批卡片"
+   ],
+   "use_cases": [
+    "同时运行多个 AI 编码代理并需要跟踪哪个代理在等待审批或已完成的开发者",
+    "希望在终端旁直接查看、diff 和回滚代理修改的文件与 Git 提交",
+    "需要以审批方式向终端代理暴露数据库、服务器或容器等资源，并限制敏感数据外发"
+   ]
+  },
+  "sha": "e4b3bf5b94e6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "783fa8e4c8ab": {
+  "identity": {
+   "one_liner": "将 llama.cpp、whisper.cpp、stable-diffusion.cpp 静态链接为单一二进制/库的 C++ 推理多工具",
+   "review": "chimera 是一个本地 ggml 模型推理工具，把 llama.cpp、whisper.cpp、stable-diffusion.cpp、SQLite 与 sqlite-vec 打包进一个原生二进制，同一进程提供文本生成、聊天、语音转文字、文生图、嵌入、RAG 向量索引及 OpenAI 兼容 HTTP 服务。构建产物还包括 libchimera.a 供 C++ 程序嵌入。适合在单一二进制内使用多种模态的 CLI 用户；无 GUI，serve 仅支持 HTTP，需反向代理实现 HTTPS。",
+   "highlights": [
+    "单一静态二进制提供 gen、chat、whisper、sd、embed、index、search、serve 等子命令，多个 ggml 后端共享一份 ggml 与一个 SQLite 数据库",
+    "serve 提供 OpenAI 兼容路由（/v1/chat/completions、/v1/embeddings、/v1/audio/transcriptions、/v1/images/generations）及 RAG、聊天历史等扩展路由",
+    "支持 CPU、CUDA、ROCm、SYCL、Vulkan、Metal 后端构建目标，并产出 libchimera.a 静态库供 C++ 程序嵌入"
+   ],
+   "use_cases": [
+    "在无 Python/Node 运行时的多台机器上分发单一静态二进制运行文本、音频、图像模态推理",
+    "基于单一来源的 OpenAI 兼容 HTTP API 构建同时需要文本、音频、图像、嵌入与 RAG 路由的应用",
+    "C++ 项目通过链接 libchimera.a 或 OOP 层在自己的进程中驱动 llama.cpp、whisper.cpp、stable-diffusion.cpp"
+   ]
+  },
+  "sha": "783fa8e4c8ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e02c259d5e1": {
+  "identity": {
+   "one_liner": "面向 AI 编程代理的本地优先持久记忆插件，基于 MCP 协议与混合检索实现跨会话记忆召回。",
+   "review": "Awareness Local 是 AI 编程代理的记忆插件，将决策与经验以 Markdown 文件存储于本地 `.awareness/` 目录，用 SQLite FTS5 与 embeddings 建立索引，通过 MCP 服务器（localhost:37800）向 Cursor、Claude Code 等 13+ IDE 提供召回、记录与会话初始化工具。检索零 LLM 调用，可离线运行，无需账号。需 Node.js 18+；云同步与托管服务为独立专有产品，不在 MIT 许可范围内。",
+   "highlights": [
+    "提供 5 个 MCP 工具（init/recall/record/lookup/get_agent_prompt），采用两阶段渐进式召回以控制 token 用量",
+    "记忆以人类可读、可编辑的 Markdown 存储，检索层使用 SQLite FTS5 关键词加语义混合方式且零 LLM 调用",
+    "README 报告 LongMemEval 基准 R@5 为 96.0%，并提供可复现的基准脚本"
+   ],
+   "use_cases": [
+    "跨多次会话的长周期代码库迁移，避免重复说明架构与既往决策",
+    "团队交接时让 AI 保留先前实现上下文",
+    "多代理环境共享决策历史与任务记忆"
+   ]
+  },
+  "sha": "5e02c259d5e1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "741d07a9a9ea": {
+  "identity": {
+   "one_liner": "自托管 Obsidian 库同步服务器，以 Git 为存储源、单二进制加 SQLite 运行",
+   "review": "PKV Sync 是一个可部署在自己服务器上的 Obsidian 笔记库同步服务，由 Rust 编写，采用单二进制、SQLite 元数据库和每个库一个 bare git 仓库的结构。它面向想在自有设备间同步笔记而不使用托管云的用户，支持多用户多库、SSE 实时推送、冲突文件化处理和 MCP 接口；当前版本尚不内置端到端加密，服务器可读取库内容。",
+   "highlights": [
+    "每个库对应一个 bare git 仓库，支持按文件历史、统一 diff 和单文件恢复",
+    "通过 Server-Sent Events 实时推送小改动，并以轮询作为兜底；冲突生成为 .conflict-* 文件并提供一键解决",
+    "内置 MCP 接口（默认挂载于 /mcp，亦支持 stdio），提供按 frontmatter 搜索、干跑写入和内容哈希保护等工具"
+   ],
+   "use_cases": [
+    "在手机、平板和桌面设备间自托管同步 Obsidian 笔记库",
+    "通过 admin 面板集中管理多用户、设备令牌与库的权限",
+    "让具备 MCP 能力的 AI 工具或代理读取、检索和维护 vault 内容"
+   ]
+  },
+  "sha": "741d07a9a9ea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc4bc5005ee6": {
+  "identity": {
+   "one_liner": "单二进制 Rust 自托管 WhatsApp Web 网关，内嵌控制台、Whisper 转写与 MCP 服务器",
+   "review": "Softagon Relay 是一个自托管 WhatsApp Web 网关，以单个 Rust 二进制（linux-x86_64/arm64）或约 55 MB Docker 容器运行，内嵌 SQLite（WAL）而无需 PostgreSQL、Redis 或 Chromium。它提供版本化 HTTP API（OpenAPI 3.2.1）、HMAC 签名 Webhook、离线 Whisper 语音转写和本地 MCP 服务器（STDIO/Streamable HTTP，30 个工具）。通过 Web 控制台扫码或 8 位配对码连接账号，支持个人与 WhatsApp Business 会话。默认仅绑定 127.0.0.1。",
+   "highlights": [
+    "单个 Rust 二进制或约 55 MB Docker 镜像运行，内嵌 SQLite（WAL）存储，无外部数据库依赖",
+    "本地 MCP 服务器提供 30 个工具，支持 STDIO 与 Streamable HTTP 两种模式，含 Origin 校验、Bearer 认证与 SQLite 审计日志",
+    "离线多语言语音转写：纯 Rust OGG/Opus 解码加 whisper.cpp，按需懒加载并在空闲 180 秒后卸载"
+   ],
+   "use_cases": [
+    "为本地 AI 代理（如 Claude Desktop、Cursor、VS Code）通过 MCP 协议接入 WhatsApp 会话与消息收发",
+    "在 VPS 或树莓派上自托管 WhatsApp 消息网关，通过签名 Webhook 将事件推送到自有应用",
+    "在无 Docker、非持久化的 AI 沙箱环境中以原生二进制运行，会话数据持久保存"
+   ]
+  },
+  "sha": "bc4bc5005ee6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "762bca59724a": {
+  "identity": {
+   "one_liner": "自托管、语言中立的工作流编排服务器，通过 HTTP 协议与外部 Worker 协作",
+   "review": "该项目是一个自托管的工作流编排服务器，记录工作流状态与历史、匹配任务到 Worker、触发定时器与调度，并在进程或基础设施重启后恢复执行。Worker 通过普通 HTTP 以任意语言实现，官方提供 Go、PHP、Python、Rust、TypeScript SDK。持久化支持 SQLite、MySQL 或 PostgreSQL，多节点部署无需额外的 Redis、队列或调度进程，数据库为工作流历史的权威存储。需要注意 HTTP API 默认仅绑定 127.0.0.1，远程访问需配置反向代理并终止 HTTPS。",
+   "highlights": [
+    "支持工作流与活动的持久化执行，包含重试、超时、心跳、信号、查询、更新、定时器、调度和子工作流",
+    "Worker 通过 HTTP 轮询任务队列，类型名与 Avro 值构成跨语言契约，可跨语言派发活动",
+    "提供角色范围的令牌认证、命名空间管理、历史导出、外部负载存储、Prometheus 指标及 Waterline 操作界面（默认关闭）"
+   ],
+   "use_cases": [
+    "需要跨多语言服务编排持久化工作流的微服务架构",
+    "单机或小集群自托管部署，以 SQLite/MySQL/PostgreSQL 持久化工作流状态",
+    "分布式定时任务与调度场景（cronjob、多节点协调）"
+   ]
+  },
+  "sha": "762bca59724a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dadd0d4f2c8d": {
+  "identity": {
+   "one_liner": "基于 SQLite 的 SQL 练习实验室，含三库数据校验器",
+   "review": "sql-practice-lab 提供一个小型商店数据集和 16 道 SQL 练习题，供想通过动手写查询学习 SQL 的人使用。运行 python lab.py 即可，仅需 Python 3.10+，无其他依赖。校验器将查询在三份不同数据的同构商店库上运行并比较结果，且数据库每次重建、只读，不会被破坏。",
+   "highlights": [
+    "16 道练习题，支持 --hint 提示，答案存于 solutions.sql",
+    "校验器在三个不同数据的同构数据库上运行查询并比较结果，识别常见错误（如 NULL 比较、LEFT JOIN 中的 COUNT(*)、缺 ON 的连接、列顺序颠倒）",
+    "提供 tables 与 run 子命令，可对只读、每次重建的数据库自由执行查询；练习通过 exercises.json 添加"
+   ],
+   "use_cases": [
+    "SQL 初学者通过逐题写查询练习 SELECT、WHERE、JOIN、GROUP BY 等语法",
+    "教学或自学者需要即时反馈但不泄漏答案的练习环境",
+    "在 SQLite 上验证查询行为，语法大体可迁移到 Postgres/MySQL（日期函数除外）"
+   ]
+  },
+  "sha": "dadd0d4f2c8d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc6dc7b8bcca": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 只读 Zotero 桥接插件，经 Local API 或 sqlite 副本读取文献库",
+   "review": "dsh-zotero-bridge 是 DeepSeek Harness 的插件，用于读取本地 Zotero 文献库并提供 zotero_status、zotero_search、zotero_item、zotero_to_rep 四个只读工具。读取路径优先访问 127.0.0.1:23119 的 Local API，不可用时将 zotero.sqlite 复制到临时目录以只读方式打开，均失败则返回 unavailable 及处理步骤。插件不写入库、不访问 Zotero Web API、不下载 PDF；版本 0.1.13，Apache-2.0 许可，零运行时依赖。",
+   "highlights": [
+    "提供 zotero_status / zotero_search / zotero_item / zotero_to_rep 四个只读工具，返回标题、创作者、DOI、标签、集合与附件元数据",
+    "采用 local-api 与 sqlite 两种读取模式，sqlite 模式在临时目录打开 zotero.sqlite 副本后删除副本",
+    "零运行时依赖，通过 dsh plugin 命令安装，Local API 仅限回环地址"
+   ],
+   "use_cases": [
+    "在 DeepSeek Harness 会话中查询本地 Zotero 条目及其附件元数据",
+    "将检索到的文献条目捕获为 JSON 快照并注册为 REP 证据",
+    "在不希望对文献库产生写入操作的前提下让代理读取 Zotero 数据"
+   ]
+  },
+  "sha": "cc6dc7b8bcca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

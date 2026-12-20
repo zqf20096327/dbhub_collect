@@ -3601,5 +3601,356 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "258af9f39fa9": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 跨会话记忆插件，七层 SQLite 存储 + BM25 检索。",
+   "review": "meow-memory 是面向 DeepSeek Harness（DSH）的跨会话长期记忆插件，将 soul/user/project/fact/lesson/topic/rules 七类记忆各存一张 SQLite 表，首轮注入长期记忆块，第二轮起按关键词命中注入 top-2 条目，并提供 memory_remember/search 等七个工具与按窗口的 dream 整理机制。安装依赖 DSH 宿主，支持 dsh 0.1.5 及向下兼容，MIT 协议。",
+   "highlights": [
+    "七层记忆各对应一张 SQLite 表，基于 node:sqlite 与 esbuild 产物，无原生模块和额外运行时依赖",
+    "提供 memory_remember / memory_search / memory_project 等七个工具，检索采用 BM25 结合近期权重，支持 level/project/status/days 过滤",
+    "支持首轮注入、压缩后重注入、空闲 ≥3 小时的按窗口 dream 整理（带峰时抑制）与 /dream 手动触发"
+   ],
+   "use_cases": [
+    "需要 AI 助手在多个会话间保留用户偏好、项目信息与教训记录的 DSH 使用者",
+    "希望在会话压缩后自动恢复记忆快照与查阅过的项目全景的场景",
+    "需要定期批量整理记忆条目（原子记忆/topic/项目总结）并支持手动触发的工作流"
+   ]
+  },
+  "sha": "258af9f39fa9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46f5a04a2a3a": {
+  "identity": {
+   "one_liner": "基于 Dear ImGui 的跨平台数据库客户端，可为编码代理提供 MCP 数据库工具",
+   "review": "DearSQL 是一个用 C++ 与 Dear ImGui 构建的跨平台数据库客户端，支持 SQLite、PostgreSQL、MySQL 等多种数据库及 S3 兼容存储。除图形界面外，同一二进制可运行 TUI、MCP 服务器和 SQL 语言服务器，将保存的连接以工具形式提供给 Claude Code、Cursor 等 MCP 客户端；写操作默认需用户批准，凭据以加密方式保存。",
+   "highlights": [
+    "同一二进制提供 GUI、终端 TUI、MCP 服务器（--mcp）和 SQL 语言服务器（--lsp）多种运行形态",
+    "面向编码代理提供 search_schema、run_query（只读分页）、explain_query、review_indexes、diff_schema 等工具集",
+    "支持 macOS (Metal)、Linux/FreeBSD (GTK4+OpenGL)、Windows (DirectX 11)，可通过 URL 连接 SSH 堡垒机后的数据库"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等 MCP 客户端配置数据库查询与模式检索工具",
+    "通过图形界面或终端浏览多类数据库的模式、编辑数据网格、查看查询计划与索引",
+    "需要只读查询与人工批准写操作的代理辅助数据库工作流"
+   ]
+  },
+  "sha": "46f5a04a2a3a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a7b0029b493": {
+  "identity": {
+   "one_liner": "PCDM：财产险数据模型的 SQLAlchemy 实现，可生成 28 种数据库的建表 SQL",
+   "review": "PCDM 是 Object Management Group 财产意外险数据模型（Property Casualty Data Model）的 SQLAlchemy 实现，包含 256 张表、覆盖 Party、Policy、Claim 等 13 个主题域模型。用户通过 pcdm-deploy 命令配合 PCDM_DATABASE_URL 将 schema 部署到 SQLite、PostgreSQL、MySQL 等已验证数据库，也可用 --ddl 仅导出 SQL 而不连接服务器。适合需要构建保险业务数据模型的精算与数据团队。注意部分数据库目标为实验性支持，重跑部署只补缺失表不改已有表。",
+   "highlights": [
+    "实现 OMG 财产意外险数据模型，包含 256 张表、13 个主题域模型（SAM），覆盖 Party、Policy、Claim、Insurable Object 等主题",
+    "通过 pcdm-deploy 命令为 28 种数据库目标生成 DDL 或直接建表，兼容矩阵区分已验证/实验性/分析型部署（如 SQLite、PostgreSQL、ClickHouse 等已验证，SQL Server、Snowflake 等为实验性）",
+    "提供 load_metadata() 接口以 ORM 方式访问模型，含类型标注，支持跨主题域的关系解析（如 Claim.claim_coverage 关联）"
+   ],
+   "use_cases": [
+    "需要按 OMG PCDM 规范在 SQLite/PostgreSQL/MySQL 等数据库中创建保险业务表结构",
+    "基于 SQLAlchemy ORM 开发财产险相关的数据应用，直接引用其模型与关系定义",
+    "用 --ddl 选项离线导出各数据库方言的建表 SQL 用于部署或审查"
+   ]
+  },
+  "sha": "7a7b0029b493",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76c65cffca48": {
+  "identity": {
+   "one_liner": "基于 LMDB 的 Python 内存数据库层，提供底层与对象关系双层 API",
+   "review": "zlmdb 是一个面向 Python 开发者的 LMDB 封装库，在一个包内同时提供兼容 py-lmdb 的底层 API 和类型安全的对象关系（ORM）API，内置 JSON、CBOR、Pickle、Flatbuffers 等序列化器，支持 Apache Arrow 导入导出。实现仅依赖 CFFI，可在 CPython 和 PyPy 上运行，LMDB 已内置于源码分发中。交叉编译支持目前处于路线图阶段，尚未在 CI 中测试。",
+   "highlights": [
+    "提供与 py-lmdb 兼容的底层 API，可直接访问 LMDB 事务、游标和子数据库",
+    "提供类型安全的对象关系 API，支持 JSON、CBOR、Pickle、Flatbuffers 序列化及自动索引与关系",
+    "基于 CFFI 实现，运行于 CPython 与 PyPy，提供 x86-64 和 ARM64 原生二进制 wheel"
+   ],
+   "use_cases": [
+    "已有 py-lmdb 代码需迁移或直接操作 LMDB 事务与游标的场景",
+    "需要将 Python 对象以类型安全方式持久化到内存数据库的应用",
+    "需与 Apache Arrow、Numpy、Pandas 交换数据的分析流程"
+   ]
+  },
+  "sha": "76c65cffca48",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b6fc62c2af45": {
+  "identity": {
+   "one_liner": "基于 Java/JavaFX 的本地优先 Markdown 笔记桌面应用，支持双链与知识图谱",
+   "review": "Jylos 是用 Java 21 + JavaFX 编写的本地优先知识管理桌面程序，提供 Markdown 编辑、wiki 链接、反向链接、知识图谱、Kanban、Canvas 等功能，数据存储于 SQLite 或纯 Markdown vault，无云端与账号。支持读取 Obsidian 的 .obsidian 配置并与 Obsidian 共享同一 vault，插件以 JAR 形式放入 plugins 目录加载。macOS 仅提供 Apple Silicon 安装包。",
+   "highlights": [
+    "支持 wiki 链接、反向链接、全局与局部知识图谱、Canvas（JSON Canvas 1.0）和存于笔记内的 Kanban 看板",
+    "存储可选 SQLite 数据库或文件系统 Markdown vault（.md + YAML frontmatter，含可选 Git 提交/同步菜单）",
+    "提供 AES-256-GCM 的按笔记加密、基于 CodeMirror 6 的编辑器与 GFM/KaTeX 渲染"
+   ],
+   "use_cases": [
+    "需要笔记数据以纯 .md 文件或本地 SQLite 落盘、离线使用的单用户桌面场景",
+    "与 Obsidian 共用同一 vault 并希望以 Java 应用打开、编辑其中笔记与 .canvas 文件",
+    "需要按笔记加密私有内容，或用看板、Bases 视图管理任务与笔记集合"
+   ]
+  },
+  "sha": "b6fc62c2af45",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c9eb1f6b3a4": {
+  "identity": {
+   "one_liner": "Clarity 团队维护的《命运2》游戏数据实时数据库",
+   "review": "该仓库由 Clarity 团队提供《命运2》游戏数据，由 @StardustD2 管理，采用 Git 仓库形式持续更新。README 说明第三方使用其数据或开展合作需参考 Partnerships 页面的规定。仓库主要包含贡献者名单：主维护者 @StardustD2 有 2,436 次提交，另有编辑、翻译、前贡献者等分工，项目通过 Ko-Fi 接受捐赠以维持免费开放。",
+   "highlights": [
+    "提供 Clarity 团队整理的《命运2》游戏数据，以 Git 仓库形式持续更新",
+    "设有维护者、编辑者、翻译者等角色分工，主维护者提交量达 2,436 次",
+    "数据使用与合作需遵循 Partnerships 页面规定，项目通过 Ko-Fi 接受捐赠"
+   ],
+   "use_cases": [
+    "需要《命运2》游戏数据的工具或社区项目按 Partnerships 页面规定接入数据",
+    "想了解 Clarity 项目贡献结构与历史变更记录的用户查阅仓库提交信息"
+   ]
+  },
+  "sha": "2c9eb1f6b3a4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b421e9796ae5": {
+  "identity": {
+   "one_liner": "面向 AI 代理的本地优先记忆生命周期层，以树轮分层模型组织记忆",
+   "review": "Tree Ring Memory 是一个框架无关、本地优先的 AI 代理记忆生命周期工具，提供 Rust 原生 CLI、TUI、SQLite/FTS 检索、审计、整合与 DOX/Revolve 同步适配器。项目处于 protocol-preview 阶段，运行时完全 Rust 原生，不包含 Python 包。记忆按树轮分层：新记忆保留细节，旧记忆压缩，重要标记保留为 scar，持久事实成为 heartwood。支持同主机多代理身份、幂等写入与协调者授权。",
+   "highlights": [
+    "提供基于 SQLite/FTS 的本地检索，无需云服务",
+    "支持导入/导出、审计检查（过期、敏感、低置信度、矛盾候选）、确定性整合与维护",
+    "提供 DOX/Revolve 适配器、代理框架发现、同主机多代理身份与幂等写入"
+   ],
+   "use_cases": [
+    "为使用 Codex、Claude Code、A0 Lite 等代理框架的项目接入本地记忆层",
+    "需要按项目本地存储、敏感信息脱敏与来源可追溯的记忆管理",
+    "多代理在同主机上协作并需要共享写入授权与隔离的记录分区"
+   ]
+  },
+  "sha": "b421e9796ae5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0571fe55bfc4": {
+  "identity": {
+   "one_liner": "基于余额断言对账（delta=0）的自托管个人财务应用",
+   "review": "Balance 是一个面向开发者的自托管个人财务系统，后端为 Supabase Postgres（含 RLS 与 PL/pgSQL），提供 TypeScript CLI（npm 包 @dreamxist/bal-cli）与 React+Vite 仪表盘。核心机制是余额断言对账：实际持仓必须等于已登记交易的累计，delta=0；交易不可编辑或删除，只能通过撤销/退款/调整修正。项目状态为冻结维护，仅接受修复。",
+   "highlights": [
+    "余额断言引擎：实际持仓与累计交易的差额需为 0，否则提示排查",
+    "CLI（@dreamxist/bal-cli）支持登记支出、收入、转账、还款，无需浏览器",
+    "支持多种账户类型与双实体记账（personal/SpA），对账按实体隔离；交易历史不可变，通过撤销/退款/调整修正"
+   ],
+   "use_cases": [
+    "希望自托管、用命令行管理个人收支与债务的开发者",
+    "需通过 delta=0 对账快速发现账实不符的用户",
+    "需在同一数据库中分离记录个人与公司（SpA，含发票/F29 相关功能）财务的用户"
+   ]
+  },
+  "sha": "0571fe55bfc4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "148a273c4dfb": {
+  "identity": {
+   "one_liner": "键盘优先的终端数据库浏览器与 SQL 客户端，支持 PostgreSQL、MySQL、SQLite 等",
+   "review": "dbterm 是一个用 Go 编写的开源终端数据库探索工具与 SQL 客户端，支持 PostgreSQL、MySQL/MariaDB、SQLite、Turso 和 Cloudflare D1，运行于 Windows、macOS 和 Linux。浏览网格默认只读，写入需在独立 SQL 编辑器中进行；还提供备份验证、外键跳转、MCP STDIO 服务器等能力。适合需要在终端内检查数据、核对变更或做备份的数据库使用者。",
+   "highlights": [
+    "提供只读数据网格与可执行写入的 SQL 编辑器，支持外键关系跳转、行检查、过滤排序与 CSV 导出",
+    "内置备份与恢复流程，支持调度备份、SHA-256 校验、age 加密、压缩与保留策略，恢复目标为 PostgreSQL、MySQL/MariaDB 和本地 SQLite",
+    "包含 STDIO MCP 服务器，提供限定的模式检查、只读 SQL 执行与查询计划"
+   ],
+   "use_cases": [
+    "在终端中浏览表数据、沿外键链追踪关联记录或检查 JSON 字段",
+    "为本地或远程数据库安排经过验证的备份并保留独立恢复副本",
+    "通过 MCP 服务器让本地 AI 代理以只读方式访问数据库模式与数据"
+   ]
+  },
+  "sha": "148a273c4dfb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98cfa2aa5ed9": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Java/Kotlin 消息与任务队列库",
+   "review": "Kolbasa 是一个纯 Kotlin 编写的 JVM 库，用 PostgreSQL 作为存储实现消息队列与任务队列，无需额外部署 Kafka 或 RabbitMQ 等中间件。它要求 PostgreSQL 10+ 与 JVM 17+，通过 Maven Central 以普通依赖引入，消息的过滤、排序在数据库端完成，支持外部事务上下文使发送/接收随外部事务提交或回滚。",
+   "highlights": [
+    "以 PostgreSQL 为唯一存储，无需插件，支持消息去重、延迟发送、可见性超时、可配置接收次数、死信队列与归档队列",
+    "支持批量收发及三种 PartialInsert 失败处理模式，可按元字段过滤和排序消息，队列可分布在多个 PostgreSQL 服务器上",
+    "提供 OpenTelemetry 与 Micrometer 集成、SQL 入队函数（q_<name>_put）、后台 Worker 处理，以及 Spring Boot 4 starter 自动装配队列与 Worker Bean"
+   ],
+   "use_cases": [
+    "已有 PostgreSQL 的 JVM 应用需要在应用内实现消息或任务队列而引入独立消息中间件",
+    "需要与业务事务一致的消息发送，如在外部事务提交/回滚时同步发送或撤销消息",
+    "需要延迟投递场景，如按 README 示例在删除账户前设置 30 天延迟，或需要归档已处理消息用于审计与重放"
+   ]
+  },
+  "sha": "98cfa2aa5ed9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "15b882f4a7cf": {
+  "identity": {
+   "one_liner": "基于 SQLite 的分布式数据库库，含主从复制、自动故障转移与每租户独立数据库",
+   "review": "Sirannon 是一个构建在 SQLite 之上的 TypeScript 开源数据库库，核心引擎提供查询、事务、CDC、live queries、迁移、备份等能力。它通过驱动适配支持 Node.js、浏览器、React Native、Bun 等运行时，可经 HTTP/WebSocket 对外服务，并用混合逻辑时钟和 gRPC 双向 TLS 实现主从复制，etcd 协调器负责写权威记录与故障转移。默认以 WAL 模式、synchronous=NORMAL 打开数据库。适合需要离线写入同步或多租户 SQLite 部署的 Node.js 应用开发者。",
+   "highlights": [
+    "核心引擎提供查询、事务、CDC、live queries、迁移、备份、加密（AEGIS-256/SQLCipher 4）与多租户生命周期管理",
+    "主节点用混合逻辑时钟标记变更，经 gRPC 双向 TLS 发送到只读副本，etcd 协调器记录写权威并支持自动故障转移",
+    "可插拔驱动覆盖 Node.js、浏览器（IndexedDB）、React Native（Expo）、Bun，并含设备双向离线同步控制器"
+   ],
+   "use_cases": [
+    "需要本地优先、离线可写并与服务端双向同步的端侧应用",
+    "单主多副本、需自动故障转移的分布式 SQLite 部署",
+    "每租户独立数据库的多租户 Node.js 服务"
+   ]
+  },
+  "sha": "15b882f4a7cf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6159f2aefee4": {
+  "identity": {
+   "one_liner": "基于 MCP 协议的 MySQL 查询服务器，默认只读，写入需显式开启",
+   "review": "该项目是一个通过 stdio 运行的 MCP 服务器，基于官方 MySQL Connector/Python，让 AI 助手对 MySQL 数据库执行查询。提供 mysql_query 与 mysql_execute 两个工具，默认仅注册读工具，且启动时与每次调用都会校验账号不含 SELECT 之外的权限。经 uvx 或 Docker 安装，经测试支持 MySQL 8.4 与 9.7。",
+   "highlights": [
+    "提供 mysql_query（只读事务中执行 SELECT/SHOW/EXPLAIN 等读语句）与 mysql_execute（仅在 MYSQL_ALLOW_WRITE=true 时注册，执行写语句）两个工具",
+    "强制单语句执行、自建超时机制（自行 KILL 会话）、行数与 24 KB JSON 结果截断，并以只读事务和语句白名单限制读取行为",
+    "通过环境变量配置，支持 SSL 多种模式与 Docker 部署，启动及每次调用时校验账号权限"
+   ],
+   "use_cases": [
+    "让支持 MCP 的 AI 客户端（如 Claude Code、Claude Desktop）以只读专用账号查询 MySQL 数据",
+    "需要限制 AI 只能读取、防止写入与多语句注入的受控数据库查询场景",
+    "通过 Docker 在容器环境中向本地或远程 MySQL 提供只读查询接入"
+   ]
+  },
+  "sha": "6159f2aefee4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37079bb64961": {
+  "identity": {
+   "one_liner": "面向 Windows 的本地 Web 开发环境，集成 Apache、PHP、MySQL、Redis 并支持版本切换",
+   "review": "Emberport 是一个运行在 Windows 10+ 64 位系统上的本地 Web 开发环境，通过单个安装程序提供 Apache、PHP、MySQL、Redis、phpMyAdmin 和 Mailpit。它基于 .NET 8/WPF 实现，服务以便携版形式存放在 bin\\ 目录，用户可将其他版本放入目录后通过 Rescan 识别。MySQL root 用户无密码且仅限本地；安装程序未经代码签名，SmartScreen 会提示警告。",
+   "highlights": [
+    "支持 Apache、PHP、MySQL、Redis 的一键版本切换，PHP 须为 Thread Safe 构建",
+    "通过 php.ini 列表启用/禁用扩展，MySQL 备份以 1MB 分块流式写入 mysqldump 输出，支持 gzip 与取消",
+    "包含 Mailpit SMTP 捕获服务器（127.0.0.1:1025）与 Web 收件箱（127.0.0.1:8025）、API 测试器、日志查看器及系统托盘控制"
+   ],
+   "use_cases": [
+    "在 Windows 本地运行 PHP/MySQL 网站并在多个 PHP 或 MySQL 版本间切换",
+    "在无外网环境下测试邮件发送，将应用发出的 SMTP 邮件收集到本地收件箱",
+    "从 U 盘等任意位置以便携方式运行整套开发环境，或从源码构建（需 .NET 8 SDK 与 Inno Setup 6）"
+   ]
+  },
+  "sha": "37079bb64961",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c87e59bdbd4e": {
+  "identity": {
+   "one_liner": "基于 Baileys 的无浏览器 WhatsApp 智能体，含 SSE 流式与 MCP 支持",
+   "review": "Fable Agentic WhatsApp 是一个通过 WebSocket（Baileys/Noise Protocol）直连 WhatsApp 的无浏览器智能体应用，支持 Gemini 多模型回退、语音转写与合成、CRM 与三种运营模式（Autopilot/Copilot/Human）。运行时使用 SQLite WAL 存储，可选 PostgreSQL 学习记忆与迁移工具。依赖 Bun v1.4+ 与 gcloud 或 Gemini API Key，通过 `bun install`、`bun run build`、`bun run dev/start` 运行，Web 界面默认监听 127.0.0.1:3000。README 提示需查看 Implementation status 以确认功能的实现程度。",
+   "highlights": [
+    "支持 QR 码与 8 位手机号配对，空闲时内存占用约 96 MiB（README 标注数据）",
+    "内置 stdio MCP 服务器，暴露 141 个工具，并支持带作用域令牌的运行时附加网关",
+    "提供信使节奏模拟（消息合并、多气泡拆分、随机输入延迟）与三种值守模式（Autopilot/Copilot/Human）"
+   ],
+   "use_cases": [
+    "运营 WhatsApp 客服或销售渠道，需自动回复草稿、置信度评分与人工一键审批",
+    "通过 MCP 将 WhatsApp 会话接入 Claude Desktop、Cursor 或 Gemini CLI 等外部智能体",
+    "管理 CRM 管线、跟进自动化与员工内部沟通隔离的多品牌场景"
+   ]
+  },
+  "sha": "c87e59bdbd4e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7becf4e3e6d7": {
+  "identity": {
+   "one_liner": "为 MCP 智能体提供基于本地 SQLite 的决策记忆与压缩后恢复工具",
+   "review": "Elephas 是一个面向 Codex、Claude Code 等 MCP 客户端的本地记忆服务，把用户的原始决策原文、来源及被替换的旧决策存入本地 SQLite，在上下文压缩后向智能体提供包含精确引文的恢复简报。检索默认在 CPU 运行、无需下载模型，另提供可选的 NVIDIA Blackwell GPU 后端用于语义搜索与图像。安装方式为 uvx 运行或按客户端执行对应安装命令；它只能恢复用户或客户端主动保存的证据，共享笔记本对指向它的所有客户端可读。",
+   "highlights": [
+    "将决策原文、来源与被替换决策存于本地 SQLite，恢复时附精确引文与差异审计（如 VERIFY UNIT、VERIFY ACTION MISSING 标记）",
+    "提供 checkpoint/resume/preflight 跨会话校验工具链，检测决策被篡改或计划变更；检索默认 CPU 运行、无需下载模型",
+    "可选 NVIDIA Blackwell 后端以 2.62 GiB 显存运行 Nemotron 嵌入与重排模型，支持图像 attach/find 与语义搜索"
+   ],
+   "use_cases": [
+    "长会话上下文压缩后，恢复被摘要丢失或改写的项目规则与决策",
+    "跨多个会话交接时校验决策是否被静默更改（如时间、数量、单位变化）",
+    "需要图像检索或语义搜索的本地智能体项目（需可选 GPU 后端）"
+   ]
+  },
+  "sha": "7becf4e3e6d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c56e599f552": {
+  "identity": {
+   "one_liner": "面向二次供水加压站的 SCADA 上位机，手写 Modbus 协议栈 + GDI+ 自绘界面",
+   "review": "该项目是一套二次供水加压站的 SCADA 上位机，基于 .NET 8 与 WinForms，界面全部经 GDI+ 自绘，通信层为手写的 Modbus TCP/RTU 实现，不依赖第三方协议库。数据经 SQLite 归档，包含报警、四级角色权限、工艺联锁、设备台账与三班倒班报功能，内置水锤、停水、跳闸三种工况仿真模型。适用于工控方向开发者学习上位机工程结构，或以仿真模式演示；真实 PLC 需通过配置切换通信模式。",
+   "highlights": [
+    "手写 Modbus TCP（MBAP+PDU，FC03/FC06）与 RTU（CRC16 查表）客户端，附独立 Modbus TCP 从站仿真器",
+    "WinForms + GDI+ 全自绘界面，含 1700×860 逻辑画布工艺流程图与可编辑布局（存 JSON）",
+    "SQLite 归档采样、报警、账号、审计、台账、班次六类数据；报警支持四级阈值、死区、确认/抑制分离"
+   ],
+   "use_cases": [
+    "无真实 PLC 时以内置仿真模式演示加压站监控、报警与联锁流程",
+    "通过 ModbusTcp/ModbusRtu 模式连接真实 PLC 或串口设备做采集与控制",
+    "作为 C# 工控上位机的工程结构参考：分层架构、点位表外置、单元测试与 CI 配置"
+   ]
+  },
+  "sha": "3c56e599f552",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

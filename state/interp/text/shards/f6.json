@@ -3930,5 +3930,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "146044cfec47": {
+  "identity": {
+   "one_liner": "自托管多租户餐厅 POS 与点餐系统，基于 Angular+FastAPI+PostgreSQL+Redis 实时运行",
+   "review": "POS2 是面向餐厅的多租户点餐与销售终端系统，技术栈为 Angular、FastAPI、PostgreSQL 和 Redis，通过 Docker 部署。支持顾客扫码点餐、订单全生命周期管理、桌台与预订、厨房显示屏、Stripe/Revolut 在线支付、报表与供应商门户。订单状态经 WebSocket 实时推送。注意：代码采用 AGPLv3 许可，托管版另有限时试用与付费方案。",
+   "highlights": [
+    "支持 QR 码点餐、桌台管理、预订、厨房显示屏、报表导出（CSV/Excel）与供应商库存订购门户",
+    "支持 Stripe、Revolut 在线支付及现金/刷卡终端收银，订单状态经 WebSocket 实时更新",
+    "多租户数据隔离，提供 owner/admin/kitchen/waiter 等多种角色与权限配置，支持九种语言界面与多币种"
+   ],
+   "use_cases": [
+    "餐厅部署自有服务器上的扫码点餐与桌台运营系统",
+    "多门店/连锁餐厅统一管理菜单、预订与账单客户",
+    "供应商接入管理产品目录与采购订单"
+   ]
+  },
+  "sha": "146044cfec47",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f3b240497429": {
+  "identity": {
+   "one_liner": "面向印度会计师事务所的本地优先 AI 工作台，含确定性税务计算工具。",
+   "review": "Niti 是一个面向印度特许会计师（CA）事务所的本地 AI 工作台，基于 Tauri v2 + React 桌面壳与回环 FastAPI sidecar 架构。它将税务文档解析为可复核的草稿计算，可执行配置好的桌面工作流（如 TallyPrime），模型推理经本地 Ollama 完成。金额计算由确定性 Python 代码执行，重要操作需 CA 审批并记录哈希链审计日志。当前文档工具仅限内置合成样本，不支持导入任意客户文档，也不进行报税申报。",
+   "highlights": [
+    "通过 Ollama 实现本地推理，客户端文档处理默认在本机完成，模型下载外网络访问可控",
+    "金额计算使用确定性 Python 算术（基于版本化的 FY2025-26 规则），不用模型算术，结果为草稿供 CA 复核",
+    "提供审批与审计机制：外发邮件需 CA 审批，工具调用经策略检查并记录哈希链审计日志"
+   ],
+   "use_cases": [
+    "从 Form 16、AIS、银行流水等文档中提取数字并跨来源核对，生成新旧税制下可复核的草稿计算",
+    "生成交税人复核的格式化 Excel 计算书、更新本地 tracker、写入 .ics 提醒",
+    "通过配置的桌面视觉流程对 TallyPrime 等应用执行带检查点与审计的操作"
+   ]
+  },
+  "sha": "f3b240497429",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b90f57890771": {
+  "identity": {
+   "one_liner": "常驻 Zalo 的自托管 AI Agent，支持个人号与官方 Bot 号双通道",
+   "review": "该项目管理运行于 Zalo 的 AI Agent，支持个人账号（zca-js，非官方）与官方 Bot API 两种通道，一个进程可同时运行多账号，每个账号独立配置。包含 17 个内置工具、外部 MCP 服务器接入、RAG 知识库、定时任务与 Web 控制台，数据存于 SQLite。适合需要在 Zalo 上自托管助手的用户。注意个人账号存在封号风险，Bot 通道仅支持 7/15 个工具。",
+   "highlights": [
+    "一个进程运行多账号，支持个人号（zca-js）与官方 Bot API 两种通道，账号类型在创建时选定",
+    "内置 17 个工具（含 web_search、doc_file、schedule_task、create_excel_file 等），按账号和 Agent 交集启用，并可作为 MCP 客户端接入外部 HTTP MCP 服务器",
+    "提供 Web 控制台（Hono + React）用于账号管理、知识库（SQLite FTS5 + bm25）、定时任务与 Token 用量统计，数据存 SQLite"
+   ],
+   "use_cases": [
+    "在 Zalo 个人号或官方 Bot 号上部署自动回复与任务助手",
+    "通过 kb_search 构建内部政策、报价、FAQ 的文档检索问答",
+    "通过 cron/every 定时任务让 Agent 定时主动发送消息或执行独立 AI 回合"
+   ]
+  },
+  "sha": "b90f57890771",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "064a97a2b73d": {
+  "identity": {
+   "one_liner": "基于 Baileys 的 WhatsApp 群聊机器人，为乌拉圭朋友群定制，含 AI 对话、游戏与虚拟经济。",
+   "review": "这是一个用 JavaScript/Node.js 编写的 WhatsApp 群组机器人，基于 SawBot-MD（其上游为 GataBot-MD）修改而成，面向一个乌拉圭 WhatsApp 群开发。它提供拉普拉塔河口口吻的 AI 对话（级联调用多个 Gemini 模型并备有 Groq、OpenRouter 等后备）、游戏与赌场、UruCoins 虚拟经济（职业、企业、城镇、银行与选举）及按群组的开关与时段管理。AI 搜索功能需要 Gemini 付费计划。",
+   "highlights": [
+    "支持多个 AI 提供商级联响应（Gemini 系列为主，Groq、OpenRouter、NVIDIA、Cerebras 作后备），请求经 JSON 输出处理",
+    "包含游戏、赌场（轮盘、老虎机、21点、德州扑克等）、按群组开关与时段控制，以及 UruCoins 经济系统（职业、企业、城镇选举、中央银行）",
+    "提供按群组记忆与笔记、群日报（保留 14 天）、语音回复（edge-tts）及跨群数据迁移命令（.importstats 等）"
+   ],
+   "use_cases": [
+    "作为朋友/社群 WhatsApp 群的娱乐与管理机器人运行",
+    "需要带虚拟货币经济与游戏的群组互动场景",
+    "面向里约普拉塔西班牙语（rioplatense）使用者的定制聊天机器人部署"
+   ]
+  },
+  "sha": "064a97a2b73d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3bfb51a20d91": {
+  "identity": {
+   "one_liner": "含 Unity 客户端与 C++ 服务端的德州扑克多人游戏完整源码解决方案",
+   "review": "该项目提供德州扑克多人游戏的完整源码，包含 Unity（C#）客户端、C++ 游戏服务端、MySQL 与 Redis 数据层，以及运营管理面板，支持 iOS 与 Android 平台。功能覆盖俱乐部、联盟、私人房、MTT/SNG 赛事等模块，仓库内附部署与验收文档。许可证非标准 MIT，商业用途需单独授权。",
+   "highlights": [
+    "支持德州扑克、奥马哈、短牌、大菠萝、MTT、SNG、牛仔德州等多种玩法",
+    "包含俱乐部、联盟、代理、私人房与俱乐部币管理模块",
+    "C++ 服务端负责房间、牌局状态、下注、结算与实时消息，数据层使用 MySQL 与 Redis"
+   ],
+   "use_cases": [
+    "搭建多人实时德州扑克游戏的客户端与服务端工程",
+    "用于学习实时多人游戏架构（Unity+C++ 通信、MySQL/Redis 数据层）",
+    "基于源码进行俱乐部、赛事等玩法模块的研究与二次开发"
+   ]
+  },
+  "sha": "3bfb51a20d91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10b1202d060f": {
+  "identity": {
+   "one_liner": "gorm 维护分支，保留 API 与结构体标签，支持四大数据库驱动",
+   "review": "ormy 是 gorm 的维护分支，为 Go 提供 ORM 能力，API、结构体标签与接口与 gorm 一致，可通过替换导入路径迁移。README 说明分支动机是合并 gorm 未处理的 PR 修复；要求 Go 1.25+，1.0 前小版本可能变更 API。gorm 插件（如 gen、dbresolver）暂不兼容。",
+   "highlights": [
+    "保留 gorm 的 API、gorm:\"...\" 结构体标签、接口与配置键",
+    "提供 PostgreSQL、MySQL、SQLite、SQLServer 驱动，CI 对四种数据库运行测试",
+    "支持关联、钩子、Preload/Joins 预加载、事务与保存点、批量插入、自动迁移、可扩展插件 API"
+   ],
+   "use_cases": [
+    "已有 gorm 项目需更换导入路径后继续运行",
+    "需要新查询计数器（WithQueryCounter）检测重复查询的开发/测试场景",
+    "依赖 PostgreSQL、MySQL、SQLite、SQLServer 之一的 Go 数据库应用"
+   ]
+  },
+  "sha": "10b1202d060f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "192c447be231": {
+  "identity": {
+   "one_liner": "自托管个人财务追踪器，基于 React+SQLite，Docker 部署",
+   "review": "Headroom 是一个自托管个人财务应用，用于记录月度预算、管理资产与投资组合、模拟住房贷款并提供消费建议。数据存储在服务器端 SQLite，不经浏览器存储；提供 Mac/Windows 桌面应用、Docker 镜像和源码构建三种运行方式。技术栈为 React、TypeScript、Vite，支持 NOK、USD 及自定义货币，内置挪威语与英语翻译。注意事项：默认部署无登录机制，文档提示不应在无代理或 VPN 的情况下暴露到公网。",
+   "highlights": [
+    "支持可变收入的月度预算、每日交易日志、固定支出以及随收入历史自动调整的支出/投资分配比例",
+    "资产模块覆盖投资组合、房产净值、加密货币和现金储备，含 15 年增长预测；贷款计算器支持首次购房、已有房主、买卖置换场景及完整摊销计划与税收优惠计算",
+    "三种运行方式（桌面应用、Docker、源码构建）共享同一应用逻辑与 SQLite 存储，Docker 数据持久化于卷中，支持每日自动备份与 sha- 短提交标签的固定版本部署"
+   ],
+   "use_cases": [
+    "在本地笔记本、服务器或 NAS 上以 Docker 常驻运行，通过浏览器访问个人财务仪表盘",
+    "模拟首次购房、已有房主或买卖置换等贷款场景，生成摊销计划与税收计算",
+    "在 Mac 或 Windows 上以桌面应用形式离线运行，数据保留在本机目录"
+   ]
+  },
+  "sha": "192c447be231",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6644333e760": {
+  "identity": {
+   "one_liner": "从 Strong 应用拉取健身数据并存入 ClickHouse 的 Rust 服务",
+   "review": "这是一个基于 Rust 的服务，用于从 Strong 健身应用（支持 Apple 和 Android 平台）获取用户的训练数据并写入 ClickHouse 数据库。它面向想自行分析训练数据的 Strong 用户。README 说明所用的 API 后端地址未直接公开（因法律因素需用户自行填写）；支持 cargo run 直接运行或 Docker Compose 部署，后者默认每日 18:00–20:30 每半小时定时执行一次，可在 Dockerfile 中修改。数据入库后可配合 Grafana ClickHouse 插件做可视化，仓库 examples 目录附带热力图等面板的 JSON 配置。",
+   "highlights": [
+    "使用 Rust 编写，从 Strong 应用 API 获取训练数据并存入 ClickHouse 数据库",
+    "支持 cargo run 或 Docker Compose 两种运行方式，后者默认在每日 18:00 至 20:30 每半小时定时运行一次，计划时间可在 Dockerfile 中修改",
+    "examples 目录包含热力图和每周训练次数面板的 Grafana JSON 配置"
+   ],
+   "use_cases": [
+    "将 Strong 应用中的训练数据导出到自己的 ClickHouse 数据库进行自托管存储",
+    "使用 Grafana ClickHouse 插件制作热力图、训练进度随时间变化等数据面板",
+    "定期（定时任务方式）同步训练数据以积累历史记录"
+   ]
+  },
+  "sha": "a6644333e760",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b0403e42e3b1": {
+  "identity": {
+   "one_liner": "本机优先的抖音续火自动化工具，支持 Android、Windows 与 Docker 三端独立运行",
+   "review": "焰之契约者是一个用于每日自动发送抖音消息以维持火花状态的本机自动化工具，提供 Android 客户端（Kotlin + Jetpack Compose）、Windows 桌面端（Tauri v2）与 Docker 容器（FastAPI + Playwright + SQLite）三种运行形态，数据与登录态存储在本机。README 明确其面向单人、少量好友、低频发送场景，不提供群发、养号或云托管能力，许可证为 PolyForm Noncommercial 1.0.0。",
+   "highlights": [
+    "支持 Android 8.0+ 独立运行（含 5 款桌面小组件）、Windows 安装/便携版，以及 linux/amd64 与 linux/arm64 双架构 Docker 镜像",
+    "实现按 platform_user_id/conversation_id 的身份定位、同日幂等发送与 UNKNOWN_REQUIRES_REVIEW 待人工复核机制，识别 6 类抖音官方火花图标并只读对账",
+    "提供含图片模板的 .zip 与 .json 三端备份互迁（剥离登录态与 Bark 密钥）、Bark 推送提醒、失败截图留存与 30 日趋势统计"
+   ],
+   "use_cases": [
+    "在 Windows 电脑系统托盘或本地 Docker 中设置发送窗口，定时自动续火",
+    "在 Android 手机/平板完成 7 步向导配置后熄屏定时运行",
+    "在 NAS 或家庭服务器通过 Docker Compose 24 小时常驻，Web 控制台查看执行回执"
+   ]
+  },
+  "sha": "b0403e42e3b1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2362eef5cd5c": {
+  "identity": {
+   "one_liner": "基于 three.js 的浏览器端值班主题第一人称射击游戏",
+   "review": "一款以线上值班为题材的 FPS 浏览器游戏：玩家在十个事故、四台主机中击杀导致故障的进程类敌人，结束后生成基于实际操作的事后复盘。 weapons 设计为 kill/grep/rm 等命令，血量对应 error budget。支持本地 npm 构建运行，附带统计服务器、排行榜与部署脚本；整个游戏由 Claude Fable 5.2 依据单条提示生成。",
+   "highlights": [
+    "武器与机制映射运维概念：kill -15/-9、grep -r、rm -rf、429 限流、error budget、Q/RMB 实现 3 秒回滚",
+    "提供按严重度分级的排行榜与世界统计数据，统计服务器会拒绝不合法的上报",
+    "包含自动性能降分辨率、无头 FPS 测量脚本与端到端测试（autopilot 跑完全部事故）"
+   ],
+   "use_cases": [
+    "浏览器中直接游玩，键盘鼠标操作，手机可观看 autopilot 并查看排行榜",
+    "作为 AI 从单条提示生成完整游戏（含统计服务、部署、仓库）的案例参考",
+    "本地克隆构建运行或通过 deploy.sh 部署到 nginx + systemd 环境"
+   ]
+  },
+  "sha": "2362eef5cd5c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3763,5 +3763,316 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c902a6cdba48": {
+  "identity": {
+   "one_liner": "Dokku 官方 PostgreSQL 服务插件，以容器方式提供数据库服务",
+   "review": "dokku-postgres 是 Dokku PaaS 的官方 PostgreSQL 插件，用于在 Dokku 服务器上创建和管理 PostgreSQL 数据库服务实例。通过 dokku plugin:install 安装，要求 dokku 0.35.x+ 与 docker 1.8.x。提供 create、backup、app-links 等命令子集，创建服务时可指定后端（docker 或 compose）、镜像版本、环境变量等参数。适合在 Dokku 上部署应用并需要配套 PostgreSQL 的用户。",
+   "highlights": [
+    "提供 postgres:create 等命令管理 PostgreSQL 服务实例，默认安装 postgres 19.0",
+    "支持备份到 S3 存储桶，可通过 backup-auth 配置 AWS 认证",
+    "创建服务时可选择 docker 或 compose 后端，并自定义镜像、版本与环境变量"
+   ],
+   "use_cases": [
+    "在 Dokku 托管的应用需要 PostgreSQL 数据库时创建和管理服务实例",
+    "通过 S3 备份命令对数据库服务进行定期备份",
+    "需要为服务容器配置自定义镜像版本、网络或标签的部署场景"
+   ]
+  },
+  "sha": "c902a6cdba48",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23824b0f4e99": {
+  "identity": {
+   "one_liner": "基于 S3 兼容对象存储的持久化实时流服务，提供 HTTP 与 Kafka 协议接入。",
+   "review": "PicoMQ 用 Rust 实现，在 S3 兼容对象存储上运行持久化流，通过 HTTP（含 Pico 协议与 Durable Streams）及 Kafka 协议对外提供服务，供需要流式数据读写的开发者使用。部署可用 cargo 安装 pico CLI 或 Docker Compose，元数据支持 SQLite 或 Postgres，单节点与双节点均有示例；默认关闭认证，非回环绑定需显式开启。",
+   "highlights": [
+    "提供 HTTP（Pico 协议、Durable Streams）与 Kafka 协议前端",
+    "基于 S3 兼容对象存储，元数据支持 SQLite 与 Postgres",
+    "包含 pico CLI，支持创建、追加（批量）、读取流，各配置项均有 PICO_* 环境变量等价物"
+   ],
+   "use_cases": [
+    "需要通过 HTTP 或 Kafka 客户端读写持久化流的场景",
+    "使用已有 Postgres 与对象存储搭建流服务的场景（harness/byo）",
+    "单机本地开发（SQLite + file:// 存储的双节点 compose 示例）"
+   ]
+  },
+  "sha": "23824b0f4e99",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e51f30c920cd": {
+  "identity": {
+   "one_liner": "跨平台 SQL Server 执行计划分析器，GUI + CLI，内置 MCP 服务器",
+   "review": "Performance Studio 是一个解析 .sqlplan XML 的 SQL Server 执行计划分析工具，提供 Avalonia 桌面 GUI 和 planview CLI 两种形态，面向开发者和 DBA。它内置 30 条分析规则（内存授予、行数估算偏差、缺失索引、TempDB 溢出、参数嗅探等），支持 Query Store 集成、计划对比，并通过内置 MCP 服务器供 AI 工具调用。预构建二进制自包含运行时，文件离线分析无需连接 SQL Server。",
+   "highlights": [
+    "解析 .sqlplan XML，内置 30 条分析规则，输出带严重级别（Info/Warning/Critical）、节点 ID 与上下文的警告",
+    "提供桌面 GUI（计划树、Plan Insights、计划对比、Query Store 抓取）和 dotnet tool 形式的 CLI，支持 JSON/compact 输出与 repl 交互模式",
+    "内置 stdio MCP 服务器，支持 GCF 紧凑输出格式，MCP 与本地模式共享 16 MiB 文件、2 并发打开、32 会话的资源限制"
+   ],
+   "use_cases": [
+    "离线分析从 SSMS 或其他工具保存的 .sqlplan 文件",
+    "在 CI 流水线中通过 dotnet-tools.json 固定版本运行 CLI 计划检查",
+    "通过 MCP 服务器让 Claude Code 等 AI 客户端读取、分析、对比执行计划"
+   ]
+  },
+  "sha": "e51f30c920cd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "17d0d6f13883": {
+  "identity": {
+   "one_liner": "Go 类型安全 ORM，以字段指针作为列引用，编译期检查且无需代码生成",
+   "review": "ant 是面向 Go 开发者的 ORM，通过将数据库列表示为结构体字段指针，使条件、关联、投影等查询在编译期得到检查，不需要 ent/sqlc 那样的代码生成步骤。支持 PostgreSQL、MySQL、MariaDB、SQLite 和 SQL Server，提供变更跟踪、批量加载、保存点和迁移工具。需要 Go 1.27 及以上版本以支持泛型方法；目前处于 pre-1.0，核心查询 API 已冻结，其余部分仍可能变动。",
+   "highlights": [
+    "提供编译期检查的查询能力，覆盖条件、join、投影、聚合、子查询、CTE 和窗口函数；配合 antvet 分析器可经 go vet、golangci-lint 或 GitHub Action 运行",
+    "支持变更跟踪（SaveChanges 只写变更列）、Include 批量加载一对一/一对多/多对多关系、事务保存点、隔离级别、读写副本、软删除、乐观并发控制和全局过滤器",
+    "迁移为普通 SQL，由 diff 从结构体生成、drift 与数据库比对校验；支持 PostgreSQL、MySQL、MariaDB、SQLite 和 SQL Server"
+   ],
+   "use_cases": [
+    "需要在编译期发现列名拼写或类型错误、且不愿引入代码生成流程的 Go 数据库应用",
+    "需要变更跟踪、整图写入（Upsert、MERGE、COPY、批量更新）和无条件 UPDATE/DELETE 防护的写入密集场景",
+    "依赖现有数据库结构或从 GORM、ent、sqlc 等迁移的项目，可用 drift 校验手工模型、并参考官方迁移指南"
+   ]
+  },
+  "sha": "17d0d6f13883",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3016bd7976fb": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL LISTEN/NOTIFY 的 Node.js 发布订阅库，带进程间锁",
+   "review": "",
+   "highlights": [
+    "提供断线自动重连，重试上限与延迟可配置",
+    "提供进程间锁（singleListener 默认开启），锁机制复用同一连接的 LISTEN/NOTIFY，不额外占用资源",
+    "消息载荷按 JSON 解析，支持 'message' 全局事件与 pubSub.channels 按频道事件两种处理方式；lockSetup: 'ensure' 以单事务加 advisory lock 方式初始化锁，避免多进程同时启动时的死锁"
+   ],
+   "use_cases": [
+    "多进程实例部署时需保证仅一个进程接收数据库通知的场景",
+    "通过数据库触发器或应用层调用 notify 发布事件，供订阅方处理如 UserChanged、OrderCreated 等频道消息",
+    "在已有 PostgreSQL 依赖的 Node 应用中复用数据库作为通知通道，无需引入额外消息中间件"
+   ],
+   "softened": [
+    "review:『优雅』置空"
+   ]
+  },
+  "sha": "3016bd7976fb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d63201648a4": {
+  "identity": {
+   "one_liner": "私有网络内自托管文本与文件中转服务，Go 单服务器内置 Web 应用",
+   "review": "Ferry 是一个部署在可信私有网络上的自托管中转工具，用 Go 编写并自带 Web 应用，设备通过浏览器即可互发文本、链接与文件，历史和原始文件保存在服务器端（SQLite 存储）。可通过 Docker Compose 快速部署，另有可选的 iOS/Android 原生客户端。注意它仅提供纯 HTTP，不包含云账户和自动剪贴板监听，发布镜像有 64 MiB 单文件限制。",
+   "highlights": [
+    "内置 Web 应用，任何浏览器即可作为客户端收发文本、链接与文件，历史与原始文件保留在服务器",
+    "支持搜索、收藏、标签、过滤器与共享时间线，可整组导出并保留原始附件",
+    "提供作用域 API 令牌与可选 Agent 时间线；支持本地主题、显示时区、应用锁与通知"
+   ],
+   "use_cases": [
+    "同一局域网内的电脑与手机之间互传文本、链接、照片和文件",
+    "Homelab 环境中搭建本地设备共享的内容时间线与文件存档",
+    "通过 API 令牌接入自有工具，实现程序化的内容收发"
+   ]
+  },
+  "sha": "7d63201648a4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb8dbd8ec87d": {
+  "identity": {
+   "one_liner": "自托管的公司知识记忆服务器，通过 MCP 按用户权限向 AI 代理提供检索结果。",
+   "review": "Prisma Memory 是一个自托管的 Docker Compose 服务器，用于存储公司文档和会议记录，经后台流水线生成摘要、事件与可检索段落，供 AI 代理经 MCP 查询。每条记录归属空间并标记数据级别，代理按其用户权限获取答案并附来源。运行需 Linux 服务器（7 GiB 内存、20 GiB 磁盘）、PostgreSQL 16 + pgvector 及可选的聊天/嵌入模型；内置 PDF 读取器不支持纯图片页面。",
+   "highlights": [
+    "每条记录按空间与数据级别（开放/封闭）管理权限，代理以所属用户的权限检索；管理员可管理访问但不读取记录内容",
+    "后台流水线将记录转为摘要、事件与决策摘录；默认支持关键词检索，接入嵌入模型后支持语义检索，答案标注引用来源",
+    "代理经外部网关以 MCP（Streamable HTTP）接入，外部主机仅存开放记录副本；支持 LDAP/OpenID Connect 登录、审计日志、模型调用预算及五种界面语言"
+   ],
+   "use_cases": [
+    "需要团队多个 AI 代理共享公司文档、会议决策记录并按员工权限隔离访问",
+    "要求自托管、指定自有模型端点（OpenAI 兼容、Anthropic、Gemini 等）并按数据级别限制可用的模型服务",
+    "通过 LDAP/OpenID Connect 对接企业目录，为员工代理与脚本/服务（密钥）提供统一检索入口"
+   ]
+  },
+  "sha": "cb8dbd8ec87d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c76aaf6ee450": {
+  "identity": {
+   "one_liner": "Go 后端与 AI Agent 求职学习仓库，按阶段组织文档、可判练习与面试追问链",
+   "review": "GoCampus 是一个面向 Go 后端与 AI 应用（RAG/Agent）岗位求职的学习仓库，以 Go 为主线语言。内容按阶段到栏目到篇章组织，每篇附前置要求、产出与验收动作；练习通过 go test 判定，实验环境基于 Docker Compose（MySQL、Redis、Kafka 等）。文档站使用 VitePress 构建，作者明确说明不适合寻找现成业务脚手架的读者。",
+   "highlights": [
+    "包含 389 篇文档、128 道可判练习与 481 个测试用例，练习通过 judge.sh 判定",
+    "覆盖 Go 底层原理、MySQL/Redis/Kafka/K8s、架构演进实验及 RAG/Prompt/Multi-Agent 等 AI 应用专题",
+    "文档站基于 VitePress 1.6，支持全文搜索、暗色模式、Artalk 评论与划线批注，构建期含死链校验"
+   ],
+   "use_cases": [
+    "准备 Go 后端、基础架构或 AI 应用岗位的实习与校招学习路径",
+    "通过 Docker 实验环境复现 MySQL 主从、Redis 哨兵、etcd 集群等组件实验",
+    "按阶段运行带测试判定的 Go 代码练习并查阅配套面试追问链"
+   ]
+  },
+  "sha": "c76aaf6ee450",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "efa79f6d65f5": {
+  "identity": {
+   "one_liner": "自托管的语音、视频、屏幕共享与聊天服务，Go 单进程服务器加 PostgreSQL。",
+   "review": "noXa 是一个自托管的语音、视频、屏幕共享与聊天应用，面向需要在自控服务器上组织语音社区的人群。服务器为单个 Go 进程配合 PostgreSQL，通过 Docker Compose 部署；客户端包括 Windows x64 桌面程序和可安装的 Web/PWA 应用。需注意：私聊与频道语音视频为端到端加密，而频道聊天与论坛帖子仅服务器端可读，桌面端仅发布 Windows 构建。",
+   "highlights": [
+    "支持语音频道（按键说话/语音激活）、摄像头与屏幕共享、私聊、私人群组和论坛，音频使用 Opus 编码",
+    "私聊、私人群组、频道语音视频、屏幕共享和私人通话采用端到端加密，全部连接使用 TLS 1.3",
+    "提供 Webhook、ServerQuery 文本协议、gRPC 和事件 WebSocket 用于自动化集成，服务器镜像发布于 linux/amd64 与 linux/arm64"
+   ],
+   "use_cases": [
+    "在自控服务器上为游戏队伍或社区搭建带角色与频道权限的语音频道",
+    "需要端到端加密私聊、私人通话和屏幕共享的沟通场景",
+    "通过 ServerQuery、gRPC 或事件 WebSocket 编写机器人或管理工具"
+   ]
+  },
+  "sha": "efa79f6d65f5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a272f8997631": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 node:sqlite 的英语词典 REST API 服务",
+   "review": "Xoctionary 是一个英语词典 API，使用 Next.js 路由处理器和 Node.js 内置 node:sqlite 模块访问 SQLite 数据库。提供精确查词、搜索过滤、随机词条、统计和健康检查端点，使用 Zod 做请求校验，带版本化路径 /xpi/v1。运行需 Node.js 20+，限定教育、个人与非商业用途，词典数据来自 CloudBytes Academy 开源数据。",
+   "highlights": [
+    "提供 /xpi/v1 版本化 REST 端点：精确查词、按前缀搜索、按词性过滤、排序分页、随机词条、统计、健康检查及 OpenAPI 输出",
+    "使用 Zod 校验请求参数、参数化 SQLite 查询，并包含按客户端和路由的速率限制、CORS、安全头与请求 ID 跟踪",
+    "通过 Node.js 内置 node:sqlite 模块访问 SQLite 数据，无需额外数据库依赖，支持 npm 或 bun 安装运行"
+   ],
+   "use_cases": [
+    "为应用或学习工具集成英语单词查询、搜索与分页功能",
+    "本地开发后自托管部署（如 Vercel 或其他 Node.js 兼容平台），提供机器可读 OpenAPI 契约供客户端生成",
+    "通过统计与健康检查端点监控词条总量及服务就绪状态"
+   ]
+  },
+  "sha": "a272f8997631",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e3bd591dab0f": {
+  "identity": {
+   "one_liner": "在系统上安装并配置 PostgreSQL 的 Ansible 角色。",
+   "review": "这是一个 Ansible 角色，用于在目标系统上安装和配置 PostgreSQL。使用时需配合依赖角色（bootstrap、buildtools、epel、python_pip）完成系统准备，变量默认值定义于 defaults/main.yml。README 附带 molecule 测试用例；要求 ansible-core 2.20 及以上，已在 Alpine、EL、Debian、Fedora、Ubuntu、openSUSE 容器镜像上测试。适合需要以 Ansible 自动化部署 PostgreSQL 的运维场景。",
+   "highlights": [
+    "提供 Example Playbook 示例，并在每次 push、pull request 和 release 时通过 molecule 测试",
+    "支持在 Alpine、EL、Debian、Fedora、Ubuntu、openSUSE 等容器镜像上运行",
+    "依赖 robertdebock 系列角色（bootstrap、buildtools、epel、python_pip）完成系统准备"
+   ],
+   "use_cases": [
+    "用 Ansible Playbook 在多台主机上批量安装和配置 PostgreSQL",
+    "集成到 molecule 驱动的 CI 流程中验证 PostgreSQL 部署",
+    "作为 robertdebock 兼容角色体系中的一环组合构建服务器配置"
+   ]
+  },
+  "sha": "e3bd591dab0f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3d8d173689d8": {
+  "identity": {
+   "one_liner": "自托管数据治理层，跨40+数据源提供原地行级安全、列掩码与MCP管控。",
+   "review": "Classifyre 是一个 Apache-2.0 的自托管数据治理工具，在不迁移数据的前提下对 PostgreSQL、Oracle、Iceberg、Delta Lake 等 41 种内置数据源实施行过滤和多级 PII 掩码，并通过 Postgres TLS/ODBC 网关向 Power BI、Excel 等 BI 客户端提供受治理的查询访问。支持以 MCP 向 LLM 代理暴露数据并继承调用者身份的掩码规则，内置正则、Python、本地 CPU 模型的 PII/密钥扫描与 ODCS v3.2 数据契约检查。Docker 一条命令可运行；查询由内置 DuckDB 工作线程执行，适合千万行级的分析切片，不用于替代 PB 级 ETL 计算，且策略仅约束经过该层的查询。",
+   "highlights": [
+    "支持 41 种内置连接器及 Python 自定义连接器 SDK，覆盖数据库、湖仓、对象存储、SaaS 等 40+ 数据源，无需复制或迁移数据",
+    "提供多级 PII 列掩码（抹除、后四位、加盐哈希、置空、隐藏）与行级过滤，并支持经 MCP 向 Claude、ChatGPT 等 LLM 代理暴露数据时继承调用用户的 IdP 掩码规则",
+    "内置 PostgreSQL TLS SQL 网关供 Power BI、Excel、Tableau、DBeaver 等客户端连接；PII/密钥检测可使用正则、Python、本地 CPU 模型或私有 LLM，数据不出本地网络"
+   ],
+   "use_cases": [
+    "在异构或本地化部署（PostgreSQL、Oracle、Iceberg、Delta、S3 等）的数据栈上统一实施行级安全与列掩码策略",
+    "为 Power BI、Excel、Tableau 等 BI 与电子表格工作流提供带个人时效 TLS 凭据的受治理数据访问",
+    "让 AI 代理通过 MCP 受控读取数据库与治理数据集，并按调用者身份自动应用行过滤与掩码"
+   ]
+  },
+  "sha": "3d8d173689d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bff4db90d9ba": {
+  "identity": {
+   "one_liner": "零依赖多智能体编码确定性内核，以干净检出的 Receipt 验证合并提交。",
+   "review": "Self-Loop 是基于 node:sqlite（WAL 模式）与 Git read-tree/merge-tree 构建的约 15,006 行零依赖 Node.js 内核，面向使用多个编码智能体（Claude Code、Codex 等）的开发者。核心机制是只有内核在隔离的干净检出中铸造 Receipt，智能体的自我报告不能推进提交；它跟踪 4Q 四项指标，提供 intent 意图协商、失败矩阵聚类去重、promote/push 受控发布等命令。要求 Node.js >= 22.14.0 与 Git；PreToolUse 守卫仅检查工具请求，无法沙箱同用户进程。",
+   "highlights": [
+    "零 npm 运行时依赖，内核约 15,006 行，基于内置 node:sqlite 与 Git 实现",
+    "仅在干净隔离检出中由内核铸造 Receipt，按内容寻址 SHA-256 输入闭包缓存，波动探针自动隔离",
+    "提供 intent 意图协商命令族（sense/charter/seal/audit）与失败矩阵根因聚类，共享失败签名只派发一个 builder 并自动关闭同类工单"
+   ],
+   "use_cases": [
+    "多个编码智能体并行处理批量 bug 报告时的根因聚类与重复派发削减",
+    "需要以可复现探针结果而非智能体自述来决定提交能否晋升的验证流程",
+    "需要高影响变更经 charter/Owner 签名确认后再注册执行的意图协商场景"
+   ]
+  },
+  "sha": "bff4db90d9ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f42430da56f": {
+  "identity": {
+   "one_liner": "纯 PHP + SQLite 的多语言摄影师作品集网站与后台管理系统，无需构建步骤。",
+   "review": "该项目为摄影师提供多语言作品集网站和 PHP 后台面板，前台包含全屏幻灯首页、项目展示（展览视图/联系表视图）、关于与联系表单等页面。后台提供作品编辑器、故事画布、媒体库（上传自动转 AVIF/WebP 并读取 EXIF）、18 种语言管理与翻译对照表。部署只需将整个文件夹复制到服务器并打开 /admin/，数据库在首次请求时自动创建，可选切换 MySQL。",
+   "highlights": [
+    "支持 18 种站点/后台语言，每种语言拥有独立地址与页面名，支持从右到左布局和带搜索框的语言菜单",
+    "媒体库支持拖放批量上传、文件夹、EXIF 过滤、世界地图分组，上传自动转换为 AVIF/WebP，删除前提示图片使用位置",
+    "提供 26 种布局模板与设计编辑器，改动以草稿保存并支持回退最近三次发布的外观"
+   ],
+   "use_cases": [
+    "摄影师在虚拟主机（cPanel/共享主机）上自行部署个人作品集网站",
+    "需要多语言（含阿拉伯语、乌尔都语等 RTL 语言）展示项目的纪实摄影站点",
+    "本地开发环境快速试运行（./start.sh 或 PHP 内置服务器）"
+   ]
+  },
+  "sha": "7f42430da56f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

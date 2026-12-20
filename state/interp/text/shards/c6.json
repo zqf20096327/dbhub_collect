@@ -4206,5 +4206,378 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0e03253eecc4": {
+  "identity": {
+   "one_liner": "Steve Yegge's beads 的 Rust 移植版，本地 SQLite + JSONL 的问题跟踪器",
+   "review": "br 是 Steve Yegge 的 beads 冻结在经典 SQLite + JSONL 架构上的 Rust 移植，命令名 br 以区别于原版 bd。它面向需要在仓库内做本地优先问题跟踪的开发者和 AI 代理工作流：问题存于 .beads/ 下的 SQLite，写操作默认自动导出 JSONL 供 git 协作，工具本身不自动 commit/push/pull、不装钩子、无后台服务。安装支持 curl 脚本、Homebrew 和 Scoop。",
+   "highlights": [
+    "所有命令支持 --json 机器可读输出，另支持 TOON、Plain、Quiet 等输出模式并自动检测",
+    "问题数据存于 .beads/ 目录（SQLite 数据库 + issues.jsonl 导出），不自动执行 git commit/push/pull、不安装钩子、不运行后台服务",
+    "支持依赖感知的问题跟踪、br ready 可查看可执行项、提供 sync/doctor/recovery 等同步与恢复命令"
+   ],
+   "use_cases": [
+    "离线环境下在本地仓库内跟踪带依赖关系的问题和任务",
+    "AI 编码代理通过 --json 输出读取和管理问题队列",
+    "通过 JSONL 文件的 git 提交与合并实现多人协作的问题同步"
+   ]
+  },
+  "sha": "0e03253eecc4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81cdb4b4e0e3": {
+  "identity": {
+   "one_liner": "EF Core 查询计划调试器可视化工具，支持 VS/VS Code/Rider/LINQPad",
+   "review": "该项目提供调试器可视化扩展，用于在 Visual Studio、VS Code、JetBrains Rider 和 LINQPad 中直接查看 EF Core 查询的执行计划，支持 SQL Server、PostgreSQL、SQLite、MySQL 和 Oracle。调试时悬停查询即可查看计划（会强制执行查询）。要求 EF Core 7 及以上，各平台有各自的版本要求；Visual Studio 版存在执行超时和与 Application Insights 冲突的已知问题。",
+   "highlights": [
+    "支持 SQL Server、PostgreSQL、SQLite、MySQL、Oracle 五种数据库的查询计划显示",
+    "提供 Visual Studio、VS Code、Rider 扩展和 LINQPad NuGet 包四种安装形式",
+    "LINQPad 版可列出 SQL Server 缺失索引并一键创建，可共享计划到 Paste The Plan 或 explain.dalibo.com"
+   ],
+   "use_cases": [
+    "调试 EF Core 应用时查看 LINQ 查询生成的 SQL 执行计划",
+    "在 LINQPad 中通过 DumpPlan() 检查 IQueryable 计划及建议索引",
+    "将查询计划共享到 Paste The Plan/explain.dalibo.com 进行分析"
+   ]
+  },
+  "sha": "81cdb4b4e0e3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd06b0454569": {
+  "identity": {
+   "one_liner": "Windows 桌面上的 SQL Server 数据库管理工具套件，含模式比较、SQL 优化与数据导出",
+   "review": "Quest Toad For SQL Server 是 Quest Software 出品的商业软件（本仓库为其参考页，MIT 许可发布），运行于 Windows 10/11，面向 SQL Server 开发者与 DBA。提供连接实例后的查询编辑、两库 Schema Compare（含差异勾选同步）、基于执行计划的索引与重写建议，以及结果网格直出 XLSX/CSV。README 未覆盖具体安装步骤细节，功能随版本可能不同。",
+   "highlights": [
+    "提供连接对话框、资源管理器树与查询编辑器，F5 执行 SQL，支持断点与格式化",
+    "内置 Schema Compare，以差异网格展示对象差异并支持勾选同步",
+    "SQL 优化器分析执行计划，返回推荐索引与重写后的 SQL；结果可导出 XLSX/CSV"
+   ],
+   "use_cases": [
+    "比较源库与目标库的 schema 差异并同步对象变更",
+    "对慢查询进行优化分析，查看索引与重写建议",
+    "将查询结果导出为 Excel 或 CSV 文件"
+   ]
+  },
+  "sha": "bd06b0454569",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a079ce203a3": {
+  "identity": {
+   "one_liner": "将多个已使用的 AI 编程代理汇聚到单一聊天界面的桌面应用",
+   "review": "MADRE 把 Codex、Claude Code、Gemini、Cursor、OpenCode 和 Grok 集合到项目内的一个聊天界面中。自 1.1.6 起仅以应用形式分发，可从 madre.run 下载，支持 Mac、Windows（Microsoft Store）和 Linux，个人使用免费。本仓库仅保留至 1.1.5 的代码，不再更新；npm 包停留在 1.1.5。历史许可证为 BSL 1.1（1.1.0–1.1.5）和 AGPL v3（1.0.2–1.0.5），模块市场与开发指南仍开放。",
+   "highlights": [
+    "在同一聊天界面中接入 Codex、Claude Code、Gemini、Cursor、OpenCode 和 Grok",
+    "提供 Mac、Windows（Microsoft Store）和 Linux 客户端下载，个人使用免费",
+    "模块市场与模块开发指南保持开放"
+   ],
+   "use_cases": [
+    "在单个界面内与多个 AI 编程代理交互",
+    "在项目目录环境中运行 AI 会话",
+    "查阅或开发 MADRE 模块"
+   ]
+  },
+  "sha": "3a079ce203a3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63f9ad26fee4": {
+  "identity": {
+   "one_liner": "自托管的 SofaScore 数据抓取平台，支持 21 项运动数据的抓取与多格式导出",
+   "review": "sofascore_scraper 是一个自托管的数据平台，用于跟踪并下载 SofaScore 上联赛、球队、球员和单场比赛的历史数据，覆盖 21 项运动。它提供 Python 库、ssc 命令行、HTTP API 和 Web 界面四种使用方式，可将数据导出为 CSV、JSONL、Parquet 或 SQLite。默认限速 5 请求/秒并带熔断机制；该工具为非官方项目，需自行处理 SofaScore 的访问限制，Linux 和 Docker 为官方支持平台。",
+   "highlights": [
+    "支持 21 项运动，可按联赛、球队、球员或单场比赛添加跟踪，并按运动或按跟踪项选择下载的数据类型",
+    "提供 Python 库、ssc 命令行（JSON 输出与语义化退出码）、版本化 HTTP API（/api/v1）和 Web 界面四种接口",
+    "数据存储为压缩原始载荷加可重建的 SQLite 目录，导出支持 CSV、JSONL、Parquet 和 SQLite，并含备份恢复与事件日志/webhook 通知"
+   ],
+   "use_cases": [
+    "自建本地数据库，定期同步（ssc sync 配合 systemd 定时器）跟踪联赛或球队的比赛数据",
+    "为分析和自动化流程导出结构化数据集（比赛、赔率、积分榜等）到 CSV/JSONL/Parquet/SQLite",
+    "通过 HTTP API 或 CLI 集成到服务器脚本与程序中，获取比赛统计、阵容、事件等数据切片"
+   ]
+  },
+  "sha": "63f9ad26fee4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "57f889fd917c": {
+  "identity": {
+   "one_liner": "监控 AI CLI 进程出站网络连接并按提供商标注的观察器",
+   "review": "rano 是一个网络观察工具，用于追踪 Claude Code、Codex CLI、Gemini CLI 及其子进程持有的 socket。它轮询 Linux /proc 或 macOS libproc 将连接映射到 PID，按 anthropic/openai/google 标注归属，支持终端实时输出与 SQLite 历史记录。基于轮询机制，轮询间隔内开关的连接会被漏检；不支持抓包或 TLS 解密分析。",
+   "highlights": [
+    "轮询 Linux /proc 或 macOS libproc，将 socket 映射到 PID 并自动跟踪子进程",
+    "将观察到的端点标注为 anthropic、openai、google 或 unknown 提供商",
+    "支持 SQLite 日志记录、终端实时统计及 JSON/pretty 输出"
+   ],
+   "use_cases": [
+    "开发或审计期间观察 AI CLI 工具的网络连接行为",
+    "查询 AI 进程历史连接记录的聚合视图",
+    "以较低权限监控进程级 socket 归属（PTR 模式）"
+   ]
+  },
+  "sha": "57f889fd917c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6ac98aa7e006": {
+  "identity": {
+   "one_liner": "基于 ASP.NET Core、React 与 Expo 的电子书阅读器，支持划词解释与 AI 助手讨论",
+   "review": "TextStack 是一个用于阅读技术类书籍的开源阅读器，提供 Web 端和 Android 端，也支持自托管。核心机制包括：划词获取结合书籍上下文的解释或翻译，查过的单词保存原句并按间隔重复复习；它同时实现为 MCP 服务器，可接入 ChatGPT、Claude 等助手阅读、讨论并把结论回存书中。支持 EPUB、MOBI、AZW3、FB2、CBZ、PDF 格式，许可为 AGPL v3。",
+   "highlights": [
+    "支持上传 EPUB、MOBI、AZW3、FB2、CBZ、PDF 格式书籍，阅读器包含主题、字体、书签、高亮、阅读统计、朗读（可调语速）等功能",
+    "划词生成考虑书籍上下文的解释或翻译；查过的单词连同原句以间隔重复方式复习",
+    "实现为 MCP 服务器，外部 AI 助手可搜索书库、读取当前章节，并将结论以洞察、高亮、章节回顾和词汇形式保存（章节回顾与词汇需用户确认后写入）"
+   ],
+   "use_cases": [
+    "在 Web 或 Android 端离线阅读自有电子书，跨设备同步阅读进度",
+    "阅读过程中查询难懂词句并按间隔重复复习生词",
+    "将个人书库接入 ChatGPT、Claude 或 Cursor 等助手，讨论章节内容并保存结论"
+   ]
+  },
+  "sha": "6ac98aa7e006",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c7d0e5af4e0": {
+  "identity": {
+   "one_liner": "管理并查询 Weaviate 向量数据库的 VS Code 扩展，内置 GraphQL 界面",
+   "review": "Weaviate Studio 是一个 VS Code 扩展，用于在编辑器内连接、管理和查询 Weaviate 向量数据库，支持本地、自托管与云端实例。功能包括多连接管理、数据浏览与编辑、基于 Monaco 的 GraphQL 编辑器、生成式搜索及备份恢复。项目提供 Docker sandbox 便于本地试用；RBAC 与 API 密钥过期功能要求 Weaviate 1.41+ 且为企业版能力。",
+   "highlights": [
+    "支持同时连接多个 Weaviate 实例（本地、自托管、云端），凭据经 VS Code secret storage 存储",
+    "Data Explorer 提供 Text/Object/Hybrid 等 4 种向量搜索模式、过滤构建器、行编辑及 JSON/CSV 导入导出",
+    "内置 Monaco GraphQL 编辑器，提供 schema 感知的查询模板、自动补全（进行中）与错误高亮"
+   ],
+   "use_cases": [
+    "在 VS Code 内浏览 schema、运行 GraphQL 查询并以表格/JSON 查看结果",
+    "使用聊天式界面对一个或多个集合执行 RAG 生成式搜索，查看带来源标注的上下文对象",
+    "通过 filesystem/S3/GCS/Azure 后端创建、监控和恢复备份，或管理用户、角色与权限"
+   ]
+  },
+  "sha": "5c7d0e5af4e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5268454e0f8": {
+  "identity": {
+   "one_liner": "基于 Mongo Scala Driver 的 DAO 模式封装库，用于简化 Scala 访问 MongoDB",
+   "review": "该库在 mongo-scala-driver（5.x）之上提供 DAO 模式封装，面向 Scala 2.13 与 Scala 3（3.9+）开发者。通过 application.conf 配置连接，以 DAO 对象操作集合与 GridFS，方法返回 Observable，可用 result() 等辅助方法等待结果。版本发布于 Maven Central，测试基于 Docker 运行的 MongoDB 实例。",
+   "highlights": [
+    "支持 GridFS 的 DAO 模式，可从 InputStream 上传、下载到 OutputStream",
+    "提供 Reactive Streams 支持、变更流、分页、集合间关系及 SQL/JDBC 与 Lucene 查询语言",
+    "基于 Circe 的 case class 自动编解码转换"
+   ],
+   "use_cases": [
+    "Scala 项目中以 DAO 模式操作 MongoDB 集合的 CRUD 场景",
+    "需要 GridFS 文件上传下载的场景",
+    "通过配置文件快速建立 MongoDB 连接并编写 munit 测试的场景"
+   ]
+  },
+  "sha": "d5268454e0f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5b51f883b0c2": {
+  "identity": {
+   "one_liner": "主题聚焦爬虫，先打分再抓取，并用实时图与事件回放呈现过程",
+   "review": "CrawlViz 是一个面向研究用途的单进程 asyncio 主题爬虫，在抓取前用本地 embedding 与按预算调用的 LLM 对候选链接打分，并记录每个决策的依据。爬取任务以 Pydantic 校验的 JSON blueprint 描述，前端可实时渲染图并回放历史。项目定位为单机研究/作品集场景，持久化用本地 SQLite，不支持分布式。",
+   "highlights": [
+    "两级打分级联：本地 embedding 对全部链接评分，仅中间置信度区间内按预算抽样送 LLM",
+    "进程内 pub/sub 事件总线（57 个类型化事件）将抓取、抽取、打分、优先级与导出拆为独立流水线",
+    "前端状态为事件日志上的纯 reducer，支持基于检查点的任意时刻回放"
+   ],
+   "use_cases": [
+    "围绕特定主题从种子页面进行语义过滤的网络爬取",
+    "观察与回放爬取过程，检查单个链接的打分依据与流水线耗时",
+    "无密钥或网络环境下通过 offline_demo blueprint 演示限流退避与预算耗尽行为"
+   ]
+  },
+  "sha": "5b51f883b0c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3240b11789f": {
+  "identity": {
+   "one_liner": "基于 Python 与 SQLite 数据的伴生植物关系可视化网页应用",
+   "review": "CPlant 提供一个包含 180 种蔬菜、果树与香草的目录，约 1500 条植物间关系和 78 份病虫害资料。用户可在浏览器中组建植物生态系统，查看互助与互害关系图、地面布局规划和播种月历，每条数据附带来源与置信度。界面支持西班牙语、英语和法语，可在移动端使用，也可下载后离线运行。适用于规划菜园、教学演示及查阅植物搭配信息的园艺爱好者。",
+   "highlights": [
+    "内置约 180 种植物目录、约 1500 条关系与 78 份病虫害资料，每条数据标注来源与置信度等级",
+    "提供生态系统关系图、按图自动布局的种植平面图、以半月为粒度的播种/采收月历及按霜冻日期的相对周历",
+    "支持生态系统导出/导入 JSON 与链接分享，可用 Python 脚本将 SQLite 与 CSV 数据生成单文件离线 HTML（约 1.8 MB）"
+   ],
+   "use_cases": [
+    "规划菜园或小地块时查看植物间互助与互害关系并安排种植位置",
+    "按西班牙官方来源或霜冻日期查询播种、移栽与采收时间",
+    "查询病虫害的症状、防治方法及其与植物关系的关联信息"
+   ]
+  },
+  "sha": "a3240b11789f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a7c71926ae2": {
+  "identity": {
+   "one_liner": "开源 B2B/B2C 电商平台，模块化架构基于 Fastify 与 Next.js",
+   "review": "Endora Commerce 是一个 MIT 许可的开源电商平台，通过 Fastify + MikroORM 后端、React 管理后台和 Next.js 店面运行，面向 B2B 场景提供询价（RFQ）、客户组织、信用额度、多租户与多渠道能力。每个业务能力都是可安装、可关闭或替换的模块。项目不含在线支付网关与快递集成，这些以商业模块形式提供，免费层保留支付与发货抽象接口供第三方实现适配器。安装需 Node.js ≥ 22.22.2 与 Docker Compose v2。",
+   "highlights": [
+    "业务能力以模块形式提供，可在管理后台开关模块且不丢失数据，支持自定义模块扩展",
+    "包含商品目录（含组织定价）、询价单、快速下单、信用额度支付、页面与邮件构建器、多租户/渠道/货币等内置能力",
+    "安装器生成独立 pnpm workspace，API、管理后台与店面可分别独立构建部署，支持 --only 参数分机运行"
+   ],
+   "use_cases": [
+    "单供应商 B2B 场景：数十万级 SKU 目录，每月数百询价与订单",
+    "需要 RFQ 询价、组织账户与信用额度结算的批发销售",
+    "已有 ERP/PIM/WMS 的团队，通过 erp_connector/pim_connector 层或 webhook 自行构建集成适配器"
+   ]
+  },
+  "sha": "3a7c71926ae2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6420ba3fdfc4": {
+  "identity": {
+   "one_liner": "监控 Steam 关注游戏打折并通过 Discord Webhook 发送提醒的 Python 机器人",
+   "review": "该工具以 Python 编写，用于监控 Steam 上指定游戏（含 DLC、包、捆绑包）的价格变动，在打折、达到目标价或历史最低价时向 Discord 频道推送消息，消息包含封面、价格、折扣幅度与 Steam 评测分数。面向有 Linux 服务器或终端环境的用户，支持 systemd 与 Docker 部署，单次请求可检查最多 100 个条目，需提供 Discord webhook 和可选的 IsThereAnyDeal API key。",
+   "highlights": [
+    "支持按商店链接、App ID 或名称搜索添加监控对象，可导入公开 Steam 愿望单并在后台模式下自动同步",
+    "同轮检测发现的促销最多按 10 条分组为一条消息，可设置最低折扣阈值，普通促销默认静音、目标价与历史最低价才发出通知",
+    "提供 --daemon 后台模式与 --once 单次模式（适配 cron），内置 systemd 与 Docker 配置，连续 3 次检查失败向 Discord 发警告，支持 healthchecks.io 心跳 URL，挂起检查 15 分钟后退出以便自动重启"
+   ],
+   "use_cases": [
+    "在 Linux 服务器上以 systemd 或 Docker 长期运行，定时监控游戏价格并通过 Discord 接收提醒",
+    "配合 cron 定时执行 --once 模式做单次价格检查",
+    "导入并自动同步公开 Steam 愿望单，跟踪其中游戏的促销与历史最低价"
+   ]
+  },
+  "sha": "6420ba3fdfc4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb3f50128017": {
+  "identity": {
+   "one_liner": "基于 Go 与 Vue 3 的自托管短链管理系统，含 GeoIP 分流与 WASM 插件机制",
+   "review": "ShortURL 用于自托管生成和管理短链，适合需要多用户管理的团队或个人部署者。后端为 Go（chi、GORM），默认 SQLite（WAL），配进程内 TTL+LRU 缓存；前端为 Vue 3 + Element Plus。支持随机/自定义短码、GeoIP 与 UA/Referer 规则、多目标分发策略及受控 WASM 插件。许可证为 MITNC-1.0，属 source-available，明确排除 Anthropic 及其关联方，且非 OSI 认可开源许可证。",
+   "highlights": [
+    "支持 single、round_robin、failover 三种分发模式，含加权轮询、存活探测与自定义正常状态码",
+    "提供 GeoIP 分流（GeoLite2-City、GeoCN 与 GeoLite2-ASN 合并库）及 UA/Referer 黑白名单规则",
+    "内置受控 WASM 插件宿主（Extism/Wazero），支持插件规则评估、自定义页面与人机验证"
+   ],
+   "use_cases": [
+    "通过 Docker 自托管部署短链跳转服务，按地域或 UA/Referer 规则分发访问",
+    "多用户短链管理场景，使用角色权限、API Key、操作审计与访问统计",
+    "需通过 WASM 插件扩展跳转逻辑的场景，如自定义中间页、人机验证、公共短链"
+   ]
+  },
+  "sha": "cb3f50128017",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1add48b90392": {
+  "identity": {
+   "one_liner": "自托管语音备忘录服务，用 whisper.cpp 在本机转录并整理录音",
+   "review": "Pocket Voice 是一个自托管的语音备忘录应用：通过浏览器或手机录音，由服务器上的 whisper.cpp 转录，音频不出服务器；AI 整理出标题、摘要及任务、日程、支出等内容，可归档到笔记、任务、日历等。支持导入 Apple 语音备忘录及常见音频格式。以单个 Go 二进制加 SQLite 文件运行，也可用 Docker 部署；浏览器使用麦克风需 HTTPS。适合想在自己服务器上保存和转录语音记录的个人或家庭实验室用户。",
+   "highlights": [
+    "支持 NVIDIA Parakeet（约 25 种欧洲语言）与 OpenAI Whisper（约 99 种语言）两种转录模型，模型首次选择时下载到 /data/models",
+    "可导入 Apple 语音备忘录、WhatsApp 语音笔记及 m4a、mp3、wav、ogg、opus、webm、flac 等音频文件",
+    "会议功能用 pyannote + WeSpeaker 模型在本地做说话人分离，支持立体声录制并生成摘要与行动项"
+   ],
+   "use_cases": [
+    "在手机上录音并将语音转成任务、日程和支出条目，归档到笔记、任务、日历应用",
+    "将已有的 Apple 语音备忘录或 WhatsApp 语音笔记导入服务器统一转录与检索",
+    "录制会议并通过本地说话人分离生成逐人发言记录与摘要"
+   ]
+  },
+  "sha": "1add48b90392",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "834c4c15cbaa": {
+  "identity": {
+   "one_liner": "Hermes 插件，本地 SQLite 库整合个人 DNA、健康与病历数据生成带引用的健康问答",
+   "review": "Caduceus 是 Hermes Agent 的一个插件（Apache-2.0，需 Hermes 0.23.0+），把 23andMe 等多家基因原始数据、Promethease 报告、Apple Health 导出和 FHIR R4 病历导入本机 SQLite 库，供代理调用 caduceus_capture/genome/trend/search 等工具，回答时逐条标注来源。安装无需 API 密钥；README 声明其输出非医疗建议，不涉及用药变更。",
+   "highlights": [
+    "支持读取 23andMe、AncestryDNA、MyHeritage、FamilyTreeDNA、Living DNA 原始数据、Promethease 报告、Apple Health 导出、Health Auto Export JSON 与 FHIR R4 JSON",
+    "数据存储于本机单个 SQLite 库，搜索、导入与报告本地运行，导入可后台执行、断点续传且重复导入不生效",
+    "提供内置研究监视（research-watch）、按用药开始日期前后的趋势对比，以及生成供医生查看的单页健康简报"
+   ],
+   "use_cases": [
+    "将分散的基因原始数据、Apple Health 指标与病历集中到一个本地库并检索",
+    "围绕特定用药（如 GLP-1 类）查询体重、瘦体重等自身数据的前后变化及基因-药物相关文献摘要",
+    "生成离线重建的变异报告页面和带图表的健康简报，供就诊时携带"
+   ]
+  },
+  "sha": "834c4c15cbaa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a95261f2ef4": {
+  "identity": {
+   "one_liner": "阿里云 PolarDB 2017-08-01 API 的 Swift SDK",
+   "review": "该仓库提供 AlibabacloudPolardb20170801 库，用于在 Swift 项目中调用阿里云 PolarDB 2017-08-01 版本的 API。面向 iOS/macOS 开发者，要求 iOS 13.3+/macOS 10.15+、Xcode 11.3+ 与 Swift 5.6，可通过 Carthage 或 Swift Package Manager 安装，示例版本为 8.8.2。仓库包含版本变更记录、OpenAPI 开发者门户参考链接，采用 Apache-2.0 许可证，Issue 需遵循指南规范。",
+   "highlights": [
+    "支持 Carthage 与 Swift Package Manager 两种安装方式",
+    "要求 iOS 13.3+ / macOS 10.15+、Xcode 11.3+、Swift 5.6",
+    "提供 OpenAPI 开发者门户参考链接并包含 Changelog"
+   ],
+   "use_cases": [
+    "在 iOS 或 macOS 应用中集成阿里云 PolarDB API 调用",
+    "基于 Swift Package Manager 的项目依赖管理场景"
+   ]
+  },
+  "sha": "4a95261f2ef4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

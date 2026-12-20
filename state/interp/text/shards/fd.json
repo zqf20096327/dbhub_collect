@@ -3884,5 +3884,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "2d37f788d5ea": {
+  "identity": {
+   "one_liner": "基于 Svelte 与 Svedit 的网页级内容编辑工具，内容存于 SQLite",
+   "review": "Editable 用于在不引入独立 CMS 的前提下构建可编辑的 Svelte 网站，编辑者在页面上直接修改内容，而组件、布局、内容模型与样式保留在自有代码仓库中。每个站点对应一个独立 Git 仓库，通过 upstream 远程拉取上游更新；内容以 EDF 文件形式组织并可用数据脚本导出。运行依赖 Git、pnpm 与 Node.js 26。",
+   "highlights": [
+    "提供 TextProperty、MediaProperty、NodeArrayProperty、Node 等原语，通过 path 将 Svelte 组件与编辑器连接，使文本、媒体和节点数组可在页面上编辑",
+    "每个站点拥有独立 Git 仓库，内容模型、组件与样式保留在代码库中，可通过 merge upstream/stable 引入上游更新",
+    "支持基于 schema 定义内容规则，配合 TypeScript 注解对节点属性进行类型检查与自动补全"
+   ],
+   "use_cases": [
+    "开发者需要为 Svelte 项目添加页面级内容编辑能力且不引入独立 CMS",
+    "团队希望内容存于自有 Git 仓库与代码库中，由编辑者在页面上直接维护站点内容",
+    "通过修改 schema 和组件自定义内容类型与布局，如向 Hero 区块添加可组合的按钮数组"
+   ]
+  },
+  "sha": "2d37f788d5ea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6eae3aade849": {
+  "identity": {
+   "one_liner": "SQLite 运行时可加载扩展，基于 hnswlib 提供 SQL 接口的向量搜索",
+   "review": "Vectorlite 是一个 SQLite 运行时可加载扩展，通过虚拟表模块与 SQL 函数提供近似最近邻搜索，底层使用 hnswlib，并可用 Google Highway 做 SIMD 加速的距离计算。支持 Linux x64、Windows x64 和 macOS arm64，通过 pip 或 npm 安装，其他语言可从 wheel 提取扩展文件。项目当前处于 beta 阶段，可能存在破坏性变更，且索引保存需显式执行 save 命令。",
+   "highlights": [
+    "通过 CREATE VIRTUAL TABLE 使用 HNSW 索引进行向量搜索，支持 l2、cosine、ip 距离类型，声明存储类型可为 float32、float16 或 bfloat16",
+    "支持索引的显式 save/load 持久化，可加载 hnswlib 创建的索引文件，并提供 vector_from_json/vector_to_json/vector_distance 等 SQL 函数",
+    "实验性提供基于 SQLite 存储的 DiskANN 索引，INSERT/UPDATE/DELETE 事务性提交，图由显式维护任务构建发布"
+   ],
+   "use_cases": [
+    "需要在支持 SQLite 驱动的任意语言（Python、Node.js 等）中进行进程内向量近似最近邻搜索",
+    "需要通过 SQL 接口管理向量索引的持久化、加载与元数据（rowid）过滤查询",
+    "需要比内存更大的向量数据时，使用实验性 DiskANN 模式将向量与图存储在文件数据库中"
+   ]
+  },
+  "sha": "6eae3aade849",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06e3810099b6": {
+  "identity": {
+   "one_liner": "开源离线粤语词典，基于 Qt/SwiftUI/SQLite 多平台查询",
+   "review": "Jyut Dictionary 是一款离线粤语词典应用，支持 Windows、macOS、Linux 桌面端和 iPhone/Android 客户端，供查询粤语或普通话词条的用户使用。它整合 CEDICT、CC-CANTO、words.hk、Unihan、Tatoeba 等词典数据，支持繁体中文、简体中文、粤拼、拼音和英文输入。构建前需通过网站下载或用配套 Python 脚本生成 dict.db 数据库。",
+   "highlights": [
+    "内置 CEDICT、CC-CANTO、words.hk 粵典、Unihan、開放詞典及 Tatoeba 例句数据，可离线查询，超过 200,000 词条和 100,000 例句",
+    "支持繁体中文、简体中文、粤拼、拼音和英文五种输入方式，输入时即时显示结果列表并保存搜索历史",
+    "提供 Python 脚本（parse-set.py、parse-individual.py）将多种词典源转换为自有数据库格式，桌面端基于 Qt 6.8+ 与 CMake 构建"
+   ],
+   "use_cases": [
+    "需要在无网络环境下查询粤语词汇及粤拼、拼音读法的场景",
+    "需要整合多个词典源（如 CC-CANTO、words.hk、Tatoeba 例句）进行中文/粤语词条检索的场景",
+    "需要在 macOS、Windows、Linux 桌面端或 iPhone、Android 移动端使用同一词典数据的场景"
+   ]
+  },
+  "sha": "06e3810099b6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0940a143a04f": {
+  "identity": {
+   "one_liner": "自托管的扫码点餐与外卖/自取在线点单系统，含后厨与传菜屏",
+   "review": "TavoloFlow 是一个面向小型餐厅的自托管点餐应用：堂食客人扫桌台二维码点餐，线上顾客通过餐厅链接下单自取或外卖，订单经员工确认后进入厨房与传菜屏。采用 React 19 前端与 ASP.NET Core 10 API 共用单一 HTTPS 源的架构，数据库为 PostgreSQL 18，用 Docker Compose 部署，界面支持英、意、中三语，在线支付走餐厅自己的 Stripe 账户。README 明确不含打印、分单、库存与第三方配送平台，许可证为 AGPL-3.0。",
+   "highlights": [
+    "提供堂食 QR 点餐、自取/配送在线点单、厨房与传菜屏、账单结算等完整流程，界面支持英语/意大利语/中文三语",
+    "员工区与管理区支持安装为 PWA，并可通过浏览器推送服务发送锁屏通知；前端每 10–30 秒轮询刷新，使用索引水位检测新订单",
+    "并发与故障处理机制包括按固定顺序加行锁、数据库部分唯一索引约束、乐观账单版本号、幂等订单请求 ID，以及仅 GET 的写结果恢复策略"
+   ],
+   "use_cases": [
+    "小型餐厅自部署扫码堂食点餐系统，客人用手机扫桌台二维码点餐，老板在收银台结账",
+    "需要自取与配送业务的餐厅，通过自有链接接收在线订单，员工确认后进入厨房流程",
+    "需要多语言（英/意/中）界面、多餐厅集中管理的平台运营方，平台管理员可创建餐厅账户、设置主题与月费"
+   ]
+  },
+  "sha": "0940a143a04f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19830776ff4a": {
+  "identity": {
+   "one_liner": "用Python从零构建总账系统并结合机器学习的ERP数据科学电子书",
+   "review": "该仓库是《General Ledger from Scratch》2.0版的配套代码库，包含42章、五个部分的Quarto电子书，讲解用Python构建总账（账户、日记账、子分类账、报表、多币种）并在总账数据上应用统计与机器学习。面向懂基础Python但无会计背景的开发者，章节对应YouTube视频。源码包erp_gl支持SQLite与Postgres存储，书中示例公司数据由numpy和Faker生成，非真实公司。1.x版用Julia编写，本版改用Python并新增transformer、大语言模型、图分析等主题。",
+   "highlights": [
+    "src/erp_gl 包含账户、日记账、总账、子分类账、报表、多币种功能，支持SQLite与Postgres存储",
+    "配套42章Quarto电子书，每章含文本、数学、图表与Python代码，并对应YouTube剧集",
+    "提供pytest测试与GitHub Actions工作流，自动安装依赖、运行测试、启动Postgres并发布网站到gh-pages"
+   ],
+   "use_cases": [
+    "开发者学习总账与ERP核心概念的实现机制",
+    "在总账数据上练习统计与机器学习方法（含LLM、图分析等主题）",
+    "参考从Quarto构建并经GitHub Pages发布技术书籍的工程流程"
+   ]
+  },
+  "sha": "19830776ff4a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d143f37c47e": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 与 Vue 3 的 RAG 学习助手系统，含检索评测与 Agent",
+   "review": "星阅是一个围绕学习资料构建的全栈 AI 学习系统：提供教材资料库、个人资料解析与向量化、四种 RAG 检索策略、AI 总结出题、在线练习错题复盘、Agent 问答与笔记功能。技术栈为 Spring Boot 3.3 + Java 17 + Vue 3 + Qdrant + MySQL + Redis，支持 Docker Compose 或本地手动启动，适合作为毕业设计、RAG 工程化实践与全栈部署的学习参考案例。",
+   "highlights": [
+    "实现文本、纯向量、向量重排、BM25+RRF 混合四种检索策略，并内置 Hit@K/Recall@K/MRR 检索指标与类 RAGAs 生成端抽检的异步评测引擎",
+    "支持 PDF/DOCX/TXT/MD 解析、可调字符窗口分块、扫描件多模态 OCR 兜底，以及 SSE 流式输出的 Agent 工具调用（20 个受控工具）",
+    "数据库结构由 Flyway（V1–V44）自动管理，支持 Docker Compose 一键启动与 GitHub Actions 自动部署至阿里云 ECS"
+   ],
+   "use_cases": [
+    "毕业设计、课程设计与 AI 应用实战学习",
+    "RAG 检索策略实验与评测流程练习（支持导入 CMRC2018 数据集）",
+    "个人学习资料管理、AI 总结出题与错题复盘场景使用"
+   ]
+  },
+  "sha": "9d143f37c47e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a53edcc66e8b": {
+  "identity": {
+   "one_liner": "基于 Raft 共识的分布式数据平台，通过统一 HTTPS API 提供存储、缓存与事件服务",
+   "review": "Insi 是一个用 Go 编写的自托管数据平台，将持久键值存储、内存缓存和 WebSocket 实时 pub/sub 合并到同一个 HTTPS API 后。它面向需要多租户后端、不想分别维护数据库、缓存与消息组件的开发者。写入经由 Raft 共识，follower 会将写请求代理到 leader，读取则由任意节点的本地 FSM 提供；每个实体（entity）通过 API key 获得独立命名空间与资源限额。缓存数据重启后丢失。",
+   "highlights": [
+    "提供持久值存储、内存缓存与 WebSocket 实时 pub/sub 三类服务，统一在 /db/api/v1 HTTPS API 下",
+    "内置 Raft 共识集群，支持多节点部署，follower 将写请求反向代理到 leader，任意节点可读取本地 FSM 状态",
+    "基于实体（entity）的多租户隔离：API key 命名空间、每实体资源限额（磁盘/内存/事件/请求速率），并支持派生最多 16 个别名密钥"
+   ],
+   "use_cases": [
+    "为多个应用/微服务提供带隔离命名空间和配额的后端数据服务",
+    "需要一个同时覆盖持久存储、临时缓存与实时事件推送的部署",
+    "通过 insic CLI 和 insiw 本地面板进行本地开发与集群运维调试"
+   ]
+  },
+  "sha": "a53edcc66e8b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3da31a871193": {
+  "identity": {
+   "one_liner": "基于 asyncio 的 Python 任务队列，支持 Redis、SQL 数据库、RabbitMQ、SQS 五种后端",
+   "review": "AsyncTasQ 是面向 Python 3.12+ 的 asyncio 任务队列库。用户以函数或类定义任务，由 worker 进程执行，队列可由 Redis、PostgreSQL、MySQL、RabbitMQ 或 Amazon SQS 承载。安装需通过 uv 或 pip 并带对应后端的 extras（如 asynctasq[redis]），配置经环境变量或 .env 文件完成；从 1.x 升级到 2.0.0 存在破坏性变更，部署前需查阅升级说明。",
+   "highlights": [
+    "异步 I/O 在 worker 事件循环上运行，阻塞 I/O 放入线程，CPU 密集任务放入子进程",
+    "支持延迟调度、重试与失败处理配置，可选 Redis Pub/Sub 监控",
+    "提供 FastAPI lifespan 集成，以及 SQLAlchemy、Django、Tortoise 的 ORM 引用序列化"
+   ],
+   "use_cases": [
+    "在 FastAPI 应用中异步分发耗时请求处理任务",
+    "需要将队列持久化到 PostgreSQL/MySQL 或使用 SQS/RabbitMQ 的 Python 服务",
+    "定时延迟作业与带重试策略的后台任务场景"
+   ]
+  },
+  "sha": "3da31a871193",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "688b6a5edce7": {
+  "identity": {
+   "one_liner": "Windows PowerShell 工具，用于管理 TeknoParrot 街机游戏库",
+   "review": "TeknoParrot Manager 是一个运行于 Windows 的 PowerShell 工具，用于管理 TeknoParrot 街机游戏库：解压并注册游戏 ZIP、按手柄布局配置按键、部署光枪准星、应用 ReShade/dgVoodoo2 兼容性修复，并导出到 LaunchBox。它通过菜单操作，提供预览模式和更改前备份。注意：它不安装 TeknoParrot 本身，需先自行安装；备份仅覆盖 UserProfiles。",
+   "highlights": [
+    "提供菜单式批量操作：AutoSync 解压并注册游戏库、Controls 按手柄布局写入按键、LaunchBox 导出与同步",
+    "更改前自动备份 UserProfiles，提供 Preview 预览模式与日志/Details 记录",
+    "支持 dgVoodoo2、GPU 厂商修复、FFB、BepInEx、PostgreSQL 等多项游戏配置功能"
+   ],
+   "use_cases": [
+    "批量将街机游戏 ZIP 解压并注册到 TeknoParrot",
+    "为光枪游戏部署自定义准星、为老游戏应用 dgVoodoo2/ReShade 修复",
+    "将已注册的游戏库同步导出到 LaunchBox"
+   ]
+  },
+  "sha": "688b6a5edce7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e705d6ccb74a": {
+  "identity": {
+   "one_liner": "基于 Bun 的全栈样板：Hono + bun:sqlite + Inertia v3，内置认证与 Docker",
+   "review": "Dulak 是一个运行在 Bun 上的全栈项目模板，组合 Hono（HTTP）、bun:sqlite（数据库）与 Inertia v3（进程内 SSR），预置注册/登录/Google OAuth、角色、限流、tus 断点续传、迁移、测试和 Docker。路由按 URL 命名空间镜像组织，SQL 集中于 db.ts，配置错误在启动时快速失败。适合用 Bun 启动带认证的 SSR Web 应用、并按其单一结构约定自行扩展功能的开发者。",
+   "highlights": [
+    "认证含 argon2id 密码、DB 会话、CSRF Origin 检查、Google OAuth 与 60 分钟过期的哈希重置令牌",
+    "上传支持 multipart（≤100MB，头像经 Bun.Image 缩放为 256×256 WebP）与 tus 协议 v1 断点续传两条路径",
+    "提供 React 19 / Svelte 5 / Vue 3 三种模板，共享同一套认证、角色、SSR 与测试套件"
+   ],
+   "use_cases": [
+    "以 Bun + Hono + bun:sqlite 起步搭建带认证和角色的服务端渲染 Web 应用",
+    "需要断点续传大文件（tus）或头像上传处理（缩放转 WebP）的项目",
+    "团队或 AI 代理按 AGENTS.md 的单一路由约定协作扩展代码库"
+   ]
+  },
+  "sha": "e705d6ccb74a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abf87b3cc8f8": {
+  "identity": {
+   "one_liner": "面向 MySQL 的 MCP 服务器，通过 Code Mode 在 V8 沙箱中合并操作以减少 token 消耗",
+   "review": "这是一个将 AI 代理接入 MySQL 的 MCP 服务器，提供 CRUD、JSON、空间数据、集群等工具及 schema、性能、复制等观测资源。支持 stdio 与 HTTP/SSE 传输、OAuth 2.1、连接池、参数化查询与审计日志，可通过 npm、npx 或 Docker 部署，需 Node.js 24+ 与 MySQL。Code Mode 在 V8 隔离沙箱中执行代码以合并多次调用。",
+   "highlights": [
+    "Code Mode 在 C++ 层 V8 isolate 沙箱中执行代码，强制堆限制与同步超时",
+    "暴露 20 余个 mysql:// 资源 URI，覆盖 schema、processlist、replication、InnoDB、集群与审计等类别",
+    "支持 MCP v2 无状态 HTTP、OAuth 2.1（含 Keycloak）、TLS/SSL、参数化查询与 Prometheus 指标导出"
+   ],
+   "use_cases": [
+    "为 AI 代理/IDE 中的 MCP 客户端提供 MySQL 查询与 schema 管理能力",
+    "对 MySQL 实例进行运行时观测：性能指标、复制延迟、锁争用、InnoDB 诊断",
+    "在多轮 LLM 数据库操作场景中通过合并操作降低 token 用量"
+   ]
+  },
+  "sha": "abf87b3cc8f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d724d3fefec": {
+  "identity": {
+   "one_liner": "HackerRank SQL 中级认证测试题目解答的查询集合",
+   "review": "该仓库收录作者于 2023 年 10 月 11 日参加 HackerRank SQL 中级技能认证测试后整理的已解答查询，共标注解答 6 道题，涵盖 Business Expansion、Products Sales Per City 等题目，每题以 txt 文件形式提供一至多个 SQL 解法。仓库面向备考该认证的用户，作者邀请通过 PR/Issue 提交新题目，并计划另建仓库收录 SQL Advanced 题目。",
+   "highlights": [
+    "包含 Business Expansion、Products Sales Per City、ProductsWithout Sales 等题目的 SQL 解答文件",
+    "部分题目提供多个解法版本（如 Solution-1、2、3）",
+    "支持通过 PR/Issue 提交新题目以扩充题库"
+   ],
+   "use_cases": [
+    "备考 HackerRank SQL 中级技能认证测试时参考解答思路",
+    "对照不同 SQL 解法写法进行学习",
+    "贡献新题目解答以协作维护题库"
+   ]
+  },
+  "sha": "9d724d3fefec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f75e1477b7f4": {
+  "identity": {
+   "one_liner": "零构建自托管答题站引擎：写题库文件即上线，浏览器本地算分",
+   "review": "心镜 XinJing Engine 是一个用于搭建性格与趣味自测网站的开源引擎。前端为纯 HTML/CSS/JS，无需构建即可托管在静态空间；后端可选，仅用 Python 3.12 标准库与 SQLite，提供评价审核台、限流与 Turnstile 人机验证。算分在访客浏览器本地完成，答案不上传服务器，自带 4 套示例题库与题库校验脚本。",
+   "highlights": [
+    "内置 13 种计分与图表模板（雷达图、二维坐标、九型、霍兰德、八维功能栈等），支持一键导出 PNG 长图",
+    "支持短版续答长版，保留已选答案并展示前后变化",
+    "零第三方运行时依赖：前端无 npm 构建，后端仅 Python 标准库 + SQLite，提供 Docker Compose 部署与题库自动校验脚本 validate-bank.mjs"
+   ],
+   "use_cases": [
+    "自托管搭建 MBTI 类性格测试或趣味人设测验站",
+    "心理/状态自查类问卷，需答案不出浏览器、阅后即焚的场景",
+    "面向公开访问、需要评论审核、限流防刷与题库防爬的测试站部署"
+   ]
+  },
+  "sha": "f75e1477b7f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f760459db958": {
+  "identity": {
+   "one_liner": "Go 编写的清单驱动无头 CMS，通过 YAML 定义内容结构并提供 REST 与 MCP 接口",
+   "review": "Micro 是一个面向 AI 代理场景的无头 CMS：内容类型字段由 YAML 清单定义，发布后内容经公共 API 以 JSON 输出，前端站点自行渲染。编辑与发布分为两级令牌角色，草稿采用修订号与 If-Match 机制避免并发覆盖。系统本身不调用任何 AI 服务商，代理通过 MCP 接口操作内容。默认 SQLite 存储，可切换 PostgreSQL、MySQL、MariaDB。",
+   "highlights": [
+    "提供三个监听器：匿名读取已发布内容的公共 API、需编辑者/管理员令牌的管理 REST、以及提供 22 个工具的 MCP 接口",
+    "编辑者与管理员权限分离，发布操作以 If-Match 修订号校验防止并发覆盖",
+    "支持 YAML 清单定义内容集合、i18n 翻译、基于 libvips 的嵌入式图片处理，以及生成 TypeScript/JSON 管理界面蓝图"
+   ],
+   "use_cases": [
+    "让 AI 助手通过 MCP 起草和修改内容，由人工审核后发布",
+    "为自建网站提供 JSON 内容源，站点自行负责布局与渲染",
+    "通过带过期令牌的预览链接在发布前查看草稿效果"
+   ]
+  },
+  "sha": "f760459db958",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84311fdd93ab": {
+  "identity": {
+   "one_liner": "基于 aiogram 与 PostgreSQL 的 Telegram 课程表机器人",
+   "review": "面向学生班级的 Telegram 机器人，从教务日志网站抓取课表、考试与变动通知，数据缓存于 PostgreSQL，支持群组内使用、iPhone Scriptable 桌面小组件及自动评课功能，凭据以 Fernet 加密存储。运行依赖 Python 3.10+、PostgreSQL 及 BotFather 令牌，配置项涵盖评课接口路径等环境变量，项目采用 Apache 2.0 许可证发布。",
+   "highlights": [
+    "提供按日/周浏览的课表、下一节课查询、考试展示与每日一次的课表变更检测通知",
+    "凭据以 Fernet 加密存储于数据库，发送后即删除聊天中的密码消息，日志中不记录登录信息",
+    "数据按日抓取并缓存于 PostgreSQL，通过哈希比对检测课表变化"
+   ],
+   "use_cases": [
+    "学生班级在 Telegram 群组中查询每日/每周课表与考试安排",
+    "通过 iPhone Scriptable 小组件在桌面查看课表",
+    "管理员查看用户统计、错误记录并进行广播"
+   ]
+  },
+  "sha": "84311fdd93ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f7f60d0edae": {
+  "identity": {
+   "one_liner": "Python编写的单人冰球总经理模拟游戏，含联盟模拟与SQLite存档",
+   "review": "该项目用 Python 标准库实现桌面单机冰球经理游戏，玩家管理 NHL 风格俱乐部的阵容、合同、工资帽、交易、选秀、球探、财务与更衣室，周边有 AHL/ECHL 式小联盟、青年、大学和欧洲共 13 个联盟逐日模拟。附带虚构联盟（种子生成约 8000 名球员），支持用表格或 CSV 构建自定义联盟与导入外部数据。适合喜欢单机体育管理模拟的玩家和想修改规则的开发者，仅依赖 Python 3.9+，界面基于 stdlib HTTP 服务器与原生 JavaScript。",
+   "highlights": [
+    "仅依赖 Python 3.9+ 标准库，存档为 SQLite .db 文件，支持离线运行和 MIT 许可",
+    "提供工资帽、交易、选秀、球探、财务、董事会等系统，以及每场比赛的 2D 回放与预期进球、Corsi 等分析数据",
+    "内置从种子生成的虚构联盟工具，支持通过 CSV 表格构建自定义联盟，并可导入 FHM 导出、MoneyPuck 数据等格式"
+   ],
+   "use_cases": [
+    "单机经营一支 NHL 风格冰球俱乐部，体验从合同谈判到选秀的完整总经理流程",
+    "用电子表格定义自己的 32 支球队，生成自定义联盟或导入既有球员数据",
+    "开发者基于命令行接口（hs.game.cli）和约 410 个测试用例扩展或修改游戏规则"
+   ]
+  },
+  "sha": "2f7f60d0edae",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7a9caa8e50d0": {
+  "identity": {
+   "one_liner": "一组 Node-RED 模块：部署时构建的 React 门户与参数化 SQL 节点",
+   "review": "fromcubes-modules 是面向 Node-RED 的模块集合，包含 portal-react 节点（编辑器内写 JSX，部署时打包，页面经 WebSocket 与流程通信，无需构建步骤）、支持 17 种数据库的 SQL 节点（使用 :name 参数避免值拼入语句）、Tailwind、静态资源、代理头用户识别及 M-Bus TCP 读表节点。通过 npm 安装到 ~/.node-red 后重启生效，附加包基于核心公开插件 API 构建。",
+   "highlights": [
+    "提供 portal-react 节点：在编辑器中编写 JSX，部署时打包，页面通过 WebSocket 与流程通信，无需构建步骤或浏览器编译器",
+    "fromcubes-db 提供 17 种数据库（PostgreSQL、MySQL、Oracle、ClickHouse、Spanner 等）的 SQL 节点，使用注入安全的 :name 参数",
+    "附加包（Tailwind、认证头、静态资源、M-Bus TCP）基于核心公开插件 API 构建"
+   ],
+   "use_cases": [
+    "在 Node-RED 流程之上搭建基于 React 的仪表盘页面",
+    "需要以参数化方式查询多种 SQL 数据库的流程",
+    "通过 TCP 网关读取 M-Bus 热量表等仪表数据"
+   ]
+  },
+  "sha": "7a9caa8e50d0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

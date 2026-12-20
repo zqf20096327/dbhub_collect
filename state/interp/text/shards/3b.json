@@ -3392,5 +3392,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d13b00b4e024": {
+  "identity": {
+   "one_liner": "dbt 适配器，用于在 SQL Server 与 Azure SQL 上运行 dbt 数据转换项目",
+   "review": "该适配器让 dbt-core（1.12+，版本号与 dbt-core 同步）能以 SQL Server/Azure SQL 为数据平台执行模型构建。支持 Python 3.11–3.14，最低支持 SQL Server 2017，提供 pyodbc（默认）、mssql-python、adbc（实验性）三种连接后端。配置项覆盖事务边界、schema 命名、类型扩展等行为，旧版行为多标记为 deprecated。",
+   "highlights": [
+    "支持 pyodbc、mssql-python、adbc（实验性）三种连接后端，通过 profiles.yml 的 backend 字段切换",
+    "支持 SQL Server 2017/2019/2022/2025，兼容 Azure SQL Database 与 Managed Instance",
+    "提供事务控制（xact_abort、dbt_sqlserver_use_dbt_transactions）、schema 命名与列类型扩展等配置项"
+   ],
+   "use_cases": [
+    "在 SQL Server 或 Azure SQL 上运行 dbt 数据转换与分析工程流水线",
+    "需要在不同 Python ODBC/非 ODBC 驱动后端间选择的部署环境",
+    "依赖 dbt 事务钩子、增量模型类型扩展等 SQL Server 特定行为的团队项目"
+   ]
+  },
+  "sha": "d13b00b4e024",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "37dfe44c5064": {
+  "identity": {
+   "one_liner": "基于静态分析的 Django 迁移检查工具，部署前发现锁表与危险操作",
+   "review": "这是一个 Django 迁移静态分析工具，通过管理命令 check_migrations 检查迁移文件，内置 40 余条规则（SM001-SM056），可识别 NOT NULL 无默认值、非并发建索引、不可逆 RunSQL 等操作，输出修复建议。支持 console/JSON/SARIF 等多种输出格式，可接入 GitHub Actions 与 pre-commit。部分规则仅适用 PostgreSQL，无法感知表实际数据量。",
+   "highlights": [
+    "内置 40 余条规则，覆盖锁表、表重写、约束校验、SQL 注入模式等风险，支持 PostgreSQL/MySQL/SQLite/MariaDB 按供应商过滤",
+    "提供 diff 模式、baseline 基线、interactive 与 watch 模式，以及 --check-reverse 回滚路径检查",
+    "输出支持 console/JSON/GitHub Actions/GitLab Code Quality/SARIF，并给出对应的安全迁移写法示例"
+   ],
+   "use_cases": [
+    "在 CI/CD 流水线中于部署前检查新增迁移文件",
+    "使用 PostgreSQL 且需并发建索引等零停机操作的 Django 项目",
+    "团队通过 baseline 和 diff 模式只审查新产生的迁移问题"
+   ]
+  },
+  "sha": "37dfe44c5064",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "766745b92311": {
+  "identity": {
+   "one_liner": "自托管 Web 应用，管理从 AI 对话提取的 Markdown 知识记忆",
+   "review": "recuerd0 是一个可自托管的 Rails 8.1 Web 应用，用于存储和管理从 AI 对话中提取的 Markdown 记忆，提供工作区、版本控制、FTS5 全文搜索和带 Bearer 认证的 REST API。技术栈为 Ruby 4.0 + SQLite + Hotwire，无 Node.js、Redis 等外部依赖，通过 Docker 部署，支持单租户与多租户模式。适合需要跨会话保留 LLM 上下文的个人或团队。许可证为 OSaaS（MIT + 禁止竞争性 SaaS）。",
+   "highlights": [
+    "记忆按工作区组织，支持版本分支、历史比较与合并、归档和软删除",
+    "FTS5 全文搜索支持 AND/OR/NOT、短语匹配和列过滤",
+    "REST API 提供完整 CRUD，使用 Bearer token 认证，分只读和完全访问两种权限级别"
+   ],
+   "use_cases": [
+    "为与 LLM 的交互建立持久化知识库，使上下文跨会话、工具和模型保留",
+    "个人或团队自托管运行（Docker 单租户）或为多账号提供托管服务",
+    "通过 REST API 或配套 CLI 工具以编程方式管理工作区与记忆"
+   ]
+  },
+  "sha": "766745b92311",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5e9bc23f3ee7": {
+  "identity": {
+   "one_liner": "运行在本机的数据库 MCP 网关，基于 SQL 语法树校验实现只读控制与审计。",
+   "review": "DataNexa 是一个本地运行的数据库 MCP 服务，面向 AI Agent 提供统一、可审计的数据访问入口。它原生支持 SQLite、MySQL、PostgreSQL，并通过 JDBC sidecar（技术预览）连接其他数据库；Agent 侧只需一份 MCP 配置即可访问多个已启用的连接。查询前基于 SQL 语法树校验拦截非只读语句，并限制返回行数、超时和连接数，同时在本地保留审计记录。桌面端基于 Tauri、React 与 Rust 构建，采用 MIT 许可证。",
+   "highlights": [
+    "将 SQLite、MySQL、PostgreSQL 及 JDBC 兼容数据库（技术预览）聚合到同一本地 MCP 服务，Agent 只需一份接入配置",
+    "基于 SQL 语法树校验只允许只读语句执行，并支持最大返回行数、查询超时和连接池上限限制",
+    "在本地保留每次访问的审计记录，支持按保存天数自动清理与 SQL 字面量脱敏，并提供默认关闭的受控写入（预览版）"
+   ],
+   "use_cases": [
+    "无法为 AI Agent 申请数据库只读账号时，通过网关前置只读校验与资源限制",
+    "需要多个数据库共享一份 MCP 配置、减少逐库维护接入配置的场景",
+    "需要本地留存 SQL 执行记录以核查 Agent 实际操作的场景"
+   ]
+  },
+  "sha": "5e9bc23f3ee7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63c28723fca1": {
+  "identity": {
+   "one_liner": "基于 Tauri+Rust 的桌面文档全文搜索工具，可检索 PDF/Office 文件内容",
+   "review": "Paperlight 是一款 Windows/Linux（beta）桌面文档搜索工具，用于按名称、路径或正文检索 PDF、Word、Excel、PowerPoint 文件。安装包约 5 MB，基于 Tauri 2、Rust、SQLite FTS5 与 React 构建。它以只读方式索引指定文件夹，支持错字容错、结果高亮、重复文件查找与应用内更新；不执行 OCR，Linux 版快捷键需 X11 会话。可通过 winget 安装。",
+   "highlights": [
+    "支持对 PDF、Word、Excel、PowerPoint 的文件名、路径与正文进行全文搜索，具备容错与匹配片段高亮",
+    "提供全局快捷键启动器（默认 Alt+Space）、重复文件查找、存储占用统计、收藏与标签功能",
+    "以只读方式工作，支持离线运行、无遥测与账号，可自选索引的格式和文件夹"
+   ],
+   "use_cases": [
+    "在下载、桌面或多个项目文件夹中按内容关键词定位 Office/PDF 文档",
+    "通过全局快捷键在任意应用中快速调出并打开或拖拽文档",
+    "查找字节级相同的重复文档副本并查看存储占用分布"
+   ]
+  },
+  "sha": "63c28723fca1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28af49abc0ba": {
+  "identity": {
+   "one_liner": "本地 SQLite 记忆 MCP 服务器，为 AI 客户端提供持久化存储与混合检索",
+   "review": "这是一个运行在本机的 MCP 记忆服务器，为 Claude Code、Claude Desktop、Cursor、VS Code 和 Codex 提供持久记忆：知识、决策、实体观察存入本地 SQLite，并构建知识图谱。检索默认为 FTS5 关键词与 multilingual-e5-small 向量余弦经 RRF 融合的混合模式，向量扩展不可用时回退纯关键词搜索；不含云服务、无需 API 密钥，嵌入模型约 30 MB 缓存并在首次调用时下载。通过 npx 或各客户端配置文件接入，支持环境变量关闭嵌入、更换模型或调整量化精度。",
+   "highlights": [
+    "提供 25 个 MCP 工具，包含 memory_search、memory_learn、memory_entity_observe、memory_contradictions、memory_observation_supersede 等读写与生命周期管理接口",
+    "实现混合检索：FTS5 BM25 关键词与 sqlite-vec 384 维向量余弦经 RRF (k=60) 融合，支持 hybrid/fts/vector 三种模式",
+    "实现有效期查询（asOf）、事实 supersession（置 valid_to 墓碑但保留行）、学习条目归档与更新，以及无 LLM 的矛盾扫描（否定标记正则 + 置信度漂移）"
+   ],
+   "use_cases": [
+    "为 Claude Code / Cursor / Codex 等支持 MCP 的客户端配置本地持久记忆，跨会话保留项目事实与学习记录",
+    "查询某实体在指定日期的有效观察集合（asOf），或用 supersede 退役过时事实同时保留历史可查",
+    "在离线、企业代理或不愿下载嵌入模型的环境下，以 MEMORY_EMBED_DISABLED=1 使用纯 FTS5 关键词搜索"
+   ]
+  },
+  "sha": "28af49abc0ba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "86f4e0edb73b": {
+  "identity": {
+   "one_liner": "用 Rust 编写的 OLTP 关系数据库，兼容 Postgres 线协议与 SQL 方言。",
+   "review": "HamiltonDB 是用 Rust 实现的关系型 OLTP 数据库，实现 Postgres 线协议，psql、psycopg、Django 的 PostgreSQL 后端可直接连接。事务采用 MVTO 多版本时间戳排序实现可串行化，写冲突返回 SQLSTATE 40001 供客户端重试；含 B+ 树索引、组提交 WAL 与 ARIES 式恢复。限制包括无认证、无 pg_catalog、单库单进程、不适合生产数据。",
+   "highlights": [
+    "支持 Postgres 线协议的简单与扩展查询流，可执行参数化查询",
+    "事务基于 MVTO，读不阻塞写，冲突写返回 SQLSTATE 40001",
+    "写前日志采用组提交与 ARIES 式恢复，支持 kill -9 或断电后恢复；sqltest 套件逐步杀死服务器以验证崩溃恢复"
+   ],
+   "use_cases": [
+    "需要用 psql、psycopg 或 Django PostgreSQL 后端连接的单机 OLTP 数据库学习与实验",
+    "研究 MVTO 事务、B+ 树索引或 WAL 恢复机制的实现",
+    "通过 sqltest 与 YCSB、pgbench 基准对存储引擎进行测试"
+   ]
+  },
+  "sha": "86f4e0edb73b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "164d1494dd5c": {
+  "identity": {
+   "one_liner": "浏览器端 IndexedDB 备份/恢复库，以类型标注 JSON 实现无损导入导出",
+   "review": "@aossie-org/idb-backup 是一个框架无关的 TypeScript 库，用于在浏览器中备份与恢复 IndexedDB 数据库。它将数据序列化为自描述 JSON，通过 __type 标签保留 JSON.stringify 会丢失的类型（如 Uint8Array、bigint、Date）。核心 API 仍在开发中；导出为未加密 JSON，不做网络请求。",
+   "highlights": [
+    "类型标注序列化：用 __type 标签对 Uint8Array、bigint、Date、ArrayBuffer、Set、Map、RegExp 等实现往返序列化",
+    "支持 overwrite 与 merge 两种导入策略，可用 storeNames 限定导入/导出的对象仓库范围",
+    "同时提供 ESM 与 CJS 产物，含 SSR 环境的安全守卫"
+   ],
+   "use_cases": [
+    "为浏览器端 IndexedDB 数据生成可读的 JSON 备份文件或从文件恢复",
+    "在 Next.js、Nuxt 等服务端渲染框架中做本地数据库的导入导出",
+    "按对象仓库范围做部分合并同步或全新覆盖恢复"
+   ]
+  },
+  "sha": "164d1494dd5c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3e75ac887427": {
+  "identity": {
+   "one_liner": "自托管的 Next.js 一次性加密密文分享应用，阅后即焚",
+   "review": "Wisp 是一个可自托管的 Next.js 应用，用于通过受保护链接传递敏感信息。内容在存储前用 AES-256-GCM 加密，访问密钥置于 URL fragment 中且服务器仅存 SHA-256 哈希，链接打开一次后即被原子删除。适合需要临时传递密码、密钥等敏感文本的个人或团队部署使用。运行需 Node.js 20.9+、pnpm 和 PostgreSQL。",
+   "highlights": [
+    "内容使用 AES-256-GCM 加密存储，访问令牌仅以 SHA-256 哈希保存，链接经条件删除实现一次性读取",
+    "支持 5 分钟至 1 周的过期时间、可选密码保护（PBKDF2-HMAC-SHA-256）及创建者撤销令牌",
+    "pnpm/Turborepo 单仓结构，含 Next.js UI、Drizzle 数据库模式、共享 Zod 校验等包，CI 通过 GitHub Actions 门控部署"
+   ],
+   "use_cases": [
+    "需要通过链接一次性传递密码、令牌等敏感文本",
+    "在自有服务器或 Vercel + PostgreSQL（如 Neon）环境自托管私密分享服务",
+    "需要可设置过期时间和提前撤销的临时秘密链接场景"
+   ]
+  },
+  "sha": "3e75ac887427",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2b5d6abd8782": {
+  "identity": {
+   "one_liner": "自托管的 AI 编码代理上下文中枢，基于 MCP 提供共享、版本化、经人工审批的工程知识。",
+   "review": "Dolphin 是一个自托管上下文中枢，用 Go 和 PostgreSQL 实现，供使用 Claude Code、Codex、Cursor 等 MCP 客户端的开发者共享工程知识。审批类知识存于 Git，变更以提案形式由人审批；Notes 为代理共享的未验证事实，可被提升为文档；上下文装配按大小预算返回带引用的内容。个人模式仅需单个二进制，团队模式需服务器部署；可选接入嵌入模型支持语义检索，运行本身不需要模型。",
+   "highlights": [
+    "审批知识存于 Git，所有变更走人工审批提案，自带历史、diff 与回滚",
+    "提供 org/project/role 权限、代理与人类分离的 token，以及记录每次变更和读取的审计日志",
+    "上下文装配按大小预算返回置顶文档、匹配的审批章节和相关 Notes，并附引用"
+   ],
+   "use_cases": [
+    "个人开发者在多台工具（Claude Code、Codex、Cursor 等）间共享代理学到的知识",
+    "团队将架构决策、约定、runbook 等工程知识集中治理并分发给 AI 代理",
+    "需要审计日志与 SSO（OpenID Connect）的组织自托管部署"
+   ]
+  },
+  "sha": "2b5d6abd8782",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e733be0542b3": {
+  "identity": {
+   "one_liner": "在自有 Linux 服务器上托管多个 Supabase 项目的自建控制面板",
+   "review": "Hangar 是运行在自有 Linux 服务器上的自托管控制面板，通过 Supabase 官方 Docker 镜像在同一服务器上运行多个相互隔离的 Supabase 项目，并部署使用它们的应用与服务。面向需要在自有硬件上管理多个 Supabase 项目的自托管用户。架构上 core（Node.js）无 Docker 权限，仅 agent 进程访问 Docker socket，状态存于 SQLite。项目处于 0.x 阶段，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "每个 Supabase 项目为独立 stack，可选运行 Auth、Data API、Storage、Realtime、Edge Functions 等组件，项目可在 supabase.com 与 Hangar 之间迁移",
+    "支持定时备份，用 age 加密后存储到任意 S3 兼容桶，提供时间点恢复、每周备份验证及整服务器重建命令 restore-all",
+    "提供单一 MCP 端点（/mcp）供 AI 代理管理，令牌可限制为单项目、只读或禁止破坏性操作"
+   ],
+   "use_cases": [
+    "在自有服务器上运行多个隔离的 Supabase 项目，并统一管理域名、备份与升级",
+    "部署静态站点、Next.js、Node 或任意 Dockerfile 应用，支持从 Git 仓库或上传源码部署、无停机切换与回滚",
+    "通过 MCP 端点让 AI 代理以受限令牌管理项目、应用与服务"
+   ]
+  },
+  "sha": "e733be0542b3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dea1583ccbb2": {
+  "identity": {
+   "one_liner": "用 Rust 实现的 ACID 增量数据运行时",
+   "review": "BogKit 是一个提供 ACID 事务语义的增量数据运行时，面向需要在流式视图上做维护与查询的开发者。其文档涵盖声明源与视图、读写数据，stream 模块提供组合子（计数、左连接、top-k 等），search 模块支持构建文本搜索引擎。当前为研究预览版，major 0 下任意版本间可能出现破坏性变更。",
+   "highlights": [
+    "提供 ACID 事务语义的增量数据运行时，用 Rust 实现并通过 crate 分发",
+    "stream 模块包含计数、左连接、top-k、次级键等组合子及配套配方",
+    "运行文档覆盖 schema 变更与重命名、内存、检查点、异步、读取统计与文本搜索"
+   ],
+   "use_cases": [
+    "需要以组合子维护流式视图（计数、连接、top-k 等）的场景",
+    "基于组件组装文本搜索引擎的场景",
+    "可接受研究预览阶段破坏性变更的试验性数据存储部署"
+   ]
+  },
+  "sha": "dea1583ccbb2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "61094f908446": {
+  "identity": {
+   "one_liner": "面向Spoordok的数字孪生工具，前后端分离并支持3D查看与AI交互。",
+   "review": "Skeledok是一个前后端分离的数字孪生工具，为荷兰吕伐登市（gemeente Leeuwarden）构建\"Spoordok\"的数字孪生。前端提供3D视图与相机操作，集成AI机器人可修改孪生内容；后端技术栈涉及Java、Spring Boot与PostgreSQL。需安装Docker并克隆仓库后按文档构建运行，支持Windows、Linux、MacOS，许可证为保留所有权利。",
+   "highlights": [
+    "提供3D视图，支持缩放和移动相机查看世界",
+    "集成AI机器人，可与之对话并修改Spoordok数字孪生",
+    "前后端均支持Docker部署，也可本地运行，覆盖Windows/Linux/MacOS平台"
+   ],
+   "use_cases": [
+    "查看和操作Spoordok区域的3D数字孪生场景",
+    "通过AI对话方式修改数字孪生内容",
+    "需要前后端分离架构和容器化部署的项目参考"
+   ]
+  },
+  "sha": "61094f908446",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5bd571f48409": {
+  "identity": {
+   "one_liner": "本地可验证执行与审批内核，供编码代理提交确定性数据操作并经人工审批后执行。",
+   "review": "RPE-Harness 是一个 Python 编写的本地执行内核，用于在机器本地运行编码代理提出的 CSV/JSON/env/SQLite 确定性数据清洗与转换操作。它以单一 SQLite 账本记录流程，审批通过 HostAPI 绑定到提案版本和摘要，参数变更需重新审批。它只覆盖七类目录契约，不运行任意脚本，威胁模型为单一可信主机用户。适合需要在本地执行数据操作并保留审批痕迹的开发者和平台工程师。",
+   "highlights": [
+    "提供纯 stdlib JSON-RPC 2.0 的 stdio MCP 服务器（rpe-harness mcp），支持 Claude Code、Codex CLI、Cursor 等 MCP stdio 客户端，审批通过 rpe-harness inbox（CLI 或仅回环 Web UI）带外完成",
+    "内置七个目录契约：六个默认就绪（tabular.deduplicate、tabular.filter、json.normalize、json.patch、env.patch、sqlite.query_export），xlsx.inspect 为适配器门控；并附带 Contract Plugin SDK（rpe.contract/v1）供注册扩展",
+    "在 macOS（sandbox-exec）、Linux（bwrap）、Windows（Job Object）上提供 OS 级候选进程隔离，配套 sandbox_capabilities() 如实上报与 SHA-256/RSA-SHA256 资产来源校验"
+   ],
+   "use_cases": [
+    "开发者需要在本地对 CSV 去重/过滤、JSON 规范化/修补、env 文件编辑、SQLite 只读查询导出等操作进行审批后执行并留痕",
+    "集成方在自己的可信宿主中嵌入 RPE 的审批与执行内核（经 HostAPI、JSON CLI 或 DSH/Hermes 集成适配）",
+    "需要在执行前校验交付文件细节（如 CSV ID 前导零丢失、JSON 数字拼写变化）的团队"
+   ]
+  },
+  "sha": "5bd571f48409",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3687,5 +3687,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a09e330b772d": {
+  "identity": {
+   "one_liner": "开源自托管的销售流程 CRM， reimplements Pipedrive 核心 BD 工作流",
+   "review": "warpdrive 是一个 MIT 协议的开源单租户自托管 CRM，面向商务拓展（BD）团队，重新实现 Pipedrive 的核心工作流。技术栈为 Next.js + TypeScript + Postgres，通过 Docker 单机部署，登录走 Google Workspace 或任意 OIDC 身份源，邮件走 Gmail API 双向收发。产品、发票、多币种、工作流自动化等功能明确不在范围内；每实例仅支持一种基础货币。",
+   "highlights": [
+    "提供看板式销售管线（支持拖拽、多管线、自定义阶段）、交易工作区与人员/组织联系人管理，自定义字段存于 JSONB",
+    "通过 Gmail API 实现双向邮件收发，支持会话关联交易与联系人、打开/点击追踪、模板、定时发送；另提供 IMAP/SMTP 接入方式",
+    "自带单机 Docker 部署拓扑（应用、WebSocket 服务、后台任务、Postgres、Garage 对象存储、Caddy 自动 HTTPS），并提供 HTTP API 与 OAuth 认证的 MCP 服务器"
+   ],
+   "use_cases": [
+    "希望在自有基础设施上运行销售管线与客户联系管理的 BD 团队，数据不离开本地方 storage",
+    "需要将邮件会话与交易记录关联、并使用模板与定时发送做跟进的 Gmail 用户",
+    "需要通过 HTTP API（/api/v1）或 MCP 服务器将 CRM 数据接入脚本、表单或 AI 客户端的集成场景"
+   ]
+  },
+  "sha": "a09e330b772d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e32564ef4dc6": {
+  "identity": {
+   "one_liner": "用 Go 编写的 ATProtocol PDS，内置 SQLite 块与 blob 存储",
+   "review": "Cocoon 是 ATProtocol（Bluesky 协议）的个人数据服务器（PDS）实现，面向想自托管账号数据的用户。默认使用 SQLite 存储块与 blob，也可切换 PostgreSQL；通过 Docker Compose 部署时自动生成密钥、初始邀请码，并附带 Caddy 实现 HTTPS。README 标明部分速率控制与 S3 备份等能力有范围限制。",
+   "highlights": [
+    "提供 SQLite（默认）与 PostgreSQL 两种数据库后端，Docker Compose 部署含密钥生成、初始邀请码创建与 Caddy 自动 HTTPS",
+    "支持 Unix domain socket 监听、独立 handle 域名、SMTP 邮件配置，blob 上传上限可配置（默认 300 MiB）",
+    "实现 com.atproto.sync.getBlob/listBlobs 等接口，附带公引用索引构建与签名密钥预留机制（每库上限 10,000 条）"
+   ],
+   "use_cases": [
+    "自托管 ATProtocol/Bluesky 个人数据服务器",
+    "以 Docker Compose 快速搭建带自动 HTTPS 的 PDS 实例",
+    "需要 SQLite 单文件部署或迁移至 PostgreSQL 的部署场景"
+   ]
+  },
+  "sha": "e32564ef4dc6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62ff96e520c8": {
+  "identity": {
+   "one_liner": "sumak 是一个纯 TypeScript 编写的类型安全 SQL 查询构建器，采用 AST-first 设计。",
+   "review": "sumak 是一个类型安全的 SQL 查询构建器，通过 defineSchema 定义数据库结构，无需代码生成步骤即可获得带类型的表和列。它支持 PostgreSQL、MySQL、SQLite 和 MSSQL 四种方言，零依赖且支持 tree-shaking。查询以 toSQL() 输出参数化的 SQL 语句，也可配置 driver 后以 many()/one() 等方法直接执行。适用于需要在 TypeScript 中以类型安全方式构建 SQL 的场景。",
+   "highlights": [
+    "零依赖、纯 TypeScript 实现，支持 tree-shaking 与 ESM",
+    "支持 PostgreSQL、MySQL、SQLite、MSSQL 方言，方言可指定目标服务器版本",
+    "查询值始终以参数绑定，.toSQL() 返回 { sql, params }；配置 driver 后可用 .many()/.one()/.first()/.exec() 执行查询并支持事务"
+   ],
+   "use_cases": [
+    "在 TypeScript 项目中以类型安全方式构建 PostgreSQL、MySQL、SQLite 或 MSSQL 查询",
+    "仅需生成参数化 SQL 语句（不直接执行）的场景",
+    "需要通过插件或钩子定制查询构建流程的项目"
+   ]
+  },
+  "sha": "62ff96e520c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0bd8fa140528": {
+  "identity": {
+   "one_liner": "面向 Mac 的开源文件查看器，可在单一工作区查看 50+ 种文件格式。",
+   "review": "Glim 是一款免费的 macOS 开源文件查看器，支持 Apple Silicon 和 Intel 芯片，用于在工作区内浏览多类文件——如 AI 生成工作目录中的 Markdown、JSON、CSV 和 SQLite 记录，并可对 UTF-8 文本做快速编辑。支持 8 大类格式，通过 DMG 安装；安装包为 ad-hoc 签名、未经 Apple 公证，首次启动可能需在系统设置中放行。",
+   "highlights": [
+    "支持 8 大类文件格式，涵盖 Office 文档与 PDF、电子书、图片与字体、表格数据、源码与配置、3D/GIS 等，共 50+ 种格式",
+    "可在同一工作区打开并浏览 Markdown、JSON、CSV、SQLite 等文件，并提供文件树与侧边栏界面",
+    "支持对 UTF-8 文本进行快速编辑"
+   ],
+   "use_cases": [
+    "查看包含多种格式文件（Markdown 计划、JSON 配置、CSV 导出、SQLite 记录）的项目目录",
+    "在 Mac 上查看 Office 文档、PDF、电子书、图片、表格数据、压缩包等文件",
+    "需要临时编辑 UTF-8 文本的场景"
+   ]
+  },
+  "sha": "0bd8fa140528",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c7a1c1c64d3": {
+  "identity": {
+   "one_liner": "自托管控制面板，基于 Docker Swarm 与 Traefik 部署应用和数据库",
+   "review": "Opsifier 是一个 Apache 2.0 许可的开源自托管控制面板，通过 Web 界面在自有 Linux 服务器上部署应用和管理数据库，由 Docker Swarm 运行工作负载、Traefik 路由流量，状态存于单个 SQLite 文件。支持从镜像、Git 仓库、Dockerfile 或压缩包部署，提供五大数据库管理与计划备份。项目处于早期开发阶段，官方声明尚不适合生产环境，可能出现破坏性变更。",
+   "highlights": [
+    "支持从 Docker 镜像、Git 仓库、GitHub、内联 Dockerfile 或上传压缩包部署，并记录每次部署镜像、可一键回滚",
+    "内置 Postgres、MySQL、MariaDB、MongoDB 和 Redis 托管数据库，支持本地磁盘、SFTP、S3 兼容存储、Dropbox、Google Drive 等目的地的计划备份",
+    "提供命令行 opsifier push、MCP 服务器与 API，三者持有相同权限；无遥测数据上传"
+   ],
+   "use_cases": [
+    "在自有 Ubuntu/Debian 服务器（x86_64 或 arm64，至少 2GB 内存）上通过 Web 界面部署和管理应用",
+    "管理多环境（开发/预发布/生产角色）的应用部署、域名 HTTPS、日志与监控",
+    "为数据库和卷设置定时备份到多种存储目的地并执行恢复"
+   ]
+  },
+  "sha": "2c7a1c1c64d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb0acf23e5a5": {
+  "identity": {
+   "one_liner": "纯 Zig 实现的 SQLite 兼容数据库引擎，零 C 依赖，含存储引擎与 SQL 编译执行链。",
+   "review": "该项目用 Zig 从零实现 SQLite 兼容引擎，包含真实 .db 磁盘文件格式、手写 SQL 词法/解析器、字节码虚拟机、WAL 与回滚日志，并提供 Raw SQL、动态 DSL、类型化 DSL 三种查询接口。面向 Zig 开发者，经 zig fetch 引入构建。README 明确警告项目处于早期开发，文件格式与 API 无稳定性保证，不可用于生产数据。",
+   "highlights": [
+    "零 C 依赖，完整实现 SQLite .db 文件格式（100 字节头、B-tree 页、varint、freelist），可无损重新打开",
+    "支持事务模式、外键级联、视图/触发器、递归 CTE、窗口函数、UPSERT/RETURNING、EXPLAIN QUERY PLAN 及 WAL/回滚日志两种持久化模式",
+    "提供 Raw SQL、动态 DSL、comptime 类型化 DSL 三种接口，DSL 在编译期校验表名、列名与类型"
+   ],
+   "use_cases": [
+    "需要在 Zig 项目中不引入 C 库而读写 SQLite 格式数据库文件",
+    "希望利用 comptime 类型化查询构建器在编译期校验查询的 Zig 应用",
+    "学习 SQLite 引擎内部架构（词法解析、字节码 VM、WAL、B-tree 存储）的参考实现"
+   ]
+  },
+  "sha": "cb0acf23e5a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72dca0f0d82e": {
+  "identity": {
+   "one_liner": "国家法律法规数据库全量条文本地化，SQLite 存储 + FastAPI + MCP 离线检索",
+   "review": "该项目将国家法律法规数据库（flk.npc.gov.cn）公开文本解析入 SQLite，收录 27,013 部法规、1,039,720 条现行条文及约 34.7 万条失效历史条文。面向律师和法务，提供本地网页界面、HTTP API 与 MCP 三种使用方式，支持关键词检索、按条号定位和批量引文核验。数据为快照而非实时库，不收录军事法规、党内法规与国际条约，服务默认仅监听 127.0.0.1，无认证。",
+   "highlights": [
+    "收录 27,013 部法规、1,039,720 条现行条文，另含 347,515 条失效历史条文与 3,333 条待生效条文，检索默认只返回现行版本",
+    "检索基于 FTS5 trigram 索引与 bm25 排序，带三级退避策略，可选安装向量库切换语义检索，未装则自动回落全文检索；MCP 服务器仅依赖 Python 标准库，直连 SQLite",
+    "引文核验可批量逐条判断是否命中、是否现行有效、是否被修订或为原则性条款，条文按「现行 > 已公布未生效 > 历史」取版"
+   ],
+   "use_cases": [
+    "律师、法务在内网或断网环境中检索法条、按条号定位原文、批量核验引文真假与时效",
+    "将 MCP 接入 WorkBuddy、Trae、Claude Code 等 agent 客户端，由 agent 自动查询条文并核验时效",
+    "通过 HTTP API 将法条检索与引文核验接入办案系统或文书工具，或用 ingest 流水线自行解析官方 Markdown 建库并按增量包更新"
+   ]
+  },
+  "sha": "72dca0f0d82e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80a9449b3122": {
+  "identity": {
+   "one_liner": "自托管短链接与流量分析服务，Go 微服务 + Redis 重定向 + SvelteKit 管理界面",
+   "review": "shrl.io 是一个自托管的 URL 缩短与流量分析服务，将目标 URL 转为自有域名下的短链。它由内部 API、公开 Auth 服务、Redis 重定向器和分析 worker 等 Go 微服务组成，基于 PostgreSQL 和 Redis，配 SvelteKit 管理界面，面向需要控制链接数据的团队与个人。重定向路径不落数据库，访客 IP 不存储；部署依赖 podman compose 及预构建镜像，处于 pre-1.0 阶段，采用 MIT 许可。",
+   "highlights": [
+    "Redis 流异步记录 Visit，重定向响应为亚毫秒级，不存储访客 IP，仅保留派生位置与聚合计数",
+    "支持 visits/unique Visitors 统计、每日时间序列、环比对比、CSV 导出，以及 referrer/设备/OS/浏览器/国家/六个 UTM 参数维度拆分",
+    "链接支持过期时间与开始调度，短码由系统自动生成（默认 6 位，可设 4-12），每个链接可生成浏览器端 QR 码并下载 PNG"
+   ],
+   "use_cases": [
+    "团队或个人在自有基础设施上托管短链并查看访问分析，而不依赖第三方服务",
+    "通过 UTM 维度和 GeoIP（可选配置）分析营销活动的来源、地域与设备分布",
+    "通过 Teams 功能以邀请码方式组织成员共享链接，成员只读、创建者或 Owner 管理"
+   ]
+  },
+  "sha": "80a9449b3122",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24cf95fb211b": {
+  "identity": {
+   "one_liner": "单向数据库同步研究原型，基于 CDC 与快照重放实现 SQL Server 到 MySQL 的复制",
+   "review": "HeteroSync 是一个面向单向数据库同步的研究原型，提供元数据发现、兼容性规划、快照复制、键控刷新与 CDC 变更重放，并通过可复现实验与审计流程验证副本一致性。支持 SQLite 到 SQLite 的本地日志重放，以及 SQL Server 2022 到 MySQL 8.x 的选表复制。适用于数据库兼容性研究者与需要在写入前审查模式差异的用户；它非持续复制流，不修改源库，控制台不建表，仅支持每配置最多 32 对库。",
+   "highlights": [
+    "提供 SQL Server CDC、SQLite 日志重放与键控表刷新三种同步路径，写入前需逐项审批",
+    "内置 UDMSR 元数据参考目录，离线可查类型映射规则（如 tinyint 的有符号/无符号目标）",
+    "附双语（阿拉伯语/英语）本地 Web 控制台，每配置管理最多 32 对库，含 25 个可复现测试用例与审计报告"
+   ],
+   "use_cases": [
+    "在将 SQL Server 表快照复制到 MySQL 前预览列、行数、外键与建议 DDL",
+    "通过 SQLite 演示环境离线学习日志重放与副本核对流程",
+    "执行类型映射兼容性研究与可复现的实验室测试（含 HTML 矩阵报告）"
+   ]
+  },
+  "sha": "24cf95fb211b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0deeb215dea9": {
+  "identity": {
+   "one_liner": "自托管的以色列信用卡交易账本，通过 MCP/REST/CLI 连接 AI 助手",
+   "review": "Fonds 是一个自托管软件，从以色列发卡机构（CAL、Isracard）拉取信用卡交易，保留原始凭证，并将用户的笔记、分类、标签和审核决策与交易关联，供通过 MCP、REST API 或 CLI 接入的助手和脚本读取。面向愿意自行运行软件的用户；项目处于预发布阶段，API 可能变动，旧数据库布局需显式重建，无现成预算 UI 或银行账户集成。",
+   "highlights": [
+    "通过 MCP、REST API 和 CLI 三种接口提供交易数据与保存的上下文",
+    "通过登录 CAL 和 Isracard 的内部 Web API 刷新交易，连接凭据经加密存储，密钥保存在数据库之外",
+    "支持 SQLite 和 PostgreSQL 后端（Turso/libSQL 与 D1 为实验性），以 Apache-2.0 许可发布"
+   ],
+   "use_cases": [
+    "借助兼容 MCP 的 AI 助手在交易到达时接收通知并逐笔审阅、分类、标记和记录审核决策",
+    "多个客户端（助手、脚本等）连接同一安装，共享并检索同一笔交易的笔记、标签与审核状态，刷新不覆盖",
+    "使用 Node.js 24.11+ 或 Docker 本地运行，通过 `fonds demo` 以合成数据试用后再接入自有发卡机构账户"
+   ]
+  },
+  "sha": "0deeb215dea9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c9b867e1ed5f": {
+  "identity": {
+   "one_liner": "面向高校学生的诉讼跟踪、缴费与支持服务平台，基于 Next.js 与 Supabase。",
+   "review": "该平台面向参与学院 writ petition 的学生，提供案件进度跟踪、批次缴费、WhatsApp 支持机器人等功能。技术栈为 Next.js 15 + React 19 + TypeScript，数据库使用 Supabase 托管的 PostgreSQL，可部署至 Vercel。README 注明线上版本运行于 studentplatform.dev，本仓库为公开展示副本；集成服务需自行配置密钥，未配置的路由保持关闭。",
+   "highlights": [
+    "使用 LangChain + LangGraph 构建的 RAG 支持机器人，基于平台 FAQ 回答常见问题，支持 Gemini / Groq / OpenRouter 备选，未知问题时转人工",
+    "缴费通过 Cashfree 处理并经 webhook 验证，含支付状态跟踪与收据；同时包含 PhonePe webhook 配置项",
+    "支持 PWA 与 Capacitor Android 封装，通知渠道包含应用内收件箱、Web Push（VAPID）及 WhatsApp"
+   ],
+   "use_cases": [
+    "需要向学生推送法院开庭提醒与案件动态的高校管理场景",
+    "按批次收取学费并核对实际到账支付的运营场景",
+    "需要基于 FAQ 自动应答学生咨询并支持转人工的组织"
+   ]
+  },
+  "sha": "c9b867e1ed5f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ac0251dc8401": {
+  "identity": {
+   "one_liner": "基于 EF Core 的后端示例项目，演示在 SQL Server 上运行自动化数据库测试。",
+   "review": "该项目是一个分层后端示例（Database、Domain、Api），演示如何针对 SQL Server 编写 CRUD 自动化测试。测试使用 xUnit v3 加 Respawn 重置数据，数据库通过 Docker 容器启动，并提供 bash 脚本和 GitHub Actions 流水线。适合想在 CI 中运行真实 SQL Server 测试的 .NET 开发者参考。注意测试会清空目标数据库数据。",
+   "highlights": [
+    "包含 Database、Domain（CQRS 实现）、Api 三层结构及 Domain.Tests 测试项目",
+    "使用 xUnit v3 与 Respawn 对 Docker 中运行的 SQL Server 执行 CRUD 自动化测试",
+    "提供 dotnet-ef 生成迁移脚本、bash 启动脚本及 GitHub Actions 构建流水线"
+   ],
+   "use_cases": [
+    "参考如何在 Docker 化的 SQL Server 上运行真实数据库自动化测试",
+    "作为 EF Core 分层后端（含 CQRS）与测试组织的示例结构",
+    "在 CI/CD（GitHub Actions）流水线中执行数据库测试时借鉴其配置方式"
+   ]
+  },
+  "sha": "ac0251dc8401",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee4562d76ade": {
+  "identity": {
+   "one_liner": "Straum 是一个跟随 PostgreSQL 复制流维护实时聚合、经 HTTP 应答查询的 sidecar。",
+   "review": "Straum 以 CREATE VIEW 子集编写聚合规格，从 PostgreSQL 17+ 的复制流跟随 insert/update/delete，将分组聚合常驻内存并提供 HTTP 查询接口；无复制流时按间隔重新读取表。无需扩展或超级用户权限，只需具备 SELECT 的角色和 publication，PostgreSQL 保持为数据源。项目尚未稳定，规格与参数可能变动，采用 Apache-2.0 许可。",
+   "highlights": [
+    "支持 count、sum、avg、min、max、方差、标准差、百分位数、mode、distinct 计数与 FILTER，答案包含精确百分位数",
+    "通过 POST /subscribe 以 Server-Sent Events 推送答案的每次变化，每个答案附带 as_of 时间戳",
+    "以 sidecar 运行，不添加扩展、表、触发器或索引；reload 模式可用 --save-dir 将存储保存到文件以加速启动"
+   ],
+   "use_cases": [
+    "仪表盘等需要持续按时间桶（小时/日/周）查询聚合且希望避免每次全表扫描的场景",
+    "将物化视图定时刷新或触发器维护的汇总表替换为复制流驱动的聚合服务",
+    "无法安装扩展或无超级用户的托管 PostgreSQL 环境，以只读角色接入"
+   ]
+  },
+  "sha": "ee4562d76ade",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b931960982da": {
+  "identity": {
+   "one_liner": "可审计的以太坊钱包情报与可疑活动检测平台",
+   "review": "SentinelGraph 读取以太坊主网交易（Etherscan V2）与 OFAC SDN 制裁名单，经 PostgreSQL + dbt 仓库和 12 项数据质量检查，用 8 条确定性规则（R-01–R-08）评估钱包风险，并给出带 tx_hash 证据的结论。数据分 OBSERVED/INFERRED 标签，数据不足时显示 INSUFFICIENT_DATA。结果经 FastAPI REST API、MCP Server 与 Next.js 15 界面暴露，适用于需要留痕链上调查的合规或研究团队。",
+   "highlights": [
+    "从 Etherscan V2 与 OFAC SDN XML 提取真实数据，经 dbt + PostgreSQL（7 个模型、16 项 schema 测试）构建仓库",
+    "8 条版本化确定性风险规则，每条结论附 tx_hash 级证据，评分运行记录 input_hash/output_hash 与规则集版本",
+    "提供 FastAPI REST API、支持 Streamable HTTP 与 stdio 的 MCP 服务（11 工具、8 资源、4 提示），以及 Next.js 15 分析界面"
+   ],
+   "use_cases": [
+    "对任意 0x 地址进行可审计的链上交易调查与评分",
+    "将制裁名单地址匹配纳入钱包监控（自动 1 小时刷新）",
+    "通过 MCP 端点在 Claude/Cursor 等 AI 代理中调用钱包情报工具"
+   ]
+  },
+  "sha": "b931960982da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8ac0008f65d9": {
+  "identity": {
+   "one_liner": "用于浏览 MySQL 数据库、查看表结构与运行 SQL 的 VS Code 扩展",
+   "review": "DB Navigator 是一款 VS Code 扩展，基于 mysql2 连接 MySQL/MariaDB，提供侧边栏连接管理、库表列浏览、只读分页数据预览、结构查看（索引、外键、DDL）及 SQL 查询执行与历史记录。密码存于 VS Code SecretStorage。要求 Node.js 20+、VS Code 1.85+，MIT 许可。",
+   "highlights": [
+    "支持多 MySQL 连接管理，密码保存于 VS Code SecretStorage",
+    "提供分页表格预览（每页 25–250 行）并支持导出 CSV 或 JSON",
+    "SQL 查询以 Ctrl+Enter 执行，显示执行时间与影响行数，含查询历史"
+   ],
+   "use_cases": [
+    "在 VS Code 内浏览 MySQL/MariaDB 数据库表结构",
+    "只读预览表数据并导出为 CSV/JSON",
+    "在 .sql 文件中直接执行选中的 SQL 语句"
+   ]
+  },
+  "sha": "8ac0008f65d9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc236e15abf1": {
+  "identity": {
+   "one_liner": "用 C++17 编写的教学型关系数据库，支持事务、MVCC 与 B+ 树索引",
+   "review": "MiniMaxDB 是一个面向源码阅读的教学型关系数据库，使用 C++17 编写，支持多会话事务、快照隔离、分组统计、外连接和行级写冲突检测。README 提供了沿一条 SELECT 语句从 SQL 语法树读到磁盘页的阅读路径。限制包括：列只接受非空 INT/VARCHAR，连接限两张表，不支持子查询和窗口函数，基于 Linux 或 WSL Ubuntu 运行。",
+   "highlights": [
+    "支持 BEGIN/COMMIT/ROLLBACK 事务、快照隔离和按行版本的写冲突检测",
+    "提供查询计划对比（--plan/--no-opt）、缓冲池统计（--stats）和语法树查看（--ast）",
+    "SQL 范围覆盖内连接、左外连接、GROUP BY/HAVING 聚合、DISTINCT、LIMIT/OFFSET 与单列 B+ 树索引"
+   ],
+   "use_cases": [
+    "按查询路径阅读存储引擎、执行器和 MVCC 等模块源码",
+    "在双会话终端中观察快照隔离和写冲突回滚过程",
+    "运行报表查询示例并对比有无优化的查询计划"
+   ]
+  },
+  "sha": "fc236e15abf1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

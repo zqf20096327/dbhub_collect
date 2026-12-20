@@ -3376,5 +3376,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "85b05213a622": {
+  "identity": {
+   "one_liner": "基于Java的数据库批量复制工具，通过连接器在关系型与非关系型数据存储间并行传输数据。",
+   "review": "ReplicaDB 是 Apache 2.0 许可的开源数据复制工具，用于在 Oracle、PostgreSQL、MySQL、MongoDB、S3、Kafka 等数据存储之间批量传输数据。提供 CLI 和带 Web UI 的 Server 两种使用方式，支持并行任务、三种写入模式，无需在源库安装代理或触发器，需 Java 17 及以上环境。",
+   "highlights": [
+    "连接器覆盖 Oracle、PostgreSQL、MySQL、MariaDB、SQL Server、Db2、SQLite、MongoDB、CSV、Amazon S3、Kafka 及通用 JDBC，方向与模式因连接器而异",
+    "支持并行批量传输，可在支持的连接器上分片读取，并使用 PostgreSQL COPY、SQL Server bulk copy 等原生加载器",
+    "提供 complete、complete-atomic、incremental 三种写入模式，可通过过滤条件或源端水印限定读取范围"
+   ],
+   "use_cases": [
+    "将 Oracle 表迁移到 PostgreSQL 等异构数据库间的数据迁移",
+    "通过 Server 的 Web UI 或 API 配置、调度并管理团队 recurring 传输任务",
+    "导出选定的行到 CSV、ORC、S3 或 Kafka 等文件、对象存储或流"
+   ]
+  },
+  "sha": "85b05213a622",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3da092eceb00": {
+  "identity": {
+   "one_liner": "基于 tree-sitter 的跨语言代码导航 CLI，将代码库解析为本地 SQLite 索引",
+   "review": "cymbal 是一个用 Go 编写的命令行代码导航工具，通过 tree-sitter 将代码库解析为本地 SQLite 索引（含 FTS5 符号搜索），提供符号查询、引用查找、调用图与影响分析等命令。索引在首次查询时自动构建并增量刷新，无需守护进程。面向 CLI 用户、AI Agent 集成和作为 Go 库嵌入工具链的开发者，需 CGO 支持。",
+   "highlights": [
+    "提供 investigate、trace、impact、changed、affected-tests 等命令，支持 --json 结构化输出与 --graph 图形模式（Mermaid/DOT/JSON）",
+    "索引存于本地 SQLite，查询前检查变更文件并仅增量重解析改动部分",
+    "支持 Homebrew、winget、AUR、Docker、Go install 等多种安装方式，并提供 hook 子命令用于 Agent 集成"
+   ],
+   "use_cases": [
+    "在终端中查询不熟悉代码库的符号定义、调用者与依赖关系",
+    "为 AI Agent 提供单一命令的代码导航层，替代多轮搜索/读取调用",
+    "作为 Go 库嵌入编辑器工具、机器人或内部自动化流程"
+   ]
+  },
+  "sha": "3da092eceb00",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f718473ffd5": {
+  "identity": {
+   "one_liner": "面向 Linux 的 QQ 群聊 Agent，经 OneBot v11 协议端驱动 LLM 参与群聊。",
+   "review": "该项目运行于 Linux 服务器，通过外部 OneBot v11 协议端接入 QQ，每次触发调用 OpenAI Chat Completions 兼容模型生成回复，支持分条发言、表情包收发、语音转写与合成、长期记忆检索（FTS5）、插件与技能包扩展。数据存于 SQLite/WAL，提供网页控制台与 ops.js 运维命令。适合在自托管服务器上运行群聊机器人、需要一个 QQ 号接入自有模型的用户；不支持 Alpine、无 systemd 环境与 WSL1。",
+   "highlights": [
+    "连接 OneBot v11 协议端，使用 OpenAI Chat Completions 兼容模型，每次触发使用独立会话",
+    "支持语音转写（托管 ASR 或本机 whisper.cpp）、语音合成、图片生成、持久化提醒与多人游戏主持",
+    "插件运行在独立子进程并按 manifest 声明能力，内置 MCP 只读资源与运维命令（备份、指标、日志导出）"
+   ],
+   "use_cases": [
+    "在自有 Linux 服务器上部署接入大模型的 QQ 群聊机器人",
+    "为群聊配置语音转写回复、定时提醒、群总结与多人游戏等扩展玩法",
+    "通过插件系统与 MCP 只读资源向第三方工具暴露群梗库、人物记忆等数据"
+   ]
+  },
+  "sha": "4f718473ffd5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bea967afbfeb": {
+  "identity": {
+   "one_liner": "Python 确定性有状态 RPA 框架，基于 SQLite 持久化事务与步骤。",
+   "review": "rpacore 是 pip 可安装的 Python RPA 库（需 Python 3.11+），面向以代码方式构建企业自动化流程的开发者。用户将步骤组织为事务，框架负责执行顺序、重试、状态持久化、日志、队列、报告与通知；状态默认写入本地 SQLite，支持按 definition_identity 校验后恢复失败事务，并附带 rpacore init/run 及事务查询导出 CLI。",
+   "highlights": [
+    "支持事务生命周期（PENDING→IN_PROGRESS→SUCCESSFUL/FAILED）跟踪，按步骤状态 checkpoint 持久化到 SQLite，失败后可仅重跑未完成工作",
+    "提供 rpacore init/run 命令生成并运行项目脚手架，以及 transaction list/show/export 等 CLI，支持 JSON/NDJSON 导出",
+    "区分 BusinessException 与 SystemException，支持 TOML 配置、文本/JSON 结构化日志、SMTP 邮件与 webhook 通知"
+   ],
+   "use_cases": [
+    "需要断点恢复与幂等重试的本地批处理自动化（文件收件箱处理、JSON 事件日志处理、Excel 重排等）",
+    "以代码为主、要求步骤状态可审计和可导出的企业自动化项目",
+    "由人或 AI 编码代理编写流程代码、运行时保持确定执行的自动化开发流程"
+   ]
+  },
+  "sha": "bea967afbfeb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "165448e69e70": {
+  "identity": {
+   "one_liner": "把 Pinecone 向量检索引入 Postgres 的扩展：一个 pgvector 列，三种引擎",
+   "review": "pg_pinecone 是 Pinecone 开源的 PostgreSQL 扩展，用 Rust/pgrx 编写，允许对现有 pgvector 向量列按表选择三种检索引擎：pgvector（HNSW/IVFFlat）、native（默认，Postgres 内执行、支持租户 ID 等过滤且无网络调用）和 remote（同步到 Pinecone serverless 索引）。切换引擎可逆且不改 SQL。要求 PostgreSQL 17–19、超级用户权限并预装 pgvector；remote 引擎需配置 shared_preload_libraries。",
+   "highlights": [
+    "提供 pgvector、native、remote 三种检索引擎，可按表切换且切换可逆，查询语句无需更改",
+    "native 引擎在 Postgres 进程内执行过滤搜索（如按租户 ID），无需账号或网络访问",
+    "兼容现有 vector 列，并支持与表同步的 BM25、向量及混合全文搜索"
+   ],
+   "use_cases": [
+    "已使用 pgvector SQL 且希望按表更换索引实现的现有应用",
+    "需要在 Postgres 内做带过滤条件的向量搜索的场景",
+    "单机 Postgres 容量不足时，将某表搜索外移到 Pinecone serverless 索引"
+   ]
+  },
+  "sha": "165448e69e70",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "735eccb62666": {
+  "identity": {
+   "one_liner": "演示 Symfony 应用 Monolog 可观测性日志栈配置的示例项目",
+   "review": "该项目是一个 Symfony 演示应用，用于展示 Monolog 的日志配置方式。每条日志经 Vector 分发到 ClickHouse、Elasticsearch 和 Loki 三个存储，分别通过 Redash、Kibana、Grafana 查看。Docker 环境需 Docker 和 Castor 工具，首次启动前需配置 /etc/hosts 域名映射，castor start 命令启动整套栈并预置仪表盘。",
+   "highlights": [
+    "日志经 Vector 同时分发到 ClickHouse、Elasticsearch 和 Loki，分别配套 Redash、Kibana、Grafana 查看界面",
+    "启动时自动预置三个工具的仪表盘，并提供按时间窗口回填生成日志的功能",
+    "运行环境包含 nginx + PHP、PostgreSQL、Traefik 及带 Composer 和 QA 工具的 builder 容器"
+   ],
+   "use_cases": [
+    "学习 Symfony 应用中 Monolog 与 Vector 的日志管道配置",
+    "本地运行包含 ClickHouse、Elasticsearch、Loki 的完整日志栈进行查看和探索",
+    "配合讲稿（法语）作为可观测性配置的教学演示材料"
+   ]
+  },
+  "sha": "735eccb62666",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e26cd6a3722": {
+  "identity": {
+   "one_liner": "安卓离线储蓄目标追踪应用，数据本地存储无网络权限",
+   "review": "Centsation 是一款离线运行的 Android 储蓄追踪应用，用于记录储蓄目标、存取款及交易历史。适合注重数据本地化的个人用户。数据存于设备本地（SQLite），无网络权限，仅申请通知与开机启动两项权限；通过 JSON 导出导入备份，导入不产生重复项。要求 Android 7.0 及以上，采用 GPL-3.0 许可，v1.3 及更早版本发布时无数字签名。",
+   "highlights": [
+    "支持多币种记录、归档目标、按名称/金额/截止日期排序及可选截止日期提醒（手机重启后仍生效）",
+    "数据完全离线存储，无网络权限，仅申请通知与开机启动权限，支持 JSON 导出导入且导入去重",
+    "提供 Material 3 界面、明暗主题、UI 对比度调节，并支持阻止截图与录屏"
+   ],
+   "use_cases": [
+    "在无网络环境下离线记录个人储蓄目标进度与交易历史",
+    "对应用权限和数据去向有要求、希望数据留在本地的用户",
+    "需要导出 JSON 备份或在多设备间通过文件迁移储蓄数据的场景"
+   ]
+  },
+  "sha": "4e26cd6a3722",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "856b190afc51": {
+  "identity": {
+   "one_liner": "本地优先的 Web UI，聚合检索、回放并统计多款 AI 编码代理的会话记录与用量成本。",
+   "review": "CodeSesh 是一个 Rust 实现的本地工具，扫描多种 AI 编码代理（Claude Code、Codex、Cursor、Gemini CLI 等）分散在各隐藏目录中的会话历史，汇总到同一 Web UI，提供结构化搜索、会话回放、Markdown 导出、token 用量与成本统计（记录值或按模型定价估算）。面向同时使用多款编码代理、需回溯会话的开发者。运行于 localhost，无账号与遥测；部分代理仅支持部分字段，Linux 需 glibc 2.35+。",
+   "highlights": [
+    "支持搜索会话标题、消息、工具输出与文件路径，可按代理、项目、标签、成本等过滤，并提供 ⌘K 命令面板",
+    "提供完整会话回放（消息、工具调用、推理）、Markdown 导出及 worktree 感知的 resume 命令",
+    "统计 token 总量、缓存 token 与成本（标注为记录或估算），支持模型定价规则与 PNG 导出；本地 CLI 与只读 MCP 服务器可查询会话"
+   ],
+   "use_cases": [
+    "跨多个 AI 编码代理统一检索和回放历史会话",
+    "统计不同代理的 token 用量与成本，按模型、代理、工作类型分析",
+    "在新提示词、issue 或笔记中复用旧会话内容，或从终端/MCP 查询本地会话记录"
+   ]
+  },
+  "sha": "856b190afc51",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "12cf7308f847": {
+  "identity": {
+   "one_liner": "自托管的笔记、任务与共享清单应用，单 Go 二进制加一个 SQLite 文件运行。",
+   "review": "MindSift 是一个自托管 Web 应用，把大纲式笔记、看板与日历任务、共享清单和快速收集收件箱放在一个 Go 容器中，数据存于单个 SQLite 文件。支持多人实时协同编辑、公开只读链接、OpenID Connect 登录，并内置 MCP 服务器与带作用域密钥的 REST API，供 AI 代理、Home Assistant 等调用。定位为多用户、可分享的服务端应用，而非纯本地工具。",
+   "highlights": [
+    "提供实时协同的大纲笔记（wiki 链接、模板、/canvas 绘图、隐藏值）、看板/日历任务、共享清单、快速收集与滑动式分拣收件箱",
+    "内置 MCP 服务器（支持 OAuth 连接 claude.ai、ChatGPT 等）与 REST API，带作用域密钥和操作者徽章标识",
+    "单容器加 SQLite 部署；支持 OpenID Connect 单点登录、注册模式与组织/群组管理、审计日志与自动备份（本地目录）"
+   ],
+   "use_cases": [
+    "个人或小团队自托管笔记与任务管理，多人在同一笔记中协同写作",
+    "家庭或团队共享购物/打包清单，支持实时勾选同步",
+    "通过 MCP 或 REST API 让 AI 代理与智能家居（如 Home Assistant）读写任务、清单和笔记"
+   ]
+  },
+  "sha": "12cf7308f847",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e67ea3e73be6": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 PocketBase 多副本发行版，保持原 API 并支持集群部署",
+   "review": "burrowDB 是 PocketBase 的一个分支，将底层存储从 SQLite 改为 PostgreSQL，通过 pgbouncer 连接池和负载均衡提供多个无状态 API 副本，实时订阅经 LISTEN/NOTIFY 跨副本生效，cron 由租约表保证每集群执行一次。面向已使用 PocketBase、需要多副本与托管数据库的团队。当前版本为 0.1.2，云上 Terraform 模块尚未在真实云账号上实际部署过。",
+   "highlights": [
+    "保留 PocketBase 的 REST API、SDK、管理面板、认证与 JS hooks，应用代码无需改动",
+    "多 API 副本无需粘性会话，实时事件通过 PostgreSQL LISTEN/NOTIFY 广播到所有副本",
+    "提供 burrow CLI 与 Helm chart，支持 Docker Compose、kind、AWS/GCP/Azure 的 Terraform 模块及 MCP 接入"
+   ],
+   "use_cases": [
+    "从单进程 SQLite 的 PocketBase 迁移到 PostgreSQL 并需要真实备份与故障恢复的团队",
+    "需要水平扩展 API 副本并保持实时订阅跨副本一致的后端服务",
+    "文件存储需迁移到 S3 兼容对象存储的部署环境"
+   ]
+  },
+  "sha": "e67ea3e73be6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a98ffbae93d": {
+  "identity": {
+   "one_liner": "Go 编写的 WhatsApp LLM 机器人，带全局人物记忆与可编辑人设",
+   "review": "wagoya 以 Go 单一静态二进制运行，通过 whatsmeow 将 WhatsApp 账号作为伴侣设备接入，私信或群聊 @提及即可触发。核心是以 WhatsApp LID 为键的 SQLite 人物档案系统，模型通过 save_fact、search_facts 等工具自行读写记忆，事实带来源与可信度，并用 FTS5 加嵌入检索。需在 .env 配置 OpenRouter 密钥与白名单，支持 systemd 部署。",
+   "highlights": [
+    "基于 SQLite FTS5 与嵌入的全局人物记忆系统，事实按 WhatsApp 身份为键并记录来源与可信度",
+    "支持通过 OpenRouter 调用 Claude/DeepSeek 等模型，含 MCP 客户端、http_request 工具与本地 web_search",
+    "具备人设管理、提醒任务、每日消费上限、速率控制与提示注入加固等运行机制"
+   ],
+   "use_cases": [
+    "将备用 WhatsApp 号码作为带长期记忆的私聊或群聊助手",
+    "在群聊中按 @提及回答问题并检索人物事实与网页信息",
+    "为所有者提供提醒、任务列表与 API 密钥托管等工具型服务"
+   ]
+  },
+  "sha": "0a98ffbae93d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

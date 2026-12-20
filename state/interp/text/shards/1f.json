@@ -4228,5 +4228,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "422a0bab781b": {
+  "identity": {
+   "one_liner": "将 SQLite Wasm 封装为 ES Module 并发布到 npm 的包。",
+   "review": "该项目将 SQLite Wasm 代码不加修改地封装为 ES Module，仅补充 TypeScript 类型，通过 npm 包 @sqlite.org/sqlite-wasm 分发。支持在 Worker（可启用 OPFS 存储后端，需服务器配置 COOP/COEP 响应头）或主线程中使用；Node.js 目前仅支持无持久化的内存数据库。底层 SQLite 问题需按官方流程上报，此处只受理类型相关问题。",
+   "highlights": [
+    "提供 Worker 和主线程两种使用方式，仅 Worker 版本支持 OPFS 存储后端",
+    "对底层 SQLite Wasm 代码不加修改地封装，并添加 TypeScript 类型",
+    "提供覆盖主线程、Worker、OPFS、kvvfs、SAH pool 及 Vite/webpack/Parcel/Rsbuild 打包配置的示例"
+   ],
+   "use_cases": [
+    "在浏览器 Web 应用中通过 Worker 加 OPFS 运行带持久化的 SQLite 数据库",
+    "在主线程中加载 Wasm 模块运行非 OPFS 的 SQLite",
+    "在 Node.js 中运行仅内存、无持久化的 SQLite 数据库"
+   ]
+  },
+  "sha": "422a0bab781b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4e6eba9e13e0": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的邮件式协调层，以 MCP 服务器形式提供消息与文件租约机制",
+   "review": "该项目为多个并行运行的 AI 编码代理提供协调基础设施：每个代理拥有持久身份、收件箱/发件箱与线程化消息，并可通过对文件 glob 声明排他或共享租约来标记编辑意图。数据以 Git 仓库存档并用 SQLite 索引检索，支持 TUI、Web UI 与 19 个子命令的 Robot CLI。适用于同时运行多个代理的开发场景；Linux/macOS 可脚本安装，需 minisign 验证发行版。",
+   "highlights": [
+    "实现 47 个 MCP 工具与 25 个只读资源，支持 Claude Code、Codex CLI、Gemini CLI 等 MCP 兼容客户端",
+    "提供咨询式文件租约（排他/共享）与 pre-commit 钩子，阻止触碰他人保留文件的提交",
+    "存档基于 Git 仓库、检索基于 SQLite，搜索默认使用 Tantivy 词法检索，特定构建可启用语义候选"
+   ],
+   "use_cases": [
+    "多代理并行开发时通过消息线程共享上下文与确认",
+    "代理编辑前对文件路径声明租约，配合 pre-commit 钩子避免相互覆盖",
+    "运维人员通过 TUI 或 Web UI 查看消息、预约、指标与健康状态"
+   ]
+  },
+  "sha": "4e6eba9e13e0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9a4c61449ea2": {
+  "identity": {
+   "one_liner": "面向 Debian 13 VPS 的 WordPress 服务器管理面板，基于 Go 单二进制实现",
+   "review": "WP Panel 是一个运行在 Debian 13 VPS 上的服务器管理面板，用于部署和管理 WordPress 及通用 PHP 网站，技术栈为 Nginx、PHP 8.3 和 MariaDB。它包含站点隔离、SSL 证书、备份、安全防护等模块，并提供按站点授权 SSH/SFTP 给本地 AI 编程工具的流程。仅支持 Debian 13 x86_64，PHP 版本锁定 8.3，不提供多版本切换。",
+   "highlights": [
+    "以单个 Go 二进制运行，由 systemd 管理，前端资源通过 go:embed 内嵌，端口 8443 提供 HTTPS；站点隔离基于独立系统用户、PHP-FPM 池和独立 MariaDB 账号",
+    "提供 Let's Encrypt 自动申请与续签、网站与面板数据库自动备份（可同步到另一台服务器或 S3 兼容存储）、以及通过 wpp 命令行工具进行的 SSH 管理",
+    "支持面板间网站搬家、从 WP PANEL Backup 备份创建新站，以及 WordPress 更新失败回滚和维护页面管理"
+   ],
+   "use_cases": [
+    "在纯净 Debian 13 VPS 上搭建 WordPress 单站点或以根目录/public 为入口的 PHP 应用",
+    "通过本地 AI 编程工具按站点授权 SSH/SFTP 协助部署和更新网站，平时在面板管理证书、备份和监控",
+    "在两台相同版本的 WP Panel 服务器之间批量搬迁网站，或用整站备份恢复同域名 WordPress 新站"
+   ]
+  },
+  "sha": "9a4c61449ea2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cc8bc162e419": {
+  "identity": {
+   "one_liner": "基于 Go/Gin 与 Vue 3 的全栈快速开发框架，API 与管理后台可独立部署",
+   "review": "Backplane 将 Gin 业务 API、Vue 3 管理后台、Scheduler 和 Worker 放在同一仓库，API 与 Admin 共用一个 go.mod，可分别构建和部署，前端构建产物编译时嵌入 Admin 二进制。面向需要快速搭建带后台的新项目的 Go 开发者。当前 2.0.0 仍在开发中，首次安装需使用空库，SQL 按当前结构初始化，不提供旧开发库的升级兼容。",
+   "highlights": [
+    "管理端内置登录认证（JWT、bcrypt、令牌黑名单、登录失败限流）、基于 Casbin 的接口权限校验、RBAC 角色菜单管理以及登录/操作日志审计，可分别授权查看和导出 CSV",
+    "使用 Asynq 和 Redis 实现异步任务与定时调度，Scheduler 和 Worker 支持多副本并按触发时间去重，任务运维页显示队列积压、最近执行和失败原因",
+    "提供 make dev 本地开发命令（自动准备 PostgreSQL 和 Redis）和 Docker Compose 单机部署，支持按 .env 调整 Worker/Scheduler 副本数、队列前缀和内置/外置数据库切换"
+   ],
+   "use_cases": [
+    "从带登录、权限、日志和系统配置的后台开始开发新的 Go 业务 API 项目",
+    "在单台服务器上以 Docker Compose 部署包含异步队列和定时任务（如日志清理）的应用",
+    "通过任务运维页监控队列积压告警、任务执行结果和失败原因"
+   ]
+  },
+  "sha": "cc8bc162e419",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4514d83bd099": {
+  "identity": {
+   "one_liner": "面向GGUF本地模型的自动调参工具，在PPL上限下搜索TPS与上下文配置",
+   "review": "该工具用于自动调优 llama.cpp 运行的 GGUF 模型，目标是在固定 PPL 上限下优化 TPS 与已配置上下文的组合，采用有限搜索并保留 Pareto 前沿备选。每次尝试记录于 SQLite，需要用户自行准备 llama.cpp 运行时与模型权重，不会自动替换 Baseline 配置。适用于有本地部署调参需求的用户，许可证为 PolyForm Noncommercial，商业使用需另行授权。",
+   "highlights": [
+    "在 PPL 上限约束下对 GGUF 模型运行时进行 TPS × 上下文的有限搜索，保留 Pareto 备选",
+    "尝试与前沿结果存入 results.db，证据与指纹存于 tuning-artifacts/ 目录",
+    "提供只读 dashboard（python -m ui，默认端口 18765），以及资源保护与验证脚本"
+   ],
+   "use_cases": [
+    "为本地 llama.cpp 部署寻找满足困惑度约束的推理参数配置",
+    "通过 SQLite 历史记录与只读面板追踪多轮调参会话",
+    "以模拟模型的 E2E 脚本验证安装与调参流程"
+   ]
+  },
+  "sha": "4514d83bd099",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f41c1a70a40f": {
+  "identity": {
+   "one_liner": "基于 Spring Security 的用户名密码与一次性令牌登录演示应用",
+   "review": "这是一个名为 movies-app 的 Spring Boot Java Web 应用，用于演示用户名/密码认证与一次性令牌（One-Time Token）登录两种方式。用户注册需提供用户名、密码和邮箱，令牌通过邮件发送。项目使用 PostgreSQL 存储、Spring Data JPA、Thymeleaf，并借助 MailPit 在本地捕获测试邮件而不发送真实邮件。启动时会创建用户名/密码均为 admin 的管理员。适合作为学习 Spring Security 一次性令牌登录机制的示例工程。",
+   "highlights": [
+    "支持用户名/密码登录与邮箱一次性令牌登录两种认证方式，同一令牌登出后不可重复使用",
+    "集成 MailPit 邮件测试工具，在 Web 界面（端口 8025）查看应用发出的邮件",
+    "提供 Compose 容器编排（PostgreSQL 等）、Maven 运行命令、测试命令，并用 Spotless 强制 google-java-format 代码格式"
+   ],
+   "use_cases": [
+    "学习 Spring Security 一次性令牌登录的实现方式",
+    "本地开发中测试邮件发送相关功能",
+    "作为 Spring Boot + PostgreSQL + Thymeleaf 项目结构的参考示例"
+   ]
+  },
+  "sha": "f41c1a70a40f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f98ce662ab15": {
+  "identity": {
+   "one_liner": "自托管求职流水线：夜间抓取职位并用 LLM 评分、起草申请材料",
+   "review": "findajob 是部署在自有 Linux 机器上的求职助手，以单个 Docker 容器运行（Python 3.12、FastAPI、HTMX、SQLite）。它每晚读取多来源职位并按用户背景打 1-10 分，对选中的职位生成定制简历、求职信和公司简报。数据全部存于本地 state/ 目录，AI 调用经 OpenRouter 计费，项目处于活跃开发阶段。",
+   "highlights": [
+    "从 LinkedIn（RapidAPI）、公司招聘页（Greenhouse/Ashby/Lever）、Gmail 职位邮件等多个来源读取职位，按固定规则预筛后由 LLM 打 1-10 分",
+    "为选中的职位生成公司简报、基于主简历的定制简历、求职信、内推信息草稿及面试准备材料",
+    "数据存于本地 state/ 目录；每份申请记录从匹配到录用/放弃的状态流转，且不改动任何职位除非用户确认"
+   ],
+   "use_cases": [
+    "在自托管环境中定时汇总多渠道职位并筛选匹配度",
+    "为具体目标职位批量生成定制化申请材料",
+    "跟踪每份申请的状态进展并识别拒信邮件"
+   ]
+  },
+  "sha": "f98ce662ab15",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a9aea9d3fe47": {
+  "identity": {
+   "one_liner": "自托管服务器，把多台机器上的编程代理会话汇总到手机列表",
+   "review": "muster 是一个用 Go 编写的自托管服务，将各机器 tmux 中的编程代理会话（Claude Code、Codex、opencode 等）镜像到一个手机可访问的 PWA 列表。服务器由 Go 二进制与 Postgres 组成，经 Docker Compose 部署，通过 Tailscale 网络访问；muster-mirror 将消息回写到原 tmux 会话。限制：仅支持 tmux 内会话，仅支持 Linux（macOS 为实验性），无 Windows 主机支持。",
+   "highlights": [
+    "支持 Claude Code、Codex、opencode 及任意 tmux 会话的镜像与手机端消息回写",
+    "提供会话提问表单推送、消息队列（代理空闲 30 秒后发送）、语音听写等交互功能",
+    "提供插件与 Officer（常驻代理）机制，可接入邮件、聊天等外部收件箱，经用户批准后发送回复"
+   ],
+   "use_cases": [
+    "在多台机器上同时运行多个编程代理，需要离席时通过手机查看和回复会话",
+    "代理需要人工决策时接收推送并即时答复，让会话继续运行",
+    "通过插件与 Officer 组合，让代理处理日常消息并仅发送经批准的回复"
+   ]
+  },
+  "sha": "a9aea9d3fe47",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0eccf68dd9dd": {
+  "identity": {
+   "one_liner": "面向 DLsite 同人音声库的压缩包入库、字幕配对与多源下载管理工作台",
+   "review": "这是一个围绕 DLsite 同人音声资产的本地与远程库存管理工具，覆盖压缩包识别解压、DLsite 元数据抓取、RJ 字幕搜索配对、社团补全、特典探测及多平台外链/网盘下载，任务统一进入任务中心。后端 FastAPI+PostgreSQL+Redis，前端 Vue 3，支持 Windows 桌面版、Docker 与群晖远程库存。README 注明仅限成年人使用，且不含用户认证（待办中）。",
+   "highlights": [
+    "支持 ZIP/RAR/7z 等压缩包识别、密码字典尝试、嵌套递归解压与伪装包处理",
+    "RJ 字幕工作台覆盖扫描、下载、清洗、自动与人工配对全流程，并提供基于 OpenAI 兼容 API 的 AI 预配对",
+    "耗时操作统一任务化（暂停/取消/重试/等待人工），Redis 承载运行态与 SSE 事件流，PostgreSQL 为事实源"
+   ],
+   "use_cases": [
+    "长期维护本地多盘或群晖远程的同人音声库存目录",
+    "对压缩包作品批量解压、按社团/系列规则分类入库并补齐元数据",
+    "为音声作品搜索、配对并落盘字幕，或从 HTTP 外链、百度网盘转存资源"
+   ]
+  },
+  "sha": "0eccf68dd9dd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b2e68059d272": {
+  "identity": {
+   "one_liner": "自托管开源手工业CRM+ERP，单一数据模型整合客户到凭证全流程",
+   "review": "OpenGewerk 是面向德国手工业企业的自托管 CRM 与 ERP，将客户、对象、设备、工单、凭证、记账置于同一数据模型，无需模块间接口。核心模块为电气与光伏，支持报价、XRechnung/ZUGFeRD 电子发票、工地离线 App、DIN VDE 检测报告及 GoBD 合规凭证留存。README 明确标注尚不可用于生产环境，AGPL-3.0 许可，通过 Docker 部署。",
+   "highlights": [
+    "CRM 与 ERP 共用一个数据模型（客户、对象、设备、工单、凭证、记账），无需模块间接口",
+    "支持 XRechnung 与 ZUGFeRD 格式电子发票，凭证按 GoBD 固化记录、错误以冲销方式处理",
+    "工地 App 可离线运行，含劳务报告、工时记录与 DIN VDE 0100-600/0105-100、DGUV Vorschrift 3 检测报告"
+   ],
+   "use_cases": [
+    "德国电气与光伏安装企业的报价、工单确认与发票开具流程",
+    "无网络环境（地下室、电表箱处）的现场施工记录与客户签字",
+    "自托管部署且需 GoBD 合规凭证留存、无许可费的企业数据管理"
+   ]
+  },
+  "sha": "b2e68059d272",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8fdb909ce09": {
+  "identity": {
+   "one_liner": "简历与职位匹配度分析工具，以代码校验证据支撑每项判定",
+   "review": "ProofFit 比对简历与职位描述，要求每项判定附带可引用的简历行或 GitHub 公开仓库证据，由代码层 EvidenceValidator 验证证据真实性并计算 0-100 分。支持 PDF/Word/文本简历、关键词与 LLM 双引擎及回退机制。面向求职者与招聘筛选场景，提供在线演示。",
+   "highlights": [
+    "读取职位与简历（PDF/Word/文本），将需求分为必备项与加分项并逐条判定",
+    "双引擎设计：关键词引擎为默认，可配置 Gemini 或 OpenAI 兼容 API，失败时自动回退",
+    "后台队列处理分析任务，使用 FOR UPDATE SKIP LOCKED 与租约续期支持多实例，进度经 SSE 流式推送"
+   ],
+   "use_cases": [
+    "求职者核对简历能否证明职位要求，获取逐条证据与改写建议",
+    "用一份简历对多个职位排序，生成 0-100 分入围名单",
+    "生成含证据引用的纯文本摘要或 PDF 报告用于投递说明"
+   ]
+  },
+  "sha": "f8fdb909ce09",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c44b5940130": {
+  "identity": {
+   "one_liner": "运行在树莓派上的自托管家庭管理应用，单个 Rust 二进制约 7 MB 内存",
+   "review": "Nido 是一个面向家庭场景的自托管 Web 应用，用于管理共同账单（按薪资比例分摊）、日常开销、购物清单、带日历的家务任务，并可通过拍照 OCR 识别小票内容。面向 Linux 设备（参考环境为树莓派，至少 512 MB 内存）。安装脚本创建 systemd 服务并配置 Caddy 提供 HTTPS，通过 mDNS 以 nido.local 访问。数据存储本地，支持离线模式。",
+   "highlights": [
+    "提供按薪资比例分摊的公共账单、日常支出（含 200+ 西班牙商户分类）、共享购物清单和带日历与频率的家务任务管理",
+    "支持拍照识别小票（提取商户、日期、总额与商品行，保存前可人工核对）以及 Telegram 通知（任务分配、每日提醒、每周摘要）",
+    "单个约 8 MB 静态二进制，包含图标、字体与小票读取模型；树莓派 3 B+ 上空闲内存约 7 MB，PWA 可安装且无 JavaScript 时也能工作"
+   ],
+   "use_cases": [
+    "在树莓派或迷你 PC 上为多人家庭本地管理共同账单与日常支出",
+    "通过 NFC 标签或 iPhone Apple Pay 快捷指令快速记录购物或付款事项",
+    "在低配设备上运行需要离线访问和加密备份（USB/S3 兼容存储/WebDAV）的家庭数据服务"
+   ]
+  },
+  "sha": "5c44b5940130",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34049c6d5501": {
+  "identity": {
+   "one_liner": "自托管 3D 打印耗材、模型与订单库存管理系统，基于 Rust 与 Docker",
+   "review": "Rollcall 是一个自托管系统，用于管理 3D 打印的耗材卷、模型文件、配件与订单。它支持通过粘贴商店链接、扫描条码、拍摄标签或粘贴订单邮件添加耗材卷，可连接 Bambu Lab、Klipper、Prusa、OctoPrint 打印机自动记录打印并扣减耗材，统计成本，并生成二维码标签、写入 NFC 标签。需注意 README 标注其为 beta 软件，1.0 版本前发布间可能有变更。",
+   "highlights": [
+    "支持从 Open Filament Database、SpoolmanDB 等社区目录搜索耗材，可用条码扫描、标签拍照识别或粘贴订单邮件添加耗材卷",
+    "可连接 Bambu Lab、Klipper、Prusa 和 OctoPrint 打印机记录每次打印，自动扣减所用耗材并计算耗材与电费成本",
+    "支持 STL、3MF、OBJ、STEP 模型的 3D 预览库，打印队列，QR/NFC 标签，可选订单与客户管理，以及 ntfy、邮件、Discord、Telegram 等通知和 Home Assistant MQTT 传感器"
+   ],
+   "use_cases": [
+    "管理个人或工作室的耗材库存，跟踪每个耗材卷余量、存放位置、干燥状态与补货提醒",
+    "多台打印机环境下自动记录打印任务并按所用耗材卷扣减",
+    "售卖打印品的用户管理订单、客户、Etsy 订单接入与发票打印"
+   ]
+  },
+  "sha": "34049c6d5501",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

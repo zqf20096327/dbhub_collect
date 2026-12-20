@@ -3351,5 +3351,93 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "aa16a23f0e74": {
+  "identity": {
+   "one_liner": "Java 嵌入式 NoSQL 文档数据库，支持内存与文件持久化",
+   "review": "Nitrite 是开源嵌入式文档存储，面向桌面、移动和小型 Web 应用的 Java/Kotlin 开发者。它以服务端方式随应用运行，提供文档集合与对象仓库两种数据模型，通过可插拔存储引擎适配器（MVStore、RocksDB）实现持久化。4.x 版本存在破坏性 API 变更，升级需阅读迁移指南。",
+   "highlights": [
+    "提供内存与文件两种存储方式，通过 MVStore 或 RocksDB 适配器实现持久化",
+    "支持无模式文档集合、基于注解的对象仓库、索引与全文检索",
+    "支持事务、模式迁移、数据加解密及 JSON 格式数据导入导出"
+   ],
+   "use_cases": [
+    "Android 应用中的本地数据存储（附 Todo 示例应用）",
+    "桌面或小型 Web 应用的嵌入式持久化需求",
+    "需要无服务器、随应用进程运行的文档型数据场景"
+   ]
+  },
+  "sha": "aa16a23f0e74",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9d1d4014b26": {
+  "identity": {
+   "one_liner": "OLake 的 Web 界面与 BFF 服务，用于配置和管理数据同步任务",
+   "review": "OLake-UI 是 OLake 的前端界面与 BFF 后端，包含 UI 代码与存储同步配置并编排执行的服务端。它用于配置、监控和管理数据复制任务，配套 Temporal worker 编排，可选 Fusion 做 Iceberg 表维护。可通过 Docker Compose 一键部署，默认占用 8000 端口，初始账号 admin/password，可在配置文件中自定义凭据、数据目录与加密方式（AWS KMS、AES-256-GCM 或不加密）。",
+   "highlights": [
+    "提供 Web 界面，用于配置、监控和管理数据复制任务",
+    "BFF 后端负责存储同步配置并进行编排，使用 Temporal worker 与 Temporal 服务",
+    "Docker Compose 支持 ingestion 与 fusion 两种 profile，可分别或同时运行数据摄取与 Iceberg 维护（含本地 Kind 集群运行 Spark 优化器）"
+   ],
+   "use_cases": [
+    "本地开发或评估 OLake 的数据摄取与 Iceberg 表维护能力",
+    "通过图形界面管理数据源、目标端与同步作业",
+    "为数据复制任务提供配置存储与编排的部署环境"
+   ]
+  },
+  "sha": "b9d1d4014b26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97a24d39a66f": {
+  "identity": {
+   "one_liner": "离线优先应急上报服务器，用 Lean 4 规格生成 C 代码，基于 io_uring 与 SQLite。",
+   "review": "MINA 是一个研究性项目：先在 Lean 4 中用数学描述应急上报应用的数据与规则，由生成器产出 C 代码、数据库模式与 Web 前端类型，并用定理证明快速读取路径与 SQL 查询结果一致。服务器为单线程架构，使用 io_uring 网络与 SQLite 存储，面向网络中断场景下的灾情报告与救援响应协调。项目作者明确声明其未经第三方评审、未做实地测试，不能替代官方应急服务；默认同步设置下断电可能丢失近期报告。",
+   "highlights": [
+    "在 t3.small（1 vCPU / 2 GB）AWS 服务器上，模拟 250,000 并发用户运行 5 分钟，0 错误，约 25,000 请求/秒；300,000 用户时内存耗尽",
+    "读取路径由 Lean 4 定理证明与 SQL 结果等价，可配置 MINA_FORCE_SQL=1 或数据异常时回退到常规 SQL",
+    "内置三个页面：应急上报（/）、救援处理（/command/，需 token）、服务器观测（/observatory/，需 token），Web 应用直接内嵌于服务器程序"
+   ],
+   "use_cases": [
+    "网络中断时民众在本地设备保存应急报告，网络恢复后同步到单台小型服务器供救援人员处理",
+    "希望在单 vCPU 小型服务器上承载大量长连接轮询客户端的场景",
+    "对形式化验证与从 Lean 规格生成 C 代码这一流程感兴趣的系统研究项目使用者"
+   ]
+  },
+  "sha": "97a24d39a66f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "44e0934b7c36": {
+  "identity": {
+   "one_liner": "用形式化验证语言 Rattle 重写 SQLite 读取器的嵌入式数据库项目",
+   "review": "RattleSQL 用 Anthropic 的形式化验证语言 Rattle 实现 SQLite 文件的读取，目标是支持读写与恢复 SQLite 文件并提供多语言驱动。当前 v0.1.0 为只读 CLI，走 B-tree 执行 SELECT 子集，输出 JSON 数组。要求文件为关闭的 UTF-8 快照且处于回滚日志模式；不支持文件锁、WAL 和恢复。测试覆盖 36 条查询模式及崩溃恢复演示。",
+   "highlights": [
+    "不调用 SQLite，直接遍历其 B-tree 执行 SELECT 子集并按行输出 JSON 数组",
+    "提供 crash-demo、wal-demo、counterexample 等多种崩溃与解码反例演示脚本",
+    "提供 C/C++、Python、Node.js 驱动，可查询文件或内存快照"
+   ],
+   "use_cases": [
+    "在不依赖 SQLite 库的环境下只读解析 SQLite 文件",
+    "研究 SQLite 文件格式、B-tree 结构与回滚日志/WAL 崩溃行为",
+    "通过机器检查的证明验证 rowid 等解码逻辑的正确性"
+   ]
+  },
+  "sha": "44e0934b7c36",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3754,5 +3754,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8c7f105a1d83": {
+  "identity": {
+   "one_liner": "连接 NGO、慈善组织与志愿者的活动平台，monorepo 含 React 应用、Express API 与 Go worker。",
+   "review": "KarmaCircle 是一个由 karmaCircleCommunity 维护的开源 monorepo 项目，用于连接 NGO、慈善组织和志愿者：组织可发布主页、创建线上/线下/混合活动（含容量、候补、审批、签到、CSV 导出），个人可搜索、关注组织并报名，也可通过 Razorpay 捐赠支持。技术栈为 React 19 + Express 4 + PostgreSQL 17，后台队列由 Go worker 以 `FOR UPDATE SKIP LOCKED` 实现。本地运行需 Node.js 22+、PostgreSQL 17，可选 Go 1.26；README 注明生产库为空、worker 尚处开发模式。采用 MIT 许可证。",
+   "highlights": [
+    "支持组织目录搜索与关注、活动创建（草稿、容量、候补、审批/邀请制访问、签到、CSV 导出）与 Razorpay 支付",
+    "后端实现防超额报名的行级锁、事务性 outbox 邮件任务，worker 使用 `FOR UPDATE SKIP LOCKED` 认领任务并带退避重试",
+    "测试覆盖 Jest/Supertest（真实 PostgreSQL）、Vitest 与 Playwright（Chromium/Firefox/WebKit）及 Go worker 测试，CI 执行 lint、类型检查、构建与测试"
+   ],
+   "use_cases": [
+    "NGO 或慈善组织需要发布主页、管理活动报名、签到与候补名单",
+    "志愿者查找并关注组织、报名线上/线下/混合活动并记录参与",
+    "开发者需要本地部署包含 web、API 与后台队列 worker 的完整 monorepo 项目"
+   ]
+  },
+  "sha": "8c7f105a1d83",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e15ffb11a0e3": {
+  "identity": {
+   "one_liner": "面向日本成人影片本地库的元数据抓取与文件整理工具",
+   "review": "Javinizer Go 是一个用 Go 与 Svelte 实现的 JAV 影片库整理工具，提供 CLI、终端 UI、REST API、Web UI 与桌面应用五种使用方式，数据存储于 SQLite。它从多个元数据源抓取信息，合并后写入 NFO 并下载封面、海报等媒体，支持配置迁移、dry-run 预览、目录白名单与冲突恢复机制，适合自托管本地影片库的用户。",
+   "highlights": [
+    "支持 r18dev、dmm、javdb、javbus 等 16 个元数据抓取源，可按字段选择来源并在整理前编辑结果",
+    "提供 NFO 写入及封面、海报、截图、预告片、演员图片下载，命名模板支持预览",
+    "支持 CLI、TUI、REST API、Web UI 和桌面应用，提供 `sort --dry-run`、`config migrate --dry-run` 与升级校验（checksums.txt）"
+   ],
+   "use_cases": [
+    "在本地或 Docker 中自托管整理 JAV 影片文件目录并生成 NFO 元数据",
+    "需要脚本化批量抓取与整理（通过 CLI 与 REST API）",
+    "需要图形界面管理多资料库（通过 Web UI、桌面应用，可按 profile 区分）"
+   ]
+  },
+  "sha": "e15ffb11a0e3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "de126f00dfc7": {
+  "identity": {
+   "one_liner": "基于 Kotlin/Ktor 与 Exposed 的多模块电商后端服务。",
+   "review": "这是一个用 Kotlin 和 Ktor 构建的电商后端项目，面向需要商品、购物车、订单、支付、库存、卖家管理等能力的电商平台开发者。项目采用模块化单体架构，按 Routes、Service、Repository 分层，使用 PostgreSQL 存储、Flyway 迁移、Koin 依赖注入，并提供 OpenAPI 文档。运行需 JDK 17+ 与 PostgreSQL 14+，通过 .env 配置数据库与 JWT 密钥。",
+   "highlights": [
+    "提供 JWT/RBAC 认证、API Key、限流及账户锁定等安全机制",
+    "包含购物车、幂等结账、订单、支付退款、多仓库库存等 commerce 模块，共 464 个 API 操作",
+    "内置 Flyway 迁移、健康探针、Prometheus 指标与 Swagger/OpenAPI 文档"
+   ],
+   "use_cases": [
+    "搭建多卖家电商平台的后端服务",
+    "作为 Kotlin/Ktor 服务端开发与分层架构实践的参考实现",
+    "需要 OpenAPI 文档、集成测试与监控探针的后端工程项目"
+   ]
+  },
+  "sha": "de126f00dfc7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7568a28416d": {
+  "identity": {
+   "one_liner": "连接 SQLite/PostgreSQL/MySQL 的网页版数据库可视化管理工具",
+   "review": "Omni Core DB Manager 是一个网页版数据库管理应用，前端采用 React 18 + TypeScript + Vite，后端为 Python FastAPI + SQLAlchemy。它提供连接管理、表/列/行的增删改查、自定义 SQL 执行、批量操作、JSON/CSV/SQL 导入导出、备份恢复与查询性能分析等功能，包含 53 个 RESTful API 端点，适用于需要在单一界面管理多种数据库的开发者和 DBA。需注意其许可为保留所有权利（非开源协议），凭据仅存于内存，身份认证与 RBAC 尚在规划阶段。",
+   "highlights": [
+    "支持 SQLite、PostgreSQL、MySQL 三种数据库，可保存多个连接并自动检测数据库类型",
+    "提供表/列/行完整 CRUD、自定义 SQL 执行（含语法高亮、历史与 Explain 分析）、批量操作及 JSON/CSV/SQL 格式导入导出",
+    "包含索引与约束管理、备份恢复、慢查询监控等高级功能，共暴露 53 个 RESTful API 端点"
+   ],
+   "use_cases": [
+    "在统一界面中浏览、编辑和管理多个 SQLite/PostgreSQL/MySQL 数据库的表结构与数据",
+    "通过 JSON/CSV/SQL dump 进行数据导入导出与数据库备份恢复",
+    "执行并分析自定义 SQL 查询，利用查询历史、保存查询与性能监控辅助日常调试"
+   ]
+  },
+  "sha": "b7568a28416d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "aa0303718c8f": {
+  "identity": {
+   "one_liner": "基于 Textual 的终端工具，用于浏览和分析 PostgreSQL 慢查询",
+   "review": "slowtop 是一个终端界面（TUI）工具，用于浏览和分析 PostgreSQL 慢查询。它从 JSON 格式的 PostgreSQL 日志文件或 pg_stat_statements 读取查询数据，提供总览、语法高亮显示、按 query_id 分组统计、字段过滤及执行计划分析等功能，依赖 textual、psycopg、pglast 等库。适用于需要通过日志或统计视图排查慢查询的 PostgreSQL 使用者。安装需克隆仓库、创建 venv 并基于 config.py.example 生成配置；使用时可通过 -s 选项切换数据源，-g 打开分组视图。数据源要求日志为 JSON 格式或启用 pg_stat_statements。",
+   "highlights": [
+    "支持从 JSON 格式日志文件或 pg_stat_statements 读取查询，可按字段过滤、按 query_id 分组并显示统计数据",
+    "提供查询语法高亮显示、滚动浏览、复制到剪贴板（支持 ssh 环境），并可将查询计划发送至 explain.dalibo.com 或兼容站点，或直接运行查询获取执行计划",
+    "支持自定义字段扩展，并可配合 pretix/django-querytagger 使用，基于 Textual 框架提供键绑定等功能"
+   ],
+   "use_cases": [
+    "在终端中浏览和分析 PostgreSQL 日志文件中的慢查询",
+    "通过 pg_stat_statements 查看查询分组统计信息",
+    "获取查询的详细执行计划并发送至 explain.dalibo.com 等站点进行分析"
+   ]
+  },
+  "sha": "aa0303718c8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0ceb6fb99f13": {
+  "identity": {
+   "one_liner": "自托管的 HTML/PPT/PDF 演示文稿查看与分享服务，单 Docker 容器运行",
+   "review": "DeckView 是一个自托管服务，用于以短链接或二维码展示和分享 HTML、PowerPoint、PDF 等格式的演示文稿，部署方式为单个 Docker 容器。用户通过 OIDC 提供商登录，首位登录者成为管理员，之后需受邀加入。运行前提包括 Docker、带 HTTPS 的域名和 OIDC 提供商。访问者无需 Office 或 Google 账号即可查看幻灯片并评论，手机扫码可作翻页遥控器。源码采用 AGPL-3.0-or-later 许可证。",
+   "highlights": [
+    "支持上传和展示 HTML（含 AI 生成的幻灯片与打包站点）、PowerPoint、PDF 和图片格式的文稿",
+    "提供短链接、二维码分享，可设置邮箱或密码保护、下载开关和过期日期",
+    "通过任意 OIDC 提供商（如 Authelia、Keycloak、Authentik 等）登录，文稿在沙箱中运行，无 Cookie 或应用访问权限"
+   ],
+   "use_cases": [
+    "向外部客户演示文稿：客户通过链接或二维码在会议室屏幕上打开，无需安装软件或注册账号",
+    "团队内部协作评阅：成员间共享文稿、上传新版本，在幻灯片上定点评论",
+    "跟踪文稿阅读情况：查看谁打开了链接以及每页幻灯片的停留时长"
+   ]
+  },
+  "sha": "0ceb6fb99f13",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6948ce6f1038": {
+  "identity": {
+   "one_liner": ".NET 搜索检索库，提供 BM25、排序融合与重排的可组合管道",
+   "review": "LexiSharp 是面向 .NET 的搜索检索库，包含内存倒排索引、多种排序策略、融合与重排组件，核心包不引用任何 NuGet 依赖。其排序过程生成可解释的 SearchTrace，BM25 打分器对标 BEIR 公开数据并有工作流定期复检。PostgreSQL、ONNX、MessagePack、ASP.NET Core 等为可选独立包。当前版本 1.0.0，目标框架 net10.0，MIT 许可。",
+   "highlights": [
+    "核心包仅依赖 BCL，无 NuGet 依赖；PostgreSQL、ASP.NET Core、MessagePack 等以独立可选包提供",
+    "每个检索阶段写入 SearchTrace 记录分数进出，Explain 可拆解打分器的逐词贡献",
+    "BM25 打分器在 NFCorpus、SciFact、ArguAna 三个 BEIR 语料上对齐公开数值，由 Pinned reference 工作流复检"
+   ],
+   "use_cases": [
+    "在 .NET 应用中构建全文检索、混合检索或重排管道，无需托管向量数据库或外部服务",
+    "需要逐词解释排序得分或端到端 SearchTrace 的检索调试场景",
+    "通过 LexiSharp.Postgres 使用 tsvector、pgvector、pg_trgm 等引擎实现 PostgreSQL 后端检索"
+   ]
+  },
+  "sha": "6948ce6f1038",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0675f44ad94a": {
+  "identity": {
+   "one_liner": "面向学院的自动排课平台，含冲突检测、替换与AI导入",
+   "review": "Smart Timetable 是一个用于自动编排、冲突检测、替换和发布学院课表的 Web 平台，为 Code Avengers 黑客松（模块 3）准备。包含教师、班级、课程、教室等基础数据管理，服务端按教师/班级/教室/班次等维度检测冲突，并提供课表自动生成与质量指数（0-100）。内置演示数据与演示账号，部署依赖 Vercel、Neon PostgreSQL 与 Gemini API 等服务。",
+   "highlights": [
+    "服务端即时检测教师、班级、教室、班次、容量与教室类型的冲突",
+    "支持班级、教师、教室三种视图切换，以及课表自动生成与 0-100 质量指数评估",
+    "区分公共课表、教师端（/teacher）与管理端（/admin）三种角色视图，管理端含 Gemini API AI 助手与离线回退"
+   ],
+   "use_cases": [
+    "学院课表的编排、冲突检查与替换管理",
+    "教师提交和撤回替换申请",
+    "面向学生和家长的公开课表发布（含 PWA、QR 码、RU/ҚАЗ 语言切换）"
+   ]
+  },
+  "sha": "0675f44ad94a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b969e97c2671": {
+  "identity": {
+   "one_liner": "基于 Socket.io 的开发者实时聊天室，React + Node.js 全栈实现，SQLite 存储。",
+   "review": "DevChat 是一个面向开发者的开源实时聊天应用，提供主题房间、在线状态、输入提示、消息引用与表情回应等功能。前端使用 React 19 + Vite，后端为 Node.js + Express，通过 Socket.io 处理实时消息，REST 处理认证与历史记录，数据存储于 SQLite。数据库在首次启动时自动创建，支持 Docker 部署，适合作为学习实时通信机制的项目或参与开源贡献的切入点。",
+   "highlights": [
+    "使用 Socket.io 实现实时消息、房间在线状态与输入中提示，连接握手时验证 JWT，无效令牌的连接被拒绝",
+    "支持文字、贴纸（服务器端校验的封闭包）与最长 60 秒的语音消息，带引用回复与 emoji 回应功能",
+    "包含 Web Push 通知（VAPID）、可安装的 PWA、浅色/深色主题，以及基于 node:test 与 socket.io-client 的集成测试"
+   ],
+   "use_cases": [
+    "运行一个小型开发者社区聊天室，按主题房间组织讨论",
+    "作为学习 Socket.io 实时通信、JWT 认证与 REST/WebSocket 混合架构的参考项目",
+    "通过 good first issue 标签参与开源贡献"
+   ]
+  },
+  "sha": "b969e97c2671",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c33c464e17b8": {
+  "identity": {
+   "one_liner": "基于 opencode 与 DBA 技能集的 GaussDB/openGauss 诊断智能体，按容器化方式在 Kubernetes 上交付。",
+   "review": "该项目将 opencode 与面向 GaussDB/openGauss 的 DBA 技能集打包为容器，在 Kubernetes 中运行：每个用户一个无状态 Agent Pod，状态存放在 NAS（RWX PVC），诊断与知识库导入分为独立镜像，通过平台网关按工号创建 Pod。面向行内实施、运维与 DBA 用户，提供五镜像离线交付包与部署手册。运行依赖中间件取数、模型服务与 NAS 存储，交付分支由脚本从本仓库生成。",
+   "highlights": [
+    "提供 gaussdb-agent-runtime、kb-import、kbstd、frontend、向量库等多个镜像，支持 x86_64 与 aarch64 双架构与离线包交付",
+    "诊断技能包含健康检查、Top SQL、WDR 分析、死锁日志解析、SQL 调优、存储过程诊断等能力，SQL 通过白名单（132-138 条）执行，并兼容 A/M 兼容模式业务库",
+    "知识库支持文档标准化导入、网页剪藏、扫描件 PDF 转录，采用 L0–L3 渐进式披露；支持固定池化 Pod 与凭据代理"
+   ],
+   "use_cases": [
+    "行内 DBA 通过 Web 或 CLI 进行 GaussDB/openGauss 性能诊断、慢 SQL 分析与健康体检",
+    "管理员通过 kb-import 容器导入与标准化内部知识库及官方文档集",
+    "实施团队使用部署手册、离线镜像包与发版台完成首次部署、升级与回滚"
+   ]
+  },
+  "sha": "c33c464e17b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

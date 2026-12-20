@@ -3453,5 +3453,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "5fe04224bdd1": {
+  "identity": {
+   "one_liner": "基于 Next.js 的 Galgame 文化社区站点，含论坛与下载服务。",
+   "review": "TouchGal 是一个面向 Galgame 爱好者的社区网站项目，提供论坛与资源下载功能。技术栈基于 Next.js 15 与 PostgreSQL，配合 Redis，使用 JWT 与 argon2 做认证，部分服务依赖 Cloudflare Workers 与 AWS S3。运行需本地准备 Node.js、pnpm、PostgreSQL、Redis 环境，首次运行通过 pnpm db:migrate 建库（含计数触发器）。项目由 kun-galgame-patch-next 修改而来，采用 AGPL-3.0 协议，分发修改时需注明原始仓库与作者。",
+   "highlights": [
+    "基于 Next.js 15、PostgreSQL、Redis 构建，使用 JWT 与 argon2 进行身份认证",
+    "提供 pnpm db:migrate 脚本初始化数据库（含计数触发器）",
+    "由 kun-galgame-patch-next 修改而来，遵从 AGPL-3.0 协议开源"
+   ],
+   "use_cases": [
+    "搭建 Galgame 主题的论坛与下载类社区站点",
+    "作为基于 Next.js + PostgreSQL 的社区站点二次开发参考",
+    "参与项目 Discord/Telegram 社区进行反馈或 Web 开发技术交流"
+   ]
+  },
+  "sha": "5fe04224bdd1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d2f5ecd850ff": {
+  "identity": {
+   "one_liner": "Encore Cloud SDK 的可运行示例与模板库，在应用代码中声明基础设施。",
+   "review": "该仓库为 Encore Cloud SDK 提供 TypeScript、Go、Python 和 Rust 的服务模板与整应用模板，覆盖 Express、FastAPI、Axum 等框架。基础设施（Postgres、Pub/Sub 等）以代码方式声明，可通过 Encore CLI 在本地运行测试，并部署到用户的 AWS 账户或 Google Cloud 项目；平台部署需付费方案。模板经 MIT 许可发布。",
+   "highlights": [
+    "提供 40 余个服务模板（integration/framework/demo 三类）及 apps/ 目录下的整应用模板，通过 encore service new 与 encore app new 使用",
+    "在应用代码中声明 Postgres、Pub/Sub 等基础设施，可用 Encore CLI 在本地运行与测试，无需云账号",
+    "可选通过 Encore Platform 在用户自己的 AWS 或 Google Cloud 项目中预配资源并部署（需付费方案）"
+   ],
+   "use_cases": [
+    "为新项目创建起点应用，如带 Postgres 的 Next.js 留言簿或各语言 Hello World",
+    "为现有后端添加基础设施能力，如文件上传、后台任务、Pub/Sub 订阅，同时保留原有框架与数据库连接",
+    "在现有 Encore 应用中通过 encore service new 添加新服务模板"
+   ]
+  },
+  "sha": "d2f5ecd850ff",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2026b5d61c0c": {
+  "identity": {
+   "one_liner": "WordPress 数据库管理插件，通过 shell 调用 mysqldump/mysql 实现备份、恢复、优化与修复",
+   "review": "WP-DBManager 是面向 WordPress 站点管理员的数据库管理插件，在 wp-admin 后台提供备份、恢复、优化、修复、清空/删除表和运行 SQL 查询功能，备份、优化、修复可定时执行并可将备份通过邮件发送。备份依赖主机允许运行 mysqldump/mysql 二进制程序（需 PHP 8.2、WordPress 6.8 以上）。备份文件夹须防止 HTTP 直接访问，插件提供路径检测和验证页面。",
+   "highlights": [
+    "通过 wp-admin 界面或 WP-CLI 执行数据库备份、恢复、优化、修复、表清空/删除和 SQL 查询",
+    "支持定时备份、优化与修复，备份文件可自动以邮件发送",
+    "提供备份文件夹 HTTP 可达性检测，并支持将备份路径设在 web 根目录之外；WP-CLI 提供 tables/backups/backup 等子命令，破坏性操作需 --yes 确认"
+   ],
+   "use_cases": [
+    "需要在 WordPress 后台内完成数据库定时备份与恢复的站点维护",
+    "希望从后台直接执行优化、修复或临时 SQL 查询的管理员",
+    "需要通过 WP-CLI 脚本化数据库备份流程的环境"
+   ]
+  },
+  "sha": "2026b5d61c0c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4f0eea29be0": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 的 Windows 本地离线题库与组卷桌面软件",
+   "review": "TK试题题库是一款面向教师个人和教育机构的 Windows 桌面软件，提供题目录入、分类检索、重复题检测、手动/随机组卷、分页排版打印及 Word/Excel 导入导出。题库默认存于本机 SQLite，自 v0.1.85 起桌面本地功能免费且无需注册激活；可选小程序发布功能需联网账号。Word 文档由本机 Rust 模块处理，无需安装 Microsoft Office。当前仅支持 Windows 10/11 x64。",
+   "highlights": [
+    "支持单选、多选、填空、判断、简答及自定义题型，含图片、表格、数学公式与富文本编辑",
+    "支持 Word .docx 与 Excel .xlsx 批量导入，以及导出 Word/Excel，Word 处理由本机 Rust 模块完成",
+    "提供回收站、.tqb 完整备份与校验恢复、数据目录迁移等本地数据管理功能"
+   ],
+   "use_cases": [
+    "教师个人整理日常积累的题目，按学科、章节、标签建立本地题库",
+    "从已有 Word/Excel 教学资料批量导入题目，按条件抽题或手动选题生成试卷并打印",
+    "教育机构离线管理题库，定期备份并制作历史试卷存档"
+   ]
+  },
+  "sha": "f4f0eea29be0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "befd867caa64": {
+  "identity": {
+   "one_liner": "粉丝运营的 BanG Dream! Our Notes 数据库与社区站点",
+   "review": "Haneoka 是面向音游 BanG Dream! Our Notes 的粉丝运营数据库与社区，支持浏览卡牌与剧情、追踪活动排名、组队及谱面分享。站点覆盖日服与国际服，提供英文、日文、简繁中文、韩文多语言界面，基于 Astro 与 Cloudflare Workers 构建，并公开 API、谱面/剧情编辑工具（Cassiopeia、Altair）及源码获取渠道。",
+   "highlights": [
+    "提供卡牌、剧情浏览与活动排名追踪功能",
+    "包含组队工具、谱面编辑器与剧情编辑器",
+    "提供公开 API、嵌入指南与多语言（英/日/简繁中/韩）界面"
+   ],
+   "use_cases": [
+    "查询游戏卡牌、剧情与活动排名数据",
+    "编辑与分享节奏游戏谱面",
+    "进行剧情编辑、翻译与预览工作"
+   ]
+  },
+  "sha": "befd867caa64",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "534577b80a0a": {
+  "identity": {
+   "one_liner": "本地运行的 Markdown 知识库守护进程，用本地 LLM 做语义索引、自动打标与问答。",
+   "review": "Grimore-MD 是一个本地优先的文档库管理工具，面向使用 Obsidian 等 Markdown 库并希望全程本地处理的用户。它通过 watchdog 监控库内多种格式文件，用本地 LLM 自动打标签、写摘要、归类并生成建议连接，构建 SQLite FTS5 与向量混合索引，支持 shell 问答（带引用）、MCP 只读接口和 Obsidian 插件。项目当前因硬件限制暂停开发，配置默认 dry_run，可过滤检索范围。",
+   "highlights": [
+    "支持 Markdown、PDF、EPUB、DOCX、ODT、RTF、HTML、TXT 八种格式，双层级哈希变更检测，未变更文档重扫描不重复提取",
+    "检索采用 BM25 与向量余弦相似度经 Reciprocal Rank Fusion 融合，分块保留 PDF 页码与 DOCX/EPUB 标题，引用格式为 [[Title#p.42]]",
+    "默认拒绝非回环地址的 LLM 调用并固定已验证 IP，含 PII 检测、提示注入中和、XML 实体扩展防护与自动 git 快照"
+   ],
+   "use_cases": [
+    "在 Linux、Windows 或 Termux/Android 上本地管理个人知识库并自动生成标签、摘要与分类",
+    "通过 ask/overview 命令对库内文档做带引用的问答与整体概览，可用 --category/--tag/--format 缩小检索范围",
+    "通过只读 stdio MCP 服务器或 Obsidian 插件在终端之外访问索引、检索结果与审阅候选"
+   ]
+  },
+  "sha": "534577b80a0a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7767daeb0459": {
+  "identity": {
+   "one_liner": "用 Docker Compose 部署 MLflow 实验追踪环境，配套 PyTorch 与 scikit-learn 示例",
+   "review": "该项目是 MLflow 实验追踪的部署示例，通过 Docker Compose 启动 MLflow Server、PostgreSQL 与 SeaweedFS 对象存储：参数和指标写入数据库，模型文件与图表存入 S3 桶。附三个 Jupyter Notebook 演示 PyTorch/scikit-learn 训练记录与 boto3 操作 S3，并可用单条命令自动执行示例。适合需要在本地搭建含对象存储的 MLflow 环境的学习者与开发者。",
+   "highlights": [
+    "支持 PyTorch 与 scikit-learn 实验的参数、指标与工件记录，可通过 Web UI 或 API 查看",
+    "使用 Docker Compose 部署 MLflow Server、PostgreSQL 和 SeaweedFS，数据存于命名卷并在 compose down 后保留",
+    "提供三个示例笔记本，并支持 docker compose run --rm notebooks 自动执行验证"
+   ],
+   "use_cases": [
+    "本地搭建带 PostgreSQL 与对象存储后端的 MLflow 追踪服务器",
+    "学习如何在训练代码中记录实验参数、指标、混淆矩阵和模型工件",
+    "通过 boto3 练习 S3 API 的文件上传、下载与校验操作"
+   ]
+  },
+  "sha": "7767daeb0459",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d448154d25e5": {
+  "identity": {
+   "one_liner": "PostgreSQL 15-19 的磁盘友好向量相似度搜索扩展",
+   "review": "vchord 1.5.0 是面向 PostgreSQL 15-19 的向量搜索扩展，为 pgvecto.rs 的后继项目。它提供 vchordrq（IVF/RaBitQ 索引）与 vchordg（图索引）两类索引，支持 L2、内积、余弦、范围查询与多向量 MaxSim 算子，依赖 pgvector 的 vector 类型，需加入 shared_preload_libraries 并重启后启用。AGPL-3.0 许可，支持 x86_64 与 aarch64。",
+   "highlights": [
+    "提供 vchordrq（IVF/RaBitQ 索引）与 vchordg（图索引）两种索引方式，支持过滤、重排序、外部构建与召回评估",
+    "支持 L2、内积、余弦、范围查询和多向量 MaxSim 算子，以及 vector、halfvec 和 rabitq4/rabitq8 量化类型",
+    "可与其他扩展组合实现混合搜索，支持通过 Pigsty 仓库、.deb/.zip 包或 CloudNativePG 镜像卷安装"
+   ],
+   "use_cases": [
+    "在 PostgreSQL 15-19 中对大规模数据集进行向量相似度搜索",
+    "带过滤条件的向量查询，如按 tenant_id 过滤后按嵌入距离排序取前 N 条",
+    "结合 vchord_bm25 与 pg_tokenizer 实现向量与全文的混合搜索"
+   ]
+  },
+  "sha": "d448154d25e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4747ffd36ffc": {
+  "identity": {
+   "one_liner": "MIT 许可的 Next.js SaaS 模板，集成 Better Auth、Stripe 与 Prisma",
+   "review": "OpenStarterKit 是一个基于 Next.js 16（App Router）、TypeScript、Tailwind v4、Prisma 与 PostgreSQL 的 SaaS 起手模板，MIT 许可、可自托管。内置 Better Auth 认证（OAuth、魔法链接、TOTP 两步验证）、Stripe 支付（Checkout、Customer Portal、签名校验 webhook）、管理面板、事务邮件（Resend）与 next-intl 多语言。首次运行仅需配置 DATABASE_URL 与 AUTH_SECRET，通过 prisma migrate 与 seed 建库，开发环境提供免 OAuth 的 Dev Login。",
+   "highlights": [
+    "认证：Better Auth 提供 Google/GitHub OAuth、魔法链接、邮箱密码及自托管 TOTP 两步验证与会话管理",
+    "支付：Stripe Checkout、Customer Portal、签名校验 webhook，支持订阅、一次性付款、试用与促销码",
+    "内置管理面板、用户仪表盘、MDX 博客、SEO（sitemap/Open Graph/JSON-LD）、Vitest 与 Playwright 测试及 GitHub Actions CI"
+   ],
+   "use_cases": [
+    "快速搭建包含认证、订阅计费与管理后台的 SaaS Web 应用",
+    "需要多语言支持与自托管数据库、自有数据的商业项目",
+    "作为基于 Next.js App Router 与 Prisma 的可定制项目起点，按需启用 Stripe、Resend 等模块"
+   ]
+  },
+  "sha": "4747ffd36ffc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10a388f28217": {
+  "identity": {
+   "one_liner": "私有文件托管服务，基于 Python/Flask + nginx + PostgreSQL，源自 sr.ht 早期图像托管版本",
+   "review": "该项目是 SirCmpwn sr.ht 在其尚为图像托管服务时期的 fork，现经大规模重写，前端全面采用 Tailwind 和 htmx，后端为 Flask/gunicorn + nginx + PostgreSQL。提供 docker-compose 生产部署与开发容器两种运行方式，支持模板覆盖定制界面。适合需要自托管文件存储服务的用户。",
+   "highlights": [
+    "提供 docker-compose 部署方案，通过复制示例 .env 文件并软链生产配置即可启动，默认监听 localhost:5000",
+    "使用 uv 管理双份依赖锁文件，主应用与 models-builder 阶段的 AI 模型预下载依赖相互独立",
+    "支持通过 overrides 目录覆盖 templates 中的模板以定制站点外观，并提供 manage.py 运行后台任务 worker"
+   ],
+   "use_cases": [
+    "自托管私有文件/图像存储服务",
+    "需要 nginx + wsgi 共享存储目录的单容器部署环境",
+    "需后台异步处理文件操作和清理任务的场景"
+   ]
+  },
+  "sha": "10a388f28217",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f37fe20c692": {
+  "identity": {
+   "one_liner": "基于 Rust 与 iced 的原生桌面下载管理器，通过 WebSocket JSON-RPC 驱动 aria2-next 引擎。",
+   "review": "Remotrix 是一款 Rust 编写的桌面下载管理器，采用 iced 渲染 UI，以子进程方式派生 aria2-next 引擎，两个事件循环经 mpsc 通道通信。它面向希望在 Linux/macOS/Windows 上进行 HTTP/FTP/BT/磁力/ED2K/Metalink 下载的用户。项目处于开发阶段，部分功能（断点续传、限速等）未经完整回归测试，README 建议仅用于测试。",
+   "highlights": [
+    "支持 HTTP/HTTPS/FTP、BitTorrent、磁力链接、ED2K 与 Metalink 协议，可配置分段、连接数与全局/任务级限速，任务元数据与进度持久化到本地 SQLite",
+    "内置本地回环 HTTP 服务（默认端口 29110，Bearer 鉴权），兼容上游 motrix-next-extension 实现浏览器下载接管，设置修改支持热重启",
+    "aria2-next 侧车在首次运行时从 GitHub Releases 获取并做 sha256 校验，支持缓存自愈、静默更新与应用自更新（AppImage/deb/NSIS）"
+   ],
+   "use_cases": [
+    "在桌面环境中管理多协议下载任务，含 BT 分片选择、tracker 自动同步与限速时段调度",
+    "通过 motrix-next-extension 浏览器扩展将浏览器下载接管到本地下载管理器",
+    "以 ARIA2_BIN 环境变量指定本地 aria2-next 二进制，用于开发调试或端到端测试"
+   ]
+  },
+  "sha": "6f37fe20c692",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9cc895bdee0f": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理长期记忆：单个 SQLite 文件存储，内置 MCP 服务器。",
+   "review": "Memory v2.1 用于为 AI 代理保存项目、对话分支、消息和持久事实，数据存于单个 SQLite 文件，通过 MCP 服务器向 Claude Desktop、Cursor 等客户端提供十个工具，并附带 Web UI 和浏览器扩展。安装方式包括 Windows/Linux 离线安装包、PyPI 包（memory-v2-mcp）、Docker Compose 或源码部署。当前版本为 2.1.0-alpha.4，README 提示存在粗糙之处，建议备份数据库。",
+   "highlights": [
+    "以 projects→branches→messages 层级组织对话，支持消息修订、软删除和幂等归档",
+    "使用 SQLite FTS5 与 pymorphy3 提供全文检索，覆盖记忆与消息",
+    "通过 stdio MCP 服务器提供十个工具，支持 Claude Desktop、Cursor、Cline 等客户端"
+   ],
+   "use_cases": [
+    "在本地持久保存长期代理会话的对话分支与事实，跨会话恢复项目上下文",
+    "为 MCP 客户端提供记忆写入、检索与废弃的工具集",
+    "离线环境部署：使用含 Python 3.12 与全部依赖的离线安装包或 Docker 运行"
+   ]
+  },
+  "sha": "9cc895bdee0f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4f3e3b1f6057": {
+  "identity": {
+   "one_liner": "面向 Wildberries FBS 的多仓库库存同步与诚实标志打标服务",
+   "review": "该项目读取仓库 CSV 导出文件，通过 Wildberries Marketplace API v3 同步 FBS 库存，并使用 SGTIN 码处理 Chestny ZNAK 打标。技术栈采用 Python 3.11+、FastAPI、httpx、Pydantic v2 和 SQLite。功能包括：解析多编码 CSV、按仓库计算活跃订单扣除、将变更高达 1000 个 chrtId 的数据分批处理，并在 400/409 错误时进行二分处理。零库存断路器（Circuit Breaker）会在写入前暂停同步，等待手动确认（SHA-256 绑定），针对过期文件提供 --dry-run 和冻结选项，并包含一个显示同步历史的 Web 仪表盘。包含 24 个 Pytest 测试，采用 MIT 许可证。",
+   "highlights": [
+    "支持 2 列和 3 列 CSV（条形码;仓库;库存），支持 UTF-8/BOM/CP1251 编码和 ;/, 分隔符，隔离格式错误的行并跟踪原因",
+    "同步使用批量 delta 处理（每批最多 1000 个 chrtId），自适应速率限制（基于 X-Ratelimit 标头），400/409 递归批量二分，401/403 快速失败",
+    "断路器（Circuit Breaker）在批量归零（≥30% 的项目和 ≥50 个单位）时暂停写入，或者当文件被截断/丢失/超过 1 小时时，冻结库存而不是将其设置为 1"
+   ],
+   "use_cases": [
+    "从 1C/ERP CSV 导出进行定期多仓库 FBS 库存更新",
+    "从 SGTIN 代码文件自动创建 Chestny ZNAK 发货",
+    "通过 --dry-run 检查同步前 Web 仪表盘上的异常情况（历史记录、重复行、触发断路器）"
+   ]
+  },
+  "sha": "4f3e3b1f6057",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "226c36b50899": {
+  "identity": {
+   "one_liner": "自托管的团队 AI 代理共享资料库，经 MCP 读写并保留全部版本",
+   "review": "FactorIn library server 是一个 Rails 8 + PostgreSQL 的自托管应用，为团队的 AI 代理提供共享的笔记、提示词、技能与文件库，通过 MCP 供 Claude、Codex、Cursor 等应用以令牌连接读写，所有更改保留版本。管理员可用 Docker Compose 启动，在 localhost:3000 创建首个账户后从 Access tokens 接入 AI 应用。采用 AGPL-3.0 许可，网络服务需提供修改版源码。",
+   "highlights": [
+    "支持以 MCP 协议向 Claude、Codex、Cursor 等连接的 AI 应用提供库的读写访问",
+    "每次更改保留版本记录，支持通过设置导出 ZIP 并导入迁移",
+    "提供 GitHub 镜像、搜索、访问控制，核心代码位于 engines/factorin_library/ 目录"
+   ],
+   "use_cases": [
+    "团队希望让多个 AI 代理共享同一份提示词、技能与文档",
+    "需要本地或私有网络自托管、由自己控制数据和访问令牌",
+    "需要记录代理对库内容的读写并保留文件历史版本"
+   ]
+  },
+  "sha": "226c36b50899",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

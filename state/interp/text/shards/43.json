@@ -3156,5 +3156,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a53e7adf08ac": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的开源密钥保险库，通过网关在请求出站时附加密钥。",
+   "review": "OneCLI 是一个开源密钥保险库，用于管理 AI Agent 所用的 API 密钥、LLM 密钥和连接应用。用户将密钥以服务形式存入 vault，启动带有效期和服务范围的 agent 会话；网关在代理出站请求时附加密钥，密钥本身不交给 agent。支持自托管（Docker、Kubernetes Helm）或使用官方云服务。",
+   "highlights": [
+    "网关模式：agent 发起不含密钥的常规 API 调用，网关校验会话与权限后附加密钥转发，密钥只发往其服务对应的主机",
+    "权限按服务上的工具逐一设置，分为始终允许、需人工审批（等待最多 3 分钟）和拒绝三档，网关无法判定时默认不发请求",
+    "密钥以 AES-256-GCM 加密存储，API 只写不读，无任何接口可返回密钥值；会话信息只暴露名称、主机、权限和状态"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Cursor 等编码 agent 提供会话化的密钥访问，替代在 .env 或提示词中粘贴密钥",
+    "在 Docker、Linux 服务器、CI（如 GitHub Actions）或 E2B、Daytona 等沙箱中运行 agent 时下发有期限的会话令牌",
+    "对接约 75 种连接应用（OAuth 登录）及 Stripe、OpenAI 等任意 API 密钥，并可从 Bitwarden、1Password 按需取用密钥"
+   ]
+  },
+  "sha": "a53e7adf08ac",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a5a17ce2eaa1": {
+  "identity": {
+   "one_liner": "开源可自托管的 LMS，整合课程创建、学习与学院管理",
+   "review": "VeoLMS 是一个开源学习管理系统，面向教育者、创作者和组织，支持课程章节与课时编排、视频教学、测验、报名与进度跟踪，并提供用户权限、支付、优惠券及 API 扩展能力。采用 React 前端与 Fastify API 的 monorepo 结构，基于 AGPL-3.0 许可证，README 给出代理或手动两种开发环境搭建方式。",
+   "highlights": [
+    "支持课程章节与课时组织、草稿发布流程及视频课时与测验交付",
+    "提供用户与员工权限管理、支付和优惠券功能，并开放 API 与共享包用于扩展",
+    "采用 AGPL-3.0 许可证，提供 live demo 供体验当前功能"
+   ],
+   "use_cases": [
+    "教育者或创作者自托管并管理品牌化的课程平台",
+    "组织搭建包含报名、进度跟踪与讨论的内部学习系统",
+    "开发者基于 API 和 workspace 包进行定制与二次开发"
+   ]
+  },
+  "sha": "a5a17ce2eaa1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81f25653b2d6": {
+  "identity": {
+   "one_liner": "Go 编写的自托管制品仓库管理器，兼容 Nexus v1 REST API，支持 19 种包格式",
+   "review": "Nexspence 是一个用 Go 编写、基于 PostgreSQL 的自托管制品仓库管理器，支持 Maven、npm、PyPI、Docker、Helm、Cargo 等 19 种包格式及 hosted/proxy/group 三种仓库类型，并在 /service/rest/v1/ 暴露 Nexus v1 REST API，供现有 CI/CD 与包管理器配置直接指向。它提供从运行中的 Nexus 实例导入仓库定义、制品、用户、角色与路由规则的迁移功能，采用 AGPL-3.0-or-later 许可。",
+   "highlights": [
+    "单二进制运行，支持 19 种包格式与 hosted、proxy、group 三种仓库类型",
+    "在 /service/rest/v1/ 提供完整的 Nexus v1 REST API，并支持从运行中的 Nexus 实例在线导入仓库、制品、用户与角色",
+    "提供 RBAC、OIDC/LDAP 单点登录、审计日志、S3 兼容存储，节点无状态可水平扩展，并附带 Helm Chart 与 Terraform Provider"
+   ],
+   "use_cases": [
+    "需要在自有基础设施中集中托管多语言包格式（Maven、npm、PyPI、Docker、Helm 等）的团队",
+    "已运行 Sonatype Nexus 并希望保留现有 REST API 客户端配置的场景",
+    "通过 hosted/proxy 类型搭建私有仓库与远程缓存的 CI/CD 环境"
+   ]
+  },
+  "sha": "81f25653b2d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7f385515958e": {
+  "identity": {
+   "one_liner": "基于 Java 8 与 Spring Boot、按六边形架构组织的银行应用。",
+   "review": "Brazil Bank 是一个用 Java 8 和 Spring Boot 2.7.x 编写的银行应用，采用六边形架构（Ports and Adapters），将业务规则与框架解耦。它提供账户域模型、REST API、PostgreSQL 持久化、JWT 登录与转账通知（RabbitMQ + 事务性 outbox）。适合作为学习六边形架构、Spring Batch 与可观测性实践的参考项目，通过 Gradle 或 Docker Compose 运行，JWT_SECRET 为必需的环境变量。",
+   "highlights": [
+    "按六边形架构组织，包含实体、值对象与枚举的领域模型，持久化与外部适配器位于解耦的基础设施层",
+    "提供 JWT 登录、异步转账通知（RabbitMQ + 事务性 outbox）、Spring Batch 分块执行的每日储蓄收益任务及可从断点恢复的夜间清理任务",
+    "集成 Prometheus、Grafana、Alertmanager、OpenTelemetry/Jaeger 追踪与 JSON 日志，Actuator 管理端口（8081）与公开端口分离"
+   ],
+   "use_cases": [
+    "学习或演示六边形架构在 Spring Boot 项目中的落地方式",
+    "作为包含批处理、消息队列与事务性 outbox 模式的 Java 后端参考实现",
+    "本地搭建带监控、告警与分布式追踪的完整运行环境"
+   ]
+  },
+  "sha": "7f385515958e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3fec2ab8bc46": {
+  "identity": {
+   "one_liner": "Pgtcl：PostgreSQL 数据库的 Tcl 语言客户端接口扩展包",
+   "review": "Pgtcl 为 Tcl 语言提供访问 PostgreSQL 的接口扩展，基于 libpgtcl 实现，项目已存在近二十年。它符合 TEA 规范，附带标准 configure 脚本，可独立于 PostgreSQL 源码树构建，通过 pg_config 或显式参数定位 Postgres 头文件与库。使用时以 package require 方式加载，不再需要 load 共享库。适用于在 Tcl 应用中连接和操作 PostgreSQL 数据库的开发者。",
+   "highlights": [
+    "为 Tcl 提供 PostgreSQL 客户端接口，作为标准包通过 package require 加载",
+    "符合 TEA 规范，提供标准 configure 脚本，构建无需位于 Postgres 源码树内",
+    "通过 pg_config 或 --with-postgres-include/--with-postgres-lib 定位 PostgreSQL 头文件与库"
+   ],
+   "use_cases": [
+    "在 Tcl 应用程序中连接并操作 PostgreSQL 数据库",
+    "需要将 Tcl 扩展构建到自定义 Tcl/Postgres 安装路径的环境",
+    " FreeBSD 等通过 ports 安装 Tcl 的系统中编译 Pgtcl 扩展"
+   ]
+  },
+  "sha": "3fec2ab8bc46",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b91b4d8ead26": {
+  "identity": {
+   "one_liner": "基于 Raft 与 SQLite Session 补丁集实现多副本容错共识的库。",
+   "review": "MonsterFt 是一个容错复制库：每条命令在集群所有可用节点上执行，各节点用 SQLite Session 扩展捕获变更补丁集，达成法定人数一致后命令生效。面向需要复制的应用开发者，通过 npm 安装，版本 0.9.5，AGPL-3.0-only 许可并提供商业许可渠道。限制包括：复制表须有非 NULL 主键，补丁集只捕获行变更不捕获 schema 变更，生产环境需使用 rust 实现，页面级修复需编译期启用 SQLITE_ENABLE_DBPAGE_VTAB。",
+   "highlights": [
+    "每节点由一个 gate、三个协议引擎和一个 apply worker 组成，命令需法定人数对数据库变更与返回值达成一致",
+    "提供 append/appendBatch 命令接口，支持 Raft 日志保留限制、节点分歧检测修复与后台数据清洗",
+    "传输层无关：send 允许丢包但须有序，localSend 须有序且可靠，示例覆盖进程内、Unix 套接字与 TCP 部署"
+   ],
+   "use_cases": [
+    "构建在硬件故障与内存错误场景下仍需继续写入的复制型应用",
+    "需要在线修复机制且修复期间持续接受命令的 Raft 集群",
+    "对命令结果进行多节点交叉验证以发现节点间分歧的应用"
+   ]
+  },
+  "sha": "b91b4d8ead26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d514c368f520": {
+  "identity": {
+   "one_liner": "可自托管的企业问答工作台，结合文档检索与只读数据库查询",
+   "review": "Vector RAG 是一个可自托管的开源问答工作台，供业务人员上传制度类文档并授权只读数据库表，在一轮对话中调用检索与查库两种工具，回答附带原文引用与 SQL 引用供核对。基于 LibreChat、Haystack、Qdrant、Agno、Phoenix 等组件扩展，增加版本索引、SQL 白名单与只读网关、链路追踪与评测看板。README 说明目前仅有本地功能验证，无公开生产并发数据。",
+   "highlights": [
+    "支持文档知识库与只读数据库两类数据源，可在同一轮对话中分别调用检索与查库工具",
+    "SQL 网关实现表和函数白名单检查、只读执行，结果最多返回 200 行",
+    "内置 Phoenix 链路追踪、指标大盘、评测集与实验视图；支持文档版本索引与按版本查看原文"
+   ],
+   "use_cases": [
+    "对制度类文档进行带版本引用的问答，核对条款原文",
+    "按订单号等条件查询已授权的只读业务表，核对订单状态与金额",
+    "通过链路追踪和评测集比较不同配置下的回答结果与调用步骤"
+   ]
+  },
+  "sha": "d514c368f520",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ab2d3808df77": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管在线状态监控与状态页系统，基于 PostgreSQL 与 Leptos UI",
+   "review": "ruptime 是一个用 Rust 编写的自托管在线状态监控系统，监视网站、服务和服务器并发布状态页。它支持 HTTP、网络、数据库、主机等 30 多种监控类型和 113 种通知渠道，提供维护窗口、SVG 徽章、Prometheus 端点、API 与 MCP 接口。仅支持 PostgreSQL 存储（不含 SQLite），通过 Docker 镜像或单个服务端二进制加静态 UI 部署。",
+   "highlights": [
+    "支持 30 多种监控类型，涵盖 HTTP(s)、关键词、真实浏览器、ping、TCP、DNS、各类数据库、Docker 容器与推送式检查，并支持代理、多种认证方式和证书过期提醒",
+    "提供 113 种通知渠道（Slack、Telegram、邮件、PagerDuty 等），支持 Liquid 模板、按标签和活跃时段过滤、升级延迟与失败重试",
+    "内置状态页、维护窗口、SVG 徽章、Prometheus /metrics 端点、带 API 密钥的 REST API 与 MCP 服务器，可从上游项目导入数据"
+   ],
+   "use_cases": [
+    "通过 Docker Compose 自托管部署，监控自有网站、API、数据库与服务器状态",
+    "面向用户发布带自定义域名、事件与主题设置的状态页",
+    "通过 API 或 MCP 接口将监控数据接入外部仪表盘或 AI 助手"
+   ]
+  },
+  "sha": "ab2d3808df77",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "589d569b9a98": {
+  "identity": {
+   "one_liner": "面向GPS追踪与车联网企业的自托管开源ERP与订阅计费系统",
+   "review": "FleetERP 是一个 AGPL-3.0 许可的开源 ERP，用于管理 GPS 追踪销售与安装企业的客户、已装设备、SIM 卡、安装工单、报价与发票，并通过每晚定时任务生成订阅账单。它本身不做车辆追踪，需与 Wialon、Navixy、Traccar 等追踪平台配合使用；无在线支付网关和会计总账，仅支持英文且每个工作区单一货币。部署基于 Docker Compose，需 2 GB 内存。",
+   "highlights": [
+    "管理客户、资产（含 Active/Damage 等六种状态）、SIM 卡登记与安装/服务工单，可计费工单一键生成发票",
+    "支持合同定价与订阅的夜间定时计费，报价单、发票、贷记单等可生成 PDF 并经自有 SMTP 发送",
+    "多租户工作区、按对象授权的角色权限、活动日志，报表可导出 Excel/CSV；基于 React 19 + Hono + Postgres 17 的 TypeScript monorepo"
+   ],
+   "use_cases": [
+    "GPS 追踪器经销商或安装商管理客户、设备与 SIM 卡台账并开具月度订阅发票",
+    "车联网服务商记录安装工单成本并将可计费工单转为发票",
+    "与 Wialon、Navixy 或 Traccar 等追踪平台并行部署，承担周边业务管理"
+   ]
+  },
+  "sha": "589d569b9a98",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30950b38110e": {
+  "identity": {
+   "one_liner": "单二进制 Go 后端，内置内容 CMS、认证、REST API、管理后台与 MCP 服务器。",
+   "review": "HydroGo 是一个用 Go 编写的单二进制后端服务，默认使用 SQLite（WAL 模式），可切换到 PostgreSQL（强制行级安全）或 MySQL，无需重写应用代码。它通过 `hydro new --preset` 提供 blog、saas、crm、erp-lite、commerce 等 12 种脚手架预设，内容类型以 YAML 声明式定义。采用 PolyForm Shield 1.0.0 源码可得许可，禁止将其作为竞争性托管 CMS 服务提供，不属于 OSI 认证开源许可。",
+   "highlights": [
+    "内置 auth、REST API（OpenAPI 3.1）、Svelte 管理后台与原生 MCP 服务器（stdio 和 HTTP，暴露 8 个工具）",
+    "提供 TypeScript SDK（@hydrohq/client），支持类型化过滤、关系展开、keyset 游标分页和 SSE 实时订阅",
+    "支持 OAuth2/OIDC、SHA-256 哈希链审计日志、PostgreSQL 强制 RLS、S3/R2 媒体存储与定时备份"
+   ],
+   "use_cases": [
+    "通过 `hydro new --preset blog|saas|crm|commerce` 等预设快速搭建内容站、SaaS 后端、内部工具或电商后端",
+    "需要单二进制部署、从 SQLite 起步后期迁移到 PostgreSQL RLS 的应用场景",
+    "通过内置 MCP 服务器将内容类型与工作流接入支持 MCP 的 AI 客户端"
+   ]
+  },
+  "sha": "30950b38110e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66dc97f5ba25": {
+  "identity": {
+   "one_liner": "将GeoTIFF/LAS-LAZ高程数据转换为SQLite地形的ATAK离线工具",
+   "review": "DEM-2-TAK 在电脑上把 USGS 1米 DEM GeoTIFF 或 LAS/LAZ 点云转换为 SQLite 地形文件（split 模式另生成 3TZ 植被文件），复制到手机后在 ATAK 中导入，生成的高程图层可离线使用。支持直接通过 URL 列表下载并缓存源数据、--plan 预览覆盖范围、--resume 续跑和 --update 增量扩展覆盖。运行于 Ubuntu 环境，处理点云需安装 PDAL，split 模式需 scipy 等额外依赖。",
+   "highlights": [
+    "支持三种生成模式：ground（裸地高程）、surface（含建筑与树冠）、split（地形与可开关植被分离，另输出 3TZ）",
+    "可按 URL 列表下载并缓存 USGS 数据，或读取本地文件夹/文件列表，支持 --bbox 裁剪范围",
+    "提供 --plan 预估、--workers 并行处理、--resume 续跑与 --update 增量更新"
+   ],
+   "use_cases": [
+    "为 ATAAT 离线使用构建区域地形高程图层",
+    "从 USGS 1米 DEM 或激光雷达点云生成含建筑/植被的地形",
+    "需要分离地形与植被图层并分别开关显示的场景"
+   ]
+  },
+  "sha": "66dc97f5ba25",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

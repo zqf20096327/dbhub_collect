@@ -3713,5 +3713,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "57040f94f958": {
+  "identity": {
+   "one_liner": "基于 Go 的分布式内存键值存储与缓存，采用分布式哈希表分片",
+   "review": "Olric 是用 Go 编写的分布式内存键值存储与缓存，可作为嵌入式 Go 库或独立服务（olric-server）运行。它实现分布式哈希表，提供分片、副本同步/异步复制与再平衡，节点经 hashicorp/memberlist 完成故障检测与成员发现，支持 Consul、Kubernetes 等服务发现。通过 Redis 协议（RESP）对外服务，可用 redis-cli 或各类 Redis 客户端访问。当前生产版本为 v0.8.0，模块路径自 v0.6.0 起改为 github.com/olric-data/olric。",
+   "highlights": [
+    "支持嵌入式库与客户端-服务器两种部署模式，客户端通过标准 Redis 序列化协议（RESP）访问",
+    "内置数据分片、同步/异步复制、基于 quorum 的副本投票，以及 LRU、MaxIdleDuration、TTL 等逐出策略",
+    "提供发布-订阅消息、分布式锁、分布式 map 迭代器、原子操作及 cluster.events 集群事件推送"
+   ],
+   "use_cases": [
+    "多服务器之间共享易变的临时性/近似数据，实现分布式缓存",
+    "管理应用集群状态",
+    "替代 Redis 的发布-订阅消息功能，用于跨服务消息传递"
+   ]
+  },
+  "sha": "57040f94f958",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1667d5da3a9a": {
+  "identity": {
+   "one_liner": "基于 GTID 半同步复制管理 Kubernetes 上 MySQL 集群的运维器",
+   "review": "MOCO 是 Cybozu 开源的 Kubernetes MySQL 运维器，通过 GTID 半同步复制管理集群，主库单一写点并自动排除 errant 事务实例。每集群最多 5 实例，支持主从切换、备份与时间点恢复、外部 MySQL 复制及 kubectl 插件。仅管理半同步复制集群，不支持 group replication；MySQL 仅测试 8.4 LTS 版本。",
+   "highlights": [
+    "基于 GTID 的 loss-less 半同步复制，单一主库可写，自动检测并隔离含 errant 事务的实例",
+    "支持主库手动/自动切换、故障自动 failover、备份与时间点恢复（PITR），每集群最多 5 个实例",
+    "提供 kubectl 插件、内置 mysqld_exporter、慢查询日志 sidecar、自定义 my.cnf 与 Pod/Service/PVC 模板"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上运行需要主从复制的 MySQL 8.4 LTS 集群并实现自动 failover",
+    "需要从外部 MySQL 实例复制数据或对集群做备份与时间点恢复",
+    "需要按集群使用不同 MySQL 版本、自定义配置并通过 kubectl-moco 访问实例"
+   ]
+  },
+  "sha": "1667d5da3a9a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e1b03db5d325": {
+  "identity": {
+   "one_liner": "基于 LevelDB 的 JavaScript RDF 四元组存储，支持 SPARQL 与 RDF/JS 接口。",
+   "review": "Quadstore 是一个用 TypeScript 编写的 RDF 四元组存储库，可在 Node.js、Deno、Bun 及浏览器中运行。它实现 RDF/JS 的 Sink、Source、Store 接口，存储后端须为任何实现 AbstractLevel 接口的实例（如 classic-level、memory-level、browser-level），并通过 quadstore-comunica 支持 SPARQL 查询。项目本身不含 RDF 解析/序列化功能，需配合 n3 等符合 RDF/JS 接口的解析器使用；要求 Node.js >= 18。",
+   "highlights": [
+    "实现 RDF/JS Sink、Source、Store 接口，可与实现相同接口的解析器和序列化器配合使用",
+    "支持可配置索引（SPOG 等四种词项排列）、IRI 前缀压缩映射及基于 gt/gte/lt/lte 的范围匹配，数值型字面量按数值比较",
+    "API 基于 Promise，查询结果支持流式（AsyncIterator）与非流式两种返回模式，并可查询命名图"
+   ],
+   "use_cases": [
+    "在 Node.js、Deno 或浏览器中存储和检索 RDF/链接数据四元组",
+    "通过 quadstore-comunica 对存储中的数据执行 SPARQL 查询",
+    "使用 n3 等解析器以流式方式将 Turtle 等 RDF 文件导入存储"
+   ]
+  },
+  "sha": "e1b03db5d325",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f7e6f94d8192": {
+  "identity": {
+   "one_liner": "基于Certainty Factor方法的鸡病诊断Web专家系统",
+   "review": "Chirex 是一个基于 Web 的鸡病诊断专家系统，访客选择症状及确信程度后可查看可能疾病、CF 得分与处理建议；专家账号可维护症状、疾病和规则数据。技术栈为 Laravel、PHP 8.3+、MySQL/MariaDB、Bootstrap，每条规则由专家填写 MB/MD 值，按公式计算并合并得分。原为 Amikom Yogyakarta 大学学习用途项目，条款限制仅用于学习、禁止转售源码。",
+   "highlights": [
+    "诊断时支持用户选择症状的确信程度，计算并排序各疾病的 Certainty Factor 得分，结果存入带环形图汇总的咨询历史",
+    "专家通过后台登录面板管理症状、疾病与诊断规则，规则按 MB/MD 与条件权重计算得分，并实现正负分组的 CF 合并公式",
+    "包含疾病说明、家禽产品参考价格、帮助与联系表单等页面，联系表单支持 log 或 SMTP 邮件驱动"
+   ],
+   "use_cases": [
+    "养鸡户或兽医相关人员通过浏览器选择观察到的症状，获取疾病可能性、得分与处理建议",
+    "领域专家维护症状、疾病与规则的知识库数据",
+    "作为 Certainty Factor 方法结合 Laravel/MySQL 的学习或毕业论文参考实现"
+   ]
+  },
+  "sha": "f7e6f94d8192",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8eb63befdac4": {
+  "identity": {
+   "one_liner": "基于 Python 的可断点续爬网站抓取工具，支持随机间隔、UA 与代理轮换",
+   "review": "WebScraper 是一个 Python 编写的网站抓取工具，用于爬取并保存目标网站的 HTML 页面。它面向需要批量提取网页内容的研究与分析人员，通过 SQLite 数据库记录进度实现断点续爬，并提供随机请求间隔、User-Agent 轮换和代理 IP 轮换。输出为按 URL 键存的 JSON 文件，仅保存 HTML 页面，单个页面限制 20 MB 或 2 分钟下载时长。README 提示使用时需遵守目标网站的条款与法律。",
+   "highlights": [
+    "支持断点续爬：进度保存在 data/urls.db，临时错误（超时、429、5xx）自动重试，可设最大尝试次数",
+    "支持三种代理模式：直连、自备/付费代理列表、免费公共代理（仅限测试用途）",
+    "每次请求随机轮换 User-Agent 并使用随机时间间隔；可用 python -m 或 Docker 运行"
+   ],
+   "use_cases": [
+    "需要批量保存网站 HTML 页面用于后续解析研究",
+    "爬取任务可能中断、需从上次进度继续的场景",
+    "需通过 HTTP/SOCKS 代理出口抓取的采集任务"
+   ]
+  },
+  "sha": "8eb63befdac4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e5f4f0e09e5": {
+  "identity": {
+   "one_liner": "本地优先的极简周计划待办应用，一周视图+可选自托管同步",
+   "review": "Plain Week 是一个极简的周计划与待办应用，一周任务呈现在单屏视图中。无需注册即可在浏览器使用，数据存于 IndexedDB，可离线运行并可安装为 PWA；支持通过自托管 Docker 容器部署，或用账户跨设备同步。技术栈为 Laravel 与 React（Inertia.js），SQLite 存储。适合希望在浏览器或自有服务器上管理每周任务的个人用户。",
+   "highlights": [
+    "支持拖拽在日内排序、跨天移动及发送至其他周，含右键菜单、撤销与键盘快捷键（h/j/k/l、H/L、T）",
+    "任务支持每 N 天、按周几或每月重复，可选结束日期；含八种颜色、纯文本备注和子任务清单",
+    "数据本地存于 IndexedDB，离线可用；可选账户同步，并以 JSON 导出/导入"
+   ],
+   "use_cases": [
+    "在浏览器中直接使用进行每周任务与日程规划，无需注册",
+    "通过 Docker 在自有服务器上自托管，实现数据自主管理",
+    "在多设备间同步任务，并在离线环境下继续使用"
+   ]
+  },
+  "sha": "9e5f4f0e09e5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df8c7cc4055f": {
+  "identity": {
+   "one_liner": "Java 微服务示例系统，用 OpenFeign、Eureka、RabbitMQ 串联客户注册、欺诈检查与通知",
+   "review": "该项目是一个 Java 17 + Spring Boot 2.7 的多模块示例，包含 customer、fraud、notification、eureka-server 四个服务，通过 OpenFeign 调用欺诈检查，通知支持 REST 提交与 RabbitMQ 消费两条路径，并集成 Zipkin 追踪。面向学习微服务边界的开发者。需自建 PostgreSQL 三个数据库，注意注册流程目前不会发布通知。",
+   "highlights": [
+    "四个独立服务模块：customer（8080）、fraud（8081）、notification（8082）、eureka-server（8761），另有共享的 Feign 客户端与 AMQP 配置模块",
+    "客户注册后经 OpenFeign 调用欺诈检查服务；通知投递同时提供 REST 接口和 RabbitMQ 消费者两条独立路径",
+    "基础设施由 Docker Compose 提供 PostgreSQL、pgAdmin、RabbitMQ 和 Zipkin，配置含 Eureka 服务发现与分布式追踪"
+   ],
+   "use_cases": [
+    "按服务边界逐步跟踪注册→欺诈检查→通知投递的调用链，学习 Java 微服务拆分",
+    "本地演示 OpenFeign 同步调用与 RabbitMQ 异步消费两种服务间通信方式",
+    "配合 Zipkin 观察跨服务请求的追踪信息"
+   ]
+  },
+  "sha": "df8c7cc4055f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76c58b1eaa1f": {
+  "identity": {
+   "one_liner": "本地运行的多Agent协作工作区，用Manager编排任务并管理已有编码Agent CLI",
+   "review": "Loop Now 是一个开源的本地多 Agent 协作工作区，运行在用户自己的电脑上，用于管理 Claude Code、Codex、Pi、Grok 等编码 Agent CLI。Manager Agent 将请求拆为任务工作流，每个步骤在独立 git worktree 中执行，支持并行分支、评审循环和打开 PR。提供 macOS 桌面应用（Apple silicon）与 Linux/macOS 服务器包，可经 QR 配对从手机访问；Agent 登录沿用用户自己的 CLI 配置，平台不读取或存储登录凭据。",
+   "highlights": [
+    "Agent 运行于用户已安装的 CLI（Claude Code、Codex、Pi，及经 ACP 的 Antigravity、Grok），可在对话中途切换并保留会话历史",
+    "Manager 将请求转为任务工作流：每步在独立 git worktree 中运行，支持并行分支、join 合并、评审循环与打开 PR",
+    "通过 QR 配对从手机远程访问，经 Cloudflare Tunnel 提供地址；插件以 Node 目录形式订阅事件、注册 hook、保存状态与密钥"
+   ],
+   "use_cases": [
+    "让多个编码 Agent 并行协作完成一个开发任务（并行分支、评审、开 PR）",
+    "在后台运行测试套件或长任务，由 Agent 在完成后主动回报结果",
+    "从手机远程查看任务进度、审批 Agent 请求"
+   ]
+  },
+  "sha": "76c58b1eaa1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f51da364bef2": {
+  "identity": {
+   "one_liner": "Kotlin 多平台注解驱动的存储库，跨 SQLite/IndexedDB/内存引擎",
+   "review": "Rekords 是一个 Kotlin Multiplatform 持久化库：开发者用 @Rekord 注解类并在通用代码中声明带迁移的 schema，即可读写记录；具体落到 SQLite、浏览器 IndexedDB 还是内存由各目标的引擎依赖决定，不自带数据库。支持过滤、排序、分页、嵌套记录、事务、Flow 观察与 AES 字段加密。API 不依赖 SQL，不提供完整 SQL 查询能力。",
+   "highlights": [
+    "通过 kotlinx.serialization 映射普通 Kotlin 类，无代码生成步骤",
+    "所有引擎支持 rekords-core 全部能力，含事务、Flow 观察与版本化 schema 迁移",
+    "rekords-crypto 提供 AES 字段加密，支持确定性（可按密文查询）与随机化两种模式"
+   ],
+   "use_cases": [
+    "需要在 Android、iOS、桌面、浏览器等多目标间共享持久化代码的应用",
+    "以简单 API 进行记录读写、嵌套记录与过滤排序，无需完整 SQL 的场景",
+    "测试或缓存场景中使用内存引擎，替代平台真实存储"
+   ]
+  },
+  "sha": "f51da364bef2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "075c379bbeda": {
+  "identity": {
+   "one_liner": "面向金融系统的 pytest 驱动 API 自动化测试平台，用例以 DAG 图形式编排",
+   "review": "Fin API Test 是一个面向金融系统接口测试的平台，后端 FastAPI + SQLAlchemy，前端 Vue3 + Element Plus + Vue Flow。用例表现为 DAG 图，节点参数支持常量、内置函数、上游引用、SQL 四种来源；支持 cURL/HAR/Swagger/OpenAPI 导入、18 种断言、结构化报告与 CSV/HTML 导出。采用 MIT 许可，运行需 MySQL，初始管理员口令在首次启动日志中生成。",
+   "highlights": [
+    "DAG 可视化编排：拖拽节点连线描述执行顺序，支持自动布局、minimap，执行序由 Kahn 拓扑排序确定",
+    "参数四来源模型（constant/func/ref/sql 单选），保存时静态校验悬空引用，提供 JSONPath、状态码、DB 交叉校验等 18 种断言",
+    "支持 cURL/HAR/Swagger 2.0/OpenAPI 3.0 导入、数据集行入参驱动多场景、执行记录重放与 CSV/HTML 报告导出"
+   ],
+   "use_cases": [
+    "金融系统多接口链路的可视化编排与自动化回归执行",
+    "跨系统用例通过执行方案并行组合、定时调度运行",
+    "通过结构化报告核查每步请求/响应/断言细节并按原环境重放调试"
+   ]
+  },
+  "sha": "075c379bbeda",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af7378daa207": {
+  "identity": {
+   "one_liner": "基于 DbUp 理念的 .NET 数据库迁移扩展工具，提供顺序脚本迁移与代码生成等命令。",
+   "review": "DbEx 是一个面向 .NET 项目的数据库迁移扩展库，借助 DbUp 的按序脚本跟踪机制管理数据库的创建与升级。它通过 DatabaseMigrationBase 及 SqlServerMigrator 等实现 Drop、Create、Migrate、CodeGen、Schema、Data 等命令，迁移脚本需标记为嵌入式资源并置于 Migrations 文件夹。自 3.6.0 起不再依赖 DbUp，并提供 MySQL、PostgreSQL、SQL Server 的独立包。",
+   "highlights": [
+    "支持按序迁移脚本跟踪，已执行的脚本被记录，仅执行未运行的脚本；脚本可包含 {{参数}} 井号替换语法及 .pre.deploy.sql、.post.deploy.sql 等特殊命名脚本",
+    "提供 Drop、Create、Migrate、CodeGen、Schema、Data、Execute、Script、Inspect 等命令及 All、Deploy、ResetAndAll 等组合命令",
+    "存在 dbex.yaml 配置文件时启用基于 OnRamp 的数据库驱动代码生成，Schema 命令按 Type、Function、View、Procedure 顺序管理脚本"
+   ],
+   "use_cases": [
+    "在 .NET 项目中以嵌入式 SQL 脚本方式管理数据库的创建与版本升级",
+    "为测试场景重置数据库并填充引用数据、主数据与事务数据（ResetAndData 等命令）",
+    "基于 dbex.yaml 配置从数据库模式推导并进行按约定的代码生成"
+   ]
+  },
+  "sha": "af7378daa207",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "473d7743fa77": {
+  "identity": {
+   "one_liner": "Zig 编写的区域化键值存储引擎，用于 Minecraft 基岩版区块数据",
+   "review": "ZigriteDB 是用 Zig 编写的嵌入式区域化存储引擎，为 Quark 项目存储 Minecraft 基岩版世界数据，支持与 Bedrock LevelDB 世界的无损导入导出。构建产出包括 C 动态库、Zig 静态库和 zigrite CLI；仅支持 Linux 和 Zig 0.17.0，写入默认缓冲，原子性仅到区域级别。",
+   "highlights": [
+    "提供索引化区块读取与整块读取，写入采用批量追加存储及并发区域 I/O",
+    "记录带校验和，支持崩溃恢复与压缩；导入导出会保留并校验基岩版的键、值和世界文件且不改动源数据",
+    "构建产出 C ABI 3 原生库、Zig 静态库与 zigrite CLI，提供 import/export/compare 等命令"
+   ],
+   "use_cases": [
+    "将 Bedrock LevelDB 世界迁移到 Quark 存储格式，或反向导出",
+    "通过 Zig API 或 C API（zg_get_chunk、zg_write_group 等）在程序中读写区块数据",
+    "使用 compare 与 verify 功能比较或校验基岩版世界数据库"
+   ]
+  },
+  "sha": "473d7743fa77",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "63de7c99a119": {
+  "identity": {
+   "one_liner": "终端表格查询工具，支持多格式数据浏览分析与 MCP 服务",
+   "review": "rowq 是用 Rust 编写的终端 TUI 工具，用于打开和查询 CSV、JSON、YAML、TOML、Parquet、Excel、SQLite、DuckDB 等格式的表格与结构化数据，支持筛选、排序、透视、JOIN、计算列和终端内图表，并通过 --mcp 启动 MCP 服务器供 AI 助手调用同一引擎。安装提供 cargo、Homebrew、AUR、APT 及预编译二进制。前身项目为 tuitab（停留在 0.11.4），Markdown 仅支持读取，写库操作需逐条确认。",
+   "highlights": [
+    "读取 CSV/TSV/JSON/JSONL/YAML/TOML/Parquet/Arrow/Excel/SQLite/DuckDB 及含 frontmatter 的 Markdown，支持 stdin 管道输入与多文件、glob 模式打开",
+    "提供透视表、跨文件 JOIN（INNER/LEFT/RIGHT/OUTER/ANTI/SEMI）、两表 DIFF 对比、计算列、窗口函数、频率表及直方图/柱状/折线/分组柱状图",
+    "通过 --mcp 暴露 MCP 服务器，读取数据库表和视图及列类型、键与默认值；--mcp-write 下写操作先返回语句与影响范围、经确认后在单事务中执行"
+   ],
+   "use_cases": [
+    "在终端中浏览、筛选和统计大型 CSV/JSONL/Parquet 数据文件（README 称 JSONL 超内存文件可流式加载）",
+    "直接编辑 SQLite 或 DuckDB 数据库表并保存，或新建带类型声明的数据库表",
+    "在结构化格式间转换（如打开 config.toml 另存为 config.yaml），或通过 MCP 让 AI 助手对本地数据执行计算"
+   ]
+  },
+  "sha": "63de7c99a119",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b7e95bac112f": {
+  "identity": {
+   "one_liner": "基于 Cloudflare 无服务器架构、带 AI 代理工作流的待办事项应用",
+   "review": "Liaoran 是一个待办任务应用，采用 GTD 式流程：在 Inbox 收集想法后分类到项目、等待或参考，并从 Today 视图规划。它支持将任务委派给 AI 代理，代理可按触发条件或定时计划运行。主应用与 API 部署在 Cloudflare Workers，数据存 PostgreSQL，客户端包含 Web 与 Expo 移动端，许可证为源码可用的社区许可。",
+   "highlights": [
+    "任务可指派给 AI 代理，通过任务描述编写指令，支持按创建/编辑触发或定时重复运行",
+    "Web 主应用与 API 以无服务器方式运行于 Cloudflare Workers，Durable Objects 负责实时同步与定时任务，R2 存储工作区文件",
+    "提供 React + Vite Web 端与 Expo React Native 移动端，pnpm 10 + Turborepo 管理多工作区"
+   ],
+   "use_cases": [
+    "按 GTD 方法管理个人任务，使用 Inbox、Today、项目、标签和上下文组织待办",
+    "构建代理工作流，如自动整理新收件箱条目或每周定时检查等待中任务并留言",
+    "自托管部署独立实例，通过 wrangler.jsonc 配置自己的 Cloudflare 资源与凭证"
+   ]
+  },
+  "sha": "b7e95bac112f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d3d093a3fcdd": {
+  "identity": {
+   "one_liner": "自托管的 Web 数据库客户端，以 Docker 容器运行并支持多种数据库连接管理",
+   "review": "Flase 是一个基于 Web 的数据库客户端，通过 Docker 容器部署，支持 MySQL、MariaDB、PostgreSQL 及 TiDB、CockroachDB、YugabyteDB 等兼容引擎。它提供电子表格式数据网格、SQL 控制台、ER 图和导入导出功能，支持 SSH 隧道、TLS 连接、只读连接限制和 SQL 预览确认等机制，适用于需要通过浏览器管理数据库的开发与运维人员。项目采用 AGPL v3+ 许可证，连接可由管理员预定义，使数据库仅可从 Flase 服务器访问。",
+   "highlights": [
+    "提供虚拟化数据网格，支持行内编辑、多选、查找替换、按多种格式（CSV、Excel、JSON、SQL 等）导出，并以 WebSocket JSON 方式传输行数据",
+    "SQL 控制台基于 Monaco 编辑器，支持 SQL 补全、执行计划树形展示、查询历史、参数化查询，以及 UPDATE/DELETE 缺少 WHERE 时的检查提示与确认机制",
+    "包含导入导出（流式 SQL dump、gzip、CSV 导入及列映射）、服务器监控、复制状态查看、可视化查询构建器、ER 图、schema 比对和用户权限管理"
+   ],
+   "use_cases": [
+    "在浏览器中查看和编辑 MySQL/MariaDB/PostgreSQL 数据表，替代 phpMyAdmin 或 Adminer 的日常数据操作",
+    "在生产环境中受限访问数据库：通过只读连接、SQL 预览、逐变更确认和 SSH 隧道限制数据库的可达范围",
+    "数据库结构管理与迁移：创建/修改表结构（DDL 预览）、绘制 ER 图、比较两个数据库差异并生成迁移脚本"
+   ]
+  },
+  "sha": "d3d093a3fcdd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cad006a4fc3c": {
+  "identity": {
+   "one_liner": "基于 Expo 52 与 llama.rn 的离线 GGUF 大模型移动端起始套件",
+   "review": "LocalAI Mobile 是一个面向 iOS/Android 的 Expo 52、React Native 0.76.9 与 TypeScript 起始套件，通过 llama.rn 原生绑定在设备本地运行量化 GGUF 模型（如 Llama 3.2、Qwen 2.5、Gemma 2 等），用 SQLite 做流式响应检查点。模型经应用内 HuggingFace 下载后无需联网。因依赖原生 C++ 二进制，不能在 Expo Go 中运行，需 Expo Development Builds，并要求 Node 22、JDK 17 与 Android SDK 环境。完整源码按商业许可证售卖，另有免费演示 APK。",
+   "highlights": [
+    "通过 llama.rn 原生绑定在设备本地运行标准量化 GGUF 模型，支持 Llama 3.2、Qwen 2.5、Gemma 2、DeepSeek-R1 Distill、SmolLM2 等预置模型，并可在 src/constants/models.ts 中添加自定义模型",
+    "包含 C++ 占空比节流补丁、Android 后台流式前台服务、SQLite 原子检查点（每 2 秒写入）、expo-mlkit-ocr 及支持 PDF（最多 64 页）与 DOCX 的本地文档解析模块",
+    "README 记录在 Motorola Edge 50 Neo（Dimensity 7300）上 Llama 3.2 1B Q4_K_M 的推理速度为 18–25 tok/s，附带芯片性能矩阵与 119 项测试"
+   ],
+   "use_cases": [
+    "在无网络环境下于手机本地运行 GGUF 大模型对话应用",
+    "需要本地 OCR 扫描与 PDF/DOCX 文本提取并送入模型上下文的场景",
+    "作为 Expo/React Native 离线 AI 应用的起始代码基座，用于二次开发并发布到应用商店"
+   ]
+  },
+  "sha": "cad006a4fc3c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

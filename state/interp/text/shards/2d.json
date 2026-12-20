@@ -3603,5 +3603,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "634b355c7a30": {
+  "identity": {
+   "one_liner": "自托管的域名、主机与SSL证书管理器，支持续期提醒与成本报告",
+   "review": "DomainMOD 是一个免费开源的自托管应用，用于管理域名、主机和 SSL 证书，提供续期提醒与成本报告，并含数据仓库框架（当前仅支持 WHM/cPanel 服务器）。面向需要集中管理域名组合的用户。需 PHP 8.2-8.5 与 MariaDB/MySQL，配置 cron.php 每 10 分钟运行一次以启用任务调度。",
+   "highlights": [
+    "支持通过 OpenID Connect 单点登录（如 Okta、Microsoft Entra ID、Keycloak），并自带密码与 MFA 认证",
+    "提供数据仓库框架用于导入 web 服务器数据（目前仅支持 WHM/cPanel）",
+    "支持跟踪待售域名、记录收支、向 Slack/Teams/Discord/Telegram 发送提醒，并生成私人续期日历订阅"
+   ],
+   "use_cases": [
+    "集中记录域名、主机与 SSL 证书的到期时间并通过邮件接收过期提醒",
+    "跟踪在售域名的市场与报价，并在续期前决定续费或放弃",
+    "导入 WHM/cPanel 服务器的实时数据用于查看、导出和报告"
+   ]
+  },
+  "sha": "634b355c7a30",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e6bc7ba535b5": {
+  "identity": {
+   "one_liner": "本地优先的自托管任务规划器，以可视化周时间线组织任务",
+   "review": "Will Be Done 是一个面向规划的本地优先任务管理器：浏览器内维护完整本地数据库，离线可读写，联网后跨设备同步。提供周时间线、项目看板、思维导图、循环任务和 Vim 式键盘操作。可经 Docker 单命令自托管，默认 SQLite 存储，无需外部数据库；支持 HTTP API 和 Todoist/TickTick 导入。",
+   "highlights": [
+    "本地优先架构：浏览器端持久化数据库按需读取，离线读写并在连接后跨标签页与设备实时同步",
+    "单条 Docker 命令自托管，默认 SQLite 存储，可选 Turso Cloud 或本地 tursod，无需 Redis/S3 等外部服务",
+    "提供 HTTP API（含 Bearer token 认证与 /api/docs 文档）、Vim 键位、循环任务模板及思维导图视图"
+   ],
+   "use_cases": [
+    "以周为单位做时间线规划，按天分列拖动任务来重新平衡工作量的个人用户",
+    "希望任务数据自托管在自有服务器、数据存 SQLite 而不依赖第三方托管的场景",
+    "需要离线可用、移动端以 PWA 安装、或通过 API token/编程接口访问任务数据的个人工作流"
+   ]
+  },
+  "sha": "e6bc7ba535b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c38baa8e841": {
+  "identity": {
+   "one_liner": "MCP记忆服务，分层存储加向量关键词混合检索",
+   "review": "memini 是一个用 Go 实现的单二进制记忆服务，为支持 MCP 的 agent（如 Claude Code、Cursor 等）提供 remember/recall 接口。数据存于分层记忆（working/episodic/semantic/procedural），检索融合向量与关键词分数并重排。默认嵌入 SQLite，可切换 Postgres；LLM 为可选项，无 LLM 时以标记启发式运行记忆生命周期。",
+   "highlights": [
+    "以单一 Go 二进制运行，存储可选 sqlite-vec（默认）或 Postgres + VectorChord，无需预置数据库即可启动",
+    "通过 MCP（stdio 和 Streamable HTTP）、REST 及内嵌 Web UI 提供接口，共暴露九个 MCP 工具",
+    "混合检索融合向量与关键词归一化分数，按相关性、访问时间与重要性重排，召回时折叠近似重复项"
+   ],
+   "use_cases": [
+    "为多个 agent 搭建共享的持久记忆服务，按 namespace 隔离",
+    "在无 LLM、无嵌入端点的环境中以纯关键词模式运行记忆功能",
+    "通过 Helm chart 在 Kubernetes 上自托管，配合 Prometheus 指标监控"
+   ]
+  },
+  "sha": "4c38baa8e841",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f78c432d91b": {
+  "identity": {
+   "one_liner": "本地 SNOMED CT 工具链：将 RF2 转为 NDJSON/SQLite 并提供 FHIR 术语服务器",
+   "review": "sct 是用 Rust 编写的本地化 SNOMED CT 工具链，把 RF2 发布文件一次性连接为规范 NDJSON 产物，再派生 SQLite（FTS5）、Parquet、Arrow 嵌入、Markdown 等格式，并内置 FHIR R4 术语服务器、ECL 求值、MCP 服务和终端/浏览器界面。面向需要在本地查询医学术语数据的开发者与团队；核心构建与查询可离线运行，下载与 Ollama 相关功能需联网，使用需自行持有 SNOMED CT 许可数据。",
+   "highlights": [
+    "将 RF2 Snapshot 目录转换为规范 NDJSON 产物，支持 --refsets all 保留 refset 与历史行不丢失",
+    "提供 FHIR R4 术语服务器（$lookup/$validate-code/$subsumes/$expand 含 ECL）、SQLite FTS5 全文检索、FST 模糊搜索与 MCP 服务器",
+    "支持 CTV3/Read v2 地图导入、传递闭包表构建、Ollama 向量嵌入生成，发布 Linux/macOS/Windows 预编译二进制并提供 Homebrew、Scoop、Cargo、Nix、Docker 等安装方式"
+   ],
+   "use_cases": [
+    "在本地离线查询 SNOMED CT 概念、构建编码清单（codelist）而无需远程术语服务器",
+    "通过 Docker 部署自托管的 FHIR R4 术语服务器（含 HTTPS 反向代理配置）",
+    "将术语数据导出为 SQLite、Parquet 或 Arrow 供 DuckDB 分析、LLM/MCP 工具链使用"
+   ]
+  },
+  "sha": "6f78c432d91b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99c825bf2e42": {
+  "identity": {
+   "one_liner": "自托管的 IPTV M3U 播放列表管理器，提供桌面与 Docker 两种运行形态",
+   "review": "M3U Editor 用于导入、编辑、分类、导出和分享 M3U 与 Xtream Codes 播放列表，并支持 XMLTV EPG 匹配。同一代码库可打包为 Windows/Linux 桌面应用（内置 PostgreSQL，数据存本机），也可作为多用户 Docker 服务部署。技术栈为 Vue 3、Express 与 PostgreSQL，MIT 协议。桌面版 Xtream 输出仅指向 127.0.0.1，跨设备共享需使用服务器版。",
+   "highlights": [
+    "支持 Xtream Codes 导入（Live/VOD/Series）及本地或远程 M3U 导入与转义 M3U 导出",
+    "支持 XMLTV 数据源、按 tvg-id 自动匹配频道及多日节目指南视图",
+    "提供拖拽排序、批量操作、多用户隔离、短时效令牌与 HttpOnly 刷新会话"
+   ],
+   "use_cases": [
+    "个人在本地编辑和整理 IPTV 频道列表并匹配 EPG",
+    "自建服务器供多用户管理并生成 Xtream Codes 输出给播放器使用",
+    "通过 OpenAI 兼容接口（含 Ollama、LM Studio 本地模型）以对话方式操作播放列表"
+   ]
+  },
+  "sha": "99c825bf2e42",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "901ef81f9c57": {
+  "identity": {
+   "one_liner": "自托管许可证服务器：单 Go 二进制内嵌 Nuxt 管理界面，PostgreSQL 存储许可证密钥",
+   "review": "OpenLicensd 是一个自托管的开源许可证服务器，用于创建、管理和验证软件许可证密钥，面向需要为自有软件做授权控制的开发者与团队。API 与管理界面打包为单个 Go 二进制，数据存于 PostgreSQL，支持产品/策略模型、机器激活数限制、使用追踪，密钥以 SHA-256 哈希存储。提供 Helm Chart、Docker 镜像与 Go 官方 SDK；不支持离线签名许可证、计费等功能。",
+   "highlights": [
+    "提供公开 /validate 验证端点，支持产品范围、机器指纹与宽限期，并按客户端 IP 限流",
+    "管理界面与 REST API（OpenAPI 3.1 规范）覆盖产品、策略、许可证、机器、用户、API Token 与审计日志",
+    "支持可选 Harbor 集成（短期 robot 凭证）、OIDC SSO 登录、Prometheus 指标及 Kubernetes Helm 部署"
+   ],
+   "use_cases": [
+    "为桌面/CLI 应用发放时限许可证密钥并限制并发激活机器数",
+    "在 CI 或自动化流程中通过 API Token 验证许可证",
+    "向已授权客户端分发短期 Harbor 镜像拉取凭证"
+   ]
+  },
+  "sha": "901ef81f9c57",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "545e0b80c2a6": {
+  "identity": {
+   "one_liner": "基于 Django REST 与 PostgreSQL 的数据与内容 API 管理系统",
+   "review": "该项目是德克萨斯州 GIO 的后端数据库管理系统，用 Python 3.12、Django 和 PostgreSQL 实现 RESTful API，用于维护和发布其可用数据与内容。本地运行需安装 GDAL/OGR 并配置数据库环境变量或端口转发；部署通过 GitHub master 分支触发 CI/CD 管道，先到 staging 环境经人工审批后进入生产。",
+   "highlights": [
+    "提供 Django RESTful API，数据存于 PostgreSQL（AWS RDS Aurora 实例）",
+    "'/areas' 端点被 Lambda 函数定期访问，更新 mapserver 表以支持地理空间查询过滤",
+    "内置部署测试脚本，在 CodeBuild 中验证 API 端点与落地页响应码"
+   ],
+   "use_cases": [
+    "维护和发布德克萨斯州 GIO 的数据与内容",
+    "为地图服务（如 Geography 地图过滤器）提供空间查询能力",
+    "需要 staging/生产两阶段部署流程的 Django API 项目参考"
+   ]
+  },
+  "sha": "545e0b80c2a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3257c9fe939d": {
+  "identity": {
+   "one_liner": "Go 单二进制工具，将 MLS Grid (RESO Web API) 房源数据复制到 PostgreSQL",
+   "review": "mlsgrid-sync 是一个 Go 编写的单二进制工具，用于将 MLS Grid（RESO Web API/OData）房源数据复制进 PostgreSQL。它提供可断点续传的初始回填、基于游标的增量同步（支持 --once 定时与 --daemon 常驻）、reconcile 全量清扫补删，以及媒体下载（本地磁盘或 S3 兼容端点）。使用前需持有 MLS Grid 数据许可协议及每个 feed 的逐 MLS 批准，工具自动执行撤销删除、限速、429 退避与必需 User-Agent 头。当前为 v0.1，CLI 参数与配置键仍可能变动。",
+   "highlights": [
+    "提供 backfill、增量同步、reconcile、媒体下载四阶段复制流程，回填可在中断后续传",
+    "field_scope 支持 minimal/standard/analytics/full 及自定义 YAML，切换无需 schema 迁移",
+    "自动执行合规约束：删除被撤销记录、遵守每小时字节预算、429 退避、媒体请求携带必需 User-Agent 头"
+   ],
+   "use_cases": [
+    "持牌团队将房源数据持续复制到 PostgreSQL 供直接查询或通过配套 mlsgrid-mcp 服务访问",
+    "需要将照片下载到自有存储（本地磁盘或 S3/MinIO/R2）以满足 MLS Grid 禁止热链的规则",
+    "定期运行 reconcile 清除工具离线期间 feed 撤销的记录，并保留合规审计所需的同步状态与速率预算信息"
+   ]
+  },
+  "sha": "3257c9fe939d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e08ad2c70c20": {
+  "identity": {
+   "one_liner": "个人工程实验库：以小型可运行实验探索后端、数据库与测试概念",
+   "review": "codelabs 是一个按语言与开发领域组织的个人实验集合，涵盖 Bash、JavaScript/TypeScript、Node.js、Express、SQLite、Supabase、Jest 与 Supertest 等主题。每个实验独立成目录，围绕一个问题进行实现，明确声明代码仅作学习用途、不追求生产可用。运行需 Node.js 26.13.1+、npm 与 Bash 3.2+，依赖通过仓库自带的 setup.sh 脚本按 package.json 逐个安装。适合想通过阅读他人实验记录学习后端概念的开发者。",
+   "highlights": [
+    "包含 Bash 入门练习、Node.js 内置 API/HTTP 服务器/SQLite/Supabase 实验、Express 路由与认证实验，以及 Jest 与 Supertest 测试配置",
+    "提供 scripts/js/setup.sh 脚本，可发现 languages/js 下的 package.json 并逐个安装依赖，支持 --dry-run 预览与失败继续",
+    "各实验独立组织，可包含源码、清单、配置、数据库 schema、HTTP 请求示例与自动化测试，并配有分领域文档指南"
+   ],
+   "use_cases": [
+    "参考具体的后端实验实现，学习 HTTP 服务器、SQLite 集成、CORS、认证等概念",
+    "借鉴测试工作流配置，如 Jest 自定义 resolver、Supertest HTTP 测试及 watch/coverage 命令",
+    "复用仓库中的脚本，如依赖安装、目录树生成与 Git 分支 rebase 工具"
+   ]
+  },
+  "sha": "e08ad2c70c20",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "69d1712f3669": {
+  "identity": {
+   "one_liner": "本地运行的 Rust OpenAI 兼容上下文网关，结合混合 RAG 与 PostgreSQL 17 双时态真值账本。",
+   "review": "sfoltire 是一个用 Rust 编写的本地 OpenAI 兼容代理网关，面向在单张消费级 GPU（如 24 GB RTX 3090）上运行长时自主编码/多模态 agent 会话的用户。它通过高水位 ReFold 折叠、4 路 RRF+PageRank 混合检索和 PostgreSQL 17 + pgvector 真值账本压缩上下文，缓解 KV-cache 超限导致的 HTTP 400。需 PostgreSQL 17、pgvector 及 OpenAI 兼容嵌入端点；支持 Windows/Linux/macOS 安装器、Docker Compose 或原生二进制。",
+   "highlights": [
+    "字节级 OpenAI HTTP/SSE 透传，保留 response_format、tools 与 GBNF 语法等解码参数",
+    "提供 ReFold 高水位错误优先折叠、图片归一化/视频关键帧处理，以及 4 路混合检索（FTS+向量+RRF+Personalized PageRank）",
+    "内置双时态 PostgreSQL 真值账本（VERIFIED_TRUE/FALSIFIED/CLAIMED/STALE）与 tree-sitter 增量语法诊断"
+   ],
+   "use_cases": [
+    "本地单 GPU 上运行编码 agent（Cline、Roo Code、OpenCode 等）时上下文超出模型窗口的场景",
+    "需要将多个 OpenAI 兼容客户端统一指向本地 LLM（Ollama、LM Studio、llama.cpp、TabbyAPI）的网关接入",
+    "长会话中需要检索历史代码上下文并标记过期信息的 agent 记忆管理"
+   ]
+  },
+  "sha": "69d1712f3669",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "564be5b3f744": {
+  "identity": {
+   "one_liner": "Rust+GPUI 编写的原生跨平台数据库 GUI 与 SQL 客户端，内置 15 种数据库驱动和 MCP 服务器。",
+   "review": "VeloDB 是用 Rust 与 GPUI 编写的桌面数据库客户端，支持 macOS/Windows/Linux，内含 15 种数据库的纯 Rust 驱动（PostgreSQL、MySQL、MongoDB、Redis、Elasticsearch 等）。它提供分阶段 SQL 编辑、Schema Diff、ER 图、EXPLAIN 可视化，并通过内置 MCP 服务器向 Claude Desktop、Cursor 等 AI 工具暴露连接（带只读保护与 PII 掩码）。约 14 MB 安装包，可从 GitHub Releases 下载或源码构建。",
+   "highlights": [
+    "内置 15 种数据库的纯 Rust 驱动，单二进制文件运行，无需额外下载驱动或运行时",
+    "内置 MCP 服务器，可通过 stdio 向 AI 代理共享连接，带只读保护与 PII 自动掩码",
+    "提供分阶段事务 SQL 预览、Schema Diff、ER 图、LSP 自动补全与可视化 EXPLAIN 执行计划"
+   ],
+   "use_cases": [
+    "需要在一个桌面客户端中管理关系型、文档、键值、搜索、图等多种数据库的日常开发与运维",
+    "希望将已保存的数据库连接安全地共享给 Claude Desktop、Cursor、Zed 等 AI 编码工具",
+    "从其他数据库 GUI 客户端迁移并复用已有连接配置"
+   ]
+  },
+  "sha": "564be5b3f744",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f5a29275bf82": {
+  "identity": {
+   "one_liner": "基于 Node.js 和 SQLite 的 Telegram 邀请返利机器人，带管理面板",
+   "review": "这是一个 Telegram 邀请返利机器人，用 Node.js、Express、Telegraf 和 SQLite 构建，无前端构建步骤和 .env 文件，所有配置在 Web 管理面板完成。支持强制加频道校验（getChatMember）、25 币邀请奖励与 10% 终身佣金（可配置），钱包按 100 币=1 卢比折算，提现走 UPI。运行时数据全部存于 git 忽略的 data/ 目录，bot token 加密存储。适合运营 Telegram 邀请裂变活动的用户部署。",
+   "highlights": [
+    "邀请奖励与终身佣金比例均可配置，支持小数币",
+    "提现采用请求时预留、拒绝或取消时退还机制，含四种状态流转",
+    "管理面板含用户管理、推荐树、可疑活动检测、备份恢复与活动日志"
+   ],
+   "use_cases": [
+    "运营带强制加频道要求的 Telegram 邀请裂变活动",
+    "通过 UPI 向用户发放卢比提现的返利场景",
+    "部署在 cPanel Node.js 应用管理器上，支持 Webhook 模式"
+   ]
+  },
+  "sha": "f5a29275bf82",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

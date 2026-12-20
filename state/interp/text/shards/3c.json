@@ -3873,5 +3873,159 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "073edd56e0a1": {
+  "identity": {
+   "one_liner": "生成随机 URL 用于测试调试 Webhook 和 HTTP 请求的工具",
+   "review": "Webhook.site 提供一个即时生成的随机 URL，用于接收和调试 Webhook 及 HTTP 请求。开源自托管版采用 MIT 许可，基于 Laravel API 和 Angular 前端 SPA 构建，通过 docker-compose 运行；云端版包含 Custom Actions、WebhookScript 等更多功能，部分需付费。自托管版不含 Custom Actions。",
+   "highlights": [
+    "生成唯一随机 URL，即时显示收到的 HTTP 请求",
+    "支持 Docker 自托管，运行 docker-compose up --build 后访问 localhost:8084",
+    "云端版提供 Custom Actions 图形编辑器和 WebhookScript 脚本语言处理请求"
+   ],
+   "use_cases": [
+    "在没有公网 Web 服务器的情况下接收 Webhook",
+    "将 Webhook 转发到防火墙或私有子网内的服务器",
+    "转换 Webhook 格式并重新发送到不同系统"
+   ]
+  },
+  "sha": "073edd56e0a1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3199848cbc86": {
+  "identity": {
+   "one_liner": "基于规则与LLM混合的SQL方言翻译系统，用于跨数据库SQL迁移",
+   "review": "CrackSQL 提供 PostgreSQL、MySQL、Oracle 三种方言间的 SQL 翻译，集成 SQLGlot 规则与 LLM（含 GPT、DeepSeek，支持微调模型与 Embedding 检索），采用本地到全局迭代策略。面向需要跨数据库迁移 SQL 的开发者。支持通过修改 ANTLR 语法文件与 JSON 规范扩展新方言；Rule+LLM 模式需配置数据库连接、LLM 与 Embedding 模型。",
+   "highlights": [
+    "提供规则、LLM 直译、规则+LLM 三种翻译模式，规则模式基于 SQLGlot 规则",
+    "支持通过 Python API、命令行和 Web 界面三种方式调用",
+    "支持通过 ANTLR 语法文件和 JSON 功能规范扩展新语法与新方言"
+   ],
+   "use_cases": [
+    "PostgreSQL、MySQL、Oracle 之间的 SQL 语句迁移转换",
+    "为新的 SQL 方言接入语法解析器与功能规范以扩展翻译能力",
+    "以 Web 服务形式部署 SQL 翻译接口供团队使用"
+   ]
+  },
+  "sha": "3199848cbc86",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db24fb4f8bc8": {
+  "identity": {
+   "one_liner": "基于 Python 的跨平台 Minecraft 服务器终端管理套件，覆盖 Termux 移动端",
+   "review": "MSM 是一个无 GUI 的命令行工具，用于安装、运行、监控、备份 Minecraft 服务器并建立公网隧道。它面向希望在 Android Termux、Linux、Windows、macOS 等环境运行服务器的用户。核心机制包括从上游 API 自动拉取服务端二进制并校验、抽象 screen/native_posix/windows 三种进程后端，以及集成 playit.gg 与 ngrok 隧道。需注意无头模式下无 stdin，依赖自动配置的本地 RCON 发送控制台命令。",
+   "highlights": [
+    "支持 Paper、Purpur、Folia、Vanilla、Fabric、Quilt、PocketMine-MP 七种服务端，从官方 API 拉取并执行 SHA-256/SHA-1 校验",
+    "提供 playit.gg 与 ngrok 双隧道方案，以及 RCON 协调的在线存档备份和防 Zip-Slip 的安全压缩包解压",
+    "强制 Minecraft 与 Java 版本兼容性检查，PocketMine-MP 侧验证 ZTS PHP 与 pmmpthread 扩展"
+   ],
+   "use_cases": [
+    "在 Android 设备上通过 Termux 搭建并管理 Minecraft 服务器",
+    "为无公网 IP 的服务器建立 playit.gg 或 ngrok 隧道供外部玩家连接",
+    "通过定时自动备份与崩溃防护机制维护多人服务器的存档安全"
+   ]
+  },
+  "sha": "db24fb4f8bc8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9d25c6828e6f": {
+  "identity": {
+   "one_liner": "自托管的轻量开源评论系统，含 SQLite 存储与评论管理后台",
+   "review": "Discuss 是一个可自托管的评论系统，由 Node.js 服务端和约 10.55 KB（gzip）的嵌入式前端组件组成，数据存储在单个 SQLite 文件中。管理员通过 /admin 后台审核评论、管理多站点和插件。支持 Hugo、Jekyll、Eleventy、Astro、WordPress 等静态或动态站点，服务器采用 AGPL-3.0 许可，前端组件为 MIT 许可。",
+   "highlights": [
+    "前端组件经 gzip 压缩后合计约 10.55 KB，通过一个 link 标签和一个 script 标签嵌入，无需 npm 或构建工具",
+    "数据存储于单个 SQLite 文件，支持三级嵌套回复、Markdown 评论及基于路径或 data-url 属性的线程标识",
+    "提供含审核、垃圾评论拦截（蜜罐字段、屏蔽词、Akismet 插件）和速率限制的管理后台，支持从 Disqus 和 WordPress 导入历史评论"
+   ],
+   "use_cases": [
+    "为 Hugo、Jekyll、Eleventy、Astro 等静态站点或 WordPress 等动态站点添加自托管评论功能",
+    "在一台服务器上通过多站点支持管理多个域名的评论，并从后台统一审核",
+    "需要从 Disqus 或 WordPress 迁移既有评论数据并保留回复、日期和页面归属的站点"
+   ]
+  },
+  "sha": "9d25c6828e6f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9fbc89d55198": {
+  "identity": {
+   "one_liner": "浏览器原生 IFC 查看器与本地优先 ERP 内核，零安装单页运行",
+   "review": "该项目在浏览器标签页内解析并查看 IFC2x3/IFC4 模型，并提供从 iDempiere 移植的 ERP 内核，全部离线运行。支持 4D 进度回放、5D 成本估算、碰撞检测、BOM 提取及 .rvt 映射读写。当前为 Alpha 状态，README 明确不适用于生产环境，部分功能（如房间写入、设备端 .rvt 路径）尚未完成。适合需要在无服务器环境下查看建筑模型并联动 ERP 数据的用户。",
+   "highlights": [
+    "基于 web-ifc 在浏览器内完整解析 IFC2x3 与 IFC4 模型，PWA 支持首次访问后离线使用",
+    "提供 4D 施工序列回放、5D 成本估算（17 国费率模板、Excel 导出）与基于规则的碰撞检测",
+    "每个建筑对应一个 SQLite 内核与签名操作日志，ERP 账目与在线 iDempiere 逐分比对验证"
+   ],
+   "use_cases": [
+    "无安装条件下在浏览器中查看 IFC 模型并进行碰撞检查、进度回放与成本估算",
+    "将建筑构件清单（BOM）对接 ERP 采购订单流程，离线生成账目数据",
+    "在移动设备或无 Revit 许可的设备上通过签名变更文件中继小型模型修改"
+   ]
+  },
+  "sha": "9fbc89d55198",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b01897e7b63": {
+  "identity": {
+   "one_liner": "自托管车队 GPS 追踪与行车记录仪视频服务器，支持 JT808/JT1078 协议并内置 MCP 服务",
+   "review": "FleetSight 是一个面向 MDVR 行车记录仪的自托管 GPS 追踪与视频远程信息处理服务器（AGPL-3.0），读取 JT/T 808、JT/T 1078、T/JSATL12 协议设备、Howen 录像机和 Teltonika GPS 追踪器，并管理 .ddd 数字tachograph文件。设备直连、无厂商云。2 GB 内存的单台 VM 即可运行网关、Postgres、Web 控制台和含 52 个工具的 MCP 服务器。README 自述项目尚处早期，一键安装域名尚未上线，需用 Docker Compose 或源码构建部署。",
+   "highlights": [
+    "支持 JT/T 808/JT/T 1078/T/JSATL12 协议、Howen H-protocol 及 Teltonika Codec 8/8 Extended/16（端口 5027）设备的直接接入",
+    "存储驾驶员卡与车载单元 .ddd 文件，可从 TachoSync 每小时导入，校验 EU 根证书并读取 561/2006 指示性违规",
+    "提供 /v1/mcp 和 stdio 两种 MCP 接入方式共 52 个工具，API 密钥只能持有其角色动作的显式子集"
+   ],
+   "use_cases": [
+    "自托管管理配备 JT808/JT1078 MDVR 摄像头的车队，在自有 Linux VM 上查看地图、实时视频、报警片段和行程报告",
+    "用 Teltonika FMB/FMC/FMM/FMU 追踪器追踪无摄像头车辆，并与摄像头同图同报表",
+    "管理 EU 数字tachograph文件的下载期限（28/90 天）、提醒、检查导出与违规读取"
+   ]
+  },
+  "sha": "7b01897e7b63",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cbb559643426": {
+  "identity": {
+   "one_liner": "基于 Streamlit 和 TiDB Cloud 的航班数据分析仪表板",
+   "review": "SkyTrack 是一个用 Python、Streamlit、Plotly 构建的航班数据分析仪表板，数据存放在云托管的 TiDB 数据库中，共 300,153 条航班记录。使用者可按出发/到达城市搜索航班，并通过交互图表查看航空公司分布、城市航班频次和不同起飞时段的平均票价。本地运行需自建 TiDB Cloud 连接并在 secrets.toml 中配置凭据。",
+   "highlights": [
+    "包含 300,153 条航班记录，存储于 TiDB Cloud 的 flights_data 表",
+    "提供航班搜索、航空公司分布、机场流量和价格分析等仪表板板块",
+    "使用 Plotly 生成交互式图表，通过 MySQL Connector 连接数据库"
+   ],
+   "use_cases": [
+    "按城市检索航班并比较票价",
+    "分析航空公司航班分布与城市航班频次",
+    "探索不同起飞时段的平均票价模式"
+   ]
+  },
+  "sha": "cbb559643426",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

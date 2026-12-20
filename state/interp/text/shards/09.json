@@ -3977,5 +3977,401 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c43b88b87c8f": {
+  "identity": {
+   "one_liner": "自托管看板与 MCP 服务器合一的单二进制工具，供人与编程智能体共享任务",
+   "review": "Kanzo 用一个约 5 MB 的二进制实现浏览器看板和 MCP 服务器，无需账号或外部服务器，首次运行创建 ~/kanzo 存放全部数据。它面向需要与 Claude Code、Codex、Gemini CLI 等编程智能体协作管理任务的开发者：人通过浏览器操作，智能体通过 MCP 领取任务、移动卡片和评论，终端与脚本可用 kanzo 命令。支持 macOS、Linux、Windows 和 Raspberry Pi，遵循 AGPL-3.0。",
+   "highlights": [
+    "在同一程序内提供浏览器看板、MCP 服务器（kanzo mcp 或 http://localhost:4242/mcp）和 kanzo 命令行三种操作入口",
+    "支持任务优先级（P0–P3）、Human 标记、等待依赖（waits_on）、Backlog 与 Closed 列、任务交接评论及智能体署名",
+    "提供事件流 API（GET /api/events，基于游标，保留最近 1,000 条事件）和看板/任务读取 API，事件与变更同事务写入"
+   ],
+   "use_cases": [
+    "个人开发者在本地用看板管理任务，并让编程智能体通过 MCP 领取、推进和交接任务",
+    "多台设备共享一块看板（LAN 共享），团队成员与各自的智能体在同一项目上协作",
+    "编写脚本或服务，通过事件流 API 监听看板变化，例如任务进入 todo 时自动启动智能体"
+   ]
+  },
+  "sha": "c43b88b87c8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f120709907d5": {
+  "identity": {
+   "one_liner": "将 ClickHouse 接入 Grafana 的数据源插件，经 HTTP/HTTPS 执行 SQL 查询并渲染面板。",
+   "review": "该项目是 Grafana 的 ClickHouse 数据源插件，最初由 Vertamedia 开发，自 2020 年起由 Altinity 维护。插件通过 HTTP/HTTPS 访问 ClickHouse，提供查询构建器、Raw SQL 编辑器、宏与函数模板等机制将查询结果转换为时序等可视化数据。使用 3.4.9+ 版本时，只读连接用户需将 readonly 设为 2。适用于已在 Grafana 中接入 ClickHouse 数据的运维与监控场景。",
+   "highlights": [
+    "通过 HTTP/HTTPS 访问 ClickHouse，支持 raw SQL 编辑、查询格式化、模板与宏替换（如 $table、$timeFilter、$timeSeries）",
+    "提供 $rate、$columns、$lttb、$perSecond、$delta 等函数模板，将查询结果转换为变化率、分列时序、降采样时序等形式",
+    "支持表格视图、SingleStat、ad-hoc 过滤、annotations、alerts、histogram、logs、flamegraph 与 traces"
+   ],
+   "use_cases": [
+    "在 Grafana 面板中展示存储于 ClickHouse 的时序监控数据（计数器速率、多维度分组曲线等）",
+    "需要使用自定义 SQL 与宏、函数模板构建仪表盘查询的场景",
+    "通过 CHProxy 为大量图表仪表盘配置请求排队与响应缓存的部署"
+   ]
+  },
+  "sha": "f120709907d5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4a9f7ec97a0a": {
+  "identity": {
+   "one_liner": "基于 Symfony 的 Pinba 数据 Web 管理面板，聚合展示 PHP 性能统计数据",
+   "review": "Pinboard 是 Pinba（MySQL 存储引擎，通过 UDP 接收 PHP 请求性能数据）的 Web 管理面板，以 Symfony 应用实现，按 15 分钟周期聚合数据并展示请求耗时直方图、内存占用、错误率和慢请求日志。官方镜像以 rootless 方式运行，需配合 pinba PHP 扩展与 pinba_engine 插件使用。",
+   "highlights": [
+    "读取 Pinba MySQL 存储引擎数据，按 15 分钟周期聚合，展示请求耗时直方图、内存占用、错误率和慢请求日志",
+    "提供 Docker Compose 快速部署栈（含 pinba_engine 镜像，支持 MySQL 8.0/8.4 LTS 和 MariaDB 10.11/11.8 LTS），公网镜像默认以 www-data 无 root 运行",
+    "支持文件或数据库两种用户认证方式、可配置慢请求阈值与邮件通知，并提供 aggregate、add-user 等控制台命令"
+   ],
+   "use_cases": [
+    "需要对 PHP 应用做被动式（passive）性能监控并查看聚合仪表盘的场景",
+    "已在或计划在 MySQL 8.x / MariaDB 环境中部署 pinba_engine 收集 UDP 性能数据的团队",
+    "通过 Docker Compose 快速搭建带用户认证的 Pinba 可视化面板"
+   ]
+  },
+  "sha": "4a9f7ec97a0a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b8fc5b98905e": {
+  "identity": {
+   "one_liner": "基于 Rust/egui 的桌面数据库 GUI 客户端，用 DuckDB 联合查询数据库与文件。",
+   "review": "Tabletist 是一个运行于 Linux、macOS 和 Windows 的桌面数据库客户端，用 Rust 与 egui 实现，MIT 协议开源。支持 PostgreSQL、MySQL、MariaDB、SQLite、BigQuery、Redis 等数据源，并通过 DuckDB 将 CSV、Parquet、Excel 等文件与数据库表联合查询。提供生产连接默认只读、保存前 SQL 审查、冲突检测，以及面向编码代理的只读 MCP 接口。可通过 Homebrew、安装包、AppImage、dnf 或源码构建安装。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、MariaDB、SQLite 的浏览、SQL 执行与行编辑；BigQuery、Redis 为只读访问",
+    "通过 DuckDB 将 CSV、TSV、Parquet、JSON、NDJSON、Excel 等文件作为表与数据库连接联查",
+    "提供保存前 SQL 审查、行冲突对比展示，以及可配置限流与调用日志的 MCP 只读共享"
+   ],
+   "use_cases": [
+    "需要将电子表格类文件与线上数据库表进行联合查询",
+    "生产环境中需要默认只读连接并在写入前逐条审查 SQL",
+    "希望为编码代理提供受限的只读数据访问（MCP）"
+   ]
+  },
+  "sha": "b8fc5b98905e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "124864b068f1": {
+  "identity": {
+   "one_liner": "通过 npx 启动的开源数据库 GUI，统一管理 SQL、文档与键值数据库",
+   "review": "db-studio 是一个数据库图形客户端，用于浏览表、编辑记录、设计模式和运行查询。面向使用多种数据库的开发者，通过 npx 或 Docker 启动，默认监听 127.0.0.1。它从 shell 的 DATABASE_URL 或最近的 .env/.env.local 读取连接串，也可在页面粘贴 URL。AI 功能需自备 Gemini、OpenAI、Anthropic 等服务的密钥。许可证为 Apache 2.0。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、SQLite、MongoDB、Redis、ClickHouse、Oracle 等多种数据库，用单一连接 URL 连接",
+    "提供类电子表格的表格编辑、筛选排序分页、CSV/Excel/JSON 导出与批量导入",
+    "内含 Monaco 编辑器的查询运行器，并提供基于自备密钥的 AI 查询生成与问答"
+   ],
+   "use_cases": [
+    "在本地单界面浏览和编辑多种数据库中的表与记录",
+    "通过表格界面创建表、编辑列、管理索引与外键",
+    "用自然语言向 AI 助手询问数据或生成、修正 SQL 查询"
+   ]
+  },
+  "sha": "124864b068f1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f6bc4f44b24d": {
+  "identity": {
+   "one_liner": "基于 Django、HTMX 与 PostgreSQL 的开源自托管 CRM 系统",
+   "review": "Horilla CRM 是 Horilla 平台上的一个 ERP 产品包，提供客户、销售、营销与活动管理模块。技术栈为 Django 5.2、HTMX、Django Channels，支持 PostgreSQL/SQLite/MySQL。可通过 Docker、.deb 包或 Windows 安装程序部署；v1.9 升级到 v1.10 时需运行 sync_db 命令以处理 app 标签重命名。适合需要自托管客户管理系统的团队。",
+   "highlights": [
+    "包含客户/联系人、销售线索与商机、营销活动、活动跟踪与分析报表等模块",
+    "支持 WebSocket 实时通知、25+ 种语言、多币种、CSV/Excel 导入导出与审计日志",
+    "提供 REST API（令牌认证、Swagger 文档）、出站 Webhook 及基于角色的权限控制"
+   ],
+   "use_cases": [
+    "需要自托管部署的客户与销售管理",
+    "企业内部客户数据、活动与营销活动的集中记录",
+    "通过 REST API 或 Webhook 与其他业务系统集成"
+   ]
+  },
+  "sha": "f6bc4f44b24d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4332155b1bb8": {
+  "identity": {
+   "one_liner": "CUBRID 数据库的 MCP 服务器，通过 pycubrid 让 LLM 检查模式并执行只读 SQL",
+   "review": "该服务器实现 Model Context Protocol，为 CUBRID 数据库（10.2–11.4 broker）提供模式检查与只读查询工具，供 Claude Desktop、Claude Code、Cursor 等 MCP 客户端连接使用。代码级 SQL 白名单默认仅放行 SELECT/SHOW/DESC/WITH，支持多连接配置、输出截断、审计日志，写入工具默认不注册、需显式开启。需 Python 3.11+，可通过 uvx/pipx 或源码运行。",
+   "highlights": [
+    "提供 11 个默认工具（列出表名、模式元数据、索引、执行计划、行数统计、只读 execute_query、health_check 等）及可选的 execute_write 写入工具",
+    "以 MCP Resources 暴露模式元数据与 4 篇 CUBRID 主题指南（sql-dialect、types、performance、collections），并包含 9 个只读工具调用顺序的 Prompt 模板",
+    "支持通过 CUBRID_CONNECTIONS 配置多数据库连接，每连接可独立设置只读白名单、查询超时、行数/字符截断上限与审计日志"
+   ],
+   "use_cases": [
+    "在 MCP 客户端中让 LLM 浏览 CUBRID 模式、描述表结构与索引并执行只读数据分析查询",
+    "通过 explain_query（基于 SHOW TRACE）获取 SELECT/WITH 语句的执行计划用于查询分析",
+    "利用 migrate_from_mysql、write_cubrid_sql 等 Prompt 模板辅助生成或改写 CUBRID SQL"
+   ]
+  },
+  "sha": "4332155b1bb8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "acd0b81bcf0e": {
+  "identity": {
+   "one_liner": "用 Rust 编写的分布式缓存服务器，兼容 RESP3 协议并提供集群模式",
+   "review": "Ember 是一个以 Rust 编写的内存键值缓存服务器，实现 RESP3 协议，可配合 redis-cli 及现有 Redis 客户端使用。支持字符串、列表、哈希、集合、有序集合、位图等数据类型命令，内置 16384 哈希槽的集群模式、SWIM gossip、AOF 持久化与 Prometheus 指标。项目明确定位于缓存场景，未实现 Lua 脚本、Streams 和多数据库等功能，跨分片 RENAME 与跨分片事务存在限制。可通过 Docker、Homebrew、安装脚本或源码编译部署。",
+   "highlights": [
+    "实现 RESP3 协议及字符串、列表、哈希、集合、有序集合、位图、事务、ACL、发布/订阅等命令集",
+    "集群模式基于 16384 个 CRC16 哈希槽，使用 SWIM gossip 传播成员状态，支持 MOVED/ASK 重定向与在线槽位迁移",
+    "提供 AOF 与快照持久化、可选 AES-256-GCM 静态加密（编译选项）、Prometheus 指标端口及 HNSW 向量相似度搜索（编译选项）"
+   ],
+   "use_cases": [
+    "作为缓存层部署，配合现有 Redis 客户端接入",
+    "搭建多节点分布式键值集群，需要槽位迁移与故障转移机制",
+    "需要存储经 schema 校验的 protobuf 消息或向量近似最近邻查询（启用对应编译特性）"
+   ]
+  },
+  "sha": "acd0b81bcf0e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e4840c15d461": {
+  "identity": {
+   "one_liner": "面向以色列银行与信用卡的自托管个人财务追踪面板",
+   "review": "Nudlers 是一个自托管的个人财务管理应用，通过抓取器聚合以色列银行和信用卡的交易，提供统一仪表盘、自动分类、预算、余额预测和 WhatsApp 日报。使用 Next.js、TypeScript 与 PostgreSQL，支持 Docker 部署及 MCP 接入 AI 助手。凭据采用 AES-256-GCM 加密并存储于内存锁定保险库中，重启后需口令或 passkey 解锁；README 说明支持普通模式（2GB+ 内存）和低内存模式（512MB+，适用于 NAS 或树莓派）。",
+   "highlights": [
+    "提供三阶段自动分类：正则规则、历史学习与按需数据补充，并含订阅涨价、新定期扣款、分类支出异常等本地计算的 Insights 检测",
+    "通过 WhatsApp Web 直接发送每日摘要，无需第三方服务，支持群组与二维码会话配置",
+    "兼容任何 OpenAI 格式 API 的问题问答，并经 MCP 协议连接 Claude、Cursor、Gemini 等 AI 助手查询交易、添加手动支出"
+   ],
+   "use_cases": [
+    "需要将多家以色列银行和信用卡交易汇总到单一面板的用户",
+    "希望在本地或 NAS（含树莓派 512MB 内存）自托管且数据不出本机的用户",
+    "希望让 Claude、Cursor 等 AI 助手通过 MCP 查询个人财务数据的用户"
+   ]
+  },
+  "sha": "e4840c15d461",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e70b8fb07665": {
+  "identity": {
+   "one_liner": "Windows 本地开发环境管理器，集成运行时、站点、数据库与可信 HTTPS 管理",
+   "review": "OLS 是面向 Windows 的本地开发环境管理器，由 ols-core 驱动桌面 GUI、CLI、MCP server 与本地 HTTP API 四种接口。它不内置运行时，按需下载 PHP、Node.js、Python、Nginx、MariaDB 等，支持多版本并存、每项目隔离域名与本地可信 HTTPS，安装器未代码签名会触发 SmartScreen 提示。",
+   "highlights": [
+    "单核心引擎驱动桌面 GUI、CLI、MCP server（127.0.0.1:7420 HTTP API）四种接口",
+    "支持 PHP 8.1–8.5、Node.js、Python 多版本并存安装，下载带 SHA-256 校验",
+    "支持 Nginx/Apache/Caddy 切换、Docker Compose 管理、隧道分享及版本别名与 PATH 切换"
+   ],
+   "use_cases": [
+    "在 Windows 上为多个项目配置隔离的 PHP/Node/Python 运行时与本地域名站点",
+    "本地开发 Nginx、MariaDB、PostgreSQL、MongoDB、Redis 等服务的管理与备份",
+    "通过 MCP server 让 Claude Desktop、Cursor 等 AI 助手检查和控制本地开发环境"
+   ]
+  },
+  "sha": "e70b8fb07665",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18ffcef7cea5": {
+  "identity": {
+   "one_liner": "纯 Java 21 实现的单机数据库引擎，含 ARIES 恢复、MVCC/SSI 与 WAL",
+   "review": "DieselDB 是用 Java 21 编写的数据库引擎，可作服务端运行（自带 CLI REPL）或单行嵌入使用。它实现页式存储、ARIES 崩溃恢复、分段 WAL、MVCC/SSI 并发控制、基于代价的优化器，并提供兼容 libpq 的协议使 psql 可直接连接。构建依赖 Maven；README 未提及与既有生产数据库的兼容性细节，采纳前需自行验证。",
+   "highlights": [
+    "实现 ARIES 崩溃恢复、分段 WAL 组提交、PITR 与物理/增量备份",
+    "支持 MVCC/SSI 串行化、在线 ALTER TABLE、死锁检测策略（wait-die/wound-wait/no-wait）",
+    "提供 libpq 线协议（SCRAM-SHA-256）、JDBC/Python/Node.js/Go/Rust 驱动与嵌入模式接口"
+   ],
+   "use_cases": [
+    "以 psql 或 JDBC 等驱动连接的服务端 SQL 数据库部署",
+    "Java 应用内嵌式数据存储（一行代码初始化 Database 实例）",
+    "数据库内核机制（ARIES、MVCC、代价优化器）的源码阅读与学习"
+   ]
+  },
+  "sha": "18ffcef7cea5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d034ef960d0f": {
+  "identity": {
+   "one_liner": "圣塔克拉拉大学BI与数据仓库研究生课程的公开教学资料库",
+   "review": "该仓库存放圣塔克拉拉大学MSIS-2419课程内容，面向研究生，涵盖SQL分析、星型模型、Medallion架构（Bronze/Silver/Gold）、ELT管道与Tableau可视化。课程以披萨店为贯穿案例，10周20次课，每次含30分钟实验；配套材料以DuckDB与Marimo笔记本实现。需Python 3.11+、SQL与Python基础，通过pip安装依赖后按周目录学习。",
+   "highlights": [
+    "提供10周20次课的完整材料：幻灯片、Marimo笔记本与20个随堂实验，按周组织于weeks/目录",
+    "以披萨店POS与外卖应用数据为贯穿案例，实现从Bronze到Gold星型模型的Medallion端到端管道，含增量加载与迟到数据处理",
+    "技术栈为DuckDB（内嵌分析型数据库）、Marimo（.py格式笔记本）、Python与Tableau，含Week 0环境安装与验证流程"
+   ],
+   "use_cases": [
+    "研究生或自学者按周次学习数据仓库建模、ELT管道与BI仪表盘课程材料",
+    "教师参考其课程结构、实验设计与评分方案（实验40%、项目30%、考试30%）组织同类课程",
+    "想练习DuckDB与Marimo工作流者克隆仓库并运行Week 0演示笔记本"
+   ]
+  },
+  "sha": "d034ef960d0f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a993b9be553": {
+  "identity": {
+   "one_liner": "基于Python与ClickHouse的时间序列预测框架SKYNET-800",
+   "review": "SKYNET-800是一个处于BETA v0.3阶段的时间序列预测与熵分析框架，作者称可用于价格点与价格曲线预测及随机数生成器弱点分析。项目正在向ClickHouse迁移数据存储。README包含大量基于数值命理学的推导描述，未提供可验证的预测性能数据。运行环境限定为Python 3.11和ClickHouse 18.16.1。",
+   "highlights": [
+    "提供时间序列预测与熵分析的数学框架，作者声明在普通计算机上运行",
+    "支持价格点时间与价格预测及未来价格曲线构建",
+    "正在将数据存储与处理迁移至列式数据库ClickHouse"
+   ],
+   "use_cases": [
+    "对时间序列数据进行预测分析的实验研究",
+    "随机数生成器弱点的安全性审计分析",
+    "事件链与事件日志的记录与追踪"
+   ]
+  },
+  "sha": "1a993b9be553",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42a74a5e04c3": {
+  "identity": {
+   "one_liner": "业余无线电竞赛日志公共档案库，含 SQLite 可检索索引",
+   "review": "该仓库收集多项业余无线电竞赛的公开日志文件，并提供基于 SQLite 的检索索引。索引按呼号 CRC32 分片为 256 个 SH6 数据库文件，仅存元数据与路径，日志本体需按路径单独下载；亦含部分重构日志。适用于需要检索或获取特定竞赛日志数据的爱好者与研究者，全量克隆需较大磁盘空间。",
+   "highlights": [
+    "提供 39 个竞赛根目录、超过 253 万条索引日志，覆盖年份最早至 1980 年",
+    "SH6 索引将呼号按 CRC32 分片到 256 个 SQLite 文件，支持按呼号查询日志路径、竞赛、年份与模式",
+    "支持 git sparse-checkout 只下载索引目录，或通过 Raw 链接按文件下载"
+   ],
+   "use_cases": [
+    "按呼号或竞赛名称检索日志文件路径并下载对应日志",
+    "研究特定竞赛（如 CQWW、ARRL、EU VHF）多年份日志数据",
+    "以 SQLite 查询方式批量获取竞赛元数据"
+   ]
+  },
+  "sha": "42a74a5e04c3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "50610947e58f": {
+  "identity": {
+   "one_liner": "本地单二进制 AI 编码代理可观测平台，被动读取会话记录实现追踪与安全监控",
+   "review": "Chakshu 是一个本地优先的单二进制可观测平台，用 Go 编写，面向使用 Claude Code、Codex、Gemini CLI、Cursor 等 20 余种 AI 编码代理的开发者。它不作为代理运行，而是被动读取本地会话转录文件与 OS 进程状态，追踪工具调用、token 成本、内存与网络活动，数据存于本地 SQLite（~/.chakshu/chakshu.db），并提供内嵌 Web 仪表盘（127.0.0.1:7777）。可通过 Homebrew 安装或以 Go 1.27+ 从源码构建。",
+   "highlights": [
+    "被动读取各代理的本地转录文件与进程状态，不充当代理，支持 Claude Code、Codex、Gemini CLI、Cursor 等 20 余种工具",
+    "提供会话时间线追踪、分模型 token 与成本统计、破坏性命令与凭据泄漏的实时检测，以及内容寻址的编辑前文件备份与回滚（chakshu rollback）",
+    "零配置单二进制，全部数据存于本地 SQLite（~/.chakshu/chakshu.db），含 Web 仪表盘与 chakshu search/ps/kill/eval 等 CLI 子命令"
+   ],
+   "use_cases": [
+    "集中查看多个 AI 编码代理的工具调用、token 消耗与成本明细",
+    "审计代理执行的命令、网络连接与 MCP/skill 包，检测破坏性操作或凭据泄漏",
+    "在 CI 中用 chakshu eval --ci 对代理会话做确定性评估与回归检查"
+   ]
+  },
+  "sha": "50610947e58f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "46bf661a4a45": {
+  "identity": {
+   "one_liner": "统一管理 WorkBuddy/Trae/Qoder 每日签到领积分的本地工具，提供 Web 面板与 CLI",
+   "review": "credit-checkin 是个人使用的多平台签到客户端，用一套项目覆盖 WorkBuddy、Trae、Qoder 的国内版与国际版，提供本地 Web 面板和 Python 命令行两种用法。仅依赖 Python 3.9+ 标准库，Windows 用户可下载免安装 exe。凭据经 DPAPI 加密存本地，接口定义写在 contracts/*.json 契约文件中，上游改版时改契约即可。README 明确签到接口来自社区逆向而非官方 API，需自行评估账号风险。",
+   "highlights": [
+    "支持 WorkBuddy/Trae/Qoder 国内版签到，配置、凭据、记录统一本地管理，仅依赖 Python 标准库",
+    "凭据支持 DPAPI 加密存储、环境变量注入与本机客户端自动获取，日志与页面统一脱敏",
+    "按日幂等去重、失败重试、开机补跑、401 凭据自动恢复，接口结构变化时记录 drift 并告警"
+   ],
+   "use_cases": [
+    "同时持有 WorkBuddy/Trae/Qoder 账号、需在固定时间窗口内完成每日签到领积分的个人用户",
+    "希望通过本地 Web 面板查看各账号剩余积分、套餐与到期时间的场景",
+    "使用 Windows 计划任务或 cron 定时自动执行签到并需要本地记录与排障日志的环境"
+   ]
+  },
+  "sha": "46bf661a4a45",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fec8790707ec": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的 Postgres 变更台账，提供审批与撤销机制",
+   "review": "BasaltDB 运行于用户自有 Postgres（兼容 Supabase、RDS 等）之上，为通过 MCP 客户端操作的 AI Agent 记录每次写入的理由，对较大变更要求通过 passkey 审批，并支持在单页面上撤销单条变更或整次运行。通过 brew 或安装脚本安装，以 `basalt init --demo` 初始化。README 标注项目处于 Alpha 阶段，可能存在破坏性变更，采用 Apache-2.0 许可。",
+   "highlights": [
+    "每次变更记录理由，Agent 写入前需说明原因",
+    "大变更需通过 passkey 审批或拒绝，支持撤销单条变更或整个运行",
+    "数据保留在用户自己的 Postgres 中，兼容任意 MCP 客户端"
+   ],
+   "use_cases": [
+    "让 AI Agent 在生产 Postgres 上执行写入操作并保留可撤销记录",
+    "需要对高风险数据变更进行人工 passkey 审批的团队",
+    "使用 Supabase 或 RDS 等托管 Postgres 并接入 MCP 客户端的场景"
+   ]
+  },
+  "sha": "fec8790707ec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd160e5a5f66": {
+  "identity": {
+   "one_liner": "Rust 编写的原生桌面 IDE，单窗口集成编辑器、Git、终端、语言服务器、数据库工具与可选 AI 代理。",
+   "review": "Neruvik 是用 Rust 与 egui 构建的原生桌面 IDE，单窗口内提供编辑器、Git、终端、语言服务器集成及 SQL/HTTP/Elasticsearch 客户端，可选接入 Claude Code 或 Codex CLI，代理改动以 diff 形式呈现且可回滚。项目处于早期开发阶段，提供 macOS、Windows、Linux 构建与源码编译方式。",
+   "highlights": [
+    "单个 Rust 二进制，GPU 渲染的 egui 界面，语言服务器、git、gh/glab 从 PATH 调用",
+    "内置 PostgreSQL、MySQL/MariaDB、SQLite、Elasticsearch、HTTP 客户端，运行配置支持按项目配置环境",
+    "AI 代理接入需已安装并认证的 Claude Code 或 Codex CLI，执行要求处于 Git 仓库且标签页已保存，改动可审查与回退"
+   ],
+   "use_cases": [
+    "希望在一个窗口内完成编辑、Git 操作、终端与数据库查询的桌面开发场景",
+    "使用 rust-analyzer、gopls、TypeScript 等语言服务器获取补全、诊断与符号导航的代码编辑",
+    "借助 Claude Code 或 Codex CLI 生成问题解答、计划与可回滚的编辑提案"
+   ]
+  },
+  "sha": "bd160e5a5f66",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

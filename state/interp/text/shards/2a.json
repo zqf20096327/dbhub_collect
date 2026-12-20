@@ -3344,5 +3344,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d473ae8f3696": {
+  "identity": {
+   "one_liner": "Go 编写的图+向量数据库，兼容 Neo4j Bolt/Cypher 并支持 MVCC 历史读取",
+   "review": "NornicDB 是一个用 Go 实现的数据库，将 Cypher 查询、图遍历、向量搜索与基于 MVCC 的历史读取结合在同一存储中，提供 Bolt 与 HTTP 接口，也可作为库嵌入 Go 应用。可通过 Homebrew、Docker（含 CUDA/Vulkan 镜像）、macOS pkg 或本地 make build 部署；新存储默认明文，需设置 NORNICDB_ENCRYPTION=aes-256 与密码启用静态加密。MIT 许可。",
+   "highlights": [
+    "支持 Cypher 查询、Bolt/HTTP 接口，并可嵌入 Go 应用",
+    "结合图遍历、向量搜索与全文检索，通过 MVCC 支持历史读取",
+    "提供 CPU 与 CUDA/Metal/Vulkan GPU 加速选项及 Docker、Homebrew、pkg 安装方式"
+   ],
+   "use_cases": [
+    "需要图查询与向量检索混合访问的应用",
+    "使用 Neo4j Bolt/Cypher 驱动并考虑迁移的项目",
+    "需要读取历史状态（MVCC）或嵌入 Go 程序内运行的场景"
+   ]
+  },
+  "sha": "d473ae8f3696",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4b52c254bf35": {
+  "identity": {
+   "one_liner": "Neo4j 官方的 Java 对象图映射库，基于注解的 POJO 映射与 Cypher 优化。",
+   "review": "Neo4j-OGM 是面向 Neo4j 图数据库的 Java 对象图映射库，供 Java 开发者在服务端安装场景下使用。它类似 JPA，通过 @NodeEntity、@Relationship 等注解标注普通 POJO 领域对象，经 SessionFactory/Session 执行 save 与 load 实现持久化与加载。发布于 Maven Central，当前版本 5.2.0，需引入 ogm-core 与 bolt-driver 依赖。主模块采用 Apache License v2.0，内嵌驱动为 GPL v3。",
+   "highlights": [
+    "通过 @NodeEntity、@Id、@Relationship 等注解将 POJO 映射为图节点与关系",
+    "提供 SessionFactory/Session 接口实现实体的保存与加载",
+    "支持基于属性文件或编程方式配置，并提供 Quarkus 扩展与 Spring Data Neo4j 5 兼容分支两种官方集成"
+   ],
+   "use_cases": [
+    "在 Java 应用中以面向对象方式读写 Neo4j 图数据库",
+    "基于服务器版 Neo4j 与 Cypher 的持久层开发",
+    "在 Quarkus 或现代 Spring 项目中接入 OGM 集成扩展"
+   ]
+  },
+  "sha": "4b52c254bf35",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "143b941fc1fe": {
+  "identity": {
+   "one_liner": "自托管小型 VPN 管理面板，经 SSH 添加节点并分发订阅链接",
+   "review": "Mistgate 是一个自托管的 VPN 面板，供个人在自有服务器上为家人、朋友或小团队提供 VPN。通过浏览器经 SSH 添加节点，每人生成一个订阅链接；支持 Hysteria2、VLESS、AmneziaWG、TrustTunnel 等协议，包含伪装站点生成、健康检查、Telegram 告警、加密备份和 MCP 接口。由两个 Go 二进制加 SQLite 组成，无需 Docker 或数据库服务器，AGPL-3.0 许可，当前为 beta，1.0 前接口可能变动。",
+   "highlights": [
+    "支持 Hysteria2、VLESS REALITY、AmneziaWG、TrustTunnel、MTProto 协议，多个协议可共享 TCP 443 端口",
+    "每 5 分钟从客户端视角检测各节点各协议的延迟，并提供 Telegram 告警",
+    "提供模板化伪装站点生成、WARP 出口、加密备份到 Cloudflare R2，以及面向 AI 代理的 MCP 接口"
+   ],
+   "use_cases": [
+    "个人在少量自有服务器上为家人、朋友或小团队分发 VPN 订阅",
+    "需要多协议共享 443 端口或为节点生成伪装站点的部署",
+    "需要节点健康监控、灰度更新与 Telegram 告警的自托管运维场景"
+   ]
+  },
+  "sha": "143b941fc1fe",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bcbef5637289": {
+  "identity": {
+   "one_liner": "一组用于检测 PostgreSQL 模式问题的原生 SQL 查询集合",
+   "review": "pg-index-health-sql 提供一组原生 SQL 查询，用于检测 PostgreSQL 数据库中的常见模式问题，如冗余索引、缺失主键、表膨胀等，共含 54 项检查。它不依赖外部库或框架，可在 psql 会话、脚本或监控面板中直接执行，适合需要以数据库原生方式做模式检查的数据库管理员与开发者。项目仅针对 PostgreSQL 15–19 等在维护版本，旧版本不保证兼容。",
+   "highlights": [
+    "提供 54 项 SQL 检查，覆盖索引、主键、外键、表结构、命名规范等问题",
+    "纯 SQL 实现，无需外部库，可在 psql、脚本或监控面板中直接运行",
+    "支持 PostgreSQL 15–19 版本，采用 Apache 2.0 许可证"
+   ],
+   "use_cases": [
+    "在 psql 会话或运维脚本中检查数据库模式问题",
+    "接入监控面板定期检测索引冗余、表膨胀等状况",
+    "数据库升级或重构前排查结构隐患"
+   ]
+  },
+  "sha": "bcbef5637289",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3910ee160a83": {
+  "identity": {
+   "one_liner": "开源基准测试工具，用于测量嵌入式与网络化 SQL/NoSQL 数据库的 CRUD、扫描与向量检索性能。",
+   "review": "crud-bench 是一个 Rust 编写的命令行基准测试工具，面向数据库开发者与运维人员，用于在嵌入式、网络化和远程数据库上运行 CRUD、扫描、过滤、索引、全文检索、空间查询和向量搜索等工作负载。它会自动启动 Docker 容器承载被测数据库，也可通过 --pid 或 --endpoint 连接自建服务；测试样本数、并发客户端、线程数、键类型、记录结构等均可用参数配置。工具每 250ms 采样被测进程的 CPU、内存（区分 RSS/PSS）和磁盘读写，结果输出为 result.json，可用浏览器本地页面对比多次运行。README 表明部分工作负载（如关系遍历）尚未实现。",
+   "highlights": [
+    "支持 CRUD、批量事务、范围/全表扫描、过滤、索引、全文检索、空间索引与向量 KNN（暴力/HNSW/DiskANN）等多类工作负载，部分工作负载仍在开发中",
+    "可自动为网络数据库启动 Docker 容器，或通过 --endpoint/--pid 连接远程及自建服务；样本数、并发连接、线程、键类型与记录内容均可配置",
+    "每 250ms 采样被测进程的 CPU、内存（含 PSS 共享页分摊）与磁盘读写计数，结果写入 result*.json，并提供浏览器本地对比页面"
+   ],
+   "use_cases": [
+    "对 SurrealDB 及其他 SQL/NoSQL 数据库（键值、嵌入式、关系、文档、多模型）执行统一工作负载测试并对比结果",
+    "数据库开发者在功能改动后持续监测查询与性能变化",
+    "在本地 Docker、局域网或云端远程环境中测量数据库的资源占用（CPU/内存/磁盘读写）"
+   ]
+  },
+  "sha": "3910ee160a83",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ffb4ffb94cf1": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri 2 的 Windows 本地剪贴板历史管理器。",
+   "review": "Nexus Clipboard 是运行于 Windows 的剪贴板历史管理工具，用 Rust、Tauri 2、SQLite FTS5 与 React/TypeScript 构建，面向需要在 Windows 桌面检索并复用历史复制内容的用户。它提供短语与排除词搜索、按类型/标签/集合过滤、全局快捷键（默认 Ctrl+Shift+V）唤起的快速选择器、六种配色主题及明暗模式。历史数据以明文存于 %APPDATA%，仅被识别为敏感的文本默认以 XChaCha20-Poly1305 加密；发布包未签名，安装版需管理员权限并依赖 WebView2。",
+   "highlights": [
+    "基于 SQLite FTS5 实现全文搜索，支持短语匹配、排除词、字面标点/emoji 及波斯语、阿拉伯语变体，结果可按类型、标签或集合过滤",
+    "提供 Ctrl+Shift+V 全局快捷键唤起的快速选择器，以及列表/画廊/网格三种历史视图和六种配色主题、明暗模式",
+    "默认以 XChaCha20-Poly1305 加密识别为敏感的文本，支持排除指定应用、暂停录制、设置保留期；内置文本工具（JSON 格式化、大小写转换、去重）本地运行"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上检索并重新粘贴此前复制过的代码行、链接或截图",
+    "复制密码等敏感内容前暂停录制，或将敏感文本存入默认加密的 Vault",
+    "从源码构建桌面应用（需 Node.js 24、pnpm 10、Rust 与 Tauri 前置条件；Linux 可按文档构建但 v1.1.1 无官方二进制）"
+   ]
+  },
+  "sha": "ffb4ffb94cf1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "315f8e3afc5f": {
+  "identity": {
+   "one_liner": "基于 SpringBoot 等构建的多端私域直播开源 SaaS 解决方案。",
+   "review": "虎鲸云 living 是一个私域直播 SaaS 开源项目，覆盖运营端、主播端、助理端、观看端四端，支持实况直播与视频直播，提供直播间管理、商品与订单管理、积分体系、互动场控、营销转化和数据大屏等模块，面向直播带货、直播卖课、私域营销等业务场景。主题标签显示技术栈包含 SpringBoot、Dubbo、MySQL、MongoDB、Redis 及 RTMP/RTSP、FFmpeg 相关能力；仓库 README 以功能说明为主，未包含完整的部署安装步骤。",
+   "highlights": [
+    "提供运营端、主播端、助理端、观看端四端架构，支持手机开播、桌面开播、芯象直播、OBS 推流方式",
+    "观看端提供竖屏、二分屏、三分屏三种自适应布局，集成画板、课件、画中画、互动面板、宝箱等功能",
+    "包含直播间管理、商品/订单管理、积分与优惠券、互动脚本、渠道管理、数据大屏等模块"
+   ],
+   "use_cases": [
+    "直播带货与订单转化场景中的商品讲解、订单跟进、销售渠道逼单",
+    "直播卖课与培训场景中依赖白板、课件、在线时钟的授课直播",
+    "需要多角色协作（运营、主播、助理）的私域营销直播活动"
+   ]
+  },
+  "sha": "315f8e3afc5f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "65b45f4f6844": {
+  "identity": {
+   "one_liner": "本地优先的 AI 管家：Python 编排，经 JSON-RPC 链路调用 C++/Go/Rust 模块",
+   "review": "Butler 是一个运行在本地设备上的 AI 管家系统，以 Python 为编排器，通过 JSON-RPC 行协议统一调用 C++/Go/Rust 编写的模块，并用文件夹加 SKILL.md 的方式热加载技能。面向需要在本地离线运行 Agent 的用户，安装脚本将依赖隔离到项目内 lib_external/ 目录。做梦引擎、自愈系统标注为 Experimental，核心 AI 流需配置 DEEPSEEK_API_KEY。",
+   "highlights": [
+    "技能目录只需包含 SKILL.md 与代码即可在运行时被自动扫描并热加载",
+    "记忆采用 Redis、Zvec 嵌入式向量库、SQLite（FTS5）三级降级策略",
+    "Agent 运行时基于 LLM tool calling，提供检查点回退、todo 清单与按模型单价折算的 token/成本预算控制"
+   ],
+   "use_cases": [
+    "在无云端向量数据库依赖的本地环境中构建语义搜索与长期记忆",
+    "用 LLM 驱动的定时任务执行领限免、查单、填表等浏览器操作",
+    "通过加载 MV3 扩展在网页上获得段落级双语对照翻译"
+   ]
+  },
+  "sha": "65b45f4f6844",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e704ba1a588": {
+  "identity": {
+   "one_liner": "本地优先的 AI 代理持久记忆引擎，基于 SQLite 与混合检索",
+   "review": "MI-Memory 为多个 AI 编码代理提供共享的项目持久记忆层，将架构、决策、经验、约定等结构化记忆存入本地 SQLite，并通过 REST API、Python SDK、CLI 和 MCP 服务器四种接口访问同一存储。写入时做重复检测（哈希+Jaccard+向量余弦）与矛盾链接，检索返回各评分分量；默认哈希嵌入器偏词面匹配，SQLite 为单写入者。",
+   "highlights": [
+    "通过 REST API、Python SDK、CLI 与 MCP over stdio 服务器四种接口提供同一记忆存储",
+    "写入时执行重复检测与矛盾检测，冲突以 supersede 方式保留败方记录",
+    "默认本地 SQLite、本地嵌入，可离线运行，无需账号或 API key"
+   ],
+   "use_cases": [
+    "多个 AI 编码代理（如 Claude Code、Cursor 等 MCP 客户端）间共享项目知识与决策",
+    "需要跨会话保留已验证解决方案与架构决策的 LLM 应用",
+    "无法访问外网或不能使用云 API 的本地环境记忆方案"
+   ]
+  },
+  "sha": "2e704ba1a588",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "498f6808479b": {
+  "identity": {
+   "one_liner": "macOS 微信 4.x 与企业微信 5.x 聊天记录本地解密归档与检索工具",
+   "review": "wxarchive 是一个纯离线的 Python 命令行工具，用于读取 macOS 微信 4.x 与企业微信 5.x 的本地加密数据库并解密归档，生成 SQLite（FTS5 全文索引）、JSONL、Markdown 切片和单文件离线浏览页面。个人微信密钥提取需临时关闭 SIP 并要求 Apple Silicon；企业微信支持多账号内存扫描与 WAL 离线合并，按 vid 目录隔离。仅支持 macOS，不联网拉取未缓存媒体。",
+   "highlights": [
+    "提供双端统一归一化输出：SQLite（含 FTS5 trigram 中文全文索引）、JSONL、Markdown 切片与单文件离线交互浏览页 index.html / archive_hub.html",
+    "支持多层嵌套合并转发还原（含转发包内媒体提取）、语音转文字入库检索、WAL 离线事务合并，企业微信多账号按 vid 物理隔离",
+    "依赖仅 pycryptodome 与 zstandard；首次抓取密钥缓存至 0600 权限 keys.json 后，日常以 --no-capture 在 SIP 开启状态下幂等增量同步"
+   ],
+   "use_cases": [
+    "macOS 用户对个人微信与企业微信聊天记录进行本地留档备份与增量同步",
+    "按会话、时间范围、关键词切片导出 Markdown，用于知识库（Obsidian/Typora）沉淀或作为 AI 上下文输入",
+    "无需启动本地服务，通过双击 index.html 离线检索与浏览聊天记录及附件"
+   ]
+  },
+  "sha": "498f6808479b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

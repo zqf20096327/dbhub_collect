@@ -3386,5 +3386,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "3105dbf6bb23": {
+  "identity": {
+   "one_liner": "基于 NestJS + TypeORM 的前后端分离 RBAC 权限管理系统",
+   "review": "nest-admin 是一款前后端分离的企业中后台管理系统，后端基于 NestJS、TypeORM、MySQL/PostgreSQL 与 Redis，前端为 Vue3 + Ant Design Vue。提供 RBAC 权限管理、基于数据库角色校验的 JWT 认证、单点登录、BullMQ 分布式定时任务、对象存储网盘等模块。需 Node.js 24.11+、Redis 6.2+，启动前须配置 32 位以上的 JWT 密钥，支持 Docker Compose 部署。",
+   "highlights": [
+    "提供 RBAC 权限管理与 Swagger 接口文档，权限校验读取数据库当前角色而非 JWT 声明，令牌须写入 user_access_tokens 表",
+    "支持 MySQL 8 与 PostgreSQL 13+ 双数据库，通过 DB_TYPE 切换并按驱动分别维护迁移文件",
+    "内置 BullMQ 分布式定时任务、Redis 限流与缓存、Socket.IO/SSE 跨实例推送及健康检查探针，支持多实例部署"
+   ],
+   "use_cases": [
+    "需要用户、角色、菜单权限管理的中后台系统后端开发",
+    "基于 NestJS + TypeORM 技术栈的项目脚手架与学习参考",
+    "需要 MySQL/PostgreSQL 双数据库支持或 Docker Compose 部署的内部管理系统"
+   ]
+  },
+  "sha": "3105dbf6bb23",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec24e11fa603": {
+  "identity": {
+   "one_liner": "C# 嵌入式多范式 NoSQL 数据库，基于 Liana-Trie 索引提供 ACID 事务。",
+   "review": "DBreeze 是一个以单程序集嵌入方式运行的 C# NoSQL 存储引擎，可在 .NET Framework/.NET Core/Xamarin/Unity 等平台进程内使用。它以键值存储为核心，底层键值为字节数组，采用 Liana-Trie 索引避免碎片整理，并提供 ACID 事务与多线程访问。在键值之上实现了对象层、全文检索、多参数搜索和基于 HNSW 的向量相似度搜索与聚类层。键最大 65KB、值最大 2GB。",
+   "highlights": [
+    "支持 ACID 事务、多线程并行读与同步写，并提供死锁解决机制",
+    "集成全文/部分文本搜索、多参数搜索及基于 HNSW 的向量库与聚类",
+    "表可动态创建，存放于不同文件夹、硬盘、内存或带磁盘持久化的内存中，支持嵌套表与增量备份"
+   ],
+   "use_cases": [
+    "需要进程内嵌入、无外部数据库依赖的 .NET 桌面、服务器或 Unity 应用",
+    "需要全文检索、向量相似度搜索或聚类等混合数据层的应用",
+    "服务器集群场景下通过 Raft.NET 实现高可用与冗余的数据存储方案"
+   ]
+  },
+  "sha": "ec24e11fa603",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e1a1618f3a5": {
+  "identity": {
+   "one_liner": "面向智能体的长期记忆库，SQLite 存储、BM25 检索、CJK 优化",
+   "review": "Brain4Agent 是为智能体提供的长期记忆模块：将对话轮次存入单个 SQLite 文件，按会话检索，核心检索使用 BM25，不调用模型。它面向需要持久化上下文（如决策原因、失败方案）的 agent 场景，提供 CLI、Python 库和含 13 个工具的 MCP 服务器。安装需 Python 3.11+；可选 20 MB jieba 词典提升中文精度，无词典时回退到字符 bigram。限制包括：索引常驻内存约每 token 145 字节，删除类操作默认 dry-run，备份需走 SQLite backup API 而非文件复制。",
+   "highlights": [
+    "支持中文、日文、韩文、越南语检索，无词典时以字符 bigram 分词，装 jieba 后 hit@1 为 0.950",
+    "核心检索路径不含模型调用，单查询为个位数毫秒级，结果返回 corpus_missing 与 missing_terms 证据字段",
+    "提供记忆替换（supersede）、删除、恢复、重复检测等 13 个 MCP 工具，删除操作默认仅报告不执行"
+   ],
+   "use_cases": [
+    "智能体在代码库工作中保存并召回决策原因、失败方案等上下文",
+    "通过 MCP 服务器为支持 MCP 的 agent 客户端接入本地长期记忆",
+    "从 JSONL 批量导入既有对话记录并按会话检索"
+   ]
+  },
+  "sha": "9e1a1618f3a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fac9857e739f": {
+  "identity": {
+   "one_liner": "桌面端移动应用调试工具，通过 SDK 实时查看网络、数据库与偏好设置",
+   "review": "Flocon 是一个桌面调试器加轻量 SDK 组合，支持 Android、Kotlin Multiplatform、iOS 和 Flutter 应用。应用连接桌面端后，可实时查看网络请求（HTTP/GraphQL/gRPC）、时间线、偏好设置、分析事件和崩溃信息，并支持 mock 请求、模拟弱网、编辑数据。其桌面端内置 MCP 服务器（localhost:9042），使 Claude Code、Cursor 等 AI 代理可读取应用状态并执行操作。桌面端支持 macOS/Linux/Windows，便携 jar 需 JDK 21，采用 MIT 许可证。",
+   "highlights": [
+    "支持查看和 mock HTTP、GraphQL、gRPC 网络调用，并可模拟慢速网络",
+    "可读取和编辑 SharedPreferences、DataStore、UserDefaults，以及查看分析事件、时间线和崩溃记录",
+    "桌面端内置 MCP 服务器（localhost:9042/mcp），供 Claude Code、Cursor、Gemini CLI 等 AI 代理读取应用数据、编辑 SQLite、打开 deeplink 和截图"
+   ],
+   "use_cases": [
+    "实时检查移动应用的网络请求、数据库内容和偏好设置",
+    "通过 mock 接口响应或模拟弱网环境调试应用行为",
+    "让 AI 编码代理读取运行中应用的网络、崩溃等数据并执行 mock、截图等操作"
+   ]
+  },
+  "sha": "fac9857e739f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "872712c14b43": {
+  "identity": {
+   "one_liner": "单进程模拟十二种中间件协议端口、数据落 SQLite 文件的本地开发工具",
+   "review": "SQLiteAnything 是一个用 Python 编写的本地中间件模拟环境，在同一进程中实现 Redis、MongoDB、Elasticsearch、PostgreSQL、MySQL 5.7/8.0、Neo4j、Kafka、MQTT 等 12 种服务的协议端口，每种服务的数据存储在独立的 SQLite WAL 文件中。服务端仅使用 Python 标准库，无第三方依赖。面向本地开发、演示、教学和 CI 场景。项目边界明确：单进程单写者、无 TLS、控制台无登录鉴权、数据规模上限为万级，不用于高可用或集群化的生产环境。",
+   "highlights": [
+    "按真实协议实现 12 种中间件的监听端口，官方客户端驱动（redis-py、pymongo、psycopg、boto3 等）无需修改即可连接",
+    "服务端零第三方依赖，仅用 Python 标准库与 SQLite；每个中间件对应一个 .db 文件，备份与迁移通过复制文件完成",
+    "包含 Web 控制台（默认 8080 端口），支持按需启停服务、修改端口、创建多套隔离的项目环境，控制台离线可用"
+   ],
+   "use_cases": [
+    "本地开发与原型验证：一条命令拉起所需的多个中间件端口，替代逐个安装配置 Redis、MongoDB 等服务",
+    "CI 集成测试：不需要 service container，集成测试不再因缺少中间件而跳过",
+    "教学、演示与离线/内网环境：断网可运行完整功能，数据目录可直接拷贝迁移"
+   ]
+  },
+  "sha": "872712c14b43",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2adc3d9ca60a": {
+  "identity": {
+   "one_liner": "Python CLI，将 Garmin Connect 健康数据下载为本地文件并加载进 SQLite 数据库",
+   "review": "garmin-health-data 是一个 Python 命令行工具，通过单条 garmin extract 命令下载 Garmin Connect 的睡眠、心率、HRV、活动文件等数据，保存原始文件并写入本地 SQLite 数据库供分析。内含自带的 SSO/MFA 登录客户端，支持多账号合入库、断点续传与失败隔离。需 Python 3.10+、SQLite 3.35+ 及 Garmin Connect 账号。改编自 OpenETL 的 Garmin 管道，去除了 Airflow/PostgreSQL 依赖。",
+   "highlights": [
+    "一条命令完成数据下载与 SQLite 入库，可用 --extract-only/--process-only 拆分为备份或重放流程",
+    "支持多账号共用一个数据库，提供 ingest/process/storage/quarantine 四目录生命周期与按日期、数据类型的失败隔离",
+    "提供 garmin downsample 与 garmin prune 命令压缩逐秒传感器数据以控制数据库体积"
+   ],
+   "use_cases": [
+    "将个人 Garmin 健康与运动数据备份为本地文件并入库分析",
+    "家庭成员多个 Garmin 账号汇总到同一数据库",
+    "为量化自我（quantified-self）或 AI agent 场景提供结构化健康数据源"
+   ]
+  },
+  "sha": "2adc3d9ca60a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f19cbf870a10": {
+  "identity": {
+   "one_liner": "基于React+Spring Boot+PostgreSQL的私人求职面试追踪应用",
+   "review": "Intervia 是一个私有求职面试追踪工具，按「公司→申请→面试阶段」组织记录，支持时间线、联系人、笔记与反馈管理。访问采用邀请制，管理员可审核公司目录；前端 React 19/TypeScript 7，后端 Java 25/Spring Boot，数据存于 PostgreSQL 17。本地部署需 Docker、Node.js、Maven，通过 ghcr.io 镜像或源码构建运行。",
+   "highlights": [
+    "支持按公司分组申请、记录各轮面试的日期、格式、问题、评分与反馈，并提供即将面试视图",
+    "提供 CSV 导入导出（UTF-8，最大 5 MiB），支持公司名审核、重复合并与字段匹配规则",
+    "使用修订号与请求 ID 实现编辑保存的并发控制，重试复用同一 ID；提供会话 CSRF 认证与 REST API"
+   ],
+   "use_cases": [
+    "管理同时投递多家公司、多个职位的申请进度与每轮面试反馈",
+    "邀请制小团队或个人维护私人求职看板，管理员负责公司目录审核",
+    "从电子表格迁移求职记录（CSV 导入）或定期导出备份数据"
+   ]
+  },
+  "sha": "f19cbf870a10",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8a0af964e3b0": {
+  "identity": {
+   "one_liner": "Umami 网站统计工具的 SQLite 数据库版本，以 Docker 镜像发布",
+   "review": "该项目将 Umami 网站分析工具改为使用 SQLite 作为数据库，官方仓库仅存放对 Umami 的改动，完整源码随 release 发布。使用者需配置 DATABASE_URL 指向绝对路径的数据库文件，并设置 APP_SECRET；Docker 部署时路径应挂载到 /db 卷。适合希望以单文件数据库运行 Umami 的自托管用户。",
+   "highlights": [
+    "提供 ghcr.io 上的 Docker 镜像（umami-sqlite:latest）",
+    "通过 DATABASE_URL 环境变量配置 SQLite 数据库文件的绝对路径",
+    "从源码运行需 Node.js v26、CMake 和 C 编译器，postinstall 阶段自动构建 SQLite regexp 扩展"
+   ],
+   "use_cases": [
+    "以 SQLite 替代默认数据库运行 Umami 网站统计",
+    "通过 Docker 卷挂载 /db 目录进行自托管部署",
+    "需从源码构建并自定义 SQLite 扩展的开发环境"
+   ]
+  },
+  "sha": "8a0af964e3b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bee64b5766ca": {
+  "identity": {
+   "one_liner": "为 Oracle 事务事件队列提供 Kafka Java 客户端兼容层的库",
+   "review": "该项目提供 Java 源码，为 Oracle Transactional Event Queues 实现 Kafka Java 客户端接口，使 Kafka 生产者/消费者应用可在改动较小的情况下迁移到内置于 Oracle Database 23ai 的事件流。通过 JDBC Thin 驱动以 PLAINTEXT 或 TLS 协议连接数据库，需创建具有 AQ 相关权限的数据库用户并用 PL/SQL 或 API 创建 Topic。使用 Gradle 7.3+ 构建，依赖 ojdbc11、aqapi、kafka-clients 等多个 jar。",
+   "highlights": [
+    "提供 Producer、Consumer 和 Administration API，用于向 Oracle TxEventQ 生产和消费消息，Topic 可通过 PL/SQL 脚本、管理 API 或 Producer 接口创建",
+    "支持 PLAINTEXT 和 TLS 两种安全协议，TLS 可使用 Oracle Wallet 或 Java KeyStore 认证",
+    "通过 Gradle 构建 okafka.jar 或包含全部依赖的 fullJar，仓库 examples 目录包含生产和消费 10 条消息的示例程序"
+   ],
+   "use_cases": [
+    "将现有 Kafka Java 生产者/消费者应用接入 Oracle Database 23ai 中的 Transactional Event Queue",
+    "在 Oracle Autonomous Transaction Processing 云数据库实例上运行事件生产与消费应用",
+    "通过 dbms_aqadm.create_database_kafka_topic 等方式创建和管理带分区数与保留时间的 Topic"
+   ]
+  },
+  "sha": "bee64b5766ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1316d559d66": {
+  "identity": {
+   "one_liner": "浏览器端 ER 图编辑器，可从同一 schema 生成多种 SQL、ORM 与 TypeScript 代码",
+   "review": "DB graphers 是一个在浏览器中运行的开源 ER 图编辑器，用户在画布上绘制表、键和关系后，可从同一 schema 生成 SQL（Postgres、MySQL、SQLite）、Prisma、Drizzle、Knex、Kysely、Zod 等 14 种输出。所有数据存于浏览器 localStorage，不涉及服务器；可通过 npm/yarn 或 Docker 自托管，暂不支持导入 SQL dump。",
+   "highlights": [
+    "提供 14 种生成器，从同一画布 schema 生成 3 种数据库的 SQL、5 种 ORM 及 4 种 TypeScript schema 库代码",
+    "完全在浏览器运行，schema 存储于 localStorage，支持撤销/重做（20 步）与 Ctrl+K 命令面板",
+    "支持 schema JSON 导入导出、1024×768 PNG 图表导出，以及 blog/shop/team workspace 模板"
+   ],
+   "use_cases": [
+    "在设计数据库表结构与关系时绘制 ER 图，并同时生成对应数据库的建表 SQL",
+    "需要从同一 schema 生成 Prisma、Drizzle、Knex、Kysely 等多种 ORM/类型定义代码的前端与全栈开发",
+    "希望在本地或私有环境自托管、不依赖服务器保存数据的 schema 编辑场景"
+   ]
+  },
+  "sha": "d1316d559d66",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc0db574984c": {
+  "identity": {
+   "one_liner": "自托管网页分析平台，单个 Go 二进制加 PostgreSQL，无 Cookie",
+   "review": "Supermetry 是一个开源（Apache-2.0）自托管网页与产品分析平台，用于统计访客、页面浏览、流量来源、目标与转化。部署为单个 Go 二进制加 PostgreSQL，不需要 Redis，数据存于用户自己的数据库。内置漏斗、留存、用户旅程、Web Vitals、热图与会话回放，提供 REST API、CSV 导出及从 GA4、Plausible、Matomo 等导入数据的功能。",
+   "highlights": [
+    "无 Cookie、不存储原始 IP，使用约 48 小时后删除的每日随机盐计数访客，遵循 Do Not Track 与 Global Privacy Control",
+    "追踪脚本约 1.2 KB（gzip），支持自定义事件、目标、漏斗、收入归因、留存队列与用户旅程",
+    "提供 REST API、MCP 端点、定时导出到 S3 兼容存储，支持 GA4/Plausible/Matomo/Umami/Mixpanel/Amplitude 数据导入"
+   ],
+   "use_cases": [
+    "希望将分析数据保留在自己 PostgreSQL 数据库中的网站流量统计",
+    "需要漏斗、留存、Web Vitals、热图、会话回放等产品分析报表的团队",
+    "通过 Sentry SDK 兼容的错误接入进行应用监控，或通过匿名模式实现最严格隐私配置"
+   ]
+  },
+  "sha": "fc0db574984c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0761d288e7d3": {
+  "identity": {
+   "one_liner": "单进程 Rust JSON 文档数据库，为小型虚拟机与边缘设备提供七种数据库角色",
+   "review": "NonoDB 是一个用 Rust 编写的 JSON 文档数据库守护进程，面向小型虚拟机和边缘设备。它将文档存储、SQL、BM25/模糊/向量搜索、图遍历、时间序列和持久事件流整合到一个二进制文件中，基于 LMDB 与列式段文件存储。文档 API 遵循 MongoDB 约定，并提供可选的 MongoDB wire 兼容端点，支持 PyMongo、Node.js 和 Go 官方驱动。README 注明其覆盖的是日常负载而非完整 API 对等，SQL 不支持 join 和跨集合事务，图查询仅支持只读 Cypher。MIT 许可。",
+   "highlights": [
+    "提供文档 CRUD、SQL 读写、BM25 全文与模糊搜索、精确/ANN 向量搜索、BFS/DFS 图遍历与只读 Cypher、时间序列及持久流与消费者组",
+    "使用 LMDB 与不可变列式段文件，README 给出约 5 MB 空闲内存（1M 文档加三个索引）的实测数据",
+    "支持异步主/副本/备复制、gzip/age 加密备份（本地/S3/R2）、租户字段级加密、内嵌 GUI，以及文档版本历史与 TTL"
+   ],
+   "use_cases": [
+    "在 512 MB–2 GB 内存的小型虚拟机或边缘设备上运行需要共享 JSON 状态的应用",
+    "用单个进程同时承载文档、搜索、向量、图、时间序列和事件队列等日常负载",
+    "需要本地备份加密、复制与故障转移的嵌入式部署场景"
+   ]
+  },
+  "sha": "0761d288e7d3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4fb7bb0513c8": {
+  "identity": {
+   "one_liner": "本地 SQLite 知识图谱 MCP 记忆服务器，含 FTS5 检索与治理流程",
+   "review": "该项目为编码类 Agent 提供本地优先的 MCP 记忆层：以单个 SQLite 文件（WAL 模式）存储知识图谱，用 FTS5 BM25 与可选 sqlite-vec 做混合检索，附带会话跟踪、任务管理与跨机器桥接同步。核心 9 个工具与官方 @modelcontextprotocol/server-memory 兼容，可替换接入；记忆写入需操作员一次性审批才能晋升为规范事实。适用于 Claude Code 等多会话工作流。",
+   "highlights": [
+    "WAL 模式支持多会话并发读写，FTS5 全文索引随每次写入自动同步",
+    "混合检索融合 BM25 关键词与可选向量语义结果（Reciprocal Rank Fusion）",
+    "记忆变更携带来源记录，规范晋升需绑定审查内容的一次性操作员审批"
+   ],
+   "use_cases": [
+    "为 Claude Code / Codex 等编码 Agent 提供可跨会话延续的共享记忆",
+    "多个本地或远程设备间同步 Agent 记忆与任务数据",
+    "需要人工审查 Agent 记忆写入的记忆治理流程"
+   ]
+  },
+  "sha": "4fb7bb0513c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d151e99f85c": {
+  "identity": {
+   "one_liner": "基于 React 与 FastAPI 的用户认证网页模板，使用 SQLite 存储",
+   "review": "该仓库提供一个含用户认证功能的网页模板，前端为 React，后端为 Python FastAPI，数据存储使用 SQLite（依赖中含 SQLAlchemy）。README 给出默认管理员账号 admin/asd123，前端运行于 3000 端口，后端 API 文档在 9999 端口的 Swagger UI。适合需要现成注册、登录及管理页界面的开发者作为起点，需自行处理默认密码等安全配置。",
+   "highlights": [
+    "提供注册、登录、管理员登录及管理员仪表盘等页面模板",
+    "后端通过 FastAPI 提供 API，并在 /api/docs 提供 Swagger UI 文档",
+    "使用 JWT 与密码哈希相关技术，主题标签包含 authentication、hash-password、sqlalchemy、sqlite"
+   ],
+   "use_cases": [
+    "搭建需要用户注册与登录流程的 React + FastAPI 项目起点",
+    "学习 React 前端与 FastAPI 后端配合实现认证流程",
+    "基于 SQLite 的本地开发或演示环境快速启动"
+   ]
+  },
+  "sha": "7d151e99f85c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

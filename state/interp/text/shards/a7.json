@@ -3448,5 +3448,357 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "ade5e4ec38e8": {
+  "identity": {
+   "one_liner": "单 SQL 文件部署的 PostgreSQL 健康检查函数，按严重度输出改进建议。",
+   "review": "pgFirstAid 是一个开源 PostgreSQL 函数/视图，运行一组内置健康检查，按 CRITICAL 到 INFO 排序输出问题、当前值、建议操作与官方文档链接。安装为单个 SQL 文件，无外部依赖，非 DBA 也可使用；读操作不改数据，需要 pg_catalog 读权限。可选启用 pg_stat_statements 后额外运行查询负载检查。支持 PostgreSQL 10+ 及 RDS、Cloud SQL 等兼容数据库。",
+   "highlights": [
+    "单个 SQL 文件部署，零外部依赖，提供函数与自托管/托管视图两种安装形式",
+    "结果按 CRITICAL→HIGH→MEDIUM→LOW→INFO 分级，含建议操作与文档链接，非 INFO 结果附 agent_prompt",
+    "只读运行，不修改数据或 schema；安装 pg_stat_statements 后可执行额外查询负载检查"
+   ],
+   "use_cases": [
+    "对生产库做只读健康检查并按严重度筛选（CRITICAL/HIGH）处理",
+    "缺少专职 DBA 的团队快速获取表缺失主键、未 ANALYZE 等问题清单",
+    "将检查结果集成进 CI/CD 流程，或将 agent_prompt 交给 AI 助手辅助诊断"
+   ]
+  },
+  "sha": "ade5e4ec38e8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0bbdf48ca072": {
+  "identity": {
+   "one_liner": "本地记忆服务器：用自选 LLM 抽取实体构建知识图谱，为提示词返回排序上下文",
+   "review": "mnemo 是一个为 LLM 应用提供的本地记忆服务器，以 REST API、CLI 和 Python SDK 三种方式接入。它通过用户配置的 LLM（Ollama/OpenAI/Anthropic 或任意 OpenAI 兼容端点）从文本中抽取实体与关系，存入 SQLite 并在内存中维护 petgraph 图副本；检索采用关键词匹配加图谱扩展（默认 2 跳）评分排序，不使用嵌入向量，因此查询需与存储内容共享至少一个词。数据留在本地 SQLite 文件中。",
+   "highlights": [
+    "支持 Ollama、OpenAI、Anthropic 及任意 OpenAI 兼容端点作为实体抽取模型",
+    "知识图谱存于 SQLite（WAL 模式），内存中由 petgraph 维护，检索管线为关键词匹配+图谱扩展+评分排序",
+    "提供 REST API（含 /ingest、/retrieve、实体与 chunk 的增删查、/wipe 等）、CLI 工具和同步/异步 Python SDK"
+   ],
+   "use_cases": [
+    "需要为 LLM 应用提供本地持久化记忆与上下文注入的场景",
+    "配合 Ollama 在本地离线环境中存储与检索实体关系信息",
+    "需要把文本片段转成知识图谱并通过 API 查询邻居、搜索子串的应用"
+   ]
+  },
+  "sha": "0bbdf48ca072",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abc62a2fc47a": {
+  "identity": {
+   "one_liner": "面向 AI 代理的代码搜索 MCP 服务器，tree-sitter 解析源码并建 SQLite 索引。",
+   "review": "code-index-mcp 是一个用 Rust 编写的 MCP 服务器，通过 tree-sitter 解析 14 种语言的源码（含 1C:Enterprise 的 BSL），将符号、函数体、调用关系存入 SQLite，向 Claude Code、Cursor 等 MCP 客户端提供只读检索工具。支持 Configurator 和 EDT 导出，需要后台 daemon 构建索引，服务器本身只读索引。",
+   "highlights": [
+    "提供 26 个工具（含 1C 支持的 bsl-indexer 版本为 43 个），覆盖全文搜索、符号查找、函数体获取和调用图查询",
+    "通过 tree-sitter 解析 14 种语言的 AST，解析 1C:Enterprise 8.3 的 Configurator 与 EDT 导出",
+    "单二进制文件运行（约 39-41 MB），索引存于 SQLite，HTTP 模式默认监听 127.0.0.1，所有工具声明为 readOnlyHint"
+   ],
+   "use_cases": [
+    "让 AI 编码代理查询 BSL/通用代码中的函数定义、引用和调用链，替代逐文件遍历",
+    "对大型 1C 配置导出（数万文件）建立本地索引并通过一个服务器服务多代码库",
+    "通过 npm、安装脚本或 Docker/systemd 部署到团队共享环境"
+   ]
+  },
+  "sha": "abc62a2fc47a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3526f5a67c4f": {
+  "identity": {
+   "one_liner": "基于 eBPF 的 PostgreSQL 锁活动追踪工具集",
+   "review": "pg-lock-tracer 是一组基于 eBPF 的 Python 命令行工具，用于观察运行中 PostgreSQL 进程的锁活动，包含表级锁、轻量锁、行级锁和自旋锁延迟四个追踪器及锁图渲染工具。它通过 UProbes 和 USDT 附加到 postgres 二进制，生成带纳秒时间戳的事件流、统计与栈跟踪，无需修改服务器。适用于排查锁等待与争用问题的数据库管理员；需 Python 3.11+、Linux 5.8+ 及 root 权限，支持 PG 15-19。",
+   "highlights": [
+    "提供四个追踪器分别覆盖表级锁、LWLock、行级锁和自旋锁延迟，输出连续时间戳事件流、统计信息与栈跟踪",
+    "通过 UProbes/USDT 附加到运行中的 PostgreSQL 进程，无需更改服务器；对优化构建可借助 DWARF 调试信息探测内联函数副本（实验性，限 x86_64 和 arm64）",
+    "经 pip 安装（依赖发行版的 python3-bpfcc 包），支持 PostgreSQL 15-19"
+   ],
+   "use_cases": [
+    "排查后端是否卡在 LWLock（如 WALWrite、ProcArray）等内部锁等待",
+    "定位哪些行被 SELECT ... FOR UPDATE 锁定以及是否发生阻塞",
+    "分析自旋锁延迟的发生位置与计数，或以动画锁图展示表级锁活动时序"
+   ]
+  },
+  "sha": "3526f5a67c4f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f5f6ffdead14": {
+  "identity": {
+   "one_liner": "基于静态解析的 ORM 诊断工具，无需启动应用即可生成 ER 图并检测 N+1 与迁移风险",
+   "review": "ORM Lens 通过静态解析 Django/SQLAlchemy 模型文件，生成 ER 图、检测 N+1 循环、发现 schema 漂移并评估迁移风险，无需数据库连接、DJANGO_SETTINGS_MODULE 或可用的虚拟环境。提供 VS Code 扩展、CLI（17 个子命令）和 MCP 服务器三种形态，采用 MIT 许可证，CLI 零运行时依赖，要求 Python 3.9+。另支持 Prisma、Rails、GORM、Laravel 等多种 ORM 的 schema 读取。",
+   "highlights": [
+    "静态解析模型文件与迁移文件，生成 Mermaid 格式 ER 图，可导出 SVG，编辑时实时重绘",
+    "提供 18 条 lint 规则（DOL001..DOL041）、迁移风险检查（blast-radius --stats 结合实际表规模）、schema drift 检测与字段影响分析（含 Certain/Likely/Possibly 置信标记）",
+    "CLI 输出 SARIF 与 PR 注解，提供 GitHub Action 与 pre-commit 钩子；MCP 服务器提供 14 个只读工具；支持 pip、uvx、pipx、Docker（多架构）安装"
+   ],
+   "use_cases": [
+    "接手陌生 Django/SQLAlchemy 项目时快速了解应用与模型间的关联结构",
+    "在 CI 或 pre-commit 中拦截可能锁表或导致查询失败的迁移操作",
+    "为 AI 编码助手（Cursor、Claude Code 等）通过 MCP 提供基于模型文件的 schema 问答"
+   ]
+  },
+  "sha": "f5f6ffdead14",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b71d58688486": {
+  "identity": {
+   "one_liner": "本地终端/浏览器工具，逐层查看编码代理的 token、成本与会话记录",
+   "review": "OpenTab 读取本地编码工具（Claude Code、Codex、OpenCode、Gemini CLI 等）留下的会话历史，以只读方式在终端 TUI 或浏览器中展示成本、子代理、回合、工具调用与上下文变化。仅依赖 Python 标准库，无遥测、无账户。注意 Claude Code 与 Gemini CLI 默认 30 天删除本地记录，超期数据无法展示。",
+   "highlights": [
+    "读取多种工具的本地历史，支持按天/项目/会话/子代理/回合/工具调用逐层下钻查看",
+    "支持按模型价目表对实际 token 用量做跨模型价格对比，价格目录可离线使用",
+    "提供终端 TUI、本地 Web 浏览器、自包含 HTML 报告导出及 SSH 多机用量汇总"
+   ],
+   "use_cases": [
+    "按会话排查编码代理的 token 与成本构成",
+    "需要更长久地浏览本地代理历史（配合延长源工具保留期）",
+    "分享脱敏的使用报告（--demo 匿名化导出）"
+   ]
+  },
+  "sha": "b71d58688486",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9fa029d3717b": {
+  "identity": {
+   "one_liner": "自托管单用户基础设施支出记账面板，通过主机商 API 自动同步余额与账单",
+   "review": "这是一个面向个人用户的自托管基础设施费用记账面板，覆盖 VPS、独立服务器、域名、CDN、对象存储等。核心机制是定时调用 Timeweb Cloud、Hetzner、AWS 等数十家主机商 API，拉取余额、资源列表与扣费日期并生成每日快照；无 API 的服务商需手动维护。要求 Docker 部署并配置 TLS 反向代理，数据库迁移升级时不会自动回滚，需提前备份数据库并保留 .env 中的 ENCRYPTION_KEY。",
+   "highlights": [
+    "支持约 40 家带 API 的服务商自动同步（余额、服务列表、下次扣费日期），并在部分服务商处导入支付流水记录，另提供手动录入方式",
+    "提供按服务商/国家/类型/币种维度的月度与年度支出分析、未来扣费预测、多币种换算（可用俄罗斯央行汇率或手动汇率）与 Telegram 通知（低余额、临近扣费、同步失败）",
+    "包含登录方式（密码、WebAuthn passkey、Telegram OpenID Connect）、AES-256-GCM 加密存储服务商令牌、MCP 服务器端点（/api/mcp）以及带 Bearer 令牌的 REST API 访问"
+   ],
+   "use_cases": [
+    "个人运维者在单一面板汇总分布在多家主机商的服务器、域名、存储等资源的余额与续费日期",
+    "需要跟踪多币种支出、查看历史余额快照并对未来扣费做预算预估的场景",
+    "通过 MCP 客户端或 REST API 程序化查询支出、余额与服务信息，或集成到自动化流程"
+   ]
+  },
+  "sha": "9fa029d3717b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7e45f581f4a6": {
+  "identity": {
+   "one_liner": "Python 磁盘缓存库，以 Rust 引擎加 SQLite 实现 diskcache 兼容 API",
+   "review": "diskcache-oxide 是一个面向 Python 应用的共享持久磁盘缓存库，提供与 diskcache 5.6.3 的 Cache API 兼容的接口，底层以 Rust 引擎和内嵌 SQLite 实现。README 写明其适用于需在多线程、多进程、fork 及自由线程 Python（3.14t/3.15t）间共享缓存的场景；值默认以 msgpack/JSON 存储，含 register_type 机制；仅支持 CPython 3.14/3.15，安装方式为 pip 安装，运行时无第三方依赖。",
+   "highlights": [
+    "API 兼容 diskcache 5.6.3 的 Cache，多数场景仅需改导入行",
+    "支持多线程、多进程与 fork 安全，并覆盖自由线程 Python 构建（3.14t、3.15t）",
+    "提供 memoize、标签批量清除、push/pull 工作队列、跨进程锁/信号量/限流、transact() 事务及 FanoutCache 分片与 Django 缓存后端"
+   ],
+   "use_cases": [
+    "Web 应用多 worker 进程间共享查询缓存与渲染页面缓存",
+    "跨进程的任务队列（push/pull）、锁、信号量与限流",
+    "作为 Django 缓存后端运行 per-view/per-site 缓存、模板片段与会话缓存"
+   ]
+  },
+  "sha": "7e45f581f4a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "963ffb27f619": {
+  "identity": {
+   "one_liner": "用 YAML/Python 定义数据管道的低代码框架，可运行于多种编排器、引擎与云。",
+   "review": "Debussy 是 Apache 2.0 开源框架，用于以 YAML 或 Python 组合数据摄入、转换和反向 ETL 管道，再交给 Airflow 或本地 debussy run 执行。它内置 TRACER 数据分层和原始金库（保留每次加载），需 Python 3.11.5+，Airflow 集成要求 Airflow 3.4+；目前仅支持 Linux 和 macOS，Windows 需用 WSL 2，dbt 仅在 Airflow 配 BigQuery 下可用。",
+   "highlights": [
+    "通过 composition.yaml 或 Python 定义管道，同一管道可在 Airflow、本地运行及多种引擎（pandas、Spark、dbt、DuckDB 等）上执行",
+    "TRACER 分层与原始金库保留每次加载记录，支持重跑不重复写入数据",
+    "提供 rdbms_ingestion 等模板，并用 debussy validate 在运行前校验管道定义"
+   ],
+   "use_cases": [
+    "将 MySQL、PostgreSQL、SQL Server、SQLite 等数据库数据批量摄入 BigQuery、DuckDB、Actian 等仓库",
+    "在自有云环境中运行摄入、转换与反向 ETL，将数据写回数据库、对象存储或 SFTP",
+    "在 CI 中用 debussy run 无云端本地跑通管道（SQLite 输入、Parquet 金库、DuckDB 仓库）"
+   ]
+  },
+  "sha": "963ffb27f619",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "824fefaa3f96": {
+  "identity": {
+   "one_liner": "以纯 Go 结构体定义、状态持久化到关系数据库的单二进制持久化工作流引擎",
+   "review": "GopherFlow 是一个以 Go 库形式引入的持久化工作流引擎，用普通 Go 结构体定义状态机，每次状态转移写入 Postgres、MySQL 或 SQLite，重启或崩溃后从上次状态恢复。引擎、REST API 和 Web 控制台打包进使用者的二进制，无需独立集群；通过 go get 引入，启动时自动执行 schema 迁移。",
+   "highlights": [
+    "以状态机方式在 Go 中定义工作流，状态函数保持幂等可重试，由引擎处理持久化、重试与退避",
+    "支持执行器注册、心跳与卡死工作流修复的多节点并发执行，扩容方式为再启动一个副本",
+    "内置 Web 控制台：仪表盘、多维搜索、执行器负载与吞吐图表、按定义生成的流程图及执行路径叠加"
+   ],
+   "use_cases": [
+    "需要在进程崩溃或重新部署后继续执行的可恢复业务流程（如 saga 式多步骤任务）",
+    "Go 技术栈团队希望以库形式嵌入持久化工作流能力、运维单个二进制加一个数据库的场景",
+    "父工作流并行派发子工作流并等待其完成的多任务协调场景"
+   ]
+  },
+  "sha": "824fefaa3f96",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "892b700b1964": {
+  "identity": {
+   "one_liner": "通过本地 ADB 读取比亚迪 DiLink 5.0 车辆遥测的只读采集器",
+   "review": "BYD Collector 是运行在车机 DiLink 5.0 上的 Android 应用，通过本地 ADB 与 app_process 只读采集车辆状态，存入 SQLite。主要在中国版海狮 07 EV 2025 上测试，需 Android 8.0+ ARM64。提供 MQTT/Home Assistant 发现与 InfluxDB v1 导出，并支持 Telegram 报告与行程记录；不发送任何车辆控制指令。",
+   "highlights": [
+    "通过本地 ADB 授权读取电池、电芯电压、能耗、温度等车辆状态，数据存储在本地 SQLite",
+    "支持 MQTT/Home Assistant 自动实体发现、InfluxDB v1 历史导出，可选 Tailscale 连接与 Telegram 报告",
+    "记录行程与 GPS 路线，路线可按速度或能耗着色，支持路线压缩以减少存储占用"
+   ],
+   "use_cases": [
+    "查看电池电量与健康度、能耗、续航等车况卡片",
+    "将车辆遥测接入 Home Assistant 或 Grafana 进行本地记录与图表展示",
+    "记录行程历史与 GPS 路线用于能耗分析或诊断其他参数"
+   ]
+  },
+  "sha": "892b700b1964",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a1dea9c61d2": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的 no_std SQLite 重实现，读写 SQLite 3 文件格式",
+   "review": "graphitesql 是用 Rust 编写的 SQLite 独立重实现，以单 crate 提供存储、B-tree、SQL 解析与虚拟机，目标为与 SQLite 3 文件格式逐字节兼容，语句编译为与 SQLite 3.55 相同的 VDBE 程序。crate 全域 forbid(unsafe_code)，仅依赖 core 与 alloc，可通过 std feature 读写真实文件，README 称其以 1600+ 查询语料与 sqlite3 CLI 做差分验证。适用于 wasm 沙箱、嵌入式等场景；非目标包括性能优化与提供 C ABI。",
+   "highlights": [
+    "读写 SQLite 3 文件格式，支持 WAL 与回滚日志，创建的数据库可通过 sqlite3 的 PRAGMA integrity_check",
+    "支持包括连接、窗口函数、递归 CTE、触发器、外键、ALTER TABLE、FTS5 与 R-Tree 虚拟表的 SQL 能力",
+    "#![forbid(unsafe_code)] 且无第三方依赖，支持 no_std + alloc 与 WebAssembly 目标"
+   ],
+   "use_cases": [
+    "在浏览器或 wasm 沙箱中运行读写 SQLite 3 文件的数据库",
+    "嵌入式或裸机环境（no_std，自带存储 Vfs）",
+    "需要禁止 unsafe 代码与 FFI 的沙箱化宿主环境"
+   ]
+  },
+  "sha": "0a1dea9c61d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a95a69f65e9e": {
+  "identity": {
+   "one_liner": "基于 ESP-IDF 的物联网平台示例实现，包含传感器、网关与 Django 服务器三部分",
+   "review": "该项目用三块 ESP32 模块搭建物联网数据链路：两个传感器节点通过 Wi-Fi HTTP 将 JSON 数据发送至网关，网关聚合并经 HTTPS 上传至 Django 服务器，服务器校验设备名后将时间序列存入 SQLite。固件以 C 编写，基于 FreeRTOS 任务与队列实现事件驱动流程；设备初始配网使用 AP 模式网页配置。README 中传感器数据为随机生成的模拟值，而非真实传感器读数。",
+   "highlights": [
+    "传感器端每 10 秒生成数据，经 FreeRTOS 队列触发 gateway_client_task，用 cJSON 构造 JSON 后通过 HTTP 发送",
+    "网关维护 JSON 数组缓冲区，达到阈值后发出 BUFFER_FULL 事件，经 HTTPS 将聚合数据推送至服务器 telemetry 端点",
+    "传感器与网关均支持 AP 模式网页初始配网，SSID 和密码保存至 ROM；服务器附带 Jupyter 笔记本可周期性绘制读数"
+   ],
+   "use_cases": [
+    "学习 ESP-IDF、FreeRTOS 任务/队列与事件驱动的固件开发流程",
+    "搭建传感器—网关—服务器三层物联网数据采集与存储的原型链路",
+    "需要通过 Django admin 管理设备（以 MAC 地址命名）并查看 SQLite 时间序列数据的场景"
+   ]
+  },
+  "sha": "a95a69f65e9e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3559a4318f58": {
+  "identity": {
+   "one_liner": "nnDesk 官方单二进制自建服务端，集成 SQLite 同步与 Iroh 中继",
+   "review": "nnDesk-server 是开源远程桌面应用 nnDesk 的可选自建服务端，编译为单个自包含二进制，内置 SQLite 与 iroh-relay，提供账号管理、多端设备目录同步与私有加密中继，适用于自托管 nnDesk 的用户。支持 Docker、预编译二进制和源码三种部署方式；远程桌面流量经客户端间 Iroh QUIC 直连，服务端无法解密会话内容。部署需开放 UDP 7842/3478/3479 端口。",
+   "highlights": [
+    "单二进制内置 SQLite（WAL + 自动 schema 迁移）与嵌入式 Iroh 1.5 中继，无需外部数据库或独立中继进程",
+    "支持账号认证（Argon2id 哈希、BLAKE3 令牌摘要）、open/closed/invite 三种注册模式及跨账号隔离的设备目录同步",
+    "内嵌 QAD（UDP 7842）与双端口 STUN（UDP 3478/3479）用于 P2P 打洞，并提供 Caddy 单域名 HTTPS 部署方案"
+   ],
+   "use_cases": [
+    "在自有服务器、容器主机或局域网机器上自托管 nnDesk 的账号与设备同步服务",
+    "为桌面、Web 和移动端客户端提供同账号免密信任与私有加密中继",
+    "通过单域名 Caddy 部署向客户端提供统一 HTTPS 入口地址"
+   ]
+  },
+  "sha": "3559a4318f58",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "683999d4e7d4": {
+  "identity": {
+   "one_liner": "基于 Kubernetes 与 KubeVirt 的虚拟机创建与远程控制 API 平台",
+   "review": "VM Interface 提供 API 优先的虚拟机供给与远程操作能力，面向开发者、测试团队与自动化系统。它使用 KubeVirt 管理 VM 生命周期，QEMU/KVM 执行客户机，PostgreSQL 持久化账户与操作状态，支持屏幕查看、输入发送、文件交换与带过期时间的私有隧道。当前为源码评估状态：原生 Windows 与 Android ARM64 执行及生产部署尚未验证。",
+   "highlights": [
+    "通过统一版本化 API 创建并管理带持久存储的虚拟机，支持截图、文件交换与经授权的录像获取",
+    "授权控制台客户端可查看屏幕并发送键盘与指针输入；客户机服务可通过作用域受限、会过期的私有隧道访问",
+    "架构使用 KubeVirt 管理 VM 生命周期、QEMU/KVM 执行客户机、PostgreSQL 存储账户与操作状态，采用 Apache 2.0 许可证"
+   ],
+   "use_cases": [
+    "构建可复现的应用测试环境，包含持久状态与录像",
+    "为 computer-use 智能体与自动化软件工作流提供后端基础设施",
+    "远程计算机访问，供授权人员或自动化系统共享观察与控制"
+   ]
+  },
+  "sha": "683999d4e7d4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "993d92d22b5a": {
+  "identity": {
+   "one_liner": "面向家庭与手机店的本地端内容过滤系统，基于 DNS 规则与设备管理策略实现。",
+   "review": "Shomer+ 是一个 MIT 许可的开源内容保护项目，在 Windows、Android、iOS、macOS 和 Linux 设备上本地运行 DNS 过滤，使用 OISD 与 HaGeZi 开源规则集（README 称 645,000+ 条）。控制面由 Next.js 与 PostgreSQL 构建，可自托管，支持接入托管数据库。面向家庭用户、个人及 B2B 手机店（QR 批量配置 Android Device Owner 设备）。README 也说明其不做 HTTPS MITM，无法拦截加密页面内 URL 路径与页面内容。",
+   "highlights": [
+    "在设备本地执行 DNS 过滤，使用 OISD 与 HaGeZi 开源规则集，README 称热解析延迟低于 1ms",
+    "提供预置与自定义保护配置（Strict Kosher Business、Family Safe、Personal Focus）、SafeSearch 强制、Shabbat 等定时策略，以及以色列常用服务白名单",
+    "控制面基于 Next.js + PostgreSQL，可自托管或切换托管数据库，附 12 篇架构决策记录（ADR 0001–0012）"
+   ],
+   "use_cases": [
+    "家庭或个人在自有 Windows、Android、iPhone、Mac、Linux 设备上配置本地内容过滤与 SafeSearch",
+    "本地手机店或机构通过 6 步 QR 配置向导批量注册 Android Device Owner 设备并管理多个家庭席位",
+    "需要自托管控制面的场景：使用 Docker 启动 PostgreSQL 16（端口 5439）配合 Node.js 22+ 与 pnpm 本地运行"
+   ]
+  },
+  "sha": "993d92d22b5a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

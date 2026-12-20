@@ -3588,5 +3588,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fa628510e732": {
+  "identity": {
+   "one_liner": "面向 Windows 10/11 的通用数据库客户端，集成 SQL 编辑、ER 图与数据导出",
+   "review": "一个运行在 Windows 10/11 上的数据库客户端工具，通过连接向导接入 MySQL、PostgreSQL、SQLite 等 SQL 引擎及 MongoDB 等 NoSQL 引擎，提供 SQL 编辑器、可视化查询构建器、ER 图生成和 CSV/JSON 导出。README 注明其为独立构建，与 DBeaver Corp 无关联。采用 MIT 许可证，版本为 v1.0。",
+   "highlights": [
+    "连接向导支持 MySQL、PostgreSQL、SQLite 及 MongoDB 等 SQL/NoSQL 引擎，多连接以独立标签页并存",
+    "提供可视化查询构建器（拖拽表与连接）、ER 图生成和带预设的 CSV/JSON 结果导出",
+    "SQL 编辑器支持快捷键操作，如 Ctrl+Enter 执行当前语句、Ctrl+Shift+E 导出结果集"
+   ],
+   "use_cases": [
+    "在 Windows 桌面上同时管理 MySQL、PostgreSQL、SQLite 等多种数据库连接",
+    "通过拖拽画布生成带表间连接的查询，或生成 ER 图查看表间外键关系",
+    "定期将查询结果一键导出为 CSV 或 JSON 文件，用于数据交付或备份"
+   ]
+  },
+  "sha": "fa628510e732",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "74003f60b0b0": {
+  "identity": {
+   "one_liner": "多渠道临时邮箱聚合服务，统一 REST API 并自动提取验证码。",
+   "review": "这是一个自托管的临时邮箱聚合服务，基于 Node.js（Hono）与 SQLite 构建，通过统一 REST API 对接 10+ 邮件提供商，自动轮询收件并提取数字、字母数字和链接型验证码。内置中文 Web 管理面板，支持模板渠道、硬编码渠道（Outlook 账号池、iCloud 别名等）和自定义 REST/GraphQL 渠道。可通过 Docker Compose 部署，采用 AGPL-3.0 协议开源。",
+   "highlights": [
+    "通过统一 REST API 聚合 10+ 内置邮件渠道，支持按预设顺序自动调度并可预演分发流程",
+    "自动提取数字、字母数字及链接型验证码，提供 Tampermonkey 浏览器脚本用于在注册页填入邮箱和验证码",
+    "支持 Web UI 添加自定义 REST/GraphQL 渠道，内置 Outlook 账号池、域名邮箱（Cloudflare Worker/IMAP）与 iCloud 别名管理"
+   ],
+   "use_cases": [
+    "自托管部署后为自动化注册流程提供临时邮箱与验证码提取接口",
+    "需要统一管理多个临时邮箱渠道和 API Key 配额的团队",
+    "使用自有域名（Cloudflare Worker 或 IMAP）搭建收件服务"
+   ]
+  },
+  "sha": "74003f60b0b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f01b1029d63": {
+  "identity": {
+   "one_liner": "本地优先的间隔重复笔记应用，按遗忘曲线安排复习。",
+   "review": "NiceNotes 是一个本地优先的间隔重复笔记应用，笔记写入 IndexedDB，离线可用，登录后可通过增量同步在多设备间交换数据，冲突以最后写入为准并保留历史版本可恢复。无文件夹结构，单流存储；支持行内代码、表格、[[链接]]等结构语法，搜索在设备端用 TF-IDF 相关性排序。适用于自托管场景，可用 Docker 或 Node.js 22+ 部署。",
+   "highlights": [
+    "每条笔记按遗忘间隔安排复习，间隔逐步延长至上限一年，复习按钮为忘记（10分钟）、模糊（明天）、记住（2天）",
+    "本地优先：写入先落 IndexedDB，离线可完整使用；同步基于 baseUpdatedAt 做增量冲突判定，被覆盖内容进入版本历史可一键恢复",
+    "后端仅依赖 hono 与 @hono/node-server，数据库用 Node 22 内置 node:sqlite；搜索在设备端以 bigram 分词和简化 TF-IDF 计算相关性"
+   ],
+   "use_cases": [
+    "记录代码片段与日志类笔记：代码块支持 sh/bash、c/h、dts、make、python、json 语法着色",
+    "自托管部署的个人笔记服务，通过 Docker Compose 一条命令启动，数据存于 nicenotes-data 卷",
+    "作为 PWA 安装到手机或桌面独立窗口使用，离线亦可读写笔记"
+   ]
+  },
+  "sha": "6f01b1029d63",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62b30a00a7a6": {
+  "identity": {
+   "one_liner": "将官方 mysql-workbench deb 包封装为 snap 的打包项目",
+   "review": "该项目把 MySQL 官方 26.x 版 mysql-workbench deb 包封装成 snap，发布于 Snap Store。26.x 是基于 MySQL Shell 的 Electron 应用。通过 snap 封装，Linux 用户可不依赖官方发行节奏在新发行版上安装使用。使用连接功能需手动执行 snap connect 授予密码管理器与 SSH 密钥权限，应用数据存于 ~/snap 目录下。",
+   "highlights": [
+    "封装官方 deb 包 mysql-workbench 26.x 并发布到 Snap Store",
+    "通过 snap connect 接口支持密码管理器、SSH 密钥、打印与可移动介质权限",
+    "从 8.0 snap 升级时保留旧连接数据，支持 snap revert 回退"
+   ],
+   "use_cases": [
+    "在新发布或不被官方包覆盖的 Linux 发行版上安装 MySQL Workbench",
+    "需要通过 snap 管理安装、升级与回退的环境",
+    "从 Workbench 8.0 snap 迁移连接配置的用户"
+   ]
+  },
+  "sha": "62b30a00a7a6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "544673471b4d": {
+  "identity": {
+   "one_liner": "自托管项目管理工具，Rust 单二进制加 PostgreSQL，含看板、冲刺与查询语言",
+   "review": "TaskCraft 是一个用 Rust（axum、sqlx）与 React 编写的自托管问题与项目管理工具，以单二进制配合 PostgreSQL 运行，可选 S3。它提供 Scrum/Kanban 看板、backlog 与冲刺、时间线、TQL 查询语言、基于问题历史重放的报表、自动化与审批流，并包含测试管理、资产清单、工时跟踪等模块。采用 MIT OR Apache-2.0 双许可证。",
+   "highlights": [
+    "提供 TQL 查询语言，支持字段、运算符、函数与自定义字段的过滤查询，并可按词干匹配搜索 PDF、Office 等附件内的文本",
+    "支持 Scrum/Kanban 模板项目、三级子项目、工作流规则、多步审批（含法定人数）、测试管理与资产清单",
+    "报表（燃尽、速度、累计流、周期时间）从问题变更历史重放计算，并支持从其他追踪器上传 XML 备份迁移、CSV 导入导出"
+   ],
+   "use_cases": [
+    "团队需要自托管的 Scrum/Kanban 项目管理与冲刺规划",
+    "需要工时跟踪、时间报表与按客户计费的组织",
+    "需要测试用例管理、审批流或 IT 资产清单的团队"
+   ]
+  },
+  "sha": "544673471b4d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eeb73c106909": {
+  "identity": {
+   "one_liner": "基于 Rust 与 Tauri v2 的 Windows 原生网络监控与按应用防火墙工具。",
+   "review": "XscapeNet 是一款运行于 Windows 10/11 的桌面网络监控工具，通过 Win32 GetIfTable2 与 ETW 内核事件实现按进程、域名、协议的流量归因，并借助 Windows Defender 防火墙规则实现按应用断网控制。数据以 SQLite WAL 存储于本地，界面基于 Tauri v2，二进制约 6.5 MB，采用 MIT 许可。高级遥测与管理员权限相关，普通用户模式下仅提供接口总量与活动套接字。",
+   "highlights": [
+    "订阅 ETW（Kernel-Network 与 DNS-Client）实现按进程、远程域名和协议的流量归因",
+    "通过可逆的 Windows Defender 防火墙规则阻止或恢复单个应用的联网，并锁定关键系统进程",
+    "流量数据、偏好设置与防火墙状态存储于 SQLite WAL 数据库，支持定期与退出时 checkpoint"
+   ],
+   "use_cases": [
+    "需要查看实时网速、当日流量及按应用流量归属的 Windows 用户",
+    "需要按应用阻断或恢复联网（如限制特定软件联网）的场景",
+    "希望区分物理网卡与 VPN/Tailscale 隧道流量、避免回环重复统计的网络使用记录需求"
+   ]
+  },
+  "sha": "eeb73c106909",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84b78cafdd66": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 NestJS 的 Mermaid 图表在线编辑与分享工具",
+   "review": "该项目是一个 Web 应用，用户在 Monaco 编辑器中编写 Mermaid 语法，实时预览渲染的图表，支持缩放、平移以及保存和生成分享链接。前端为 Next.js，后端为 NestJS API，使用 PostgreSQL 存储数据，采用 Turborepo 管理的 monorepo 结构，并提供 Docker Compose 部署方案。适合需要编写和分享流程图等图表的用户。",
+   "highlights": [
+    "在 Monaco 编辑器中编写 Mermaid 语法，编辑时实时预览图表",
+    "支持图表缩放与平移，保存作品并生成分享链接",
+    "提供 Docker Compose 部署，包含前端、后端、PostgreSQL 与 Nginx 反向代理"
+   ],
+   "use_cases": [
+    "在浏览器中编写和实时预览 Mermaid 图表",
+    "保存图表并通过链接分享给他人",
+    "通过 Docker Compose 在本地或服务器上自托管部署"
+   ]
+  },
+  "sha": "84b78cafdd66",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5eee49d6c6c7": {
+  "identity": {
+   "one_liner": "基于 Python 解释器的葡萄牙语编程语言，单 .teo 文件覆盖终端、Web、GUI 等场景",
+   "review": "Téo 是一门由 Python 编写的解释器执行的编程语言，命令采用「comando: argumento」格式，以葡萄牙语短词作为关键字。它面向偏好葡萄牙语命令的初学者和 Linux 用户，涵盖终端脚本、Web 全栈、GUI（Tkinter）、自动化、SQLite、图表及本地 Ollama 调用等约 153 条命令。核心仅依赖 Python 标准库（3.10+），部分命令需 Tk、Pillow 等可选包。",
+   "highlights": [
+    "提供 153 条葡萄牙语命令，覆盖终端、Web 全栈、GUI、自动化、数据库、图表和本地 Ollama",
+    "解释器以纯 Python 标准库实现，核心无必装第三方依赖，支持 Python 3.10+",
+    "附带 TEO CODE 编辑器/IDE，可通过 zipapp、exe、deb、rpm 等多系统打包分发，并提供 --checar 语法检查"
+   ],
+   "use_cases": [
+    "编写终端自动化脚本和桌面自动化任务",
+    "以单一 .teo 文件构建带后端和数据库的网站或 GUI 程序",
+    "调用本地 Ollama 服务进行模型问答与对话"
+   ]
+  },
+  "sha": "5eee49d6c6c7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "41393971ff0c": {
+  "identity": {
+   "one_liner": "本地优先的开源桌面音乐播放器，SQLite 曲库配合双 Web Audio DSP 通道",
+   "review": "Styopify 是一款基于 Electron 的桌面音乐播放器，支持 Linux 与 Windows x64，采用 GPL-3.0-or-later 许可。它将本地音频文件索引到 SQLite（含 FTS5 全文搜索），整合在线目录串流，提供均衡器、混响、空间声像等 DSP 链，并从多个来源自动抓取逐字同步歌词。无遥测，本地服务器绑定 127.0.0.1 并带随机 API 令牌。",
+   "highlights": [
+    "支持 MP3/FLAC/WAV/M4A/AAC/OGG/Opus/AIFF/ALAC/WebM 格式，经 HTTP Range 请求实现精确定位播放",
+    "提供 10 段 EQ、卷积混响、3 总线分频、立体声/3D/8D 声像、交叉淡入与无缝衔接的 Web Audio 信号链",
+    "从 LRCLIB、NetEase、QQ 音乐等多个提供方查找歌词，支持 Enhanced LRC/TTML 逐字高亮与后台自动升级为时间同步版本"
+   ],
+   "use_cases": [
+    "管理并播放本地音乐文件库，支持监视文件夹（Index in Place）或复制入库两种导入方式",
+    "希望获得逐字级同步歌词、悬浮歌词窗口的桌面听歌场景",
+    "通过命令面板与键盘快捷键操作播放器，并查看本地收听历史与统计"
+   ]
+  },
+  "sha": "41393971ff0c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

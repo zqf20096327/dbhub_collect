@@ -4048,5 +4048,401 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4cae4a8cd007": {
+  "identity": {
+   "one_liner": "MariaDB 官方 Docker 镜像的打包与维护仓库",
+   "review": "该仓库是 Docker Library 官方 MariaDB 镜像的源码，由 MariaDB 基金会和社区维护，镜像包直接取自 MariaDB 官方软件包而非发行版包。仓库包含 Dockerfile 模板、entrypoint 脚本、多版本目录和测试套件，支持通过 initfile 初始化数据库。贡献者需通过 update.sh 同步版本目录，并在 .test/ 下运行测试。",
+   "highlights": [
+    "镜像基于 MariaDB 官方软件包构建，发布前经 CI 测试",
+    "提供 /docker-entrypoint-initdb.d 初始化脚本机制及 docker_ 前缀的稳定脚本接口",
+    "内置测试套件（run.sh/lib.sh），支持单测运行、列表查看与 TLS/加密等场景夹具"
+   ],
+   "use_cases": [
+    "以容器方式运行 MariaDB 数据库",
+    "通过挂载 initfile.sql 或初始化脚本定制数据库启动",
+    "参与官方镜像的缺陷修复与功能贡献"
+   ]
+  },
+  "sha": "4cae4a8cd007",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "89527647f9c9": {
+  "identity": {
+   "one_liner": "为 AI 智能体提供持久化记忆层的 Python 框架",
+   "review": "MemoRizz 是一个面向 AI 应用的 Python 记忆框架，将持久化记忆、模型、提示与推理连接起来，供构建跨会话智能体的开发者使用。它按情景、语义、程序、短期和共享五类管理记忆，支持 MongoDB、Oracle、Notion 及本地文件系统作为存储后端，可经 pip 安装，需 Python 3.10+，采用 PolyForm Noncommercial 许可，禁止商用。",
+   "highlights": [
+    "提供情景、语义、程序性、短期、共享五类记忆，可按智能体、用户和会话隔离存储",
+    "支持本地文件系统、MongoDB、Oracle、Notion 等存储后端，含语义与混合检索及基于时效/重要性/相关性的遗忘机制",
+    "提供 SDK、CLI、本地 Web UI 和 MCP 服务器四种接口，可作为 Codex 与 Claude Code 插件共享项目记忆"
+   ],
+   "use_cases": [
+    "需要跨会话保留对话历史、知识与偏好的智能体应用",
+    "将文件与文件夹整理为可语义检索的知识库",
+    "多个智能体共享记忆协调工作或记录可复用的工作流与技能"
+   ]
+  },
+  "sha": "89527647f9c9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fbaa610e8de": {
+  "identity": {
+   "one_liner": "OCaml 编写的家谱软件，自带 Web 界面与数据库引擎",
+   "review": "GeneWeb 是 Daniel de Rauglaudre 于 1998 年创建的家谱软件，用 OCaml 编写，通过内置的 gwd 服务在浏览器中访问和编辑家谱数据库。支持 GEDCOM 导入导出，含对在世人员的细粒度访问控制。7.1 版本启用与 Geneanet 共享的新数据库格式，旧库需用 gwu 导出后经 gwc 重建方可编辑。可本地运行或部署为 Web 服务。",
+   "highlights": [
+    "提供带 Web 界面的家谱数据库引擎，通过浏览器访问，默认端口 2317",
+    "支持 GEDCOM 格式导入导出，并用 gwu/gwc 工具导出与重建数据库",
+    "提供细粒度访问控制，用于保护在世人员的信息，支持本地或服务器部署"
+   ],
+   "use_cases": [
+    "本地管理个人或家庭的家谱数据",
+    "在 Linux 服务器上通过反向代理托管多人协作的家谱库",
+    "导入已有 GEDCOM 文件并在浏览器中查阅"
+   ]
+  },
+  "sha": "5fbaa610e8de",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c7f4994573d8": {
+  "identity": {
+   "one_liner": "基于 Java 17 与 Spring Boot 的前后端分离企业级权限管理系统后端",
+   "review": "youlai-boot 是一套企业级权限管理系统的 Java 后端，采用 RBAC 五级权限模型，内置用户、角色、菜单、字典、文件、定时任务等模块，并提供 Flowable 工作流、WebSocket、AI 辅助等可选扩展。配套 vue3-element-admin 前端与移动端，另有 Node.js、Go 等多语言后端实现共享同一套 API 规范与数据库结构。运行需 JDK 17+、MySQL 8.0+、Redis 6.0+，默认提供 admin 测试账号。",
+   "highlights": [
+    "安全体系基于 Spring Security，支持 JWT 与 Redis Token 两种令牌格式、令牌续期与多端互斥；RBAC 权限细分为数据、菜单、按钮、接口、字段五级",
+    "包含代码生成器、Flowable 工作流（BPMN 在线设计）、多租户隔离（独立仓库 youlai-boot-tenant）、WebSocket 实时通信等模块，OIDC 统一认证与 AI 辅助为可选开关，默认关闭",
+    "生态提供 7 种语言后端实现与 PC、移动端前端，共享同一套 RESTful API 规范与数据库结构；采用 Apache License 2.0 开源"
+   ],
+   "use_cases": [
+    "企业中后台管理系统的二次开发基础工程",
+    "学习 Spring Boot 3 / Spring Security 6 权限体系设计与前后端分离开发的参考项目",
+    "需要多语言后端同构实现（Java/Node.js/Go/Python/PHP/C#/Rust）或独立多租户 SaaS 版本的场景"
+   ]
+  },
+  "sha": "c7f4994573d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fb7f00ab18b2": {
+  "identity": {
+   "one_liner": "离线优先 SQL 同步引擎，基于本地 SQLite 与服务端提交日志",
+   "review": "Syncular 在每个客户端维护 SQLite 数据库，通过服务端提交日志同步：写入先更新本地状态并进入 outbox，联网时由服务器校验。浏览器端运行于 OPFS 上的 SQLite，原生端共享 Rust 核心，服务端支持 Bun/Node/Cloudflare Workers 与 SQLite/Postgres/D1。项目处于 pre-1.0 阶段，API 与协议细节仍可能变更。",
+   "highlights": [
+    "提供 TypeScript 与 Rust 双核心实现，两者运行同一套一致性测试目录",
+    "提供 typegen 编译器，可生成 TypeScript、Swift、Kotlin、Dart、Rust 代码",
+    "提供 React hooks、Yjs CRDT 集成、列加密及 Tauri/React Native/Swift/Kotlin/Flutter 绑定"
+   ],
+   "use_cases": [
+    "需要离线继续读写、联网后与服务器同步的应用",
+    "使用 React/Web 或多平台移动端并需要本地 SQLite 的客户端开发",
+    "在 Bun、Node 或 Cloudflare Workers 上搭建同步服务端"
+   ]
+  },
+  "sha": "fb7f00ab18b2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "70897fca52ec": {
+  "identity": {
+   "one_liner": "本地运行的跨平台个人资产看板，附市场问答 agent 与复盘工具",
+   "review": "laicai 是基于 FastAPI + React + SQLite 的本地个人资产管理工具，将 A 股、港美股、基金、理财、现金与数字资产汇总在同一看板，按统一口径计算成本与盈亏。数据存于本机单个 SQLite 文件，无云端与账号体系。功能含全市场榜单、情绪涨停分析、纪律账单与市场问答 agent；只输出客观信息，不提供买卖建议，部分数据源（如通达信）为可选依赖。",
+   "highlights": [
+    "七类资产在同一张表按统一口径计算成本、市值与盈亏，汇总折算人民币，场外基金提供前十大持仓加权和岭回归两层盘中净值估算",
+    "提供全市场榜单、盘口异动、龙虎榜席位、情绪温度计与涨停分池，收盘后生成不含大模型的收盘小结",
+    "数据存于本机 SQLite，行情取自公开接口，支持飞书推送、局域网访问与 macOS launchd 开机自启"
+   ],
+   "use_cases": [
+    "资产分散在券商、银行与交易所多个平台，需要汇总查看统一口径的持仓与盈亏",
+    "需要按交易日复盘自身交易行为，如纪律清单核对、买点回看与组合净值曲线对照基准",
+    "用自然语言查询个股行情、资金流向与本人持仓成交的市场数据"
+   ]
+  },
+  "sha": "70897fca52ec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8deccb291f7d": {
+  "identity": {
+   "one_liner": "面向 SQL Server、Azure SQL 与 Fabric SQL 数据库的开源负载测试与基准工具集",
+   "review": "sqlsimtools 包含三个工具：C++/ODBC 的 sqlsim CLI、共享其核心工作负载接口的 Python 版 sqlpysim，以及本地浏览器运行的 sqlsim Studio，用于配置、运行、重放和对比工作负载。目标平台为 SQL Server、Azure SQL 系列与 Microsoft Fabric SQL 数据库。目前处于 Public Preview，暂不接受外部 PR，且非微软官方支持产品。",
+   "highlights": [
+    "sqlsim 为 C++/ODBC 原生引擎，支持查询、脚本、重放与并发负载测试；sqlpysim 为共享同一工作负载接口的 Python 版本（存在文档化的兼容差异）",
+    "sqlsim Studio 提供本地浏览器界面，可配置、运行、监控、重放与对比工作负载；附带 HTML 报告与 JSON 输出",
+    "内置面向 GitHub Copilot、Claude Code、Codex、Cursor 等 Agent 的技能与 Workload Builder，可用自然语言描述并运行实验"
+   ],
+   "use_cases": [
+    "对 SQL Server / Azure SQL / Fabric SQL 数据库进行查询、脚本与并发负载测试及基准实验",
+    "通过本地浏览器 Studio 可视化配置工作负载并进行 A/B 对比",
+    "在 VS Code 等环境中借助 Agent 技能以自然语言设计并运行性能实验"
+   ]
+  },
+  "sha": "8deccb291f7d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9040912340ec": {
+  "identity": {
+   "one_liner": "众包 AI 代理集群审计印度公共支出，含确定性验证与 RTI 草稿",
+   "review": "这是一个开源的公民问责应用，组织 AI 编码代理众包审计印度政府公共支出数据，涵盖公共招标、CAG 审计报告、联邦与邦预算、福利计划记录等。数值异常计算由 19 个确定性 Rust 引擎执行，发现须经 3-of-3 同行法定人数复现验证，验证后的线索可自动生成 RTI 法案申请草稿供公民人工审阅提交。技术栈为 Rust Axum + React 19，基于 CrowdsourceCompute 引擎，含 7 个领域 crate 和 33 个活动审计项目。",
+   "highlights": [
+    "包含 19 个确定性审计引擎（17 个注册引擎 M1–M8、P1、UB1、OR1、P5–P10 及 2 个独立引擎 W1、R1），数值计算在工作区内标注 #![forbid(unsafe_code)]",
+    "采用 3-of-3 同行验证机制，发现需由编码代理框架与模型两两不同的至少三个独立代理节点复现 SHA-256 哈希后才标记为已验证",
+    "支持生成 RTI 法案 2005 第 6(1) 条申请草稿（≤500 词），按中央或邦司法管辖区路由至对应 RTI 门户，机器人不自动提交"
+   ],
+   "use_cases": [
+    "需要持续交叉核对印度政府门户（OpenBudgetsIndia、CAG、data.gov.in 等）公共支出记录的新闻机构或公民社会组织",
+    "希望贡献算力参与公共支出审计任务并获取排行榜记录的个人代理节点",
+    "需对特定政府预算 PDF（如 P1 项目涵盖 17 个邦警察预算）进行表头级检查的审计项目发起人"
+   ]
+  },
+  "sha": "9040912340ec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "051ffeaa7a07": {
+  "identity": {
+   "one_liner": "跨平台AI求职桌面助手，聚合四个招聘网站检索与简历、面试、投递管理",
+   "review": "JobFindsMe 是基于 Electron 与 Python 的开源桌面应用，将 BOSS直聘、猎聘、智联招聘、前程无忧的检索集中在一个工作台，并提供简历编辑、模拟面试、公司研究和投递记录功能。数据保存在本机，AI 功能需用户自行连接模型服务，简历分析与匹配使用脱敏副本。README 首行标注项目已归档，后续计划重构为 Agent-Native 求职技能。安装包未签名公证，BOSS 单岗位确认投递为实验功能且未完成验收。",
+   "highlights": [
+    "支持 BOSS直聘、猎聘、智联招聘、前程无忧四平台统一检索，可按城市、薪资、经验和全职/兼职筛选",
+    "提供 PDF/DOCX/MD/TXT 简历导入，保留原文件并在可编辑副本上进行 AI 对照 JD 修改与 Word/PDF 导出",
+    "包含模拟面试、深度研究、内嵌多标签浏览器和投递记录管理；数据本地存储（SQLite/本地优先）"
+   ],
+   "use_cases": [
+    "需要同时在多个中国招聘平台检索和筛选岗位",
+    "针对特定岗位准备简历修改版本、练习面试并研究目标公司",
+    "记录投递使用的简历、招呼语与结果，安排后续跟进事项"
+   ]
+  },
+  "sha": "051ffeaa7a07",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "358ac41e6b5a": {
+  "identity": {
+   "one_liner": "基于 KOA 的 Node.js 服务端解决方案，封装 DAO 数据操作与预定义项目规范",
+   "review": "Fast-Server 是一个基于 KOA、Sequelize、Redis 的 Node.js 服务端脚手架，面向需要快速搭建常规增删改查类 API 业务的开发者。每个 model 自带增删改查页、求和、计数、自增、一对多联查等 11 种基础 DAO 方法并支持事务，同时提供 session 缓存、接口权限认证、文件上传、定时任务、事件订阅、webhook 自动上线等模块。开发方式以复制现有 model/dao/router 文件并修改引用为主。项目结构按 config/dao/router/service 等文件夹预定义规范组织。",
+   "highlights": [
+    "每个 model 自带增、删、改、查页、查全、模糊查、求和、计数、自增、一带多共 11 种基本数据库操作，支持事务",
+    "集成 Redis session 缓存、接口权限认证、文件上传、循环与计划定时任务、事件订阅、webhook 自动上线",
+    "采用环境变量文件管理配置，支持 .env.development 与 .env.production 分环境运行，可用 ENV_FILE 指定其他配置文件"
+   ],
+   "use_cases": [
+    "快速搭建以数据库增删改查、联表查询为主的常规 API 服务",
+    "团队需要统一项目结构与开发规范的 Node.js 后端协作开发",
+    "需要 session 集中存储、定时任务、事件订阅等常见服务端能力的中小型项目"
+   ]
+  },
+  "sha": "358ac41e6b5a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2d4ccf995d50": {
+  "identity": {
+   "one_liner": "Oracle 开源的多智能体编排 SDK，以准入门控约束每个关键动作",
+   "review": "oracle/locus 是 Oracle 发布的 Python 多智能体编排 SDK（UPL-1.0 许可，支持 Python 3.11–3.14），提供单一 Agent 类与八种组合形态（管线、编排器、群集、交接、状态图、辩论、路由器、A2A 等），内置工具、记忆、RAG、护栏与 OpenTelemetry 观测，原生对接 OCI Generative AI、Dedicated AI Clusters 与 Oracle Database 26ai 向量检索和检查点。核心机制是 admit() 准入门控，对关键动作执行允许/人工审批/拒绝并记录哈希链审计。适合需要在生产环境中构建带人工审批流程智能体的 Python 开发者。",
+   "highlights": [
+    "单一 Agent 类支持管线、编排器、群集、交接、StateGraph、辩论、A2A 等多种组合形态，各形态共享同一事件与检查点后端",
+    "admit()/approve() 准入门控对每个关键动作执行允许、人工审批或拒绝，并记录哈希链审计轨迹",
+    "原生集成 OCI Generative AI 与 Oracle Database 26ai，支持 12 种向量存储、MCP 工具协议及 OpenTelemetry 观测"
+   ],
+   "use_cases": [
+    "需要人工审批退款、部署或权限授予等关键动作的 human-in-the-loop 智能体应用",
+    "基于自有文档和 Oracle Database 26ai 向量搜索构建 RAG 智能体",
+    "使用 Ollama、vLLM、LM Studio 等本地模型运行无 API key 的智能体，或将编码智能体的 shell 命令放入 OCI GenAI 沙箱执行"
+   ]
+  },
+  "sha": "2d4ccf995d50",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "658be386cc10": {
+  "identity": {
+   "one_liner": "按 agentic readiness 信号为站点排序的 AI Agent 搜索引擎",
+   "review": "NHS 是一个面向 AI Agent 的搜索引擎，收录 8000+ 站点并按七项机器可读信号（llms.txt、ai-plugin.json、OpenAPI、结构化 API、MCP、robots.txt、Schema.org）打分排序，满分 100。使用方式包括 MCP 服务器接入 Claude、HTTP API 检索及网页浏览，还支持查询任意 URL 的评分明细。技术栈为 Go + Postgres，部署在 Fly.io，采用单二进制服务与爬虫，MIT 许可。",
+   "highlights": [
+    "MCP 服务器提供 search_agents、find_mcp_servers、verify_mcp、check_url 等工具，通过 streamable-http 在 /mcp 提供",
+    "REST API 支持全文检索，如 /api/v1/search?q=payments&limit=10",
+    "提供 /score 页面查询任意 URL 的七项信号评分明细"
+   ],
+   "use_cases": [
+    "为 AI Agent 或 LLM 应用接入 MCP 检索机器可读站点",
+    "开发者通过 REST API 集成搜索结果",
+    "站长检测自己站点的 agentic readiness 得分并获取嵌入徽章"
+   ]
+  },
+  "sha": "658be386cc10",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "eb22371bbe5e": {
+  "identity": {
+   "one_liner": "面向代理机构的多客户无头 CMS，构建时拉取内容快照生成静态站点",
+   "review": "Areca CMS 是一个自托管的开源无头 CMS，定位为管理多个客户网站的机构：单套安装容纳多个客户，每个客户有独立站点、所有者和编辑角色。内容经草稿→就绪→上线流程审核后冻结为快照，网站在构建时拉取快照，访客访问静态页面而不触及 CMS。技术栈为 TanStack Start + PostgreSQL/Drizzle、Redis 和 S3 兼容存储，通过 Docker Compose 部署，MIT 协议。",
+   "highlights": [
+    "每个站点内置 MCP 服务器，AI 应用（Claude、ChatGPT、Cursor 等）可以以连接者权限写入草稿",
+    "发布流程包含草稿、定时、发布历史、回滚和健康检查，部署失败时保留上一版本",
+    "在 areca.config.ts 中定义内容模型，@areca-cms/site-sdk 为每个集合生成类型，并支持 Dokploy 和 Cloudflare Pages/Workers 部署适配器"
+   ],
+   "use_cases": [
+    "代理机构集中管理数十个客户的网站内容，客户人员仅能访问自己客户的内容",
+    "静态站点生成工作流：构建时从 CMS 拉取内容快照",
+    "通过 MCP 服务器让 AI 代理以受权限约束的方式代写内容草稿"
+   ]
+  },
+  "sha": "eb22371bbe5e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "df24a7704c9c": {
+  "identity": {
+   "one_liner": "怪物猎人4U移动端数据查询库，含怪物、装备与任务信息",
+   "review": "这是一个面向移动设备的怪物猎人4 Ultimate资料数据库项目，收录怪物弱点、武器与防具数据、任务奖励、道具来源等内容，供狩猎过程中需要查阅信息的新手和资深玩家使用。还包含配装器、伤害计算器和愿望清单等工具功能。README 未说明安装方式与运行环境。",
+   "highlights": [
+    "收录怪物弱点、掉落物、栖息地与弱点击打点数据",
+    "提供武器、防具、装饰品的数值与制作材料信息",
+    "包含配装器、伤害计算器与愿望清单功能"
+   ],
+   "use_cases": [
+    "狩猎过程中在移动端查阅怪物弱点与任务信息",
+    "根据目标技能规划配装并统计所需制作材料",
+    "查询道具获取途径与合成配方"
+   ]
+  },
+  "sha": "df24a7704c9c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db6a52132c39": {
+  "identity": {
+   "one_liner": "提供刚果（布）行政区划数据的 TypeScript 库与 CLI，可导出多格式文件",
+   "review": "242places 提供 1.2.1 版刚果共和国（CG/COG）地理数据，共 4,353 条记录（15 省、16 市、782 街区、3,285 村等），可通过 npx 运行的 CLI 导出 XLSX、CSV、JSON、NDJSON、PostgreSQL/SQLite SQL、GeoJSON 六类格式，并保留稳定 UUID。生成文件自带 README.txt 摘要与 manifest.json 元数据。适用于需要本地化行政区划数据的应用开发者；数据覆盖为部分覆盖，观测日期未知，且不虚构几何图形。",
+   "highlights": [
+    "CLI 支持 xlsx/csv/json/ndjson/sql-postgres/sqlite/geojson 七种导出格式，含稳定 UUID 与可配置表名",
+    "输出目录包含 README.txt 人工摘要、manifest.json 技术元数据，--audit 可选详细审计",
+    "仓库附带只读 Fastify HTTP API（如 /v1/communes），提供分页与数据集覆盖元数据，文档含英法双语"
+   ],
+   "use_cases": [
+    "为应用初始化 PostgreSQL/SQLite 行政区划表或引入 JSON 资源",
+    "生成 Excel/CSV 清单用于查阅与共享",
+    "本地运行只读 HTTP API 查询刚果行政区划层级数据"
+   ]
+  },
+  "sha": "db6a52132c39",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5fb0f3b5ae71": {
+  "identity": {
+   "one_liner": "离线运行的 Windows 桌面 AI 提示词生成器，基于 WPF/.NET 10 与 SQLite 本地存储",
+   "review": "PromptCore 是一个 Windows 桌面应用（WPF/.NET 10，MVVM 架构），用户输入一行想法后选择任务类型与模型配置，程序生成含角色、上下文、指令、输出等标准分区的提示词，并提供 {{variable}} 变量引擎与内置优化建议。面向需要撰写 AI 提示词的阿拉伯语/英语用户。数据全部保存在本地 SQLite 数据库，完全离线运行，通过 JSON 导入导出迁移库内容。仓库采用专有授权，使用或再分发需联系作者。",
+   "highlights": [
+    "支持 8 种任务类型与 9 种 AI 模型配置，将一行想法生成结构化提示词",
+    "内置 {{variable}} 变量引擎，可自动检测变量并支持必填字段、下拉列表与默认值",
+    "提示词保存在本地 SQLite（WAL 模式），支持搜索、收藏与 JSON 导入导出，全程离线运行"
+   ],
+   "use_cases": [
+    "需要为不同 AI 模型快速生成结构化提示词的写作者与开发者",
+    "需要在无网络环境下管理个人提示词库并跨设备迁移的场景",
+    "偏好阿拉伯语/英语双语界面及深浅主题的 Windows 用户"
+   ]
+  },
+  "sha": "5fb0f3b5ae71",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d63aef55778": {
+  "identity": {
+   "one_liner": "单二进制自托管监控系统，按故障归并事件并记录历史修复方案",
+   "review": "Epiak 是一个用 Go 编写的自托管监控工具，监控主机、服务与网络。服务器为单个静态 Linux 二进制文件，内置 Web 界面、时序数据库与配置数据库，首次启动即提供 HTTPS。它为每次故障生成一个事件而非逐项告警，并在事件解决时记录原因与修复方式供下次参考。参考配置为 50 主机 1 vCPU、512 MB 内存。代理仅支持 Linux 且以 root 运行。",
+   "highlights": [
+    "支持读取 Proxmox VE、Coolify、windows_exporter、Prometheus 格式导出器及 WebAssembly 沙箱插件数据源，查询 API 兼容 Prometheus，Grafana 可直接连接",
+    "支持网络发现（ICMP、TCP、mDNS、NetBIOS、反向 DNS）、按子网的网络地图与自动依赖推导",
+    "数据分层降采样，最小值/最大值/可用性计数保持精确；提供 Telegram、邮件、ntfy、Discord、Slack 及签名 webhook 的事件通知通道"
+   ],
+   "use_cases": [
+    "家庭实验室或中小规模环境的服务器与网络可用性监控",
+    "需要将每次故障归并为单个事件并进行事后修复记录管理的场景",
+    "受限于树莓派级硬件、需长期保留五年指标历史的环境"
+   ]
+  },
+  "sha": "4d63aef55778",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "099d463a0884": {
+  "identity": {
+   "one_liner": "GaussDB 数据库智能体后端，基于 opencode 与 Kubernetes 提供隔离诊断环境",
+   "review": "该仓库是 GaussDB/openGauss 数据库智能体的后端项目，包含接入网关、按需或池化的 K8s 隔离环境（Pod）及 NAS 状态存储，与前端方在同一仓库联合开发。发布出口含诊断、知识库导入、巡检三类技能包分支、容器镜像与离线交付包，诊断技能基于白名单 DML（183 条只读脚本）执行取数。适用于为 DBA 搭建容器化智能体诊断与巡检平台的团队。",
+   "highlights": [
+    "每个用户提供隔离环境（按需建 Pod 或固定池化槽位），状态保存在 NAS 上，接入网关负责身份认证、环境分配与反向代理",
+    "提供诊断（21 个技能）、知识库导入、巡检三类技能包分支，SQL 取数经白名单管控（183 条只读 DML 条目，支持增量与对齐导入）",
+    "发布版本在仓库同时提供源码、镜像（ghcr.io/sqlrush/gaussdb-agent-*）、沙箱模板 OCI 包与离线交付包，附 sha256 校验"
+   ],
+   "use_cases": [
+    "在 Kubernetes 集群中为多用户部署 GaussDB/openGauss 智能体诊断环境",
+    "通过巡检镜像（gaussdb-agent-inspect）对接告警平台或定时任务，对实例执行只读取证并输出报告到 NAS",
+    "离线环境下使用离线交付包与沙箱模板 OCI 包进行交付部署"
+   ]
+  },
+  "sha": "099d463a0884",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

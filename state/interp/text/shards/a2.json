@@ -3782,5 +3782,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "4fbeb1cfaccb": {
+  "identity": {
+   "one_liner": "DuckDB 的 JDBC 驱动，通过 JNI 或 FFM 调用 DuckDB 本地库执行 SQL",
+   "review": "该仓库是 DuckDB 的 JDBC 驱动实现，供 Java 应用以 JDBC 接口连接 DuckDB。构建需要两个 JDK：JAVA_JNI（JDK 8+）编译驱动与 JNI 绑定，JAVA_FFM（JDK 25+）编译 FFM 绑定。产物为 multi-release jar，Java 25+ 走 Foreign Function and Memory API 直接调用 C API，旧 JDK 使用 JNI 绑定，可用系统属性切换回 JNI。",
+   "highlights": [
+    "提供 multi-release jar：JDK 25 及以上使用 FFM 直接调用本地 C API，旧版本使用 JNI 绑定",
+    "支持通过 make release 构建驱动与测试 jar，make test 运行测试套件",
+    "包含 GraalVM Native Image 的可达性元数据，FFM 外部调用注册在 reachability-metadata.json 中"
+   ],
+   "use_cases": [
+    "Java 应用程序通过 JDBC 访问 DuckDB",
+    "在 GraalVM Native Image 环境中部署使用该驱动的应用",
+    "需要在不同 JDK 版本间兼容运行的开发环境"
+   ]
+  },
+  "sha": "4fbeb1cfaccb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4cef804647ab": {
+  "identity": {
+   "one_liner": "基于数据库的 Django Tasks 任务队列后端与 worker，无需 Redis",
+   "review": "django-ox 是 Django Tasks 框架的数据库任务队列后端与 worker：队列存于数据库表，无需 Redis/RabbitMQ 或独立调度进程。worker 以 SELECT FOR UPDATE SKIP LOCKED（PostgreSQL/MySQL 8+）或原子 UPDATE（SQLite）认领任务，含 reaper 回收死亡 worker 的任务与指数退避重试。支持 Django 5.2 LTS（经 backport）至 6.1，Python 3.12+。执行语义为 at-least-once，任务需可安全重复执行。",
+   "highlights": [
+    "入队为单条 INSERT，可在 transaction.atomic() 内与业务数据同事务提交或回滚，无需 transaction.on_commit()",
+    "worker 死亡时由 reaper 将任务按尝试预算退回队列；失败任务默认指数退避重试并保留每次尝试的 traceback",
+    "可选 oxpull 应用提供去重任务、批次、速率限制、并发限制与工作流，需 Django 6.0+，工作流与并发限制为试验性"
+   ],
+   "use_cases": [
+    "已依赖数据库且不想额外部署 Redis/RabbitMQ 的 Django 项目后台任务",
+    "需要任务与应用数据同事务一致提交/回滚的场景",
+    "需通过 Django admin 查看重试记录、管理周期调度与队列概览的团队"
+   ]
+  },
+  "sha": "4cef804647ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce0d5d22d8a8": {
+  "identity": {
+   "one_liner": "可自托管的 AI 原生学习平台，围绕目标澄清与回合式教学组织学习流程",
+   "review": "WenFlow 是一个开源自托管学习平台，从用户想解决的具体问题出发，经多轮目标澄清生成阶段化学习路径，再以回合式课堂配合随堂白板推进教学，掌握证据写回学习者模型并按 FSRS-6 遗忘曲线安排复习，同时按日追踪学习负荷。技术栈为 Vue 3 + Node.js + SQLite 双库，需一个 OpenAI 兼容 API Key，支持 Docker 或本地运行，采用 MIT 协议。",
+   "highlights": [
+    "提供目标澄清、阶段路径生成、回合式课堂与白板、FSRS-6 复习调度及负荷/疲劳追踪的完整学习闭环",
+    "内置个人资料库（Embedding + Rerank 向量检索）、OpenAI 兼容多模型网关（含 BYOK）与 /admin 可观测后台（Token 成本、Agent 链路、虚拟学习者仿真）",
+    "架构为 5 个顶层 Agent + Skill 执行层的多 Agent 编排，SQLite 双库零外部数据库依赖，支持 Docker 与本地部署"
+   ],
+   "use_cases": [
+    "自托管一个围绕个人具体问题推进学习目标、含复习与节奏管理的 AI 学习环境",
+    "上传讲义或书籍建立向量索引，让教学过程检索并引用自有资料原文",
+    "参考或二次改造其多 Agent 教学编排、学习者状态建模与仿真评测实现"
+   ]
+  },
+  "sha": "ce0d5d22d8a8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "51208201a474": {
+  "identity": {
+   "one_liner": "本地化归档 Garmin 健康数据的 Windows 应用，支持 GDPR 导入与本地 MCP AI 分析",
+   "review": "Garmin Local Archive 是一个开源 Windows 应用（含完整 Python 源码），通过 Garmin Connect API 拉取近期数据，并从 Garmin GDPR 导出 ZIP 批量导入完整历史，全部以 JSON、Excel 等开放格式存储在本机。它提供 HTML 仪表盘、Excel 报表、JSON/CSV/InfluxDB 导出，并内置 MCP 服务器供本地或云端 AI 查询数据；也可结合 Open-Meteo 与 Bright Sky 的天气、花粉、空气质量数据。限制：仅支持 Windows，依赖 python-garminconnect 非官方接口，归档以明文存储，不替代 Garmin Connect 本身。",
+   "highlights": [
+    "双模式数据获取：live sync 走 API 拉取近期数据（心率约1分钟粒度），Bulk Import 从 GDPR 导出 ZIP 补全完整历史，且不覆盖已有 API 数据",
+    "内置 Health Analysis、Timeseries、Heatmap、Daily Overview 四类仪表盘，输出 HTML/Excel/JSON，健康指标对比 90 天个人基线与年龄/体能调整参考区间",
+    "内置 MCP 服务器供 AI 分析，支持 Ollama 本地模型或 Anthropic/OpenAI 云端后端；另可接入 Open-Meteo 与 Bright Sky 的天气、花粉、空气质量数据"
+   ],
+   "use_cases": [
+    "在本地长期保存 Garmin 健康数据，防止云端历史数据流失",
+    "通过 GDPR 导出恢复 API 已不提供的多年历史数据",
+    "在不上传数据的前提下用本地 AI（如 Ollama）分析个人健康指标"
+   ]
+  },
+  "sha": "51208201a474",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "99d3f1840a3b": {
+  "identity": {
+   "one_liner": "单 Go 二进制加 SQLite 的私有实时论坛，支持嵌套评论。",
+   "review": "Soliloquy 是一个面向工作讨论与长文交流的私有论坛，采用单个 Go 二进制和 SQLite 文件部署，无需 CGO。支持邀请制注册、嵌套评论、实时更新、Markdown、RSS 订阅、只读 JSON API 及 Web Push/ntfy 推送。默认私有，管理员可开放公共只读访问；初始管理员账号通过启动日志中的一次性邀请链接创建。",
+   "highlights": [
+    "单个 Go 二进制与一个 SQLite 文件运行，官方提供 Linux/macOS 的 amd64/arm64 预编译产物和 Docker 镜像",
+    "线程式嵌套评论，每条评论有独立页面；新评论、编辑、删除、投票数与通知实时更新，无需刷新页面",
+    "提供 RSS 2.0 订阅、只读 JSON API、全文搜索、@提及、草稿保存及 Web Push 与 ntfy 推送通知"
+   ],
+   "use_cases": [
+    "团队或小圈子的内部讨论与长文交流社区",
+    "需要邀请制私有论坛、通过 RSS 或 JSON API 集成阅读的场景",
+    "希望以单二进制加 SQLite 轻量部署并通过反向代理对外的自托管环境"
+   ]
+  },
+  "sha": "99d3f1840a3b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84ceb3c1260b": {
+  "identity": {
+   "one_liner": "自托管的 theCrag 攀岩日志分析仪表盘，基于 Docker 部署",
+   "review": "Crag Stats 是一个自托管开源仪表盘（SvelteKit + SQLite，AGPL-3.0），用于分析 theCrag 攀岩日志。通过 Logbook Read API key 每日全量同步，或以 CSV 导入作为无 supporter 权限用户的替代。提供等级金字塔、CPR 时间线、训练负荷、徽章、世界地图等分析，数据存于本机。运行依赖 Docker 和 theCrag 账户。",
+   "highlights": [
+    "通过 theCrag API 每日全量同步日志，或支持手动 CSV 导入，数据保留在本机",
+    "提供等级金字塔、CPR 近似值、训练负荷、Eddington 数、首攀记录、徽章等分析卡片，支持自定义顺序",
+    "提供 amd64/arm64 多架构 Docker 镜像，启动时自动应用数据库迁移，支持多语言和明暗主题"
+   ],
+   "use_cases": [
+    "拥有 theCrag 日志、想在本地浏览器中查看个人攀岩统计分析的攀岩者",
+    "无 theCrag supporter API 权限的用户可通过 CSV 导入分析自己的日志数据",
+    "想在博客或论坛嵌入攀岩统计卡片，或需要离线查看日志快照的场景"
+   ]
+  },
+  "sha": "84ceb3c1260b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "84d8f09bf01a": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的衍生数据库，新增分片、防篡改账本与节点级 Web 控制台",
+   "review": "KingresDB 由 PostgreSQL 代码衍生而来，新增分片、带独立校验器的防篡改账本、含 REST API 与 Web 控制台的集群控制面，以及近似聚合、时间分区、列式存储等分析扩展，大部分功能以扩展形式实现。当前版本 0.5.4，提供 deb/rpm 包与容器镜像，支持 Ubuntu 24.04 与 Debian 12/13。自有代码采用 AGPL-3.0-only 许可，PostgreSQL 部分保留原许可。",
+   "highlights": [
+    "支持跨服务器分表分片，并附带独立校验器的防篡改账本",
+    "每个节点在 REST 端口提供 Web 控制台，覆盖健康检查、备份、故障转移、重平衡与 SQL 工作台",
+    "通过 kingres-cdc 扩展支持从 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle 和 Db2 进行变更数据捕获"
+   ],
+   "use_cases": [
+    "需要将单张表分布到多台服务器上运行的 PostgreSQL 兼容场景",
+    "需要防篡改账本与发布审计校验的记录类应用",
+    "需要通过控制台集中管理集群健康、备份与故障转移运维的部署"
+   ]
+  },
+  "sha": "84d8f09bf01a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b76063638eae": {
+  "identity": {
+   "one_liner": "基于 Kubernetes Operator 声明式管理 Percona MySQL 与 MariaDB 集群",
+   "review": "CNMSQL 是一个 Kubernetes Operator，通过声明 Cluster 自定义资源管理 Percona Server for MySQL 与 MariaDB 集群，提供复制与自动故障转移、按角色路由的 Service、XtraBackup 物理备份与基于 binlog 的时间点恢复。设计借鉴 CloudNativePG，直接管理 Pod 和 PVC，不依赖 StatefulSet 或外部编排器。适用于在 Kubernetes 上运行 MySQL/MariaDB 且需要声明式运维流程的团队。",
+   "highlights": [
+    "通过 spec.flavor 支持按集群选择 Percona Server for MySQL（8.0/8.4/9.7）或 MariaDB（10.11/11.4/12.3）引擎",
+    "提供 GTID 异步/半同步复制、计划内切换、自动故障转移，以及可选的 MySQL Group Replication 和 ProxySQL 读写分离",
+    "支持 XtraBackup 到 S3 兼容存储、CSI 卷快照、逻辑备份、binlog 持续归档与按时间戳的时间点恢复"
+   ],
+   "use_cases": [
+    "在 Kubernetes 上以声明式 Cluster 资源部署和运维带自动故障转移的 MySQL/MariaDB 复制集群",
+    "需要对 S3 兼容对象存储进行定时物理备份并实现时间点恢复的数据库管理",
+    "通过 Database、DatabaseUser 等自定义资源以 GitOps 方式管理数据库、用户、授权和密码轮换"
+   ]
+  },
+  "sha": "b76063638eae",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "85d65bae5855": {
+  "identity": {
+   "one_liner": "自托管的媒体下载 REST API，基于 NestJS 与 yt-dlp，队列+SSE 进度推送",
+   "review": "Snagbox 是一个可自托管的下载 API：提交 URL 后创建下载任务，通过 Redis 队列（无 Redis 时退回内存）由 Worker 处理，借助 yt-dlp 与 ffmpeg 支持视频/音频提取、格式与质量选择、剪辑、字幕和缩略图。面向需要批量下载能力的开发者与运维者。提供 Docker Compose、Railway 等部署方式，带 API Key 鉴权、限流、HMAC 签名回调和文件过期（FILE_TTL_MINUTES）。README 明确要求使用者自行遵守各平台条款与版权法。",
+   "highlights": [
+    "支持 YouTube、Instagram、TikTok、X、Facebook 等十余个平台的视频/音频下载，可设 ALLOW_GENERIC_URLS 接受其他 yt-dlp 支持的公共 URL",
+    "任务通过 Redis 队列或内存队列执行，进度经 SSE 推送，结果以带 exp/sig 的签名链接提供，存储支持本地磁盘或 S3 兼容桶",
+    "提供 API Key 鉴权与按分钟限流、可选 Better Auth、Prometheus 指标、Swagger/OpenAPI 文档及 HMAC 签名的任务回调 Webhook"
+   ],
+   "use_cases": [
+    "为自有应用或前端服务提供媒体下载后端 API（通过 X-API-Key 或 X-Frontend-Key 调用）",
+    "批量转存音视频为指定格式（mp4/mp3/H.264/GIF、剪辑片段、字幕与缩略图选项）",
+    "在 Docker Compose、Railway 或自备 Node 22 + Postgres 的主机上自托管部署，配合 MinIO/S3 存储与 Prometheus 监控"
+   ]
+  },
+  "sha": "85d65bae5855",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dccc1fb34270": {
+  "identity": {
+   "one_liner": "Stoolap 数据库的可视化管理工具，基于 Next.js，引擎内嵌于服务器进程运行",
+   "review": "Stoolap Studio 是面向 Stoolap 数据库的浏览器端可视化管理工具。Stoolap 引擎通过 @stoolap/node 原生驱动内嵌在 Next.js 服务器进程中运行，无需单独的数据库服务，数据库路径指向服务器本机。它复用 Stoolap Desktop 的界面代码，提供 SQL 编辑、模式浏览、数据网格、向量检索和备份恢复等功能。版本 0.5.2 需配合 Stoolap 0.5.2，且升级会迁移数据库文件布局，回退前需备份目录。安装使用 Node.js 20.9+，npm install 后 npm run dev 运行。",
+   "highlights": [
+    "提供多标签 SQL 编辑器，支持模式感知补全、查询历史、脚本事务回滚与查询超时控制（默认 5 分钟）",
+    "支持 VECTOR(N) 列类型与 HNSW 索引（可配置 m、ef_construction、ef_search 及 Cosine/L2/内积距离度量），并提供向量相似性检索对话框",
+    "提供 SQL dump 导出与导入、外键依赖排序、FK 可视化跳转，以及 16 种语言界面和示例数据库"
+   ],
+   "use_cases": [
+    "通过浏览器对内嵌 Stoolap 数据库执行 SQL 查询、EXPLAIN 计划与 DDL 操作",
+    "以可视化对话框创建表、索引、视图并配置外键约束，执行前可预览生成的 SQL",
+    "管理向量数据：创建 HNSW 索引、运行 k-NN 相似性检索并导入导出 CSV/JSON 数据"
+   ]
+  },
+  "sha": "dccc1fb34270",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9ee1f99472f4": {
+  "identity": {
+   "one_liner": "后端AI财务研究平台，用RAG查询并哈希链保障数据完整性",
+   "review": "LedgerLens 是一个面向财务研究的后端平台，用于将企业申报文件与账本数据解析为结构化信息，并提供自然语言问答。其采用 RAG 架构结合 Gemini AI 与 LangChain 实现检索问答，同时以 SHA-256 哈希链实现防篡改账本与实时验证。技术栈为 FastAPI、SQLModel/SQLAlchemy、SQLite/PostgreSQL，前端 React + TypeScript，支持 Docker Compose 部署与 pytest 测试。",
+   "highlights": [
+    "提供基于 RAG 的财务文档自然语言查询，使用 Gemini AI 与 LangChain 实现",
+    "实现 SHA-256 哈希链账本与实时验证系统",
+    "支持文档解析、交互式仪表盘，提供 Docker 部署与 pytest 测试"
+   ],
+   "use_cases": [
+    "上传企业财务申报文件并进行自然语言问答查询",
+    "对账本条目进行防篡改验证",
+    "以 Docker 方式部署本地财务文档研究环境"
+   ]
+  },
+  "sha": "9ee1f99472f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e924b08501ff": {
+  "identity": {
+   "one_liner": "基于 SQLite FTS5 + BM25 的本地无嵌入文档检索与知识图谱引擎",
+   "review": "Lexigraph 是一个 Node.js 文档搜索引擎，将文档、分块、FTS 索引和图谱存于单个 SQLite 文件。它用 CJK 单字/二元组索引配合 BM25 做词法检索，不依赖嵌入模型或分词服务；知识图谱抽取依赖可选的 OpenAI 兼容 LLM。提供 CLI、HTTP API、SDK 和 MCP 四种接入方式。项目处于早期 MVP 阶段，1.0 前接口可能变动。适合需要精确检索合同条款、产品名、ID 等确定术语的团队。",
+   "highlights": [
+    "单个 SQLite 文件包含文档、分块、FTS 索引和知识图谱，无需嵌入模型、向量数据库或分词服务",
+    "支持 CJK 单字/二元组索引（无外部分词器），用 BM25 排序，并可选通过 OpenAI 兼容 LLM 抽取图谱、在搜索时做图谱扩展",
+    "提供 CLI、HTTP API、SDK 和 MCP server 四种访问方式，支持 Markdown、PDF、DOCX、CSV、JSON 等文件格式"
+   ],
+   "use_cases": [
+    "对合同条款、产品名称、ID、引文等精确术语进行本地词法检索",
+    "为 Claude、Cursor 等 MCP 兼容 Agent 提供知识搜索与文档摄取工具",
+    "在无 LLM 密钥时作为纯全文搜索使用，或在配置 LLM 后启用图谱抽取与查询扩展"
+   ]
+  },
+  "sha": "e924b08501ff",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1b6dac2135a": {
+  "identity": {
+   "one_liner": "Antigravity 编辑器的轻量 Token 与上下文监控侧栏插件，只读读取本地会话数据",
+   "review": "该插件运行于 Antigravity（v0.5.6 beta）右侧面板，以只读方式读取本地 SQLite 会话数据，不修改宿主数据库与设置。它提供 Token 速度、上下文窗口用量、会话成本、子代理/Swarm 活动追踪、Side Question 汇总、每日官方模型定价同步及多周期用量统计。界面支持中英双语与多种 Token 单位显示。",
+   "highlights": [
+    "只读模式读取本地会话 SQLite 数据，不修改 Antigravity 数据库或宿主设置",
+    "显示实时 tok/s、上下文用量（默认 409.6k 警告 / 512k 上限）、按模型细分的缓存命中率与成本，并提供一键复制 /compact 与会话账单 PNG",
+    "内置 Pixel Office Canvas 2D 像素动画工位（1 主代理 + 最多 8 子代理），隐藏或收起时自动暂停至 0 fps"
+   ],
+   "use_cases": [
+    "在 Antigravity 中监控当前会话的上下文窗口占用并在接近上限时压缩对话",
+    "统计每日/7 天/30 天/全部时段的 Token 消耗、缓存命中率与 API 等价成本",
+    "追踪子代理与 Swarm 工作进程的活动状态、模型归属及 Side Question 的独立计费明细"
+   ]
+  },
+  "sha": "f1b6dac2135a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

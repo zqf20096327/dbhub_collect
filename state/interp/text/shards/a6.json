@@ -3590,5 +3590,271 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fd3b6c79705f": {
+  "identity": {
+   "one_liner": "PHP 编写的轻量级博客引擎，自托管于 Web 服务器，支持 MySQL/SQLite/PostgreSQL。",
+   "review": "Chyrp Lite 是一个用 PHP 编写的自托管博客引擎，可在自有 Web 服务器上运行传统博客或 tumbleblog。内容通过 Feathers 系统组织，支持文本、图片、链接、音视频等类型，页面通过 Twig 模板引擎渲染，可经 Modules 扩展。运行要求 PHP 8.1+ 与 MySQL 5.7+/SQLite 3+/PostgreSQL 10+ 之一，支持浏览器安装向导与 Docker 部署两种方式。README 指出 SSRF 完全防护被列为项目范围之外，允许不可信用户发文时建议启用 CSP 模块。",
+   "highlights": [
+    "提供 Text、Photo、Quote、Link、Video、Audio、Uploader 七种 Feathers 内容类型",
+    "包含 Comments、Cacher、Sitemap、Tagginator、CSP 等多个模块，支持 Twig 模板主题开发",
+    "支持 MySQL、SQLite、PostgreSQL 三种数据库，提供 Docker 部署方式"
+   ],
+   "use_cases": [
+    "在自有 Web 服务器上托管个人博客或 tumbleblog",
+    "通过 Feathers 与 Pages 搭建包含非博客页面的网站",
+    "使用 Docker Compose 部署轻量博客实例"
+   ]
+  },
+  "sha": "fd3b6c79705f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "563bd92fa4ed": {
+  "identity": {
+   "one_liner": "面向鞋类电商的全栈 monorepo：NestJS API、Next.js Web、Expo 移动端与 RabbitMQ 通知服务。",
+   "review": "一个演示型电商 monorepo，包含 NestJS 10 API、Next.js 14 Web、React Native/Expo 移动端和 RabbitMQ 通知服务，使用 MySQL 8、Redis 缓存，提供 Docker 多阶段构建与 Kubernetes 部署清单（含 HPA 2→8 副本）。README 表明其目标之一是对照 Field Nation 技术栈要求展示实现，含 81 个单元测试套件。本地运行需 Docker 与 pnpm 9+。",
+   "highlights": [
+    "JWT + Google OAuth 2.0 认证，含匿名购物车与登录后合并机制",
+    "API 通过 fanout exchange 发布 order.* 事件，通知服务消费生成消息",
+    "提供 Prometheus 指标端点 /api/metrics、Pino 结构化日志、健康检查及文档化 SLO 目标"
+   ],
+   "use_cases": [
+    "本地 docker compose up 运行完整四端技术栈进行开发或测试",
+    "按 README 的 EKS 流程部署到 AWS（含 ALB Ingress 与 HPA 验证步骤）",
+    "作为 NestJS/Next.js/React Native/Kubernetes 各层实现的参考代码阅读"
+   ]
+  },
+  "sha": "563bd92fa4ed",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "545ab843044c": {
+  "identity": {
+   "one_liner": "本地运行的 AI API 网关，基于 Magpie，聚合多提供商并支持负载均衡",
+   "review": "这是一个基于 yetone/magpie 分支的本地 API 网关，监听 127.0.0.1:9208，代理 OpenAI Chat/Responses、Anthropic Messages 和 Gemini 协议并在其间转换（含流式、工具调用与推理）。面向同时使用多个 AI 编码代理或多提供商/多账号的用户。以 SQLite 记录 token 用量，支持按优先级的负载均衡，可一键配置 Claude Code/Codex；附带隐私脱敏功能，默认关闭。macOS 安装包未做开发者签名/公证。",
+   "highlights": [
+    "本地网关支持 OpenAI Chat、OpenAI Responses、Anthropic Messages 和 Gemini 四种协议的互转，含流式、工具调用与推理",
+    "以 SQLite 记录 token 用量，支持基于优先级的负载均衡和路由组切换",
+    "提供隐私脱敏（默认关闭）：在本机将密钥、邮箱等替换为占位符并在回复中还原，值仅存内存"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、Gemini CLI、OpenCode 等多个编码代理统一配置模型与提供商",
+    "订阅额度用尽时由下一账号或路由组自动接续",
+    "在本机对请求中的密钥、令牌、邮箱等做脱敏后再发送给供应商"
+   ]
+  },
+  "sha": "545ab843044c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b46839c221b5": {
+  "identity": {
+   "one_liner": "基于 Rust+Tauri 的 Windows 终端与远程运维客户端，整合多种连接协议",
+   "review": "Nexterm 是一个面向 Windows 10/11 的终端与远程客户端，采用 Rust、Tauri v2 与 React 构建。它将 SSH、WSL、串口、RDP/VNC、数据库（MySQL、PostgreSQL、Redis、MongoDB）、API 测试及 SFTP/WebDAV/S3 文件管理放入同一工作区，并提供 MCP 服务器用于 AI 代理访问终端、文件与远程桌面。支持从 WindTerm、Xshell、MobaXterm 等导入会话，采用 MIT 或 Apache-2.0 双许可。",
+   "highlights": [
+    "在同一工作区支持 SSH、WSL、PowerShell、CMD、串口、Telnet、raw TCP、ADB、RDP、VNC 连接，提供分屏面板、会话搜索、快速命令与端口转发",
+    "内置 MCP 服务器，按审批方式向 AI 代理开放终端、文件、数据库与远程桌面访问；文件管理支持 SFTP、SCP、FTP、FTPS、WebDAV、S3 并在保存时自动上传",
+    "提供 Nexterm Node 机制，通过加密局域网或中继连接查看或控制 Windows 桌面，无需额外开放 RDP 端口，支持会话一次性共享与浏览器/手机访问"
+   ],
+   "use_cases": [
+    "需要在 Windows 上同时管理 SSH 会话、串口设备与远程桌面的运维工作",
+    "对 MySQL、PostgreSQL、Redis、MongoDB 进行 SQL 编辑、表浏览与数据导入导出",
+    "通过 AI 代理（Claude Code 等）以 MCP 协议操作终端、文件与数据库，或通过 Node 分享 Windows 桌面给远程协作者"
+   ]
+  },
+  "sha": "b46839c221b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9ae8daa0288": {
+  "identity": {
+   "one_liner": "Go 编写的本地常驻 AI 助手与编码代理运行时，会话状态存于 SQLite",
+   "review": "MatrixClaw 是一个 Go 守护进程 matrixclawd，将 AI 会话的上下文、文件、工具历史、审批、记忆与定时任务持久化在本地 SQLite，终端 TUI、Telegram 机器人和自带 Web 客户端共享同一批会话。适用于希望在终端与手机之间接续 AI 任务的开发者。限制方面，从源码构建需 Go 1.26+，语音功能需另行安装本地运行时。",
+   "highlights": [
+    "支持 OpenAI、Anthropic、Gemini、Qwen 等多个 LLM 提供商及自定义端点，提供商与模型按会话选择并可配置回退模型",
+    "工具调用带审批机制，支持按会话或全局设置 allow/ask/deny 规则，并提供基于影子 git 快照的检查点 /undo 与 /rewind",
+    "支持 MCP 服务器作为工具接入，也可将自身工具暴露给其他 MCP 主机，Codex 与 Claude Code 会话可作为子代理或外部代理接入"
+   ],
+   "use_cases": [
+    "在终端发起编码任务，通过 Telegram 在手机上审批工具调用并接续同一会话",
+    "通过 /goal 与项目检查配置（build/test/lint 命令）驱动多轮自动化运行直至验证通过",
+    "通过提醒与定时 AI 任务实现按计划执行的自动化工作流"
+   ]
+  },
+  "sha": "b9ae8daa0288",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f27ae549cf44": {
+  "identity": {
+   "one_liner": "开源实时问答平台，支持多人房间与 ELO 排名 1v1 对战",
+   "review": "Buzrr 是一个基于 AGPL v3 的开源问答平台，提供主持人建房、玩家通过码/链接/二维码免注册加入的实时多人问答，以及带 ELO 评分和机器人对手的 1v1 对战。技术栈为 Next.js + NestJS + Prisma，游戏状态存于 Redis，结果持久化到 Postgres；支持 docker compose 一键自托管且默认全离线运行，AI 生成与知识空间为可选功能。",
+   "highlights": [
+    "实时多人房间：玩家通过房间码、链接或二维码加入，无需账号，基于 WebSockets 实时答题，主持人可踢出或封禁玩家",
+    "1v1 排名对战：基于 ELO 的匹配系统，无人排队时由难度可调的机器人对手补位；也可通过邀请链接发起不计分挑战",
+    "自托管：docker compose up 启动 Postgres、Redis、迁移、API 与 Web 应用，默认不访问外部网络，AI 默认关闭直至配置模型"
+   ],
+   "use_cases": [
+    "需要自托管的课堂或活动现场互动问答",
+    "提供 1v1 排名对战玩法且支持自部署的问答社区",
+    "接入 Gemini 或 OpenAI 兼容模型自动从主题或文档生成题目"
+   ]
+  },
+  "sha": "f27ae549cf44",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98889a82080d": {
+  "identity": {
+   "one_liner": "基于 Aurora PostgreSQL、MCP 与 Bedrock AgentCore 的有状态智能体工作流参考应用",
+   "review": "Meridian 是 AWS 提供的参考应用，用五个阶段演示同一旅行助理从参数化 SQL 查询演进到受管控预订动作的过程，涵盖 MCP 工具、混合检索、AgentCore Runtime 与可从快照恢复的工作流。面向学习与评估该技术栈的开发者。部署会创建 Aurora 集群等计费资源，仅适用于学习场景，非生产服务。",
+   "highlights": [
+    "五个阶段逐步引入 SQL 查询、MCP 工具、向量与全文混合检索、AgentCore Runtime 治理及 Strands Graph 工作流",
+    "工作流进度保存于 Aurora 的 workflow_snapshots 表，支持 worker 停止后从快照恢复",
+    "通过 Cognito JWT、AgentCore Gateway、Cedar 策略与行级安全（RLS）绑定旅行者身份并管控工具调用"
+   ],
+   "use_cases": [
+    "学习如何在 Aurora PostgreSQL 上构建可恢复的有状态智能体工作流",
+    "评估 MCP 工具接入、AgentCore Gateway 与 Cedar 策略的管控路径",
+    "参考事务级幂等持有、advisory lock 库存分配等失败保证机制的实现"
+   ]
+  },
+  "sha": "98889a82080d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2eb92148216": {
+  "identity": {
+   "one_liner": "基于 Claude Code HTTP hooks 将会话、子代理与工具调用记录到 Postgres 的观测工具。",
+   "review": "cc-logger 通过 Claude Code 的 HTTP hooks 捕获会话、子代理调用、工具调用及模型叙述文本，写入 Postgres，并提供 sessions/inspect/insights/rate 等 CLI 与 17 个 SQL 查询用于查看与比较运行。适用于 Claude Code 个人用户、团队与生产代理系统运维者。工具捕获遵循 allowlist：不记录 Read/Glob/Grep/TodoWrite；thinking 块因加密不可捕获。",
+   "highlights": [
+    "捕获会话起止、子代理调用、allowlist 内工具调用的输入与响应（JSONB，超 50KB 落入 artifacts 表）",
+    "从 transcript 文件恢复叙述文本、实际运行的模型与 token 用量",
+    "提供 17 个 SQL 查询，包括按根代理工具序列分组比较多次运行的一致性查询"
+   ],
+   "use_cases": [
+    "回看单次会话的完整执行树并对会话附加评分与备注",
+    "对重复运行的同一代理进行工具序列对比，识别偏离主流路径的运行",
+    "统计跨会话的 token 分布、失败域与子代理扇出模式"
+   ]
+  },
+  "sha": "e2eb92148216",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "26802f62c379": {
+  "identity": {
+   "one_liner": "自托管开源国际象棋平台，集成Stockfish引擎分析",
+   "review": "EyeOnChess 是一个可在自己服务器上部署的国际象棋平台，提供实时对弈、Bot 对战、赛后分析和 Elo 等级分功能。技术栈为 Next.js 14、Fastify、PostgreSQL、Redis 和 Socket.io，通过 docker compose 一条命令部署，含 Nginx 反向代理与 Grafana 监控。适合想自建棋类服务器的个人或社区，需自行维护 PostgreSQL、Redis 等依赖服务。",
+   "highlights": [
+    "通过 docker compose 部署，包含 PostgreSQL、Redis、Nginx、Stockfish 分析 Worker 等服务，无需外部第三方 API",
+    "提供 Socket.io 实时对弈、31 个不同等级的 Bot（200–3200）、深度 18 的 Stockfish 赛后分析与 PGN 导出",
+    "支持 PWA 离线模式（Stockfish WASM 本地对弈、联网后同步）、邀请码注册、管理面板和 Prometheus/Grafana/Loki 可观测性组件"
+   ],
+   "use_cases": [
+    "在个人或团队服务器上搭建私有国际象棋对弈与分析平台",
+    "与不同等级 Bot 对练并通过 move 分类、精度统计复盘",
+    "面向社区或俱乐部的邀请制棋类站点，可白标自定义站点名称"
+   ]
+  },
+  "sha": "26802f62c379",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9301589fbb38": {
+  "identity": {
+   "one_liner": "面向 Omi CV1 可穿戴设备的自托管本地语音记忆系统",
+   "review": "Citta 是为 Omi CV1 项链硬件设计的自托管记忆系统：BLE/SD 采集音频，经 VAD、说话人门控、本地 CPU 多语言 ASR 与离线翻译后，用 SQLite FTS5 + sqlite-vec 混合检索存储，并带一个 Jetpack Compose 安卓伴侣应用。适合希望数据全程本地处理、自行部署 Docker 网关的用户。需至少 6 GB 内存运行本地 LLM，SD 补传速度受 BLE MTU 限制约 18–25 KB/s。",
+   "highlights": [
+    "纯 Kotlin BLE GATT 与 SD 环形缓冲区采集，支持离线录音后重连补传与幂等去重",
+    "本地 CPU ASR（Parakeet、faster-whisper、IndicConformer）与离线 IndicTrans2 INT8 翻译，含 CAM++ 说话人门控",
+    "嵌入式 SQLite FTS5 + sqlite-vec 四路 RRF 混合检索，可选 Qdrant、Hindsight、webhook 及范围受限的 /mcp 接入"
+   ],
+   "use_cases": [
+    "需要语音记录全程本地处理、不出设备的自托管部署",
+    "佩戴 Omi CV1 离线录音后回连手机补传片段",
+    "为个人记忆库提供带引用出处的行动项提取与检索"
+   ]
+  },
+  "sha": "9301589fbb38",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82df5a4982a8": {
+  "identity": {
+   "one_liner": "Rust 单二进制任务看板，供人类与 AI 代理认领、跟踪和交接工作",
+   "review": "Agent Workboard 是一个用 Rust 编写的任务看板，将任务所有权和状态记录在单个 SQLite 数据库中，用于协调人类与自主代理的工作。代理可通过 JSON CLI、MCP stdio 或带密钥认证的 HTTP API 认领任务，内置过期租约、心跳、修订冲突检查和不可变审计日志。它只记录提交的证据与评审决定，不独立验证外部结果。适合运行多代理工作流的本地团队。",
+   "highlights": [
+    "原子认领机制包含过期租约、心跳和令牌校验，必需的 issue revision 防止并发覆盖",
+    "提供 CLI、MCP（支持多个协议版本）和 HTTP API 三种接口，并附带 server-sent 事件流与签名 webhook"
+   ],
+   "use_cases": [
+    "多个自主代理共同处理带依赖和验收标准的开发任务队列",
+    "通过 MCP 将本地代理接入共享看板进行任务认领与交接",
+    "本地部署可审计的工单系统，跟踪代理工作负载与活动历史"
+   ],
+   "softened": [
+    "highlights:『史诗』删条x1"
+   ]
+  },
+  "sha": "82df5a4982a8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8964eeee2b25": {
+  "identity": {
+   "one_liner": "内置数据可观测性的开源 BI 平台，以监控看板底层数据为核心机制",
+   "review": "arcodash 是一个用 Rust（Axum）与 React 构建的开源 BI 工具，用户连接数据库或 API 后，通过 SQL 编辑器或自然语言生成查询并搭建仪表盘；内置监控器（新鲜度、空值率、行数、阈值与基线）检查仪表盘底层数据，异常时经 AI 解释并推送告警到 Slack 等渠道。采用 AGPL-3.0 协议，通过 docker compose 即可启动。",
+   "highlights": [
+    "支持连接 20 种数据源，包括 PostgreSQL、ClickHouse、BigQuery、Snowflake、MongoDB、CSV 上传及 JSON over HTTP 等",
+    "提供 SQL 编辑器（含模式浏览、参数、版本历史、草稿/发布）与自然语言生成 SQL 的 AI 功能，可导出 CSV/TSV/XLSX",
+    "内置新鲜度、空值率、行数、阈值及基线监控器，支持向邮件、Slack、PagerDuty、Teams 等渠道发送含 AI 解释的告警"
+   ],
+   "use_cases": [
+    "需要将多类数据库与数据仓库查询结果集中为仪表盘的团队",
+    "希望对仪表盘底层数据做质量监控并在异常时收到告警的运维或分析场景",
+    "需要自托管、通过 REST API 或公开链接/iframe 嵌入共享报表的场景"
+   ]
+  },
+  "sha": "8964eeee2b25",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

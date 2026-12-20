@@ -3933,5 +3933,401 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "c3c67427d369": {
+  "identity": {
+   "one_liner": "H2 是纯 Java 编写、可嵌入运行的 JDBC SQL 数据库。",
+   "review": "H2 是用 Java 实现的关系型数据库，提供 JDBC API，支持嵌入式和服务器两种运行模式，数据库可存于磁盘或内存。其 jar 包约 2.5 MB，可通过 Maven 依赖引入。附加能力包括事务与多版本并发控制、浏览器端 Console、数据库加密、全文检索和 ODBC 驱动，适合在 Java 应用中集成使用。",
+   "highlights": [
+    "支持嵌入式与服务器模式，可选磁盘或内存存储",
+    "实现事务支持与多版本并发控制，提供 JDBC API",
+    "附带浏览器版 Console，支持数据库加密与全文检索"
+   ],
+   "use_cases": [
+    "作为依赖嵌入 Java 应用中运行 SQL 数据库",
+    "以内存模式运行数据库，用于数据临时存取",
+    "通过 ODBC 驱动或服务器模式连接访问数据库"
+   ]
+  },
+  "sha": "c3c67427d369",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f294c08601aa": {
+  "identity": {
+   "one_liner": "下载巴西联邦税务局企业数据并载入 PostgreSQL 或导出 Parquet 的 ETL 流水线。",
+   "review": "该项目为 cnpj.chat 的组成部分，用于下载并处理巴西联邦税务局公开的企业登记与税收制度数据，写入 PostgreSQL 或导出为 Parquet 文件。面向需要使用该公开数据的开发者与数据分析人员。使用依赖 uv、just 与 Docker，通过 just 命令运行，也提供已发布的容器镜像。支持按月加载数据，默认替换策略会清空表，更新期间可能产生部分数据。",
+   "highlights": [
+    "支持将联邦税务局月度企业数据与 ECF 税收制度数据处理后载入 PostgreSQL，或以 Parquet 格式直接导出而无需数据库",
+    "支持通过 --month 参数指定加载特定月份，提供 --list、--help 及 --force 等命令行选项",
+    "提供 LOADING_STRATEGY=replace 加载策略、search_path schema 隔离，以及下载重试次数等 .env 配置项"
+   ],
+   "use_cases": [
+    "将巴西企业登记数据定期加载到 PostgreSQL 供 SQL 查询与分析",
+    "在无数据库环境下导出 Parquet 文件供数据处理流程使用",
+    "对 cnpj 数据库进行 schema 隔离或按月更新维护"
+   ]
+  },
+  "sha": "f294c08601aa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dabaa3bf4fac": {
+  "identity": {
+   "one_liner": "将 SQLite 数据库封装为 PostgreSQL 协议服务的适配器",
+   "review": "pgsqlite 是一个 Rust 编写的协议适配器，实现 PostgreSQL v3 线协议，使 psql、pgAdmin 及各类 PostgreSQL 驱动和 ORM 可直接连接并查询 SQLite 数据库文件。安装可通过下载预编译二进制或 cargo build，启动时指定 --database 或 --in-memory。README 明确标注为实验性项目，未达到生产可用状态，且相对纯 SQLite 存在约 360 倍的单操作开销（约 80ms/操作）。",
+   "highlights": [
+    "实现完整 PostgreSQL v3 线协议，支持 psql、pgAdmin、DBeaver 及 psycopg2、Node.js pg 等驱动",
+    "支持 40+ PostgreSQL 数据类型（SERIAL、JSON/JSONB、UUID、数组、ENUM）、CTE、RETURNING、全文搜索（基于 SQLite FTS5）",
+    "内置 AST 级 SQL 注入防护、审计日志、速率限制，可选读写分离连接池（PGSQLITE_USE_POOLING=true）"
+   ],
+   "use_cases": [
+    "集成测试与 CI/CD：复制 SQLite 文件即可启动测试数据库，无需部署 PostgreSQL",
+    "功能分支部署：每个分支复制一份 .db 文件独立运行",
+    "本地开发：用 PostgreSQL 客户端工具和 ORM 操作轻量 SQLite 存储"
+   ]
+  },
+  "sha": "dabaa3bf4fac",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "203992c46781": {
+  "identity": {
+   "one_liner": "GotRo 是一套 Golang 工具库集合与 Web 框架",
+   "review": "GotRo（Gotong Royong，印尼语'互助'）是 Go 库集合与 Web 框架，为开发者提供 A 到 Z 等单字母包（数组、数据库、字符串、时间等）及基于代码生成的 W2 框架（使用 fiber）。内置 ClickHouse、PostgreSQL、Redis、Tarantool 等数据库适配器。README 注明 MySQL 适配器尚不可用。安装：go get 该模块。",
+   "highlights": [
+    "提供单字母命名的工具包（A 数组、D 数据库、S 字符串、T 时间、Z 模板引擎等），并附 godoc 示例",
+    "W2 Web 框架基于 fiber 并采用代码生成方式，自 2021-08-30 起可用",
+    "内置多个数据库适配器，包括 ClickHouse、PostgreSQL、ElasticSearch、Redis、Tarantool 等，部分含迁移工具"
+   ],
+   "use_cases": [
+    "Go Web 应用开发",
+    "需要多种数据库（OLAP/OLTP/全文搜索/缓存）适配的项目",
+    "常用数据类型与格式转换的日常工具场景"
+   ]
+  },
+  "sha": "203992c46781",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91fdcf06175e": {
+  "identity": {
+   "one_liner": "自托管备份管理器，通过 Web UI 配置 From→To 源到目标的定时备份。",
+   "review": "LazyBackup 是一个带 Web UI 的自托管备份工具，备份源和目标可为本机、SSH 服务器、S3 兼容存储、Git 远端及 Bro Space 伙伴，覆盖文件夹、Docker 卷、数据库转储和 Git 镜像。通过 Docker 镜像运行，首次访问需设置应用密码。注意镜像内不含 Docker CLI 与 pg_dump/mysqldump，本机数据库需将宿主机作为 SSH 服务器添加。",
+   "highlights": [
+    "支持本地、SSH、S3 兼容存储、Git 远端间的备份与还原，提供定时调度、保留策略和 age 加密",
+    "支持 Postgres、MySQL、MariaDB、SQLite 转储，镜像为 amd64/arm64 多架构",
+    "提供 Prometheus 指标接口、失败告警 webhook（Discord/Telegram/ntfy/Slack 等）和 MCP 服务器"
+   ],
+   "use_cases": [
+    "家庭实验室（homelab）中服务器、Docker 卷与数据库的定时备份",
+    "本地到 S3 兼容存储或跨 SSH 服务器的备份与异地副本",
+    "与朋友互换加密备份空间（Bro Space）或接入 Prometheus 告警"
+   ]
+  },
+  "sha": "91fdcf06175e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b042434c8f8": {
+  "identity": {
+   "one_liner": "Oracle AI Database 的多语言代码示例集，以 Java 模块为主",
+   "review": "该仓库为 Oracle AI Database 提供系列示例，每个模块对应一个独立示例，主要以 Java 实现，另含 Python、Go、TypeScript 与 PL/SQL 示例。内容覆盖向量搜索、JSON 双态视图、事务事件队列、属性图、空间、JMS/Kafka 接口及 Spring Boot 集成等场景，测试使用容器化的 Oracle AI Database Free。适合希望按模块查阅可运行示例的 Java 及其他语言开发者。",
+   "highlights": [
+    "每个模块包含一个独立示例，主要以 Java 实现，另提供 Python、Go、TypeScript 和 PL/SQL 示例",
+    "示例覆盖 AI 向量搜索、JSON 关系双态视图、事务事件队列（TxEventQ）、属性图、空间查询、JMS/Kafka 消息接口等能力",
+    "测试使用容器化的 Oracle AI Database Free，并提供 Testcontainers 用法示例"
+   ],
+   "use_cases": [
+    "查阅 Java JDBC 调用 Oracle AI Database 各项功能（向量搜索、JSON、图、空间等）的参考实现",
+    "基于 Spring Boot 构建与 Oracle AI Database 集成的应用（JPA、JMS、配置、可观测性等）",
+    "在本地通过 Oracle Database Free 容器与 Testcontainers 运行数据库相关测试"
+   ]
+  },
+  "sha": "8b042434c8f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d464ed74b66": {
+  "identity": {
+   "one_liner": "斯克里普斯拼字比赛数据集与排名分析项目",
+   "review": "该项目围绕斯克里普斯拼字比赛（Scripps spelling bee）整理数据，包含比赛结果、单词列表、选手历史记录及排名模型。配套标签显示使用 PostgreSQL 存储数据，并通过网页抓取获取内容。适合需要研究比赛历史数据或构建排名分析的数据使用者。README 仅两行，安装与使用细节需查阅代码仓库。",
+   "highlights": [
+    "提供斯克里普斯拼字比赛结果与单词列表数据",
+    "包含选手参赛历史记录与排名模型",
+    "基于 PostgreSQL 存储，数据来源于网页抓取"
+   ],
+   "use_cases": [
+    "查询与分析拼字比赛历史结果",
+    "构建或研究选手排名模型",
+    "需要比赛词汇列表的语言学习或研究场景"
+   ]
+  },
+  "sha": "6d464ed74b66",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0bfb78973140": {
+  "identity": {
+   "one_liner": "自托管个人财务管理应用，用 Docker 部署，跟踪账户、预算与订阅",
+   "review": "HomeLedger 是一个 MIT 许可的开源个人财务管理应用，用于跟踪银行账户、信用卡、现金、投资与净资产，记录收支和转账、设置预算与储蓄目标、管理贷款、订阅和账单附件。支持导入银行文件并按规则自动分类交易，提供现金流向和支出类别报告。技术栈为 SvelteKit、Fastify、TypeScript 和 SQLite，可通过 Docker 部署在服务器/NAS，也可作为 Home Assistant 插件运行，另有 Windows 桌面预览版（未签名，建议用合成数据测试）。账户支持多币种，汇率为手动维护；提供 REST API 和默认关闭的 MCP 集成，界面支持 Normal 与 Cyberpunk 两套主题及英/西/巴西葡语三种语言。适合希望在自有服务器上管理财务数据的用户。",
+   "highlights": [
+    "支持跟踪银行账户、信用卡、现金、投资与净资产，记录收支、转账并按规则分类交易",
+    "支持设置预算与储蓄目标，管理贷款、订阅与账单附件，提供现金流向和支出类别报告",
+    "可通过 Docker、Windows 安装包或 Home Assistant 插件运行，提供 REST API 与默认关闭的 MCP 集成"
+   ],
+   "use_cases": [
+    "在自有服务器、NAS 或 homelab 上自托管个人财务数据管理",
+    "在 Home Assistant 环境中以插件或 HACS 集成方式运行财务管理",
+    "需要多币种账户（手动维护汇率）和交易附件存档的记账场景"
+   ]
+  },
+  "sha": "0bfb78973140",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b10e01a56dba": {
+  "identity": {
+   "one_liner": "离线优先的杂货POS与库存管理桌面系统，基于React、Electron与本地SQLite。",
+   "review": "一个面向超市、杂货店与小型零售店的离线优先POS与库存管理系统，基于React 19、TypeScript、Electron和客户端SQLite构建。核心机制包括USB硬件条码扫描计费、本地生成UPI收款二维码、库存与保质期跟踪、客户赊账台账，以及可选接入Google Gemini API的智能补货分析。默认数据存储在单设备本地，多终端需手动导出同步；采用MIT许可，可打包为Windows安装包或Linux AppImage。",
+   "highlights": [
+    "支持USB条码扫描器（HID键盘楔模式）与摄像头扫描两种方式，用于POS计费",
+    "提供本地库存跟踪，包含库存数量、低库存阈值提醒、成本/零售/批发价格及过期日期",
+    "支持一键导出/导入数据库JSON备份及回收站恢复，可打包为Windows .exe或Linux AppImage"
+   ],
+   "use_cases": [
+    "中小型杂货店或超市的收银计费与库存盘点",
+    "面向印度市场的UPI二维码收款与客户赊账（Khata）记账",
+    "需要离线运行、本地数据保存的单机零售场景"
+   ]
+  },
+  "sha": "b10e01a56dba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55dba32eceb5": {
+  "identity": {
+   "one_liner": "本地优先的桌面求职管理应用，将职位要求匹配到个人工作案例",
+   "review": "CareerAssist 是一款 Tauri 2 桌面应用，用于管理求职流程：用户录入工作案例（任务、贡献、结果、技能标签），应用将职位要求与案例匹配生成报告，支持定制简历、撰写求职信、跟踪投递状态和面试笔记。数据存储在本地 SQLite，AI 供应商为可选连接。提供 Windows/macOS/Linux 安装包及命令行演示。",
+   "highlights": [
+    "将职位所需技能与用户自建的工作案例匹配，生成报告并提示缺失示例的技能",
+    "支持从 LinkedIn、hh.ru、Greenhouse、Lever 等 10 类来源定时收集职位，以及通过雇主表单或 Telegram 自动投递（可设每日限额）",
+    "数据存于本地 SQLite，无账号要求；可选接入 AI 供应商，Ollama 可本地运行"
+   ],
+   "use_cases": [
+    "集中管理多个职位的投递状态、跟进任务与后续行动日期",
+    "面试前查看匹配报告，选择要讲述的工作案例并记录面试笔记",
+    "从源码构建（Rust/Tauri 2）或运行 CLI 生成 HTML 匹配报告"
+   ]
+  },
+  "sha": "55dba32eceb5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "80e55dd22b21": {
+  "identity": {
+   "one_liner": "基于 Postgres 运行的开源现场服务调度台，用 PL/pgSQL 实现路由与界面",
+   "review": "FieldOpt 是面向调度员和现场服务公司的调度控制台，用于分配、路由和跟踪技师工单。其应用层全部以 PL/pgSQL 函数实现，由 PostgREST 以 RPC 暴露，nginx 提供静态文件与代理，模拟时钟由 pg_cron 驱动。提供 Docker Compose 一键启动（端口 8081），浏览器演示版在 PGlite 上运行；Websocket 已移除，控制台每 3 秒轮询片段。",
+   "highlights": [
+    "自动路由与技能匹配：按技能、管理区域、班次时间、距离（haversine）和优先级分派工单，支持调度员强制覆盖",
+    "调度台功能包含拖拽分派、多选批量操作、技师时间线、右键菜单及可弹出的多显示器地图窗口（Leaflet）",
+    "所有接口为 PostgREST RPC：HTML 片段返回 text/html，其余返回 JSON，并提供 assign/auto_route/sim_tick 等读写与模拟函数"
+   ],
+   "use_cases": [
+    "为电信等行业的现场技师团队进行当日工单分配与路线管理",
+    "需要班次与工作量约束（容量、班末时间）的调度场景",
+    "用内置模拟（sim_* 函数 + pg_cron）演示或测试调度流程"
+   ]
+  },
+  "sha": "80e55dd22b21",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b013a0445031": {
+  "identity": {
+   "one_liner": "本机单用户课件速读工具，按页生成 AI 讲解与绑定页面的问答。",
+   "review": "AceLearn 是一款 Electron 桌面应用，用于在本机阅读 PDF、PPTX、DOCX 和 Markdown 课件。工作区分为讲解、预览、对话三栏，可对聚焦页流式生成讲解，提问绑定当前页面，并支持原位翻译。无账号与云存储，课件与学习记忆保存在本地数据目录；网络访问限于所配置的模型、启动时的 GitHub 版本检查及已启用的搜索服务。README 提示模型服务方会收到页面文本、截图、对话历史与相关学习记忆。",
+   "highlights": [
+    "支持 PDF、PPTX、DOCX、Markdown 四种格式，逐页流式生成带 LaTeX 公式的讲解，多页可并行讲解",
+    "问题绑定当前页面，支持多标签会话、文本引用、区域截图附图、上下页工具调用与长对话自动压缩",
+    "提供原位翻译，可双语对照显示，译文按可见页缓存，失败批次可增量重试"
+   ],
+   "use_cases": [
+    "在本机逐页阅读带 AI 讲解和问答的学习课件（PDF/PPT/Word/Markdown）",
+    "阅读外文课件时对可见页面进行原位翻译或双语对照阅读",
+    "在本地保存学习记忆与讲解记录，围绕特定页面持续提问复习"
+   ]
+  },
+  "sha": "b013a0445031",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "138866645b81": {
+  "identity": {
+   "one_liner": "纯 Rust 编写的开源桌面数据库，可读写 FileMaker .fmp12 文件。",
+   "review": "BaseCraft 用 Rust 从零实现一个桌面数据库，提供表、关系、布局、计算、脚本及 Browse/Find/Layout/Preview 模式，可直接打开并保存 FileMaker .fmp12 文件，运行于 Windows、macOS、Linux 及浏览器（WebAssembly）。与 Claris 无关联，格式兼容来自逆向工程。项目处于早期开发，README 给出 1.0 进度估算约 87%，并提供 CLI 与 MCP 接口。",
+   "highlights": [
+    "支持打开和保存 .fmp12 文件，写入的文件可被 FileMaker Pro 打开",
+    "计算引擎实现 236 个函数中的 220 个完整 + 16 个部分，1,987 个测试表达式中 1,934 个与 FileMaker Pro 26 一致",
+    "通过 MCP 和 CLI 可被 agent 驱动，提供 GUI、CLI 和 Web 三种使用方式"
+   ],
+   "use_cases": [
+    "在没有 FileMaker Pro 的 Windows/macOS/Linux 环境下浏览和编辑 .fmp12 数据库文件",
+    "通过 CLI/MCP 让 AI agent 读取、查询和写入 FileMaker 格式数据",
+    "在浏览器中通过 WebAssembly 版本试用数据库功能"
+   ]
+  },
+  "sha": "138866645b81",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4702cb2aeb5c": {
+  "identity": {
+   "one_liner": "开源 OpenAI 兼容的 AI 安全网关，部署于 Cloudflare Workers，拦截检查提示与代理调用",
+   "review": "Warden 是一个部署在 Cloudflare Workers 与 D1 SQLite 上的安全网关，位于应用或 AI 代理与 Gemini、Groq、OpenRouter 等 OpenAI 兼容上游之间，用于检测提示注入、脱敏 PII、拦截密钥泄露、管控代理工具调用并记录审计链。面向需要 LLM 治理与代理安全的开发者团队。使用时需将 SDK 的 baseURL 指向网关并使用 war_ 前缀租户密钥，本地开发需 Node.js 20+ 与 pnpm。",
+   "highlights": [
+    "实现四阶段检测级联：Unicode 归一化、确定性规则（PII 脱敏、密钥扫描、注入签名）、加权特征评分、以及仅对模糊分数 0.45–0.80 调用的 LLM 判官",
+    "提供代理工具调用防火墙，包含工具白名单、JSON Schema 校验、SSRF/路径/Shell/SQL 防护与人工审批队列（HTTP 202）",
+    "支持 AES-256-GCM 加密的上游密钥保管库、按租户隔离的速率限制与缓存，以及基于 SHA-256 哈希链的审计账本"
+   ],
+   "use_cases": [
+    "将现有 OpenAI SDK 应用通过修改 baseURL 接入网关，对发往多个 LLM 提供商的提示进行安全检查",
+    "为自主 AI 代理的工具调用执行白名单与 Schema 校验，并对可疑操作进入人工审批流程",
+    "在 CI 中运行 @warden/eval 的 24 条对抗与良性提示回归测试，配合 TPR/FPR 阈值阻断合并"
+   ]
+  },
+  "sha": "4702cb2aeb5c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "36fd0dfc58f4": {
+  "identity": {
+   "one_liner": "自托管的会话回放、错误追踪与行为分析系统，单容器加 SQLite 存储",
+   "review": "Reel 是一个自托管工具，通过 Docker 单容器运行，使用 SQLite 存储，用于录制网站访客会话、归组错误和统计点击、滚动深度等行为数据。接入端支持 Next.js、React、Vue、SvelteKit、Nuxt、Angular 和纯 HTML，可在面板中按项目调整录制规则和采样，无需重新部署。README 标注项目处于早期阶段，API、数据库结构和 SDK 仍可能变更。",
+   "highlights": [
+    "提供会话回放（含页面浏览、错误、控制台输出与网络请求的时间线）、错误归组与点击热图等行为分析",
+    "支持按项目配置录制内容（控制台级别、网络头与体、脱敏、URL 规则、采样率），密码字段始终脱敏、卡片字段始终拦截，网络请求体在服务端存储前清理",
+    "内置保留策略（默认回放 30 天、事件 90 天，可全局或按项目覆盖并自动删除旧数据），并支持 Webhook/Telegram 告警、Prometheus /metrics、OpenTelemetry 推送及只读 MCP 端点"
+   ],
+   "use_cases": [
+    "需要在自有服务器上保存网站访客会话录像与错误数据的团队",
+    "需要查看错误对应的完整会话上下文、定位页面异常的前端开发者",
+    "需要分析点击 rage clicks/dead clicks、滚动深度、Web Vitals 等访问行为的产品团队"
+   ]
+  },
+  "sha": "36fd0dfc58f4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cd4cd6207583": {
+  "identity": {
+   "one_liner": "阿拉伯语优先（RTL）全栈模板：Next.js + TypeScript + Tailwind + Prisma/PostgreSQL",
+   "review": "一个阿拉伯语优先（RTL）的全栈项目模板，面向需要阿拉伯语界面和 Postgres 数据层的开发者。基于 Next.js App Router、TypeScript、Tailwind CSS v4 与 Prisma，提供示例资源页、读取 API 及密码保护的 /admin 产品管理面板（支持 EGP 定价、会话 8 小时、10 分钟内 10 次失败限制）。需 Node.js 22 与 Docker Compose，密钥不入库。",
+   "highlights": [
+    "集成 Next.js 16（App Router）、TypeScript、Tailwind CSS v4、PostgreSQL 与 Prisma，含 Vitest 单元测试与 CI 冒烟测试",
+    "提供 GET /api/resources JSON 读取接口和默认锁定的单管理员产品管理面板（/admin），产品不出现在公开页面",
+    "默认不提交任何密钥，通过复制 .env.example 填写本地配置，支持 Docker Compose 或外部 PostgreSQL 运行"
+   ],
+   "use_cases": [
+    "需要 RTL 阿拉伯语界面的 Next.js 项目起步模板",
+    "学习/搭建 Prisma + PostgreSQL 全栈工作流（迁移、seed、测试、CI）",
+    "带独立密码保护后台的小型产品信息管理场景"
+   ]
+  },
+  "sha": "cd4cd6207583",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f4c08e9093d7": {
+  "identity": {
+   "one_liner": "基于 JSON 内容与 Python 构建脚本生成静态页面的开发者学习路线图站点",
+   "review": "Roadmap Hub 是一个零依赖的静态学习路线图站点，提供 SQL、PostgreSQL、FastAPI、HTTP、协议、数据结构与算法等学习路径，每级包含课程导读、练习题和迷你项目。贡献者每主题写一个 JSON 文件，由 Python 脚本生成页面；进度保存在浏览器 localStorage，可选 Supabase 账号同步。学习者无需安装任何依赖，可直接在浏览器打开或托管到 GitHub Pages。",
+   "highlights": [
+    "提供 9 条学习路径（SQL、PostgreSQL、FastAPI、HTTP、Redis 等）和 Git & GitHub 参考指南，共 300+ 主题",
+    "零依赖纯静态站点：Vanilla HTML/CSS/JS + CDN 的 Tailwind/Lucide，进度存于 localStorage",
+    "贡献者每主题提交一个 JSON 文件，Python 构建脚本生成页面并经 GitHub Actions 自动校验"
+   ],
+   "use_cases": [
+    "自学后端开发、数据库、API 与软件架构的开发者按阶段学习",
+    "托管为免费静态站点供个人或团队学习使用",
+    "通过提交 JSON 文件新增学习路径的内容贡献"
+   ]
+  },
+  "sha": "f4c08e9093d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f270ba09533": {
+  "identity": {
+   "one_liner": "Auditstream 官方网站与文档源码，基于 Astro 静态构建。",
+   "review": "本仓库为 Auditstream（一个基于 PostgreSQL 触发器的审计工具）提供网站与文档源码，使用 Astro 5 静态输出、Content Collections、Shiki 双主题高亮和 Pagefind 静态搜索构建。面向文档维护者与贡献者，需 Node.js 22.12+ 和 pnpm 12+。其 CI 会实际编译运行页面展示的代码片段，并通过 facts.json 单一数据源校验页面中版本号与日期，防止文档过期。",
+   "highlights": [
+    "CI 实际编译并运行页面中的 TypeScript 与 Python 代码片段，包括在 macOS/Windows 上安装 CLI 并连接 PostgreSQL",
+    "页面版本号、日期等事实数据集中于 facts.json 单一文件，每周由 Facts 工作流对照包注册表校验，遗漏的发布会导致构建失败",
+    "支持 301 重定向与旧锚点保留机制，构建时检查所有内部链接与旧锚点"
+   ],
+   "use_cases": [
+    "为 Auditstream 项目贡献或修改官方文档内容",
+    "本地运行或部署静态文档站（支持 Cloudflare Pages、Netlify、GitHub Pages）",
+    "参考其文档工程实践（片段验证、事实校验、llms.txt 生成）用于其他文档项目"
+   ]
+  },
+  "sha": "2f270ba09533",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

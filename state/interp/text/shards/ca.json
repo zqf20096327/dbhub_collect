@@ -3684,5 +3684,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "92fa3a8cb1ec": {
+  "identity": {
+   "one_liner": "基于 JSONL 与 JSON Patch 的 Node.js JSON 数据库",
+   "review": "lowdb 是一个面向 Node.js（22+）的无依赖 JSON 数据库，将数据存于 db.jsonl 首行，每次更新追加一条 JSON Patch，进程退出时压缩回纯数据。读取直接使用原生 JavaScript 数组方法，写入通过 update 草稿函数完成并支持 TypeScript 类型。限制为单进程单文件、数据全部驻留内存。适合需要本地持久化的小型数据场景。",
+   "highlights": [
+    "采用 JSONL 追加写入：首行存数据，每次更新追加一条 JSON Patch，进程退出或 db.close() 时压缩回纯数据",
+    "读取使用原生 JavaScript 方法，无查询 API；update 提供草稿对象，函数抛错时不做任何变更",
+    "支持 :memory: 模式用于测试，可用 zod 等库对写入数据做校验，提供 HMR 场景的 globalThis 复用写法"
+   ],
+   "use_cases": [
+    "Node.js 应用或 Electron 应用的本地 JSON 数据持久化",
+    "需要 TypeScript 类型化数据读写的小型项目",
+    "单元测试中的内存数据存储（:memory: 模式）"
+   ]
+  },
+  "sha": "92fa3a8cb1ec",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4772125dca2": {
+  "identity": {
+   "one_liner": "本地 SQLite 情景记忆引擎，为多款 AI 编码代理提供跨环境共享的项目记忆。",
+   "review": "Engrim 是一个本地优先、项目级作用域的记忆引擎，将架构决策、用户约束与项目状态存入单个 SQLite 文件（~/.engrim/memory.db），供 Google Antigravity、Claude Code、Cursor、Codex CLI、Copilot CLI、OpenCode 等代理环境共享读取。启动时注入约 4k 字符的记忆包，通过 MCP 与生命周期钩子采集记录，检索采用 bm25 与 model2vec 混合搜索。需 Python 3.10+，pip 安装后由 engrim setup 自动检测并配置已装环境。",
+   "highlights": [
+    "支持通过 pip 安装，engrim setup 自动检测本机已装的代理环境并写入对应钩子、MCP 与指导文件",
+    "使用单个本地 SQLite 文件（WAL 模式、POSIX 0600 权限）存储记忆，提供 MCP 工具（engrim_add 等）与生命周期钩子两种采集方式",
+    "提供混合检索（bm25 词法 + model2vec 向量，可用 ENGRIM_EMBED=off 关闭语义检索）及 engrim doctor 诊断命令，退出码 1 可用于 CI 门禁"
+   ],
+   "use_cases": [
+    "在同一代码库上于多个 AI 编码工具之间切换时，共享已有的架构决策与项目状态",
+    "清空聊天会话（/clear）后，新会话从 memory.db 重新加载决策、活动状态与恢复点",
+    "需要将记忆数据保留在本机、不接入云端服务的开发工作流"
+   ]
+  },
+  "sha": "a4772125dca2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e81c901ab6d8": {
+  "identity": {
+   "one_liner": "运行在 Pharo 中的面向对象数据库，基于事务并提供索引",
+   "review": "Soil 是用 Pharo 实现的面向对象数据库，提供 ACID 事务，并通过 SkipList 与 BTree+ 实现二分查找索引。README 提供通过 Metacello 在 64 位 Pharo 11–15 加载的方式，最新发布为 v6；Windows 支持已合并入主开发分支。项目处于早期阶段，目前同时作为 ApptiveGrid 的持久化后端使用。适合 Pharo 开发者进行对象持久化。",
+   "highlights": [
+    "支持 ACID 事务",
+    "提供 SkipList 与 BTree+ 索引实现二分查找",
+    "通过 Metacello 在 64 位 Pharo 11/12/13/14/15 加载，v6 发布包含 Windows 支持合并至主分支"
+   ],
+   "use_cases": [
+    "Pharo 应用中的对象持久化存储",
+    "作为 ApptiveGrid 类平台的底层数据库运行",
+    "Smalltalk 生态下的数据库调试与内部机制学习（配套文档与博客系列）"
+   ]
+  },
+  "sha": "e81c901ab6d8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c1e057df625": {
+  "identity": {
+   "one_liner": "开源自托管可视化页面构建器，单 Docker 容器运行，内置 SQLite",
+   "review": "OrbitPage 是一个 MIT 许可的可视化页面构建器，用于在自有服务器上创建链接页、作品集、场地菜单和活动页等公开页面。用户通过仪表盘管理内容、设计、菜单、子页面和发布，页面支持移动端适配。部署方式包括 Docker Run/Compose、Linux/Proxmox 安装脚本或从源码运行，数据存储于 SQLite 数据库和本地 uploads 目录。",
+   "highlights": [
+    "提供可视化编辑仪表盘，含页面、内容、菜单、商店、子页面等工作区，支持实时预览",
+    "页面内置 SEO 元数据、二维码生成、知情同意分析统计和新闻订阅功能",
+    "支持 Docker、Linux/Proxmox 安装脚本和源码运行多种部署方式，数据目录可整体备份并在云端与自托管实例间迁移"
+   ],
+   "use_cases": [
+    "在自有服务器或家庭实验室上托管个人链接页、作品集或公开主页",
+    "为场地创建可扫码分享的菜单页，为活动创建活动页",
+    "通过仪表盘商店工作区展示数字产品并接收 Stripe 支付"
+   ]
+  },
+  "sha": "6c1e057df625",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00077529e7cc": {
+  "identity": {
+   "one_liner": "基于 DuckDB 2.0 分支的安全分布式 SQL 分析服务器",
+   "review": "Hardcharger 是 GizmoData 开发的分布式 DuckDB SQL 引擎服务器，是 GizmoSQL 的后继版本。它支持单节点或集群运行，通过 Chargewire 协议经 HTTP 以 Apache Arrow IPC 流式返回查询结果。每个节点运行 Hardcharger Engine（DuckDB 2.0 的性能分支），客户端可用 ADBC/JDBC 驱动连接。内置 TLS/mTLS、RBAC、行策略、OIDC SSO 等安全功能，采用 Apache 2.0 许可，无许可证密钥。",
+   "highlights": [
+    "节点基于 Hardcharger Engine 2.0（DuckDB 2.0 的分支），支持通过 Chargewire 协议经 HTTP 流式传输 Apache Arrow IPC 记录批次，支持 LZ4/zstd 压缩与结果恢复",
+    "集群模式下协调器按成本决定单节点或跨节点执行，可查询共享的 DuckLake、Iceberg 表和 Parquet 文件，并支持集群事务性写入 DuckLake",
+    "内置 Token 登录、TLS/mTLS、基于角色的访问控制、行策略、列掩码、OIDC/JWKS SSO 与审计日志，提供 Prometheus /metrics 端点"
+   ],
+   "use_cases": [
+    "需要在单台服务器或本地集群上运行 DuckDB SQL 分析查询的场景",
+    "需要查询 DuckLake、Iceberg 或 Parquet 等共享数据湖表的团队",
+    "需要 TLS、RBAC、行策略等内嵌安全控制与 Prometheus 监控的部署环境"
+   ]
+  },
+  "sha": "00077529e7cc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dc6a57742a09": {
+  "identity": {
+   "one_liner": "自托管的 PostgreSQL 定时备份系统，用 pg_dump 生成 SHA-256 校验的备份文件。",
+   "review": "DumpStation 是一个用 Go 编写、附带 React Web UI 的自托管 PostgreSQL 备份工具，按计划运行 pg_dump 并将产物上传至 S3、Cloudflare R2 或 MinIO 等兼容存储，上传时校验大小和 SHA-256，恢复前再次校验。对私有网络数据库可通过仅出站 HTTPS 的 agent 执行备份。部署方式为单个 Docker 镜像加 Compose，备份产物是普通 pg_dump 文件，README 说明也可脱离本工具进行恢复。",
+   "highlights": [
+    "定时 pg_dump 备份至 S3/R2/MinIO 等兼容存储，产物附带 SHA-256 校验，恢复前重新核对校验和",
+    "提供 direct 与 agent 两种连接方式，agent 仅使用出站 HTTPS，数据库密码可保留在 agent 主机",
+    "内置带类型确认的引导式恢复向导，捆绑 pg_dump/pg_restore 12-18 并按服务器版本匹配；支持 Discord/Telegram 通知、AES-256-GCM 静态加密、TOTP 2FA 与多角色租户隔离"
+   ],
+   "use_cases": [
+    "为多个 PostgreSQL 数据库配置带时区的 Cron 计划备份与保留策略",
+    "备份位于私有网络、无法被服务器直连的数据库",
+    "自托管环境下需要引导式恢复流程和备份历史审计的运维场景"
+   ]
+  },
+  "sha": "dc6a57742a09",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82cad1fe3249": {
+  "identity": {
+   "one_liner": "面向 AI Agent 的账号注册自动化工具，用 YAML 适配器描述注册流程",
+   "review": "Autoreg 提供技能入口（SKILL.md）、stdio MCP 服务器和 Python CLI 三种使用方式，将服务的注册与 onboarding 流程封装为可复用的 YAML 适配器。它面向 AI 编程 Agent（Claude Code、Cursor、Codex 等）和 QA 自动化团队，支持多浏览器引擎执行、邮箱/短信 OTP 验证、验证码接入、代理路由与 Fernet 加密 SQLite 存储。运行状态存于项目 .autoreg/ 目录，支持 pending/verify 两阶段延迟确认。仓库含 9 个适配器模板、14 篇参考指南，测试基线为 70 个单元测试与 14 个端到端测试。",
+   "highlights": [
+    "支持 Patchright、Playwright、Camoufox、CloakBrowser、invisible 等浏览器引擎及 curl_cffi 协议级执行，通过 --engine 或 auto 策略选择",
+    "集成 8 种邮箱提供商（mail.tm、IMAP、Outlook Graph 等）与 5 种短信提供商（HeroSMS、5sim、SMSPool 等），失败时自动取消短信订单",
+    "接入 2captcha、CapSolver、CapMonster Cloud 等 5 种验证码解决后端，支持人工与视觉处理模式"
+   ],
+   "use_cases": [
+    "为 AI 编程 Agent 提供可复用的账号注册与 onboarding 自动化技能（安装至 ~/.agents/skills/）",
+    "QA 团队批量创建和管理测试账号，支持按状态导出 JSON/CSV/JSONL",
+    "通过 recon 命令探测目标注册页的认证栈与 sitekey，生成适配器骨架用于流程编写与调试"
+   ]
+  },
+  "sha": "82cad1fe3249",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b9c27051a149": {
+  "identity": {
+   "one_liner": "嵌入式的 C++ 向量数据库，以 mmap 文件存储，用于 Agent 记忆与 RAG 检索。",
+   "review": "LogosDB 是一个嵌入式向量数据库，C++ 核心将向量存于 mmap 文件并以 HNSW（hnswlib）检索，Python 与 Node 绑定共用同一磁盘格式，另提供 MCP server 供 Claude Code、Codex 等 MCP 客户端本地索引和搜索文件。向量由调用方提供（本地嵌入默认用 MiniLM），数据库目录单写者，MIT 许可。",
+   "highlights": [
+    "提供 HNSW 近似最近邻检索，支持 cosine、内积、L2 距离，可加时间戳/id 过滤、批量搜索与词法混合融合；ef_search 默认 1600，可运行时调节至最大 4096",
+    "Python（PyPI）与 Node（npm）绑定共用同一 on-disk 格式，附带 LangChain、LlamaIndex 适配器及 n8n 节点；支持 sync、compact 和 fp16/int8 存储类型",
+    "logosdb-mcp-server 可将文件与文本索引到磁盘上的命名空间数据库，通过 .claude/mcp.json 配置；支持 2048/4096/8192 维嵌入"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex 等 MCP 客户端搭建本地文件语义索引与记忆存储",
+    "需要嵌入式、无服务进程的向量存储的 RAG 应用（含本地部署场景）",
+    "在 LangChain、LlamaIndex、n8n 工作流中接入向量检索组件"
+   ]
+  },
+  "sha": "b9c27051a149",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "24985271ecf9": {
+  "identity": {
+   "one_liner": "自托管的 HTTP 目录列表文件浏览器，支持媒体预览与下载",
+   "review": "Folderhug 是一个用 Go 与 Svelte 构建的自托管文件浏览器，用于浏览 HTTP 目录列表（如 seedbox 下载目录）。用户添加源后可浏览、搜索、预览媒体，并将文件下载到浏览器或服务器队列；源文件保持不变。通过 Docker Compose 部署，默认端口 48321，首次启动需在浏览器中设置唯一的所有者账户密码。仅支持标准 Apache/nginx 列表格式，无上传、公开分享或多用户功能。",
+   "highlights": [
+    "提供列表与网格视图、文件夹过滤与置顶，Find files 可搜索子文件夹，爬取为显式且有界操作",
+    "支持下载到浏览器与服务器持久队列，需挂载主机目录并授予容器 UID/GID 10001 写权限",
+    "提供 /api/v1 接口用于浏览、扫描、搜索及导出 JSON/CSV，支持带权限配置的 API 令牌"
+   ],
+   "use_cases": [
+    "浏览 seedbox 等远程 HTTP 下载目录并预览图片、音视频",
+    "通过 API 脚本批量扫描目录、检索索引并导出扫描结果",
+    "将远程文件通过服务器队列保存到指定主机挂载目录"
+   ]
+  },
+  "sha": "24985271ecf9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f08e9bf88838": {
+  "identity": {
+   "one_liner": "自托管的 AI 代理工作区，通过 ACP 协调编码代理在私有仓库上执行治理化交付流程。",
+   "review": "MAIster 是一个自托管工作区，将人类任务与 AI 编码代理的执行放在同一界面，通过版本固定的 Flow 包（Flows、agents、skills、MCP）定义交付规则，由 supervisor 守护进程在自有 Git worktree 中运行代理会话。代理经 Agent Client Protocol（ACP）接入 Claude Code、Codex、Gemini CLI 等运行时，变更经人工评审或策略规则后进入 PR/合并。README 明确当前处于 beta，适用于评估与自托管实验，尚缺容器级隔离、SSO/MFA 等生产化能力。",
+   "highlights": [
+    "通过 ACP 适配器驱动 Claude Code、Codex、Gemini CLI、OpenCode、MiMo、Antigravity CLI 等编码代理，supervisor 为每个会话生成适配器进程并在边界处强制权限",
+    "支持多 supervisor 主机执行：各主机持有自己的 Git worktree、MCP 缓存与本地环境，可使用不同的模型 API 密钥或代理订阅；一个 Flow 可跨步骤混用不同 harness 与模型",
+    "平台与项目代理具有持久 Markdown 记忆、显式权限与预算，可通过 Flow 步骤分配、任务评论 @mentions、定时任务、平台事件和 webhook 触发"
+   ],
+   "use_cases": [
+    "在自有基础设施上对私有代码仓库运行受治理的 AI 代理编码交付流程",
+    "将多个仓库组织进 Spaces，通过 Flow 包在项目间共享与复用代理、技能与交付方法",
+    "以评审门控、检查与证据产物约束代理生成的变更后再进行 PR、合并或 Space 发布"
+   ]
+  },
+  "sha": "f08e9bf88838",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9785d0094d1f": {
+  "identity": {
+   "one_liner": "为 Google Antigravity 提供本地化 Markdown+SQLite 混合检索的持久记忆层",
+   "review": "该项目是一个 MIT 协议的 Python 插件（需 3.10+），为 Google Antigravity 提供跨会话持久记忆与技能学习功能。通过 FTS5 关键词检索与 sqlite-vec 语义向量结合 RRF 融合实现混合搜索；以 Markdown vault 为源、SQLite 为可重建的派生索引；内置密钥脱敏、private_ops 作用域隔离、提示注入扫描与只读模式。经 AGENT_INSTALL.md 引导 Agent 完成克隆、venv 创建与校验安装。",
+   "highlights": [
+    "混合检索：SQLite BM25 关键词与 minishlab/potion-retrieval-32M 本地语义向量经 RRF 融合，首次安装后离线运行",
+    "Stop 钩子以 detached 方式按字节偏移增量索引会话转录，分块上限 3.5 KB",
+    "提供 14 个 MCP 工具（full 模式）或 6 个只读、过滤 private_ops 的工具（ro 模式），并支持作用域与三级信任分层"
+   ],
+   "use_cases": [
+    "为 Antigravity 会话补充跨会话的事实记忆与历史转录检索",
+    "需要密钥脱敏与 private_ops 隔离的本地隐私敏感工作流",
+    "将重复验证过的工作流按 lint 与证据门控毕业为 SKILL.md 技能文件"
+   ]
+  },
+  "sha": "9785d0094d1f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f06b35e103bf": {
+  "identity": {
+   "one_liner": "课程 Wayfare from Scratch 的免费配套资源包",
+   "review": "本仓库是教程「Wayfare from Scratch」的配套 starter kit，仅包含键盘无法直接敲出的文件：图标、应用图片、移动端设计令牌（design tokens）和仅含变量名的 .env 模板。跟随课程从空文件夹搭建全栈机票预订平台（NestJS 微服务 + RabbitMQ/PostgreSQL/Redis、Next.js 网站、管理后台与 Expo 应用）的学习者可按 README 中给出的路径将文件复制到项目对应位置；仓库应放在项目文件夹之外。注意：完整源代码需另行购买，不包含在本仓库内。",
+   "highlights": [
+    "包含 mobile-tokens.json 设计令牌、web/admin 站点 favicon、Expo 应用图标与启动图、仅含变量名的 .env.example",
+    ".env.example 中所有值为空，不含任何密钥；可选功能（Stripe、Firebase、Google/Facebook 登录、ImageKit、Anthropic）需自行填入密钥",
+    "Postgres、Redis、RabbitMQ 和 Mailpit 通过 Docker 本地运行，无需云账号；依赖 Node.js 24.11+、pnpm、Docker Desktop 与 VS Code"
+   ],
+   "use_cases": [
+    "跟随 Wayfare from Scratch 课程的学习者获取图标、图片与设计令牌文件",
+    "在搭建过程中对照 .env.example 检查环境变量名称",
+    "在完成代码与付费源代码不一致时用于区分两者的用途"
+   ]
+  },
+  "sha": "f06b35e103bf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "83ba2f0e5455": {
+  "identity": {
+   "one_liner": "自托管轻量实验跟踪器：Rust 服务+Postgres+S3，记录并展示训练运行指标",
+   "review": "alsoran 是一个面向个人 homelab 的实验跟踪工具，由 Rust 服务、Postgres 和可选 S3 文件存储组成，通过 Docker 部署。Python 客户端将带编号的 JSON 行先写本地文件、后台约每秒发送一次，跟踪器不可达时运行不受影响，可用 replay 命令补传。README 明确其无账号体系、不做排名判断、依赖私有网络保护，也不采集系统资源数据（可链接 Grafana 查看）。适合个人实验记录场景。",
+   "highlights": [
+    "提供曲线、分布、配置搜索、多变体并排对比及实验中实时更新的 Web 界面",
+    "Python/Rust 客户端采用本地文件缓冲与后台发送，跟踪器离线不中断运行，支持重放去重",
+    "自动记录 git commit、命令、主机、硬件、Python 及 torch/jax/numpy 版本等来源信息"
+   ],
+   "use_cases": [
+    "个人 homelab 中跟踪网格搜索、随机搜索或优化器试验",
+    "训练过程中实时查看损失曲线、指标分布与变体差异",
+    "通过 Lightning 或 Transformers 训练器记录实验指标与产物文件"
+   ]
+  },
+  "sha": "83ba2f0e5455",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

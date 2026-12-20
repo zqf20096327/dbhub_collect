@@ -3492,5 +3492,203 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "d4c4e84e8f5f": {
+  "identity": {
+   "one_liner": "pgBadger 是解析 PostgreSQL 日志并生成详细 HTML 报告与图表的分析工具",
+   "review": "pgBadger 是一个 PostgreSQL 日志分析器，读取 stderr、syslog、jsonlog、csv 等多种格式的日志文件，生成包含查询统计、连接、锁、检查点等内容的 HTML/文本/JSON 报告。支持并行解析、增量模式、按数据库/用户/客户端过滤，通过正则可包含或排除特定查询。运行需 Perl 环境，JSON 输出需安装 JSON::XS 模块。",
+   "highlights": [
+    "支持 syslog、stderr、jsonlog、csv、pgbouncer、rds 等多种日志格式，可解析压缩日志并支持从 stdin 或远程主机读取",
+    "提供 -j/-J 参数进行单文件多任务与多文件并行解析，支持基于 -l 注册文件的增量日志解析模式",
+    "可通过 --include-query/--exclude-query 等正则选项过滤查询，并支持按数据库、用户、客户端、应用名筛选报告条目"
+   ],
+   "use_cases": [
+    "对 PostgreSQL 日志进行离线分析，生成包含查询耗时直方图、错误与连接统计的报告",
+    "配合增量模式与日志轮转，按天或按周持续生成历史报告，并用 -R 控制保留周数",
+    "通过 --anonymize 隐藏查询字面量，在需保护敏感数据的环境下生成日志分析结果"
+   ]
+  },
+  "sha": "d4c4e84e8f5f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc1a5771091a": {
+  "identity": {
+   "one_liner": "面向 .NET 桌面与移动应用的异步持久化键值存储，基于 SQLite 实现。",
+   "review": "Akavache 是 ReactiveUI 组织下的 MIT 许可键值缓存库，写入 SQLite3，提供 UserAccount、LocalMachine、Secure、InMemory 四类缓存。V12 版本直接访问 SQLitePCLRaw 3.x，移除 ORM 层，需搭配存储后端与序列化器（System.Text.Json 或 Newtonsoft.Json）包安装。Secure 加密缓存须使用 EncryptedSqlite3 提供程序并显式配置密码，普通 SQLite 后端不加密数据。",
+   "highlights": [
+    "基于 SQLite3 的异步持久化键值存储，支持带过期时间的缓存数据写入与读取",
+    "提供 UserAccount、LocalMachine、Secure、InMemory 四种缓存类型，Secure 类型通过 SQLite3MultipleCiphers 实现加密存储",
+    "序列化支持 System.Text.Json（含 AOT 安全的 JsonTypeInfo<T> 重载）与 Newtonsoft.Json，另附 HTTP 下载缓存、位图缓存与设置管理扩展包"
+   ],
+   "use_cases": [
+    "桌面与移动应用中持久化用户设置与偏好（UserAccount 缓存）",
+    "存储可过期、可被系统清理的本地缓存数据（LocalMachine 缓存）",
+    "以加密方式保存密码、令牌等敏感数据（配置密码后的 Secure 缓存）"
+   ]
+  },
+  "sha": "fc1a5771091a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5c88ca5555e8": {
+  "identity": {
+   "one_liner": "基于传统 Spring Framework XML 配置的 Petclinic 示例应用",
+   "review": "该项目是 spring-projects/spring-petclinic 的分支，经 Spring 团队认可，供社区维护一份基于传统 Spring Framework XML 配置的 Petclinic 版本。技术栈为 JSP + Spring MVC + Spring Data JPA + Hibernate + JDBC，采用表现层-服务层-仓储层三层架构，持久层提供 JPA、JDBC、Spring Data JPA 三种可切换实现。默认使用 H2 内存数据库，也可通过 Maven profile 切换 MySQL/PostgreSQL。适合想学习非 Spring Boot 配置方式的开发者。",
+   "highlights": [
+    "持久层提供 JPA（默认）、JDBC、Spring Data JPA 三种实现，可通过 Spring profile 切换",
+    "默认使用 H2 内存数据库，支持通过 Maven profile 配置 MySQL 或 PostgreSQL 持久化",
+    "使用 Google Jib 构建基于 tomcat:11.0-jre21-temurin-noble 的 Docker 镜像"
+   ],
+   "use_cases": [
+    "学习传统 Spring Framework XML 配置下的 Spring MVC + JPA 开发方式",
+    "对比 JPA、JDBC、Spring Data JPA 三种持久层实现",
+    "本地 Jetty/Tomcat 环境的 WAR 部署示例"
+   ]
+  },
+  "sha": "5c88ca5555e8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb44b1e4bdba": {
+  "identity": {
+   "one_liner": "Go 的免 cgo SQLite database/sql 驱动，将 SQLite C 代码编译为 Go 汇编",
+   "review": "liustack/sqlite 是一个面向 Go database/sql 的 SQLite 驱动，通过 LLVM 将 SQLite 的 C 代码直接编译为 Go 汇编实现，构建时无需 CGO 和 C 编译器，支持 CGO_ENABLED=0 交叉编译。面向需要纯 Go 静态二进制部署的数据存储场景。内置写请求排队机制以处理并发写，并提供提交约一秒后同步到 S3/R2/MinIO 的复制功能。当前版本为 v0.3，README 说明 API 在 v1 前可能变动。",
+   "highlights": [
+    "通过将 SQLite C 代码编译为 Go 汇编实现免 cgo，构建时无需 C 编译器，兼容 database/sql",
+    "同一进程内的并发写按顺序排队等待，写入合并提交，busy_timeout 默认 5 秒",
+    "内置实时复制：每次提交约一秒后写入 S3、Cloudflare R2 或 MinIO，新机器可用同一调用恢复副本"
+   ],
+   "use_cases": [
+    "以单个静态二进制部署在 VPS 上、数据存于 SQLite 的 Go 程序",
+    "使用 scratch 容器镜像或需要 CGO_ENABLED=0 交叉编译的环境",
+    "需要将数据库备份到 S3/R2/MinIO 的单机应用，或以 SQLite 作为后台任务队列的场景"
+   ]
+  },
+  "sha": "cb44b1e4bdba",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2ed29885e725": {
+  "identity": {
+   "one_liner": "Datasette 插件，为 SQLite 数据库自动生成 GraphQL API",
+   "review": "该插件安装后为 Datasette 挂载的 SQLite 数据库自动生成 GraphQL 端点（默认 /graphql，路径可配置），并提供 GraphiQL 界面。每个表与 SQL 视图映射为可查询字段，支持外键嵌套查询、过滤、排序、游标分页与全文搜索。查询遵循 Datasette 权限体系，默认限制 SQL 总耗时 1000ms、嵌套查询数 100 次。适合已使用 Datasette 发布数据、需要结构化查询接口的团队。",
+   "highlights": [
+    "自动根据 SQLite 表结构生成 GraphQL schema，可在 /graphql/name_of_database.graphql 获取",
+    "支持 filter:/where: 过滤、sort 排序、first:/after: 游标分页及全文搜索（search:）",
+    "遵循 Datasette 权限机制，默认限制执行时间 1000ms、SQL 查询数 100 次，均可在配置中调整"
+   ],
+   "use_cases": [
+    "为已发布的 Datasette SQLite 数据库提供 GraphQL 查询接口",
+    "通过外键关系在单次查询中获取嵌套与关联表数据",
+    "在 Datasette 自定义模板中调用 graphql() 函数执行查询并渲染结果"
+   ]
+  },
+  "sha": "2ed29885e725",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dd656a823816": {
+  "identity": {
+   "one_liner": "将 Django 类型化模型字段映射到 JSONField 键上的虚拟字段库",
+   "review": "Django JSONStore 让开发者把 CharField、DateField、ForeignKey 等虚拟字段存储在单个 models.JSONField 的键中，字段在模型实例、ModelForm 和 admin 中照常工作，并支持 filter、order_by 与 values_list 投影。它不创建数据库列或迁移，适合属性多变或可选属性多的记录；但需要数据库约束、索引或关联 join 时应使用常规字段。需 Python 3.10+ 与 Django 5.2/6.0/6.1，pip 安装后无需加入 INSTALLED_APPS。",
+   "highlights": [
+    "提供约 25 种虚拟字段类型，读取文档时执行类型转换，如 DecimalField 返回 Decimal、DateField 返回 date",
+    "通过 json_field_name 与 json_key（含路径元组）自定义存储列与键，支持嵌套结构与多列拆分",
+    "实现 ForeignKey、OneToOneField、ManyToManyField 及 EmbeddedModel/EmbeddedListField 嵌入文档，并接受标准 dataclass 作为模式"
+   ],
+   "use_cases": [
+    "模型含大量可选属性，或不同记录需要不同属性集合的场景",
+    "属性变更频率高于数据库模式变更、且 ModelForms 和 admin 仍需类型化字段的项目",
+    "预期未来把某个 JSON 键迁移为常规数据库列的渐进式建模"
+   ]
+  },
+  "sha": "dd656a823816",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23fda7a016a0": {
+  "identity": {
+   "one_liner": "将 DB Browser for SQLite 打包为浏览器可访问的 Web 桌面容器",
+   "review": "该项目是 LinuxServer.io 维护的 Docker 镜像，运行 DB Browser for SQLite——一个用于创建、设计和编辑 SQLite 数据库文件的可视化工具。镜像基于 Selkies 基础镜像，将图形界面流式传输到浏览器（HTTPS 端口 3001），支持 x86-64 和 arm64 架构，通过 PUID/PGID 处理卷权限。默认使用自签名证书且无认证，Web 界面包含免密 sudo 终端，不适合直接暴露公网。",
+   "highlights": [
+    "支持 x86-64 和 arm64 两种架构，通过 Docker manifest 自动匹配镜像",
+    "通过 3000（HTTP）/3001（HTTPS）端口在浏览器中访问桌面 GUI，支持 GPU 自动检测与零拷贝渲染编码",
+    "支持 PUID/PGID 用户映射、LC_ALL 多语言环境变量及 Docker Mods 扩展"
+   ],
+   "use_cases": [
+    "在无桌面环境的远程主机或服务器上通过浏览器操作 SQLite 数据库文件",
+    "通过 docker-compose 或 docker cli 快速部署，配合 /config 卷持久化程序设置",
+    "在受信任的局域网内为团队提供集中化的 SQLite 数据库编辑入口"
+   ]
+  },
+  "sha": "23fda7a016a0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c292eb196895": {
+  "identity": {
+   "one_liner": "本地运行的微信群聊消息归集、检索、报告生成与备份工具",
+   "review": "WeChatInsight 是基于 Python + Flask + SQLite 的 Windows 本地 Web 工具，读取本机微信 4.x 加密数据库，在本地解密后写入 SQLite 并建 FTS5 索引，用于消息查询、日报/周报生成、邮件或企业机器人推送及媒体备份。服务仅监听 127.0.0.1。运行需 Windows 10/11、本机登录微信 4.x、Python 3.11+ 及 wechat-decrypt 解密工具。",
+   "highlights": [
+    "支持从微信会话列表批量纳管群聊/私聊，增量同步分片解密后写入本地 SQLite 并建 FTS5 全文索引",
+    "提供定时日报/周报生成，可通过 SMTP、企业微信、飞书、钉钉机器人推送，推送范围支持白名单/黑名单筛选",
+    "包含媒体盘点与备份（生成 SHA-256 索引）、加密图片解密导出、缓存清理与带隔离区的删除流程"
+   ],
+   "use_cases": [
+    "运营、销售等需要长期跟踪多个微信群/私聊消息并生成周期性汇总报告的人员",
+    "按时间范围、关键词、主题、发言人检索历史消息并导出 Markdown/CSV 做个人知识管理",
+    "对本地微信图片、文件、视频进行盘点、备份与解密导出"
+   ]
+  },
+  "sha": "c292eb196895",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "864421dff1f9": {
+  "identity": {
+   "one_liner": "Rust 单文件嵌入式 SQL 数据库，采用 PAX-v4 列式无损压缩",
+   "review": "SquishDB 是一个用 Rust 编写的单文件嵌入式 SQL 数据库（.sqdb），将行按 16,384 行的 PAX-v4 列式页存储，并逐列选择最小无损编码。面向需要小二进制和小磁盘占用场景的嵌入式 Rust 及多语言应用。提供 CLI、Rust 库、C ABI 及多语言绑定，支持从 SQLite 迁移、CSV/Parquet 导入导出与多线程 MVCC 写入。当前为 alpha 版本，点更新与删除存在写放大，SQL 为 SQLite 风格子集，不支持触发器、视图、递归 CTE 等。",
+   "highlights": [
+    "按 16,384 行的 PAX-v4 列式页存储，逐列自动选择最小无损编码，查询只读取所涉及的列",
+    "提供 CLI、Rust 库、C ABI 库以及 Python、TypeScript/JS、Java、C#、Go、C/C++ 等绑定，内置 squishdb migrate 从 SQLite 迁移",
+    "SharedDatabase 支持多线程多写者 MVCC，WAL 与 A/B CRC32 超级块用于崩溃恢复"
+   ],
+   "use_cases": [
+    "嵌入式单文件归档、遥测与市场数据等磁盘占用敏感场景",
+    "本地数据分析与向量化扫描查询",
+    "将现有 SQLite 文件迁入而无需 libsqlite3 的 Rust 或多语言应用"
+   ]
+  },
+  "sha": "864421dff1f9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

@@ -3485,5 +3485,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "63342b9edeae": {
+  "identity": {
+   "one_liner": "TypeScript 应用层可搜索加密 SDK，支持在密文上直接查询",
+   "review": "CipherStash Stack 是一个面向 TypeScript 应用的字段级加密 SDK，在应用内完成加解密后仅将密文（EQL JSON）存入 PostgreSQL，并支持对密文执行等值、范围、模糊文本和 JSON 查询。密钥由 ZeroKMS 派生，每个值对应唯一密钥且密钥不离开应用环境。适用于使用 Supabase、Prisma、Drizzle 或原生 pg 并需在数据库层保护敏感字段的开发者；依赖 ZeroKMS 云服务，需通过 CLI 初始化 schema 与认证。",
+   "highlights": [
+    "支持对加密字段执行等值、范围排序、模糊文本搜索及 JSON 包含/JSONPath 查询，密文可用标准 Postgres 索引",
+    "提供内置密钥管理：每值唯一密钥、自动轮换、批量密钥操作（单次最多 10,000 个）及解密审计日志",
+    "支持 OIDC 联合认证与身份锁定加密（withLockContext），以及用于多租户隔离的 keysets"
+   ],
+   "use_cases": [
+    "对 Supabase/Prisma/Drizzle 应用中的敏感字段（如邮箱、薪资）进行可查询加密",
+    "通过 keysets 实现多租户数据隔离或按用户身份锁定解密权限",
+    "在 SOC 2、ISO 27001 等合规场景下为 PostgreSQL 字段添加加密与审计能力"
+   ]
+  },
+  "sha": "63342b9edeae",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a6818bbae983": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 WotLK Classic 3.4.3 服务端模拟器",
+   "review": "RustyCore 是一个以 Rust 实现的魔兽世界巫妖王之怒经典版 3.4.3.54261 服务端模拟器，目标是对齐 TrinityCore C++ 参考实现的数据包格式、数据库行为与游戏规则。项目采用 Cargo 工作区拆分为协议、世界域、持久化等多个 crate，依赖 MariaDB/MySQL 与 TDB 世界数据。README 明确说明登录与世界进入部分可用，实时玩法运行时仍在迁移中，尚非可直接替换的完整实现。",
+   "highlights": [
+    "提供 bnet-server 与 world-server 两个服务端二进制，支持 Battle.net TLS 认证与世界套接字连接",
+    "以 Cargo 工作区组织，包含协议传输、世界域、持久化、脚本扩展等多个 crate 分组",
+    "提供 validate-full 校验工具、qa 沙盒与冒烟测试机器人，覆盖登录与世界进入路径"
+   ],
+   "use_cases": [
+    "本地搭建 WotLK Classic 3.4.3 客户端的私服研究环境",
+    "参与或研究将 TrinityCore 风格服务端移植到 Rust 的开发工作",
+    "基于 wow-module-api 与脚本 crate 进行服务端模块扩展"
+   ]
+  },
+  "sha": "a6818bbae983",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "beab01eb4ac5": {
+  "identity": {
+   "one_liner": "离线优先内存数据网格，CRDT 同步，Rust 服务器，嵌入式存储。",
+   "review": "TopGun v2 是一个离线优先的实时数据同步系统：客户端数据驻留内存并持久化到 IndexedDB，断网时本地读写，重连后通过 LWW-Map/OR-Map CRDT 与逻辑时钟自动合并冲突；Rust 服务器内置 RocksDB 存储，无需另配数据库。提供 TypeScript SDK、React hooks、混合搜索（精确+BM25+向量 RRF 融合）及面向 AI 代理的 MCP server。目前为单节点稳定版本，多节点复制/故障转移尚在路线图；默认 batched fsync 在落盘前确认写入，备份需同时复制数据目录与 WAL 目录。",
+   "highlights": [
+    "客户端写入即时返回并经 IndexedDB 持久化，重连后基于 Merkle 树做增量同步，冲突由 LWW-Map/OR-Map 配合混合逻辑时钟自动解决",
+    "服务器以 axum 实现 WebSocket 服务，数据存于内嵌 RocksDB；支持单节点分区、pub/sub、分布式锁",
+    "提供三路混合搜索：精确匹配、BM25 全文与语义向量（内建 HNSW，可接 Ollama 或 OpenAI 兼容端点），RRF 融合排序并支持实时订阅；附带 @topgunbuild/mcp-server 供 MCP 客户端查询与变更数据"
+   ],
+   "use_cases": [
+    "需要在断网时继续读写并在重连后自动同步的 Web 应用（待办、协作数据等，README 提供 npx create-topgun-app 脚手架示例）",
+    "希望在自有服务器上运行实时后端、避免另行部署数据库的自托管场景，通过 Docker 镜像（amd64/arm64）或 npx @topgunbuild/server 启动",
+    "为 AI 代理（Claude Desktop、Cursor 等 MCP 客户端）或 RAG 流程提供实时数据查询、变更与订阅的接入层"
+   ]
+  },
+  "sha": "beab01eb4ac5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a7acd538d23b": {
+  "identity": {
+   "one_liner": "AI 代理的记忆操作系统：对话按规则编目为可溯源卡片",
+   "review": "Mnemosyne OS 是面向 AI 代理的自托管长期记忆系统，将对话轮次按规则抽取（零 LLM token）编目为含档号、实体、证据的卡片，通过 E/C/T/S 四通道服务端融合检索，并支持两跳溯源回原文。基于 PostgreSQL 16 + pgvector + FastAPI，含 butler 定时任务与日记管线（生成脚本需自备）。无内置 UI、认证与多租户层。",
+   "highlights": [
+    "卡片结构由规则抽取生成，不消耗 LLM token；证据按持久度分级，/tmp 等临时路径被拒绝",
+    "四通道检索（精确/关键词/时间/语义）在服务端一次调用内融合，语义通道基于 pgvector 1024 维 HNSW",
+    "提供 archive no → 卡片 → sid → 原始对话的两跳溯源，以及 polish/dedupe/diary/gap-sweep 四类定时任务"
+   ],
+   "use_cases": [
+    "为长周期运行的 AI 代理保存可验证、可溯源的对话记忆",
+    "需要服务端 7×24 记忆维护与每日日记生成的自托管部署",
+    "通过 Hermes memory provider、MCP 服务器、REST API 或 Python SDK 接入代理工作流"
+   ]
+  },
+  "sha": "a7acd538d23b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a26cf87d986e": {
+  "identity": {
+   "one_liner": "用 Rust 重写的 Saleor 电商引擎，直连原 PostgreSQL，零数据迁移。",
+   "review": "该项目将 Saleor 电商引擎以 Rust 重写，直接读写 Django 生成的同一 PostgreSQL 数据库（147 张表），无需数据迁移。它提供 GraphQL API（91 查询/346 变更）、gRPC（21 个服务）、worker/beat 等运行模式，支持与原 Django 实现并行的绞杀者模式迁移。面向现有 Saleor 运营者。许可证为 AGPL-3.0，部分能力（multipart 上传、Adyen 支付等）尚未实现并已在文档中列出。",
+   "highlights": [
+    "支持直接读写原 Saleor 的 PostgreSQL 数据库，可与 Django 实现并行运行（strangler-fig 模式），运行模式包含 api、worker、beat、check、migrate、seed",
+    "提供 GraphQL API（91 查询/346 变更）与 tonic gRPC（21 个服务），官方 Saleor Dashboard 的 458 项操作经校验通过；已知缺口如 multipart 上传、Adyen 网关等在文档中列出",
+    "代码按 crates 划分为 proto、core、db、graphql、server，db 层使用 SeaORM 对应真实 Django schema；性能数据（二进制约 60.5MB、k6 下约 3.28k 请求/秒、RSS 约 58MB）与测量方法记录于 BENCHMARK.md"
+   ],
+   "use_cases": [
+    "现有 Saleor 部署方希望在不停机情况下按路由逐步切换后端实现",
+    "需要在资源受限的服务器上运行电商后端的场景",
+    "需要基于同一数据库为 Saleor 补充 gRPC 服务或 pg_trgm 搜索、推荐、对话等扩展能力的场景"
+   ]
+  },
+  "sha": "a26cf87d986e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f35f8cfca1f8": {
+  "identity": {
+   "one_liner": "Migration Desk：评估工作站点向国产软件迁移就绪度的 Web 系统",
+   "review": "Migration Desk 是新西伯利亚技术大学 АВТ-551 团队面向 АЛРОСА ИТ 案例开发的教学项目，用于评估工作站点向俄罗斯国产软件迁移的就绪度。用户通过 CSV/XLSX 导入设备与软件台账，按组配置硬件阈值、目标操作系统与软件兼容规则，系统据此计算三波迁移计划、延迟原因与部门报告。内置基于 RAG 的迁移助手，支持文档检索、引用与修改建议，所有变更需确认后生效。技术栈为 React、FastAPI、PostgreSQL、scikit-learn，通过 Docker Compose 一键部署。",
+   "highlights": [
+    "支持从 CSV/XLSX 导入台账并做字段校验，保存检查审计记录",
+    "按组配置硬件阈值、目标操作系统与软件兼容规则，计算三波迁移计划与延迟原因",
+    "聊天助手支持文档附件（PDF/DOCX/TXT/Markdown），搜索结合 BM25 与 multilingual MiniLM 本地向量（ONNX），隐私模式不调用外部模型"
+   ],
+   "use_cases": [
+    "教学演示：评估工作站点向国产操作系统迁移的就绪度并制定分波迁移计划",
+    "导入设备与软件台账，生成卡片、部门报告与历史检查对比",
+    "通过文档问答助手查询迁移规程、比较文档版本并生成 draw.io 迁移方案"
+   ]
+  },
+  "sha": "f35f8cfca1f8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "27ac9c07f8d1": {
+  "identity": {
+   "one_liner": "自托管 AI 模型网关，统一接入 OpenAI/Anthropic 兼容接口并管理团队计费",
+   "review": "bit-api 是一个基于 Rust/Axum 与 Vue 的自托管 AI 网关，把多家上游模型服务汇聚到同一地址，客户端沿用 OpenAI 或 Anthropic 兼容接口。管理员可在后台配置渠道、分配额度与定价，支持 SQLite 与 PostgreSQL，可经 Docker Compose 或源码运行，MIT 许可证。",
+   "highlights": [
+    "提供 OpenAI 与 Anthropic 兼容接口，覆盖对话、向量、图片/视频生成与语音等端点，支持流式输出",
+    "实现多渠道路由、号池管理、用户分组访问控制、团队额度分配与按请求结算的用量记录",
+    "内置模型广场在线试调、调用日志（含 X-Request-Id 查询与 CSV 导出）及插件商城接入供应商"
+   ],
+   "use_cases": [
+    "团队内部统一管理多个上游模型账号、密钥、额度与调用费用",
+    "为应用提供 OpenAI/Anthropic 兼容的单一接入地址，便于更换上游而不改客户端",
+    "按用户分组与密钥控制模型访问范围、额度、有效期和来源 IP"
+   ]
+  },
+  "sha": "27ac9c07f8d1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "00207418766c": {
+  "identity": {
+   "one_liner": "自托管 AI 团队看板：度量成本速度、SOP 转技能、防密钥泄露",
+   "review": "AI Worker 是一个 Claude Code 插件加自托管服务器（Python 标准库 + SQLite）的组合，用于统计团队 AI 使用成本与响应速度、生成单个 AI 项目的成本报告、把 SOP 转为技能并拦截密码/密钥。客户端只上报会话、token、成本等数值，不含聊天内容。适合需要集中查看成员 AI 使用状态、支持英语和越南语界面、MIT 许可的团队。",
+   "highlights": [
+    "提供实时看板，显示成员工作/等待状态、成本与配额，支持浏览器、TV 墙屏、菜单栏、Telegram 查看以及平/2.5D/3D 地图视图",
+    "通过复制单个文件到项目即可统计成本与速度（按模型/按日，含均值、p95、最慢耗时），支持多语言及 LangChain/LangGraph，可导出 PDF/CSV",
+    "make-skill 将 SOP 转为 Claude 技能草稿，遇到密码和密钥时停止、排除个人数据，需人工确认后才启用"
+   ],
+   "use_cases": [
+    "团队集中查看成员 AI 使用状态、成本和配额",
+    "为团队自建 AI 项目生成按模型/按日的成本与耗时报告",
+    "将团队 SOP 转为 Claude 技能，并在执行中拦截密码/密钥"
+   ]
+  },
+  "sha": "00207418766c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "114ef6e5c2ab": {
+  "identity": {
+   "one_liner": "基于RabbitMQ消费微服务与MySQL的订单处理系统挑战实现",
+   "review": "该项目是作者对BTG Pactual后端挑战题的练习实现，包含RabbitMQ消息消费微服务、MySQL存储和REST API，用于查询订单总额、客户订单数及订单历史。README说明可通过复制.env.example配置密码后用Docker Compose启动，仓库公开供有类似疑问的人参考。",
+   "highlights": [
+    "提供REST API用于查询订单总额、客户订单数量和订单历史",
+    "使用RabbitMQ与消费微服务实现异步消息处理",
+    "通过Docker Compose启动基础设施服务与应用"
+   ],
+   "use_cases": [
+    "微服务与异步消息架构的参考实现",
+    "准备BTG Pactual后端挑战的开发者练习参考",
+    "本地Docker环境下运行订单处理流程演示"
+   ]
+  },
+  "sha": "114ef6e5c2ab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2f303588b328": {
+  "identity": {
+   "one_liner": "基于 .NET MAUI 的安卓任务管理应用，按艾森豪威尔矩阵四象限自动分类任务",
+   "review": "这是一个面向安卓平台的跨平台移动应用，使用 C# 与 .NET MAUI（XAML 界面）实现，用于按「紧急/重要」两个布尔标记将任务自动分入艾森豪威尔矩阵的四个象限。数据通过 sqlite-net-pcl 写入本地 SQLite 数据库，任务记录在应用重启后保留。README 描述了 Tasks 表结构、象限判定规则表，以及使用 Visual Studio 2022 与 Android 模拟器（Pixel 7, API 31）的运行方式，目标框架为 net8.0-android。",
+   "highlights": [
+    "通过勾选「紧急」「重要」复选框，按决策表自动将任务分入四个象限",
+    "使用 sqlite-net-pcl 将任务保存到本地 SQLite，应用重启后数据保留",
+    "支持添加标题与描述、删除单条任务、清空列表以及切换界面主题"
+   ],
+   "use_cases": [
+    "在安卓设备上按重要/紧急维度整理个人待办任务",
+    "作为 .NET MAUI + SQLite 本地存储的移动应用参考项目阅读其表结构与判定逻辑",
+    "需要任务数据在应用重启后持久保存的场景"
+   ]
+  },
+  "sha": "2f303588b328",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

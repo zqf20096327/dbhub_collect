@@ -3603,5 +3603,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fbbe8e77fc34": {
+  "identity": {
+   "one_liner": "基于 Laravel 的开源电商模板，含商店前台与后台管理面板",
+   "review": "这是一个用 Laravel 与 PHP 8.3 构建的开源在线商店模板，面向想快速搭建带完整电商功能网站的开发者。包含商店前台、管理后台和客户面板，支持 PayPal 与货到付款结账、优惠券、博客等；通过 shop:install 命令完成建表、创建管理员并可选载入演示数据。README 中提及旧版本存在安全问题，需查看安全公告并更新。",
+   "highlights": [
+    "提供商店前台、管理后台与客户面板，支持优惠券、订单追踪、PDF 发票和 Google/Facebook/GitHub 社交登录",
+    "结账支持 PayPal 与货到付款，价格与合计始终在服务端计算；提供 php artisan shop:install --demo 一键安装并载入演示数据",
+    "附带测试套件（内存 SQLite），覆盖结账合计、优惠券、PayPal（mock API）等，并由 GitHub Actions 在每次推送及每周运行"
+   ],
+   "use_cases": [
+    "基于 Laravel 快速搭建带演示数据的在线商店",
+    "作为学习或二次开发电商功能（购物车、优惠券、后台管理）的代码基础",
+    "在测试环境中生成一年的示例订单与客户数据用于验证报表功能"
+   ]
+  },
+  "sha": "fbbe8e77fc34",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e51845114fe8": {
+  "identity": {
+   "one_liner": "自托管个人财务追踪应用，通过解析银行短信记录交易。",
+   "review": "Hisabi 是一个基于 Laravel 12、React 与 MySQL 的自托管个人财务管理 Web 应用，核心机制是从银行短信中提取金额、卡片与商户信息并自动归类。适合希望在自己服务器上管理个人收支的用户。部署需 Ubuntu 22.04+/Debian 12+，短信模板需在配置文件中按银行手动定义，目前仅支持单一账户，多账户功能尚未上线。",
+   "highlights": [
+    "支持粘贴银行短信或经 Mac 同步工具自动推送新短信，解析金额、卡片与商户并记住商户类别",
+    "提供预算环、净值、按类别/月份/品牌支出统计及 CSV 导出；支持 MCP 协议接入 Claude、ChatGPT 等 AI 应用，授权后可查询或修改数据且可撤销、可撤销变更",
+    "提供 /kiosk 全屏平板看板，夜间自动切换深色模式"
+   ],
+   "use_cases": [
+    "收到银行短信后自动或手动记录消费，追踪月度支出与预算进度",
+    "将平板挂在墙上作为全天候家庭财务展示看板",
+    "通过 MCP 将财务数据接入 AI 应用进行查询或协助整理导入交易"
+   ]
+  },
+  "sha": "e51845114fe8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "06985141179f": {
+  "identity": {
+   "one_liner": "基于 node-mysql2 的 FXServer MySQL 通信资源",
+   "review": "oxmysql 是一个 FiveM 资源，用于让 FXServer 与 MySQL 数据库通信，底层使用 node-mysql2。它提供 Promise/async 查询处理、命名与未命名占位符、URI 连接串支持，并兼容 mysql-async 和 ghmattimysql 语法，另含 Lua 查询构建器 Builder。安装与配置方法见其官方文档，也可通过 npm 包获得 TypeScript 支持。",
+   "highlights": [
+    "支持 mysql-async 与 ghmattimysql 语法",
+    "提供 Promise/async 查询处理与命名/未命名占位符",
+    "内置 Lua 查询构建器 Builder，支持 SELECT、INSERT、UPDATE 及谓词操作符"
+   ],
+   "use_cases": [
+    "FiveM 服务器需要与 MySQL 数据库读写数据的场景",
+    "从 mysql-async 或 ghmattimysql 迁移现有代码的场景",
+    "需要异步非阻塞查询处理的游戏服务器开发"
+   ]
+  },
+  "sha": "06985141179f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1dc53e8053ea": {
+  "identity": {
+   "one_liner": "单二进制 Go 守护进程 MCP 服务器，以有状态 JS VM 提供 run/wait/session 三原语",
+   "review": "lrmcp 是一个以单个 Go 二进制运行的 MCP 守护进程，面向本地 IDE/CLI 与云客户端，提供 run、wait、session 三个原语，在每会话持久 JS VM 中执行可并发访问进程、文件系统、浏览器 CDP 和 Windows 桌面（Rust UIA）的代码。内置 SQLite 审计与本地 Studio 界面，支持 OpenAI 与 Cloudflare 隧道；通过每浏览器 Profile 的扩展建立 CDP 连接。fs 写入使用 SHA-256 乐观并发控制，SDK 参数采用严格 snake_case 校验。",
+   "highlights": [
+    "提供 run/wait/session 三个原语，run 在持久会话 JS VM 中执行异步 JS，顶层 let/const/function 跨轮次保留",
+    "通过每 Profile 的浏览器扩展提供 CDP 访问，支持 tracing、网络/控制台读取、语义定位器、heap snapshot 与 headless sandbox profile",
+    "包含 proc（pipe/PTY）、SHA-256 原子 fs、Rust 实现的 Windows WGC+UIA desktop 控件，以及可独立启停的 OpenAI/Cloudflare 隧道与 SQLite WAL+FTS5 审计存储"
+   ],
+   "use_cases": [
+    "在单个 run 调用内并发执行浏览器操作、文件读写与进程调用，减少多步任务的多轮往返",
+    "本地与远程（经隧道）MCP 客户端共用同一守护进程及浏览器 Profile 会话",
+    "Windows 桌面自动化：通过 UIA 进行语义读取/操作，配合 WGC 截取被遮挡窗口"
+   ]
+  },
+  "sha": "1dc53e8053ea",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23daaafaf61d": {
+  "identity": {
+   "one_liner": "开源每日科技与AI新闻简报，聚合百源并生成五分钟邮件",
+   "review": "Trace 每 20 分钟左右读取 RSS、HN、Reddit 等 100+ 来源，将同一事件的报道合并为单条故事，用覆盖度、来源权重、时效和 LLM 编辑（OpenAI 结构化输出）排序并生成摘要，默认每天发送 10 条邮件简报。用户可通过网页、邮件、Android 应用、Chrome 扩展或只读远程 MCP 服务器（OAuth 2.1 + PKCE）访问。可用 Docker 或分步方式自托管，需 OpenAI API 密钥与 Firebase 登录；源码采用 GNU AGPL-3.0 许可。",
+   "highlights": [
+    "从 RSS/Atom、Hacker News、Reddit、Product Hunt、X 等 100+ 来源抓取，将同一事件的多篇报道合并为一张故事卡片并附全部来源",
+    "提供网页 feed、每日邮件、公开存档（/brief/日期）、Expo 移动应用、Chrome 新标签扩展及只读远程 MCP 服务器等多种读取方式",
+    "摘要按文章缓存以控制 LLM 成本；来源以 JSON 配置，支持 rss/atom/html/ai_tldr 类型与 source_weight 权重调节，可通过 audit_sources 命令校验"
+   ],
+   "use_cases": [
+    "为个人或团队搭建可定制主题、条数（5/10/15）与呈现形式的每日科技/AI 邮件简报",
+    "通过 MCP 连接器让 Claude、ChatGPT、Cursor、Codex 等代理读取新闻简报",
+    "自托管单服务器新闻聚合管线，按需增删来源并经本地 MTA（SMTP/DKIM）或 Brevo 发送邮件"
+   ]
+  },
+  "sha": "23daaafaf61d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "92123771cf69": {
+  "identity": {
+   "one_liner": "DSH 宿主插件：在聊天中经项目级授权与确认闸门操作九种数据库",
+   "review": "dsh-db-tool 是 DSH 宿主插件，让模型在聊天中执行数据库查询与写操作，覆盖 MySQL、PostgreSQL、GaussDB、SQLite、Oracle、达梦、SQL Server、Redis、MongoDB。授权按项目路径绑定 ro/rw 模式，危险语句经一次性 challengeId 确认，所有执行写入 audit.jsonl。需要 Node.js ≥ 22 与 DSH 官方右侧栏，SQL Server 与达梦默认可明文建连。",
+   "highlights": [
+    "单一 DatabaseManager 工具提供 list_connections/query/execute/schema/preview/run_script 六个 action，run_script 运行于独立子进程加 node:vm 沙箱，60 秒超时强杀且不提供文件系统、网络与 require",
+    "授权以项目路径→连接→模式三级存储于 grants.json，支持 ro/rw 与按库/模式/表逐级的数据锁范围，范围外访问返回 DATA_DENIED，模式变更即时作废旧会话",
+    "危险语句返回 NEEDS_CONFIRMATION 与绑定语句 SHA256 的一次性 challengeId（5 分钟有效），每次执行（含被拒绝请求）追加到 audit.jsonl"
+   ],
+   "use_cases": [
+    "在 DSH 聊天会话中对已授权连接执行只读查询、结构浏览与表数据预览",
+    "经右侧栏面板进行多标签 SQL 编辑、事务操作与同/异构数据库间的表数据传输",
+    "多项目环境下按项目路径分配不同连接的读写权限与数据范围，并留存执行审计"
+   ]
+  },
+  "sha": "92123771cf69",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91ea8b862a6e": {
+  "identity": {
+   "one_liner": "基于 .NET 8 与 PostgreSQL 的幻想神域五服务游戏端模拟器",
+   "review": "该项目实现《幻想神域：源神启动》（适配 Steam 18.0.1.62 客户端）的服务端模拟器，采用 Gateway/Login/Game/Map/Archive 五服务架构，通过带签名校验的内部 RPC 互联，支持 Windows 与 Ubuntu 22.04+ 部署。附带 WPF 登录器、GM 工作台与商城管理 CLI。仓库不含客户端文件与版权素材，部署需自备客户端静态资料与 PostgreSQL 14+ 数据库。",
+   "highlights": [
+    "五服务分离架构，通过 6545-6548 端口处理账号注册、登录跳线、角色列表与实时场景链路，内部 RPC 仅暴露于 127.0.0.1",
+    "支持 RSA + 双向 RC4 握手加密，包含角色创建、怪物 AI、源神系统、背包装备强化、NPC 商店与邮箱等玩法模块",
+    "提供 Impact.Gm 命令行工具，可从 C_ItemMall.ini 筛选商品写入 hxsy_mall 并对运行中服务执行热重载"
+   ],
+   "use_cases": [
+    "在本地或 Linux 公网环境部署幻想神域模拟服务端，配合自备客户端进行联机运行",
+    "使用 GM 工作台与 /gm 聊天命令进行地图传送、生命值调整、无敌开关等运行时管理操作",
+    "通过商城 CLI 批量上架约 14,000+ 件商品并热重载，用于商城内容管理与测试"
+   ]
+  },
+  "sha": "91ea8b862a6e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1536f08a48f6": {
+  "identity": {
+   "one_liner": "本地优先的 Markdown+SQLite 记忆库，为 AI 编程代理提供持久记忆与移动端同步。",
+   "review": "ExoMind 是一个 Python 编写的 MIT 许可 CLI 与 MCP 服务器，将项目规则、决策、待办线程和会话交接以 UTF-8 Markdown 与 SQLite FTS5 存储在本地。它通过 6 个生命周期钩子和 12 个 stdio MCP 工具接入 Claude Code、Cursor、Codex 等桌面代理，并提供 exomind serve（OAuth 2.1）与 export/ingest 供手机端 Claude/ChatGPT/Gemini 读取同一库。需 Python 3.11+，核心安装小于 50 MB，无需 Docker 或外部向量数据库。",
+   "highlights": [
+    "数据以纯 Markdown + SQLite FTS5 本地存储，不依赖云端或外部向量库",
+    "提供 12 个 MCP 工具（stdio 与 Streamable HTTP），包括 exomind_context、exomind_recall、exomind_remember、exomind_supersede 等",
+    "检索结合 FTS5、Ebbinghaus 时间衰减与因果概念图上的 Personalized PageRank，并有确定性规则通道（B_rule ≤ 250）"
+   ],
+   "use_cases": [
+    "为 Claude Code、Cursor、Codex 等桌面编程代理持久化项目规则与决策，避免上下文压缩后丢失",
+    "通过 exomind serve 或 export/ingest 在手机原生 Claude、ChatGPT、Gemini 应用中查询与更新同一记忆库",
+    "在本地以 git 可追踪的文本文件形式管理会话交接与待办线程"
+   ]
+  },
+  "sha": "1536f08a48f6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c02b5e13a63c": {
+  "identity": {
+   "one_liner": "WEG-Nutre 企业餐饮管理系统的 Java/Spring Boot 后端",
+   "review": "该仓库是 WEG 企业餐饮管理系统（WEG-Nutre）的后端服务，采用 Java 与 Spring Boot 实现，通过 PostgreSQL 持久化数据，提供用于管理菜单、生产计划、餐食评价与浪费控制的 REST API。README 主要面向 Windows 环境的贡献者，内容侧重开发流程：PowerShell 脚本安装 pre-commit 钩子与 JDK 21，Docker Compose 与独立的 Execucao-WEG-Nutre 仓库协同启动应用和数据库，并强制执行 POP-002 提交信息格式与 Spotless 代码格式检查。未包含 API 接口文档细节。",
+   "highlights": [
+    "提供菜单管理、生产计划、餐食评价与浪费控制等功能的 REST API",
+    "提供 PowerShell 安装脚本，自动配置 pre-commit 钩子、JDK 21 并用 Maven Wrapper 编译应用与测试代码",
+    "支持通过 Docker Compose 启动应用与 PostgreSQL，并配置 GitHub Actions 在 PR 中重复执行格式与编译检查"
+   ],
+   "use_cases": [
+    "为 WEG-Nutre 餐饮管理系统提供后端服务",
+    "管理企业内部菜单、生产计划、餐食评价与食物浪费数据",
+    "需要 Spring Boot 21、PostgreSQL 与 Docker Compose 部署的企业餐饮管理场景"
+   ]
+  },
+  "sha": "c02b5e13a63c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ac10c718018": {
+  "identity": {
+   "one_liner": "基于 Flask 与 SQLite 的全栈二手交易市场 Web 应用",
+   "review": "MajesticMarket 是一个用 Python/Flask 和 SQLite 构建的全栈二手交易市场演示项目，面向学习者与开发者。它包含用户认证（Werkzeug 密码哈希）、商品发布与搜索、买卖双方私信、五星评价、收藏与浏览历史，以及基于关键词匹配的内置购物助手（不依赖外部付费 AI API）。README 注明项目含硬编码密钥与默认管理员凭据，属教育用途，公开部署前需替换并配置生产级 WSGI 服务器。",
+   "highlights": [
+    "提供商品浏览、分类筛选、私信、评价与管理后台等完整的交易市场功能模块",
+    "内置基于 Python 关键词匹配和 SQLite 查询的购物助手，支持预算搜索、品类发现与定价建议",
+    "数据库含 users、products、messages、reviews、mod_logs 等 8 张表，通过外键维护关联"
+   ],
+   "use_cases": [
+    "学习 Flask 全栈开发与关系型数据库设计",
+    "作为二手交易类 Web 应用的开发参考",
+    "研究基于规则（非外部 API）的购物助手实现方式"
+   ]
+  },
+  "sha": "3ac10c718018",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

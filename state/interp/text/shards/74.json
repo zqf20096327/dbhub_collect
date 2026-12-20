@@ -3407,5 +3407,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "a46f8cec6b78": {
+  "identity": {
+   "one_liner": "结合电子表格与数据库特性的关系型电子表格，文件格式基于 SQLite",
+   "review": "Grist（grist-core，社区版）是一个混合数据库/电子表格的开源服务端，列按数据库方式命名并存放单一类型数据，同时支持电子表格式公式填充与自动更新。适合需要结构化数据管理、Python 公式、访问控制与协作的用户自托管。注意托管版部分功能（如自动化、审计日志）不包含在本仓库。",
+   "highlights": [
+    "公式使用 Python 编写，支持完整语法与标准库，并提供 AI 公式助手与公式计时器",
+    "文档为基于 SQLite 的自包含格式，任何能读 SQLite 的工具均可读取其中数据",
+    "支持行/列/表级访问控制、单元格评论、实时协作与基于 Webhook 的通知"
+   ],
+   "use_cases": [
+    "自托管团队数据协作平台，含表单采集与仪表盘可视化",
+    "需要 Python 公式计算和跨表引用的结构化数据管理",
+    "通过 REST API、Webhook 与 Zapier 集成到现有工作流"
+   ]
+  },
+  "sha": "a46f8cec6b78",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a54c287ecc86": {
+  "identity": {
+   "one_liner": "开源邻近图索引，用于稠密向量、序列、形状等多模态最近邻搜索",
+   "review": "USearch 是一个基于 C++23 header-only 模板实现的邻近图索引，支持稠密向量、序列、形状与地理集合的最近邻搜索，并可用于稀疏矩阵乘与注意力计算。同一索引文件可在 RAM、VRAM 或 NVMe 中打开而无需重写。它提供 Python、Rust、Go、Java 等 14 种语言绑定，被 ClickHouse、DuckDB 等数据库嵌入用于向量搜索。",
+   "highlights": [
+    "以邻近图支持稠密向量、序列、形状、地理集合等多种模态，以及稀疏代数与注意力运算",
+    "同一索引检查点可在 RAM、VRAM 与 NVMe 三种驻留层打开，通过 SafeGraphs 文件格式共享",
+    "提供基于 C ABI 的十余种语言绑定，覆盖 Linux、macOS、Windows、FreeBSD、iOS、Android、WASI 平台及 x86、Arm、RISC-V、WebAssembly、CUDA、ROCm、Metal 等架构"
+   ],
+   "use_cases": [
+    "需要在大规模向量集合上执行近似最近邻检索的场景，如推荐、图像搜索、全文与模糊搜索",
+    "索引需在内存、显存与 NVMe 存储间迁移或共享的多层级部署环境",
+    "希望嵌入向量搜索能力的数据库或 AI 产品，或需要 Python/Rust/Go 等多语言接入的应用"
+   ]
+  },
+  "sha": "a54c287ecc86",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6d535b11f324": {
+  "identity": {
+   "one_liner": "基于 Node/React 的开源 WhatsApp CRM，含看板、Pix、日程与 AI 代理",
+   "review": "ZapFlow OS 是一个以 MIT 许可开源的 WhatsApp CRM 系统，运行在本地电脑或 VPS 上，通过 Node 22.13+ 与 React 19 构建。它将客服对话、Kanban 销售漏斗、目录、财务、日程、追踪与 AI 代理（Claude/GPT/Gemini，BYOK）集成在同一应用中。WhatsApp 连接支持 Baileys QR（非官方）和 Meta Cloud API 官方接口，还兼容 Evolution、Z-API 等 webhook。安装提供 Mac/Linux 与 Windows 脚本，也支持 Docker。README 要求安装前完成加星、进群等“过路费”步骤。",
+   "highlights": [
+    "通过 Baileys（QR）或 Meta Cloud API 连接 WhatsApp，webhook 兼容 Evolution、Z-API、UAZAPI、WAHA",
+    "包含 CRM、Kanban 漏斗、商品目录、财务、日程（Google Calendar OAuth）、追踪归因与统一指标",
+    "支持配置 Claude、GPT、Gemini 等 AI 提供商（BYOK）及 MCP 工具扩展"
+   ],
+   "use_cases": [
+    "中小商家在 WhatsApp 上管理客服、销售漏斗与收款（Pix）",
+    "需要本地/VPS 自部署、无订阅费用的团队运营系统",
+    "通过 Meta 官方 API 或网关 webhook 接入多号码客服流程"
+   ]
+  },
+  "sha": "6d535b11f324",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6417955bd729": {
+  "identity": {
+   "one_liner": "通过管理 Docker 容器生命周期提供真实外部资源 Pytest fixture 的测试库",
+   "review": "pytest-mock-resources 是一个 Python 测试库，用于让测试代码对真实的数据库等外部资源执行查询，而非 mock 数据库调用。其核心机制是管理 Docker 容器的生命周期并在测试中以 fixture 形式提供访问。支持 SQLite、Postgres、Redshift、Mongo、Redis、MySQL、SQL Server 及 Moto 等资源，提供预填充数据的 actions、异步 fixture 和容器启动配置。使用前提是项目采用 pytest，且多数资源需要本机或远程可用的 Docker。",
+   "highlights": [
+    "提供 SQLite、Postgres、Redshift、Mongo、Redis、MySQL、SQL Server、Moto 等资源的 pytest fixture",
+    "支持在测试前预填充资源的 actions 与异步 fixture",
+    "Redshift fixture 基于 Postgres 实现，并支持 COPY/UNLOAD 命令"
+   ],
+   "use_cases": [
+    "对依赖数据库查询结果的代码编写自动化测试",
+    "避免维护共享的持久测试数据库实例",
+    "需要在测试中执行 SQL 或资源特定命令（如 Redshift COPY/UNLOAD）的场景"
+   ]
+  },
+  "sha": "6417955bd729",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6280481e8242": {
+  "identity": {
+   "one_liner": "Neo4j 数据库迁移与重构工具，以受控可重复方式运行 Cypher 脚本",
+   "review": "Neo4j-Migrations 是面向 Neo4j 的数据库迁移与重构工具，受 Flyway 启发，供需要在应用、命令行或构建工具中管理数据库变更的开发者使用。它支持以 Cypher 脚本和 Java 类两种形式编写迁移，构建于官方 Neo4j Java Driver 之上，仅额外依赖 ClassGraph 用于在 classpath 中发现迁移；迁移历史以子图形式存储在目标数据库中。Core API 与 JVM 版 CLI 自 2.0 起要求 Java 17。",
+   "highlights": [
+    "支持以 Cypher 脚本和 Java 类定义迁移，迁移历史以子图形式存入数据库",
+    "提供 Core API、Spring Boot Starter、Quarkus 扩展、Maven 插件及 CLI 多种使用形式",
+    "兼容 Neo4j 3.5、4.1–5 及 Neo4j-Aura，支持多数据库与企业版身份模拟（impersonation）功能"
+   ],
+   "use_cases": [
+    "对 Neo4j 数据库执行带版本控制的 schema 变更与内容重构",
+    "在 Spring Boot 或 Quarkus 应用中随应用生命周期应用迁移",
+    "通过 CLI 原生二进制（无需 JVM，支持 macOS/Linux/Windows）在构建或运维流程中管理数据库版本"
+   ]
+  },
+  "sha": "6280481e8242",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "81d6ebc79f79": {
+  "identity": {
+   "one_liner": "单二进制发布的自托管项目管理平台，内置 AI 助手与 MCP 服务",
+   "review": "BureauCat 是以单个 Go 二进制分发的项目管理平台，包含看板、任务、审批工作流、哈希链审计日志、AI 助手与 MCP 服务。部署需 PostgreSQL 和 S3 兼容存储，支持容器镜像与 linux/darwin 预编译包，可在无外网环境运行（AI 助手可指向本地模型）。采用 AGPL-3.0 协议。",
+   "highlights": [
+    "单二进制内置服务器、Web 应用、迁移与 CLI，支持容器镜像与 linux/darwin amd64/arm64 预编译包，可在物理隔离网络运行",
+    "提供任务管理（编号键、子任务、阻塞关系）、审批工作流、SHA-256 哈希链审计日志、看板、周期与保存视图等功能",
+    "内置 AI 助手与 MCP 服务，支持 Anthropic/OpenAI/OpenRouter/Bedrock 及任意 OpenAI 兼容端点；提供 OpenAPI 规范的 REST API、CLI 与 OpenID Connect SSO"
+   ],
+   "use_cases": [
+    "团队在服务器或离线网络中自托管项目与缺陷跟踪",
+    "需要审批流转与可验证操作日志的任务管理流程",
+    "通过 MCP 客户端或 AI 助手管理任务、接入本地大模型"
+   ]
+  },
+  "sha": "81d6ebc79f79",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "496f77aec9ce": {
+  "identity": {
+   "one_liner": "Rust 编写的终端数据库工作台，键盘优先操作并支持 MCP 接入。",
+   "review": "LazyDB 是用 Rust 编写的终端 TUI 数据库客户端，提供 schema 浏览、SQL 编辑执行、Redis/MongoDB 文档查看、SSH 隧道连接及备份还原等操作。面向习惯键盘操作的终端用户，可与 Neovim、Claude Code 等 coding agent 通过本地 MCP server 集成。项目处于 beta 阶段，部分功能依数据库类型而定。",
+   "highlights": [
+    "支持 PostgreSQL、MySQL、Oracle、ClickHouse、SQLite、Redis、MongoDB、Elasticsearch 等多类数据库连接与浏览",
+    "提供 Vim 风格 SQL 编辑、目录感知补全、多控制台与事务控制，SQL 控制台支持离线编写保存",
+    "内置受管 SSH 隧道、备份还原任务历史，并通过 `lazydb mcp setup` 向 coding agent 暴露项目数据库配置"
+   ],
+   "use_cases": [
+    "在终端中浏览和查询多种数据库的数据",
+    "通过 SSH 隧道访问内网/私有数据库",
+    "让 Claude Code 等 coding agent 通过 MCP 访问项目数据库配置"
+   ]
+  },
+  "sha": "496f77aec9ce",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9e04227d0281": {
+  "identity": {
+   "one_liner": "基于 Spring Boot 的请求与用户管理系统，提供 FreeMarker 页面和 REST API。",
+   "review": "RequestSystem 是一个 Java 8 + Spring Boot 2.2 的 Web 应用，用于通过浏览器页面（/requests、/users）和 REST 端点（/api/requests、/api/users）管理请求数据与用户，数据经 Spring Data JPA 写入 PostgreSQL。本地运行需配置数据源和安全凭据环境变量，并执行 script.sql 初始化库。README 注明其为 2020 年项目，建议在隔离的本地环境中使用。",
+   "highlights": [
+    "提供 FreeMarker 页面用于列出用户与请求并提交新记录",
+    "为用户和请求提供 JSON CRUD REST 端点（含 /api/{id} 单条记录路径）",
+    "通过 Spring Data JPA 持久化到 PostgreSQL，并包含 Spring Security 配置与自定义 user-details 集成"
+   ],
+   "use_cases": [
+    "学习 Spring Boot 分层结构（实体/仓库/服务/控制器/模板/安全配置）的示例项目",
+    "需要同时通过 Web 表单页面和 REST API 管理请求与用户记录的场景",
+    "在隔离本地环境中演示 Spring Security、Spring Data JPA 与 PostgreSQL 的集成运行"
+   ]
+  },
+  "sha": "9e04227d0281",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4af8cd7fe494": {
+  "identity": {
+   "one_liner": "Raven 语言的 SQLite 驱动，内嵌引擎无需系统安装",
+   "review": "raven-sqlite 是 Raven 语言的 SQLite 绑定库，将 SQLite C amalgamation 随包携带，由 rvpm build 编译链接进用户程序，无需安装系统 SQLite。API 提供 Db 连接与 Stmt 语句两类接口，支持参数绑定、错误检查、语句复用等。要求 Raven 3.11.0+ 和一个 C 编译器；绑定采用 MIT 许可。",
+   "highlights": [
+    "SQLite 引擎随包分发，由 rvpm build 编译链接，无需系统安装",
+    "FFI 层以整数、浮点、字符串传递句柄与值，API 为普通 Raven 类型",
+    "提供带错误检查的绑定/取列接口（try_bind_* / try_*），并保留兼容的旧式接口"
+   ],
+   "use_cases": [
+    "在 Raven 程序中读写文件型或内存型（\":memory:\"）SQLite 数据库",
+    "希望在 CI（Linux/Windows）上运行自包含数据库测试的项目",
+    "需要参数绑定、事务和语句复用的常规 SQL 访问场景"
+   ]
+  },
+  "sha": "4af8cd7fe494",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e0f9310c424e": {
+  "identity": {
+   "one_liner": "Rust 编写的开源离线桌面记账软件，支持 AI 助手经 MCP 操作账目",
+   "review": "Latte Books 是一款运行于本地桌面的开源记账软件（AGPL-3.0，当前为 beta），覆盖销售、采购、付款、库存、POS 与报表，包含印度 GST 申报导出。用户可全键盘操作录入，也可连接 Claude、Codex、Cursor 等 AI 助手代为开票或记账；每家公司为一个本地文件，无账号无云端。支持直接打开 Frappe Books v0.36.0 的 .books.db 文件，需 GPU 运行。",
+   "highlights": [
+    "提供销售、采购、付款、库存、POS、多币种及总账/损益/资产负债等报表，可导出 CSV 或 PDF（Typst 模板）",
+    "支持连接 Claude Desktop/Code、ChatGPT Codex、Cursor 等 AI 助手，新单据以草稿保存、过账前需确认",
+    "可读取 Frappe Books v0.36.0 的 .books.db 文件，并提供从 Tally 及 CSV 导入；支持 17 种语言与四套主题"
+   ],
+   "use_cases": [
+    "小企业或个人在本地桌面管理发票、费用与利润，数据以单个文件保存于本机",
+    "需要键盘录入大量凭证的会计日常工作，如连续开具销售/采购发票",
+    "印度用户的 GST 合规记账与 GSTR-1/GSTR-3B 申报导出"
+   ]
+  },
+  "sha": "e0f9310c424e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "254f0a13dc8f": {
+  "identity": {
+   "one_liner": "本地优先的个人 AI 记忆库，把与各 AI 工具的对话存为本地纯文件并共享同一份记忆",
+   "review": "Mindspace 是一个运行在 Mac/Linux 本机的个人 AI 记忆工具，将用户与 Claude Code、Codex、ChatGPT 等工具的对话保存为纯文本文件，从中提取关于用户的持久事实，并通过 MCP 让所有连接的 AI 共享同一记忆。安装方式为克隆仓库后由用户自己的 AI 读取 AGENTS.md 引导完成；事实保存、搜索等基础功能不依赖 AI 计划即可运行。许可证为 MIT 加 Commons Clause，可自用和二次开发但不可转售。",
+   "highlights": [
+    "将 Claude Code、Codex、ChatGPT 等对话按周期自动保存为本地纯文件，默认存于 ~/mindspace-memory",
+    "仅从用户自己的话中学习持久事实，每个事实记录生效时间与来源，可用 mind why 追溯、mind forget 删除",
+    "按模块组织（核心记忆、Dreaming 整理、Dashboard、Telegram 助手、邮件日历、服务器等），可用 mind modules add/remove 增删"
+   ],
+   "use_cases": [
+    "在多个 AI 工具之间切换时避免重复介绍项目背景",
+    "按日期和来源检索过往对话中的决定（mind search）",
+    "在本地离线保存并检索 AI 对话，不希望数据上传到第三方服务"
+   ]
+  },
+  "sha": "254f0a13dc8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7dbc674aad33": {
+  "identity": {
+   "one_liner": "面向抖音创作者的本地内容工作台，整合素材库、选题写稿、分镜与发布复盘。",
+   "review": "这是一个运行在本地的抖音内容工作台，用于整理作品与评论、从素材提炼选题、生成口播稿和分镜、记录发布表现。支持 Windows 双击 start.bat 启动，或 Python 3.10+ 运行 server.py，数据存于 SQLite，可通过环境变量切换为 PostgreSQL。浏览器采集依赖 Edge/Chrome 和 Node.js 22+，视频处理依赖 FFmpeg。",
+   "highlights": [
+    "提供素材库模块，支持导入作品链接或批量素材，浏览作品、评论、口播稿和分镜帧",
+    "包含选题与创作功能，可查看推荐依据、生成口播稿并分析或改写文案",
+    "支持 FFmpeg 切镜检测与代表帧保存、任务进度查看、数据库备份恢复，并提供 GET /api/integration/v1/functions 对外集成接口"
+   ],
+   "use_cases": [
+    "创作者整理作品、评论和口播稿，建立本地内容素材库",
+    "基于已有素材提炼选题并生成口播稿、拆分镜",
+    "记录和比较发布表现，进行发布后复盘"
+   ]
+  },
+  "sha": "7dbc674aad33",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

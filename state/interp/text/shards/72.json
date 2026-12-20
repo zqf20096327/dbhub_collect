@@ -3852,5 +3852,312 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "319abdfac47a": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL/PostGIS 的 CityGML 3D 城市模型开源地理数据库",
+   "review": "3DCityDB V5 是将 OGC CityGML 3.0 数据模型映射为 PostgreSQL/PostGIS 数据库模式的 3D 地理数据库，用于存储和管理语义 3D 城市模型。几何对象直接映射为 PostGIS 数据类型，支持 ADE 扩展、多 LOD、纹理材质、历史版本化等。需 PostgreSQL >= 15 且 PostGIS >= 3.3，通过 SQL 脚本或 Docker 部署，Apache 2.0 许可。",
+   "highlights": [
+    "支持 CityGML 3.0、2.0 和 1.0，几何对象直接映射为 PostGIS 数据类型（Solid、MultiSurface、TIN 等），可从 QGIS、ArcGIS 直接连接",
+    "提供 citydb-tool 导入导出工具，支持 GML 与 CityJSON 编码，可在导入时升级至 CityGML 3.0、导出时降级为 2.0/1.0；citydb-3dtiler 可生成 3D Tiles",
+    "通过 SQL 脚本安装或 Docker 镜像部署，包含 pgSQL 实用函数，支持嵌套对象级联删除与终止日期标记式的历史版本化"
+   ],
+   "use_cases": [
+    "存储和管理城市级语义 3D 模型数据（如德国各州测绘机构用于管理全国约 5600 万个 LOD1/LOD2 建筑模型）",
+    "通过 GML/CityJSON 导入导出及 3D Tiles 生成，向 Web 3D 查看器或 GIS 系统提供城市模型数据",
+    "需要 ADE 扩展、多细节层级及历史版本化管理 CityGML 数据的项目"
+   ]
+  },
+  "sha": "319abdfac47a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "08f76ec4e637": {
+  "identity": {
+   "one_liner": "自托管 GitHub Actions 临时 runner 舰队控制器，单 Go 二进制，基于 SQLite。",
+   "review": "Zoomies 面向 GitHub 组织或个人仓库，通过 workflow_job webhook 监听排队任务，为每个任务启动全新 runner 并在任务结束后销毁，默认一次性使用。它不依赖 Kubernetes 或独立数据库服务器，以单 Go 二进制加 SQLite 运行，通过 GitHub App 认证并自行签发一次性 JIT 注册令牌。许可证为 AGPL-3.0。README 提示支持矩阵区分了实际测试过的平台与仅能编译的平台，使用前应先查阅。",
+   "highlights": [
+    "基于 workflow_job webhook 的事件驱动扩缩容，并以轮询作为 webhook 配置失误时的后备",
+    "一个控制器管理任意数量 agent，agent 仅出站连接，NAT 后主机无需入站规则；提供 Ubuntu/Debian/Fedora/Rocky Linux 等多系统 amd64 与 arm64 runner 镜像",
+    "提供 15 页实时 Web UI、Prometheus 指标、结构化日志、任务历史与夜间数据库备份到 S3 兼容目标；支持 Tailcat 私有主机连接"
+   ],
+   "use_cases": [
+    "为 GitHub 组织或仓库运行一次性自托管 runner，替代静态 runner 而无需迁移 CI 配置",
+    "在自有硬件（含 NAT 后的家庭实验室机器）与云主机上混合管理多主机、多操作系统的 runner 池",
+    "通过 curl 一行脚本或 Docker Compose 部署，支持交互式与无人值守安装"
+   ]
+  },
+  "sha": "08f76ec4e637",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3c88f720a9c": {
+  "identity": {
+   "one_liner": "基于 CLI 的多数据库工具，将连接、查询与元信息读取封装为 Agent 可调用的本地命令",
+   "review": "agent-database-cli 是一个用 Rust 编写、通过 npm 分发的命令行工具，供 AI Agent 在本机调用 MySQL、PostgreSQL、Redis、Oracle、MongoDB 的连接、查询、元信息读取与连接复用能力。它默认启用只读模式并提供命令黑名单，密码通过本地密文引用保存；Oracle 默认依赖 SQLcl（需 Java21），原生驱动需 Oracle Instant Client。支持 SSH 隧道、连接分组标签和本地页面编辑配置。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、Redis（含集群模式）、Oracle（SQLcl 与原生双驱动）、MongoDB 五类数据库的命令执行与元信息读取",
+    "默认启用只读模式，支持按连接配置命令黑名单，并拦截 SELECT 调用带副作用的函数等写入语义查询",
+    "明文密码、SSH 密码及通行短语在首次使用时被动加密到 secrets.json，配置中仅保留密文引用；通过本地 daemon 复用连接并支持 keepAlive 与查询超时配置"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex 等 AI Agent 提供本机数据库查询与元信息检查命令",
+    "对生产库或共享测试库保持默认只读并配置黑名单，让 Agent 只做查询、写入由人工确认后执行",
+    "通过 SSH 隧道访问内网数据库，包括 Redis 集群各节点的本地端口转发"
+   ]
+  },
+  "sha": "b3c88f720a9c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "650efe8d67f0": {
+  "identity": {
+   "one_liner": "BloodHound CE 下的内存图引擎，以 DAWGS 驱动形式加速图查询",
+   "review": "BloodTrail 是 BloodHound CE 的 DAWGS 图驱动：以打补丁的 Docker 镜像安装，将图以压缩数组形式驻留内存，写入先落 PostgreSQL 再同步到内存副本，无法保证与 PostgreSQL 结果一致的查询回退给 PostgreSQL。面向在大型 AD 环境下运行 BloodHound 的使用者，要求 v9.6.0+ 的 compose 部署；代价是额外内存占用，无法追踪的写操作会触发回退模式。",
+   "highlights": [
+    "以 DAWGS 驱动（名为 bloodtrail）接入，不修改 BloodHound 的摄取、分析、API 与 UI",
+    "内存副本包含邻接表、节点属性与索引，写入先经 PostgreSQL 再以不可变增量同步",
+    "支持快照落盘加速重启，并带有 install/status/verify/rollback 命令的安装 CLI"
+   ],
+   "use_cases": [
+    "大型 Active Directory 环境下缩短 BloodHound 查询延迟",
+    "在普通硬件上运行 BloodHound CE 并降低多跳路径查询超时",
+    "需要可回滚、可验证的图存储层替换部署"
+   ]
+  },
+  "sha": "650efe8d67f0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "28196e3ead28": {
+  "identity": {
+   "one_liner": "本地优先的跨平台数据库桌面工作台，支持自然语言经 AI 生成 SQL 查询",
+   "review": "KamehaDB 是基于 Wails（Go 后端 + React 19 前端）的本地优先桌面数据库工作台，面向需要在单一应用中管理多种数据库的开发者。它连接 PostgreSQL、MySQL、SQLite、MongoDB、Redis 等 10 种引擎，提供 schema 浏览、AI 生成查询（读取真实 DDL，生成结果需人工确认、不自动执行）、快照对比与迁移 DDL 生成，并通过只读 MCP 服务器供本地 AI 客户端查询。元数据存于本地 SQLite，无托管代理与遥测；macOS 版为 ad hoc 签名未公证。",
+   "highlights": [
+    "连接 PostgreSQL、MySQL、MariaDB、SQLite、SQL Server、Oracle、ClickHouse、DuckDB、MongoDB、Redis 共 10 种引擎",
+    "AI 聊天读取实际 DDL、索引与约束生成 SQL、MongoDB pipeline 和 Redis 命令，支持 OpenAI、Ollama（本地/云）、9Router、DeepSeek、Gemini 多提供商，生成结果仅展示供确认，不自动执行",
+    "内置只读 MCP 服务器，绑定 127.0.0.1 并用 bearer token 鉴权，拒绝写语句与含 $out/$merge 的聚合"
+   ],
+   "use_cases": [
+    "在单一桌面应用中浏览、查询和管理多种异构数据库（SQL、文档、缓存）",
+    "通过 AI 辅助将自然语言转换为 SQL/MongoDB 查询，且需保留人工审查环节",
+    "本地 AI 客户端（Codex、Claude Code 等）经只读 MCP 接口检查 schema 并执行受限查询"
+   ]
+  },
+  "sha": "28196e3ead28",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55b600219a96": {
+  "identity": {
+   "one_liner": "SQLite 3.53.0 的 Free Pascal 移植版，目标 x86-64 Linux",
+   "review": "pas-sqlite3 将 SQLite 3.53.0 从 C 逐行移植为 Free Pascal（FPC 3.2.2+）实现，目标平台为 x86-64 Linux。它不是 libsqlite3.so 的封装，而是自带 pager、B-tree 与 VDBE 的纯 Pascal 引擎，目标是磁盘格式与查询行为对齐 C 参考实现。适合无 C 工具链的嵌入式场景及学习研究用途；部分能力（如共享缓存、运行时扩展加载、mmap）尚未提供。",
+   "highlights": [
+    "提供自有 pager、B-tree 和 VDBE，打开数据库、解析 SQL、生成并执行 VDBE 字节码",
+    "以 C 参考库为对照，进行字节级 .db 文件、查询结果和 VDBE 字节码的差分验证",
+    "附带回退测试门（Test* 二进制）和上游 Tcl 测试套件驱动器"
+   ],
+   "use_cases": [
+    "无法使用 C 工具链的嵌入式 Free Pascal 项目",
+    "SQLite 内部机制（VDBE、B-tree、pager）的学习与研究",
+    "通过差分探针对 SQLite 行为进行验证与硬化测试"
+   ]
+  },
+  "sha": "55b600219a96",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d0ad84e049ca": {
+  "identity": {
+   "one_liner": "自托管的共享开支分摊记录工具，用于计算多币种下谁欠谁",
+   "review": "Balancia 是一个开源（AGPL-3.0）的共享开支记录应用，面向旅行、合租、家庭等多人共同支出场景。支持精确/百分比/份额/均分四种分摊方式、多币种分组、多付款人、定期收支与收据存储。以 Next.js 与 PostgreSQL 实现的自托管 Web 应用（PWA），提供 Docker bootstrap 脚本安装，亦可使用官方托管版；支持导入 Splitwise CSV/JSON 导出并以 JSON/CSV/Excel 导出数据。",
+   "highlights": [
+    "分摊方式包含均分、精确金额、百分比与加权份额，金额以整数最小货币单位存储；多币种可分别结算或按记录时汇率折算",
+    "访客可通过可撤销链接参与记账而无需注册；支持接入 MCP 协议的 AI 助手查询或录入账目",
+    "自托管仅需 Docker 与 Compose 插件，bootstrap.sh 安装脚本生成配置与密钥，运行应用与 PostgreSQL 两个容器"
+   ],
+   "use_cases": [
+    "朋友多人、多币种旅行费用的记录与结算",
+    "合租者分摊房租、水电与日用开支",
+    "从 Splitwise 导出文件迁移现有账目数据"
+   ]
+  },
+  "sha": "d0ad84e049ca",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b4c21cf184fc": {
+  "identity": {
+   "one_liner": "自托管数据库备份恢复平台，CLI 加 Web 面板，age 加密远程备份。",
+   "review": "DBRaft 是一个开源自托管平台，提供数据库备份、恢复和 PostgreSQL 掩码迁移功能。它以单个 Go 二进制（CLI）与 Next.js Web 面板运行，支持 PostgreSQL/Neon/Supabase、MongoDB、SQLite、MySQL/MariaDB。远程上传在离开主机前经 age 加密，并附带 HMAC-SHA256 签名的清单；恢复前校验完整性，且只允许恢复到空目标库。安装可通过 go install 或预编译的 Linux/macOS 二进制，Web 面板需 Node 22.13+ 及各数据库原生客户端工具。",
+   "highlights": [
+    "支持 PostgreSQL、MongoDB、SQLite、MySQL/MariaDB 等数据源的本地导出与恢复，远程存储支持 S3 兼容服务、Google Drive 和 rclone",
+    "远程备份在上传前经 age 加密，读取回验证大小与 SHA-256，并生成 HMAC-SHA256 签名清单",
+    "内置调度器（cron 与 Go 间隔、IANA 时区）、保留策略预览、webhook 告警和清单密钥轮换 keyring"
+   ],
+   "use_cases": [
+    "需要将数据库备份加密后存放到自带存储（S3、Google Drive、rclone）的场景",
+    "通过 CLI 离线执行本地导出、清单校验和解密恢复的操作流程",
+    "带数据掩码和检查点续传的 PostgreSQL 迁移流程（含切换与回滚）"
+   ]
+  },
+  "sha": "b4c21cf184fc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "82b5512c3c4c": {
+  "identity": {
+   "one_liner": "基于 FSRS 间隔重复的开源背单词网站，AI 离线填充词条资料",
+   "review": "这是一个面向中文英语学习者的背单词网站，采用 Next.js 15 + Prisma + PostgreSQL 构建，MIT 许可且代码与数据一同开源。用户从内置词库或导入词表选词，每日按队列学习并以「认识/模糊」打分，由 FSRS 算法安排复习；词条的例句、搭配、词源等资料由 AI 离线预生成并全局共用。跑步模式可将当日词汇拼接为音频循环播放，支持熄屏与锁屏控制。可通过 docker compose up -d 一键自部署，首次启动约 5-10 分钟导入词条数据包与 ECDICT 词典；发音音频随用随合成（Edge-TTS），不随仓库分发。仅中文界面，登录采用邮箱验证码。",
+   "highlights": [
+    "FSRS 间隔重复调度复习，四色状态（已掌握/学习中/未开始/未加入）表示单词进度",
+    "内置词条数据包含 2.8 万词的词典字段（ECDICT）与 AI 生成的义项、例句、搭配、词族、助记、词源等资料，以及 227 个同类词类别",
+    "跑步模式把当日词汇、释义与例句拼成整段音频循环播放，熄屏不停，支持锁屏、耳机线控与桌面快捷键；支持 Docker 部署与后台管理"
+   ],
+   "use_cases": [
+    "需要按间隔重复计划系统背单词的英语学习者",
+    "跑步、通勤等不便看屏幕时通过音频循环听词复习",
+    "想用 Docker 自部署一套私有背单词服务或复用其开源词条数据的开发者"
+   ]
+  },
+  "sha": "82b5512c3c4c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2fd779a6db02": {
+  "identity": {
+   "one_liner": "基于 Three.js 的 3D 军事风格多厅 AI 代理管理平台，单一 SQLite 库统一存储。",
+   "review": "该项目提供一个开源平台，用于在 3D 军事基地界面中管理多个 AI 代理：代理、军衔、大厅、共享与独立记忆、看板、审批队列、Telegram 管理及用量数据均存于单一 office.db（SQLite WAL + FTS5）。用户可在界面直连并验证 OpenAI、Claude、Gemini、Ollama 等多种 API。Docker/uvicorn 运行，端口 8000，无 API 密钥时以 Demo 模式运行，MIT 许可。",
+   "highlights": [
+    "基于 Three.js 提供多大厅 3D 军事基地界面（HQ、情报研究、开发运维、通讯增长及自定义大厅），代理以 3D 士兵模型呈现并在下达命令时执行敬礼动画",
+    "使用单一 SQLite 数据库（WAL + FTS5）统一存储代理、记忆、看板、审批队列、Telegram Hub 与用量数据；遇 429/配额错误时自动切换备用提供商，并支持可选的跨模型互审",
+    "界面内直连并实时验证 OpenAI、Claude、Gemini、DeepSeek、Groq、Ollama、vLLM 及任意 OpenAI 兼容 API；API 密钥与机器人令牌在响应中以 *** 掩码显示"
+   ],
+   "use_cases": [
+    "需要统一界面集中管理多个 AI 代理及其记忆、任务看板与审批流程的个人或小团队",
+    "将 Telegram 账号与机器人绑定到特定 AI 代理、在统一群组内路由命令的场景",
+    "在本地以 Demo 模式无密钥试用，或通过 Docker 部署多提供商 API 连接中心"
+   ]
+  },
+  "sha": "2fd779a6db02",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8b8e67330d96": {
+  "identity": {
+   "one_liner": "面向小型航空公司的模块化开源航空货运管理系统，覆盖订舱至交付全流程",
+   "review": "SkyCargo OSS 是面向低成本和小型航空公司的开源货运管理系统，覆盖代理订舱、e-AWB（FWB/FHL）、货站收运、ULD 与配载、进口交付等环节，内置 M/N/Q 运价引擎和 C-IMP/SSIM 消息处理。技术栈为 Bun 与 Next.js，含 RBAC 多角色门户与 OpenAPI 接口，通过 sh scripts/setup.sh 可一键完成安装并生成演示数据。",
+   "highlights": [
+    "实现 IATA Res 600a 完整 AWB 元素集、序列号 mod 7 校验位及 e-AWB（FWB）签发与 CCA 更正",
+    "包含 M/N/Q 运价引擎、体积重量计算、 valuation charge 及按代理合同价计费",
+    "支持 SSIM（SSM/ASM）解析导入生成航班、C-IMP 消息交换（FSU/FWB/FHL/FFR/FMA）及 NOTOC 危险品文件生成"
+   ],
+   "use_cases": [
+    "低成本或小规模航空公司搭建货运订舱、AWB 签发与航班配载的操作平台",
+    "地面代理（GHA）处理货站收运、ULD 组装与进口交付流程",
+    "需要接入 SSIM 航班计划与 C-IMP 货运报文的环境用于报文处理与对账计费"
+   ]
+  },
+  "sha": "8b8e67330d96",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0bd70a5cb384": {
+  "identity": {
+   "one_liner": ".NET 内嵌加密事件溯源库，单 SQLite 文件存储、支持精确重放",
+   "review": "Metatron 是面向 .NET 10 的事件溯源库，以进程内单个加密 SQLite 文件为存储，无需数据库服务器或网络。状态由追加式事件日志计算得出，支持精确重放、时间旅行、哈希链防篡改和按流密钥销毁（crypto-shredding）。适用于 AI agent 记录、游戏存档和桌面应用，README 明确其不适用于多机共享写入的服务器场景；项目处于 0.x 版本，加密设计未经第三方审计。",
+   "highlights": [
+    "仅追加的加密事件日志，密钥存于 Windows/macOS/Linux 操作系统密钥库，支持 keyed hash chain 检测事件被篡改或删除",
+    "支持从事件精确重建状态到当前或任意过去时点（time travel），并提供快照、检查点、upcaster 旧事件转换与并发写入仲裁",
+    "提供命令行只读日志检查器、无数据库的测试替身包，以及压缩/快照截断/冷归档等日志维护功能"
+   ],
+   "use_cases": [
+    "AI agent 开发：记录 agent 每一步操作，重放验证到第 N 步时其所知信息，变更导致重放不一致时使测试失败",
+    "游戏开发：以日志作为加密存档文件，逐事件重放定位不可复现的 bug，并实现 undo、kill cam、回看任意回合状态",
+    "桌面/GUI 应用：将用户操作记录为事件并从事件计算状态，重放用户会话定位缺陷，同时获得审计轨迹与磁盘加密数据"
+   ]
+  },
+  "sha": "0bd70a5cb384",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2c31b42600c0": {
+  "identity": {
+   "one_liner": "面向 AI 编码代理的本地持久记忆与检索服务，用 MCP/REST/CLI 返回带出处的片段。",
+   "review": "为 AI 编码代理提供本地记忆与检索服务：索引项目 Markdown 文档、决策日志和外部工具生成的代码图文件，对问题返回带文件、行号与标题的片段。通过 MCP、REST 或 bin/mem 命令行接入，数据存于本机 PostgreSQL+pgvector 和两个 llama.cpp 模型。限制：仅索引 Markdown，代码图需单独工具构建，仅在 Apple Silicon macOS 上实测过，需约 2 GB 磁盘与 Docker。",
+   "highlights": [
+    "提供 MCP、REST 和命令行 bin/mem 三种接入方式，每次回答前按内容哈希增量更新索引",
+    "并行运行全文、代码标识符（含模糊拼写）、语义嵌入和代码图四种搜索，按排名合并并经第二模型重读生成短答案",
+    "数据不离开本机：PostgreSQL 与服务只绑定 127.0.0.1，回答会标注索引陈旧或未找到等情况"
+   ],
+   "use_cases": [
+    "让 AI 编码代理以一次问答替代多轮 grep 与整文件读取来获取项目上下文",
+    "为新会话快速提供项目文档章节、决策记录和代码位置等当前上下文",
+    "在本机同时服务多个项目，每个项目用一个独立设置文件接入与移除"
+   ]
+  },
+  "sha": "2c31b42600c0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff0caacda936": {
+  "identity": {
+   "one_liner": "GitHub 个人资料仓库，展示作者介绍与学习笔记合集",
+   "review": "这是 damonwu 的 GitHub Profile 仓库，用于在个人主页展示信息。README 包含作者简介（悉尼软件工程师）、一个指向 dameng.vercel.app 的 curl 命令、语言工具列表，以及五类持续更新的个人笔记合集（系统设计、编码模式、SOLID、Kubernetes CKAD 等），并说明当前正在学习 Bash 与 Next.js。",
+   "highlights": [
+    "提供个人主页 README，包含作者简介与语言工具清单",
+    "收录五类笔记合集：系统设计、随机笔记、编码模式、SOLID 原则、Kubernetes CKAD",
+    "标注当前学习内容：Bash 与 Next.js（含对应仓库链接）"
+   ],
+   "use_cases": [
+    "作为 GitHub 个人资料页展示",
+    "查阅作者公开的系统设计与 Kubernetes 等学习笔记"
+   ]
+  },
+  "sha": "ff0caacda936",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

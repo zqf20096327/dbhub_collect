@@ -3914,5 +3914,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "30ba3c13924d": {
+  "identity": {
+   "one_liner": "TypeORM 扩展库，提供数据库创建/删除、漂移检测、锁与数据播种工具",
+   "review": "typeorm-extension 是 Node.js 下基于 TypeORM（peer 依赖 ^1.1.3，需 Node ≥22，ESM-only）的扩展库，用于补充数据库部署边缘操作：创建/删除数据库、检测实体元数据与实际 schema 漂移、数据库级迁移锁、实体行写锁、按驱动识别唯一键冲突错误，以及基于 seeder 类与工厂的数据播种。提供 CLI（db create/drop/drift、seed run/create）与编程 API，覆盖 postgres、mysql、mssql、mongodb、better-sqlite3 等多种驱动。适合需要统一处理多方言数据库初始化与测试数据填充的 TypeORM 项目。",
+   "highlights": [
+    "提供 createDatabase/dropDatabase 编程 API 与 db create/drop CLI，支持 postgres、cockroachdb、mysql、mariadb、mssql、oracle、mongodb、better-sqlite3 八种驱动",
+    "提供 withDatabaseLock、withLockedEntity、assertSchemaMatchesMetadata 及 isDatabaseUniqueViolationError 等工具，处理迁移并发、行级读写竞争、schema 漂移与各驱动的错误码差异",
+    "提供 seeder 类与工厂机制，通过 seed run/create CLI 执行与生成种子文件，可配置为每个 seeder 仅运行一次"
+   ],
+   "use_cases": [
+    "部署流程中在首次连接前统一创建数据库（如发布步骤执行 db create --synchronize no，随后副本各自跑迁移）",
+    "多副本同时启动的服务的迁移互斥与 schema 漂移检查（CI/CD 中用 db drift 使部署失败并列出差异语句）",
+    "为开发与测试环境生成并执行可重复运行的数据种子（配合 faker 等工厂库）"
+   ]
+  },
+  "sha": "30ba3c13924d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6c1efb54bc12": {
+  "identity": {
+   "one_liner": "基于 asyncio 和 Redis 的分布式任务队列，重写自 arq 并内置 Web 界面",
+   "review": "ReArq 是一个由 asyncio 和 Redis 构建的分布式任务队列，从 arq 重写而来。它支持延迟任务、定时任务和异步任务，内置 Web 界面与分布式任务锁（同一任务同时只运行一次）。适用于需要在 Python 异步应用（如 FastAPI）中运行任务队列的团队，要求 Redis ≥ 5.0，支持 MySQL 或 PostgreSQL 后端，许可证为 MITNC-1.0。",
+   "highlights": [
+    "支持延迟任务、cron 定时任务和异步任务",
+    "内置 Web 界面和 REST API 文档（/docs），可作为 FastAPI 子应用挂载",
+    "内置分布式任务锁，使同一任务同一时间只运行一次，worker 可同时消费多个队列"
+   ],
+   "use_cases": [
+    "在 FastAPI 等异步 Web 应用中集成后台任务处理",
+    "需要定时/延迟执行任务的调度场景",
+    "通过内置 Web 界面查看 dashboard、worker、任务、job 与结果的运维场景"
+   ]
+  },
+  "sha": "6c1efb54bc12",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "375b7e436178": {
+  "identity": {
+   "one_liner": "将 SQLite3 源码内嵌编译的 Unreal Engine 5 数据库插件",
+   "review": "CISQLite3 是面向 Unreal Engine 5 的 SQLite3 插件，基于 SQLite3UE4 改造，将 sqlite3 源码直接并入模块代码编译，省去 ThirdParty 集成和预编译库步骤。需 C++ 项目才能触发自动编译，可放在项目 Plugins 或引擎 Plugins 目录。目前仅在 Windows x64、UE 5.7 上通过编译测试，Android 等平台尚未复测。",
+   "highlights": [
+    "将 sqlite3 源码直接集成到模块中，随项目编译链接，无需预编译库",
+    "支持安装为项目插件（Plugins/CISQLite3）或引擎插件（Engine Plugins 目录）",
+    "提供 C++ API（SQLiteDatabase.h）用于在 Actor 等类中操作数据库"
+   ],
+   "use_cases": [
+    "UE5 C++ 项目需要本地 SQLite 数据读写",
+    "希望避免 ThirdParty 模块与预编译流程的插件集成",
+    "以源码形式编译以尝试覆盖多平台目标（需自行验证）"
+   ]
+  },
+  "sha": "375b7e436178",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6be210a7187": {
+  "identity": {
+   "one_liner": "便携式开源本地 Web 开发环境，单文件夹集成 Apache/Nginx、PHP、数据库与 Node.js",
+   "review": "Portly 是面向 Windows、macOS 和 Linux 的本地 Web 开发环境，无需安装器，从单一文件夹运行 Apache/Nginx、PHP、MySQL/MariaDB、PostgreSQL、MongoDB、Redis、Node.js 等服务。www 下每个文件夹自动映射为本地域名，支持从 Laragon、XAMPP 等环境迁移项目和数据库。应用基于 .NET Framework 4.8 构建，另有支持 Windows 7 的 Legacy 版本。",
+   "highlights": [
+    "便携式设计：默认不写入 Windows 服务和注册表，可从 U 盘运行，删除文件夹即可卸载",
+    "支持每个站点独立 PHP 版本、17 个 PECL 扩展一键安装、本地根 CA 为每个站点签发证书",
+    "通过 QR 码局域网共享项目，或经 Cloudflare 隧道发布到互联网，支持密码和时限控制"
+   ],
+   "use_cases": [
+    "在本地运行 PHP、Node.js 项目（如 Laravel、WordPress），含一键 WordPress（WP-CLI）",
+    "从 Laragon、XAMPP、WampServer 等本地环境迁移项目和数据库",
+    "在手机或平板上通过局域网 QR 码预览正在开发的站点"
+   ]
+  },
+  "sha": "c6be210a7187",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8a30020daa0": {
+  "identity": {
+   "one_liner": "基于 Node.js 与 PostgreSQL 的开源 AI 电商引擎，提供订阅与结账契约。",
+   "review": "OpenLup 是 Apache-2.0 协议的 TypeScript 包集合，用于在自有代码库中搭建实物商品订阅电商，覆盖结账、目录、续订、催款和履约流程。它面向使用 AI 编码代理开发、以订阅为核心业务的团队；安装需 Node 24 与 npm 11.19.0，通过 npm 按精确版本安装 @openlup/* 包。README 明确指出单一商品店铺无需使用它，且不支持从源码检出安装。",
+   "highlights": [
+    "提供订阅激活、按冻结条款自动续订、支付重试、催款与恢复链接，以及暂停、跳过、恢复等自助操作",
+    "结账由服务端生成报价，支持访客下单、支付尝试准备与对账；目录、定价与税务功能运行在 PostgreSQL 上",
+    "包含 openlup-context 代理工具（搜索、升级影响分析、doctor、agent-rules 同步与 MCP 服务器），运行时拒绝携带稳定机器可读代码"
+   ],
+   "use_cases": [
+    "基于订阅销售的实物商品 D2C 业务，如耗材、补装、订阅盒",
+    "由 AI 编码代理在自有仓库中开发并维护的商店应用",
+    "需要发货对齐、库存预留、发票开具与更正等订阅周期配套流程的团队"
+   ]
+  },
+  "sha": "d8a30020daa0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "988eaece7b83": {
+  "identity": {
+   "one_liner": "Ballerina 数据服务库，将数据库表以 REST/GraphQL CRUD API 形式暴露",
+   "review": "该包是 Ballerina 平台的 data service 运行时库，与 bal persist 工具配合，从 persist 模型生成无需手写服务代码的 CRUD API。核心包含 @dataservice:Expose 注解（选择暴露的实体、允许的操作及 scope）与协议无关运行时（支持过滤、排序、分页等）。数据存储支持 mysql、mssql、postgresql 和 h2。适用于 API 即数据库表本身的场景；含自定义业务逻辑或跨实体操作时需自行编写服务调用生成的 persist 客户端。从源码构建需 JDK 25。",
+   "highlights": [
+    "@dataservice:Expose 注解选择暴露的实体、操作及其 scope，@dataservice:ReadOnly、@dataservice:Immutable、@dataservice:Internal 控制字段级行为",
+    "编译器插件在模型编辑与 bal persist 生成时检查注解",
+    "提供协议无关运行时，实现过滤、排序、分页、fields、关系读取、值转换与错误体"
+   ],
+   "use_cases": [
+    "将现有数据库表直接暴露为 REST 或 GraphQL CRUD API（经 bal persist pull 从表生成模型）",
+    "从 persist 模型快速生成带过滤、排序、分页和认证 scope 的数据 API",
+    "在同一包内以另一 base path 将生成的 data service 与自定义 http/graphql 服务挂载到同一 dataserviceListener 上共用一个端口"
+   ]
+  },
+  "sha": "988eaece7b83",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3ed9533bf44": {
+  "identity": {
+   "one_liner": "Lean 4 标准库扩展集，移植外部生态概念并复用核心库",
+   "review": "linen 是面向 Lean 4 的标准库补充库，将 Haskell 等生态中的概念移植进来，已有核心等价物的部分一律替换为核心实现。它包含可扩展效果系统、带状态索引的资源管理、光学库、网络协议栈（HTTP/1.1-3、TLS、WebSockets）、类型化 HTML/CSS、DataFrame 及 PostgreSQL/SQLite/DuckDB 数据库绑定等 827 个模块。递归均为结构化或带终止证明，测试通过 lake test 运行。",
+   "highlights": [
+    "包含 827 个模块与 512 个编译期定理，11764 条 #guard 指令，通过 lake test 运行测试",
+    "提供可扩展效果系统（Eff），FileSystem/HTTP/PostgreSQL 效果以 Capability 值索引，在编译期约束效果参数",
+    "实现 HTTP/1.1 客户端、通过 146 项 h2spec 一致性测试的 HTTP/2 服务器、HTTP/3 线格式、TLS 1.2/1.3 与 WebSockets；QUIC 客户端/服务器为抛出异常的桩"
+   ],
+   "use_cases": [
+    "需要在 Lean 4 中使用 mtl 风格 Reader/State/Except、extensible effects 或 lens 风格光学的函数式开发",
+    "构建需要在类型层面约束资源生命周期与权限边界的网络应用（套接字、TLS、HTTP、数据库连接）",
+    "需要类型化 HTML/CSS 生成、CSV/DataFrame 处理或 SQLite/PostgreSQL 数据访问的 Lean 项目"
+   ]
+  },
+  "sha": "b3ed9533bf44",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "53bc2eae6c9f": {
+  "identity": {
+   "one_liner": "面向 AI 代理的数据库查询网关，通过 MCP 审批机制控制 SQL 执行",
+   "review": "Gatekeeper 以 Beekeeper Studio 插件和 npm 上的 MCP 服务器形式提供，用于让 AI 代理在人工审批下执行 SQL。代理经 MCP 提交查询，已批准的查询在用户已有的 Beekeeper Studio 连接上运行，代理不接触数据库凭据。Auto mode 仅支持部分 PostgreSQL SELECT，写操作始终需要人工批准。README 注明 1.3.0 为最终功能版本，后续仅发布修复。",
+   "highlights": [
+    "代理经 MCP 提议 SQL，查询在用户已有的 Beekeeper Studio 连接上执行，代理不获取数据库凭据",
+    "Auto mode 在本地检查后将部分 PostgreSQL SELECT 交给用户选定的评估器，读取结果行不发送给评估器",
+    "写操作始终需要人工批准，审计日志记录每条决策及评估器答复"
+   ],
+   "use_cases": [
+    "使用 Claude Code、Codex、OpenCode 等 MCP 客户端执行数据库查询的 AI 代理工作流",
+    "需要人工审查代理查询并审批写操作的场景",
+    "在保留数据库凭据的前提下让代理获取查询结果"
+   ]
+  },
+  "sha": "53bc2eae6c9f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a0b16f47668f": {
+  "identity": {
+   "one_liner": "本地优先的个人健康记录系统，SQLite 存储并由 AI 助手对话式录入数据。",
+   "review": "该项目用 Python 标准库实现健康数据 CLI，将体重、饮食、训练记录写入本地 SQLite，并自动生成 Obsidian Markdown 总览和交互式 HTML 看板。内置 AGENTS.md 协作规范，配合 Claude Code 等 AI 助手可通过对话或饭菜照片自动录入。面向健身、减脂人群，支持小米运动健康 CSV 导入与 Excel 导出；作者声明不构成医疗建议。",
+   "highlights": [
+    "核心 CLI 约 2000 行，仅依赖 Python 3.10+ 标准库，数据全部保存在本地",
+    "由 SQLite 单一数据源自动生成 Obsidian 兼容的 Markdown 总览与交互式 HTML 看板，支持 7 日均重曲线、热量/蛋白质等多维图表",
+    "内置小米运动健康 CSV 导入、Excel 导出/迁移及数据库滚动备份命令"
+   ],
+   "use_cases": [
+    "减脂、增肌人群的日常体重、腰围、饮食与训练记录",
+    "搭配 Antigravity/Claude Code/Cursor 等 AI 助手，以对话或照片方式低摩擦录入健康数据",
+    "从小米运动健康迁移历史数据，或在 Obsidian 中浏览本地健康档案"
+   ]
+  },
+  "sha": "a0b16f47668f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea21860df1cd": {
+  "identity": {
+   "one_liner": "Auditstream 的 TypeScript SDK，通过 AsyncLocalStorage 将操作者附加到 SQL 供数据库触发器记录审计",
+   "review": "auditstream-js 是开源数据库审计引擎 Auditstream 的 TypeScript SDK，包含 @auditstream/node、@auditstream/prisma、@auditstream/drizzle 三个 ESM 包。应用代码不直接写审计行，而是通过 AsyncLocalStorage 传播当前操作者并附加到 SQL 注释，由数据库捕获触发器记录执行者，支持用户、服务和 AI 代理（onBehalfOf）。迁移和捕获触发器由 Rust 引擎的 auditstream CLI 生成，需在非池化连接上应用。要求 Node.js 22.12+、PostgreSQL 15-19，遵循 spec-v0.2.1 规范。",
+   "highlights": [
+    "提供 @auditstream/node、@auditstream/prisma、@auditstream/drizzle 三个 ESM-only、运行时零依赖的包，统一随 Changesets fixed 组发布",
+    "通过 AsyncLocalStorage（audit.as()/audit.current()）将操作者传播到 pg、postgres.js、Neon HTTP 驱动包装器及 Prisma、Drizzle ORM 集成，支持 onBehalfOf 委托 AI 代理",
+    "提供应用事件 audit.log()、记录查询 audit.history()、键集分页 audit.query() 及导出记录解析 parseExportRecord()，并附带 Express、Hono、Next.js 集成与符合 spec-v0.2.1 的 conformance 测试"
+   ],
+   "use_cases": [
+    "使用 Prisma 7 或 Drizzle（0.45/1.x）的 Node.js/TypeScript 应用，需要在 PostgreSQL 中记录数据库操作的执行者",
+    "带有 Express、Hono 或 Next.js 的 Web 服务，需将请求上下文中的用户或服务身份传播到 SQL 层审计",
+    "涉及 AI 代理委托操作（onBehalfOf）或多租户场景，需要池化连接安全的操作者归因"
+   ]
+  },
+  "sha": "ea21860df1cd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6b2a9d5db7eb": {
+  "identity": {
+   "one_liner": "基于 Telegram Serverless 的 Telegram 机器人与 Mini App 启动模板（Node.js ESM）",
+   "review": "该仓库是一个 Telegram 机器人与 Mini App 启动模板，面向想在 Telegram Serverless 上托管机器人的开发者。它基于纯 JavaScript（Node.js ESM，>=20），运行在 V8 隔离环境中，使用 @tgcloud/cli 部署，内置 SQLite、KV、缓存与任务组件。代码以 tgcloud/ 目录组织，限制 npm 包与 Node 内置模块，仅支持相对 .js 导入。附 22 个离线 node:test 测试、AGENTS.md 等 AI 助手文档及 grammY/Telegraf 迁移指南，MIT 协议。",
+   "highlights": [
+    "内置限速门控与 SQLite Outbox 机制处理 Telegram Bot API 限速（1/s 每聊天、429 retry_after）",
+    "提供 sdk/kv 按对话（chatId, userId）存储的多步向导会话，含 TTL 与 /cancel 支持",
+    "包含 /donate（Telegram Stars）、/broadcast、/export 等演示模块与 Mini App 验证端点，附 22 个离线测试"
+   ],
+   "use_cases": [
+    "在 Telegram Serverless 上零服务器托管生产机器人与 Mini App",
+    "构建多步交互向导、定时提醒、广播与支付（Stars）功能的机器人",
+    "为 AI 编码助手提供带离线测试与代理文档的机器人模板起点"
+   ]
+  },
+  "sha": "6b2a9d5db7eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e227acf5fa8": {
+  "identity": {
+   "one_liner": "Rust 单二进制 AI 智能体记忆引擎，融合 BM25/向量混合检索与双时态事实存储",
+   "review": "Thaladex 是一个 Rust 编写的单二进制记忆引擎，为 AI 智能体提供情景记忆、双时态事实、PPR 图检索和上下文编译。它通过 MCP 与 Claude、Cursor 等客户端集成，嵌入与重排序可在 CPU、Intel NPU/iGPU 或任意 OpenAI 兼容端点运行，不占用独立 GPU 显存。后端离线时降级到 SQLite FTS5 BM25。以 Apache 2.0 许可发布，当前版本 v0.5.0。",
+   "highlights": [
+    "SQLite FTS5 BM25 与向量余弦经 Reciprocal Rank Fusion（k=60）混合检索，覆盖 Markdown 代码库与情景/事实存储",
+    "双时态事实跟踪（valid_from、valid_until、ingested_at、supersedes_fact_id），支持 as_of 时点查询与矛盾自动合并",
+    "多跳 Personalized PageRank 图扩展、次模 MMR token 预算上下文编译器、SHA-256 哈希链审计账本及内嵌 Web 资源管理器"
+   ],
+   "use_cases": [
+    "为本地 LLM 智能体（Claude Code、Cursor、Codex、OpenCode 等 MCP 客户端）提供跨会话持久记忆",
+    "在 NPU/iGPU/CPU 设备上运行记忆管线，保留独立 GPU 显存给 LLM 推理",
+    "需要 Markdown/代码库索引与带时间有效性、审计链的记忆管理结合的智能体工作流"
+   ]
+  },
+  "sha": "1e227acf5fa8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4cee744f233": {
+  "identity": {
+   "one_liner": "基于 C# WinForms 与 MySQL 的三层架构 ATM/银行业务模拟程序，用于教学。",
+   "review": "X Bank 是一个运行于 Windows 平台的 ATM/银行业务教学模拟项目，采用 Windows Forms 界面层、xbank.dll 业务逻辑层和 MySQL 数据库的三层结构。支持登录、注册、转账、存取款和账户摘要，密码经 PBKDF2 哈希，SQL 使用参数化查询，资金操作在数据库事务内执行。README 明确说明其非真实银行系统，不得用于真实资金或个人数据。",
+   "highlights": [
+    "登录支持三次错误尝试限制，注册含 TC 身份号算法校验、密码规则（8–64 字符，含大小写和数字）及自动账号/IBAN 生成",
+    "密码以随机盐 + PBKDF2（10000 次迭代）哈希存储，全部 SQL 查询参数化，资金操作在数据库事务中执行",
+    "支持 IBAN 或账号转账（双方分别生成交易记录）、存取款（单笔上限 10 亿 TL）及带收支配色与 IBAN 掩码的账户摘要"
+   ],
+   "use_cases": [
+    "学习 C# WinForms 三层应用架构与 MySQL 数据库设计",
+    "学习参数化查询、PBKDF2 密码哈希与数据库事务在桌面应用中的实现方式",
+    "数据库课程或个人练习中演示银行类业务流程（登录、注册、转账、对账）的教学项目"
+   ]
+  },
+  "sha": "a4cee744f233",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

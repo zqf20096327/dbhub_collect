@@ -4328,5 +4328,423 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "0115f38c37e7": {
+  "identity": {
+   "one_liner": "面向开发者的用量计费与计量基础设施，支持云托管与自托管",
+   "review": "Flexprice 是一个面向 AI 与 SaaS 团队的开源计费系统，提供用量计量、积分/预付额度、定价方案、功能权限与订阅发票生成。应用通过 SDK 发送使用事件，平台实时聚合并计费，可对接 Stripe 等支付工具。后端基于 Go，本地运行依赖 PostgreSQL、Kafka、ClickHouse、Redis 与 Temporal。",
+   "highlights": [
+    "提供实时用量事件计量，支持自定义事件类型（API 调用、计算时长等）并聚合计费",
+    "包含预付/促销积分、自动充值、按客户覆写的定价方案与版本管理能力",
+    "支持通过 API 与仪表盘管理功能权限、用量限制，并自动生成发票；提供 Go、Python、JavaScript SDK"
+   ],
+   "use_cases": [
+    "为按用量计费或混合定价（席位+用量+预付积分）的 SaaS/AI 产品搭建计费流程",
+    "在应用中按订阅计划实施功能开关与用量上限控制",
+    "与现有 Stripe/Chargebee 等支付与 CRM 系统组合，同步发票与收入数据"
+   ]
+  },
+  "sha": "0115f38c37e7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ec50aa436172": {
+  "identity": {
+   "one_liner": "基于 SQLite 后端的 Discord 历史归档命令行工具",
+   "review": "discrawl 是一个用 Go 编写的 CLI，用于把 Discord 服务器数据和 Discord Desktop 本地缓存消息归档到本地 SQLite，支持离线搜索、SQL 查询和终端浏览。可通过 bot 同步、缓存读取、Git 快照订阅或远程 Worker 四种来源建立归档；wiretap 仅读取已缓存消息，不是完整账号历史拉取。适合需要持久保存服务器历史或只读访问共享归档的用户。MIT 许可。",
+   "highlights": [
+    "支持四种归档来源：Discord bot 同步、Discord Desktop 缓存读取（wiretap）、Git 快照订阅、远程 Worker 只读访问",
+    "内置 FTS5 全文搜索、只读 SQL 查询和 TUI 浏览，可选语义/混合搜索（需嵌入提供商）",
+    "publish 可写入分片 Git 快照供其他机器 subscribe，快照排除 wiretap 私信和本地失败历史"
+   ],
+   "use_cases": [
+    "将 Discord 服务器历史持久化到本地 SQLite，进行离线搜索与分析",
+    "无凭据读取 Discord Desktop 本地缓存中的消息（含可分类私信，仅存本地）",
+    "通过 Git 快照向无 Discord 凭据的读者分发只读归档，或用 JSON 输出集成到 CI/自动化流程"
+   ]
+  },
+  "sha": "ec50aa436172",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcaadfce88d6": {
+  "identity": {
+   "one_liner": "本地优先的开源桌面研究工作区，以知识库组织文献、笔记与数据",
+   "review": "Nodus Research 是一款本地优先的开源桌面应用，面向高校学术研究、教学与学习场景，通过多个独立 vault（学术、家谱、数据库、学习、教学）组织文献、笔记、数据与课程材料，提供 Zotero 集成、语义搜索与 AI 功能。安装为各平台下载安装包即可，无需配置服务器或注册账号；数据与搜索索引保存在本地，用户可自行决定何时使用在线 AI 提供商或兼容的本地模型。",
+   "highlights": [
+    "提供学术、家谱、数据库、学习、教学五类 vault，分别支持研究语料、GEDCOM 家谱、带类型字段与关联的表格、课程材料与教学管理等场景",
+    "本地优先运行，数据与索引存储在本地计算机；AI 功能需用户授权，可接入在线提供商或本地模型",
+    "提供 Zotero 插件（支持 Zotero 9–11），可对 PDF、EPUB、HTML 附件建立索引并支持跨语言语义检索、证据审计与文档转换、翻译、OCR 等工具集"
+   ],
+   "use_cases": [
+    "学术研究者基于 Zotero 文献构建关联语料库，进行语义检索、论证图谱与写作引用",
+    "家谱研究者记录人物、关系与证据，并导入导出 GEDCOM 数据",
+    "教师与学生管理课程计划、成绩册、阅读材料、笔记与复习测验"
+   ]
+  },
+  "sha": "dcaadfce88d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4d2cd1fc108d": {
+  "identity": {
+   "one_liner": "自托管家庭事务管理应用，整合购物、日历、食谱与预算等功能",
+   "review": "OpenFamily 是一个自托管家庭事务管理应用，包含购物清单、共享日历、任务、食谱、膳食计划、食品储藏和家庭预算等模块，适合想在自有服务器上管理家庭数据的用户。部署提供单容器 Docker 命令、Windows 图形安装器（内置 Node.js 与 PostgreSQL）及三容器 Compose 方案；支持 OpenID Connect 单点登录、家长/子账户角色划分，Android 端以连接自建服务器的客户端形式提供。",
+   "highlights": [
+    "提供购物清单、食品储藏（含条码查询）、共享日历（iCal 导出）、食谱、膳食计划与月度预算（含图表与分类限额提醒）等模块",
+    "提供带个人令牌与 webhook 的 API，并支持与 Home Assistant、Mealie、Tandoor、Grocy、Nextcloud 等应用的数据同步",
+    "支持 Docker 单容器部署、多语言界面（含简体中文）、WebSocket 实时同步与 PWA 离线浏览"
+   ],
+   "use_cases": [
+    "在自有服务器或 NAS 上集中管理家庭日程、采购与预算",
+    "通过 API 或集成与家庭自动化系统（如 Home Assistant）联动",
+    "在厨房平板的 kiosk 模式或电子墨水屏上展示家庭日程"
+   ]
+  },
+  "sha": "4d2cd1fc108d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d1b51fb7bfc": {
+  "identity": {
+   "one_liner": "为 mysql 命令行客户端输出添加彩色着色的 Shell 插件",
+   "review": "mysql-colorize 是一个 Shell 插件，用于为 mysql 客户端的输出添加颜色显示。它支持 Bash 和 Zsh 两种环境：Bash 下通过克隆仓库后 source 脚本启用，Zsh 下可通过 ZPM 或 oh-my-zsh 插件机制加载。README 提示 FreeBSD 或 Mac 用户需安装 GNU sed，表明其着色实现依赖 GNU sed 处理输出。",
+   "highlights": [
+    "提供 Bash 和 Zsh 双平台的安装方式",
+    "支持通过 ZPM 或 oh-my-zsh 插件机制加载",
+    "为 mysql 客户端的表格输出添加颜色"
+   ],
+   "use_cases": [
+    "经常在终端使用 mysql 命令行查看查询结果的开发或运维人员",
+    "使用 oh-my-zsh 或 ZPM 管理插件的 Zsh 用户",
+    "需要在 FreeBSD 或 Mac 等环境配合 GNU sed 运行的场景"
+   ]
+  },
+  "sha": "7d1b51fb7bfc",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "da2c612c590a": {
+  "identity": {
+   "one_liner": "提供虚拟文件系统、网络、JSON6/JSOX 解析与 SQL 驱动的 Node 原生扩展库",
+   "review": "sack.vfs 是一个 Node 原生扩展，除虚拟/物理文件系统接口外，还包含 HTTP(S)/WebSocket 库、JSON6 与 JSOX 流式解析器、Sqlite/ODBC 驱动、TLS 证书生成、进程控制、串口访问等子系统。使用前需 Node、node-gyp 及可用的编译环境，Windows 需 windows-build-tools，Linux 需 uuid 与 unixODBC 开发头文件。适用于希望在 Node 中以单一依赖获取这些底层接口的开发者。",
+   "highlights": [
+    "提供虚拟与物理文件系统接口，可用作 Node fs 替代",
+    "包含 JSON6/JSOX 流式解析器，支持 --experimental-loader 加载 .json6 与 .jsox 文件",
+    "提供 Sqlite/ODBC 数据库驱动，接口为 open 与 do 两个方法"
+   ],
+   "use_cases": [
+    "在 Node 中读写虚拟卷或监控文件变更",
+    "构建带 WebSocket/HTTP 端点的应用并直接读写 Sqlite 或通过 ODBC 连接数据库",
+    "解析 JSON6/JSOX 格式的配置或数据流"
+   ]
+  },
+  "sha": "da2c612c590a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff88368a0589": {
+  "identity": {
+   "one_liner": "基于 SQLite FTS5 的动态记忆层与 MCP 服务器，为 Antigravity 等智能体提供本地持久记忆",
+   "review": "该项目为 Google Antigravity 及 Claude Code、Cursor 等智能体提供本地动态记忆层，数据存于 ~/.gemini/memory.db。它采用 Facts/Episodes/Learnings/Graph 四层记忆模型，结合 FTS5 关键词检索与 sqlite-vec、FastEmbed 的进程内向量检索，通过 RRF 融合排序，无需独立向量数据库或 PyTorch。可通过 CLI、MCP 工具或后台 worker 读写记忆，内置 Web 面板用于查询与监控，参数经 .env 配置。",
+   "highlights": [
+    "提供四层记忆模型（Facts、Episodes、Learnings、Graph Links），支持 MCP 工具进行多语言混合检索、存储与实体关系链接",
+    "使用 SQLite FTS5 与 sqlite-vec、FastEmbed 实现进程内混合检索，通过 RRF 融合 BM25 与向量结果",
+    "包含 CLI、实时 Web 调试面板、防抖后台 worker 及 JEV 相关性门控，自动初始化数据库并支持后台任务路由"
+   ],
+   "use_cases": [
+    "为 Antigravity、Claude Code、Cursor 等智能体配置长期记忆的读取与写入",
+    "通过 Telegram Bot 或 crontab 定时任务实现对话的自动化后台记忆提取",
+    "本地多语言知识事实、经验规则与实体关系的管理和检索"
+   ]
+  },
+  "sha": "ff88368a0589",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4c338811c027": {
+  "identity": {
+   "one_liner": "基于 .NET 后端与 React 前端的社交媒体软件",
+   "review": "Frost 是一个社交媒体软件，后端使用 .NET（含 BFF 项目与 EF Core 数据库迁移），前端为 React Web 应用，依赖 PostgreSQL 存储数据，支持 OAuth2 和 REST API。README 主要以日语说明开发环境搭建：提供 PowerShell 脚本生成 .env、docker compose 启动 PostgreSQL 与 Mailpit、dotnet test 运行测试。设计文档未公开，采用 MIT 许可证。",
+   "highlights": [
+    "后端基于 .NET SDK 10，使用 Entity Framework 管理数据库迁移，前端基于 React 与 Node.js",
+    "提供 PowerShell 脚本自动生成 .env 并生成随机数据库密码，通过 Docker Compose 启动 PostgreSQL 与 Mailpit",
+    "测试使用独立数据库（如 frost_test_core、frost_test_bff），不影响开发数据；项目采用 MIT 许可证"
+   ],
+   "use_cases": [
+    "开发者本地搭建并运行该项目进行学习或二次开发",
+    "需要集成 OAuth2 认证与 REST API 的社交类 Web 应用开发参考",
+    "基于 PostgreSQL 与 .NET/React 技术栈构建社区类应用"
+   ]
+  },
+  "sha": "4c338811c027",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6321f38b657d": {
+  "identity": {
+   "one_liner": "面向 AI agent 的 MFL 语言，逐行声明语法，经 C 编译为单个原生二进制。",
+   "review": "machin 是一种面向 AI agent 编写场景的 MFL 语言：每行一个声明、无类型标注，编译时经由 C 生成静态原生二进制，内置 HTTP 服务器与 SQLite。安装提供脚本或静态二进制两种方式，构建程序需系统存在 C 编译器（默认 cc）。其自举编译器位于 selfhost/ 目录，CI 在每次推送时验证字节级一致的定点重建。",
+   "highlights": [
+    "支持 TCP/TLS/WebSocket 网络内置、SQLite builtin 及纯 MFL 实现的 Postgres/MySQL/Redis/MongoDB 客户端，编译产物为单个静态原生二进制",
+    "提供并发（goroutines、channels、select、arena GC）、加密（SHA-256、Ed25519、AES-GCM 等）、图像编解码与 C FFI extern 块",
+    "编译器以 machin 自身实现（selfhost/，约 4k 行），CI 强制执行字节级自举定点、415 程序 codegen oracle 差异检查"
+   ],
+   "use_cases": [
+    "编写 REST + SQLite 服务并编译为单文件静态二进制部署",
+    "由 AI agent 生成和编辑源码，配合 machin guide 输出版本精确的语言目录 JSON",
+    "通过 MCP 服务器（mcp.src，stdio JSON-RPC）将程序工具暴露给 MCP host"
+   ]
+  },
+  "sha": "6321f38b657d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f490a34f83f5": {
+  "identity": {
+   "one_liner": "Windows Forms 桌面简历编辑器，SQL Server 存储，支持 PDF/Word 导出",
+   "review": "这是一个基于 C# 和 Windows Forms 的桌面简历编辑器，使用 SQL Server 数据库存取数据。它为需要离线管理简历的用户提供多种布局、自动保存、JSON 导入导出以及 PDF 和 DOCX 导出功能，界面支持英文和土耳其文。项目基于 .NET 7.0 构建，采用 GPL 3.0 许可证，开发重心已转移至 MAUI 版本仓库。",
+   "highlights": [
+    "支持为一人保存多份简历，提供多种布局并具备自动保存功能",
+    "可导出 PDF 或 Word（docx）文件，简历数据支持 JSON 格式导入导出",
+    "简历内容涵盖姓名、联系方式、工作经历、教育、技能、语言、证书和照片等字段，UI 提供英文与土耳其文"
+   ],
+   "use_cases": [
+    "在 Windows 桌面环境离线创建和编辑多份简历",
+    "将简历导出为 PDF 或 DOCX 文件用于打印或投递",
+    "通过 JSON 文件在不同环境间备份或迁移简历数据"
+   ]
+  },
+  "sha": "f490a34f83f5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f1715db17dc0": {
+  "identity": {
+   "one_liner": "为 Hermes Agent 提供本地 SQLite 长期记忆与上下文压缩的插件",
+   "review": "Chronicle 是一个 Hermes Agent 插件，使用 SQLite 在本地保存对话记忆，并可选择替换默认上下文压缩器，在被逐出前持久化内容以便之后恢复。它包含 memory provider 和可选 context engine 两个插槽，提供约三十多个工具，要求 Python 3.9+，无必需外部服务或依赖，采用 MIT 许可证。",
+   "highlights": [
+    "本地运行于 SQLite，无需账号、API 密钥或托管服务；数据默认不离开主机，除非启用 embeddings.allow_remote 或 extraction.llm.allow_remote",
+    "记忆采用事件溯源方式，附带来源、历史、更正、遗忘和访问控制工具；检索在证据不足时可回退到已捕获的对话轮次",
+    "可选的 context engine 在逐出前归档被折叠的消息，可逐字节恢复；维护任务运行在钩子上，无需守护进程"
+   ],
+   "use_cases": [
+    "为 Hermes Agent 提供跨会话的长期记忆，保存用户姓名、偏好、决策等信息",
+    "在长对话或上下文压缩场景中保留并恢复被清除的对话内容",
+    "在无嵌入模型环境下使用全文检索，或配合本地 OpenAI 兼容嵌入服务增强语义检索"
+   ]
+  },
+  "sha": "f1715db17dc0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4171895a9d8d": {
+  "identity": {
+   "one_liner": "自托管统一指挥平台，整合战术地图、OSINT、SIEM、数字取证与安卓现场代理应用",
+   "review": "TFAEL-OMNI v2.0 是一个自托管的统一指挥中心平台，将 C4ISR 战术地图（含 Cell-ID 最小二乘三角定位）、九类指标 OSINT 检索、情报图谱、映射 MITRE ATT&CK 的 SIEM、哈希链取证与社交媒体协同行为检测集成在单一界面。技术栈为 Python 标准库 HTTP 服务器 + SQLite，前端 React/TypeScript，配套 Kotlin 安卓应用。README 明确标注其为 2026 Kartika Cyber Hackathon 的原型，Windows 安装步骤未经实测，供真实用途前需阅读限制与路线图。",
+   "highlights": [
+    "提供 C4ISR 战术地图、九类指标 OSINT 检索、知识图谱、MITRE ATT&CK 映射的 SIEM 规则与 SOAR playbook、哈希链证据库、YARA 规则及 PDF 报告等模块",
+    "支持可选功能按需启用：YARA 扫描、OCR、语音转录（faster-whisper）、YOLO 目标检测；可通过 OMNI_AIRGAP=1 关闭大部分服务器出站调用",
+    "提供含 2D（osmdroid）与 3D（MapLibre）地图的安卓现场代理应用，上报位置、电量与蜂窝信号"
+   ],
+   "use_cases": [
+    "在自有服务器上运行一体化态势界面（SITREP 汇集新闻、地震与 BMKG 天气预警）",
+    "基于哈希链保管链与 EXIF/ELA 检查开展数字取证分析流程",
+    "在社交媒体数据上检测协同非真实行为（CIB）并对账号输出机器人评分"
+   ]
+  },
+  "sha": "4171895a9d8d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4fb4fb60b29": {
+  "identity": {
+   "one_liner": "本机运行的 AI 会话待办桌面，索引 Claude Code/Codex 会话并生成每日勾选清单",
+   "review": "这是作者元子开源的本地优先工作台，面向同时使用多个 AI 编码助手的人。它将 Claude Code、Codex 等会话索引到本机 SQLite（不改原文件），按天生成可勾选待办，会话有新对话时重新出现，并在顶栏标记等待确认或出错的助手；还提供图片展台、HTML 小应用陈列和发稿台。默认离线样例模式运行，无账号、无 AI 调用；接真实会话需在 Mac 上以 Python 3.11+ 运行并自行配置连接器。",
+   "highlights": [
+    "将 Claude Code、Codex（可选 Cohub、Mirasim、WorkBuddy）会话索引为本地 SQLite，不改原文件，每日生成可勾选待办，有新对话自动重新出现",
+    "可选安装 agent hooks，助手在等待确认、完成或出错时自行记录状态，顶栏显示计数；仅在开页或手动刷新时读取，不轮询",
+    "默认离线样例模式，无账号、无 AI/token 消耗；服务只绑定回环地址，写接口拒绝跨源，无遥测"
+   ],
+   "use_cases": [
+    "同时使用多个 AI 编码助手时，每天查看哪些会话未收口、哪个助手在等待确认",
+    "整理本地生成的图片和 HTML 小页面，在桌面展台统一浏览",
+    "管理一篇稿子从写稿到归档的七步发布流程，并留底修改记录"
+   ]
+  },
+  "sha": "a4fb4fb60b29",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1a6388d2ec64": {
+  "identity": {
+   "one_liner": "本地优先的信封预算法记账应用，Rust 引擎驱动多端，可选端到端加密同步",
+   "review": "UrBudget 是一个开源的零基数信封预算法个人记账应用，覆盖 Windows、macOS、Linux、iOS 和 Android。预算以 SQLite 文件形式保存在本地设备上，无需账户和银行连接即可离线使用；可选的端到端加密同步收费每月 3 美元。核心为共享 Rust 会计引擎，各端自绘界面。README 明确列出限制：无网页版、无多人共享预算、无自动后台银行同步。",
+   "highlights": [
+    "支持信封预算、账户与交易、计划交易、贷款规划器、12 种报表（可导出 CSV/PDF/Excel）与 14 种语言",
+    "可粘贴 YNAB 个人访问令牌导入完整预算，并支持导入 CSV、OFX、QFX、QIF 银行文件",
+    "预算数据为本地 SQLite 文件并自动备份；同步时设备端加密后再上传，密钥仅存于设备"
+   ],
+   "use_cases": [
+    "希望数据保留在自己设备上、离线可用的个人记账",
+    "从 YNAB 或银行文件迁移预算的用户",
+    "在 Windows、macOS、Linux、iOS、Android 多设备间需要（可选加密）同步的用户"
+   ]
+  },
+  "sha": "1a6388d2ec64",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42db79b549b0": {
+  "identity": {
+   "one_liner": "Rust 编写的邮件服务器，含 React Web 客户端与 SMTP/IMAP 等多协议支持。",
+   "review": "mailrs 是一个用 Rust 实现的邮件服务器，提供 SMTP 收发、IMAP、POP3、JMAP、ManageSieve 和 CalDAV/CardDAV，并附带 React Web 客户端及 iOS/Android 应用。它由 receiver、fastcore、webapi、sender 四个进程组成，面向自建域名邮件服务的部署者。默认安装使用 Kevy 存储邮箱元数据，自托管也可选 PostgreSQL 18，并通过 Docker Compose 安装。",
+   "highlights": [
+    "支持 SMTP、IMAP、POP3、JMAP、ManageSieve、CalDAV/CardDAV 协议，并提供 REST API 与 MCP server 供代理调用",
+    "包含灰名单、DNSBL、SPF/DKIM/DMARC/ARC 验证、贝叶斯垃圾邮件过滤等反滥用机制",
+    "工作区中多数 crate 是独立库（SMTP、IMAP、MIME、SPF、DKIM 等各对应一个 RFC），发布在 crates.io 上可单独使用，协议解析器不做 I/O"
+   ],
+   "use_cases": [
+    "在自己域名上自托管完整邮件服务，供邮件客户端和日历/联系人应用连接",
+    "为标准邮件客户端（Thunderbird、Outlook 等）提供 IMAP/SMTP 接入，支持应用专用密码与自动配置端点",
+    "托管服务部署，从同一镜像运行 receiver、core、web API、发送、备份、监控等多个角色"
+   ]
+  },
+  "sha": "42db79b549b0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b03e653c245b": {
+  "identity": {
+   "one_liner": "Windows 本地音乐播放器，基于 Python 本地服务器与 SQLite 管理曲库和标签",
+   "review": "CHOREA（χορεία）是一个面向 Windows 10/11 的本地音乐播放器，用 Python 服务器（仅监听 127.0.0.1）加 Edge --app 窗口渲染 HTML/CSS/JS 界面，曲库、播放列表和歌词存于 SQLite 数据库。它读取文件真实标签与内嵌封面，提供增量扫描、LRC 同步歌词（来自 LRCLIB）、封面网络搜索和标签编辑，写入时不重编码音频并为每次修改生成 .bak 备份。适合希望以本地文件为中心管理音乐的用户。",
+   "highlights": [
+    "本地曲库支持增量扫描文件夹、按磁盘目录结构展示、虚拟列表与按歌词内容搜索",
+    "播放器支持 LRC 同步歌词高亮与点击跳转、跨曲目淡入淡出、迷你播放器、托盘与 Windows 媒体键",
+    "标签写入不重编码音频，通过临时副本写入，并为每个修改过的文件保留 .bak 备份以恢复原版"
+   ],
+   "use_cases": [
+    "希望按磁盘目录结构浏览和管理本地音乐文件的用户",
+    "需要编辑 ID3 标签、查找并嵌入网络封面、编写同步歌词的用户",
+    "使用 Windows 系统媒体键、迷你窗口或托盘控制播放的场景"
+   ]
+  },
+  "sha": "b03e653c245b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "acec69986842": {
+  "identity": {
+   "one_liner": "单二进制 Go 自托管文件分享与 Markdown paste 服务，内嵌 SQLite",
+   "review": "Claudy 是一个自托管文件托管与分享服务，提供截图、视频、任意文件（单文件上限 2 GB）的短链分享及 Markdown paste。它以单个约 20 MiB 静态二进制运行，内嵌 Svelte 5 UI 与 SQLite WAL 数据库，无需 Docker 或外部数据库，面向个人与小团队在 Linux VPS/homelab 上的部署。支持 local、object（S3 兼容/Oracle）与 hybrid 三种存储模式，可选多用户配额模式。协议为 AGPL-3.0-only，不提供 OAuth/OIDC。",
+   "highlights": [
+    "提供短链分享、密码/过期/一次性链接、SHA-256 去重、可恢复分块上传与流式 ZIP 下载",
+    "内置 Markdown paste，支持 GFM 表格/任务列表、语法高亮、Mermaid 与 KaTeX，媒体支持 HTTP Range 流式播放",
+    "可选 local/object/hybrid 存储模式与多用户账户、配额、审计日志；支持 ShareX/OBS/CLI/API 上传"
+   ],
+   "use_cases": [
+    "在小型 Linux VPS 或 homelab 上自托管截图与文件分享服务",
+    "低成本实例上通过 S3 兼容对象存储扩展文件存储容量",
+    "个人或小团队的 Markdown 笔记与代码片段粘贴平台"
+   ]
+  },
+  "sha": "acec69986842",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6f6cde80b05f": {
+  "identity": {
+   "one_liner": "125+ 个可编辑 Word 格式的快捷键与命令速查表合集",
+   "review": "DevCheatSheets 是一个包含 125+ 份 .docx 速查表的仓库，覆盖编程语言、Web 开发、AI/ML、数据库、网络安全、DevOps、云平台、办公与设计工具等主题。每份文档含快捷键和命令的参考表格，可用 Microsoft Word、Google Docs 或 LibreOffice Writer 打开、编辑和打印。采用 MIT 许可证，接受社区贡献。README 提醒命令可能随软件版本变化，关键命令需核对官方文档。",
+   "highlights": [
+    "提供 125+ 份可编辑的 Microsoft Word (.docx) 速查表文档",
+    "覆盖编程语言、Web、AI/ML、数据库、网络安全、DevOps、云、办公与设计等主题",
+    "可通过 git clone 或下载 ZIP 获取，支持 Word、Google Docs、LibreOffice Writer 打开"
+   ],
+   "use_cases": [
+    "开发者或学生需要离线打印的快捷键与命令参考",
+    "初学者按主题分类查阅各类技术速查资料",
+    "自行编辑文档添加个人笔记后作为参考使用"
+   ]
+  },
+  "sha": "6f6cde80b05f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "0a3a03ca972e": {
+  "identity": {
+   "one_liner": "Azure 上的交通与天气数据管道：每15分钟采集TomTom/OpenWeather数据，dbt三层转换",
+   "review": "该项目在 Azure 上运行数据管道，每15分钟调用 TomTom 与 OpenWeather API，采集开罗和亚历山大15条路段的车速与天气数据，经 Service Bus 写入 PostgreSQL，再用 dbt 完成 raw→silver→gold 转换。包含 LightGBM 预测模型、FastAPI 服务、Leaflet 地图与 Telegram/邮件告警。基础设施由 Terraform 管理，CI 使用 GitHub Actions，README 给出依赖 Azure 免费额度的成本表。",
+   "highlights": [
+    "Container Apps Jobs 定时每15分钟采集15条路段车速与天气数据，经 Service Bus 事件驱动写入 PostgreSQL raw 表",
+    "dbt 实现 raw→silver→gold 三层转换并含测试；ml 目录包含 LightGBM 基线、分类与预测模型",
+    "全部 Azure 资源以 Terraform 管理，API 密钥存于 Key Vault，CI 通过 GitHub Actions 执行 ruff 与 pytest"
+   ],
+   "use_cases": [
+    "为配送车队生成开罗与亚历山大指定路段的拥堵 KPI、预测与告警",
+    "作为基于 Azure 免费额度（Container Apps Jobs、PostgreSQL B1ms 等）搭建数据平台的参考实现",
+    "学习 Terraform + dbt + Service Bus 事件驱动 ETL 架构的工程实践"
+   ]
+  },
+  "sha": "0a3a03ca972e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

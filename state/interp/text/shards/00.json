@@ -3303,5 +3303,423 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "171cf6d5ff61": {
+  "identity": {
+   "one_liner": "DDIA中英文双语在线翻译站点，基于Hugo构建",
+   "review": "该仓库托管《Designing Data-Intensive Applications》第一版与第二版的中文翻译，以Hugo+OINK主题构建在线站点，一次构建发布两个版次、简繁英三种语言。译文由冯若航发起，212位贡献者参与校订，通过OpenCC从简体稿生成繁体稿。译文仅供学习研究，不得商用。适用于想在线阅读或自行构建该书中英对照版本的读者。",
+   "highlights": [
+    "提供DDIA第一版（12章）与第二版（14章）的简体、繁体中文全文翻译，并收录英文各章开头、摘要、章末小结与参考文献",
+    "使用Hugo Extended 0.171与OINK 1.9.1主题，支持稳定图表编号、交叉引用、Markdown/llms.txt输出与EPUB导出",
+    "提供make dev/build/check/translate等本地构建入口，用OpenCC与词条规则生成繁体稿"
+   ],
+   "use_cases": [
+    "在线阅读DDIA中文译本或对照英文原文",
+    "自行构建本地站点或导出EPUB/整书打印版",
+    "参与译文校订，通过Issue或PR提交修正意见"
+   ]
+  },
+  "sha": "171cf6d5ff61",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dbdd78b5bf95": {
+  "identity": {
+   "one_liner": "对 CSV、LTSV、JSON、YAML、TBLN 等文本文件执行 SQL 查询的 CLI 工具",
+   "review": "trdsql 是一个命令行工具，用 SQL 查询 CSV、LTSV、JSON、YAML、TBLN 等格式的文件，文件名可作为表名直接写在 FROM 子句中。底层驱动可选 sqlite3、PostgreSQL 或 MySQL，因此可使用相应方言语法。适用于需要在命令行处理结构化文本数据的场景。限制方面：JSON 以外的格式需手动指定 NULL 对应字符串；多文件通配查询不能混合不同格式。",
+   "highlights": [
+    "支持读取 CSV、LTSV、JSON、JSONL、YAML、TBLN、宽度对齐文本、logfmt 等输入格式，输出支持 CSV、TSV、JSON、JSONL、LTSV、ASCII Table、Markdown、YAML、TBLN、raw、垂直格式等",
+    "SQL 驱动可选 sqlite3（默认）、MySQL、PostgreSQL，可对文件执行 JOIN、UPDATE 等语句，并支持管道输入（stdin）与通配符多文件作为一张表查询",
+    "自动解压读取 gzip、bz2、zstd、lz4、xz 压缩文件，输出可按扩展名猜测格式与压缩方式，也可通过 -oz 指定压缩格式"
+   ],
+   "use_cases": [
+    "在命令行或管道流程中用 SQL 过滤、转换 CSV/JSON 等文本数据",
+    "对多个同类格式的文件（含压缩文件）作为一张表执行查询与 JOIN",
+    "将一种文本格式（如 CSV）转换为另一种格式（如 JSONL、Markdown 表格、LTSV）"
+   ]
+  },
+  "sha": "dbdd78b5bf95",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "76215d9204da": {
+  "identity": {
+   "one_liner": "自托管监控与状态页项目，可在 Cloudflare Workers 或 Go 后端运行",
+   "review": "Uptime Polaris 提供在线状态检查、主机监控、AI 模型监控与公开状态页功能，前端为 React + TypeScript，支持 Cloudflare Workers（D1/PostgreSQL）或 Go 后端（SQLite/PostgreSQL）两种部署方式。面向需要自托管状态页的用户；需自行完成绑定配置与管理员初始化。",
+   "highlights": [
+    "支持 HTTP、TCP、Push 心跳检测，Go 后端还可直接探测 UDP、ICMP、DNS、TLS、WebSocket，最短间隔 5 秒（Workers 为 60 秒）",
+    "Rust 编写的 polaris-agent 运行于 Linux、macOS、Windows 和 Docker，上报 CPU、内存、磁盘、负载与网络数据",
+    "支持订阅其他站点发布的公开网站与模型状态，提供 Telegram、飞书、Slack、Discord、Webhook、Apprise、ServerChan 通知渠道，界面支持 9 种语言"
+   ],
+   "use_cases": [
+    "为自有服务搭建公开状态页与在线率监控",
+    "通过 Agent 采集主机指标并设置资源阈值告警",
+    "监控 OpenAI、Anthropic、Gemini 协议的 AI 模型或网关可用性"
+   ]
+  },
+  "sha": "76215d9204da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e14d924b2189": {
+  "identity": {
+   "one_liner": "容器化的本地 Oracle APEX 开发环境，集成 Oracle 26ai 数据库与 ORDS。",
+   "review": "该项目通过 Docker 或 Podman Compose 搭建本地 Oracle APEX 开发环境，包含 Oracle 26ai 数据库与 ORDS。安装脚本免交互运行 20 至 40 分钟，通过 local-26ai.sh 提供创建用户、备份、清空模式等子命令。需 4GB 内存、3 CPU、35GB 磁盘及 SQLcl 等工具。README 明确说明密码明文存储、安全设置放宽，仅限本地开发。",
+   "highlights": [
+    "提供 local-26ai.sh 包装脚本，一条命令完成创建用户、备份、清空模式、测试安装等操作",
+    "内置 Oracle DataPump 备份与恢复，支持创建带开发权限的 APEX 工作区与数据库模式",
+    "支持 ORDS SSL 配置、VS Code SQL Developer 的 PL/SQL 调试，并提供 ARM 镜像适配"
+   ],
+   "use_cases": [
+    "本地开发与调试 APEX 应用，包括在隔离测试模式中反复测试应用安装",
+    "在容器中托管个人测试数据库（README 提供专门的 Host as a Test Database 指南）",
+    "管理 12GB 免费版的磁盘空间，如使用量报告、收缩及 Advanced Compression"
+   ]
+  },
+  "sha": "e14d924b2189",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b49bebd8a05": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Haskell 任务队列库，提供生产者/工作者分离的作业入队与处理机制。",
+   "review": "Arbiter 是面向 Haskell 应用的 PostgreSQL 任务队列，通过 git 依赖以 Cabal 或 Stack 安装，支持 Simple、Orville、Hasql 三种数据库后端。生产者仅负责入队，工作者为独立进程，部署前需对 registry 运行一次数据库迁移。",
+   "highlights": [
+    "提供 Cabal 与 Stack 两种 git 依赖安装方式，后端可选 arbiter-simple、arbiter-orville 或 arbiter-hasql",
+    "生产者侧仅含入队操作（insertJob），工作者作为独立进程运行",
+    "提供迁移模块 Mig.runMigrationsForRegistryOrThrow，失败时抛出 MigrationFailed 异常"
+   ],
+   "use_cases": [
+    "Haskell 应用中需要将耗时任务（如发送邮件）入队并由独立工作者进程处理",
+    "希望以 PostgreSQL 作为队列存储、不引入额外队列基础设施的项目",
+    "需要生产者与工作者分离部署的场景"
+   ]
+  },
+  "sha": "7b49bebd8a05",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "634e6c032626": {
+  "identity": {
+   "one_liner": "面向 Claude Code 的多范式数据库设计、审计与迁移技能插件",
+   "review": "claude-db 是以 Claude Code 插件或 Vercel Skills 形式分发的数据库工具集，支持 SQL、文档、键值、宽列、向量、时序与图七类范式。核心机制是对模式独立打两个 0–100 分：设计完整性与性能扩展性，分数不合并平均。包含 23 个审计模块，输出带证据与可复现命令的发现项；默认只读，迁移需逐项确认。Tier 0 模式无需网络与密钥即可离线运行。",
+   "highlights": [
+    "提供 design、audit、explain、migrate 等 10 个命令模块，审计覆盖 23 个 db-* 模块，按范式切换评分权重",
+    "每项发现附带观察证据与可运行的 verification 命令，量级仅以 high/medium/low 分档，需实时数据库的检查标记为 needs_api 而非静默通过",
+    "审计命令只读，fix 默认预览 diff、逐项确认后才写入；Tier 1 连接通过 read_only 与 PreTaskUse 钩子约束"
+   ],
+   "use_cases": [
+    "为新项目选型数据库引擎并起草模式与图表",
+    "对现有 schema、迁移文件或 ORM 定义做只读审计，分别查看设计与性能两个维度的评分与整改清单",
+    "规划含破坏性操作的迁移，预览 diff 并逐项确认后执行"
+   ]
+  },
+  "sha": "634e6c032626",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "394b074f0fc3": {
+  "identity": {
+   "one_liner": "个人 dotfiles 仓库，用 GNU Stow 管理配置并包含 Emacs 配置",
+   "review": "这是作者的个人 dotfiles 与脚本仓库，按工具或功能区域分目录、由 GNU Stow 管理，shell 部分基于 Zsh（zinit 与 powerlevel10k）。配置主体面向 Emacs 30 及以上版本，集中在 my-setup.el 并拆分出 org-autotask 等独立 Elisp 包，另提供 Ubuntu、CentOS 9、macOS 的系统初始化脚本。安装说明在 INSTALLATION.md，未使用 literate 配置。",
+   "highlights": [
+    "使用 GNU Stow 按工具/功能区域分目录管理 dotfiles，不同系统使用不同配置子集",
+    "Emacs 配置针对 Emacs 30+，配置了 org、magit/forge、lsp-mode、mu4e 等包，并拆分出 org-autotask 独立包",
+    "提供 setup-ubuntu.sh、setup-centos9.sh、setup-macos.sh 三个系统初始化脚本及 kill-buffers-rm-worktree 等自定义命令"
+   ],
+   "use_cases": [
+    "参考 GNU Stow 组织 dotfiles 的目录划分与多系统子集配置方式",
+    "参考面向 Emacs 30+ 的包配置、修复项与自定义命令（如 git worktree 删除脚本）",
+    "在 Ubuntu、CentOS 9 或 macOS 新系统上运行配套脚本完成初始化"
+   ]
+  },
+  "sha": "394b074f0fc3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a68660373be4": {
+  "identity": {
+   "one_liner": "基于 babashka.ffi 的 SQLite 3 FFI 绑定库，供 babashka 脚本直接调用 SQLite。",
+   "review": "babashka.sqlite 提供 query、execute! 等接口，使 babashka 脚本（或 JVM 上配合 org.babashka/ffi 的 Clojure）读写 SQLite 数据库，无需单独安装 SQLite，默认加载系统自带库，也可通过环境变量指定版本。支持参数绑定、事务、预编译语句缓存（最多 128 条）、只读连接及在 SQL 中注册 Clojure 函数与聚合。连接非线程安全，每个连接有 5 秒忙超时。",
+   "highlights": [
+    "提供 query 与 execute! 接口，返回关键字作列名的行 map 向量及 rows-changed/last-insert-rowid 信息",
+    "支持 ? 参数绑定、with-transaction 事务、连接内语句缓存（上限 128 条）与 {:read-only true} 只读连接",
+    "支持通过 create-function! 和 create-aggregate! 在 SQL 中调用 Clojure 函数与聚合，并可从其他线程调用 interrupt! 中断查询"
+   ],
+   "use_cases": [
+    "在 babashka 脚本中读写本地 SQLite 数据库（内存库或文件库）",
+    "需要事务批量插入或在 SQL 中使用 Clojure 自定义函数/聚合的场景",
+    "babashka 构建包含 babashka.ffi、希望进程内直连 SQLite 而不经外部 pod 的脚本任务"
+   ]
+  },
+  "sha": "a68660373be4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b5fecadc3cf2": {
+  "identity": {
+   "one_liner": "基于 Rails 8 的模块化单体 API 基础框架，内置认证、计费与队列",
+   "review": "RexOne Core 是一个面向创始人和开发团队的开源（Apache 2.0）Rails 8 API 起步框架，提供 Devise JWT 认证、层级 IAM/RBAC、Stripe 订阅计费、Solid Queue 后台任务、Action Cable WebSocket、Garage S3 存储等模块。采用代码级模块化单体、部署时按容器隔离工作负载（api、media、db、garage 等）的结构，通过 ./scripts/dev.sh 一键启动，配套 Swagger 文档与部署文档。",
+   "highlights": [
+    "内置 Devise JWT 认证、层级 IAM/RBAC 权限控制与 Stripe/应用商店订阅计费模块",
+    "支持 Solid Queue 后台任务、Action Cable WebSocket、Garage S3 对象存储与 DeepSeek AI 队列",
+    "提供 OpenAPI 3.0 规范与 Swagger UI（/admin/api-docs）、监控面板及 Docker 容器化部署文档"
+   ],
+   "use_cases": [
+    "为 Web 与移动产品快速搭建包含认证、计费、通知的 API 后端",
+    "需要自托管 PostgreSQL 与 S3 存储的中小团队产品基础设施",
+    "学习或参考 Rails 8 模块化单体架构与容器化工作负载隔离方案"
+   ]
+  },
+  "sha": "b5fecadc3cf2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "62b1bc9505f5": {
+  "identity": {
+   "one_liner": "Rust 编写的离线优先 JSON 文档同步客户端库，对接 Replicant 服务器",
+   "review": "replicant-client 是面向 Replicant 同步服务器的客户端库，读写本地 SQLite，由后台引擎与服务器双向同步 JSON 文档。提供 C API 与 C++ RAII 封装，支持 Android 静态库构建、文档标题指针、列表合并策略、注册登录与 Web API 请求签名。注意共享引擎要求同数据目录的句柄配置一致，音频线程不可调用。",
+   "highlights": [
+    "读写走本地 SQLite，引擎在后台执行上传下载，提供 C API、C++ RAII 封装及 Android 各 ABI 静态库",
+    "支持列表双侧修改的合并策略（Append/Atomic）、JSON Pointer 标题指针与额外订阅 scope 模板",
+    "提供注册/登出凭证管理、Web API 请求签名、恢复副本与 parked 文档的读取与还原接口"
+   ],
+   "use_cases": [
+    "需要离线读写并在网络可用时与 Postgres 服务器同步 JSON 文档的 Rust/C/C++/Android 应用",
+    "桌面或移动应用中嵌入本地 SQLite 并后台同步数据的场景",
+    "需要将 replicant-client 与宿主二进制一同打包发布并校验版本一致性的项目"
+   ]
+  },
+  "sha": "62b1bc9505f5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d333f0f450de": {
+  "identity": {
+   "one_liner": "以 SKILL.md 格式组织的可移植 AI 技能库，含注册表与测试框架",
+   "review": "该仓库是 open201miles 生态的可复用技能目录（原名 ellmos-skills），以 Anthropic 兼容的 SKILL.md 文件加 YAML frontmatter 存放流程技能、开发工作流、研究辅助与工具类技能，供 Claude Code、Codex、BACH 等智能体运行时直接读取。目录含 142 个公开技能、380 个被跟踪技能，通过 registry/components.json 提供机器可读目录，llms.txt 提供机器可读上下文；采用 MIT 许可，要求 Python >=3.10。",
+   "highlights": [
+    "提供 142 个公开技能的 SKILL.md 库，每个技能通过 YAML frontmatter 携带元数据，无需中央注册表即可检查来源、兼容性与依赖",
+    "包含机器可读目录 registry/components.json 与 llms.txt，配套 455 项 Pytest 测试和 S/L/U 三层技能测试框架（testing/skill_tester.py）",
+    "声明 Zero-Egress（INV-LOCAL-01）本地优先策略，提供 privacy_gate.py 隐私边界静态检查，运行仅依赖 Python 标准库"
+   ],
+   "use_cases": [
+    "为 Claude Code、Codex、BACH 等智能体运行时挂载标准化的 SKILL.md 技能",
+    "在本地优先或受限网络环境中维护技能目录与隐私边界检查",
+    "基于 docs/CONVENTIONS.md 规范与测试工具编写和验证自定义技能"
+   ]
+  },
+  "sha": "d333f0f450de",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "db1e94969029": {
+  "identity": {
+   "one_liner": "面向 Rust 应用的备份库，生成 ZIP 归档并存入磁盘并监控健康",
+   "review": "spatie/laravel-backup-rust 是一个 Rust crate（cargo add spatie-laravel-backup 安装），用于为 Rust 应用创建备份：将应用文件与数据库导出打包为 ZIP 归档，写入配置的存储磁盘，并可删除旧备份、监控备份健康状态。数据库后端（SQLite、MySQL、Postgres）通过 feature 开关按需启用，默认不启用任何驱动。适用于需要在 Rust 应用内集成备份流程的开发团队。",
+   "highlights": [
+    "将应用文件与数据库导出生成 ZIP 归档，存储到配置的磁盘",
+    "支持删除旧备份与监控备份健康状态",
+    "通过 database-sqlite、database-mysql、database-postgres feature 导入各数据库的类型化连接配置，默认不启用驱动"
+   ],
+   "use_cases": [
+    "为 Rust 应用实现文件与数据库的定期备份归档",
+    "按磁盘配置集中管理备份存储与旧备份清理",
+    "对备份任务的执行状态进行健康监控"
+   ]
+  },
+  "sha": "db1e94969029",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "72be98fa9b8f": {
+  "identity": {
+   "one_liner": "面向软件外包机构的 AI 项目管理器，LLM 负责对话、确定性代码计算数字",
+   "review": "Holly Manager 是一个为软件机构设计的项目管理系统，覆盖从潜在客户筛选、需求整理、估算定价到交付记录工时的流程。面向机构的管理员、开发者和客户三类角色。其机制是 LLM 只做信息提取与任务拆分，评分、工时（PERT/P80）、价格、付款计划均由确定性代码计算；超出商业规则的请求会被升级为人工处理，合同回答必须带引用。",
+   "highlights": [
+    "LLM 仅负责提取与拆解，评分、估算、价格、预测全部由确定性代码计算并通过护栏校验回复中的商业数字",
+    "包含 Celery 任务执行估算：RAG 检索历史任务实际工时、按依赖与产能分配 sprint、生成 PDF 提案与合同",
+    "支持 FastAPI + Docker Compose 部署，集成 Gemini/Claude/OpenAI/Litellm/Ollama 本地模型，pgvector 做文档检索，Jaeger 可查看消息追踪"
+   ],
+   "use_cases": [
+    "软件机构用对话式流程筛选线索、生成需求文档、报价与付款计划",
+    "团队使用看板、sprint、工时表管理交付，并根据已记录工时自动更新预测",
+    "管理员查看升级工单、线索评分明细、团队报告与上传的项目文档，供仅基于文档回答的助手使用"
+   ]
+  },
+  "sha": "72be98fa9b8f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b3cb44d3f9eb": {
+  "identity": {
+   "one_liner": "Rust 编写的自托管后端引擎，兼容 Supabase API 路径并可为多种数据库即时生成 REST API。",
+   "review": "API Maker 是一个 Apache-2.0 开源的 Rust 后端程序，在同一进程内应答 /rest/v1、/auth/v1、/storage/v1、/realtime/v1、/functions/v1 和 /graphql/v1 路径，使 supabase-js 应用仅需更换一行 import 或不改代码即可对接。它还支持为 PostgreSQL、MySQL、MariaDB 和 MongoDB 的表即时生成 REST API，自定义逻辑用 TypeScript/JavaScript 编写。README 同时列出了尚未实现的 Supabase 功能清单，如 .explain()、CAPTCHA、listV2() 等。",
+   "highlights": [
+    "单进程应答 REST、Auth、Storage、Realtime、Edge Functions 与 GraphQL 接口，需配合 PostgreSQL 和 Redis 运行，Edge Functions 由 Deno 执行",
+    "支持 PostgreSQL、MySQL、MariaDB 和 MongoDB，可为每张表无需编码生成 REST API；请求以调用者角色在 PostgreSQL 中执行，使 RLS 策略生效",
+    "提供 supabase import/restore 命令用于迁移和回退 Supabase 项目，并提供 shadow mode 对比两个后端的读取结果；提供 npm 包与 amd64/arm64 Docker 镜像"
+   ],
+   "use_cases": [
+    "需要在自有服务器上运行兼容 Supabase API 路径的后端，同时保留 supabase-js 客户端代码的项目",
+    "已有 PostgreSQL、MySQL、MariaDB 或 MongoDB 数据库，希望直接为表生成 REST API 的团队",
+    "需要以 TypeScript/JavaScript 编写自定义 API、钩子、事件和定时任务的自托管后端场景"
+   ]
+  },
+  "sha": "b3cb44d3f9eb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "105452a6196f": {
+  "identity": {
+   "one_liner": "本地优先的多设备 AI Token 用量与成本聚合桌面应用",
+   "review": "TokenMeter 是一个 MIT 协议开源的 Electron 桌面应用，用于在主设备上统一汇总多台设备上 AI 编程工具（Claude Code、Codex CLI、Gemini CLI 等）的 Token 消耗与成本估算。它通过扫描本机日志、其他设备以 CLI 采集器经 HTTP 上报（基于 eventId 幂等去重），数据持久化在 Node.js 内置 node:sqlite 单文件中，无外部数据库依赖。需 Node.js >= 22.13，也可仅运行无头服务端适配 NAS/VPS。",
+   "highlights": [
+    "支持扫描本机 Claude Code、OpenAI Codex CLI、Gemini CLI、OpenCode、Cline/Roo Code、CC-Switch 等工具日志，并接受自定义 JSONL 事件投递",
+    "区分 Input、Output、Cache Read、Cache Write 与缓存命中率，内置主流模型 API 费率估算成本，按设备/模型/工具筛选查看",
+    "多设备通过 6 位配对码与一行安装脚本接入，采集器基于 eventId 幂等去重增量上报"
+   ],
+   "use_cases": [
+    "在多台电脑与服务器上使用 AI 编程工具，需要在一处统一查看各设备的 Token 用量",
+    "需要按模型费率估算 AI API 总成本并区分缓存读写等细分类别",
+    "在 NAS/VPS 上运行无头服务端集中接收多设备上报数据，全部数据保存在本地"
+   ]
+  },
+  "sha": "105452a6196f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bd20a7c707fa": {
+  "identity": {
+   "one_liner": "自托管 PaaS 平台：连接 GitHub 仓库，在自有服务器上构建并运行应用",
+   "review": "Meridian 是一个可部署在自有服务器（Ubuntu 22.04/24.04 或 Debian 12/13）上的开源平台，用户连接 GitHub 仓库后，平台通过 BuildKit（基于 Dockerfile 或 Railpack 计划）构建每次推送并部署运行，支持单机或多区域服务器集群。安装为一条 shell 命令，本地开发需 Go 与 Web 应用依赖，采用 MIT 许可证。",
+   "highlights": [
+    "支持每次推送自动构建（BuildKit，支持 Dockerfile 或 Railpack 计划），健康检查通过后切换新副本并支持精确回滚",
+    "通过单个 CNAME 绑定自定义域名，由自有服务器提供 HTTPS 与 Let's Encrypt 证书",
+    "提供项目内私有网络（<service>.meridian.internal）、加密存储的环境变量、实时日志、指标与请求记录"
+   ],
+   "use_cases": [
+    "在自有服务器上从 GitHub 仓库自动构建并部署服务",
+    "需要私有网络互联、环境变量管理与日志/指标查看的多服务项目",
+    "跨区域管理多台服务器并通过世界地图查看部署分布"
+   ]
+  },
+  "sha": "bd20a7c707fa",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "451174c5c79e": {
+  "identity": {
+   "one_liner": "解析 Apple Music Library.musicdb 的 Rust 库与 CLI，可导出 SQLite/JSON",
+   "review": "musicdb 是用 Rust 编写的库和命令行工具，用于读取 Apple Music 的 .musiclibrary 包，解密解压未公开文档的 Library.musicdb 二进制格式，并提供导出为 SQLite 和 JSON 的能力，同时提供 info/unknowns 等检查命令。面向需要在 macOS、Windows、Linux 上访问曲库数据的开发者与研究者。因格式随 Apple Music 版本变化，该项目保持 0.x 版本，并已在 Apple Music 与 Apple TV 1.4–1.7 的库上测试。采用 Apache-2.0 许可证。",
+   "highlights": [
+    "通过 cargo install 安装 CLI，或以 --no-default-features 作为库使用，提供 serde/json/sqlite/cli 可选 feature",
+    "提供 export-sqlite 与 export-json 命令，两者共享同一关系型模式（schema_version 5），导出曲目、专辑、艺人、播放列表及智能播放列表规则等表",
+    "RawLibraryFile 暴露原始 hfma/hsma/boma AST 并保持未解码字节以支持往返校验，Library::open 也读取 Preferences.plist 等附属文件"
+   ],
+   "use_cases": [
+    "将 Apple Music 曲库导出为 SQLite 或 JSON 供 SQL 查询或其他程序处理",
+    "检查 .musicdb 二进制结构、未解码字段与子类型计数，用于格式研究",
+    "在 Rust 项目中以编程方式查询 Track、Album、Playlist 等类型化的曲库模型"
+   ]
+  },
+  "sha": "451174c5c79e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "90ea92ea985f": {
+  "identity": {
+   "one_liner": "Shetu 是用 AI 访谈与规则引擎管理长期休假交接与复职的 FastAPI 系统",
+   "review": "Shetu 面向两周以上的计划休假（以产假为核心场景）的岗位保全：休假前以孟加拉语/英语/Banglish AI 访谈生成职责 Role Map，休假期间 AI 提议、确定性规则（R1–R11）校验覆盖与容量并由经理审批，复职时做回归检查。基于 FastAPI、Next.js、PostgreSQL，支持可插拔 LLM（Groq/Gemini/本地模型等）。它不记录休假原因，也不做日常负载均衡；演示数据为合成数据。",
+   "highlights": [
+    "AI 访谈支持孟加拉语、英语和 Banglish，每条职责需附原文引证并经员工确认",
+    "规则引擎由纯 Python 函数实现（如全覆盖、容量、禁止休假期间派工），模型不参与规则判定",
+    "支持可插拔 AI 后端（Groq、Gemini、Claude、OpenRouter 或本地模型）及录制回放测试模式"
+   ],
+   "use_cases": [
+    "产假等两周以上计划休假的职责清点与每日覆盖安排",
+    "休假期间代理同事的临时交接问答与变更申报",
+    "复职核对与审计：记录每项提议、审批与变更供 HR 查阅"
+   ]
+  },
+  "sha": "90ea92ea985f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bddeac0845a7": {
+  "identity": {
+   "one_liner": "基于 Pi Durable 的 macOS 自托管个人编程助手，回合以 SQLite 持久化",
+   "review": "PiLot 是运行在 macOS 上的自托管个人编程助手，面向单一所有者，需配合飞书自建应用使用。它通过 Node/TypeScript 桥接进程、Go 飞书网关、Go 工具箱与原生桌面客户端四个进程协作，共享一个带单写者锁的 SQLite 文件；每步执行前先持久化，进程被 kill 后重启可恢复未完成回合。提示与部分 UI 文案为中文。要求 Node≥22.6、Go 工具链与 git。",
+   "highlights": [
+    "每回合在执行前将模型请求、工具调用与压缩写入 SQLite，kill -9 后重启可恢复中断的调用并避免重复回复",
+    "提供飞书卡片流式交互（Card 2.0）、原生 macOS Go 客户端（mygo/ui/Metal，无 WebView）与终端 REPL 三种使用入口，共享同一 SQLite 状态",
+    "权限在 beforeTool 钩子中强制执行：三级聊天访问控制，危险操作进入 DM 审批，10 分钟无响应默认拒绝"
+   ],
+   "use_cases": [
+    "个人开发者在飞书对话中派发和跟进编码任务，手机端通过审批卡片确认危险操作",
+    "在原生 macOS 桌面客户端查看任务时间线、Git diff/分支/MR 并管理记忆",
+    "长期任务需要跨崩溃/重启延续执行的自托管场景"
+   ]
+  },
+  "sha": "bddeac0845a7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

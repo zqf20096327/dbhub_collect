@@ -3647,5 +3647,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "db7d80283a61": {
+  "identity": {
+   "one_liner": "面向 Sphinx/Manticore 的 PHP 流式 SphinxQL 查询构建器",
+   "review": "这是一个 PHP 编写的流式查询构建器，用于生成 SphinxQL/ManticoreQL 语句以查询 Sphinx 或 Manticore 搜索引擎。支持 SELECT、INSERT、REPLACE、UPDATE、DELETE、MATCH() 构建、FACET、批量查询及 helper 命令，可通过 mysqli 或 PDO 两种驱动连接服务器，要求 PHP 8.2+ 并以 Composer 包安装。",
+   "highlights": [
+    "支持 SELECT/INSERT/REPLACE/UPDATE/DELETE、MATCH()（含 MatchBuilder 与 MatchParser）、FACET、子查询、批量/多重查询",
+    "提供 helper 命令 API（SHOW、CALL SUGGEST、维护操作）及 Manticore 的 percolate 工作流",
+    "支持 mysqli 与 PDO 两种驱动，execute() 返回 ResultSetInterface，executeBatch() 返回 MultiResultSetInterface"
+   ],
+   "use_cases": [
+    "在 PHP 8.2+ 项目中通过程序化方式生成并执行 Sphinx/Manticore 的搜索查询",
+    "构建含分组布尔过滤、ORDER BY KNN、FACET 分面统计等结构的查询语句",
+    "执行 SHOW TABLES、CALL SUGGEST 等维护与辅助命令，或运行 Manticore 的 percolate 流程"
+   ]
+  },
+  "sha": "db7d80283a61",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f8124caca478": {
+  "identity": {
+   "one_liner": "Apache CouchDB 官方 Docker 镜像构建仓库，用于容器化部署",
+   "review": "该仓库包含 Apache CouchDB 的 Docker 镜像定义，支持 2.x 与 3.x 版本单节点及集群部署，提供 latest、主版本号与具体版本号等多种标签。镜像通过环境变量（COUCHDB_USER/PASSWORD、NODENAME 等）配置管理员与集群参数，暴露 5984 端口及集群通信端口 4369、9100，并提供 Kubernetes Helm Chart。适用于需要在 Docker 或 Kubernetes 中运行 CouchDB 的用户；注意 3.0 起必须设置管理员账户，系统数据库需在集群组网完成后创建。",
+   "highlights": [
+    "提供 2.x 与 3.x 多版本镜像标签，支持单节点与集群模式运行",
+    "通过 COUCHDB_USER、COUCHDB_PASSWORD、NODENAME、COUCHDB_ERLANG_COOKIE 等环境变量配置管理员、节点与集群参数",
+    "暴露 5984 服务端口及 4369、9100 集群通信端口，附带 Kubernetes Helm Chart 与 Nouveau 配置说明"
+   ],
+   "use_cases": [
+    "在 Docker 中部署单节点 CouchDB 实例",
+    "搭建多节点 CouchDB 集群",
+    "在 Kubernetes 中通过 Helm Chart 部署 CouchDB"
+   ]
+  },
+  "sha": "f8124caca478",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "955b899892d2": {
+  "identity": {
+   "one_liner": "Obsidian 表格插件，在库内创建带公式、筛选和视图的交互式表格",
+   "review": "Tablecraft（原名 Tables）是一个 Obsidian 插件，在库内以单个 JSON 文件存储交互式表格，支持文本、数字、日期、Note Link 等 10 种列类型，提供公式列、多条件筛选、多级排序和保存视图，并可通过 `![[文件.table.md]]` 嵌入到其他笔记中实时编辑。适用于在 vault 中维护书单、项目跟踪、联系人等结构化数据的 Obsidian 用户。数据为纯 JSON，可用任意文本编辑器读取，支持一键导出 CSV。",
+   "highlights": [
+    "支持 10 种列类型（文本、数字、复选框、选择、多选、URL、邮箱、笔记链接、日期、公式），公式列可用 `{{ 列名 }}` 引用同行的其他列",
+    "支持多视图、多级排序、多条件筛选，表格可通过 Obsidian 嵌入语法嵌入其他笔记并保持可交互",
+    "数据存储于单个 JSON 文件，可用任意文本编辑器读取，支持一键导出 CSV，并集成 Obsidian 图谱视图"
+   ],
+   "use_cases": [
+    "在 Obsidian vault 中维护书单、阅读日志、联系人、内容日历等结构化列表",
+    "构建带筛选和视图的项目跟踪表，嵌入到笔记页面中查看不同视角的数据",
+    "需要数据以纯 JSON 存储便于文本编辑器直接读取或导出 CSV 的场景"
+   ]
+  },
+  "sha": "955b899892d2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a251d9a66f4d": {
+  "identity": {
+   "one_liner": "JVM 上的 SIMD 列式分析数据库，表为可分支的 copy-on-write 值。",
+   "review": "Stratum 是运行在 JVM 上的列式分析引擎，通过融合 SIMD 执行处理数据；每张表是不可变的持久化值，可 O(1) 分支、快照与时间旅行。它提供 PostgreSQL 线协议服务器（standalone JAR 需 Java 22+）和 Clojure API，项目处于 beta 阶段。默认服务器注册表仅存于内存，写操作需通过 Konsume/Konserve store（--data-dir）实现持久化。",
+   "highlights": [
+    "基于 copy-on-write 列式存储，支持 O(1) 分支、命名快照和回溯任意历史提交；启用 crypto-hash 后提交为内容寻址，可用 audit 模块校验底层 blob 是否被篡改",
+    "提供 PostgreSQL v3 线协议服务器（含双向二进制格式支持）和 Clojure API，SQL 覆盖 DML、ASOF JOIN、窗口函数、CTE、read_csv/read_parquet 文件查询及基于 isolation forest 的 CREATE MODEL/异常检测函数",
+    "支持 SQL:2011 双时态语义（valid/system 时间轴、Allen 区间谓词、FOR PORTION OF VALID_TIME DML），system 轴只读不暴露 DML"
+   ],
+   "use_cases": [
+    "用 psql 等 PostgreSQL 客户端直接查询 CSV/Parquet 文件或预索引表（--demo / --index 模式）",
+    "在 Clojure/Java 应用中嵌入分析引擎，利用数据集分支、快照与 warming 并发预取进行大规模聚合、JOIN 与窗口计算",
+    "需要双时态查询或时间旅行读取的场景，如按 valid-time/system-time 快照追溯历史数据"
+   ]
+  },
+  "sha": "a251d9a66f4d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dab1a246b26d": {
+  "identity": {
+   "one_liner": "自托管个人阅读笔记与写作库，划线笔记绑定原文来源",
+   "review": "Nostos 是一个开源自托管应用，将实体书、EPUB、PDF 和有声书放在同一图书馆中，划线、段落与笔记绑定到章节、页码或时间戳，并供写作时引用。面向以读促写的单人使用，无多用户账户。通过 Docker 单容器部署，内置 SQLite，支持 Calibre 导入、外部媒体目录只读挂载、OPDS 及通过 MCP 服务器连接外部 AI 应用。",
+   "highlights": [
+    "支持 EPUB/PDF 阅读器与有声书播放器（MP3/M4A/M4B），划线与笔记绑定章节、页码或时间戳",
+    "内置写作 Studio，输入 @ 可检索并插入带来源的段落，草稿以纯 Markdown 保存，可导出为 Word/PDF/Markdown 等",
+    "内置 MCP 服务器，可生成只读或读写令牌供外部 AI 应用检索和引用图书馆内容；支持导出 .nostos 归档和 Markdown 压缩包"
+   ],
+   "use_cases": [
+    "将 Kobo、KOReader、Kindle 或 Readwise 中的划线与笔记导入后统一管理并关联到原书",
+    "从 Project Gutenberg、Standard Ebooks、Wikisource、LibriVox 检索公共领域书籍并建立个人藏书库",
+    "在写作时引用已保存的段落与来源，或将笔记导出为 Markdown 用于 Obsidian 等编辑器"
+   ]
+  },
+  "sha": "dab1a246b26d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3eaa3c2f0453": {
+  "identity": {
+   "one_liner": "加拿大公交实时地图与可靠性记录系统，基于 GTFS-RT、Parquet 与 DuckDB。",
+   "review": "Transit 记录并展示加拿大 35+ 城市公交机构的 GTFS 与 GTFS-Realtime 数据，提供实时车辆地图和历史可靠性查询，界面支持英文和法文。系统无数据库服务器：原始抓取与每日清洗表存于 Cloudflare R2，由 DuckDB 读取，SvelteKit 前端部署在 Cloudflare 上。未公布的数据以 unknown 标示而非估算。本地开发只需 Bun 安装依赖并运行，无需数据库或 API 密钥。",
+   "highlights": [
+    "以 YAML 配置管理各公交机构的 feed、抓取频率与地图设置，各城市每日清洗表在独立进程中构建",
+    "每日 Parquet 表可下载，并提供只读 DuckLake 目录供 DuckDB 通过 HTTPS 查询，网页端可用 DuckDB-WASM 执行 SQL",
+    "网站为英法双语，使用 MapLibre 渲染各城市 Protomaps 底图及 2D/3D 实时车辆与历史图层"
+   ],
+   "use_cases": [
+    "查看加拿大多个城市公交线路、车辆与告警的实时运行状态",
+    "查询线路、站点或整个网络的历史可靠性记录，包括缺测数据与部分覆盖的日期",
+    "下载每日 Parquet 数据或在浏览器中运行 SQL，进行公交数据分析"
+   ]
+  },
+  "sha": "3eaa3c2f0453",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a876270eb787": {
+  "identity": {
+   "one_liner": "将 Granola 笔记归档为本地 SQLite 的命令行工具",
+   "review": "graincrawl 是一个 Go 编写的命令行工具，用于将 Granola 会议笔记、转录、面板等数据以只读方式同步到本地 SQLite 归档，支持搜索、Markdown 导出、TUI 浏览和快照迁移。面向需要本地保存与检索 Granola 数据的用户。注意其写入仅限自身配置、缓存与归档；Granola 7.427+ 的 Keychain 加密密钥不可访问。",
+   "highlights": [
+    "支持三种同步来源：Granola 私有桌面 API、桌面缓存（cache-v6.json 离线回退）、需显式启用的官方公共 API",
+    "提供搜索、单条查看、Markdown 批量导出、--json 输出及只读 SQL 查询接口",
+    "快照可在机器间迁移归档，import 默认合并，--replace 执行精确还原"
+   ],
+   "use_cases": [
+    "在本地 SQLite 中集中保存并搜索 Granola 会议笔记与转录",
+    "将会议笔记批量导出为 Markdown 或通过 SQL/JSON 接口接入自动化流程",
+    "通过快照在不同机器间迁移或备份归档数据"
+   ]
+  },
+  "sha": "a876270eb787",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "47b277aba11e": {
+  "identity": {
+   "one_liner": "自托管的 AI 提供商与模型注册表，通过应用密钥和 REST 网关代理多提供商访问。",
+   "review": "UAIREG 是一个面向使用多个 AI 提供商团队的自托管注册表和 API 网关。管理员通过面板管理提供商账户、验证模型的连接状态与操作可用性，并为每个应用分配独立密钥、请求限额和每日预算；应用后端通过统一的 REST API 或 OpenAI 兼容接口调用，不接触提供商密钥。要求 Python 3.11+ 与 uv，默认使用 SQLite 或 JSON 文件存储，面板支持英文和从右至左布局的阿拉伯语。",
+   "highlights": [
+    "分别追踪模型的连接状态、操作可用性与激活状态，应用密钥与提供商密钥分离",
+    "支持 REST API v1、OpenAI 兼容子集（模型列表、文本 chat/completions、单输入 embeddings）、Python SDK 及多种框架适配器和平台套件",
+    "内置 334 条提供商条目与 10,390 条模型目录；提供带请求限额与每日预算的应用级访问控制，面板支持英文与阿拉伯语 RTL 布局"
+   ],
+   "use_cases": [
+    "多个应用后端共享多个 AI 提供商账户，需按应用控制模型访问和支出预算",
+    "管理员需要在不暴露提供商密钥的前提下统一管理模型验证与激活",
+    "现有 OpenAI 客户端或多种语言/框架的项目需通过一个网关接入聊天与嵌入接口"
+   ]
+  },
+  "sha": "47b277aba11e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b02cb6b644b6": {
+  "identity": {
+   "one_liner": "面向 .NET 的嵌入式面向对象数据库，数据以可读的 XML/JSON 文件存储。",
+   "review": "XOD 是一个嵌入在 .NET 应用进程内运行的数据库，无需安装服务器，以 C# 类作为模式，将对象持久化为 XML、JSON 或 Brotli 压缩二进制文件。适用于拥有自己数据目录的桌面应用、服务和设备场景。支持事务、多种索引、连接与 AES-256-GCM 加密；同一数据目录同一时间仅允许一个 XodContext 打开，不适合多进程写入或频繁单行写循环的工作负载。",
+   "highlights": [
+    "数据以 XML、JSON 或 Brotli 压缩二进制格式存储在文件夹中，可用编辑器打开、git diff 查看，备份为目录复制",
+    "支持事务与提交日志（进程崩溃后未完成的提交在下次打开时回滚）、主键/唯一键/二级索引、一对多与多对多及自连接、级联删除、[Required] 验证、AES-256-GCM 属性加密、分页、从 .NET 执行 SQL SELECT",
+    "同一文件格式与 SQL 方言另有 Rust 和 WebAssembly 实现（mhsallam/xod-rs），含原生 xod CLI，双方实现通过共享一致性测试套件校验"
+   ],
+   "use_cases": [
+    "拥有自身数据目录的桌面应用或服务，需要将数据纳入 git 管理或便于复制备份",
+    "无法部署数据库服务器的设备或单进程应用，需要批量加载、键查找、索引查询和分页",
+    "需要跨 .NET、Rust 和 WebAssembly 运行时读写同一数据库文件的项目"
+   ]
+  },
+  "sha": "b02cb6b644b6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "120c1b7b002c": {
+  "identity": {
+   "one_liner": "Rust 编写的 AI 治理控制平面库，覆盖身份、模型网关、MCP 工具与审计。",
+   "review": "SystemPrompt Core 是一个 Rust 库，用于搭建自运营的 AI 治理控制平面：绑定 OAuth2/OIDC 身份、提供 Anthropic 兼容 /v1/messages 模型网关、执行受治理的 MCP 工具调用，并在 PostgreSQL 中记录决策与用量。扩展经 inventory 在编译期注册，与宿主编译为同一进程；治理仅作用于经过网关的流量。Core 采用 BSL-1.1 许可，生产使用需商业授权，运行依赖 PostgreSQL 18+ 与 Rust 1.96+。",
+   "highlights": [
+    "支持 OAuth2/OIDC 身份绑定、作用域检查、凭证模式检测、黑名单与速率限制等治理机制，并在 PostgreSQL 中记录关联审计",
+    "提供 Anthropic 兼容 /v1/messages 模型网关、模型发现与可配置上游路由，MCP 工具与 A2A 传输的托管代理",
+    "扩展通过 inventory 在编译/链接期注册，可贡献 API 路由、工具提供者、定时任务、配置校验、schema 与迁移"
+   ],
+   "use_cases": [
+    "在企业内部部署自托管的模型与工具治理网关，需要身份绑定与审计记录",
+    "通过扩展契约编译接入公司自有路由、工具与持久化的定制运行时",
+    "需要在私有网络或气隙环境中运行模型、工具与依赖的场景"
+   ]
+  },
+  "sha": "120c1b7b002c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "98ed39dd0c0e": {
+  "identity": {
+   "one_liner": "从 TypeScript schema 生成 Postgres、迁移、API、类型化客户端的后端工具链",
+   "review": "Supatype 是一个以 TypeScript schema 为单一来源的后端平台：CLI 从 schema.ts 应用数据库迁移并生成类型化客户端，附带 Postgres、行级安全、REST API、realtime、存储、Studio 管理面板等服务。支持 Dev、自托管（Docker Compose）和云三种部署模式。要求 Node.js 18+（Vite 8 应用需 20.19+），本地默认依赖 Docker。各包许可证独立，需查阅各目录 LICENSE 文件。",
+   "highlights": [
+    "CLI 提供 init/dev/diff/push/generate/pull/migrate/self-host 等命令，保存 schema 变更即自动迁移并重新生成类型化客户端",
+    "提供 React、Vue、Svelte、Solid、React Native 客户端与 SSR cookie 认证包，均消费同一份生成类型",
+    "支持三种部署模式：本地开发（Docker 或原生）、Docker Compose 自托管、Supatype Cloud"
+   ],
+   "use_cases": [
+    "以 TypeScript schema 驱动数据库迁移、API 和类型化客户端的全栈开发流程",
+    "在自有服务器上以 Docker Compose 运行包含 Postgres、存储、realtime、Studio 的完整栈",
+    "为编码代理（Claude Code、Cursor）安装 skills/supatype 技能以学习其 schema 与 CLI 用法"
+   ]
+  },
+  "sha": "98ed39dd0c0e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d7638b8ffa4b": {
+  "identity": {
+   "one_liner": "只读 PostgreSQL MCP 服务器，从系统目录读取模式、统计、计划、锁与复制信息",
+   "review": "pg_licht 是一个供 AI 助手连接 PostgreSQL 的 MCP 服务器，只返回目录、统计视图、执行计划等元信息，不返回表数据、不执行写入。每次调用运行在独立的 READ ONLY 事务中并带语句超时，SQL 参数化构建。连接集中在一个配置文件中，支持对实例、复制组或标签批量发问。安装支持 brew、deb、rpm 等渠道，可经 stdio 接入 Claude 等客户端。",
+   "highlights": [
+    "每次调用在独立 READ ONLY 事务中执行并设置 statement_timeout，查询全部参数化，explainQuery 在计划含写入或易变函数调用时拒绝执行",
+    "单个进程服务多个数据库，支持按实例、复制组或标签并行扇出（最多 16 成员并发），连接空闲 60 秒后关闭、上限 32 个",
+    "提供 13 个诊断类 prompts（如 diagnose-slow-query、triage-lock-contention、triage-disk-space），结构信息同时以 MCP resources 形式提供"
+   ],
+   "use_cases": [
+    "让 AI 助手分析慢查询：查看执行计划、表统计、膨胀与缓冲缓存情况",
+    "排查锁等待、死锁、活跃会话与磁盘空间问题（WAL、归档积压、临时文件）",
+    "巡检复制延迟、复制槽与 PgBouncer 连接池状态"
+   ]
+  },
+  "sha": "d7638b8ffa4b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "34ee4f18868f": {
+  "identity": {
+   "one_liner": "单文件表格编辑器，人和 AI 代理通过同一 Rust/WASM 引擎共同编辑表格、视图与仪表板",
+   "review": "Kition Table 是一个可嵌入网页应用的表格编辑器，文档为单个 .ktable 文件（ZIP 格式），包含表格、类型化字段、多种视图和仪表板。引擎用 Rust 编写并编译为 WebAssembly，在浏览器中以 Web Worker 运行，也可无头运行并通过 MCP 工具供 AI 代理读写。每次写入携带所读版本号，若依赖的记录或字段已被他人更改则拒绝写入并返回 conflict，避免静默覆盖。适用于需要在自家应用中托管编辑器、并让代理与用户操作同一文件的场景。",
+   "highlights": [
+    "支持文本、数字、日期、单选/多选、评分、附件、跨表链接、lookup、rollup、公式和 AI 字段等类型化字段",
+    "提供网格、看板、画廊和日历四种视图（含筛选、排序、分组）以及由计数、图表和表格组成的仪表板",
+    "代理通过 MCP 工具（table_inspect、table_run、table_check 等）操作文件，每次写入以 basis 声明所读修订版，冲突时拒绝执行"
+   ],
+   "use_cases": [
+    "在自己的 Web 应用中嵌入表格编辑器，通过宿主提供的读写函数接入自有存储和用户体系",
+    "为 MCP 客户端（如 Claude、Cursor、Codex）配置 kition CLI，让 AI 代理读取和编辑文件夹中的 .ktable 文件",
+    "以单文件形式分发含表间链接、看板视图和仪表板的完整数据文档，如任务跟踪、销售管道、内容日历"
+   ]
+  },
+  "sha": "34ee4f18868f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

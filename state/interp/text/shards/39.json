@@ -3494,5 +3494,246 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "b8444e6377a8": {
+  "identity": {
+   "one_liner": "自托管多平台自动转发中枢，把 X 与 RSS 等内容路由到 WhatsApp、Telegram、Discord。",
+   "review": "RelayHub 是基于 Node.js 24（node:sqlite）、Express 与 React 的自托管自动转发工具，从 10 类来源抓取内容并发布到 5 类目标，支持多工作区隔离、多账号 WhatsApp 连接池、本地媒体上传与 Sharp 水印，无需 PostgreSQL 或 Redis。提供 Web GUI、终端 TUI、无头服务与后台守护四种运行模式，也可在 Termux 或 Docker 中运行。内容抓取依赖公开接口或 Cookie，使用前需按平台要求自行配置。",
+   "highlights": [
+    "支持 10 类来源（X、YouTube、Telegram 公开频道、Bluesky、Instagram、TikTok、Threads、GitHub Releases、RSS/Atom、入站 Webhook）和 5 类目标（WhatsApp 频道/群组、Telegram、Discord、出站 Webhook）",
+    "基于文本指纹 SHA-256 与相似度检测（1–168 小时可配窗口，默认 48 小时）的去重发布机制，提供 Autopilot、Kurasi、Standby 三种中继模式与工作区隔离",
+    "提供 Web GUI、双缓冲终端 TUI、无头服务与后台守护进程四种运行模式，CLI 子命令支持 --json 输出"
+   ],
+   "use_cases": [
+    "将 X 账号或 RSS 订阅源的内容定时转发到 WhatsApp 频道、Telegram 或 Discord 的团队或个人运营者",
+    "在没有 Docker 的环境（本机、旧 Android 手机 Termux、低内存 VPS）上自行托管转发流水线",
+    "通过入站/出站 Webhook 与 n8n、Make、Zapier 或自定义脚本集成内容流水线"
+   ]
+  },
+  "sha": "b8444e6377a8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ab3ffd90b42": {
+  "identity": {
+   "one_liner": "StarRocks 官方 MCP 服务器，为 AI 助手提供 SQL 执行与库表探查接口",
+   "review": "该服务器在 AI 助手与 StarRocks 集群之间充当桥梁，提供 SELECT 查询、DDL/DML 写入、库表结构读取、表/库概览及 Plotly 图表生成等工具，通过 MySQL 协议连接 FE（默认 localhost:9030）。需 Python 3.11+ 与 uv，支持 stdio/sse/http/streamable-http 四种传输模式，配置可经环境变量或连接 URL。sse 模式已标记废弃。适用于已部署 StarRocks 并需 MCP 接入的团队。",
+   "highlights": [
+    "提供 read_query、write_query、table_overview、db_overview、query_and_plotly_chart 等工具及 starrocks://、proc:// 资源路径",
+    "支持 stdio、sse、http、streamable-http 四种传输模式，可用 uv 或 Docker 运行",
+    "连接支持单独环境变量或 STARROCKS_URL 连接串，密码可来自环境变量、文件或 macOS Keychain，HTTP 认证可接入 FastMCP 多种 Provider"
+   ],
+   "use_cases": [
+    "让 MCP 客户端（如 AI 助手）直接对 StarRocks 执行查询与 DDL/DML",
+    "通过 table_overview/db_overview 获取含列定义、行数、样本数据的库表摘要",
+    "基于查询结果生成 Plotly 图表做数据可视化"
+   ]
+  },
+  "sha": "7ab3ffd90b42",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "989904787c05": {
+  "identity": {
+   "one_liner": "面向编码代理的分析工程技能集，连接数据库执行探索、dbt/语义层构建与漂移维护",
+   "review": "Dex 是 Exmergo 开发的 Agent Skills 集合，通过 `npx skills add exmergo/dex` 安装到 Claude Code、Codex 等支持 Agent Skills 的编码代理中，也可作为 Python 包 `exmergo-dex-core` 使用。它以 explore/transform/maintain 循环连接 Snowflake、BigQuery、DuckDB 等数据源，生成 dbt 模型与语义层。运行时依赖 PATH 中的 `uv`（0.13.4+），数据源保持只读，构建在 dev target 上执行，变更以可审查的 diff 形式写入仓库，且不支持在 claude.ai 聊天中运行。",
+   "highlights": [
+    "通过查询防火墙实现 SELECT-only 只读访问，提供个人数据拦截、成本预估与 dev-target 构建",
+    "支持 Snowflake、BigQuery、Databricks、Redshift、Postgres、DuckDB、ClickHouse、Trino 等连接器",
+    "提供列画像、ER 图、模式/体量/grain/指标定义漂移检测与提议修复，输出 JSON 信封"
+   ],
+   "use_cases": [
+    "在编码代理中探索数据库结构、验证表连接与识别个人数据列",
+    "以可审查计划方式创建和维护 dbt 模型、测试、文档、指标及语义层（dbt、Cube 等）",
+    "在源表模式变更后检测模型与指标受影响范围并审查提议的修复"
+   ]
+  },
+  "sha": "989904787c05",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4506f2a8278c": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL HSTORE 的 Go 用户、登录状态与权限中间件",
+   "review": "pstore 是一个 Go 语言中间件，用于跟踪用户、登录状态和权限，数据存储在 PostgreSQL 中（底层依赖 simplehstore）。它使用安全 cookie 保存会话，内置 public/user/admin 三级权限，并提供注册确认码生成机制。本地连接用 New，远程连接用 NewWithDSN。可自定义拒绝处理函数，也支持通过 Clear() 清空默认权限。适合需要在 Go Web 服务中集成用户管理功能的开发者。",
+   "highlights": [
+    "使用安全 cookie 与 PostgreSQL 数据库存储用户信息，支持本地（New）与远程（NewWithDSN）连接",
+    "提供用户注册、确认码确认、登录/登出、管理员设置等 userstate 操作接口",
+    "内置 public/user/admin 三级权限，并支持实现更细粒度权限；可通过 Clear() 清空默认权限"
+   ],
+   "use_cases": [
+    "为基于 Negroni、Martini、Gin、Goji 或标准 net/http 的 Go Web 服务添加用户注册与登录功能",
+    "管理公开页面、用户页面和管理员页面的访问控制",
+    "已有 PostgreSQL 基础设施、希望将用户状态数据存入数据库的项目"
+   ]
+  },
+  "sha": "4506f2a8278c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "67c38bc9d640": {
+  "identity": {
+   "one_liner": "面向 OpenShift 的 Web 应用快速部署模板，用 GitHub Actions 驱动 CI/CD 流水线。",
+   "review": "bcgov 出品的仓库模板，包含 Postgres、Nest.js 后端与 React 前端示例栈，通过 GitHub Actions 部署到 OpenShift 的 DEV/TEST/PROD 命名空间。提供 scripts/setup.sh 等安装脚本，默认预览、加 --apply 才生效且可重复运行。面向需要在 OpenShift 上搭建 Web 应用的开发团队。",
+   "highlights": [
+    "包含 PR 触发的 CI/CD 流水线、容器镜像发布（ghcr.io）与 OpenShift 模板",
+    "集成安全/漏洞/容器扫描工具、Flyway 数据库迁移、Prometheus 指标与 HPA 水平扩缩容",
+    "setup 脚本默认预览变更、仅在 --apply 时执行，可安全重跑"
+   ],
+   "use_cases": [
+    "团队将 Web 应用模板化部署到 BC 政府 OpenShift 平台（DEV/TEST/PROD 三命名空间）",
+    "需要 PR 流水线、依赖自动更新与安全扫描的 Node.js/React 项目起步",
+    "需要数据库迁移、滚动更新与探针自愈能力的容器化应用"
+   ]
+  },
+  "sha": "67c38bc9d640",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "469652f4f318": {
+  "identity": {
+   "one_liner": "运行于 Cloudflare Workers + D1 的轻量级数字店铺系统，含支付闭环",
+   "review": "这是一个部署在 Cloudflare Workers 与 D1 数据库上的社区店铺系统，前端采用 Vue 3，通过 Linux DO OAuth 登录和 Credit 支付实现从下单、支付回调验签到自动发货的完整流程。面向 Linux DO 社区用户，要求绑定 D1 变量名为 DB，并按 0001–0004 顺序执行迁移；当前为早期测试版本 v0.1.0。",
+   "highlights": [
+    "实现下单锁库存加超时释放、支付回调验签、金额校验与幂等处理的交易流程",
+    "提供单管理员后台，包含商品、卡密、订单、通知中心与站点设置管理",
+    "支持本地开发模拟登录与支付（DEV_MOCK_AUTH/DEV_MOCK_PAY），以及 Telegram/Webhook 管理员通知"
+   ],
+   "use_cases": [
+    "在 Cloudflare 免费套餐上部署小型数字商品店铺",
+    "面向 Linux DO 社区用户进行 Linux DO 登录与 Credit 支付的售卡场景",
+    "需要完整订单闭环但资源占用较低的部署环境"
+   ]
+  },
+  "sha": "469652f4f318",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3b7b294e565f": {
+  "identity": {
+   "one_liner": "ParadeDB 官方的 Entity Framework Core 集成库",
+   "review": "该项目是 ParadeDB 官方发布的 Entity Framework Core 集成包，以 NuGet 包形式分发，用于在 .NET 应用中通过 EF Core 使用 ParadeDB 的能力。根据主题标签，其涉及全文搜索、混合搜索与向量搜索，底层依赖 PostgreSQL 及 pg_search 扩展。要求 .NET 10.0+、EF Core 10.0+、PostgreSQL 15+、ParadeDB/pg_search 0.28.1+。适合已使用 EF Core 并部署 ParadeDB 的 .NET 开发者。安装步骤需参阅其设置指南。",
+   "highlights": [
+    "提供 ParadeDB 的官方 Entity Framework Core 集成",
+    "支持全文搜索、混合搜索与向量搜索相关标签所列场景",
+    "以 NuGet 包发布，采用 MIT 许可证"
+   ],
+   "use_cases": [
+    "在 .NET 应用中通过 EF Core 访问 ParadeDB 的搜索能力",
+    "基于 PostgreSQL 15+ 和 pg_search 0.28.1+ 的项目集成",
+    "将全文搜索、向量检索接入现有 EF Core 数据模型"
+   ]
+  },
+  "sha": "3b7b294e565f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "26405c04eaf8": {
+  "identity": {
+   "one_liner": "个人 GitHub 主页 README，展示开发者背景与技术栈",
+   "review": "这不是可运行的开源项目，而是一个 GitHub 个人主页 README 仓库，用于介绍作者 Sushil Thakur 的职业背景与技术栈。内容包含自我介绍、技术栈清单（.NET、Python、ML 框架、多种数据库及云工具）和社交链接。定位为个人展示页，不含代码或安装说明。",
+   "highlights": [
+    "包含自我介绍、经历年限与当前任职信息",
+    "罗列编程语言、框架、ML 库、数据库与云工具等技术栈清单",
+    "提供 LinkedIn 与 GitHub 的联系入口"
+   ],
+   "use_cases": [
+    "作为 GitHub 个人主页的展示内容",
+    "用于求职或对外介绍个人技术背景"
+   ]
+  },
+  "sha": "26405c04eaf8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "10dc8d76f445": {
+  "identity": {
+   "one_liner": "基于密码+TOTP协议化获取ChatGPT Web会话Cookie与accessToken的工具",
+   "review": "该项目通过 curl_cffi 发送纯 HTTP 请求，按 NextAuth→OAuth→Sentinel PoW→密码→TOTP 的固定链路获取 chatgpt.com/api/auth/session 的 JSON 与 session-token Cookie，无需浏览器。面向需要批量或程序化管理会话的用户，提供 Flask WebUI、REST API 与 SQLite(WAL) 存储。README 注明遇到 Turnstile 交互校验或邮箱验证码强制登录时协议通道不可用。",
+   "highlights": [
+    "纯 HTTP 协议登录链路（NextAuth→OAuth→Sentinel→密码→TOTP→回调），内置 Python 版 Sentinel PoW 求解",
+    "提供 WebUI 与 Bearer 鉴权的 REST API（/api/v1/fetch、/refresh、/session/<email>），支持 SSE 实时进度与批量导入",
+    "会话数据存于 SQLite (WAL) 模式，支持复用 Cookie 刷新 accessToken 及单进程二跳代理链"
+   ],
+   "use_cases": [
+    "需要程序化获取并定期刷新 ChatGPT 会话 Cookie / accessToken 的自动化流程",
+    "多账号批量导入登录凭据并通过 REST API 或 WebUI 统一管理会话",
+    "配合代理池在不同出口地区（BROWSER_LOCALE 可配 us/jp/sg 等）运行登录链路"
+   ]
+  },
+  "sha": "10dc8d76f445",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dfb575fc22b8": {
+  "identity": {
+   "one_liner": "自托管的家庭与小组任务协作应用，基于 Docker 部署",
+   "review": "nextasks 是一个部署在自有服务器上的任务管理应用，面向家庭和小型群体。它以空间为单位组织成员与列表，任务支持截止日期、重复规则、指派、标签、子任务和 Markdown 备注，共享空间内任务状态对所有成员同步。通知支持邮件、浏览器推送和 iPhone 应用三种通道，账户支持 OIDC 登录与双因素验证，并提供 REST API 与 MCP 接口。项目于 2026 年 11 月重写，README 提示尚处早期阶段，需自行备份。",
+   "highlights": [
+    "任务支持截止日期、重复规则（按星期、月日或完成日起算）、优先级、标签、单层子任务和附件",
+    "通知按人配置，覆盖邮件（每日/每周报告）、浏览器 Web Push 和经推送中继的 iPhone 应用",
+    "支持任意数量 OpenID Connect 提供商登录、passkey、双因素验证，提供 /api/v1 API 与 /api/mcp MCP 接口"
+   ],
+   "use_cases": [
+    "家庭或小型团队在自有服务器上共享任务清单，如家务轮值、购物清单",
+    "Homelab 用户以 Docker Compose 部署并置于反向代理后使用",
+    "已有 Keycloak、authentik 等 OIDC 基础设施的环境统一登录"
+   ]
+  },
+  "sha": "dfb575fc22b8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2e947a769f47": {
+  "identity": {
+   "one_liner": "面向秘鲁零售的 ASP.NET Core MVC 多门店 POS 与库存系统，集成 SUNAT Beta 电子票据",
+   "review": "MiniVentas 是运行于 .NET 10（ASP.NET Core MVC + Razor）与 SQL Server 的多门店商业系统，面向秘鲁零售场景，管理各分店目录、库存（Kardex）、柜台销售与电子票据（UBL 2.1 + SOAP + CDR，SUNAT Beta）。事务一致性集中在 SQL Server（行锁、幂等键），SUNAT 通信通过 Polly 重试与 SQL 事务解耦。部署依赖 Docker 运行 SQL Server 并按序执行 database/ 下 12 个脚本；SUNAT 发送需自配 SOL 凭据与 .pfx 证书；发货与看板模块标注为待实现。",
+   "highlights": [
+    "支持多门店库存与 Kardex 追溯、混合支付、8 位 correlativos、80mm 票据与 A4 发票打印",
+    "生成 UBL 2.1 XML 并用 .pfx 签名，通过 SOAP sendBill 发送至 SUNAT Beta，Polly 重试并记录 CDR 回执（EMITIDO/RECHAZADO/PENDIENTE）",
+    "数据库脚本可经 Docker 运行，测试套件含单元测试与针对 SQL Server 的集成测试（自动创建/删除临时库 MiniVentas_Test）"
+   ],
+   "use_cases": [
+    "秘鲁多门店零售的柜台销售与按店库存管理",
+    "需要向 SUNAT Beta 生成并发送电子票据（Boleta/Factura）的场景",
+    "学习 ADO.NET 存储过程、TVP、行锁与幂等设计的 ASP.NET Core MVC 项目参考"
+   ]
+  },
+  "sha": "2e947a769f47",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

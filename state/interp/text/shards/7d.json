@@ -3638,5 +3638,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "fabc0c21489e": {
+  "identity": {
+   "one_liner": "按18章组织薄伽梵歌数据集，提供梵文、IAST及署名印地语、英语译注的JSON/API。",
+   "review": "该项目以18章结构存放薄伽梵歌全文，每章摘要与每节诗均以JSON文件形式存于data目录，字段包含梵文slok、IAST转写及多位作者署名的印地语/英语译文与注释，并配套静态API与在线阅读站点。适合需要结构化经文数据的开发者与研究者。仓库采用GNU GPL v3许可，各译注版本条款需查证原版。README未给出本地部署API服务器的完整说明。",
+   "highlights": [
+    "数据按章/节以JSON文件组织，每条记录含reference、slok、iast及作者署名的印地语译文(ht)、英语译文(et)与注释",
+    "提供OpenAPI契约校验脚本与GitHub Actions持续检查流程",
+    "可运行scripts/update_iast.py从梵文源重新生成IAST字段，支持--check校验"
+   ],
+   "use_cases": [
+    "为应用或研究获取结构化的薄伽梵歌章节与诗节JSON数据",
+    "通过curl静态API按章节诗节号读取文本",
+    "验证OpenAPI契约确保API文档与数据一致"
+   ]
+  },
+  "sha": "fabc0c21489e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58e13c9a4662": {
+  "identity": {
+   "one_liner": "容器化数据库备份工具，支持将多种数据库备份到次要存储位置",
+   "review": "backup-container 是一个容器化备份方案，用于将 PostgreSQL、MongoDB、MariaDB、MSSQL 等数据库备份到次要位置。面向 OpenShift 项目开发者，通过 openshift 目录中的脚本和模板以部署或 cronjob 方式运行，配置经由 backup.conf 以 ConfigMap 挂载。数据库凭据从 secrets 读取；MSSQL 备份需与数据库共享 nfs 卷。",
+   "highlights": [
+    "支持 PostgreSQL、MongoDB、MariaDB、MSSQL 四种数据库，可在单一容器中混合配置多个数据库",
+    "支持 OCIO 备份基础设施、S3 兼容对象存储、FTP 服务器三类次要存储位置",
+    "内置 rolling 滚动备份策略（按日/周/月保留数量可配置），并提供独立的恢复/验证卷，以及 PagerDuty 和 webhook 通知集成"
+   ],
+   "use_cases": [
+    "在 OpenShift 项目中通过 cronjob 定时备份数据库",
+    "使用 S3 兼容对象存储或 FTP 服务器作为备份的次要存储位置",
+    "将备份文件恢复到验证卷上进行恢复验证测试"
+   ]
+  },
+  "sha": "58e13c9a4662",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9daf3c6a2fbd": {
+  "identity": {
+   "one_liner": "面向中级测试工程师的本地 Docker 练习实验室，提供多协议 API 与可观测性环境",
+   "review": "QA Kit 是一个基于 Docker 的本地学习环境，面向中级测试工程师，一次性启动多个练习服务。包含带状态机流转的订单 REST API（创建、查询、支付、发货、取消等）、GraphQL、gRPC、SOAP、WebSocket，以及 Kafka、PostgreSQL、Kibana、Prometheus、Grafana、Jaeger、API Gateway 和两个简易前端。服务在容器内运行，无需在宿主机额外安装组件。文档为俄语，项目配套付费课程使用。",
+   "highlights": [
+    "通过 Docker 一条命令启动包含 REST、GraphQL、gRPC、SOAP、WebSocket 的多协议 API 服务环境",
+    "提供订单类 REST 接口（创建/查询/列表）及带状态机业务约束的状态流转端点",
+    "集成 Kafka、PostgreSQL、Kibana、Prometheus、Grafana、Jaeger、WireMock 及 Traefik/Kong 网关"
+   ],
+   "use_cases": [
+    "测试工程师练习 API、消息队列与集成测试的本地实验环境",
+    "自动化测试工程师熟悉可观测性工具（日志、指标、链路追踪）的场景",
+    "学习 API 网关限流、状态机业务规则等测试对象的沙箱环境"
+   ]
+  },
+  "sha": "9daf3c6a2fbd",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7cda091b5b20": {
+  "identity": {
+   "one_liner": "开源风险登记与GRC平台，评分公式公开，可自托管",
+   "review": "OpenDefender Risk 是一个开源风险登记与 GRC 平台，提供基于固定公式的风险评分（概率×影响×资产关键度）、合规框架导入/导出、供应商第三方风险管理、哈希链审计轨迹与证据完整性校验等能力，支持自托管或托管两种方式，面向风险团队、CISO、GRC 顾问和审计人员。技术栈为 Go API + React + PostgreSQL + Redis，采用 AGPL v3 + 商业双许可。README 对每项能力标注成熟度等级（GA/Beta/Preview 等）并附证据来源，多数能力处于 Preview 阶段，仅自定义框架导入导出为 GA。",
+   "highlights": [
+    "维护风险登记册，评分公式为概率×影响×资产关键度，并提供阈值分级",
+    "支持 COBAC、BCEAO 等非洲监管目录及 ISO 27001、NIST CSF 等合规框架导入，自定义框架导入导出为 GA 级",
+    "审计轨迹采用哈希链记录增删改，可检测篡改；证据文件上传时以 SHA-256 哈希并在下载时校验完整性"
+   ],
+   "use_cases": [
+    "建立包含风险评分、缓释计划和 FAIR 式财务量化（SLE/ALE/ROSI）的风险登记册",
+    "导入 COBAC、BCEAO、ISO 27001 等合规目录并运行差距分析与合规报告",
+    "管理供应商问卷、资产清单与漏洞/事件登记，形成供应商→资产→风险链路"
+   ]
+  },
+  "sha": "7cda091b5b20",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a98805fd1789": {
+  "identity": {
+   "one_liner": "定时监控网络、经 LLM 校验并邮件推送情报报告的全栈研究代理。",
+   "review": "Intelis-Agent 是全栈研究代理应用：用户以自然语言描述研究目标，选择 Web/RSS/NewsAPI 数据源并配置 cron 表达式，服务端按计划执行研究流水线，持久化发现结果与运行状态并生成情报报告。LLM 功能默认走 Groq 的 llama-3.3-70b-versatile，可改为 OpenRouter。技术栈为 React 19 + Express + tRPC + Drizzle ORM（libSQL/Turso），运行依赖 Node.js 22 与 pnpm。",
+   "highlights": [
+    "每条发现可保留来源 URL、摘要、质量/相关性/可信度/新颖性评分与验证状态，Ask Mode 基于已存储的发现作答并附带引用",
+    "支持五/六字段 cron 定时执行、手动 Run now、暂停/恢复，并持久化运行状态、来源快照、趋势、投递事件与审计日志",
+    "提供 Ask Mode 会话历史、PDF/CSV 导出、集合与关注实体（公司/人物/话题）管理，邮件投递经 Resend 可选"
+   ],
+   "use_cases": [
+    "以自然语言设置周期性网络监测任务，如跟踪近期开源权重模型发布的基准与规模变化",
+    "需对存储的发现结果提问并获得带来源引用回答的检索场景",
+    "按 cron 计划生成摘要、简报或警报类报告并通过应用内通知或邮件接收"
+   ]
+  },
+  "sha": "a98805fd1789",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a4920a57a39a": {
+  "identity": {
+   "one_liner": "开源多租户智能 CRM，集中管理 WhatsApp 会话并结合 RAG 与人机协同治理。",
+   "review": "KronFlow（前身为 Flowkron）是 BLANDSKRON 生态的开源 CRM 平台，用于集中 WhatsApp 会话、管理联系人与商机，并提供带企业上下文的 RAG 与 Human-in-the-Loop 治理。后端为 Django/FastAPI 微服务，前端为 Angular 21，通过 Docker Compose 启动。每个企业使用独立的 PostgreSQL schema，并包含哈希链审计与数据保留机制。仓库声明与 Meta/WhatsApp 无关联。",
+   "highlights": [
+    "采用 schema-per-tenant 多租户架构，每个企业使用独立的 PostgreSQL 18 schema，包含哈希链审计、多表自动保留与 ARCOP-B 数据流程",
+    "提供 RAG 编排与 HITL 控制，包括事务性 outbox、同意账本、会话人工控制及 at-most-once 的 AI 动作审批",
+    "通过 Baileys 连接器按企业配对 WhatsApp 账号，记录 ACEPTO/BAJA 同意并转发 AI 回复；支持配置 Groq 或本地模型"
+   ],
+   "use_cases": [
+    "需要集中管理 WhatsApp 客户会话并记录营销同意的企业",
+    "需要多租户隔离与审计保留机制的 CRM 部署场景",
+    "希望本地运行 AI 代理（Groq 或本地模型）并在执行动作前进行人工审批的团队"
+   ]
+  },
+  "sha": "a4920a57a39a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "abf6d7a9881a": {
+  "identity": {
+   "one_liner": "基于状态的数据库 Schema 管理工具集，覆盖 SQL Server、PostgreSQL、MySQL、MariaDB 四种引擎。",
+   "review": "SchemaSmith 是一套状态式数据库架构管理工具，用户以元数据定义目标库状态（表、视图、存储过程、索引、约束、数据），由工具将目标服务器转换为该状态，无需编写或排序迁移脚本。包含提取工具 SchemaTongs、部署工具 SchemaQuench、数据提取工具 DataTongs 和补丁工具 SchemaShears。发布为自包含单文件可执行程序，支持 Windows/Linux/macOS，通过 Chocolatey、winget、安装脚本、Docker 镜像或 GitHub Action 分发。许可证为 SSCL v2.0，禁止独立再分发、捆绑转售或托管服务。",
+   "highlights": [
+    "以元数据声明目标数据库状态，SchemaQuench 将目标服务器转换为该状态，含 WhatIf 分析、checkpoint/resume 与次要服务器扇出部署",
+    "SchemaTongs 以纯 SQL 提取数据库为 schema 包，含孤儿对象检测、清理脚本生成与子文件夹保留；DataTongs 生成平台感知的 MERGE 数据脚本",
+    "提供只读漂移检查（--Drift）、部署记录、数据删除变更策略，并强制最低引擎版本下限（SQL Server 2008、PostgreSQL 12、MySQL 5.7.16/8.0.11、MariaDB 10.2.13），低于下限时中止运行"
+   ],
+   "use_cases": [
+    "多平台团队以同一包格式统一管理 SQL Server、PostgreSQL、MySQL、MariaDB 的 schema 与数据部署",
+    "在 CI/CD 中通过 GitHub Action 在 PR 上运行 WhatIf 预览、合并后自动部署",
+    "从现有数据库提取 schema 包并对指定对象生成补丁（subset）包用于增量更新"
+   ]
+  },
+  "sha": "abf6d7a9881a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "16016e54cf65": {
+  "identity": {
+   "one_liner": "自托管的文本/语音/视频聊天服务器，Go 单二进制加 SQLite 存储。",
+   "review": "irvc（Internet Relay Voice Chat）是一个自托管聊天服务器，面向小群体用户，提供频道文本聊天、私聊、群聊、语音频道和 1 对 1 视频通话。后端为单个 Go 二进制与一个 SQLite 文件，前端为 React 应用并由 Go 进程托管；语音和屏幕分享通过 LiveKit（WebRTC 服务器）实现，irvc 只负责签发令牌。账号采用邀请制，无联邦机制，视频通话仅限 1 对 1。",
+   "highlights": [
+    "支持带主题的频道、私信、私人群聊、Markdown、线程、回复、表情回应、置顶及全文搜索",
+    "语音频道支持静音、降噪、单人音量调节；DM 内支持带响铃的 1 对 1 语音/视频通话及带音频的屏幕分享",
+    "邀请链接一次性使用且 14 天过期，支持 CLI 创建带 bearer token 的机器人账号与单次恢复码"
+   ],
+   "use_cases": [
+    "在一台自有服务器上为少数朋友或小团队运行私有文字与语音聊天",
+    "通过 Caddy + systemd + LiveKit 在 Linux 主机上以 HTTPS 部署生产实例",
+    "用 deploy/dev 的容器栈（含六个测试用户）本地试用或开发调试"
+   ]
+  },
+  "sha": "16016e54cf65",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1c25c486fd91": {
+  "identity": {
+   "one_liner": "零依赖 Python 脚本，读取并清除 macOS knowledgeC.db 活动日志",
+   "review": "该项目是一个单文件 Python 脚本，用于读取本地 macOS 的 knowledgeC.db 活动数据库并可选删除其中记录，运行需 Python 3.10 与完全磁盘访问权限。report 子命令以只读方式输出应用使用、蓝牙连接、通知发送者等统计，purge 子命令删除行且默认要求确认。需注意清除后系统守护进程会恢复记录，且工具不覆盖 iOS/iPadOS。",
+   "highlights": [
+    "提供 report 只读报告：应用使用时段、蓝牙配对、通知发送者及 iCloud 同步设备标识",
+    "提供 purge 删除命令，支持 --keep-days 保留天数与确认提示",
+    "零第三方依赖，单文件脚本，report 以 mode=ro 打开数据库"
+   ],
+   "use_cases": [
+    "查看本机 knowledgeC.db 中记录的应用使用与蓝牙连接历史",
+    "按保留天数删除历史活动记录",
+    "数字取证学习场景中检查该数据库的结构与内容"
+   ]
+  },
+  "sha": "1c25c486fd91",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3149c4eb11a2": {
+  "identity": {
+   "one_liner": "自托管桌面应用，将社交信息流分类整理为机会与事件列表",
+   "review": "Oppwire 是一个自托管桌面应用（Tauri + FastAPI + SQLite），通过 Chrome 扩展读取 Instagram、LinkedIn、X、YouTube 上的帖子，本地分类为机会、事件、概念、新闻或噪音并按优先级排序。分类使用本地嵌入模型加关键词规则，可通过用户纠正学习；图像文字用 Tesseract 或可选 AI 提供商读取。仅通知，不做自动操作，处于早期开发阶段。",
+   "highlights": [
+    "Chrome 扩展（Manifest V3）在浏览 Instagram、LinkedIn、X、YouTube 时读取帖子，离线排队后发送到 127.0.0.1 本地后端",
+    "内置分类器：约 120 MB 多语言嵌入模型加关键词规则，输出五类分类和 1-5 优先级，并从用户纠正中学习",
+    "支持读取图片文字（Tesseract 或 AI 提供商）和视频内容（YouTube 字幕或 faster-whisper 本地转写，限 15 分钟内视频）"
+   ],
+   "use_cases": [
+    "从社交媒体信息流中整理黑客松、活动等有截止日期的机会信息",
+    "在本地分类和筛选信息流内容而不依赖云端服务",
+    "使用 Ollama 或 OpenAI 兼容 API 等可选提供商辅助分类"
+   ]
+  },
+  "sha": "3149c4eb11a2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "30f0b7971ead": {
+  "identity": {
+   "one_liner": "本地运行的 Langfuse 模拟器：单进程单 SQLite 文件，兼容官方 SDK 追踪。",
+   "review": "langfuse-lite 在本地以一个进程和一个 SQLite 文件实现 Langfuse 公开 API 中用于追踪、评分、数据集和实验的部分，供代码代理在无账户、无外部数据库的环境下记录并读回追踪数据。它不校验 API 密钥、仅监听 127.0.0.1，且不支持提示管理、评估器、仪表盘等功能；数据可经 push 迁移至 Langfuse Cloud 或自托管实例。",
+   "highlights": [
+    "使用官方 Langfuse SDK（Python 5.x / JS 6.x）代码不变，数据写入本地 SQLite 文件；也可接收 OpenTelemetry span（OTLP over HTTP）",
+    "提供 CLI（observations/tree 等，支持 --json）直接读取数据库，并附带 pytest fixture 与 serve() 上下文管理器用于测试",
+    "内置 MCP 端点（/api/public/mcp），复用 Langfuse 官方 MCP 工具，并提供仅本地有的只读 querySql 工具"
+   ],
+   "use_cases": [
+    "代码代理在沙箱或本地开发中记录 LLM 追踪与实验运行，无需账户或外部服务",
+    "pytest 测试中启动临时服务并断言代理产生的观测数据",
+    "后续迁移到 Langfuse Cloud 或自托管 Langfuse 时用 push 复制本地数据"
+   ]
+  },
+  "sha": "30f0b7971ead",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e74a705126df": {
+  "identity": {
+   "one_liner": "移动端 AI 功能的自托管后端：持久化运行、用户隔离、密钥不出服务端",
+   "review": "Leftspin App Harness 是一个供带 AI 功能的移动应用接入的服务端执行层，由 Rust 实现并依赖 Postgres，支持 durable 运行（步骤日志、定时器、审批、崩溃后恢复）、按用户隔离与哈希链审计账本，模型厂商密钥保存在服务端不落设备。当前处于 M0 阶段，模型默认为确定性 mock，需自行添加密钥；项目明确定位不是 agent 框架也不是 BaaS，上下文与工具由开发者提供。",
+   "highlights": [
+    "Durable runs：带日志记录的步骤、定时器与审批，worker 崩溃后可凭租约与 fencing token 恢复（README 实测在 LEASE_SECONDS=5 时约 5.9 秒恢复）",
+    "按用户的数据库级隔离，配哈希链审计账本（DB 触发器拒绝直接 UPDATE），SSE 流支持序列号与断线重连回放",
+    "提供 app 管理 CLI（harness）、Meta-CAPI 形状的转化事件（带去重与 outbox）、按受保护用户计量与配额（402 quota_exceeded）、按 prompt 精确缓存"
+   ],
+   "use_cases": [
+    "为 iOS/Android（Expo）应用接入聊天、多步图像流水线或带人工审批的 agent 工作流",
+    "BYOK 场景下需将 OpenRouter/fal 等模型密钥保存在服务端、避免打包进客户端的部署",
+    "自托管单容器后端（all-in-one 镜像含 Postgres/API/worker/scheduler），配合 make smoke/deploy 流程"
+   ]
+  },
+  "sha": "e74a705126df",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

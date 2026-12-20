@@ -3975,5 +3975,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "225f75d05da0": {
+  "identity": {
+   "one_liner": "为编码代理生成本地仓库地图的 Rust CLI 与 MCP 服务器",
+   "review": "ProjectAtlas 将仓库的目录用途、源码位置、符号关系与依赖信息存入项目本地 SQLite 数据库，供编码代理（Codex、Claude Code、OpenCode 等）通过 atlas CLI 或 MCP 查询，用于定位代码、分析影响范围并读取精确源码切片。支持多语言解析、多工作树并行索引与文件监听增量刷新；其图数据仅描述静态源码事实，保留未解析引用与覆盖限制。",
+   "highlights": [
+    "提供导航、搜索（字面/正则/模糊）、索引、图分析、用途标注与健康维护等 CLI 命令，并通过 MCP 提供会话简报与跨工作树查询",
+    "内置覆盖 Rust、Python、TypeScript、Go、C/C++ 等 13 种语言的导航，可选解析器包含 150 个语法，并索引 Markdown、PDF、DOCX 文档",
+    "每个 Git worktree 维护独立地图数据库，支持短别名寻址与基线复用，会话与子代理 hook 提供版本匹配指引与就绪检查"
+   ],
+   "use_cases": [
+    "编码代理在修改前定位负责区域、追踪符号关系并获取精确源码行作为依据",
+    "多个代理在独立 worktree 中并行工作，各自拥有隔离的索引数据库",
+    "维护者通过循环、入口点、死代码候选与文档-源码关联检查项目结构"
+   ]
+  },
+  "sha": "225f75d05da0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e17f79c63eff": {
+  "identity": {
+   "one_liner": "基于 Kotlin 的数据库应用 Web 框架，结合 Vaadin 组件模型与 ktorm 持久层",
+   "review": "Vaadin-on-Kotlin（VoK）是面向 JVM 上数据库驱动应用的 Web 框架，供使用 Kotlin 编写全栈类型安全应用的开发者使用。它不强制 MVC、依赖注入或面向服务架构，也不依赖 Spring 或 JavaEE；视图层采用 Vaadin 组件模型，持久层为 ktorm 的类型化 SQL DSL，并经 ktorm-vaadin 封装，提供 REST 服务端与客户端支持。运行需 JDK 21（Vaadin 25 要求）；0.19 为破坏性版本，部分文档仍描述 0.19 之前的用法。",
+   "highlights": [
+    "提供 vok-framework 核心（Session、Cookies、异步执行器、i18n）及 vok-framework-vokdb 模块，通过 ktorm + ktorm-vaadin 连接 SQL 数据库",
+    "vok-rest 基于 Javalin 7 + Gson 提供 REST 服务端，经 Table<E>.getCrudHandler() 暴露 GET/POST/PATCH/DELETE 端点，支持 eq 过滤、?offset/?limit/?sort 参数",
+    "通过 ktorm-vaadin 的 EntityDataProvider 为 Vaadin Grid 提供数据源，并支持在表头附加过滤组件"
+   ],
+   "use_cases": [
+    "用 Kotlin 编写带数据库后端的 CRUD 型 Web 应用",
+    "为 ktorm 表快速生成 REST 查询与增删改接口",
+    "以 VoK 的 UI DSL 与 DataProvider 构建带过滤功能的 Vaadin 表格界面"
+   ]
+  },
+  "sha": "e17f79c63eff",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b790419a3478": {
+  "identity": {
+   "one_liner": "Dokku 官方 MySQL 服务插件，以容器方式创建和管理 MySQL 实例",
+   "review": "dokku-mysql 是 Dokku 平台的官方 MySQL 插件，通过 mysql:create、link、destroy 等命令以 Docker 容器运行 MySQL 服务（默认版本 26.10.0），供使用 Dokku 部署应用并需要数据库的开发者使用。它提供服务创建参数（镜像版本、内存、卷挂载、网络、密码）、应用链接管理、S3 备份及信息查询等能力。要求 dokku 0.35.x+ 与 docker 1.8.x+；仍在应用链接中的服务默认拒绝销毁。",
+   "highlights": [
+    "通过 mysql:create 等子命令管理 MySQL 服务容器，支持自定义镜像与版本、环境变量、卷挂载、网络、内存限制、重启策略等创建参数",
+    "提供备份到 S3 兼容存储的能力，包含备份认证配置、定时调度（cron）、GPG 加密等选项",
+    "通过 mysql:info 暴露 DSN、暴露端口、内部 IP、链接应用等服务信息；支持服务端口暴露"
+   ],
+   "use_cases": [
+    "在 Dokku 服务器上为托管的应用创建并链接 MySQL 数据库服务",
+    "对数据库服务进行定时备份并上传到 S3 兼容的存储桶",
+    "需要自定义数据目录挂载、镜像版本或网络拓扑的自建 PaaS 数据库管理"
+   ]
+  },
+  "sha": "b790419a3478",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4699dfdf9116": {
+  "identity": {
+   "one_liner": "基于 Tauri/Rust/SQLite 的本地 AI 生图资产管理与提示词工作室",
+   "review": "Omera 是一个本地优先的 AI 生成图像管理工具，为使用 Stable Diffusion、ComfyUI、WebUI、NovelAI 等工具的用户提供图库索引、提示词与参数读取、工作流回传和语义搜索。它通过 SQLite 索引本地磁盘上的图片（README 称可索引 10 万张以上），从文件本身解析生成元数据，支持把图片拖回 ComfyUI 重建节点图。默认离线运行，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "支持从 PNG/WebP 等文件内读取正向/负向提示词、模型、采样器、CFG、seed 及完整工作流 JSON，覆盖 AUTOMATIC1111、ComfyUI、NovelAI、Fooocus、InvokeAI 等来源",
+    "提供基于本地 ONNX 嵌入的 CLIP/SigLIP 语义搜索、WD14 设备端自动打标和相似图搜索",
+    "支持将卡片拖至 ComfyUI 画布重建节点图、拖至 WebUI PNG Info 恢复参数，并提供 S3/WebDAV 快照备份与多线程批量导出"
+   ],
+   "use_cases": [
+    "整理本地积累的大量 AI 生成图片，按评分、标签、智能文件夹进行检索与筛选",
+    "从历史生成图恢复提示词与参数，或将工作流重新送回 ComfyUI/WebUI 复现",
+    "通过 S3/WebDAV 对图库做快照备份，或生成零依赖的 HTML 展示页"
+   ]
+  },
+  "sha": "4699dfdf9116",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3a4c83bba727": {
+  "identity": {
+   "one_liner": "自托管的个人文档知识库，接收、整理、检索资料并生成报告。",
+   "review": "StruInfo 是一个基于 Docker Compose 与 PostgreSQL 18 运行的自托管知识库，面向个人用户，提供资料接收、文档审核拆分标注、综合搜索、知识库问答与报告生成。文档流程包含确认发布环节，原文、草稿与确认版本分别保存。当前版本为 v0.5.4，运行范围为单所有者、单实例。",
+   "highlights": [
+    "文档经审核、拆分和标注后确认发布，原文、草稿和确认版本分别保存",
+    "综合搜索先显示文字结果再补充语义匹配，可选库内加网页联网检索",
+    "报告支持站内发布、Markdown 导出和浏览器打印 PDF"
+   ],
+   "use_cases": [
+    "个人文档的接收、整理与结构化标注管理",
+    "在库内进行分类搜索、知识库问答与联网研究",
+    "生成并导出 Markdown 或 PDF 格式的报告"
+   ]
+  },
+  "sha": "3a4c83bba727",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6fcb58433bab": {
+  "identity": {
+   "one_liner": "数据工程知识库，收录数据库基础笔记与多类数据处理项目示例",
+   "review": "该仓库以数据工程为主题组织内容：Storage 部分收录 SQL、规范化、CAP 定理、ACID 等数据库基础概念，以及 MySQL、Postgres、DynamoDB、Redis 等数据库的 Python 连接示例；Data Projects 部分包含小型项目、EDA 分析、Data Lake 与 Data Warehouse 等项目条目。内容采用 CC BY-SA 4.0 许可发布。",
+   "highlights": [
+    "提供关系型（MySQL、Postgres、SQLServer、Oracle、DB2）与非关系型（DynamoDB、ElasticSearch、Hive、Redis）数据库的 Python 连接与查询执行示例",
+    "包含覆盖 EDA、数据湖（Hadoop、Spark、Airflow 等）、数据仓库（Databricks Unity Catalog）、Medallion 架构数据质检的项目列表",
+    "收录 SQL、规范化、CAP 定理、ACID、死锁、数据库建模与选型等基础知识条目"
+   ],
+   "use_cases": [
+    "查找不同数据库在 Python 中的连接与查询写法示例",
+    "参考数据工程领域的概念清单与主题结构进行学习路线整理",
+    "浏览巴西参议员支出分析、Hadoop 数据湖等具体项目示例"
+   ]
+  },
+  "sha": "6fcb58433bab",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fc77b744e0e1": {
+  "identity": {
+   "one_liner": ".NET 确定性后台任务库，用源生成器在编译期生成任务代码，避免运行时反射。",
+   "review": "BackWave 是一个 .NET 后台任务框架：将任务定义为普通方法，由源生成器在编译期生成 payload、handler、wire format 和注册表，运行时不使用反射。基础包免费，Pro 包为商业授权（年收入低于 $1M 可免费使用）。支持 PostgreSQL、SqlServer、Sqlite 等持久化存储适配器，提供 Dashboard 管理界面与 OpenTelemetry 集成，适用于需要在应用内运行任务队列的 .NET 开发团队。",
+   "highlights": [
+    "通过源生成器在编译期生成任务的 payload、handler、wire format 和注册表，运行时无反射",
+    "提供 Postgres、SqlServer、Sqlite 存储适配器、Dashboard UI、OpenTelemetry 与 EF Core 事务性入队支持",
+    "包含 Testing 包，可在虚拟时间上驱动任务行为而无需基础设施"
+   ],
+   "use_cases": [
+    "在 ASP.NET Core 应用中入队并处理后台任务",
+    "结合 EF Core 在 SaveChanges 同一事务中入队任务",
+    "使用 Dashboard 查看任务、队列、失败和计划安排"
+   ]
+  },
+  "sha": "fc77b744e0e1",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "186c811c3f5a": {
+  "identity": {
+   "one_liner": "Rust 嵌入式常驻内存哈希 KV 存储，按 epoch 批量 WAL 提交",
+   "review": "RamDB 是面向 Rust 应用的嵌入式工具包：数据常驻内存、按键查找，写操作按 epoch 分组，多线程并行应用后一次 sync() 将整批经 WAL 持久化并原子可见，提供 MVCC ReadView 和在线全量快照。仅依赖 libc，适合单机可全量载入内存的场景；不支持有序范围扫描、二级索引、SQL 与内置复制。",
+   "highlights": [
+    "支持点查、覆盖写、删除和全量扫描，提供 MVCC 快照读视图（ReadView）与在线全量快照",
+    "epoch 批量提交：一次 sync() 将整批写入经 WAL 与 fdatasync 持久化，崩溃恢复与快照由引擎处理",
+    "配套 ramdb-shard 分片协议与 ramdb-tx 严格可串行化事务层，工作区含基准、崩溃测试与存储格式文档"
+   ],
+   "use_cases": [
+    "单机内存可容纳、按键读写且写入可按批次分组的应用（如按 tick 更新的游戏服务器、按区块记账的账本）",
+    "需要在持续写入时读取一致性快照生成报表或审计的服务",
+    "需要跨进程/多主机分片或本地严格可串行化事务的组合场景"
+   ]
+  },
+  "sha": "186c811c3f5a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e778ae9380ff": {
+  "identity": {
+   "one_liner": "YouTube MCP 服务器，集成 InnerTube 免 Key 抓取、Studio OAuth 管理与 RAG 知识库。",
+   "review": "基于 Model Context Protocol 的 YouTube 服务器，运行于 Node.js，仅需 @modelcontextprotocol/sdk 与 zod 两个运行时依赖。通过 InnerTube 与 RSS 实现无需 API Key 的数据读取，另支持多 Key 池轮换、YouTube Studio OAuth 2.0 管理自有频道。提供 lite/compact/full 三档工具模式（4/13/46 个工具），安装为 git clone 后 npm install，需配置到 MCP 客户端 JSON。",
+   "highlights": [
+    "提供 yt_search、yt_transcript、yt_comments 等 13 个 compact 工具，full 模式下暴露 46 个工具",
+    "支持 InnerTube 免 API Key 模式与多 YOUTUBE_API_KEYS 配额轮换池，并集成 SponsorBlock、评论挖掘、SQLite FTS5 + 向量混合检索",
+    "通过 OAuth 2.0 PKCE 连接 YouTube Studio，支持读取 Analytics、批量修改 SEO、上传 .MOV/.MP4 视频及渲染 Banner/Thumbnail"
+   ],
+   "use_cases": [
+    "在 Claude、Cursor、Gemini 等 MCP 客户端中检索 YouTube 视频、字幕与频道数据",
+    "运营自有 YouTube 频道时查看 Studio 分析数据、修改视频元信息、上传视频与更新频道视觉素材",
+    "分析评论反馈、查找 Outlier 视频与进行细分领域研究并导出字幕、缩略图等素材"
+   ]
+  },
+  "sha": "e778ae9380ff",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e2a2a7edee26": {
+  "identity": {
+   "one_liner": "基于FastAPI与SQLite的本地钓鱼与网络诈骗识别教学原型",
+   "review": "这是一个运行在本地的教育类Web原型，用于筛查可疑URL、短信/聊天文本、邮件文本及截图中的钓鱼与诈骗警示特征。面向教学与课堂演示场景，核心机制为可解释的0-100启发式评分，附带可选的TF-IDF/逻辑回归实验性模型。系统不做实时URL抓取或信誉查询，会话存储在内存中，README明确提示不应公开部署或用于高风险决策。",
+   "highlights": [
+    "提供URL、短信/邮件文本扫描及可选的截图OCR识别（需安装Tesseract），输出0-100启发式风险评分与建议步骤",
+    "包含事件上报与状态跟踪、扫描历史及PDF报告下载、网络安全测验和数据集评估仪表板",
+    "支持admin与analyst两种角色，管理端状态变更与审计日志仅限admin访问"
+   ],
+   "use_cases": [
+    "信息安全课堂教学与课程演示（viva/demo）",
+    "启发式规则检测逻辑的学习与测试练习",
+    "小规模标注数据集上的规则阈值评估实验"
+   ]
+  },
+  "sha": "e2a2a7edee26",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

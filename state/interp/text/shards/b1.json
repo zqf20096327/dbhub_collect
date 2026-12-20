@@ -3875,5 +3875,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6a6a2886a9e8": {
+  "identity": {
+   "one_liner": "单二进制只读 PostgreSQL 健康诊断工具，可输出报告与版本化 JSON",
+   "review": "pgbot 是一个用 Go 编写的 PostgreSQL 数据库诊断命令行工具，以单个静态二进制分发，通过 pg_monitor 只读角色连接数据库，读取 Postgres 自身的统计视图并生成按严重程度分级的健康报告。定位为即时运行的点对点诊断而非长期监控平台。提供 inspect、indexes、queries 等子命令；所有发现由 Go 代码从 SQL 确定性计算，可选的 AI 层仅解释这些发现。支持 PostgreSQL 14–18，`advise` 功能需 hypopg 扩展和 PG 16+。支持 npx、Homebrew、Docker、Go install 等安装方式。",
+   "highlights": [
+    "以 pg_monitor 只读角色连接，检查结果在 Go 中从 SQL 确定性计算，可选 AI 层仅用于解释发现，不生成发现",
+    "提供版本化 `--json` 契约（当前 1.6.0，附 JSON Schema）、MCP 服务器、skill 和 Claude Code 插件",
+    "每次运行写入本地基线，第三次运行起可报告与上次的差异；单静态二进制，无需部署 agent 或服务"
+   ],
+   "use_cases": [
+    "需要对 PostgreSQL 数据库做只读健康检查和索引使用分析时，通过 `pgbot inspect` 或 `pgbot indexes` 获取结构化诊断结果",
+    "在诊断非本人管理的数据库、或无监控平台的临时排查场景中快速获取发现",
+    "供 AI agent 通过版本化 `--json` 输出或 MCP 服务器读取结构化的 Postgres 检查发现"
+   ]
+  },
+  "sha": "6a6a2886a9e8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7b91badaaf77": {
+  "identity": {
+   "one_liner": "小米运动健康数据的本地 MCP Server、REST API 与 Web 仪表盘三合一中枢",
+   "review": "该项目通过小米运动健康的登录凭据将手环/手表的健康数据同步至本地 SQLite，提供 MCP 工具（供 Claude Desktop、Cursor 等客户端用自然语言查询）、REST API 和单端口 8321 的 FastAPI Web 仪表盘。支持扫码/密码登录、区域选择（cn/de/i2/ru/sg/us）、CSV/JSON 流式导出与离线数据库维护。要求 Python 3.11+；云端接口属非官方私有协议，存在随小米改动而失效的风险。",
+   "highlights": [
+    "将 8 类健康数据（步数、逐分钟心率、睡眠分期、运动、体重体成分、血氧、压力、异常心跳）同步保存至本地 SQLite，离线状态下 MCP 问答、仪表盘、CLI 和 REST API 仍可运行",
+    "提供 MCP 服务端：完整 serve 模式包含 23 个工具，--agent 只读模式限定为 5 个查询工具；另有 brief 命令生成 JSON 摘要供粘贴给云端 Agent",
+    "Web 仪表盘与 REST API 统一运行于 FastAPI 单进程端口 8321，内置本地打包 Chart.js，支持断网查看与 CSV/JSON 流式导出"
+   ],
+   "use_cases": [
+    "在 Claude Desktop、Cursor 等本地 MCP 客户端中用自然语言查询步数、睡眠、心率等健康数据及区间对比报告",
+    "自托管查看和导出小米手环/手表的历史健康数据，生成 CSV 或 JSON 文件供自行分析",
+    "生成健康简报或区间摘要，经人工检查后粘贴给 ChatGPT、Meta Muse 等无法直连本机的云端 AI 对话"
+   ]
+  },
+  "sha": "7b91badaaf77",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be0c59860c16": {
+  "identity": {
+   "one_liner": "基于 Laravel 和 Livewire 的自托管网站可用性监控与 TLS 到期告警工具",
+   "review": "SitePulse 是一个自托管的 HTTP/HTTPS 可用性监控工具，面向需要私有监控工作区的单一站点所有者。它通过标准一分钟 cron 调度检查，支持 SQLite 或 MySQL 8.0 后端，提供站点状态、延迟历史与证书到期追踪。所有者账户仅能通过 CLI 创建，公共注册被禁用。商业共享主机和 MariaDB 未经验证，不支持多主机部署。",
+   "highlights": [
+    "支持 1/5/10/15/30/60 分钟检查间隔、可配置超时与期望 HTTP 状态范围，保留 30 天原始检查记录",
+    "连续两次失败触发事件、两次连续成功恢复，并通过 SMTP 邮件队列发送宕机/恢复告警",
+    "在探测期间读取远端 HTTPS 证书，显示证书状态与到期时间，并在可配置窗口内排队到期警告"
+   ],
+   "use_cases": [
+    "为个人或单一组织的站点与 API 提供私有可用性监控，替代外部 SaaS 服务",
+    "追踪 HTTPS 证书到期日期并在到期前接收警告邮件",
+    "在自建服务器上通过状态仪表板查看延迟趋势与历史事件记录"
+   ]
+  },
+  "sha": "be0c59860c16",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7165b3dbf345": {
+  "identity": {
+   "one_liner": "自托管反滥用服务：按转化率聚类松散设备指纹，生成拦截规则。",
+   "review": "SignalGate 是一个用 Go 编写的自托管反滥用引擎，用于识别和拦截批量注册、短信轰炸、数据爬取等自动化滥用。它通过浏览器收集器采集 13 种设备信号并封入 sgo1 信封，worker 每 2 分钟按转化率（默认低于 5%）挖掘设备聚类生成规则。依赖 Postgres、Valkey 和 ClickHouse，流程默认以 shadow 模式启动不实际拦截；单 worker 部署，无高可用。",
+   "highlights": [
+    "浏览器收集器运行 13 种设备信号检测器，后端通过 /v1/check 与 /v1/log 接口获取 allow、dry_run_block 或 block 判定",
+    "worker 按设备字段值分组日志事件，转化率低于阈值（默认 5%）且至少 50 个事件的组自动生成规则，每 2 分钟重新挖掘",
+    "所有客户端默认 fail open（超时或 5xx 返回 allow），支持 Python、Node.js、Go、Java、PHP、.NET 六种语言客户端及任意语言的 HTTP JSON 调用"
+   ],
+   "use_cases": [
+    "保护免费试用、AI 积分注册等步骤，拦截批量假注册",
+    "在一次性验证码发送前检查，减少短信轰炸费用",
+    "保护搜索或列表接口，拦截低转化的批量读取"
+   ]
+  },
+  "sha": "7165b3dbf345",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "597bc3813054": {
+  "identity": {
+   "one_liner": "面向 AzerothCore 服务器的 WoW 3.3.5a 网页角色装备库（Armory）。",
+   "review": "这是一个为 AzerothCore（魔兽世界 3.3.5a/WotLK 私服）提供的网页 Armory，用于展示角色属性、天赋、成就、声望、公会、竞技场队伍与物品搜索。由 PHP + MySQL 实现，读取服务器的 auth/characters/world 数据库。项目 2019 年后停更、现逐步恢复：已兼容 PHP 7.4/8.x，并在无补丁核心时用标准表估算战斗属性；宝石、附魔与逐场竞技场历史仍需补丁核心支持。适合 AzerothCore 私服运维者部署。",
+   "highlights": [
+    "提供角色面板、天赋、成就、声望、公会、竞技场队伍/天梯、物品浏览与搜索功能",
+    "兼容 PHP 7.4/8.x（mysqli、xmlwriter 扩展）与 MySQL 5.7/8.0 或 MariaDB，使用 SRP6 登录校验",
+    "无补丁核心时从 characters/character_stats/character_skills 及物品数据表计算战斗属性的近似值"
+   ],
+   "use_cases": [
+    "为 AzerothCore 3.3.5a 服务器搭建网页版角色/公会/物品查询站点",
+    "向玩家公开展示角色属性、成就与竞技场天梯数据",
+    "配合打过补丁的核心（提供 armory_character_stats、character_feed_log、armory_game_chart 表）获得完整属性与逐场竞技场历史展示"
+   ]
+  },
+  "sha": "597bc3813054",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2cd2dc5d3829": {
+  "identity": {
+   "one_liner": "纯 Go 实现的 CGo-free SQLite 驱动，提供向量与全文检索等类型化 API",
+   "review": "gosqlite 是一个无 CGo 依赖的 Go 语言 SQLite 驱动模块，同时注册 \"sqlite\" 和 \"sqlite3\" 两个驱动名，内嵌 *sql.DB，兼容既有 database/sql 用法。除驱动外，还包含向量检索、FTS5 全文检索、RRF 混合排序、加密 VFS、内存 MVCC、可自定义 VFS、会话/变更集等包，以及 LiteORM 和 gorm dialector 等配套模块。",
+   "highlights": [
+    "纯 Go 实现，无 CGo 依赖，支持通过 GOOS 交叉编译生成静态二进制",
+    "提供类型化的向量检索（vec.Table）、FTS5 全文检索（fts.Index）及 RRF 混合排序 API",
+    "包含 vfs/crypto 静态加密、vfs/cksm 页级校验、vfs/mvcc 内存快照隔离及可注册的自定义 VFS 接口"
+   ],
+   "use_cases": [
+    "从 mattn/go-sqlite3 或 modernc.org/sqlite 迁移到纯 Go 驱动的 Go 项目",
+    "需要在 Go 应用中实现向量检索、全文检索或混合排序的场景",
+    "需要对数据库文件进行页级加密、校验或以自定义 Go 存储后端实现 VFS 的嵌入式场景"
+   ]
+  },
+  "sha": "2cd2dc5d3829",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "f5a4b1c8863d": {
+  "identity": {
+   "one_liner": "基于 Go 的开源 MMORPG 客户端、服务端与工具套件，灵感来自 Shaiya 5.4。",
+   "review": "Shaiya GX 是一个由客户端、服务端和开发工具组成的开源套件，参考 Shaiya 5.4 客户端实现，用于构建 MMORPG。项目以 Go 编写，客户端使用 Vulkan 1.3 渲染，服务端以 SQLite 作内嵌数据库，可在 Linux 和 Windows 原生运行。官方提供免编译的完整便携包，解压后即可本地游玩，最低要求支持 Vulkan 1.3 的 GPU。",
+   "highlights": [
+    "客户端采用 Vulkan 1.3 渲染（自 gx-v0.1.33 起为唯一渲染器，旧版本另有 OpenGL 3.3 与 Direct3D 11 渲染器）",
+    "服务端使用 SQLite 作为内嵌数据库，通过 gx_console 控制台以 start/shutdown 命令启停",
+    "提供 gx-v0.1.39 完整便携包，包含 Windows/Linux 客户端、服务端、游戏数据、本地开发数据库及 GX Studio 编辑器"
+   ],
+   "use_cases": [
+    "在 Windows 10+ 或桌面 Linux（X11/Wayland）上解压便携包进行本地单机游玩",
+    "基于该套件构建或开发 MMORPG，使用 GX Studio 编辑游戏数据与地图",
+    "通过 GitHub Releases 对现有安装进行二进制更新，同时保留游戏数据与服务端数据库"
+   ]
+  },
+  "sha": "f5a4b1c8863d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42acaa2f3c5f": {
+  "identity": {
+   "one_liner": "面向生产环境的客服 AI 代理控制平面，LLM 仅提出语义提案",
+   "review": "该平台面向客服运营场景，提供订单查询、退款、取消、工单创建与人工作业交接等能力。核心机制是将 LLM 输出限定为语义提案，目标解析、授权、策略、确认、幂等与执行均由服务端确定性代码完成；RAG 证据仅用于生成回答。部署形态基于 FastAPI 与 Docker，含运营控制台与审计日志。",
+   "highlights": [
+    "LLM 仅生成语义提案，认证、范围、策略、确认、幂等与执行由服务端确定性组件处理",
+    "支持混合检索（稠密向量与 BM25）的 RAG 问答，含证据引用验证与证据不足时拒答",
+    "提供运营控制台：会话接管、运行审计、知识条目与流程的版本化发布、指标观测"
+   ],
+   "use_cases": [
+    "需要将 LLM 接入退款、取消等涉及资金或业务状态变更的客服流程",
+    "需要人工接管队列、审计日志与指标监控的客服运营团队",
+    "需要区分检索知识与执行权限边界的企业内部知识问答场景"
+   ]
+  },
+  "sha": "42acaa2f3c5f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "23314a6dc900": {
+  "identity": {
+   "one_liner": "基于 Tauri 2 的 macOS 桌面数据库客户端，支持六种数据库并内置 SSH 隧道",
+   "review": "DBDock 是运行于 macOS 的桌面数据库客户端，基于 Tauri 2（Rust + React）构建，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB 与 Cloudflare D1。它通过 SSH 隧道连接远程数据库，提供连接分组、环境标签、SQL 编辑器与 Vim 模式，面向需要在本地管理多种数据库连接的开发者。注意仅支持 macOS（Apple Silicon），Redis TLS（rediss://）不受支持。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB 和 Cloudflare D1 六种数据库，内置 SSH 隧道（支持 ssh-agent、密钥文件或密码）",
+    "提供 SQL 编辑器，包含上下文感知补全、可视化执行计划、带主键表格的网格编辑，以及 CSV/JSON 数据导入",
+    "支持连接分组树、环境标签、批量健康检查，可导入 DBDock/TablePlus/DBeaver 配置或连接 URL，导出文件可用 AES-256-GCM 加密"
+   ],
+   "use_cases": [
+    "通过 SSH 堡垒机访问远程 MySQL、PostgreSQL、Redis、MongoDB 等数据库",
+    "需要按 local/dev/production 等环境标签管理和批量检查多个数据库连接",
+    "在 macOS 桌面编写、执行和调试 SQL，查看执行计划并编辑表数据"
+   ]
+  },
+  "sha": "23314a6dc900",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d9d912f100b5": {
+  "identity": {
+   "one_liner": "基于 Telegram/Bale 的共享记账机器人，数据存自有 SQLite/PostgreSQL。",
+   "review": "DidbaanBot 是一个自托管的记账机器人，通过 Telegram 或 Bale 使用，支持个人、伴侣、家庭或企业预算，可经一次性邀请码共享，并区分 owner/editor/viewer 角色。数据存于用户自己的 SQLite 或 PostgreSQL 数据库（v4 起不再依赖 Google Sheet），默认显示 Jalali 历日期，也可识别公历输入。README 说明 Bale 适配器为实验性，仅对替代服务器做过测试。",
+   "highlights": [
+    "支持快速记账（150k/1.5m 简写、波斯数字、银行消息粘贴、/undo）、月度总览图表、月末及分类/目标预测、周期性条目、债务与到期提醒",
+    "提供 .xlsx/.json 导出、基于文件或粘贴行的批量更新（含预览、备份、事务式回滚），可选开启 Gemini 撰写周期回顾文案",
+    "通过一次性邀请码共享预算，角色分为 owner/editor/viewer，同一账号可同时用于 Telegram 和 Bale，并提供终端 console 模式测试多用户"
+   ],
+   "use_cases": [
+    "个人/伴侣/家庭在聊天应用中共享记账，使用 Jalali 历查看月度收支与预测",
+    "希望数据存自有数据库并自托管（systemd 或 Docker Compose，含 PostgreSQL 配置）的部署场景",
+    "从 v3 Google Sheet 迁移、或需 xlsx/csv 批量导入更新的记账数据管理"
+   ]
+  },
+  "sha": "d9d912f100b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "91264539290b": {
+  "identity": {
+   "one_liner": "面向 ER:LC 私服的 Discord 工具机器人，模块化结构并本地 SQLite 持久化",
+   "review": "这是一个运行于 Node.js 的 Discord 机器人，面向 ER:LC 私服管理团队，通过轮询 ERLC API V2 单一端点获取服务器状态、邮编定位、通缉星级与车牌查询，并提供工单、抽奖、日志、SSU 计数等功能。配置支持 .env 与 /config 命令动态修改；数据以 better-sqlite3 存于本地；轮询间隔最小 30 秒；MIT 许可要求保留 /credits 与 /support 命令。",
+   "highlights": [
+    "通过 ERLC API V2 单端点轮询获取服务器状态、邮编位置、通缉星级与车牌查询",
+    "使用 better-sqlite3 在本地存储数据，支持 /config 动态更新 API 密钥、频道 ID 与角色权限",
+    "包含工单转录、按钮抽奖、加入/击杀/命令日志及 SSU 投票计数功能"
+   ],
+   "use_cases": [
+    "ER:LC 私服需要在 Discord 中查看服务器状态与玩家进出/击杀/命令日志",
+    "服务器团队需要工单系统、抽奖与 SSU 会话公告流程",
+    "需要本地持久化且支持免重启修改配置的 Discord 机器人部署"
+   ]
+  },
+  "sha": "91264539290b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c6bd4eb26925": {
+  "identity": {
+   "one_liner": "EVM 上的 Solidity 智能合约协议，将储备资产拆分为稳定与波动两种代币。",
+   "review": "Gluon 是 Stability Nexus 开发的 EVM DeFi 协议，核心合约 StableCoinReactor 通过 fission 将存入的 ERC-20 储备资产铸造为稳定侧 Neutron 与波动侧 Proton 两种代币，fusion 按比例燃烧两种代币赎回储备资产，并支持基于预言机价格的 transmutation 转换。合约使用 Solidity ^0.8.20 与 Foundry 开发。README 明确标注项目处于实验阶段，尚未完成外部安全审计，不建议未经审查直接用于生产。",
+   "highlights": [
+    "提供 fission、fusion 与 transmutation 三种操作，通过 StableCoinFactory 可部署多个独立的 StableCoinReactor 实例",
+    "通过 IOracle 通用接口读取 WAD 格式预言机价格，包含 Chainlink 价格源适配器，预言机读取失败时回退到最近缓存价格",
+    "支持 0-18 位小数的储备代币，费率、beta 衰减参数与关键储备比率均可在部署时配置，附带 Foundry 单元与集成测试"
+   ],
+   "use_cases": [
+    "在 EVM 兼容链上将储备资产拆分为稳定侧与波动侧代币的协议部署",
+    "基于自有 ERC-20 储备资产与 Chainlink 或自定义预言机构建reactor 实例",
+    "Solidity/Foundry 智能合约开发者参考储备比率定价与预言机适配的实现"
+   ]
+  },
+  "sha": "c6bd4eb26925",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

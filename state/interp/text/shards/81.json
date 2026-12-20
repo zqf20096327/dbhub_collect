@@ -3811,5 +3811,225 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "671589cac915": {
+  "identity": {
+   "one_liner": "微软官方 PHP 扩展，用于在 PHP 脚本中读写 SQL Server 数据",
+   "review": "该项目提供 SQLSRV 和 PDO_SQLSRV 两个 PHP 扩展，前者提供过程式接口，后者实现 PHP Data Objects，用于访问 SQL Server 2012 及以上版本（含 Azure SQL DB）。底层依赖 Microsoft ODBC Driver 处理通信。5.14.0 版本支持 PHP 8.4–8.6，不再支持 PHP 8.3 及更早版本，新版本通过 PIE 安装发布。",
+   "highlights": [
+    "提供 SQLSRV（过程式接口）和 PDO_SQLSRV（PDO 实现）两个扩展，支持 SQL Server 2012 及以上各版本和 Azure SQL DB",
+    "5.14.0 版本支持 PHP 8.4、8.5、8.6，通过 PIE 安装，并提供 Windows、Linux、macOS 平台的预编译二进制文件",
+    "依赖 Microsoft ODBC Driver 17 或 18 处理与 SQL Server 的底层通信"
+   ],
+   "use_cases": [
+    "在 PHP Web 应用（IIS、Apache 等）中读写 SQL Server 或 Azure SQL DB 数据",
+    "需要 PDO 标准接口访问 SQL Server 的 PHP 项目",
+    "需要在 Windows、Linux 或 macOS 上部署 PHP 连接 SQL Server 的环境"
+   ]
+  },
+  "sha": "671589cac915",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "6997cd22811d": {
+  "identity": {
+   "one_liner": "Serilog 日志接收器，将日志事件写入 Microsoft SQL Server 与 Azure SQL 数据表",
+   "review": "Serilog.Sinks.MSSqlServer 是一个 Serilog 接收器包，用于把日志事件写入 Microsoft SQL Server 或 Azure SQL 数据表，属性可存入 XML/JSON 列以便查询。它是一个周期性批量接收器，默认批大小 50 行、超时 5 秒；支持通过代码、System.Configuration、Microsoft.Extensions.Configuration 等多种方式配置。适用于 .NET Framework 4.6.2+、.NET 8.0 和 .NET Standard 2.0 项目。",
+   "highlights": [
+    "将日志事件写入 SQL Server 表，属性可存储于 XML 或 JSON 列中供查询，重要属性可写入独立列",
+    "周期性批量写入（默认批大小 50 行、超时 5 秒，可通过 BatchPostingLimit 和 BatchPeriod 调整），支持代码、XML 与 Microsoft.Extensions.Configuration 等多种配置方式",
+    "提供 AuditTo 审计模式：写入立即执行、失败时抛出异常而非静默失败，供必须确保写入成功的场景使用"
+   ],
+   "use_cases": [
+    "将 .NET 应用程序日志集中存储到 SQL Server 或 Azure SQL 数据表中",
+    "需要对日志属性进行 SQL 查询分析，将重要属性单独建列或以 XML/JSON 列存储的场景",
+    "银行交易等不允许静默丢失写入的关键日志，使用 AuditTo 审计接收器写入"
+   ]
+  },
+  "sha": "6997cd22811d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "fdd47e3b7766": {
+  "identity": {
+   "one_liner": "基于 asyncio 的 ClickHouse Python 驱动，使用原生 TCP 接口通信。",
+   "review": "asynch 是一个面向 asyncio 环境的 ClickHouse Python 驱动，通过原生 TCP 接口与服务器通信，API 遵循 PEP 249。协议热点路径（流、列编解码器、连接、游标）使用 Cython 编译，自 v0.4.0 起提供 Linux/Windows/macOS 各架构的预编译 wheel，无 wheel 的平台从源码编译需 C 工具链。支持流式结果、查询取消、连接池、JSON 列（ClickHouse 24.8+），传输压缩需额外安装 clickhouse-cityhash。",
+   "highlights": [
+    "全 async/await API，提供 Connection、Cursor/DictCursor、execute/fetch* 语义，含内置连接池与流式逐块读取结果",
+    "协议热点路径由 Cython 编译，附带 PEP 561 类型存根；可选 asynch[compression] 启用传输压缩",
+    "支持 DSN 或分参数连接、参数化执行、dict/tuple 写入、长查询取消及 last_query 查询统计"
+   ],
+   "use_cases": [
+    "asyncio 应用或服务中读写 ClickHouse 数据",
+    "大数据量结果集的流式逐块处理，避免一次性载入内存",
+    "需要连接池与并发查询的异步数据管道/ETL 场景"
+   ]
+  },
+  "sha": "fdd47e3b7766",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "55db757ca898": {
+  "identity": {
+   "one_liner": "Stellar 测试网跨链事件索引器，提供 Fastify API 与持久化转账历史。",
+   "review": "该服务索引 Hyperion 合约事件，通过 PostgreSQL 存储并向外提供转账与认领历史查询 API，同时轮询轨道状态、验证 ITS/CCTP 目的地支付回执，可选用签名者提交 Stellar 维护交易。面向部署 Stellar USDC 跨链服务的团队。运行要求 Node 22.13+ 与 PostgreSQL，Redis 仅在 keeper 启用时需要；启动时校验 schema 版本匹配，不自动执行迁移。",
+   "highlights": [
+    "通过 Axelar ITS 与 Circle CCTP 向 Ethereum Sepolia、Base Sepolia、Arc Testnet 投递 Stellar USDC，并对目的地收款进行独立验证（接收方、代币、金额、最终性）",
+    "支持定时追赶索引（CATCH_UP_BUDGET_MS 控制预算）与持续容器模式，多副本通过游标租约避免重复推进同一游标",
+    "数据库访问按角色分离：API 只读连接使用 default_transaction_read_only，索引器需 read-write 凭据，迁移权限独立"
+   ],
+   "use_cases": [
+    "部署 Stellar 测试网到 EVM 测试网的 USDC 跨链转账历史查询服务",
+    "以 Vercel serverless API 配合 GitHub Actions 定时索引的托管部署",
+    "需要只读 API 与独立索引器凭据分离的多副本部署"
+   ]
+  },
+  "sha": "55db757ca898",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3c68150d256b": {
+  "identity": {
+   "one_liner": "面向小学至高中的学科无关 AI 智慧教学平台，FastAPI+React 构建",
+   "review": "SmartKBS 是覆盖教学、练习、考试、课堂活动与管理的 K12 AI 教学平台，含题库组卷、自动批改、互动课堂、学情分析等 60+ 功能点。学科、年级、题型与提示词全部配置化，无学科硬编码。AI 接入 DashScope、DeepSeek 与本地 Ollama，检索采用三级降级并标注引用来源。数据存于本地 SQLite，可完全离线部署。AGPL-3.0 协议，适合中小学整校私有化场景。",
+   "highlights": [
+    "提供题库管理、智能组卷、在线考试与主观题 AI 批改，AI 生成题目自动入库复用",
+    "支持云端（DashScope/DeepSeek）与本地 Ollama 三档引擎切换，检索经百炼知识库、本地文库、大模型三级降级并标注引用",
+    "数据落本地 SQLite 与本地目录，支持 Windows 桌面版一键安装、源码包与 Git 克隆三种部署方式，可完全离线运行"
+   ],
+   "use_cases": [
+    "中小学整校私有化部署，内网或断网环境下数据不出校",
+    "教研组共用题库、进度与学情数据的单校场景",
+    "单教师轻量使用，桌面版一键安装零环境运行"
+   ]
+  },
+  "sha": "3c68150d256b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "19e3f149b031": {
+  "identity": {
+   "one_liner": "基于 SQLx 的 Rust 数据库迁移工具，支持用 Rust 代码编写迁移",
+   "review": "sqlx_migrator 是一个 Rust 库，用于在 Rust 中编写并运行数据库迁移，支持 PostgreSQL、SQLite 和 MySQL。迁移可写成 Rust 代码、SQL 字符串或 .sql 文件；通过 parents、replaces、run_before 控制顺序，并提供 apply、revert、list 等内置命令与迁移锁。安装需在 Cargo.toml 中按数据库启用对应 feature。",
+   "highlights": [
+    "支持以 Rust 代码、SQL 字符串或 .sql 文件三种形式编写迁移",
+    "内置 apply、revert、redo、list、repair、prune 等命令行命令，支持 JSON 输出",
+    "包含并发锁、失败迁移记录、前后钩子及从其他迁移工具平滑切换的机制"
+   ],
+   "use_cases": [
+    "Rust 项目中用 SQLx 管理数据库 schema 变更",
+    "需要控制迁移执行顺序或记录失败迁移的团队",
+    "从其他迁移工具切换且不重跑旧迁移的场景"
+   ]
+  },
+  "sha": "19e3f149b031",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1e8541be9eb0": {
+  "identity": {
+   "one_liner": "Tuleva 养老金业务的后端服务，基于 Spring Boot 与模块化架构",
+   "review": "该仓库是 Tuleva 的后端服务，使用 Java 25、Spring Boot、Gradle 和 Spock 构建，数据存储于 PostgreSQL，前端为 React/TypeScript。它提供基于 Mobile-ID、ID 卡和 Smart-ID 的 oAuth2 认证 API，并通过 Spring Modulith 约束包之间的模块边界。部署在 AWS ECS Fargate 上，CI 由 GitHub Actions 实现。测试默认运行于 H2 内存数据库，也可通过 Testcontainers 运行于 PostgreSQL，但依赖 jsonb 等特性的测试仅在后一环境执行。",
+   "highlights": [
+    "提供 oAuth2 认证，支持 Mobile-ID、ID-card（Web eID）和 Smart-ID 三种登录方式",
+    "使用 Spring Modulith 强制模块边界，可通过 ModularityTest 验证并生成文档",
+    "测试可在 H2（默认）或 PostgreSQL（Testcontainers）上运行，pg 专属测试以 @Requires 标注"
+   ],
+   "use_cases": [
+    "为 Tuleva 养老金平台提供后端 API 与用户认证服务",
+    "需要爱沙尼亚电子身份（Smart-ID/Mobile-ID/ID 卡）登录的业务场景",
+    "在 AWS ECS 上部署并通过 GitHub Actions 实现合并即自动重新部署的流水线"
+   ]
+  },
+  "sha": "1e8541be9eb0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9cdbab6cf5d7": {
+  "identity": {
+   "one_liner": "单二进制 Rust 后端引擎，将原始 JSON 即时转为 REST API。",
+   "review": "ElysianDB 是一个自包含后端引擎，读取开发者提交的 JSON 数据，自动生成带 CRUD、过滤、分页、认证与 ACL 的 REST API，运行在自研存储引擎 Ariane 上，以单个 Rust 二进制或 Docker 镜像分发。适用于原型开发、内部工具等场景；README 明确说明它不支持复杂跨实体 join 与重度事务负载。",
+   "highlights": [
+    "零配置自动生成 REST API，支持分页、排序、过滤、投影与嵌套关系",
+    "内置认证（token/basic/用户模式）、API 级 ACL、JavaScript hooks 与事务",
+    "提供热备份接口、崩溃恢复与校验和检测，附 Prometheus /metrics 与 Admin UI"
+   ],
+   "use_cases": [
+    "快速原型与 MVP 开发",
+    "前端优先开发或 API 数据模拟",
+    "访问模式可预测的读密集型内部服务"
+   ]
+  },
+  "sha": "9cdbab6cf5d7",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "26a240c62d16": {
+  "identity": {
+   "one_liner": "为 AI 代理提供分层治理记忆库：P0-P6 规则由代码强制执行，支持 SQLite/PostgreSQL 与 MCP。",
+   "review": "p-layer 是一个零依赖的本地优先记忆存储，供使用 AI 代理的开发者使用。每条记录写入前按调用者身份校验 P0-P6 分层权限，未授权写入被拒绝并记入审计日志；遗忘采用 superseded 标记而非删除，保留完整血缘。检索融合 FTS5 与版本化嵌入，并提供只读 2D/3D 记忆图谱 UI。需注意宿主文件与 shell 操作仍需代理框架自行管控。",
+   "highlights": [
+    "提供 P0-P6 七层治理：每次写入按 LAYER_WRITERS 校验调用者身份，未授权写入抛出 WriteDenied 并记录审计日志",
+    "支持混合检索：SQLite FTS5（含韩文/中日韩子串回退）与版本化嵌入经 RRF 融合，PostgreSQL 侧提供 pg_trgm 与可选 pgvector 的同等实现",
+    "内置 MCP 服务器（stdio JSON-RPC 2.0）暴露 14 个工具，覆盖上下文注入、记忆生命周期、快照回滚与本体图追踪"
+   ],
+   "use_cases": [
+    "为长期运行的多会话 AI 代理建立带权限分层的持久记忆库",
+    "通过 p-layer gate 人工审批流管理本体规则的变更（propose → approve → apply）",
+    "用只读 UI 检查分层图谱、溯源元数据并实时监控写入拒绝事件"
+   ]
+  },
+  "sha": "26a240c62d16",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "309e0dfa0789": {
+  "identity": {
+   "one_liner": "为 golang-migrate 提供六个纯 Go 数据库驱动及配套 CLI 的迁移扩展",
+   "review": "该项目为 golang-migrate 补充 Oracle、DM8、GaussDB、openGauss、OceanBase、KingbaseES 六个纯 Go 数据库驱动（禁用 CGO），实现上游 database.Driver 接口并注册到上游注册表，迁移引擎与 API 仍来自上游。提供保留上游命令与参数的 CLI，支持会话锁迁移。用户 SQL 按原样执行，不做方言翻译；Oracle 驱动需要 DBMS_LOCK 执行权限。",
+   "highlights": [
+    "为 golang-migrate 提供 Oracle、DM、GaussDB、openGauss、OceanBase、KingbaseES 六个纯 Go 驱动，CGO_ENABLED=0 编译",
+    "CLI 保留上游 migrate 命令与参数，支持会话锁迁移与 -lock-timeout 锁等待配置",
+    "支持 DM8、KingbaseES、OceanBase 等多种兼容模式，模式由服务器协商自动检测"
+   ],
+   "use_cases": [
+    "应用需在 Oracle、达梦、GaussDB、openGauss、OceanBase、人大金仓等数据库上执行 golang-migrate 迁移",
+    "需要不依赖 CGO 的纯 Go 数据库迁移方案",
+    "需要自编译包含特定数据库驱动的迁移 CLI 二进制"
+   ]
+  },
+  "sha": "309e0dfa0789",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

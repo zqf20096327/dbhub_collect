@@ -3742,5 +3742,313 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "6f080bb392bb": {
+  "identity": {
+   "one_liner": "自托管开源算法交易平台，统一 API 连接 39 家券商插件",
+   "review": "OpenAlgo 是一个自托管的 Python Flask + React 交易平台，面向编写 Python、无代码或交易期权的用户。它通过 39 个券商插件提供统一的 REST API（76 个方法/路径）、WebSocket 行情流、Python 策略托管、Flow 可视化策略构建器、AI Agent 对话，以及 20 个期权与组合分析工具；需 Python 3.12 以上，各插件支持的交易所与功能因券商账户权限而异。",
+   "highlights": [
+    "提供 /api/v1 统一 REST 接口（76 个方法/路径对），支持下单、改单、撤单、篮子订单、智能仓位管理与五档深度行情",
+    "内置 Python 策略托管（CodeMirror 编辑器、进程隔离并行运行、IST 定时调度）与 Flow 拖拽式无代码策略构建器",
+    "提供 20 个期权与组合分析工具（策略构建器、Option Chain、OI Tracker、GEX、IV Smile、回测器等）及含 1 亿卢比模拟资金的 Analyzer 模式"
+   ],
+   "use_cases": [
+    "通过统一 API 将 TradingView、Amibroker、Excel、Google Sheets、Python 等外部平台接入券商执行交易",
+    "在浏览器中托管、调度和并行运行 Python 策略，或用拖拽节点构建无代码策略",
+    "期权交易者使用期权链、Greeks、OI 分析、波动率曲面等工具进行实时分析与下单"
+   ]
+  },
+  "sha": "6f080bb392bb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7d47568b5305": {
+  "identity": {
+   "one_liner": "Node.js 跨数据库 ORM，以统一模型 API 访问多种数据库",
+   "review": "CaminteJS 是面向 Node.js 的跨数据库 ORM，提供模型定义、校验、关系、回调与 Promise API，附带 TypeScript 类型声明。通过 `new Schema(适配器名)` 接入不同数据库；事务、索引、原始查询与迁移行为随适配器而异。需 Node.js 18+，且各数据库驱动需在项目中另行安装。",
+   "highlights": [
+    "支持 mysql、postgres、sqlite3、mongodb、redis、neo4j、arango、cassandra、couchdb 等 18 种适配器，含 memory 测试适配器与浏览器 http 适配器",
+    "接收回调的方法在不传回调时返回 Promise，可用 async/await 调用；包内含 types/index.d.ts 类型定义",
+    "提供 `caminte` CLI 用于生成项目结构、模型、路由与测试，另有 caminte-cli、caminte-generator、connect-caminte 生态包"
+   ],
+   "use_cases": [
+    "需要以同一套模型代码访问多种数据库的 Node.js 应用",
+    "用 `memory` 适配器进行无数据库服务器的快速试验与测试",
+    "配合 Express/Next.js 构建含持久化的 API 或服务端应用（仓库提供完整示例）"
+   ]
+  },
+  "sha": "7d47568b5305",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "18d1f101ee55": {
+  "identity": {
+   "one_liner": "单二进制 Go 程序，通过 IMAP/Maildir 拉取 DMARC 聚合报告并存入 SQLite，附仪表盘",
+   "review": "Parse DMARC 是一个解析 DMARC 聚合（RUA）报告的工具：从任意 IMAP 邮箱或本地 Maildir 拉取 gzip/zip/XML 报告，解析后存入单个 SQLite 文件，并通过 Web 仪表盘展示通过率、邮件量与主要发送源。部署形态为单个 Go 静态二进制，支持 Docker、Homebrew、Nix 与多平台一键部署。它只处理 RUA 报告，不含 RUF、TLS-RPT、告警与多邮箱接入。",
+   "highlights": [
+    "通过 IMAP（含 Gmail、Microsoft 365）或本地 Maildir 获取报告，解析 gzip、zip 及原始 XML，单份报告默认 16 MB 解压上限",
+    "数据存于单个 SQLite 文件，无需独立数据库服务器；仪表盘展示通过率、邮件量与主要发送源，并可下钻至原始记录",
+    "暴露 28 项 Prometheus 指标并附带 Grafana 仪表盘；提供 MCP 服务器（stdio 或 HTTP，共九个工具）供 AI 助手查询；可从表单生成 _dmarc TXT 记录"
+   ],
+   "use_cases": [
+    "域名已发布含 rua= 的 DMARC 记录，需要集中读取邮件接收方（如 Google、Microsoft、Yahoo）发来的聚合报告的团队",
+    "希望以单二进制或 Docker 容器自托管运行、以 SQLite 存储报告数据的场景",
+    "已有 Prometheus/Grafana 监控体系，或需通过 MCP 让 AI 助手查询 DMARC 报告数据的环境"
+   ]
+  },
+  "sha": "18d1f101ee55",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64c68ca31718": {
+  "identity": {
+   "one_liner": "SQLite 的 Delphi/Object Pascal 绑定与封装库",
+   "review": "libPasSQLite 为 Delphi 和 Object Pascal 程序提供 SQLite 的 C API 翻译头文件、对象封装与查询构建器三层接口。对象封装中子对象随创建者一同释放，字符串以 UTF-8 传入。要求环境已安装 SQLite，支持 Embarcadero Rad Studio 与 Free Pascal 编译器，安装时需将 source 目录加入搜索路径。",
+   "highlights": [
+    "提供 SQLite 原始绑定、对象封装和查询构建器三种使用方式",
+    "对象按所有权层级管理：结果随查询释放、行随迭代器释放，无需手动释放",
+    "附带基于 DUnit/FPCUnit 的测试框架和基准测试程序，可检测堆内存泄漏"
+   ],
+   "use_cases": [
+    "在 Delphi 或 Lazarus/FPC 项目中直接调用 SQLite 数据库",
+    "需要通过查询构建器以编程方式生成 Select/Insert/Update/Delete 和事务语句",
+    "需要对绑定与封装层进行回归测试和内存检查的 Pascal 项目"
+   ]
+  },
+  "sha": "64c68ca31718",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8921b499f58a": {
+  "identity": {
+   "one_liner": "Shell 编写的 LNMP/LAMP 一键安装脚本，源码包 SHA256 逐包校验",
+   "review": "NextLNMP 是一个用 Bash 编写的 LNMP/LNMPA/LAMP 环境一键安装脚本，支持 Ubuntu、Debian、CentOS、RHEL 等系统，可选 PHP 5.6~8.4 与 MySQL/MariaDB 多版本。源码包取自 php.net、nginx.org 等官方上游，安装时做 SHA256 校验，清单随包分发。x86_64 与 ARM64 架构在 Ubuntu 22/24、Debian 12/13 上提供 PHP 预编译包以缩短安装时间，其余走源码编译。安装失败时可启用 AI 辅助诊断，修复命令需逐条确认，可用 NEXTLNMP_AI=n 关闭。系统要求内存 ≥512MB、磁盘 ≥5GB。采用 GPL-3.0 加商业双授权。",
+   "highlights": [
+    "支持 LNMP、LNMPA、LAMP 三种安装模式，LNMP 模式可将 Web 服务器配置为 Caddy v2",
+    "所有源码包从 php.net、nginx.org、cdn.mysql.com 等官方上游获取，安装时执行 SHA256 逐包校验，校验清单 sha256sums.txt 打包分发",
+    "提供 PHP Binary 预编译包（x86_64 与 ARM64），在 Ubuntu 22/24、Debian 12/13 上通过清单驱动自动启用；安装失败时的 AI 诊断功能可由 NEXTLNMP_AI=n 关闭"
+   ],
+   "use_cases": [
+    "在 VPS 或云服务器上部署 Nginx/Apache + MySQL/MariaDB + PHP 的网站运行环境",
+    "需要运行 PHP 5.6 等旧版本项目且希望多版本共存的迁移部署",
+    "安装过程出现失败时，需要基于日志的诊断建议并逐条确认修复命令"
+   ]
+  },
+  "sha": "8921b499f58a",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "930722920b27": {
+  "identity": {
+   "one_liner": "零信任分布式爬虫部署、调度、遥测与运维平台",
+   "review": "SpiderPro 是面向 7×24 无人值守爬虫生产运维的开源平台，由 Python FastAPI 管理面、PostgreSQL 17 只追加账本、Redis 7 Streams 派发队列与 Go mTLS 边缘/网关/Worker 运行时组成。通过 Docker Compose 脚本一键部署主控节点，Worker 支持 Linux、Windows 及 Docker 接入，采用出站方向的 mTLS 连接，不向 Worker 暴露数据库与 Redis 端口。许可证为 MIT。",
+   "highlights": [
+    "提供零信任运行时：Worker 仅通过出站 mTLS（:443/:18443）连接，Worker 侧不暴露数据库与 Redis 端口，并使用最小权限 PostgreSQL 角色",
+    "支持长任务可靠派发：PostgreSQL Outbox、fencing generations、Redis PEL 持久 ACK、租约自动续期最长 24 小时，以及 SHA-256 内容寻址的不可变发布与 prod/staging 即时回滚指针",
+    "内置可视化 DAG 工作流编辑器、带令牌鉴权的 Webhook 端点、零依赖遥测 SDK（2.5 秒实时进度与 SVG 图表）、跨节点 Python/Node.js 虚拟环境管理、每日 PG17 备份与每周隔离恢复演练"
+   ],
+   "use_cases": [
+    "在 Linux 主机上通过 Docker Compose 一键部署主控节点，并接入 Linux/Windows/Docker 多形态 Worker 运行 24/7 爬虫任务",
+    "需要多步骤 DAG 流水线编排、定时调度与 Webhook 触发的采集流程管理",
+    "对发布版本管理与故障恢复有要求的生产环境，可利用不可变发布、回滚指针、每日备份与每周恢复演练流程"
+   ]
+  },
+  "sha": "930722920b27",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e9b0bc045b38": {
+  "identity": {
+   "one_liner": "自托管 AI 代理平台，多模型多用户，基于 MCP 协议连接工具",
+   "review": "Ontheia 是一个 AGPL v3 与商业双许可的开源自托管 AI 代理平台，基于 Node.js、TypeScript 和 PostgreSQL 构建。它将多供应商模型接入（Claude、GPT、Gemini、Grok、Ollama 等）、MCP 工具连接、基于 pgvector 的长期记忆、Chain Designer 工作流引擎、Cron 调度与 webhook 触发器整合在同一系统中。通过 Docker Compose 引导安装约需五分钟，最低要求 2 GB 内存；聊天需至少一个模型 API 密钥或本地 Ollama 实例，记忆/RAG 功能还需嵌入模型。适合需要在自有基础设施上运行多用户代理工作流的团队。",
+   "highlights": [
+    "支持多模型供应商（Claude、GPT、Gemini、Grok、Ollama 及 OpenAI 兼容模型），MCP 原生连接外部工具，新 MCP 服务器经 Docker/npm/PyPI 白名单校验",
+    "提供基于 pgvector 的 RAG 长期记忆（按情景、语义、程序性、工作、文档五类归档），工作流引擎支持分支、循环、并行步骤和重试",
+    "多用户架构采用 PostgreSQL 行级安全隔离，webhook 触发器带独立地址、令牌、速率限制与审批队列"
+   ],
+   "use_cases": [
+    "在自有服务器上部署多用户 AI 代理系统，按角色和项目隔离数据与文件访问",
+    "通过 webhook 或定时任务驱动无人值守代理流程，配合 Inbox 审批工具调用",
+    "使用 Chain Designer 构建含分支、循环、并行的多步骤代理流水线，或让代理间相互委托子任务"
+   ]
+  },
+  "sha": "e9b0bc045b38",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "58e2281d7852": {
+  "identity": {
+   "one_liner": "面向俄罗斯电商平台卖家的自托管数据分析与运营自动化系统",
+   "review": "BormoStats 是一个 GPL-3.0 许可的自托管系统，通过 Wildberries、Ozon 与 Яндекс Маркет 的官方卖家 API 采集数据，存入自建 ClickHouse 列式存储，并在 React 19 前端上提供销售、按 SKU 的单位经济模型、损益、税负、库存与广告分析，附带改价、广告出价和评论回复等自动化工具，写操作默认以 dry-run 模拟模式运行。技术栈包括 Python 3.14、FastAPI、Celery、Redis 与 Docker Compose，适合希望在自己服务器上运行数据工具的电商平台卖家。",
+   "highlights": [
+    "通过官方卖家 API 增量采集三个平台的数据，采用 raw/stg/mrt 三层 ClickHouse 存储结构，写操作走 pending→applied→confirmed 两阶段确认日志并默认 dry-run",
+    "提供按 SKU 的单位经济、P&L、税负测算、ABC/XYZ 分析、广告出价管理、含 Ozon 价格指数处理的改价工具，以及基于 AI 或本地 llama.cpp 的评论回复草稿",
+    "包含多组织 RBAC、采购价与财务数据脱敏、API 密钥 scrypt 哈希存储、HMAC 签名 Webhook，表格支持筛选并导出为 .xlsx"
+   ],
+   "use_cases": [
+    "在自有服务器上汇总管理多个电商平台的销售、财务与库存数据，替代将 API 密钥交给云端 SaaS 的方式",
+    "按 SKU 核算单位经济与损益、制定月度计划并进行广告出价与价格自动化管理",
+    "通过 Telegram 通知、每日任务清单和 1С/МойСклад 库存集成辅助日常运营"
+   ]
+  },
+  "sha": "58e2281d7852",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "21f99fd4b981": {
+  "identity": {
+   "one_liner": "MoonBit 编写的浏览器/Node.js SQLite 子集，支持 IndexedDB 离线持久化与 LTX 同步。",
+   "review": "SQLike 是用 MoonBit 编写的 SQLite 子集数据库，可在内存运行 SQL，或以预定义语句配合 IndexedDB 实现离线持久化，配合 @mizchi/litestream 包进行基于 LTX 的服务端同步。支持 CRUD、JOIN、事务、外键、触发器等；提供 baseline、/full、/aot 等多个入口，AOT 模式在无 SQL 解析器的情况下执行预编译语句，并可按语句目录裁剪运行时体积。以 ESM 发布，目标 Node.js 24+ 与现代浏览器，运行时无需 MoonBit 编译器。",
+   "highlights": [
+    "提供 CRUD、JOIN、聚合、RETURNING、事务、索引、外键与基础触发器，/full 入口额外包含 JSON、CTE 和窗口函数",
+    "支持将预定义 schema 与命名语句存入 IndexedDB，重开连接或刷新页面后可恢复；支持 SQLite 镜像导出与 LTX v3 生成及应用",
+    "提供 Drizzle 集成（类型化查询、迁移、嵌套事务），以及基于 SQL 和 SQLite Session changesets 的同步，支持重试、去重与应用定义的 apply/冲突策略"
+   ],
+   "use_cases": [
+    "浏览器离线应用：在 IndexedDB 中持久化预定义 schema 与语句，页面重载后恢复数据",
+    "需要与服务端同步的离线优先应用：通过 LTX outbox、检查点延迟与 ACK 驱动清理管理待上传变更",
+    "语句与 schema 固定的应用：使用 AOT/预定义构建，按目录裁剪出仅含所需实现的运行时"
+   ]
+  },
+  "sha": "21f99fd4b981",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c04aaff8e657": {
+  "identity": {
+   "one_liner": "PostgreSQL DDL 迁移的静态安全检查器，解析 SQL 并标记锁表或破坏风险",
+   "review": "pgsafe 用于对 PostgreSQL DDL 迁移脚本做静态检查，无需连接数据库或网络。它解析 SQL 文件，标记可能锁表或破坏生产库的 schema 变更。安装方式包括 crates.io 的 cargo install、预编译二进制或源码构建，支持 JSON/GitHub/SARIF 输出、统一 diff 自动修复、LSP 编辑器集成和 GitHub Action，采用 Apache-2.0 许可证。",
+   "highlights": [
+    "离线静态解析 SQL，不连接数据库即可检查 DDL 迁移",
+    "对有明确机械改写的发现提供 --diff 预览和 --fix 自动修复，diff 可直接管道到 git apply",
+    "支持 SARIF 2.1.0 上传 GitHub code scanning，并提供 LSP 语言服务器（含 Neovim、Helix 等配置示例）"
+   ],
+   "use_cases": [
+    "在 CI 中检查 db/migrate 目录下的迁移脚本",
+    "通过 GitHub Action 或 SARIF 将检查结果集成到 GitHub code scanning",
+    "在支持 LSP 的编辑器中对 .sql 文件获得实时诊断和 quickfix"
+   ]
+  },
+  "sha": "c04aaff8e657",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "665f5b869bc9": {
+  "identity": {
+   "one_liner": "浏览器内编程学习平台，WebAssembly 运行 Python/C/PHP 代码并自动判题",
+   "review": "Codex_ 是一个开源编程学习平台，提供 Python、C/C++、PHP+MySQL 三条课程路径，全部在浏览器中通过 WebAssembly（Pyodide、YoWASP Clang、php-wasm）运行代码并自动验证，无后端服务器，进度保存在本地。课程以 TypeScript 对象编写，含步骤、提示与验证器。本地运行需 Node.js 20+，执行 npm install 与 npm run dev 后访问 localhost:5173，首次加载会从 CDN 下载解释器与编译器。",
+   "highlights": [
+    "纯静态站点，三种语言各在独立 Web Worker 中于浏览器内编译/执行，无需服务器与账号",
+    "每步练习含自动验证器、渐进式提示与打乱行序的拼题模式，进度可导出为文件",
+    "PHP 路径内置模拟的服务器、浏览器与基于 SQLite 的 MySQL 界面，支持 CRUD 应用练习"
+   ],
+   "use_cases": [
+    "零基础自学 Python、C 或 PHP+MySQL 的入门学习者",
+    "需要在无法安装环境的设备上练习编程的用户",
+    "希望编写新课程并贡献 lesson 内容的协作者"
+   ]
+  },
+  "sha": "665f5b869bc9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a305aea8061e": {
+  "identity": {
+   "one_liner": "基于 Next.js 与 Prisma/PostgreSQL 的习惯打卡应用，带好友周榜与共享挑战。",
+   "review": "Compete 是一个习惯追踪全栈应用，用户记录每日打卡，并与好友通过每周一重置的排行榜和共享挑战进行对比。技术栈为 Next.js 16、React 19、TypeScript、Prisma 与 Neon Postgres，认证使用 Better Auth。目前处于开发中，支持本地运行；提醒功能与线上部署尚未完成，且项目未附开源许可证。",
+   "highlights": [
+    "支持每日打卡（仅限今天与昨天）、连续记录、30 天完成率、图表与热力图等进度统计",
+    "提供双向好友请求、每周排行榜和多人共享挑战；分数与连胜由打卡数据实时计算而非存储",
+    "包含邮箱密码登录、PIN 应用锁、时区设置、深浅色主题及移动端适配布局"
+   ],
+   "use_cases": [
+    "个人日常习惯追踪与完成情况回顾",
+    "好友之间围绕每周完成率进行互相比较",
+    "多人组队在固定周期内共同打卡同一习惯"
+   ]
+  },
+  "sha": "a305aea8061e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cbe840adf6c8": {
+  "identity": {
+   "one_liner": "用 Python 桥接程序将 HomePod 正在播放的歌曲推送到 Tidbyt 显示",
+   "review": "该项目包含一个 Python 桥接程序和一个 Pixlet 小程序，读取 HomePod 的 now-playing 信息并渲染为 64x32 像素画面，推送至 Tidbyt 或兼容推送的 Tronbyt；停止播放 60 秒后自动移除应用槽位。适用于拥有 HomePod、Tidbyt 和一台常开 Mac/Linux 电脑的用户。依赖 pyatv 与 Pillow，需设备 ID 和 API 密钥，仅支持 Tidbyt 字体覆盖的拉丁字符，每个桥接只跟随一台 HomePod。",
+   "highlights": [
+    "通过 pyatv 只读监听 HomePod，歌曲变化时用 Pixlet 渲染并推送，60 秒未播放即删除槽位",
+    "提供 --scan、--live、dry-run 等命令行选项及 env 文件配置，含看门狗与 launchd/systemd 示例",
+    "日志中脱敏设备 ID、API 密钥与凭据，支持按设备 ID 匹配以降低 mDNS 名称仿冒风险"
+   ],
+   "use_cases": [
+    "在 Tidbyt 屏幕上以文本（歌名白色/歌手琥珀色）显示 HomePod 正在播放的歌曲",
+    "持有 Tronbyt 服务器的用户接收 Tidbyt 兼容推送（此版本未经测试）",
+    "需要桥接程序随 launchd/systemd 在 Mac/Linux 上后台常驻运行"
+   ]
+  },
+  "sha": "cbe840adf6c8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "930639ce743f": {
+  "identity": {
+   "one_liner": "基于 FastAPI+MySQL 的云端个人支出追踪与预算管理系统，含 React/Streamlit 双前端。",
+   "review": "FinTrack 是一个云端个人支出与预算管理应用，使用 Python、FastAPI、MySQL/TiDB Cloud 构建，提供 React 和 Streamlit 两个前端界面连接同一后端。功能包含邮箱 OTP 验证登录、用户级数据隔离、支出增删改查、重复检测、月度预算与分类/月度消费分析、交互式图表和 CSV 导出。README 注明其为作品集项目而非银行平台，密码找回与票据 OCR 尚未实现。",
+   "highlights": [
+    "提供邮箱 OTP 验证、Argon2 密码哈希、Bearer Token 会话、速率限制与参数化 SQL 查询等安全机制",
+    "支持按分类和月度的消费分析、环比增长统计、交互式仪表盘及 CSV 导出",
+    "提供健康检查与就绪检查端点，含自动化测试（Python CI 通过 3.12/3.14，React 含单元与 Playwright 测试）"
+   ],
+   "use_cases": [
+    "个人日常支出记录、搜索与去重管理",
+    "月度预算设定与按分类/月份的消费分析",
+    "本地运行 FastAPI 后端与 Streamlit/React 前端进行学习或部署实践"
+   ]
+  },
+  "sha": "930639ce743f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

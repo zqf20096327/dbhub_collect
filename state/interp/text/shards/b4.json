@@ -4251,5 +4251,247 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "842416b8b337": {
+  "identity": {
+   "one_liner": "连接 AI 代理与数据库的开源 MCP 服务器",
+   "review": "MCP Toolbox for Databases 是 Google 开源的 MCP 服务器（Apache 2.0 协议，由 genai-toolbox 更名而来），用于将 AI 代理、IDE 等客户端连接到数据库。它提供两种使用方式：通过 --prebuilt 标志加载面向 PostgreSQL、BigQuery、MySQL、MongoDB、Redis 等多种数据库的预置工具；或通过 tools.yaml 配置文件自定义 sources、tools、toolsets、prompts 与 resources。可用 npx、二进制、Docker、Homebrew 或源码编译运行，内置 IAM 认证与 OpenTelemetry 可观测性。",
+   "highlights": [
+    "提供多种数据库（Google Cloud 系列及 PostgreSQL、MySQL、MongoDB、Redis、Elasticsearch 等）的预置 MCP 工具，可用 --prebuilt=<database>/<toolset> 语法按需加载",
+    "支持以 tools.yaml 自定义 sources、tools、toolsets、prompts、resources，配合 Python/JS/TS/Go/Java SDK 集成到 ADK、LangChain、LlamaIndex 等框架",
+    "支持连接池、IAM 集成认证与 OpenTelemetry 指标和追踪；安装方式包含 npx、二进制、容器镜像、Homebrew 和 Go 源码编译"
+   ],
+   "use_cases": [
+    "在 Gemini CLI、Claude Code、Codex 等 MCP 客户端或 IDE 中直接查询数据、探索数据库模式、生成代码",
+    "为生产环境 AI 代理构建受限访问的结构化查询、语义搜索等自定义数据库工具",
+    "按代理或应用划分 toolsets，分组加载工具并向客户端暴露只读资源与提示"
+   ]
+  },
+  "sha": "842416b8b337",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "97c5a4a8cf1e": {
+  "identity": {
+   "one_liner": "基于 CLI 与 AI Agent Skill 的抖音视频/图集批量下载与查询工具",
+   "review": "douyin-downloader 是一个开源（MIT）抖音下载工具，提供 CLI 版与 AI Agent Skill 版两种形态。CLI 版支持创作者主页/合集/收藏/喜欢的批量下载，含增量下载、日期过滤、失败重试、SQLite 去重、本地 Whisper 字幕转写与直播录制；Skill 版供 Claude Code、Codex、Cursor 等代理通过自然语言查询热榜、搜索与转写，但不负责批量下载。需要 Python 3.10+，通过 cookie_fetcher 登录获取 cookies，README 提示平台变动可能影响可用性。",
+   "highlights": [
+    "支持主页/单条/合集/收藏/喜欢/音乐的批量下载，提供增量下载、日期范围过滤与自动重试",
+    "提供热榜查询、关键词搜索、创作者资料查询、直播录制与本地 Whisper 转写等子命令，agent 系列命令以 JSONL 输出",
+    "Skill 版可安装到 Claude Code、Codex、Cursor、OpenCode，通过自然语言调用底层 CLI"
+   ],
+   "use_cases": [
+    "批量归档指定创作者的视频、图集与合集内容",
+    "在 AI Agent 对话中查询抖音热榜、搜索帖子或查看创作者资料",
+    "录制直播片段并对本地媒体文件生成字幕转写"
+   ]
+  },
+  "sha": "97c5a4a8cf1e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "71fe9210940f": {
+  "identity": {
+   "one_liner": "基于 Ansible 自动化部署高可用 PostgreSQL 集群的开源平台。",
+   "review": "Autobase 用于在自有基础设施中自动化部署和管理高可用 PostgreSQL 集群，覆盖部署、故障转移、备份恢复、升级和扩缩容等操作。其开源自动化核心以 Ansible 实现，采用 MIT 许可证。用户可通过 Autobase Platform（UI）、Ansible Collection 或 GitOps（CI/CD）三种方式使用。支持 PostgreSQL 12–18，兼容 Debian、Ubuntu、RHEL 系发行版及 x86_64/aarch64 架构。",
+   "highlights": [
+    "以 Ansible 构建自动化核心，支持 UI、命令行和 GitOps 三种部署管理方式",
+    "基于 Patroni 实现高可用集群，包含自动故障转移、备份与恢复能力",
+    "支持 PostgreSQL 12 至 18 主版本，并对多种发行版每日运行自动化部署测试"
+   ],
+   "use_cases": [
+    "在自有基础设施中搭建自托管 PostgreSQL 数据库平台（DBaaS 形态）",
+    "通过 PgDog 实现跨多台服务器的分片部署，每个分片为独立高可用集群",
+    "无专职 DBA 的团队自动化管理 PostgreSQL 集群的日常运维任务"
+   ]
+  },
+  "sha": "71fe9210940f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8897bcc3841b": {
+  "identity": {
+   "one_liner": "基于 Go+React+SQLite+FFmpeg 的自托管家庭媒体服务器，支持刮削与 HLS 转码",
+   "review": "Nowen Video（弄文影视）是面向 NAS 与自托管场景的媒体服务器，用 Go + React + SQLite + FFmpeg 实现，提供媒体扫描、TMDb/豆瓣等元数据刮削、影视库管理和播放链路。播放由服务端规划器在直接播放、Remux 和按需 HLS 转码间选择，支持 /dev/dri 硬件加速。提供 Docker、Compose、飞牛 fnOS 包和源码构建部署，客户端包括 Web、Tauri 桌面端与 Kotlin Android 端，采用 GPL-3.0 协议。",
+   "highlights": [
+    "自动扫描 MKV/MP4 等常见格式，从 TMDb、豆瓣、TheTVDB、Bangumi、Fanart.tv 获取元数据并识别电影/剧集命名结构",
+    "播放规划器按客户端能力选择直接播放、Remux 或按需 HLS 转码，失败时自动降级，支持 Intel/AMD /dev/dri 硬件加速与软件转码兜底",
+    "提供 Web、Tauri 2.0 + libmpv 桌面端（支持 MKV/HEVC/AV1/HDR 等）与 Kotlin + Media3 Android 客户端，并内置 Emby/Jellyfin 兼容接口"
+   ],
+   "use_cases": [
+    "在 NAS 或家庭服务器上搭建私有影视库，自动刮削海报与剧集信息并通过多端播放",
+    "通过 Docker 挂载 /dev/dri 在支持硬件加速的环境中进行按需 HLS 转码播放",
+    "利用 Emby/Jellyfin 兼容接口，让现有第三方客户端填写服务器地址接入"
+   ]
+  },
+  "sha": "8897bcc3841b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cf424583e185": {
+  "identity": {
+   "one_liner": "单 Go 二进制的自托管博客系统，含瞬间与书签，默认 SQLite",
+   "review": "Mote 是一个自托管内容系统，用于写作博客文章、发布瞬间和收藏书签。面向不想维护前端工具链的写作者，通过单个 Go 二进制或容器部署，配合网页初始化向导即可运行。默认使用 SQLite，支持服务端渲染 Markdown；定时发布、文章加密、两步验证等功能依赖其内置实现。",
+   "highlights": [
+    "提供文章、页面、瞬间、书签、评论、友链等内容管理，后台与前台由同一进程提供",
+    "支持 Docker、一键安装脚本、二进制下载和源码构建四种部署方式，默认监听 :8787",
+    "内置 bcrypt、TOTP、WebAuthn、CSRF、API Key 等认证与安全机制，支持中英文双语界面"
+   ],
+   "use_cases": [
+    "个人长期写作博客，需要草稿、定时发布和 Markdown 服务端渲染",
+    "自托管服务器上快速部署内容站点，通过容器或 systemd 运行",
+    "在手机上通过 iOS App 管理文章、瞬间与评论审核"
+   ]
+  },
+  "sha": "cf424583e185",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a642b480bc9e": {
+  "identity": {
+   "one_liner": "MarkLogic Server 官方 Docker 镜像及部署技术指南",
+   "review": "该项目提供 MarkLogic Server 的 Docker 镜像（progressofficial/marklogic-db）及使用文档，覆盖单机与集群部署、TLS、Docker secrets、数据卷、备份恢复等内容。镜像基于 UBI8/UBI9，仅支持 x86_64，提供 rootless 变体。使用前需向官方申请开发者许可证；支持初始化（通过环境变量传入管理员凭据）和未初始化两种启动方式。",
+   "highlights": [
+    "支持初始化与未初始化两种服务器启动方式，凭据可通过环境变量或 Docker secrets 传入",
+    "支持 Docker Compose 与 Swarm 部署单节点及多节点集群，文档覆盖 TLS、数据卷、备份恢复与升级",
+    "提供 UBI8/UBI9 基础镜像及 rootless 变体，仅支持 x86_64 架构，rootless 变体使用 OpenSCAP 加固且 UBI8 rootless 支持 FIPS"
+   ],
+   "use_cases": [
+    "在 Docker 环境中运行 MarkLogic Server 进行开发测试",
+    "使用 Docker Compose/Swarm 搭建单节点或多节点 MarkLogic 集群",
+    "需要数据卷持久化、Docker secrets 凭据管理或 TLS 集群接入的部署场景"
+   ]
+  },
+  "sha": "a642b480bc9e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cab104cb879f": {
+  "identity": {
+   "one_liner": "macOS 本地任务看板与调度器，用 Claude Code 代理执行仓库内任务",
+   "review": "VibeTrack 是一个完全在 Mac 本地运行的任务跟踪与编排工具，面向使用 Claude Code 的开发者。它通过后台调度器执行周期任务、将一次性任务分发给 Claude 会话，代理在 git worktree 分支上工作，结果进入 Review 面板由人确认合并。安装依赖 macOS、已登录的 Claude Code、uv 和 git，可通过 install.sh 一键安装。目前为早期原型。",
+   "highlights": [
+    "包含运行引擎、CLI、本地 Web 仪表盘（127.0.0.1:7878）及供 Claude Code 会话使用的 MCP 服务器",
+    "任务队列支持并发上限、按代理并发数、文件夹隔离锁与任务依赖等启动条件，任务卡片标注等待原因",
+    "识别订阅用量限制状态：任务标记为 limited 而非 failed，重置后调度器自动从原会话和 worktree 续跑"
+   ],
+   "use_cases": [
+    "在个人 Mac 上让多个代理（如 backend、frontend 等）在自己的分支上并行处理仓库任务",
+    "按日程（如 daily 09:00）在指定仓库中定时运行维护类提示词任务",
+    "人工审核代理产出后按分支合并，或在 Review 中留言让代理继续同一会话修改"
+   ]
+  },
+  "sha": "cab104cb879f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "311a55e7c1d6": {
+  "identity": {
+   "one_liner": "本地优先隐私 AI 助手，纯 JS 实现，SQLite 存储，支持本地/云端 LLM",
+   "review": "Aru AI 是一个 GPLv3 许可的个人 AI 助手 Web 应用（可作 PWA 离线运行），用原生 JavaScript 编写，数据存于本地 SQLite 文件。用户通过 Gemini、OpenRouter 或局域网内的 Ollama/LM Studio 接入 LLM，可选启用 AES-GCM 加密的 Google Drive/WebDAV 云同步。面向注重本地数据控制的个人用户，提供儿童/青少年/成人三档本地规则过滤和 WebAuthn 登录。",
+   "highlights": [
+    "支持三种 LLM 接入方式：Gemini API、OpenRouter、局域网 Ollama/LM Studio 本地模型",
+    "聊天、任务、设置等数据存于本地 SQLite；云同步采用端到端 AES-GCM 加密与三方合并",
+    "提供 Kids/Teens/Adult 三档安全模式（本地规则过滤）与可选 WebAuthn 生物识别登录"
+   ],
+   "use_cases": [
+    "在局域网内通过 Ollama 或 LM Studio 运行完全本地化的对话助手",
+    "跨设备同步加密快照（Google Drive 或 Nextcloud/ownCloud 等 WebDAV 服务）",
+    "家长为儿童或青少年启用对应安全模式后使用"
+   ]
+  },
+  "sha": "311a55e7c1d6",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "856f20d3b468": {
+  "identity": {
+   "one_liner": "面向小鹏车主的自托管车辆遥测采集与分析平台，数据落本地 SQLite。",
+   "review": "XPengMate 是一个非官方的开源工具，供小鹏车主采集本人账号下的车辆数据。它周期性抓取车况快照、行程、充电与能耗记录，保留原始 JSON 写入本地 SQLite，并生成离线 HTML 报表，支持 Docker Compose + Grafana、MQTT 与 Home Assistant 集成（HACS 安装）。核心库仅依赖 Python ≥3.9 标准库；凭据由用户从自有 APK/IPA 或设备备份自行提取，仓库不分发厂商密钥。部分功能（令牌刷新、Android 提取等）依赖真机标定，未确认的量程标注为 unverified。",
+   "highlights": [
+    "周期性采集车辆快照、行程、充电会话与按日能耗，幂等写入本地 SQLite 并保留原始 JSON",
+    "生成单文件自包含 HTML/SVG 离线报表，提供 Docker Compose + Grafana 4 份预置仪表盘与 sync-pg 同步",
+    "提供 HACS 兼容的 Home Assistant 集成（SQLite 只读桥接 / 离线预览 / MQTT Discovery），控车服务默认经 ControlGate 停用"
+   ],
+   "use_cases": [
+    "在 NAS、服务器或树莓派上以 Docker Compose 长期自托管采集小鹏车辆数据",
+    "为 Home Assistant 或自有 MQTT broker 提供本地车况传感器（电量、续航、充电、胎压等）",
+    "离线生成行程轨迹、充电曲线、能耗与胎压趋势报表，或导出 CSV/JSON 分析"
+   ]
+  },
+  "sha": "856f20d3b468",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "419cf9a88af9": {
+  "identity": {
+   "one_liner": "孟加拉语版 Mongoose 参考速查表，收录常用方法与操作符",
+   "review": "一份以孟加拉语编写的 Mongoose 速查表，覆盖 CRUD 方法、MongoDB 查询/更新操作符、Schema 选项、索引、TTL 过期等内容，面向 JavaScript 开发者，可通过在线网站查阅，也可自行翻译为英文。README 提供孟加拉语版本，未附英文原文。",
+   "highlights": [
+    "收录 Mongoose 常用方法、MongoDB 操作符、Schema 选项与索引、TTL 过期等参考内容",
+    "提供在线网站形式供查阅",
+    "以孟加拉语编写，面向 JavaScript 开发者"
+   ],
+   "use_cases": [
+    "Node.js/Mongoose 开发中快速查阅方法与操作符用法",
+    "孟加拉语开发者学习 Mongoose 时的参考资料",
+    "查询索引、TTL 过期等 Mongoose 配置项"
+   ]
+  },
+  "sha": "419cf9a88af9",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "faa5b391eb48": {
+  "identity": {
+   "one_liner": "SQLite 索引检查与同步工具，通过读取查询计划在 CI 中发现无索引查询",
+   "review": "Narcissus 是一个 Go 编写的 SQLite 索引工具：读取 SQLite 查询计划，识别全表扫描、无索引排序等问题并给出建索引建议，还能发现未被使用的索引。索引与查询以 .sql 文件存放，check 无需连接数据库，可基于 schema、数据库文件或迁移文件运行，apply 支持通配符批量处理多个数据库文件，且仅创建/删除索引。当前为 0.1 早期版本，命令与输出可能变动。",
+   "highlights": [
+    "narcissus check 读取 SQLite 查询计划，报告全表扫描、临时 B 树排序及未使用的索引，并生成建索引建议，可在 CI 中不依赖数据库运行",
+    "narcissus apply 支持通配符匹配多个数据库文件，每个数据库在独立事务中应用索引变更，仅创建和删除索引",
+    "提供 init、plan、check、apply 命令；单二进制内置 SQLite，支持 Linux、macOS 和 Windows"
+   ],
+   "use_cases": [
+    "在 CI 流水线中检查 SQL 查询是否会全表扫描或无索引排序",
+    "通过通配符将同一套索引批量应用到大量结构相同的 SQLite 数据库文件（如多租户场景）",
+    "基于 schema、迁移文件或数据库文件生成并维护索引定义的 .sql 文件"
+   ]
+  },
+  "sha": "faa5b391eb48",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

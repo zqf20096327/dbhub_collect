@@ -4095,5 +4095,291 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "cb63bfad58da": {
+  "identity": {
+   "one_liner": "基于 Docker Compose 的 Django 示例应用，集成 Celery、PostgreSQL 与 Redis",
+   "review": "这是一个演示如何用 Docker 与 Docker Compose 运行 Django 应用的示例项目，可作为新项目基础或已有 Django 应用容器化的参考。技术栈包含 PostgreSQL、Redis、Celery、gunicorn、whitenoise，前端用 esbuild 与 TailwindCSS；配置通过 .env 环境变量管理，附 run 脚本封装常用命令。要求 Docker Compose v2 2.20.2+，Windows 用户需在 WSL 中运行。",
+   "highlights": [
+    "集成 gunicorn、whitenoise、django-debug-toolbar、ruff 等常用包，配置抽取为环境变量并输出日志到 STDOUT",
+    "提供 ./run 脚本封装 lint、format、test、migrate 等命令，并附零依赖的项目重命名脚本",
+    "包含 health check 页面、GitHub Actions 配置，依赖 Docker Compose v2 2.20.2+ 特性"
+   ],
+   "use_cases": [
+    "作为新 Django 项目的起点模板",
+    "参考其结构将现有 Django 应用容器化",
+    "学习 Django 应用与 Docker Compose、Celery、PostgreSQL、Redis 的组合配置方式"
+   ]
+  },
+  "sha": "cb63bfad58da",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "64e8aa438740": {
+  "identity": {
+   "one_liner": "Rust 编写的传输协议集合，含 gRPC、HTTP/2、WebSocket、PostgreSQL 等实现",
+   "review": "WTX 是一个 Rust crate，手工实现超过 10 项 IETF 规范，包括 HTTP/2、gRPC、WebSocket、SMTP 客户端、PostgreSQL 协议、TLS 1.3 与 X.509，面向 Web 技术场景。可在带堆分配器的嵌入式设备运行，自身不含加密算法，需按特性选择 aws-lc-rs、graviola 或 Rust Crypto 等加密后端。项目未经安全审计，且不支持 16 位指针系统。",
+   "highlights": [
+    "内置实现 gRPC、HTTP/2、WebSocket（含压缩与 HTTP/2 承载）、SMTP 客户端、PostgreSQL、TLS 1.3、X.509 等 RFC 规范",
+    "支持在带堆分配器的嵌入式设备上运行，README 列出各组件的依赖数、编译时间与优化产物体积（如 gRPC 客户端 2 个必需依赖、优化体积 736K）",
+    "提供高层基准（wtx-bench、HttpArena）与基于 #[bench] 和 bencher.dev 的低层基准"
+   ],
+   "use_cases": [
+    "在 Rust 项目中实现 HTTP/2、gRPC 或 WebSocket 的客户端/服务端通信",
+    "连接 PostgreSQL 数据库或发送 SMTP 邮件的传输层实现",
+    "运行于嵌入式设备且需要上述网络协议支持的场景（需 16 位以上指针长度）"
+   ]
+  },
+  "sha": "64e8aa438740",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42a9d9186e06": {
+  "identity": {
+   "one_liner": "基于 Elixir/Phoenix LiveView 的开源会议预约调度平台，可自托管",
+   "review": "Tymeslot 是一个开源（AGPL-3.0）会议预约平台，用于创建预约页面并管理日程。面向顾问、教练、自由职业者等需要对外提供预约的人群。核心机制包括与 Google、Outlook、iCloud 及 CalDAV 服务器的双向日历同步（任一冲突即屏蔽时段）、自动创建 Google Meet/Zoom 等视频会议室，以及通过单条 Docker 命令自托管（单容器内置 Postgres）。README 未给出性能与规模数据，实际负载需自行验证。",
+   "highlights": [
+    "提供四种预约页主题（Quill、Rhythm、Paper、Folio），访客无需注册账号即可预约，页面支持多语言与时区显示",
+    "支持与 Google、Outlook、iCloud 及任意 CalDAV 服务器双向日历同步，并提供应用内日历",
+    "可在 Google Meet、Teams、Zoom、Jitsi、Whereby 等平台自动创建视频会议室"
+   ],
+   "use_cases": [
+    "个人或团队对外提供预约服务（咨询、辅导、面谈等）",
+    "将预约组件以行内、弹窗或浮动按钮形式嵌入自有网站",
+    "已有 Nextcloud、Radicale 等 CalDAV 日历设施的用户进行日程冲突管理"
+   ]
+  },
+  "sha": "42a9d9186e06",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "4eee8b99308c": {
+  "identity": {
+   "one_liner": "面向小型店铺的网页版收银系统，含库存、条码结账与销售看板",
+   "review": "CornerTill 是一个面向小型零售店的网页 POS 应用，提供商品库存管理、支持条码扫描的结账、账单打印与销售仪表盘，界面支持英语和阿拉伯语（完整 RTL 布局）。技术栈为 Laravel 12、Inertia、React 18 + TypeScript 与 MySQL，提供单个 Docker 镜像本地试用；仓库自带的 docker-compose.yml 为固定数据库密码、无 HTTPS 的试用配置，生产部署文档给出 Coolify 方案。",
+   "highlights": [
+    "结账支持点击、搜索或条码扫描添加商品，支持现金找零与数字支付，账单附可在线打开的二维码",
+    "商品库存含名称、价格、库存量、条码、图片与描述，可标注含税/不含税并列出缺货商品",
+    "英语/阿拉伯语双语及完整 RTL 布局，自动检测浏览器语言，可用 EN/AR 开关切换"
+   ],
+   "use_cases": [
+    "小型零售店的日常收银与库存记录",
+    "需要阿拉伯语/RTL 界面的店铺前台销售",
+    "本地 Docker 部署试用或基于 Coolify 的服务器部署"
+   ]
+  },
+  "sha": "4eee8b99308c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "106487f37cad": {
+  "identity": {
+   "one_liner": "一款用 Rust 编写的跨平台桌面应用，通过 GUI 简化 Entity Framework Core 迁移操作",
+   "review": "efmig 是一款基于 Rust 与 egui 构建的原生桌面应用，支持 macOS、Windows 和 Linux，用于简化 Entity Framework Core 迁移操作。用户通过配置 Profile 指定 .csproj 路径、DbContext 名称等参数，即可执行创建迁移、生成 SQL 脚本等操作，支持 EF Core 3-11 版本。配置以明文存储于 ~/efmig.json，内置 MCP 服务器供 AI 代理调用（默认关闭）。需注意该工具本身不将迁移应用到数据库，仅生成脚本供人工审查后执行。",
+   "highlights": [
+    "提供创建迁移、列出迁移、生成完整/未应用迁移脚本、生成回滚脚本、从代码移除迁移等操作，全部通过 GUI 完成",
+    "项目无需引用 Microsoft.EntityFrameworkCore.Design 或实现 IDesignTimeDbContextFactory，版本选择列表从 nuget.org 获取",
+    "内置 MCP 服务器（默认关闭），支持 AI 代理通过 HTTP 调用迁移操作，仅接受本机连接且使用令牌验证，密码不会出现在代理可见的日志中"
+   ],
+   "use_cases": [
+    "使用 .NET SDK 进行 Entity Framework Core 开发、希望减少 dotnet ef 命令行操作的开发者",
+    "需要生成迁移 SQL 脚本并在自定义数据库客户端中审查执行的场景",
+    "使用 Claude Code 等 MCP 兼容 AI 代理辅助生成和管理迁移脚本的工作流"
+   ]
+  },
+  "sha": "106487f37cad",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "af6ab609bde4": {
+  "identity": {
+   "one_liner": "为 DXSpider DX 集群提供 Web 界面的 Python/Flask 应用，展示 spots 与统计图表",
+   "review": "Spiderweb 是 DXSpider 业余无线电话务集群的 Web 界面，用 Python/Flask 与 JavaScript 编写，可展示集群收集的 spots（每页 50 条，支持按波段、报告者大洲、被报告大洲过滤）。它依赖 DXSpider 配置 MariaDB/MySQL 存储数据，v3.0 起仅通过 uv 安装，需 Python 3.12 以上和编译工具链。配置由 Web 管理页完成，用户数据存于 SQLite，面向已运行 DXSpider 的集群节点管理员。",
+   "highlights": [
+    "每次展示 50 条 spots，支持按波段、spotter 大洲和被报告大洲过滤",
+    "集成 Apache ECharts 图表，展示传播趋势、太阳/波段条件与 MUF 地图（数据来自 silso、hamqsl、kc2g 等）",
+    "Web 管理页支持表单或 JSON 编辑配置、管理用户，密码规则遵循 NIST SP 800-63B；v3.0 起仅支持 uv 安装，配置存于 local 文件夹"
+   ],
+   "use_cases": [
+    "已部署 DXSpider 集群节点并接入 MySQL/MariaDB 的站点，为其增加 Web 展示界面",
+    "集群管理员通过浏览器查看 spots、统计图表及 DX 传播情况",
+    "需要多用户管理、可选注册与 Google 登录的集群 Web 门户"
+   ]
+  },
+  "sha": "af6ab609bde4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "20f55bb13fb3": {
+  "identity": {
+   "one_liner": "面向分布式应用与编码代理的语言及运行时，编译为数据流算子图",
+   "review": "Cambra 是一个用 Rust 编写的语言与运行时项目，目标是将后端的交易处理、流处理、分析等写成单一程序，编译为数据流算子图执行。类型系统基于精化类型（如 {Int where _ >= 0}），用内嵌 Z3 求解器做子型判定。项目处于研究预览阶段：无发布版本、接口不稳定、不适用于生产，目前不接受 PR 但欢迎 issue。构建需 Rust 工具链、cmake 3.26+ 和 C++20 编译器。",
+   "highlights": [
+    "CHL 表层语法降级到小型核心语言 CCL，类型检查基于精化类型，由内嵌的 Z3 求解器处理子型查询",
+    "程序编译为数据流算子图，流水线、增量计算、并行化与向量化属于执行模型的属性；当前运行时为单节点",
+    "提供 --inspect-only 模式的检查器，按编译阶段展示 IR 树与算子图，并通过来源关系交叉链接"
+   ],
+   "use_cases": [
+    "阅读和讨论整体式后端编程语言的设计：文档含 design.md、规范、形式化操作语义与可运行程序清单",
+    "从源码构建并运行 stdlib/tests 下的示例程序，或用检查器查看各编译阶段的 IR 与算子图",
+    "研究精化类型推理、约束求解与流式数据运行时的实现方式（源码含逐模块设计文档）"
+   ]
+  },
+  "sha": "20f55bb13fb3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88dae78f3306": {
+  "identity": {
+   "one_liner": "面向 Node.js 的 TypeScript 数据库框架，含查询构建器、连接池、ORM 与迁移工具",
+   "review": "SQB 是一个 TypeScript 数据库工具集，将查询构建器、连接池、事务、游标、ORM 与迁移功能组织为多个 npm 包。查询以纯对象表示，由方言包序列化为对应数据库的 SQL。支持 PostgreSQL、MySQL、MariaDB、SQL Server、Oracle 和 SQLite，需要 Node.js 22 或更高版本，采用 BSD 3-Clause 许可证发布。",
+   "highlights": [
+    "查询以普通对象表示，由各数据库方言包序列化为对应 SQL",
+    "@sqb/connect 提供连接池、事务、游标及实体/仓储式 ORM",
+    "提供 @sqb/migrator 版本化迁移运行器和 @sqb/nestjs 模块，适配器须通过一致性测试套件"
+   ],
+   "use_cases": [
+    "需要以同一套 TypeScript 代码操作多种关系型数据库的 Node.js 应用",
+    "只需生成 SQL 而不连接数据库时，可直接依赖 -dialect 包",
+    "使用 NestJS 并希望以模块方式接入数据库客户端的项目"
+   ]
+  },
+  "sha": "88dae78f3306",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "9624acaa012f": {
+  "identity": {
+   "one_liner": "Socket.IO 流量的黑匣子工具：录制、逐条回放 WebSocket 消息，并通过 MCP 让 AI 查询",
+   "review": "Sockpit 是一个自托管的实时流量录制回放工具，面向调试 Socket.IO 服务器的开发者。它在内存中保留最近流量（默认5分钟），崩溃或未处理 rejection 时自动保存前后30秒，记录事件名、来源、去向与送达状态但不读取负载。通过 Docker 启动采集器、NODE_OPTIONS --import 挂载 agent 即可使用，无需改代码。已知限制：不捕获 ack 回调，Redis adapter 下跨服务器的广播仅在被发送处可见。",
+   "highlights": [
+    "支持录制与0.25–4倍速回放，记录每条消息的来源、房间、接收者及其触发的入站消息（因果链），并标记未实际写入 socket 的消息",
+    "未捕获异常与未处理 rejection 时自动保存前后30秒流量；重复错误只计数（如 ×347）不重复录制",
+    "内置 MCP 服务器提供预定义只读工具（why_not_received、trace、compare_sessions 等），数据为自描述 SQLite 文件；agent 默认 CPU 上限为单核 3%"
+   ],
+   "use_cases": [
+    "排查实时/多人游戏服务器中'客户端未收到事件'类问题，回看崩溃前的消息时序",
+    "在生产环境低侵入观测 Socket.IO 流量：不改代码、匿名化玩家名、只采集元数据",
+    "将录制会话导出为 SQLite 文件或通过 MCP 交给 AI 客户端分析消息丢失原因"
+   ]
+  },
+  "sha": "9624acaa012f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "b06da321369b": {
+  "identity": {
+   "one_liner": "自托管手机 PWA，通过决策卡片遥控 AI 代理",
+   "review": "Steer 是一个自托管的移动端 PWA，由单个 Python 进程和 SQLite WAL 数据库驱动，当 AI 代理遇到判断点时向手机发送 A/B/C 决策卡片，用户可以点击选项、附加备注或截图进行回复。它依赖 Herdr（hc）来维持代理进程并将回复路由至正确的终端。该项目需要 Python 3.11+，支持 Linux 和 macOS（部分主机监控功能仅限 Linux），并提供演示模式、`steer doctor` 分阶段检查以及可选的 Cloudflare Worker 断线看门狗。",
+   "highlights": [
+    "提供 Decision、Action、FYI、Alert 四种卡片类型，支持离线操作与重连后去重发送",
+    "使用 Python 标准库与 SQLite WAL 实现，无构建步骤，数据存储于单个本地文件",
+    "steer doctor 支持分阶段检查，配置支持 1–20 个工作区，提供可选 Herdr Desktop 桌面端"
+   ],
+   "use_cases": [
+    "通过手机远程批准或调整正在运行的 AI 编码代理的决策",
+    "长期运行多个代理工作区（1–20 个）时的统一状态监控与回复路由",
+    "自托管家庭服务器场景下配合 Tailscale/Caddy 暴露服务并接收推送"
+   ]
+  },
+  "sha": "b06da321369b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f89f2176ee5": {
+  "identity": {
+   "one_liner": "DeepSeek Harness 的零 Token 工作区会话日程表插件，TypeScript + WASM SQLite 实现",
+   "review": "dsh-session-cal 是面向 DeepSeek Harness 用户的会话日程插件，从 dsh-pinocchio 的工作区日程模块独立提取重构。它在本地读取各工作区的会话事件流，不发起任何 LLM 调用，将派生索引缓存于纯 WASM SQLite（sql.js），提供日/三天/周时间网格与转置视图。已实机验证于 Windows 10/11 与 DSH 0.2.2-rc.5/0.3.0-rc.2，macOS/Linux 的 POSIX 路径处理尚未实机验证；仓库含预构建产物，普通安装无需本地编译。",
+   "highlights": [
+    "零 Token 运行：不调用 LLM，从 DSH 原生会话事件流确定性提取用户消息与触及文件，索引缓存于 WASM SQLite",
+    "支持日/三天/周网格与转置横向视图、周视图隐藏任意星期、按可调静默阈值（15/30/60 分钟）拆分时间块",
+    "提供四重排除策略（成员真值过滤、按工作区隐藏、路径前缀、标题关键词）与增量尾扫、事务合并落盘的索引管线"
+   ],
+   "use_cases": [
+    "跨多个 DSH 工作区协作时，按时间线回溯某个时段在哪个工作区做了什么",
+    "统计一周内各项目的净投入时长（扣除并行对话重叠）",
+    "不想安装完整桌面壳或额外消耗 LLM Token，仅查看会话日程的场景"
+   ]
+  },
+  "sha": "1f89f2176ee5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d5fc37fa4a92": {
+  "identity": {
+   "one_liner": "Go 编写的可自托管、可联邦的游戏日志服务，单二进制内嵌 SQLite。",
+   "review": "LudusLog 用于记录游戏游玩情况：状态、评分、评论、日志、会话与列表。采用 Go 单二进制加内嵌 SQLite，服务端渲染 HTML 并以 htmx/hyperscript 做渐进增强，页面在禁用 JavaScript 时仍可使用，无需构建步骤或外部服务。通过 ActivityPub 接入 fediverse，支持玩家互相关注。需编辑 config.toml 中的 base_url 与 session_key 后运行。采用 AGPL-3.0 许可。",
+   "highlights": [
+    "单 Go 二进制内嵌 SQLite，服务端渲染，页面与表单在禁用 JavaScript 时可正常工作",
+    "通过 ActivityPub 提供 actors、WebFinger、HTTP 签名、inbox/outbox 与关注集合，实现联邦功能",
+    "提供 IGDB 元数据同步与按需抓取，以及 Backloggd JSON/CSV 导入和 JSON/CSV 导出、备份命令"
+   ],
+   "use_cases": [
+    "自托管个人游戏日志站点，记录游玩状态、评分、评论与游玩会话",
+    "在 fediverse 上关注其他玩家的动态并发布评论",
+    "从 Backloggd 导入现有游戏库，或定期从 IGDB 同步游戏目录数据"
+   ]
+  },
+  "sha": "d5fc37fa4a92",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff02fc0b6f02": {
+  "identity": {
+   "one_liner": "基于 Flutter 的本地优先多厂商 AI 额度面板，数据存本机 SQLite",
+   "review": "QuotaRoom 是 GoGauge 的 Flutter 移植与品牌重构，提供 Android 与 Windows 客户端，用于查看 OpenCode Go（Cookie 登录）、OpenKodo、Command Code 等厂商的配额窗口、Token 构成与用量记录。数据保存在本机 SQLite，凭证加密存储，仅用于请求对应厂商官方接口；项目按 GPL-3.0 开源，macOS/Linux 构建为实验性且未签名。",
+   "highlights": [
+    "支持 OpenCode Go（Cookie 登录）、OpenKodo 与 Command Code（API Key）多厂商账户，同一面板分厂商展示 5 小时/每周/每月额度窗口",
+    "提供 Token 构成、24 小时输入输出柱状图、30 天趋势、模型排行、Key 用量下钻、请求级记录筛选与 CSV 导出",
+    "数据本地优先：SQLite 经 FFI 运行，凭证加密存储，支持自动增量同步（1/5/15/30 分钟）与备份恢复"
+   ],
+   "use_cases": [
+    "在手机或电脑上查看 OpenCode Go 等服务的配额剩余、重置倒计时与用量明细",
+    "按模型、Key、会话维度统计 Token 与费用，导出 CSV 或备份 SQLite 数据",
+    "设置额度/预算阈值与夜间免打扰提醒，通过 Android 小组件或 Windows Toast 接收通知"
+   ]
+  },
+  "sha": "ff02fc0b6f02",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

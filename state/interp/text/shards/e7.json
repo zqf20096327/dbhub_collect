@@ -3881,5 +3881,379 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "8a4382959978": {
+  "identity": {
+   "one_liner": "Ruby/Rails 的特性开关库，支持多维度启用控制与多存储适配器",
+   "review": "Flipper 是面向 Ruby 和 Rails 应用的特性开关工具，提供 gem 与适配器（Active Record、Redis 等）存储开关。使用者通过 Flipper.enabled? 在代码中检查特性，可按全体、特定 actor、分组、actor 百分比或时间百分比启用；特性默认关闭需显式开启。还提供 web UI 和可选的商业服务 Flipper Cloud，免费计划可直接迁移使用。",
+   "highlights": [
+    "支持按全体、特定 actor、分组、actor 百分比、时间百分比启用或禁用特性",
+    "提供多种存储适配器（Active Record、Redis、Sequel 等）并支持命名实例实现独立开关集合",
+    "可通过控制台或 flipper-ui web UI 配置特性开关"
+   ],
+   "use_cases": [
+    "Rails 或其他 Ruby 应用中控制功能对部分用户的可见性",
+    "在多个应用间共享同一组特性开关（命名实例 + 独立适配器）",
+    "需要从数据库、Redis 等既有存储读取开关状态的项目"
+   ]
+  },
+  "sha": "8a4382959978",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ff54838cda04": {
+  "identity": {
+   "one_liner": "基于临时 Docker 容器的 Go 集成与端到端测试工具库",
+   "review": "Gnomock 是一个集成与端到端测试工具包，通过 Docker 为应用依赖创建临时容器、设置初始状态并在结束后清理，避免手写 mock。可通过 Go 包直接引入，或以守护进程形式经 HTTP 供其他语言使用，要求本地运行 Docker daemon；内置众多 Preset，支持 PostgreSQL、MySQL、Redis、Kafka、Kubernetes 等服务，并提供健康检查与种子数据注入等配置机制。",
+   "highlights": [
+    "使用 Docker 创建临时容器来运行依赖服务，测试结束后自动清理",
+    "提供多种 Preset（PostgreSQL、MySQL、Redis、Kafka、Elasticsearch、Kubernetes 等），支持 schema 创建和测试数据上传等初始状态设置",
+    "支持 Go 包引入和 HTTP API（含 OpenAPI spec）两种使用方式，需本地 Docker daemon"
+   ],
+   "use_cases": [
+    "Go 项目中用真实数据库/消息队列运行集成测试",
+    "其他语言项目通过 HTTP 调用守护进程启动测试依赖容器",
+    "CI 流水线中为测试环境快速搭建带初始数据的服务容器"
+   ]
+  },
+  "sha": "ff54838cda04",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2cf028b270a5": {
+  "identity": {
+   "one_liner": "面向 Windows 的桌面 SQL 客户端，以标签页方式连接并查询 MySQL/PostgreSQL/SQLite。",
+   "review": "Sqlectron GUI 是一款运行于 Windows 10/11 的开源（MIT 许可）桌面 SQL 客户端，用于连接 MySQL、PostgreSQL 服务器或本地 .sqlite/.db 文件执行查询。每个查询标签页绑定独立连接与会话，结果以表格显示在编辑器下方；支持保存连接配置、查询历史、结果导出为 CSV/JSON 及 SQL 格式化等快捷键操作。",
+   "highlights": [
+    "支持连接 MySQL、PostgreSQL 和本地 SQLite（.sqlite/.db）文件，可在同一窗口保持多个连接",
+    "每个查询标签页拥有独立会话，结果集以表格展示，可导出为 CSV 或 JSON",
+    "提供键盘快捷键体系：新建标签页（Ctrl+T）、运行查询（Ctrl+Enter）、格式化 SQL（Ctrl+Shift+F）、查询历史等"
+   ],
+   "use_cases": [
+    "需要在 Windows 桌面上同时维护多个 MySQL/PostgreSQL 连接并分标签页执行查询的开发者",
+    "直接读取本地 SQLite 数据库文件而无需启动数据库服务器",
+    "将查询结果导出为 CSV 或 JSON 文件，或通过查询历史复用此前执行过的语句"
+   ]
+  },
+  "sha": "2cf028b270a5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d1e4d6d86cc3": {
+  "identity": {
+   "one_liner": "SlightPHP 是按请求路径映射到命名空间控制器方法的轻量 PHP 框架。",
+   "review": "SlightPHP 6.x 是一个 PHP 8.0+ 的轻量框架，核心将 /home/main/entry 这类路径映射到命名空间控制器的公开方法。Db、Redis、Http、Session、Csrf、Tpl 等能力以插件形式经 Composer 按需安装；控制器通过 Route 注解限定 HTTP 方法并启用 CSRF 校验。核心调度失败统一抛出 SlightPHP\\Exception，旧版升级需按迁移指南调整签名与模板转义。",
+   "highlights": [
+    "支持 Route 注解限定 GET/POST 等 HTTP 方法，不匹配时返回 405 和 Allow 头",
+    "内置 Csrf 插件，可生成表单 _csrf 字段或 X-CSRF-Token 请求头并在调度前校验",
+    "Tpl 模板默认启用上下文自动转义，可信 HTML 可用 |raw 声明"
+   ],
+   "use_cases": [
+    "需要按路径约定加载控制器、自行处理权限与输入校验的 PHP Web 应用",
+    "已有表单写操作页面，需接入 CSRF 校验的项目",
+    "使用 Composer 管理依赖、按需引入 Db/Redis/Session 等组件的应用"
+   ]
+  },
+  "sha": "d1e4d6d86cc3",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8530595b4976": {
+  "identity": {
+   "one_liner": "后端 API 与数据库工程的知识体系与学习路线仓库",
+   "review": "该仓库围绕 API 工程与数据库工程组织学习内容，涵盖 REST/GraphQL/WebSocket、SQL 与 NoSQL、性能优化、安全、架构模式等主题，并附学习路线图与项目设想。README 注明技术生态表是学习愿景，并非每项技术均已在仓库中实现，目前内容以知识框架和规划为主。",
+   "highlights": [
+    "内容覆盖 API 开发（REST、GraphQL、WebSocket、安全认证）与数据库工程（关系型/NoSQL、建模、查询优化）等主题",
+    "提供学习路线图（checklist 形式）和十个实践项目设想，如认证 API、电商 API、多租户 SaaS API",
+    "给出提议的后端架构图与 API 请求生命周期图示；技术栈列明 FastAPI、Django、PostgreSQL、MongoDB、Docker 等"
+   ],
+   "use_cases": [
+    "系统学习后端 API 与数据库工程知识体系",
+    "按路线图规划后端方向的学习进度",
+    "参考项目设想表选择练手项目主题"
+   ]
+  },
+  "sha": "8530595b4976",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "42cd6bdb2c07": {
+  "identity": {
+   "one_liner": "为 httpx/httpx2 提供零配置响应缓存与离线确定性回放的 Python 库",
+   "review": "httpx-cache 是一个 Python 库，通过 wrap() 包装现有 httpx/httpx2 客户端（含 SDK 子类），实现响应缓存与离线回放。提供 force、replay、rfc9111 三种策略，默认使用 WAL 模式 SQLite 存储，可选 Redis、Memory、JSON、File 存储。需 Python 3.10+（httpx2>=2.15 需 3.11+）。适用于 API 客户端、爬虫、AI 代理与测试套件。",
+   "highlights": [
+    "wrap() 一行包装现有 httpx.Client、httpx.AsyncClient、httpx2 客户端及 SDK 子类，运行时仅依赖 Python 标准库",
+    "三种缓存策略：force（忽略 no-store/private，可选 POST body 哈希）、replay（纯离线回放，未命中抛 CacheMissError）、rfc9111（Cache-Control/ETag/304 再验证）",
+    "提供 SqliteCache、MemoryCache、JsonCache、FileCache、RedisCache 五种存储，暴露 .get/.set/.delete/.stats 等统一接口与 CLI 检查命令"
+   ],
+   "use_cases": [
+    "为 API 调用、爬虫或 LLM 端点请求添加持久化响应缓存",
+    "离线运行测试与评估：使用 replay 策略播放已录制请求，未录制请求报错",
+    "pytest 测试中录制/回放 HTTP 交互，生成 JSON 或 SQLite 格式的 cassette 文件"
+   ]
+  },
+  "sha": "42cd6bdb2c07",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "bc8d2a9d6dd8": {
+  "identity": {
+   "one_liner": "FastAPI 项目生成器，按五个递进级别生成含代码和测试的项目",
+   "review": "fastapi-fastkit 是一个命令行与网页项目生成器，通过 fastkit init 生成 FastAPI 项目，从单文件 hello 级到含数据库、JWT 认证、Docker 与 CI 的 production 级共五个层级，代码内注释链接官方教程供 Python 与 FastAPI 新手学习。需 Python 3.12 及以上；不支持将已有项目转换为其他级别。",
+   "highlights": [
+    "提供五个项目模板级别（hello、single-file、layered、domain、production），逐级叠加结构",
+    "生成代码中包含最多两行的注释并链接 FastAPI 官方教程页面",
+    "支持通过 Pyodide 在浏览器内运行生成器并导出 zip，输入数据不发送到外部"
+   ],
+   "use_cases": [
+    "Python/FastAPI 初学者按 Learn 轨道从生成项目开始学习",
+    "通过 --level、--database、--feature 参数在脚本或 CI 中自动化生成项目",
+    "使用 fastapi-mcp、fastapi-auth-jwt 等示例模板快速搭建特定功能的起点"
+   ]
+  },
+  "sha": "bc8d2a9d6dd8",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8de97ecc8249": {
+  "identity": {
+   "one_liner": "ClickHouse 数据库备份工具，支持备份到 S3 兼容存储并从备份恢复数据",
+   "review": "ch-backup 是一个用 Python 编写的 ClickHouse 备份工具，可将 MergeTree 系列表备份到 S3 兼容存储，并在数据损坏时从备份恢复。备份仅覆盖 MergeTree 系引擎表，默认启用 part 级别去重，可通过配置文件调整。安装时通过 make build 构建 wheel 包，再使用 pip 或 uv tool install 安装。",
+   "highlights": [
+    "支持将 MergeTree 系列表备份到 S3 兼容存储，并在原始数据损坏时从备份恢复",
+    "默认启用 part 级别粒度的去重，可通过配置文件设置，并可用起始时间排除较早备份参与去重",
+    "提供 ch-backup check 命令校验备份可恢复性，支持 --all、--deep 等参数，且不写入数据、不使用 ClickHouse 和 ZooKeeper"
+   ],
+   "use_cases": [
+    "需要将 ClickHouse MergeTree 表数据备份到 S3 兼容对象存储的场景",
+    "原始数据损坏后需要从备份恢复表数据的场景",
+    "需要校验已有备份是否可完整恢复的运维场景"
+   ]
+  },
+  "sha": "8de97ecc8249",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "643bda635bb0": {
+  "identity": {
+   "one_liner": "面向 Claude Code 的触发式项目记忆层，在 PreToolUse 边界拦截已知错误",
+   "review": "harness-memory 是为 Claude Code 编写的项目记忆层：从用户会话中提取纠错与失败修复经验，生成带触发签名与强制级别（advise/confirm/soft_deny/deny）的结构化记忆，在工具执行前的 PreToolUse 钩子生效。数据存于项目内 .harness-memory/ 的 SQLite，热路径读取预计算 JSON 快照，无守护进程。0.6.0-rc.5 目前仅支持 Claude Code，学习功能需本机 claude CLI 登录，强制既有规则则无需登录。",
+   "highlights": [
+    "在 PreToolUse 钩子处对即将执行的工具调用做强制，支持 advise/confirm/soft_deny/deny 四级",
+    "记忆经 episode→提取→校验→确定性合并的单条写入路径生成，存于项目内 SQLite（sql.js，无原生依赖）；人工记忆不会被自动路径降级或否决",
+    "无账号、无遥测、无常驻进程，每次工具调用不做 LLM 请求，热路径读取预计算 JSON 文件"
+   ],
+   "use_cases": [
+    "希望 Claude Code 在工具执行前按项目内积累的纠错经验拦截或确认操作",
+    "将 CLAUDE.md 条目或 Claude Code 自动记忆笔记导入为带强制级别的规则",
+    "团队或个人在 Windows/macOS/Linux 本地管理项目记忆，通过复制 memory.sqlite 迁移到新机器"
+   ]
+  },
+  "sha": "643bda635bb0",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "7ea80bf49803": {
+  "identity": {
+   "one_liner": "在自有 PostgreSQL 中实现 BM25+向量+RRF 混合检索的 TypeScript 库",
+   "review": "searchgres.js 是开源 TypeScript 库，在 PostgreSQL 中组合 BM25 关键词搜索、pgvector HNSW 向量搜索、RRF 融合及结构化过滤。索引为普通 Postgres schema，库管理搜索 schema、索引与嵌入队列，不强制 RAG 框架或权限模型。需 PostgreSQL 18/19 及 pgvector、pg_textsearch、ltree 扩展，Node≥22 或 Bun≥1.4，经 npm 安装。",
+   "highlights": [
+    "支持 BM25 关键词搜索、向量搜索及 RRF 混合检索，检索模式由传入参数自动推断",
+    "提供基于树路径、JSONB/JSONPath 元数据、时间范围和正则的可组合过滤，并支持仅过滤的 keyset 分页列举",
+    "内置嵌入队列，可通过 processEmbeddings() 或并发安全的 EmbeddingWorker 处理向量生成"
+   ],
+   "use_cases": [
+    "为应用构建关键词+语义混合搜索或托管搜索 API",
+    "自建 RAG 检索层，自行控制分块与生成阶段",
+    "从现有数据表通过代码、SQL 或触发器构建索引管道"
+   ]
+  },
+  "sha": "7ea80bf49803",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a3eb17de9aa4": {
+  "identity": {
+   "one_liner": "Go 编写的 CLI 工具，对 MariaDB/MongoDB 备份、压缩加密后上传至 S3/FTP/本地存储",
+   "review": "该工具通过调用 mariadb-backup、mariadb-dump 或 mongodump 生成物理或逻辑备份，用 pigz 压缩，可选 AES-256-GCM 加密，上传至 S3 兼容存储、FTP 或本地文件系统，并支持保留策略轮转与内置定时调度。配置经 CLI 标志、环境变量或 .env 文件加载。逻辑备份无全局快照一致性，MongoDB 不支持分片集群，需 PATH 中存在相应备份工具与 pigz。",
+   "highlights": [
+    "支持三种备份方式：物理（mariadb-backup）、逻辑（mariadb-dump）和 MongoDB（mongodump）",
+    "支持流式模式（--stream），备份直接管道传输至存储端，不落盘、无需临时空间",
+    "提供可配置保留策略（数量、最大年龄、日/周/月保留）与内置调度守护进程，无需外部 cron"
+   ],
+   "use_cases": [
+    "需要将 MariaDB 备份自动上传至 S3 兼容对象存储的服务器运维场景",
+    "需在同一流程中同时备份 MariaDB 与 MongoDB 的环境",
+    "磁盘临时空间有限、希望流式上传备份而不写本地文件的部署环境"
+   ]
+  },
+  "sha": "a3eb17de9aa4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8820964ce403": {
+  "identity": {
+   "one_liner": "基于官方Instagram数据导出的本地粉丝分析工具，数据存入SQLite",
+   "review": "该项目读取Instagram官方导出的.zip归档（JSON格式），解析后写入本地SQLite数据库（data/instagram.db），用于追踪粉丝变化、@用户名改名和非互关账号。所有数据处理在本地完成，导出文件与数据库被git忽略。无外部依赖，仅用Python标准库；清理功能需通过浏览器执行。适合想分析自己账号数据的用户。",
+   "highlights": [
+    "解析官方Instagram数据导出.zip，将粉丝/关注数据存入本地SQLite数据库",
+    "利用following_ts/followers_ts时间戳跨快照匹配账号，追踪@用户名改名",
+    "零外部依赖，仅使用Python标准库（sqlite3、zipfile、json、csv、unittest），数据全程本地处理"
+   ],
+   "use_cases": [
+    "对比多次数据导出，识别取关账号与改名的账号",
+    "对关注账号分类标记并生成待取关队列",
+    "生成账号生命周期时间线，查看关注/互关等事件记录"
+   ]
+  },
+  "sha": "8820964ce403",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d8a24d91b84d": {
+  "identity": {
+   "one_liner": "自托管的 TeslaMate 数据只读 Web 仪表板，基于 Next.js、TypeScript 与 Bun。",
+   "review": "My Tesla 是一个自托管 Web 仪表板，用于浏览 TeslaMate 记录的行驶与充电数据，并提供 iOS/Android 应用。服务器使用只读数据库账户访问 TeslaMate 的 PostgreSQL，可通过 Docker 或源码运行，源码构建需 Node.js 24 与 Bun 1.4.3。实时状态依赖可选的 TeslaMate MQTT 供源。采用 AGPL-3.0 许可。",
+   "highlights": [
+    "以只读数据库账户直接读取 TeslaMate 的 PostgreSQL 模式",
+    "提供行程追踪、充电成本、电池容量变化、常用路线及年度回顾等页面，支持 CSV 与 GPX 导出",
+    "提供 Web 仪表板与 API、移动应用，实时状态通过可选的 TeslaMate MQTT 供源读取"
+   ],
+   "use_cases": [
+    "自托管 TeslaMate 的用户在网页上查看车辆行驶、充电与电池历史数据",
+    "通过手机应用配对查看车辆状态并接收提醒",
+    "将行驶与充电数据以 CSV/GPX 格式导出到其他应用"
+   ]
+  },
+  "sha": "d8a24d91b84d",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "3ceb51378882": {
+  "identity": {
+   "one_liner": "CoCreateServer 的多租户用户与会话服务组件库",
+   "review": "CoCreate-users 是 CoCreateServer 生态中基于数据库的用户与身份服务模块，提供多租户用户记录、会话管理及浏览器端组件。登录时服务端存储令牌哈希与 ISO 过期时间，成功后才返回原始令牌；更换或移除客户端会话会使该客户端已建立的 socket 失效。可用 HTML5 属性或 JavaScript API 配置，通过 CDN script 标签引入或 npm/yarn 安装，采用 AGPLv3 与商业许可双重授权。",
+   "highlights": [
+    "用户记录使用 type: \"user\"，在 userId 中存储身份信息，uuid 为数据库标识；登录存储令牌哈希与过期时间，旧 type: \"password\" 记录在成功登录后升级",
+    "替换或移除客户端会话时通过分布式 Socket runtime 使该客户端已建立的 socket 失效，登出仅移除该客户端会话并清除 socket 身份",
+    "基于原生 JavaScript，支持 HTML5 属性和 JavaScript API 配置，Socket 操作经 Users 模块路由并兼容旧版顶层操作名与 users.<operation> 格式"
+   ],
+   "use_cases": [
+    "需要多租户用户记录与会话管理机制的 CoCreate 应用登录场景",
+    "通过 CDN script 或 npm 引入后在浏览器端渲染用户组件的前端项目",
+    "需要通过 socket 传递已验证 userId 与过期时间并同步会话失效的实时应用"
+   ]
+  },
+  "sha": "3ceb51378882",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "cb7299c6f053": {
+  "identity": {
+   "one_liner": "自托管 AI 客服系统：基于知识库作答、人工接管与共享收件箱",
+   "review": "AiLoom 是一个自托管的 AI 客户支持系统，将知识库检索问答（RAG）、嵌入客服组件、人工接管与团队共享收件箱整合在同一流程中。部署基于 Docker Compose，使用 Caddy、NestJS API、后台 worker 和带 pgvector 的 PostgreSQL，无需独立 Redis 或向量数据库。需自备模型凭据；支持 MFA、OIDC/SAML 登录和 SCIM；项目处于公开 beta 阶段，采用 AGPL-3.0 许可。",
+   "highlights": [
+    "支持索引帮助页面、文件和文本进行检索问答，可查看答案来源与追踪记录",
+    "工具调用受固定目标、输入边界、输出字段白名单和调用次数限制；写操作需客户确认并验证结果",
+    "支持 OIDC/SAML 登录、认证器 MFA 与 SCIM 供应，可对邮箱、电话、卡号等信息脱敏"
+   ],
+   "use_cases": [
+    "需要将 AI 问答与人工客服收件箱结合的自托管客服团队",
+    "需在私有网络内通过 egress agent 访问客户 API 执行受控操作的场景",
+    "需要本地或对象存储保存附件、并控制数据外发与脱敏的部署"
+   ]
+  },
+  "sha": "cb7299c6f053",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "77aef453ceaf": {
+  "identity": {
+   "one_liner": "为 Claude Code/Codex 会话管理任务的 MCP 服务器，含钩子与本地仪表盘，基于 SQLite。",
+   "review": "该项目提供 MCP 服务器、Claude Code 钩子与本地 Web 仪表盘，用于将计划拆解为带依赖与子任务的任务并在子代理中并行执行，强制代理在结束回合前更新任务进度。数据存于本机 SQLite 文件，仪表盘仅监听 127.0.0.1。Codex 下无钩子，工作流不强制。面向使用 Claude Code 或 Codex 的开发者。",
+   "highlights": [
+    "提供 30 个 MCP 工具管理任务，支持依赖、子任务与并行执行",
+    "Stop 钩子在任务未更新时阻止回合结束，SessionEnd 将未完成任务置为 paused",
+    "仪表盘含 Overview KPI、任务板（列/依赖图/甘特图）与日志视图，支持中英文"
+   ],
+   "use_cases": [
+    "为多个项目的 AI 编码会话集中追踪任务进度",
+    "将计划文档拆解为任务并让代理并行执行",
+    "通过 autopilot 持续运行计划中的任务，遇需人工决策处停止"
+   ]
+  },
+  "sha": "77aef453ceaf",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "8deb22118c6c": {
+  "identity": {
+   "one_liner": "复用 Milvus Java SDK 接口、经 JDBC 对接 openGauss 向量能力的 Java SDK",
+   "review": "该 SDK 面向需从 Milvus 迁移或基于 openGauss 构建向量检索应用的 Java 开发者，复用官方 milvus-sdk-java 3.0.12 的请求/返回对象，通过 JDBC 接口连接 openGauss。入口类为 OpenGaussMilvusClient，要求 Java 8+、Maven 3.6.3+，需目标数据库启用向量能力；当前为 0.1.0-SNAPSHOT，需本地构建安装。",
+   "highlights": [
+    "复用 io.milvus:milvus-sdk-java:3.0.12 的请求/返回对象与向量类型，通过 JDBC 对接 openGauss",
+    "支持稠密/低精度/二进制/稀疏向量检索、HNSW/IVF 索引及 RRF 与 Weighted 混合检索",
+    "包含集合/分区管理、CRUD、JSON 与动态字段、数据类型映射规则等文档与接口说明"
+   ],
+   "use_cases": [
+    "已有 Milvus 应用替换依赖以接入 openGauss 向量能力",
+    "基于 openGauss 构建向量检索类 Java 应用",
+    "需要多向量、BM25 或混合检索的数据库场景"
+   ]
+  },
+  "sha": "8deb22118c6c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

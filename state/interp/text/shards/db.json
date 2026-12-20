@@ -3231,5 +3231,201 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "544e07cdaa5f": {
+  "identity": {
+   "one_liner": "读取API文档与网页流量，生成面向AI代理的Go CLI与MCP服务器的工具",
+   "review": "cli-printing-press 是一个用 Go 编写的 CLI 生成器：通过 Claude Code 中的 /printing-press 技能驱动，读取官方 API 文档或嗅探网页流量（无需 OpenAPI 规范），生成 Go CLI 二进制与 MCP 服务器。生成结果包含本地 SQLite 存储、FTS5 全文搜索、增量同步，以及面向代理的 JSON 输出、紧凑标志与类型化退出码。依赖 Go 1.26.12+ 与 Node/npm，输出含研究文档、验证证明与质量分数，适合为 AI 代理工作流构建 API 客户端的开发者。",
+   "highlights": [
+    "生成两个产物：`<api>-pp-cli` Go CLI 与 `<api>-pp-mcp` MCP 服务器，支持 REST、GraphQL 或浏览器嗅探的流量，无需 OpenAPI 规范",
+    "生成的高权重资源使用领域特定 SQLite 表、FTS5 全文索引与带游标跟踪的增量同步，支持离线 search 与直接 sql 查询",
+    "代理原生输出：管道传输时自动 JSON，`--compact` 减少字段，类型化退出码（0/2/3/4/5/7），`--dry-run` 支持"
+   ],
+   "use_cases": [
+    "为没有官方 API 或规范的服务（README 列出 ESPN、Google Flights 等嗅探示例）生成可脚本调用的 CLI",
+    "为 Linear 这类 API 生成基于本地 SQLite 镜像的复合查询命令（如 stale、bottleneck），离线检索数据",
+    "在 Claude Code 或 Codex 工作流中为代理批量生成带 MCP 服务器与配套技能的 API 客户端"
+   ]
+  },
+  "sha": "544e07cdaa5f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ea58fc8d0835": {
+  "identity": {
+   "one_liner": "基于 Rust 的 Postgres 迁移与 SQL 静态检查、格式化与语言服务工具",
+   "review": "Squawk 是一个针对 Postgres 迁移脚本和 SQL 文件的 linter、代码格式化工具和语言服务器，面向需要管理数据库 schema 变更的开发者。它内置多条规则（如 prefer-bigint-over-int、ban-drop-column 等），可通过 --exclude、squawk-ignore 注释或 .squawk.toml 配置文件禁用规则，并支持 GitHub PR 评论、pre-commit 钩子和 VSCode 插件。实现上基于 rust-analyzer 风格的解析器构建 CST，在其上叠加 AST 进行检查。",
+   "highlights": [
+    "提供 CLI、Docker 镜像、WASM 网页 playground 和 VSCode 插件四种使用方式",
+    "支持通过 --exclude、squawk-ignore/squawk-ignore-file 注释及 .squawk.toml 配置文件禁用规则",
+    "基于自研解析器（参考 rust-analyzer）生成 CST 并在 AST 层实现检查，附带 squawk format 格式化命令"
+   ],
+   "use_cases": [
+    "CI 或本地检查 Postgres 数据库迁移脚本中的潜在问题",
+    "通过 GitHub Action 或 upload-to-github 子命令在 Pull Request 中生成检查评论",
+    "通过 pre-commit 钩子在提交前检查 SQL 迁移文件"
+   ]
+  },
+  "sha": "ea58fc8d0835",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "be8cbee653fb": {
+  "identity": {
+   "one_liner": "基于 Scrapy 的扩展工具库，提供动态 Item、通用 pipeline 与配置管理",
+   "review": "ayugespidertools 是一个 Scrapy 扩展库，提供 AyuItem 动态字段赋值、内置多种数据库存储管道、请求中间件及统一配置管理，可从 .conf、Consul 或 Nacos 读取配置，并支持基于 RabbitMQ 的 RabbitSpider 分布式任务分发。面向使用 Scrapy 进行数据采集的开发者，Python 版本要求 3.11+，通过 pip 安装，提供 startproject/genspider 脚手架命令。",
+   "highlights": [
+    "AyuItem 支持无需预先声明字段动态赋值，并可为 MySQL、MongoDB、PostgreSQL、Oracle 自定义数据更新/去重规则",
+    "内置 MySQL、MongoDB、PostgreSQL、Oracle、Elasticsearch 存储管道，支持 Twisted 与 asyncio 异步存储，集成 Kafka/RabbitMQ 消息推送与基于 RabbitMQ 的 RabbitSpider 分布式部署",
+    "支持 aiohttp、curl_cffi 请求方式、随机 UA 与通用代理中间件，配置可从本地 .conf 或远程 Consul/Nacos 获取"
+   ],
+   "use_cases": [
+    "需要统一管理 Scrapy 项目配置并对接多种数据库存储的采集项目",
+    "需要通过 RabbitMQ 实现分布式任务分发的采集部署场景",
+    "需要处理字体反爬还原、滑块验证码识别等数据处理需求的开发工作"
+   ]
+  },
+  "sha": "be8cbee653fb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "1f835b93c450": {
+  "identity": {
+   "one_liner": "TypeScript 持久化 Agent 运行时，跨会话与部署恢复执行",
+   "review": "FastAgent 是一个 TypeScript 编写的 AI Agent 运行时，支持会话、重启与部署之间的任务恢复。开发者可用 Markdown、Agent Skills、MCP 服务器与 TypeScript 工具定义 Agent，构建为 npm 包后嵌入应用或以 HTTP 服务运行，两者共用同一 Agent API。状态存储于 SQLite 或 PostgreSQL，凭据通过 needs() 声明，缺失时拒绝启动。",
+   "highlights": [
+    "提供持久化会话、持久化执行、持久化工作区与持久化环境四层能力，支持中断任务恢复与崩溃恢复",
+    "定义方式包含 Markdown 指令、Agent Skills、MCP 服务器与 TypeScript 工具，构建产物为标准 npm 包",
+    "内置人工介入机制：工具审批、结构化输入、恢复时权限检查、消息排队与 steer 转向"
+   ],
+   "use_cases": [
+    "构建需跨进程/跨部署继续任务的 AI Agent，如多轮编辑生成发布清单类工作流",
+    "将 Agent 以 openAgent() 嵌入 Node.js/Bun 后端，或经 fastagent start 暴露 HTTP/SSE、AG-UI、A2A 接口",
+    "需要人工审批等待期间扩缩容到零的平台部署（Docker、Kubernetes、Cloud Run 等）"
+   ]
+  },
+  "sha": "1f835b93c450",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "d6d7f7df2f8b": {
+  "identity": {
+   "one_liner": "基于 Airflow 与 AWS 的 YouTube 频道对比分析 ETL 管道项目",
+   "review": "该项目通过 YouTube API 抓取三个频道的视频与评论数据，调用部署在 Hugging Face Spaces 上的 RoBERTa 模型进行评论情感分类，数据存入 AWS RDS 上的 MySQL，由 EC2 上的 Airflow 和 Docker 编排，并生成 Power BI 交互报表。适合需要自建云端 ETL 环境的分析者；部署需 AWS、Google、Hugging Face 账号，依赖免费层实例。",
+   "highlights": [
+    "通过 YouTube API 抓取视频元数据、观看数、点赞与评论数据",
+    "调用 Gradio 部署的 1.25 亿参数 RoBERTa 模型对评论做情感分类",
+    "Power BI 报表含总览、评论、视频、Top 5 视频四个页面，支持按时间段筛选"
+   ],
+   "use_cases": [
+    "对比多个 YouTube 频道的互动、上传与评论情感指标",
+    "学习 Airflow、Docker 与 AWS EC2/RDS 组合的 ETL 管道搭建",
+    "将 Hugging Face 模型以 API 方式接入数据管道做情感分析"
+   ]
+  },
+  "sha": "d6d7f7df2f8b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ee55fc88384e": {
+  "identity": {
+   "one_liner": "用 Rust 实现的协议代理，把 MySQL/PostgreSQL/SQL Server/Hrana 连接翻译后落到 SQLite。",
+   "review": "litewire 是一个 Rust 编写的线协议代理：客户端按 MySQL、PostgreSQL、TDS 或 Hrana HTTP 协议连入，SQL 方言被实时翻译后在 SQLite 后端执行。应用无需改代码即可指向它，适合本地开发、CI 等场景。依赖 SQLite 自身限制：单写者、无存储过程；TDS 前端为实验性，未发布到 crates.io。",
+   "highlights": [
+    "支持 MySQL、PostgreSQL、SQL Server (TDS) 与 Hrana HTTP 四种前端协议，并将方言 SQL 实时翻译为 SQLite 语句",
+    "提供可插拔后端：Rusqlite 进程内 SQLite、HranaClient 连接 sqld/Turso，或实现 Backend trait 的自定义后端",
+    "多租户模式下按连接在握手期间选择后端数据库文件，并拦截 ATTACH、DETACH、VACUUM INTO 等可能越界的语句"
+   ],
+   "use_cases": [
+    "本地开发与 CI/CD 中以单进程 SQLite 替代完整数据库服务器，运行现有 MySQL/PG 应用",
+    "作为 Rust 库嵌入应用，通过 git 依赖引入并自选后端",
+    "在 litewire 前端与 sqld/Turso 服务器之间充当协议转换层"
+   ]
+  },
+  "sha": "ee55fc88384e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "88476369fd5b": {
+  "identity": {
+   "one_liner": "本地存储的 Flutter 角色扮演聊天应用，文本与图像由用户自备 API 密钥生成",
+   "review": "一个 Flutter 应用，用于 NSFW 角色扮演 AI 聊天，数据全部存储在设备本地，无服务器。文本生成依赖用户自备的 DeepSeek API 密钥，图像生成依赖 Novita AI 密钥，两者通过应用内界面录入并用 flutter_secure_storage 加密存储。支持单角色与多角色聊天、分支历史、消息编辑与重新生成、YAML 人设文件。README 标注为早期开发中（WIP），核心聊天与图像生成功能可用，使用 MIT 许可证。",
+   "highlights": [
+    "支持单角色与多角色聊天模式，每个角色可维护多条独立聊天分支",
+    "角色数据、聊天记录与设置存于本地 SQLite，图像存于应用文档目录",
+    "API 密钥经 flutter_secure_storage 在设备端存储，应用内无硬编码密钥"
+   ],
+   "use_cases": [
+    "希望在本地设备上管理 AI 角色扮演聊天记录与角色卡的用户",
+    "已持有 DeepSeek 与 Novita AI API 密钥、需自行接入文本与图像生成服务的用户"
+   ]
+  },
+  "sha": "88476369fd5b",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "479ba1fc5c2c": {
+  "identity": {
+   "one_liner": "自托管多语言二维码菜单与桌台点餐系统，Node.js + SQLite 实现",
+   "review": "Menivo 是面向咖啡馆和餐厅的自托管二维码菜单与桌台点餐系统：商户以土耳其语录入商品，选择菜单语言并为每桌生成二维码，顾客无需安装应用即可浏览菜单并下单。技术栈为 Node.js 24、Express、SQLite，前端无独立构建步骤。翻译由服务器端的 Bergamot 引擎完成，OpenAI 集成为可选项。桌台点餐不含支付功能；默认端口 3741，数据存储于 data/ 目录，更新前需备份。",
+   "highlights": [
+    "支持本地翻译：Bergamot 引擎在服务器端运行，源语言为土耳其语，可选英语、德语、俄语和阿拉伯语，阿拉伯语界面从右向左排版，四个语言文件约 147 MB",
+    "管理面板为土耳其语，提供商品草稿与发布、Excel 商品导入、菜单版本回退、权限分配、浏览统计，以及订单、厨房备注、呼叫服务跟踪",
+    "顾客端包含搜索、收藏、商品投票、按预算推荐、按人头分摊成本等功能；桌台点餐不处理支付"
+   ],
+   "use_cases": [
+    "咖啡馆或餐厅希望自行部署二维码菜单，无需订阅、激活或商品数量配额",
+    "需要面向多语言顾客展示菜单，且翻译在本地服务器完成的场景",
+    "服务团队需要跟踪桌台订单、厨房备注及呼叫服务请求的堂食经营场所"
+   ]
+  },
+  "sha": "479ba1fc5c2c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e19e8b984f89": {
+  "identity": {
+   "one_liner": "监听 RSS 源并通过 Discord webhook 推送消息的 Rust 小工具",
+   "review": "feed-the-rat 是一个 Rust 编写的辅助工具，用于监听 RSS 源并将内容通过 Discord webhook POST 推送。配置采用 TOML 文件，从 config.example.toml 复制为 config.toml 后填写 webhook URL 和订阅源，数据存储使用 rusqlite/SQLite。README 明确标注项目仍在开发中，尚未可使用。",
+   "highlights": [
+    "支持通过 Discord webhook 接收 RSS 源推送",
+    "配置基于 TOML 文件，支持自定义 user_agent",
+    "使用 SQLite（rusqlite）进行数据存储"
+   ],
+   "use_cases": [
+    "将 RSS 订阅源的新内容转发到 Discord 频道",
+    "需要自托管轻量级 RSS 到 Discord 推送管道的场景"
+   ]
+  },
+  "sha": "e19e8b984f89",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }

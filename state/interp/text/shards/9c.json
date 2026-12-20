@@ -4138,5 +4138,269 @@
   "ver": 4,
   "prompt_ver": "4.0",
   "layer": "text"
+ },
+ "06fbf7cb52e4": {
+  "identity": {
+   "one_liner": "以 PostgreSQL 扩展实现的数据库内持久化执行，用 SQL 定义可断点续跑的工作流。",
+   "review": "pg_durable 是 Microsoft 开发的 PostgreSQL 扩展（支持 PG 17/18），让用户以 SQL 和组合算子（~>、|=>）定义工作流，由后台 worker 逐步执行并在步骤间写入检查点，崩溃、重启或步骤失败后从最近检查点恢复。适用于已将状态存于 Postgres 的后端/数据团队；要求步骤可映射为 SQL 或 HTTP 调用，不支持任意应用逻辑，Windows 源码编译目前不支持。",
+   "highlights": [
+    "以 PostgreSQL 扩展形式运行，状态持久化到数据库，崩溃、重启和故障转移后可从检查点恢复",
+    "提供 SQL 组合算子、df.start() 启动接口，以及调度、条件、并行执行原语和 df.instances 等状态表",
+    "支持向量嵌入、数据摄取、定时维护、扇出聚合、外部 API 调用等工作负载"
+   ],
+   "use_cases": [
+    "为数据或 AI 管道（分块、调用嵌入 API、写入 pgvector）提供按行/文档/批次的持久化执行",
+    "DBA/SRE 将需跨重启运行且可在 SQL 中审计的运维 runbook 自动化",
+    "替代 cron 任务表、队列 worker 和外部编排器的组合，把重试与进度跟踪收敛到 Postgres 内"
+   ]
+  },
+  "sha": "06fbf7cb52e4",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "e81183052f22": {
+  "identity": {
+   "one_liner": "基于 PostgreSQL 的 Python 异步后台任务队列库",
+   "review": "PgQueuer 是一个 Python 库，将已有的 PostgreSQL 数据库用作后台任务队列，任务与应用数据同库存储并支持在同一事务中提交。它面向使用 Python 3.11+ 和 PostgreSQL 14+ 的开发者，通过 FOR UPDATE SKIP LOCKED 认领任务、LISTEN/NOTIFY 即时分发，并提供 cron 定时、内存模式与仪表盘。内存模式无持久化和多进程协调。",
+   "highlights": [
+    "支持事务内入队，任务与业务数据在同一事务中提交",
+    "使用 FOR UPDATE SKIP LOCKED 认领任务，配合 LISTEN/NOTIFY 即时唤醒及轮询回退",
+    "提供 cron 式周期任务、execute_after 延迟执行、Prometheus 指标、追踪（Logfire/Sentry）及实时仪表盘"
+   ],
+   "use_cases": [
+    "在已运行 PostgreSQL 的 Python 应用中添加后台任务处理，无需额外消息中间件",
+    "订单等业务数据与任务需原子提交的流程",
+    "单测与原型场景下使用 in-memory 模式运行队列"
+   ]
+  },
+  "sha": "e81183052f22",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "c5f05f875d8c": {
+  "identity": {
+   "one_liner": "DuckDB 扩展，实现物化视图的增量视图维护（IVM）",
+   "review": "OpenIVM 是一个 DuckDB 扩展（首个发布版，MIT 许可），用于对物化视图执行增量视图维护（IVM）：用 SQL 定义物化视图并组合成管道，数据变更后通过 PRAGMA refresh 增量刷新，而非全量重算。基于 SIGMOD 2024 论文，支持 DuckLake 表的变更追踪，另有 Spark 编译输出。对无法增量维护的查询形状回退为全量刷新；定时刷新需数据库保持打开。适合在 DuckDB 上构建数据管道、希望减少刷新开销的用户。",
+   "highlights": [
+    "支持增量维护 SELECT/WHERE、GROUP BY 聚合、多种 JOIN、UNION ALL、DISTINCT、top-k、窗口函数（分区级重算）等算子，不支持的场景回退全量刷新",
+    "物化视图可叠加为管道并级联刷新，支持 DuckLake 表的原生变更追踪与定时自动刷新",
+    "提供 refresh_status/refresh_cost/refresh_history 等 PRAGMA 与编译 SQL 导出，用于状态查看、成本估算与诊断"
+   ],
+   "use_cases": [
+    "DuckDB 上批量追加或小比例变更数据后刷新物化视图的数据管道",
+    "基于 DuckLake 表构建多级物化视图管道并利用快照变更追踪做增量计算",
+    "dbt 等批处理流程中替代全量重算的增量刷新环节"
+   ]
+  },
+  "sha": "c5f05f875d8c",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "5a68457e42af": {
+  "identity": {
+   "one_liner": "基于 TypeScript 与 Express 5 的 MySQL REST API 模板，内置 Redis 缓存与 JWT 认证",
+   "review": "这是一个面向生产场景的 REST API 起步项目，使用 TypeScript、Node.js 24、Express 5、MySQL 8.4 与 Redis 构建，不依赖 ORM 或依赖注入框架。项目采用分层架构与显式依赖注入，提供用户注册、登录、令牌刷新登出等认证功能，通过 Make 命令一键启动，并用 Mermaid 图说明组件与登录流程。适合希望搭建带认证的 Node.js 后端服务的开发者作为参考模板。",
+   "highlights": [
+    "提供基于 JWT 的认证体系，包含访问令牌与轮换刷新令牌机制",
+    "包含数据库迁移、OpenAPI 文档、自动化测试与可观测性支持",
+    "通过 Make 与 Docker Compose 实现 MySQL、Redis 及密钥的自动配置"
+   ],
+   "use_cases": [
+    "作为搭建 Node.js + MySQL 后端 REST API 项目的起始模板",
+    "学习无 ORM、显式依赖注入的分层架构组织方式",
+    "需要用户注册登录、角色权限与令牌刷新功能的后端服务开发"
+   ]
+  },
+  "sha": "5a68457e42af",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "66512effe061": {
+  "identity": {
+   "one_liner": "基于 SQLite 的本地优先长期记忆引擎，为 AI 编码代理提供检索",
+   "review": "eling 是一个面向 AI 编码代理与个人助手的长期记忆引擎，用 Rust 实现为单个 SQLite 支撑的二进制程序，通过 MCP 或 CLI 接入 Antigravity、Codex CLI、Cursor、OpenCode 等客户端。写入路径不调用 LLM，原始对话逐字存入本地库并附时间戳与哈希；检索融合 FTS5 BM25、本地嵌入与实体图遍历。数据全部留在本机，支持按项目隔离与共享团队空间。",
+   "highlights": [
+    "写入路径零 LLM 调用：原始事件以 ISO-8601 时间戳与 SHA-256 哈希逐字存入本地 SQLite（WAL）账本",
+    "三路检索：FTS5 BM25 全文、本地稠密嵌入、1-2 跳实体图，经 RRF 融合并附带字面 grep 兜底",
+    "支持“遗忘”命令的跨层永久清除（原始账本、FTS5、向量、图链接、AGENTS.md），以及后台空闲期整合任务"
+   ],
+   "use_cases": [
+    "为多个 AI 编码代理提供跨工具共享的本地长期记忆",
+    "需要离线运行、不依赖云服务或向量数据库的本地环境",
+    "团队按项目隔离记忆并可共享经审核的项目知识"
+   ]
+  },
+  "sha": "66512effe061",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "ce565f51a2c2": {
+  "identity": {
+   "one_liner": "面向房东的租房管理系统，覆盖房源、租约、抄表账单与收款跟踪",
+   "review": "这是一个面向个人房东、小型公寓运营者和工厂宿舍管理员的自托管租房管理系统，提供房源结构化管理（小区/楼栋/楼层/房号）、租户入住退租与租约到期提醒、月度抄表账单（水电气费用按读数自动计算）、收款登记与欠缴跟踪、收费单据打印等功能。技术栈为 Go/Gin/GORM/SQLite 后端加 Vue 3/TypeScript 前端，默认端口 8910，支持 Windows/macOS/Linux 解压运行、Docker 部署及飞牛 fnOS 应用包安装。数据集中存储在 data 目录的 SQLite 数据库与附件文件夹中，提供应用内全盘备份 ZIP 与恢复机制；迁移时需整体复制 data 目录，仅复制数据库文件会丢失附件与合同。",
+   "highlights": [
+    "支持房源、租户、月度抄表账单、收款与欠缴跟踪、CSV 模板导入导出及可打印收费单据",
+    "提供 Windows/macOS/Linux 压缩包、Docker 镜像（amd64/arm64）与飞牛 fnOS 应用包多种部署方式",
+    "数据存储于指定数据目录下的 SQLite 数据库与附件文件夹，支持应用内全盘备份 ZIP 生成与上传恢复"
+   ],
+   "use_cases": [
+    "个人房东或小型公寓运营者管理房源结构、租户租约与月度抄表收费账单",
+    "工厂宿舍管理员跟踪收款流水、欠缴状态并打印收费单据",
+    "在 NAS 或服务器上通过 Docker/fnOS 自托管部署，进行数据备份与迁移换机"
+   ]
+  },
+  "sha": "ce565f51a2c2",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "911b0e5393b5": {
+  "identity": {
+   "one_liner": "单二进制 Rust 自托管音乐服务器，内置网页播放器并支持 OpenSubsonic API",
+   "review": "WaveFlow Server 是一个用 Rust 编写的自托管音乐流媒体服务器，将网页播放器编译进单一二进制文件，数据仅存于一个 SQLite 数据库文件及其密钥，不依赖 PostgreSQL、Redis 或外部身份服务。它实现 OpenSubsonic API，供 Symfonium、DSub 等 Subsonic 客户端直接连接。依赖 FFmpeg 做音频转码，需在 4533 端口运行，首次启动需用一次性令牌完成管理员设置。采用 AGPL-3.0 许可证。",
+   "highlights": [
+    "实现 OpenSubsonic API，Subsonic 客户端无需插件即可连接",
+    "支持原流播放或按需转码为 MP3、Opus、AAC，含服务端音量均衡（ReplayGain）",
+    "基于标签生成专辑与艺术家 ID，重建曲库后 ID 保持不变；支持增量扫描与文件监听"
+   ],
+   "use_cases": [
+    "在 NAS、服务器或树莓派上自建个人音乐库，用浏览器或手机离线收听",
+    "让现有 Subsonic 客户端应用直接接入自己的音乐服务器",
+    "通过规则型智能播放列表、Last.fm 等元数据发现库内相似音乐"
+   ]
+  },
+  "sha": "911b0e5393b5",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "dcede900863f": {
+  "identity": {
+   "one_liner": "面向机构的业务连续性管理工具，用数据库触发器强制执行连续性规则",
+   "review": "Dayanak 是一个面向机构的业务连续性（BCM）工具，用 PHP 8.3 和 MariaDB 实现。它为流程所有者、连续性负责人、管理员和审计员提供角色界面：流程所有者填写影响分析，负责人编写并批准分版本的连续性计划、维护呼叫列表、执行演练并记录实际中断；工具据此计算 MTPD、RTO、RPO 目标与现状之间的差距（“缺口”），并生成可用于 ISO 22301、ISO 27001 A.5.29/A.5.30 及土耳其监管机构合规证据的报告。业务规则实现为数据库触发器，应用数据库账户不具 TRIGGER/DROP/ALTER 权限，即使应用出错规则也不会被绕过。部署通过单一脚本安装到 Ubuntu Server 24.04 LTS。",
+   "highlights": [
+    "提供影响分析（0–4 分级、按时间维度）、依赖项、自动计算的缺口、版本化的连续性计划、呼叫列表、演练、中断记录、发现项和 PDF/打印报告",
+    "业务规则写入 MariaDB 触发器，应用数据库账户不具 TRIGGER/DROP/ALTER 权限；已批准的分析和计划锁定不可更改",
+    "MIT 许可，通过单一脚本在 Ubuntu Server 24.04 LTS 上安装，包含 Nginx、PHP-FPM 8.3、自签证书、夜间备份（03:15）和每日提醒邮件（06:30）定时任务，支持 TOTP 双因素认证"
+   ],
+   "use_cases": [
+    "需要按 ISO 22301 第 8.2/8.4/8.5 条或 ISO 27001 A.5.29/A.5.30 及 BDDK、SPK、EPDK 等监管要求留存业务连续性证据的机构",
+    "由流程所有者与连续性负责人协作填写影响分析、维护分版本计划和呼叫列表的团队",
+    "需要执行桌面演练或真实恢复测试并记录实际中断、追踪发现项与恢复时间目标差距的组织"
+   ]
+  },
+  "sha": "dcede900863f",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "a02b8095b030": {
+  "identity": {
+   "one_liner": "自托管任务追踪器，内置 MCP 服务器供 AI 助手读写看板任务",
+   "review": "Unidone 是一个以 Rust（Axum）+ PostgreSQL 19 + React 19 构建的自托管任务追踪器，通过 Docker Compose 部署为三个容器（数据库、Rust API、React+Caddy Web），需配合私有 S3 存储桶存放附件。面向个人工作流、产品团队及 AI 助手使用，提供看板/列表/日历视图，并通过 /mcp 端点以 OAuth 2.1 或 Bearer 令牌接入 Claude、Cursor 等客户端。默认注册模式为邀请制，镜像当前为 linux/amd64。",
+   "highlights": [
+    "内置 Streamable HTTP MCP 服务器（/mcp），支持 OAuth 2.1 与可撤销的命名 Bearer 令牌，可为 AI 代理创建独立服务账户并保留审计记录",
+    "提供看板、可排序列表、截止日期日历三种视图，支持批量编辑、子任务、Markdown 编辑器、评论、S3 附件与实时 SSE 更新",
+    "包含统一收件箱、Web Push/PWA、Telegram 通知及英语/俄语双语界面，访问控制含 owner/administrator/member/observer 四种角色"
+   ],
+   "use_cases": [
+    "个人或团队在自有服务器上以 Docker Compose 运行看板式任务管理，数据存于自有的 PostgreSQL 与 S3 存储",
+    "将 Claude、Codex、Cursor、ChatGPT 等 AI 助手接入看板，由其在指定项目权限内读取、创建和更新任务",
+    "为团队配置邀请制注册、空间/项目隔离以及基于角色的访问控制的任务协作环境"
+   ]
+  },
+  "sha": "a02b8095b030",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "40cc4a01596e": {
+  "identity": {
+   "one_liner": "面向阿尔及利亚58省的血液捐赠与医院库存协调全栈平台",
+   "review": "Nabd 是连接阿尔及利亚58个省的医院、输血中心（CTS）与献血者的协调平台，提供8种血型库存管理、四轮地理匹配与自动升级、邮件OTP验证及基于角色的分析仪表板。技术栈为 React/TypeScript/Vite 前端加 Node.js/Express/Prisma/PostgreSQL 后端。README 明确说明其为实验性 MVP，未经医疗认证，不替代官方临床筛查流程。",
+   "highlights": [
+    "提供8种血型实时库存管理，含原子增量操作、带原因的库存调整与审计日志",
+    "实现服务器端四轮地理匹配与 node-cron 自动升级（本轮→邻省→全国），献血者匹配不暴露公开HTTP接口",
+    "支持 JWT 认证与 RBAC 角色、邮件OTP注册验证、60分钟预约保留及30天账户软删除恢复机制"
+   ],
+   "use_cases": [
+    "医院与输血中心发布血液请求并协调库存与机构间血液调配",
+    "献血者按省份接收匹配请求提醒并管理可用状态与捐赠记录",
+    "平台管理员通过只读接口与仪表板监控请求状态与注册统计"
+   ]
+  },
+  "sha": "40cc4a01596e",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "03d59ab66beb": {
+  "identity": {
+   "one_liner": "Django REST + React 的库存管理 Web 应用，含过期告警与 PDF 单据导出",
+   "review": "StockCRFFE 是作者 2024-2025 学年期末项目，实习期间为突尼斯 Nabeul 的 CRFFE 开发，用于以 Web 应用替代纸质库存记录。后端为 Django 5.0 + DRF + SQLite，前端为 React 18，PDF 在浏览器端用 jsPDF 生成。README 明确说明这是实习原型：部分 API 路由未做鉴权，登录失败仍返回 200，API 地址硬编码，需在部署前处理。",
+   "highlights": [
+    "提供以 CIN（8 位证件号）为登录凭证的注册与登录，并记录可按日期查询的登录历史",
+    "提供商品 CRUD 与过期告警接口，列出已过期或 30 天内到期的商品",
+    "支持日报（每日出入库）与送货单表单在浏览器端导出为 PDF，送货单含 logo 和签名区"
+   ],
+   "use_cases": [
+    "小型机构需要将纸质库存台账（出入库记录、送货单）转为电子化管理",
+    "需要跟踪商品有效期并在 30 天窗口内查看到期清单的场景",
+    "作为 Django REST + React 前后端分离结构的实习/学习项目参考实现"
+   ]
+  },
+  "sha": "03d59ab66beb",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
+ },
+ "2a64de73c739": {
+  "identity": {
+   "one_liner": "chord 存储的 PostgreSQL 后端，在 node-postgres 上实现 SqliteDatabase 接口",
+   "review": "chord-postgres 为 @earendil-works/chord 提供基于 node-postgres 的存储后端，通过 SQL 方言翻译层把 chord 生成的 SQLite 语句转换为 Postgres 语句，未识别的构造会直接抛错而非发往数据库；同时用队列串行化操作并用 advisory lock 保证写事务安全。面向需要在 Postgres 上运行 chord 应用与 pi-durable 的 Node 开发者。",
+   "highlights": [
+    "提供 SQL 方言翻译层，覆盖 chord 1.8.0 生成的语句构造，不认识的语句抛出 UnsupportedSqlError 而非发给 Postgres",
+    "提供 postgresStorage 一步接入 pi-durable 的 Storage，close 时一并关闭 store 与连接池",
+    "按查询解析 int8 为 JavaScript number，超出安全整数范围时抛错而非丢精度；标识符超 63 字节时拒绝而非截断"
+   ],
+   "use_cases": [
+    "在 Postgres 上运行 chord 应用，使用其声明的表、文档引擎、outbox 与 export/import",
+    "通过 postgresStorage 为 pi-durable 提供存储，无需改动 pi-durable 本身",
+    "将已有 chord 存储导入 Postgres（openPostgresStore/importStore 路径）"
+   ]
+  },
+  "sha": "2a64de73c739",
+  "source": "readme",
+  "generated_at": "2026-12-20",
+  "ver": 4,
+  "prompt_ver": "4.0",
+  "layer": "text"
  }
 }
